@@ -2,42 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA4D8606A320
-	for <amd-gfx@archiver.kernel.org>; Mon, 30 Nov 2026 13:31:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E243606A32D
+	for <amd-gfx@archiver.kernel.org>; Mon, 30 Nov 2026 13:31:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=tV+dyohd
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=2jKoJSGG
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 676F310EFE6;
-	Mon, 30 Nov 2026 13:31:35 +0000 (UTC)
-Received: from DM1PR04CU001.outbound.protection.outlook.com
- (mail-centralusazon11010062.outbound.protection.outlook.com [52.101.61.62])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 877A010EFE6
- for <amd-gfx@lists.freedesktop.org>; Mon, 30 Nov 2026 13:31:29 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id AC45410EFF2;
+	Mon, 30 Nov 2026 13:31:44 +0000 (UTC)
+Received: from CO1PR03CU002.outbound.protection.outlook.com
+ (mail-westus2azon11010070.outbound.protection.outlook.com [52.101.46.70])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 212DE10EFDD
+ for <amd-gfx@lists.freedesktop.org>; Mon, 30 Nov 2026 13:31:38 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=TxTJV36S6FugBTwCvWM3nKQwfY6Chvns2WZHndt+1SlPmexxzUcfvgxUTT3AEHKQI5VXbeev+BGrkWmsURpRKiVLlC2LlwbBlP4NLWMTAs0/v6e63A+qF1Pi74rPvhs05DbIgHRX7cPqNN4PsVKCTNgTZSnj0yAi94N9OxK2mEsWRHIRrYIB9qutiviJ+zIYj+YEEMUulRrB75ziMDTnnjdLGFPWBOQFcedhKyXYjefvrgtR2Ww4g/7sFZWOiiMzBHfbmudfHEmTTzgP9T3yxz21Yr5pv4EC8yN072NwhtGeS3S9pqgH3nU1aow1LPCskrsVXdHvbb8KilZDcWTzMg==
+ b=cD4EEzwtfEIczhQwV/3EbROlhlqAvWaEXaYPTYCz7Ia0O0rL86B97ZqvalJPkP4VVEWjjBB0+EOKnaYIUBFTsxZ2pmG3lQ2tVsDRNTTcXhcv/P2f2OP56SujMBhaCZP1SM7Dc74PFp5euPnYs/M1yoiJ3zCrTvU5T+oKah4qKU26pX/HkxTW76AS5Inw0diy38Z0gFWGnWXQ2/w3/eLhHHTE0FpOMS0jItSzYLW+CfUh4dBHJ3BaiBnoEwnLJ6YqP+wyLHiiGT2EI+scoHQKd2ypfKcEs5D3kLvqXaMN0S36GqNvULVcNNwXRTnag0ughP/PRmyM8cCimRHdm9PAXg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=yaOUAhh6uymcDLi/OtpxDbk5EUI80pRXC7aZcBeMjNU=;
- b=LLbFnxiqJ64YYGDAe0ENwDUMfPgRfiUZGFYmmBxudiAKAfVLVPmBgVrN7xJLNLrcPWvdBkYJzQJbgb3oeQTGmJb9+2d35/DdDmEDGy3WkfTSU8pB//nGuK2V2J62cByy9nEhLuLVPxo6rVxqYikl3mW/RpYEkZtfDb247Lc9VbNTO9jWIsLzYA7avVlav1aXDklwTnr4n7nFlsYbApryekB3JeSBKlXmaMTRgL4nzTKhzwUo7DJakoenf2pDtzkJ2/rJCOuWi00jzZztMIgaRYdrK72OFl0TfDQ6H86SO5yIhQfd6ZIL7cOnenylnZqx6A9TicEIBliW06mXJdMadg==
+ bh=OQLQFF7yWRM0hmIPVw+cgGyrngWnSEaM5kMc4e97Az8=;
+ b=e/byKgNxeyriw5SokL6uFEWi9Lc9uTR7gGKESEz2az2Xp3D7ZyE477bgf5Kvm6MJY0alPmo/QOGSXADRf/KP07a702IRUB44582w4A/Utxx42LNrvz1z6ek1MQEJVzjZM8UL5eCy/ngFYBI2o+a496tkuqPer8nDNRLHYdm+OcgLVUaVALQFn6SWJGzPeATjN4WN/18ARNEjDKbxYgMi5FZ2WeW29MvglgepAxIfcysu6oZi8KzEZM1aPp6cbmMZGbaLaUAv5WGJUKXnKHN1fe55sQn5iumR9/n95ks2xQXFnbqqwk1xZbrMw9QvCR7bElHM0V+x5mAuewb1agPjNw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=yaOUAhh6uymcDLi/OtpxDbk5EUI80pRXC7aZcBeMjNU=;
- b=tV+dyohdqMpGSHzFsAjnLKhEr9rdSMQG0SdinKxrXqRlEJbi4lKJ7sbb2i3ry0qrARvEoXb8ntZKAeZWjJYu3nkrdRHEYYeDDQ8FL95n6Ig3xrrgc0w39k8LA8I7W4rrybzTNUW/3lTop2DZ3EkHCT1FOD2vkPboBtbzFI5UGS4=
-Received: from MW4PR04CA0040.namprd04.prod.outlook.com (2603:10b6:303:6a::15)
- by CH3PR12MB9730.namprd12.prod.outlook.com (2603:10b6:610:253::9)
+ bh=OQLQFF7yWRM0hmIPVw+cgGyrngWnSEaM5kMc4e97Az8=;
+ b=2jKoJSGGv+ebwq3eyuCE07g6P3h+5MK7q9WALRNrN9y+PrCChZW2WFLgE6euqG6e95Mq+nXK2B87JPMrhcEJ6vfhBVV2fm2KhWrTr5FFIbg6ZG4idgILLlpGWEqGm9A1fddT3DWk9I0DsslJVQvCWgI6UdMVvOCAvNAnDhUGKkg=
+Received: from SJ0PR03CA0274.namprd03.prod.outlook.com (2603:10b6:a03:39e::9)
+ by IA1PR12MB6281.namprd12.prod.outlook.com (2603:10b6:208:3e7::17)
  with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 30 Nov
- 2026 13:31:25 +0000
-Received: from SJ5PEPF00000204.namprd05.prod.outlook.com
- (2603:10b6:303:6a:cafe::8d) by MW4PR04CA0040.outlook.office365.com
- (2603:10b6:303:6a::15) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
+ 2026 13:31:34 +0000
+Received: from SJ5PEPF00000206.namprd05.prod.outlook.com
+ (2603:10b6:a03:39e:cafe::11) by SJ0PR03CA0274.outlook.office365.com
+ (2603:10b6:a03:39e::9) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Mon,
- 30 Nov 2026 13:31:24 +0000
+ 30 Nov 2026 13:31:34 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com;
  dkim=none (message not signed)
@@ -46,22 +46,24 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
  client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
 Received: from satlexmb07.amd.com (165.204.84.17) by
- SJ5PEPF00000204.mail.protection.outlook.com (10.167.244.37) with Microsoft
+ SJ5PEPF00000206.mail.protection.outlook.com (10.167.244.39) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Mon, 30 Nov 2026 13:31:24 +0000
+ 15.21.688.5 via Frontend Transport; Mon, 30 Nov 2026 13:31:34 +0000
 Received: from jz-tester2.amd.com (10.180.168.240) by satlexmb07.amd.com
  (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 30 Nov
- 2026 07:31:23 -0600
+ 2026 07:31:33 -0600
 From: James Zhu <James.Zhu@amd.com>
 To: <amd-gfx@lists.freedesktop.org>
 CC: <alexander.deucher@amd.com>, <christian.koenig@amd.com>,
  <vladimir.indic@amd.com>, <jamesz@amd.com>
-Subject: [PATCH 00/28] drm/amdgpu: per-partition profiler features and PC
- sampling
-Date: Mon, 30 Nov 2026 08:30:49 -0500
-Message-ID: <20261130133117.3281156-1-James.Zhu@amd.com>
+Subject: [PATCH 05/28] drm/amdgpu: change single trap handler flags in the
+ first-level TMA
+Date: Mon, 30 Nov 2026 08:30:54 -0500
+Message-ID: <20261130133117.3281156-6-James.Zhu@amd.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261130133117.3281156-1-James.Zhu@amd.com>
+References: <20261130133117.3281156-1-James.Zhu@amd.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -70,29 +72,29 @@ X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
  (10.181.42.216)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ5PEPF00000204:EE_|CH3PR12MB9730:EE_
-X-MS-Office365-Filtering-Correlation-Id: 60a5c38e-0b70-43d3-91db-08df4ee63a93
+X-MS-TrafficTypeDiagnostic: SJ5PEPF00000206:EE_|IA1PR12MB6281:EE_
+X-MS-Office365-Filtering-Correlation-Id: 0ce8df84-c3f0-469b-e630-08df4ee6407d
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|36860700016|376014|23010399003|1800799024|82310400026|10067099003|56012099006|11063799006|261021123027099003|261021121427099003|261026121527099003|261026140227099003|261022105027099003|261022075727099003|261009223027099003|261028144727099003|261102123227099003|18002099003|6133799003;
-X-Microsoft-Antispam-Message-Info: zqqiEDyg99q+pa1vd2TWJVkd6MVEayfcEmLpftp12ag5qKRkKEQlYdQI4N5CKucxl3szkSrtwDb3rTWhAItydRkWVg/6FDSgwWABF2l0dvKqG7XOzZG77ciQF4hraOZjwytJ4G+eCoR3bRanwhXF5tRsUxTo/Ae7hFmhVHQ+sd1SCxRMow9UDRkXM7DpPvH0cVsRFkDtYgkn8V3jZhv00odT0gzqArszTK9wSqtN5JIzEZsF2kkRs7mZ+O4tWaoo1oWn/vPyVKeUngIiEAcoaiE2CQLK2jO0Yf0c/gEg3XJN/KpVZetHukRaDs77dOLMAfJhXMYTBkMG5NG6JW9ap/0x/LM8u2vP2UCq02/klF+RIA0/GYGKw8tB0WfgmdCTizYFbpuHXTxT6YqTbwSUxzpfx9K1UC2Y9Bpi9HP3kvg+vx50nFU/EWCpn6zFLMPUP8OaAwc3Oy8xkk/oUUldTmhXI5n8J23G7Vn3SJBEVSCOB3u6MPaZpXjf0qh6bgG3yp9KzmyLVGVNew+f0WKCrpPMdVcMf+puo4sm83pRpLsfmcPEGy7n8VgvqrZvQE5lFeIjA3OgEYBpKiuSvIPTIMYCQs8vgdMuWCTre2tfmJvVp4APtc2ImzZ1TDD/B+hSCXctf8gzb4twmuf813unOfly7v68pB7YK1L9W1WpfdEmvatZUXCGqzT7LPgKab5fKbnvPmK3QHi3xEyyTxGX9g==
+ ARA:13230040|36860700016|23010399003|1800799024|376014|82310400026|10067099003|56012099006|261026121527099003|261026140227099003|261022105027099003|261028144727099003|261021123027099003|261021121427099003|261102123227099003|261009223027099003|18002099003|22082099003|11063799006;
+X-Microsoft-Antispam-Message-Info: CwBZrz6ZUBbb6DUdcur22617K1P6ezqJFJOrOXTvYSMFklPaZ3H7HZP+1Z4WBmStMFG7w2sCfVfIBSGbGPZW6ZGwww2h+Tp0lD1MqMfa74cLC42L1m8gSd+gRReVOl3MY6yEkLK8yRWimnbVeaYWh0qGciISAKfqeICX8t5o8WD9n70ovqM8kMccOoyZE5dEsq3HnD3w2GtptIpGiu30gg0hcLYkWUN4ev0Z/XVVk99I7UlbOGU4KXHVxSN/W3p8sRvp9oNn5XfLJ86I/xK9qyHfEzfYFPu0sOoguQ+2Z7Hv01MX8VfuN6mjz+ztcTZs4OMJ40uBDrWu3QHIKQG3UCEMgYOljZ1Wp3Yo9W13UaGotBFqSaEt9S5RegpDeuSCayepUAGF8yaQR2UjPHsJcRXGAHcyhXVW90Hq1Uo2yOYG3TL7PHk/yRbM3pmn3G6JZ4fT0wZlxZsKNizSSDKUWGsK6BY07Rz17GCHf1m2d/Mw76lfg8yIUuWfrHC8eW4Xdv7Q3itQ0EQfWrLiAtNVthRTa4/cD/IK49ciq3L7zIEUj4n1l8RRuYJFso9y3phEFwB3/W2HdGSPB2voM8/ypNlaV7Oh782d+YzirFKtYE1L0wYI1/gY4pzHMRvhMpm83SC0UDLJjM6Uu6a4dMUeUcppdMyT5PtiIopWQX1is/cI5uO616zaDrJ4LSOzbkFRUUawFZ2nBxZESgru7deu5g==
 X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:satlexmb07.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(36860700016)(376014)(23010399003)(1800799024)(82310400026)(10067099003)(56012099006)(11063799006)(261021123027099003)(261021121427099003)(261026121527099003)(261026140227099003)(261022105027099003)(261022075727099003)(261009223027099003)(261028144727099003)(261102123227099003)(18002099003)(6133799003);
+ SFS:(13230040)(36860700016)(23010399003)(1800799024)(376014)(82310400026)(10067099003)(56012099006)(261026121527099003)(261026140227099003)(261022105027099003)(261028144727099003)(261021123027099003)(261021121427099003)(261102123227099003)(261009223027099003)(18002099003)(22082099003)(11063799006);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: TpUOmsWqhCQkx/OAVbB5yT9MQkjm6mok8Zd4lpBeTSPz4RHDCGNhXZ68ex9GHsFdWFp2K7FfurZZZH8vYuPVPFij5R+L9GMnItxTTTCr8usZ4co/CLZi0P2B62AuYxSC6QFH04TGgoB9XBKIx4vpcwpeqGM69R0WD2CumBwetQ492HEZaEFWCJBQ0B6qDLhZjr3PW1wC7Jqz0BGkcW4Sn/45j3IBoEXgtBKEYn2YQ3mpmS7FdPPdidW3V0Mxm+CY5OsGsMhzIPpKk4o8/f3Q7Iro6U3kjENMbUyuOzXtZw7hlNTPK6GPn7Lav08Kooddfz6lEotFrGlyAzDIAeZgeWCIINNNFdbeltIr/kRSEadV3Dnxs3tj03MLa5qVM3ThyAogYwhg8kogD2r8tvitxpB5LhI65LroP53x1uv45M77O4p2LCofogTwKtRQ5fF4
+X-MS-Exchange-AntiSpam-MessageData-0: da/hcMVoVN49IutQXqD3cFNDM4s3rCrYRTF8MMl4PTkCs8Nl/SArzz+T3AqhBQXbrLkOFqwD7TQa1kZqOx4JUy8BScF0ZRKLhJYE6IRLAYWmFL9e+IaSJXL7IJHTDmQlPeG0wEZ/PlZe4ia/MrvHJzvfygDPhAh9Qa7vQPcbVZoFzUDcMWCO47L65GHR08RJ+qgzM/s4VoeYv89V/NtXvl6MMWfKEZ+rhwQTzpW+E9KoPy66ccN+4kk1YnRYAmlkJBVR0dTd5Uyv7iTaEMLferQRpVAsVAqYbT5/PwwM8+TZ+UoIWDcW+YyagYWv2OdMfZ+f8OzDkS0KjtNKPsgfAkc2wWf1MUTfWE9xxeCoKrp37uqUMfDDJ1Cy5jnZQIOs7tuP9ZhW3u55+lOVzukB7NGvUid7ViJu10segvwemt6LZqCq/miN9x0GH0PwLhvw
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 13:31:24.1278 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 60a5c38e-0b70-43d3-91db-08df4ee63a93
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 13:31:34.0327 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0ce8df84-c3f0-469b-e630-08df4ee6407d
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
  Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: SJ5PEPF00000204.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthSource: SJ5PEPF00000206.namprd05.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB9730
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB6281
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -103,120 +105,144 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series adds a framework for profiler features that are scoped to a
-partition (XCP), i.e. to the render node a file is opened on, and uses
-it to add PC sampling to the profiler ioctl. PC sampling records the
-program counter of the shaders a file runs: with host traps sent by a
-kernel thread, or with stochastic sampling done by the hardware.
+The first-level TMA of a GPUVM has a word of flags that the trap
+handler reads: bit 0 enables the debug trap, bit 1 host trap PC
+sampling. amdgpu_trap_set_trap_debug_flag() writes the whole word, so
+changing the debug flag would wipe the other bits.
 
-Patches 1-4 add the MES command that sends a host trap, for MES 12.0
-and 12.1.
+Turn it into amdgpu_trap_set_flags(), which takes a mask of
+AMDGPU_TRAP_FLAG_* bits and changes only those, with the reservation of
+the VM root held. Waiting for the reservation can be interrupted by a
+signal when flags are set, but not when they are cleared, so that
+undoing something does not leave a flag set. It can tell the caller
+whether a bit was changed. The function has no caller yet.
 
-Patches 5-8 prepare existing code:
-- amdgpu_trap_set_flags() changes single flags of the first-level TMA
-  instead of writing the whole word;
-- a helper remaps the compute user queues of one file;
-- the profiler ioctl arguments get a 64-bit aligned layout, and the
-  ioctl runs inside drm_dev_enter().
+Define AMDGPU_TRAP_FLAG_PCS_HOSTTRAP as well. The layout of the word is
+unchanged.
 
-Patches 9-16 are the framework. A feature keeps its state per XCP and
-is set up on first use. It provides callbacks to stop it on device
-removal and suspend, after a GPU reset, after the soft reset of an IP
-block and when a file is closed. The kernel-doc of
-struct amdgpu_profiler_funcs states the rules a feature has to follow
-for locking, for hardware access during a reset and for runtime PM.
+Signed-off-by: James Zhu <James.Zhu@amd.com>
+Assisted-by: Claude:claude-fable-5-2 checkpatch
+---
+ drivers/gpu/drm/amd/amdgpu/amdgpu_trap.c | 32 +++++++++++++++++-------
+ drivers/gpu/drm/amd/amdgpu/amdgpu_trap.h | 29 ++++++++++++++++++---
+ 2 files changed, 48 insertions(+), 13 deletions(-)
 
-Patch 17 adds the UAPI: AMDGPU_PROFILER_OP_PCS with the ops
-QUERY_CAPABILITIES, CREATE, DESTROY, START and STOP.
-
-Patches 18-20 add the GFX callback that sends a PC sampling host trap,
-for gfx12 and gfx12.1. Both go through MES.
-
-Patches 21-24 add PC sampling itself: the feature with
-QUERY_CAPABILITIES, the session ops CREATE, DESTROY, START and STOP,
-and the host trap method on GC 12.0.0, 12.0.1 and 12.1.0.
-
-Patches 25-27 add stochastic sampling on GC 12.1.0, and patch 28 bumps
-AMDGPU_PROFILER_VERSION_NUM so that userspace can tell that the op
-exists.
-
-The sessions of a method on an XCP share one format (unit and
-interval). Whether a wave records its PC is decided per GPUVM by a flag
-in the first-level TMA, which START sets and STOP clears for the file.
-The kernel stops the sessions on suspend, reset and device removal;
-userspace has to start them again.
-
-Every patch builds with W=1.
-
-James Zhu (28):
-  drm/amdgpu: add MES v12 firmware API definition for SEND_HOST_TRAP
-  drm/amdgpu: add mes send host trap API
-  drm/amdgpu: implement send_host_trap backend for gfx_v12_0
-  drm/amdgpu: implement send_host_trap backend for gfx_v12_1
-  drm/amdgpu: change single trap handler flags in the first-level TMA
-  drm/amdgpu/userq: add a helper to remap the compute queues of a file
-  drm/amdgpu: make the drm_amdgpu_profiler_args arguments 64-bit aligned
-  drm/amdgpu: run the profiler ioctl inside drm_dev_enter()
-  drm/amdgpu: add per-partition profiler manager
-  drm/amdgpu: add per-XCP profiler features with on-demand setup
-  drm/amdgpu: stop profiler features on device removal and suspend
-  drm/amdgpu: stop profiler features after a GPU reset
-  drm/amdgpu: stop profiler features after the soft reset of an IP block
-  drm/amdgpu: release a file's use of profiler features when it is
-    closed
-  drm/amdgpu: add a helper for the GFX instances of an XCP
-  drm/amdgpu: add amdgpu_profiler_hw_lock() for ops that stop the
-    hardware
-  drm/amdgpu/uapi: add the PC sampling interface to the profiler
-  drm/amdgpu: add a GFX callback to trigger a PC sampling host trap
-  drm/amdgpu/gfx12: implement the PC sampling host trap callback
-  drm/amdgpu/gfx12.1: implement the PC sampling host trap callback
-  drm/amdgpu: add the PC sampling profiler feature
-  drm/amdgpu: add PC sampling sessions
-  drm/amdgpu: start and stop PC sampling sessions
-  drm/amdgpu: add host trap PC sampling
-  drm/amdgpu: add a GFX callback and a trap flag for stochastic PC
-    sampling
-  drm/amdgpu/gfx12.1: implement the stochastic PC sampling callback
-  drm/amdgpu: add stochastic PC sampling
-  drm/amdgpu/uapi: bump the profiler version for PC sampling
-
- drivers/gpu/drm/amd/amdgpu/Makefile           |    2 +-
- drivers/gpu/drm/amd/amdgpu/amdgpu.h           |    8 +
- drivers/gpu/drm/amd/amdgpu/amdgpu_device.c    |   24 +
- drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c       |    7 +
- drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.h       |   39 +
- drivers/gpu/drm/amd/amdgpu/amdgpu_ip.c        |    3 +
- drivers/gpu/drm/amd/amdgpu/amdgpu_kms.c       |    3 +
- drivers/gpu/drm/amd/amdgpu/amdgpu_mes.c       |   35 +
- drivers/gpu/drm/amd/amdgpu/amdgpu_mes.h       |   21 +
- .../gpu/drm/amd/amdgpu/amdgpu_pc_sampling.c   | 1168 +++++++++++++++++
- .../gpu/drm/amd/amdgpu/amdgpu_pc_sampling.h   |  101 ++
- drivers/gpu/drm/amd/amdgpu/amdgpu_profiler.c  |  441 ++++++-
- drivers/gpu/drm/amd/amdgpu/amdgpu_profiler.h  |  133 ++
- drivers/gpu/drm/amd/amdgpu/amdgpu_trap.c      |   32 +-
- drivers/gpu/drm/amd/amdgpu/amdgpu_trap.h      |   30 +-
- drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c     |   47 +
- drivers/gpu/drm/amd/amdgpu/amdgpu_userq.h     |    1 +
- drivers/gpu/drm/amd/amdgpu/gfx_v12_0.c        |   33 +
- drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c        |   69 +
- drivers/gpu/drm/amd/amdgpu/mes_v12_0.c        |   27 +
- drivers/gpu/drm/amd/amdgpu/mes_v12_1.c        |   28 +
- drivers/gpu/drm/amd/include/mes_v12_api_def.h |   35 +
- include/uapi/drm/amdgpu_drm.h                 |  141 +-
- 23 files changed, 2408 insertions(+), 20 deletions(-)
- create mode 100644 drivers/gpu/drm/amd/amdgpu/amdgpu_pc_sampling.c
- create mode 100644 drivers/gpu/drm/amd/amdgpu/amdgpu_pc_sampling.h
-
-
-base-commit: 09bf19a0496af6ba1d3d1c6e13642c592d4714fb
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_trap.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_trap.c
+index 6e7ad1411071..090de682f294 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_trap.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_trap.c
+@@ -30,11 +30,12 @@
+ 
+ /*
+  * First-level TMA layout used by the second-level trap-handler ABI.
+- * The trap-handler ISA reads L2 TBA at offset 0 and L2 TMA at offset 8.
++ * The trap-handler ISA reads L2 TBA at offset 0, L2 TMA at offset 8 and a
++ * word of flags, AMDGPU_TRAP_FLAG_*, at offset 16.
+  */
+ #define AMDGPU_TRAP_L2_TBA_INDEX	0
+ #define AMDGPU_TRAP_L2_TMA_INDEX	1
+-#define AMDGPU_TRAP_DEBUG_FLAG_INDEX	2
++#define AMDGPU_TRAP_FLAGS_INDEX		2
+ 
+ extern int cwsr_enable;
+ 
+@@ -740,12 +741,13 @@ int amdgpu_trap_vm_clear_l2_trap(struct amdgpu_device *adev,
+ 	return r;
+ }
+ 
+-int amdgpu_trap_set_trap_debug_flag(struct amdgpu_device *adev,
+-				    struct amdgpu_vm *vm,
+-				    struct amdgpu_trap_obj *trap_obj,
+-				    bool enabled)
++int amdgpu_trap_set_flags(struct amdgpu_device *adev, struct amdgpu_vm *vm,
++			  struct amdgpu_trap_obj *trap_obj, u64 mask,
++			  bool enabled, bool *changed)
+ {
++	size_t offset = AMDGPU_TRAP_FLAGS_INDEX * sizeof(u64);
+ 	struct iosys_map map;
++	u64 flags, old;
+ 	int r;
+ 
+ 	if (!amdgpu_trap_is_enabled(adev))
+@@ -754,7 +756,12 @@ int amdgpu_trap_set_trap_debug_flag(struct amdgpu_device *adev,
+ 	if (!vm || !trap_obj || !trap_obj->tma_bo)
+ 		return -EINVAL;
+ 
+-	r = amdgpu_bo_reserve(vm->root.bo, false);
++	/*
++	 * Clearing a flag is not interruptible: it is what a caller does when
++	 * it ends or undoes something, and a pending signal must not leave
++	 * the flag set behind its back.
++	 */
++	r = amdgpu_bo_reserve(vm->root.bo, !enabled);
+ 	if (r)
+ 		return r;
+ 
+@@ -762,9 +769,16 @@ int amdgpu_trap_set_trap_debug_flag(struct amdgpu_device *adev,
+ 	if (r)
+ 		goto out_unreserve;
+ 
+-	iosys_map_wr(&map, AMDGPU_TRAP_DEBUG_FLAG_INDEX * sizeof(u64),
+-		     u64, (u64)enabled);
++	/*
++	 * Only change the bits in @mask: the word is shared by the users of
++	 * the trap handler. The reservation of the VM root serializes them.
++	 */
++	old = iosys_map_rd(&map, offset, u64);
++	flags = enabled ? old | mask : old & ~mask;
++	iosys_map_wr(&map, offset, u64, flags);
+ 	dma_wmb();
++	if (changed)
++		*changed = flags != old;
+ 
+ 	ttm_bo_vunmap(&trap_obj->tma_bo->tbo, &map);
+ 
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_trap.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_trap.h
+index 516840c6fa40..8be2564f9edc 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_trap.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_trap.h
+@@ -161,9 +161,30 @@ int amdgpu_trap_vm_clear_l2_trap(struct amdgpu_device *adev,
+ 				 struct amdgpu_vm *vm,
+ 				 struct amdgpu_trap_obj *trap_obj);
+ 
+-int amdgpu_trap_set_trap_debug_flag(struct amdgpu_device *adev,
+-				    struct amdgpu_vm *vm,
+-				    struct amdgpu_trap_obj *trap_obj,
+-				    bool enabled);
++/*
++ * The bits of the flag word in the first-level TMA. The trap handler reads
++ * them to know what it is to do for the waves of the GPUVM.
++ */
++#define AMDGPU_TRAP_FLAG_DEBUG			BIT_ULL(0)
++#define AMDGPU_TRAP_FLAG_PCS_HOSTTRAP		BIT_ULL(1)
++
++/**
++ * amdgpu_trap_set_flags - set or clear flags of the trap handler
++ * @adev: AMDGPU device
++ * @vm: GPUVM owning the first-level trap state
++ * @trap_obj: first-level trap object
++ * @mask: the AMDGPU_TRAP_FLAG_* bits to change
++ * @enabled: set the bits if true, clear them if false
++ * @changed: if not NULL, returns whether a bit was changed
++ *
++ * Changes the bits in @mask of the flag word in the per-GPUVM first-level
++ * TMA and leaves the other bits as they are. May sleep. Setting flags can
++ * be interrupted by a signal, clearing them cannot.
++ *
++ * Return: 0 on success or a negative error code on failure.
++ */
++int amdgpu_trap_set_flags(struct amdgpu_device *adev, struct amdgpu_vm *vm,
++			  struct amdgpu_trap_obj *trap_obj, u64 mask,
++			  bool enabled, bool *changed);
+ 
+ #endif
 -- 
 2.56.1
 
