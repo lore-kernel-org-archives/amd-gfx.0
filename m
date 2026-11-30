@@ -2,43 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16181606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2399D606A334
 	for <amd-gfx@archiver.kernel.org>; Mon, 30 Nov 2026 13:31:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=wdNRaFqB
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=5G0EdX+H
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 845DF10E047;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8CCA910EFF9;
 	Mon, 30 Nov 2026 13:31:53 +0000 (UTC)
-Received: from SN4PR0501CU005.outbound.protection.outlook.com
- (mail-southcentralusazon11011015.outbound.protection.outlook.com
- [40.93.194.15])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 60A9E10EFDD
- for <amd-gfx@lists.freedesktop.org>; Mon, 30 Nov 2026 13:31:43 +0000 (UTC)
+Received: from BL0PR03CU003.outbound.protection.outlook.com
+ (mail-eastusazon11012021.outbound.protection.outlook.com [52.101.53.21])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DB8FB10EFF9
+ for <amd-gfx@lists.freedesktop.org>; Mon, 30 Nov 2026 13:31:44 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=AJWecTb+aqrqAXdfyWo4IM1Ok6elErC0ePapDzVy2trnYoSplz/1Qu9SDdnQEEcQpwz8ZZ9NcpaRxKkGVUYCNYgBwH6KepD1lRXBD+Ze1vove7cXz1psdXT6DuenhXp9KrLf5qZZuoWaLzQDz5yvDLAvuA4PmStPQNgH6O0YIDl9QEyWAd4ll/ySarI0585MASepYwus3UNkVNBuDjAtT9RxSkIlGYx1njCbARaot2pgTiCUmp0SO/amf36ylFXMcmvWdheuDIOm9w2+/ii5rZaO/I9rVbUTxDiMqMzFE5HGhfcto5ZiusHysFSbRDOBmHMwxHCP+cGm/awImovgAQ==
+ b=XMJ8ZV9P15nLXSFVVyz6GJf0Om0AcrMY961Zp9parZ48Em7y5DyeWArtad5YCAiMnXbPdmu79UV9+E+RmTZ2OlgPQ6YjMyvozD/5XaxJXW021/nzvtRnov6g5OuESloTgLLpbGkqB7Oqbb4+DhQB0nI0TlPFm8ywjOAmEDy1oiUT5IdcMrOjMghGRiDB+bX7u2DgXEHJjzKjY1WdBMisDujQg5Rjs/zb+y8U1XXbfSOSLBHunP4zQSU+Q3iE+CEHEwrDE1huu+Vd/XL+qPr8mT60dHsgQpeNfa0THB769Hs2xcMci3XGucnhHc37MoKYdblrLTVns4raXj51riwmcQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=LsM+TPwtZGFgz81oCATT9UhyFlKii1MlIUOZE5IJ21s=;
- b=fj0nkj3VsxTqV8Tsf+CLbYV3+RnugMqgmG4Z6V5Ook+QMp6OXP6aT/2KzdnDS0LvDbWb6Ka9XKEnMgmPZddEdpyd7U26Tu1kwOBL2HfKqRLE4MaQXhSO6zb4RV764e4yANy87DYEnTGQsPxDKIGt8vCnBR1wNh6lxx1j04ErzdR3ASBXEmnMsqidB2nDmuphD7QjlIF7w8puc4CVfoDGJATsGnyAQWavbF+TV6FrSjw26KUNNEEiis/WynGPqI6AJF7D4/63ND8o9c5YmaY1fgnG4fFkWp70xmUc//u7cvFIvMT7enNU5oDGmWaUCgbpeQRgaH4jaNT4WUJSTu2n8A==
+ bh=w4OAt77ass8vPWI3nLXA5FBlIMu7+/G4hHvRweGpEDU=;
+ b=GVQIqn9U1OtSVURlg9c4UreCU1ShkaJmUPfFcXmBBTcZSiFJm7jMLR2X+63RtO2AgXN3zO0jKGNrStsjPQHwsqmGidbO0YzfxEZ84Di9p/6akGMOQ1EePwgobjmZ8aCsQLwTc2hzsRQI8xJocfpASE2MptEbd8toZP4Uky7cBbl6CzSBfYt/1vbvNPi2DXvW4P0Om8uRdqpcV+e7GoyIY4YNKXlZPH0HWUIZNrubuabgv1mC9tsPsggikJ5AHuOWz4ed9U1rb4pGs9N/VowXLOQZ9Hx5gngebu10Jr2r24U7HywtZAYlbaGf4nNniJoi040ICzlEJ2EBwtCbi/AmqA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=LsM+TPwtZGFgz81oCATT9UhyFlKii1MlIUOZE5IJ21s=;
- b=wdNRaFqB8Ng7dk+ikGkjQlh1dKPfNpSOhdU4wT+6fOGiNPHyRuxsynP9y158899+sOYJrgPhWM7byD/8rCnLRynbgYbleBCsemoPhN8jUngKMC5X4MeNhJezyzRX8h9Clp9qns1CxkOztMq+yY20kqRK78PtS2dLC4P4nQv8prI=
-Received: from SJ0PR05CA0133.namprd05.prod.outlook.com (2603:10b6:a03:33d::18)
- by DS4PR12MB9586.namprd12.prod.outlook.com (2603:10b6:8:27e::8) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Mon, 30 Nov
- 2026 13:31:39 +0000
-Received: from SJ5PEPF00000207.namprd05.prod.outlook.com
- (2603:10b6:a03:33d:cafe::d) by SJ0PR05CA0133.outlook.office365.com
- (2603:10b6:a03:33d::18) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.5 via Frontend Transport; Mon, 30
- Nov 2026 13:31:39 +0000
+ bh=w4OAt77ass8vPWI3nLXA5FBlIMu7+/G4hHvRweGpEDU=;
+ b=5G0EdX+HtmEI1L0Zrg+gnpa9iJQFZaYA3thllqRWlLUdiZjAwYI/azLcxY98pQFJ36IIrKrstxZKU3Osj+g6ITt7e9HXBtyWf0unSB0PkwlinkL0JxXvvDdD8+HcaAY1FSodEcEgaub8AmMjNlumUPaRFBs/KddAMhgfx7Lp/7A=
+Received: from SJ0PR03CA0293.namprd03.prod.outlook.com (2603:10b6:a03:39e::28)
+ by BY5PR12MB4259.namprd12.prod.outlook.com (2603:10b6:a03:202::17)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 30 Nov
+ 2026 13:31:40 +0000
+Received: from SJ5PEPF00000206.namprd05.prod.outlook.com
+ (2603:10b6:a03:39e:cafe::6d) by SJ0PR03CA0293.outlook.office365.com
+ (2603:10b6:a03:39e::28) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Mon,
+ 30 Nov 2026 13:31:40 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com;
  dkim=none (message not signed)
@@ -47,20 +46,20 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
  client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
 Received: from satlexmb07.amd.com (165.204.84.17) by
- SJ5PEPF00000207.mail.protection.outlook.com (10.167.244.40) with Microsoft
+ SJ5PEPF00000206.mail.protection.outlook.com (10.167.244.39) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Mon, 30 Nov 2026 13:31:38 +0000
+ 15.21.688.5 via Frontend Transport; Mon, 30 Nov 2026 13:31:39 +0000
 Received: from jz-tester2.amd.com (10.180.168.240) by satlexmb07.amd.com
  (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 30 Nov
- 2026 07:31:38 -0600
+ 2026 07:31:39 -0600
 From: James Zhu <James.Zhu@amd.com>
 To: <amd-gfx@lists.freedesktop.org>
 CC: <alexander.deucher@amd.com>, <christian.koenig@amd.com>,
  <vladimir.indic@amd.com>, <jamesz@amd.com>
-Subject: [PATCH 12/28] drm/amdgpu: stop profiler features after a GPU reset
-Date: Mon, 30 Nov 2026 08:31:01 -0500
-Message-ID: <20261130133117.3281156-13-James.Zhu@amd.com>
+Subject: [PATCH 15/28] drm/amdgpu: add a helper for the GFX instances of an XCP
+Date: Mon, 30 Nov 2026 08:31:04 -0500
+Message-ID: <20261130133117.3281156-16-James.Zhu@amd.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261130133117.3281156-1-James.Zhu@amd.com>
 References: <20261130133117.3281156-1-James.Zhu@amd.com>
@@ -72,29 +71,29 @@ X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
  (10.181.42.216)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ5PEPF00000207:EE_|DS4PR12MB9586:EE_
-X-MS-Office365-Filtering-Correlation-Id: cf188539-97a2-475a-ead2-08df4ee64349
+X-MS-TrafficTypeDiagnostic: SJ5PEPF00000206:EE_|BY5PR12MB4259:EE_
+X-MS-Office365-Filtering-Correlation-Id: 81648c82-a60f-4b39-4233-08df4ee64409
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|82310400026|1800799024|23010399003|36860700016|376014|22082099003|18002099003|11063799006|5023799004|10067099003|56012099006|261026121527099003|261102123227099003|261026140227099003|261022105027099003|261021123027099003|261021121427099003|261022075727099003|261009223027099003|261028144727099003;
-X-Microsoft-Antispam-Message-Info: RtDJJ8gWqG6hqakDF+mFTBLd+uavUl7gDcwfgr3wLeB6lyDJhuH4pvE5q8/sw/qeN0h2kJPOr6IESA+9CSrXF+s3ug0ULo/ef2yKoz0V8g+ck+xsL6RspKDtDBHyXym/vVYArAJcJchnWcOeArpmdgJcpdHAtqfjja+N0nwA44usC/XAsymRcgUg9837pz9lc403sfv0ys1z9HS5XrAbZ74LCioS/JyjYVeCOCrltZ6xss2ghdw3xMhrTu74Hap+tc6VaKyLIEIFY3sIfehdlMp1p/R3zs+KDeGv/tlHn/kX3qCNKb5Z1fiwsk4by20eyk1ARUhJTmHa2dmu2Y9hA+V3ZD9HtUCZ6y0OWk5wBh/DAEhKvn2TkhSAxm9ZLJivnz7Mh22JanClqjz/a2MzrwN1S6EMwnqnDunHeM36S5KB7Jhg6vDjUNz5i82/SmufIxZmOzbv+v4bYfdTV88X50LWqN4N+ryUFUXO9cuk4BQWxqp+TKYshpgxJTq4PeWxC6NNls+zWJjnWV9TrQOjXXuQMPaYnvGUCVPpShsaOlZhbPDiWueP84ucqY2oiSgMZyWO6wqen8mu5sSy7DXkoSlLrfH9SC8X0mfj/m3gKWyEV8SSJ+5qTQlGC+oxOydBR87l94uQk64aHnErtleIdAfQrMtlBdNwCe3590tLWJdMB5YaH6T9u8hJdnFZ+SlxlsFolsYUJZxuiXYy2drLDQ==
+ ARA:13230040|23010399003|82310400026|36860700016|1800799024|376014|11063799006|261009223027099003|22082099003|18002099003|10067099003|56012099006|261102123227099003|261026140227099003|261028144727099003|261022105027099003|261021121427099003;
+X-Microsoft-Antispam-Message-Info: 0fL1QdN+J/7X1TIbFpYLiD4eEK81+ogwUmqc4hFQ4VtRe3Jw0cWM2LvH0uWDsRfY8kDWgXM9lZzXjtCACTZGKBB5vSRmQX7jC/IHg9kg/axRKIC1shUoEtcrcmXgn77hnPfFAbZbt2fJluzq5rImKWmXfL7Yy4VrPIp1neoZisrKLWDMdjLNYR5Jx8reXVUyUynbd6FwqkZc3EHqHT8SSswqkQ4k9KMJH1yq/dtF2MyooJdL7cgA2q8DtPjbAVIyrhNcp0/WXOZV2TTj2xbKDPJiQaPNzr8ghaxn6GvWLobm/VfH/+yjDKltcKABOuLuPeVT/q/eJdS4QSORUBjIUwEU/CdwvLjv5omP1YVD417ZUJMi7bVROKYFAxmSMNn7RK/PGYp8nyf0uyhTj8b6mc7tWrtIu5DX2LgaNGaSCyACZGfVehS6f8qIa1F6JdZIbru/2dz/ijO37Kz7lGfFdBTTNcLQm3gQ7ntmbPSuf+6LlabO09iDXJTfeP/6cd1yzBZ5FVMhEAdewEF0xZqh6hpB0OK4A1HErkm1RINY/z1mal899BmiRKAnFjKrvNAK4M31OT5fsTKO1Zu3KHYrh2sXaOdg68dxQtddwXi/YCCV942NLkCgUCfMsiorYOaD45vShNznCIjnxGuTVONH9U9XsPaZLYbJhIzqistMIsrWqMiXx/0NN5R1sQfu7XGP+95FxnuUfI6wK4nTjjkrnQ==
 X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:satlexmb07.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(82310400026)(1800799024)(23010399003)(36860700016)(376014)(22082099003)(18002099003)(11063799006)(5023799004)(10067099003)(56012099006)(261026121527099003)(261102123227099003)(261026140227099003)(261022105027099003)(261021123027099003)(261021121427099003)(261022075727099003)(261009223027099003)(261028144727099003);
+ SFS:(13230040)(23010399003)(82310400026)(36860700016)(1800799024)(376014)(11063799006)(261009223027099003)(22082099003)(18002099003)(10067099003)(56012099006)(261102123227099003)(261026140227099003)(261028144727099003)(261022105027099003)(261021121427099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: 2Y4aW1qcL/+q7xr+V66V6GzvNfa1sV4kvkUrYdcvn5Z918Ocv6g1oW/I73rydBU/SuiWfKD0m/8LOCprtoyhPvlxiRCleILARJOtLu1o9wkBSNCYr63NGeIVjdKU5CzwqY+l5eWxA//G20mx0zEyxBvBYlawXb/b5t/aXaogNLpIm6+XUqCgXjcsduIpdXolt6DOmfP6n6hX5czXIu4oYXETajvxgfEvZ8+VGdrIVU2WuiHenX90Y1Scb5//abvylL6qMLDGlABwF+0evfRDvVoIxlmspqKKrUj4zrWo7NebJvqgURJF3SFSkPnT9lQXrCO5P7/QN+TvIG5lALR78VHGd64ziXlQTioDVcLa2KTZqKpRMXVsNkoK24KyYnCi9L7slCkQcAvQoBzRhi+3ZFAJwaHYhps/vtCZctv/yppzw07f0AMQSTFk249c1Ff7
+X-MS-Exchange-AntiSpam-MessageData-0: tEqsl9F6iXCOl9BPjKx1JwwWfP823tNriMTRsxLXUUW9Cvx+8s9EkZhR1+RVAeiSeuAEDI1rXSK5tWDoqa6CYzGtUr0mw1ynbEPTRpAL2DICtbpm46hErGuBAmB05AC4T/GktSUCy8+Hdixi7uKHLGnrve0/WjypwinVzYe9wQFw8vU6b1POmszVSR+mzXtlB9OX9eXLBEUBCzE/za8d3rgkOraNgGiBGhttfhnm1ztPedu9Lob7zxIhq3F+VBEWcuNAFoD8O5UsvfIkRGKXaiLGAN5fWl198dce21gcKaYrlh7m4BNhfLzVcIahpjXghj+BFRhBiFeVdwvKdMIsWL97gTstcsKzmIx3bJBHIAHh4DA5PodYjeAygSq64mzlKrnrdlOy34Sw8TOdT6ggCxO975QKu0bS9XOELVGi+okpIX0RC1H7eKk0vYBQr5VP
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 13:31:38.7556 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: cf188539-97a2-475a-ead2-08df4ee64349
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 13:31:39.9811 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 81648c82-a60f-4b39-4233-08df4ee64409
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
  Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: SJ5PEPF00000207.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthSource: SJ5PEPF00000206.namprd05.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS4PR12MB9586
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BY5PR12MB4259
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -112,206 +111,89 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A GPU reset clears what a profiler feature programmed into the
-hardware. The feature has to know, or it keeps believing that it is
-running.
+A profiler feature that works on the GFX instances of its XCP has to
+know which they are. Add amdgpu_profiler_xcp_gfx_inst_mask() for that.
 
-Call hw_fini from amdgpu_device_asic_reset() after a reset, also one
-that failed, with the reset domain still held for write and with
-hw_accessible false: the feature only brings its state in line. It is
-not restarted. A recovery that bails out before the reset, or ends
-without resetting the ASIC, calls no hw_fini.
-
-A feature's ioctls can run during a reset. Add helpers for that and
-document the rules:
-- amdgpu_profiler_hw_trylock(), for an op that starts or uses the
-  hardware: under the feature's lock, it takes the reset domain for
-  read with a trylock and checks that the device is not suspended;
-- amdgpu_profiler_hw_enter(), for a kernel thread: the same, inside
-  drm_dev_enter();
-- amdgpu_profiler_hw_unlock() and amdgpu_profiler_hw_exit() end them.
+The mask holds logical instance numbers. A GPU without partitions has
+all its GFX instances in XCP 0. An XCP that is not valid in the current
+partition mode or has no usable GFX instance fails with -ENODEV. The
+mask is read under the lock of the XCP manager; a later change of the
+partition mode is not followed.
 
 Signed-off-by: James Zhu <James.Zhu@amd.com>
 Assisted-by: Claude:claude-fable-5-2 checkpatch
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_device.c   |  7 ++
- drivers/gpu/drm/amd/amdgpu/amdgpu_profiler.c | 82 ++++++++++++++++++++
- drivers/gpu/drm/amd/amdgpu/amdgpu_profiler.h | 33 ++++++--
- 3 files changed, 114 insertions(+), 8 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_profiler.c | 44 ++++++++++++++++++++
+ drivers/gpu/drm/amd/amdgpu/amdgpu_profiler.h |  2 +
+ 2 files changed, 46 insertions(+)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-index 5d086ac46113..787675062937 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-@@ -5785,6 +5785,13 @@ static int amdgpu_device_asic_reset(struct amdgpu_device *adev,
- 		 * in before drm_sched_start.
- 		 */
- 		amdgpu_device_stop_pending_resets(tmp_adev);
-+
-+		/*
-+		 * Also after a failed reset: the device is not usable then.
-+		 * A recovery that bails out before the reset, or ends without
-+		 * re-initializing the ASIC, does not get here.
-+		 */
-+		amdgpu_profiler_post_reset(tmp_adev);
- 	}
- 
- 	return r;
 diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_profiler.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_profiler.c
-index 28b74fc54199..638f1927dd19 100644
+index e44bcdf45b68..b913b9d4497c 100644
 --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_profiler.c
 +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_profiler.c
-@@ -338,6 +338,88 @@ void amdgpu_profiler_suspend(struct amdgpu_device *adev)
- 	amdgpu_profiler_stop_features(adev, true, "suspend");
+@@ -275,6 +275,50 @@ int amdgpu_profiler_feature_setup(struct amdgpu_profiler_xcp_mgr *prof_xcp_mgr,
+ 	return ret;
  }
  
-+/*
-+ * Called after a GPU reset, also one that failed, with the reset domain held
-+ * for write. The hardware was reset or is not usable, so the features only
-+ * bring their own state in line.
-+ */
-+void amdgpu_profiler_post_reset(struct amdgpu_device *adev)
-+{
-+	amdgpu_profiler_stop_features(adev, false, "reset");
-+}
-+
 +/**
-+ * amdgpu_profiler_hw_trylock - get access to the hardware for an op
-+ * @adev: the device
++ * amdgpu_profiler_xcp_gfx_inst_mask - the GFX instances of an XCP
++ * @prof_xcp_mgr: the XCP
++ * @inst_mask: where to return the mask
 + *
-+ * Called by an op of a feature with the feature's lock held. It cannot wait
-+ * for the reset domain there: a GPU reset holds it while hw_fini takes the
-+ * feature's lock.
++ * The mask holds logical instance numbers, which run over the whole device
++ * from 0 without gaps, also when XCCs are harvested. It is the one of the
++ * partition mode at the time of the call. Takes the lock of the XCP manager.
 + *
-+ * Return: true if the hardware may be accessed until
-+ * amdgpu_profiler_hw_unlock(); false, with nothing held, during a GPU reset
-+ * and while the device is suspended.
++ * Return: 0 on success, -ENODEV if the XCP is not valid or has no usable GFX
++ * instance.
 + */
-+bool amdgpu_profiler_hw_trylock(struct amdgpu_device *adev)
++int amdgpu_profiler_xcp_gfx_inst_mask(struct amdgpu_profiler_xcp_mgr *prof_xcp_mgr,
++				      u32 *inst_mask)
 +{
-+	if (!down_read_trylock(&adev->reset_domain->sem))
-+		return false;
++	struct amdgpu_device *adev = prof_xcp_mgr->adev;
++	u32 mask;
 +
-+	/* Set before hw_fini is called on suspend */
-+	if (READ_ONCE(adev->in_suspend)) {
-+		up_read(&adev->reset_domain->sem);
-+		return false;
++	if (adev->xcp_mgr) {
++		struct amdgpu_xcp *xcp =
++			&adev->xcp_mgr->xcp[prof_xcp_mgr->xcp_id];
++		int ret;
++
++		/* A partition switch changes the XCPs under this lock */
++		mutex_lock(&adev->xcp_mgr->xcp_lock);
++		ret = amdgpu_xcp_get_inst_details(xcp, AMDGPU_XCP_GFX, &mask);
++		mutex_unlock(&adev->xcp_mgr->xcp_lock);
++		if (ret)
++			return -ENODEV;
++	} else {
++		u32 num_xcc = NUM_XCC(adev->gfx.xcc_mask);
++
++		mask = num_xcc ? GENMASK(num_xcc - 1, 0) : 0;
 +	}
 +
-+	return true;
++	/* No instance, or more than there can be */
++	if (!mask || (mask & ~GENMASK(AMDGPU_MAX_GC_INSTANCES - 1, 0)))
++		return -ENODEV;
++
++	*inst_mask = mask;
++
++	return 0;
 +}
 +
-+/**
-+ * amdgpu_profiler_hw_unlock - give up the hardware access of an op
-+ * @adev: the device
-+ *
-+ * Ends what amdgpu_profiler_hw_trylock() began.
-+ */
-+void amdgpu_profiler_hw_unlock(struct amdgpu_device *adev)
-+{
-+	up_read(&adev->reset_domain->sem);
-+}
-+
-+/**
-+ * amdgpu_profiler_hw_enter - get access to the hardware for a thread
-+ * @adev: the device
-+ * @idx: where to keep the index for amdgpu_profiler_hw_exit()
-+ *
-+ * For a kernel thread of a feature: amdgpu_profiler_hw_trylock() inside
-+ * drm_dev_enter(). To be held around hardware accesses only, not waits.
-+ *
-+ * Return: true if the hardware may be accessed until
-+ * amdgpu_profiler_hw_exit(); false, with nothing held, otherwise.
-+ */
-+bool amdgpu_profiler_hw_enter(struct amdgpu_device *adev, int *idx)
-+{
-+	if (!drm_dev_enter(adev_to_drm(adev), idx))
-+		return false;
-+
-+	if (!amdgpu_profiler_hw_trylock(adev)) {
-+		drm_dev_exit(*idx);
-+		return false;
-+	}
-+
-+	return true;
-+}
-+
-+/**
-+ * amdgpu_profiler_hw_exit - end what amdgpu_profiler_hw_enter() began
-+ * @adev: the device
-+ * @idx: the index amdgpu_profiler_hw_enter() stored
-+ */
-+void amdgpu_profiler_hw_exit(struct amdgpu_device *adev, int idx)
-+{
-+	amdgpu_profiler_hw_unlock(adev);
-+	drm_dev_exit(idx);
-+}
-+
- /*
-  * Called first thing in amdgpu_device_fini_sw(), after all files are closed
-  * and before the IP blocks and the memory manager are torn down.
+ /* Called once from amdgpu_device_init(), before any file can be opened */
+ void amdgpu_profiler_device_init(struct amdgpu_device *adev)
+ {
 diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_profiler.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_profiler.h
-index 9c9e1ef59fe9..6c07ad42d160 100644
+index 785867d280f3..7ac263799184 100644
 --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_profiler.h
 +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_profiler.h
-@@ -55,9 +55,13 @@ enum amdgpu_profiler_feature {
-  *        does not support the feature.
-  * @hw_fini: stop the feature on the XCP for all files. Nothing is restarted
-  *           later. Called on device removal and suspend (@hw_accessible true
-- *           unless the device was surprise removed). Can be called repeatedly,
-- *           and concurrently with itself and with the feature's ops. Returns
-- *           true if something was running; the framework logs that.
-+ *           unless the device was surprise removed) and after a GPU reset
-+ *           (@hw_accessible false: the hardware was reset or is not usable).
-+ *           Can be called repeatedly, and concurrently with itself and with the
-+ *           feature's ops. Returns true if something was running; the framework
-+ *           logs that. After a reset the reset domain is held for write: it
-+ *           must not call the amdgpu_profiler_hw_*lock() or
-+ *           amdgpu_profiler_hw_enter() helpers.
-  * @fini: free the per-XCP software state at device teardown. Must not touch the
-  *        hardware. If @hw_fini never ran, as after a failed probe, it also
-  *        stops the feature's thread and drops its runtime PM references.
-@@ -72,15 +76,23 @@ enum amdgpu_profiler_feature {
-  *   using the feature, under the feature's lock.
-  * - Hold one runtime PM reference per thing that is started. Take it before
-  *   the feature's lock and drop it with an asynchronous put.
-+ * - What @hw_fini cannot reset under these rules is reset by the stop op.
-  *
-  * Hardware access
-- * - An op that starts or uses the hardware checks adev->in_suspend under the
-- *   feature's lock, and fails if it is set.
-+ * - An op that starts or uses the hardware calls amdgpu_profiler_hw_trylock()
-+ *   under the feature's lock, and fails if that returns false: a GPU reset or
-+ *   a suspend is in progress.
-+ * - A kernel thread accesses the hardware only inside
-+ *   amdgpu_profiler_hw_enter(), and never sets up or restores hardware state
-+ *   itself.
-  *
-  * Locking
-- * - Order: drm_dev_enter(), the setup lock, the feature's lock. The framework
-- *   only takes the setup lock, around @init; a feature protects its state
-- *   with its own lock.
-+ * - Order: drm_dev_enter(), the setup lock, the reset domain, the feature's
-+ *   lock. The framework only takes the setup lock, around @init; a feature
-+ *   protects its state with its own lock.
-+ * - With the feature's lock or the reset domain held: no memory allocation,
-+ *   no BO reservation, no access to user memory, no unbounded wait for the
-+ *   GPU, no wait for the reset domain.
-  * - The kernel thread never takes the feature's lock and never exits by
-  *   itself. It is created before the lock is taken and stopped with
-  *   kthread_stop() under it.
-@@ -125,6 +137,11 @@ int amdgpu_profiler_ioctl(struct drm_device *dev, void *data, struct drm_file *f
- void amdgpu_profiler_device_init(struct amdgpu_device *adev);
- void amdgpu_profiler_device_fini_hw(struct amdgpu_device *adev);
- void amdgpu_profiler_suspend(struct amdgpu_device *adev);
-+void amdgpu_profiler_post_reset(struct amdgpu_device *adev);
-+bool amdgpu_profiler_hw_trylock(struct amdgpu_device *adev);
-+void amdgpu_profiler_hw_unlock(struct amdgpu_device *adev);
-+bool amdgpu_profiler_hw_enter(struct amdgpu_device *adev, int *idx);
-+void amdgpu_profiler_hw_exit(struct amdgpu_device *adev, int idx);
- void amdgpu_profiler_device_fini(struct amdgpu_device *adev);
- void amdgpu_profiler_mgr_init(struct drm_file *filp);
+@@ -160,5 +160,7 @@ void amdgpu_profiler_mgr_init(struct drm_file *filp);
+ void amdgpu_profiler_mgr_fini(struct drm_file *filp);
  int amdgpu_profiler_feature_setup(struct amdgpu_profiler_xcp_mgr *prof_xcp_mgr,
+ 				  enum amdgpu_profiler_feature feature);
++int amdgpu_profiler_xcp_gfx_inst_mask(struct amdgpu_profiler_xcp_mgr *prof_xcp_mgr,
++				      u32 *inst_mask);
+ 
+ #endif /* __AMDGPU_PROFILER_H__ */
 -- 
 2.56.1
 
