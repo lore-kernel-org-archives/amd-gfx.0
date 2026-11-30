@@ -2,42 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86851606A320
-	for <amd-gfx@archiver.kernel.org>; Mon, 30 Nov 2026 13:32:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 084C6606A327
+	for <amd-gfx@archiver.kernel.org>; Mon, 30 Nov 2026 13:32:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=SEJX54Aw
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=s59dMK+t
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1265710F013;
-	Mon, 30 Nov 2026 13:31:59 +0000 (UTC)
-Received: from SJ2PR03CU001.outbound.protection.outlook.com
- (mail-westusazon11012023.outbound.protection.outlook.com [52.101.43.23])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A55C010F01A
- for <amd-gfx@lists.freedesktop.org>; Mon, 30 Nov 2026 13:31:47 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9E10E10EDA4;
+	Mon, 30 Nov 2026 13:32:04 +0000 (UTC)
+Received: from CH4PR04CU002.outbound.protection.outlook.com
+ (mail-northcentralusazon11013052.outbound.protection.outlook.com
+ [40.107.201.52])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0B50010EDA4
+ for <amd-gfx@lists.freedesktop.org>; Mon, 30 Nov 2026 13:31:55 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=f/Bl5XPOIzkXa04CWOkGqS078cqIYzIlZCwVwR0QglPKU/EOD0/102/19+7Pl/qH9ezW9o8cOdThXV7hpvsJMB6sBOsT2RSLpF+TgAT/4JRlJtLYYPqUl9lFm+fDOAiqub391ShFZRHdjQh+VNZOInOtzId+7WWeBzJO9fWJ9brXq5V09J6PvgakXcPuHjFD8n1t0EyDAio7pFuRIiWl0auCgLuz9tP2CPpDw9OXa+yT+AZ5AdI/+FHBVNXOusJsoqJGSaS+ek6hEn8q8Du7cISrqDGuA5gLmWokxYdT70kyzOqAo5hRUv1xsr9qA6MjHLmr4Z8hjwiuqnQtJbe7Tg==
+ b=PJj5GAmRhwsdQ2gLR+rUzsYN9NHQntCnjBPijwI6wLrv6NlR05hfV+qgk/ekQzLrZeogdt9seyDFkeKHsGlNF2XBVO+IuGXPYYxw90XNWpIg+wjs5BcRbiglbizZYdaraY+5/ui3ZmSJmMphC5pPPcLh9mqwhc0QcqkMJZaj4/Ew6SRMVwrOVR33A0tnD39b2fUARPfOjqiC0pJbqkH+pC17PEcJK0OhZn1wXTy1Re/ua1l03d5lq0zVKDAfxh3BgVlkFemghA7R3SrwP3GY7y2Roy2Ty3/1Y4PncRDRw5a/cq0iCDXVqSQ0fgqW/7H8MqvGRYr5C6vIot1lKuqt3w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=u9xYWCfcJSWMKQgz9s8dJkYzGR/EtMrjng15896eE9U=;
- b=Z3lcUJ8+doY4amkAjUZaS5yQUF2tCi/WVdjUzH8UJ54l2jW19rbl8ESO8q4xvb2ICss1Qb21IcIRDtZPleZAuK3p3ODbtc9/h6rmUU9Bb1KXaYFIAsr9j4PRRRTPNjmX7h3lqW3flJWFijZac2P6ecdwdacI4cf5bHkwlxKIJcvzwSe+jrXDJeIt7U2fy6noZxWCckg9A2iXVqd2B5TtJs8/Sq3dkmrQLAUE7sajOBgPecSoVXVLYeCxdu5BxJMciM+vcBP3ijhWNsv8r3BjtvLqmZBW+w6CDUNtNNDFOM1h9OW4zjkBqhgPa3s7u194CwdxeT6BrNlksWnNJVZ91Q==
+ bh=M8++1N6Z3mfyckoFCXUzCrHnuUrUEalT+YQNgYUn/CA=;
+ b=EIq2qlQ5pPGtovm5SfwZ/XKsiMJJy7eqDEGKNc/Dcg+enMaXhpebQCN6Mo+tU3AnPGJKNdYnv5czJb0L6BvXhgEJcWeHCEcgwcTMYtiYQiOIpsBcdWGpFM2ICbClwU7/UAC8fRFfsq7YiX3+z3munjVWs0n/IwiGFfNKhh390u2ivsfiaypYLWvXODm+6hkMiLUJrLRPkNIc/8B8KHYE8/XLd1Y25Byw0vrLVUXFcFv13IZiuqaTaw1OfGRk4UoRtnP6rB4po94irVEMrLvD3hx7ZtYLxw9VAn32z2mSPxQZSC2Zzkg2aeWAQfh1ZKGJIBpQTQj4eqyVEKBal4QnXA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=u9xYWCfcJSWMKQgz9s8dJkYzGR/EtMrjng15896eE9U=;
- b=SEJX54AwG9fEOjLBp2IjmSG0CexhoCaGtuM0YwWM8FN8nZXVTuurFJUV/nAHYTMBDCYIYnORLUixmdPrD4ybva4qDjDwOhq7asD/H8wWy3HdM9GlMIb7K0bhBtNd7zSY1PyDPAcIxZYUsVfxMVqS59SKmOO7ETXT1hS1D56fZbI=
-Received: from PH7P220CA0149.NAMP220.PROD.OUTLOOK.COM (2603:10b6:510:327::19)
- by CH1PPF4CBE7339A.namprd12.prod.outlook.com
- (2603:10b6:61f:fc00::60e) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.10; Mon, 30 Nov
- 2026 13:31:41 +0000
-Received: from SJ5PEPF00000208.namprd05.prod.outlook.com
- (2603:10b6:510:327:cafe::23) by PH7P220CA0149.outlook.office365.com
- (2603:10b6:510:327::19) with Microsoft SMTP Server (version=TLS1_3,
+ bh=M8++1N6Z3mfyckoFCXUzCrHnuUrUEalT+YQNgYUn/CA=;
+ b=s59dMK+tk5TXQmj0OwXHWfLRdsFUUOkNh74XbipTr/2L0ni24a/Tu3wpKByRX3gT5PMO6FltTuPeQkAmPI5bsnxT5lKggovVXPQKR4VMQfqgta++Z2KKucxtcnGa9eTPpalunEtLUVQ39zOH+IjG2tWIaIdSzyqxd0oeiQ2R5Wo=
+Received: from BY5PR16CA0027.namprd16.prod.outlook.com (2603:10b6:a03:1a0::49)
+ by DS0PR12MB7970.namprd12.prod.outlook.com (2603:10b6:8:149::13) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 30 Nov
+ 2026 13:31:45 +0000
+Received: from SJ5PEPF00000205.namprd05.prod.outlook.com
+ (2603:10b6:a03:1a0:cafe::22) by BY5PR16CA0027.outlook.office365.com
+ (2603:10b6:a03:1a0::49) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Mon,
- 30 Nov 2026 13:31:41 +0000
+ 30 Nov 2026 13:31:44 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com;
  dkim=none (message not signed)
@@ -46,21 +47,20 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
  client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
 Received: from satlexmb07.amd.com (165.204.84.17) by
- SJ5PEPF00000208.mail.protection.outlook.com (10.167.244.41) with Microsoft
+ SJ5PEPF00000205.mail.protection.outlook.com (10.167.244.38) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Mon, 30 Nov 2026 13:31:41 +0000
+ 15.21.688.5 via Frontend Transport; Mon, 30 Nov 2026 13:31:44 +0000
 Received: from jz-tester2.amd.com (10.180.168.240) by satlexmb07.amd.com
  (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 30 Nov
- 2026 07:31:40 -0600
+ 2026 07:31:44 -0600
 From: James Zhu <James.Zhu@amd.com>
 To: <amd-gfx@lists.freedesktop.org>
 CC: <alexander.deucher@amd.com>, <christian.koenig@amd.com>,
  <vladimir.indic@amd.com>, <jamesz@amd.com>
-Subject: [PATCH 17/28] drm/amdgpu/uapi: add the PC sampling interface to the
- profiler
-Date: Mon, 30 Nov 2026 08:31:06 -0500
-Message-ID: <20261130133117.3281156-18-James.Zhu@amd.com>
+Subject: [PATCH 27/28] drm/amdgpu: add stochastic PC sampling
+Date: Mon, 30 Nov 2026 08:31:16 -0500
+Message-ID: <20261130133117.3281156-28-James.Zhu@amd.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261130133117.3281156-1-James.Zhu@amd.com>
 References: <20261130133117.3281156-1-James.Zhu@amd.com>
@@ -72,29 +72,29 @@ X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
  (10.181.42.216)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ5PEPF00000208:EE_|CH1PPF4CBE7339A:EE_
-X-MS-Office365-Filtering-Correlation-Id: f4256c14-5406-4831-1b79-08df4ee644be
+X-MS-TrafficTypeDiagnostic: SJ5PEPF00000205:EE_|DS0PR12MB7970:EE_
+X-MS-Office365-Filtering-Correlation-Id: 4776aaf1-50c2-4d8b-c755-08df4ee646f2
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|82310400026|36860700016|1800799024|23010399003|11063799006|6133799003|261009223027099003|22082099003|18002099003|3023799007|10067099003|56012099006|261028144727099003|261026140227099003|261026121527099003|261022105027099003|261022075727099003|261102123227099003|261021121427099003;
-X-Microsoft-Antispam-Message-Info: QHNooQN3JxlN/547zWxmnmG/V757XyadcUnzqfhG+mctESl+CepEFlRRpu2v5QuZP9+LWtk5IiVfxpcFE4JLyMjPgJz+nArngba7IDBJ2uPkJiT1jwui3kUK3UDeEQq0WOXz46/r1wsT+I92APGrY32zZTJJWRLUMCI/gccEdcvmxnNOgjmJ+dIj2d6iq9rbU7pbcN1+SWyyerYntp2FFdIN9xapApcxI1keurcHXuY5qp9xRFnUdDjYyNFfRBKz5m/nJ/udUrcBVjstDpAFqU+myVPEVRP7feP9zkZrOnenAhc81fiPp/5CDNZBiDbNQOIxg42mhzHf00dPD9yb+yx7CqwASy2udkJ9RHJBdmn5G917K235wiZpPY4wJXpZnI2ibLU75Hw+NL8ZLs9xJ3HM2cqj5i/GH0sL3c1ybe8gCmJPrVyF5++GMRbfmbMOKQLbp68HsAd1Du65/T5yuAMvqF9H4jwrY0yynTBQYmw6mZQowhzRgKfBfjj1HAl0ak3NjMzU1Ehv1VQRek2UbiBG2hAkePJU/MkQhhClXp7lP1jzJ4OmFkITENNaIYc1WvzQ88fn7XJzG9zMV6989Bm1PKe/usYky6b1lYfiU04hEo+hVvQ4tIv82KPszoLIW2pt94noJ2yGzDW+whxIleT1ebIOOMr4SMP3ZqcvgNtaKtU4gY1lYMFksxRHIGt5NEfsaHUZoJDfIXzx3qTLhg==
+ ARA:13230040|376014|82310400026|36860700016|1800799024|23010399003|11063799006|6133799003|261009221227099003|261009223027099003|22082099003|18002099003|10067099003|56012099006|261102123227099003|261028144727099003|261026140227099003|261021123027099003|261021121427099003|261022105027099003;
+X-Microsoft-Antispam-Message-Info: J6eNOjB0edP8oPyLO8taqs4dXHPMw5TF7H4A0nipL5wHV57/3jadCWvRIiRkrMy34BpHe78ZhyFfj/zoJsb9mHKFoWeWh7rByndJ7/sZJuHwjLBCHeeS44AaCzStuciVgilGJvLGePeJdyyn8O6bgVMdDObR5dB8uSjoUaXokq9S7wafbcIbIoS23Yuo1x5Z/wKz/Z6rjfB/h8x558sGdSxhfDJANcbZyBvgS0R/nJi83vXMVWm/Z0LMr87Bzb8CIfz7zAjmpIp2FHPp1a6bHsr4FfSo79w05gZ00/1dunSyxgpJpgus7D4rXVkf1sXN+xhg8WnhtgyAJmmQPgAYCTFZiMJXxnA7MBGJpvKY1sxV5uGyuTIouNBqKCYtPZnXrhRRJhmEw4X0p7IxN61ZF7CSUUA4CNOC6JiHZmE9L/3aM3DZvjbmqWNKmBKGvWuRBl3Z6yRPquiPyesRO1PFQ4713U85GIw27HSpNoreSnJuYPFRoQkH7kSuV2OppsaHiscf6Qo7Zf5al80SScQBmZrDWkm9DfyPureZL+H51iMUeilYu6mmcOR1NvbfhyprQ2qKIuHqVeXW3Az8J+jQWke54+mfEavj8EFc+nCed0elhxEjqeEbj4xLdAyjl06qqWxTx5IfWRY9kPYhuaGdfkTt7O4Q0xUKSIT7/7iDpsOI2eR7NwUoPvNWTFSfsrgeIz8pWZvLJTnW3eRw2E/fjQ==
 X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:satlexmb07.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(376014)(82310400026)(36860700016)(1800799024)(23010399003)(11063799006)(6133799003)(261009223027099003)(22082099003)(18002099003)(3023799007)(10067099003)(56012099006)(261028144727099003)(261026140227099003)(261026121527099003)(261022105027099003)(261022075727099003)(261102123227099003)(261021121427099003);
+ SFS:(13230040)(376014)(82310400026)(36860700016)(1800799024)(23010399003)(11063799006)(6133799003)(261009221227099003)(261009223027099003)(22082099003)(18002099003)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261026140227099003)(261021123027099003)(261021121427099003)(261022105027099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: Nj3MgEcfKVPJRVA1fzZftDZJ8NT4BM2IA3YZd8TGJIoyeUjenVv90DWOoM/sNnSaz6ayb4gCys/gHsO9dpLkXLxHMmFWpDzmjODuF7/n+W7PMobDTI08kM1STPtD2MLEKPzOCVHd01S+4mhCMjkv/cXZzUPE6x+uaz/o7qLGhl78N8VcolxSTGIUZ7b7ozbwD6xgYrdymQQ0R0hYrDxxP2m7z6+Lkt0Mj9rCHjgZ3+su8zT3xXqDMeUZPVzBNITyev3I6wi5ydTbyv1Xv/I0U3K+vxLX3CaBNc13yOlrD3loSAxqA29LTPQ+/jXTzp78lC7EzzGegeo6LtasQJufKzM3MLyv/fhA3uOJO3NDeAFAFlHegzUtHqsfbqb3TNc6Ti+U5BjK6DGDWr/XP13vQkO7aQ+Or57MrsdmbHX+tIiJdkwE5QGTQqoyK4dl3+zP
+X-MS-Exchange-AntiSpam-MessageData-0: 6G4qGNhRFF19dTB2jTL460gMZMsxkbbGIMlq6xFjH2T9vEgNYTC/tkuONIAcdMToacaAunR5byaJ9GOMnStL4BiOEX3n03Vj+jVYv2ZM064JDAq1vC16dFHn8+qQv2sMlpBMdqA4y5FslG9ofAFHreoOH3ap4uDfuUj5f+G3DIAfpdX0hSqYPhUE3EIwBVIhlTWMWkQ3GLA4FDZwGzVKfzNL09AckC8l1zhR9m0PR8wZAVULUz/VvubAwfQw+tYr1nA3sdmdDXQ03k/zeooiW+7pgNO2i3csLDoHU+iFrTgiO6Whxv2diaDJVLN5BIMi/6tonnMBTaRoqIbB8kYJsBBlBpz7+Oa9/4+eg5VrI/lRIgdjpNn62pv26ujTlPjNFuvfTotLFSEbknjwx4bnsTRLRhEC8wXCTAEKiK1nTYlCe+5vARbQcJ3olmWS2F3R
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 13:31:41.1411 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: f4256c14-5406-4831-1b79-08df4ee644be
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 13:31:44.8630 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4776aaf1-50c2-4d8b-c755-08df4ee646f2
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
  Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: SJ5PEPF00000208.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthSource: SJ5PEPF00000205.namprd05.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH1PPF4CBE7339A
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB7970
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -112,187 +112,429 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-PC sampling samples the program counter of the shaders a file runs on
-a partition. Add its interface as a new op of the profiler ioctl,
-AMDGPU_PROFILER_OP_PCS, with struct drm_amdgpu_pcs_args as its
-arguments:
-- AMDGPU_PCS_OP_QUERY_CAPABILITIES returns the sampling formats the
-  device supports and the version of the PC sampling interface;
-- AMDGPU_PCS_OP_CREATE and AMDGPU_PCS_OP_DESTROY create and destroy a
-  sampling session, identified by a trace_id;
-- AMDGPU_PCS_OP_START and AMDGPU_PCS_OP_STOP start and stop taking
-  samples for a session.
+Add the stochastic method to PC sampling. GC 12.1.0 provides
+setup_stoch_sampling: add its format to the table, an interval in clock
+cycles that is a power of 2 from 256 to 2^20.
 
-The header describes the ownership of a session, the error codes, and
-that the kernel stops the sessions on suspend, GPU reset and device
-removal.
+There is no kernel thread: the first session that is started starts
+the hardware on the GFX instances of the XCP, the last one that is
+stopped stops it. The flag AMDGPU_TRAP_FLAG_PCS_STOCHASTIC of a file is
+handled as the host trap flag is.
 
-The new structs are 64-bit aligned as the profiler arguments require.
-struct drm_amdgpu_profiler_args grows from 12 to 40 bytes.
+Stopping accesses the hardware:
+- STOP waits for a GPU reset with amdgpu_profiler_hw_lock() and fails
+  with -EINTR if the wait is killed;
+- a session that is stopped while the device is suspended or gone
+  leaves the hardware marked as started for the hw_fini that follows;
+- hw_fini stops the hardware on suspend, on device removal and after
+  the soft reset of an IP block. After an ASIC reset and a surprise
+  removal it only clears the mark.
 
-The op is implemented by later patches and is rejected with -EINVAL
-until then. AMDGPU_PROFILER_VERSION_NUM is raised by the last of them.
+The PC sampling revision becomes 1.2.
 
 Signed-off-by: James Zhu <James.Zhu@amd.com>
 Assisted-by: Claude:claude-fable-5-2 checkpatch
 ---
- include/uapi/drm/amdgpu_drm.h | 129 ++++++++++++++++++++++++++++++++++
- 1 file changed, 129 insertions(+)
+ .../gpu/drm/amd/amdgpu/amdgpu_pc_sampling.c   | 216 +++++++++++++++++-
+ .../gpu/drm/amd/amdgpu/amdgpu_pc_sampling.h   |  12 +
+ 2 files changed, 220 insertions(+), 8 deletions(-)
 
-diff --git a/include/uapi/drm/amdgpu_drm.h b/include/uapi/drm/amdgpu_drm.h
-index 94affcd5930f..9425be8612d2 100644
---- a/include/uapi/drm/amdgpu_drm.h
-+++ b/include/uapi/drm/amdgpu_drm.h
-@@ -2053,6 +2053,8 @@ enum amdgpu_profiler_ops {
- 	AMDGPU_PROFILER_OP_VERSION = 1,
- 	AMDGPU_PROFILER_OP_RESERVE = 2,
- 	AMDGPU_PROFILER_OP_PMC = 3,
-+	/* PC sampling, since version 2 */
-+	AMDGPU_PROFILER_OP_PCS = 4,
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_pc_sampling.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_pc_sampling.c
+index aec566ff16bc..1da469a811f5 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_pc_sampling.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_pc_sampling.c
+@@ -44,9 +44,10 @@
+  *
+  * 1.0 - Initial revision
+  * 1.1 - Support gfx12_0_0, gfx12_0_1 and gfx12_1_0 Host Trap PC sampling
++ * 1.2 - Support gfx12_1_0 Stochastic PC sampling
+  */
+ #define AMDGPU_IOCTL_PCS_MAJOR_VERSION	1
+-#define AMDGPU_IOCTL_PCS_MINOR_VERSION	1
++#define AMDGPU_IOCTL_PCS_MINOR_VERSION	2
+ 
+ /* A sampling session, created by AMDGPU_PCS_OP_CREATE */
+ struct amdgpu_pcs_session {
+@@ -71,10 +72,19 @@ static const struct drm_amdgpu_pcs_sample_info amdgpu_pcs_hosttrap_12_0_0 = {
+ 	.type = AMDGPU_PCS_TYPE_TIME_US,
  };
  
- enum amdgpu_profiler_reserve_ops {
-@@ -2067,6 +2069,131 @@ enum amdgpu_profiler_reserve_ops {
- 	AMDGPU_PROFILER_CLEAR_RESERVATION = 2,
++static const struct drm_amdgpu_pcs_sample_info amdgpu_pcs_stoch_cycles_12_1_0 = {
++	.interval_min = 256,
++	.interval_max = 1ULL << 20,
++	.flags = AMDGPU_PCS_FLAG_POWER_OF_2,
++	.method = AMDGPU_PCS_METHOD_STOCHASTIC,
++	.type = AMDGPU_PCS_TYPE_CLOCK_CYCLES,
++};
++
+ static const struct amdgpu_pcs_format amdgpu_pcs_formats[] = {
+ 	{ IP_VERSION(12, 0, 0), &amdgpu_pcs_hosttrap_12_0_0 },
+ 	{ IP_VERSION(12, 0, 1), &amdgpu_pcs_hosttrap_12_0_0 },
+ 	{ IP_VERSION(12, 1, 0), &amdgpu_pcs_hosttrap_12_0_0 },
++	{ IP_VERSION(12, 1, 0), &amdgpu_pcs_stoch_cycles_12_1_0 },
  };
+ 
+ /* PC sampling is not supported on the A0 revision of GC 12.1.0 */
+@@ -103,6 +113,8 @@ static bool amdgpu_pcs_format_supported(struct amdgpu_device *adev,
+ 		return funcs && funcs->trigger_host_trap &&
+ 		       adev->enable_uni_mes &&
+ 		       adev->mes.funcs && adev->mes.funcs->send_host_trap;
++	case AMDGPU_PCS_METHOD_STOCHASTIC:
++		return funcs && funcs->setup_stoch_sampling;
+ 	default:
+ 		return false;
+ 	}
+@@ -156,6 +168,8 @@ amdgpu_pcs_method_state(struct amdgpu_pcs_mgr *pcs_mgr, u32 method)
+ 	switch (method) {
+ 	case AMDGPU_PCS_METHOD_HOSTTRAP:
+ 		return &pcs_mgr->hosttrap.base;
++	case AMDGPU_PCS_METHOD_STOCHASTIC:
++		return &pcs_mgr->stoch.base;
+ 	default:
+ 		return NULL;
+ 	}
+@@ -163,6 +177,7 @@ amdgpu_pcs_method_state(struct amdgpu_pcs_mgr *pcs_mgr, u32 method)
+ 
+ /* The sampling methods, in the order QUERY reports the formats in use */
+ static const u32 amdgpu_pcs_methods[] = {
++	AMDGPU_PCS_METHOD_STOCHASTIC,
+ 	AMDGPU_PCS_METHOD_HOSTTRAP,
+ };
+ 
+@@ -403,6 +418,9 @@ static int amdgpu_pcs_set_trap_flag(struct amdgpu_device *adev,
+ 	case AMDGPU_PCS_METHOD_HOSTTRAP:
+ 		mask = AMDGPU_TRAP_FLAG_PCS_HOSTTRAP;
+ 		break;
++	case AMDGPU_PCS_METHOD_STOCHASTIC:
++		mask = AMDGPU_TRAP_FLAG_PCS_STOCHASTIC;
++		break;
+ 	default:
+ 		return -EINVAL;
+ 	}
+@@ -606,12 +624,135 @@ static void amdgpu_pcs_hosttrap_stop_session(struct amdgpu_profiler_xcp_mgr *pro
+ 		amdgpu_pcs_hosttrap_stop(prof_xcp_mgr);
+ }
  
 +/*
-+ * PC sampling: sample the program counter of the calling file's shaders on
-+ * the partition the file is opened on.
-+ *
-+ * A session belongs to the file that created it and is destroyed when the
-+ * file is closed. All the sessions of a method on a partition share one
-+ * format: CREATE with another unit or interval fails with EEXIST and returns
-+ * the format in use in *sample_info_ptr. START fails with EALREADY for a
-+ * started session, with EBUSY during a GPU reset or while the device is
-+ * suspended and with ENODEV if the partition has no GFX instance. DESTROY
-+ * fails with EBUSY for a started session.
-+ *
-+ * The kernel stops all the sessions on suspend, on a GPU reset and on device
-+ * removal, and reports that in the kernel log only. They stay created and
-+ * can be started again. STOP fails with EALREADY for them, but should still
-+ * be called, and before DESTROY: until the file has stopped such a session,
-+ * started one again or is closed, its shaders are sampled whenever another
-+ * file samples on the partition.
-+ *
-+ * Every op fails with EACCES on a file that is not opened on a render node,
-+ * and with EOPNOTSUPP if the device does not support PC sampling; CREATE
-+ * also if it does not support the method with the unit that is asked for.
-+ * EINVAL is returned for an interval the format does not allow, for a
-+ * trace_id the file did not create, and for a field that must be zero and
-+ * is not.
++ * Start or stop stochastic sampling on the GFX instances that are sampled,
++ * with the hardware accessible. A start returns the error of the first
++ * instance that fails; a stop tries every instance and returns 0.
 + */
-+enum amdgpu_pcs_ops {
-+	/* query the sampling methods the device supports */
-+	AMDGPU_PCS_OP_QUERY_CAPABILITIES = 0,
-+	/* create a sampling session, returns its trace_id */
-+	AMDGPU_PCS_OP_CREATE = 1,
-+	/* destroy the sampling session trace_id */
-+	AMDGPU_PCS_OP_DESTROY = 2,
-+	/* start taking samples for the sampling session trace_id */
-+	AMDGPU_PCS_OP_START = 3,
-+	/* stop taking samples for the sampling session trace_id */
-+	AMDGPU_PCS_OP_STOP = 4,
-+};
++static int amdgpu_pcs_stoch_setup(struct amdgpu_profiler_xcp_mgr *prof_xcp_mgr,
++				  bool enable)
++{
++	struct amdgpu_pcs_mgr *pcs_mgr = &prof_xcp_mgr->pcs_mgr;
++	const struct drm_amdgpu_pcs_sample_info *info = &pcs_mgr->stoch.base.info;
++	struct amdgpu_device *adev = prof_xcp_mgr->adev;
++	int inst, ret;
 +
-+enum amdgpu_pcs_method {
-+	AMDGPU_PCS_METHOD_HOSTTRAP = 1,
-+	AMDGPU_PCS_METHOD_STOCHASTIC = 2,
-+};
++	lockdep_assert_held(&pcs_mgr->lock);
 +
-+/* the unit of the sampling interval */
-+enum amdgpu_pcs_type {
-+	/* microseconds */
-+	AMDGPU_PCS_TYPE_TIME_US = 0,
-+	/* graphics core clock cycles */
-+	AMDGPU_PCS_TYPE_CLOCK_CYCLES = 1,
-+	/* instructions issued by the compute units */
-+	AMDGPU_PCS_TYPE_INSTRUCTIONS = 2,
-+};
++	for_each_inst(inst, pcs_mgr->stoch.base.inst_mask) {
++		ret = adev->gfx.pcs_funcs->setup_stoch_sampling(adev, enable,
++								info->type,
++								info->interval,
++								inst);
++		if (!ret)
++			continue;
++		if (enable)
++			return ret;
 +
-+/* drm_amdgpu_pcs_sample_info.flags: the interval has to be a power of 2 */
-+#define AMDGPU_PCS_FLAG_POWER_OF_2	(1ULL << 0)
++		dev_dbg(adev->dev,
++			"Failed to stop stochastic PC sampling on GFX instance %d of xcp %u, ret=%d\n",
++			inst, prof_xcp_mgr->xcp_id, ret);
++	}
 +
-+struct drm_amdgpu_pcs_sample_info {
-+	/*
-+	 * [in] for AMDGPU_PCS_OP_CREATE: the sampling interval, in the unit
-+	 * given by type. [out] the interval in use where the format in use is
-+	 * returned, 0 in a format the device supports.
-+	 */
-+	__aligned_u64 interval;
-+	/* [out] smallest supported interval; ignored by AMDGPU_PCS_OP_CREATE */
-+	__aligned_u64 interval_min;
-+	/* [out] largest supported interval; ignored by AMDGPU_PCS_OP_CREATE */
-+	__aligned_u64 interval_max;
-+	/*
-+	 * [out] AMDGPU_PCS_FLAG_*, restrictions on the interval; ignored by
-+	 * AMDGPU_PCS_OP_CREATE
-+	 */
-+	__aligned_u64 flags;
-+	/* [in/out] enum amdgpu_pcs_method */
-+	__u32 method;
-+	/* [in/out] enum amdgpu_pcs_type */
-+	__u32 type;
-+};
++	return 0;
++}
 +
 +/*
-+ * drm_amdgpu_pcs_args.flags for AMDGPU_PCS_OP_QUERY_CAPABILITIES: return
-+ * all the formats the device supports. If not set and there are sampling
-+ * sessions on the partition, return only the formats they use.
++ * Clear the mark of the stochastic sampling hardware, if it is set, and drop
++ * its runtime PM reference. The hardware is stopped if @hw_accessible is
++ * true. Called with the lock held.
 + */
-+#define AMDGPU_PCS_QUERY_TYPE_FULL	(1 << 0)
++static void amdgpu_pcs_stoch_hw_stop(struct amdgpu_profiler_xcp_mgr *prof_xcp_mgr,
++				     bool hw_accessible)
++{
++	struct amdgpu_pcs_stoch *stoch = &prof_xcp_mgr->pcs_mgr.stoch;
++	struct device *dev = adev_to_drm(prof_xcp_mgr->adev)->dev;
 +
-+struct drm_amdgpu_pcs_args {
-+	/*
-+	 * [in] pointer to an array of struct drm_amdgpu_pcs_sample_info, which
-+	 * AMDGPU_PCS_OP_QUERY_CAPABILITIES fills in. AMDGPU_PCS_OP_CREATE reads
-+	 * it, with exactly one entry, and writes it when it fails with EEXIST.
-+	 * The other ops ignore it and num_sample_info.
-+	 */
-+	__aligned_u64 sample_info_ptr;
-+	/*
-+	 * [in/out] number of entries in the array. On return from
-+	 * AMDGPU_PCS_OP_QUERY_CAPABILITIES it is the number of formats there
-+	 * are to return. With sample_info_ptr or num_sample_info zero, only
-+	 * that number is returned. With an array that is too small for all
-+	 * of them, the query fails with ENOSPC and returns no format.
-+	 */
-+	__u32 num_sample_info;
-+	/* enum amdgpu_pcs_ops */
-+	__u32 op;
-+	/*
-+	 * The sampling session: [out] for AMDGPU_PCS_OP_CREATE, never 0;
-+	 * [in] for AMDGPU_PCS_OP_DESTROY, AMDGPU_PCS_OP_START and
-+	 * AMDGPU_PCS_OP_STOP. Ignored by AMDGPU_PCS_OP_QUERY_CAPABILITIES.
-+	 */
-+	__u32 trace_id;
-+	/*
-+	 * [in] AMDGPU_PCS_QUERY_* for AMDGPU_PCS_OP_QUERY_CAPABILITIES, with
-+	 * the unused bits zero; must be zero for the other ops
-+	 */
-+	__u32 flags;
-+	/*
-+	 * [out] version of the PC sampling interface, returned by
-+	 * AMDGPU_PCS_OP_QUERY_CAPABILITIES: major version in the upper 16
-+	 * bits, minor version in the lower 16 bits. Ignored on input.
-+	 */
-+	__u32 version;
-+	/* must be zero */
-+	__u32 pad;
-+};
++	lockdep_assert_held(&prof_xcp_mgr->pcs_mgr.lock);
 +
- struct drm_amdgpu_profiler_args {
- 	/* enum amdgpu_profiler_ops */
- 	__u8 op;
-@@ -2086,6 +2213,8 @@ struct drm_amdgpu_profiler_args {
- 		__u8 perfcount_enable;
- 		/* AMDGPU_PROFILER_OP_VERSION: AMDGPU_PROFILER_VERSION_NUM */
- 		__u32 version;
-+		/* AMDGPU_PROFILER_OP_PCS */
-+		struct drm_amdgpu_pcs_args pcs;
- 	};
++	if (!stoch->started)
++		return;
++
++	if (hw_accessible)
++		amdgpu_pcs_stoch_setup(prof_xcp_mgr, false);
++	stoch->started = false;
++
++	/* Asynchronous: this is also called on the suspend path */
++	pm_runtime_mark_last_busy(dev);
++	pm_runtime_put_autosuspend(dev);
++}
++
++/*
++ * Start a stochastic session; the first one starts the hardware and sets
++ * *@keep_pm_ref. Called with the lock held and the hardware accessible.
++ */
++static int amdgpu_pcs_stoch_start_session(struct amdgpu_profiler_xcp_mgr *prof_xcp_mgr,
++					  struct amdgpu_pcs_session *session,
++					  u32 inst_mask, bool *keep_pm_ref)
++{
++	struct amdgpu_pcs_stoch *stoch = &prof_xcp_mgr->pcs_mgr.stoch;
++	int ret;
++
++	lockdep_assert_held(&prof_xcp_mgr->pcs_mgr.lock);
++
++	/*
++	 * Also if the mark is still set, after a stop without hardware
++	 * access: the format may have changed since.
++	 */
++	if (!stoch->base.active_count) {
++		/* What is still marked as started keeps its instances */
++		if (!stoch->started)
++			stoch->base.inst_mask = inst_mask;
++
++		ret = amdgpu_pcs_stoch_setup(prof_xcp_mgr, true);
++		if (ret) {
++			/* Clear a mark left from before, or stop what was started */
++			if (stoch->started)
++				amdgpu_pcs_stoch_hw_stop(prof_xcp_mgr, true);
++			else
++				amdgpu_pcs_stoch_setup(prof_xcp_mgr, false);
++			return ret;
++		}
++
++		if (!stoch->started) {
++			stoch->started = true;
++			*keep_pm_ref = true;
++		}
++	}
++
++	session->started = true;
++	stoch->base.active_count++;
++
++	return 0;
++}
++
++/*
++ * Stop a stochastic session that is started; the last one stops the
++ * hardware. Without @hw_accessible the hardware stays marked as started for
++ * the hw_fini that follows. Called with the lock held.
++ */
++static void amdgpu_pcs_stoch_stop_session(struct amdgpu_profiler_xcp_mgr *prof_xcp_mgr,
++					  struct amdgpu_pcs_session *session,
++					  bool hw_accessible)
++{
++	struct amdgpu_pcs_stoch *stoch = &prof_xcp_mgr->pcs_mgr.stoch;
++
++	lockdep_assert_held(&prof_xcp_mgr->pcs_mgr.lock);
++
++	session->started = false;
++
++	if (!--stoch->base.active_count && hw_accessible)
++		amdgpu_pcs_stoch_hw_stop(prof_xcp_mgr, true);
++}
++
+ /*
+  * Stop a session that is started; the last one of its method stops the
+- * sampling. Called with the lock held.
++ * sampling. Called with the lock held. @hw_accessible only matters to
++ * stochastic sampling.
+  */
+ static void amdgpu_pcs_stop_session(struct amdgpu_profiler_xcp_mgr *prof_xcp_mgr,
+-				    struct amdgpu_pcs_session *session)
++				    struct amdgpu_pcs_session *session,
++				    bool hw_accessible)
+ {
+ 	lockdep_assert_held(&prof_xcp_mgr->pcs_mgr.lock);
+ 
+@@ -619,6 +760,10 @@ static void amdgpu_pcs_stop_session(struct amdgpu_profiler_xcp_mgr *prof_xcp_mgr
+ 	case AMDGPU_PCS_METHOD_HOSTTRAP:
+ 		amdgpu_pcs_hosttrap_stop_session(prof_xcp_mgr, session);
+ 		break;
++	case AMDGPU_PCS_METHOD_STOCHASTIC:
++		amdgpu_pcs_stoch_stop_session(prof_xcp_mgr, session,
++					      hw_accessible);
++		break;
+ 	default:
+ 		WARN_ON_ONCE(1);
+ 		break;
+@@ -720,6 +865,10 @@ static int amdgpu_pcs_start(struct amdgpu_profiler_xcp_mgr *prof_xcp_mgr,
+ 						  inst_mask, &thread,
+ 						  &keep_pm_ref);
+ 		break;
++	case AMDGPU_PCS_METHOD_STOCHASTIC:
++		ret = amdgpu_pcs_stoch_start_session(prof_xcp_mgr, session,
++						     inst_mask, &keep_pm_ref);
++		break;
+ 	default:
+ 		ret = -EINVAL;
+ 		break;
+@@ -764,6 +913,7 @@ static int amdgpu_pcs_stop(struct amdgpu_profiler_xcp_mgr *prof_xcp_mgr,
+ 	struct amdgpu_pcs_mgr *pcs_mgr = &prof_xcp_mgr->pcs_mgr;
+ 	struct amdgpu_device *adev = prof_xcp_mgr->adev;
+ 	struct amdgpu_pcs_session *session;
++	bool hw_accessible = false;
+ 	bool clear_flag = false;
+ 	u32 method = 0;
+ 	int ret;
+@@ -778,13 +928,36 @@ static int amdgpu_pcs_stop(struct amdgpu_profiler_xcp_mgr *prof_xcp_mgr,
+ 
+ 	mutex_lock(&pcs_mgr->lock);
+ 	session = amdgpu_pcs_find_session(pcs_mgr, filp, args->trace_id);
++	if (session)
++		method = session->method;
++	mutex_unlock(&pcs_mgr->lock);
+ 	if (!session) {
+ 		ret = -EINVAL;
+-	} else {
+-		method = session->method;
++		goto out_op;
++	}
++
++	/*
++	 * Stopping the last stochastic session stops the hardware: wait for
++	 * a GPU reset, which is only possible before the lock is taken.
++	 */
++	if (method == AMDGPU_PCS_METHOD_STOCHASTIC) {
++		ret = amdgpu_profiler_hw_lock(adev);
++		if (ret < 0)
++			goto out_op;
+ 
++		hw_accessible = ret;
++		ret = 0;
++	}
++
++	mutex_lock(&pcs_mgr->lock);
++	session = amdgpu_pcs_find_session(pcs_mgr, filp, args->trace_id);
++	if (!session || session->method != method) {
++		/* destroyed, or destroyed and created again, in the meantime */
++		ret = -EINVAL;
++	} else {
+ 		if (session->started)
+-			amdgpu_pcs_stop_session(prof_xcp_mgr, session);
++			amdgpu_pcs_stop_session(prof_xcp_mgr, session,
++						hw_accessible);
+ 		else
+ 			ret = -EALREADY;
+ 
+@@ -796,6 +969,9 @@ static int amdgpu_pcs_stop(struct amdgpu_profiler_xcp_mgr *prof_xcp_mgr,
+ 	}
+ 	mutex_unlock(&pcs_mgr->lock);
+ 
++	if (hw_accessible)
++		amdgpu_profiler_hw_unlock(adev);
++
+ 	if (!clear_flag)
+ 		goto out_op;
+ 
+@@ -880,6 +1056,7 @@ static int amdgpu_pcs_init(struct amdgpu_profiler_xcp_mgr *prof_xcp_mgr)
+ 	xa_init_flags(&pcs_mgr->sessions, XA_FLAGS_ALLOC1 | XA_FLAGS_ACCOUNT);
+ 	pcs_mgr->next_trace_id = 0;
+ 	memset(&pcs_mgr->hosttrap, 0, sizeof(pcs_mgr->hosttrap));
++	memset(&pcs_mgr->stoch, 0, sizeof(pcs_mgr->stoch));
+ 
+ 	return 0;
+ }
+@@ -887,13 +1064,15 @@ static int amdgpu_pcs_init(struct amdgpu_profiler_xcp_mgr *prof_xcp_mgr)
+ /*
+  * Stop the sampling for all the sessions on the XCP; they stay created and
+  * the files keep their PC sampling flag, see amdgpu_pcs_set_trap_flag().
+- * Returns true if a session was started.
++ * Returns true if a session was started. The stochastic sampling hardware
++ * is only stopped if @hw_accessible is true.
+  */
+ static bool amdgpu_pcs_hw_fini(struct amdgpu_profiler_xcp_mgr *prof_xcp_mgr,
+ 			       bool hw_accessible)
+ {
+ 	struct amdgpu_pcs_mgr *pcs_mgr = &prof_xcp_mgr->pcs_mgr;
+ 	struct amdgpu_pcs_hosttrap *hosttrap = &pcs_mgr->hosttrap;
++	struct amdgpu_pcs_stoch *stoch = &pcs_mgr->stoch;
+ 	struct amdgpu_pcs_session *session;
+ 	unsigned long trace_id;
+ 	bool stopped = false;
+@@ -909,6 +1088,22 @@ static bool amdgpu_pcs_hw_fini(struct amdgpu_profiler_xcp_mgr *prof_xcp_mgr,
+ 		hosttrap->base.active_count = 0;
+ 		amdgpu_pcs_hosttrap_stop(prof_xcp_mgr);
+ 	}
++
++	/*
++	 * The mark can be set without a started session, see
++	 * amdgpu_pcs_stoch_stop_session()
++	 */
++	if (stoch->started || stoch->base.active_count) {
++		if (stoch->base.active_count)
++			stopped = true;
++
++		xa_for_each(&pcs_mgr->sessions, trace_id, session)
++			if (session->method == AMDGPU_PCS_METHOD_STOCHASTIC)
++				session->started = false;
++
++		stoch->base.active_count = 0;
++		amdgpu_pcs_stoch_hw_stop(prof_xcp_mgr, hw_accessible);
++	}
+ 	mutex_unlock(&pcs_mgr->lock);
+ 
+ 	return stopped;
+@@ -925,6 +1120,8 @@ static void amdgpu_pcs_fini(struct amdgpu_profiler_xcp_mgr *prof_xcp_mgr)
+ 		kthread_stop(pcs_mgr->hosttrap.thread);
+ 		pm_runtime_put_noidle(adev_to_drm(prof_xcp_mgr->adev)->dev);
+ 	}
++	if (pcs_mgr->stoch.started)
++		pm_runtime_put_noidle(adev_to_drm(prof_xcp_mgr->adev)->dev);
+ 
+ 	/* file_release has destroyed the sessions: only guards against a leak */
+ 	xa_for_each(&pcs_mgr->sessions, trace_id, session)
+@@ -938,6 +1135,8 @@ static void amdgpu_pcs_fini(struct amdgpu_profiler_xcp_mgr *prof_xcp_mgr)
+ /*
+  * Stop and destroy the sessions @filp still has. Its PC sampling flag and
+  * queues are left alone: the GPUVM and the queues go away right after.
++ * Without @hw_accessible the stochastic sampling hardware is left to the
++ * hw_fini that follows.
+  */
+ static void amdgpu_pcs_file_release(struct amdgpu_profiler_xcp_mgr *prof_xcp_mgr,
+ 				    struct drm_file *filp, bool hw_accessible)
+@@ -952,7 +1151,8 @@ static void amdgpu_pcs_file_release(struct amdgpu_profiler_xcp_mgr *prof_xcp_mgr
+ 			continue;
+ 
+ 		if (session->started)
+-			amdgpu_pcs_stop_session(prof_xcp_mgr, session);
++			amdgpu_pcs_stop_session(prof_xcp_mgr, session,
++						hw_accessible);
+ 		amdgpu_pcs_remove_session(pcs_mgr, trace_id, session);
+ 		kfree(session);
+ 	}
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_pc_sampling.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_pc_sampling.h
+index 8ac54f213349..84b4b36868f0 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_pc_sampling.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_pc_sampling.h
+@@ -61,6 +61,17 @@ struct amdgpu_pcs_hosttrap {
+ 	u64 interval_us;
  };
  
++/* Stochastic sampling on an XCP: the hardware traps the running waves */
++struct amdgpu_pcs_stoch {
++	struct amdgpu_pcs_method_state base;
++	/*
++	 * The hardware is started and a runtime PM reference is held. A last
++	 * session that is stopped without hardware access leaves this set
++	 * for the hw_fini that follows.
++	 */
++	bool started;
++};
++
+ /* The PC sampling state of one XCP */
+ struct amdgpu_pcs_mgr {
+ 	/* protects the PC sampling state of the XCP */
+@@ -80,6 +91,7 @@ struct amdgpu_pcs_mgr {
+ 	/* where the search for the next free trace_id starts */
+ 	u32 next_trace_id;
+ 	struct amdgpu_pcs_hosttrap hosttrap;
++	struct amdgpu_pcs_stoch stoch;
+ };
+ 
+ extern const struct amdgpu_profiler_funcs amdgpu_pcs_profiler_funcs;
 -- 
 2.56.1
 
