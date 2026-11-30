@@ -2,92 +2,100 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3DBB606A31C
-	for <amd-gfx@archiver.kernel.org>; Sun, 29 Nov 2026 19:51:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94E86606A31C
+	for <amd-gfx@archiver.kernel.org>; Mon, 30 Nov 2026 06:26:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G3VGuiPh
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=mReTi6Gn
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7DD4610E838;
-	Sun, 29 Nov 2026 19:50:57 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 97A3B10EC8B;
- Sun, 29 Nov 2026 19:50:50 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 91F936124A;
- Sun, 29 Nov 2026 19:50:49 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1795981849;
- b=W7e+N3EPcqayakLpBsF89+q6v1WS1busIy3koVGyOSUd6sJnBX/4r+4UfNTNxarn10Pu
- jwa/D2eBZl5m0o9yl574FJnsIG529MXIlKbjwMgQ/Vxh59KdwXQLGspbxpFMnOTKjKXbd
- qOkHgKWKlwVFSHsoR5/Xt/Lfa5zVIEKZPhNgLACHwoLsif3p6trxQbcfJNqYBAvEXz2sl
- 5DzLD4UtCGOGZK44Mmsr5RIyHNuCt8LStGkU7BBe8GRAJYpPZxjortY6PtouVxQ3Tj0xD
- joDY6rwfR00jHorog+1ICv48rAW2UGmeEaBiypBmp0t0NVydOP/RJpwd79QaoVN1HcA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1795981849;
- h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
- Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
- X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
- X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=GRwSQuUSn0NBe6Mt6qPLYFOGx/SnMa4eknwxV8F8FpE=;
- b=TqsvkegsCUbJeqjFJ+PLA9NwK//10Dvv6kBJQFbWt1JtG660rIVpybE11rQ+op5y1R6P
- koA6VVZHPXz6MFbyBFDdBquogZ9bnaz5BsZSX8zG4fnpq0QmT13lWRvU+sB+vmRe/oJE9
- 6/xWJ8X3h65nYLMZcTjZGYYnkRFnYDQ3QOZ6F5YHwktrSrXXDnGPatrcK2kNV+i19HecO
- ES1s83N4zXBsg7l/nfyfFYqqam5J89NxVPrLcoVY3ztTyEi3+n15bZXzEba+nGYlD45sE
- 8DCD/XDfTugGbS1Igr4io3kKdn21kd7BPj67wQeGxc0buLk51ZFfyWqMQ5bt+mpeijw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
- arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
- (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 5CAE71F00896;
- Sun, 29 Nov 2026 19:50:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1795981849;
- bh=GRwSQuUSn0NBe6Mt6qPLYFOGx/SnMa4eknwxV8F8FpE=;
- h=From:Date:Subject:To:Cc:Reply-To;
- b=G3VGuiPhl5XseUNgUmt9wV6WukZJIs3l6EQQf8ASdKUXY7sZbfpA0PPWoxcTaMwv4
- JggKNlwj2Qbo+rfj7AdXjeApD2n+BbAj4t20q7Qadel3yIeY4ULni1JPuf6Qb/rZn3
- EWHsoaDqh2Kz0wUwzzNsPbdEXxIoT9hFA2E6B1iOeqpLMZevQ3L8UIEmH7ZeUj9TJl
- oq0bGQmeftlopvyeFPlHnLVDduUrfpH1e/vbQS0EDOxEyDioGC20lNwd3x3XVd64Ml
- l6zmMKYvDnYfkTQ7ThzEo8GJPTLsnsyU+P+9h+ClQ8W64WiIy/j/AuTGpSKfoMGdQG
- qAsgIwFpyW+dQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id B75C74E589;
- Sun, 29 Nov 2026 19:50:45 +0000 (UTC)
-From: =?utf-8?q?Eren_=C3=96zen_via_B4_Relay?=
- <devnull+erenozen.protonmail.com@kernel.org>
-Date: Sun, 29 Nov 2026 22:50:41 +0300
-Subject: [PATCH] drm/amdgpu/gfx9: make room for the SPM VMID write in the
- compute rings
+	by gabe.freedesktop.org (Postfix) with ESMTP id 19FA910E15B;
+	Mon, 30 Nov 2026 06:26:19 +0000 (UTC)
+Received: from BL2PR02CU003.outbound.protection.outlook.com
+ (mail-eastusazon11011002.outbound.protection.outlook.com [52.101.52.2])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E2B2410E15B
+ for <amd-gfx@lists.freedesktop.org>; Mon, 30 Nov 2026 06:26:12 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=rjJwn+zHJs68DuEOCbIhJYIHTp/dfeCAFVFRl92moviseR2heu45UshP3qqyDPoVVez3Blm+lS7dfNR5zE6+DPudgGujpMfq0pFL+5BUa1qMC9rmPGVbuZwMiTZS9nZKTxgnz4nLlOPySN8D+1wR+0YUZAxUqJNaYBF8LsR/Alo+uSp0EoRbzQwgARfM6zTMm2MNCr9qZubMOx4v3SyogcYUYL1QK1xSjX0EEurw+E/jAlBZB2By39Wmmd8SMrOZT29fTtzRCOCB+j6nI7qjAm9knSdPqxgfCHfHPXuqRAQannLJSJgVF77bAfRsFlq5jz0ASaEsqc+twyV/5A0g5A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=KMMBZdzSEsEv6uN4PnJSJehjw72MFrXcY+EP6ANYwac=;
+ b=pdpb0DSG+MUGvMybHbKguO4p3vgKcxKU0Hyn58BcUwz6QKsM7/INxh7tHmk1/kJsLzKxxzhkttdy+e5ZK/x0b6Hw9dih4uB3bOKxFOGL83iWkuI9DPsj8mMaATQNfoY1K5+suflpXyAN3JRABJ6LN8rBfK6+6sfiGxzMDNEPS3+JGhEc4iSzVnmBtpglq4LUfLWmNplaMeDsgk8rbmjF74RKK8iqkguX3vk0h+nw1+pfLm19rQWsLWgZHKWO2QQsVUnUZL31GV62n/GxlqXIPKKlRyUzwxE2A4ZKsSE2XaD61jegc3w4ucpnZWRKebnf2cfIK98lwOf/MPsYAb733w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=KMMBZdzSEsEv6uN4PnJSJehjw72MFrXcY+EP6ANYwac=;
+ b=mReTi6GnxPHSSNcaBPjm+b+3HnLzBY2XiJXibNH2AatFpAguTnm1P2NcgUzL3cCOb9Jzu6Ip50QbvpReFBjQHBhSoxOq4sg2rX0xnHlv+OjI+RAy9LpecK7XrWKeAOwwsuIbmSWznwsDxKEJgzJmuQw9wB4kLdiciiYpTekqxOg=
+Received: from PH7P223CA0013.NAMP223.PROD.OUTLOOK.COM (2603:10b6:510:338::13)
+ by LY0PR12MB639115.namprd12.prod.outlook.com (2603:10b6:404:216::16)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Mon, 30 Nov
+ 2026 06:26:09 +0000
+Received: from PH1PEPF00062F31.namprd03.prod.outlook.com
+ (2603:10b6:510:338:cafe::3c) by PH7P223CA0013.outlook.office365.com
+ (2603:10b6:510:338::13) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.12 via Frontend Transport; Mon,
+ 30 Nov 2026 06:26:09 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com;
+ dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
+Received: from satlexmb08.amd.com (165.204.84.17) by
+ PH1PEPF00062F31.mail.protection.outlook.com (10.167.243.138) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Mon, 30 Nov 2026 06:26:08 +0000
+Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb08.amd.com
+ (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 30 Nov
+ 2026 00:26:08 -0600
+Received: from JesseDEV.amd.com (10.180.168.240) by satlexmb08.amd.com
+ (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Mon, 30 Nov 2026 00:26:06 -0600
+From: Jesse Zhang <Jesse.Zhang@amd.com>
+To: <amd-gfx@lists.freedesktop.org>
+CC: <Alexander.Deucher@amd.com>, Christian Koenig <christian.koenig@amd.com>, 
+ Sunil Khatri <sunil.khatri@amd.com>, Jesse Zhang <Jesse.Zhang@amd.com>
+Subject: [PATCH V2 2/2] drm/amdgpu: validate the WPTR BO before handing its
+ address to the MES
+Date: Mon, 30 Nov 2026 14:25:38 +0800
+Message-ID: <20261130062604.1921479-2-Jesse.Zhang@amd.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261130062604.1921479-1-Jesse.Zhang@amd.com>
+References: <20261130062604.1921479-1-Jesse.Zhang@amd.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261129-gfx9-ring-max-dw-v1-1-76044838f8fb@protonmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MTQqAIBAG0KsM37qBlJDyKtGin8lmkYVCCdHdg
- 94B3oMsSSXD04Mkl2Y9IjyZijBvYwzCusATbG2dMbbjsJaOk8bA+1h4ubkRK66tp7ZxgopwJlm
- 1/GU/vO8HGmg0mGIAAAA=
-X-Change-ID: 20261129-gfx9-ring-max-dw-4e2e680b846e
-To: Alex Deucher <alexander.deucher@amd.com>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Vitaly Prosyak <vitaly.prosyak@amd.com>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, 
- =?utf-8?q?Eren_=C3=96zen?= <erenozen@protonmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795981845; l=3855;
- i=erenozen@protonmail.com; s=20261110; h=from:subject:message-id;
- bh=ZV5MlOmGURx+7iCufF3eQ3Vn69Fx5wyvkv0ima+Neuk=;
- b=YX9bpuGVVVXGlIlqPxKSJF8pj6vhNtP3imnS0mwD6/DnoGzg5s7fGitG7dsDXu1gcD/wLC/ve
- HAHuF8f/5NvBFH6CDJDW5Grn94m3y6Bq2QTS7KbnoJRFi2JocbGzmke
-X-Developer-Key: i=erenozen@protonmail.com; a=ed25519;
- pk=tPAwfVmIbYF3QziJ3LcoTIZDU12BsjVK+EkAB9nN1gA=
-X-Endpoint-Received: by B4 Relay for erenozen@protonmail.com/20261110 with
- auth_id=1479
-X-Original-From: =?utf-8?q?Eren_=C3=96zen?= <erenozen@protonmail.com>
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH1PEPF00062F31:EE_|LY0PR12MB639115:EE_
+X-MS-Office365-Filtering-Correlation-Id: 936a07f3-1378-4151-c30e-08df4eaad237
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|82310400026|376014|36860700016|1800799024|23010399003|11063799006|6133799003|261009223027099003|22082099003|18002099003|56012099006|10067099003|261102123227099003|261021123027099003|261021121427099003|261026121527099003|261026140227099003|261028144727099003|261022105027099003|261022075727099003;
+X-Microsoft-Antispam-Message-Info: Us5g/xkDCMH8UtAz7ITPl+W9j5yLrFH1Bq1KWshCY9epfLGTTcCg7D6Gpx6NC3ZzpGkvpqbnXsreHptGfskUViYLTASr12xkBEhz+dEt56SWaRg8B3Z88thGli9/pGu/a6plgpKb3gQEaYZH4wEuHo5+mmKWjOHAVNgdbAnhG+98sqO8Fz5Qz+JjuJnZCH//SF4lQwqXIYUvtDTzFOtcAfjsQwBU+duE+XBIF7a1+7Fy8HtbpqVOkuFmf/TH8KO2IDpT3TBRg1T783x21fm6BoyaEtN7UQT69vW5hVM6Ux9ArRhPnEG4Tt+xvL2onOPJM795W2Jh1mNYgwy7Fv8K9xclmLFJi9aaxp8/Ta1vC9Y6PW7u80FJWgNMAdMyG69b7SlQB03ijy0foAy+VWwEfolw7n2wwBkl2nZFOWaOGAURq0yvXn4T3xrTPfvEhcMAXewKpaBsbsMSjsOOj2IeTrQdy+QykdIrIgbnBiCvebeA4769aI8UaKG/gzh9Ae+Jt8bYfBj+t11swnBtrGmEFVLMLc8h8bMDlzVXJdvFWXlbCgHQdxoFlC1aG0M0Y9hsjx9aiOqciPdXYt1ZwldgIzGhSueFTTtgez2iPTisHzOR4gCtKmRKVfV34OlrFQFVYmqllVT75JQZiI7fjIuiKy+B2EnlxAYJiOi55OmTvR04/UeElIdIah1vpsTSXR3Q1VR1GpJArDvYS2raufJLvg==
+X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:satlexmb08.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
+ SFS:(13230040)(82310400026)(376014)(36860700016)(1800799024)(23010399003)(11063799006)(6133799003)(261009223027099003)(22082099003)(18002099003)(56012099006)(10067099003)(261102123227099003)(261021123027099003)(261021121427099003)(261026121527099003)(261026140227099003)(261028144727099003)(261022105027099003)(261022075727099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: +l6y+uGbLx0pDJULfQObs/mJC9yOy6y0LccPwZxmoDL9k1/LpoFtHqz2ogY8SuVj2ZvX1LyTghjSdkunJZGyvLkXdXaDktcsSX/1Df4T6P+8JIwzsRp6fKqURnbL1MoCwO5Lu5ZzItVLlYjn/9amq/6Et7xdwZHJOD42MWSsYnP2dGGIaMEPpw68v0uMAx/hCrzU0/RZoIYB9rag9wHbZTS7E4nHYAxzl1cHko1iqF6Q99xLHV/KYxV6A/kdzfBLc5z4gHNaPDNFNiSdDSfPPCjGYFqL4hh6ulUfA204Y88MBok3QDD6kZ85HqQv1rqqTvMqFOECffDfGqy2AW7KVTh1OoNcoHRD6kSmRDJO7+6Lt+CKRswtzyK5Yb4yztgAfXoNA0buKqG49YM5TD6VZ3+My9kxXaeJ1VN6SpSJLTDSDOU+YH4xzpO8ALlldDHs
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 06:26:08.7533 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 936a07f3-1378-4151-c30e-08df4eaad237
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
+ Helo=[satlexmb08.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: PH1PEPF00062F31.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LY0PR12MB639115
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -97,95 +105,83 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: erenozen@protonmail.com
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Eren Özen <erenozen@protonmail.com>
+The unpinned WPTR BO can be evicted to SYSTEM before queue creation.
+amdgpu_evf_mgr_attach_fence() skips validation when the eviction fence
+is already signaled, leaving the BO in SYSTEM. Since resource->start
+is zero, amdgpu_ttm_alloc_gart() also returns success without allocating
+or binding GART space. mes_userq_create_wptr_mapping() then passes an
+invalid GPU address to MES.
 
-Commit f7053847051c ("drm/amdgpu: bring back the ring parameter for
-update_spm_vmid()") added 5 dwords for the RLC_SPM_MC_CNTL write to the
-emit_frame_size of the gfx9 compute rings, raising it from 145 to 150.
-With up to 125 IBs of 7 dwords each, a worst-case submission is now
-150 + 125 * 7 = 1025 dwords, or 1280 after aligning to the 256-dword
-fetch size, but gfx_v9_0_compute_ring_init() still passes a max_dw of
-1024. amdgpu_ring_init() therefore hits WARN_ON(max_ibs_dw > max_dw)
-once per compute ring on every GC 9.0.1 to 9.4.2 part (the ones that
-use gfx_v9_0_ring_funcs_compute): eight splats at every boot on a
-Cezanne laptop, and a panic with panic_on_warn.
+On Navi31, creating SDMA user queues during GTT eviction triggers:
 
-The rings still work, because the fallback after the WARN raises max_dw
-to 1280, so amdgpu_ring_alloc() does not reject a worst-case submission.
+  WARNING: amdgpu_object.c:1550 at amdgpu_bo_gpu_offset
+   mes_userq_create_wptr_mapping
+   mes_userq_mqd_create
+   amdgpu_userq_ioctl
 
-Pass 2048 instead, as gfx_v6_0 already does for its gfx ring. The driver
-forces sched_hw_submission to a power of two, so
-roundup_pow_of_two(2048 * 4 * n) equals roundup_pow_of_two(1280 * 4 * n)
-and the ring keeps the size the fallback already gives it (16 KiB with
-the default of 2, up from 8 KiB before that commit). ring_size is again
-exactly sched_hw_submission * max_dw dwords.
+followed by page faults at address 0 and GPU resets.
 
-The other rings whose emit_frame_size that commit raised still fit in
-1024 dwords: gfx9 gfx and sw gfx (972), gfx10 gfx/compute (969/1006)
-and gfx12.0 gfx/compute (927/986). gfx11 already counted the write.
+Validate the BO explicitly before allocating GART space, then attach
+the eviction fence directly if it is unsignaled. This also avoids a
+second validation through amdgpu_evf_mgr_attach_fence(). The warning
+and address-zero faults are gone in the eviction test with validation.
 
-The Sashiko AI review pointed out this mismatch when that commit was
-posted.
-
-Tested on a Ryzen 7 5800H (Cezanne, GC 9.3.0): the eight WARNs are
-gone, the compute rings keep their 16 KiB size and the debugfs
-amdgpu_test_ib ring tests pass.
-
-Fixes: f7053847051c ("drm/amdgpu: bring back the ring parameter for update_spm_vmid()")
-Link: https://lore.kernel.org/all/sashiko-outbox-217433@kernel.org/
-Signed-off-by: Eren Özen <erenozen@protonmail.com>
+Fixes: 7264bc10c7c6 ("drm/amdgpu: dont pin wptr bo instead use eviction fence")
+Signed-off-by: Jesse Zhang <Jesse.Zhang@amd.com>
 ---
-f7053847051c is also in the amd-drm-next-7.5-2026-11-19 pull request
-as e9ebb72a64b6, so the WARNs will reach 7.5 unless this fix goes in
-with it. Fixes: uses the amd-staging-drm-next hash; please swap it if
-you prefer the other one.
+ drivers/gpu/drm/amd/amdgpu/mes_userqueue.c | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
 
-While checking the frame sizes I noticed that amdgpu_ib_schedule()
-emits the wave limit twice on high-priority compute rings (set and
-restore, 20 dwords each on gfx8, gfx9 and gfx9.4.3), but their
-emit_frame_size counts it only once. This predates f7053847051c and is
-not fixed here. From reading the code (not tested): at some IB counts
-amdgpu_ring_commit() would print "writing more dwords to the ring than
-expected!", and on gfx9.4.3 a high-priority submission with 123 or more
-IBs needs 1040 dwords, padded to 1280, while max_dw is 1024 and the
-ring holds 2048, so two of them in flight could overwrite each other.
-I can send separate patches for that if you agree.
-
-I used an AI coding assistant to help analyse and draft this patch.
----
- drivers/gpu/drm/amd/amdgpu/gfx_v9_0.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v9_0.c b/drivers/gpu/drm/amd/amdgpu/gfx_v9_0.c
-index 2d8ab438c9f7..b6d9943a8c20 100644
---- a/drivers/gpu/drm/amd/amdgpu/gfx_v9_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/gfx_v9_0.c
-@@ -2191,7 +2191,7 @@ static int gfx_v9_0_compute_ring_init(struct amdgpu_device *adev, int ring_id,
- 	hw_prio = amdgpu_gfx_is_high_priority_compute_queue(adev, ring) ?
- 			AMDGPU_RING_PRIO_2 : AMDGPU_RING_PRIO_DEFAULT;
- 	/* type-2 packets are deprecated on MEC, use type-3 instead */
--	return amdgpu_ring_init(adev, ring, 1024, &adev->gfx.eop_irq, irq_type,
-+	return amdgpu_ring_init(adev, ring, 2048, &adev->gfx.eop_irq, irq_type,
- 				hw_prio, NULL);
- }
+diff --git a/drivers/gpu/drm/amd/amdgpu/mes_userqueue.c b/drivers/gpu/drm/amd/amdgpu/mes_userqueue.c
+index 3d4bc3a902a3..48f2e66dcb27 100644
+--- a/drivers/gpu/drm/amd/amdgpu/mes_userqueue.c
++++ b/drivers/gpu/drm/amd/amdgpu/mes_userqueue.c
+@@ -37,10 +37,12 @@ mes_userq_create_wptr_mapping(struct amdgpu_device *adev,
+ 			      struct amdgpu_usermode_queue *queue,
+ 			      uint64_t wptr)
+ {
++	struct ttm_operation_ctx ctx = { false, false };
+ 	struct amdgpu_bo_va_mapping *wptr_mapping;
+ 	struct amdgpu_userq_obj *wptr_obj = &queue->wptr_obj;
+ 	struct amdgpu_bo *obj;
+ 	struct amdgpu_vm *vm = queue->vm;
++	struct dma_fence *ev_fence;
+ 	struct drm_exec exec;
+ 	int ret;
  
-
----
-base-commit: da37959f4a22c6bb25a337fcc7946101c8a10f7b
-change-id: 20261129-gfx9-ring-max-dw-4e2e680b846e
-
-Best regards,
+@@ -79,12 +81,19 @@ mes_userq_create_wptr_mapping(struct amdgpu_device *adev,
+ 		ret = -EINVAL;
+ 		goto fail_map;
+ 	}
+-	/* Keep WPTR BO under eviction-fence control instead of pinning. */
+-	ret = amdgpu_evf_mgr_attach_fence(&uq_mgr_to_fpriv(uq_mgr)->evf_mgr, wptr_obj->obj);
+-	if (ret) {
+-		DRM_ERROR("Failed to attach eviction fence to wptr bo. ret %d\n", ret);
++
++	/* The BO may have been evicted, it needs a GPU address for the MES */
++	amdgpu_bo_placement_from_domain(wptr_obj->obj, wptr_obj->obj->allowed_domains);
++	ret = ttm_bo_validate(&wptr_obj->obj->tbo, &wptr_obj->obj->placement, &ctx);
++	if (ret)
+ 		goto fail_map;
+-	}
++
++	/* The BO is already validated; only attach the eviction fence. */
++	ev_fence = amdgpu_evf_mgr_get_fence(&uq_mgr_to_fpriv(uq_mgr)->evf_mgr);
++	if (!dma_fence_is_signaled(ev_fence))
++		dma_resv_add_fence(wptr_obj->obj->tbo.base.resv, ev_fence,
++				   DMA_RESV_USAGE_BOOKKEEP);
++	dma_fence_put(ev_fence);
+ 
+ 	ret = amdgpu_ttm_alloc_gart(&wptr_obj->obj->tbo);
+ 	if (ret) {
 -- 
-Eren Özen <erenozen@protonmail.com>
-
+2.50.1
 
