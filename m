@@ -2,100 +2,97 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D63F6606A320
-	for <amd-gfx@archiver.kernel.org>; Mon, 30 Nov 2026 16:59:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFD76606A33B
+	for <amd-gfx@archiver.kernel.org>; Mon, 30 Nov 2026 17:19:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XN5LVNlG
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=aFdMvdfq
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 73F5610F29A;
-	Mon, 30 Nov 2026 16:58:58 +0000 (UTC)
-Received: from mail-oa1-f48.google.com (mail-oa1-f48.google.com
- [209.85.160.48])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1E4B410F29A
- for <amd-gfx@lists.freedesktop.org>; Mon, 30 Nov 2026 16:58:52 +0000 (UTC)
-Received: by mail-oa1-f48.google.com with SMTP id
- 586e51a60fabf-4a75fe043b6so459962fac.0
- for <amd-gfx@lists.freedesktop.org>; Mon, 30 Nov 2026 08:58:52 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796057931; cv=none;
- d=google.com; s=arc-20260327;
- b=f5eM/ZENTtHU8DNcWHmWN8imyQ4B1ZiCVq7o8Tpkvej/RFcy7aUczcK+iqEBYnzQoX
- ichLd02VvLzbdYvBcYwUo3oZEroDX6U96S4dU+/RvCTB7Gw4YkzPKsg4GKgEddwvaQGN
- bAuXAkXdubutRwSuou5/1xXP12i7G3ixflDPGN1Th+1LRfImATJx25+1g378iEwmLeEn
- ZguRjcFvHSzjfmRJXMdwEafoQxGRESmS7/zERyU0V5N348GYuUjA7MbSatv+YJVHhfcT
- A0GOD6qzt09YyPYPb2xzudiyi6hzSH6iEH71jq9UWOdMnyBJD59fE3phPcW/wSU7sV9S
- Gj2Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=wRZ7g0uYA7bka/+lChoPuK3/iJMCw6muP7HczzCHxTg=;
- fh=SBnZ8AzRvoiL+Jvd15vm7AGLWOf9vn3uOIp3juhIaD0=;
- b=sp9yRmVnaVUiSEgsTl+szkW5Y4llY5ey3j6O37AEJAM6hl3RBgCBXUCTE1TnUNaAbD
- tzqu3EkPJ7lJbMKJ8/WDMgEv9jOD1XCoQcqQagAMeZ8xlHjc8mu7EfxCsXarh/N+6irY
- A4u/buI0uD+GsSkKH0md8zL4ChgaLaO/qw8anpO1CmScIa3cJ4Ab3MuQl7cb+q8DdkWX
- ByTtnRtX/Agkfxg8u0O5RvK/AtDdJPSwEDtlAYhYX94ZqKlLaTSBpXRj8Qesq66+7+UF
- ovtmi7Bs9KiE3rsOjYTPBQy5tsPOxAp8Ar+gSRpNJNxesBeAqU6MsSrIg/jtsuK1yS4M
- Vr+Q==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796057931; x=1796662731; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=wRZ7g0uYA7bka/+lChoPuK3/iJMCw6muP7HczzCHxTg=;
- b=XN5LVNlGQ45U+b+MyCGpJCM12elz8A6xVbfh6GfZ5MG4x9rYSP8Ijil3v8uay/fzdh
- NIUR2OqlZwIkrsOCLdDgN6J7FlQ2k2415QYcPyjy/1zVggJFAQYGlP/keUi2IUMKea96
- Qso79L56q3ehQZ7mClhoB01EHtIxT4o4oN6QZ99JmSLHJrdUsBPhfx3U4MIucaWhWybG
- 0ac5iWuOCRZ8q/HMV4IaB0y79aOAnfPBTi08Fu8EExMg/jPr+7T5cZpDBPmEyWLRBcft
- 2S4DwkBfp6B7H8y2asA0dJui85n4Tgxxs0x+vI8X0KOlPoF/xFwy1Ef9kgu+M0oFfc6O
- 6ugg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796057931; x=1796662731;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=wRZ7g0uYA7bka/+lChoPuK3/iJMCw6muP7HczzCHxTg=;
- b=vy3iNJ7BwcgYYr+e4m47EZJSQSki1dt2qS63dn0amULe7tbryY64uJBBavhm1ciqKi
- 1QrzUFXqGwaY2j+jD7NE+FHXt5cFLVVT6YPEFqNLUBqWFvStvhDjTqxPZ1THjzd4D1cl
- D9Q6dsatKh3H0WY99l6S40dY+kThvdYVggxJEvUIGRRuPO8d+xpHJWiKto9resJApZhi
- B+FlOKEu/+cBb3/Vnoc+dxlg4qkx5/3b2TpmPAAgrj4QBX9dMPO0kaZW2PptOQnQVChA
- QTCHjDzM5VQWPfPZmiYWq/mDmO3xPtGCzIuSqofjf1O/tTBDIG9ffDnRZjxBebU0vkJu
- Zsrw==
-X-Forwarded-Encrypted: i=1;
- AL+hErGUMN/hYyeehM4FSnlfJxAqIhcSCJTGrRAQD/EzM4A6hUPFYh254dfE+Gox5EiGeW/JYL+/RVXF@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z9Y9OP2ssrigW9K1vVaSDcugkzEwtV+b2EPEiWnteq1UbExA9dt
- 6vYf7o0dIKdR4JMSQS0kanQrSnB5gvNLggomdB7VfFDlFlGu7Nnr09XeiJwr1kTwPEeCHJj/Jen
- s17ttP25Slqf7nnSV43cY5ajFwxT+Rmc=
-X-Gm-Gg: AZFdTZe8174s8QK64hgNvrqjsUfCczyZePtCPfZSy5S6PUQbM1KcS8/2G+WH1hhvDht
- q5vf9xVZinwabUC5ibJcV8k+UdWHcJqubnHTxq4VmNWQvx6sSIkjx2BJcK4tGnB5I9Tq3ODP6zo
- 6rpRQFQaSpDFmpP+CTi4N+OF0lApqRJCJllMX6NSZFAXpx0dQ57A+ELwffLb5shBsscoECVDvAL
- Qch/XNmujH3nv9UMtoqEs9LuolQv8hk9yeHZDwrbI3oQbrG1nY3FjqRyE91cbIuBusWaurw3soL
- cWbeQEtcBR01zQCfnjqzY3Rm2ncBpkruHwIQ2aoMplheAtUIWtoRsNmVL6HI5O+w2UUM8NzubKE
- onjthTmvQiflNpE1YojVy+0ko1n2w4PFFpXSWS8R4aamULEHOw79h2xrcvfO5Fk2BBUU+zYIKWb
- Xa7wSniUhYtgTsViXhQAlRlKqZJJsyj0rq1sRA0ygiZcXQJwsnvu23n6elykE=
-X-Received: by 2002:a05:6808:c123:b0:53a:5069:cdef with SMTP id
- 5614622812f47-57a09b0c52emr53798720b6e.4.1796057931201; Mon, 30 Nov 2026
- 08:58:51 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4157810E277;
+	Mon, 30 Nov 2026 17:19:20 +0000 (UTC)
+Received: from BN8PR05CU002.outbound.protection.outlook.com
+ (mail-eastus2azon11011055.outbound.protection.outlook.com [52.101.57.55])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1DED510E277
+ for <amd-gfx@lists.freedesktop.org>; Mon, 30 Nov 2026 17:19:14 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=DWSM5GYHIKFJzUnkx5Lclbdc51AirjUOo3tv4DdmIBV5KrvwL+NLIq1wgGZezACQ636TflroVL7NEv3h6u6hyjdZWIPD9SQ2s9eD7E4vIBR48doK/92gui2p6A7Yp/se9w/KmDXQHDkj0mOcGzFfNHFGCdWD7ztfKTq2Ed24FY90TI57QAKzHGFHu+0pGdDbTq0Pz3P6wTqZy/Rm4jZTx/TjW4c0ouBh3SRpchrqTMRjQ07BJH80Zn4UM1og6XxqN+jq6POlfHVTR63pjnnX38Z6nmVpbaeJG/QXb+fLyxWownnXd31w7FC9lX/DprgEovwXEN6XNHxuD0BWeiA2VA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=uk4O/dPGDGiky3+PIb9QG5z0Dmo2+QVx8a81LeFhre4=;
+ b=W0wEhnWvPFa7deJjIHkyTJ44b5xeQidb2GAJCe7DRpvj/qH5esucfRuqNCZq5cDKbCb0ytMH/821wprYLWe2EBtS1EbkUIp801TS6cLgazNCAa0bhktYE/e5dPYnHSSMDLdiRsfbAjjyLwSqMZGfTxPsOaFZmCJMtfyOFmddgCxUPBXDRIMpvJ91+AlLmqQS8tHRnCQFcsrOKGSw4PGC/83PlNUh++W/+iseRN44p3EAf1fj7FhaBsOT6Jx0OrncETyxSZTgWcAHp/qqPUt/8nU4Yu8xzJp6V0+J9kG5EVByG1a4OqvqH3g71mAwZHr3x/pTfi3OVRDExeey7vB9oQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=uk4O/dPGDGiky3+PIb9QG5z0Dmo2+QVx8a81LeFhre4=;
+ b=aFdMvdfqAB7I9xfPTmn+PgOZyufq0x8keFe94sZGJhn+4m/B3vghjlMue8Xwd39oTg5lK3XhtkcZbGL9cjnATnTZ1lEQHYbfNxmj/H6BY0bT0JF5p4DYRsJoFr9W5pO525a2eQEmSxvX5DweSbMhyVu7ZX1GJSAfbMtSrxDUIK4=
+Received: from DS1P223CA0023.NAMP223.PROD.OUTLOOK.COM (2603:10b6:8:44e::12) by
+ MN2PR12MB4422.namprd12.prod.outlook.com (2603:10b6:208:265::9) with
+ Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.662.13; Mon, 30 Nov 2026 17:19:10 +0000
+Received: from DM3PEPF000265B8.namprd04.prod.outlook.com
+ (2603:10b6:8:44e:cafe::99) by DS1P223CA0023.outlook.office365.com
+ (2603:10b6:8:44e::12) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Mon,
+ 30 Nov 2026 17:19:10 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com;
+ dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ DM3PEPF000265B8.mail.protection.outlook.com (10.167.23.245) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Mon, 30 Nov 2026 17:19:09 +0000
+Received: from mukjoshi-dev.amd.com (10.180.168.240) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 30 Nov
+ 2026 11:19:07 -0600
+From: Mukul Joshi <mukul.joshi@amd.com>
+To: <amd-gfx@lists.freedesktop.org>
+CC: <Felix.Kuehling@amd.com>, <Harish.Kasiviswanathan@amd.com>,
+ <philip.yang@amd.com>, Mukul Joshi <mukul.joshi@amd.com>
+Subject: [PATCHv2] drm/amdgpu: allow sparse UALink accelerator IDs in pPod
+ validation
+Date: Mon, 30 Nov 2026 12:18:27 -0500
+Message-ID: <20261130171854.489910-1-mukul.joshi@amd.com>
+X-Mailer: git-send-email 2.56.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261128-amdgpu-uninitialized-data-imu_v13_0-v1-1-e2c0ddb75ee7@kernel.org>
-In-Reply-To: <20261128-amdgpu-uninitialized-data-imu_v13_0-v1-1-e2c0ddb75ee7@kernel.org>
-From: Alex Deucher <alexdeucher@gmail.com>
-Date: Mon, 30 Nov 2026 11:58:38 -0500
-X-Gm-Features: Aa3M54qQ2_t2r-Q7H-5aY0bYIlzSx6zMcVw42E7jPjHHu6xolRDIcN7gyiFX_GQ
-Message-ID: <CADnq5_OZ=hEgN19jW92i8mQtNHPE0vGHPwDkKONNioOgqyaVLQ@mail.gmail.com>
-Subject: Re: [PATCH] drm/amdgpu: Initialize data to NULL in
- imu_v13_0_program_rlc_ram()
-To: Nathan Chancellor <nathan@kernel.org>
-Cc: Alex Deucher <alexander.deucher@amd.com>, 
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Hawking Zhang <Hawking.Zhang@amd.com>, Frank Min <Frank.Min@amd.com>,
- Likun Gao <Likun.Gao@amd.com>, 
- amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- llvm@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
+ (10.181.42.216)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DM3PEPF000265B8:EE_|MN2PR12MB4422:EE_
+X-MS-Office365-Filtering-Correlation-Id: 0216cf39-dd2f-415e-d751-08df4f060be1
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|36860700016|23010399003|376014|1800799024|82310400026|10067099003|56012099006|11063799006|261022105027099003|261021123027099003|261021121427099003|261026140227099003|261028144727099003|261102123227099003|261009223027099003|18002099003;
+X-Microsoft-Antispam-Message-Info: 7o7W3b40bU9TM0yyuBkjJH9DVsC/8CK6XpZggeVQ5DXSCVgwNjj9a+6B2RFs//Dd7Hxy0DbgtW4OAXSXk8v0xECSioik5iQhBcw6Oh8uEmf61UmQyxOhO3erzgjmrwcQY0KK8dLbmrtNw1eR5KVCHE4B1lL8UzEM65v/OTLzIudXtxZOeyCNIERCXiD8Mzj+PXiAIKeRAXM6Dn1VgT+reOgCql1us1X4FBU+puvE17DQ/9lGUgjcWBoLCtGn3nHsDwQOMdWaP/ll2IL5drXm1bEyv+5qjv5NLmfJb5OVcdoC+fGH75fhdtvj4kjv9nLP4rZ9+YCZ7dfwDgU65QEFnORjf+1kLJG5iyRyOEb5BUPo6qH1oPcSxVltPmpqQY7b+RGoQZb1Z/C8zYLjlZ1r2m6RQ2i0E6HvfXPKoW5Xa/ncaXKEKnt0ebuqBMZbMjAiKcxs+emVwDS7EpNeUUTOY+SKg3a9gsn3AGskZ3ktjqYpWkfHpBn+KBF5ZJh/PK0ClrvNfAwE0uLZSDr2drKik+D/20gRIM6lMdhGi+z2W9FYEvA0NeVHo+QUR/9GBGx8IZEiHU6GTVGCLZUQy/QFYx5P8shxmoUBkZN6fSQ5Ax+2TB78HcG6PNhwZP/nonKLTPJ1lnmizrEE62ZFOKWTAV0cFkwex8FcOSYf3HoIdq20b+LJQzGRj1njcWIGRVfbpVi9LtDPLO2E2FqR3JbXvw==
+X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:satlexmb07.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
+ SFS:(13230040)(36860700016)(23010399003)(376014)(1800799024)(82310400026)(10067099003)(56012099006)(11063799006)(261022105027099003)(261021123027099003)(261021121427099003)(261026140227099003)(261028144727099003)(261102123227099003)(261009223027099003)(18002099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: XBLXeZrgKuSXrpn9yiUwZGOM2k1aczSMXETht7WDRSKa43RSxJEP4g4hOVDMw7l66aIfMpB7O9ufQmOcChEljd2gzDCuVras3uN21BVsNR3LvGfKn0FoItpBN3aK9KQ4Sy0DigkCKNct4joIQuQ7Pj5T/ZZVQ5AtAg73RIdy38jgZINdvIT1rHrnSnJYkch4ndl2oUWuKDz5G9pUmEQY+rLyUFiYIBn41qITH3dxpHMgRpuqYidy5p4ma9EnWymtXGS4INWlYXlMc/7jnVUoGG4GhnxlvNPYmQZULWE1/RZm4wWwCKNP0Ed/A+PtMAqRKrdN7jBinYHIkUoFMIexbW8mGbtUVsE85smEX5LzF6PpVSbxvHd7QyokMqMglZxldh0RRx7bT5YCYeIoJGxganpx/citWBwhSZEp9uxmr0fGiQ+g9g7R/sOq6irf6+f6
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 17:19:09.7081 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0216cf39-dd2f-415e-d751-08df4f060be1
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
+ Helo=[satlexmb07.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: DM3PEPF000265B8.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN2PR12MB4422
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -106,73 +103,63 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, Nov 28, 2026 at 11:26=E2=80=AFAM Nathan Chancellor <nathan@kernel.o=
-rg> wrote:
->
-> Clang warns (or errors with CONFIG_WERROR=3Dy / W=3De):
->
->   drivers/gpu/drm/amd/amdgpu/imu_v13_0.c:264:30: error: variable 'data' i=
-s uninitialized when used here [-Werror,-Wuninitialized]
->     264 |                         program_imu_rlc_ram(adev, data, (const =
-u32)size);
->         |                                                   ^~~~
->
-> It is not wrong that data is passed to program_imu_rlc_ram()
-> uninitialized but since this warning happens early in clang's frontend,
-> it cannot see program_imu_rlc_ram() is meber called due to r being
-> -EINVAL and even if it were, data would not be dereferenced because size
-> is 0, so it is never actually used uninitialized.
->
-> It is bad form to pass uninitialized values to functions even if they
-> are not used, so just initialize data to NULL to silence the warning, as
-> it will need to be properly set up when support for calling
-> program_imu_rlc_ram() is added.
->
-> Fixes: 9caddf5f7de7 ("drm/amdgpu: Add imu v13 ip block v2")
-> Signed-off-by: Nathan Chancellor <nathan@kernel.org>
+The pPod size reported by PSP is the number of GPUs in the physical
+pod, not an upper bound on accelerator IDs. Accelerator IDs can be
+sparse, e.g. a 1-plane/2-GPU-per-node AFM config reports a pPod size
+of 4 for accelerator IDs 0, 1, 4 and 5.
 
-I already squashed the identical change into the original patch last week.
+Both __check_ppod_info() and check_ppod_state() rejected any
+accelerator ID >= pPod size, leaving accelerators 4 and 5 stuck in
+the unconfigured state. Bound the accelerator ID by
+AMDGPU_UALINK_ACCEL_MAX instead, which matches the size of the
+per-accelerator bitmaps.
 
-Thanks,
+Fixes: af9a280325b5 ("drm/amdgpu: Add sysfs API for UALink physical pod setup")
+Fixes: 448a35158bee ("drm/amdgpu: Assign accel state based on ASP config")
+Signed-off-by: Mukul Joshi <mukul.joshi@amd.com>
+---
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-Alex
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c
+index 2d4a17e11a1f..0982d8455b0c 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c
+@@ -112,10 +112,11 @@ static bool __check_ppod_info(struct amdgpu_device *adev,
+ 			ppod->size, AMDGPU_UALINK_ACCEL_MAX);
+ 		return false;
+ 	}
+-	if (ppod->accel_id >= ppod->size) {
++	/* pPod size is a GPU count; accelerator IDs may be sparse. */
++	if (ppod->accel_id >= AMDGPU_UALINK_ACCEL_MAX) {
+ 		dev_dbg(adev->dev,
+-			"Accelerator ID %u greater or equal pPod size %u\n",
+-			ppod->accel_id, ppod->size);
++			"Accelerator ID %u out of range [0..%u)\n",
++			ppod->accel_id, AMDGPU_UALINK_ACCEL_MAX);
+ 		return false;
+ 	}
+ 
+@@ -928,9 +929,9 @@ check_ppod_state(struct amdgpu_device *adev,
+ 			setup->ppod.size, AMDGPU_UALINK_ACCEL_MAX);
+ 		return AMDGPU_UALINK_ACCEL_STATE_UNCONFIGURED;
+ 	}
+-	if (setup->ppod.accel_id >= setup->ppod.size) {
+-		dev_dbg(adev->dev, "Accelerator ID %u greater or equal pPod size %u\n",
+-			setup->ppod.accel_id, setup->ppod.size);
++	if (setup->ppod.accel_id >= AMDGPU_UALINK_ACCEL_MAX) {
++		dev_dbg(adev->dev, "Accelerator ID %u out of range [0..%u)\n",
++			setup->ppod.accel_id, AMDGPU_UALINK_ACCEL_MAX);
+ 		return AMDGPU_UALINK_ACCEL_STATE_UNCONFIGURED;
+ 	}
+ 	return AMDGPU_UALINK_ACCEL_STATE_PPOD_CONFIGURED;
+-- 
+2.56.0
 
-> ---
->  drivers/gpu/drm/amd/amdgpu/imu_v13_0.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->
-> diff --git a/drivers/gpu/drm/amd/amdgpu/imu_v13_0.c b/drivers/gpu/drm/amd=
-/amdgpu/imu_v13_0.c
-> index aea418be444a..eb18c7d3e120 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/imu_v13_0.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/imu_v13_0.c
-> @@ -253,7 +253,7 @@ static void program_imu_rlc_ram(struct amdgpu_device =
-*adev,
->  static void imu_v13_0_program_rlc_ram(struct amdgpu_device *adev)
->  {
->         u32 reg_data, size =3D 0;
-> -       const u32 *data;
-> +       const u32 *data =3D NULL;
->         int r =3D -EINVAL;
->
->         WREG32_SOC15(GC, 0, regGFX_IMU_RLC_RAM_INDEX, 0x2);
->
-> ---
-> base-commit: fc652f23f1c3c727e561ca66bafd58000208e3a9
-> base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.=
-git master
-> change-id: 20261128-amdgpu-uninitialized-data-imu_v13_0-956b94f659dd
->
-> Best regards,
-> --
-> Cheers,
-> Nathan
->
