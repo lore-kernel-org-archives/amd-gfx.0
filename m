@@ -2,65 +2,66 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76EFC606A327
-	for <amd-gfx@archiver.kernel.org>; Mon, 30 Nov 2026 13:44:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DB9A606A320
+	for <amd-gfx@archiver.kernel.org>; Mon, 30 Nov 2026 13:44:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0DQOLhgj
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hNzS9C3X
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E0F1210F036;
+	by gabe.freedesktop.org (Postfix) with ESMTP id ED6AD10F045;
 	Mon, 30 Nov 2026 13:44:17 +0000 (UTC)
-Received: from mail-wr2-f9.google.com (mail-wr2-f9.google.com [74.125.225.73])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0C7DA10E7F8
- for <amd-gfx@lists.freedesktop.org>; Mon, 30 Nov 2026 01:15:55 +0000 (UTC)
-Received: by mail-wr2-f9.google.com with SMTP id
- ffacd0b85a97d-4ab565cd9a1so1737049f8f.0
- for <amd-gfx@lists.freedesktop.org>; Sun, 29 Nov 2026 17:15:55 -0800 (PST)
+Received: from mail-wm2-f10.google.com (mail-wm2-f10.google.com
+ [74.125.225.138])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BE59810E250
+ for <amd-gfx@lists.freedesktop.org>; Mon, 30 Nov 2026 01:10:03 +0000 (UTC)
+Received: by mail-wm2-f10.google.com with SMTP id
+ 5b1f17b1804b1-4b886ebe069so26807175e9.1
+ for <amd-gfx@lists.freedesktop.org>; Sun, 29 Nov 2026 17:10:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796001354; x=1796606154; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1796001002; x=1796605802; darn=lists.freedesktop.org;
  h=content-transfer-encoding:content-type:subject:from:cc:to
  :content-language:user-agent:mime-version:date:message-id:from:to:cc
  :subject:date:message-id:reply-to:content-type;
- bh=eCDq34UWRq5yMG/YJ5RLxXvm6+OyxV4iKhh7PosdyLg=;
- b=0DQOLhgjazV/Ar4frAlVKouDQDfdhR0hr1bE6niLfucZAXiSPxY31M/gY1FCe8TymV
- R+tJ+L+5J9Blzt+17/AEvsMxDvrKDY1RAUkKdHEB422PL46JkiTjfKiJih8C3rkeBh08
- yPAvYQdy+Ohao38U/TrTgggo/uNvNC9nw7bKYf9m4r6MtxHJtCALRzC6c2OhsKEOrkMf
- q4ThV0J4Tr8R9yBQ/ipj7ZRwq0+WM7SOrD+CBMzTDtwusZDgFyCw6P8EE62rB4ZtuchT
- 3a2O7f4UBOBkL1V45agb78rM6xcjlJ4bOpp5ljtimiqZISGfM5ojhYnjIzNr0V5RmGwp
- FggA==
+ bh=uePKERkPYqyNMKFitbdJV3Xl/oPfgxHA9R+TZal+XKQ=;
+ b=hNzS9C3XR8yNF4fixBNiV5Uat5Pzt6G7yThtN46deAn7NfWz/lgoFhdknv0YjqXADN
+ +xkuyKFMPSafMxDV/Tqzwby6nHXNJLRi2q598751ZMIFiEzqLrDG+BU8JEu8+v4Nvq/z
+ 6UrgybwK7A1DzYCKHvo6i+pCx4UkP9In1teG5wz4DLC7+ewJ8vPK1iF0YOo+KFj4XTDD
+ rSjkYHRetxI2OYJsaeLGcQqTMlWmFh6oj4zR9TwlirHVsuussDnI2xEm2FMGucAejWYd
+ edvNgv5gQrN1m3OHZv0QCPGdECdrvSb41R6ALXjYkUyOzrWo3OxDmZL1Wklp3GNrkfNo
+ WFkA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796001354; x=1796606154;
+ d=1e100.net; s=20260707; t=1796001002; x=1796605802;
  h=content-transfer-encoding:content-type:subject:from:cc:to
  :content-language:user-agent:mime-version:date:message-id:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=eCDq34UWRq5yMG/YJ5RLxXvm6+OyxV4iKhh7PosdyLg=;
- b=jizmMV5DIh6KOic65YCHdD53lxMjnzKnWDjKVoY/mJ8nlRHssmqlL0Y+j4nzMV8Eja
- 4088F4pjfVZADaDiiksdSBvOzLsFvL9fP9Qm2dGdPnfyXtTZzwkFaA+3kFWeJClq/SGN
- tedaTOZMwaRX56HEUcvAyfCV2YJJk2xG64LEDDOeBSsn0BaLiWayQ3vQ3aDx7gyQrPpz
- 6Mxi9drZMpz0zyD2yYcr+UB/3B2QXeySO+j+MOcdsruvgiT7+yhoN34yU68FFJdItXSL
- SzQAayRcj+SwZdi/VrX0m1W1+dS7hcKo5qPajX9VO1zLGM/9CxwWlrvJZaiYLFkTOh+4
- UUmg==
-X-Gm-Message-State: APuU4Z9To37yZKHW9qgulVoQD4F/JACU/CkYiZl0a7OnbngVXRqXwYjQ
- 0oXqMuWG/cp8PM52LsKKoKJkLOdKmWw59EDlDPMsnVB/AbpFMyLBNpLfFyzUywPLqUY=
-X-Gm-Gg: AZFdTZdgkZ7rsJ4vwtXWwq8Oq5yNVkTTiwmf17Xrd8RoxpADNf4PNwY9NyQWueaU/hZ
- lMbP28BRmZ6QheKDZmBJtQQx5Phrf9jjyGJFa0xl9fKQ+iA1XjbNSjoR59lSr2ascP5phhEXvFW
- qnGU0MnAOYkrJZ7DmY/RrELinvdS/b5DCd9k5YnicEBuwxkQjr2bJyE9CLk8FUWbVPdscN+BYI7
- adx+dG/IXwYoMk1bryrxbNW04Wi0FY+LlEjWJwxgXoYufwuOSp4WyiYfmZzXBPGdTbib9GKdVv0
- 9JiUmbB1LVPqq0WOhM8rognwBGVbp6Ou/Nn1YiiH4+6hk7gPf3zjInjvM49YDF1tnkFo/OkyYw2
- ZRNM1xNf6dXvAj0rqMXCkLWRdjNX+f0dZomhmGU0ORwKv9WGTIxkJ62sJPvO5MUNc6lq9YyMN54
- nQp9UIE23IYVtO+AkVDAigrzWH6VW25+rf4G4mKZooxjl4WaNoIDjuZWFwGYT2O8Uq9+KTZoISE
- oBCb0vgUAEAegJ8RjcmJlRQUF0X+2QkF5DCYWEcHcDm9j7Zqhh48Q/flidfHVMxseblmTbEl9na
- s6l+YyHYOHEf+GNr1wDTdyhmmNhojp03XgHpVw==
-X-Received: by 2002:a05:600c:a317:b0:4bb:a5f1:fb56 with SMTP id
- 5b1f17b1804b1-4bba5f20897mr270841655e9.26.1796001354104; 
- Sun, 29 Nov 2026 17:15:54 -0800 (PST)
+ bh=uePKERkPYqyNMKFitbdJV3Xl/oPfgxHA9R+TZal+XKQ=;
+ b=nDSO5tRdA7IuwRHjZygvldlH5ywrUMq7orwiim4+UKODhcCiibtE8KmZIU06cNxf5w
+ VTvjNaf6Ry0hcsA9EvoVn+4iiIxkyI695WYbSDKtoCsEbN1e6WzmvGBfNQN/6DgCitu9
+ 6uvPM/zgK6XfElu2l+o2kYgj1GLSEdCidJ219Oruh1LaK8RZIT2FH5EjvPSJig58yyL8
+ apn8J8D7OYgXGo6RxE/UwbRHoW5dBWKm6JRlHFqOXkjENlf6mb52dLwEno59JqaeleQc
+ kGxTn8X0BZcUHsK64weqleKLyPICzGPQE1G2mIWg+Su2i8sRmj+CXdz2tD0hyRTVdIUa
+ y0Lw==
+X-Gm-Message-State: APuU4Z+ENXX0zMrBFeEHSddO8jZiwSplZJRg1lGAnUURGjQWy6fmtM0y
+ gVwQL31Nmme1Rd0ng5u1Ya2Sv0xsdSlUxtq21xQXC71lZwcCqtkFTVlTOZSe5uPzUY4=
+X-Gm-Gg: AZFdTZfE7eupVeoHa7GdS/DWCqfUbkN3xMmWhQp9fNyFTWebpifQENQffQ53t+3qqbL
+ D2skOiPyE4aR+18e0faeg9tFiTiTWhi5kw8/daJljJZJ8PKU4kwCLd4o9de+KpALNXpjL3hzNkc
+ /I8BbpT/xLXEnLn6JstZnd2CGaJpjUpd0Kbx6+6bQST2BqWQ16mxW01m9Bsit4C9wPDHQb2rjxS
+ XCTNGYW7FjpZ8Y8ILY06rYdyLk6vJg9q8KFhiobTyQb2vqKUQRd/fhC5ThEsn7yCurY3hvt36tI
+ 9xKfzAfapjHqMd7gEJo3IF9fWDrO7HcE8s2Kq8jYe6xAo/+I4XMoLdhhYzKwH4Y/mvmCUUHKaut
+ ydaUtzExEyTA2wmQnOfh55bEd7UsUCfbC/7II45k6TZ1w42nVODhbnw6jMgqp6ooe+1W80bGsY6
+ r0gRsIQrHzZk7AQSizl0GH6WEQxOeoQMclGaXCjx+TfGz731++bGstKLCV9fWXAJUOwHU1GEGTJ
+ xkftdSHCETd+zvW8epOkMyqRpH9+XahTd7UUbh2/KoI+5pmNa7dO8p8DNfmMkwxp76OIOlCQnZ8
+ 3mI2oFO5sPdWSx0RUDMn3ZAo8mn8Pp0E3n6hEfFFGXIHGPsHFjCnWCt8tQ==
+X-Received: by 2002:a05:600c:83ca:b0:4a1:9661:14b5 with SMTP id
+ 5b1f17b1804b1-4bb888176eamr672975675e9.29.1796001002223; 
+ Sun, 29 Nov 2026 17:10:02 -0800 (PST)
 Received: from [192.168.1.11] ([31.94.68.154])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bbb97e5356sm222819555e9.4.2026.11.29.17.15.51
+ ffacd0b85a97d-4ab6b110c3csm58781052f8f.36.2026.11.29.17.09.58
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Sun, 29 Nov 2026 17:15:52 -0800 (PST)
-Message-ID: <e6531502-2a60-48bb-b15c-a442b083fa62@gmail.com>
-Date: Mon, 30 Nov 2026 01:15:51 +0000
+ Sun, 29 Nov 2026 17:10:00 -0800 (PST)
+Message-ID: <14ea78a6-3ada-47ef-bf94-b69789093e49@gmail.com>
+Date: Mon, 30 Nov 2026 01:09:57 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
@@ -75,8 +76,8 @@ Cc: Alex Deucher <alexander.deucher@amd.com>,
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
  Richard Lane <richardlanedev@gmail.com>
 From: Richard Lane <richardlanedev@gmail.com>
-Subject: [PATCH v5 2/3] drm/amd/display: unlock secondary tile on Apple 4K/5K
- iMac panels
+Subject: [PATCH v5 1/3] drm/amdgpu: use pitch and surface offset for GMC v7/v8
+ fb size
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 X-Mailman-Approved-At: Mon, 30 Nov 2026 13:44:16 +0000
@@ -98,184 +99,65 @@ X-Spam-Status: No, score=-14.2 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Apple 21.5" 4K (iMac18,2, iMac19,2) and 27" 5K (iMac15,1, iMac17,1,
-iMac18,3, Polaris-based iMac19,1) Retina iMacs expose their internal
-panel as a 2x1 tiled display over an eDP root link and a secondary DP
-link. At boot, the panel TCON operates in single-pipe mode and holds the
-secondary DP link's HPD line low until unlocked via DPCD registers.
+gmc_v7_0_get_vbios_fb_size() and gmc_v8_0_get_vbios_fb_size() currently
+calculate the pre-OS framebuffer reservation as VIEWPORT_WIDTH *
+VIEWPORT_HEIGHT * 4, assuming the scanout stride matches the viewport
+width and that the surface starts at offset 0 of VRAM.
 
-Enable native tiled detection and link training for DCE < 12 Apple 4K/5K
-Retina iMac panels:
-- Latch the root eDP link via DPCD 0x4F1 prior to reading its EDID in
-  dm_helpers_read_local_edid() on Apple hardware (DCE < 12) so the
-  TCON exposes its full DisplayID tile properties even when Apple and
-  OpenCore Legacy Patcher (OCLP) EFI folders are absent.
-- Point the secondary DP dc_link to the root eDP dc_link
-  (apple_imac_peer) during EDID quirk matching on DCE < 12 iMac15,1
-  (AE01/02), iMac17,1 (AE05/06), iMac18,3 (AE11/12), iMac18,2/19,2
-  (AE19/1A), and Polaris-based iMac19,1 (AE25/26). Match both single
-  and tiled IDs while checking connector_signal == SIGNAL_TYPE_EDP so
-  only the root link sets the peer. DCE >= 12 support for Vega-based
-  iMac19,1/19,2, iMacPro1,1, and iMac20,x is documented as TODO.
-- Latch the secondary tile via DPCD 0x4F1  on the root eDP link when
-  probing the secondary link, allowing the secondary link to read its
-  EDID and populate DRM's DisplayID tile properties (has_tile,
-  tile_group, and tile_is_single_monitor).
-- Write the 3-byte Boot Camp source table (0x04, 0x1d, 0x03) to DPCD
-  0x310 in dpcd_set_source_specific_data() to unlock the secondary tile.
-- Unlatch both tiles (0x4F1) and clear DP_SOURCE_TABLE_REVISION (0x310)
-  and DP_EDP_CONFIGURATION_SET (0x10A) in amdgpu_dm_apple_imac_unlatch()
-  during dm_suspend() so the TCON returns to single-pipe mode for the
-  EFI boot screen across reboots.
+On Apple Retina iMacs, EFI initializes a single-tile viewport at boot
+but allocates a full-panel stride surface in mmGRPH_PITCH and places
+mmGRPH_PRIMARY_SURFACE_ADDRESS at an offset (e.g. 0x300000) from
+vram_start. Reserving only VIEWPORT_WIDTH * VIEWPORT_HEIGHT * 4 bytes
+allows permanent TTM driver BOs to overlap the active scanout and
+corrupt the boot splash screen.
+
+Calculate the reservation size using mmGRPH_PITCH instead of
+VIEWPORT_WIDTH and add the mmGRPH_PRIMARY_SURFACE_ADDRESS offset from
+vram_start so the full active pre-OS scanout region is preserved.
 
 Signed-off-by: Richard Lane <richardlanedev@gmail.com>
 ---
- .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c | 19 ++++++++++
- .../amd/display/amdgpu_dm/amdgpu_dm_helpers.c | 35 +++++++++++++++++++
- drivers/gpu/drm/amd/display/dc/dc.h           |  1 +
- .../drm/amd/display/dc/link/link_detection.c  |  5 +++
- .../dc/link/protocols/link_dp_capability.c    |  4 +++
- 5 files changed, 64 insertions(+)
+ drivers/gpu/drm/amd/amdgpu/gmc_v7_0.c | 8 +++++---
+ drivers/gpu/drm/amd/amdgpu/gmc_v8_0.c | 8 +++++---
+ 2 files changed, 10 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-index 3d2201285888..6275a585593c 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-@@ -1610,6 +1610,23 @@ STATIC_IFN_KUNIT void dm_destroy_cached_state(struct amdgpu_device *adev)
- }
- EXPORT_IF_KUNIT(dm_destroy_cached_state);
+diff --git a/drivers/gpu/drm/amd/amdgpu/gmc_v7_0.c b/drivers/gpu/drm/amd/amdgpu/gmc_v7_0.c
+index c09f5153679e..00704dbfc1bb 100644
+--- a/drivers/gpu/drm/amd/amdgpu/gmc_v7_0.c
++++ b/drivers/gpu/drm/amd/amdgpu/gmc_v7_0.c
+@@ -929,9 +929,11 @@ static unsigned int gmc_v7_0_get_vbios_fb_size(struct amdgpu_device *adev)
+ 	} else {
+ 		u32 viewport = RREG32(mmVIEWPORT_SIZE);
  
-+static void amdgpu_dm_apple_imac_unlatch(struct dc *dc)
-+{
-+	const u8 zeros[3] = { 0 };
-+
-+	for (int i = 0; i < dc->link_count; i++) {
-+		struct dc_link *link = dc->links[i];
-+
-+		if (link->apple_imac_peer) {
-+			core_link_write_dpcd(link, DP_SOURCE_TABLE_REVISION, zeros, 3);
-+			core_link_write_dpcd(link, DP_EDP_CONFIGURATION_SET, zeros, 1);
-+			core_link_write_dpcd(link, 0x4F1, zeros, 1);
-+			core_link_write_dpcd(link->apple_imac_peer, 0x4F1, zeros, 1);
-+			break;
-+		}
-+	}
-+}
-+
- static int dm_suspend(struct amdgpu_ip_block *ip_block)
- {
- 	struct amdgpu_device *adev = ip_block->adev;
-@@ -1677,6 +1694,8 @@ static int dm_suspend(struct amdgpu_ip_block *ip_block)
- 
- 	amdgpu_dm_hpd_rx_irq_work_suspend(dm);
- 
-+	amdgpu_dm_apple_imac_unlatch(dm->dc);
-+
- 	dc_set_power_state(dm->dc, DC_ACPI_CM_POWER_STATE_D3);
- 
- 	if (dm->dc->caps.ips_support && adev->in_s0ix)
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_helpers.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_helpers.c
-index 6192c0f6086d..0863628c9d67 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_helpers.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_helpers.c
-@@ -29,6 +29,7 @@
- #include <linux/string.h>
- #include <linux/acpi.h>
- #include <linux/i2c.h>
-+#include <linux/dmi.h>
- 
- #include <drm/drm_atomic.h>
- #include <drm/drm_probe_helper.h>
-@@ -173,6 +174,31 @@ STATIC_IFN_KUNIT void apply_edid_quirks(struct dc_link *link, struct edid *edid,
- 		drm_dbg_driver(dev, "Force FreeSync min to 60 Hz on panel id %X\n", panel_id);
- 		edid_caps->panel_patch.force_freesync_min_hz = 60;
- 		break;
-+	/*
-+	 * Workaround for Apple 21.5" 4K and 27" 5K iMac 2x1 tiled panels
-+	 * (eDP root + secondary DP). Point secondary->apple_imac_peer to root
-+	 * so detection/suspend can latch/unlatch the TCON via DPCD; match both
-+	 * single/tiled IDs and gate on eDP so only root sets the peer.
-+	 * IDs (Single/Tiled): iMac15,1 (AE01/02), iMac17,1 (AE05/06),
-+	 * iMac18,3 (AE11/12), iMac18,2/19,2 (AE19/1A), iMac19,1 (AE25/26);
-+	 * TODO (DCE >= 12): iMac19,1/19,2 Vega, iMacPro1,1 (AE1D/1E),
-+	 * iMac20,x (AE31/32, AE35/36).
-+	 */
-+	case drm_edid_encode_panel_id('A', 'P', 'P', 0xAE01):
-+	case drm_edid_encode_panel_id('A', 'P', 'P', 0xAE02):
-+	case drm_edid_encode_panel_id('A', 'P', 'P', 0xAE05):
-+	case drm_edid_encode_panel_id('A', 'P', 'P', 0xAE06):
-+	case drm_edid_encode_panel_id('A', 'P', 'P', 0xAE11):
-+	case drm_edid_encode_panel_id('A', 'P', 'P', 0xAE12):
-+	case drm_edid_encode_panel_id('A', 'P', 'P', 0xAE19):
-+	case drm_edid_encode_panel_id('A', 'P', 'P', 0xAE1A):
-+	case drm_edid_encode_panel_id('A', 'P', 'P', 0xAE25):
-+	case drm_edid_encode_panel_id('A', 'P', 'P', 0xAE26):
-+		if (link->connector_signal == SIGNAL_TYPE_EDP &&
-+		    link->ctx->dce_version < DCE_VERSION_12_0 &&
-+		    (link->link_index ^ 1) < link->dc->link_count)
-+			link->dc->links[link->link_index ^ 1]->apple_imac_peer = link;
-+		break;
- 	default:
- 		return;
- 	}
-@@ -1299,6 +1325,15 @@ enum dc_edid_status dm_helpers_read_local_edid(
- 	if (link->dc->hwss.prepare_ddc)
- 		link->dc->hwss.prepare_ddc(link);
- 
-+	if (link->connector_signal == SIGNAL_TYPE_EDP &&
-+	    link->ctx->dce_version < DCE_VERSION_12_0 &&
-+	    dmi_match(DMI_SYS_VENDOR, "Apple Inc.")) {
-+		const char *product = dmi_get_system_info(DMI_PRODUCT_NAME);
-+
-+		if (product && str_has_prefix(product, "iMac"))
-+			dm_helpers_dp_write_dpcd(ctx, link, 0x4F1, &(const uint8_t){1}, 1);
-+	}
-+
- 	dm_helpers_wait_for_edid_ready(link, ddc);
- 
- 	/* some dongles read edid incorrectly the first time,
-diff --git a/drivers/gpu/drm/amd/display/dc/dc.h b/drivers/gpu/drm/amd/display/dc/dc.h
-index 8471dcfe24fd..bd3857267331 100644
---- a/drivers/gpu/drm/amd/display/dc/dc.h
-+++ b/drivers/gpu/drm/amd/display/dc/dc.h
-@@ -2018,6 +2018,7 @@ struct dc_scratch_space {
- 	bool skip_implict_edp_power_control;
- 	bool forced_psr_active;
- 	enum backlight_control_type backlight_control_type;
-+	struct dc_link *apple_imac_peer;
- };
- 
- struct dc {
-diff --git a/drivers/gpu/drm/amd/display/dc/link/link_detection.c b/drivers/gpu/drm/amd/display/dc/link/link_detection.c
-index 5b257f003f13..e89664b97419 100644
---- a/drivers/gpu/drm/amd/display/dc/link/link_detection.c
-+++ b/drivers/gpu/drm/amd/display/dc/link/link_detection.c
-@@ -1651,6 +1651,11 @@ bool link_detect_connection_type(struct dc_link *link, enum dc_connection_type *
- 		}
+-		size = (REG_GET_FIELD(viewport, VIEWPORT_SIZE, VIEWPORT_HEIGHT) *
+-			REG_GET_FIELD(viewport, VIEWPORT_SIZE, VIEWPORT_WIDTH) *
+-			4);
++		size = REG_GET_FIELD(viewport, VIEWPORT_SIZE, VIEWPORT_HEIGHT) *
++		       RREG32(mmGRPH_PITCH) * 4;
++		if (size)
++			size += RREG32(mmGRPH_PRIMARY_SURFACE_ADDRESS) -
++				lower_32_bits(adev->gmc.vram_start);
  	}
  
-+	if (*type == dc_connection_none && link->apple_imac_peer) {
-+		core_link_write_dpcd(link->apple_imac_peer, 0x4F1, &(const uint8_t){1}, 1);
-+		*type = dc_connection_single;
-+	}
-+
- 	return true;
- }
+ 	return size;
+diff --git a/drivers/gpu/drm/amd/amdgpu/gmc_v8_0.c b/drivers/gpu/drm/amd/amdgpu/gmc_v8_0.c
+index 15592027e7c0..a64a3cc07858 100644
+--- a/drivers/gpu/drm/amd/amdgpu/gmc_v8_0.c
++++ b/drivers/gpu/drm/amd/amdgpu/gmc_v8_0.c
+@@ -1037,9 +1037,11 @@ static unsigned int gmc_v8_0_get_vbios_fb_size(struct amdgpu_device *adev)
+ 	} else {
+ 		u32 viewport = RREG32(mmVIEWPORT_SIZE);
  
-diff --git a/drivers/gpu/drm/amd/display/dc/link/protocols/link_dp_capability.c b/drivers/gpu/drm/amd/display/dc/link/protocols/link_dp_capability.c
-index c487c5b87dfd..74954702c5a9 100644
---- a/drivers/gpu/drm/amd/display/dc/link/protocols/link_dp_capability.c
-+++ b/drivers/gpu/drm/amd/display/dc/link/protocols/link_dp_capability.c
-@@ -1496,6 +1496,10 @@ void dpcd_set_source_specific_data(struct dc_link *link)
- 				link->dc->vendor_signature.data.raw,
- 				sizeof(link->dc->vendor_signature.data.raw));
+-		size = (REG_GET_FIELD(viewport, VIEWPORT_SIZE, VIEWPORT_HEIGHT) *
+-			REG_GET_FIELD(viewport, VIEWPORT_SIZE, VIEWPORT_WIDTH) *
+-			4);
++		size = REG_GET_FIELD(viewport, VIEWPORT_SIZE, VIEWPORT_HEIGHT) *
++		       RREG32(mmGRPH_PITCH) * 4;
++		if (size)
++			size += RREG32(mmGRPH_PRIMARY_SURFACE_ADDRESS) -
++				lower_32_bits(adev->gmc.vram_start);
  	}
-+
-+	if (link->apple_imac_peer)
-+		core_link_write_dpcd(link, DP_SOURCE_TABLE_REVISION,
-+				     (const uint8_t[]){0x04, 0x1d, 0x03}, 3);
- }
  
- void dpcd_write_cable_id_to_dprx(struct dc_link *link)
+ 	return size;
 -- 
 2.55.0
