@@ -2,82 +2,78 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78905606A31C
-	for <amd-gfx@archiver.kernel.org>; Mon, 30 Nov 2026 13:44:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76F4C606A31C
+	for <amd-gfx@archiver.kernel.org>; Mon, 30 Nov 2026 13:44:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Tt/vsHsh
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I43ZsZxC
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CD94110F031;
+	by gabe.freedesktop.org (Postfix) with ESMTP id CD6D510F00B;
 	Mon, 30 Nov 2026 13:44:17 +0000 (UTC)
-Received: from mail-wr2-f0.google.com (mail-wr2-f0.google.com [74.125.225.64])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A8E1A10E8CC
- for <amd-gfx@lists.freedesktop.org>; Mon, 30 Nov 2026 01:17:04 +0000 (UTC)
-Received: by mail-wr2-f0.google.com with SMTP id
- ffacd0b85a97d-4a435d8cdaaso2183991f8f.1
- for <amd-gfx@lists.freedesktop.org>; Sun, 29 Nov 2026 17:17:04 -0800 (PST)
+Received: from mail-qt1-f176.google.com (mail-qt1-f176.google.com
+ [209.85.160.176])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 50AC510ED61
+ for <amd-gfx@lists.freedesktop.org>; Mon, 30 Nov 2026 02:11:44 +0000 (UTC)
+Received: by mail-qt1-f176.google.com with SMTP id
+ d75a77b69052e-5365f9a04c5so93566271cf.1
+ for <amd-gfx@lists.freedesktop.org>; Sun, 29 Nov 2026 18:11:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796001423; x=1796606223; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:subject:from:cc:to
- :content-language:user-agent:mime-version:date:message-id:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=yYTUbK5GDfsONpyBpkE5GdAVRjU0ENYS5GG6MbRMisw=;
- b=Tt/vsHshWHxIDi6rPOCnfUcLAUfQ5DO2YeeSZSunApIPQUuCjwP6hy/ND7GQ1+mEB/
- pOvYPD81qS638dSELTCKOCJZd24hDW+cHFam4s99rd2b0K2w5IfiOD/8R4jcpfyVxSvR
- AVrx9U20wn3wfvwQcgrAPR6tfL16L+cDBaLcgn00HTem5TKFC8u5nk33mgcVEOFCh059
- TrFKQdMum+pxdYlTFSNFh08tHG5fpnJGgz/ieC3lRl9PBiPVp8BBaEHFLfGypxbvWPml
- IXhNGww2FftNoyu1S8Kh5YY3sDw1mBnfWylfLJwhqilaUUYEEx0GuS3smV1Z85CQ09Lg
- UOzg==
+ d=gmail.com; s=20260707; t=1796004703; x=1796609503; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=gRZSxvWQ4GaihaV05ZTY7Jia2cpw8ne4fMB1/BmvKDs=;
+ b=I43ZsZxCZBxguavkIjNQtvj4JmkKYh08blbyfYTQDnUgBrm0CoBGq8KRlVxJdVYaGm
+ Nn717qoyfdIeDum72C+Db/XII2Tyh2smzLHji0yZkEXTOWSIkT426EQyHwCXKGECyT/3
+ 7fa8RRa5qwJTrvSqnz9iOJiku1Ulrhef1qY/XB0OPXs1pqIsKF7uWy53AUQuT7iHPU33
+ dAJHkTOw1SyGvI+P6GKBDb8YhC5rfdqxCsVzfJ7gQjRnOiCw+92kfFKcUDPqBqUi6Maa
+ 4w2UIK8tiyLAMZJk+VDMdICuxZWUdsPMv6Dd5KoCVZSwt/X/XiAJkJmevrMSrTc0nfxe
+ vuLg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796001423; x=1796606223;
- h=content-transfer-encoding:content-type:subject:from:cc:to
- :content-language:user-agent:mime-version:date:message-id:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=yYTUbK5GDfsONpyBpkE5GdAVRjU0ENYS5GG6MbRMisw=;
- b=OWdFd0IKmQT38xPnDPOKFKUTdhJOEftPvjbPuaDa/bntWNqqBPjBagIKZRMUqjB6K4
- PhCU5yLusNhLd0vY+Xb1z/NnqSc/+17N+X4EhYWNCwS937d5vYXP+JuJzmiQ8rWJ4I2z
- AGjegC3bu4Z1yGi0+lKbXvF6pz1Lo8nhsP6UUSn1nhRkvPyv7FvYQLx6U7MVAozUX+ak
- 3doDTZuiMu3Uz/4hAPPkgQ8YrtTrgl5fgoe+6jzPVyZoiyGtojq89zYKhD2PHHpisLCD
- 7h1QBmmXX2YDNcvAWVHJ3VGbeDbB5RqsB+6YTGxHW/+YXhHitym2eiJ5u8f/wTpDg5I5
- xkpQ==
-X-Gm-Message-State: APuU4Z9NOx9QaSouNWNOwvJiE1BeJ1qA8QsEAV5KF7q/VLfF+gttW1pM
- qrBxkW3C5Qko8giDQIfBe+QH4KEUBibxImQwwo6tAzOFGxXXCbz6s9CxBLF3GHHb9ZU=
-X-Gm-Gg: AZFdTZfY3ALClqImyYCfFELC6zKyEgbNSnZtA/RcDeGw2S0mQT/xbtRSfjmyB0rPJ3w
- MVe5QYVoJ1E1fDR8ttmsGqcysHC5J1biFFAiO42KyVBf9pb5pINSUgRdWVVRtjHVUF0gPXTq2Eq
- H7wBmV33qJQ9bVCNppjDL+PvPt20dCSQ25/IzcycDXOiPXBB+z9DsY/A81XR1mItBjg8eDH/nnJ
- V4i9FuEdpNz5/1ZzYIdkaPRw5Y1hw2LTMI8sxoHc0scG/BiI90e/NSG2IWw2EEjGUzPAt+u3Idj
- RPpGTiAjYOgEqoR5Oe8f3j7wrZVPZg32OyDWq2nW6MGbOsf0IYnYSQ4p1iZ0A/F/nwZOxN+/BuP
- zxHLd1VNjO9eXy7nA5IHPTLKwI7DI5kYTe3hFK6G+S4l0vs/2YdfiEHaB2n3wzWsMY3eG8buXi1
- thU+51d97j0xJr0JBQziU4QMD8D0pw5uVEQE1zUBsI2u3gNLf46PP+qbw1uIhgNK+KO7X1JLelf
- qJlA/HtLUep84i6ozCJ6wEl+sCdF+1cmmKWhonuToSRm+rWykVjwTfvsu3rceYy25EXyPWLLIXQ
- UAgas9pFECMIAiBwkl9sTZAiH8rygLU25cy9
-X-Received: by 2002:a05:600c:5303:b0:4a2:1a:a11d with SMTP id
- 5b1f17b1804b1-4bb88785d24mr624462305e9.0.1796001423099; 
- Sun, 29 Nov 2026 17:17:03 -0800 (PST)
-Received: from [192.168.1.11] ([31.94.68.154])
+ d=1e100.net; s=20260707; t=1796004703; x=1796609503;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=gRZSxvWQ4GaihaV05ZTY7Jia2cpw8ne4fMB1/BmvKDs=;
+ b=G6smlcH+iIAcfvOBo0f3D5OYwY+2IGVg202DRpPR/1FxcsPryBlNZMPWmB+eroGqAX
+ dcvlOsyli7m2ha4l0nIvtwxl7XrnzNKoJjC0bAL/Lmy0nrp8Sgdoc/TMFOs844488N2s
+ 9Ea0hms/485zVp50vRWsdgcjhRtr2iG9ETj0n1HSyZ/VmrsVIpJwSHaZmtWh+UM0SOjL
+ 2+F+mwQunDZo7NMn47v8sVoBLTCiV5PAO5hI//WckLYov5QARKjYbB+Z3JeowV9CYD1M
+ mJe1amI4czpo9/Z5JhQVOfbQ8sOiL4Ew/L9quaQ0hSt63AK0BPG9kMLPlooyYtNyI9TZ
+ plzA==
+X-Gm-Message-State: APuU4Z+sK2VjDIn2BF0yZPHtY3TitVxqlLP8v/042Uehf/OLGTRpDpHR
+ yqle5xsepGD5xQGZexjA7/6sGiopepxls72OkYP4kd9xEM4FynM0u52R/KRPei0Z
+X-Gm-Gg: AZFdTZf1DrBxCJA9TqcRXPhhaw4CQ6USaG0YF3IPf//Iz12as2OTpK5E4ySmGGT5oxN
+ sjEPfw+oiPfD3SPsH2XG1x+BGf5/3gJT20NME6tb4yAQPE1GieH4SbJDQ2msN9t6E/pHChEZFR9
+ ZN5eKm5TaBlbu05sYg6DPu7tHIfoGfQAm73bm4Zl6ufWJ/UdwtSuSZ3+3rxaHTKsiG6Bu4g87OJ
+ eCFJsLb2EkdumSzSvUSgp7PC+w6gfBkFquEhXn25InMq9FlMxF9WtwXTRf3TlQahF1WybJ3HOg4
+ 4vt2wU21wW0IhEtaRhKSFQnU47SK5O/MCiH76LsV3hVuvh3t0pKPW37axY+c7NgQYsVAvb+Yw8p
+ FZ0ng6D1f2IJDci4ZWChkZ7wX+lrQHTdXhIyDrCQWZ22aVMEauBKdx097NZo3U0BlYr0+IP7NLG
+ ffHIpWSFwpRq7+KTQTCa0BzWpkXSH5+CZY1l9TaUgdSboIsYq7bx/oW0tkw0nqw3IHPXWnb/XQV
+ Y+Wrob/W0N+I0duxXCBCHyea4x92DIXZ/Da71p5cAJIWy540XMP0oZMxTBJQYUzfSOSBkVpz9dR
+ 7b9g6cSIq6HwSGr4h92osKpd7Cz2/pXHD4l4J8z6nipw4P+aB/I9lMaVf7nuhH0Q0XrAHeQiSsC
+ l
+X-Received: by 2002:a05:622a:888a:b0:55d:2e32:fea0 with SMTP id
+ d75a77b69052e-55d76ad4b05mr633481781cf.67.1796004703300; 
+ Sun, 29 Nov 2026 18:11:43 -0800 (PST)
+Received: from fishtank.localdomain ([72.225.129.243])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bbc184d8dcsm67144745e9.1.2026.11.29.17.17.01
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Sun, 29 Nov 2026 17:17:02 -0800 (PST)
-Message-ID: <dd25c767-190d-4ba7-aa67-0f537099c391@gmail.com>
-Date: Mon, 30 Nov 2026 01:17:01 +0000
+ d75a77b69052e-55d784517casm268013251cf.3.2026.11.29.18.11.42
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sun, 29 Nov 2026 18:11:42 -0800 (PST)
+From: Alex Malyshev <lex.malyshev@gmail.com>
+To: amd-gfx@lists.freedesktop.org, Alex Deucher <alexander.deucher@amd.com>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>
+Cc: Jack Xiao <Jack.Xiao@amd.com>, Hawking Zhang <Hawking.Zhang@amd.com>,
+ Alex Malyshev <lex.malyshev@gmail.com>
+Subject: [PATCH 2/3] drm/amdgpu/mes12: don't poll for a free ring slot with
+ interrupts disabled
+Date: Sun, 29 Nov 2026 21:11:21 -0500
+Message-ID: <20261130021122.63050-3-lex.malyshev@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261130021122.63050-1-lex.malyshev@gmail.com>
+References: <20261130021122.63050-1-lex.malyshev@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Content-Language: en-US
-To: "amd-gfx@lists.freedesktop.org" <amd-gfx@lists.freedesktop.org>
-Cc: Alex Deucher <alexander.deucher@amd.com>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
- Rodrigo Siqueira <siqueira@igalia.com>,
- Mario Limonciello <mario.limonciello@amd.com>,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- Richard Lane <richardlanedev@gmail.com>
-From: Richard Lane <richardlanedev@gmail.com>
-Subject: [PATCH v5 3/3] drm/amd/display: report synced displays to PowerPlay
- on DCE <= 10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Mon, 30 Nov 2026 13:44:16 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
@@ -90,80 +86,113 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-14.2 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On DCE 11.0 and 11.2, bw_calcs() computes all_displays_in_sync via
-resource_are_streams_timing_synchronizable(), and
-dce11_pplib_apply_display_requirements() copies it to
-pp_display_cfg->all_displays_in_sync.
+mes_v12_0_submit_pkt_and_poll_completion() has the same problem as the
+MES v11 version: it takes the per-pipe ring_lock with spin_lock_irqsave()
+and then busy-waits in amdgpu_fence_wait_polling() for a free fence
+slot. Once MES stops responding and 15 submissions are outstanding on a
+pipe, every following submission spins for the full 2.1 second timeout
+with the lock held and local interrupts disabled before failing with
+"MES ring buffer is full.".
 
-However, DCE 6, 8, and 10 (including iMac15,1 on DCE 8 and iMac17,1 on
-DCE 10) use dce100_validate_bandwidth()—which does not call
-bw_calcs()—and dce_pplib_apply_display_requirements() in
-dce_clk_mgr.c, leaving pp_display_cfg->all_displays_in_sync unset
-(false). Because PowerPlay is not informed that the streams have
-synchronized vertical blanking intervals, SMU7 prevents MCLK switching
-at idle or causes modeset underflows.
+Apply the same fix: wait for a free slot before taking the lock, check
+under the lock that no other submitter took it (this function is the
+only producer on each MES ring), and retry with the remaining timeout if
+one did. The overall timeout is unchanged, the wait still busy-polls so
+it stays usable from atomic context, and sync_seq is only advanced once
+the packet is actually going to be written.
 
-Set context->bw_ctx.bw.dce.all_displays_in_sync in
-dce100_validate_bandwidth() using
-resource_are_streams_timing_synchronizable() and copy it to
-pp_display_cfg->all_displays_in_sync in
-dce_pplib_apply_display_requirements(), matching the existing DCE 11
-flow.
-
-Signed-off-by: Richard Lane <richardlanedev@gmail.com>
+Fixes: 34e087e8920e ("drm/amdgpu/mes: fix mes ring buffer overflow")
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Alex Malyshev <lex.malyshev@gmail.com>
 ---
- .../gpu/drm/amd/display/dc/clk_mgr/dce100/dce_clk_mgr.c  | 3 +++
- .../drm/amd/display/dc/resource/dce100/dce100_resource.c | 9 +++++++++
- 2 files changed, 12 insertions(+)
+ drivers/gpu/drm/amd/amdgpu/mes_v12_0.c | 46 ++++++++++++++++++--------
+ 1 file changed, 32 insertions(+), 14 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/display/dc/clk_mgr/dce100/dce_clk_mgr.c b/drivers/gpu/drm/amd/display/dc/clk_mgr/dce100/dce_clk_mgr.c
-index d891b3bfe2a1..1dd302ad19aa 100644
---- a/drivers/gpu/drm/amd/display/dc/clk_mgr/dce100/dce_clk_mgr.c
-+++ b/drivers/gpu/drm/amd/display/dc/clk_mgr/dce100/dce_clk_mgr.c
-@@ -320,6 +320,9 @@ static void dce_pplib_apply_display_requirements(
- {
- 	struct dm_pp_display_configuration *pp_display_cfg = &context->pp_display_cfg;
+diff --git a/drivers/gpu/drm/amd/amdgpu/mes_v12_0.c b/drivers/gpu/drm/amd/amdgpu/mes_v12_0.c
+index 988e05823d2d..69e6157457ff 100644
+--- a/drivers/gpu/drm/amd/amdgpu/mes_v12_0.c
++++ b/drivers/gpu/drm/amd/amdgpu/mes_v12_0.c
+@@ -161,9 +161,10 @@ static int mes_v12_0_submit_pkt_and_poll_completion(struct amdgpu_mes *mes,
+ 	struct MES_API_STATUS *api_status;
+ 	union MESAPI__MISC *x_pkt = pkt;
+ 	const char *op_str, *misc_op_str;
++	signed long slot_timeout;
+ 	unsigned long flags;
+ 	u64 status_gpu_addr;
+-	u32 seq, status_offset;
++	u32 seq, wait_seq, status_offset;
+ 	u64 *status_ptr;
+ 	signed long r;
+ 	int ret;
+@@ -186,19 +187,40 @@ static int mes_v12_0_submit_pkt_and_poll_completion(struct amdgpu_mes *mes,
+ 	status_ptr = (u64 *)&adev->wb.wb[status_offset];
+ 	*status_ptr = 0;
  
-+	pp_display_cfg->all_displays_in_sync =
-+		context->bw_ctx.bw.dce.all_displays_in_sync;
-+
- 	dce110_fill_display_configs(context, pp_display_cfg);
- 
- 	if (memcmp(&dc->current_state->pp_display_cfg, pp_display_cfg, sizeof(*pp_display_cfg)) !=  0)
-diff --git a/drivers/gpu/drm/amd/display/dc/resource/dce100/dce100_resource.c b/drivers/gpu/drm/amd/display/dc/resource/dce100/dce100_resource.c
-index 97ea22af5d2b..0c4b51c46f64 100644
---- a/drivers/gpu/drm/amd/display/dc/resource/dce100/dce100_resource.c
-+++ b/drivers/gpu/drm/amd/display/dc/resource/dce100/dce100_resource.c
-@@ -888,6 +888,14 @@ enum dc_status dce100_validate_bandwidth(
- 		/* TODO implement when needed but for now hardcode max value*/
- 		context->bw_ctx.bw.dce.dispclk_khz = 681000;
- 		context->bw_ctx.bw.dce.yclk_khz = 250000 * MEMORY_TYPE_MULTIPLIER_CZ;
-+		context->bw_ctx.bw.dce.all_displays_in_sync = context->stream_count > 1;
-+		for (i = 1; i < context->stream_count; i++) {
-+			if (!resource_are_streams_timing_synchronizable(context->streams[0],
-+									context->streams[i])) {
-+				context->bw_ctx.bw.dce.all_displays_in_sync = false;
-+				break;
-+			}
+-	spin_lock_irqsave(ring_lock, flags);
++	/*
++	 * Wait for a free fence slot before taking ring_lock. If MES has
++	 * stopped responding, this wait runs to the full timeout; doing it
++	 * under spin_lock_irqsave() would keep local interrupts disabled
++	 * for that whole time. Only this function emits on the MES ring, so
++	 * if sync_seq is unchanged once the lock is held, the slot we waited
++	 * for is still free; otherwise another submitter got in first and
++	 * we wait again with whatever is left of the timeout.
++	 */
++	slot_timeout = timeout;
++	for (;;) {
++		seq = READ_ONCE(ring->fence_drv.sync_seq) + 1;
++		wait_seq = seq - ring->fence_drv.num_fences_mask;
++		slot_timeout = amdgpu_fence_wait_polling(ring, wait_seq,
++							 slot_timeout);
++		if (slot_timeout < 1) {
++			dev_err(adev->dev,
++				"MES(%d) ring has no free fence slot, MES may be hung\n",
++				pipe);
++			r = -ETIMEDOUT;
++			goto error_wb_free;
 +		}
- 	} else {
- 		/* On DCE 6.0 and 6.4 the PLL0 is both the display engine clock and
- 		 * the DP clock, and shouldn't be turned off. Just select the display
-@@ -900,6 +908,7 @@ enum dc_status dce100_validate_bandwidth(
- 			context->bw_ctx.bw.dce.dispclk_khz = 0;
++
++		spin_lock_irqsave(ring_lock, flags);
++		if (ring->fence_drv.sync_seq + 1 == seq)
++			break;
++		spin_unlock_irqrestore(ring_lock, flags);
++	}
++
+ 	r = amdgpu_ring_alloc(ring, (size + sizeof(mes_status_pkt)) / 4);
+ 	if (r)
+ 		goto error_unlock_free;
  
- 		context->bw_ctx.bw.dce.yclk_khz = 0;
-+		context->bw_ctx.bw.dce.all_displays_in_sync = false;
- 	}
+-	seq = ++ring->fence_drv.sync_seq;
+-	r = amdgpu_fence_wait_polling(ring,
+-				      seq - ring->fence_drv.num_fences_mask,
+-				      timeout);
+-	if (r < 1) {
+-		r = -ETIMEDOUT;
+-		goto error_undo;
+-	}
++	ring->fence_drv.sync_seq = seq;
  
- 	return DC_OK;
+ 	api_status = (struct MES_API_STATUS *)((char *)pkt + api_status_off);
+ 	api_status->api_completion_fence_addr = status_gpu_addr;
+@@ -267,10 +289,6 @@ static int mes_v12_0_submit_pkt_and_poll_completion(struct amdgpu_mes *mes,
+ 	amdgpu_wb_free(adev, status_offset);
+ 	return 0;
+ 
+-error_undo:
+-	dev_err(adev->dev, "MES ring buffer is full.\n");
+-	amdgpu_ring_undo(ring);
+-
+ error_unlock_free:
+ 	spin_unlock_irqrestore(ring_lock, flags);
+ 
 -- 
-2.55.0
+2.56.1
+
