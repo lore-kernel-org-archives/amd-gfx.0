@@ -2,100 +2,102 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94E86606A31C
-	for <amd-gfx@archiver.kernel.org>; Mon, 30 Nov 2026 06:26:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDB95606A31C
+	for <amd-gfx@archiver.kernel.org>; Mon, 30 Nov 2026 06:27:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=mReTi6Gn
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=IvmTjg5D
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 19FA910E15B;
-	Mon, 30 Nov 2026 06:26:19 +0000 (UTC)
-Received: from BL2PR02CU003.outbound.protection.outlook.com
- (mail-eastusazon11011002.outbound.protection.outlook.com [52.101.52.2])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E2B2410E15B
- for <amd-gfx@lists.freedesktop.org>; Mon, 30 Nov 2026 06:26:12 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 88B3710E244;
+	Mon, 30 Nov 2026 06:27:14 +0000 (UTC)
+Received: from DM5PR21CU001.outbound.protection.outlook.com
+ (mail-centralusazon11011060.outbound.protection.outlook.com [52.101.62.60])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id F1AAB10E244
+ for <amd-gfx@lists.freedesktop.org>; Mon, 30 Nov 2026 06:27:07 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=rjJwn+zHJs68DuEOCbIhJYIHTp/dfeCAFVFRl92moviseR2heu45UshP3qqyDPoVVez3Blm+lS7dfNR5zE6+DPudgGujpMfq0pFL+5BUa1qMC9rmPGVbuZwMiTZS9nZKTxgnz4nLlOPySN8D+1wR+0YUZAxUqJNaYBF8LsR/Alo+uSp0EoRbzQwgARfM6zTMm2MNCr9qZubMOx4v3SyogcYUYL1QK1xSjX0EEurw+E/jAlBZB2By39Wmmd8SMrOZT29fTtzRCOCB+j6nI7qjAm9knSdPqxgfCHfHPXuqRAQannLJSJgVF77bAfRsFlq5jz0ASaEsqc+twyV/5A0g5A==
+ b=oDYHn4LUX5S8ord5kpnUKOID4At1aEKgCT4fts0y5zniurdLU+ROgDpOvwo1JJN0pOVOgNCqFq1tOy7OeZWp7NOZB5S1qZDT+aZVFk+g/Hkxyx+nFCSxmXYrAXXuH1WmizQW++EzEkFTyltIxI/a7PWm0GdnRvhvOYeaZRDhwjQ5evws7ZpaN5XzgTK+50Af4DV7NGEhqQcPnkNcbNLUBg417KK55j+FndkFBnumfEUSDlZu9ELJHu5Ey38lWWcjQ1duQgA2GAE56XbONeT+XxRNo5Z6SOLK/Skb5IGABUWVknoYB9DhIBUg5faDdKpiiXDCdmt5PSzwQ9NIDAGyGw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=KMMBZdzSEsEv6uN4PnJSJehjw72MFrXcY+EP6ANYwac=;
- b=pdpb0DSG+MUGvMybHbKguO4p3vgKcxKU0Hyn58BcUwz6QKsM7/INxh7tHmk1/kJsLzKxxzhkttdy+e5ZK/x0b6Hw9dih4uB3bOKxFOGL83iWkuI9DPsj8mMaATQNfoY1K5+suflpXyAN3JRABJ6LN8rBfK6+6sfiGxzMDNEPS3+JGhEc4iSzVnmBtpglq4LUfLWmNplaMeDsgk8rbmjF74RKK8iqkguX3vk0h+nw1+pfLm19rQWsLWgZHKWO2QQsVUnUZL31GV62n/GxlqXIPKKlRyUzwxE2A4ZKsSE2XaD61jegc3w4ucpnZWRKebnf2cfIK98lwOf/MPsYAb733w==
+ bh=NPvDt8on+Avp2HhRDGrdPuOm0Dzd172wVrokfEqn7ak=;
+ b=s0TzRL0oNYbucQSmazFd2/4upQ00D/uSIJRH1/Hw+JC1PhQcCTPcxe1hBPJmcSoXn6p/UUcwtXXWJeKlB1WS6D/QQLCxH6sANlYyRwrECrYpPHDGDdNftonOP41sZ9Fc5hHALpUjdz7yYVZxmhl4pBX6EvWEzHZuDcGriT6yieCHpY9MJugxxNsV7D8dPsGpZn/ccyXVWC7sJxfwSgjvii+Hxticnz3cSaRkXsaBC52S3RNx6+eXImyEoigCIb0pEyZyDb0mmS599E/IAOsUzhb7LPbyU4X8Xi+jy7dgjuL+IhG1ZmYgyXhMbQo6lvm7fG5RZpL4X2HmHfiJ4tQU6w==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=KMMBZdzSEsEv6uN4PnJSJehjw72MFrXcY+EP6ANYwac=;
- b=mReTi6GnxPHSSNcaBPjm+b+3HnLzBY2XiJXibNH2AatFpAguTnm1P2NcgUzL3cCOb9Jzu6Ip50QbvpReFBjQHBhSoxOq4sg2rX0xnHlv+OjI+RAy9LpecK7XrWKeAOwwsuIbmSWznwsDxKEJgzJmuQw9wB4kLdiciiYpTekqxOg=
-Received: from PH7P223CA0013.NAMP223.PROD.OUTLOOK.COM (2603:10b6:510:338::13)
- by LY0PR12MB639115.namprd12.prod.outlook.com (2603:10b6:404:216::16)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Mon, 30 Nov
- 2026 06:26:09 +0000
-Received: from PH1PEPF00062F31.namprd03.prod.outlook.com
- (2603:10b6:510:338:cafe::3c) by PH7P223CA0013.outlook.office365.com
- (2603:10b6:510:338::13) with Microsoft SMTP Server (version=TLS1_3,
+ bh=NPvDt8on+Avp2HhRDGrdPuOm0Dzd172wVrokfEqn7ak=;
+ b=IvmTjg5DfqfQxUC+uvreBgHT101jqzRIB6TYetB302vWD2xEr8GXFQs+a0Z6J7p9jepaQXHR3u8xdA7aJupogcPCIYtbZAZbh/m3u0QwkkpDBgkJU3Qnmf8zkHP1mNc7Q8iLAxjD28GwZbVlhncdWkQ7o9EdJsHL/ag5y3fgHW8=
+Received: from BN0PR04CA0132.namprd04.prod.outlook.com (2603:10b6:408:ed::17)
+ by DM4PR12MB5842.namprd12.prod.outlook.com (2603:10b6:8:65::13) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
+ 2026 06:26:08 +0000
+Received: from BN6PEPF00000076.namprd03.prod.outlook.com
+ (2603:10b6:408:ed:cafe::1a) by BN0PR04CA0132.outlook.office365.com
+ (2603:10b6:408:ed::17) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.12 via Frontend Transport; Mon,
- 30 Nov 2026 06:26:09 +0000
+ 30 Nov 2026 06:26:07 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com;
  dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
 Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
-Received: from satlexmb08.amd.com (165.204.84.17) by
- PH1PEPF00062F31.mail.protection.outlook.com (10.167.243.138) with Microsoft
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ BN6PEPF00000076.mail.protection.outlook.com (10.167.248.203) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Mon, 30 Nov 2026 06:26:08 +0000
-Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb08.amd.com
- (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
+ 15.21.688.5 via Frontend Transport; Mon, 30 Nov 2026 06:26:07 +0000
+Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 30 Nov
- 2026 00:26:08 -0600
+ 2026 00:26:06 -0600
+Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 30 Nov
+ 2026 00:26:06 -0600
 Received: from JesseDEV.amd.com (10.180.168.240) by satlexmb08.amd.com
  (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Mon, 30 Nov 2026 00:26:06 -0600
+ Transport; Mon, 30 Nov 2026 00:26:05 -0600
 From: Jesse Zhang <Jesse.Zhang@amd.com>
 To: <amd-gfx@lists.freedesktop.org>
 CC: <Alexander.Deucher@amd.com>, Christian Koenig <christian.koenig@amd.com>, 
  Sunil Khatri <sunil.khatri@amd.com>, Jesse Zhang <Jesse.Zhang@amd.com>
-Subject: [PATCH V2 2/2] drm/amdgpu: validate the WPTR BO before handing its
- address to the MES
-Date: Mon, 30 Nov 2026 14:25:38 +0800
-Message-ID: <20261130062604.1921479-2-Jesse.Zhang@amd.com>
+Subject: [PATCH V2 1/2] drm/amdgpu: reject userptr BOs as userqueue write
+ pointers
+Date: Mon, 30 Nov 2026 14:25:37 +0800
+Message-ID: <20261130062604.1921479-1-Jesse.Zhang@amd.com>
 X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261130062604.1921479-1-Jesse.Zhang@amd.com>
-References: <20261130062604.1921479-1-Jesse.Zhang@amd.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH1PEPF00062F31:EE_|LY0PR12MB639115:EE_
-X-MS-Office365-Filtering-Correlation-Id: 936a07f3-1378-4151-c30e-08df4eaad237
+X-MS-TrafficTypeDiagnostic: BN6PEPF00000076:EE_|DM4PR12MB5842:EE_
+X-MS-Office365-Filtering-Correlation-Id: 5344c0b9-230d-41fe-b11d-08df4eaad12c
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|82310400026|376014|36860700016|1800799024|23010399003|11063799006|6133799003|261009223027099003|22082099003|18002099003|56012099006|10067099003|261102123227099003|261021123027099003|261021121427099003|261026121527099003|261026140227099003|261028144727099003|261022105027099003|261022075727099003;
-X-Microsoft-Antispam-Message-Info: Us5g/xkDCMH8UtAz7ITPl+W9j5yLrFH1Bq1KWshCY9epfLGTTcCg7D6Gpx6NC3ZzpGkvpqbnXsreHptGfskUViYLTASr12xkBEhz+dEt56SWaRg8B3Z88thGli9/pGu/a6plgpKb3gQEaYZH4wEuHo5+mmKWjOHAVNgdbAnhG+98sqO8Fz5Qz+JjuJnZCH//SF4lQwqXIYUvtDTzFOtcAfjsQwBU+duE+XBIF7a1+7Fy8HtbpqVOkuFmf/TH8KO2IDpT3TBRg1T783x21fm6BoyaEtN7UQT69vW5hVM6Ux9ArRhPnEG4Tt+xvL2onOPJM795W2Jh1mNYgwy7Fv8K9xclmLFJi9aaxp8/Ta1vC9Y6PW7u80FJWgNMAdMyG69b7SlQB03ijy0foAy+VWwEfolw7n2wwBkl2nZFOWaOGAURq0yvXn4T3xrTPfvEhcMAXewKpaBsbsMSjsOOj2IeTrQdy+QykdIrIgbnBiCvebeA4769aI8UaKG/gzh9Ae+Jt8bYfBj+t11swnBtrGmEFVLMLc8h8bMDlzVXJdvFWXlbCgHQdxoFlC1aG0M0Y9hsjx9aiOqciPdXYt1ZwldgIzGhSueFTTtgez2iPTisHzOR4gCtKmRKVfV34OlrFQFVYmqllVT75JQZiI7fjIuiKy+B2EnlxAYJiOi55OmTvR04/UeElIdIah1vpsTSXR3Q1VR1GpJArDvYS2raufJLvg==
+ ARA:13230040|376014|82310400026|36860700016|1800799024|23010399003|11063799006|261009223027099003|18002099003|10067099003|56012099006|261028144727099003|261026121527099003|261026140227099003|261022075727099003|261102123227099003|261022105027099003|261021121427099003|261021123027099003;
+X-Microsoft-Antispam-Message-Info: FUHuMFUcUtGfCrrqcgpUptQKDIxC0vikKt/fip5XLe9qUUHuL2izG9zq/0xR1cfdOPpYnqelZl+/c+i1o72xIB1bH0SgVTiL+wxeLT6KWR62+4YS6Akxe5G73oEfR9NYLkmyrZ10++8ohf0uFjlviMMx9MXI9zPEbOfALiLaMlC3NEFVTELKG/2NUOSPgUbeZrD55BRsSdrQLaynmZQlJ/aFsz8YIgJNsnyATybVQ4g324NqePk7jQRZUzXYQTZQ844X7kF16+XNv9ce5ODYj2wplhnJE7yqF2RfQXsh+4xViTsPXGnNm6FhwMXqxPuq8tXCr+YpiePZOc7btD5JdhCuLcaJmG6h/Il8nqGTvCAUPL4fBgwNMV7kvpJZMSxf7fokxyUVJ6jlakpz+UyyRSTwtrDQnF3Pgu14+fPQU61O5UyDUY8oXndw48lVO38T4NkQ/SEOi+JPJHS8585fI2Ozci2LKLT/bidZHRyJ20nG9DjL2djgtGMJvVlOv9kvG2woe9Bckcw7BindmZv3Ive9nEcWLdItlIirX6OoUezCXoLs1m+aBcmNgZtfSoWW1uQHQ79Iit8iboDZx0M1NP/EoFmZphKDnZfswyqxMTy/FnE+Bq14/Qmss40+K6cw9DOQYHTm1iQqQTHc5Xe4HmXU+W24IsYrqAxUH/T+DlHyeP5gQQs2SQ39GxhjiNADI3pD1wfAKwEIEKwahnkgrA==
 X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:satlexmb08.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(82310400026)(376014)(36860700016)(1800799024)(23010399003)(11063799006)(6133799003)(261009223027099003)(22082099003)(18002099003)(56012099006)(10067099003)(261102123227099003)(261021123027099003)(261021121427099003)(261026121527099003)(261026140227099003)(261028144727099003)(261022105027099003)(261022075727099003);
+ IPV:NLI; SFV:NSPM; H:satlexmb07.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
+ SFS:(13230040)(376014)(82310400026)(36860700016)(1800799024)(23010399003)(11063799006)(261009223027099003)(18002099003)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261026140227099003)(261022075727099003)(261102123227099003)(261022105027099003)(261021121427099003)(261021123027099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: +l6y+uGbLx0pDJULfQObs/mJC9yOy6y0LccPwZxmoDL9k1/LpoFtHqz2ogY8SuVj2ZvX1LyTghjSdkunJZGyvLkXdXaDktcsSX/1Df4T6P+8JIwzsRp6fKqURnbL1MoCwO5Lu5ZzItVLlYjn/9amq/6Et7xdwZHJOD42MWSsYnP2dGGIaMEPpw68v0uMAx/hCrzU0/RZoIYB9rag9wHbZTS7E4nHYAxzl1cHko1iqF6Q99xLHV/KYxV6A/kdzfBLc5z4gHNaPDNFNiSdDSfPPCjGYFqL4hh6ulUfA204Y88MBok3QDD6kZ85HqQv1rqqTvMqFOECffDfGqy2AW7KVTh1OoNcoHRD6kSmRDJO7+6Lt+CKRswtzyK5Yb4yztgAfXoNA0buKqG49YM5TD6VZ3+My9kxXaeJ1VN6SpSJLTDSDOU+YH4xzpO8ALlldDHs
+X-MS-Exchange-AntiSpam-MessageData-0: 8LUiVOqAblL1cWcPukubt+A0g8qQFKUGxFPn5jBda7oovYZPOsw4Pw8rxoy/Y8hkK76MqQgjr8+gKA0fdlIENdaRWHr3w1h23H48JI32QHkooXWhrcXlc/s9/mC9LyAemXKj2enlZyW+1+yi1de66TZa0+6/WrbfyNRQag+aW649vIvOjCiR+5P3BVT7NvfLUjOdcod8GIEIYIL5/4oF+BLfg1adBGEVo1SlBNM/lq8leg8SvP0kTEm3uf5DS8RZ06AABDG1lkvUFfOKBlpd8u254OU8H3WG29QWMLfi8xANiyAJ8nGFlL+oBnRNyl5cwKqLZcTS//+BLAjWgdev+cAa99x7tF+OiRye37uu9UE7BmIctEw74XCNSMDqq6reod/OWv4O2y9PeUao76hvG0aX5hOpjAyzL5CjziC4P9XZggKiWCPaG0u1epOWFMLb
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 06:26:08.7533 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 936a07f3-1378-4151-c30e-08df4eaad237
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 06:26:07.0238 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5344c0b9-230d-41fe-b11d-08df4eaad12c
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
- Helo=[satlexmb08.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: PH1PEPF00062F31.namprd03.prod.outlook.com
+ Helo=[satlexmb07.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: BN6PEPF00000076.namprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LY0PR12MB639115
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR12MB5842
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -113,75 +115,51 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The unpinned WPTR BO can be evicted to SYSTEM before queue creation.
-amdgpu_evf_mgr_attach_fence() skips validation when the eviction fence
-is already signaled, leaving the BO in SYSTEM. Since resource->start
-is zero, amdgpu_ttm_alloc_gart() also returns success without allocating
-or binding GART space. mes_userq_create_wptr_mapping() then passes an
-invalid GPU address to MES.
-
-On Navi31, creating SDMA user queues during GTT eviction triggers:
-
-  WARNING: amdgpu_object.c:1550 at amdgpu_bo_gpu_offset
-   mes_userq_create_wptr_mapping
-   mes_userq_mqd_create
-   amdgpu_userq_ioctl
-
-followed by page faults at address 0 and GPU resets.
-
-Validate the BO explicitly before allocating GART space, then attach
-the eviction fence directly if it is unsignaled. This also avoids a
-second validation through amdgpu_evf_mgr_attach_fence(). The warning
-and address-zero faults are gone in the eviction test with validation.
+Userptr BOs may not have their pages populated. Reject them before
+validating the WPTR BO during queue creation and before CPU mapping it
+in USERQ_SIGNAL. The latter also covers remapping the WPTR VA after
+queue creation.
 
 Fixes: 7264bc10c7c6 ("drm/amdgpu: dont pin wptr bo instead use eviction fence")
+Fixes: a292fdecd728 ("drm/amdgpu: Implement userqueue signal/wait IOCTL")
 Signed-off-by: Jesse Zhang <Jesse.Zhang@amd.com>
 ---
- drivers/gpu/drm/amd/amdgpu/mes_userqueue.c | 19 ++++++++++++++-----
- 1 file changed, 14 insertions(+), 5 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c | 6 ++++++
+ drivers/gpu/drm/amd/amdgpu/mes_userqueue.c      | 4 +++-
+ 2 files changed, 9 insertions(+), 1 deletion(-)
 
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c
+index dd976a50e053..78d33884a1b3 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c
+@@ -402,6 +402,12 @@ static int amdgpu_userq_fence_read_wptr(struct amdgpu_device *adev,
+ 	}
+ 
+ 	bo = mapping->bo_va->base.bo;
++	/* Userptr pages may not be populated when reading the WPTR. */
++	if (amdgpu_ttm_tt_is_userptr(bo->tbo.ttm)) {
++		ret = -EINVAL;
++		goto lock_error;
++	}
++
+ 	ret = amdgpu_bo_kmap(bo, (void **)&ptr);
+ 	if (ret) {
+ 		DRM_ERROR("Failed mapping the userqueue wptr bo");
 diff --git a/drivers/gpu/drm/amd/amdgpu/mes_userqueue.c b/drivers/gpu/drm/amd/amdgpu/mes_userqueue.c
-index 3d4bc3a902a3..48f2e66dcb27 100644
+index 7abb9d95ef59..3d4bc3a902a3 100644
 --- a/drivers/gpu/drm/amd/amdgpu/mes_userqueue.c
 +++ b/drivers/gpu/drm/amd/amdgpu/mes_userqueue.c
-@@ -37,10 +37,12 @@ mes_userq_create_wptr_mapping(struct amdgpu_device *adev,
- 			      struct amdgpu_usermode_queue *queue,
- 			      uint64_t wptr)
- {
-+	struct ttm_operation_ctx ctx = { false, false };
- 	struct amdgpu_bo_va_mapping *wptr_mapping;
- 	struct amdgpu_userq_obj *wptr_obj = &queue->wptr_obj;
- 	struct amdgpu_bo *obj;
- 	struct amdgpu_vm *vm = queue->vm;
-+	struct dma_fence *ev_fence;
- 	struct drm_exec exec;
- 	int ret;
+@@ -73,7 +73,9 @@ mes_userq_create_wptr_mapping(struct amdgpu_device *adev,
+ 	}
  
-@@ -79,12 +81,19 @@ mes_userq_create_wptr_mapping(struct amdgpu_device *adev,
+ 	wptr_obj->obj = amdgpu_bo_ref(wptr_mapping->bo_va->base.bo);
+-	if (wptr_obj->obj->tbo.base.size > PAGE_SIZE) {
++	/* Userptr pages cannot be obtained by ttm_bo_validate(). */
++	if (wptr_obj->obj->tbo.base.size > PAGE_SIZE ||
++	    amdgpu_ttm_tt_is_userptr(wptr_obj->obj->tbo.ttm)) {
  		ret = -EINVAL;
  		goto fail_map;
  	}
--	/* Keep WPTR BO under eviction-fence control instead of pinning. */
--	ret = amdgpu_evf_mgr_attach_fence(&uq_mgr_to_fpriv(uq_mgr)->evf_mgr, wptr_obj->obj);
--	if (ret) {
--		DRM_ERROR("Failed to attach eviction fence to wptr bo. ret %d\n", ret);
-+
-+	/* The BO may have been evicted, it needs a GPU address for the MES */
-+	amdgpu_bo_placement_from_domain(wptr_obj->obj, wptr_obj->obj->allowed_domains);
-+	ret = ttm_bo_validate(&wptr_obj->obj->tbo, &wptr_obj->obj->placement, &ctx);
-+	if (ret)
- 		goto fail_map;
--	}
-+
-+	/* The BO is already validated; only attach the eviction fence. */
-+	ev_fence = amdgpu_evf_mgr_get_fence(&uq_mgr_to_fpriv(uq_mgr)->evf_mgr);
-+	if (!dma_fence_is_signaled(ev_fence))
-+		dma_resv_add_fence(wptr_obj->obj->tbo.base.resv, ev_fence,
-+				   DMA_RESV_USAGE_BOOKKEEP);
-+	dma_fence_put(ev_fence);
- 
- 	ret = amdgpu_ttm_alloc_gart(&wptr_obj->obj->tbo);
- 	if (ret) {
 -- 
 2.50.1
 
