@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B10D606A320
-	for <amd-gfx@archiver.kernel.org>; Mon, 30 Nov 2026 13:32:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65FA9606A320
+	for <amd-gfx@archiver.kernel.org>; Mon, 30 Nov 2026 13:32:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=H8o3bPzH
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=oelXmWIW
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3151010F025;
-	Mon, 30 Nov 2026 13:32:06 +0000 (UTC)
-Received: from SA9PR02CU001.outbound.protection.outlook.com
- (mail-southcentralusazon11013059.outbound.protection.outlook.com
- [40.93.196.59])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C32C610F01C
- for <amd-gfx@lists.freedesktop.org>; Mon, 30 Nov 2026 13:31:47 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E6FB810F022;
+	Mon, 30 Nov 2026 13:32:09 +0000 (UTC)
+Received: from SN4PR0501CU005.outbound.protection.outlook.com
+ (mail-southcentralusazon11011004.outbound.protection.outlook.com
+ [40.93.194.4])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BACDF10F00D
+ for <amd-gfx@lists.freedesktop.org>; Mon, 30 Nov 2026 13:31:42 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=GFo/WSymS+eivlfGnkSQCkJihYu1OOUFAjSywvIbMdLiD+SwRLdQungc0Y9/cAaXGqy/D7D6crBl+oJ35OuFiN7GUNiEmGLRDj/qWpcHmPYCNnOeyxWSRV24s1TOhqthFRXcRi56dLyuY19g04vPGhGkREiouModSHxo89cu5MI2aqt71iTraNtYCkIzvbdFABvZTfkYIQW8t1shR2Be7E3eypkXio4W/9RJ8m1LJQ/yXSqzLf9JXV/hS+21j15HiMQdyLxfOyKWXJCVFDSU7bq9LWN7YzoLW3prAFbEosmrTs1mnqY6jpapC1TJkOQEbocppXDu206MsGmvCvWwQw==
+ b=LCXsuzTt+KtOeiFnPsHUM7RzOKbL02A3q3FK4iZwFGuQ9kY3ax2Mop5qXTaqBe9lE4xqEBiupYbmMQq2e/qNoTH9alb9ddATt/W1e9pqOgJrQ4TawI8wT/WOAURpygHiifh3BVQFOVoapfK/Zk+aY5BWON2cMRosZ4JY/qpozQSRSqqlUlaef8gFOkDZTp944fXGIBz5PustleeJPZ5ox/SoPhBPrD1teC9yCxXTG97dXEBOBtXT+XmjhQ7mZoONcnRlrxWtcC+9Bm90As26pwi8x2dV/Q4V9yt+drNzw2oji+wc/SHlesN6EAowCsAVtwX5u29akAjCpqDOD9a5/w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=lFs7aaxLNgkEHCDFDNJKzcKXIvkKC7M3Qv1CGW2E4Vs=;
- b=U/IM9B29tIuTBieDumoN9Ik+4NEGUZOIdTfUC25Fj5v2XfaI6ltGFByWMoxHa3tT1EZWurcIbtxUDfoXcUEli7Vra2y7cwNCqV0B5zGyh0mDeKLa2I8CprqOmRpBcI5z0e6IiguHVVuMINca69TXaP46zVtUNm1e7GoWDwjsnIwmUF45zdYKUA8KmQ0/7bqhwdDUZZ/YPsYUG2ZfHP0BGeAYmFRs/y1rnH0BAueUmj77xMKSO/O7MXmLKWomfh7Q36wUDZgYR3SVDE5LusNJq9kftpFu7n/RJ0M/cpSYopP5Sjw3nOPWKepKhdXdnbp/g50XWTRt5Ac9/umtJxyztw==
+ bh=asIi4YbjOMDqmwclEWnutFgcVZd71PlYzFza4mHO8c4=;
+ b=wh+BzMiOu9GUO+UOPqRGej9wyBXkxOnVlVVTCZA1nuyoOzKeCz1MyBK9d8Gb2FJKRVOV1lDqTWdej7wSFAqCtzhX9wTdgXSrO5KPjiZRi+Rpl15hQJRJEGa9sF4ATRJh2AeZwp4NfYDEK9v0ZXPJsAcgqbeiiWX1VenO67Pz1yC2YcYwbIKeGpjYmzuhlqxwBtchLOAWDhQXOugs+u9niK3Jiem/ozLD94QBqtMQftqSQdnm+EOK2gqW0EOSOpTjXX7TAG4s5jjuWY+UhIuvt9NEm67pK/4TPNz0uU6GGJ5WwSDUuZsXJp2Uq/xBBv9BBgcbyXqBowTgeWR068Sg/g==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=lFs7aaxLNgkEHCDFDNJKzcKXIvkKC7M3Qv1CGW2E4Vs=;
- b=H8o3bPzH6/OoNMTPhOas3dzrr74OsVLpseAcEGTFA0961pbfUwexhrfmZyXFQ3pVyiE8hjPcOR3htbxEDO0u5zqU9JutHSh8s8grPofNUQ+ZX7GMfmOCO8tN3LbpMx/JL4o3RVuhsUM2TqNOx65Qylu9zRD6ZcVG9z1oQyg/6U4=
-Received: from SJ0PR03CA0296.namprd03.prod.outlook.com (2603:10b6:a03:39e::31)
- by MW3PR12MB4457.namprd12.prod.outlook.com (2603:10b6:303:2e::20)
+ bh=asIi4YbjOMDqmwclEWnutFgcVZd71PlYzFza4mHO8c4=;
+ b=oelXmWIWeljx9p19/yUTS1tDyeoBwh/Rag1o5gAHolmO6ddg5A2iscb+xwAXxwSz/j2LCuJDV4JCCm1SHJrUspjSEkj0rgdxtLztkkNTqtybmzAShJgnxxsVze9VbOn1+3AFGfPpLNOddP/K8h/6HZDmNoMo57eBHjgHCPptzTs=
+Received: from MW4PR04CA0053.namprd04.prod.outlook.com (2603:10b6:303:6a::28)
+ by PH0PR12MB8799.namprd12.prod.outlook.com (2603:10b6:510:28e::6)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 30 Nov
- 2026 13:31:44 +0000
-Received: from SJ5PEPF00000206.namprd05.prod.outlook.com
- (2603:10b6:a03:39e:cafe::5f) by SJ0PR03CA0296.outlook.office365.com
- (2603:10b6:a03:39e::31) with Microsoft SMTP Server (version=TLS1_3,
+ 2026 13:31:38 +0000
+Received: from SJ5PEPF00000204.namprd05.prod.outlook.com
+ (2603:10b6:303:6a:cafe::96) by MW4PR04CA0053.outlook.office365.com
+ (2603:10b6:303:6a::28) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Mon,
- 30 Nov 2026 13:31:44 +0000
+ 30 Nov 2026 13:31:37 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com;
  dkim=none (message not signed)
@@ -47,21 +47,20 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
  client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
 Received: from satlexmb07.amd.com (165.204.84.17) by
- SJ5PEPF00000206.mail.protection.outlook.com (10.167.244.39) with Microsoft
+ SJ5PEPF00000204.mail.protection.outlook.com (10.167.244.37) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Mon, 30 Nov 2026 13:31:44 +0000
+ 15.21.688.5 via Frontend Transport; Mon, 30 Nov 2026 13:31:37 +0000
 Received: from jz-tester2.amd.com (10.180.168.240) by satlexmb07.amd.com
  (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 30 Nov
- 2026 07:31:43 -0600
+ 2026 07:31:36 -0600
 From: James Zhu <James.Zhu@amd.com>
 To: <amd-gfx@lists.freedesktop.org>
 CC: <alexander.deucher@amd.com>, <christian.koenig@amd.com>,
  <vladimir.indic@amd.com>, <jamesz@amd.com>
-Subject: [PATCH 26/28] drm/amdgpu/gfx12.1: implement the stochastic PC
- sampling callback
-Date: Mon, 30 Nov 2026 08:31:15 -0500
-Message-ID: <20261130133117.3281156-27-James.Zhu@amd.com>
+Subject: [PATCH 09/28] drm/amdgpu: add per-partition profiler manager
+Date: Mon, 30 Nov 2026 08:30:58 -0500
+Message-ID: <20261130133117.3281156-10-James.Zhu@amd.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261130133117.3281156-1-James.Zhu@amd.com>
 References: <20261130133117.3281156-1-James.Zhu@amd.com>
@@ -73,29 +72,29 @@ X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
  (10.181.42.216)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ5PEPF00000206:EE_|MW3PR12MB4457:EE_
-X-MS-Office365-Filtering-Correlation-Id: 720b867d-cee8-4a95-f4d9-08df4ee646a8
+X-MS-TrafficTypeDiagnostic: SJ5PEPF00000204:EE_|PH0PR12MB8799:EE_
+X-MS-Office365-Filtering-Correlation-Id: 35acf51e-e23c-4648-52a2-08df4ee6428d
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|82310400026|376014|36860700016|23010399003|1800799024|6133799003|22082099003|18002099003|3023799007|5023799004|11063799006|10067099003|56012099006|261026121527099003|261021121427099003|261022075727099003|261009223027099003|261102123227099003;
-X-Microsoft-Antispam-Message-Info: oYynVlzl/F1kp1Pp7+xGeyev7DVz7Y+xSTZlWInWmnEYENWJJfsTKh23uLXnzTqbMso+IGIQFHRuLonCPNJaiTeGvxzM2+S3BA595mQR3PcZSde7sZilPgJXnYjS9yd4fYlEf9iUaI2MeKOEgMrL0mVYFPHNmomv12jGLZkbbUS7JWS/tcJom6UlefOZ8SoS5zYq4PvjKkxG7Hry9CHMVgCKXCdLrt+ni4wEqDPPD56TjCqk+hDoptC4z6wjyPGAsHXavvmYPJCzWQwbulE8T6fCeOtGpB1bmo1YHiiPm8ik9RF6l0VDY2lnEL3OxSrQ9xFmf95qZziDGt0aD1rUpVcgAwtKcCuHEmScDL0/T5/Dzai7D6jpebgnWaEIq8b/WLL70Cd/dr4Xaxhi4iCNSIvXDzDu0hI+HR+Kgfe+U+ihqgnjMJxoFAV/xSoWVPcKHPgr59WZCnhYO613hEVM1SvyC/QTJg+BkJ4z24oc7yb8wsaHbar2WDjtr6jFwyOPjCd9kJMGPBrMQhAHuAZaqOHgyQSauckRpPiSzhXh+rNQb+wJb7DkAOGvcNej7wS+5tB4WNMW++OBvRmRmMpSpqIUZcQBA1Fes6k7zqb1uTpP0prYAgIKAmKKpLJGzXsJyyVxKotWHPGAo90u2GZZeZsg6Cw127hnNOMFYOxWmIdrlr+rnL5I9DsjQj2yG17hYIjt5OeJ6BGiKwo1UVN1ag==
+ ARA:13230040|23010399003|82310400026|36860700016|1800799024|376014|18002099003|22082099003|10067099003|11063799006|56012099006|261102123227099003|261028144727099003|261022105027099003|261026121527099003|261026140227099003|261021121427099003|261009223027099003;
+X-Microsoft-Antispam-Message-Info: Gv2tNNfxzEoMhahWok/tuqrMBrvNEHbsTrwFo94SeLcsnJjmZO0IvC3fCtEs6EomL/9CBuxUEu99E7d/j9Ge+Eh5yVhrZ3cZ6hwUuU/MtZlTJQc5C13t/hhB+YFAweD3ua6j8aevUZsThnR8FLm60R1QWjPdPrqYCtxHfcwb0zLbVWtpUIqE2Gv562RsvM6i3wQHfO8m3iveYgRBnxQLbadpo+YPXYZ7OWO6MXFBaqMQqHfWmkyJkHow8ROHQtWU8I9YgrA8CC0gn6VBO+WGxzUZIfT9tqlYPC0AoPKviE2IHsFEiJpCCm8TF66JmKYWJDIH1HzECT0vqICRnAf1+rlZ2jp6jlwdmv8b3fOl4lAI7FETeKYuJBzsYR1N4fyYaX1Ne7EnJMjfktnfGLB60xksdsjreCq/fqEa5OCAgll3D16hZjYYNRwaVFEn3DTUif+xydnVYMjcyuuUJbKescRjwfew/sYHJ7w3NXKDq0ZVsX6Xb0ZW1Tv0Rtxx6joteh5wnm7nf0rDBpevXKBUmKtIOX0Czyr32WSEjHyNnFqgDxcY+F/3xrbSfPUyzbMsLZKqUGmBY7BhnYSDNzbH1xfxhWaFk0lTX/qinrXIX/7+pnyVqwektMAhD+ZO7GqRkAJ3sWmH1Zcm31Dfyb3SqBDUtFyCvgZYeXTdNTXVso49xDmgAVIcpCsTIxp6pWDKpooo/kueQINnEqqxD0YgNQ==
 X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:satlexmb07.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(82310400026)(376014)(36860700016)(23010399003)(1800799024)(6133799003)(22082099003)(18002099003)(3023799007)(5023799004)(11063799006)(10067099003)(56012099006)(261026121527099003)(261021121427099003)(261022075727099003)(261009223027099003)(261102123227099003);
+ SFS:(13230040)(23010399003)(82310400026)(36860700016)(1800799024)(376014)(18002099003)(22082099003)(10067099003)(11063799006)(56012099006)(261102123227099003)(261028144727099003)(261022105027099003)(261026121527099003)(261026140227099003)(261021121427099003)(261009223027099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: WaEvSSnxT7KCFR3AD4xqStCV3nflJvOX2VHreiLQxD35Xz34ceRXPMuYqTOw+j4wVDNKfAM+euVQY209DBR4bpHxrDHPntEe8KZjfz2owRAkKarWjbSqfiWzADaIVtmfXe5xwAykYIgMQACz3JYnxH9Qrs0B/j4dkGWpEDQGodbteSnIMAknIyWRwkiiP/WO3I/ZmZLMBYpfw3ncvxnT7ZoDauSkjYwnQtD045MAIZl9WhOJDDf6UUx+dovyawIWZ46F0gWGEdTO4SLzjyiC/wHlixodbu+3SAIC0oswA98KE/nM9cX4srAf8nQRNRPE5xYaWoTQzjD/o6s9/pCaus07hHgw7kzrgaMrhMPU0Y0/zA8wCZJjCxKDX80iFLwEPOIZbBH0mav5d18eaKCPfOVOytr38V3Nm3M7Z5M2feQd4oJ5RmRerjMIWf+Ek8fz
+X-MS-Exchange-AntiSpam-MessageData-0: 4uI8UuMd5JyjijaxRslQDawuaZWRBXF60QnfNTgu3XJsQnS1hsTTsCuXzWQ6sdDhkJ67hcT6OxKSGv2PPbDAsfZXLeE3YruQskShh+nrg2RQrKTUlEJAP5sMktDqf8eCw1Mhip8ONxjBMDyc6Svu2A7Lg1eTYR6kOhX8K2lVv2Qc+qhrRjFTkBELvPpM2zArEr9Yxda1s9p5A8qMS2LT1k1BtQBXpujNW2oaVX7GRlLgMHlOUgSRL5+CuJaZZNF2RbaLO0kC4U9iXrd+64Q5gYcGkTwNe37eRdBLy0c0292/nPkUuUqadlk1MISrm1KNZxVUSPWmcJF9mInGImaqZwsTVsV7bBFQf63or9saanGSpHqJBr3mHFxkbGXMEBpIFryZMmawtmpGumEjH4+lIHZr7Nw4mI5EpkgDCLcWn58DJUZRQJfebAmqDbvt5C2o
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 13:31:44.3579 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 720b867d-cee8-4a95-f4d9-08df4ee646a8
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 13:31:37.5247 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 35acf51e-e23c-4648-52a2-08df4ee6428d
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
  Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: SJ5PEPF00000206.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthSource: SJ5PEPF00000204.namprd05.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW3PR12MB4457
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR12MB8799
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -113,78 +112,164 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Provide setup_stoch_sampling for GC 12.1.0. Stochastic sampling is
-started and stopped per GFX instance in SQ_PERF_SNAPSHOT_CTRL. While it
-is started, the SQ traps the running waves of all VMIDs about every
-interval, which is a power of 2 from 256 to 2^20 clock cycles or
-instructions.
+Add the base for per-partition (render node) profiler features such as
+PC sampling.
 
-Nothing calls the callback yet.
+struct amdgpu_profiler_mgr in amdgpu_device holds one
+struct amdgpu_profiler_xcp_mgr per XCP and lives as long as the device.
+At open, a file that is opened on a render node is bound to the XCP of
+that node; on a device without partitions that is XCP 0, the whole
+device. Files opened on the primary node are never bound. The binding
+is latched in fpriv->prof_xcp_mgr, because fpriv->xcp_id can be
+assigned later, also for a primary-node file.
+
+VERSION, RESERVE and PMC stay device-wide and work on any file;
+partition-scoped ops added later need a bound file.
+
+amdgpu_profiler.h now includes what it uses.
 
 Signed-off-by: James Zhu <James.Zhu@amd.com>
 Assisted-by: Claude:claude-fable-5-2 checkpatch
 ---
- drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c | 38 ++++++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
+ drivers/gpu/drm/amd/amdgpu/amdgpu.h          |  8 +++++
+ drivers/gpu/drm/amd/amdgpu/amdgpu_device.c   |  1 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu_kms.c      |  3 ++
+ drivers/gpu/drm/amd/amdgpu/amdgpu_profiler.c | 33 ++++++++++++++++++++
+ drivers/gpu/drm/amd/amdgpu/amdgpu_profiler.h | 13 ++++++++
+ 5 files changed, 58 insertions(+)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c b/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c
-index 1273370f2438..fcf3316f5522 100644
---- a/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c
-+++ b/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c
-@@ -25,6 +25,7 @@
- #include <linux/firmware.h>
- #include <linux/module.h>
- #include <linux/pci.h>
-+#include <linux/random.h>
- #include "amdgpu.h"
- #include "amdgpu_gfx.h"
- #include "amdgpu_psp.h"
-@@ -2881,8 +2882,45 @@ static int gfx_v12_1_trigger_host_trap(struct amdgpu_device *adev,
- 	return r;
- }
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu.h b/drivers/gpu/drm/amd/amdgpu/amdgpu.h
+index 81d96db916c5..dddf747c1d67 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu.h
+@@ -112,6 +112,7 @@
+ #include "amdgpu_seq64.h"
+ #include "amdgpu_reg_state.h"
+ #include "amdgpu_userq.h"
++#include "amdgpu_profiler.h"
+ #include "amdgpu_eviction_fence.h"
+ #include "amdgpu_wb.h"
+ #include "amdgpu_ip.h"
+@@ -439,6 +440,12 @@ struct amdgpu_fpriv {
  
-+/*
-+ * Stochastic PC sampling: the SQ traps the running waves of all VMIDs about
-+ * every @interval, a power of 2 from 256 to 2^20. Which of them record the PC
-+ * is up to their trap handler.
-+ */
-+static int gfx_v12_1_setup_stoch_sampling(struct amdgpu_device *adev,
-+					  bool enable,
-+					  enum amdgpu_pcs_type type,
-+					  u64 interval, u32 inst)
-+{
-+	u32 data = 0;
-+	u8 seed;
+ 	/** Signaled when a KFD interrupt drain fence for this PASID is seen */
+ 	struct completion	irq_drain_done;
 +
-+	if (enable) {
-+		get_random_bytes(&seed, sizeof(seed));
-+
-+		data = REG_SET_FIELD(data, SQ_PERF_SNAPSHOT_CTRL, TIMER_ON_OFF, 1);
-+		data = REG_SET_FIELD(data, SQ_PERF_SNAPSHOT_CTRL, VMID_MASK,
-+				     GENMASK(AMDGPU_NUM_VMID - 1, 0));
-+		data = REG_SET_FIELD(data, SQ_PERF_SNAPSHOT_CTRL, COUNT_SEL,
-+				     type == AMDGPU_PCS_TYPE_INSTRUCTIONS);
-+		data = REG_SET_FIELD(data, SQ_PERF_SNAPSHOT_CTRL, COUNT_INTERVAL,
-+				     ffs(interval >> 9));
-+		data = REG_SET_FIELD(data, SQ_PERF_SNAPSHOT_CTRL, RANDOM_SEED,
-+				     seed);
-+	}
-+
-+	mutex_lock(&adev->grbm_idx_mutex);
-+	gfx_v12_1_xcc_select_se_sh(adev, 0xffffffff, 0xffffffff, 0xffffffff,
-+				   inst);
-+	WREG32_SOC15(GC, GET_INST(GC, inst), regSQ_PERF_SNAPSHOT_CTRL, data);
-+	mutex_unlock(&adev->grbm_idx_mutex);
-+
-+	return 0;
-+}
-+
- static const struct amdgpu_gfx_pcs_funcs gfx_v12_1_pcs_funcs = {
- 	.trigger_host_trap = gfx_v12_1_trigger_host_trap,
-+	.setup_stoch_sampling = gfx_v12_1_setup_stoch_sampling,
++	/** Profiler XCP manager of the partition this file was opened on,
++	 *  latched by amdgpu_profiler_mgr_init(). NULL for a file that was
++	 *  not opened on a render node.
++	 */
++	struct amdgpu_profiler_xcp_mgr	*prof_xcp_mgr;
  };
  
- static int gfx_v12_1_early_init(struct amdgpu_ip_block *ip_block)
+ struct drm_device;
+@@ -857,6 +864,7 @@ struct amdgpu_device {
+ 	struct xarray userq_doorbell_xa;
+ 
+ 	struct amdgpu_pmc_profiler	pmc_profiler;
++	struct amdgpu_profiler_mgr      prof_mgr;
+ 
+ 	/* df */
+ 	struct amdgpu_df                df;
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
+index 6a4089b43dfe..a1f214cef102 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
+@@ -3880,6 +3880,7 @@ int amdgpu_device_init(struct amdgpu_device *adev,
+ 	mutex_init(&adev->benchmark_mutex);
+ 	mutex_init(&adev->gfx.reset_sem_mutex);
+ 	mutex_init(&adev->pmc_profiler.lock);
++	amdgpu_profiler_device_init(adev);
+ 
+ 	/* Associate locks with lockdep classes for ordering validation */
+ 	amdgpu_lockdep_set_class(adev);
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_kms.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_kms.c
+index 42fe741ef9ca..a531d185f288 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_kms.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_kms.c
+@@ -1783,6 +1783,9 @@ int amdgpu_driver_open_kms(struct drm_device *dev, struct drm_file *file_priv)
+ 	amdgpu_ctx_mgr_init(&fpriv->ctx_mgr, adev);
+ 
+ 	file_priv->driver_priv = fpriv;
++
++	amdgpu_profiler_mgr_init(file_priv);
++
+ 	goto out_suspend;
+ 
+ error_vm:
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_profiler.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_profiler.c
+index c6ce78bbce7e..f746bae1dbf7 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_profiler.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_profiler.c
+@@ -203,3 +203,36 @@ int amdgpu_profiler_ioctl(struct drm_device *dev, void *data, struct drm_file *f
+ 	drm_dev_exit(idx);
+ 	return ret;
+ }
++
++/* Called once from amdgpu_device_init(), before any file can be opened */
++void amdgpu_profiler_device_init(struct amdgpu_device *adev)
++{
++	struct amdgpu_profiler_xcp_mgr *prof_xcp_mgr;
++	u32 xcp_id;
++
++	for (xcp_id = 0; xcp_id < MAX_XCP; xcp_id++) {
++		prof_xcp_mgr = &adev->prof_mgr.prof_xcp_mgr[xcp_id];
++		prof_xcp_mgr->xcp_id = xcp_id;
++	}
++}
++
++/*
++ * Bind @filp to the profiler manager of the partition it was opened on. Only
++ * a file opened on a render node is bound. The binding is latched here: a
++ * file on the primary node gets an xcp_id later, which must not make it
++ * bound.
++ */
++void amdgpu_profiler_mgr_init(struct drm_file *filp)
++{
++	struct amdgpu_fpriv *fpriv = filp->driver_priv;
++	struct amdgpu_device *adev = drm_to_adev(filp->minor->dev);
++
++	if (!drm_is_render_client(filp))
++		return;
++
++	/* A render node always maps to a partition; this guards the index */
++	if (fpriv->xcp_id >= MAX_XCP)
++		return;
++
++	fpriv->prof_xcp_mgr = &adev->prof_mgr.prof_xcp_mgr[fpriv->xcp_id];
++}
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_profiler.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_profiler.h
+index 532aa7881191..39de18100431 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_profiler.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_profiler.h
+@@ -25,14 +25,27 @@
+ #ifndef __AMDGPU_PROFILER_H__
+ #define __AMDGPU_PROFILER_H__
+ 
++#include <linux/types.h>
+ #include <drm/drm_device.h>
+ #include <drm/drm_file.h>
+ 
++#include "amdgpu_xcp.h"
++
+ struct amdgpu_device;
+ 
++struct amdgpu_profiler_xcp_mgr {
++	u32                            xcp_id;
++};
++
++struct amdgpu_profiler_mgr {
++	struct amdgpu_profiler_xcp_mgr prof_xcp_mgr[MAX_XCP];
++};
++
+ int amdgpu_profiler_set_perfcount(struct amdgpu_device *adev, struct drm_file *filp,
+ 				  bool enable);
+ int amdgpu_profiler_release_device(struct amdgpu_device *adev, struct drm_file *filp);
+ int amdgpu_profiler_ioctl(struct drm_device *dev, void *data, struct drm_file *filp);
++void amdgpu_profiler_device_init(struct amdgpu_device *adev);
++void amdgpu_profiler_mgr_init(struct drm_file *filp);
+ 
+ #endif /* __AMDGPU_PROFILER_H__ */
 -- 
 2.56.1
 
