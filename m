@@ -2,62 +2,62 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76F4C606A31C
-	for <amd-gfx@archiver.kernel.org>; Mon, 30 Nov 2026 13:44:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38F02606A31C
+	for <amd-gfx@archiver.kernel.org>; Mon, 30 Nov 2026 13:44:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I43ZsZxC
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RaHNf4ta
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CD6D510F00B;
+	by gabe.freedesktop.org (Postfix) with ESMTP id D4EFF10F033;
 	Mon, 30 Nov 2026 13:44:17 +0000 (UTC)
-Received: from mail-qt1-f176.google.com (mail-qt1-f176.google.com
- [209.85.160.176])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 50AC510ED61
- for <amd-gfx@lists.freedesktop.org>; Mon, 30 Nov 2026 02:11:44 +0000 (UTC)
-Received: by mail-qt1-f176.google.com with SMTP id
- d75a77b69052e-5365f9a04c5so93566271cf.1
- for <amd-gfx@lists.freedesktop.org>; Sun, 29 Nov 2026 18:11:44 -0800 (PST)
+Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com
+ [209.85.160.171])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8597410ED60
+ for <amd-gfx@lists.freedesktop.org>; Mon, 30 Nov 2026 02:11:43 +0000 (UTC)
+Received: by mail-qt1-f171.google.com with SMTP id
+ d75a77b69052e-5365f9a04c5so93566211cf.1
+ for <amd-gfx@lists.freedesktop.org>; Sun, 29 Nov 2026 18:11:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796004703; x=1796609503; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1796004702; x=1796609502; darn=lists.freedesktop.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=gRZSxvWQ4GaihaV05ZTY7Jia2cpw8ne4fMB1/BmvKDs=;
- b=I43ZsZxCZBxguavkIjNQtvj4JmkKYh08blbyfYTQDnUgBrm0CoBGq8KRlVxJdVYaGm
- Nn717qoyfdIeDum72C+Db/XII2Tyh2smzLHji0yZkEXTOWSIkT426EQyHwCXKGECyT/3
- 7fa8RRa5qwJTrvSqnz9iOJiku1Ulrhef1qY/XB0OPXs1pqIsKF7uWy53AUQuT7iHPU33
- dAJHkTOw1SyGvI+P6GKBDb8YhC5rfdqxCsVzfJ7gQjRnOiCw+92kfFKcUDPqBqUi6Maa
- 4w2UIK8tiyLAMZJk+VDMdICuxZWUdsPMv6Dd5KoCVZSwt/X/XiAJkJmevrMSrTc0nfxe
- vuLg==
+ bh=j8LLFMdO1R0hBVm8eq1iuMaXbdC3okU0H27ICcABGqc=;
+ b=RaHNf4taquwVYzBaGRRtRMcMPxf2Qqs57/mSAZumOGEuoZE+ZJikBu2l9EnC0MrzrH
+ CwlPmeKS5gLpH/mnczQr2FnW5W3ztXg9brZnyj+58THfc2vkF7dD226LPvsn3rGsiA1V
+ qEnV4iA17hdai/ZxEXVVc2waLmqs4DdZ3hTLVI+goAv8zCKuLjCK5ZDt1A6rcR5vlkve
+ nYGkDH8UP8sSQUasyY1QhuqgTx4fv190H6NKAHkoE6uImH6u4XItpylslvQ85jN5zyw+
+ +gXJbFvglmY32yoD78C7llSOqniwb4CUBa/b1Kknj5kKRIcbVlgYV+uX7+SRAoHhcySR
+ IgUA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796004703; x=1796609503;
+ d=1e100.net; s=20260707; t=1796004702; x=1796609502;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=gRZSxvWQ4GaihaV05ZTY7Jia2cpw8ne4fMB1/BmvKDs=;
- b=G6smlcH+iIAcfvOBo0f3D5OYwY+2IGVg202DRpPR/1FxcsPryBlNZMPWmB+eroGqAX
- dcvlOsyli7m2ha4l0nIvtwxl7XrnzNKoJjC0bAL/Lmy0nrp8Sgdoc/TMFOs844488N2s
- 9Ea0hms/485zVp50vRWsdgcjhRtr2iG9ETj0n1HSyZ/VmrsVIpJwSHaZmtWh+UM0SOjL
- 2+F+mwQunDZo7NMn47v8sVoBLTCiV5PAO5hI//WckLYov5QARKjYbB+Z3JeowV9CYD1M
- mJe1amI4czpo9/Z5JhQVOfbQ8sOiL4Ew/L9quaQ0hSt63AK0BPG9kMLPlooyYtNyI9TZ
- plzA==
-X-Gm-Message-State: APuU4Z+sK2VjDIn2BF0yZPHtY3TitVxqlLP8v/042Uehf/OLGTRpDpHR
- yqle5xsepGD5xQGZexjA7/6sGiopepxls72OkYP4kd9xEM4FynM0u52R/KRPei0Z
-X-Gm-Gg: AZFdTZf1DrBxCJA9TqcRXPhhaw4CQ6USaG0YF3IPf//Iz12as2OTpK5E4ySmGGT5oxN
- sjEPfw+oiPfD3SPsH2XG1x+BGf5/3gJT20NME6tb4yAQPE1GieH4SbJDQ2msN9t6E/pHChEZFR9
- ZN5eKm5TaBlbu05sYg6DPu7tHIfoGfQAm73bm4Zl6ufWJ/UdwtSuSZ3+3rxaHTKsiG6Bu4g87OJ
- eCFJsLb2EkdumSzSvUSgp7PC+w6gfBkFquEhXn25InMq9FlMxF9WtwXTRf3TlQahF1WybJ3HOg4
- 4vt2wU21wW0IhEtaRhKSFQnU47SK5O/MCiH76LsV3hVuvh3t0pKPW37axY+c7NgQYsVAvb+Yw8p
- FZ0ng6D1f2IJDci4ZWChkZ7wX+lrQHTdXhIyDrCQWZ22aVMEauBKdx097NZo3U0BlYr0+IP7NLG
- ffHIpWSFwpRq7+KTQTCa0BzWpkXSH5+CZY1l9TaUgdSboIsYq7bx/oW0tkw0nqw3IHPXWnb/XQV
- Y+Wrob/W0N+I0duxXCBCHyea4x92DIXZ/Da71p5cAJIWy540XMP0oZMxTBJQYUzfSOSBkVpz9dR
- 7b9g6cSIq6HwSGr4h92osKpd7Cz2/pXHD4l4J8z6nipw4P+aB/I9lMaVf7nuhH0Q0XrAHeQiSsC
- l
-X-Received: by 2002:a05:622a:888a:b0:55d:2e32:fea0 with SMTP id
- d75a77b69052e-55d76ad4b05mr633481781cf.67.1796004703300; 
- Sun, 29 Nov 2026 18:11:43 -0800 (PST)
+ bh=j8LLFMdO1R0hBVm8eq1iuMaXbdC3okU0H27ICcABGqc=;
+ b=LG5E+sGEzS90YHA7pXi5JmTBUNa+5RKhcyDwUsPToFAfdn9C/UonFjK2+zfFEUDA78
+ 2ssuYJRPTgNsLObW8uwVANyn8oCh/WAUC/JYNHaxGuIciUUryNaTEu1vwF9l1XA6nuiZ
+ lahhDwCylkMrYb7GyOnYK6AejCEbd5pRFaY1muBUEEpb2WppzDMPHT7qtoHuGsiHviIK
+ B7owOpkdllbLtP2sWRlMlIVWV8ohfchjjEzqdAGWAlL4q+GV4+OIGLakEzenihWVc9wZ
+ JjgKJIniAUdP40vXxAEoh+MYY0WgB1bkI41x2OV3VUfcH+mLixoJND6M5wHYF+7AqI45
+ 461g==
+X-Gm-Message-State: APuU4Z8ipqwynBYjTr5SWRilJpZSjlYZPk/BY4RGqEC1bHDplRO4+REz
+ myeLx4cj/jnQ/qWxDxadkFwiV5uUx4XQtpf60sPjPedL/soR8Gz8gsXOmZjLvJLW
+X-Gm-Gg: AZFdTZfNMIQ+XCo2tOSxN4pjwM0HEYMFtjtZJiG0TybS2nQIB9rD1KBbhE4hCdP723i
+ lOzObW6WU5z6R0VxSiD6Wkmv2w1QgruBKiRK79YU95KjH8r8Cj4cuOLN0I4yXaG5Pnlcc9lFYeE
+ VCZxwT3EXSw847aogJCUHZm9QVT2YRwlH9XXj9wsy8i2qoxt4f/hv1fQDo7TQpaRC9Kel+pg/Ij
+ v0WzuHBCgo5HjX8S7MCT0IpOc9eYdJzovzKfOhtdGN8bp3wBsFNMKYKO3ePDcNpAtzlWHLlF4Im
+ FMOg6WWpzgNsMKmDGklsQZLl9W8LCRn9QaBfXxadG+Ofdtxz2KArfJHP1+gNlGYT7kLvup/2e5K
+ r2T+XPAh1Y4mhrXVz3KAjBmbb4o1924RQ2TmUyjnn7Ai4InnzPj/Do2aygJGKebti7EBE18tTpC
+ 8U1OWADF9sq4tH9ajTMl5inRRngJef2C+RAvZXhmBO3YQfJKZric0sFj7B0ixtjl0/mwPXd03QF
+ s4N12LYuoIVkelOXxdPd9I5bvsx5v2S5jZSQRKVFL56Z62d+aznvEE/WuB/F9nKAJ3sNqwhS4PE
+ iMKULryNGSz9/x7gRQ1MUkUeGcdJKexgUGsbl3k4We7mZ8CoXqVIwp7RqZ602dv1BIMIJ8vEHlE
+ mIlTVfDOOA34C5ClXhmB5cg==
+X-Received: by 2002:a05:622a:4d8a:b0:55d:2c55:f8ce with SMTP id
+ d75a77b69052e-55d76a1efd1mr577885591cf.23.1796004702409; 
+ Sun, 29 Nov 2026 18:11:42 -0800 (PST)
 Received: from fishtank.localdomain ([72.225.129.243])
  by smtp.gmail.com with ESMTPSA id
- d75a77b69052e-55d784517casm268013251cf.3.2026.11.29.18.11.42
+ d75a77b69052e-55d784517casm268013251cf.3.2026.11.29.18.11.41
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
  Sun, 29 Nov 2026 18:11:42 -0800 (PST)
 From: Alex Malyshev <lex.malyshev@gmail.com>
@@ -65,10 +65,10 @@ To: amd-gfx@lists.freedesktop.org, Alex Deucher <alexander.deucher@amd.com>,
  =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>
 Cc: Jack Xiao <Jack.Xiao@amd.com>, Hawking Zhang <Hawking.Zhang@amd.com>,
  Alex Malyshev <lex.malyshev@gmail.com>
-Subject: [PATCH 2/3] drm/amdgpu/mes12: don't poll for a free ring slot with
+Subject: [PATCH 1/3] drm/amdgpu/mes11: don't poll for a free ring slot with
  interrupts disabled
-Date: Sun, 29 Nov 2026 21:11:21 -0500
-Message-ID: <20261130021122.63050-3-lex.malyshev@gmail.com>
+Date: Sun, 29 Nov 2026 21:11:20 -0500
+Message-ID: <20261130021122.63050-2-lex.malyshev@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261130021122.63050-1-lex.malyshev@gmail.com>
 References: <20261130021122.63050-1-lex.malyshev@gmail.com>
@@ -94,33 +94,42 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-mes_v12_0_submit_pkt_and_poll_completion() has the same problem as the
-MES v11 version: it takes the per-pipe ring_lock with spin_lock_irqsave()
-and then busy-waits in amdgpu_fence_wait_polling() for a free fence
-slot. Once MES stops responding and 15 submissions are outstanding on a
-pipe, every following submission spins for the full 2.1 second timeout
-with the lock held and local interrupts disabled before failing with
+mes_v11_0_submit_pkt_and_poll_completion() takes mes->ring_lock with
+spin_lock_irqsave() and then busy-waits in amdgpu_fence_wait_polling()
+for the submission num_fences_mask entries back to signal. When MES stops
+responding its fences never signal, so once 15 submissions are
+outstanding (the MES ring uses 8 hw submissions, so num_fences_mask is
+15), every following submission spins for the full 2.1 second timeout
+with the lock held and local interrupts disabled, then fails with
 "MES ring buffer is full.".
 
-Apply the same fix: wait for a free slot before taking the lock, check
-under the lock that no other submitter took it (this function is the
-only producer on each MES ring), and retry with the remaining timeout if
-one did. The overall timeout is unchanged, the wait still busy-polls so
-it stays usable from atomic context, and sync_seq is only advanced once
-the packet is actually going to be written.
+This is easy to hit after a GPU hang, because recovery and teardown keep
+issuing MES packets (legacy queue unmaps, TLB invalidations through
+WAIT_REG_MEM) that each time out. On a Navi 31 system, teardown after a
+failed device init logged 15 "MES failed to respond to msg=MISC
+(WAIT_REG_MEM)" followed by 47 "MES ring buffer is full." messages about
+2.1 s apart: roughly 100 s of CPUs spinning with interrupts off.
+
+Wait for a free slot before taking the lock, then check under the lock
+that no other submitter took it (this function is the only producer on
+the MES ring) and retry with the remaining timeout if one did. The
+overall timeout is unchanged, and the wait still busy-polls, so it stays
+usable from atomic context. sync_seq is now only advanced once the
+packet is actually going to be written, so a timed-out submission no
+longer consumes a sequence number.
 
 Fixes: 34e087e8920e ("drm/amdgpu/mes: fix mes ring buffer overflow")
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Alex Malyshev <lex.malyshev@gmail.com>
 ---
- drivers/gpu/drm/amd/amdgpu/mes_v12_0.c | 46 ++++++++++++++++++--------
- 1 file changed, 32 insertions(+), 14 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/mes_v11_0.c | 45 ++++++++++++++++++--------
+ 1 file changed, 31 insertions(+), 14 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/mes_v12_0.c b/drivers/gpu/drm/amd/amdgpu/mes_v12_0.c
-index 988e05823d2d..69e6157457ff 100644
---- a/drivers/gpu/drm/amd/amdgpu/mes_v12_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/mes_v12_0.c
-@@ -161,9 +161,10 @@ static int mes_v12_0_submit_pkt_and_poll_completion(struct amdgpu_mes *mes,
+diff --git a/drivers/gpu/drm/amd/amdgpu/mes_v11_0.c b/drivers/gpu/drm/amd/amdgpu/mes_v11_0.c
+index 7d8a56859fce..af17eb13510a 100644
+--- a/drivers/gpu/drm/amd/amdgpu/mes_v11_0.c
++++ b/drivers/gpu/drm/amd/amdgpu/mes_v11_0.c
+@@ -192,9 +192,10 @@ static int mes_v11_0_submit_pkt_and_poll_completion(struct amdgpu_mes *mes,
  	struct MES_API_STATUS *api_status;
  	union MESAPI__MISC *x_pkt = pkt;
  	const char *op_str, *misc_op_str;
@@ -132,11 +141,11 @@ index 988e05823d2d..69e6157457ff 100644
  	u64 *status_ptr;
  	signed long r;
  	int ret;
-@@ -186,19 +187,40 @@ static int mes_v12_0_submit_pkt_and_poll_completion(struct amdgpu_mes *mes,
+@@ -217,19 +218,39 @@ static int mes_v11_0_submit_pkt_and_poll_completion(struct amdgpu_mes *mes,
  	status_ptr = (u64 *)&adev->wb.wb[status_offset];
  	*status_ptr = 0;
  
--	spin_lock_irqsave(ring_lock, flags);
+-	spin_lock_irqsave(&mes->ring_lock[0], flags);
 +	/*
 +	 * Wait for a free fence slot before taking ring_lock. If MES has
 +	 * stopped responding, this wait runs to the full timeout; doing it
@@ -154,16 +163,15 @@ index 988e05823d2d..69e6157457ff 100644
 +							 slot_timeout);
 +		if (slot_timeout < 1) {
 +			dev_err(adev->dev,
-+				"MES(%d) ring has no free fence slot, MES may be hung\n",
-+				pipe);
++				"MES ring has no free fence slot, MES may be hung\n");
 +			r = -ETIMEDOUT;
 +			goto error_wb_free;
 +		}
 +
-+		spin_lock_irqsave(ring_lock, flags);
++		spin_lock_irqsave(&mes->ring_lock[0], flags);
 +		if (ring->fence_drv.sync_seq + 1 == seq)
 +			break;
-+		spin_unlock_irqrestore(ring_lock, flags);
++		spin_unlock_irqrestore(&mes->ring_lock[0], flags);
 +	}
 +
  	r = amdgpu_ring_alloc(ring, (size + sizeof(mes_status_pkt)) / 4);
@@ -182,7 +190,7 @@ index 988e05823d2d..69e6157457ff 100644
  
  	api_status = (struct MES_API_STATUS *)((char *)pkt + api_status_off);
  	api_status->api_completion_fence_addr = status_gpu_addr;
-@@ -267,10 +289,6 @@ static int mes_v12_0_submit_pkt_and_poll_completion(struct amdgpu_mes *mes,
+@@ -289,10 +310,6 @@ static int mes_v11_0_submit_pkt_and_poll_completion(struct amdgpu_mes *mes,
  	amdgpu_wb_free(adev, status_offset);
  	return 0;
  
@@ -191,7 +199,7 @@ index 988e05823d2d..69e6157457ff 100644
 -	amdgpu_ring_undo(ring);
 -
  error_unlock_free:
- 	spin_unlock_irqrestore(ring_lock, flags);
+ 	spin_unlock_irqrestore(&mes->ring_lock[0], flags);
  
 -- 
 2.56.1
