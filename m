@@ -2,42 +2,41 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16548606A334
-	for <amd-gfx@archiver.kernel.org>; Mon, 30 Nov 2026 06:48:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D22B606A31C
+	for <amd-gfx@archiver.kernel.org>; Mon, 30 Nov 2026 06:52:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mqKXV1AV
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Iyu6jWf7
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A214110E08A;
-	Mon, 30 Nov 2026 06:47:55 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id F20E110E1B3;
+	Mon, 30 Nov 2026 06:51:54 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 74ABF10E08A
- for <amd-gfx@lists.freedesktop.org>; Mon, 30 Nov 2026 06:47:49 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D4AE210E1B3
+ for <amd-gfx@lists.freedesktop.org>; Mon, 30 Nov 2026 06:51:48 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id B2FA541874;
- Mon, 30 Nov 2026 06:47:48 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 815D91F000C1;
- Mon, 30 Nov 2026 06:47:48 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 63A0341207;
+ Mon, 30 Nov 2026 06:51:48 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F31CE1F00899;
+ Mon, 30 Nov 2026 06:51:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796021268;
- bh=S0sHEGIAzFreuOi5N2sKDi0et3niSu43f00vXuql4jI=;
+ s=k20260515; t=1796021508;
+ bh=KBZTlMrh6TngBHT0CypeJ2vjY7mH8C+nRc8VAh7P7Lw=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=mqKXV1AV6nf6b3olR8IVtHH09BvEUmdY8+iNUbQJBLP+sOg/cT0ue9JtugLyq1hWc
- hKU21xFkFHB6Xo5Cyo51u5LBNYR5l+iTjDkGCzYTT+uyz5/Gg9YWiDhocx9ND9Le00
- qt71ev4aWURxW1wUKBvD8Pn9pcUuiiDmRlGSxDPbrWKQTRnjJE2+GZ8+/VcCADmB/X
- 7MAuSmKAf0RfsMxj/yjbFCpd3By/Sik06hfehB5V0318xQF9vFIGiiGZd86hho18sN
- WRO0oiuYU9Ao7R0EWe0UBgOc88KLe+G37aq98eADM9wnIgW/e0NlT45enUc/sT+xkr
- 5XeKRH7jWdyCw==
-Message-ID: <sashiko-outbox-240526@kernel.org>
+ b=Iyu6jWf7b0fa5ZOrnQkKiA/f3rq+Cd9VLGE0IG7rnUnqP2QjLAPXjelpkJWUR+fg6
+ GiBLWcTdawjaMer00iyRk59sLkyCfQ4aipz88M+J5tCEFo9CCd0cjwmIPXw2brdmB5
+ ++HKwE/IYqLkYNbbFR9g4Rv7OxYaUyAL3RCWvih3slE1tVXaK/ABeFjUedo8cYi713
+ 8MfvS4/M5MJgCpdOqtMaUmcPkg8KatqwL/Z5ti6FCb8Ux2irhk2itL2zadQ+XAcVNd
+ i87/GocAg8m4Ozq5oSD4Z9wH1j9pjWkKmfDZRCHwx3+b7JPLOpoaSc4gNCQByE2ZR5
+ 2VO684wqAedsQ==
+Message-ID: <sashiko-outbox-240529@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH V2 2/2] drm/amdgpu: validate the WPTR BO before handing
- its address to the MES
+Subject: Re: [PATCH V2 1/2] drm/amdgpu: reject userptr BOs as userqueue
+ write pointers
 To: "Jesse Zhang" <Jesse.Zhang@amd.com>, amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261130062604.1921479-2-Jesse.Zhang@amd.com>
+In-Reply-To: <20261130062604.1921479-1-Jesse.Zhang@amd.com>
 References: <20261130062604.1921479-1-Jesse.Zhang@amd.com>
- <20261130062604.1921479-2-Jesse.Zhang@amd.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 06:47:48 +0000
+Date: Mon, 30 Nov 2026 06:51:47 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -57,147 +56,87 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] drm/amdgpu: non-GTT WPTR BO validation in
-  mes_userq_create_wptr_mapping()
-- [Medium] drm/amdgpu: WPTR BO eviction window in
-  mes_userq_create_wptr_mapping()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] drm/amdgpu: userptr check bypass via zero addr in
+  amdgpu_ttm_tt_is_userptr()
 --
 
-commit 119f0cb948c33ef03d377ba9eecfb939c5ae5cb0
+commit 49d56b1a7c36fe3478f82185ee8e35956c14e164
 Author: Jesse Zhang <Jesse.Zhang@amd.com>
 
-drm/amdgpu: validate the WPTR BO before handing its address to the MES
+drm/amdgpu: reject userptr BOs as userqueue write pointers
 
-This commit validates the userqueue WPTR buffer object before allocating
-GART space and attaches the eviction fence directly if it has not yet
-signaled.
+This commit rejects userptr BOs in amdgpu_userq_fence_read_wptr() and
+mes_userq_create_wptr_mapping() using amdgpu_ttm_tt_is_userptr().
 
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c b/drivers/gp=
+u/drm/amd/amdgpu/amdgpu_userq_fence.c
+> index 614599ba5455a..443a00514035f 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c
+> @@ -401,6 +401,12 @@ static int amdgpu_userq_fence_read_wptr(struct amdgp=
+u_device *adev,
+>  	}
+> =20
+>  	bo =3D mapping->bo_va->base.bo;
+> +	/* Userptr pages may not be populated when reading the WPTR. */
+> +	if (amdgpu_ttm_tt_is_userptr(bo->tbo.ttm)) {
+> +		ret =3D -EINVAL;
+> +		goto lock_error;
+> +	}
+> +
+>  	ret =3D amdgpu_bo_kmap(bo, (void **)&ptr);
+>  	if (ret) {
+>  		DRM_ERROR("Failed mapping the userqueue wptr bo");
 > diff --git a/drivers/gpu/drm/amd/amdgpu/mes_userqueue.c b/drivers/gpu/drm=
 /amd/amdgpu/mes_userqueue.c
-> index 3d4bc3a902a32..48f2e66dcb27e 100644
+> index 7abb9d95ef59a..3d4bc3a902a32 100644
 > --- a/drivers/gpu/drm/amd/amdgpu/mes_userqueue.c
 > +++ b/drivers/gpu/drm/amd/amdgpu/mes_userqueue.c
-> @@ -37,10 +37,12 @@ mes_userq_create_wptr_mapping(struct amdgpu_device *a=
-dev,
->  			      struct amdgpu_usermode_queue *queue,
->  			      uint64_t wptr)
->  {
-> +	struct ttm_operation_ctx ctx =3D { false, false };
->  	struct amdgpu_bo_va_mapping *wptr_mapping;
->  	struct amdgpu_userq_obj *wptr_obj =3D &queue->wptr_obj;
->  	struct amdgpu_bo *obj;
->  	struct amdgpu_vm *vm =3D queue->vm;
-> +	struct dma_fence *ev_fence;
->  	struct drm_exec exec;
->  	int ret;
+> @@ -73,7 +73,9 @@ mes_userq_create_wptr_mapping(struct amdgpu_device *ade=
+v,
+>  	}
 > =20
-> @@ -79,12 +81,19 @@ mes_userq_create_wptr_mapping(struct amdgpu_device *a=
-dev,
+>  	wptr_obj->obj =3D amdgpu_bo_ref(wptr_mapping->bo_va->base.bo);
+> -	if (wptr_obj->obj->tbo.base.size > PAGE_SIZE) {
+> +	/* Userptr pages cannot be obtained by ttm_bo_validate(). */
+> +	if (wptr_obj->obj->tbo.base.size > PAGE_SIZE ||
+> +	    amdgpu_ttm_tt_is_userptr(wptr_obj->obj->tbo.ttm)) {
 >  		ret =3D -EINVAL;
 >  		goto fail_map;
 >  	}
-> -	/* Keep WPTR BO under eviction-fence control instead of pinning. */
-> -	ret =3D amdgpu_evf_mgr_attach_fence(&uq_mgr_to_fpriv(uq_mgr)->evf_mgr, =
-wptr_obj->obj);
-> -	if (ret) {
-> -		DRM_ERROR("Failed to attach eviction fence to wptr bo. ret %d\n", ret);
-> +
-> +	/* The BO may have been evicted, it needs a GPU address for the MES */
-> +	amdgpu_bo_placement_from_domain(wptr_obj->obj, wptr_obj->obj->allowed_d=
-omains);
-> +	ret =3D ttm_bo_validate(&wptr_obj->obj->tbo, &wptr_obj->obj->placement,=
- &ctx);
-> +	if (ret)
->  		goto fail_map;
-> -	}
 
 [Severity: High]
-Does validating wptr_obj->obj against wptr_obj->obj->allowed_domains
-instead of AMDGPU_GEM_DOMAIN_GTT allow a non-GTT WPTR BO to bypass GART
-binding?
+Can a userptr BO created with addr =3D=3D 0 bypass both of these
+amdgpu_ttm_tt_is_userptr() checks?
 
-Before commit 7264bc10c7c6 ("drm/amdgpu: dont pin wptr bo instead use
-eviction fence"), amdgpu_bo_pin(wptr_obj->obj, AMDGPU_GEM_DOMAIN_GTT)
-forced the BO into TTM_PL_TT.  If userspace supplies a 1-page WPTR BO
-created with AMDGPU_GEM_DOMAIN_CPU (or AMDGPU_GEM_DOMAIN_VRAM),
-ttm_bo_validate() now leaves it in TTM_PL_SYSTEM (resource->start =3D=3D 0)
-or places it in non-contiguous TTM_PL_VRAM.  amdgpu_ttm_alloc_gart() then
-returns 0 without binding GART because bo->resource->start is not
-AMDGPU_BO_INVALID_OFFSET, and amdgpu_bo_gpu_offset() triggers
-WARN_ON_ONCE() and hands an invalid GPU address to MES, causing page
-faults and GPU resets.
+amdgpu_gem_userptr_ioctl() permits args->addr =3D=3D 0 (for example with
+AMDGPU_GEM_USERPTR_READONLY and without AMDGPU_GEM_USERPTR_VALIDATE),
+which leaves gtt->userptr =3D=3D 0, sets TTM_TT_FLAG_EXTERNAL, and leaves
+ttm->pages unpopulated.  Because amdgpu_ttm_tt_is_userptr() tests
+!gtt->userptr rather than gtt->usertask:
 
-> +
-> +	/* The BO is already validated; only attach the eviction fence. */
-> +	ev_fence =3D amdgpu_evf_mgr_get_fence(&uq_mgr_to_fpriv(uq_mgr)->evf_mgr=
-);
-> +	if (!dma_fence_is_signaled(ev_fence))
-> +		dma_resv_add_fence(wptr_obj->obj->tbo.base.resv, ev_fence,
-> +				   DMA_RESV_USAGE_BOOKKEEP);
-> +	dma_fence_put(ev_fence);
-> =20
->  	ret =3D amdgpu_ttm_alloc_gart(&wptr_obj->obj->tbo);
->  	if (ret) {
+drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c:amdgpu_ttm_tt_is_userptr() {
+	struct amdgpu_ttm_tt *gtt =3D ttm_to_amdgpu_ttm_tt(ttm);
 
-[Severity: Medium]
-When ev_fence is already signaled, can wptr_obj->obj be evicted again
-after drm_exec_fini() unlocks it and before amdgpu_userq_create() runs
-amdgpu_userq_ensure_ev_fence()?
+	if (gtt =3D=3D NULL || !gtt->userptr)
+		return false;
 
-CPU0                                     CPU1 (GTT eviction)
-amdgpu_userq_create()
-  mes_userq_mqd_create()
-    mes_userq_create_wptr_mapping()
-      ttm_bo_validate()
-      /* ev_fence is signaled, not added */
-      amdgpu_ttm_alloc_gart()
-      wptr_obj.gpu_addr =3D
-        amdgpu_bo_gpu_offset()
-      drm_exec_fini(&exec)
-                                         ttm_bo_evict()
-                                           /* evicts wptr_obj->obj to SYSTE=
-M,
-                                            * freeing its GART range
-                                            */
-  amdgpu_userq_ensure_ev_fence()
-    amdgpu_userq_vm_validate_and_restore_queue()
-      /* validates BO back to TTM_PL_TT with
-       * start =3D AMDGPU_BO_INVALID_OFFSET;
-       * queue is not in uq_mgr->userq_xa yet,
-       * so GART re-bind is skipped
-       */
-  amdgpu_userq_map_helper()
-    mes_userq_map()                      <-- passes stale wptr_obj.gpu_addr
-                                             to MES
-
-In amdgpu_userq_create(), xa_alloc(&uq_mgr->userq_xa, ...) runs after
-amdgpu_userq_ensure_ev_fence() and amdgpu_userq_map_helper().  Because
-amdgpu_userq_vm_validate_and_restore_queue() only re-runs
-amdgpu_ttm_alloc_gart() and refreshes wptr_obj.gpu_addr for queues already
-in uq_mgr->userq_xa:
-
-drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c:amdgpu_userq_vm_validate_and_rest=
-ore_queue() {
-    ...
-	xa_for_each(&uq_mgr->userq_xa, tmp_key, queue) {
-		bo =3D queue->wptr_obj.obj;
-		if (!bo) {
-			ret =3D -EINVAL;
-			goto unlock_all;
-		}
-
-		ret =3D amdgpu_ttm_alloc_gart(&bo->tbo);
-    ...
-		queue->wptr_obj.gpu_addr =3D amdgpu_bo_gpu_offset(bo);
-	}
-    ...
+	return true;
 }
 
-the newly created queue keeps a stale, freed GART address in
-queue->wptr_obj.gpu_addr and hands it to MES in mes_userq_map().
+it returns false when gtt->userptr =3D=3D 0.  Calling amdgpu_bo_kmap() on t=
+hat
+BO in amdgpu_userq_fence_read_wptr() then reaches ttm_bo_kmap_ttm() with
+ttm->pages[0] =3D=3D NULL, and validating it into GTT in
+mes_userq_create_wptr_mapping() reaches amdgpu_ttm_backend_bind() with
+gtt->gobj->import_attach =3D=3D NULL, both causing a NULL pointer
+dereference.
+
+Checking gtt->usertask (as amdgpu_ttm_tt_get_usermm() does) in
+amdgpu_ttm_tt_is_userptr() would catch userptr BOs regardless of address.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130062604.1921=
-479-1-Jesse.Zhang@amd.com?part=3D2
+479-1-Jesse.Zhang@amd.com?part=3D1
