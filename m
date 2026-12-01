@@ -2,48 +2,48 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D972F606A33A
-	for <amd-gfx@archiver.kernel.org>; Wed,  2 Dec 2026 10:49:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41F67606A337
+	for <amd-gfx@archiver.kernel.org>; Wed,  2 Dec 2026 10:49:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=FAr6S74Z
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=k2Gs+A5t
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 08785112105;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 321A311210C;
 	Wed,  2 Dec 2026 10:49:14 +0000 (UTC)
-Received: from CO1PR03CU002.outbound.protection.outlook.com
- (mail-westus2azon11010056.outbound.protection.outlook.com [52.101.46.56])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2BC1910E241;
- Wed,  2 Dec 2026 03:54:20 +0000 (UTC)
+Received: from SN4PR0501CU005.outbound.protection.outlook.com
+ (mail-southcentralusazon11011020.outbound.protection.outlook.com
+ [40.93.194.20])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 69D4A10F6CE;
+ Tue,  1 Dec 2026 09:33:44 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=CL3DXuQuFSCn+m8/gT4Y7gYio4CwzSwHfEtS71n3S7VuBU+u/ahlkTM7OkD4+Qbhuf0B274kEgLaMjTxcD5XBjdnuMrjgYwZwxBAE0NGanni8U8h/sC0dUtTNr6ihsf661Jv6jYo4nk7WC78VZIs65VEy6oxw+CyX033e4QdU2o/aCJBfVlCi3mk8Hannk4QeDGHmVTJ4ZU9ZYufH/6ZAXWe+Fs8PQ9Lv3WeRKb8Ay04eUrYLJgxg2Vtu1aJBUhaonCIawD9MsJwQI3h/vUUPsvj3gOdIZ2d+f82guxOUKtSaHesY9G7jcWek/Pne/tguvwEC50V/grfY92pj/XIJw==
+ b=RiVGcZ7ibtQWpkg3WsqKh6PNuR362rJaZTFtsxBgcfhkKuSda7jQRMzX1JCVf4TGkT0AtbYpxJEWSqX69Lc8QDKBkqRsKY0f5trUtBw/wItdMTiQTyMqtXfssqIuv4ONEvpQW2SSoq2F2KHcg01HW/V37UYVx6nfMnb5LoBIfP5v2s58umfdC7lh3PisEP2XX+rqDKYE/HvmADol2V9GS9ApUHcV/X7hrjQHYYO0L/WeF+eQEOLRuKMkFaaQORKMrAXt/82IhlfvQ7BRqI3KAsFA0pPSC4DOIr9buCTG6/jWs9xgFZ9YVbaWGAR57uYVGMBxZgYsmoxQy6KS/mB21w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=5t0QJv/aTaoGLIW1O9kDEonvL7C1n2vroCGam3BGtMA=;
- b=UxH/g6b8J4eN8Xuh2NF7FVGARNCYpVJOQNc4dMtZzrdYuEZEbJlUCJTsJ28ef6sSAwWtJwJe8XR2FIWuq2bPFikxVpWNuEpJ0jqHftF/AgeRb/Rv3Mm/lPCRB+W9cHmIgH9vSUJOR3lNpF8jwLW6DZ330M+hAYgfnwIsb6VfsMI7LFKae22htF1P/iChPpCccxrLMGiSu6X4itA6xsS3S79iG4AzI2xTL8KFvjX030PZAbkczKzwRSNu7wOvk57cAnznB69n0SlVvox+SAUfnUH65O45WEQEWY+QGFxzU4k1pPwXeP9tuT0p9Xg2rzP391Gyz3bIjHflw9+pUdmw2A==
+ bh=GosMNPbVkO0nkLs9oix5qeOXhC3yBWeViVqL7dIT5nM=;
+ b=E0hmz3tPtmgAuvQcR2aDlvoLMkdjR7B4AFvC8KwYG0IXycrEAzHQ88SpLuItcFJfWyNFDRzfa3dz047vXZ6m57X1iUPnTzWC2Yvf2k0JE8l6X/aqpiqkLKGC6LkYnFEgChMlNyMk3knCRDjVodPs7Tcwcp6youM0qk0QOf788XPlp0h0ifkyVWLrAefDzrUalqC9rzS4vLjxwY5WHXpOwwhifT/StUZsLwjBAJWEM7PlUTvxN5wDZT9co+TUh9n80407z1wL3Yu5b/E4RGw5jvd6SXjwvUwE2c6fmOwd80Ikv8kPAEUyQKTC0R1X0NxGRMXSCmlP0dOtwjNMTZT0hQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
  dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=5t0QJv/aTaoGLIW1O9kDEonvL7C1n2vroCGam3BGtMA=;
- b=FAr6S74ZrJ/RtEnP1MJwXphrA48PMo2k+AAgX3j6XxvWbGMsZbRU9L1Ohr57+rXrKIEBS6JDU1SuqlfB3Tnmlm27XCK87bQ0EJ6F5yGRgW+BKXPZGsg8ovr6VqDLUzrPtKa86hpkG53Rj2eVGbW157TunRolzDr3SwELV6d8r3beX+DKEBVEMv4f1HPCJXOtyb03wBn98hngkO2nc3QB4WSGbJOm9WBJ9w4HLfEvRl6Mwhf6vk+KNCC7r9+6dMkuzGZdaf5GEfOXEY8UJHpICHj/sb0FcBHPosgqyrXqRidt0KiValJtsA6+q2Di1VPs3/BIiPuJsPXtb76BBCdkdw==
+ bh=GosMNPbVkO0nkLs9oix5qeOXhC3yBWeViVqL7dIT5nM=;
+ b=k2Gs+A5tOSB1L58maT5qMdkGpLTjwsdPafqj1K5rNbdrAsEvDkmMZzfJ+kysUddGy0WVTSPqfrwMldN03tDtcLyow33xi2m/7mgL0uAdVniPxcCcNxVj1+ioc0nbn8jckJP/08wP/H3uGAroxSuOTJBzi0Iq33OWHyK49K/UDYT+P/2dLjhC9cQ2Ek/3ozCW6+s0phsunFzYchMYjgUS0fs0gaM3/Zl6ueoijGcNAZ6ZCRShzE3M8tlRD06vrsbZoQpvzG+23BRY4xM+CjwGLaVdA7D7xr6Xjl1RhOInKKOE4ZWPgsLP0D6xkC03gJCsNgDB2eEcjH8zKXPyjRuHnw==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nvidia.com;
 Received: from SA3PR12MB598757.namprd12.prod.outlook.com
- (2603:10b6:806:52d::14) by IA0PPF12042BF6F.namprd12.prod.outlook.com
- (2603:10b6:20f:fc04::bc8) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 03:54:12 +0000
+ (2603:10b6:806:52d::14) by AT6PR12MB026552.namprd12.prod.outlook.com
+ (2603:10b6:170:116::15) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Tue, 1 Dec
+ 2026 09:33:36 +0000
 Received: from SA3PR12MB598757.namprd12.prod.outlook.com
  ([fe80::e206:100:5946:a777]) by SA3PR12MB598757.namprd12.prod.outlook.com
- ([fe80::e206:100:5946:a777%5]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 03:54:12 +0000
-Date: Wed, 2 Dec 2026 14:54:07 +1100
+ ([fe80::e206:100:5946:a777%5]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
+ 09:33:35 +0000
+Date: Tue, 1 Dec 2026 20:33:29 +1100
 From: Alistair Popple <apopple@nvidia.com>
-To: Dave Airlie <airlied@gmail.com>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>, 
- Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
+To: Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>
+Cc: Dave Airlie <airlied@gmail.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
  Sumit Semwal <sumit.semwal@linaro.org>, 
  Thomas =?utf-8?Q?Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
  Simona Vetter <simona.vetter@ffwll.ch>, 
@@ -69,78 +69,80 @@ Cc: Jason Gunthorpe <jgg@ziepe.ca>,
  zhipingz@meta.com, treding@nvidia.com, jhubbard@nvidia.com,
  chaitanyak@nvidia.com, Leon Romanovsky <leon@kernel.org>
 Subject: Re: [PATCH v3 03/24] dma-buf: Add the SGT DMA mapping type
-Message-ID: <aw-FM7FiJvl3R0El@nvdebian.thelocal>
-References: <eae24bcc-5d49-4f7a-a66b-164e8ff73bdd@amd.com>
+Message-ID: <aw6MunWRlt-_MIke@nvdebian.thelocal>
+References: <awT8prWsj11TBdmP@nvdebian.thelocal>
+ <63eb7b6e-e0a8-4443-a434-0301ed59beae@amd.com>
+ <CAPM=9txheaE3=fp7=n4fYh-xshxOm+Tv=eQn9wvHVAc-b1JKDQ@mail.gmail.com>
+ <79d62f9a-cea8-4149-a673-7ef86942410d@amd.com>
+ <20261127125753.GS246011@ziepe.ca>
+ <eae24bcc-5d49-4f7a-a66b-164e8ff73bdd@amd.com>
  <aw1S9_aGYflXPzjU@nvdebian.thelocal>
  <CAPM=9txfgbKW9BN1Uwp0A6a-J35a=uzJf8LwsJ_j3i6nksqtcQ@mail.gmail.com>
  <aw5yDFk2u_bzMZD8@nvdebian.thelocal>
  <20f5fb10-b71a-40f9-bbb2-f99b4002bf08@amd.com>
- <aw6MunWRlt-_MIke@nvdebian.thelocal>
- <53a32383-4cf6-42ac-bbd5-476e69a3be5f@amd.com>
- <CAPM=9txYvRT=bdSk5D56W9Wu5+UnfcGz-8Msj+wOns-XNXw1Ww@mail.gmail.com>
- <20261202013043.GC351887@ziepe.ca>
- <CAPM=9tzBhoM0cdGVZ-d1T8Dgxtmh6K-zXGLqz9JcswXtQ66EDQ@mail.gmail.com>
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <CAPM=9tzBhoM0cdGVZ-d1T8Dgxtmh6K-zXGLqz9JcswXtQ66EDQ@mail.gmail.com>
-X-ClientProxiedBy: SY6PR01CA0006.ausprd01.prod.outlook.com
- (2603:10c6:10:e8::11) To SA3PR12MB598757.namprd12.prod.outlook.com
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20f5fb10-b71a-40f9-bbb2-f99b4002bf08@amd.com>
+X-ClientProxiedBy: SY6PR01CA0039.ausprd01.prod.outlook.com
+ (2603:10c6:10:e9::8) To SA3PR12MB598757.namprd12.prod.outlook.com
  (2603:10b6:806:52d::14)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA3PR12MB598757:EE_|IA0PPF12042BF6F:EE_
-X-MS-Office365-Filtering-Correlation-Id: 40b75961-5b0d-461d-41dc-08df5027ed06
+X-MS-TrafficTypeDiagnostic: SA3PR12MB598757:EE_|AT6PR12MB026552:EE_
+X-MS-Office365-Filtering-Correlation-Id: fffb7ca5-1a8d-4159-a91a-08df4f8e2c54
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|1800799024|23010399003|376014|7416014|22082099003|18002099003|10067099003|56012099006|261026121527099003|261026130827099003|261026140227099003|261028144727099003|261022105027099003|261022075727099003|261022113327099003|261022115727099003|261021130227099003|261021121427099003|261021135927099003|261021123027099003|261102123227099003|261102130727099003|20046099003|4143699003|5023799004|11063799006|6133799003|3023799007;
-X-Microsoft-Antispam-Message-Info: gKioDzGII9gM44JQiAUFLKNNHSIXyYo0OnMivpsver6RM1hd67Sm3TC4rMkD6CYJrI570B8aNO/ezG/7yrj8oAXrX4dALXe14v5wzon2TA05Vc30AH19F3Oc9ysk7w2yQ65oyZ2QOJrg3MDDnxoyn1gjPv77OeVecGUksx9EP/S9tIeIRWMzqAfT7CfpJYv7KzaOTqowJ6/fws9LuvFSr5qbcp5NqtBrl2vvWHQQrxHfReapAOv3hVkvQpSi7JGdLnkBti94ghyRtohUvZ54GGmy4lZMK1tZWjWo+FHOn7CMsBOz3ihVtnAMzUWW3jt3SXsh4eiYEUV37MqtyOGN8MY8G5S7ACXUzLJ3WBQg26Kk/8LbYlpJPQDI1nQ4AG4G6cjMyQ1gdxjx/7RhuE5uLlU54+XQUQWl13cqX7Qsk9/9ufqe2guwom0ozWdZ2ar9mGQYV5TRAhIeM51UUxpuh3MuL21wIlA6kNMEFIUCc9hTasUkzW1iC0ApuGan6bnP0RiZyV/fAvvCEFusJBz4prl96FambTtLxWdJP8+9mdnLl1NHIGN0UiykgtYbel0HID3DEhy0TdbFP3O0CW/K3iGYY+FDFrNlR+2BEVOcVuWSnN8ZKt45JGOSNmbKa2+Aj0yEMTy3JNUYbu3LzuGMWZ3p35kKrqxHGBMmo3WSut4=
+ ARA:13230040|366016|1800799024|23010399003|7416014|376014|10067099003|56012099006|261028144727099003|261026121527099003|261026140227099003|261102123227099003|261022105027099003|261021121427099003|261022075727099003|261102130727099003|261009223027099003|18002099003|22082099003|11063799006|4143699003|3023799007;
+X-Microsoft-Antispam-Message-Info: vHFPJ8Mw1VRPoDee8IPk+tv+UhfQ999MVZb5gEX/CMgCGtRMPsEpWwGqwh1qtV401vZz3iw06phVlARfvbm/culdAr7dhOjtObJbNbJVHCeCWjZgXfmUSWVytxcowCoafgVGEvF45gEo4xalyQeBBIf8qIa/G4snl620umNXi6Wx2Mj9hdBtj07HECbReBIoN8n5cVIREozwONW8QfbraoswDfrDkLLAeh15hRrxH8TRCZXWU7jrIYTcI4xgXotIUIqfXjxim70ku6/jttyBpLx2Bftybb/GZz5EfKOjVDwuD3i7ZsssPsPJx7DKBekyo3aR8NRTcSDBHK0G3FeL/7cRGPbGRNrsjwEj3grVBlSWvMlo5GlFQLT3O6NTBZGpHUl12GL5Lq84Yeg95gFVcRDDjAcSnffbmpniZiTo7q+Fd6EZtXiY+Bk2rZx399ZOHm89GX16RPEmE1Bk6m5j96iq5Uu+1V9h3ABuhmHB+oYMk87bH6KGeOQ+qaIzAF2T29TCZCWTp9tevhPnQ+aLS7L9/nrNxkQ9l9ofhBTS2dmU18wCU09JsE7xEKdI9xVg7Y7XjgWUwfxF+IwGSIarFN1KwP5G4C8oreGeZLcNtdg4tXfop13ciry9hHAFXlXYNkqYM+Qf2SV21WVSGSxVaMwYBwodA34966E0Fma/hvw=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:SA3PR12MB598757.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(7416014)(22082099003)(18002099003)(10067099003)(56012099006)(261026121527099003)(261026130827099003)(261026140227099003)(261028144727099003)(261022105027099003)(261022075727099003)(261022113327099003)(261022115727099003)(261021130227099003)(261021121427099003)(261021135927099003)(261021123027099003)(261102123227099003)(261102130727099003)(20046099003)(4143699003)(5023799004)(11063799006)(6133799003)(3023799007);
+ SFS:(13230040)(366016)(1800799024)(23010399003)(7416014)(376014)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261026140227099003)(261102123227099003)(261022105027099003)(261021121427099003)(261022075727099003)(261102130727099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(4143699003)(3023799007);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?kcrqUJgCSPAzkW3fpyVOjsJ1mWwZ61q/R7USJaVMUucO29GYCA0/SdP1Z235?=
- =?us-ascii?Q?10hf37LzyJbzjICR8KDXmLnRWUeb/g0z4nZkMEV+mNEwjEniG5pX+68mI22Z?=
- =?us-ascii?Q?g9sCl2Qx+ZSD3BTRlPvraEVeir/BM+JA19cIGWl1/RngVDXJ+1dOVbvzqW+j?=
- =?us-ascii?Q?dEAoGbGQRL2pBpVearJUpq2yjfnglr7vrRFUq5YNVxpXPUgZM98LhfPDk8PZ?=
- =?us-ascii?Q?e0/CiZfHOtMaBbig7ywhCmnz4xgXPAMOqN0tL1Vrw3MK1Z2I5AUatzDS0Mm3?=
- =?us-ascii?Q?+MIY1iIV7He83MFfZNbz6DYmaMKTHTGwnHAjbZqw0XoBM4pDOFJO0VYTt6k+?=
- =?us-ascii?Q?8rBOSC3ghsBP6y7Z25gJ7dPXl4PUCEG8RQ2GunyZE8M7xUzSnaRFERG1JxWC?=
- =?us-ascii?Q?PoXbS65KHRSa9oD6BeBhgNjibbDAsZuYbK6GVbudWzDQ3qErr68g6uNXtBmq?=
- =?us-ascii?Q?FQrImzR9DcKnSXOYIYkTAY019LjCJnzvEVsplFGrTlK8MvA7Qyb3O7FfvUsb?=
- =?us-ascii?Q?Tay78Fi8Xp+D367qTcom1WoaYBy88kBAoJYFng2IIii88h/zroc0oxiqErOC?=
- =?us-ascii?Q?kSH0Mv+SqTxp7hM3UebnG/wrBEREy83egyfrlEqcYFaAvvC9nE284O1B/Vj4?=
- =?us-ascii?Q?PwvmVj43CyrHIEMQVdEIDfrJvjrGAmWCtgPA1yPlCAjHuxN6iLG6ePWQhBd/?=
- =?us-ascii?Q?DJP3FVpS6gx/E5WzrCo6NR0ixJLc/axl56vEBmiKulUfRLLq/RN2hNGEw+Yb?=
- =?us-ascii?Q?6yPzt9S+tu8VKt9hBrNPeUbJt9jwO0/nphJ4deyuut8IShsgGTW4eFKxALei?=
- =?us-ascii?Q?Zg6TEzEWW230Fvsm2S4o5z/+J/fcpGBya2em0KEjs6l8PkhR0XNaznsg4AAE?=
- =?us-ascii?Q?guvK93HFrDmp9YW36yxEUvAWlz9XciScU/HbShXGdQKBgxfEFXfWI0zne1Bz?=
- =?us-ascii?Q?1SJEfsXftzIA8SEvbPXAsY7/hAPvDA6TMyLF9H4eZcYtRzK4qUPt+cUaGg08?=
- =?us-ascii?Q?rEzO87aIVc3omOKShyqiIMv/nygcrUu1+wfY2gy3z8xUdOf0l2fV3sHCwOCo?=
- =?us-ascii?Q?eElI9N+HmJuFguGSb/XnTSRcSbyWTpOvlvcb9kTz92hk8CY9Rf475WMnSpW6?=
- =?us-ascii?Q?1/SoXy/kj+a9NwB6J3KmOxvKtju0rBwNSiVyYYacYTmIaQti8YtCV17WJvn2?=
- =?us-ascii?Q?OQYJZQkBZMOHk4znMSLfq4oIUz3Q3ca1xDBBzXAuir7ItT3BE2+3uy0/dHNF?=
- =?us-ascii?Q?5YmuWjDGdjNflyhuuT1gMrvvl+kmLwybkugiRizQ4FhtYxcesEaH9w7Ljv1x?=
- =?us-ascii?Q?7AMqodBkXNbMJnN6SLOxxZD826P/ZJlYdOg0Ns58xGNjT6l0QfmpuR7lbyPR?=
- =?us-ascii?Q?5QdjJbnCW/TYXQjH4pmx52F3cRB/+s1G8g2Ay4xpAW7nuc1sRLt9easOQ8+S?=
- =?us-ascii?Q?TI8h4fibnaKuxKPUr41YPNPysuwMtTCTcb0caG6SExXDjASP/5++/rsu3itU?=
- =?us-ascii?Q?aw6jDvtOR/77VUQ9rYXTq16TIcf19Iey+qlt5w4UDVXj/1eb1F5nFA6KKffq?=
- =?us-ascii?Q?YrWAKKN+RlZtRdjRWenENB13a5ViCPSvw0dztTQL0Y8kIJnH4HejYs1VWp6t?=
- =?us-ascii?Q?7uR0vE4iQFvnAf3/4GAr52dArX9+yVvLzjWJQ3dEtvAMTUO232eyv44x6Nd2?=
- =?us-ascii?Q?P/0SmRAA1BqI55JmonGnWnvTE83ig9e38vRSrhWUk9hArSvFYatWS7KG+2OO?=
- =?us-ascii?Q?q7Q/dokNqw=3D=3D?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?K2n+pw5TEp79laVtMlmcbpN6EOy1tlmzgx3Wg097aE0hU/ZSqcoNLfr3CL?=
+ =?iso-8859-1?Q?L/CgSgHWqVtVSrd3i/cBaqR9+bybqa/crjgb9HSPFkip5VAy+htMDaUjym?=
+ =?iso-8859-1?Q?0LSnPEzLp+jkzrBkErsHgzgWCreSpAgfPccqAUjoVT4/v6MxaKPMQr7cet?=
+ =?iso-8859-1?Q?vgUA7jvA/AqShVhhFqOE8XuzLzZXT2vf4OkS20ibjG9zEmibK3ly9muWGd?=
+ =?iso-8859-1?Q?ydpEN7R6CLkXwJFBdHgRwcrfrjtvQtGav2pXmkoVhI2f3c282VWhElLsNf?=
+ =?iso-8859-1?Q?4Jhdlc0XYEtMpZ5dhiSN3lvANLMemOhtLJnPKYH9Pd2pgWsHNt42Wzbecb?=
+ =?iso-8859-1?Q?W1I5fuVqOXes817RElRB6bU7pbiSPgfjlQMqTuAAPtO10EyRCBPmjCerUk?=
+ =?iso-8859-1?Q?5UI3kwxCmEVQbyLZ1fLVyFCEaVIsWnbpEc4jReuso4OWx2K6hBCmZCue+L?=
+ =?iso-8859-1?Q?Zh1ay98WhXEAROqAHRjSVt6x+GrxdgIU29PNEEAZRok5cTObGWb/VHaCgv?=
+ =?iso-8859-1?Q?ZgkQqX8TPYXWjxXr+dXp0igPEUi25Tjji3pnsips8HZECJrc+lrQXv4RDD?=
+ =?iso-8859-1?Q?jydtpJmkpVTn2uaXTqLMDYH9rJJtGudkAnyJh/utvEgIVQXQd5DLvl0M7b?=
+ =?iso-8859-1?Q?MLS9aa5lNQw5RtMPj2GSARK6VTW8Cowp36LXPrU71fRZ3GV/XZHmRLgYVh?=
+ =?iso-8859-1?Q?qyIDZVbyuQx11t19/AiIE6NtjfVrW5IuSAmKYNQAgzCWBLhzJOrolSOu+W?=
+ =?iso-8859-1?Q?HpjyVbc0mkp3ZZmpGf5K8dItHT5IWHOkW/DFoCX2i00RauMPCBl7xfaY4K?=
+ =?iso-8859-1?Q?dIoIUc7g5baMi/TN9xh2K713GPSJ5XRuc6TiUyeOU8MI1FgXGAU4CTa8QX?=
+ =?iso-8859-1?Q?qZCB8VTEHw0Igq2IlQIi77uxi6y4j/Fsds3/ih8M5FWSp2Bqi89QFwDivh?=
+ =?iso-8859-1?Q?8QW+m/7W2n/NWS+TTYeKGmZFBzQ6FdDTEzaJUbmFOB7sGZfiBz9OpFfZb/?=
+ =?iso-8859-1?Q?v8eNc0obDX4bzTo6CHKnAEO6dp7CGgq0PXaDzrrtaKm+HVIoUiemDgon8j?=
+ =?iso-8859-1?Q?O64HPwOKPIQsTU6oDhCbskhF6LHXOdn3iI/PQ3yIJr9DtWqPQdYPB1zjRz?=
+ =?iso-8859-1?Q?pWb+5/r5SbOcGcwiibGT+a8CCxN+Yb8lRyOW0vAOlU4N1mrq78fenYCqns?=
+ =?iso-8859-1?Q?eSe3hVnt1KeL7ds80Uxl2ciH0jVAhnYeUglM1ZnVMsB2DvQ2rt0dkxc6fq?=
+ =?iso-8859-1?Q?DjALIfZByRMykjntN4IFJq3wNd6QCNFfhjhyNEqQ7BL/rLXh0drfNUU/4F?=
+ =?iso-8859-1?Q?fa3QFLsZwTowziUo59yu7Y/laGbnR914QefxzklXqdFuvInWZDqGxylJyf?=
+ =?iso-8859-1?Q?0NZGJAVmwk594NXNlYqldyCHb7nmhLsaXouJVOlHZMH1ag5tXE7RxM5Z6V?=
+ =?iso-8859-1?Q?BQcIt0dBovvJTVjn6K/P/OnaJo3m8MDGnL/lGo0m/xkfqjKrnQD9AgTCfG?=
+ =?iso-8859-1?Q?1QvMYIbKb1NwwdoDLh0Ax1YbtZ3JFSPJXxAEJ7luaYohE8coaK0OQwbp62?=
+ =?iso-8859-1?Q?25jJZ1+CXOB9ZLHHUZsx2W1aoMLJF6W6ZuflZcATkfrT3tpDQlivXkPznD?=
+ =?iso-8859-1?Q?kjQCuVYO3DqmBmfGq1BqsinDIaa6ERjei3QMpIO9NTAlcq2tKBdnxDRwUz?=
+ =?iso-8859-1?Q?MthgOcZRLrKYdsSF+KCPthfy8c154TdzLUXhfZBxQYyu+88xeDUAQlKIhf?=
+ =?iso-8859-1?Q?jsO9SNDFOgFjnqaNEcUffnOk/GZM32fU8HPUc+85d3lJ0q+Jws5WliCx7Y?=
+ =?iso-8859-1?Q?ER12Yy010g=3D=3D?=
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 40b75961-5b0d-461d-41dc-08df5027ed06
+X-MS-Exchange-CrossTenant-Network-Message-Id: fffb7ca5-1a8d-4159-a91a-08df4f8e2c54
 X-MS-Exchange-CrossTenant-AuthSource: SA3PR12MB598757.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 03:54:12.1702 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 09:33:35.8969 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: XuJYzKXxdhwnE9Okzn0xJWq8RK6/mJCPObd3M/DFfZTvOHVruy3dzkXciocQzyq9ebOUW8BoOPd2ijXXpF7o+A==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA0PPF12042BF6F
+X-MS-Exchange-CrossTenant-UserPrincipalName: cu38r3Siy3C6XjUnk9zBChb3o8OO9dG+syobvDtFNmu69kfgMlr+yPDWcQzSdGGiirM3ZewcWqGnJ2zZePDWWg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AT6PR12MB026552
 X-Mailman-Approved-At: Wed, 02 Dec 2026 10:49:01 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -152,180 +154,159 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-3.6 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-12-02 at 12:41 +1100, Dave Airlie <airlied@gmail.com> wrote...
-> On Wed, 2 Dec 2026 at 11:30, Jason Gunthorpe <jgg@ziepe.ca> wrote:
-> >
-> > On Wed, Dec 02, 2026 at 10:47:28AM +1000, Dave Airlie wrote:
-> >
-> > > I think this is clearly where the divide is. I'm with Christian here,
-> > > the exporter allocate the resource, then it owns the lifetime of the
-> > > resource. In order for it to have complete ownership of the lifetime
-> > > of the resource it needs the ability to remove the resource from other
-> > > users (i.e. importers). If the exporter wasn't to free some pages, it
-> > > should have all the information necessary to do so but traversing a
-> > > list of places the object has been imported and a method to forcible
-> > > unlink it from that side.
-> >
-> > If you change iommu mappings without telling the driver you will
-> > create data corruption as new mappings can fall to places the device
-> > is still doing DMA.
-> >
-> > The driver MUST be involved in any reclaim/move/revoke process and
-> > DMABUF already has APIs for that. Managing this lifetime is one of the
-> > main things it does.
-> >
-> > I don't like this notion we can trust one side more than the other, it
-> > isn't like the exporter drivers are amazing clean things either. There
-> > is a reasonable level of nannying..
+On 2026-12-01 at 19:11 +1100, Christian König <christian.koenig@amd.com> wrote...
+> Hi guys,
+
+Hi!
+
+> On 12/1/26 08:13, Alistair Popple wrote:
+> > On 2026-12-01 at 15:05 +1100, Dave Airlie <airlied@gmail.com> wrote...
+> >>> The problem is I can't figure out how to build that low level API.
 > 
-> This isn't just about trust, it's about lifetime and ownership. If the
-> exporter owns the resource, the exporter should have all necessary
-> information to invalidate the resource and give it back to the system.
-
-It does - that is what the reclaim/move/revoke callbacks are for - to tell the
-importer to stop using the resource and invalidate any mappings it holds to the
-resource because it's about to give it back to the system.
-
-That necessarily has to live in the importer. Take for example PCIe P2P - there
-might not be any IOMMU involved, so the only way to tear down the mapping is to
-program some importing devices specific MMU (or stop work or whatever importer
-specific thing needs doing).
-
-> > Importers are expected to unmap. I think we have to consider any one
-> > that doesn't to be broken. You can't fix broken with more broken
-> > things like force DMA unmapping and hoping that there is an iommu,
-> > then hoping no corruption happens to crash the system.
+> Seconded.
 > 
-> But we should allow the exporter to tell the imported to invalidate,
-> wait for a response and then have the exporter free it. What the
-> importer does in the invalidate is up to it, but the exporter controls
-> the resource lifetime and any things bound to it. If the importer
-> fails to invalidate the resource then that is a clear problem. But an
-> exporter can at least control all the mappings for the resource and
-> tear them down without leaking things.
+> I can give you quite a bunch of requirements based on what the high level DMA-buf API and uAPI has on functionality and based on what I have seen on use cases in the wild.
 
-I think we may be conflating two things here - the importer contract and a
-method of enforcing it.
+I think a bunch of requirements would be helpful, because they've kind of been
+scattered across threads at this point and I concluded it was kind of impossible
+to build given the constraints.
 
-The revoke contract is "importer invalidates and unbinds from the resource", and
-the design should assume that whatever implements that contract gets it correct
-including tearing down any access paths.
+In particular the one thing that PCIe P2P, IOMMUFD, KVM, etc. all need is the
+physical address. That is the vendor agnostic thing below but providing that has
+been consistently NACKed and I can't see how you can make any low level API work
+without having the physical address.
 
-Obviously nothing can enforce that the revoke code (or HW even!) is correct.
+I know in the past you've suggested passing all the importer context through to
+the exporter, but that is also a complete non-starter. It lets arbitrary drivers
+implement the mapping wrong and likely get all the life-times, which belong to
+the importer, wrong. So until we can solve that I'm not really seeing much of
+way forward here.
 
-So what I'm hearing is that the exporter should be unmapping as a defense
-against bad importers. I can definitely understand why that might be useful,
-especially as some kind of debug thing, but I don't think we should be basing
-the whole API design around the concept we can't trust importer to implement the
-contract correctly. Especially as that defense might not actually exist in a lot
-of cases anyway (eg. IOMMU disabled), in which case you have no choice but to
-trust the importer got things right.
+> But I can't say either what the low level API needs to look like and one of the major reasons I want DMA-buf separated from that low level API is that it seems like this needs a different field of expertise and responsibilities.
 
-I also sense there might be a deeper belief that the mapping of a resource
-(ie. the IOVA) is something owned by the resource rather than the user of that
-resource. But there are actually two resources here, with different owners and
-related but different lifetimes - the physical memory and the IOVA (ie. the
-mapping to the physical memory).
+I get it, and I do appreciate the expertise provided here. However if DMA-buf
+is supposed to be some separate mechanism just for passing pointer types between
+exporter/importer with some lifetime and location negotiation rules it shouldn't
+also be seeking to impose constraints on what information those types actually
+contain. That is none of it's business and is up to what the low level API
+needs.
 
-Obviously the physical memory lifetime is owned and controlled by the exporter.
+If the low level API needs importer context and physical addresses to do
+anything useful then so be it.
 
-The IOVA forms part of the importers address space though, which is used for
-more than just DMABUF, and so belongs to the importer so it can control it's
-layout and lifetime.
-
-Otherwise how say could the importer later reassign an IOVA for a different use?
-
-It could call into the exporter to do the unmap, but then it has to trust that
-the exporter does the right thing. Which is exactly why Jason is saying we're
-implicitly trusting one side more than the other - we're saying we don't trust
-importers to manipulate their own address space correctly so lets have the
-exporter do it on behalf of the importer. Even though the exporter has nothing
-to do with the IOVA.
-
-It's worth pointing out this is how core-mm works too - it doesn't try and force
-unmap things itself. It fires an mmu_notifier when it's about to move the memory
-behind a mapping and whatever implements the notifier tears down any local
-mappings, whether they be in a device MMU or an IOMMU or both.
-
-> >
-> > I just saw someone in drivers/media do the most insane thing with the
-> > new DMA API, unbelievable. No matter what we build someone will find a
-> > creative way to abuse it.
-> >
-> > We need to have a 3rd party "Switzerland" if you want to keep this
-> > direction that limits the exposure of either side to the details.
+> >>>
+> >>> The current low level DMA API can't correctly handle PCIe P2P, or IOMMUFD, or
+> >>> the KVM/confidential compute use-cases (I'm less familiar with those). It can
+> >>> only handle creating a DMA mapping for system memory for a specific importing
+> >>> device.
+> >>>
+> >>> So I assume you are talking about some new API. Following Dave's lead lets call
+> >>> that shared_buf_map(). That would need to take some importing device context
+> >>> so that it could dispatch to the correct mapping code and a list of physical
+> >>> locations the exporter needs mapped.
+> >>>
+> >>> At a high level something like:
+> >>>
+> >>> struct dma_addr_list *shared_buf_map(import_context, location_list);
+> >>>
+> >>> Where the import_context is some importer specific struct opaque to the exporter
+> >>> and the location list is a list of either PCIe MMIO or system RAM physical
+> >>> addresses.
+> >>>
+> >>> Every exporter ->map_dma_buf() should call shared_buf_map() instead of
+> >>> open-coding their own mapping code, as I think we all agree we don't want that
+> >>> open-coded.
+> >>>
+> >>> Placement selection can be dealt with as a separate topic, so setting that
+> >>> aside means passing in the same location list regardless of importing device.
+> >>> shared_buf_map() then has to dispatch to the correct mapping generation code -
+> >>> either DMA API, PCIe peer-to-peer API, IOMMUFD API, KVM API or maybe some other
+> >>> importing device/driver specific API.
 > 
-> If I had rust for this I'd be happier, but we don't get a switzerland,
-> but we should at least be speaking in terms of ownership and lifetime
-> of resources and what can reasonable be defended against.
+> That sounds totally sane to me, yes.
 
-Agreed, and I think the crux of the problem is we don't agree on what owns a
-mapping/IOVA of a resource.
+Ok. The problem is how this shared_buf_map() gets the importer context.
 
-However I don't think we need Rust to have "Switzerland". We could create
-importer and exporter specific data-structures that only some core piece of code
-gets to see both sides of. But so far I've sensed push back against that idea.
+It would be easy enough to make work if an impoter could call eg.
+shared_buf_map(import_type, attachment) or something like that, but I got the
+impression from the middle-layer discussion that that would be undesirable and
+get NACKed because only exporter should call that. So not sure how to actually
+make that work, unless my impression there is wrong.
+
+> >>>
+> >>> I could see how that could be made to work, but it seems more complex than
+> >>> a dma_buf exporter op that returns a list of physical locations and a helper
+> >>> library that importers call to do the mapping into whatever importer specific
+> >>> context is needed. Instead you would have to add importer specific callbacks
+> >>> that the shared_buf_map code could call along with plumbing the importer context
+> >>> through.
+> 
+> I've thought about that as well for a while but came to the conclusion that we most likely want some more differentiation here.
+> 
+> On the one hand we have the vendor agnostic things like PCI P2P, IOMMU, IOVAs, bus addresses, CPU physical addresses etc... which a vendor agnostic API should be dealing with.
+
+Right - I'd like to tackle the vendor agnostic things, as they provide the most
+value. Vendor specific things have already been hacked up to work in all sorts
+of horrible ways, which is why I want to fix this so I can at least remove some
+of the horrid hacks from our code.
+
+> On the other hand we have vendor specific things like XGMI, GDS/GWS/OA, I2C, I2S, doorbells, <just name the strange thing people stuffed into a DMA-buf> which only specific drivers understand.
+> 
+> The problem is now that those things at least partially overlap, for example a doorbell which is ringed by a PCI P2P write.
+
+I'd argue that a doorbell rung by a PCI P2P write isn't any different than any
+other PCI P2P access. The data in these buffers doesn't change the type from a
+buffer sharing perspective, the type of data in these buffers is always up to
+some other layer (eg. userspace), so I don't see the overlap.
+
+> >>
+> >> This is where I got to thinking it might end up, not that we have an
+> >> export function that actually exports anything, but merely advertises
+> >> this provider has an object with this fd and it can export it in these
+> >> ways.
+> >>
+> >> Then on import we'd have to go into the exporter and setup the object
+> >> that gets shared between that specific importer/exporter combination
+> >> and not always have a singular export, but one per import, that I
+> >> suppose could be refcounted per export if lots of importers wanted the
+> >> same thing.
+> 
+> Yes that is a requirement of ROCm as well and we have hacked around such things massively with the KFD and all the rat tail of consequences seen by it.
+
+I should introduce you to RM :-)
+
+Thanks.
 
  - Alistair
 
-> >
-> > > I think I'm still with Christian though. I think you need to export a
-> > > "dma-buf" with a list of supported both platform and device specific
-> > > types that it can be imported into.
-> >
-> > This was the entire idea behind the mapping type series, it came out
-> > of Intel asking for support for ualink.
-> >
-> > > for dma-buf the import meta-data is the struct device, the output
-> > > meta-data is a mapped sg for  that device.
-> > > for PCI P2P, import meta-data might be just the PCI address of the
-> > > importer, snooping, atomic access?, maybe we validate it can be
-> > > reached, but then we return PCI BAR + offset/length lists.
-> >
-> > No, the output is always a dma_addr_t, the dma api natively supports
-> > P2P. You have to decorate it in a special flow to make it work.
-> >
-> > Also nothing uses PCI BAR + offset/length. If you want to make that
-> > you can in your own "Switzerland" <shrug> but it is an unnatural
-> > interface in practice.
+> > That sounds reasonably complex. Do you have a vague plan, ideally in the form
+> > of data-structures/API definitions, that would help explain what it would look
+> > like?
+> > 
+> > For now I have sent a simplified RFC series -
+> > https://lore.kernel.org/dri-devel/20261201-dmabuf_shared_buf_v1_xe_rc5-v1-0-b672717c7fc9@nvidia.com/T/#t - that drops the placement
+> > bits and implements the rough plan I outlined in
+> > https://lore.kernel.org/dri-devel/awZ_Os1pXelOGaFP@nvdebian.thelocal/ . I'm not
+> > sure it addresses everything, but I'd be interested in getting feedback on what
+> > it gets right and what specifically needs fixing/changing, and how, to satisfy
+> > the design constraints.
+> > 
+> > Thanks.
+> > 
+> >  - Alistair
+> > 
+> >> Now maybe we can't call this dma-buf, but I think dma-buf is a subset of this.
 > 
-> Okay maybe on that one we can give in, I do think path + offset/length
-> lists might make sense for things like NVLINK/UALINK though were there
-> is more arbitrary path to the resource than just what is CPU visible,
-> but maybe dma_addr_t can encapsulate that, but for some things it
-> might still make sense. A lot of this ends up being just "path cookie"
-> + offset/length pairs of arbitary address that make sense for that
-> path.
+> I would say that DMA-buf is the high level API which allows importers and exporters to exchange the data structures of the low level API.
 > 
-> > Even the P2P permitted placement selection shouldn't be open coded in
-> > drivers, this is a bit tricky to do well and none of the DRM drivers
-> > get there.
+> Christian.
 > 
-> Because nobody has written the code to do it?
+> >>
+> >> Dave.
 > 
-> >
-> > > for iommufd, import meta-data is the iommu_domain, the exporter maps,
-> > > and hands back the correct table of addresses
-> >
-> > FWIW it is a huge pita to make things work like this inside iommufd
-> > and if it gets messed up then iommufd will explode in a bad way.
-> > It is so much easier to feed through phys_addr_t since we already have
-> > this infrastructure.
-> 
-> It's easier, but you don't respect lifetimes then.
-> 
-> > But if that end up being the only thing that we disagree on then fine,
-> > but no giving it directly to any DRM drivers.
-> 
-> Most likely DRM drivers or any exporter will just want to add it to
-> the mapping list and call a generic iommu interface to do the work.
-> The big thing being they can control undoing it later.
-> 
-> Dave.
