@@ -2,101 +2,126 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10C08606A31A
-	for <amd-gfx@archiver.kernel.org>; Tue,  1 Dec 2026 18:52:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5B8D606A31A
+	for <amd-gfx@archiver.kernel.org>; Tue,  1 Dec 2026 18:56:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Oc0+R1ht
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=etfbPNOW
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A2E0610FC09;
-	Tue,  1 Dec 2026 18:52:07 +0000 (UTC)
-Received: from PH8PR06CU001.outbound.protection.outlook.com
- (mail-westus3azon11012071.outbound.protection.outlook.com [40.107.209.71])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A963D10EA0A
- for <amd-gfx@lists.freedesktop.org>; Tue,  1 Dec 2026 18:52:00 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4DA3B10FBE6;
+	Tue,  1 Dec 2026 18:56:43 +0000 (UTC)
+Received: from CY3PR05CU001.outbound.protection.outlook.com
+ (mail-westcentralusazon11013034.outbound.protection.outlook.com
+ [40.93.201.34])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BDA5A10EA3C
+ for <amd-gfx@lists.freedesktop.org>; Tue,  1 Dec 2026 18:56:37 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=l52hmo1XnfvFyiT7MW3VwjGhOF6pu1TOdPMyO8psD8TFjViYc63pWWVaDgIpQ5g0XVJbCXMYkTZ1GjKbigY/21U03iuA0eb+XoVxLiWwzwcLutPvac2FMMlw9KYHfYDPu+YpNQ3Sdp294+UmE+iqbxH5UT8K9TPHGEy12NWS0TX0QhFwpTsLCZ8jlF75GjJmVBKMHpZLZ3irl1LGrW630wRTLPKx4etd8Hi498msMJnJDNM/RfX2mxEL661mib+8CsAI1sfX1aCG7ESmUW5+Mlkna4DN8kJrdTF8qcCSzDKBlimAuvk7u0EsnKRVwZFkwVHldV6tTgCFQL866mK+dQ==
+ b=vLY9qqbdsx/R/OtfaeYxPSTyfCOqZ/ZA8kMXZC0vCN1sr/KAASVUXTI/tOQTy8BuoU8q6C1HVi7LFQdkXfJuTTHz8/qJfwcbkAEAwUbu5//mOfx/MTR7LoScT2kgJmx/g2y66pFtSuTcIerJkv/DJlRmyH/NoKCJwj9BROzDXpM/7AqirWc0uMA82X89MGN2fSG4Xp1+DZ8JulbdZ/oqTM6Tor1WcytqhCw05V2Oas5SGlvh+8hzB6KR3U2iJRvfg7KqeRtkpup0lpc1nk5Lo8CtxTeMAa5JIJ0f3+AItzsHIVgnrd0R1PfwntiP2pZ6WPDYQLPuuGNPgbcOR7Y1pw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=gsy67BMlyjLiVXTNaE+GZodww4dsJpwmH9l7DZEqVRU=;
- b=Bu0z2zdloVX3DhGt/PbuSkuCEvVU9yu/X2NoGNdSVrvqU3eG1Tmv6VrLnBY4QnCUaOVdbLfJN647WBHIPX7kfwh47GMGZYiFf+2owQeod2UVWXPdtxreSYDq1fdeZxorO0qWdPx+xGPuNgC8i+oBSjiMXAU34g/QQGlN083+d8JIeXrypLcln5QfKTfEPLhCFchIrKtSzVul4ArsPIzraVkZ/3USpmNnY/kKgDbPRVPqVAyXQJ/PAC4LLXG0oAlpI4QiS9J1mTN+ga6q+5SbfPno3Qi+1cr/qxWk6+pr3pMNTo198fR41/IjKgGvg714AyDYX9xQXbCyUQm6SEcrzw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
- dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
- header.from=amd.com; dkim=none (message not signed); arc=none (0)
+ bh=AIoiCdcQBQhlD1GZ2nu5rLrs1cbr6fywhmRFuaQrHTM=;
+ b=nUP46JU/TnvWK6TsvkWCiZ2hILnukMSlOTJaKHYIz2Bs1GjSvXEs8QPmHeUu3tmTM+dbERtdOp5X95eVLQT677PS8yC7yM5KsfGrIUQa70OwPzWUa3eerhqbVcP51zknxfZBOiVFfZEtpuu0AqMm8EYd52lctI0z0rL1Sou65ZbAYpHT1mzI9poA0lm3SwCYW3VP0pRX+r7z1ydt8vtIQsSkK/k8QaX1bnDLbWD4OMeeislsNTImdQ7iYLfh6nwT7Nkxfg3coW3IvcdKKhOcILqBJnpdl2SVmYJnOwF5j3ldzeCcHx87rT3JhC7g1W5fKI/SmxCL/qYp6+JdueL/5Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=gsy67BMlyjLiVXTNaE+GZodww4dsJpwmH9l7DZEqVRU=;
- b=Oc0+R1httHgZjx860eRKQpMQA0zNy1g7+PPSzYAoTQT0c6PHpcKNKwM1tpzyGnSfSJUhe7cn7avXqBEsEA7DR3gZ703CMcA5UZotyUQAFIknvJqhOl/8RHa0Enh3ns3juVOYlkyJTFLT8BMCirprbN/H/HfyfjOG5x3jSNsaNyc=
-Received: from SJ0PR03CA0014.namprd03.prod.outlook.com (2603:10b6:a03:33a::19)
- by PH6PR12MB893224.namprd12.prod.outlook.com (2603:10b6:510:3da::17)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Tue, 1 Dec
- 2026 18:51:52 +0000
-Received: from MWH0EPF000C6193.namprd02.prod.outlook.com
- (2603:10b6:a03:33a:cafe::60) by SJ0PR03CA0014.outlook.office365.com
- (2603:10b6:a03:33a::19) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.592.13 via Frontend Transport; Tue, 1
- Dec 2026 18:51:52 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com;
- dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
-Received: from satlexmb07.amd.com (165.204.84.17) by
- MWH0EPF000C6193.mail.protection.outlook.com (10.167.249.107) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Tue, 1 Dec 2026 18:51:52 +0000
-Received: from satlexmb07.amd.com (10.181.42.216) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 1 Dec
- 2026 12:51:51 -0600
-Received: from work-495456.amd.com (10.180.168.240) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57 via Frontend
- Transport; Tue, 1 Dec 2026 12:51:51 -0600
-From: James Zhu <James.Zhu@amd.com>
-To: <amd-gfx@lists.freedesktop.org>
-CC: <alexander.deucher@amd.com>, <christian.koenig@amd.com>,
- <vladimir.indic@amd.com>, <jamesz@amd.com>
-Subject: [PATCH libdrm 2/2] amdgpu: add the profiler version and PC sampling
- API
-Date: Tue, 1 Dec 2026 13:51:45 -0500
-Message-ID: <20261201185145.3239569-2-James.Zhu@amd.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261201185145.3239569-1-James.Zhu@amd.com>
-References: <20261201185145.3239569-1-James.Zhu@amd.com>
+ bh=AIoiCdcQBQhlD1GZ2nu5rLrs1cbr6fywhmRFuaQrHTM=;
+ b=etfbPNOWResFftgXdv3JyuxY8jxkS/wj3qgHIUoysvkjZcLS6U08cba1cq1SLphqbj2Z3l43W2n4H1umwCqqTFPgk+5OIp7vm7+Qnq+wvn/mbx9weyBI9P3iRZiiysoCyZG4Xur6Bn96FHLDaR4LWZrJz4/kqh2VDkc+PaEJaK0=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from LV8SPRMB0063.namprd12.prod.outlook.com (2603:10b6:408:242::10)
+ by BN7PPF48E601ED5.namprd12.prod.outlook.com
+ (2603:10b6:40f:fc02::6ce) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
+ 2026 18:56:31 +0000
+Received: from LV8SPRMB0063.namprd12.prod.outlook.com
+ ([fe80::6cb:fff:7dc4:2fc0]) by LV8SPRMB0063.namprd12.prod.outlook.com
+ ([fe80::6cb:fff:7dc4:2fc0%4]) with mapi id 15.21.0662.007; Tue, 1 Dec 2026
+ 18:56:30 +0000
+Message-ID: <48659c74-c562-4249-abc6-870abc0327b7@amd.com>
+Date: Tue, 1 Dec 2026 13:56:28 -0500
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] drm/amdkfd: rebuild CWSR trap buffers after hibernation
+To: Heng Zhou <Heng.Zhou@amd.com>, amd-gfx@lists.freedesktop.org
+Cc: Lijo.Lazar@amd.com, Christian.Koenig@amd.com, Emily.Deng@amd.com,
+ Victor.Zhao@amd.com, phasta@kernel.org, HaiJun.Chang@amd.com,
+ James.Zhu@amd.com, Tiantian.Zhang@amd.com
+References: <20261123095605.162656-1-Heng.Zhou@amd.com>
+ <20261201074450.324480-1-Heng.Zhou@amd.com>
+Content-Language: en-US
+From: Felix Kuehling <felix.kuehling@amd.com>
+Organization: AMD Inc.
+In-Reply-To: <20261201074450.324480-1-Heng.Zhou@amd.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: YT3PR01CA0145.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:83::14) To LV8SPRMB0063.namprd12.prod.outlook.com
+ (2603:10b6:408:242::10)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MWH0EPF000C6193:EE_|PH6PR12MB893224:EE_
-X-MS-Office365-Filtering-Correlation-Id: fb84dc1b-43a1-41cb-2863-08df4fdc29d0
+X-MS-TrafficTypeDiagnostic: LV8SPRMB0063:EE_|BN7PPF48E601ED5:EE_
+X-MS-Office365-Filtering-Correlation-Id: 177132b6-ca7c-4d57-d8ca-08df4fdccf95
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|36860700016|82310400026|1800799024|23010399003|11063799006|6133799003|261009223027099003|18002099003|22082099003|3023799007|10067099003|56012099006|261026140227099003|261102123227099003|261026121527099003|261028144727099003|261022115727099003|261022105027099003|261021123027099003|261021121427099003|261022113327099003|261022075727099003;
-X-Microsoft-Antispam-Message-Info: iOfItE7x33lGMD2ZZtcCfTLJ5oExgnE/daCFhw29vWO6fa7Lz7vpH8nJTfywBNa14wMbUIR76thTRzL8ZaGKshxkw/pjGGe+Dy0lTnothLThmUQ5ReN+9xtrVJT6p64zeRnZE+tbVTarb10trP1eBhb4OVatKVRy03U4QmqzvdiaQAAdBdHOb0VBDhYokGT7Au9M4bhXSDZCHXlPuD0Y/7Cvxtm9xfLR+VbeH/VK+vSZAMwmPbH05vIXmY3596spUMj5TNorn5Y/hR3529oHd/kVTYDeiPPiqvqNL3krenlR/eEZQtO//ivCrd9pE5FrYZVrNPOOGDIFgjI6njr6y4uCoPzItSDBL0fWvUZNDg1QAr21NG8LntXQkx98VLLJE79KQW8Q35+8SUiGzCaU4I4CQ5ZeHIX8n5j64WFUXBjJlX6n4aKTcWvM+JmFfiCxV+2kqAoIvfWnQ4BICu3b1UGOXdwJ5ZkfGWnnZ7orjUIraskWHt58kyKYee5BPJTx5kghB06s8NBZBsoecaAiZmLU81gT82W6ufDAT3K42GCjdaH0HP7mceAGx9SPzPJ4EFqm0Q1ejvQ/tRCFzOXEyobJCvOCknL1fvDI7P9DmBGuo1fq1/pj621yxPoiAXnMfXzErHVOgnYSxbhO5ZKUXSbhzzqA4o1FKwbBcEKv3CN6aFdcFK4/nMc+PKV3oGOU+JMv7m6x1PVQPBGc1E3JJw==
-X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:satlexmb07.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(376014)(36860700016)(82310400026)(1800799024)(23010399003)(11063799006)(6133799003)(261009223027099003)(18002099003)(22082099003)(3023799007)(10067099003)(56012099006)(261026140227099003)(261102123227099003)(261026121527099003)(261028144727099003)(261022115727099003)(261022105027099003)(261021123027099003)(261021121427099003)(261022113327099003)(261022075727099003);
+ ARA:13230040|1800799024|366016|376014|23010399003|4143699003|22082099003|18002099003|56012099006|10067099003|11063799006|261026140227099003|261028144727099003|261022105027099003|261026121527099003|261102130727099003;
+X-Microsoft-Antispam-Message-Info: YjJhUjURez/t6ulQu7P5p9zZFICTnfxD50A+SJvBwcroSh+jR0zjfLZKimnNsSxQ4diZd78xYS0tKHhz5q0+sElQDITmvGCsN0dNfZfSZYnOT//h5WMOF/gUHlVpGTnFjSfnVt+QtAcGtS/GY10GD1470t2xBQMabuol9bSfGWXsmTMgJcj4oi7QuvGfp7ySiIFQsDnmNtenrCw25Ti3V7e2ZU2i2U+sfu9jDAVa52+sCJqPo69WsVVD0X+7iT7IKwXaFaukrNVG6yyF7iHttJGVpgB734l4l8ql5RR+v14J9mAl+LnYFKKavRitQn2423Ft5aO0PdXep79onrMDu8DjZavT2cywYQD2bujCsm1AgNQw+9pkm/Ey9JoJ5gG6z0XIpuCMxcyLahVKqGxFqDSKsQqHTvFkwAi8I2/VYQ+S8PEi67UK3foieixAZJ4WlV9gXMS5vCkID/T2jNDziM7RD5jw9lC8S4VzwFFdqzSiLfj8vGX5XsbFTUjqoDf0LqxPDxJBIrkmWebspjUkxU6e3S85nHjEl1E+42UPTVXH5LU5dwA/ZBGbQIPUv08CIrU5U4zG+N0dakv+IoSPjTLiBQcA6eNxo9OutzE9SisT6eBGR4nv1X5WApEvnRQPTDP6VSDp/p1W9pDyyYyATwnnc3xXuqqOx7ouqU2Noq0=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:LV8SPRMB0063.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(1800799024)(366016)(376014)(23010399003)(4143699003)(22082099003)(18002099003)(56012099006)(10067099003)(11063799006)(261026140227099003)(261028144727099003)(261022105027099003)(261026121527099003)(261102130727099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: 9VyR0AkjhjpAgKeZhm+1dYSGP/w7gtx9QBND1j3obQxA0GLzR0lcRc09Rluwv2odcF8xXoEPjObMQwKDq4XOFy2FU/+p3bFfM10zg+JxxqjXfutgw0jGNK8+HwfKzZ8nLliqgslVcQBEDL/woBxub2VdRJANZmZvRGqAbv57xC7dWLEdLqb8xn+53ekP4Z00bK0u2OBNiq2x9jo5Ax3pNKly/+FHgrsyBill98zeVeRX7Y8hqSf0duFaTG8+QVv1I/4qAMG6EFnWiAChLRb1I8HvixsmVSiTggpN9vOIBaO//bBHOWaLrQM0ILQFR8UuBph+04kiMhHnQWe7Ijs8K3QVK4sHKfzc7x8X1KjSYVbGGlLzeZ3HcUxe1gYBDKj3CRc1/vfdt5GOJ6+LvGqUVwNsF+cnHp3TcrpjZcg37krWCffDb66mO7WX+UshQFuW
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?dVU1Vi9UQk13YlpOQThEY0pROUo3Snk5VjhJZ0R4Y3FHZ3MzQ0pxZWphR0Y5?=
+ =?utf-8?B?U2tXM2ttWmJPTXJ4RHo0eTkyd2txVUZQOWhhNTdUWXIvY0lVa0x2cDgyaHZW?=
+ =?utf-8?B?Y3pOa2w1NVJFcnV3K3hlV2oxSUNmdTRsbkx5V3F1elQxYnpkb01nM0ZBRllR?=
+ =?utf-8?B?ZHo5Y0hHMU1kK3FiVCttWE5rMmRsSHZBT3psOEsxdzlSMU1ROUJNOExtWXJB?=
+ =?utf-8?B?S0xnOHo1dEcyekZrVm94VVNjTEJNZE1lem53NGFHVWlUWUN0dzRGUTRBVjgr?=
+ =?utf-8?B?WjF4bi9FNDBnL0VGQkJWdjN6cUV3YStuZGJZenRZN0w0MWR4K2EzOUdFc05Z?=
+ =?utf-8?B?Y3pmRTZCNW9KK1doMldPUTRzanhqcnRNNjZPWnJWRXFDVkxlaVVXOG1MUHRK?=
+ =?utf-8?B?OGwvSDRieDlYeXpobVJSMWUvWXZRN0o5bmRnQXFYQ24vR3htNCsrMURKa2RD?=
+ =?utf-8?B?VzhyYWh3b1o1dEU2c0dJbERPS3RlSFR0VFdlclBZeVVuc2lBcTk2ejhSbkcx?=
+ =?utf-8?B?SGJFT2kzbVF6aGZlMlVPU3hMN3l1dU53VGRIbEVvR3VWN2hRUVV3eFB6S05v?=
+ =?utf-8?B?UWwzY1c0cEdmbmNud0pQbVFDMjQ1dUZpTHpvQXF0VURDTkN2cDFNQkNuQ1Rz?=
+ =?utf-8?B?aHJoWjl2M1JtN2U2YkNVNkR4L1VMYitrMUhONWVob3dvWGEyWnp5bXhPK2RE?=
+ =?utf-8?B?bXNPZTB3Qk9XMFJOOElLTVkxY1hMY3BDZkVFa0FUbHRlWEt0Q3kwOUh3VVpp?=
+ =?utf-8?B?TisxOS9jbFNycUF2amhBME1sSFYyVnQ3b0FTaHhOWmlDaEM2VTF3QVptS3Vr?=
+ =?utf-8?B?RVVhbGpzNm5MakJTNTJBR1ZyV0FlV2gzcjhOWDV0OXBBeWE2WGFER21NR2Zy?=
+ =?utf-8?B?cGZsbWYxQkJ2N2loQ0dtQTVHdGpSVEtSOHMxa05YTTNRVTM5NEprR1RGdzM2?=
+ =?utf-8?B?NEVRd2VJblFTdUdOdjFBYmhGYXZjWlltMFdFU2dRY0FMNk1DZFEwN1U3V09p?=
+ =?utf-8?B?c0lCQXZjMGtYYUc1bnVoSkVYVEEzNk16WW43ZXJZMmwzMkFDNk44aTZQbmhz?=
+ =?utf-8?B?NUZpTzV2VEg0bHdjQlNwbENhVVNwMXp0Y0h3dDRTOEFDSDVFb25JTC85aWdl?=
+ =?utf-8?B?OWtSZG1HY1B4YlhaY2ZidXBUQjFVYVlIVkNCNnlPTUNVc3ZsYjZTRW1BMERa?=
+ =?utf-8?B?S0Nlc3dITW9ZR0VHWFJYU2g4VG5FUmI2SUx1eE01OXB5blhid2RZY2Z0SmNr?=
+ =?utf-8?B?bzJRVHVBYlRYVTRFTXF3M2dDYmd2Mmh3dG9oZE5maWs2NWovWW0vSER5THFs?=
+ =?utf-8?B?Nng4dVFxZlRGKytuOWdnOXZ5NjIwZlVXaVc5dEhDVUJyaDczMmI3aHE1VDBG?=
+ =?utf-8?B?cVZiSXZ2SittV2FtYlBQZGtYN3VBeER4VkZaVEJ3S25IUmp0YnhZOWtaZDJF?=
+ =?utf-8?B?a01YYitZbW5LbE1CTzNmZG1PNEtVcm15TDI2M3dPcEFVYzc4TG42dzNORVhR?=
+ =?utf-8?B?bGxqdGFhUXUzUS9jTzlieEJOZ1JiOEoyRWFFeXVXMWhhbUFKdjQ2V1pBUDcw?=
+ =?utf-8?B?bk5Cb294SUxYNHFOOWsyUU5uTmwvMzVJWS9USk0vd01JK3V0ZVFKMjlTQUFx?=
+ =?utf-8?B?VG4wZFR3TEpzeUxKUjRKU1lSVDM0b3VNMGpsVk5xbG9URE9haUFWRm5lZnRG?=
+ =?utf-8?B?eVNZaXNBUFpZdkh0YmNiY2lYL0RTRGdITTNlNnBZSzk5bjZKcVRQUTA2a2RY?=
+ =?utf-8?B?Q09JVDZGQTBtbHNwaStTSDF4Uys3TXhvQzhtNW1icW54V1MxUnhPZnBJY0Qz?=
+ =?utf-8?B?cDRHaCtpb2Y0bUw1S1NJQVNZeE85SjNweDVBYzd2STQwaGhqSW9ZRXlWOXpV?=
+ =?utf-8?B?TVVEMmZPQU5Ja1hTWUU0Z3A2NFc1ZU1QQUMweTlaRG53UjBwclQ0QzNNZHRY?=
+ =?utf-8?B?a3NKSmdMd2RDUkVzZlZsVjM3S0xQdDRwYTQ3aDFnSVlpTU9kY2ZtaDBzS0Ry?=
+ =?utf-8?B?TUxUNWo0b2h1RGc5TzYxSDhjaEMwY0ZhZkJZdnNldUFnZG1XTTk0MlIwWk5M?=
+ =?utf-8?B?aW16VHFOOHhsakN5UTNRMnE5TGRzaVQxY3I3YW9wditBQmQyUlNxWmQyeWJn?=
+ =?utf-8?B?TUNXakx5UFRLTGwzT3FnQ1ErVTc2R0J2NW9mMkNhNVZIYmVlZWZDNncyRDg5?=
+ =?utf-8?B?YzhYZ0ZNY1FBb1krZmhkZ2R2eHZHV2RNcGNIQU05NUhQVktOb2owZlNKWVN6?=
+ =?utf-8?B?YXErUVRxc3hBTTFWbEJVNW9vR0dyaStsTEh1OUw3U3NlL0ZNYlg5eFBKTWZn?=
+ =?utf-8?B?cTg3b08ydDJidW40MFpCVGhhcW1NOXAwbVhPOHNhQlNaUHdTWEw4Zz09?=
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 18:51:52.1467 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: fb84dc1b-43a1-41cb-2863-08df4fdc29d0
+X-MS-Exchange-CrossTenant-Network-Message-Id: 177132b6-ca7c-4d57-d8ca-08df4fdccf95
+X-MS-Exchange-CrossTenant-AuthSource: LV8SPRMB0063.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 18:56:30.6837 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
- Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: MWH0EPF000C6193.namprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH6PR12MB893224
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: iL29/iI9mU/pboDnOUHSJlMiYSpuft9NeszsmJA6UovkX2viAMmrPwsUQuPfimk0WI36y1n6im/5Xa+04tG+Sw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BN7PPF48E601ED5
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -107,366 +132,40 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Wrap AMDGPU_PROFILER_OP_VERSION and AMDGPU_PROFILER_OP_PCS of the
-profiler ioctl:
+On 2026-12-01 02:44, Heng Zhou wrote:
+> Hi Felix and all,
+>
+> A quick follow-up on this patch. Could you take a look when you have a
+> chance? I'd especially appreciate feedback on whether rebuilding the
+> CWSR trap buffer before restoring the KFD process queues is the right
+> point in the S4 resume path.
 
-  amdgpu_profiler_version()
-  amdgpu_pc_sampling_query_capabilities()
-  amdgpu_pc_sampling_create()
-  amdgpu_pc_sampling_destroy()
-  amdgpu_pc_sampling_start()
-  amdgpu_pc_sampling_stop()
+Before resuming the queues is definitely correct.
 
-amdgpu_pc_sampling_query_capabilities() returns the number of formats
-and the interface version also when the kernel fails with -ENOSPC, so
-that a caller can size its array with a first call.
+The patch looks fine to me. I'm not sure if there are other pinned 
+buffers that may need similar fixes. We just moved MQDs to VRAM on some 
+MI GPUs. But probably S4 doesn't matter on those GPUs. Also, some DMABuf 
+exports get pinned when they are imported by a peer device that doesn't 
+support DMABuf move notifiers. If we want that to work with S4 we 
+probably need a more general solution for saving and restoring pinned 
+VRAM BOs.
 
-amdgpu_pc_sampling_create() leaves the format in use in sample_info
-when the kernel fails with -EEXIST, as all the sessions of a method on
-a partition share one format.
+Regards,
+   Felix
 
-amdgpu_pc_sampling_destroy() stops the session first: the kernel
-refuses to destroy a started session, and expects a session it stopped
-by itself on suspend or GPU reset to be stopped by its owner too.
 
-Assisted-by: Claude Fable 5.2 <noreply@anthropic.com>
-Signed-off-by: James Zhu <James.Zhu@amd.com>
----
- amdgpu/Android.sources.bp |   1 +
- amdgpu/amdgpu-symbols.txt |   6 ++
- amdgpu/amdgpu.h           | 102 +++++++++++++++++++++++++
- amdgpu/amdgpu_profiler.c  | 155 ++++++++++++++++++++++++++++++++++++++
- amdgpu/meson.build        |   2 +-
- 5 files changed, 265 insertions(+), 1 deletion(-)
- create mode 100644 amdgpu/amdgpu_profiler.c
-
-diff --git a/amdgpu/Android.sources.bp b/amdgpu/Android.sources.bp
-index e2a2888b..73d89ef8 100644
---- a/amdgpu/Android.sources.bp
-+++ b/amdgpu/Android.sources.bp
-@@ -8,6 +8,7 @@ cc_defaults {
-         "amdgpu_cs.c",
-         "amdgpu_device.c",
-         "amdgpu_gpu_info.c",
-+        "amdgpu_profiler.c",
-         "amdgpu_vamgr.c",
-         "amdgpu_vm.c",
-         "handle_table.c",
-diff --git a/amdgpu/amdgpu-symbols.txt b/amdgpu/amdgpu-symbols.txt
-index 9057c238..e60dc6f4 100644
---- a/amdgpu/amdgpu-symbols.txt
-+++ b/amdgpu/amdgpu-symbols.txt
-@@ -90,3 +90,9 @@ amdgpu_create_userqueue
- amdgpu_free_userqueue
- amdgpu_userq_signal
- amdgpu_userq_wait
-+amdgpu_pc_sampling_create
-+amdgpu_pc_sampling_destroy
-+amdgpu_pc_sampling_query_capabilities
-+amdgpu_pc_sampling_start
-+amdgpu_pc_sampling_stop
-+amdgpu_profiler_version
-diff --git a/amdgpu/amdgpu.h b/amdgpu/amdgpu.h
-index bb4f242e..2407d406 100644
---- a/amdgpu/amdgpu.h
-+++ b/amdgpu/amdgpu.h
-@@ -48,6 +48,7 @@ struct drm_amdgpu_bo_list_entry;
- struct drm_amdgpu_userq_signal;
- struct drm_amdgpu_userq_wait;
- struct drm_amdgpu_info_cwsr;
-+struct drm_amdgpu_pcs_sample_info;
- 
- /*--------------------------------------------------------------------------*/
- /* --------------------------- Defines ------------------------------------ */
-@@ -2149,6 +2150,107 @@ int amdgpu_userq_wait(amdgpu_device_handle dev,
- int amdgpu_cwsr_set_l2_trap_handler(amdgpu_device_handle dev,
- 				    uint64_t tba_addr, uint64_t tba_size,
- 				    uint64_t tma_addr, uint64_t tma_size);
-+
-+/**
-+ * Query the version of the kernel profiler interface
-+ *
-+ * \param   dev      - \c [in]  device handle
-+ * \param   version  - \c [out] AMDGPU_PROFILER_VERSION_NUM of the kernel;
-+ *                               PC sampling needs version 2 or later
-+ *
-+ * \return  0 on success otherwise POSIX Error code
-+ */
-+int amdgpu_profiler_version(amdgpu_device_handle dev, uint32_t *version);
-+
-+/**
-+ * Query the PC sampling formats of the partition the device is opened on
-+ *
-+ * Call it with \p sample_info NULL or \p num_sample_info 0 to only get the
-+ * number of formats in \p num_sample_info_out, then again with an array of
-+ * that size. If the array is too small the call fails with -ENOSPC, returns
-+ * no format and still sets \p num_sample_info_out.
-+ *
-+ * \param   dev                 - \c [in]  device handle
-+ * \param   sample_info         - \c [out] array the formats are returned in,
-+ *                                          may be NULL
-+ * \param   num_sample_info     - \c [in]  number of entries of sample_info
-+ * \param   flags               - \c [in]  0 to get the formats the sampling
-+ *                                          sessions on the partition use, or
-+ *                                          all the supported formats if there
-+ *                                          is no session;
-+ *                                          AMDGPU_PCS_QUERY_TYPE_FULL to
-+ *                                          always get all the supported formats
-+ * \param   num_sample_info_out - \c [out] number of formats there are to
-+ *                                          return, may be NULL
-+ * \param   version             - \c [out] version of the PC sampling
-+ *                                          interface, major in the upper 16
-+ *                                          bits and minor in the lower 16
-+ *                                          bits, may be NULL
-+ *
-+ * \return  0 on success otherwise POSIX Error code
-+ */
-+int amdgpu_pc_sampling_query_capabilities(
-+			amdgpu_device_handle dev,
-+			struct drm_amdgpu_pcs_sample_info *sample_info,
-+			uint32_t num_sample_info,
-+			uint32_t flags,
-+			uint32_t *num_sample_info_out,
-+			uint32_t *version);
-+
-+/**
-+ * Create a PC sampling session
-+ *
-+ * All the sessions of a method on a partition share one format. If
-+ * \p sample_info asks for another unit or interval than the one in use, the
-+ * call fails with -EEXIST and the format in use is returned in
-+ * \p sample_info.
-+ *
-+ * \param   dev          - \c [in]     device handle
-+ * \param   sample_info  - \c [in/out] method, type and interval to sample
-+ *                                     with; the other members are ignored
-+ * \param   trace_id     - \c [out]    the session, never 0
-+ *
-+ * \return  0 on success otherwise POSIX Error code
-+ */
-+int amdgpu_pc_sampling_create(amdgpu_device_handle dev,
-+			      struct drm_amdgpu_pcs_sample_info *sample_info,
-+			      uint32_t *trace_id);
-+
-+/**
-+ * Destroy a PC sampling session, stopping it first if needed
-+ *
-+ * \param   dev       - \c [in] device handle
-+ * \param   trace_id  - \c [in] session from amdgpu_pc_sampling_create()
-+ *
-+ * \return  0 on success otherwise POSIX Error code
-+ */
-+int amdgpu_pc_sampling_destroy(amdgpu_device_handle dev, uint32_t trace_id);
-+
-+/**
-+ * Start taking samples for a PC sampling session
-+ *
-+ * \param   dev       - \c [in] device handle
-+ * \param   trace_id  - \c [in] session from amdgpu_pc_sampling_create()
-+ *
-+ * \return  0 on success otherwise POSIX Error code: -EALREADY if the session
-+ *          is started, -EBUSY during a GPU reset or while suspended
-+ */
-+int amdgpu_pc_sampling_start(amdgpu_device_handle dev, uint32_t trace_id);
-+
-+/**
-+ * Stop taking samples for a PC sampling session
-+ *
-+ * The kernel stops the sessions by itself on suspend and on a GPU reset.
-+ * They stay created and can be started again.
-+ *
-+ * \param   dev       - \c [in] device handle
-+ * \param   trace_id  - \c [in] session from amdgpu_pc_sampling_create()
-+ *
-+ * \return  0 on success otherwise POSIX Error code: -EALREADY if the session
-+ *          is not started
-+ */
-+int amdgpu_pc_sampling_stop(amdgpu_device_handle dev, uint32_t trace_id);
-+
- #ifdef __cplusplus
- }
- #endif
-diff --git a/amdgpu/amdgpu_profiler.c b/amdgpu/amdgpu_profiler.c
-new file mode 100644
-index 00000000..642030aa
---- /dev/null
-+++ b/amdgpu/amdgpu_profiler.c
-@@ -0,0 +1,155 @@
-+/*
-+ * Copyright 2026 Advanced Micro Devices, Inc.
-+ *
-+ * Permission is hereby granted, free of charge, to any person obtaining a
-+ * copy of this software and associated documentation files (the "Software"),
-+ * to deal in the Software without restriction, including without limitation
-+ * the rights to use, copy, modify, merge, publish, distribute, sublicense,
-+ * and/or sell copies of the Software, and to permit persons to whom the
-+ * Software is furnished to do so, subject to the following conditions:
-+ *
-+ * The above copyright notice and this permission notice shall be included in
-+ * all copies or substantial portions of the Software.
-+ *
-+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
-+ * THE COPYRIGHT HOLDER(S) OR AUTHOR(S) BE LIABLE FOR ANY CLAIM, DAMAGES OR
-+ * OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
-+ * ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
-+ * OTHER DEALINGS IN THE SOFTWARE.
-+ *
-+ */
-+
-+
-+#include <errno.h>
-+#include <stdint.h>
-+#include <string.h>
-+
-+#include "amdgpu.h"
-+#include "amdgpu_drm.h"
-+#include "xf86drm.h"
-+#include "amdgpu_internal.h"
-+
-+static int amdgpu_pcs_ioctl(amdgpu_device_handle dev,
-+			    struct drm_amdgpu_profiler_args *args,
-+			    uint32_t op, uint32_t trace_id)
-+{
-+	if (!dev)
-+		return -EINVAL;
-+
-+	args->op = AMDGPU_PROFILER_OP_PCS;
-+	args->pcs.op = op;
-+	args->pcs.trace_id = trace_id;
-+
-+	return drmCommandWriteRead(dev->fd, DRM_AMDGPU_PROFILER,
-+				   args, sizeof(*args));
-+}
-+
-+drm_public int amdgpu_profiler_version(amdgpu_device_handle dev,
-+				       uint32_t *version)
-+{
-+	struct drm_amdgpu_profiler_args args;
-+	int r;
-+
-+	if (!dev || !version)
-+		return -EINVAL;
-+
-+	memset(&args, 0, sizeof(args));
-+	args.op = AMDGPU_PROFILER_OP_VERSION;
-+
-+	r = drmCommandWriteRead(dev->fd, DRM_AMDGPU_PROFILER,
-+				&args, sizeof(args));
-+	if (!r)
-+		*version = args.version;
-+
-+	return r;
-+}
-+
-+drm_public int amdgpu_pc_sampling_query_capabilities(
-+			amdgpu_device_handle dev,
-+			struct drm_amdgpu_pcs_sample_info *sample_info,
-+			uint32_t num_sample_info,
-+			uint32_t flags,
-+			uint32_t *num_sample_info_out,
-+			uint32_t *version)
-+{
-+	struct drm_amdgpu_profiler_args args;
-+	int r;
-+
-+	memset(&args, 0, sizeof(args));
-+	args.pcs.sample_info_ptr = (uintptr_t)sample_info;
-+	args.pcs.num_sample_info = sample_info ? num_sample_info : 0;
-+	args.pcs.flags = flags;
-+
-+	r = amdgpu_pcs_ioctl(dev, &args, AMDGPU_PCS_OP_QUERY_CAPABILITIES, 0);
-+
-+	/* With -ENOSPC the kernel still returns how many entries are needed */
-+	if (!r || r == -ENOSPC) {
-+		if (num_sample_info_out)
-+			*num_sample_info_out = args.pcs.num_sample_info;
-+		if (version)
-+			*version = args.pcs.version;
-+	}
-+
-+	return r;
-+}
-+
-+drm_public int amdgpu_pc_sampling_create(
-+			amdgpu_device_handle dev,
-+			struct drm_amdgpu_pcs_sample_info *sample_info,
-+			uint32_t *trace_id)
-+{
-+	struct drm_amdgpu_profiler_args args;
-+	int r;
-+
-+	if (!sample_info || !trace_id)
-+		return -EINVAL;
-+
-+	memset(&args, 0, sizeof(args));
-+	args.pcs.sample_info_ptr = (uintptr_t)sample_info;
-+	args.pcs.num_sample_info = 1;
-+
-+	r = amdgpu_pcs_ioctl(dev, &args, AMDGPU_PCS_OP_CREATE, 0);
-+	if (!r)
-+		*trace_id = args.pcs.trace_id;
-+
-+	return r;
-+}
-+
-+drm_public int amdgpu_pc_sampling_destroy(amdgpu_device_handle dev,
-+					  uint32_t trace_id)
-+{
-+	struct drm_amdgpu_profiler_args args;
-+
-+	/*
-+	 * The kernel refuses to destroy a started session and wants a session
-+	 * it stopped by itself (suspend, GPU reset) to be stopped by its owner
-+	 * too. The result does not matter: -EALREADY is the normal case.
-+	 */
-+	amdgpu_pc_sampling_stop(dev, trace_id);
-+
-+	memset(&args, 0, sizeof(args));
-+
-+	return amdgpu_pcs_ioctl(dev, &args, AMDGPU_PCS_OP_DESTROY, trace_id);
-+}
-+
-+drm_public int amdgpu_pc_sampling_start(amdgpu_device_handle dev,
-+					uint32_t trace_id)
-+{
-+	struct drm_amdgpu_profiler_args args;
-+
-+	memset(&args, 0, sizeof(args));
-+
-+	return amdgpu_pcs_ioctl(dev, &args, AMDGPU_PCS_OP_START, trace_id);
-+}
-+
-+drm_public int amdgpu_pc_sampling_stop(amdgpu_device_handle dev,
-+				       uint32_t trace_id)
-+{
-+	struct drm_amdgpu_profiler_args args;
-+
-+	memset(&args, 0, sizeof(args));
-+
-+	return amdgpu_pcs_ioctl(dev, &args, AMDGPU_PCS_OP_STOP, trace_id);
-+}
-diff --git a/amdgpu/meson.build b/amdgpu/meson.build
-index 3962d32c..d781f2e9 100644
---- a/amdgpu/meson.build
-+++ b/amdgpu/meson.build
-@@ -27,7 +27,7 @@ libdrm_amdgpu = library(
-     files(
-       'amdgpu_asic_id.c', 'amdgpu_bo.c', 'amdgpu_cs.c', 'amdgpu_device.c',
-       'amdgpu_gpu_info.c', 'amdgpu_vamgr.c', 'amdgpu_vm.c', 'handle_table.c',
--      'amdgpu_userq.c',
-+      'amdgpu_userq.c', 'amdgpu_profiler.c',
-     ),
-     config_file,
-   ],
--- 
-2.56.1
-
+>
+> In the S4 test with the patch, all 32 trap buffers matched their
+> pre-hibernation CRCs and TMA values after the rebuild. The HIP workload
+> continued without the SQ errors or queue preemption failures seen in
+> the baseline run.
+>
+> Thanks,
+> Heng
