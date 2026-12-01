@@ -2,42 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13930606A31A
-	for <amd-gfx@archiver.kernel.org>; Tue,  1 Dec 2026 19:03:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3495606A31A
+	for <amd-gfx@archiver.kernel.org>; Tue,  1 Dec 2026 19:03:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=446+ooXX
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=R8uNcUUI
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A027C10FC35;
-	Tue,  1 Dec 2026 19:03:52 +0000 (UTC)
-Received: from BN1PR04CU002.outbound.protection.outlook.com
- (mail-eastus2azon11010021.outbound.protection.outlook.com [52.101.56.21])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1E47A10FC03
- for <amd-gfx@lists.freedesktop.org>; Tue,  1 Dec 2026 19:03:46 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4812D10FC37;
+	Tue,  1 Dec 2026 19:03:54 +0000 (UTC)
+Received: from CH5PR02CU005.outbound.protection.outlook.com
+ (mail-northcentralusazon11012051.outbound.protection.outlook.com
+ [40.107.200.51])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CF25310FC2A
+ for <amd-gfx@lists.freedesktop.org>; Tue,  1 Dec 2026 19:03:48 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=XqXL0PO4lGYTcToG3W+1SDkYr3xFDjzrH5c83lK/jBWJqdMwsdcNvaUb9wG/46r+QyNoYYPRmNBnsWkg91GbV2vn9CtnoWKaVePOpLAceBzk8PvkU3XJ0PDa3iK09Orjq/pZ+y5Xd72oh4DLy7tBn8I+kDyFePBpzNWjTgK+rjCScB4wcZoThV9HsAdSQpd4++eq0sbLFY7eptxJG/fuN/mxM5l9xhw01USVHheHgg+VmrMJsuY39Ofo8boC84hkm1GjpSHHooOgwXrt6TwlIj6CasobmESuicP6HtXL4bypmj7Q3pTsUdveqH30vwzd4cTXXz8ZcNqdjgDeOFz5gw==
+ b=Wm+Uv/izswp5CkNNYN0iRThQx4VEPvFh1VBho3ErCXngL494/MkMKN20JFlDFUSXKX3qVEzQC/iacC7TLaYd29mzgoVSzpoKY7u9bMU+p7NhTHyhb7P9HjvvnaOA5A91ki7jYgVpgPCrFGnWQuLGHRySZK0yZzQNF8+zlTxIStwU4DBy2IXVVzYKe1Hd9wQaCHbb0J1h8e4mORAL5F+04Wws0CJWfKzxY0tTmyeivWWCTJ2oaXWIo2I8CCDmJ6Vs+SDtcO8ASVTDYa2H3bXk+unZDZMCWZb/Bl6/bcZ5/knhbk4ZEJflSCBbKTNuOaC+KezxHW/z4CLmM52cGRhiHg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=qSTj/gPGJGzZvvwKFb/XFtbs4ZeiULVbcc65Lj0xpsc=;
- b=YDVDhWCNyd7Vo9PJik6DiNtj2KwWQOSRqnSn5vpfa68LUpPJfdP88eTu/0Izvm9JwcYU3ccVcsPWC564u6qZ5626+xrRQXdX54m7xaHjriYrOpxoYay0+azlNI2uvih9pjfEOpCawqn0+4GLyHNBFdOwcvnx+z/xRvA/lJJhO5dnjmXXZvb2NksvcTuQ2iDXeqju/44qjBljb7zeRheUHqzFLRy5ektJVYa36qopenmJ4q7T8f3ydOfci718YdMK/yupx0iOO18TubgQ9pUu6PhyF6v9cesarZOmZp0IPT+QavMaivZtWLKMiLmA/9/RY51Q8e9hv+LhnjqT7LiMbg==
+ bh=VA4VmihssbpwivU1L56kWuyjdFedqf7MZ96z/X0NvtU=;
+ b=RZFNGMw+P/vzkkymaiGElXaKezcWh8LeM7NbH7xMQQlfYJWE2hhEtG/0osWvkYNqf7q3NbJrzJ2u/+FLNgrJw2G5fJJWvcSUjqnplG0o+ArdcSYXHpH0EHu+Fb3KPKL9hnbaYnCT2yF5tJ+/6o16ShxxuRfWiONaixW0bo4f9XWaEQGmSNvtQfHwp7dfdPjxUEWhhl9lk4+82DRcQNlKgSPxrbLa3c/Avc2Sm+AwYsXa7BhHGAD16IgWt2jnLu7dUjkcLyqP7E4yh7V1nGHjBlQ72FVB9JTHRv462xoii5sGLHygQRFy5CqJ6WWqGVRL09nCy0aFnjo/8duIpuiliw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=qSTj/gPGJGzZvvwKFb/XFtbs4ZeiULVbcc65Lj0xpsc=;
- b=446+ooXXtyXm0ZmGMpWXzjdU5OxFycphTev84BgjVyRTGgeAtZIm92nR8AfudawZkhz5HrI4McSEgNU5leC+4IMmb+aIOQR5ooLdt7U7fyz4Ioi7VJAFRR4BeKcdB3PVo9MYemHjATuvUVncM2wASlNchXri7+FpywOgHhXa5mA=
-Received: from DM6PR02CA0131.namprd02.prod.outlook.com (2603:10b6:5:1b4::33)
- by IA3PR12MB807852.namprd12.prod.outlook.com (2603:10b6:208:715::6) with
+ bh=VA4VmihssbpwivU1L56kWuyjdFedqf7MZ96z/X0NvtU=;
+ b=R8uNcUUIWc/LblNB96tj752wyNtMzHHoWFoFqPlVXmbkga08BiyUAJVJBkZnUmPn+fQbpe2cH7/KeIbTKNGGSB2YAunnld5qjJLGaOmNko5AI8KKscbY611fa6FzTKvkzVd8IP4KTYGy2uW77ogiKuAviQWDd3RNhVoBZf/X8Fk=
+Received: from DM2PR03CA0027.namprd03.prod.outlook.com (2603:10b6:5:385::13)
+ by SJ1PR12MB6073.namprd12.prod.outlook.com (2603:10b6:a03:488::14) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.7; Tue, 1 Dec 2026
- 19:03:38 +0000
-Received: from DM3PEPF000265AD.namprd02.prod.outlook.com
- (2603:10b6:5:1b4:cafe::68) by DM6PR02CA0131.outlook.office365.com
- (2603:10b6:5:1b4::33) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Tue, 1
- Dec 2026 19:03:38 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Tue, 1 Dec
+ 2026 19:03:41 +0000
+Received: from DM3PEPF000265B4.namprd02.prod.outlook.com
+ (2603:10b6:5:385:cafe::27) by DM2PR03CA0027.outlook.office365.com
+ (2603:10b6:5:385::13) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Tue, 1
+ Dec 2026 19:03:40 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com;
  dkim=none (message not signed)
@@ -46,13 +47,13 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
  client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
 Received: from satlexmb07.amd.com (165.204.84.17) by
- DM3PEPF000265AD.mail.protection.outlook.com (10.167.23.36) with Microsoft
+ DM3PEPF000265B4.mail.protection.outlook.com (10.167.23.43) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Tue, 1 Dec 2026 19:03:38 +0000
+ 15.21.688.5 via Frontend Transport; Tue, 1 Dec 2026 19:03:40 +0000
 Received: from georzhanmkm.amd.com (10.180.168.240) by satlexmb07.amd.com
  (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 1 Dec
- 2026 13:03:25 -0600
+ 2026 13:03:26 -0600
 From: George Zhang <george.zhang@amd.com>
 To: <amd-gfx@lists.freedesktop.org>
 CC: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
@@ -63,10 +64,9 @@ CC: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
  <alex.hung@amd.com>, James Lin <PingLei.Lin@amd.com>, Chenyu Chen
  <Chen-Yu.Chen@amd.com>, Tony Cheng <tony.cheng@amd.com>, Jun Lei
  <jun.lei@amd.com>, George Zhang <george.zhang@amd.com>
-Subject: [PATCH 23/30] drm/amd/display: Report a DC2 BLS step overflow behind
- a debug option
-Date: Tue, 1 Dec 2026 13:57:59 -0500
-Message-ID: <20261201190245.360906-24-george.zhang@amd.com>
+Subject: [PATCH 25/30] drm/amd/display: Program YCbCr output in DC2
+Date: Tue, 1 Dec 2026 13:58:01 -0500
+Message-ID: <20261201190245.360906-26-george.zhang@amd.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261201190245.360906-1-george.zhang@amd.com>
 References: <20261201190245.360906-1-george.zhang@amd.com>
@@ -78,29 +78,29 @@ X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
  (10.181.42.216)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DM3PEPF000265AD:EE_|IA3PR12MB807852:EE_
-X-MS-Office365-Filtering-Correlation-Id: 4209115b-4ab5-428d-9540-08df4fddced5
+X-MS-TrafficTypeDiagnostic: DM3PEPF000265B4:EE_|SJ1PR12MB6073:EE_
+X-MS-Office365-Filtering-Correlation-Id: bf5141a0-9ebb-4d0c-48ec-08df4fddcfd5
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|36860700016|376014|82310400026|23010399003|1800799024|56012099006|10067099003|261028144727099003|261021123027099003|261021121427099003|261026121527099003|261022105027099003|261102123227099003|261026140227099003|18002099003|22082099003|11063799006|6133799003|261009223027099003|3023799007;
-X-Microsoft-Antispam-Message-Info: w6qJ2uevYUmnka48FcN0rg1E73og6qt3P5BqT9276/2c3AWZhyPWo0V1SmRe6dyHAxPxO9/SFRhm12qK1Wh5wKgo98kTh+BmZP0JdiVyc+2NiFAHC3vVk2679m/QSAr1svfMTDE2AgsrelksWSp7IGXsSU2mA5xYJjkXLt3hhNBzRM6uszekF2Ce+Mn7+p54gU77OGh/a68ITdeJdcYo7G0Z1DodhjeXq2Oom+Kl2Nb4R5iDog04NurAhwRDVGL6P6Quq48bVCixET3TC6KVEmfhQSaqQvFIDspXa13/bxRV43A4oKbbPTiw6VrsUJ/OSAl3mU/WYNWLOeGP5y03sSH9JHzQz2MF6p2qcfsXZaEr9tpdpMFdX6gRmkTOjXelFLrg1M30NYTJnO5z5xMgfVwUAYxvIcU9k0iheK8EP4OaCEeyq5XhtGFolDECVs8VAW6czCT7EKhiELT6lLR/3tHEwOnHjw9E5YFMaxHeuCAcVL1QjVW9t8SIX17zD9botmfrCcPv/u6B1jq9oj/6HRgpa4Bz1wMG/aMqFUtDWJW8BCQXurARYEaLniQjq62AYPbEVZWGrYiM3b/8USJQ9NRGscNQ3MyUEbCyHFG11oQImQ6LZu0f7cochX888z4lPY2v3ReHptYnuGuA24hNxaE1xU6gblt4Da57No96KMSJ5xBKGGMBZw4dAq6YOtNeXQS/pQ+wkyRQ+28BqkBbCw==
+ ARA:13230040|36860700016|1800799024|23010399003|82310400026|376014|10067099003|261102123227099003|56012099006|261026121527099003|261021121427099003|261021123027099003|261009223027099003|18002099003|22082099003|11063799006|3023799007;
+X-Microsoft-Antispam-Message-Info: qqIwD/BesjlVpgSh9VWxpXvTk97juyoce3QQovTIktOiK0m7w8RgYT1Z35AquLuurylV6xkkhlnARPvGOzgKo1xeD53FDz7bdQnPb6wRXPsA2b56/ygQCfOltLtpG4MA0p0i/mio2r/Eh0D7Z/+86MJxK2jHeiifYcOhqVfSceGWa3QSpPMkLxFBpbRxH98ElKmh1TPgpVqLMMBSeEQVvF7i7f5zU7KPS5IFOhKwX+PvZWFfNfxQNJykwzMmj6qQRB4Nn2+AHmcg2Eeg4xzz3WV16Bs+/A2FNLe72iZftz45SjHGP8gJNVGFTOEag6xbQcha1bhcDVTA0Xc4xmWrHnLW9StNUyfpiik6X6TwMMGAO9+Hc2UGfDgfa81Ba47b7nBa+CHeSttUCn3R9T0yGgiBFns/8U8NjJXYkiAI/pGjjVsxWdDRnhOCXlZX2AZKOB00l7U+/E/H7gyXzb4qXSCew6voLpNDe4vRQLL3MAC4NzA1Eq/j29804nq/9IOJWQKQ3VcqA3nSuztcMmqYrImKm6mh/MMp5wHj6qvG3mVBI145Pg61D2rZtzBnZRGxTI9kiWr61O3SX+pqcvmBtFRFUAZ8zpZQongMDWJFf3YUgSe+vBRbfoftYSm1GHbZMc0/4yQsjYgnpRauRakfHyDr/tlz6c8sw3JUdVdOGBL2D0qKUzCqPdNkjmvulMT9TfGqwZ1o3H/j6RBKiDIwHw==
 X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:satlexmb07.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(36860700016)(376014)(82310400026)(23010399003)(1800799024)(56012099006)(10067099003)(261028144727099003)(261021123027099003)(261021121427099003)(261026121527099003)(261022105027099003)(261102123227099003)(261026140227099003)(18002099003)(22082099003)(11063799006)(6133799003)(261009223027099003)(3023799007);
+ SFS:(13230040)(36860700016)(1800799024)(23010399003)(82310400026)(376014)(10067099003)(261102123227099003)(56012099006)(261026121527099003)(261021121427099003)(261021123027099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(3023799007);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: 27zKDsclJFR2/7zn7EMoY322jCKU3klCQXvdDV8z+gxXYJsLniA8ne7CpCyAxGDCh4wjsucHIE0HEbf4TxhQI2iTCjXcOAvYTXhrGDFTgyHZCrdJVYvWqrHyuMMZ2AiDHTqZ/JzhL0CXhfBb8OZI7HIX135nrc3/+/yhKKV5XzWSvccHkTYpYdNZ2fsdW8YU31R06l9n2LoY8h1FFgf04rNCQFslT5fmIMB+9fuXzu/mT1d2DClAfRiLleRqZlKwOzeADOADHLX0rzkdbidVF0jIPpyKU2dhQ7HMDlFRbCBj70MnKhAybh9KKZZ7/0ItWQYdPxRHw5XHQ1S0BmekvpxUkrUy5YI66hTsgClmZWW2K6HJKtxcBn8VHUTQUcCXLPAnu5eJuhDpbHwp6UWN7BRzWveeFzY7a/yMUjvGJ+5YWg/iH6rRmNtOlJJs1Bah
+X-MS-Exchange-AntiSpam-MessageData-0: q5mOKiWOLGFBfcuroORhhbkyRpeF9Z52HPXbtgKpiyBRyWBETmkJoSdT3duJEm74jJqLY492QterD9DyC5XIsj0zJwFKHL99ip1SQtNBtkeM8eOgmlRFAUpEynB/3n7RZ325XQDEo8hehj6SnSZuqQOLQaqvfE0frM1kvPqURm7ICoRUwn0ieg+g70p9wcMOS9PwetJPbVZHDqK5ogt67MOef67Spk11skRiyGG5rEC68t5RqXRkKLSySFDJTwPhiqys0e6zK472yqT9wFLdF51eTUwLcmi9Nl7yj1sRs7lSpdqS+K+LIJn/bqi6i7T69DJ3dlLZ01vf8G0F56fmHwdMDTLiBqbEJWeBowpKp8wlVZqO3npadU5wfF3AgD5A/k5wBgQVpBf86EmKxnA6DUF65qpU062DAulPq+rmpD4urNbni/+mlW4rAfjTVl+G
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 19:03:38.5760 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4209115b-4ab5-428d-9540-08df4fddced5
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 19:03:40.2317 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: bf5141a0-9ebb-4d0c-48ec-08df4fddcfd5
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
  Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: DM3PEPF000265AD.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthSource: DM3PEPF000265B4.namprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA3PR12MB807852
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ1PR12MB6073
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -121,149 +121,155 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 From: Tony Cheng <tony.cheng@amd.com>
 
 [Why]
-The dcn401 DC2 builders bound each sequence with a hand-counted
-static_assert that every table change must update. The builder already
-stops writing at the bound, and the commit rejects the longer sequence.
+The DC2 commit on dcn401 rejects every stream that is not RGB in sRGB.
+A YCbCr display falls back to the error path.
 
 [How]
-Drop the static_asserts. With dc->debug.dc2_bls_report_step_overflow
-set, the builder logs an error and breaks to the debugger at the first
-step past the bound.
+Remove the RGB sRGB stream check. Two steps had fixed RGB sRGB values.
+Make them follow the stream, as DC1 does:
+
+- The DPG blank takes the black of the output color space from
+  color_space_to_black_color, as dcn20_blank_pixel_data does.
+- Every pixel rate divider step takes its divider from the timing.
+  The divider is 2 for 4:2:0 and 4 for other encodings. This is the
+  value that dcn401_enable_stream_timing sets for the virtual signal.
+  dccg401_set_pixel_rate_div accepts only 2 and 4. Thus the divide by
+  one from dcn401_enable_stream does not change the register.
+  Remove the step meta that held a fixed divider.
+- The builder calculates the divider itself. The build includes the
+  dcn401 hwseq only with DC_FP, and it includes the builder without
+  DC_FP.
+
+The FMT, the dynamic expansion, the left edge extra pixel and the
+output CSC already follow the stream, as in DC1.
 
 Cc: Jun Lei <jun.lei@amd.com>
 Signed-off-by: Tony Cheng <tony.cheng@amd.com>
 Signed-off-by: George Zhang <george.zhang@amd.com>
 ---
- .../bls_builder/dcn401_non_seamless_builder.c | 31 -------------
- .../dc/bls_builder/dcn401_seamless_builder.c  | 45 +++----------------
- drivers/gpu/drm/amd/display/dc/dc.h           |  2 +
- 3 files changed, 9 insertions(+), 69 deletions(-)
+ .../bls_builder/bls_builder_private_types.h   |  3 --
+ .../bls_builder/dcn401_non_seamless_builder.c |  7 ++--
+ .../dc/bls_builder/dcn401_seamless_builder.c  | 33 ++++++++++---------
+ 3 files changed, 20 insertions(+), 23 deletions(-)
 
+diff --git a/drivers/gpu/drm/amd/display/dc/bls_builder/bls_builder_private_types.h b/drivers/gpu/drm/amd/display/dc/bls_builder/bls_builder_private_types.h
+index 4973ffe65115..e410cb35d0e8 100644
+--- a/drivers/gpu/drm/amd/display/dc/bls_builder/bls_builder_private_types.h
++++ b/drivers/gpu/drm/amd/display/dc/bls_builder/bls_builder_private_types.h
+@@ -115,9 +115,6 @@ struct dcn401_commit_step_meta {
+ 		struct {
+ 			enum streamclk_source src;
+ 		} dccg_set_dtbclk_p_src;
+-		struct {
+-			enum pixel_rate_div k1;
+-		} dccg_set_pixel_rate_div;
+ 		struct {
+ 			bool connect;
+ 		} link_enc_connect_dig_be_to_fe;
 diff --git a/drivers/gpu/drm/amd/display/dc/bls_builder/dcn401_non_seamless_builder.c b/drivers/gpu/drm/amd/display/dc/bls_builder/dcn401_non_seamless_builder.c
-index 9bf814f70423..8400c3ad6e81 100644
+index 8400c3ad6e81..6eeec90d4298 100644
 --- a/drivers/gpu/drm/amd/display/dc/bls_builder/dcn401_non_seamless_builder.c
 +++ b/drivers/gpu/drm/amd/display/dc/bls_builder/dcn401_non_seamless_builder.c
-@@ -391,37 +391,6 @@ static const struct dcn401_commit_step postamble[] = {
- 	  .meta.clk_mgr_update_clocks_for_state.safe_to_lower = true },
- };
+@@ -282,8 +282,7 @@ static const struct dcn401_commit_step stream_timing[] = {
  
--/* Bounds on what build adds for one stream in either state. */
--static_assert(ARRAY_SIZE(prepare_bandwidth) +
--		ARRAY_SIZE(lock) +
--		DCN401_MAX_OPP_HEADS * ARRAY_SIZE(blank) +
--		DCN401_MAX_DPP_PIPES * ARRAY_SIZE(dcn401_disconnect) +
--		ARRAY_SIZE(unlock) +
--		DCN401_MAX_DPP_PIPES * ARRAY_SIZE(dcn401_power_down) +
--		ARRAY_SIZE(stream_off) +
--		ARRAY_SIZE(optc_dsc_off) +
--		DCN401_MAX_OPP_HEADS * ARRAY_SIZE(dsc_off) +
--		ARRAY_SIZE(otg_off) +
--		ARRAY_SIZE(postamble) <=
--		DC2_BLS_MAX_STEPS,
--		"dcn401 commit stream-off head exceeds DC2_BLS_MAX_STEPS");
--static_assert(ARRAY_SIZE(prepare_bandwidth) +
--		ARRAY_SIZE(stream_timing) +
--		ARRAY_SIZE(opp_clock) +
--		ARRAY_SIZE(crtc) +
--		2 * ARRAY_SIZE(optc_dsc) +
--		ARRAY_SIZE(output) +
--		ARRAY_SIZE(front_end_lock) +
--		ARRAY_SIZE(front_end) +
--		DCN401_MAX_OPP_HEADS * (
--		ARRAY_SIZE(odm) +
--		2 * ARRAY_SIZE(blank) +
--		2 * ARRAY_SIZE(dsc) +
--		ARRAY_SIZE(front_end_odm)) +
--		ARRAY_SIZE(postamble) <=
--		DC2_BLS_MAX_STEPS,
--		"dcn401 commit enable head exceeds DC2_BLS_MAX_STEPS");
--
- static const struct dcn401_sub_sequence bls_head[] = {
- 	{ .flags = DCN401_NEW_STATE,
- 	  .steps = prepare_bandwidth,
+ 	{ .func = OPP_PROGRAM_FMT },
+ 	{ .func = OPP_SET_DYN_EXPANSION },
+-	{ .func = DCCG_SET_PIXEL_RATE_DIV,
+-	  .meta.dccg_set_pixel_rate_div.k1 = PIXEL_RATE_DIV_BY_4 },
++	{ .func = DCCG_SET_PIXEL_RATE_DIV },
+ 	{ .func = OPTC_SET_ODM_COMBINE },
+ 	{ .func = DCCG_SET_DTBCLK_P_SRC,
+ 	  .meta.dccg_set_dtbclk_p_src.src = DPREFCLK },
+@@ -330,9 +329,7 @@ static const struct dcn401_commit_step optc_dsc[] = {
+ static const struct dcn401_commit_step output[] = {
+ 	{ .func = DIO_LINK_ENC_ENABLE_DP_OUTPUT },
+ 	{ .func = DCCG_ENABLE_SYMCLK_SE },
+-	/* dcn401_enable_stream divides by one unless the signal is HDMI or DVI. */
+-	{ .func = DCCG_SET_PIXEL_RATE_DIV,
+-	  .meta.dccg_set_pixel_rate_div.k1 = PIXEL_RATE_DIV_BY_1 },
++	{ .func = DCCG_SET_PIXEL_RATE_DIV },
+ 	{ .func = DIO_LINK_ENC_CONNECT_DIG_BE_TO_FE,
+ 	  .meta.link_enc_connect_dig_be_to_fe.connect = true },
+ 	{ .func = TG_SET_EARLY_CONTROL },
 diff --git a/drivers/gpu/drm/amd/display/dc/bls_builder/dcn401_seamless_builder.c b/drivers/gpu/drm/amd/display/dc/bls_builder/dcn401_seamless_builder.c
-index 69d6c55e78e8..402217cec1b5 100644
+index 402217cec1b5..401062ec3a0c 100644
 --- a/drivers/gpu/drm/amd/display/dc/bls_builder/dcn401_seamless_builder.c
 +++ b/drivers/gpu/drm/amd/display/dc/bls_builder/dcn401_seamless_builder.c
-@@ -1786,11 +1786,6 @@ static const struct dcn401_stage enable_plane[] = {
- 	{ setup_pipe_3, ARRAY_SIZE(setup_pipe_3) },
- };
+@@ -204,17 +204,6 @@ static bool check_no_stereo(const struct dc *dc,
+ 			TIMING_3D_FORMAT_NONE;
+ }
  
--#define DCN401_ENABLE_PLANE_STEPS (ARRAY_SIZE(ungate_hw) + \
--		ARRAY_SIZE(setup_pipe_1) + ARRAY_SIZE(reconfigure_mpc) + \
--		ARRAY_SIZE(setup_pipe_2) + ARRAY_SIZE(program_flip) + \
--		ARRAY_SIZE(setup_pipe_3))
+-/* The DPG black and the pixel rate divider are fixed for RGB. */
+-static bool check_rgb_srgb(const struct dc *dc,
+-		const struct dc_state *state, unsigned int i)
+-{
+-	const struct dc_stream_state *stream = state->streams[i];
 -
+-	(void)dc;
+-	return stream->timing.pixel_encoding == PIXEL_ENCODING_RGB &&
+-			stream->output_color_space == COLOR_SPACE_SRGB;
+-}
+-
+ static bool check_no_drr(const struct dc *dc,
+ 		const struct dc_state *state, unsigned int i)
+ {
+@@ -462,7 +451,6 @@ static enum bls_builder_result dcn401_check_one_stream(const struct dc *dc,
+ 	CHECK_STREAM_CONDITION(no_stereo, "timing is stereo");
+ 	CHECK_STREAM_CONDITION(dsc_pixel_clock,
+ 			"dsc pixel clock is 48 MHz or less");
+-	CHECK_STREAM_CONDITION(rgb_srgb, "stream is not RGB sRGB");
+ 	CHECK_STREAM_CONDITION(no_drr, "DRR is set");
+ 	CHECK_STREAM_CONDITION(no_boot_dpms_writeback,
+ 			"seamless boot, dpms, or writeback is set");
+@@ -1870,8 +1858,8 @@ static uint32_t dcn401_early_cntl(const struct pipe_ctx *pipe)
+ }
+ 
  /*
-  * The pipe unlock, then dcn401_post_unlock_program_front_end: the
-  * flip-pending wait, the p-state release and the MALL selection. Last,
-@@ -1834,39 +1829,6 @@ static const struct dcn401_commit_step trigger[] = {
- 	  .meta.skip_if.no_manual_trigger = true },
- };
+- * dcn20_blank_pixel_data: sRGB black over the ODM slice of this OPP head,
+- * or the video on unblank.
++ * dcn20_blank_pixel_data: the black of the output color space over the ODM
++ * slice of this OPP head, or the video on unblank.
+  */
+ static void dcn401_opp_blank_params(const struct dc *dc,
+ 		struct pipe_ctx *pipe, bool unblank,
+@@ -1885,6 +1873,8 @@ static void dcn401_opp_blank_params(const struct dc *dc,
+ 			CONTROLLER_DP_TEST_PATTERN_SOLID_COLOR;
+ 	p->color_space = CONTROLLER_DP_COLOR_SPACE_UDEFINED;
+ 	p->color_depth = timing->display_color_depth;
++	color_space_to_black_color(dc, pipe->stream->output_color_space,
++			&p->solid_color);
+ 	p->use_solid_color = true;
+ 	p->width = slice.width;
+ 	p->height = slice.height;
+@@ -2074,6 +2064,19 @@ static enum dc_cm_lut_size dcn401_lut_mode_size(
+ 			CM_LUT_SIZE_999 : CM_LUT_SIZE_171717;
+ }
  
--/*
-- * The update programs one stream. A pipe that leaves the stream emits
-- * fewer steps than a pipe the update programs, so the bound counts every
-- * pipe as programmed. dcn401_add_step catches a longer sequence.
-- */
--static_assert(ARRAY_SIZE(dcn401_disconnect) + ARRAY_SIZE(dcn401_power_down) <=
--		ARRAY_SIZE(dpp_lock) + DCN401_ENABLE_PLANE_STEPS +
--		ARRAY_SIZE(dpp_flip) + ARRAY_SIZE(dpp_mall),
--		"a removed pipe emits more than a programmed pipe");
--static_assert(
--		ARRAY_SIZE(preamble) +
--		ARRAY_SIZE(global_preamble) +
--		ARRAY_SIZE(prepare_bandwidth) +
--		ARRAY_SIZE(pending) +
--		ARRAY_SIZE(lock) +
--		ARRAY_SIZE(first_hubp) +
--		ARRAY_SIZE(global_sync) +
--		ARRAY_SIZE(optc_dsc) +
--		DCN401_MAX_OPP_HEADS * (
--		ARRAY_SIZE(opp_unblank) +
--		ARRAY_SIZE(opp_odm) +
--		ARRAY_SIZE(dsc)) +
--		ARRAY_SIZE(unlock) +
--		ARRAY_SIZE(pstate) +
--		ARRAY_SIZE(odm_wait) +
--		ARRAY_SIZE(trigger) +
--		DCN401_MAX_DPP_PIPES * (
--		ARRAY_SIZE(dpp_lock) +
--		DCN401_ENABLE_PLANE_STEPS +
--		ARRAY_SIZE(dpp_flip) +
--		ARRAY_SIZE(dpp_mall)) <= DC2_BLS_MAX_STEPS,
--		"dcn401 seamless update head exceeds DC2_BLS_MAX_STEPS");
--
- /* enable_stream_timing_calc: manual mode unless every span is even. */
- static bool dcn401_h_timing_div_manual_mode(
- 		const struct dc_crtc_timing *timing)
-@@ -2127,6 +2089,13 @@ static void dcn401_add_step(struct block_sequence_state *sequence,
- 	const struct dcn401_commit_step_meta *m = &step->meta;
- 
- 	if (*sequence->num_steps >= DC2_BLS_MAX_STEPS) {
-+		if (*sequence->num_steps == DC2_BLS_MAX_STEPS &&
-+				dc->debug.dc2_bls_report_step_overflow &&
-+				dc->ctx && dc->ctx->logger) {
-+			DC_LOG_ERROR("%s: more than %u BLS steps\n", __func__,
-+					DC2_BLS_MAX_STEPS);
-+			BREAK_TO_DEBUGGER();
-+		}
- 		(*sequence->num_steps)++;
- 		return;
- 	}
-diff --git a/drivers/gpu/drm/amd/display/dc/dc.h b/drivers/gpu/drm/amd/display/dc/dc.h
-index 14703c0e0224..134204f4b051 100644
---- a/drivers/gpu/drm/amd/display/dc/dc.h
-+++ b/drivers/gpu/drm/amd/display/dc/dc.h
-@@ -1349,6 +1349,8 @@ struct dc_debug_options {
- 	bool disable_dynamic_expansion_for_test_pattern;
- 	bool psr_phy_force_phy_power_down_up_level_2;
- 	bool dmub_send_az_pme_restore;
-+	/* Log and break when a DC2 builder emits more than DC2_BLS_MAX_STEPS. */
-+	bool dc2_bls_report_step_overflow;
- 	uint32_t dml21_custom_derate_num_dpms;
- 	uint32_t dml21_custom_derate_at_dpm[DML2_MAX_NUM_DPM_LVL];
- 	bool override_utm_client_qc_profile;
++/*
++ * The divider dcn401_enable_stream_timing sets for the virtual signal. The
++ * divide by one dcn401_enable_stream passes later is a no-op, because
++ * dccg401_set_pixel_rate_div accepts only 2 and 4. The hwseq is built only
++ * with DC_FP; the builder is built without it.
++ */
++static enum pixel_rate_div dcn401_pixel_rate_div(
++		const struct pipe_ctx *pipe)
++{
++	return pipe->stream->timing.pixel_encoding == PIXEL_ENCODING_YCBCR420 ?
++			PIXEL_RATE_DIV_BY_2 : PIXEL_RATE_DIV_BY_4;
++}
++
+ /* Writes one entry; build sized every sequence before adding to it. */
+ static void dcn401_add_step(struct block_sequence_state *sequence,
+ 		const struct dcn401_commit_step_args *args,
+@@ -2365,7 +2368,7 @@ static void dcn401_add_step(struct block_sequence_state *sequence,
+ 		p->dccg_set_pixel_rate_div_params.otg_inst =
+ 				pipe->stream_res.tg->inst;
+ 		p->dccg_set_pixel_rate_div_params.k1 =
+-				m->dccg_set_pixel_rate_div.k1;
++				dcn401_pixel_rate_div(pipe);
+ 		p->dccg_set_pixel_rate_div_params.k2 = PIXEL_RATE_DIV_NA;
+ 		break;
+ 	case CLK_SRC_PROGRAM_PIX_CLK:
 -- 
 2.56.1
 
