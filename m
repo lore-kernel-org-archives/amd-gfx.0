@@ -2,64 +2,76 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40206606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A5E7606A339
 	for <amd-gfx@archiver.kernel.org>; Wed,  2 Dec 2026 10:49:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=e1UkEJJw
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=coQAqSXe
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B6DF71120FD;
+	by gabe.freedesktop.org (Postfix) with ESMTP id D5904112100;
 	Wed,  2 Dec 2026 10:49:10 +0000 (UTC)
-Received: from mout-p-202.mailbox.org (mout-p-202.mailbox.org [80.241.56.172])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BCF1B10F962;
- Tue,  1 Dec 2026 14:46:12 +0000 (UTC)
-Received: from smtp2.mailbox.org (smtp2.mailbox.org
- [IPv6:2001:67c:2050:b231:465::2])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest
- SHA256) (No client certificate requested)
- by mout-p-202.mailbox.org (Postfix) with ESMTPS id 4jf3c139wlzMlsd;
- Tue, 01 Dec 2026 15:46:09 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org;
- s=mail20150812; 
- t=1796136369; h=from:from:reply-to:reply-to:subject:subject:date:date:
- message-id:message-id:to:to:cc:cc:mime-version:mime-version:
- content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=gSUCwVsAIf4h2ioCm4mVKWxIwSKm//Okiov2htZEqyI=;
- b=e1UkEJJw2unYkfCw7W10CMtoqumPswaoNV2w5JD5FrzRLMQZuYVzvyyacpYDiBDS5icoje
- QxuzArs4O+jY4CkB7uQu8o/A6nEUMVBpyWI4ShI4reVNABWQ5TNHw0KvqTGpEL7hdi1HIU
- A876Pw2iJvz7Zce+jV9Xj/kbSIqv1tXYlRY44mOjnKWNqidXPvF/07i+IBsC9KHGksi3Hy
- BVvH9VVcxtDFxZJ0IvMg+vv5M09WSrsDEMhUhyGYt7Qieyhc/wVNiNcuhnubzADq/5Xa91
- 9/4YyLnjWeFkf5adOXykk/N4maSK4Q7zLZcjsUryBBE8CVLEumr/QCFsKBYGBg==
-Message-ID: <5a133e6a9173715422baf2ad30e5036c9f53d70f.camel@mailbox.org>
-Subject: Re: [PATCH v2 0/3] dma-fence: Properly order timestamps
-From: Philipp Stanner <phasta@mailbox.org>
-To: Danilo Krummrich <dakr@kernel.org>, Philipp Stanner <phasta@kernel.org>
-Cc: Sumit Semwal <sumit.semwal@linaro.org>, Christian
- =?ISO-8859-1?Q?K=F6nig?=	 <christian.koenig@amd.com>, Alex Deucher
- <alexander.deucher@amd.com>, David Airlie <airlied@gmail.com>, Simona
- Vetter <simona@ffwll.ch>, Matthew Brost	 <matthew.brost@intel.com>, Maarten
- Lankhorst <maarten.lankhorst@linux.intel.com>,  Maxime Ripard
- <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, Tvrtko
- Ursulin	 <tvrtko.ursulin@igalia.com>, Pierre-Eric Pelloux-Prayer	
- <pierre-eric.pelloux-prayer@amd.com>, Shahyan Soltani
- <shahyan.soltani@amd.com>,  Ruslan Vagner <rusya92266@gmail.com>, "Mario
- Limonciello (AMD)" <superm1@kernel.org>, Gustavo Padovan	
- <gustavo.padovan@collabora.com>, Chris Wilson <chris@chris-wilson.co.uk>, 
- linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, amd-gfx@lists.freedesktop.org
-Date: Tue, 01 Dec 2026 15:46:05 +0100
-In-Reply-To: <DN9GZLN9FOKT.3IESTSA0G3IRP@kernel.org>
-References: <20261201091712.716354-2-phasta@kernel.org>
- <DN9GZLN9FOKT.3IESTSA0G3IRP@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 242FB10E9C7;
+ Tue,  1 Dec 2026 15:59:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796140766; x=1827676766;
+ h=from:to:cc:subject:date:message-id:in-reply-to:
+ references:mime-version:content-transfer-encoding;
+ bh=DlwQ7s96WKtX1sWjFCeBm7NTSdXsqAV8mE5kZSrC9+E=;
+ b=coQAqSXe8vVjXIJMSMavtEhrhzqCABNW0LcVpIXHfpbGunrQ3e7fbW3V
+ J9LKbHJTMIqeL3exz27ZiwcY4HillsWar/0lAbqF445Ia/U+i54fZq3/A
+ afI3o4H0Kzouq7kSIouBK3fZsQhelaSiF+JfNCeZN9iUpl3QPemLD7AkA
+ zofXwK1ocfICBn+VTjAKbsiaN2flfGW1SiFCZMakwhKx9kPVrPO0+pScj
+ O4ffPqpQS/2+kabMjYza2U0zRaVCDXTt846jvmh4cKUGUp0rzWyF5GOLc
+ /uZHmcJFHk4DDPfm7z0h8nyTpk7ItY1O1nGa1Y8D4YS3Q2OIpzsBfIC7A Q==;
+X-CSE-ConnectionGUID: Iy5LsunZSZGPBUF7AdxAag==
+X-CSE-MsgGUID: SFdgUWgJSTCa+9b3g9b51Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5028062"
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
+   d="scan'208";a="5028062"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+ by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 01 Dec 2026 07:59:26 -0800
+X-CSE-ConnectionGUID: FiQnjoKjTzOb9SAW51eDlw==
+X-CSE-MsgGUID: Axm5uAD8QNGIDmnQtKSM9g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; d="scan'208";a="13250986"
+Received: from pgcooper-mobl3.ger.corp.intel.com (HELO localhost)
+ ([10.245.245.21])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 01 Dec 2026 07:59:18 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+To: Bjorn Helgaas <bhelgaas@google.com>,
+ Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>,
+ Rob Herring <robh@kernel.org>,
+ =?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kw@linux.com>,
+ Alex Deucher <alexander.deucher@amd.com>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+ Jani Nikula <jani.nikula@linux.intel.com>,
+ Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+ Rodrigo Vivi <rodrigo.vivi@intel.com>,
+ Tvrtko Ursulin <tursulin@ursulin.net>,
+ Matthew Brost <matthew.brost@intel.com>,
+ =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+ =?UTF-8?q?Micha=C5=82=20Winiarski?= <michal.winiarski@intel.com>,
+ =?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
+ intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
+ =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org
+Cc: stable@vger.kernel.org
+Subject: [PATCH 02/15] PCI: Set new BAR Size only after releasing the BARs for
+ BAR resize
+Date: Tue,  1 Dec 2026 17:58:26 +0200
+Message-ID: <20261201155844.2278-3-ilpo.jarvinen@linux.intel.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261201155844.2278-1-ilpo.jarvinen@linux.intel.com>
+References: <20261201155844.2278-1-ilpo.jarvinen@linux.intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MBO-RS-ID: c1165d344891bbe40f0
-X-MBO-RS-META: wkubt6rqfasfqufctfecg8ba5yg6orfu
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Wed, 02 Dec 2026 10:49:01 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -70,78 +82,63 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: phasta@kernel.org
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 2026-12-01 at 15:36 +0100, Danilo Krummrich wrote:
-> On Tue Dec 1, 2026 at 10:17 AM CET, Philipp Stanner wrote:
-> > =C2=A0 - Avoid "hotfix" rhetoric. (Danilo)
->=20
-> This wasn't about terminology. I'm questioning why this is needed as a la=
-te
-> cycle fix.
->=20
-> You pointed out that this gap already exists for a very long time and we =
-don't
-> have any reports for this causing issues in practice.
+pci_do_resource_release_and_resize() sets the new BAR Size before it
+saves and releases the BARs that share the bridge window with the BAR
+being resized. The BAR Size decides which bits of the Base Address
+Register are read-only, so the address in the resized BAR may lose its
+low bits right away.
 
-Yes, I have understood that already.
+Saving the BARs needs memory allocations, which can fail. If that
+happens before the resized BAR has been saved, the BAR resize rollback
+restores the old BAR Size but cannot restore the address of the resized
+BAR, which leaves the BAR and its resource out of sync.
 
-This series is about: this is a problem, so let's merge into into drm-
-misc-fixes, some time in the near to mid future.
+Nothing requires setting the new BAR Size that early. Set it only after
+all the BARs have been saved and released, right before the resource is
+resized.
 
-This is not intended as a "late cycle fix", just as a fix.
+Fixes: 337b1b566db0 ("PCI: Fix restoring BARs on BAR resize rollback path")
+Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Cc: stable@vger.kernel.org
+---
+ drivers/pci/setup-bus.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-> Additionally, you mention below that you work on a proper solution that y=
-ou will
-> post soon.
->=20
-> So, why do we need this as a quick late cycle fix? Why can't we just go w=
-ith
-> your proper fix? What does the proper fix look like?
+diff --git a/drivers/pci/setup-bus.c b/drivers/pci/setup-bus.c
+index b69041fbbd39..608ca7afbfb8 100644
+--- a/drivers/pci/setup-bus.c
++++ b/drivers/pci/setup-bus.c
+@@ -2394,10 +2394,6 @@ int pci_do_resource_release_and_resize(struct pci_dev *pdev, int resno, int size
+ 	if (old < 0)
+ 		return old;
+ 
+-	ret = pci_rebar_set_size(pdev, resno, size);
+-	if (ret)
+-		return ret;
+-
+ 	down_read(&pci_bus_sem);
+ 
+ 	pci_dev_for_each_resource(pdev, r, i) {
+@@ -2416,6 +2412,10 @@ int pci_do_resource_release_and_resize(struct pci_dev *pdev, int resno, int size
+ 		pci_release_resource(pdev, i);
+ 	}
+ 
++	ret = pci_rebar_set_size(pdev, resno, size);
++	if (ret)
++		goto restore;
++
+ 	pci_resize_resource_set_size(pdev, resno, size);
+ 
+ 	if (bridge) {
+-- 
+2.47.3
 
-https://lore.kernel.org/dri-devel/20261127101812.2706432-2-phasta@kernel.or=
-g/
-
-
-> Now, of course the regression potential of this series is surveyable, but=
- given
-> that you say it is temporary and you send a proper fix soon, it seems
-> unnecessary.
-
-
-It's small and easy to backport.
-
-The "proper solution", linked above, once again might not be so easy to
-roll out, because (surprise /s):
-
-- fence lock and fence context lock are shared, for example in
-  sync_file.
-- Some parties call dma_fence_timestamp() from a fence callback,
-  thereby deadlocking because the fence callbacks are called with the
-  lock held. I guess these we *might* be able to port to just
-  ktime_get().
-- Users have ossified the API, most notably i915. It could be that
-  removal of the TIMESTAMP bit would have to be reverted should i915
-  regress.
-
-
-So same story as always. The toughest nut to crack for a cleaner
-solution would be sync_file, which doesn't use inline_lock right now,
-therefore is condemned to a manual test_bit().
-
-I currently am inclined to think that dma_fence_timestamp() should work
-with manual barriers for now, then the broken users be ported, and then
-one day dma_fence_timestamp() can be locked. Maybe together with the
-signaled-bit, depending on how our discussions there unfold.
-
-
-Clear now?
-
-P.
