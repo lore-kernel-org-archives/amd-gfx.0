@@ -2,47 +2,47 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABF02606A33B
-	for <amd-gfx@archiver.kernel.org>; Tue,  1 Dec 2026 13:44:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05DEC606A337
+	for <amd-gfx@archiver.kernel.org>; Tue,  1 Dec 2026 14:09:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=lDXBOTyZ
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=kiyT0Oxd
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4404710F8BE;
-	Tue,  1 Dec 2026 13:44:02 +0000 (UTC)
-Received: from SA9PR02CU001.outbound.protection.outlook.com
- (mail-southcentralusazon11013045.outbound.protection.outlook.com
- [40.93.196.45])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D9F6510F8BE;
- Tue,  1 Dec 2026 13:43:55 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 95BDA10E306;
+	Tue,  1 Dec 2026 14:09:36 +0000 (UTC)
+Received: from BYAPR05CU005.outbound.protection.outlook.com
+ (mail-westusazon11010009.outbound.protection.outlook.com [52.101.85.9])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8F55510E306;
+ Tue,  1 Dec 2026 14:09:30 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=V5m0O4UzU6/T+VV6e/nqDUe7erRL2oBBKh4nm/BQZ1hfzStQTtJspOmvUDU40bdn2WQXH7pAs/GjHCgIq7UxjtmJeeZaxoH7Kqu5VVOSWEWJXO2jSOCNo3AyPMd8pA2c7Ub19wxqy6JQYw7Avbrg2UFAsh3sMf9PTk+gaNURXMsHbMCeXMgrELEWQ8Ir7glbIzJfK6ZyiGupjYNVr921tswHBOrnrpZoh5oqTpr1LXcRLnKdm3wF2gr+NvjVk3pxeR2UIAjx3niQKcz9P6JhLHjDbT0/fEjSY0WHWGEN7wERqYJyedG04BbczJmOvDWdBj3jrY9ZP4EP5oqkxeIxxw==
+ b=iXo78s/8uJ7y/DYPGVmaaopO2pL9vD6rLThjVGUSMECFGrOeXJFrsMZdNcXEiiRcbWLbfY2BzbrYAYeq9uwELWqsCSv/LoMQFypW0ZOlMM0gkRq6zr06aIUvEuVboY2C1YYoDhgGqpB0LFZNCZALiUOA2JCoYqIiovcRJmEyX1EpQSMDE35JZNcUud6vQMLCii/mw2Fb15qKZhBZmATzE4WPZPWvyKCJEntc/r4gOF4DzhEbw6WFHOnOUdMBpZ0V14c5/n3DfXK5Gw7anPRKTTc++fWH9YS7MKH+GfY9GbiylnHxhHqa/BmK9hvMNqvbBe4RyVsxcuMdlTdK2ymZ5A==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=p8p9nPJMQ19ZgCNiy5n1R4hjuG2gdpx7RvL6UxrKqDY=;
- b=JFBpJUVgbHYujRKWuY/B7L3kPIDNnVo4wB5efCH9sO+MWd8c+UzFtuieJn6E8e9Qkft66tcdEM0/SManHv4ZIfxDA6v8sG5OyyUM3TilhOGY+/lbXT3Bc6H3APvnJs7LggqY7F7UoRL0hXBmbLHqlLRExka3nsALhvsvhlh08J7g0LpMyicTdLTeHByo8vm3qm7q8GioXSRtn+avD7kFA4ZyqHaeQ6rvx93phdebIkkA7yrui03cXWq/YvGsPLMoglerfTJJ6RJg04sDEHJ0NbAhgYonB/N+EB1lPYOJRNGT7O3xSGjXmH2g9sj2OR2Nxj3gMpH7S8uAvclCh5YmMQ==
+ bh=TNSgW1ViRvFKLE/23SiqFiQz964x2FX9qmeXfcSEL0k=;
+ b=r9mBUJspDls3wgZi4OOMIbbYa4xBhKCVZfFLsXR6z07pInFV0D5Kro/Jt033AJ+4qeZlzlqUJfSnpbARQsqk4YS9VxiWYuE7dfBCusaqG0h6l0gA+HPype3LMtWKcqZ/O/TrVv4lkM2lebjAmKRjjueL9gAlq7BKtHOWaxwtwgql7nkaV8oGdP7rhmeeRLm9/NR5dwfxhQ1nrCDExIMbW4LMhcLGXlbIRbxxlnTtAc7Xwr9Yy1e9BVIrObIHc4ynIFkyAucnTLXrUHdYziDx0KI82pcS/eL2SgjgCj+GY4deTM/A3EzJueptb3WL6Sn/ipGt09kGbfFHsiQAOgZmLw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
  header.d=amd.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=p8p9nPJMQ19ZgCNiy5n1R4hjuG2gdpx7RvL6UxrKqDY=;
- b=lDXBOTyZ1vksK4jhkeDokaZvSa44h3+b6LTUH575JD5FfktZjZpFccXwb0ulmBlTTdJHPOwMacYRStBzROC+rg28r/TMI7YHnJlHMFqD98i1Uu0IEfKMSERSolS4nGUBuAuHJ1lNIGE0Gd4oULREuJiWdHF97Ed72AE+3HZVIUA=
+ bh=TNSgW1ViRvFKLE/23SiqFiQz964x2FX9qmeXfcSEL0k=;
+ b=kiyT0OxdEdosuqClzsOtIaFBPWVxotOwnRv6r+N3gGE3exjGck10VrjnumNYliApiGjOUpM3RJK4J03nYeo/trxNmCSO3S/znf6WVQIRgIr6KLGOhwyFJNTPHl9cyS9cop55A4b1AUe9wEZwlREvf1TLDbBa/7GRDbCg7XKtLTQ=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=amd.com;
 Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
- by LV1PR12MB123218.namprd12.prod.outlook.com (2603:10b6:408:516::8)
+ by PH7PR12MB9221.namprd12.prod.outlook.com (2603:10b6:510:2e8::14)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
- 2026 13:43:52 +0000
+ 2026 14:09:25 +0000
 Received: from PH7PR12MB5685.namprd12.prod.outlook.com
  ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
  ([fe80::ce69:cfae:774d:a65c%3]) with mapi id 15.21.0662.007; Tue, 1 Dec 2026
- 13:43:52 +0000
-Message-ID: <1970f922-e15d-4982-acc4-2b3f09cf0ecb@amd.com>
-Date: Tue, 1 Dec 2026 14:43:45 +0100
+ 14:09:25 +0000
+Message-ID: <10b66979-1e30-4e01-97fd-72b62fc23b0c@amd.com>
+Date: Tue, 1 Dec 2026 15:09:18 +0100
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/3] dma-buf: dma-fence: Fix timestamp misordering
+Subject: Re: [PATCH v2 2/3] drm/sched: Prevent overwrite of non-existing
+ timestamp
 To: Philipp Stanner <phasta@kernel.org>,
  Sumit Semwal <sumit.semwal@linaro.org>,
  Alex Deucher <alexander.deucher@amd.com>, David Airlie <airlied@gmail.com>,
@@ -61,79 +61,79 @@ Cc: linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org,
  linux-kernel@vger.kernel.org, amd-gfx@lists.freedesktop.org,
  stable@vger.kernel.org
 References: <20261201091712.716354-2-phasta@kernel.org>
- <20261201091712.716354-3-phasta@kernel.org>
+ <20261201091712.716354-4-phasta@kernel.org>
 Content-Language: en-US
 From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-In-Reply-To: <20261201091712.716354-3-phasta@kernel.org>
+In-Reply-To: <20261201091712.716354-4-phasta@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: FR4P281CA0062.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:ce::19) To PH7PR12MB5685.namprd12.prod.outlook.com
+X-ClientProxiedBy: FR4P281CA0255.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:f5::18) To PH7PR12MB5685.namprd12.prod.outlook.com
  (2603:10b6:510:13c::22)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|LV1PR12MB123218:EE_
-X-MS-Office365-Filtering-Correlation-Id: c1a4afab-7613-4823-ff34-08df4fb122dc
+X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|PH7PR12MB9221:EE_
+X-MS-Office365-Filtering-Correlation-Id: 7f4b3bda-dc26-48b4-2d97-08df4fb4b42f
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|23010399003|1800799024|376014|7416014|921020|22082099003|18002099003|10067099003|56012099006|261028144727099003|261021123027099003|261026121527099003|261102123227099003|261026140227099003|261021121427099003|261022075727099003|261022105027099003|261009223027099003|11063799006|5023799004|4143699003;
-X-Microsoft-Antispam-Message-Info: AH5AgSNetlssXuerAItU1QpTRqqZNfdlz68X/ttZyvCm4iL4YQAPvxaqpCEtGU91l/DhMilAKg/fygZCSR6NpmYgGOGwqnEAn3C8FpUHVaGmxZwR2QbxBI0nF7CYPJFu3tkgloOhgfBnzMGfWJtg1OlbI/NSvrrkbDNtVQEr/Yr1aoluLzj5G53kmNUEBYygpq/ZzzPncU2HA24enh9vKrwsclqm/Blz10IbxyBdHOA2Vr0LGJBJYBp/ZeFu4i71L1NDSytHNfkWrz3GKM82KBmB6XsqUd82vtPvJO4OaCGU0Gv/L3BsXwMn0tmJG3udaQEubejV99PuI5bYb96h4MmiO+zWwSEo13ESk2jQSiFp7QY1O99OF7TuKkHJGzbEo0Oy1/yE3AJHNcfEo8VovYNAGxzz9YyQDUwm2/4wWlO2HZAdZ/bKTJyLjLCpvPxipGp32/yyGSPSgfqo+OE8o7o21psN7xSigLueN1YN/NG+iiVnPIXJLJnF/ac3TLYfHeVI5Z4bCGNu1GiUAvM/KlI9wvlUyXZHOEkB3Y7HYpasrrYkNQhhxFG0o+iGMJhRHFZQ4w2CE6BS/q1TzOe3NuK8iHsM1AgC6nel2r3TOTcI6SEiB9EDyEqUcxvyuSvQuAzMRA5zsJPB680P3P7DV2FbvyADalIflokwBlfxpPm0E7KjVrUtrP67PS2vr+iP1qbuXbVY+BimofQvH4A3dQ==
+ ARA:13230040|366016|1800799024|376014|7416014|23010399003|22082099003|921020|10067099003|56012099006|261026121527099003|261026140227099003|261028144727099003|261022105027099003|261022075727099003|261021123027099003|261021121427099003|261102123227099003|261009223027099003|5023799004|11063799006|4143699003|18002099003;
+X-Microsoft-Antispam-Message-Info: SWMZbBYRWgWciPj54OfYgbi396Y8f6ZRU83xiQB7mzkcghtnZov/SCKeuTKD9AiUtPZyOYBs0JtJaN1DbZ/BgPg6jaVNMlN8i6/tKmkRxCaJTYxzm/zueHUdeW9at5QdnWpdAL0UyJ8UuI4+ZE7nNj93YwAjXJVkKEvQoDQfElpcshNLNVvd3lehFPlr927mAhcb3GTYt487R/ZQhDGVWoAmKMTtBlO1m5HfI3AtmbwngiGJIYRlWCylfamcENID2qnR3b+K6njgLG77j7FCLcl/7jvpXDE3FnMzE4mJQnYYtbF8a+muM7W82bsvMQf8aPTDbtnm3Rl2QIZouYKp2Xdf8fu+YPP/Lu5zboUYPd/6uETuw8WZ1HXIilcBOt+nsHC7tOuUV3nLlpx28pS9eW/sif9Afs7lAnctHe5dB10xi2N9MNKeT6HKxLG03RpUPZ0r5fHG/4Z9eL5/dzHIWmBtA8cXTJYgJ+9QmJX7WYsWOMdMzyNxnkc9ukqk/sN7xmCl5lC6mDGxsH9TiczNWcLqxobUPcHLWbUxwaeyNxaLVMwbI09dizVUrvw7+I8YiQui885t2PKTpFzFjSwSO+RGoFYajHa4PCa1ZFj1bZOQgt/0IPdO+XGo+1+TKSx6+ugXwZx+eTP51VyS2PiYGeCT3QQZs/zqM2DuD49W0zZH1CZnjdGS2TPrbl+UDE+CcC7Ab70u6FM/QU7euR2W+w==
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:PH7PR12MB5685.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(921020)(22082099003)(18002099003)(10067099003)(56012099006)(261028144727099003)(261021123027099003)(261026121527099003)(261102123227099003)(261026140227099003)(261021121427099003)(261022075727099003)(261022105027099003)(261009223027099003)(11063799006)(5023799004)(4143699003);
+ SFS:(13230040)(366016)(1800799024)(376014)(7416014)(23010399003)(22082099003)(921020)(10067099003)(56012099006)(261026121527099003)(261026140227099003)(261028144727099003)(261022105027099003)(261022075727099003)(261021123027099003)(261021121427099003)(261102123227099003)(261009223027099003)(5023799004)(11063799006)(4143699003)(18002099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?TjlWWmdHa1Y2bEluazdhVTRHOE40TUs3RXZSYUlJZlNXVCtYNlZ1RzQyeEZZ?=
- =?utf-8?B?ZitWdGtvcSt3KzlWYkgrckRIbFJ4U1V0R0xFdGpadUx6VEVwU3pzMzltaVZu?=
- =?utf-8?B?L2d4Q21qcFBqdTRLQ3llUjFmMjF2VFdOanprcnVWTHE3aWpPL2o5a1A3OWQ2?=
- =?utf-8?B?S0xoRHBjV1YyMjlINWZLSjRUbXpZS05wbmRBSDlZOTBUV3hGemVxYVhLeC9a?=
- =?utf-8?B?bmlHWFFiQytoelgwcVUwaWx5RnRlcDJqdlZnOHpoWi9pSWYxSHNSZEFsRTZK?=
- =?utf-8?B?NXNsb1h3bGNXcjdoamVmZURqait5aytCYXc1SGJ2dlFGWkFNSnY3bnhnbkhP?=
- =?utf-8?B?YTE5MFE3ZW5OdzNyZVZ0TG9QUGt0Nld4TVJCVGd2WkhpdE5UUks5S1dsTzhr?=
- =?utf-8?B?NEVCRlQrb3RtbFFTUXB1WE85S1NHTzZycVdzZjVsTXdFZHlQT01zSDRMdTNV?=
- =?utf-8?B?R2d3MGFJY0g1a1NCRzBmU21DeEl3ZTdGSFliZmZhZXFVaGl5Vk1NYy83cGVR?=
- =?utf-8?B?WXRZK0xRV2VEYnJkdUNleXFveEUyV09ENHVxeHRkdUk5VWwvYTdNVUI2aitl?=
- =?utf-8?B?V1d6NUJTMkp6UkVpa2VITmJtbnAwSklPU2dCMHU3Mm0wT1RaMnVhbG9JNUly?=
- =?utf-8?B?RTZ3VGVRVTFHWXp6QWt0V09WSWxzVnJCVlU2bTFHTjFKM0NLYU9QbExQRXda?=
- =?utf-8?B?ZUNrNjcxaWN3bEtkL1VRNVhWNlE4YzdySU9seThqS2NVR0krMVk5VkN1UE5I?=
- =?utf-8?B?UFBJalhOZWJlelJjVVR3WVRHcXFvWlY5RDVudEpjcTVBQXY2bWFQak5sazVW?=
- =?utf-8?B?ZURiaTNMZ0NRSDI2MnRUbTZUZ0creVZzMWtJejc5YVVINFU4MGliWHp2ZUY0?=
- =?utf-8?B?KzJrZ2JycU5ZSGszNXlOTkxHQ25tL3ZReGQ5OWVoNUQyUmxQS3ZORFlVS0NX?=
- =?utf-8?B?SzVVelI1a0h4N2xuRUJVSEhtR3pvQmJ5U29xNjEwa0x2WDBnMk96SnYwNjk0?=
- =?utf-8?B?VFdvbmlxQkpPM21SbUN4Qk40NzhrR3ZmVnQ5R2k5YUxCY0lROHZEZE53YzB5?=
- =?utf-8?B?TXNqNWxqKy8yZGNIT0JYakVNZ1Nqcm5yQ3g2SHRNOTNGeWYvU2xyZC9OWVQz?=
- =?utf-8?B?Z055OU1jRzRrT0VyR1BRZDMyS1luQk44U1laaDJhMnJ0RERKUTJuUUNUM3cz?=
- =?utf-8?B?dGVaMmtGZ3UzU0hMZ1ZnTHN5cjNNYWpsQitaVWM3ZlpwbzhGVWFER0ZpQXVE?=
- =?utf-8?B?d3d2aEdPS3VLK2lGZ3FnYzZmdHoxL1pYcXd6c21ZVEVmV0d4akpxYlUzZGZP?=
- =?utf-8?B?azdFQzB1ZDc1MWUydlY5c1hmRXI4T040cFY4QWdwYlZMVDJFUEhlT0Zjajl6?=
- =?utf-8?B?RG96Nm1FejJTNEhxeGg5b2FYQlNQeCt1ZUU4MTZvdS9Pb1REVDFLeXhOcHdr?=
- =?utf-8?B?MXlvbzBweklkNGVsbkk2QzRmOUx4TVYwd3BPem9sTG9wUWJReFhqd1ZBUTIy?=
- =?utf-8?B?ZENoaTBYcG5yYURjSTV3L2RkVmFYR1ZySWZmWXo4ajFTMVpSUWRQaGJSZWhv?=
- =?utf-8?B?ZjNQeHZBSlpnV1dValIrTk1JZ0V1VHAzb2hmNld0N3lvd3RIZXNUdENWSnJ4?=
- =?utf-8?B?cE9YeS9KYkdGT29nSVBZN2FtVWE0d1ZnakRWMkR2NUZHSEZsZ0JQVG8yOVkx?=
- =?utf-8?B?VjNSQ1ppbEJOWlBuYURFME83RkIvUDVJMlNoaEJncEpMdDZqUTJtcGNEcElq?=
- =?utf-8?B?QzlTVTJPbGpKeG5zUGRGU1MzUDRiSHZCTnJNbGR5VXY3K2Q4bDUxYVdteVNP?=
- =?utf-8?B?RWZsRWIzMnFCMWhmaVY1bkdpc2Y2WUdoR1hUUy9acG5qUnJuRjRaZ0cyNTls?=
- =?utf-8?B?T2l4MnM5M0ltL1NVaXdyU0pVNXFhbHJwYndWdmJSSm0rZFNubENsNHkzbU5s?=
- =?utf-8?B?STJBcWsxTytRcnBCQXNHZlpmVDZoaWo3eEFSTUFCTjRFQ1RkMUtaejkweTZ6?=
- =?utf-8?B?dEtsTmd0SlRDMXlaYS9xTHpsRWN6em5STDh3a1BJd0dqN0V1dUJBUXM2cmdq?=
- =?utf-8?B?djBDTHJEanQzVFRRRit1QWlLemJhallLSHVvK3ZxNmF0R2JyMmNVS2FzMmZz?=
- =?utf-8?B?c3M4d0I2N2RBZmk4OXhrZ0U0R3dvRXQvdmIxQ0pHMlAySkhIUjBwalowN2tT?=
- =?utf-8?B?UkJqSi9SYXM2VEhTT3ZkMzhHcmxqcm1MUWU2OFVNY05oU2ZISHBkK0tCSk1F?=
- =?utf-8?B?aGM1bmJsR1NJK21QR29lSG9VOFYrMHUyUGZ1WHppcysxS0xQVkU1YTdtQTBK?=
- =?utf-8?Q?WTl7e/2KFDJUDtxtYR?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?SDEvaEk0ZldjMDFGMWlIVnZjOE5jclRnMi9jQlNpaHZJUU9GTFg5SDVHUW05?=
+ =?utf-8?B?Y2M2OE5PeWtYWGFqYVpsOEt5ZEd0S0l5U21aZGFVczBIZEY3VXpvUkc3cXBa?=
+ =?utf-8?B?Y2cwWFlreWhyNGlpTWZ4eHpIaWZvSTRQWGZMM1pwM1NUOXlFdGROMTRnRHBC?=
+ =?utf-8?B?SHo5aHRDWFNkQnJxVWRsWmhLZ29QSUVlQWVKWFZheU9sQ2xhT1pHcllmanAr?=
+ =?utf-8?B?Zktoa1JvaUc2djhiTXZiZ1V1Y3lPNlhHbEZ2TW5TWFg0V1U5SCtneUpLMEFa?=
+ =?utf-8?B?S1NDb2pkcUFMWVh6dnVWNkFvNk4vMzAzanlhVjhhY2t0cFJET2RBaHdzUlhj?=
+ =?utf-8?B?ZGtwN0VSOXNnMG0ralNJdXZRMmR3b1FUMXh4TWZlTXkwbnlTaGFmc1FBb3lj?=
+ =?utf-8?B?VGJ4U3BveDRWdU5pNFd1N1VieUNiNUlYVXpibGJJbG80b3FRU2lwditJQUlY?=
+ =?utf-8?B?K3NhQzhxOStmTXdPcC9vcEtyZjUxQ29ZWGZMUmQ2eHVDbUIxenZFa1RVRmtM?=
+ =?utf-8?B?cXVFczE2MDhxTjREN3Q0d1JNaWFRcjdVMFBhaVRkWGRxWURFVzRHblZWd0Fr?=
+ =?utf-8?B?Y2lTbThXaktVUTUyQ2o0YUlkWTUwazVpU2hJR2tzYVdSUjdWY2wzS0Qxd24r?=
+ =?utf-8?B?TFRodDQ4eGw5SnF0UzM3bmN3U2h4dzFzczlkajVWdUVDQVN0OURlRzRIcXFF?=
+ =?utf-8?B?amJyMDZmU2RMYWovdDZLV1lwYXhEQThvZzFSbFB4d1pUOENHY2M1ZERyRngy?=
+ =?utf-8?B?QUpRUkpuYXF3ME9sRTBYamV6WmkwTGo5UVdvVURvUE1WeUFWczJVSkNiOUlK?=
+ =?utf-8?B?elFBMW53SEpJWXYzZlRTcFlubVg2WjBaWmR2UkRXRkRRK0dseFdIV3FKS3Rt?=
+ =?utf-8?B?RVdrcElLZUJoN0JxYXlQSm5vdk5ROTBsd0J2MWpCZEN3eG04VjR5VlRHbERn?=
+ =?utf-8?B?V1ljV0V3VXNQSjFra1BrWG1ObTVIUnlNUXRKSDFXTTdtdXQ0M1JOaHh4VHNQ?=
+ =?utf-8?B?R2JPeW1rdlFxajhoNzVYT1hyYXA1bDl2VkRROVBTa2JEZi9aOTB6cVZlbUNa?=
+ =?utf-8?B?K1ora1EwVDhaRUhIc0FhYWh0ZWJnWFBudWk2M3RQdk8xMitkZ1BYMHUyWWJT?=
+ =?utf-8?B?NlQ2VVU0bjJ0MUpwR1pWUlhHMXk1Mi94bGE2Z2JDY1E0eTVjc0pnMS9IWC90?=
+ =?utf-8?B?RXlMeXpCaDFDVktwL2lCSWQ0L1Q1cjFseHBzRE1hMDQ4c25HaFQ5MHM4WDhh?=
+ =?utf-8?B?dHVScXo5SVFhS1FITVY4SGd5NGNudE9PZ3QrQy8xeW5PV3BRYitteXJkZVFL?=
+ =?utf-8?B?UFczMGJvbkdQTThOVkswQlhoSzV3UUZ5UXFYK3owMTQyazlTRTVtVE1ERHVW?=
+ =?utf-8?B?dU5XWHhoN2dnQS9kMFpnSW12MGlZUGlLMHN3RTRvVzdOZ0RlYU9JY0RHVUpr?=
+ =?utf-8?B?dnhRS2xxVyszV3FmK1JvRzU3L0RvdEY4SXBqNjR3K0lkcnBqWnNCa0o0OGYr?=
+ =?utf-8?B?aGJSUTZMcnJVZU1FOHNWdk5XTDd6OHMvVzYwclB5RGpaZEJLTVhoNWo2NW1S?=
+ =?utf-8?B?UlNRbTgxVkVjYWxqekJDQVU0VXRvS0tFemNvajJkRTR1aGFjTmtWd0lqakNW?=
+ =?utf-8?B?TUpwZmtLc21HNVNsS2JIOGZrU1pZN2pRajlFWUQ1d3VFeS9GRjJOTTJLVEUv?=
+ =?utf-8?B?bytCdFpIb2QrZ0JPanR1SldOYnkyZXdYZjlmRi9xNkVKRndBenlwd3RIYjZG?=
+ =?utf-8?B?NDd2c0d3SEJZWXFab2dGV3RTQzlpWlp6QXBWcCszZHNiNis2Zm9mYmlaSVpS?=
+ =?utf-8?B?MlZGbENLRmxwUmF6WXdtNGI0Z1drS3pMUWRxUDBDNHVqWjRvKzRuZjZjcWVl?=
+ =?utf-8?B?ZlFtdkZIRmMrSXA5aVkzK0xFQk03MWxjaUZjdmZzRk9IUXZ1cVcyUHloMi9V?=
+ =?utf-8?B?SUczRWtva0tvR3kvM1ZWNWJpZzNhajBWb3EvZXAyRjByQlRiNWw1WEE3RjZX?=
+ =?utf-8?B?ODdLREdZcCtwWVBWMVhoeHJaRjl0QnNJOGUydlM4cXZ4RjFrV2tKcjV2ZXJi?=
+ =?utf-8?B?eWtOcklEWk4zaVU5R0NNS0ZFeTNFTmlBMVFZWFd3Vm9XVXhBYUF4bDc0TEo3?=
+ =?utf-8?B?WUVzdmdJMkV2U0pwL05hU1RKNnhpSmphek55Yk14K2U0UzIrcHQydFYwMVJz?=
+ =?utf-8?B?REZCa3ZlWEFhKzFWb2JMdzlXZDNVZlNXMElQejdjVXdYQkVTNUwvZFJlZ1VQ?=
+ =?utf-8?B?RWpIemFEcmdNUWcrd25IUGtuWTRqbEszWFVMWUZvRTQ2YTJhWk9LVzNsUVFx?=
+ =?utf-8?Q?iSMRoE00Kld4TbdNwW?=
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: c1a4afab-7613-4823-ff34-08df4fb122dc
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7f4b3bda-dc26-48b4-2d97-08df4fb4b42f
 X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 13:43:52.4914 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 14:09:24.8151 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: mZuUJdtd1ASWm/FYfAoe8y9r9IN4OhzMx8ZUcxHV28HYUbaQV17K7hUCS0AERns3
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV1PR12MB123218
+X-MS-Exchange-CrossTenant-UserPrincipalName: 4ZZR0IamgFS36E0f0f0FBz4JxqS64lMnYzDeiyHVNPoEm5tebDbKYtp9tHJu/WpE
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB9221
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -152,70 +152,67 @@ X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+
+
 On 12/1/26 10:17, Philipp Stanner wrote:
-> fence timestamps can be written and read without any memory ordering
-> since, presumably, forever. This can cause real bugs for parties whose
-> algorithms depend on valid timestamp values.
+> dma_fence timestamps could so far be written and read without any memory
+> ordering, a bug that presumably got overlooked because x86 is strongly
+> ordered. On more weakly ordered architectures, however, bugs could arise
+> at any moment since this is UB.
 > 
 > The current misordering allows for the bit DMA_FENCE_FLAG_TIMESTAMP_BIT
 > to be read as true before the union containing the timestamp actually
-> gets the timestamp set. Thus, a reader could interpret the list-head in
-> the union as a timestamp value by accident.
+> has the timestamp set.
+
+That is unproblematic as far as I can see.
+
 > 
-> So currently, both direct users of dma_fence_timestamp() and parties
-> that check the flag DMA_FENCE_FLAG_TIMESTAMP_BIT manually rely on UB,
-> which is especially likely to produce bugs on weakly ordered
-> architectures.
+> drm_sched currently (sort of illegally) overwrites a fence's timestamp.
+> To do that somewhat safely, you have to wait for the timestamp to be
+> present, otherwise you overwrite another member of the union whose
+> memory the timestamp shares.
+
+That here is the real problem, but is that actually possible?
+
 > 
-> Fix the problem for now by adding appropriate memory barriers to ensure
-> ordering.
+> Ensure correct ordering in the scheduler's timestamp evaluation through
+> test_bit_acquire().
 > 
 > Cc: stable@vger.kernel.org
-> Fixes: 76250f2b743b ("dma-buf/fence: Avoid use of uninitialised timestamp")
+> Fixes: f7fe64ad0f22 ("drm/sched: Split free_job into own work item")
 > Signed-off-by: Philipp Stanner <phasta@kernel.org>
+> Reviewed-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
 
 Reviewed-by: Christian König <christian.koenig@amd.com>
 
 > ---
->  drivers/dma-buf/dma-fence.c | 9 +++++++++
->  include/linux/dma-fence.h   | 6 +++++-
->  2 files changed, 14 insertions(+), 1 deletion(-)
+>  drivers/gpu/drm/scheduler/sched_main.c | 15 +++++++++++++--
+>  1 file changed, 13 insertions(+), 2 deletions(-)
 > 
-> diff --git a/drivers/dma-buf/dma-fence.c b/drivers/dma-buf/dma-fence.c
-> index bd58688b81a7..ccb8258690f7 100644
-> --- a/drivers/dma-buf/dma-fence.c
-> +++ b/drivers/dma-buf/dma-fence.c
-> @@ -378,6 +378,15 @@ void dma_fence_signal_timestamp_locked(struct dma_fence *fence,
->  	list_replace(&fence->cb_list, &cb_list);
->  
->  	fence->timestamp = timestamp;
-> +	/*
-> +	 * TODO:
-> +	 * This is a (temporary?) fix to prevent misordering until we can
-> +	 * completely remove the TIMESTAMP bit.
-> +	 *
-> +	 * The counterpart of this barrier is the test_bit_acquire() in
-> +	 * dma_fence_timestamp().
-> +	 */
-> +	smp_mb__before_atomic();
->  	set_bit(DMA_FENCE_FLAG_TIMESTAMP_BIT, &fence->flags);
->  
->  	list_for_each_entry_safe(cur, tmp, &cb_list, node) {
-> diff --git a/include/linux/dma-fence.h b/include/linux/dma-fence.h
-> index 64330bf52561..fcfdf302f1d9 100644
-> --- a/include/linux/dma-fence.h
-> +++ b/include/linux/dma-fence.h
-> @@ -718,7 +718,11 @@ static inline ktime_t dma_fence_timestamp(struct dma_fence *fence)
->  	if (WARN_ON(!test_bit(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags)))
->  		return ktime_get();
->  
-> -	while (!test_bit(DMA_FENCE_FLAG_TIMESTAMP_BIT, &fence->flags))
-> +	/*
-> +	 * The test_bit_acquire() calls order against the
-> +	 * smp_mb__before_atomic() in dma_fence_signal_timestamp_locked().
-> +	 */
-> +	while (!test_bit_acquire(DMA_FENCE_FLAG_TIMESTAMP_BIT, &fence->flags))
->  		cpu_relax();
->  
->  	return fence->timestamp;
+> diff --git a/drivers/gpu/drm/scheduler/sched_main.c b/drivers/gpu/drm/scheduler/sched_main.c
+> index 99252674e266..1a40a3549d7a 100644
+> --- a/drivers/gpu/drm/scheduler/sched_main.c
+> +++ b/drivers/gpu/drm/scheduler/sched_main.c
+> @@ -928,8 +928,19 @@ drm_sched_get_finished_job(struct drm_gpu_scheduler *sched)
+>  		next = list_first_entry_or_null(&sched->pending_list,
+>  						typeof(*next), list);
+>  		if (next) {
+> -			/* make the scheduled timestamp more accurate */
+> -			if (test_bit(DMA_FENCE_FLAG_TIMESTAMP_BIT,
+> +			/* Make the scheduled timestamp more accurate.
+> +			 *
+> +			 * TODO:
+> +			 * Stop overwriting a fence's timestamp.
+> +			 *
+> +			 * test_bit_acquire() ensures ordering so that only
+> +			 * timestamps that are actually present already get
+> +			 * overwritten (timestamp is a union).
+> +			 *
+> +			 * The counter-part of the barrier is located in
+> +			 * dma_fence_signal_timestamp_locked().
+> +			 */
+> +			if (test_bit_acquire(DMA_FENCE_FLAG_TIMESTAMP_BIT,
+>  				     &next->s_fence->scheduled.flags))
+>  				next->s_fence->scheduled.timestamp =
+>  					dma_fence_timestamp(&job->s_fence->finished);
 
