@@ -2,39 +2,40 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6383606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED319606A325
 	for <amd-gfx@archiver.kernel.org>; Tue,  1 Dec 2026 10:40:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=QenT4J1T
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=iO7C/Sf9
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5245810F79C;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 942FF10F79E;
 	Tue,  1 Dec 2026 10:40:04 +0000 (UTC)
 Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 101FA10F79E
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B0C8010F7A0
  for <amd-gfx@lists.freedesktop.org>; Tue,  1 Dec 2026 10:39:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com; 
  s=20170329;
  h=Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:
  Date:Subject:Cc:To:From:From:Reply-To;
- bh=NVa2ltrVm7xtr4C454lxq2e0a0cfXH4Sf2tRgZu8GBI=; t=1796121597; x=2111481597; 
- b=QenT4J1TQdz8u+BG72aRGNi56ptwjIG2m83B2AzHvEZlnjCyeeI0XZMUY596V3Tn8mimPoWqlZr
- zS1yCQ6/qmJaA2nOsr/s9nvRYNhrFZaX3PL9wq6yDGqYncbm6b7wWKmGHh/yDDeu0ASuoNDzE2se/
- 9uYato8OudaOIZ8OONRXLB0oDlgnUQ5752mksTwzUhoikTnH3l5lhdAwn5njJh3nNA4KaAEPdK58y
- e+agn6eehgHrilH0iRpR8sM1dRE+fkECPrgOisoRaMRapCbK/4sCisL4QsgV1Pgqex4nPCY+YP3Dg
- Bf0q8F0/54LnneGdEEr144Cb2PRmPXDDj2HA==;
+ bh=aDSHdHiESAzsi56vsXG4M0wXGwjQDGmrwNHJI+IEoZs=; t=1796121598; x=2111481598; 
+ b=iO7C/Sf9Lb76CWwLqXt7s47zG6kQwhQyWIFghIpKe+HWuo6rSxc3pcxWXiktP6rWfFUMWfNoH38
+ ULmj+zNTA28rhv4N0vSpbMegc588fHblmxz2IxXOZfUzh3ve6d37/alMhGUIA3VhZEdznSUPtpWGO
+ dPgRA82KtEQQgWZtQN9fJW7uRa039SZVyrYUilF8mKcJWjOw6K0h/axaZhuP1pO1/hMrXLKoymSsq
+ KYEwG2ROl72YgKgJPc9t/vGRaSpUA8FfoP1FtOhlk7SqCBU+iORZnC68kdf5sRAaF+Zh5ytvTUbSZ
+ JZbolJnCM5Or61PsT1kg3sUSpDjyS+vfRW7g==;
 Received: from [81.79.79.1] (helo=localhost)
  by fanzine2.igalia.com with esmtpsa 
  (Cipher TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
- id 1xYLHA-00000000bCh-2grh; Tue, 01 Dec 2026 11:39:56 +0100
+ id 1xYLHB-00000000bCo-1GVF; Tue, 01 Dec 2026 11:39:57 +0100
 From: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
 To: amd-gfx@lists.freedesktop.org
 Cc: kernel-dev@igalia.com, Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
  Alex Deucher <alexander.deucher@amd.com>,
  =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
  =?UTF-8?q?Timur=20Krist=C3=B3f?= <timur.kristof@gmail.com>
-Subject: [RFC v2 3/4] drm/amdgpu: Unconfuse amdgpu_ring_init()
-Date: Tue,  1 Dec 2026 10:39:52 +0000
-Message-ID: <20261201103953.74817-4-tvrtko.ursulin@igalia.com>
+Subject: [RFC v2 4/4] drm/amdgpu: Use high priority scheduler workqueue for
+ high priority rings
+Date: Tue,  1 Dec 2026 10:39:53 +0000
+Message-ID: <20261201103953.74817-5-tvrtko.ursulin@igalia.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261201103953.74817-1-tvrtko.ursulin@igalia.com>
 References: <20261201103953.74817-1-tvrtko.ursulin@igalia.com>
@@ -59,100 +60,97 @@ X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Ever since amdgpu was first added in commit
-d38ceaf99ed0 ("drm/amdgpu: add core driver (v4)")
-amdgpu_ring_init() was doing a subset of initialization steps based on
-the ring->adev being NULL or not.
+Back when DRM scheduler was kthread based the submission threads were
+using SCHED_FIFO to minimize the delays in feeding the GPU. This was lost
+with the conversion to workqueues but has recently been shown on other
+drivers (panthor, xe) that modern userspace can still suffer severe
+submission latencies under CPU load.
 
-I am not sure what was the situation back then, but certainly in todays
-code base I cannot see that any caller sets ring->adev to something before
-calling amdgpu_ring_init(). Furthermore, I do not see how that would be
-safe and sensible because it would leak objects which were already
-initialized.
+Lets convert amdgpu to use own workqueues and make the high priority rings
+use WQ_HIGHPRI while at it.
 
-Lets just remove this special case and as a bonus only "publish" the ring
-to global struct amdgpu_device once it has been successfully constructed.
+This is not expected to be a significant latency improvement, but it paves
+the way to start using WQ_RT which is queued for 7.5. At that point we can
+switch to using it with a single line patch and bring submission latencies
+under CPU load back to what they were in the past.
 
 Signed-off-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-References: d38ceaf99ed0 ("drm/amdgpu: add core driver (v4)")
+References: a6149f039369 ("drm/sched: Convert drm scheduler to use a work queue rather than kthread")
+References: https://gitlab.freedesktop.org/panfrost/linux/-/work_items/49
+References: https://lore.kernel.org/dri-devel/20261104095225.32654-1-tvrtko.ursulin@igalia.com/
+References: https://lore.kernel.org/dri-devel/5582fb8a609eb8a2348811ecb6f539a7@kernel.org/
 Cc: Alex Deucher <alexander.deucher@amd.com>
 Cc: Christian König <christian.koenig@amd.com>
-Cc: Alex Deucher <alexander.deucher@amd.com>
 Cc: Timur Kristóf <timur.kristof@gmail.com>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c | 30 ++++++++++--------------
- 1 file changed, 13 insertions(+), 17 deletions(-)
+v2:
+ * Free the workqueue if it has been allocated.
+---
+ drivers/gpu/drm/amd/amdgpu/amdgpu_device.c |  1 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c  |  3 +++
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c   | 10 ++++++++++
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h   |  1 +
+ 4 files changed, 15 insertions(+)
 
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
+index d0b08d2daea2..7638e4230307 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
+@@ -2367,6 +2367,7 @@ static int amdgpu_device_init_schedulers(struct amdgpu_device *adev)
+ 		args.credit_limit = ring->num_hw_submission;
+ 		args.score = ring->sched_score;
+ 		args.name = ring->name;
++		args.submit_wq = ring->sched_wq;
+ 
+ 		r = drm_sched_init(&ring->sched, &args);
+ 		if (r) {
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c
+index a16bda03a13a..c406b759db28 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c
+@@ -601,6 +601,9 @@ void amdgpu_fence_driver_fini_ring(struct amdgpu_ring *ring)
+ 	if (ring->sched.ops)
+ 		drm_sched_fini(&ring->sched);
+ 
++	if (ring->sched_wq)
++		destroy_workqueue(ring->sched_wq);
++
+ 	for (i = 0; i <= ring->fence_drv.num_fences_mask; ++i)
+ 		dma_fence_put(ring->fence_drv.fences[i]);
+ 	kfree(ring->fence_drv.fences);
 diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
-index 2a2b4c39c289..f82352078646 100644
+index f82352078646..69b5b1c47d03 100644
 --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
 +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
-@@ -217,6 +217,9 @@ int amdgpu_ring_init(struct amdgpu_device *adev, struct amdgpu_ring *ring,
- 	unsigned int max_ibs_dw;
- 	int r;
- 
-+	if (adev->num_rings >= AMDGPU_MAX_RINGS)
-+		return -EINVAL;
+@@ -360,6 +360,16 @@ int amdgpu_ring_init(struct amdgpu_device *adev, struct amdgpu_ring *ring,
+ 	if (!ring->no_scheduler && ring->funcs->type < AMDGPU_HW_IP_NUM) {
+ 		struct amdgpu_sched *gpu_sched =
+ 			&adev->gpu_sched[ring->funcs->type][hw_prio];
++		unsigned int flags = WQ_MEM_RECLAIM;
 +
- 	/* Set the hw submission limit higher for KIQ because
- 	 * it's used for a number of gfx/compute tasks by both
- 	 * KFD and KGD which may have outstanding fences and
-@@ -230,21 +233,13 @@ int amdgpu_ring_init(struct amdgpu_device *adev, struct amdgpu_ring *ring,
- 	else if (ring == &adev->sdma.instance[0].page)
- 		sched_hw_submission = 256;
++		if (hw_prio > AMDGPU_RING_PRIO_DEFAULT)
++			flags |= WQ_HIGHPRI;
++
++		ring->sched_wq = alloc_ordered_workqueue(ring->name, flags);
++		if (!ring->sched_wq) {
++			r = -ENOMEM;
++			goto err;
++		}
  
--	if (ring->adev == NULL) {
--		if (adev->num_rings >= AMDGPU_MAX_RINGS)
--			return -EINVAL;
-+	ring->adev = adev;
-+	ring->num_hw_submission = sched_hw_submission;
-+	ring->sched_score = sched_score;
- 
--		ring->adev = adev;
--		ring->num_hw_submission = sched_hw_submission;
--		ring->sched_score = sched_score;
--
--		ring->idx = adev->num_rings++;
--		adev->rings[ring->idx] = ring;
--
--		r = amdgpu_fence_driver_init_ring(ring);
--		if (r)
--			return r;
--	}
-+	r = amdgpu_fence_driver_init_ring(ring);
-+	if (r)
-+		return r;
- 
- 	ring->rptr_offs = AMDGPU_RING_WB_INVALID;
- 	ring->wptr_offs = AMDGPU_RING_WB_INVALID;
-@@ -369,6 +364,9 @@ int amdgpu_ring_init(struct amdgpu_device *adev, struct amdgpu_ring *ring,
  		gpu_sched->sched[gpu_sched->num_scheds++] = &ring->sched;
  	}
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h
+index 9e9565b0e286..6eed8e63d513 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h
+@@ -309,6 +309,7 @@ struct amdgpu_ring {
+ 	struct amdgpu_fence_driver	fence_drv;
+ 	struct drm_gpu_scheduler	sched;
  
-+	ring->idx = adev->num_rings++;
-+	adev->rings[ring->idx] = ring;
-+
- 	return 0;
- 
- err:
-@@ -386,8 +384,7 @@ int amdgpu_ring_init(struct amdgpu_device *adev, struct amdgpu_ring *ring,
- void amdgpu_ring_fini(struct amdgpu_ring *ring)
- {
- 
--	/* Not to finish a ring which is not initialized */
--	if (!(ring->adev) || !(ring->adev->rings[ring->idx]))
-+	if (!ring->adev)
- 		return;
- 
- 	ring->sched.ready = false;
-@@ -417,7 +414,6 @@ void amdgpu_ring_fini(struct amdgpu_ring *ring)
- 	dma_fence_put(ring->vmid_wait);
- 	ring->vmid_wait = NULL;
- 	ring->me = 0;
--	ring->adev->rings[ring->idx] = NULL;
- 	ring->adev = NULL;
- }
- 
++	struct workqueue_struct	*sched_wq;
+ 	struct amdgpu_bo	*ring_obj;
+ 	uint32_t		*ring;
+ 	/* backups for resets */
 -- 
 2.56.0
 
