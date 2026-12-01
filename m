@@ -2,42 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4190606A31A
-	for <amd-gfx@archiver.kernel.org>; Tue,  1 Dec 2026 20:26:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 363EF606A31A
+	for <amd-gfx@archiver.kernel.org>; Tue,  1 Dec 2026 20:26:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=kX5jmurg
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Gn/WYEl4
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6F18B10E3E0;
-	Tue,  1 Dec 2026 20:26:51 +0000 (UTC)
-Received: from BL0PR03CU003.outbound.protection.outlook.com
- (mail-eastusazon11012057.outbound.protection.outlook.com [52.101.53.57])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0B44D10FCD5
- for <amd-gfx@lists.freedesktop.org>; Tue,  1 Dec 2026 20:26:45 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id C69FF10FCA2;
+	Tue,  1 Dec 2026 20:26:53 +0000 (UTC)
+Received: from MW6PR02CU001.outbound.protection.outlook.com
+ (mail-westus2azon11012026.outbound.protection.outlook.com [52.101.48.26])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BCED910FCA2
+ for <amd-gfx@lists.freedesktop.org>; Tue,  1 Dec 2026 20:26:47 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=sRE7b0ScL6c5eDf1zg7bekm0O7uE1xtOmYQCrUc58jchdOpy36mnF/yIfd79VxBP3vUmRNmXlGJ7X3VrblS0iZARc9pC/QHCzeJJXchlDpYB88PLBH0isb/rxkAP4yYCOPcdQt06xhMRJdWlQs5gb3ciY/BAVw9/NJlWHSJnNjQez+52FEg4DhZAyRxxi5EnY+broNeH20U9XMpMtVrQFGKgb385648eSbSKo0Lpv6AYP/S+DTnHcGwZTgZnIcQ4+66gUnHb/JIC4NTQ4s+xv71n65tdE6dvKtsvt5Xjns1aNNsJSCYyOg2FyJgyLWSft9RyduD9tqx0GeJZG12Asg==
+ b=IpKOp7sIr1YlOQgMVBZcc575EXsCM51RkJr1d/LCGghVmpM46JDF3xnCqInyA1Z0w2qG1md2LB6TVjDeGskqhf9HaopyCqQ9A/l+4bNxo6HfS0IznxBgEo5QzfDEOs76sBUr3BXqbLrBIZqwwe/2C6/y/7Txxn1+/ErzstVnvSeGwecEC9OE4CkOjuoDl4WAxVPoMUbsrHIEuQjlQ6dJ9oXd1xVFcx17nG+9kTlGX40KK/DiIQ17+5zDT9IpEC/x9ITlmqI+GtMsmps/3g9YbBt9X+grQTiW4jfj+vmVpHkB14QiwZPd8+9K+7KgKJPQLt7cuDIVAYiqsUxxhZ5z5A==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=M3DJB7AZpTs2VW9k6841K4waGGZxA3vkQ5Sc4fvbl3A=;
- b=VR7IDZy8bQgO0ROd2tBMsfE1mtoT40ZOBL93UYUBYygIQkI1kCywgbf0WbfD7L7iltS98XtFYNigy5WYrTEVxr5oWsu85kTG2sd3R5/DN3dgJIWoISUoEYNsN/nnQrIV46Y5OAVtBZfPFQMY3IN2GGrOxtySoVGciu2wXouxuZUyv8AwFmyztZ0hqR9FThqKwDi7nmk+1tfd4nZIDUEj7iP8jhslU7NPGFb5ttEpK9EdU5MKQc6f50L7Wd8/BZcANMjxbts+nZgl8dNyva0CTb6G4WKpfSOOVaUHBQYVxVZG5z7yNlwk7r1ED43ihy4SHa52uGHpNSOL6OtQ+HdHCA==
+ bh=8RXN9v8tB6meQc6eEB/44pN9TK9eaBSv+zfXAQRHb0s=;
+ b=D2CHC2WVy18fcuCJ3tUZPJEGavA7/AHkt0FIpvb4WTenj6FvLqrj0jJpbg7axLYpPO6W2LtNtIhLgXjmbtGm3eUQiOOcrH+COUj+VlZIIdSKO2Hbx7r9SA3t5MjvoqLdLOkUuSqrePR8Zxi4ms1/g83cVwhj6uNPN8W3oT+0m2tylVqMGoiYeFvIQjVYTOwlvmfHRoVXhICXVITrvTkyX80t/2E6t6+dV32zaVn3/CFnep7P/dXa2nm8pTz8+IxftXRhWAqT/gJAOuB+6ul4v/+4tzEjQpxOrR3K6sxGb/4eV3Hazm3TUFiN5J9OQDrKGRfU5OjchQjcTYm9qWEwlg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=M3DJB7AZpTs2VW9k6841K4waGGZxA3vkQ5Sc4fvbl3A=;
- b=kX5jmurgrcNFpPkQb80/usjBZn/kKlfTEITwfDhcM7WWws0kynar5CAkQ7JhFQdmHgSM891QS9o38KLgU37uJ5S6qNWYpUJyqCtkl0HXx5ukPfyCY2IyrpD/7livZvn8OOw63iAEmHQ+1FiDPk4ZH8KF8MK/bYEZidoRjMd0hoU=
-Received: from DS1PR06CA0023.namprd06.prod.outlook.com (2603:10b6:8:23e::16)
- by SA1PR12MB7248.namprd12.prod.outlook.com (2603:10b6:806:2be::12) with
+ bh=8RXN9v8tB6meQc6eEB/44pN9TK9eaBSv+zfXAQRHb0s=;
+ b=Gn/WYEl4rB55NKM/veCwMQo9TXIcrGTgFvrwqN6PZjMMy9NB1IvCl1KOX3ECjKtpHA62r475tWUWUqPoHU8utyp4WY8/vulN7z0KIoLBYpIah+RBw3xYynaRQPEytbKSHQptM3+V6co9tQYwAmgYA2s3Hat6g1RGmoJ3Wrpa9Xc=
+Received: from DS1PR06CA0015.namprd06.prod.outlook.com (2603:10b6:8:23e::14)
+ by CH3PR12MB7523.namprd12.prod.outlook.com (2603:10b6:610:148::13) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Tue, 1 Dec
- 2026 20:26:32 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
+ 2026 20:26:40 +0000
 Received: from CH7PEPF0000001C.namprd21.prod.outlook.com
- (2603:10b6:8:23e:cafe::72) by DS1PR06CA0023.outlook.office365.com
- (2603:10b6:8:23e::16) with Microsoft SMTP Server (version=TLS1_3,
+ (2603:10b6:8:23e:cafe::2f) by DS1PR06CA0015.outlook.office365.com
+ (2603:10b6:8:23e::14) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Tue, 1
- Dec 2026 20:26:32 +0000
+ Dec 2026 20:26:40 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com;
  dkim=none (message not signed)
@@ -48,11 +48,11 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
 Received: from satlexmb07.amd.com (165.204.84.17) by
  CH7PEPF0000001C.mail.protection.outlook.com (10.167.244.171) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.0 via Frontend Transport; Tue, 1 Dec 2026 20:26:31 +0000
+ 15.21.688.0 via Frontend Transport; Tue, 1 Dec 2026 20:26:40 +0000
 Received: from georzhanmkm.amd.com (10.180.168.240) by satlexmb07.amd.com
  (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 1 Dec
- 2026 14:26:25 -0600
+ 2026 14:26:30 -0600
 From: George Zhang <george.zhang@amd.com>
 To: <amd-gfx@lists.freedesktop.org>
 CC: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
@@ -61,11 +61,11 @@ CC: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
  Zuo" <jerry.zuo@amd.com>, Dan Wheeler <daniel.wheeler@amd.com>, Ray Wu
  <Ray.Wu@amd.com>, Ivan Lipski <ivan.lipski@amd.com>, Alex Hung
  <alex.hung@amd.com>, James Lin <PingLei.Lin@amd.com>, Chenyu Chen
- <Chen-Yu.Chen@amd.com>, Alvin Lee <alvin.lee2@amd.com>, George Zhang
- <george.zhang@amd.com>
-Subject: [PATCH v2 08/30] drm/amd/display: Read max LSDMA BW from DMU
-Date: Tue, 1 Dec 2026 15:22:42 -0500
-Message-ID: <20261201202451.463794-10-george.zhang@amd.com>
+ <Chen-Yu.Chen@amd.com>, Tony Cheng <tony.cheng@amd.com>, Jun Lei
+ <jun.lei@amd.com>, George Zhang <george.zhang@amd.com>
+Subject: [PATCH v2 14/30] drm/amd/display: Program DSC on one stream in DC2
+Date: Tue, 1 Dec 2026 15:22:48 -0500
+Message-ID: <20261201202451.463794-16-george.zhang@amd.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261201202451.463794-2-george.zhang@amd.com>
 References: <20261201202451.463794-2-george.zhang@amd.com>
@@ -77,29 +77,29 @@ X-ClientProxiedBy: satlexmb07.amd.com (10.181.42.216) To satlexmb07.amd.com
  (10.181.42.216)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH7PEPF0000001C:EE_|SA1PR12MB7248:EE_
-X-MS-Office365-Filtering-Correlation-Id: a2a7bc78-504d-4476-60a7-08df4fe9632d
+X-MS-TrafficTypeDiagnostic: CH7PEPF0000001C:EE_|CH3PR12MB7523:EE_
+X-MS-Office365-Filtering-Correlation-Id: e78deb71-7952-4218-018c-08df4fe9683d
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|376014|36860700016|82310400026|1800799024|10067099003|56012099006|11063799006|261021121427099003|261102123227099003|18002099003|22082099003|261009223027099003|3023799007;
-X-Microsoft-Antispam-Message-Info: DPDB9fji/0guL16QDFBSQAZJKv0+DJu8BdRtI/bn/JikpOThi3Qs1SZNOGcjgHz8EQjbW7WXOKCmNwdqZCVuYps3fvLkZD8pLvUQ9+PGBfcU7oYj5wxWt+GJ9V6jdiDfV+/4nXk4SSERJ/lYwech4G0Ouq2E1yEy/WgRHlmln15fw/Te1C7acKPPyzm1uhTiG3p9DBpg9byQ6HXYtflBrOTLMxvMBYkpM3isavnlysdeL4gNnIIddD9hWJsh6+pYJp/eQ+eqEV8yQ4Pii8J43OUcDJw8e0UyWGkFnZkZ0KratIAsM0SVbd+ZJFppAdv02CJiFhG2T4+k0GnjbYY5DEIvCiNnMvsOmISepFYZt+QTOS8QOYZokD26QiEtG8hoNdjioYP1FgIf6SaXMmfXr99HMv1JSo5Yhr827IPOsSg9A6UbnSeYXwU3/Zji3ZhyU9hNASvUGHnMAFTAMufcgtZjaUtSyuiBZ2SguJGP9KkeqXuOJvESXF2k2DoYw6fgCnMnGraI4yRTXrVT4Jlk3iCbzFIxGStCTpM4Hec3qDshLzvXbifVG1iELvW+zySwrMVmAVlxwOOpBbiCuqev1nRU/rht43e0oFEotdTwmaBXDnHJOkWE0Blzmxy5ro50K+cLh/RevniaRe10CKwQTSGcagC0hVNidgKvavH9GmI=
+ ARA:13230040|36860700016|1800799024|376014|23010399003|82310400026|22082099003|56012099006|261028144727099003|261102123227099003|261021121427099003|261021123027099003|261026140227099003|261026121527099003|261022075727099003|261022105027099003|10067099003|261009223027099003|261009221227099003|11063799006|18002099003|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info: YOhpGi59un5jXv4BgUTSsXKHA8a4w71iL9I6x0bmYk0dkp5sdvOpF3EVgITtSM5+wBZsYJj1bqJ0yAxFyryJPs2JjbLQxz2S/Nb2xw9czl9esTAdrFDgRc5coQrtbQhU5ff3K4r/k2VUknshQCXQbTbGyd+tTJvdfW6Xm/FlOD+M46j2bxNgbWHRyWhXrqvvXmx0U4j7MLXhdQCE5n8lp80DqfyiiWgBPvcvS/vecWoaglWzIMEvGls6IIBWd0AVtjXjuWfqE54DJ1gONpNWR8aeAnEF9+eMcXIqycWKtvNh3ja2VPAUFKFd5Ka/jvz06qdaOwwzNl5J6fVz/hiVEAjqSpn+lgbHtbCc0tzpT7U2cjCfpIF1Z7u5R428ooU/ogoI7iHlIorvfDjO3zQEdL+N10r5L/q/nLXMqYbMDKtn3sUAnF6UVb6H2GqZsFWYtyi+xx1M43lpKDaq0178N2+b2IHhHyZ3k+g63HYZPJIS9o7OkzXOVERwRSCA8KyJCK8EJvGukRF+QfYPhjTSMB191zdA40Z+JE0t5kCjeaH6ZFnIo0zBIVHTm0cEos4oaWpCAv3oY6T6BsHJv/DD5pU3G5laA3Uvm5B6LpnnJlp1zJQYWxJFmqQ98PfDxfMkvozfp+SnjLMUtbhJI5SnUFyjv3sOVnqQUo7GEvzdYpQ=
 X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:satlexmb07.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(23010399003)(376014)(36860700016)(82310400026)(1800799024)(10067099003)(56012099006)(11063799006)(261021121427099003)(261102123227099003)(18002099003)(22082099003)(261009223027099003)(3023799007);
+ SFS:(13230040)(36860700016)(1800799024)(376014)(23010399003)(82310400026)(22082099003)(56012099006)(261028144727099003)(261102123227099003)(261021121427099003)(261021123027099003)(261026140227099003)(261026121527099003)(261022075727099003)(261022105027099003)(10067099003)(261009223027099003)(261009221227099003)(11063799006)(18002099003)(6133799003)(3023799007);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: 4mmNwpDJYxlwPh4neDMkMkzuv4QxvXWi8ZrA3PqWiNGtRCmnNAFB8U5+GMsLItTNo8ycBKJ0UHN3BOPEP2gEfHi7AfIrs6U3JHRZSQDDjKQx6v6GU88G+7c4GzPdJjsVyt5PZ113tpA0Hwu+SvRKEg3s+sj5gOKzvCQin3ocs1hjO0SLNKK/gC3OpHY8n608p8dynOJk07Pgu77Egnxixdz8nYO+GLctCTokP+yW1DGarRUJ/1vrNhZ/bVASRTIiKnnOyC6aKuNpLnZOZGwmyVor7R8xK+1X+eXsBNNMi2TK+U9nSQSTR5JOZoYsy6Z6GsQo6Q2MDi0pk3KNkoxwDdorl64v4YfAdWi6+h76nylg37GHRkggMdu1Jvb7ukxtEbi6OyFWR4rdEhgEOZlN1BBe8c4Vc2Ic/HWxdXdjRRtxW/UUaTo/YgtEfeIXTUVt
+X-MS-Exchange-AntiSpam-MessageData-0: OF+KONM4uXjC50VvWcuLj1yCuG0O8Ulu7+M87elMDlWsdmXSnd+ltWDTGHr4ZT0rF92reOPtki1+89uW3TgT1wKgEfYC7vHClO/WMXLtTn4DmXsSg+3+12CVnxIWWUvJrGO7x+WkQtc723Zn9JkGI/hQP4v0xj28J2PNU6gykezn885Zej/kbu6TQx+uykZyvR8yfV1xgreFCHj7zBbUyQA25Hgs5nuh2FOx+NmsJ3hCuEOnaEqUHardlZIhJsgagWBaAQmR+ZdA2sk6TtTf407vvMZv2w/c5Fb8sG1YaiJJxw7n1IyKqz6I2QNYQnzjj0nsAmstAPXlodxyP4Pd+KtL2xeZM7ER9fJ8wpXU5mzvuWdKbklUTI5qCQV2wc2KxsnSFGUoPnzAzst7JTM/B/b3m8STIn3TB6xtB0dbNhqyBuhLfe/j6PVPw+nNczgu
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 20:26:31.9244 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: a2a7bc78-504d-4476-60a7-08df4fe9632d
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 20:26:40.4156 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: e78deb71-7952-4218-018c-08df4fe9683d
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
  Helo=[satlexmb07.amd.com]
 X-MS-Exchange-CrossTenant-AuthSource: CH7PEPF0000001C.namprd21.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB7248
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB7523
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -117,31 +117,589 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Ivan Lipski <ivan.lipski@amd.com>
+From: Tony Cheng <tony.cheng@amd.com>
 
-[Why&How]
-We parse LSDMA bandwidth info from DMU, so we should set it to the SOC BB.
+[Why]
+The DC2 commit on dcn401 rejects every stream with DSC. A DSC display
+falls back to the error path.
 
-Cc: Alvin Lee <alvin.lee2@amd.com>
-Signed-off-by: Ivan Lipski <ivan.lipski@amd.com>
+[How]
+Accept a stream with DSC when each OPP head has a DSC and the pixel
+clock is above 48 MHz. At 48 MHz or less, DC1 keeps DSCCLK on the
+reference clock, and the commit does not emit that path. A stream
+without DSC must have no DSC on its OPP heads. Split the timing flag
+check into one check for interlace and one check for stereo.
+
+The commit programs DSC as link_set_dsc_on_stream does, after the OTG
+output mux and before the link enable. For each OPP head it sets the
+DSCCLK DTO, the DSC config and the DSC enable. Then it sets the OPTC
+DSC config on the OTG master. The front end programs DSC again after
+the OPP format, as dcn32_update_dsc_on_stream does from
+dcn401_update_odm. The stream off disables the OPTC DSC config after
+the link disable. Then, for each OPP head, it disconnects and
+disables the DSC and sets DSCCLK to the reference clock.
+
+The update programs DSC again when it adds a plane, with the same
+skip conditions as the OPP ODM steps. A new no_dsc skip condition
+removes the DSC steps from a pipe without DSC. The update rejects an
+ODM change on a kept DSC stream, because it does not disable the DSC
+of a dropped slice.
+
+The builder prepares the DSC config with
+hwss_prepare_dsc_config_for_pipe. It does not emit the DSC read
+state. The DC2 Executor gets the cases for the seven DSC funcs.
+
+Cc: Jun Lei <jun.lei@amd.com>
+Signed-off-by: Tony Cheng <tony.cheng@amd.com>
 Signed-off-by: George Zhang <george.zhang@amd.com>
 ---
- .../soc_and_ip_translator/dcn60/dcn60_soc_and_ip_translator.c   | 2 ++
- 1 file changed, 2 insertions(+)
+ .../bls_builder/bls_builder_private_types.h   |   4 +
+ .../bls_builder/dcn401_non_seamless_builder.c |  56 +++++
+ .../dc/bls_builder/dcn401_seamless_builder.c  | 203 ++++++++++++++----
+ .../display/dc/bls_executor/bls_executor.c    |  74 +++++++
+ 4 files changed, 299 insertions(+), 38 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/display/dc/soc_and_ip_translator/dcn60/dcn60_soc_and_ip_translator.c b/drivers/gpu/drm/amd/display/dc/soc_and_ip_translator/dcn60/dcn60_soc_and_ip_translator.c
-index 9c92c5bf7a0f..a7aad081d750 100644
---- a/drivers/gpu/drm/amd/display/dc/soc_and_ip_translator/dcn60/dcn60_soc_and_ip_translator.c
-+++ b/drivers/gpu/drm/amd/display/dc/soc_and_ip_translator/dcn60/dcn60_soc_and_ip_translator.c
-@@ -78,6 +78,8 @@ static void dcn60_update_soc_bb_with_values_from_dmub(struct dml2_soc_bb *soc_bb
- 	if (dmub_bb_params->alternate_dram_carveout_size_mb > 0)
- 		soc_bb->power_management_parameters.alternate_dram_carveout_size_mb =
- 				dmub_bb_params->alternate_dram_carveout_size_mb;
-+	if (dmub_bb_params->max_lsdma_bandwidth_kbps > 0)
-+		soc_bb->max_lsdma_bandwidth_kbps = dmub_bb_params->max_lsdma_bandwidth_kbps;
+diff --git a/drivers/gpu/drm/amd/display/dc/bls_builder/bls_builder_private_types.h b/drivers/gpu/drm/amd/display/dc/bls_builder/bls_builder_private_types.h
+index 2fdac8415f31..4973ffe65115 100644
+--- a/drivers/gpu/drm/amd/display/dc/bls_builder/bls_builder_private_types.h
++++ b/drivers/gpu/drm/amd/display/dc/bls_builder/bls_builder_private_types.h
+@@ -121,6 +121,9 @@ struct dcn401_commit_step_meta {
+ 		struct {
+ 			bool connect;
+ 		} link_enc_connect_dig_be_to_fe;
++		struct {
++			bool enable;
++		} tg_set_dsc_config;
+ 		struct {
+ 			bool enable;
+ 		} dc_ip_request_cntl;
+@@ -136,6 +139,7 @@ struct dcn401_commit_step_meta {
+ 		bool no_manual_trigger;
+ 		/* The OPP MPC tree has no plane yet. */
+ 		bool opp_tree_empty;
++		bool no_dsc;
+ 		struct dcn401_pipe_deltas pipe_deltas;
+ 		/*
+ 		 * Skip only when each delta named in pipe_deltas is true. Clear,
+diff --git a/drivers/gpu/drm/amd/display/dc/bls_builder/dcn401_non_seamless_builder.c b/drivers/gpu/drm/amd/display/dc/bls_builder/dcn401_non_seamless_builder.c
+index 2ce37c3aa982..9bf814f70423 100644
+--- a/drivers/gpu/drm/amd/display/dc/bls_builder/dcn401_non_seamless_builder.c
++++ b/drivers/gpu/drm/amd/display/dc/bls_builder/dcn401_non_seamless_builder.c
+@@ -241,7 +241,19 @@ static const struct dcn401_commit_step stream_off[] = {
+ 	  .meta.link_enc_connect_dig_be_to_fe.connect = false },
+ 	{ .func = DCCG_DISABLE_SYMCLK_SE },
+ 	{ .func = DIO_LINK_ENC_DISABLE_OUTPUT },
++};
++
++static const struct dcn401_commit_step optc_dsc_off[] = {
++	{ .func = TG_SET_DSC_CONFIG, .meta.skip_if.no_dsc = true },
++};
++
++static const struct dcn401_commit_step dsc_off[] = {
++	{ .func = DSC_DISCONNECT, .meta.skip_if.no_dsc = true },
++	{ .func = DSC_DISABLE, .meta.skip_if.no_dsc = true },
++	{ .func = DCCG_SET_REF_DSCCLK, .meta.skip_if.no_dsc = true },
++};
  
- 	/* populate alt-channel info */
- 	for (i = 0; i < 2; i++) {
++static const struct dcn401_commit_step otg_off[] = {
+ 	{ .func = TG_DISABLE_CRTC },
+ 	{ .func = TG_ENABLE_OPTC_CLOCK,
+ 	  .meta.tg_enable_optc_clock.enable = false },
+@@ -302,6 +314,20 @@ static const struct dcn401_commit_step crtc[] = {
+ 	{ .func = TG_SET_STATIC_SCREEN_CONTROL },
+ 
+ 	{ .func = TG_SET_OUT_MUX },
++};
++
++static const struct dcn401_commit_step dsc[] = {
++	{ .func = DCCG_SET_DTO_DSCCLK, .meta.skip_if.no_dsc = true },
++	{ .func = DSC_SET_CONFIG, .meta.skip_if.no_dsc = true },
++	{ .func = DSC_ENABLE, .meta.skip_if.no_dsc = true },
++};
++
++static const struct dcn401_commit_step optc_dsc[] = {
++	{ .func = TG_SET_DSC_CONFIG, .meta.tg_set_dsc_config.enable = true,
++	  .meta.skip_if.no_dsc = true },
++};
++
++static const struct dcn401_commit_step output[] = {
+ 	{ .func = DIO_LINK_ENC_ENABLE_DP_OUTPUT },
+ 	{ .func = DCCG_ENABLE_SYMCLK_SE },
+ 	/* dcn401_enable_stream divides by one unless the signal is HDMI or DVI. */
+@@ -373,6 +399,9 @@ static_assert(ARRAY_SIZE(prepare_bandwidth) +
+ 		ARRAY_SIZE(unlock) +
+ 		DCN401_MAX_DPP_PIPES * ARRAY_SIZE(dcn401_power_down) +
+ 		ARRAY_SIZE(stream_off) +
++		ARRAY_SIZE(optc_dsc_off) +
++		DCN401_MAX_OPP_HEADS * ARRAY_SIZE(dsc_off) +
++		ARRAY_SIZE(otg_off) +
+ 		ARRAY_SIZE(postamble) <=
+ 		DC2_BLS_MAX_STEPS,
+ 		"dcn401 commit stream-off head exceeds DC2_BLS_MAX_STEPS");
+@@ -380,11 +409,14 @@ static_assert(ARRAY_SIZE(prepare_bandwidth) +
+ 		ARRAY_SIZE(stream_timing) +
+ 		ARRAY_SIZE(opp_clock) +
+ 		ARRAY_SIZE(crtc) +
++		2 * ARRAY_SIZE(optc_dsc) +
++		ARRAY_SIZE(output) +
+ 		ARRAY_SIZE(front_end_lock) +
+ 		ARRAY_SIZE(front_end) +
+ 		DCN401_MAX_OPP_HEADS * (
+ 		ARRAY_SIZE(odm) +
+ 		2 * ARRAY_SIZE(blank) +
++		2 * ARRAY_SIZE(dsc) +
+ 		ARRAY_SIZE(front_end_odm)) +
+ 		ARRAY_SIZE(postamble) <=
+ 		DC2_BLS_MAX_STEPS,
+@@ -412,6 +444,15 @@ static const struct dcn401_sub_sequence bls_head[] = {
+ 	{ .flags = DCN401_CURRENT_STATE | DCN401_PER_STREAM_PER_OTG_MASTER,
+ 	  .steps = stream_off,
+ 	  .count = ARRAY_SIZE(stream_off) },
++	{ .flags = DCN401_CURRENT_STATE | DCN401_PER_STREAM_PER_OTG_MASTER,
++	  .steps = optc_dsc_off,
++	  .count = ARRAY_SIZE(optc_dsc_off) },
++	{ .flags = DCN401_CURRENT_STATE | DCN401_PER_STREAM_PER_OPP_HEAD,
++	  .steps = dsc_off,
++	  .count = ARRAY_SIZE(dsc_off) },
++	{ .flags = DCN401_CURRENT_STATE | DCN401_PER_STREAM_PER_OTG_MASTER,
++	  .steps = otg_off,
++	  .count = ARRAY_SIZE(otg_off) },
+ 	{ .flags = DCN401_NEW_STATE | DCN401_PER_STREAM_PER_OTG_MASTER,
+ 	  .steps = stream_timing,
+ 	  .count = ARRAY_SIZE(stream_timing) },
+@@ -427,12 +468,27 @@ static const struct dcn401_sub_sequence bls_head[] = {
+ 	{ .flags = DCN401_NEW_STATE | DCN401_PER_STREAM_PER_OTG_MASTER,
+ 	  .steps = crtc,
+ 	  .count = ARRAY_SIZE(crtc) },
++	{ .flags = DCN401_NEW_STATE | DCN401_PER_STREAM_PER_OPP_HEAD,
++	  .steps = dsc,
++	  .count = ARRAY_SIZE(dsc) },
++	{ .flags = DCN401_NEW_STATE | DCN401_PER_STREAM_PER_OTG_MASTER,
++	  .steps = optc_dsc,
++	  .count = ARRAY_SIZE(optc_dsc) },
++	{ .flags = DCN401_NEW_STATE | DCN401_PER_STREAM_PER_OTG_MASTER,
++	  .steps = output,
++	  .count = ARRAY_SIZE(output) },
+ 	{ .flags = DCN401_NEW_STATE | DCN401_PER_STREAM_PER_OTG_MASTER,
+ 	  .steps = front_end_lock,
+ 	  .count = ARRAY_SIZE(front_end_lock) },
+ 	{ .flags = DCN401_NEW_STATE | DCN401_PER_STREAM_PER_OPP_HEAD,
+ 	  .steps = front_end_odm,
+ 	  .count = ARRAY_SIZE(front_end_odm) },
++	{ .flags = DCN401_NEW_STATE | DCN401_PER_STREAM_PER_OPP_HEAD,
++	  .steps = dsc,
++	  .count = ARRAY_SIZE(dsc) },
++	{ .flags = DCN401_NEW_STATE | DCN401_PER_STREAM_PER_OTG_MASTER,
++	  .steps = optc_dsc,
++	  .count = ARRAY_SIZE(optc_dsc) },
+ 	{ .flags = DCN401_NEW_STATE | DCN401_PER_STREAM_PER_OPP_HEAD,
+ 	  .steps = blank,
+ 	  .count = ARRAY_SIZE(blank) },
+diff --git a/drivers/gpu/drm/amd/display/dc/bls_builder/dcn401_seamless_builder.c b/drivers/gpu/drm/amd/display/dc/bls_builder/dcn401_seamless_builder.c
+index bc7dd933e35e..38b40fe8b02b 100644
+--- a/drivers/gpu/drm/amd/display/dc/bls_builder/dcn401_seamless_builder.c
++++ b/drivers/gpu/drm/amd/display/dc/bls_builder/dcn401_seamless_builder.c
+@@ -189,14 +189,19 @@ static bool check_link_encoder(const struct dc *dc,
+ 	return link->ep_type == DISPLAY_ENDPOINT_PHY && link->link_enc;
+ }
+ 
+-static bool check_timing_flags(const struct dc *dc,
++static bool check_no_interlace(const struct dc *dc,
+ 		const struct dc_state *state, unsigned int i)
+ {
+-	const struct dc_crtc_timing *timing = &state->streams[i]->timing;
++	(void)dc;
++	return !state->streams[i]->timing.flags.INTERLACE;
++}
+ 
++static bool check_no_stereo(const struct dc *dc,
++		const struct dc_state *state, unsigned int i)
++{
+ 	(void)dc;
+-	return !timing->flags.DSC && !timing->flags.INTERLACE &&
+-			timing->timing_3d_format == TIMING_3D_FORMAT_NONE;
++	return state->streams[i]->timing.timing_3d_format ==
++			TIMING_3D_FORMAT_NONE;
+ }
+ 
+ /* The DPG black and the pixel rate divider are fixed for RGB. */
+@@ -389,11 +394,26 @@ static bool check_pipe_audio(const struct dc *dc,
+ static bool check_pipe_dsc(const struct dc *dc,
+ 		const struct dc_state *state, unsigned int i)
+ {
+-	const struct pipe_ctx *pipe = dcn401_otg_master(state,
+-			state->streams[i]);
++	const struct dc_stream_state *stream = state->streams[i];
++	struct pipe_ctx *opp_heads[MAX_PIPES];
++	int j, n;
+ 
+ 	(void)dc;
+-	return pipe && !pipe->stream_res.dsc;
++	n = resource_get_opp_heads_for_stream(stream,
++			(struct resource_context *)&state->res_ctx, opp_heads);
++	for (j = 0; j < n; j++)
++		if (!opp_heads[j]->stream_res.dsc != !stream->timing.flags.DSC)
++			return false;
++	return true;
++}
++
++static bool check_dsc_pixel_clock(const struct dc *dc,
++		const struct dc_state *state, unsigned int i)
++{
++	const struct dc_crtc_timing *timing = &state->streams[i]->timing;
++
++	(void)dc;
++	return !timing->flags.DSC || timing->pix_clk_100hz > 480000;
+ }
+ 
+ static bool check_pipe_gsl(const struct dc *dc,
+@@ -438,8 +458,10 @@ static enum bls_builder_result dcn401_check_one_stream(const struct dc *dc,
+ 	CHECK_STREAM_CONDITION(own_link, "streams share a link");
+ 	CHECK_STREAM_CONDITION(virtual_signal, "signal is not virtual");
+ 	CHECK_STREAM_RESOURCE(link_encoder, "link encoder is not DIO");
+-	CHECK_STREAM_CONDITION(timing_flags,
+-			"timing is DSC, interlace, or stereo");
++	CHECK_STREAM_CONDITION(no_interlace, "timing is interlace");
++	CHECK_STREAM_CONDITION(no_stereo, "timing is stereo");
++	CHECK_STREAM_CONDITION(dsc_pixel_clock,
++			"dsc pixel clock is 48 MHz or less");
+ 	CHECK_STREAM_CONDITION(rgb_srgb, "stream is not RGB sRGB");
+ 	CHECK_STREAM_CONDITION(no_drr, "DRR is set");
+ 	CHECK_STREAM_CONDITION(no_boot_dpms_writeback,
+@@ -453,7 +475,8 @@ static enum bls_builder_result dcn401_check_one_stream(const struct dc *dc,
+ 	CHECK_STREAM_RESOURCE(otg_master_blocks,
+ 			"otg master is missing a stream resource or pixel clock");
+ 	CHECK_STREAM_CONDITION(pipe_audio, "audio is set");
+-	CHECK_STREAM_CONDITION(pipe_dsc, "dsc is set");
++	CHECK_STREAM_RESOURCE(pipe_dsc,
++			"dsc differs from the timing on an opp head");
+ 	CHECK_STREAM_CONDITION(pipe_gsl, "gsl is set");
+ 	CHECK_STREAM_CONDITION(link_enc_assignment,
+ 			"link encoder assignment differs");
+@@ -921,6 +944,43 @@ static bool check_no_cursor(const struct dc *dc,
+ 	return !new_state->streams[i]->cursor_attributes.address.quad_part;
+ }
+ 
++static bool dcn401_same_opp_heads(const struct dc_state *current_state,
++		const struct dc_state *new_state,
++		const struct dc_stream_state *stream)
++{
++	const struct pipe_ctx *cur = dcn401_otg_master(current_state, stream);
++	const struct pipe_ctx *new = dcn401_otg_master(new_state, stream);
++	struct pipe_ctx *cur_heads[MAX_PIPES], *new_heads[MAX_PIPES];
++	int i, n;
++
++	if (!cur || !new)
++		return false;
++	n = resource_get_opp_heads_for_otg_master(cur,
++			(struct resource_context *)&current_state->res_ctx,
++			cur_heads);
++	if (n != resource_get_opp_heads_for_otg_master(new,
++			(struct resource_context *)&new_state->res_ctx,
++			new_heads))
++		return false;
++	for (i = 0; i < n; i++)
++		if (!cur_heads[i]->stream_res.opp ||
++				!new_heads[i]->stream_res.opp ||
++				cur_heads[i]->stream_res.opp->inst !=
++				new_heads[i]->stream_res.opp->inst)
++			return false;
++	return true;
++}
++
++static bool check_dsc_odm_kept(const struct dc *dc,
++		const struct dc_state *current_state,
++		const struct dc_state *new_state, unsigned int i)
++{
++	(void)dc;
++	return !new_state->streams[i]->timing.flags.DSC ||
++			dcn401_same_opp_heads(current_state, new_state,
++			new_state->streams[i]);
++}
++
+ static bool check_no_dsc_change(const struct dc *dc,
+ 		const struct dc_state *current_state,
+ 		const struct dc_state *new_state, unsigned int i)
+@@ -1212,6 +1272,7 @@ enum bls_builder_result dcn401_check_stream_update(const struct dc *dc,
+ 	/* Not programmed by this update. */
+ 	CHECK_UPDATE(no_cursor, "cursor is set");
+ 	CHECK_UPDATE(no_dsc_change, "dsc changes");
++	CHECK_UPDATE(dsc_odm_kept, "odm changes on a dsc stream");
+ 	return BLS_BUILD_SUCCESS;
+ }
+ 
+@@ -1363,6 +1424,40 @@ static const struct dcn401_commit_step opp_odm[] = {
+ 	  .meta.skip_if.pipe_deltas_all = true },
+ };
+ 
++static const struct dcn401_commit_step dsc[] = {
++	{ .func = DCCG_SET_DTO_DSCCLK,
++	  .meta.skip_if.stream_unchanged = true,
++	  .meta.skip_if.only_addresses_changed = true,
++	  .meta.skip_if.no_dsc = true,
++	  .meta.skip_if.pipe_deltas.hubp_dpp_already_enabled = true,
++	  .meta.skip_if.pipe_deltas.odm_kept = true,
++	  .meta.skip_if.pipe_deltas_all = true },
++	{ .func = DSC_SET_CONFIG,
++	  .meta.skip_if.stream_unchanged = true,
++	  .meta.skip_if.only_addresses_changed = true,
++	  .meta.skip_if.no_dsc = true,
++	  .meta.skip_if.pipe_deltas.hubp_dpp_already_enabled = true,
++	  .meta.skip_if.pipe_deltas.odm_kept = true,
++	  .meta.skip_if.pipe_deltas_all = true },
++	{ .func = DSC_ENABLE,
++	  .meta.skip_if.stream_unchanged = true,
++	  .meta.skip_if.only_addresses_changed = true,
++	  .meta.skip_if.no_dsc = true,
++	  .meta.skip_if.pipe_deltas.hubp_dpp_already_enabled = true,
++	  .meta.skip_if.pipe_deltas.odm_kept = true,
++	  .meta.skip_if.pipe_deltas_all = true },
++};
++
++static const struct dcn401_commit_step optc_dsc[] = {
++	{ .func = TG_SET_DSC_CONFIG, .meta.tg_set_dsc_config.enable = true,
++	  .meta.skip_if.stream_unchanged = true,
++	  .meta.skip_if.only_addresses_changed = true,
++	  .meta.skip_if.no_dsc = true,
++	  .meta.skip_if.pipe_deltas.hubp_dpp_already_enabled = true,
++	  .meta.skip_if.pipe_deltas.odm_kept = true,
++	  .meta.skip_if.pipe_deltas_all = true },
++};
++
+ /*
+  * Under the lock, each current pipe that the update removes leaves its
+  * MPCC and returns its DET segments, as DC1 disconnects a disabled pipe.
+@@ -1751,9 +1846,11 @@ static_assert(
+ 		ARRAY_SIZE(lock) +
+ 		ARRAY_SIZE(first_hubp) +
+ 		ARRAY_SIZE(global_sync) +
++		ARRAY_SIZE(optc_dsc) +
+ 		DCN401_MAX_OPP_HEADS * (
+ 		ARRAY_SIZE(opp_unblank) +
+-		ARRAY_SIZE(opp_odm)) +
++		ARRAY_SIZE(opp_odm) +
++		ARRAY_SIZE(dsc)) +
+ 		ARRAY_SIZE(unlock) +
+ 		ARRAY_SIZE(pstate) +
+ 		ARRAY_SIZE(odm_wait) +
+@@ -1848,6 +1945,22 @@ static void dcn401_odm_combine_params(struct pipe_ctx *otg_master,
+ 			true);
+ }
+ 
++static void dcn401_dsc_config_params(struct pipe_ctx *otg_master,
++		bool enable, struct tg_set_dsc_config_params *p)
++{
++	struct dsc_optc_config optc;
++
++	p->tg = otg_master->stream_res.tg;
++	p->dsc_mode = OPTC_DSC_DISABLED;
++	if (!enable || !hwss_prepare_dsc_config_for_pipe(otg_master,
++			resource_get_odm_slice_count(otg_master), 0, &optc))
++		return;
++	p->dsc_mode = optc.is_pixel_format_444 ? OPTC_DSC_ENABLED_444 :
++			OPTC_DSC_ENABLED_NATIVE_SUBSAMPLED;
++	p->bytes_per_pixel = optc.bytes_per_pixel;
++	p->slice_width = optc.slice_width;
++}
++
+ static void dcn401_program_timing_params(const struct pipe_ctx *pipe,
+ 		struct tg_program_timing_params *p)
+ {
+@@ -2200,6 +2313,39 @@ static void dcn401_add_step(struct block_sequence_state *sequence,
+ 		p->opp_program_left_edge_extra_pixel_params.is_otg_master =
+ 				!pipe->prev_odm_pipe;
+ 		break;
++	case DCCG_SET_DTO_DSCCLK:
++		p->dccg_set_dto_dscclk_params.dccg = dc->res_pool->dccg;
++		p->dccg_set_dto_dscclk_params.inst = pipe->stream_res.dsc->inst;
++		p->dccg_set_dto_dscclk_params.num_slices_h =
++				pipe->stream->timing.dsc_cfg.num_slices_h /
++				resource_get_odm_slice_count(pipe);
++		break;
++	case DSC_SET_CONFIG:
++		if (!hwss_prepare_dsc_config_for_pipe(pipe,
++				resource_get_odm_slice_count(pipe), 0, NULL)) {
++			(*sequence->num_steps)--;
++			return;
++		}
++		p->dsc_set_config_params.dsc = pipe->stream_res.dsc;
++		break;
++	case DSC_ENABLE:
++		p->dsc_enable_params.dsc = pipe->stream_res.dsc;
++		p->dsc_enable_params.opp_inst = pipe->stream_res.opp->inst;
++		break;
++	case TG_SET_DSC_CONFIG:
++		dcn401_dsc_config_params(pipe, m->tg_set_dsc_config.enable,
++				&p->tg_set_dsc_config_params);
++		break;
++	case DSC_DISCONNECT:
++		p->dsc_disconnect_params.dsc = pipe->stream_res.dsc;
++		break;
++	case DSC_DISABLE:
++		p->dsc_disable_params.dsc = pipe->stream_res.dsc;
++		break;
++	case DCCG_SET_REF_DSCCLK:
++		p->dccg_set_ref_dscclk_params.dccg = dc->res_pool->dccg;
++		p->dccg_set_ref_dscclk_params.dsc = pipe->stream_res.dsc;
++		break;
+ 	case OPP_PROGRAM_FMT:
+ 		p->opp_program_fmt_params.opp = pipe->stream_res.opp;
+ 		p->opp_program_fmt_params.fmt_bit_depth =
+@@ -2605,33 +2751,6 @@ static void dcn401_add_step(struct block_sequence_state *sequence,
+ 	}
+ }
+ 
+-static bool dcn401_same_opp_heads(const struct dc_state *current_state,
+-		const struct dc_state *new_state,
+-		const struct dc_stream_state *stream)
+-{
+-	const struct pipe_ctx *cur = dcn401_otg_master(current_state, stream);
+-	const struct pipe_ctx *new = dcn401_otg_master(new_state, stream);
+-	struct pipe_ctx *cur_heads[MAX_PIPES], *new_heads[MAX_PIPES];
+-	int i, n;
+-
+-	if (!cur || !new)
+-		return false;
+-	n = resource_get_opp_heads_for_otg_master(cur,
+-			(struct resource_context *)&current_state->res_ctx,
+-			cur_heads);
+-	if (n != resource_get_opp_heads_for_otg_master(new,
+-			(struct resource_context *)&new_state->res_ctx,
+-			new_heads))
+-		return false;
+-	for (i = 0; i < n; i++)
+-		if (!cur_heads[i]->stream_res.opp ||
+-				!new_heads[i]->stream_res.opp ||
+-				cur_heads[i]->stream_res.opp->inst !=
+-				new_heads[i]->stream_res.opp->inst)
+-			return false;
+-	return true;
+-}
+-
+ static void dcn401_eval_pipe_deltas(const struct dcn401_commit_step_args *args,
+ 		unsigned int idx, struct dcn401_pipe_deltas *deltas)
+ {
+@@ -2720,6 +2839,8 @@ static bool dcn401_skip_step(const struct dcn401_commit_step_args *args,
+ 			(!args->pipe->stream_res.opp ||
+ 			!args->pipe->stream_res.opp->mpc_tree_params.opp_list))
+ 		return true;
++	if (step->meta.skip_if.no_dsc && !args->pipe->stream_res.dsc)
++		return true;
+ 	if (dcn401_pipe_deltas_match(skip, &deltas,
+ 			step->meta.skip_if.pipe_deltas_all))
+ 		return true;
+@@ -2917,6 +3038,12 @@ static const struct dcn401_sub_sequence bls_stream_update[] = {
+ 	{ .flags = DCN401_NEW_STATE | DCN401_PER_STREAM_PER_OPP_HEAD,
+ 	  .steps = opp_odm,
+ 	  .count = ARRAY_SIZE(opp_odm) },
++	{ .flags = DCN401_NEW_STATE | DCN401_PER_STREAM_PER_OPP_HEAD,
++	  .steps = dsc,
++	  .count = ARRAY_SIZE(dsc) },
++	{ .flags = DCN401_NEW_STATE | DCN401_PER_STREAM_PER_OTG_MASTER,
++	  .steps = optc_dsc,
++	  .count = ARRAY_SIZE(optc_dsc) },
+ 	{ .flags = DCN401_NEW_STATE | DCN401_PER_STREAM_PER_DPP_PIPE,
+ 	  .stages = enable_plane,
+ 	  .stage_count = ARRAY_SIZE(enable_plane) },
+diff --git a/drivers/gpu/drm/amd/display/dc/bls_executor/bls_executor.c b/drivers/gpu/drm/amd/display/dc/bls_executor/bls_executor.c
+index 894e498e1ff4..32ff31b17f8d 100644
+--- a/drivers/gpu/drm/amd/display/dc/bls_executor/bls_executor.c
++++ b/drivers/gpu/drm/amd/display/dc/bls_executor/bls_executor.c
+@@ -45,6 +45,7 @@ static noinline_for_stack bool dc2_bls_step_supported(const struct dc2 *dc2,
+ 	struct hubp *hubp;
+ 	struct dpp *dpp;
+ 	struct mpc *mpc;
++	const struct display_stream_compressor *dsc;
+ 
+ 	switch (step->func) {
+ 	case LEGACY_CLK_MGR_INIT_CLOCKS:
+@@ -439,6 +440,28 @@ static noinline_for_stack bool dc2_bls_step_supported(const struct dc2 *dc2,
+ 	case DCCG_SET_DTBCLK_P_SRC:
+ 		dccg = step->params.dccg_set_dtbclk_p_src_params.dccg;
+ 		return dccg && dccg->funcs && dccg->funcs->set_dtbclk_p_src;
++	case DCCG_SET_DTO_DSCCLK:
++		dccg = step->params.dccg_set_dto_dscclk_params.dccg;
++		return dccg && dccg->funcs && dccg->funcs->set_dto_dscclk;
++	case DCCG_SET_REF_DSCCLK:
++		dccg = step->params.dccg_set_ref_dscclk_params.dccg;
++		return dccg && dccg->funcs && dccg->funcs->set_ref_dscclk &&
++				step->params.dccg_set_ref_dscclk_params.dsc;
++	case DSC_SET_CONFIG:
++		dsc = step->params.dsc_set_config_params.dsc;
++		return dsc && dsc->funcs && dsc->funcs->dsc_set_config;
++	case DSC_ENABLE:
++		dsc = step->params.dsc_enable_params.dsc;
++		return dsc && dsc->funcs && dsc->funcs->dsc_enable;
++	case DSC_DISCONNECT:
++		dsc = step->params.dsc_disconnect_params.dsc;
++		return dsc && dsc->funcs && dsc->funcs->dsc_disconnect;
++	case DSC_DISABLE:
++		dsc = step->params.dsc_disable_params.dsc;
++		return dsc && dsc->funcs && dsc->funcs->dsc_disable;
++	case TG_SET_DSC_CONFIG:
++		tg = step->params.tg_set_dsc_config_params.tg;
++		return tg && tg->funcs && tg->funcs->set_dsc_config;
+ 	case CLK_SRC_PROGRAM_PIX_CLK: {
+ 		const struct clk_src_program_pix_clk_params *p =
+ 				&step->params.clk_src_program_pix_clk_params;
+@@ -1445,6 +1468,57 @@ enum dc2_bls_exec_result dc2_bls_execute(
+ 					p->otg_inst);
+ 			break;
+ 		}
++		case DCCG_SET_DTO_DSCCLK: {
++			const struct dccg_set_dto_dscclk_params *p =
++					&entry->params.dccg_set_dto_dscclk_params;
++
++			p->dccg->funcs->set_dto_dscclk(p->dccg, p->inst,
++					p->num_slices_h);
++			break;
++		}
++		case DCCG_SET_REF_DSCCLK: {
++			const struct dccg_set_ref_dscclk_params *p =
++					&entry->params.dccg_set_ref_dscclk_params;
++
++			p->dccg->funcs->set_ref_dscclk(p->dccg, p->dsc->inst);
++			break;
++		}
++		case DSC_SET_CONFIG: {
++			struct display_stream_compressor *dsc =
++					entry->params.dsc_set_config_params.dsc;
++
++			dsc->funcs->dsc_set_config(dsc);
++			break;
++		}
++		case DSC_ENABLE: {
++			const struct dsc_enable_params *p =
++					&entry->params.dsc_enable_params;
++
++			p->dsc->funcs->dsc_enable(p->dsc, p->opp_inst);
++			break;
++		}
++		case DSC_DISCONNECT: {
++			struct display_stream_compressor *dsc =
++					entry->params.dsc_disconnect_params.dsc;
++
++			dsc->funcs->dsc_disconnect(dsc);
++			break;
++		}
++		case DSC_DISABLE: {
++			struct display_stream_compressor *dsc =
++					entry->params.dsc_disable_params.dsc;
++
++			dsc->funcs->dsc_disable(dsc);
++			break;
++		}
++		case TG_SET_DSC_CONFIG: {
++			const struct tg_set_dsc_config_params *p =
++					&entry->params.tg_set_dsc_config_params;
++
++			p->tg->funcs->set_dsc_config(p->tg, p->dsc_mode,
++					p->bytes_per_pixel, p->slice_width);
++			break;
++		}
+ 		case CLK_SRC_PROGRAM_PIX_CLK: {
+ 			const struct clk_src_program_pix_clk_params *p =
+ 					&entry->params.clk_src_program_pix_clk_params;
 -- 
 2.56.1
 
