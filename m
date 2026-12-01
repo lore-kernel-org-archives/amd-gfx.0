@@ -2,44 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D21B606A33A
-	for <amd-gfx@archiver.kernel.org>; Wed,  2 Dec 2026 10:49:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24A94606A338
+	for <amd-gfx@archiver.kernel.org>; Wed,  2 Dec 2026 10:49:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=d31W7fJv
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ly4pVzu5
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1BD4C1120E5;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8EB801120E6;
 	Wed,  2 Dec 2026 10:49:08 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2FADB10FA79;
- Tue,  1 Dec 2026 16:00:58 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DFFE610FA83;
+ Tue,  1 Dec 2026 16:01:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796140858; x=1827676858;
+ t=1796140886; x=1827676886;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=6p2Zc1lwYsAXpQgg92PfWYRSS5PBApF0D/CZL+wtBKQ=;
- b=d31W7fJv10gH1Kg32xs9yhnkPPoU2+nuF19rtzVCK3WAVKq1RwvZOa1/
- 7uUAWGZ9g35ibYH9ytDmo84iFASipXcuWJ4uqfV1eCS/p/AdXWaq9Oxf8
- PmtJu4vzfN0UXLh3yIkUIM3yFzck+S7JmIj/bL0/edBIsfDR/xF63kodI
- YMl+IJRIweEU3sSGWvKWzM/JIbYJk9AcPVYLoa+EPXg7xlz9VjFBP4SB9
- vV4VIWu+yEz9sU2Awp3H35vqpuoFf4aXDZbKG26LT/icQ+h8aWa3H5wAp
- Mf1ymaFUOEZj3FI8SLUzuhrA1zaz/EGJkLeiCyXSHAAH5gHk1mo+kyWOW Q==;
-X-CSE-ConnectionGUID: +Ny2Wl++Q5WMvnChZx+jpw==
-X-CSE-MsgGUID: nuRz61tSQsW5OLEKeUr6/w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5098340"
+ bh=yIs+Duth0mEEI9zKKkqxWhkQbqxwL+a1UGKsCWufv28=;
+ b=ly4pVzu5346a0cNPjRsB8aYbxY8DWP8dJ5xyKG5DJB8OWG6PsRkD4cUb
+ gj7W4Tu/yGTBnpid3zRWqGoofvZynn+gFnZC1GLMFPyhiaiuV8xiZyhJ6
+ AbEVTkZEC/06/vHdVdRLYe91kESfJw1/X022SOxQXMNvTQr3PfVzjGD04
+ ThMTC3y3iIx9hFQn/4ncDH0EnSdpVeXJmc/ReolBLJVqfGdAZS2s+FaUj
+ WkHU7xRq8Bw4t97nxYhm4ZSwQ25AmBNlPribglguqmtoKo+GPX695KZ0T
+ aV04S4jnA+qLIKprsUo3UxY9JVoqmEM90g3hd5y2u4nowgBwJRvG6dANO w==;
+X-CSE-ConnectionGUID: ehwXPW58RqSqvoLoN3bsqg==
+X-CSE-MsgGUID: wBQHC/iYSTaix/OVD9dVbQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4991358"
 X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="5098340"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
- by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 01 Dec 2026 08:00:58 -0800
-X-CSE-ConnectionGUID: 9p+kQvd+QBOM8q98saDJWw==
-X-CSE-MsgGUID: c5E/FsleTxeLh58wGCeMiw==
+   d="scan'208";a="4991358"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+ by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 01 Dec 2026 08:01:25 -0800
+X-CSE-ConnectionGUID: QkdplbxfRdeZ1+YLhaBhzg==
+X-CSE-MsgGUID: zwWRnWszSAy6UOnvEhOCrw==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; d="scan'208";a="13399545"
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
+   d="scan'208";a="4730811"
 Received: from pgcooper-mobl3.ger.corp.intel.com (HELO localhost)
  ([10.245.245.21])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 01 Dec 2026 08:00:50 -0800
+ 01 Dec 2026 08:01:17 -0800
 From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
 To: Bjorn Helgaas <bhelgaas@google.com>,
  Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>,
@@ -58,12 +59,12 @@ To: Bjorn Helgaas <bhelgaas@google.com>,
  David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
  dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
  intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org
+ linux-kernel@vger.kernel.org
 Cc: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Subject: [PATCH 09/15] PCI: Do not release resources with children in
- pci_release_resource()
-Date: Tue,  1 Dec 2026 17:58:33 +0200
-Message-ID: <20261201155844.2278-10-ilpo.jarvinen@linux.intel.com>
+Subject: [PATCH 11/15] resource: Make resource_lock and resource tree
+ traversal available
+Date: Tue,  1 Dec 2026 17:58:35 +0200
+Message-ID: <20261201155844.2278-12-ilpo.jarvinen@linux.intel.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261201155844.2278-1-ilpo.jarvinen@linux.intel.com>
 References: <20261201155844.2278-1-ilpo.jarvinen@linux.intel.com>
@@ -90,90 +91,107 @@ X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-pci_release_resource() releases the resource using release_resource()
-which detaches the resource from the resource tree together with its
-descendants. The descendants remain attached to the released resource
-and keep their addresses. Once the resource is assigned elsewhere, the
-descendants may end up outside of their parent, corrupting the resource
-tree.
+Code that needs to look at the resource tree to decide whether it can
+release a resource together with the resources underneath it has to
+traverse the tree, and both the check and the release must be done
+under resource_lock so that no resource gets added in between.
 
-None of the callers wants that. pbus_reassign_bridge_resources() only
-releases bridge windows that have no children. The BAR resize rollback
-releases the children before releasing the resource itself. The BARs
-released before BAR resize, however, are released even if they contain
-regions requested by a driver, and the resize may then move such a BAR
-from underneath those regions.
-
-Use release_leaf_resource() in pci_release_resource() to return -EBUSY
-if the resource has children. Remove a BAR that cannot be released from
-the saved resources so that the BAR resize rollback leaves it alone, and
-fail BAR resize if it is the resized BAR.
-
-pbus_reassign_bridge_resources() checks for children without holding
-resource_lock, so a child may still appear before the release. Remove
-such a bridge window from the saved resources too so that the rollback
-does not release the resources underneath it.
-
-As the release can now fail, log both outcomes.
+Make resource_lock and resource_tree_next() available through ioport.h
+and move resource_tree_for_each() there. As resource_tree_next() is now
+public, assert that resource_lock is held.
 
 Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 ---
- drivers/pci/setup-bus.c | 10 ++++++++--
- drivers/pci/setup-res.c | 12 ++++++++----
- 2 files changed, 16 insertions(+), 6 deletions(-)
+ include/linux/ioport.h | 21 +++++++++++++++++++++
+ kernel/resource.c      | 21 +++++++--------------
+ 2 files changed, 28 insertions(+), 14 deletions(-)
 
-diff --git a/drivers/pci/setup-bus.c b/drivers/pci/setup-bus.c
-index c1033191571c..e5bbde75337d 100644
---- a/drivers/pci/setup-bus.c
-+++ b/drivers/pci/setup-bus.c
-@@ -2330,7 +2330,8 @@ static int pbus_reassign_bridge_resources(struct pci_bus *bus, struct resource *
- 			if (ret)
- 				return ret;
+diff --git a/include/linux/ioport.h b/include/linux/ioport.h
+index f38800fb957d..830d621907b7 100644
+--- a/include/linux/ioport.h
++++ b/include/linux/ioport.h
+@@ -14,6 +14,7 @@
+ #include <linux/bits.h>
+ #include <linux/compiler.h>
+ #include <linux/minmax.h>
++#include <linux/spinlock_types.h>
+ #include <linux/types.h>
+ /*
+  * Resources are tree-like, allowing
+@@ -241,6 +242,26 @@ extern struct resource ioport_resource;
+ extern struct resource iomem_resource;
+ extern struct resource soft_reserve_resource;
  
--			pci_release_resource(bridge, i);
-+			if (pci_release_resource(bridge, i))
-+				pci_dev_res_remove_from_list(saved, res);
- 		} else {
- 			const char *res_name = pci_resource_name(bridge, i);
++/* Protects all resource trees */
++extern rwlock_t resource_lock;
++
++struct resource *resource_tree_next(struct resource *p, bool skip_children,
++				    struct resource *subtree_root);
++
++/*
++ * Traverse the resource subtree under @_root in pre-order, excluding
++ * @_root itself. With @_skip_children, only the children of @_root are
++ * traversed.
++ *
++ * Context: Caller must hold resource_lock.
++ *
++ * NOTE: '__p' is introduced to avoid shadowing '_p' outside of loop.
++ * And it is referenced to avoid unused variable warning.
++ */
++#define resource_tree_for_each(_root, _p, _skip_children)			\
++	for (typeof(_root) __root = (_root), __p = _p = __root->child;	\
++	     __p && _p; _p = resource_tree_next(_p, _skip_children, __root))
++
+ extern struct resource *request_resource_conflict(struct resource *root, struct resource *new);
+ extern int request_resource(struct resource *root, struct resource *new);
+ extern int release_resource(struct resource *new);
+diff --git a/kernel/resource.c b/kernel/resource.c
+index 8d6928c638ff..fbcbdae99887 100644
+--- a/kernel/resource.c
++++ b/kernel/resource.c
+@@ -58,17 +58,21 @@ struct resource soft_reserve_resource = {
+ 	.flags	= IORESOURCE_MEM,
+ };
  
-@@ -2412,7 +2413,12 @@ int pci_do_resource_release_and_resize(struct pci_dev *pdev, int resno, int size
- 				goto restore;
- 			continue;
- 		}
--		pci_release_resource(pdev, i);
-+		ret = pci_release_resource(pdev, i);
-+		if (ret) {
-+			pci_dev_res_remove_from_list(&saved, r);
-+			if (i == resno)
-+				goto restore;
-+		}
- 	}
+-static DEFINE_RWLOCK(resource_lock);
++DEFINE_RWLOCK(resource_lock);
  
- 	ret = pci_rebar_set_size(pdev, resno, size);
-diff --git a/drivers/pci/setup-res.c b/drivers/pci/setup-res.c
-index 376f09630a4a..1317d645a178 100644
---- a/drivers/pci/setup-res.c
-+++ b/drivers/pci/setup-res.c
-@@ -472,11 +472,15 @@ int pci_release_resource(struct pci_dev *dev, int resno)
- 	if (!res->parent)
- 		return 0;
+ /*
+  * Return the next node of @p in pre-order tree traversal.  If
+  * @skip_children is true, skip the descendant nodes of @p in
+  * traversal.  If @p is a descendant of @subtree_root, only traverse
+  * the subtree under @subtree_root.
++ *
++ * Context: Caller must hold resource_lock.
+  */
+-static struct resource *resource_tree_next(struct resource *p, bool skip_children,
+-					   struct resource *subtree_root)
++struct resource *resource_tree_next(struct resource *p, bool skip_children,
++				    struct resource *subtree_root)
+ {
++	lockdep_assert_held(&resource_lock);
++
+ 	if (!skip_children && p->child)
+ 		return p->child;
+ 	while (!p->sibling && p->parent) {
+@@ -79,17 +83,6 @@ static struct resource *resource_tree_next(struct resource *p, bool skip_childre
+ 	return p->sibling;
+ }
  
--	pci_info(dev, "%s %pR: releasing\n", res_name, res);
+-/*
+- * Traverse the resource subtree under @_root in pre-order, excluding
+- * @_root itself.
+- *
+- * NOTE: '__p' is introduced to avoid shadowing '_p' outside of loop.
+- * And it is referenced to avoid unused variable warning.
+- */
+-#define resource_tree_for_each(_root, _p, _skip_children)			\
+-	for (typeof(_root) __root = (_root), __p = _p = __root->child;	\
+-	     __p && _p; _p = resource_tree_next(_p, _skip_children, __root))
 -
--	ret = release_resource(res);
--	if (ret)
-+	ret = release_leaf_resource(res);
-+	if (ret) {
-+		pci_info(dev, "%s %pR: can't release; contains resources in use\n",
-+			 res_name, res);
- 		return ret;
-+	}
-+
-+	pci_info(dev, "%s %pR: released\n", res_name, res);
-+
- 	res->end = resource_size(res) - 1;
- 	res->start = 0;
- 	res->flags |= IORESOURCE_UNSET;
+ #ifdef CONFIG_PROC_FS
+ 
+ enum { MAX_IORES_LEVEL = 8 };
 -- 
 2.47.3
 
