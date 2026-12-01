@@ -2,125 +2,145 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7BAC606A32F
-	for <amd-gfx@archiver.kernel.org>; Tue,  1 Dec 2026 07:57:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D540606A329
+	for <amd-gfx@archiver.kernel.org>; Tue,  1 Dec 2026 08:00:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=e6HYl4IP
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=tFq0CMip
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 71EE310E147;
-	Tue,  1 Dec 2026 07:57:43 +0000 (UTC)
-Received: from SJ2PR03CU001.outbound.protection.outlook.com
- (mail-westusazon11012025.outbound.protection.outlook.com [52.101.43.25])
- by gabe.freedesktop.org (Postfix) with ESMTPS id ACEFC10E147;
- Tue,  1 Dec 2026 07:57:37 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1C6AE10F547;
+	Tue,  1 Dec 2026 08:00:00 +0000 (UTC)
+Received: from BL0PR03CU003.outbound.protection.outlook.com
+ (mail-eastusazon11012059.outbound.protection.outlook.com [52.101.53.59])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0CF6C10E16A;
+ Tue,  1 Dec 2026 07:13:12 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=LUhIo8Bq8IL1pp7iUBW4/tqVMTZbTvGBi0Ri2GYePEb3sKh8G0m2vhmBdaALOAYChCRSQ5EEfjhg8784gydgMN0Qbq5T6YFyEPmPVnRQVFuIvilE99NvzY4D917L8wMylSwqOSEalJd6IiXzpmlInHsSJK4Kq1R0CzDu0c6+UUtgZSs9+s7okNWcbCSR4sCZ2P3ZYKuxkjJaboqm2jKCpoc3uiOu5RDqzgIi4JUdHJrdqcbOSvV/gr4LgI3y3xIhfphSCWhx8cpcy5w03BBQbFSCL6b3g2j3Ulgc73Aq50JGdav158rOrPcCtnVAHwUi+AP5BXSC4YGv376KLDn9dA==
+ b=dD3EXnqdK6sZp07x43e20kbMKu65Yvq2wt4k/F1I4so9SNLk+Wc66KZjb0GOb7W5FjTV6o1JgDltolELZ02BVvM5LSwIpEsbva3RTDLT4pmeD/Y2ouJMqu0YiECCQ9tyN1u6YyNf9D78YfEeCJBhGfzUtbqNV9wn6amUnLZqbZURFHdK07DVwcchrtUX6tqjBlowvoxLQKUY3/WGKvbyVpVEC8XemuG2pjjZAa1XjquBwoo0CIEDlrJaER9fKnJsU+OSFho5FEJZE4kannHEKaLws2ez2vrEhbjEEt8CzpnQ9BgGCbOhXeR/Tav1reduvA5GhldrPbeWHW4zB461gQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=akHW/+S+S4obxkFWplASuLzqMRTnI3DHGqo7Rz2UI2k=;
- b=CNp9+82Sn4MHZgndma00B6AIhYgRkvtin2ZtfEFL01F1UNwIAgXqmYYN193yLosl3Prcw4yZzYwhnpDgLuiOcJfvRtkolmkuWP8XY0GWK+aE3+5804LuZCJkkDnCEcX2UAiOkP5/bDVIeXsIuoxEaGsRJc1H1oiCvHCXM0Q5gP+ok0RzhnjGOgRTYzRYEO+au3RyQxLIXQXYqHigTItyz+uHlk5QyeGYjW0IJm6Kn9CC92w5vxlMX+p3H27gamRBDpDaTXpKEPGF4yXR/XLbNapj+P062lEy9mBqABZBd77BQkyZy4NfQlhT12eug5wUNYQzE0wHqYMxYltCsn97nQ==
+ bh=1fRcFTq6RPTh5qA25K0UhgTH5P0nCknghouOqFEQ4jY=;
+ b=wLA/nfCK0axBSk14mZq+agZLoabCyV1nLpEnZXCsrc5ZKKnBMatp9SnZRwQrGRsG/fU0ZL4LJEHW4WMkpKBP8GU4UeEajZH1YsDR+LzRvGisj5RX4nzdOy4CvRgssC+6SGFN+xuXRuzLHmOz1XBouoMSH9+G4w46S5Sglu3z62l70nSj8Bj7JLVomvuHWrcL9Z75GlcVrGLPlVtjw+cS9V+uoQuuZMAZfZKEtEvxJh72HnVyJp64uUfpWheyOI3YhNBkeCw2OVXRtWJmibR8VbRb/E7T+r0Qlu4btnnVnZ+HspqPkdodoBBW6EsBZ/ayd38LBvt+adXQDbdPWAO8Ag==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=akHW/+S+S4obxkFWplASuLzqMRTnI3DHGqo7Rz2UI2k=;
- b=e6HYl4IPg9f8/DxgP4FhvS73LjsJOApXxeXndyOEPAWUGfLLJGeFe0noS1B5Hsjie2hnuDn6yh9ZoTlvr+uv4OFIJ4kKe8mEfImEEjCsxKLYEA8jCWKkPmept2iIQ0mVXTaicB9C5pUH5SR3cMUGpTmRd0HwlMl5fZvrRnTPslE=
+ bh=1fRcFTq6RPTh5qA25K0UhgTH5P0nCknghouOqFEQ4jY=;
+ b=tFq0CMipgN3C7stVOytmR/t2Vytgy8KlSE+6wI2hAAOTAMG5mJ9wU7r2RVxtv6/VHI4Ukjtu/GDOXNagNtemIhj6GezAIIjvfjD6qvNXG2oQZzYHSh2NlMWT4YXir9qDEpd7zMST3yPsy3fH+kRY4JG45On5tjyEhfKt1wN9XhtZt/t+l0eAZvIeyROzGI3S/9bq0z9Z9A6ys98K0U33DzSYHyDphVTdRJNmZPiVpLZMsxUV3WWa6t4fJUArPKOdkR9ERSL+yDCypsX6s5vVH6jUF3DwoXiampU9VsTYTFDMlVAZXM8oYwg4+m13QaE3BBYjj4fWj01YvP9EW/lAmg==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from SA0PR12MB7091.namprd12.prod.outlook.com (2603:10b6:806:2d5::17)
- by CH3PR12MB9022.namprd12.prod.outlook.com (2603:10b6:610:171::8)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Tue, 1 Dec
- 2026 07:57:34 +0000
-Received: from SA0PR12MB7091.namprd12.prod.outlook.com
- ([fe80::ec33:1213:cfd8:63bc]) by SA0PR12MB7091.namprd12.prod.outlook.com
- ([fe80::ec33:1213:cfd8:63bc%5]) with mapi id 15.21.0662.012; Tue, 1 Dec 2026
- 07:57:34 +0000
-Message-ID: <405bd9d4-7832-402d-8afa-e30aac18a003@amd.com>
-Date: Tue, 1 Dec 2026 13:27:28 +0530
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4] drm/amdgpu: Fix stack buffer overflow in UALink vPod
- integrity check
-To: Lin Huiyi <xinghui79@qq.com>, Alex Deucher <alexander.deucher@amd.com>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-References: <tencent_90933440D34FACA121875E13683CE1BC3309@qq.com>
- <tencent_7718C8C3D75F9A68389BCC4B8DDC74216B07@qq.com>
-Content-Language: en-US
-From: "Lazar, Lijo" <lijo.lazar@amd.com>
-In-Reply-To: <tencent_7718C8C3D75F9A68389BCC4B8DDC74216B07@qq.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: MA5PR01CA0118.INDPRD01.PROD.OUTLOOK.COM
- (2603:1096:a01:1a7::8) To SA0PR12MB7091.namprd12.prod.outlook.com
- (2603:10b6:806:2d5::17)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from SA3PR12MB598757.namprd12.prod.outlook.com
+ (2603:10b6:806:52d::14) by MW4PR12MB6803.namprd12.prod.outlook.com
+ (2603:10b6:303:20e::10) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Tue, 1 Dec
+ 2026 07:13:07 +0000
+Received: from SA3PR12MB598757.namprd12.prod.outlook.com
+ ([fe80::e206:100:5946:a777]) by SA3PR12MB598757.namprd12.prod.outlook.com
+ ([fe80::e206:100:5946:a777%5]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
+ 07:13:06 +0000
+Date: Tue, 1 Dec 2026 18:13:01 +1100
+From: Alistair Popple <apopple@nvidia.com>
+To: Dave Airlie <airlied@gmail.com>
+Cc: Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>, 
+ Jason Gunthorpe <jgg@ziepe.ca>, Sumit Semwal <sumit.semwal@linaro.org>, 
+ Thomas =?utf-8?Q?Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+ Simona Vetter <simona.vetter@ffwll.ch>, 
+ Matthew Brost <matthew.brost@intel.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+ Dongwon Kim <dongwon.kim@intel.com>, Kevin Tian <kevin.tian@intel.com>, 
+ Xu Yilun <yilun.xu@linux.intel.com>, Karl Mehltretter <kmehltretter@gmail.com>,
+ Baolu Lu <baolu.lu@linux.intel.com>, Felix Kuehling <felix.kuehling@amd.com>, 
+ Alex Deucher <alexander.deucher@amd.com>, linux-kernel@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, 
+ intel-xe@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
+ linux-media@vger.kernel.org, 
+ linaro-mm-sig@lists.linaro.org, linux-rdma@vger.kernel.org,
+ iommu@lists.linux.dev, 
+ Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+ Christoph Hellwig <hch@lst.de>, 
+ Sagi Grimberg <sagi@grimberg.me>, linux-nvme@lists.infradead.org, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Simon Horman <horms@kernel.org>, 
+ Mina Almasry <almasrymina@google.com>, netdev@vger.kernel.org,
+ Alexey Kardashevskiy <aik@amd.com>, 
+ zhipingz@meta.com, treding@nvidia.com, jhubbard@nvidia.com,
+ chaitanyak@nvidia.com, Leon Romanovsky <leon@kernel.org>
+Subject: Re: [PATCH v3 03/24] dma-buf: Add the SGT DMA mapping type
+Message-ID: <aw5yDFk2u_bzMZD8@nvdebian.thelocal>
+References: <20261123165716.GM179082@ziepe.ca>
+ <7ac7edd0-5c38-440a-b26a-21bcbb6f4702@amd.com>
+ <awT8prWsj11TBdmP@nvdebian.thelocal>
+ <63eb7b6e-e0a8-4443-a434-0301ed59beae@amd.com>
+ <CAPM=9txheaE3=fp7=n4fYh-xshxOm+Tv=eQn9wvHVAc-b1JKDQ@mail.gmail.com>
+ <79d62f9a-cea8-4149-a673-7ef86942410d@amd.com>
+ <20261127125753.GS246011@ziepe.ca>
+ <eae24bcc-5d49-4f7a-a66b-164e8ff73bdd@amd.com>
+ <aw1S9_aGYflXPzjU@nvdebian.thelocal>
+ <CAPM=9txfgbKW9BN1Uwp0A6a-J35a=uzJf8LwsJ_j3i6nksqtcQ@mail.gmail.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAPM=9txfgbKW9BN1Uwp0A6a-J35a=uzJf8LwsJ_j3i6nksqtcQ@mail.gmail.com>
+X-ClientProxiedBy: SY5P282CA0079.AUSP282.PROD.OUTLOOK.COM
+ (2603:10c6:10:201::10) To DS4PR12MB634945.namprd12.prod.outlook.com
+ (2603:10b6:8:514::7)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA0PR12MB7091:EE_|CH3PR12MB9022:EE_
-X-MS-Office365-Filtering-Correlation-Id: 722eb374-0d64-451a-fbd9-08df4f80c229
+X-MS-TrafficTypeDiagnostic: SA3PR12MB598757:EE_|MW4PR12MB6803:EE_
+X-MS-Office365-Filtering-Correlation-Id: 0623b753-f0b8-483c-1159-08df4f7a8be2
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|1800799024|366016|23010399003|11063799006|4143699003|6133799003|261009223027099003|22082099003|18002099003|56012099006|261021130227099003|261102123227099003|261021123027099003|261026130827099003|261028144727099003|261026135527099003|261026121527099003|261026140227099003|261021135927099003|10067099003|261022105027099003|261022075727099003|261021121427099003|261022113327099003|261021133027099003|261022115727099003;
-X-Microsoft-Antispam-Message-Info: v/QDx5+NMW6fsMA6Gl0JHwac7ZryG8nw97lUYiRpNSeIm2bm4AhBx/J241Opk34xGFteR27051/VKI6DK9P+h7e9zkonILtyQn3aHR/e1ah9hfERyPYd/f+y2e1RdpEvnq8CmvlAkMA1dFnT4aIKXsLP55mbmyoLEyI8G6YSSmsd8z24A76yvxr9jQ0nMECigbJYlsr63IMExSHfmy771ZDvqi4l9Qnp6IFpt5T+mv5Fk3T98nHfY9ASLzR7m2ZZ1ZsFq4DqP9y1SIZJHqIy7/NJHvcz3me30NsVQPbhCSQZgRJMjfjAoGWMvCOU/M8ZGFPUFVIOfmbnsGRIYPgGjswjMjp2XWA9XgQb7OQ97PoZVJffVzjO7U6xegJmgRnGiAgnAshY2axhZaU5asYlwiLoHThQuNahFJ/2bmNOP8kvOz1BT3pZGHlwm+hqvoaW6elsfSAK3cZ9KOQzP81IfIwjBVbevCWdoKUYpATfon7CW0DNoL9TQWwlzHq5bcL9kazEalZrRkTxg/hgSITOvzqMqO+CgOUKVstRW34m1sKvlJKAvcptAYAe6dM8UqLnjOC2mE1sbw0jEP843WWnkks9p/AuHDOeLR3MDUR7F7NB9JOsYBO/4GPPqs3ezkNciTXufHKg49WlBbKZQmPQZzcCDW6rt23mYwBN2CxheLM=
+ ARA:13230040|366016|23010399003|1800799024|7416014|376014|10067099003|56012099006|261026121527099003|261026140227099003|261021121427099003|261028144727099003|261022105027099003|261102130727099003|261102123227099003|261009223027099003|22082099003|18002099003|11063799006|4143699003|3023799007;
+X-Microsoft-Antispam-Message-Info: jFc0gcHFyvNBbgMl2kvB6GH7XFF1RHHAiyiVfHu7dKRST7aadmx+ZnkhusZ/jYukJNZf8lZaydZ9XHCinHtnOqqeSHwlcUENhtupntKx/Uw/g7D2Hw2UUI9HBCkFBfLp65Upsasl6mbgWFAue6mMwSAup2XhLgCXtGvzpR53tlEHMYt9UCi8G2S7drhRsge8e5CEdF3dbhJNhVhLP7slv/lCT1X/HGE1TC3yHGxxchzgjQ4FhXQmsvJL/Fi7zDaNl2gZD8BGvFWsIudWhrB403dhbcdJXFu7/1Fn4FUhaGKqSRm7eXwiXWeuUH2p2YhshfgDZg9v74V9ZFE4QHp+wSUGIBhYFO3MjbWOs1L9gUTZaQ2KpFXHpbh1MNbLyH00CTP2dLdF9KJMN2TScKBgBlOgoRm6Pi9J0NFgPCEneJPypK0/PYUkoc8qFNeW/SxrGCULGsai6sqYfLuMTzVR3xxBBSMoz08mEyWJHtQnB0DYIfxwfnA0omzPuu5q71uMJiH/k+hBZq21kZzBZUK0iSjL2SKZDpdGDKcZfmHHLzT0FSERS3aFEKKu1XuCZGXK5CdOqA8BhdN42jGeMFoAu7Q4pcXF2ho9rSmXhrbCJxdGEELvv+XuEmcJYBZVcPGKs7E/8B1ORWx/sU9XGoEdQa3y7nGossKGS+a8NcqPqnE=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:SA0PR12MB7091.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(11063799006)(4143699003)(6133799003)(261009223027099003)(22082099003)(18002099003)(56012099006)(261021130227099003)(261102123227099003)(261021123027099003)(261026130827099003)(261028144727099003)(261026135527099003)(261026121527099003)(261026140227099003)(261021135927099003)(10067099003)(261022105027099003)(261022075727099003)(261021121427099003)(261022113327099003)(261021133027099003)(261022115727099003);
+ IPV:NLI; SFV:NSPM; H:SA3PR12MB598757.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(10067099003)(56012099006)(261026121527099003)(261026140227099003)(261021121427099003)(261028144727099003)(261022105027099003)(261102130727099003)(261102123227099003)(261009223027099003)(22082099003)(18002099003)(11063799006)(4143699003)(3023799007);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?b09mY3QvbTJJeGI5WTRzeVRyYUJsUlgzTFRmMWZaeTRTanp0dlRKYzBTN21q?=
- =?utf-8?B?akhUNFUzeGlDS0w4TVdaUW1vTWdUUWdpREZGUlFWa0FkQTVua3ZMeGpkNXo0?=
- =?utf-8?B?b2VMTjRPN1I2WWlhbEFSUjE3Q0NDa1RNcERSTS85a0Q5VTNXeVFVckJHODA5?=
- =?utf-8?B?L1ZwRy9xbWtnRzR6TEZVQm85NzNqSzQxMDNMblprNkZPUTlpSDJlK2JaaEx5?=
- =?utf-8?B?U0tTSW92SGQrWHdIV1o2ZUd2UE12UUQzTFk2cU9jb3R5Q0x3U014MWUycW5i?=
- =?utf-8?B?ekx2NDluSHpVZ3UyVTBmWEdrR2ZuSmMyMmxMcitGTm5rL1p6cVZXaUJ0UVZQ?=
- =?utf-8?B?ZjR6Rk9heklUUzJnWk81VEJHdWdXSHMzSFJvWnNUQW4xaEpVcXJhYkQwVUZn?=
- =?utf-8?B?ZzBodGxucCt6OHpDRGE4dDg5RWNLT0ozcFhXS1RzSXh0NnQwK3BLM0t1Ym9k?=
- =?utf-8?B?S2hWdHRCTU85Q0xzaTEyWnExQVlQRlJTbVAvUzAzbTROZVBsc0VZS05yS3Ba?=
- =?utf-8?B?dkRubHc1WmNTdU1nMHZnMEJDSnV2clgyME5tbUZldlBQWEtxcmQ4RG5KTU1a?=
- =?utf-8?B?YllnaUs3enNGdGJJY21zSjhWbHJNUTZsVmxOeVhSL0NzcFhnVVRMaENrSG55?=
- =?utf-8?B?UDRKaSt6d0NmYllkaW00T3hoaVJkYlVUZnBUUTlYbldBZ3JmVkdKMWZFeEZI?=
- =?utf-8?B?bkxIOTFXempiSTI5ZTB1aTlHY1NrVU5QNnZCV3IxYUY0dVZIOU05RHQyQXo1?=
- =?utf-8?B?aEZLMFZORjBaSzByOEFaVUM5UU1UTUZnTC8xM0JvV2JHelVScnIvTmxwZ1Fq?=
- =?utf-8?B?bHAwMC9mbit3WXhXa3BKSHhvZlMzZlo3Y2RyTTBYRjQ2Qk82eGZKWW5hL2V0?=
- =?utf-8?B?R2lxcVcvYXJSVUtCRFplSGhueERrMDJOYkVWcmRIcWFDUDdsUTlMVVd3dUxH?=
- =?utf-8?B?aVp0WlJvTy9KUG9aKzNHZE9hQ1RCbUdvUHZqTU11RDNwVTJmU1pzckdzb1hw?=
- =?utf-8?B?U2RYbEZrSVg5ZUtmMzJNb214S2NDaU5GWWVHbFNmM3M1L1lWQWV2cjVCd3JQ?=
- =?utf-8?B?REtrUDNHeGRnOXM3dXlYY3RWaTJPRlhUUWVmcHAzeTFVV3RXemM1cEVnK0tM?=
- =?utf-8?B?cGVpSUJabVdIU3RxeDVkR1lhZHVGY0NRSnR5MFZERkZ6L25XMHlrV25iOVFI?=
- =?utf-8?B?MlJXb1NNay90TG9Oa3FDOWF5UmtKVG5nNjNLWU1LNWdvdXBVYVFWZzY4SXNm?=
- =?utf-8?B?d3JxWHZPczNBNDhUL2JHanFwQmo4YW9nTjJzV2dBOTRtVWVObnl0M29VVW1l?=
- =?utf-8?B?Mm5BcVR6Syszdk1GTlZYU0NkcEhHRkdpYVF3Mlp4NCtzdGYzWjAzK3pFWkpq?=
- =?utf-8?B?RFRGOStSc2FWV0lqaXJMV254R0E3SjgzdG5jOW5iL2g0SXlVSDJHaTltVGpv?=
- =?utf-8?B?RlJDeEsrRlB3R1ZRMmp1a3ZQbFQySGdxS3A5THpSaXB4b045cTNPQUV5YXBR?=
- =?utf-8?B?SGdTTmlGWGxHUStpcWZXTnc2VDA2YlhKZm9HQ1hCNk8xa3gvYW1uQmhMb25m?=
- =?utf-8?B?TVkySldnV09tTEpGMnpvd1hPR2RrQm9McWU3RE9TenA5ZktEQ2NHOUNmZXRU?=
- =?utf-8?B?Mk54UGZ6bDhLN0wreTNSUm1KenlQSXZabHRkLzd0Ly9zOVdHc0NhY20zbHZM?=
- =?utf-8?B?K2svVjUvNklMa04wc0pTazluUi9Wank2N3BqYlVsa1Y0MEVOWXlzdWpNZjlq?=
- =?utf-8?B?eWFBak5yWXpZakpjOHorclJubTJSeXhxRzVmV2c3dTVGSHlqUUJaTGNDalFh?=
- =?utf-8?B?M29OYzZMeUZtM2k3UWJaUm5FN1BKckt0dE4zNmlqR2JxOHhiY2M5SHJqUjVa?=
- =?utf-8?B?RnBNUWRyOWdWTHRmYXdJWXdvRzNpb3Q2L3pWd253aHBqUGhuUkQ4aEptUWMy?=
- =?utf-8?B?NnEzMGlKdmhZN2hqa1c5cDRyaFdlY3RaOTc2Z1JrYlYzVUh5VmJYcWRKNnY5?=
- =?utf-8?B?N0RrVDFhZlAxQTJ1emF4dmtBTk5BQzNJTG1HOC9qUCtRWG9pUnlPMHZ5d29Y?=
- =?utf-8?B?M3ZoVVR5Zk1vd1VyVFZEakNvVmhNM2NHZHEwNDZwVzFZR2orZTNoaUhSMU5E?=
- =?utf-8?B?MDNaeHgyd2tVVWMwdHZsSkpSTC9JNkNvV1lUc0pLZkdkOTR3cmZBeFNZc09U?=
- =?utf-8?B?cDBpb3NGZDZROE4yZ1R0OU1ocSs2VSs3OS8vbkJvL21jeXFrcUIzemtxWm9O?=
- =?utf-8?B?cHlsWlRYcWJZWjVRaVlFY2kwTVZHSEpCYWZSRjJDOWtadFo0cW5IR0V3Z1Bi?=
- =?utf-8?Q?2vOuH+uOtPp3iT7PNc?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 722eb374-0d64-451a-fbd9-08df4f80c229
-X-MS-Exchange-CrossTenant-AuthSource: SA0PR12MB7091.namprd12.prod.outlook.com
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?RqQoS5c8UPRG93CQ0GnxpfTmu4JmGYwttjIDHzL5BA/kOE+iP4AYqHv4QpFb?=
+ =?us-ascii?Q?LSPATRin0WKDGR2pvXpDqYWjUgIIidDYyB8Esf+jlLRHqp7QTnwFjKo+unC3?=
+ =?us-ascii?Q?ciN0c3ijMGqfhttyA6uxKCFgdXl4/4Kf/fjrrxu3wEQT1YzgYrceTrjjcdcB?=
+ =?us-ascii?Q?eVHtTrY/5puDQ60nqPXpnbt0oIFHOMtBDBPSw3fgayTrjOpgJE0tVR0beYoi?=
+ =?us-ascii?Q?PnDCrvPCwvRvMaiE9K/Jcbzni+k1AWDXMkHTMc2wtgwptAveavjciH7UxCdt?=
+ =?us-ascii?Q?q+sa5yYWZU5eeG/cHikeqenWmDu8mNS2n41h9nzVdTjNKScA/VtyqPOfKb/g?=
+ =?us-ascii?Q?MNvQvky6Iey/eajV+ToNcjVsK6y1uDkLPgx/sgVVZDFwQ9NstaJMlC8/NK83?=
+ =?us-ascii?Q?wCYaN+SyXeX0qTXZpZjpEilqTMAmyePZfJckdTeLY5j4sSLvsY42POo46g2a?=
+ =?us-ascii?Q?c0B9V1aNawj1PY8tcD4zhEd9XVPoxg/P8rRftbjgCu5WrmC2ZpH3MOIIHz9g?=
+ =?us-ascii?Q?wmNBEJCxHZ0aWJoXAEKjama0wXUEubpNspUdMWiFPmJK6+wQ+lXzC7NZQRxn?=
+ =?us-ascii?Q?rD6hIEsOl+w1G2evKABSIvrLsA6veBSt2bTT/d+C5Sh+IvF2oCsSe7nzRR9T?=
+ =?us-ascii?Q?6bAGnjnPb0US6/S3LOrsabeCIt04JH2nv2DNvRtF3Pc2qnpx1imYuBNlIHBv?=
+ =?us-ascii?Q?6JJPYfUPsH8OzYXGBPM2WVJR12V0pvfDmFVOwjhYgPLGqt1PhSnK88X3CLPj?=
+ =?us-ascii?Q?Nhza8oGP7F2k6QNvLgVADclNqua8GRhcjRGsMoboJVo2md5lvXVtjaYpy/TP?=
+ =?us-ascii?Q?xTrzYX8opZtrhgArzrJuPvH9XVFMtLvMcom3hXkc0MuzdIrLD6SserfKgtHk?=
+ =?us-ascii?Q?B3tGbFakBJOhzTRqYzoMHRuCsFayGJgrjBF8I3v/YwiPSpfcflsY0u1Mgbxu?=
+ =?us-ascii?Q?ahFJuUpvdsYBsCGDRXRSyeDDBMqx1wIvzmDttQIlyYhAkwEVN+apgmbeLZKV?=
+ =?us-ascii?Q?+WjzK6WmnDcoHudy0AYTT9LFu7Jl19aPtS5d3UxW3lDur9D69nkpjGlJeNtX?=
+ =?us-ascii?Q?eSeZNyjJIuTZNKsvy7n7pGbEwFPQfguCvP+9HoDNbsnL7mO65xVvNzLHA1XT?=
+ =?us-ascii?Q?pyJj4xmm6nLW9iwSN+/3yY/HN1AmC4tSbGoFlhBf65J4MkJyOJTH3/92Sowl?=
+ =?us-ascii?Q?Y4/1nh6tz3NfZDnexWBhU4hsZl3WJ3gaJk7Zqo7ojZaIugtTTra/19dtNCni?=
+ =?us-ascii?Q?JPewjYXLlX7AmFOnhvqEMNu3K3dQmQteuEdBDku7QuP05YE6z3BCLqY6JWNb?=
+ =?us-ascii?Q?Vy7yKx24bM6hyX5dN7ycqZlhBZHq7GqMqP8y8z/p8c/shn/DVNVgt87StOiV?=
+ =?us-ascii?Q?Nm5IKZvMbdWoLjrETmiYwIGXjhMhEjOdMRFFTmeURcIWNDrWHG2XnGnjOeqL?=
+ =?us-ascii?Q?A17HPgXHgXYP245lh25NxcPWCXfDI5tHK5R9s6wpUPRKLHQpUTvLKa5NL7Gw?=
+ =?us-ascii?Q?vbHIl/jGeu/ED61F9aQ3JatwNfNFtmc1ov4SbEv+oZ5MX8A9vGZI+mzOCIbo?=
+ =?us-ascii?Q?msHOHiYGa6X0//MDonJfrVvpd1ndlvm88G/PEMfpAJbMimp+vvBrj6ZJBpZO?=
+ =?us-ascii?Q?lWW9Ji6nfJzEvJB7xh0OTZTXBpCOhkY8EfhqrziWEtsYB8yQENjSPIZe4XrC?=
+ =?us-ascii?Q?b0LvtkZ4uP0ODiBKYow/ZUd/w0Qo83am3KGXdovtUz76bG++fZJI+I8o9Nmq?=
+ =?us-ascii?Q?wgilkO2JEQ=3D=3D?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0623b753-f0b8-483c-1159-08df4f7a8be2
+X-MS-Exchange-CrossTenant-AuthSource: DS4PR12MB634945.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 07:57:34.3550 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 07:13:06.7818 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: NC2uMGmBQqFPOu6zA3nBl2KQ9b93e3GLcU4Npj1EpTygKuAeY8l9w3ZplmmZWUQJ
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB9022
+X-MS-Exchange-CrossTenant-UserPrincipalName: CO8YBErpiuszv/7KKFlkyA0YERlgURdfdN2QUg/OJ7nXJxUD//SfZM51qZwnDv2SMXMe6yNQTFSsSoWfSmpoZg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR12MB6803
+X-Mailman-Approved-At: Tue, 01 Dec 2026 07:59:58 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -131,92 +151,78 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-
-
-On 01-Dec-26 11:47 AM, Lin Huiyi wrote:
-> __check_local_vpod_integrity() collects the accelerator IDs of all local
-> GPUs that belong to the vPod into a fixed-size local_accels[] array.  The
-> loop is bounded by mgpu_info.num_gpu (up to MAX_GPU_INSTANCE, i.e. 64)
-> and only filters peers by vPod membership, so every matching peer is
-> appended unconditionally:
+On 2026-12-01 at 15:05 +1100, Dave Airlie <airlied@gmail.com> wrote...
+> > The problem is I can't figure out how to build that low level API.
+> >
+> > The current low level DMA API can't correctly handle PCIe P2P, or IOMMUFD, or
+> > the KVM/confidential compute use-cases (I'm less familiar with those). It can
+> > only handle creating a DMA mapping for system memory for a specific importing
+> > device.
+> >
+> > So I assume you are talking about some new API. Following Dave's lead lets call
+> > that shared_buf_map(). That would need to take some importing device context
+> > so that it could dispatch to the correct mapping code and a list of physical
+> > locations the exporter needs mapped.
+> >
+> > At a high level something like:
+> >
+> > struct dma_addr_list *shared_buf_map(import_context, location_list);
+> >
+> > Where the import_context is some importer specific struct opaque to the exporter
+> > and the location list is a list of either PCIe MMIO or system RAM physical
+> > addresses.
+> >
+> > Every exporter ->map_dma_buf() should call shared_buf_map() instead of
+> > open-coding their own mapping code, as I think we all agree we don't want that
+> > open-coded.
+> >
+> > Placement selection can be dealt with as a separate topic, so setting that
+> > aside means passing in the same location list regardless of importing device.
+> > shared_buf_map() then has to dispatch to the correct mapping generation code -
+> > either DMA API, PCIe peer-to-peer API, IOMMUFD API, KVM API or maybe some other
+> > importing device/driver specific API.
+> >
+> > I could see how that could be made to work, but it seems more complex than
+> > a dma_buf exporter op that returns a list of physical locations and a helper
+> > library that importers call to do the mapping into whatever importer specific
+> > context is needed. Instead you would have to add importer specific callbacks
+> > that the shared_buf_map code could call along with plumbing the importer context
+> > through.
 > 
-> 		local_accels[n_local_accels++] = accel_id;
+> This is where I got to thinking it might end up, not that we have an
+> export function that actually exports anything, but merely advertises
+> this provider has an object with this fd and it can export it in these
+> ways.
 > 
-> There is no check that n_local_accels stays below
-> AMDGPU_UALINK_LOCAL_ACCELS_MAX, so a pod with more local GPUs than the
-> array can hold writes past the end of a stack array.  The oversized
-> count is then propagated to peer_info->n_local_accels, and the
-> downstream loops in amdgpu_ualink_is_local_accel() and
-> activate_local_vpod() walk past the end of the peer's local_accels[]
-> array as well.
+> Then on import we'd have to go into the exporter and setup the object
+> that gets shared between that specific importer/exporter combination
+> and not always have a singular export, but one per import, that I
+> suppose could be refcounted per export if lots of importers wanted the
+> same thing.
+
+That sounds reasonably complex. Do you have a vague plan, ideally in the form
+of data-structures/API definitions, that would help explain what it would look
+like?
+
+For now I have sent a simplified RFC series -
+https://lore.kernel.org/dri-devel/20261201-dmabuf_shared_buf_v1_xe_rc5-v1-0-b672717c7fc9@nvidia.com/T/#t - that drops the placement
+bits and implements the rough plan I outlined in
+https://lore.kernel.org/dri-devel/awZ_Os1pXelOGaFP@nvdebian.thelocal/ . I'm not
+sure it addresses everything, but I'd be interested in getting feedback on what
+it gets right and what specifically needs fixing/changing, and how, to satisfy
+the design constraints.
+
+Thanks.
+
+ - Alistair
+
+> Now maybe we can't call this dma-buf, but I think dma-buf is a subset of this.
 > 
-> Reject a pod that reports more local peers than the array can hold, and
-> only copy the entries that were filled in.
-> 
-> Changes since v3:
-> - Move the bounds check back into the loop.  Testing mgpu_info.num_gpu
->    before the loop is not equivalent: that counter includes non-UALink
->    GPUs and GPUs in other vPods, so valid configurations would be
->    rejected; and it misses the overflow when adev was already removed
->    from mgpu_info.gpu_ins[] by amdgpu_unregister_gpu_instance() during
->    reset or unload, where n_local_accels still reaches 9 with 8
->    remaining peers.
-> 
-
-Sashiko analysis is a theoretical possibility.
-
-The actual intention of the code and the actual platform configuration is -
-
-AMDGPU_UALINK_LOCAL_ACCELS_MAX represents the maximum possible local 
-GPUs which are part of a physical pod (not VPOD). The number of GPUs 
-that are registered in mgpu_info.num_gpu will also be restricted to the 
-same number because of the way platform is configured.
-
-Thanks,
-Lijo
-
-> Changes since v1:
-> - Keep AMDGPU_UALINK_LOCAL_ACCELS_MAX at 8 as the current limit is
->    sufficient (Lijo Lazar).
-> 
-> Fixes: 0e8eb0dcea51 ("drm/amdgpu: Assign accel state based on ASP config")
-> Signed-off-by: Lin Huiyi <xinghui79@qq.com>
-> ---
->   drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c | 8 +++++++-
->   1 file changed, 7 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c
-> index d025b4183b..b4fac5ecab 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c
-> @@ -1243,6 +1243,12 @@ static int __check_local_vpod_integrity(struct amdgpu_device *adev)
->   				 accel_id);
->   			return -EINVAL;
->   		}
-> +		if (n_local_accels >= AMDGPU_UALINK_LOCAL_ACCELS_MAX) {
-> +			dev_warn(adev->dev,
-> +				 "UALINK: integrity fail: too many local vpod peers: %u (max %u)\n",
-> +				 n_local_accels + 1, AMDGPU_UALINK_LOCAL_ACCELS_MAX);
-> +			return -EINVAL;
-> +		}
->   		local_accels[n_local_accels++] = accel_id;
->   	}
->   
-> @@ -1257,7 +1263,7 @@ static int __check_local_vpod_integrity(struct amdgpu_device *adev)
->   
->   		peer_info->n_local_accels = n_local_accels;
->   		memcpy(peer_info->local_accels, local_accels,
-> -		       sizeof(local_accels));
-> +		       n_local_accels * sizeof(*local_accels));
->   	}
->   
->   	return 0;
-
+> Dave.
