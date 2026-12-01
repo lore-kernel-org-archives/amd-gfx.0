@@ -2,77 +2,77 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A5EB606A337
-	for <amd-gfx@archiver.kernel.org>; Wed,  2 Dec 2026 10:49:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E00B606A338
+	for <amd-gfx@archiver.kernel.org>; Wed,  2 Dec 2026 10:49:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ARdGILC9
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MZcWOJ3t
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 59A241120DF;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 654501120E3;
 	Wed,  2 Dec 2026 10:49:03 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 45A1110FA60;
- Tue,  1 Dec 2026 15:59:53 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3456F10FD1D;
+ Tue,  1 Dec 2026 21:03:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796140793; x=1827676793;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=ZK9XXKm2jWtwsqeykVhXWNV60Q9nXxPqD5QOAthiPug=;
- b=ARdGILC9G9OoFEZSYsFYAZHF53LfTBXnyw3HYGy42BD23+2GKoPuANgr
- wE+R0auRdYEraXBnbfv0x6VJ50qpugfhQiOg5GOlM7LL2dfBSNhk5cswN
- 5hVS8n9kF11igGC8kPnv4dkKLYPR8b88Zh39IQyF6B/SQrLaBCtuF4d5r
- g81fMz6sCFlo4xZW1Ki984+cxYT/yAJhiJW2geK/pB0oIctpxOi4q+g7A
- CXsWcgb8zFfuNAkxZQLlkLg7HMGav9XA1sjvM+mwFQLKrm0U6QVfhIi1T
- daZhduuzZuJY/LaZdRa+MSL7cpqPk/zIdZWncBlQKp9gQuMehiTYXl4F2 w==;
-X-CSE-ConnectionGUID: gvGevefUSG2BGLRYdwz+TQ==
-X-CSE-MsgGUID: f2zns9kVQBSeIemOx+epDA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5028135"
+ t=1796159034; x=1827695034;
+ h=date:from:to:cc:subject:message-id:references:
+ mime-version:in-reply-to;
+ bh=+TbB6+2wFh1DP4EKHrFopYeANmGRktOpa5FU2hva2Qo=;
+ b=MZcWOJ3tMSC1n6x/oizMVqaB9vvVlvDtwIrC4hu7ZwFI6/Uf2QDo/KHK
+ pXlN1tMeUWnbUPfDeUnFvBLzdz6GEeXfAn4c8c3qPWk9MaFJkuEs8oeWV
+ HjxTfocqMZssX3KEfR64gpyoj36exnPQW2yfnebqZMzt91GrwAs3iKGFK
+ 9W/Vzi7hyNi0Au7kyyKgaSE1UibSBdTnI4bWI0u+WsnU1Jbvwtj5DaIyR
+ 5J9ipnfhP1KKPuwDhhx8g5rmZNwEx4yaYZlZSMtPWL5Nz+FcTi4gFsHjg
+ own/fgPanfEVXZnKM6pt28PLrQ5a8IhvrczXV499UIlXB2J2JzcKCLSvQ w==;
+X-CSE-ConnectionGUID: fFiwSEcRRGWu40bcT+Xl2A==
+X-CSE-MsgGUID: YYrr892DQcOGjNSb8lqGgA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5025037"
 X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="5028135"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
- by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 01 Dec 2026 07:59:53 -0800
-X-CSE-ConnectionGUID: WeT5fJYqT1y+aghjnXMnWQ==
-X-CSE-MsgGUID: JNFMl/zpSwSow8z1F7QJ1w==
+   d="scan'208";a="5025037"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+ by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 01 Dec 2026 13:03:53 -0800
+X-CSE-ConnectionGUID: Sqv4U3VuRQazOvgQlW5J6Q==
+X-CSE-MsgGUID: 4E4aAjoBRfWk1h8HMV2Inw==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; d="scan'208";a="13251036"
-Received: from pgcooper-mobl3.ger.corp.intel.com (HELO localhost)
- ([10.245.245.21])
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; d="scan'208";a="13342978"
+Received: from carterle-desk.ger.corp.intel.com (HELO kekkonen.fi.intel.com)
+ ([10.245.245.97])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 01 Dec 2026 07:59:44 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-To: Bjorn Helgaas <bhelgaas@google.com>,
- Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>,
- Rob Herring <robh@kernel.org>,
- =?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kw@linux.com>,
- Alex Deucher <alexander.deucher@amd.com>,
- =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
- Jani Nikula <jani.nikula@linux.intel.com>,
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>,
- Tvrtko Ursulin <tursulin@ursulin.net>,
- Matthew Brost <matthew.brost@intel.com>,
- =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
- =?UTF-8?q?Micha=C5=82=20Winiarski?= <michal.winiarski@intel.com>,
- =?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>,
+ 01 Dec 2026 13:03:48 -0800
+Received: from kekkonen.localdomain (localhost [IPv6:::1])
+ by kekkonen.fi.intel.com (Postfix) with SMTP id 91701122C79;
+ Tue, 01 Dec 2026 23:03:45 +0200 (EET)
+Date: Tue, 1 Dec 2026 23:03:45 +0200
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
+ 6 krs, Bertel Jungin Aukio 5, 02600 Espoo
+From: Sakari Ailus <sakari.ailus@linux.intel.com>
+To: "Nirujogi, Pratap" <pnirujog@amd.com>
+Cc: Seifelden Abdelmonem <saif.elden.hatim@gmail.com>,
+ Mario Limonciello <superm1@kernel.org>,
+ Alex Deucher <alexander.deucher@amd.com>, Hans de Goede <hansg@kernel.org>,
+ Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ Bin Du <bin.du@amd.com>, Nirujogi Pratap <pratap.nirujogi@amd.com>,
+ Benjamin Chan <benjamin.chan@amd.com>, King Li <King.Li@amd.com>,
+ Caspar Adriani <caspar.adriani@proton.me>,
+ Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
+ Arec Kao <arec.kao@intel.com>, Mauro Carvalho Chehab <mchehab@kernel.org>,
  David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
- intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- Honghui Zhang <honghui.zhang@mediatek.com>, linux-pci@vger.kernel.org,
+ amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ platform-driver-x86@vger.kernel.org, linux-media@vger.kernel.org,
  linux-kernel@vger.kernel.org
-Cc: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- stable@vger.kernel.org
-Subject: [PATCH 04/15] PCI: Consistently use Header Type to detect bridge
- headers
-Date: Tue,  1 Dec 2026 17:58:28 +0200
-Message-ID: <20261201155844.2278-5-ilpo.jarvinen@linux.intel.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261201155844.2278-1-ilpo.jarvinen@linux.intel.com>
-References: <20261201155844.2278-1-ilpo.jarvinen@linux.intel.com>
+Subject: Re: [RFC PATCH 2/3] platform/x86: amd_isp4: add the OV13B10
+ (OMNI13B1) board configuration
+Message-ID: <aw82MeD7PGx1vsbi@kekkonen.localdomain>
+References: <20261103155313.114347-1-saif.elden.hatim@gmail.com>
+ <20261103155313.114347-3-saif.elden.hatim@gmail.com>
+ <avMH5glolytc9L86@kekkonen.localdomain>
+ <886d2fe0-ac06-407f-b1db-f8d7857282c5@amd.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <886d2fe0-ac06-407f-b1db-f8d7857282c5@amd.com>
 X-Mailman-Approved-At: Wed, 02 Dec 2026 10:49:01 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -84,91 +84,52 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The Header Type decides the layout of the config space. A Type 0 header
-is used by endpoints and a Type 1 header by bridges, which have the
-bridge window registers. Earlier, Type 2 was also used for CardBus
-bridges. The Class Code only describes the function of the device.
+Hi Pratap,
 
-Commit b2fb5cc57469 ("PCI: Rely on config space header type, not class
-code") converted bridge window sizing and assignment to use the Header
-Type, but __pci_bridge_assign_resources(), pci_claim_bridge_resource()
-and pci_bus_release_bridge_resources() still use the Class Code to
-detect bridges. Using an inconsistent classifier creates corner cases
-in programming, claiming, and releasing the bridge windows of Type 1
-bridges whose Class Code is not PCI_CLASS_BRIDGE_PCI.
+On Fri, Nov 20, 2026 at 03:54:26PM -0500, Nirujogi, Pratap wrote:
+> Hi Sakari,
+> 
+> On 11/10/2026 7:02 AM, Sakari Ailus wrote:
+> > Caution: This message originated from an External Source. Use proper caution when opening attachments, clicking links, or responding.
+> > 
+> > 
+> > Hi Seifelden,
+> > 
+> > Thanks for the set.
+> > 
+> > On Tue, Nov 03, 2026 at 06:53:12PM +0300, Seifelden Abdelmonem wrote:
+> > > +#define AMDISP_OV13B10_HID           "OMNI13B1"
+> > 
+> > Any idea who allocates these HIDs? Omnivision ACPI ID prefix is "OVTI" and
+> > "OMNI" is indeed unallocated. I presume these HIDs have been "allocated" by
+> > AMD? This is not the first time something like this happens but it would be
+> > good to avoid it from happening in the future.
+> > 
+> Apologies for the delayed response.
+> 
+> Thank you for bringing this up. You are correct that "OMNI" is not
+> registered with the UEFI Forum. The OMNI5C10 and OMNI13B1 IDs were created
+> by AMD. Since these IDs are already present on shipped platforms, they need
+> to continue to be recognized by the kernel to maintain compatibility with
+> those platforms.
 
-Consistently use the Header Type to detect bridges also in those
-functions. If filtering out Type 1 devices with an unexpected Class Code
-is desirable, it should be done in pci_setup_device() which already
-does similar filtering for the other Header Types.
+Agreed, hopefully "OMNI" will remain unallocated.
 
-Fixes: b2fb5cc57469 ("PCI: Rely on config space header type, not class code")
-Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-Cc: stable@vger.kernel.org
----
+> 
+> Going forward, we will use IDs registered with the UEFI Forum
+> (https://uefi.org/ACPI_ID_List?acpi_search) i.e. "OVTI" for OmniVision.
 
-This patch supercedes the change in the cardbus series:
+Do bear in mind "OVTI" namespace is managed by Omnivision. Only Omnivision
+can allocate ACPI IDs in it. If you need to allocate one, then use "AMDI".
 
-  https://lore.kernel.org/linux-pci/20261109210714.3862-3-ilpo.jarvinen@linux.intel.com/
-
- drivers/pci/setup-bus.c | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/pci/setup-bus.c b/drivers/pci/setup-bus.c
-index ea0039fb6ad0..c1033191571c 100644
---- a/drivers/pci/setup-bus.c
-+++ b/drivers/pci/setup-bus.c
-@@ -948,7 +948,7 @@ int pci_claim_bridge_resource(struct pci_dev *bridge, int i)
- 	if (pci_claim_resource(bridge, i) == 0)
- 		return 0;	/* Claimed the window */
- 
--	if ((bridge->class >> 8) != PCI_CLASS_BRIDGE_PCI)
-+	if (bridge->hdr_type != PCI_HEADER_TYPE_BRIDGE)
- 		return 0;
- 
- 	if (i > PCI_BRIDGE_PREF_MEM_WINDOW)
-@@ -1636,12 +1636,12 @@ static void __pci_bridge_assign_resources(struct pci_dev *bridge,
- 
- 	__pci_bus_assign_resources(b, add_list, fail_head);
- 
--	switch (bridge->class >> 8) {
--	case PCI_CLASS_BRIDGE_PCI:
-+	switch (bridge->hdr_type) {
-+	case PCI_HEADER_TYPE_BRIDGE:
- 		pci_setup_bridge(b);
- 		break;
- 
--	case PCI_CLASS_BRIDGE_CARDBUS:
-+	case PCI_HEADER_TYPE_CARDBUS:
- 		pci_setup_cardbus_bridge(b);
- 		break;
- 
-@@ -1701,7 +1701,7 @@ static void pci_bus_release_bridge_resources(struct pci_bus *bus,
- 
- 		is_leaf_bridge = false;
- 
--		if ((dev->class >> 8) != PCI_CLASS_BRIDGE_PCI)
-+		if (dev->hdr_type != PCI_HEADER_TYPE_BRIDGE)
- 			continue;
- 
- 		if (rel_type != whole_subtree)
-@@ -1718,7 +1718,7 @@ static void pci_bus_release_bridge_resources(struct pci_bus *bus,
- 	if (pci_is_root_bus(bus))
- 		return;
- 
--	if ((bus->self->class >> 8) != PCI_CLASS_BRIDGE_PCI)
-+	if (bus->self->hdr_type != PCI_HEADER_TYPE_BRIDGE)
- 		return;
- 
- 	if ((rel_type == whole_subtree) || is_leaf_bridge)
 -- 
-2.47.3
+Regards,
 
+Sakari Ailus
