@@ -2,41 +2,55 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF437606A31A
-	for <amd-gfx@archiver.kernel.org>; Tue,  1 Dec 2026 14:28:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58FA1606A31A
+	for <amd-gfx@archiver.kernel.org>; Tue,  1 Dec 2026 14:36:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hyfC023u
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eg+sTOuo
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8340D10F99A;
-	Tue,  1 Dec 2026 14:28:49 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DB11110F993
- for <amd-gfx@lists.freedesktop.org>; Tue,  1 Dec 2026 14:28:42 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5A52C10E9FA;
+	Tue,  1 Dec 2026 14:36:14 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0ED7110E9E1;
+ Tue,  1 Dec 2026 14:36:08 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 956F943996;
- Tue,  1 Dec 2026 14:28:42 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 596AB1F00893;
- Tue,  1 Dec 2026 14:28:42 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 51F2462590;
+ Tue,  1 Dec 2026 14:36:07 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EFE351F00898;
+ Tue,  1 Dec 2026 14:36:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796135322;
- bh=0GIGxwEHJ9+zawyYAlrw0M89vTIMrXFRCSHddkcR13E=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=hyfC023u/r1iPT/JwSUEZTPrapVTidfWuiQpbRmkd17Aiavc/+PozuXCOlZimPM+9
- zquSzZLr55qkQXo46vRnboNLKlbzSlsG3p+DW8px1rGKjYzvDBhVNopcNPVqPUZO3z
- io+8bi07LiK9UzgN7Z5ruzN2+0qObxAlAC6t7O6ZFscC1VIYHihNJIfCtllGB6qTXs
- YJfsypjHwtdk6Oc1kKuu3A1tQk9Av5UyJU2bhcXD/+IL975+01FMM/MtpEzkw2sKXI
- I/XDAXV1uZwQK81XvqegyhxEu15LsVj1vEQK71WyDDuFT5F2r0I/cH7V8YPsESuAUS
- J1yZ2T5giLtDw==
-Message-ID: <sashiko-outbox-243482@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/3] drm/amdgpu: clear in_runpm when runtime suspend
- fails in prepare
-To: "James Zhu" <James.Zhu@amd.com>, amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261201141500.3346608-1-James.Zhu@amd.com>
-References: <20261201141500.3346608-1-James.Zhu@amd.com>
-Content-Type: text/plain; charset=utf-8
+ s=k20260515; t=1796135767;
+ bh=1NRopG7rYqQ/+rWJrvcPQMtLQn5DawTjJaib+c4/moc=;
+ h=Date:Subject:Cc:To:From:References:In-Reply-To;
+ b=eg+sTOuocvBl9N0wFPNNfBwS2WfDDe+ql+0jPijGe9Qdi7exgS0CARokuCYbIXvYu
+ 6urt6QogEtiTEmZZwShm6tdiGrGehpLKC4zvr+ZDbP7ZTpVpA0SkAOTmgoyp8pr93X
+ EdfbnFU6TMPgwYDEHi4nrsN7GxHwSCMIBzq+ao7jA5DftwbIvsPy/QoBXY49aYMHSr
+ nOhpIUKW1k6R5U4mUVahYN+hoBF5En84gXaf3rt5M1STKonQ6NSN5t7YUUTHI68XOf
+ agM4LyXiHU1GiPnRxJOKxXeHkCABeNoDsXzUT4GIZrSaz7Zk31kLnna1o3NkO6kseK
+ 8lf1NdDXyF2UA==
+X-Archived-By: <archiver.kernel.org>
+Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 14:28:41 +0000
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 01 Dec 2026 15:36:01 +0100
+Message-Id: <DN9GZLN9FOKT.3IESTSA0G3IRP@kernel.org>
+Subject: Re: [PATCH v2 0/3] dma-fence: Properly order timestamps
+Cc: "Sumit Semwal" <sumit.semwal@linaro.org>,
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, "Alex Deucher"
+ <alexander.deucher@amd.com>, "David Airlie" <airlied@gmail.com>, "Simona
+ Vetter" <simona@ffwll.ch>, "Matthew Brost" <matthew.brost@intel.com>,
+ "Maarten Lankhorst" <maarten.lankhorst@linux.intel.com>, "Maxime Ripard"
+ <mripard@kernel.org>, "Thomas Zimmermann" <tzimmermann@suse.de>, "Tvrtko
+ Ursulin" <tvrtko.ursulin@igalia.com>, "Pierre-Eric Pelloux-Prayer"
+ <pierre-eric.pelloux-prayer@amd.com>, "Shahyan Soltani"
+ <shahyan.soltani@amd.com>, "Ruslan Vagner" <rusya92266@gmail.com>, "Mario
+ Limonciello (AMD)" <superm1@kernel.org>, "Gustavo Padovan"
+ <gustavo.padovan@collabora.com>, "Chris Wilson" <chris@chris-wilson.co.uk>,
+ <linux-media@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
+ <linux-kernel@vger.kernel.org>, <amd-gfx@lists.freedesktop.org>
+To: "Philipp Stanner" <phasta@kernel.org>
+From: "Danilo Krummrich" <dakr@kernel.org>
+References: <20261201091712.716354-2-phasta@kernel.org>
+In-Reply-To: <20261201091712.716354-2-phasta@kernel.org>
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -46,73 +60,37 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found no new issues
-in this patch, but noticed 1 related pre-existing issue it does not
-introduce:
-- [High] drm/amdgpu: uncleaned runpm state in
-  amdgpu_pmops_runtime_suspend() [1]
---
+On Tue Dec 1, 2026 at 10:17 AM CET, Philipp Stanner wrote:
+>   - Avoid "hotfix" rhetoric. (Danilo)
 
-commit 3c42fe64301c37b90df126008a21b7d19c71b9fc
-Author: James Zhu <James.Zhu@amd.com>
+This wasn't about terminology. I'm questioning why this is needed as a late
+cycle fix.
 
-drm/amdgpu: clear in_runpm when runtime suspend fails in prepare
+You pointed out that this gap already exists for a very long time and we do=
+n't
+have any reports for this causing issues in practice.
 
-This commit routes amdgpu_device_prepare() failures in
-amdgpu_pmops_runtime_suspend() through the error cleanup block so that
-adev->in_runpm and adev->mp1_state are reset on failure.
+Additionally, you mention below that you work on a proper solution that you=
+ will
+post soon.
 
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c b/drivers/gpu/drm/am=
-d/amdgpu/amdgpu_drv.c
-> index d2db20c172c69..7bd53054ef6e7 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
-> @@ -2907,9 +2907,8 @@ static int amdgpu_pmops_runtime_suspend(struct devi=
-ce *dev)
->  		adev->mp1_state =3D PP_MP1_STATE_UNLOAD;
-> =20
->  	ret =3D amdgpu_device_prepare(drm_dev);
-> -	if (ret)
-> -		return ret;
-> -	ret =3D amdgpu_device_suspend(drm_dev, false);
-> +	if (!ret)
-> +		ret =3D amdgpu_device_suspend(drm_dev, false);
->  	if (ret) {
->  		adev->in_runpm =3D false;
->  		if (adev->pm.rpm_mode =3D=3D AMDGPU_RUNPM_BOCO)
+So, why do we need this as a quick late cycle fix? Why can't we just go wit=
+h
+your proper fix? What does the proper fix look like?
 
-[Severity: High]
-This problem wasn't introduced by this patch, but on AMDGPU_RUNPM_PX
-systems does this error path [1] leave drm_dev->switch_power_state
-stuck at DRM_SWITCH_POWER_CHANGING when amdgpu_device_prepare() or
-amdgpu_device_suspend() fails?
+Now, of course the regression potential of this series is surveyable, but g=
+iven
+that you say it is temporary and you send a proper fix soon, it seems
+unnecessary.
 
-Earlier in amdgpu_pmops_runtime_suspend():
-
-drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c:amdgpu_pmops_runtime_suspend() {
-    ...
-	adev->in_runpm =3D true;
-	if (adev->pm.rpm_mode =3D=3D AMDGPU_RUNPM_PX)
-		drm_dev->switch_power_state =3D DRM_SWITCH_POWER_CHANGING;
-    ...
-}
-
-Because the failure cleanup does not restore drm_dev->switch_power_state
-to DRM_SWITCH_POWER_ON, drm_open_helper() will reject all subsequent DRM
-device opens with -EINVAL while the device remains active.
-
-[1] https://sashiko.dev/#/bug/linux-c9ddb109-ab18-4c50-8882-a9a764aa1bd4
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201141500.3346=
-608-1-James.Zhu@amd.com?part=3D1
+> I propose stuffing these hotfixes into the stable kernel / misc-fixes
+> while we move on on misc-next with a more proper solution. I'll post a
+> series for that soonish, too.
