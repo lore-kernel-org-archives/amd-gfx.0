@@ -2,125 +2,124 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B662606A32A
-	for <amd-gfx@archiver.kernel.org>; Tue,  1 Dec 2026 06:15:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AEE4606A31A
+	for <amd-gfx@archiver.kernel.org>; Tue,  1 Dec 2026 06:15:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=FNoN1HKu
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=bbi7j+LM
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9BB4910E846;
-	Tue,  1 Dec 2026 06:15:25 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D579F10E93E;
+	Tue,  1 Dec 2026 06:15:52 +0000 (UTC)
 Received: from SA9PR02CU001.outbound.protection.outlook.com
- (mail-southcentralusazon11013015.outbound.protection.outlook.com
- [40.93.196.15])
- by gabe.freedesktop.org (Postfix) with ESMTPS id ADE7110E846
- for <amd-gfx@lists.freedesktop.org>; Tue,  1 Dec 2026 06:15:18 +0000 (UTC)
+ (mail-southcentralusazon11013037.outbound.protection.outlook.com
+ [40.93.196.37])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9A90210E93E
+ for <amd-gfx@lists.freedesktop.org>; Tue,  1 Dec 2026 06:15:46 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=UauNL7oUqNvDOp6tzLB30aGWynJOM6IZzJN0bFaDWKBwRABhAYpdHwUSUxOD+xB7h/YZmf8CdURwSke1puCPvozed08/becvrq9N0VS+WrSY1oNbCEphWRQN9PqkI1wpAfQ+tgZoMGLIAughjEvlGSvnaVzni3f7pmQhDv+1NDWsGFFpMz8So1jI5Pac6i+C6VRyNm5TgN9oYEz0/5ja+dW3ewlbYXojsLSeogAh8CRtEYjVQViph4UzKtf/szP8Pn2ppkcGajpxlAl6co1j5CkQMKY8l1POfz7cjjzIXljWGnCUYFNXQRIfi6HkwzgLqc1tbYiE6FzeqlUDNlkF9Q==
+ b=r9wlSG3s6A6whSlBhE+jgVzSeIqMmET56BvbrN9tNEMNSuo43r0oAz/agD9Tep96qzlY1bWtjmQS8Fj1nEJvEsyH62DSFQGS5MxDiupeUV86CXkev3tzz/h1PDVRtWUogdjAG9FLFiNkgWvr3J/76t5is7lzdVND1WKu1lE+TmIAEyxq4kt5AwnVig3UIdTh2DhtueFLefDvdeSvYuZ3cpB8iOa/Wl7R83ocplBcK8lcev2iueZs66ZghRKr2z9FRwkEXQv5hGoc41w41DLyCmwCF8CUNNqQ4AIeXm0AJNJd/qnDMx7rkeixWQP11YZWA5vYcQ4/9j5NBUMo85HGVQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=t7Pk9p/hhrvOY7neYRws3VP18dVaCIt+xlbKASwPxuU=;
- b=QWP24dap/WCzO9B0UgC47IKMh/JQEpW3skA41A2B+9UwsQY1oCa5rXPxTdaT1e3ddqcuFXWq7111czG0OredSkPf+0ilkY/7UENChVncpJuOD3uV9vdtHTcmvDQuK1dvmK88lwG96qSIYg/g6nTUti/+n+JrBE5MWq242939zSBJL+G1fe4ilcjY6k2gMyQvnK73IHEbxdbxdGt/YRdwtoA9+7pQJS3cwp1kHytHv0B4VhPWLJZoVMlYNx2t2NeS/zkHampfRqRVZcahtIAzNB20srh5NVElV26Rbp2qjMD38bjmOYemiBk8+N49SFpbTnasX4NxjLXkFH2ImVMgAg==
+ bh=pPUdcUd279HCce4dLBQP2XutHMQU3O5NuiougpD7z90=;
+ b=Cee2gnGhB1C4mx5Z0P87infUhP60e/wa4EjCNX3afzdReROXGcqR1BnpwWjoN8Wmj9ExdWLXfIZGXLKJzw6U9EpNvNk7hHgXl/ATdJbS8/SY3B95yFEC1CH169Sz+SLCzeBbZiPzRBe2ETupZJFWM/B3rVaFrYIuekQJcIbiAHE+z1fNfdPPsyKysqK+cILbG0jcFmRJJw+tZ6a1wPfxSTmFjIUHzVfCD08Qs4v9aZuS/0CxSnPBSTOpUobIDiTknL0FGaEOvIcWgEHF/wjsd+bZPr8MFksumefqnYbtHhrL/mDOPihOOgexKVFvHOBX4HnjhqR4eQue2hVrQU7Wfg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
  header.d=amd.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=t7Pk9p/hhrvOY7neYRws3VP18dVaCIt+xlbKASwPxuU=;
- b=FNoN1HKuXjX4QlVGzvsL1XA8lXjUxzY5l2cEsxgCmQ6UnrPZOCq0hzBXuc+/onOB3l3qymQ8yBO7aJwp2lS+l+V7Tvpg9Xe0VCpE3Zit/1QU11a8o3tezPAEBU+5jO0qnpAyrhO2RB7ze5OCXjtDo3PdcIGeNKmZRTndizN0xEU=
+ bh=pPUdcUd279HCce4dLBQP2XutHMQU3O5NuiougpD7z90=;
+ b=bbi7j+LMM6htD2OZFlL1QHQ3ybjIt1Zyf0KBIAX1o5Sj6sxRyNxELNoKM81p0MudiEsoXEHgHXAahTQzF7Ok0yz9xSwYkR/cpDGKVGOI4hZxAvXxb9ivZB4k2a3r+E6OzXTUnEqC5g9tURLPCzBpiGy4txwgU3E9xZ7BHFP64mo=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=amd.com;
 Received: from CY8PR12MB7170.namprd12.prod.outlook.com (2603:10b6:930:5a::18)
  by MN6PR12MB8471.namprd12.prod.outlook.com (2603:10b6:208:473::19)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.7; Tue, 1 Dec 2026
- 06:15:14 +0000
+ 06:15:42 +0000
 Received: from CY8PR12MB7170.namprd12.prod.outlook.com
  ([fe80::7565:bdd3:383a:de5f]) by CY8PR12MB7170.namprd12.prod.outlook.com
  ([fe80::7565:bdd3:383a:de5f%3]) with mapi id 15.21.0662.007; Tue, 1 Dec 2026
- 06:15:13 +0000
-Message-ID: <12571ff5-f74c-4b83-b7f8-b587200d7861@amd.com>
-Date: Tue, 1 Dec 2026 14:15:05 +0800
+ 06:15:42 +0000
+Message-ID: <e0b64713-dcc4-4786-b494-380dde2eb7fc@amd.com>
+Date: Tue, 1 Dec 2026 14:15:34 +0800
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/9] drm/amdgpu: rework eviction lock handling into
- critical section v3
+Subject: Re: [PATCH 2/9] drm/amdgpu: fix cleared PDE/PTE flag generation
 To: christian.koenig@amd.com
-Cc: Huang Rui <Ray.Huang@amd.com>, amd-gfx@lists.freedesktop.org,
- natalie.vock@gmx.de, Alexander.Deucher@amd.com, Felix.Kuehling@amd.com,
- Philip.Yang@amd.com, timur.kristof@gmail.com, cascardo@igalia.com,
- tvrtko.ursulin@igalia.com
+Cc: amd-gfx@lists.freedesktop.org, natalie.vock@gmx.de,
+ Alexander.Deucher@amd.com, Felix.Kuehling@amd.com, Philip.Yang@amd.com,
+ timur.kristof@gmail.com, cascardo@igalia.com, tvrtko.ursulin@igalia.com
 References: <20260928151041.1857-1-christian.koenig@amd.com>
+ <20260928151041.1857-2-christian.koenig@amd.com>
 Content-Language: en-US
 From: "Huang, Honglei" <honghuan@amd.com>
-In-Reply-To: <20260928151041.1857-1-christian.koenig@amd.com>
+In-Reply-To: <20260928151041.1857-2-christian.koenig@amd.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: TPYP295CA0037.TWNP295.PROD.OUTLOOK.COM
- (2603:1096:7d0:7::16) To CY8PR12MB7170.namprd12.prod.outlook.com
+X-ClientProxiedBy: TPYP295CA0034.TWNP295.PROD.OUTLOOK.COM
+ (2603:1096:7d0:7::14) To CY8PR12MB7170.namprd12.prod.outlook.com
  (2603:10b6:930:5a::18)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: CY8PR12MB7170:EE_|MN6PR12MB8471:EE_
-X-MS-Office365-Filtering-Correlation-Id: a976e618-a62c-427c-2a2c-08df4f7275f8
+X-MS-Office365-Filtering-Correlation-Id: 80c8fded-a7db-451a-4e49-08df4f728754
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|376014|23010399003|1800799024|261022105027099003|261022075727099003|261102123227099003|56012099006|11063799006|10067099003|261026140227099003|260925022911599003|260925021911599003|260925021311599003|261026121527099003|261021123027099003|261028144727099003|261021121427099003|18002099003|261009223027099003|22082099003|6133799003|3023799007;
-X-Microsoft-Antispam-Message-Info: wwLqdcbZVGgV/AlCib5QA28N57Egfi5YPUy4dMc6cLRhCooLpcZRFfAsayGTslisj0aRF/zeFInZXe8UhORWwCTXAseRxlfy2nZGZKf5IWOl++yuRAxx4uCZkUb4E5AMXEmGAsK533yga+SfC7x3P1+gt7zN+8g3p2NMg+9yLQSWYYMIHb/XwP7KcCE9QiqDzx03WEzF5VhQ5Efh8/AUNXNMXWe7UOdI9M93dmeJgkHvWrrBwdSZslo03gMaWDP8FqRYDq36cEaCHQh+RO10ONBOIZjwA13IdWqa9eKK+mXDZ2FygszBLopcrkqqbf21bkKr1lDV35ZhbmRCqqjVdvrgKcNih3myShGyxbVlajNzcWWOyurRdXgr/6venueSAiC2daFfu3fjcY+ehY5VyiwmEbGrTq7dNpiJkOcae86gpf7GiX7KwlHYOdkXRh6El55+JpahZF3lzua6FLj2o7hcroC44jkumiULXGE0jhXaWwL704CkJPJUx0jSCEvMbE211zIfJozI2oD+GWVKJmPrxakDuoxkHn1BGQsU3IHem6bB34q1MaN74frrANTHBsjcI2WfZL73Y+eluCMV+5uGxcVw/KnEQh1QfCNLrhZZqrTOFqji+tMfPysGTq+jqNfrQd/LxN37PcPdt2BCoA9T1mzM8GCWifn4nefHnEw=
+ ARA:13230040|366016|376014|23010399003|1800799024|261102123227099003|56012099006|11063799006|10067099003|261021123027099003|261021121427099003|18002099003|261009223027099003|22082099003|4143699003;
+X-Microsoft-Antispam-Message-Info: QyxngLeYMTJmRItWVl/bclSBIohkjzYPf9jiZqsYiLqOiM/+Ye9B/YuFQbtq3FvpCqrnVrZ8TUI5wsiXBvB5/Ay3S/OKNH/pSMFb5Icj+Ztyq0+ZoRwIsnB1x62cCDUOlgLjr8D+AEFh9fhnQJmEyMhpQsYHcRfOgjFd4JPZw6vyZvRQsZvXgC/IqGKtXFKllZ7K11I/ocIposZ79l2ssBKcac31LxHIX0D+CDH23fQq3LmtN2ILi3ENBE2htLKF2bAbnmgmzlbkn/q/VDJkgmxk9KMYaJrynGVuXkQPZUkuGm9b5gTi5uZUjJbJDNyxVXruZIe9DFPxoaa75gwo1zxGKrGJfkSg2KJTvxHePGPU0BfJj/MJdyv3/zqJbc93MZE2tGL3H+URoObRCXGwOxF52LmK6iuMYH24FngJEyUSis4TJL7UDJenE1WHTnuKtuB1MosoIK4Znol+QzFbAISVjBVbAahiSuLCX4iyff73ygPPzclvGwINqCHqRR6xzCEuuBisEk/JwXqbJFYfHVvn/ByayNeTGGzoAXhaZsfrB2J4mdg7hnCOJ0MmM86jcGzIQfiCeI96CNcaAA1BGNBj7W+E6EkRQG0EirBoRWG8An/CthcS0aM4ySUwwVl0BtpnVUl3n2c1TIxO1R2QJkq5x/T40YhcRuTZoxu08rY=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:CY8PR12MB7170.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(376014)(23010399003)(1800799024)(261022105027099003)(261022075727099003)(261102123227099003)(56012099006)(11063799006)(10067099003)(261026140227099003)(260925022911599003)(260925021911599003)(260925021311599003)(261026121527099003)(261021123027099003)(261028144727099003)(261021121427099003)(18002099003)(261009223027099003)(22082099003)(6133799003)(3023799007);
+ SFS:(13230040)(366016)(376014)(23010399003)(1800799024)(261102123227099003)(56012099006)(11063799006)(10067099003)(261021123027099003)(261021121427099003)(18002099003)(261009223027099003)(22082099003)(4143699003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?RS9uR3pjbEVnZFFwWkhvMGt5R2h5enNodnF0WFhmUCtzbGxPN042dTlGdS9L?=
- =?utf-8?B?OCswbFh2b0tFcHpmd2lacW5ZZmUrUmRJWXZxb2RmbzRnMlpVL3BrK0dCMVRr?=
- =?utf-8?B?Y0tJcEhoUnJlTGJMR01BU1lWcjNDWmZZUm5vb1o4aWk1U2d2SEdEdzYvUEgw?=
- =?utf-8?B?b0FSemxmdnRreDlIMEg2VGxFYjJVYUM2OGFuekg5NmRsRitEb09IM3drYU5u?=
- =?utf-8?B?b3RkOTFvN3JVSkVES1VhRFY4L2hFSjNUVks3R3ZxSENvSkl1dlBPbW9NeTk2?=
- =?utf-8?B?cWJCeEUyOTR1S3VVM21iOUFNSUtCb3E5K1FobjZTc20vUDhKRWRENm1YRHFZ?=
- =?utf-8?B?a0Y3enB5WU9FTGtvNjY1UnBqaVVkbnRZLzkyNHBVNkpoVW5zQWVzUk5sSVky?=
- =?utf-8?B?V1VFK3drWm9EZFlVei92QkJiVXNITFdtblpYcTBWbHdtRWloaFU1K0FoWTJI?=
- =?utf-8?B?bmUwOGI3bkR0OU0rWUtENnllbC9JaFgyMWo1Q2UrZk1mU084bGhWbEcvNGs0?=
- =?utf-8?B?V2VHbXVGaW1oUzJ6YU9YMmVYdTBBNDRyVzNxMWR6ZlZkZDRzSWx6S0NySEpQ?=
- =?utf-8?B?L09KM3JnV0c1N2k3RlJaYmczdjRuL0NiczRXeUVzR3hzQWQxNmlnUEtOY28v?=
- =?utf-8?B?VVV6TmYzVVliWHZOZk9GVHlWdzZZNHg5aU9wbCtaWEZidUFsSTZUclJ0S3Uv?=
- =?utf-8?B?OGt1aUNNQ0NVT3lBRXdkdXExcGZRNnNZQStuVzZ2SmtBWHExMnNEb0poRHU4?=
- =?utf-8?B?QmRsTC9jVWVsYmkwekdXUHhWU016RGtpUnlScjNDMTkybysrMEJnbS94MGJC?=
- =?utf-8?B?QTBjYTdja1RYMW1rQitla2dJdzREQS9rekNwV1R4WnFlaXFDZ1hxdUZ2MlF6?=
- =?utf-8?B?RHdSZGV4TDQrOGh3NDNzSlRnMXFXdUlJMjJUdDA3TW0xK3FBV0JKNlJUbXBJ?=
- =?utf-8?B?dEx2MzN6TkpZUy9lS05taDREZUdzKzVFc2FzaDNBZFNGbkRGSUNZclh3aSty?=
- =?utf-8?B?NStmb3lHalhjWjFXNGtyNTl2TTN3QXBROUpvcHNDaDBsb2dzNzZLditLZWNL?=
- =?utf-8?B?a1dib0Q3bnV3TWUwZjdDR2loekhMcjBWQXcxeU00eEZNNkIyWTBpTE1yeDRk?=
- =?utf-8?B?ZVNiaCsxbm9ubjZNMEh4dDUrSVFuRXN5dWQyMmRzaUpVNm9McXNsYVQ2TFdv?=
- =?utf-8?B?dzJMT044eGpXR1ZlWnUvb0dTT0RJN3FTR09oR3JrRWo0SThmZDlWdUNNdWt2?=
- =?utf-8?B?RWpJeWtkQUhsd2prcEdVU0xDdEEzR3BNT2dxd0VoSE90S0xqY1k3VTZRSDR1?=
- =?utf-8?B?VlRzdWgvZm93NkpEMHdlV21talIzYTdxZWhLR3QvTHc4cjh1MlBjOGZZdjNS?=
- =?utf-8?B?NXF4TzRsUGJQQldkUE1MMTA3SGhvdkF6RXJ5WWJ5MUpFYXZPc1RIVFZ4Sk5O?=
- =?utf-8?B?UkZISng3M3QzSk5aaUxIOHhPS1ZsSnRjUnRHc25PaU9OTkM3ZkpjbGdjenoz?=
- =?utf-8?B?VGlUOC9zMzZ2bFlJd0taRUwwU3Z2OFVIa21KQS8zUjlZQi9lQkRvTTR0QlY3?=
- =?utf-8?B?eFhtZUk0S0h3dmhSVTF2UXQzaFh6bWRzdktlOFpwRUZpMVZMaS9MdUVJQ2Zv?=
- =?utf-8?B?ZzBiOUpCeTJsVlVlb3NSQnlGZjJ5N3VseTVDK2JVYVM1VytFT01ReUsxdThu?=
- =?utf-8?B?NWR4cVBQUlRCaWtiZklLSkZDQ1owSUhJcGx1YVh3NWg1b3AwL0YzUCtDdHoy?=
- =?utf-8?B?RUU2dlRxNXJjSlNNYVcxd0ZLWU9zUkFHYkVqeUdtUzZwNkFGTGFSOU1ZR3lU?=
- =?utf-8?B?MXV4Y2IzOEZrNVBrRTZKVUg0R2dGcTVndUpuVzZPTktxck9reFQ0VjBiV0Jz?=
- =?utf-8?B?a1NYQm9la0crdHVnKy9DZXFRWnRWb0JGUitLenZyNWNNR0o3TWlaMTFPazlQ?=
- =?utf-8?B?TEh3YzdMdUt2cTVzakxXL1BSRjNTcXZNRlZqaEVqcXJVczRPUFhEQzBFYXcr?=
- =?utf-8?B?T3Y2WFV2ZjVQbHM3clcyazlwbEJWRmcwY2h1Q01Ecm0zYThKeEJSR2g3WlZx?=
- =?utf-8?B?dGNCK1lOV1hMd1ozMXM4MDNXRWZ0UVdIQ0d1L1FlSDJoMlBYTGpKWmpQWm52?=
- =?utf-8?B?VEp5aVc2K2ZQb1c3UmVPQ1Z3elNiRDFkQTRyaDZHYlpWa0JHNmc2dlRxM2U4?=
- =?utf-8?B?cTh4ZFhoeENBbW96WEI3RU5GTzVrUjNMbUJjbFdNSmQ2emQzci9IZ3F1NXlz?=
- =?utf-8?B?dFJ4bjNSaGMvczFNMFBRR3oveWhaZk1Oc0FlNkkxemhPT0lyNFIzOXg3WWxq?=
- =?utf-8?B?aW1mdVJiZVE1bEpvR3FDWFdOczRuWklDZnRMVE1PZGJXTThzYmJQQT09?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?a3JNeDF4WWxhdnNEU1FGSy9vN3l3V1h3b3hNOXpCL0VLRHZlK2c2UlQ2UDk5?=
+ =?utf-8?B?OXd3R0FPeUNpemZDQ05JVmRJb1FnTUY2UU1ueHlpRHFpSmg4c1RZM0hMbkJG?=
+ =?utf-8?B?WDFpelFpT1E3NEtnOGJrODFLOHp6dVE1WDVzcE4vcFh4OXNaT29OQm5leFlv?=
+ =?utf-8?B?Y1lyL25yeDUzSytNbDY2Rm1sQ3VhazZlLzJRcWFya3pZZVlYbkNjZTdDNU5H?=
+ =?utf-8?B?MlFnNFg3THNNODdzWG80UXFyZ0FEeHMrZG9mNXhvdWlYb2c1ZFFRTlpZVVlp?=
+ =?utf-8?B?NVNWZU1WbzIzTnpjZVB0TTJ3b2FyT0hrUDBMdDJwaG5yM3BiZVl0ZTB3NXFF?=
+ =?utf-8?B?V2ZERVpsZnhsZURIWFAvVnorZ0lnMThBRU8vUTB6cXJpNE9henZvQjl3MTll?=
+ =?utf-8?B?R3N3SlFCSjluK0t3MllBTC8vV0l1bksvblVNdU1pWFZDYnNUOGRscU9HbTNz?=
+ =?utf-8?B?ZlB3YTF5aWpULzdycHg2aUJzaWdMU25QeVFKek4wWXhuVlFoakdqdGozTDlV?=
+ =?utf-8?B?R1QxaW1EZ1lRdkdkYjlGdWxlL3VDYSs3K1V3K1VvQS8vbVd3YjRFQU9Qb3Ji?=
+ =?utf-8?B?K25nNFZNV3V2WjZaSDNnYzFwNldTUlM1QjZ4azFWcVZLdnovMHM0R1lkOU9i?=
+ =?utf-8?B?dFAvMGRtNUpFc1M1OFhZeEJZMVhrZDZuM3Z6Z0d6eUtnNFFURmJEVjkrcUlF?=
+ =?utf-8?B?MkZERkI0NE1Qa3dBUzhpVnl4RVpjQnNvaWtnd3VWUjI1WFF5TFBCUkZpYk41?=
+ =?utf-8?B?blRsZHA5enNzS3FyZkNHQWJCRWVuaVU2bkU1VDVzUEVwNVpMZWdiZ0N5dlNn?=
+ =?utf-8?B?QTJ1UlJMeXJOZ1NoZDZCSzIwSDc0SnNoa2lQQTMxT2lNNTYyb1dhUURWcDhX?=
+ =?utf-8?B?YUlia3F4enRPbWMyUzZwNDRPOGF2SlljR3BoU2tyWnZNa1JsK0ZjUWN5akNW?=
+ =?utf-8?B?eHRmZGprV3NIekJ5aysyVnhKTnRjUmwyRjNuZlA3VkNkR0NRRFIvY2FPNXYv?=
+ =?utf-8?B?TElvRjFRclF5TDA3VUc0QTJKVEJtQmJ3dmlVaTNQNDl6RXBUSmNWNFk2NjYx?=
+ =?utf-8?B?T3k2SEN0ZHZ6M2hPVjRETkZoUThhRDdNQkI5aDJoM2oyZ0paTzJmeUV2ejZO?=
+ =?utf-8?B?cDZiWjFqYURzbXhEeTdTdGs2Z0RsSWhqS2d4dStrS2hnanZZclNnUWlpU0dJ?=
+ =?utf-8?B?QmxEQ0xWaVZDMGlmcnB0M29XUHRxVUQ3V3pBb2lUNGNESzhBWnJCV0x1R0tD?=
+ =?utf-8?B?N0Mra3FiWVNBajZqWnJ0RHdjM3RpR25Tb1N2QjZBcTEzaTBPSVdiVU9kdVMv?=
+ =?utf-8?B?azl0VVZVSVpOdE16TVVtditETWtMaWRQbXN4Zk5qQUlXSkhBbVUxZVhpOEhp?=
+ =?utf-8?B?Y2J1YnVSbFhPRFBVbjgvVVM2Y3E3Vy9sZVVNTlRCait3YW9WZk9ZSkNLcS9r?=
+ =?utf-8?B?ZWhmK25HeWZkbzFGVkkvanEzQm82cDZ3NmVwQzh6Q0pRcDhqdzNnNjRJL0I4?=
+ =?utf-8?B?UjhBMEovWVcxWXZsMTRoNVNKankwUjZBRmpoemJTMjFvcWl1Z0dxMG5YWFNz?=
+ =?utf-8?B?cWx0WFJNRm40N3d4VmJvSkh4Mkt3K0RJYXdBTFd4UFJoMVVvRXV4Yjd4bmt6?=
+ =?utf-8?B?T1VxYXFrd09UTk40ZDNGWU8rcEJNV1cxcU5CNU9qcEJlS1BsbTZSMnFINXJp?=
+ =?utf-8?B?d0RENEdHODNtODNEVi96MG1Hbm9xRzA4bW9YSjE0N0JoVzhyWm1WZXJQd3E0?=
+ =?utf-8?B?VEorWXpiNVliWndTdE1tU3lOYTJ1NWpKREg3VmZDa1h0WXpNNFpzMFBVUWtX?=
+ =?utf-8?B?eHJnaW9NZlFHTVBNeGhlZ1hOYjBBSkpoQ3l2WDJVeXBxQU5VS0l6d3k0ZEV6?=
+ =?utf-8?B?U1pxdnk5ckJPakwyQjhwdEhFbTRteE9qMTZYRW9LZVZ2SFVLWXloWlE1K01s?=
+ =?utf-8?B?VEsxbzFGSzU3M1V4bThib0xpVXRZS2E1MGx5bXhraUU1cGpkSkNxYnh0OUxV?=
+ =?utf-8?B?bi9mMGxSSFFoOW1rbDBwUlVMZTBzVWtsZGdDdXZhWmZqWXdmYy9jRlpNM0dN?=
+ =?utf-8?B?dkVoSFRValVFVkc5WHFLNEl2OW1KbWdnRkFVODZTTHFpTXdieXYvak9rbjRR?=
+ =?utf-8?B?ZVptc0xPWWEwMjVldHlYTzZtOTNrY25aTVdlanUrZ0t3Z1ZTSWRpUmZxalRl?=
+ =?utf-8?B?TTZYaHUrU09iZGRjR01neEpGVmkyd3lMdkRhUFZoRzBWck8xRUlFb2E4SHQ2?=
+ =?utf-8?B?Yy9ZRG9EVkVDdWkvcnlIUXQ3L0hEM0dRUEJnMDVycEl5QThUN0hTV1lRT1pq?=
+ =?utf-8?B?aG9pYzFhRWRzTTJrYk9KclZseDVyZXJmekhNYk5pVmZtTVplVmM2dz09?=
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: a976e618-a62c-427c-2a2c-08df4f7275f8
+X-MS-Exchange-CrossTenant-Network-Message-Id: 80c8fded-a7db-451a-4e49-08df4f728754
 X-MS-Exchange-CrossTenant-AuthSource: CY8PR12MB7170.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 06:15:13.6776 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 06:15:42.7914 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: +jY3WQgY+soqOpRszO0ZckvtG/3pur6fGfxtME+xlsaLt96IMAaT7M6dppV8avX0FgFszWSyGd7eSTn4OvjK4g==
+X-MS-Exchange-CrossTenant-UserPrincipalName: rXX4O9wUR8Y7UIOFVM+Ehgv8/KBYEFgJcZ0mI/kJFm0TeKhGS2oKNeDOTbtgzN7GPlgSTLew1hMM2l62iKDLLQ==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN6PR12MB8471
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -143,227 +142,111 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 
 On 9/28/2026 11:10 PM, Christian König wrote:
-> Taking the eviction lock is actually just one step which we need to do
-> in the critical section handling.
-> 
-> Rename the functions to reflect that, use the update parameters instead of the
-> vm to save the GFP flags.
-> 
-> v2: rebased and reordered
-> v3: fix rebase artefact, fix error handling in amdgpu_vm_pt_alloc
+> That was broken since adding the NPA support.
 > 
 > Signed-off-by: Christian König <christian.koenig@amd.com>
-> Reviewed-by: Natalie Vock <nat@pixelcluster.dev>
 > ---
->   drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c        |  8 ++--
->   drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h        |  1 -
->   .../gpu/drm/amd/amdgpu/amdgpu_vm_internal.h   | 43 ++++++++++++++-----
->   drivers/gpu/drm/amd/amdgpu/amdgpu_vm_pt.c     | 40 ++++++++---------
->   4 files changed, 54 insertions(+), 38 deletions(-)
+>   drivers/gpu/drm/amd/amdgpu/amdgpu_vm_pt.c | 64 ++++++++++++-----------
+>   1 file changed, 33 insertions(+), 31 deletions(-)
 > 
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
-> index 29a66e39f3d60..7b9494375649f 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
-> @@ -1170,11 +1170,9 @@ int amdgpu_vm_update_range(struct amdgpu_device *adev, struct amdgpu_vm *vm,
->   	params.override_pte = allow_override && adev->gmc.override_pte;
->   	INIT_LIST_HEAD(&params.tlb_flush_waitlist);
->   
-> -	amdgpu_vm_eviction_lock(vm);
-> -	if (vm->evicting) {
-> -		r = -EBUSY;
-> +	r = amdgpu_vm_begin_critical(&params);
-> +	if (r)
->   		goto error_free;
-> -	}
->   
->   	if (!unlocked && !dma_fence_is_signaled(vm->last_unlocked)) {
->   		struct dma_fence *tmp = dma_fence_get_stub();
-> @@ -1258,7 +1256,7 @@ int amdgpu_vm_update_range(struct amdgpu_device *adev, struct amdgpu_vm *vm,
->   
->   error_free:
->   	kfree(tlb_cb);
-> -	amdgpu_vm_eviction_unlock(vm);
-> +	amdgpu_vm_end_critical(&params);
->   	drm_dev_exit(idx);
->   	return r;
->   }
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h
-> index 0f6634b749746..98cdd7e3475fb 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h
-> @@ -289,7 +289,6 @@ struct amdgpu_vm {
->   	 */
->   	struct mutex		eviction_lock;
->   	bool			evicting;
-> -	unsigned int		saved_flags;
->   
->   	/* Memory statistics for this vm, protected by stats_lock */
->   	spinlock_t		stats_lock;
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_internal.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_internal.h
-> index ca86eaac75235..8ebb0b033291e 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_internal.h
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_internal.h
-> @@ -51,7 +51,7 @@ struct amdgpu_vm_update_params {
->   	struct amdgpu_device *adev;
->   
->   	/**
-> -	 * @vm: optional amdgpu_vm we do this update for
-> +	 * @vm: amdgpu_vm we do this update for
->   	 */
->   	struct amdgpu_vm *vm;
->   
-> @@ -93,6 +93,11 @@ struct amdgpu_vm_update_params {
->   	 */
->   	bool override_pte;
->   
-> +	/**
-> +	 * @saved_flags: Saved flags for GFP reduction.
-> +	 */
-> +	unsigned int saved_flags;
-> +
->   	/**
->   	 * @tlb_flush_waitlist: temporary storage for BOs until tlb_flush
->   	 */
-> @@ -126,21 +131,37 @@ void amdgpu_vm_pt_free_list(struct amdgpu_device *adev,
->   			    struct amdgpu_vm_update_params *params);
->   int amdgpu_vm_pt_map_tables(struct amdgpu_device *adev, struct amdgpu_vm *vm);
->   
-> -/*
-> - * vm eviction_lock can be taken in MMU notifiers. Make sure no reclaim-FS
-> - * happens while holding this lock anywhere to prevent deadlocks when
-> - * an MMU notifier runs in reclaim-FS context.
-> +/**
-> + * amdgpu_vm_begin_critical - start the critical section of the update
-> + * @p: The update parameters
-> + *
-> + * Serialize all updates, check parameters and make sure that memory allocations
-> + * don't enter the reclaim path so that we don't deadlock with MMU notifiers.
-> + *
-> + * Returns:
-> + *
-> + * 0 on success or a negative error code on failure.
-> + * Even on error amdgpu_vm_end_critical() must still be called to clean up!
->    */
-> -static inline void amdgpu_vm_eviction_lock(struct amdgpu_vm *vm)
-> +static inline int amdgpu_vm_begin_critical(struct amdgpu_vm_update_params *p)
->   {
-> -	mutex_lock(&vm->eviction_lock);
-> -	vm->saved_flags = memalloc_noreclaim_save();
-> +	mutex_lock(&p->vm->eviction_lock);
-> +	p->saved_flags = memalloc_noreclaim_save();
-> +	if (p->vm->evicting)
-> +		return -EBUSY;
-> +	return 0;
->   }
->   
-> -static inline void amdgpu_vm_eviction_unlock(struct amdgpu_vm *vm)
-> +/**
-> + * amdgpu_vm_end_critical - end the critical section of the update
-> + * @p: The update parameters
-> + *
-> + * Restore the GFP flags and drop the lock.
-> + */
-> +static inline void amdgpu_vm_end_critical(struct amdgpu_vm_update_params *p)
->   {
-> -	memalloc_noreclaim_restore(vm->saved_flags);
-> -	mutex_unlock(&vm->eviction_lock);
-> +	memalloc_noreclaim_restore(p->saved_flags);
-> +	mutex_unlock(&p->vm->eviction_lock);
->   }
->   
->   #endif
 > diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_pt.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_pt.c
-> index 1cdf2b854f261..c03327f1242d3 100644
+> index c03327f1242d3..e8f441e018839 100644
 > --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_pt.c
 > +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_pt.c
-> @@ -505,52 +505,51 @@ int amdgpu_vm_pt_create(struct amdgpu_device *adev, struct amdgpu_vm *vm,
+> @@ -346,6 +346,33 @@ static void amdgpu_vm_pt_next_dfs(struct amdgpu_device *adev,
+>   	     amdgpu_vm_pt_continue_dfs((start), (entry));			\
+>   	     (entry) = (cursor).entry, amdgpu_vm_pt_next_dfs((adev), &(cursor)))
+>   
+> +/* Return the flags used for cleared PDEs/PTES */
+> +static uint64_t amdgpu_vm_pt_clear_flags(struct amdgpu_device *adev,
+> +					struct amdgpu_vm *vm,
+> +					unsigned int level)
+> +{
+> +	uint64_t flags;
+> +
+> +	if (adev->asic_type < CHIP_VEGA10)
+> +		return 0;
+> +
+> +	if (level != AMDGPU_VM_PTB) {
+> +		uint64_t value = 0;
+> +
+> +		flags = AMDGPU_PDE_PTE_FLAG(adev);
+> +		if (vm->is_npa)
+> +			flags |= adev->gmc.noretry_flags;
+> +		amdgpu_gmc_get_vm_pde(adev, level, &value, &flags);
+> +	} else if (vm->is_npa) {
+> +		flags = adev->gmc.noretry_flags;
+> +	} else {
+> +		/* Workaround for fault priority problem on GMC9 */
+> +		flags = AMDGPU_PTE_EXECUTABLE | adev->gmc.init_pte_flags;
+> +	}
+> +
+> +	return flags;
+> +}
+> +
 >   /**
->    * amdgpu_vm_pt_alloc - Allocate a specific page table
+>    * amdgpu_vm_pt_clear - initially clear the PDs/PTs
 >    *
-> - * @adev: amdgpu_device pointer
-> - * @vm: VM to allocate page tables for
-> + * @p: see amdgpu_vm_update_params definition
->    * @cursor: Which page table to allocate
-> - * @immediate: use an immediate update
->    *
->    * Make sure a specific page table or directory is allocated.
->    *
->    * Returns:
-> - * 1 if page table needed to be allocated, 0 if page table was already
-> - * allocated, negative errno if an error occurred.
-> + *
-> + * 0 on success or a negative error code on failure.
->    */
-> -static int amdgpu_vm_pt_alloc(struct amdgpu_device *adev,
-> -			      struct amdgpu_vm *vm,
-> -			      struct amdgpu_vm_pt_cursor *cursor,
-> -			      bool immediate)
-> +static int amdgpu_vm_pt_alloc(struct amdgpu_vm_update_params *p,
-> +			      struct amdgpu_vm_pt_cursor *cursor)
->   {
->   	struct amdgpu_vm_bo_base *entry = cursor->entry;
->   	struct amdgpu_bo *pt_bo;
->   	struct amdgpu_bo_vm *pt;
-> -	int r;
-> +	int r, r2;
+> @@ -366,10 +393,9 @@ int amdgpu_vm_pt_clear(struct amdgpu_device *adev, struct amdgpu_vm *vm,
+>   	struct ttm_operation_ctx ctx = { true, false };
+>   	struct amdgpu_vm_update_params params;
+>   	struct amdgpu_bo *ancestor = &vmbo->bo;
+> -	unsigned int entries;
+>   	struct amdgpu_bo *bo = &vmbo->bo;
+> -	uint64_t value = 0, flags = 0;
+> -	uint64_t addr;
+> +	unsigned int entries;
+> +	uint64_t flags;
+>   	int r, idx;
 >   
->   	if (entry->bo)
->   		return 0;
->   
-> -	amdgpu_vm_eviction_unlock(vm);
-> -	r = amdgpu_vm_pt_create(adev, vm, cursor->level, immediate, &pt,
-> -				vm->root.bo->xcp_id);
-> -	amdgpu_vm_eviction_lock(vm);
-> +	amdgpu_vm_end_critical(p);
-> +	r = amdgpu_vm_pt_create(p->adev, p->vm, cursor->level, p->immediate,
-> +				&pt, p->vm->root.bo->xcp_id);
-> +	r2 = amdgpu_vm_begin_critical(p);
+>   	/* Figure out our place in the hierarchy */
+> @@ -404,26 +430,8 @@ int amdgpu_vm_pt_clear(struct amdgpu_device *adev, struct amdgpu_vm *vm,
 >   	if (r)
->   		return r;
-> +	if (r2)
-> +		goto error_free_pt;
+>   		goto exit;
 >   
->   	/* Keep a reference to the root directory to avoid
->   	 * freeing them up in the wrong order.
->   	 */
->   	pt_bo = &pt->bo;
->   	pt_bo->parent = amdgpu_bo_ref(cursor->parent->bo);
-> -	amdgpu_vm_bo_base_init(entry, vm, pt_bo);
-> -	r = amdgpu_vm_pt_clear(adev, vm, pt, immediate);
-> +	amdgpu_vm_bo_base_init(entry, p->vm, pt_bo);
-> +	r = amdgpu_vm_pt_clear(p->adev, p->vm, pt, p->immediate);
+> -	addr = 0;
+> -
+> -	if (adev->asic_type >= CHIP_VEGA10) {
+> -		if (level != AMDGPU_VM_PTB) {
+> -			if (vm->is_npa)
+> -				flags = adev->gmc.noretry_flags;
+> -			/* Handle leaf PDEs as PTEs */
+> -			flags |= AMDGPU_PDE_PTE_FLAG(adev);
+> -			amdgpu_gmc_get_vm_pde(adev, level,
+> -					      &value, &flags);
+> -		} else if (vm->is_npa) {
+> -			flags = adev->gmc.noretry_flags;
+> -		} else {
+> -			/* Workaround for fault priority problem on GMC9 */
+> -			flags = AMDGPU_PTE_EXECUTABLE | adev->gmc.init_pte_flags;
+> -		}
+> -	}
+> -
+> -	r = vm->update_funcs->update(&params, vmbo, addr, 0, entries,
+> -				     value, flags);
+> +	flags = amdgpu_vm_pt_clear_flags(adev, vm, level);
+> +	r = vm->update_funcs->update(&params, vmbo, 0, 0, entries, 0, flags);
 >   	if (r)
-> -		goto error_free_pt;
-> +		goto error_unpin;
+>   		goto exit;
 >   
->   	return 0;
+> @@ -712,15 +720,9 @@ static void amdgpu_vm_pte_update_flags(struct amdgpu_vm_update_params *params,
+>   		flags |= AMDGPU_PDE_PTE_FLAG(params->adev);
+>   		amdgpu_gmc_get_vm_pde(adev, level, &addr, &flags);
 >   
-> -error_free_pt:
-> -	if (vm->is_npa)
-> +error_unpin:
-> +	if (p->vm->is_npa)
->   		amdgpu_bo_unpin(pt_bo);
-> +error_free_pt:
->   	amdgpu_bo_unref(&pt_bo);
->   	return r;
->   }
-> @@ -838,8 +837,7 @@ int amdgpu_vm_ptes_update(struct amdgpu_vm_update_params *params,
->   			/* make sure that the page tables covering the
->   			 * address range are actually allocated
->   			 */
-> -			r = amdgpu_vm_pt_alloc(params->adev, params->vm,
-> -					       &cursor, params->immediate);
-> +			r = amdgpu_vm_pt_alloc(params, &cursor);
->   			if (r)
->   				return r;
->   		}
-
-
-Tested with amdgpu DRM SVM, HIP test 99% passed.
+> -	} else if (adev->asic_type >= CHIP_VEGA10 &&
+> -		   !(flags & AMDGPU_PTE_VALID) &&
+> +	} else if (!(flags & AMDGPU_PTE_VALID) &&
+>   		   !(flags & AMDGPU_PTE_PRT_FLAG(params->adev))) {
+> -
+> -		/* Workaround for fault priority problem on GMC9 and GFX12,
+> -		 * EXECUTABLE for GMC9 fault priority and init_pte_flags
+> -		 * (e.g. AMDGPU_PTE_IS_PTE on GFX12)
+> -		 */
+> -		flags |= AMDGPU_PTE_EXECUTABLE | adev->gmc.init_pte_flags;
+> +		flags |= amdgpu_vm_pt_clear_flags(adev, params->vm, level);
+>   	}
+>   
+>   	/*
 
 Tested-by: Honglei Huang <honghuan@amd.com>
-
-
-
 
