@@ -2,69 +2,49 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79F3B606A327
-	for <amd-gfx@archiver.kernel.org>; Tue,  1 Dec 2026 08:00:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16E0B606A327
+	for <amd-gfx@archiver.kernel.org>; Tue,  1 Dec 2026 08:00:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ex143Rmm
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=packett.cool header.i=@packett.cool header.a=rsa-sha256 header.s=key1 header.b=CtVU89S6
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E1AF110F53D;
-	Tue,  1 Dec 2026 07:59:59 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
- by gabe.freedesktop.org (Postfix) with ESMTPS id ADC1510E8D1;
- Mon, 30 Nov 2026 14:24:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796048651; x=1827584651;
- h=from:to:cc:subject:date:message-id:mime-version:
- content-transfer-encoding;
- bh=b5kJrgIGMTTVwwZ2Qh2SU5fNtT4UWs588wCJiTA0JRQ=;
- b=Ex143Rmm8eSmwU2G5zgsPVFPmFkTOBeVip/rHoMIVNHSt0hi7DQ7nJ96
- 1rKFHYwZSYeit+NUnSMM5PfkdKTC4U5h0ZpCHi7ZHtBAEsPb4cu20RJAi
- wpSSJsWFboKosbifg65R4twXuftl7CL1YS8wEaWxF0g46txx7FJ0LkDXS
- l6H1gGtKSyGGR93hae1Hhjn1oXXhL8e4YTSgKpv3xIc1ZFn9ghvjSEDdC
- b70SQ0pk/ldd4K33yR5gNnhLebfp84dHXy/fumsXD6eNX/b0jH5QQnobu
- s/b6mx/bJnvVK/w9rp4OZqXIh5iq0VSxgnEown2Evd9wjibHaZpu+I7ky A==;
-X-CSE-ConnectionGUID: Mdfx78DTQdeKibdhqu4Rag==
-X-CSE-MsgGUID: uyEhtEZ+STulhDeBvc4oKA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4769167"
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4769167"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
- by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 30 Nov 2026 06:24:10 -0800
-X-CSE-ConnectionGUID: 1EKmnDDDQ2qkITvDppBFlA==
-X-CSE-MsgGUID: uF68sGieSEiZsleTFZikFg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; d="scan'208";a="12943668"
-Received: from amilburn-desk.amilburn-desk (HELO
- kvehmane-desk1.ger.corp.intel.com) ([10.245.244.87])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 30 Nov 2026 06:24:05 -0800
-From: Kai Vehmanen <kai.vehmanen@linux.intel.com>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, dri-devel@lists.freedesktop.org,
- intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org
-Cc: kai.vehmanen@linux.intel.com, Jani Nikula <jani.nikula@linux.intel.com>,
- =?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>,
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
- Tvrtko Ursulin <tursulin@ursulin.net>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Takashi Iwai <tiwai@suse.com>,
- Jaroslav Kysela <perex@perex.cz>, linux-sound@vger.kernel.org,
- Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
- Alex Deucher <alexander.deucher@amd.com>, amd-gfx@lists.freedesktop.org,
- Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>,
- =?UTF-8?q?Tom=C3=A1=C5=A1=20Hnyk?= <tomashnyk@gmail.com>,
- Wim Taymans <wtaymans@redhat.com>, nouveau@lists.freedesktop.org,
- linux-kernel@vger.kernel.org
-Subject: [PATCH v2 0/2] drm: Populate ELD Port_ID to identify audio endpoints
-Date: Mon, 30 Nov 2026 16:23:50 +0200
-Message-ID: <20261130142352.635531-1-kai.vehmanen@linux.intel.com>
-X-Mailer: git-send-email 2.43.0
+	by gabe.freedesktop.org (Postfix) with ESMTP id 64B4510F549;
+	Tue,  1 Dec 2026 08:00:00 +0000 (UTC)
+X-Greylist: delayed 365 seconds by postgrey-1.36 at gabe;
+ Tue, 01 Dec 2026 04:30:50 UTC
+Received: from mta1.migadu.com (out-62.mta1.migadu.com [95.215.58.62])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 94CCA10E193
+ for <amd-gfx@lists.freedesktop.org>; Tue,  1 Dec 2026 04:30:50 +0000 (UTC)
+X-Envelope-To: amd-gfx@lists.freedesktop.org
+DKIM-Signature: a=rsa-sha256; bh=ay3dQY67HBIuqYgGcsNLc7Y3roI821cS+7qMZN8Aoqo=; 
+ c=simple/simple; d=packett.cool;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796099447; v=1; x=1796704247;
+ b=CtVU89S6yp6pY5E3WksipHqypWump1Ehk02jwzZo4JLW5LITIubMjVwWogbT3VPpDNTnX98O
+ FSXX8szIYxM83itiAa2IPU1jsn09vQJ32se4Dj9NbACHyrGnd58HwUW+Vn0MUW29YVTEBeRqmIM
+ pKDmCjJ+Hlke+u+JGC8va+8hLAl/OvxdThQjU4JHQUmXmEcId8ZtgWPC4CmeTbIXjM4h4ZN5l1J
+ 9eo5M+OBa4Z/7e+SMxJRSCJURb8hzUDakXpGR5CBQ14Xym7WjLhr6Nn+kug11DhNjztFGTFADIh
+ F4SEqU7WLSXlC1YACtuw5XhYBH5QetTRMSzcyDm/a9vjQ==
+X-Envelope-To: amd-gfx@lists.freedesktop.org
+Received: by smtp.migadu.com with ESMTPS id edeb6332601ff7c6;
+ Tue, 01 Dec 2026 04:24:43 +0000
+X-Mizu-Trace-ID: edeb6332601ff7c6
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <38780ac6-37cc-4387-913c-8b66bb1b550d@packett.cool>
+Date: Tue, 1 Dec 2026 01:24:37 -0300
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 3/7] Revert "drm/amdgpu: take the A+A VF GMC aperture from
+ SRAT"
+To: Zhigang Luo <Zhigang.Luo@amd.com>, amd-gfx@lists.freedesktop.org
+Cc: alexander.deucher@amd.com, christian.koenig@amd.com,
+ Hawking.Zhang@amd.com, Lijo.Lazar@amd.com
+References: <20261113145702.323968-1-Zhigang.Luo@amd.com>
+ <20261113145702.323968-3-Zhigang.Luo@amd.com>
+Content-Language: en-US
+From: Val Packett <val@packett.cool>
+In-Reply-To: <20261113145702.323968-3-Zhigang.Luo@amd.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Tue, 01 Dec 2026 07:59:58 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
@@ -77,65 +57,64 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.1 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The ELD Port_ID field (bytes 8..15 of the baseline block) is typically
-zero on Linux today: drm_edid_to_eld() leaves it empty and no in-tree driver
-fills it in. amdgpu, radeon and nouveau pass the raw connector->eld to
-the audio component. On the amdgpu DC Azalia register path the value
-is a hardcoded constant, the same for every port.
-Only closed display drivers fill the value.
+Hi,
 
-Pipewire added support for "Port_ID" in merge request:
-https://gitlab.freedesktop.org/pipewire/pipewire/-/merge_requests/3025
+On 11/13/26 11:56 AM, Zhigang Luo wrote:
+> This reverts commit ea7147d613a0.
+>
+> The aperture was copied into vram_base_offset and node_segment_size.
+> Those values are the sources, and the aperture is filled from them.
+> The last patch reads the SRAT address as the FB offset and the SRAT
+> length as the segment size. mc_init already copies that offset into
+> aper_base for a device connected to the CPU.
+>
+> Signed-off-by: Zhigang Luo <zhigang.luo@amd.com>
+> ---
+>   drivers/gpu/drm/amd/amdgpu/gmc_v12_0.c    | 57 +++++------------------
+>   drivers/gpu/drm/amd/amdgpu/mmhub_v4_2_0.c |  5 +-
+>   2 files changed, 13 insertions(+), 49 deletions(-)
+>
+> diff --git a/drivers/gpu/drm/amd/amdgpu/gmc_v12_0.c b/drivers/gpu/drm/amd/amdgpu/gmc_v12_0.c
+> index cd276a138e10..7e0b83b1015f 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/gmc_v12_0.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/gmc_v12_0.c
+> [..]
+> @@ -769,28 +747,17 @@ static int gmc_v12_0_mc_init(struct amdgpu_device *adev)
+>   			return r;
+>   	}
+>   
+> +	adev->gmc.aper_base = pci_resource_start(adev->pdev, 0);
+> +	adev->gmc.aper_size = pci_resource_len(adev->pdev, 0);
+> +
+>   #ifdef CONFIG_X86_64
+> -	/*
+> -	 * SPM-backed devices resolve the aperture from SRAT during early_init.
+> -	 * For native A+A (non-VF) or APU, override aper_base using mmhub
+> -	 * offset. Otherwise derive the aperture from BAR 0.
+> -	 */
+> [..]
 
-As a result, when two identical monitors are connected their ELDs are
-byte-identical, and userspace (e.g. PipeWire/WirePlumber) cannot
-passively tell which HDMI/DP PCM belongs to which DRM connector.
+The original commit broke this hw on non-x86_64, BTW. Other 
+architectures were left with 0/0 base/size because those fallbacks were 
+moved into the ifdef, and boom.
 
-This series adds a DRM helper that fills Port_ID with a common layout,
-and uses it in i915:
+I've hit this yesterday while bringing up eGPU on my Arm laptop (and of 
+course I have exactly a v12_0 gpu)…
 
-  bits 63:48 - PCI domain of the DRM device
-  bits 47:32 - PCI bus/device/function of the DRM device
-  bits 31:0  - DRM connector object ID
-
-The upper half follows the layout documented for the AMD Azalia sink
-info registers (dce_audio.c: "PORT_ID1 = 16bit BDF"). The aim is for
-this to become a convention other drivers can opt into. For drivers
-that copy connector->eld to the audio component (amdgpu DM, radeon,
-nouveau), adopting it would be a one-line change. Comments from the
-AMD and nouveau folks on whether the layout works for them are very
-welcome.
-
-An alternative would be to fill Port_ID directly in drm_edid_to_eld(),
-so every driver gets it without changes. I went with an opt-in helper
-to avoid changing the ELD contents seen by all drivers and existing
-userspace at once.
-
-The value is exposed to userspace via the ALSA ELD control and
-/proc/asound/cardX/eld#Y.
-
-Changes in V2:
-- rebased on top of latest drm-misc-next
-- added reviewed/acked-by received so far
-
-Kai Vehmanen (2):
-  drm/eld: Add drm_eld_set_port_id() helper
-  drm/i915/audio: Populate ELD Port_ID
-
- drivers/gpu/drm/drm_eld.c                  | 42 ++++++++++++++++++++++
- drivers/gpu/drm/i915/display/intel_audio.c |  2 ++
- include/drm/drm_eld.h                      |  3 ++
- 3 files changed, 47 insertions(+)
+This revert would fix it, because hoisting the 
+...=pci_resource_(start|len) lines out of the ifdef fixes it.
 
 
-base-commit: 4991c2c80fb984b50c3b405bc4f4472d21dee049
--- 
-2.43.0
+Acked-by: Val Packett <val@packett.cool>
+
+
+Thanks,
+~val
 
