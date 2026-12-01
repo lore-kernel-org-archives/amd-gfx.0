@@ -2,96 +2,122 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 587C5606A31A
-	for <amd-gfx@archiver.kernel.org>; Tue,  1 Dec 2026 01:20:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3456606A31A
+	for <amd-gfx@archiver.kernel.org>; Tue,  1 Dec 2026 02:24:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=kWmoDnEU
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=IU6atGBi
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EFCD510E33C;
-	Tue,  1 Dec 2026 01:19:54 +0000 (UTC)
-Received: from CH1PR05CU001.outbound.protection.outlook.com
- (mail-northcentralusazon11010050.outbound.protection.outlook.com
- [52.101.193.50])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 97D4510E1EC
- for <amd-gfx@lists.freedesktop.org>; Tue,  1 Dec 2026 01:19:48 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 50B0210E02E;
+	Tue,  1 Dec 2026 02:24:00 +0000 (UTC)
+Received: from SJ2PR03CU001.outbound.protection.outlook.com
+ (mail-westusazon11012044.outbound.protection.outlook.com [52.101.43.44])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 92BF110E02E
+ for <amd-gfx@lists.freedesktop.org>; Tue,  1 Dec 2026 02:23:54 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=XQaTNXzHaqH+fsyW+cUOeh0c6GqAl4lSirZANQbOdTV5fqbfmfBww3SGV9F8+bKBxbMltWzlmXB5zAS78O9BA83No8yLSAkhESY6wodyfNNhYQ18BP8XlECvHG3ibTkt4bG9u2S/oYNtHtEP0OXCv5wVt6dgSDIYZopRM4FyzjmIIfvdxfvOo8LaBNtAxAnRYvbvcRvm6HJCLWv00CamvVzIWQH0cOsyKgl8T3aMv18y/My1moUmM+LAve5f6WQQYHuW7jMBjVKpDRGRNejHZCjr7cBNtiyRFFLxLDHpGNVqLFof66ipzvlKE9L5WPXIuaJ1cfBaNW93ptjpPftshA==
+ b=oyu2Ze6h4+8+BnqswV4EqXxhBWN+5UXpBxDgZfMRnixDgvMthrV/YuFxIeXlJU6sL5jKn4st1WTF1I93fWnDQ8U5t77Bg76TnuLrKvvU4felM4Lu/UIqa1RV0/6QgMHoQexAT8qOZi93Azl8NwiqoCyA/i9aL/9eSDXlHQvwKxiu8jqb7LZeF47VSHVYYot9aRWUi7/V+kcuN3cpxshfBHSunmSO0Wlp9MwElyqwOWzKOUMfHtcI0JmDPlwFR9T2+5i6yTVkXWhS+JlBQA8P6IGdv15VE9VhvZrxyHH5MhYJ/GaQzwO8G8wC9rk4Xr8KEjj03EdRAdjpct1HKD3SxA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=/HN9VFc9vlXgO5qfzpQfmw8eGrPeNc3ZeqLDFugpOBY=;
- b=JfBQ/QB06NTrUU2E/MRiGkkFjS08GcBBPmfeEQMawG7dE9eZtK2Wz/08ieyT1TecO4D2PlDP5OcsVvZVu2a6TvvyeUfcPw45ptJy1FI5wkUSmNRPoDnMZgJksvHFDcZ2RkYpdpMyOeuVlqB+s7e02s/VHGNMy806rssUGyhDNt7NZ5kioiWVpu7AlIOwlZt1hhtQCwauDvw2Jyqv7BUzhgQOymEs4qQ+vpOm4ef/yllzLfjUuHK7ALbAlFSYfzqLlJcgFcfcuFmzpeoc++TbTaT00BOlF8sShu699vkRns8PWpmTN1O4nveJ2eArB7ycy8YNQhowOmzVM4AypN2pVw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
- dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
- header.from=amd.com; dkim=none (message not signed); arc=none (0)
+ bh=2oGtybWm9Flp0WU0Ba2Z6ERI3MYRmk2JMWLPGAbl4fo=;
+ b=qbTQaBUD10BbtsQXsJnzzc4oZ1hIIHwO2p0JwqyXPyAMsTiI6uy6HsVbSgM1B7cJUw+c2zpBokI14CNG42iTL5LqPSKUwYZarrgVm9h0M+j/OTiPYc/OmOz0EdSTNcDeT8wBJU8uboBfuPAMdX/6S52AuFVoQzfAne6G5md7sFL2k/wO1qGJhQldWH2Uswif30WqKz+MbRxYmP9kXtftdVKkB/c7RH/pJ3Gwj1630E5difTjVnjNT2PE4qdPx8rDrvJVoba9wE3GpnghyTYNcklnMyJvU3ovsoH+VmHUxOXFaPdC2tVTrFn9ls4QHS/QA4+LEK90B94bzFFH7r4X2g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=/HN9VFc9vlXgO5qfzpQfmw8eGrPeNc3ZeqLDFugpOBY=;
- b=kWmoDnEUolQQA0nCXAsxh0WAmpHpH/5vaed5HEJ14ysR2nmfLypSIP4LCnZbqe2w43cyyD2ezhyiyo/N4zwBlkEH3mcqReoP6vdPCP+T/OLRynrLa7kObQBGprhFM+dlc/BOvtEpXUnkeOmyKeGknJYGM7nVqZLtZg3nUtqFQH4=
-Received: from PH5P220CA0007.NAMP220.PROD.OUTLOOK.COM (2603:10b6:510:34a::12)
- by MN0PR12MB5716.namprd12.prod.outlook.com (2603:10b6:208:373::14)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Tue, 1 Dec
- 2026 01:19:45 +0000
-Received: from PH7PEPF00000013.namprd21.prod.outlook.com
- (2603:10b6:510:34a:cafe::a8) by PH5P220CA0007.outlook.office365.com
- (2603:10b6:510:34a::12) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Tue, 1
- Dec 2026 01:19:45 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com;
- dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
-Received: from satlexmb07.amd.com (165.204.84.17) by
- PH7PEPF00000013.mail.protection.outlook.com (10.167.243.105) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.2 via Frontend Transport; Tue, 1 Dec 2026 01:19:44 +0000
-Received: from 0yonsun-linux-dev.amd.com (10.180.168.240) by
- satlexmb07.amd.com (10.181.42.216) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 30 Nov 2026 19:19:43 -0600
-From: Yongqiang Sun <Yongqiang.Sun@amd.com>
-To: <amd-gfx@lists.freedesktop.org>
-CC: Yongqiang Sun <Yongqiang.Sun@amd.com>
-Subject: [PATCH] drm/amdgpu: reject CS on a VM that KFD has acquired
-Date: Mon, 30 Nov 2026 20:19:26 -0500
-Message-ID: <20261201011926.2451774-1-Yongqiang.Sun@amd.com>
-X-Mailer: git-send-email 2.43.0
+ bh=2oGtybWm9Flp0WU0Ba2Z6ERI3MYRmk2JMWLPGAbl4fo=;
+ b=IU6atGBikkLqwkthULBfPPdMIifsFIZxTp0T5fbq/bWfyUdO+BHUZ0iM4BjNtzRsWc9vPQftVkv8rxcp0Hd5aB7ipCXdwOUpVBueWupcT52CF6ZaRFwTulP8QodXj2aTHzEcOAbbcZrhuQADiF0InjXzFm2AfSrN4EpVDP18XOE=
+Received: from DM4PR12MB5152.namprd12.prod.outlook.com (2603:10b6:5:393::16)
+ by BY5PR12MB4274.namprd12.prod.outlook.com (2603:10b6:a03:206::18) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Tue, 1 Dec
+ 2026 02:23:51 +0000
+Received: from DM4PR12MB5152.namprd12.prod.outlook.com
+ ([fe80::8874:ea43:ba4a:e73d]) by DM4PR12MB5152.namprd12.prod.outlook.com
+ ([fe80::8874:ea43:ba4a:e73d%3]) with mapi id 15.21.0662.007; Tue, 1 Dec 2026
+ 02:23:50 +0000
+From: "Zhang, Jesse(Jie)" <Jesse.Zhang@amd.com>
+To: "Zhang, Jesse(Jie)" <Jesse.Zhang@amd.com>, "amd-gfx@lists.freedesktop.org"
+ <amd-gfx@lists.freedesktop.org>
+CC: "Deucher, Alexander" <Alexander.Deucher@amd.com>, "Kuehling, Felix"
+ <Felix.Kuehling@amd.com>
+Subject: RE: [PATCH v2] drm/amdkfd: only fence and flush the devices whose
+ queues got suspended
+Thread-Topic: [PATCH v2] drm/amdkfd: only fence and flush the devices whose
+ queues got suspended
+Thread-Index: AQHde7W488sR7JBMBEmoV/8dszRHB7dHfoiQ
+Date: Tue, 1 Dec 2026 02:23:50 +0000
+Message-ID: <DM4PR12MB51521F21206C809A91FA4B61E34D2@DM4PR12MB5152.namprd12.prod.outlook.com>
+References: <20261124014659.1942298-1-Jesse.Zhang@amd.com>
+In-Reply-To: <20261124014659.1942298-1-Jesse.Zhang@amd.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+msip_labels: MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Enabled=True;
+ MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_SiteId=3dd8961f-e488-4e60-8e11-a82d994e183d;
+ MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_SetDate=2026-12-01T02:23:39.0000000Z;
+ MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Name=AMD General
+ v26; MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_ContentBits=3;
+ MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Method=Standard
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: DM4PR12MB5152:EE_|BY5PR12MB4274:EE_
+x-ms-office365-filtering-correlation-id: 194ded9b-a225-42dc-0ae5-08df4f522336
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;
+ ARA:13230040|376014|1800799024|366016|23010399003|11063799006|261009223027099003|22082099003|18002099003|10067099003|56012099006|261102123227099003|261021123027099003|261021121427099003|38070700021;
+x-microsoft-antispam-message-info: zvn7J+3dagoyF4xS1YG0/fxdnXoGkZfIwExX7X2kU/Yalr4J4DOVHb1fl4AQuPOBBDG35IcyTuxhiN0GGOMjKiAFuW/amgwI2bTgI6xWyuu6qg0kw2GW9G4Bc4ALmhGVu09uhdPIt4adIERI4Bqs7XEqvWGcMX4N85wQGyTjgNv/XQDtDlpZ8S7Jfe3Pq2pSDsoykDX34jZ0XG0VUyhRrVF+TMIqBlStJKk3R0jYPHWFZH8m5+ITUsyy8udaT/fzItPWw7j/Ojp4Q7e65572lc7IiHsJUI4XnwhLK9HgVVSaKrEB9nOiT59Z02uFpQHtiekHtTZXLBXQ6GTPcAt+pdjyoaNzUpdASdHAfB+md9p1JV5uvArZ5Lm3+LVMPzjuU1mQHojHIa5VvTeGIm6Kd4oCuX6dKJc8ehnAa8dWAKulX7DINheLUXlaK/j7G928EfvNRncJuHegqOA4xnVHwYys6tfJaKGNXjcn9xCIAo6WedyLWJrYltzFj9L3Q19rUNTXVuiz0GP7sOIwPK4tWIMqjrnSISDIzIQIoADEfLXMxl4hkYZA5cWcT/dXowEACUHDySZDaf6ETCWQRLNQt2e86EGbT9sjRLbJsvCNb26Ui+d0zuU3C8lTO/Fk6V/89PrSW8Y6kNeWpPyinXBqV13qAZXmQoYRJD1C4Vh3idcvgtS/cB4s8rJWCI8MQCy1pyMpe9gFV6ORracKEu9UOyGN79RwPAGAkD0hjZ7siXk=
+x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:DM4PR12MB5152.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(11063799006)(261009223027099003)(22082099003)(18002099003)(10067099003)(56012099006)(261102123227099003)(261021123027099003)(261021121427099003)(38070700021);
+ DIR:OUT; SFP:1101; 
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?bg0vYQXf1Zr/IwIDgiyKvUU4Ta29nV6oH+CZGnO+Ya3aoZTFy2yZHwz6Av2J?=
+ =?us-ascii?Q?43qgM0feX857LV6ZE6EYICGu9sXAFh8L4B8IGbrP2WArtnlTnfXsdJOITjDK?=
+ =?us-ascii?Q?AhQm47m6oGRCYVKSX7+KlbSrXiM9urm8jXZjuKidgqcvHlneOTa6MtemUaSv?=
+ =?us-ascii?Q?vb1MxcU6GLqEThyQ1/lvYLZGAEU4Lfqmes8JytvPwXTelwE58FxMdPZpXYnW?=
+ =?us-ascii?Q?LJfwoMK2uqYYkfn2aONW51hZVedqS12p3nedGhpxLkTySGvLFClvex4GWj7w?=
+ =?us-ascii?Q?ufIkWR9+LeIx4hYGF9Q5OKzTQWbFNwBCGNGLfDZdx4qrDufRtchc5s83DenE?=
+ =?us-ascii?Q?iU/1TbXpdiCPr8zAWf9bR7EquUHXcsLpJfe6qdR8naI1QDK/yPNl40PO7tTj?=
+ =?us-ascii?Q?98fnaG+h/uUOPckkgz/msZMJjxPO0nFu/qpv08fMTzoob7wNXhj6Qyuy2zxq?=
+ =?us-ascii?Q?jGURZxkCEzL8Ae8/gct5O1Ay46TsRSdTaQXEbcp1GUkYEoYGgzWk3XcVUH+W?=
+ =?us-ascii?Q?bRvppMlaEZPp4KXB12p5gzQW1DTgTt2ZFM3AF+eFIE1gS7NAMvyf5JIF+etQ?=
+ =?us-ascii?Q?VSiMzx89mVFZz0dQEeLpL6fFBvZa4d171AnQYXX8LITIazcLNJnOCfu1cWAP?=
+ =?us-ascii?Q?A3XyS2cC7GVrhOuFymEqMtQ3pr6LHWRfkwwcWiKB8RT3OkQp9Yh3tk+YBf6o?=
+ =?us-ascii?Q?6Eha/s5ylKMrBtu45WWvC7VcGFOMx5Cn4mqdsWjXoAyEdn7szds/MuDQ0+EM?=
+ =?us-ascii?Q?cVrBE0ADEnKHIZlx30K6A2hcXR8kBtc6OjFhqsq5ODuV6AZjwV0Irtnwnm7/?=
+ =?us-ascii?Q?xWWT6bboBBAY0r2aLfjobvdV5Nb3MJhC3y9YckZwUcJM6NrACzjEy/SbX+N5?=
+ =?us-ascii?Q?uJ367l/FvW7wdFHGFqhVInRwwKTuwHNgNVFO1VLDr6+B3BNR8dU5Rk6ioKtU?=
+ =?us-ascii?Q?dg4XqrsTwpyQhQUybb6RYPVVEa2DXuiPvUpmS4q+aFXBvWRt+K+1oGrsUwqu?=
+ =?us-ascii?Q?L+UnxRcOApKk25XTRpFyw+bzKzOBLT/k49N313Y26Y++6WDWD4iNnij5UQ52?=
+ =?us-ascii?Q?kdqBJ0AcxIeqXE8tg4KZTI2oGdEtxoVlkDJsVGPAt9Z29pUF7RmPlhax+RTV?=
+ =?us-ascii?Q?mM6KDeF8N/hzllmDA6NvUStJy6X8YfBhZTtp3YKIIAZ075jXKPV5Nc/APdag?=
+ =?us-ascii?Q?WPdIWuk7Sl5Ha8Pz/eMDUZV8ozyuVno5NDGmWpEyOP9tIfDRUKcThzeYA97V?=
+ =?us-ascii?Q?iHDySrqjhor7YMBwIM1yKAxs35bdTsoMcwcAAindkhn5uJbhv6xaBGYwRu/Z?=
+ =?us-ascii?Q?W7HFpf3aWZXTClg2vTiVos++z5HGp6R99yCIouaH+VINeZhKfVd4vSYYraZT?=
+ =?us-ascii?Q?PCbjqXjOYPQ6whlcOA9bymNW+2k+tBWWYrsdFZzCynzBvCTg6lTJQXLZ5yOs?=
+ =?us-ascii?Q?IWgIhlaTe6fc/riQoAMUaSSxJLjI8q0KsnLXLHg4vdOqHbedwbIhy2AoS67w?=
+ =?us-ascii?Q?d5BnLMue2kT/3uPG4qTX7XYmy7ikAjHpaU/bjovZttz61OgofOWVu4+OmWAg?=
+ =?us-ascii?Q?oFGJhEn+S/phyWMBQQKZPmyO5o4BB46QRi7Tp+mifnB2YE4qqc5Teae5gdkX?=
+ =?us-ascii?Q?JcSKyLIjT0t6v7CzCWYUqaA9oLpdtveeFhkwJIq8mNT8bqu8VkfA8yZnbIfB?=
+ =?us-ascii?Q?+G+4Wi9pCLCJ5mXkgwnjCny/2a0yA9SyVBmbyNurST/YcOo7?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
- (10.181.42.216)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH7PEPF00000013:EE_|MN0PR12MB5716:EE_
-X-MS-Office365-Filtering-Correlation-Id: 28251013-278d-4cac-7f4b-08df4f492edb
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|1800799024|23010399003|36860700016|82310400026|376014|56012099006|10067099003|261026140227099003|261026121527099003|261028144727099003|261102123227099003|261021121427099003|261022105027099003|261009223027099003|18002099003|11063799006;
-X-Microsoft-Antispam-Message-Info: RbZbG6USouKFCc5L92VGDQ4zaz1ZUjvmD7m+NGFb7x6tk76uAGVittgM60hVfV7JZu/MEWZ9MaccDAPzFR0mokbgrQUZj9b3IMwYPT3XJhFiGnWeZTZdkojkSlIlXkQphRrmfWoxfuoqYEd4sZAi6WlsxjgiL9t2cChxzSkWA/e8U1xYxhDu8PGlnTHljWkoo5Ob+prsEfxS+yH/NIT6i8uuWVBarGFuJ1azYi9u3cBKKk5G4lRE7N/qyrTb4pGVMBktImmK52POOhppkyNivxFEcBPM0oG0Rph/P9yQFHljU2GodBf1+q9lqopEyE1wLjChrsxYfCyDO66i53/ct5o/7/Q1nCTHk18SRx4ZPicCfq3+h2VjIf+q7l8iPumIhcjFf20ZsuA6sg9bX5ahdERUqly5RNJKFs9oLz45wQSqbNWwzTt4CHsfurP8T3I58MpCJohjIJlPvwcRrxXf1RMrai59a4vIqnDgE165n+IFxKiQOqFD0kZDL7NWw6gXO7fR0UJ8wgfuM4s1o2orqUn9p4mXQ/Aqqs6O6d1v7NKBAheIE/+T2w+Noz9sM5FYYk77IAmGG+lGF6w34/lv8hYeHue3VjToMesAyh+WNK/1apAYa+PQnWHkYJTf5CcpzZqVkVB7TCCq7so3RQ+xTwPK56WcFaEg/S47XDCWPKCcw0y6aQpY/wKb0U2tqSspzYlhZAz23DJqsrOEX0/WjA==
-X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:satlexmb07.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(1800799024)(23010399003)(36860700016)(82310400026)(376014)(56012099006)(10067099003)(261026140227099003)(261026121527099003)(261028144727099003)(261102123227099003)(261021121427099003)(261022105027099003)(261009223027099003)(18002099003)(11063799006);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: cyAgHLcvMGeomaTZAgtuAG1UshhUjUTVYHySaqJNVheMCQ0dqnCU+pFEDUmQYYI6IY219dnJMipiMfoMzE6GWFUVmocIhpUI8TC8XceuMxXYeSJW3OmmBvDspQY8S6DaCRFLzVSUnfL5wLnCJs6LZuots2Mr4DVrespPqHW2j1OcMc7L72XbjX09sSJZlwWMwUz0qUaWr+FC5Rv3m6LmACSxmZ/2IniWocVBwrVxGyoMgCk1fIW+c+brWPiUifyVUAu5Zkf8MoeIc+v5MW1stOj/mt7pyboxJlrjXR7vI/wbJJI1bm+7+2QgQJeOjioZ/x1WncWE1HPZZTXBeGXD/Gf0N1lNmNqw1zti3Uu7BEAgtrVnOT30T8HjYgORL39rO4LAZCZoeynJ1tpj1NmLYPRf+itt1FNhxmhREB11IdRvQyA14VGEx+3/7d4f40rG
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 01:19:44.6542 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 28251013-278d-4cac-7f4b-08df4f492edb
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
- Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: PH7PEPF00000013.namprd21.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN0PR12MB5716
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: DM4PR12MB5152.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 194ded9b-a225-42dc-0ae5-08df4f522336
+X-MS-Exchange-CrossTenant-originalarrivaltime: 01 Dec 2026 02:23:50.6476 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: iZ7IsBAm27ufpLtRFuOsNv+f8bHEWgqo+4vJKLV5fvS6ubZYe2UQO1vTToRquNHd7rIbxY2B+J0w2QUe9Ni2OA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BY5PR12MB4274
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -102,53 +128,101 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-KFD's userptr and SVM notifiers stop KFD queues only. On the eviction
-path they leave the GPU page tables valid, so a DRM_IOCTL_AMDGPU_CS
-job on the acquired VM can keep writing through a translation after
-the memory is gone. Jobs submitted before ACQUIRE_VM are already
-waited for in init_kfd_vm().
+AMD General
 
-Refuse later submissions with -EPERM before validating buffers,
-so the rejection does not move backing store or leave the KFD VM
-with stale page tables.
+Ping ...
 
-Signed-off-by: Yongqiang Sun <Yongqiang.Sun@amd.com>
----
- drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
-
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c
-index 71e2b83faa12b..0360ed53659a5 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c
-@@ -964,6 +964,20 @@ static int amdgpu_cs_parser_bos(struct amdgpu_cs_parser *p,
- 		}
- 	}
- 
-+	/*
-+	 * KFD acquired this VM. Its notifiers stop KFD queues only, and for
-+	 * an eviction they leave the page tables valid, so a kernel-queue job
-+	 * submitted here can keep using translations after the memory is gone.
-+	 * Jobs submitted before the acquire are already waited for in
-+	 * init_kfd_vm(). Reject before vm_validate or ttm_bo_validate moves
-+	 * anything: a later failure would leave the KFD VM with new backing
-+	 * store and stale page tables.
-+	 */
-+	if (vm->is_compute_context) {
-+		r = -EPERM;
-+		goto out_free_user_pages;
-+	}
-+
- 	amdgpu_bo_list_for_each_userptr_entry(e, list) {
- 		struct mm_struct *usermm;
- 
--- 
-2.43.0
+> -----Original Message-----
+> From: Jesse Zhang <Jesse.Zhang@amd.com>
+> Sent: Tuesday, November 24, 2026 9:47 AM
+> To: amd-gfx@lists.freedesktop.org
+> Cc: Deucher, Alexander <Alexander.Deucher@amd.com>; Kuehling, Felix
+> <Felix.Kuehling@amd.com>; Zhang, Jesse(Jie) <Jesse.Zhang@amd.com>
+> Subject: [PATCH v2] drm/amdkfd: only fence and flush the devices whose
+> queues got suspended
+>
+> suspend_queues() uses total_suspended to decide whether to issue the
+> debug memory fence and TLB flush. Once a queue has been suspended, later
+> devices can therefore be flushed even when none of their queues were
+> selected.
+>
+> Use per_device_suspended for both MES and HWS, and only fence and flush a
+> MES device when its count is nonzero.
+>
+> v2: count in per_device_suspended for MES and HWS (Felix)
+>
+> Suggested-by: Felix Kuehling <Felix.Kuehling@amd.com>
+> Fixes: ff114e705d6a ("drm/amdkfd: Add TLB flush after MES queue
+> eviction/suspension")
+> Signed-off-by: Jesse Zhang <Jesse.Zhang@amd.com>
+> ---
+>  .../gpu/drm/amd/amdkfd/kfd_device_queue_manager.c    | 12 +++++-------
+>  1 file changed, 5 insertions(+), 7 deletions(-)
+>
+> diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c
+> b/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c
+> index b5d7d13f31a5..6381702e00bc 100644
+> --- a/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c
+> +++ b/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c
+> @@ -3952,6 +3952,7 @@ int suspend_queues(struct kfd_process *p,
+>               struct device *dev =3D dqm->dev->adev->dev;
+>               struct qcm_process_device *qpd =3D &pdd->qpd;
+>               struct queue *q;
+> +             bool is_mes =3D dqm->dev->kfd-
+> >shared_resources.enable_mes;
+>               int r, per_device_suspended =3D 0;
+>
+>               mutex_lock(&p->event_mutex);
+> @@ -3965,7 +3966,6 @@ int suspend_queues(struct kfd_process *p,
+>
+>                       if (q_idx !=3D QUEUE_NOT_FOUND) {
+>                               int err =3D suspend_single_queue(dqm, pdd, =
+q);
+> -                             bool is_mes =3D dqm->dev->kfd-
+> >shared_resources.enable_mes;
+>
+>                               if (!err) {
+>                                       queue_ids[q_idx] &=3D
+> ~KFD_DBG_QUEUE_INVALID_MASK; @@ -3973,10 +3973,7 @@ int
+> suspend_queues(struct kfd_process *p,
+>                                               q-
+> >properties.exception_status &=3D
+>
+>       ~exception_clear_mask;
+>
+> -                                     if (is_mes)
+> -                                             total_suspended++;
+> -                                     else
+> -                                             per_device_suspended++;
+> +                                     per_device_suspended++;
+>                               } else if (err !=3D -EBUSY) {
+>                                       queue_ids[q_idx] |=3D
+> KFD_DBG_QUEUE_ERROR_MASK;
+>                                       break;
+> @@ -3984,10 +3981,11 @@ int suspend_queues(struct kfd_process *p,
+>                       }
+>               }
+>
+> -             if (!per_device_suspended) {
+> +             if (!per_device_suspended || is_mes) {
+>                       dqm_unlock(dqm);
+>                       mutex_unlock(&p->event_mutex);
+> -                     if (total_suspended) {
+> +                     if (per_device_suspended) {
+> +                             total_suspended +=3D per_device_suspended;
+>                               amdgpu_amdkfd_debug_mem_fence(dqm-
+> >dev->adev);
+>                               /* Heavy-weight TLB flush after MES suspend=
+s
+> queues */
+>                               kfd_flush_tlb(pdd);
+> --
+> 2.50.1
 
