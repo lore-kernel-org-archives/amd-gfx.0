@@ -2,41 +2,101 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80BE2606A33A
-	for <amd-gfx@archiver.kernel.org>; Tue,  1 Dec 2026 20:20:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD8D9606A31A
+	for <amd-gfx@archiver.kernel.org>; Tue,  1 Dec 2026 20:26:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IumTmi30
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=iZMCHmiK
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1E78310E0BA;
-	Tue,  1 Dec 2026 20:20:30 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6888A10E0BA
- for <amd-gfx@lists.freedesktop.org>; Tue,  1 Dec 2026 20:20:23 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id F0C264027B;
- Tue,  1 Dec 2026 20:20:22 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A39881F00898;
- Tue,  1 Dec 2026 20:20:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796156422;
- bh=xCleEzw7gL//+kLY66eve4DUvGCwQji+AoHMliRU0Os=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=IumTmi30o/BjPQprABZdmgi2wcPbBX0OL+mtcw0uHUkW/C/7LK4OytQCLi8JCUlkx
- 0l98SM+m15/wjAo3d5ORrNvTmmhJZMaFG/a4BggFfSb0OXhK+teCVXAG6nWPRIQIrR
- prfZXvwl9Zub0ShVOr04HpnD5SxUmNyRmUjmehY+JQqPjY3oAX4tfELiCA6StrtcEw
- JiGlrjuBdQVB9aYdv+MPMTdTl1nlf7OLu5+yoqawFMgm7FDeV4mjPZyyk10g2awTxR
- uM7nLbHwjlQvIYKykbqsdApgUxaBYcGjNPGd9+PnIl1xOgwhHjkQec5Oo8/aJ4bNj6
- 2FU/V/iiqn+zg==
-Message-ID: <sashiko-outbox-244178@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] drm/amdkfd: fix SVM GPU unmap bookkeeping on failed PTE
- invalidation
-To: "Eric Huang" <jinhuieric.huang@amd.com>, amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261201200136.46039-1-jinhuieric.huang@amd.com>
-References: <20261201200136.46039-1-jinhuieric.huang@amd.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 20:20:22 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8391D10FCBE;
+	Tue,  1 Dec 2026 20:26:19 +0000 (UTC)
+Received: from PH0PR06CU001.outbound.protection.outlook.com
+ (mail-westus3azon11011004.outbound.protection.outlook.com [40.107.208.4])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id AE27710FCC3
+ for <amd-gfx@lists.freedesktop.org>; Tue,  1 Dec 2026 20:26:13 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=zEdkrmgMj0hPXeANVZLSNoYUB9TNPnzfbF1Y0LtDomG1HYlOETXqCqx1dJVHIZvjhDI7hfCFFXD+AnhjCXiwYYuXt8TYWnYcfbOYSjAB1zNe5aN27jeFvYPKRvq8AZv8PInvSeZIPIJyC2FeeDsFOUWW72izgA665S43Ae3bGoB/Axwe+DuxUrH8cl2akT3HR+mORkTyhYBWkCrQcYgRjIUoxQyVogdO7BWTc77Op3KZoUXfGUc/4slEoEDryPfz4jPbK1pOK1mE6Om+YWwBkgxFBgg+UKTxa/RJdBJ2xpsTG9OfViqwSQoXCtSnQOTWh2p3nXm/s8N4spEAzUlSvQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Lqc5RUYMIyDAXGGbY5Wcu3T+FqB2ybJKjSMBwKq9CiE=;
+ b=auNsQ8pDjPT23dFOFQQMWbDVwbZc7UGIMq3K4409y2S2HENFj03k9T3CflfUFHWQNNWQqNPL6jAWREcutzhK2KlxxOJ0vyhadxJ6Goh6pwapmJ5VIAcUQsYz88PUhV1TGxZlw1zMPNEnq/ZBXrpivSabtNIrP8JvRaudqrAGxSnbpW+RFWvOM/fG/jPvZ1GI7M2zS4LtF2C8WEePo7ZP/SeI0h7S5+0SqaoH0FI4hMCxA2oecDknGGF15rezK76Nqq0ROS5XbK0mCHtD400OzTXnYiDSklg+hdOYAxHyIP7970rXygh5/3na9vCwVQgiJfcfkmhBdbzChcsiB8oLug==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Lqc5RUYMIyDAXGGbY5Wcu3T+FqB2ybJKjSMBwKq9CiE=;
+ b=iZMCHmiK+t4/2Uk9GmHuXMEerFFRNd6br6rapXkzb2WeSLVCpetv/xuZLX28Bfb1VgR+4pdJ4NQjX1vwooraP3ufNobyjBIrn5S/qekVcGHOolUcIE0zBRmrsiNFJNL6H8/9PcwQc9KQTnprrvzrqhH0nR+Yo+VdkgN1MczcBHc=
+Received: from DS1PR06CA0024.namprd06.prod.outlook.com (2603:10b6:8:23e::11)
+ by MN2PR12MB4141.namprd12.prod.outlook.com (2603:10b6:208:1d5::22) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Tue, 1 Dec
+ 2026 20:26:02 +0000
+Received: from CH7PEPF0000001C.namprd21.prod.outlook.com
+ (2603:10b6:8:23e:cafe::33) by DS1PR06CA0024.outlook.office365.com
+ (2603:10b6:8:23e::11) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Tue, 1
+ Dec 2026 20:26:02 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com;
+ dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ CH7PEPF0000001C.mail.protection.outlook.com (10.167.244.171) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.0 via Frontend Transport; Tue, 1 Dec 2026 20:26:02 +0000
+Received: from georzhanmkm.amd.com (10.180.168.240) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 1 Dec
+ 2026 14:26:01 -0600
+From: George Zhang <george.zhang@amd.com>
+To: <amd-gfx@lists.freedesktop.org>
+CC: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
+ Aurabindo Pillai <aurabindo.pillai@amd.com>, Roman Li <roman.li@amd.com>,
+ Wayne Lin <wayne.lin@amd.com>, Tom Chung <chiahsuan.chung@amd.com>, "Fangzhi
+ Zuo" <jerry.zuo@amd.com>, Dan Wheeler <daniel.wheeler@amd.com>, Ray Wu
+ <Ray.Wu@amd.com>, Ivan Lipski <ivan.lipski@amd.com>, Alex Hung
+ <alex.hung@amd.com>, James Lin <PingLei.Lin@amd.com>, Chenyu Chen
+ <Chen-Yu.Chen@amd.com>, George Zhang <george.zhang@amd.com>
+Subject: [PATCH v2 00/30] DC Patches for Nov 30 2026
+Date: Tue, 1 Dec 2026 15:22:34 -0500
+Message-ID: <20261201202451.463794-2-george.zhang@amd.com>
+X-Mailer: git-send-email 2.56.1
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: satlexmb07.amd.com (10.181.42.216) To satlexmb07.amd.com
+ (10.181.42.216)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH7PEPF0000001C:EE_|MN2PR12MB4141:EE_
+X-MS-Office365-Filtering-Correlation-Id: ba1c9423-7aa3-42d3-dd49-08df4fe95167
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|82310400026|376014|36860700016|23010399003|1800799024|18002099003|3023799007|11063799006|10067099003|56012099006|261026140227099003|261026121527099003|261028144727099003|261022075727099003|261021121427099003|261102123227099003|261021123027099003|261022105027099003|261009223027099003;
+X-Microsoft-Antispam-Message-Info: IBNb2z3AnF1yIbAcAsFi9Yo2oV4saqK6fN45DtYuL7WsRVeo0iEFQipHiR2WEdkRUijLFvSzKtlJFNxXMLvvOQieEPKKuxKU0Tpbsfqm040zcaIJkehjiJ1m2uwQeQAEVtsQ3UHfQK8WmuB6VyY319TFjg8uyqbg9OSvX2YUYN+0JtBscqvB05IVFUF72QKLtT5A13xE9qb4WWDyrFiBOEt5ISEQUl/evZzcO/WQFLbYUaFAJUtwzJzHcWNQY2xANjXD+0yveqMssxXvLXnOklJrfVAAkf8+DKLAtGxBhXA7a5uxqfK+wMUkm6R8syY0igDnHhvtIuFtoFX/1yIqEr3x2gS7kz6T66SN171iN7X9gbo/BqsUS61Y2MSD6H6uk8yZKJXTdXCjGF9+Z0txQ3owH4nzeavH+GzXTyWZyP3dRC9xsdRz/Igp02REqDKRrKrMRcSwjfwYfrBEnwCpPfY11Cb4owRFah66psvRVUrzAGufEpZdp3juKwM+za4ODCx1rFZKu6Be60BS5wImEXY+tiI27N3LeDIEbTJfP+ysMy/GoHVnYQFo4A2GEXJU3x6l5DEjn2cAlBg661h1WPucovqZSFgmYCp6Zdw+/gyr7WL79Uy8nqs14KSizycM5BuCaGWY5tm0ENeD+HYd86ESnsjvVMFucc8j0aijWaU=
+X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:satlexmb07.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
+ SFS:(13230040)(82310400026)(376014)(36860700016)(23010399003)(1800799024)(18002099003)(3023799007)(11063799006)(10067099003)(56012099006)(261026140227099003)(261026121527099003)(261028144727099003)(261022075727099003)(261021121427099003)(261102123227099003)(261021123027099003)(261022105027099003)(261009223027099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: J3+ppI++VC2RtdTLQ2vR4fvjZLCjZYb66vKyB2kkE17dcYktK5KGLVgvnfcxGIq2D0pycH/bv6mF9AvdS47EH/7nz4pkInFsTHbkY1LYerbS48pC0WgIn4aPeQ2xES+BUChcTC/KUAq13Hp/FTgL0l6qeFtFcLPYVYrOzUzbeojaqCxdhk+rkLtbNPBLEA7TUsReUqJeqAf5otQ1EkCR1Js/TZ44lHyN/FxMqJkFdzxV5Jwgp3v9MfTaEJW0cxBSzyolY7solkMc6vmbm0iqF8I41EpzYWAuguhhRQGluMFw4tgbk0EOMzUqaX3MIAkh+ZQzLPybCf6oeNt+eilap6MYcCoO06WOHXESsyGZTJIei78H83WwYe795IdpdEC3n/sDlxSRQgs6DyfgOWxzd8bHIiOVabdJxsxa1xo50v8rX6Uz+RD4roHCY8icIOVS
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 20:26:02.0349 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: ba1c9423-7aa3-42d3-dd49-08df4fe95167
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
+ Helo=[satlexmb07.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: CH7PEPF0000001C.namprd21.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN2PR12MB4141
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -46,327 +106,208 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] drm/amdkfd: permanent queue hang and range free in
-  svm_range_unmap_from_cpu()
-- [High] drm/amdkfd: -EBUSY masked in svm_range_unmap_from_gpu() during
-  VM eviction
-- [High] drm/amdkfd: failed NO_ACCESS unmap re-maps GPU in
-  svm_range_needs_unmap()
-- [Medium] drm/amdkfd: false-positive warning on -ESRCH in
-  svm_range_unmap_from_cpu()
-- [Low] drm/amdkfd: missing Fixes: trailer for
-  svm_range_unmap_from_gpus() bug fix
-It also noticed 1 related pre-existing issue this patch does not
-introduce:
-- [Critical] drm/amdkfd: NULL pointer dereference in
-  svm_range_unmap_split() [1]
+This version brings along the following updates:
+- Harden AUX handling: clamp the AUX reply length as unsigned, keep the
+  DPCD read result signed in the MST ISR, and copy only the status byte
+  on a DMUB AUX write status retry, with a test for the reply copy
+- Cast the clamped rate conversion
+- Make BLS sequences compliant: split HWSS_CURSOR_LOCK into flat BLS
+  operations and make DPP_SET_INPUT_TRANSFER_FUNC BLS compliant
+- Account for downspread and DFS in clock validation and read the max
+  LSDMA bandwidth from DMU
+- Precompute EASF lookup thresholds
+- Add pipe init to core2
+- Fix HDMI FRL no_timeout behavior
+- Re-enable driver-controlled HUBP/DPP power gating on DCN42 and DCN42b
+- DC2: program DSC on one stream, program YCbCr output, flip every DPP
+  pipe of the stream, skip streams with no OTG master, and sync OTG
+  timing in the non-seamless commit
+- DC2: add a per-ASIC default for DC2 selection and report BLS step
+  overflow behind a debug option
+- Disable Replay and PSR across GPU reset and correctly block Panel
+  Replay on MST
+- Cover gamma 2.4 and 2.6 on the wide curve
+- Improve P-state admissibility logic and revoke alternate channel
+  P-State before pipe teardown
+- Refactor Max VStartup calculations for DCN6
+- Add VRR support on direct MST sinks
+- Move shared dcn401 builder code to its own file
+
+v2: Fixed the incorrect cover letter and added missing patches from v1
+
+Charlene Liu (1):
+  drm/amd/display: enable dcn42b hubp/dpp pg control from driver side
+
+Dillon Varone (2):
+  drm/amd/display: Refactor Max VStartup calculations for DCN6
+  drm/amd/display: Improve P-state admissability logic
+
+Fangzhi Zuo (1):
+  drm/amd/display: VRR Support on Direct MST Sinks
+
+Harry Wentland (1):
+  drm/amd/display: cover gamma 2.4 and 2.6 on the wide curve
+
+Ilya Bakoulin (2):
+  drm/amd/display: Account for downspread and DFS in clock validation
+  drm/amd/display: Fix HDMI FRL no_timeout behavior
+
+Ivan Lipski (2):
+  drm/amd/display: Read max LSDMA BW from DMU
+  drm/amd/display: Revoke alternate channel P-State before pipe teardown
+
+James Lin (2):
+  drm/amd/display: cast clamped rate conversion
+  drm/amd/display: Allow disabling CRC capture when the stream is gone
+
+Leo Chen (1):
+  drm/amd/display: Re-enable HUBP/DPP Driver PG on DCN42
+
+Peichen Huang (1):
+  drm/amd/display: block pr in mst right
+
+Piotr Maziarz (1):
+  drm/amd/display: Split HWSS_CURSOR_LOCK into flat BLS operations
+
+Rafal Ostrowski (1):
+  drm/amd/display: Make DPP_SET_INPUT_TRANSFER_FUNC BLS compliant
+
+Taimur Hassan (1):
+  drm/amd/display: Promote DC to 3.2.410
+
+Tom Chung (4):
+  drm/amd/display: clamp AUX reply length as unsigned
+  drm/amd/display: keep the DPCD read result signed in the MST ISR
+  drm/amd/display: copy only the status byte on a DMUB AUX write status
+    retry
+  drm/amd/display: test the DMUB AUX write status reply copy
+
+Tomasz Siemek (2):
+  drm/amd/display: Add pipe init to core2
+  drm/amd/display: Add a per-ASIC default for the DC2 selection
+
+Tony Cheng (7):
+  drm/amd/display: Program DSC on one stream in DC2
+  drm/amd/display: Flip every DPP pipe of the stream in DC2
+  drm/amd/display: Report a DC2 BLS step overflow behind a debug option
+  drm/amd/display: Program YCbCr output in DC2
+  drm/amd/display: Skip a stream with no OTG master in DC2
+  drm/amd/display: Sync OTG timing in the DC2 non-seamless commit
+  drm/amd/display: Move shared dcn401 builder code to its own file
+
+deguo (1):
+  drm/amd/display: Precompute EASF lookup thresholds
+
+ .../display/amdgpu_dm/amdgpu_dm_connector.c   |   44 +-
+ .../drm/amd/display/amdgpu_dm/amdgpu_dm_crc.c |   12 +-
+ .../amd/display/amdgpu_dm/amdgpu_dm_dmub.c    |    8 +-
+ .../display/amdgpu_dm/amdgpu_dm_mst_types.c   |    5 +-
+ .../tests/amdgpu_dm_connector_test.c          |  130 ++
+ .../amdgpu_dm/tests/amdgpu_dm_crc_test.c      |    4 +-
+ .../amdgpu_dm/tests/amdgpu_dm_dmub_test.c     |   81 +
+ .../tests/amdgpu_dm_mst_types_test.c          |    2 +
+ drivers/gpu/drm/amd/display/dc/Makefile       |    1 +
+ .../amd/display/dc/bls_builder/bls_builder.c  |    2 +-
+ .../amd/display/dc/bls_builder/bls_builder.h  |    5 +
+ .../dc/bls_builder/bls_builder_internal.h     |    3 +-
+ .../bls_builder/bls_builder_private_types.h   |    9 +-
+ .../dc/bls_builder/dcn401_builder_internal.c  | 1817 +++++++++++++++++
+ .../dc/bls_builder/dcn401_builder_internal.h  |    8 +
+ .../dc/bls_builder/dcn401_init_builder.c      |   16 +-
+ .../bls_builder/dcn401_init_builder_legacy.c  |    2 +-
+ .../bls_builder/dcn401_non_seamless_builder.c |  125 +-
+ .../dc/bls_builder/dcn401_seamless_builder.c  | 1755 +---------------
+ .../display/dc/bls_executor/bls_executor.c    |  175 +-
+ .../display/dc/clk_mgr/dcn60/dcn60_clk_mgr.c  |   35 +-
+ .../drm/amd/display/dc/core/dc_hw_sequencer.c |  305 ++-
+ .../gpu/drm/amd/display/dc/core2/dc_core2.c   |   45 +-
+ .../gpu/drm/amd/display/dc/core2/dc_core2.h   |    8 +
+ .../drm/amd/display/dc/core2/dc_core2_init.c  |   71 +-
+ drivers/gpu/drm/amd/display/dc/dc.h           |    4 +-
+ .../amd/display/dc/dc_api_dispatch/api_shim.c |   30 +-
+ .../amd/display/dc/dc_api_dispatch/api_shim.h |    1 +
+ .../amd/display/dc/dcn10/dcn10_cm_common.c    |    4 +-
+ .../amd/display/dc/dcn30/dcn30_cm_common.c    |    2 +
+ .../dml2_0/dml21/src/dml2_cga/dml2_cga_dcn6.c |   43 +-
+ .../dml2_core_dcn5_funcs_mode_support.c       |   11 +-
+ .../src/dml2_core/dml2_core_dcn6_calcs.h      |    6 +-
+ .../dml2_core/dml2_core_dcn6_calcs_dchub.c    |   19 +-
+ .../dml2_core/dml2_core_dcn6_calcs_dchub.h    |    6 +-
+ .../dml2_core_dcn6_funcs_initialize.c         |    3 +
+ .../dml2_core_dcn6_funcs_mode_support.c       |   18 +-
+ .../src/dml2_core/dml2_core_shared_types.h    |    1 +
+ .../dml2_pmo/dml2_pmo_dcn6_stage_optimizers.c |   20 +-
+ .../src/inc/dml2_internal_shared_types.h      |    2 +
+ .../display/dc/hubbub/dcn10/dcn10_hubbub.c    |    1 +
+ .../display/dc/hubbub/dcn20/dcn20_hubbub.c    |    1 +
+ .../display/dc/hubbub/dcn201/dcn201_hubbub.c  |    1 +
+ .../display/dc/hubbub/dcn21/dcn21_hubbub.c    |    1 +
+ .../display/dc/hubbub/dcn30/dcn30_hubbub.c    |    3 +-
+ .../display/dc/hubbub/dcn301/dcn301_hubbub.c  |    1 +
+ .../display/dc/hubbub/dcn31/dcn31_hubbub.c    |    3 +-
+ .../display/dc/hubbub/dcn32/dcn32_hubbub.c    |    3 +-
+ .../display/dc/hubbub/dcn35/dcn35_hubbub.c    |    3 +-
+ .../display/dc/hubbub/dcn401/dcn401_hubbub.c  |    3 +-
+ .../display/dc/hubbub/dcn42/dcn42_hubbub.c    |    3 +-
+ .../display/dc/hubbub/dcn60/dcn60_hubbub.c    |    1 +
+ .../amd/display/dc/hwss/dce110/dce110_hwseq.c |   19 +-
+ .../amd/display/dc/hwss/dcn10/dcn10_hwseq.c   |  133 +-
+ .../amd/display/dc/hwss/dcn10/dcn10_hwseq.h   |    2 +
+ .../amd/display/dc/hwss/dcn10/dcn10_init.c    |    1 +
+ .../amd/display/dc/hwss/dcn20/dcn20_hwseq.c   |   45 +-
+ .../amd/display/dc/hwss/dcn20/dcn20_hwseq.h   |    5 +-
+ .../amd/display/dc/hwss/dcn20/dcn20_init.c    |    1 +
+ .../amd/display/dc/hwss/dcn201/dcn201_init.c  |    1 +
+ .../amd/display/dc/hwss/dcn21/dcn21_init.c    |    1 +
+ .../amd/display/dc/hwss/dcn30/dcn30_hwseq.c   |   32 +-
+ .../amd/display/dc/hwss/dcn30/dcn30_hwseq.h   |    2 +-
+ .../amd/display/dc/hwss/dcn30/dcn30_init.c    |    1 +
+ .../amd/display/dc/hwss/dcn301/dcn301_init.c  |    1 +
+ .../amd/display/dc/hwss/dcn31/dcn31_init.c    |    1 +
+ .../amd/display/dc/hwss/dcn314/dcn314_init.c  |    1 +
+ .../amd/display/dc/hwss/dcn32/dcn32_hwseq.c   |  102 +-
+ .../amd/display/dc/hwss/dcn32/dcn32_hwseq.h   |    5 +-
+ .../amd/display/dc/hwss/dcn32/dcn32_init.c    |    1 +
+ .../amd/display/dc/hwss/dcn35/dcn35_hwseq.c   |    3 +-
+ .../amd/display/dc/hwss/dcn35/dcn35_init.c    |    1 +
+ .../amd/display/dc/hwss/dcn351/dcn351_init.c  |    1 +
+ .../amd/display/dc/hwss/dcn401/dcn401_hwseq.c |   74 +-
+ .../amd/display/dc/hwss/dcn401/dcn401_hwseq.h |    5 +-
+ .../amd/display/dc/hwss/dcn401/dcn401_init.c  |    3 +-
+ .../amd/display/dc/hwss/dcn42/dcn42_hwseq.c   |   56 +-
+ .../amd/display/dc/hwss/dcn42/dcn42_hwseq.h   |   13 +-
+ .../amd/display/dc/hwss/dcn42/dcn42_init.c    |    1 +
+ .../amd/display/dc/hwss/dcn60/dcn60_hwseq.c   |   33 +-
+ .../amd/display/dc/hwss/dcn60/dcn60_hwseq.h   |    2 +-
+ .../amd/display/dc/hwss/dcn60/dcn60_init.c    |    1 +
+ .../drm/amd/display/dc/hwss/hw_sequencer.h    |  172 +-
+ .../display/dc/hwss/hw_sequencer_private.h    |   22 +-
+ .../gpu/drm/amd/display/dc/inc/core_types.h   |    2 -
+ .../amd/display/dc/inc/dc_core_interface.h    |   14 +-
+ .../gpu/drm/amd/display/dc/inc/hw/dchubbub.h  |    1 +
+ .../gpu/drm/amd/display/dc/inc/hw/hw_shared.h |    2 +
+ .../drm/amd/display/dc/link/link_dpms_v1.c    |    1 +
+ .../dc/link/protocols/link_dp_panel_replay.c  |   20 +-
+ .../display/dc/link/protocols/link_hdmi_frl.c |   25 +-
+ .../display/dc/link/protocols/link_hdmi_frl.h |    1 +
+ .../dc/resource/dcn42/dcn42_resource.c        |    4 +-
+ .../dc/resource/dcn42b/dcn42b_resource.c      |    4 +-
+ .../dcn60/dcn60_soc_and_ip_translator.c       |    2 +
+ .../display/dc/sspl/dc_spl_scl_easf_filters.c |  478 ++---
+ .../display/dc/sspl/dc_spl_scl_easf_filters.h |    3 +-
+ .../workaround_manager/workaround_manager.c   |  122 +-
+ .../amd/display/modules/freesync/freesync.c   |    2 +-
+ 99 files changed, 3748 insertions(+), 2536 deletions(-)
+ create mode 100644 drivers/gpu/drm/amd/display/dc/bls_builder/dcn401_builder_internal.c
+
 --
+2.56.1
 
-commit a2c6053865ef6922ea03ebb16442de39f7070c6a
-Author: Eric Huang <jinhuieric.huang@amd.com>
-
-> drm/amdkfd: fix SVM GPU unmap bookkeeping on failed PTE invalidation
->
-> svm_range_unmap_from_gpus() cleared bitmap_mapped for a GPU before
-> checking whether svm_range_unmap_from_gpu() actually succeeded. When
-> the GPU unmap failed (e.g. amdgpu_vm_ready() false because the VM was
-> being evicted), the bit was cleared anyway, so every later consumer of
-> bitmap_mapped (TLB flush decisions, svm_range_needs_unmap(), restore
-> and validate/map logic) believed this GPU had no mapping left, even
-> though its page table entries were still valid. The CPU pages behind
-> that SVM range can then be freed or reused while the GPU retains a
-> valid translation to them.
->
-> The failure was also invisible: svm_range_unmap_from_cpu(), called
-> from the MMU_NOTIFY_UNMAP path of the mmu_interval_notifier callback,
-> is void and discarded the int returned by svm_range_unmap_from_gpus().
->
-> Fix this by:
-> - Only clearing bitmap_mapped after svm_range_unmap_from_gpu()
->   succeeds, so the bitmap keeps reflecting an unmap that didn't
->   actually happen.
-> - Making svm_range_unmap_from_cpu() return the first failure from its
->   svm_range_unmap_from_gpus() calls, and quiescing the process's
->   queues on failure (the same fallback already used a few lines above
->   for the "vital queue buffer" case), so GPU work can't run against
->   the known-stale mapping before the next validate/restore cycle
->   retries the unmap.
-> - Logging the failure from the notifier callback instead of silently
->   dropping it.
->
-> Signed-off-by: Eric Huang <jinhuieric.huang@amd.com>
-
-[Severity: Low]
-This fixes a bug in how prange->bitmap_mapped is cleared on unmap.  Should
-it include a Fixes: tag for the commit that introduced bitmap_mapped?
-
-  Fixes: b96f26104946 ("drm/amdkfd: Unmap svm range from GPU set to no-acce=
-ss")
-
-> diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_svm.c b/drivers/gpu/drm/amd/a=
-mdkfd/kfd_svm.c
-> index a571fda5c713a..ed2a409a9f2c8 100644
-> --- a/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
-> +++ b/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
-> @@ -1460,12 +1460,6 @@ svm_range_unmap_from_gpus(struct svm_range *prange=
-, unsigned long start,
->  	p =3D container_of(prange->svms, struct kfd_process, svms);
-> =20
->  	for_each_set_bit(gpuidx, bitmap_unmap, MAX_GPU_INSTANCE) {
-> -		if (prange->start =3D=3D start && prange->last =3D=3D last) {
-> -			pr_debug("unmap svms 0x%p prange 0x%p from gpu_idx 0x%x\n",
-> -				 prange->svms, prange, gpuidx);
-> -			clear_bit(gpuidx, prange->bitmap_mapped);
-> -		}
-> -
->  		pdd =3D kfd_process_device_from_gpuidx(p, gpuidx);
->  		if (!pdd) {
->  			pr_debug("failed to find device idx %d\n", gpuidx);
-> @@ -1481,6 +1475,17 @@ svm_range_unmap_from_gpus(struct svm_range *prange=
-, unsigned long start,
->  		if (r)
->  			break;
-> =20
-> +		/* Only clear bitmap_mapped once the GPU unmap actually
-> +		 * succeeded. If svm_range_unmap_from_gpu() above failed
-> +		 * (e.g. VM not ready), the PTEs are still valid, so this
-> +		 * GPU must still be treated as mapped for this range.
-> +		 */
-
-[Severity: High]
-Does svm_range_unmap_from_gpu() actually return an error when the VM is
-being evicted?
-
-drivers/gpu/drm/amd/amdkfd/kfd_svm.c:svm_range_unmap_from_gpu() {
-    ...
-	ret =3D amdgpu_vm_update_range(adev, vm, false, true, true, false, NULL, g=
-pu_start,
-				      gpu_end, init_pte_value, 0, 0, NULL, NULL,
-				      fence);
-	/* EBUSY here means "vm not ready for updates because it in the process of=
- evicting."
-	 * If that is true, it's safe to not update the range now since the vm is =
-not in use.
-	 */
-	return ret =3D=3D -EBUSY ? 0 : ret;
-}
-
-When vm->evicting is true, amdgpu_vm_update_range() aborts with -EBUSY
-without invalidating the GPU PTEs, and svm_range_unmap_from_gpu() converts
-that -EBUSY into 0.  As a result, svm_range_unmap_from_gpus() still sees
-r =3D=3D 0 during VM eviction, clears gpuidx in prange->bitmap_mapped, and
-returns 0 while the evicted page table BOs retain valid PTEs.
-
-Also, clear_bit(gpuidx, prange->bitmap_mapped) still runs before checking
-whether dma_fence_wait(fence, false) succeeded, and breaking out of the
-loop on the first error skips unmapping any remaining GPUs in
-bitmap_unmap.
-
-> +		if (prange->start =3D=3D start && prange->last =3D=3D last) {
-> +			pr_debug("unmap svms 0x%p prange 0x%p from gpu_idx 0x%x\n",
-> +				 prange->svms, prange, gpuidx);
-> +			clear_bit(gpuidx, prange->bitmap_mapped);
-> +		}
-
-[Severity: High]
-Can leaving gpuidx set in prange->bitmap_mapped on failure cause
-svm_range_set_attr() to re-map a GPU after KFD_IOCTL_SVM_ATTR_NO_ACCESS?
-
-When userspace sets KFD_IOCTL_SVM_ATTR_NO_ACCESS, svm_range_set_attr()
-calls svm_range_needs_unmap(), which runs:
-
-drivers/gpu/drm/amd/amdkfd/kfd_svm.c:svm_range_needs_unmap() {
-    ...
-	svm_range_unmap_from_gpus(prange, prange->start,
-				  prange->last, prange->bitmap_needs_unmap,
-				  KFD_SVM_UNMAP_TRIGGER_UNMAP_FROM_CPU);
-
-	bitmap_clear(prange->bitmap_needs_unmap, 0, MAX_GPU_INSTANCE);
-
-	return bitmap_empty(prange->bitmap_mapped, MAX_GPU_INSTANCE);
-}
-
-If svm_range_unmap_from_gpus() fails, prange->bitmap_needs_unmap is still
-wiped and svm_range_needs_unmap() returns false because gpuidx remains set
-in prange->bitmap_mapped.  svm_range_set_attr() then falls through to
-svm_range_validate_and_map(), which under xnack_enabled computes
-bitmap_or(ctx->bitmap, prange->bitmap_mapped, prange->bitmap_aip,
-MAX_GPU_INSTANCE) and re-maps the range back onto the GPU whose access was
-just revoked.
-
-Similarly, in svm_range_evict() when xnack_enabled is true, the return
-value of svm_range_unmap_from_gpus() is ignored, so a failed unmap there
-neither quiesces the queues nor schedules svms->restore_work.
-
-> =20
->  		if (fence) {
->  			r =3D dma_fence_wait(fence, false);
->  			dma_fence_put(fence);
-> @@ -2633,7 +2638,7 @@ svm_range_unmap_split(struct svm_range *parent, str=
-uct svm_range *prange, unsign
->  	}
->  }
-> =20
-> -static void
-> +static int
->  svm_range_unmap_from_cpu(struct mm_struct *mm, struct svm_range *prange,
->  			 unsigned long start, unsigned long last)
->  {
-> @@ -2643,20 +2648,21 @@ svm_range_unmap_from_cpu(struct mm_struct *mm, st=
-ruct svm_range *prange,
->  	struct kfd_process *p;
->  	unsigned long s, l;
->  	bool unmap_parent;
-> +	int r =3D 0, ret;
-> =20
->  	if (atomic_read(&prange->queue_refcount)) {
-> -		int r;
-> +		int qr;
-> =20
->  		pr_warn("Freeing queue vital buffer 0x%lx, queue evicted\n",
->  			prange->start << PAGE_SHIFT);
-> -		r =3D kgd2kfd_quiesce_mm(mm, KFD_QUEUE_EVICTION_TRIGGER_SVM);
-> -		if (r)
-> -			pr_debug("failed %d to quiesce KFD queues\n", r);
-> +		qr =3D kgd2kfd_quiesce_mm(mm, KFD_QUEUE_EVICTION_TRIGGER_SVM);
-> +		if (qr)
-> +			pr_debug("failed %d to quiesce KFD queues\n", qr);
->  	}
-> =20
->  	p =3D kfd_lookup_process_by_mm(mm);
->  	if (!p)
-> -		return;
-> +		return -ESRCH;
-
-[Severity: Medium]
-Won't returning -ESRCH here cause svm_range_cpu_invalidate_pagetables() to
-log a false-positive pr_warn() for every SVM range during normal process
-exit?
-
-In exit_mmap(), mmu_notifier_release() runs before unmap_vmas().
-kfd_process_notifier_release() removes the process from
-kfd_processes_table (after stopping all user queues), while each
-prange->notifier stays registered until kfd_process_wq_release() runs.
-When unmap_vmas() then fires MMU_NOTIFY_UNMAP, kfd_lookup_process_by_mm()
-returns NULL and svm_range_cpu_invalidate_pagetables() will warn that SVM
-failed to unmap the range from the GPU.
-
->  	svms =3D &p->svms;
-> =20
->  	pr_debug("svms 0x%p prange 0x%p [0x%lx 0x%lx] [0x%lx 0x%lx]\n", svms,
-> @@ -2670,17 +2676,37 @@ svm_range_unmap_from_cpu(struct mm_struct *mm, st=
-ruct svm_range *prange,
->  		mutex_lock_nested(&pchild->lock, 1);
->  		s =3D max(start, pchild->start);
->  		l =3D min(last, pchild->last);
-> -		if (l >=3D s)
-> -			svm_range_unmap_from_gpus(pchild, s, l, prange->bitmap_mapped, trigge=
-r);
-> +		if (l >=3D s) {
-> +			ret =3D svm_range_unmap_from_gpus(pchild, s, l, prange->bitmap_mapped=
-, trigger);
-> +			if (ret)
-> +				r =3D ret;
-> +		}
->  		svm_range_unmap_split(prange, pchild, start, last);
->  		mutex_unlock(&pchild->lock);
->  	}
->  	s =3D max(start, prange->start);
->  	l =3D min(last, prange->last);
-> -	if (l >=3D s)
-> -		svm_range_unmap_from_gpus(prange, s, l, prange->bitmap_mapped, trigger=
-);
-> +	if (l >=3D s) {
-> +		ret =3D svm_range_unmap_from_gpus(prange, s, l, prange->bitmap_mapped,=
- trigger);
-> +		if (ret)
-> +			r =3D ret;
-> +	}
->  	svm_range_unmap_split(prange, prange, start, last);
-
-[Severity: Critical]
-This problem wasn't introduced by this patch, but can
-svm_range_unmap_split() cause a NULL pointer dereference [1] if
-svm_range_split() fails with -ENOMEM?
-
-drivers/gpu/drm/amd/amdkfd/kfd_svm.c:svm_range_unmap_split() {
-    ...
-	head =3D tail =3D prange;
-	if (start > prange->start)
-		svm_range_split(prange, prange->start, start - 1, &tail);
-	if (last < tail->last)
-		svm_range_split(tail, last + 1, tail->last, &head);
-
-	if (head !=3D prange && tail !=3D prange) {
-		svm_range_add_child(parent, head, SVM_OP_UNMAP_RANGE);
-    ...
-}
-
-When svm_range_new() fails inside svm_range_split(), *new is set to NULL
-and -ENOMEM is returned.  Because svm_range_unmap_split() ignores the
-return value, a failure in the first split dereferences a NULL tail in
-last < tail->last, and a failure in the second split passes a NULL head to
-svm_range_add_child().
-
-> +
-> +	if (r) {
-> +		/* GPU PTEs for this range could not be invalidated. Quiesce
-> +		 * the process's queues so GPU work can't run against the
-> +		 * stale mapping until the next validate/restore cycle
-> +		 * retries the unmap (bitmap_mapped is left set for any GPU
-> +		 * that failed above).
-> +		 */
-> +		pr_debug("failed %d to unmap svms 0x%p prange 0x%p [0x%lx 0x%lx] from =
-gpu, quiescing queues\n",
-> +			r, svms, prange, start, last);
-> +		ret =3D kgd2kfd_quiesce_mm(mm, KFD_QUEUE_EVICTION_TRIGGER_SVM);
-> +		if (ret)
-> +			pr_debug("failed %d to quiesce KFD queues\n", ret);
-> +	}
-> +
->  	if (unmap_parent)
->  		svm_range_add_list_work(svms, prange, mm, SVM_OP_UNMAP_RANGE);
->  	else
->  		svm_range_add_list_work(svms, prange, mm,
->  					SVM_OP_UPDATE_RANGE_NOTIFIER);
->  	schedule_deferred_list_work(svms);
-
-[Severity: High]
-Doesn't calling kgd2kfd_quiesce_mm() here without a matching restore leave
-the process's queues permanently evicted, while still freeing prange on
-the deferred work list?
-
-kgd2kfd_quiesce_mm() increments the per-device qpd->evicted nesting
-counter in evict_process_queues_cpsch() and evict_process_queues_nocpsch(),
-and restore_process_queues_cpsch() only reactivates queues when
-qpd->evicted reaches 1.  Unlike svm_range_evict(), which only quiesces on
-the atomic_inc_return(&svms->evicted_ranges) =3D=3D 1 transition and schedu=
-les
-svms->restore_work to call kgd2kfd_resume_mm(), this path never schedules
-a matching resume (and if prange->queue_refcount is non-zero, it calls
-kgd2kfd_quiesce_mm() twice in one invocation), so qpd->evicted is leaked
-and the process's queues can never resume.
-
-In addition, queuing SVM_OP_UNMAP_RANGE (or split children marked
-SVM_OP_UNMAP_RANGE) causes svm_range_handle_list_op() to unconditionally
-unlink the range, remove its notifier, and call svm_range_free(prange,
-true) to DMA-unmap and free prange, so no later validate/restore cycle can
-retry the GPU PTE unmap.
-
-[1] https://sashiko.dev/#/bug/linux-48eaf61c-de0f-4294-b7e6-728f8c66c802
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201200136.4603=
-9-1-jinhuieric.huang@amd.com?part=3D1
