@@ -2,41 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4877606A31A
-	for <amd-gfx@archiver.kernel.org>; Tue,  1 Dec 2026 20:56:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3087606A320
+	for <amd-gfx@archiver.kernel.org>; Tue,  1 Dec 2026 20:57:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MgQHxxwT
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KLXgbnwF
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5159210FD14;
-	Tue,  1 Dec 2026 20:56:03 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3CE1410FD1C;
+	Tue,  1 Dec 2026 20:57:16 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 789B210FD14
- for <amd-gfx@lists.freedesktop.org>; Tue,  1 Dec 2026 20:55:57 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 030F410FD1C
+ for <amd-gfx@lists.freedesktop.org>; Tue,  1 Dec 2026 20:57:10 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 1B77E4444D;
- Tue,  1 Dec 2026 20:55:57 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD0481F000C1;
- Tue,  1 Dec 2026 20:55:56 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id C9258453FC;
+ Tue,  1 Dec 2026 20:57:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9855F1F00939;
+ Tue,  1 Dec 2026 20:57:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796158557;
- bh=SHf1AC20g892Pmf9e6/y7Y5hA0DQeXafg0U24bpsAis=;
+ s=k20260515; t=1796158629;
+ bh=RaiLd6cXMhDm6eqkKAzX/Kk90RXPK8s2lFhZ8j5Q+5c=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=MgQHxxwTauBuzbgmN6kkcFgARzgKHlB7o7xW7lK+r2Izpqh2NpC40qaq7ZEIiNlrx
- Jbh7zE9kVGAlr6QL0G+RDfCPVbjCUxTPBTEp878FBWF4vYI3Em4ZSdZI3Obmm3JKaV
- MKQwCisAque8Xn4idU6Yg/faY2eHcOBra5scwYlDqrQnFKjIRv/DavvN018AiQf056
- uJ8WIrpgFymdDraOsIdzE0oDZzIpAkAfMozc03Wd8btcSTHgv1XoelPC1E3EpDYaFa
- a4jOtmw444xxh9IWSoNUfswxDcc2ZzMvFJ/fygekxoOSl5wtuW4RHZuCChFQiGH9mE
- 9hzVEdHFLqgKw==
-Message-ID: <sashiko-outbox-244256@kernel.org>
+ b=KLXgbnwFO0iD7NBOSOd3FVKj9RM5BWuAKPawcm0U9wsc6wDKPUu8jlai9+Ob5NtZo
+ ujLnzYm2qMQp7m+wfrX0JM4s6WwXI3rw8sOSMamCUjD5i5QTUuFCHDibnkQsvi1uJq
+ JNhsZAz+AjUa+fawrx+9jgXEIBM+NJT6Nne9cTyuYnc3It/pux7enNHhTbCPmhfDZ5
+ f2+F0oFiGzX04ozXbRUn7PCAmjL1SZsnFiV1o4tR+V8JfigqHHo+fda9J4Y868kp2D
+ SrJgCST4XtqxxxROPtIKVXlBInRYMSX5251gi2XN4WCwmUmzKUG+JuFfQ4iTrEZp45
+ QgvWfEvKOA4dg==
+Message-ID: <sashiko-outbox-244259@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 14/30] drm/amd/display: Program DSC on one stream in DC2
+Subject: Re: [PATCH v2 27/30] drm/amd/display: Sync OTG timing in the DC2
+ non-seamless commit
 To: "George Zhang" <george.zhang@amd.com>, amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261201202451.463794-16-george.zhang@amd.com>
+In-Reply-To: <20261201202451.463794-29-george.zhang@amd.com>
 References: <20261201202451.463794-2-george.zhang@amd.com>
- <20261201202451.463794-16-george.zhang@amd.com>
+ <20261201202451.463794-29-george.zhang@amd.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 20:55:56 +0000
+Date: Tue, 01 Dec 2026 20:57:09 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -58,146 +59,163 @@ X-Archived-By: <archiver.kernel.org>
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] drm/amd/display: partial DSC sequence on config failure in
-  dcn401_add_step()
-- [Medium] drm/amd/display: missing DSC resource check on kept streams
-  in DC2 builder
+- [Medium] drm/amd/display: missed OTG sync in
+  dcn401_timing_sync_source()
+- [Medium] drm/amd/display: data race on static buffers in
+  wa_dpg_height_apply()
 --
 
-commit b1940a96d693c6dd5b7ea3ce521afe04d2fe9fac
+commit 38a0b1198247f1d2010554b1b7b6370ab3f8b13a
 Author: Tony Cheng <tony.cheng@amd.com>
 
-drm/amd/display: Program DSC on one stream in DC2
+drm/amd/display: Sync OTG timing in the DC2 non-seamless commit
 
-This commit adds DSC programming and state checks to the DCN401 DC2
-non-seamless and seamless block sequence builders and executor.
+This commit adds OTG timing synchronization steps to the DCN401 DC2
+non-seamless commit builder and registers a workaround to raise the DPG
+height around the OTG reset trigger steps.
 
 > diff --git a/drivers/gpu/drm/amd/display/dc/bls_builder/dcn401_seamless_b=
 uilder.c b/drivers/gpu/drm/amd/display/dc/bls_builder/dcn401_seamless_build=
 er.c
-> index bc7dd933e35ee..38b40fe8b02b9 100644
+> index 6ee61bea0c0bc..9ad9081b1b9ae 100644
 > --- a/drivers/gpu/drm/amd/display/dc/bls_builder/dcn401_seamless_builder.c
 > +++ b/drivers/gpu/drm/amd/display/dc/bls_builder/dcn401_seamless_builder.c
+
 [ ... ]
-> @@ -921,6 +944,43 @@ static bool check_no_cursor(const struct dc *dc,
->  	return !new_state->streams[i]->cursor_attributes.address.quad_part;
+
+> @@ -2853,6 +2871,42 @@ static bool dcn401_walks_stream(const struct dcn40=
+1_commit_step_args *args,
+>  			args->new_state, stream);
 >  }
 > =20
-> +static bool dcn401_same_opp_heads(const struct dc_state *current_state,
-> +		const struct dc_state *new_state,
-> +		const struct dc_stream_state *stream)
+> +/*
+> + * The OTG master that pipe resets to, chosen as program_timing_sync doe=
+s:
+> + * the first OTG master with the same timing that shows a plane, else the
+> + * first one. NULL when that is pipe.
+> + */
+> +static const struct pipe_ctx *dcn401_timing_sync_source(
+> +		const struct dcn401_commit_step_args *args,
+> +		const struct pipe_ctx *pipe)
 > +{
-> +	const struct pipe_ctx *cur =3D dcn401_otg_master(current_state, stream);
-> +	const struct pipe_ctx *new =3D dcn401_otg_master(new_state, stream);
-> +	struct pipe_ctx *cur_heads[MAX_PIPES], *new_heads[MAX_PIPES];
-> +	int i, n;
+> +	const struct dc_state_update_flags *flags =3D args->update_flags;
+> +	const struct pipe_ctx *source =3D NULL;
+> +	const struct pipe_ctx *member;
+> +	unsigned int i;
 > +
-> +	if (!cur || !new)
-> +		return false;
-> +	n =3D resource_get_opp_heads_for_otg_master(cur,
-> +			(struct resource_context *)&current_state->res_ctx,
-> +			cur_heads);
-> +	if (n !=3D resource_get_opp_heads_for_otg_master(new,
-> +			(struct resource_context *)&new_state->res_ctx,
-> +			new_heads))
-> +		return false;
-> +	for (i =3D 0; i < n; i++)
-> +		if (!cur_heads[i]->stream_res.opp ||
-> +				!new_heads[i]->stream_res.opp ||
-> +				cur_heads[i]->stream_res.opp->inst !=3D
-> +				new_heads[i]->stream_res.opp->inst)
-> +			return false;
-> +	return true;
-> +}
-> +
-> +static bool check_dsc_odm_kept(const struct dc *dc,
-> +		const struct dc_state *current_state,
-> +		const struct dc_state *new_state, unsigned int i)
-> +{
-> +	(void)dc;
-> +	return !new_state->streams[i]->timing.flags.DSC ||
-> +			dcn401_same_opp_heads(current_state, new_state,
-> +			new_state->streams[i]);
-> +}
-
-[Severity: Medium]
-Can a kept stream change its DSC instance or drop DSC without the update
-programming the new DSC block or disabling the old one?
-
-dcn401_same_opp_heads(), dcn401_pipe_layout_unchanged(), and
-dcn401_eval_pipe_deltas() compare stream_res.opp->inst without checking
-DCN401_SAME_INST(cur->stream_res.dsc, new->stream_res.dsc), and
-check_dsc_odm_kept() only inspects new_state->streams[i]->timing.flags.DSC.
-For example, if the top plane of a two-plane MPC-blended DSC stream is
-removed so the bottom pipe becomes the OTG master on the same OTG and OPP
-with a different stream_res.dsc instance, deltas.hubp_dpp_already_enabled
-and deltas.odm_kept are both true, so bls_stream_update skips dsc[] and
-optc_dsc[] and never disconnects the old DSC or enables the new one.
-
-[ ... ]
-
-> @@ -1848,6 +1945,22 @@ static void dcn401_odm_combine_params(struct pipe_=
-ctx *otg_master,
->  			true);
->  }
-> =20
-> +static void dcn401_dsc_config_params(struct pipe_ctx *otg_master,
-> +		bool enable, struct tg_set_dsc_config_params *p)
-> +{
-> +	struct dsc_optc_config optc;
-> +
-> +	p->tg =3D otg_master->stream_res.tg;
-> +	p->dsc_mode =3D OPTC_DSC_DISABLED;
-> +	if (!enable || !hwss_prepare_dsc_config_for_pipe(otg_master,
-> +			resource_get_odm_slice_count(otg_master), 0, &optc))
-> +		return;
-> +	p->dsc_mode =3D optc.is_pixel_format_444 ? OPTC_DSC_ENABLED_444 :
-> +			OPTC_DSC_ENABLED_NATIVE_SUBSAMPLED;
-> +	p->bytes_per_pixel =3D optc.bytes_per_pixel;
-> +	p->slice_width =3D optc.slice_width;
-> +}
-[ ... ]
-> @@ -2200,6 +2313,39 @@ static void dcn401_add_step(struct block_sequence_=
-state *sequence,
->  		p->opp_program_left_edge_extra_pixel_params.is_otg_master =3D
->  				!pipe->prev_odm_pipe;
->  		break;
-> +	case DCCG_SET_DTO_DSCCLK:
-> +		p->dccg_set_dto_dscclk_params.dccg =3D dc->res_pool->dccg;
-> +		p->dccg_set_dto_dscclk_params.inst =3D pipe->stream_res.dsc->inst;
-> +		p->dccg_set_dto_dscclk_params.num_slices_h =3D
-> +				pipe->stream->timing.dsc_cfg.num_slices_h /
-> +				resource_get_odm_slice_count(pipe);
-> +		break;
-> +	case DSC_SET_CONFIG:
-> +		if (!hwss_prepare_dsc_config_for_pipe(pipe,
-> +				resource_get_odm_slice_count(pipe), 0, NULL)) {
-> +			(*sequence->num_steps)--;
-> +			return;
+> +	if (args->dc->debug.disable_timing_sync)
+> +		return NULL;
+> +	for (i =3D 0; i < args->dc->res_pool->pipe_count; i++) {
+> +		member =3D &args->new_state->res_ctx.pipe_ctx[i];
+> +		if (!member->stream || member->top_pipe ||
+> +				member->prev_odm_pipe ||
+> +				!resource_are_streams_timing_synchronizable(
+> +				member->stream, pipe->stream))
+> +			continue;
+> +		if (flags->cur_pipes[i].has_plane &&
+> +				flags->new_pipes[i].has_plane) {
+> +			source =3D member;
+> +			break;
 > +		}
-> +		p->dsc_set_config_params.dsc =3D pipe->stream_res.dsc;
-> +		break;
-> +	case DSC_ENABLE:
-> +		p->dsc_enable_params.dsc =3D pipe->stream_res.dsc;
-> +		p->dsc_enable_params.opp_inst =3D pipe->stream_res.opp->inst;
-> +		break;
-> +	case TG_SET_DSC_CONFIG:
-> +		dcn401_dsc_config_params(pipe, m->tg_set_dsc_config.enable,
-> +				&p->tg_set_dsc_config_params);
-> +		break;
+> +		if (!source)
+> +			source =3D member;
+> +	}
+> +	if (!source || source->pipe_idx =3D=3D pipe->pipe_idx)
+> +		return NULL;
+> +	return source;
+> +}
 
 [Severity: Medium]
-Does a failure in hwss_prepare_dsc_config_for_pipe() emit a partial DSC
-sequence instead of aborting execution?
+Can dcn401_timing_sync_source() skip OTG timing synchronization when a kept
+stream had no plane in current_state?
 
-When hwss_prepare_dsc_config_for_pipe() fails in the DSC_SET_CONFIG case,
-decrementing *sequence->num_steps removes DSC_SET_CONFIG from the sequence
-(bypassing dc2_bls_step_supported()), while DCCG_SET_DTO_DSCCLK and
-DSC_ENABLE are still emitted and dcn401_dsc_config_params() populates
-p->tg with p->dsc_mode =3D OPTC_DSC_DISABLED.  Executing that sequence
-enables DSC forwarding on the OPP head into an unconfigured DSC block
-while disabling DSC in OPTC, corrupting or hanging display output.
+Because dcn401_timing_sync_source() only prioritizes an OTG master when
+both flags->cur_pipes[i].has_plane and flags->new_pipes[i].has_plane are
+set, it falls back to the lowest matching pipe_idx when a kept stream had
+no plane in current_state.  If a newly enabled stream with the same timing
+is allocated on a lower pipe_idx (e.g. pipe 0) than the kept stream (e.g.
+pipe 1), dcn401_timing_sync_source() picks pipe 0 as source and returns
+NULL for pipe 0 because source->pipe_idx =3D=3D pipe->pipe_idx.  Meanwhile,
+when bls_sync is expanded, dcn401_walks_stream() skips all kept streams
+(!dcn401_stream_kept()), so neither stream emits TG_ENABLE_RESET_TRIGGER
+and the two OTGs remain out of phase.
+
+In addition, if that kept stream gains a plane during the commit,
+dcn401_add_stream_update() enables its plane and unblanks its OPP before
+bls_postamble, yet the second bls_sync pass still checks
+flags->cur_pipes[i].has_plane && flags->new_pipes[i].has_plane and fails to
+select the newly unblanked kept stream as the timing sync source.
+
+> diff --git a/drivers/gpu/drm/amd/display/dc/workaround_manager/workaround=
+_manager.c b/drivers/gpu/drm/amd/display/dc/workaround_manager/workaround_m=
+anager.c
+> index 067a7069186bb..7e7e29d2530ad 100644
+> --- a/drivers/gpu/drm/amd/display/dc/workaround_manager/workaround_manage=
+r.c
+> +++ b/drivers/gpu/drm/amd/display/dc/workaround_manager/workaround_manage=
+r.c
+> @@ -4,19 +4,129 @@
+>   */
+> =20
+>  #include "dm_services.h"
+> +#include "core_types.h"
+>  #include "workaround_manager/workaround_manager.h"
+> =20
+> -static const struct workaround_manager dc2_wam_empty =3D {
+> -	.registry =3D NULL,
+> -	.count =3D 0,
+> -};
+> -
+>  /* BSS, not the stack: 64 block_sequence entries exceed the kernel frame=
+ limit. */
+>  static struct block_sequence dc2_wam_saved_steps[DC2_BLS_MAX_STEPS];
+> +static struct block_sequence dc2_wam_input_steps[DC2_BLS_MAX_STEPS];
+
+[ ... ]
+
+> +static enum workaround_manager_result wa_dpg_height_apply(
+> +		struct block_sequence_state *bls,
+> +		const struct workaround_context *ctx)
+> +{
+> +	struct block_sequence *in =3D dc2_wam_input_steps;
+> +	unsigned int num =3D *bls->num_steps;
+> +	unsigned int n =3D 0;
+> +	unsigned int i =3D 0;
+> +	unsigned int j =3D 0;
+> +
+> +	memmove(in, bls->steps, num * sizeof(in[0]));
+> +	for (i =3D 0; i < num; i =3D j) {
+> +		for (j =3D i + 1; j < num && in[j].func =3D=3D in[i].func; j++)
+> +			;
+> +		if (in[i].func =3D=3D TG_ENABLE_RESET_TRIGGER &&
+> +				!wa_dpg_height_add(bls->steps, &n, ctx->target,
+> +				&in[i], j - i, true))
+> +			return WAM_SIZE_EXCEEDED;
+> +		if (n + j - i > DC2_BLS_MAX_STEPS)
+> +			return WAM_SIZE_EXCEEDED;
+> +		memmove(&bls->steps[n], &in[i], (j - i) * sizeof(in[0]));
+> +		n +=3D j - i;
+> +		if (in[i].func =3D=3D TG_DISABLE_RESET_TRIGGER &&
+> +				!wa_dpg_height_add(bls->steps, &n, ctx->target,
+> +				&in[i], j - i, false))
+> +			return WAM_SIZE_EXCEEDED;
+> +	}
+> +	*bls->num_steps =3D n;
+> +	return WAM_OK;
+> +}
+
+[Severity: Medium]
+Can concurrent calls to workaround_manager_apply() race on the static
+dc2_wam_input_steps and dc2_wam_saved_steps arrays?
+
+dc2_wam_input_steps and dc2_wam_saved_steps are file-scope static buffers
+shared across all struct dc instances without a lock.  If two threads run
+core2_run_sequence() concurrently (for example, modesets on two AMD GPUs,
+each serialized only by its own per-device adev->dm.dc_lock), they will
+overwrite dc2_wam_input_steps and dc2_wam_saved_steps while rebuilding or
+restoring bls->steps, corrupting the block_sequence array passed to
+dc2_bls_execute().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201202451.4637=
-94-2-george.zhang@amd.com?part=3D14
+94-2-george.zhang@amd.com?part=3D27
