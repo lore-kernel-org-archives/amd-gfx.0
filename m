@@ -2,77 +2,74 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E00B606A338
-	for <amd-gfx@archiver.kernel.org>; Wed,  2 Dec 2026 10:49:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA028606A331
+	for <amd-gfx@archiver.kernel.org>; Wed,  2 Dec 2026 10:49:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MZcWOJ3t
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=a6WtsoWg
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 654501120E3;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3B55D1120D8;
 	Wed,  2 Dec 2026 10:49:03 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3456F10FD1D;
- Tue,  1 Dec 2026 21:03:53 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CBEFB10FA66;
+ Tue,  1 Dec 2026 16:00:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796159034; x=1827695034;
- h=date:from:to:cc:subject:message-id:references:
- mime-version:in-reply-to;
- bh=+TbB6+2wFh1DP4EKHrFopYeANmGRktOpa5FU2hva2Qo=;
- b=MZcWOJ3tMSC1n6x/oizMVqaB9vvVlvDtwIrC4hu7ZwFI6/Uf2QDo/KHK
- pXlN1tMeUWnbUPfDeUnFvBLzdz6GEeXfAn4c8c3qPWk9MaFJkuEs8oeWV
- HjxTfocqMZssX3KEfR64gpyoj36exnPQW2yfnebqZMzt91GrwAs3iKGFK
- 9W/Vzi7hyNi0Au7kyyKgaSE1UibSBdTnI4bWI0u+WsnU1Jbvwtj5DaIyR
- 5J9ipnfhP1KKPuwDhhx8g5rmZNwEx4yaYZlZSMtPWL5Nz+FcTi4gFsHjg
- own/fgPanfEVXZnKM6pt28PLrQ5a8IhvrczXV499UIlXB2J2JzcKCLSvQ w==;
-X-CSE-ConnectionGUID: fFiwSEcRRGWu40bcT+Xl2A==
-X-CSE-MsgGUID: YYrr892DQcOGjNSb8lqGgA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5025037"
+ t=1796140849; x=1827676849;
+ h=from:to:cc:subject:date:message-id:in-reply-to:
+ references:mime-version:content-transfer-encoding;
+ bh=l8Jb1urHmVwqCSWxq2hW/Maj3JrXi72/qBcS99hIhnc=;
+ b=a6WtsoWgi+BoQV2EuSg2Ui1BYFoASo4/lrjroiYIaiCPZ5MaFjAGL7Aa
+ 10M4xkZPPxHpfP4vrJZsO0mzXsK3XzxOdCKxNJkCaFMacugHKwqdoERGU
+ 4sD5Sgpl99hU8DglUL8HGyO6HNHOxAoMFFAT8men2JJtYflre2iW0wEMm
+ VP+v2MBsh/s8z7WiegrofkjwnbxnnPVjLH0ly1H2cB77L1ZiEil2BH2LR
+ bDS7akZGjhxu1+nir5y6KKPkK9VyypiyDnkjCo3EWm1hqxFsn/6MOme6S
+ ukolZGw9p+o+jISs/q0Eo22yIYttCWuMlXEsaBetPyUci7hcfHN1qdDmh g==;
+X-CSE-ConnectionGUID: VLoZ5P4KRE2XTM0uDF+aig==
+X-CSE-MsgGUID: TY3M6g0FQsG9RceC40e3+A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4990366"
 X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="5025037"
+   d="scan'208";a="4990366"
 Received: from orviesa007.jf.intel.com ([10.64.159.147])
- by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 01 Dec 2026 13:03:53 -0800
-X-CSE-ConnectionGUID: Sqv4U3VuRQazOvgQlW5J6Q==
-X-CSE-MsgGUID: 4E4aAjoBRfWk1h8HMV2Inw==
+ by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 01 Dec 2026 08:00:33 -0800
+X-CSE-ConnectionGUID: Hob1PYu6TR28WqzLwwfmGw==
+X-CSE-MsgGUID: NiRmU8sXSRumPpRftyxsTg==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; d="scan'208";a="13342978"
-Received: from carterle-desk.ger.corp.intel.com (HELO kekkonen.fi.intel.com)
- ([10.245.245.97])
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; d="scan'208";a="13264152"
+Received: from pgcooper-mobl3.ger.corp.intel.com (HELO localhost)
+ ([10.245.245.21])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 01 Dec 2026 13:03:48 -0800
-Received: from kekkonen.localdomain (localhost [IPv6:::1])
- by kekkonen.fi.intel.com (Postfix) with SMTP id 91701122C79;
- Tue, 01 Dec 2026 23:03:45 +0200 (EET)
-Date: Tue, 1 Dec 2026 23:03:45 +0200
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
- 6 krs, Bertel Jungin Aukio 5, 02600 Espoo
-From: Sakari Ailus <sakari.ailus@linux.intel.com>
-To: "Nirujogi, Pratap" <pnirujog@amd.com>
-Cc: Seifelden Abdelmonem <saif.elden.hatim@gmail.com>,
- Mario Limonciello <superm1@kernel.org>,
- Alex Deucher <alexander.deucher@amd.com>, Hans de Goede <hansg@kernel.org>,
- Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- Bin Du <bin.du@amd.com>, Nirujogi Pratap <pratap.nirujogi@amd.com>,
- Benjamin Chan <benjamin.chan@amd.com>, King Li <King.Li@amd.com>,
- Caspar Adriani <caspar.adriani@proton.me>,
- Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
- Arec Kao <arec.kao@intel.com>, Mauro Carvalho Chehab <mchehab@kernel.org>,
+ 01 Dec 2026 08:00:25 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+To: Bjorn Helgaas <bhelgaas@google.com>,
+ Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>,
+ Rob Herring <robh@kernel.org>,
+ =?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kw@linux.com>,
+ Alex Deucher <alexander.deucher@amd.com>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+ Jani Nikula <jani.nikula@linux.intel.com>,
+ Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+ Rodrigo Vivi <rodrigo.vivi@intel.com>,
+ Tvrtko Ursulin <tursulin@ursulin.net>,
+ Matthew Brost <matthew.brost@intel.com>,
+ =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+ =?UTF-8?q?Micha=C5=82=20Winiarski?= <michal.winiarski@intel.com>,
+ =?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>,
  David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- platform-driver-x86@vger.kernel.org, linux-media@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
+ intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
  linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH 2/3] platform/x86: amd_isp4: add the OV13B10
- (OMNI13B1) board configuration
-Message-ID: <aw82MeD7PGx1vsbi@kekkonen.localdomain>
-References: <20261103155313.114347-1-saif.elden.hatim@gmail.com>
- <20261103155313.114347-3-saif.elden.hatim@gmail.com>
- <avMH5glolytc9L86@kekkonen.localdomain>
- <886d2fe0-ac06-407f-b1db-f8d7857282c5@amd.com>
+Cc: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Subject: [PATCH 07/15] resource: Add release_leaf_resource()
+Date: Tue,  1 Dec 2026 17:58:31 +0200
+Message-ID: <20261201155844.2278-8-ilpo.jarvinen@linux.intel.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261201155844.2278-1-ilpo.jarvinen@linux.intel.com>
+References: <20261201155844.2278-1-ilpo.jarvinen@linux.intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <886d2fe0-ac06-407f-b1db-f8d7857282c5@amd.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Wed, 02 Dec 2026 10:49:01 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -84,52 +81,72 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Pratap,
+release_resource() releases a resource together with its descendants.
+The descendants remain attached to the released resource and keep their
+addresses, so when the resource is placed elsewhere afterwards, the
+descendants may end up outside of their parent.
 
-On Fri, Nov 20, 2026 at 03:54:26PM -0500, Nirujogi, Pratap wrote:
-> Hi Sakari,
-> 
-> On 11/10/2026 7:02 AM, Sakari Ailus wrote:
-> > Caution: This message originated from an External Source. Use proper caution when opening attachments, clicking links, or responding.
-> > 
-> > 
-> > Hi Seifelden,
-> > 
-> > Thanks for the set.
-> > 
-> > On Tue, Nov 03, 2026 at 06:53:12PM +0300, Seifelden Abdelmonem wrote:
-> > > +#define AMDISP_OV13B10_HID           "OMNI13B1"
-> > 
-> > Any idea who allocates these HIDs? Omnivision ACPI ID prefix is "OVTI" and
-> > "OMNI" is indeed unallocated. I presume these HIDs have been "allocated" by
-> > AMD? This is not the first time something like this happens but it would be
-> > good to avoid it from happening in the future.
-> > 
-> Apologies for the delayed response.
-> 
-> Thank you for bringing this up. You are correct that "OMNI" is not
-> registered with the UEFI Forum. The OMNI5C10 and OMNI13B1 IDs were created
-> by AMD. Since these IDs are already present on shipped platforms, they need
-> to continue to be recognized by the kernel to maintain compatibility with
-> those platforms.
+Add release_leaf_resource() that does not release a resource that has
+children. Check for the children under resource_lock so that no child
+can be added in between.
 
-Agreed, hopefully "OMNI" will remain unallocated.
+Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+---
+ include/linux/ioport.h |  1 +
+ kernel/resource.c      | 20 ++++++++++++++++++++
+ 2 files changed, 21 insertions(+)
 
-> 
-> Going forward, we will use IDs registered with the UEFI Forum
-> (https://uefi.org/ACPI_ID_List?acpi_search) i.e. "OVTI" for OmniVision.
-
-Do bear in mind "OVTI" namespace is managed by Omnivision. Only Omnivision
-can allocate ACPI IDs in it. If you need to allocate one, then use "AMDI".
-
+diff --git a/include/linux/ioport.h b/include/linux/ioport.h
+index f7930b3dfd0a..f38800fb957d 100644
+--- a/include/linux/ioport.h
++++ b/include/linux/ioport.h
+@@ -244,6 +244,7 @@ extern struct resource soft_reserve_resource;
+ extern struct resource *request_resource_conflict(struct resource *root, struct resource *new);
+ extern int request_resource(struct resource *root, struct resource *new);
+ extern int release_resource(struct resource *new);
++int release_leaf_resource(struct resource *old);
+ void release_child_resources(struct resource *new);
+ extern void reserve_region_with_split(struct resource *root,
+ 			     resource_size_t start, resource_size_t end,
+diff --git a/kernel/resource.c b/kernel/resource.c
+index 68843852f342..d4a4bbc80190 100644
+--- a/kernel/resource.c
++++ b/kernel/resource.c
+@@ -326,6 +326,26 @@ int release_resource(struct resource *old)
+ 
+ EXPORT_SYMBOL(release_resource);
+ 
++/**
++ * release_leaf_resource - release a resource that has no children
++ * @old: resource pointer
++ *
++ * Unlike release_resource(), do not release @old if it has children as
++ * they would remain attached to @old with their addresses.
++ *
++ * Return: 0 on success, -EBUSY if @old has children, or -EINVAL if @old is
++ * not in a resource tree.
++ */
++int release_leaf_resource(struct resource *old)
++{
++	guard(write_lock)(&resource_lock);
++
++	if (old->child)
++		return -EBUSY;
++
++	return __release_resource(old, true);
++}
++
+ static bool is_type_match(struct resource *p, unsigned long flags, unsigned long desc)
+ {
+ 	return (p->flags & flags) == flags && (desc == IORES_DESC_NONE || desc == p->desc);
 -- 
-Regards,
+2.47.3
 
-Sakari Ailus
