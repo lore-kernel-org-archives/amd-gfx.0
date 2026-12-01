@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70681606A339
-	for <amd-gfx@archiver.kernel.org>; Wed,  2 Dec 2026 10:49:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A5EB606A337
+	for <amd-gfx@archiver.kernel.org>; Wed,  2 Dec 2026 10:49:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OLEs8G6I
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ARdGILC9
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C3E861120C9;
-	Wed,  2 Dec 2026 10:49:02 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4BB5910FA84;
- Tue,  1 Dec 2026 16:01:37 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 59A241120DF;
+	Wed,  2 Dec 2026 10:49:03 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 45A1110FA60;
+ Tue,  1 Dec 2026 15:59:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796140897; x=1827676897;
+ t=1796140793; x=1827676793;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=CD+54LYdQIiPHom2AFOtwNG1Q8XACTZiFzAHTye93C4=;
- b=OLEs8G6I6HXTZjAptZHfVAGrHtcSB9nPypGM/BeY1SqOQ7IYNzs+3k7w
- DwcqKVY5k8lgN6GVGepJXQ/R13ldlAiEj7TG6upOECUpq5ySOGAYylCie
- pV4JXqnOkDlYh1cz76W5o+FmrIfLjFD0t1QQJEvYG5zPzT72T2FDGim77
- /mv3eDs+YoA7IJkrty10T1mKIffsZoYofj1fDUU3fw68CbSDh7IFMX6ZO
- 4IEcXZCeNTQ8m0zxNfs/I3Pjl1ZoaFaiZ3BNz3TLkUPyMLZDlvHlDTlp5
- ICpkd1xmoPlSuZ1YbeQn+mG47JNmNzu8h84lnt5LmZeti6bZdaX2U9lop w==;
-X-CSE-ConnectionGUID: f/ROHuszSwmcw/Dxxr24pA==
-X-CSE-MsgGUID: jWI04GN7RAaFZ+z/qSj4DA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5098443"
+ bh=ZK9XXKm2jWtwsqeykVhXWNV60Q9nXxPqD5QOAthiPug=;
+ b=ARdGILC9G9OoFEZSYsFYAZHF53LfTBXnyw3HYGy42BD23+2GKoPuANgr
+ wE+R0auRdYEraXBnbfv0x6VJ50qpugfhQiOg5GOlM7LL2dfBSNhk5cswN
+ 5hVS8n9kF11igGC8kPnv4dkKLYPR8b88Zh39IQyF6B/SQrLaBCtuF4d5r
+ g81fMz6sCFlo4xZW1Ki984+cxYT/yAJhiJW2geK/pB0oIctpxOi4q+g7A
+ CXsWcgb8zFfuNAkxZQLlkLg7HMGav9XA1sjvM+mwFQLKrm0U6QVfhIi1T
+ daZhduuzZuJY/LaZdRa+MSL7cpqPk/zIdZWncBlQKp9gQuMehiTYXl4F2 w==;
+X-CSE-ConnectionGUID: gvGevefUSG2BGLRYdwz+TQ==
+X-CSE-MsgGUID: f2zns9kVQBSeIemOx+epDA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5028135"
 X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="5098443"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
- by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 01 Dec 2026 08:01:37 -0800
-X-CSE-ConnectionGUID: +fwEPXE1RaSL0RXwCNp4Fg==
-X-CSE-MsgGUID: YrmP3NAHSkG4qn3aGVNh0w==
+   d="scan'208";a="5028135"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+ by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 01 Dec 2026 07:59:53 -0800
+X-CSE-ConnectionGUID: WeT5fJYqT1y+aghjnXMnWQ==
+X-CSE-MsgGUID: JNFMl/zpSwSow8z1F7QJ1w==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; d="scan'208";a="13399642"
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; d="scan'208";a="13251036"
 Received: from pgcooper-mobl3.ger.corp.intel.com (HELO localhost)
  ([10.245.245.21])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 01 Dec 2026 08:01:30 -0800
+ 01 Dec 2026 07:59:44 -0800
 From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
 To: Bjorn Helgaas <bhelgaas@google.com>,
  Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>,
@@ -58,11 +58,14 @@ To: Bjorn Helgaas <bhelgaas@google.com>,
  David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
  dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
  intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
+ Honghui Zhang <honghui.zhang@mediatek.com>, linux-pci@vger.kernel.org,
  linux-kernel@vger.kernel.org
-Cc: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Subject: [PATCH 12/15] resource: Add release_resource_locked()
-Date: Tue,  1 Dec 2026 17:58:36 +0200
-Message-ID: <20261201155844.2278-13-ilpo.jarvinen@linux.intel.com>
+Cc: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ stable@vger.kernel.org
+Subject: [PATCH 04/15] PCI: Consistently use Header Type to detect bridge
+ headers
+Date: Tue,  1 Dec 2026 17:58:28 +0200
+Message-ID: <20261201155844.2278-5-ilpo.jarvinen@linux.intel.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261201155844.2278-1-ilpo.jarvinen@linux.intel.com>
 References: <20261201155844.2278-1-ilpo.jarvinen@linux.intel.com>
@@ -89,57 +92,83 @@ X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-release_resource() takes resource_lock, so it cannot be used to release
-resources while traversing the resource tree under the lock.
+The Header Type decides the layout of the config space. A Type 0 header
+is used by endpoints and a Type 1 header by bridges, which have the
+bridge window registers. Earlier, Type 2 was also used for CardBus
+bridges. The Class Code only describes the function of the device.
 
-Add release_resource_locked() for callers that already hold
-resource_lock for writing.
+Commit b2fb5cc57469 ("PCI: Rely on config space header type, not class
+code") converted bridge window sizing and assignment to use the Header
+Type, but __pci_bridge_assign_resources(), pci_claim_bridge_resource()
+and pci_bus_release_bridge_resources() still use the Class Code to
+detect bridges. Using an inconsistent classifier creates corner cases
+in programming, claiming, and releasing the bridge windows of Type 1
+bridges whose Class Code is not PCI_CLASS_BRIDGE_PCI.
 
+Consistently use the Header Type to detect bridges also in those
+functions. If filtering out Type 1 devices with an unexpected Class Code
+is desirable, it should be done in pci_setup_device() which already
+does similar filtering for the other Header Types.
+
+Fixes: b2fb5cc57469 ("PCI: Rely on config space header type, not class code")
 Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Cc: stable@vger.kernel.org
 ---
- include/linux/ioport.h |  1 +
- kernel/resource.c      | 16 ++++++++++++++++
- 2 files changed, 17 insertions(+)
 
-diff --git a/include/linux/ioport.h b/include/linux/ioport.h
-index 830d621907b7..60d15191bcc3 100644
---- a/include/linux/ioport.h
-+++ b/include/linux/ioport.h
-@@ -265,6 +265,7 @@ struct resource *resource_tree_next(struct resource *p, bool skip_children,
- extern struct resource *request_resource_conflict(struct resource *root, struct resource *new);
- extern int request_resource(struct resource *root, struct resource *new);
- extern int release_resource(struct resource *new);
-+int release_resource_locked(struct resource *old);
- int release_leaf_resource(struct resource *old);
- void release_child_resources(struct resource *new);
- extern void reserve_region_with_split(struct resource *root,
-diff --git a/kernel/resource.c b/kernel/resource.c
-index fbcbdae99887..35bd2fb91619 100644
---- a/kernel/resource.c
-+++ b/kernel/resource.c
-@@ -321,6 +321,22 @@ int release_resource(struct resource *old)
+This patch supercedes the change in the cardbus series:
+
+  https://lore.kernel.org/linux-pci/20261109210714.3862-3-ilpo.jarvinen@linux.intel.com/
+
+ drivers/pci/setup-bus.c | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/pci/setup-bus.c b/drivers/pci/setup-bus.c
+index ea0039fb6ad0..c1033191571c 100644
+--- a/drivers/pci/setup-bus.c
++++ b/drivers/pci/setup-bus.c
+@@ -948,7 +948,7 @@ int pci_claim_bridge_resource(struct pci_dev *bridge, int i)
+ 	if (pci_claim_resource(bridge, i) == 0)
+ 		return 0;	/* Claimed the window */
  
- EXPORT_SYMBOL(release_resource);
+-	if ((bridge->class >> 8) != PCI_CLASS_BRIDGE_PCI)
++	if (bridge->hdr_type != PCI_HEADER_TYPE_BRIDGE)
+ 		return 0;
  
-+/**
-+ * release_resource_locked - release a previously reserved resource
-+ * @old: resource pointer
-+ *
-+ * Like release_resource() but the caller must hold resource_lock for
-+ * writing.
-+ *
-+ * Return: 0 on success, or -EINVAL if @old is not in a resource tree.
-+ */
-+int release_resource_locked(struct resource *old)
-+{
-+	lockdep_assert_held_write(&resource_lock);
-+
-+	return __release_resource(old, true);
-+}
-+
- /**
-  * release_leaf_resource - release a resource that has no children
-  * @old: resource pointer
+ 	if (i > PCI_BRIDGE_PREF_MEM_WINDOW)
+@@ -1636,12 +1636,12 @@ static void __pci_bridge_assign_resources(struct pci_dev *bridge,
+ 
+ 	__pci_bus_assign_resources(b, add_list, fail_head);
+ 
+-	switch (bridge->class >> 8) {
+-	case PCI_CLASS_BRIDGE_PCI:
++	switch (bridge->hdr_type) {
++	case PCI_HEADER_TYPE_BRIDGE:
+ 		pci_setup_bridge(b);
+ 		break;
+ 
+-	case PCI_CLASS_BRIDGE_CARDBUS:
++	case PCI_HEADER_TYPE_CARDBUS:
+ 		pci_setup_cardbus_bridge(b);
+ 		break;
+ 
+@@ -1701,7 +1701,7 @@ static void pci_bus_release_bridge_resources(struct pci_bus *bus,
+ 
+ 		is_leaf_bridge = false;
+ 
+-		if ((dev->class >> 8) != PCI_CLASS_BRIDGE_PCI)
++		if (dev->hdr_type != PCI_HEADER_TYPE_BRIDGE)
+ 			continue;
+ 
+ 		if (rel_type != whole_subtree)
+@@ -1718,7 +1718,7 @@ static void pci_bus_release_bridge_resources(struct pci_bus *bus,
+ 	if (pci_is_root_bus(bus))
+ 		return;
+ 
+-	if ((bus->self->class >> 8) != PCI_CLASS_BRIDGE_PCI)
++	if (bus->self->hdr_type != PCI_HEADER_TYPE_BRIDGE)
+ 		return;
+ 
+ 	if ((rel_type == whole_subtree) || is_leaf_bridge)
 -- 
 2.47.3
 
