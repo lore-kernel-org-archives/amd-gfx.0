@@ -2,61 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02AB8606A32C
-	for <amd-gfx@archiver.kernel.org>; Tue,  1 Dec 2026 05:52:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BE8B606A338
+	for <amd-gfx@archiver.kernel.org>; Tue,  1 Dec 2026 06:06:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=CWhPLWKr
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IwmzshzQ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2220410EC2D;
-	Tue,  1 Dec 2026 05:52:43 +0000 (UTC)
-Received: from out203-205-221-164.mail.qq.com (out203-205-221-164.mail.qq.com
- [203.205.221.164])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B55D310E049;
- Tue,  1 Dec 2026 05:52:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
- t=1796104352; bh=Xg2ZvYBNwHrA2LfqaD7hC0PSoW3/qO75Hz2iIm4zyd4=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=CWhPLWKrJw2cuIvuo/DSYCf7ax8Iicr1BlY64TRiaz4rgwoWu9tlh1AxFD4KKls4e
- bLrnKx+QWrGFds2MN1PQh4HSRR/3KYRya+2e9ubxoVnx2FD96e85KMHlxgnMpOfMPS
- N0+d3e2gVihc1X2pnkHWb53LAZuUlQfdPrzXU7rw=
-Received: from AllGood.lan ([125.70.184.188])
- by newxmesmtplogicsvrszc43-0.qq.com (NewEsmtp) with SMTP
- id D1C974B8; Tue, 01 Dec 2026 13:52:28 +0800
-X-QQ-mid: xmsmtpt1796104348tdsc49u72
-Message-ID: <tencent_90933440D34FACA121875E13683CE1BC3309@qq.com>
-X-QQ-XMAILINFO: NaMvLgwjnAy73NydKyQxV9skaTWioBiuaobU+Hd1KWMyZ6GNZqWJhFKCt/ULvg
- yuxXoA5TDWeFPTKCE+GagcnCvQpsLNItdHV/JYdK+0d+RaYVegDsz2QnTwHxfi1+PyGT0BREypyl
- Key6+Hip2/2zwvWCUqr5TombDl4BRULvPQJeXfwBZG6xr6J8n5FfXwA4g9x10E4JlHPSejWUeUly
- fUY+et2d7298R0NVzpHE0tWN3t6FsSL9+sHp5GJTc3l1klr2ApnivNy4ElNV1X20MdEy7W69y/xB
- BTnbQ8uRKUkbW3k/5I7xAgo2PELnXECCdJlD4Pvyp9uic3Qw2Jz8yUPGOC+2xizdvRY7SggJCbgp
- t034NIdlr7B+z+FrbuMl9TVNSWoD3/GfYnEmXvdESomelHvRSJzbhV3+qb1IeH4DJ0YoirWZEa0+
- cnb0/nU/rOwA8KAH8yH5sIRVAdq4Geb96LIAZyDI7USgcOyGJJ6lHTJvO950dznrmIKyaZaU8KKM
- z8P53k4LHvPM4/Elc/9W9Fh+9/Q0Rcp9tZuhM5pqz8UlwSRaAu0Y3Y0/TixiTNHupQnKmMCMKWK8
- U5TsEmCbiLriwgY/L3jMdtvqQM7FMElSCVBYdbmw/y4oUm731IVXqn7lgWghLemqtsXTC3IZVIfs
- Bns9iDz/T/PsCTc9H3cAqUOB3S+sTAV5suyUmwOAYXn2GkU4ElYkYJ7f/Y7pC96Xw/dWpu2oJzcq
- QosVZI6VLMWEQ+m93j8P/6pZWpy6b0ief478Kv5p7ympb1fT/I274ZV+i/OHgX1eDz9Ml+Na5vlH
- tAojRyJaaXNoliI8213oAoRmcaw4xWQy6pc1ugVjCbKd32nYmYYxciCKcAQKPGceGqH3fQdr2GDG
- NiclQMHO2x2uugnVW/Xxjs+a9QfW0CiuJlBWOASKayiPgN+2no2Ia405eDI9fCuxLymszPeoJoor
- mJ9qALC4lP4+LC/lSDGVgASZI2trkddbLMDa0g+VCgH/XAYkLapecDuwLxewJqv5e3msNRTqMiEa
- PGhIX2JStWKBOiM/5arXBCVh79x/zIfXOI2bsbyOBBB202Cr2aHXejgzLKlLEtT5CDhlTC/JE3t0
- h8vVbJQRpv64t3jelzVuOnoaszAg==
-X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
-From: Lin Huiyi <xinghui79@qq.com>
-To: Alex Deucher <alexander.deucher@amd.com>,
- =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>
-Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Lijo Lazar <lijo.lazar@amd.com>, amd-gfx@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org, Lin Huiyi <xinghui79@qq.com>
-Subject: [PATCH v3] drm/amdgpu: Fix stack buffer overflow in UALink vPod
+	by gabe.freedesktop.org (Postfix) with ESMTP id 09E0B10ED8A;
+	Tue,  1 Dec 2026 06:06:24 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 97B7910ED9A;
+ Tue,  1 Dec 2026 06:06:17 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 95E4D62171;
+ Tue,  1 Dec 2026 06:06:16 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 099BD1F0089A;
+ Tue,  1 Dec 2026 06:06:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796105176;
+ bh=J2WkjFIKd5JPTdzgrgnIZoNu/kXWqYE1wleKpPslByY=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=IwmzshzQ5zAcHOzOWq15JG7XUs+t/zcATNxfoqwLGJLdvTc7P2adm5o9/wTM9wOap
+ dv8qB4YkpED4hNdn0IH9aUMllA92/NK5cnaps6VsYndyhvvIjTU/sfVwZFWxb8OnSF
+ 0icdUSt8lO7IrTkFNwjidOSyeP878aF9Yv6dHuWbm4lnpJA+EfSYSTclPU64gTYYA5
+ h7+onuqwhKRGAwHixxJbES8SYTxXDnaFtvZG/rPxtgkDh8xEJwqiWAJ5U4ACW48pRh
+ 3ceRLGUEWMSkibEuOyajc5nWi8fijJsVrNngR7GrI7a+ED/nxGrLSkJwp75fs4mGpi
+ PusM8jfoQAXjg==
+Message-ID: <sashiko-outbox-242674@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3] drm/amdgpu: Fix stack buffer overflow in UALink vPod
  integrity check
-Date: Tue,  1 Dec 2026 13:52:25 +0800
-X-OQ-MSGID: <20261201055225.112396-1-xinghui79@qq.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <tencent_446CA55358A7423ABD16D050C24164FA6B0A@qq.com>
+To: "Lin Huiyi" <xinghui79@qq.com>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
+In-Reply-To: <tencent_90933440D34FACA121875E13683CE1BC3309@qq.com>
 References: <tencent_446CA55358A7423ABD16D050C24164FA6B0A@qq.com>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+ <tencent_90933440D34FACA121875E13683CE1BC3309@qq.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 01 Dec 2026 06:06:15 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -66,79 +48,83 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
 	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-__check_local_vpod_integrity() collects the accelerator IDs of all local
-GPUs that belong to the vPod into a fixed-size local_accels[] array.  The
-loop is bounded by mgpu_info.num_gpu (up to MAX_GPU_INSTANCE, i.e. 64)
-and only filters peers by vPod membership, so every matching peer is
-appended unconditionally:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] drm/amdgpu: flawed mgpu_info.num_gpu check in
+  __check_local_vpod_integrity()
+--
 
-		local_accels[n_local_accels++] = accel_id;
+commit 1d7eca73ed4f664c879aa6472e418261effb5a74
+Author: Lin Huiyi <xinghui79@qq.com>
 
-There is no check that n_local_accels stays below
-AMDGPU_UALINK_LOCAL_ACCELS_MAX, so a pod with more local GPUs than the
-array can hold writes past the end of a stack array.  The oversized
-count is then propagated to peer_info->n_local_accels, and the
-downstream loops in amdgpu_ualink_is_local_accel() and
-activate_local_vpod() walk past the end of the peer's local_accels[]
-array as well.
+drm/amdgpu: Fix stack buffer overflow in UALink vPod integrity check
 
-Reject a pod with more local GPUs than the array can hold before the
-loop starts, and only copy the entries that were filled in.
+This commit adds a check on mgpu_info.num_gpu against
+AMDGPU_UALINK_LOCAL_ACCELS_MAX in __check_local_vpod_integrity() and limits
+the memcpy() length to the populated entries in local_accels[].
 
-Changes since v2:
-- Move the bounds check out of the loop and base it on the number of
-  local GPUs, as suggested by Lijo Lazar.
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c b/drivers/gpu/drm=
+/amd/amdgpu/amdgpu_ualink.c
+> index fa4c3d27d2720..f697dde5a0d4d 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c
+> @@ -1162,6 +1162,17 @@ static int __check_local_vpod_integrity(struct amd=
+gpu_device *adev)
+>  	__set_bit(info->ppod.accel_id, local_accel_ids);
+>  	local_accels[n_local_accels++] =3D info->ppod.accel_id;
+> =20
+> +	/*
+> +	 * local_accels[] holds the local GPU itself plus one entry per peer,
+> +	 * so more GPUs than AMDGPU_UALINK_LOCAL_ACCELS_MAX cannot fit.
+> +	 */
+> +	if (unlikely(mgpu_info.num_gpu > AMDGPU_UALINK_LOCAL_ACCELS_MAX)) {
+> +		dev_warn(adev->dev,
+> +			 "UALINK: integrity fail: too many local GPUs: %u (max %u)\n",
+> +			 mgpu_info.num_gpu, AMDGPU_UALINK_LOCAL_ACCELS_MAX);
+> +		return -EINVAL;
+> +	}
+> +
+>  	for (i =3D 0; i < mgpu_info.num_gpu; i++) {
+>  		peer_adev =3D mgpu_info.gpu_ins[i].adev;
+>  		if (peer_adev =3D=3D adev || !peer_adev->ualink.info)
 
-Changes since v1:
-- Keep AMDGPU_UALINK_LOCAL_ACCELS_MAX at 8 as the current limit is
-  sufficient (Lijo Lazar).
+[Severity: Medium]
+Should the bounds check test n_local_accels against
+AMDGPU_UALINK_LOCAL_ACCELS_MAX inside the loop after filtering for vPod
+membership, instead of checking mgpu_info.num_gpu up front?
 
-Fixes: 0e8eb0dcea51 ("drm/amdgpu: Assign accel state based on ASP config")
-Signed-off-by: Lin Huiyi <xinghui79@qq.com>
----
- drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+mgpu_info.num_gpu counts all registered amdgpu instances in the system,
+whereas the loop skips non-UALink GPUs (!peer_adev->ualink.info) and GPUs
+in other vPods (!test_bit(accel_id, info->vpod.active_accel_bits)).
+Checking mgpu_info.num_gpu > AMDGPU_UALINK_LOCAL_ACCELS_MAX before
+filtering rejects valid vPods of 8 or fewer GPUs on systems that also have
+an integrated or non-UALink GPU, or that partition more than 8 local GPUs
+across multiple vPods.
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c
-index d025b4183b..7240a57ab6 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c
-@@ -1164,6 +1164,17 @@ static int __check_local_vpod_integrity(struct amdgpu_device *adev)
- 	__set_bit(info->ppod.accel_id, local_accel_ids);
- 	local_accels[n_local_accels++] = info->ppod.accel_id;
- 
-+	/*
-+	 * local_accels[] holds the local GPU itself plus one entry per peer,
-+	 * so more GPUs than AMDGPU_UALINK_LOCAL_ACCELS_MAX cannot fit.
-+	 */
-+	if (unlikely(mgpu_info.num_gpu > AMDGPU_UALINK_LOCAL_ACCELS_MAX)) {
-+		dev_warn(adev->dev,
-+			 "UALINK: integrity fail: too many local GPUs: %u (max %u)\n",
-+			 mgpu_info.num_gpu, AMDGPU_UALINK_LOCAL_ACCELS_MAX);
-+		return -EINVAL;
-+	}
-+
- 	for (i = 0; i < mgpu_info.num_gpu; i++) {
- 		peer_adev = mgpu_info.gpu_ins[i].adev;
- 		if (peer_adev == adev || !peer_adev->ualink.info)
-@@ -1257,7 +1268,7 @@ static int __check_local_vpod_integrity(struct amdgpu_device *adev)
- 
- 		peer_info->n_local_accels = n_local_accels;
- 		memcpy(peer_info->local_accels, local_accels,
--		       sizeof(local_accels));
-+		       n_local_accels * sizeof(*local_accels));
- 	}
- 
- 	return 0;
--- 
-2.56.1
+In addition, local_accels[0] is already populated with info->ppod.accel_id
+before the loop (n_local_accels =3D=3D 1).  Allowing mgpu_info.num_gpu =3D=
+=3D 8
+assumes adev itself is in mgpu_info.gpu_ins[] and will be skipped by
+peer_adev =3D=3D adev.  However, amdgpu_unregister_gpu_instance() removes a=
+dev
+from mgpu_info.gpu_ins[] before interrupts are disabled in
+amdgpu_driver_unload_kms() and during reset in
+amdgpu_device_halt_activities().  If __check_local_vpod_integrity() runs
+from amdgpu_ualink_config_update_handler() while adev is not in
+mgpu_info.gpu_ins[] and 8 matching peers remain, n_local_accels reaches 9
+and writes one element past the end of local_accels[] and
+peer_info->local_accels[].
 
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_90933440D34=
+FACA121875E13683CE1BC3309@qq.com?part=3D1
