@@ -2,42 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDDF3606A329
-	for <amd-gfx@archiver.kernel.org>; Tue,  1 Dec 2026 19:03:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57DDD606A32C
+	for <amd-gfx@archiver.kernel.org>; Tue,  1 Dec 2026 19:03:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=ghPYv801
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Mioa5Qlh
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6F61710FC23;
+	by gabe.freedesktop.org (Postfix) with ESMTP id E3F9E10FC34;
 	Tue,  1 Dec 2026 19:03:49 +0000 (UTC)
-Received: from BN1PR04CU002.outbound.protection.outlook.com
- (mail-eastus2azon11010016.outbound.protection.outlook.com [52.101.56.16])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B95CB10FC29
+Received: from SN4PR2101CU001.outbound.protection.outlook.com
+ (mail-southcentralusazon11012053.outbound.protection.outlook.com
+ [40.93.195.53])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id EF00710FC2A
  for <amd-gfx@lists.freedesktop.org>; Tue,  1 Dec 2026 19:03:42 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=MJ2lXAEjnBMPNBUaOpkDhK/PRBfpbURdGOPUtznBDGo20Zf1ky7z2dsG6l4gQr46J1P0aRWF+Gh5XSlVSt4q01X34dyWL8CdJYWE3Tm2yf/VhrSOXgujrLHEC6+hNE4MW9QMhuf+FiTH6h9jbaQ/GRoPe6zm7FWMPX/VfTFTRY3aJoTbNO5ZXIpKlhCkW7aKOluv2fNWDFHxVx60Io8Nmjb9/cMQ5O6jdnVS/6YsNgz/Wsrs1yn9tulIhtbqjFiUoCOm2W2O7L9xvFiurhSM0ldRo5dLxZwRw2RtQcsjwbzDkGNJ7nMlX2ru+cIx8NPR84EyUYRl4jyO0zoR6OKKSQ==
+ b=mZpc6apmkaw34XLMFngKu4J6ov1LqaHyLfs0enW7S/NV30uEX3K4q1KiJ9bhTxosQjX0ejfcTDcxHVSZR4fLcqfnxg90bRmBjGhL+21KoxDNjprpYmOcU1TXHq5r8toOyBlSRNboj1LBTUCyfXTi/e1NNtxq6xeundCOMQVE+/nQkDKefDE33eE9f3KFwmv3dGU1OOnxuEI5Oer6cGkrLDRW8CJ0NePIJtoDRmL6O6trY15vb18xWIaMD9OwC63hvUwiOu599ntY4Hg4SJlMlQiYD/Ucu5maWNfODiBIC33GFNaV+IM6bugcD969AnHydnazweYGLB/UjBd0sHmLpQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=j8N2d/PBcNJ5w1WWS1wCUfZP4ucaIq0ughfr6V6UtyY=;
- b=yVz8LL7l7pxzEwZZlguKvn4BXqFlL9vvHF7g+dKuR9xHsSEB/rqJuFd+2p2oWUiJiA/k5utH2EZ2ZFfcOKdAd1Tg3uhTq/bkzgrehWVMxB9scCFm9U7aeGNtHf6KwHIryW+WsNrX709z5fgJd/noMhrCYWcI5z1qlN3yUD3VXdv+7i2xEvMosW9l/R2eQO0bN/QineGqbKpFYeatwl5qkesPQsxlz4KL8cO0jQtIipCG9FXu5FpUf+reJKhVJ83F4c0V4STU2eWuH0XFcaYAqMAo9CLV322l/8YF5VVDDc5QyvK5eSTKLr0p2Fqr96Ey5LGjArxr8M0A7iTxZXkRJw==
+ bh=AeXv9wzIpx43M7w//KU9ZyMaWSu4KRxvNIOwqipvUIA=;
+ b=xLD0AkLPczNHEUEs45L1it527ORCjEZgJhVecTLHoEIkvYn7n964Yt9Kmd7ElwS2oVpVyZ5gS1qWwa8ugCvmym6TbCVOS9EAdBINaq7ESaBCQI584xdWxJgSHHFwdgkcD9ERNOJcGPWyE/iF3sefi8QqOsxFh79In3xEmLjXYR7fOevV7KG0P2AyWroqop5AcLfDiywDmLjQ1fKXUFZ4gUIHmDS4Z59JJPpEpyFwckI8oTFBN7eQ7FdI/rtKXbBGaTeZpGAViRKhXMNiisDBqCJAnAvglZyJE0Poyo87Vw3S61TFlbLJ+hE7hJE3vyaEKwEVLlSFEyxpxkw1AexTgg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=j8N2d/PBcNJ5w1WWS1wCUfZP4ucaIq0ughfr6V6UtyY=;
- b=ghPYv801yIb9gxTAdRp3khz64F3qV3F2ihTJ9klK6AIaSy+usbuiJsyaa6C0aAn4q9Gjji0myB7l7Tr4IUdJ+sScbVVVeckQJ32mhsiC1/0re0SkpBDjYZXY/c2kaEh2kdi8H/pUguL/Z54HUlXJKEgJBodK6xlG4W5bx1fcq+s=
-Received: from DS0PR17CA0009.namprd17.prod.outlook.com (2603:10b6:8:191::9) by
- DS0PR12MB9347.namprd12.prod.outlook.com (2603:10b6:8:193::19) with
- Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.662.12; Tue, 1 Dec 2026 19:03:36 +0000
-Received: from DM3PEPF000265B1.namprd02.prod.outlook.com
- (2603:10b6:8:191:cafe::83) by DS0PR17CA0009.outlook.office365.com
- (2603:10b6:8:191::9) with Microsoft SMTP Server (version=TLS1_3,
+ bh=AeXv9wzIpx43M7w//KU9ZyMaWSu4KRxvNIOwqipvUIA=;
+ b=Mioa5Qlhiv8qj1Vc6psmpTzsrIjULlMMaZzfguRmKSrgYbgE2RJF8D2dnW8/j7HqSiS7eiLDA5l5Cah9KY1E6nO8+2nBkmQ60WiaImWu5akMx0Sn3f22qOsBR0UrzvBhIPH8tKvkSkiI5TVislhULQ046elEtE+nxdxGzfjTm1c=
+Received: from DM6PR06CA0093.namprd06.prod.outlook.com (2603:10b6:5:336::26)
+ by CH4PR12MB540976.namprd12.prod.outlook.com (2603:10b6:610:51e::22) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Tue, 1 Dec
+ 2026 19:03:39 +0000
+Received: from DM3PEPF000265AE.namprd02.prod.outlook.com
+ (2603:10b6:5:336:cafe::a6) by DM6PR06CA0093.outlook.office365.com
+ (2603:10b6:5:336::26) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Tue, 1
- Dec 2026 19:03:36 +0000
+ Dec 2026 19:03:39 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com;
  dkim=none (message not signed)
@@ -46,13 +47,13 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
  client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
 Received: from satlexmb07.amd.com (165.204.84.17) by
- DM3PEPF000265B1.mail.protection.outlook.com (10.167.23.40) with Microsoft
+ DM3PEPF000265AE.mail.protection.outlook.com (10.167.23.37) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Tue, 1 Dec 2026 19:03:36 +0000
+ 15.21.662.3 via Frontend Transport; Tue, 1 Dec 2026 19:03:39 +0000
 Received: from georzhanmkm.amd.com (10.180.168.240) by satlexmb07.amd.com
  (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 1 Dec
- 2026 13:03:23 -0600
+ 2026 13:03:26 -0600
 From: George Zhang <george.zhang@amd.com>
 To: <amd-gfx@lists.freedesktop.org>
 CC: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
@@ -61,12 +62,10 @@ CC: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
  Zuo" <jerry.zuo@amd.com>, Dan Wheeler <daniel.wheeler@amd.com>, Ray Wu
  <Ray.Wu@amd.com>, Ivan Lipski <ivan.lipski@amd.com>, Alex Hung
  <alex.hung@amd.com>, James Lin <PingLei.Lin@amd.com>, Chenyu Chen
- <Chen-Yu.Chen@amd.com>, Dillon Varone <Dillon.Varone@amd.com>, Austin Zheng
- <austin.zheng@amd.com>, George Zhang <george.zhang@amd.com>
-Subject: [PATCH 20/30] drm/amd/display: Refactor Max VStartup calculations for
- DCN6
-Date: Tue, 1 Dec 2026 13:57:56 -0500
-Message-ID: <20261201190245.360906-21-george.zhang@amd.com>
+ <Chen-Yu.Chen@amd.com>, George Zhang <george.zhang@amd.com>
+Subject: [PATCH 24/30] drm/amd/display: VRR Support on Direct MST Sinks
+Date: Tue, 1 Dec 2026 13:58:00 -0500
+Message-ID: <20261201190245.360906-25-george.zhang@amd.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261201190245.360906-1-george.zhang@amd.com>
 References: <20261201190245.360906-1-george.zhang@amd.com>
@@ -78,29 +77,29 @@ X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
  (10.181.42.216)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DM3PEPF000265B1:EE_|DS0PR12MB9347:EE_
-X-MS-Office365-Filtering-Correlation-Id: 07750131-81e2-46c2-0dda-08df4fddcd79
+X-MS-TrafficTypeDiagnostic: DM3PEPF000265AE:EE_|CH4PR12MB540976:EE_
+X-MS-Office365-Filtering-Correlation-Id: d823019d-cd6d-4c20-8d02-08df4fddcf4f
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|82310400026|23010399003|1800799024|36860700016|376014|6133799003|22082099003|18002099003|3023799007|261022115727099003|10067099003|5023799004|11063799006|261026140227099003|56012099006|261026121527099003|261028144727099003|261026130827099003|261022075727099003|261026135527099003|261021135927099003|261021133027099003|261102123227099003|261021123027099003|261022105027099003|261021121427099003|261009223027099003|261021130227099003|261022113327099003;
-X-Microsoft-Antispam-Message-Info: ZO0LfoTP2qZvC+4BXCKQscvlBkY5IyzHVJ/IO888RwRKmc+GZFmWRHG02qd9lidtPqMdzXhY7Rivp2GhJyt1I0sPDAMfLnJVxClhpFgmlhy0dUlrkUZ8Fv4Y70UE7dBODF5jFH1PrJYbJzFnWtSqbYNw2SgEonEKLC3syBDIvEArDnnLtSli9AqRjRlxMo2jVh/qBjNuGE+2qj63n7jixKLhSyv7+Rhq6r4fmvun7HqjyjNE1+q2iftr46LxnPWYBwrtxySukKoYIFX9GubMSoEOFmrqh2+aKz7xlghCwDWtpa+qnh2cQ1IKGLetlcYHQ+GUU1DMEEicIbgEdRD5gv80anvu0QKQKB20FCWelQHWu+gX5S0J8to6wwWrJEpDDHvck2aE6dF4MLjoKtfWvwSOChpXm53724i2EmBMzBIM6z0PJlkg4jlNuERjLDm0voV5eDyhlcdyGohT5nv58MUjNpk/2HGSfagw0W5wSebW+3M9ajsqC/KcXCcgHoyUNqVbr+Ri1z8YCRl/WZcVZObPvDA0MKuVwFuGrPnRqKQnERArQwKvoDbfaBJaopMDtwrOzuupF7BwyIFG9VMfjO7i5zAWWpkcMu9BJb6Xvp2CuRiC8SkmqbOwyIWjTvB1fpMOxNaxVZhP5QhWrO/XKEvhfbGcjVINY/Ho9S6pg+2EAf1hFnhzpK8PT3V8o/T9BAySP2lBhf0wvM3VvNry9Q==
+ ARA:13230040|376014|82310400026|36860700016|1800799024|23010399003|11063799006|5023799004|6133799003|261009223027099003|261009221227099003|18002099003|22082099003|3023799007|10067099003|56012099006|261028144727099003|261026121527099003|261026140227099003|261022105027099003|261021121427099003|261102123227099003|261022075727099003|261021123027099003;
+X-Microsoft-Antispam-Message-Info: RflTtI/M3N7AvJN9RdvlSRcY/es+Swxv5cuwEgTZtCCzcDQ/sApKl8tD8iF9hOijvMtjzl8y1ypalrng7cUGb+M19KvZdz0Y8kw4hYhns4hVjxRy1FQcVKGNkmuDaiv5TofYoxxRgB/izQo9ihQIBw5p1hgg99mVTAtVQUDijw+478BWCMkXmgKeghKSO6rOWJQbAkTKxzM7LE9mfI9E5PW4i3/vmKjeZKFPTqQLViShEQDpETVFHcbOf9lCfaOKHwSbao52V5hwc8CCAaEtXE4soEAqLG5JvA2+UCE4ocWGjUwbFZv89r+Ewoj4zepNhHQK7OJ/I52w4iN9WNx1aMrkVGb2/CMAC3Agt0qCS8+BpE9QVgH6KAKhsTMevtYKlgFrvZvzYUP2iQ218LmrDC7yH1vBBd0X21/y4MfXEyNGv2V8U6d9u0LDOABu6/E3Ax5DEmsywfhwmM0rrvYLxkpDBU/rOiMDvRs6UGJBzeXbIPyHI0tZ8s1HZxvMhnyGIX9EtV7KZpWKBSXcAqxg6dymAZnSrc+SlwFrvx1eKYCWmidNzAtZoCWs1oDLjtnBlqvq2r8aYkbacCf4ateDkyP8eA/WdADOqII2T7BOK2ZGHEC5bU18u604etfNS5y0d5lK0RWuhpksJaAlLqRwC79pjQtOvv6ikU0cNV2f95Z6An9dAVcK6ML+/YDOy7EM0S0J6N69q5l9TjzmdoeQog==
 X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:satlexmb07.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(82310400026)(23010399003)(1800799024)(36860700016)(376014)(6133799003)(22082099003)(18002099003)(3023799007)(261022115727099003)(10067099003)(5023799004)(11063799006)(261026140227099003)(56012099006)(261026121527099003)(261028144727099003)(261026130827099003)(261022075727099003)(261026135527099003)(261021135927099003)(261021133027099003)(261102123227099003)(261021123027099003)(261022105027099003)(261021121427099003)(261009223027099003)(261021130227099003)(261022113327099003);
+ SFS:(13230040)(376014)(82310400026)(36860700016)(1800799024)(23010399003)(11063799006)(5023799004)(6133799003)(261009223027099003)(261009221227099003)(18002099003)(22082099003)(3023799007)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261026140227099003)(261022105027099003)(261021121427099003)(261102123227099003)(261022075727099003)(261021123027099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: HdOyPhh8LY0WArF8F9LdtFNdXt/7xOrBWvw9yScOnvPYZrYD1dyPD3CsvJy1u0eF2pz4gtE/KA7exbn+U+Z3q/9DQ1d+rzNIZiDdYzfIge/CX94U1nZNuoCx3yzlK9BXBVZAVIMdUfzTTJn5Bp+mMGGYqCroE6L+ImQvFS/33Zm1CKlpOnwC0yFTxnbSpdfa5E3erqJUX+LicFiljle0S24k8Yk1Q0JlBU0YBURWVf8EIo7noUc56kqfvA6uBI8N9wkJmEaL6EHMWfHW+BknVCbPj6MvcQmLydVQM0ECwDU0LDfjKicjVKB2BGmFQAHgUnTu1yHg4RLZkqE/rgjQ2Bw20m9JnwdPJPHZmeBZ61wEwwvOKCXGTdZcH567NKddlxz6B4HcjX0qDbmlleWp+06qJVKuIlJp6Gqpe+ngmhgwt6rojq3rV1LSmhqB9deU
+X-MS-Exchange-AntiSpam-MessageData-0: I7atK8MxT7OXrj7z/ufHC4czABhHfahYKzion71aZt33QY+XBQcDkdtu8Yxh6ORdykl3XklQI/0lgKJvUJ6V/cST5ZRQDJ9JRUbnhEfDGvzBy9dRTP6cUgHiQSaJbEERR6e/pWZTaTWNtTEfkoT2fnX3BxpxvIapn1yfmlJYNfkG0OQU0fQRLMjRMf2yZWM7Ekwd9WgJ/Spht08u7Tm1bgQEO3OSS66dy9w8Bxemyphi62nzJ9Yy8Z2aBIS49jL5ha8fHFvPicWUNey5rA2qO1qobj9Fk1xEYWq4nqUdzCFD+qMAdGjNSLa/0YZC6BLirBFErinRXrM5bEpnn4BI5fUVJczBTPkkpUbGrvVITmxyu269/+SkB5ozph2qafCGxE/xT6jdqSfxw2ixBtXyAvcDCyZvUOItgeT2n5nfA68FDR2p3ifMAP4FVkkK/JNn
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 19:03:36.3083 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 07750131-81e2-46c2-0dda-08df4fddcd79
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 19:03:39.4023 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: d823019d-cd6d-4c20-8d02-08df4fddcf4f
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
  Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: DM3PEPF000265B1.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthSource: DM3PEPF000265AE.namprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB9347
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH4PR12MB540976
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -118,149 +117,298 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Dillon Varone <Dillon.Varone@amd.com>
+From: Fangzhi Zuo <jerry.zuo@amd.com>
 
-[WHY&HOW]
-The limitation for alt-channel p-state was being applied incorrectly,
-such that VStartup could become "dynamic" based on the variable SVP0 and
-SVP1 sizes.  This is not allowed, as VStartup should only depend on
-constants and the display timing.
+[Why]
+MST leaf connectors need their own downstream VRR capability check.
+Inferring support from root-link capabilities can expose VRR on unsupported
+leaves and miss valid HDMI VRR capability behind an MST branch.
 
-This refactor pins the VStartup to depend on 2x the UCLK P-State
-latency, and only if alt-channel P-state is supported for the IP.
+Direct MST sink connections are supported when the downstream leaf reports
+the required capability. MST paths through a hub or dock also depend on the
+branch device's VRR rendering capability.
 
-Cc: Austin Zheng <austin.zheng@amd.com>
-Signed-off-by: Dillon Varone <Dillon.Varone@amd.com>
+[How]
+Read the leaf AUX downstream port data and combine IGNORE_MSA with the leaf
+refresh range when determining VRR capability. Attach the inherited VRR
+property to MST connectors and add leaf-AUX and non-MST isolation KUnit
+coverage.
+
+Cc: IVAN LIPSKI <ivan.lipski@amd.com>
+Signed-off-by: Fangzhi Zuo <jerry.zuo@amd.com>
 Signed-off-by: George Zhang <george.zhang@amd.com>
 ---
- .../dml2_0/dml21/src/dml2_core/dml2_core_dcn6_calcs.h |  4 ++--
- .../dml21/src/dml2_core/dml2_core_dcn6_calcs_dchub.c  | 11 +++++++----
- .../dml21/src/dml2_core/dml2_core_dcn6_calcs_dchub.h  |  4 ++--
- .../src/dml2_core/dml2_core_dcn6_funcs_initialize.c   |  3 +++
- .../src/dml2_core/dml2_core_dcn6_funcs_mode_support.c |  5 +++--
- .../dml21/src/dml2_core/dml2_core_shared_types.h      |  1 +
- 6 files changed, 18 insertions(+), 10 deletions(-)
+ .../display/amdgpu_dm/amdgpu_dm_connector.c   |  44 +++++-
+ .../display/amdgpu_dm/amdgpu_dm_mst_types.c   |   3 +-
+ .../tests/amdgpu_dm_connector_test.c          | 130 ++++++++++++++++++
+ .../tests/amdgpu_dm_mst_types_test.c          |   2 +
+ 4 files changed, 176 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_calcs.h b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_calcs.h
-index 87252b658c16..f0d98bff5674 100644
---- a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_calcs.h
-+++ b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_calcs.h
-@@ -14,11 +14,11 @@
- struct dml2_core_dcn6_calcs {
- 	unsigned int (*calculate_max_vstartup)(
- 			bool ptoi_supported,
-+			bool alt_channel_supported,
- 			unsigned int vblank_nom_default_us,
- 			const struct dml2_timing_cfg *timing,
--			enum dml2_uclk_pstate_change_strategy pstate_strategy,
- 			double write_back_delay_us,
--			unsigned int svp_lines);
-+			double uclk_pstate_latency_us);
- 	void (*calculate_alternate_params)(struct dml2_core_calcs_calculate_alternate_params *p);
- 	void (*calculate_alternate_svp_lines)(struct dml2_core_calcs_calculate_alternate_svp_lines *p);
- 	void (*calculate_flip_schedule)(
-diff --git a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_calcs_dchub.c b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_calcs_dchub.c
-index 2ee50f8cf2f5..69439ec644e0 100644
---- a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_calcs_dchub.c
-+++ b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_calcs_dchub.c
-@@ -10,11 +10,11 @@
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
+index 1acc2b44c968..6d04d7de5d0c 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
+@@ -3872,6 +3872,7 @@ void amdgpu_dm_update_freesync_caps(struct drm_connector *connector,
+ 	const struct edid *edid;
+ 	bool force_hdmi_vrr = false;
+ 	bool freesync_capable = false;
++	bool mst_ignore_msa = false;
+ 	enum adaptive_sync_type as_type = ADAPTIVE_SYNC_TYPE_NONE;
  
- unsigned int dcn6_calculate_max_vstartup(
- 		bool ptoi_supported,
-+		bool alt_channel_supported,
- 		unsigned int vblank_nom_default_us,
- 		const struct dml2_timing_cfg *timing,
--		enum dml2_uclk_pstate_change_strategy pstate_strategy,
- 		double write_back_delay_us,
--		unsigned int svp_lines)
-+		double uclk_pstate_latency_us)
- {
- 	unsigned int vblank_size = 0;
- 	unsigned int max_vstartup_lines = 0;
-@@ -31,8 +31,11 @@ unsigned int dcn6_calculate_max_vstartup(
- 	else
- 		max_vstartup_lines = vblank_size - (unsigned int)math_max2(1.0, math_ceil2(write_back_delay_us / line_time_us, 1.0));
+ 	if (!connector->state) {
+@@ -3883,6 +3884,11 @@ void amdgpu_dm_update_freesync_caps(struct drm_connector *connector,
+ 		amdgpu_dm_connector->dc_sink :
+ 		amdgpu_dm_connector->dc_em_sink;
  
--	if (pstate_strategy == dml2_uclk_pstate_change_strategy_force_alternate)
--		max_vstartup_lines = (unsigned int)math_min2(max_vstartup_lines, svp_lines);
-+	// alt-channel p-state requires limiting max_vstartup_lines to p-state x2
-+	if (alt_channel_supported) {
-+		max_vstartup_lines = (unsigned int)math_min2(max_vstartup_lines,
-+				math_floor2(uclk_pstate_latency_us * 2.0 / line_time_us, 1.0));
++	if (sink && sink->sink_signal == SIGNAL_TYPE_DISPLAY_PORT_MST) {
++		amdgpu_dm_connector->as_type = ADAPTIVE_SYNC_TYPE_NONE;
++		amdgpu_dm_connector->pack_sdp_v1_3 = false;
 +	}
- 
- 	max_vstartup_lines = (unsigned int)math_min2(max_vstartup_lines, __DML2_CALCS_MAX_VSTARTUP__);
- 
-diff --git a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_calcs_dchub.h b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_calcs_dchub.h
-index 41be61907e1a..fe4474c9eac7 100644
---- a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_calcs_dchub.h
-+++ b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_calcs_dchub.h
-@@ -8,11 +8,11 @@
- 
- unsigned int dcn6_calculate_max_vstartup(
- 	bool ptoi_supported,
-+	bool alt_channel_supported,
- 	unsigned int vblank_nom_default_us,
- 	const struct dml2_timing_cfg *timing,
--	enum dml2_uclk_pstate_change_strategy pstate_strategy,
- 	double write_back_delay_us,
--	unsigned int svp_lines);
-+	double uclk_pstate_latency_us);
- void dcn6_calculate_alternate_params(struct dml2_core_calcs_calculate_alternate_params *p);
- void dcn6_calculate_alternate_svp_lines(struct dml2_core_calcs_calculate_alternate_svp_lines *p);
- void dcn6_calculate_alternate_lead_lines(struct dml2_core_calcs_calculate_alternate_lead_lines *p);
-diff --git a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_funcs_initialize.c b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_funcs_initialize.c
-index f20cee3c46fa..ddef5266785b 100644
---- a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_funcs_initialize.c
-+++ b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_funcs_initialize.c
-@@ -156,6 +156,9 @@ bool dml2_core_dcn6_funcs_initialize(struct dml2_core_initialize_in_out *in_out)
- 		patch_ip_params_with_ip_caps(&core->clean_me_up.mode_lib.ip, in_out->ip_caps);
- 
- 		core->clean_me_up.mode_lib.ip.imall_supported = false;
 +
-+		if (in_out->project_id == dml2_project_dcn6x_soc_var_a)
-+			core->clean_me_up.mode_lib.ip.alt_channel_supported = true;
+ 	drm_edid_connector_update(connector, drm_edid);
+ 
+ 	if (!drm_edid || !sink) {
+@@ -3917,7 +3923,40 @@ void amdgpu_dm_update_freesync_caps(struct drm_connector *connector,
+ 	     connector->display_info.monitor_range.max_vfreq == 0))
+ 		parse_edid_displayid_vrr(connector, edid);
+ 
+-	if (edid && (sink->sink_signal == SIGNAL_TYPE_DISPLAY_PORT ||
++	if (edid && sink->sink_signal == SIGNAL_TYPE_DISPLAY_PORT_MST &&
++	    amdgpu_dm_connector->mst_output_port) {
++		struct drm_dp_aux *aux = &amdgpu_dm_connector->mst_output_port->aux;
++		u8 port_count = 0;
++		int msa_ret;
++
++		has_vsdb = get_amd_vsdb(amdgpu_dm_connector, &vsdb_info) != 0;
++		amdgpu_dm_connector->vsdb_info = vsdb_info;
++		if (has_vsdb && vsdb_info.freesync_supported) {
++			amdgpu_dm_connector->min_vfreq = vsdb_info.min_refresh_rate_hz;
++			amdgpu_dm_connector->max_vfreq = vsdb_info.max_refresh_rate_hz;
++		} else {
++			amdgpu_dm_connector->min_vfreq =
++				connector->display_info.monitor_range.min_vfreq;
++			amdgpu_dm_connector->max_vfreq =
++				connector->display_info.monitor_range.max_vfreq;
++		}
++
++		/* Read IGNORE_MSA from the downstream MST receiver. */
++		msa_ret = drm_dp_dpcd_readb(aux, DP_DOWN_STREAM_PORT_COUNT, &port_count);
++		mst_ignore_msa = msa_ret == 1 &&
++			(port_count & DP_MSA_TIMING_PAR_IGNORED);
++		freesync_capable = mst_ignore_msa &&
++			amdgpu_dm_connector->min_vfreq > 0 &&
++			amdgpu_dm_connector->max_vfreq > amdgpu_dm_connector->min_vfreq &&
++			amdgpu_dm_connector->max_vfreq - amdgpu_dm_connector->min_vfreq > 10;
++
++		drm_info(connector->dev,
++			 "VRR: MST leaf %s port=%u msa_ret=%d ignore_msa=%d range=%d-%dHz capable=%d\n",
++			 connector->name, amdgpu_dm_connector->mst_output_port->port_num,
++			 msa_ret, mst_ignore_msa,
++			 amdgpu_dm_connector->min_vfreq, amdgpu_dm_connector->max_vfreq,
++			 freesync_capable);
++	} else if (edid && (sink->sink_signal == SIGNAL_TYPE_DISPLAY_PORT ||
+ 		     sink->sink_signal == SIGNAL_TYPE_EDP)) {
+ 		if (amdgpu_dm_connector->dc_link &&
+ 		    amdgpu_dm_connector->dc_link->dpcd_caps.allow_invalid_MSA_timing_param) {
+@@ -4019,7 +4058,8 @@ void amdgpu_dm_update_freesync_caps(struct drm_connector *connector,
+ 		}
  	}
  
- 	memcpy(&core->clean_me_up.mode_lib.ip_caps, in_out->ip_caps, sizeof(struct dml2_ip_capabilities));
-diff --git a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_funcs_mode_support.c b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_funcs_mode_support.c
-index 290557d87b0d..d9b710baf66a 100644
---- a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_funcs_mode_support.c
-+++ b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_funcs_mode_support.c
-@@ -2397,6 +2397,7 @@ void dcn6_ms_calculate_max_vstartup(
- 	struct dml2_core_internal_mode_support *outputs = states;
- 	const struct dml2_display_cfg *display_cfg = ctx->display_cfg;
- 	const struct dml2_core_ip_params *ip = ctx->ip;
-+	const struct dml2_utm_soc_bb *soc_bb = ctx->soc_bb;
- 	unsigned int k, stream_index;
- 	const struct dml2_stream_parameters *stream;
+-	if (amdgpu_dm_connector->dc_link)
++	if (amdgpu_dm_connector->dc_link &&
++	    sink->sink_signal != SIGNAL_TYPE_DISPLAY_PORT_MST)
+ 		as_type = dm_get_adaptive_sync_support_type(amdgpu_dm_connector->dc_link);
  
-@@ -2407,11 +2408,11 @@ void dcn6_ms_calculate_max_vstartup(
- 		stream = &display_cfg->stream_descriptors[stream_index];
- 		outputs->MaximumVStartup[k] = get_calcs(ctx)->calculate_max_vstartup(
- 				ip->ptoi_supported,
-+				ip->alt_channel_supported,
- 				ip->vblank_nom_default_us,
- 				&stream->timing,
--				display_cfg->plane_descriptors[k].overrides.uclk_pstate_change_strategy,
- 				inputs->WritebackDelayTime[k],
--				inputs->svp0_dst_lines[stream_index] + inputs->svp1_dst_lines[stream_index]);
-+				soc_bb->power_management_parameters.dram_clk_change_blackout_us);
- 		outputs->MaxVStartupLines[k] = outputs->MaximumVStartup[k];
- 	}
- 	DML_LOG_VERBOSE("DML::%s: k=%u, MaximumVStartup = %u\n", __func__, k, outputs->MaximumVStartup[k]);
-diff --git a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_shared_types.h b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_shared_types.h
-index dbc59c308762..567849453e3a 100644
---- a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_shared_types.h
-+++ b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_shared_types.h
-@@ -73,6 +73,7 @@ struct dml2_core_ip_params {
- 	unsigned int max_num_dp2p0_streams;
- 	bool dcc_supported;
- 	bool ptoi_supported;
-+	bool alt_channel_supported;
- 	double writeback_max_hscl_ratio;
- 	double writeback_max_vscl_ratio;
- 	double writeback_min_hscl_ratio;
+ 	if (as_type == FREESYNC_TYPE_PCON_IN_WHITELIST) {
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c
+index 68b53cd3c15f..c2073375f166 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c
+@@ -715,7 +715,8 @@ dm_dp_add_mst_connector(struct drm_dp_mst_topology_mgr *mgr,
+ 
+ 	connector->vrr_capable_property = master->base.vrr_capable_property;
+ 	if (connector->vrr_capable_property)
+-		drm_connector_attach_vrr_capable_property(connector);
++		drm_object_attach_property(&connector->base,
++					   connector->vrr_capable_property, 0);
+ 
+ 	drm_object_attach_property(
+ 		&connector->base,
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_connector_test.c b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_connector_test.c
+index 33082a674d9e..59cfd555e352 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_connector_test.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_connector_test.c
+@@ -18,6 +18,7 @@
+ #include <drm/drm_modes.h>
+ #include <drm/drm_modeset_helper_vtables.h>
+ #include <drm/drm_property.h>
++#include <drm/display/drm_dp_mst_helper.h>
+ #include <linux/hdmi.h>
+ #include <linux/i2c.h>
+ 
+@@ -9707,6 +9708,7 @@ dm_test_fs_edid_displayid(struct kunit *test, u8 min_vfreq, u8 max_vfreq)
+ 	ext[1] = 0x25;
+ 	ext[2] = 0x00;
+ 	ext[3] = 9;
++	ext[5] = -(ext[1] + ext[2] + ext[3] + ext[4]);
+ 	ext[10] = min_vfreq;
+ 	ext[11] = max_vfreq;
+ 
+@@ -9884,6 +9886,131 @@ static void dm_test_fs_caps_dp_msa_not_allowed(struct kunit *test)
+ 	KUNIT_EXPECT_FALSE(test, dm_test_fs_caps_capable(ctx));
+ }
+ 
++struct dm_test_mst_vrr_aux {
++	struct drm_dp_mst_port port;
++	u8 port_count;
++	bool fail;
++	unsigned int calls;
++};
++
++static ssize_t dm_test_mst_vrr_transfer(struct drm_dp_aux *aux,
++					struct drm_dp_aux_msg *msg)
++{
++	struct drm_dp_mst_port *port = container_of(aux, struct drm_dp_mst_port, aux);
++	struct dm_test_mst_vrr_aux *mock =
++		container_of(port, struct dm_test_mst_vrr_aux, port);
++
++	mock->calls++;
++	if (mock->fail)
++		return -EIO;
++	if (msg->request != DP_AUX_NATIVE_READ)
++		return -EINVAL;
++	memset(msg->buffer, 0, msg->size);
++	if (msg->address == DP_DOWN_STREAM_PORT_COUNT && msg->size)
++		((u8 *)msg->buffer)[0] = mock->port_count;
++	msg->reply = DP_AUX_NATIVE_REPLY_ACK;
++	return msg->size;
++}
++
++static void dm_test_fs_caps_mst_leaf(struct kunit *test)
++{
++	struct dm_test_fs_caps_ctx *ctx =
++		dm_test_fs_caps_ctx_alloc(test, SIGNAL_TYPE_DISPLAY_PORT_MST);
++	const struct drm_edid *drm_edid = dm_test_fs_edid_displayid(test, 96, 240);
++	struct dm_test_mst_vrr_aux *mock;
++
++	mock = kunit_kzalloc(test, sizeof(*mock), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, mock);
++	mock->port.aux.drm_dev = ctx->drm;
++	mock->port.aux.dev = ctx->drm->dev;
++	mock->port.aux.transfer = dm_test_mst_vrr_transfer;
++	drm_dp_aux_init(&mock->port.aux);
++	ctx->aconnector->mst_output_port = &mock->port;
++
++	mock->port_count = DP_MSA_TIMING_PAR_IGNORED;
++	amdgpu_dm_update_freesync_caps(&ctx->aconnector->base, drm_edid, false);
++	KUNIT_EXPECT_TRUE(test, dm_test_fs_caps_capable(ctx));
++	KUNIT_EXPECT_EQ(test, ctx->aconnector->min_vfreq, 96);
++	KUNIT_EXPECT_EQ(test, ctx->aconnector->max_vfreq, 240);
++	KUNIT_EXPECT_EQ(test, (int)ctx->aconnector->as_type,
++			(int)ADAPTIVE_SYNC_TYPE_NONE);
++
++	/* Root-link caps must not make an unsupported MST leaf capable. */
++	ctx->link->dpcd_caps.allow_invalid_MSA_timing_param = true;
++	mock->port_count = 0;
++	amdgpu_dm_update_freesync_caps(&ctx->aconnector->base, drm_edid, false);
++	KUNIT_EXPECT_FALSE(test, dm_test_fs_caps_capable(ctx));
++
++	mock->fail = true;
++	amdgpu_dm_update_freesync_caps(&ctx->aconnector->base, drm_edid, false);
++	KUNIT_EXPECT_FALSE(test, dm_test_fs_caps_capable(ctx));
++}
++
++struct dm_test_fs_caps_non_mst_param {
++	const char *name;
++	enum signal_type signal;
++	bool pcon;
++	bool displayid_range;
++};
++
++static const struct dm_test_fs_caps_non_mst_param
++dm_test_fs_caps_non_mst_params[] = {
++	{ "dp_displayid_range", SIGNAL_TYPE_DISPLAY_PORT, false, true },
++	{ "dp_pcon", SIGNAL_TYPE_DISPLAY_PORT, true, false },
++	{ "hdmi_type_a", SIGNAL_TYPE_HDMI_TYPE_A, false, false },
++	{ "hdmi_frl", SIGNAL_TYPE_HDMI_FRL, false, false },
++};
++
++KUNIT_ARRAY_PARAM_DESC(dm_test_fs_caps_non_mst,
++		       dm_test_fs_caps_non_mst_params, name);
++
++/**
++ * dm_test_fs_caps_non_mst_unchanged - Ensure non-MST sinks do not query MST AUX
++ * @test: The KUnit test context
++ *
++ * Non-MST FreeSync detection uses its usual EDID and PCON inputs without
++ * issuing the MST-leaf downstream-port AUX query.
++ */
++static void dm_test_fs_caps_non_mst_unchanged(struct kunit *test)
++{
++	const struct dm_test_fs_caps_non_mst_param *param = test->param_value;
++	struct dm_test_fs_caps_ctx *ctx =
++		dm_test_fs_caps_ctx_alloc(test, param->signal);
++	const struct drm_edid *drm_edid = param->displayid_range ?
++		dm_test_fs_edid_displayid(test, 48, 144) :
++		dm_test_fs_edid_amd_vsdb(test, 1, 48, 144);
++	struct dm_test_mst_vrr_aux *mock;
++	struct dpcd_caps *caps = &ctx->link->dpcd_caps;
++	struct adaptive_sync_caps *adaptive_sync_caps =
++		&caps->adaptive_sync_caps;
++	enum adaptive_sync_type expected_type = ADAPTIVE_SYNC_TYPE_NONE;
++
++	mock = kunit_kzalloc(test, sizeof(*mock), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, mock);
++	mock->port.aux.drm_dev = ctx->drm;
++	mock->port.aux.dev = ctx->drm->dev;
++	mock->port.aux.transfer = dm_test_mst_vrr_transfer;
++	mock->fail = true;
++	drm_dp_aux_init(&mock->port.aux);
++	ctx->aconnector->mst_output_port = &mock->port;
++
++	caps->allow_invalid_MSA_timing_param = true;
++	if (param->pcon) {
++		adaptive_sync_caps->dp_adap_sync_caps.bits.ADAPTIVE_SYNC_SDP_SUPPORT = 1;
++		caps->dongle_type = DISPLAY_DONGLE_DP_HDMI_CONVERTER;
++		caps->branch_dev_id = DP_BRANCH_DEVICE_ID_0060AD;
++		expected_type = FREESYNC_TYPE_PCON_IN_WHITELIST;
++	}
++
++	amdgpu_dm_update_freesync_caps(&ctx->aconnector->base, drm_edid, false);
++
++	KUNIT_EXPECT_TRUE(test, dm_test_fs_caps_capable(ctx));
++	KUNIT_EXPECT_EQ(test, (int)ctx->aconnector->as_type,
++			(int)expected_type);
++	KUNIT_EXPECT_EQ(test, ctx->aconnector->pack_sdp_v1_3, param->pcon);
++	KUNIT_EXPECT_EQ(test, mock->calls, 0U);
++}
++
+ /**
+  * dm_test_fs_caps_edp_replay_mode - Test an eDP panel advertising replay
+  * @test: The KUnit test context
+@@ -10699,6 +10826,9 @@ static struct kunit_case amdgpu_dm_connector_tests[] = {
+ 	KUNIT_CASE(dm_test_prune_removes_per_tile),
+ 	/* dm_validate_stream_and_context */
+ 	KUNIT_CASE(dm_test_validate_stream_null_stream),
++	KUNIT_CASE(dm_test_fs_caps_mst_leaf),
++	KUNIT_CASE_PARAM(dm_test_fs_caps_non_mst_unchanged,
++			dm_test_fs_caps_non_mst_gen_params),
+ 	KUNIT_CASE(dm_test_validate_stream_dc_ok_no_pipe),
+ 	/* amdgpu_dm_connector_to_encoder */
+ 	KUNIT_CASE(dm_test_to_encoder_no_encoder),
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_mst_types_test.c b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_mst_types_test.c
+index e624eb55cae1..05decad30510 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_mst_types_test.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_mst_types_test.c
+@@ -1476,6 +1476,8 @@ static void dm_mst_test_add_mst_connector_inherits_props(struct kunit *test)
+ 	KUNIT_EXPECT_PTR_EQ(test, connector->colorspace_property,
+ 			    ctx.master->base.colorspace_property);
+ 	KUNIT_EXPECT_TRUE(test, dm_mst_test_has_prop(connector, connector->max_bpc_property));
++	KUNIT_EXPECT_TRUE(test,
++			  dm_mst_test_has_prop(connector, connector->vrr_capable_property));
+ 	KUNIT_EXPECT_TRUE(test, dm_mst_test_has_prop(connector, connector->colorspace_property));
+ 
+ 	dm_dp_mst_connector_destroy(connector);
 -- 
 2.56.1
 
