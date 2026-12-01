@@ -2,60 +2,41 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B61E4606A325
-	for <amd-gfx@archiver.kernel.org>; Tue,  1 Dec 2026 10:57:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92BBA606A325
+	for <amd-gfx@archiver.kernel.org>; Tue,  1 Dec 2026 10:57:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=ejUkxk+u
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BVgBFYuF
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5B70A10E95D;
-	Tue,  1 Dec 2026 10:57:34 +0000 (UTC)
-Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2F6B210E95D;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 30FEE10F7AC;
+	Tue,  1 Dec 2026 10:57:35 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CE54610F7AA
+ for <amd-gfx@lists.freedesktop.org>; Tue,  1 Dec 2026 10:57:28 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 04CAD62454;
  Tue,  1 Dec 2026 10:57:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com; 
- s=20170329;
- h=Content-Transfer-Encoding:Content-Type:From:Cc:To:Subject:
- MIME-Version:Date:Message-ID:From:Reply-To;
- bh=mkvWh19CVFdTOrC4Z0qNqPw1uRirP0iV9ZNaoeqiTeM=; t=1796122648; x=2111482648; 
- b=ejUkxk+un0KlwPA6Zd+08hJWeseiXb1fUerj7tVR+OmMyBLIrwuK7zYlBuT9EdYI1Qbt8+By171
- AgOwd+fGnar6JxXjyut+XuddeK5Z6rvJQ2kuq9huVkBJKwrUHMlWB1PvxDGnH2BXgJBXd67KX7xSU
- Ag/O4ks7M5RO9jA7b6s5Vnm9+muYxqZoFibXnK/q7hWsTRQgMkgjvehZg02FOXAHr/24Go3ujKZS6
- 6PWD8h3JhzBECcO8DZhjRM6pVfvLoIBQPt3vKjdPvQ2hb3khhjoMnEGsbADH8vJxlLDibxgan62OR
- kafMESfmdLcS+zi1YZt00q5ZM481bQfHkR6A==;
-Received: from [81.79.79.1] (helo=[192.168.0.116])
- by fanzine2.igalia.com with esmtpsa 
- (Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128) (Exim)
- id 1xYLXu-00000000bjQ-3LWg; Tue, 01 Dec 2026 11:57:14 +0100
-Message-ID: <b1fbbeee-4521-4ccf-8f2b-d399cf1f6bdb@igalia.com>
-Date: Tue, 1 Dec 2026 10:57:13 +0000
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/3] dma-buf: dma-fence: Fix timestamp misordering
-To: Philipp Stanner <phasta@kernel.org>,
- Sumit Semwal <sumit.semwal@linaro.org>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Alex Deucher <alexander.deucher@amd.com>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Matthew Brost <matthew.brost@intel.com>,
- Danilo Krummrich <dakr@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- Pierre-Eric Pelloux-Prayer <pierre-eric.pelloux-prayer@amd.com>,
- Shahyan Soltani <shahyan.soltani@amd.com>,
- Ruslan Vagner <rusya92266@gmail.com>,
- "Mario Limonciello (AMD)" <superm1@kernel.org>,
- Gustavo Padovan <gustavo.padovan@collabora.com>,
- Chris Wilson <chris@chris-wilson.co.uk>
-Cc: linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, amd-gfx@lists.freedesktop.org,
- stable@vger.kernel.org
-References: <20261201091712.716354-2-phasta@kernel.org>
- <20261201091712.716354-3-phasta@kernel.org>
-Content-Language: en-GB
-From: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-In-Reply-To: <20261201091712.716354-3-phasta@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DD1D1F00897;
+ Tue,  1 Dec 2026 10:57:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796122647;
+ bh=vuECktjKUEYynBtj3zm3eDG/+1ucGbvL9D758czQE2U=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=BVgBFYuFLCXqEqdmYWmFi7bB9TK5qpEZerBpm69jkpZyjSc3ly8z1bAfpterLidbm
+ /+hhgBex3Ew6L33SeFfln5OfHy5TpF+Tkh1UDrPlRtb2yz4Eub/oTsNS6iZetIejmw
+ IXPEAqXu89YrbTjjlASb0dDDvsH3E9v52j3oweVUolnY963y0j+1JGA4f3xOSrK/3A
+ qfq8CSB1JZ87z37gQHwqm+0GnGLzv37AdCx/LnpD6EVRM8W12zQRu07DP8oxCr0PBr
+ bCS9InDxyoGtJbAa3sr31D4uA3kdOwgE/ObC6okCBfeGVfwzXXLyt16lXZGtbPh4U3
+ G3r9ifen94CPw==
+Message-ID: <sashiko-outbox-243105@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC v2 2/4] drm/amdgpu: Cleanup on ring failure
+To: "Tvrtko Ursulin" <tvrtko.ursulin@igalia.com>, amd-gfx@lists.freedesktop.org
+In-Reply-To: <20261201103953.74817-3-tvrtko.ursulin@igalia.com>
+References: <20261201103953.74817-1-tvrtko.ursulin@igalia.com>
+ <20261201103953.74817-3-tvrtko.ursulin@igalia.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 01 Dec 2026 10:57:26 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -65,85 +46,154 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,HK_RANDOM_FROM,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] drm/amdgpu: fence array leak in
+  amdgpu_fence_driver_fini_ring()
+- [Medium] drm/amdgpu: invalid WB slot 0 free on fence init error in
+  amdgpu_ring_init()
+--
 
-On 01/12/2026 09:17, Philipp Stanner wrote:
-> fence timestamps can be written and read without any memory ordering
-> since, presumably, forever. This can cause real bugs for parties whose
-> algorithms depend on valid timestamp values.
-> 
-> The current misordering allows for the bit DMA_FENCE_FLAG_TIMESTAMP_BIT
-> to be read as true before the union containing the timestamp actually
-> gets the timestamp set. Thus, a reader could interpret the list-head in
-> the union as a timestamp value by accident.
-> 
-> So currently, both direct users of dma_fence_timestamp() and parties
-> that check the flag DMA_FENCE_FLAG_TIMESTAMP_BIT manually rely on UB,
-> which is especially likely to produce bugs on weakly ordered
-> architectures.
-> 
-> Fix the problem for now by adding appropriate memory barriers to ensure
-> ordering.
-> 
-> Cc: stable@vger.kernel.org
-> Fixes: 76250f2b743b ("dma-buf/fence: Avoid use of uninitialised timestamp")
-> Signed-off-by: Philipp Stanner <phasta@kernel.org>
-> ---
->   drivers/dma-buf/dma-fence.c | 9 +++++++++
->   include/linux/dma-fence.h   | 6 +++++-
->   2 files changed, 14 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/dma-buf/dma-fence.c b/drivers/dma-buf/dma-fence.c
-> index bd58688b81a7..ccb8258690f7 100644
-> --- a/drivers/dma-buf/dma-fence.c
-> +++ b/drivers/dma-buf/dma-fence.c
-> @@ -378,6 +378,15 @@ void dma_fence_signal_timestamp_locked(struct dma_fence *fence,
->   	list_replace(&fence->cb_list, &cb_list);
->   
->   	fence->timestamp = timestamp;
+commit 3860c6ba520690a3a97d15071c514291b18c54d5
+Author: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+
+drm/amdgpu: Cleanup on ring failure
+
+This commit exports amdgpu_fence_driver_fini_ring(), marks unallocated
+writeback slots as AMDGPU_RING_WB_INVALID, and calls amdgpu_ring_fini()
+on failure in amdgpu_ring_init().
+
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c b/drivers/gpu/drm/=
+amd/amdgpu/amdgpu_fence.c
+> index d0a6901532fd6..141bf5503755f 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c
+> @@ -577,31 +577,43 @@ void amdgpu_fence_driver_isr_toggle(struct amdgpu_d=
+evice *adev, bool stop)
+>  	}
+>  }
+> =20
+> -void amdgpu_fence_driver_sw_fini(struct amdgpu_device *adev)
+> +/**
+> + * amdgpu_fence_driver_fini_ring - fini the fence driver
+> + * for the requested ring.
+> + *
+> + * @ring: ring to fini the fence driver on
+> + *
+> + * Cleanup the fence driver for the requested ring (all asics).
+> + */
+> +void amdgpu_fence_driver_fini_ring(struct amdgpu_ring *ring)
+>  {
+> -	unsigned int i, j;
+> +	unsigned int i;
+> =20
+> -	for (i =3D 0; i < AMDGPU_MAX_RINGS; i++) {
+> -		struct amdgpu_ring *ring =3D adev->rings[i];
+> +	if (!ring || !ring->fence_drv.initialized)
+> +		return;
+> =20
+> -		if (!ring || !ring->fence_drv.initialized)
+> -			continue;
 > +	/*
-> +	 * TODO:
-> +	 * This is a (temporary?) fix to prevent misordering until we can
-> +	 * completely remove the TIMESTAMP bit.
-> +	 *
-> +	 * The counterpart of this barrier is the test_bit_acquire() in
-> +	 * dma_fence_timestamp().
+> +	 * Notice we check for sched.ops since there's some
+> +	 * override on the meaning of sched.ready by amdgpu.
+> +	 * The natural check would be sched.ready, which is
+> +	 * set as drm_sched_init() finishes...
 > +	 */
-> +	smp_mb__before_atomic();
->   	set_bit(DMA_FENCE_FLAG_TIMESTAMP_BIT, &fence->flags);
->   
->   	list_for_each_entry_safe(cur, tmp, &cb_list, node) {
-> diff --git a/include/linux/dma-fence.h b/include/linux/dma-fence.h
-> index 64330bf52561..fcfdf302f1d9 100644
-> --- a/include/linux/dma-fence.h
-> +++ b/include/linux/dma-fence.h
-> @@ -718,7 +718,11 @@ static inline ktime_t dma_fence_timestamp(struct dma_fence *fence)
->   	if (WARN_ON(!test_bit(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags)))
->   		return ktime_get();
->   
-> -	while (!test_bit(DMA_FENCE_FLAG_TIMESTAMP_BIT, &fence->flags))
-> +	/*
-> +	 * The test_bit_acquire() calls order against the
-> +	 * smp_mb__before_atomic() in dma_fence_signal_timestamp_locked().
-> +	 */
-> +	while (!test_bit_acquire(DMA_FENCE_FLAG_TIMESTAMP_BIT, &fence->flags))
->   		cpu_relax();
->   
->   	return fence->timestamp;
+> +	if (ring->sched.ops)
+> +		drm_sched_fini(&ring->sched);
+> =20
+> -		/*
+> -		 * Notice we check for sched.ops since there's some
+> -		 * override on the meaning of sched.ready by amdgpu.
+> -		 * The natural check would be sched.ready, which is
+> -		 * set as drm_sched_init() finishes...
+> -		 */
+> -		if (ring->sched.ops)
+> -			drm_sched_fini(&ring->sched);
+> -
+> -		for (j =3D 0; j <=3D ring->fence_drv.num_fences_mask; ++j)
+> -			dma_fence_put(ring->fence_drv.fences[j]);
+> -		kfree(ring->fence_drv.fences);
+> -		ring->fence_drv.fences =3D NULL;
+> -		ring->fence_drv.initialized =3D false;
+> -	}
+> +	for (i =3D 0; i <=3D ring->fence_drv.num_fences_mask; ++i)
+> +		dma_fence_put(ring->fence_drv.fences[i]);
+> +	kfree(ring->fence_drv.fences);
+> +	ring->fence_drv.fences =3D NULL;
+> +	ring->fence_drv.initialized =3D false;
+> +}
 
-LGTM.
+[Severity: Medium]
+Does checking ring->fence_drv.initialized here leak ring->fence_drv.fences?
 
-Reviewed-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+amdgpu_fence_driver_init_ring() allocates ring->fence_drv.fences with
+ring->fence_drv.initialized set to false, and initialized is only set to
+true later by amdgpu_fence_driver_start_ring() (which is never called for
+AMDGPU_RING_TYPE_CPER rings).  If any of the five amdgpu_wb_get() calls in
+amdgpu_ring_init() fails, or when a CPER ring is torn down,
+amdgpu_fence_driver_fini_ring() returns early without freeing
+ring->fence_drv.fences, and amdgpu_ring_fini() then clears
+ring->adev->rings[ring->idx] and ring->adev.
 
-Regards,
+[ ... ]
 
-Tvrtko
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c b/drivers/gpu/drm/a=
+md/amdgpu/amdgpu_ring.c
+> index 71cabb884ac20..2a2b4c39c2892 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
+> @@ -246,34 +246,40 @@ int amdgpu_ring_init(struct amdgpu_device *adev, st=
+ruct amdgpu_ring *ring,
+>  			return r;
+>  	}
+> =20
+> +	ring->rptr_offs =3D AMDGPU_RING_WB_INVALID;
+> +	ring->wptr_offs =3D AMDGPU_RING_WB_INVALID;
+> +	ring->fence_offs =3D AMDGPU_RING_WB_INVALID;
+> +	ring->trail_fence_offs =3D AMDGPU_RING_WB_INVALID;
+> +	ring->cond_exe_offs =3D AMDGPU_RING_WB_INVALID;
 
+[Severity: Medium]
+Can an error return from amdgpu_fence_driver_init_ring() right above this
+cause amdgpu_ring_fini() to free writeback slot 0 five times?
+
+Before calling amdgpu_fence_driver_init_ring(), amdgpu_ring_init() has
+already set ring->adev and adev->rings[ring->idx]:
+
+drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c:amdgpu_ring_init() {
+	if (ring->adev =3D=3D NULL) {
+		if (adev->num_rings >=3D AMDGPU_MAX_RINGS)
+			return -EINVAL;
+
+		ring->adev =3D adev;
+		...
+		ring->idx =3D adev->num_rings++;
+		adev->rings[ring->idx] =3D ring;
+
+		r =3D amdgpu_fence_driver_init_ring(ring);
+		if (r)
+			return r;
+	}
+}
+
+If amdgpu_fence_driver_init_ring() fails, the five writeback offsets are
+left at 0 rather than AMDGPU_RING_WB_INVALID, so a subsequent
+amdgpu_ring_fini() during teardown (for example via amdgpu_cper_fini())
+passes the ring->adev and adev->rings[ring->idx] check and calls
+amdgpu_wb_free(ring->adev, 0) for each of the five offsets.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201103953.7481=
+7-1-tvrtko.ursulin@igalia.com?part=3D2
