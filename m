@@ -2,124 +2,124 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8D65606A31A
-	for <amd-gfx@archiver.kernel.org>; Tue,  1 Dec 2026 06:17:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 244B2606A31A
+	for <amd-gfx@archiver.kernel.org>; Tue,  1 Dec 2026 06:17:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=ECKTK6T7
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=kg0VVO6Y
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6A6AB10E089;
-	Tue,  1 Dec 2026 06:17:07 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id B4EA010E926;
+	Tue,  1 Dec 2026 06:17:48 +0000 (UTC)
 Received: from BYAPR05CU005.outbound.protection.outlook.com
- (mail-westusazon11010033.outbound.protection.outlook.com [52.101.85.33])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7A7A610E3D1
- for <amd-gfx@lists.freedesktop.org>; Tue,  1 Dec 2026 06:17:01 +0000 (UTC)
+ (mail-westusazon11010001.outbound.protection.outlook.com [52.101.85.1])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3CF8410E586
+ for <amd-gfx@lists.freedesktop.org>; Tue,  1 Dec 2026 06:17:42 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ZJGbDuGD1LHLbLR09Gv8zVruDg4Ucwie2IrIzyKm5T2+z2SCXCtMNUaoxPTGC/1vELdfsDGFUjWVe0kVRW9dZPktujP3WwLzoNwGgH8VgqvuU47Zgd+TZbhgFpj7SzSlcwHgWtFyHxKdfcSoZ3w2RJchzFUynl2Io0QEdb6WrDUWr4nOgIwEpgglsuxBS2wHJRVYpVLq2nJRi34YNRXATJFbaUoruSrmFfKx3+6Z1KxGe6YCDH9w1CBvxSlJLPr9mye5zBtpN2SzZ/tbKnnhJq1Fr8RzOzHI2D7qMiTjRwa/Rojnccp8/duZ8yJcHCIAld68JDrCJXX2MH/jUkENig==
+ b=mx7L0hVop4O4aloZ1vDn91fAc2m7bh8lv13PuXQjGQs3tsAmTQtiCUD1L91GhtRMJpb7+ZalW47TiCeObjE3yYosQIZcxKbR0Y+CQL/BxkJhDBHn7o6TtpgmrhFadG/l1CAm0V7MlSoKjsYC5SdhYtg0miaj0e9u7a91JuuTB3floQur4AWAf8U45t2/C/dxsUm5+FDQKKcLZpPzc68vPFFF9dE2zMsiPdNIB+LK3WtYFvwZt+AZStaxzsby57QG2tIBCLBiFvcKRnTfjCxJ16rMeURORQlLpPez1GuDMVltaABN3Zp+L6gp5XgciXgWsc7Mp/ZJgfpuTGfGxFNgOA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=uY6FwSJGJJ4bZUsf/HVBQhP+RAhAtWcE8dWfOKMxEAg=;
- b=gwFKdUgH075HLtX+GPNQTSTByUZ2plG5p1CDLX1JNVDs+MwcIrAsLc6teZgiYmlKvzSUAcQ4n7WJPYQbM+WY0QToWocjsPG2Io0LyA55vviSXQNidF8S5ueUgNQ6jmbJntczXj4cdhupL7zqcSsbRFcM/lCXwjNSSEiAFYxB9IPipv0SwRwIGKhTFo42JFP+Pea5nlhK4u3bI3B5QxTp2ORBM1qhIFXPakl4PCGujnz6pUSJwhJKTlIrMHXHn6DZ/3Mafb4+3NrPSHvPy0jH2ohV36GNlCgGrqxqGc8VYAYjlTi1dEh8AGNenIPPgMaryKtJ1eNoOCylx2TbbxO/NQ==
+ bh=4NEvFvy8bS7MPaM+IYj53fhGvVLBy3Kpognp+9vBGz0=;
+ b=zLKcbPMr/vE/RZr6Mf2dzCBsV5cpepgBbfjlp7qzXBouCDlyEHCJtr4NRU7S6vegU5v12cJL41ngFGHF/2zVS5zewlz0ADl4Lysn7mYyxA6E7Nk7nfORkDJlVyOox6bKoEddSxGkmWW/PBgJ6xoomIm2jiFMNFZkquoMDKzm+JOLpsFHRN8FsrpXabaIXDJ5Tfxbj1i3AC9dCCn4LAVkhaWzgc/z7XV5rvHpS1hEXxgm9wKFY2SVYK7D17Vy60ShpeRK7if3LLsp8lwfuzIXMsCAXLqS2mG3F8f4d1UkWZlq9HtF7i/gNx45L0WatD0XXGuSc5WKORmx+Cx84wVbSA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
  header.d=amd.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=uY6FwSJGJJ4bZUsf/HVBQhP+RAhAtWcE8dWfOKMxEAg=;
- b=ECKTK6T7ImcS05kNRrw0eIgEA7O8PLiumfPXw6lN8ZJCs15f31Zjf4ywSzmpx+DbakU3S7a6cCYMHgxzBwtnRw4dH7FKvX3ooAOA1Gyer7eVvaX0xtymoIAR3fSoDM8ix/qroL4NSd6OoV2Z5wgonCE9HYvbT14q9bYMeilGtHo=
+ bh=4NEvFvy8bS7MPaM+IYj53fhGvVLBy3Kpognp+9vBGz0=;
+ b=kg0VVO6YZmsULZID130wpmZSxwyFtaeS5EbbZijoQKFM2YT2p5DXa/DcwroxSt53+kl/0j8zLn1oGlrqP5T1baGVEkc71w0jZ28rLyx6n3NZw+lMO05ipAoA2aQIQh0m9VpQyV4/yCLcrm46SfgxDKAjbIf4gjKDRzlMEpp9Emk=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=amd.com;
 Received: from CY8PR12MB7170.namprd12.prod.outlook.com (2603:10b6:930:5a::18)
- by MN6PR12MB8471.namprd12.prod.outlook.com (2603:10b6:208:473::19)
+ by PH8PR12MB6818.namprd12.prod.outlook.com (2603:10b6:510:1c9::11)
  with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.7; Tue, 1 Dec 2026
- 06:16:58 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Tue, 1 Dec
+ 2026 06:17:39 +0000
 Received: from CY8PR12MB7170.namprd12.prod.outlook.com
  ([fe80::7565:bdd3:383a:de5f]) by CY8PR12MB7170.namprd12.prod.outlook.com
  ([fe80::7565:bdd3:383a:de5f%3]) with mapi id 15.21.0662.007; Tue, 1 Dec 2026
- 06:16:58 +0000
-Message-ID: <28cfc0bd-3a5c-47bf-b183-6ccd175ce68d@amd.com>
-Date: Tue, 1 Dec 2026 14:16:51 +0800
+ 06:17:38 +0000
+Message-ID: <1c16d4dc-e69b-4532-b83d-e6610f0494fd@amd.com>
+Date: Tue, 1 Dec 2026 14:17:30 +0800
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 7/9] drm/amdgpu: split amdgpu_vm_update_range v3
+Subject: Re: [PATCH 8/9] drm/amdgpu: fix the HMM range handling for KFD SVM v2
 To: christian.koenig@amd.com
 Cc: amd-gfx@lists.freedesktop.org, natalie.vock@gmx.de,
  Alexander.Deucher@amd.com, Felix.Kuehling@amd.com, Philip.Yang@amd.com,
  timur.kristof@gmail.com, cascardo@igalia.com, tvrtko.ursulin@igalia.com
 References: <20260928151041.1857-1-christian.koenig@amd.com>
- <20260928151041.1857-7-christian.koenig@amd.com>
+ <20260928151041.1857-8-christian.koenig@amd.com>
 Content-Language: en-US
 From: "Huang, Honglei" <honghuan@amd.com>
-In-Reply-To: <20260928151041.1857-7-christian.koenig@amd.com>
+In-Reply-To: <20260928151041.1857-8-christian.koenig@amd.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: TPYP295CA0021.TWNP295.PROD.OUTLOOK.COM
- (2603:1096:7d0:a::11) To CY8PR12MB7170.namprd12.prod.outlook.com
+X-ClientProxiedBy: TPYP295CA0027.TWNP295.PROD.OUTLOOK.COM
+ (2603:1096:7d0:a::12) To CY8PR12MB7170.namprd12.prod.outlook.com
  (2603:10b6:930:5a::18)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY8PR12MB7170:EE_|MN6PR12MB8471:EE_
-X-MS-Office365-Filtering-Correlation-Id: d2dcc600-5e44-4361-8217-08df4f72b495
+X-MS-TrafficTypeDiagnostic: CY8PR12MB7170:EE_|PH8PR12MB6818:EE_
+X-MS-Office365-Filtering-Correlation-Id: 75cf957d-d08b-4b76-9daa-08df4f72cc51
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|376014|23010399003|1800799024|261022105027099003|261022075727099003|261102123227099003|56012099006|11063799006|10067099003|261026140227099003|260925022911599003|260925021911599003|260925021311599003|261026121527099003|261021123027099003|261028144727099003|261021121427099003|18002099003|261009223027099003|22082099003|6133799003|4143699003|3023799007;
-X-Microsoft-Antispam-Message-Info: Ra9Zr7gPBwCsvj/omfLOgsVSzXK71FroZg1kgmxPzUBYZ1MZWxEBkHPsFgjti7OuLD1Zqf9NfI4uajU0f4acpJSiI4FXceR4w6JrLiBk2wX39mDpXD7Hi4h2B3K5G/lzaEIKoqAzgNW2EzVzrieIEmf/2xguuJ2B8xsyHsUfYRIotSpAE3FZjEDXZ0Ygu95oOMyMexbTchaRHCRAxNYvbC2sPdCRJT1rt9mt0lHtvHhVEqvQ4TDs4y4D9Ij8ML56XbHtjEOsRNEmM8hYP354G+HEnnzB3V/AJkAKByoz92zRkNef8j/oRm+pbYuhp3kxscyH0b+qQr6kUR9lY/caM+D6I7nMU87T12lyz0JMJlEl49Tusu5MSWBCVPZqIS+euiBpm5MCcin3zMM9kfdWtHaABXj7y3PNa7tnj9VUiFEtv1+/HJhsabzDaQh2i+KuA4FuzAmyLED9geb5NyrFYGdZHyse61Db1CugHobgeKX39DpwX9e3yv1FG0ZNDTXnoHg0wKu/YMHXpBrl67MVnxNLsBJ84sQ6yXTTU0oo0I+N9vFhX3/shq7URqw5j0cuEH6deOdGWIM783KdK4AatyZPO3Mli9hEb9kpQwGsdLj85N2KJGUWNrZjqwdJZnluW4DmPRVV/g5oQcE+HkGcFq99d3H/Y8jCCpXzOkBVPv8=
+ ARA:13230040|376014|366016|23010399003|1800799024|10067099003|56012099006|260925021311599003|260925022911599003|4143699003|261022105027099003|11063799006|260925021911599003|261009223027099003|261021121427099003|261102123227099003|261021123027099003|261026140227099003|261028144727099003|261026121527099003|22082099003|18002099003|3023799007;
+X-Microsoft-Antispam-Message-Info: /aP2U/2FK1MtaCfUFMnNnsubsfmU/Gpi0XXHC+8Bk0WjuRZkk4waWUPXrUDNhlYyOWF7Q4lP45arfJmR8fYFG5vKHahxoqKamgPSDFktIkpFF8GEGoaMMgbrEm59d7NQSAeHTRWMGunefWxX4MP+macKK7gDAtofhqbUSZrEJ65jStOzjmiZppnniuo1TTrrMNe6CRjbVKGtfYfiWfv00Q3t27LvF6BcsVR5FEAVHoHawpvW3X9IFTvxU9c+GuWHChN/0hZXen+EE3UumT5r6STam98w2TEgxJfbqxRdbXBEZtXF7Y5wS8s5p5ej/h6cg7nUJPwd60pkeK1W2/kEmcSjWGUPJtGuLPcWFxPL3zhBdio02luZh3KBjstPDAmtoef/2kHCimBRhKUpSDq9g1tNXnXBLBu4bJvDB/WT/vCp9DjeUfRt7VHkwOcwVK75AtfEfiGBCsy6bt+fOaR/YOKCx5cBb6Zg6deu9NiOtc9vI2eeXwsCaM680cLst1Liq2vE7TtbyM20FALyL6zXIA2js2E0qMKiRK6iQrlyRPpT7lSk7zFspu9zx9wB27768xgwvCymvcXsWZAA/m85VT+H32syaZ0xxmOGiJgEHo1ssiW40PMz3Cpt/gNtFPauGO5tb3rRG1AK2oLwqMLpOPSPMHUP2PHs+/6tmFM3xng=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:CY8PR12MB7170.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(376014)(23010399003)(1800799024)(261022105027099003)(261022075727099003)(261102123227099003)(56012099006)(11063799006)(10067099003)(261026140227099003)(260925022911599003)(260925021911599003)(260925021311599003)(261026121527099003)(261021123027099003)(261028144727099003)(261021121427099003)(18002099003)(261009223027099003)(22082099003)(6133799003)(4143699003)(3023799007);
+ SFS:(13230040)(376014)(366016)(23010399003)(1800799024)(10067099003)(56012099006)(260925021311599003)(260925022911599003)(4143699003)(261022105027099003)(11063799006)(260925021911599003)(261009223027099003)(261021121427099003)(261102123227099003)(261021123027099003)(261026140227099003)(261028144727099003)(261026121527099003)(22082099003)(18002099003)(3023799007);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?VEpzbVZqdzREZUN5V2lvbURRY0VJMFRrK1hQdmVkY1RhNjVsTTA1VWdZdzFH?=
- =?utf-8?B?L3JGeTgrOVJlQ2Z1TzZwcHFER0dXYkNVRmIwRlZ0NGVkakRUeC8rem1pNFVW?=
- =?utf-8?B?QzB1aldod3l4QVArdzRkKzFpNEo2UktEZE1vWVRHZWJUSG5LbmFINXI4bVQ3?=
- =?utf-8?B?a0NEbW5wT2pxYUxIYjFJcytMRW9GMlNIQ0tXU1pqNVRVRHlLeDhaZ3A0aDc4?=
- =?utf-8?B?THpVaC8wNjF0VzJxczdyWDE3MFlUSmVLNlZBK2ZDSC9IdHA2aGhOQnNhejQv?=
- =?utf-8?B?OUo1L0RyeXJqMXBURW9BOC95eWhZdXcyR3Z1bGJOMUxmNS9obmNpeEc4RlBW?=
- =?utf-8?B?aSt0STRsRDVyc3krd2g0UjdJL1BFK3hGZFltbnREc2Z2N21MakhJbTBHYXJZ?=
- =?utf-8?B?UEFJL3dWenpBa1hnckUrNTBPMWRvdlkrT243TklsMkttbzZ4QUQ5UzJjQ1pn?=
- =?utf-8?B?dFJDeWtRTTRQNkxPZEtGaVVHYUxxTEVpUEdCZTVJV0JGME40STNvOUpXbk1Q?=
- =?utf-8?B?U0lub2lVMTRseFR4dnVUekgyMHVJcDU1UU1zK1J1dnNLU1FhMmFCMkwrZmg0?=
- =?utf-8?B?dkd3OE8yaHhKSmVVU01VMWhuZENiaUl4bWNUYldUWS96QTdUVFVsajFRcFRt?=
- =?utf-8?B?K0MxM2ZzWnBCMExlUXQvZVlYNWdJckFiZVIrb2tJRi9xRkFpR2w4VGlLbVZx?=
- =?utf-8?B?b295b1Q1c1BTZEI0V0xWUmlOald4WEtmNWMrMWd0MmZRZ0lmTmpIemdiVVIz?=
- =?utf-8?B?dHNyRWxoSlJFeFFtYjBLRVZTSC9NSzI3QkpPeU5kYk05QnBNWERJOXM0b3Fp?=
- =?utf-8?B?aStoVkcxTFJOQmNDVjNSb3BWaytZSkduQ3pnbkFxeWJWMzZnYm1JQ1Vlb2Jn?=
- =?utf-8?B?Z0hId0JWd1FkZkxNRHNGUjUwZ0ZjeUQxMTlNTVVaS2lHWEZjQXVnVHozVExE?=
- =?utf-8?B?MjlKbGo5UnQyb3VFem9ZU05ldGxGVkhuYmdlSE9lUFk4YXpMS01YS1JBOHg4?=
- =?utf-8?B?TWZhU0FNZkpEM1NrODFMU2tNcVV6RXZqbDlLcTl1b21VK3hQNDdkMnZwODRj?=
- =?utf-8?B?MDkvY0pqQUIxUGtBTldmQldrM3JXMldQNHlNbERjT2IxYUFrSFBTSFRMbkJY?=
- =?utf-8?B?U2NkcVRaa0U0bnE3UW1HQmZybWpoWDhiSTBNZEE4ZmNTbXNvNktzajZ4WTgy?=
- =?utf-8?B?N3drWTBXS3BsT0NIS01zVGU3WlJGYUNwbDVTY1Qvc1puUjZITnhSZ2RUT2xB?=
- =?utf-8?B?WjR1QTNiSWtqalJxdFlPbVg1d0p4RXJxT3prc1dWbDBSdnd6NFV0Q0hPVGgz?=
- =?utf-8?B?K2l5Y1hJcUJ6K1BoTUxEQ1JRNHVrNG5vejBhdW9yc3I4K3BWQUdmOXAweE9Y?=
- =?utf-8?B?UURlbElJT28rUHJxcFo2clNtMUxpRU1BOEtNUE9jNUpzYzZzR3hhaUl1dU1I?=
- =?utf-8?B?aWlMWnFxempNWGtmMTkwcWs4S3ZlQkRlYkUvR1hpTGJQN3J2RzFsVjEzSjZG?=
- =?utf-8?B?TW1qM0YrRlB4S3ducTJUSU80Q3gxNkdHR2trZ2RkWUt2TWdzSktWSWM1QTJJ?=
- =?utf-8?B?TUhiNERxT2l1S1pqOHc0SHd0WVhrZTVHY2pLSUpydmY1K01aMGJBUGpvY2pu?=
- =?utf-8?B?R21NQkoyQ1V6TFVGcEY3MUl5TTRNa3pSVXJES252UzBoOTNSdEhMYUNPVU9M?=
- =?utf-8?B?YVpJdWpNTHhta1ErUUE2WHpDL2xTenZCVmVHelltVHNpd3h5NnhCTDgxV0dT?=
- =?utf-8?B?bXM3bWZiNFlQMTZPSEYzSjB3MlpCQ2F4ZHFRelNTZm1pSFdld2pjdzUvaTFL?=
- =?utf-8?B?UExhK1lma0tRZjIveFh0d2daUE5lcFhKMWNwT0gvd3Z2V05FTk9LSERXSEc3?=
- =?utf-8?B?Y0tyRkk0cm8wN2QwVGZEdnp5Z3E4T3FCTGpGbk1nOHFRRW5KcUZGdDBDS1Zm?=
- =?utf-8?B?WGIzZFZxb0FIcmgvSUlBTEFVazZUUG1IVDllQlo0OWtabmJ0L2Y4ajlMemt0?=
- =?utf-8?B?UGlwcU9Ja1o2ZGVjUFRsWGhDbkZzVXZvVGFPQjNhdVkrek9iUk5UR3RDVWtY?=
- =?utf-8?B?R1RwajNBazk3aFVNZzdaQVpiZWw3QnluZ01iay81eW1tejdEY2ZjNXBaK3RH?=
- =?utf-8?B?MGxwMnZPWlBiUzVldkdIQUJOaERyL1FFRDJYaVVGMjZPUm5EclFmK3RPSGU2?=
- =?utf-8?B?TFdCTURISG5FSHRTQ2lFWGJZdW1xSXlVUmFrZC96R2I2Mk5MdW5XaHZ0dVJx?=
- =?utf-8?B?cFZpa3MweitlRVpJdVN5bUlDQmgxZEFhMnpOb0NpVkJSNCtvVC9DWk1HZ2Nj?=
- =?utf-8?B?QlZ3eHMxczlTbWFEV2t0TkZ1Z09Lc2Fja2tyWnR2bDhyc2wxNkNOZz09?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?OFlFc0ptZy9aMlFDZzdvU0VLRk1UK2NNVXY2ZFhyOXdTRWIyNmJzdUtxVllk?=
+ =?utf-8?B?K2Y3VTBHS0JVb2F1ZEROT2NVbW9rTnY3OFJ0RDB6Sm5ZTU9la1RuZjFvTmo1?=
+ =?utf-8?B?MlpkTEltYUFXMVMxNGVwOHJ6MWZIVzZGMmNOeldET3NvTHNxaXNPcGxQTlp3?=
+ =?utf-8?B?a0NiN3VDcCtJeUFKRjVnR29rYy9hNHEzclRPNkpaUk5QUzJrejh1ZHk1L3RS?=
+ =?utf-8?B?OXB1ZGJuTjIwMGdpc2dXb2Z0b3Mxam03cDF1VzVHcGlwOEJlWDZncExkNkQx?=
+ =?utf-8?B?NWIrTDhkK1QrL2h3b2ljRU1vMWpmYU91RzQ0TEVSNUVmVi9BczNHbkp5RUJj?=
+ =?utf-8?B?Uys4SjhZUitGTVRpYUdadTdYSjNoekZhMkNxWkpJeHdWZ0t4bWJkVzRJQzZ0?=
+ =?utf-8?B?R3JJZE80TllGVS9tbWFRcGdMRWNKcDYyaC9LZ1B2VlVSZVpEbm55WDkrRWVQ?=
+ =?utf-8?B?NmliNWNMT1QrdmJzdHYrMUNuL1dkaGt4UW5tTGxXM0dBT1R1aEhpcjg0R2hq?=
+ =?utf-8?B?M21PUUs3bEc5QzFRdGFMM0FhS3NHS29iUTBaQlFQMlZqbUdPZi9lWEFTQXBY?=
+ =?utf-8?B?YWpOTzFoTmVGaGVwMU9TTGgrTmV6MmR4RGxxT0Z3QXMzWUw4b01BY3kxblZk?=
+ =?utf-8?B?cW9VVjJFNlhzbFJqY1ZjZkJEN2M3RUhaaXE4Ymt0VmhOYXdJaEQ0TWhHUitI?=
+ =?utf-8?B?U0t6WHBBUkE3MjY0anYrSmh1OW9pYlQzK3pheDZkTDJUWFBEREQzM29uTUNY?=
+ =?utf-8?B?SDBjL21RRmNiVGxlYU4rQTZQVDRPMEtNekZEaWl1bzF5amIwc2lNU1o0R0o2?=
+ =?utf-8?B?RFhQK1BOdjZXaHdLN0JwRkJDQ1lYNUEzRlpRTklXRTFoTkgyc1NsekxQSG9D?=
+ =?utf-8?B?UnJPVThNVGREZ3g4cG5GekJZb3l4aWZDUzFsRXpLQ3BwSG9FcEdaZHYwSnJm?=
+ =?utf-8?B?alZpT2ZmUEc0WndTZGpCeng5bzJuR0NmeTJ5NjJHcUllOVpuczRTMndPSWpE?=
+ =?utf-8?B?U05pRk5XWW9WYTZSZ1FZbHh0TVJOSENNNkMyZkxIQVo2ZEVMaHg0RXA4R3h5?=
+ =?utf-8?B?eFdkaTVHMWFMYmFBZGM3N1cyakpEa1RCTGtFanRPc3BwQjBjZG9nOGhmN2kr?=
+ =?utf-8?B?SC9vVDB0RkhjcHR0T0hIS1dkekMvbjFBOXdGL0d0eExHQjZwSW4yZ1dMUmkv?=
+ =?utf-8?B?cHBiZk5tSm9Hb253bXZVZkIzMHd6Si9Xb250d0RabGZ0VXlEcWVMcE9pZzhJ?=
+ =?utf-8?B?MityejNkRkpGU3pTcjhFbVJtYVFES0hCMWFMQWU5SzRLWjJ5WFpqVEpQYUUw?=
+ =?utf-8?B?SXByS0dLUS9Scllicm1mTkRNK3J2Uzl0WENnbjc4RzZvaTFxSVpVb1hSeGdt?=
+ =?utf-8?B?U0dNKzRJcmswYlpXRzJRd014QXJHZ3kwSTJwYVNIb2ozbWtNQnZ1akpRNnpM?=
+ =?utf-8?B?dUZuTGw0RER0aHEwWGdrZ2NXa2RKU0R2TG5FV1YxNHJvc0daN04yUzBxSnYr?=
+ =?utf-8?B?N1BjZGZMR1hka1lna0ZvVDV2RldoMWNjTVVrbHRHUTg2NVNNM0YycjZ0bUc1?=
+ =?utf-8?B?RjdJZ3FqSVRHYmZFMkFYK21QNG00NEMzVGUyVWl6eFR1NnhjUmtlS2VhbDc1?=
+ =?utf-8?B?V1VKdmpjbk9ReDBvNmh1ZU45MTVtV2wwNGEzaUpLalFaZ1RrZ0VTRWZ4TzJv?=
+ =?utf-8?B?eGI2T2VqQThaTWQyeFEzaml6Njc2UDczekJIZUFsODVsTm1NbC82SkMzSEd4?=
+ =?utf-8?B?OEVJd0xuSHNDcCs5ai84Q2tDYnltY2p0VExtSitjeGdTaS82RFNQN3dVcDls?=
+ =?utf-8?B?Z2hZenZRUzdBK0JaWkh3QS96ZnorbTVmaFB3QVZ3M0VXQkJpZ2NsT0U0RGFx?=
+ =?utf-8?B?c2Z1U28zT1l1Sk5WMmVGSnBkRm9JL0ZFRXFsTld6ZityN2lJSFlYSTAreFlT?=
+ =?utf-8?B?TGxBc01WVDM0ODhqSTJydnZ6dlE0S053NS9uejFMVFNWYnduaEdrbU1LTmxD?=
+ =?utf-8?B?d1FMcHRHcitVMWx4T1FTT2dVQkdOL3dSTmZXdXRtTHg1SnlvKzBNcnBxVUNp?=
+ =?utf-8?B?bStJZEk4dDljdzJLa1JoWGxWNDA2M1BQeUpYODE0SzFVQTFtSUJhVGxCSUp1?=
+ =?utf-8?B?UFUzZWJVV0V4WmFzMEJaUytmRmxVUkxiUExzWFlpaXkrY1NTNXVEVHh2QmlE?=
+ =?utf-8?B?VCs4S004R202SVVLZlc2K2M2K1JxZFE2Y1laT3IrUW04YytDRjFwZGtGVmhG?=
+ =?utf-8?B?eTNBb200Z1JqbjB2L1hrUDBqRmp5S20xVDVIQ0IzWWwyWkVtMmZSU3EvdGow?=
+ =?utf-8?B?M2tLZTNVMXdKaVdFZ21YejNoQm4zVlBZLyt3WXMyd0xWSDdpOXFIZz09?=
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: d2dcc600-5e44-4361-8217-08df4f72b495
+X-MS-Exchange-CrossTenant-Network-Message-Id: 75cf957d-d08b-4b76-9daa-08df4f72cc51
 X-MS-Exchange-CrossTenant-AuthSource: CY8PR12MB7170.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 06:16:58.6485 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 06:17:38.7055 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: mxzoUNrX9Uq7m1hDfr9nH7PDmXrdlUaDoQS8CeqV1Z2LYg2oGTDhPq6ch3cfverlc0qLXjLHfSkgEF0epCafrw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN6PR12MB8471
+X-MS-Exchange-CrossTenant-UserPrincipalName: tBPan0/lqh0yTunawOb9c02p1ZMqLnhFWl8loZgXceln2E4Lm57nGRHlbzxBqVLmeY3yqjDOtNaBW36vP7ef1Q==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR12MB6818
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -141,501 +141,264 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 
 On 9/28/2026 11:10 PM, Christian König wrote:
-> Split amdgpu_vm_update_range into two functions.
+> It's mandatory that we have this check inside the VM handling or
+> otherwise page table allocation and filling PTEs doesn't work correctly.
 > 
-> amdgpu_vm_map_range() is for mapping PTEs into a range and updates
-> which can be done while holding the VM lock.
+> This allows to remove the buggy SVM range lock, but that's not part of
+> this patch set.
 > 
-> amdgpu_vm_unmap_range() is for unmapping PTEs without holding the VM
-> lock in MMU notifiers.
+> Only compile tested!
 > 
-> v2: add unlocked parameter and drop flags
-> v3: use correct clear flags
+> v2: fix broken compile after ualink merge
 > 
 > Signed-off-by: Christian König <christian.koenig@amd.com>
 > ---
->   drivers/gpu/drm/amd/amdgpu/amdgpu_job.h       |   3 +-
->   drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c    |  50 ++++----
->   drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c        | 117 +++++++++++++++---
->   drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h        |  16 ++-
->   .../gpu/drm/amd/amdgpu/amdgpu_vm_internal.h   |   3 +
->   drivers/gpu/drm/amd/amdgpu/amdgpu_vm_pt.c     |  40 ++----
->   drivers/gpu/drm/amd/amdkfd/kfd_svm.c          |  17 ++-
->   7 files changed, 157 insertions(+), 89 deletions(-)
+>   drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c    | 13 ++++----
+>   drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c        | 10 ++++--
+>   drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h        |  4 ++-
+>   .../gpu/drm/amd/amdgpu/amdgpu_vm_internal.h   | 10 ++++++
+>   drivers/gpu/drm/amd/amdkfd/kfd_svm.c          | 32 ++++++++-----------
+>   5 files changed, 41 insertions(+), 28 deletions(-)
 > 
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_job.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_job.h
-> index ae569b4497f6a..d4a4e51f3b1da 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_job.h
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_job.h
-> @@ -47,7 +47,7 @@ enum amdgpu_ib_pool_type;
->   /* Internal kernel job ids. (decreasing values, starting from U64_MAX). */
->   #define AMDGPU_KERNEL_JOB_ID_VM_UPDATE              (18446744073709551615ULL)
->   #define AMDGPU_KERNEL_JOB_ID_VM_UPDATE_PDES         (18446744073709551614ULL)
-> -#define AMDGPU_KERNEL_JOB_ID_VM_UPDATE_RANGE        (18446744073709551613ULL)
-> +#define AMDGPU_KERNEL_JOB_ID_VM_MAP_RANGE           (18446744073709551613ULL)
->   #define AMDGPU_KERNEL_JOB_ID_VM_PT_CLEAR            (18446744073709551612ULL)
->   #define AMDGPU_KERNEL_JOB_ID_TTM_MAP_BUFFER         (18446744073709551611ULL)
->   #define AMDGPU_KERNEL_JOB_ID_TTM_ACCESS_MEMORY_SDMA (18446744073709551610ULL)
-> @@ -63,6 +63,7 @@ enum amdgpu_ib_pool_type;
->   #define AMDGPU_KERNEL_JOB_ID_SDMA_RING_TEST         (18446744073709551600ULL)
->   #define AMDGPU_KERNEL_JOB_ID_VPE_RING_TEST          (18446744073709551599ULL)
->   #define AMDGPU_KERNEL_JOB_ID_RUN_SHADER             (18446744073709551598ULL)
-> +#define AMDGPU_KERNEL_JOB_ID_VM_UNMAP_RANGE         (18446744073709551597ULL)
->   
->   struct amdgpu_job {
->   	struct drm_sched_job    base;
 > diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c
-> index 899153716b7ef..b7975c77b1fe2 100644
+> index b7975c77b1fe2..c1bb74cb45eda 100644
 > --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c
 > +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c
-> @@ -2056,9 +2056,9 @@ static int amdgpu_ualink_unmap_npa_addr(struct amdgpu_device *adev,
->   		return r;
->   	}
+> @@ -2058,7 +2058,7 @@ static int amdgpu_ualink_unmap_npa_addr(struct amdgpu_device *adev,
 >   
-> -	r = amdgpu_vm_update_range(adev, vm, false, true, false, NULL, npa_addr,
-> -				   npa_addr + size - 1, pte_value, 0, 0, NULL,
-> -				   NULL, &vm->last_update);
-> +	r = amdgpu_vm_map_range(adev, vm, true, false, NULL, npa_addr,
-> +				npa_addr + size - 1, pte_value, 0, 0, NULL,
-> +				NULL, &vm->last_update);
+>   	r = amdgpu_vm_map_range(adev, vm, true, false, NULL, npa_addr,
+>   				npa_addr + size - 1, pte_value, 0, 0, NULL,
+> -				NULL, &vm->last_update);
+> +				NULL, NULL, &vm->last_update);
 >   	if (r) {
 >   		dev_err(adev->dev,
 >   			"Failed to unmap NPA addr (%llx) from NPA VM\n", npa_addr);
-> @@ -2108,10 +2108,10 @@ static int amdgpu_ualink_map_npa_addr(struct amdgpu_device *adev, u64 npa_addr,
->   		return r;
->   	}
->   
-> -	r = amdgpu_vm_update_range(adev, vm, false, true, false, NULL, npa_addr,
-> -				   npa_addr + size - 1, pte_flags, offset,
-> -				   adev->vm_manager.vram_base_offset,
-> -				   bo->tbo.resource, NULL, &vm->last_update);
-> +	r = amdgpu_vm_map_range(adev, vm, true, false, NULL, npa_addr,
-> +				npa_addr + size - 1, pte_flags, offset,
-> +				adev->vm_manager.vram_base_offset,
-> +				bo->tbo.resource, NULL, &vm->last_update);
+> @@ -2111,7 +2111,7 @@ static int amdgpu_ualink_map_npa_addr(struct amdgpu_device *adev, u64 npa_addr,
+>   	r = amdgpu_vm_map_range(adev, vm, true, false, NULL, npa_addr,
+>   				npa_addr + size - 1, pte_flags, offset,
+>   				adev->vm_manager.vram_base_offset,
+> -				bo->tbo.resource, NULL, &vm->last_update);
+> +				bo->tbo.resource, NULL, NULL, &vm->last_update);
 >   	if (r) {
 >   		dev_warn(adev->dev,
 >   			"Failed to map NPA addr (%llx) into NPA VM\n", npa_addr);
-> @@ -2645,12 +2645,12 @@ static void amdgpu_ualink_force_retry_rpcs(struct amdgpu_device *adev,
->   			"RETRY-RPC: setting PTE.X=1 for NPA:%llx remote:%u pte:0x%llx\n",
->   			npa_addr, remote_acc_id, pte_flags);
->   
-> -		r = amdgpu_vm_update_range(adev, vm, false, true, false, NULL,
-> -					   npa_addr, npa_addr + size - 1,
-> -					   pte_flags, 0,
-> -					   adev->vm_manager.vram_base_offset,
-> -					   bo->tbo.resource, NULL,
-> -					   &vm->last_update);
-> +		r = amdgpu_vm_map_range(adev, vm, true, false, NULL,
-> +					npa_addr, npa_addr + size - 1,
-> +					pte_flags, 0,
-> +					adev->vm_manager.vram_base_offset,
-> +					bo->tbo.resource, NULL,
-> +					&vm->last_update);
+> @@ -2649,7 +2649,7 @@ static void amdgpu_ualink_force_retry_rpcs(struct amdgpu_device *adev,
+>   					npa_addr, npa_addr + size - 1,
+>   					pte_flags, 0,
+>   					adev->vm_manager.vram_base_offset,
+> -					bo->tbo.resource, NULL,
+> +					bo->tbo.resource, NULL, NULL,
+>   					&vm->last_update);
 >   
 >   		if (r)
->   			dev_warn(adev->dev,
-> @@ -2783,10 +2783,10 @@ static void amdgpu_ualink_unmap_all_npa_addr(struct amdgpu_device *adev,
->   			npa_addr, exp_xa_node->handle.handle_hi, exp_xa_node->handle.handle_lo,
->   			remote_acc_id, pte_value);
+> @@ -2785,7 +2785,7 @@ static void amdgpu_ualink_unmap_all_npa_addr(struct amdgpu_device *adev,
 >   
-> -		r = amdgpu_vm_update_range(adev, vm, false, true, false, NULL,
-> -					   npa_addr, npa_addr + size - 1,
-> -					   pte_value, 0, 0, NULL, NULL,
-> -					   &vm->last_update);
-> +		r = amdgpu_vm_map_range(adev, vm, true, false, NULL,
-> +					npa_addr, npa_addr + size - 1,
-> +					pte_value, 0, 0, NULL, NULL,
-> +					&vm->last_update);
+>   		r = amdgpu_vm_map_range(adev, vm, true, false, NULL,
+>   					npa_addr, npa_addr + size - 1,
+> -					pte_value, 0, 0, NULL, NULL,
+> +					pte_value, 0, 0, NULL, NULL, NULL,
+>   					&vm->last_update);
 >   
 >   		if (r)
->   			dev_err(adev->dev,
-> @@ -4569,10 +4569,10 @@ static int amdgpu_ualink_npa_vm_map_range(struct amdgpu_device *adev, struct amd
->   		offset, size_in_pages << AMDGPU_GPU_PAGE_SHIFT, pte_flags,
->   		npa_in_pages << AMDGPU_GPU_PAGE_SHIFT);
->   
-> -	r = amdgpu_vm_update_range(adev, npa_vm, false, true, false, NULL,
-> -				   npa_in_pages, npa_in_pages + size_in_pages - 1,
-> -				   pte_flags, offset, adev->vm_manager.vram_base_offset,
-> -				   bo->tbo.resource, NULL, &npa_vm->last_update);
-> +	r = amdgpu_vm_map_range(adev, npa_vm, true, false, NULL,
-> +				npa_in_pages, npa_in_pages + size_in_pages - 1,
-> +				pte_flags, offset, adev->vm_manager.vram_base_offset,
-> +				bo->tbo.resource, NULL, &npa_vm->last_update);
+> @@ -4572,7 +4572,8 @@ static int amdgpu_ualink_npa_vm_map_range(struct amdgpu_device *adev, struct amd
+>   	r = amdgpu_vm_map_range(adev, npa_vm, true, false, NULL,
+>   				npa_in_pages, npa_in_pages + size_in_pages - 1,
+>   				pte_flags, offset, adev->vm_manager.vram_base_offset,
+> -				bo->tbo.resource, NULL, &npa_vm->last_update);
+> +				bo->tbo.resource, NULL, NULL,
+> +				&npa_vm->last_update);
 >   	if (r)
 >   		dev_dbg(adev->dev, "failed %d to map npa 0x%llx to NPA VM\n", r,
 >   			npa_in_pages << AMDGPU_GPU_PAGE_SHIFT);
-> @@ -4603,10 +4603,10 @@ static int amdgpu_ualink_npa_vm_unmap_range(struct amdgpu_device *adev, struct a
->   		offset, size_in_pages << AMDGPU_GPU_PAGE_SHIFT, pte_flags,
->   		npa_in_pages << AMDGPU_GPU_PAGE_SHIFT);
->   
-> -	r = amdgpu_vm_update_range(adev, npa_vm, false, true, false, NULL,
-> -				   npa_in_pages, npa_in_pages + size_in_pages - 1,
-> -				   pte_flags, offset, 0, bo->tbo.resource, NULL,
-> -				   &npa_vm->last_update);
-> +	r = amdgpu_vm_map_range(adev, npa_vm, true, false, NULL,
-> +				npa_in_pages, npa_in_pages + size_in_pages - 1,
-> +				pte_flags, offset, 0, bo->tbo.resource, NULL,
-> +				&npa_vm->last_update);
+> @@ -4606,7 +4607,7 @@ static int amdgpu_ualink_npa_vm_unmap_range(struct amdgpu_device *adev, struct a
+>   	r = amdgpu_vm_map_range(adev, npa_vm, true, false, NULL,
+>   				npa_in_pages, npa_in_pages + size_in_pages - 1,
+>   				pte_flags, offset, 0, bo->tbo.resource, NULL,
+> -				&npa_vm->last_update);
+> +				NULL, &npa_vm->last_update);
 >   	if (r)
 >   		dev_dbg(adev->dev, "failed %d to unmap npa 0x%llx from NPA VM\n", r,
 >   			npa_in_pages << AMDGPU_GPU_PAGE_SHIFT);
 > diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
-> index cc6c419ff6fa2..77ddb7fa96fb0 100644
+> index 77ddb7fa96fb0..55bfe4eebc190 100644
 > --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
 > +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
-> @@ -1101,11 +1101,10 @@ amdgpu_vm_tlb_flush(struct amdgpu_vm_update_params *params,
->   }
->   
->   /**
-> - * amdgpu_vm_update_range - update a range in the vm page table
-> + * amdgpu_vm_map_range - map something to a range in the vm page tables
->    *
->    * @adev: amdgpu_device pointer to use for commands
->    * @vm: the VM to update the range
-> - * @unlocked: unlocked invalidation during MM callback
->    * @flush_tlb: trigger tlb invalidation after update completed
->    * @allow_override: change MTYPE for local NUMA nodes
->    * @sync: fences we need to sync to
-> @@ -1118,23 +1117,26 @@ amdgpu_vm_tlb_flush(struct amdgpu_vm_update_params *params,
+> @@ -1115,6 +1115,7 @@ amdgpu_vm_tlb_flush(struct amdgpu_vm_update_params *params,
+>    * @vram_base: base for vram mappings
+>    * @res: ttm_resource to map
 >    * @pages_addr: DMA addresses to use for mapping
+> + * @hmm_range: to check validity of DMA addresses
 >    * @fence: optional resulting fence
 >    *
-> - * Fill in the page table entries between @start and @last.
-> + * Fill in the page table entries between @start and @last. Allocate and free
-> + * new page tables as needed. Can only be called while holding the VM lock.
->    *
->    * Returns:
->    * 0 for success, negative erro code for failure.
->    */
-> -int amdgpu_vm_update_range(struct amdgpu_device *adev, struct amdgpu_vm *vm,
-> -			   bool unlocked, bool flush_tlb, bool allow_override,
-> -			   struct amdgpu_sync *sync, uint64_t start,
-> -			   uint64_t last, uint64_t flags, uint64_t offset,
-> -			   uint64_t vram_base, struct ttm_resource *res,
-> -			   dma_addr_t *pages_addr, struct dma_fence **fence)
-> +int amdgpu_vm_map_range(struct amdgpu_device *adev, struct amdgpu_vm *vm,
-> +			bool flush_tlb, bool allow_override,
-> +			struct amdgpu_sync *sync, uint64_t start,
-> +			uint64_t last, uint64_t flags, uint64_t offset,
-> +			uint64_t vram_base, struct ttm_resource *res,
-> +			dma_addr_t *pages_addr, struct dma_fence **fence)
+>    * Fill in the page table entries between @start and @last. Allocate and free
+> @@ -1128,7 +1129,9 @@ int amdgpu_vm_map_range(struct amdgpu_device *adev, struct amdgpu_vm *vm,
+>   			struct amdgpu_sync *sync, uint64_t start,
+>   			uint64_t last, uint64_t flags, uint64_t offset,
+>   			uint64_t vram_base, struct ttm_resource *res,
+> -			dma_addr_t *pages_addr, struct dma_fence **fence)
+> +			dma_addr_t *pages_addr,
+> +			struct amdgpu_hmm_range *hmm_range,
+> +			struct dma_fence **fence)
 >   {
 >   	struct amdgpu_vm_tlb_seq_struct *tlb_cb;
 >   	struct amdgpu_vm_update_params params;
->   	struct amdgpu_res_cursor cursor;
->   	int r, idx;
->   
-> +	amdgpu_vm_assert_locked(vm);
-> +
->   	if (!drm_dev_enter(adev_to_drm(adev), &idx))
->   		return -ENODEV;
->   
-> @@ -1159,7 +1161,6 @@ int amdgpu_vm_update_range(struct amdgpu_device *adev, struct amdgpu_vm *vm,
+> @@ -1161,6 +1164,7 @@ int amdgpu_vm_map_range(struct amdgpu_device *adev, struct amdgpu_vm *vm,
 >   	params.adev = adev;
 >   	params.vm = vm;
 >   	params.pages_addr = pages_addr;
-> -	params.unlocked = unlocked;
+> +	params.hmm_range = hmm_range;
 >   	params.needs_flush = flush_tlb;
 >   	params.override_pte = allow_override && adev->gmc.override_pte;
 >   	INIT_LIST_HEAD(&params.tlb_flush_waitlist);
-> @@ -1168,7 +1169,7 @@ int amdgpu_vm_update_range(struct amdgpu_device *adev, struct amdgpu_vm *vm,
->   	if (r)
->   		goto error_free;
->   
-> -	if (!unlocked && !dma_fence_is_signaled(vm->last_unlocked)) {
-> +	if (!dma_fence_is_signaled(vm->last_unlocked)) {
->   		struct dma_fence *tmp = dma_fence_get_stub();
->   
->   		amdgpu_bo_fence(vm->root.bo, vm->last_unlocked, true);
-> @@ -1177,7 +1178,7 @@ int amdgpu_vm_update_range(struct amdgpu_device *adev, struct amdgpu_vm *vm,
->   	}
->   
->   	r = vm->update_funcs->prepare(&params, sync,
-> -				      AMDGPU_KERNEL_JOB_ID_VM_UPDATE_RANGE);
-> +				      AMDGPU_KERNEL_JOB_ID_VM_MAP_RANGE);
->   	if (r)
->   		goto error_free;
->   
-> @@ -1255,6 +1256,82 @@ int amdgpu_vm_update_range(struct amdgpu_device *adev, struct amdgpu_vm *vm,
->   	return r;
->   }
->   
-> +/**
-> + * amdgpu_vm_unmap_range - clear leave PTEs to unmap something
-> + *
-> + * @adev: amdgpu_device pointer to use for commands
-> + * @vm: the VM to update the range
-> + * @unlocked: unlocked invalidation during MM callback
-> + * @sync: fences we need to sync to
-> + * @start: start of unmapped range
-> + * @last: last unmapped entry
-> + * @fence: optional resulting fence
-> + *
-> + * Fill in the page table entries between @start and @last with a fixed flags
-> + * value without allocating or freeing page tables. Can be used without locking
-> + * the VM.
-> + *
-> + * Returns:
-> + * 0 for success, negative erro code for failure.
-> + */
-> +int amdgpu_vm_unmap_range(struct amdgpu_device *adev, struct amdgpu_vm *vm,
-> +			  bool unlocked, struct amdgpu_sync *sync,
-> +			  uint64_t start, uint64_t last,
-> +			  struct dma_fence **fence)
-> +{
-> +	struct amdgpu_vm_manager *vm_mgr = &adev->vm_manager;
-> +	struct amdgpu_vm_tlb_seq_struct *tlb_cb;
-> +	struct amdgpu_vm_update_params params;
-> +	uint64_t flags[AMDGPU_VM_MAX_LEVEL];
-> +	int r, idx;
-> +
-> +	if (!drm_dev_enter(adev_to_drm(adev), &idx))
-> +		return -ENODEV;
-> +
-> +	tlb_cb = kmalloc(sizeof(*tlb_cb), GFP_KERNEL);
-> +	if (!tlb_cb) {
-> +		drm_dev_exit(idx);
-> +		return -ENOMEM;
-> +	}
-> +
-> +	memset(&params, 0, sizeof(params));
-> +	params.adev = adev;
-> +	params.vm = vm;
-> +	params.needs_flush = true;
-> +	params.unlocked = unlocked;
-> +	INIT_LIST_HEAD(&params.tlb_flush_waitlist);
-> +
-> +	r = amdgpu_vm_begin_critical(&params);
-> +	if (r)
-> +		goto error_end_critical;
-> +
-> +	r = vm->update_funcs->prepare(&params, sync,
-> +				      AMDGPU_KERNEL_JOB_ID_VM_UNMAP_RANGE);
-> +	if (r)
-> +		goto error_free;
-> +
-> +	for (int level = AMDGPU_VM_PTB; level != vm_mgr->root_level; level--)
-> +		flags[level] = amdgpu_vm_pt_clear_flags(adev, vm, level);
-> +
-> +	amdgpu_vm_pt_leaves(&params, start, last + 1, NULL, flags);
-> +
-> +	r = vm->update_funcs->commit(&params, fence);
-> +	if (r)
-> +		goto error_free;
-> +
-> +	amdgpu_vm_tlb_flush(&params, fence, tlb_cb);
-> +	amdgpu_vm_pt_free_list(adev, &params);
-> +	tlb_cb = NULL;
-> +
-> +error_free:
-> +	kfree(tlb_cb);
-> +
-> +error_end_critical:
-> +	amdgpu_vm_end_critical(&params);
-> +	drm_dev_exit(idx);
-> +	return r;
-> +}
-> +
->   void amdgpu_vm_get_memory(struct amdgpu_vm *vm,
->   			  struct amdgpu_mem_stats stats[__AMDGPU_PL_NUM])
->   {
-> @@ -1383,11 +1460,11 @@ int amdgpu_vm_bo_update(struct amdgpu_device *adev, struct amdgpu_bo_va *bo_va,
->   
->   		trace_amdgpu_vm_bo_update(mapping);
->   
-> -		r = amdgpu_vm_update_range(adev, vm, false, flush_tlb,
-> -					   !uncached, &sync, mapping->start,
-> -					   mapping->last, update_flags,
-> -					   mapping->offset, vram_base, mem,
-> -					   pages_addr, last_update);
-> +		r = amdgpu_vm_map_range(adev, vm, flush_tlb, !uncached, &sync,
-> +					mapping->start, mapping->last,
-> +					update_flags, mapping->offset,
-> +					vram_base, mem, pages_addr,
-> +					last_update);
+> @@ -1463,7 +1467,7 @@ int amdgpu_vm_bo_update(struct amdgpu_device *adev, struct amdgpu_bo_va *bo_va,
+>   		r = amdgpu_vm_map_range(adev, vm, flush_tlb, !uncached, &sync,
+>   					mapping->start, mapping->last,
+>   					update_flags, mapping->offset,
+> -					vram_base, mem, pages_addr,
+> +					vram_base, mem, pages_addr, NULL,
+>   					last_update);
 >   		if (r)
 >   			goto error_free;
->   	}
-> @@ -1594,9 +1671,9 @@ int amdgpu_vm_clear_freed(struct amdgpu_device *adev,
->   			struct amdgpu_bo_va_mapping, list);
->   		list_del(&mapping->list);
+> @@ -1673,7 +1677,7 @@ int amdgpu_vm_clear_freed(struct amdgpu_device *adev,
 >   
-> -		r = amdgpu_vm_update_range(adev, vm, false, true, false,
-> -					   &sync, mapping->start, mapping->last,
-> -					   0, 0, 0, NULL, NULL, &f);
-> +		r = amdgpu_vm_map_range(adev, vm, true, false,
-> +					&sync, mapping->start, mapping->last,
-> +					0, 0, 0, NULL, NULL, &f);
+>   		r = amdgpu_vm_map_range(adev, vm, true, false,
+>   					&sync, mapping->start, mapping->last,
+> -					0, 0, 0, NULL, NULL, &f);
+> +					0, 0, 0, NULL, NULL, NULL, &f);
 >   		amdgpu_vm_free_mapping(adev, vm, mapping, f);
 >   		if (r) {
 >   			dma_fence_put(f);
 > diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h
-> index a3556cf6dd525..a6f6541758609 100644
+> index a6f6541758609..9b07df5a2b816 100644
 > --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h
 > +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h
-> @@ -464,12 +464,16 @@ int amdgpu_vm_flush_compute_tlb(struct amdgpu_device *adev,
->   				uint32_t xcc_mask);
->   void amdgpu_vm_bo_base_init(struct amdgpu_vm_bo_base *base,
->   			    struct amdgpu_vm *vm, struct amdgpu_bo *bo);
-> -int amdgpu_vm_update_range(struct amdgpu_device *adev, struct amdgpu_vm *vm,
-> -			   bool unlocked, bool flush_tlb, bool allow_override,
-> -			   struct amdgpu_sync *sync, uint64_t start,
-> -			   uint64_t last, uint64_t flags, uint64_t offset,
-> -			   uint64_t vram_base, struct ttm_resource *res,
-> -			   dma_addr_t *pages_addr, struct dma_fence **fence);
-> +int amdgpu_vm_map_range(struct amdgpu_device *adev, struct amdgpu_vm *vm,
-> +			bool flush_tlb, bool allow_override,
-> +			struct amdgpu_sync *sync, uint64_t start,
-> +			uint64_t last, uint64_t flags, uint64_t offset,
-> +			uint64_t vram_base, struct ttm_resource *res,
-> +			dma_addr_t *pages_addr, struct dma_fence **fence);
-> +int amdgpu_vm_unmap_range(struct amdgpu_device *adev, struct amdgpu_vm *vm,
-> +			  bool unlocked, struct amdgpu_sync *sync,
-> +			  uint64_t start, uint64_t last,
-> +			  struct dma_fence **fence);
->   int amdgpu_vm_bo_update(struct amdgpu_device *adev,
->   			struct amdgpu_bo_va *bo_va,
->   			bool clear);
+> @@ -469,7 +469,9 @@ int amdgpu_vm_map_range(struct amdgpu_device *adev, struct amdgpu_vm *vm,
+>   			struct amdgpu_sync *sync, uint64_t start,
+>   			uint64_t last, uint64_t flags, uint64_t offset,
+>   			uint64_t vram_base, struct ttm_resource *res,
+> -			dma_addr_t *pages_addr, struct dma_fence **fence);
+> +			dma_addr_t *pages_addr,
+> +			struct amdgpu_hmm_range *hmm_range,
+> +			struct dma_fence **fence);
+>   int amdgpu_vm_unmap_range(struct amdgpu_device *adev, struct amdgpu_vm *vm,
+>   			  bool unlocked, struct amdgpu_sync *sync,
+>   			  uint64_t start, uint64_t last,
 > diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_internal.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_internal.h
-> index 89fdeff0575ef..db748e8b3bf38 100644
+> index db748e8b3bf38..8a0e5fcbd55ba 100644
 > --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_internal.h
 > +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_internal.h
-> @@ -115,6 +115,9 @@ struct amdgpu_vm_update_funcs {
->   		      struct dma_fence **fence);
->   };
+> @@ -26,6 +26,7 @@
 >   
-> +uint64_t amdgpu_vm_pt_clear_flags(struct amdgpu_device *adev,
-> +				  struct amdgpu_vm *vm,
-> +				  unsigned int level);
->   int amdgpu_vm_pt_clear(struct amdgpu_device *adev, struct amdgpu_vm *vm,
->   		       struct amdgpu_bo_vm *vmbo);
->   int amdgpu_vm_pt_create(struct amdgpu_device *adev, struct amdgpu_vm *vm,
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_pt.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_pt.c
-> index 50c41e39e2a2b..dea80796f1393 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_pt.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_pt.c
-> @@ -347,9 +347,9 @@ static void amdgpu_vm_pt_next_dfs(struct amdgpu_device *adev,
->   	     (entry) = (cursor).entry, amdgpu_vm_pt_next_dfs((adev), &(cursor)))
+>   #include <linux/types.h>
+>   #include <linux/list.h>
+> +#include "amdgpu_hmm.h"
+>   #include "amdgpu_vm.h"
 >   
->   /* Return the flags used for cleared PDEs/PTES */
-> -static uint64_t amdgpu_vm_pt_clear_flags(struct amdgpu_device *adev,
-> -					struct amdgpu_vm *vm,
-> -					unsigned int level)
-> +uint64_t amdgpu_vm_pt_clear_flags(struct amdgpu_device *adev,
-> +				  struct amdgpu_vm *vm,
-> +				  unsigned int level)
->   {
->   	uint64_t flags;
->   
-> @@ -590,7 +590,6 @@ void amdgpu_vm_pt_free_list(struct amdgpu_device *adev,
->   			    struct amdgpu_vm_update_params *params)
->   {
->   	struct amdgpu_vm_bo_base *entry, *next;
-> -	bool unlocked = params->unlocked;
->   
->   	if (list_empty(&params->tlb_flush_waitlist))
->   		return;
-> @@ -598,7 +597,7 @@ void amdgpu_vm_pt_free_list(struct amdgpu_device *adev,
->   	/*
->   	 * unlocked unmap clear page table leaves, warning to free the page entry.
+>   struct amdgpu_device;
+> @@ -72,6 +73,13 @@ struct amdgpu_vm_update_params {
 >   	 */
-> -	WARN_ON(unlocked);
-> +	WARN_ON(params->unlocked);
+>   	dma_addr_t *pages_addr;
 >   
->   	list_for_each_entry_safe(entry, next, &params->tlb_flush_waitlist, vm_status)
->   		amdgpu_vm_pt_free(entry);
-> @@ -830,23 +829,17 @@ int amdgpu_vm_ptes_update(struct amdgpu_vm_update_params *params,
->   		uint64_t incr, entry_end, pe_start;
->   		struct amdgpu_bo *pt;
->   
-> -		if (!params->unlocked) {
-> -			/* make sure that the page tables covering the
-> -			 * address range are actually allocated
-> -			 */
-> -			r = amdgpu_vm_pt_alloc(params, &cursor);
-> -			if (r)
-> -				return r;
-> -		}
-> +		/* make sure that the page tables covering the
-> +		 * address range are actually allocated
-> +		 */
-> +		r = amdgpu_vm_pt_alloc(params, &cursor);
-> +		if (r)
-> +			return r;
->   
->   		shift = amdgpu_vm_pt_level_shift(adev, cursor.level);
->   		parent_shift = amdgpu_vm_pt_level_shift(adev, cursor.level - 1);
-> -		if (params->unlocked) {
-> -			/* Unlocked updates are only allowed on the leaves */
-> -			if (amdgpu_vm_pt_descendant(adev, &cursor))
-> -				continue;
-> -		} else if (adev->asic_type < CHIP_VEGA10 &&
-> -			   (flags & AMDGPU_PTE_VALID)) {
-> +		if (adev->asic_type < CHIP_VEGA10 &&
-> +		    (flags & AMDGPU_PTE_VALID)) {
->   			/* No huge page support before GMC v9 */
->   			if (cursor.level != AMDGPU_VM_PTB) {
->   				if (!amdgpu_vm_pt_descendant(adev, &cursor))
-> @@ -892,14 +885,7 @@ int amdgpu_vm_ptes_update(struct amdgpu_vm_update_params *params,
->   		mask = amdgpu_vm_pt_entries_mask(adev, cursor.level);
->   		pe_start = ((cursor.pfn >> shift) & mask) * 8;
->   
-> -		if (cursor.level < AMDGPU_VM_PTB && params->unlocked)
-> -			/*
-> -			 * MMU notifier callback unlocked unmap huge page, leave is PDE entry,
-> -			 * only clear one entry. Next entry search again for PDE or PTE leave.
-> -			 */
-> -			entry_end = 1ULL << shift;
-> -		else
-> -			entry_end = ((uint64_t)mask + 1) << shift;
-> +		entry_end = ((uint64_t)mask + 1) << shift;
->   		entry_end += cursor.pfn & ~(entry_end - 1);
->   		entry_end = min(entry_end, end);
->   
-> diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_svm.c b/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
-> index af8d2ede183a1..263e68d29360d 100644
-> --- a/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
-> +++ b/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
-> @@ -1396,7 +1396,6 @@ svm_range_unmap_from_gpu(struct amdgpu_device *adev, struct amdgpu_vm *vm,
->   			 uint64_t start, uint64_t last,
->   			 struct dma_fence **fence)
->   {
-> -	uint64_t init_pte_value = adev->gmc.init_pte_flags;
->   	uint64_t gpu_start, gpu_end;
->   
->   	/* Convert CPU page range to GPU page range */
-> @@ -1411,9 +1410,8 @@ svm_range_unmap_from_gpu(struct amdgpu_device *adev, struct amdgpu_vm *vm,
->   		return -EINVAL;
->   	}
->   
-> -	return amdgpu_vm_update_range(adev, vm, true, true, false, NULL, gpu_start,
-> -				      gpu_end, init_pte_value, 0, 0, NULL, NULL,
-> -				      fence);
-> +	return amdgpu_vm_unmap_range(adev, vm, true, NULL, gpu_start, gpu_end,
-> +				     fence);
+> +	/**
+> +	 * @hmm_range:
+> +	 *
+> +	 * Used to check the validity of pages_addr.
+> +	 */
+> +	struct amdgpu_hmm_range *hmm_range;
+> +
+>   	/**
+>   	 * @job: job to used for hw submission
+>   	 */
+> @@ -156,6 +164,8 @@ static inline int amdgpu_vm_begin_critical(struct amdgpu_vm_update_params *p)
+>   	p->saved_flags = memalloc_noreclaim_save();
+>   	if (p->vm->evicting)
+>   		return -EBUSY;
+> +	if (p->hmm_range && !amdgpu_hmm_range_valid(p->hmm_range))
+> +		return -EAGAIN;
+>   	return 0;
 >   }
 >   
+> diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_svm.c b/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
+> index 263e68d29360d..8aebcfd58579b 100644
+> --- a/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
+> +++ b/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
+> @@ -1465,7 +1465,8 @@ svm_range_unmap_from_gpus(struct svm_range *prange, unsigned long start,
 >   static int
-> @@ -1523,12 +1521,11 @@ svm_range_map_to_gpu(struct kfd_process_device *pdd, struct svm_range *prange,
->   			 (last_domain == SVM_RANGE_VRAM_DOMAIN) ? 1 : 0,
->   			 pte_flags);
->   
-> -		r = amdgpu_vm_update_range(adev, vm, false, flush_tlb, true,
-> -					   NULL, gpu_start, gpu_end,
-> -					   pte_flags,
-> -					   (last_start - prange->start) << PAGE_SHIFT,
-> -					   bo_adev ? bo_adev->vm_manager.vram_base_offset : 0,
-> -					   NULL, dma_addr, &vm->last_update);
-> +		r = amdgpu_vm_map_range(adev, vm, flush_tlb, true, NULL,
-> +					gpu_start, gpu_end, pte_flags,
-> +					(last_start - prange->start) << PAGE_SHIFT,
-> +					bo_adev ? bo_adev->vm_manager.vram_base_offset : 0,
-> +					NULL, dma_addr, &vm->last_update);
+>   svm_range_map_to_gpu(struct kfd_process_device *pdd, struct svm_range *prange,
+>   		     unsigned long offset, unsigned long npages, bool readonly,
+> -		     dma_addr_t *dma_addr, struct amdgpu_device *bo_adev,
+> +		     dma_addr_t *dma_addr, struct amdgpu_hmm_range *hmm_range,
+> +		     struct amdgpu_device *bo_adev,
+>   		     struct dma_fence **fence, bool flush_tlb)
+>   {
+>   	struct amdgpu_device *adev = pdd->dev->adev;
+> @@ -1525,7 +1526,7 @@ svm_range_map_to_gpu(struct kfd_process_device *pdd, struct svm_range *prange,
+>   					gpu_start, gpu_end, pte_flags,
+>   					(last_start - prange->start) << PAGE_SHIFT,
+>   					bo_adev ? bo_adev->vm_manager.vram_base_offset : 0,
+> -					NULL, dma_addr, &vm->last_update);
+> +					NULL, dma_addr, hmm_range, &vm->last_update);
 >   
 >   		for (j = last_start - prange->start; j <= i; j++)
 >   			dma_addr[j] |= last_domain;
+> @@ -1552,7 +1553,9 @@ svm_range_map_to_gpu(struct kfd_process_device *pdd, struct svm_range *prange,
+>   }
+>   
+>   static int
+> -svm_range_map_to_gpus(struct svm_range *prange, unsigned long offset,
+> +svm_range_map_to_gpus(struct svm_range *prange,
+> +		      struct amdgpu_hmm_range *hmm_range,
+> +		      unsigned long offset,
+>   		      unsigned long npages, bool readonly,
+>   		      unsigned long *bitmap, bool wait, bool flush_tlb)
+>   {
+> @@ -1588,7 +1591,7 @@ svm_range_map_to_gpus(struct svm_range *prange, unsigned long offset,
+>   		set_bit(gpuidx, prange->bitmap_mapped);
+>   
+>   		r = svm_range_map_to_gpu(pdd, prange, offset, npages, readonly,
+> -					 prange->dma_addr[gpuidx],
+> +					 prange->dma_addr[gpuidx], hmm_range,
+>   					 bo_adev, wait ? &fence : NULL,
+>   					 flush_tlb);
+>   		if (r)
+> @@ -1862,18 +1865,6 @@ static int svm_range_validate_and_map(struct mm_struct *mm,
+>   
+>   		svm_range_lock(prange);
+>   
+> -		/* Free backing memory of hmm_range if it was initialized
+> -		 * Override return value to TRY AGAIN only if prior returns
+> -		 * were successful
+> -		 */
+> -		if (range && !amdgpu_hmm_range_valid(range) && !r) {
+> -			pr_debug("hmm update the range, need validate again\n");
+> -			r = -EAGAIN;
+> -		}
+> -
+> -		/* Free the hmm range */
+> -		amdgpu_hmm_range_free(range);
+> -
+>   		if (!r && !list_empty(&prange->child_list)) {
+>   			pr_debug("range split by unmap in parallel, validate again\n");
+>   			r = -EAGAIN;
+> @@ -1885,11 +1876,16 @@ static int svm_range_validate_and_map(struct mm_struct *mm,
+>   			if (map_start_vma <= map_last_vma) {
+>   				offset = map_start_vma - prange->start;
+>   				npages = map_last_vma - map_start_vma + 1;
+> -				r = svm_range_map_to_gpus(prange, offset, npages, readonly,
+> -							  ctx->bitmap, wait, flush_tlb);
+> +				r = svm_range_map_to_gpus(prange, range, offset,
+> +							  npages, readonly,
+> +							  ctx->bitmap, wait,
+> +							  flush_tlb);
+>   			}
+>   		}
+>   
+> +		/* Free the hmm range */
+> +		amdgpu_hmm_range_free(range);
+> +
+>   		if (!r && next == end)
+>   			prange->mapping_done = true;
+>   		else
 
 Tested-by: Honglei Huang <honghuan@amd.com>
-
 
