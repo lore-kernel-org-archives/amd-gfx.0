@@ -2,43 +2,41 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7C8A606A31A
-	for <amd-gfx@archiver.kernel.org>; Tue,  1 Dec 2026 15:42:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D9A8606A31A
+	for <amd-gfx@archiver.kernel.org>; Tue,  1 Dec 2026 15:42:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=mCPWAeJE
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=SRn3DlAB
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 90D4D10FA1C;
+	by gabe.freedesktop.org (Postfix) with ESMTP id A13A110FA2B;
 	Tue,  1 Dec 2026 15:42:42 +0000 (UTC)
 Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B0E6A10FA2B
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 71D0A10FA1C
  for <amd-gfx@lists.freedesktop.org>; Tue,  1 Dec 2026 15:42:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com; 
  s=20170329;
  h=Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:
  Date:Subject:Cc:To:From:From:Reply-To;
- bh=LOhwdMg4OLx3/zPBRVMeS43OOCzmTEqVJukOj3eAnI0=; t=1796139756; x=2111499756; 
- b=mCPWAeJE9jLAFWJmjkZc1Zwb8V+KQOFMLxBHuNU1VOHmL2/gpD0d6i2HHECA2EYodgxHCGn8Iyp
- JrXaAabBdk9PhvUUOAOcdAyRsyQkdHCd+C15pWDAGEHGirMfXs4gr4tDNS5YZxrkUp/FZRS2VoyY9
- aDTzjgeZP5phgRP/RhL0TshuWfGGnw8N9csw7kzgK61hIvRcf/VNKkzC/H2+BEItFGwvfXrIjHXka
- hr5YXAaeEvuT7r4nTnd5S2emnTfo7gwd6FaLKO9rDfVsam6zgXziHC5kMHB/WrK9TTXCBtYOe1GUr
- /qBt4GC0JbUeHCleBorV/xSeDH9L5lTL2eHQ==;
+ bh=7khMY9gBqhWnOAAZ/rNmw3ECAolQTykTaF1CLRSUS7Q=; t=1796139756; x=2111499756; 
+ b=SRn3DlABhQMJ2DHMa/KwvdurD+3slb3wtx9BgFcC0GnnRJ/zXRzY5+UNzkI7/kVPm3ktz7gBKRx
+ +y0jxb+8jYlqxhNvAYNCDyeljzvdZarasGK4PTNFzZotz5Y9eEvQ4IMmRvxayDA5WsUAKtZ3L/2Ir
+ M0RGFtFRUk+GTLfNttdmy9JBScjTpmF/EFnAXNreTVngWFd0KgJQ8buCA3wtrrcz3MnEDT0+Um46V
+ /IJ1tnR7kS/RAawRdCsWBTYv8Gk4n83gW1iNVGEOTM0v3wQ3BubQrXYijyJdNiTQv9n/uZtYjZfEO
+ eRstkoswFURVyySB64QxzAlkRgwZ8P+nANWA==;
 Received: from [81.79.79.1] (helo=localhost)
  by fanzine2.igalia.com with esmtpsa 
  (Cipher TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
- id 1xYQ03-00000000il6-1E6S; Tue, 01 Dec 2026 16:42:35 +0100
+ id 1xYQ02-00000000ikz-2hpP; Tue, 01 Dec 2026 16:42:34 +0100
 From: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
 To: amd-gfx@lists.freedesktop.org
 Cc: kernel-dev@igalia.com, Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
- Hawking Zhang <Hawking.Zhang@amd.com>, Jack Xiao <Jack.Xiao@amd.com>,
  Alex Deucher <alexander.deucher@amd.com>,
- =?UTF-8?q?Timur=20Krist=C3=B3f?= <timur.kristof@gmail.com>,
- =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>
-Subject: [RFC v3 1/4] drm/amdgpu: Free trail_fence_offs when freeing rings
-Date: Tue,  1 Dec 2026 15:42:29 +0000
-Message-ID: <20261201154232.78320-2-tvrtko.ursulin@igalia.com>
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+ =?UTF-8?q?Timur=20Krist=C3=B3f?= <timur.kristof@gmail.com>
+Subject: [RFC v3 0/4] Use high priority scheduler workqueue for high priority
+ rings
+Date: Tue,  1 Dec 2026 15:42:28 +0000
+Message-ID: <20261201154232.78320-1-tvrtko.ursulin@igalia.com>
 X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261201154232.78320-1-tvrtko.ursulin@igalia.com>
-References: <20261201154232.78320-1-tvrtko.ursulin@igalia.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -53,40 +51,42 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,HK_RANDOM_FROM,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Looks like ring->trail_fence_offs writeback was never freed at ring
-destruction time. Free it in amdgpu_ring_fini() the same way as other
-offsets are.
+Last patch is the headline item while three preceding ones are hopefully fixes
+for problems I stumbled upon while adding WQ_HIGHPRI. On those three more eyes
+are definitely required since the init paths can be tricky.
 
-Signed-off-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-Fixes: ef3e13238b5f ("drm/amdgpu: add the trailing fence per ring")
-Cc: Hawking Zhang <Hawking.Zhang@amd.com>
-Cc: Jack Xiao <Jack.Xiao@amd.com>
+Smoke tested on the Steam Deck and no explosions.
+
 Cc: Alex Deucher <alexander.deucher@amd.com>
-Cc: "Timur Kristóf" <timur.kristof@gmail.com>
-Cc: "Christian König" <christian.koenig@amd.com>
----
- drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c | 1 +
- 1 file changed, 1 insertion(+)
+Cc: Christian König <christian.koenig@amd.com>
+Cc: Timur Kristóf <timur.kristof@gmail.com>
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
-index 7b67e8cecca2..71cabb884ac2 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
-@@ -386,6 +386,7 @@ void amdgpu_ring_fini(struct amdgpu_ring *ring)
- 	amdgpu_wb_free(ring->adev, ring->wptr_offs);
- 
- 	amdgpu_wb_free(ring->adev, ring->cond_exe_offs);
-+	amdgpu_wb_free(ring->adev, ring->trail_fence_offs);
- 	amdgpu_wb_free(ring->adev, ring->fence_offs);
- 
- 	amdgpu_bo_free_kernel(&ring->ring_obj,
+v2:
+ * Lets see if I fixed the sashiko bugs.. change log in patch 2.
+
+v3:
+ * Fixed more sashiko reported issues in patch 2.
+
+Tvrtko Ursulin (4):
+  drm/amdgpu: Free trail_fence_offs when freeing rings
+  drm/amdgpu: Cleanup on ring failure
+  drm/amdgpu: Unconfuse amdgpu_ring_init()
+  drm/amdgpu: Use high priority scheduler workqueue for high priority
+    rings
+
+ drivers/gpu/drm/amd/amdgpu/amdgpu_device.c |  1 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c  | 59 ++++++++------
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c   | 92 ++++++++++++++--------
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h   |  4 +
+ 4 files changed, 102 insertions(+), 54 deletions(-)
+
 -- 
 2.56.0
 
