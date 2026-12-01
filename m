@@ -2,43 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55D53606A31A
-	for <amd-gfx@archiver.kernel.org>; Tue,  1 Dec 2026 20:27:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DEFF606A31A
+	for <amd-gfx@archiver.kernel.org>; Tue,  1 Dec 2026 20:27:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=MG2usBOp
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=PmXjP3Lu
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D00DC10FCE3;
-	Tue,  1 Dec 2026 20:26:56 +0000 (UTC)
-Received: from SA9PR02CU001.outbound.protection.outlook.com
- (mail-southcentralusazon11013017.outbound.protection.outlook.com
- [40.93.196.17])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E363A10FCCF
- for <amd-gfx@lists.freedesktop.org>; Tue,  1 Dec 2026 20:26:48 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 26BB810FCCF;
+	Tue,  1 Dec 2026 20:27:00 +0000 (UTC)
+Received: from BN1PR04CU002.outbound.protection.outlook.com
+ (mail-eastus2azon11010048.outbound.protection.outlook.com [52.101.56.48])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0612910FCA2
+ for <amd-gfx@lists.freedesktop.org>; Tue,  1 Dec 2026 20:26:37 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=PwHp+BVcKmRj/HQEWyG1iHiJcNhmTgnj/4TTplxfV2OnuiB1vO4M7dVpHuO1x01TugEh44ZBCUg66GoHdrtclehLWHHAw6Gu2EB4fqwOwnhKm3KDrjk/VcHIX5evqXquM27eyhaVCkNBb1Y2FH9T9vApkOm8s4stltq3DZxPKqmDNGAIkBxkOLJgIf0VpJe6rxU/gN+1XJzqywf6XvMX4QjetbN0/ENwc5y9RXQ+tFkK5XFivam33pgNkCXWGzeR0xfcAd+xu3N0RsTISqLV0JWStvSDxh1Ca5Z/PjsfN974r4h/x69PeqtpiIZ//umfHVjWQPotEiUvIUjKwaeqzA==
+ b=whGLQRmOrcJ9+tU8ODb+nTVSlKb0GM4BWizHAQ6X7POmPQ5ctX2v6NoHXYnXnQVqbWdxDIHE/b+RtHYTk+4+dHWnY5hV/llW1gQAxft60TAxgXfFDvGkTW4ixVJpoWMY6hpaoXt6Mf+12AkzmZnTrNm/Kv90/ko7GmCYvXi0bMHvrXxiKBcO9T9JYf3cVa+ma/LnX4qeoN/Bzn+zalM2HSrYinuVzhhMp3tSqTOQSEFX3yFUbGdSx9dHnTHgqC43fs+yQ8q6aVrBCCXdWXA10qmDv4sC9HCPzSv/vEFR+VVDE5e80GR2f4nR1RgFgaQDCZPb7SdBaRzSB0SI97/vQA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=3uc6H1Kgm6W/N/GJFKAFXx35IAxcelyyA4FCTlo8zMQ=;
- b=qbtZXwctq0Fl8MGPbNwRvLuCf/P2K3Pylw6YcUQgJGWgczYc7Dm7vURgZSmkFWcDwRdhJPo5em15VNzt0u2iqZKQqwv4MEoVXrPj6Vxjow2Ptx7AG5fLDydowjUmXiyRbO8ETd41auLiLJR3Xa8pVFUlqbTOAg5gz3utiKJccJAHQuBPTTc2mgxKcFTg5F4HNDcPAb1vmhcxggYzsJr/JE+2p8kt/b7RPTcv2/D4DPxBT8hYWE//QLbAP65EKufLFoB2g0Zt6UBKBHCuDv3NjJeLLVjBrDbXXygZnlNKAeEMzsBVUxrG4FV+SYUQj0Fsb2PrBgRuqd/8qIgW7l7nLw==
+ bh=SRCHxDyXkozad6PqNnPFW5+xotDO2VHNjRZZJnPhMOI=;
+ b=dmE0Ap7BBB5S0L2EyH/XfhKBhXSnFtimRG0gDF5yn0Brm60N9jZSFZJGg0GhhonDv6+uS0IL1D5mNO5edneRzAKKz6Cui27NDjhYpUrZPvhh2H71mqJM7SSB5Vw5TmpjdospA9U7bweeNJkKhtUJa4tp0MH+NBBBUdIVonhziBrAWyF7Lm4vh04xWd2NMJuY6m/D8stsVCDxZpRSL8pvs1NjkaZuyx7M8NS7056NQDy1UQjbfTQ1cD9KajIla6tNmTHfQZ85Opc5pr2iC7JdxdXEKkZbMClMO1Y3szgpljXYuTwXm8G1auSBadE7w7JN1tiypnqTEg/mF7456WbtWw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=3uc6H1Kgm6W/N/GJFKAFXx35IAxcelyyA4FCTlo8zMQ=;
- b=MG2usBOpiEnTt5xmufBEYDjysWbInmNOJFGBxz+f7zMnDLNXMnwSp+dXLic1IoJwvOpMtYFc/XnIyp9DrUTX9XiJvTcU8hSsDbRBRxH56AhshyFZ3QGPsQycyHtauD06rDxlK+Xpx02zUsgO+X0WIBpLpYzlgB3Vl23VwIPtb28=
+ bh=SRCHxDyXkozad6PqNnPFW5+xotDO2VHNjRZZJnPhMOI=;
+ b=PmXjP3Lu9MjN4zYbYq9EOd7EuKchf6vQwSmV3NdLXDilxvHfe+3V+gcMfvy2Uf4KISVb+mpxG69eXhSezZ0v0MVteUAD3c3aK3qEABa1c1xiLOC4UNXvMzpMyAsx+LwcfY8rE41SlSZSOUW4n1keHQSNO8HPTKNlHQyMSmCHLls=
 Received: from DS1PR06CA0015.namprd06.prod.outlook.com (2603:10b6:8:23e::14)
- by IA1PR12MB9029.namprd12.prod.outlook.com (2603:10b6:208:3f0::15) with
+ by DSWPR12MB999177.namprd12.prod.outlook.com (2603:10b6:8:36f::12) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
- 2026 20:26:36 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.6; Tue, 1 Dec 2026
+ 20:26:24 +0000
 Received: from CH7PEPF0000001C.namprd21.prod.outlook.com
- (2603:10b6:8:23e:cafe::6a) by DS1PR06CA0015.outlook.office365.com
+ (2603:10b6:8:23e:cafe::41) by DS1PR06CA0015.outlook.office365.com
  (2603:10b6:8:23e::14) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Tue, 1
- Dec 2026 20:26:36 +0000
+ Dec 2026 20:26:23 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com;
  dkim=none (message not signed)
@@ -49,11 +48,11 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
 Received: from satlexmb07.amd.com (165.204.84.17) by
  CH7PEPF0000001C.mail.protection.outlook.com (10.167.244.171) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.0 via Frontend Transport; Tue, 1 Dec 2026 20:26:36 +0000
+ 15.21.688.0 via Frontend Transport; Tue, 1 Dec 2026 20:26:23 +0000
 Received: from georzhanmkm.amd.com (10.180.168.240) by satlexmb07.amd.com
  (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 1 Dec
- 2026 14:26:26 -0600
+ 2026 14:26:20 -0600
 From: George Zhang <george.zhang@amd.com>
 To: <amd-gfx@lists.freedesktop.org>
 CC: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
@@ -62,12 +61,12 @@ CC: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
  Zuo" <jerry.zuo@amd.com>, Dan Wheeler <daniel.wheeler@amd.com>, Ray Wu
  <Ray.Wu@amd.com>, Ivan Lipski <ivan.lipski@amd.com>, Alex Hung
  <alex.hung@amd.com>, James Lin <PingLei.Lin@amd.com>, Chenyu Chen
- <Chen-Yu.Chen@amd.com>, Rafal Ostrowski <rafal.ostrowski@amd.com>, Alvin Lee
+ <Chen-Yu.Chen@amd.com>, Piotr Maziarz <piotr.maziarz@amd.com>, Alvin Lee
  <alvin.lee2@amd.com>, George Zhang <george.zhang@amd.com>
-Subject: [PATCH v2 10/30] drm/amd/display: Make DPP_SET_INPUT_TRANSFER_FUNC
- BLS compliant
-Date: Tue, 1 Dec 2026 15:22:44 -0500
-Message-ID: <20261201202451.463794-12-george.zhang@amd.com>
+Subject: [PATCH v2 02/30] drm/amd/display: Split HWSS_CURSOR_LOCK into flat
+ BLS operations
+Date: Tue, 1 Dec 2026 15:22:36 -0500
+Message-ID: <20261201202451.463794-4-george.zhang@amd.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261201202451.463794-2-george.zhang@amd.com>
 References: <20261201202451.463794-2-george.zhang@amd.com>
@@ -79,29 +78,29 @@ X-ClientProxiedBy: satlexmb07.amd.com (10.181.42.216) To satlexmb07.amd.com
  (10.181.42.216)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH7PEPF0000001C:EE_|IA1PR12MB9029:EE_
-X-MS-Office365-Filtering-Correlation-Id: 91f3dcb1-ec38-40ca-fea8-08df4fe965bc
+X-MS-TrafficTypeDiagnostic: CH7PEPF0000001C:EE_|DSWPR12MB999177:EE_
+X-MS-Office365-Filtering-Correlation-Id: 2baf1ce9-a0ca-4d43-9335-08df4fe95e34
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|82310400026|36860700016|1800799024|376014|11063799006|18002099003|6133799003|261009223027099003|3023799007|22082099003|56012099006|10067099003|261026140227099003|261021123027099003|261102123227099003|261021121427099003|261026121527099003|261028144727099003|261022105027099003;
-X-Microsoft-Antispam-Message-Info: IJQ4i6fJ+5Z2EcExnt1TcPuPz+pBLvUHRMi827FlqHay7Itkh/oxkLu6DjIAM9Es0WV6Lne6Ct0cwrbO1nXLID1B9LlqexCMr22b7cPrwzOzeM7Oblh8tVfEemX6geOwdkIkoJIenPiiV4u7erOSGDP912qiO49E/FvOUuLieyeatKtk09Y/tHBCr6ld7zH4Rdd4kHajFv/2k6eFrIpPmww/kAhPQytGQIY2XWSRUva/asUC43ObOI1Kizi2bPWIbv5F8k1EMMTnsU8h77wK20e43fY9rsmVgnXuIhaBrQIpqd46dfA7W6vGWjaugz7Kzp4120VvS0KmQj2eFCtMj36QppD8hnEYFQAzTK6GI+wxlr3aP4gN9/4h9sLiSfO8q/YNibTjNgjwxwBI63IKrfJo8mB0SVydWkF6aWsA5dEABAin58XbAmDmAXEh0OzMaC09ReHyp9US4bt039lKCrjntXpuK0e5Xo4LDz1utOLl9g67ny9ai/kY0vaetgBnVbHrCFuOodZhOJXJ0y4Dv7t2aiSs5/XneC8pYfMzQE47gARVsdJmMFEVycwWVyBojL11mBS1EHlR8WvIA83s1B3RYs4/fZuwdscXKtgF9nB+XMxYFnp0V47LKHFCVbIIqtFOQ9yVpA2HD9Sg6q0xJ6NtjBwEcqXoCJuXVSRJqAQ=
+ ARA:13230040|36860700016|23010399003|376014|82310400026|1800799024|261028144727099003|11063799006|261102123227099003|10067099003|261026140227099003|261021123027099003|261022105027099003|261021121427099003|56012099006|261026121527099003|6133799003|18002099003|22082099003|261009223027099003;
+X-Microsoft-Antispam-Message-Info: oZvRMzNk24A/42NxbpuDWMH/N0EnTydw0NAAHqM2HfckMkKq5exEwZiF5VRResgFdjTX6ohAAjtMK/Nf76OLtiPrlOIKGd8x9GtvBh+X4fNQ5HBd7lsLj3vOJ6tV52ED+S/zMS6LnbOwYxS21xZUk87bdZ0cZIEVEL5DVt4RfDS9A8qE7Inajr3fAuBVPHQMJB9LqJPLMyr2Lap74tzrW+tRMKoooo1R0L9I4y73gSxMEPHJ3mMdET6UaXY4F9P1GxK7rJOT0+K88mMI5UnVgNpzJ/8DGIBr25anm69aRqen9ZfEUj52f2oeewTwfF1NndkMzpP1zMEW3a1zzq85B7QTNjImclAiRR8aZh6ljuOfm5tbZSv1mmfcqeBeQPUJSoagEie6hempmXEOCePpX9QOfnFj5TGwyoV4zy9ABrrtfgKZpDU6HEJsyXHkVBHoOHxz/LHhoQdFhGTHuG07wWc7aXJ+UQKKFPeKk6WjSKlJVICdApnKv55o5xVbpEz21pWW6MTiCzylQstQw0LlH569hfv8cXhL6vvrbnPdHu53ufY1CzcC6unmtk8v/7RTiQ1p89i5E1W8ov+psFBuq4KwiYhVWb+DwgdHg+FPU9VGIjhYcbp0qL0gQCmqzejd1BfORnPb/0oDFRKnPlGLOQOFJqjmN+gZRf8fBYJ2Ix8=
 X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:satlexmb07.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(23010399003)(82310400026)(36860700016)(1800799024)(376014)(11063799006)(18002099003)(6133799003)(261009223027099003)(3023799007)(22082099003)(56012099006)(10067099003)(261026140227099003)(261021123027099003)(261102123227099003)(261021121427099003)(261026121527099003)(261028144727099003)(261022105027099003);
+ SFS:(13230040)(36860700016)(23010399003)(376014)(82310400026)(1800799024)(261028144727099003)(11063799006)(261102123227099003)(10067099003)(261026140227099003)(261021123027099003)(261022105027099003)(261021121427099003)(56012099006)(261026121527099003)(6133799003)(18002099003)(22082099003)(261009223027099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: BIebhKJzo/f+9MFuH7UMyMgQrnUxUMwNONu3Km3cLE2AmQhN9J/oPm6G6EnH4fhvkbFYAm4mWNhWdKNBYg76bQVzlxHDTSugAg8C8UmK2DptrZm7KYnhENVP6BGAaqiFRi6xCw0DkPCfkNOoNUTP9royZuPnb4im/cef4BnleXTXZFQhZZkE/Zt1UBnSDWoyCGiI+e/HQm6UIAA9nXtFAZG5u9x1hAx6CbpaiS/kCd+0ynNI71gKcxukLUjHzQ5fKm9pcDqML2q4ZOtWugtTdHVIr0fHfceYAlY5ZUXKrHx/8qAFGrP6GsW28OpitZbGtagyek/3r7apZVYKvIcSzLj5fYi451odPEYbSR2cJ8bYvbSzRHyOO9lQlUbQLSNF7mrMFudwWxGyyE+puY3LQB1/D3R4t2Zk5TJ9Pg4WPezrmD+JjndKOrqQeB3+mcYG
+X-MS-Exchange-AntiSpam-MessageData-0: cCa2fsdtxkg1btB0mZtBMRwuQLxfNXOau8KWpW0RTpmDmHNU0lQkC1ZVbs59o2I4AMO8Yq5/XLLfLzQxyWbwgYtM4SAoEC0o56bB38LQRrNfarLpMiCqKQJ9KNwdwdlIn58ZHLwcwtybpiix10IwHgEndncCbvcarkUZ4JxVgl2hrfMDu2AyXR8ez2+lPWNzKs6RCF1e7Ahb87u6ik8A+1BceD5r6x04yymA0zjNxvC3LddxVi3muzJeBo+wNodn1fDrBbpruz1P+nPbq/sGUYRuovDc8gE1lMLPLccKeoC/3+YHl+fQ2tURzZSr7+ku7YtTCKq4fHse0GyAwQm0/Cz73RnibhcbZmlvT9hODRb+tMeZk02ugqHG1kGz6sofeY2lpi51lY77eeS+t//Pi4ye2E4PpsrdIaTrik/FuKQ42wlCN8RVn8SoAhdwhIhJ
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 20:26:36.2201 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 91f3dcb1-ec38-40ca-fea8-08df4fe965bc
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 20:26:23.5810 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2baf1ce9-a0ca-4d43-9335-08df4fe95e34
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
  Helo=[satlexmb07.amd.com]
 X-MS-Exchange-CrossTenant-AuthSource: CH7PEPF0000001C.namprd21.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB9029
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DSWPR12MB999177
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -119,1308 +118,729 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Rafal Ostrowski <rafal.ostrowski@amd.com>
+From: Piotr Maziarz <piotr.maziarz@amd.com>
 
-[Why]
-- The DPP_SET_INPUT_TRANSFER_FUNC step carried dc, stream and plane_state,
-  so the hwseq hooks read plane and stream state at execute time.
+[WHY]
+HWSS_CURSOR_LOCK carried dc and pipe_ctx, and its executor called
+dc->hwss.cursor_lock(), which decided at run time between the VUPDATE
+keepout delay, the DMUB inbox1 lock and the MPC cursor lock, against
+the BLS contract.
 
-[How]
-- Add hwss_resolve_set_input_transfer_func_params(). It copies the pixel
-  format, the CM enable flags and the RMCM pool by value, and borrows the
-  curve and LUT data from the plane state.
-- Build the step from the resolved params in
-  hwss_add_dpp_set_input_transfer_func(), hwss_build_fast_sequence() and
-  dcn401_program_pipe_sequence(). The adder validates its arguments and
-  the hook; the executor only dispatches.
-- Pass the resolved params to set_blend_lut, set_shaper_3dlut and
-  disable_rmcm_luts, and drop dc, stream and plane_state from them.
-- Give set_mcm_luts and set_rmcm_luts their own argument structs,
-  set_mcm_luts_params and set_rmcm_luts_params. The dispatcher fills them
-  from the step params, so each hook sees only the fields it uses.
-- set_mcm_luts() still reads dpp->ctx. It passes it to
-  cm3_helper_translate_curve_to_hw_format(), which uses it only for the
-  logger, so it cannot be dropped without changing that shared helper.
-- Move MAX_RMCM_INST to hw_shared.h.
+[HOW]
+Add hwss.build_cursor_lock_sequence, implemented by
+dcn10_build_cursor_lock_sequence() and bound wherever dcn10_cursor_lock
+is. It captures the VUPDATE window, stream timing and lock targets when
+the sequence is built. hwss_add_cursor_lock() turns that into
+TG_DELAY_CURSOR_UNTIL_VUPDATE (lock only), then DMUB_HW_LOCK_MGR_CMD or
+MPC_CURSOR_LOCK. Without the builder (DCE), it emits the pipe control
+lock that DCE binds as cursor_lock. dcn10_cursor_lock() runs the same
+executors, and the fast sequence uses hwss_add_cursor_lock() instead of
+hand-built steps. HWSS_CURSOR_LOCK is removed.
 
 Cc: Alvin Lee <alvin.lee2@amd.com>
-Signed-off-by: Rafal Ostrowski <rafal.ostrowski@amd.com>
+Signed-off-by: Piotr Maziarz <piotr.maziarz@amd.com>
 Signed-off-by: George Zhang <george.zhang@amd.com>
 ---
- .../drm/amd/display/dc/core/dc_hw_sequencer.c | 125 ++++++++++--------
- .../amd/display/dc/hwss/dce110/dce110_hwseq.c |  19 ++-
- .../amd/display/dc/hwss/dcn10/dcn10_hwseq.c   |  15 +--
- .../amd/display/dc/hwss/dcn20/dcn20_hwseq.c   |  45 +++----
- .../amd/display/dc/hwss/dcn20/dcn20_hwseq.h   |   5 +-
- .../amd/display/dc/hwss/dcn30/dcn30_hwseq.c   |  32 ++---
- .../amd/display/dc/hwss/dcn30/dcn30_hwseq.h   |   2 +-
- .../amd/display/dc/hwss/dcn32/dcn32_hwseq.c   | 102 ++++++++------
- .../amd/display/dc/hwss/dcn32/dcn32_hwseq.h   |   5 +-
- .../amd/display/dc/hwss/dcn35/dcn35_hwseq.c   |   3 +-
- .../amd/display/dc/hwss/dcn401/dcn401_hwseq.c |  74 ++++++-----
- .../amd/display/dc/hwss/dcn401/dcn401_hwseq.h |   5 +-
- .../amd/display/dc/hwss/dcn42/dcn42_hwseq.c   |  56 ++++----
- .../amd/display/dc/hwss/dcn42/dcn42_hwseq.h   |  13 +-
- .../amd/display/dc/hwss/dcn60/dcn60_hwseq.c   |  33 ++---
- .../amd/display/dc/hwss/dcn60/dcn60_hwseq.h   |   2 +-
- .../drm/amd/display/dc/hwss/hw_sequencer.h    |  56 +++++++-
- .../display/dc/hwss/hw_sequencer_private.h    |  17 +--
- .../gpu/drm/amd/display/dc/inc/core_types.h   |   2 -
- .../gpu/drm/amd/display/dc/inc/hw/hw_shared.h |   2 +
- 20 files changed, 348 insertions(+), 265 deletions(-)
+ .../drm/amd/display/dc/core/dc_hw_sequencer.c | 180 +++++++++++++-----
+ .../amd/display/dc/hwss/dcn10/dcn10_hwseq.c   | 118 ++++--------
+ .../amd/display/dc/hwss/dcn10/dcn10_hwseq.h   |   2 +
+ .../amd/display/dc/hwss/dcn10/dcn10_init.c    |   1 +
+ .../amd/display/dc/hwss/dcn20/dcn20_init.c    |   1 +
+ .../amd/display/dc/hwss/dcn201/dcn201_init.c  |   1 +
+ .../amd/display/dc/hwss/dcn21/dcn21_init.c    |   1 +
+ .../amd/display/dc/hwss/dcn30/dcn30_init.c    |   1 +
+ .../amd/display/dc/hwss/dcn301/dcn301_init.c  |   1 +
+ .../amd/display/dc/hwss/dcn31/dcn31_init.c    |   1 +
+ .../amd/display/dc/hwss/dcn314/dcn314_init.c  |   1 +
+ .../amd/display/dc/hwss/dcn32/dcn32_init.c    |   1 +
+ .../amd/display/dc/hwss/dcn35/dcn35_init.c    |   1 +
+ .../amd/display/dc/hwss/dcn351/dcn351_init.c  |   1 +
+ .../amd/display/dc/hwss/dcn401/dcn401_init.c  |   1 +
+ .../amd/display/dc/hwss/dcn42/dcn42_init.c    |   1 +
+ .../amd/display/dc/hwss/dcn60/dcn60_init.c    |   1 +
+ .../drm/amd/display/dc/hwss/hw_sequencer.h    |  56 +++++-
+ 18 files changed, 236 insertions(+), 134 deletions(-)
 
 diff --git a/drivers/gpu/drm/amd/display/dc/core/dc_hw_sequencer.c b/drivers/gpu/drm/amd/display/dc/core/dc_hw_sequencer.c
-index 583dcd8c8e2f..4107648cc88c 100644
+index 0cd17e0a4b9f..583dcd8c8e2f 100644
 --- a/drivers/gpu/drm/amd/display/dc/core/dc_hw_sequencer.c
 +++ b/drivers/gpu/drm/amd/display/dc/core/dc_hw_sequencer.c
-@@ -116,6 +116,52 @@ void hwss_dmub_fams2_update_config(union block_sequence_params *params)
- 	dc_dmub_srv_fams2_update_config(p->dmub_srv, &p->data);
+@@ -1387,20 +1387,10 @@ void hwss_build_fast_sequence(struct dc *dc,
+ 				if (enable_cursor_offload && dc->hwss.begin_cursor_offload_update) {
+ 					hwss_add_begin_cursor_offload_update(&seq_state, dc, current_pipe);
+ 				} else {
+-					block_sequence[*num_steps].params.cursor_lock_params.dc = dc;
+-					block_sequence[*num_steps].params.cursor_lock_params.pipe_ctx = current_pipe;
+-					block_sequence[*num_steps].params.cursor_lock_params.lock = true;
+-					block_sequence[*num_steps].func = HWSS_CURSOR_LOCK;
+-					(*num_steps)++;
+-
+-					if (current_pipe->next_odm_pipe) {
+-						block_sequence[*num_steps].params.cursor_lock_params.dc = dc;
+-						block_sequence[*num_steps].params.cursor_lock_params.pipe_ctx =
+-							current_pipe->next_odm_pipe;
+-						block_sequence[*num_steps].params.cursor_lock_params.lock = true;
+-						block_sequence[*num_steps].func = HWSS_CURSOR_LOCK;
+-						(*num_steps)++;
+-					}
++					hwss_add_cursor_lock(&seq_state, dc, current_pipe, true);
++					if (current_pipe->next_odm_pipe)
++						hwss_add_cursor_lock(&seq_state, dc,
++								current_pipe->next_odm_pipe, true);
+ 				}
+ 			}
+ 
+@@ -1435,20 +1425,10 @@ void hwss_build_fast_sequence(struct dc *dc,
+ 			if (enable_cursor_offload && dc->hwss.commit_cursor_offload_update) {
+ 				hwss_add_commit_cursor_offload_update(&seq_state, dc, cursor_pipe_to_program);
+ 			} else {
+-				block_sequence[*num_steps].params.cursor_lock_params.dc = dc;
+-				block_sequence[*num_steps].params.cursor_lock_params.pipe_ctx = cursor_pipe_to_program;
+-				block_sequence[*num_steps].params.cursor_lock_params.lock = false;
+-				block_sequence[*num_steps].func = HWSS_CURSOR_LOCK;
+-				(*num_steps)++;
+-
+-				if (cursor_pipe_to_program->next_odm_pipe) {
+-					block_sequence[*num_steps].params.cursor_lock_params.dc = dc;
+-					block_sequence[*num_steps].params.cursor_lock_params.pipe_ctx =
+-						cursor_pipe_to_program->next_odm_pipe;
+-					block_sequence[*num_steps].params.cursor_lock_params.lock = false;
+-					block_sequence[*num_steps].func = HWSS_CURSOR_LOCK;
+-					(*num_steps)++;
+-				}
++				hwss_add_cursor_lock(&seq_state, dc, cursor_pipe_to_program, false);
++				if (cursor_pipe_to_program->next_odm_pipe)
++					hwss_add_cursor_lock(&seq_state, dc,
++							cursor_pipe_to_program->next_odm_pipe, false);
+ 			}
+ 		}
+ 	}
+@@ -1477,11 +1457,7 @@ void hwss_build_fast_sequence(struct dc *dc,
+ 				if (enable_cursor_offload && dc->hwss.begin_cursor_offload_update) {
+ 					hwss_add_begin_cursor_offload_update(&seq_state, dc, current_pipe);
+ 				} else {
+-					block_sequence[*num_steps].params.cursor_lock_params.dc = dc;
+-					block_sequence[*num_steps].params.cursor_lock_params.pipe_ctx = current_pipe;
+-					block_sequence[*num_steps].params.cursor_lock_params.lock = true;
+-					block_sequence[*num_steps].func = HWSS_CURSOR_LOCK;
+-					(*num_steps)++;
++					hwss_add_cursor_lock(&seq_state, dc, current_pipe, true);
+ 				}
+ 			}
+ 
+@@ -1510,11 +1486,7 @@ void hwss_build_fast_sequence(struct dc *dc,
+ 			if (enable_cursor_offload && dc->hwss.commit_cursor_offload_update) {
+ 				hwss_add_commit_cursor_offload_update(&seq_state, dc, cursor_pipe_to_program);
+ 			} else {
+-				block_sequence[*num_steps].params.cursor_lock_params.dc = dc;
+-				block_sequence[*num_steps].params.cursor_lock_params.pipe_ctx = cursor_pipe_to_program;
+-				block_sequence[*num_steps].params.cursor_lock_params.lock = false;
+-				block_sequence[*num_steps].func = HWSS_CURSOR_LOCK;
+-				(*num_steps)++;
++				hwss_add_cursor_lock(&seq_state, dc, cursor_pipe_to_program, false);
+ 			}
+ 		}
+ 	}
+@@ -2152,9 +2124,6 @@ void hwss_execute_sequence(struct dc *dc,
+ 		case HUBP_MEM_PROGRAM_VIEWPORT:
+ 			hwss_hubp_mem_program_viewport(params);
+ 			break;
+-		case HWSS_CURSOR_LOCK:
+-			hwss_cursor_lock(params);
+-			break;
+ 		case HWSS_BEGIN_CURSOR_OFFLOAD_UPDATE:
+ 			hwss_begin_cursor_offload_update(dc, params);
+ 			break;
+@@ -2266,6 +2235,15 @@ void hwss_execute_sequence(struct dc *dc,
+ 		case DMUB_FAMS2_UPDATE_CONFIG:
+ 			hwss_dmub_fams2_update_config(params);
+ 			break;
++		case TG_DELAY_CURSOR_UNTIL_VUPDATE:
++			hwss_tg_delay_cursor_until_vupdate(params);
++			break;
++		case MPC_CURSOR_LOCK:
++			hwss_mpc_cursor_lock(params);
++			break;
++		case DMUB_HW_LOCK_MGR_CMD:
++			hwss_dmub_hw_lock_mgr_cmd(params);
++			break;
+ 		default:
+ 			ASSERT(false);
+ 			break;
+@@ -4554,14 +4532,72 @@ void hwss_hubp_mem_program_viewport(union block_sequence_params *params)
+ 		hubp->funcs->mem_program_viewport(hubp, viewport, viewport_c);
  }
  
-+/*
-+ * Resolve everything DPP_SET_INPUT_TRANSFER_FUNC needs from the pipe and plane,
-+ * so the hwseq implementation never reads dc, stream or plane state.
+-void hwss_cursor_lock(union block_sequence_params *params)
++/**
++ * hwss_tg_delay_cursor_until_vupdate() - Delay cursor update if too close to VUPDATE.
++ *
++ * Software keepout workaround to prevent cursor update locking from stalling
++ * out cursor updates indefinitely or from old values from being retained in
++ * the case where the viewport changes in the same frame as the cursor.
++ *
++ * The idea is to calculate the remaining time from VPOS to VUPDATE. If it's
++ * too close to VUPDATE, then stall out until VUPDATE finishes.
++ *
++ * TODO: Optimize cursor programming to be once per frame before VUPDATE
++ *       to avoid the need for this workaround.
++ *
++ * @params: TG, stream timing and VUPDATE window captured when building
 + */
-+void hwss_resolve_set_input_transfer_func_params(struct dc *dc,
-+		struct pipe_ctx *pipe_ctx,
-+		struct set_input_transfer_func_params *params)
-+{
-+	struct pipe_ctx *primary_dpp_pipe = resource_get_primary_dpp_pipe(pipe_ctx);
-+	const struct dc_plane_state *plane_state = pipe_ctx->plane_state;
++void hwss_tg_delay_cursor_until_vupdate(union block_sequence_params *params)
+ {
+-	struct dc *dc = params->cursor_lock_params.dc;
+-	struct pipe_ctx *pipe_ctx = params->cursor_lock_params.pipe_ctx;
+-	bool lock = params->cursor_lock_params.lock;
++	const struct tg_delay_cursor_until_vupdate_params *p =
++			&params->tg_delay_cursor_until_vupdate_params;
++	struct crtc_position position;
++	uint32_t vupdate_end = p->vupdate_end;
++	unsigned int lines_to_vupdate, us_to_vupdate, vpos;
++	unsigned int us_per_line, us_vupdate;
 +
-+	*params = (struct set_input_transfer_func_params) {
-+		.hws = dc->hwseq,
-+		.dpp = pipe_ctx->plane_res.dpp,
-+		.hubp = pipe_ctx->plane_res.hubp,
-+		.primary_hubp = primary_dpp_pipe ?
-+			primary_dpp_pipe->plane_res.hubp : pipe_ctx->plane_res.hubp,
-+		.mpc = dc->res_pool->mpc,
-+		.rmcm = pipe_ctx->plane_res.rmcm,
-+		.mpcc_id = pipe_ctx->plane_res.mpcc_inst,
-+		.ipp = pipe_ctx->plane_res.ipp,
-+		.always_use_regamma = dc->debug.always_use_regamma,
-+	};
-+
-+	if (dc->res_pool->res_cap) {
-+		int rmcm_count = dc->res_pool->res_cap->num_rmcm;
-+
-+		params->rmcm_pool = dc->res_pool->rmcm;
-+		params->rmcm_count = rmcm_count < MAX_RMCM_INST ? rmcm_count : MAX_RMCM_INST;
++	p->tg->funcs->get_position(p->tg, &position);
++	vpos = position.vertical_count;
+ 
+-	if (dc && dc->hwss.cursor_lock)
+-		dc->hwss.cursor_lock(dc, pipe_ctx, lock);
++	if (vpos <= p->vupdate_start) {
++		/* VPOS is in VACTIVE or back porch. */
++		lines_to_vupdate = p->vupdate_start - vpos;
++	} else {
++		lines_to_vupdate = p->v_total - vpos + p->vupdate_start;
 +	}
 +
-+	if (!plane_state)
++	/* Calculate time until VUPDATE in microseconds. */
++	us_per_line = p->h_total * 10000u / p->pix_clk_100hz;
++	us_to_vupdate = lines_to_vupdate * us_per_line;
++
++	/* Stall out until the cursor update completes. */
++	if (vupdate_end < p->vupdate_start)
++		vupdate_end += p->v_total;
++
++	/* Position is in the range of vupdate start and end*/
++	if (lines_to_vupdate > p->v_total - vupdate_end + p->vupdate_start)
++		us_to_vupdate = 0;
++
++	/* 70 us is a conservative estimate of cursor update time*/
++	if (us_to_vupdate > 70)
 +		return;
 +
-+	params->format = plane_state->format;
-+	params->scaling_linearity = plane_state->scaling_linearity;
-+	params->blend_enable = plane_state->cm.flags.bits.blend_enable != 0;
-+	params->shaper_enable = plane_state->cm.flags.bits.shaper_enable != 0;
-+	params->lut3d_enable = plane_state->cm.flags.bits.lut3d_enable != 0;
-+	params->lut3d_dma_enable = plane_state->cm.flags.bits.lut3d_dma_enable != 0;
-+	params->rmcm_enable = plane_state->cm.flags.bits.rmcm_enable != 0;
-+	params->in_transfer_func = &plane_state->in_transfer_func;
-+	params->gamma_correction = &plane_state->gamma_correction;
-+	params->cm = &plane_state->cm;
++	us_vupdate = (vupdate_end - p->vupdate_start + 1) * us_per_line;
++	udelay(us_to_vupdate + us_vupdate);
 +}
 +
- #define MAX_NUM_MCACHE 8
- 
- /* used as index in array of black_color_format */
-@@ -1541,26 +1587,12 @@ void hwss_build_fast_sequence(struct dc *dc,
- 					block_sequence[*num_steps].func = HUBP_ENABLE_3DLUT_FL;
- 					(*num_steps)++;
- 				}
--				if (hws->funcs.set_input_transfer_func && current_mpc_pipe->plane_state->update_bits.gamma_change) {
--					struct pipe_ctx *primary_dpp_pipe =
--						resource_get_primary_dpp_pipe(current_mpc_pipe);
--
--					block_sequence[*num_steps].params.set_input_transfer_func_params =
--						(struct set_input_transfer_func_params) {
--						.dc = dc,
--						.dpp = current_mpc_pipe->plane_res.dpp,
--						.hubp = current_mpc_pipe->plane_res.hubp,
--						.primary_hubp = primary_dpp_pipe ?
--							primary_dpp_pipe->plane_res.hubp : current_mpc_pipe->plane_res.hubp,
--						.ipp = current_mpc_pipe->plane_res.ipp,
--						.mpc = dc->res_pool->mpc,
--						.rmcm = current_mpc_pipe->plane_res.rmcm,
--						.mpcc_id = current_mpc_pipe->plane_res.mpcc_inst,
--						.stream = current_mpc_pipe->stream,
--						.plane_state = current_mpc_pipe->plane_state,
--					};
--					block_sequence[*num_steps].func = DPP_SET_INPUT_TRANSFER_FUNC;
--					(*num_steps)++;
-+				if (current_mpc_pipe->plane_state->update_bits.gamma_change) {
-+					struct set_input_transfer_func_params itf_params;
++void hwss_mpc_cursor_lock(union block_sequence_params *params)
++{
++	struct mpc_cursor_lock_params *p = &params->mpc_cursor_lock_params;
 +
-+					hwss_resolve_set_input_transfer_func_params(dc, current_mpc_pipe,
-+							&itf_params);
-+					hwss_add_dpp_set_input_transfer_func(&seq_state, &itf_params);
- 				}
++	p->mpc->funcs->cursor_lock(p->mpc, p->opp_inst, p->lock);
++}
++
++void hwss_dmub_hw_lock_mgr_cmd(union block_sequence_params *params)
++{
++	struct dmub_hw_lock_mgr_cmd_params *p = &params->dmub_hw_lock_mgr_cmd_params;
++
++	dmub_hw_lock_mgr_cmd(p->dmub_srv, p->lock, &p->hw_locks, &p->inst_flags);
+ }
  
- 				if (current_mpc_pipe->plane_state->update_bits.hdr_mult) {
-@@ -1737,7 +1769,7 @@ void hwss_execute_sequence(struct dc *dc,
- 					params->update_plane_addr_params.dcc);
- 			break;
- 		case DPP_SET_INPUT_TRANSFER_FUNC:
--			hws->funcs.set_input_transfer_func(&params->set_input_transfer_func_params);
-+			hwss_dpp_set_input_transfer_func(params);
- 			break;
- 		case DPP_PROGRAM_GAMUT_REMAP:
- 			if (dc->hwss.program_gamut_remap)
-@@ -2391,27 +2423,18 @@ void hwss_add_hubp_update_plane_addr(struct block_sequence_state *seq_state,
- /*
-  * Helper function to add DPP set input transfer function to block sequence
-  */
--void hwss_add_dpp_set_input_transfer_func(struct block_sequence_state *seq_state, struct dc *dc,
--	struct pipe_ctx *pipe_ctx)
-+void hwss_add_dpp_set_input_transfer_func(struct block_sequence_state *seq_state,
-+		const struct set_input_transfer_func_params *params)
+ void hwss_begin_cursor_offload_update(struct dc *dc, union block_sequence_params *params)
+@@ -6389,15 +6425,57 @@ void hwss_add_cursor_lock(struct block_sequence_state *seq_state,
+ 		struct pipe_ctx *pipe_ctx,
+ 		bool lock)
  {
-+	if (!seq_state || !seq_state->steps || !seq_state->num_steps || !params || !params->hws ||
-+			!params->hws->funcs.set_input_transfer_func)
++	struct cursor_lock_sequence_params params = { 0 };
++
+ 	/* cursor lock is per MPCC tree, so only need to lock one pipe per stream */
+ 	if (!pipe_ctx || pipe_ctx->top_pipe)
+ 		return;
+ 
++	if (!dc->hwss.build_cursor_lock_sequence) {
++		/* DCE binds cursor_lock to hwss_pipe_control_lock. */
++		if (dc->hwss.cursor_lock)
++			hwss_add_optc_pipe_control_lock(seq_state, dc, pipe_ctx, lock);
++		return;
++	}
++
++	if (!dc->hwss.build_cursor_lock_sequence(dc, pipe_ctx, lock, &params))
 +		return;
 +
++	if (params.delay_until_vupdate)
++		hwss_add_tg_delay_cursor_until_vupdate(seq_state, &params.delay);
++
++	if (params.use_dmub_inbox1)
++		hwss_add_dmub_hw_lock_mgr_cmd(seq_state, &params.dmub_lock);
++	else
++		hwss_add_mpc_cursor_lock(seq_state, &params.mpc_lock);
++}
++
++void hwss_add_tg_delay_cursor_until_vupdate(struct block_sequence_state *seq_state,
++		const struct tg_delay_cursor_until_vupdate_params *params)
++{
++	if (*seq_state->num_steps < MAX_HWSS_BLOCK_SEQUENCE_SIZE) {
++		seq_state->steps[*seq_state->num_steps].func = TG_DELAY_CURSOR_UNTIL_VUPDATE;
++		seq_state->steps[*seq_state->num_steps].params.tg_delay_cursor_until_vupdate_params = *params;
++		(*seq_state->num_steps)++;
++	}
++}
++
++void hwss_add_mpc_cursor_lock(struct block_sequence_state *seq_state,
++		const struct mpc_cursor_lock_params *params)
++{
++	if (*seq_state->num_steps < MAX_HWSS_BLOCK_SEQUENCE_SIZE) {
++		seq_state->steps[*seq_state->num_steps].func = MPC_CURSOR_LOCK;
++		seq_state->steps[*seq_state->num_steps].params.mpc_cursor_lock_params = *params;
++		(*seq_state->num_steps)++;
++	}
++}
++
++void hwss_add_dmub_hw_lock_mgr_cmd(struct block_sequence_state *seq_state,
++		const struct dmub_hw_lock_mgr_cmd_params *params)
++{
  	if (*seq_state->num_steps < MAX_HWSS_BLOCK_SEQUENCE_SIZE) {
--		struct pipe_ctx *primary_dpp_pipe = resource_get_primary_dpp_pipe(pipe_ctx);
-+		struct block_sequence *step = &seq_state->steps[*seq_state->num_steps];
- 
--		seq_state->steps[*seq_state->num_steps].params.set_input_transfer_func_params =
--			(struct set_input_transfer_func_params) {
--			.dc = dc,
--			.dpp = pipe_ctx->plane_res.dpp,
--			.hubp = pipe_ctx->plane_res.hubp,
--			.primary_hubp = primary_dpp_pipe ?
--				primary_dpp_pipe->plane_res.hubp : pipe_ctx->plane_res.hubp,
--			.ipp = pipe_ctx->plane_res.ipp,
--			.mpc = dc->res_pool->mpc,
--			.rmcm = pipe_ctx->plane_res.rmcm,
--			.mpcc_id = pipe_ctx->plane_res.mpcc_inst,
--			.plane_state = pipe_ctx->plane_state,
--			.stream = pipe_ctx->stream,
--		};
--		seq_state->steps[*seq_state->num_steps].func = DPP_SET_INPUT_TRANSFER_FUNC;
-+		step->params.set_input_transfer_func_params = *params;
-+		step->func = DPP_SET_INPUT_TRANSFER_FUNC;
+-		seq_state->steps[*seq_state->num_steps].func = HWSS_CURSOR_LOCK;
+-		seq_state->steps[*seq_state->num_steps].params.cursor_lock_params.dc = dc;
+-		seq_state->steps[*seq_state->num_steps].params.cursor_lock_params.pipe_ctx = pipe_ctx;
+-		seq_state->steps[*seq_state->num_steps].params.cursor_lock_params.lock = lock;
++		seq_state->steps[*seq_state->num_steps].func = DMUB_HW_LOCK_MGR_CMD;
++		seq_state->steps[*seq_state->num_steps].params.dmub_hw_lock_mgr_cmd_params = *params;
  		(*seq_state->num_steps)++;
  	}
  }
-@@ -4942,24 +4965,20 @@ void hwss_disable_audio_stream(struct dc *dc, union block_sequence_params *param
- void hwss_set_input_transfer_func(struct dc *dc, struct pipe_ctx *pipe_ctx)
- {
- 	if (dc->hwseq->funcs.set_input_transfer_func) {
--		struct pipe_ctx *primary_dpp_pipe = resource_get_primary_dpp_pipe(pipe_ctx);
-+		struct set_input_transfer_func_params params;
- 
--		dc->hwseq->funcs.set_input_transfer_func(&(struct set_input_transfer_func_params) {
--			.dc = dc,
--			.dpp = pipe_ctx->plane_res.dpp,
--			.hubp = pipe_ctx->plane_res.hubp,
--			.primary_hubp = primary_dpp_pipe ?
--				primary_dpp_pipe->plane_res.hubp : pipe_ctx->plane_res.hubp,
--			.ipp = pipe_ctx->plane_res.ipp,
--			.mpc = dc->res_pool->mpc,
--			.rmcm = pipe_ctx->plane_res.rmcm,
--			.mpcc_id = pipe_ctx->plane_res.mpcc_inst,
--			.plane_state = pipe_ctx->plane_state,
--			.stream = pipe_ctx->stream,
--		});
-+		hwss_resolve_set_input_transfer_func_params(dc, pipe_ctx, &params);
-+		dc->hwseq->funcs.set_input_transfer_func(&params);
- 	}
- }
- 
-+void hwss_dpp_set_input_transfer_func(union block_sequence_params *params)
-+{
-+	struct set_input_transfer_func_params *itf_params = &params->set_input_transfer_func_params;
-+
-+	itf_params->hws->funcs.set_input_transfer_func(itf_params);
-+}
-+
- void hwss_prepare_bandwidth(struct dc *dc, union block_sequence_params *params)
- {
- 	if (dc && dc->hwss.prepare_bandwidth)
-diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dce110/dce110_hwseq.c b/drivers/gpu/drm/amd/display/dc/hwss/dce110/dce110_hwseq.c
-index 363961f700d9..3db6a408129d 100644
---- a/drivers/gpu/drm/amd/display/dc/hwss/dce110/dce110_hwseq.c
-+++ b/drivers/gpu/drm/amd/display/dc/hwss/dce110/dce110_hwseq.c
-@@ -261,11 +261,11 @@ static bool dce110_enable_display_power_gating(
- }
- 
- static void dce110_prescale_params(struct ipp_prescale_params *prescale_params,
--		const struct dc_plane_state *plane_state)
-+		enum surface_pixel_format format)
- {
- 	prescale_params->mode = IPP_PRESCALE_MODE_FIXED_UNSIGNED;
- 
--	switch (plane_state->format) {
-+	switch (format) {
- 	case SURFACE_PIXEL_FORMAT_GRPH_RGB565:
- 		prescale_params->scale = 0x2082;
- 		break;
-@@ -293,22 +293,19 @@ static bool
- dce110_set_input_transfer_func(struct set_input_transfer_func_params *params)
- {
- 	struct input_pixel_processor *ipp = params->ipp;
--	struct dc_plane_state *plane_state = params->plane_state;
--	const struct dc_transfer_func *tf = NULL;
-+	const struct dc_transfer_func *tf = params->in_transfer_func;
- 	struct ipp_prescale_params prescale_params = { 0 };
- 	bool result = true;
- 
--	if (ipp == NULL)
-+	if (ipp == NULL || tf == NULL)
- 		return false;
- 
--	tf = &plane_state->in_transfer_func;
--
--	dce110_prescale_params(&prescale_params, plane_state);
-+	dce110_prescale_params(&prescale_params, params->format);
- 	ipp->funcs->ipp_program_prescale(ipp, &prescale_params);
- 
--	if (!plane_state->gamma_correction.is_identity &&
--			dce_use_lut(plane_state->format))
--		ipp->funcs->ipp_program_input_lut(ipp, &plane_state->gamma_correction);
-+	if (!params->gamma_correction->is_identity &&
-+			dce_use_lut(params->format))
-+		ipp->funcs->ipp_program_input_lut(ipp, params->gamma_correction);
- 
- 	if (tf->type == TF_TYPE_PREDEFINED) {
- 		switch (tf->tf) {
 diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn10/dcn10_hwseq.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn10/dcn10_hwseq.c
-index 5ce73286f8f2..10f755d7b182 100644
+index 08fff8d42cbd..5ce73286f8f2 100644
 --- a/drivers/gpu/drm/amd/display/dc/hwss/dcn10/dcn10_hwseq.c
 +++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn10/dcn10_hwseq.c
-@@ -2119,19 +2119,16 @@ void dcn10_update_plane_addr(const struct dc *dc, struct pipe_ctx *pipe_ctx)
- bool dcn10_set_input_transfer_func(struct set_input_transfer_func_params *params)
+@@ -2251,96 +2251,60 @@ void dcn10_tg_lock(struct tg_lock_params *params)
+ 		hws->funcs.verify_allow_pstate_change_high(params->dc);
+ }
+ 
+-/**
+- * delay_cursor_until_vupdate() - Delay cursor update if too close to VUPDATE.
+- *
+- * Software keepout workaround to prevent cursor update locking from stalling
+- * out cursor updates indefinitely or from old values from being retained in
+- * the case where the viewport changes in the same frame as the cursor.
+- *
+- * The idea is to calculate the remaining time from VPOS to VUPDATE. If it's
+- * too close to VUPDATE, then stall out until VUPDATE finishes.
+- *
+- * TODO: Optimize cursor programming to be once per frame before VUPDATE
+- *       to avoid the need for this workaround.
+- *
+- * @dc: Current DC state
+- * @pipe_ctx: Pipe_ctx pointer for delayed cursor update
+- *
+- * Return: void
+- */
+-static void delay_cursor_until_vupdate(struct dc *dc, struct pipe_ctx *pipe_ctx)
++bool dcn10_build_cursor_lock_sequence(struct dc *dc, struct pipe_ctx *pipe, bool lock,
++		struct cursor_lock_sequence_params *params)
  {
- 	struct dpp *dpp = params->dpp;
--	struct dc_plane_state *plane_state = params->plane_state;
--	const struct dc_transfer_func *tf = NULL;
-+	const struct dc_transfer_func *tf = params->in_transfer_func;
- 	bool result = true;
- 
--	if (dpp == NULL)
-+	if (dpp == NULL || tf == NULL)
- 		return false;
- 
--	tf = &plane_state->in_transfer_func;
+-	struct dc_stream_state *stream = pipe_ctx->stream;
+-	struct crtc_position position;
+-	uint32_t vupdate_start, vupdate_end;
+-	unsigned int lines_to_vupdate, us_to_vupdate, vpos;
+-	unsigned int us_per_line, us_vupdate;
 -
--	if (!dpp->ctx->dc->debug.always_use_regamma
--		&& !plane_state->gamma_correction.is_identity
--			&& dce_use_lut(plane_state->format))
--		dpp->funcs->dpp_program_input_lut(dpp, &plane_state->gamma_correction);
-+	if (!params->always_use_regamma
-+		&& !params->gamma_correction->is_identity
-+			&& dce_use_lut(params->format))
-+		dpp->funcs->dpp_program_input_lut(dpp, params->gamma_correction);
- 
- 	if (tf->type == TF_TYPE_PREDEFINED) {
- 		switch (tf->tf) {
-diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn20/dcn20_hwseq.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn20/dcn20_hwseq.c
-index 356ca90bf9bb..0f88195a5487 100644
---- a/drivers/gpu/drm/amd/display/dc/hwss/dcn20/dcn20_hwseq.c
-+++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn20/dcn20_hwseq.c
-@@ -723,7 +723,8 @@ void dcn20_plane_atomic_disable(struct dc *dc, struct pipe_ctx *pipe_ctx)
- 
- 	/* Clearing 3DLUT fast load writes to HUBP, so it must precede hubp_clk_cntl() below */
- 	if (hws->funcs.disable_rmcm_luts)
--		hws->funcs.disable_rmcm_luts(dc, pipe_ctx->plane_res.rmcm, hubp, pipe_ctx->plane_res.mpcc_inst);
-+		hws->funcs.disable_rmcm_luts(dc->res_pool->rmcm, dc->res_pool->res_cap->num_rmcm,
-+				pipe_ctx->plane_res.rmcm, hubp, pipe_ctx->plane_res.mpcc_inst);
- 
- 	dc->hwss.wait_for_mpcc_disconnect(dc, dc->res_pool, pipe_ctx);
- 
-@@ -1088,16 +1089,16 @@ bool dcn20_set_output_transfer_func(struct set_output_transfer_func_params *otf_
- }
- 
- bool dcn20_set_blend_lut(
--	struct dpp *dpp, struct dc_plane_state *plane_state)
-+	struct dpp *dpp, const struct dc_transfer_func *blend_func)
- {
- 	bool result = true;
- 	const struct pwl_params *blend_lut = NULL;
- 
--	if (plane_state->cm.blend_func.type == TF_TYPE_HWPWL)
--		blend_lut = &plane_state->cm.blend_func.pwl;
--	else if (plane_state->cm.blend_func.type == TF_TYPE_DISTRIBUTED_POINTS) {
--		cm_helper_translate_curve_to_hw_format(plane_state->ctx,
--				&plane_state->cm.blend_func,
-+	if (blend_func->type == TF_TYPE_HWPWL)
-+		blend_lut = &blend_func->pwl;
-+	else if (blend_func->type == TF_TYPE_DISTRIBUTED_POINTS) {
-+		cm_helper_translate_curve_to_hw_format(dpp->ctx,
-+				blend_func,
- 				&dpp->regamma_params, false);
- 		blend_lut = &dpp->regamma_params;
- 	}
-@@ -1107,24 +1108,25 @@ bool dcn20_set_blend_lut(
- }
- 
- bool dcn20_set_shaper_3dlut(
--	struct dpp *dpp, struct dc_plane_state *plane_state)
-+	struct dpp *dpp, const struct dc_transfer_func *shaper_func,
-+	const struct dc_3dlut *lut3d_func)
- {
- 	bool result = true;
- 	const struct pwl_params *shaper_lut = NULL;
- 
--	if (plane_state->cm.shaper_func.type == TF_TYPE_HWPWL)
--		shaper_lut = &plane_state->cm.shaper_func.pwl;
--	else if (plane_state->cm.shaper_func.type == TF_TYPE_DISTRIBUTED_POINTS) {
--		cm_helper_translate_curve_to_hw_format(plane_state->ctx,
--				&plane_state->cm.shaper_func,
-+	if (shaper_func->type == TF_TYPE_HWPWL)
-+		shaper_lut = &shaper_func->pwl;
-+	else if (shaper_func->type == TF_TYPE_DISTRIBUTED_POINTS) {
-+		cm_helper_translate_curve_to_hw_format(dpp->ctx,
-+				shaper_func,
- 				&dpp->shaper_params, true);
- 		shaper_lut = &dpp->shaper_params;
- 	}
- 
- 	dpp->funcs->dpp_program_shaper_lut(dpp, shaper_lut);
--	if (plane_state->cm.lut3d_func.state.bits.initialized == 1)
-+	if (lut3d_func->state.bits.initialized == 1)
- 		result = dpp->funcs->dpp_program_3dlut(dpp,
--								&plane_state->cm.lut3d_func.lut_3d);
-+								&lut3d_func->lut_3d);
- 	else
- 		result = dpp->funcs->dpp_program_3dlut(dpp, NULL);
- 
-@@ -1134,19 +1136,16 @@ bool dcn20_set_shaper_3dlut(
- bool dcn20_set_input_transfer_func(struct set_input_transfer_func_params *params)
- {
- 	struct dpp *dpp = params->dpp;
--	struct dc_plane_state *plane_state = params->plane_state;
--	struct dce_hwseq *hws = params->dc->hwseq;
--	const struct dc_transfer_func *tf = NULL;
-+	struct dce_hwseq *hws = params->hws;
-+	const struct dc_transfer_func *tf = params->in_transfer_func;
- 	bool result = true;
- 	bool use_degamma_ram = false;
- 
--	if (dpp == NULL || plane_state == NULL)
-+	if (dpp == NULL || tf == NULL)
- 		return false;
- 
--	hws->funcs.set_shaper_3dlut(dpp, plane_state);
--	hws->funcs.set_blend_lut(dpp, plane_state);
+-	if (!dc->hwss.calc_vupdate_position || !dc->hwss.get_position)
+-		return;
 -
--	tf = &plane_state->in_transfer_func;
-+	hws->funcs.set_shaper_3dlut(dpp, &params->cm->shaper_func, &params->cm->lut3d_func);
-+	hws->funcs.set_blend_lut(dpp, &params->cm->blend_func);
- 
- 	if (tf->type == TF_TYPE_HWPWL || tf->type == TF_TYPE_DISTRIBUTED_POINTS)
- 		use_degamma_ram = true;
-diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn20/dcn20_hwseq.h b/drivers/gpu/drm/amd/display/dc/hwss/dcn20/dcn20_hwseq.h
-index e2f65c3748de..30ac1f009531 100644
---- a/drivers/gpu/drm/amd/display/dc/hwss/dcn20/dcn20_hwseq.h
-+++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn20/dcn20_hwseq.h
-@@ -31,9 +31,10 @@
- void dcn20_log_color_state(struct dc *dc,
- 			   struct dc_log_buffer_ctx *log_ctx);
- bool dcn20_set_blend_lut(
--	struct dpp *dpp, struct dc_plane_state *plane_state);
-+	struct dpp *dpp, const struct dc_transfer_func *blend_func);
- bool dcn20_set_shaper_3dlut(
--	struct dpp *dpp, struct dc_plane_state *plane_state);
-+	struct dpp *dpp, const struct dc_transfer_func *shaper_func,
-+	const struct dc_3dlut *lut3d_func);
- void dcn20_program_front_end_for_ctx(
- 		struct dc *dc,
- 		struct dc_state *context);
-diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn30/dcn30_hwseq.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn30/dcn30_hwseq.c
-index c4500617dc85..7c873e5c48fa 100644
---- a/drivers/gpu/drm/amd/display/dc/hwss/dcn30/dcn30_hwseq.c
-+++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn30/dcn30_hwseq.c
-@@ -234,16 +234,16 @@ void dcn30_log_color_state(struct dc *dc,
- }
- 
- bool dcn30_set_blend_lut(
--	struct dpp *dpp, struct dc_plane_state *plane_state)
-+	struct dpp *dpp, const struct dc_transfer_func *blend_func)
- {
- 	bool result = true;
- 	const struct pwl_params *blend_lut = NULL;
- 
--	if (plane_state->cm.blend_func.type == TF_TYPE_HWPWL)
--		blend_lut = &plane_state->cm.blend_func.pwl;
--	else if (plane_state->cm.blend_func.type == TF_TYPE_DISTRIBUTED_POINTS) {
-+	if (blend_func->type == TF_TYPE_HWPWL)
-+		blend_lut = &blend_func->pwl;
-+	else if (blend_func->type == TF_TYPE_DISTRIBUTED_POINTS) {
- 		result = cm3_helper_translate_curve_to_degamma_hw_format(
--				&plane_state->cm.blend_func,
-+				blend_func,
- 				&dpp->regamma_params);
- 		if (!result)
- 			return result;
-@@ -315,36 +315,36 @@ static bool dcn30_set_mpc_shaper_3dlut(struct dpp *dpp, struct mpc *mpc,
- bool dcn30_set_input_transfer_func(struct set_input_transfer_func_params *params)
- {
- 	struct dpp *dpp = params->dpp;
--	struct dce_hwseq *hws = params->dc->hwseq;
--	struct dc_plane_state *plane_state = params->plane_state;
-+	struct dce_hwseq *hws = params->hws;
-+	const struct dc_transfer_func *in_tf = params->in_transfer_func;
- 	enum dc_transfer_func_predefined tf;
- 	bool result = true;
- 	const struct pwl_params *pwl_params = NULL;
- 
--	if (dpp == NULL || plane_state == NULL)
-+	if (dpp == NULL || in_tf == NULL)
- 		return false;
- 
- 	tf = TRANSFER_FUNCTION_UNITY;
- 
--	if (plane_state->in_transfer_func.type == TF_TYPE_PREDEFINED)
--		tf = plane_state->in_transfer_func.tf;
-+	if (in_tf->type == TF_TYPE_PREDEFINED)
-+		tf = in_tf->tf;
- 
- 	dpp->funcs->dpp_set_pre_degam(dpp, tf);
- 
--	if (plane_state->in_transfer_func.type == TF_TYPE_HWPWL)
--		pwl_params = &plane_state->in_transfer_func.pwl;
--	else if (plane_state->in_transfer_func.type == TF_TYPE_DISTRIBUTED_POINTS &&
--		cm3_helper_translate_curve_to_degamma_hw_format(&plane_state->in_transfer_func,
-+	if (in_tf->type == TF_TYPE_HWPWL)
-+		pwl_params = &in_tf->pwl;
-+	else if (in_tf->type == TF_TYPE_DISTRIBUTED_POINTS &&
-+		cm3_helper_translate_curve_to_degamma_hw_format(in_tf,
- 								&dpp->degamma_params))
- 		pwl_params = &dpp->degamma_params;
- 
- 	result = dpp->funcs->dpp_program_gamcor_lut(dpp, pwl_params);
- 
- 	if (dpp->funcs->dpp_program_blnd_lut)
--		hws->funcs.set_blend_lut(dpp, plane_state);
-+		hws->funcs.set_blend_lut(dpp, &params->cm->blend_func);
- 	if (dpp->funcs->dpp_program_shaper_lut &&
- 			dpp->funcs->dpp_program_3dlut)
--		hws->funcs.set_shaper_3dlut(dpp, plane_state);
-+		hws->funcs.set_shaper_3dlut(dpp, &params->cm->shaper_func, &params->cm->lut3d_func);
- 
- 
- 	return result;
-diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn30/dcn30_hwseq.h b/drivers/gpu/drm/amd/display/dc/hwss/dcn30/dcn30_hwseq.h
-index 61470a51da23..70cf1f6fe904 100644
---- a/drivers/gpu/drm/amd/display/dc/hwss/dcn30/dcn30_hwseq.h
-+++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn30/dcn30_hwseq.h
-@@ -57,7 +57,7 @@ void dcn30_log_color_state(struct dc *dc,
- 			   struct dc_log_buffer_ctx *log_ctx);
- 
- bool dcn30_set_blend_lut(struct dpp *dpp,
--		struct dc_plane_state *plane_state);
-+		const struct dc_transfer_func *blend_func);
- 
- bool dcn30_set_input_transfer_func(struct set_input_transfer_func_params *params);
- 
-diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn32/dcn32_hwseq.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn32/dcn32_hwseq.c
-index 945052b1808f..cdb80e96cf31 100644
---- a/drivers/gpu/drm/amd/display/dc/hwss/dcn32/dcn32_hwseq.c
-+++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn32/dcn32_hwseq.c
-@@ -466,25 +466,21 @@ bool dcn32_set_mpc_shaper_3dlut(struct dpp *dpp, struct mpc *mpc,
- 	return result;
- }
- 
--bool dcn32_set_mcm_luts(struct dc *dc, struct dpp *dpp, struct hubp *hubp,
--	struct hubp *primary_hubp, struct mpc *mpc, int mpcc_id,
--	struct dc_stream_state *stream,
--	struct dc_plane_state *plane_state)
-+bool dcn32_set_mcm_luts(const struct set_mcm_luts_params *params)
- {
-+	struct dpp *dpp = params->dpp;
-+	struct mpc *mpc = params->mpc;
-+	int mpcc_id = params->mpcc_id;
- 	bool rval, result;
- 	const struct pwl_params *lut_params = NULL;
+-	if (!pipe_ctx->stream_res.stream_enc || !pipe_ctx->stream_res.tg)
+-		return;
 -
--	(void)dc;
--	(void)hubp;
--	(void)primary_hubp;
--	(void)stream;
-+	const struct dc_plane_cm *cm = params->cm;
+-	dc->hwss.calc_vupdate_position(dc, pipe_ctx, &vupdate_start,
+-				       &vupdate_end);
++	/* cursor lock is per MPCC tree, so only need to lock one pipe per stream */
++	if (!pipe || pipe->top_pipe)
++		return false;
  
- 	// 1D LUT
--	if (plane_state->cm.blend_func.type == TF_TYPE_HWPWL)
--		lut_params = &plane_state->cm.blend_func.pwl;
--	else if (plane_state->cm.blend_func.type == TF_TYPE_DISTRIBUTED_POINTS) {
-+	if (cm->blend_func.type == TF_TYPE_HWPWL)
-+		lut_params = &cm->blend_func.pwl;
-+	else if (cm->blend_func.type == TF_TYPE_DISTRIBUTED_POINTS) {
- 		result = cm3_helper_translate_curve_to_degamma_hw_format(
--			&plane_state->cm.blend_func,
-+			&cm->blend_func,
- 			&dpp->regamma_params);
- 		if (!result)
- 			return result;
-@@ -495,12 +491,12 @@ bool dcn32_set_mcm_luts(struct dc *dc, struct dpp *dpp, struct hubp *hubp,
- 	lut_params = NULL;
+-	dc->hwss.get_position(&pipe_ctx, 1, &position);
+-	vpos = position.vertical_count;
++	/* Prevent cursor lock from stalling out cursor updates. */
++	if (lock && dc->hwss.calc_vupdate_position && dc->hwss.get_position &&
++			pipe->stream_res.stream_enc && pipe->stream_res.tg) {
++		params->delay_until_vupdate = true;
++		params->delay.tg = pipe->stream_res.tg;
++		params->delay.h_total = pipe->stream->timing.h_total;
++		params->delay.v_total = pipe->stream->timing.v_total;
++		params->delay.pix_clk_100hz = pipe->stream->timing.pix_clk_100hz;
++		dc->hwss.calc_vupdate_position(dc, pipe, &params->delay.vupdate_start,
++				&params->delay.vupdate_end);
++	}
  
- 	// Shaper
--	if (plane_state->cm.shaper_func.type == TF_TYPE_HWPWL)
--		lut_params = &plane_state->cm.shaper_func.pwl;
--	else if (plane_state->cm.shaper_func.type == TF_TYPE_DISTRIBUTED_POINTS) {
-+	if (cm->shaper_func.type == TF_TYPE_HWPWL)
-+		lut_params = &cm->shaper_func.pwl;
-+	else if (cm->shaper_func.type == TF_TYPE_DISTRIBUTED_POINTS) {
- 		// TODO: dpp replace
--		rval = cm3_helper_translate_curve_to_hw_format(plane_state->ctx,
--			&plane_state->cm.shaper_func,
-+		rval = cm3_helper_translate_curve_to_hw_format(dpp->ctx,
-+			&cm->shaper_func,
- 			&dpp->shaper_params,
- 			true);
- 		lut_params = rval ? &dpp->shaper_params : NULL;
-@@ -509,8 +505,8 @@ bool dcn32_set_mcm_luts(struct dc *dc, struct dpp *dpp, struct hubp *hubp,
- 	mpc->funcs->program_shaper(mpc, lut_params, mpcc_id);
- 
- 	// 3D
--	if (plane_state->cm.lut3d_func.state.bits.initialized == 1)
--		result = mpc->funcs->program_3dlut(mpc, &plane_state->cm.lut3d_func.lut_3d, mpcc_id);
-+	if (cm->lut3d_func.state.bits.initialized == 1)
-+		result = mpc->funcs->program_3dlut(mpc, &cm->lut3d_func.lut_3d, mpcc_id);
- 	else
- 		result = mpc->funcs->program_3dlut(mpc, NULL, mpcc_id);
- 
-@@ -537,32 +533,32 @@ static bool is_source_pixel_format_linear(enum surface_pixel_format format)
- 
- bool dcn32_set_input_transfer_func(struct set_input_transfer_func_params *params)
- {
--	struct dce_hwseq *hws = params->dc->hwseq;
-+	struct dce_hwseq *hws = params->hws;
- 	struct dpp *dpp = params->dpp;
--	struct dc_plane_state *plane_state = params->plane_state;
-+	const struct dc_transfer_func *in_tf = params->in_transfer_func;
- 
- 	enum dc_transfer_func_predefined tf;
- 	bool result = true;
- 	const struct pwl_params *pwl_params = NULL;
- 
--	if (params->mpc == NULL || plane_state == NULL)
-+	if (params->mpc == NULL || in_tf == NULL)
- 		return false;
- 
- 	tf = TRANSFER_FUNCTION_UNITY;
- 
--	if (plane_state->in_transfer_func.type == TF_TYPE_PREDEFINED)
--		tf = plane_state->in_transfer_func.tf;
-+	if (in_tf->type == TF_TYPE_PREDEFINED)
-+		tf = in_tf->tf;
- 
- 	if (dpp->funcs->dpp_set_pregam_state)
--		dpp->funcs->dpp_set_pregam_state(dpp, tf, plane_state->scaling_linearity,
--				is_source_pixel_format_linear(plane_state->format));
-+		dpp->funcs->dpp_set_pregam_state(dpp, tf, params->scaling_linearity,
-+				is_source_pixel_format_linear(params->format));
- 	else
- 		dpp->funcs->dpp_set_pre_degam(dpp, tf);
- 
--	if (plane_state->in_transfer_func.type == TF_TYPE_HWPWL)
--		pwl_params = &plane_state->in_transfer_func.pwl;
--	else if (plane_state->in_transfer_func.type == TF_TYPE_DISTRIBUTED_POINTS &&
--		cm3_helper_translate_curve_to_degamma_hw_format(&plane_state->in_transfer_func,
-+	if (in_tf->type == TF_TYPE_HWPWL)
-+		pwl_params = &in_tf->pwl;
-+	else if (in_tf->type == TF_TYPE_DISTRIBUTED_POINTS &&
-+		cm3_helper_translate_curve_to_degamma_hw_format(in_tf,
- 								&dpp->degamma_params))
- 		pwl_params = &dpp->degamma_params;
- 
-@@ -571,20 +567,46 @@ bool dcn32_set_input_transfer_func(struct set_input_transfer_func_params *params
- 	/* MCM and RMCM are mutually exclusive - tear the inactive one out before programming
- 	 * the active one, which then owns the shared HUBP 3DLUT fast load.
- 	 */
--	if (plane_state->cm.flags.bits.rmcm_enable && hws->funcs.set_rmcm_luts) {
-+	if (params->rmcm_enable && hws->funcs.set_rmcm_luts) {
-+		const struct set_rmcm_luts_params rmcm_params = {
-+			.dpp = params->dpp,
-+			.hubp = params->hubp,
-+			.rmcm = params->rmcm,
-+			.rmcm_pool = params->rmcm_pool,
-+			.rmcm_count = params->rmcm_count,
-+			.mpcc_id = params->mpcc_id,
-+			.shaper_enable = params->shaper_enable,
-+			.lut3d_enable = params->lut3d_enable,
-+			.lut3d_dma_enable = params->lut3d_dma_enable,
-+			.cm = params->cm,
-+		};
-+
- 		if (hws->funcs.disable_mcm_luts)
- 			hws->funcs.disable_mcm_luts(params->mpc, params->mpcc_id);
- 
--		result = hws->funcs.set_rmcm_luts(params);
-+		result = hws->funcs.set_rmcm_luts(&rmcm_params);
+-	if (vpos <= vupdate_start) {
+-		/* VPOS is in VACTIVE or back porch. */
+-		lines_to_vupdate = vupdate_start - vpos;
++	if (pipe->stream && should_use_dmub_inbox1_lock(dc, pipe->stream->link)) {
++		params->use_dmub_inbox1 = true;
++		params->dmub_lock.dmub_srv = dc->ctx->dmub_srv;
++		params->dmub_lock.lock = lock;
++		params->dmub_lock.hw_locks.bits.lock_cursor = 1;
++		params->dmub_lock.inst_flags.opp_inst = (uint8_t)pipe->stream_res.opp->inst;
  	} else {
- 		if (hws->funcs.disable_rmcm_luts)
--			hws->funcs.disable_rmcm_luts(params->dc, params->rmcm,
--					params->hubp, params->mpcc_id);
+-		lines_to_vupdate = stream->timing.v_total - vpos + vupdate_start;
++		params->mpc_lock.mpc = dc->res_pool->mpc;
++		params->mpc_lock.opp_inst = pipe->stream_res.opp->inst;
++		params->mpc_lock.lock = lock;
+ 	}
+ 
+-	/* Calculate time until VUPDATE in microseconds. */
+-	us_per_line =
+-		stream->timing.h_total * 10000u / stream->timing.pix_clk_100hz;
+-	us_to_vupdate = lines_to_vupdate * us_per_line;
 -
--		if (hws->funcs.set_mcm_luts)
--			result = hws->funcs.set_mcm_luts(params->dc, dpp, params->hubp,
--				params->primary_hubp, params->mpc, params->mpcc_id,
--				params->stream, plane_state);
-+			hws->funcs.disable_rmcm_luts(params->rmcm_pool, params->rmcm_count,
-+					params->rmcm, params->hubp, params->mpcc_id);
-+
-+		if (hws->funcs.set_mcm_luts) {
-+			const struct set_mcm_luts_params mcm_params = {
-+				.dpp = params->dpp,
-+				.hubp = params->hubp,
-+				.primary_hubp = params->primary_hubp,
-+				.mpc = params->mpc,
-+				.mpcc_id = params->mpcc_id,
-+				.blend_enable = params->blend_enable,
-+				.shaper_enable = params->shaper_enable,
-+				.lut3d_enable = params->lut3d_enable,
-+				.lut3d_dma_enable = params->lut3d_dma_enable,
-+				.rmcm_enable = params->rmcm_enable,
-+				.cm = params->cm,
-+			};
-+
-+			result = hws->funcs.set_mcm_luts(&mcm_params);
-+		}
- 	}
- 
- 	return result;
-diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn32/dcn32_hwseq.h b/drivers/gpu/drm/amd/display/dc/hwss/dcn32/dcn32_hwseq.h
-index 3db34bff3847..3c6650ef7b53 100644
---- a/drivers/gpu/drm/amd/display/dc/hwss/dcn32/dcn32_hwseq.h
-+++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn32/dcn32_hwseq.h
-@@ -48,10 +48,7 @@ void dcn32_cab_for_ss_control(struct dc *dc, bool enable);
- 
- void dcn32_commit_subvp_config(struct dc *dc, struct dc_state *context);
- 
--bool dcn32_set_mcm_luts(struct dc *dc, struct dpp *dpp, struct hubp *hubp,
--				struct hubp *primary_hubp, struct mpc *mpc, int mpcc_id,
--				struct dc_stream_state *stream,
--				struct dc_plane_state *plane_state);
-+bool dcn32_set_mcm_luts(const struct set_mcm_luts_params *params);
- 
- bool dcn32_set_input_transfer_func(struct set_input_transfer_func_params *params);
- 
-diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn35/dcn35_hwseq.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn35/dcn35_hwseq.c
-index d24569870a2d..8ecd7aac5367 100644
---- a/drivers/gpu/drm/amd/display/dc/hwss/dcn35/dcn35_hwseq.c
-+++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn35/dcn35_hwseq.c
-@@ -893,7 +893,8 @@ void dcn35_plane_atomic_disable(struct dc *dc, struct pipe_ctx *pipe_ctx)
- 
- 	/* Clearing 3DLUT fast load writes to HUBP, so it must precede hubp_clk_cntl() below */
- 	if (hws->funcs.disable_rmcm_luts)
--		hws->funcs.disable_rmcm_luts(dc, pipe_ctx->plane_res.rmcm, hubp, pipe_ctx->plane_res.mpcc_inst);
-+		hws->funcs.disable_rmcm_luts(dc->res_pool->rmcm, dc->res_pool->res_cap->num_rmcm,
-+				pipe_ctx->plane_res.rmcm, hubp, pipe_ctx->plane_res.mpcc_inst);
- 
- 	dc->hwss.wait_for_mpcc_disconnect(dc, dc->res_pool, pipe_ctx);
- 
-diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn401/dcn401_hwseq.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn401/dcn401_hwseq.c
-index 26b9137dc017..01ee57c88ca7 100644
---- a/drivers/gpu/drm/amd/display/dc/hwss/dcn401/dcn401_hwseq.c
-+++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn401/dcn401_hwseq.c
-@@ -419,12 +419,15 @@ void dcn401_trigger_3dlut_dma_load(struct pipe_ctx *pipe_ctx)
- 	}
+-	/* Stall out until the cursor update completes. */
+-	if (vupdate_end < vupdate_start)
+-		vupdate_end += stream->timing.v_total;
+-
+-	/* Position is in the range of vupdate start and end*/
+-	if (lines_to_vupdate > stream->timing.v_total - vupdate_end + vupdate_start)
+-		us_to_vupdate = 0;
+-
+-	/* 70 us is a conservative estimate of cursor update time*/
+-	if (us_to_vupdate > 70)
+-		return;
+-
+-	us_vupdate = (vupdate_end - vupdate_start + 1) * us_per_line;
+-	udelay(us_to_vupdate + us_vupdate);
++	return true;
  }
  
--bool dcn401_set_mcm_luts(struct dc *dc, struct dpp *dpp, struct hubp *hubp,
--				struct hubp *primary_hubp, struct mpc *mpc, int mpcc_id,
--				struct dc_stream_state *stream,
--				struct dc_plane_state *plane_state)
-+bool dcn401_set_mcm_luts(const struct set_mcm_luts_params *params)
+ void dcn10_cursor_lock(struct dc *dc, struct pipe_ctx *pipe, bool lock)
  {
--	const struct dc_plane_cm *cm = &plane_state->cm;
-+	struct dpp *dpp = params->dpp;
-+	struct hubp *hubp = params->hubp;
-+	struct hubp *primary_hubp = params->primary_hubp;
-+	struct mpc *mpc = params->mpc;
-+	int mpcc_id = params->mpcc_id;
-+	const struct dc_3dlut_dma *cm_lut3d_dma = &params->cm->lut3d_dma;
-+	const struct dc_3dlut *lut3d_func = &params->cm->lut3d_func;
- 	union mcm_lut_params m_lut_params;
- 	struct dc_3dlut_dma lut3d_dma;
- 	bool lut_enable;
-@@ -432,9 +435,6 @@ bool dcn401_set_mcm_luts(struct dc *dc, struct dpp *dpp, struct hubp *hubp,
- 	bool rval;
- 	bool result = true;
- 
--	(void)dc;
--	(void)stream;
+-	/* cursor lock is per MPCC tree, so only need to lock one pipe per stream */
+-	if (!pipe || pipe->top_pipe)
+-		return;
 -
- 	/* decide LUT bank based on current in use */
- 	mpc->funcs->get_lut_mode(mpc, MCM_LUT_1DLUT, mpcc_id, &lut_enable, &lut_bank_a);
- 	if (!lut_enable) {
-@@ -453,17 +453,17 @@ bool dcn401_set_mcm_luts(struct dc *dc, struct dpp *dpp, struct hubp *hubp,
- 	mpc->funcs->set_movable_cm_location(mpc, MPCC_MOVABLE_CM_LOCATION_BEFORE, mpcc_id);
+-	/* Prevent cursor lock from stalling out cursor updates. */
+-	if (lock)
+-		delay_cursor_until_vupdate(dc, pipe);
++	struct cursor_lock_sequence_params sequence = { 0 };
++	union block_sequence_params params;
  
- 	/* 1D LUT */
--	lut_enable = cm->flags.bits.blend_enable != 0u;
--	if (cm->flags.bits.rmcm_enable)
-+	lut_enable = params->blend_enable;
-+	if (params->rmcm_enable)
- 		lut_enable = false;
- 
- 	memset(&m_lut_params, 0, sizeof(m_lut_params));
- 	if (lut_enable) {
--		if (cm->blend_func.type == TF_TYPE_HWPWL)
--			m_lut_params.pwl = &cm->blend_func.pwl;
--		else if (cm->blend_func.type == TF_TYPE_DISTRIBUTED_POINTS) {
--			rval = cm3_helper_translate_curve_to_hw_format(plane_state->ctx,
--					&cm->blend_func,
-+		if (params->cm->blend_func.type == TF_TYPE_HWPWL)
-+			m_lut_params.pwl = &params->cm->blend_func.pwl;
-+		else if (params->cm->blend_func.type == TF_TYPE_DISTRIBUTED_POINTS) {
-+			rval = cm3_helper_translate_curve_to_hw_format(dpp->ctx,
-+					&params->cm->blend_func,
- 					&dpp->regamma_params,
- 					false);
- 			m_lut_params.pwl = rval ? &dpp->regamma_params : NULL;
-@@ -482,18 +482,18 @@ bool dcn401_set_mcm_luts(struct dc *dc, struct dpp *dpp, struct hubp *hubp,
- 		mpc->funcs->populate_lut(mpc, MCM_LUT_1DLUT, &m_lut_params, lut_bank_a, mpcc_id);
- 
- 	/* Shaper */
--	lut_enable = cm->flags.bits.shaper_enable != 0u;
--	if (cm->flags.bits.rmcm_enable)
-+	lut_enable = params->shaper_enable;
-+	if (params->rmcm_enable)
- 		lut_enable = false;
- 
- 	if (lut_enable) {
- 		memset(&m_lut_params, 0, sizeof(m_lut_params));
--		if (cm->shaper_func.type == TF_TYPE_HWPWL)
--			m_lut_params.pwl = &cm->shaper_func.pwl;
--		else if (cm->shaper_func.type == TF_TYPE_DISTRIBUTED_POINTS) {
-+		if (params->cm->shaper_func.type == TF_TYPE_HWPWL)
-+			m_lut_params.pwl = &params->cm->shaper_func.pwl;
-+		else if (params->cm->shaper_func.type == TF_TYPE_DISTRIBUTED_POINTS) {
- 			ASSERT(false);
--			rval = cm3_helper_translate_curve_to_hw_format(plane_state->ctx,
--					&cm->shaper_func,
-+			rval = cm3_helper_translate_curve_to_hw_format(dpp->ctx,
-+					&params->cm->shaper_func,
- 					&dpp->shaper_params,
- 					true);
- 			m_lut_params.pwl = rval ? &dpp->shaper_params : NULL;
-@@ -516,15 +516,16 @@ bool dcn401_set_mcm_luts(struct dc *dc, struct dpp *dpp, struct hubp *hubp,
- 	*/
- 
- 	/* 3DLUT */
--	lut_enable = cm->flags.bits.lut3d_enable != 0u;
--	if (cm->flags.bits.rmcm_enable)
-+	lut_enable = params->lut3d_enable;
-+	if (params->rmcm_enable)
- 		lut_enable = false;
- 
--	if (lut_enable && cm->flags.bits.lut3d_dma_enable) {
-+	if (lut_enable && params->lut3d_dma_enable) {
- 		/* Fast (DMA) Load Mode */
- 		/* MPC */
- 		if (mpc->funcs->program_lut_mode)
--			mpc->funcs->program_lut_mode(mpc, MCM_LUT_3DLUT, lut_enable, lut_bank_a, cm->lut3d_dma.size, mpcc_id);
-+			mpc->funcs->program_lut_mode(mpc, MCM_LUT_3DLUT, lut_enable, lut_bank_a,
-+					cm_lut3d_dma->size, mpcc_id);
- 
- 		/* only supports 12 bit */
- 		if (mpc->funcs->program_lut_read_write_control)
-@@ -537,13 +538,13 @@ bool dcn401_set_mcm_luts(struct dc *dc, struct dpp *dpp, struct hubp *hubp,
- 		if (primary_hubp->inst == hubp->inst) {
- 			/* only program if this is the primary dpp pipe for the given plane */
- 			if (hubp->funcs->hubp_program_3dlut_fl_config)
--				hubp->funcs->hubp_program_3dlut_fl_config(hubp, &cm->lut3d_dma);
-+				hubp->funcs->hubp_program_3dlut_fl_config(hubp, cm_lut3d_dma);
- 
- 			if (hubp->funcs->hubp_program_3dlut_fl_crossbar)
--				hubp->funcs->hubp_program_3dlut_fl_crossbar(hubp, cm->lut3d_dma.format);
-+				hubp->funcs->hubp_program_3dlut_fl_crossbar(hubp, cm_lut3d_dma->format);
- 
- 			if (hubp->funcs->hubp_program_3dlut_fl_addr)
--				hubp->funcs->hubp_program_3dlut_fl_addr(hubp, &cm->lut3d_dma.addr);
-+				hubp->funcs->hubp_program_3dlut_fl_addr(hubp, &cm_lut3d_dma->addr);
- 
- 			if (hubp->funcs->hubp_enable_3dlut_fl) {
- 				hubp->funcs->hubp_enable_3dlut_fl(hubp, true);
-@@ -555,9 +556,8 @@ bool dcn401_set_mcm_luts(struct dc *dc, struct dpp *dpp, struct hubp *hubp,
- 			}
- 		} else {
- 			/* re-trigger primary HUBP to load 3DLUT */
--			if (primary_hubp->funcs->hubp_enable_3dlut_fl) {
-+			if (primary_hubp->funcs->hubp_enable_3dlut_fl)
- 				primary_hubp->funcs->hubp_enable_3dlut_fl(primary_hubp, true);
--			}
- 
- 			/* clear FL setup on this pipe's HUBP */
- 			memset(&lut3d_dma, 0, sizeof(lut3d_dma));
-@@ -571,8 +571,8 @@ bool dcn401_set_mcm_luts(struct dc *dc, struct dpp *dpp, struct hubp *hubp,
- 		/* Legacy (Host) Load Mode */
- 		memset(&m_lut_params, 0, sizeof(m_lut_params));
- 
--		if (cm->flags.bits.lut3d_enable && cm->lut3d_func.state.bits.initialized) {
--			m_lut_params.lut3d = &cm->lut3d_func.lut_3d;
-+		if (params->lut3d_enable && lut3d_func->state.bits.initialized) {
-+			m_lut_params.lut3d = &lut3d_func->lut_3d;
- 		} else {
- 			lut_enable = false;
- 		}
-@@ -583,7 +583,7 @@ bool dcn401_set_mcm_luts(struct dc *dc, struct dpp *dpp, struct hubp *hubp,
- 					MCM_LUT_3DLUT,
- 					lut_enable,
- 					lut_bank_a,
--					cm->lut3d_func.lut_3d.use_tetrahedral_9 ? CM_LUT_SIZE_999 : CM_LUT_SIZE_171717,
-+					lut3d_func->lut_3d.use_tetrahedral_9 ? CM_LUT_SIZE_999 : CM_LUT_SIZE_171717,
- 					mpcc_id);
- 
- 		if (lut_enable) {
-@@ -591,7 +591,7 @@ bool dcn401_set_mcm_luts(struct dc *dc, struct dpp *dpp, struct hubp *hubp,
- 				mpc->funcs->program_lut_read_write_control(mpc,
- 						MCM_LUT_3DLUT,
- 						lut_bank_a,
--						cm->lut3d_func.lut_3d.use_12bits ? 12 : 10,
-+						lut3d_func->lut_3d.use_12bits ? 12 : 10,
- 						mpcc_id);
- 
- 			if (mpc->funcs->update_3dlut_fast_load_select)
-@@ -2521,8 +2521,10 @@ void dcn401_program_pipe_sequence(
- 			pipe_ctx->plane_state->update_bits.gamma_change ||
- 			pipe_ctx->plane_state->update_bits.lut_3d ||
- 			pipe_ctx->update_flags.bits.enable)) {
-+		struct set_input_transfer_func_params itf_params;
- 
--		hwss_add_dpp_set_input_transfer_func(seq_state, dc, pipe_ctx);
-+		hwss_resolve_set_input_transfer_func_params(dc, pipe_ctx, &itf_params);
-+		hwss_add_dpp_set_input_transfer_func(seq_state, &itf_params);
- 	}
- 
- 	/* dcn10_translate_regamma_to_hw_format takes 750us to finish
-diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn401/dcn401_hwseq.h b/drivers/gpu/drm/amd/display/dc/hwss/dcn401/dcn401_hwseq.h
-index c95d929b453c..456f997286e3 100644
---- a/drivers/gpu/drm/amd/display/dc/hwss/dcn401/dcn401_hwseq.h
-+++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn401/dcn401_hwseq.h
-@@ -37,10 +37,7 @@ void dcn401_program_gamut_remap(struct program_gamut_remap_params *params);
- 
- void dcn401_init_hw(struct dc *dc);
- 
--bool dcn401_set_mcm_luts(struct dc *dc, struct dpp *dpp, struct hubp *hubp,
--				struct hubp *primary_hubp, struct mpc *mpc, int mpcc_id,
--				struct dc_stream_state *stream,
--				struct dc_plane_state *plane_state);
-+bool dcn401_set_mcm_luts(const struct set_mcm_luts_params *params);
- bool dcn401_set_output_transfer_func(struct set_output_transfer_func_params *params);
- void dcn401_trigger_3dlut_dma_load(struct pipe_ctx *pipe_ctx);
- void dcn401_calculate_dccg_tmds_div_value(struct pipe_ctx *pipe_ctx,
-diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn42/dcn42_hwseq.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn42/dcn42_hwseq.c
-index 62876d489b8e..14a9f5240bd2 100644
---- a/drivers/gpu/drm/amd/display/dc/hwss/dcn42/dcn42_hwseq.c
-+++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn42/dcn42_hwseq.c
-@@ -448,12 +448,16 @@ static void dcn42_detach_rmcm(struct rmcm *rmcm)
-  * instance that could still point at this MPCC. One the driver has not programmed yet counts,
-  * as its MPC_RMCM_CNTL may still hold a boot value.
-  */
--void dcn42_release_rmcm_from_mpcc(struct dc *dc, int mpcc_id, const struct rmcm *keep)
-+void dcn42_release_rmcm_from_mpcc(struct rmcm **rmcm_pool, int rmcm_count,
-+		int mpcc_id, const struct rmcm *keep)
- {
- 	int i;
- 
--	for (i = 0; i < dc->res_pool->res_cap->num_rmcm && i < MAX_RMCM_INST; i++) {
--		struct rmcm *rmcm = dc->res_pool->rmcm[i];
-+	if (!rmcm_pool)
+-	if (pipe->stream && should_use_dmub_inbox1_lock(dc, pipe->stream->link)) {
+-		union dmub_hw_lock_flags hw_locks = { 0 };
+-		struct dmub_hw_lock_inst_flags inst_flags = { 0 };
++	if (!dcn10_build_cursor_lock_sequence(dc, pipe, lock, &sequence))
 +		return;
-+
-+	for (i = 0; i < rmcm_count && i < MAX_RMCM_INST; i++) {
-+		struct rmcm *rmcm = rmcm_pool[i];
  
- 		if (!rmcm || !rmcm->funcs)
- 			continue;
-@@ -472,7 +476,8 @@ void dcn42_release_rmcm_from_mpcc(struct dc *dc, int mpcc_id, const struct rmcm
- /* Leaves mpcc_id with no RMCM in its path. A NULL hubp keeps the shared 3DLUT fast load
-  * untouched, for when another block already owns that HUBP.
-  */
--void dcn42_disable_rmcm_luts(struct dc *dc, struct rmcm *rmcm, struct hubp *hubp, int mpcc_id)
-+void dcn42_disable_rmcm_luts(struct rmcm **rmcm_pool, int rmcm_count,
-+		struct rmcm *rmcm, struct hubp *hubp, int mpcc_id)
- {
- 	if (rmcm && rmcm->funcs) {
- 		/* HW blocks 3DLUT writes until FL mode is cleared from HUBP on VUpdate, so
-@@ -485,14 +490,15 @@ void dcn42_disable_rmcm_luts(struct dc *dc, struct rmcm *rmcm, struct hubp *hubp
- 		dcn42_detach_rmcm(rmcm);
- 	}
+-		hw_locks.bits.lock_cursor = 1;
+-		inst_flags.opp_inst = (uint8_t)pipe->stream_res.opp->inst;
++	if (sequence.delay_until_vupdate) {
++		params.tg_delay_cursor_until_vupdate_params = sequence.delay;
++		hwss_tg_delay_cursor_until_vupdate(&params);
++	}
  
--	dcn42_release_rmcm_from_mpcc(dc, mpcc_id, NULL);
-+	dcn42_release_rmcm_from_mpcc(rmcm_pool, rmcm_count, mpcc_id, NULL);
+-		dmub_hw_lock_mgr_cmd(dc->ctx->dmub_srv,
+-					lock,
+-					&hw_locks,
+-					&inst_flags);
+-	} else
+-		dc->res_pool->mpc->funcs->cursor_lock(dc->res_pool->mpc,
+-				pipe->stream_res.opp->inst, lock);
++	if (sequence.use_dmub_inbox1) {
++		params.dmub_hw_lock_mgr_cmd_params = sequence.dmub_lock;
++		hwss_dmub_hw_lock_mgr_cmd(&params);
++	} else {
++		params.mpc_cursor_lock_params = sequence.mpc_lock;
++		hwss_mpc_cursor_lock(&params);
++	}
  }
  
--bool dcn42_set_rmcm_luts(struct set_input_transfer_func_params *params)
-+bool dcn42_set_rmcm_luts(const struct set_rmcm_luts_params *params)
- {
- 	struct dpp *dpp_base = params->dpp;
- 	struct hubp *hubp = params->hubp;
--	const struct dc_plane_cm *cm = &params->plane_state->cm;
-+	const struct dc_transfer_func *shaper_func = &params->cm->shaper_func;
-+	const struct dc_3dlut_dma *cm_lut3d_dma = &params->cm->lut3d_dma;
- 	struct rmcm *rmcm = params->rmcm;
- 	int rmcm_inst;
- 	union rmcm_lut_params m_lut_params = {0};
-@@ -526,15 +532,15 @@ bool dcn42_set_rmcm_luts(struct set_input_transfer_func_params *params)
- 	}
- 
- 	/* Shaper */
--	lut_enable = cm->flags.bits.shaper_enable != 0;
-+	lut_enable = params->shaper_enable;
- 	if (lut_enable) {
- 		memset(&m_lut_params, 0, sizeof(m_lut_params));
--		if (cm->shaper_func.type == TF_TYPE_HWPWL)
--			m_lut_params.pwl = &cm->shaper_func.pwl;
--		else if (cm->shaper_func.type == TF_TYPE_DISTRIBUTED_POINTS) {
-+		if (shaper_func->type == TF_TYPE_HWPWL)
-+			m_lut_params.pwl = &shaper_func->pwl;
-+		else if (shaper_func->type == TF_TYPE_DISTRIBUTED_POINTS) {
- 			ASSERT(false);
--			rval = cm_helper_translate_curve_to_hw_format(params->plane_state->ctx,
--					&cm->shaper_func,
-+			rval = cm_helper_translate_curve_to_hw_format(dpp_base->ctx,
-+					shaper_func,
- 					&dpp_base->shaper_params,
- 					true);
- 			m_lut_params.pwl = rval ? &dpp_base->shaper_params : NULL;
-@@ -558,13 +564,13 @@ bool dcn42_set_rmcm_luts(struct set_input_transfer_func_params *params)
- 	*/
- 
- 	/* 3DLUT */
--	lut_enable = cm->flags.bits.lut3d_enable != 0;
--	if (lut_enable && cm->flags.bits.lut3d_dma_enable) {
-+	lut_enable = params->lut3d_enable;
-+	if (lut_enable && params->lut3d_dma_enable) {
- 		/* Fast (DMA) Load Mode */
- 		if (rmcm->funcs->program_lut_mode)
- 			rmcm->funcs->program_lut_mode(rmcm, MCM_LUT_3DLUT, lut_enable, lut_bank_a,
--				cm->lut3d_dma.size,
--				cm->lut3d_dma.bias, cm->lut3d_dma.scale,
-+				cm_lut3d_dma->size,
-+				cm_lut3d_dma->bias, cm_lut3d_dma->scale,
- 				rmcm_inst);
- 
- 		if (rmcm->funcs->program_lut_read_write_control)
-@@ -575,13 +581,13 @@ bool dcn42_set_rmcm_luts(struct set_input_transfer_func_params *params)
- 
- 		/* HUBP */
- 		if (hubp->funcs->hubp_program_3dlut_fl_config)
--			hubp->funcs->hubp_program_3dlut_fl_config(hubp, &cm->lut3d_dma);
-+			hubp->funcs->hubp_program_3dlut_fl_config(hubp, cm_lut3d_dma);
- 
- 		if (hubp->funcs->hubp_program_3dlut_fl_crossbar)
--			hubp->funcs->hubp_program_3dlut_fl_crossbar(hubp, cm->lut3d_dma.format);
-+			hubp->funcs->hubp_program_3dlut_fl_crossbar(hubp, cm_lut3d_dma->format);
- 
- 		if (hubp->funcs->hubp_program_3dlut_fl_addr)
--			hubp->funcs->hubp_program_3dlut_fl_addr(hubp, &cm->lut3d_dma.addr);
-+			hubp->funcs->hubp_program_3dlut_fl_addr(hubp, &cm_lut3d_dma->addr);
- 
- 		if (hubp->funcs->hubp_enable_3dlut_fl) {
- 			hubp->funcs->hubp_enable_3dlut_fl(hubp, true);
-@@ -618,7 +624,7 @@ bool dcn42_set_rmcm_luts(struct set_input_transfer_func_params *params)
- 	/* Connect to the MPCC only once the LUTs are loaded. Teardown is done by
- 	 * disable_rmcm_luts, at plane teardown or when the plane switches back to MCM.
- 	 */
--	dcn42_release_rmcm_from_mpcc(params->dc, params->mpcc_id, rmcm);
-+	dcn42_release_rmcm_from_mpcc(params->rmcm_pool, params->rmcm_count, params->mpcc_id, rmcm);
- 
- 	if (rmcm->funcs->connect_mpcc)
- 		rmcm->funcs->connect_mpcc(rmcm, rmcm_inst, params->mpcc_id);
-@@ -626,16 +632,12 @@ bool dcn42_set_rmcm_luts(struct set_input_transfer_func_params *params)
- 	return result;
- }
- 
--bool dcn42_set_mcm_luts(struct dc *dc, struct dpp *dpp, struct hubp *hubp,
--				struct hubp *primary_hubp, struct mpc *mpc, int mpcc_id,
--				struct dc_stream_state *stream,
--				struct dc_plane_state *plane_state)
-+bool dcn42_set_mcm_luts(const struct set_mcm_luts_params *params)
- {
- 	bool result;
- 
- 	/* MCM */
--	result = dcn401_set_mcm_luts(dc, dpp, hubp, primary_hubp, mpc, mpcc_id,
--			stream, plane_state);
-+	result = dcn401_set_mcm_luts(params);
- 
- 	return result;
- }
-diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn42/dcn42_hwseq.h b/drivers/gpu/drm/amd/display/dc/hwss/dcn42/dcn42_hwseq.h
-index 2e5523617f29..2121c9f31128 100644
---- a/drivers/gpu/drm/amd/display/dc/hwss/dcn42/dcn42_hwseq.h
-+++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn42/dcn42_hwseq.h
-@@ -15,17 +15,16 @@ void dcn42_program_cm_hist(
- 	struct pipe_ctx *pipe_ctx,
- 	const struct dc_plane_state *plane_state);
- 
--bool dcn42_set_mcm_luts(struct dc *dc, struct dpp *dpp, struct hubp *hubp,
--	struct hubp *primary_hubp, struct mpc *mpc, int mpcc_id,
--	struct dc_stream_state *stream,
--	struct dc_plane_state *plane_state);
-+bool dcn42_set_mcm_luts(const struct set_mcm_luts_params *params);
- 
--void dcn42_disable_rmcm_luts(struct dc *dc, struct rmcm *rmcm, struct hubp *hubp, int mpcc_id);
--void dcn42_release_rmcm_from_mpcc(struct dc *dc, int mpcc_id, const struct rmcm *keep);
-+void dcn42_disable_rmcm_luts(struct rmcm **rmcm_pool, int rmcm_count,
-+		struct rmcm *rmcm, struct hubp *hubp, int mpcc_id);
-+void dcn42_release_rmcm_from_mpcc(struct rmcm **rmcm_pool, int rmcm_count,
-+		int mpcc_id, const struct rmcm *keep);
- void dcn42_disable_mcm_luts(struct mpc *mpc, int mpcc_id);
- void dcn42_trigger_3dlut_dma_load(struct pipe_ctx *pipe_ctx);
- 
--bool dcn42_set_rmcm_luts(struct set_input_transfer_func_params *params);
-+bool dcn42_set_rmcm_luts(const struct set_rmcm_luts_params *params);
- 
- void dcn42_hardware_release(struct dc *dc);
- 
-diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn60/dcn60_hwseq.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn60/dcn60_hwseq.c
-index 67b778001bce..a0367632d01a 100644
---- a/drivers/gpu/drm/amd/display/dc/hwss/dcn60/dcn60_hwseq.c
-+++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn60/dcn60_hwseq.c
-@@ -52,11 +52,12 @@
- #define FN(reg_name, field_name) \
- 	hws->shifts->field_name, hws->masks->field_name
- 
--bool dcn60_set_rmcm_luts(struct set_input_transfer_func_params *params)
-+bool dcn60_set_rmcm_luts(const struct set_rmcm_luts_params *params)
- {
- 	struct dpp *dpp_base = params->dpp;
- 	struct hubp *hubp = params->hubp;
--	const struct dc_plane_cm *cm = &params->plane_state->cm;
-+	const struct dc_transfer_func *shaper_func = &params->cm->shaper_func;
-+	const struct dc_3dlut_dma *cm_lut3d_dma = &params->cm->lut3d_dma;
- 	struct rmcm *rmcm = params->rmcm;
- 	int rmcm_inst;
- 	union rmcm_lut_params m_lut_params = {0};
-@@ -74,15 +75,15 @@ bool dcn60_set_rmcm_luts(struct set_input_transfer_func_params *params)
- 	rmcm_inst = rmcm->inst;
- 
- 	/* Shaper */
--	lut_enable = cm->flags.bits.shaper_enable != 0;
-+	lut_enable = params->shaper_enable;
- 	if (lut_enable) {
- 		memset(&m_lut_params, 0, sizeof(m_lut_params));
--		if (cm->shaper_func.type == TF_TYPE_HWPWL)
--			m_lut_params.pwl = &cm->shaper_func.pwl;
--		else if (cm->shaper_func.type == TF_TYPE_DISTRIBUTED_POINTS) {
-+		if (shaper_func->type == TF_TYPE_HWPWL)
-+			m_lut_params.pwl = &shaper_func->pwl;
-+		else if (shaper_func->type == TF_TYPE_DISTRIBUTED_POINTS) {
- 			ASSERT(false);
--			rval = cm_helper_translate_curve_to_hw_format(params->plane_state->ctx,
--					&cm->shaper_func,
-+			rval = cm_helper_translate_curve_to_hw_format(dpp_base->ctx,
-+					shaper_func,
- 					&dpp_base->shaper_params,
- 					true);
- 			m_lut_params.pwl = rval ? &dpp_base->shaper_params : NULL;
-@@ -106,13 +107,13 @@ bool dcn60_set_rmcm_luts(struct set_input_transfer_func_params *params)
- 	*/
- 
- 	/* 3DLUT */
--	lut_enable = cm->flags.bits.lut3d_enable != 0;
--	if (lut_enable && cm->flags.bits.lut3d_dma_enable) {
-+	lut_enable = params->lut3d_enable;
-+	if (lut_enable && params->lut3d_dma_enable) {
- 		/* Fast (DMA) Load Mode */
- 		if (rmcm->funcs->program_lut_mode)
- 			rmcm->funcs->program_lut_mode(rmcm, MCM_LUT_3DLUT, lut_enable, true,
--				cm->lut3d_dma.size,
--				cm->lut3d_dma.bias, cm->lut3d_dma.scale,
-+				cm_lut3d_dma->size,
-+				cm_lut3d_dma->bias, cm_lut3d_dma->scale,
- 				rmcm_inst);
- 
- 		if (rmcm->funcs->program_lut_read_write_control)
-@@ -123,13 +124,13 @@ bool dcn60_set_rmcm_luts(struct set_input_transfer_func_params *params)
- 
- 		/* HUBP */
- 		if (hubp->funcs->hubp_program_3dlut_fl_config)
--			hubp->funcs->hubp_program_3dlut_fl_config(hubp, &cm->lut3d_dma);
-+			hubp->funcs->hubp_program_3dlut_fl_config(hubp, cm_lut3d_dma);
- 
- 		if (hubp->funcs->hubp_program_3dlut_fl_crossbar)
--			hubp->funcs->hubp_program_3dlut_fl_crossbar(hubp, cm->lut3d_dma.format);
-+			hubp->funcs->hubp_program_3dlut_fl_crossbar(hubp, cm_lut3d_dma->format);
- 
- 		if (hubp->funcs->hubp_program_3dlut_fl_addr)
--			hubp->funcs->hubp_program_3dlut_fl_addr(hubp, &cm->lut3d_dma.addr);
-+			hubp->funcs->hubp_program_3dlut_fl_addr(hubp, &cm_lut3d_dma->addr);
- 
- 		if (hubp->funcs->hubp_enable_3dlut_fl) {
- 			hubp->funcs->hubp_enable_3dlut_fl(hubp, true);
-@@ -165,7 +166,7 @@ bool dcn60_set_rmcm_luts(struct set_input_transfer_func_params *params)
- 	/* Connect to the MPCC only once the LUTs are loaded. Teardown is done by
- 	 * disable_rmcm_luts, at plane teardown or when the plane switches back to MCM.
- 	 */
--	dcn42_release_rmcm_from_mpcc(params->dc, params->mpcc_id, rmcm);
-+	dcn42_release_rmcm_from_mpcc(params->rmcm_pool, params->rmcm_count, params->mpcc_id, rmcm);
- 
- 	if (rmcm->funcs->connect_mpcc)
- 		rmcm->funcs->connect_mpcc(rmcm, rmcm_inst, params->mpcc_id);
-diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn60/dcn60_hwseq.h b/drivers/gpu/drm/amd/display/dc/hwss/dcn60/dcn60_hwseq.h
-index b88f4304b1b9..d37d9f47c223 100644
---- a/drivers/gpu/drm/amd/display/dc/hwss/dcn60/dcn60_hwseq.h
-+++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn60/dcn60_hwseq.h
-@@ -31,6 +31,6 @@ void dcn60_program_perfmon(struct dc *dc, struct dc_state *context);
- bool dcn60_apply_idle_power_optimizations(struct dc *dc, bool enable);
- bool dcn60_dsc_pg_status(struct dce_hwseq *hws, unsigned int dsc_inst);
- 
--bool dcn60_set_rmcm_luts(struct set_input_transfer_func_params *params);
-+bool dcn60_set_rmcm_luts(const struct set_rmcm_luts_params *params);
- 
- #endif /* __DC_HWSS_DCN60_H__ */
+ static bool wait_for_reset_trigger_to_occur(
+diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn10/dcn10_hwseq.h b/drivers/gpu/drm/amd/display/dc/hwss/dcn10/dcn10_hwseq.h
+index c62a32115e11..e62d7b38166a 100644
+--- a/drivers/gpu/drm/amd/display/dc/hwss/dcn10/dcn10_hwseq.h
++++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn10/dcn10_hwseq.h
+@@ -58,6 +58,8 @@ void dcn10_set_wait_for_update_needed_for_pipe(
+ 	struct dc *dc,
+ 	struct pipe_ctx *pipe_ctx);
+ void dcn10_tg_lock(struct tg_lock_params *params);
++bool dcn10_build_cursor_lock_sequence(struct dc *dc, struct pipe_ctx *pipe, bool lock,
++		struct cursor_lock_sequence_params *params);
+ void dcn10_cursor_lock(struct dc *dc, struct pipe_ctx *pipe, bool lock);
+ void dcn10_blank_pixel_data(
+ 		struct dc *dc,
+diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn10/dcn10_init.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn10/dcn10_init.c
+index bc3ac96de688..58cca5facdec 100644
+--- a/drivers/gpu/drm/amd/display/dc/hwss/dcn10/dcn10_init.c
++++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn10/dcn10_init.c
+@@ -57,6 +57,7 @@ static const struct hw_sequencer_funcs dcn10_funcs = {
+ 	.disable_audio_stream = dce110_disable_audio_stream,
+ 	.disable_plane = dcn10_disable_plane,
+ 	.build_pipe_control_lock_sequence = dce_build_pipe_control_lock_sequence,
++	.build_cursor_lock_sequence = dcn10_build_cursor_lock_sequence,
+ 	.tg_lock = dcn10_tg_lock,
+ 	.cursor_lock = dcn10_cursor_lock,
+ 	.interdependent_update_lock = dcn10_lock_all_pipes,
+diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn20/dcn20_init.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn20/dcn20_init.c
+index 789bde439192..660ffe71060b 100644
+--- a/drivers/gpu/drm/amd/display/dc/hwss/dcn20/dcn20_init.c
++++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn20/dcn20_init.c
+@@ -58,6 +58,7 @@ static const struct hw_sequencer_funcs dcn20_funcs = {
+ 	.disable_audio_stream = dce110_disable_audio_stream,
+ 	.disable_plane = dcn20_disable_plane,
+ 	.build_pipe_control_lock_sequence = dcn20_build_pipe_control_lock_sequence,
++	.build_cursor_lock_sequence = dcn10_build_cursor_lock_sequence,
+ 	.tg_lock = dcn20_tg_lock,
+ 	.interdependent_update_lock = dcn10_lock_all_pipes,
+ 	.cursor_lock = dcn10_cursor_lock,
+diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn201/dcn201_init.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn201/dcn201_init.c
+index 33c22d9bbd2e..f8bf32dba39e 100644
+--- a/drivers/gpu/drm/amd/display/dc/hwss/dcn201/dcn201_init.c
++++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn201/dcn201_init.c
+@@ -58,6 +58,7 @@ static const struct hw_sequencer_funcs dcn201_funcs = {
+ 	.disable_audio_stream = dce110_disable_audio_stream,
+ 	.disable_plane = dcn10_disable_plane,
+ 	.build_pipe_control_lock_sequence = dce_build_pipe_control_lock_sequence,
++	.build_cursor_lock_sequence = dcn10_build_cursor_lock_sequence,
+ 	.tg_lock = dcn201_tg_lock,
+ 	.interdependent_update_lock = dcn10_lock_all_pipes,
+ 	.cursor_lock = dcn10_cursor_lock,
+diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn21/dcn21_init.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn21/dcn21_init.c
+index 39bf0e51ec7c..85947c59c249 100644
+--- a/drivers/gpu/drm/amd/display/dc/hwss/dcn21/dcn21_init.c
++++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn21/dcn21_init.c
+@@ -58,6 +58,7 @@ static const struct hw_sequencer_funcs dcn21_funcs = {
+ 	.disable_audio_stream = dce110_disable_audio_stream,
+ 	.disable_plane = dcn20_disable_plane,
+ 	.build_pipe_control_lock_sequence = dcn20_build_pipe_control_lock_sequence,
++	.build_cursor_lock_sequence = dcn10_build_cursor_lock_sequence,
+ 	.tg_lock = dcn20_tg_lock,
+ 	.interdependent_update_lock = dcn10_lock_all_pipes,
+ 	.cursor_lock = dcn10_cursor_lock,
+diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn30/dcn30_init.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn30/dcn30_init.c
+index ce42b8216f3b..2e3937750a29 100644
+--- a/drivers/gpu/drm/amd/display/dc/hwss/dcn30/dcn30_init.c
++++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn30/dcn30_init.c
+@@ -59,6 +59,7 @@ static const struct hw_sequencer_funcs dcn30_funcs = {
+ 	.disable_plane = dcn20_disable_plane,
+ 	.disable_pixel_data = dcn20_disable_pixel_data,
+ 	.build_pipe_control_lock_sequence = dcn20_build_pipe_control_lock_sequence,
++	.build_cursor_lock_sequence = dcn10_build_cursor_lock_sequence,
+ 	.tg_lock = dcn20_tg_lock,
+ 	.interdependent_update_lock = dcn10_lock_all_pipes,
+ 	.cursor_lock = dcn10_cursor_lock,
+diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn301/dcn301_init.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn301/dcn301_init.c
+index 5ed4305e4663..11109c29782f 100644
+--- a/drivers/gpu/drm/amd/display/dc/hwss/dcn301/dcn301_init.c
++++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn301/dcn301_init.c
+@@ -60,6 +60,7 @@ static const struct hw_sequencer_funcs dcn301_funcs = {
+ 	.disable_audio_stream = dce110_disable_audio_stream,
+ 	.disable_plane = dcn20_disable_plane,
+ 	.build_pipe_control_lock_sequence = dcn20_build_pipe_control_lock_sequence,
++	.build_cursor_lock_sequence = dcn10_build_cursor_lock_sequence,
+ 	.tg_lock = dcn20_tg_lock,
+ 	.interdependent_update_lock = dcn10_lock_all_pipes,
+ 	.cursor_lock = dcn10_cursor_lock,
+diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn31/dcn31_init.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn31/dcn31_init.c
+index c7055312cc3d..55c61abc0ef8 100644
+--- a/drivers/gpu/drm/amd/display/dc/hwss/dcn31/dcn31_init.c
++++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn31/dcn31_init.c
+@@ -62,6 +62,7 @@ static const struct hw_sequencer_funcs dcn31_funcs = {
+ 	.disable_plane = dcn20_disable_plane,
+ 	.disable_pixel_data = dcn20_disable_pixel_data,
+ 	.build_pipe_control_lock_sequence = dcn20_build_pipe_control_lock_sequence,
++	.build_cursor_lock_sequence = dcn10_build_cursor_lock_sequence,
+ 	.tg_lock = dcn20_tg_lock,
+ 	.interdependent_update_lock = dcn10_lock_all_pipes,
+ 	.cursor_lock = dcn10_cursor_lock,
+diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn314/dcn314_init.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn314/dcn314_init.c
+index 69b020e2c4b2..ff2a4c1a6050 100644
+--- a/drivers/gpu/drm/amd/display/dc/hwss/dcn314/dcn314_init.c
++++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn314/dcn314_init.c
+@@ -64,6 +64,7 @@ static const struct hw_sequencer_funcs dcn314_funcs = {
+ 	.disable_plane = dcn20_disable_plane,
+ 	.disable_pixel_data = dcn20_disable_pixel_data,
+ 	.build_pipe_control_lock_sequence = dcn20_build_pipe_control_lock_sequence,
++	.build_cursor_lock_sequence = dcn10_build_cursor_lock_sequence,
+ 	.tg_lock = dcn20_tg_lock,
+ 	.interdependent_update_lock = dcn10_lock_all_pipes,
+ 	.cursor_lock = dcn10_cursor_lock,
+diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn32/dcn32_init.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn32/dcn32_init.c
+index b755df909871..aea2875d8fb7 100644
+--- a/drivers/gpu/drm/amd/display/dc/hwss/dcn32/dcn32_init.c
++++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn32/dcn32_init.c
+@@ -62,6 +62,7 @@ static const struct hw_sequencer_funcs dcn32_funcs = {
+ 	.disable_plane = dcn20_disable_plane,
+ 	.disable_pixel_data = dcn20_disable_pixel_data,
+ 	.build_pipe_control_lock_sequence = dcn20_build_pipe_control_lock_sequence,
++	.build_cursor_lock_sequence = dcn10_build_cursor_lock_sequence,
+ 	.tg_lock = dcn20_tg_lock,
+ 	.interdependent_update_lock = dcn32_interdependent_update_lock,
+ 	.cursor_lock = dcn10_cursor_lock,
+diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn35/dcn35_init.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn35/dcn35_init.c
+index 2119a8e000e9..8795b1a3e6c5 100644
+--- a/drivers/gpu/drm/amd/display/dc/hwss/dcn35/dcn35_init.c
++++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn35/dcn35_init.c
+@@ -66,6 +66,7 @@ static const struct hw_sequencer_funcs dcn35_funcs = {
+ 	.disable_plane = dcn35_disable_plane,
+ 	.disable_pixel_data = dcn20_disable_pixel_data,
+ 	.build_pipe_control_lock_sequence = dcn20_build_pipe_control_lock_sequence,
++	.build_cursor_lock_sequence = dcn10_build_cursor_lock_sequence,
+ 	.tg_lock = dcn20_tg_lock,
+ 	.interdependent_update_lock = dcn10_lock_all_pipes,
+ 	.cursor_lock = dcn10_cursor_lock,
+diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn351/dcn351_init.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn351/dcn351_init.c
+index 0e148c6e5c50..29bd9de00d4e 100644
+--- a/drivers/gpu/drm/amd/display/dc/hwss/dcn351/dcn351_init.c
++++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn351/dcn351_init.c
+@@ -65,6 +65,7 @@ static const struct hw_sequencer_funcs dcn351_funcs = {
+ 	.disable_plane = dcn35_disable_plane,
+ 	.disable_pixel_data = dcn20_disable_pixel_data,
+ 	.build_pipe_control_lock_sequence = dcn20_build_pipe_control_lock_sequence,
++	.build_cursor_lock_sequence = dcn10_build_cursor_lock_sequence,
+ 	.tg_lock = dcn20_tg_lock,
+ 	.interdependent_update_lock = dcn10_lock_all_pipes,
+ 	.cursor_lock = dcn10_cursor_lock,
+diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn401/dcn401_init.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn401/dcn401_init.c
+index 09737dddce3e..53d6fab1f400 100644
+--- a/drivers/gpu/drm/amd/display/dc/hwss/dcn401/dcn401_init.c
++++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn401/dcn401_init.c
+@@ -42,6 +42,7 @@ static const struct hw_sequencer_funcs dcn401_funcs = {
+ 	.disable_plane = dcn20_disable_plane,
+ 	.disable_plane_sequence = dcn401_disable_plane_sequence,
+ 	.build_pipe_control_lock_sequence = dcn20_build_pipe_control_lock_sequence,
++	.build_cursor_lock_sequence = dcn10_build_cursor_lock_sequence,
+ 	.tg_lock = dcn20_tg_lock,
+ 	.interdependent_update_lock = dcn401_interdependent_update_lock,
+ 	.cursor_lock = dcn10_cursor_lock,
+diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn42/dcn42_init.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn42/dcn42_init.c
+index 00fcb2559247..1894a4f57a75 100644
+--- a/drivers/gpu/drm/amd/display/dc/hwss/dcn42/dcn42_init.c
++++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn42/dcn42_init.c
+@@ -44,6 +44,7 @@ static const struct hw_sequencer_funcs dcn42_funcs = {
+ 	.disable_audio_stream = dce110_disable_audio_stream,
+ 	.disable_plane = dcn35_disable_plane,
+ 	.build_pipe_control_lock_sequence = dcn20_build_pipe_control_lock_sequence,
++	.build_cursor_lock_sequence = dcn10_build_cursor_lock_sequence,
+ 	.tg_lock = dcn20_tg_lock,
+ 	.interdependent_update_lock = dcn401_interdependent_update_lock,
+ 	.cursor_lock = dcn10_cursor_lock,
+diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn60/dcn60_init.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn60/dcn60_init.c
+index d5c8dcc86a9f..649c8ea5150c 100644
+--- a/drivers/gpu/drm/amd/display/dc/hwss/dcn60/dcn60_init.c
++++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn60/dcn60_init.c
+@@ -44,6 +44,7 @@ static const struct hw_sequencer_funcs dcn60_funcs = {
+ 	.disable_plane = dcn20_disable_plane,
+ 	.disable_plane_sequence = dcn401_disable_plane_sequence,
+ 	.build_pipe_control_lock_sequence = dcn20_build_pipe_control_lock_sequence,
++	.build_cursor_lock_sequence = dcn10_build_cursor_lock_sequence,
+ 	.tg_lock = dcn20_tg_lock,
+ 	.interdependent_update_lock = dcn401_interdependent_update_lock,
+ 	.cursor_lock = dcn10_cursor_lock,
 diff --git a/drivers/gpu/drm/amd/display/dc/hwss/hw_sequencer.h b/drivers/gpu/drm/amd/display/dc/hwss/hw_sequencer.h
-index dac709188891..3bf9a15be3dc 100644
+index da795c6501f5..dac709188891 100644
 --- a/drivers/gpu/drm/amd/display/dc/hwss/hw_sequencer.h
 +++ b/drivers/gpu/drm/amd/display/dc/hwss/hw_sequencer.h
-@@ -101,16 +101,58 @@ struct update_plane_addr_params {
+@@ -1154,10 +1154,34 @@ struct hubp_mem_program_viewport_params {
+ 	const struct rect *viewport_c;
  };
  
- struct set_input_transfer_func_params {
+-struct cursor_lock_params {
 -	struct dc *dc;
-+	struct dce_hwseq *hws;
- 	struct dpp *dpp;
- 	struct hubp *hubp;
- 	struct hubp *primary_hubp;
- 	struct mpc *mpc;
- 	struct rmcm *rmcm;
-+	/* Borrowed res_pool->rmcm array, valid for the driver lifetime */
-+	struct rmcm **rmcm_pool;
-+	int rmcm_count;
- 	int mpcc_id;
--	struct dc_stream_state *stream;
- 	struct input_pixel_processor *ipp;
--	struct dc_plane_state *plane_state;
-+	enum surface_pixel_format format;
-+	enum dc_scaling_linearity scaling_linearity;
-+	bool always_use_regamma;
-+	bool blend_enable;
-+	bool shaper_enable;
-+	bool lut3d_enable;
-+	bool lut3d_dma_enable;
-+	bool rmcm_enable;
-+	/* Borrowed from the plane state, must stay valid until the step executes */
-+	const struct dc_transfer_func *in_transfer_func;
-+	const struct dc_gamma *gamma_correction;
-+	const struct dc_plane_cm *cm;
+-	struct pipe_ctx *pipe_ctx;
++struct tg_delay_cursor_until_vupdate_params {
++	struct timing_generator *tg;
++	uint32_t h_total;
++	uint32_t v_total;
++	uint32_t pix_clk_100hz;
++	uint32_t vupdate_start;
++	uint32_t vupdate_end;
 +};
 +
-+/* Arguments of the set_mcm_luts hook, built from set_input_transfer_func_params. */
-+struct set_mcm_luts_params {
-+	struct dpp *dpp;
-+	struct hubp *hubp;
-+	struct hubp *primary_hubp;
++struct mpc_cursor_lock_params {
 +	struct mpc *mpc;
-+	int mpcc_id;
-+	bool blend_enable;
-+	bool shaper_enable;
-+	bool lut3d_enable;
-+	bool lut3d_dma_enable;
-+	bool rmcm_enable;
-+	const struct dc_plane_cm *cm;
++	int opp_inst;
++	bool lock;
 +};
 +
-+/* Arguments of the set_rmcm_luts hook, built from set_input_transfer_func_params. */
-+struct set_rmcm_luts_params {
-+	struct dpp *dpp;
-+	struct hubp *hubp;
-+	struct rmcm *rmcm;
-+	struct rmcm **rmcm_pool;
-+	int rmcm_count;
-+	int mpcc_id;
-+	bool shaper_enable;
-+	bool lut3d_enable;
-+	bool lut3d_dma_enable;
-+	const struct dc_plane_cm *cm;
++struct dmub_hw_lock_mgr_cmd_params {
++	struct dc_dmub_srv *dmub_srv;
+ 	bool lock;
++	union dmub_hw_lock_flags hw_locks;
++	struct dmub_hw_lock_inst_flags inst_flags;
++};
++
++struct cursor_lock_sequence_params {
++	bool delay_until_vupdate;
++	struct tg_delay_cursor_until_vupdate_params delay;
++	bool use_dmub_inbox1;
++	struct dmub_hw_lock_mgr_cmd_params dmub_lock;
++	struct mpc_cursor_lock_params mpc_lock;
  };
  
- struct program_gamut_remap_params {
-@@ -2735,6 +2777,12 @@ void hwss_hubp_wait_for_dcc_meta_prop(struct dc *dc, struct pipe_ctx *top_pipe_t
+ struct setup_periodic_interrupt_params {
+@@ -1536,7 +1560,9 @@ union block_sequence_params {
+ 	struct dpp_set_scaler_params dpp_set_scaler_params;
+ 	struct hubp_mem_program_viewport_params hubp_mem_program_viewport_params;
+ 	struct abort_cursor_offload_update_params abort_cursor_offload_update_params;
+-	struct cursor_lock_params cursor_lock_params;
++	struct tg_delay_cursor_until_vupdate_params tg_delay_cursor_until_vupdate_params;
++	struct mpc_cursor_lock_params mpc_cursor_lock_params;
++	struct dmub_hw_lock_mgr_cmd_params dmub_hw_lock_mgr_cmd_params;
+ 	struct setup_periodic_interrupt_params setup_periodic_interrupt_params;
+ 	struct send_cursor_info_to_dmu_params send_cursor_info_to_dmu_params;
+ 	struct set_cursor_attribute_params set_cursor_attribute_params;
+@@ -1774,7 +1800,6 @@ enum block_sequence_func {
+ 	DPP_SET_SCALER,
+ 	HUBP_MEM_PROGRAM_VIEWPORT,
+ 	ABORT_CURSOR_OFFLOAD_UPDATE,
+-	HWSS_CURSOR_LOCK,
+ 	HWSS_BEGIN_CURSOR_OFFLOAD_UPDATE,
+ 	HWSS_COMMIT_CURSOR_OFFLOAD_UPDATE,
+ 	HWSS_UPDATE_CURSOR_OFFLOAD_PIPE,
+@@ -1903,6 +1928,9 @@ enum block_sequence_func {
+ 	PMFW_SEND_MESSAGE_AND_WAIT,
+ 	DMUB_SEND_DMCUB_CMD2,
+ 	PANEL_CNTL_STORE_BACKLIGHT_LEVEL,
++	TG_DELAY_CURSOR_UNTIL_VUPDATE,
++	MPC_CURSOR_LOCK,
++	DMUB_HW_LOCK_MGR_CMD,
+ 	/* This must be the last value in this enum, add new ones above */
+ 	HWSS_BLOCK_SEQUENCE_FUNC_COUNT
+ };
+@@ -1973,6 +2001,9 @@ struct hw_sequencer_funcs {
+ 	bool (*build_pipe_control_lock_sequence)(struct dc *dc,
+ 			struct pipe_ctx *pipe, bool lock,
+ 			struct pipe_control_lock_params *params);
++	bool (*build_cursor_lock_sequence)(struct dc *dc,
++			struct pipe_ctx *pipe, bool lock,
++			struct cursor_lock_sequence_params *params);
+ 	void (*tg_lock)(struct tg_lock_params *params);
+ 	void (*interdependent_update_lock)(struct dc *dc,
+ 			struct dc_state *context, bool lock);
+@@ -2682,7 +2713,11 @@ void hwss_hubp_set_blank(union block_sequence_params *params);
  
- void hwss_set_input_transfer_func(struct dc *dc, struct pipe_ctx *pipe_ctx);
+ void hwss_phantom_hubp_post_enable(union block_sequence_params *params);
  
-+void hwss_resolve_set_input_transfer_func_params(struct dc *dc,
-+		struct pipe_ctx *pipe_ctx,
-+		struct set_input_transfer_func_params *params);
+-void hwss_cursor_lock(union block_sequence_params *params);
++void hwss_tg_delay_cursor_until_vupdate(union block_sequence_params *params);
 +
-+void hwss_dpp_set_input_transfer_func(union block_sequence_params *params);
++void hwss_mpc_cursor_lock(union block_sequence_params *params);
 +
- void hwss_add_optc_pipe_control_lock(struct block_sequence_state *seq_state,
- 		struct dc *dc, struct pipe_ctx *pipe_ctx, bool lock);
++void hwss_dmub_hw_lock_mgr_cmd(union block_sequence_params *params);
  
-@@ -2751,7 +2799,7 @@ void hwss_add_hubp_update_plane_addr(struct block_sequence_state *seq_state,
- 		struct dc *dc, struct pipe_ctx *pipe_ctx);
+ void hwss_begin_cursor_offload_update(struct dc *dc, union block_sequence_params *params);
  
- void hwss_add_dpp_set_input_transfer_func(struct block_sequence_state *seq_state,
--		struct dc *dc, struct pipe_ctx *pipe_ctx);
-+		const struct set_input_transfer_func_params *params);
+@@ -3238,6 +3273,15 @@ void hwss_add_cursor_lock(struct block_sequence_state *seq_state,
+ 		struct pipe_ctx *pipe_ctx,
+ 		bool lock);
  
- void hwss_add_dpp_program_gamut_remap(struct block_sequence_state *seq_state,
++void hwss_add_tg_delay_cursor_until_vupdate(struct block_sequence_state *seq_state,
++		const struct tg_delay_cursor_until_vupdate_params *params);
++
++void hwss_add_mpc_cursor_lock(struct block_sequence_state *seq_state,
++		const struct mpc_cursor_lock_params *params);
++
++void hwss_add_dmub_hw_lock_mgr_cmd(struct block_sequence_state *seq_state,
++		const struct dmub_hw_lock_mgr_cmd_params *params);
++
+ void hwss_add_send_update_cursor_info_to_dmu(struct block_sequence_state *seq_state,
  		struct pipe_ctx *pipe_ctx);
-diff --git a/drivers/gpu/drm/amd/display/dc/hwss/hw_sequencer_private.h b/drivers/gpu/drm/amd/display/dc/hwss/hw_sequencer_private.h
-index e4001656a330..9eabb391397c 100644
---- a/drivers/gpu/drm/amd/display/dc/hwss/hw_sequencer_private.h
-+++ b/drivers/gpu/drm/amd/display/dc/hwss/hw_sequencer_private.h
-@@ -74,6 +74,8 @@ struct tg_color;
- struct output_pixel_processor;
- struct mpcc_blnd_cfg;
- struct rmcm;
-+struct dc_transfer_func;
-+struct dc_3dlut;
  
- struct hwseq_private_funcs {
- 
-@@ -193,16 +195,15 @@ struct hwseq_private_funcs {
- 	bool (*wait_for_blank_complete)(struct output_pixel_processor *opp);
- 	void (*dccg_init)(struct dce_hwseq *hws);
- 	bool (*set_blend_lut)(struct dpp *dpp,
--			struct dc_plane_state *plane_state);
-+			const struct dc_transfer_func *blend_func);
- 	bool (*set_shaper_3dlut)(struct dpp *dpp,
--			struct dc_plane_state *plane_state);
--	bool (*set_mcm_luts)(struct dc *dc, struct dpp *dpp, struct hubp *hubp,
--			struct hubp *primary_hubp, struct mpc *mpc, int mpcc_id,
--			struct dc_stream_state *stream,
--			struct dc_plane_state *plane_state);
--	bool (*set_rmcm_luts)(struct set_input_transfer_func_params *params);
-+			const struct dc_transfer_func *shaper_func,
-+			const struct dc_3dlut *lut3d_func);
-+	bool (*set_mcm_luts)(const struct set_mcm_luts_params *params);
-+	bool (*set_rmcm_luts)(const struct set_rmcm_luts_params *params);
- 	void (*disable_mcm_luts)(struct mpc *mpc, int mpcc_id);
--	void (*disable_rmcm_luts)(struct dc *dc, struct rmcm *rmcm, struct hubp *hubp, int mpcc_id);
-+	void (*disable_rmcm_luts)(struct rmcm **rmcm_pool, int rmcm_count,
-+			struct rmcm *rmcm, struct hubp *hubp, int mpcc_id);
- 	void (*PLAT_58856_wa)(struct dc_state *context,
- 			struct pipe_ctx *pipe_ctx);
- 	void (*setup_hpo_hw_control)(const struct dce_hwseq *hws, bool enable);
-diff --git a/drivers/gpu/drm/amd/display/dc/inc/core_types.h b/drivers/gpu/drm/amd/display/dc/inc/core_types.h
-index 09395f5d4e13..538b82edbb77 100644
---- a/drivers/gpu/drm/amd/display/dc/inc/core_types.h
-+++ b/drivers/gpu/drm/amd/display/dc/inc/core_types.h
-@@ -72,8 +72,6 @@ struct resource_context;
- struct clk_bw_params;
- struct dc_mcache_params;
- 
--#define MAX_RMCM_INST  2
--
- struct resource_funcs {
- 	enum engine_id (*get_preferred_eng_id_dpia)(unsigned int dpia_index);
- 	void (*destroy)(struct resource_pool **pool);
-diff --git a/drivers/gpu/drm/amd/display/dc/inc/hw/hw_shared.h b/drivers/gpu/drm/amd/display/dc/inc/hw/hw_shared.h
-index 6109d22e1093..56ed1b18c717 100644
---- a/drivers/gpu/drm/amd/display/dc/inc/hw/hw_shared.h
-+++ b/drivers/gpu/drm/amd/display/dc/inc/hw/hw_shared.h
-@@ -45,6 +45,8 @@
- #define MAX_PIPES 6
- #define MAX_PHANTOM_PIPES (MAX_PIPES / 2)
- 
-+#define MAX_RMCM_INST 2
-+
- #define MAX_DPIA 6
- #define MAX_CONNECTOR 6
- #define MAX_VIRTUAL_LINKS 4
 -- 
 2.56.1
 
