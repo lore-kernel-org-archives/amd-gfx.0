@@ -2,43 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 175F3606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A562606A320
 	for <amd-gfx@archiver.kernel.org>; Tue,  1 Dec 2026 20:27:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=WSmLfcsX
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=K6RUPhN8
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A671510FCE4;
+	by gabe.freedesktop.org (Postfix) with ESMTP id F3A3C10FCDD;
 	Tue,  1 Dec 2026 20:27:10 +0000 (UTC)
-Received: from CY7PR03CU001.outbound.protection.outlook.com
- (mail-westcentralusazon11010020.outbound.protection.outlook.com
- [40.93.198.20])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C233710FCDD
- for <amd-gfx@lists.freedesktop.org>; Tue,  1 Dec 2026 20:26:51 +0000 (UTC)
+Received: from BN1PR04CU002.outbound.protection.outlook.com
+ (mail-eastus2azon11010035.outbound.protection.outlook.com [52.101.56.35])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0670210FCDE
+ for <amd-gfx@lists.freedesktop.org>; Tue,  1 Dec 2026 20:26:54 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=FZQvA6G2bOdtvVfYXpmoixHgndFYWWAh/KF8fg9N9yMp5pYGVof4srxfgVSPUBhsguXH0Wmyd4kEeFtqpHibpXj45tiCcACeCKrH28t/eDWwPHwlVruNmvPBEFvBmdHXWN2rkhmwI7WEb+12c8LOD2VOCyPOFlLndCZT2IbedCzWGKewiZ2l/qI3RwUnoxVBsEX7tj5LyOy6+M4vU/fUECJJH0HmZ2ng6BthZmuNNhlmp96K/NxMF0ijIq399h3crc2zVWTidn9gXJNLSwUFFZEY7rz2DhMko+1d3rKWZA6QMZzNEglQZo6Ptd38J8VIN5YNXdjQu7FOiDlDDpdlGA==
+ b=AdNewW7wFFCs9pEKwUxZe6FYjPsoz6lgW4sPrLQuicFzRVT5gRgKvBJZhO9ScN2AQSV1ApDIqRyJv+FkOMKqKonZlcfQehT9VZYbb8fUllVHDYreZ7ZVfuLQsiK7UHFP2ji7Hc+iuoDbByWhnHf8rBxewhZ0j0Nc9mARdo2/rBE6TPO2Dutlq4gvfao4/Gi2yZbPIDeB2zZ3AOK9FmNIWBn2lL1/HVriqad1leyxnwk3EUUOiOdv5Gtz2YwY+3OjlsOVpTkHJkmFwVvSIFoLjJQNwAh2nNtfKlUaCFG9annlTa67cpQ6iI0htsRHbYRPGoMipOJoE98x/J/ceqYHyA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=GpKzeatMSahjWJnP37CZqWtRARBUPiTr+lWXdeByP+0=;
- b=s57J1XohlVwtYNCpZTwS3VpfNbq8kzmOwT3Qx4USn9A+hqNLhvQICmUxDXtzXeM1TMJcnhQVl5OCLHuxiWOGQpVmwtjPv3nKeQRzUgkPuN7Dvn/4iPwpjfu0hnsW8xidQUddcAKCQ0TQiAES4wtqZ7lgVWqVOlL2ySR8BJPa2NudSd3pplkyi8WyFbpttRIKV4YvDAwOsD6Xtl6Myqdf2sTA0J2/hqCluTMLOteMulJLKsQ8eofCI5gfHu53Smja59jDtauA3JLuKUctWn18dWxcxShLdcx5mQ8VZ4KQRxdmlqkRPwLNFKCwAOF6IyYMRjujwiNwVj9MmfXZ6c/FJg==
+ bh=CpZflFOWDbyoimAXqZerSmbdBUOSZinWK0+y1XQKH40=;
+ b=Vt7APyafe2+s7ijV0L9fsAOFcmsUwgNKx0A3TO54KwW7MC9ozy19nU2yoxAEGtiqSyd4iF09VRH4FTNrd5Yqb5CDKFtIS66/kXS7hdyCTNHhOstpoGLC1DmfJWJonVx41jrmXXBC0Qcm+P3fsPfTtHcwPHX7m9Q6h0KYUXg9JIjDh/xfWpcav2ICxB9M7wmhtClwFVqJG7uKH4DVAyZgXu6WWl7Yfbqivn5FcTPffrP6eflMPu0FH7mldu6KpoK0ZeB+Bh3iMpcecYqIFzerxdpf37HxtGBVpVJllvnMeP4J7gEeR1JHsWr3+YY30xUZC6bDG0E93b9z2H0EVUMd2A==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=GpKzeatMSahjWJnP37CZqWtRARBUPiTr+lWXdeByP+0=;
- b=WSmLfcsXaXavX4g9/fT9U/y6EXysk5QKUdQWIvs06RmaRTT8tYMIgrE3krvx3mWjvC3Un726LPl+XlqzOkhjZfGI91MUkGX7+OrXefpdwX2jaCpDBbHVMB6vRITJ+mKWnvzg015CfF8XH20nTFndeRA6DgFbAwsfm04297wPYac=
-Received: from DS1PR06CA0026.namprd06.prod.outlook.com (2603:10b6:8:23e::18)
- by SN7PR12MB8001.namprd12.prod.outlook.com (2603:10b6:806:340::5) with
+ bh=CpZflFOWDbyoimAXqZerSmbdBUOSZinWK0+y1XQKH40=;
+ b=K6RUPhN8Yn2EgbJvi7ftIGAltTQlQyX9gZtomdn1bg7fNtwMjwkyoW+GYjWHf29F0VG+3Pwcg+ioC+WvFFv9xiZkyXcb2yO1yWgtsKEWfytkTnQjkF+5tEK1WcBDgPGuo7I2tU4H0iz5HaYys+FWnTleibrZUgX762brngdtZX8=
+Received: from CH0PR04CA0023.namprd04.prod.outlook.com (2603:10b6:610:76::28)
+ by DS0PR12MB7825.namprd12.prod.outlook.com (2603:10b6:8:14d::13) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Tue, 1 Dec
- 2026 20:26:35 +0000
-Received: from CH7PEPF0000001C.namprd21.prod.outlook.com
- (2603:10b6:8:23e:cafe::1f) by DS1PR06CA0026.outlook.office365.com
- (2603:10b6:8:23e::18) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
+ 2026 20:26:49 +0000
+Received: from DSM2EPF0000000C.namprd02.prod.outlook.com
+ (2603:10b6:610:76:cafe::77) by CH0PR04CA0023.outlook.office365.com
+ (2603:10b6:610:76::28) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Tue, 1
- Dec 2026 20:26:35 +0000
+ Dec 2026 20:26:49 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com;
  dkim=none (message not signed)
@@ -47,13 +46,13 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
  client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
 Received: from satlexmb07.amd.com (165.204.84.17) by
- CH7PEPF0000001C.mail.protection.outlook.com (10.167.244.171) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.0 via Frontend Transport; Tue, 1 Dec 2026 20:26:35 +0000
+ DSM2EPF0000000C.mail.protection.outlook.com (10.167.23.6) with Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Tue, 1 Dec 2026 20:26:48 +0000
 Received: from georzhanmkm.amd.com (10.180.168.240) by satlexmb07.amd.com
  (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 1 Dec
- 2026 14:26:26 -0600
+ 2026 14:26:32 -0600
 From: George Zhang <george.zhang@amd.com>
 To: <amd-gfx@lists.freedesktop.org>
 CC: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
@@ -62,45 +61,46 @@ CC: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
  Zuo" <jerry.zuo@amd.com>, Dan Wheeler <daniel.wheeler@amd.com>, Ray Wu
  <Ray.Wu@amd.com>, Ivan Lipski <ivan.lipski@amd.com>, Alex Hung
  <alex.hung@amd.com>, James Lin <PingLei.Lin@amd.com>, Chenyu Chen
- <Chen-Yu.Chen@amd.com>, deguo <deshui.guo@amd.com>, Samson Tam
- <samson.tam@amd.com>, George Zhang <george.zhang@amd.com>
-Subject: [PATCH v2 09/30] drm/amd/display: Precompute EASF lookup thresholds
-Date: Tue, 1 Dec 2026 15:22:43 -0500
-Message-ID: <20261201202451.463794-11-george.zhang@amd.com>
+ <Chen-Yu.Chen@amd.com>, Alvin Lee <alvin.lee2@amd.com>, George Zhang
+ <george.zhang@amd.com>
+Subject: [PATCH v2 17/30] drm/amd/display: Revoke alternate channel P-State
+ before pipe teardown
+Date: Tue, 1 Dec 2026 15:22:51 -0500
+Message-ID: <20261201202451.463794-19-george.zhang@amd.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261201202451.463794-2-george.zhang@amd.com>
 References: <20261201202451.463794-2-george.zhang@amd.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
 X-ClientProxiedBy: satlexmb07.amd.com (10.181.42.216) To satlexmb07.amd.com
  (10.181.42.216)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH7PEPF0000001C:EE_|SN7PR12MB8001:EE_
-X-MS-Office365-Filtering-Correlation-Id: 015c4f63-911a-4098-1f85-08df4fe9654f
+X-MS-TrafficTypeDiagnostic: DSM2EPF0000000C:EE_|DS0PR12MB7825:EE_
+X-MS-Office365-Filtering-Correlation-Id: 11427320-0f66-4e91-8a91-08df4fe96d28
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|82310400026|36860700016|1800799024|23010399003|11063799006|261009223027099003|18002099003|22082099003|3023799007|10067099003|261028144727099003|56012099006|261026140227099003|261021121427099003|261021123027099003|261022075727099003|261102123227099003|261022105027099003;
-X-Microsoft-Antispam-Message-Info: G92xHx8JXanwLtAniobqU6x63KXqJoEykHwaa6l6mVq62xSk1Vv4WOOj+OY36xZAbgXEWKmfZXDrgpfd3lL6J4G+LMW7dSmEjHoi9ydc6c8sqx8LVKL4on4rPVPff4Fjc1tVJWr6LN96EPJMeQB07hoCXRpy1lD7PvzYG1nadqtTAc+BVSSdbRq5nqQW6X+KIYlJCWiydhw/cd4gm+xlRFLn1zCYt8NeRmeT3UQU6dXCeTMVMcTSzMctJYYEUb5tMOEC7+2xHrMTJojZD3CCSq/kdPT1FCRVQRUaJiMgX9Z0JgNzVrbI1UCqONu84XjzFO6ru05dlp/L9Wiie4HbUv+V9jZwr5KObg6PPtTTlKN8MgMuIsoRHXaiyW95iZBhwkwQzWYNknUzoE+psMJZxgGto99m9K8V4eLYIGQ9podorR9GHSYwladdEAGL0pEkhKpAZusqFRn/MDa3jHTJtSQsFSzziZrIw1cIgPULvlksKkcLr/AiyTuQLlaqMiWhjOMuItMRnE+zYyrfrHzNEEuMffuW/z5A1/JYpRR9idsKdmH+SSaI+S3igJY3TSAGUU3GT6S5ADNoG5DZ+iV4ViVz94XKUDrbc9I3xSyopP4JDN02H8b8KDfw244o7QtiobdHDMYd8ZHa9a4qU1Jkgdf751s+7QgCJ+/T4IaKcGc=
-X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:; LANG:en; SCL:1; SRV:;
+ ARA:13230040|36860700016|376014|1800799024|23010399003|82310400026|261102123227099003|10067099003|56012099006|261026121527099003|261026140227099003|261028144727099003|261022105027099003|261022075727099003|261021123027099003|261021121427099003|261009223027099003|18002099003|22082099003|11063799006|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info: nlJScct13URZdwASJzE2jhNrEjPQ0XFUV7nUftIgjeoppIY4dz1Pp8axADtAwUpI208rtHiJOWdxVprP7bqwJxrjJNTJ3e/u5nrD/je2Cje3Km0nmV2O9VBv1jArxCXeDqUn9B4UgTXHklcpsfrxS/bThvBcKM97D7MlSGvQ6tQNS89OrT9+CBvrjiKwQIpceLWb/8ZWyaE+cmib7kHF1NASTc1d0Wv8fF2SknLAQpmadsS4MKtUVEuZUwYQIL4fM6lavYyBDoIihPURU0UvnGKzRe0y2m7WR4AYx2c/T3Dh3HeXkH9DvHfOU3f5QwGQbLtKztcvC6d+ijE0NjLA1tjDbRN9nHGJuPT+dd75Ivj1Mdi7R0YkDEPoKO5S4Gbr9QwEZfe269cDiHuw6ERHjVMpQeJgyyI8E+T3MP5cikWbKDmLpVmDSdGKxfDrPZHqWMGcSF8CkZ4Wp90P6W2lWuLe8Mg0v75pLXnivdPaMqR2X/D7tkWWebd6vSk9eAN+XZRUo24CwpDJwJUdYFKngBzyp6lVgmqXKfnqPejKQwmWsiMKck4rp31ikUrpN0etLr7rmAw9nWyyKHO5k/dEpH3LepG1eyXNQVAl+Q6ojrflmmCLwp8Dkz3fKLja+o/ltNH4GqQZfU1PojlmTowjhK51rhPh6Xm9OCOzWocCj63gHPchpNrGiqTcO2N7/7/aaSfKeprZAMSQZ8V+z1UmiA==
+X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:satlexmb07.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(376014)(82310400026)(36860700016)(1800799024)(23010399003)(11063799006)(261009223027099003)(18002099003)(22082099003)(3023799007)(10067099003)(261028144727099003)(56012099006)(261026140227099003)(261021121427099003)(261021123027099003)(261022075727099003)(261102123227099003)(261022105027099003);
+ SFS:(13230040)(36860700016)(376014)(1800799024)(23010399003)(82310400026)(261102123227099003)(10067099003)(56012099006)(261026121527099003)(261026140227099003)(261028144727099003)(261022105027099003)(261022075727099003)(261021123027099003)(261021121427099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(6133799003)(3023799007);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: taggYVPfYy2YxeWbD8xFJDOo6wGH+v+7tE0M2SVxK8X/b6jivJ7rmuwxBRKAfJaAXLG6JEyld5cRqcNBl5Fmo9YcZ8Zo+pxGb8gMJjcx2Z6CDB6GO55aJ7dP/riYg4nLbckreTCZy8Zl+LFP5xztrD/cQT0lXfpsnjhuEnGaCByRj1h1fWg//ckiov65o3lXscwcW21XSB3Qsmk3X5tgPsXhaBptOQ1SqK0fG4dSWtDdFlcUBxyqynOdXgeQshAmkGikE3HdAx2sju49hq3LYGhtWnuIdX1agdvs1TnyscxUXcn1ro7kAr6a2bgPJVQa6TMcUSC1D8uz9QNXci09dlRmagJkoln9CFQMD+OncFHXhEWXNtAucQuVUWrUbr3M/LxFefKCK+wopDN3p+QsAyE5heDPUanwknbMsCnaEDm1eyoeJa/9+IaaEDC5tgL1
+X-MS-Exchange-AntiSpam-MessageData-0: RipJzp/Q5KlrovuKd1nBEzpIUeulWR1QKM1TgF7pzMMfwjMiYZh7SufcyMXaYISac2ny1nwA16eMwnSF4Awb0ie3INahkcOORTUUb4abXVkUUVIcSaJQyjhbOMbkI+RmEcJN+sutbSrQjRIbm+cKwKhUs5GcS+/+qec94WsVp+1fHs+PImRt07koCUwtt2CsjdpZM1mPhfSyIpzedwu06X1e4LuZnCi+3jj3UShQFfLOYDWfJFulJupRc1lnr7R8bqY0WD1wUEJMLaaoI+KCxbhDNuiNtsJVt7xbmi2cujd7w2h9Cak8unCktc8mttPHj31S9n/3+6fgeBGv/QTc5wGRiTBf66nsFrmEeNHH6wVR65/Q4DkAe8YcurdACOCYZxuUSZkdLTrCVisCbD3r7Nca+An/nKjYh2cWoIv6u9E8+TqjkCURXpmoafVVxm9L
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 20:26:35.5005 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 015c4f63-911a-4098-1f85-08df4fe9654f
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 20:26:48.6439 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 11427320-0f66-4e91-8a91-08df4fe96d28
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
  Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: CH7PEPF0000001C.namprd21.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthSource: DSM2EPF0000000C.namprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB8001
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB7825
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -118,623 +118,145 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: deguo <deshui.guo@amd.com>
+From: Ivan Lipski <ivan.lipski@amd.com>
 
-[WHY]
-EASF register lookups and filter selection repeatedly convert
-constant scale-ratio thresholds to 31.32 fixed-point values at runtime.
+[Why]
+A modeset after stress testing can hang PMFW. The hang only happens
+when alternate channel P-State switching is in use.
 
-[HOW]
-Precompute the thresholds at compile time with the same rounding
-as spl_fixpt_from_fraction. Use them for register lookups and
-3/4/6-tap coefficient selection in both S1.10 and S1.12 formats.
-Mark the lookup tables const. Name the macro parameters num and denom.
+Alternate channel P-State permission was sequenced the opposite way to
+UCLK/FCLK P-State: it could be enabled during prepare_bandwidth, before
+the new configuration was programmed, and was only disabled during
+optimize_bandwidth, after the old configuration had been torn down.
+PMFW could therefore start an alternate channel switch that depended on
+a display being disabled and never complete it.
 
-Cc: Samson Tam <samson.tam@amd.com>
-Signed-off-by: Deshui Guo <deshui.guo@amd.com>
+The IndicatePstateStatus messages also did not follow the computed
+action. With no active planes, prepare_bandwidth decided to revoke
+UCLK/FCLK P-State but still told PMFW they were allowed, and the enable
+message could briefly re-allow a state the action was revoking.
+
+[How]
+Only allow alternate channel P-State when it is safe to lower, and
+revoke it as soon as the new state does not support it.
+
+Only treat zero active planes as UCLK/FCLK P-State support when it is
+safe to lower, so prepare_bandwidth never grants it for a config that
+has not been programmed yet.
+
+Derive allow_uclk, allow_fclk and alt_ch_enable once from the action
+and the current clocks. The IndicatePstateStatus messages no longer
+recount the active planes to allow UCLK/FCLK P-State on their own; the
+zero plane case is decided only by the action.
+
+Cc: Alvin Lee <alvin.lee2@amd.com>
+Signed-off-by: Ivan Lipski <ivan.lipski@amd.com>
 Signed-off-by: George Zhang <george.zhang@amd.com>
 ---
- .../display/dc/sspl/dc_spl_scl_easf_filters.c | 478 +++++++++---------
- .../display/dc/sspl/dc_spl_scl_easf_filters.h |   3 +-
- 2 files changed, 241 insertions(+), 240 deletions(-)
+ .../display/dc/clk_mgr/dcn60/dcn60_clk_mgr.c  | 35 ++++++++++---------
+ 1 file changed, 19 insertions(+), 16 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/display/dc/sspl/dc_spl_scl_easf_filters.c b/drivers/gpu/drm/amd/display/dc/sspl/dc_spl_scl_easf_filters.c
-index ffc35041d901..c2aa2bbe0dc1 100644
---- a/drivers/gpu/drm/amd/display/dc/sspl/dc_spl_scl_easf_filters.c
-+++ b/drivers/gpu/drm/amd/display/dc/sspl/dc_spl_scl_easf_filters.c
-@@ -2000,213 +2000,217 @@ static const uint16_t easf_filter_6tap_64p_ratio_1_00_s1_12[198] = {
- 0x0064, 0x3dd4, 0x09c8, 0x09c8, 0x3dd4, 0x0064,
- };
+diff --git a/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn60/dcn60_clk_mgr.c b/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn60/dcn60_clk_mgr.c
+index 9556da79cdce..4b73dd8b5382 100644
+--- a/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn60/dcn60_clk_mgr.c
++++ b/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn60/dcn60_clk_mgr.c
+@@ -1211,10 +1211,10 @@ static void dcn60_make_bandwidth_clocks_update_action(
+ 	bool dcfclk_dpm_enabled = dcn60_is_ppclk_dpm_enabled(clk_mgr_internal,
+ 			PPCLK_DCFCLK);
+ 	bool uclk_pstate_supported = new_clocks->p_state_change_support
+-			|| (total_plane_count == 0);
++			|| (total_plane_count == 0 && safe_to_lower);
  
--static struct scale_ratio_to_reg_value_lookup easf_v_bf3_mode_lookup[] = {
--	{3, 10, 0x0000},
--	{4, 10, 0x0000},
--	{5, 10, 0x0000},
--	{6, 10, 0x0000},
--	{7, 10, 0x0000},
--	{8, 10, 0x0000},
--	{9, 10, 0x0000},
--	{1, 1, 0x0000},
--	{-1, -1, 0x0002},
--};
--
--static struct scale_ratio_to_reg_value_lookup easf_h_bf3_mode_lookup[] = {
--	{3, 10, 0x0000},
--	{4, 10, 0x0000},
--	{5, 10, 0x0000},
--	{6, 10, 0x0000},
--	{7, 10, 0x0000},
--	{8, 10, 0x0000},
--	{9, 10, 0x0000},
--	{1, 1, 0x0000},
--	{-1, -1, 0x0002},
--};
--
--static struct scale_ratio_to_reg_value_lookup easf_reducer_gain6_6tap_lookup[] = {
--	{3, 10, 0x4100},
--	{4, 10, 0x4100},
--	{5, 10, 0x4100},
--	{6, 10, 0x4100},
--	{7, 10, 0x4100},
--	{8, 10, 0x4100},
--	{9, 10, 0x4100},
--	{1, 1, 0x4100},
--	{-1, -1, 0x4100},
--};
--
--static struct scale_ratio_to_reg_value_lookup easf_reducer_gain4_6tap_lookup[] = {
--	{3, 10, 0x4000},
--	{4, 10, 0x4000},
--	{5, 10, 0x4000},
--	{6, 10, 0x4000},
--	{7, 10, 0x4000},
--	{8, 10, 0x4000},
--	{9, 10, 0x4000},
--	{1, 1, 0x4000},
--	{-1, -1, 0x4000},
--};
--
--static struct scale_ratio_to_reg_value_lookup easf_gain_ring6_6tap_lookup[] = {
--	{3, 10, 0x0000},
--	{4, 10, 0x251F},
--	{5, 10, 0x291F},
--	{6, 10, 0xA51F},
--	{7, 10, 0xA51F},
--	{8, 10, 0xAA66},
--	{9, 10, 0xA51F},
--	{1, 1, 0xA640},
--	{-1, -1, 0xA640},
--};
--
--static struct scale_ratio_to_reg_value_lookup easf_gain_ring4_6tap_lookup[] = {
--	{3, 10, 0x0000},
--	{4, 10, 0x9600},
--	{5, 10, 0xA460},
--	{6, 10, 0xA8E0},
--	{7, 10, 0xAC00},
--	{8, 10, 0xAD20},
--	{9, 10, 0xAFC0},
--	{1, 1, 0xB058},
--	{-1, -1, 0xB058},
--};
--
--static struct scale_ratio_to_reg_value_lookup easf_reducer_gain6_4tap_lookup[] = {
--	{3, 10, 0x4100},
--	{4, 10, 0x4100},
--	{5, 10, 0x4100},
--	{6, 10, 0x4100},
--	{7, 10, 0x4100},
--	{8, 10, 0x4100},
--	{9, 10, 0x4100},
--	{1, 1, 0x4100},
--	{-1, -1, 0x4100},
--};
--
--static struct scale_ratio_to_reg_value_lookup easf_reducer_gain4_4tap_lookup[] = {
--	{3, 10, 0x4000},
--	{4, 10, 0x4000},
--	{5, 10, 0x4000},
--	{6, 10, 0x4000},
--	{7, 10, 0x4000},
--	{8, 10, 0x4000},
--	{9, 10, 0x4000},
--	{1, 1, 0x4000},
--	{-1, -1, 0x4000},
--};
--
--static struct scale_ratio_to_reg_value_lookup easf_gain_ring6_4tap_lookup[] = {
--	{3, 10, 0x0000},
--	{4, 10, 0x0000},
--	{5, 10, 0x0000},
--	{6, 10, 0x0000},
--	{7, 10, 0x0000},
--	{8, 10, 0x0000},
--	{9, 10, 0x0000},
--	{1, 1, 0x0000},
--	{-1, -1, 0x0000},
--};
--
--static struct scale_ratio_to_reg_value_lookup easf_gain_ring4_4tap_lookup[] = {
--	{3, 10, 0x0000},
--	{4, 10, 0x0000},
--	{5, 10, 0x0000},
--	{6, 10, 0x9900},
--	{7, 10, 0xA100},
--	{8, 10, 0xA8C0},
--	{9, 10, 0xAB20},
--	{1, 1, 0xAC00},
--	{-1, -1, 0xAC00},
--};
--
--static struct scale_ratio_to_reg_value_lookup easf_3tap_dntilt_uptilt_offset_lookup[] = {
--	{3, 10, 0x0000},
--	{4, 10, 0x0000},
--	{5, 10, 0x0000},
--	{6, 10, 0x0000},
--	{7, 10, 0x0000},
--	{8, 10, 0x4100},
--	{9, 10, 0x9F00},
--	{1, 1, 0xA4C0},
--	{-1, -1, 0xA8D8},
--};
--
--static struct scale_ratio_to_reg_value_lookup easf_3tap_uptilt_maxval_lookup[] = {
--	{3, 10, 0x0000},
--	{4, 10, 0x0000},
--	{5, 10, 0x0000},
--	{6, 10, 0x0000},
--	{7, 10, 0x0000},
--	{8, 10, 0x4000},
--	{9, 10, 0x24FE},
--	{1, 1, 0x2D64},
--	{-1, -1, 0x3ADB},
--};
--
--static struct scale_ratio_to_reg_value_lookup easf_3tap_dntilt_slope_lookup[] = {
--	{3, 10, 0x3800},
--	{4, 10, 0x3800},
--	{5, 10, 0x3800},
--	{6, 10, 0x3800},
--	{7, 10, 0x3800},
--	{8, 10, 0x3886},
--	{9, 10, 0x3940},
--	{1, 1, 0x3A4E},
--	{-1, -1, 0x3B66},
--};
--
--static struct scale_ratio_to_reg_value_lookup easf_3tap_uptilt1_slope_lookup[] = {
--	{3, 10, 0x3800},
--	{4, 10, 0x3800},
--	{5, 10, 0x3800},
--	{6, 10, 0x3800},
--	{7, 10, 0x3800},
--	{8, 10, 0x36F4},
--	{9, 10, 0x359C},
--	{1, 1, 0x3360},
--	{-1, -1, 0x2F20},
--};
--
--static struct scale_ratio_to_reg_value_lookup easf_3tap_uptilt2_slope_lookup[] = {
--	{3, 10, 0x0000},
--	{4, 10, 0x0000},
--	{5, 10, 0x0000},
--	{6, 10, 0x0000},
--	{7, 10, 0x0000},
--	{8, 10, 0x0000},
--	{9, 10, 0x359C},
--	{1, 1, 0x31F0},
--	{-1, -1, 0x1F00},
--};
--
--static struct scale_ratio_to_reg_value_lookup easf_3tap_uptilt2_offset_lookup[] = {
--	{3, 10, 0x0000},
--	{4, 10, 0x0000},
--	{5, 10, 0x0000},
--	{6, 10, 0x0000},
--	{7, 10, 0x0000},
--	{8, 10, 0x0000},
--	{9, 10, 0x9F00},
--	{1, 1, 0xA400},
--	{-1, -1, 0x9E00},
-+#define EASF_SCALE_RATIO(num, denom) \
-+	((((long long)(num) << FIXED31_32_BITS_PER_FRACTIONAL_PART) + \
-+	  (denom) / 2) / (denom))
-+
-+static const struct scale_ratio_to_reg_value_lookup easf_v_bf3_mode_lookup[] = {
-+	{EASF_SCALE_RATIO(3, 10), 0x0000},
-+	{EASF_SCALE_RATIO(4, 10), 0x0000},
-+	{EASF_SCALE_RATIO(5, 10), 0x0000},
-+	{EASF_SCALE_RATIO(6, 10), 0x0000},
-+	{EASF_SCALE_RATIO(7, 10), 0x0000},
-+	{EASF_SCALE_RATIO(8, 10), 0x0000},
-+	{EASF_SCALE_RATIO(9, 10), 0x0000},
-+	{EASF_SCALE_RATIO(1, 1), 0x0000},
-+	{-1, 0x0002},
-+};
-+
-+static const struct scale_ratio_to_reg_value_lookup easf_h_bf3_mode_lookup[] = {
-+	{EASF_SCALE_RATIO(3, 10), 0x0000},
-+	{EASF_SCALE_RATIO(4, 10), 0x0000},
-+	{EASF_SCALE_RATIO(5, 10), 0x0000},
-+	{EASF_SCALE_RATIO(6, 10), 0x0000},
-+	{EASF_SCALE_RATIO(7, 10), 0x0000},
-+	{EASF_SCALE_RATIO(8, 10), 0x0000},
-+	{EASF_SCALE_RATIO(9, 10), 0x0000},
-+	{EASF_SCALE_RATIO(1, 1), 0x0000},
-+	{-1, 0x0002},
-+};
-+
-+static const struct scale_ratio_to_reg_value_lookup easf_reducer_gain6_6tap_lookup[] = {
-+	{EASF_SCALE_RATIO(3, 10), 0x4100},
-+	{EASF_SCALE_RATIO(4, 10), 0x4100},
-+	{EASF_SCALE_RATIO(5, 10), 0x4100},
-+	{EASF_SCALE_RATIO(6, 10), 0x4100},
-+	{EASF_SCALE_RATIO(7, 10), 0x4100},
-+	{EASF_SCALE_RATIO(8, 10), 0x4100},
-+	{EASF_SCALE_RATIO(9, 10), 0x4100},
-+	{EASF_SCALE_RATIO(1, 1), 0x4100},
-+	{-1, 0x4100},
-+};
-+
-+static const struct scale_ratio_to_reg_value_lookup easf_reducer_gain4_6tap_lookup[] = {
-+	{EASF_SCALE_RATIO(3, 10), 0x4000},
-+	{EASF_SCALE_RATIO(4, 10), 0x4000},
-+	{EASF_SCALE_RATIO(5, 10), 0x4000},
-+	{EASF_SCALE_RATIO(6, 10), 0x4000},
-+	{EASF_SCALE_RATIO(7, 10), 0x4000},
-+	{EASF_SCALE_RATIO(8, 10), 0x4000},
-+	{EASF_SCALE_RATIO(9, 10), 0x4000},
-+	{EASF_SCALE_RATIO(1, 1), 0x4000},
-+	{-1, 0x4000},
-+};
-+
-+static const struct scale_ratio_to_reg_value_lookup easf_gain_ring6_6tap_lookup[] = {
-+	{EASF_SCALE_RATIO(3, 10), 0x0000},
-+	{EASF_SCALE_RATIO(4, 10), 0x251F},
-+	{EASF_SCALE_RATIO(5, 10), 0x291F},
-+	{EASF_SCALE_RATIO(6, 10), 0xA51F},
-+	{EASF_SCALE_RATIO(7, 10), 0xA51F},
-+	{EASF_SCALE_RATIO(8, 10), 0xAA66},
-+	{EASF_SCALE_RATIO(9, 10), 0xA51F},
-+	{EASF_SCALE_RATIO(1, 1), 0xA640},
-+	{-1, 0xA640},
-+};
-+
-+static const struct scale_ratio_to_reg_value_lookup easf_gain_ring4_6tap_lookup[] = {
-+	{EASF_SCALE_RATIO(3, 10), 0x0000},
-+	{EASF_SCALE_RATIO(4, 10), 0x9600},
-+	{EASF_SCALE_RATIO(5, 10), 0xA460},
-+	{EASF_SCALE_RATIO(6, 10), 0xA8E0},
-+	{EASF_SCALE_RATIO(7, 10), 0xAC00},
-+	{EASF_SCALE_RATIO(8, 10), 0xAD20},
-+	{EASF_SCALE_RATIO(9, 10), 0xAFC0},
-+	{EASF_SCALE_RATIO(1, 1), 0xB058},
-+	{-1, 0xB058},
-+};
-+
-+static const struct scale_ratio_to_reg_value_lookup easf_reducer_gain6_4tap_lookup[] = {
-+	{EASF_SCALE_RATIO(3, 10), 0x4100},
-+	{EASF_SCALE_RATIO(4, 10), 0x4100},
-+	{EASF_SCALE_RATIO(5, 10), 0x4100},
-+	{EASF_SCALE_RATIO(6, 10), 0x4100},
-+	{EASF_SCALE_RATIO(7, 10), 0x4100},
-+	{EASF_SCALE_RATIO(8, 10), 0x4100},
-+	{EASF_SCALE_RATIO(9, 10), 0x4100},
-+	{EASF_SCALE_RATIO(1, 1), 0x4100},
-+	{-1, 0x4100},
-+};
-+
-+static const struct scale_ratio_to_reg_value_lookup easf_reducer_gain4_4tap_lookup[] = {
-+	{EASF_SCALE_RATIO(3, 10), 0x4000},
-+	{EASF_SCALE_RATIO(4, 10), 0x4000},
-+	{EASF_SCALE_RATIO(5, 10), 0x4000},
-+	{EASF_SCALE_RATIO(6, 10), 0x4000},
-+	{EASF_SCALE_RATIO(7, 10), 0x4000},
-+	{EASF_SCALE_RATIO(8, 10), 0x4000},
-+	{EASF_SCALE_RATIO(9, 10), 0x4000},
-+	{EASF_SCALE_RATIO(1, 1), 0x4000},
-+	{-1, 0x4000},
-+};
-+
-+static const struct scale_ratio_to_reg_value_lookup easf_gain_ring6_4tap_lookup[] = {
-+	{EASF_SCALE_RATIO(3, 10), 0x0000},
-+	{EASF_SCALE_RATIO(4, 10), 0x0000},
-+	{EASF_SCALE_RATIO(5, 10), 0x0000},
-+	{EASF_SCALE_RATIO(6, 10), 0x0000},
-+	{EASF_SCALE_RATIO(7, 10), 0x0000},
-+	{EASF_SCALE_RATIO(8, 10), 0x0000},
-+	{EASF_SCALE_RATIO(9, 10), 0x0000},
-+	{EASF_SCALE_RATIO(1, 1), 0x0000},
-+	{-1, 0x0000},
-+};
-+
-+static const struct scale_ratio_to_reg_value_lookup easf_gain_ring4_4tap_lookup[] = {
-+	{EASF_SCALE_RATIO(3, 10), 0x0000},
-+	{EASF_SCALE_RATIO(4, 10), 0x0000},
-+	{EASF_SCALE_RATIO(5, 10), 0x0000},
-+	{EASF_SCALE_RATIO(6, 10), 0x9900},
-+	{EASF_SCALE_RATIO(7, 10), 0xA100},
-+	{EASF_SCALE_RATIO(8, 10), 0xA8C0},
-+	{EASF_SCALE_RATIO(9, 10), 0xAB20},
-+	{EASF_SCALE_RATIO(1, 1), 0xAC00},
-+	{-1, 0xAC00},
-+};
-+
-+static const struct scale_ratio_to_reg_value_lookup easf_3tap_dntilt_uptilt_offset_lookup[] = {
-+	{EASF_SCALE_RATIO(3, 10), 0x0000},
-+	{EASF_SCALE_RATIO(4, 10), 0x0000},
-+	{EASF_SCALE_RATIO(5, 10), 0x0000},
-+	{EASF_SCALE_RATIO(6, 10), 0x0000},
-+	{EASF_SCALE_RATIO(7, 10), 0x0000},
-+	{EASF_SCALE_RATIO(8, 10), 0x4100},
-+	{EASF_SCALE_RATIO(9, 10), 0x9F00},
-+	{EASF_SCALE_RATIO(1, 1), 0xA4C0},
-+	{-1, 0xA8D8},
-+};
-+
-+static const struct scale_ratio_to_reg_value_lookup easf_3tap_uptilt_maxval_lookup[] = {
-+	{EASF_SCALE_RATIO(3, 10), 0x0000},
-+	{EASF_SCALE_RATIO(4, 10), 0x0000},
-+	{EASF_SCALE_RATIO(5, 10), 0x0000},
-+	{EASF_SCALE_RATIO(6, 10), 0x0000},
-+	{EASF_SCALE_RATIO(7, 10), 0x0000},
-+	{EASF_SCALE_RATIO(8, 10), 0x4000},
-+	{EASF_SCALE_RATIO(9, 10), 0x24FE},
-+	{EASF_SCALE_RATIO(1, 1), 0x2D64},
-+	{-1, 0x3ADB},
-+};
-+
-+static const struct scale_ratio_to_reg_value_lookup easf_3tap_dntilt_slope_lookup[] = {
-+	{EASF_SCALE_RATIO(3, 10), 0x3800},
-+	{EASF_SCALE_RATIO(4, 10), 0x3800},
-+	{EASF_SCALE_RATIO(5, 10), 0x3800},
-+	{EASF_SCALE_RATIO(6, 10), 0x3800},
-+	{EASF_SCALE_RATIO(7, 10), 0x3800},
-+	{EASF_SCALE_RATIO(8, 10), 0x3886},
-+	{EASF_SCALE_RATIO(9, 10), 0x3940},
-+	{EASF_SCALE_RATIO(1, 1), 0x3A4E},
-+	{-1, 0x3B66},
-+};
-+
-+static const struct scale_ratio_to_reg_value_lookup easf_3tap_uptilt1_slope_lookup[] = {
-+	{EASF_SCALE_RATIO(3, 10), 0x3800},
-+	{EASF_SCALE_RATIO(4, 10), 0x3800},
-+	{EASF_SCALE_RATIO(5, 10), 0x3800},
-+	{EASF_SCALE_RATIO(6, 10), 0x3800},
-+	{EASF_SCALE_RATIO(7, 10), 0x3800},
-+	{EASF_SCALE_RATIO(8, 10), 0x36F4},
-+	{EASF_SCALE_RATIO(9, 10), 0x359C},
-+	{EASF_SCALE_RATIO(1, 1), 0x3360},
-+	{-1, 0x2F20},
-+};
-+
-+static const struct scale_ratio_to_reg_value_lookup easf_3tap_uptilt2_slope_lookup[] = {
-+	{EASF_SCALE_RATIO(3, 10), 0x0000},
-+	{EASF_SCALE_RATIO(4, 10), 0x0000},
-+	{EASF_SCALE_RATIO(5, 10), 0x0000},
-+	{EASF_SCALE_RATIO(6, 10), 0x0000},
-+	{EASF_SCALE_RATIO(7, 10), 0x0000},
-+	{EASF_SCALE_RATIO(8, 10), 0x0000},
-+	{EASF_SCALE_RATIO(9, 10), 0x359C},
-+	{EASF_SCALE_RATIO(1, 1), 0x31F0},
-+	{-1, 0x1F00},
-+};
-+
-+static const struct scale_ratio_to_reg_value_lookup easf_3tap_uptilt2_offset_lookup[] = {
-+	{EASF_SCALE_RATIO(3, 10), 0x0000},
-+	{EASF_SCALE_RATIO(4, 10), 0x0000},
-+	{EASF_SCALE_RATIO(5, 10), 0x0000},
-+	{EASF_SCALE_RATIO(6, 10), 0x0000},
-+	{EASF_SCALE_RATIO(7, 10), 0x0000},
-+	{EASF_SCALE_RATIO(8, 10), 0x0000},
-+	{EASF_SCALE_RATIO(9, 10), 0x9F00},
-+	{EASF_SCALE_RATIO(1, 1), 0xA400},
-+	{-1, 0x9E00},
- };
+ 	bool fclk_pstate_supported = new_clocks->fclk_p_state_change_support
+-			|| (total_plane_count == 0);
++			|| (total_plane_count == 0 && safe_to_lower);
  
- static const uint16_t *spl_get_easf_filter_3tap_64p(struct spl_fixed31_32 ratio)
+ 	memset(action, 0, sizeof(*action));
+ 	/* clock actions */
+@@ -1282,9 +1282,10 @@ static void dcn60_make_bandwidth_clocks_update_action(
+ 	}
+ 
+ 	if (new_clocks->alt_ch_pstate_switch != clk_mgr_base->clks.alt_ch_pstate_switch) {
+-		action->alt_ch.enable = new_clocks->alt_ch_pstate_switch;
+-		action->alt_ch.disable = !new_clocks->alt_ch_pstate_switch
++		/* PMFW hangs if alt-ch is still allowed while pipes are torn down */
++		action->alt_ch.enable = new_clocks->alt_ch_pstate_switch
+ 				&& safe_to_lower;
++		action->alt_ch.disable = !new_clocks->alt_ch_pstate_switch;
+ 		action->alt_ch.send_message = action->alt_ch.enable
+ 				|| action->alt_ch.disable;
+ 	}
+@@ -1296,7 +1297,6 @@ static void dcn60_make_bandwidth_clocks_update_action(
+  * @block_sequence: output array of block sequence steps
+  * @action: action struct populated by dcn60_make_bandwidth_clocks_update_action
+  * @clk_mgr_base: current clock manager state (read-only, used for original values)
+- * @context: dc state with active plane information
+  * @new_clocks: requested clock values for message parameters
+  *
+  * Return: number of steps written to block_sequence
+@@ -1305,11 +1305,16 @@ static unsigned int dcn60_build_bandwidth_clocks_block_sequence_with_action(
+ 		struct dcn60_clk_mgr_block_sequence *block_sequence,
+ 		struct dcn60_bandwidth_clocks_update_action *action,
+ 		struct clk_mgr *clk_mgr_base,
+-		struct dc_state *context,
+ 		struct dc_clocks *new_clocks)
  {
--	if (ratio.value < spl_fixpt_from_fraction(3, 10).value)
-+	if (ratio.value < EASF_SCALE_RATIO(3, 10))
- 		return easf_filter_3tap_64p_ratio_0_30_s1_12;
--	else if (ratio.value < spl_fixpt_from_fraction(4, 10).value)
-+	else if (ratio.value < EASF_SCALE_RATIO(4, 10))
- 		return easf_filter_3tap_64p_ratio_0_40_s1_12;
--	else if (ratio.value < spl_fixpt_from_fraction(5, 10).value)
-+	else if (ratio.value < EASF_SCALE_RATIO(5, 10))
- 		return easf_filter_3tap_64p_ratio_0_50_s1_12;
--	else if (ratio.value < spl_fixpt_from_fraction(6, 10).value)
-+	else if (ratio.value < EASF_SCALE_RATIO(6, 10))
- 		return easf_filter_3tap_64p_ratio_0_60_s1_12;
--	else if (ratio.value < spl_fixpt_from_fraction(7, 10).value)
-+	else if (ratio.value < EASF_SCALE_RATIO(7, 10))
- 		return easf_filter_3tap_64p_ratio_0_70_s1_12;
--	else if (ratio.value < spl_fixpt_from_fraction(8, 10).value)
-+	else if (ratio.value < EASF_SCALE_RATIO(8, 10))
- 		return easf_filter_3tap_64p_ratio_0_80_s1_12;
--	else if (ratio.value < spl_fixpt_from_fraction(9, 10).value)
-+	else if (ratio.value < EASF_SCALE_RATIO(9, 10))
- 		return easf_filter_3tap_64p_ratio_0_90_s1_12;
- 	else
- 		return easf_filter_3tap_64p_ratio_1_00_s1_12;
-@@ -2214,19 +2218,19 @@ static const uint16_t *spl_get_easf_filter_3tap_64p(struct spl_fixed31_32 ratio)
+ 	unsigned int num_steps = 0;
+-	bool no_active_planes = clk_mgr_helper_get_active_plane_cnt(clk_mgr_base->ctx->dc, context) == 0;
++	const struct dc_clocks *cur = &clk_mgr_base->clks;
++	bool allow_uclk = action->uclk_pstate.enable
++			|| (!action->uclk_pstate.disable && cur->p_state_change_support);
++	bool allow_fclk = action->fclk_pstate.enable
++			|| (!action->fclk_pstate.disable && cur->fclk_p_state_change_support);
++	bool alt_ch_enable = action->alt_ch.enable
++			|| (!action->alt_ch.disable && cur->alt_ch_pstate_switch);
  
- static const uint16_t *spl_get_easf_filter_4tap_64p(struct spl_fixed31_32 ratio)
- {
--	if (ratio.value < spl_fixpt_from_fraction(3, 10).value)
-+	if (ratio.value < EASF_SCALE_RATIO(3, 10))
- 		return easf_filter_4tap_64p_ratio_0_30_s1_12;
--	else if (ratio.value < spl_fixpt_from_fraction(4, 10).value)
-+	else if (ratio.value < EASF_SCALE_RATIO(4, 10))
- 		return easf_filter_4tap_64p_ratio_0_40_s1_12;
--	else if (ratio.value < spl_fixpt_from_fraction(5, 10).value)
-+	else if (ratio.value < EASF_SCALE_RATIO(5, 10))
- 		return easf_filter_4tap_64p_ratio_0_50_s1_12;
--	else if (ratio.value < spl_fixpt_from_fraction(6, 10).value)
-+	else if (ratio.value < EASF_SCALE_RATIO(6, 10))
- 		return easf_filter_4tap_64p_ratio_0_60_s1_12;
--	else if (ratio.value < spl_fixpt_from_fraction(7, 10).value)
-+	else if (ratio.value < EASF_SCALE_RATIO(7, 10))
- 		return easf_filter_4tap_64p_ratio_0_70_s1_12;
--	else if (ratio.value < spl_fixpt_from_fraction(8, 10).value)
-+	else if (ratio.value < EASF_SCALE_RATIO(8, 10))
- 		return easf_filter_4tap_64p_ratio_0_80_s1_12;
--	else if (ratio.value < spl_fixpt_from_fraction(9, 10).value)
-+	else if (ratio.value < EASF_SCALE_RATIO(9, 10))
- 		return easf_filter_4tap_64p_ratio_0_90_s1_12;
- 	else
- 		return easf_filter_4tap_64p_ratio_1_00_s1_12;
-@@ -2234,19 +2238,19 @@ static const uint16_t *spl_get_easf_filter_4tap_64p(struct spl_fixed31_32 ratio)
+ 	/* CLK_MGR60_INDICATE_PSTATE_STATUS — enable */
+ 	if ((action->uclk_pstate.enable && action->uclk_pstate.send_message)
+@@ -1317,15 +1322,13 @@ static unsigned int dcn60_build_bandwidth_clocks_block_sequence_with_action(
+ 			|| (action->fams.enable && action->fams.send_message)
+ 			|| (action->alt_ch.enable && action->alt_ch.send_message)) {
+ 		block_sequence[num_steps].params.indicate_pstate_status_params.allow_uclk =
+-				action->uclk_pstate.enable
+-				|| clk_mgr_base->clks.p_state_change_support;
++				allow_uclk;
+ 		block_sequence[num_steps].params.indicate_pstate_status_params.allow_fclk =
+-				action->fclk_pstate.enable
+-				|| clk_mgr_base->clks.fclk_p_state_change_support;
++				allow_fclk;
+ 		block_sequence[num_steps].params.indicate_pstate_status_params.drr_enable =
+ 				new_clocks->fw_based_mclk_switching;
+ 		block_sequence[num_steps].params.indicate_pstate_status_params.alt_ch_enable =
+-				new_clocks->alt_ch_pstate_switch;
++				alt_ch_enable;
+ 		block_sequence[num_steps].params.indicate_pstate_status_params.wait_resp =
+ 				new_clocks->fw_based_mclk_switching;
+ 		block_sequence[num_steps].func = CLK_MGR60_INDICATE_PSTATE_STATUS;
+@@ -1369,13 +1372,13 @@ static unsigned int dcn60_build_bandwidth_clocks_block_sequence_with_action(
+ 			|| (action->fams.disable && action->fams.send_message)
+ 			|| (action->alt_ch.disable && action->alt_ch.send_message)) {
+ 		block_sequence[num_steps].params.indicate_pstate_status_params.allow_uclk =
+-				new_clocks->p_state_change_support || no_active_planes;
++				allow_uclk;
+ 		block_sequence[num_steps].params.indicate_pstate_status_params.allow_fclk =
+-				new_clocks->fclk_p_state_change_support || no_active_planes;
++				allow_fclk;
+ 		block_sequence[num_steps].params.indicate_pstate_status_params.drr_enable =
+ 				new_clocks->fw_based_mclk_switching;
+ 		block_sequence[num_steps].params.indicate_pstate_status_params.alt_ch_enable =
+-				new_clocks->alt_ch_pstate_switch;
++				alt_ch_enable;
+ 		block_sequence[num_steps].params.indicate_pstate_status_params.wait_resp =
+ 				new_clocks->fw_based_mclk_switching;
+ 		block_sequence[num_steps].func = CLK_MGR60_INDICATE_PSTATE_STATUS;
+@@ -1469,7 +1472,7 @@ static unsigned int dcn60_build_update_bandwidth_clocks_sequence(
  
- static const uint16_t *spl_get_easf_filter_6tap_64p(struct spl_fixed31_32 ratio)
- {
--	if (ratio.value < spl_fixpt_from_fraction(3, 10).value)
-+	if (ratio.value < EASF_SCALE_RATIO(3, 10))
- 		return easf_filter_6tap_64p_ratio_0_30_s1_12;
--	else if (ratio.value < spl_fixpt_from_fraction(4, 10).value)
-+	else if (ratio.value < EASF_SCALE_RATIO(4, 10))
- 		return easf_filter_6tap_64p_ratio_0_40_s1_12;
--	else if (ratio.value < spl_fixpt_from_fraction(5, 10).value)
-+	else if (ratio.value < EASF_SCALE_RATIO(5, 10))
- 		return easf_filter_6tap_64p_ratio_0_50_s1_12;
--	else if (ratio.value < spl_fixpt_from_fraction(6, 10).value)
-+	else if (ratio.value < EASF_SCALE_RATIO(6, 10))
- 		return easf_filter_6tap_64p_ratio_0_60_s1_12;
--	else if (ratio.value < spl_fixpt_from_fraction(7, 10).value)
-+	else if (ratio.value < EASF_SCALE_RATIO(7, 10))
- 		return easf_filter_6tap_64p_ratio_0_70_s1_12;
--	else if (ratio.value < spl_fixpt_from_fraction(8, 10).value)
-+	else if (ratio.value < EASF_SCALE_RATIO(8, 10))
- 		return easf_filter_6tap_64p_ratio_0_80_s1_12;
--	else if (ratio.value < spl_fixpt_from_fraction(9, 10).value)
-+	else if (ratio.value < EASF_SCALE_RATIO(9, 10))
- 		return easf_filter_6tap_64p_ratio_0_90_s1_12;
- 	else
- 		return easf_filter_6tap_64p_ratio_1_00_s1_12;
-@@ -2270,19 +2274,19 @@ const uint16_t *SPL_NAMESPACE(spl_dscl_get_easf_filter_coeffs_64p(
+ 	num_steps = dcn60_build_bandwidth_clocks_block_sequence_with_action(
+ 			clk_mgr60->block_sequence, &action,
+-			clk_mgr_base, context, new_clocks);
++			clk_mgr_base, new_clocks);
  
- static const uint16_t *spl_get_easf_filter_3tap_64p_s1_10(struct spl_fixed31_32 ratio)
- {
--	if (ratio.value < spl_fixpt_from_fraction(3, 10).value)
-+	if (ratio.value < EASF_SCALE_RATIO(3, 10))
- 		return easf_filter_3tap_64p_ratio_0_30;
--	else if (ratio.value < spl_fixpt_from_fraction(4, 10).value)
-+	else if (ratio.value < EASF_SCALE_RATIO(4, 10))
- 		return easf_filter_3tap_64p_ratio_0_40;
--	else if (ratio.value < spl_fixpt_from_fraction(5, 10).value)
-+	else if (ratio.value < EASF_SCALE_RATIO(5, 10))
- 		return easf_filter_3tap_64p_ratio_0_50;
--	else if (ratio.value < spl_fixpt_from_fraction(6, 10).value)
-+	else if (ratio.value < EASF_SCALE_RATIO(6, 10))
- 		return easf_filter_3tap_64p_ratio_0_60;
--	else if (ratio.value < spl_fixpt_from_fraction(7, 10).value)
-+	else if (ratio.value < EASF_SCALE_RATIO(7, 10))
- 		return easf_filter_3tap_64p_ratio_0_70;
--	else if (ratio.value < spl_fixpt_from_fraction(8, 10).value)
-+	else if (ratio.value < EASF_SCALE_RATIO(8, 10))
- 		return easf_filter_3tap_64p_ratio_0_80;
--	else if (ratio.value < spl_fixpt_from_fraction(9, 10).value)
-+	else if (ratio.value < EASF_SCALE_RATIO(9, 10))
- 		return easf_filter_3tap_64p_ratio_0_90;
- 	else
- 		return easf_filter_3tap_64p_ratio_1_00;
-@@ -2290,19 +2294,19 @@ static const uint16_t *spl_get_easf_filter_3tap_64p_s1_10(struct spl_fixed31_32
- 
- static const uint16_t *spl_get_easf_filter_4tap_64p_s1_10(struct spl_fixed31_32 ratio)
- {
--	if (ratio.value < spl_fixpt_from_fraction(3, 10).value)
-+	if (ratio.value < EASF_SCALE_RATIO(3, 10))
- 		return easf_filter_4tap_64p_ratio_0_30;
--	else if (ratio.value < spl_fixpt_from_fraction(4, 10).value)
-+	else if (ratio.value < EASF_SCALE_RATIO(4, 10))
- 		return easf_filter_4tap_64p_ratio_0_40;
--	else if (ratio.value < spl_fixpt_from_fraction(5, 10).value)
-+	else if (ratio.value < EASF_SCALE_RATIO(5, 10))
- 		return easf_filter_4tap_64p_ratio_0_50;
--	else if (ratio.value < spl_fixpt_from_fraction(6, 10).value)
-+	else if (ratio.value < EASF_SCALE_RATIO(6, 10))
- 		return easf_filter_4tap_64p_ratio_0_60;
--	else if (ratio.value < spl_fixpt_from_fraction(7, 10).value)
-+	else if (ratio.value < EASF_SCALE_RATIO(7, 10))
- 		return easf_filter_4tap_64p_ratio_0_70;
--	else if (ratio.value < spl_fixpt_from_fraction(8, 10).value)
-+	else if (ratio.value < EASF_SCALE_RATIO(8, 10))
- 		return easf_filter_4tap_64p_ratio_0_80;
--	else if (ratio.value < spl_fixpt_from_fraction(9, 10).value)
-+	else if (ratio.value < EASF_SCALE_RATIO(9, 10))
- 		return easf_filter_4tap_64p_ratio_0_90;
- 	else
- 		return easf_filter_4tap_64p_ratio_1_00;
-@@ -2310,19 +2314,19 @@ static const uint16_t *spl_get_easf_filter_4tap_64p_s1_10(struct spl_fixed31_32
- 
- static const uint16_t *spl_get_easf_filter_6tap_64p_s1_10(struct spl_fixed31_32 ratio)
- {
--	if (ratio.value < spl_fixpt_from_fraction(3, 10).value)
-+	if (ratio.value < EASF_SCALE_RATIO(3, 10))
- 		return easf_filter_6tap_64p_ratio_0_30;
--	else if (ratio.value < spl_fixpt_from_fraction(4, 10).value)
-+	else if (ratio.value < EASF_SCALE_RATIO(4, 10))
- 		return easf_filter_6tap_64p_ratio_0_40;
--	else if (ratio.value < spl_fixpt_from_fraction(5, 10).value)
-+	else if (ratio.value < EASF_SCALE_RATIO(5, 10))
- 		return easf_filter_6tap_64p_ratio_0_50;
--	else if (ratio.value < spl_fixpt_from_fraction(6, 10).value)
-+	else if (ratio.value < EASF_SCALE_RATIO(6, 10))
- 		return easf_filter_6tap_64p_ratio_0_60;
--	else if (ratio.value < spl_fixpt_from_fraction(7, 10).value)
-+	else if (ratio.value < EASF_SCALE_RATIO(7, 10))
- 		return easf_filter_6tap_64p_ratio_0_70;
--	else if (ratio.value < spl_fixpt_from_fraction(8, 10).value)
-+	else if (ratio.value < EASF_SCALE_RATIO(8, 10))
- 		return easf_filter_6tap_64p_ratio_0_80;
--	else if (ratio.value < spl_fixpt_from_fraction(9, 10).value)
-+	else if (ratio.value < EASF_SCALE_RATIO(9, 10))
- 		return easf_filter_6tap_64p_ratio_0_90;
- 	else
- 		return easf_filter_6tap_64p_ratio_1_00;
-@@ -2381,12 +2385,12 @@ void SPL_NAMESPACE(spl_set_filters_data(struct dscl_prog_data *dscl_prog_data,
- }
- 
- static uint32_t spl_easf_get_scale_ratio_to_reg_value(struct spl_fixed31_32 ratio,
--	struct scale_ratio_to_reg_value_lookup *lookup_table_base_ptr,
-+	const struct scale_ratio_to_reg_value_lookup *lookup_table_base_ptr,
- 	unsigned int num_entries)
- {
- 	unsigned int count = 0;
- 	uint32_t value = 0;
--	struct scale_ratio_to_reg_value_lookup *lookup_table_index_ptr;
-+	const struct scale_ratio_to_reg_value_lookup *lookup_table_index_ptr;
- 
- 	lookup_table_index_ptr = (lookup_table_base_ptr + num_entries - 1);
- 	value = lookup_table_index_ptr->reg_value;
-@@ -2394,12 +2398,10 @@ static uint32_t spl_easf_get_scale_ratio_to_reg_value(struct spl_fixed31_32 rati
- 	while (count < num_entries) {
- 
- 		lookup_table_index_ptr = (lookup_table_base_ptr + count);
--		if (lookup_table_index_ptr->numer < 0)
-+		if (lookup_table_index_ptr->scale_ratio < 0)
- 			break;
- 
--		if (ratio.value < spl_fixpt_from_fraction(
--			lookup_table_index_ptr->numer,
--			lookup_table_index_ptr->denom).value) {
-+		if (ratio.value < lookup_table_index_ptr->scale_ratio) {
- 			value = lookup_table_index_ptr->reg_value;
- 			break;
- 		}
-diff --git a/drivers/gpu/drm/amd/display/dc/sspl/dc_spl_scl_easf_filters.h b/drivers/gpu/drm/amd/display/dc/sspl/dc_spl_scl_easf_filters.h
-index ba1cdb8be417..49c30d53e1dd 100644
---- a/drivers/gpu/drm/amd/display/dc/sspl/dc_spl_scl_easf_filters.h
-+++ b/drivers/gpu/drm/amd/display/dc/sspl/dc_spl_scl_easf_filters.h
-@@ -8,8 +8,7 @@
- #include "dc_spl_types.h"
- 
- struct scale_ratio_to_reg_value_lookup {
--	int numer;
--	int denom;
-+	long long scale_ratio;
- 	const uint32_t reg_value;
- };
+ 	dcn60_update_bandwidth_clocks_state_with_action(clk_mgr_base, &action, new_clocks);
  
 -- 
 2.56.1
