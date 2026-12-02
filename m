@@ -2,94 +2,100 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA38E606A325
-	for <amd-gfx@archiver.kernel.org>; Wed,  2 Dec 2026 14:35:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE6D1606A32A
+	for <amd-gfx@archiver.kernel.org>; Wed,  2 Dec 2026 14:56:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bOSEemGi
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=X4+Afoo5
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 731F11121BC;
-	Wed,  2 Dec 2026 14:35:37 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 559FE1121BC;
- Wed,  2 Dec 2026 14:35:31 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 1FF48628BF;
- Wed,  2 Dec 2026 14:35:30 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1796222129;
- b=JBTuIcQ8SGNpjFxYIkJxpVP6d9Qhbp2KbznhHqfBXWMSkcznRQyf/F86BquVb4AiGdjY
- HxO/IWn/RlEqggpr+7oBPWHAYkVlOjSmhLT6NdcYg60TjJNL4wtDkFiyk//JdBChJZUSr
- Yy1RzR416T9FSpXgSg/uxqmQBBy75QB7F44Ro2+y3iZh+waxuvWjberipUv4Lv2dilizU
- rNlZnP073DN/RTkWgrul3Hdss2hNqixSU6aIlleBoGtmM9T75IANt5mJn4RR6pAVmwOZs
- lvKucxQheYJ/WRtqsL7bMwmYB2VMWo0iSru6JkAUfKtAjsNMkRW/icZ2zzSmZo7suDw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1796222129;
- h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
- Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
- X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
- X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=vJ/Lk+DD7Av5T7mOc/ffReCVYrfxsmrhApXh/BMFAWs=;
- b=cxadOqbk4gOs3tp7an9aYk8QxBPbGtY8YvyM7sPnG2rSTv5mlSGgQQnk7OGO5gdr5PaR
- MKMzi9Hrnp8PwaTKcZRUSAvSX6D9sQUpCE/6VZAKvdv+2rSO0nQqOYzR0WR6VQgFgQtLW
- F3u/kV4h6AUBrEpJpoMVLbS+9H1wn8xJKwfvYmZ/zF83dbQS+VSg7UsiBMhh0RlXOtQZF
- lLFs+hEbvTqtGZSeZj+nhQbebhou9Ul7QQTmTGVya9USss/ADwcKN5vT80TWvhGS59gJN
- 3QkzjeU01Fnhfc4Bxvw0rsPaunl+VL+sXJo5TTRdXeLPJm6I/6IqaMVBa2ozaM7vW/w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
- arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
- (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id B21461F00931;
- Wed,  2 Dec 2026 14:35:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796222129;
- bh=vJ/Lk+DD7Av5T7mOc/ffReCVYrfxsmrhApXh/BMFAWs=;
- h=From:Date:Subject:To:Cc:Reply-To;
- b=bOSEemGiu3bK4/R5AHD5/PvKxKM5y/tPwrphy7pGOTiR7iw32LFnUjqHcywUMcnrM
- xq+/GzkNvesqG2h6tWHOkk7pw+oTbRDoGAjWHsrCJrlKWuO8spdPKiH3KX+MtTwVwJ
- obaSHu2y+semWETTggu7Y8OMsT5k4BRg+tSoEWY7s7itsyI+0bgvpcSRpazmURuvSh
- F5s0SM3HN92SWBCwRVu37x48rYInxDpJC3/BtIVpkbTC3Db9Xs8q/Jg/k0yio3iRqs
- TgIc787Rh9BYPCTbtX8OYCVY85HTaOtFUfa+SY0khOZngkUHf/Aeg/YRzxzAXNBjYj
- PjI9veizQsaBg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 103774F497;
- Wed,  2 Dec 2026 14:35:19 +0000 (UTC)
-From: Hugo Sales via B4 Relay <devnull+hugo.hsal.es@kernel.org>
-Date: Wed, 02 Dec 2026 14:35:19 +0000
-Subject: [PATCH RFT] drm/amd/display: Leave IPS alone when VRR turns off
- with the CRTC
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3D53411227D;
+	Wed,  2 Dec 2026 14:56:21 +0000 (UTC)
+Received: from PH7PR06CU001.outbound.protection.outlook.com
+ (mail-westus3azon11010053.outbound.protection.outlook.com [52.101.201.53])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2FA7211227D
+ for <amd-gfx@lists.freedesktop.org>; Wed,  2 Dec 2026 14:56:14 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=nxVmagHJDsW9q9x7UhvEyc0KGggQSBoVQYNlKN7C9uuJ4LIY9/VxSV7OapVIxgI+4TnB/7YfrLHDuSjHcY/mAmyYcOFS0BheQXjRAeTMIHNx+LDIHo9eFpT2pmddEamSG7hxuLRjT48a5ZzzA8/TJ8zxwAPvmlw7OzXvB17/unm7FBGH/YokZLAyDq9TpuQyJXXwt3dvix856gZonRxJRoSC2gYywFlwCyHoyY8zua/aoBLom20lgKUHdCETYfXLTXn5XgvazZaC0sL+6yHWdvijohe643rqUtnS27VSFctIVwxFCZNpcbfR4YxGtFKfa3RHnuBw+Vg80RiRSD16XA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=In/THMPZT9Nty4EYrXAIVKLwZKK/8EAmN5Yama8hKXA=;
+ b=qMfOQdvq4PTwvXR3m0S2m9fyElqU7koT8mitw31yAWlFU7+TukN26bWrojm1pIiNwwGIB+03nyiWwUtjfTvA2O+AfvQvY6TxBI1ovW/Ot7F2bVjhUi6SYGHK1w7qv6hQTuWLxkVsBOL5LlYQBIMBkWLn3Sx2+xlon25G7gaWXtr9vwbqSLllrBt0oLKDMG/2L8lXjJhb2IvJxiyBnBi2WuKuNiEcyWDuets7QnIja1cDXbF77aKIYrZ1i5QyjkcQ2cBq+h3MknG4V19/jxIQTZ8mMsc77xFlVy/OWjSgsVeTwhnvkNwG5lD/lwsf+w/ag7B0DPvB02S8NtPOJrcl3g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=In/THMPZT9Nty4EYrXAIVKLwZKK/8EAmN5Yama8hKXA=;
+ b=X4+Afoo5YtAxRDIN8xbjJRkWDCdRor8PHKMrxGRfl76C4IQeGOmQx5K7hTmhxRrQEvPjtH1b97coOhN0e61xQd0jSNwXQuMQxaje2EBw8NtDt2Q3YJXKbIF96OcmHHE89BTwzQZtjWCp+CJHaIo+dVzotkFx4DoEfWhZOJd2s9I=
+Received: from BY5PR04CA0019.namprd04.prod.outlook.com (2603:10b6:a03:1d0::29)
+ by SA5PPF80B25317E.namprd12.prod.outlook.com
+ (2603:10b6:80f:fc04::8d2) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Wed, 2 Dec
+ 2026 14:56:09 +0000
+Received: from BY1PEPF0001AE1B.namprd04.prod.outlook.com
+ (2603:10b6:a03:1d0:cafe::98) by BY5PR04CA0019.outlook.office365.com
+ (2603:10b6:a03:1d0::29) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Wed, 2
+ Dec 2026 14:56:06 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com;
+ dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
+Received: from satlexmb08.amd.com (165.204.84.17) by
+ BY1PEPF0001AE1B.mail.protection.outlook.com (10.167.242.103) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 14:56:06 +0000
+Received: from satlexmb10.amd.com (10.181.42.219) by satlexmb08.amd.com
+ (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 2 Dec
+ 2026 08:56:02 -0600
+Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb10.amd.com
+ (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 2 Dec
+ 2026 08:56:02 -0600
+Received: from p8.amd.com (10.180.168.240) by satlexmb08.amd.com
+ (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Wed, 2 Dec 2026 08:56:02 -0600
+From: Alex Deucher <alexander.deucher@amd.com>
+To: <amd-gfx@lists.freedesktop.org>
+CC: Alex Deucher <alexander.deucher@amd.com>
+Subject: [PATCH 1/2] drm/amdgpu/gfx13: remove frame cntl
+Date: Wed, 2 Dec 2026 09:55:49 -0500
+Message-ID: <20261202145550.640607-1-alexander.deucher@amd.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261202-amdgpu-vrr-ips-followup-v1-1-9ee6b801271e@hsal.es>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDIKGbmJuSXlCqW1ZUpJtZUKyblp+Tk19eWqCblGJoZmRulGKZYmqhBNR
- dUJSallkBNjlaKcgtRCkWIlhcmpSVmlwCMlOpthYApGyYAYAAAAA=
-X-Change-ID: 20261202-amdgpu-vrr-ips-followup-bd16272d9d58
-To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>, 
- Rodrigo Siqueira <siqueira@igalia.com>, 
- Alex Deucher <alexander.deucher@amd.com>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Wayne Lin <Wayne.Lin@amd.com>, Ivan Lipski <ivan.lipski@amd.com>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- Alex Hung <alex.hung@amd.com>, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Hugo Sales <hugo@hsal.es>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=9523; i=hugo@hsal.es;
- h=from:subject:message-id;
- bh=BuuaTy3HDn4PjDjLbiUDudzfeTxbkXP4VzMW87dpknE=;
- b=owJ4nJvAy8zAJVbLU7f+5A3TBYyn1ZIYsgV0lskJ7HLj2pd9MlK6MsLVMzN47TvntX1tWx/Ly
- JzqXJK49V1HKQuDGBeDrJgii+4NTwaWiZNn5hQ9XwIzh5UJZAgDF6cATERkIyPD5gltHqrLOF8Y
- Sn2rE0pW6LgkucX9lLp4w5JenTtsCQstGf4KR7/zuby66Vzp5bZtVkdUEr5OTv7TIhdT7vn1m8Q
- mpSIWANr7RzI=
-X-Developer-Key: i=hugo@hsal.es; a=openpgp;
- fpr=193D095149CF7E8737B39064D912B0DB205A91C1
-X-Endpoint-Received: by B4 Relay for hugo@hsal.es/default with auth_id=1417
-X-Original-From: Hugo Sales <hugo@hsal.es>
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BY1PEPF0001AE1B:EE_|SA5PPF80B25317E:EE_
+X-MS-Office365-Filtering-Correlation-Id: 7573c2ea-dc5c-40c1-a20f-08df508464f1
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|376014|82310400026|36860700016|23010399003|1800799024|11063799006|6133799003|261009223027099003|18002099003|10067099003|261102123227099003|56012099006|261026140227099003|261028144727099003|261021121427099003|261021123027099003|261022105027099003;
+X-Microsoft-Antispam-Message-Info: E45ziDrfcost2vk8Ef0fblbAsH54kzHJdEU3x/ZAo/jmVQ1SpX3aXuIijtbutY8AoseIsvxyipzlP91z+RR8VYVKs6dceJTZzr/eJ1LcCVJ2j/Agaj3ZXB0yQUWBko5y8mvCdRrLqWYxkG/WR4xd0GduY6nlXPQOjv1RfZvG/uIl54UYogc4RC1iD1KWCV4jJSA2FF2Qooum7pNnY85sd6h5cFcTzc7r5QJc0fIE/Cek0fRV3YhBUlewqZAC0lGC8Q5H9pIRlL5BcMh4CfpZeKG9ONEvyVT+sw431OdZ4p/lYSBrG57g4H76Eeo4Od4tSa0mbeTLW7rgHRiqxUVZvWHlZriyhCFzlASfCGBQLhOpP+FHm1H8g0rnTgeAoO9Bq8dlu167bJqtusLzovWrvRKZhnVis/HZW2SKT841/9dNIkR4CtTcO/XA5GfL5giSWTXLunbIHtj5DmAFsJlyPXnl0i2Vf72iacsAdOBPLITPcYnfUlzh1nH0qS+k6GZOGZZWooykMZEooGVS4F7hvXm+yFlP0PxjmJFb7wW9znW7ZH18KLlnMsB1P+cy0JuWM9AY3SdTYQd/XecdaIX0wvh+3Cl5FjWalifZ46/zEPXal+r5k+m495Yw8wFRaubqupSm6prIGQF7x9NWFVQtdLz5p4+OK5jUhtamXd7WDNgJCFzvsWpXPBQ3dCwn+G8UI6m5OWxvjryIc4tr46JhyA==
+X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:satlexmb08.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
+ SFS:(13230040)(376014)(82310400026)(36860700016)(23010399003)(1800799024)(11063799006)(6133799003)(261009223027099003)(18002099003)(10067099003)(261102123227099003)(56012099006)(261026140227099003)(261028144727099003)(261021121427099003)(261021123027099003)(261022105027099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: l8BuGgfl5Yzg+ksyWXsB1g8iVgu2eyRwGtM/otx3KfVZSii679BBxaHDoDLb0VnvF7uNqKXMOZT6TnIkO2SfVnM/mfjuaOcmbhtzcZhNGwjW9uAZj8FucUSjNus7Rk15u/5sUE2/q+5tsVxWH5tqBzzRNz4wvvGRrTLc4F/aKxAI66jjA/2a7oYoKGP9sVOOYpsbaO/REcOt7T5xr/fcsB3q3NswYxT+sslZ+6w7+oL4iiw95u6maiY0+ZOVFJshb8hmBJah2R8gX8PF7iah71sGO5vEUqKosii3KkgbfLctrLIl77a6AG4GEA1OL85hSteBzO2x3wtgjnhmYmgARxAI31YFeRXPmYxc8ijFocbPMQwKa09bdAK3t8EtvbbOtxxEV77SMyHBKh0UTPLQGp6rfotFEgO0XvBfZqZ68fOdVVXuKQif2O1VrhJmL0ZP
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 14:56:06.8110 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7573c2ea-dc5c-40c1-a20f-08df508464f1
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
+ Helo=[satlexmb08.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: BY1PEPF0001AE1B.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA5PPF80B25317E
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -99,7 +105,6 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: hugo@hsal.es
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
@@ -108,237 +113,51 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Hugo Sales <hugo@hsal.es>
+Remove emit_frame_cntl function for gfx v13.  TMZ is
+only supported via secure queues, not via frames.
 
-Since commit ad40065dc8bd ("drm/amd/display: Hold the VRR vblank
-reference only on active CRTCs"), disabling a CRTC with VRR on goes
-through the VRR on->off branch of amdgpu_dm_handle_vrr_transition(). That
-branch calls dc_exit_ips_for_hw_access() before clearing the PSR and
-Replay events
-
-When the last display goes off while VRR is active,
-amdgpu_dm_commit_streams() allows IPS (idle power states), since no
-display is left, but the IPS exit in the VRR transition that follows
-disallows it. DCN 3.5 and later APUs would then stay out of IPS with all
-displays off
-
-A disabled CRTC has no stream, so there are no PSR or Replay events to
-clear. Return after dropping the vblank reference when the new state has
-no stream, which skips the IPS exit as well
-
-The test helper is split into setup and run steps so the new IPS case can
-set up the dc before the transition runs
-
-Fixes: ad40065dc8bd ("drm/amd/display: Hold the VRR vblank reference only on active CRTCs")
-Link: https://sashiko.dev/#/patchset/20261031143351.3222033-1-hugo@hsal.es?part=1
-Cc: stable@vger.kernel.org # 7.3.x: ad40065dc8bd: drm/amd/display: Hold the VRR vblank reference only on active CRTCs
-Signed-off-by: Hugo Sales <hugo@hsal.es>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 ---
-sashiko-bot found this on v1 of "Hold the VRR vblank reference only on
-active CRTCs" [1], but v1 was applied before I got around to sending the
-v2
+ drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c | 12 ------------
+ 1 file changed, 12 deletions(-)
 
-I couldn't test it on hardware, since my laptop is DCN 2.1 and has no
-IPS. dm_test_vrr_transition_crtc_off_keeps_ips fails without this patch
-and passes with it. The amdgpu_dm_freesync KUnit suite passes 42/42 on
-v7.4-rc5. Other amdgpu_dm suites fail or panic in amdgpu_dm_hpd_init()
-the same way with and without the patch
-
-Could someone with a DCN 3.5 or later APU confirm that it stays out of
-IPS when the last display goes off with VRR on, and that this patch
-fixes it?
-
-For stable, this only applies on top of ad40065dc8bd, so on 7.3.y it has
-to go in after that commit's backport. The LTS trees don't have the IPS
-exit in amdgpu_dm_handle_vrr_transition(), so they don't need it
-
-[1] https://lore.kernel.org/r/20261031143351.3222033-1-hugo@hsal.es
----
- .../drm/amd/display/amdgpu_dm/amdgpu_dm_freesync.c |   8 ++
- .../amdgpu_dm/tests/amdgpu_dm_freesync_test.c      | 107 +++++++++++++++++----
- 2 files changed, 94 insertions(+), 21 deletions(-)
-
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_freesync.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_freesync.c
-index f2539bcf824fc..001992111d80b 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_freesync.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_freesync.c
-@@ -453,6 +453,14 @@ void amdgpu_dm_handle_vrr_transition(struct amdgpu_display_manager *dm,
- 		drm_dbg_driver(new_state->base.crtc->dev, "%s: crtc=%u VRR on->off: Drop vblank ref\n",
- 				 __func__, new_state->base.crtc->base.id);
+diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c b/drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c
+index c06fa6b9b2991..456de681b570a 100644
+--- a/drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c
++++ b/drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c
+@@ -268,7 +268,6 @@ static void gfx_v13_0_select_se_sh(struct amdgpu_device *adev, u32 se_num,
+ 				   u32 sh_num, u32 instance, int xcc_id);
+ static u32 gfx_v13_0_get_wgp_active_bitmap_per_sh(struct amdgpu_device *adev);
  
-+		/*
-+		 * A disabled CRTC has no stream, so there are no PSR or Replay
-+		 * events to clear. Leave IPS as amdgpu_dm_commit_streams() set
-+		 * it, which allows it once the last display is gone
-+		 */
-+		if (!new_state->stream)
-+			return;
-+
- 		scoped_guard(mutex, &dm->dc_lock) {
- 			dc_exit_ips_for_hw_access(dm->dc);
- 			amdgpu_dm_psr_set_event(dm, new_state->stream, false,
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_freesync_test.c b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_freesync_test.c
-index 8f219f08cd55b..a8b3c1febca1c 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_freesync_test.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_freesync_test.c
-@@ -939,19 +939,19 @@ static void dm_test_handle_vrr_transition_round_trip(struct kunit *test)
+-static void gfx_v13_0_ring_emit_frame_cntl(struct amdgpu_ring *ring, bool start, bool secure);
+ static void gfx_v13_0_ring_emit_wreg(struct amdgpu_ring *ring, uint32_t reg,
+ 				     uint32_t val);
+ static int gfx_v13_0_wait_for_rlc_autoload_complete(struct amdgpu_device *adev);
+@@ -4650,16 +4649,6 @@ static int gfx_v13_0_ring_preempt_ib(struct amdgpu_ring *ring)
+ 	return r;
  }
  
- /*
-- * Runs a transition on a CRTC whose vblank is on with two references held,
-- * so a get or put never has to enable or disable it, and returns the
-- * refcount afterwards
-+ * Sets up a transition on a CRTC whose vblank is on with two references
-+ * held, so a get or put never has to enable or disable it
-  */
--static int dm_test_vrr_transition_refcount(struct kunit *test,
--					   bool old_active, enum mod_vrr_state old_vrr,
--					   bool new_active, enum mod_vrr_state new_vrr)
-+static struct amdgpu_display_manager *
-+dm_test_vrr_transition_setup(struct kunit *test,
-+			     bool old_active, enum mod_vrr_state old_vrr,
-+			     bool new_active, enum mod_vrr_state new_vrr,
-+			     struct dm_crtc_state **old_state,
-+			     struct dm_crtc_state **new_state)
+-static void gfx_v13_0_ring_emit_frame_cntl(struct amdgpu_ring *ring,
+-					   bool start,
+-					   bool secure)
+-{
+-	uint32_t v = secure ? FRAME_TMZ : 0;
+-
+-	amdgpu_ring_write(ring, PACKET3(PACKET3_FRAME_CONTROL, 0));
+-	amdgpu_ring_write(ring, v | FRAME_CMD(start ? 0 : 1));
+-}
+-
+ static void gfx_v13_0_ring_emit_rreg(struct amdgpu_ring *ring, uint32_t reg,
+ 				     uint32_t reg_val_offs)
  {
- 	struct amdgpu_device *adev = dm_kunit_alloc_adev(test);
- 	struct amdgpu_display_manager *dm = dm_kunit_alloc_dm(test);
--	struct dm_crtc_state *old_state, *new_state;
- 	struct drm_crtc *crtc;
--	int refcount;
- 
- 	KUNIT_ASSERT_EQ(test, drm_vblank_init(&adev->ddev, 1), 0);
- 	adev->ip_versions[DCE_HWIP][0] = IP_VERSION(2, 1, 0);
-@@ -962,30 +962,55 @@ static int dm_test_vrr_transition_refcount(struct kunit *test,
- 	KUNIT_ASSERT_NOT_NULL(test, crtc);
- 	crtc->dev = &adev->ddev;
- 
--	old_state = kunit_kzalloc(test, sizeof(*old_state), GFP_KERNEL);
--	new_state = kunit_kzalloc(test, sizeof(*new_state), GFP_KERNEL);
--	KUNIT_ASSERT_NOT_NULL(test, old_state);
--	KUNIT_ASSERT_NOT_NULL(test, new_state);
--	old_state->base.crtc = crtc;
--	old_state->base.active = old_active;
--	old_state->freesync_config.state = old_vrr;
--	new_state->base.crtc = crtc;
--	new_state->base.active = new_active;
--	new_state->freesync_config.state = new_vrr;
-+	*old_state = kunit_kzalloc(test, sizeof(**old_state), GFP_KERNEL);
-+	*new_state = kunit_kzalloc(test, sizeof(**new_state), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, *old_state);
-+	KUNIT_ASSERT_NOT_NULL(test, *new_state);
-+	(*old_state)->base.crtc = crtc;
-+	(*old_state)->base.active = old_active;
-+	(*old_state)->freesync_config.state = old_vrr;
-+	(*new_state)->base.crtc = crtc;
-+	(*new_state)->base.active = new_active;
-+	(*new_state)->freesync_config.state = new_vrr;
- 
- 	adev->ddev.vblank[0].enabled = true;
- 	atomic_set(&adev->ddev.vblank[0].refcount, 2);
- 
-+	return dm;
-+}
-+
-+/* Returns the refcount after the transition */
-+static int dm_test_vrr_transition_run(struct amdgpu_display_manager *dm,
-+				      struct dm_crtc_state *old_state,
-+				      struct dm_crtc_state *new_state)
-+{
-+	struct drm_vblank_crtc *vblank = &dm->adev->ddev.vblank[0];
-+	int refcount;
-+
- 	amdgpu_dm_handle_vrr_transition(dm, old_state, new_state);
--	refcount = atomic_read(&adev->ddev.vblank[0].refcount);
-+	refcount = atomic_read(&vblank->refcount);
- 
- 	/* drm_vblank_init_release() warns if vblank is still enabled */
--	adev->ddev.vblank[0].enabled = false;
--	atomic_set(&adev->ddev.vblank[0].refcount, 0);
-+	vblank->enabled = false;
-+	atomic_set(&vblank->refcount, 0);
- 
- 	return refcount;
- }
- 
-+static int dm_test_vrr_transition_refcount(struct kunit *test,
-+					   bool old_active, enum mod_vrr_state old_vrr,
-+					   bool new_active, enum mod_vrr_state new_vrr)
-+{
-+	struct dm_crtc_state *old_state, *new_state;
-+	struct amdgpu_display_manager *dm;
-+
-+	dm = dm_test_vrr_transition_setup(test, old_active, old_vrr,
-+					  new_active, new_vrr,
-+					  &old_state, &new_state);
-+
-+	return dm_test_vrr_transition_run(dm, old_state, new_state);
-+}
-+
- /**
-  * dm_test_vrr_transition_crtc_off_drops_ref - Test disabling the CRTC drops the ref
-  * @test: The KUnit test context
-@@ -1031,6 +1056,45 @@ static void dm_test_vrr_transition_crtc_off_keeps_ref(struct kunit *test)
- 			2);
- }
- 
-+static int dm_test_vrr_idle_calls;
-+
-+static bool dm_test_vrr_apply_idle(struct dc *dc, bool allow)
-+{
-+	dm_test_vrr_idle_calls++;
-+
-+	/* Not applied, so dc_allow_idle_optimizations() skips its logging */
-+	return false;
-+}
-+
-+/**
-+ * dm_test_vrr_transition_crtc_off_keeps_ips - Test disabling the CRTC leaves IPS alone
-+ * @test: The KUnit test context
-+ *
-+ * amdgpu_dm_commit_streams() allows IPS once the last display is gone. The
-+ * disabled CRTC has no stream, so there is nothing for the VRR transition
-+ * to program, and it must not disallow IPS again
-+ */
-+static void dm_test_vrr_transition_crtc_off_keeps_ips(struct kunit *test)
-+{
-+	struct dm_crtc_state *old_state, *new_state;
-+	struct amdgpu_display_manager *dm;
-+	struct dc *dc;
-+
-+	dm = dm_test_vrr_transition_setup(test, true, VRR_STATE_ACTIVE_VARIABLE,
-+					  false, VRR_STATE_ACTIVE_VARIABLE,
-+					  &old_state, &new_state);
-+	dc = dm->dc;
-+	dc->caps.ips_support = true;
-+	dc->caps.is_apu = true;
-+	dc->idle_optimizations_allowed = true;
-+	dc->clk_mgr = dm_kunit_alloc_clk_mgr(test);
-+	dc->hwss.apply_idle_power_optimizations = dm_test_vrr_apply_idle;
-+	dm_test_vrr_idle_calls = 0;
-+
-+	KUNIT_EXPECT_EQ(test, dm_test_vrr_transition_run(dm, old_state, new_state), 1);
-+	KUNIT_EXPECT_EQ(test, dm_test_vrr_idle_calls, 0);
-+}
-+
- static struct kunit_case amdgpu_dm_freesync_tests[] = {
- 	/* amdgpu_dm_is_timing_unchanged_for_freesync */
- 	KUNIT_CASE(dm_test_timing_unchanged_null_args),
-@@ -1081,6 +1145,7 @@ static struct kunit_case amdgpu_dm_freesync_tests[] = {
- 	KUNIT_CASE(dm_test_vrr_transition_crtc_off_drops_ref),
- 	KUNIT_CASE(dm_test_vrr_transition_crtc_on_takes_ref),
- 	KUNIT_CASE(dm_test_vrr_transition_crtc_off_keeps_ref),
-+	KUNIT_CASE(dm_test_vrr_transition_crtc_off_keeps_ips),
- 	{}
- };
- 
-
----
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-change-id: 20261202-amdgpu-vrr-ips-followup-bd16272d9d58
-
-Best regards,
---  
-Hugo Sales <hugo@hsal.es>
-
+@@ -5538,7 +5527,6 @@ static const struct amdgpu_ring_funcs gfx_v13_0_ring_funcs_gfx = {
+ 	.emit_cntxcntl = gfx_v13_0_ring_emit_cntxcntl,
+ 	.init_cond_exec = gfx_v13_0_ring_emit_init_cond_exec,
+ 	.preempt_ib = gfx_v13_0_ring_preempt_ib,
+-	.emit_frame_cntl = gfx_v13_0_ring_emit_frame_cntl,
+ 	.emit_wreg = gfx_v13_0_ring_emit_wreg,
+ 	.emit_reg_wait = gfx_v13_0_ring_emit_reg_wait,
+ 	.emit_reg_write_reg_wait = gfx_v13_0_ring_emit_reg_write_reg_wait,
+-- 
+2.56.1
 
