@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64E67606A31A
-	for <amd-gfx@archiver.kernel.org>; Wed,  2 Dec 2026 15:52:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12510606A31A
+	for <amd-gfx@archiver.kernel.org>; Wed,  2 Dec 2026 15:52:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=w3Ba1FiE
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=HOoGirfI
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id F3ED9112379;
-	Wed,  2 Dec 2026 15:52:29 +0000 (UTC)
-Received: from SA9PR02CU001.outbound.protection.outlook.com
- (mail-southcentralusazon11013060.outbound.protection.outlook.com
- [40.93.196.60])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9E7C5112376
- for <amd-gfx@lists.freedesktop.org>; Wed,  2 Dec 2026 15:52:22 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A388C11237C;
+	Wed,  2 Dec 2026 15:52:32 +0000 (UTC)
+Received: from SN4PR2101CU001.outbound.protection.outlook.com
+ (mail-southcentralusazon11012031.outbound.protection.outlook.com
+ [40.93.195.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 32E3511237C
+ for <amd-gfx@lists.freedesktop.org>; Wed,  2 Dec 2026 15:52:27 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=CxTTA9jfrLBJHeD15dq8mFfVwpFXDySRrtJN1IBcbFJFmiouwTtQ5dChMvUzSAb9tj20SaCTUMTBnttRPvumzVN8bryTDb/LDVSTKrRwtA7g3p9X9RT+eHNPPlMinrraDlkkKLQxoo4maIp4mTNI8aPvQaM39vkpGXhcnZkQJW8bdVrzuMX0AeXkfQc+rJLmaSgtnvMiY1g8AgRi2LzgloyjxhYWXeEpphhOtMQSL9fKU2PXtpk5DOT/lX+mHP5yqhOxApCKWOjtotBeM9thlcYRQvSLeqNhRUTn1ihd7nV3EmfxnMGJM3fYScqRt33qTZhls3rJxIKh2aLE/TwtJw==
+ b=kZtoiGxsal7V0IAplqBclFjNOlZfsuWWl6FyH+x/9TWvgqgDJ5Q7H1h8dZIDZVSbMP2x1QtISzfgWl1h1pB450cbW7QI9shs+m3MoAr09LfL2P1bg8oept0F4rTO+SO1GjOZwcYTcCO+zCB2mDkLZCquSBaCrC4Gdf3eNXDVmLyVsFAF+M5/k8PHSAlbSSEkPxf2S/c4b3zV79jiD66mjdVzODF4aNWI+TYcsM0i2x7Ea1xQsbh3LVk/0nvpmYRPjtQdjMgxyWOKaq/C52hz5ns/j6ena12LCkyIL5I4bErOFg+U+0FEwPvlk1598odKZxGRQqp9QtBqK2b03GHtLA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=gmNMqGBuJYqI41zbgGI081fp25bR2N8i67nLqUQTMQ4=;
- b=m5eum1FZb8QoUIdvUjN1MCpXv3CRNt03E5IcCg4KKBZ+OC3OOb0j4EoM9csA+blte4NWwjAQT3KpMuI3LQEGuXyPYUPhiIYPMIN+nIYCng/UscOrpCY3pGG5Dv69DIIAtIM/2Kp2l4guuJRQ3ISVWixVpKjM3ZkVdYU5oasTP5QISS+9r0csMo2wbdzcqHbdXNo6Umc5VRTMqHmvszrpa5AkKrcV8pSk9f+LrDtCS2946TikK4ThKdDPoAOe33MtUTvrARQjT4fxOXLIMIE7GayJuMxBQ81Agwl6xOFWWJtwT8xCZX27mHKR200euiCT+DmxmrxS30sqHXzPMZ0Scw==
+ bh=KWxNg9Ne4n4ncsfrLtESnhSHnq1CQ0+xgYGemiTBo4A=;
+ b=hjkVWIZo7WuOIWbrNk3h4prn6TxrTT7dJKdLPeOYbPzW0ujhE7/4Gdr4cwRXOs7jolj/AJv8+0ApZ+qGJehcbIpaTmhAeUBLoZ5rN7RCPVRScofTfOIGZC/fHcPNXi8DJEmkOb3ZtTTiY76Tygll4xX3zEnoaPQ36SiMMu9eFEXwjKZhZZJnM/yup0K3MUcJhxL9FHrS0lA31s0QX6HrNmUYEB0J1y3NbMtxVZVmB8iShG/prd9DnD/9v3vFfw1VwPiEjKWWL1yjL/Nt92I3ORKyZ9MTHdwggmS3HMtaBF2dvLHqMs/bD1DzMtkNS0Z1QWBOkUi679K27iql/zTCdw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=gmNMqGBuJYqI41zbgGI081fp25bR2N8i67nLqUQTMQ4=;
- b=w3Ba1FiEcYB8+LAN7zEw3yeSJb06K4OFTqfKqbzTWFqic2IkfQi3P0uQk8ztEy7QrkC+GmIwoQlghexSvW03R/zTmEg6bZcgDyFk0Rom0/btQXqmmEHwcg/0L+GuTyKSfaS6OpISMNfVbg4bPepQ45+MmtKpDt637RDP0IWpkZM=
-Received: from BY5PR03CA0016.namprd03.prod.outlook.com (2603:10b6:a03:1e0::26)
- by CH3PR12MB463434.namprd12.prod.outlook.com (2603:10b6:610:39f::9)
+ bh=KWxNg9Ne4n4ncsfrLtESnhSHnq1CQ0+xgYGemiTBo4A=;
+ b=HOoGirfI6PvludVHjB0N1jPfxZFWNeMt1ceqhF14lthLIU05Jyf5/VPQGTNUQAUuPZMk92GGfUEYuYTT3EVBQhMCgITtzK/0z3AdMH0qyDszVYN72jTC7OvLNigwJboGp9obX1ELmqFBjfIdeALoTIKVpma0oGcTtH6pcdPDm3k=
+Received: from BY5PR03CA0011.namprd03.prod.outlook.com (2603:10b6:a03:1e0::21)
+ by SA3PR12MB9198.namprd12.prod.outlook.com (2603:10b6:806:39f::10)
  with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 2 Dec
- 2026 15:52:18 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 15:52:17 +0000
 Received: from SJ1PEPF00002310.namprd03.prod.outlook.com
- (2603:10b6:a03:1e0:cafe::7a) by BY5PR03CA0016.outlook.office365.com
- (2603:10b6:a03:1e0::26) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.11 via Frontend Transport; Wed, 2
- Dec 2026 15:52:18 +0000
+ (2603:10b6:a03:1e0:cafe::a7) by BY5PR03CA0011.outlook.office365.com
+ (2603:10b6:a03:1e0::21) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Wed, 2
+ Dec 2026 15:52:14 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com;
  dkim=none (message not signed)
@@ -49,24 +49,21 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
 Received: from satlexmb08.amd.com (165.204.84.17) by
  SJ1PEPF00002310.mail.protection.outlook.com (10.167.242.164) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 15:52:18 +0000
-Received: from satlexmb10.amd.com (10.181.42.219) by satlexmb08.amd.com
+ 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 15:52:13 +0000
+Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb08.amd.com
  (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 2 Dec
- 2026 09:52:06 -0600
-Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb10.amd.com
- (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 2 Dec
- 2026 09:52:06 -0600
+ 2026 09:52:05 -0600
 Received: from p8.amd.com (10.180.168.240) by satlexmb08.amd.com
  (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Wed, 2 Dec 2026 09:52:06 -0600
+ Transport; Wed, 2 Dec 2026 09:52:05 -0600
 From: Alex Deucher <alexander.deucher@amd.com>
 To: <amd-gfx@lists.freedesktop.org>
-CC: Alex Deucher <alexander.deucher@amd.com>
-Subject: [PATCH 11/11] drm/amdgpu: bump driver version for userq updates
-Date: Wed, 2 Dec 2026 10:51:37 -0500
-Message-ID: <20261202155137.1102730-11-alexander.deucher@amd.com>
+CC: Alex Deucher <alexander.deucher@amd.com>, Yogesh Mohan Marimuthu
+ <yogesh.mohanmarimuthu@amd.com>
+Subject: [PATCH 09/11] drm/amdgpu: add UAPI to create user queue gangs
+Date: Wed, 2 Dec 2026 10:51:35 -0500
+Message-ID: <20261202155137.1102730-9-alexander.deucher@amd.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261202155137.1102730-1-alexander.deucher@amd.com>
 References: <20261202155137.1102730-1-alexander.deucher@amd.com>
@@ -76,29 +73,29 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ1PEPF00002310:EE_|CH3PR12MB463434:EE_
-X-MS-Office365-Filtering-Correlation-Id: 063346c8-572f-4c98-f8df-08df508c3ec2
+X-MS-TrafficTypeDiagnostic: SJ1PEPF00002310:EE_|SA3PR12MB9198:EE_
+X-MS-Office365-Filtering-Correlation-Id: aca4cbfb-c8e8-4db7-88c2-08df508c3bf0
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|36860700016|23010399003|1800799024|82310400026|376014|22082099003|18002099003|10067099003|56012099006|261022075727099003|261102123227099003|261021123027099003|261021121427099003|261026121527099003|261009223027099003|11063799006;
-X-Microsoft-Antispam-Message-Info: VTGPSwEYfzsuLmTDsvdqgVxwCr38hTtmV81LynLuyKb/BXb1v/g8vHXBomHSsdbL81L6wPTbAQjBgS4Yg3r+z+DWGPRXUEqFPB81KpxUG/KwFA/qxTgmDxdwXOM466RHlbnbTrdiixQEmnGADW6o+72+Gm/EDNY7GDPyN8NxBFEwnP/wRSLthOEZxgZLP63oiWLDGjV5akNB5pKfPZo+dS3veR/V/tVqERAf+XC5SV/OjclyBUtTwUsEsuGONs+gMVfmEoSeDozqnUj54DSg+BI6EkMF+W42an3Jp+E5mTLnylZ7E8HHHZ7jbVEJhbDFzobmFAJHXD9E3P/XuuhdTXzRxc9akue0GTPvIj3Egr35hi7Gb46d2KXchtSOKFK6oiIryDdQPIHHyExs+V3wsg3eMhvHRarUkSlERwhwCLAok00NQXFXwLu4mhHFYWl61y8QO/z0zTinTDJY+IApzERI8sAHjmlrKjTD/6ujV1hsvaK7bKLyeZtLbqu7JVNr0qglusMy+LP5rUYF6XJKZxwuZsdZjmyrqRYLjIwO3QhIyKIcLw7BHXdXzxEBsOR4zTFtiFNAhyzGYKzhMfgKvFetCA6pgMagbmhZlDlFzO3csBUZQwkNqS9Org7RTRnu9qdVKSSJ/uPVDFJgt1saLUjsu5q3pgV2qNjurVcBI2ZFwR5/qCvb1ktddDXUGEyt+9taiAdVHAszMX4ZBlZryA==
+ ARA:13230040|82310400026|1800799024|36860700016|376014|23010399003|22082099003|18002099003|3023799007|56012099006|261022105027099003|11063799006|10067099003|261022075727099003|261026140227099003|261021121427099003|261102123227099003|261009223027099003|261028144727099003;
+X-Microsoft-Antispam-Message-Info: DdhbtpDzlA1Zx2K9lXDMtvmnH2gI7BeU11mXW/VVZkC9t3kqmesOAFMDsZ0P80VLlPqM8+DMy20FSVHH0E496EeGGQJsJURB96HXPN1+WHjEZfHiI2TWh51crBQ5mR+KIM9dQmGYHZ+oqK+6loSybu8gUAw7zw6cW/ou4JMZljDG/ESoNTFFhOOFW5EYyURcJUrteLYPnACsguX0/Rhck9V4mW2MNKUN+AhdFiNhCpHUMvhgtfOPwx65UdWjD1V8r9mZRPrBkeOvBjCZ9LtcoC14zcL7He2X6KFmeGNiI0S6hR0T0UkGeFElVPE3nhRXMs4ESyyGlrBfpWFX799B6MzjWECmSHcwn3rC2DO81WHTDBY33YOQxkJQf8YWyaM1TM/h2mkK+KLVPkPW8C+mPe2JZH/xHr82sVvfDuVtlKrpmXe81Ij3cE735G2kjK7tXYoElo/jZqNJd+OGzQDfsr8AoEk4OfakwMvHVfuXxo4kU1xBrfyPFnwIQmDWi0DMSfFBvwSK4dgx+Md06+KcOO4TFD9J6tj5J28IGJ/xU2E+aSjUmvXAhfB4rbhus5LtxbOsQkntjdeSpHbINoVIH+V3FF6YJ/yZqrfpdiD4AyKrZsw+/+1csXaSI4533Ysoj1Vbmb0Dvn4hFvZMay6Ydt+mxdF8NdHoPJLAOB9NFMGZZXTXRkcyKNvXFqmfbdoS47x5IJhdgcfQbbjiBDt6gw==
 X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:satlexmb08.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(36860700016)(23010399003)(1800799024)(82310400026)(376014)(22082099003)(18002099003)(10067099003)(56012099006)(261022075727099003)(261102123227099003)(261021123027099003)(261021121427099003)(261026121527099003)(261009223027099003)(11063799006);
+ SFS:(13230040)(82310400026)(1800799024)(36860700016)(376014)(23010399003)(22082099003)(18002099003)(3023799007)(56012099006)(261022105027099003)(11063799006)(10067099003)(261022075727099003)(261026140227099003)(261021121427099003)(261102123227099003)(261009223027099003)(261028144727099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: S3guEw79N0bzKKbr3RYzJ8c4af/XCg++/Sgf6GAXUpHfUtyN0Xbv8VM7ujpJBk4I2q8nJ+NXIyFDnZt0zyzpI7Rl5em/sp4QPtyNqGcrGpIzR3ngppaBEcb7TdBfHX2WQUIkL+axO8UtNe4MQ19UzrzOmdZuVsJV8gMSCJtmcj0b5ttUTNnLojQAbgm2Ic3f5Ddg4yePiep720iSJZUQbxftUq6MUX0UD4YcAIjiDjre2kpW9PP+JCLI7Fz/BuwnJkZkyY2T/1+eyhDYMnQyy4rCsfy2pGRlsuS01UQgxn5cZ7IcoO5jFKMe7vgzXPls3W0MuhROIf+g7oCqt0bfDukCQJBW1giL4eYsCDuJu80LfZ/TdFQP4K4Sm6CJuW/jhUl6ouhQ/A6IwTDOQfF8ozBlIumj7r4klbQyWGiIGFAeJQUWa9uUpCP8hxD0BBxS
+X-MS-Exchange-AntiSpam-MessageData-0: SqebExZbtVNziZ8BP4l1DaQr4Mii36iQNqIjv4vIYP6g6/jKRnLIj0XAgOScxooJ5KCYEA0ZEhTGS14jgrywxgPPAFhkzsxVYtw3wca9ZzbJf978fShXXxTZCJRGRPpqnQ0dmPbOuc7LYsgu0f3N6Uqa6Fagj1irkzM6SvhzId21s+j6eQ01c85av6HnG7WkGMkaOw5BFERWOweCdEa6pd3IRGJvRhdx14sp61xwXfTpN38HHAz6LoNazACenOokDXUy+9t9VaSBiwHjKbh9nxS1PldNYL+pIEgjoi09FtTCUrQgVc4CLnEYrh47aFBstr03fTtzdOmgdFm8v1D0N2+Xfljf18/G+Okl43rJxQM2dCo8MXbleX3NTtr+pfg4kAXw2EAxc24C2/jgNyIhLCo+02NHMxVrxYBwY4n/3l9I9AieR/usLMzX34VOYt4Q
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 15:52:18.7860 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 063346c8-572f-4c98-f8df-08df508c3ec2
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 15:52:13.9906 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: aca4cbfb-c8e8-4db7-88c2-08df508c3bf0
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
  Helo=[satlexmb08.amd.com]
 X-MS-Exchange-CrossTenant-AuthSource: SJ1PEPF00002310.namprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB463434
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA3PR12MB9198
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -116,33 +113,52 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Support for ganging userqs and doorbell offset queries.
-Ganged userqs are guaranteed to schedule together and
-the new doorbell offset query allows the UMD to query
-what offsets in each dorbell page get routed to which
-engine.
+Queues in a gang will schedule together.
 
+v2: leader/follower rename
+
+Cc: Yogesh Mohan Marimuthu <yogesh.mohanmarimuthu@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ include/uapi/drm/amdgpu_drm.h | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
-index 2a86142699842..17d609480361f 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
-@@ -129,9 +129,10 @@
-  * - 3.64.0 - Userq IP support query
-  * - 3.65.0 - Add userq syncobj timeline signaling support
-  * - 3.66.0 - Allow jpeg type 4 packets and VCE SEI command
-+ * - 3.67.0 - Add userq gang support and doorbell offset query
-  */
- #define KMS_DRIVER_MAJOR	3
--#define KMS_DRIVER_MINOR	66
-+#define KMS_DRIVER_MINOR	67
- #define KMS_DRIVER_PATCHLEVEL	0
+diff --git a/include/uapi/drm/amdgpu_drm.h b/include/uapi/drm/amdgpu_drm.h
+index 2379618f5df1f..b805b05e9e45e 100644
+--- a/include/uapi/drm/amdgpu_drm.h
++++ b/include/uapi/drm/amdgpu_drm.h
+@@ -340,6 +340,7 @@ union drm_amdgpu_ctx {
+ /* user queue IOCTL operations */
+ #define AMDGPU_USERQ_OP_CREATE	1
+ #define AMDGPU_USERQ_OP_FREE	2
++#define AMDGPU_USERQ_OP_CREATE_GANG	3
  
- /*
+ /* queue priority levels */
+ /* low < normal low < normal high < high */
+@@ -422,6 +423,15 @@ struct drm_amdgpu_userq_in {
+ 	__u64 mqd_size;
+ };
+ 
++struct drm_amdgpu_userq_in_create_gang {
++	/** AMDGPU_USERQ_OP_* */
++	__u32	op;
++	__u32	pad;
++	/** Queue ids passed for operation USERQ_OP_CREATE_GANG */
++	__u32	leader_queue_id;
++	__u32	follower_queue_id;
++};
++
+ /* The structure to carry output of userqueue ops */
+ struct drm_amdgpu_userq_out {
+ 	/**
+@@ -435,6 +445,7 @@ struct drm_amdgpu_userq_out {
+ 
+ union drm_amdgpu_userq {
+ 	struct drm_amdgpu_userq_in in;
++	struct drm_amdgpu_userq_in_create_gang in_cg;
+ 	struct drm_amdgpu_userq_out out;
+ };
+ 
 -- 
 2.56.1
 
