@@ -2,124 +2,129 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B53D606A32C
-	for <amd-gfx@archiver.kernel.org>; Wed,  2 Dec 2026 20:44:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21FA7606A322
+	for <amd-gfx@archiver.kernel.org>; Wed,  2 Dec 2026 21:41:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=vXFXqwv5
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=pyAFfe48
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0070010E4DB;
-	Wed,  2 Dec 2026 20:44:45 +0000 (UTC)
-Received: from CH5PR02CU005.outbound.protection.outlook.com
- (mail-northcentralusazon11012003.outbound.protection.outlook.com
- [40.107.200.3])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1A63410E6B6
- for <amd-gfx@lists.freedesktop.org>; Wed,  2 Dec 2026 20:44:40 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id BD03010E70C;
+	Wed,  2 Dec 2026 21:41:37 +0000 (UTC)
+Received: from BL2PR02CU003.outbound.protection.outlook.com
+ (mail-eastusazon11011021.outbound.protection.outlook.com [52.101.52.21])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 07F4310E63C
+ for <amd-gfx@lists.freedesktop.org>; Wed,  2 Dec 2026 21:41:32 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=WGa90XT/0fnGwuvVhlkLJ8sZJRiiMKDTZFKI2D7hgrdc9w1Yc6gG+fCDSC64EjIwpUCCEhUjKcp6mkcGCLj17LT+q1dWNpPHUFanxjkRR7fyMyQ7zPT99XWdVB/ijYMB92ZZNdUwjuLlG99l6NNdCRI4K9T5eqi7m/SAj9vJALxvy7QiObXU0iKs9Ss81BVXRdWooPlQHI60ruepudy/RRrwN/VDL8xLL8m/P0WBY1iuHxM+Xz6HXKbdgSgSq0WD5xdgr/XdweOq5Nx9ni0amjDc9z8shsWN3m8jAtgTdyQXisinnC4b5xROhhhdUrFBPTjoVuXut/ZVq8aZGu51lQ==
+ b=lrZZBFTXQT9iaxW5GCfWlHWUS1XhyttRDrPOrFvxmCBtw6W/uMT/0X8VllGL5eDE3WG+Yo9+MmJcpltx9XHRj8YXjXhW12iJ6hOpQj2N/y61i4l4Xivtxrni3IPiAnsPLcuXcTNk954TSd4tMS1CxETRWoICBcKeQH7xqa68nzLCJpPAI3ItySZw8vVnj8UJsCrnuQGsxLHKGhgRoUkhIkYsURFihNZ2nf7XYnLrfOZgizHG2JHcPOjdZMVFlqsnXnIffYk64Hxgkc27ozGs0j5UytLUxvs2YXp+M80PVV4RWvQRWySppFczJj61VtpAXgUYFuPKLrsWmIVDTNiAZA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=vcBYZE+4lnriw3DEogJvh1E52TRY6hIIvy96NfR3RpY=;
- b=W8G0UO28ptPVzBKG5fwthDImPE22v9aV2i/VDxpaTCqp70smw4bZMEqinUwfKRzMJXE5XNI4yoGedmWKUboDrngeucHHT5i1JFvV8q/bvnGafx5R/UuQb0n+yA0k+3k4yYBVFvLw3rab9uk6DNdSj+MdiqXcmAx2L6/Ned4MgVXnav7evkCzTm2+zb74ScrXcpEkp3ZnMTOPjxo4jav4yAdyxc77tIviKh4DJuvVwW7PdbNhUeWkxDy2NiySuy6/o2kRiziEcYX0pgsDX/RUi6taF5+xfXKYFMNH+0HbF3l5g0MxA7dI2/KvVI3XRScA5OysoQF+BSMz0Xy21mdMng==
+ bh=8xtHN9SI34JYQzIk+sJ4PFaZ0KparLM8VXAIOIwh0uo=;
+ b=KUB8MVpbPcNzCGLPLiHJxxA/GzD5MZjZ+wrmEXIurbshH53KgF2JEVOTL2hAhyTctdjcOoL+uPUso0SQb634DbdxVNlXyunF2rrYDUwnWczT1ZceHQlc/6gDeaBgcIlZEny+RRqXyuTItDakv8g9K1gAVA4D+k3ZPazLagoVgaXItm2tpJAp+sG83rzHOifdWlc0dceADTojXSgsq0rd3xpD5l8uA3qgwqJrORD5PIsmeApZZug2D2tuUDDAM5k+qhtHv+jZhE7UZ4RvfRbivukl/lCJ3fWe+YDCN4BLy/yHJ09Naarl4blKjSSBIyIjcHyYUra3WG8OHJfTT3kGCg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
  header.d=amd.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=vcBYZE+4lnriw3DEogJvh1E52TRY6hIIvy96NfR3RpY=;
- b=vXFXqwv5ksWOMkYTfUnyp8HX7wUA9vihSd75zoyzS11OCsviD/z5vODw3pIGIXDxdd2A6ISf0SOZIcGnQ4CBW8UhDY8YXERH3JDz1UF+wsHISNwcWfRm4A9Xe5ajoyZkU04CyAzeJYH4D3TeqL7SWTSRZPmhXY6sqIbyzB0X2wc=
+ bh=8xtHN9SI34JYQzIk+sJ4PFaZ0KparLM8VXAIOIwh0uo=;
+ b=pyAFfe482qgkPOibbtJtUwBFpwwhcZt5xCtILG49BjfAwcOmc/ls4uKDn/HBTnTUJ0xPxHaUW9b2Zzh0qbpekIBNGCcAB3o31ImebWqp55ElW0L7MWEouMBydvNbSQmszc2j2MlXeZwMy/6GLG9e6TPE/jdsoJHHv9Z4sgF0sz8=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=amd.com;
 Received: from LV8SPRMB0063.namprd12.prod.outlook.com (2603:10b6:408:242::10)
- by IA0PR12MB8696.namprd12.prod.outlook.com (2603:10b6:208:48f::16)
+ by IA1PR12MB9466.namprd12.prod.outlook.com (2603:10b6:208:595::14)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 20:44:34 +0000
+ 2026 21:41:29 +0000
 Received: from LV8SPRMB0063.namprd12.prod.outlook.com
  ([fe80::6cb:fff:7dc4:2fc0]) by LV8SPRMB0063.namprd12.prod.outlook.com
  ([fe80::6cb:fff:7dc4:2fc0%4]) with mapi id 15.21.0662.007; Wed, 2 Dec 2026
- 20:44:34 +0000
-Message-ID: <c7b606a7-fb7e-4e6c-8853-1865cc567cec@amd.com>
-Date: Wed, 2 Dec 2026 15:44:32 -0500
+ 21:41:28 +0000
+Message-ID: <18bbc3de-a788-4cac-ae08-d583d0af4c75@amd.com>
+Date: Wed, 2 Dec 2026 16:41:27 -0500
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCHv2] drm/amdgpu: allow sparse UALink accelerator IDs in pPod
- validation
-To: Mukul Joshi <mukul.joshi@amd.com>, amd-gfx@lists.freedesktop.org
-Cc: Harish.Kasiviswanathan@amd.com, philip.yang@amd.com
-References: <20261130171854.489910-1-mukul.joshi@amd.com>
+Subject: Re: [PATCH v2 2/2] drm/amdkfd: bound the APU GTT pool size by KFD's
+ system memory limit
+To: Priya Hosur <Priya.Hosur@amd.com>, amd-gfx@lists.freedesktop.org,
+ Strahinja Stamenkovic <strahinja.stamenkovic@amd.com>,
+ Alex Deucher <alexander.deucher@amd.com>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Lijo Lazar <lijo.lazar@amd.com>
+Cc: Pratik Vishwakarma <Pratik.Vishwakarma@amd.com>,
+ Veerabadhran Gopalakrishnan <Veerabadhran.Gopalakrishnan@amd.com>
+References: <20261127082854.112025-1-Priya.Hosur@amd.com>
+ <20261127101908.8313-3-Priya.Hosur@amd.com>
 Content-Language: en-US
 From: Felix Kuehling <felix.kuehling@amd.com>
 Organization: AMD Inc.
-In-Reply-To: <20261130171854.489910-1-mukul.joshi@amd.com>
+In-Reply-To: <20261127101908.8313-3-Priya.Hosur@amd.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: YQBPR0101CA0186.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:c01:f::29) To LV8SPRMB0063.namprd12.prod.outlook.com
+X-ClientProxiedBy: YT4PR01CA0162.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:ac::28) To LV8SPRMB0063.namprd12.prod.outlook.com
  (2603:10b6:408:242::10)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV8SPRMB0063:EE_|IA0PR12MB8696:EE_
-X-MS-Office365-Filtering-Correlation-Id: 986b1dd2-58f5-4392-924e-08df50b5126a
+X-MS-TrafficTypeDiagnostic: LV8SPRMB0063:EE_|IA1PR12MB9466:EE_
+X-MS-Office365-Filtering-Correlation-Id: 0b4ccffd-77f9-42c1-e617-08df50bd05c2
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|1800799024|376014|23010399003|22082099003|18002099003|56012099006|10067099003|261022105027099003|261021123027099003|261021121427099003|261028144727099003|261102123227099003|261026140227099003|261009223027099003|11063799006;
-X-Microsoft-Antispam-Message-Info: H+ZsFEnMdQoUtlaIRMtZm9U0cAX882OL8O9TUfyEopvMgWdul7krsVMNPwYA47XGxcPbFi9lTJ93X7jKOUe5yE0V4++WOKs90TKR55tAq0HCze10cvKUMnLs66Asy01+qbJLcYOoh+C1WHJNqNTv+xYDoe3XoqsOxtvLypqBsTsYn8+d8hHkp7JWLVKSLN1BhqInCrperI3GaadkropCIv5htntWjS3Q0Aqnbgp9Cv35n9jYeI7LhetQleLW4sDYZpN1U35QSCotyvbDHKgdqG5PkJj3ckvNkrysCUS0MWkiXNV9VqDrh5MlckVS0LhZUcjk2Ugc+oSk0l+OqPegZBDbYa/AehU2OoNHImTOEx4C3rdVePtMoUHtpeggf0tWX49h86LtE+TyodgktISv148R+jS4h9L0Nsvx58a8hle6IUypk3vAhIDJwYB1AW5FEc+vEWt4LpfePs615rAKGI44M6yyiIsmh1bEqsBk649O6Ez3l9w6brYUSr/r98YwoPFOOJIaK/shgEYf67WqOgRdzYC7XNxvF/RE5iMjdMTCLE2IqjLdCJg0PGu9VukCFwd5YdpddWe9cH+KjXktn5BlQhOkfatOl3VyQo6en9ya1t04pUB9WwJ3eQHYP2cZVnV7eoq0kualuEnnX8uEbpm7DHQzCnOpsLpSSlKki9o=
+ ARA:13230040|23010399003|366016|1800799024|376014|4143699003|6133799003|22082099003|18002099003|261026140227099003|10067099003|56012099006|261102123227099003|261021123027099003|11063799006|261009223027099003|261028144727099003|261021121427099003|261022105027099003|261026121527099003;
+X-Microsoft-Antispam-Message-Info: oS05cWGY6lmDkGpnWzSAGF8TDbzy2K7uGMbOI5HfR6/tzmOLGur9penM5St5v0MJnydyAkjFLLjW8R7WFOB4xLG3NDqSmB8XLPzqnmne42lFDKqBHLsopfry7Mx72TbPcD1cUJmyaG9Zg6LtWPnMIZK3D7/n0QCPoVh0Nd3GMaNVeeMm1UCmPGJjtpInC1VqP92C9rweoCSgzEbWE6t3s/KK5GwR0a9QZuKhRry5P3gmwpwmF6ui1WxbTycjH2+w1jaSrAKbv4ylS2KGShe23p6+zrvFV07Ura2K/zBL1O0esHCA/aSi+9ZP+HvQcArJsIg7UxED0OKHh0Xm6Zd534DwznUxZRb9/l1r8ITZ+wWn7iT+EVKpTq26VvW3I9BYx6kK1fNJakEq9WgvVQE+OUDmDAkPMjJqpabCIhRnYbpZ4W4IoiwT5m7inlPGX4GqHCU+ykR74R0hDNXg/lkDVLT4AoXvy3UggO70GybnWgBw/kej4QLNtOTwU/M9/1cfEDcZbvHUsdTAKwRdaBjyKniKBocnQT3ucghGu+arlwPWknE7qkaLDz5KcmN3bNgMaxwx2lI4yhKc+WMkPhKFhHrGs40Y5kpcWqWyWGHynb+kA61P8aYZVpPX5XgB5vt96MQoW0vRiiNsa53IWOP3VlNjew9GAa6qBrnLIjaAic8=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:LV8SPRMB0063.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(1800799024)(376014)(23010399003)(22082099003)(18002099003)(56012099006)(10067099003)(261022105027099003)(261021123027099003)(261021121427099003)(261028144727099003)(261102123227099003)(261026140227099003)(261009223027099003)(11063799006);
+ SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(4143699003)(6133799003)(22082099003)(18002099003)(261026140227099003)(10067099003)(56012099006)(261102123227099003)(261021123027099003)(11063799006)(261009223027099003)(261028144727099003)(261021121427099003)(261022105027099003)(261026121527099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?blNHVUVDMUZIMzVsZEh0VG9lTlVjZWZkZllseDczaHNUZm5TOWxUL05SSTdl?=
- =?utf-8?B?bUtjWi9SSkFZOEtOZk9GRDBBWkNMQmhXZFlLdWVRcHFDQmIwYlJDY1c4WFEz?=
- =?utf-8?B?RWdvMDNGTnlxdjdCUThUSVArVmJ2MGN3VVk1MDgrMksrNHVVam9OYm5iMGo4?=
- =?utf-8?B?YkZBb1pLbnRVNHlwSGVYRUEvWmtzRzRNMXFPcHN3TEhIdGRrMERaQVBsSFlj?=
- =?utf-8?B?TWRkMEVhZjFlTVZ3QlBkaTN4Z2poRytTeXphMTZCNG1ENVF3cmloSmRWd3NP?=
- =?utf-8?B?NEVGUks1SVhKYlJJOWZQdGI3MmswdmFUdkdxVkZBRE9Dd3l5aUMwTHYxTHNy?=
- =?utf-8?B?dXk5TjQ5MlBjUHNhQVRqNG1OZWlkclpSTDRqYnhpd0JqaEVEaEpTSUhUcCtv?=
- =?utf-8?B?TXRhV1V6dXpwKzU5TVMrcUlIWldqeEw4Tmg5VHV4N1ZuSEZYM1VwK2ZrT2tE?=
- =?utf-8?B?R2NzWXdRZUxXM3Jic3JteU13ODh4cU1Ic0s0cGhFcHdsK3FraEg5aEdLN1dD?=
- =?utf-8?B?L3FEelJ3WDNrWUdTQ1U2UlZXZG9DbXlJN3JrWkZWb0VJZnJ5clRaVVZyUmR2?=
- =?utf-8?B?aTk0UmdpU0VESUNoa2pTQzQyZ1RqRm4rNENscGF4N3g1U2Yvelh5aHExZ0g1?=
- =?utf-8?B?SENoajQxWlYrSEtHRUJoeDB1ck9udzQxanA3aHJaN1lWUlE3RVdPdjhBWlFh?=
- =?utf-8?B?RC9TT3p0TVJzOFVDQlc0MGlMOWZycE1PVzk0d0ltVDA3bnpIQmtNdjZsekYw?=
- =?utf-8?B?Z3ZoQWdvTXNBS1ZGM1dFWnp3aU43UHVMREJYL2pGellKRUFta0FuRlF2ZXow?=
- =?utf-8?B?MXR0ckxldVM1OG9vWVhSaFRIVjR1N3VkVGE1SURBMU52WHF1K2paNDczSVh1?=
- =?utf-8?B?MlcxNENVSWlrZ04xaXR0cFA3RGE2alVzWmY5KzU2TTJseWlTdUVUM0VhcUNz?=
- =?utf-8?B?VXA4RXlHemxvdkRkRW11Z2lycng5WE5xMjBhM0N1WFBweUsvdTR2aUozd25z?=
- =?utf-8?B?TE8rVi9ZTmUxR1BYOXlGcFYxcXpGT1lNVjRXNlhEenZIcVBpeE94ZTlzYUlM?=
- =?utf-8?B?K3BoS05XTzAxcjJmdmxuRDYyZjludlRiNnNHOEprLzJVSVoyWXFkRlprSkpG?=
- =?utf-8?B?WlIvb1pLTXdtWDFUazcxMXZJV0Y4TEhRQmt2OXNFTkFJVGxEd2Y2QkNvZ2tD?=
- =?utf-8?B?S1JOSmFXdHlmWWVUdHBybVJhY1ltbE1HUkJWZGNCVEtkTHN3bUNnOUt0TWhw?=
- =?utf-8?B?RWNGTm1wYVA1SHlSVVBZbDk1QUJkRlFYTytQcU90ZFpCL2RDMGlIcnBEV04z?=
- =?utf-8?B?WEQ3dVBMMTRNVENRakhzcDl2dC9kN2ZuMkdRcy8vRTA4Q21iMTN5dkt5cW9S?=
- =?utf-8?B?N1dkV1FndlZ2RUhvY3J1eS9qMEhORDNUQkxrdkRTVjdqUEs2anRIcWVoOWRz?=
- =?utf-8?B?OHlMNUdHd0NzZHh0RTdUQkZjNFNuWlpkbHVVaU9kaHpxTkFqQ0NxZjRrVysv?=
- =?utf-8?B?RlFuOW1CL0pyRmV4MEhLUkhiQ1FKS0U0MmEzd2RPVG9TTHFvc09UYXhNMG4r?=
- =?utf-8?B?Mnd1c1k1cHJxQlpiNTE0NTUyblVUUlNwMTBSUFBGVVRYeWZWU3RwdGkrL0ZL?=
- =?utf-8?B?TjhyM1c3c3NXNlpJNzgyOUF5SzFZVU1ibHI2cUhhR1R2cUxNL3NONE5ILytT?=
- =?utf-8?B?UlpzTlpJeW1zejNQQTVHYXBXTWlSYXpYWUltU08yZWZ3c0tYenhGVktrbW9K?=
- =?utf-8?B?SDQxWUF3MkdVUWIwNFBsS1FvZjdpRTRzZnFwZjhlTXZ0RERjK2RzZ0ZlK0k4?=
- =?utf-8?B?Q0syUGZqZ1B6UFZ1bmkyQ09HK3NuWWh6NWxCdUg2NW5ONkFLWHVlRHI5Z3ZX?=
- =?utf-8?B?b1NtYjdZcE03eEErdnRmaXk0UzBTeUlBa3dDUGRSOVBSVnovcnZlWmtxUHNO?=
- =?utf-8?B?L1pmaVYyVHZVajdOZkdJWWRzcU9VR0prK1VBWldLNUppa1dKS0UydTZiVFBL?=
- =?utf-8?B?T3A4S0VPMjdUYXlCSXpXbW1DQmRlZTlQQ3RYU2N6VEN1Ni9CN05xTXJkNlZN?=
- =?utf-8?B?SkZFby90NDNZbDlUYjcxVllzUVpWNTRYR1JUejg3dXppeDg3NlFyMnF5U284?=
- =?utf-8?B?ekQvZnZNRGM5NFVzMm1hSm1BR3oxbUJDbG1nd1Q2NW9GZ05vQ3ptZjM3RWNX?=
- =?utf-8?B?OGg1R1ZCdUhsM0szNW5ZSXJPYlZVdHVLcFVYYjVPUXZUblkzdnFpTi9Nb1Nw?=
- =?utf-8?B?NlE1RTR3aEloS2RJdUtNWk5kM0FESWxLWkU0d3BvbGdqKy9Kc0tWRHZ4TnZm?=
- =?utf-8?B?UDVtT1ZWOW9BSWZnUElnTWxkdEZQWXV4UU9oYitySnhkM0lKdi9Kdz09?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?QzlURnlSWElxUkM3U1dtdDJpbEpLM2FmelgzQllyd2VCV0JaQzV6NDNJODlR?=
+ =?utf-8?B?ZU8vOUoyZUoweUtYdjZBeWk5VkFsSWUrR3JYcDBoWmRPRk02NHVxRXhQNG5i?=
+ =?utf-8?B?eEoxTUE0TXhVVysxVEliK01IYm01ZFdldzZSMWxKditnK2NqeWNYMW5yWU5G?=
+ =?utf-8?B?SlVpcTRJQzYzNGdrTVlmOTM5R3l3V3RwNlkwU2h4eFBjeG1uTDgrT0FpMG40?=
+ =?utf-8?B?dkwwU0llYXF5VTBRcnEwcU5Sd0J4UWN6dE4ya1Z1OVV2MElQWjBlZFhjT3lZ?=
+ =?utf-8?B?RTNHMkxDdnhHTUZrY0lqZWtKR0hOdEtPSnVNTkd4NXJCVlRTRUFQY0JrZmxW?=
+ =?utf-8?B?MklyNUs4YjQzNUl1VW9zOFdqOFNlZVM5WXRCMTRrSjUxTGJ0eDRlM1RzSXA4?=
+ =?utf-8?B?dExXWmQ4TFlDZDJkTFRCdEk4Tkh0YXBBYW52VFZFTFRoQzR5dG9MMjNCL2JE?=
+ =?utf-8?B?YXF0MHkwVzhPdDBQM21URmJrUDFFS0NPc01CZUFLZXRWbHdkMGtLbFR5QVg0?=
+ =?utf-8?B?L0dPZWx6cG9ka095d1c3SXEydWh0WGlhWkpQczNILzZsandCWEMyOTE1aVc0?=
+ =?utf-8?B?NVRZM3ZEZm5FZUJmTzJWNFZmMWZDMXpRZ2RSSzBuUStLMDFlTjBBWVgwcEYz?=
+ =?utf-8?B?NHBNWnF4Yit6NnlESzBURmRGMVVUT2pRNEVzbmRYWGphc0MwbHBLODJ3cVFV?=
+ =?utf-8?B?QWlUUkpzcCs2N1VIZ3pldmM1WVJ5RDhiYlRaR2pkaE43cU5lOHhrcHZkS1lE?=
+ =?utf-8?B?TVFzWVN0RUk0T2dwcnF1YzVqS0VMOGE1S3plUUZ4N2cxUENSL05JZnA0cDRG?=
+ =?utf-8?B?OENmRnozUGpISXJjNnpYRUxmeTZ6NWxBR3M4T3RHRXlyc2ZCeDFRN0NKeE0w?=
+ =?utf-8?B?OVM4U3FlN2ZLb3IwTmRPeS9CbnA4djhsdEFhanhyOHZKSDFyNnM1cGZMS0x5?=
+ =?utf-8?B?QXE0UnlabGU5MkdpSVp6dXZJb0RZYnFHRVZ2bXhBd2M4Qk9FaWN0cFVlWlJj?=
+ =?utf-8?B?dUJPc01wQVUwUFJocUYzR3RRN3hMMXVuNlBjKzVYaGlwN1VGNkZrbVFpRVpJ?=
+ =?utf-8?B?anlJMGNaUE90UENXSjVHQkJ4MXNwL0lBRG5xQXA3dU5BWTlxMHRTSDR0bHdU?=
+ =?utf-8?B?TUFLS2dVOXRlQzkxd0FSNm4vQkltQXBFbEZSM3FtdTNtNDdwNUxWOHBuN0tR?=
+ =?utf-8?B?d0tGRWc1YWRUMWJTMHNkb2JMZEdKREcwZUJJNnd2SjVjT3Y0QzJ4L0x1WGdT?=
+ =?utf-8?B?YTJtVEhLdFdCMWdqZm9lQUVYTjY1cnc4Yng5RllScXYyc01scFdqYWNkTkw3?=
+ =?utf-8?B?bWlML1J6RDIrbWprNDVrWThVanh0cS9KQ1g5N2FUZ3dla201NkFFYWh6c0Rw?=
+ =?utf-8?B?S3BkaUVEUGVKZGtrbWVhSksvbWdqOXp0WlhEdnpxREk1c3ZuVFFqSTRyWlMy?=
+ =?utf-8?B?YnBTV2cwNithMjF4VVg3Ykc3VHoxSTJKb0pMKzZETzhaUDd3eC9uYWdJNmhO?=
+ =?utf-8?B?WlRBMW4yTzY2S0RxSXk1KzU1NGxnbW9VSDZKYXN6UlZCOGpXemNGV1lKY0Fw?=
+ =?utf-8?B?SldjRTYzcWJUcmRydERsaXQ2cURxQittVFU1ZyttQUlTZWd4OEpCZzR0L3FJ?=
+ =?utf-8?B?UEhZT1JpL1djVDZWWnZzamhYWGhWTHpyVEZCSEVTbGZmUnNyUXBqdklzaU4y?=
+ =?utf-8?B?bFZ0WjVua1daa20yd3VLSXdydkFJbytiNEUyRi9rQ01XVkhSbGdzRHQyQkZh?=
+ =?utf-8?B?enBoaENLcExsc3d6THpGV3ExR1lsQ1ZnN092cGMvN1RZMEFiMHBZajg4SkVw?=
+ =?utf-8?B?b3dSWnRMTW8yK3g2cHppOWFvMit5cHFPVzRZYTh6VFNWZlFwNlpLeXk4dTRy?=
+ =?utf-8?B?VnFvbUFiTHZhNWErTlUvZEFMZk5ic2FIZWgxeTg4azhJTVVRVFJrRFo1UXAr?=
+ =?utf-8?B?c3FpYlJtc2t0aVlIeXdFVW9tTyt0RExmTmEzMGJVdG1EM1p6UzVFK1R0M1Rv?=
+ =?utf-8?B?dlR5TCsvcTRiUWZGcmtPUXNLNmlWTWxvTEhKZU0yNjhnczRIdFA3eWVUQzBD?=
+ =?utf-8?B?VG85b05TMjFPM2N4cTBiUUtsYW1GL09OeE85bDZtUnVXRG54VDBJWmF5OUYw?=
+ =?utf-8?B?RzNNdWIyeGlxcHJ6ZEhzMkh2SHVGTjB5a1ZaaDF2KzhuSU1YV3dHSFRUM0hF?=
+ =?utf-8?B?MmJYNG5ROVlkbzRseDdQTysydWhpbDFQbWd6czl4eEVEM2l6dTMveU1MczBz?=
+ =?utf-8?B?WFBxT0pvbUcyam5weEpUd1psWWhVSGFsRkgyK01tTVN3YkROTWNROERremlC?=
+ =?utf-8?B?dFZjOVFkY21kNXQ3VTA2bVNkSlphcUtZUDhTK2VIa25CazN4Z0lyZz09?=
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 986b1dd2-58f5-4392-924e-08df50b5126a
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0b4ccffd-77f9-42c1-e617-08df50bd05c2
 X-MS-Exchange-CrossTenant-AuthSource: LV8SPRMB0063.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 20:44:34.0232 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 21:41:28.7338 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 0MabmmxDVz63dhG79xjE0eO8u+ag73Ijyjd43QSt9Bez3jiH1SHuQp2jxCpG7lnVEDQObVVwNutqPDiqVyKwtA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA0PR12MB8696
+X-MS-Exchange-CrossTenant-UserPrincipalName: UjtXvyBBTD20FO70dxBofWFeibQvpR4UL3JM1a0zpKOqKcwJ5RGKXjsFG1yUjnoNW8ddl9pTGHtARqIz9VyQuA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB9466
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -138,60 +143,125 @@ X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-11-30 12:18, Mukul Joshi wrote:
-> The pPod size reported by PSP is the number of GPUs in the physical
-> pod, not an upper bound on accelerator IDs. Accelerator IDs can be
-> sparse, e.g. a 1-plane/2-GPU-per-node AFM config reports a pPod size
-> of 4 for accelerator IDs 0, 1, 4 and 5.
->
-> Both __check_ppod_info() and check_ppod_state() rejected any
-> accelerator ID >= pPod size, leaving accelerators 4 and 5 stuck in
-> the unconfigured state. Bound the accelerator ID by
-> AMDGPU_UALINK_ACCEL_MAX instead, which matches the size of the
-> per-accelerator bitmaps.
->
-> Fixes: af9a280325b5 ("drm/amdgpu: Add sysfs API for UALink physical pod setup")
-> Fixes: 448a35158bee ("drm/amdgpu: Assign accel state based on ASP config")
-> Signed-off-by: Mukul Joshi <mukul.joshi@amd.com>
+On 2026-11-27 05:19, Priya Hosur wrote:
+> With apu_prefer_gtt, KFD reports ttm_tt_pages_limit() as the local
+> memory size, which HIP exposes as the device's total memory. TTM may
+> legitimately be configured above physical memory, since it can swap
+> buffers out,
+
+That's new. The TTM pages limit used to be much less than the physical 
+memory size. If that assumption no longer holds, I agree with this patch.
 
 The series is
 
 Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
 
 
-> ---
->   drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c | 13 +++++++------
->   1 file changed, 7 insertions(+), 6 deletions(-)
+>   but KFD allocations are additionally bounded by
+> kfd_mem_limit.max_system_mem_limit, which is derived from physical
+> memory. KFD therefore advertises a pool it will never allocate from: on
+> a Ryzen AI MAX+ 395 with 62 GiB RAM and ttm.pages_limit set to 80 GiB,
+> HIP reports 80 GiB total while KFD caps allocations at 59.69 GiB, so
+> applications sizing against a fraction of total fail.
 >
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c
-> index 2d4a17e11a1f..0982d8455b0c 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c
-> @@ -112,10 +112,11 @@ static bool __check_ppod_info(struct amdgpu_device *adev,
->   			ppod->size, AMDGPU_UALINK_ACCEL_MAX);
->   		return false;
->   	}
-> -	if (ppod->accel_id >= ppod->size) {
-> +	/* pPod size is a GPU count; accelerator IDs may be sparse. */
-> +	if (ppod->accel_id >= AMDGPU_UALINK_ACCEL_MAX) {
->   		dev_dbg(adev->dev,
-> -			"Accelerator ID %u greater or equal pPod size %u\n",
-> -			ppod->accel_id, ppod->size);
-> +			"Accelerator ID %u out of range [0..%u)\n",
-> +			ppod->accel_id, AMDGPU_UALINK_ACCEL_MAX);
->   		return false;
->   	}
+> Report the smaller of the TTM limit and KFD's system memory limit, via a
+> new amdgpu_amdkfd_system_mem_limit() accessor, rounded down to PAGE_SIZE
+> since max_system_mem_limit is not necessarily page aligned while KFD
+> allocations are. When no_system_mem_limit is set to allow overcommit,
+> the TTM limit is reported unchanged. GTT and TTM sizing are not
+> affected.
+>
+> Co-developed-by: Strahinja Stamenkovic <strahinja.stamenkovic@amd.com>
+> Signed-off-by: Strahinja Stamenkovic <strahinja.stamenkovic@amd.com>
+> Assisted-by: Claude:claude-opus-5-5
+> Signed-off-by: Priya Hosur <Priya.Hosur@amd.com>
+> ---
+>   drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.c       | 15 +++++++++++++--
+>   drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.h       |  6 ++++++
+>   drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c |  9 +++++++++
+>   3 files changed, 28 insertions(+), 2 deletions(-)
+>
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.c
+> index 0dab267eb382..7f6c172e7e53 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.c
+> @@ -521,6 +521,17 @@ uint32_t amdgpu_amdkfd_get_fw_version(struct amdgpu_device *adev,
+>   	return 0;
+>   }
 >   
-> @@ -928,9 +929,9 @@ check_ppod_state(struct amdgpu_device *adev,
->   			setup->ppod.size, AMDGPU_UALINK_ACCEL_MAX);
->   		return AMDGPU_UALINK_ACCEL_STATE_UNCONFIGURED;
+> +/*
+> + * Size of the GTT-backed pool reported on APUs. TTM may be configured above
+> + * physical RAM, but KFD will not allocate beyond its system memory limit, so
+> + * don't report more than that.
+> + */
+> +static u64 amdgpu_amdkfd_gtt_pool_size(void)
+> +{
+> +	return ALIGN_DOWN(min((u64)ttm_tt_pages_limit() << PAGE_SHIFT,
+> +			      amdgpu_amdkfd_system_mem_limit()), PAGE_SIZE);
+> +}
+> +
+>   void amdgpu_amdkfd_get_local_mem_info(struct amdgpu_device *adev,
+>   				      struct kfd_local_mem_info *mem_info,
+>   				      struct amdgpu_xcp *xcp)
+> @@ -535,7 +546,7 @@ void amdgpu_amdkfd_get_local_mem_info(struct amdgpu_device *adev,
+>   			mem_info->local_mem_size_private =
+>   					KFD_XCP_MEMORY_SIZE(adev, xcp->id);
+>   	} else if (adev->apu_prefer_gtt) {
+> -		mem_info->local_mem_size_public = (ttm_tt_pages_limit() << PAGE_SHIFT);
+> +		mem_info->local_mem_size_public = amdgpu_amdkfd_gtt_pool_size();
+>   		mem_info->local_mem_size_private = 0;
+>   	} else {
+>   		mem_info->local_mem_size_public = adev->gmc.visible_vram_size;
+> @@ -863,7 +874,7 @@ u64 amdgpu_amdkfd_xcp_memory_size(struct amdgpu_device *adev, int xcp_id)
+>   
+>   		return ALIGN_DOWN(tmp, PAGE_SIZE);
+>   	} else if (adev->apu_prefer_gtt) {
+> -		return (ttm_tt_pages_limit() << PAGE_SHIFT);
+> +		return amdgpu_amdkfd_gtt_pool_size();
+>   	} else {
+>   		return adev->gmc.real_vram_size;
 >   	}
-> -	if (setup->ppod.accel_id >= setup->ppod.size) {
-> -		dev_dbg(adev->dev, "Accelerator ID %u greater or equal pPod size %u\n",
-> -			setup->ppod.accel_id, setup->ppod.size);
-> +	if (setup->ppod.accel_id >= AMDGPU_UALINK_ACCEL_MAX) {
-> +		dev_dbg(adev->dev, "Accelerator ID %u out of range [0..%u)\n",
-> +			setup->ppod.accel_id, AMDGPU_UALINK_ACCEL_MAX);
->   		return AMDGPU_UALINK_ACCEL_STATE_UNCONFIGURED;
->   	}
->   	return AMDGPU_UALINK_ACCEL_STATE_PPOD_CONFIGURED;
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.h
+> index 74dc307e5140..f504f133f2a4 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.h
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.h
+> @@ -400,6 +400,7 @@ void amdgpu_amdkfd_release_notify(struct amdgpu_bo *bo);
+>   void amdgpu_amdkfd_account_vram_pin(struct amdgpu_bo *bo, int xcp_id);
+>   void amdgpu_amdkfd_account_vram_unpin(struct amdgpu_bo *bo, int xcp_id);
+>   void amdgpu_amdkfd_reserve_system_mem(uint64_t size);
+> +u64 amdgpu_amdkfd_system_mem_limit(void);
+>   #else
+>   static inline
+>   void amdgpu_amdkfd_gpuvm_init_mem_limits(void)
+> @@ -426,6 +427,11 @@ static inline
+>   void amdgpu_amdkfd_account_vram_unpin(struct amdgpu_bo *bo, int xcp_id)
+>   {
+>   }
+> +
+> +static inline u64 amdgpu_amdkfd_system_mem_limit(void)
+> +{
+> +	return U64_MAX;
+> +}
+>   #endif
+>   
+>   #if IS_ENABLED(CONFIG_HSA_AMD_SVM)
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c
+> index 0a04516e137e..5b530ddf06b1 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c
+> @@ -130,6 +130,15 @@ void amdgpu_amdkfd_gpuvm_init_mem_limits(void)
+>   		(kfd_mem_limit.max_ttm_mem_limit >> 20));
+>   }
+>   
+> +/* Returns U64_MAX if the system memory limit is disabled or not yet set up. */
+> +u64 amdgpu_amdkfd_system_mem_limit(void)
+> +{
+> +	if (no_system_mem_limit || !kfd_mem_limit.max_system_mem_limit)
+> +		return U64_MAX;
+> +
+> +	return kfd_mem_limit.max_system_mem_limit;
+> +}
+> +
+>   void amdgpu_amdkfd_reserve_system_mem(uint64_t size)
+>   {
+>   	kfd_mem_limit.system_mem_used += size;
