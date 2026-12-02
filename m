@@ -2,99 +2,127 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57AAF606A335
-	for <amd-gfx@archiver.kernel.org>; Wed,  2 Dec 2026 18:34:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D821606A337
+	for <amd-gfx@archiver.kernel.org>; Wed,  2 Dec 2026 19:21:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=YB0HOBgZ
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=gD58mZd6
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E811210E0A1;
-	Wed,  2 Dec 2026 18:34:15 +0000 (UTC)
-Received: from SN4PR0501CU005.outbound.protection.outlook.com
- (mail-southcentralusazon11011053.outbound.protection.outlook.com
- [40.93.194.53])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C6F3610E607
- for <amd-gfx@lists.freedesktop.org>; Wed,  2 Dec 2026 18:34:08 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id EE05710EA99;
+	Wed,  2 Dec 2026 19:21:01 +0000 (UTC)
+Received: from BYAPR05CU005.outbound.protection.outlook.com
+ (mail-westusazon11010047.outbound.protection.outlook.com [52.101.85.47])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C731210EA99;
+ Wed,  2 Dec 2026 19:20:55 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=wFT8wKHJifUITTHEFdF6h7dE0E6/LNZK8yr0hoi4kwy8ttrD4vyJ0hkbGZ+/jQnjhcOHp5CI9sbmisSy/9H8u1jSddTrb+rMxYqK9bCKkNMEF2/7JFHB4HBefuW07OMxvnIvUpItnteqhXVmG/EgOw4fho1es4/Q4pwt2ZcIcr2Paf/jnWHHZMhip8dPr/03BpvrZEoeAn7XPFvVFOUtCPzJX5bDcHYe/kdlzLsT6X2MI7+JEhYDeNECtL3CBMC7+13HeckD6sVCcFVq3dkT6RsAimf95m/vuIX3g983I2Y1uqwnxyEu4eLzHm7qMqWrrcVI/8NKLzgprcGrcEbdjA==
+ b=KyTNWaNa3o38i9MAgbG6EILvj9xGHcUjh6hUhmhkqrU4NAeaf3cSRChDQx5amhqnEO3hNRF/3XHksdpAIMoGlR9jjwY9PeNW0Aq4ynGdNO8go7UdXuCiGHCFnlYEEBEO6uItWQBjoehRjJTnHGCa/y+Ii0uwFXMlDJIR9hDwjedqvIh9pgUova5Eurg8anuU+5iG3onpv+4rvRKv3ydSF4QmGP45u4pVN2VpYu3bbgpowVUb9ZXIxBDf0uRKIFTn9m4PmUOmntYxh+0qu8LUCEDJGkjdIF06uogFjGxjmh4y1JEuLJXPnLTn3NznoY/2/BPtCd0TLxj6piI4gXqJ8Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=9G54gQifV0mWymu1nXs2GQh6Nmt3BWkt7oNi7yjj8Bs=;
- b=FA7LD3atrxAco+Woa1a9axzH9e4ObiHZJYfOson057iePpyziwsjpYMryrBjWISLNpFRLh5/Jv6xWpK33w95WYvGFlyxCWNBl/AAsNfwsLgXSqMF1CLZzOMMbbBKJIslCTdQAChKb0xLwGmxA94uIfYcmfYbIqqfxGtLloe/OVv9SiaH+5ZoLCk+U9pEQ4nSN0iV1fxfefiw9sfhevJOkH3PcsKURYoRXsmiNCTuwyITT22IiQq8mJ8CHO2VZE9rrXrUakUNetZ5vGTKzaJnDw+kE/Zkrv6b6WtnUxLaR/D3XUSgQT1kAQw/6SNurbKeve++8sL57Sl8XORqBjChbw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
- dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
- header.from=amd.com; dkim=none (message not signed); arc=none (0)
+ bh=5Z6XP5BhGfs+9kCtTm8XkmjdjRuEuvuyFWbwqqCUGRo=;
+ b=QpL2vfQpvQn+f5Xy/4xyMb7D6FDBrgIGP4Lz1iYJXiZW7cAJ1oMW9iLejHF7Xsvl9e6swU+qQhk6bcej5I8bGbe/muRZ/id8MfAqv8FvLszsAmK5Qpm5FTgb+Wq6AIVUVdzIHxYttVkBpRnW5ofkf+DLbb/900SMXfXjwoQj6Qjz8+/oEzei0X7zjHhCHC7YFNkkRL42UI1+pFHbrdPu/2OKcYt3TfIGVOXBlgExW4ohtCHgDu/u3TSci7iaPSQI/mITtVOnvxNpruYnVUPUtwjDH/+UNnNZw3pxJ77Bjdj7ftK37nEqzl2m+Ur267WppkqzYNrFbTO3kQMIm+rb2A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=9G54gQifV0mWymu1nXs2GQh6Nmt3BWkt7oNi7yjj8Bs=;
- b=YB0HOBgZ0srnRpINxrydVHPxUh4VyJsa7RKpKu4zePP0FfOfQbYB9cAkNMESCjwJwrm1uumbV+qbuyvXGuyiIAZ0Qq/JGl6jG/GqVnmXFJzsknoNrfuKTw8JMrMKpQz51Z3rv2d2BsWPjG/52OUId+UsZFp9W9ZXDhv6HhBoeTw=
-Received: from BN9PR03CA0087.namprd03.prod.outlook.com (2603:10b6:408:fc::32)
- by IA1PR12MB8468.namprd12.prod.outlook.com (2603:10b6:208:445::16)
- with Microsoft SMTP Server (version=TLS1_2,
+ bh=5Z6XP5BhGfs+9kCtTm8XkmjdjRuEuvuyFWbwqqCUGRo=;
+ b=gD58mZd6GFgSiW7HzBcW9uWaVq7tj0pAG/b9r3NTnq3y/F2eXiv6RZr6q3ffEexhV8vLjugT0vRnFcpIgMcFypFC218DoZhj8YIXJeetVt4bXyLc+KJM17aXKk7qB48wRBARxrIT8r2p0kHC+rW3I4fi+gFVpI4l7AsKInbMDuo=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from LV8SPRMB0063.namprd12.prod.outlook.com (2603:10b6:408:242::10)
+ by DS7PR12MB9042.namprd12.prod.outlook.com (2603:10b6:8:ed::14) with
+ Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 18:33:54 +0000
-Received: from BN2PEPF0000A994.namprd04.prod.outlook.com
- (2603:10b6:408:fc:cafe::27) by BN9PR03CA0087.outlook.office365.com
- (2603:10b6:408:fc::32) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.615.8 via Frontend Transport; Wed, 2
- Dec 2026 18:33:54 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com;
- dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
-Received: from satlexmb07.amd.com (165.204.84.17) by
- BN2PEPF0000A994.mail.protection.outlook.com (10.167.248.136) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 18:33:53 +0000
-Received: from eric-hp-elitebook-845-g7.amd.com (10.180.168.240) by
- satlexmb07.amd.com (10.181.42.216) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 12:33:51 -0600
-From: Eric Huang <jinhuieric.huang@amd.com>
-To: <amd-gfx@lists.freedesktop.org>
-CC: <Harish.Kasiviswanathan@amd.com>, Eric Huang <jinhuieric.huang@amd.com>
-Subject: [PATCH v2] drm/amdkfd: load-balance SDMA_BY_ENG_ID queue allocation
- across engines
-Date: Wed, 2 Dec 2026 13:33:09 -0500
-Message-ID: <20261202183309.49983-1-jinhuieric.huang@amd.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261102154823.20736-1-jinhuieric.huang@amd.com>
-References: <20261102154823.20736-1-jinhuieric.huang@amd.com>
+ 2026 19:20:49 +0000
+Received: from LV8SPRMB0063.namprd12.prod.outlook.com
+ ([fe80::6cb:fff:7dc4:2fc0]) by LV8SPRMB0063.namprd12.prod.outlook.com
+ ([fe80::6cb:fff:7dc4:2fc0%4]) with mapi id 15.21.0662.007; Wed, 2 Dec 2026
+ 19:20:49 +0000
+Message-ID: <4311f8c2-0802-4fdb-a3b0-de9925c90b16@amd.com>
+Date: Wed, 2 Dec 2026 14:20:47 -0500
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] drm/amdkfd: unlink destroyed event waiters from the wait
+ queue
+To: Yaohan Li <shunsheng1218@gmail.com>, alexander.deucher@amd.com,
+ christian.koenig@amd.com
+Cc: airlied@gmail.com, simona@ffwll.ch, oded.gabbay@gmail.com,
+ kent.russell@amd.com, amd-gfx@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261117145406.1092636-1-shunsheng1218@gmail.com>
+Content-Language: en-US
+From: Felix Kuehling <felix.kuehling@amd.com>
+Organization: AMD Inc.
+In-Reply-To: <20261117145406.1092636-1-shunsheng1218@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: YT4PR01CA0309.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:10e::27) To LV8SPRMB0063.namprd12.prod.outlook.com
+ (2603:10b6:408:242::10)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: satlexmb07.amd.com (10.181.42.216) To satlexmb07.amd.com
- (10.181.42.216)
-X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN2PEPF0000A994:EE_|IA1PR12MB8468:EE_
-X-MS-Office365-Filtering-Correlation-Id: 895e4b5a-7584-45f8-70ac-08df50a2d174
+X-MS-TrafficTypeDiagnostic: LV8SPRMB0063:EE_|DS7PR12MB9042:EE_
+X-MS-Office365-Filtering-Correlation-Id: 2db802fc-ad8f-4cec-4398-08df50a95fa2
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|36860700016|1800799024|82310400026|376014|18002099003|22082099003|56012099006|261102123227099003|261028144727099003|261021123027099003|261021121427099003|261026140227099003|261022105027099003|261026121527099003|10067099003|261009223027099003|11063799006;
-X-Microsoft-Antispam-Message-Info: pV6/GxrPQpWaH/pvsTAn76Wb9Ebj9YF8Ha9l0On0ZN8dP3WSjk2HDczsT/+2W+7amu6afH9pAAAHwK/Gk7AJmvBZ+5j/BuC2qiwkySmZzsQwCyQW64q8n01xfrQ9M/ISPd49YQVdxBFXAgJ+S8FpyIF8XBZQAUsOLg5ZYssihejMvX3LObcMDA87HqTPaJrNEB5MsgVJajWZRzAHygrQN5g0RvMisbEle2kFWUfzIhRr/OoEogMEnp8kzBUrac0dS9wPkYjGeeihVpEFGzmDYxc2sRpkvjxjPElrOPSFs6VzXDLN0QsyMRE68oXm8aziuDHZxLyLwz0JFi5UIbOCni530x8s6jlrniphMJGV/jxwfINRkxXJ/c6ar4p6orPJWSXOSSfXm/qOb/SwLHDY0CuXUCcGnZjagq6Sk/CXqXdrkf4kMRUeIzzex1cwHtRR6komReRqxloaD3PHVlgtxOYkdkhi/MdDo52+hD+3QlmcrPjva6WXjTKtPVM6IWjXS9jhJ7KBYq5qlb5NVQGBu/D6EAUGeXZ7m2dQWDQ3Fo0EbTMqJ5tfaOEsi3pEXUEa3vUCCi7RmQClbGoPuc12H6Ax6P6Hkplwp4Hq5i26X8yuBBs/gbrYwq7fFb2/iHWutNlFROPOFH0vz22keFICNQv8tmZK+XO0uJOxVaAn6ECCbQg5CRJe7f0ab/1CcgOYD2mhdQJY5uxoUJEcdr2T6A==
-X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:satlexmb07.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(23010399003)(36860700016)(1800799024)(82310400026)(376014)(18002099003)(22082099003)(56012099006)(261102123227099003)(261028144727099003)(261021123027099003)(261021121427099003)(261026140227099003)(261022105027099003)(261026121527099003)(10067099003)(261009223027099003)(11063799006);
+ ARA:13230040|366016|1800799024|376014|23010399003|5023799004|56012099006|10067099003|261026140227099003|11063799006|261021121427099003|261009223327099003|261026121527099003|261009221727099003|261021123027099003|261009223027099003|261009221227099003|261102123227099003|261022075727099003|261009220027099003|261028144727099003|261022105027099003|6133799003|18002099003|22082099003;
+X-Microsoft-Antispam-Message-Info: 2xCGleTrenQOu36p9LTvWXvQhxrYO4SZxlVnDSoo/XGDpAI7VBxHdk10Uqg1lv4z+5XSP33Fhr6lLHC3o3qsasfXkxHAm164YMb7J2Cn/RYcX95+RetWTEZR9AqgONeE81BLCFP85JXYCgf7hYQ+pYU75Ck3bUna301W0FsfMSX63UFUQtB7Z4oVF2vaHvhraUMH7nDk6uYXsxh0Sp/YXz095a1NtvLhNrc0b3IF4a1NrGaPo4iAdiIlGOay7gaT/vwRP/nH2Zic+6s8h/rEQ1h9tDz+VLdJilDGiedZG78axryEAptvRBGYSZUwkBfdUuKTrKu9wIYwVwQX0nKJtRUbycg9YFd+XhRW6mT5fMxYYVD3bF+lsV/anLcTonZD1k5C8Ah66Pfq9I5GCwIh82NQTastlOePKdKV0zzeAfoiwcLufMzt5Vb+WkyIXJ1Vu14fmRVxbdfzat8FuroCH2r5DHaimUUKUA9NXb+P2D+UF7Dicvly7iWPejJogUIVcxLpEFJ/R+D3z5mLl93Kt3YVPjY9m6Nstjepwpwz3T3CLzxaR2Yf04YELo1j4yg7ZSMWY5BGNwdHuDtqWVAaNZ67obGrViKYrWG4CJuoyc3pwlGEIF07NYQ7Gy3J++azRq18Eng1s0oStemsD5cMV9YLXQaRBUMEx95K1hm1/00=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:LV8SPRMB0063.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(366016)(1800799024)(376014)(23010399003)(5023799004)(56012099006)(10067099003)(261026140227099003)(11063799006)(261021121427099003)(261009223327099003)(261026121527099003)(261009221727099003)(261021123027099003)(261009223027099003)(261009221227099003)(261102123227099003)(261022075727099003)(261009220027099003)(261028144727099003)(261022105027099003)(6133799003)(18002099003)(22082099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: bj2BNBMwV2+e5VhUKTbPO944HzRob0kMkJrQWAt4ZGRBADQbx5WkcnFzgJBa8tc5pwHsfdhQA+akZ9/UF5u9VkztyS8gMEe+Iqe4v6eHDc8mv8lPFH3W7zQHi95uzABl3tYS/hxHELIx0M+KZ75QLSrDCgY9ZG6GB2kuRcsI1CyhVQczOy+MUkPV+bWInXmCneeWn9tCIR76TJPAXBkbm7ZQJWb7IWbJULR7KIp5CVHgUV0771tqRNNJBuRqgYeD0CuVVZtkAs4+QYbcn8iFFJeVGU5S6Z2IDIRxBZjF+h05NDLSlrCUEPa85gg5kR4c2BruQyc6UNblWBh51x7yQ0tnysZqIJhJDIOKQFyuOpXNAVD8tzD/1JzO0NClGhiVbGEc39YKq6SX+YliBcp8XD5rlc2+GYElljN6Xk7q4sbe+934OKE9r9Y2f9dBJE59
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?bjE3ck53MUVQdnpQaTFKdllkYXhJNHRmcmZvVzAzODlWYU5rZGFEbkFRZVJp?=
+ =?utf-8?B?RGNRNE5ENnlBVVI3K0traG9hcFpIMEQwYXBwVHV4MzhsQ0dzdTNUd1FwRWVE?=
+ =?utf-8?B?bE5HcmxKSlJsVWdBdkVvMXRlT2YvTU44MHRmMjFBVnluVWNiTlZSS2ZnS3c3?=
+ =?utf-8?B?dDI5eGVwdlAxQklGM1dSOUk3ZFgwZ1VxaHNFc3hJMWN3bzFlWXZqbk5TaDZw?=
+ =?utf-8?B?SldMVm9UYmFaQytXNndzNGJVbTE3M0lkdDF4bVV0S2V3QnJvcXNwUDl2UXNr?=
+ =?utf-8?B?Q1lxT1F1TDMyR1NPSjdxbzBUcWxxV1dEbGNkZnovLzNJaUE2cTZ4UXUyUjNL?=
+ =?utf-8?B?R3lVVS9yZksrS2hzMklPbjVtRlE2MHdtVElXRlhUNTNmV2loY0JvL2c1bWp5?=
+ =?utf-8?B?VGJ3K010U08yUWk1Y1BtT1ZxVEhES0R2WXBqQWhZOWlseHFzOGRheDIwSDI0?=
+ =?utf-8?B?M3hwRWY3cmxNeE9oS1NmcUJLUjNiSGZIb2V3ZGYwR0UrOWFrT1RySzNpNU9T?=
+ =?utf-8?B?RGJicjZ1d3djalB4a2xwU3ZvVkdYM1ZUS2NNMHRwNzluVmdpc1JXZForK2xx?=
+ =?utf-8?B?NGVkeXVPYkszMndVU09kY1BKN2VPWTJDdG9aQS9CVXFFTDFhTTdLUnRiSEJ0?=
+ =?utf-8?B?WDJkQXppUktkZVZtc3doTzFpb3FjNExKVTNUT3gvMVJDL1JGQ0lsVkhCemtj?=
+ =?utf-8?B?Vy9wRHFSUSs5N2ZES0dRTDFxTk5BVndqZVJXRDBHckFHU2ppSTJiU2c1aE9K?=
+ =?utf-8?B?WXpIaFpVc1BOM0VYeGdOcm9SQ050d0h1ZlJ4MjhONEw0Q3V0MnVjNmVqQyth?=
+ =?utf-8?B?eTNnOVBzd0Vlcit6TEdrdGJLN0tYUFQ3ZmVqNk5pWGhwdWtKcnRxSS9vUDhm?=
+ =?utf-8?B?OHgzR29aeVh3dktQejg3ZG5meEpmZWpPbWhFRHFPU2h0R2U4SkNlWmtDejc5?=
+ =?utf-8?B?T2w1R0lRdjMrS0l2dXYwdHhWTHI2TGZnN1BmckRIUis5aUFHUVFLdVlPTWg4?=
+ =?utf-8?B?WVRqanF5eFNiMlhrVVdVK3V3bWtWbkFFT24ySlBJek1qeGcrTGRvcUhNMWpp?=
+ =?utf-8?B?TDNVVWVSaWtHcGNqRit5azVMaFFDQWxzVFhIVmV4R2tCVVJSNTNnSG5CU2Mx?=
+ =?utf-8?B?eUFTQStqdy92cTZzalV5Z1VBWmlGN2VrWUhmSWhCYld6Z2hYMVFkc25BSXNM?=
+ =?utf-8?B?MGZvMXJHeGlJMDZiejNOQ0RQVU9NWmVEYTd6YTdPbjkxZjFoWW94b0dDVUdU?=
+ =?utf-8?B?S1hJZlk2UkVyeFgwSTBxMjZFaEUvSExLQ1Vjb0J0cjFTMm5DanVaTTZwUnpX?=
+ =?utf-8?B?Skw2MUhrVTYxVlIrV0p3cXd0S29JWWJSYzR5OUJ6NTJnZ2dsb2ZvMGxkTFYw?=
+ =?utf-8?B?Q28yMnlKOE5Qc1JBQTRuS3F4U0t4YjA2VWZDaHUyaXdIK1J3VndVS3l2SWs1?=
+ =?utf-8?B?Q2tTd1h0VTlDVXJCOCtlWS9mWUw1YTdvZlkzelpnMEZNbERET2hHT1lwQ3Zt?=
+ =?utf-8?B?ZE1paXBuZWpCa2pDUVBxRTRvbXM5U2ZsY3ZLOFp6RDhSMlJ0ZEpVbTFaUFlE?=
+ =?utf-8?B?SGl1M2draHp3QVcxWVhUR0hHSzVqNWJxM0Z2YW56a1BiZXpYaDMyeENINnJW?=
+ =?utf-8?B?WXoxZmJIWGgrT1lpMG1aZ0o4QjZlVW85RFgrSzhmdXpDQUpDeXhDalBFd1dB?=
+ =?utf-8?B?aHhLNkNTMkF1a2RCWExGajFwY0FQRTF1UnBSRFRKMThpM0R3UlJDVC9hUjBo?=
+ =?utf-8?B?Z1VpTXdpM0RZd0FGTzVHUS9ZNDRPWDVsTWVsbGNKWUxSVSs2bW9WenBJRE5v?=
+ =?utf-8?B?Tjh4bzBnRE5VWEN5UjI1ZU45TE5SQk1uYlNESjhBdDFjeXdxbHdlZlhBNHBT?=
+ =?utf-8?B?c3RoWnJqRnJ2VHZUeE9iRXFLN1Zab2dhbXJIM3Y5NkRoRnZaQ3lrVUhQdmM3?=
+ =?utf-8?B?VEpLUTlUWnJDd2JxZ3VXWG5PQXh2YVAzTmtsQjRNaGlOMjNCSnJnWWxjQ0tF?=
+ =?utf-8?B?cE9lOEFZT0tJTkZ0ZkN0TWpIV3JqaCtJMWhDV0lZR2E4SHI4YVZ5ZDBRbE5M?=
+ =?utf-8?B?TmgxTUNuRjRrakRWZjFSZzVHRGZycVNOM1NjVDdGQWZZR0s5UzVwRHVwQlRU?=
+ =?utf-8?B?NVluaHhPMTE1QXI2S1E4Zlo5TEtBaE12eXFCajQxdUJnSFpFdG8xaGF4aUM5?=
+ =?utf-8?B?RG5BZE9PQ1NrcTdlcHdKS0xDQzQwcUROajB3WUJGS2pQU01tRHlWOFZrbkRI?=
+ =?utf-8?B?dDJ1UFZsTHAxSFgyNnB4bTJqci8zZ05sS0hNNWE4TTVTbEZ3SDRzTVJ5UEhK?=
+ =?utf-8?B?Y2l6ejExY21VcnNYNWFxMVF5Y0F1aFBIZ0kyOU9YcTBLVDlJb1R5Zz09?=
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 18:33:53.8457 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 895e4b5a-7584-45f8-70ac-08df50a2d174
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2db802fc-ad8f-4cec-4398-08df50a95fa2
+X-MS-Exchange-CrossTenant-AuthSource: LV8SPRMB0063.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 19:20:49.6437 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
- Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: BN2PEPF0000A994.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB8468
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: whmmMi0FglJaBmJoW3B/5hWzCxs1p1TQMrBfrXFhXV51kpGzkQtJx/2pB1XtMMDAbZMK3K3x1fgLG6sUpQPi2g==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR12MB9042
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -105,241 +133,127 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-ROCr picks a P2P SDMA engine independently per process, so many
-processes sharing a GPU can converge on the same engine while sibling
-engines idle. Use the existing per-engine sdma_bitmap/xgmi_sdma_bitmap
-occupancy, already tracked across all processes, to redirect queue
-creation to a less contended sibling engine when the requested one is
-shared with another process or full. Prefers (in order): a fully idle
-sibling, a sibling used only by this process, the requested engine if
-it still has room, then any sibling with room.
+On 2026-11-17 09:54, Yaohan Li wrote:
+> [You don't often get email from shunsheng1218@gmail.com. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
+>
+> destroy_event() clears waiter->event and calls wake_up_all() before the
+> event is removed from the IDR.  The waiters use init_wait(), so a
+> successful wake-up already unlinks the wait_queue_entry through
+> autoremove_wake_function().  A waiter that is already runnable, though,
+> is not woken again and stays linked to ev->wq after destroy_event()
+> returns.
+>
+> free_waiters() only calls remove_wait_queue() while waiter->event is
+> still set.  destroy_event() has already cleared that field, so a waiter
+> that is still linked there is freed without being unlinked.
+>
+> ev itself is released with kfree_rcu(), so a reader that reaches it
+> through RCU -- kfd_set_event() or the GPU signal interrupt path -- can
+> take ev->lock afterwards and walk ev->wq in set_event(), writing
+> waiter->activated into memory that has already been kfreed.  The
+> waitqueue_active() test at the top of set_event() reads the same list.
+>
+> destroy_event() used to unlink the waiters here.  That unlink was lost
+> when the code was converted to wait_queue_entry_t by 74e4071665da,
+> which moved the removal into free_waiters() and left the destroyed
+> path without one.
+>
+> Unlink whatever is left on the wait queue after wake_up_all(), while
+> still holding ev->lock, so the wake-up is delivered first and the
+> remainder can no longer outlive its storage.
 
-No uAPI change: KFD never reports the allocated sdma_engine_id back to
-userspace, so this redirect is fully transparent to existing callers.
+Hi Yaohan,
 
-v2: consider reserved sdma queues per engine (Harish)
+Thank you for the patch. The problem and explanation is pretty 
+complicated and left me a bit worried that there may be a bigger problem 
+hiding underneath. As I understand it, there is an issue where an event 
+can be looked up from the IDR (partly due to RCU) after the event was 
+torn down. At that time the wait queue is in an inconsistent state where 
+there may be entries in the list that have already been freed.
 
-Signed-off-by: Eric Huang <jinhuieric.huang@amd.com>
----
- .../drm/amd/amdkfd/kfd_device_queue_manager.c | 154 +++++++++++++++++-
- 1 file changed, 147 insertions(+), 7 deletions(-)
+Your description implies an assumption that the wake_up_all call was 
+meant to clear that list. I'm not convinced that this was ever the 
+intention.
 
-diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c b/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c
-index 58c7da5997529..71c3918bb926a 100644
---- a/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c
-@@ -72,7 +72,8 @@ static inline void deallocate_hqd(struct device_queue_manager *dqm,
- 				struct queue *q);
- static int allocate_hqd(struct device_queue_manager *dqm, struct queue *q);
- static int allocate_sdma_queue(struct device_queue_manager *dqm,
--				struct queue *q, const uint32_t *restore_sdma_id);
-+				struct queue *q, struct qcm_process_device *qpd,
-+				const uint32_t *restore_sdma_id);
- 
- static int reset_queues_on_hws_hang(struct device_queue_manager *dqm, bool is_sdma);
- static struct queue *find_queue_by_doorbell_offset(struct device_queue_manager *dqm,
-@@ -804,7 +805,7 @@ static int create_queue_nocpsch(struct device_queue_manager *dqm,
- 			q->pipe, q->queue);
- 	} else if (q->properties.type == KFD_QUEUE_TYPE_SDMA ||
- 		q->properties.type == KFD_QUEUE_TYPE_SDMA_XGMI) {
--		retval = allocate_sdma_queue(dqm, q, qd ? &qd->sdma_id : NULL);
-+		retval = allocate_sdma_queue(dqm, q, qpd, qd ? &qd->sdma_id : NULL);
- 		if (retval)
- 			goto deallocate_vmid;
- 		dqm->asic_ops.init_sdma_vm(dqm, q, qpd);
-@@ -1954,8 +1955,131 @@ static int stop_nocpsch(struct device_queue_manager *dqm)
- 	return 0;
- }
- 
-+/*
-+ * Count how many of one physical SDMA engine's queue slots are already
-+ * claimed by a queue, by any process sharing this device. Per-engine slots
-+ * are interleaved in the bitmap with a stride of num_engines, i.e. engine
-+ * "engine" owns bits {engine, engine + num_engines, engine + 2*num_engines, ...}.
-+ */
-+static uint32_t sdma_engine_busy_slots(unsigned long *bitmap, uint32_t num_engines,
-+					uint32_t num_queues, uint32_t engine)
-+{
-+	uint32_t slot, busy = 0;
-+
-+	for (slot = engine; slot < num_queues; slot += num_engines)
-+		if (!test_bit(slot, bitmap))
-+			busy++;
-+
-+	return busy;
-+}
-+
-+/*
-+ * Count how many of this engine's busy slots (per sdma_engine_busy_slots())
-+ * are already owned by the calling process itself, by walking its own
-+ * (typically short) queue list rather than every queue on the device.
-+ */
-+static uint32_t sdma_engine_own_slots(struct qcm_process_device *qpd, uint32_t num_engines,
-+				       bool is_xgmi, uint32_t engine)
-+{
-+	struct queue *cur;
-+	uint32_t count = 0;
-+
-+	list_for_each_entry(cur, &qpd->queues_list, list) {
-+		bool cur_is_xgmi = cur->properties.type == KFD_QUEUE_TYPE_SDMA_XGMI;
-+
-+		if (cur->properties.type != KFD_QUEUE_TYPE_SDMA &&
-+		    cur->properties.type != KFD_QUEUE_TYPE_SDMA_XGMI)
-+			continue;
-+		if (cur_is_xgmi != is_xgmi)
-+			continue;
-+		if ((cur->sdma_id % num_engines) == engine)
-+			count++;
-+	}
-+
-+	return count;
-+}
-+
-+/*
-+ * KFD_QUEUE_TYPE_SDMA_BY_ENG_ID callers (ROCr in particular) always ask for
-+ * one concrete engine id, picked with no visibility into what other
-+ * processes sharing this GPU have already claimed. When several independent
-+ * processes make the same locally-reasonable choice -- e.g. each one's
-+ * round-robin or recommended-engine logic lands on "the first XGMI peer I
-+ * ever talked to" -- they collide on one physical SDMA engine while sibling
-+ * engines sit completely idle, splitting that one engine's bandwidth across
-+ * every colliding process instead of spreading the traffic out.
-+ *
-+ * dqm->sdma_bitmap / xgmi_sdma_bitmap already record per-engine slot
-+ * occupancy across every process on this device. Reuse that existing,
-+ * cross-process-shared state with redirecting preferred oder: requested
-+ * engine not foreign-shared and still has room, a fully idle sibling,
-+ * a sibling used only by this process, the requested engine if it still
-+ * has room, then any sibling with room.
-+ */
-+static uint32_t pick_sdma_engine(struct qcm_process_device *qpd, unsigned long *bitmap,
-+				  uint32_t num_engines, uint32_t num_queues, uint32_t reserved,
-+				  bool is_xgmi, uint32_t requested_engine)
-+{
-+	uint32_t eng, user_busy, own, user_slots = num_queues / num_engines - reserved;
-+	bool requested_has_room;
-+	int fallback_own_eng = -1, fallback_any_eng = -1;
-+
-+	/*
-+	 * Reserved slots are permanently cleared in the bitmap but belong to
-+	 * no process, so exclude them before the idle and owner checks.
-+	 */
-+	user_busy = sdma_engine_busy_slots(bitmap, num_engines, num_queues,
-+					   requested_engine) - reserved;
-+	if (user_busy == 0)
-+		return requested_engine;
-+
-+	requested_has_room = user_busy < user_slots;
-+	own = sdma_engine_own_slots(qpd, num_engines, is_xgmi, requested_engine);
-+	if (own == user_busy && requested_has_room)
-+		return requested_engine;
-+
-+	/*
-+	 * Single pass over sibling engines: return an idle one immediately.
-+	 * Otherwise remember the first sibling with room, split into a
-+	 * same-process-only candidate and a general one, so a fallback that
-+	 * is merely shared with ourselves outranks one shared with another
-+	 * process.
-+	 */
-+	for (eng = 0; eng < num_engines; eng++) {
-+		uint32_t eng_busy, eng_own;
-+
-+		if (eng == requested_engine)
-+			continue;
-+
-+		eng_busy = sdma_engine_busy_slots(bitmap, num_engines, num_queues, eng) -
-+			   reserved;
-+		if (eng_busy == 0)
-+			return eng;
-+		if (eng_busy >= user_slots)
-+			continue;
-+
-+		if (fallback_any_eng < 0)
-+			fallback_any_eng = eng;
-+
-+		if (fallback_own_eng < 0) {
-+			eng_own = sdma_engine_own_slots(qpd, num_engines, is_xgmi, eng);
-+			if (eng_own == eng_busy)
-+				fallback_own_eng = eng;
-+		}
-+	}
-+
-+	if (fallback_own_eng >= 0)
-+		return (uint32_t)fallback_own_eng;
-+
-+	if (requested_has_room)
-+		return requested_engine;
-+
-+	return fallback_any_eng >= 0 ? (uint32_t)fallback_any_eng : requested_engine;
-+}
-+
- static int allocate_sdma_queue(struct device_queue_manager *dqm,
--				struct queue *q, const uint32_t *restore_sdma_id)
-+				struct queue *q, struct qcm_process_device *qpd,
-+				const uint32_t *restore_sdma_id)
- {
- 	struct device *dev = dqm->dev->adev->dev;
- 	int bit;
-@@ -2026,7 +2150,9 @@ static int allocate_sdma_queue(struct device_queue_manager *dqm,
- 			kfd_get_num_xgmi_sdma_engines(dqm->dev);
- 	} else if (q->properties.type == KFD_QUEUE_TYPE_SDMA_BY_ENG_ID) {
- 		int i, num_queues, num_engines, eng_offset = 0, start_engine;
-+		uint32_t requested_engine;
- 		bool free_bit_found = false, is_xgmi = false;
-+		unsigned long *engine_bitmap;
- 
- 		if (q->properties.sdma_engine_id < kfd_get_num_sdma_engines(dqm->dev)) {
- 			num_queues = get_num_sdma_queues(dqm);
-@@ -2039,16 +2165,30 @@ static int allocate_sdma_queue(struct device_queue_manager *dqm,
- 			q->properties.type = KFD_QUEUE_TYPE_SDMA_XGMI;
- 			is_xgmi = true;
- 		}
-+		engine_bitmap = is_xgmi ? dqm->xgmi_sdma_bitmap : dqm->sdma_bitmap;
-+
-+		/*
-+		 * Treat the caller's engine id as a preference, not a mandate:
-+		 * redirect onto an idle sibling engine if the requested one is
-+		 * already shared by another queue. See pick_sdma_engine().
-+		 */
-+		requested_engine = q->properties.sdma_engine_id - eng_offset;
-+		start_engine = pick_sdma_engine(qpd, engine_bitmap, num_engines, num_queues,
-+						dqm->dev->kfd->device_info.num_reserved_sdma_queues_per_engine,
-+						is_xgmi, requested_engine);
-+		if (start_engine != requested_engine)
-+			pr_debug("SDMA engine %u busy, redirecting queue to idle engine %u\n",
-+				 requested_engine + eng_offset, start_engine + eng_offset);
- 
- 		/* Scan available bit based on target engine ID. */
--		start_engine = q->properties.sdma_engine_id - eng_offset;
- 		for (i = start_engine; i < num_queues; i += num_engines) {
- 
--			if (!test_bit(i, is_xgmi ? dqm->xgmi_sdma_bitmap : dqm->sdma_bitmap))
-+			if (!test_bit(i, engine_bitmap))
- 				continue;
- 
--			clear_bit(i, is_xgmi ? dqm->xgmi_sdma_bitmap : dqm->sdma_bitmap);
-+			clear_bit(i, engine_bitmap);
- 			q->sdma_id = i;
-+			q->properties.sdma_engine_id = start_engine + eng_offset;
- 			q->properties.sdma_queue_id = q->sdma_id / num_engines;
- 			free_bit_found = true;
- 			break;
-@@ -2423,7 +2563,7 @@ static int create_queue_cpsch(struct device_queue_manager *dqm, struct queue *q,
- 		q->properties.type == KFD_QUEUE_TYPE_SDMA_XGMI ||
- 		q->properties.type == KFD_QUEUE_TYPE_SDMA_BY_ENG_ID) {
- 		dqm_lock(dqm);
--		retval = allocate_sdma_queue(dqm, q, qd ? &qd->sdma_id : NULL);
-+		retval = allocate_sdma_queue(dqm, q, qpd, qd ? &qd->sdma_id : NULL);
- 		dqm_unlock(dqm);
- 		if (retval)
- 			goto out;
--- 
-2.43.0
+That said, I think your patch fixed the very specific problem. But I'd 
+be more comfortable with a more general solution that would completely 
+avoid touching the internals of the struct kfd_event after it has been 
+torn down and is only being kept alive due to the RCU grace period. I 
+believe a more general solution would be to mark the struct kfd_event as 
+"invalid" in destroy_event and check that state in all RCU reader code 
+paths inside the event's spinlock before touching the internals of the 
+struct.
 
+These code paths already check ev->type through 
+event_can_be_cpu_signaled and event_can_be_gpu_signaled. It would be 
+easy to introduce a new ev->type KFD_EVENT_TYPE_INVALID that wouldn't be 
+exposed through the uAPI. Use that to mark the event as invalid in 
+destroy_event. That would prevent any of the event signaling functions 
+from touching an event that's about to be freed and would also prevent 
+the traversal of the wait queue in that case.
+
+Regards,
+   Felix
+
+
+>
+> Fixes: 74e4071665da ("drm/amdkfd: Use wait_queue_t to implement event waiting")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yaohan Li <shunsheng1218@gmail.com>
+> ---
+> Prepared against v7.4-rc1-1969-g666539eecdf4.
+>
+> AI assistance: the analysis, the change and its review notes were
+> prepared with Claude (Anthropic) as a coding assistant.  The author
+> reviewed the reasoning and takes responsibility for the content.
+>
+> History: fe528c13acc7 unlinked the waiters here.  That unlink was lost
+> when the code moved to wait_queue_entry_t (74e4071665da).
+>
+> Testing: compile tested only (x86_64, gcc 11.4).  No AMD GPU was
+> available, so the race was not run.
+> ---
+>   drivers/gpu/drm/amd/amdkfd/kfd_events.c | 14 +++++++++++++-
+>   1 file changed, 13 insertions(+), 1 deletion(-)
+>
+> diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_events.c b/drivers/gpu/drm/amd/amdkfd/kfd_events.c
+> index 6e32a892d56f..adc27f25af4d 100644
+> --- a/drivers/gpu/drm/amd/amdkfd/kfd_events.c
+> +++ b/drivers/gpu/drm/amd/amdkfd/kfd_events.c
+> @@ -219,13 +219,25 @@ int kfd_event_init_process(struct kfd_process *p)
+>
+>   static void destroy_event(struct kfd_process *p, struct kfd_event *ev)
+>   {
+> -       struct kfd_event_waiter *waiter;
+> +       struct kfd_event_waiter *waiter, *tmp;
+>
+>          /* Wake up pending waiters. They will return failure */
+>          spin_lock(&ev->lock);
+>          list_for_each_entry(waiter, &ev->wq.head, wait.entry)
+>                  WRITE_ONCE(waiter->event, NULL);
+>          wake_up_all(&ev->wq);
+> +
+> +       /*
+> +        * A wake-up that actually wakes a task detaches its entry through
+> +        * autoremove_wake_function(), but a waiter that was already runnable
+> +        * stays on the list.  free_waiters() only unlinks a waiter while
+> +        * waiter->event is still set, so once that field has been cleared
+> +        * above nothing else will detach the remainder.  Leaving them linked
+> +        * would let a concurrent set_event(), which reaches ev through RCU,
+> +        * walk a list pointing at already freed waiters.
+> +        */
+> +       list_for_each_entry_safe(waiter, tmp, &ev->wq.head, wait.entry)
+> +               remove_wait_queue(&ev->wq, &waiter->wait);
+>          spin_unlock(&ev->lock);
+>
+>          if (ev->type == KFD_EVENT_TYPE_SIGNAL ||
+> --
+> 2.34.1
