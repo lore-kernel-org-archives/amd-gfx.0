@@ -2,42 +2,97 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57F76606A322
-	for <amd-gfx@archiver.kernel.org>; Wed,  2 Dec 2026 22:53:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1622606A32C
+	for <amd-gfx@archiver.kernel.org>; Wed,  2 Dec 2026 23:03:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g2hutv1g
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QmNJ8vYf
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E83C010E6D0;
-	Wed,  2 Dec 2026 22:53:50 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 03C9A10E12B;
- Wed,  2 Dec 2026 22:53:44 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id E957761FAE;
- Wed,  2 Dec 2026 22:53:42 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B7D21F00897;
- Wed,  2 Dec 2026 22:53:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796252022;
- bh=qZY8E5GFsZIXDbZI4XLCbt1RUnGvb6mB9hokc/xcxJ0=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=g2hutv1gXXQOddlGqeUQeCbtvU6Dqc5w6KjY7dLy1TsErr44DAo6pjHd/r17UpEm1
- +X5H60/w2bBoCmPMCAa5gv5uIGmd09K7y5nrgpombp1MMVhMu6oxHUAVlu64TGhpu7
- kUsfhkQsTSgLN/asqn+feqkQgTBgVcx4eyY8mqP+O3bQbbq2NxcB+dUAZs6nDI5ISF
- I5nkqFqjW1VCBvhi/1m4p5utlAUoa/q7lgN4Ikpofu2Zu31BzP4hW0g7rFXNky0asG
- g97wjIWYnKRtXxjw1MFBKl+WP1COWcxwbsINejc/NvRZJXyXM5+wGwd7YyGULiO8dX
- GoRoPFVgpdStg==
-Message-ID: <sashiko-outbox-246699@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/3] drm/amdgpu: fix IB content read in the devcoredump
-To: "Matt Turner" <mattst88@gmail.com>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261202-amdgpu-devcoredump-fixes-v1-1-59f622a29769@gmail.com>
-References: <20261202-amdgpu-devcoredump-fixes-v1-0-59f622a29769@gmail.com>
- <20261202-amdgpu-devcoredump-fixes-v1-1-59f622a29769@gmail.com>
-Content-Type: text/plain; charset=utf-8
+	by gabe.freedesktop.org (Postfix) with ESMTP id 87BCA10E6DC;
+	Wed,  2 Dec 2026 23:03:07 +0000 (UTC)
+Received: from mail-oi1-f171.google.com (mail-oi1-f171.google.com
+ [209.85.167.171])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0D1F010E6DC
+ for <amd-gfx@lists.freedesktop.org>; Wed,  2 Dec 2026 23:03:02 +0000 (UTC)
+Received: by mail-oi1-f171.google.com with SMTP id
+ 5614622812f47-571d5d06fd5so404070b6e.2
+ for <amd-gfx@lists.freedesktop.org>; Wed, 02 Dec 2026 15:03:02 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796252581; cv=none;
+ d=google.com; s=arc-20260327;
+ b=Lv95qF8OHd2/AAdH/obVo8weFaGss+0ASDcp5GpLogcT6EPUVRilSAPbwrLTxQqD1T
+ 6yetcGt3KF8tCg+GzlsznGku+OeMUJ80JIfQ00bd/Q5yXhxvTWk2Czifgzuc8a1crz2B
+ iD2IVqe4WFOqTp049h/T4OVAHvvUMrHbZsG8WV2qy8sbDe0ocez2iGNJl5eOFg8u2cjF
+ gkbcxMk+RTusKkq+gRappOC86vPyF8sJK69iIHJPcLSAZ6m75dQSRv3UrK39oX1BIRrJ
+ 7pybkz1iOOm27CwI63WX6xlCUUX227thjv4AwPDwyufmjM/hsYF7QMtMFZClpOEFWnlN
+ YGnw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=y42PsCFgy2sR4ej1FIakq5ns+SY49Rvicqj6oZD9jUc=;
+ fh=u6nr3Q20OHPrtCbMqwgzuE2o89CcSHXCNJIkzyAZesw=;
+ b=TQ3E+NEJf1froRVO3szHvF6BP/MFoWMD0MUorqDbHMMFojlfuU4sKDMhXbldGFY1j4
+ XRgBdzsLtcxyFZpP9TrHvIO5Kf4dao5tRGqO4XSmTn71LPHf6ccIIkT82qN7RpAkI9jj
+ bqMpl4hcqGp3d9vEdRgmuFQgpuvPBOvpl6OjuriIfPqzyjOIoeUhkXz0x/oVlfQFI5oN
+ zxs6Qy8iEUEhZNnuTE4Qq7kSJJ+Mx20g2FVjdnkM2eaUawTxDUN0f2FzCfgvDR5HNneP
+ Jd5SERjo6DjlswuutVUTCTo/OZZkXCVCv73KGRND97E96Z3C2fCrljYchtzQWpW3jCer
+ /BBA==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796252581; x=1796857381; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=y42PsCFgy2sR4ej1FIakq5ns+SY49Rvicqj6oZD9jUc=;
+ b=QmNJ8vYfJnmxLPqvAuk8sgFj1rpbS+DCtJNIbYLIkhxP6yz3hWQLhwL6iPtHhWfHPk
+ yt+HHKkiORCPZpMaHT7Laqn847mTVcpaOCaxZMrYlevoEpHRzCAaYMmK3cJamxJeStnT
+ KhrLzUuQnlckdd69b5KTVodgYyge/A9CWqFPCoLCZu227ZScC/qnpy7SrvyY/bbesS0G
+ TRf0KSOcKjDsBuqSX9b1n0uIYIZWtXY6uM0JubRn5WtTvvpxgyRGRkjfXKWs1arsutOz
+ 7XpDQ0v0cg0G5H8hl9Fc5lws/oPAJHqZihxg0JUijcBGPUWvXFQ2Ne6GdvYkHU8OI4aE
+ cleQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796252581; x=1796857381;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=y42PsCFgy2sR4ej1FIakq5ns+SY49Rvicqj6oZD9jUc=;
+ b=oIWIburexR2t9pHYf6Z9keZDjxZbQIRbsYMuIUqx2eZQIzxHDMh9/7fYAP4VK1G3qI
+ f9d9ApbEav22C7tW8cuDrJyl5hzoGM5P1f0dgLg8EStCN3cqf/mbvP/iOscy9i67+6I7
+ xf0mbWf4dFMBem7cscbG0+nSt0FpN+Kln1UpED+CZvBLNS9iCvMbEw7Knzc3pMpb2+03
+ tvX5nbLL7SvtezsBISiuF/zOpmmscgZcaK9ImDnRMbq9DbgrxtZbmcIpQioUGtD+ji/f
+ 2g4ONzQ3RwhU4PutkYtEAyz5adWDSo48WsMuKu7GUDp5F1JNRiLyjoKoM09KTXwq00Bd
+ As1g==
+X-Forwarded-Encrypted: i=1;
+ AL+hErGlnA8DOjATbQlW1W+PNEI30EqLfsB1MFmyvDm2tvhIn9g13/6XJLK/lwHsJb0Wiz0S/cvzxfua@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z8LW7NqnslGyxZrx2kbFDSWKObbxiWNlYDj3hMC8lzqZdpgvoO1
+ y5DgTUmApnUYxF5tOg7d+GZxecQ8yZJYUjf4G5X0/Ui1tk/BGFB42VlLGzdpetzw4FjziejB9jX
+ fGNgNmPkADn7h1ytyfXSt6vflh5hHVZU=
+X-Gm-Gg: AZFdTZc4pKhyV3t3/EDdrEGHAFfdpfPYaFf5djAFzxb6xwI6KSFWS8iXGPX8VfQWs3h
+ UZpkFT+gk+05NOXyxKvVWAHr8roJMGt6fHzXRKNp8ShYPJXmM1PGMsajSFYLIY6mLRo0s+ke9En
+ PUAnc/T8crdmRTrlgJFYBwPxxV9eQ51JYSIvv3ABCAsQw0ycS6Y74Z9It4ZCm/Jkk6u0lylv9gJ
+ zCvNspU1Mk3qEXiVPP8pVVD6o7xs+PgTMfwnXYxCE+moosSgQq1O55ecIVjM33TB5zbrJlichVK
+ fnKl6HLlxoRE5MEPsDNPJqbRkU6e7jp6l1yJwzErMAEQUZFi1gl630qOjQtp+eOATXe/l9Qx4vX
+ Q8YMQBXHpUl5RyHs40ooH+MNxSBlqr6Qf7ouEjG0r63e9DMD9KAYelwzMFQS+vmBeQR9xRdtkEd
+ 0xEI7+hBEFq3doHpTfSJMe16tVJOzrVwCagmtuF2MVjgmI4eY86jonnHhiEqs=
+X-Received: by 2002:a05:6808:1991:b0:4ea:fd9:6979 with SMTP id
+ 5614622812f47-57f059ad77cmr1539756b6e.3.1796252581103; Wed, 02 Dec 2026
+ 15:03:01 -0800 (PST)
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+References: <20261202155137.1102730-1-alexander.deucher@amd.com>
+ <20261202155137.1102730-9-alexander.deucher@amd.com>
+ <CH1PPF2C6B99E0C5DFBE6D74CE2BBDF23D9FF4C2@CH1PPF2C6B99E0C.namprd12.prod.outlook.com>
+In-Reply-To: <CH1PPF2C6B99E0C5DFBE6D74CE2BBDF23D9FF4C2@CH1PPF2C6B99E0C.namprd12.prod.outlook.com>
+From: Alex Deucher <alexdeucher@gmail.com>
+Date: Wed, 2 Dec 2026 18:02:49 -0500
+X-Gm-Features: Aa3M54oDZavml8lnwDy4nkS8upc2Aw65rbIiWsr7KWx1fR8OD5WXb81S-Orkowg
+Message-ID: <CADnq5_OTE8sF9cCnuZVH_YrpRcqha6CF_ORgitB_1m-uoZBkZw@mail.gmail.com>
+Subject: Re: [PATCH 09/11] drm/amdgpu: add UAPI to create user queue gangs
+To: "Mohan Marimuthu, Yogesh" <Yogesh.Mohanmarimuthu@amd.com>
+Cc: "Deucher, Alexander" <Alexander.Deucher@amd.com>, 
+ "amd-gfx@lists.freedesktop.org" <amd-gfx@lists.freedesktop.org>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 22:53:42 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -47,117 +102,84 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] drm/amdgpu: unaligned VRAM IB read in
-  amdgpu_devcoredump_print_ibs()
---
+On Wed, Dec 2, 2026 at 11:26=E2=80=AFAM Mohan Marimuthu, Yogesh
+<Yogesh.Mohanmarimuthu@amd.com> wrote:
+>
+> Public
+>
+>
+> This patch is Acked-by: Yogesh Mohan Marimuthu <yogesh.mohanmarimuthu@amd=
+.com>
 
-commit 14b3e312c2b66e1a7d6ed65ad219c71a4c22a7ca
-Author: Matt Turner <mattst88@gmail.com>
+Do you have a link to the mesa MRs which use these?
 
-drm/amdgpu: fix IB content read in the devcoredump
+Alex
 
-This commit reworks IB content dumping in amdgpu_devcoredump_print_ibs() to
-validate mappings and BO resources, account for mapping->offset, read VRAM
-via amdgpu_device_vram_access(), and map non-VRAM pages into a local
-ttm_bo_kmap_obj.
-
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c b/drivers/g=
-pu/drm/amd/amdgpu/amdgpu_dev_coredump.c
-> index 30a8b4c5591dd..0c6533b950f60 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
-[ ... ]
-> @@ -271,6 +281,7 @@ amdgpu_devcoredump_print_ibs(struct drm_printer *p,
->  	}
-> =20
->  	for (int i =3D 0; i < coredump->num_ibs; i++) {
-> +		u64 size =3D (u64)coredump->ibs[i].ib_size_dw * 4;
->  		bool emit_content =3D false;
-> =20
->  		ib_content =3D kvmalloc_array(coredump->ibs[i].ib_size_dw, 4,
-> @@ -280,41 +291,55 @@ amdgpu_devcoredump_print_ibs(struct drm_printer *p,
-> =20
->  		va_start =3D coredump->ibs[i].gpu_addr & AMDGPU_GMC_HOLE_MASK;
->  		mapping =3D amdgpu_vm_bo_lookup_mapping(vm, va_start);
-> -		if (!mapping)
-> +		abo =3D amdgpu_devcoredump_mapping_bo(mapping);
-> +		if (!abo || !abo->tbo.resource)
->  			goto output_ib_content;
-> =20
-> -		abo =3D mapping->bo_va->base.bo;
-> -		offset =3D va_start - mapping->start * AMDGPU_GPU_PAGE_SIZE;
-> +		if (va_start + size >
-> +		    (mapping->last + 1) * AMDGPU_GPU_PAGE_SIZE)
-> +			goto output_ib_content;
-> =20
-> -		if (abo->flags & AMDGPU_GEM_CREATE_NO_CPU_ACCESS) {
-> +		offset =3D va_start - mapping->start * AMDGPU_GPU_PAGE_SIZE +
-> +			 mapping->offset;
+>
+> ________________________________
+> From: Alex Deucher <alexander.deucher@amd.com>
+> Sent: Wednesday, December 2, 2026 9:21 PM
+> To: amd-gfx@lists.freedesktop.org <amd-gfx@lists.freedesktop.org>
+> Cc: Deucher, Alexander <Alexander.Deucher@amd.com>; Mohan Marimuthu, Yoge=
+sh <Yogesh.Mohanmarimuthu@amd.com>
+> Subject: [PATCH 09/11] drm/amdgpu: add UAPI to create user queue gangs
+>
+> Queues in a gang will schedule together.
+>
+> v2: leader/follower rename
+>
+> Cc: Yogesh Mohan Marimuthu <yogesh.mohanmarimuthu@amd.com>
+> Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+> ---
+>  include/uapi/drm/amdgpu_drm.h | 11 +++++++++++
+>  1 file changed, 11 insertions(+)
+>
+> diff --git a/include/uapi/drm/amdgpu_drm.h b/include/uapi/drm/amdgpu_drm.=
+h
+> index 2379618f5df1f..b805b05e9e45e 100644
+> --- a/include/uapi/drm/amdgpu_drm.h
+> +++ b/include/uapi/drm/amdgpu_drm.h
+> @@ -340,6 +340,7 @@ union drm_amdgpu_ctx {
+>  /* user queue IOCTL operations */
+>  #define AMDGPU_USERQ_OP_CREATE  1
+>  #define AMDGPU_USERQ_OP_FREE    2
+> +#define AMDGPU_USERQ_OP_CREATE_GANG    3
+>
+>  /* queue priority levels */
+>  /* low < normal low < normal high < high */
+> @@ -422,6 +423,15 @@ struct drm_amdgpu_userq_in {
+>          __u64 mqd_size;
+>  };
+>
+> +struct drm_amdgpu_userq_in_create_gang {
+> +       /** AMDGPU_USERQ_OP_* */
+> +       __u32   op;
+> +       __u32   pad;
+> +       /** Queue ids passed for operation USERQ_OP_CREATE_GANG */
+> +       __u32   leader_queue_id;
+> +       __u32   follower_queue_id;
+> +};
 > +
-> +		if (abo->tbo.resource->mem_type =3D=3D TTM_PL_VRAM) {
->  			struct amdgpu_res_cursor cursor;
-> =20
->  			off =3D 0;
-> -
-> -			if (abo->tbo.resource->mem_type !=3D TTM_PL_VRAM)
-> -				goto output_ib_content;
-> -
-> -			amdgpu_res_first(abo->tbo.resource, offset,
-> -					 coredump->ibs[i].ib_size_dw * 4, &cursor);
-> +			amdgpu_res_first(abo->tbo.resource, offset, size,
-> +					 &cursor);
->  			while (cursor.remaining) {
-> -				amdgpu_device_mm_access(adev, cursor.start,
-> -							&ib_content[off], cursor.size,
-> -							false);
-> +				amdgpu_device_vram_access(adev, cursor.start,
-> +							  &ib_content[off],
-> +							  cursor.size, false);
->  				off +=3D cursor.size / 4;
->  				amdgpu_res_next(&cursor, cursor.size);
->  			}
->  			emit_content =3D true;
-
-[Severity: Medium]
-Can an unaligned IB address cause amdgpu_devcoredump_print_ibs() to print
-uninitialized kernel memory from ib_content?
-
-amdgpu_cs_p2_ib() copies userspace's chunk_ib->va_start into ib->gpu_addr
-without checking 4-byte alignment.  When va_start is not 4-byte aligned,
-offset, cursor.start, and cursor.size are unaligned as well.  For
-CPU-invisible VRAM, amdgpu_device_vram_access() falls back to
-amdgpu_device_mm_access(), which aborts without writing to the buffer:
-
-drivers/gpu/drm/amd/amdgpu/amdgpu_device.c:amdgpu_device_mm_access() {
-	if (!drm_dev_enter(adev_to_drm(adev), &idx))
-		return;
-
-	if (!IS_ALIGNED(pos, 4) || !IS_ALIGNED(size, 4)) {
-		dev_err(adev->dev, "unaligned pos/size (pos=3D0x%llx, size=3D0x%zx)\n",
-			pos, size);
-		drm_dev_exit(idx);
-		return;
-	}
-
-Since ib_content is allocated without __GFP_ZERO and emit_content is set to
-true unconditionally, the devcoredump formats uninitialized memory.  Even in
-CPU-visible VRAM, if an unaligned IB crosses a buddy block boundary,
-cursor.size on the first block is not a multiple of 4, so off +=3D
-cursor.size / 4 misaligns subsequent block reads and leaves the trailing
-bytes of ib_content unwritten.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202-amdgpu-dev=
-coredump-fixes-v1-0-59f622a29769@gmail.com?part=3D1
+>  /* The structure to carry output of userqueue ops */
+>  struct drm_amdgpu_userq_out {
+>          /**
+> @@ -435,6 +445,7 @@ struct drm_amdgpu_userq_out {
+>
+>  union drm_amdgpu_userq {
+>          struct drm_amdgpu_userq_in in;
+> +       struct drm_amdgpu_userq_in_create_gang in_cg;
+>          struct drm_amdgpu_userq_out out;
+>  };
+>
+> --
+> 2.56.1
+>
