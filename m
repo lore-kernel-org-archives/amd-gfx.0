@@ -2,83 +2,85 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FDFE606A32C
-	for <amd-gfx@archiver.kernel.org>; Wed,  2 Dec 2026 19:56:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AB59606A32C
+	for <amd-gfx@archiver.kernel.org>; Wed,  2 Dec 2026 19:56:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HqJxh4pz
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HJqhOelQ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D1C901124AC;
-	Wed,  2 Dec 2026 19:56:07 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8DA371124AF;
- Wed,  2 Dec 2026 19:56:01 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0BF4B1124AD;
+	Wed,  2 Dec 2026 19:56:33 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id EF3601124AD;
+ Wed,  2 Dec 2026 19:56:26 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 8FF2161805;
- Wed,  2 Dec 2026 19:56:00 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id CE0BA4131B;
+ Wed,  2 Dec 2026 19:56:26 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1796241360;
- b=Kj2huQLota2Yg8uE0pSyholCTLpOhJzL43iPkIV/bhgGtqRfRBH4IqqfPi4HRuyv4bH6
- Oz0m1+XOVWCIIfLujk9NuANLvl3QlRCzrumzdLXofWwvpX7Vom2HsUS7WTYAWpolXYNVA
- ymVBcbFF2QS6udD5FhBF8ID13wahiP9Lktc2j8ZJq95bfSzPBF2Dji4uW+ByNUN6bgRhE
- urAc7vRMnPb79Ilxk/Oek5KAvcvJ86uuNz5j85QAfzA53LyR/rVY/0t6l211Yi6M5Oy9a
- oC2m+2A5fA2RGj3hQ6DJlvLzoo8+0pPTsupRM2M8qLX5ebCpBnjqetLBPRPcxb42lbw==
+ t=1796241386;
+ b=DIbp42tUtKbtLXitChYcJLOLQF+cuopQuRiBr0JBdXQH3GBWBRBOA+4LtGHbTqWWllIi
+ EfMMWlXIw2z4bRei9549bQMMQ6hVlU09IDKlXZCkfBRSPAJN4P7hjcAFQGWgjk+yMqEu2
+ ej67PUYL1tPUp9Y+3wsL7WWflWAeYb2cmk3UVGoBzf/GnLpqBhOHo9Nd9zqDyanr9LcSz
+ pJZKLNoGr8d+M6yENT6t1/o/URqP0oxyjhOaRhta68OALHqJdNCSHgVHi9ZK5I/qqMjDy
+ wV4VO4WDku5H/Hkki5YYD/mScetZbbB+irddCUGDbQQos6M2cUHxMHVlNNcKNFZAAcw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1796241360;
+ c=relaxed/relaxed; t=1796241386;
  h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
  Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
  X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
  X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=mcvULPjS0zjDq2pY/uTRIdK5y8gwf1sIEauH7ZybNA8=;
- b=A8/ijH+Qxeo8TZ1VXCrFiHQjtjs+13O5KEe0K/6C2swpL0We6DHwm7Q+zTi+i9VSGAbE
- FgaQPIfoIJqmNhFSfJjqONQNFyBEn4Y/4iNa91UgtB5XswipQuApwaAMTxsk1rJkh43Gs
- ftrkr8quZOCa9F4nn3Jz8TJ+8GVeM6dt63gf12IsyPZZJ6ZRRaAtXH0xv0TNbZs9JkLjn
- Dsx6GIwssyKn7ETYxfiIKblcEALOUPueAHJJsgolBXYOFlOqiLOnHMWfc1w4PPtXe3pH/
- 7QoxeOYXE8YDMUYt/z4QEv58zch49BGaTTJiqww38Huh+nOYSSk4ouSuV57Fydhy2oQ==
+ bh=uFEqITnIHqXLFlOx4IxS6I/Mc9yfyaIYhnGP3z03p7c=;
+ b=XtfZzg67wpGO3yxK04tQ+u6rJ0GO6bstbDIwqidLdKK4TdRw77Pp1mvKPpToHfCC8Q5W
+ bXixxdybUstIJsF30q5rnCJP3DtKIDxdSghZVUdcAIf067I713qJQak0lWbXMvSOTRuyI
+ w1dKjpm+vcg8UX/EqXTZOjLl80iCFa/akADvzNQWE/gM4a0moHZLx9HEwurXX2GhGQhYy
+ RZoBj7oRTJuZpRdCi9wVzWxaNqrMv+JSjSBIAPdTPls6ENdx6u3FSuGwgcSc3gKHHKLvo
+ y0wqIuxgKfRBcFAKkrOR1ZQGCRR11kmas7YkFUaiKCA5fmJbUgzBAQB7zVKcYK93H/w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
  arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 44B411F0089F;
- Wed,  2 Dec 2026 19:55:48 +0000 (UTC)
+ by smtp.kernel.org (Postfix) with ESMTPS id D6EF81F000C1;
+ Wed,  2 Dec 2026 19:56:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796241360;
- bh=mcvULPjS0zjDq2pY/uTRIdK5y8gwf1sIEauH7ZybNA8=;
+ s=k20260515; t=1796241386;
+ bh=uFEqITnIHqXLFlOx4IxS6I/Mc9yfyaIYhnGP3z03p7c=;
  h=From:Date:Subject:To:Cc:Reply-To;
- b=HqJxh4pzDsJDrpWW42wWIw3WP6dRHhsDuYej6sBrCcOM8mMB+5XFKP0u47VZnubNI
- IDdUsCjTsyHuN5xNQghlxXAVzy7iDdrRRUO2GxiasoC/ad6q7VcF15nrS+v6zZI0k9
- ssOtfHiXMtm3wy4LWKPxAgXAySGFDS/xVCC/ciV7fdPFrKgxd7XB8zvHJMclnE/Afj
- 3PwC+GXR1iruPhiDM+uvuOr39dzpOxL9wSU/+MKzye9T1djCL8lz/pLWqaoNSK7vee
- she6vnXXNezmf+JRvhzNZNclkWX9mhNg8lqBgpdgUT0n2TKnHfTM7acOuyFD2/o6Iy
- v0cXQyODdhS7g==
+ b=HJqhOelQlgGgvkwp3HHYsV4ino6dcdrRTWdvZx96DeKs+UUQ+zoCltpmgQDphRF/a
+ REwR83GNdDqB6pIH6TwaqIQDFyTHOm+3lgxjfZw0EWdY9btiE5wzV/EM1Oz6+jR/zw
+ cxmtZEHLTKj6pygSlk0PYGd12z4iF7ATkSDIzWO8CQHMi0Gx/uDKzbXUx4Js16yWTT
+ 61vWSKnr3Mf3oPMzIxg1j+pvW5b2dNr5XkPDB6bBXFDCOxiDpbuiZETaLRekVGh8im
+ dH+wHffk3ovngdH8ivIcduIXTxRSnt/d1Qtqld+LqF0f58lFwSvhZx3cwwP2nchqne
+ aRslb8SaU30mA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id C650A4F60A;
- Wed,  2 Dec 2026 19:55:47 +0000 (UTC)
+ by lkml.kernel.org (Postfix) with ESMTP id 270C94F60A;
+ Wed,  2 Dec 2026 19:56:20 +0000 (UTC)
 From: bob via B4 Relay <devnull+bobmcd.tuta.io@kernel.org>
-Date: Thu, 03 Dec 2026 01:25:46 +0530
-Subject: [PATCH] drm/amd/ras: fix heap overflow when appending bad page records
+Date: Thu, 03 Dec 2026 01:26:19 +0530
+Subject: [PATCH] drm/amdgpu: use the per-remote UALink generation count in
+ Source-Alias mode
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261203-fix-u2-amdgpu-ras-umc-overflow-v1-1-ca3149ac7f69@tuta.io>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yXNQQ6CMBCF4auQWTsJHYOmXsW4KO0UxwglHYsmh
- LtTdfkt3v9WUM7CCpdmhcyLqKSpwhwa8Hc3DYwSqoFaOhlqjxjlg4XQjWGYC2anWEaPaeEcn+m
- N595Z25lgIxHUyJy5Ln4H19vfWvoH+9e3Ctu2A7YxVg6CAAAA
-X-Change-ID: 20261203-fix-u2-amdgpu-ras-umc-overflow-7ba9951d9f22
+Message-Id: <20261203-fix-u5-amdgpu-ualink-alias-gencount-v1-1-a2e17004b91c@tuta.io>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yWNSw7CMAwFr1J5jaU0qC3lKohFSN1gPmkV1wip6
+ t0xsBlpFm/eCkKFSeBYrVDoxcJTNql3FcRryImQB3Pwzre1d3sc+Y3aYHgOaVbU8OB8R2MQTJT
+ jpHnBsT24ru+MTQ9WmgvZ7PdyOv9d9HKjuHzTsG0fW2zjFYcAAAA=
+X-Change-ID: 20261203-fix-u5-amdgpu-ualink-alias-gencount-f68079768059
 To: Alex Deucher <alexander.deucher@amd.com>, 
  =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
  David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- YiPeng Chai <YiPeng.Chai@amd.com>, Tao Zhou <tao.zhou1@amd.com>
+ Mukul Joshi <mukul.joshi@amd.com>, Felix Kuehling <felix.kuehling@amd.com>, 
+ Harish Kasiviswanathan <Harish.Kasiviswanathan@amd.com>
 Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
  bob <bobmcd@tuta.io>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796241347; l=3034;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796241379; l=7213;
  i=bobmcd@tuta.io; s=bobkernel; h=from:subject:message-id;
- bh=GV02NNraT4eD+rCabkggQVwLS/5mmKod1QMqIHPgy9M=;
- b=jW/XDfys9qsXQOv+mk2vpNtxloHUqQjobUysMuo7skyaf/VAWj3T2XShw8pm30dC2NjhTdrWy
- DyFOJri/6+EBecVa7ePra7CFUITypuVcA4H/wiMdh892VfAQP4r0avg
+ bh=FXxghDOfQbo5Z8RRsPj9bHxDdSgcn0Lh9bNd6SD/73Q=;
+ b=JHY636QSfI3T9Boe1Lz6gl54y1GR3oPCeLSovAAndKfqWLjWrVy/+wtrvlwDhvmEN3Ltqy7Mw
+ OwWevBjmuGnAVFnTvsWO9QyB/kYd2nsOEJmM36b+3M1QQhAw/MJAU3k
 X-Developer-Key: i=bobmcd@tuta.io; a=ed25519;
  pk=1I3MOmmgXLU7ne0uZsAkBoECke8R/Utq8jOgu673kT8=
 X-Endpoint-Received: by B4 Relay for bobmcd@tuta.io/bobkernel with auth_id=1726
@@ -98,76 +100,173 @@ Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: bob <bobmcd@tuta.io>
 
-ras_umc_update_eeprom_ram_data() appends nr_page_pfns records to
-data->bps, a heap array that ras_umc_realloc_err_data_space() grows in
-steps aligned to 512 entries. It only reallocates when space_left is
-exactly zero, which is enough only if every append is a power of two that
-divides the allocation size, so that space_left always reaches zero
-before the next append.
+The exporter keeps one importer_entry per remote accelerator, and stores
+the connection generation count the remote imported the handle under in
+that remote's own entry (importer_entries[remote_acc_id], see
+amdgpu_ualink_process_npa_req_msg()). The revoke and timeout loops of
+the cleanup worker read it from there.
 
-Commit 6cd157c105a0 ("drm/amd/ras: filter out invalid pages from
-extended page addresses") made ras_umc_expand_row_pages() return only
-the addresses that pass the sanity check, so the number of pages per
-record can be any value from 1 to max_pages_per_row (16 or 128). With
-0 < space_left < nr_page_pfns the check does not fire and the loop
-writes past the end of data->bps. space_left (an int) then goes negative,
-so "!space_left" never holds again and every following record writes
-further beyond the allocation, by up to max_pages_per_row - 1 entries
-each.
+In Source-Alias mode all remotes share one NPA address, which lives in
+importer_entries[0], and four loops select imp_entry = &importer_entries[0]
+to read npa_addr. They also pass imp_entry->generation_count to
+amdgpu_ualink_check_conn_ready() and to
+amdgpu_ualink_handle_connection_reset(): in
+amdgpu_ualink_force_retry_rpcs(), twice in
+amdgpu_ualink_send_tlb_shootdown() and in
+amdgpu_ualink_unmap_all_npa_addr(). That is the generation of accelerator
+0, whatever the remote is. Since a generation count of 0 means "any
+generation" and a non-zero one is matched exactly, the result is wrong in
+both directions:
 
-For example, after the array is filled up to 500 of 512 entries, a record
-that yields 16 valid pages writes entries 500..515 into an array of 512.
+ - if accelerator 0 did not import the handle, entry 0 holds 0 and every
+   remote is accepted, including one whose connection has been
+   re-established since it imported the handle;
+ - if accelerator 0 imported the handle under generation G0 and another
+   importer R imported it under a different generation, R fails the
+   check: its bit is cleared without sending a TLB shootdown, and the
+   connection reset for R is skipped or done against the wrong
+   generation.
 
-The function is reached while loading the bad page records from the EEPROM
-at probe time (ras_umc_load_bad_pages()) and when a new bad page is
-added at runtime (ras_umc_add_bad_pages()).
+In Source-Alias mode the unmap of the shared NPA address is still done
+once, for the first remote that passes the check. This patch does not
+change that policy.
 
-Reallocate whenever the remaining space is smaller than what is about to
-be appended. ras_umc_realloc_err_data_space() adds at least 256 entries
-(ALIGN(old + 256, 512) - old >= 256), more than the at most 128 entries
-of one record, so a single reallocation is enough.
+Use the generation count of the remote's own entry in the four places, and
+keep imp_entry for the shared NPA address. In Source-Ident mode imp_entry
+already is the remote's entry, so nothing changes there.
 
 This issue was found by manual code review with the help of an AI coding
 assistant (Claude Opus 5.5), which also drafted this patch. It has been
 compile-tested with W=1 and smatch on x86_64 allmodconfig (no new
-warnings). It has not been runtime-tested: it needs a UniRAS-capable GPU
-(UMC v12/v13/v15) with suitable bad page records, and no reproducer
-was built.
+warnings; the only warnings are four pre-existing ones in this file). It
+has not been runtime-tested: it needs UALink hardware and several nodes,
+and no reproducer was built.
 
-Fixes: 6cd157c105a0 ("drm/amd/ras: filter out invalid pages from extended page addresses")
+Fixes: 8ad8d0cdb4c3 ("drm/amdgpu: Cleanup exported UALink handles")
+Fixes: 003da01f2022 ("drm/amdgpu: Send TLB shootdown on exported memory unmap")
+Fixes: e6b969fe8d28 ("drm/amdgpu: Reset UALink connection on failed TLB-shootdown send")
 Signed-off-by: bob <bobmcd@tuta.io>
 ---
-drm/amd/ras: fix heap overflow when appending bad page records
----
- drivers/gpu/drm/amd/ras/core/ras_umc.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Note for the amdgpu maintainers (not part of the commit message):
 
-diff --git a/drivers/gpu/drm/amd/ras/core/ras_umc.c b/drivers/gpu/drm/amd/ras/core/ras_umc.c
-index 78560467ee84..b143a5a871e8 100644
---- a/drivers/gpu/drm/amd/ras/core/ras_umc.c
-+++ b/drivers/gpu/drm/amd/ras/core/ras_umc.c
-@@ -670,8 +670,8 @@ static int ras_umc_update_eeprom_ram_data(struct ras_core_context *ras_core,
- 	if (!nr_page_pfns)
- 		return 0;
+This patch only fixes which generation count is used. It deliberately
+leaves the Source-Alias unmap policy alone, and I am not sure it is
+right: amdgpu_ualink_unmap_all_npa_addr() and
+amdgpu_ualink_force_retry_rpcs() act once on the shared NPA address,
+gated on the first set-bit remote whose connection check passes. If no
+importer passes, the shared NPA range is still freed
+(amdgpu_ualink_free_all_npa_va()) without the unmap. Should the
+alias-mode PTE.X and unmap of the shared NPA range run unconditionally,
+since they do not depend on the remote?
+
+Also note the check becomes stricter in one case: when entry 0's
+generation_count is 0 it used to match any remote, and now each remote
+is compared exactly. An importer whose bit survived a reconnect can
+therefore cause the only unmap to be skipped.
+---
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c | 26 +++++++++++++++++++-------
+ 1 file changed, 19 insertions(+), 7 deletions(-)
+
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c
+index d025b4183b29..1546c5d5c675 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c
+@@ -2614,7 +2614,7 @@ static void amdgpu_ualink_force_retry_rpcs(struct amdgpu_device *adev,
+ 	struct dma_fence *fence = NULL;
+ 	struct amdgpu_bo *bo;
+ 	struct drm_exec exec;
+-	u32 remote_acc_id;
++	u32 remote_acc_id, gen_count;
+ 	int r;
  
--	if (!data->space_left &&
--		ras_umc_realloc_err_data_space(ras_core, data, 256))
-+	if (data->space_left < (int)nr_page_pfns &&
-+	    ras_umc_realloc_err_data_space(ras_core, data, 256))
- 		return -ENOMEM;
+ 	bo = exp_xa_node->bo;
+@@ -2633,6 +2633,10 @@ static void amdgpu_ualink_force_retry_rpcs(struct amdgpu_device *adev,
+ 		else
+ 			imp_entry = &exp_xa_node->importer_entries[remote_acc_id];
+ 		npa_addr = imp_entry->npa_addr;
++		/* The generation count is per remote, also in Source-Alias
++		 * mode where imp_entry is the shared importer_entries[0].
++		 */
++		gen_count = exp_xa_node->importer_entries[remote_acc_id].generation_count;
  
- 	for (j = 0; j < nr_page_pfns; j++) {
+ 		/* If the connection state changed while we are freeing
+ 		 * the BO, then ignore this importer. We will unmap this
+@@ -2641,7 +2645,7 @@ static void amdgpu_ualink_force_retry_rpcs(struct amdgpu_device *adev,
+ 		 * the importer_bitmap in the same function.
+ 		 */
+ 		if (!amdgpu_ualink_check_conn_ready(adev, remote_acc_id,
+-					imp_entry->generation_count))
++					gen_count))
+ 			continue;
+ 
+ 		/* Set PTE.X = 1 */
+@@ -2695,7 +2699,7 @@ static void amdgpu_ualink_send_tlb_shootdown(struct amdgpu_device *adev,
+ 	u32 accel_id = adev->ualink.info->ppod.accel_id;
+ 	struct amdgpu_ualink_importer_entry *imp_entry;
+ 	u64 npa_addr, size;
+-	u32 remote_acc_id;
++	u32 remote_acc_id, gen_count;
+ 	int r;
+ 
+ 	size = amdgpu_bo_ngpu_pages(exp_xa_node->bo);
+@@ -2712,9 +2716,13 @@ static void amdgpu_ualink_send_tlb_shootdown(struct amdgpu_device *adev,
+ 
+ 		npa_addr = STRIP_NPA(imp_entry->npa_addr);
+ 		npa_addr = GENERATE_NPA(npa_addr, accel_id);
++		/* The generation count is per remote, also in Source-Alias
++		 * mode where imp_entry is the shared importer_entries[0].
++		 */
++		gen_count = exp_xa_node->importer_entries[remote_acc_id].generation_count;
+ 
+ 		if (!amdgpu_ualink_check_conn_ready(adev, remote_acc_id,
+-					imp_entry->generation_count)) {
++					gen_count)) {
+ 			clear_bit(remote_acc_id,
+ 				  exp_xa_node->importers_bitmap);
+ 			continue;
+@@ -2737,7 +2745,7 @@ static void amdgpu_ualink_send_tlb_shootdown(struct amdgpu_device *adev,
+ 			 */
+ 			amdgpu_ualink_handle_connection_reset(adev, remote_acc_id,
+ 						AMDGPU_UALINK_CONN_NOT_READY,
+-						imp_entry->generation_count);
++						gen_count);
+ 		}
+ 	}
+ }
+@@ -2755,7 +2763,7 @@ static void amdgpu_ualink_unmap_all_npa_addr(struct amdgpu_device *adev,
+ 	struct dma_fence *fence = NULL;
+ 	struct drm_exec exec;
+ 	u64 npa_addr, size;
+-	u32 remote_acc_id;
++	u32 remote_acc_id, gen_count;
+ 	int r;
+ 
+ 	size = amdgpu_bo_ngpu_pages(exp_xa_node->bo);
+@@ -2774,9 +2782,13 @@ static void amdgpu_ualink_unmap_all_npa_addr(struct amdgpu_device *adev,
+ 		else
+ 			imp_entry = &exp_xa_node->importer_entries[remote_acc_id];
+ 		npa_addr = imp_entry->npa_addr;
++		/* The generation count is per remote, also in Source-Alias
++		 * mode where imp_entry is the shared importer_entries[0].
++		 */
++		gen_count = exp_xa_node->importer_entries[remote_acc_id].generation_count;
+ 
+ 		if (!amdgpu_ualink_check_conn_ready(adev, remote_acc_id,
+-					imp_entry->generation_count)) {
++					gen_count)) {
+ 			clear_bit(remote_acc_id,
+ 				  exp_xa_node->importers_bitmap);
+ 			continue;
 
 ---
 base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-change-id: 20261203-fix-u2-amdgpu-ras-umc-overflow-7ba9951d9f22
+change-id: 20261203-fix-u5-amdgpu-ualink-alias-gencount-f68079768059
 
 Best regards,
 --  
