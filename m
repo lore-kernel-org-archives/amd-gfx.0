@@ -2,127 +2,122 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D821606A337
-	for <amd-gfx@archiver.kernel.org>; Wed,  2 Dec 2026 19:21:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E1C5606A322
+	for <amd-gfx@archiver.kernel.org>; Wed,  2 Dec 2026 19:24:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=gD58mZd6
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=jcZ5NGiW
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EE05710EA99;
-	Wed,  2 Dec 2026 19:21:01 +0000 (UTC)
-Received: from BYAPR05CU005.outbound.protection.outlook.com
- (mail-westusazon11010047.outbound.protection.outlook.com [52.101.85.47])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C731210EA99;
- Wed,  2 Dec 2026 19:20:55 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 02F8410E890;
+	Wed,  2 Dec 2026 19:24:39 +0000 (UTC)
+Received: from PH7PR06CU001.outbound.protection.outlook.com
+ (mail-westus3azon11010032.outbound.protection.outlook.com [52.101.201.32])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D9F7310E890
+ for <amd-gfx@lists.freedesktop.org>; Wed,  2 Dec 2026 19:24:32 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=KyTNWaNa3o38i9MAgbG6EILvj9xGHcUjh6hUhmhkqrU4NAeaf3cSRChDQx5amhqnEO3hNRF/3XHksdpAIMoGlR9jjwY9PeNW0Aq4ynGdNO8go7UdXuCiGHCFnlYEEBEO6uItWQBjoehRjJTnHGCa/y+Ii0uwFXMlDJIR9hDwjedqvIh9pgUova5Eurg8anuU+5iG3onpv+4rvRKv3ydSF4QmGP45u4pVN2VpYu3bbgpowVUb9ZXIxBDf0uRKIFTn9m4PmUOmntYxh+0qu8LUCEDJGkjdIF06uogFjGxjmh4y1JEuLJXPnLTn3NznoY/2/BPtCd0TLxj6piI4gXqJ8Q==
+ b=YYYARLb/QgCKaouLaagfEiz+4DxKlyRKMwDDJ/Dd9NZIKVJXBTgtQgzKKbkXFeS+15AZgBU6ybjX+MJy9+cJTXYkN9eDWDaLazSma6mBfP9We7oyi/Q8vFXp+//xq3KVwuzert5xeoA+1WZJhgLds8Gr/ze57109wjoJJZsddTumpl/9cp4XICeZNdjhGDEVRYPZK6Aq0WoXNyOACvA7oVkbazzqR6/rLIOGm+jO6WYvkD7+smsAs1cE2CsvSPSJ5FIKszoEvUfnyVfQPTniyOhEoOHkginqVX7O2XyxFJClS5/W3boX9WkpzFYWm9a0HCDMjwvbL7oaDU6XkqY0EA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=5Z6XP5BhGfs+9kCtTm8XkmjdjRuEuvuyFWbwqqCUGRo=;
- b=QpL2vfQpvQn+f5Xy/4xyMb7D6FDBrgIGP4Lz1iYJXiZW7cAJ1oMW9iLejHF7Xsvl9e6swU+qQhk6bcej5I8bGbe/muRZ/id8MfAqv8FvLszsAmK5Qpm5FTgb+Wq6AIVUVdzIHxYttVkBpRnW5ofkf+DLbb/900SMXfXjwoQj6Qjz8+/oEzei0X7zjHhCHC7YFNkkRL42UI1+pFHbrdPu/2OKcYt3TfIGVOXBlgExW4ohtCHgDu/u3TSci7iaPSQI/mITtVOnvxNpruYnVUPUtwjDH/+UNnNZw3pxJ77Bjdj7ftK37nEqzl2m+Ur267WppkqzYNrFbTO3kQMIm+rb2A==
+ bh=EESJ+839zVMHu/Jkyv8NxF4UIcqRfP27l58A1Zm7hlY=;
+ b=u6hREpabt5rfY90Q1+WKKs0Yyv9htTP8uuDyKuZUQRRXcNdG1zIhk2l3M6QuQ2uXqHRRKrGl1fI2H5aU1lYk6AclzFZfzYdCFC847qpF0sEGxkmlTax6FuyMtSjKznWr9jH4jPLRKZ22kKuMRgxhAFJEITBCm09k94rghVRxW3mlmZShgKr8BbFQOA5/iYBIeDB1JXO5HH4jz8KmSAI6ee0X2O/UrRmZjx01hYAoqtKCIwa+rZeeidLPNVA+QRuw7nYqMbqWIlvXqg9fIryuG9B/YpsGpaDjX8U073gb14w996sQPDo5/QhQUELtcUQDEtBr0uK/MErXyzMI+yTQgQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
  header.d=amd.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=5Z6XP5BhGfs+9kCtTm8XkmjdjRuEuvuyFWbwqqCUGRo=;
- b=gD58mZd6GFgSiW7HzBcW9uWaVq7tj0pAG/b9r3NTnq3y/F2eXiv6RZr6q3ffEexhV8vLjugT0vRnFcpIgMcFypFC218DoZhj8YIXJeetVt4bXyLc+KJM17aXKk7qB48wRBARxrIT8r2p0kHC+rW3I4fi+gFVpI4l7AsKInbMDuo=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from LV8SPRMB0063.namprd12.prod.outlook.com (2603:10b6:408:242::10)
- by DS7PR12MB9042.namprd12.prod.outlook.com (2603:10b6:8:ed::14) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 19:20:49 +0000
-Received: from LV8SPRMB0063.namprd12.prod.outlook.com
- ([fe80::6cb:fff:7dc4:2fc0]) by LV8SPRMB0063.namprd12.prod.outlook.com
- ([fe80::6cb:fff:7dc4:2fc0%4]) with mapi id 15.21.0662.007; Wed, 2 Dec 2026
- 19:20:49 +0000
-Message-ID: <4311f8c2-0802-4fdb-a3b0-de9925c90b16@amd.com>
-Date: Wed, 2 Dec 2026 14:20:47 -0500
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/amdkfd: unlink destroyed event waiters from the wait
- queue
-To: Yaohan Li <shunsheng1218@gmail.com>, alexander.deucher@amd.com,
- christian.koenig@amd.com
-Cc: airlied@gmail.com, simona@ffwll.ch, oded.gabbay@gmail.com,
- kent.russell@amd.com, amd-gfx@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261117145406.1092636-1-shunsheng1218@gmail.com>
+ bh=EESJ+839zVMHu/Jkyv8NxF4UIcqRfP27l58A1Zm7hlY=;
+ b=jcZ5NGiWu28mECjn0nmOnS9JQJBBsmMV5gcOAXf25Njs4a0XMjhBbgCSAThTp/586GokduJ+yYL+/AEm4pERzOivgSRZCMLaHKPjjrWC3VPKOAKeOzXTSBb68cR4MSfLT7hahlfmBQ/iQzd+M48f4V20Y/L2bN2549cn5dot03w=
+Received: from CHAPR12MB999247.namprd12.prod.outlook.com
+ (2603:10b6:610:2ff::7) by LV2PR12MB5966.namprd12.prod.outlook.com
+ (2603:10b6:408:171::21) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Wed, 2 Dec
+ 2026 19:24:28 +0000
+Received: from CHAPR12MB999247.namprd12.prod.outlook.com
+ ([fe80::d727:e84d:1883:b74]) by CHAPR12MB999247.namprd12.prod.outlook.com
+ ([fe80::d727:e84d:1883:b74%6]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 19:24:27 +0000
+From: "Francis, David" <David.Francis@amd.com>
+To: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
+ "amd-gfx@lists.freedesktop.org" <amd-gfx@lists.freedesktop.org>
+CC: "kernel-dev@igalia.com" <kernel-dev@igalia.com>, "Koenig, Christian"
+ <Christian.Koenig@amd.com>, Alex Deucher <alexdeucher@gmail.com>, "Kuehling,
+ Felix" <Felix.Kuehling@amd.com>
+Subject: Re: [PATCH v4 7/7] drm/amdgpu: Add driver managed buffer copy
+Thread-Topic: [PATCH v4 7/7] drm/amdgpu: Add driver managed buffer copy
+Thread-Index: AQHdX8oW5d3vRRlISkmGvXNH7MZVGbdKZUML
+Date: Wed, 2 Dec 2026 19:24:26 +0000
+Message-ID: <CHAPR12MB999247EA21DB639E1977E57FBFEF4C2@CHAPR12MB999247.namprd12.prod.outlook.com>
+References: <20261019130159.11739-1-tvrtko.ursulin@igalia.com>
+ <20261019130159.11739-8-tvrtko.ursulin@igalia.com>
+In-Reply-To: <20261019130159.11739-8-tvrtko.ursulin@igalia.com>
+Accept-Language: en-US
 Content-Language: en-US
-From: Felix Kuehling <felix.kuehling@amd.com>
-Organization: AMD Inc.
-In-Reply-To: <20261117145406.1092636-1-shunsheng1218@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: YT4PR01CA0309.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:10e::27) To LV8SPRMB0063.namprd12.prod.outlook.com
- (2603:10b6:408:242::10)
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+msip_labels: MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Enabled=True;
+ MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_SiteId=3dd8961f-e488-4e60-8e11-a82d994e183d;
+ MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_SetDate=2026-12-02T19:24:26.699Z;
+ MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Name=AMD
+ General; MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_ContentBits=1;
+ MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Method=Standard; 
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: CHAPR12MB999247:EE_|LV2PR12MB5966:EE_
+x-ms-office365-filtering-correlation-id: 196d5924-2b08-4265-d2ed-08df50a9e153
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;
+ ARA:13230040|366016|1800799024|376014|23010399003|38070700021|261026121527099003|56012099006|10067099003|261022105027099003|261021121427099003|261021123027099003|261026140227099003|261102130727099003|261102123227099003|11063799006|261028144727099003|261009223327099003|261009221227099003|261009221727099003|261009223027099003|261009220027099003|22082099003|4143699003|18002099003;
+x-microsoft-antispam-message-info: 0HhQZgUtYG9nZY41yxlfdMVSHQKX1rOiqjQcRpSKpwRtfHFlF2/cOg8Gmnb/qf7ccxq9V4qiXLlLut1pmjsTI2Aktwsel8BQ5dBjXopYSO6KLQzKgd3/IHFRMRp8j+hOPW+bRNmhGrjEEIy6R3KY7KaH/0egJz77I6HQexHSAtnzK7xm5x2f8xDB5Z+aGYq8tLyxEA1blosUvXEGpH79J5UcM9elz4cCEX5zuENR3CaR1ZmhwWuD3MjGT4fPnMUeZmWGFaw7HyTRl8N1znSXi1LhvHKF2jfqRnMQM8lXNBMXYo81DIrmih1/AvJDRXbyivNDyfgZ1CXryk86AkSVeMZU6bjDuDO+omhilXbcyuP9AN+2L5SUS38OYAcafU5jMkWphdk2tLH/JV6/tfcFz3H75qI4GHy1zpoo+HcLh0+v58zev5ChbXHS/UmrurmISD1YdHV3iREEgA6D8dON6zkC4e3QDAcxRepM0lsDHuf8v+15mpYHVhlCCH1wl39xhdR3+EyR/Y5G2i+SXh3PulGCaolEsahbj5qRRp8a9qTq+n5jiJEMduF39qSxG56oBpdGXUViFT8rhMdjXKACRYu9tLydT6HvJHEIzHCySGhnsNFl7UP528uRypDrCzbzgaQRXtCcq3zshOCArelehmNvdrr2wMvT1TVBFRMGoLsqOlyWVyUCaiiefxA/99sGIfpMNqy/rF1DgdRjumueSPr7Qm2N8Ofy7j0D7sHKEso=
+x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:CHAPR12MB999247.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(366016)(1800799024)(376014)(23010399003)(38070700021)(261026121527099003)(56012099006)(10067099003)(261022105027099003)(261021121427099003)(261021123027099003)(261026140227099003)(261102130727099003)(261102123227099003)(11063799006)(261028144727099003)(261009223327099003)(261009221227099003)(261009221727099003)(261009223027099003)(261009220027099003)(22082099003)(4143699003)(18002099003);
+ DIR:OUT; SFP:1101; 
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?uf0GZ+AtIcp+sKDcRYGFKL4QkS85Mk427HsWMIpNO0fyV/LFENCYC3LVgcxa?=
+ =?us-ascii?Q?b3U0PoVLPCa95mMILAiqzfZrGQgwqpaKLSBsDent9OdvbnWJulCO6LmTnz+3?=
+ =?us-ascii?Q?Trn7p9TPNpHv0jr+3XIlMPAWf1Ui5M5VlEWtMADkLTBfzAqPj3njHXHoJ1UR?=
+ =?us-ascii?Q?WPH+0eTXs5x9TH7UBAot+ljlrp16YpCQx03m5kjgRprGqJXUDOOFh69y57VN?=
+ =?us-ascii?Q?zW0L76/+AxRfv1Dl9OtuzQxlOWiD5n/D30yLTXO+lxi2l82D94GFA+c36y0d?=
+ =?us-ascii?Q?3ts4idkW8SVjYy2WAzlU56dT5MIhzmWnQg5YmU6VhgXJQRdJSX2NU5mm0ATT?=
+ =?us-ascii?Q?+8PIpsKUfhzOnUkbbBfLi7wghzk/N188xwlXR12YLrbMKIiSCWq5x6sWBNwh?=
+ =?us-ascii?Q?lXcA1xSrryIfzEOgcuzDD8svX6CCTwVtEJTfVcD6zXDJvY7auhHjpkYCShz4?=
+ =?us-ascii?Q?sV+j2l4WFTuH7CMyoHMvYyNntKjj8zhRF2YdqsDyWHOXCV9fndMkz8siawQs?=
+ =?us-ascii?Q?fMp39d/s6k9+NGI8QrXwgvCRys/3e77r70vZaaxo+3UsIwXgymjIrPKiB2Qq?=
+ =?us-ascii?Q?D4aAxyObQiPTcpVeq1BsQe6yN+APsq4LpwQtaTJqDaHe60ZEETBRWpTuvNin?=
+ =?us-ascii?Q?xxWJihdKjW1ZiYFjlUjdBtLPTDPRu5plPc9c4p4ODFoUaudEH190Ym9wCRYB?=
+ =?us-ascii?Q?TLUkgKLafW42meJFiRz5rRryKB2ar4UQCVZBZwg5uQC4dc1ZeOwCBe/buQ/m?=
+ =?us-ascii?Q?2keJHJ+tPskU4+HxuMnvL6Gk4USsGpn1V8apH+7uBX9uuHN/Aoefc+tHZ2S4?=
+ =?us-ascii?Q?p5fmp+vds3Wd+aefYEvT/FKBMtjQ8OhMiXHcJ6adGfodC+wOhTVYj/nFyKEU?=
+ =?us-ascii?Q?IHukpsHlH4HZfWRsN1ZKIEeSWlESlkJgFO0NoVudU+5v87IM5l4HNoLNhJUh?=
+ =?us-ascii?Q?VKGOJQMX42/yrhGZg/+bwfjOIYRrQ905iSxCbPfnej7UnJpf1a00N/ILUHrx?=
+ =?us-ascii?Q?s6NN77/tdHTC60k7ISC2PKnMUxWTY0wB/dFccuj9J3MWORVmi507m8ifoAaw?=
+ =?us-ascii?Q?sbH/JnhS203Ya9pDK6JmTHBKM4SBLUX9q6CiqFpeE6v5kqydcFLVVwJSjIys?=
+ =?us-ascii?Q?82KTHzOHTwXl6Z4DD62nZ4nDbi9f+lgIbo/9CJOecUDwqOd5usI4J768u70T?=
+ =?us-ascii?Q?6sY449/Q3u7AQ9uQQC82vX6WKZIN9FcY5zMBew99Ys9UO2JHR6plOv2RNjDJ?=
+ =?us-ascii?Q?6zwlC6ukSrCnz5vn9ULouVOVKFEUlIgSXqZDCDC7Q8YYW/paQIpfbHLiIuB9?=
+ =?us-ascii?Q?1AKu+Eb6byia0qBbPCb4jfL1aRdrb9KOsrNWpOt58rOYlDaWnRdi08KzTzHO?=
+ =?us-ascii?Q?9wvgy4PvJV+B+NB7ew2K4tLrk5JvTNbkncI0C+hQ8IVYiniZtKi2NSsKliNV?=
+ =?us-ascii?Q?QCOiwbW6Pb9ODoQZSwHBzZHd2U2TAbR8WgHNLJrSqCNSst1f0MEIhSg8jhUu?=
+ =?us-ascii?Q?EMyuxqeN6c6fGrdOkB+Jhk+qweZSmDvhwkwSMPppmPaRCnTnXzd/r2RZbJPA?=
+ =?us-ascii?Q?YCAsJjkI5SuVVoL9H8XnzhHvfFieCJ8cdm1mz5IyiS3peTDfyiIPX/jzhtdy?=
+ =?us-ascii?Q?FlUdR8bQmbKKxO23dRGevUH5aEpcrQ0Pwcyw2Q4YxB5X1ZoaKUjYbVjzIFYV?=
+ =?us-ascii?Q?4+WaIIxAbh8VU/yLYn8r0m4hRGaUaDAkUtghNLj2gDkP7wz4?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV8SPRMB0063:EE_|DS7PR12MB9042:EE_
-X-MS-Office365-Filtering-Correlation-Id: 2db802fc-ad8f-4cec-4398-08df50a95fa2
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|1800799024|376014|23010399003|5023799004|56012099006|10067099003|261026140227099003|11063799006|261021121427099003|261009223327099003|261026121527099003|261009221727099003|261021123027099003|261009223027099003|261009221227099003|261102123227099003|261022075727099003|261009220027099003|261028144727099003|261022105027099003|6133799003|18002099003|22082099003;
-X-Microsoft-Antispam-Message-Info: 2xCGleTrenQOu36p9LTvWXvQhxrYO4SZxlVnDSoo/XGDpAI7VBxHdk10Uqg1lv4z+5XSP33Fhr6lLHC3o3qsasfXkxHAm164YMb7J2Cn/RYcX95+RetWTEZR9AqgONeE81BLCFP85JXYCgf7hYQ+pYU75Ck3bUna301W0FsfMSX63UFUQtB7Z4oVF2vaHvhraUMH7nDk6uYXsxh0Sp/YXz095a1NtvLhNrc0b3IF4a1NrGaPo4iAdiIlGOay7gaT/vwRP/nH2Zic+6s8h/rEQ1h9tDz+VLdJilDGiedZG78axryEAptvRBGYSZUwkBfdUuKTrKu9wIYwVwQX0nKJtRUbycg9YFd+XhRW6mT5fMxYYVD3bF+lsV/anLcTonZD1k5C8Ah66Pfq9I5GCwIh82NQTastlOePKdKV0zzeAfoiwcLufMzt5Vb+WkyIXJ1Vu14fmRVxbdfzat8FuroCH2r5DHaimUUKUA9NXb+P2D+UF7Dicvly7iWPejJogUIVcxLpEFJ/R+D3z5mLl93Kt3YVPjY9m6Nstjepwpwz3T3CLzxaR2Yf04YELo1j4yg7ZSMWY5BGNwdHuDtqWVAaNZ67obGrViKYrWG4CJuoyc3pwlGEIF07NYQ7Gy3J++azRq18Eng1s0oStemsD5cMV9YLXQaRBUMEx95K1hm1/00=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:LV8SPRMB0063.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(1800799024)(376014)(23010399003)(5023799004)(56012099006)(10067099003)(261026140227099003)(11063799006)(261021121427099003)(261009223327099003)(261026121527099003)(261009221727099003)(261021123027099003)(261009223027099003)(261009221227099003)(261102123227099003)(261022075727099003)(261009220027099003)(261028144727099003)(261022105027099003)(6133799003)(18002099003)(22082099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?bjE3ck53MUVQdnpQaTFKdllkYXhJNHRmcmZvVzAzODlWYU5rZGFEbkFRZVJp?=
- =?utf-8?B?RGNRNE5ENnlBVVI3K0traG9hcFpIMEQwYXBwVHV4MzhsQ0dzdTNUd1FwRWVE?=
- =?utf-8?B?bE5HcmxKSlJsVWdBdkVvMXRlT2YvTU44MHRmMjFBVnluVWNiTlZSS2ZnS3c3?=
- =?utf-8?B?dDI5eGVwdlAxQklGM1dSOUk3ZFgwZ1VxaHNFc3hJMWN3bzFlWXZqbk5TaDZw?=
- =?utf-8?B?SldMVm9UYmFaQytXNndzNGJVbTE3M0lkdDF4bVV0S2V3QnJvcXNwUDl2UXNr?=
- =?utf-8?B?Q1lxT1F1TDMyR1NPSjdxbzBUcWxxV1dEbGNkZnovLzNJaUE2cTZ4UXUyUjNL?=
- =?utf-8?B?R3lVVS9yZksrS2hzMklPbjVtRlE2MHdtVElXRlhUNTNmV2loY0JvL2c1bWp5?=
- =?utf-8?B?VGJ3K010U08yUWk1Y1BtT1ZxVEhES0R2WXBqQWhZOWlseHFzOGRheDIwSDI0?=
- =?utf-8?B?M3hwRWY3cmxNeE9oS1NmcUJLUjNiSGZIb2V3ZGYwR0UrOWFrT1RySzNpNU9T?=
- =?utf-8?B?RGJicjZ1d3djalB4a2xwU3ZvVkdYM1ZUS2NNMHRwNzluVmdpc1JXZForK2xx?=
- =?utf-8?B?NGVkeXVPYkszMndVU09kY1BKN2VPWTJDdG9aQS9CVXFFTDFhTTdLUnRiSEJ0?=
- =?utf-8?B?WDJkQXppUktkZVZtc3doTzFpb3FjNExKVTNUT3gvMVJDL1JGQ0lsVkhCemtj?=
- =?utf-8?B?Vy9wRHFSUSs5N2ZES0dRTDFxTk5BVndqZVJXRDBHckFHU2ppSTJiU2c1aE9K?=
- =?utf-8?B?WXpIaFpVc1BOM0VYeGdOcm9SQ050d0h1ZlJ4MjhONEw0Q3V0MnVjNmVqQyth?=
- =?utf-8?B?eTNnOVBzd0Vlcit6TEdrdGJLN0tYUFQ3ZmVqNk5pWGhwdWtKcnRxSS9vUDhm?=
- =?utf-8?B?OHgzR29aeVh3dktQejg3ZG5meEpmZWpPbWhFRHFPU2h0R2U4SkNlWmtDejc5?=
- =?utf-8?B?T2w1R0lRdjMrS0l2dXYwdHhWTHI2TGZnN1BmckRIUis5aUFHUVFLdVlPTWg4?=
- =?utf-8?B?WVRqanF5eFNiMlhrVVdVK3V3bWtWbkFFT24ySlBJek1qeGcrTGRvcUhNMWpp?=
- =?utf-8?B?TDNVVWVSaWtHcGNqRit5azVMaFFDQWxzVFhIVmV4R2tCVVJSNTNnSG5CU2Mx?=
- =?utf-8?B?eUFTQStqdy92cTZzalV5Z1VBWmlGN2VrWUhmSWhCYld6Z2hYMVFkc25BSXNM?=
- =?utf-8?B?MGZvMXJHeGlJMDZiejNOQ0RQVU9NWmVEYTd6YTdPbjkxZjFoWW94b0dDVUdU?=
- =?utf-8?B?S1hJZlk2UkVyeFgwSTBxMjZFaEUvSExLQ1Vjb0J0cjFTMm5DanVaTTZwUnpX?=
- =?utf-8?B?Skw2MUhrVTYxVlIrV0p3cXd0S29JWWJSYzR5OUJ6NTJnZ2dsb2ZvMGxkTFYw?=
- =?utf-8?B?Q28yMnlKOE5Qc1JBQTRuS3F4U0t4YjA2VWZDaHUyaXdIK1J3VndVS3l2SWs1?=
- =?utf-8?B?Q2tTd1h0VTlDVXJCOCtlWS9mWUw1YTdvZlkzelpnMEZNbERET2hHT1lwQ3Zt?=
- =?utf-8?B?ZE1paXBuZWpCa2pDUVBxRTRvbXM5U2ZsY3ZLOFp6RDhSMlJ0ZEpVbTFaUFlE?=
- =?utf-8?B?SGl1M2draHp3QVcxWVhUR0hHSzVqNWJxM0Z2YW56a1BiZXpYaDMyeENINnJW?=
- =?utf-8?B?WXoxZmJIWGgrT1lpMG1aZ0o4QjZlVW85RFgrSzhmdXpDQUpDeXhDalBFd1dB?=
- =?utf-8?B?aHhLNkNTMkF1a2RCWExGajFwY0FQRTF1UnBSRFRKMThpM0R3UlJDVC9hUjBo?=
- =?utf-8?B?Z1VpTXdpM0RZd0FGTzVHUS9ZNDRPWDVsTWVsbGNKWUxSVSs2bW9WenBJRE5v?=
- =?utf-8?B?Tjh4bzBnRE5VWEN5UjI1ZU45TE5SQk1uYlNESjhBdDFjeXdxbHdlZlhBNHBT?=
- =?utf-8?B?c3RoWnJqRnJ2VHZUeE9iRXFLN1Zab2dhbXJIM3Y5NkRoRnZaQ3lrVUhQdmM3?=
- =?utf-8?B?VEpLUTlUWnJDd2JxZ3VXWG5PQXh2YVAzTmtsQjRNaGlOMjNCSnJnWWxjQ0tF?=
- =?utf-8?B?cE9lOEFZT0tJTkZ0ZkN0TWpIV3JqaCtJMWhDV0lZR2E4SHI4YVZ5ZDBRbE5M?=
- =?utf-8?B?TmgxTUNuRjRrakRWZjFSZzVHRGZycVNOM1NjVDdGQWZZR0s5UzVwRHVwQlRU?=
- =?utf-8?B?NVluaHhPMTE1QXI2S1E4Zlo5TEtBaE12eXFCajQxdUJnSFpFdG8xaGF4aUM5?=
- =?utf-8?B?RG5BZE9PQ1NrcTdlcHdKS0xDQzQwcUROajB3WUJGS2pQU01tRHlWOFZrbkRI?=
- =?utf-8?B?dDJ1UFZsTHAxSFgyNnB4bTJqci8zZ05sS0hNNWE4TTVTbEZ3SDRzTVJ5UEhK?=
- =?utf-8?B?Y2l6ejExY21VcnNYNWFxMVF5Y0F1aFBIZ0kyOU9YcTBLVDlJb1R5Zz09?=
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2db802fc-ad8f-4cec-4398-08df50a95fa2
-X-MS-Exchange-CrossTenant-AuthSource: LV8SPRMB0063.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 19:20:49.6437 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: whmmMi0FglJaBmJoW3B/5hWzCxs1p1TQMrBfrXFhXV51kpGzkQtJx/2pB1XtMMDAbZMK3K3x1fgLG6sUpQPi2g==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR12MB9042
+X-MS-Exchange-CrossTenant-AuthSource: CHAPR12MB999247.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 196d5924-2b08-4265-d2ed-08df50a9e153
+X-MS-Exchange-CrossTenant-originalarrivaltime: 02 Dec 2026 19:24:26.9887 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: 4+6CGlUUF4LrmBLj0ObAW4RuIbK+irVfoFpZ6dXaFuKWqd1IEheTCR7cn75MeSbG
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV2PR12MB5966
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -133,127 +128,325 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-11-17 09:54, Yaohan Li wrote:
-> [You don't often get email from shunsheng1218@gmail.com. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
->
-> destroy_event() clears waiter->event and calls wake_up_all() before the
-> event is removed from the IDR.  The waiters use init_wait(), so a
-> successful wake-up already unlinks the wait_queue_entry through
-> autoremove_wake_function().  A waiter that is already runnable, though,
-> is not woken again and stays linked to ev->wq after destroy_event()
-> returns.
->
-> free_waiters() only calls remove_wait_queue() while waiter->event is
-> still set.  destroy_event() has already cleared that field, so a waiter
-> that is still linked there is freed without being unlinked.
->
-> ev itself is released with kfree_rcu(), so a reader that reaches it
-> through RCU -- kfd_set_event() or the GPU signal interrupt path -- can
-> take ev->lock afterwards and walk ev->wq in set_event(), writing
-> waiter->activated into memory that has already been kfreed.  The
-> waitqueue_active() test at the top of set_event() reads the same list.
->
-> destroy_event() used to unlink the waiters here.  That unlink was lost
-> when the code was converted to wait_queue_entry_t by 74e4071665da,
-> which moved the removal into free_waiters() and left the destroyed
-> path without one.
->
-> Unlink whatever is left on the wait queue after wake_up_all(), while
-> still holding ev->lock, so the wake-up is delivered first and the
-> remainder can no longer outlive its storage.
+Looking over this, it all looks correct to me.
 
-Hi Yaohan,
+I would appreciate if Christian or Felix could weigh in on whether
+this poses any security / abstraction issues exposing an interface
+like this.
 
-Thank you for the patch. The problem and explanation is pretty 
-complicated and left me a bit worried that there may be a bigger problem 
-hiding underneath. As I understand it, there is an issue where an event 
-can be looked up from the IDR (partly due to RCU) after the event was 
-torn down. At that time the wait queue is in an inconsistent state where 
-there may be entries in the list that have already been freed.
+But I'll give it
+Reviewed-by: David Francis <David.Francis@amd.com>
 
-Your description implies an assumption that the wake_up_all call was 
-meant to clear that list. I'm not convinced that this was ever the 
-intention.
+________________________________________
+From: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+Sent: Monday, October 19, 2026 9:01 AM
+To: amd-gfx@lists.freedesktop.org
+Cc: kernel-dev@igalia.com; Francis, David; Koenig, Christian; Alex Deucher;=
+ Kuehling, Felix; Tvrtko Ursulin
+Subject: [PATCH v4 7/7] drm/amdgpu: Add driver managed buffer copy
 
-That said, I think your patch fixed the very specific problem. But I'd 
-be more comfortable with a more general solution that would completely 
-avoid touching the internals of the struct kfd_event after it has been 
-torn down and is only being kept alive due to the RCU grace period. I 
-believe a more general solution would be to mark the struct kfd_event as 
-"invalid" in destroy_event and check that state in all RCU reader code 
-paths inside the event's spinlock before touching the internals of the 
-struct.
+Saving and restoring buffer object content poses a challenge for the
+checkpoint and restore process for at least two reasons.
 
-These code paths already check ev->type through 
-event_can_be_cpu_signaled and event_can_be_gpu_signaled. It would be 
-easy to introduce a new ev->type KFD_EVENT_TYPE_INVALID that wouldn't be 
-exposed through the uAPI. Use that to mark the event as invalid in 
-destroy_event. That would prevent any of the event signaling functions 
-from touching an event that's about to be freed and would also prevent 
-the traversal of the wait queue in that case.
+For example not all objects can be exported as dma-buf to enable copying
+from a separate client context, neither can any objects be easily copied
+from the same context since the injected CRIU code is unaware of the GPU
+virtual memory free and allocated ranges.
 
-Regards,
-   Felix
+Lets bypass both problems by simply exposing access to the already present
+fast kernel copy via a new DRM_IOCTL_AMDGPU_GEM_COPY_BUFFER ioctl.
 
+By giving the kernel simply the source and destination handles it is able
+to copy them without the need for objects to be mapped, or shared with a
+separate client.
 
->
-> Fixes: 74e4071665da ("drm/amdkfd: Use wait_queue_t to implement event waiting")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yaohan Li <shunsheng1218@gmail.com>
-> ---
-> Prepared against v7.4-rc1-1969-g666539eecdf4.
->
-> AI assistance: the analysis, the change and its review notes were
-> prepared with Claude (Anthropic) as a coding assistant.  The author
-> reviewed the reasoning and takes responsibility for the content.
->
-> History: fe528c13acc7 unlinked the waiters here.  That unlink was lost
-> when the code moved to wait_queue_entry_t (74e4071665da).
->
-> Testing: compile tested only (x86_64, gcc 11.4).  No AMD GPU was
-> available, so the race was not run.
-> ---
->   drivers/gpu/drm/amd/amdkfd/kfd_events.c | 14 +++++++++++++-
->   1 file changed, 13 insertions(+), 1 deletion(-)
->
-> diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_events.c b/drivers/gpu/drm/amd/amdkfd/kfd_events.c
-> index 6e32a892d56f..adc27f25af4d 100644
-> --- a/drivers/gpu/drm/amd/amdkfd/kfd_events.c
-> +++ b/drivers/gpu/drm/amd/amdkfd/kfd_events.c
-> @@ -219,13 +219,25 @@ int kfd_event_init_process(struct kfd_process *p)
->
->   static void destroy_event(struct kfd_process *p, struct kfd_event *ev)
->   {
-> -       struct kfd_event_waiter *waiter;
-> +       struct kfd_event_waiter *waiter, *tmp;
->
->          /* Wake up pending waiters. They will return failure */
->          spin_lock(&ev->lock);
->          list_for_each_entry(waiter, &ev->wq.head, wait.entry)
->                  WRITE_ONCE(waiter->event, NULL);
->          wake_up_all(&ev->wq);
-> +
-> +       /*
-> +        * A wake-up that actually wakes a task detaches its entry through
-> +        * autoremove_wake_function(), but a waiter that was already runnable
-> +        * stays on the list.  free_waiters() only unlinks a waiter while
-> +        * waiter->event is still set, so once that field has been cleared
-> +        * above nothing else will detach the remainder.  Leaving them linked
-> +        * would let a concurrent set_event(), which reaches ev through RCU,
-> +        * walk a list pointing at already freed waiters.
-> +        */
-> +       list_for_each_entry_safe(waiter, tmp, &ev->wq.head, wait.entry)
-> +               remove_wait_queue(&ev->wq, &waiter->wait);
->          spin_unlock(&ev->lock);
->
->          if (ev->type == KFD_EVENT_TYPE_SIGNAL ||
-> --
-> 2.34.1
+Signed-off-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+---
+ drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c |   1 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c | 125 ++++++++++++++++++++++++
+ drivers/gpu/drm/amd/amdgpu/amdgpu_gem.h |   2 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c |  14 +--
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.h |   7 ++
+ include/uapi/drm/amdgpu_drm.h           |  13 +++
+ 6 files changed, 155 insertions(+), 7 deletions(-)
+
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c b/drivers/gpu/drm/amd/=
+amdgpu/amdgpu_drv.c
+index 79d57659d748..c78e8c048c63 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
+@@ -3141,6 +3141,7 @@ const struct drm_ioctl_desc amdgpu_ioctls_kms[] =3D {
+        DRM_IOCTL_DEF_DRV(AMDGPU_PROC_OPTIONS, amdgpu_proc_options_ioctl, D=
+RM_AUTH|DRM_RENDER_ALLOW),
+        DRM_IOCTL_DEF_DRV(AMDGPU_UALINK_HANDLE, amdgpu_gem_ualink_handle_io=
+ctl, DRM_AUTH|DRM_RENDER_ALLOW),
+        DRM_IOCTL_DEF_DRV(AMDGPU_GEM_LIST_CONTEXTS, amdgpu_gem_list_context=
+s_ioctl, DRM_AUTH|DRM_RENDER_ALLOW),
++       DRM_IOCTL_DEF_DRV(AMDGPU_GEM_COPY_BUFFER, amdgpu_gem_copy_buffer_io=
+ctl, DRM_AUTH|DRM_RENDER_ALLOW),
+ };
+
+ static const struct drm_driver amdgpu_kms_driver =3D {
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c b/drivers/gpu/drm/amd/=
+amdgpu/amdgpu_gem.c
+index e3d3e205a4fa..7ad14bdfa292 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c
+@@ -30,6 +30,7 @@
+ #include <linux/pagemap.h>
+ #include <linux/pci.h>
+ #include <linux/dma-buf.h>
++#include <linux/dma-fence-chain.h>
+ #include <linux/dma-fence-unwrap.h>
+ #include <linux/uaccess.h>
+ #include <linux/pm_runtime.h>
+@@ -1300,6 +1301,130 @@ int amdgpu_gem_list_handles_ioctl(struct drm_device=
+ *dev, void *data,
+        return ret;
+ }
+
++/**
++ * amdgpu_gem_copy_buffer_ioctl - copy buffer object content
++ *
++ * @dev: drm device pointer
++ * @data: drm_amdgpu_gem_copy_buffer
++ * @filp: drm file pointer
++ *
++ * Returns:
++ * 0 for success, -errno for errors.
++ */
++int amdgpu_gem_copy_buffer_ioctl(struct drm_device *dev, void *data,
++                                struct drm_file *filp)
++{
++       struct amdgpu_copy_mem src_mem =3D {}, dst_mem =3D {};
++       struct drm_amdgpu_gem_copy_buffer *args =3D data;
++       struct amdgpu_device *adev =3D drm_to_adev(dev);
++       struct drm_gem_object *src_gobj, *dst_gobj;
++       struct amdgpu_bo *src_bo, *dst_bo;
++       struct dma_fence *fence =3D NULL;
++       struct dma_fence_chain *chain;
++       struct drm_syncobj *syncobj;
++       struct drm_exec exec;
++       unsigned int e;
++       u64 end;
++       int r;
++
++       if (args->mbz)
++               return -EINVAL;
++
++       if (!args->syncobj_handle || !args->timeline_point)
++               return -EINVAL;
++
++       src_gobj =3D drm_gem_object_lookup(filp, args->src_handle);
++       if (!src_gobj)
++               return -ENOENT;
++
++       dst_gobj =3D drm_gem_object_lookup(filp, args->dst_handle);
++       if (!dst_gobj) {
++               r =3D -ENOENT;
++               goto err_dst;
++       }
++
++       syncobj =3D drm_syncobj_find(filp, args->syncobj_handle);
++       if (!syncobj) {
++               r =3D -EINVAL;
++               goto err_syncobj;
++       }
++
++       chain =3D dma_fence_chain_alloc();
++       if (!chain) {
++               r =3D -ENOMEM;
++               goto err_chain;
++       }
++
++       src_bo =3D gem_to_amdgpu_bo(src_gobj);
++       dst_bo =3D gem_to_amdgpu_bo(dst_gobj);
++
++       if (check_add_overflow(args->src_offset, args->copy_size, &end) ||
++           end > amdgpu_bo_size(src_bo)) {
++               r =3D -E2BIG;
++               goto err_sizes;
++       }
++
++       if (check_add_overflow(args->dst_offset, args->copy_size, &end) ||
++           end > amdgpu_bo_size(dst_bo)) {
++               r =3D -E2BIG;
++               goto err_sizes;
++       }
++
++       drm_exec_init(&exec, DRM_EXEC_INTERRUPTIBLE_WAIT, 0);
++
++       drm_exec_until_all_locked(&exec) {
++               r =3D drm_exec_prepare_obj(&exec, &src_bo->tbo.base, 1);
++               drm_exec_retry_on_contention(&exec);
++               if (r)
++                       goto err_unlock;
++
++               r =3D drm_exec_prepare_obj(&exec, &dst_bo->tbo.base, 1);
++               drm_exec_retry_on_contention(&exec);
++               if (r)
++                       goto err_unlock;
++       }
++
++       src_mem.bo =3D &src_bo->tbo;
++       src_mem.mem =3D src_bo->tbo.resource;
++       src_mem.offset =3D args->src_offset;
++       dst_mem.bo =3D &dst_bo->tbo;
++       dst_mem.mem =3D dst_bo->tbo.resource;
++       dst_mem.offset =3D args->dst_offset;
++
++       e =3D atomic_inc_return(&adev->mman.next_move_entity) %
++                             adev->mman.num_move_entities;
++
++       r =3D amdgpu_ttm_copy_mem_to_mem(adev, &adev->mman.move_entities[e]=
+,
++                                      &src_mem, &dst_mem,
++                                      args->copy_size,
++                                      amdgpu_bo_encrypted(src_bo),
++                                      dst_bo->tbo.base.resv, &fence);
++       if (r) {
++               goto err_unlock;
++       } else if (!fence) {
++               r =3D -ENXIO;
++               goto err_unlock;
++       }
++
++       dma_resv_add_fence(src_bo->tbo.base.resv, fence, DMA_RESV_USAGE_BOO=
+KKEEP);
++       dma_resv_add_fence(dst_bo->tbo.base.resv, fence, DMA_RESV_USAGE_BOO=
+KKEEP);
++       drm_syncobj_add_point(syncobj, chain, fence, args->timeline_point);
++       dma_fence_put(fence);
++
++err_unlock:
++       drm_exec_fini(&exec);
++err_sizes:
++       if (r)
++               dma_fence_chain_free(chain);
++err_chain:
++       drm_syncobj_put(syncobj);
++err_syncobj:
++       drm_gem_object_put(dst_gobj);
++err_dst:
++       drm_gem_object_put(src_gobj);
++       return r;
++}
++
+ static unsigned int amdgpu_gem_align_pitch(struct amdgpu_device *adev,
+                                           unsigned int width,
+                                           unsigned int cpp,
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.h b/drivers/gpu/drm/amd/=
+amdgpu/amdgpu_gem.h
+index 0e17d9fc665f..64529680fdad 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.h
+@@ -71,6 +71,8 @@ int amdgpu_gem_list_handles_ioctl(struct drm_device *dev,=
+ void *data,
+                                  struct drm_file *filp);
+ int amdgpu_gem_list_contexts_ioctl(struct drm_device *dev, void *data,
+                                   struct drm_file *filp);
++int amdgpu_gem_copy_buffer_ioctl(struct drm_device *dev, void *data,
++                                struct drm_file *filp);
+
+ int amdgpu_gem_metadata_ioctl(struct drm_device *dev, void *data,
+                                struct drm_file *filp);
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c b/drivers/gpu/drm/amd/=
+amdgpu/amdgpu_ttm.c
+index c1b972258e93..0254a006e2f1 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
+@@ -308,13 +308,13 @@ static int amdgpu_ttm_map_buffer(struct amdgpu_ttm_bu=
+ffer_entity *entity,
+  *
+  */
+ __attribute__((nonnull))
+-static int amdgpu_ttm_copy_mem_to_mem(struct amdgpu_device *adev,
+-                                     struct amdgpu_ttm_buffer_entity *enti=
+ty,
+-                                     const struct amdgpu_copy_mem *src,
+-                                     const struct amdgpu_copy_mem *dst,
+-                                     uint64_t size, bool tmz,
+-                                     struct dma_resv *resv,
+-                                     struct dma_fence **f)
++int amdgpu_ttm_copy_mem_to_mem(struct amdgpu_device *adev,
++                              struct amdgpu_ttm_buffer_entity *entity,
++                              const struct amdgpu_copy_mem *src,
++                              const struct amdgpu_copy_mem *dst,
++                              uint64_t size, bool tmz,
++                              struct dma_resv *resv,
++                              struct dma_fence **f)
+ {
+        struct amdgpu_res_cursor src_mm, dst_mm;
+        struct dma_fence *fence =3D NULL;
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.h b/drivers/gpu/drm/amd/=
+amdgpu/amdgpu_ttm.h
+index 6967b5a06d20..0bdf28a00398 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.h
+@@ -276,4 +276,11 @@ void amdgpu_ttm_mmio_remap_free_sgt(struct device *dev=
+,
+                                    enum dma_data_direction dir,
+                                    struct sg_table *sgt);
+
++int amdgpu_ttm_copy_mem_to_mem(struct amdgpu_device *adev,
++                              struct amdgpu_ttm_buffer_entity *entity,
++                              const struct amdgpu_copy_mem *src,
++                              const struct amdgpu_copy_mem *dst,
++                              uint64_t size, bool tmz,
++                              struct dma_resv *resv,
++                              struct dma_fence **f);
+ #endif
+diff --git a/include/uapi/drm/amdgpu_drm.h b/include/uapi/drm/amdgpu_drm.h
+index ac0e7811c389..8de748f37e2f 100644
+--- a/include/uapi/drm/amdgpu_drm.h
++++ b/include/uapi/drm/amdgpu_drm.h
+@@ -61,6 +61,7 @@ extern "C" {
+ #define DRM_AMDGPU_PROC_OPTIONS                0x1A
+ #define DRM_AMDGPU_UALINK_HANDLE       0x1B
+ #define DRM_AMDGPU_GEM_LIST_CONTEXTS   0x1C
++#define DRM_AMDGPU_GEM_COPY_BUFFER     0x1D
+
+ #define DRM_IOCTL_AMDGPU_GEM_CREATE    DRM_IOWR(DRM_COMMAND_BASE + DRM_AMD=
+GPU_GEM_CREATE, union drm_amdgpu_gem_create)
+ #define DRM_IOCTL_AMDGPU_GEM_MMAP      DRM_IOWR(DRM_COMMAND_BASE + DRM_AMD=
+GPU_GEM_MMAP, union drm_amdgpu_gem_mmap)
+@@ -85,6 +86,7 @@ extern "C" {
+ #define DRM_IOCTL_AMDGPU_PROC_OPTIONS  DRM_IOWR(DRM_COMMAND_BASE + DRM_AMD=
+GPU_PROC_OPTIONS, struct drm_amdgpu_proc_options)
+ #define DRM_IOCTL_AMDGPU_UALINK_HANDLE DRM_IOWR(DRM_COMMAND_BASE + DRM_AMD=
+GPU_UALINK_HANDLE, union drm_amdgpu_ualink_handle)
+ #define DRM_IOCTL_AMDGPU_GEM_LIST_CONTEXTS DRM_IOWR(DRM_COMMAND_BASE + DRM=
+_AMDGPU_GEM_LIST_CONTEXTS, struct drm_amdgpu_gem_list_contexts)
++#define DRM_IOCTL_AMDGPU_GEM_COPY_BUFFER DRM_IOWR(DRM_COMMAND_BASE + DRM_A=
+MDGPU_GEM_COPY_BUFFER, struct drm_amdgpu_gem_copy_buffer)
+
+ /**
+  * DOC: memory domains
+@@ -216,6 +218,17 @@ union drm_amdgpu_gem_create {
+        struct drm_amdgpu_gem_create_out        out;
+ };
+
++struct drm_amdgpu_gem_copy_buffer {
++       __u32   src_handle;
++       __u32   dst_handle;
++       __u64   src_offset;
++       __u64   dst_offset;
++       __u64   copy_size;
++       __u32   syncobj_handle;
++       __u32   mbz;
++       __u64   timeline_point;
++};
++
+ /** Opcode to create new residency list.  */
+ #define AMDGPU_BO_LIST_OP_CREATE       0
+ /** Opcode to destroy previously created residency list */
+--
+2.56.0
+
