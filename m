@@ -2,43 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0571C606A31A
-	for <amd-gfx@archiver.kernel.org>; Wed,  2 Dec 2026 09:51:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF6B7606A31A
+	for <amd-gfx@archiver.kernel.org>; Wed,  2 Dec 2026 09:51:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=00gNq2dx
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=lTeEgS/k
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8F2D9112052;
-	Wed,  2 Dec 2026 09:51:11 +0000 (UTC)
-Received: from CH5PR02CU005.outbound.protection.outlook.com
- (mail-northcentralusazon11012000.outbound.protection.outlook.com
- [40.107.200.0])
- by gabe.freedesktop.org (Postfix) with ESMTPS id ADB1C11204A
- for <amd-gfx@lists.freedesktop.org>; Wed,  2 Dec 2026 09:50:56 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 803D2112054;
+	Wed,  2 Dec 2026 09:51:20 +0000 (UTC)
+Received: from BL2PR02CU003.outbound.protection.outlook.com
+ (mail-eastusazon11011062.outbound.protection.outlook.com [52.101.52.62])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8161211205A
+ for <amd-gfx@lists.freedesktop.org>; Wed,  2 Dec 2026 09:51:13 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=mOwcq4gewGl0an/7lXU2MUP9kraonC/dSnIZzm90DyxeVlfIJfUZb/5GD2nxwseu5p6M312RPm5l89d+oKtI26FaDpT3kQGOQ/MMk0dKQRAEX/EXjoH9WL66ycWGcvwlHDKnaECYzEjGmL23DtizRfe2HE/QrWWw57yP91VXdI3X8obntWoflRqeWEJd4Y5xUbgPYpVkKK8H4tl8aJaAdahwJoMGKAIjcFFXvhHQQ4hAXZPTSQBW2wFNUdhDUPV2IUCrtJmADag+GoudtJhBMVXdyUm6Dd0l8A1tP/SUw9TW+B7L00t4yWk0B9Caf+YcgM9evkaAYCVQEYN6ecNL5A==
+ b=uQemABOXQTCqh3mt9qmNmMaFlVBxxX8w9FWXoVijVcSFl/Yo0OA8SkTmDguIR48HQBle51cXeicI/Cd2bJQL1Un88SyOkfn6oLYA71iesp1vNuTYKzZJMvBB2evoSMKfWvdtkrs/7UEF6o/M8/Ohq+8EB+y/mcdkbVRYKf4XTjhaKn1Gvz7RiPVbk9cvjvOo6alWCtkMYyB5Pp+0JXPL8nCcjW1RZF9dWufdOxicBxhdJLTJCmDeRot4y+LJFl2SM5C93TQmYVQT5zs/2gSSiLZtjRasZ3jTGkzQtIgT61RFDgOEo2IuiONu+N/mS20ct4j7YnPaygPR5PrYQvR/uA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=/1bocL6i/WPgtCr8KTsMO2hgxK3kGMEEONQAFc4JHG8=;
- b=RgpfXP9cxmoluS9GU0WsfdC2IqNZ8SErjnkXwL3Rw4d3ejQSEUawSzEokqvvsmRVr2H7dyk5np7TAAzqelkvTZz//TRM6Bi3PdYzsLtrt2Ghwc63GjCCKhoPFqVJu8oyWPA6FjgTC9Jo7LmJaYMkE4LZoDJpiJT++GMP6TvGUkBW1+BWfS6t7raTrvnpkr1zEWnv/ODCjSQwpNLi4Hn8LEBx1HkO0l/jxBCSgmBMBPj3XTbvF62PUc75Uf2WR8vu8g4zQcrIde35Alj/Mo4CLygUM4kGVVB5B5k4W0nRu7inEqBsgvzn8lLB/TtSBxDCOm+E/j4fgsLvKwqH8IHNxQ==
+ bh=I8tOAyuaSWhLTqF+UmYrpowIwaRXlkFmWOE5QJ72qpk=;
+ b=FrhI5TYKlQbxcJ1wexZCjbcXrYKHGsr4DhAz4GOZaA/YEu/WmLyD95eBWLfNYyI4ZUqLBaLvoQWK7yhtrftgzFfKOowrQaptrHAehJLpztvV+4g90OOkYWNBEumF84bvWbE3c8BL7XJ9PGmD2PmwcDCYsEaCN9Ofec0R9iU417SRh/Vvl8ama1sFZasTbOnMUObXvsdDAov+eA3qsgCnq41ZbBdoSbdJpzeo+nicMkTZafiYwGZL0F5iVXhyFgAq026C3Hjqu5ybZZa73PY0ciEgYjuNvXeeyhrkAm53xiVOQKVsi1DDzUq0pnUHZ55Pu4EPRyo8QZzg6BRujR+iMg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=/1bocL6i/WPgtCr8KTsMO2hgxK3kGMEEONQAFc4JHG8=;
- b=00gNq2dxKXnZxsT1h0w2v9GaIpt2l9IZ9mcjUwU0ugOGxQyEvYf4jVH90hkmtQLQ4gR79eNQdLuwNZBv/wFJ3N5RZggMXIkMsMSiZQXWf8cyWMV4e9HwR27uBcE3ltV5sobs0cEruWrraNqRc1hJ97N9pzR15ziZj21BWGax0uQ=
-Received: from SJ0PR03CA0349.namprd03.prod.outlook.com (2603:10b6:a03:39c::24)
- by DM4PR12MB7672.namprd12.prod.outlook.com (2603:10b6:8:103::18) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 09:50:53 +0000
+ bh=I8tOAyuaSWhLTqF+UmYrpowIwaRXlkFmWOE5QJ72qpk=;
+ b=lTeEgS/kCbPWWHkCZ5e5wwS/Ss1zC+HKmTnVdIjIStVblAmRy2HZTPDyMMnLlrPR2lNevuAaeVYU149acbbLjuqBwgGUGVGhLBHxQ85euS0W45A4FYYyNsV6Q22XTJt43iqWeXtaN+Vy/9aDHjoXF3pnq3+8zIu0PozOiqXs+v4=
+Received: from SJ0PR03CA0348.namprd03.prod.outlook.com (2603:10b6:a03:39c::23)
+ by IA0PPFFEC453979.namprd12.prod.outlook.com
+ (2603:10b6:20f:fc04::beb) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.639.10; Wed, 2 Dec
+ 2026 09:51:00 +0000
 Received: from MW3PEPF00001659.namprd21.prod.outlook.com
- (2603:10b6:a03:39c:cafe::49) by SJ0PR03CA0349.outlook.office365.com
- (2603:10b6:a03:39c::24) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.11 via Frontend Transport; Wed, 2
- Dec 2026 09:50:52 +0000
+ (2603:10b6:a03:39c:cafe::16) by SJ0PR03CA0348.outlook.office365.com
+ (2603:10b6:a03:39c::23) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Wed, 2
+ Dec 2026 09:51:00 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com;
  dkim=none (message not signed)
@@ -49,57 +48,61 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
 Received: from satlexmb07.amd.com (165.204.84.17) by
  MW3PEPF00001659.mail.protection.outlook.com (10.167.249.203) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.2 via Frontend Transport; Wed, 2 Dec 2026 09:50:52 +0000
-Received: from satlexmb10.amd.com (10.181.42.219) by satlexmb07.amd.com
+ 15.21.709.2 via Frontend Transport; Wed, 2 Dec 2026 09:50:59 +0000
+Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb07.amd.com
  (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 2 Dec
- 2026 03:50:51 -0600
-Received: from satlexmb07.amd.com (10.181.42.216) by satlexmb10.amd.com
- (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 2 Dec
- 2026 03:50:51 -0600
-Received: from JesseDEV.amd.com (10.180.168.240) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Wed, 2 Dec 2026 03:50:50 -0600
-From: Jesse Zhang <Jesse.Zhang@amd.com>
-To: <amd-gfx@lists.freedesktop.org>
-CC: <Alexander.Deucher@amd.com>, Christian Koenig <christian.koenig@amd.com>, 
- Srinivasan Shanmugam <srinivasan.shanmugam@amd.com>
-Subject: [PATCH v3 13/14] drm/amdgpu: Wait for USERQ destructors on close
-Date: Wed, 2 Dec 2026 17:49:01 +0800
-Message-ID: <20261202095013.4175988-14-Jesse.Zhang@amd.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261202095013.4175988-1-Jesse.Zhang@amd.com>
-References: <20261202095013.4175988-1-Jesse.Zhang@amd.com>
+ 2026 03:50:58 -0600
+Received: from junhua-NucBox-EVO-X2.amd.com (10.180.168.240) by
+ satlexmb08.amd.com (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57
+ via Frontend Transport; Wed, 2 Dec 2026 03:50:55 -0600
+From: Junhua Shen <Junhua.Shen@amd.com>
+To: Felix Kuehling <felix.kuehling@amd.com>, ?utf-8?q?Christian_K=C3=B6nig?=
+ <christian.koenig@amd.com>
+CC: <amd-gfx@lists.freedesktop.org>, Philip Yang <Philip.Yang@amd.com>, "Alex
+ Deucher" <alexander.deucher@amd.com>, Chris Freehill
+ <Chris.Freehill@amd.com>, Kent Russell <Kent.Russell@amd.com>, Maneesh Gupta
+ <Maneesh.Gupta@amd.com>, Denny Iriawan <Denny.Iriawan@amd.com>, David Yat Sin
+ <David.YatSin@amd.com>, Huang Rui <ray.huang@amd.com>, Jenny Liu
+ <Jenny-Jing.Liu@amd.com>, "Zhu Lingshan" <lingshan.zhu@amd.com>, Honglei
+ Huang <honglei1.huang@amd.com>, "Yiru Ma" <yiru.ma@amd.com>
+Subject: Re: [PATCH] drm/amdkfd: add in-place userptr write access upgrade
+Date: Wed, 2 Dec 2026 17:50:40 +0800
+Message-ID: <20261202095040.94859-1-Junhua.Shen@amd.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <6e6abe45-b6d6-4647-8de2-3401800c5f30@amd.com>
+References: <20261201112332.44784-1-Junhua.Shen@amd.com>
+ <98d1d9f9-7e34-4d53-b419-7ef534093d1c@amd.com>
+ <6e6abe45-b6d6-4647-8de2-3401800c5f30@amd.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MW3PEPF00001659:EE_|DM4PR12MB7672:EE_
-X-MS-Office365-Filtering-Correlation-Id: 50dac2ae-f483-44d1-42b8-08df5059c0c0
+X-MS-TrafficTypeDiagnostic: MW3PEPF00001659:EE_|IA0PPFFEC453979:EE_
+X-MS-Office365-Filtering-Correlation-Id: be45cac1-afe5-431a-a7cb-08df5059c538
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|82310400026|36860700016|23010399003|1800799024|376014|11063799006|261009223027099003|18002099003|22082099003|10067099003|56012099006|261026140227099003|261028144727099003|261022075727099003|261022105027099003|261021121427099003|261021123027099003|261102123227099003;
-X-Microsoft-Antispam-Message-Info: NjCgN2mcGDKy0Uy06Z65ExHjxunKOjfOphnv7dsLIoRt9fWHjfGavgXf3hbjWOIBbuqiTqEj2zWrU7a201bWjh6CGGCR+syim8J0FsEAFJZsjpw6hQFotfLWrAwJsmRpUoWPFyXXVO+ISOo8I6Pn2J9SXZcJ0jqAqoNSkehmWqTiEqp8Y61QtQCamQdG85lbTXuPj+guuF6OZvTMlG/JnZIz5DgMwu6nLqPWJkfQXcTqKbWuNTByMNGPU+vpiXEFh3YJ734CFwwxchRb6bGJYvilnQGeH3w1zj5VyO1iDVS7DyObGu9/8x8mxGcPlCsJFCGFqWyGphZ7jCWRJkIx7/znEDMirYACUBTNULhVc5uB7YyGqZVrLZrPysrVA/YHIR9/Pl3ifmmGQq8ebWCv10LU83ybIywXsDM04hKKY5Jekq/JOxRJlcbvutoocY0TtNhsJ+BNN9YXEp+fdKIl6k+2FeMCQ9/mRy+QfCOHYiJvAmW4KgXOzIjJmNqR//X9XT9zL2ecdlzzEB4uRxOGUT8inGeXYw7Fa0p6dop2uauBhJjJFHcr2P5N7fMnPOIwG+Di5rzgLPKVvThKz08LRoM4RW2bhJBmiCG2MQci7KfH+u7r9oq4eBH4J3U8HFFGfqs+FPYnc8hYmwJ/ICPnltiOi4TKO0v/r5rhhbOIpA2BUCzswe86NB0T5RmsalCdlx2t1iDHZVmjAo3RAFjuZA==
+ ARA:13230040|376014|36860700016|23010399003|1800799024|82310400026|261009223327099003|261026140227099003|11063799006|10067099003|261021123027099003|261022105027099003|4143699003|261028144727099003|56012099006|5023799004|261026121527099003|261102123227099003|261009221727099003|261009220027099003|261009221227099003|261021121427099003|261022075727099003|261009223027099003|22082099003|18002099003|13003099007|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info: koibLe3FymBZRDRl7ZX5yacYfdKhpvdzH8afOxOHeEvdRqgy/Nf9t0ltH7iE+k2UwuPmGlVpcMJG17iktT8p95Te3vwmwRZ6+RUrSrHriAcA0AELhPe+FxYJPzsJjK2w2SPuPkCh9uY5zfpaL9tx8aPuaboiefhYwEqtYsGKIlv54hyeJWr1M8NUh5aT9BfoNLGOPBUA627NqoZT9IkkLgTKOim79MwK22h70U6YO+W4xTm2/lIJMq69G2/pa8CxNhK3WE3W7FCqfTVsy+LfGHAdSZ0Do8F0qYVSHgPoDypGeKtDzI/0bjUl+kNjg/VyQFyAMMDUMz5PNBWA0JTd5Bl0EJMqvVvx0TG+2G9cl7Z+RgPTqV8qpkoOEjSBv7rUoXg7Edsium6q9WXXT8mY6Jhcpp/41o6UiD3BXfBa4WCwdzUUiqkW3ACMdPbf5SXiWrCLoIvaLf7uKgqtamTjXA6wCmfr6KraGtLmQKVIquhfJzcSl3QssjEJLXA1AybI+xq4wVOW502MHXivWG+UNPloKpUfSgd0WFN1TAeXxkvd17Q5Z6M2it2+VGEI7gadrQI/zaGu0Ud2RdE3Jx6yRu4d9CU4mqXvHO/cYJCRNj8dFet58YHix7DHu9ZnbGmcoeiuXM66WO0Q3V03iBOnkWElAiy4WSzJ0TVposNDWuo=
 X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:satlexmb07.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(82310400026)(36860700016)(23010399003)(1800799024)(376014)(11063799006)(261009223027099003)(18002099003)(22082099003)(10067099003)(56012099006)(261026140227099003)(261028144727099003)(261022075727099003)(261022105027099003)(261021121427099003)(261021123027099003)(261102123227099003);
+ SFS:(13230040)(376014)(36860700016)(23010399003)(1800799024)(82310400026)(261009223327099003)(261026140227099003)(11063799006)(10067099003)(261021123027099003)(261022105027099003)(4143699003)(261028144727099003)(56012099006)(5023799004)(261026121527099003)(261102123227099003)(261009221727099003)(261009220027099003)(261009221227099003)(261021121427099003)(261022075727099003)(261009223027099003)(22082099003)(18002099003)(13003099007)(6133799003)(3023799007);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: cgFxf88A+DR9B9kvg65P14uPg+ln7GBqOzFq92v0vgbFgP6d+frFPjdgvfHEvdr3OTMOSge2npiNYCj7R98LouOo9fHxekwxzk4iQ+pRpcKSs31CG13MLPTsEVOLpkcEMxvdIDEUyjkOErk0dXwkUV1E6+lMq184fFGNIbeHEf9us/quXE2YSCaryaV1A44xlPM8JTbJ8Kt8q46bmbmcbGGingSNbPFEhaeIRKIbqfKJhi+Ar8avR8X4tX0LEeOKc8M+EZcIKwqOensYKW9p/OtHIQ92Llr+F13aPFckTygTVmOL0tG2nJBBanq6CNcGg7QE86kn3/9YPiId+Vl0YbFX6Zpo+Abh+9qrn3b/+htdDs75vrfh+BpXG9sytBlwI8+9eyz/z2HhbgYo1GjyXcfmGYXvCvGjgXobz2ovKBHCKeN+2S061IaLQY5kHbZT
+X-MS-Exchange-AntiSpam-MessageData-0: Nm+ht07J+FXISsC+gkT8p+sRw7HTLu+LbAWyoCr0V3x4zjpMvmu+TreCCKUOl/6mVzGKt5rBb+ks5CBSCRCljaXRUJPVz6LScvUBMwSisGRZ5Mt9nQTi6nYna6JaQvP54lUSWnHF4OABurW2bs+x/R2n+HC1MY2y4pfMoswMHBjLFB0ExWoqOjTrXG8lPLDAFT8NQkbLjqMz5WnTy2LxewzkjEqtp1h18ADz/xE8MPVRNmhcQuEA3GlGIWMIglR0+veSW0TAMBai1vwA5Lv7NasplIrntAS4ggN+2b9q+eEaA1wKIZ/BzKeZqku+6SXiLZxiyugX4NWdIKV81JwpZ+wMzTA51lD0y9hzXuLfKclRN4S6wt2ezYvwQ2fv3ZstD1mU3W4lWw7o2AwzrhIbnmvjz5gclSChZqkQEQc+WepnORq+S4b0GQ3RsNrKdjp6
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 09:50:52.4701 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 50dac2ae-f483-44d1-42b8-08df5059c0c0
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 09:50:59.9704 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: be45cac1-afe5-431a-a7cb-08df5059c538
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
  Helo=[satlexmb07.amd.com]
 X-MS-Exchange-CrossTenant-AuthSource: MW3PEPF00001659.namprd21.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR12MB7672
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA0PPFFEC453979
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -110,109 +113,531 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-23.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,PP_MIME_FAKE_ASCII_TEXT,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Srinivasan Shanmugam <srinivasan.shanmugam@amd.com>
+On Tue, 01 Dec 2026 14:04:02 -0500, Felix Kuehling <felix.kuehling@amd.com> wrote:
+>
+> On 2026-12-01 09:16, Christian König wrote:
+>> On 12/1/26 12:23, Junhua Shen wrote:
+>>> Userptr BOs can be registered read-only so that pinning host memory for
+>>> device access does not request write permission, which would, for
+>>> example, break the copy-on-write sharing of a private file mapping.
+>>> When the same host range later needs write access, the only option today
+>>> is to unregister and re-register it, which recreates the BO and can move
+>>> its GPU virtual address.
+>>>
+>>> Add AMDKFD_IOC_UPGRADE_USERPTR_WRITABLE to upgrade an existing read-only
+>>> userptr BO to read/write in place, without changing its VA or recreating
+>>> the BO. On failure the BO keeps its original read-only state.
+>> Yeah that is clearly not somethign we can do.
+>>
+>>> Signed-off-by: Junhua Shen <Junhua.Shen@amd.com>
+>>> ---
+>>> Background:
+>>> In ROCm rocm-systems PR #15545 [1], the runtime changes host-to-device
+>>> source pins from writable to read-only. Previously, those writable pins
+>>> requested write permission even though the device only reads the buffer.
+>>> On a MAP_PRIVATE file mapping, e.g. mmapped model weights, this breaks
+>>> copy-on-write: every page is copied into anonymous memory, and for
+>>> userptr the resulting MMU notifier evicts the process queues, repeatedly
+>>> during a single model load.
+>>>
+>>> These read-only pins will be made internally by the runtime and avoid
+>>> the COW copies, their memory overhead and the resulting queue evictions.
+>>> However, the same host range can concurrently be registered writable by
+>>> another user, such as hipHostRegister() or a device-to-host staging pin.
+>> That is an illegal operation and needs to be rejected somehow.
+>>
+>>> User space shares one BO per range and reference-counts it. With SVM, a
+>>> writable request just clears GPU_RO on the existing range. With
+>>> userptr, the read-only BO can only be freed and re-allocated, which
+>>> recreates the BO and can move its GPU VA while other registrants still
+>>> use it, so user space has to fail the writable request. This ioctl lets
+>>> userptr behave like SVM.
+>> That this doesn't work is perfectly intentional behavior, mappings must be made either readonly or read/write but not mixed by the application.
+>>
+>> I think we rather need to fix the SVM side to return an error when a read-only range is made read-write without unmapping it in between.
+>
+> AFAICT this has nothing to do with SVM. This is about the legacy userptr 
+> API. ROCr shouldn't even use this on GPU+kernel combinations that 
+> support SVM. Therefore I strongly suspect that this kind of hack isn't 
+> needed in the upstream driver in the first place.
+>
+>
+>>
+>> So clear NAK from my side to this approach here.
+>
+> I agree.
+>
+Thanks Christian and Felix.
 
-A reset can retain a queue reference after file close removes the queue
-from the per-file xarray. Its final put could then run the destructor
-after the queue manager and fpriv have been freed.
+Understood, I will focus on SVM path instead.
 
-Track a lifetime reference for each created queue. During file close,
-wait for all queue destructors to finish before destroying the manager.
+Regards,
+Junhua
 
-Signed-off-by: Srinivasan Shanmugam <srinivasan.shanmugam@amd.com>
----
- drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c | 17 ++++++++++++++++-
- drivers/gpu/drm/amd/amdgpu/amdgpu_userq.h |  7 ++++++-
- 2 files changed, 22 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
-index c0be9ae8946f..d214ba2c35a3 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
-@@ -773,6 +773,9 @@ static void amdgpu_userq_kref_destroy(struct kref *kref)
- 	r = amdgpu_userq_destroy(uq_mgr, queue);
- 	if (r)
- 		drm_file_err(uq_mgr->file, "Failed to destroy usermode queue %d\n", r);
-+
-+	if (atomic_dec_and_test(&uq_mgr->queue_lifetime_refs))
-+		complete_all(&uq_mgr->queues_gone);
- }
- 
- struct amdgpu_usermode_queue *amdgpu_userq_get(struct amdgpu_userq_mgr *uq_mgr, u32 qid)
-@@ -1042,6 +1045,7 @@ amdgpu_userq_create(struct drm_file *filp, union drm_amdgpu_userq *args)
- 	}
- 
- 	atomic_inc(&uq_mgr->userq_count[queue->queue_type]);
-+	atomic_inc(&uq_mgr->queue_lifetime_refs);
- 	mutex_unlock(&uq_mgr->userq_mutex);
- 
- 	r = xa_alloc(&uq_mgr->userq_xa, &qid, queue,
-@@ -1759,7 +1763,8 @@ amdgpu_userq_evict(struct amdgpu_userq_mgr *uq_mgr)
- 	amdgpu_userq_evict_all(uq_mgr);
- }
- 
--int amdgpu_userq_mgr_init(struct amdgpu_userq_mgr *userq_mgr, struct drm_file *file_priv,
-+int amdgpu_userq_mgr_init(struct amdgpu_userq_mgr *userq_mgr,
-+			  struct drm_file *file_priv,
- 			  struct amdgpu_device *adev)
- {
- 	mutex_init(&userq_mgr->userq_mutex);
-@@ -1768,6 +1773,8 @@ int amdgpu_userq_mgr_init(struct amdgpu_userq_mgr *userq_mgr, struct drm_file *f
- 	userq_mgr->file = file_priv;
- 	userq_mgr->proc_ctx_allocated = false;
- 	mutex_init(&userq_mgr->proc_ctx_lock);
-+	atomic_set(&userq_mgr->queue_lifetime_refs, 1);
-+	init_completion(&userq_mgr->queues_gone);
- 
- 	INIT_DELAYED_WORK(&userq_mgr->resume_work, amdgpu_userq_restore_worker);
- 	INIT_WORK(&userq_mgr->reset_work, amdgpu_userq_mgr_reset_work);
-@@ -1815,6 +1822,14 @@ void amdgpu_userq_mgr_fini(struct amdgpu_userq_mgr *userq_mgr)
- 		amdgpu_userq_put(queue);
- 	}
- 
-+	/*
-+	 * Reset may still hold a queue after its xarray entry is removed.
-+	 * Keep the manager alive until the final destructor completes.
-+	 */
-+	if (atomic_dec_and_test(&userq_mgr->queue_lifetime_refs))
-+		complete_all(&userq_mgr->queues_gone);
-+	wait_for_completion(&userq_mgr->queues_gone);
-+
- 	xa_destroy(&userq_mgr->userq_xa);
- 
- 	/*
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.h
-index 7d1bf3a6a07f..0f89e59f7002 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.h
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.h
-@@ -24,6 +24,9 @@
- 
- #ifndef AMDGPU_USERQ_H_
- #define AMDGPU_USERQ_H_
-+
-+#include <linux/completion.h>
-+
- #include "amdgpu_eviction_fence.h"
- 
- #define AMDGPU_MAX_USERQ_COUNT 512
-@@ -160,7 +163,9 @@ struct amdgpu_userq_mgr {
- 	 * Reset work which is used when eviction fails.
- 	 */
- 	struct work_struct		reset_work;
--	atomic_t                        userq_count[AMDGPU_RING_TYPE_MAX];
-+	atomic_t			userq_count[AMDGPU_RING_TYPE_MAX];
-+	atomic_t			queue_lifetime_refs;
-+	struct completion		queues_gone;
- };
- 
- struct amdgpu_db_info {
--- 
-2.50.1
-
+> Regards,
+>    Felix
+>
+>
+>>
+>> Regards,
+>> Christian.
+>>
+>>> This builds on the read-only userptr registration series:
+>>> https://lore.kernel.org/all/20261117042051.768201-1-Junhua.Shen@amd.com/
+>>> Without it no KFD userptr is registered read-only and this ioctl is a no-op.
+>>>
+>>> Upgrade flow:
+>>> - Reject non-writable or unmapped VMAs up front, before touching queues.
+>>> - Evict the process queues, unmap the BO on every GPU where it is mapped,
+>>>    sync, flush TLBs and drop peer DMA mappings (still DMA_TO_DEVICE).
+>>> - Re-fault the pages for write, unbind the old read-only GTT binding and
+>>>    rebind with DMA_BIDIRECTIONAL, then publish WRITABLE and refresh the
+>>>    cached attachment PTE flags.
+>>> - Remap on the same GPUs, sync, flush TLBs and restore the queues.
+>>> On any failure the BO keeps its read-only state and its original mappings
+>>> are restored. -EAGAIN is propagated and retried by libhsakmt.
+>>>
+>>> User space and tests (ROCm rocm-systems [1]):
+>>> - libhsakmt: use the ioctl when a read-only registered range is
+>>>    re-registered writable (fmm.c).
+>>> - kfdtest: KFDMemoryTest.MemoryRegisterReadOnly and
+>>>    MemoryRegisterUserPtrUpgrade{,Unmapped,ProtReadFail,CowZeroPage,
+>>>    RemapAfterUnmap,ActiveQueue,MultiGPU}.
+>>>
+>>> [1] https://github.com/ROCm/rocm-systems/pull/15545
+>>>
+>>> Tested on gfx1151 (single GPU): all of the above pass with HSA_USE_SVM=0;
+>>> MultiGPU is skipped on single-GPU systems, so the multi-GPU path has not
+>>> been exercised on hardware.
+>>>
+>>>   drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.h    |   3 +
+>>>   .../gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c  | 200 ++++++++++++++++++
+>>>   drivers/gpu/drm/amd/amdkfd/kfd_chardev.c      | 130 ++++++++++++
+>>>   include/uapi/linux/kfd_ioctl.h                |  17 +-
+>>>   4 files changed, 348 insertions(+), 2 deletions(-)
+>>>
+>>> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.h
+>>> index 74dc307e5140..f1b899c18505 100644
+>>> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.h
+>>> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.h
+>>> @@ -337,6 +337,9 @@ int amdgpu_amdkfd_gpuvm_map_memory_to_gpu(struct amdgpu_device *adev,
+>>>   					  struct kgd_mem *mem, void *drm_priv);
+>>>   int amdgpu_amdkfd_gpuvm_unmap_memory_from_gpu(
+>>>   		struct amdgpu_device *adev, struct kgd_mem *mem, void *drm_priv);
+>>> +int amdgpu_amdkfd_gpuvm_check_userptr_writable(struct kgd_mem *mem);
+>>> +int amdgpu_amdkfd_gpuvm_upgrade_userptr_writable(struct amdgpu_device *adev,
+>>> +						 struct kgd_mem *mem);
+>>>   int amdgpu_amdkfd_gpuvm_dmaunmap_mem(struct kgd_mem *mem, void *drm_priv);
+>>>   int amdgpu_amdkfd_gpuvm_sync_memory(
+>>>   		struct amdgpu_device *adev, struct kgd_mem *mem, bool intr);
+>>> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c
+>>> index 342a7cefaacd..51de1ba19d60 100644
+>>> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c
+>>> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c
+>>> @@ -1937,6 +1937,206 @@ int amdgpu_amdkfd_gpuvm_alloc_memory_of_gpu(
+>>>   	return ret;
+>>>   }
+>>>   
+>>> +/**
+>>> + * amdgpu_amdkfd_gpuvm_check_userptr_writable - Fast pre-check that all VMAs
+>>> + * backing a userptr BO are currently mapped and writable.
+>>> + * @mem: KFD userptr BO to check
+>>> + *
+>>> + * Allows callers to reject non-writable (e.g. PROT_READ) or unmapped ranges
+>>> + * before evicting user queues and tearing down GPU mappings.
+>>> + *
+>>> + * Return: 0 if the whole range is writable, -EPERM if a VMA is not writable,
+>>> + * -EFAULT if part of the range is unmapped, or another negative error code.
+>>> + */
+>>> +int amdgpu_amdkfd_gpuvm_check_userptr_writable(struct kgd_mem *mem)
+>>> +{
+>>> +	struct amdgpu_bo *bo = mem->bo;
+>>> +	struct vm_area_struct *vma;
+>>> +	struct mm_struct *mm;
+>>> +	unsigned long start, end, addr;
+>>> +	u64 user_addr = 0;
+>>> +	int ret;
+>>> +
+>>> +	if (!bo || !amdgpu_ttm_tt_is_userptr(bo->tbo.ttm))
+>>> +		return -EINVAL;
+>>> +
+>>> +	ret = amdgpu_ttm_tt_get_userptr(&bo->tbo, &user_addr);
+>>> +	if (ret)
+>>> +		return ret;
+>>> +
+>>> +	mm = bo->notifier.mm;
+>>> +	if (unlikely(!mm))
+>>> +		return -EFAULT;
+>>> +
+>>> +	if (!mmget_not_zero(mm))
+>>> +		return -ESRCH;
+>>> +
+>>> +	start = user_addr;
+>>> +	if (check_add_overflow(start,
+>>> +			       (unsigned long)bo->tbo.ttm->num_pages << PAGE_SHIFT,
+>>> +			       &end)) {
+>>> +		mmput(mm);
+>>> +		return -EFAULT;
+>>> +	}
+>>> +
+>>> +	mmap_read_lock(mm);
+>>> +	addr = start;
+>>> +	do {
+>>> +		vma = vma_lookup(mm, addr);
+>>> +		if (!vma) {
+>>> +			ret = -EFAULT;
+>>> +			break;
+>>> +		}
+>>> +		if (!(vma->vm_flags & VM_WRITE)) {
+>>> +			ret = -EPERM;
+>>> +			break;
+>>> +		}
+>>> +		addr = min(end, vma->vm_end);
+>>> +	} while (addr < end);
+>>> +	mmap_read_unlock(mm);
+>>> +	mmput(mm);
+>>> +
+>>> +	return ret;
+>>> +}
+>>> +
+>>> +/**
+>>> + * amdgpu_amdkfd_gpuvm_upgrade_userptr_writable - In-place read-only -> read/write
+>>> + * upgrade of a userptr BO.
+>>> + * @adev: amdgpu device
+>>> + * @mem: KFD BO to upgrade (must be an unmapped userptr BO)
+>>> + *
+>>> + * Caller must have quiesced user queues, unmapped and DMA-unmapped all GPU
+>>> + * mappings of @mem, and will remap them after this returns. On failure, the
+>>> + * BO's read-only state is preserved so the caller can restore the original
+>>> + * read-only mappings.
+>>> + *
+>>> + * Return: 0 on success or if the BO is already writable, negative error code
+>>> + * on failure.
+>>> + */
+>>> +int amdgpu_amdkfd_gpuvm_upgrade_userptr_writable(struct amdgpu_device *adev,
+>>> +						 struct kgd_mem *mem)
+>>> +{
+>>> +	struct amdkfd_process_info *process_info = mem->process_info;
+>>> +	struct amdgpu_bo *bo = mem->bo;
+>>> +	struct ttm_operation_ctx ctx = {
+>>> +		.interruptible = false,
+>>> +		.no_wait_gpu = false,
+>>> +	};
+>>> +	struct kfd_mem_attachment *entry;
+>>> +	struct amdgpu_hmm_range *range;
+>>> +	u64 user_addr = 0;
+>>> +	bool unbound = false;
+>>> +	int ret = 0;
+>>> +
+>>> +	if (!bo || !amdgpu_ttm_tt_is_userptr(bo->tbo.ttm))
+>>> +		return -EINVAL;
+>>> +
+>>> +	/* Already writable: nothing to do. */
+>>> +	if (!amdgpu_ttm_tt_is_readonly(bo->tbo.ttm))
+>>> +		return 0;
+>>> +
+>>> +	ret = amdgpu_ttm_tt_get_userptr(&bo->tbo, &user_addr);
+>>> +	if (ret)
+>>> +		return ret;
+>>> +
+>>> +	mutex_lock(&process_info->lock);
+>>> +
+>>> +	/* Clear the read-only flag and re-fault the user pages for write
+>>> +	 * before touching the BO's placement, so a failure (e.g. -EPERM on a
+>>> +	 * PROT_READ VMA or -EFAULT) leaves the existing read-only BO intact.
+>>> +	 */
+>>> +	ret = amdgpu_ttm_tt_set_userptr(&bo->tbo, user_addr, 0);
+>>> +	if (ret)
+>>> +		goto out_unlock;
+>>> +
+>>> +	range = amdgpu_hmm_range_alloc(NULL);
+>>> +	if (unlikely(!range)) {
+>>> +		ret = -ENOMEM;
+>>> +		goto out_restore_ro;
+>>> +	}
+>>> +
+>>> +	ret = amdgpu_ttm_tt_get_user_pages(bo, range);
+>>> +	if (ret) {
+>>> +		if (ret == -EAGAIN || ret == -EPERM || ret == -EFAULT)
+>>> +			pr_debug("%s: Failed to get user pages: %d\n",
+>>> +				 __func__, ret);
+>>> +		else
+>>> +			pr_err("%s: Failed to get user pages: %d\n",
+>>> +			       __func__, ret);
+>>> +		goto out_free_range;
+>>> +	}
+>>> +
+>>> +	ret = amdgpu_bo_reserve(bo, true);
+>>> +	if (ret) {
+>>> +		pr_err("%s: Failed to reserve BO\n", __func__);
+>>> +		goto out_free_range;
+>>> +	}
+>>> +
+>>> +	/* Unbind the old GTT mapping with READONLY still set so TTM unmaps
+>>> +	 * the SG table with its original DMA_TO_DEVICE direction, then rebind
+>>> +	 * the writable pages with DMA_BIDIRECTIONAL.
+>>> +	 */
+>>> +	if (bo->tbo.resource->mem_type != TTM_PL_SYSTEM) {
+>>> +		amdgpu_ttm_tt_set_userptr(&bo->tbo, user_addr,
+>>> +					  AMDGPU_GEM_USERPTR_READONLY);
+>>> +		amdgpu_bo_placement_from_domain(bo, AMDGPU_GEM_DOMAIN_CPU);
+>>> +		ret = ttm_bo_validate(&bo->tbo, &bo->placement, &ctx);
+>>> +		if (ret) {
+>>> +			pr_err("%s: failed to unbind RO userptr BO\n", __func__);
+>>> +			amdgpu_bo_unreserve(bo);
+>>> +			amdgpu_hmm_range_free(range);
+>>> +			goto out_unlock;
+>>> +		}
+>>> +		unbound = true;
+>>> +		amdgpu_ttm_tt_set_userptr(&bo->tbo, user_addr, 0);
+>>> +	}
+>>> +
+>>> +	amdgpu_ttm_tt_set_user_pages(bo->tbo.ttm, range);
+>>> +	amdgpu_bo_placement_from_domain(bo, mem->domain);
+>>> +	ret = ttm_bo_validate(&bo->tbo, &bo->placement, &ctx);
+>>> +	if (ret) {
+>>> +		pr_err("%s: failed to validate BO: %d\n", __func__, ret);
+>>> +		amdgpu_ttm_tt_set_userptr(&bo->tbo, user_addr,
+>>> +					  AMDGPU_GEM_USERPTR_READONLY);
+>>> +		if (unbound) {
+>>> +			/* Re-bind read-only so the BO is not stranded in
+>>> +			 * TTM_PL_SYSTEM when the caller remaps it.
+>>> +			 */
+>>> +			amdgpu_bo_placement_from_domain(bo, mem->domain);
+>>> +			if (ttm_bo_validate(&bo->tbo, &bo->placement, &ctx))
+>>> +				pr_err("%s: failed to restore RO userptr BO\n",
+>>> +				       __func__);
+>>> +		}
+>>> +		amdgpu_bo_unreserve(bo);
+>>> +		amdgpu_hmm_range_free(range);
+>>> +		goto out_unlock;
+>>> +	}
+>>> +	amdgpu_bo_unreserve(bo);
+>>> +	amdgpu_hmm_range_free(range);
+>>> +
+>>> +	/* Publish the writable state and refresh cached attachment PTE flags
+>>> +	 * so the caller's remap installs writable PTEs.
+>>> +	 */
+>>> +	mutex_lock(&mem->lock);
+>>> +	mem->alloc_flags |= KFD_IOC_ALLOC_MEM_FLAGS_WRITABLE;
+>>> +	list_for_each_entry(entry, &mem->attachments, list)
+>>> +		entry->pte_flags = get_pte_flags(entry->adev,
+>>> +						 entry->bo_va->base.vm, mem);
+>>> +	mutex_unlock(&mem->lock);
+>>> +
+>>> +	mutex_unlock(&process_info->lock);
+>>> +	return 0;
+>>> +
+>>> +out_free_range:
+>>> +	amdgpu_hmm_range_free(range);
+>>> +out_restore_ro:
+>>> +	amdgpu_ttm_tt_set_userptr(&bo->tbo, user_addr,
+>>> +				  AMDGPU_GEM_USERPTR_READONLY);
+>>> +out_unlock:
+>>> +	mutex_unlock(&process_info->lock);
+>>> +	return ret;
+>>> +}
+>>> +
+>>>   int amdgpu_amdkfd_gpuvm_free_memory_of_gpu(
+>>>   		struct amdgpu_device *adev, struct kgd_mem *mem, void *drm_priv,
+>>>   		uint64_t *size)
+>>> diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c b/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
+>>> index 3d2136adb62b..05898e8b5064 100644
+>>> --- a/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
+>>> +++ b/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
+>>> @@ -1277,6 +1277,133 @@ static int kfd_ioctl_alloc_memory_of_gpu(struct file *filep,
+>>>   	return err;
+>>>   }
+>>>   
+>>> +/* Upgrade an already registered userptr BO from read-only to read/write in
+>>> + * place.
+>>> + */
+>>> +static int kfd_ioctl_upgrade_userptr_writable(struct file *filep,
+>>> +		struct kfd_process *p, void *data)
+>>> +{
+>>> +	struct kfd_ioctl_upgrade_userptr_writable_args *args = data;
+>>> +	struct kfd_process_device *pdd, *peer_pdd;
+>>> +	DECLARE_BITMAP(bitmap_mapped, MAX_GPU_INSTANCE);
+>>> +	DECLARE_BITMAP(bitmap_unmapped, MAX_GPU_INSTANCE);
+>>> +	bool has_mapped = false;
+>>> +	struct kgd_mem *mem;
+>>> +	long err = 0;
+>>> +	int i;
+>>> +
+>>> +	mutex_lock(&p->mutex);
+>>> +
+>>> +	pdd = kfd_process_device_data_by_id(p, GET_GPU_ID(args->handle));
+>>> +	if (!pdd) {
+>>> +		err = -EINVAL;
+>>> +		goto err_unlock;
+>>> +	}
+>>> +
+>>> +	mem = kfd_process_device_translate_handle(pdd, GET_IDR_HANDLE(args->handle));
+>>> +	if (!mem) {
+>>> +		err = -EINVAL;
+>>> +		goto err_unlock;
+>>> +	}
+>>> +
+>>> +	if (!(mem->alloc_flags & KFD_IOC_ALLOC_MEM_FLAGS_USERPTR)) {
+>>> +		err = -EINVAL;
+>>> +		goto err_unlock;
+>>> +	}
+>>> +
+>>> +	if (mem->alloc_flags & KFD_IOC_ALLOC_MEM_FLAGS_WRITABLE)
+>>> +		goto err_unlock;
+>>> +
+>>> +	/* Fast pre-check: reject non-writable or unmapped VMAs before
+>>> +	 * evicting user queues and tearing down GPU mappings.
+>>> +	 */
+>>> +	err = amdgpu_amdkfd_gpuvm_check_userptr_writable(mem);
+>>> +	if (err)
+>>> +		goto err_unlock;
+>>> +
+>>> +	bitmap_zero(bitmap_mapped, MAX_GPU_INSTANCE);
+>>> +	bitmap_zero(bitmap_unmapped, MAX_GPU_INSTANCE);
+>>> +	if (mem->mapped_to_gpu_memory) {
+>>> +		for (i = 0; i < p->n_pdds; i++) {
+>>> +			if (p->pdds[i]->drm_priv &&
+>>> +			    amdgpu_amdkfd_bo_mapped_to_dev(p->pdds[i]->drm_priv,
+>>> +							   mem))
+>>> +				set_bit(i, bitmap_mapped);
+>>> +		}
+>>> +		has_mapped = !bitmap_empty(bitmap_mapped, p->n_pdds);
+>>> +	}
+>>> +
+>>> +	if (has_mapped) {
+>>> +		/* Stop all user queues before tearing down the read-only
+>>> +		 * mappings so no in-flight GPU access faults on unmapped PTEs.
+>>> +		 */
+>>> +		err = kfd_process_evict_queues(p, KFD_QUEUE_EVICTION_TRIGGER_USERPTR);
+>>> +		if (err)
+>>> +			goto err_unlock;
+>>> +
+>>> +		for_each_set_bit(i, bitmap_mapped, p->n_pdds) {
+>>> +			peer_pdd = p->pdds[i];
+>>> +			err = amdgpu_amdkfd_gpuvm_unmap_memory_from_gpu(peer_pdd->dev->adev,
+>>> +									mem, peer_pdd->drm_priv);
+>>> +			if (err)
+>>> +				break;
+>>> +			set_bit(i, bitmap_unmapped);
+>>> +		}
+>>> +
+>>> +		/* Sync, flush TLBs, and drop peer DMA mappings for every GPU
+>>> +		 * actually unmapped above before either upgrading or remapping,
+>>> +		 * so dmaunmap uses the original DMA_TO_DEVICE direction and
+>>> +		 * remap will not leak an existing peer SG table.
+>>> +		 */
+>>> +		if (!bitmap_empty(bitmap_unmapped, p->n_pdds)) {
+>>> +			long sync_err;
+>>> +
+>>> +			sync_err = amdgpu_amdkfd_gpuvm_sync_memory(pdd->dev->adev, mem, false);
+>>> +			if (sync_err && !err)
+>>> +				err = sync_err;
+>>> +
+>>> +			for_each_set_bit(i, bitmap_unmapped, p->n_pdds) {
+>>> +				peer_pdd = p->pdds[i];
+>>> +				kfd_flush_tlb(peer_pdd);
+>>> +				amdgpu_amdkfd_gpuvm_dmaunmap_mem(mem, peer_pdd->drm_priv);
+>>> +			}
+>>> +		}
+>>> +	}
+>>> +
+>>> +	if (!err)
+>>> +		err = amdgpu_amdkfd_gpuvm_upgrade_userptr_writable(pdd->dev->adev, mem);
+>>> +
+>>> +	if (has_mapped) {
+>>> +		long map_err;
+>>> +
+>>> +		/* Restore mappings on every GPU that was unmapped: writable
+>>> +		 * PTEs on success, or the original read-only PTEs on rollback.
+>>> +		 */
+>>> +		for_each_set_bit(i, bitmap_unmapped, p->n_pdds) {
+>>> +			peer_pdd = p->pdds[i];
+>>> +			map_err = amdgpu_amdkfd_gpuvm_map_memory_to_gpu(peer_pdd->dev->adev,
+>>> +									mem, peer_pdd->drm_priv);
+>>> +			if (map_err && !err)
+>>> +				err = map_err;
+>>> +		}
+>>> +
+>>> +		if (!bitmap_empty(bitmap_unmapped, p->n_pdds)) {
+>>> +			map_err = amdgpu_amdkfd_gpuvm_sync_memory(pdd->dev->adev, mem, false);
+>>> +			if (map_err && !err)
+>>> +				err = map_err;
+>>> +
+>>> +			for_each_set_bit(i, bitmap_unmapped, p->n_pdds)
+>>> +				kfd_flush_tlb(p->pdds[i]);
+>>> +		}
+>>> +
+>>> +		kfd_process_restore_queues(p);
+>>> +	}
+>>> +
+>>> +err_unlock:
+>>> +	mutex_unlock(&p->mutex);
+>>> +	return err;
+>>> +}
+>>> +
+>>>   static int kfd_ioctl_free_memory_of_gpu(struct file *filep,
+>>>   					struct kfd_process *p, void *data)
+>>>   {
+>>> @@ -3682,6 +3809,9 @@ static const struct amdkfd_ioctl_desc amdkfd_ioctls[] = {
+>>>   
+>>>   	AMDKFD_IOCTL_DEF(AMDKFD_IOC_PROFILER,
+>>>   			kfd_ioctl_profiler, 0),
+>>> +
+>>> +	AMDKFD_IOCTL_DEF(AMDKFD_IOC_UPGRADE_USERPTR_WRITABLE,
+>>> +			kfd_ioctl_upgrade_userptr_writable, 0),
+>>>   };
+>>>   
+>>>   #define AMDKFD_CORE_IOCTL_COUNT	ARRAY_SIZE(amdkfd_ioctls)
+>>> diff --git a/include/uapi/linux/kfd_ioctl.h b/include/uapi/linux/kfd_ioctl.h
+>>> index 3d608d6b0ab8..d08166fe98fd 100644
+>>> --- a/include/uapi/linux/kfd_ioctl.h
+>>> +++ b/include/uapi/linux/kfd_ioctl.h
+>>> @@ -50,9 +50,10 @@
+>>>    * - 1.22 - Add queue creation with metadata ring base address
+>>>    * - 1.23 - Add profiler control ioctl to enable/disable profiler on a process
+>>>    * - 1.24 - Enable SVM no-access attributes
+>>> + * - 1.25 - Add userptr read-only -> read/write upgrade ioctl
+>>>    */
+>>>   #define KFD_IOCTL_MAJOR_VERSION 1
+>>> -#define KFD_IOCTL_MINOR_VERSION 24
+>>> +#define KFD_IOCTL_MINOR_VERSION 25
+>>>   
+>>>   struct kfd_ioctl_get_version_args {
+>>>   	__u32 major_version;	/* from KFD */
+>>> @@ -449,6 +450,15 @@ struct kfd_ioctl_alloc_memory_of_gpu_args {
+>>>   	__u32 flags;
+>>>   };
+>>>   
+>>> +/* Upgrade an already registered userptr BO from read-only to read/write in place
+>>> + *
+>>> + * Rebuilds the GPU mapping with write permission without a free/re-alloc; user
+>>> + * space does not unmap. Only the read-only -> read/write direction is supported.
+>>> + */
+>>> +struct kfd_ioctl_upgrade_userptr_writable_args {
+>>> +	__u64 handle;			/* to KFD */
+>>> +};
+>>> +
+>>>   /* Free memory allocated with kfd_ioctl_alloc_memory_of_gpu
+>>>    *
+>>>    * @handle: memory handle returned by alloc
+>>> @@ -1723,7 +1733,10 @@ struct kfd_ioctl_profiler_args {
+>>>   #define AMDKFD_IOC_PROFILER			\
+>>>   		AMDKFD_IOWR(0x28, struct kfd_ioctl_profiler_args)
+>>>   
+>>> +#define AMDKFD_IOC_UPGRADE_USERPTR_WRITABLE	\
+>>> +		AMDKFD_IOW(0x29, struct kfd_ioctl_upgrade_userptr_writable_args)
+>>> +
+>>>   #define AMDKFD_COMMAND_START		0x01
+>>> -#define AMDKFD_COMMAND_END		0x29
+>>> +#define AMDKFD_COMMAND_END		0x2A
+>>>   
+>>>   #endif
