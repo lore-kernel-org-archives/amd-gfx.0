@@ -2,124 +2,127 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC8C3606A31A
-	for <amd-gfx@archiver.kernel.org>; Tue,  1 Dec 2026 23:37:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE38B606A320
+	for <amd-gfx@archiver.kernel.org>; Wed,  2 Dec 2026 00:33:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=J3OZDfzr
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=vrMSWtZl
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 34EDE10E055;
-	Tue,  1 Dec 2026 23:36:56 +0000 (UTC)
-Received: from MW6PR02CU001.outbound.protection.outlook.com
- (mail-westus2azon11012052.outbound.protection.outlook.com [52.101.48.52])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9DE0010E055
- for <amd-gfx@lists.freedesktop.org>; Tue,  1 Dec 2026 23:36:49 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4230C10FC5C;
+	Wed,  2 Dec 2026 00:33:07 +0000 (UTC)
+Received: from CY7PR03CU001.outbound.protection.outlook.com
+ (mail-westcentralusazon11010002.outbound.protection.outlook.com
+ [40.93.198.2])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BAB6610EAFA
+ for <amd-gfx@lists.freedesktop.org>; Wed,  2 Dec 2026 00:33:00 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=n7Bu0o5To9Zs77HcxTWrvV7O02M2+6R0E0g/PXeekhSNq+5tpj9liaPmeLe4E2TFw2dKdfW3xVZUjR59wOzSuNjyW/qIQqxYdr1CwMDulVUlpMDXzdkZKi0hBbLnCUdnMO6Z9ssWkLl14qcAyVaae2mCMyG0H+88GT1XajJrrFHR559YKEGcNYHjxbgImJy3C1B3cljYNB0vIL34QkVW+bJi8ikvfi9PG/aoF1cuwOVLXd+p4YmeHfJFiYIYJUbFeGxar70ZLxcywdc5jePDJHvKHNY2whMymrmuGn7NdZxxICdCRLl1kYZB4uqaSGGcIqIFi1uqGykn6cA1oUocvQ==
+ b=nSQ5T+13nxrJJotgLJvvx1aKYIwa2I89fXXWxRJYv9kCu6rRAObbIPXjaQ7APdVeRWBN90YTmXvDcHwoFuIwOnnnr1vlCj3MUGcjg1nqn3+s2q5iC+ATg1QToVJTPFqB1t5bTNVcjF32gt4dSHXtfw8bxLWGmVhHUMtf3azbcPzIEkaHbQDny3dUsbQDFL814HpNo1karguPPQ6TOMivERDIawfhN7KRRgyiKe1pvDuLZ/rZHFFyXHJMVjIl0Oy+DK7OPvnzlU85nd5rJqSsBGKKkpEZ6J4kG/zrqD3y/cDjEEkTSNAKW0914TgM6xTAD/pmmAP3Pu6MsTwp8yhItA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=2H2IAjTYUGHlaTlHOqNA35x/zUTDROZejWIpEO4xCQY=;
- b=NarONLc5se0YmbxDMcrdBIYIoyhSzp5VzuafhHH3WW3ufGy4WgNJT4W7DDfW+lWgMBsAPImDS62tZQ0go+j+DIK+fzN96iNDadC0oEwWXGXuPtR/TNoAMuzJSyvOmJdn6rx4F9d9IZ51stouSW25ZguTjC3MnAkArzCmMobh9NE04iIH/3a+X4HdAlI8JiUBVcnBZ1Tj5pVmdctin4N4uzS4w4U8zjOfeldlS9QVY8dkOZDsElnrjQWZIjD5GgSUtjn+bTNPNTWmoxQj3IeKkbRAzYJ/vEXhQv8rSN4Ar6YIb5BESLNwhQ63kSbFtfyCVouTeRZyuUuCwlkFPKhKuw==
+ bh=5OaF0MbiuerKDqYMiW9QwHQsaYMn67vgTepi6zJhuUM=;
+ b=o8BUzR8tSJljyxVX++hhq2iLqIrvYPk6GBA6CFf6n1jlIay0x5OBXzErhGuZ4pavnjb3F9cBBBw8ks4Zoks6ueHjeRtoWLR7h9iDU2RGcr6MW2VKS5Qkt2JFqqdQ2wyQdLEs5l4aljrkmjcePC5uVpPZutISI2J91Yjbq21rbjF2V2qBgKEx/4Hyw8iZBXQIM4ZKN2/0fzfOVVGxSE7jM+mf5zJ/oA0dTXVyIMtodRTcvNA32mRfX5lnfrtHL7mkMpst+YEgVlCPumFJFh8WDFzZd0Nph0fG5aioXtqa0+yGhBWPMLGxdb+q89lnbKyyb+Y5YIOOcnOLKCMQsiBdHA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
  header.d=amd.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=2H2IAjTYUGHlaTlHOqNA35x/zUTDROZejWIpEO4xCQY=;
- b=J3OZDfzrTvMdv1jvj0wfvNWOCMeHXtaC5860u23iOD6LBQiQ2xO+itMz0Ono4ikCt9pOuZl1dRWrZm2e0Apm6H27/EHPvAcuI05frJCaYkFm5e9gnh5yDmO9jeNju9sLu7qC0ol8QhiVQcXOx21Zzm1C6hNqVA2YUgduQcyB7Ho=
-Received: from CH8PR12MB918461.namprd12.prod.outlook.com
- (2603:10b6:610:704::16) by PH3PPF4D5BFDF6C.namprd12.prod.outlook.com
- (2603:10b6:518:3::205) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
- 2026 23:36:46 +0000
-Received: from CH8PR12MB918461.namprd12.prod.outlook.com
- ([fe80::3753:be46:9d1f:3fa2]) by CH8PR12MB918461.namprd12.prod.outlook.com
- ([fe80::3753:be46:9d1f:3fa2%7]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
- 23:36:46 +0000
-From: "Kasiviswanathan, Harish" <Harish.Kasiviswanathan@amd.com>
-To: "Huang, JinHuiEric" <JinHuiEric.Huang@amd.com>,
- "amd-gfx@lists.freedesktop.org" <amd-gfx@lists.freedesktop.org>
+ bh=5OaF0MbiuerKDqYMiW9QwHQsaYMn67vgTepi6zJhuUM=;
+ b=vrMSWtZlADU3fxCzAdj28qa/rLV1v32dQwiOWpfUvYBIB/df9+Buq1ASfyxrOqRs+SnWm+Qvu7+GJ9wCvBsWRAVvJH5VkMRA8baajlREgqQqazPcKTVxxuWBO8xkWjbGxLNeoAYh9oMCOiO89dulzBikrH7+QgZ2veG03C47mfY=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from BL1PR12MB5336.namprd12.prod.outlook.com (2603:10b6:208:314::8)
+ by SA0PR12MB4446.namprd12.prod.outlook.com (2603:10b6:806:71::18)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Wed, 2 Dec
+ 2026 00:32:57 +0000
+Received: from BL1PR12MB5336.namprd12.prod.outlook.com
+ ([fe80::576a:69b5:929c:8640]) by BL1PR12MB5336.namprd12.prod.outlook.com
+ ([fe80::576a:69b5:929c:8640%6]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 00:32:56 +0000
+Message-ID: <31326bb7-2125-49d0-9946-1a98f9cb1aab@amd.com>
+Date: Tue, 1 Dec 2026 19:32:53 -0500
+User-Agent: Mozilla Thunderbird
 Subject: Re: [PATCH] drm/amdkfd: load-balance SDMA_BY_ENG_ID queue allocation
  across engines
-Thread-Topic: [PATCH] drm/amdkfd: load-balance SDMA_BY_ENG_ID queue allocation
- across engines
-Thread-Index: AQHdauG1hNM6r52KI0O1CVPf4uEQZrchc2UAgBpqgACAC1xYAIABwzGV
-Date: Tue, 1 Dec 2026 23:36:46 +0000
-Message-ID: <CH8PR12MB918461FAC2424AA37CA23EA1858C4D2@CH8PR12MB918461.namprd12.prod.outlook.com>
+To: "Kasiviswanathan, Harish" <Harish.Kasiviswanathan@amd.com>,
+ "amd-gfx@lists.freedesktop.org" <amd-gfx@lists.freedesktop.org>
 References: <20261102154823.20736-1-jinhuieric.huang@amd.com>
  <c1fa1903-0822-4a2e-85a0-12c0244569ed@amd.com>
  <eb4995f0-4c57-455b-b081-46446cf8bfc1@amd.com>
  <7f55a7a9-12c3-446f-b33f-c281aa40e5dd@amd.com>
-In-Reply-To: <7f55a7a9-12c3-446f-b33f-c281aa40e5dd@amd.com>
-Accept-Language: en-US
+ <CH8PR12MB918461FAC2424AA37CA23EA1858C4D2@CH8PR12MB918461.namprd12.prod.outlook.com>
 Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-msip_labels: MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Enabled=True;
- MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_SiteId=3dd8961f-e488-4e60-8e11-a82d994e183d;
- MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_SetDate=2026-12-01T23:36:46.987Z;
- MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Name=AMD
- General; MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_ContentBits=1;
- MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Method=Standard; 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: CH8PR12MB918461:EE_|PH3PPF4D5BFDF6C:EE_
-x-ms-office365-filtering-correlation-id: 23002e78-48c5-4661-bad0-08df5003f6c3
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;
- ARA:13230040|376014|1800799024|366016|23010399003|11063799006|4143699003|261009223027099003|18002099003|261026121527099003|10067099003|56012099006|261022105027099003|261102123227099003|261028144727099003|261026140227099003|261021121427099003|261021123027099003|38070700021|22082099003;
-x-microsoft-antispam-message-info: J4TY+XkaRiIra2urXPsd9GIX7PIFGWPTL83JFrTlzSzslar8zV/oiF4ijOA8oQeE3hN70CHnrsbpfSZqqLtpyN703H22li4j12OfjuL8aHy4fpY7oFtocOu54RDLfJ9lF1kr2F0LB62BTojQlY5QIPo6zYA2vF8u7PnFbOlb0soQSrg1gNfpjqXwseQzMECH1MZP1cu7FsjP/uChTU2tpJDReziR/DwP595kAU5vOOGNSLaW+RQXcRs3FzRpjjNhrjVDGmnKPGT10BgLMGzKfBH49YszUm7UdyFcfv8ceX7ezGZOSlDusNaAB8ShzVCEd/NiBqV0FdWmXb8GBMOh2zsr4rehruaAWn5zLP+904gi//xkXaAJQHjxdczclJhq/PGjOc4s5NmNARFI4Zl3e3ufFCM65WFSwN69MbBK2ukNPiVsKPhtc0uo8LxrVdP6Hmc7DsD+KR6N+1ik88P0J/heuPSGQX4+HAN1Fsvij1FoGOvboJIXXGpvM/UEIiqh/RFYHWe6FJRdFUJLJ59Vf0kbxg846Ms9ModPhvBgYAe6rq/ca2RDMg+xXuWS34ipq9+Pa0XIs0vifVGMD54mLMzrhEPrVtyDzWy3R8sHQ5xOXSwBUul/8MBtiXyVYM377TIjaTK+tAwYwsk8q+Lgr3ytMw2BaZJkpeAJrgI0ttINB0HIDVi2ofHswpY2wIln7+FsYfSYNpwk1EwHGNZpuHMd/pwV6UAO1DQbnxGAt7I=
-x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:CH8PR12MB918461.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(11063799006)(4143699003)(261009223027099003)(18002099003)(261026121527099003)(10067099003)(56012099006)(261022105027099003)(261102123227099003)(261028144727099003)(261026140227099003)(261021121427099003)(261021123027099003)(38070700021)(22082099003);
- DIR:OUT; SFP:1101; 
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?iso-8859-1?Q?SGBUUyp+JA2NEXuFl5EO+BvQdgbw9YXAPFvlN3XG3B42Y06bK4+SbFRPLV?=
- =?iso-8859-1?Q?xDeMQy5GHo8IemOdWHVXVNwX3pojVNAFleXyCHcbymf4HYhcaXrsIqh6ZM?=
- =?iso-8859-1?Q?zkVw6i1vt9o4nKn06icrcVufw64hIwvy8vXYZXXPVpuwnAoiV+mdYTAiwT?=
- =?iso-8859-1?Q?2Rs3wXGPNrPOQg/Z80hgELyWYq4sK4gV1ei3DPvJVjB9VlPXcNpOxJStRq?=
- =?iso-8859-1?Q?cnwdJ9x6qZ+jT5SjzdA/ObgAtxxQCBj1KA5VGQ0DqEG/4NTuRxXPq38wX2?=
- =?iso-8859-1?Q?cpKTVt7ZYew38/mStk6yCUPJYnZM27wjumyCRqrHEKCVVjCSwjpS/ZH4V/?=
- =?iso-8859-1?Q?dmgOoY28QKq7eTRRbqWPnp/7TcQAJ7aSs8Nj5nCQ/FKQI66+nicp3EPJxP?=
- =?iso-8859-1?Q?TrhLVtUzgeMIsfDoHU7xLYgGgdCHB7CexElW7yskP0I1ryAC1goehEvFn5?=
- =?iso-8859-1?Q?P1hEmZyfezjRJ2TVrHUYM5klpzErg3LJDoGIZi++HagWe9/xDpVwYx6tmG?=
- =?iso-8859-1?Q?kDot7XLETevxI+mqhVA8Yv3K0fGD57eE5Ws+nlqiD3VeH5CxfNbEfhPiqq?=
- =?iso-8859-1?Q?FWVc6Pc8LWZFKGj8NwyeNpMg8rxucQanSe3YYwOlGTpdHMN9N9QMkORud+?=
- =?iso-8859-1?Q?ScRdmNhK/VpxN7Pfd8GQK+j3S9Pizpyw47EefeQP2tP6OZu0KZ0kWHgjBa?=
- =?iso-8859-1?Q?0v3k7AxOlR4XD8KOw7G+YHsbGGaq5phn0wo4aFErzN4Seo7Zl1yJwgVtj9?=
- =?iso-8859-1?Q?6yjvZ2tN9r7KeT8g+fZlKftt3mezJEw4spHPfE6HPbWTEOjtkBgrULn2w2?=
- =?iso-8859-1?Q?QVXVecBR+GuS0UvM0EPjybrP5xTL0FhAWsb0xRwWvT6MuCXMTo/mdJQrUs?=
- =?iso-8859-1?Q?//mcm3DDJNu6mXRVAAGzF2GveNt2PDSgKR1pg7iWN6RWbsMqIuwkuGF/g8?=
- =?iso-8859-1?Q?gLWxDviQ9vYCVffbr2iE0/LJTwc8rc4aX3H9uGGOkWc+HFnru+CC/LDfLA?=
- =?iso-8859-1?Q?EG89YcfqzpEKUQozSK8wZZqICHv2qjOODcJDMgz2d9yXSQJUU7czAXbr3l?=
- =?iso-8859-1?Q?FSb21UIaCtNnB9bk6xikUNPrFaU3pJxxkqaXElD+vPcKrTzzA5qojonJKb?=
- =?iso-8859-1?Q?N+JwVoGJA4rZbPavmWGlQSSX1UG7j7b/Fa2YJhtF+jvKNAGsibhstFq95W?=
- =?iso-8859-1?Q?9BqswEG2DgzIQhJBAOrnjN1gJq5uxGD1mubSNJBepCHUDrF0oRgEvPv2Kh?=
- =?iso-8859-1?Q?RlkmxXGJRdpiIHcHebdZS7lsYasTicV/ujZv+cw507aY3Qf6WTHci59pJy?=
- =?iso-8859-1?Q?eHt4ei7jKTnQFXJNHdotqY7Ws8L1o/cnnVJ8YWMOO3YZaxNOmb+epOyzHJ?=
- =?iso-8859-1?Q?vjbSynFzyrHDUpzr0eIuBnM7OIgXtoTY85g5paKCgkccf7K5vX5Z+vbQLC?=
- =?iso-8859-1?Q?pHNyrNFl+ckscrlCCdzTu72r4qjXNOqLMUS/KCqMZhQwuitJzXHmfyXVg/?=
- =?iso-8859-1?Q?uOBcqxtHc1gJT0heiVxZ32sTSn4Eagn7BfEMzL7rpK3TUaDZQNTPxui5Jh?=
- =?iso-8859-1?Q?3I7VeD5L+EfowgtEklhno2UitMm7WN2qBCBtz4ZK9bSq5fYN04jS9j/J/y?=
- =?iso-8859-1?Q?9quSj2xUCdjNxfYu6E/dFsw2TWb/0cZA9QBxj3MBQxZHLD8XvNPRDFAqk0?=
- =?iso-8859-1?Q?5ZeyHfjqTW16XAX8RjnZCFRJZkpqd38HfED/rYvKkA4DAC6p161EYd1doe?=
- =?iso-8859-1?Q?ZB+d+jS62cSpcImS8qLOdBTWQLZ7RqqCM/srXgxsiK5nPE?=
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+From: Eric Huang <jinhuieric.huang@amd.com>
+In-Reply-To: <CH8PR12MB918461FAC2424AA37CA23EA1858C4D2@CH8PR12MB918461.namprd12.prod.outlook.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: CH2PR07CA0040.namprd07.prod.outlook.com
+ (2603:10b6:610:5b::14) To BL1PR12MB5336.namprd12.prod.outlook.com
+ (2603:10b6:208:314::8)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BL1PR12MB5336:EE_|SA0PR12MB4446:EE_
+X-MS-Office365-Filtering-Correlation-Id: 39686b70-c4e6-4afa-9a98-08df500bcf70
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|376014|23010399003|366016|1800799024|4143699003|11063799006|6133799003|261021123027099003|261021121427099003|261009223027099003|22082099003|18002099003|56012099006|261102123227099003|261026121527099003|261022105027099003|261026140227099003|261028144727099003|10067099003;
+X-Microsoft-Antispam-Message-Info: 4Rp4ks48ZlZR+mwJbGtz9slMIYBcCnwTZtHepp8kSCqEIdmFYTcZNxIpFMfTg/3Zj2fk4RFREIdfEiVgEVJPoiE61JjBV4hZeascPsR9zkRts95RvZ6qi3j7pkv/8tV0wUZ0Wb8g9Mzo8laam93fdAPEAOXNaQueVJEfBJ+/63JrhTbj0Zp05DhW5GZNDhsFokJO47/zu0sE4YBICOX13d6z2nIjxRWZzYjbTiFH8mQuRAdx+8KivcsBSyTPcG8vZ1QLS5/BplZ5zPFgAwrc2MbjXTAx60B80D/CHWA1JtIpZLOnW2d/VtVlHlNm/SZmb8SOL/XZly3Qt90FQNDYDawNS4pvy7lV55MlpAWeaVX5fzB60dL0bt2PXQi6RSFeXpDVVkWVSPDl9xN6ssQaeAAfdOuvuvfYtwF0zUjulmYJi8WLyaD4F1dhp4pTp1Xd+Lk/panpaJt7MWslwSgsBoD/um99CWVSAOAw66TkLrWmRxjNgLhu6ZtMFC/xvoLniR4DEHZpW7OIkFdbkLhexesUakg19DG0khquUngQk29jc6m6QKa2pbu/z5AnWolK13T2pd8/FRzCCcju/m3h0/fRjo9Gaci2WicyG8HU54VQ6M5G3VW+OtAsHlW1aXihgqCVVq5mOk/N9cI60yOiZAwGdcZbKpePbEBpSrN1fWg=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:BL1PR12MB5336.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(376014)(23010399003)(366016)(1800799024)(4143699003)(11063799006)(6133799003)(261021123027099003)(261021121427099003)(261009223027099003)(22082099003)(18002099003)(56012099006)(261102123227099003)(261026121527099003)(261022105027099003)(261026140227099003)(261028144727099003)(10067099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?YWN1SGNXUUxmZVdFRktkMVZ4RzlsSE5YZ2NZWnA5TDd1VHNQQlgwRy9LZ1ZY?=
+ =?utf-8?B?UDh3eHZuWm0rclhYWjZoYWZ4M0lseXI3aUhqSFB2NUwrWVV0MHZCTXlOZWhs?=
+ =?utf-8?B?djY2MFE3U3pxTjM5WHhvZjZDYkxBK1pESGVRbGErUlBoT24xS1dkdTR1SmdP?=
+ =?utf-8?B?aWRqMElvSlJXWUJsaWxNQXlaKy85UDNtWm5kbXhnUkEvTWVoRzNzdkU5SHM5?=
+ =?utf-8?B?eUY0Sm5HVERIYTQ0RGRubmZNbkgxR3h0UVZlajZZQUxKMlFWa0NkcUtwVGVv?=
+ =?utf-8?B?L3AzVWh2cGRDaThlSUR0Z1o4Rm96YzNDU3lIQzR1TEg0dlVJcG9JYkVHRXZJ?=
+ =?utf-8?B?dm5haTUzS3BLbEp1cDQ4bFZuT3FLZ2xvUW1TWkxiZU5ITWNFdVJPOTNNQmc5?=
+ =?utf-8?B?aVN4dU84a09KL0tDc0hBUHhaUUhYZkJDdmltRklLakhFVXozTm1xc1l3bEdU?=
+ =?utf-8?B?ZE5hbDZKZ1pIeHVOaDc2c0ZjemdjUVA4OWp4ZFhLcHJyb05RTWRMSy8rVVlZ?=
+ =?utf-8?B?akFEalUwcVlVc1gyTmFtMFpoN21XREtsSnA4aVJWRzZ2bG1idUsvWUt4VmM5?=
+ =?utf-8?B?QVM5UE5aRXU5dzV0MGtMOEQrbU9ham1SbFcyYm9HcExTV1NCNmc3enpmWFFT?=
+ =?utf-8?B?bi9FeUlMS3JWUStGbFVYZ2lwUE14NEkxZlJhY0hDNXl2a1FXWDRlK2JncDdu?=
+ =?utf-8?B?a2lNdjRtRHBEZDZVL0lleDVjaTJMNWRUVWowOU5PeEZoRk53RDFla1FBTmlG?=
+ =?utf-8?B?dlNuUEg0TzBPc0Z0VnNwem50MkFpa0RnRUIvNDZmaExVeDZMV3lxSUI3eDk4?=
+ =?utf-8?B?NVg2RnhlK2xsR3lQaHlVbWtxd09kSWFSMWpCc3N6emwyLy9sMXVJdUQrYmpC?=
+ =?utf-8?B?bEptWFo0YkhZQ0pIZmRHRk9qS0VjbEp6WjA3YmExQVFyRzk3U01OZFFpVDVI?=
+ =?utf-8?B?VE5Wc0xKNDNxbk1Sb2g5U3FkRnpMZDRkcnFSbUY4b0RxZmhLT05rbDBEMlJV?=
+ =?utf-8?B?bHFrMktjZHRpS0ltZFNHdmxPQmVCZ25BY2hmeFZETVpzVEhpRWxNOTNPZXFo?=
+ =?utf-8?B?ZmVuWEVTdFNvNzhlbWlyZlZKWllhZW9LOExlcjFiUU9KK3VJejlQQTJTQ2JO?=
+ =?utf-8?B?SFR1TVhTWnA2WmVQSXFSbThORXhhQWpsTXlmT0lvdDR6NmJoUEZHM2hSYlR6?=
+ =?utf-8?B?bm9PTDdKUU1EdlZXVzBIdFdoWm8xOWFHL1Y5YjQrenhhV1I2NkRBdXJPTHNR?=
+ =?utf-8?B?RnIwMjNCMjFqblFlUzBVNSt0Tnp4SWszUU5iVlhvTzlOL2tsMVBzZm1XaHVW?=
+ =?utf-8?B?dTBsY2g4L1hrOHVJTlpvMVUwZ2pLRlVvTkhDSU54UGlXck5BaEFvK3ZqeDY2?=
+ =?utf-8?B?MzBYcHdMYTdaTVdBNkNmTkxIM2MwUjA4RDliSktwSDU2SlExVGNmU1RtOXhp?=
+ =?utf-8?B?Wi81dGxlT0RsRkpWTm1RdEJhVXB6clBwQjNTeGFlUWt1ZitUV09BV3pBcTda?=
+ =?utf-8?B?QUFQcmtvUVFIakE5REZDSTRxeGUyOU5XNHp1eUtQUG1JWUF3dnlMUmFJbFJH?=
+ =?utf-8?B?ajBnY2pRNEV3QkJaYVN6bUZxTnRDNmxxV29WUDlWZDdrK2NDSjQxZ1F3cXk5?=
+ =?utf-8?B?NGtOZ2hkUWI1WkVoOHJkTWNtZVZoa3ZXS2x0cDc5OTNIWWU0ejdIMEVjSXhL?=
+ =?utf-8?B?UWZMbFlCRzFOeU9ZTS8xU21mVWEraE1JSDhRdGRTMld0Y2pQTWVvemM2NjVy?=
+ =?utf-8?B?K2NYZ2k4REdHQmtxL00rZUFidEl3WCtyUGRpTC9OZ09vVzhuK1BuS1FkT1Zw?=
+ =?utf-8?B?MlZMUVNLLytrY1hmWis4M1hlbkVGRUk3OGlBMTdrbU5zbUVOeHBSNmxCVXBa?=
+ =?utf-8?B?MDA0dTYrWkkwdVVwV201ZXdzdGMvVk5XTCtGOHY0bENiMWZycDN5Y0prYWZ2?=
+ =?utf-8?B?c2ZDTmxLbnc0eWxncVdraXUvSkpsRzNSNkVNaGozaCswenBvUXNSNG01QXg5?=
+ =?utf-8?B?QmJMQXUySUpvQWZKTmVkemFWSGNFRWV1bEY0UlRkOHhoNHVYSGNWTmI1emJP?=
+ =?utf-8?B?b2JDeTZxOGxSc3BzVTQ2akpmYjJTTzlFR25SUzZkMW13TUhzMGVjQnR2N3kr?=
+ =?utf-8?B?VDJHTjBlTWxpUDR5bjd4YjQ4WmV4b2xrdUVvTkZxUkczMVFPOGxZTlUyMENB?=
+ =?utf-8?B?YnlySnBBRVNPZG5lMStaZlFHa3hZekI1R3licTBXRFJtczBPWEswZlZYZTBs?=
+ =?utf-8?B?eHpNM0JJRWRXd0tzVXcyTUVMUjMyeGkzb3pIWlpaQ3FtaHpXRWlSNXBvVGI3?=
+ =?utf-8?Q?2HGBcf4tL0+49dTl2Q?=
 X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 39686b70-c4e6-4afa-9a98-08df500bcf70
+X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5336.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: CH8PR12MB918461.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 23002e78-48c5-4661-bad0-08df5003f6c3
-X-MS-Exchange-CrossTenant-originalarrivaltime: 01 Dec 2026 23:36:46.4625 (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: YQQ8JuvYIJn5FrjNxdZfnGKI3X/M5ThWf+iphWegzGa0N6LPdSgj9eGVfJY0TuJcGKHMhky0r9MMYRJxccX+Lw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH3PPF4D5BFDF6C
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 00:32:56.6985 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: za+jvSdNr/SFlSR8IhCvHYiEW7keMDabkrItIb9eqjTZqfKd3g6MaJ73ttOlOe2SWEvPqerFxhqp2LncWyliqg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA0PR12MB4446
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -130,657 +133,324 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Eric,=0A=
-=0A=
-This looks mostly good. Only minor issues :=A0=0A=
- - Some ASICs have kfd->device_info.num_reserved_sdma_queues_per_engine =3D=
- 2; set. On these ASICs the behaviour is different. Do you want to fix this=
- for consistency?=0A=
- - If this is not useful for devices that use MES, should we just disable i=
-t?=0A=
-=0A=
-=0A=
-Best Regards,=0A=
-Harish=0A=
-=0A=
-=0A=
-=0A=
-=0A=
-=0A=
-________________________________________=0A=
-From: amd-gfx <amd-gfx-bounces@lists.freedesktop.org> on behalf of Eric Hua=
-ng <jinhuieric.huang@amd.com>=0A=
-Sent: Monday, November 30, 2026 3:18 PM=0A=
-To: amd-gfx@lists.freedesktop.org <amd-gfx@lists.freedesktop.org>=0A=
-Subject: Re: [PATCH] drm/amdkfd: load-balance SDMA_BY_ENG_ID queue allocati=
-on across engines=0A=
-=0A=
-=0A=
-Ping one more again.=0A=
-=0A=
-=0A=
-=0A=
-On 2026-11-23 09:49, Eric Huang wrote:=0A=
-=0A=
-> Ping ...=0A=
-=0A=
->=0A=
-=0A=
-> On 2026-11-06 14:25, Eric Huang wrote:=0A=
-=0A=
->> Ping.=0A=
-=0A=
->>=0A=
-=0A=
->> On 2026-11-02 10:48, Eric Huang wrote:=0A=
-=0A=
->>> ROCr picks a P2P SDMA engine independently per process, so many=0A=
-=0A=
->>> processes sharing a GPU can converge on the same engine while sibling=
-=0A=
-=0A=
->>> engines idle. Use the existing per-engine sdma_bitmap/xgmi_sdma_bitmap=
-=0A=
-=0A=
->>> occupancy, already tracked across all processes, to redirect queue=0A=
-=0A=
->>> creation to a less contended sibling engine when the requested one is=
-=0A=
-=0A=
->>> shared with another process or full. Prefers (in order): a fully idle=
-=0A=
-=0A=
->>> sibling, a sibling used only by this process, the requested engine if=
-=0A=
-=0A=
->>> it still has room, then any sibling with room.=0A=
-=0A=
->>>=0A=
-=0A=
->>> No uAPI change: KFD never reports the allocated sdma_engine_id back to=
-=0A=
-=0A=
->>> userspace, so this redirect is fully transparent to existing callers.=
-=0A=
-=0A=
->>>=0A=
-=0A=
->>> Signed-off-by: Eric Huang <jinhuieric.huang@amd.com>=0A=
-=0A=
->>> ---=0A=
-=0A=
->>> =A0 .../drm/amd/amdkfd/kfd_device_queue_manager.c | 147=0A=
-=0A=
->>> +++++++++++++++++-=0A=
-=0A=
->>> =A0 1 file changed, 140 insertions(+), 7 deletions(-)=0A=
-=0A=
->>>=0A=
-=0A=
->>> diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c=0A=
-=0A=
->>> b/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c=0A=
-=0A=
->>> index 7b2f6636ae0f..c8db35952e4b 100644=0A=
-=0A=
->>> --- a/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c=0A=
-=0A=
->>> +++ b/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c=0A=
-=0A=
->>> @@ -70,7 +70,8 @@ static inline void deallocate_hqd(struct=0A=
-=0A=
->>> device_queue_manager *dqm,=0A=
-=0A=
->>> =A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 struct queue *q);=
-=0A=
-=0A=
->>> =A0 static int allocate_hqd(struct device_queue_manager *dqm, struct=0A=
-=0A=
->>> queue *q);=0A=
-=0A=
->>> =A0 static int allocate_sdma_queue(struct device_queue_manager *dqm,=0A=
-=0A=
->>> -=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 struct queue *q, const u=
-int32_t *restore_sdma_id);=0A=
-=0A=
->>> +=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 struct queue *q, struct =
-qcm_process_device *qpd,=0A=
-=0A=
->>> +=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 const uint32_t *restore_=
-sdma_id);=0A=
-=0A=
->>> =A0 =A0 static int reset_queues_on_hws_hang(struct device_queue_manager=
-=0A=
-=0A=
->>> *dqm, bool is_sdma);=0A=
-=0A=
->>> =A0 static struct queue *find_queue_by_doorbell_offset(struct=0A=
-=0A=
->>> device_queue_manager *dqm,=0A=
-=0A=
->>> @@ -807,7 +808,7 @@ static int create_queue_nocpsch(struct=0A=
-=0A=
->>> device_queue_manager *dqm,=0A=
-=0A=
->>> =A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 q->pipe, q->queue);=0A=
-=0A=
->>> =A0=A0=A0=A0=A0 } else if (q->properties.type =3D=3D KFD_QUEUE_TYPE_SDM=
-A ||=0A=
-=0A=
->>> =A0=A0=A0=A0=A0=A0=A0=A0=A0 q->properties.type =3D=3D KFD_QUEUE_TYPE_SD=
-MA_XGMI) {=0A=
-=0A=
->>> -=A0=A0=A0=A0=A0=A0=A0 retval =3D allocate_sdma_queue(dqm, q, qd ? &qd-=
->sdma_id :=0A=
-=0A=
->>> NULL);=0A=
-=0A=
->>> +=A0=A0=A0=A0=A0=A0=A0 retval =3D allocate_sdma_queue(dqm, q, qpd, qd ?=
- &qd->sdma_id=0A=
-=0A=
->>> : NULL);=0A=
-=0A=
->>> =A0=A0=A0=A0=A0=A0=A0=A0=A0 if (retval)=0A=
-=0A=
->>> =A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 goto deallocate_vmid;=0A=
-=0A=
->>> =A0=A0=A0=A0=A0=A0=A0=A0=A0 dqm->asic_ops.init_sdma_vm(dqm, q, qpd);=0A=
-=0A=
->>> @@ -1923,8 +1924,125 @@ static int stop_nocpsch(struct=0A=
-=0A=
->>> device_queue_manager *dqm)=0A=
-=0A=
->>> =A0=A0=A0=A0=A0 return 0;=0A=
-=0A=
->>> =A0 }=0A=
-=0A=
->>> =A0 +/*=0A=
-=0A=
->>> + * Count how many of one physical SDMA engine's queue slots are=0A=
-=0A=
->>> already=0A=
-=0A=
->>> + * claimed by a queue, by any process sharing this device.=0A=
-=0A=
->>> Per-engine slots=0A=
-=0A=
->>> + * are interleaved in the bitmap with a stride of num_engines, i.e.=0A=
-=0A=
->>> engine=0A=
-=0A=
->>> + * "engine" owns bits {engine, engine + num_engines, engine +=0A=
-=0A=
->>> 2*num_engines, ...}.=0A=
-=0A=
->>> + */=0A=
-=0A=
->>> +static uint32_t sdma_engine_busy_slots(unsigned long *bitmap,=0A=
-=0A=
->>> uint32_t num_engines,=0A=
-=0A=
->>> +=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 uint32_t num=
-_queues, uint32_t engine)=0A=
-=0A=
->>> +{=0A=
-=0A=
->>> +=A0=A0=A0 uint32_t slot, busy =3D 0;=0A=
-=0A=
->>> +=0A=
-=0A=
->>> +=A0=A0=A0 for (slot =3D engine; slot < num_queues; slot +=3D num_engin=
-es)=0A=
-=0A=
->>> +=A0=A0=A0=A0=A0=A0=A0 if (!test_bit(slot, bitmap))=0A=
-=0A=
->>> +=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 busy++;=0A=
-=0A=
->>> +=0A=
-=0A=
->>> +=A0=A0=A0 return busy;=0A=
-=0A=
->>> +}=0A=
-=0A=
->>> +=0A=
-=0A=
->>> +/*=0A=
-=0A=
->>> + * Count how many of this engine's busy slots (per=0A=
-=0A=
->>> sdma_engine_busy_slots())=0A=
-=0A=
->>> + * are already owned by the calling process itself, by walking its own=
-=0A=
-=0A=
->>> + * (typically short) queue list rather than every queue on the device.=
-=0A=
-=0A=
->>> + */=0A=
-=0A=
->>> +static uint32_t sdma_engine_own_slots(struct qcm_process_device=0A=
-=0A=
->>> *qpd, uint32_t num_engines,=0A=
-=0A=
->>> +=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 boo=
-l is_xgmi, uint32_t engine)=0A=
-=0A=
->>> +{=0A=
-=0A=
->>> +=A0=A0=A0 struct queue *cur;=0A=
-=0A=
->>> +=A0=A0=A0 uint32_t count =3D 0;=0A=
-=0A=
->>> +=0A=
-=0A=
->>> +=A0=A0=A0 list_for_each_entry(cur, &qpd->queues_list, list) {=0A=
-=0A=
->>> +=A0=A0=A0=A0=A0=A0=A0 bool cur_is_xgmi =3D cur->properties.type =3D=3D=
-=0A=
-=0A=
->>> KFD_QUEUE_TYPE_SDMA_XGMI;=0A=
-=0A=
->>> +=0A=
-=0A=
->>> +=A0=A0=A0=A0=A0=A0=A0 if (cur->properties.type !=3D KFD_QUEUE_TYPE_SDM=
-A &&=0A=
-=0A=
->>> +=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 cur->properties.type !=3D KFD_QUEUE_=
-TYPE_SDMA_XGMI)=0A=
-=0A=
->>> +=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 continue;=0A=
-=0A=
->>> +=A0=A0=A0=A0=A0=A0=A0 if (cur_is_xgmi !=3D is_xgmi)=0A=
-=0A=
->>> +=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 continue;=0A=
-=0A=
->>> +=A0=A0=A0=A0=A0=A0=A0 if ((cur->sdma_id % num_engines) =3D=3D engine)=
-=0A=
-=0A=
->>> +=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 count++;=0A=
-=0A=
->>> +=A0=A0=A0 }=0A=
-=0A=
->>> +=0A=
-=0A=
->>> +=A0=A0=A0 return count;=0A=
-=0A=
->>> +}=0A=
-=0A=
->>> +=0A=
-=0A=
->>> +/*=0A=
-=0A=
->>> + * KFD_QUEUE_TYPE_SDMA_BY_ENG_ID callers (ROCr in particular)=0A=
-=0A=
->>> always ask for=0A=
-=0A=
->>> + * one concrete engine id, picked with no visibility into what other=
-=0A=
-=0A=
->>> + * processes sharing this GPU have already claimed. When several=0A=
-=0A=
->>> independent=0A=
-=0A=
->>> + * processes make the same locally-reasonable choice -- e.g. each=0A=
-=0A=
->>> one's=0A=
-=0A=
->>> + * round-robin or recommended-engine logic lands on "the first XGMI=0A=
-=0A=
->>> peer I=0A=
-=0A=
->>> + * ever talked to" -- they collide on one physical SDMA engine=0A=
-=0A=
->>> while sibling=0A=
-=0A=
->>> + * engines sit completely idle, splitting that one engine's=0A=
-=0A=
->>> bandwidth across=0A=
-=0A=
->>> + * every colliding process instead of spreading the traffic out.=0A=
-=0A=
->>> + *=0A=
-=0A=
->>> + * dqm->sdma_bitmap / xgmi_sdma_bitmap already record per-engine slot=
-=0A=
-=0A=
->>> + * occupancy across every process on this device. Reuse that existing,=
-=0A=
-=0A=
->>> + * cross-process-shared state with redirecting preferred oder:=0A=
-=0A=
->>> requested=0A=
-=0A=
->>> + * engine not foreign-shared and still has room, a fully idle sibling,=
-=0A=
-=0A=
->>> + * a sibling used only by this process, the requested engine if it=0A=
-=0A=
->>> still=0A=
-=0A=
->>> + * has room, then any sibling with room.=0A=
-=0A=
->>> + */=0A=
-=0A=
->>> +static uint32_t pick_sdma_engine(struct qcm_process_device *qpd,=0A=
-=0A=
->>> unsigned long *bitmap,=0A=
-=0A=
->>> +=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 uint32_t num_engin=
-es, uint32_t num_queues, bool=0A=
-=0A=
->>> is_xgmi,=0A=
-=0A=
->>> +=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 uint32_t requested=
-_engine)=0A=
-=0A=
->>> +{=0A=
-=0A=
->>> +=A0=A0=A0 uint32_t eng, busy, own, slots_per_engine =3D num_queues /=
-=0A=
-=0A=
->>> num_engines;=0A=
-=0A=
->>> +=A0=A0=A0 bool requested_has_room;=0A=
-=0A=
->>> +=A0=A0=A0 int fallback_own_eng =3D -1, fallback_any_eng =3D -1;=0A=
-=0A=
->>> +=0A=
-=0A=
->>> +=A0=A0=A0 busy =3D sdma_engine_busy_slots(bitmap, num_engines, num_que=
-ues,=0A=
-=0A=
->>> requested_engine);=0A=
-=0A=
->>> +=A0=A0=A0 if (busy =3D=3D 0)=0A=
-=0A=
->>> +=A0=A0=A0=A0=A0=A0=A0 return requested_engine;=0A=
-=0A=
->>> +=0A=
-=0A=
->>> +=A0=A0=A0 requested_has_room =3D busy < slots_per_engine;=0A=
-=0A=
->>> +=A0=A0=A0 own =3D sdma_engine_own_slots(qpd, num_engines, is_xgmi,=0A=
-=0A=
->>> requested_engine);=0A=
-=0A=
->>> +=A0=A0=A0 if (own >=3D busy && requested_has_room)=0A=
-=0A=
->>> +=A0=A0=A0=A0=A0=A0=A0 return requested_engine;=0A=
-=0A=
->>> +=0A=
-=0A=
->>> +=A0=A0=A0 /*=0A=
-=0A=
->>> +=A0=A0=A0=A0 * Single pass over sibling engines: return an idle one=0A=
-=0A=
->>> immediately.=0A=
-=0A=
->>> +=A0=A0=A0=A0 * Otherwise remember the first sibling with room, split i=
-nto a=0A=
-=0A=
->>> +=A0=A0=A0=A0 * same-process-only candidate and a general one, so a fal=
-lback=0A=
-=0A=
->>> that=0A=
-=0A=
->>> +=A0=A0=A0=A0 * is merely shared with ourselves outranks one shared wit=
-h=0A=
-=0A=
->>> another=0A=
-=0A=
->>> +=A0=A0=A0=A0 * process.=0A=
-=0A=
->>> +=A0=A0=A0=A0 */=0A=
-=0A=
->>> +=A0=A0=A0 for (eng =3D 0; eng < num_engines; eng++) {=0A=
-=0A=
->>> +=A0=A0=A0=A0=A0=A0=A0 uint32_t eng_busy, eng_own;=0A=
-=0A=
->>> +=0A=
-=0A=
->>> +=A0=A0=A0=A0=A0=A0=A0 if (eng =3D=3D requested_engine)=0A=
-=0A=
->>> +=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 continue;=0A=
-=0A=
->>> +=0A=
-=0A=
->>> +=A0=A0=A0=A0=A0=A0=A0 eng_busy =3D sdma_engine_busy_slots(bitmap, num_=
-engines,=0A=
-=0A=
->>> num_queues, eng);=0A=
-=0A=
->>> +=A0=A0=A0=A0=A0=A0=A0 if (eng_busy =3D=3D 0)=0A=
-=0A=
->>> +=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 return eng;=0A=
-=0A=
->>> +=A0=A0=A0=A0=A0=A0=A0 if (eng_busy >=3D slots_per_engine)=0A=
-=0A=
->>> +=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 continue;=0A=
-=0A=
->>> +=0A=
-=0A=
->>> +=A0=A0=A0=A0=A0=A0=A0 if (fallback_any_eng < 0)=0A=
-=0A=
->>> +=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 fallback_any_eng =3D eng;=0A=
-=0A=
->>> +=0A=
-=0A=
->>> +=A0=A0=A0=A0=A0=A0=A0 if (fallback_own_eng < 0) {=0A=
-=0A=
->>> +=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 eng_own =3D sdma_engine_own_slots(qp=
-d, num_engines,=0A=
-=0A=
->>> is_xgmi, eng);=0A=
-=0A=
->>> +=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 if (eng_own >=3D eng_busy)=0A=
-=0A=
->>> +=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 fallback_own_eng =3D eng=
-;=0A=
-=0A=
->>> +=A0=A0=A0=A0=A0=A0=A0 }=0A=
-=0A=
->>> +=A0=A0=A0 }=0A=
-=0A=
->>> +=0A=
-=0A=
->>> +=A0=A0=A0 if (fallback_own_eng >=3D 0)=0A=
-=0A=
->>> +=A0=A0=A0=A0=A0=A0=A0 return (uint32_t)fallback_own_eng;=0A=
-=0A=
->>> +=0A=
-=0A=
->>> +=A0=A0=A0 if (requested_has_room)=0A=
-=0A=
->>> +=A0=A0=A0=A0=A0=A0=A0 return requested_engine;=0A=
-=0A=
->>> +=0A=
-=0A=
->>> +=A0=A0=A0 return fallback_any_eng >=3D 0 ? (uint32_t)fallback_any_eng =
-:=0A=
-=0A=
->>> requested_engine;=0A=
-=0A=
->>> +}=0A=
-=0A=
->>> +=0A=
-=0A=
->>> =A0 static int allocate_sdma_queue(struct device_queue_manager *dqm,=0A=
-=0A=
->>> -=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 struct queue *q, const u=
-int32_t *restore_sdma_id)=0A=
-=0A=
->>> +=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 struct queue *q, struct =
-qcm_process_device *qpd,=0A=
-=0A=
->>> +=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 const uint32_t *restore_=
-sdma_id)=0A=
-=0A=
->>> =A0 {=0A=
-=0A=
->>> =A0=A0=A0=A0=A0 struct device *dev =3D dqm->dev->adev->dev;=0A=
-=0A=
->>> =A0=A0=A0=A0=A0 int bit;=0A=
-=0A=
->>> @@ -1995,7 +2113,9 @@ static int allocate_sdma_queue(struct=0A=
-=0A=
->>> device_queue_manager *dqm,=0A=
-=0A=
->>> =A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 kfd_get_num_xgmi_sdma_engines(d=
-qm->dev);=0A=
-=0A=
->>> =A0=A0=A0=A0=A0 } else if (q->properties.type =3D=3D KFD_QUEUE_TYPE_SDM=
-A_BY_ENG_ID) {=0A=
-=0A=
->>> =A0=A0=A0=A0=A0=A0=A0=A0=A0 int i, num_queues, num_engines, eng_offset =
-=3D 0, start_engine;=0A=
-=0A=
->>> +=A0=A0=A0=A0=A0=A0=A0 uint32_t requested_engine;=0A=
-=0A=
->>> =A0=A0=A0=A0=A0=A0=A0=A0=A0 bool free_bit_found =3D false, is_xgmi =3D =
-false;=0A=
-=0A=
->>> +=A0=A0=A0=A0=A0=A0=A0 unsigned long *engine_bitmap;=0A=
-=0A=
->>> =A0 =A0=A0=A0=A0=A0=A0=A0=A0=A0 if (q->properties.sdma_engine_id <=0A=
-=0A=
->>> kfd_get_num_sdma_engines(dqm->dev)) {=0A=
-=0A=
->>> =A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 num_queues =3D get_num_sdma_que=
-ues(dqm);=0A=
-=0A=
->>> @@ -2008,16 +2128,29 @@ static int allocate_sdma_queue(struct=0A=
-=0A=
->>> device_queue_manager *dqm,=0A=
-=0A=
->>> =A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 q->properties.type =3D KFD_QUEU=
-E_TYPE_SDMA_XGMI;=0A=
-=0A=
->>> =A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 is_xgmi =3D true;=0A=
-=0A=
->>> =A0=A0=A0=A0=A0=A0=A0=A0=A0 }=0A=
-=0A=
->>> +=A0=A0=A0=A0=A0=A0=A0 engine_bitmap =3D is_xgmi ? dqm->xgmi_sdma_bitma=
-p :=0A=
-=0A=
->>> dqm->sdma_bitmap;=0A=
-=0A=
->>> +=0A=
-=0A=
->>> +=A0=A0=A0=A0=A0=A0=A0 /*=0A=
-=0A=
->>> +=A0=A0=A0=A0=A0=A0=A0=A0 * Treat the caller's engine id as a preferenc=
-e, not a=0A=
-=0A=
->>> mandate:=0A=
-=0A=
->>> +=A0=A0=A0=A0=A0=A0=A0=A0 * redirect onto an idle sibling engine if the=
- requested=0A=
-=0A=
->>> one is=0A=
-=0A=
->>> +=A0=A0=A0=A0=A0=A0=A0=A0 * already shared by another queue. See pick_s=
-dma_engine().=0A=
-=0A=
->>> +=A0=A0=A0=A0=A0=A0=A0=A0 */=0A=
-=0A=
->>> +=A0=A0=A0=A0=A0=A0=A0 requested_engine =3D q->properties.sdma_engine_i=
-d - eng_offset;=0A=
-=0A=
->>> +=A0=A0=A0=A0=A0=A0=A0 start_engine =3D pick_sdma_engine(qpd, engine_bi=
-tmap,=0A=
-=0A=
->>> num_engines, num_queues,=0A=
-=0A=
->>> +=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 =
-is_xgmi, requested_engine);=0A=
-=0A=
->>> +=A0=A0=A0=A0=A0=A0=A0 if (start_engine !=3D requested_engine)=0A=
-=0A=
->>> +=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 pr_debug("SDMA engine %u busy, redir=
-ecting queue to=0A=
-=0A=
->>> idle engine %u\n",=0A=
-=0A=
->>> +=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 requested_engine + en=
-g_offset, start_engine +=0A=
-=0A=
->>> eng_offset);=0A=
-=0A=
->>> =A0 =A0=A0=A0=A0=A0=A0=A0=A0=A0 /* Scan available bit based on target e=
-ngine ID. */=0A=
-=0A=
->>> -=A0=A0=A0=A0=A0=A0=A0 start_engine =3D q->properties.sdma_engine_id - =
-eng_offset;=0A=
-=0A=
->>> =A0=A0=A0=A0=A0=A0=A0=A0=A0 for (i =3D start_engine; i < num_queues; i =
-+=3D num_engines) {=0A=
-=0A=
->>> =A0 -=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 if (!test_bit(i, is_xgmi ? dqm->=
-xgmi_sdma_bitmap :=0A=
-=0A=
->>> dqm->sdma_bitmap))=0A=
-=0A=
->>> +=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 if (!test_bit(i, engine_bitmap))=0A=
-=0A=
->>> =A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 continue;=0A=
-=0A=
->>> =A0 -=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 clear_bit(i, is_xgmi ? dqm->xgmi=
-_sdma_bitmap :=0A=
-=0A=
->>> dqm->sdma_bitmap);=0A=
-=0A=
->>> +=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 clear_bit(i, engine_bitmap);=0A=
-=0A=
->>> =A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 q->sdma_id =3D i;=0A=
-=0A=
->>> +=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 q->properties.sdma_engine_id =3D sta=
-rt_engine + eng_offset;=0A=
-=0A=
->>> =A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 q->properties.sdma_queue_id =3D=
- q->sdma_id / num_engines;=0A=
-=0A=
->>> =A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 free_bit_found =3D true;=0A=
-=0A=
->>> =A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 break;=0A=
-=0A=
->>> @@ -2392,7 +2525,7 @@ static int create_queue_cpsch(struct=0A=
-=0A=
->>> device_queue_manager *dqm, struct queue *q,=0A=
-=0A=
->>> =A0=A0=A0=A0=A0=A0=A0=A0=A0 q->properties.type =3D=3D KFD_QUEUE_TYPE_SD=
-MA_XGMI ||=0A=
-=0A=
->>> =A0=A0=A0=A0=A0=A0=A0=A0=A0 q->properties.type =3D=3D KFD_QUEUE_TYPE_SD=
-MA_BY_ENG_ID) {=0A=
-=0A=
->>> =A0=A0=A0=A0=A0=A0=A0=A0=A0 dqm_lock(dqm);=0A=
-=0A=
->>> -=A0=A0=A0=A0=A0=A0=A0 retval =3D allocate_sdma_queue(dqm, q, qd ? &qd-=
->sdma_id :=0A=
-=0A=
->>> NULL);=0A=
-=0A=
->>> +=A0=A0=A0=A0=A0=A0=A0 retval =3D allocate_sdma_queue(dqm, q, qpd, qd ?=
- &qd->sdma_id=0A=
-=0A=
->>> : NULL);=0A=
-=0A=
->>> =A0=A0=A0=A0=A0=A0=A0=A0=A0 dqm_unlock(dqm);=0A=
-=0A=
->>> =A0=A0=A0=A0=A0=A0=A0=A0=A0 if (retval)=0A=
-=0A=
->>> =A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0 goto out;=0A=
-=0A=
->>=0A=
-=0A=
->=0A=
-=0A=
-=0A=
-=0A=
+
+On 2026-12-01 18:36, Kasiviswanathan, Harish wrote:
+> Hi Eric,
+>
+> This looks mostly good. Only minor issues :
+>   - Some ASICs have kfd->device_info.num_reserved_sdma_queues_per_engine = 2; set. On these ASICs the behaviour is different. Do you want to fix this for consistency?
+The new function pick_sdma_engine is using bitmap from 
+dqm->xgmi_sdma_bitmap/dqm->sdma_bitmap, which are initialized in 
+function init_sdma_bitmaps, and 
+kfd->device_info.num_reserved_sdma_queues_per_engine have been masked 
+out in both bitmaps, so the case has been considered in initialization 
+time. If it is not what you mean "the behaviour is different", can you 
+elaborate it?
+>   - If this is not useful for devices that use MES, should we just disable it?
+Currently in KFD we do submit q->sdma_engine_id/queue_id into MES via 
+mqd in function update_mqd_sdma of gfx v12 and v11. I think driver will 
+leave MES to decide how to use it, and it seems user selected engine id 
+is still needed in gfx v1250. If driver needs to disable it, it should 
+in function ASIC's specific function update_mqd_sdma, not generic 
+function allocate_sdma_queue here.
+
+Regards,
+Eric
+>
+>
+> Best Regards,
+> Harish
+>
+>
+>
+>
+>
+> ________________________________________
+> From: amd-gfx <amd-gfx-bounces@lists.freedesktop.org> on behalf of Eric Huang <jinhuieric.huang@amd.com>
+> Sent: Monday, November 30, 2026 3:18 PM
+> To: amd-gfx@lists.freedesktop.org <amd-gfx@lists.freedesktop.org>
+> Subject: Re: [PATCH] drm/amdkfd: load-balance SDMA_BY_ENG_ID queue allocation across engines
+>
+>
+> Ping one more again.
+>
+>
+>
+> On 2026-11-23 09:49, Eric Huang wrote:
+>
+>> Ping ...
+>> On 2026-11-06 14:25, Eric Huang wrote:
+>>> Ping.
+>>> On 2026-11-02 10:48, Eric Huang wrote:
+>>>> ROCr picks a P2P SDMA engine independently per process, so many
+>>>> processes sharing a GPU can converge on the same engine while sibling
+>>>> engines idle. Use the existing per-engine sdma_bitmap/xgmi_sdma_bitmap
+>>>> occupancy, already tracked across all processes, to redirect queue
+>>>> creation to a less contended sibling engine when the requested one is
+>>>> shared with another process or full. Prefers (in order): a fully idle
+>>>> sibling, a sibling used only by this process, the requested engine if
+>>>> it still has room, then any sibling with room.
+>>>> No uAPI change: KFD never reports the allocated sdma_engine_id back to
+>>>> userspace, so this redirect is fully transparent to existing callers.
+>>>> Signed-off-by: Eric Huang <jinhuieric.huang@amd.com>
+>>>> ---
+>>>>    .../drm/amd/amdkfd/kfd_device_queue_manager.c | 147
+>>>> +++++++++++++++++-
+>>>>    1 file changed, 140 insertions(+), 7 deletions(-)
+>>>> diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c
+>>>> b/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c
+>>>> index 7b2f6636ae0f..c8db35952e4b 100644
+>>>> --- a/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c
+>>>> +++ b/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c
+>>>> @@ -70,7 +70,8 @@ static inline void deallocate_hqd(struct
+>>>> device_queue_manager *dqm,
+>>>>                    struct queue *q);
+>>>>    static int allocate_hqd(struct device_queue_manager *dqm, struct
+>>>> queue *q);
+>>>>    static int allocate_sdma_queue(struct device_queue_manager *dqm,
+>>>> -                struct queue *q, const uint32_t *restore_sdma_id);
+>>>> +                struct queue *q, struct qcm_process_device *qpd,
+>>>> +                const uint32_t *restore_sdma_id);
+>>>>      static int reset_queues_on_hws_hang(struct device_queue_manager
+>>>> *dqm, bool is_sdma);
+>>>>    static struct queue *find_queue_by_doorbell_offset(struct
+>>>> device_queue_manager *dqm,
+>>>> @@ -807,7 +808,7 @@ static int create_queue_nocpsch(struct
+>>>> device_queue_manager *dqm,
+>>>>                q->pipe, q->queue);
+>>>>        } else if (q->properties.type == KFD_QUEUE_TYPE_SDMA ||
+>>>>            q->properties.type == KFD_QUEUE_TYPE_SDMA_XGMI) {
+>>>> -        retval = allocate_sdma_queue(dqm, q, qd ? &qd->sdma_id :
+>>>> NULL);
+>>>> +        retval = allocate_sdma_queue(dqm, q, qpd, qd ? &qd->sdma_id
+>>>> : NULL);
+>>>>            if (retval)
+>>>>                goto deallocate_vmid;
+>>>>            dqm->asic_ops.init_sdma_vm(dqm, q, qpd);
+>>>> @@ -1923,8 +1924,125 @@ static int stop_nocpsch(struct
+>>>> device_queue_manager *dqm)
+>>>>        return 0;
+>>>>    }
+>>>>    +/*
+>>>> + * Count how many of one physical SDMA engine's queue slots are
+>>>> already
+>>>> + * claimed by a queue, by any process sharing this device.
+>>>> Per-engine slots
+>>>> + * are interleaved in the bitmap with a stride of num_engines, i.e.
+>>>> engine
+>>>> + * "engine" owns bits {engine, engine + num_engines, engine +
+>>>> 2*num_engines, ...}.
+>>>> + */
+>>>> +static uint32_t sdma_engine_busy_slots(unsigned long *bitmap,
+>>>> uint32_t num_engines,
+>>>> +                    uint32_t num_queues, uint32_t engine)
+>>>> +{
+>>>> +    uint32_t slot, busy = 0;
+>>>> +
+>>>> +    for (slot = engine; slot < num_queues; slot += num_engines)
+>>>> +        if (!test_bit(slot, bitmap))
+>>>> +            busy++;
+>>>> +
+>>>> +    return busy;
+>>>> +}
+>>>> +
+>>>> +/*
+>>>> + * Count how many of this engine's busy slots (per
+>>>> sdma_engine_busy_slots())
+>>>> + * are already owned by the calling process itself, by walking its own
+>>>> + * (typically short) queue list rather than every queue on the device.
+>>>> + */
+>>>> +static uint32_t sdma_engine_own_slots(struct qcm_process_device
+>>>> *qpd, uint32_t num_engines,
+>>>> +                       bool is_xgmi, uint32_t engine)
+>>>> +{
+>>>> +    struct queue *cur;
+>>>> +    uint32_t count = 0;
+>>>> +
+>>>> +    list_for_each_entry(cur, &qpd->queues_list, list) {
+>>>> +        bool cur_is_xgmi = cur->properties.type ==
+>>>> KFD_QUEUE_TYPE_SDMA_XGMI;
+>>>> +
+>>>> +        if (cur->properties.type != KFD_QUEUE_TYPE_SDMA &&
+>>>> +            cur->properties.type != KFD_QUEUE_TYPE_SDMA_XGMI)
+>>>> +            continue;
+>>>> +        if (cur_is_xgmi != is_xgmi)
+>>>> +            continue;
+>>>> +        if ((cur->sdma_id % num_engines) == engine)
+>>>> +            count++;
+>>>> +    }
+>>>> +
+>>>> +    return count;
+>>>> +}
+>>>> +
+>>>> +/*
+>>>> + * KFD_QUEUE_TYPE_SDMA_BY_ENG_ID callers (ROCr in particular)
+>>>> always ask for
+>>>> + * one concrete engine id, picked with no visibility into what other
+>>>> + * processes sharing this GPU have already claimed. When several
+>>>> independent
+>>>> + * processes make the same locally-reasonable choice -- e.g. each
+>>>> one's
+>>>> + * round-robin or recommended-engine logic lands on "the first XGMI
+>>>> peer I
+>>>> + * ever talked to" -- they collide on one physical SDMA engine
+>>>> while sibling
+>>>> + * engines sit completely idle, splitting that one engine's
+>>>> bandwidth across
+>>>> + * every colliding process instead of spreading the traffic out.
+>>>> + *
+>>>> + * dqm->sdma_bitmap / xgmi_sdma_bitmap already record per-engine slot
+>>>> + * occupancy across every process on this device. Reuse that existing,
+>>>> + * cross-process-shared state with redirecting preferred oder:
+>>>> requested
+>>>> + * engine not foreign-shared and still has room, a fully idle sibling,
+>>>> + * a sibling used only by this process, the requested engine if it
+>>>> still
+>>>> + * has room, then any sibling with room.
+>>>> + */
+>>>> +static uint32_t pick_sdma_engine(struct qcm_process_device *qpd,
+>>>> unsigned long *bitmap,
+>>>> +                  uint32_t num_engines, uint32_t num_queues, bool
+>>>> is_xgmi,
+>>>> +                  uint32_t requested_engine)
+>>>> +{
+>>>> +    uint32_t eng, busy, own, slots_per_engine = num_queues /
+>>>> num_engines;
+>>>> +    bool requested_has_room;
+>>>> +    int fallback_own_eng = -1, fallback_any_eng = -1;
+>>>> +
+>>>> +    busy = sdma_engine_busy_slots(bitmap, num_engines, num_queues,
+>>>> requested_engine);
+>>>> +    if (busy == 0)
+>>>> +        return requested_engine;
+>>>> +
+>>>> +    requested_has_room = busy < slots_per_engine;
+>>>> +    own = sdma_engine_own_slots(qpd, num_engines, is_xgmi,
+>>>> requested_engine);
+>>>> +    if (own >= busy && requested_has_room)
+>>>> +        return requested_engine;
+>>>> +
+>>>> +    /*
+>>>> +     * Single pass over sibling engines: return an idle one
+>>>> immediately.
+>>>> +     * Otherwise remember the first sibling with room, split into a
+>>>> +     * same-process-only candidate and a general one, so a fallback
+>>>> that
+>>>> +     * is merely shared with ourselves outranks one shared with
+>>>> another
+>>>> +     * process.
+>>>> +     */
+>>>> +    for (eng = 0; eng < num_engines; eng++) {
+>>>> +        uint32_t eng_busy, eng_own;
+>>>> +
+>>>> +        if (eng == requested_engine)
+>>>> +            continue;
+>>>> +
+>>>> +        eng_busy = sdma_engine_busy_slots(bitmap, num_engines,
+>>>> num_queues, eng);
+>>>> +        if (eng_busy == 0)
+>>>> +            return eng;
+>>>> +        if (eng_busy >= slots_per_engine)
+>>>> +            continue;
+>>>> +
+>>>> +        if (fallback_any_eng < 0)
+>>>> +            fallback_any_eng = eng;
+>>>> +
+>>>> +        if (fallback_own_eng < 0) {
+>>>> +            eng_own = sdma_engine_own_slots(qpd, num_engines,
+>>>> is_xgmi, eng);
+>>>> +            if (eng_own >= eng_busy)
+>>>> +                fallback_own_eng = eng;
+>>>> +        }
+>>>> +    }
+>>>> +
+>>>> +    if (fallback_own_eng >= 0)
+>>>> +        return (uint32_t)fallback_own_eng;
+>>>> +
+>>>> +    if (requested_has_room)
+>>>> +        return requested_engine;
+>>>> +
+>>>> +    return fallback_any_eng >= 0 ? (uint32_t)fallback_any_eng :
+>>>> requested_engine;
+>>>> +}
+>>>> +
+>>>>    static int allocate_sdma_queue(struct device_queue_manager *dqm,
+>>>> -                struct queue *q, const uint32_t *restore_sdma_id)
+>>>> +                struct queue *q, struct qcm_process_device *qpd,
+>>>> +                const uint32_t *restore_sdma_id)
+>>>>    {
+>>>>        struct device *dev = dqm->dev->adev->dev;
+>>>>        int bit;
+>>>> @@ -1995,7 +2113,9 @@ static int allocate_sdma_queue(struct
+>>>> device_queue_manager *dqm,
+>>>>                kfd_get_num_xgmi_sdma_engines(dqm->dev);
+>>>>        } else if (q->properties.type == KFD_QUEUE_TYPE_SDMA_BY_ENG_ID) {
+>>>>            int i, num_queues, num_engines, eng_offset = 0, start_engine;
+>>>> +        uint32_t requested_engine;
+>>>>            bool free_bit_found = false, is_xgmi = false;
+>>>> +        unsigned long *engine_bitmap;
+>>>>              if (q->properties.sdma_engine_id <
+>>>> kfd_get_num_sdma_engines(dqm->dev)) {
+>>>>                num_queues = get_num_sdma_queues(dqm);
+>>>> @@ -2008,16 +2128,29 @@ static int allocate_sdma_queue(struct
+>>>> device_queue_manager *dqm,
+>>>>                q->properties.type = KFD_QUEUE_TYPE_SDMA_XGMI;
+>>>>                is_xgmi = true;
+>>>>            }
+>>>> +        engine_bitmap = is_xgmi ? dqm->xgmi_sdma_bitmap :
+>>>> dqm->sdma_bitmap;
+>>>> +
+>>>> +        /*
+>>>> +         * Treat the caller's engine id as a preference, not a
+>>>> mandate:
+>>>> +         * redirect onto an idle sibling engine if the requested
+>>>> one is
+>>>> +         * already shared by another queue. See pick_sdma_engine().
+>>>> +         */
+>>>> +        requested_engine = q->properties.sdma_engine_id - eng_offset;
+>>>> +        start_engine = pick_sdma_engine(qpd, engine_bitmap,
+>>>> num_engines, num_queues,
+>>>> +                        is_xgmi, requested_engine);
+>>>> +        if (start_engine != requested_engine)
+>>>> +            pr_debug("SDMA engine %u busy, redirecting queue to
+>>>> idle engine %u\n",
+>>>> +                 requested_engine + eng_offset, start_engine +
+>>>> eng_offset);
+>>>>              /* Scan available bit based on target engine ID. */
+>>>> -        start_engine = q->properties.sdma_engine_id - eng_offset;
+>>>>            for (i = start_engine; i < num_queues; i += num_engines) {
+>>>>    -            if (!test_bit(i, is_xgmi ? dqm->xgmi_sdma_bitmap :
+>>>> dqm->sdma_bitmap))
+>>>> +            if (!test_bit(i, engine_bitmap))
+>>>>                    continue;
+>>>>    -            clear_bit(i, is_xgmi ? dqm->xgmi_sdma_bitmap :
+>>>> dqm->sdma_bitmap);
+>>>> +            clear_bit(i, engine_bitmap);
+>>>>                q->sdma_id = i;
+>>>> +            q->properties.sdma_engine_id = start_engine + eng_offset;
+>>>>                q->properties.sdma_queue_id = q->sdma_id / num_engines;
+>>>>                free_bit_found = true;
+>>>>                break;
+>>>> @@ -2392,7 +2525,7 @@ static int create_queue_cpsch(struct
+>>>> device_queue_manager *dqm, struct queue *q,
+>>>>            q->properties.type == KFD_QUEUE_TYPE_SDMA_XGMI ||
+>>>>            q->properties.type == KFD_QUEUE_TYPE_SDMA_BY_ENG_ID) {
+>>>>            dqm_lock(dqm);
+>>>> -        retval = allocate_sdma_queue(dqm, q, qd ? &qd->sdma_id :
+>>>> NULL);
+>>>> +        retval = allocate_sdma_queue(dqm, q, qpd, qd ? &qd->sdma_id
+>>>> : NULL);
+>>>>            dqm_unlock(dqm);
+>>>>            if (retval)
+>>>>                goto out;
+>
+>
+
