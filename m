@@ -2,75 +2,75 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45CCD606A680
-	for <amd-gfx@archiver.kernel.org>; Wed,  2 Dec 2026 22:36:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1AA5606A691
+	for <amd-gfx@archiver.kernel.org>; Wed,  2 Dec 2026 22:36:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YGP31126
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KlWlD99v
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9D21E112594;
-	Wed,  2 Dec 2026 22:36:21 +0000 (UTC)
-Received: from mail-yw1-f173.google.com (mail-yw1-f173.google.com
- [209.85.128.173])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7B1C0112591
- for <amd-gfx@lists.freedesktop.org>; Wed,  2 Dec 2026 22:36:15 +0000 (UTC)
-Received: by mail-yw1-f173.google.com with SMTP id
- 00721157ae682-8b0ca1ebc8bso122207257b3.2
- for <amd-gfx@lists.freedesktop.org>; Wed, 02 Dec 2026 14:36:15 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4896011258F;
+	Wed,  2 Dec 2026 22:36:26 +0000 (UTC)
+Received: from mail-yw1-f169.google.com (mail-yw1-f169.google.com
+ [209.85.128.169])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 20B1C11258F
+ for <amd-gfx@lists.freedesktop.org>; Wed,  2 Dec 2026 22:36:20 +0000 (UTC)
+Received: by mail-yw1-f169.google.com with SMTP id
+ 00721157ae682-8b32daac9d7so2799377b3.0
+ for <amd-gfx@lists.freedesktop.org>; Wed, 02 Dec 2026 14:36:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796250974; x=1796855774; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1796250979; x=1796855779; darn=lists.freedesktop.org;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=dUu1HJ5j4469Iv3VpErPrYAItU2TmGPMkOkeRGfHawA=;
- b=YGP31126j09nO70gyzJIHOm3RYIi8+17Q0eTZP1IrMEvneiBMBkYM1ZOP2r/TYOlIF
- advOyoxAgn6a5+PN66rV6zgDueexLwydurXWjBMvgCBAeap2xgbBYpEH3HZuCP+HY5YI
- 4aLIED3RHxdlJqo4Af1Cvcqb66+zUdypK/fIWqMVGj4mtsmtdWoK3kJJFHHOM2auKBeY
- HuLVyJZEFHJx9j0bKmy8DNd4bglI06eMLqEDdnnYKjdEKq8O26y/JAvf/PT8IlD8zwlm
- pjhBsUs7rRfzAZe3bH2QQTQIo7GW9R1j0kd20p8Mg91EWPuIrIA32tvEu5EssUQcL9/B
- 6wXw==
+ bh=NkCHri76SoLJDwXgJkKddTPs+IDzWYeVlPdUpiqz0ho=;
+ b=KlWlD99vDY0HiHJWqzMPMmRx1tEdvrcudx+Kpt6StuejKGh6UbOKrBnKK2ub1wzAam
+ xN+hiT4CNa2CANgL1GmoW0LHn0ynuEDQedsPCheQasbk9vmOcDpwGHPrzvY+HOE7WfAu
+ nYEHeSEyruek39vAzW1KWpnvHtsoE6hmIopEVgI4dnZP6rLuZ6fvLBvWm+1IQCELGjW9
+ kLYTqNj/+yDqxUfXoI7/kKe4AT0Q78kg70QGyXHGY/syH2APu8JmrO8kdU33MNvKIwCS
+ VpGGaSteYbutj99JEm7vOCudM9uhcJphw+maJry4AzEKwkIhsqc3izKdiU7KAyA0FMRW
+ qbgQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796250974; x=1796855774;
+ d=1e100.net; s=20260707; t=1796250979; x=1796855779;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=dUu1HJ5j4469Iv3VpErPrYAItU2TmGPMkOkeRGfHawA=;
- b=nZFSnNfyFAovxRA5Vqq/8w/532d5jT9A8LFdNjcEJxqPUqFWKRBIMEUvVldwZJlJ48
- tJJICAhpsiU+AmWNq+rdP/vjUMw6luL3aP8gZ3oPgNkubrZPKmrfJWuFecIG8YJgo6dF
- Tj5Cb0Jkq2aZ82rDfCmTtMRsliMvS+ayEEeK6HKJOVbrokQAZ+mlLiIOsmvGgyVIlXRt
- msFyGp/qt+/MGcyRNT5mF4IUdGr0hh2TC2xt7GtKofW6fFY47ZqXKg0diGQqYXRV+e+q
- NtTR0gqg8dATlTm5UvEFNhIeYk4JFul1ZdpwPFn0RuQQHaNI7E3x3+jHaZdBkY46zGHT
- jiwQ==
-X-Gm-Message-State: APuU4Z8udFYQgAJ3WWGFYleqSbIVf/FXbMFNn14mVyEpxTcAGuwH9DzP
- aWIpDrAQWKpVqyyDjHcD+GKqAFs+MvwbNmPY5QSuqXmjc51+y8mRVNNS
-X-Gm-Gg: AZFdTZf9srR7iGDPFYwWC+YsrJNT7Wg3JfIcNH99kdFXQ14AM+d9Wr0OwP8AVU5VZKM
- v5flxb7JGPtL96pa5HpjegdTQWXIbMuwixLKlB3lf8ksMJO4Wk/+letJtL/NLW0Vf9HTE0x+Knk
- evhxObokT7gSbADU7TYyDBxdkLI3n5ISJNV12lRe1LbCvzxQzxaNm7fxXlPELd+s+t7vcYVODAc
- Bd69ccR/+BtmDcajIdj5PMokslzx/FgU7dacYeeYB821ywcHAj08rwljO6hC0fBnOEid2f7VnpK
- K8tKbZg3a6ZdVm6LB1LmrSuLvlWkrz2BqQLTw9+ugIgw6d7blAHXmKbVjhspmzOBTIB3xT571DU
- GoUP73KS851DjGOBZLny6rsGxhY9s9LADOFP1i5gmpo5uJkgrh84A0WPm9HO4WZhIEYEStKURys
- NvZuZg3+ogkvZQjOuwQVni+yf9ADJtbY7OKuLW9GbcTdZkz08k6uTbloOTucwIbrjzAcJvOBAUG
- SeLHsuqmEkWwRPGlG5BbRlwSPqEwjFNOobsx0MRkNNH5ftlxlPcXljT7GbHp3SOhN9yriy+GCVY
- 5nw8Aw+a3AKmYhdsvrqvhE0y35dD6pkyzJEyH+e2iDfbxFaGr95hg9nAWnypFo42ix0gVWnN4Jg
- uD+qcNrLTG45sxyrJtgqlw1lcWgT52BOa/N9TmGM81Rkvl5oA+mhxc7kKcI3YjWDzos/ohyW8tv
- b5xDd5WsE4Tz+lcLSivz4=
-X-Received: by 2002:a05:690c:6182:b0:8a0:76e8:c738 with SMTP id
- 00721157ae682-8b5201f370cmr186776107b3.0.1796250974285; 
- Wed, 02 Dec 2026 14:36:14 -0800 (PST)
+ bh=NkCHri76SoLJDwXgJkKddTPs+IDzWYeVlPdUpiqz0ho=;
+ b=UircU0fjMUuSxRJDxTSsvDcfzbefHa7QnJ+qokVSWwtziwSNwXAT4kocaOawbtMVCz
+ 8Y6q9tc0V9/MCZ5vvLjNbk8SS1D8miTcuUt4GxJji87Z2lkm1iyCrNcMlt6+Dms6f69s
+ MCDyrFpOpX7dB2BauXbazQhJRgHwELEv5jxwh4kYNyrOTgS84DF+xq+Q+X3MmCMEwuKE
+ FlwrbiH21Mhta7FZHuLIcOKK73HnIMb3ykk3QxWqv0dcUashHifxHL/Vql7bsCZa66ec
+ yBPiJ02SnCJ54mOkcBTSz+Hfv3EPRBed/pvGPScam6zcSvQJVSHVK8CsQtB8xzk4KSsd
+ jf+w==
+X-Gm-Message-State: APuU4Z+dSC6LXXfkO4uZCAbgDHHvoB/ptSRUTTjsMeOnIyKbI32gb9rd
+ lj5tzhMuSjMPIfIq/RzDKbnqmSxk2PgWIGhd1jBBPuPJI+gA2gdLg34k1TAphZ3z
+X-Gm-Gg: AZFdTZdmJCHAnEgZsjq2wPbKU6okbSj1A8cgD/7MrIg5YbxRTfgdBVvS/0010pAZKpW
+ UMy9a0ElPsNm0rzf2dJQgLxn2iVXTbhZuMWrxr7mj7k2wuWa60yAjkCRuoT1S76wKnW+MTgktHt
+ IGDgouWSCCTIUc+BRGpqUHm7hVNGMZO0mHYht6gnFAdPmn5UJ+cKFDuY45yXDHE0s6nwB00oWCt
+ 136RYiTLZtsDF78THLnJNdzv9ahCLJa2y6xGNTPGM5c58qapo8S56kzdSjC97XUe1+xlWa+P+TA
+ t1nWArk+QfCGwSGy3ggKT3mHjwnMJdqT/sBZ8peFrcznbHTrhFdV7nTAp6CRdn9xrnel+4S8e8k
+ o7jCGik98SfUTsLngkZd9ZHoe397MSohJv63TceBcnHEskZHOI4gSQ48uBVa9hYUKGW+glXOK3w
+ aUKuU72MjdjKWMwxuTLnIL5dzio7CiUk+LT3h0O5la2P7iXkWABHWLXIsiaPp1iUaIMoWS/tgRi
+ EkkgWIBuJLVmM+bZ99WefAqnDqpsNr9iQMdS19O7wg0zfTwdr278X4CyVTwjSsT/8UxGes0MLNm
+ al/ZwfeQsRy2/DWgVPpmbbupNAPHnh7jwcq7ex1b6m6fguuqgYc744KXocS4Kdm9bV10nb3CsMV
+ FvIPunu5Fbrh0W3AtvhdKXTp4waXoVfKDV/fTHeyvQtR/FQb3ppyMedQ++NFu6Zv5hf8rHjY0S6
+ 70G8o0jUzOAxeAr2fFr0SkPHoYJlnC9un+6BWyhU2M
+X-Received: by 2002:a05:690c:4689:b0:8b4:cbe3:292 with SMTP id
+ 00721157ae682-8b5f5966571mr1526867b3.4.1796250978905; 
+ Wed, 02 Dec 2026 14:36:18 -0800 (PST)
 Received: from localhost (107-220-129-194.lightspeed.chrlnc.sbcglobal.net.
  [107.220.129.194]) by smtp.gmail.com with ESMTPSA id
- 00721157ae682-8b5203325adsm165424327b3.37.2026.12.02.14.36.13
+ 00721157ae682-8b520ca0cf8sm161009437b3.29.2026.12.02.14.36.17
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 02 Dec 2026 14:36:13 -0800 (PST)
+ Wed, 02 Dec 2026 14:36:17 -0800 (PST)
 From: Matt Turner <mattst88@gmail.com>
-Date: Wed, 02 Dec 2026 17:36:08 -0500
-Subject: [PATCH 02/14] drm/amdgpu: only give the hung job to its own
- device's coredump
+Date: Wed, 02 Dec 2026 17:36:10 -0500
+Subject: [PATCH 04/14] drm/amdgpu: take a coredump before resets done by a
+ reset handler
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-amdgpu-devcoredump-v1-2-3dfa0e033b97@gmail.com>
+Message-Id: <20261202-amdgpu-devcoredump-v1-4-3dfa0e033b97@gmail.com>
 References: <20261202-amdgpu-devcoredump-v1-0-3dfa0e033b97@gmail.com>
 In-Reply-To: <20261202-amdgpu-devcoredump-v1-0-3dfa0e033b97@gmail.com>
 To: Alex Deucher <alexander.deucher@amd.com>, 
@@ -82,14 +82,14 @@ To: Alex Deucher <alexander.deucher@amd.com>,
 Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
  linux-kernel@vger.kernel.org, Matt Turner <mattst88@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2399; i=mattst88@gmail.com;
- h=from:subject:message-id; bh=9IgeKnopApUTyjcm+xXPNA+1eQ1XT2BzeTZIl2kgWKU=;
- b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLIF5kY4iWgo5PwONFL/zcOrWMse+/LUIafigIsFU4tSh
- dx2f+nv+MjCIMbFMFNMkSVuvSLLrLYdS31OS/+CmcPKBDJEWqSBAQhYGPhyE/NKjXSM9Ey1DfUM
- gQwdo3iInB6DRmZxcWlqkW5aQZFDXn5JYklmfl6xXn5Bal5BeoFeWmZaSUZGflFxKtAIvbzUElN
- XRzcjQwMTS0cLMycLR1MTZ2cnQyc3R0dnVycjS3MTA2dLRxNXS3MGLk4BmGskQhj+aakGTOFn+p
- t1UMQ78fkZnqdJx20vzXH3aJgxZYXnA72wKIZ/5ks770Z5n7/C4jDfV/9hlJTBZReHHo/985c7f
- /krYaLCAAA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5478; i=mattst88@gmail.com;
+ h=from:subject:message-id; bh=mtZNGJUhat+24txQOtLxn+dGkvDbfGHwqimiVYCkDag=;
+ b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLIF5kb8e7Pl3f3Eh5PEGOtLHmVscF5wxSOipazTu9Q6v
+ yRaZ7NmxwcWBjEuhpliiixx6xVZZrXtWOpzWvoXzBxWJpAh0iINDEDAwsCXm5hXaqRjpGeqbahn
+ CGToGMVD5PQYNDKLi0tTi3TTCooc8vJLEksy8/OK9fILUvMK0gv00jLTSjIy8ouKU4FG6OWllpi
+ 6OroZGRqYWDpamDlZOJqaODs7GTq5OTo6uzoZWZqbGDhbOpq4WpozcHEKwFxzN56R4cC6LUkza0
+ Wnu7KtuVhRtD/vk6fzqX9hjx4Gl+3gF61ykWH48fyaHrcKf5uJwZWLlvb11VuDPaeXBnUs2Dt3l
+ 4TerTRGAA==
 X-Developer-Key: i=mattst88@gmail.com; a=openpgp;
  fpr=3BB639E56F861FA2E86505690FDD682D974CA72A
 X-BeenThere: amd-gfx@lists.freedesktop.org
@@ -110,55 +110,135 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The job timeout handler takes a coredump for every device in an XGMI
-hive and passes the hung job to each of them. The coredumps of the
-other devices then name a ring of the requesting device as the one that
-timed out, and include the IBs of a job that never ran on them.
+With a reset handler, such as the mode2 handlers of aldebaran,
+sienna_cichlid, SMU 13.0.10 and soc_v1_0, amdgpu_device_pre_asic_reset()
+returns after the handler's prepare_hwcontext(), before dumping the IP
+state. amdgpu_do_asic_reset() then returns after restore_hwcontext()
+without calling amdgpu_device_reinit_after_reset(), where the default
+reset method takes its coredump. So a recovery that is not started by a
+job timeout, which takes its own coredump, produces no coredump when one
+of these handlers does the reset.
 
-Pass the job only to the coredump of the device it was submitted to.
+Check whether a reset handler will be used, and if so dump the IP state
+and take the coredump at the start of amdgpu_device_pre_asic_reset(),
+before prepare_hwcontext() suspends the IP blocks and before the fences
+are force completed, so that the dump still has the rings with
+unsignaled fences. The VRAM lost check is not known yet, so it is
+reported as skipped, as for the coredump taken on a job timeout.
 
-amdgpu_device_reinit_after_reset() does the same, but cannot hit it
-since commit c67db6a6a6be ("drm/amdgpu: Do core dump immediately when
-job tmo"): the timeout handler is the only caller that gives
-amdgpu_device_gpu_recover() a job, and it sets AMDGPU_SKIP_COREDUMP.
-Change it too, so that it stays correct if another caller passes a job.
+Factor the handler lookup out of amdgpu_reset_prepare_hwcontext() for
+the check, and use it in amdgpu_reset_perform_reset() as well, which
+did not check for a get_reset_handler callback.
 
-Fixes: 5e592956cc36 ("drm/amdgpu: add ring timeout information in devcoredump")
-Fixes: c67db6a6a6be ("drm/amdgpu: Do core dump immediately when job tmo")
 Signed-off-by: Matt Turner <mattst88@gmail.com>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_device.c | 4 +++-
- drivers/gpu/drm/amd/amdgpu/amdgpu_job.c    | 2 +-
- 2 files changed, 4 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_device.c | 14 +++++++++++
+ drivers/gpu/drm/amd/amdgpu/amdgpu_reset.c  | 40 ++++++++++++++++++++++++------
+ drivers/gpu/drm/amd/amdgpu/amdgpu_reset.h  |  3 +++
+ 3 files changed, 49 insertions(+), 8 deletions(-)
 
 diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-index 85a22af69ba4..4a98a667526d 100644
+index 9b61589b891e..970669af110a 100644
 --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
 +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-@@ -5262,7 +5262,9 @@ int amdgpu_device_reinit_after_reset(struct amdgpu_reset_context *reset_context)
- 				vram_lost = amdgpu_device_check_vram_lost(tmp_adev);
+@@ -5140,6 +5140,20 @@ int amdgpu_device_pre_asic_reset(struct amdgpu_device *adev,
+ 	if (reset_context->reset_req_dev == adev)
+ 		job = reset_context->job;
  
- 				if (!test_bit(AMDGPU_SKIP_COREDUMP, &reset_context->flags))
--					amdgpu_coredump(tmp_adev, false, vram_lost, reset_context->job);
-+					amdgpu_coredump(tmp_adev, false, vram_lost,
-+							tmp_adev == reset_context->reset_req_dev ?
-+							reset_context->job : NULL);
++	/*
++	 * A reset handler suspends the IP blocks itself in prepare_hwcontext()
++	 * and restores them without amdgpu_device_reinit_after_reset(), which
++	 * is where the coredump is taken for the default reset method. Take
++	 * the coredump now, while the IP blocks still hold the state of the
++	 * hang and before the fences are force completed.
++	 */
++	if (!amdgpu_sriov_vf(adev) &&
++	    !test_bit(AMDGPU_SKIP_COREDUMP, &reset_context->flags) &&
++	    amdgpu_reset_has_handler(adev, reset_context)) {
++		amdgpu_coredump_dump_ip_state(adev);
++		amdgpu_coredump(adev, true, false, job);
++	}
++
+ 	if (amdgpu_sriov_vf(adev))
+ 		amdgpu_virt_pre_reset(adev);
  
- 				if (vram_lost) {
- 					dev_info(
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_job.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_job.c
-index 8689a3c933b2..fa13d7beba80 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_job.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_job.c
-@@ -77,7 +77,7 @@ static void amdgpu_job_core_dump(struct amdgpu_device *adev,
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_reset.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_reset.c
+index c8016fa55a92..43ca25081213 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_reset.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_reset.c
+@@ -232,14 +232,40 @@ int amdgpu_reset_fini(struct amdgpu_device *adev)
+ 	return ret;
+ }
  
- 	/* Do the coredump for each device */
- 	list_for_each_entry(tmp_adev, device_list_handle, reset_list)
--		amdgpu_job_do_core_dump(tmp_adev, job);
-+		amdgpu_job_do_core_dump(tmp_adev, tmp_adev == adev ? job : NULL);
++static struct amdgpu_reset_handler *
++amdgpu_reset_get_handler(struct amdgpu_device *adev,
++			 struct amdgpu_reset_context *reset_context)
++{
++	if (!adev->reset_cntl || !adev->reset_cntl->get_reset_handler)
++		return NULL;
++
++	return adev->reset_cntl->get_reset_handler(adev->reset_cntl,
++						   reset_context);
++}
++
++/**
++ * amdgpu_reset_has_handler - check whether a reset handler will be used
++ * @adev: amdgpu device pointer
++ * @reset_context: the reset context
++ *
++ * Like amdgpu_reset_prepare_hwcontext(), this may choose the reset method and
++ * store it in @reset_context if none was requested.
++ *
++ * Return: true if the reset described by @reset_context is done by one of the
++ * device's reset handlers rather than by the default method.
++ */
++bool amdgpu_reset_has_handler(struct amdgpu_device *adev,
++			      struct amdgpu_reset_context *reset_context)
++{
++	return amdgpu_reset_get_handler(adev, reset_context);
++}
++
+ int amdgpu_reset_prepare_hwcontext(struct amdgpu_device *adev,
+ 				   struct amdgpu_reset_context *reset_context)
+ {
+-	struct amdgpu_reset_handler *reset_handler = NULL;
++	struct amdgpu_reset_handler *reset_handler;
  
- 	if (hive) {
- 		mutex_unlock(&hive->hive_lock);
+-	if (adev->reset_cntl && adev->reset_cntl->get_reset_handler)
+-		reset_handler = adev->reset_cntl->get_reset_handler(
+-			adev->reset_cntl, reset_context);
++	reset_handler = amdgpu_reset_get_handler(adev, reset_context);
+ 	if (!reset_handler)
+ 		return -EOPNOTSUPP;
+ 
+@@ -251,11 +277,9 @@ int amdgpu_reset_perform_reset(struct amdgpu_device *adev,
+ 			       struct amdgpu_reset_context *reset_context)
+ {
+ 	int ret;
+-	struct amdgpu_reset_handler *reset_handler = NULL;
++	struct amdgpu_reset_handler *reset_handler;
+ 
+-	if (adev->reset_cntl)
+-		reset_handler = adev->reset_cntl->get_reset_handler(
+-			adev->reset_cntl, reset_context);
++	reset_handler = amdgpu_reset_get_handler(adev, reset_context);
+ 	if (!reset_handler)
+ 		return -EOPNOTSUPP;
+ 
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_reset.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_reset.h
+index c9f23a8e8db8..6dac886de9a9 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_reset.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_reset.h
+@@ -145,6 +145,9 @@ struct amdgpu_reset_domain {
+ int amdgpu_reset_init(struct amdgpu_device *adev);
+ int amdgpu_reset_fini(struct amdgpu_device *adev);
+ 
++bool amdgpu_reset_has_handler(struct amdgpu_device *adev,
++			      struct amdgpu_reset_context *reset_context);
++
+ int amdgpu_reset_prepare_hwcontext(struct amdgpu_device *adev,
+ 				   struct amdgpu_reset_context *reset_context);
+ 
 
 -- 
 2.56.1
