@@ -2,87 +2,82 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34FF7606A32F
-	for <amd-gfx@archiver.kernel.org>; Wed,  2 Dec 2026 00:47:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC93C606A31A
+	for <amd-gfx@archiver.kernel.org>; Wed,  2 Dec 2026 01:42:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CfjDaBks
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cqlsuYyq
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CA2F210EB07;
-	Wed,  2 Dec 2026 00:47:48 +0000 (UTC)
-Received: from mail-qt1-f170.google.com (mail-qt1-f170.google.com
- [209.85.160.170])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4634810EB2B
- for <amd-gfx@lists.freedesktop.org>; Wed,  2 Dec 2026 00:47:43 +0000 (UTC)
-Received: by mail-qt1-f170.google.com with SMTP id
- d75a77b69052e-55d2f5f1e26so133424331cf.3
- for <amd-gfx@lists.freedesktop.org>; Tue, 01 Dec 2026 16:47:43 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796172462; cv=none;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4DC7210EA82;
+	Wed,  2 Dec 2026 01:42:07 +0000 (UTC)
+Received: from mail-qv1-f45.google.com (mail-qv1-f45.google.com
+ [209.85.219.45])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D9AB610E98F
+ for <amd-gfx@lists.freedesktop.org>; Wed,  2 Dec 2026 01:42:00 +0000 (UTC)
+Received: by mail-qv1-f45.google.com with SMTP id
+ 6a1803df08f44-91e7fc8265aso77013966d6.0
+ for <amd-gfx@lists.freedesktop.org>; Tue, 01 Dec 2026 17:42:00 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796175720; cv=none;
  d=google.com; s=arc-20260327;
- b=p7JoSn1e8ER3rnVX7VFI8LSOEhedQU1qKp4bNKNBeXy+bMKsmeW/KmFiMKDuoH5RLl
- GSz92wFOH99SXWXf63AejYC2Hs47FeFMODLg39btS5RkJHHaNYKwjDDTKYTz0yXuh+da
- G7QEcU0Fv59DPMv1Ca6jdXrc+y3TqG269xtH8nQsWiB3biLjzTlabyaTVRzGrFohO2ai
- GVq1aDyVr+JGzX4+mAdXo0i7wIIxCCerwiG0moN0LEdEZND02ihwxvJZkvlXrWhW0LKI
- qW4LticEfErNlX65y+W/XvOnW8vg7hy8c1WXgLVm1SH/oKDO7QYiqyVJcdTEE3TTqViA
- ptPQ==
+ b=rVOBvNnm0uz9kO1p77ex076eCHOv9SGzei2WWFuMCGNXNDnQvKgc/oFkPBy9x3hOew
+ d9B/zeSiElmku5R87MChKLEizZ3+vwzHO6EFa7amp22a5R1qNXd+QxXPhnyOMBnTCNzn
+ geO8adjGMFqvllVw6FDh3tp6ai0jNwMTv72j2FUZTl99mZz+McyMMnygSInvMrzMsRG+
+ Gznja7cUnJx1xEmlH41bDRdBzhe2LNbw1ThiR1LZOPo69Q6cA09b5mYHqTLm8Xa5Hv3h
+ 5jU8iaQwWiiA4ZyMhZUriyvinfCD5U/1H6znEM4M2qMN4ZFJaxRUYKblYFk5tfN8FQAf
+ cbWQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=llJhTPL6z2c1LttEehaDMUJcS2Du3M5DHNEi8f+xCLM=;
- fh=xiGDihFrGiUSeSB5ubcGYdpJ8XX1FSDIHPSs3BvNMcc=;
- b=pN2yjK/KO+uixYIvuRNdRd7hg7Pf1ioHtp1rRUs/6WVZ28acXeEz3nj5A0ahseBood
- oGRpEaobU4XREpLgTx0xerexwhubyXa/+a8sAf88dUCWqHQRy0yc0ZxG2uCmp3BoceBb
- XkU+r1JZBsP9LsDSzs5c/jgv65/iEJ4Y/TCpHgQlcRNMyagHiaeaEN8exXAYJv3NXdo7
- B8NROGNg1BxpAoV56f46DWFPtEKax/lHeEW8Y+Xhnb2kBxsgdkpW86wudxuLfI8ypMgQ
- n646gbEzAaaPJtSJqTFwJzU9vTbZLUmEo0mQAK+1DqIwTb3YWP/GCsmT3B82NXT8rrUt
- 608g==; darn=lists.freedesktop.org
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:dkim-signature;
+ bh=IVIj/eWSexhNXzsSLGSpREi6blQ4IZ5dDhQMIg9eZdo=;
+ fh=GzWdvxajTQVacm+L5NHBF/KqgyHUVINKWF4rdKtKDXI=;
+ b=dsPdFleKyNQtAMLiZsRjAfjQ5amFfCpr7n8DA0ZtRaD41Kj81r/wFcMO/HAA8KerZ0
+ 02C80AR8GEusZcjpNS8DbdEbVIXKd300aOl2bBZir1YlOZEuzmiyMaWyHoIzZR7k0YSq
+ OMfAhwTD+Lcyt5mtDMHStfmKpANAkZti10BgnuHdihncGXp7g/mM0P5KVq9TB6VqwxQ5
+ hMd2rhg4K22ioCQfXwoUHrudEbUCRbCAbvtFr8MLtwK2VlpKieoqy2NYaowi5HGpCHuf
+ Oj/IUd+yR0m6iNUSoyr+Q2jtR4/zwuFyb77zHpdvQglYyFIxkOqGWB4yt15BOQ4iXbAb
+ Bb+g==; darn=lists.freedesktop.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796172462; x=1796777262; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=llJhTPL6z2c1LttEehaDMUJcS2Du3M5DHNEi8f+xCLM=;
- b=CfjDaBks1ihOFjUcemVcgNcmRZ0zHYnVa97IXdLvOI+NTJPbTEVM3jns8fyOkvWBjM
- 2xUz4TmaqcJruMb9VGM6lZGGqEkrKyjj8DHo9TFk2HuprsGTMTsRj+VKyE+Y7cSZN8fi
- Yy96KsZE2425wMDzmj6BoDBZCJap63AADb75H5Zdzfq3nfgXSJLR59m9MP2WZBMmE/Yj
- HlA0yAfVTzj7XxnhovVanieDElKJ8d2pGF6h3mMjcPm23AD3KpJSHx3eJ4nkXWKpADl0
- dTVeO8EdKoz31DV+NcMbsoOmqtzL7Cn7Rcm2h/etdZZcRjTpxXcmg7Ib/CblA9o6aEIc
- nC8w==
+ d=gmail.com; s=20260707; t=1796175720; x=1796780520; darn=lists.freedesktop.org;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=IVIj/eWSexhNXzsSLGSpREi6blQ4IZ5dDhQMIg9eZdo=;
+ b=cqlsuYyqYAsyrFikXV5nV3e4aCj1HUmTWxyWcI9cOVmq21zq4Ye5g+qLcAJ2roBbuQ
+ 1tYPH6k+Ye6krRBLGyfxdabnio0Eh2DpcSqQUjfjJH94y9uvD3E3SPW/sMUfly2X6DdS
+ EEaW5fq3/yhJ6YBxH2kIwly345S6APhtR0bMSZPJoiWAMdUr6iYNNIL6NR6U3Ng+iwzH
+ YMFlRHF2KJZ3U3NECu0JR4YX0DFCe5RwQfJzYZRxiVFZ2FfCfnwHvqg9cJgZdNolP6Bz
+ prCt+5TpONLiFeKJUIBQHZ+cuvWiw2FE3rXffzqYJDVCx9kUuOMeprFRiU9UkP8JY4yl
+ kcqg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796172462; x=1796777262;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=llJhTPL6z2c1LttEehaDMUJcS2Du3M5DHNEi8f+xCLM=;
- b=lWeFNA6J2pMERSOSVF6g4QlI1qRULPWINiJ2BQhvU6HeOTLM0qwRekqilNRVO7JRKT
- Tr1xDPzM3RHyZlRTp1c/92X+HP0Y9C3sBaWGazxK/WaMEOV3AtoUC6ijVZLi6aidILye
- Mf+NCfxZ6gWxlH7xjZFR8hYkjBhttb+Vf3Gog/XxtaYLLou0WI1s5JgiuBbpBAgRXGNP
- H+aHmu30T8HHXj1/M8LhAjHcc0wz7wgYE6qgtxSzb9GQ2h6uxE/9cG/HNsq3t0cZZGha
- 0wBu0ZfrIjqhHlRh00HyJJn6uLAB6zYeaYeMPsHy9nwjBvfdHHoa0Jl35fL/+zKxVfmo
- vusA==
+ d=1e100.net; s=20260707; t=1796175720; x=1796780520;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=IVIj/eWSexhNXzsSLGSpREi6blQ4IZ5dDhQMIg9eZdo=;
+ b=FBZiAy0eP/qxcelcQ5IIAa+o6pIiXIRKw/bqA8CSdU8UaVeYFuT1xwhRGBiwmWHlpO
+ yikVIX8xkkeuEFlxAD9a7hrcQW5Z/uehjdnL+0dqgPqcrue5027kEUqt/GcRab0fV84s
+ ktU+hsEOEhz+N5H0AccDyvT3R7aUn4Y99dP6k+IE3/9LW5BlkNGG7uFbkc0yZyvIoHRw
+ hoE8ItKvBHAH6fb30ZnYgfXCHRZdSkrcHAVpjhe5xkTiATWheg001a5jWzvwUr+n/whL
+ IGoMBZysZol6gYpVaFtC6wDY4jTMgcFbzRTcDA4d3h6jz8sFJfdjoU80e84Co+eKXM3L
+ QLPQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErHC0tokU8SDrk9ixrha9UyPs4ldVqiNOIB5Ghj/NZZw8sW6vHZaBi+KLXqAa63Z1VlLCeImynXI@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z/X1ApSr3qlhQPSWZY71EMvjiY7XVEffvGX0v3mZTS7xtQxcMLt
- a8KS2lZxGo54Ov8yi7z6T8Pwfn/2LUAp+OPOuqHfqpYrlzBU71PJRX3cU8ZOmRYdc2W7nNPKdYI
- 8/P15A0/lEfKk1cGLaSe3AociDjJibY0=
-X-Gm-Gg: AZFdTZchMI0iFqxttFv4bYjFD2j3YQx2HtkG2ZBl5Clw5hNy3zLzT0XBDta/NVh3kcs
- DrUEeyiryOBrAawyssEmhT7/BJX1U1pwNi97DihC03ROtN9G5EAErNWtJAk0uUjW/5eDwBR/h5h
- Iwanc0Hfmn1pUFNhT79DM3s+HIiYpPJzlSQRMbrcOcaOVsjAqa0aSkAM9/3zsmyBeiD+ofmK4xV
- sMQXpmGeEEqlUHwJQzMJPIwxITtFei6xWCBFUs6pUkBetxwknzKPl+kTtZQIvwwSJlmKHoo3ik3
- PgOkDoA0rp/odtHLJF97XcWEld7ktNkgYbw7+VucH3yMq/LsqVnKpY8J92gaYMcyqNqgkF9dg+y
- 21lXAjRu7oH+wpcXYMzVHf4dTHYT5zpYxdHztoOhdGrE4Ph/h9zlwPZIHJB7Jq/nPCgnNcm+AEy
- NvWAb6H3M45rPsFHU6bLUyDA==
-X-Received: by 2002:ac8:6906:0:b0:551:53f5:7e4f with SMTP id
- d75a77b69052e-55d76a269eamr645222151cf.22.1796172462067; Tue, 01 Dec 2026
- 16:47:42 -0800 (PST)
+ AL+hErF8nxTJosq3tAV5PA9DqqRoVShXCeMZTjmFZTOmsnXPQnRha/7OkZUA4ZunrIx+lrMf7QtxRf/Z@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z+bArVc2pDIqTmGfNiS+oLVZvOTKpOiUQzixWtc65mwmrYUzT7v
+ vNE6c1H5eqbX+kDW4VS9tJAmnOAiBmxpF7OuDXjStfp/UeRROLCDk5mAdefQRxk6HdCsCrVqBmS
+ /CM5zwBV8hV2n8V1dKWwwbgAp63OBg9E=
+X-Gm-Gg: AZFdTZe3PqQdXEfHegcBS33h2BQuMYQHrgCaO/7ctjYbgwHKbr7+GFfOdj0+mLJg9hb
+ xK6y4tMK39/QS4twQ0F+bAaIR32Cr77i/osdd1H2B/d7vFaRqAI6Z64KqFf7vMkAtgUW29mdLh8
+ 0zIAw3oPw3rFIWpuXpjda0c5yU+EwQNsW66LSmaYLPNdwxyACjd/MsPFlcIVU+ewkl7+NI93+21
+ YTnv10kIAOto6eKTXCpH07RsrNdFvlRIghxz2VYRMtfwVYsPlQ+/dxDMv91+nUR42Sg7FGBCkTa
+ P6s1PJn0Y2ieqYMjlO36GPh4VArB9jYZ35RGlItYTVNE7deP262P2gyir8hXr/oEtsyyVvXndoo
+ rrZSyzrDTdX12MgspqRG/xDyl7lJwhbMsFSD1XsFpoIRgVhMF9Cx6mmfDHof90Pcs3QDXpbdg2+
+ nsKaV1zt4SCrGW3YlxRqDsng==
+X-Received: by 2002:ad4:5949:0:b0:920:a7c3:669e with SMTP id
+ 6a1803df08f44-92134af7bdemr721104176d6.37.1796175719727; Tue, 01 Dec 2026
+ 17:41:59 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <awT8prWsj11TBdmP@nvdebian.thelocal>
- <63eb7b6e-e0a8-4443-a434-0301ed59beae@amd.com>
- <CAPM=9txheaE3=fp7=n4fYh-xshxOm+Tv=eQn9wvHVAc-b1JKDQ@mail.gmail.com>
- <79d62f9a-cea8-4149-a673-7ef86942410d@amd.com>
+References: <79d62f9a-cea8-4149-a673-7ef86942410d@amd.com>
  <20261127125753.GS246011@ziepe.ca>
  <eae24bcc-5d49-4f7a-a66b-164e8ff73bdd@amd.com>
  <aw1S9_aGYflXPzjU@nvdebian.thelocal>
@@ -91,15 +86,17 @@ References: <awT8prWsj11TBdmP@nvdebian.thelocal>
  <20f5fb10-b71a-40f9-bbb2-f99b4002bf08@amd.com>
  <aw6MunWRlt-_MIke@nvdebian.thelocal>
  <53a32383-4cf6-42ac-bbd5-476e69a3be5f@amd.com>
-In-Reply-To: <53a32383-4cf6-42ac-bbd5-476e69a3be5f@amd.com>
+ <CAPM=9txYvRT=bdSk5D56W9Wu5+UnfcGz-8Msj+wOns-XNXw1Ww@mail.gmail.com>
+ <20261202013043.GC351887@ziepe.ca>
+In-Reply-To: <20261202013043.GC351887@ziepe.ca>
 From: Dave Airlie <airlied@gmail.com>
-Date: Wed, 2 Dec 2026 10:47:28 +1000
-X-Gm-Features: Aa3M54qmUPEoBGH-IsZUx4oBESfv_rPJJ2QJl1jfdsOqORh1OzgdLVC_fx7cFcA
-Message-ID: <CAPM=9txYvRT=bdSk5D56W9Wu5+UnfcGz-8Msj+wOns-XNXw1Ww@mail.gmail.com>
+Date: Wed, 2 Dec 2026 11:41:46 +1000
+X-Gm-Features: Aa3M54odhkQNsBt0EDBRQFJ7hlBehml-tWvzhsMJ1epnsVBq1GlpzSa54ARCfe8
+Message-ID: <CAPM=9tzBhoM0cdGVZ-d1T8Dgxtmh6K-zXGLqz9JcswXtQ66EDQ@mail.gmail.com>
 Subject: Re: [PATCH v3 03/24] dma-buf: Add the SGT DMA mapping type
-To: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-Cc: Alistair Popple <apopple@nvidia.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
- Sumit Semwal <sumit.semwal@linaro.org>, 
+To: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ Alistair Popple <apopple@nvidia.com>, Sumit Semwal <sumit.semwal@linaro.org>, 
  =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
  Simona Vetter <simona.vetter@ffwll.ch>, Matthew Brost <matthew.brost@intel.com>,
  Vivek Kasireddy <vivek.kasireddy@intel.com>,
@@ -123,7 +120,6 @@ Cc: Alistair Popple <apopple@nvidia.com>, Jason Gunthorpe <jgg@ziepe.ca>,
  jhubbard@nvidia.com, 
  chaitanyak@nvidia.com, Leon Romanovsky <leon@kernel.org>
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -141,116 +137,111 @@ X-Spam-Status: No, score=-1.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 1 Dec 2026 at 23:25, Christian K=C3=B6nig <christian.koenig@amd.com=
-> wrote:
+On Wed, 2 Dec 2026 at 11:30, Jason Gunthorpe <jgg@ziepe.ca> wrote:
 >
-> On 12/1/26 10:33, Alistair Popple wrote:
-> > On 2026-12-01 at 19:11 +1100, Christian K=C3=B6nig <christian.koenig@am=
-d.com> wrote...
-> >> On 12/1/26 08:13, Alistair Popple wrote:
-> >>> On 2026-12-01 at 15:05 +1100, Dave Airlie <airlied@gmail.com> wrote..=
-.
-> >>>>> The problem is I can't figure out how to build that low level API.
-> >>
-> >> Seconded.
-> >>
-> >> I can give you quite a bunch of requirements based on what the high le=
-vel DMA-buf API and uAPI has on functionality and based on what I have seen=
- on use cases in the wild.
-> >
-> > I think a bunch of requirements would be helpful, because they've kind =
-of been
-> > scattered across threads at this point and I concluded it was kind of i=
-mpossible
-> > to build given the constraints.
-> >
-> > In particular the one thing that PCIe P2P, IOMMUFD, KVM, etc. all need =
-is the
-> > physical address. That is the vendor agnostic thing below but providing=
- that has
-> > been consistently NACKed and I can't see how you can make any low level=
- API work
-> > without having the physical address.
+> On Wed, Dec 02, 2026 at 10:47:28AM +1000, Dave Airlie wrote:
 >
-> Yeah good point, let's start with that one. There are multiple problems w=
-ith using physical addresses.
+> > I think this is clearly where the divide is. I'm with Christian here,
+> > the exporter allocate the resource, then it owns the lifetime of the
+> > resource. In order for it to have complete ownership of the lifetime
+> > of the resource it needs the ability to remove the resource from other
+> > users (i.e. importers). If the exporter wasn't to free some pages, it
+> > should have all the information necessary to do so but traversing a
+> > list of places the object has been imported and a method to forcible
+> > unlink it from that side.
 >
-> First of all a physical address is only what the CPU can see, but there a=
-re a lot of use cases where you need to access resources the CPU can't reac=
-h. For example hidden device memory or even system memory where the CPU int=
-entionally has no address for because of digital rights management reasons =
-etc... Taking a look at all the use cases I have seen I would say that DMA-=
-buf actually contains more non CPU accessible resources than CPU accessible=
- ones.
+> If you change iommu mappings without telling the driver you will
+> create data corruption as new mappings can fall to places the device
+> is still doing DMA.
 >
-> Then especially for PCI a physical address is only halve the information =
-you need. The importer can also need additional info to stitch together the=
- TLP, like SH, snooping bit, atomic access ops etc....
+> The driver MUST be involved in any reclaim/move/revoke process and
+> DMABUF already has APIs for that. Managing this lifetime is one of the
+> main things it does.
 >
-> Then there is the reason that we have seen a tremendous amount of cases w=
-here importers abused the physical address and/or struct page pointer which=
- was unfortunately accessible through the SGT. To be honest I can't count t=
-he number of CVE entries given to such bugs.
->
-> There are some use cases for KVM for example which need physical addresse=
-s, but to be honest they look like corner cases.
->
-> Ideally even the exporter shouldn't work with physically addresses I thin=
-k. For example even when you have a PCI P2P API which fills in your mapping=
- it should work with PCI BAR, offset and length and and not a physical addr=
-ess into the BAR.
->
-> > I know in the past you've suggested passing all the importer context th=
-rough to
-> > the exporter, but that is also a complete non-starter. It lets arbitrar=
-y drivers
-> > implement the mapping wrong and likely get all the life-times, which be=
-long to
-> > the importer, wrong. So until we can solve that I'm not really seeing m=
-uch of
-> > way forward here.
->
-> WOW, wait a second. With the exception of the old interface which pins th=
-ings down the lifetime of the mapping belongs to the exporter and not the i=
-mporter!
+> I don't like this notion we can trust one side more than the other, it
+> isn't like the exporter drivers are amazing clean things either. There
+> is a reasonable level of nannying..
 
-I think this is clearly where the divide is. I'm with Christian here,
-the exporter allocate the resource, then it owns the lifetime of the
-resource. In order for it to have complete ownership of the lifetime
-of the resource it needs the ability to remove the resource from other
-users (i.e. importers). If the exporter wasn't to free some pages, it
-should have all the information necessary to do so but traversing a
-list of places the object has been imported and a method to forcible
-unlink it from that side.
+This isn't just about trust, it's about lifetime and ownership. If the
+exporter owns the resource, the exporter should have all necessary
+information to invalidate the resource and give it back to the system.
 
-This directly conflicts with Jason's idea that I'm not giving
-exporters the importers iommu_domain. I think we have to break this
-deadlock to move forward.
+> Importers are expected to unmap. I think we have to consider any one
+> that doesn't to be broken. You can't fix broken with more broken
+> things like force DMA unmapping and hoping that there is an iommu,
+> then hoping no corruption happens to crash the system.
 
-I think I'm still with Christian though. I think you need to export a
-"dma-buf" with a list of supported both platform and device specific
-types that it can be imported into.
+But we should allow the exporter to tell the imported to invalidate,
+wait for a response and then have the exporter free it. What the
+importer does in the invalidate is up to it, but the exporter controls
+the resource lifetime and any things bound to it. If the importer
+fails to invalidate the resource then that is a clear problem. But an
+exporter can at least control all the mappings for the resource and
+tear them down without leaking things.
 
-Then the importer has to give the exporter the "dma-buf", the type of
-import and a set of meta-data about the type so the exporter can
-create the mapping and track it, so it can clean it up later no matter
-what the importer does. The exporter owns the lifetime of the object
-and all things created from it. The exporter then gives back to the
-importer a result of per-type meta-data.
+>
+> I just saw someone in drivers/media do the most insane thing with the
+> new DMA API, unbelievable. No matter what we build someone will find a
+> creative way to abuse it.
+>
+> We need to have a 3rd party "Switzerland" if you want to keep this
+> direction that limits the exposure of either side to the details.
 
-for dma-buf the import meta-data is the struct device, the output
-meta-data is a mapped sg for  that device.
-for PCI P2P, import meta-data might be just the PCI address of the
-importer, snooping, atomic access?, maybe we validate it can be
-reached, but then we return PCI BAR + offset/length lists.
-for iommufd, import meta-data is the iommu_domain, the exporter maps,
-and hands back the correct table of addresses
-for UALINK, import meta-data is some ualink handle, and the result is
-some other ualink handle.
+If I had rust for this I'd be happier, but we don't get a switzerland,
+but we should at least be speaking in terms of ownership and lifetime
+of resources and what can reasonable be defended against.
 
-The common theme being the exporter has enough information to always
-be able to clean up anything it exported.
+>
+> > I think I'm still with Christian though. I think you need to export a
+> > "dma-buf" with a list of supported both platform and device specific
+> > types that it can be imported into.
+>
+> This was the entire idea behind the mapping type series, it came out
+> of Intel asking for support for ualink.
+>
+> > for dma-buf the import meta-data is the struct device, the output
+> > meta-data is a mapped sg for  that device.
+> > for PCI P2P, import meta-data might be just the PCI address of the
+> > importer, snooping, atomic access?, maybe we validate it can be
+> > reached, but then we return PCI BAR + offset/length lists.
+>
+> No, the output is always a dma_addr_t, the dma api natively supports
+> P2P. You have to decorate it in a special flow to make it work.
+>
+> Also nothing uses PCI BAR + offset/length. If you want to make that
+> you can in your own "Switzerland" <shrug> but it is an unnatural
+> interface in practice.
 
-If neither side gives on this I think it will continue to be stuck.
+Okay maybe on that one we can give in, I do think path + offset/length
+lists might make sense for things like NVLINK/UALINK though were there
+is more arbitrary path to the resource than just what is CPU visible,
+but maybe dma_addr_t can encapsulate that, but for some things it
+might still make sense. A lot of this ends up being just "path cookie"
++ offset/length pairs of arbitary address that make sense for that
+path.
+
+> Even the P2P permitted placement selection shouldn't be open coded in
+> drivers, this is a bit tricky to do well and none of the DRM drivers
+> get there.
+
+Because nobody has written the code to do it?
+
+>
+> > for iommufd, import meta-data is the iommu_domain, the exporter maps,
+> > and hands back the correct table of addresses
+>
+> FWIW it is a huge pita to make things work like this inside iommufd
+> and if it gets messed up then iommufd will explode in a bad way.
+> It is so much easier to feed through phys_addr_t since we already have
+> this infrastructure.
+
+It's easier, but you don't respect lifetimes then.
+
+> But if that end up being the only thing that we disagree on then fine,
+> but no giving it directly to any DRM drivers.
+
+Most likely DRM drivers or any exporter will just want to add it to
+the mapping list and call a generic iommu interface to do the work.
+The big thing being they can control undoing it later.
 
 Dave.
