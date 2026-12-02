@@ -2,56 +2,124 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9849A606A322
-	for <amd-gfx@archiver.kernel.org>; Wed,  2 Dec 2026 22:16:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91AB7606A322
+	for <amd-gfx@archiver.kernel.org>; Wed,  2 Dec 2026 22:22:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=ATXsfid6
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=p7KPGW/y
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1FE0210E6B9;
-	Wed,  2 Dec 2026 22:16:49 +0000 (UTC)
-Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com
- [165.173.180.11])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D38FE112560;
- Wed,  2 Dec 2026 22:16:37 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; t=1796249792; cv=none; 
- d=zohomail.com; s=zohoarc; 
- b=JVGDV3hbeWK/bXqzmtekEtKn66QJ+Ee/QyUXEnyf3wRZD2gIIvZ9EboY2Y4Dy3K0FSsnKUzhXX2hYUxQgp3er4zdubRrz2+KyjqLEedrwwLERQaIIEvsMeuyOxol0pgoiXcHHKWPMie4qTi//Pf/IoJfB90xCJl/WJH0DExL5WQ=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com;
- s=zohoarc; t=1796249792;
- h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To;
- bh=8Cpyq93un6J9y+3f8SGW+ILDY3cse+FCl34omyTTRZQ=; 
- b=XsurHJ14p0pTKvEMjCxjJT10PEHYTABVdpNSpyjoqiLhZ6CPYlGmdHmi5LHLQTYurT0OBlK8li6LiZ1IM0a76q4vSomTnfIJY9/NCPmeq+5uKgOB6STnBN0R/5PJG4goamXWmt1xBoYRsGKt7qaCkVmHT6ulkBGCZBhKFv9yr/8=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
- dkim=pass  header.i=collabora.com;
- spf=pass  smtp.mailfrom=robert.mader@collabora.com;
- dmarc=pass header.from=<robert.mader@collabora.com>
-DKIM-Signature: a=rsa-sha256;
- b=ATXsfid6sOssGWb2Xh05m8pQ9Tfo9zOu3r+owYEKCth8/7QBimjtcvYXLnAFGB1GCXgqdpwZPemxCYiCTbZXQl5TvG3Xwr0Z3wx+/mPFykfZLsrC5gWEIcS5690PIY/qtPOCv8ockBepX2b4rjgrIsE7vyJTVb9LWZCWHdzKaRQ=;
- c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1;
- bh=8Cpyq93un6J9y+3f8SGW+ILDY3cse+FCl34omyTTRZQ=;
- h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796249790770397.224792107598;
- Wed, 2 Dec 2026 14:16:30 -0800 (PST)
-Message-ID: <caddd209-992b-44c6-a148-3ea2d0c4af23@collabora.com>
-Date: Wed, 2 Dec 2026 23:16:27 +0100
+	by gabe.freedesktop.org (Postfix) with ESMTP id 33E8510EAAD;
+	Wed,  2 Dec 2026 22:22:42 +0000 (UTC)
+Received: from BL2PR02CU003.outbound.protection.outlook.com
+ (mail-eastusazon11011048.outbound.protection.outlook.com [52.101.52.48])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D69D010EAAD
+ for <amd-gfx@lists.freedesktop.org>; Wed,  2 Dec 2026 22:22:36 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=aFLCHAl1PBram4YBJHKU38+GO6MA8L7SVbiG7xlhgYtJN68BT5SNQrNyREWbaTG/LeEqZLvdFzO2oszUWtUWvCiiRNeMgloqJQtqc0UJbgRnaW5Y3pEtI7KVCQ/kaDQHNg46D8r/TeSsODiT+3QZN9DhQwV/F0xIXTup0KhxBr8YbrKP2O0zV3zmGZ6JEKSrcMHK0uAMWLdzg6gIgYf8dI26VUxWBLYyK7TcpcmK4SoBiug6OP4z2V370KYC1dRbIRbDij390aFiNjGt+zpLvUbVxZceaz3o9uSMHq0N2mly9oc+Ln69QDvtysWXAviO1iMMPN7aV0+1FE2oXgmgUg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=7bjqSD2nLI5w+81p56dsOf4/NgHwuc3t5ASx1mocFrw=;
+ b=pEvmhURJz5XK6SCO4P7NXf9SZuRH9GgyFlYuO/rWdxZI9Y0om7xhVCN37yDNWCLBvMyFnbDG7pTJfM4Oj71yDWkwQ5zpMopcwV3xOjrQZ7OywdjZgPt+nOvIeG9Ug/pEOUOs7cW5sNEy8KKu3ozZJoCICXxqWdv0ihlJfATiYaOdx7s+fgexkdn/i4Och/mM2LHUcW3QI6iegKk0xz4SviSwgBqRuYyr/dHF5eDsP93U687fFE88vkN/bdlbcv8zHM6Apxd3kzTFe/f+O/xJ53bmlcx4BepdOjy2SX7OcGSOFYnpwvktAwDmpVrpAjtCiWkfM9KBNLDFrzxN3xTz/Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=7bjqSD2nLI5w+81p56dsOf4/NgHwuc3t5ASx1mocFrw=;
+ b=p7KPGW/yr0JBAvF8N71C+OhzkAWw8YetN4aTCs1G73I+ZCW3PXZ3jEPE55P8Pg8DKWvU9L3DsK96UM85GJKff8uKOFGVhrqSF/Oxy0TIRCKkYVVyLB/+dsrdpyjiblDAlUZNnDDYHQywZFOtFShPNdQ1gQjkkTHduwkSeMAhf6s=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from LV8SPRMB0063.namprd12.prod.outlook.com (2603:10b6:408:242::10)
+ by CH3PR12MB8186.namprd12.prod.outlook.com (2603:10b6:610:129::10)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 22:22:29 +0000
+Received: from LV8SPRMB0063.namprd12.prod.outlook.com
+ ([fe80::6cb:fff:7dc4:2fc0]) by LV8SPRMB0063.namprd12.prod.outlook.com
+ ([fe80::6cb:fff:7dc4:2fc0%4]) with mapi id 15.21.0662.007; Wed, 2 Dec 2026
+ 22:22:28 +0000
+Message-ID: <6069241d-3815-4cb8-99f2-34a9f0bf4e94@amd.com>
+Date: Wed, 2 Dec 2026 17:22:27 -0500
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] Revert "drm/amd/amdgpu: Use RSMU index and data pair in
+ nbio_v6_3_2 get_pcie_index/data_offset()"
+To: Jiahao Li <Jiahao.Li@amd.com>, amd-gfx@lists.freedesktop.org,
+ Lijo.Lazar@amd.com
+Cc: Shravankumar.Gande@amd.com, Ahmad.Rehman@amd.com, Davis.Ming@amd.com
+References: <20261123191634.765657-1-Jiahao.Li@amd.com>
+Content-Language: en-US
+From: Felix Kuehling <felix.kuehling@amd.com>
+Organization: AMD Inc.
+In-Reply-To: <20261123191634.765657-1-Jiahao.Li@amd.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: YT4PR01CA0448.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:10d::22) To LV8SPRMB0063.namprd12.prod.outlook.com
+ (2603:10b6:408:242::10)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/4] drm/colorop: Define Gamma 2.4 and 2.6 and its
- Inverse
-To: Harry Wentland <harry.wentland@amd.com>, Dave Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-References: <20261119195158.2546927-1-harry.wentland@amd.com>
- <20261119195158.2546927-2-harry.wentland@amd.com>
- <79058ca4-0778-44db-9635-f05e2196e86f@amd.com>
- <11d45e01-7aaa-4bd1-ae36-f3fd54947179@collabora.com>
- <2874f787-b781-4ab1-a457-670b56cb6b43@amd.com>
-Content-Language: en-US, de-DE, en-GB
-From: Robert Mader <robert.mader@collabora.com>
-In-Reply-To: <2874f787-b781-4ab1-a457-670b56cb6b43@amd.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LV8SPRMB0063:EE_|CH3PR12MB8186:EE_
+X-MS-Office365-Filtering-Correlation-Id: 5cbdc8e5-0670-440f-e81c-08df50c2c013
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|23010399003|1800799024|376014|366016|6133799003|18002099003|22082099003|56012099006|10067099003|11063799006|261026121527099003|261028144727099003|261026140227099003|261021121427099003|261009223027099003|261022105027099003|261102123227099003|261021123027099003;
+X-Microsoft-Antispam-Message-Info: 5CjD93BURPn+JM69LEzQDXtSZ2lTGgcPq6QxC6xoum5ofcNuUa+vMvps/bLC0OMwaez2IaP3XjcgXqyRuujVdS1YYh2cT6e40gOvP0O0plM2kbZE4HVR+ugLnmZ5m8f6A8cQumf3zKvBovWAGXt0CRCztjWxO6pluace+zpT720PxlgrecGvWKvt65gixg9Gcsa1xQ6ydEel4pMb5IpVvmRyABFA0I/Ww/sE63AqnPc3IlKS/16W0wG+4MryB0jumZ72RZsUsmdlPNr0IbGwEeCWIcSccyxpvBhYz7O80m2xGm8ajC7CSSl9FMytxpDIn0T95+WJZ7YFX9LWS8by0Lc48tQfA74MRD/4D96OTdJSSiCkmi5tO5Ljr6Iyj83sFHUDzMz5ltS3CkvMUs7QcxT9o4FqQ1EqwzS6Cfunbo5d8iH8SrVH0k8Zrgoq6CPdKfWMSb7g0W/E8K/CEwpvH7gDIaJwSFPAu404aVD63I6SotrQZsURhvEljUYYSSi5muUff6z5vlAX0st6rI60+xxVMoioSQesfB8ZMMYa5B6YOGm3xh7/o/V6lZJqkTTQvuDaTtDAi3rZNzfPmEYhBqqCEjM3LKlgDwbzY8O9I9h7AHhy5UkUJnfxATcbnjOLlVEkK8OVo9ldm/CvhMvBek0T83kzinmS3IjC75dEE5I=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:LV8SPRMB0063.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(23010399003)(1800799024)(376014)(366016)(6133799003)(18002099003)(22082099003)(56012099006)(10067099003)(11063799006)(261026121527099003)(261028144727099003)(261026140227099003)(261021121427099003)(261009223027099003)(261022105027099003)(261102123227099003)(261021123027099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?WEZOK1NVVytOZ0RtZnkvRFJxRzhZeUQvZHgwdFVDTVJSU3pPMlRZem9wcTFN?=
+ =?utf-8?B?OFlnYWpuMFNoNlBqOUZVMk04RmV4a2g2K2wrY05BR3laekRJUnJNQ0lHamV1?=
+ =?utf-8?B?Ky9IbWJiM0grUG9jQmMwYXRKWlQ2b3gycFlKM1M1dkRnN2VwVnhZdVRCcXZV?=
+ =?utf-8?B?bUtYL24zekVicU9VQWVNc2VGODgwTnk2dkl6UjU0WkdDMzNkQTVubjQ1dzdY?=
+ =?utf-8?B?NWhFWmFBakVYZEF4M2xHcVBnTXBnZXh1UUNDU1pxVXViUEdlWDRsMnpYbnhM?=
+ =?utf-8?B?Z0o4UkpqWUNDTFdzYTNXNmZoakMvYzAyMk9qNitkb0ZMZGw3dXZCTDl6WCs5?=
+ =?utf-8?B?ZTJhbEl6OVUrY3g4aVBnNEFhQ3JFZzJ3aG1aQ2dXQXY3TmZZWjlrUVlNaXFI?=
+ =?utf-8?B?M1V3ZTYzVWY1U0Z5aS8wb3ZyVkVZRmNLaEZiNWlVTHV3a3JQM3Jvbm9wZ1Jj?=
+ =?utf-8?B?SFZINVJvaU9IZVB3N240RjRybVlCSnZUWEViTjlsL0kvOHBKUmtRcjJYRGEz?=
+ =?utf-8?B?cXIwSTRtL0ZwSk9JZlI3OGdFWkZPRHBvRktwanRMWDREc3dKTFZQbWV3U3ZQ?=
+ =?utf-8?B?UGNQbUR3elowTnYycDg5ZjR2blJvK0s5UGk2ZmViVlZKT2NWYWxBMnF2b0gy?=
+ =?utf-8?B?cXpWc2RiSk9WUVg2a3cvemNtUWt3VzFNR3RnVEFDRnN2NTNvNndLMFRYQU5n?=
+ =?utf-8?B?T2NSZENXVUwxenhNTlBwOHFrclc4aWlWRUNqa3lpb0d5YjFacnZLQ3o1cmNY?=
+ =?utf-8?B?NzM5bzYzK3hOL0llZVY2VmNDclU5L0JrTEVxaTZ6aGU4WU1Gb1h3QzhiK0dW?=
+ =?utf-8?B?YThWREtUcUpUdXFXaWN1WHI5c2xSU0pyTzFKc3dwVEh1YXJLTHhrQVI3Ymwy?=
+ =?utf-8?B?Y3hXazl4U3dVQnhyQldCMHZaYkRxN1ZaQXQ4MXVZZk9IZnEyTGEyRk1QclB0?=
+ =?utf-8?B?Sm9oOGZVcTloL3ZtOVdXVmU3T3JuaEl4bUR5YXBDNkFHVFlRa2U1L1p6czBn?=
+ =?utf-8?B?Z0pmd2dmTzh2d2x0eUNOU1VCK3plVCtTUTlneU1pdXhKR2xkUnNSTGdCbHZ0?=
+ =?utf-8?B?UTRqTEdSVkd4OWx6UU1WQUNpRWdIS09uSGhrRVBjUDVEYmZSSy9CY1hzVjRK?=
+ =?utf-8?B?VktEMjhLZCtpSEJiUjBMZ2d3dFhDOWN5clpXOG9SN2ExbWVxRzY1czJzZlNi?=
+ =?utf-8?B?cm9YdFV5dURKaDd2ZUVHZkJIWklhdnRxY2dOVEVINjd1YStTN3BPaEhvaVlY?=
+ =?utf-8?B?SVY3S3lZMmc2YXplbGZRSzZwYW9IcHR1WHdUbTB2elJnejJDRWkrbHdiKzhs?=
+ =?utf-8?B?YjVUaXZnNzNkVFdWWTlMclpHaHRPLzlrRit0RmpQb25lRXBneXBqeHZXL1Jq?=
+ =?utf-8?B?WWhrUnVRWjFBQXZWam45S1NLSDA1ckpINDFiZkV0YmNrTDBCWGNHUGQ4SVdZ?=
+ =?utf-8?B?Z0dpTW8weERRcU54SExtUG1hL1RPdGdMQXVsNVJpS3dXY3RGSmpnZmVQWlN4?=
+ =?utf-8?B?bXNxUTBXMyt2eGJkdkdjKytqUnFUbE01VnIvV2VodTFXNDdsTWdWMExkWEFE?=
+ =?utf-8?B?cjlpTDE4RVNSZlM5eTdiK1NtbVRmTXBDdEhpMGxVUlZ0bE9sNlIzQ3FERXBE?=
+ =?utf-8?B?ZTJ0Z2ZrMTVPOVZ1UmJlclphNjB2UGN5TUlxcENYK2hpSVg4ejQ4OUpuYS9F?=
+ =?utf-8?B?QVhZdWloTzBUd283U0I5b20rUGd2YlBodFJJZVV1MWV0RGxDUlM1ZExwdjhB?=
+ =?utf-8?B?K3ZuL3R4djlaTkxzSVN3ZzRmaTFUajMvNENMbEZ3bERuUGFmcDN3emg4WTRq?=
+ =?utf-8?B?ZEFpNWlaNElsTFQ0N1hadGlBR1pLNWcrRzh5WXpUVWhIOEM3K2x5S3BSblVY?=
+ =?utf-8?B?SUVhM3N5dC9sTEgyRy90YWE5aEVjeFRsbm1LZEFOaGppMWxrM3BYTUZSblRk?=
+ =?utf-8?B?YVVXNC9GcFNZVHBhWmRGb1BiV1JwLzV1MndkMXI2dUphbTVNK0ZHSVVtMGJn?=
+ =?utf-8?B?NVVPbVhqSWRaRWoybWRJSVJhSFBpb01GMnFWeThUTUhTQjhMU1BmdXJFMi9w?=
+ =?utf-8?B?OXNOak80VjN6Zy8yYzlFWFNwdXh1VW9md1VVWWNRSEkxV3c0eSs1R3R6V3py?=
+ =?utf-8?B?QUQ1d1phclZUejdFa3FGWlJrTWdOSDAydFZZSThpY3Q5UUplcGRWUW5JT2hz?=
+ =?utf-8?B?Yml2ZjhkUXp3OU1xVlE3TjNvRWk4Y283V2VpNUVwOVR2WFZSazBrQktqaWFa?=
+ =?utf-8?B?dnBnRk00cDhnYWFEOGVtbHFmdmNoOE5XcUNDQzRGbkREVmVmUk9ta3VKbnFr?=
+ =?utf-8?B?ZXBwYi9yeGg4Y3p3amVuaTdIaHVPOGk0YTdQYmw1NXNUTVpGMUZWUT09?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5cbdc8e5-0670-440f-e81c-08df50c2c013
+X-MS-Exchange-CrossTenant-AuthSource: LV8SPRMB0063.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 22:22:28.7906 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: +BSlWeyVtCV8IOFDH5go1EaTeJtV2IVAyeERy+9MmARPDIL+Rb6p9gXiVIBmlA/Nf6Ml46VeFQk5bNAp3keKYg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB8186
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -62,130 +130,51 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.1 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 02.12.26 17:48, Harry Wentland wrote:
+On 2026-11-23 14:16, Jiahao Li wrote:
+> This reverts commit e61b299b866e4ff06145a87da304af9a169231f9.
 >
+> Change get_pcie_index/data functions in nbio_v6_3_2 back to use
+> PCIe index and data pair because the RSMU pair is dedicated to tools
 >
-> On 2026-12-02 05:29, Robert Mader wrote:
->> Hi Harry,
->>
->> On 30.11.26 22:16, Harry Wentland wrote:
->>> Dave, Simona, any objections to merging this via amd-staging-drm-next?
->>
->> one minor concern: I hope to still submit the VKMS implementation for 
->> gamma 2.4. So I'd need the commit here if possible.
->
-> Any objection to merging this via both drm-misc-next and 
-> amd-staging-drm-next then? Or should it go to any other tree as well?
+> Signed-off-by: Jiahao Li <Jiahao.Li@amd.com>
 
-That'd be perfect for me - and I have no further tree in mind (I guess 
-Intel would be the main candidate).
+Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
 
-Thus back to Dave and Simona :)
 
-Thanks,
-
-Robert
-
+> ---
+>   drivers/gpu/drm/amd/amdgpu/nbio_v6_3_2.c | 6 +++---
+>   1 file changed, 3 insertions(+), 3 deletions(-)
 >
-> Harry
->
->>
->> Regards,
->>
->> Robert
->>
->>>
->>> If not, could I get an ACK?
->>>
->>> Thanks,
->>> Harry
->>>
->>>
->>> On 11/19/26 14:51, Harry Wentland wrote:
->>>> Add new 1D curve colorop types for the Gamma 2.4 and Gamma 2.6 power
->>>> functions and their inverses.
->>>>
->>>> Signed-off-by: Harry Wentland <harry.wentland@amd.com>
->>>> ---
->>>>   drivers/gpu/drm/drm_colorop.c |  4 ++++
->>>>   include/drm/drm_colorop.h     | 39 
->>>> +++++++++++++++++++++++++++++++++++
->>>>   2 files changed, 43 insertions(+)
->>>>
->>>> diff --git a/drivers/gpu/drm/drm_colorop.c b/drivers/gpu/drm/ 
->>>> drm_colorop.c
->>>> index 682fcc651525..d62153fd9c71 100644
->>>> --- a/drivers/gpu/drm/drm_colorop.c
->>>> +++ b/drivers/gpu/drm/drm_colorop.c
->>>> @@ -79,6 +79,10 @@ static const char * const 
->>>> colorop_curve_1d_type_names[] = {
->>>>       [DRM_COLOROP_1D_CURVE_BT2020_OETF] = "BT.2020 OETF",
->>>>       [DRM_COLOROP_1D_CURVE_GAMMA22] = "Gamma 2.2",
->>>>       [DRM_COLOROP_1D_CURVE_GAMMA22_INV] = "Gamma 2.2 Inverse",
->>>> +    [DRM_COLOROP_1D_CURVE_GAMMA24] = "Gamma 2.4",
->>>> +    [DRM_COLOROP_1D_CURVE_GAMMA24_INV] = "Gamma 2.4 Inverse",
->>>> +    [DRM_COLOROP_1D_CURVE_GAMMA26] = "Gamma 2.6",
->>>> +    [DRM_COLOROP_1D_CURVE_GAMMA26_INV] = "Gamma 2.6 Inverse",
->>>>   };
->>>>   static const struct drm_prop_enum_list 
->>>> drm_colorop_lut1d_interpolation_list[] = {
->>>> diff --git a/include/drm/drm_colorop.h b/include/drm/drm_colorop.h
->>>> index 224fae40ed2b..5c4c763da83e 100644
->>>> --- a/include/drm/drm_colorop.h
->>>> +++ b/include/drm/drm_colorop.h
->>>> @@ -126,6 +126,45 @@ enum drm_colorop_curve_1d_type {
->>>>        * The inverse of &DRM_COLOROP_1D_CURVE_GAMMA22
->>>>        */
->>>>       DRM_COLOROP_1D_CURVE_GAMMA22_INV,
->>>> +
->>>> +    /**
->>>> +     * @DRM_COLOROP_1D_CURVE_GAMMA24:
->>>> +     *
->>>> +     * enum string "Gamma 2.4"
->>>> +     *
->>>> +     * A gamma 2.4 power function. This applies a power curve with
->>>> +     * gamma value of 2.4 to the input values.
->>>> +     */
->>>> +    DRM_COLOROP_1D_CURVE_GAMMA24,
->>>> +
->>>> +    /**
->>>> +     * @DRM_COLOROP_1D_CURVE_GAMMA24_INV:
->>>> +     *
->>>> +     * enum string "Gamma 2.4 Inverse"
->>>> +     *
->>>> +     * The inverse of &DRM_COLOROP_1D_CURVE_GAMMA24
->>>> +     */
->>>> +    DRM_COLOROP_1D_CURVE_GAMMA24_INV,
->>>> +
->>>> +    /**
->>>> +     * @DRM_COLOROP_1D_CURVE_GAMMA26:
->>>> +     *
->>>> +     * enum string "Gamma 2.6"
->>>> +     *
->>>> +     * A gamma 2.6 power function. This applies a power curve with
->>>> +     * gamma value of 2.6 to the input values.
->>>> +     */
->>>> +    DRM_COLOROP_1D_CURVE_GAMMA26,
->>>> +
->>>> +    /**
->>>> +     * @DRM_COLOROP_1D_CURVE_GAMMA26_INV:
->>>> +     *
->>>> +     * enum string "Gamma 2.6 Inverse"
->>>> +     *
->>>> +     * The inverse of &DRM_COLOROP_1D_CURVE_GAMMA26
->>>> +     */
->>>> +    DRM_COLOROP_1D_CURVE_GAMMA26_INV,
->>>> +
->>>>       /**
->>>>        * @DRM_COLOROP_1D_CURVE_COUNT:
->>>>        *
->>
->
+> diff --git a/drivers/gpu/drm/amd/amdgpu/nbio_v6_3_2.c b/drivers/gpu/drm/amd/amdgpu/nbio_v6_3_2.c
+> index 9a5ccc976e11..75477951353d 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/nbio_v6_3_2.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/nbio_v6_3_2.c
+> @@ -79,17 +79,17 @@ nbio_v6_3_2_doorbell_layout = {
+>   
+>   static u32 nbio_v6_3_2_get_pcie_index_offset(struct amdgpu_device *adev)
+>   {
+> -	return SOC15_REG_OFFSET(NBIO, 0, regBIF_BX_PF0_RSMU_INDEX);
+> +	return SOC15_REG_OFFSET(NBIO, 0, regBIF_BX0_PCIE_INDEX2);
+>   }
+>   
+>   static u32 nbio_v6_3_2_get_pcie_data_offset(struct amdgpu_device *adev)
+>   {
+> -	return SOC15_REG_OFFSET(NBIO, 0, regBIF_BX_PF0_RSMU_DATA);
+> +	return SOC15_REG_OFFSET(NBIO, 0, regBIF_BX0_PCIE_DATA2);
+>   }
+>   
+>   static u32 nbio_v6_3_2_get_pcie_index_hi_offset(struct amdgpu_device *adev)
+>   {
+> -	return SOC15_REG_OFFSET(NBIO, 0, regBIF_BX_PF0_RSMU_INDEX_HI);
+> +	return SOC15_REG_OFFSET(NBIO, 0, regBIF_BX0_PCIE_INDEX2_HI);
+>   }
+>   
+>   static u32 nbio_v6_3_2_get_rev_id(struct amdgpu_device *adev)
