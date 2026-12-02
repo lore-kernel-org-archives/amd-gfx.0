@@ -2,122 +2,99 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D287606A32A
-	for <amd-gfx@archiver.kernel.org>; Wed,  2 Dec 2026 08:35:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E9E4606A322
+	for <amd-gfx@archiver.kernel.org>; Wed,  2 Dec 2026 09:15:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=aUYMDlaK
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=xgygq+DU
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2DE1F10FF18;
-	Wed,  2 Dec 2026 08:35:08 +0000 (UTC)
-Received: from BL0PR03CU003.outbound.protection.outlook.com
- (mail-eastusazon11012007.outbound.protection.outlook.com [52.101.53.7])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4383410FF18
- for <amd-gfx@lists.freedesktop.org>; Wed,  2 Dec 2026 08:35:02 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8A8EA10FF9F;
+	Wed,  2 Dec 2026 09:15:20 +0000 (UTC)
+Received: from SN4PR0501CU005.outbound.protection.outlook.com
+ (mail-southcentralusazon11011062.outbound.protection.outlook.com
+ [40.93.194.62])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 77CDD10E50C
+ for <amd-gfx@lists.freedesktop.org>; Wed,  2 Dec 2026 09:15:14 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ARRBZBLw2/fmCSNBipHZVsil+U0RLgelPEv7xUBHteQdUM0z3/MVmkppv+Rz3oiFAeMg1Sa2at09z86pBdKwTxDYse2OwZr3mOCQ2yPKz1lDr3RScmkxPjIV3DAUUPB/jwCuF+GBxp5vIzkZY6ytaOtapRLGd74Jlm82qpJp6KotNLnEMckgNak4rMKNUKmlChGq8PelpInV/ccgpPcb978h3F4pQ5fXpiR2sf9c+NBtt9xq74k0czJ+Ab/s/nsj59uNly1jZG0+bhle6XTRN3mjzzfXXnWAmmPTv3DTttjdXXu5CFPSWf797PYP2CkQ5k7gnb8+z7zmZIdVefnYeA==
+ b=QLsQf9uf12/+VOP7ZR3EeAZCGl1pZ6HYdBfTIFR9VNEnrEqGFDfIV2772WKSgcN39oTOZOASaz1YUoZXWF2lwGDNyPYb3/bAMZZ0lmJ+Z9eQmv60dzJ+BBDP90IBbR2huyrlMKYZz2r4B0W4dQcWbR8wz76SlEkKzqVCccyyeQFgDmkdkg0RzHtSVQoDViSgmpjcIx9iZllAvkD+wK+xEkyXPbXor/m1nf3SqMMpR9QLZWdGKmXVyNgLxLpHm/gv26fE63kmqFv2/jHBtILXV/2VddY6nU5bl92/onIr0k62cBM+DhHMsZxbySCkcSXpFjsH1QgvAIbtWcQUdQOXjA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=FcVAsyzXutrTYFKq9bYevj1UG0CbNP8N2Kg9ZT1ITKY=;
- b=L8z52sHG+WCCpq4kci91FChyHfLcnwYzyRrrKWfofpGHLB+y9pCbUo3lKWTYBXY5Ok4/BFcsISGaOgK0g1Lu9TF5qrMNV3+mxbstJ5wH7z4oEymTWXRN2RCndNKNo1TRmU926dFHm1KBCZx6H5XrkTO69EtIRGSVERUuY4/dVi3girYCfRS5qQlOI4vp/uHzp8hzUGDtEP4cystT+5xNkc3BDp5URls1lJ+XEYjhGbFYz85is3kZD5cxmTCyhVV1iiVp2KmGBLZpJ4WnQ3S9vOSpkmwDGZsLadLsZZGaP149yFQFRoiKXyzBsbY4VEW7rVX9QymZZL2K5tCtw+W9KQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
+ bh=zij64Y09MlsRFGjlgfDD9yayqc3W86Hhoe5KhdPeT0I=;
+ b=Nx2j9pAMVqOhukBezM5Ea72/ZIAYN82DivYhEi7uHGRVLANZ4ehdEnbcB5X8gG0AhO3RwW1Ru5m8mQ7aXtFI9uP1zitBbms9YE4EGWjckLraMvG6hCK5OjOose2fDlZKIbpcD9bMN7Pqo5ZTI/knZEjy6nKC1/st20Xh4/9rJrUeEDIFrxxqRCLbEDo+VwJnmTusolc5F7Blizp1o0eg/EH2ZhvgHOmjjYfGdQVY7IhRppo2Cz16k26WwvQ2QFYHcQy+cqHRDp6I/IYNMeNkLUG5MmtriaKztgbKm3Y67tPJjsioAzQB+l15nKWyqdGrQKZl/14qqwYIMzKLcTlNeQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=FcVAsyzXutrTYFKq9bYevj1UG0CbNP8N2Kg9ZT1ITKY=;
- b=aUYMDlaKYkQV403JTjClrS4TDRxKNiYsZAD89Zav92y2eXfx1ub+ZfpsBKVbpapq9XqS99gRaj7SivXBvFL9i0A98ACKwGHvUWLk4EhwB3B8vx7ItrdC/UEY9db1SyIpCJbUwNJPzwfZa5Xj+3dNkm4qCp1qMP74yaYSV7WrzPk=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
- by CH3PR12MB7666.namprd12.prod.outlook.com (2603:10b6:610:152::18)
+ bh=zij64Y09MlsRFGjlgfDD9yayqc3W86Hhoe5KhdPeT0I=;
+ b=xgygq+DUqA+fzlW5CSkfOw0/Rj2EeEa9HR41x6cFplU14Ba2sGgrqm7e4rHdN7qYnrq/pkAAcWIJWLRxvKtFGrAMFLDdGYTf+9KJk6NcXyjbjROK7rEjRPAv3OqyX8xoq0U9xXRqchWuZYFbwo/mZ6ZWmjkJOcDeC/calfwyCG4=
+Received: from BN9PR03CA0499.namprd03.prod.outlook.com (2603:10b6:408:130::24)
+ by PH7PR12MB5952.namprd12.prod.outlook.com (2603:10b6:510:1db::6)
  with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 08:34:58 +0000
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c%3]) with mapi id 15.21.0662.007; Wed, 2 Dec 2026
- 08:34:57 +0000
-Message-ID: <293c2c33-ee09-451b-81d5-c69b4f808bcb@amd.com>
-Date: Wed, 2 Dec 2026 09:34:54 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/amdgpu: Unbind SPM VMID before freeing VM page tables
-To: Srinivasan Shanmugam <srinivasan.shanmugam@amd.com>,
- Alex Deucher <alexander.deucher@amd.com>
-Cc: amd-gfx@lists.freedesktop.org, Sunil Khatri <sunil.khatri@amd.com>
-References: <20261202064411.1777814-1-srinivasan.shanmugam@amd.com>
-Content-Language: en-US
-From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-In-Reply-To: <20261202064411.1777814-1-srinivasan.shanmugam@amd.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: FR4P281CA0374.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:f8::6) To PH7PR12MB5685.namprd12.prod.outlook.com
- (2603:10b6:510:13c::22)
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Wed, 2 Dec
+ 2026 09:15:08 +0000
+Received: from LV8PEPF00000066.namprd03.prod.outlook.com
+ (2603:10b6:408:130:cafe::a9) by BN9PR03CA0499.outlook.office365.com
+ (2603:10b6:408:130::24) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Wed, 2
+ Dec 2026 09:15:07 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com;
+ dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ LV8PEPF00000066.mail.protection.outlook.com (10.167.248.38) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 09:15:07 +0000
+Received: from yifan.amd.com (10.180.168.240) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 2 Dec
+ 2026 03:15:04 -0600
+From: Yifan Zhang <yifan1.zhang@amd.com>
+To: <amd-gfx@lists.freedesktop.org>
+CC: <Alexander.Deucher@amd.com>, <Christian.Koenig@amd.com>,
+ <Perry.Yuan@amd.com>, Lejun Zhu <lejun.zhu@amd.com>, Yifan Zhang
+ <yifan1.zhang@amd.com>
+Subject: [PATCH] drm/amdgpu: skip PCI slot reset and resume if the device was
+ not prepared
+Date: Wed, 2 Dec 2026 17:14:35 +0800
+Message-ID: <20261202091435.3183770-1-yifan1.zhang@amd.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: satlexmb07.amd.com (10.181.42.216) To satlexmb07.amd.com
+ (10.181.42.216)
+X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|CH3PR12MB7666:EE_
-X-MS-Office365-Filtering-Correlation-Id: df417df2-7ee7-439b-a69c-08df504f25a2
+X-MS-TrafficTypeDiagnostic: LV8PEPF00000066:EE_|PH7PR12MB5952:EE_
+X-MS-Office365-Filtering-Correlation-Id: 2b754ef2-2ec4-4444-6a7d-08df5054c24c
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|1800799024|23010399003|366016|10067099003|261102123227099003|56012099006|261026140227099003|261021123027099003|261021121427099003|261022105027099003|11063799006|261026121527099003|261028144727099003|261009223027099003|22082099003|18002099003;
-X-Microsoft-Antispam-Message-Info: 6dNJ/RwJq1bIWEx/M8fKX7sNPtKCIKCogElIhaQ+cCscgFOrttq3Et6dEC/IRY6RarRqTctIACvfJF9WzxDY9aystpB2gxjtKavKRf/0ylUD0tnOna6/DBsRFkYFXCIqxNscL0WZXmoPx/wBEe4lYU3116SfFx1Q/FqPIaqimyTaU7ZZ9T0RyRHDcHb6DYE3ckcfGt416zCeXLGr80LXVRNpEu6m+Gp8J2HSISTVo6bxWq4wynTn+9EPakY6EOQn8sLLhVZ8KcbMvctkGFptiWW+j7DGRij/WeazYOilLohWfRCKfQV/rPLFAMoiCAeRsjvWyd1DGNbGtdkJs70jsbWLLadquOsM1lS4HZ46SOuOdIhn/PEecH+dHVApDIHbzQkPKo0K/CjxO45Ca+1fkbPQUsnkx0M2GPyjTfW2MEhk6ic93LwJbFJ4xecw4PRsTQL9gPWvTmKun/qDIGMBuXar1AMSqpfyoUDs6jL29mGWUx2eINvvnGsOOFnjz0CJKFtU0a7hW2+QjfbUNKUKof1HNus0Ho+9BM7OC44m6mT+bPe5HZwaAmdsHdN7KjF9P8H057KlYuIUNFqEGs8Rn9kAIEoBjieBry7gtDjdnjzl6Ia7ZoGeRtrpAjn0seWOErjufQnDOzs0nDl5Moe8pv9HT1R+BihiSTp91bmPv4w=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:PH7PR12MB5685.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(376014)(1800799024)(23010399003)(366016)(10067099003)(261102123227099003)(56012099006)(261026140227099003)(261021123027099003)(261021121427099003)(261022105027099003)(11063799006)(261026121527099003)(261028144727099003)(261009223027099003)(22082099003)(18002099003);
+ ARA:13230040|376014|36860700016|82310400026|1800799024|23010399003|5023799004|11063799006|261009223027099003|18002099003|10067099003|56012099006|261026140227099003|261102123227099003|261026121527099003|261028144727099003|261021123027099003|261022105027099003|261021121427099003|261022075727099003;
+X-Microsoft-Antispam-Message-Info: 0nUAtnusTTsUIdDpceHZE3KI+mHGhsOWwH5QeUnioVY1UCTWaWTi86V5zg/HJOc6kqRHa7IEXdElxhfGBFyV8Ao5FHwnhTsUrc8TG7eausK26N58L1vzDeW68wO7+/we4MKMy3GzH5LSblpI62yMiDCk5a86ZTQ9IMgla9OAuBNBEkNXMYfAkhfnbS3ZlzemFI4mvyX+eaiHO3+P099cY1jgFoaErpXgX7d0ZJPqXm488XuvYBI2W2h8V9BabxSLuS8A3UluZAC5J3tCJezXqJAFvooZ8FLGqJ/ans1oiPcEt7GAeoAd6auA9RsSibYjQoGzHVZyoGW6IJZNaG+iGccy7MWLoDZdmff8ialgPgT2W+/avP8KTU498XH+Q1wKl1h2YKIMOILmVvwhWTkZUuPFuvbqe50WwWK/JS4pK5GkmfUdRn6Ow4PwublGG66suUL0MQ6VwmgNOqAsrduDpzoMJ/UAgESK6Xair6toAKP3ArxNVx9z2Xz+srVvPdHYmOAE7y31x54yRZ6M2zncb1cl0I3/zBG5TjRAAar33bA04pfmGkpDrTuzKJ5Qn3MDzvghgOatQjAfahFKoT4kufIfF+j7cN3AR0rr7jLQjhdyPm1vunHPx439AuNiJNRt07NgZfKkp14kunVgf+DV2Y+b3PhBFg5fbs8ID6yC/BkuoCJ3mrrTyJje63T7K7Yi4b5pDD/eSo5H/tR9E+WUaw==
+X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:satlexmb07.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
+ SFS:(13230040)(376014)(36860700016)(82310400026)(1800799024)(23010399003)(5023799004)(11063799006)(261009223027099003)(18002099003)(10067099003)(56012099006)(261026140227099003)(261102123227099003)(261026121527099003)(261028144727099003)(261021123027099003)(261022105027099003)(261021121427099003)(261022075727099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?VENneHBWVTdZenRhMmRBL2ZWUnArZURGZTRVcWRZT1MrZUxnR3MzbW90VTVO?=
- =?utf-8?B?ZGRjdW00WnpPZTg2dSsza0xCVFBKLzV0VG0rOWd5eWhRck1BYkRTYTNjaEVu?=
- =?utf-8?B?SDFYaWtMZ3YxSFNrdjJ4VDFvOWxZbXpGcy9td3RJempjTHUrbzRMd3E1eWRK?=
- =?utf-8?B?dEJRZEIxMGxXMmhCQ0xnNXVKOWRNaytFdCtKa0x0VVFBa25jRXg5TURyRDQy?=
- =?utf-8?B?WksyNFBzNjI1cU1PenhCSXY4Rlh4c1pJN3BKZnJKWGtMalB1Q2lyaTE0NFZB?=
- =?utf-8?B?VDFLcUkrMHc1UC9yRjRIUk5zMGp3eGNpaytmRVRSRmcwWTIxMVJsTWYvVG9N?=
- =?utf-8?B?cmZubTlMWTJoUm56ZWpma1dmcEZTQm5vVXBVb1RzZDhsdUh1ZDBRUmJjS1py?=
- =?utf-8?B?S1k5N01xaDRIcnQvekl2WDJvVHpBdm85L1VRcmdBSHZCVTZPWmFUcUJGNW1U?=
- =?utf-8?B?ZDVBNFBWd3I5bFp0QUFiZ1NEQUNkUUdGdVZuQVY2VnNxenVmNmtJWnIvOFEx?=
- =?utf-8?B?SmdLSXhPcVJwelZJWklBQ2NFZVdFdTJucnNtb2M0dGVYY05CM1kwcU0zbGla?=
- =?utf-8?B?QWdyNklEM2tBUk8rZ2hTRFdkU05pQzF5eGtnWjZTajRaellIbjlaNTJTRlcv?=
- =?utf-8?B?bTZaYUMvS0JlcUlLdXJmWTBTRHpqY0poblhGakNSZzJ5STRMaXZtcnpHVDVl?=
- =?utf-8?B?VngwNlJCUmRYdjI4VUNKSEs1TFdNZUtjWE5vSVNEV1dEWlNpSS9qUTJYSlVn?=
- =?utf-8?B?OHRURjlwN1FwQUs3RUdnUEh4UElHWHBTL3hGaHVmb1N0VEJCcHpmZEtHeXBv?=
- =?utf-8?B?M0F2RzFqRTR2U1hGbVBRQ0tWZEtoeUpaU2FEQTZlcm5HS0h3V2wwZExTdXk2?=
- =?utf-8?B?SU9GbWc3K2RzMHQ2NDRtdEdkYjVKR2l6VUs5TjlQeElldzdybnJaMEp1ZmF5?=
- =?utf-8?B?WWVMZkVhSy9yV2F4WDBHc2hIdHBtb201T0c2N3RNNmp4Q05Ya1pzTXRXMWZ3?=
- =?utf-8?B?TUxTUy9NV2EzRFNmS1JsTW9nMWNZOUE1eWlsRGlrN2MrekxTSGNjQ0Qxc3N2?=
- =?utf-8?B?OHVpT3VCL0o2cmlQQUJQY2NmdldtUk4vK3JaUlJKUFNSb2FPelFKQmNBdE1S?=
- =?utf-8?B?cUxiN0N2QUxLU2lhdTFucE9CRnN3MG9PQ1N1dzBqZTJvc25Ub0tBY0VHY21k?=
- =?utf-8?B?WlV6SkdZUDZJTlVVcGMvNmpsQkNlNGtTMEg0blNaYXJldFhaWWdlV1RCZ0Np?=
- =?utf-8?B?V0Era3ZzRlFRWVB2YmwwTzJHM2NCSEgzNEtsNCsyMWZNcEVqQ2JqRW5WQzlE?=
- =?utf-8?B?Zmk2M0NKNlVsbWtyVUdGTENseXkyYU94QTlQQ2JiV0ZOQjVhdU04b0QzdmJw?=
- =?utf-8?B?MnpwRmpPY3poS2k4MWdQOTF1RHlmQkpIbDhFR0xUbVZNcjk1WlFCejZJZjZ6?=
- =?utf-8?B?My9wRFp4M0xLbXd5ZVZwazhjcVE3eHJqdHNtaVA4aDVUamNpU1BwbkNjL05K?=
- =?utf-8?B?WUVnOFdJaUcvdkxkRFFhNVR0UmJ5TFV3dzU3TjBiM3VMVGRGYlRsZ1pQSE42?=
- =?utf-8?B?aDU3WVc0ODBMV1gyTUppMmxiak85enlhSE54RktXRXdaelp1MDVzWjRrVWZs?=
- =?utf-8?B?bzNaemNIS1hjUEdqd2tqVjhPZTQ5bkNtTmZBVHlxa24xVk1yREptc1Z3UWF3?=
- =?utf-8?B?bnAvbHFzUzJ0V2VZMU4wdDVHWHd2MmVMZ3FzKzVIcDBZam5NanUwOGtPRTFn?=
- =?utf-8?B?bFR1czg4cE51MzVXajVHS21zNFNqN0h4SHBOWXUxRWV3OVIwS0k1aGJTUE5M?=
- =?utf-8?B?TGxkcC8xc2lOS2VTUkNKa0ZHeEloV21GNUJVT3NQRXZYL2xRN1h3Y295ZWtD?=
- =?utf-8?B?TytwUHpmMU1RZzRURm5PTlV5d2tkcXpzSmFBSTE2WnRsZm52ZTdoa0FTNUVk?=
- =?utf-8?B?NnpCbVk5NU9GclNVeU9xRTQ5UjB6Z2FQK3RXSUlhZm8rV3V3U01GK1VBNE5I?=
- =?utf-8?B?MjRXclBKRmhsMTF5bUN3Z0daK3lqZ05wdEZmWWlYZVRhbHBsWHkwTDBvYjhp?=
- =?utf-8?B?b00zRnNyWkErTzRMK216aDh5UUViMnhSYzAybzBsWHByVjJQM0ozdzBhZ1VG?=
- =?utf-8?B?NGR4RU43RVRRZ1VZN1UwUmc2RUR1MUhUUnkydmd5ZFAwc1NtTmtqRmMxTWRm?=
- =?utf-8?B?cHVvYmNIMDZWaFd1OFozVkNaMzhZTXVLajJTVTFQdmJHQXFYTll2R0RDM05V?=
- =?utf-8?B?d2pIY2xuT3lpV01BNkZPUHQvQlFldXJZZm5qRFhpcVJ3WWx5YllnWnUvYTQ4?=
- =?utf-8?Q?JgJxeiYeumstwVb18E?=
+X-MS-Exchange-AntiSpam-MessageData-0: KsWhLu2Nm61p0d2H9bxcPSTyq8rx8hPqBmSUgbjki7VFPfK2btlpO14YeahKI4d0amDaxOgpNXGj71/jrRojauoAR5fyTSMTH0UrLSTdom73rVKRPlB7Viz/ASdS65YihEzCYLdEyb1edoqAsBnDgGAaexiLCvPjKrhJY4eUmjzsFxGDszU/5yLixH231wLkAwZYSppkp0e6wHMibV8Xzu2B7secs1JJ/fnyilMuKgxYFKrR14SO0zcUYm92M96Lyq+wEi05CpjfO66RXh6AIrAGOK6Xx7LA7UrljXc4fsC9ytmfS6oQdDgtU5I5z8rH2Vzt19QfDg8XAnQP779sWJHw32w5FlDlYP1TWd1SefdhVkwJ5TqzLPlMBpy+9aiHqZ8PuWUE0mI0bz3d//J68BTrI8GzAnm4TOmOle8ToDsVdSCu3Fuzy+P6mmOETXbk
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: df417df2-7ee7-439b-a69c-08df504f25a2
-X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 08:34:57.6679 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 09:15:07.6741 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2b754ef2-2ec4-4444-6a7d-08df5054c24c
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Eglq1IWfam63gwFjAIhwTnGPVCP+Sz74TL8tqau1ftgpPBU8Z21g/qdTOs2Qt8kx
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB7666
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
+ Helo=[satlexmb07.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: LV8PEPF00000066.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB5952
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -128,64 +105,135 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/2/26 07:44, Srinivasan Shanmugam wrote:
-> If a VM is closed while its SPM VMID is still reserved, amdgpu_vm_fini()
-> frees the root page table before releasing that VMID. The SPM VMID can
-> therefore remain bound to a page table that is being torn down.
-> 
-> Move the fallback VMID release after the existing waits and before
-> page-table cleanup. Releasing it points the VMID at a faulting address
-> and flushes its TLB.
-> 
-> Fixes: 7241de50e0cb ("drm/amdgpu: bind the SPM VMID's page table to the reserving VM")
+From: Lejun Zhu <lejun.zhu@amd.com>
 
-Please adjust to the upstream hash. Sashiko pointed that out as problem.
+amdgpu_pci_error_detected() takes the reset domain lock and halts the
+device only when it votes PCI_ERS_RESULT_NEED_RESET. For a frozen error
+on an XGMI hive member without link reset support it logs "No support
+for XGMI hive yet..." and returns PCI_ERS_RESULT_DISCONNECT without doing
+either.
 
-> Cc: Sunil Khatri <sunil.khatri@amd.com>
-> Cc: Christian König <christian.koenig@amd.com>
-> Signed-off-by: Srinivasan Shanmugam <srinivasan.shanmugam@amd.com>
+The PCI core merges a DISCONNECT and a NEED_RESET vote into NEED_RESET
+and then calls slot_reset() on every device below the port, including
+the one that voted DISCONNECT:
 
-With that fixed Reviewed-by: Christian König <christian.koenig@amd.com>
+  amdgpu 0000:90:00.0: amdgpu: PCI error: detected callback!!
+  amdgpu 0000:90:00.0: amdgpu: pci_channel_io_frozen: state(2)!!
+  amdgpu 0000:90:00.0: amdgpu: No support for XGMI hive yet...
+  amdgpu 0000:90:00.0: amdgpu: PCI error: slot reset callback!!
+  amdgpu 0000:90:00.0: amdgpu: PCIe error recovery failed, err:-62
 
-> ---
->  drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c | 11 +++++++----
->  1 file changed, 7 insertions(+), 4 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
-> index 2f47a9c29c5f..19177ff37ac8 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
-> @@ -2913,6 +2913,13 @@ void amdgpu_vm_fini(struct amdgpu_device *adev, struct amdgpu_vm *vm)
->  	dma_fence_put(vm->last_seq_flush);
->  	dma_fence_put(vm->last_tlb_inv);
->  
-> +	/*
-> +	 * Unbind the fixed SPM VMID before freeing the root page table.
-> +	 * This also invalidates translations cached for that VMID.
-> +	 */
-> +	for (i = 0; i < AMDGPU_MAX_VMHUBS; i++)
-> +		amdgpu_vmid_free_spm(adev, vm, i);
-> +
->  	list_for_each_entry_safe(mapping, tmp, &vm->freed, list) {
->  		if (mapping->flags & AMDGPU_VM_PAGE_PRT && prt_fini_needed) {
->  			amdgpu_vm_prt_fini(adev, vm);
-> @@ -2944,10 +2951,6 @@ void amdgpu_vm_fini(struct amdgpu_device *adev, struct amdgpu_vm *vm)
->  
->  	dma_fence_put(vm->last_update);
->  
-> -	for (i = 0; i < AMDGPU_MAX_VMHUBS; i++) {
-> -		amdgpu_vmid_free_spm(adev, vm, i);
-> -	}
-> -
->  	ttm_lru_bulk_move_fini(&adev->mman.bdev, &vm->lru_bulk_move);
->  
->  	if (!amdgpu_vm_stats_is_zero(vm)) {
+amdgpu_pci_slot_reset() tries to recover the hive although nothing was
+halted. When that fails it calls amdgpu_device_recovery_put_reset_lock(),
+which is an up_write() on a reset domain rwsem that nobody holds. This
+corrupts the rwsem count, and every later down_read() or down_write() on
+the reset domain blocks forever. That affects GPU recovery after a job
+timeout, AMDGPU_INFO_READ_MMR_REG, RAS EEPROM access and other users, on
+all devices of the hive. amdgpu_pci_resume() releases the lock in the
+same unconditional way.
+
+Record in the PCIe reset context that error_detected() prepared the
+device, which means the PCI error path holds the reset lock for it.
+Without that, slot_reset() returns PCI_ERS_RESULT_DISCONNECT before it
+touches the device or the lock, and resume() does nothing.
+
+Devices which vote NEED_RESET take the lock as before, their flow is
+unchanged.
+
+Fixes: 785c536c31c0 ("drm/amdgpu: Release reset locks during failures")
+Co-authored-by: Yifan Zhang <yifan1.zhang@amd.com>
+Signed-off-by: Yifan Zhang <yifan1.zhang@amd.com>
+---
+ drivers/gpu/drm/amd/amdgpu/amdgpu.h        |  5 +++++
+ drivers/gpu/drm/amd/amdgpu/amdgpu_device.c | 24 ++++++++++++++++++++--
+ 2 files changed, 27 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu.h b/drivers/gpu/drm/amd/amdgpu/amdgpu.h
+index d6caf06c61e6..0c1f6b96b42b 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu.h
+@@ -589,6 +589,11 @@ struct amdgpu_pcie_reset_ctx {
+ 	bool in_link_reset;
+ 	bool occurs_dpc;
+ 	bool audio_suspended;
++	/*
++	 * Set when error_detected() took the reset lock and halted the device,
++	 * cleared when slot_reset() or resume() release the lock again.
++	 */
++	bool reset_prepared;
+ 	struct pci_dev *swus;
+ 	struct pci_saved_state *swus_pcistate;
+ 	struct pci_saved_state *swds_pcistate;
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
+index ed632757e78d..5bb18065a471 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
+@@ -6336,6 +6336,7 @@ pci_ers_result_t amdgpu_pci_error_detected(struct pci_dev *pdev, pci_channel_sta
+ 		amdgpu_device_recovery_get_reset_lock(adev, &device_list);
+ 		amdgpu_device_halt_activities(adev, NULL, &reset_context, &device_list,
+ 					      hive, false);
++		adev->pcie_reset_ctx.reset_prepared = true;
+ 		if (hive)
+ 			mutex_unlock(&hive->hive_lock);
+ 		return PCI_ERS_RESULT_NEED_RESET;
+@@ -6392,6 +6393,19 @@ pci_ers_result_t amdgpu_pci_slot_reset(struct pci_dev *pdev)
+ 
+ 	dev_info(adev->dev, "PCI error: slot reset callback!!\n");
+ 
++	/*
++	 * The PCI core calls slot_reset() on every device below the port as
++	 * soon as one of them voted NEED_RESET, also on devices which did not
++	 * vote NEED_RESET in error_detected(). Such a device was not halted
++	 * and does not hold the reset lock, so do not try to recover it and
++	 * do not release the lock.
++	 */
++	if (!adev->pcie_reset_ctx.reset_prepared) {
++		dev_warn(adev->dev,
++			 "PCI error: device not prepared for reset, skip slot reset\n");
++		return PCI_ERS_RESULT_DISCONNECT;
++	}
++
+ 	memset(&reset_context, 0, sizeof(reset_context));
+ 	INIT_LIST_HEAD(&device_list);
+ 	hive = amdgpu_get_xgmi_hive(adev);
+@@ -6465,6 +6479,7 @@ pci_ers_result_t amdgpu_pci_slot_reset(struct pci_dev *pdev)
+ 				amdgpu_device_unset_mp1_state(tmp_adev);
+ 		}
+ 		amdgpu_device_recovery_put_reset_lock(adev, &device_list);
++		adev->pcie_reset_ctx.reset_prepared = false;
+ 	}
+ 
+ 	if (hive) {
+@@ -6492,8 +6507,12 @@ void amdgpu_pci_resume(struct pci_dev *pdev)
+ 
+ 	dev_info(adev->dev, "PCI error: resume callback!!\n");
+ 
+-	/* Only continue execution for the case of pci_channel_io_frozen */
+-	if (adev->pci_channel_state != pci_channel_io_frozen)
++	/*
++	 * Only continue execution for the case of pci_channel_io_frozen, and
++	 * only if error_detected() prepared the device and took the reset lock
++	 */
++	if (adev->pci_channel_state != pci_channel_io_frozen ||
++	    !adev->pcie_reset_ctx.reset_prepared)
+ 		return;
+ 
+ 	INIT_LIST_HEAD(&device_list);
+@@ -6512,6 +6531,7 @@ void amdgpu_pci_resume(struct pci_dev *pdev)
+ 	amdgpu_device_sched_resume(&device_list, NULL, NULL);
+ 	amdgpu_device_gpu_resume(adev, &device_list, false);
+ 	amdgpu_device_recovery_put_reset_lock(adev, &device_list);
++	adev->pcie_reset_ctx.reset_prepared = false;
+ 
+ 	if (hive) {
+ 		mutex_unlock(&hive->hive_lock);
+-- 
+2.53.0
 
