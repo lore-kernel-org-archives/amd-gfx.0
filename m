@@ -2,50 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8714C606A322
-	for <amd-gfx@archiver.kernel.org>; Wed,  2 Dec 2026 04:28:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B880606A31A
+	for <amd-gfx@archiver.kernel.org>; Wed,  2 Dec 2026 04:38:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=Q8qSAR/s
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=B9OqCuux
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 300FE10E44B;
-	Wed,  2 Dec 2026 04:28:41 +0000 (UTC)
-Received: from mail-43102.protonmail.ch (mail-43102.protonmail.ch
- [185.70.43.102])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7CD9310E42A
- for <amd-gfx@lists.freedesktop.org>; Wed,  2 Dec 2026 04:28:34 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id C010510E02B;
+	Wed,  2 Dec 2026 04:38:31 +0000 (UTC)
+Received: from mail-10628.protonmail.ch (mail-10628.protonmail.ch
+ [79.135.106.28])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5520610E02B
+ for <amd-gfx@lists.freedesktop.org>; Wed,  2 Dec 2026 04:38:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
- s=protonmail3; t=1796185710; x=1796444910;
- bh=VzbDCxy5BbD5MaWUzQrvLANoBwiR2OphLeQD8tDVWm0=;
+ s=protonmail3; t=1796186303; x=1796445503;
+ bh=998aoLJOnVx0azqMCP4Y7Vu5Ql0rg23WMtQYz5Rgeuw=;
  h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
  Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
  Message-ID:BIMI-Selector;
- b=Q8qSAR/seO+eED/EzCsJJn+iPCg/0aPw/sl15eW7VSt1voyGmj1OBuuewzs30MbSl
- E7dPPIWE4Iwinf5RJNbaP79lE9uuh1eh5NcPBLbZJZctFcN0UZXlfaVQXn/sCIRbaK
- 5yU3RbnOpVm2pOiuxH1lvmEIZsQr/dre1CdDrNLhZMVY0OQfO5zXgf+TtYUjXSsRaA
- L1ZhSzUSTep4qItSLJaUOT41loULnduBHTq+vTP7kL9m7lhQ2DpA/gEvkEaD5Qz5Qu
- 2boNSFzCRxsBuJk0lRlM9KMTQyrHYshY5g5zF03zzp8s40/YDRJrT4xqNfcptQrVJL
- /wA6CoSQ6voSg==
-Date: Wed, 02 Dec 2026 04:28:25 +0000
-To: erenozen@protonmail.com
+ b=B9OqCuuxAbr9YCRWo/jfPIC6VXqi12Imuol5Qmay+w5Y0gMUNCFHE2/WrHC2sv9QN
+ oDs9NZkjwPHuTkuYFbRRAjKrZg8Kxnx9VMuinkmYl1p8Mqx4RStYCO51/Ujqsp1a6n
+ FC1LCNRpBCTHmkUa/MlRifkp8wi4ScygZFTOcRyP+8kzE5uAkxyglNK2EVtmQN2YG2
+ jUQaFSho5CImlwQnEK1jcen6SvMYT3MVNsvm5UJ9u0KU5PHH1Gjc3aU0wsyuVLkQ+O
+ 0B0RbGqW4Jlhq4JjrPGT50amvqIHxFClFmOd8iX2lWyJ0QSHdiOr2iRYLIfaGaJEne
+ QuZ+pbhSY1YXA==
+Date: Wed, 02 Dec 2026 04:38:20 +0000
+To: Mario Limonciello <superm1@kernel.org>
 From: =?utf-8?Q?Eren_=C3=96zen?= <erenozen@protonmail.com>
 Cc: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
- Rodrigo Siqueira <siqueira@igalia.com>,
- Alex Deucher <alexander.deucher@amd.com>,
- =?utf-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Fangzhi Zuo <Jerry.Zuo@amd.com>, Chenyu Chen <chen-yu.chen@amd.com>,
- Bhawanpreet Lakha <bhawanpreet.lakha@amd.com>, Alex Hung <alex.hung@amd.com>,
- Wayne Lin <Wayne.Lin@amd.com>,
- =?utf-8?Q?Timur_Krist=C3=B3f?= <timur.kristof@gmail.com>,
+ Alex Deucher <alexander.deucher@amd.com>, Richard Hughes <richard@hughsie.com>,
  amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/3] drm/amd/display: Fix FRL status polling work
- lifetime
-Message-ID: <jNT18XhIEehsiVH40gY932we1bwhQj6XJAsPRTlvTI5sOD5VhSKx9OeZjY1WEDhLKcyBUjFVEXMivd-z1exo9ffyyYM9LtATK4GFhp8MoDw=@protonmail.com>
-In-Reply-To: <20261118-frl-polling-wq-teardown-v2-0-957e61c0b698@protonmail.com>
-References: <20261118-frl-polling-wq-teardown-v2-0-957e61c0b698@protonmail.com>
+ Wayne Lin <Wayne.Lin@amd.com>, simonit.orig@gmail.com
+Subject: Re: [PATCH v4] drm/amd/display: Route connector DDC over AUX for
+ native DP sinks
+Message-ID: <zKtICLKx2Jj5Pz-X-n_yTv3Xsu46H0t9wZ6AvixBhw51KUS72KcvramUzXSF1zCzOGVcqgOMgG4CSkmACyIhLnXEXlgohrD-yu6bjOJwHQI=@protonmail.com>
+In-Reply-To: <53b5fa1b-9c26-4493-a5fc-7d0393b53abd@kernel.org>
+References: <20261118-superm1-amdgpu-ddc-v4-1-539eaeb4edd7@kernel.org>
+ <oUnLboT5nQrS84FGA16aamWt5D9VXEosZZdV3BIUQ1cu4drCXXKDR3kPP0vGvglmf0jXGMvoaYLI1jYamvaz4Zdd2D-6BJ-7I9bv3eZylm4=@protonmail.com>
+ <53b5fa1b-9c26-4493-a5fc-7d0393b53abd@kernel.org>
 Feedback-ID: 19860221:user:proton
-X-Pm-Message-ID: f4c91c8390c7cae8fc852c94378e956e32384513
+X-Pm-Message-ID: 9eafec3591c37d79d5222ff1fd040420711f8e08
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
@@ -67,20 +62,21 @@ X-Spam-Status: No, score=-2.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi all,
+Hi Mario,
 
-Gentle ping  on this series. It still applies cleanly to the current
-amd-staging-drm-next (38541b3d475e), and the full amdgpu_dm KUnit suite
-(UML, with CONFIG_DEBUG_OBJECTS_WORK and CONFIG_DEBUG_OBJECTS_TIMERS)
-passes with it applied, including the new test from patch 3.
+James Lin's " drm/amd/display: Guard connector I2C transfer without DDC
+pin " is now in amd-staging-drm-next as 1773bd25a4b2. It moves the
+ddc_pin check to the top of amdgpu_dm_i2c_xfer(), so the KUnit crash
+is fixed there and the test hunk in v4 isn't needed any more.
 
-One note on patch 2: its commit message compares with
-amdgpu_dm_crtc_set_vblank() checking vblank_control_workqueue. After
-f6e193e22816 ("drm/amd/display: Queue vblank control work to sleepable
-context") that check is  gone and a failed allocation of that workqueue
-now fails amdgpu_dm_init(). I'm happy to send a v3 that rewords that
-sentence, or that makes a failed FRL workqueue allocation fatal in the
-same way instead of skipping the polling, whichever you prefer.
+As I wrote in my reply to that patch, the early return also turns the
+AUX routing off on links without a DDC pin: USB4 DPIA links and
+force_to_use_aux links (DCN 4.2b and DCN 6.0). DDC/CI through the
+connector's "ddc" bus returns -EIO on those again:
+https://lore.kernel.org/all/20261125065631.3889665-16-chen-yu.chen@amd.com/
+
+Do you plan a follow-up that keeps the routing for those links? I can
+run the amdgpu_dm KUnit tests on it.
 
 Thanks,
 Eren
