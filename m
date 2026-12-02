@@ -2,42 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5BA0606A32D
-	for <amd-gfx@archiver.kernel.org>; Wed,  2 Dec 2026 09:51:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABF76606A327
+	for <amd-gfx@archiver.kernel.org>; Wed,  2 Dec 2026 09:51:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=1OejHaf9
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=srvohAmk
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6B995112040;
-	Wed,  2 Dec 2026 09:50:55 +0000 (UTC)
-Received: from BN8PR05CU002.outbound.protection.outlook.com
- (mail-eastus2azon11011022.outbound.protection.outlook.com [52.101.57.22])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DC652112035
- for <amd-gfx@lists.freedesktop.org>; Wed,  2 Dec 2026 09:50:48 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4B97E112035;
+	Wed,  2 Dec 2026 09:51:00 +0000 (UTC)
+Received: from BYAPR05CU005.outbound.protection.outlook.com
+ (mail-westusazon11010027.outbound.protection.outlook.com [52.101.85.27])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8E2BC112044
+ for <amd-gfx@lists.freedesktop.org>; Wed,  2 Dec 2026 09:50:53 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=cq8g2s3pco5ZJU6v7Dr3xqScrMBNr+LsWLQaMLfYnLm6gZc91PQG2DN3X8Wr7hZkIoIK7ZspBqA9RlfJbAndujDTq8FFSVa6/MjxXkTbJzYHRFPOWFoUCWAD4CARQB5nAILYFowqmM3zhEorDM6Seq0CAe3DyZF4RFxAlpW/5PlSuZyxu1WpsNIuvqDmvoj9Jgto0ij8tba6xKiTOD0fibKUq7zTnFqGwozXkhpG5wbjX75E0tdeHrpfrlvaVPPpW/d6mcCnwFmzoNftenBBD8G+PeEIj/kXicSR1EA8gtfn9U6nMW4hp5zPcavTLQeEQuay5TodVvhwBdpV9STwBg==
+ b=Popaa2ktLh69fkBi7osd1fPPGQ3muXulsOTUgwrAmwcY9IyQPlYYNKvsWPNebhzdhOIFFm4iSzs8B5IfTzoXbSOOezul3uED0nXdeZvOhbvJ685U8b6yPOqEKIE+FA0R2KbsgWOrNoA0okjaaCds89CPkb5VLWWRdr7Nm5HA9EgpUGUlWpTBv84E06gAo9IG+9xQ4OAgBf/MSsEpceQYhvO8xW8dZEx6Ck99PJN1LYoCEYYk6O01EeyOWH6XkcyuqjOOpJMt31hpQ+aEHqf3pCvzVWdA2ccS8n5TuSd4atTnHMxCmNY9YaS/Khjeb8D6KViimf7Lcr14KG/7QVUR/g==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Z7Igl2pAEhaDJbMRr/n24I+E7MY4nB2qaWsoDm3QdGQ=;
- b=lRVq0EDcNrFVtIuF3aMQYt/qbzzH9Ic9u+SWw6zt/gly0JhucgIeLibsuXNmqELVcWuSWtA0JtlOG6vJouSZ4nixuFT4mTCUYVxVXYIxp8yk0PnWytcgIMiHWLNBROIC3I10LEFFazat+0lKfX5PcttEWZYu+zJAJafaJpNiY8Jgce8SFLlpcXgvvhRpeeQmbQlYhLsthfcnbk4kV0t7H12TFnYhbREvULS1oaP8wUZPazr99mL4owyUqCO7eggkt2EOp80PgTZtrxlmdZAXXmssf+qvVGzn7c1eQxQEh21ps+7DwMav/U6Q/IgN7icEVJ3qoXWGqiVBojEAbniSsA==
+ bh=hUPZ0zRFgs80UzMcN7qBjywaP6421mbmurp+D0+ZTsg=;
+ b=mPG4AhkIuEbsLORsbf6kaIG9G3TklaoiyeveblrQB/hi7LvP0lLROS/4upEchSjsUBBHEKPcd4beXyQcquza7IK52uHjEtV7qVHOq4E/w//Kqb3NoCZIIkjGW2AKUl5vflAiLX+g3YDBK3K8bqxDsfy5rVc6KgBjJbvXFE9aHVU/Sods/eMoET+W0WzX6/NzVGEpDj66CHRYghQEBM+zYoka3AK/7JdUiYET5aZGfs6X3Q3SOYC7zYA1J6uiSKWTJtAjHltMrba/G+GwM972jvxqKoho+H1l9OKITiHTqYV/V+ApJHp82iaZtoB/M+DuJ+J/5lq4p9BOQHeAv1RZVA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Z7Igl2pAEhaDJbMRr/n24I+E7MY4nB2qaWsoDm3QdGQ=;
- b=1OejHaf97UV0i2yuHh2vesgVqCGV5wNhVwBZKKGS66zQJFdETLhsZY8PxSK0mKsIWiUfQBjExAT5yDWyKG2c+fFYEzH6kfNZrWuprjuMPf5UoNr6wyV2hOrusfVn9C0fLzwKsGVofl978KKwgdFfSDffyOP/KHq9PVSpV8Yjc3s=
-Received: from CH5PR02CA0019.namprd02.prod.outlook.com (2603:10b6:610:1ed::12)
- by DS2PR12MB9711.namprd12.prod.outlook.com (2603:10b6:8:275::11) with
- Microsoft SMTP Server (version=TLS1_2,
+ bh=hUPZ0zRFgs80UzMcN7qBjywaP6421mbmurp+D0+ZTsg=;
+ b=srvohAmk/fzcmU6fTrgJa5a32SUnW7KbLe7jLDN2xqY2wiqKlSH6TiexRreR/KTbdm9qkAV5P2QXfGQPM1WrJe3EZr3kPAyd39pXWo5ZlZtBL1otfIqfrEtLhpc3gA/k6ElqaVNdoQ+3aJloCwUtXbIEqnG7Em+Cv77GxSSHHXM=
+Received: from BN9PR03CA0070.namprd03.prod.outlook.com (2603:10b6:408:fc::15)
+ by DS0PR12MB999313.namprd12.prod.outlook.com (2603:10b6:8:42c::23)
+ with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 09:50:43 +0000
-Received: from BN1PEPF0001854C.namprd05.prod.outlook.com
- (2603:10b6:610:1ed:cafe::12) by CH5PR02CA0019.outlook.office365.com
- (2603:10b6:610:1ed::12) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.11 via Frontend Transport; Wed, 2
- Dec 2026 09:50:43 +0000
+ 2026 09:50:48 +0000
+Received: from BN1PEPF0001854B.namprd05.prod.outlook.com
+ (2603:10b6:408:fc:cafe::32) by BN9PR03CA0070.outlook.office365.com
+ (2603:10b6:408:fc::15) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.615.8 via Frontend Transport; Wed, 2
+ Dec 2026 09:50:48 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com;
  dkim=none (message not signed)
@@ -46,25 +46,24 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
  client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
 Received: from satlexmb08.amd.com (165.204.84.17) by
- BN1PEPF0001854C.mail.protection.outlook.com (10.167.248.11) with Microsoft
+ BN1PEPF0001854B.mail.protection.outlook.com (10.167.248.10) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 09:50:43 +0000
+ 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 09:50:47 +0000
 Received: from satlexmb07.amd.com (10.181.42.216) by satlexmb08.amd.com
  (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 2 Dec
- 2026 03:50:41 -0600
+ 2026 03:50:46 -0600
 Received: from JesseDEV.amd.com (10.180.168.240) by satlexmb07.amd.com
  (10.181.42.216) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Wed, 2 Dec 2026 03:50:40 -0600
+ Transport; Wed, 2 Dec 2026 03:50:45 -0600
 From: Jesse Zhang <Jesse.Zhang@amd.com>
 To: <amd-gfx@lists.freedesktop.org>
 CC: <Alexander.Deucher@amd.com>, Christian Koenig <christian.koenig@amd.com>, 
- Srinivasan Shanmugam <srinivasan.shanmugam@amd.com>, Jesse Zhang
- <Jesse.Zhang@amd.com>
-Subject: [PATCH v3 07/14] drm/amdgpu: Record MEMORY_EXCEPTION WAIT_EVENT
+ Jesse Zhang <Jesse.Zhang@amd.com>
+Subject: [PATCH v3 10/14] drm/amdgpu: Record QUEUE_EXCEPTION WAIT_EVENT
  notifications
-Date: Wed, 2 Dec 2026 17:48:55 +0800
-Message-ID: <20261202095013.4175988-8-Jesse.Zhang@amd.com>
+Date: Wed, 2 Dec 2026 17:48:58 +0800
+Message-ID: <20261202095013.4175988-11-Jesse.Zhang@amd.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261202095013.4175988-1-Jesse.Zhang@amd.com>
 References: <20261202095013.4175988-1-Jesse.Zhang@amd.com>
@@ -74,29 +73,29 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN1PEPF0001854C:EE_|DS2PR12MB9711:EE_
-X-MS-Office365-Filtering-Correlation-Id: 81e3bb98-a6d2-4aff-6e29-08df5059bb5e
+X-MS-TrafficTypeDiagnostic: BN1PEPF0001854B:EE_|DS0PR12MB999313:EE_
+X-MS-Office365-Filtering-Correlation-Id: 7671d35a-4a67-4de2-06ba-08df5059bde4
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|82310400026|23010399003|1800799024|376014|36860700016|22082099003|18002099003|56012099006|261021123027099003|11063799006|261022105027099003|261026140227099003|261028144727099003|261102123227099003|261021121427099003|261009223027099003|10067099003;
-X-Microsoft-Antispam-Message-Info: m4IpSY8GRVTzVTJ6hTtbrQR8PIe+Nl0q2OEs2XscOd0JlVitnjs2LGVfHH1DWW8gdtWoLr/ApiwJNJYNTrAv84Md3BtbpoGTRvH1dDV/pRbOsY9bVtpVnEalMeD+eI/OqvgkN+W0Di/MCuN22KJi1UO5/dI1Udeu1F97UOz1hfeitEdG1TcvZYDHQY+IOfzTTssBJKsC2xF4x0Z6KP0p9ojJ7/aJRj5qxrGCTf14prtMfYA5+0St0T4cw7E+8/QcZ2pw9P892fj8mBHddJTa54Q0DIZgAkuX/Efu1BledB7QIRwC1ZmeaIhfBsXNRquca5QEf52AUx/PEpjsU2cDtCR9xNUJ4PvzYdWdCfWi1MHizbYzpP7XYgsBO9pjVXBktx2G8KLLiX+2RW3UWvenFHfw16oIiw9BYdG+RTlrqZQC7a35HqHfdEWxtLtYvOqCMlredWY+1qHC3SNU4kXfeEGOaBmjIYEQic/kcmRDh0moVQUK/83sAxR/kPvy3v8EGK8iEtEwrKujigUO4C49u5TocZ3Kt8jvDvdyy/YlnuMnEQjX5tgnjwDrFMnXtFJCEFqJy7kcxgBjbbAKt2q5obN6AK4YIfsiyhRQJhrMPevOaru6895T1DMG0SsJtSy+FgcANgLuUfMuXqA3yicO0oUmZxDXOwQAmFjM/dW79betjWaQrUd791LOEpBMviYVRdK9HCvf5uWOJsPvcXWgIg==
+ ARA:13230040|23010399003|82310400026|1800799024|376014|36860700016|11063799006|18002099003|261009223027099003|22082099003|56012099006|10067099003|261021121427099003|261102123227099003|261028144727099003|261026121527099003|261026140227099003|261022105027099003;
+X-Microsoft-Antispam-Message-Info: hkQy6E0utETTOqZ2mQumQNJftsEtVgXnw9DLp7uRC5tvB8KaIVGG7e5tsygSd4n10xE8RfRfq4U8gghutjSDn66oiBImKLbgMV1PDrUNWeCnrRIItuQqSpxj01TYxY1U/mQw3Y9840mi4MVseZ65BBLMjc371msAWCJQOUR9fQHVqNeewY0tsDlyXpAL9rYZn5a9ObrftcfIxlgCyWV+fj9fLgljBRl/IM56GFLzILkQq2JAQUNeGYCn7+bixVhbbFBzwX8XSElEbRzUE7Og2/olnT7oWNIzi1gKkfJ89YJyCgHyqmmAjEEQQvmigSMUUP81Hyt+XSDFFeu36FWAopWEyXLbSYLe4/TVZZkhxOT4E4QDUWNr/BoNW2UfxW4k1z40LxPPLCFMztjaaAIkBYl+TpWDnKISkO4D8/5sBS+RAc6i3Ng1W8ffy+i6nc3heMvRbD7M6KRdoiN6OPjn4J4pMzEhCwFCnss0RbEOt8l2zPTOK//aHuOhFmhaoqaacOPf+gnsfup1fF73vjYCnri+TYV9Q+HUbk9QXypMuGbDZ4ognY3xxRhcVPrifpPcz0oN9mPZjsdvSQEOC4Ov1nEg81XWYqRKVynsHttTB0ozAGWDpc3ko5uTnQz2v3occ/b4ul08KFCEUDrOzjKSJBXJXe2j/lKYX04S1Ts/EOs4TOrBMKcCIpnEJu9mDp7SQW7dMINMeYB9m/rCfEvzFw==
 X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:satlexmb08.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(82310400026)(23010399003)(1800799024)(376014)(36860700016)(22082099003)(18002099003)(56012099006)(261021123027099003)(11063799006)(261022105027099003)(261026140227099003)(261028144727099003)(261102123227099003)(261021121427099003)(261009223027099003)(10067099003);
+ SFS:(13230040)(23010399003)(82310400026)(1800799024)(376014)(36860700016)(11063799006)(18002099003)(261009223027099003)(22082099003)(56012099006)(10067099003)(261021121427099003)(261102123227099003)(261028144727099003)(261026121527099003)(261026140227099003)(261022105027099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: cLCibMewPaLk1p9lK1K9oM9d3NqsYH74orY9pg7FQRiNgYIxzyJGaOLQiuZvz3xH/7r5ePP55HnUz8i8jnJiU/5mHNuQ8UKYvjT/YwOu94d4fYM6h1iklcYOe7Cy6HC0j1iwswPX0s8enZA0wKeYEebJKQ48gm0pkCy+St0umTaCy1aENOthK6aiN18iq38yKO9CWzyRMXaCy6WQ/k5stmUB2TeEro+7rlR7f4CVCrdt6dbMR1t+DY/DLJ7L9CF2PmiT0ff+TfaDgaZAQB/ikAL/+WgzknRspfDF67Prqn0p8FHy5+z0uQf8K3uzIl03LLr8PUslhuKMZGJR63LpqpcYeC+0F6bih1jfLN1TIXTzTOjn+eJYPYpJoZ0x9KX1sWkrwhXQIEFNapwpbcDLuYMNl1UfRdgge4vou+P/IgM48Ab4qZ1TLCMmWZ9v/rDh
+X-MS-Exchange-AntiSpam-MessageData-0: WZmdVRmVqIrY60g5iSlys3IYubd4952m/1Y3owXLJxtTWTEKqJDlstBnl3VQo+A4YRpCj7JgLoZrFgLrrm08eLb3YmA49KDvkCAZ1Xx631fNJJj+JB1tRIcM6FrAuraTQ1hM7T1JOT61Noyku9LvkB0WsORjIqgK5xOVNOalA2xAlEDr7lCwEBs7byWDy05yMNbUu2JUxqm1kvSDaU7ZKqak/FeMUmVEaS4Sy+D96V8ULs8ooTjoVQJLEm7mN5RHOlnJcOfi/ZhJrUjrINMiYZX5QA01TvPY5xrh9hsWiuthSL23COk9JDod5VbxuX+JdgkY2+/X8NpJ4dQaCYWsG1qv26mSpsC3oMWpATIOlPFqVQLAIJxXvigX3jsvz79GCz1hGEZyzFF0qpMT5GnDrxRnAfvcka4hyfgWnVo9xheSePQWqzZPrlXjycGvIBzh
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 09:50:43.5301 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 81e3bb98-a6d2-4aff-6e29-08df5059bb5e
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 09:50:47.7614 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7671d35a-4a67-4de2-06ba-08df5059bde4
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
  Helo=[satlexmb08.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: BN1PEPF0001854C.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthSource: BN1PEPF0001854B.namprd05.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS2PR12MB9711
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB999313
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -114,155 +113,122 @@ X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Srinivasan Shanmugam <srinivasan.shanmugam@amd.com>
+Record a QUEUE_EXCEPTION WAIT_EVENT notification along with the
+QUEUE_EXCEPTION EVENTFD notification of a user queue.
 
-Record a MEMORY_EXCEPTION WAIT_EVENT notification when a valid GPUVM
-fault is cached for a DRM PASID.
+The record carries the exception code the trap handler put in M0 in
+drm_amdgpu_wait_event_queue.status. data0 and data1 are 0.
 
-The PASID ownership mapping resolves the amdgpu_fpriv associated with
-the faulting address space. Use its per-file WAIT_EVENT manager so that
-the notification is delivered only to the process which owns the
-faulting PASID.
-
-Keep the notification in amdgpu_vm_update_fault_cache(), alongside the
-fault-cache update and MEMORY_EXCEPTION EVENTFD notification.
-
-MEMORY_EXCEPTION is process-scoped, so no userspace queue is associated
-with the record. The record carries the faulting address and the
-protection fault status of the VM hub in struct
-drm_amdgpu_wait_event_memory.
-
-v2: Report the faulting address and the fault status in the record,
-    they were always returned as 0. (Jesse)
-
-Signed-off-by: Srinivasan Shanmugam <srinivasan.shanmugam@amd.com>
 Signed-off-by: Jesse Zhang <Jesse.Zhang@amd.com>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c        |  3 ++
- .../gpu/drm/amd/amdgpu/amdgpu_wait_event.c    | 50 +++++++++++++++++--
- .../gpu/drm/amd/amdgpu/amdgpu_wait_event.h    |  3 ++
- 3 files changed, 52 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c     |  4 ++++
+ .../gpu/drm/amd/amdgpu/amdgpu_wait_event.c    | 24 +++++++++++++++++++
+ .../gpu/drm/amd/amdgpu/amdgpu_wait_event.h    |  6 +++++
+ include/uapi/drm/amdgpu_drm.h                 |  3 +++
+ 4 files changed, 37 insertions(+)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
-index 27a6a2c3540f..34b72f08cd06 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
-@@ -40,6 +40,7 @@
- #include "amdgpu_vm.h"
- #include "amdgpu_vm_internal.h"
- #include "amdgpu_trace.h"
-+#include "amdgpu_wait_event.h"
- #include "amdgpu_amdkfd.h"
- #include "amdgpu_gmc.h"
- #include "amdgpu_xgmi.h"
-@@ -3421,6 +3422,8 @@ void amdgpu_vm_update_fault_cache(struct amdgpu_device *adev,
- 			WARN_ONCE(1, "Invalid vmhub %u\n", vmhub);
- 		}
- 
-+		amdgpu_wait_event_add_memory_exception(&fpriv->wait_event_mgr,
-+						       addr, status);
- 		amdgpu_eventfd_signal(&fpriv->eventfd_mgr,
- 				      DRM_AMDGPU_EVENT_TYPE_MEMORY_EXCEPTION, NULL);
- 	}
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
+index bf33c2582cda..c0be9ae8946f 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
+@@ -1697,6 +1697,10 @@ bool amdgpu_userq_process_exception_irq(struct amdgpu_device *adev,
+ 	xa_lock_irqsave(xa, flags);
+ 	queue = amdgpu_userq_find_by_doorbell_id(adev, pasid, doorbell_id);
+ 	if (queue && !queue->events_closed) {
++		amdgpu_wait_event_add_queue_status(
++			amdgpu_userq_wait_event_mgr(queue->userq_mgr),
++			DRM_AMDGPU_EVENT_TYPE_QUEUE_EXCEPTION, queue,
++			exception);
+ 		amdgpu_eventfd_signal(amdgpu_userq_eventfd_mgr(queue->userq_mgr),
+ 				      DRM_AMDGPU_EVENT_TYPE_QUEUE_EXCEPTION,
+ 				      queue);
 diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_wait_event.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_wait_event.c
-index ca9ae06e1d3c..3ae131ce6b8c 100644
+index 3ae131ce6b8c..8f86b58684dc 100644
 --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_wait_event.c
 +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_wait_event.c
-@@ -280,10 +280,11 @@ void amdgpu_wait_event_mgr_init(struct amdgpu_wait_event_mgr *mgr)
- }
+@@ -73,6 +73,7 @@ static bool amdgpu_wait_event_valid_type(u32 event_type)
+ 	case DRM_AMDGPU_EVENT_TYPE_QUEUE_RESET:
+ 	case DRM_AMDGPU_EVENT_TYPE_MEMORY_EXCEPTION:
+ 	case DRM_AMDGPU_EVENT_TYPE_GPU_RESET:
++	case DRM_AMDGPU_EVENT_TYPE_QUEUE_EXCEPTION:
+ 		return true;
+ 	default:
+ 		return false;
+@@ -95,6 +96,7 @@ amdgpu_wait_event_set_queue_id(struct amdgpu_wait_event_record *rec,
  
- /**
-- * amdgpu_wait_event_add - append a WAIT_EVENT record
-+ * amdgpu_wait_event_add_record - append a WAIT_EVENT record
-  * @mgr: per-file WAIT_EVENT manager
-  * @event_type: kernel-defined AMDGPU event type
-  * @queue: queue which generated a queue-scoped event, or NULL
-+ * @meta: event-specific metadata of the record, or NULL
-  *
-  * This helper can be called from interrupt context. Allocate the record
-  * with GFP_ATOMIC and take a queue reference for queue-scoped events before
-@@ -292,9 +293,10 @@ void amdgpu_wait_event_mgr_init(struct amdgpu_wait_event_mgr *mgr)
-  * Queue-scoped records retain the queue pointer as the internal routing
-  * key. Process-scoped records store a NULL queue.
-  */
--void amdgpu_wait_event_add(struct amdgpu_wait_event_mgr *mgr,
--			   u32 event_type,
--			   struct amdgpu_usermode_queue *queue)
-+static void amdgpu_wait_event_add_record(struct amdgpu_wait_event_mgr *mgr,
-+					 u32 event_type,
-+					 struct amdgpu_usermode_queue *queue,
-+					 const struct drm_amdgpu_wait_event_data *meta)
- {
- 	struct amdgpu_wait_event_record *rec;
- 	unsigned long flags;
-@@ -308,6 +310,8 @@ void amdgpu_wait_event_add(struct amdgpu_wait_event_mgr *mgr,
- 	rec->queue = queue;
- 	rec->data.event_type = event_type;
- 	rec->data.seqno = atomic64_inc_return(&mgr->seqno);
-+	if (meta)
-+		rec->data.u = meta->u;
- 
- 	spin_lock_irqsave(&mgr->lock, flags);
- 	if (mgr->dead) {
-@@ -322,6 +326,44 @@ void amdgpu_wait_event_add(struct amdgpu_wait_event_mgr *mgr,
- 	wake_up_interruptible(&mgr->wq);
+ 	switch (rec->data.event_type) {
+ 	case DRM_AMDGPU_EVENT_TYPE_USERQ_EOP:
++	case DRM_AMDGPU_EVENT_TYPE_QUEUE_EXCEPTION:
+ 		rec->data.u.queue.queue_id = queue_id;
+ 		break;
+ 	case DRM_AMDGPU_EVENT_TYPE_QUEUE_RESET:
+@@ -341,6 +343,28 @@ void amdgpu_wait_event_add(struct amdgpu_wait_event_mgr *mgr,
+ 	amdgpu_wait_event_add_record(mgr, event_type, queue, NULL);
  }
  
 +/**
-+ * amdgpu_wait_event_add - append a WAIT_EVENT record without metadata
++ * amdgpu_wait_event_add_queue_status - record a queue event with a status
 + * @mgr: per-file WAIT_EVENT manager
-+ * @event_type: kernel-defined AMDGPU event type
-+ * @queue: queue which generated a queue-scoped event, or NULL
-+ *
-+ * See amdgpu_wait_event_add_record(). Can be called from interrupt context.
-+ */
-+void amdgpu_wait_event_add(struct amdgpu_wait_event_mgr *mgr,
-+			   u32 event_type,
-+			   struct amdgpu_usermode_queue *queue)
-+{
-+	amdgpu_wait_event_add_record(mgr, event_type, queue, NULL);
-+}
-+
-+/**
-+ * amdgpu_wait_event_add_memory_exception - record a GPU page fault
-+ * @mgr: WAIT_EVENT manager of the DRM file which owns the faulting VM
-+ * @va: faulting GPU virtual address
-+ * @fault_status: protection fault status of the VM hub
++ * @event_type: queue-scoped event type which returns struct
++ *		drm_amdgpu_wait_event_queue
++ * @queue: queue which generated the event
++ * @status: value returned in &drm_amdgpu_wait_event_queue.status
 + *
 + * Can be called from interrupt context.
 + */
-+void amdgpu_wait_event_add_memory_exception(struct amdgpu_wait_event_mgr *mgr,
-+					    u64 va, u32 fault_status)
++void amdgpu_wait_event_add_queue_status(struct amdgpu_wait_event_mgr *mgr,
++					u32 event_type,
++					struct amdgpu_usermode_queue *queue,
++					u32 status)
 +{
 +	struct drm_amdgpu_wait_event_data meta = {
-+		.u.memory = {
-+			.va = va,
-+			.fault_status = fault_status,
-+		},
++		.u.queue.status = status,
 +	};
 +
-+	amdgpu_wait_event_add_record(mgr,
-+				     DRM_AMDGPU_EVENT_TYPE_MEMORY_EXCEPTION,
-+				     NULL, &meta);
++	amdgpu_wait_event_add_record(mgr, event_type, queue, &meta);
 +}
 +
  /**
-  * amdgpu_wait_event_mgr_fini - finalize a per-file WAIT_EVENT manager
-  * @mgr: manager to finalize
+  * amdgpu_wait_event_add_memory_exception - record a GPU page fault
+  * @mgr: WAIT_EVENT manager of the DRM file which owns the faulting VM
 diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_wait_event.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_wait_event.h
-index 83d9a59a4a45..75cf1c616a06 100644
+index 75cf1c616a06..89f5dfa479ce 100644
 --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_wait_event.h
 +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_wait_event.h
-@@ -76,6 +76,9 @@ void amdgpu_wait_event_add(struct amdgpu_wait_event_mgr *mgr,
- 			   u32 event_type,
- 			   struct amdgpu_usermode_queue *queue);
+@@ -79,6 +79,11 @@ void amdgpu_wait_event_add(struct amdgpu_wait_event_mgr *mgr,
+ void amdgpu_wait_event_add_memory_exception(struct amdgpu_wait_event_mgr *mgr,
+ 					    u64 va, u32 fault_status);
  
-+void amdgpu_wait_event_add_memory_exception(struct amdgpu_wait_event_mgr *mgr,
-+					    u64 va, u32 fault_status);
++void amdgpu_wait_event_add_queue_status(struct amdgpu_wait_event_mgr *mgr,
++					u32 event_type,
++					struct amdgpu_usermode_queue *queue,
++					u32 status);
 +
  int amdgpu_wait_event_drm_ioctl(struct drm_device *dev, void *data,
  				struct drm_file *file_priv);
  
+@@ -94,6 +99,7 @@ static inline bool amdgpu_wait_event_type_is_queue_scoped(u32 event_type)
+ 	switch (event_type) {
+ 	case DRM_AMDGPU_EVENT_TYPE_USERQ_EOP:
+ 	case DRM_AMDGPU_EVENT_TYPE_QUEUE_RESET:
++	case DRM_AMDGPU_EVENT_TYPE_QUEUE_EXCEPTION:
+ 		return true;
+ 	default:
+ 		return false;
+diff --git a/include/uapi/drm/amdgpu_drm.h b/include/uapi/drm/amdgpu_drm.h
+index 37e1787f99c9..658683212b39 100644
+--- a/include/uapi/drm/amdgpu_drm.h
++++ b/include/uapi/drm/amdgpu_drm.h
+@@ -274,6 +274,9 @@ struct drm_amdgpu_eventfd {
+  * @status: event-specific status or error code
+  * @data0: event-specific payload
+  * @data1: event-specific payload
++ *
++ * For QUEUE_EXCEPTION, @status is the exception code the trap handler of the
++ * wave reported in bits [23:10] of M0, @data0 and @data1 are 0.
+  */
+ struct drm_amdgpu_wait_event_queue {
+ 	__u32 queue_id;
 -- 
 2.50.1
 
