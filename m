@@ -2,42 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E1D2606A323
-	for <amd-gfx@archiver.kernel.org>; Wed,  2 Dec 2026 09:50:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDEE1606A32D
+	for <amd-gfx@archiver.kernel.org>; Wed,  2 Dec 2026 09:50:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Y3nfZ4xW
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=0ZCgk1Kv
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2E6B3112024;
-	Wed,  2 Dec 2026 09:50:42 +0000 (UTC)
-Received: from CO1PR03CU002.outbound.protection.outlook.com
- (mail-westus2azon11010071.outbound.protection.outlook.com [52.101.46.71])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DC9E4112024
- for <amd-gfx@lists.freedesktop.org>; Wed,  2 Dec 2026 09:50:35 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 622F9112030;
+	Wed,  2 Dec 2026 09:50:44 +0000 (UTC)
+Received: from CH1PR05CU001.outbound.protection.outlook.com
+ (mail-northcentralusazon11010056.outbound.protection.outlook.com
+ [52.101.193.56])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 48964112028
+ for <amd-gfx@lists.freedesktop.org>; Wed,  2 Dec 2026 09:50:36 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Ed/1ov0XRBAmWHj7NhiuxHBXN7e9fyirMfu1UJkUNIPa9+nTDiuPcACSbcn0me+hCWJMMRllDPoYdn1MJZIuSSyfpPIwcoR45mIklWj6TYLh53b+K+7vBvx8Tc8lWc1TaWNlepcGX5ehU9uN5yRqUVm9dxrYyCytwEfa7KDACymWaBP/wbKuS8HjPp4QsSUstnsWB7GbHUNEWVEOjaRVoW9b343ZNXmEWKACoUFj86VrD2kLV4gY93JiGixgkxURF0G2pc13SFB6J1JTCBcs/A1Lr770zKzciY0z0YmIx3PnucF0CQZUVbQ/1RSkbnanPYX1ySJcKPK/ja3tBxbgLA==
+ b=BrIp45Twax5NMQBu8+31aCf562Z+qK6wENqDaWhw3ZZ2F9EBp+Wtn6fu7FCUhMr/Mxb2OSQsgRIy6pkjYQYzWJekYGL8eK3iazSKiO7aBCSWUXGfuxL44jSiK+CXNxgkm6H46bxBd2SBPptUdHqqKVFV4fjFaKOyoWb8MzDJJGZ6GfTneuSlV6BI/6umCl3GSpk7/xkoWc+dV3YIYsk9w6YOOg76AzKIagrgyz/+Di65rC6gpRRsjz9L0EyV+60Uu/QDb8ZuvLynpncUVegRreECBE80ruI4JI3wgtpvGnGW5PD38twJdHmLTWPJ9UkyUCDqSc5bscljo4vXhWebhw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=4y0qoctyKciKTzFHEjFfeGtJ3gVzX0V4om61ezzgn/8=;
- b=tz5xy2IedGrsQO/5mBeyZChi+kYUyrZP9gvPTBfzK7lD4GN5sas2UKJ1vwcGO7FBSmcQsG3EpYGdcQ4/N6+VOTjRAaceDj3oTOWZl1ZWMDwYLlvRnlrnqW0Uw6LEsohjYFW+2WXHQFRWpB4/LOgIHmrbkG+g4rYbFS/48V4N4ywwu9YgYTSzuZxwKREMFrGLxUGUMnuD8Ag8Pa11tGn0vJWqzVxKkjfU267hA9kiBMooGoXeMUjlcOTSENc4R43v5+jMrW/qFzT+tpo11Nhhiwvux79OFpZSTtCWksxVTwxyYlgo4+eVpgjdZWoCKHVUtW3X36ARUpG4Vabw9rk9aQ==
+ bh=Mk/SDI6Cl4p5EeR6fcFzWnPuVsGH8NHFTN995ph1JD4=;
+ b=jW8iRGUiLhSRR4CL+HL57s7YvXJWYNT1pBctM0hGGf9shnxMwQmyVC9LD5mjECSEzNb9hHtw0OeH+zRst6fSRAh/eO+348OUebSMtiLFTJCN4mXvedTRUQvx1ymabb2qLcwjhwiY0u882x1zN2qEen4rSGwUlGebbs1A1xghphRVl0GIaPVK6tFlAiDuwM6wHdv2/2UZeiG8I4j61odr+t2Jz2XHpUjd5eGfPZTIOBM3DGQYF4YpVD7a2HOnY2Hk7DbwwyUL9kKWn44VoPaGDdExG/r1nJC71qcNKZ1HW6QpSZQwUfxa7bxd3QdhL1qoHeHqhQiXDKfr47YnYEZrCg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=4y0qoctyKciKTzFHEjFfeGtJ3gVzX0V4om61ezzgn/8=;
- b=Y3nfZ4xWwshlDCYfUVaaTyvLdIk5tyl/SW1TItNWcG2KfzjIxdysLIHvsV1sf03F/JzAgBiancwp/x7rfPrQmXmy45cFZA74L6Z7hSNwMijNx2LQa6kO9oa507OtqaObPkYdPzrcVY/Li2QZzORcSYVSKoKGMdRRI1gsdTJsets=
-Received: from PH8PR02CA0034.namprd02.prod.outlook.com (2603:10b6:510:2da::13)
- by CHBPR12MB497579.namprd12.prod.outlook.com (2603:10b6:610:33d::6)
+ bh=Mk/SDI6Cl4p5EeR6fcFzWnPuVsGH8NHFTN995ph1JD4=;
+ b=0ZCgk1Kv1MhoygoS4g870gG8qbzUWAJvWn54/3J7Rh7Qhlx9NOXw9MFGKWuUCez8GKgFm+wR9JblBq+h5Yv8hM5LtaWwfiK2zZWTOKWVVG7vtz0lrLDskxkl0FqUCmZLXqJg03eL1KrEDtHxyNHNst1FWSsAMYn/XKgM6olzQ8c=
+Received: from PH8PR02CA0043.namprd02.prod.outlook.com (2603:10b6:510:2da::12)
+ by SJ0PR12MB7036.namprd12.prod.outlook.com (2603:10b6:a03:483::20)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 09:50:33 +0000
+ 2026 09:50:32 +0000
 Received: from MW3PEPF00001657.namprd21.prod.outlook.com
- (2603:10b6:510:2da:cafe::84) by PH8PR02CA0034.outlook.office365.com
- (2603:10b6:510:2da::13) with Microsoft SMTP Server (version=TLS1_3,
+ (2603:10b6:510:2da:cafe::74) by PH8PR02CA0043.outlook.office365.com
+ (2603:10b6:510:2da::12) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.11 via Frontend Transport; Wed, 2
- Dec 2026 09:50:32 +0000
+ Dec 2026 09:50:31 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com;
  dkim=none (message not signed)
@@ -48,21 +49,26 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
 Received: from satlexmb07.amd.com (165.204.84.17) by
  MW3PEPF00001657.mail.protection.outlook.com (10.167.249.201) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.2 via Frontend Transport; Wed, 2 Dec 2026 09:50:32 +0000
-Received: from satlexmb07.amd.com (10.181.42.216) by satlexmb07.amd.com
+ 15.21.709.2 via Frontend Transport; Wed, 2 Dec 2026 09:50:31 +0000
+Received: from satlexmb10.amd.com (10.181.42.219) by satlexmb07.amd.com
  (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 2 Dec
- 2026 03:50:31 -0600
+ 2026 03:50:30 -0600
+Received: from satlexmb07.amd.com (10.181.42.216) by satlexmb10.amd.com
+ (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 2 Dec
+ 2026 03:50:30 -0600
 Received: from JesseDEV.amd.com (10.180.168.240) by satlexmb07.amd.com
  (10.181.42.216) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Wed, 2 Dec 2026 03:50:30 -0600
+ Transport; Wed, 2 Dec 2026 03:50:28 -0600
 From: Jesse Zhang <Jesse.Zhang@amd.com>
 To: <amd-gfx@lists.freedesktop.org>
 CC: <Alexander.Deucher@amd.com>, Christian Koenig <christian.koenig@amd.com>, 
  Srinivasan Shanmugam <srinivasan.shanmugam@amd.com>
-Subject: [PATCH v3 04/14] drm/amdgpu: Support process-scoped WAIT_EVENT records
-Date: Wed, 2 Dec 2026 17:48:52 +0800
-Message-ID: <20261202095013.4175988-5-Jesse.Zhang@amd.com>
+Subject: [PATCH v3 03/14] drm/amdgpu: Cancel WAIT_EVENT waits when a queue is
+ removed
+Date: Wed, 2 Dec 2026 17:48:51 +0800
+Message-ID: <20261202095013.4175988-4-Jesse.Zhang@amd.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261202095013.4175988-1-Jesse.Zhang@amd.com>
 References: <20261202095013.4175988-1-Jesse.Zhang@amd.com>
@@ -72,29 +78,29 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MW3PEPF00001657:EE_|CHBPR12MB497579:EE_
-X-MS-Office365-Filtering-Correlation-Id: 34ed2d22-a4f5-4143-fa8e-08df5059b4cf
+X-MS-TrafficTypeDiagnostic: MW3PEPF00001657:EE_|SJ0PR12MB7036:EE_
+X-MS-Office365-Filtering-Correlation-Id: b8b04392-0656-49dd-a5cc-08df5059b41e
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|36860700016|23010399003|1800799024|82310400026|376014|22082099003|18002099003|10067099003|56012099006|260925021311599003|260925021911599003|260925022911599003|261028144727099003|261102123227099003|261021121427099003|261022105027099003|261022075727099003|261021123027099003|261026140227099003|261009223027099003|11063799006;
-X-Microsoft-Antispam-Message-Info: pf2bjT5Mba/xBfDqS4aW2f9487vNb1KbrMoVVjztJiaZC71fI9I6+xE3tMAsujc9K8Gv89XUwZigyK3SnwEsUGB7SQ7KlgCzGxcPrZyd1cXm3JE0nAc+zIlV3ePPru2q/Yf5V9DZICCzlKcuW14fbl/ywE8fFq/yCkDSnj4D0pppRcdIuGl2kGEnSB5KpUB0WCvhec/pebxGBBgO+9t46fXv0iRHV3YzFw7593CqQlsRVb3WO/64l0lFdGxDYIzs+uqY8SmT5eRt2a8E0mCgJAfPAqGRqgmHKICZvG20Y8aE6d2ByAJ1gb8kxTqKlavv34dhnvj3GPACE2bzY63KsXxGLow7n639MGesRvQ41XyirgO1s3bET5cozw0tKTLgEEUqPg+mqg5C2yI9tg75q2EM9DLUxgJc1wPiLehsRhgmxDETtDzyQfdjHryLGvlEesC4JsIx4cJI1bXVvhzLFn507+7rTKEeS+9GvozjQmsBseWFzrdsOJw8dEefTtTN1Cb7wiTnUK8X1M470eQW6gPyfqje1vQt3hgTfZidE2/bzf0EAg2BZ99OyvYsnu8FIygzizZkNTL6UpjpkbwNZOS1doFc/4VuaFnP5iP6XiEYYbAabaObXdVKL+tTUhmiOHbRXwv4K3n7SQdoq6v7yOerQ4m2hj4oU1csN244pKieW5F7vPcncBWU0eNzL4jdSY3YWczS/rUVQTYosJQUvQ==
+ ARA:13230040|82310400026|376014|23010399003|36860700016|1800799024|11063799006|261009223027099003|22082099003|18002099003|260925022911599003|260925021911599003|10067099003|260925021311599003|56012099006|261022105027099003|261028144727099003|261102123227099003|261026140227099003|261026121527099003|261021121427099003|261022075727099003|261021123027099003;
+X-Microsoft-Antispam-Message-Info: /cPPU167hSdBzrmBEh/91T9kiGdmds3P76oPY9fAXHx+5sywXr2PJEzcr0PshI7iJrLCYeZwCI0TJEHPvOOjHDEkczXoS562Kk2XdH40OxdmfT+R0irDpsctFluZBc+VAUPZTe9q13BX+yFJGoCooxBzEQTInJLBjvB6G+PnRw4wW5UhAC9aCnlPUiV6vg2r86E0pxYAt4MlJw9xDHbRwMpMy+yH4kJGFPySaJHjtivjVe/m/f27toK9va+fKkf1nSDaLKggyuqHOaCaitsevFbKIox+s3eSaty6gNkrqwt5/Aoui4EA9DHQ42yD+1trNmH/0285sqGhARfwqI4//NRWwXqljzgffiEKpn74bB4RKAcq2C/vo7sWlJzlu2glO9Akxk35rfZhrT2Ii2VaoD1XInlSuPeEThiUUtCabLYJzQdo5j9Zr1Nj88ZjkyY7oecbf1MWF2lFY3LSQqHYt0b1RIsm2EoL89aAp4YRafsY+1yIJa8o9RFzHJpQKPs1h5TDu5syrI16sKoVM/ONwSUoVUWNvvoYNHXpdquR+8NwCUn2R1V7nixfpjdfDWDmqiIRY/OQtX6Cu8ocSDVLT0qm9WEiLkHEIugJVTwmX04VKXwwUovydZFNwVd3NoFNHHG2F8Bgmp9llYRZPAf0j4xpDV0iNEWzumfx6xa4/x1jF40b/EvhJvmXCugRIULlk93ywtObcwU3+ib7q8uEsg==
 X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:satlexmb07.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(36860700016)(23010399003)(1800799024)(82310400026)(376014)(22082099003)(18002099003)(10067099003)(56012099006)(260925021311599003)(260925021911599003)(260925022911599003)(261028144727099003)(261102123227099003)(261021121427099003)(261022105027099003)(261022075727099003)(261021123027099003)(261026140227099003)(261009223027099003)(11063799006);
+ SFS:(13230040)(82310400026)(376014)(23010399003)(36860700016)(1800799024)(11063799006)(261009223027099003)(22082099003)(18002099003)(260925022911599003)(260925021911599003)(10067099003)(260925021311599003)(56012099006)(261022105027099003)(261028144727099003)(261102123227099003)(261026140227099003)(261026121527099003)(261021121427099003)(261022075727099003)(261021123027099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: 5MIOGxUzKMCa1TXIZlKrUlNcbSDtYiduDj1ROyXyhpLHRfth+PbdYkMmFSOoOQe7ypQgaWAPRN0Q64K81BE3ivfOmfVv4sECuBkcJQVATkA9jWxvVNPbxVlmOdhB+e24+IzbLrDplTACdIBwjw3zrTw27o9zqGfiZw7vzsmUWLjxey7N3rDDlgdXoaTzVA3ZBEU9K4vmu3mTD0pbZyUHuS1WJJZ9RUb5qenfxY2ZyWLsOU8kO6ovcwWBflUO+jmWeK/8aBPSNnKygSPOenKn5ecMJal4pvYMZu0ncW/W6zbw2opgRQ39SwGytmt6rAhDwESR9LWKvfuw41OhFZFtKfxA4FMhBGOCqnwxTVoh2HmifNvzHNJE0SUNj132wj+A1ZjTmeeVfi6IQvuvEZfo1ludlCihhfJmQFWWwwLBBSUTFtag0Bg9CAwVmb1gHlYH
+X-MS-Exchange-AntiSpam-MessageData-0: kHcP6Az6N69v4Evx+gHS1ZjPFclzpG1HhzhAXmMIYmz6Eu9xFlKYrFxbyeEBFnstUy3PGEbtwjYSJHOnH9KodjegKrr/jPsSRFJluEbejUVWzUXW0ciribyEZHcD22ZKWt/Up9oGazLQhpXKVUPGLAVTi3SIhpZmqWxO9OXYUsh3WFu3UUgKtjQOu1tMAduz3ejuxl2JE3rzCqd8WSbWbDi23fH8XpuacBGrmPi8iHg54rMUFd4zkH/gpyY2mu2C4c1A4WTkH/Oora44n6mtv0c+M/HGWK8ulK6tU7Ln4GtyloKSeC7rg7vrhP6Q1cueXDWKOPuf8hlADH2OQv116H4WXR4P0QUjnbqOl0jTUt1QUGpTYshOJCYI8OHGJCKl+PojDtyWYqhoIKSEQdVS88RsQNZRWliy2rFDKPUBeeP66jwTfPPzhNBrXchlZAwD
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 09:50:32.4397 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 34ed2d22-a4f5-4143-fa8e-08df5059b4cf
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 09:50:31.2776 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: b8b04392-0656-49dd-a5cc-08df5059b41e
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
  Helo=[satlexmb07.amd.com]
 X-MS-Exchange-CrossTenant-AuthSource: MW3PEPF00001657.namprd21.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CHBPR12MB497579
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR12MB7036
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -114,80 +120,83 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Srinivasan Shanmugam <srinivasan.shanmugam@amd.com>
 
-WAIT_EVENT currently assumes that every event is associated with a
-userspace queue. This is true for USERQ_EOP, QUEUE_RESET and SCRATCH,
-but not for process-scoped events such as MEMORY_EXCEPTION.
+Queue removal wakes WAIT_EVENT callers, but their wait condition
+does not observe the closed notification state. They can sleep
+again and retain their queue reference until timeout.
 
-Allow amdgpu_wait_event_add() to accept a NULL queue. Take and release a
-queue reference only when the event carries a queue object.
-
-This prepares the WAIT_EVENT manager to record process-scoped events
-without manufacturing a queue association.
+Check events_closed in the wait condition and return -ENOENT when
+no matching record is available. Use READ_ONCE and WRITE_ONCE for
+the cancellation flag access and document the removal behaviour.
 
 Signed-off-by: Srinivasan Shanmugam <srinivasan.shanmugam@amd.com>
 ---
- .../gpu/drm/amd/amdgpu/amdgpu_wait_event.c    | 22 +++++++++++--------
- 1 file changed, 13 insertions(+), 9 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c      |  2 +-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_userq.h      |  5 +++--
+ drivers/gpu/drm/amd/amdgpu/amdgpu_wait_event.c | 15 +++++++++++----
+ 3 files changed, 15 insertions(+), 7 deletions(-)
 
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
+index f60a9b437cff..310f254d23ce 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
+@@ -95,7 +95,7 @@ static void amdgpu_userq_stop_events(struct amdgpu_usermode_queue *queue)
+ 	/* Match the IRQ producer's lock order. */
+ 	xa_lock_irqsave(xa, flags);
+ 	xa_lock(&eventfd_mgr->ids);
+-	queue->events_closed = true;
++	WRITE_ONCE(queue->events_closed, true);
+ 	xa_unlock(&eventfd_mgr->ids);
+ 	xa_unlock_irqrestore(xa, flags);
+ 
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.h
+index f2788f1eb2f1..6fb350a83328 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.h
+@@ -102,8 +102,9 @@ struct amdgpu_usermode_queue {
+ 	struct kref		refcount;
+ 
+ 	/*
+-	 * Readers hold userq_doorbell_xa or the EVENTFD manager's ids lock.
+-	 * Writers hold both, in that order.
++	 * Bind/IRQ readers hold userq_doorbell_xa or the EVENTFD ids lock.
++	 * Writers hold both, in that order, and use WRITE_ONCE.
++	 * WAIT_EVENT readers hold a queue reference and use READ_ONCE.
+ 	 */
+ 	bool			events_closed;
+ 
 diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_wait_event.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_wait_event.c
-index 5558446128f7..ca9ae06e1d3c 100644
+index c21a10c4c5c1..5558446128f7 100644
 --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_wait_event.c
 +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_wait_event.c
-@@ -109,7 +109,8 @@ amdgpu_wait_event_set_queue_id(struct amdgpu_wait_event_record *rec,
-  * amdgpu_wait_event_record_free - release a pending event record
-  * @rec: record to release
-  *
-- * Drop the queue reference owned by the record and free the record.
-+ * Drop the queue reference owned by a queue-scoped record and free the
-+ * record.
-  */
- static void
- amdgpu_wait_event_record_free(struct amdgpu_wait_event_record *rec)
-@@ -117,7 +118,9 @@ amdgpu_wait_event_record_free(struct amdgpu_wait_event_record *rec)
- 	if (!rec)
- 		return;
+@@ -447,6 +447,11 @@ int amdgpu_wait_event_drm_ioctl(struct drm_device *dev, void *data,
+ 			goto out_put_queue;
+ 		}
  
--	amdgpu_userq_put(rec->queue);
-+	if (rec->queue)
-+		amdgpu_userq_put(rec->queue);
++		if (queue && READ_ONCE(queue->events_closed)) {
++			ret = -ENOENT;
++			goto out_put_queue;
++		}
 +
- 	kfree(rec);
- }
+ 		if (signal_pending(current)) {
+ 			ret = -ERESTARTSYS;
+ 			goto out_put_queue;
+@@ -458,10 +463,12 @@ int amdgpu_wait_event_drm_ioctl(struct drm_device *dev, void *data,
+ 			goto out_put_queue;
+ 		}
  
-@@ -277,17 +280,17 @@ void amdgpu_wait_event_mgr_init(struct amdgpu_wait_event_mgr *mgr)
- }
- 
- /**
-- * amdgpu_wait_event_add - append a queue-scoped WAIT_EVENT record
-+ * amdgpu_wait_event_add - append a WAIT_EVENT record
-  * @mgr: per-file WAIT_EVENT manager
-  * @event_type: kernel-defined AMDGPU event type
-- * @queue: queue which generated the event
-+ * @queue: queue which generated a queue-scoped event, or NULL
-  *
-  * This helper can be called from interrupt context. Allocate the record
-- * with GFP_ATOMIC and take a queue reference before publishing it on the
-- * manager's pending list.
-+ * with GFP_ATOMIC and take a queue reference for queue-scoped events before
-+ * publishing it on the manager's pending list.
-  *
-- * The queue pointer is retained as the internal routing key. queue_id is
-- * copied from the producing queue only as metadata returned to userspace.
-+ * Queue-scoped records retain the queue pointer as the internal routing
-+ * key. Process-scoped records store a NULL queue.
-  */
- void amdgpu_wait_event_add(struct amdgpu_wait_event_mgr *mgr,
- 			   u32 event_type,
-@@ -300,7 +303,8 @@ void amdgpu_wait_event_add(struct amdgpu_wait_event_mgr *mgr,
- 	if (!rec)
- 		return;
- 
--	kref_get(&queue->refcount);
-+	if (queue)
-+		kref_get(&queue->refcount);
- 	rec->queue = queue;
- 	rec->data.event_type = event_type;
- 	rec->data.seqno = atomic64_inc_return(&mgr->seqno);
+-		remaining = wait_event_interruptible_timeout(mgr->wq,
+-							     READ_ONCE(mgr->dead) ||
+-				amdgpu_wait_event_has_match(mgr, args, queue),
+-				remaining);
++		remaining = wait_event_interruptible_timeout(
++			mgr->wq,
++			READ_ONCE(mgr->dead) ||
++			(queue && READ_ONCE(queue->events_closed)) ||
++			amdgpu_wait_event_has_match(mgr, args, queue),
++			remaining);
+ 		if (remaining < 0) {
+ 			ret = remaining;
+ 			goto out_put_queue;
 -- 
 2.50.1
 
