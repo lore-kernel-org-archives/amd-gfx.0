@@ -2,74 +2,74 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71842606A322
-	for <amd-gfx@archiver.kernel.org>; Wed,  2 Dec 2026 22:34:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77596606A32D
+	for <amd-gfx@archiver.kernel.org>; Wed,  2 Dec 2026 22:34:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HJSDVwA/
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fEukd8BU
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EC78A10EA62;
-	Wed,  2 Dec 2026 22:34:20 +0000 (UTC)
-Received: from mail-yw1-f179.google.com (mail-yw1-f179.google.com
- [209.85.128.179])
- by gabe.freedesktop.org (Postfix) with ESMTPS id AE82410EAE6
- for <amd-gfx@lists.freedesktop.org>; Wed,  2 Dec 2026 22:34:14 +0000 (UTC)
-Received: by mail-yw1-f179.google.com with SMTP id
- 00721157ae682-8b4e2ec4b42so75629967b3.0
- for <amd-gfx@lists.freedesktop.org>; Wed, 02 Dec 2026 14:34:14 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0BB3511257E;
+	Wed,  2 Dec 2026 22:34:24 +0000 (UTC)
+Received: from mail-yx1-f54.google.com (mail-yx1-f54.google.com
+ [74.125.224.54])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7CC5210EAF1
+ for <amd-gfx@lists.freedesktop.org>; Wed,  2 Dec 2026 22:34:17 +0000 (UTC)
+Received: by mail-yx1-f54.google.com with SMTP id
+ 956f58d0204a3-67df3b1ca06so15291713d50.2
+ for <amd-gfx@lists.freedesktop.org>; Wed, 02 Dec 2026 14:34:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796250853; x=1796855653; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1796250856; x=1796855656; darn=lists.freedesktop.org;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=fUZzeScLT6hrUJswX5oZCODgZASBz451GYS191xjyQM=;
- b=HJSDVwA/0DDHrPgaJCidGFqnHksOE4d9ICEo+noQ9IbOibn4BJ0VQfcxYAybv/mOp3
- 661A5E2TeC1sCaUe5YFZCSJncUFTAVEGR9Mh9jliQnMod5dsuazDyCQ4R9AMyNpdmObN
- d3lHqKSfeKHOW9ay/G1Kk2/8BL3ZM4MYgR2bw0D4rmw2LVhUZOGRaq6MJDsSf6l5MmZx
- uqAy2fcXQtYBFw4UKDtngJvtTRTCWSKiRrqE2pfTv6EXb5ZnHDvtTRQAXo3x46qSoD9+
- UHaS2KfDzIb8hDtlnPJQB2XesE3zzLvSNS5c0nkJ+XXLY8KLyYIaFogh2Bzobt1zaAmP
- udgQ==
+ bh=0fFN6dOE1CCJdAvDxWIqWdM7VPOA5fszbcS5jd8Yu6Q=;
+ b=fEukd8BU2o1nW1m/mVyMmiP2mv8lCV7nXYUeV+WsOBUqDtL9h83amQutM5cFYCvkaq
+ fNrfQDm+G4jf2d1U10BRIibbSMhdCDgqSRUS3KXZflg31wiQgpH6/1GZpaCNjFG2SsDM
+ K2SU5zKreBkKGKhgJU5ZIbJAq82E6wgVKkfyh2U113yZq2x+LZ5FTH/uLNLJwmHwN8ia
+ WXQBw6HZMg4leyn4/JWZDZpDJBCH7/cV9yfYRJ8aSxPWIbgFL/riOnqgpmC4/LeKNxP7
+ GvX5Vt6E3zaw3CdsBNceD2Z0ubXd88jnvAJ2YM7/APgJ+MpewV27w68QeQBdns7K3vUT
+ xfhg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796250853; x=1796855653;
+ d=1e100.net; s=20260707; t=1796250856; x=1796855656;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=fUZzeScLT6hrUJswX5oZCODgZASBz451GYS191xjyQM=;
- b=JqWF+VUeX8+ogOfumRJDiIjoaA7pD8Xolf1Ay/alHfVUiMApiJp4PiTWzuSR/2oi31
- j2In5iyZIaeQFpOTvgdxHKdrzu09MeQxcT9KGWjKYuzaa4uuAM1K7DNRTEkJh7XVvTMM
- RO4kx7oOqUexnRYzVbNM37ErBSdpNeZ6tqekkOV58JyfEU4BWs8WCXXLFVDsynYUnvI/
- NGcIp3JYTqyczMoSVl+uLTkAojpGI16mjZhJ7vePvFsBj11djoT4SaatnaqieEN/gghH
- RhsXCFSMidrr9u9fW06FTAIA7rPIiVxYPEkAlr20kClO0NyL8rdQI2lhL3kHPz5RXAHX
- VO5Q==
-X-Gm-Message-State: APuU4Z/7xbtqlxUAJPeVhFUJR+g9MEXS+sXiiMHs9/QWkopO1ays8oUr
- SeHDKlj1izpWGVrZuKKFbOQDctSX1R9C8oZd2cOudTWCz+8p/k//SXi2Bsc3p2VE
-X-Gm-Gg: AZFdTZf2+IM51AgwhntLsfYribe5DZ1qmEkfol/aNvkHF4x9kDoCNbfW/MAMLbaY97S
- cSoLFX2UYXBGw9QXwZjINoFvozaDxaKtU4qfGwHfRfF/oJpJFw3GZ3UzVp7UwOYd6n3OhJNOxVQ
- xt7MCX5wLJC/MBg806nXOoERgi2RIFKUZ6jFywyXwg/7Rg+hdBzQU7BXT+umMCUxAp8rSFmw4qo
- z3SkiSvKvq0B7Assh8bn/dkT3O1TB/M1zvuEUi15Em0c+4gVi4XqLKeOGkBptzRB33F+9UuT5dQ
- ndweW4/RjIcssKXCNnZSkYlmHNV7Yf/XW09r37hXZByYNJk9oW77vYXkaOfYIKxAulRZ548twXr
- IQ1JUxMlQ3oZWuzNNOrVUlckRwYiqt4qdgsYjy6LEc0++BEIi1NJKApKEmIA8kHCZH5tYMx2+4p
- 98mwN5sqPGnlVK2m+KCCLJ0eUVZArnb22Mygw5lpzgpNWthuHhDiQ2G87vh/Ezxtzv4ktGZFUK4
- 3jXmbiR6AtETogYp0EJcUaiNRLMHQHJylCjQUeZjgTJK2fDwAp2lxgG43KvnFM7kOxPx4XCwE8Y
- Cd4pZbZe49plTty+GvIBzh2+SJ046u3VeCqYeWLknE8uM/pnowgJSfnvlZ+Fz9et10RjWsl6P5t
- GgtZ+u/iqi9tNSj/ZAMGz8p4kuGXlWhi1UD/qzrqP7orSb9MY5zhzqgxzF8PQpntjMraeU0Hcn/
- 3G1BrzrUgFmK9Gq1bBdQ==
-X-Received: by 2002:a05:690c:d0f:b0:8b4:d516:f820 with SMTP id
- 00721157ae682-8b5204d2c1bmr180375207b3.45.1796250853271; 
- Wed, 02 Dec 2026 14:34:13 -0800 (PST)
+ bh=0fFN6dOE1CCJdAvDxWIqWdM7VPOA5fszbcS5jd8Yu6Q=;
+ b=esk46b5K4PpLQytKHdw5jrM7KCaGFCFe9T+I4Pb2c3prfdUEBXRcpyqyrnHnjFAjzM
+ Qnm7c2Ur5CcHRMS8X2jL+QEK1ZLylL0qhWYfsqchYpHRBwHUdDisdSAXPYVc2pn8bzvh
+ 1YYEiuZ/4ebZTEAfhsBTOHv7F6x6V/0IDTulEAbfYrDjwdYHPoSiAva+GB0f/q2LSGlj
+ jI7VOEoMBuOmMVrtrQB4/2YR+OoWVXjxKgaEInbjk46NjBejrnAY8JgY75itMSUFo+Qp
+ +GN6pY8oQeIJIJrB5I9fGsEzjS/8h7wuj9yuS475cGgyiv667pmmgxpqE7fd+1i9fcep
+ F9eA==
+X-Gm-Message-State: APuU4Z/ZKnZ2VFhIY7G2DEWSEYm4pIey0M26f5peef6v0KBpv6KYIDwm
+ TgLm6QCid45FNRUsDAQbP13glYKqXXgSyuBNW+VbgS56b8uERDxVVXnXwqHnv8ZA
+X-Gm-Gg: AZFdTZfnMlVVcKDzoTmlIF3f/60xb0XJoMDn3zU2kZmT1WDMGsBrp/cMRkVQ0Ss1iJV
+ FImQe/51L31joyp2/k91jQCLXy5VzFHZgPc15vDXB12Mt/NQ1UG50s8XOJlEyaSWII84f1NROrX
+ dFqCHyem1DHZzEufpVykg8vo31gult9xE52q3/wZ+T0CYrZ07XiHuLtMzeuo4FG6AByBVszZSqW
+ vSG6GRFElecinEXadNv7R16okV8GWfZ97MbxFn6yZqk+x47y7JIdiTAFHGSLXi1E5cUEcxXmm79
+ eJ+/3Zre3gNDOwkbX6BzYA/YVoh3T0XOsVdnWhgS640ds9yx5t3UeLyIlttIxD2ikb9XPeLpXK4
+ WbyzWr3BcWzRGJMoR4N9Ulpy5s8ubJXQDXm+QrlN/ugS1xrmC3dis3BmhdCpWvGsyF5g3UEIqpN
+ swrm1ACqaED68qI99HCjDLnN2sGw4TaWrSCH17uJPEr59x8nYX0i5VtTOshfbl5HyEoo9m7xn3B
+ 1vGtSQfHA+6DD8ckfgTv5il/wAhBkC4adelRPv0QIRWoJ7+bE6y6gRJ3spntXqniHxxlawsGpCt
+ KhhnAKCgMYvLwf8pvo8XU8gGgQKlgiTlcDc3kc3zLaeOrh+HPMRQoOBMCoRS+xK1zhP3zpgrpKL
+ F+fOQb3rNiHJx1JYYLv6mBYdJUOvjGbUdbbCxzssawUPn4OoFTA6+PXoQX4XFmScX8vJapMDZZG
+ oo4/5UCb00M1khf2t/8A==
+X-Received: by 2002:a05:690e:4090:b0:67d:c61c:f42b with SMTP id
+ 956f58d0204a3-67df4415fe4mr20895898d50.51.1796250856289; 
+ Wed, 02 Dec 2026 14:34:16 -0800 (PST)
 Received: from localhost (107-220-129-194.lightspeed.chrlnc.sbcglobal.net.
  [107.220.129.194]) by smtp.gmail.com with ESMTPSA id
- 00721157ae682-8b52028d628sm161211457b3.8.2026.12.02.14.34.12
+ 956f58d0204a3-67df330d552sm18668333d50.5.2026.12.02.14.34.13
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 02 Dec 2026 14:34:12 -0800 (PST)
+ Wed, 02 Dec 2026 14:34:14 -0800 (PST)
 From: Matt Turner <mattst88@gmail.com>
-Date: Wed, 02 Dec 2026 17:34:10 -0500
-Subject: [PATCH 1/3] drm/amdgpu: fix IB content read in the devcoredump
+Date: Wed, 02 Dec 2026 17:34:11 -0500
+Subject: [PATCH 2/3] drm/amdgpu: clear stale JPEG and VCN1 IP dump pointers
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-amdgpu-devcoredump-fixes-v1-1-59f622a29769@gmail.com>
+Message-Id: <20261202-amdgpu-devcoredump-fixes-v1-2-59f622a29769@gmail.com>
 References: <20261202-amdgpu-devcoredump-fixes-v1-0-59f622a29769@gmail.com>
 In-Reply-To: <20261202-amdgpu-devcoredump-fixes-v1-0-59f622a29769@gmail.com>
 To: Alex Deucher <alexander.deucher@amd.com>, 
@@ -79,16 +79,16 @@ To: Alex Deucher <alexander.deucher@amd.com>,
  Le Ma <le.ma@amd.com>, Lijo Lazar <lijo.lazar@amd.com>
 Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
  linux-kernel@vger.kernel.org, Matt Turner <mattst88@gmail.com>, 
- Gregoire Pean <gpean@netflix.com>
+ Jatin Kataria <jkataria@netflix.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5579; i=mattst88@gmail.com;
- h=from:subject:message-id; bh=Tpd6fCVv6LaZYwmolgDnLZ8b9xKydgRfU/NUtHtF7bs=;
- b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLIF5jycrzhl4/uHTz9v26rY13rszASTHt37S6Ryzx3Uf
- J22L4MnrOMjC4MYF8NMMUWWuPWKLLPadiz1OS39C2YOKxPIEGmRBgYgYGHgy03MKzXSMdIz1TbU
- MwQydIziIXJ6DBqZxcWlqUW6aQVFDnn5JYklmfl5xXr5Bal5BekFemmZaSUZGflFxalAI/TyUkt
- MXR3djAwNTCwdLcycLBxNTZydnQyd3BwdnV2djCzNTQycLR1NXC3NGbg4BWCumSrO8D9aactpxQ
- sX/ve+F6iU/TvxVWhOJ0eWTpn7dfE5fhpL1lszMmybOmF3/tdrYgo7jS+E/1N+N+XavAj3oh2Z8
- Uytqd8qnRgB
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1492; i=mattst88@gmail.com;
+ h=from:subject:message-id; bh=cP4G1mk9AHRCEq5LVyhZPkrcilxYp3NgOYsMdoia/ko=;
+ b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLIF5jxcubBFO/fHC+vsvF7+sKc5+sXxzR9/M8g6B52P3
+ aAv/EOr4yMLgxgXw0wxRZa49Yoss9p2LPU5Lf0LZg4rE8gQaZEGBiBgYeDLTcwrNdIx0jPVNtQz
+ BDJ0jOIhcnoMGpnFxaWpRbppBUUOefkliSWZ+XnFevkFqXkF6QV6aZlpJRkZ+UXFqUAj9PJSS0x
+ dHd2MDA1MLB0tzJwsHE1NnJ2dDJ3cHB2dXZ2MLM1NDJwtHU1cLc0ZuDgFYK7pbmBkmNAnpT3ptY
+ H/6/UptlEaBs8Oe1mJn53BfFpgooZ0x4TKHob/1T0+mpLF92f/k3j6J3FywsmwyXc+hmmZMnya9
+ e33wQc3mQE=
 X-Developer-Key: i=mattst88@gmail.com; a=openpgp;
  fpr=3BB639E56F861FA2E86505690FDD682D974CA72A
 X-BeenThere: amd-gfx@lists.freedesktop.org
@@ -109,157 +109,43 @@ X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-amdgpu_devcoredump_print_ibs() has several problems when reading the
-contents of the IBs of the hung job:
+amdgpu_jpeg_reg_dump_fini() and vcn_v1_0_sw_fini() free the IP dump
+buffer but leave adev->jpeg.ip_dump and adev->vcn.ip_dump set. Clear
+them, as amdgpu_vcn_reg_dump_fini() already does for the other VCN
+versions, so that anything looking at them after teardown sees NULL
+rather than a freed buffer.
 
-- PRT mappings have a bo_va with no BO behind it, so an IB address that
-  falls into a PRT range dereferences a NULL BO in both the lock loop
-  and the copy loop.
-- A BO without a resource (e.g. purged) is dereferenced via
-  tbo.resource->mem_type.
-- The offset into the BO ignores mapping->offset, so for a mapping that
-  does not start at the beginning of its BO the wrong data is dumped.
-- There is no check that the IB lies within the mapping, so a bogus IB
-  address or size from a misbehaving process reads outside the mapping,
-  possibly past the end of the BO.
-- ttm_bo_kmap() maps the entire BO, which needlessly vmaps large BOs,
-  and the mapping is stored in abo->kmap, clobbering any kernel mapping
-  the driver already holds there.
-- BOs with AMDGPU_GEM_CREATE_NO_CPU_ACCESS that have been moved to GTT
-  are skipped, while BOs in CPU invisible VRAM without that flag fail
-  in ttm_bo_kmap().
-
-Skip mappings with no BO and BOs with no resource, honor
-mapping->offset, and check that the IB lies within its mapping, which
-amdgpu_vm_verify_parameters() already keeps within the BO. Read VRAM
-through amdgpu_device_vram_access(), which uses the CPU visible
-aperture where it can and MM_INDEX/MM_DATA for the rest, and kmap only
-the pages covering the IB into a local map object for everything else.
-
-Fixes: 7b15fc2d1f1a ("drm/amdgpu: dump job ibs in the devcoredump")
-Suggested-by: Gregoire Pean <gpean@netflix.com>
+Suggested-by: Jatin Kataria <jkataria@netflix.com>
 Signed-off-by: Matt Turner <mattst88@gmail.com>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c | 67 ++++++++++++++++--------
- 1 file changed, 46 insertions(+), 21 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_jpeg.c | 1 +
+ drivers/gpu/drm/amd/amdgpu/vcn_v1_0.c    | 1 +
+ 2 files changed, 2 insertions(+)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
-index 30a8b4c5591d..0c6533b950f6 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
-@@ -209,6 +209,16 @@ static void amdgpu_devcoredump_fw_info(struct amdgpu_device *adev,
- 	}
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_jpeg.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_jpeg.c
+index ec3833c79a01..9f31cb445aa5 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_jpeg.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_jpeg.c
+@@ -501,6 +501,7 @@ int amdgpu_jpeg_reg_dump_init(struct amdgpu_device *adev,
+ static void amdgpu_jpeg_reg_dump_fini(struct amdgpu_device *adev)
+ {
+ 	kfree(adev->jpeg.ip_dump);
++	adev->jpeg.ip_dump = NULL;
+ 	adev->jpeg.reg_list = NULL;
+ 	adev->jpeg.reg_count = 0;
  }
+diff --git a/drivers/gpu/drm/amd/amdgpu/vcn_v1_0.c b/drivers/gpu/drm/amd/amdgpu/vcn_v1_0.c
+index 897310d04f83..ee30cf1503ed 100644
+--- a/drivers/gpu/drm/amd/amdgpu/vcn_v1_0.c
++++ b/drivers/gpu/drm/amd/amdgpu/vcn_v1_0.c
+@@ -233,6 +233,7 @@ static int vcn_v1_0_sw_fini(struct amdgpu_ip_block *ip_block)
+ 	amdgpu_vcn_sw_fini(adev, 0);
  
-+static struct amdgpu_bo *
-+amdgpu_devcoredump_mapping_bo(struct amdgpu_bo_va_mapping *mapping)
-+{
-+	/* PRT mappings have a bo_va with no BO behind it. */
-+	if (!mapping || !mapping->bo_va)
-+		return NULL;
-+
-+	return mapping->bo_va->base.bo;
-+}
-+
- static void
- amdgpu_devcoredump_print_ibs(struct drm_printer *p,
- 			     struct amdgpu_coredump_info *coredump,
-@@ -259,10 +269,10 @@ amdgpu_devcoredump_print_ibs(struct drm_printer *p,
- 			u64 addr = coredump->ibs[i].gpu_addr & AMDGPU_GMC_HOLE_MASK;
+ 	kfree(adev->vcn.ip_dump);
++	adev->vcn.ip_dump = NULL;
  
- 			mapping = amdgpu_vm_bo_lookup_mapping(vm, addr);
--			if (!mapping)
-+			abo = amdgpu_devcoredump_mapping_bo(mapping);
-+			if (!abo)
- 				continue;
- 
--			abo = mapping->bo_va->base.bo;
- 			r = drm_exec_lock_obj(&exec, &abo->tbo.base);
- 			drm_exec_retry_on_contention(&exec);
- 			if (r)
-@@ -271,6 +281,7 @@ amdgpu_devcoredump_print_ibs(struct drm_printer *p,
- 	}
- 
- 	for (int i = 0; i < coredump->num_ibs; i++) {
-+		u64 size = (u64)coredump->ibs[i].ib_size_dw * 4;
- 		bool emit_content = false;
- 
- 		ib_content = kvmalloc_array(coredump->ibs[i].ib_size_dw, 4,
-@@ -280,41 +291,55 @@ amdgpu_devcoredump_print_ibs(struct drm_printer *p,
- 
- 		va_start = coredump->ibs[i].gpu_addr & AMDGPU_GMC_HOLE_MASK;
- 		mapping = amdgpu_vm_bo_lookup_mapping(vm, va_start);
--		if (!mapping)
-+		abo = amdgpu_devcoredump_mapping_bo(mapping);
-+		if (!abo || !abo->tbo.resource)
- 			goto output_ib_content;
- 
--		abo = mapping->bo_va->base.bo;
--		offset = va_start - mapping->start * AMDGPU_GPU_PAGE_SIZE;
-+		if (va_start + size >
-+		    (mapping->last + 1) * AMDGPU_GPU_PAGE_SIZE)
-+			goto output_ib_content;
- 
--		if (abo->flags & AMDGPU_GEM_CREATE_NO_CPU_ACCESS) {
-+		offset = va_start - mapping->start * AMDGPU_GPU_PAGE_SIZE +
-+			 mapping->offset;
-+
-+		if (abo->tbo.resource->mem_type == TTM_PL_VRAM) {
- 			struct amdgpu_res_cursor cursor;
- 
- 			off = 0;
--
--			if (abo->tbo.resource->mem_type != TTM_PL_VRAM)
--				goto output_ib_content;
--
--			amdgpu_res_first(abo->tbo.resource, offset,
--					 coredump->ibs[i].ib_size_dw * 4, &cursor);
-+			amdgpu_res_first(abo->tbo.resource, offset, size,
-+					 &cursor);
- 			while (cursor.remaining) {
--				amdgpu_device_mm_access(adev, cursor.start,
--							&ib_content[off], cursor.size,
--							false);
-+				amdgpu_device_vram_access(adev, cursor.start,
-+							  &ib_content[off],
-+							  cursor.size, false);
- 				off += cursor.size / 4;
- 				amdgpu_res_next(&cursor, cursor.size);
- 			}
- 			emit_content = true;
- 		} else {
--			r = ttm_bo_kmap(&abo->tbo, 0, PFN_UP(abo->tbo.base.size),
--					&abo->kmap);
-+			struct ttm_bo_kmap_obj map;
-+			unsigned long first = offset >> PAGE_SHIFT;
-+			bool is_iomem;
-+
-+			/*
-+			 * Map only the pages backing the IB, into a local map
-+			 * object so a kernel mapping held in abo->kmap is left
-+			 * untouched.
-+			 */
-+			r = ttm_bo_kmap(&abo->tbo, first,
-+					PFN_UP(offset + size) - first, &map);
- 			if (r)
- 				goto output_ib_content;
- 
--			kptr = amdgpu_bo_kptr(abo);
--			kptr += offset;
--			memcpy(ib_content, kptr, coredump->ibs[i].ib_size_dw * 4);
-+			kptr = ttm_kmap_obj_virtual(&map, &is_iomem);
-+			kptr += offset_in_page(offset);
-+			if (is_iomem)
-+				memcpy_fromio(ib_content,
-+					      (void __iomem *)kptr, size);
-+			else
-+				memcpy(ib_content, kptr, size);
- 
--			amdgpu_bo_kunmap(abo);
-+			ttm_bo_kunmap(&map);
- 			emit_content = true;
- 		}
- 
+ 	return 0;
+ }
 
 -- 
 2.56.1
