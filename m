@@ -2,51 +2,81 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10A6B606A322
-	for <amd-gfx@archiver.kernel.org>; Thu,  3 Dec 2026 14:01:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD137606A322
+	for <amd-gfx@archiver.kernel.org>; Thu,  3 Dec 2026 14:04:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=PK1726rx
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gCidW/Nq
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C19A310E757;
-	Thu,  3 Dec 2026 14:01:46 +0000 (UTC)
-Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
- by gabe.freedesktop.org (Postfix) with ESMTPS id ED9631128BE;
- Thu,  3 Dec 2026 14:01:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com; 
- s=20170329;
- h=Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:
- Date:Subject:Cc:To:From:From:Reply-To;
- bh=zUa1hMsZ9DBkevGknfkknmJi6jmjbECDSM/bpEYET40=; t=1796306500; x=2111666500; 
- b=PK1726rxrWgEssJWfiGRT38aud1/hIQLhDkKpcch1o6MMuTU71FHI0KC1iL/eK3CnYAg9CR2wzU
- pxaiCMJLABCNF8G8/bI35+0jROqombGMJ93eX6woqa7f71Jm+ICce3VOZh6n61zyobOfqJYszFfSs
- 8B7nxqrd5h76q1bnN8A261pG3ExDkmXHA92g3MpPwOyHtF+oKOVChbq/xLaBsptQDR51ozZHJISRT
- 9+PTYvcRvUGL79d5glJV9YicP5lWjQUwhxsBkAh3fMs1KJYAN+yeqN1JPYJg2+GtvgyWCa04qDvbl
- 4XzcR8JTj0Q61QQ/PU04vSMiZ6HohbGXLOUA==;
-Received: from [81.79.79.1] (helo=localhost)
- by fanzine2.igalia.com with esmtpsa 
- (Cipher TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
- (envelope-from <tvrtko.ursulin@igalia.com>)
- id 1xZ7NS-00000001fYR-1TFE; Thu, 03 Dec 2026 15:01:38 +0100
-From: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-To: dri-devel@lists.freedesktop.org
-Cc: kernel-dev@igalia.com, Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
- =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	by gabe.freedesktop.org (Postfix) with ESMTP id 427881128ED;
+	Thu,  3 Dec 2026 14:04:02 +0000 (UTC)
+Received: from mail-pj2-f11.google.com (mail-pj2-f11.google.com
+ [74.125.227.139])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6B47D10E415
+ for <amd-gfx@lists.freedesktop.org>; Thu,  3 Dec 2026 01:03:56 +0000 (UTC)
+Received: by mail-pj2-f11.google.com with SMTP id
+ d9443c01a7336-2f138cc0a18so15358015ad.1
+ for <amd-gfx@lists.freedesktop.org>; Wed, 02 Dec 2026 17:03:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796259836; x=1796864636; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=yAnt5055A+TIpS6z7auAV6B0gBlfdOOnHThXuKFupmc=;
+ b=gCidW/Nqcvwq52tmSaXKejw6Dk5CGZq0vl2NSXm8GNgLQoN6OZfLeFguxraRblP323
+ rY7VaetrLdL0MFxluS6DNp3QMkBZf982CMgOaoFG2mNIVWrFXZEd/7Vw5VciPHYETUpb
+ 52o1S+XBRYz9ok8UJuPryfwLuPY4FM9sPApHBRiribx8vWu6alkP+Qw6BETHysrkqFfk
+ r/H5g9J1sYMVvamTDXgkQ0ha8aiA4Nu4/nMFmTBhCtvW9OM3TKd+ar/yUeluFog4TPWa
+ zzOaP4qh2SOPid9VwSt3UnhsFGovsQu5y1wfCK564yi7Flvb4X/Vsgbb4H0g7QcM8NQc
+ TScQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796259836; x=1796864636;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=yAnt5055A+TIpS6z7auAV6B0gBlfdOOnHThXuKFupmc=;
+ b=Wkkl26tH+XtxfJ0QgzH7esnrsbuEDqXcproDtGOX9oqFcAUBlbOLfzpp7yFhHU9E6b
+ qf+bOmQRPKMF0+M3gs/Axm5HPc0mmdi0ilNQm5n5ifb2rAJ3EDVdFSqKEz+uKR2AOieu
+ PbHcsCVJtLFfLVjcg59cQratTlD14DpsAGVHMpNdQTDhtWlvPfArFPjkhckcvFc1CosE
+ Il35VVrsbM/RD04CbznSCpN4tELMeCo0u4Bg/kV9M7qCT5WbE+IWU1jxNhzpJhLL35mH
+ FQ70iUUwCfGSOv8Q3ishZtwrToI9IEfPiutXBa/j8IipZm3Pl3fyr0nwAPwvPloiZnZ2
+ tqbw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErE5amQkJwSIjSMFqAdsqee1ibdH6nMnXPUgJxwWW8S0f6G2eNjuN3wtPhZ0M5VY6UrThXm9HkFY@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z9eYhMWmlEHhuddArIz7MSSffWzlKh0u7Z5C7Kisbd7523zNeXQ
+ jliW258TZmFdMweKUcTG7OeVsxnt0gG+T6kjxnkKOt0u9oz+Qv12Ckwg
+X-Gm-Gg: AZFdTZfzAIYVAQLcUaGAvUfFsq+ZMgyeMtlTdMoL7icUCfb/iAxEW0LP2nCbHWH/lwf
+ 0WEYkO75jdKL3ZFUXkYxZFZlL+jtVdR+mUMvSGXsZADmfGg/MAQ30s/oy7Wgk+CcY00Rg7tN6zl
+ gSFErxHaeGepSWhys1Tah/LSUa9+gB/viO+DauyBDYLutXbEUYhO9HgmksVJJdMEJbZxRq/1jyL
+ wIopWikhCdNwJykFXOgQJRUeFySu8w/ar+Rnt9RWPXqnyUlaax/mR3qBv8Ye6E3zBIadthmsYi8
+ tlLGFkPYctEN+z4tjak8CeYsY+a5MTYBxcT9E9sm46R/1g9eEwOlLVed9zQZTWoudXf09lVlIK9
+ C+1Mgb3Y+2TkGup1KI/fXJFRgJqulqO4ZlXvtXodKxMCkDbWq69W0tlY51ZUYD+qp5FtfU74W83
+ 94GfRiE2Mb+gSQQ+EYXbsKela3mEfrYyCGbkh9Akdylj1R0tixFtwb4ki0gRz216mDfabNgXUv7
+ PnWAOiHkXZuJdjOz44psLh+O0983LFmhbfkadifa6ZpOADr5y9+ty3tOL5yX4dWuRQ+TqYHO+td
+ MvKc9OBEo/ECPNm8A56v8BhIIc1l2uMKVJmtVkDdGUF8C1Z7emRAH9r0bw==
+X-Received: by 2002:a17:903:2903:b0:2eb:162e:37 with SMTP id
+ d9443c01a7336-2f03f17d1d3mr316342995ad.16.1796259835907; 
+ Wed, 02 Dec 2026 17:03:55 -0800 (PST)
+Received: from Yanzzps-Mini.lan ([14.155.122.40])
+ by smtp.gmail.com with ESMTPSA id
+ d9443c01a7336-2f03f0c1a69sm204173335ad.18.2026.12.02.17.03.52
+ (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+ Wed, 02 Dec 2026 17:03:55 -0800 (PST)
+From: Pavee Zheng <pavee.zheng@gmail.com>
+To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
+ Rodrigo Siqueira <siqueira@igalia.com>,
  Alex Deucher <alexander.deucher@amd.com>,
- Luben Tuikov <ltuikov89@gmail.com>,
- Matthew Brost <matthew.brost@intel.com>, Simona Vetter <simona@ffwll.ch>,
- Danilo Krummrich <dakr@kernel.org>, Philipp Stanner <phasta@kernel.org>,
- "Cc: Tomeu Vizoso" <tomeu@tomeuvizoso.net>,
- Sidong Yang <sidong.yang@furiosa.ai>, amd-gfx@lists.freedesktop.org
-Subject: [PATCH v2 09/10] drm/sched: Remove the single scheduler special case
-Date: Thu,  3 Dec 2026 14:01:27 +0000
-Message-ID: <20261203140128.6813-10-tvrtko.ursulin@igalia.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261203140128.6813-1-tvrtko.ursulin@igalia.com>
-References: <20261203140128.6813-1-tvrtko.ursulin@igalia.com>
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>
+Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ George Zhang <george.zhang@amd.com>, Wayne Lin <Wayne.Lin@amd.com>,
+ James Lin <pinglei.lin@amd.com>, amd-gfx@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org, Pavee Zheng <pavee.zheng@gmail.com>
+Subject: [PATCH] drm/amd/display: fix kernel-doc warnings in amdgpu_dm.h
+Date: Thu,  3 Dec 2026 09:03:47 +0800
+Message-ID: <20261203010347.19707-1-pavee.zheng@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-Mailman-Approved-At: Thu, 03 Dec 2026 14:04:01 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -57,234 +87,63 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,HK_RANDOM_FROM,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Long time ago in commit
-b3ac17667f11 ("drm/scheduler: rework entity creation")
-a change was made which prevented priority changes for entities with only
-one assigned scheduler.
+Add the missing trailing colons to the inline kernel-doc member comments
+for @sw_counter_lock and @use_sw_vblank_counter in struct
+amdgpu_display_manager. Without the colons, kernel-doc fails to parse
+both member descriptions and emits four warnings when processing
+Documentation/gpu/amdgpu/display/display-manager.rst:
 
-That commit reduced drm_sched_entity_set_priority() to simply update the
-entities priority, but the run queue selection logic in
-drm_sched_entity_select_rq() was never able to actually change the
-originally assigned run queue.
+  492: Incorrect use of kernel-doc format: * @sw_counter_lock
+  499: Incorrect use of kernel-doc format: * @use_sw_vblank_counter
+  809: struct member 'sw_counter_lock' not described in
+       'amdgpu_display_manager'
+  809: struct member 'use_sw_vblank_counter' not described in
+       'amdgpu_display_manager'
 
-In practice that only affected amdgpu, being the only driver which can do
-dynamic priority changes, and it appears it was attempted to rectify this
-in commit
-2316a86bde49 ("drm/amdgpu: change hw sched list on ctx priority override")
-.
+Detected with tools/docs/kernel-doc and an AI coding assistant
+(Antigravity/Gemini), which was also used to check sibling files and
+draft this patch and commit message. Verified in a Linux container
+(Sphinx 9.0.4) with "make SPHINXDIRS=gpu/amdgpu/display htmldocs"
+(4 warnings on amdgpu_dm.h before, 0 after; verified rendered HTML for
+both members), tools/docs/kernel-doc -none -internal -Wall -Werror, and
+scripts/checkpatch.pl --strict. Full-tree "make htmldocs" and kernel C
+compilation were not run.
 
-A few unresolved problems however remained:
-
-The above only fixed drm_sched_entity_set_priority()
-if drm_sched_entity_modify_sched() was called first which was not
-documented anywhere.
-
-Secondly, that only worked if drm_sched_entity_modify_sched() is actually
-called, which in amdgpu's case is true only for gfx and compute. Priority
-changes for other engines, which have only one scheduler assigned such as
-jpeg and video decode still did not work.
-
-(Note that this was also noticed in 981b04d96856 ("drm/sched: improve docs
-around drm_sched_entity").)
-
-Completely different set of non-obvious confusion was that, whereas
-drm_sched_entity_init() was not keeping the passed in list of schedulers
-(courtesy of commit
-8c23056bdc7a ("drm/scheduler: do not keep a copy of sched list")
-), drm_sched_entity_modify_sched() was disagreeing with that and
-would simply assign the single item list. That incosistency appears to
-have been semi-silently fixed in commit
-ac4eb83ab255 ("drm/sched: select new rq even if there is only one v3")
-.
-
-What was also not documented is why it was important to not keep the list
-of schedulers when there is only one scheduler given. This was in fact due
-many of the callers passing in a stack container for this case. For the
-multiple schedulers on the other hand amdgpu and rocket are the only such
-callers and there the container is not on the stack but correctly follows
-the lifetime requirement. Keeping a stack backed list in the entity would
-obviously be undefined behaviour if the list was kept.
-
-Having said that, amdgpu however did only stop passing in stack backed
-container for the more than one scheduler case in commit
-977f7e1068be ("drm/amdgpu: allocate entities on demand")
-. Until then dereferencing freed stack from drm_sched_entity_select_rq()
-was a possibility.
-
-In order to untangle all this lets make this area behave consistently and
-store the single scheduler case directly in the entity. We can do that
-easily by creating an union between the current pointer to a list of
-schedulers, and a new pointer to the single scheduler.
-
-This allows removal of the special cases which artificially cleared
-entity->sched_list for a single scheduler case and fixes the amdgpu
-dynamic priority changes for the single IP instances.
-
-Signed-off-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-Fixes: b3ac17667f11 ("drm/scheduler: rework entity creation")
-References: 8c23056bdc7a ("drm/scheduler: do not keep a copy of sched list")
-References: 977f7e1068be ("drm/amdgpu: allocate entities on demand")
-References: 2316a86bde49 ("drm/amdgpu: change hw sched list on ctx priority override")
-References: ac4eb83ab255 ("drm/sched: select new rq even if there is only one v3")
-References: 981b04d96856 ("drm/sched: improve docs around drm_sched_entity")
-References: 77a6809f1dc3 ("drm/sched: Remove FIFO and RR and simplify to a single run queue")
-Cc: Christian König <christian.koenig@amd.com>
-Cc: Alex Deucher <alexander.deucher@amd.com>
-Cc: Luben Tuikov <ltuikov89@gmail.com>
-Cc: Matthew Brost <matthew.brost@intel.com>
-Cc: Simona Vetter <simona@ffwll.ch>
-Cc: Danilo Krummrich <dakr@kernel.org>
-Cc: Philipp Stanner <phasta@kernel.org>
-Cc: Cc: Tomeu Vizoso <tomeu@tomeuvizoso.net>
-Cc: Sidong Yang <sidong.yang@furiosa.ai>
-Cc: amd-gfx@lists.freedesktop.org
+Fixes: e2c1e6c20106 ("drm/amd/display: Queue vblank control work to sleepable context")
+Signed-off-by: Pavee Zheng <pavee.zheng@gmail.com>
 ---
- drivers/gpu/drm/scheduler/sched_entity.c | 30 ++++++++++-------
- include/drm/gpu_scheduler.h              | 42 ++++++++++++++----------
- 2 files changed, 44 insertions(+), 28 deletions(-)
+ drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/scheduler/sched_entity.c b/drivers/gpu/drm/scheduler/sched_entity.c
-index cdc55906c413..599dd4ff589b 100644
---- a/drivers/gpu/drm/scheduler/sched_entity.c
-+++ b/drivers/gpu/drm/scheduler/sched_entity.c
-@@ -115,7 +115,9 @@ static bool drm_sched_list_is_initialized(struct drm_gpu_scheduler **sched_list,
-  * @guilty: atomic_t set to 1 when a job on this queue
-  *          is found to be guilty causing a timeout
-  *
-- * Note that the &sched_list must have at least one element to schedule the entity.
-+ * Note that the &sched_list must have exactly one element to schedule the
-+ * entity. Callers which pass more than one scheduler on the @sched_list must
-+ * ensure the list remains valid for the lifetime of the entity.
-  *
-  * For changing @priority later on at runtime see
-  * drm_sched_entity_set_priority(). For changing the set of schedulers
-@@ -150,7 +152,10 @@ int drm_sched_entity_init(struct drm_sched_entity *entity,
- 	entity->guilty = guilty;
- 	entity->last_user = current->group_leader;
- 	entity->num_sched_list = num_sched_list;
--	entity->sched_list = num_sched_list > 1 ? sched_list : NULL;
-+	if (num_sched_list == 1)
-+		entity->sched = sched_list[0];
-+	else
-+		entity->sched_list = sched_list;
- 	RB_CLEAR_NODE(&entity->rb_tree_node);
- 
- 	for (i = 0; i < num_sched_list; i++) {
-@@ -197,6 +202,9 @@ EXPORT_SYMBOL(drm_sched_entity_init);
-  *		 existing entity->sched_list
-  * @num_sched_list: number of drm sched in sched_list
-  *
-+ * Callers which pass more than one scheduler on the @sched_list must
-+ * ensure the list remains valid for the lifetime of the entity.
-+ *
-  * Note that this must be called under the same common lock for @entity as
-  * drm_sched_job_arm() and drm_sched_entity_push_job(), or the driver needs to
-  * guarantee through some other means that this is never called while new jobs
-@@ -214,7 +222,10 @@ void drm_sched_entity_modify_sched(struct drm_sched_entity *entity,
- 		return;
- 
- 	spin_lock(&entity->lock);
--	entity->sched_list = sched_list;
-+	if (num_sched_list == 1)
-+		entity->sched = sched_list[0];
-+	else
-+		entity->sched_list = sched_list;
- 	entity->num_sched_list = num_sched_list;
- 	spin_unlock(&entity->lock);
- }
-@@ -596,10 +607,6 @@ void drm_sched_entity_select_rq(struct drm_sched_entity *entity)
- 	struct drm_gpu_scheduler *sched;
- 	struct drm_sched_rq *rq;
- 
--	/* single possible engine and already selected */
--	if (!entity->sched_list)
--		return;
--
- 	/* queue non-empty, stay on the same engine */
- 	if (spsc_queue_count(&entity->job_queue))
- 		return;
-@@ -616,16 +623,17 @@ void drm_sched_entity_select_rq(struct drm_sched_entity *entity)
- 	if (fence && !dma_fence_is_signaled(fence))
- 		goto out;
- 
--	sched = drm_sched_pick_best(entity->sched_list, entity->num_sched_list);
-+	if (entity->num_sched_list == 1)
-+		sched = entity->sched;
-+	else
-+		sched = drm_sched_pick_best(entity->sched_list,
-+					    entity->num_sched_list);
- 	rq = sched ? sched->sched_rq[entity->rq_priority] : NULL;
- 	if (rq != entity->rq) {
- 		drm_sched_rq_remove_entity(entity->rq, entity);
- 		entity->rq = rq;
- 	}
- 
--	if (entity->num_sched_list == 1)
--		entity->sched_list = NULL;
--
- out:
- 	spin_unlock(&entity->lock);
- }
-diff --git a/include/drm/gpu_scheduler.h b/include/drm/gpu_scheduler.h
-index 23ec446595ae..3978ccecbd15 100644
---- a/include/drm/gpu_scheduler.h
-+++ b/include/drm/gpu_scheduler.h
-@@ -121,23 +121,31 @@ struct drm_sched_entity {
- 	 */
- 	struct drm_sched_entity_stats	*stats;
- 
--	/**
--	 * @sched_list:
--	 *
--	 * A list of schedulers (struct drm_gpu_scheduler).  Jobs from this entity can
--	 * be scheduled on any scheduler on this list.
--	 *
--	 * This can be modified by calling drm_sched_entity_modify_sched().
--	 * Locking is entirely up to the driver, see the above function for more
--	 * details.
--	 *
--	 * This will be set to NULL if &num_sched_list equals 1 and @rq has been
--	 * set already.
--	 *
--	 * FIXME: This means priority changes through
--	 * drm_sched_entity_set_priority() will be lost henceforth in this case.
--	 */
--	struct drm_gpu_scheduler        **sched_list;
-+	union {
-+		/**
-+		 * @sched_list:
-+		 *
-+		 * A list of schedulers (struct drm_gpu_scheduler).  Jobs from
-+		 * this entity can be scheduled on any scheduler on this list.
-+		 *
-+		 * This can be modified by calling
-+		 * drm_sched_entity_modify_sched(). Locking is entirely up to
-+		 * the driver, see the above function for more details.
-+		 */
-+		struct drm_gpu_scheduler        **sched_list;
-+
-+		/**
-+		 * @sched:
-+		 *
-+		 * A single struct drm_gpu_scheduler jobs from this entity will
-+		 * be scheduled on.
-+		 *
-+		 * This can be modified by calling
-+		 * drm_sched_entity_modify_sched(). Locking is entirely up to
-+		 * the driver, see the above function for more details.
-+		 */
-+		struct drm_gpu_scheduler        *sched;
-+	};
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
+index ad7e7d1a5051..c34185641695 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
+@@ -490,14 +490,14 @@ struct amdgpu_display_manager {
+ 	struct mutex dc_lock;
  
  	/**
- 	 * @num_sched_list:
+-	 * @sw_counter_lock
++	 * @sw_counter_lock:
+ 	 *
+ 	 * Guards sw_vblank counter.
+ 	 */
+ 	spinlock_t sw_counter_lock;
+ 
+ 	/**
+-	 * @use_sw_vblank_counter
++	 * @use_sw_vblank_counter:
+ 	 *
+ 	 * use sw vblank counter instead of hw vblank counter. Can only be set
+ 	 * under dc_lock and sw_counter_lock.
 -- 
-2.56.0
+2.54.0 (Apple Git-157)
 
