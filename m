@@ -2,99 +2,95 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AE46606A322
-	for <amd-gfx@archiver.kernel.org>; Thu,  3 Dec 2026 21:29:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B4FA606A322
+	for <amd-gfx@archiver.kernel.org>; Thu,  3 Dec 2026 21:31:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vOJ+ab7a
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cXSU3fAN
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 97649112C64;
-	Thu,  3 Dec 2026 21:28:57 +0000 (UTC)
-Received: from mail-ot1-f46.google.com (mail-ot1-f46.google.com
- [209.85.210.46])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 74F6C112C5E
- for <amd-gfx@lists.freedesktop.org>; Thu,  3 Dec 2026 21:28:45 +0000 (UTC)
-Received: by mail-ot1-f46.google.com with SMTP id
- 46e09a7af769-7f421638271so30180a34.3
- for <amd-gfx@lists.freedesktop.org>; Thu, 03 Dec 2026 13:28:45 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796333324; cv=none;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9B10D112C89;
+	Thu,  3 Dec 2026 21:31:39 +0000 (UTC)
+Received: from mail-ot1-f49.google.com (mail-ot1-f49.google.com
+ [209.85.210.49])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 472E4112C87
+ for <amd-gfx@lists.freedesktop.org>; Thu,  3 Dec 2026 21:31:33 +0000 (UTC)
+Received: by mail-ot1-f49.google.com with SMTP id
+ 46e09a7af769-8628519366eso43647a34.3
+ for <amd-gfx@lists.freedesktop.org>; Thu, 03 Dec 2026 13:31:33 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796333492; cv=none;
  d=google.com; s=arc-20260327;
- b=dyIAbapj3v3T3c7X2z3O8CbOjnOa2Q688zZsccAlHa4cJc03w67vU/1w277JM5wq4q
- Ej7Wu7VZOREfcPTeQJj63fR0SyJ4Zx/zAw3NaLEBmPL+5T1uE52/ozzblp+dc8FbLZqb
- vl7YNzlrSF4gwFHt6dO4JLG059B8ztbAKpFEAJ/65RAHqHKc0+bxcLznrN0ZcpHnYBTI
- 7IVG8PcVDnUwlaLkLKmZ7ErdUJVJi1CK6qZVEHQnhsWx7iTC52yUrwHI8aathXP3m88u
- tsa8MxSgKrrij5UY5j9fZX0WHQgJHQ7YxQ+EX0gBfN9SGk1lE5SmNvgeNs9kEYZwYMBA
- 16Aw==
+ b=bo9v8KDrB1q6BMaXdUietvzLxDc8IghiNWRjaCTGFZFIFjaoGML7Q+MsyGTDoXOZL4
+ pB2FQ58zfjeLVOXutQpRM/PJU29GRWqRiF/TxwKYuPCe5/KSoW8TCEPxnKhULQrZ+Zd8
+ 2l4Q1KChn72tde/hHsDNV0S6OQ7DXkd/hSPS2bdJ4HJjTe75n/beYfTC3FcVhbNCQCsi
+ XqJfullrZdVjDy2xlBGbwAYiwZVStVaa6joZ8EXhVjzpr3RcPLyT5eil+So4ENy9jrGi
+ Lq2O48Op9getdPB9j3KJq3cNJU4ZivuqGaDbRPad5FHF6k0YEBiijocjy/POSFGGcd8P
+ KRng==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
  h=content-transfer-encoding:cc:to:subject:message-id:date:from
  :in-reply-to:references:mime-version:dkim-signature;
- bh=vMrMwaHXg+aT/296reuDXsA26HpNELEz2im5cpoUCu4=;
- fh=LwndLMNirMjZH5cxmuHYHE8cK/EeFQHikA2ipOOus2I=;
- b=SR0ZqRYqgSWrhVF4dpihyKAMBgt/i5QngfTMdcDe0F36QxAw/4FBc0SILrmtTvLARO
- YfdSMAoBuUJZDfQd2y2VedpZMM65cbJZszByjB8EM/r+eqxGqollaXbqt71L5OJL4S+k
- yFiz6HcP4+zNxxAXaF06AcnhkulDw5WrmarAxTULIHByvG+Z1CY5OBMsfk+MEGY8J9n6
- EOTUi1ztfmIu6nP4WPIlUMCGc28NexyDyBvMNBr2AcFurd9+9EMDnWlJkFrUMUtZMawq
- JO1LwiDZ5OatWXG745i16n7FkF+IQ4xscSy6QkK1SK8VTp1VizDdZ43qpVwmJcOgtsLD
- ling==; darn=lists.freedesktop.org
+ bh=OguJtk4quKDRt+CoT4pHzwTEpYO1pwOwrT7+37NkZZ4=;
+ fh=QYyJEch1+Jen0vFA5vb8rzCpc5EyHw1ELUjLwulsvLY=;
+ b=YlDei99ooWMC1X+MUGM+H89NzR/5mohJrZakxas5vgSN+erVr2Fm+BGB4Mmd91PQYq
+ XBp02VakY2SWZaXx/GYK3OhqMAs5DpjcT0loEC3QpT9nnd9TGXjUyPblSjy3/FWLdbYl
+ 4VLO3/J/+ljFM1Pzdvy4q/yPD9leM7YghAGlnxpdnSgmuIG4+GixuUkLe34KVt9IZfwL
+ L7dBDcF5Jb0KUNI55LjCirVX3S/eTkLGXoUY+TUXhw2OX4pACggGidpGFjiIQpf1rUcN
+ hA7RTAnz4KcXMrDA+UsI+l+SoCkhevXSSczXX5tIJcUwqJKp1XtrmZvkpJFTWd/VhyPy
+ SK+A==; darn=lists.freedesktop.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796333324; x=1796938124; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1796333492; x=1796938292; darn=lists.freedesktop.org;
  h=content-transfer-encoding:content-type:cc:to:subject:message-id
  :date:from:in-reply-to:references:mime-version:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=vMrMwaHXg+aT/296reuDXsA26HpNELEz2im5cpoUCu4=;
- b=vOJ+ab7a2KLbWXd2000g+AK4MyFsztFnPH4/ktkiRFE1iwCqtpVEoeuPzjUohC4bKt
- vSKVTo8snVPV4ojdoifN0qycugU73wkvQ0TFzHz0E9jO6O/dwgbrax+phQGPDROy9Rt2
- w3fw7aglE9ZoKikGxFo5BEhuf6i4KdBfXVkt1YO7EdIUQsgjf6Hp2rIFRgijRYZ00o+j
- Jty5AcNGSwYu+b3tfRKCxT77HFjoju7JxOxRKAkae6JrZXoBGGFaz1qNQr1VZbiPWPVo
- aZRWz2562JxzVGpobEulpPVMBpHpjomdKLZHhakHNhrjypeRSBkYqb9p+OL4V6LwGdH4
- O6Lw==
+ bh=OguJtk4quKDRt+CoT4pHzwTEpYO1pwOwrT7+37NkZZ4=;
+ b=cXSU3fANPC2ajg0MRRFIXN8Ttt441OKbnM6BPTm4C/GqDvbAFsWNS9uaiX8Y7sYwxg
+ LJh7ApqNCEyZrBS/ehie/fcsFXevJq2M35qyfyyjetCQsz2H07G91Mb/rZQLRL4Do3W2
+ u9FdoCmsLIEIvPjX37vkn4FDaIQeL4qGf0HZI1pmhdIEEN2d+uUS7mxrkv5Jd26y3Tac
+ 9kfyO6rL5Cm792hvzrRSN2QUdl1rcjmsNU5Sn+L9WN5lai6Y1du9ch+rJLjsOTIBDZPd
+ d/P7gowk8Gww9Nm3RKgBHJlOpQqVgghG80lOE3CVnONdUmXAUvZMJ+XP88Fps87cvnbe
+ hTyA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796333324; x=1796938124;
+ d=1e100.net; s=20260707; t=1796333492; x=1796938292;
  h=content-transfer-encoding:content-type:cc:to:subject:message-id
  :date:from:in-reply-to:references:mime-version:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=vMrMwaHXg+aT/296reuDXsA26HpNELEz2im5cpoUCu4=;
- b=cBDWSjOZw5TRjR6revV38zYfNcfIw+4eIqoT9tYsneKBHTeEkVpQufR3VCVV0inhi1
- 5OeJpjlyk0NR/h26x35hZvMIu94/aRqIYVtUKL5FjoR9Hg9B9jkzpOcNw/RRCoz8kFhl
- puUE9+fz/cJ1UzAsJUYZXQlEoholDGOIgT+f/7ZP+0zYEENoxdXe78S43w7LC+xvzHO/
- g6TqFUPhY1wBOc1nU7fIBeriaeM/3p+KanrX2cvRHSjzCRwSHMZgj+ePWCB3kPUOIOJC
- pYxl6huxSdAiMWC0M5+FE8Hy6b5rBWMBYLmVSALczvcMoPWOLoCoVM7zt/g1Ide5H4FY
- 6Csw==
+ bh=OguJtk4quKDRt+CoT4pHzwTEpYO1pwOwrT7+37NkZZ4=;
+ b=kqWgsieNe0IPURjRLS6hRl9c/nyKaX8nH4F6w/cgQmq+gBrfvJjhXdIRuCKx3Brr+x
+ iYAsGHdym1JZuR/b5yhy6BhBz/Z31omy50RH0/0v6Eu55iFCbtzeMNS6wiIjfKyOxdPb
+ Q0hcTUwPFXebcGT7jOO+k1rrbgc42Y3oOR1S1W5UzxPfMfJlNtHPLvwM4GJqVyc5rD+3
+ iHBbAOikakIyqzxlpYBmk2mCpmrsuRUagiRPWGDNn6HucL9HEkv1dVo0IEKqiYgmN/wx
+ HroTKO2BPCmK6sW5jcV6L3+wzUR/I6hzEmfJS/Wh+dmjIMIVw+oRYocF9NvwnNB3U/6y
+ RdGQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErGuwVTM3+xs2keP2/bXNqZW9N0jsl8mqxPV3amuUdACllkkFuYECNBr/LFoWUXwQeanWIRG6peb@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z/F53F1nJHhF1KpegCeONOglYpH8ZdplO2F2QPpZSdCiLjc24fm
- ilqgUZ/DiGP1z48G1RF/mmzc65eLxkrUOygY2umS3b1Plijp9Vp2L9AxHqPMCOzKA5Gjv7E4V5k
- TX5Mu/YQ+cGJzAdaHc37usqH/YbDEO30=
-X-Gm-Gg: AZFdTZf/fAHfcaI/GF96rY/MePIQ9J00HOZ/D6zhtyDA/OUlnFrcqmM/O0JtCwK6lTn
- BnVGHLmS8MqSTIc9MQrdR1GlzJyKaxRToaH3BsgRNOWp3DgRW8zU5IwawjEvvYvKrfJUaxOuxDo
- KKCkK0zCCJAbU2UIGZggfli/jT9vHAXPADu4QyxH0LeuNPBnT2NcHLRmD9WQoXIL9+8DYYJi2m9
- 0VuPD5eEkY0o800y7mf2sIFXVehAXrxd0MbZltKijMj3pQXphjeNJWtY4jYr8fj0cvprmdnDkNO
- +Gn5x/TxMWvvatuauirQPB4NSjRK5BshzjYYAl3IURaWREuP86olNdfC7uFcHms7iltpEP91VeT
- l5cuYGyf+Izu5eHcdwlKiz1I8x9T29PDZuHutG5K/rrXyFVfYadrRRfFeiNCjTPvTbF6oRnyb2F
- d+I3t+7z3THqYIz4dM9SsAPXmc7TKuUsFajtH4cCqd9HWfrH/igVnwc0Jq8eY=
-X-Received: by 2002:a05:6830:388a:b0:805:98ae:2160 with SMTP id
- 46e09a7af769-863f8985d53mr129015a34.2.1796333324608; Thu, 03 Dec 2026
- 13:28:44 -0800 (PST)
+ AL+hErEwv61g4MxXcY/2IYnDhqqWRg3b6DTkW5sQ/wGKpKmpp7RFACsytgX/DeQaJleXhX2PfnD0AWhg@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z+LHcLlvae+VWlfqGEn9nOVlLaaYrf0cqpA8nqFrHdC1S3v4HAC
+ htAhgtWWZ0knt8+zteKRmPcW5vmIUwxPor6WIuHIwHKOy6bFoq3tGb+R4GcRu84heknt8Hqi3u4
+ KjjX1pSEVIHc2dQd10rnMWChRnJm+pL4=
+X-Gm-Gg: AZFdTZeWtUK+IRegM9gKrOx6CTmgavJJTHRC12k/kfvRGYUZxKZkW9SnKEv4nZLYiXQ
+ EfOP3iPJB96Uk6lrpets/+IPEYdksRAz024GFeHnJrvitycuTsFHBOiF6RpwukWGgKcOdWG/z4H
+ D3iTQdxOli31NN+AGVMzxZHhIr4gHLhvgIaRuzYpEhqxvAbgqqrv5x9v/i8/dYvZguhw/kAFxUf
+ qBrBUHnLyoE+/DzhUwW4mXzbri8g3xITYaurxK3Me22yRozK6A3VjSmDEdp3BIqjubesSzucJdR
+ /OuYWjoBb71eSWlsL1JstHFRGseskmgRg6jzGFGBg6/zViU24NBfEIBBiz4bcPtdyYQiV4An8B9
+ mXqGYQ5oLk2BRyexho4RLhRy5NoHvB08zDZReVDq8Ae9gc6s1eDi9khaBvfaPzGlzfBCS4GAwEf
+ B5MxLEhY16s0UtQmapP/gTUrsbtWlHa2X812+M/z8qtJs9hm9rqwtVJbjnzEw=
+X-Received: by 2002:a05:6820:5291:b0:71b:c1a8:c624 with SMTP id
+ 006d021491bc7-71be2d0c596mr2947008eaf.2.1796333492351; Thu, 03 Dec 2026
+ 13:31:32 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261203010347.19707-1-pavee.zheng@gmail.com>
-In-Reply-To: <20261203010347.19707-1-pavee.zheng@gmail.com>
+References: <20261202-85cdeb22ca-drm-amdgpu@mail.sdu.edu.cn>
+In-Reply-To: <20261202-85cdeb22ca-drm-amdgpu@mail.sdu.edu.cn>
 From: Alex Deucher <alexdeucher@gmail.com>
-Date: Thu, 3 Dec 2026 16:28:33 -0500
-X-Gm-Features: Aa3M54pheCXNnxnKdNrvy6eq2pS12Z-MrNIdx5By4iJ0lUloytaQTdAgkHiCMWs
-Message-ID: <CADnq5_P88HoshOfEu02SyAzn2r5ktwf+9se+pcqcHpigdRubTw@mail.gmail.com>
-Subject: Re: [PATCH] drm/amd/display: fix kernel-doc warnings in amdgpu_dm.h
-To: Pavee Zheng <pavee.zheng@gmail.com>
-Cc: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>, 
- Rodrigo Siqueira <siqueira@igalia.com>,
- Alex Deucher <alexander.deucher@amd.com>, 
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- George Zhang <george.zhang@amd.com>, 
- Wayne Lin <Wayne.Lin@amd.com>, James Lin <pinglei.lin@amd.com>,
- amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
+Date: Thu, 3 Dec 2026 16:31:21 -0500
+X-Gm-Features: Aa3M54r5LfzmZ-vuk6wVJHh2EGtxJ6b5HXJYFRMAma3UTddYceF0fOWjkVywL1g
+Message-ID: <CADnq5_M1yaqDUfmHzojo5-q1wGHHXw1GohS7S8Pb2x2PbAjCvQ@mail.gmail.com>
+Subject: Re: [PATCH] drm/amdgpu: Fix potential stale ACP domain on
+ initialization failure
+To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+Cc: alexander.deucher@amd.com, christian.koenig@amd.com, airlied@gmail.com, 
+ simona@ffwll.ch, navid.emamdoost@gmail.com, amd-gfx@lists.freedesktop.org, 
+ dri-devel@lists.freedesktop.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 X-BeenThere: amd-gfx@lists.freedesktop.org
@@ -110,71 +106,61 @@ Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-
-On Thu, Dec 3, 2026 at 9:11=E2=80=AFAM Pavee Zheng <pavee.zheng@gmail.com> =
-wrote:
->
-> Add the missing trailing colons to the inline kernel-doc member comments
-> for @sw_counter_lock and @use_sw_vblank_counter in struct
-> amdgpu_display_manager. Without the colons, kernel-doc fails to parse
-> both member descriptions and emits four warnings when processing
-> Documentation/gpu/amdgpu/display/display-manager.rst:
->
->   492: Incorrect use of kernel-doc format: * @sw_counter_lock
->   499: Incorrect use of kernel-doc format: * @use_sw_vblank_counter
->   809: struct member 'sw_counter_lock' not described in
->        'amdgpu_display_manager'
->   809: struct member 'use_sw_vblank_counter' not described in
->        'amdgpu_display_manager'
->
-> Detected with tools/docs/kernel-doc and an AI coding assistant
-> (Antigravity/Gemini), which was also used to check sibling files and
-> draft this patch and commit message. Verified in a Linux container
-> (Sphinx 9.0.4) with "make SPHINXDIRS=3Dgpu/amdgpu/display htmldocs"
-> (4 warnings on amdgpu_dm.h before, 0 after; verified rendered HTML for
-> both members), tools/docs/kernel-doc -none -internal -Wall -Werror, and
-> scripts/checkpatch.pl --strict. Full-tree "make htmldocs" and kernel C
-> compilation were not run.
->
-> Fixes: e2c1e6c20106 ("drm/amd/display: Queue vblank control work to sleep=
-able context")
-> Signed-off-by: Pavee Zheng <pavee.zheng@gmail.com>
 
 Acked and applied.  Thanks!
 
 Alex
 
+On Wed, Dec 2, 2026 at 7:46=E2=80=AFAM Guangshuo Li <liguangshuo@mail.sdu.e=
+du.cn> wrote:
+>
+> The ACP initialization error paths free acp_genpd without removing its
+> generic power domain. The global domain list can then reference freed
+> storage.
+>
+> Remove the initialized domain before freeing it, and handle domain
+> initialization failure without attempting to remove an unregistered
+> domain.
+>
+> This issue was found by our static analysis tool under development.
+>
+> Fixes: 57be09c6e874 ("drm/amdgpu: fix multiple memory leaks in acp_hw_ini=
+t")
+> Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
 > ---
->  drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
+>  drivers/gpu/drm/amd/amdgpu/amdgpu_acp.c | 6 +++++-
+>  1 file changed, 5 insertions(+), 1 deletion(-)
 >
-> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h b/drivers/=
-gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
-> index ad7e7d1a5051..c34185641695 100644
-> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
-> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
-> @@ -490,14 +490,14 @@ struct amdgpu_display_manager {
->         struct mutex dc_lock;
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_acp.c b/drivers/gpu/drm/am=
+d/amdgpu/amdgpu_acp.c
+> index f7dc385e6582..da3e249f40c7 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_acp.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_acp.c
+> @@ -254,7 +254,9 @@ static int acp_hw_init(struct amdgpu_ip_block *ip_blo=
+ck)
+>         adev->acp.acp_genpd->gpd.power_on =3D acp_poweron;
+>         adev->acp.acp_genpd->adev =3D adev;
 >
->         /**
-> -        * @sw_counter_lock
-> +        * @sw_counter_lock:
->          *
->          * Guards sw_vblank counter.
->          */
->         spinlock_t sw_counter_lock;
+> -       pm_genpd_init(&adev->acp.acp_genpd->gpd, NULL, false);
+> +       r =3D pm_genpd_init(&adev->acp.acp_genpd->gpd, NULL, false);
+> +       if (r)
+> +               goto free_genpd;
+>         dmi_check_system(acp_quirk_table);
+>         switch (acp_machine_id) {
+>         case ST_JADEITE:
+> @@ -498,6 +500,8 @@ static int acp_hw_init(struct amdgpu_ip_block *ip_blo=
+ck)
+>         kfree(adev->acp.i2s_pdata);
+>         kfree(adev->acp.acp_res);
+>         kfree(adev->acp.acp_cell);
+> +       pm_genpd_remove(&adev->acp.acp_genpd->gpd);
+> +free_genpd:
+>         kfree(adev->acp.acp_genpd);
+>         return r;
+>  }
 >
->         /**
-> -        * @use_sw_vblank_counter
-> +        * @use_sw_vblank_counter:
->          *
->          * use sw vblank counter instead of hw vblank counter. Can only b=
-e set
->          * under dc_lock and sw_counter_lock.
-> --
-> 2.54.0 (Apple Git-157)
->
+> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
