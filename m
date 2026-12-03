@@ -2,39 +2,39 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D69E7606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBEEA606A32C
 	for <amd-gfx@archiver.kernel.org>; Fri,  4 Dec 2026 08:10:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=RxZpmj6C
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=k1G3qrVP
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 595E1112D69;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 65B40112D71;
 	Fri,  4 Dec 2026 08:10:01 +0000 (UTC)
 Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
- by gabe.freedesktop.org (Postfix) with ESMTPS id AC45210E1E5;
- Thu,  3 Dec 2026 21:45:43 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 66EA610E51C;
+ Thu,  3 Dec 2026 21:45:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com; 
  s=20170329;
  h=Cc:To:Message-Id:Content-Transfer-Encoding:Content-Type:
  MIME-Version:Subject:Date:From:From:Reply-To;
- bh=AGNvq5SMvoXvqaQwgXuEaTDTBZWgjAoT55cmueYkak4=; t=1796334343; x=2111694343; 
- b=RxZpmj6C9JkWpV1/vAqHWXDwCXK/76xIVVRR29HnXpHIFtJ8JmKhmpYJfuWy2t4Gc45/zOtZNmB
- wYcchVg4GnsMUR1epfqnd6TIL5xv9JNGxOEFWXCg0V9C1p45si08pKKGcR6Z8WgDlF0nYfNeiQztB
- Ckw5SYHjuqPqrFrB2ZTH1/Miau+rs9FhfvLRi+MMVESm84z293809BwtxFhsmGRammVBlF0z0YNlW
- jR4Ti7ilsTyfPWFWI1/G9FeJ79BA+Fr4bx+jubirQmq9OR5QQj5bASPo+3K8qP1B+au5okc2GXU1m
- 0AGvbFLhX9poi5yr5zMfYtXbETWTvsVm4EUw==;
+ bh=XJnnWepgNnKLksUTxelNk4HSntNUmlPAHQ9N6/+opiM=; t=1796334340; x=2111694340; 
+ b=k1G3qrVPTkC1cQ7hFYSKcMKS3pze5i/V3+mX2yaqLT+GAIf6HjyAR647sgl6aEJvWD8VuS+SQMu
+ 4h0brfZMsticoVh0/kSFw3L/xjhnH6A2OFsoCqiVpMM2MRlN+toN6bz9DRDxvF809AcOIRxpc9cLz
+ HidhkTlqXVDKrnA0dEzwBCePtPdlHMeqk4HxKGUgl1m2jgVvbMT/+8TyWOPDQm49JwQbKTuq4bzpq
+ emsQELX2I9EMsOzy16a6rQJmXZ6GfBRuuZR6Dd/2GcWhfR/qGJmPq09Pq8CN8v1/1ZyxAX15G4T7B
+ uMBfDlzQiQcBjyxRG0Z4TBw8cwQlbzVpTpaA==;
 Received: from 179-125-72-1-dinamico.pombonet.net.br ([179.125.72.1]
  helo=[127.0.0.1]) by fanzine2.igalia.com with esmtpsa 
  (Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
- (envelope-from <cascardo@igalia.com>) id 1xZEcX-00000001pLx-15ua;
- Thu, 03 Dec 2026 22:45:41 +0100
+ (envelope-from <cascardo@igalia.com>) id 1xZEcU-00000001pLx-0Lkx;
+ Thu, 03 Dec 2026 22:45:38 +0100
 From: Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
-Date: Thu, 03 Dec 2026 18:41:52 -0300
-Subject: [PATCH 2/2] drm/amdgpu: pass job id as part of amdgpu_vm_update_params
+Date: Thu, 03 Dec 2026 18:41:51 -0300
+Subject: [PATCH 1/2] drm/amdgpu: make amdgpu_vm_update_funcs commit return void
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-amdgpu_vm_update_funcs_cleanup-v1-2-bc9e80055e41@igalia.com>
+Message-Id: <20261203-amdgpu_vm_update_funcs_cleanup-v1-1-bc9e80055e41@igalia.com>
 References: <20261203-amdgpu_vm_update_funcs_cleanup-v1-0-bc9e80055e41@igalia.com>
 In-Reply-To: <20261203-amdgpu_vm_update_funcs_cleanup-v1-0-bc9e80055e41@igalia.com>
 To: Alex Deucher <alexander.deucher@amd.com>, 
@@ -63,176 +63,138 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Keep the original identifier in the update context so replacement jobs
-and phases restarted around allocation use the same tracing identity.
+As both SDMA and CPU implementations always return 0, they can as well
+just return void.
 
-Initialize the ID for range, PDE and table-clear contexts. Use it in
-SDMA's initial and rollover allocations, and remove prepare's separate
-job-ID argument from both backends and the callback type.
-
-v2:
-Setting params.k_job_id is group with setting other params fields.
-
-[zmu: Complete the SDMA prepare/alloc_job/rollover changes omitted from
-the inline proposal, and adapt to the current context layout.]
-Link: https://lore.kernel.org/amd-gfx/avRl4ajLaCSa8AeG@quatroqueijos.cascardo.eti.br/
 Signed-off-by: Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
-Signed-off-by: Zihao Mu <zmu@amd.com>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c          |  8 ++++----
- drivers/gpu/drm/amd/amdgpu/amdgpu_vm_cpu.c      |  4 +---
- drivers/gpu/drm/amd/amdgpu/amdgpu_vm_internal.h |  7 ++++++-
- drivers/gpu/drm/amd/amdgpu/amdgpu_vm_pt.c       |  4 ++--
- drivers/gpu/drm/amd/amdgpu/amdgpu_vm_sdma.c     | 12 +++++-------
- 5 files changed, 18 insertions(+), 17 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c          |  8 ++------
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vm_cpu.c      |  8 +++-----
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vm_internal.h |  4 ++--
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vm_pt.c       |  2 +-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vm_sdma.c     | 11 +++--------
+ 5 files changed, 11 insertions(+), 22 deletions(-)
 
 diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
-index f8f28cd99e15..54dbf7d63447 100644
+index 19177ff37ac8..f8f28cd99e15 100644
 --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
 +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
-@@ -1058,9 +1058,9 @@ int amdgpu_vm_update_pdes(struct amdgpu_device *adev,
- 	params.adev = adev;
- 	params.vm = vm;
- 	params.immediate = immediate;
-+	params.k_job_id = AMDGPU_KERNEL_JOB_ID_VM_UPDATE_PDES;
- 
--	r = vm->update_funcs->prepare(&params, NULL,
--				      AMDGPU_KERNEL_JOB_ID_VM_UPDATE_PDES);
-+	r = vm->update_funcs->prepare(&params, NULL);
- 	if (r)
- 		goto error;
- 
-@@ -1208,6 +1208,7 @@ int amdgpu_vm_update_range(struct amdgpu_device *adev, struct amdgpu_vm *vm,
- 	params.unlocked = unlocked;
- 	params.needs_flush = flush_tlb;
- 	params.override_pte = allow_override && adev->gmc.override_pte;
-+	params.k_job_id = AMDGPU_KERNEL_JOB_ID_VM_UPDATE_RANGE;
- 	INIT_LIST_HEAD(&params.tlb_flush_waitlist);
- 
- 	r = amdgpu_vm_begin_critical(&params);
-@@ -1223,8 +1224,7 @@ int amdgpu_vm_update_range(struct amdgpu_device *adev, struct amdgpu_vm *vm,
- 		dma_fence_put(tmp);
+@@ -1073,9 +1073,7 @@ int amdgpu_vm_update_pdes(struct amdgpu_device *adev,
+ 			goto error;
  	}
  
--	r = vm->update_funcs->prepare(&params, sync,
--				      AMDGPU_KERNEL_JOB_ID_VM_UPDATE_RANGE);
-+	r = vm->update_funcs->prepare(&params, sync);
- 	if (r)
- 		goto error_free;
+-	r = vm->update_funcs->commit(&params, &vm->last_update);
+-	if (r)
+-		goto error;
++	vm->update_funcs->commit(&params, &vm->last_update);
  
+ 	if (flush_tlb_needed)
+ 		atomic64_inc(&vm->tlb_seq);
+@@ -1286,9 +1284,7 @@ int amdgpu_vm_update_range(struct amdgpu_device *adev, struct amdgpu_vm *vm,
+ 		start = tmp;
+ 	}
+ 
+-	r = vm->update_funcs->commit(&params, fence);
+-	if (r)
+-		goto error_free;
++	vm->update_funcs->commit(&params, fence);
+ 
+ 	if (params.needs_flush) {
+ 		amdgpu_vm_tlb_flush(&params, *fence, tlb_cb);
 diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_cpu.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_cpu.c
-index ec715bcaa0f2..ad645cbafbde 100644
+index d03b9bbe20c7..ec715bcaa0f2 100644
 --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_cpu.c
 +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_cpu.c
-@@ -43,14 +43,12 @@ static int amdgpu_vm_cpu_map_table(struct amdgpu_bo_vm *table)
+@@ -117,8 +117,8 @@ static int amdgpu_vm_cpu_update(struct amdgpu_vm_update_params *p,
   *
-  * @p: see amdgpu_vm_update_params definition
-  * @sync: sync obj with fences to wait on
-- * @k_job_id: the id for tracing/debug purposes
-  *
-  * Returns:
-  * Negativ errno, 0 for success.
+  * Make sure that the hardware sees the page table updates.
   */
- static int amdgpu_vm_cpu_prepare(struct amdgpu_vm_update_params *p,
--				 struct amdgpu_sync *sync,
--				 u64 k_job_id)
-+				 struct amdgpu_sync *sync)
+-static int amdgpu_vm_cpu_commit(struct amdgpu_vm_update_params *p,
+-				struct dma_fence **fence)
++static void amdgpu_vm_cpu_commit(struct amdgpu_vm_update_params *p,
++				 struct dma_fence **fence)
  {
- 	if (!sync)
- 		return 0;
+ 	struct amdgpu_device *adev = p->adev;
+ 
+@@ -128,12 +128,10 @@ static int amdgpu_vm_cpu_commit(struct amdgpu_vm_update_params *p,
+ 	mb();
+ 	/* A reset flushed the HDP anyway, so that here can be skipped when a reset is ongoing */
+ 	if (!down_read_trylock(&adev->reset_domain->sem))
+-		return 0;
++		return;
+ 
+ 	amdgpu_device_flush_hdp(adev, NULL);
+ 	up_read(&adev->reset_domain->sem);
+-
+-	return 0;
+ }
+ 
+ const struct amdgpu_vm_update_funcs amdgpu_vm_cpu_funcs = {
 diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_internal.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_internal.h
-index 0b7cc3a1701e..ea52be053d8b 100644
+index 8ebb0b033291..0b7cc3a1701e 100644
 --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_internal.h
 +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_internal.h
-@@ -77,6 +77,11 @@ struct amdgpu_vm_update_params {
- 	 */
- 	struct amdgpu_job *job;
- 
-+	/**
-+	 * @k_job_id: original job identifier for every submission in this context
-+	 */
-+	u64 k_job_id;
-+
- 	/**
- 	 * @num_dw_left: number of dw left for the IB
- 	 */
-@@ -107,7 +112,7 @@ struct amdgpu_vm_update_params {
- struct amdgpu_vm_update_funcs {
- 	int (*map_table)(struct amdgpu_bo_vm *bo);
- 	int (*prepare)(struct amdgpu_vm_update_params *p,
--		       struct amdgpu_sync *sync, u64 k_job_id);
-+		       struct amdgpu_sync *sync);
+@@ -111,8 +111,8 @@ struct amdgpu_vm_update_funcs {
  	int (*update)(struct amdgpu_vm_update_params *p,
  		      struct amdgpu_bo_vm *bo, uint64_t pe, uint64_t addr,
  		      unsigned count, uint32_t incr, uint64_t flags);
+-	int (*commit)(struct amdgpu_vm_update_params *p,
+-		      struct dma_fence **fence);
++	void (*commit)(struct amdgpu_vm_update_params *p,
++		       struct dma_fence **fence);
+ };
+ 
+ int amdgpu_vm_pt_clear(struct amdgpu_device *adev, struct amdgpu_vm *vm,
 diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_pt.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_pt.c
-index 0eed53863604..3e6f6d7f6434 100644
+index 8f1e0bc7d65a..0eed53863604 100644
 --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_pt.c
 +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_pt.c
-@@ -419,9 +419,9 @@ int amdgpu_vm_pt_clear(struct amdgpu_device *adev, struct amdgpu_vm *vm,
- 	params.adev = adev;
- 	params.vm = vm;
- 	params.immediate = immediate;
-+	params.k_job_id = AMDGPU_KERNEL_JOB_ID_VM_PT_CLEAR;
- 
--	r = vm->update_funcs->prepare(&params, NULL,
--				      AMDGPU_KERNEL_JOB_ID_VM_PT_CLEAR);
-+	r = vm->update_funcs->prepare(&params, NULL);
+@@ -431,7 +431,7 @@ int amdgpu_vm_pt_clear(struct amdgpu_device *adev, struct amdgpu_vm *vm,
  	if (r)
  		goto exit;
  
+-	r = vm->update_funcs->commit(&params, &vm->last_update);
++	vm->update_funcs->commit(&params, &vm->last_update);
+ exit:
+ 	drm_dev_exit(idx);
+ 	return r;
 diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_sdma.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_sdma.c
-index 9b417bf3ea88..6b76349cf433 100644
+index d3a5e8487419..9b417bf3ea88 100644
 --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_sdma.c
 +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_sdma.c
-@@ -41,7 +41,7 @@ static int amdgpu_vm_sdma_map_table(struct amdgpu_bo_vm *table)
- 
- /* Allocate a new job for @count PTE updates */
- static int amdgpu_vm_sdma_alloc_job(struct amdgpu_vm_update_params *p,
--				    unsigned int count, u64 k_job_id)
-+				    unsigned int count)
- {
- 	enum amdgpu_ib_pool_type pool = p->immediate ? AMDGPU_IB_POOL_IMMEDIATE
- 		: AMDGPU_IB_POOL_DELAYED;
-@@ -57,7 +57,7 @@ static int amdgpu_vm_sdma_alloc_job(struct amdgpu_vm_update_params *p,
- 	ndw = min(ndw, AMDGPU_VM_SDMA_MAX_NUM_DW);
- 
- 	r = amdgpu_job_alloc_with_ib(p->adev, entity, AMDGPU_FENCE_OWNER_VM,
--				     ndw * 4, pool, k_job_id, &p->job);
-+				     ndw * 4, pool, p->k_job_id, &p->job);
- 	if (r)
- 		return r;
- 
-@@ -70,17 +70,16 @@ static int amdgpu_vm_sdma_alloc_job(struct amdgpu_vm_update_params *p,
-  *
+@@ -101,11 +101,9 @@ static int amdgpu_vm_sdma_prepare(struct amdgpu_vm_update_params *p,
   * @p: see amdgpu_vm_update_params definition
-  * @sync: amdgpu_sync object with fences to wait for
-- * @k_job_id: identifier of the job, for tracing purpose
+  * @fence: resulting fence
   *
-  * Returns:
-  * Negativ errno, 0 for success.
+- * Returns:
+- * Negativ errno, 0 for success.
   */
- static int amdgpu_vm_sdma_prepare(struct amdgpu_vm_update_params *p,
--				  struct amdgpu_sync *sync, u64 k_job_id)
-+				  struct amdgpu_sync *sync)
+-static int amdgpu_vm_sdma_commit(struct amdgpu_vm_update_params *p,
+-				 struct dma_fence **fence)
++static void amdgpu_vm_sdma_commit(struct amdgpu_vm_update_params *p,
++				  struct dma_fence **fence)
  {
- 	int r;
+ 	struct amdgpu_ib *ib = p->job->ibs;
+ 	struct amdgpu_ring *ring;
+@@ -143,7 +141,6 @@ static int amdgpu_vm_sdma_commit(struct amdgpu_vm_update_params *p,
+ 		swap(*fence, f);
+ 	}
+ 	dma_fence_put(f);
+-	return 0;
+ }
  
--	r = amdgpu_vm_sdma_alloc_job(p, 0, k_job_id);
-+	r = amdgpu_vm_sdma_alloc_job(p, 0);
- 	if (r)
- 		return r;
+ /**
+@@ -246,9 +243,7 @@ static int amdgpu_vm_sdma_update(struct amdgpu_vm_update_params *p,
+ 		ndw -= p->job->ibs->length_dw;
  
-@@ -245,8 +244,7 @@ static int amdgpu_vm_sdma_update(struct amdgpu_vm_update_params *p,
  		if (ndw < 32) {
- 			amdgpu_vm_sdma_commit(p, NULL);
+-			r = amdgpu_vm_sdma_commit(p, NULL);
+-			if (r)
+-				return r;
++			amdgpu_vm_sdma_commit(p, NULL);
  
--			r = amdgpu_vm_sdma_alloc_job(p, count,
--						     AMDGPU_KERNEL_JOB_ID_VM_UPDATE);
-+			r = amdgpu_vm_sdma_alloc_job(p, count);
- 			if (r)
- 				return r;
- 
+ 			r = amdgpu_vm_sdma_alloc_job(p, count,
+ 						     AMDGPU_KERNEL_JOB_ID_VM_UPDATE);
 
 -- 
 2.47.3
