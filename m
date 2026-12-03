@@ -2,98 +2,41 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C533606A322
-	for <amd-gfx@archiver.kernel.org>; Thu,  3 Dec 2026 18:58:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 519D4606A330
+	for <amd-gfx@archiver.kernel.org>; Thu,  3 Dec 2026 19:05:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=3lPDt9Lt
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iwApwCjT
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0682E10E80F;
-	Thu,  3 Dec 2026 18:58:42 +0000 (UTC)
-Received: from CH4PR04CU002.outbound.protection.outlook.com
- (mail-northcentralusazon11013031.outbound.protection.outlook.com
- [40.107.201.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A248810E7E5;
- Thu,  3 Dec 2026 18:58:35 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=vmMUFj8OxZsLW9isOlI6N4w8xja09uYo+7Qr7dAjOudsXIMqQHsXl1fWr2YAsghwAilNyszNuMLNrvffuPziNeQj4xXUt+m5TNMZIAXrFzbKP+rdPu1JfHn4LO3W6B092+dknJP0fOinadYWqllRIVX1bL95xw9cvHi/NEfaTL0rzb0OJWn6zq+zDAAy8AnANOOZWQMoW6mBVnl4/CTy97ylyTX3gj4+I1PM/eMZUZ9+jrFQw2I8ov6P4KTFXJeAD+GLy7R2T0kffzwu+mNfPWzD0zGvETNJSJZ3ntMVyWjYDDEmtLlzAE+muZ+QH6W7SnTOLMjI/jugJQhk99f0KA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=KKreizNudQSD0bxcb2TS7uYHY8WO2AQQ6CzCmlFYXwk=;
- b=FuQB38brodz0T9BBcCF4apHw2hhzPJNnKx9Zuqd1T2IyeJtAYXwrHE4attj72nrW0nA4vGF6j7p9Qy0zzWtPrn2ZAN2MxhHlcZmGFG7+Nt3SP52uOwyNf3s0gk9Hm2b9HRq5uT1EHOc3qU3Z5bNXbyqoueSuEfvdkmjITtxw1CueMTZdhml2pS1gVz+P7kBm+TmZ6auHfiPDYr5HJfX/MbvOE9y9fFt3/4RivjRbhfWiO5Y4lYrSuDeKDORDlxu/OvEl2aVFkrsuhbHJQSy90UYVtEyubRFU4etuLA+BHyrIqLkT21bWIu3PhrxIiPrVg1j6/xkOxO+awVgoGp5GDg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
- dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
- header.from=amd.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=KKreizNudQSD0bxcb2TS7uYHY8WO2AQQ6CzCmlFYXwk=;
- b=3lPDt9LtOrhgQJjUDTIk887zCu2YOOp6fnXutUIWYUNc4b0hNTm0itTQMbt1X0DlA9KjgCed9KY2k5qID0b47MBrHeq200dtXiSIIt9qk771fmUlHPKIw0LaAOHuXvmEZetwG+QYoZpndPmlNZxJkV/cB5CHrCCBrfLWTXrJB8g=
-Received: from BL8PEPF00000099.NAMP221.PROD.OUTLOOK.COM
- (2603:10b6:20f:fc04::6cd) by MW3PR12MB4364.namprd12.prod.outlook.com
- (2603:10b6:303:5c::14) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Thu, 3 Dec
- 2026 18:58:29 +0000
-Received: from BN3PEPF00022BBB.namprd04.prod.outlook.com
- (2603:10b6:40f:fc02::a5a) by BL8PEPF00000099.outlook.office365.com
- (2603:10b6:20f:fc04::6cd) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.12 via Frontend Transport; Thu, 3
- Dec 2026 18:58:28 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com;
- dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
-Received: from satlexmb08.amd.com (165.204.84.17) by
- BN3PEPF00022BBB.mail.protection.outlook.com (10.167.248.122) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Thu, 3 Dec 2026 18:58:27 +0000
-Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb08.amd.com
- (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 3 Dec
- 2026 12:58:27 -0600
-Received: from p8.amd.com (10.180.168.240) by satlexmb08.amd.com
- (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Thu, 3 Dec 2026 12:58:27 -0600
-From: Alex Deucher <alexander.deucher@amd.com>
-To: <amd-gfx@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
- <airlied@gmail.com>, <simona.vetter@ffwll.ch>
-CC: Alex Deucher <alexander.deucher@amd.com>
-Subject: [pull] amdgpu, amdkfd drm-fixes-7.4
-Date: Thu, 3 Dec 2026 13:58:17 -0500
-Message-ID: <20261203185817.1823904-1-alexander.deucher@amd.com>
-X-Mailer: git-send-email 2.56.1
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN3PEPF00022BBB:EE_|MW3PR12MB4364:EE_
-X-MS-Office365-Filtering-Correlation-Id: 47b894e5-fe07-4fe6-ba74-08df516f6a82
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|82310400026|36860700016|23010399003|1800799024|376014|11063799006|261009223027099003|18002099003|13003099007|10067099003|56012099006|261102123227099003|261026121527099003|261026140227099003|261021123027099003|261028144727099003|261022105027099003|261021121427099003;
-X-Microsoft-Antispam-Message-Info: vNthP45FBZ28N00fRQdcUkNeRyy4S+YVGT29tUIWv+EcH7sXQfct+KPswtClijdFcGVgvBMAUtO9tlHKuT2O++JrXLQNknxFZy/FWgiX9qITajyqR4ievR3WXTdGLEmkqhfxOPJ2eBZqkAZMbOZ5cyvT9ahHtvPBQrojbJW18C0v0GKjU9tu7h4gRrKoxnhWorY1wLw7bQqMt7q24l6wu7No44nI+YBNBp7GdQpgbLHdgtOaBqpZgg1IIjhUFrFLyb292hV+pE5ZNqsyWncIw/ScF5Oir03XI7dBWrFk3Z8velzwrQ0HBRo+O0j3USv5WGtJudBNKeH2Uuo2hpkv68Ob7ZLpyqTLaQvICeVgx8WTDqWVCOW6J7lUSY/GL23v0JZlNIcBhHQM4ND6CJw8YdUhgfRq4/27B7Gnl3lZvULjFj8zb56CxBHemj9U7XZklOz7FpD/IhTQvGBwm5iSZMzDveAujxrrg4+XoGtWNgfeii40QFEXzHFec9tr+5X6aX2iOuNAmh9axWkWcNZy4ZkFcYEsNdBqllzy1WT4l86ACus5lWsC4FbxS8/4rds9YUAQI4zw7gjfa7MenDpO/0l0o8GBK4Sex2wfNcysoftuQl4O8KKjWYrIL8AVJ7PQy0AIzmf6LU9rlj+hyxka3A==
-X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:satlexmb08.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(82310400026)(36860700016)(23010399003)(1800799024)(376014)(11063799006)(261009223027099003)(18002099003)(13003099007)(10067099003)(56012099006)(261102123227099003)(261026121527099003)(261026140227099003)(261021123027099003)(261028144727099003)(261022105027099003)(261021121427099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: Err82DtUjd0sTIiB4T02GiKPAj1s5uppcmPOtGcz6J0fGpjVwZ8pwEdlX6CsaljLZi26TADjtARJsI1LPDgb3UMV2+NkNuLxfk3yYPK+oDa0PGW2d7r/fG1E/6T6+QBOuv4HLDOh3itSO2kfwN5qgRcDnw5m6ShOMtvNHX1uW4Jf+3P12LQaWnqYhOz8RAH/q5o+Y97fthsfgG4xl5igpAwQt9yD9kE2sSep3iysn49nTsCb6yX/idZ8mrwTGVCu0Lmlgbtkq95k6EtcmkL+0qtVwo++jnrJDfZcWevoNiDeLIs4/IsdxbmrI5X3LhcqGHWHPmKvkad/pInMl7R8LJIS41WNNHOaF1AefhSrGJZDOCA4uSZtPKaX9TfZUXSvChq1kqhbyjBYoQJ0gOnWqNyi57yo8bOIfqieBw8Vy54fH8tgoaf783kcr7jV+8IN
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 18:58:27.9644 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 47b894e5-fe07-4fe6-ba74-08df516f6a82
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
- Helo=[satlexmb08.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: BN3PEPF00022BBB.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW3PR12MB4364
+	by gabe.freedesktop.org (Postfix) with ESMTP id E209C10EB15;
+	Thu,  3 Dec 2026 19:05:32 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8A03510EB15
+ for <amd-gfx@lists.freedesktop.org>; Thu,  3 Dec 2026 19:05:26 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id F3B9045080;
+ Thu,  3 Dec 2026 19:05:25 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 518E31F000CE;
+ Thu,  3 Dec 2026 19:05:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796324724;
+ bh=72BxwiTs7RMdCOKmoBxXxZbWqW19wBjHQQ0wcl823RQ=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=iwApwCjTZXGkVaTpaPO+oc6k7wrhcS51sgmx9Fops9lV2M1GauJk3xVnEuRPtYp8t
+ MdDihXdLxvcKQqmziOs4erQRjYSvGkKt2uUCLHGCiF4A3PgOoazWrbEg9yBuznuSKa
+ M3cEK9BPDU6T2Xb0UVSUMVb9YvCHpl/OBCxArlo+oNyYnT6hdNGk36P19s4Z6h21Tl
+ Eq4wZa3daVEXKgC6Kmm6awxRaFzZWoP7ydXCc1dWk7Ko1bADTOlC1ExVDCDL9GT5BV
+ hZKI+KSp6GqYnzu/6TBXTIUhKUjTy2W/1FyXpzUaWAP+Y21a5FCw3KNYkqsafWj0bA
+ AXLKa5Wpo1ACQ==
+Message-ID: <sashiko-outbox-248458@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/2] drm/amdgpu: implement IOCTL specific skip resume list
+To: "Shahyan Soltani" <shahyan.soltani@amd.com>, amd-gfx@lists.freedesktop.org
+In-Reply-To: <20261203175200.1774878-2-shahyan.soltani@amd.com>
+References: <20261203175200.1774878-1-shahyan.soltani@amd.com>
+ <20261203175200.1774878-2-shahyan.soltani@amd.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 19:05:24 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -103,79 +46,244 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-Hi Dave, Simona,
+Thank you for your contribution! Sashiko AI review found 9 potential
+issues to consider:
+- [High] drm/amdgpu: missing runtime PM resume for DRM_IOCTL_AMDGPU_VM
+- [High] drm/amdgpu: missing runtime PM resume for DRM_IOCTL_AMDGPU_CTX
+  free path
+- [High] drm/amdgpu: amdgpu_kms_compat_ioctl() breaks 32-bit x86
+  DRM_IOCTL_MODE_ADDFB2
+- [Medium] drm/amdgpu: spurious runtime resume on non-DRM ioctls and
+  unplugged devices
+- [Medium] drm/amdgpu: DRM_IOCTL_AMDGPU_UALINK_HANDLE skips runtime PM
+  resume
+- [Medium] drm/amdgpu: amdgpu_ioctls_skip_resume[] omits syncobj and cap
+  IOCTLs
+- [Low] drm/amdgpu: invalid kernel-doc syntax on
+  amdgpu_ioctls_skip_resume[]
+- [Low] drm/amdgpu: unnecessary external linkage for amdgpu_drm_ioctl()
+  and macro
+- [Low] drm/amdgpu: missing array_index_nospec() in
+  amdgpu_ioctls_skip_resume[] lookup
+--
 
-Fixes for 7.4.
+commit d5dc7cf8e3ca9fa610a736900cd13686834c705d
+Author: Shahyan Soltani <shahyan.soltani@amd.com>
 
-The following changes since commit fe6ff8d5d675c01793b9f051d16055dd4aa75244:
+drm/amdgpu: implement IOCTL specific skip resume list
 
-  Linux 7.4-rc5 (2026-11-29 14:20:14 -0800)
+This patch introduces amdgpu_ioctls_skip_resume[] so amdgpu_drm_ioctl()
+and amdgpu_kms_compat_ioctl() only acquire a runtime PM reference for
+ioctls not on the list, and moves amdgpu_kms_compat_ioctl() into
+amdgpu_drv.c.
 
-are available in the Git repository at:
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c b/drivers/gpu/drm/am=
+d/amdgpu/amdgpu_drv.c
+> index 11c782a4914ed..0b1359c5125df 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
+> @@ -3041,25 +3041,105 @@ static int amdgpu_drm_release(struct inode *inod=
+e, struct file *filp)
+>  	return drm_release(inode, filp);
+>  }
+> =20
+> +/**
+> + * amdgpu_ioctls_skip_resume[] - List of IOCTLs that do not require hard=
+ware access.
 
-  https://gitlab.freedesktop.org/drm/amdgpu/kernel.git tags/amd-drm-fixes-7.4-2026-12-03
+[Severity: Low]
+Will this /** comment trigger a kernel-doc warning during make htmldocs
+and W=3D1 builds?  Documentation/gpu/amdgpu/module-parameters.rst runs
+kernel-doc over amdgpu_drv.c, and the trailing [] without a kernel-doc
+keyword is rejected.  Since amdgpu_ioctls_skip_resume[] is a static table,
+a regular /* comment avoids the warning.
 
-for you to fetch changes up to e8d8f603c33aa045bf5636a49cea47818a9fe4df:
+[ ... ]
 
-  drm/amdkfd: only fence and flush the devices whose queues got suspended (2026-12-02 17:45:36 -0500)
+> +static const bool amdgpu_ioctls_skip_resume[] =3D {
+> +	/* DRM IOCTLs */
+> +	AMDGPU_IOCTL_SKIP_RESUME(DRM_IOCTL_VERSION),
+> +	AMDGPU_IOCTL_SKIP_RESUME(DRM_IOCTL_GET_CLIENT),
+> +	AMDGPU_IOCTL_SKIP_RESUME(DRM_IOCTL_MODE_GETPROPERTY),
+> +	AMDGPU_IOCTL_SKIP_RESUME(DRM_IOCTL_MODE_GETRESOURCES),
+> +	AMDGPU_IOCTL_SKIP_RESUME(DRM_IOCTL_MODE_LIST_LESSEES),
+> +	AMDGPU_IOCTL_SKIP_RESUME(DRM_IOCTL_MODE_GETPLANE),
+> +	AMDGPU_IOCTL_SKIP_RESUME(DRM_IOCTL_MODE_OBJ_GETPROPERTIES),
+> +	AMDGPU_IOCTL_SKIP_RESUME(DRM_IOCTL_MODE_GETPROPBLOB),
 
-----------------------------------------------------------------
-amd-drm-fixes-7.4-2026-12-03:
+[Severity: Medium]
+Should the software-only DRM_IOCTL_SYNCOBJ_* ioctls along with
+DRM_IOCTL_GET_CAP, DRM_IOCTL_SET_CLIENT_CAP, and DRM_IOCTL_SET_CLIENT_NAME
+also be on this list?
 
-amdgpu:
-- TMZ fixes
-- GPUVM fixes
-- GC 12.x fixes
-- GC 9 fix
-- UALink fix
+Leaving them out means every syncobj ioctl takes dev->power.lock in
+__pm_runtime_resume() and wakes a suspended GPU, while blocking waits in
+drm_syncobj_array_wait_timeout() hold a runtime PM reference for the
+entire wait and prevent autosuspend.  Similarly, DRM_IOCTL_GET_CAP during
+client probing wakes a suspended GPU even though drm_getcap() only reads
+in-memory state.
 
-amdkfd:
-- MES fix
+> +	/* AMDGPU IOCTLs */
+> +	AMDGPU_IOCTL_SKIP_RESUME(DRM_IOCTL_AMDGPU_GEM_CREATE),
+> +	AMDGPU_IOCTL_SKIP_RESUME(DRM_IOCTL_AMDGPU_CTX),
 
-----------------------------------------------------------------
-Alex Deucher (4):
-      drm/amdgpu: move tmz init into early_init()
-      drm/amdgpu/gfx11: don't enable gfx on pipe1 with tmz
-      drm/amdgpu: allow dispatch tunneling on GFX12
-      drm/amdgpu: allow dispatch tunneling on GFX12.1
+[Severity: High]
+Can skipping runtime resume for DRM_IOCTL_AMDGPU_CTX cause
+amdgpu_ctx_fini() to access SMU and CG/PG hardware while the GPU is
+suspended?
 
-Bob Zhou (1):
-      drm/amdgpu: keep the address of cleared PDEs with translate further
+amdgpu_ctx_stable_pstate() drops its runtime PM reference immediately
+after assigning adev->pm.stable_pstate_ctx =3D ctx, so the GPU can
+autosuspend while that context is still alive.  A subsequent
+AMDGPU_CTX_OP_FREE_CTX then runs amdgpu_ctx_fini() ->
+__amdgpu_ctx_set_stable_pstate() -> amdgpu_dpm_force_performance_level()
+without holding a runtime PM reference, risking SMU timeouts or GPU hangs.
 
-Christoph Berliner (1):
-      drm/amdgpu/gfx9: deactivate the KIQ before MODE2 on APUs
+> +	AMDGPU_IOCTL_SKIP_RESUME(DRM_IOCTL_AMDGPU_VM),
 
-Jesse Zhang (3):
-      drm/amdgpu: unlink userptr bo_vas under the notifier_lock
-      drm/amdgpu: reject userptr BOs at address 0
-      drm/amdkfd: only fence and flush the devices whose queues got suspended
+[Severity: High]
+Does skipping runtime resume for DRM_IOCTL_AMDGPU_VM allow direct GFXHUB
+MMIO writes and TLB flushes against a suspended GPU?
 
-Lin Huiyi (1):
-      drm/amdgpu: Unwind UALink peer GART mappings on sw_init failure
+Neither amdgpu_vm_ioctl() nor its callees take a runtime PM reference, yet
+AMDGPU_VM_OP_RESERVE_VMID and AMDGPU_VM_OP_UNRESERVE_VMID call
+amdgpu_gmc_bind_vmid(), which programs VM page-table base registers via
+setup_vm_pt_regs() and flushes the GPU TLB via amdgpu_gmc_flush_gpu_tlb().
+Running them while runtime-suspended risks PCIe bus errors or GPU hangs.
 
-Shahyan Soltani (1):
-      drm/amdgpu: clear root PT after setting vm->is_npa = true
+[ ... ]
 
-Zhigang Luo (1):
-      drm/amdgpu: align the sysvm GART start to 8GB
+> +	AMDGPU_IOCTL_SKIP_RESUME(DRM_IOCTL_AMDGPU_UALINK_HANDLE),
+> +};
 
- drivers/gpu/drm/amd/amdgpu/amdgpu_device.c         |  6 +--
- drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c            |  2 +-
- drivers/gpu/drm/amd/amdgpu/amdgpu_gmc.c            | 13 +++---
- drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c         |  5 ++-
- drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c             | 46 ++++++++++++++++++----
- drivers/gpu/drm/amd/amdgpu/amdgpu_vm_pt.c          | 36 ++++++++---------
- drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c             | 14 +++++--
- drivers/gpu/drm/amd/amdgpu/gfx_v12_0.c             |  3 +-
- drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c             |  3 +-
- drivers/gpu/drm/amd/amdgpu/gfx_v9_0.c              | 13 ++++--
- .../gpu/drm/amd/amdkfd/kfd_device_queue_manager.c  | 12 +++---
- 11 files changed, 96 insertions(+), 57 deletions(-)
+[Severity: Medium]
+Can DRM_IOCTL_AMDGPU_UALINK_HANDLE issue LSDMA MMIO transfers or submit
+SDMA jobs while the GPU is runtime-suspended?
+
+ualink_v1_0_ip_funcs has no .suspend callback, so accel_state stays
+AMDGPU_UALINK_ACCEL_STATE_ACTIVE across runtime suspend.  When
+DRM_AMDGPU_UALINK_HANDLE_OP_IMPORT runs without a runtime PM reference,
+amdgpu_ualink_import_handle() reaches amdgpu_ualink_send_command() and
+calls amdgpu_lsdma_copy_mem() or amdgpu_job_submit() against a powered-down
+device, causing LSDMA errors or SDMA fence timeouts.
+
+>  long amdgpu_drm_ioctl(struct file *filp,
+>  		      unsigned int cmd, unsigned long arg)
+>  {
+>  	struct drm_file *file_priv =3D filp->private_data;
+>  	struct drm_device *dev;
+> +	unsigned int nr =3D DRM_IOCTL_NR(cmd);
+> +	bool pm_ref =3D nr >=3D ARRAY_SIZE(amdgpu_ioctls_skip_resume) ?
+> +		      true : !amdgpu_ioctls_skip_resume[nr];
+
+[Severity: Low]
+Should this lookup (and the copy in amdgpu_kms_compat_ioctl()) use
+array_index_nospec() or size amdgpu_ioctls_skip_resume[] to
+[_IOC_NRMASK + 1]?  Since nr is a user-controlled 8-bit value and the
+table has 200 entries, speculative execution past the bounds check can
+read out of bounds in .rodata.
+
+>  	long ret;
+> =20
+> -	dev =3D file_priv->minor->dev;
+> -	ret =3D pm_runtime_get_sync(dev->dev);
+> -	if (ret < 0)
+> -		goto out;
+> +	if (pm_ref) {
+> +		dev =3D file_priv->minor->dev;
+> +		ret =3D pm_runtime_resume_and_get(dev->dev);
+> +		if (ret < 0)
+> +			goto out;
+> +	}
+
+[Severity: Medium]
+Can non-DRM ioctls or calls on an unplugged device spuriously invoke
+pm_runtime_resume_and_get() before drm_ioctl() rejects them?
+
+Both amdgpu_drm_ioctl() and amdgpu_kms_compat_ioctl() check only
+DRM_IOCTL_NR(cmd), not DRM_IOCTL_TYPE(cmd) =3D=3D DRM_IOCTL_BASE or
+drm_dev_is_unplugged(dev).  A routine probe such as TCGETS from isatty()
+will wake a suspended GPU only for drm_ioctl() to return -ENOTTY, and
+calls on a hot-unplugged device will attempt a runtime resume instead of
+immediately returning -ENODEV.
+
+[ ... ]
+
+> +#ifdef CONFIG_COMPAT
+> +static long amdgpu_kms_compat_ioctl(struct file *filp, unsigned int cmd,=
+ unsigned long arg)
+> +{
+> +	struct drm_file *file_priv =3D filp->private_data;
+> +	struct drm_device *dev;
+> +	unsigned int nr =3D DRM_IOCTL_NR(cmd);
+> +	bool pm_ref =3D nr >=3D ARRAY_SIZE(amdgpu_ioctls_skip_resume) ?
+> +		      true : !amdgpu_ioctls_skip_resume[nr];
+> +	long ret;
+> +
+> +	if (nr < DRM_COMMAND_BASE) {
+> +		if (pm_ref) {
+> +			dev =3D file_priv->minor->dev;
+> +			ret =3D pm_runtime_resume_and_get(dev->dev);
+> +			if (ret < 0)
+> +				goto out;
+> +		}
+> +
+> +		ret =3D drm_compat_ioctl(filp, cmd, arg);
+> +		if (pm_ref)
+> +			pm_runtime_put_autosuspend(dev->dev);
+> +	} else {
+> +		ret =3D amdgpu_drm_ioctl(filp, cmd, arg);
+> +	}
+> +out:
+> +	return ret;
+> +}
+> +#endif
+
+[Severity: High]
+Does routing nr >=3D DRM_COMMAND_BASE to amdgpu_drm_ioctl() break 32-bit x86
+DRM_IOCTL_MODE_ADDFB2 calls?
+
+Core KMS ioctls live in 0xA0..0xFF, and drm_compat_ioctls[] registers
+compat_drm_mode_addfb2() at 0xB8 on CONFIG_X86.  Bypassing
+drm_compat_ioctl() copies the packed 32-bit struct directly into the
+64-bit struct drm_mode_fb_cmd2 without the alignment padding before
+modifier[4], corrupting the framebuffer modifiers.
+
+Since drm_compat_ioctl() already falls through to drm_ioctl() for ioctls
+without a compat handler, this wrapper can call drm_compat_ioctl()
+directly for all ioctls and share the runtime PM helper with
+amdgpu_drm_ioctl().
+
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.h b/drivers/gpu/drm/am=
+d/amdgpu/amdgpu_drv.h
+> index 2d86cc6f7f4dd..434bb3bf1c946 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.h
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.h
+> @@ -43,10 +43,9 @@
+> =20
+>  extern const struct drm_driver amdgpu_partition_driver;
+> =20
+> +#define AMDGPU_IOCTL_SKIP_RESUME(ioctl)	[DRM_IOCTL_NR(ioctl)] =3D true
+> +
+>  long amdgpu_drm_ioctl(struct file *filp,
+>  		      unsigned int cmd, unsigned long arg);
+
+[Severity: Low]
+Now that amdgpu_ioc32.c is gone, can amdgpu_drm_ioctl() be made static and
+both its prototype and AMDGPU_IOCTL_SKIP_RESUME() be moved out of
+amdgpu_drv.h?  Neither is used outside amdgpu_drv.c, and amdgpu_drv.h does
+not include drm/drm_ioctl.h for DRM_IOCTL_NR().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203175200.1774=
+878-1-shahyan.soltani@amd.com?part=3D2
