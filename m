@@ -2,80 +2,53 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD137606A322
-	for <amd-gfx@archiver.kernel.org>; Thu,  3 Dec 2026 14:04:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07E53606A32D
+	for <amd-gfx@archiver.kernel.org>; Thu,  3 Dec 2026 14:04:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gCidW/Nq
+	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=DsPAw2U1
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 427881128ED;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 424EE1128CF;
 	Thu,  3 Dec 2026 14:04:02 +0000 (UTC)
-Received: from mail-pj2-f11.google.com (mail-pj2-f11.google.com
- [74.125.227.139])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6B47D10E415
- for <amd-gfx@lists.freedesktop.org>; Thu,  3 Dec 2026 01:03:56 +0000 (UTC)
-Received: by mail-pj2-f11.google.com with SMTP id
- d9443c01a7336-2f138cc0a18so15358015ad.1
- for <amd-gfx@lists.freedesktop.org>; Wed, 02 Dec 2026 17:03:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796259836; x=1796864636; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=yAnt5055A+TIpS6z7auAV6B0gBlfdOOnHThXuKFupmc=;
- b=gCidW/Nqcvwq52tmSaXKejw6Dk5CGZq0vl2NSXm8GNgLQoN6OZfLeFguxraRblP323
- rY7VaetrLdL0MFxluS6DNp3QMkBZf982CMgOaoFG2mNIVWrFXZEd/7Vw5VciPHYETUpb
- 52o1S+XBRYz9ok8UJuPryfwLuPY4FM9sPApHBRiribx8vWu6alkP+Qw6BETHysrkqFfk
- r/H5g9J1sYMVvamTDXgkQ0ha8aiA4Nu4/nMFmTBhCtvW9OM3TKd+ar/yUeluFog4TPWa
- zzOaP4qh2SOPid9VwSt3UnhsFGovsQu5y1wfCK564yi7Flvb4X/Vsgbb4H0g7QcM8NQc
- TScQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796259836; x=1796864636;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=yAnt5055A+TIpS6z7auAV6B0gBlfdOOnHThXuKFupmc=;
- b=Wkkl26tH+XtxfJ0QgzH7esnrsbuEDqXcproDtGOX9oqFcAUBlbOLfzpp7yFhHU9E6b
- qf+bOmQRPKMF0+M3gs/Axm5HPc0mmdi0ilNQm5n5ifb2rAJ3EDVdFSqKEz+uKR2AOieu
- PbHcsCVJtLFfLVjcg59cQratTlD14DpsAGVHMpNdQTDhtWlvPfArFPjkhckcvFc1CosE
- Il35VVrsbM/RD04CbznSCpN4tELMeCo0u4Bg/kV9M7qCT5WbE+IWU1jxNhzpJhLL35mH
- FQ70iUUwCfGSOv8Q3ishZtwrToI9IEfPiutXBa/j8IipZm3Pl3fyr0nwAPwvPloiZnZ2
- tqbw==
-X-Forwarded-Encrypted: i=1;
- AL+hErE5amQkJwSIjSMFqAdsqee1ibdH6nMnXPUgJxwWW8S0f6G2eNjuN3wtPhZ0M5VY6UrThXm9HkFY@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z9eYhMWmlEHhuddArIz7MSSffWzlKh0u7Z5C7Kisbd7523zNeXQ
- jliW258TZmFdMweKUcTG7OeVsxnt0gG+T6kjxnkKOt0u9oz+Qv12Ckwg
-X-Gm-Gg: AZFdTZfzAIYVAQLcUaGAvUfFsq+ZMgyeMtlTdMoL7icUCfb/iAxEW0LP2nCbHWH/lwf
- 0WEYkO75jdKL3ZFUXkYxZFZlL+jtVdR+mUMvSGXsZADmfGg/MAQ30s/oy7Wgk+CcY00Rg7tN6zl
- gSFErxHaeGepSWhys1Tah/LSUa9+gB/viO+DauyBDYLutXbEUYhO9HgmksVJJdMEJbZxRq/1jyL
- wIopWikhCdNwJykFXOgQJRUeFySu8w/ar+Rnt9RWPXqnyUlaax/mR3qBv8Ye6E3zBIadthmsYi8
- tlLGFkPYctEN+z4tjak8CeYsY+a5MTYBxcT9E9sm46R/1g9eEwOlLVed9zQZTWoudXf09lVlIK9
- C+1Mgb3Y+2TkGup1KI/fXJFRgJqulqO4ZlXvtXodKxMCkDbWq69W0tlY51ZUYD+qp5FtfU74W83
- 94GfRiE2Mb+gSQQ+EYXbsKela3mEfrYyCGbkh9Akdylj1R0tixFtwb4ki0gRz216mDfabNgXUv7
- PnWAOiHkXZuJdjOz44psLh+O0983LFmhbfkadifa6ZpOADr5y9+ty3tOL5yX4dWuRQ+TqYHO+td
- MvKc9OBEo/ECPNm8A56v8BhIIc1l2uMKVJmtVkDdGUF8C1Z7emRAH9r0bw==
-X-Received: by 2002:a17:903:2903:b0:2eb:162e:37 with SMTP id
- d9443c01a7336-2f03f17d1d3mr316342995ad.16.1796259835907; 
- Wed, 02 Dec 2026 17:03:55 -0800 (PST)
-Received: from Yanzzps-Mini.lan ([14.155.122.40])
- by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f03f0c1a69sm204173335ad.18.2026.12.02.17.03.52
- (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Wed, 02 Dec 2026 17:03:55 -0800 (PST)
-From: Pavee Zheng <pavee.zheng@gmail.com>
-To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
- Rodrigo Siqueira <siqueira@igalia.com>,
- Alex Deucher <alexander.deucher@amd.com>,
- =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>
-Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- George Zhang <george.zhang@amd.com>, Wayne Lin <Wayne.Lin@amd.com>,
- James Lin <pinglei.lin@amd.com>, amd-gfx@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org, Pavee Zheng <pavee.zheng@gmail.com>
-Subject: [PATCH] drm/amd/display: fix kernel-doc warnings in amdgpu_dm.h
-Date: Thu,  3 Dec 2026 09:03:47 +0800
-Message-ID: <20261203010347.19707-1-pavee.zheng@gmail.com>
-X-Mailer: git-send-email 2.54.0
+Received: from mout-p-103.mailbox.org (mout-p-103.mailbox.org [80.241.56.161])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 222FD10E41B
+ for <amd-gfx@lists.freedesktop.org>; Thu,  3 Dec 2026 09:30:20 +0000 (UTC)
+Received: from smtp102.mailbox.org (smtp102.mailbox.org
+ [IPv6:2001:67c:2050:b231:465::102])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest
+ SHA256) (No client certificate requested)
+ by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4jg8Vd09sBzKmTb;
+ Thu, 03 Dec 2026 10:30:17 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org;
+ s=mail20150812; 
+ t=1796290217; h=from:from:reply-to:reply-to:subject:subject:date:date:
+ message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+ content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=T9SN/IAwbTXZ4jsDrOBTzT+G2YxcVRJTMdQATt1g5vw=;
+ b=DsPAw2U1cGBxK+wvtYTz8pAyDnnrQJlaEh3qNjUaMDGnClckBoNutyocp4lIIk2AbrLJ9X
+ vVT/1vZVyVD1V6usIUXvlI9gJobUsQUnf8Syp0yvwtVS4i6We8pFRt5u6VxX3e/4wVIW82
+ Thf2cDiFTRaqdqcfNrmcoB9z9nYb5LLol9r6KbsTagAH4tFc3ZCTTMIfKGVk01+g6eqwtg
+ c/9nyN5ZyQQ1u0+jzvtYjqIm/Zae8SC6uIfRPWGE5WtBQmG3XiOoWV2k/71DS/sngRCnSU
+ V23yA/fIaPlYriRfCNh8H40xmNmSat1cEWsExeshiMFvPFz0wHjLBjbrqfnILQ==
+Message-ID: <89ecac3282f4f196dbce86e895b9a7137458edae.camel@mailbox.org>
+Subject: Re: [PATCH] drm/amdgpu: switch vm->tlb_seq to dma_fence_chain
+ handling v4
+From: Philipp Stanner <phasta@mailbox.org>
+To: christian.koenig@amd.com, Chong.Li@amd.com, timur.kristof@gmail.com, 
+ phasta@kernel.org
+Cc: amd-gfx@lists.freedesktop.org
+Date: Thu, 03 Dec 2026 10:30:15 +0100
+In-Reply-To: <20261202154329.9182-1-christian.koenig@amd.com>
+References: <20261202154329.9182-1-christian.koenig@amd.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MBO-RS-META: rh341sunsmqw6cpbdq4445qksq7ptokn
+X-MBO-RS-ID: fc03a8e83e54038c614
 X-Mailman-Approved-At: Thu, 03 Dec 2026 14:04:01 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -86,64 +59,65 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: phasta@kernel.org
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the missing trailing colons to the inline kernel-doc member comments
-for @sw_counter_lock and @use_sw_vblank_counter in struct
-amdgpu_display_manager. Without the colons, kernel-doc fails to parse
-both member descriptions and emits four warnings when processing
-Documentation/gpu/amdgpu/display/display-manager.rst:
+On Wed, 2026-12-02 at 16:43 +0100, Christian K=C3=B6nig wrote:
+> The vm->tlb_seq handling for per VMID based TLB invalidation was always
+> rather fragile and relied on grabbing the dma_fence spinlock to make sure
+> that callbacks executed in the right order. Otherwise it could happen tha=
+t
+> different callbacks raced with each other (e.g. callback 1 starting
+> worker while callback 2 incremented the sequence which is read by
+> worker).
+>=20
+> Alan now pointed out that even this doesn't work correctly because
+> different PTDE/PTE updates might use different locks and their signaling
+> is not necessarily in the same order and on the same GPU.
+>=20
+> Ditch the whole approach and drop the callback, instead use a
+> dma_fence_chain to track all PDE/PTE updates and just iterate over them
+> to get the last completed one when asked. Also make sure that PDE updates
+> use the same path as PTE updates for consistency.
 
-  492: Incorrect use of kernel-doc format: * @sw_counter_lock
-  499: Incorrect use of kernel-doc format: * @use_sw_vblank_counter
-  809: struct member 'sw_counter_lock' not described in
-       'amdgpu_display_manager'
-  809: struct member 'use_sw_vblank_counter' not described in
-       'amdgpu_display_manager'
+Yo Christian,
 
-Detected with tools/docs/kernel-doc and an AI coding assistant
-(Antigravity/Gemini), which was also used to check sibling files and
-draft this patch and commit message. Verified in a Linux container
-(Sphinx 9.0.4) with "make SPHINXDIRS=gpu/amdgpu/display htmldocs"
-(4 warnings on amdgpu_dm.h before, 0 after; verified rendered HTML for
-both members), tools/docs/kernel-doc -none -internal -Wall -Werror, and
-scripts/checkpatch.pl --strict. Full-tree "make htmldocs" and kernel C
-compilation were not run.
+So "use the last completed one when asked" is the mechanism that
+replaces the lock-cycle on the fence lock. So in other words, you now
+use multiple fences instead of multiple callbacks, correct?
 
-Fixes: e2c1e6c20106 ("drm/amd/display: Queue vblank control work to sleepable context")
-Signed-off-by: Pavee Zheng <pavee.zheng@gmail.com>
----
- drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+>=20
 
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
-index ad7e7d1a5051..c34185641695 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
-@@ -490,14 +490,14 @@ struct amdgpu_display_manager {
- 	struct mutex dc_lock;
- 
- 	/**
--	 * @sw_counter_lock
-+	 * @sw_counter_lock:
- 	 *
- 	 * Guards sw_vblank counter.
- 	 */
- 	spinlock_t sw_counter_lock;
- 
- 	/**
--	 * @use_sw_vblank_counter
-+	 * @use_sw_vblank_counter:
- 	 *
- 	 * use sw vblank counter instead of hw vblank counter. Can only be set
- 	 * under dc_lock and sw_counter_lock.
--- 
-2.54.0 (Apple Git-157)
+[=E2=80=A6]
 
+> +uint64_t amdgpu_vm_tlb_seq(struct amdgpu_vm *vm)
+> +{
+> +	struct dma_fence *fence;
+> +	u64 tlb_seq =3D 0;
+> +
+> +	rcu_read_lock();
+> +	fence =3D dma_fence_get_rcu_safe(&vm->last_seq_flush);
+> +	rcu_read_unlock();
+
+btw, since we recently talked about this, why can't amdgpu_vm hold its
+own reference to that fence? Whoever sets vm->last_seq_flush() could
+increment the refcount, and who clears it could decrement it, no?
+
+
+[=E2=80=A6]
+
+> =C2=A0	dma_fence_init64(&f->base, &amdgpu_tlb_fence_ops, &f->lock,
+> -			 vm->tlb_fence_context, atomic64_read(&vm->tlb_seq));
+> +			 vm->tlb_fence_context, vm->tlb_seq);
+
+What branch is this based on? I recently removed dma_fence_init64(), so
+it doesn't exist in drm-misc-next anymore.
+
+
+P.
