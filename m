@@ -2,128 +2,47 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EA2B606A330
-	for <amd-gfx@archiver.kernel.org>; Thu,  3 Dec 2026 17:26:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2B7F606A322
+	for <amd-gfx@archiver.kernel.org>; Thu,  3 Dec 2026 17:40:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=eZla7s26
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=KGJSNdaz
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id ED6C410E7DA;
-	Thu,  3 Dec 2026 17:26:30 +0000 (UTC)
-Received: from BL0PR03CU003.outbound.protection.outlook.com
- (mail-eastusazon11012016.outbound.protection.outlook.com [52.101.53.16])
- by gabe.freedesktop.org (Postfix) with ESMTPS id F249210E7DA;
- Thu,  3 Dec 2026 17:26:24 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=CWuw6sVFGnFRu/cf7QnrtBsvr9lbKMd9gWSRiMjoSpI3yTTAOC9/g6+skJXHlYBW5ydmkuwEQE+DlROPQZj6+Cl3HsIkCcGZhDZNO65Yv289902pfwWyvEZ7z8ngAfLcDt1K7EkRaMCulGq50m0gdADoGopD9zx87FQz1dLmD1ThUiLalJZFHY9ychzpoY1Hn3IDdHFB7pprWdoH7E5CNOBdUku+oUm/KPzq7qDsuQDT/h3DSp5Do3KPb49tJAyBTBK5pKagQcvAS9CRQceqOt7R5YPwdZ5EewJzKBsRlX+NMZGlbh5i4VEMH0MeCXNCq397R3/Fe7y0lsLEp5MA3w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=gI8x7Y+rxiqwMtalOx4g2HN0qbVvM27xA1NYftPJvwE=;
- b=g4oyUCP/ccOShI9QoqHO6pxiVAw23XFlCGCFgvV50wNtElqj0dY36z9IfAE1fL6JksPHt5YfMw0Z6V4MintSUTcqKxKDD4encmWAg8SqjN8L9c2+U8uFNHnzzquhHgXLWRwtd4XzX+oCUPwL4XLgmLKGc5K+0BhgitzusZCSgkVDcVTcSuAt20514pvk9SlkyrHLnFZGCOM26yLF48hzPkdPiSfrqGGt4L1DAQaswqrRIUMkL3bNwtuvpUaYpYQusuQJELK8k9lnnfm5QOzGhLl/myG00hiaw9AOrdSNDNoC4j5UwdACE1TGvWkshtFMCqStbMxg8+dZ/lOGVXi0Hg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=gI8x7Y+rxiqwMtalOx4g2HN0qbVvM27xA1NYftPJvwE=;
- b=eZla7s26f0MalzVZwJMxiEEn2iKK8WYp0+EjUk0NFusd3XbifihSJuHmUWMri13b9dUa1vOocVQ6+Qma575Pd61aX3C7MrYp6yImm8ejoySlNMrmS3xOmsmk93Rnn5kTgn4fE0vzgt/y/hfysC8z5Gkrfuje8IYbKfGePS48Y/s=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from LV8SPRMB0063.namprd12.prod.outlook.com (2603:10b6:408:242::10)
- by PH7PR12MB7818.namprd12.prod.outlook.com (2603:10b6:510:269::16)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Thu, 3 Dec
- 2026 17:26:13 +0000
-Received: from LV8SPRMB0063.namprd12.prod.outlook.com
- ([fe80::6cb:fff:7dc4:2fc0]) by LV8SPRMB0063.namprd12.prod.outlook.com
- ([fe80::6cb:fff:7dc4:2fc0%4]) with mapi id 15.21.0662.007; Thu, 3 Dec 2026
- 17:26:13 +0000
-Content-Type: multipart/alternative;
- boundary="------------lvu2FG1dV8mKzAgT4rjlKHUv"
-Message-ID: <2236a62b-6888-46d4-9610-4d27064dc4bf@amd.com>
-Date: Thu, 3 Dec 2026 12:26:11 -0500
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] drm/amdkfd: mark destroyed events invalid for RCU
- readers
-To: Yaohan Li <shunsheng1218@gmail.com>,
- Alex Deucher <alexander.deucher@amd.com>,
- Christian Koenig <christian.koenig@amd.com>
-Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Philip Yang <Philip.Yang@amd.com>, Oded Gabbay <oded.gabbay@gmail.com>,
- Kent Russell <kent.russell@amd.com>, amd-gfx@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-References: <4311f8c2-0802-4fdb-a3b0-de9925c90b16@amd.com>
- <20261203085236.2391950-1-shunsheng1218@gmail.com>
-Content-Language: en-US
-From: "Kuehling, Felix" <felix.kuehling@amd.com>
-In-Reply-To: <20261203085236.2391950-1-shunsheng1218@gmail.com>
-X-ClientProxiedBy: YQBP288CA0013.CANP288.PROD.OUTLOOK.COM
- (2603:10b6:c01:6a::9) To LV8SPRMB0063.namprd12.prod.outlook.com
- (2603:10b6:408:242::10)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5BEE310E064;
+	Thu,  3 Dec 2026 17:40:40 +0000 (UTC)
+Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CAD4B10E53A;
+ Thu,  3 Dec 2026 17:40:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com; 
+ s=20170329;
+ h=Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:
+ Date:Subject:Cc:To:From:From:Reply-To;
+ bh=05lYPWhD/8SCMuFcKMuPsJSBiCuLeHzW4p+8+27XVjs=; t=1796319634; x=2111679634; 
+ b=KGJSNdaz71QJ+971Vpl1P5XvofMRdEXE6Nzv6YGCqZVC/vkAJEMNWqMzGbiiXwKe+7QR9SxiWzq
+ XywWTCNaF5qswIsYYPQvabMll97b9gweJM5QJ3sFh1A6qnv6sz05XGNclEtkJxseTkGYgbiX7GxKP
+ 4b8hwGN0Capi7IqXH1L2lupp6zHyTsmiEs4Ym0x2J0Xn/xLPSg6NKC/6uMySGIUHDorEnZIHLVUGO
+ Th4Q1Xn5iBGbNlaCBFRDn7DIU5jZutkcAjTU4TGMaMv7cxqLJmnLChrW/s7Lr0doWsQJViUcwC2Km
+ vyErcScj8a5dTxVura1RS5/lgxoUfqOX+KVA==;
+Received: from [81.79.79.1] (helo=localhost)
+ by fanzine2.igalia.com with esmtpsa 
+ (Cipher TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
+ (envelope-from <tvrtko.ursulin@igalia.com>)
+ id 1xZAnI-00000001kb3-33Ui; Thu, 03 Dec 2026 18:40:32 +0100
+From: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+To: dri-devel@lists.freedesktop.org
+Cc: kernel-dev@igalia.com, Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+ Danilo Krummrich <dakr@kernel.org>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Philipp Stanner <phasta@kernel.org>, amd-gfx@lists.freedesktop.org
+Subject: [PATCH v4] drm/sched: Track sched fence scheduled and finished time
+ directly
+Date: Thu,  3 Dec 2026 17:40:25 +0000
+Message-ID: <20261203174025.10557-1-tvrtko.ursulin@igalia.com>
+X-Mailer: git-send-email 2.56.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV8SPRMB0063:EE_|PH7PR12MB7818:EE_
-X-MS-Office365-Filtering-Correlation-Id: 546abbae-89c1-4ea5-0ef1-08df51628744
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|1800799024|366016|376014|4143699003|11063799006|261009223027099003|261009221227099003|261009220027099003|261009221727099003|261009223327099003|13003099007|8096899003|22082099003|18002099003|10067099003|56012099006|261022105027099003|261022075727099003|261102123227099003|261028144727099003|261021123027099003|261021121427099003|261026140227099003|261026121527099003;
-X-Microsoft-Antispam-Message-Info: Y+RplEbCQGPUnnEeP1fTrTqC/jE7RDKZ+EAsYDbe9gsFsJzKu4qGCY2wmiW2g7Jfb+Q6I3g9Ze6uuk3iF76Hsd8u93XrXdTBT04wzYfwLoDRMElE8cxZV+TBDbPv0r4g9nuNqxe2xPd1IJT2/82JkcfG6ifRix9x32MVKFwyDNbxhTozYEJJ+XyJ3IZckAegvLOblyki7E9GCTpQHbygZw0Ts0xKlXRJvzEB8BeItiObHuOz5Edehz/pb7THbyaDScaCY3PdSpRnBi67XGfEgtJGYYM78YQ5I6rKiqJY2T9l81F5Tn0nkBxiFOtwQEF/mda0fyA205eRNGenHEMJyhct7NR//WrfulAv4Xud1O2EDdP8oe3KtEXVWQXMjU85hSda4VoG0qHhzfgYvz5IKUoDYu+euphwpDErSHGDTLMR1YRblbz9L4+MDhX3YjABy9Vm8cnGCYSroNtquVgKYBvO/MOfczVeSFWmymqYRWtEairGMkYmAb9UjX0ZDecsJREV9Z9mqBrUyBvwgTysJvajn1ux3g6BHk1z3RlIa9WSLByycElhvB94NC5KDl6GH8s/ihsX26kmH+crf+H2cT34BRg80GXbVP7cwrm6HOmNgGtSijFW5dnUUuQ6wmBm
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:LV8SPRMB0063.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(4143699003)(11063799006)(261009223027099003)(261009221227099003)(261009220027099003)(261009221727099003)(261009223327099003)(13003099007)(8096899003)(22082099003)(18002099003)(10067099003)(56012099006)(261022105027099003)(261022075727099003)(261102123227099003)(261028144727099003)(261021123027099003)(261021121427099003)(261026140227099003)(261026121527099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?dEVSMHhxVTZyTW1wdnZZSzU1OTRRNytyZktNM2lYeXhwZUUzN0pEZkJNZGxj?=
- =?utf-8?B?cVV5QmFHcm5xbVRpeDFXeHc5YXBUSmMyQWF2YWw3MGNzcERaYmRoZkFmRE4x?=
- =?utf-8?B?WU1iY1FoN2VEazloVDcwK2ptUnl2dFBJcGk4Rm9qdldLZHpodGhDOWJyNUll?=
- =?utf-8?B?L2lHaDJ5VUxLaWU5Tm0zd0l4cXZWVUJ2UzFLTnd3NVNiZ1ZzVTZOdHRITUlm?=
- =?utf-8?B?Qm5jN1JyZW0zNUhOeHRuOVNuMG5KVXllc1FheEtWdDcxY1NvdFFmNlRtcUZH?=
- =?utf-8?B?REN1Y2YrMm1VYVl3UE5Na2lIeGpPUk0vUDl1R2V0ZWlLZWdNcnhDLzU1Umt1?=
- =?utf-8?B?WW9ZV2czV3Q4SHJuUTVaZWNlUjgxa0RtR01ya2RZR0xCTmdaQkNPdzNCOGdP?=
- =?utf-8?B?dTVLTEVsSXVLM2ZBNHRnZ09sdzM5MFdPczNOM2hydTcrLytkbnpzWTdtbjdl?=
- =?utf-8?B?QU1id2s4Um1adkJiY1hZR3hpKzRuU0E2RW1uUWtBYzQvN2MzOTJPZjVlQkI2?=
- =?utf-8?B?bFZ1cW5DdmQvR2tZS3Z6K1ZBcjRhVlRVSDJyc2JaSlpHVWhzeFU2Y1FRdy9Y?=
- =?utf-8?B?d1d6b1BRWFNaQ1ZOdWhyTnRzelB2SnJXalpxM0NnLzdHenFOUTJUQm0veHpu?=
- =?utf-8?B?VXlOR3U4dWY3c2JqbzluaGZGL0hpZFlXaklPNGt1ZGhzdElsa2p2ZGUyaCtS?=
- =?utf-8?B?ZGdoQlVJQTd0bEdLR0FoY2NSWENkbktKUDZRbXZBZEgxQWFwdW5PL3l6SHNL?=
- =?utf-8?B?NnNyTlkycit3WWxDb3lTR2NVM1pxSC9BT3BuU3RFL0R0alFadzdRWXpEK0Fl?=
- =?utf-8?B?cmNzYzkrb2Fya1JvUGxaUVlqeEE3c29FVlRGSVVEbE9PekcxbTFsNXB3ZWtM?=
- =?utf-8?B?RElvV0pFMkZudlNBUlNiYWRKVFRNamVncS85cUlvUWUvQStIRGNVUzB4bmV3?=
- =?utf-8?B?bmtZUmQ3elE0clZZNFBZMkRoWFBYT0luS0pXS2hiakZQeXJCcENjYlRld1FT?=
- =?utf-8?B?bkcwci8wZzZ5WEkyc08zUTFCc0RZK20xYTA2YW0rRCtmWVR1aDAvbk5uaE9h?=
- =?utf-8?B?L3BpMnFZdDFiSkI3NDU5QzVKYkY5ZHVsMTVNOWRvWVJoSHZoYUZvYWZHUkpS?=
- =?utf-8?B?NENSaWozR0dpcTBjTTR5aFIxcFpUS0tVMjR6amNsUXlXZTBEbXJtSnpDUGto?=
- =?utf-8?B?TXFKNzRQRVFHRjdQUmlmclQ4akdYeUIxTXFRbDA1MEd0SnJVVlYzckhiclQv?=
- =?utf-8?B?S0hHU3d1TDhvSjJHSmZHRHRBQzQzSDNDeUlScE9BbWN1bjY1OEhVeE54WTB2?=
- =?utf-8?B?ZkhVNFdXbFd2MlBtcGlMTkp3TUIzSEp0a2tMd0puSjMwSXkzdHNUaS9pSEVX?=
- =?utf-8?B?eWpmUU5RTFhDRS9rcjNiSXRGS0FlSi9yUXllbFlwbVV1cGorZk5GaFE1OXJK?=
- =?utf-8?B?MStMcjNZR0Znc0s4L21OelhSMHNYNG1nZTlydWVIZnBYUk9sU3BiSGtiTWNT?=
- =?utf-8?B?ME02aFhOQ3ZFNVRTOVVPMEpIK3dibWxoeTRrODhBWkpYOSs3TEE3ZkM0djIr?=
- =?utf-8?B?aWFoblFBSGdaUE11UVEyTWEvOGwzakFpam82M2NTY0hTOHVIVjZPV2Rqc1kz?=
- =?utf-8?B?dmF6UnVHQmY0ZksvY1hCeEF3ZDR6dzdQQ1E0V2VwNWVMMWY4SEtDMmowcG94?=
- =?utf-8?B?TU5VakZQbEtoUmxNZzg4U2Fielk0R1JLT2RGWTdNK2xGVjVZZlkxMVB6bEN1?=
- =?utf-8?B?S1Q2K25CbmNOMFo4cFl3dmM5d2lBOVYxSUQxY3U2Y2Y4dUlsQ3h0VCtEOXo4?=
- =?utf-8?B?SmFtaFd2a0JwZHZlNDVTbU5FbWZ5RHkvTE9UblVETFNHeFhtQnRZSGt0L3BT?=
- =?utf-8?B?d3ZEL3ZMM3NHQTJKcWhhK1hKTmtmRUtWSlNyVnRsY09JQ3dQVURvYUpTSzE5?=
- =?utf-8?B?QnZsODlEeUNSSU1SL1FPeHFXRDZoNW1HVkFnY3FSZDgrTUgvZGtoSDJmdmhE?=
- =?utf-8?B?c3B0K3VRUmwxMXNoenlTenBZOXU5bmY0ZTdUeTBUc1NoZGZNcTc2WjFGNGhF?=
- =?utf-8?B?WFlNY2x5S01uY04vNW1CSG5pTEhDbTl6Ym9pZGJuVFlRbUFqU2dvaFJLRndO?=
- =?utf-8?B?cC9NOUlEVW9JbnYwaExvQ0NCdVVlK2pFeXFsUTRZaCs0bXpQQ0Z4cXpEY2ZB?=
- =?utf-8?B?dlR0aTk4VVE0bDd1K0t4cWxlcVArSzhIc3VsTVJnMWV6L2F6aDVpeDFBNVVP?=
- =?utf-8?B?R3RRTzVIaXhCeGhWcFVSSUZpVTRtSWVTQURCanozUjlmWW9IdlIrdHFVY3Zz?=
- =?utf-8?B?UTlKaFdPWkF6a2Y2QlRPbi9pZWorRERNZWx2WEZuMFhuQlBOekZ5dz09?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 546abbae-89c1-4ea5-0ef1-08df51628744
-X-MS-Exchange-CrossTenant-AuthSource: LV8SPRMB0063.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 17:26:12.9864 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: mjy9V4wfh4cpKTO6c0b6qqTPAQKU+kS9M49GnqflKd9TRkwsNEgkZIZLK1/oOeWrXrzeWqV6Pz7doVFxSa9Gyg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB7818
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -134,603 +53,301 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-14.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	HTML_MESSAGE,INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,HK_RANDOM_FROM,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---------------lvu2FG1dV8mKzAgT4rjlKHUv
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Philipp reports the current usage of overwriting the dma-fence timestamp
+from the free_job worker is racy and unsafe due missing memory ordering
+and especially with drivers which use own unordered submit workqueue for
+the scheduler. Consider also that the timestamp field is the union in the
+dma-fence object.
 
-On 2026-12-03 03:52, Yaohan Li wrote:
-> destroy_event() wakes waiters on ev->wq, drops ev->lock, removes ev from
-> p->event_idr, and schedules ev for RCU freeing.  If a waiter is already
-> runnable when wake_up_all() runs, autoremove_wake_function() leaves it on
-> ev->wq, and free_waiters() later skips remove_wait_queue() because
-> waiter->event was cleared to NULL.
->
-> That became reachable once commit 5273e82c5f47 ("drm/amdkfd: Improve
-> concurrency of event handling") switched event signaling from
-> p->event_mutex to RCU lookup plus ev->lock, and commit 34d292d57973
-> ("drm/amdkfd: Asynchronously free events") replaced synchronize_rcu() in
-> destroy_event() with kfree_rcu().  During that RCU grace period, a reader
-> that looked up ev before idr_remove() can still enter set_event() and
-> walk freed waiters on ev->wq.  While kfd_set_event() and
-> kfd_reset_event() check ev->type under ev->lock,
-> set_event_from_interrupt() checks event_can_be_gpu_signaled() and
-> acknowledges the interrupt slot outside ev->lock, and the non-signal RCU
-> event paths only check ev->type before taking ev->lock.
->
-> Introduce an internal KFD_EVENT_TYPE_INVALID state (rejected by
-> kfd_event_create()) and set ev->type to KFD_EVENT_TYPE_INVALID under
-> ev->lock in destroy_event(), keeping the previous type for
-> p->signal_event_count accounting.  Re-check ev->type inside ev->lock
-> across the RCU signaling paths so torn-down events are ignored before
-> acknowledging signals, updating exception data, clearing send_signal, or
-> calling set_event().
->
-> Fixes: 5273e82c5f47 ("drm/amdkfd: Improve concurrency of event handling")
-> Fixes: 34d292d57973 ("drm/amdkfd: Asynchronously free events")
-> Suggested-by: Felix Kuehling<felix.kuehling@amd.com>
-> Cc:stable@vger.kernel.org
-> Signed-off-by: Yaohan Li<shunsheng1218@gmail.com>
-> ---
-> Changes in v2:
-> - Implement Felix Kuehling's suggested KFD_EVENT_TYPE_INVALID approach under
->    ev->lock instead of unlinking wait-queue entries in destroy_event().
-> - Save the original ev->type before invalidation so signal_event_count is
->    still decremented for SIGNAL and DEBUG events, and reject
->    KFD_EVENT_TYPE_INVALID in kfd_event_create().
-> - Move the type check and acknowledge_signal() inside ev->lock in
->    set_event_from_interrupt(), and re-check ev->type under ev->lock across
->    lookup_events_by_type_and_signal(), kfd_signal_vm_fault_event(),
->    kfd_signal_reset_event(), kfd_signal_poison_consumed_event(), and
->    kfd_signal_process_terminate_event().
-> - Update Fixes: from 74e4071665da to 5273e82c5f47 and 34d292d57973.
-> - v1:https://lore.kernel.org/r/20261117145406.1092636-1-shunsheng1218@gmail.com/
->
-> I don't have AMD GPU hardware available, so I tested this in QEMU (x86_64,
-> KASAN + PROVE_LOCKING) using a test module that links the real kfd_events.c
-> with stubbed KFD process/GPUVM helpers and simulated
-> kfd_signal_event_interrupt() calls.  Unmodified kfd_events.c hits KASAN
-> slab-use-after-free in set_event(); with this patch applied, all 8 RCU
-> signaling paths, reused-ID slot/waitqueue checks, SIGTERM handling, and
-> signal_event_count checks pass with 0 KASAN or lockdep warnings.  Also
-> build-tested amdkfd with W=1 on x86_64 and arm64 (0 warnings).
->
-> AI assistance: Claude and Gemini helped check the RCU signaling paths, put
-> together the QEMU test harness, and draft the v2 changelog.  I reviewed the
-> locking, event accounting, test results, and final patch myself.
->
->   drivers/gpu/drm/amd/amdkfd/kfd_events.c | 87 ++++++++++++++++---------
->   drivers/gpu/drm/amd/amdkfd/kfd_events.h |  3 +
->   2 files changed, 58 insertions(+), 32 deletions(-)
->
-> diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_events.c b/drivers/gpu/drm/amd/amdkfd/kfd_events.c
-> index 6e32a892d56f0..a0a24db5c526b 100644
-> --- a/drivers/gpu/drm/amd/amdkfd/kfd_events.c
-> +++ b/drivers/gpu/drm/amd/amdkfd/kfd_events.c
-> @@ -220,16 +220,19 @@ int kfd_event_init_process(struct kfd_process *p)
->   static void destroy_event(struct kfd_process *p, struct kfd_event *ev)
->   {
->   	struct kfd_event_waiter *waiter;
-> +	int type;
->   
->   	/* Wake up pending waiters. They will return failure */
->   	spin_lock(&ev->lock);
-> +	type = ev->type;
-> +	WRITE_ONCE(ev->type, KFD_EVENT_TYPE_INVALID);
->   	list_for_each_entry(waiter, &ev->wq.head, wait.entry)
->   		WRITE_ONCE(waiter->event, NULL);
->   	wake_up_all(&ev->wq);
->   	spin_unlock(&ev->lock);
->   
-> -	if (ev->type == KFD_EVENT_TYPE_SIGNAL ||
-> -	    ev->type == KFD_EVENT_TYPE_DEBUG)
-> +	if (type == KFD_EVENT_TYPE_SIGNAL ||
-> +	    type == KFD_EVENT_TYPE_DEBUG)
->   		p->signal_event_count--;
->   
->   	idr_remove(&p->event_idr, ev->event_id);
-> @@ -339,8 +342,12 @@ int kfd_event_create(struct file *devkfd, struct kfd_process *p,
->   		     uint64_t *event_page_offset, uint32_t *event_slot_index)
->   {
->   	int ret = 0;
-> -	struct kfd_event *ev = kzalloc_obj(*ev);
-> +	struct kfd_event *ev;
-> +
-> +	if ((int)event_type == KFD_EVENT_TYPE_INVALID)
-> +		return -EINVAL;
->   
-> +	ev = kzalloc_obj(*ev);
->   	if (!ev)
->   		return -ENOMEM;
->   
-> @@ -671,12 +678,15 @@ static void acknowledge_signal(struct kfd_process *p, struct kfd_event *ev)
->   static void set_event_from_interrupt(struct kfd_process *p,
->   					struct kfd_event *ev)
->   {
-> -	if (ev && event_can_be_gpu_signaled(ev)) {
-> +	if (!ev)
-> +		return;
-> +
-> +	spin_lock(&ev->lock);
-> +	if (event_can_be_gpu_signaled(ev)) {
->   		acknowledge_signal(p, ev);
-> -		spin_lock(&ev->lock);
->   		set_event(ev);
-> -		spin_unlock(&ev->lock);
->   	}
-> +	spin_unlock(&ev->lock);
->   }
->   
->   void kfd_signal_event_interrupt(u32 pasid, uint32_t partial_id,
-> @@ -1033,15 +1043,17 @@ static void lookup_events_by_type_and_signal(struct kfd_process *p,
->   
->   	id = KFD_FIRST_NONSIGNAL_EVENT_ID;
->   	idr_for_each_entry_continue(&p->event_idr, ev, id)
-> -		if (ev->type == type) {
-> -			send_signal = false;
-> -			dev_dbg(kfd_device,
-> +		if (READ_ONCE(ev->type) == type) {
-> +			spin_lock(&ev->lock);
-> +			if (ev->type == type) {
+On top of these serious issues, there is also a smaller problem where the
+said race can cause GPU time overaccounting.
 
-I see this pattern repeated many times below:
+Lets try and solve all issues in one swoop by stopping messing with
+dma-fence internals and just track what we want in our own derived fence
+object.
 
-* check type with READ_ONCE
-* lock event
-* re-check type
-* ...
-* unlock event
+We care about fence submit and finish times and by adding a dedicated
+lock to manage them we can safely access both and adjust the former
+without any races, and without needing to overwrite the internal dma-fence
+timestamp field.
 
-I think this combined lock and type check should be factored into a 
-helper to avoid code duplication, excessive nesting, and make easier to 
-ensure correctness in future changes:
-
-static int spin_lock_event_type(struct kfd_event *ev, int type) {
-	if (READ_ONCE(ev->type) != type)
-		return -EINVAL;
-	spin_lock(&ev->lock);
-	if (ev->type != type) {
-		spin_unlock(&ev->lock);
-		return -EINVAL;
-	}
-	return 0;
-}
-
-Then you can use it like this
-
-	if (!spin_lock_event_type(ev, type)) {
-		...
-		spin_unlock(&ev->lock);
-	}
-
-Regards,
-   Felix
-
-
-> +				send_signal = false;
-> +				dev_dbg(kfd_device,
->   					"Event found: id %X type %d",
->   					ev->event_id, ev->type);
-> -			spin_lock(&ev->lock);
-> -			set_event(ev);
-> -			if (ev->type == KFD_EVENT_TYPE_MEMORY && ev_data)
-> -				ev->memory_exception_data = *ev_data;
-> +				set_event(ev);
-> +				if (ev->type == KFD_EVENT_TYPE_MEMORY && ev_data)
-> +					ev->memory_exception_data = *ev_data;
-> +			}
->   			spin_unlock(&ev->lock);
->   		}
->   
-> @@ -1145,11 +1157,13 @@ void kfd_signal_vm_fault_event(struct kfd_process_device *pdd,
->   
->   	id = KFD_FIRST_NONSIGNAL_EVENT_ID;
->   	idr_for_each_entry_continue(&p->event_idr, ev, id)
-> -		if (ev->type == KFD_EVENT_TYPE_MEMORY) {
-> +		if (READ_ONCE(ev->type) == KFD_EVENT_TYPE_MEMORY) {
->   			spin_lock(&ev->lock);
-> -			ev->memory_exception_data = data ? *data :
-> +			if (ev->type == KFD_EVENT_TYPE_MEMORY) {
-> +				ev->memory_exception_data = data ? *data :
->   							memory_exception_data;
-> -			set_event(ev);
-> +				set_event(ev);
-> +			}
->   			spin_unlock(&ev->lock);
->   		}
->   
-> @@ -1218,19 +1232,23 @@ void kfd_signal_reset_event(struct kfd_node *dev)
->   
->   		id = KFD_FIRST_NONSIGNAL_EVENT_ID;
->   		idr_for_each_entry_continue(&p->event_idr, ev, id) {
-> -			if (ev->type == KFD_EVENT_TYPE_HW_EXCEPTION) {
-> +			if (READ_ONCE(ev->type) == KFD_EVENT_TYPE_HW_EXCEPTION) {
->   				spin_lock(&ev->lock);
-> -				ev->hw_exception_data = hw_exception_data;
-> -				ev->hw_exception_data.gpu_id = user_gpu_id;
-> -				set_event(ev);
-> +				if (ev->type == KFD_EVENT_TYPE_HW_EXCEPTION) {
-> +					ev->hw_exception_data = hw_exception_data;
-> +					ev->hw_exception_data.gpu_id = user_gpu_id;
-> +					set_event(ev);
-> +				}
->   				spin_unlock(&ev->lock);
->   			}
-> -			if (ev->type == KFD_EVENT_TYPE_MEMORY &&
-> +			if (READ_ONCE(ev->type) == KFD_EVENT_TYPE_MEMORY &&
->   			    reset_cause == KFD_HW_EXCEPTION_ECC) {
->   				spin_lock(&ev->lock);
-> -				ev->memory_exception_data = memory_exception_data;
-> -				ev->memory_exception_data.gpu_id = user_gpu_id;
-> -				set_event(ev);
-> +				if (ev->type == KFD_EVENT_TYPE_MEMORY) {
-> +					ev->memory_exception_data = memory_exception_data;
-> +					ev->memory_exception_data.gpu_id = user_gpu_id;
-> +					set_event(ev);
-> +				}
->   				spin_unlock(&ev->lock);
->   			}
->   		}
-> @@ -1339,17 +1357,21 @@ void kfd_signal_poison_consumed_event(struct kfd_node *dev, u32 pasid)
->   	rcu_read_lock();
->   
->   	idr_for_each_entry_continue(&p->event_idr, ev, id) {
-> -		if (ev->type == KFD_EVENT_TYPE_HW_EXCEPTION) {
-> +		if (READ_ONCE(ev->type) == KFD_EVENT_TYPE_HW_EXCEPTION) {
->   			spin_lock(&ev->lock);
-> -			ev->hw_exception_data = hw_exception_data;
-> -			set_event(ev);
-> +			if (ev->type == KFD_EVENT_TYPE_HW_EXCEPTION) {
-> +				ev->hw_exception_data = hw_exception_data;
-> +				set_event(ev);
-> +			}
->   			spin_unlock(&ev->lock);
->   		}
->   
-> -		if (ev->type == KFD_EVENT_TYPE_MEMORY) {
-> +		if (READ_ONCE(ev->type) == KFD_EVENT_TYPE_MEMORY) {
->   			spin_lock(&ev->lock);
-> -			ev->memory_exception_data = memory_exception_data;
-> -			set_event(ev);
-> +			if (ev->type == KFD_EVENT_TYPE_MEMORY) {
-> +				ev->memory_exception_data = memory_exception_data;
-> +				set_event(ev);
-> +			}
->   			spin_unlock(&ev->lock);
->   		}
->   	}
-> @@ -1377,9 +1399,10 @@ void kfd_signal_process_terminate_event(struct kfd_process *p)
->   	/* iterate from id 1 for KFD_EVENT_TYPE_SIGNAL events */
->   	id = 1;
->   	idr_for_each_entry_continue(&p->event_idr, ev, id)
-> -		if (ev->type == KFD_EVENT_TYPE_SIGNAL) {
-> +		if (READ_ONCE(ev->type) == KFD_EVENT_TYPE_SIGNAL) {
->   			spin_lock(&ev->lock);
-> -			set_event(ev);
-> +			if (ev->type == KFD_EVENT_TYPE_SIGNAL)
-> +				set_event(ev);
->   			spin_unlock(&ev->lock);
->   		}
->   
-> diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_events.h b/drivers/gpu/drm/amd/amdkfd/kfd_events.h
-> index 827a2c7d7721b..6ea9a47827455 100644
-> --- a/drivers/gpu/drm/amd/amdkfd/kfd_events.h
-> +++ b/drivers/gpu/drm/amd/amdkfd/kfd_events.h
-> @@ -80,6 +80,9 @@ struct kfd_event {
->   #define KFD_EVENT_TYPE_DEBUG 5
->   #define KFD_EVENT_TYPE_MEMORY 8
->   
-> +/* Internal state for events being torn down */
-> +#define KFD_EVENT_TYPE_INVALID (-1)
-> +
->   extern void kfd_signal_event_interrupt(u32 pasid, uint32_t partial_id,
->   				       uint32_t valid_id_bits,
->   				       bool signal_mailbox_updated);
---------------lvu2FG1dV8mKzAgT4rjlKHUv
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-
-<!DOCTYPE html><html><head>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  </head>
-  <body>
-    <div class="moz-cite-prefix">On 2026-12-03 03:52, Yaohan Li wrote:<br>
-    </div>
-    <blockquote type="cite" cite="mid:20261203085236.2391950-1-shunsheng1218@gmail.com">
-      <pre wrap="" class="moz-quote-pre">destroy_event() wakes waiters on ev-&gt;wq, drops ev-&gt;lock, removes ev from
-p-&gt;event_idr, and schedules ev for RCU freeing.  If a waiter is already
-runnable when wake_up_all() runs, autoremove_wake_function() leaves it on
-ev-&gt;wq, and free_waiters() later skips remove_wait_queue() because
-waiter-&gt;event was cleared to NULL.
-
-That became reachable once commit 5273e82c5f47 (&quot;drm/amdkfd: Improve
-concurrency of event handling&quot;) switched event signaling from
-p-&gt;event_mutex to RCU lookup plus ev-&gt;lock, and commit 34d292d57973
-(&quot;drm/amdkfd: Asynchronously free events&quot;) replaced synchronize_rcu() in
-destroy_event() with kfree_rcu().  During that RCU grace period, a reader
-that looked up ev before idr_remove() can still enter set_event() and
-walk freed waiters on ev-&gt;wq.  While kfd_set_event() and
-kfd_reset_event() check ev-&gt;type under ev-&gt;lock,
-set_event_from_interrupt() checks event_can_be_gpu_signaled() and
-acknowledges the interrupt slot outside ev-&gt;lock, and the non-signal RCU
-event paths only check ev-&gt;type before taking ev-&gt;lock.
-
-Introduce an internal KFD_EVENT_TYPE_INVALID state (rejected by
-kfd_event_create()) and set ev-&gt;type to KFD_EVENT_TYPE_INVALID under
-ev-&gt;lock in destroy_event(), keeping the previous type for
-p-&gt;signal_event_count accounting.  Re-check ev-&gt;type inside ev-&gt;lock
-across the RCU signaling paths so torn-down events are ignored before
-acknowledging signals, updating exception data, clearing send_signal, or
-calling set_event().
-
-Fixes: 5273e82c5f47 (&quot;drm/amdkfd: Improve concurrency of event handling&quot;)
-Fixes: 34d292d57973 (&quot;drm/amdkfd: Asynchronously free events&quot;)
-Suggested-by: Felix Kuehling <a class="moz-txt-link-rfc2396E" href="mailto:felix.kuehling@amd.com">&lt;felix.kuehling@amd.com&gt;</a>
-Cc: <a class="moz-txt-link-abbreviated" href="mailto:stable@vger.kernel.org">stable@vger.kernel.org</a>
-Signed-off-by: Yaohan Li <a class="moz-txt-link-rfc2396E" href="mailto:shunsheng1218@gmail.com">&lt;shunsheng1218@gmail.com&gt;</a>
+Signed-off-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+References: https://lore.kernel.org/dri-devel/20261119131830.2535266-2-phasta@kernel.org/
+References: https://lore.kernel.org/dri-devel/20261117094324.8256-1-tvrtko.ursulin@igalia.com/
+Cc: Christian König <christian.koenig@amd.com>
+Cc: Danilo Krummrich <dakr@kernel.org>
+Cc: Matthew Brost <matthew.brost@intel.com>
+Cc: Philipp Stanner <phasta@kernel.org>
+Cc: amd-gfx@lists.freedesktop.org
 ---
-Changes in v2:
-- Implement Felix Kuehling's suggested KFD_EVENT_TYPE_INVALID approach under
-  ev-&gt;lock instead of unlinking wait-queue entries in destroy_event().
-- Save the original ev-&gt;type before invalidation so signal_event_count is
-  still decremented for SIGNAL and DEBUG events, and reject
-  KFD_EVENT_TYPE_INVALID in kfd_event_create().
-- Move the type check and acknowledge_signal() inside ev-&gt;lock in
-  set_event_from_interrupt(), and re-check ev-&gt;type under ev-&gt;lock across
-  lookup_events_by_type_and_signal(), kfd_signal_vm_fault_event(),
-  kfd_signal_reset_event(), kfd_signal_poison_consumed_event(), and
-  kfd_signal_process_terminate_event().
-- Update Fixes: from 74e4071665da to 5273e82c5f47 and 34d292d57973.
-- v1: <a class="moz-txt-link-freetext" href="https://lore.kernel.org/r/20261117145406.1092636-1-shunsheng1218@gmail.com/">https://lore.kernel.org/r/20261117145406.1092636-1-shunsheng1218@gmail.com/</a>
+v2:
+ * Fix kerneldoc copy and paste.
+ * Grab timestamps after obtaing locks.
+ * Prevent negative job durations on canceled/timedout jobs.
 
-I don't have AMD GPU hardware available, so I tested this in QEMU (x86_64,
-KASAN + PROVE_LOCKING) using a test module that links the real kfd_events.c
-with stubbed KFD process/GPUVM helpers and simulated
-kfd_signal_event_interrupt() calls.  Unmodified kfd_events.c hits KASAN
-slab-use-after-free in set_event(); with this patch applied, all 8 RCU
-signaling paths, reused-ID slot/waitqueue checks, SIGTERM handling, and
-signal_event_count checks pass with 0 KASAN or lockdep warnings.  Also
-build-tested amdkfd with W=1 on x86_64 and arm64 (0 warnings).
+v3:
+ * Do not miss timestamp adjustment when multiple jobs complete.
 
-AI assistance: Claude and Gemini helped check the RCU signaling paths, put
-together the QEMU test harness, and draft the v2 changelog.  I reviewed the
-locking, event accounting, test results, and final patch myself.
+v4:
+ * Rebase for upstream changes.
+ * More consolidate advance timestamp helper with a better kerneldoc.
+---
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c    | 15 ++++----
+ drivers/gpu/drm/scheduler/sched_entity.c   |  6 ++--
+ drivers/gpu/drm/scheduler/sched_fence.c    | 21 +++++++++--
+ drivers/gpu/drm/scheduler/sched_internal.h | 41 ++++++++++++++++++++++
+ drivers/gpu/drm/scheduler/sched_main.c     | 19 ++--------
+ include/drm/gpu_scheduler.h                | 39 ++++++++++++++++++++
+ 6 files changed, 113 insertions(+), 28 deletions(-)
 
- drivers/gpu/drm/amd/amdkfd/kfd_events.c | 87 ++++++++++++++++---------
- drivers/gpu/drm/amd/amdkfd/kfd_events.h |  3 +
- 2 files changed, 58 insertions(+), 32 deletions(-)
-
-diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_events.c b/drivers/gpu/drm/amd/amdkfd/kfd_events.c
-index 6e32a892d56f0..a0a24db5c526b 100644
---- a/drivers/gpu/drm/amd/amdkfd/kfd_events.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_events.c
-@@ -220,16 +220,19 @@ int kfd_event_init_process(struct kfd_process *p)
- static void destroy_event(struct kfd_process *p, struct kfd_event *ev)
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c
+index 415f23aa08a0..1a6985283acc 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c
+@@ -171,21 +171,20 @@ static unsigned int amdgpu_ctx_get_hw_prio(struct amdgpu_ctx *ctx, u32 hw_ip)
+ static ktime_t amdgpu_ctx_fence_time(struct dma_fence *fence)
  {
- 	struct kfd_event_waiter *waiter;
-+	int type;
+ 	struct drm_sched_fence *s_fence;
++	ktime_t start, end;
  
- 	/* Wake up pending waiters. They will return failure */
- 	spin_lock(&amp;ev-&gt;lock);
-+	type = ev-&gt;type;
-+	WRITE_ONCE(ev-&gt;type, KFD_EVENT_TYPE_INVALID);
- 	list_for_each_entry(waiter, &amp;ev-&gt;wq.head, wait.entry)
- 		WRITE_ONCE(waiter-&gt;event, NULL);
- 	wake_up_all(&amp;ev-&gt;wq);
- 	spin_unlock(&amp;ev-&gt;lock);
+ 	if (!fence)
+ 		return ns_to_ktime(0);
  
--	if (ev-&gt;type == KFD_EVENT_TYPE_SIGNAL ||
--	    ev-&gt;type == KFD_EVENT_TYPE_DEBUG)
-+	if (type == KFD_EVENT_TYPE_SIGNAL ||
-+	    type == KFD_EVENT_TYPE_DEBUG)
- 		p-&gt;signal_event_count--;
- 
- 	idr_remove(&amp;p-&gt;event_idr, ev-&gt;event_id);
-@@ -339,8 +342,12 @@ int kfd_event_create(struct file *devkfd, struct kfd_process *p,
- 		     uint64_t *event_page_offset, uint32_t *event_slot_index)
- {
- 	int ret = 0;
--	struct kfd_event *ev = kzalloc_obj(*ev);
-+	struct kfd_event *ev;
+-	/* When the fence is not even scheduled it can't have spend time */
+ 	s_fence = to_drm_sched_fence(fence);
+-	if (!test_bit_acquire(DMA_FENCE_FLAG_TIMESTAMP_BIT, &s_fence->scheduled.flags))
+-		return ns_to_ktime(0);
++	drm_sched_fence_get_times(s_fence, &start, &end);
 +
-+	if ((int)event_type == KFD_EVENT_TYPE_INVALID)
-+		return -EINVAL;
++	/* When the fence is not even scheduled it can't have spend time */
++	if (!start)
++		return start;
  
-+	ev = kzalloc_obj(*ev);
- 	if (!ev)
- 		return -ENOMEM;
- 
-@@ -671,12 +678,15 @@ static void acknowledge_signal(struct kfd_process *p, struct kfd_event *ev)
- static void set_event_from_interrupt(struct kfd_process *p,
- 					struct kfd_event *ev)
- {
--	if (ev &amp;&amp; event_can_be_gpu_signaled(ev)) {
-+	if (!ev)
-+		return;
-+
-+	spin_lock(&amp;ev-&gt;lock);
-+	if (event_can_be_gpu_signaled(ev)) {
- 		acknowledge_signal(p, ev);
--		spin_lock(&amp;ev-&gt;lock);
- 		set_event(ev);
--		spin_unlock(&amp;ev-&gt;lock);
- 	}
-+	spin_unlock(&amp;ev-&gt;lock);
+ 	/* When it is still running account how much already spend */
+-	if (!test_bit_acquire(DMA_FENCE_FLAG_TIMESTAMP_BIT, &s_fence->finished.flags))
+-		return ktime_sub(ktime_get(), s_fence->scheduled.timestamp);
+-
+-	return ktime_sub(s_fence->finished.timestamp,
+-			 s_fence->scheduled.timestamp);
++	return ktime_sub(end ?: ktime_get(), start);
  }
  
- void kfd_signal_event_interrupt(u32 pasid, uint32_t partial_id,
-@@ -1033,15 +1043,17 @@ static void lookup_events_by_type_and_signal(struct kfd_process *p,
+ static ktime_t amdgpu_ctx_entity_time(struct amdgpu_ctx *ctx,
+diff --git a/drivers/gpu/drm/scheduler/sched_entity.c b/drivers/gpu/drm/scheduler/sched_entity.c
+index bc5141c85fbc..fd59844cb989 100644
+--- a/drivers/gpu/drm/scheduler/sched_entity.c
++++ b/drivers/gpu/drm/scheduler/sched_entity.c
+@@ -78,8 +78,10 @@ ktime_t drm_sched_entity_stats_job_add_gpu_time(struct drm_sched_job *job)
+ 	struct drm_sched_fence *s_fence = job->s_fence;
+ 	ktime_t start, end, duration;
  
- 	id = KFD_FIRST_NONSIGNAL_EVENT_ID;
- 	idr_for_each_entry_continue(&amp;p-&gt;event_idr, ev, id)
--		if (ev-&gt;type == type) {
--			send_signal = false;
--			dev_dbg(kfd_device,
-+		if (READ_ONCE(ev-&gt;type) == type) {
-+			spin_lock(&amp;ev-&gt;lock);
-+			if (ev-&gt;type == type) {</pre>
-    </blockquote>
-    <p>I see this pattern repeated many times below:</p>
-    <p>* check type with READ_ONCE<br>
-      * lock event<br>
-      * re-check type<br>
-      * ...<br>
-      * unlock event</p>
-    <p>I think this combined lock and type check should be factored into
-      a helper to avoid code duplication, excessive nesting, and make
-      easier to ensure correctness in future changes:</p>
-    <pre>static int spin_lock_event_type(struct kfd_event *ev, int type) {
-	if (READ_ONCE(ev-&gt;type) != type)
-		return -EINVAL;
-	spin_lock(&amp;ev-&gt;lock);
-	if (ev-&gt;type != type) {
-		spin_unlock(&amp;ev-&gt;lock);
-		return -EINVAL;
-	}
-	return 0;
-}
-</pre>
-    <p>Then you can use it like this</p>
-    <pre>	if (!spin_lock_event_type(ev, type)) {
-		...
-		spin_unlock(&amp;ev-&gt;lock);
-	}
-</pre>
-    Regards,<br>
-    &nbsp; Felix
-    <p><br>
-    </p>
-    <blockquote type="cite" cite="mid:20261203085236.2391950-1-shunsheng1218@gmail.com">
-      <pre wrap="" class="moz-quote-pre">
-+				send_signal = false;
-+				dev_dbg(kfd_device,
- 					&quot;Event found: id %X type %d&quot;,
- 					ev-&gt;event_id, ev-&gt;type);
--			spin_lock(&amp;ev-&gt;lock);
--			set_event(ev);
--			if (ev-&gt;type == KFD_EVENT_TYPE_MEMORY &amp;&amp; ev_data)
--				ev-&gt;memory_exception_data = *ev_data;
-+				set_event(ev);
-+				if (ev-&gt;type == KFD_EVENT_TYPE_MEMORY &amp;&amp; ev_data)
-+					ev-&gt;memory_exception_data = *ev_data;
-+			}
- 			spin_unlock(&amp;ev-&gt;lock);
- 		}
- 
-@@ -1145,11 +1157,13 @@ void kfd_signal_vm_fault_event(struct kfd_process_device *pdd,
- 
- 	id = KFD_FIRST_NONSIGNAL_EVENT_ID;
- 	idr_for_each_entry_continue(&amp;p-&gt;event_idr, ev, id)
--		if (ev-&gt;type == KFD_EVENT_TYPE_MEMORY) {
-+		if (READ_ONCE(ev-&gt;type) == KFD_EVENT_TYPE_MEMORY) {
- 			spin_lock(&amp;ev-&gt;lock);
--			ev-&gt;memory_exception_data = data ? *data :
-+			if (ev-&gt;type == KFD_EVENT_TYPE_MEMORY) {
-+				ev-&gt;memory_exception_data = data ? *data :
- 							memory_exception_data;
--			set_event(ev);
-+				set_event(ev);
-+			}
- 			spin_unlock(&amp;ev-&gt;lock);
- 		}
- 
-@@ -1218,19 +1232,23 @@ void kfd_signal_reset_event(struct kfd_node *dev)
- 
- 		id = KFD_FIRST_NONSIGNAL_EVENT_ID;
- 		idr_for_each_entry_continue(&amp;p-&gt;event_idr, ev, id) {
--			if (ev-&gt;type == KFD_EVENT_TYPE_HW_EXCEPTION) {
-+			if (READ_ONCE(ev-&gt;type) == KFD_EVENT_TYPE_HW_EXCEPTION) {
- 				spin_lock(&amp;ev-&gt;lock);
--				ev-&gt;hw_exception_data = hw_exception_data;
--				ev-&gt;hw_exception_data.gpu_id = user_gpu_id;
--				set_event(ev);
-+				if (ev-&gt;type == KFD_EVENT_TYPE_HW_EXCEPTION) {
-+					ev-&gt;hw_exception_data = hw_exception_data;
-+					ev-&gt;hw_exception_data.gpu_id = user_gpu_id;
-+					set_event(ev);
-+				}
- 				spin_unlock(&amp;ev-&gt;lock);
- 			}
--			if (ev-&gt;type == KFD_EVENT_TYPE_MEMORY &amp;&amp;
-+			if (READ_ONCE(ev-&gt;type) == KFD_EVENT_TYPE_MEMORY &amp;&amp;
- 			    reset_cause == KFD_HW_EXCEPTION_ECC) {
- 				spin_lock(&amp;ev-&gt;lock);
--				ev-&gt;memory_exception_data = memory_exception_data;
--				ev-&gt;memory_exception_data.gpu_id = user_gpu_id;
--				set_event(ev);
-+				if (ev-&gt;type == KFD_EVENT_TYPE_MEMORY) {
-+					ev-&gt;memory_exception_data = memory_exception_data;
-+					ev-&gt;memory_exception_data.gpu_id = user_gpu_id;
-+					set_event(ev);
-+				}
- 				spin_unlock(&amp;ev-&gt;lock);
- 			}
- 		}
-@@ -1339,17 +1357,21 @@ void kfd_signal_poison_consumed_event(struct kfd_node *dev, u32 pasid)
- 	rcu_read_lock();
- 
- 	idr_for_each_entry_continue(&amp;p-&gt;event_idr, ev, id) {
--		if (ev-&gt;type == KFD_EVENT_TYPE_HW_EXCEPTION) {
-+		if (READ_ONCE(ev-&gt;type) == KFD_EVENT_TYPE_HW_EXCEPTION) {
- 			spin_lock(&amp;ev-&gt;lock);
--			ev-&gt;hw_exception_data = hw_exception_data;
--			set_event(ev);
-+			if (ev-&gt;type == KFD_EVENT_TYPE_HW_EXCEPTION) {
-+				ev-&gt;hw_exception_data = hw_exception_data;
-+				set_event(ev);
-+			}
- 			spin_unlock(&amp;ev-&gt;lock);
- 		}
- 
--		if (ev-&gt;type == KFD_EVENT_TYPE_MEMORY) {
-+		if (READ_ONCE(ev-&gt;type) == KFD_EVENT_TYPE_MEMORY) {
- 			spin_lock(&amp;ev-&gt;lock);
--			ev-&gt;memory_exception_data = memory_exception_data;
--			set_event(ev);
-+			if (ev-&gt;type == KFD_EVENT_TYPE_MEMORY) {
-+				ev-&gt;memory_exception_data = memory_exception_data;
-+				set_event(ev);
-+			}
- 			spin_unlock(&amp;ev-&gt;lock);
- 		}
- 	}
-@@ -1377,9 +1399,10 @@ void kfd_signal_process_terminate_event(struct kfd_process *p)
- 	/* iterate from id 1 for KFD_EVENT_TYPE_SIGNAL events */
- 	id = 1;
- 	idr_for_each_entry_continue(&amp;p-&gt;event_idr, ev, id)
--		if (ev-&gt;type == KFD_EVENT_TYPE_SIGNAL) {
-+		if (READ_ONCE(ev-&gt;type) == KFD_EVENT_TYPE_SIGNAL) {
- 			spin_lock(&amp;ev-&gt;lock);
--			set_event(ev);
-+			if (ev-&gt;type == KFD_EVENT_TYPE_SIGNAL)
-+				set_event(ev);
- 			spin_unlock(&amp;ev-&gt;lock);
- 		}
- 
-diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_events.h b/drivers/gpu/drm/amd/amdkfd/kfd_events.h
-index 827a2c7d7721b..6ea9a47827455 100644
---- a/drivers/gpu/drm/amd/amdkfd/kfd_events.h
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_events.h
-@@ -80,6 +80,9 @@ struct kfd_event {
- #define KFD_EVENT_TYPE_DEBUG 5
- #define KFD_EVENT_TYPE_MEMORY 8
- 
-+/* Internal state for events being torn down */
-+#define KFD_EVENT_TYPE_INVALID (-1)
+-	start = dma_fence_timestamp(&s_fence->scheduled);
+-	end = dma_fence_timestamp(&s_fence->finished);
++	drm_sched_fence_get_times(s_fence, &start, &end);
++	if (WARN_ON_ONCE(!start || !end || ktime_after(start, end)))
++		return ns_to_ktime(0);
 +
- extern void kfd_signal_event_interrupt(u32 pasid, uint32_t partial_id,
- 				       uint32_t valid_id_bits,
- 				       bool signal_mailbox_updated);
-</pre>
-    </blockquote>
-  </body>
-</html>
+ 	duration = ktime_sub(end, start);
+ 
+ 	spin_lock(&stats->lock);
+diff --git a/drivers/gpu/drm/scheduler/sched_fence.c b/drivers/gpu/drm/scheduler/sched_fence.c
+index 9f938f5a7e55..181790ebf369 100644
+--- a/drivers/gpu/drm/scheduler/sched_fence.c
++++ b/drivers/gpu/drm/scheduler/sched_fence.c
+@@ -65,6 +65,8 @@ static void drm_sched_fence_set_parent(struct drm_sched_fence *s_fence,
+ void drm_sched_fence_scheduled(struct drm_sched_fence *fence,
+ 			       struct dma_fence *parent)
+ {
++	ktime_t now;
++
+ 	/* Set the parent before signaling the scheduled fence, such that,
+ 	 * any waiter expecting the parent to be filled after the job has
+ 	 * been scheduled (which is the case for drivers delegating waits
+@@ -74,14 +76,28 @@ void drm_sched_fence_scheduled(struct drm_sched_fence *fence,
+ 	if (!IS_ERR_OR_NULL(parent))
+ 		drm_sched_fence_set_parent(fence, parent);
+ 
+-	dma_fence_signal(&fence->scheduled);
++	spin_lock_irq(&fence->ts_lock);
++	now = ktime_get();
++	fence->start_ts = now;
++	spin_unlock_irq(&fence->ts_lock);
++
++	dma_fence_signal_timestamp(&fence->scheduled, now);
+ }
+ 
+ void drm_sched_fence_finished(struct drm_sched_fence *fence, int result)
+ {
++	unsigned long flags;
++	ktime_t now;
++
+ 	if (result)
+ 		dma_fence_set_error(&fence->finished, result);
+-	dma_fence_signal(&fence->finished);
++
++	spin_lock_irqsave(&fence->ts_lock, flags);
++	now = ktime_get();
++	fence->finished_ts = now;
++	spin_unlock_irqrestore(&fence->ts_lock, flags);
++
++	dma_fence_signal_timestamp(&fence->finished, now);
+ }
+ 
+ static const char *drm_sched_fence_get_driver_name(struct dma_fence *fence)
+@@ -217,6 +233,7 @@ struct drm_sched_fence *drm_sched_fence_alloc(void *owner,
+ 	fence->owner = owner;
+ 	fence->drm_client_id = drm_client_id;
+ 	spin_lock_init(&fence->lock);
++	spin_lock_init(&fence->ts_lock);
+ 
+ 	return fence;
+ }
+diff --git a/drivers/gpu/drm/scheduler/sched_internal.h b/drivers/gpu/drm/scheduler/sched_internal.h
+index 32d3ddb820be..c9d328920d42 100644
+--- a/drivers/gpu/drm/scheduler/sched_internal.h
++++ b/drivers/gpu/drm/scheduler/sched_internal.h
+@@ -67,6 +67,47 @@ void drm_sched_fence_scheduled(struct drm_sched_fence *fence,
+ 			       struct dma_fence *parent);
+ void drm_sched_fence_finished(struct drm_sched_fence *fence, int result);
+ 
++/**
++ * drm_sched_fence_advance_start_time - Advance a scheduler fence start time
++ * @next: scheduler fence whose start time is to be advanced
++ * @prev: completed scheduler fence which preceded @next on the same timeline
++ *
++ * The start time of a job is recorded when it is handed to the backend, which
++ * with pipelined submission can be before it actually starts executing on the
++ * hardware, since the backend defines the queue depth. Jobs on a timeline run
++ * in order so the earliest @next can have started is when @prev finished. When
++ * @prev is retired, this will move @next's start time forward to @prev's finish
++ * time so that only the time actually spent on the hardware is accounted.
++ *
++ * The start timestamp is only changed if:
++ *
++ * - @next has been scheduled - otherwise there is nothing to adjust since the
++ *   start timestap is yet to be recorded.
++ *
++ * - @prev finished after @next's current start so we can never pull the start
++ *   earlier to what it already was.
++ *
++ * - @prev did not finish after @next, for example if finished timestamp has
++ *   been recorded out of order due run_job() failing.
++ *
++ * As we lock both fences these rules guarantees start_ts is always before or
++ * equal to finished_ts.
++ */
++static inline void
++drm_sched_fence_advance_start_time(struct drm_sched_fence *next,
++				   struct drm_sched_fence *prev)
++{
++	spin_lock_irq(&prev->ts_lock);
++	spin_lock_nested(&next->ts_lock, SINGLE_DEPTH_NESTING); /* Timeline order */
++	if (next->start_ts &&
++	    ktime_after(prev->finished_ts, next->start_ts) &&
++	    (!next->finished_ts ||
++	     !ktime_after(prev->finished_ts, next->finished_ts)))
++		next->start_ts = prev->finished_ts;
++	spin_unlock(&next->ts_lock);
++	spin_unlock_irq(&prev->ts_lock);
++}
++
+ /**
+  * drm_sched_entity_queue_pop - Low level helper for popping queued jobs
+  *
+diff --git a/drivers/gpu/drm/scheduler/sched_main.c b/drivers/gpu/drm/scheduler/sched_main.c
+index dfd7d4702f0b..8025f5abb855 100644
+--- a/drivers/gpu/drm/scheduler/sched_main.c
++++ b/drivers/gpu/drm/scheduler/sched_main.c
+@@ -952,22 +952,9 @@ drm_sched_get_finished_job(struct drm_gpu_scheduler *sched)
+ 		next = list_first_entry_or_null(&sched->pending_list,
+ 						typeof(*next), list);
+ 		if (next) {
+-			/* Make the scheduled timestamp more accurate.
+-			 *
+-			 * TODO:
+-			 * Stop overwriting a fence's timestamp.
+-			 *
+-			 * test_bit_acquire() ensures ordering so that only
+-			 * timestamps that are actually present already get
+-			 * overwritten (timestamp is a union).
+-			 *
+-			 * The counter-part of the barrier is located in
+-			 * dma_fence_signal_timestamp_locked().
+-			 */
+-			if (test_bit_acquire(DMA_FENCE_FLAG_TIMESTAMP_BIT,
+-				     &next->s_fence->scheduled.flags))
+-				next->s_fence->scheduled.timestamp =
+-					dma_fence_timestamp(&job->s_fence->finished);
++			/* make the scheduled timestamp more accurate */
++			drm_sched_fence_advance_start_time(next->s_fence,
++							   job->s_fence);
+ 
+ 			/* start TO timer for next job */
+ 			drm_sched_start_timeout(sched);
+diff --git a/include/drm/gpu_scheduler.h b/include/drm/gpu_scheduler.h
+index 748a93f5a0a4..8fbe527feced 100644
+--- a/include/drm/gpu_scheduler.h
++++ b/include/drm/gpu_scheduler.h
+@@ -308,6 +308,25 @@ struct drm_sched_fence {
+          */
+ 	struct dma_fence		finished;
+ 
++	/**
++	 * @ts_lock: Lock used for @start_ts and @finished_ts.
++	 */
++	spinlock_t			ts_lock;
++
++	/**
++	 * @start_ts: ktime of fence GPU execution start or 0 is not started.
++	 *
++	 * Must be accessed via helpers.
++	 */
++	ktime_t				start_ts;
++
++	/**
++	 * @finished_ts: ktime of fence GPU execution end or 0 if not finished.
++	 *
++	 * Must be accessed via helpers.
++	 */
++	ktime_t				finished_ts;
++
+ 	/**
+ 	 * @deadline: deadline set on &drm_sched_fence.finished which
+ 	 * potentially needs to be propagated to &drm_sched_fence.parent
+@@ -344,6 +363,26 @@ struct drm_sched_fence {
+ 
+ struct drm_sched_fence *to_drm_sched_fence(struct dma_fence *f);
+ 
++/**
++ * drm_sched_fence_get_times() - Get scheduler fence start and finished times
++ * @fence: Scheduler fence
++ * @scheduled: Pointer to scheduled time storage
++ * @finished: Pointer to finished time storage
++ *
++ * Obtains scheduler fence scheduled and finished times.
++ */
++static inline void
++drm_sched_fence_get_times(struct drm_sched_fence *fence,
++			  ktime_t *scheduled, ktime_t *finished)
++{
++	unsigned long flags;
++
++	spin_lock_irqsave(&fence->ts_lock, flags);
++	*scheduled = fence->start_ts;
++	*finished = fence->finished_ts;
++	spin_unlock_irqrestore(&fence->ts_lock, flags);
++}
++
+ /**
+  * struct drm_sched_job - A job to be run by an entity.
+  *
+-- 
+2.56.0
 
---------------lvu2FG1dV8mKzAgT4rjlKHUv--
