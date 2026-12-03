@@ -2,96 +2,92 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D072606A32C
-	for <amd-gfx@archiver.kernel.org>; Thu,  3 Dec 2026 20:55:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D884606A322
+	for <amd-gfx@archiver.kernel.org>; Thu,  3 Dec 2026 21:18:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=HMVNI7BK
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z38Opb34
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B9FEB112BF0;
-	Thu,  3 Dec 2026 20:55:40 +0000 (UTC)
-Received: from SN4PR2101CU001.outbound.protection.outlook.com
- (mail-southcentralusazon11012039.outbound.protection.outlook.com
- [40.93.195.39])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7BB90112BF7
- for <amd-gfx@lists.freedesktop.org>; Thu,  3 Dec 2026 20:55:34 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=AHCOiIdZ7ltoFKfbdh29QHRzjUkTCnJC5IelzcN4rAhalk7P7VT25b5ldandQd+OODdvBc2wkkMfhNn946wivuj+RPwPrYFICdvAMSA9FggCVsfVKVxwnp58GIZwF2dwqqjt6IwR6KBdQ6X1Z7ySI6XEJXbyJIn3pZLKAnkLK4XcTxF0cGTstVpytMjz2ikdmZRoy69DHxFRZkAHPWPV0f2tdWEMHSGbGpeQNbmnJpvN4RcJtxlrzckzKTVfx6vYa1LYI3y4AXtHidr2M3hZHIGF2KrbNz+6oNsQgXMHPkezMULqXV8sbxYeRG25ODdhNfzefk2dvJKy1uwB/BzdPw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=m0P9kaMdEU3VDwSYBstvMi7k1E4rmcXHSHAs1/Fl0/M=;
- b=ecKVC26USsxyVITaDbtuYEYCpEfS+QLdR2lvrlkVr7u5I/exOJhKVoZUX/r15DEQvSiPOfieXiA2h7KDqjfdIEvxfJYbExCqJwnDAi46oItax0dQN3yG86uh3oag4h7WO/PWQvGe3CuaBH/nXFO5+E8TL0hq5mnweqLDK3CzKzBIAbclwIpkuQtqHq0LSHV0aBNXWks6EgLrudQFV9NLo8DD3u5meuLUSxwYdrlm+NZuC+K4N4v45EZfcNnYb+aEOvhtNonF67hp4b7a9iyEbLCbOuSlnQSPJRQCPUuWZdMSL9osNSRcyYP/V2/ybQ/2vWPgTZmaI5fP2EYoXiRSZQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
- dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
- header.from=amd.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=m0P9kaMdEU3VDwSYBstvMi7k1E4rmcXHSHAs1/Fl0/M=;
- b=HMVNI7BKCQixT/kqLmPRsUaDt7CPNvf6kPYY3/U/XPqNkSicNkqrUpZLbHBleTIejNYqwcgaCeGjEV7ohW2n/BGkPzIggIbd88PD6I4APi2Hy7M5qy46m2X7un0Au8jKk2Wc5W9laoCSu875N3sYMd0VVGUk7+jIQChf8muV8os=
-Received: from BL1PR13CA0170.namprd13.prod.outlook.com (2603:10b6:208:2bd::25)
- by DM4PR12MB6157.namprd12.prod.outlook.com (2603:10b6:8:ac::11) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
- 2026 20:55:28 +0000
-Received: from BL2PEPF000352CA.namprd02.prod.outlook.com
- (2603:10b6:208:2bd:cafe::6d) by BL1PR13CA0170.outlook.office365.com
- (2603:10b6:208:2bd::25) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.6 via Frontend Transport; Thu, 3
- Dec 2026 20:55:28 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com;
- dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
-Received: from satlexmb07.amd.com (165.204.84.17) by
- BL2PEPF000352CA.mail.protection.outlook.com (10.167.249.132) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Thu, 3 Dec 2026 20:55:27 +0000
-Received: from 0yonsun-linux-dev.amd.com (10.180.168.240) by
- satlexmb07.amd.com (10.181.42.216) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Thu, 3 Dec 2026 14:55:26 -0600
-From: Yongqiang Sun <Yongqiang.Sun@amd.com>
-To: <amd-gfx@lists.freedesktop.org>
-CC: Yongqiang Sun <Yongqiang.Sun@amd.com>
-Subject: [PATCH 2/2] drm/amdkfd: drop process lock in kunmap signal BO
-Date: Thu, 3 Dec 2026 15:55:13 -0500
-Message-ID: <20261203205513.62261-1-Yongqiang.Sun@amd.com>
-X-Mailer: git-send-email 2.43.0
+	by gabe.freedesktop.org (Postfix) with ESMTP id 09DC0112C1A;
+	Thu,  3 Dec 2026 21:18:21 +0000 (UTC)
+Received: from mail-ot1-f50.google.com (mail-ot1-f50.google.com
+ [209.85.210.50])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 27F4310E6C5
+ for <amd-gfx@lists.freedesktop.org>; Thu,  3 Dec 2026 21:18:15 +0000 (UTC)
+Received: by mail-ot1-f50.google.com with SMTP id
+ 46e09a7af769-83c1a9bd428so42962a34.2
+ for <amd-gfx@lists.freedesktop.org>; Thu, 03 Dec 2026 13:18:15 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796332694; cv=none;
+ d=google.com; s=arc-20260327;
+ b=hK2WadyBScxXGyks/XmQQ4Xo8rVhCymLooBym3OtNq+tWDYMle8+gBGlI8+d0GE/TP
+ OJSbajtmcKjM6jUtKlJ41VhR/CfzpFpSNt/UPjvpu9rx8MO7dViDqqje69NlZ2zuTRnL
+ vByHTjTY/7IfuFd+y1qGQPDCrpzpqfz10+wwjNgowp+RR9WhACh1/OrRPs6eJDBTh/Aa
+ hks7Wvv+Pv8G+7miEnQrIlltL7bpVuKuaVGyUPAdI2sd1gxSVOtTI768PTo73A4dtFex
+ cpbxmDjrxwPvZTw02UmGIVqwQbGE5Pj4OLLDbjmfH4VDWAASJYPwlOnHrUrFQVoxf+te
+ 9Mww==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=2L2I3HArHY/FwcGg3eLKX+nQekXtSePzZNop6WMf81A=;
+ fh=/jXuF6kkEzGc76I89MWDwYajZhHhstOH8SMMdzCQivY=;
+ b=qufqju96kJI62MxGjhtCmstmUyo0Xlh/EDoPnyPqjK4dBeTxPSO5ZQdi7v2vcLY0qn
+ SdJUumOdZvb0+9+P+gkw4mHkCf8jRK0jv5f1MeTxBCnNiq5FIuaT0e0uv5ColkVKBUNo
+ FRj65TB2WZNHGzZDcpEs2A6Dfd5jo1zDjPc0oukdnc5X4AqNXhUhmFaczifUqYFqd3co
+ PSFIhm/KnaVZNWgCwIcybk7iPwW4EXYt+WkTC7c1tKti2E917KkS50gEioaU5IIHHpzG
+ zw0gYO0aViZtt03te10p0TCmlzNx7BRiq43RghfJCerT2thc7O3U8p9j7y3GFRJjZuYt
+ RqHg==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796332694; x=1796937494; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=2L2I3HArHY/FwcGg3eLKX+nQekXtSePzZNop6WMf81A=;
+ b=Z38Opb34GpzEUc/i+194prjorSlpc2SW8vCV+49awY+gTyMzIoZgCwg5PhbHi2dymw
+ 8RnG65cnmOUsU51XcmAsNY0TYGDy2jxPWuPl+WXW2pClWV85NmJ0b5hdCPUBG8Z5sB6f
+ WurC5feTGa4UX/XXOwErMLRDYhSOovUnCPEP/0Fvom8MhzmyXxWhpUjWpbEOfsrmxoij
+ fz8B3/9OTELPe3W4I/yRgNE7zWhZ4FiZo6a8TlwBIClEhJCfPat1DdOE7/6xcKrM8tCK
+ vFB82Z2twCB1H0qnIRrrY3wP93cqX9I9GHx49iOpCiBCpx+I1LKYp7VBI/9LTbdwlhGY
+ QsRg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796332694; x=1796937494;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=2L2I3HArHY/FwcGg3eLKX+nQekXtSePzZNop6WMf81A=;
+ b=Y/erIbEjIGEp3+JI6RMHFdJyrNPtp7u3+06ETzl5U3rZAn+RD6AVDz0LVhfCA9wkfA
+ mbFjULO89BMKYTFXYII4MzObHCmqc3LzA08EjwDGPLn7Vbnq/RHqEhNJo3SzBQ3vG22R
+ gtpqdWSJby4GrTmCsJYgU617lM4HwyRKvFy3vhpUZ9AAXaI8utwVxZrk8gyo4LZvTeiI
+ WQJ0pIIA6ziGJWQ1v8keJT/kw7Qand5FlPyGT4iHZ5KK800hha7bUk+kekvw5BoAbDE6
+ xCXiAYbYQohdvrgvFChIdQQNqBtiwFjKb029G7YUKBv+6rmh6mkD5Sv1RenTb4+pszC3
+ kRXQ==
+X-Gm-Message-State: APuU4Z+aorXY48WgQCAMRB/hLaGs8DmosH8EfYAZ5FtjurR2EIM1AiO4
+ dTE3uWZ2zFbiR6WvS4iKGjr6HiJqCgqA2hdP6DuoRxoueBcvg3CqFeiVkiKsUFskSIWzUo2mD3f
+ LE/Mg0WYOM59/n6IUgIyjtEMGdVyhJmY=
+X-Gm-Gg: AZFdTZd97upxE3OYcNvOlzI0eoTr9WjsbEojCiXU5ebKqsWuO5CxswiRXlq7OM9jStM
+ E6WnrwJR0i1PXGAhb7+rsjQCEPUhCMCKhy/AWEp4vkwbbjzn8MvUnbfELjNs3UVSXFm3+rDgr06
+ jp+HBmBBpuSrFcUlS7EskYr4pMvukp6kossne4cTBXK0taSQzbjo+TnECIR823hOV1XlC6q7RQw
+ D2+cAxtcg1w8KRD9/icf5TWIg3hOLD1FZkWt1AbEtX2J/9tdFPFzXsuxLhYkZdiVfZbTNYevPAD
+ +NxJXLHhfV9T5OHZSbusX7sQqlkhaSnALE9m5RWTGFdcyDYaoUotQ9Z4vD+Ejezhrr2ZSBR7Xta
+ n8x+OpxxfvIEy2zoyQ1gFxAt8hdmOqfhBdKybgvkrPM1QAGnbzkOdjlMBuMG6l1N6EdcA3zhvrU
+ i3hYIJ/A4XB82a2czfswKhG28r6Cf/egY13vK6pOJ4nHj0gVAYjO2FgDmgAvU=
+X-Received: by 2002:a05:6808:1789:b0:572:f9ab:c2c5 with SMTP id
+ 5614622812f47-57f0d3d18f3mr4091568b6e.4.1796332694152; Thu, 03 Dec 2026
+ 13:18:14 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
- (10.181.42.216)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL2PEPF000352CA:EE_|DM4PR12MB6157:EE_
-X-MS-Office365-Filtering-Correlation-Id: bbe2b3f8-dea1-474e-45ba-08df517fc268
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|82310400026|36860700016|1800799024|376014|23010399003|18002099003|10067099003|261026140227099003|11063799006|261028144727099003|261009223027099003|261021121427099003|261102123227099003|261021123027099003|261026121527099003|56012099006|261022105027099003;
-X-Microsoft-Antispam-Message-Info: acNyNBFIAYLkwiJ9x9R+kVkTvQBVmp7Dkw2PQiWZ6o0At4EqTyy5V6EDsYfl4eOcOHm5aL/fDhhg5O+jVAynJaRS0wS68X5LUvW+HHjhVKMqgNqu6E8NBmfixTsvRkvJ0WVdXnExekjlziyCq2zpFOw3egmkfG+UWQqqK+HJB2OVIY900KUL2uwMNHpQuOH5D2mXi3cUkWpNo0oCC9ydA71jx7+h5JL74JtPAdLxThdW7ntThxvQ9ZViJTtL0BkS3b2g3p5Bi31F+CL7IH5KLpNv3RRTxDjqnPhMIgwS6yLtzDBPSPNKeKGh0b1n0Id7+wyAvITgex5zl/Tfa1yJsxdSdfh1VWPS4dVThpn2jcG4He/7kcgjjT3ZM5Xnmz3ypxn7iEJs1ryzzif7zu0aWtJbavGFs4+8nNeLDR9rTmsojwDQUsXfcjRjcThKtOErD8cxqx3s0qE7wOlgK5g9CKN4/LcvtERrdfC3GlYWigv2iW+49zN8anrZ0GYTlGVrT+Gh6U+AYUmRevfPGl8nbl1o5QVM9t0VmmlFWXU6wM2DoofelezcI0dY04du45PSTx6aH94WEQcvXrTtZM5nBQgTUz//wrgUUFMKT5D22eWSnWWwtuvQ4NP5wGeVKJ1rBrsR+1w1vy26OhiY0gdVxnicPsIjdRrAv1fI215zPkaliPnWmEdjfTU0RkeiC4kp8GRCv9inLV880p5fVUzGcw==
-X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:satlexmb07.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(82310400026)(36860700016)(1800799024)(376014)(23010399003)(18002099003)(10067099003)(261026140227099003)(11063799006)(261028144727099003)(261009223027099003)(261021121427099003)(261102123227099003)(261021123027099003)(261026121527099003)(56012099006)(261022105027099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: Sr5V0eSbE91f177pCrxuToOamQuxOLIVvzgF2GLY2aViGYYt+S70OdSOkj10UMKopFS3P/CX2/IlNLTc+xJrAkwlsgUN5SPZcmsi63kjTxEay6MdbzTp7NphdYJbfRkobGObAEoBRBmuohMNIWMWP9RdVoWbHfgvcURhHmHGG1b+DOaI1CeBePtBPxvy/AY4zS57oPXe5kYbAWx3tCHrvfsWFFGNdnWZNUSeE2/Z8OW5+s7DdFJGRITF9/SS16qS5UpMHvM3Hl7RBjat40hgfqD5IsiZaLT1lgEVODuoSvuUZ9D/LqX7O+7vB8xbfg7wd4K7JRINoir2MkK1eLNI0nJf/rzkxg95PZLzmf64ZW1Su22TGhkxtbtdX6dYtHJCV2FE8dqeTi/LapSR4zrBb8C2wq/JyZZFrruSVUIGbpFJzmxcOeS551AWCzvqiVGh
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 20:55:27.3844 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: bbe2b3f8-dea1-474e-45ba-08df517fc268
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
- Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: BL2PEPF000352CA.namprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR12MB6157
+References: <20261202233927.947719-1-mario.limonciello@amd.com>
+In-Reply-To: <20261202233927.947719-1-mario.limonciello@amd.com>
+From: Alex Deucher <alexdeucher@gmail.com>
+Date: Thu, 3 Dec 2026 16:18:02 -0500
+X-Gm-Features: Aa3M54p3v4uhR5JyLj8A-lW4AluKTdvxKafexFLH2CPi819VZgJ2NK72ZY4zUG4
+Message-ID: <CADnq5_PE4KNvG7VYOpS80cmFJJU8Ri2brQyrBC2WKprTXYPm7Q@mail.gmail.com>
+Subject: Re: [PATCH] drm/amd: Apply the suspend state guard to dGPUs
+To: Mario Limonciello <mario.limonciello@amd.com>
+Cc: amd-gfx@lists.freedesktop.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -102,100 +98,92 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-kfd_process_kunmap_signal_bo() is only called from
-kfd_process_wq_release(), after the last reference to the process has
-been dropped, so no other task can reach the process. The caller
-already states that no process locking is needed. Holding p->mutex
-here means a task that died while holding it would block the release
-worker forever, so remove the lock.
+On Wed, Dec 2, 2026 at 6:46=E2=80=AFPM Mario Limonciello
+<mario.limonciello@amd.com> wrote:
+>
+> Commit 1657793def101 ("drm/amd: Forbid suspending into non-default
+> suspend states") refuses to suspend into a different state than the
+> previous one, so that a failed 'deep' suspend isn't followed by an
+> 's2idle' fallback.  The check lives in the branch taken when neither
+> in_s0ix nor in_s3 is set.
+>
+> amdgpu_acpi_is_s3_active() is always true for a dGPU, so in_s3 is
+> always set and the guard is never evaluated.  A dGPU whose S3 attempt
+> is aborted (e.g. "Wakeup pending. Abort CPU freeze" after the noirq
+> ASIC reset) is then allowed to suspend to s2idle, and fails to resume
+> with an unresponsive SMU and a failed GPU reset.
+>
+> Evaluate the guard before in_s0ix/in_s3 are decided so it applies to
+> all devices, and so that a rejected suspend doesn't leave a stale flag
+> behind.
+>
+> Closes: https://gitlab.freedesktop.org/drm/amd/-/work_items/6202
+> Fixes: 1657793def101 ("drm/amd: Forbid suspending into non-default suspen=
+d states")
+> Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
 
-kfd_process_device_free_bos() ignored failures from
-amdgpu_amdkfd_gpuvm_unmap_memory_from_gpu() and
-amdgpu_amdkfd_gpuvm_free_memory_of_gpu(). Log those failures so a BO
-that cannot be freed is visible. The handle is still removed as
-before. A failed free leaves the GPU VA mapping in the VM, so this
-change does not fix the stale VM pointer that can follow.
+Acked-by: Alex Deucher <alexander.deucher@amd.com>
 
-Signed-off-by: Yongqiang Sun <Yongqiang.Sun@amd.com>
----
- drivers/gpu/drm/amd/amdkfd/kfd_process.c | 28 +++++++++++++++---------
- 1 file changed, 18 insertions(+), 10 deletions(-)
-
-diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_process.c b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
-index 0a76ae0768074..aabefc092441e 100644
---- a/drivers/gpu/drm/amd/amdkfd/kfd_process.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
-@@ -1114,6 +1114,7 @@ static void kfd_process_device_free_bos(struct kfd_process_device *pdd)
- 	void *mem;
- 	int id;
- 	int i;
-+	int ret;
- 
- 	/*
- 	 * Remove all handles from idr and release appropriate
-@@ -1126,12 +1127,23 @@ static void kfd_process_device_free_bos(struct kfd_process_device *pdd)
- 
- 			if (!peer_pdd->drm_priv)
- 				continue;
--			amdgpu_amdkfd_gpuvm_unmap_memory_from_gpu(
-+			ret = amdgpu_amdkfd_gpuvm_unmap_memory_from_gpu(
- 				peer_pdd->dev->adev, mem, peer_pdd->drm_priv);
-+			if (ret)
-+				pr_warn("pid %d: unmap handle %d from GPU 0x%x failed: %d\n",
-+					p->lead_thread->pid, id, peer_pdd->dev->id, ret);
- 		}
- 
--		amdgpu_amdkfd_gpuvm_free_memory_of_gpu(pdd->dev->adev, mem,
--						       pdd->drm_priv, NULL);
-+		/*
-+		 * On failure the BO is not freed and its GPU VA mapping stays
-+		 * in the VM. The handle is removed anyway, so the BO can no
-+		 * longer be reached from this process.
-+		 */
-+		ret = amdgpu_amdkfd_gpuvm_free_memory_of_gpu(pdd->dev->adev, mem,
-+							     pdd->drm_priv, NULL);
-+		if (ret)
-+			pr_warn("pid %d: free handle %d on GPU 0x%x failed: %d, BO not freed\n",
-+				p->lead_thread->pid, id, pdd->dev->id, ret);
- 		kfd_process_device_remove_obj_handle(pdd, id);
- 	}
- }
-@@ -1146,25 +1158,21 @@ static void kfd_process_kunmap_signal_bo(struct kfd_process *p)
- 	struct kfd_node *kdev;
- 	void *mem;
- 
-+	/* Called from kfd_process_wq_release(), no process lock needed */
- 	kdev = kfd_device_by_id(GET_GPU_ID(p->signal_handle));
- 	if (!kdev)
- 		return;
- 
--	mutex_lock(&p->mutex);
--
- 	pdd = kfd_get_process_device_data(kdev, p);
- 	if (!pdd)
--		goto out;
-+		return;
- 
- 	mem = kfd_process_device_translate_handle(
- 		pdd, GET_IDR_HANDLE(p->signal_handle));
- 	if (!mem)
--		goto out;
-+		return;
- 
- 	amdgpu_amdkfd_gpuvm_unmap_bo_from_kernel(mem);
--
--out:
--	mutex_unlock(&p->mutex);
- }
- 
- static void kfd_process_free_outstanding_kfd_bos(struct kfd_process *p)
--- 
-2.43.0
-
+> ---
+>  drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c | 26 ++++++++++++++-----------
+>  1 file changed, 15 insertions(+), 11 deletions(-)
+>
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c b/drivers/gpu/drm/am=
+d/amdgpu/amdgpu_drv.c
+> index 2a86142699842..5223cc4d38492 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
+> @@ -2655,22 +2655,26 @@ static int amdgpu_pmops_suspend(struct device *de=
+v)
+>         struct drm_device *drm_dev =3D dev_get_drvdata(dev);
+>         struct amdgpu_device *adev =3D drm_to_adev(drm_dev);
+>
+> +#if IS_ENABLED(CONFIG_SUSPEND)
+> +       /*
+> +        * Don't allow going deep first time followed by s2idle the next =
+time.
+> +        * This needs to be checked before in_s0ix/in_s3 are decided, as
+> +        * amdgpu_acpi_is_s3_active() is always true for a dGPU.
+> +        */
+> +       if (adev->last_suspend_state !=3D PM_SUSPEND_ON &&
+> +           adev->last_suspend_state !=3D pm_suspend_target_state) {
+> +               drm_err_once(drm_dev, "Unsupported suspend state %d\n",
+> +                            pm_suspend_target_state);
+> +               return -EINVAL;
+> +       }
+> +#endif
+> +
+>         if (amdgpu_acpi_is_s0ix_active(adev))
+>                 adev->in_s0ix =3D true;
+>         else if (amdgpu_acpi_is_s3_active(adev))
+>                 adev->in_s3 =3D true;
+> -       if (!adev->in_s0ix && !adev->in_s3) {
+> -#if IS_ENABLED(CONFIG_SUSPEND)
+> -               /* don't allow going deep first time followed by s2idle t=
+he next time */
+> -               if (adev->last_suspend_state !=3D PM_SUSPEND_ON &&
+> -                   adev->last_suspend_state !=3D pm_suspend_target_state=
+) {
+> -                       drm_err_once(drm_dev, "Unsupported suspend state =
+%d\n",
+> -                                    pm_suspend_target_state);
+> -                       return -EINVAL;
+> -               }
+> -#endif
+> +       if (!adev->in_s0ix && !adev->in_s3)
+>                 return 0;
+> -       }
+>
+>  #if IS_ENABLED(CONFIG_SUSPEND)
+>         /* cache the state last used for suspend */
+> --
+> 2.43.0
+>
