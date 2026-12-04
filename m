@@ -2,98 +2,102 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AAC5606A686
-	for <amd-gfx@archiver.kernel.org>; Fri,  4 Dec 2026 10:57:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B801606A32C
+	for <amd-gfx@archiver.kernel.org>; Fri,  4 Dec 2026 10:57:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=23HLeTfY
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=udV/dn5+
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6E5B1112EC1;
-	Fri,  4 Dec 2026 10:57:08 +0000 (UTC)
-Received: from SJ2PR03CU001.outbound.protection.outlook.com
- (mail-westusazon11012028.outbound.protection.outlook.com [52.101.43.28])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1A40E112EC3
- for <amd-gfx@lists.freedesktop.org>; Fri,  4 Dec 2026 10:57:02 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id C6EF7112EC7;
+	Fri,  4 Dec 2026 10:57:17 +0000 (UTC)
+Received: from PH7PR06CU001.outbound.protection.outlook.com
+ (mail-westus3azon11010052.outbound.protection.outlook.com [52.101.201.52])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 06BEE112EC4
+ for <amd-gfx@lists.freedesktop.org>; Fri,  4 Dec 2026 10:57:11 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Mp78icu5Mbs3+slqHwIy/dtgI5bJq9/erRlEaizEQyrUtpJKnNvDjfmIibwMQs/5siE4DsUya2RJ/1GvS/0D1tGerbXifD9O2vjhkIc5lKm6IYJEG7w33//O4LF646lB3/GcEYJ8UJAG0SCgBHG/ePWxoLzwSieuCC6zFTLOKtAPosRYV5HfRMZxRl9Y1Vo2W4M863pGhXwjqqqLeYHOL75MY3URjn+k9vGykgrEHav8AprP17hbp9Jr7JC1jPs5POGzldF9jbWVqZmwEptAFkSlmoPer0jBtViCnhqZ3xcg/GkTIcbXVpECJrsILJgTQR6uQAgkyf27qb3BxhH8AA==
+ b=eiScux2zhOjKO0UGeU7qyQWEI0g68jRrQtfXeG+r0DcQENNzZrZnFTnM9I7wpyPAggZjihFA4lAvlamoyD8XszW0z5oEPFof7F9HWxdlr83L4HhKiFRnxnnTyMCrPVbHRqL/Ji+gA6jCOvHzCz2eIltIGPKn8gzc/59do5UJnGq/PRrbhq69IISTNE3TBtwWwmiH7SNYcogNeyZPmrkYnvUhb+5OpzEGIWpgwl3BAyhdzQtJ0heCjkHSM+Nd9ENyo5UNAPA5OW+cchFmlRngGRcQzBZGGBoOYlYd+EToiGCh32bTZecsJ11eW1GCriC5UrvbpjjIm8shlvUjplllbQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=kxBNVe2tX6s+ij5SAWposkHfDoIVoo/4OlqxwpsZAfM=;
- b=GG4VYtEBNhb5HecQ5oGLIKtUt1i/tTImukH4HINBB5mPum+gx0PZf2xsQa/UPwgsQQcnDEe2Wtd5ZOogX8Xti00w9fOvc6aUYEDmUOEbcxbbKrdWF6tkV0vmpvXD3Rbe5sKyvyJxf++MZcKZo5q+C85ybSOXyGduxzbDzFKN6/RQ9VT/L5E0JgL47ia1rN5FzHD96CLqhvoOwMQQetVRJk8l1SxHfyCTRVLCx5Dyy5WbkiIyO1tRO0lhRdccJzjfN3ZCReHn/AyD9m5WTh+d9ZSFA1OuntkYWC6fjvDbquc4wSBPlAkleSXTawQKPh8LGw+MNlWt9w51jxEek4HkMQ==
+ bh=MIxIbBNC4oUsXa+d6HTqUjTCCjjQSSr/d05Ictt6WWw=;
+ b=TJc2w7okC58TfV3j7acfZ/i14hjEEcTUKO1pSAaWZF0drihPYlqRK/6Ogf4aGyi4SZE/H3AS2LAHfiZGvMyhJiPQmV6k+3IEEAL1RE1ImxU0dv9CIKjawNfxIhae7iLVWV53Ntr9CEVTuSnafJzl7XSVjTYWw5jXs7XNIL6KrRQgi4t3kbwBCxfmnRuxvhgq2/DP5rUjFGmHEWHoYsEhlRAVKw9/I4d0IBCaSfEm4/pMB8iQeNM4njLhyYeDfa89qrzKPhLYI2xkDg0Wjbozjsn1INn6LaWl63vJ5DNKQMLibDzwfFOiiiOmsSFFtloGwV7PNEsvdHIp3HCTv6uINg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=kxBNVe2tX6s+ij5SAWposkHfDoIVoo/4OlqxwpsZAfM=;
- b=23HLeTfYG5gK2kQGWTBbXQ6mjJsAia9I6U5a09lVp9i5yD2MD1Q4qlGZ9xmpkfOGiiZcBM7UFoiWGqyqa8HqT3kH0N4ntSZDdGVZozTIq11ERaQ0QZB/g++Wp3JnmaBPrf5bjnSNNUdxAqxKqwuB8te8LmQjjzCjNtr5yQR6u28=
-Received: from PH7P220CA0138.NAMP220.PROD.OUTLOOK.COM (2603:10b6:510:327::31)
- by SJ0PR12MB8138.namprd12.prod.outlook.com (2603:10b6:a03:4e0::7)
+ bh=MIxIbBNC4oUsXa+d6HTqUjTCCjjQSSr/d05Ictt6WWw=;
+ b=udV/dn5+trKcywsFLcV+blmLmx6FezsyMLjPfRN/ERb7mChgizB9irm5qw1YDISEwbUARItLaK8UyyL/PXJjXhO0TMKmHzbK+IwD/5tCptGe3P40tH2JcatL1ZK+kHrde418MTsNVy/lBbChrKIJzzlH8PoQeJc2B4BfcjMeToE=
+Received: from PH8P223CA0005.NAMP223.PROD.OUTLOOK.COM (2603:10b6:510:2db::19)
+ by IA1PR12MB8357.namprd12.prod.outlook.com (2603:10b6:208:3ff::13)
  with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Fri, 4 Dec
- 2026 10:56:57 +0000
-Received: from PH4PEPF0000B60A.namprd21.prod.outlook.com
- (2603:10b6:510:327:cafe::85) by PH7P220CA0138.outlook.office365.com
- (2603:10b6:510:327::31) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Fri, 4 Dec
+ 2026 10:57:05 +0000
+Received: from SJ5PEPF000001EE.namprd05.prod.outlook.com
+ (2603:10b6:510:2db:cafe::82) by PH8P223CA0005.outlook.office365.com
+ (2603:10b6:510:2db::19) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Fri, 4
- Dec 2026 10:56:57 +0000
+ Dec 2026 10:57:05 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com;
  dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
 Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
-Received: from satlexmb07.amd.com (165.204.84.17) by
- PH4PEPF0000B60A.mail.protection.outlook.com (10.167.243.84) with Microsoft
+ client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
+Received: from satlexmb08.amd.com (165.204.84.17) by
+ SJ5PEPF000001EE.mail.protection.outlook.com (10.167.242.202) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.2 via Frontend Transport; Fri, 4 Dec 2026 10:56:56 +0000
-Received: from satlexmb07.amd.com (10.181.42.216) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 10:57:04 +0000
+Received: from satlexmb10.amd.com (10.181.42.219) by satlexmb08.amd.com
+ (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 4 Dec
- 2026 04:56:55 -0600
+ 2026 04:57:04 -0600
+Received: from satlexmb07.amd.com (10.181.42.216) by satlexmb10.amd.com
+ (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 4 Dec
+ 2026 04:57:03 -0600
 Received: from br10-5-1-emily.amd.com (10.180.168.240) by satlexmb07.amd.com
  (10.181.42.216) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Fri, 4 Dec 2026 04:56:54 -0600
+ Transport; Fri, 4 Dec 2026 04:57:02 -0600
 From: Emily Deng <Emily.Deng@amd.com>
 To: <amd-gfx@lists.freedesktop.org>, <Alexander.Deucher@amd.com>,
  <Christian.Koenig@amd.com>
-Subject: [RFC PATCH v1 29/34] drm/amd/sriov: export VF boot data to guest FB
-Date: Fri, 4 Dec 2026 18:56:53 +0800
-Message-ID: <85a9026aace8a9f6d010fc7bd51b1164183c82a8.1796380206.git.Emily.Deng@amd.com>
+Subject: [RFC PATCH v1 30/34] drm/amd/sriov: add PF scheduler documentation
+Date: Fri, 4 Dec 2026 18:57:01 +0800
+Message-ID: <e4b17321c7ea2dd09c4fc23fe963dee7f2215d64.1796380206.git.Emily.Deng@amd.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <cover.1796380206.git.Emily.Deng@amd.com>
 References: <cover.1796380206.git.Emily.Deng@amd.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH4PEPF0000B60A:EE_|SJ0PR12MB8138:EE_
-X-MS-Office365-Filtering-Correlation-Id: 35e4cf9c-d00e-43fa-522d-08df51f55079
+X-MS-TrafficTypeDiagnostic: SJ5PEPF000001EE:EE_|IA1PR12MB8357:EE_
+X-MS-Office365-Filtering-Correlation-Id: e2a34abd-c662-4088-82d5-08df51f55555
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|1800799024|376014|36860700016|23010399003|82310400026|261102123227099003|261022075727099003|56012099006|261022115727099003|261022105027099003|10067099003|261021130227099003|261022113327099003|261028144727099003|261026135527099003|261021123027099003|261021121427099003|261021135927099003|261026121527099003|261026130827099003|261026140227099003|261021133027099003|261009223027099003|22082099003|11063799006|18002099003|3023799007;
-X-Microsoft-Antispam-Message-Info: CDdq6mdjYkuM6VEF9iSVqQNxlUh6MU43RV6kbfgSuAVAuuljadvdb3p9iGPqVNc2HfzeYYHV+pLCdk0JcbpNMewhyjJ5XUreRjaOQqXK2YnVRcXMFttgQNt/X+PQZmjxHxOyEvu86W2YdN+e0oLi+/d1boUf0pXCNOmGo/ug3MYee5qeektGxcK5S5SxPjvWv9q3B1UEAOLkc4NIyNoOqikrn1yqTk1LjPypNJvYcJ0q3RO2s1rYNnfgXKyPMKSwPjy+i7L96+HmtJLqw1DN6L5tKYH0rEatiIFOaFzO43P+57/Ddx7aXDNhuQtqWd3hBI/wjTKBX+a5c5UwRtE4GwwBBTxDSQM22rfBG3xh1HYfGTc319WooYTuUQCUjCwd5AuUBdDSFuA5vtgDoU3CR93R37EFBGFZifJYWojpGacWcPwMQ6zVAyZm/w5ocPfFvJQQKxg73GESkUdTBSaiPF5i2tLj664/U4bisPQCD8lzkYabBQOP4DkqbyqF82qgJ5r4AoX0ofDqRDKjd2wqNRxRyJHrsISRTfj1hkMa8oXgGbvnFPTR9ifS23yu6qrSbsq63DJ1rJ0KqvNuI3RePoRB8YYF7nKkBJ+0ZPf9rPOXEPptKTQH0/XuajJaywgcB2oYGUkptIQ/4RpHLJtVEkzCGoiWY7wali5l0kYZEEkwdA6jtiak/DAtAkuuWe6WQL+K0kHPlFkreYSalAL4Vg==
+ ARA:13230040|82310400026|376014|1800799024|36860700016|23010399003|5023799004|11063799006|6133799003|261009223027099003|22082099003|18002099003|3023799007|261021121427099003|10067099003|56012099006|261102123227099003|261102130727099003|261022113327099003|261022075727099003|261021123027099003|261022115727099003|261022105027099003|261028144727099003|261026121527099003|261026140227099003;
+X-Microsoft-Antispam-Message-Info: 8PlyWOxLVP5A8kZkL0PVNAAHMRbLw+cUMVCONjprc1HQcQiHd8UHwdnoUhMD8U5/QBKYmsRoBayQ5UOi0NUADnXNPn/hOxp2IlZ3a7pyIVmhr28EMl5q6/v4Rj/cOcmiZw8MD54kRLDmN1Ig3z7XHEP9Q26h84+b5OnEuy9aw+wCoyBXwdKUg2UUzvd97KlU5DCM/43dEwI7UW/OIjIlZL/8/qH7ijwZmk4RhZqUc5zfwu3ot3ECI7FNgMm+cRB56LTXxfXwSeraklo7UgzPD/59w7YOpxgNitcQ5RmpEAa4mtPNLR2DlB9y81MonULhAXztNaZ062iVsENB5GHl1bIWsl8pLDlMvPg/O8GVSfQss0QbaI+b5890uvAQvELhQ7O+i/UC/9JSUoR6W2Q+QtmpdsXO9N+Upf8yd/QvTfjTVQybmZhmymVJ8DevaTCqXmPDexrU4oZZKWltpaSOaTGJDhfMOuZ7bqtZljWk1JM2nkQEVSWhAg0FaIGDRMDnPVFqqcoJFp8MTm4j5qlLRAkQp7t5hj0YE5mfh6Z/ZP4E5kqMB0BuutblOJqZ70LLoUWzAJgieAUD7ZIioDGWtdvIfUvHwSRord8KHH3qw1uSXs75lBWp1I470rhAsvruGWGpJF/++ABXtI1DBitt+nhCkVfUnO6Vv/iAljaRi2q5dokiFVvtj/mIAHf1TLC3hgTvCS7q1/Mx75lMeTG31w==
 X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:satlexmb07.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(1800799024)(376014)(36860700016)(23010399003)(82310400026)(261102123227099003)(261022075727099003)(56012099006)(261022115727099003)(261022105027099003)(10067099003)(261021130227099003)(261022113327099003)(261028144727099003)(261026135527099003)(261021123027099003)(261021121427099003)(261021135927099003)(261026121527099003)(261026130827099003)(261026140227099003)(261021133027099003)(261009223027099003)(22082099003)(11063799006)(18002099003)(3023799007);
+ IPV:NLI; SFV:NSPM; H:satlexmb08.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
+ SFS:(13230040)(82310400026)(376014)(1800799024)(36860700016)(23010399003)(5023799004)(11063799006)(6133799003)(261009223027099003)(22082099003)(18002099003)(3023799007)(261021121427099003)(10067099003)(56012099006)(261102123227099003)(261102130727099003)(261022113327099003)(261022075727099003)(261021123027099003)(261022115727099003)(261022105027099003)(261028144727099003)(261026121527099003)(261026140227099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: 6YXqSQJYpxbgDrTu6YDJ4tliUvG02Omv+dC60MzIpRaFMjyJ9fIQ7Foey9u2vUM2dsDq8xh+ZYCgkzDh/lSN8V15CkhhVYv35xmoI7S+rmkngTzMdrNySweb22SfKt/d1iTPMCcCSEiMa3PoJ4AhQ6kPgUVhCPGeGKqpxrxbrAKX2Gxnc7ddUAly2DbLCOUEfn58fQhyy22Odc/Weyn0ThAPYPQz8a3uOPjoVnXJ492s3/VS74Qp0SPQzfqlU4ns3zjBE0Ru1lrHKUu6/x3mKrPJ9FgsxBlZTnR7sXgKxwret5DLTh173F9PSn/9lxmDlIe2A9nEHvLd6wxU+EFpOXVXFsNWkJVE71w80wnSvsmo0hvvd3nTTpIOfC0EyDhIF4B2YTT92MUwXGVpNwTa0dNP1PhPh/GUpaxgDltYEV3FW1mv3EFZnHn3le3KT6TK
+X-MS-Exchange-AntiSpam-MessageData-0: RNxfIw64F5MMNRqXMbqEBfD6qxg/TqhWCtBfbX0J5xESJ/BwHcB5AnHJE/7sht2X7zCtuUm566jx3/qQZ3Pcyt2KVeZnoTmF7/m6YKiFDkGuAa1fXxl+4vx85RVmQy0ka+6qj71eZ4n71/umD4wOMdZWW20ZZfPOQxTsJMx2N/3dN8kiUr+pl8ZXC3wxMB31GMf7cWEcVINB+uZeWOfwZ6D9nBlfZjeoMP9ezyKSx3WPJCVUJMMN7HBxDf0evrRWCYor68cYZpx16fx5sc63M3/C3al6TneCOKxjwFft8hBmkHcy2rfjXBBJt0WRMEXxWYazhXOy55dOjFRnIvDE4jeedra52j8i4NlnZHPvpxFSl4gD+T8bNgdHhuQmREmHEhWafnJo6g+hup/BQIJAnC7bJHdM2w2p49ekei/FVvzjd2K8m4JS3C+g5iE6Ycot
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 10:56:56.7753 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 35e4cf9c-d00e-43fa-522d-08df51f55079
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 10:57:04.9145 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: e2a34abd-c662-4088-82d5-08df51f55555
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
- Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: PH4PEPF0000B60A.namprd21.prod.outlook.com
+ Helo=[satlexmb08.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: SJ5PEPF000001EE.namprd05.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR12MB8138
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB8357
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -111,609 +115,771 @@ X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Copy PF2VF mailboxes, IP discovery tables and guest VBIOS images into
-VF framebuffer backing during init.
+Add kernel-doc overview of the PF-side scheduler stack: event queue,
+full-access arbitration, manual topology/world switch and VF guard limits.
 
 Signed-off-by: Emily Deng <Emily.Deng@amd.com>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c |   1 +
- drivers/gpu/drm/amd/sriov/sriov_vfmgr.c       | 500 +++++++++++++++++-
- drivers/gpu/drm/amd/sriov/sriov_vfmgr.h       |   7 +
- 3 files changed, 506 insertions(+), 2 deletions(-)
+ Documentation/gpu/amdgpu/index.rst           |   1 +
+ Documentation/gpu/amdgpu/sriov-scheduler.rst | 737 +++++++++++++++++++
+ 2 files changed, 738 insertions(+)
+ create mode 100644 Documentation/gpu/amdgpu/sriov-scheduler.rst
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c
-index 99acbd55d7bf..382bf8556ca1 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c
-@@ -4086,6 +4086,7 @@ int amdgpu_discovery_set_ip_blocks(struct amdgpu_device *adev)
- 		adev->lsdma.funcs = &lsdma_v7_1_funcs;
- 		break;
- 	case IP_VERSION(8, 0, 0):
-+	case IP_VERSION(8, 0, 1):
- 		adev->lsdma.funcs = &lsdma_v8_0_funcs;
- 		break;
- 	default:
-diff --git a/drivers/gpu/drm/amd/sriov/sriov_vfmgr.c b/drivers/gpu/drm/amd/sriov/sriov_vfmgr.c
-index a3083b383f7b..a49683fe5725 100644
---- a/drivers/gpu/drm/amd/sriov/sriov_vfmgr.c
-+++ b/drivers/gpu/drm/amd/sriov/sriov_vfmgr.c
-@@ -30,6 +30,7 @@
- 
- #include "atomfirmware.h"
- #include "amdgpu.h"
-+#include "amdgpu_lsdma.h"
- #include "sriov_iovm.h"
- #include "sriov.h"
- #include "atom.h"
-@@ -38,9 +39,15 @@
- 	(AMD_SRIOV_MSG_DATAEXCHANGE_SIZE_KB_V1 << 10)
- #define SRIOV_VFMGR_IP_DISCOVERY_SIZE		SZ_64K
- #define SRIOV_VFMGR_CLEAR_CHUNK_SIZE		SZ_64K
-+#define SRIOV_VFMGR_CLEAR_LOOP_CHUNK		SZ_256M
- #define SRIOV_VFMGR_VBIOS_CHECKSUM_OFFSET	0x21
- #define SRIOV_VFMGR_VRAM_USAGE_TABLE_INDEX	11
- 
-+static int sriov_vfmgr_copy_to_vf_fb_abs(struct amdgpu_device *adev,
-+					 unsigned int vf_idx,
-+					 u64 offset, const void *buf,
-+					 size_t size);
-+
- enum sriov_vf_fb_clear_type {
- 	SRIOV_VF_FB_INIT = 0,
- 	SRIOV_VF_FB_CLEAR_FORCE,
-@@ -403,6 +410,104 @@ static int sriov_vfmgr_build_fb_layout(struct amdgpu_device *adev)
- 	return 0;
- }
- 
-+static int sriov_vfmgr_copy_to_vf_fb_abs(struct amdgpu_device *adev,
-+					 unsigned int vf_idx,
-+					 u64 offset, const void *buf,
-+					 size_t size)
-+{
-+	struct sriov_vf_resource *res;
-+	struct sriov_vf_state *vf;
-+	const u8 *src = buf;
-+	u64 write_offset;
-+	u64 page_size;
-+	size_t done = 0;
-+
-+	if (!buf || vf_idx >= adev->sriov->vfmgr.num_vfs)
-+		return -EINVAL;
-+	res = &adev->sriov->vfmgr.resources[vf_idx];
-+	vf = &adev->sriov->vfs[vf_idx];
-+	if (!vf->valid)
-+		return -EINVAL;
-+	if (offset > vf->fb_size || size > vf->fb_size - offset)
-+		return -ERANGE;
-+	if (res->res_mapped && res->vf_fb && offset <= res->mapped_fb_size &&
-+	    size <= res->mapped_fb_size - offset) {
-+		memcpy_toio((u8 __force *)res->vf_fb + offset, buf, size);
-+		return 0;
-+	}
-+
-+	if (sriov_ffbm_ready(adev)) {
-+		page_size = 1ULL << (adev->sriov->ffbm.default_fragment + 12);
-+		while (done < size) {
-+			u64 gpa = offset + done;
-+			u64 spa = sriov_ffbm_gpa_to_spa(adev, vf_idx, gpa);
-+			size_t chunk;
-+
-+			if (spa == U64_MAX)
-+				return -EIO;
-+			chunk = min_t(u64, page_size - (gpa & (page_size - 1)),
-+				      size - done);
-+			amdgpu_device_vram_access(adev, spa, (void *)(src + done),
-+						  chunk, true);
-+			done += chunk;
-+		}
-+		return 0;
-+	}
-+
-+	write_offset = vf->fb_offset + offset;
-+	amdgpu_device_vram_access(adev, write_offset, (void *)buf, size, true);
-+	return 0;
-+}
-+
-+static int sriov_vfmgr_copy_from_vf_fb_abs(struct amdgpu_device *adev,
-+					   unsigned int vf_idx,
-+					   u64 offset, void *buf,
-+					   size_t size)
-+{
-+	struct sriov_vf_resource *res;
-+	struct sriov_vf_state *vf;
-+	u8 *dst = buf;
-+	u64 read_offset;
-+	u64 page_size;
-+	size_t done = 0;
-+
-+	if (!buf || vf_idx >= adev->sriov->vfmgr.num_vfs)
-+		return -EINVAL;
-+	res = &adev->sriov->vfmgr.resources[vf_idx];
-+	vf = &adev->sriov->vfs[vf_idx];
-+	if (!vf->valid)
-+		return -EINVAL;
-+	if (offset > vf->fb_size || size > vf->fb_size - offset)
-+		return -ERANGE;
-+	if (res->res_mapped && res->vf_fb && offset <= res->mapped_fb_size &&
-+	    size <= res->mapped_fb_size - offset) {
-+		memcpy_fromio(buf, (u8 __force *)res->vf_fb + offset, size);
-+		return 0;
-+	}
-+
-+	if (sriov_ffbm_ready(adev)) {
-+		page_size = 1ULL << (adev->sriov->ffbm.default_fragment + 12);
-+		while (done < size) {
-+			u64 gpa = offset + done;
-+			u64 spa = sriov_ffbm_gpa_to_spa(adev, vf_idx, gpa);
-+			size_t chunk;
-+
-+			if (spa == U64_MAX)
-+				return -EIO;
-+			chunk = min_t(u64, page_size - (gpa & (page_size - 1)),
-+				      size - done);
-+			amdgpu_device_vram_access(adev, spa, dst + done, chunk,
-+						  false);
-+			done += chunk;
-+		}
-+		return 0;
-+	}
-+
-+	read_offset = vf->fb_offset + offset;
-+	amdgpu_device_vram_access(adev, read_offset, buf, size, false);
-+	return 0;
-+}
-+
- static void sriov_vfmgr_update_vbios_checksum(u8 *image, size_t image_size)
- {
- 	u8 checksum = 0;
-@@ -482,6 +587,350 @@ static int sriov_vfmgr_prepare_guest_vbios(struct amdgpu_device *adev,
- 	return 0;
- }
- 
-+static int sriov_vfmgr_copy_vbios_to_vf(struct amdgpu_device *adev,
-+					unsigned int vf_idx)
-+{
-+	struct sriov_vf_state *vf;
-+	u8 *image;
-+	int r;
-+
-+	vf = &adev->sriov->vfs[vf_idx];
-+	if (!vf->vbios_size) {
-+		dev_err(adev->dev,
-+			"SR-IOV vfmgr: VF%u vbios_size=0, layout not ready\n",
-+			vf_idx);
-+		return -ENOENT;
-+	}
-+
-+	if (vf->vbios_size < ((u64)sriov_vfmgr_vbios_slot_kb(adev) << 10)) {
-+		r = sriov_vfmgr_init_message_layout(adev, vf_idx);
-+		if (r)
-+			return r;
-+	}
-+
-+	image = kzalloc(vf->vbios_size, GFP_KERNEL);
-+	if (!image)
-+		return -ENOMEM;
-+
-+	r = sriov_vfmgr_prepare_guest_vbios(adev, image,
-+					    vf->vbios_size);
-+	if (r) {
-+		dev_err(adev->dev,
-+			"SR-IOV vfmgr: VF%u prepare guest vbios failed r=%d (vbios_size=%llu)\n",
-+			vf_idx, r, vf->vbios_size);
-+		goto out;
-+	}
-+
-+	r = sriov_vfmgr_copy_to_vf_fb_abs(adev, vf_idx,
-+					  vf->vbios_offset, image,
-+					  adev->bios_size);
-+	if (r)
-+		dev_err(adev->dev,
-+			"SR-IOV vfmgr: VF%u copy guest vbios to FB failed r=%d (off=%llu size=%u fb_size=%llu)\n",
-+			vf_idx, r, vf->vbios_offset, adev->bios_size,
-+			vf->fb_size);
-+
-+out:
-+	kfree(image);
-+
-+	return r;
-+}
-+
-+static int sriov_vfmgr_copy_ip_data_to_vf(struct amdgpu_device *adev,
-+					  unsigned int vf_idx)
-+{
-+	struct sriov_vf_state *vf = &adev->sriov->vfs[vf_idx];
-+	size_t image_size __maybe_unused;
-+	u8 *image;
-+	int r;
-+
-+	if (!vf->ip_discovery_size) {
-+		dev_err(adev->dev,
-+			"SR-IOV vfmgr: VF%u ip_discovery_size=0, layout not ready\n",
-+			vf_idx);
-+		return -ENOENT;
-+	}
-+	image = kzalloc(vf->ip_discovery_size, GFP_KERNEL);
-+	if (!image)
-+		return -ENOMEM;
-+	r = sriov_ip_discovery_prepare_vf(adev, vf_idx, vf->fb_offset,
-+					  vf->fb_size, image,
-+					  vf->ip_discovery_size,
-+					  &image_size);
-+	if (r) {
-+		dev_err(adev->dev,
-+			"SR-IOV vfmgr: VF%u ip_discovery prepare failed r=%d (fb_off=%llu fb_size=%llu buf=%llu)\n",
-+			vf_idx, r, vf->fb_offset, vf->fb_size,
-+			vf->ip_discovery_size);
-+		goto out_ip;
-+	}
-+
-+	r = sriov_vfmgr_copy_to_vf_fb_abs(adev, vf_idx,
-+					  vf->ip_discovery_offset,
-+					  image,
-+					  vf->ip_discovery_size);
-+	if (r)
-+		dev_err(adev->dev,
-+			"SR-IOV vfmgr: VF%u copy ip_discovery to FB failed r=%d (off=%llu size=%llu)\n",
-+			vf_idx, r, vf->ip_discovery_offset,
-+			vf->ip_discovery_size);
-+
-+out_ip:
-+	kfree(image);
-+	return r;
-+}
-+
-+static int sriov_vfmgr_clear_vf_fb_cpu(struct amdgpu_device *adev,
-+				       unsigned int vf_idx, u64 clear_size)
-+{
-+	struct sriov_vf_state *vf;
-+	u8 *clear_buf;
-+	u64 offset;
-+	int r = 0;
-+
-+	vf = &adev->sriov->vfs[vf_idx];
-+	clear_buf = kzalloc(SRIOV_VFMGR_CLEAR_CHUNK_SIZE, GFP_KERNEL);
-+	if (!clear_buf)
-+		return -ENOMEM;
-+
-+	for (offset = 0; offset < clear_size; ) {
-+		u64 remain = clear_size - offset;
-+		u64 loop_chunk = min_t(u64, remain, SRIOV_VFMGR_CLEAR_LOOP_CHUNK);
-+		u64 written = 0;
-+
-+		while (written < loop_chunk) {
-+			size_t write_chunk = min_t(size_t, loop_chunk - written,
-+						   SRIOV_VFMGR_CLEAR_CHUNK_SIZE);
-+
-+			if (sriov_ffbm_ready(adev)) {
-+				u64 gpa = offset + written;
-+				u64 spa = sriov_ffbm_gpa_to_spa(adev, vf_idx, gpa);
-+				u64 page_size = 1ULL <<
-+					(adev->sriov->ffbm.default_fragment + 12);
-+				size_t done = 0;
-+
-+				if (spa == U64_MAX) {
-+					r = -EIO;
-+					goto out_cpu;
-+				}
-+				while (done < write_chunk) {
-+					size_t chunk = min_t(u64,
-+							     page_size - ((gpa + done) &
-+									  (page_size - 1)),
-+							     write_chunk - done);
-+
-+					amdgpu_device_vram_access(adev, spa + done,
-+								  clear_buf, chunk,
-+								  true);
-+					done += chunk;
-+				}
-+			} else {
-+				amdgpu_device_vram_access(adev,
-+							  vf->fb_offset + offset + written,
-+							  clear_buf, write_chunk, true);
-+			}
-+			written += write_chunk;
-+		}
-+		offset += loop_chunk;
-+		cond_resched();
-+	}
-+
-+out_cpu:
-+	kfree(clear_buf);
-+	return r;
-+}
-+
-+static int sriov_vfmgr_lsdma_fill(struct amdgpu_device *adev,
-+				  unsigned int vf_idx, u64 fb_offset,
-+				  u64 size)
-+{
-+	u64 dst;
-+
-+	if (!size)
-+		return 0;
-+	if (!adev->lsdma.funcs || !adev->lsdma.funcs->fill_mem)
-+		return -EOPNOTSUPP;
-+
-+	dst = adev->gmc.fb_start + fb_offset;
-+	if (amdgpu_lsdma_fill_mem(adev, dst, 0, size))
-+		return -EIO;
-+
-+	dev_info(adev->dev,
-+		 "SR-IOV vfmgr: VF%u FB clear via LSDMA dst=0x%llx size=0x%llx off=0x%llx ffbm=%d\n",
-+		 vf_idx, dst, size, fb_offset, sriov_ffbm_ready(adev));
-+
-+	return 0;
-+}
-+
-+static int sriov_vfmgr_clear_vf_fb_lsdma(struct amdgpu_device *adev,
-+					 unsigned int vf_idx, u64 clear_size)
-+{
-+	struct sriov_vf_state *vf = &adev->sriov->vfs[vf_idx];
-+	struct sriov_vf_ffbm_map_list *list;
-+	unsigned int i;
-+	int r;
-+
-+	if (sriov_ffbm_ready(adev)) {
-+		list = kzalloc_obj(*list);
-+		if (!list)
-+			return -ENOMEM;
-+
-+		r = sriov_ffbm_get_vf_fb_mapping_list(adev, vf_idx, list);
-+		if (r) {
-+			dev_warn(adev->dev,
-+				 "SR-IOV vfmgr: VF%u FFBM mapping query failed r=%d, skip clear\n",
-+				 vf_idx, r);
-+			kfree(list);
-+			return 0;
-+		}
-+
-+		for (i = 0; i < list->count; i++) {
-+			r = sriov_vfmgr_lsdma_fill(adev, vf_idx,
-+						   list->entry[i].spa,
-+						   list->entry[i].size);
-+			if (r) {
-+				kfree(list);
-+				return r;
-+			}
-+		}
-+		kfree(list);
-+		return 0;
-+	}
-+
-+	return sriov_vfmgr_lsdma_fill(adev, vf_idx, vf->fb_offset, clear_size);
-+}
-+
-+static int sriov_vfmgr_clear_vf_fb(struct amdgpu_device *adev,
-+				   unsigned int vf_idx)
-+{
-+	struct sriov_vf_state *vf;
-+	u64 clear_size;
-+	int r;
-+
-+	if (vf_idx >= adev->sriov->vfmgr.num_vfs)
-+		return -EINVAL;
-+	vf = &adev->sriov->vfs[vf_idx];
-+	if (!vf->valid)
-+		return -EINVAL;
-+
-+	if (vf->ip_discovery_offset &&
-+	    vf->ip_discovery_offset < vf->fb_size)
-+		clear_size = vf->ip_discovery_offset;
-+	else
-+		clear_size = vf->fb_size;
-+
-+	r = sriov_vfmgr_clear_vf_fb_lsdma(adev, vf_idx, clear_size);
-+	if (!r)
-+		return 0;
-+
-+	if (r != -EOPNOTSUPP)
-+		dev_warn(adev->dev,
-+			 "SR-IOV vfmgr: VF%u LSDMA clear failed r=%d, falling back to CPU size=0x%llx\n",
-+			 vf_idx, r, clear_size);
-+	else
-+		dev_warn(adev->dev,
-+			 "SR-IOV vfmgr: VF%u LSDMA unavailable (ip_ver=0x%x), falling back to CPU size=0x%llx ffbm=%d\n",
-+			 vf_idx, amdgpu_ip_version(adev, LSDMA_HWIP, 0),
-+			 clear_size, sriov_ffbm_ready(adev));
-+
-+	r = sriov_vfmgr_clear_vf_fb_cpu(adev, vf_idx, clear_size);
-+	if (!r)
-+		dev_info(adev->dev,
-+			 "SR-IOV vfmgr: VF%u FB clear via CPU size=0x%llx ffbm=%d fb_off=0x%llx\n",
-+			 vf_idx, clear_size, sriov_ffbm_ready(adev),
-+			 vf->fb_offset);
-+
-+	return r;
-+}
-+
-+int sriov_vfmgr_program_guest_mc(struct amdgpu_device *adev,
-+				 unsigned int vf_idx)
-+{
-+	struct sriov_vf_state *vf;
-+	int r;
-+
-+	if (vf_idx >= adev->sriov->vfmgr.num_vfs)
-+		return -EINVAL;
-+
-+	vf = &adev->sriov->vfs[vf_idx];
-+	if (!vf->valid)
-+		return -EINVAL;
-+
-+	if (!adev->sriov->psp_funcs ||
-+	    !adev->sriov->psp_funcs->program_guest_mc_settings)
-+		return -EOPNOTSUPP;
-+
-+	r = adev->sriov->psp_funcs->program_guest_mc_settings(adev, vf_idx,
-+							      vf->fb_size);
-+	if (r)
-+		dev_err(adev->dev,
-+			"SR-IOV vfmgr: VF%u program_guest_mc failed r=%d\n",
-+			vf_idx, r);
-+
-+	return r;
-+}
-+
-+int sriov_vfmgr_prepare_guest_fb(struct amdgpu_device *adev,
-+				 unsigned int vf_idx)
-+{
-+	int r;
-+
-+	r = sriov_vfmgr_clear_vf_fb(adev, vf_idx);
-+	if (r)
-+		return r;
-+
-+	return 0;
-+}
-+
-+static int sriov_vfmgr_init_vf_fb(struct amdgpu_device *adev,
-+				  unsigned int vf_idx, u8 pattern,
-+				  enum sriov_vf_fb_clear_type flag)
-+{
-+	if (vf_idx >= adev->sriov->vfmgr.num_vfs)
-+		return -EINVAL;
-+
-+	if (!adev->sriov->vfs[vf_idx].valid)
-+		return -EINVAL;
-+
-+	if (flag == SRIOV_VF_FB_INIT) {
-+		int r;
-+
-+		r = sriov_vfmgr_program_guest_mc(adev, vf_idx);
-+		if (r)
-+			return r;
-+
-+		r = sriov_vfmgr_clear_vf_fb(adev, vf_idx);
-+		if (r)
-+			return r;
-+
-+		return 0;
-+	}
-+
-+	return sriov_vfmgr_prepare_guest_fb(adev, vf_idx);
-+}
-+
-+int sriov_vfmgr_update_init_data(struct amdgpu_device *adev,
-+				 unsigned int vf_idx)
-+{
-+	int r;
-+
-+	r = sriov_vfmgr_copy_ip_data_to_vf(adev, vf_idx);
-+	if (r) {
-+		dev_err(adev->dev,
-+			"SR-IOV vfmgr: VF%u update_init_data stopped at ip_discovery r=%d\n",
-+			vf_idx, r);
-+		return r;
-+	}
-+
-+	r = sriov_vfmgr_copy_vbios_to_vf(adev, vf_idx);
-+	if (r)
-+		dev_err(adev->dev,
-+			"SR-IOV vfmgr: VF%u update_init_data stopped at guest vbios r=%d\n",
-+			vf_idx, r);
-+
-+	return r;
-+}
-+
- static int sriov_vfmgr_program_fb_layout(struct amdgpu_device *adev)
- {
- 	struct sriov_vfmgr *vfmgr = &adev->sriov->vfmgr;
-@@ -525,6 +974,13 @@ static int sriov_vfmgr_program_fb_layout(struct amdgpu_device *adev)
- 
- 		adev->sriov->vfs[i].ffbm_gpa_base = ffbm_gpa_base;
- 		adev->sriov->vfs[i].ffbm_spa_base = ffbm_spa_base;
-+
-+		r = sriov_vfmgr_init_vf_fb(adev, i, 0x00, SRIOV_VF_FB_INIT);
-+		if (r) {
-+			if (sriov_ffbm_ready(adev))
-+				sriov_ffbm_unmap_vf(adev, i);
-+			goto err_unmap_vfs;
-+		}
- 	}
- 
- 	return 0;
-@@ -542,7 +998,41 @@ int sriov_vfmgr_retrieve_vf2pf_message(struct amdgpu_device *adev,
- 				       unsigned int vf_idx,
- 				       struct amd_sriov_msg_vf2pf_info *output)
- {
--	return -EOPNOTSUPP;
-+	struct sriov_vf_resource *res;
-+	struct sriov_vf_state *vf;
-+	struct amd_sriov_msg_vf2pf_info *vf2pf;
-+	u32 checksum;
-+	u32 version;
-+	u32 size;
-+	int r;
-+
-+	if (!output || vf_idx >= adev->sriov->vfmgr.num_vfs)
-+		return -EINVAL;
-+	res = &adev->sriov->vfmgr.resources[vf_idx];
-+	vf = &adev->sriov->vfs[vf_idx];
-+	if (!vf->valid)
-+		return -EINVAL;
-+	vf2pf = &res->vf2pf_msg;
-+	memset(vf2pf, 0, sizeof(*vf2pf));
-+
-+	r = sriov_vfmgr_copy_from_vf_fb_abs(adev, vf_idx,
-+					    vf->vf2pf_offset, vf2pf,
-+					    sizeof(*vf2pf));
-+	if (r)
-+		return r;
-+	version = vf2pf->header.version;
-+	size = vf2pf->header.size;
-+	if (version != AMD_SRIOV_MSG_FW_VRAM_VF2PF_VER)
-+		return -EINVAL;
-+	if (size < sizeof(vf2pf->header) || size > sizeof(*vf2pf))
-+		return -EINVAL;
-+	checksum = vf2pf->checksum;
-+	if (amd_sriov_msg_checksum(vf2pf, size, 0, checksum) != checksum)
-+		return -EINVAL;
-+	memcpy(output, vf2pf, sizeof(*output));
-+	vf->vf2pf_valid = true;
-+
-+	return 0;
- }
- 
- int sriov_vfmgr_set_vf_access(struct amdgpu_device *adev,
-@@ -666,7 +1156,13 @@ int sriov_vfmgr_update_pf2vf_message(struct amdgpu_device *adev,
- 		vf->vf_table_sizes_kb[AMD_SRIOV_MSG_BAD_PAGE_INFO_TABLE_ID];
- 	pf2vf->checksum = amd_sriov_msg_checksum(pf2vf, sizeof(*pf2vf), 0, 0);
- 
--	return 0;
-+	r = sriov_vfmgr_copy_to_vf_fb_abs(adev, vf_idx,
-+					  vf->pf2vf_offset, pf2vf,
-+					  sizeof(*pf2vf));
-+	if (!r)
-+		vf->vram_lost = false;
-+
-+	return r;
- }
- 
- static int sriov_vfmgr_sw_init(struct amdgpu_device *adev)
-diff --git a/drivers/gpu/drm/amd/sriov/sriov_vfmgr.h b/drivers/gpu/drm/amd/sriov/sriov_vfmgr.h
-index c18820cd7a76..08ec2e461299 100644
---- a/drivers/gpu/drm/amd/sriov/sriov_vfmgr.h
-+++ b/drivers/gpu/drm/amd/sriov/sriov_vfmgr.h
-@@ -65,6 +65,7 @@ struct sriov_vf_state {
- 	u32 access_mask;
- 	bool valid;
- 	bool vf2pf_valid;
-+	bool vram_lost;
- };
- 
- struct sriov_vf_resource {
-@@ -117,6 +118,12 @@ int sriov_vfmgr_retrieve_vf2pf_message(struct amdgpu_device *adev,
- 				       struct amd_sriov_msg_vf2pf_info *output);
- int sriov_vfmgr_init_crit_region_caps(struct amdgpu_device *adev,
- 				      unsigned int vf_idx);
-+int sriov_vfmgr_update_init_data(struct amdgpu_device *adev,
-+				 unsigned int vf_idx);
-+int sriov_vfmgr_program_guest_mc(struct amdgpu_device *adev,
-+				 unsigned int vf_idx);
-+int sriov_vfmgr_prepare_guest_fb(struct amdgpu_device *adev,
-+				 unsigned int vf_idx);
- int sriov_vfmgr_init_crit_region(struct amdgpu_device *adev,
- 				 unsigned int vf_idx);
- 
+diff --git a/Documentation/gpu/amdgpu/index.rst b/Documentation/gpu/amdgpu/index.rst
+index ba2ee7327867..991275bdcbb4 100644
+--- a/Documentation/gpu/amdgpu/index.rst
++++ b/Documentation/gpu/amdgpu/index.rst
+@@ -22,6 +22,7 @@ Next (GCN), Radeon DNA (RDNA), and Compute DNA (CDNA) architectures.
+    debugging
+    debugfs
+    process-isolation
++   sriov-scheduler
+    amdgpu-glossary
+    ualink
+    ptl
+diff --git a/Documentation/gpu/amdgpu/sriov-scheduler.rst b/Documentation/gpu/amdgpu/sriov-scheduler.rst
+new file mode 100644
+index 000000000000..e1deb7597ffb
+--- /dev/null
++++ b/Documentation/gpu/amdgpu/sriov-scheduler.rst
+@@ -0,0 +1,737 @@
++.. SPDX-License-Identifier: MIT
++.. _amdgpu-sriov-scheduler:
++
++======================================
++SR-IOV PF scheduler and event handling
++======================================
++
++When AMDGPU runs as an SR-IOV PF host, the PF driver mediates VF lifecycle
++and hardware access gates. Each enabled VF is an independent PCI function;
++guests request init, fini, reset, and init-data through the PF/VF mailbox,
++and the software scheduler serializes those lifecycle windows. Once a VF is
++guest-visible, it may enqueue GPU work through doorbells and its framebuffer
++mapping; GPUIOV scheduling hardware and the ``ws[]`` world-switch policy then
++time-slice which VF context is loaded and running on each hardware scheduler
++block through the manual timer policy in this RFC baseline—so submission and
++on-hardware execution are separate. Broad
++MMIO programming and exclusive configuration remain PF-mediated.
++
++This page is the theory-of-operation overview for the PF-side scheduler stack
++in ``drivers/gpu/drm/amd/sriov/``. It covers the event queue and handlers,
++scheduler topology, manual world switch, VF guard limits,
++and how they relate to guest boot tables built earlier during PF initialization (VFMGR,
++IP discovery, guest VBIOS image in VF FB).
++
++Build integration
++=================
++
++SR-IOV PF host code is part of the standard ``amdgpu`` build. ``sriov/Makefile``
++defines ``AMD_SRIOV_FILES``; ``amdgpu/Makefile`` includes it and links those
++objects whenever ``CONFIG_DRM_AMDGPU=y``. PF host mode is selected at boot by
++the ``amdgpu.sriov_numvfs`` module parameter; when unset or zero, the SR-IOV
++host paths remain dormant.
++
++Overview
++========
++
++A portion of VRAM is reserved for VF framebuffer use. The PF maps each VF's
++guest framebuffer addresses (GPA) to physical VRAM (SPA) through FFBM page
++tables. Spatial partitioning and the scheduler topology bind VFs to
++world-switch objects for time-sliced context rotation (manual timer policy).
++
++At a high level, a lifecycle request flows through four layers:
++
++1. Mailbox — the guest sends a VF→PF mailbox message (for example
++   ``REQ_GPU_INIT``). The PF mailbox service decodes the message and calls
++   into the scheduler to queue a matching software event.
++2. Event queue — new events append to an incoming ``event_queue`` (depth limited
++   to 256). The worker drains that queue through
++   ``sriov_sched_event_dispatch.c``: each event id maps to a handler in
++   ``sriov_sched_event_handlers.c`` and one of six fixed priority bands
++   (``event_list[0..5]``; lower index drains first). Lifecycle release ids
++   (``REL_*``) sit in a higher-priority band than request ids (``REQ_*``), so
++   release still runs before request when both are pending. One worker handles
++   one event at a time so conflicting VF operations never run in parallel.
++3. Full-access window — request events (``REQ_*``) open a full-access period
++   for one VF: ``sriov_sched_stop()`` pauses world switch on that VF's
++   ``ws_mask``, the PF opens VFMGR ALL access, enters RLC safe mode, runs the
++   handler, then enables the RLCG VF interface for guest programming. While
++   any VF holds full-access, all other lifecycle requests and init-data events
++   are re-queued; only matching release events for the owner VF run. Matching
++   release events (``REL_*``) exit RLC safe mode, close the RLCG VF interface,
++   and restore time-sliced scheduling.
++4. World switch / topology — outside full-access, the scheduler topology
++   maps VFs to spatial partitions and hardware scheduler blocks. The bound
++   manual ``ws[]`` policy saves and loads per-VF contexts as the PF timer
++   rotates time slices between VFs.
++
++Guard logic limits queueing: ``ALL_INT`` is counted at mailbox decode;
++``EXCLUSIVE_MOD`` and ``EXCLUSIVE_TIMEOUT`` checks run in
++``sriov_sched_sanitize_queue_event()`` for lifecycle requests.
++Repeated activity can return ``SRIOV_GUARD_EVENT_OVERFLOW_ERR`` without
++changing the VF runtime ``state`` field.
++
++Software stack (top to bottom)
++==============================
++
++The PF scheduling path is layered. Higher levels decide **when** and **for
++which VF** work runs; lower levels issue GPUIOV commands on hardware scheduler
++blocks. The diagram below is the **source-file** view; **Fig. 1** and **Fig. 2**
++in `Topology and world switch`_ show how static tables become runtime objects
++and how a VF operation reaches hardware.
++
++::
++
++    +-------------------------------------------------------------+
++    | Guest VF                                                     |
++    |   mailbox REQ/REL, doorbells, interrupts                     |
++    +---------------------------+---------------------------------+
++                                |
++                                v
++    +-------------------------------------------------------------+
++    | sriov_mailbox.c                                              |
++    |   decode VF->PF messages, guard ALL_INT, queue sched events  |
++    +---------------------------+---------------------------------+
++                                |
++                                v
++    +-------------------------------------------------------------+
++    | sriov_sched.c + sriov_sched_event*.c                         |
++    |   event_queue / worker, full-access, dispatch + handlers     |
++    +---------------------------+---------------------------------+
++                                |
++              full-access         |         time-sliced (NFA)
++              stop ws in          |         manual ws policy
++              vf->ws_mask         |
++                                v
++    +-------------------------------------------------------------+
++    | sriov_sched_switch.c — sched->ws[] ws_save / ws_load         |
++    +---------------------------+---------------------------------+
++                                |
++                                v
++    +-------------------------------------------------------------+
++    | sriov_sched_ws_manual.c — delayed_work, round-robin          |
++    +---------------------------+---------------------------------+
++                                |
++                                v
++    +-------------------------------------------------------------+
++    | sriov_hwsm.c — per hw_sched_id IDLE/SAVE/SHUTDOWN/LOAD/RUN   |
++    +---------------------------+---------------------------------+
++                                |
++                                v
++    +-------------------------------------------------------------+
++    | sriov_gpuiov.c + PSP IOVM -> GPUIOV hardware (GFX_SCH0_RLCV) |
++    +-------------------------------------------------------------+
++
++Main data structures
++====================
++
++The scheduler state lives in ``struct sriov_sched`` (see
++``drivers/gpu/drm/amd/sriov/sriov_sched_event.h``), attached to
++``adev->sriov->sched``.
++
++Per-VF runtime state is ``struct sriov_sched_vf``:
++
++state
++    Coarse availability (unavailable, available, conditionally available,
++    active). ``sriov_sched_hw_init()`` sets **available** when VFMGR hardware
++    init has completed; active is set on ``REL_GPU_INIT``.
++
++in_full_access / full_access_event
++    Whether this VF currently owns the full-access window and which request
++    opened it.
++
++ws_mask / hw_sched_mask / block_map / time_slice
++    Topology and time-slice parameters. ``ws_mask`` is the bitmask of
++    ``sched->ws[]`` objects a VF participates in; populated by
++    ``sriov_sched_vf_map_add()`` during ``sriov_sched_ws_remap_vf_assignment()``.
++
++init_data_ready
++    Guest boot tables in VF framebuffer are valid.
++
++guard
++    Per-VF guard counters (``struct sriov_guard`` embedded in
++    ``struct sriov_sched_vf``) described in `VF guard limits`_.
++
++Each logical world switch is ``struct sriov_sched_ws`` in
++``sched->ws[]``:
++
++switch_running / active_vfs / allowed_vf_assignment
++    Whether manual rotation is armed and which VFs participate on this
++    ``sched_block`` (``delayed_work`` timer).
++
++curr_idx_vf / curr_vf_state
++    Coarse ws-level GPUIOV state for the VF currently loaded.
++
++hw_sched_mask
++    Bit mask of ``gpuiov->ctrl_blocks[]`` driven together on each step.
++
++Each hardware block has ``sched->hw_state_machine[hw_sched_id]`` with
++``cur_gpu_state``, ``cur_vf_id``, ``goto_state``, and a mutex.
++
++Software events are ``struct sriov_sched_event`` entries. New events append
++only to ``sched->event_queue``; the worker moves them into
++``sched->event_list[priority]`` bands (0..5) using the static descriptor table
++before handling. Each event records the VF index, event id, optional GPUIOV
++scheduler block, and optional wait completion for synchronous callers.
++
++Implementation files
++--------------------
++
++sriov_sched.c
++    Scheduler IP block init/fini, VF state reset, ties together the event queue
++    and world switch.
++
++sriov_sched_event.c
++    Event queue, worker, full-access logic, VF request helpers, and mailbox
++    response helpers.
++
++sriov_sched_event_dispatch.c
++    Static event descriptor table (priority band, dedup flag, handler pointer).
++
++sriov_sched_event_handlers.c
++    Per-event handler bodies (init, fini, reset, init-data).
++
++sriov_sched_event.h
++    Shared structures, queue API, and statistics.
++
++sriov_sched_switch.c
++    ``sched->ws[]`` allocation, spatial-partition copy, ``ws_save`` /
++    ``ws_load``, context helpers exported to handlers.
++
++sriov_sched_ws_manual.c
++    Manual (timer) world-switch policy.
++
++sriov_hwsm.c / sriov_hwsm.h
++    Per-``hw_sched_id`` manual GPUIOV command FSM (``sriov_goto_state_manual``).
++
++sriov_sched_switch.h
++    Context-switch helpers exported to the event layer.
++
++sriov_guard.c / sriov_guard.h
++    Guard thresholds and active-event accounting.
++
++sriov_mailbox.c
++    VF→PF decode and scheduler event queueing.
++
++Event identifiers
++=================
++
++Event ids are defined in ``enum sriov_sched_event_id`` in
++``sriov_mailbox.h``.
++
++Lifecycle request / release pairs
++---------------------------------
++
++* ``SRIOV_EVENT_REQ_GPU_INIT`` / ``SRIOV_EVENT_REL_GPU_INIT``
++* ``SRIOV_EVENT_REQ_GPU_FINI`` / ``SRIOV_EVENT_REL_GPU_FINI``
++* ``SRIOV_EVENT_REQ_GPU_RESET`` (paired with ``SRIOV_EVENT_REL_GPU_INIT`` on exit)
++* ``SRIOV_EVENT_REQ_GPU_INIT_DATA``
++
++Request events are placed in lower-priority bands than their matching release
++events (for example ``REQ_GPU_INIT`` in band 4, ``REL_GPU_INIT`` in band 2).
++``sriov_sched_pick_next_event()`` scans bands from 0 upward and always
++services the first pending entry in the earliest non-empty band.
++
++Event queue processing
++======================
++
++Initialization
++--------------
++
++``sriov_sched_event_queue_init()`` prepares empty lists and
++``timeout_work`` during scheduler **software** init
++(``sriov_sched_sw_init()``). In the same ``sw_init`` path,
++``sriov_sched_event_queue_process_init()`` allocates the ordered workqueue
++and clears queue statistics. Scheduler **hardware** init builds spatial
++partitions and ``ws[]`` objects; it does not start the event worker.
++
++After scheduler **late** init, ``sriov_sched_event_queue_process_start()``
++sets ``event_enabled`` and schedules the worker if events are already
++pending. ``sriov_sched_event_queue_process_stop()`` clears ``event_enabled``
++and cancels timeout work without tearing down the queue. That path is used
++during scheduler late fini teardown.
++
++Queueing
++--------
++
++``sriov_sched_queue_event*()`` validates the event via
++``sriov_sched_sanitize_queue_event()``:
++
++* rejects unknown ids and events for out-of-range VF indexes;
++* consults guard state for ``REQ_GPU_INIT``, ``REQ_GPU_FINI``, and
++  ``REQ_GPU_RESET``;
++* does not enforce coarse VF state; handlers apply prerequisites (for
++  example ``REQ_GPU_FINI`` is ignored unless the VF is **active**).
++
++Accepted events are appended to ``sched->event_queue`` under ``sched->lock``.
++If processing is enabled, ``sriov_sched_work()`` is queued.
++
++Worker
++------
++
++``sriov_sched_process_event()`` moves pending entries out of
++``event_queue`` into priority bands, picks the next event (lowest non-empty
++band first), and calls the handler from the dispatch table. Handlers return
++one of:
++
++``SRIOV_SCHED_EVENT_CONTINUE``
++    Handler finished; free the event and continue the worker loop.
++
++``SRIOV_SCHED_EVENT_STOP_AND_KEEP``
++    Re-queue the event on the same priority band and stop the worker for now
++    (for example while another VF holds full-access).
++
++``SRIOV_SCHED_EVENT_STOP_AND_RELEASE``
++    Full-access request accepted; free the event but leave the full-access
++    window open until the matching release message.
++
++Duplicate events for the same VF in the same priority band are removed when
++a new one is sorted in (when the descriptor sets ``remove_duplicate``).
++
++Full-access arbitration
++=======================
++
++Only one VF may hold full-access at a time in this RFC baseline. The helper
++``sriov_sched_any_share_engine_vf_in_full_access()`` in
++``sriov_sched_event.c`` implements this rule by testing
++``logical_sched_fa_mask`` against the VF's ``ws_mask``.
++
++Typical REQ_GPU_INIT sequence
++-----------------------------
++
++1. Mailbox receives guest init request and queues ``REQ_GPU_INIT``.
++2. Worker enters ``sriov_sched_enter_full_access()`` for that VF,
++   calls ``sriov_sched_stop()`` on every ``sched->ws[]`` entry in the VF's
++   ``ws_mask``, enables PSP mailbox interrupt routing, opens VFMGR ALL access,
++   and enters RLC safe mode. For ``REQ_GPU_INIT`` or ``REQ_GPU_RESET`` only,
++   if the VF was already active, ``sriov_sched_handle_orphan_vf()`` removes
++   it from rotation first.
++3. Handler loads guest boot data if needed, runs
++   ``sriov_sched_context_init()``, updates PF→VF mailbox content, enables the
++   RLCG VF interface, and sends ``READY_TO_ACCESS``. The VF stays non-active
++   until release; the worker returns ``SRIOV_SCHED_EVENT_STOP_AND_RELEASE``
++   and keeps the full-access window open.
++4. Guest completes GPU init inside full-access, then sends ``REL_GPU_INIT``.
++5. Worker exits RLC safe mode, saves context unless the single-VF path
++   skips that save, sets the VF **active**, disables the RLCG VF interface,
++   calls ``sriov_sched_add_vf()``, and restarts world switch on the
++   affected ``ws[]`` objects.
++
++``REQ_GPU_FINI`` and ``REQ_GPU_RESET`` follow the same full-access pattern with
++different handler bodies. A delayed timeout work item (3 seconds when
++``num_vf_per_gfx_sched`` is 1, otherwise 1.5 seconds;
++``sriov_sched_full_access_timeout_ms()``) aborts stuck full-access
++sessions from each VF's ``full_access_start`` timestamp and increments
++``full_access_timeout_cnt``.
++
++Topology and world switch
++=========================
++
++In SR-IOV, each VF is given **dedicated** guest-visible resources — its own
++doorbell set, MMIO BAR views, and framebuffer (FB) in reserved VRAM — so
++normal submission and memory access stay partitioned at the PCI/function
++level. Execution still flows through **shared** GPUIOV hardware scheduler
++blocks on the same die (for example ``GFX_SCH0_RLCV`` on GFX, MMSCH on
++VCN/JPEG): the silicon exposes a fixed number of these blocks, not one
++copy per VF.
++
++A **world switch** is the PF-side operation that changes **which VF's
++scheduling context** is loaded on such a shared block — saved GPU state,
++register set, and the binding between that block and the VF whose work
++should run next — so the common hardware executes the intended guest even
++though each VF keeps its own doorbells, MMIO, and FB.
++
++World switch is needed because those shared blocks can hold only one VF
++context at a time. When more than one VF is **ACTIVE** on the same block,
++the PF **time-slices** (SAVE the outgoing VF, LOAD the incoming VF, RUN)
++through the manual timer in ``sriov_sched_ws_manual.c``. Lifecycle
++**full-access** is different: while the PF programs init/fini/reset for one
++VF, world switch on that VF's ``ws_mask`` is **stopped** until the matching
++release — the guest still uses its dedicated MMIO path inside the window,
++but the shared block is not rotated away.
++
++The rest of this section describes how static ASIC tables become runtime
++``ws[]`` objects and how each VF operation reaches RLCV or MMSCH. The stack
++is easier to follow as two phases: **build-time tables** that describe the
++GPU, and a **runtime path** that walks a VF's hardware list when init, fini,
++or world switch runs.
++
++Build-time topology (Fig. 1)
++----------------------------
++
++**Step 1 — Static ctrl-block table.** Each ASIC exports a compile-time table
++through ``adev->sriov->gfx_funcs->get_gpuiov_ctrl_blocks()`` (for example
++``sriov_gfx_v13_0_gpuiov_blocks[]``). Each row is one GPUIOV scheduling
++instance the PF may drive — for example ``GFX_SCH0_RLCV`` (RLCV on GFX) or
++``VCN_SCH0_MMSCH`` (MMSCH on VCN/JPEG). The row records the block **name**,
++``hw_sched_type`` (GFX or MM), ``sched_block`` (GFX / VCN / JPEG / …),
++default ``sched_mode``, and ``hw_inst`` (which XCC or VCN instance).
++
++**Step 2 — Harvest filter → ``ctrl_blocks[]``.** ``sriov_gpuiov_hw_init()``
++calls ``sriov_gpuiov_ctrl_block_setup()``. For each static-table row,
++``sriov_gpuiov_skip_block()`` drops blocks that harvest disables (GFX rows
++whose ``hw_inst`` is absent from ``adev->gfx.xcc_mask``, VCN/JPEG rows whose
++instance is not present, and similar ASIC rules). Surviving rows are copied
++into runtime ``gpuiov->ctrl_blocks[hw_sched_id]`` with ``enabled = true``.
++These entries are the handles used for all later GPUIOV commands on that
++hardware block.
++
++**Step 3 — Static spatial-partition table.** For a **fixed VF count** layout,
++the ASIC also supplies a ``static_spatial_part_table`` (for example
++``sriov_gfx_v13_0_block_configs_1x1[]``). Each row is one spatial partition:
++
++* ``idx_vf_mask`` — which VF function ids (plus PF) belong to this partition;
++* ``hw_sched_mask`` — which ``ctrl_blocks[]`` indices those VFs may use.
++
++``sriov_sched_copy_static_spatial_part_table()`` copies this into runtime
++``sched->spatial_parts[]``.
++
++**Step 4 — ``ws[]`` objects and VF mapping.** ``sriov_sched_ws_init()`` merges
++ctrl blocks that share the same ``sched_block`` into one logical world-switch
++object ``sched->ws[]`` (OR-ing ``hw_sched_mask``). It then maps each VF in a
++partition onto the ``ws[]`` entries and ``ctrl_blocks[]`` bits implied by that
++partition's ``hw_sched_mask``, filling ``vfs[vf].ws_mask``,
++``vfs[vf].hw_sched_mask``, and ``vfs[vf].block_map[]``.
++
++**Step 5 — Manual policy.** After ``ws[]`` exists, init walks each ``ws``
++object's ``hw_sched_mask`` and binds ``sriov_sched_ws_manual_funcs`` with
++HWSM mode **MANUAL** (PF ``delayed_work`` drives rotation).
++
++Baseline gfx v13 wires one GFX ctrl block and one spatial partition; the same
++machinery scales when the static tables list more blocks.
++
++::
++
++    [ASIC static ctrl-block table]
++      GFX_SCH0_RLCV, VCN_SCH0_MMSCH, ...  (name, sched_block, sched_mode, hw_inst)
++                    |
++                    |  sriov_gpuiov_ctrl_block_setup()
++                    |  sriov_gpuiov_skip_block()  (harvest / instance filter)
++                    v
++              gpuiov->ctrl_blocks[hw_sched_id]   <-- runtime HW handles
++
++    [ASIC static spatial-partition table]   (fixed num_vf layout)
++      idx_vf_mask + hw_sched_mask per partition
++                    |
++                    |  sriov_sched_copy_static_spatial_part_table()
++                    |    -> gfx provider -> sriov_sched_apply_static_spatial_part_table()
++                    v
++              sched->spatial_parts[]
++                    |
++                    |  sriov_sched_ws_init()  (merge by sched_block)
++                    v
++              sched->ws[]  +  vfs[vf].hw_sched_mask / ws_mask
++                    |
++                    |  sriov_sched_ws_manual_funcs (RFC baseline)
++                    v
++              PF delayed_work timer rotation
++
++**Fig. 1** Build-time tables to runtime objects.
++
++Runtime VF operation (Fig. 2)
++-----------------------------
++
++Once topology is built, **hw_init** only adds or removes VFs from rotation;
++it does not rebuild the tables. Operating on a VF always reduces to: *find
++which hardware blocks this VF owns, then drive each block through HWSM to
++program the hardware.*
++
++**Entry points**
++
++* **Lifecycle** (``REQ_GPU_INIT``, fini, reset) — the event worker stops the
++  affected ``ws_mask``, runs handlers such as ``sriov_sched_context_init()``,
++  then resumes or leaves full-access open.
++* **Time-sliced world switch** — ``sriov_sched_ws_manual_work()`` picks the
++  next ACTIVE VF on a ``ws`` object and calls ``sriov_sched_ws_save()`` /
++  ``sriov_sched_ws_load()``.
++
++**Per-VF hardware walk**
++
++1. Resolve the target ``vf_idx`` and its ``vfs[vf].ws_mask`` /
++   ``vfs[vf].hw_sched_mask`` (from the spatial-partition map in Fig. 1).
++2. For each ``ws`` in ``ws_mask``, run the manual ``delayed_work`` rotation
++   policy bound at init.
++3. For each ``hw_sched_id`` set in that ``ws->hw_sched_mask``, call into
++   ``sched->hw_state_machine[hw_sched_id]``:
++
++   * **MANUAL** — ``sriov_hwsm_run()`` → ``sriov_goto_state_manual()`` steps
++     through GPUIOV commands (IDLE → SAVE → SHUTDOWN → LOAD/INIT → RUN).
++
++4. ``sriov_gpuiov.c`` submits each command through PSP IOVM or MMIO to the
++   underlying block — RLCV for GFX ctrl blocks.
++
++Following **Fig. 2**, a manual GFX time slice on VF1: the Layer-2 timer fires
++on the GFX ``ws`` object, ``sriov_sched_ws_load()`` loops every
++``hw_sched_id`` in ``ws->hw_sched_mask``, and HWSM issues LOAD/RUN GPUIOV
++commands to each RLCV instance. A ``REQ_GPU_INIT`` on VF1 instead stops that
++``ws_mask``, walks the same hardware list through INIT/RUN inside the
++full-access handler, and only re-enters rotation after ``REL_GPU_INIT``.
++
++::
++
++    mailbox event  or  ws timer
++            |
++            v
++    pick vf_idx  (lifecycle handler or ws rotation)
++            |
++            v
++    vfs[vf].ws_mask  /  hw_sched_mask   (from spatial-part table)
++            |
++            v
++    +------------------+
++    | sched->ws[]      |  manual: delayed_work, round-robin VF
++    | (per sched_block)|
++    +--------+---------+
++             |
++             |  for each hw_sched_id in ws->hw_sched_mask
++             v
++    +------------------+
++    | hw_state_machine |
++    | [hw_sched_id]    |  MANUAL: IDLE/SAVE/LOAD/RUN cmd sequence
++    +--------+---------+
++             |
++             v
++    gpuiov->ctrl_blocks[hw_sched_id]
++             |
++             v
++    GPUIOV command  --->  RLCV (GFX)
++
++**Fig. 2** Runtime path from event/timer to programmed hardware.
++
++Init sequence (reference)
++-------------------------
++
++Services register on the SR-IOV ``init_func`` chain in this order: GPUIOV,
++mailbox, FFBM, VFMGR, scheduler. Each service runs ``sw_init`` in that
++order, then ``hw_init`` in the same order. Scheduler ``late_init`` / ``late_fini``
++run after all services complete hardware init / before hardware fini.
++
++Scheduler-specific hooks:
++
++``sriov_sched_sw_init()``
++    Event queue, workqueue, and guard init for ``sched->vfs[]``.
++
++``sriov_gpuiov_hw_init()`` (runs earlier on the chain)
++    ``sriov_gpuiov_ctrl_block_setup()`` — static table → ``ctrl_blocks[]``
++    after harvest filter.
++
++``sriov_sched_hw_init()``
++    ``sriov_sched_copy_static_spatial_part_table()`` → ``spatial_parts[]``,
++    then ``sriov_sched_ws_init()`` (build ``ws[]``, map ``sched->vfs[]``,
++    bind ``sriov_sched_ws_manual_funcs``).
++
++``sriov_sched_late_init()``
++    Save PF context and ``sriov_sched_event_queue_process_start()`` (arm the
++    event worker).
++
++Runtime membership only:
++
++``sriov_sched_add_vf()`` / ``sriov_sched_remove_vf()``
++    Connect or disconnect a VF from ``ws[]`` rotation after ``REL_GPU_INIT`` /
++    fini.
++
++``sriov_sched_start_all()``
++    Starts world switches (non-GFX ``ws[]`` first, then GFX).
++
++Default GFX ``time_slice`` for the 1VF baseline is ``U32_MAX`` when
++``SRIOV_FLAG_DISABLE_SELF_SWITCH`` is set (``sriov_sched_get_gfx_time_slice()``
++during ``sriov_sched_hw_init()``); multi-VF layouts use 6000 µs.
++
++Implementation status (baseline)
++-------------------------------------------
++
++The data structures and merge logic support multiple ctrl blocks and
++``sched_block`` types. The current gfx v13 baseline wires only a minimal subset;
++full tables are added per ASIC through ``get_gpuiov_ctrl_blocks()``.
++
+++---------------------------+-----------------------------------------------+
++| Area                      | Baseline today                                |
+++===========================+===============================================+
++| Static ctrl blocks        | One entry: ``GFX_SCH0_RLCV`` (XCC 0 only)     |
+++---------------------------+-----------------------------------------------+
++| ``hw_sched_type`` enum    | ``SRIOV_GPUIOV_SCHED_GFX`` only               |
+++---------------------------+-----------------------------------------------+
++| World-switch vtable       | GFX manual switch only; MM types return NULL  |
+++---------------------------+-----------------------------------------------+
++| ``sched->ws[]``           | Typically one GFX object at runtime           |
+++---------------------------+-----------------------------------------------+
++| Spatial partitions        | ``num_spatial_partitions = 1``                |
+++---------------------------+-----------------------------------------------+
++| Partition hw_sched_mask   | GFX blocks only in spatial-part copy          |
+++---------------------------+-----------------------------------------------+
++| Multi-XCC GFX blocks      | ``GFX_SCH0`` only; ``xcc_mask`` hooks present |
+++---------------------------+-----------------------------------------------+
++| Event ``sched_block``     | Mostly ``BLOCK_ALL`` (GFX-only equivalent)    |
+++---------------------------+-----------------------------------------------+
++| Per-block ``time_slice``  | 1VF baseline: ``U32_MAX`` (self-switch off);  |
++|                           | multi-VF: GFX 6000 µs                         |
+++---------------------------+-----------------------------------------------+
++
++Multi-XCC framework (extension hooks)
++-------------------------------------
++
++Some ASICs expose multiple **XCCs** on one GPU. Each enabled XCC typically has
++its own GPUIOV GFX scheduler block (``GFX_SCHx_RLCV`` with ``hw_inst = x``).
++
++Multi-XCC is independent of multi-VF: IP discovery requires
++``hweight32(xcc_mask) % num_vfs == 0``.
++
++**Shape on a multi-XCC ASIC (example):** one GFX ``ws`` object still
++handles VF fairness; its ``hw_sched_mask`` ORs all enabled ``GFX_SCHx_RLCV``
++blocks. Each timer iteration calls ``sriov_sched_ws_load()`` (or ``ws_save``
++before it), which loops every ``hw_sched_id`` in that mask and drives
++``sriov_hwsm_run()`` → ``sriov_goto_state_manual()`` on that XCC before moving
++to the next VF. VCN/JPEG remain separate
++``sched_block`` values with their own world-switch objects.
++
++**Baseline today:** only ``GFX_SCH0_RLCV`` is registered. The multi-XCC
++hooks are:
++
++``adev->gfx.xcc_mask``
++    Harvest mask; stored in ``spatial_parts[].xcc_mask``.
++
++``sriov_gpuiov_skip_block()``
++    Omits **GFX** static-table entries whose ``hw_inst`` is not enabled.
++
++``sriov_gfx_v13_0_sched_copy_static_spatial_part_table()`` (via
++    ``adev->sriov->gfx_funcs->sched_copy_static_spatial_part_table``)
++    Builds ``part->hw_sched_mask`` from **GFX** ctrl blocks matching
++    ``xcc_mask`` (MM blocks are not included yet).
++
++``sriov_sched_ws_save()`` / ``sriov_sched_ws_load()``
++    One rotation step: for each ctrl block in ``ws->hw_sched_mask``, call
++    ``sriov_hwsm_pause()`` / ``sriov_hwsm_run()`` which invoke the per-block
++    GPUIOV FSM.
++
++``sriov_gpuiov_ctrl_block_xcc_mask()``
++    Maps ``hw_inst`` to IOVM ``xcc_mask`` for PSP-mediated GPUIOV commands.
++
++``sriov_gmc_v13_0_gpuiov_set_vf_fb()``
++    Programs VF FB registers on each GC instance in ``xcc_mask``.
++
++``sriov_ip_discovery_trim_ip_list()``
++    Validates ``hweight32(xcc_mask) % num_vfs == 0`` and trims guest IP tables.
++
++Time-sliced world switch
++------------------------
++
++Time-sliced world switch loop
++~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
++
++After ``REL_GPU_INIT``, ``sriov_sched_add_vf()`` then
++``sriov_sched_start()`` attach the VF to each active ``ws`` in ``vfs[vf].ws_mask``
++(``add_vf`` sets ``active_vfs`` and may queue ``delayed_work`` for manual ws;
++``start()`` arms ``switch_running``). Each manual timer iteration selects the
++next ACTIVE VF, runs ``sriov_sched_ws_load()`` (GPUIOV RUN on every ctrl block
++in ``hw_sched_mask``), and requeues after the VF's ``time_slice`` when more
++than one VF is active on the ``ws`` object.
++``sriov_sched_stop()`` (full-access or teardown) calls ``sriov_sched_ws_save()``
++and cancels manual rotation. With one ACTIVE VF the manual loop stops by default
++(``SRIOV_FLAG_DISABLE_SELF_SWITCH`` at probe).
++
++**Manual** ws objects use the policy in ``sriov_sched_ws_manual.c``:
++
++::
++
++    sriov_sched_ws_manual_work()
++      -> next_vf = round-robin (active_vfs & allowed_vf_assignment)
++      -> sriov_sched_ws_load(ws, next_vf)
++           for each hw_sched_id in ws->hw_sched_mask:
++             sriov_hwsm_run() -> sriov_goto_state_manual(..., RUN_GPU)
++      -> requeue after time_slice if multiple ACTIVE VFs
++
++``sriov_goto_state_manual()`` in ``sriov_hwsm.c`` steps each hw_sched block
++through IDLE → SAVE → SHUTDOWN → LOAD/INIT → RUN until the target VF is loaded.
++
++``struct sriov_sched_ws_funcs`` (manual vtable in this RFC) provides
++``init`` / ``fini``, ``start`` / ``stop``, ``add_vf`` / ``remove_vf``, and
++``update_time_slice`` to manage each ``ws`` object.
++
++Context transfer and teardown are separate helpers exported from
++``sriov_sched_switch.h`` and called directly by event handlers:
++
++``sriov_sched_context_init()`` / ``sriov_sched_context_load()`` / ``sriov_sched_context_save()``
++    Prepare or transfer hardware scheduling contexts for a VF on a scheduler
++    block.
++
++``sriov_sched_context_switch_to_vf_saved()``
++    Load a previously saved VF context during world switch.
++
++``sriov_sched_shutdown_vf()`` / ``sriov_sched_reset()``
++    Tear down or rebuild switch state after FINI or reset.
++
++Event handlers call these helpers during init, fini, and reset paths. Outside
++full-access, ``sriov_sched_start()`` starts the time-sliced world
++switch loop.
++
++VF guard limits
++===============
++
++Each ``struct sriov_sched_vf`` embeds a ``struct sriov_guard`` that tracks
++rolling counts of disruptive events (exclusive-mod, exclusive-timeout, and
++excessive interrupts in this RFC). ``sriov_guard_add_active_event()``
++increments the relevant counter inside a configurable time window when mailbox
++decode or lifecycle queueing runs.
++
++Default thresholds (from ``sriov_guard.h``):
++
++.. list-table:: Default guard thresholds
++   :header-rows: 1
++   :widths: 35 25 20
++
++   * - Guard event
++     - Window (default)
++     - Max count
++   * - EXCLUSIVE_MOD
++     - 60 s
++     - 9
++   * - EXCLUSIVE_TIMEOUT
++     - 500 s
++     - 2
++   * - ALL_INT
++     - 60 s
++     - 56
++
++If a threshold is exceeded, queueing returns
++``SRIOV_GUARD_EVENT_OVERFLOW_ERR`` and the mailbox layer can fail the
++guest request. Guard state is reset through ``sriov_guard_vf_init()``,
++``sriov_guard_vf_remove()``, or ``sriov_guard_vf_reset()`` (for example
++during scheduler ``sw_init`` / ``sw_fini`` or ``sriov_sched_init_vf_state()``).
++
++This prevents a misbehaving or stuck guest from flooding the scheduler
++priority bands with reset or init loops.
++
++Interaction with other SR-IOV blocks
++====================================
++
++Mailbox
++    Produces scheduler events from VF messages and sends PF→VF responses such
++    as ``READY_TO_ACCESS``.
++
++VFMGR
++    Programs VF framebuffer boot tables and opens or closes FB, doorbell, and
++    ALL access during full-access.
++
++GPUIOV
++    Provides spatial-partition and hardware-scheduler tables consumed by
++    topology setup; receives GPUIOV commands that drive RLCV or MMSCH world
++    switch.
++
++PSP / NBIF
++    Mailbox interrupt routing, RLC safe mode, and RLCG VF interface during
++    full-access.
++
++Suggested reading order
++=======================
++
++1. ``enum sriov_sched_event_id`` and mailbox decode paths in
++   ``sriov_mailbox.c``.
++2. Queue and worker in ``sriov_sched_event.c``
++   (``sriov_sched_queue_event_ex``, ``sriov_sched_work``, and
++   ``sriov_sched_enter_full_access``).
++3. Topology setup in ``sriov_sched_switch.c``
++   (``sriov_sched_ws_init``, ``sriov_sched_ws_remap_vf_assignment``, spatial-partition copy).
++4. Manual world-switch policy in ``sriov_sched_ws_manual.c`` and GPUIOV FSM in
++   ``sriov_hwsm.c`` (``sriov_sched_ws_load`` / ``sriov_goto_state_manual``).
++5. Manual switch actions (``context_*`` and ``sriov_sched_reset``).
++6. Guard checks in ``sriov_guard.c`` before queueing.
 -- 
 2.34.1
 
