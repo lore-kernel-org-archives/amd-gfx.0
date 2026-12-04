@@ -2,71 +2,83 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60050606A31D
-	for <amd-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 04:12:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D831606A31D
+	for <amd-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 04:12:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=SaN0bbGa
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IL+VIV3k
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D525F10EE22;
-	Mon,  7 Dec 2026 04:12:10 +0000 (UTC)
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com
- [74.125.82.197])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 43F2310E9CC
- for <amd-gfx@lists.freedesktop.org>; Sun,  6 Dec 2026 17:22:50 +0000 (UTC)
-Received: by mail-dy1-f197.google.com with SMTP id
- 5a478bee46e88-384c78aa0dbso3286422eec.0
- for <amd-gfx@lists.freedesktop.org>; Sun, 06 Dec 2026 09:22:50 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id EFB9D10EE32;
+	Mon,  7 Dec 2026 04:12:11 +0000 (UTC)
+Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com
+ [209.85.219.70])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8C6D310ED0F
+ for <amd-gfx@lists.freedesktop.org>; Fri,  4 Dec 2026 23:42:40 +0000 (UTC)
+Received: by mail-qv1-f70.google.com with SMTP id
+ 6a1803df08f44-921dd972129so33241026d6.3
+ for <amd-gfx@lists.freedesktop.org>; Fri, 04 Dec 2026 15:42:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1796577769; x=1797182569;
+ d=google.com; s=20260707; t=1796427759; x=1797032559;
  darn=lists.freedesktop.org; 
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=M6WWEs2yCN81yiZLQsWp7tlFI1iVL9fl47hpQghhG0Y=;
- b=SaN0bbGaYMHH5LSYAazf//OLQ8fDYCurLqNs3qixKZFItS3wqtcEvgP9ptdFYmAJPR
- aece6U2HgO/m1NvkO5Z7dSd+41Ba3pZ0Oxjo51IZ7m13UyizSpv5rHlmKOVr8QOD1B6t
- zU7AtrE6Ycx2TwOZbildhmhnxXrIG3ArOOFPl6ADxFqt9zRlVVzagDY4fMaKp0Iriom0
- 8D0I1nJJKeFQta6MXM8rUJCAmc0gxygMKFgAQT6GrZJj52SdshsE/+hcLZEbDBrwG9Bc
- +Sp4bT1e0iIoXCd08ZDMvrKGfnqhzDfQQUJKVXaOsV7xwGHm6BWiILNjnrM8Z0RR+hYm
- s3JQ==
+ :content-type; bh=ysNrSP9/hrQYrM/tMcbCYMzJpRmjeUEzNGxb2K1NhAA=;
+ b=IL+VIV3k2QWQQnv5g1mKjr5F8uel0fYFXcPcMIHHYlzTxT0Mk9PWWG8Mvev9LYX0zN
+ mnsdP6vvlABugUItEiv34P7wyPyuGHGnNb6wcH0Jxa5wdeRpqZgE3QKZh2fhuYmHKXv0
+ scR26RQHOphkuO1dlKXv0aXmH614H/fbmZ8JHzYD09cdsjy3PvpTEmUZRFTYJx5lSjG6
+ LHM108L2ERM8WnTayoYZoBV0ULSoU6G3aZpoqwQsHrjEXF+nWHUQVt90RLRZwgq1Cmcm
+ p2zEvYCWRHaWZR8Qm91CyWmH3Jlcl0/9LkdUwvSXNHNv1gI7+E1mS1i1YxHmwV2YEOHB
+ osCg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796577769; x=1797182569;
+ d=1e100.net; s=20260707; t=1796427759; x=1797032559;
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=M6WWEs2yCN81yiZLQsWp7tlFI1iVL9fl47hpQghhG0Y=;
- b=blfP1XUwRiJsjRgVGKkeDadPWoHDtHjcxgEFZcHyFR04FpudLGAY1j1+ilCL3qgRZ2
- ozeThzxYFHBorh0xr8ZYtn5ZVqyQlwBAjw8E7SVsY5aSvtlyatnTtZYO+bDruEX7leNr
- 0HVi4vRRHL5K90ZzZyGHgChFJG1WfOgR+7RWm7pRaXIwPJGKI5K667iN1YxSktF6Ese8
- 70FQ2AO6CxHwsOnPFOd2HQ67ZfJQdrI3WQdY8XkmoTJGvKXWVd7Bvo5EClk4cGUvQy0c
- wLCND2PxWEiN3y4o1yhkmBzqL0CwGDRHfHrH6hxgYjxrwvEGC2eEzGK6YOEKfqrYlFnj
- R6GQ==
+ bh=ysNrSP9/hrQYrM/tMcbCYMzJpRmjeUEzNGxb2K1NhAA=;
+ b=dQMMI3UkHU5Lv0b83M+Ov9Bg4aK+GufJ1pFRBjBH00t92MSY+853I2ZPBI2Z3rCLfr
+ dX+Zie+s+p70onJerqBY/NhHF66ADy09slxr5e1Ud+F1+4j7vI9mYV4OT/Q34HJniGdy
+ W3fKL/9u9/BrnP8KrELMaIFoEfRZH2+WzHxi/qcSTWpv8Xd1S6W1Uqbxu2OhyO85Jzzs
+ J4hVVVMR8sO3gQiT8684RPOgG5t+6NpZc6eMhLnUclGpUR3UySh//EFkdKoOQscL8wvq
+ kEuqYnbh0iDT94ciBwWIiJho//wpv9GbDo35XrMiquJvlCc/ngz4UVdOLiVt4IguteE2
+ N/4Q==
 X-Forwarded-Encrypted: i=1;
- AL+hErG5qSIN3KJgoO4wPBRzGaLyXrvKYaBpCrbE1orYeczdA/VbhOtghYr/cqHp14fV6d94Q5eMwgys@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHJAREToxfc5sYp8xeARj/A/wdy7oltu9eLWExqT2PLqAXFhWYP
- vQQTy3ePaoBC8h9m/7ancfcgqhwO8Udwy40LDX3qMHj0kLi3BVhfvBy7b+997+J8QFqQPKp3Bt8
- obHoOgsyGHQ==
-X-Received: from dybpk23.prod.google.com
- ([2002:a05:7301:4297:b0:387:491a:9d74])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:7300:8811:b0:386:a70b:75dc
- with SMTP id 5a478bee46e88-3875212b893mr9115793eec.11.1796577769217; Sun, 06
- Dec 2026 09:22:49 -0800 (PST)
-Date: Sun,  6 Dec 2026 09:22:41 -0800
-In-Reply-To: <20261206172242.3911853-1-irogers@google.com>
+ AL+hErFDATfIVB2Jh7K6ZHljrAEsGIQvn7m5G0SJQJUFqnc3vEvtMDVVYMsqG+vC7r/s97lBF0nshfUY@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uFT5uK4toxhHFXdlzElE/hoR5GN6kiuexRoWjQD54OgSznE670M
+ w/6CFgdAZt4UD0JxrZJ3oLnSIVYOutztTCYbtVDFlIbqm570AQMRY59mJj8oUZ9IrazwhOilwct
+ EFT+I2t4FM6U3nA==
+X-Received: from qvbre18.prod.google.com
+ ([2002:a05:6214:5e12:b0:921:26ff:214c])
+ (user=gildekel job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6214:2b82:b0:921:8919:8cd6 with SMTP id
+ 6a1803df08f44-921e244f479mr59608816d6.11.1796427759457; 
+ Fri, 04 Dec 2026 15:42:39 -0800 (PST)
+Date: Fri,  4 Dec 2026 18:42:38 -0500
+In-Reply-To: <20261111160814.21326-14-mwen@igalia.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
-References: <20261206172242.3911853-1-irogers@google.com>
+References: <20261111160814.21326-1-mwen@igalia.com>
+ <20261111160814.21326-14-mwen@igalia.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261206172242.3911853-2-irogers@google.com>
-Subject: [PATCH 1/2] drm/amdgpu: Wait for xcp sysfs kobject release on fini
-From: Ian Rogers <irogers@google.com>
-To: Alex Deucher <alexander.deucher@amd.com>, 
- "=?UTF-8?q?Christian=20K=C3=B6nig?=" <christian.koenig@amd.com>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: Danilo Krummrich <dakr@kernel.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
+Message-ID: <20261204234238.2132948-1-gildekel@google.com>
+Subject: Re: [PATCH v5 13/15] drm/amd/display: allow individual colorop changes
+From: Gil Dekel <gildekel@google.com>
+To: Melissa Wen <mwen@igalia.com>
+Cc: dri-devel@lists.freedesktop.org, intel-gfx@lists.freedesktop.org, 
+ intel-xe@lists.freedesktop.org, amd-gfx@lists.freedesktop.org, 
+ Uma Shankar <uma.shankar@intel.com>, 
+ Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>,
+ Sean Paul <sean@poorly.run>, airlied@gmail.com, 
+ simona@ffwll.ch, mripard@kernel.org, tzimmermann@suse.de, 
+ maarten.lankhorst@linux.intel.com, alexander.deucher@amd.com, 
+ alex.hung@amd.com, aurabindo.pillai@amd.com, christian.koenig@amd.com, 
+ harry.wentland@amd.com, sunpeng.li@amd.com, contact@emersion.fr, 
+ daniels@collabora.com, sebastian.wick@redhat.com, siqueira@igalia.com, 
+ Xaver Hugl <xaver.hugl@gmail.com>,
+ Pekka Paalanen <pekka.paalanen@collabora.com>, 
+ Matthew Schwartz <matthew.schwartz@linux.dev>, kernel-dev@igalia.com, 
+ Rob Clark <robin.clark@oss.qualcomm.com>, Dmitry Baryshkov <lumag@kernel.org>, 
+ Marijn Suijten <marijn.suijten@somainline.org>, linux-arm-msm@vger.kernel.org, 
+ freedreno@lists.freedesktop.org, louis.chauvet@bootlin.com, 
+ John Harrison <John.Harrison@igalia.com>
 Content-Type: text/plain; charset="UTF-8"
 X-Mailman-Approved-At: Mon, 07 Dec 2026 04:11:42 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
@@ -79,221 +91,50 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-26.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+X-Spam-Status: No, score=-16.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT,
+	USER_IN_DEF_DKIM_WL autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-struct amdgpu_xcp_res_details (embedded in struct amdgpu_xcp_cfg) and
-struct amdgpu_xcp (embedded in adev->xcp_mgr) each embed a struct
-kobject whose kobj_types lacked .release callbacks. On teardown or
-kobject_init_and_add() error unwind, the enclosing structures can be
-freed before final kobject cleanup completes (for example under
-CONFIG_DEBUG_KOBJECT_RELEASE=y).
+Hi Melissa,
 
-In addition, amdgpu_xcp_sysfs_entries_init() adds xcp->kobj for every
-slot with xcp->ddev set (regardless of xcp->valid, which dynamically
-controls attribute visibility via amdgpu_xcp_attrs_is_visible()), while
-amdgpu_xcp_sysfs_entries_fini() previously skipped !xcp->valid slots and
-amdgpu_xcp_sysfs_entries_init()'s error path did not unwind earlier
-slots.
+Caveat: I am not involved with AMD and have not compiled or tested this.
+I read through it because we hit the same committed-state fallback
+pattern on i915, so take these as inspection-only observations that
+might be worth double-checking.
 
-Add completion-based release callbacks to xcp_cfg_res_sysfs_ktype and
-xcp_sysfs_ktype, remove/put/wait on teardown and error unwind, and key
-amdgpu_xcp_sysfs_entries_fini() / amdgpu_xcp_sysfs_entries_update() off
-xcp->kobj.state_in_sysfs.
+> +	colorop_state = drm_atomic_get_new_colorop_state(state, colorop);
+>  	if (!colorop_state)
+> -		return -EINVAL;
+> +		colorop_state = colorop->state;
+>  
+>  	return __set_colorop_in_tf_1d_curve(dc_plane_state, colorop_state);
 
-Fixes: 4ae86dc87850 ("drm/amdgpu: Add sysfs nodes to get xcp details")
-Fixes: cbbab29246c8 ("drm/amdgpu: Add sysfs nodes for partition")
-Signed-off-by: Ian Rogers <irogers@google.com>
----
-Context:
-  Following the Linux Plumbers Conference discussion [1], the __must_init
-  attribute (wrapping Clang's require_explicit_initialization) was queued
-  in driver-core-next for v7.5-rc1 via commit b8a53320a885 ("Compiler
-  Attributes: Add __must_init macro"), and commit 45eeed1f8094 ("kobject:
-  Require explicit initialization of struct kobj_type::release") annotated
-  struct kobj_type::release and marked remaining sites with broken kobject
-  lifetime using FIXME comments. This patch resolves one of those FIXME
-  sites.
+Every other refactored helper in this patch validates colorop->type and
+returns -EINVAL on mismatch, except __set_dm_plane_colorop_degamma(),
+which dropped its previous BIT(curve_1d_type) &
+amdgpu_dm_supported_degam_tfs check without adding an explicit
+`colorop->type != DRM_COLOROP_1D_CURVE` check.
 
-  [1] https://lpc.events/event/20/contributions/2392/
+Also, since this pattern appears nine times across 05/15 and 13/15 (and
+i915 and vkms need the exact same lookup), would it make sense to pull a
+shared lock-asserting drm_atomic_get_new_or_current_colorop_state()
+helper into this series?
 
- drivers/gpu/drm/amd/amdgpu/amdgpu_xcp.c | 57 +++++++++++++++----------
- drivers/gpu/drm/amd/amdgpu/amdgpu_xcp.h |  3 ++
- 2 files changed, 38 insertions(+), 22 deletions(-)
+> +	drm_dbg(dev, "3x4 matrix colorop with ID: %d\n", colorop->base.id);
+> +	blob = colorop_state->data;
+> +	if (blob->length == sizeof(struct drm_color_ctm_3x4)) {
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_xcp.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_xcp.c
-index 8e21bf57596c..3da4f9ab5d70 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_xcp.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_xcp.c
-@@ -796,17 +796,15 @@ static const struct sysfs_ops xcp_cfg_res_sysfs_ops = {
- 	.show = xcp_cfg_res_sysfs_attr_show,
- };
- 
-+static void xcp_cfg_res_sysfs_release(struct kobject *kobj)
-+{
-+	struct amdgpu_xcp_res_details *xcp_res = to_xcp_res(kobj);
-+
-+	complete(&xcp_res->kobj_unregister);
-+}
-+
- static const struct kobj_type xcp_cfg_res_sysfs_ktype = {
--	/*
--	 * FIXME: Broken kobject lifetime (needs follow-up fix): xcp_res->kobj
--	 * is embedded in struct amdgpu_xcp_cfg, freed by parent xcp_cfg->kobj's
--	 * xcp_cfg_sysfs_release(). While an added child pins xcp_cfg->kobj
--	 * until kobject_cleanup() finishes, if kobject_init_and_add() fails in
--	 * amdgpu_xcp_cfg_sysfs_init() no parent reference is held and
--	 * kfree(xcp_cfg) can race with delayed cleanup under
--	 * CONFIG_DEBUG_KOBJECT_RELEASE.
--	 */
--	.release = NULL,
-+	.release = xcp_cfg_res_sysfs_release,
- 	.sysfs_ops = &xcp_cfg_res_sysfs_ops,
- 	.default_groups = xcp_cfg_res_sysfs_groups,
- };
-@@ -981,12 +979,14 @@ static void amdgpu_xcp_cfg_sysfs_init(struct amdgpu_device *adev)
- 	for (i = 0; i < xcp_cfg->num_res; i++) {
- 		xcp_res = &xcp_cfg->xcp_res[i];
- 		rid = xcp_res->id;
-+		init_completion(&xcp_res->kobj_unregister);
- 		r = kobject_init_and_add(&xcp_res->kobj,
- 					 &xcp_cfg_res_sysfs_ktype,
- 					 &xcp_cfg->kobj, "%s",
- 					 xcp_res_names[rid]);
- 		if (r) {
- 			kobject_put(&xcp_res->kobj);
-+			wait_for_completion(&xcp_res->kobj_unregister);
- 			goto err;
- 		}
- 	}
-@@ -996,7 +996,9 @@ static void amdgpu_xcp_cfg_sysfs_init(struct amdgpu_device *adev)
- err:
- 	while (i--) {
- 		xcp_res = &xcp_cfg->xcp_res[i];
-+		kobject_del(&xcp_res->kobj);
- 		kobject_put(&xcp_res->kobj);
-+		wait_for_completion(&xcp_res->kobj_unregister);
- 	}
- 
- 	sysfs_remove_file(&xcp_cfg->kobj, &supp_nps_sysfs_mode.attr);
-@@ -1017,7 +1019,9 @@ static void amdgpu_xcp_cfg_sysfs_fini(struct amdgpu_device *adev)
- 	xcp_cfg = adev->xcp_mgr->xcp_cfg;
- 	for (i = 0; i < xcp_cfg->num_res; i++) {
- 		xcp_res = &xcp_cfg->xcp_res[i];
-+		kobject_del(&xcp_res->kobj);
- 		kobject_put(&xcp_res->kobj);
-+		wait_for_completion(&xcp_res->kobj_unregister);
- 	}
- 
- 	sysfs_remove_file(&xcp_cfg->kobj, &supp_nps_sysfs_mode.attr);
-@@ -1070,14 +1074,15 @@ static const struct attribute_group amdgpu_xcp_attrs_group = {
- 	.is_visible = amdgpu_xcp_attrs_is_visible
- };
- 
-+static void xcp_sysfs_release(struct kobject *kobj)
-+{
-+	struct amdgpu_xcp *xcp = to_xcp(kobj);
-+
-+	complete(&xcp->kobj_unregister);
-+}
-+
- static const struct kobj_type xcp_sysfs_ktype = {
--	/*
--	 * FIXME: Broken kobject lifetime (needs follow-up fix): xcp->kobj is
--	 * embedded in adev->xcp_mgr; amdgpu_xcp_sysfs_entries_fini() calls
--	 * kobject_put() and amdgpu_device_fini_sw() later calls
--	 * kfree(adev->xcp_mgr) without waiting for final kobject cleanup.
--	 */
--	.release = NULL,
-+	.release = xcp_sysfs_release,
- 	.sysfs_ops = &kobj_sysfs_ops,
- };
- 
-@@ -1092,10 +1097,12 @@ static void amdgpu_xcp_sysfs_entries_fini(struct amdgpu_xcp_mgr *xcp_mgr, int n)
- 
- 	for (n--; n >= 0; n--) {
- 		xcp = &xcp_mgr->xcp[n];
--		if (!xcp->ddev || !xcp->valid)
-+		if (!xcp->ddev || !xcp->kobj.state_in_sysfs)
- 			continue;
- 		sysfs_remove_group(&xcp->kobj, &amdgpu_xcp_attrs_group);
-+		kobject_del(&xcp->kobj);
- 		kobject_put(&xcp->kobj);
-+		wait_for_completion(&xcp->kobj_unregister);
- 	}
- }
- 
-@@ -1109,19 +1116,24 @@ static void amdgpu_xcp_sysfs_entries_init(struct amdgpu_xcp_mgr *xcp_mgr)
- 		xcp = &xcp_mgr->xcp[i];
- 		if (!xcp->ddev)
- 			break;
-+		init_completion(&xcp->kobj_unregister);
- 		r = kobject_init_and_add(&xcp->kobj, &xcp_sysfs_ktype,
- 					 &xcp->ddev->dev->kobj, "xcp");
- 		if (r)
--			goto out;
-+			goto out_put;
- 
- 		r = sysfs_create_group(&xcp->kobj, &amdgpu_xcp_attrs_group);
- 		if (r)
--			goto out;
-+			goto out_del;
- 	}
- 
- 	return;
--out:
-+out_del:
-+	kobject_del(&xcp->kobj);
-+out_put:
- 	kobject_put(&xcp->kobj);
-+	wait_for_completion(&xcp->kobj_unregister);
-+	amdgpu_xcp_sysfs_entries_fini(xcp_mgr, i);
- }
- 
- static void amdgpu_xcp_sysfs_entries_update(struct amdgpu_xcp_mgr *xcp_mgr)
-@@ -1134,7 +1146,8 @@ static void amdgpu_xcp_sysfs_entries_update(struct amdgpu_xcp_mgr *xcp_mgr)
- 		xcp = &xcp_mgr->xcp[i];
- 		if (!xcp->ddev)
- 			continue;
--		sysfs_update_group(&xcp->kobj, &amdgpu_xcp_attrs_group);
-+		if (xcp->kobj.state_in_sysfs)
-+			sysfs_update_group(&xcp->kobj, &amdgpu_xcp_attrs_group);
- 		amdgpu_ualink_xcp_sysfs_update(xcp);
- 	}
- 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_xcp.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_xcp.h
-index 33157409eda0..dc6c4a4cc1b2 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_xcp.h
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_xcp.h
-@@ -24,6 +24,7 @@
- #ifndef AMDGPU_XCP_H
- #define AMDGPU_XCP_H
- 
-+#include <linux/completion.h>
- #include <linux/pci.h>
- #include <linux/xarray.h>
- 
-@@ -74,6 +75,7 @@ struct amdgpu_xcp_res_details {
- 	u8 num_inst;
- 	u8 num_shared;
- 	struct kobject kobj;
-+	struct completion kobj_unregister;
- };
- 
- struct amdgpu_xcp_cfg {
-@@ -120,6 +122,7 @@ struct amdgpu_xcp {
- 	struct amdgpu_sched	gpu_sched[AMDGPU_HW_IP_NUM][AMDGPU_RING_PRIO_MAX];
- 	struct amdgpu_xcp_mgr *xcp_mgr;
- 	struct kobject kobj;
-+	struct completion kobj_unregister;
- 	struct amdgpu_xcp_ualink ualink;
- 	uint64_t unique_id;
- };
--- 
-2.56.1.915.g69d5ec7298-goog
+This relies on 08/15 rejecting NULL blobs in drm_atomic_check_only(). A
+defensive `if (!blob) return -EINVAL;` might be worth adding in case a
+direct KUnit caller invokes this without going through core atomic
+check.
 
+Assisted-by: Gemini
+Assisted-by: Claude:claude-fable-5.2
+
+Thanks,
+Gil
