@@ -2,70 +2,66 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D396A606A32D
-	for <amd-gfx@archiver.kernel.org>; Fri,  4 Dec 2026 10:53:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 355B4606A322
+	for <amd-gfx@archiver.kernel.org>; Fri,  4 Dec 2026 10:53:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=rn41Cqav
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=1UYsNS4V
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 75F7B10E756;
-	Fri,  4 Dec 2026 10:52:55 +0000 (UTC)
-Received: from BL2PR02CU003.outbound.protection.outlook.com
- (mail-eastusazon11011018.outbound.protection.outlook.com [52.101.52.18])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 092FB10E756
- for <amd-gfx@lists.freedesktop.org>; Fri,  4 Dec 2026 10:52:49 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id CE21510E792;
+	Fri,  4 Dec 2026 10:53:07 +0000 (UTC)
+Received: from PH8PR06CU001.outbound.protection.outlook.com
+ (mail-westus3azon11012060.outbound.protection.outlook.com [40.107.209.60])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8CCC010E77B
+ for <amd-gfx@lists.freedesktop.org>; Fri,  4 Dec 2026 10:53:01 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=r2DCSjHsADiaaMGYMGD+L4ymrgx1Hi2J80826EiaO1UI2MAzZidsyTuV1HwYsX8Twd/8iKUT5U4jBMtcuINe6FR+9sjmISsm4OyjPBiEd5RxAq5wo2EZE/Z4Mi0MkwepvpJurb/2MJnqIWAEO5EiBfhXbCuSaWq7XhVYdV/bBhqTvuQqniPS2WDqn2Tm2UOzcwz92rXupWvwBjcBhYsxCXqbvdCQ1b2rUN3UlKJLZrWF2WgY/z56FSBziHy6qJXxmzYg03z/HCL+EAqd36POkVUn0lvXaNNZe9LfLT/EWcOtJ2yQgKYsJ0TiTVTrewI/pfvmjVhEWDT7kxTBGVc69w==
+ b=Yizmthr89tBtoXvzZiHMoiEN8Tv+A99KmQGGgJfDkwU1Sxv26dMh76OPhQNI0Fc48/z6I7rwXQXu11tEAC6vj51o2xdx6+C0vnJ+tOTCiI9hIwBZAfivQkrhFTFBZ4+wPCv1mwF4WmkDsbXbFjYnf1mRXZO6rai4vXzrgAAwcIWz8XUxErabC2qBaUxzyy5+WUInHfWZIBSZO1xOr/y5igsy/YlMwTMunARrXfaz/2ie5OcYjPKUhK+XgI+WD5BVd0xq6KNm/Ilzjq7nNhGP4RW3Z9UnRTtDzYu2LqE9x2RMoeava8p/EHbbRuebKLFLrVKj+++vzFeYFN6isrjdqA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=0z6KfwcYQjLM6TrHg4rbe9tl3On6N3dt9XXfl4J4hOA=;
- b=lr/i0/CENDB/ng9rAWBbyqyubj0rKa0ZdVBG4YgWc693ROv4hs4GeOXS+Zr57iXp0im8M2MJzy1fuXH3uF7RC6PjInFlkB5TDH55K4M/5hmiCzzX8WuD7QvvYp0mLNu5UMYmTEXeqnP8cioB2p/Rp5eVgMtNxMAk1Qi+VGr2JD+YjbZzRDAzsky63+TEcFWGvpUH39grZK8r6Hm4CNKufHRtn/v9pIZ3LiwQ4fu7gRK6Kxo21RzMlpcEuBp+rkye4QUo98QCD1gFvwR38EqM1PtbeCUMoCPyg4vYP8CGz4ZeZyepcwyMmoyoDha039KoMdpZcjXX++HJqp20n9elhA==
+ bh=gq/wFYlQinYy5bOTHoYjp9t8lngppylNDO7NaxXLVRE=;
+ b=qprGoNHHlWkRqGuOvSzmB2fQaLb5A+smcv71f4psS+fjURQjPu73FFQ7WIb9iIGauxBt6H1vGUYpzfD2948R+KBLBQvRhkfLaJ7+Uz/TXwpl/cHcput1QeuVBnVHomJwf+A9LFM9LttnUIDjIwiOEru2a8h5pMzTkux/a5C4h0vfnaXi+PVi3pLarYvpJ0QNM5xV8l1aYzlebg4xq8biVWT0vTQj1j/yTeYGIt0v4EHBjs/JwKpGADYj9u/pzKNnDdFszVI90TF9THh8yV+H4gsviK7uiWlDEnYU4tDAl1NXD+7L9lwkhOla3lMuPoprr10/3ejTEWWXaClgv3rEsA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=0z6KfwcYQjLM6TrHg4rbe9tl3On6N3dt9XXfl4J4hOA=;
- b=rn41CqavRDxOTMo2NOpGRo6KTQlrX1RXvgVd8sq3gvXgL6nhCkJRmTxqIzBmMVNf6fDuiFY75KZDqxJiYKbGwCWa6YOrBawdKkXj7A0qOpAtmRjGpVSeA+hp1CwemTJpYMKXso9FuSVeTJUKG7F135ka3Wkyhn97qomNXAHw10c=
-Received: from SJ0PR07CA0015.namprd07.prod.outlook.com (2603:10b6:a03:414::14)
- by PH8PR12MB6844.namprd12.prod.outlook.com (2603:10b6:510:1cb::17)
+ bh=gq/wFYlQinYy5bOTHoYjp9t8lngppylNDO7NaxXLVRE=;
+ b=1UYsNS4V5T0EXdXtSjPAs7K9LcM54sN1aKWhnU9piOl8BHqx75XpwjsDSxF50ysUfsybWNSM0cUfNYYyLCi/hfR/FfGDqVmDUOuZ1Dta0LhPWcoxGSWsN3IqFVWn0vqfZdSikfErHdg9jiyFQs6ksP62+K//YymutReOoJry20k=
+Received: from PH8P221CA0045.NAMP221.PROD.OUTLOOK.COM (2603:10b6:510:346::20)
+ by PH7PR12MB8153.namprd12.prod.outlook.com (2603:10b6:510:2b0::17)
  with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
- 2026 10:52:44 +0000
-Received: from PH4PEPF0000B60C.namprd21.prod.outlook.com
- (2603:10b6:a03:414:cafe::76) by SJ0PR07CA0015.outlook.office365.com
- (2603:10b6:a03:414::14) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Fri, 4 Dec
+ 2026 10:52:56 +0000
+Received: from MW3PEPF00001658.namprd21.prod.outlook.com
+ (2603:10b6:510:346:cafe::72) by PH8P221CA0045.outlook.office365.com
+ (2603:10b6:510:346::20) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Fri, 4
- Dec 2026 10:52:44 +0000
+ Dec 2026 10:52:56 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com;
  dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
 Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
-Received: from satlexmb07.amd.com (165.204.84.17) by
- PH4PEPF0000B60C.mail.protection.outlook.com (10.167.243.87) with Microsoft
+ client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
+Received: from satlexmb08.amd.com (165.204.84.17) by
+ MW3PEPF00001658.mail.protection.outlook.com (10.167.249.202) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.662.0 via Frontend Transport; Fri, 4 Dec 2026 10:52:43 +0000
-Received: from satlexmb10.amd.com (10.181.42.219) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ 15.21.662.0 via Frontend Transport; Fri, 4 Dec 2026 10:52:56 +0000
+Received: from satlexmb07.amd.com (10.181.42.216) by satlexmb08.amd.com
+ (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 4 Dec
- 2026 04:52:42 -0600
-Received: from satlexmb07.amd.com (10.181.42.216) by satlexmb10.amd.com
- (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 4 Dec
- 2026 04:52:42 -0600
+ 2026 04:52:54 -0600
 Received: from br10-5-1-emily.amd.com (10.180.168.240) by satlexmb07.amd.com
  (10.181.42.216) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Fri, 4 Dec 2026 04:52:41 -0600
+ Transport; Fri, 4 Dec 2026 04:52:53 -0600
 From: Emily Deng <Emily.Deng@amd.com>
 To: <amd-gfx@lists.freedesktop.org>, <Alexander.Deucher@amd.com>,
  <Christian.Koenig@amd.com>
-Subject: [RFC PATCH v1 04/34] drm/amd/sriov: block PF host user submissions
-Date: Fri, 4 Dec 2026 18:52:40 +0800
-Message-ID: <3fdc308014aac70954f5d14e2b1afa52719630d7.1796380206.git.Emily.Deng@amd.com>
+Subject: [RFC PATCH v1 05/34] drm/amd/sriov: block PF host KFD user queues
+Date: Fri, 4 Dec 2026 18:52:47 +0800
+Message-ID: <49470d7d20df02a78453f9e796072bb16d02f521.1796380206.git.Emily.Deng@amd.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <cover.1796380206.git.Emily.Deng@amd.com>
 References: <cover.1796380206.git.Emily.Deng@amd.com>
@@ -75,29 +71,29 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH4PEPF0000B60C:EE_|PH8PR12MB6844:EE_
-X-MS-Office365-Filtering-Correlation-Id: d1c3a3f8-ec87-4810-d54a-08df51f4b93a
+X-MS-TrafficTypeDiagnostic: MW3PEPF00001658:EE_|PH7PR12MB8153:EE_
+X-MS-Office365-Filtering-Correlation-Id: 7a7a78c4-9357-45f2-6cb4-08df51f4c10c
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|1800799024|82310400026|36860700016|23010399003|11063799006|6133799003|261009223027099003|22082099003|18002099003|10067099003|56012099006|261102123227099003|261021121427099003|261021123027099003|261028144727099003|261022105027099003|261026140227099003|261026121527099003;
-X-Microsoft-Antispam-Message-Info: 9dsrwYQ4Il2yR49EN0cv/dEjPYpivQU4xIegW3bvOAhy2NhlA/vO60DRG6Z1Mdy9jOPCo+opxSEq7SYNHGR15uqr6w0jueqN2LCs7s+WOJxwsFyJCyKG6k5yPuT419zNkgq+pAAIcZCTwkw6S4ZvBB6dZxER3Fg2EXiIRjQCMQeDYGK/4pu08dwkqWfJSfYF1hyq+gLmcHpHTxelm0e52cZlMOC6Tn2HMOQk7JjzU9f61yjE9IzGv+GalC+bsQWX8jCvwTpjEJlVRALrNHTTkbh0QqPhUuu4Kqil+WZifvrLpPmxJSfGRxv3fgMIQbydnyy9uBOJ5TIpyC7qIMi8/3Ttdm86aRe3yo0pvAq4M0L0OTZUb02cB8F+8MQQbnHIRxHOXKTBAFmlmPIa/aZoyS8x/TCCS2d95oqN2fg05K++qqMFOV9l7PoO8moXwUFMpWKrKq28eyRme2iSogRyPtzV8MlnuGq7hYl2q8yekv9s/vEOzPX9DdGByTDog5qD9btbEnIe4L1m/Q90ayim+I948E0UrDXz8zeyOU5r+gRsHJUs+bdvdlsUAnUbYPyecVU0xLl1RMXAYTxcCxfD9HYKx2EnVNRh/1q9sbmZ8ZLbgor3oPbD+x7j7h/vZaAAGQVQbkn+Bm5eJnv1omSfRbl/dMIQJVClD+9cXSRtniA/F4+vC9XrHKE5M44uO001GOnAfsf9OPzejif3Eu5+MQ==
+ ARA:13230040|36860700016|23010399003|82310400026|1800799024|376014|261102123227099003|10067099003|56012099006|261021123027099003|261021121427099003|261022105027099003|261026121527099003|261026140227099003|261028144727099003|261009223027099003|18002099003|22082099003|11063799006|6133799003;
+X-Microsoft-Antispam-Message-Info: eueY91zCtsAOyvZDyFudMlKLX4q79sH+gOpVAlfaSmLmF4gjI9h6GcftL3nPxuBLLOjIrN4Mdwj0AjXh/1Vwth8gDPaM+Rc1pIJN9pi+U18m6vh+LZxsyVr17ujGh8YvV4PojiflkWfgXCa9HxGm+vgWkEs8LUf9zpCCZYk63j2Yj+Ks1x/I/7OUa3ltFQTn0DXmNcsNk0ADR4wdOjl9sdTNb220q6dTSt0GPtBFc1XvvGTboAyt1By52EsxaJGvO0Og/1wTs58DwwOnpfcDYV0iJVFbWrHsuqUS+ZtPHy1vTt0rzmD1nt0v/pL23EgJ3whqvMmBwxnJpqUgzsfWasV1mV7phOESv4kpKS8nXTmUnWjPMBYhRdwzWpri7c1rIr29EgPxf+0hW7RdwPJqC6GsuPF9cwAptlCMmsQD0S7HcxHB+QZ6jDR+xjDA+1M27WphwBJ+6MfHlMGbAI6Zjk0RNkx+Gqis18j34O5xvgrc6OPMizjbs2MA8paQkcna1az4ZbjDfwf0xOULed2FaXY4SxawYqt9bRhXiFzlAotRDKJ6qGoWeUzOgp2h9pzAuHC7wYVVnL4heYv3XjiY0LtFD0LJQZiuufxSYGkuoCAIeqhpiPbBdgtdXXewV6TagoYBV/sieXjjy02LcS34hs9UHafdyW5wRG/fU5zMLO2OsXHfn9b82B6tyXNFhDRsum2OF5OgqWb1rsfocDkAYA==
 X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:satlexmb07.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(376014)(1800799024)(82310400026)(36860700016)(23010399003)(11063799006)(6133799003)(261009223027099003)(22082099003)(18002099003)(10067099003)(56012099006)(261102123227099003)(261021121427099003)(261021123027099003)(261028144727099003)(261022105027099003)(261026140227099003)(261026121527099003);
+ IPV:NLI; SFV:NSPM; H:satlexmb08.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
+ SFS:(13230040)(36860700016)(23010399003)(82310400026)(1800799024)(376014)(261102123227099003)(10067099003)(56012099006)(261021123027099003)(261021121427099003)(261022105027099003)(261026121527099003)(261026140227099003)(261028144727099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(6133799003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: 0IvJKjBm7dctiDd3JORA0qc/mLL0Kj8f+MRD6hNCrvpLLcz29ybvXfmndklVBqKPu5xuOUyYUlK+mNNyKrp1/qgeo5KHnmHhPNFsldoEk+3+d/AEYwCUfXLiXkwEjTVBdV1dm4xVWrItZ11IdAyztbKge24+4Y6cnTZrEyCh5/xjbsF+ox1yJpVrkbecD1XkWQ4vis/GAQFBafY+aijKfLPmbIuNdWcL94vrySpbzOiS4iuVhGXYL16tdudGsOJw/YXkghZKVYq7xLbBZmh2NsQmFWTwhKY5fv2E6yINwbAKlWB7UpeI1UwgcW2cRX84jJF/7r+vs2AsGHmUNEjIx3JqzMzkjDRsEmvI0f8mIRL4NRaQWlje+ZtLV0Lfj04N5khD4DiS7u3kwPQSn6z+HEcXkFkcVa66Y9OeWF5DkMivLdwC2W+2ziFtMq3t6/OP
+X-MS-Exchange-AntiSpam-MessageData-0: RcnxfidEQ1n26vM64OEVPT+cQPYnARV8UYkcsOSyJo+jGi/oa7B9W+a9f+Ud0ln8LFCMtITZxbuKdCDgROuAWA5aPerQNbE+uc9xrzDeIZb01OphY58MF0Kz6YQC7xVfgq0Gw5HtcKytvSRQ/ebA0qF/CAS776yJsQJXPhlrek2UnRXmPCi+ZJVyUNliDbJ2EmIr1hkiSvjXYNuP6IcRwSY4AC5zXrHW1tP39iCjjbjD2DaCbBuf15qIdvJjIJvFDOyrXLfqvdN63LF/1TfcORwzkhlSEppk9u/Pk2ikmj2mrad2MyfnIDy7FORx3nA6bPAgMZyZfX0Slg1Sdjxpa4mWG0LgZxiXawvCejzNhlBDfjYUhN+4ftAz7ErYPJ3Vf3sPIImflu/5pgfJUmoBOuVe+wkuEvfEyPPXekDPoozj78qJBU9iR3Mhotvzh0Zx
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 10:52:43.0300 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: d1c3a3f8-ec87-4810-d54a-08df51f4b93a
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 10:52:56.1252 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7a7a78c4-9357-45f2-6cb4-08df51f4c10c
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
- Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: PH4PEPF0000B60C.namprd21.prod.outlook.com
+ Helo=[satlexmb08.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: MW3PEPF00001658.namprd21.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR12MB6844
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB8153
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -115,242 +111,201 @@ X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Reject GEM mmap and non-query DRM ioctls on SR-IOV PF, skip user queue
-resume on release, and block user submissions on graphics rings and MES
-user queues while allowing device info queries.
+Allow only management and read-only KFD access on SR-IOV PF, reject
+queue, memory, VM, debug and mmap paths, and omit AIS initialization and
+PF queue capabilities from topology.
 
 Signed-off-by: Emily Deng <Emily.Deng@amd.com>
 Acked-by: Alex Deucher <alexander.deucher@amd.com>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c   | 45 ++++++++++++++++++++++-
- drivers/gpu/drm/amd/amdgpu/amdgpu_kms.c   | 22 ++++++++++-
- drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c |  3 ++
- drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c    | 10 +++++
- drivers/gpu/drm/amd/amdgpu/sdma_v8_0.c    |  5 +++
- 5 files changed, 82 insertions(+), 3 deletions(-)
+ drivers/gpu/drm/amd/amdkfd/kfd_chardev.c  | 38 ++++++++++++++++
+ drivers/gpu/drm/amd/amdkfd/kfd_topology.c | 55 +++++++++++++++++++----
+ 2 files changed, 84 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
-index 9bc3ea9896d7..44535670b78e 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
-@@ -28,6 +28,7 @@
- #include <drm/drm_fbdev_ttm.h>
- #include <drm/drm_gem.h>
- #include <drm/drm_gem_ttm_helper.h>
-+#include <drm/drm_ioctl.h>
- #include <drm/drm_managed.h>
- #include <drm/drm_probe_helper.h>
- #include <drm/drm_vblank.h>
-@@ -3024,8 +3025,12 @@ static int amdgpu_drm_release(struct inode *inode, struct file *filp)
- 	struct drm_file *file_priv = filp->private_data;
- 	struct amdgpu_fpriv *fpriv = file_priv->driver_priv;
- 	struct drm_device *dev = file_priv->minor->dev;
-+	struct amdgpu_device *adev = drm_to_adev(dev);
- 	int idx;
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c b/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
+index 24a243f6b6f4..47110adc74f1 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
+@@ -3686,6 +3686,35 @@ static const struct amdkfd_ioctl_desc amdkfd_ioctls[] = {
  
-+	if (fpriv && amdgpu_sriov_pf(adev))
-+		return drm_release(inode, filp);
-+
- 	if (fpriv && drm_dev_enter(dev, &idx)) {
- 		amdgpu_evf_mgr_shutdown(&fpriv->evf_mgr);
- 		amdgpu_userq_mgr_cancel_resume(&fpriv->userq_mgr);
-@@ -3038,14 +3043,47 @@ static int amdgpu_drm_release(struct inode *inode, struct file *filp)
- 	return drm_release(inode, filp);
- }
+ #define AMDKFD_CORE_IOCTL_COUNT	ARRAY_SIZE(amdkfd_ioctls)
  
-+static int amdgpu_mmap(struct file *filp, struct vm_area_struct *vma)
++static bool kfd_sriov_pf_blocks_user_queues(void)
 +{
-+	struct drm_file *file_priv = filp->private_data;
-+	struct drm_device *dev = file_priv->minor->dev;
-+	struct amdgpu_device *adev = drm_to_adev(dev);
++	struct kfd_node *dev;
++	u8 id = 0;
 +
-+	if (amdgpu_sriov_pf(adev))
-+		return -EOPNOTSUPP;
++	while (kfd_topology_enum_kfd_devices(id++, &dev) == 0) {
++		if (dev && amdgpu_sriov_pf(dev->adev))
++			return true;
++	}
 +
-+	return drm_gem_mmap(filp, vma);
++	return false;
 +}
 +
-+static bool amdgpu_drm_ioctl_allowed_on_sriov_pf(unsigned int nr)
++static bool kfd_ioctl_allowed_on_sriov_pf(unsigned int cmd)
 +{
-+	if (nr < DRM_COMMAND_BASE)
-+		return true;
-+
-+	switch (nr - DRM_COMMAND_BASE) {
-+	case DRM_AMDGPU_INFO:
++	switch (cmd) {
++	case AMDKFD_IOC_GET_VERSION:
++	case AMDKFD_IOC_GET_CLOCK_COUNTERS:
++	case AMDKFD_IOC_GET_PROCESS_APERTURES:
++	case AMDKFD_IOC_GET_PROCESS_APERTURES_NEW:
++	case AMDKFD_IOC_GET_TILE_CONFIG:
++	case AMDKFD_IOC_AVAILABLE_MEMORY:
++	case AMDKFD_IOC_SMI_EVENTS:
 +		return true;
 +	default:
 +		return false;
 +	}
 +}
 +
- long amdgpu_drm_ioctl(struct file *filp,
- 		      unsigned int cmd, unsigned long arg)
+ static long kfd_ioctl(struct file *filep, unsigned int cmd, unsigned long arg)
  {
- 	struct drm_file *file_priv = filp->private_data;
- 	struct drm_device *dev;
-+	struct amdgpu_device *adev;
-+	unsigned int nr = DRM_IOCTL_NR(cmd);
- 	long ret;
+ 	struct kfd_process *process;
+@@ -3749,6 +3778,12 @@ static long kfd_ioctl(struct file *filep, unsigned int cmd, unsigned long arg)
+ 		goto err_i1;
+ 	}
  
- 	dev = file_priv->minor->dev;
-+	adev = drm_to_adev(dev);
++	if (kfd_sriov_pf_blocks_user_queues() &&
++	    !kfd_ioctl_allowed_on_sriov_pf(cmd)) {
++		retcode = -EOPNOTSUPP;
++		goto err_i1;
++	}
 +
-+	if (amdgpu_sriov_pf(adev) &&
-+	    !amdgpu_drm_ioctl_allowed_on_sriov_pf(nr))
+ 	/*
+ 	 * Versions of docker shipped in Ubuntu 18.xx and 20.xx do not support
+ 	 * CAP_CHECKPOINT_RESTORE, so we also allow access if CAP_SYS_ADMIN as CAP_SYS_ADMIN is a
+@@ -3860,6 +3895,9 @@ static int kfd_mmap(struct file *filep, struct vm_area_struct *vma)
+ 	if (process->lead_thread != current->group_leader)
+ 		return -EBADF;
+ 
++	if (kfd_sriov_pf_blocks_user_queues())
 +		return -EOPNOTSUPP;
 +
- 	ret = pm_runtime_get_sync(dev->dev);
- 	if (ret < 0)
- 		goto out;
-@@ -3076,8 +3114,13 @@ static int amdgpu_flush(struct file *f, fl_owner_t id)
- {
- 	struct drm_file *file_priv = f->private_data;
- 	struct amdgpu_fpriv *fpriv = file_priv->driver_priv;
-+	struct drm_device *dev = file_priv->minor->dev;
-+	struct amdgpu_device *adev = drm_to_adev(dev);
- 	long timeout = MAX_WAIT_SCHED_ENTITY_Q_EMPTY;
+ 	mmap_offset = vma->vm_pgoff << PAGE_SHIFT;
+ 	gpu_id = KFD_MMAP_GET_GPU_ID(mmap_offset);
  
-+	if (!fpriv || amdgpu_sriov_pf(adev))
-+		return 0;
-+
- 	timeout = amdgpu_ctx_mgr_entity_flush(&fpriv->ctx_mgr, timeout);
- 	timeout = amdgpu_vm_wait_idle(&fpriv->vm, timeout);
- 
-@@ -3090,7 +3133,7 @@ static const struct file_operations amdgpu_driver_kms_fops = {
- 	.flush = amdgpu_flush,
- 	.release = amdgpu_drm_release,
- 	.unlocked_ioctl = amdgpu_drm_ioctl,
--	.mmap = drm_gem_mmap,
-+	.mmap = amdgpu_mmap,
- 	.poll = drm_poll,
- 	.read = drm_read,
- #ifdef CONFIG_COMPAT
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_kms.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_kms.c
-index 75cbe0d90bd1..4474d096f557 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_kms.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_kms.c
-@@ -1409,6 +1409,9 @@ int amdgpu_info_ioctl(struct drm_device *dev, void *data, struct drm_file *filp)
- 		struct drm_amdgpu_info_gpuvm_fault gpuvm_fault;
- 		unsigned long flags;
- 
-+		if (amdgpu_sriov_pf(adev))
-+			return -EOPNOTSUPP;
-+
- 		if (!vm)
- 			return -EINVAL;
- 
-@@ -1426,6 +1429,9 @@ int amdgpu_info_ioctl(struct drm_device *dev, void *data, struct drm_file *filp)
- 	case AMDGPU_INFO_UQ_FW_AREAS: {
- 		struct drm_amdgpu_info_uq_metadata meta_info = {};
- 
-+		if (amdgpu_sriov_pf(adev))
-+			return -EOPNOTSUPP;
-+
- 		switch (info->query_hw_ip.type) {
- 		case AMDGPU_HW_IP_GFX:
- 			ret = amdgpu_userq_metadata_info_gfx(adev, info, &meta_info.gfx);
-@@ -1505,8 +1511,9 @@ int amdgpu_driver_open_kms(struct drm_device *dev, struct drm_file *file_priv)
- 	struct drm_exec exec;
- 	int r, pasid = 0;
- 
--	/* Ensure IB tests are run on ring */
--	flush_delayed_work(&adev->delayed_init_work);
-+	/* Ensure IB tests are run on ring for files that can submit work. */
-+	if (!amdgpu_sriov_pf(adev))
-+		flush_delayed_work(&adev->delayed_init_work);
- 
- 
- 	if (amdgpu_ras_intr_triggered()) {
-@@ -1530,6 +1537,11 @@ int amdgpu_driver_open_kms(struct drm_device *dev, struct drm_file *file_priv)
- 	if (r)
- 		goto error_pasid;
- 
-+	if (amdgpu_sriov_pf(adev)) {
-+		file_priv->driver_priv = fpriv;
-+		goto out_suspend;
-+	}
-+
- 	amdgpu_debugfs_vm_init(file_priv);
- 
- 	r = amdgpu_vm_init(adev, &fpriv->vm, fpriv->xcp_id);
-@@ -1627,6 +1639,12 @@ void amdgpu_driver_postclose_kms(struct drm_device *dev,
- 	if (!fpriv)
- 		return;
- 
-+	if (amdgpu_sriov_pf(adev)) {
-+		kfree(fpriv);
-+		file_priv->driver_priv = NULL;
-+		return;
-+	}
-+
- 	pm_runtime_get_sync(dev->dev);
- 
- 	if (amdgpu_device_ip_get_ip_block(adev, AMD_IP_BLOCK_TYPE_UVD) != NULL)
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
-index 902be400d2b7..a8ef904d3362 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
-@@ -42,6 +42,9 @@ u32 amdgpu_userq_get_supported_ip_mask(struct amdgpu_device *adev)
- 	int i;
- 	u32 userq_ip_mask = 0;
- 
-+	if (amdgpu_sriov_pf(adev))
-+		return 0;
-+
- 	for (i = 0; i < AMDGPU_HW_IP_NUM; i++) {
- 		if (adev->userq_funcs[i])
- 			userq_ip_mask |= (1 << i);
-diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c b/drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c
-index 8cf8d944492a..488cf0ce81be 100644
---- a/drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c
-@@ -1002,6 +1002,10 @@ static int gfx_v13_0_gfx_ring_init(struct amdgpu_device *adev, int ring_id,
- 			     AMDGPU_RING_PRIO_DEFAULT, NULL);
- 	if (r)
- 		return r;
-+
-+	if (amdgpu_sriov_pf(adev))
-+		ring->no_user_submission = true;
-+
- 	return 0;
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_topology.c b/drivers/gpu/drm/amd/amdkfd/kfd_topology.c
+index fe514e462311..c6a17b41cd12 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_topology.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_topology.c
+@@ -238,6 +238,23 @@ static void kfd_topology_kobj_release(struct kobject *kobj)
+ 	kfree(kobj);
  }
  
-@@ -1039,6 +1043,9 @@ static int gfx_v13_0_compute_ring_init(struct amdgpu_device *adev, int ring_id,
- 	if (r)
- 		return r;
- 
-+	if (amdgpu_sriov_pf(adev))
-+		ring->no_user_submission = true;
++static bool kfd_topology_is_sriov_pf_node(struct kfd_topology_device *dev)
++{
++	return dev->gpu && amdgpu_sriov_pf(dev->gpu->adev);
++}
 +
- 	return 0;
- }
- 
-@@ -3854,6 +3861,9 @@ static int gfx_v13_0_early_init(struct amdgpu_ip_block *ip_block)
- 		break;
- 	}
- 
-+	if (amdgpu_sriov_pf(adev))
-+		adev->gfx.disable_uq = true;
++static void kfd_topology_clear_queue_caps(u32 *capability,
++					  u32 *capability2)
++{
++	*capability &= ~(HSA_CAP_QUEUE_SIZE_POW2 |
++			 HSA_CAP_QUEUE_SIZE_32BIT |
++			 HSA_CAP_QUEUE_IDLE_EVENT |
++			 HSA_CAP_DOORBELL_TYPE_TOTALBITS_MASK |
++			 HSA_CAP_AQL_QUEUE_DOUBLE_MAP |
++			 HSA_CAP_PER_QUEUE_RESET_SUPPORTED);
++	*capability2 &= ~HSA_CAP2_PER_SDMA_QUEUE_RESET_SUPPORTED;
++}
 +
- 	adev->gfx.funcs = &gfx_v13_0_gfx_funcs;
+ static const struct sysfs_ops sysprops_ops = {
+ 	.show = sysprops_show,
+ };
+@@ -406,6 +423,9 @@ static ssize_t node_show(struct kobject *kobj, struct attribute *attr,
+ 	int offs = 0;
+ 	struct kfd_topology_device *dev;
+ 	uint32_t log_max_watch_addr;
++	u32 capability;
++	u32 capability2;
++	bool amdgpu_sriov_pf;
  
- 	if (adev->gfx.disable_kq) {
-diff --git a/drivers/gpu/drm/amd/amdgpu/sdma_v8_0.c b/drivers/gpu/drm/amd/amdgpu/sdma_v8_0.c
-index 58b85fbba2ca..8794c36fc858 100644
---- a/drivers/gpu/drm/amd/amdgpu/sdma_v8_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/sdma_v8_0.c
-@@ -1287,6 +1287,11 @@ static int sdma_v8_0_early_init(struct amdgpu_ip_block *ip_block)
- 		break;
- 	}
+ 	/* Making sure that the buffer is an empty string */
+ 	buffer[0] = 0;
+@@ -431,6 +451,7 @@ static ssize_t node_show(struct kobject *kobj, struct attribute *attr,
+ 			attr_props);
+ 	if (dev->gpu && kfd_devcgroup_check_permission(dev->gpu))
+ 		return -EPERM;
++	amdgpu_sriov_pf = kfd_topology_is_sriov_pf_node(dev);
+ 	sysfs_show_32bit_prop(buffer, offs, "cpu_cores_count",
+ 			      dev->node_props.cpu_cores_count);
+ 	sysfs_show_32bit_prop(buffer, offs, "simd_count",
+@@ -489,9 +510,9 @@ static ssize_t node_show(struct kobject *kobj, struct attribute *attr,
+ 	sysfs_show_32bit_prop(buffer, offs, "num_sdma_xgmi_engines",
+ 			      dev->node_props.num_sdma_xgmi_engines);
+ 	sysfs_show_32bit_prop(buffer, offs, "num_sdma_queues_per_engine",
+-			      dev->node_props.num_sdma_queues_per_engine);
++			      amdgpu_sriov_pf ? 0 : dev->node_props.num_sdma_queues_per_engine);
+ 	sysfs_show_32bit_prop(buffer, offs, "num_cp_queues",
+-			      dev->node_props.num_cp_queues);
++			      amdgpu_sriov_pf ? 0 : dev->node_props.num_cp_queues);
+ 	sysfs_show_32bit_prop(buffer, offs, "cwsr_size",
+ 			      dev->node_props.cwsr_size);
+ 	sysfs_show_32bit_prop(buffer, offs, "ctl_stack_size",
+@@ -511,14 +532,17 @@ static ssize_t node_show(struct kobject *kobj, struct attribute *attr,
+ 				HSA_CAP_WATCH_POINTS_TOTALBITS_MASK);
+ 		}
  
-+	if (amdgpu_sriov_pf(adev)) {
-+		adev->sdma.no_user_submission = true;
-+		adev->sdma.disable_uq = true;
+-		if (dev->gpu->adev->asic_type == CHIP_TONGA)
++		if (!amdgpu_sriov_pf && dev->gpu->adev->asic_type == CHIP_TONGA)
+ 			dev->node_props.capability |=
+ 					HSA_CAP_AQL_QUEUE_DOUBLE_MAP;
+ 
+-		if ((KFD_GC_VERSION(dev->gpu) < IP_VERSION(10, 0, 0) ||
+-			KFD_GC_VERSION(dev->gpu) == IP_VERSION(12, 1, 0)) &&
+-			(dev->gpu->adev->sdma.supported_reset & AMDGPU_RESET_TYPE_PER_QUEUE))
+-				dev->node_props.capability2 |= HSA_CAP2_PER_SDMA_QUEUE_RESET_SUPPORTED;
++		if (!amdgpu_sriov_pf &&
++		    (KFD_GC_VERSION(dev->gpu) < IP_VERSION(10, 0, 0) ||
++		     KFD_GC_VERSION(dev->gpu) == IP_VERSION(12, 1, 0)) &&
++		    (dev->gpu->adev->sdma.supported_reset &
++		     AMDGPU_RESET_TYPE_PER_QUEUE))
++			dev->node_props.capability2 |=
++				HSA_CAP2_PER_SDMA_QUEUE_RESET_SUPPORTED;
+ 
+ 		sysfs_show_32bit_prop(buffer, offs, "max_engine_clk_fcompute",
+ 			dev->node_props.max_engine_clk_fcompute);
+@@ -527,10 +551,14 @@ static ssize_t node_show(struct kobject *kobj, struct attribute *attr,
+ 
+ 		sysfs_show_32bit_prop(buffer, offs, "fw_version",
+ 				      dev->gpu->kfd->mec_fw_version);
++		capability = dev->node_props.capability;
++		capability2 = dev->node_props.capability2;
++		if (amdgpu_sriov_pf)
++			kfd_topology_clear_queue_caps(&capability, &capability2);
+ 		sysfs_show_32bit_prop(buffer, offs, "capability",
+-				      dev->node_props.capability);
++				      capability);
+ 		sysfs_show_32bit_prop(buffer, offs, "capability2",
+-				      dev->node_props.capability2);
++				      capability2);
+ 		sysfs_show_64bit_prop(buffer, offs, "debug_prop",
+ 				      dev->node_props.debug_prop);
+ 		sysfs_show_32bit_prop(buffer, offs, "sdma_fw_version",
+@@ -2139,6 +2167,11 @@ int kfd_topology_add_device(struct kfd_node *gpu)
+ 		dev->gpu->adev->gds.gws_size : 0;
+ 	dev->node_props.num_cp_queues = get_cp_queues_num(dev->gpu->dqm);
+ 
++	if (amdgpu_sriov_pf(gpu->adev)) {
++		dev->node_props.num_sdma_queues_per_engine = 0;
++		dev->node_props.num_cp_queues = 0;
 +	}
 +
- 	r = amdgpu_sdma_init_microcode(adev, 0, true);
- 	if (r) {
- 		DRM_ERROR("Failed to init sdma firmware!\n");
+ 	kfd_fill_mem_clk_max_info(dev);
+ 	kfd_fill_iolink_non_crat_info(dev);
+ 
+@@ -2169,6 +2202,10 @@ int kfd_topology_add_device(struct kfd_node *gpu)
+ 			kfd_topology_set_capabilities(dev);
+ 	}
+ 
++	if (amdgpu_sriov_pf(gpu->adev))
++		kfd_topology_clear_queue_caps(&dev->node_props.capability,
++					      &dev->node_props.capability2);
++
+ 	/*
+ 	 * Overwrite ATS capability according to needs_iommu_device to fix
+ 	 * potential missing corresponding bit in CRAT of BIOS.
 -- 
 2.34.1
 
