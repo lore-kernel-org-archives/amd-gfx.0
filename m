@@ -2,177 +2,123 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2441A606A330
-	for <amd-gfx@archiver.kernel.org>; Fri,  4 Dec 2026 09:10:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D764606A33C
+	for <amd-gfx@archiver.kernel.org>; Fri,  4 Dec 2026 09:13:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LgyZ5Q5+
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=LlksgwMr
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A70C6112DC0;
-	Fri,  4 Dec 2026 09:10:16 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 61CC610E4BC;
- Fri,  4 Dec 2026 09:10:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796375411; x=1827911411;
- h=date:from:to:cc:subject:message-id:references:
- content-transfer-encoding:in-reply-to:mime-version;
- bh=MV80Yv3bpsj3LLWgc+Ny1cTXR9WMXhCWD6hsMfeIqcM=;
- b=LgyZ5Q5+q5OBgad+jRE2pwE40agqk5GbTR47Z5O5XoO83NPl6A8zrODL
- +CX7bojTPKddN0GSgWUx3dThl7mLpB9Dm1F/GqHPfuu2YJJ8d9nCty1r0
- lQ0PiV2uCdDFUpDAk/A7bgIcfWqkTdfwSB9mbgJyEpmbVKsVTLaxU+J+A
- YltN2ygt7Lgedu9U9uy039V8BooovEIDRLoUShm5iEMyvaUezjnzClQg7
- IwZrA6J7G0UG+iKalwU6WPEW5hp3SYTUs6WAilBoS6ulaM9WMe5Q/EnqV
- kH7igQDwo9aRtegvM0gqOdcDIQiibR9JrFVjRDpBXm7Ru5DoN1WawT3jU Q==;
-X-CSE-ConnectionGUID: oqvE5bRtSOmJ17urEgKj3g==
-X-CSE-MsgGUID: YZGnfD70SXKgxLBLVQLy6A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5458135"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5458135"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
- by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 04 Dec 2026 01:10:10 -0800
-X-CSE-ConnectionGUID: jKt/hKQ6Q6mZNBhG/JVmSA==
-X-CSE-MsgGUID: KFWzOwOeS9yLoJs+vsqslQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="14233632"
-Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
- by orviesa001.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 04 Dec 2026 01:10:09 -0800
-Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Fri, 4 Dec 2026 01:10:09 -0800
-Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Fri, 4 Dec 2026 01:10:09 -0800
-Received: from CY3PR05CU001.outbound.protection.outlook.com (40.93.201.39) by
- edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Fri, 4 Dec 2026 01:10:07 -0800
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2F70C112DD8;
+	Fri,  4 Dec 2026 09:12:57 +0000 (UTC)
+Received: from CO1PR03CU002.outbound.protection.outlook.com
+ (mail-westus2azon11010028.outbound.protection.outlook.com [52.101.46.28])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C7C51112D8D
+ for <amd-gfx@lists.freedesktop.org>; Fri,  4 Dec 2026 09:12:45 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=arWcvFgtAyTYFBGujgoubxgHpdBknAV9bewXCa4ogB+W6cr/9+dKHppFYT5zPXi5TisjDIs8APG1iWDheOrrq9PsNYBVUCnk8ksMIsW5nqEq+C26MBH1easFq6HHI63ll0BdX23QvVHpIa6dcYNv9jA/IIcinm+pEvz/v9PNxQrL2NoZYY9erNNrVjRcyhvTlxh2BB3xTsaGg5uuuSLo5o08uV3k6wCAQmU4xA1oOU9N+eLH1MMoKNYPCE/+yeMF7X/tZ0RjNDEvqaeTnffa16yofWQWkfSjIpmqReChQv+0PfDiAQrVfW2j8rcO+0shL7hMJFCnw9ZjvL/LhagEdg==
+ b=KPUlJ1snoBj6it4H5gn5oEjPZE/VN10/Db9r8WB1zeM3zx6n8oPunDnIPVa5rFc2eqeEoNb+Jw7IcKM6JZN9OrEI342lpGGq31oLMNczCDufpwz4TNwMwIRwnDwsWHCkUNEUL4Xug/4a6oNvM/I7TuKm0d693MjMztPHWe+WFYo/QdypxSKfkcbzpVwlthDNHDwNXiT0/FEKs64xANeg1EhJOU6EKsYw0e3+VqsfcUeNp7A+ckP0DOmmO/IWlqzk/XoC2iBohusPL7bLHEWPBypVQ9bzqI79ULzcj5FAnskxCVT870Y4IIOQWR+K1GUH4/h6Cmt+x1+b9CgVYVyRRQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=n7o5aIvXXuEesQqbvWmBKpUIoOmmtWBEH76GltkFLPo=;
- b=wlV/c4rfldIJw2DlhK4Zjwbi4Ggx0OV24in8BdLESNZh5vu7sAomOkNNG0EGYRGits0iA6lWxFNFU/fMPpXZh5VIC9VZWU3nRamwl+tlrHIsjgZSNTavLHYgZto1fQSdqSrEV9W+kBjzT2FqRWk8GXjF0GelMR848Bc9SvrJHE5p1bAH8xvQ5lHG7PzB2I40QXqFFF5lLPWtlxaiIph4uiDEuj/jK4HKGHFUEDs57Sq+EgmejAHx9drlF4csWP3kdwWdtcWSLv+Hww4w3XT0TAHyhgS8hIik4PszZbsRGk/ZIQLwbNAzsOYpWa3XsQJU52y6pKUpIIL14Q8HIwXsdA==
+ bh=2Epmzk8s9P7yD0QTyuWmefd0UekntTdcGRDtVj15HsU=;
+ b=dQWP0uT70SFypl+WR41VC4ZXumJ7lxI4tvJiMnuKzLpjNsXpTvhPSNbgiQeUz0EFCNM5VPlmR8Xu21dx+0Alj30wcOTUoMGLZbEQTDQpJiSsYAaZhvMJODDu0M3hldM/HL+JnEKECGDXdmPHRcjW+TtSrLC3t1do1Fzi6Xrw0e/oZ5/u1O2V7UbhwtF0mxzr5UKQsXMg+q+bb3pqVit7wZIzrRSyY0W5m0Gx3H8PCMhVCLaJEIjRu5/dAIzaJBByKvh01fSdcZlXXiLsnUS2jPLRSqQoNKjmrCL+mjf/szNDTCuaimwLXqJnY0q/dGIu/pYFmcAgz0p+MD7I5jx47g==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=2Epmzk8s9P7yD0QTyuWmefd0UekntTdcGRDtVj15HsU=;
+ b=LlksgwMrfzsm/SWjDhkmEpn5RpijwkWyAxRjv4uG07cw8VHLpeghiw+PtS38HUbz/+mST+VotwgKvPpjlie3BpLUtqH+5Y5indsPyMNnb9CcdjIJNvu0R4Mt6NW2DVdPPQSHb40Wky3ow7ZtJNNMJnVkRKPHTd612vGGJCXa/dU=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from CO1PR11MB4787.namprd11.prod.outlook.com (2603:10b6:303:95::23)
- by PH7PR11MB6332.namprd11.prod.outlook.com (2603:10b6:510:1fc::7)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Fri, 4 Dec
- 2026 09:10:03 +0000
-Received: from CO1PR11MB4787.namprd11.prod.outlook.com
- ([fe80::e7eb:a872:53d1:21fd]) by CO1PR11MB4787.namprd11.prod.outlook.com
- ([fe80::e7eb:a872:53d1:21fd%4]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
- 09:10:03 +0000
-Date: Fri, 4 Dec 2026 01:09:58 -0800
-From: Matthew Brost <matthew.brost@intel.com>
-To: Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>
-CC: Jason Gunthorpe <jgg@ziepe.ca>, Alistair Popple <apopple@nvidia.com>,
- "Dave Airlie" <airlied@gmail.com>, Sumit Semwal <sumit.semwal@linaro.org>,
- Thomas =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>,
- "Simona Vetter" <simona.vetter@ffwll.ch>, Vivek Kasireddy
- <vivek.kasireddy@intel.com>, Dongwon Kim <dongwon.kim@intel.com>, Kevin Tian
- <kevin.tian@intel.com>, "Xu Yilun" <yilun.xu@linux.intel.com>, Karl
- Mehltretter <kmehltretter@gmail.com>, Baolu Lu <baolu.lu@linux.intel.com>,
- Felix Kuehling <felix.kuehling@amd.com>, Alex Deucher
- <alexander.deucher@amd.com>, <linux-kernel@vger.kernel.org>,
- <dri-devel@lists.freedesktop.org>, <intel-xe@lists.freedesktop.org>,
- <amd-gfx@lists.freedesktop.org>, <linux-media@vger.kernel.org>,
- <linaro-mm-sig@lists.linaro.org>, <linux-rdma@vger.kernel.org>,
- <iommu@lists.linux.dev>, Keith Busch <kbusch@kernel.org>, Jens Axboe
- <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>, Sagi Grimberg
- <sagi@grimberg.me>, <linux-nvme@lists.infradead.org>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
- <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman
- <horms@kernel.org>, Mina Almasry <almasrymina@google.com>,
- <netdev@vger.kernel.org>, Alexey Kardashevskiy <aik@amd.com>,
- <zhipingz@meta.com>, <treding@nvidia.com>, <jhubbard@nvidia.com>,
- <chaitanyak@nvidia.com>, Leon Romanovsky <leon@kernel.org>
-Subject: Re: [PATCH v3 03/24] dma-buf: Add the SGT DMA mapping type
-Message-ID: <axKDZhWtBYRzXJ1P@gsse-cloud1.jf.intel.com>
-References: <aw5yDFk2u_bzMZD8@nvdebian.thelocal>
- <20f5fb10-b71a-40f9-bbb2-f99b4002bf08@amd.com>
- <aw6MunWRlt-_MIke@nvdebian.thelocal>
- <53a32383-4cf6-42ac-bbd5-476e69a3be5f@amd.com>
- <CAPM=9txYvRT=bdSk5D56W9Wu5+UnfcGz-8Msj+wOns-XNXw1Ww@mail.gmail.com>
- <20261202013043.GC351887@ziepe.ca>
- <CAPM=9tzBhoM0cdGVZ-d1T8Dgxtmh6K-zXGLqz9JcswXtQ66EDQ@mail.gmail.com>
- <aw-FM7FiJvl3R0El@nvdebian.thelocal>
- <20261202132810.GE351887@ziepe.ca>
- <bc502015-2ed3-4093-b52f-d16973cd53fa@amd.com>
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <bc502015-2ed3-4093-b52f-d16973cd53fa@amd.com>
-X-ClientProxiedBy: PH7P223CA0002.NAMP223.PROD.OUTLOOK.COM
- (2603:10b6:510:338::28) To CO1PR11MB4787.namprd11.prod.outlook.com
- (2603:10b6:303:95::23)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from CH3PR12MB504406.namprd12.prod.outlook.com
+ (2603:10b6:610:34b::7) by SJ5PPFC41ACEE7B.namprd12.prod.outlook.com
+ (2603:10b6:a0f:fc02::9a0) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Fri, 4 Dec
+ 2026 09:12:43 +0000
+Received: from CH3PR12MB504406.namprd12.prod.outlook.com
+ ([fe80::570c:1c4d:5cd:97f7]) by CH3PR12MB504406.namprd12.prod.outlook.com
+ ([fe80::570c:1c4d:5cd:97f7%3]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
+ 09:12:42 +0000
+Message-ID: <6bf24fcf-8235-4cef-87f2-d0d3545bc4b2@amd.com>
+Date: Fri, 4 Dec 2026 17:12:37 +0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCHv2 2/2] drm/amdkfd: remove all queues of a process with a
+ single MES call
+To: Mukul Joshi <mukul.joshi@amd.com>, amd-gfx@lists.freedesktop.org
+Cc: Felix.Kuehling@amd.com, Harish.Kasiviswanathan@amd.com
+References: <20261204033433.939162-1-mukul.joshi@amd.com>
+ <20261204033433.939162-2-mukul.joshi@amd.com>
+Content-Language: en-US
+From: "Lin, Amber" <amber.lin@amd.com>
+In-Reply-To: <20261204033433.939162-2-mukul.joshi@amd.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: TPYP295CA0007.TWNP295.PROD.OUTLOOK.COM
+ (2603:1096:7d0:9::12) To CH3PR12MB504406.namprd12.prod.outlook.com
+ (2603:10b6:610:34b::7)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CO1PR11MB4787:EE_|PH7PR11MB6332:EE_
-X-MS-Office365-Filtering-Correlation-Id: be14624a-514a-43b8-848b-08df51e661b8
+X-MS-TrafficTypeDiagnostic: CH3PR12MB504406:EE_|SJ5PPFC41ACEE7B:EE_
+X-MS-Office365-Filtering-Correlation-Id: b1a00a58-395d-48a7-053e-08df51e6c08d
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|7416014|376014|1800799024|23010399003|366016|22082099003|56012099006|261102123227099003|261026121527099003|261021121427099003|261028144727099003|261022105027099003|10067099003|261026140227099003|261102130727099003|18002099003|11063799006|4143699003;
-X-Microsoft-Antispam-Message-Info: cnOJL0FQp+Vy3hkgkLxF2fEVuldnwFrVrS/pXvYY3u5TcX8hvR9P/1quHWIWdzxNtcQgSKGwYXngKPDPSKfYyonYRtZ8F09hDlkK8gUKbD7K4mvDp725IgLfUOaDegXCDzh93vO95iK4mp9iB9+n5N+lvpDz5oKEMLoJJZ7doW+7bs8d1m/ULYEzPKDGV3ak8VGggDZcbuIEByqGanvKU2F9gXhEps3nfxPZ1469IfQ5u0BHzFDRiYoSKa9Cj78z42t7czJlzmPEOvQ5nFcVttsaMwZBuGfhj4XevPch+sK8hdzpOEPzTst4gxvqD0J+NFSEcgtei13uegTET+Em9aIOjM1M/YoNM3cpjLeW7ba4+RzOOUOPNFJZwA8EANcCK5mc6w+jLno7p+WOaV7mfOS53zC2RbOw7xtGNf5Lm9FLiAgcqcOomW5EnqITV6U8rYvi3baBB+Nx+nAu8s4Lt62rORCdcecE4JsQkEq/+1K2KCykNdiIeWKyeQQpA1Y2yUumHQbnaCoJ/5LkE/ZCzfcjfxbMUwsCJgfsH1txGeMsHRoCTw4VAHBYJz0wqhQBW21JV2iNXDHZ3DzDsFaiBmxjhWrceuHXg55uOpb5RQCxvAGWp7bqK2eCcTAGKG56hDQ3v/ygP7ZYNyvEM+4yqIUDhl/CfJ6bTy5lNjNPZTs=
+ ARA:13230040|376014|1800799024|366016|23010399003|4143699003|261009223027099003|18002099003|22082099003|261022075727099003|261028144727099003|11063799006|261022105027099003|10067099003|261026121527099003|261102123227099003|56012099006|261026140227099003|261021123027099003|261021121427099003;
+X-Microsoft-Antispam-Message-Info: imEvsIsRK3yN9hqwhd1gaqfpW3e+w5g7dXj5VYMw+oEAXbGPq5i1AEVUcv3yjPTriKLo5xh5Z4cmaTCjqbRs+k6hsIkzxaypGDNKFZ7M+JvLqtVlKF4mtwUZVxav0W4AWoEgCiMDnnOZ/9VhZ4J4tzCXEO2aOzyR91SJkHTKBFbxeE7RyscRe7qE+YD+gAfCbLdUX0aC+4ZbdJfKoPuIkColqKexW8+3f3JjkX+N1AdUVDK1Y4GBqgGluYs0rjM02vbcr2QwoRCep8ch/KV9AAVZyYAPT2g8k1vLQ4t7PCrkpqMJ5bwfEpTRoel+ComW9qsasSowIZhPOj97TqHZwvEvyyTTtfir2HSfuqOSRZv8OUm4OIZtNABZJmms2x6aco5Z1eA7byBLoHzqxTeJq2s9vonOycAweMiua0FFb/YBX3ymagIs/g9/zViifYNnU92T066yWMWDiKtWrlk2QHOo4x6EDsA9cHefV0PIrW3HdhIpRM+p8ZPrB3BIvka46h4kLUL5sh/Op5lNlIJ55Zog3Au0LHI4wjLc6z3tU9kTASmX90pNiTiPsK68iOugqbYWipgxUt8PoppK1uklKvPGxY3W0vu72zVu/M1rhMTzTtPV+937Ypob/mxMwfL2Rs+ntqIcOz+6D1f8iSN5rYTLihPUj0LdXM9WJUY17SE=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:CO1PR11MB4787.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(7416014)(376014)(1800799024)(23010399003)(366016)(22082099003)(56012099006)(261102123227099003)(261026121527099003)(261021121427099003)(261028144727099003)(261022105027099003)(10067099003)(261026140227099003)(261102130727099003)(18002099003)(11063799006)(4143699003);
+ IPV:NLI; SFV:NSPM; H:CH3PR12MB504406.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(4143699003)(261009223027099003)(18002099003)(22082099003)(261022075727099003)(261028144727099003)(11063799006)(261022105027099003)(10067099003)(261026121527099003)(261102123227099003)(56012099006)(261026140227099003)(261021123027099003)(261021121427099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?C18EbJMtuK9SCZzaJzesLVVHJjhoux1q1m5w2RkcC8HoBtN8sD3PyR0hJO?=
- =?iso-8859-1?Q?YlmbEij0S3SYvWwodFZ4S5HC8WIBdHgRc0+V4dGMkqeYDN6pnrjHZrVvPv?=
- =?iso-8859-1?Q?qJyPjHUdI3cFMeKljDLvp+zM/DbKU9wua8VdKuCNno1zLwtk6NXKcHP5P+?=
- =?iso-8859-1?Q?KQpPganh40J8GjS0F7sv79Sb2gDt4J+oufjZwE4sa9yvMpju7bZqH37CZj?=
- =?iso-8859-1?Q?2NKT2L4w4IlW0kEbuyqbRfXp5QOff4zB+CCcEoOZSlG3XpLE01f+y7Emxh?=
- =?iso-8859-1?Q?X2L6cTnjKARmFycdCGjeicOv4TFtay5IJWmj8jVjqU9RRij1NwwkWqX7Ma?=
- =?iso-8859-1?Q?3H2n4R+HnPGucWbGK5nN6gb94lP1RT5OmmRpKAvwwRW7tF4VUKG7I7zFNE?=
- =?iso-8859-1?Q?tOFTtXLIR9bkUvSmcG1CgrNL0P5/HGEithwmSAT/NRe+bHWkM1mg+zKciz?=
- =?iso-8859-1?Q?OMu59y9P/93JuDUkLOeblv2C3QyuNhQoXD6jusvyPDj0tyNbjG3KV/nGAk?=
- =?iso-8859-1?Q?pZmYmKHa/IJQ0Upzwpk8I2pdcb+omsTm4CP/xWAMhMuAyfAZAqTjhYgthw?=
- =?iso-8859-1?Q?JaxVmzsapDvHNBWFyTVfHPlXHn3ovlOQpo+AHkoyP6J2Ou2iC0UI8FK/K0?=
- =?iso-8859-1?Q?EMWXO82OfjyN22VcBRzJH+kfGJF7jWiDIrjQspZfms5OcvnPhzxvKKzLah?=
- =?iso-8859-1?Q?uNlUErUS1RVhDxl7WhNC6XoSISxwfZOHnY2yYFcSBscIJUtFK3KcmC/bR6?=
- =?iso-8859-1?Q?gXkT6Xild6+6j2h0SQK3wL6OiaPOF6IgbOv50sdr+oYR5Ftszo7ERwpik7?=
- =?iso-8859-1?Q?x1rZojX6KH53XBa783+bitDABf57h5nVTdgv64hp1dzjq68L1uQmHnSiI9?=
- =?iso-8859-1?Q?7PXQVtpYqt/EkrkL4eUQ2gQA4+rbimB2QrtfCqmPmlE8QU6uBPCNRO8V/v?=
- =?iso-8859-1?Q?+khAbqhWG2TOdGCz/fRCWhAj3C+Pxuk9s8h3iFY/cZt1PBOtY55Q6fRHpD?=
- =?iso-8859-1?Q?gsG7HUgQGpdyvBmTIk2x81RoRXhrT001bcH1pJH9/OQxZXBfxkMa8CjDIw?=
- =?iso-8859-1?Q?ItaR2G0sYaGAU4gwdPw3b6yHmj32UB/a41iwdsMmO1I69qwIrCBhG22Stl?=
- =?iso-8859-1?Q?mDwu76/GfxyGEFQTcUp1KgQge+ztD38nSGEV4O62VvQ/ucccvpFz5iP1fw?=
- =?iso-8859-1?Q?viYcbkLJatVhNpBDaZPA6b629ls+dtIjOdAOIKJURlcRZxuXwjnUq/+rw9?=
- =?iso-8859-1?Q?MME7d3UxHo4mOC3+zKiNmxkDuoNnvpiqWpA+PDuAqdqyrAzKg9sw5S++50?=
- =?iso-8859-1?Q?+/sTANmwPgMnj8NJLtJJWb74DxSb8RlPmXP32aRGXe5D/vFUPr/E09PVWz?=
- =?iso-8859-1?Q?94WyXBBcYzFFt9QX7YVPjEvT9vR++TPtqVrXCDccOjLzWCNPacwbSRrBh1?=
- =?iso-8859-1?Q?EvI1yEtBD8weAxr2Mj5P2lciI9rAZFLyDQAkkzL9lUhzEseGvdKLnN1aao?=
- =?iso-8859-1?Q?wom7uuqfCYZ8GofMR6puBGThJQnErbvpVyOWqQuXDHiKKJr6pka1samouu?=
- =?iso-8859-1?Q?++pz8l0qpSbw2YDOCOSB+qYdTGA6F358PZrpoQBD3O3iyhoB3vvZV2M2U0?=
- =?iso-8859-1?Q?VWP/NLOrY6DDz+fSMs10I9kh5ctXXvxguuwRmYxTrN4bdabiZqLYhw4ZDV?=
- =?iso-8859-1?Q?gYHLirkVotyTmBy2DDmERZ60QD9VZO0VC4NPuFA1aAE8xWAqK0zLd/6CQv?=
- =?iso-8859-1?Q?8Q/YjTgj4QZGLLiY5AhPTVFmPh+By3bkdWDnKXIsnIEjv2C3kuAXit7Ow2?=
- =?iso-8859-1?Q?VkrKpqAQBnm8QMYrKodKFoDklGLsDzU=3D?=
-X-Exchange-RoutingPolicyChecked: NfprGyJwoTgprVuL4ZtM0DSqjyu5RGh/mYmZxxuesFfhecUeYmg7dCvqAP2jeOElVsNzf9nVGG/5d0R6lB0zGe5rPBPsCV8wbO2Y12nfWqnf9XryTZ1/dAJJQLjpfqa9HQA/O6nZgvunmKjL2+IBmjMBMFuhdtx3bJjctC3tMtBCiVd66149fEkcdlS1kg/QzoLRha1CEczuXE2VZzYUoXRzKq5CP9PBdbiZEJok+H9V+tZ5SDaN3bO9GAI/TQXYwGeTYw5U9D8dEaazbZsFJrpDZU+wbPrKalVkaTt4fQkqVQ/cwh+92V/E6xSGD12+kC9vRROB3Y4+mT+3fv4vgw==
-X-MS-Exchange-CrossTenant-Network-Message-Id: be14624a-514a-43b8-848b-08df51e661b8
-X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4787.namprd11.prod.outlook.com
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?SEJ2WGlZemF0UEJmc09pZkk0Y0hjbm90a0tVT2hKY0hiNEZsVElYdmV6aTdS?=
+ =?utf-8?B?UEpacW9ucDVBZVo3aU9MZ3NUK1FQR2dHay8vUzROTzlmUUp0NDN5bmhzLzYz?=
+ =?utf-8?B?dUFPbzVxb2ttak8zWWYrSjVXRVA1RnJUUHNEVlFPcXZsR1I3c1M5UDRLVGZX?=
+ =?utf-8?B?bGluejExUU1pMGxVTFhqbXBhUEFoUGNlMjVzOXdseTF5OTVob1FwRzB5OWIw?=
+ =?utf-8?B?RkhCZDI3ZTU5elowNmxLS25BZkp1RC9GN1FWZzNieWFPS0kzSmFzZDBGTy8w?=
+ =?utf-8?B?UUJDNnAwQWpEZWdtTjFUUzU4VE9JMTBqbkNIZ1VxYm1neVQ1OGVOY1NnLy91?=
+ =?utf-8?B?NzRJQ1V2YlRZNEFwcFFDZklEZzVTZzlGbnUzM3VTWTNoMHMzWDUyMDJIUktP?=
+ =?utf-8?B?bWk1d2pVN1FMVW84aEZQS29HSE9LOTZlUlhCQUhvN1ZUK3AwUXh6cXJrVUZK?=
+ =?utf-8?B?elNybkx3TzQxa1ZyaFZYVS9SK08zNno0MFhickk5Y2lxZUxkbWtlM1RtV3VS?=
+ =?utf-8?B?bDJSemo0YWpaWFRNSFJ1RlBYZjRyMHpCeEJMcDhiS0pwaHpDTXdORm9YZ0Rl?=
+ =?utf-8?B?S0NWQXZ4YWc5UW5iMWNaQVB1MTI0OXFPRURjaXQyRVJlYVFMa1djWlppYnUw?=
+ =?utf-8?B?cnFmN1NoUHlyWjQ5bkQzWHFzYUdhcjBWbWhJZ3IyNFpMa3ZqZTNDZndJaGtG?=
+ =?utf-8?B?SGRCN0JqbEtvYTMxV25tNU1PaThLR2JFcXJ0TE11Mk1tUGc2TS9rWGtTdStY?=
+ =?utf-8?B?ZmJydUovSjV2NCtzOG9GR014S2xvUTBjWjhuYlpaazRQTGpLUEx4QSt5V0Yy?=
+ =?utf-8?B?NTZ0QUVlTGJrQjNEdDNPa3JjS2FWcDMvWkN2UHYvZVdKbE9ZaS8wd0xidWNU?=
+ =?utf-8?B?QTJtZVB6RWl6ZlhhdnNialBPRlVCVmQ3QVhvOGtweUNYR1pzRVZKMzNjMStP?=
+ =?utf-8?B?NmxzREszMDFCTFI2a1NNbU5xd0JGOTJaZFZub21YbW5KRjMvb1FmSW5jOTRC?=
+ =?utf-8?B?bDdMK20vOEVOdWo0akxUdnp1NkR5Kzc2eFQzeEJYYlU4dnJ5NFRaT0VIZHFO?=
+ =?utf-8?B?dFc5RVpzaXU5SU9kckI1L2dlQUgzeERpVHlhMmlOMlg5cWd0a010YjVxU0FR?=
+ =?utf-8?B?anJaWW5HSk5zUWhtUERDM1RVaVIrdkROWXo3cFlXVUdpUlJnMUNNV0VoYVYx?=
+ =?utf-8?B?a2FUeGFUc0hCVHZPcys2T0xxN3A1dnlkWkduZjhraEZzU0lIZm8xQXR0T0cr?=
+ =?utf-8?B?Nzd5VFJzb0sxZVZwSTZKZ1FVUGZXanlaY2Y4MDRkbWpKa3o1U0ozcWlBZHdQ?=
+ =?utf-8?B?MUNWL3NneWJTb0RLOTNuWEF4Qng3ZVZITVFWeUZoQ1NLT2h6L1VZckp3QzQx?=
+ =?utf-8?B?VHRpSVpDRkR1U3U1KzB6cnlhOExmK24yRVdBRnBGTVNaam5UUkkyNjJHYjBR?=
+ =?utf-8?B?NWhBM2Q0TGVGYUFnUk9oOURVN2tmcnlrWVIySERFNlpvcUtvRWFhMkdKYzNZ?=
+ =?utf-8?B?dUdiYkU0WkJJRFladTdSYmNhdVh0YVowLzIyL1E1ZWtPTXY5VUJQRmtVWVRy?=
+ =?utf-8?B?VDcxenVkZEFCK1l1T0dLb0VhelU2aVEyRUxkR3J4NzZHZEhqQi80SDhSZE5l?=
+ =?utf-8?B?NWJSSExjYkorcHBHWkgrR1M2M29VQlRwL2g1eExDTTFZMkRraXZmNzBqMjdR?=
+ =?utf-8?B?V0F3WW55Vm1LTE1sMnpLaUxMQTVVb3d3cEV2aklkbytETVlrWVBoZG9Yc0M4?=
+ =?utf-8?B?Y0NjZGgzbEFSenZmNkxKdUxETkVzS3Zid3R4SDloTURway9QbjJjY1RGOEVq?=
+ =?utf-8?B?TFp4RUNjdUlraG9QRm5PRXZxQnVQUVd0QmJUSDFlMGkyVzNIdTkweW8welBx?=
+ =?utf-8?B?V05kcTNDdEpkL3g2ZG1LRWRTdzVqSGtkL2ZobmNFWkJyN293ZlZoay8xMmdw?=
+ =?utf-8?B?V0wzU3diSXl3WVhiakhqYjdWWXcrcnBGM2F4ZlMxOGgzUXQ3cGFkblJzdnhT?=
+ =?utf-8?B?RGpUbTdlbG9hQUZRSlM3d0s5dEdQNHN0d2VjY3BnWVVyaHNuS2ZIb2lLSkFq?=
+ =?utf-8?B?V0Q5cG8ydHQwU01keFVoNlRubjArRTM3ZXU3MEIvNGtpOUVYYmpDQ0x3YjdR?=
+ =?utf-8?B?eHMwTW15TE84UjFzVFR0UWN6Rk95RVc4d2ZZWkk4b2lXVUxvaWxoeDdCL3ds?=
+ =?utf-8?B?S3RJT0ppQ0xVQkZGalVhdkpycmt3emVWbFpVTXlnbUFGYUN6MDYrZ0ZrRG5k?=
+ =?utf-8?B?YXdEdDk2MGY1bmpCMXJ0Tjc3Sm5rWlovbmpLNXBMYmlXRmVma2tDeHJ1Z3Fx?=
+ =?utf-8?Q?KrQNpUq7eDet4no0J+?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: b1a00a58-395d-48a7-053e-08df51e6c08d
+X-MS-Exchange-CrossTenant-AuthSource: CH3PR12MB504406.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 09:10:03.6004 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 09:12:42.6607 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: S2XubI26wqszU8knd7ZYG1HFRSNllJjl8ohBnQNzyO5knzCV+RrS4mvgHsmbUlCpql/qlR+4F31DMkIzfNjc0Q==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR11MB6332
-X-OriginatorOrg: intel.com
+X-MS-Exchange-CrossTenant-UserPrincipalName: tdKLPkwX8ptMJM5cFvWM+qp0+SLwPJ9RogyngnH/+103DjEidNPxbJFu3MvqXOG5
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ5PPFC41ACEE7B
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -183,64 +129,298 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 02, 2026 at 02:47:54PM +0100, Christian König wrote:
-> On 12/2/26 14:28, Jason Gunthorpe wrote:
-> > On Wed, Dec 02, 2026 at 02:54:07PM +1100, Alistair Popple wrote:
-> > 
-> >> So what I'm hearing is that the exporter should be unmapping as a defense
-> >> against bad importers. I can definitely understand why that might be useful,
-> >> especially as some kind of debug thing, but I don't think we should be basing
-> >> the whole API design around the concept we can't trust importer to implement the
-> >> contract correctly. Especially as that defense might not actually exist in a lot
-> >> of cases anyway (eg. IOMMU disabled), in which case you have no choice but to
-> >> trust the importer got things right.
-> > 
-> > +1
-> > 
-> >> I also sense there might be a deeper belief that the mapping of a resource
-> >> (ie. the IOVA) is something owned by the resource rather than the user of that
-> >> resource. 
-> > 
-> > Well, this would be wrong. The IOVA is owned by the DMA API, the DMA
-> > API is owned by its bound driver. In the kernel it is *never* owned by
-> > the memory object being mapped by it.
-> 
-> Yeah I think that pretty much nailed the disagreement.
-> 
-> IOMMU was invented in the first place because both HW as well as it's SW driver is not trustworthy.
-> 
-> So for system memory the IOVA should be owned by the core memory management and not the SW driver who wants to use it.
-> 
-> The same is true for P2P mappings where the exporter who provides the backing store should handle the lifetime of the IOVA for an importer.
-> 
-> Letting the importer manage the lifetime is like putting the fox in charge of the henhouse and IOMMU pretty much looses its purpose.
-> 
+Series is
+Reviewed-by: Amber Lin <amber.lin@amd.com>
 
-Yes, but that isn't how it works when exporting hands off a physical
-address. For example, this is how scale-up fabrics operate unless you
-want translation on fabric ingress, a TLB miss, and network
-backpressure, none of which is desirable.
-
-In the case of a physical address, the exporter literally cannot revoke
-it unless the importer behaves according to our cross-driver contract.
-
-Given that, I'm really unsure what this entire thread has devolved
-into - I don't have solution but I will say: 
-
-The repeated "I'll nack this" responses, are beyond disappointing and,
-in my opinion, not how a reasonable maintainer should behave.
-
-Matt
-
-> Christian.
-> 
-> > 
-> > Jason
-> 
+On 12/4/2026 11:33 AM, Mukul Joshi wrote:
+> On process eviction, termination and scheduler halt/stop, KFD sends one
+> MES REMOVE_QUEUE per active queue. If MES supports it, remove all queues
+> of a process, by PASID, with a single request instead.
+>
+> remove_queue_mes() sends this request when called with a NULL queue. On
+> failure, the same request is passed to the MES queue reset path, which
+> sends it again if no hung queue is found. If hung queues were reset
+> instead, the other queues of the process are resumed, so send the
+> request once more.
+>
+> Signed-off-by: Mukul Joshi <mukul.joshi@amd.com>
+> ---
+>   .../drm/amd/amdkfd/kfd_device_queue_manager.c | 139 ++++++++++++++----
+>   1 file changed, 113 insertions(+), 26 deletions(-)
+>
+> diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c b/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c
+> index 58c7da599752..35d7aef68f62 100644
+> --- a/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c
+> +++ b/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c
+> @@ -79,7 +79,10 @@ static struct queue *find_queue_by_doorbell_offset(struct device_queue_manager *
+>   						   u32 doorbell_offset);
+>   static void set_queue_as_reset(struct device_queue_manager *dqm, struct queue *q,
+>   			       struct qcm_process_device *qpd, bool verbose);
+> -static int reset_queues_mes(struct device_queue_manager *dqm, struct queue *q);
+> +static int reset_queues_mes(struct device_queue_manager *dqm,
+> +			    struct kfd_process_device *pdd,
+> +			    struct mes_remove_queue_input *queue_input,
+> +			    unsigned int *hung_queue_count);
+>   
+>   static inline
+>   enum KFD_MQD_TYPE get_mqd_type_from_queue_type(enum kfd_queue_type type)
+> @@ -299,17 +302,35 @@ static int add_queue_mes(struct device_queue_manager *dqm, struct queue *q,
+>   	return r;
+>   }
+>   
+> +/* A queue that is active and not reset is still in MES */
+> +static bool qpd_has_mes_queue(struct qcm_process_device *qpd)
+> +{
+> +	struct queue *q;
+> +
+> +	list_for_each_entry(q, &qpd->queues_list, list)
+> +		if (q->properties.is_active && !q->properties.is_reset)
+> +			return true;
+> +
+> +	return false;
+> +}
+> +
+> +/*
+> + * Remove queue q from MES. If q is NULL, remove all queues of the process
+> + * with a single request, see amdgpu_mes_remove_all_process_queues_supported().
+> + * This must be done while the queues are still marked active.
+> + */
+>   static int remove_queue_mes_on_reset_option(struct device_queue_manager *dqm, struct queue *q,
+>   					    struct qcm_process_device *qpd,
+>   					    bool is_for_reset,
+>   					    bool flush_mes_queue)
+>   {
+>   	struct amdgpu_device *adev = (struct amdgpu_device *)dqm->dev->adev;
+> +	unsigned int num_hung = 0;
+>   	int r;
+>   	struct mes_remove_queue_input queue_input;
+>   
+> -	/* queue was already removed during reset */
+> -	if (q->properties.is_reset)
+> +	/* queue(s) already removed during reset */
+> +	if (q ? q->properties.is_reset : !qpd_has_mes_queue(qpd))
+>   		return 0;
+>   
+>   	if (!dqm->sched_running || dqm->sched_halt)
+> @@ -318,12 +339,17 @@ static int remove_queue_mes_on_reset_option(struct device_queue_manager *dqm, st
+>   		return -EIO;
+>   
+>   	memset(&queue_input, 0x0, sizeof(struct mes_remove_queue_input));
+> -	queue_input.doorbell_offset = q->properties.doorbell_off;
+> -	queue_input.gang_context_addr = q->gang_ctx_gpu_addr;
+> -	queue_input.queue_type = convert_to_amdgpu_ring_type(q->properties.type);
+> -	queue_input.remove_queue_after_reset = flush_mes_queue;
+> +	if (q) {
+> +		queue_input.doorbell_offset = q->properties.doorbell_off;
+> +		queue_input.gang_context_addr = q->gang_ctx_gpu_addr;
+> +		queue_input.queue_type = convert_to_amdgpu_ring_type(q->properties.type);
+> +		queue_input.remove_queue_after_reset = flush_mes_queue;
+> +		queue_input.gang_context_array_index = q->gang_ctx_array_index;
+> +	} else {
+> +		queue_input.remove_all_process_queues = true;
+> +		queue_input.pasid = qpd_to_pdd(qpd)->pasid;
+> +	}
+>   	queue_input.xcc_id = ffs(dqm->dev->xcc_mask) - 1;
+> -	queue_input.gang_context_array_index = q->gang_ctx_array_index;
+>   
+>   	amdgpu_mes_lock(&adev->mes);
+>   	r = adev->mes.funcs->remove_hw_queue(&adev->mes, &queue_input);
+> @@ -335,10 +361,26 @@ static int remove_queue_mes_on_reset_option(struct device_queue_manager *dqm, st
+>   		return r;
+>   
+>   	/* remove_hw_queue failure indicates a queue hang. reset the queue */
+> -	r = reset_queues_mes(dqm, q);
+> +	queue_input.remove_queue_after_reset = false;
+> +	r = reset_queues_mes(dqm, qpd_to_pdd(qpd), &queue_input, &num_hung);
+> +
+> +	/* hung queues were reset and removed; remove the rest of the process */
+> +	if (!r && !q && num_hung && qpd_has_mes_queue(qpd)) {
+> +		if (!down_read_trylock(&adev->reset_domain->sem))
+> +			return -EIO;
+> +		amdgpu_mes_lock(&adev->mes);
+> +		r = adev->mes.funcs->remove_hw_queue(&adev->mes, &queue_input);
+> +		amdgpu_mes_unlock(&adev->mes);
+> +		up_read(&adev->reset_domain->sem);
+> +	}
+> +
+>   	if (r && amdgpu_gpu_recovery) {
+> -		dev_err(adev->dev, "failed to remove queue from MES, doorbell=0x%x\n",
+> -			q->properties.doorbell_off);
+> +		if (q)
+> +			dev_err(adev->dev, "failed to remove queue from MES, doorbell=0x%x\n",
+> +				q->properties.doorbell_off);
+> +		else
+> +			dev_err(adev->dev, "failed to remove queues of pasid 0x%x from MES\n",
+> +				queue_input.pasid);
+>   		dev_err(adev->dev, "MES might be in unrecoverable state, issue a GPU reset\n");
+>   		kfd_hws_hang(dqm);
+>   	}
+> @@ -363,6 +405,8 @@ static int remove_queue_mes(struct device_queue_manager *dqm, struct queue *q,
+>   
+>   static int remove_all_kfd_queues_mes(struct device_queue_manager *dqm)
+>   {
+> +	struct amdgpu_device *adev = (struct amdgpu_device *)dqm->dev->adev;
+> +	bool remove_all = amdgpu_mes_remove_all_process_queues_supported(adev);
+>   	struct device_process_node *cur;
+>   	struct device *dev = dqm->dev->adev->dev;
+>   	struct qcm_process_device *qpd;
+> @@ -371,6 +415,16 @@ static int remove_all_kfd_queues_mes(struct device_queue_manager *dqm)
+>   
+>   	list_for_each_entry(cur, &dqm->queues, list) {
+>   		qpd = cur->qpd;
+> +		if (remove_all) {
+> +			retval = remove_queue_mes(dqm, NULL, qpd);
+> +			if (retval) {
+> +				dev_err(dev, "%s: Failed to remove queues of pasid 0x%x for dev %d",
+> +					__func__, qpd_to_pdd(qpd)->pasid, dqm->dev->id);
+> +				return retval;
+> +			}
+> +			continue;
+> +		}
+> +
+>   		list_for_each_entry(q, &qpd->queues_list, list) {
+>   			if (q->properties.is_active) {
+>   				retval = remove_queue_mes(dqm, q, qpd);
+> @@ -452,15 +506,21 @@ int kfd_reset_queue_mes(struct device_queue_manager *dqm, int queue_type,
+>   	return reset_queue_mes(dqm, q, queue_type, pipe, queue, db);
+>   }
+>   
+> -static int reset_queues_mes(struct device_queue_manager *dqm, struct queue *q)
+> +/*
+> + * queue_input is the remove request for the bad queue(s). If MES doesn't
+> + * detect a hung queue, it is sent again before the queues are resumed.
+> + * hung_queue_count (optional) returns the number of hung queues.
+> + */
+> +static int reset_queues_mes(struct device_queue_manager *dqm,
+> +			    struct kfd_process_device *pdd,
+> +			    struct mes_remove_queue_input *queue_input,
+> +			    unsigned int *hung_queue_count)
+>   {
+>   	struct amdgpu_device *adev = (struct amdgpu_device *)dqm->dev->adev;
+>   	struct drm_wedge_task_info *info = NULL;
+>   	struct amdgpu_task_info *ti = NULL;
+> -	struct kfd_process_device *pdd;
+>   	unsigned int num_hung = 0;
+>   	int r = 0;
+> -	struct mes_remove_queue_input queue_input;
+>   
+>   	if (!amdgpu_mes_queue_reset_by_mes_supported(adev)) {
+>   		r = -ENOTRECOVERABLE;
+> @@ -471,18 +531,13 @@ static int reset_queues_mes(struct device_queue_manager *dqm, struct queue *q)
+>   	if (WARN_ON(dqm->detect_hang_count > 0))
+>   		return 0;
+>   
+> -	memset(&queue_input, 0x0, sizeof(struct mes_remove_queue_input));
+> -	queue_input.doorbell_offset = q->properties.doorbell_off;
+> -	queue_input.gang_context_addr = q->gang_ctx_gpu_addr;
+> -	queue_input.gang_context_array_index = q->gang_ctx_array_index;
+> -	queue_input.queue_type = convert_to_amdgpu_ring_type(q->properties.type);
+> -	queue_input.remove_queue_after_reset = false;
+> -	queue_input.xcc_id = ffs(dqm->dev->xcc_mask) - 1;
+>   	/* pass the known bad queue info to the reset function */
+> -	r = amdgpu_gfx_reset_mes_compute(adev, dqm->dev->xcp, NULL, NULL, NULL, &num_hung, &queue_input);
+> +	r = amdgpu_gfx_reset_mes_compute(adev, dqm->dev->xcp, NULL, NULL, NULL, &num_hung,
+> +					 queue_input);
+>   	if (r)
+>   		goto fail;
+> -	pdd = kfd_get_process_device_data(q->device, q->process);
+> +	if (hung_queue_count)
+> +		*hung_queue_count = num_hung;
+>   	if (pdd) {
+>   		ti = amdgpu_vm_get_task_info_pasid(adev, pdd->pasid);
+>   		if (ti) {
+> @@ -1493,6 +1548,7 @@ static int evict_process_queues_cpsch(struct device_queue_manager *dqm,
+>   	struct queue *q;
+>   	struct device *dev = dqm->dev->adev->dev;
+>   	struct kfd_process_device *pdd;
+> +	bool remove_all;
+>   	int retval = 0;
+>   
+>   	dqm_lock(dqm);
+> @@ -1514,6 +1570,17 @@ static int evict_process_queues_cpsch(struct device_queue_manager *dqm,
+>   	if (dqm->dev->kfd->shared_resources.enable_mes)
+>   		pdd->last_evict_timestamp = get_jiffies_64();
+>   
+> +	remove_all = dqm->dev->kfd->shared_resources.enable_mes &&
+> +		     amdgpu_mes_remove_all_process_queues_supported(dqm->dev->adev);
+> +	if (remove_all) {
+> +		retval = remove_queue_mes(dqm, NULL, qpd);
+> +		if (retval) {
+> +			dev_err(dev, "Failed to evict queues of pasid 0x%x\n",
+> +				pdd->pasid);
+> +			goto out;
+> +		}
+> +	}
+> +
+>   	/* Mark all queues as evicted. Deactivate all active queues on
+>   	 * the qpd.
+>   	 */
+> @@ -1525,7 +1592,7 @@ static int evict_process_queues_cpsch(struct device_queue_manager *dqm,
+>   		q->properties.is_active = false;
+>   		decrement_queue_count(dqm, qpd, q);
+>   
+> -		if (dqm->dev->kfd->shared_resources.enable_mes) {
+> +		if (dqm->dev->kfd->shared_resources.enable_mes && !remove_all) {
+>   			retval = remove_queue_mes(dqm, q, qpd);
+>   			if (retval) {
+>   				dev_err(dev, "Failed to evict queue %d\n",
+> @@ -3286,6 +3353,7 @@ static int process_termination_cpsch(struct device_queue_manager *dqm,
+>   	enum kfd_unmap_queues_filter filter =
+>   		KFD_UNMAP_QUEUES_FILTER_DYNAMIC_QUEUES;
+>   	bool found = false;
+> +	bool remove_all;
+>   
+>   	dqm_lock(dqm);
+>   
+> @@ -3298,6 +3366,15 @@ static int process_termination_cpsch(struct device_queue_manager *dqm,
+>   		filter = KFD_UNMAP_QUEUES_FILTER_ALL_QUEUES;
+>   	}
+>   
+> +	remove_all = dqm->dev->kfd->shared_resources.enable_mes &&
+> +		     amdgpu_mes_remove_all_process_queues_supported(dqm->dev->adev);
+> +	if (remove_all) {
+> +		retval = remove_queue_mes(dqm, NULL, qpd);
+> +		if (retval)
+> +			dev_err(dev, "Failed to remove queues of pasid 0x%x\n",
+> +				qpd_to_pdd(qpd)->pasid);
+> +	}
+> +
+>   	/* Clear all user mode queues */
+>   	list_for_each_entry(q, &qpd->queues_list, list) {
+>   		if (q->properties.type == KFD_QUEUE_TYPE_SDMA)
+> @@ -3308,7 +3385,7 @@ static int process_termination_cpsch(struct device_queue_manager *dqm,
+>   		if (q->properties.is_active) {
+>   			decrement_queue_count(dqm, qpd, q);
+>   
+> -			if (dqm->dev->kfd->shared_resources.enable_mes) {
+> +			if (dqm->dev->kfd->shared_resources.enable_mes && !remove_all) {
+>   				retval = remove_queue_mes(dqm, q, qpd);
+>   				if (retval)
+>   					dev_err(dev, "Failed to remove queue %d\n",
+> @@ -3610,7 +3687,17 @@ int kfd_dqm_suspend_bad_queue_mes(struct kfd_node *knode, u32 pasid, u32 doorbel
+>   
+>   		list_for_each_entry(q, &qpd->queues_list, list) {
+>   			if (q->doorbell_id == doorbell_id && q->properties.is_active) {
+> -				if (reset_queues_mes(dqm, q))
+> +				struct mes_remove_queue_input queue_input;
+> +
+> +				memset(&queue_input, 0x0, sizeof(struct mes_remove_queue_input));
+> +				queue_input.doorbell_offset = q->properties.doorbell_off;
+> +				queue_input.gang_context_addr = q->gang_ctx_gpu_addr;
+> +				queue_input.gang_context_array_index = q->gang_ctx_array_index;
+> +				queue_input.queue_type =
+> +					convert_to_amdgpu_ring_type(q->properties.type);
+> +				queue_input.xcc_id = ffs(dqm->dev->xcc_mask) - 1;
+> +
+> +				if (reset_queues_mes(dqm, pdd, &queue_input, NULL))
+>   					dev_dbg(knode->adev->dev,
+>   					"Fail to remove bad queue. doorbell_id 0x%x\n", q->doorbell_id);
+>   				q->properties.is_evicted = true;
