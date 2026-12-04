@@ -2,71 +2,96 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A6FD606A33B
-	for <amd-gfx@archiver.kernel.org>; Fri,  4 Dec 2026 10:37:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86BDB606A681
+	for <amd-gfx@archiver.kernel.org>; Fri,  4 Dec 2026 10:52:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=mJtuyYUk
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=v79AYD16
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 06E93112E22;
-	Fri,  4 Dec 2026 10:37:14 +0000 (UTC)
-Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D3A1A10E743;
- Fri,  4 Dec 2026 10:37:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com; 
- s=20170329;
- h=Content-Transfer-Encoding:Content-Type:Message-ID:Subject:Cc:To
- :From:Date:MIME-Version:From:Reply-To;
- bh=H4YV6FlcSUhH2g+nPGcWbwHbVItGo6Z4WAUibrC2UQ8=; t=1796380627; x=2111740627; 
- b=mJtuyYUkN16MQmSOwl3YzUQE7Rbng0uRENxm/qp0WBwMBQqSI8EH092WH/YYwh0/H0fWEh0X0LL
- Cz0bAP+/AowoQEEyqB20So/aM552e13dz7jQbwZpVu62j5HsQOUmsf3bkrLJimRxmjvp+sRJatD0U
- yqf5xqWbr+cgkCByF5XAkNrxNUiq5MFYQJfHVp6dERhpptieT8SIH9VLuqyfjeYbqjCLX10KneJQD
- DnNkqenXOhstrTBSBhYUdS+HG/unLFQJTtnGYx30XWTd7RkWOvDz/kF2VsPCDkiezOPzqvhMfUttc
- r6SzixtGQMibWe6zqnqxdDopgldbR3DKHbOw==;
-Received: from maestria.local.igalia.com ([192.168.10.14] helo=mail.igalia.com)
- by fanzine2.igalia.com with esmtps 
- (Cipher TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
- (envelope-from <mwen@igalia.com>) id 1xZQep-000000021Eb-0VGU;
- Fri, 04 Dec 2026 11:36:51 +0100
-Received: from webmail.service.igalia.com ([192.168.21.45])
- by mail.igalia.com with esmtp (Exim) id 1xZQeo-00000008Ox3-0eaB;
- Fri, 04 Dec 2026 11:36:50 +0100
-Received: from [127.0.0.1] (helo=webmail.igalia.com)
- by webmail.service.igalia.com with esmtp (Exim 4.98.2)
- (envelope-from <mwen@igalia.com>) id 1xZQen-000000016hx-2f5h;
- Fri, 04 Dec 2026 11:36:49 +0100
+	by gabe.freedesktop.org (Postfix) with ESMTP id 25BCD10E4BF;
+	Fri,  4 Dec 2026 10:52:19 +0000 (UTC)
+Received: from MW6PR02CU001.outbound.protection.outlook.com
+ (mail-westus2azon11012027.outbound.protection.outlook.com [52.101.48.27])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C42DD10E4BF
+ for <amd-gfx@lists.freedesktop.org>; Fri,  4 Dec 2026 10:52:12 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ClDqUA7JPWfoUmwdkRFmK4IqP3v8H/t85QxN3p8TBFMSMc3rWwUxGfsCFb1Zii7seQ6vGA1N+jrNaqe9/yTKDi3DQRWEI/3xNNFDbrlMD5dU1GwR/BhJFlY/IRAqe/JeJdVSPQvy3+k9siJu4SZptT3oLRe03BDXgMQ+cZvZoHWz9BPi+pVSMkVhrdv9MpyARPdEdB+0HAgy3q0CFHW3beBhJP1MO7N7lSLHAHH7fgdCehLhbfULd7w9sUtQDREeAdXzs9ksWNm0tQeiYQn7gMv1vM7yvd8jzWBrKeXyvlH9qsTiNF3QxV309o7YdgK4YzMH2EGXitaoZk3cdl5dqg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=3J/g+cvV1+HeTYyyHoEPZYbly3nPZo2+v5JJQIGX528=;
+ b=PWMn+dMSY2rSspzzKDP7Npa38cMp36Y39dK2P0mJhy/3igubIs1CMCuUqW6u1Ws1/kEsocrZTFoCDjrfmV+X4Qd8SnTO3Y+kQH5jJ/QC0HkIVqcjaLxruXd1jW9hv/GsIizzMJ+YwLrcUeLRLNgVhV6vgppFuoR1FgdFxdkveqm62WD4gVk43vbZiT7NE7r5EZIeGpI+SkUJaIe8QWdiolf/AOUVCvdQeN1zLOJCh9UypiECMXb5eraIaiUySvjRrTjPKk7+dtn/tmdfIud9YN8QNwcfyX9KyO4c+nGxjPzHof2gPxA03SqqLWgBFZkXJEfSNV9cOBzm67z2W5Aiiw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=3J/g+cvV1+HeTYyyHoEPZYbly3nPZo2+v5JJQIGX528=;
+ b=v79AYD16d8xNYFCloUraIWxKkHsop1G9Fcu/NJBqDLCLIMyhqhjdJqvwPTmu84vGJvmTtOfhIyqbUqLc7osFFdtC+JIzx9DFo5w9Rfe1Br5uSS5vzzsQ0xBqcrW3WcOOOqWQh1qXCux0kQs7FufpKy0nLOmyP0G6UflPnM86zGo=
+Received: from PH7PR02CA0019.namprd02.prod.outlook.com (2603:10b6:510:33d::25)
+ by SA1PR12MB9246.namprd12.prod.outlook.com (2603:10b6:806:3ac::6)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Fri, 4 Dec
+ 2026 10:52:07 +0000
+Received: from MW3PEPF00001656.namprd21.prod.outlook.com
+ (2603:10b6:510:33d:cafe::8d) by PH7PR02CA0019.outlook.office365.com
+ (2603:10b6:510:33d::25) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Fri, 4
+ Dec 2026 10:52:07 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com;
+ dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
+Received: from satlexmb08.amd.com (165.204.84.17) by
+ MW3PEPF00001656.mail.protection.outlook.com (10.167.249.200) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.2 via Frontend Transport; Fri, 4 Dec 2026 10:52:06 +0000
+Received: from satlexmb07.amd.com (10.181.42.216) by satlexmb08.amd.com
+ (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 4 Dec
+ 2026 04:52:02 -0600
+Received: from br10-5-1-emily.amd.com (10.180.168.240) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Fri, 4 Dec 2026 04:52:01 -0600
+From: Emily Deng <Emily.Deng@amd.com>
+To: <amd-gfx@lists.freedesktop.org>, <Alexander.Deucher@amd.com>,
+ <Christian.Koenig@amd.com>
+Subject: [RFC PATCH v1 00/34] drm/amd/sriov: add PF SR-IOV host driver
+Date: Fri, 4 Dec 2026 18:52:00 +0800
+Message-ID: <cover.1796380206.git.Emily.Deng@amd.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 04 Dec 2026 09:36:49 -0100
-From: Melissa Wen <mwen@igalia.com>
-To: airlied@gmail.com, alexander.deucher@amd.com, alex.hung@amd.com,
- aurabindo.pillai@amd.com, christian.koenig@amd.com, contact@emersion.fr,
- daniels@collabora.com, harry.wentland@amd.com,
- maarten.lankhorst@linux.intel.com, mripard@kernel.org, mwen@igalia.com,
- sebastian.wick@redhat.com, simona@ffwll.ch, siqueira@igalia.com,
- sunpeng.li@amd.com, tzimmermann@suse.de
-Cc: Uma Shankar <uma.shankar@intel.com>, Chaitanya Kumar Borah
- <chaitanya.kumar.borah@intel.com>, Xaver Hugl <xaver.hugl@gmail.com>, Pekka
- Paalanen <pekka.paalanen@collabora.com>, Matthew Schwartz
- <matthew.schwartz@linux.dev>, amd-gfx@lists.freedesktop.org,
- kernel-dev@igalia.com, Rob Clark <robin.clark@oss.qualcomm.com>, Dmitry
- Baryshkov <lumag@kernel.org>, Sean Paul <sean@poorly.run>, Marijn Suijten
- <marijn.suijten@somainline.org>, linux-arm-msm@vger.kernel.org,
- freedreno@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- intel-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- louis.chauvet@bootlin.com, John Harrison <John.Harrison@igalia.com>
-Subject: Re: [PATCH v5 00/15] drm/atomic: only add states of active or
- transient active colorops
-In-Reply-To: <20261111160814.21326-1-mwen@igalia.com>
-References: <20261111160814.21326-1-mwen@igalia.com>
-Message-ID: <c99002d616add3aeadfe7dc1cece43fe@igalia.com>
-X-Sender: mwen@igalia.com
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Spam-Score: -48
-X-Spam-Bar: ----
-X-Rspamd-Score: -3.0
-X-Rspamd-Action: no action
-X-Rspamd-Bar: ---
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MW3PEPF00001656:EE_|SA1PR12MB9246:EE_
+X-MS-Office365-Filtering-Correlation-Id: 5ef9cd64-e208-4502-9de3-08df51f4a3b9
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|36860700016|23010399003|1800799024|82310400026|376014|18002099003|261026140227099003|56012099006|261026121527099003|261022105027099003|261028144727099003|10067099003|261022075727099003|261022115727099003|261021123027099003|261102123227099003|261102130727099003|261021121427099003|261009223027099003|11063799006|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info: qK91R0ppzL1AQ/3JP0E7s9lsv5x96Qq5jCwe4WNe2/n61CDGrITCWuF6NxfmHbPkqL/onlFUnciAYCHr38OfQHfkWSXDlvfhO9SYucJprCaCabhIETSCHMxuGJJZoKjUwontedTKxS+zngIVJziTO3uUmMGUToFTzmPLr1pqVHmhlpGzRR+ltJaqQp077rdBwUBgokBbgpFsvxjAQRWbli0lPo9cewwDJXNvTpK9X4WTsvrg1toRoSpop82pGIkriybkPrQ+RhbY08lTITH5JuC2AZ5S6Fil45d6B+KrR3y14+QI1xwIxfsrm9t8MJRVvO8IZJ9WXDzW+Mc2Txiq7CW1GFjl+EvkhuXkdhVhp1+gh6V6YUbAAhcWphldBfHH4TZ1mKJyCz73g4P6X+VDIzgJTbQuNCQGLUNx0xSsvKbj3JS+S5UcKvpk9eOfUuofgIB9ObaADvrAGYBgrlgFr5hkvBSlAtG+0PTw7bZrtJQ9t8Ku2aqFNddtnX4QqHRj7JHtREcfD9ov32TWcpj7vvnCBBOlmAKEJ6kZxgXcTEAQTETKvd9iV/IsaZAruUajaNHHbjFDdT4t+pjbp8kC0944qN6vsycr1u9KEnVp+sxrn/O89/X2CD+dhZ9PD9+7mLaOQSP30pDm0xZHfZwZQrJegNRrD46Ghthf2VF/ulannTb/j+M/+Gk0v7SK69HXohALeny2PgauL0HpzjkF9w==
+X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:satlexmb08.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
+ SFS:(13230040)(36860700016)(23010399003)(1800799024)(82310400026)(376014)(18002099003)(261026140227099003)(56012099006)(261026121527099003)(261022105027099003)(261028144727099003)(10067099003)(261022075727099003)(261022115727099003)(261021123027099003)(261102123227099003)(261102130727099003)(261021121427099003)(261009223027099003)(11063799006)(6133799003)(3023799007);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: hsPhi/XjOjK4At9Qr/6Ol5INHgo+miwvYMHZ8WOpQImba5D3l3w/wW+I/2fbWJm+XTP2RsuF1eurgU1zkTlCrZAC5u83WFon1Jaml0ZD7Self/qo0Crt51N3vgCcNYBPVLNE2uYudcJkMyePihzRPw/ykDNCvcPvbr5PKUFCuRiLK+bc+pgMcPVVH2RWgfaopdTsGkouekVLUfeIhW14aEgPIV/C4bOE36wG7pn3lLvsAsELn9abqyqJDrrFnvppahh97Pd+mTfTrqA0x+EQV5ebx6jJsKF6xLL216w6N+Tr7MBfFg+zJQ3KOmlJ93cs1Avp01SNYmK7tY9kHbNRJMDhQmorsb+ftribOKl8AyUpoSw6MhUpHWSzj6RyVmjuwIo9GpszlObSu2JG2GF2tVcs5jNcCrkZJEPuRdOubIjabnhUaexNPxpsnyxtcnlD
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 10:52:06.9285 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5ef9cd64-e208-4502-9de3-08df51f4a3b9
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
+ Helo=[satlexmb08.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: MW3PEPF00001656.namprd21.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB9246
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -77,144 +102,284 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Harry, Chaitanya, or anyone else,
+This RFC adds SR-IOV PF host mode to the amdgpu driver.  It introduces a
+new `drivers/gpu/drm/amd/sriov/` control plane under the existing amdgpu PF
+device lifecycle.  The validation target is 1VF bring-up on real asic:
+after a clean PF host load with one VF configured, a single VF is created,
+the guest amdgpu driver load and reload complete, and a guest workload runs.
 
-Any chance you guys can take a look at this series?
-There are some patches still missing acks.
+Thirty-four patches are attached.
 
-Thanks in advance,
+Ownership map
+-------------
 
-Melissa
+`struct amdgpu_device` remains the single source of truth for PF physical
+state: PCI lifecycle, BAR, IP discovery, firmware, IRQ, reset, RAS, PSP,
+SMU, GMC, GART, TTM, VRAM, and other hardware-facing PF initialization
+stay in the existing amdgpu owner paths.
 
-On 11-11-2026 15:05, Melissa Wen wrote:
-> This series is a follow-up of what was discussed in [1] and on #wayland
-> IRC channel regarding policy and userspace expectations on changes in
-> colorop properties and the current status of the color pipeline in which
-> the colorop is part of. In short, we agreed that userspace can change
-> properties of colorops that are currently part of an active color
-> pipeline or when the pipeline is switching status in the same commit.
-> However, userspace cannot change colorop properties of inactive color
-> pipeline in the expactation that it will be activated at some point in
-> the future.
-> 
-> Userspace also expects persistence of color pipeline already set, even
-> if it becomes inactive for a while, when activated, colorop settings
-> previouly set should be preserved.
-> 
-> This series uncovered some bugs on IGT tests that were already fixed [2]
-> and applied. The bad merge conflict resolution mentioned in the previous
-> version [v3] is already resolved. On the other hand, when rebasing this
-> series on drm-misc, other issues on AMD KUnit tests appeared due to the
-> introduction of the new FIXED_MATRIX colorop type. As a result, the
-> first two new patches address them.
-> 
-> I also tried to address some Sashiko's complaints on pre-existent issues
-> that affects the stability of this series, but not all since I want to
-> keep a healthy scope for reviews. Now some AMD fixes in this series are
-> attached to the DRM changes, so better apply the whole serie in a single
-> branch and hope that this doesn't get deleted in the event of a merge
-> conflict.
-> 
-> [v1] https://lore.kernel.org/dri-devel/20260526142940.504911-1-mwen@igalia.com/
-> Changes:
-> - define a macro to walk in the color pipeline (Alex H.)
-> - fix checkpatch warning (Alex H.)
-> 
-> [v2] https://lore.kernel.org/dri-devel/20260604180457.1110110-1-mwen@igalia.com/
-> Changes:
-> - [Drop] drm/atomic: duplicate state of all colorops
->   If inactive colorops state are duplicated on resume, the commit will be
->   rejected. 
-> - [New] Four new patches to make AMD driver match the policy of colorop
->   updates only for colorops in active color pipelines plus individual
->   colorop updates. It also tries to untangle COLOR_PIPELINE = Bypass from
->   colorop BYPASS prop = true. I think patches 3-5 can be cherry-picked and
->   applied if it looks correct for AMD, I just included them here for
->   context (for example, Sashiko reported an issue in the previous version
->   of this series).
-> 
-> [v3] https://lore.kernel.org/dri-devel/20260609121230.1358786-1-mwen@igalia.com/
-> Changes:
-> - make drm_atomic_add_affected_colorops static and move to
->   drm_atomic_helper.c (John H.)
-> - skip check when just duplicating state for suspend/resume persistence.
-> - [re-add] drm/atomic: duplicate state of all colorops to preserve all
->   colorop status in a suspend/resume
-> - rewite commit message and better explain what's considered an active
->   colorop (John H.)
-> - [new] drm/atomic: check if an active colorop has a blob if its type
->   requires one
-> - drop the ternary and add just a warn_on since both current callers
->   iterate planes already in the atomic state in AMD's active pipeline
->   check (John H.)
-> - explain the reason to use commited colorop in AMD's active pipeline
->   check (John H.)
-> - [new] drm/amd/display: don't ignore failure on blend colorop setup
-> - [new] drm/amd/display: distinguish colorop setup error from no colorop support
-> 
-> [v4] https://lore.kernel.org/dri-devel/20260811171011.184964-1-mwen@igalia.com/
-> Changes:
-> - Fixes for Kunit tests related to FIXED_MATRIX type
->   - [new] drm/amd/display: Update colorop pipeline tests for new fixed matrix op
->   - [new] drm/amd/display: add missing FIXED_MATRIX colorop to AMD KUnit tests
-> - Fixes for KUnit tests with the new policy in place:
->   - [new] drm/amd/display: add plane to commit on KUnit cursor mode tests
-> - post-pone making drm_atomic_add_affected_colorops static to a point in this
->   series in which this is not needed by AMD anymore (Harry):
->   - In drm/amd/display: allow individual colorop change, drop the
->     drm_atomic_add_affected_colorops() call from dm_update_plane_state(),
->     since the colorop helpers now fall back to the committed state
->   - [new] drm/atomic: make drm_atomic_add_affected_colorops() static
-> - check colorop type when allowing individual changes (Harry)
-> - update __set_dm_plane_colorop_fixed_matrix to get the commited state if no
->   new state as for other colorop individual changes (Harry)
-> - update KUnit tests accordingly (Harry)
-> - [moved] drm/amd/display: only check colorops of an active color pipeline
-> 
-> [1] https://lore.kernel.org/dri-devel/20260519211111.228303-1-mwen@igalia.com/
-> [2] https://lore.kernel.org/igt-dev/20261021151929.62529-1-mwen@igalia.com/
-> 
-> Best Regards,
-> 
-> Melissa
-> 
-> John Harrison (1):
->   drm/amd/display: Update colorop pipeline tests for new fixed matrix op
-> 
-> Melissa Wen (14):
->   drm/amd/display: add missing FIXED_MATRIX colorop to AMD KUnit tests
->   drm/atomic: only add states of active or transient active colorops
->   drm/amd/display: add plane to commit on KUnit cursor mode tests
->   drm/amd/display: only check colorops of an active color pipeline
->   drm/atomic: reject colorop update from inactive color pipeline
->   drm/atomic: duplicate state of all colorops
->   drm/atomic: check if an active colorop has a blob if its type requires
->     one
->   drm/amd/display: truly bypass plane colorop 3x4 matrix and hdr mult
->   drm/amd/display: make shaper bypass mode cleaner
->   drm/amd/display: make blnd bypass mode clearer
->   drm/amd/display: don't ignore failure on blend colorop setup
->   drm/amd/display: allow individual colorop changes
->   drm/atomic: make drm_atomic_add_affected_colorops() static
->   drm/amd/display: distinguish colorop setup error from no colorop
->     support
-> 
->  .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c |  13 -
->  .../amd/display/amdgpu_dm/amdgpu_dm_color.c   | 236 ++++++++----------
->  .../amd/display/amdgpu_dm/amdgpu_dm_cursor.c  |  26 +-
->  .../amdgpu_dm/tests/amdgpu_dm_color_test.c    | 118 +++++----
->  .../amdgpu_dm/tests/amdgpu_dm_colorop_test.c  |   4 +
->  .../amdgpu_dm/tests/amdgpu_dm_cursor_test.c   |  49 ++++
->  drivers/gpu/drm/drm_atomic.c                  | 199 +++++++++++----
->  drivers/gpu/drm/drm_atomic_helper.c           |  59 ++++-
->  drivers/gpu/drm/drm_colorop.c                 |   5 +-
->  include/drm/drm_atomic.h                      |   4 -
->  include/drm/drm_colorop.h                     |   9 +-
->  11 files changed, 456 insertions(+), 266 deletions(-)
+SR-IOV PF host mode adds:
+
+  - `adev->num_vfs` — resolved VF count from boot-time module
+    parameters
+  - `adev->sriov` — SR-IOV host subsystem root object
+  - `drivers/gpu/drm/amd/sriov/` — PF-side control plane for VF
+    management and service orchestration
+
+Integration uses one host-style IP block, `sriov_host_v1_0_ip_block`,
+mounted through the existing amdgpu IP block discovery path.  GPUIOV,
+mailbox, FFBM, VFMGR, and scheduler are service objects under
+`adev->sriov`; they are not registered as separate physical IP blocks.
+
+
+Request flow
+------------
+
+Guest VF lifecycle request (VF2PF mailbox message):
+
+  VF2PF mailbox ingress
+    -> decode message, manage valid/ACK state
+  scheduler event service
+    -> queue/worker, timeout, full-access state, PF2VF response
+  manual world switch (single-VF path)
+    -> idle/save/load/run/shutdown/reset through scheduler-owned actions
+  middle services
+    -> VFMGR (resource view, boot data)
+    -> GPUIOV (command/state, VF PCI exposure)
+    -> FFBM (VF backing map/unmap, GPA-to-SPA)
+  hardware / firmware providers
+    -> IOVM PSP command transport
+    -> NBIF mailbox registers
+    -> GC/GMC provider hooks
+
+PF physical bring-up (firmware, discovery, PM/user-path policy) stays in
+the existing amdgpu owner paths and gates entry into the flow above.
+
+
+Boot-time contract
+------------------
+
+The user-visible module parameter remains `amdgpu.sriov_numvfs`.
+
+Supported forms:
+
+  amdgpu.sriov_numvfs=all,N
+  amdgpu.sriov_numvfs=dddd:bb:dd.f,N
+
+`amdgpu_parse_sriov_host_params()` runs immediately after IP discovery
+data is parsed and `adev->ip_versions[]` is available, before display,
+multimedia, and SR-IOV host IP block registration that depend on
+`amdgpu_sriov_pf(adev)`.
+
+Mode helpers:
+
+  `amdgpu_sriov_pf_supported(adev)` — hardware / IP version capability
+  `amdgpu_sriov_pf(adev)` — `adev->num_vfs > 0`
+
+Unsupported devices, malformed parameters, zero VF count, or a device
+without SR-IOV VFs fail closed and keep the bare-metal path unchanged.
+If the requested count exceeds the device TotalVFs, the driver warns and
+falls back to one VF.
+
+
+Patch list
+----------
+
+ 0001 drm/amd/sriov: add PF host build wiring
+ 0002 drm/amd/sriov: add PF host boot parameters
+ 0003 drm/amd/sriov: disable PF host PM defaults
+ 0004 drm/amd/sriov: block PF host user submissions
+ 0005 drm/amd/sriov: block PF host KFD user queues
+ 0006 drm/amd/sriov: skip MM IP blocks on PF host
+ 0007 drm/amd/sriov: skip display blocks on PF host
+ 0008 drm/amd/sriov: add PF host IP block init and fini
+ 0009 drm/amd/sriov: load PF RLC firmware variant
+ 0010 drm/amd/sriov: extend PSP GFX interface for IOVM
+ 0011 drm/amd/sriov: add PSP 15.0.3 IOVM driver bootloader callback
+ 0012 drm/amd/sriov: update PF PSP init for IOVM firmware
+ 0013 drm/amd/sriov: add IOVM driver PSP command submission
+ 0014 drm/amd/sriov: add IOVM PSP command helpers
+ 0015 drm/amd/sriov: add GPUIOV service
+ 0016 drm/amd/sriov: add GC 13.0.1 GPUIOV provider
+ 0017 drm/amd/sriov: add GMC 13.0.1 GPUIOV provider
+ 0018 drm/amd/sriov: add PF mailbox service
+ 0019 drm/amd/sriov: add NBIF 7.10.0 PF mailbox backend
+ 0020 drm/amd/sriov: add FFBM service
+ 0021 drm/amd/sriov: add VF manager
+ 0022 drm/amd/sriov: add VF resource setup
+ 0023 drm/amd/sriov: add PSP 15.0.3 VF access gate provider
+ 0024 drm/amd/sriov: add NBIF 7.10.0 VF access gate headers
+ 0025 drm/amd/sriov: add NBIF 7.10.0 VF access gate backend
+ 0026 drm/amd/sriov: add VF mailbox boot layout
+ 0027 drm/amd/sriov: add VF IP discovery table builder
+ 0028 drm/amd/sriov: add guest VBIOS image builder
+ 0029 drm/amd/sriov: export VF boot data to guest FB
+ 0030 drm/amd/sriov: add PF scheduler documentation
+ 0031 drm/amd/sriov: add scheduler event handling
+ 0032 drm/amd/sriov: add manual scheduler topology
+ 0033 drm/amd/sriov: add manual world switch support
+ 0034 drm/amd/sriov: add VF guard event limits
+
+Thanks,
+Emily Deng
+
+Emily Deng (34):
+  drm/amd/sriov: add PF host build wiring
+  drm/amd/sriov: add PF host boot parameters
+  drm/amd/sriov: disable PF host PM defaults
+  drm/amd/sriov: block PF host user submissions
+  drm/amd/sriov: block PF host KFD user queues
+  drm/amd/sriov: skip MM IP blocks on PF host
+  drm/amd/sriov: skip display blocks on PF host
+  drm/amd/sriov: add PF host IP block init and fini
+  drm/amd/sriov: load PF RLC firmware variant
+  drm/amd/sriov: extend PSP GFX interface for IOVM
+  drm/amd/sriov: add PSP 15.0.3 IOVM driver bootloader callback
+  drm/amd/sriov: update PF PSP init for IOVM firmware
+  drm/amd/sriov: add IOVM driver PSP command submission
+  drm/amd/sriov: add IOVM PSP command helpers
+  drm/amd/sriov: add GPUIOV service
+  drm/amd/sriov: add GC 13.0.1 GPUIOV provider
+  drm/amd/sriov: add GMC 13.0.1 GPUIOV provider
+  drm/amd/sriov: add PF mailbox service
+  drm/amd/sriov: add NBIF 7.10.0 PF mailbox backend
+  drm/amd/sriov: add FFBM service
+  drm/amd/sriov: add VF manager
+  drm/amd/sriov: add VF resource setup
+  drm/amd/sriov: add PSP 15.0.3 VF access gate provider
+  drm/amd/sriov: add NBIF 7.10.0 VF access gate headers
+  drm/amd/sriov: add NBIF 7.10.0 VF access gate backend
+  drm/amd/sriov: add VF mailbox boot layout
+  drm/amd/sriov: add VF IP discovery table builder
+  drm/amd/sriov: add guest VBIOS image builder
+  drm/amd/sriov: export VF boot data to guest FB
+  drm/amd/sriov: add PF scheduler documentation
+  drm/amd/sriov: add scheduler event handling
+  drm/amd/sriov: add manual scheduler topology
+  drm/amd/sriov: add manual world switch support
+  drm/amd/sriov: add VF guard event limits
+
+ Documentation/gpu/amdgpu/index.rst            |    1 +
+ Documentation/gpu/amdgpu/sriov-scheduler.rst  |  737 ++++++++
+ MAINTAINERS                                   |    1 +
+ drivers/gpu/drm/amd/amdgpu/Makefile           |    3 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu.h           |    7 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu_device.c    |  138 +-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c |   54 +-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c       |   60 +-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ip.c        |    1 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu_kms.c       |   22 +-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_psp.c       |  132 +-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_psp.h       |   21 +
+ .../gpu/drm/amd/amdgpu/amdgpu_sriov_host.h    |   37 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c       |    5 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.c     |    8 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.h     |    1 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c     |    3 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c      |  103 ++
+ drivers/gpu/drm/amd/amdgpu/amdgpu_virt.h      |    5 +
+ drivers/gpu/drm/amd/amdgpu/amdgv_sriovmsg.h   |   13 +-
+ drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c        |   23 +-
+ drivers/gpu/drm/amd/amdgpu/nbif_v7_10.c       |    4 +
+ drivers/gpu/drm/amd/amdgpu/psp_gfx_if.h       |   55 +-
+ drivers/gpu/drm/amd/amdgpu/psp_v15_0_3.c      |   13 +
+ drivers/gpu/drm/amd/amdgpu/sdma_v8_0.c        |    5 +
+ drivers/gpu/drm/amd/amdkfd/kfd_chardev.c      |   38 +
+ drivers/gpu/drm/amd/amdkfd/kfd_topology.c     |   55 +-
+ drivers/gpu/drm/amd/include/amd_shared.h      |    2 +
+ .../asic_reg/nbif/nbif_7_10_0_offset.h        |    6 +
+ .../asic_reg/nbif/nbif_7_10_0_sh_mask.h       |   11 +
+ drivers/gpu/drm/amd/sriov/Makefile            |   46 +
+ drivers/gpu/drm/amd/sriov/sriov.c             |  590 +++++++
+ drivers/gpu/drm/amd/sriov/sriov.h             |  162 ++
+ drivers/gpu/drm/amd/sriov/sriov_ffbm.c        |  332 ++++
+ drivers/gpu/drm/amd/sriov/sriov_ffbm.h        |   71 +
+ drivers/gpu/drm/amd/sriov/sriov_gfx_v13_0.c   |  295 ++++
+ drivers/gpu/drm/amd/sriov/sriov_gfx_v13_0.h   |   32 +
+ drivers/gpu/drm/amd/sriov/sriov_gmc_v13_0.c   |   77 +
+ drivers/gpu/drm/amd/sriov/sriov_gmc_v13_0.h   |   32 +
+ drivers/gpu/drm/amd/sriov/sriov_gpuiov.c      |  695 ++++++++
+ drivers/gpu/drm/amd/sriov/sriov_gpuiov.h      |  184 ++
+ drivers/gpu/drm/amd/sriov/sriov_guard.c       |  255 +++
+ drivers/gpu/drm/amd/sriov/sriov_guard.h       |  100 ++
+ drivers/gpu/drm/amd/sriov/sriov_hwsm.c        |  235 +++
+ drivers/gpu/drm/amd/sriov/sriov_hwsm.h        |   50 +
+ drivers/gpu/drm/amd/sriov/sriov_iovm.c        |  715 ++++++++
+ drivers/gpu/drm/amd/sriov/sriov_iovm.h        |  111 ++
+ .../gpu/drm/amd/sriov/sriov_ip_discovery.c    |  627 +++++++
+ .../gpu/drm/amd/sriov/sriov_ip_discovery.h    |   47 +
+ drivers/gpu/drm/amd/sriov/sriov_mailbox.c     |  582 ++++++
+ drivers/gpu/drm/amd/sriov/sriov_mailbox.h     |   89 +
+ drivers/gpu/drm/amd/sriov/sriov_nbif_v7_10.c  |  401 +++++
+ drivers/gpu/drm/amd/sriov/sriov_nbif_v7_10.h  |   32 +
+ drivers/gpu/drm/amd/sriov/sriov_psp_15_0_3.c  |  298 ++++
+ drivers/gpu/drm/amd/sriov/sriov_psp_15_0_3.h  |   32 +
+ drivers/gpu/drm/amd/sriov/sriov_sched.c       |  192 ++
+ drivers/gpu/drm/amd/sriov/sriov_sched_event.c | 1428 +++++++++++++++
+ drivers/gpu/drm/amd/sriov/sriov_sched_event.h |  190 ++
+ .../drm/amd/sriov/sriov_sched_event_data.h    |   84 +
+ .../amd/sriov/sriov_sched_event_dispatch.c    |   88 +
+ .../amd/sriov/sriov_sched_event_dispatch.h    |   62 +
+ .../amd/sriov/sriov_sched_event_handlers.c    |  179 ++
+ .../amd/sriov/sriov_sched_event_handlers.h    |   55 +
+ .../drm/amd/sriov/sriov_sched_event_priv.h    |   78 +
+ .../gpu/drm/amd/sriov/sriov_sched_switch.c    | 1564 +++++++++++++++++
+ .../gpu/drm/amd/sriov/sriov_sched_switch.h    |  209 +++
+ .../gpu/drm/amd/sriov/sriov_sched_ws_manual.c |  512 ++++++
+ .../gpu/drm/amd/sriov/sriov_sched_ws_manual.h |   33 +
+ drivers/gpu/drm/amd/sriov/sriov_vfmgr.c       | 1295 ++++++++++++++
+ drivers/gpu/drm/amd/sriov/sriov_vfmgr.h       |  130 ++
+ 70 files changed, 13696 insertions(+), 57 deletions(-)
+ create mode 100644 Documentation/gpu/amdgpu/sriov-scheduler.rst
+ create mode 100644 drivers/gpu/drm/amd/amdgpu/amdgpu_sriov_host.h
+ create mode 100644 drivers/gpu/drm/amd/sriov/Makefile
+ create mode 100644 drivers/gpu/drm/amd/sriov/sriov.c
+ create mode 100644 drivers/gpu/drm/amd/sriov/sriov.h
+ create mode 100644 drivers/gpu/drm/amd/sriov/sriov_ffbm.c
+ create mode 100644 drivers/gpu/drm/amd/sriov/sriov_ffbm.h
+ create mode 100644 drivers/gpu/drm/amd/sriov/sriov_gfx_v13_0.c
+ create mode 100644 drivers/gpu/drm/amd/sriov/sriov_gfx_v13_0.h
+ create mode 100644 drivers/gpu/drm/amd/sriov/sriov_gmc_v13_0.c
+ create mode 100644 drivers/gpu/drm/amd/sriov/sriov_gmc_v13_0.h
+ create mode 100644 drivers/gpu/drm/amd/sriov/sriov_gpuiov.c
+ create mode 100644 drivers/gpu/drm/amd/sriov/sriov_gpuiov.h
+ create mode 100644 drivers/gpu/drm/amd/sriov/sriov_guard.c
+ create mode 100644 drivers/gpu/drm/amd/sriov/sriov_guard.h
+ create mode 100644 drivers/gpu/drm/amd/sriov/sriov_hwsm.c
+ create mode 100644 drivers/gpu/drm/amd/sriov/sriov_hwsm.h
+ create mode 100644 drivers/gpu/drm/amd/sriov/sriov_iovm.c
+ create mode 100644 drivers/gpu/drm/amd/sriov/sriov_iovm.h
+ create mode 100644 drivers/gpu/drm/amd/sriov/sriov_ip_discovery.c
+ create mode 100644 drivers/gpu/drm/amd/sriov/sriov_ip_discovery.h
+ create mode 100644 drivers/gpu/drm/amd/sriov/sriov_mailbox.c
+ create mode 100644 drivers/gpu/drm/amd/sriov/sriov_mailbox.h
+ create mode 100644 drivers/gpu/drm/amd/sriov/sriov_nbif_v7_10.c
+ create mode 100644 drivers/gpu/drm/amd/sriov/sriov_nbif_v7_10.h
+ create mode 100644 drivers/gpu/drm/amd/sriov/sriov_psp_15_0_3.c
+ create mode 100644 drivers/gpu/drm/amd/sriov/sriov_psp_15_0_3.h
+ create mode 100644 drivers/gpu/drm/amd/sriov/sriov_sched.c
+ create mode 100644 drivers/gpu/drm/amd/sriov/sriov_sched_event.c
+ create mode 100644 drivers/gpu/drm/amd/sriov/sriov_sched_event.h
+ create mode 100644 drivers/gpu/drm/amd/sriov/sriov_sched_event_data.h
+ create mode 100644 drivers/gpu/drm/amd/sriov/sriov_sched_event_dispatch.c
+ create mode 100644 drivers/gpu/drm/amd/sriov/sriov_sched_event_dispatch.h
+ create mode 100644 drivers/gpu/drm/amd/sriov/sriov_sched_event_handlers.c
+ create mode 100644 drivers/gpu/drm/amd/sriov/sriov_sched_event_handlers.h
+ create mode 100644 drivers/gpu/drm/amd/sriov/sriov_sched_event_priv.h
+ create mode 100644 drivers/gpu/drm/amd/sriov/sriov_sched_switch.c
+ create mode 100644 drivers/gpu/drm/amd/sriov/sriov_sched_switch.h
+ create mode 100644 drivers/gpu/drm/amd/sriov/sriov_sched_ws_manual.c
+ create mode 100644 drivers/gpu/drm/amd/sriov/sriov_sched_ws_manual.h
+ create mode 100644 drivers/gpu/drm/amd/sriov/sriov_vfmgr.c
+ create mode 100644 drivers/gpu/drm/amd/sriov/sriov_vfmgr.h
+
+-- 
+2.34.1
+
