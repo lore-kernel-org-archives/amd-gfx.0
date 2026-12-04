@@ -2,93 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2439606A6A7
-	for <amd-gfx@archiver.kernel.org>; Fri,  4 Dec 2026 16:21:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12F63606A322
+	for <amd-gfx@archiver.kernel.org>; Fri,  4 Dec 2026 16:31:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zNKEbpfk
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cq/kViS0
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 299C910EBE8;
-	Fri,  4 Dec 2026 16:21:44 +0000 (UTC)
-Received: from mail-oo1-f48.google.com (mail-oo1-f48.google.com
- [209.85.161.48])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7D3F810EBE8
- for <amd-gfx@lists.freedesktop.org>; Fri,  4 Dec 2026 16:21:38 +0000 (UTC)
-Received: by mail-oo1-f48.google.com with SMTP id
- 006d021491bc7-71ad3b9de7aso27660eaf.3
- for <amd-gfx@lists.freedesktop.org>; Fri, 04 Dec 2026 08:21:38 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796401298; cv=none;
- d=google.com; s=arc-20260327;
- b=aiyV1E7wZRGcTe/vnM6avBK+HuavFKalpaQjM19XjbuPbdhH0f8yPCan4CU+ayXqTb
- 8osvQNsUs7vPobHC69xcYZr5JOmnH4ZncFgqm0BgzSS8Ov/NA6sXV7ZEO1PAjx05pnw2
- i1bm87LDb2wgWeA31NCghAIQQcglWXlUrQZ6VlAVFNe/IM75cd1c7YVZdSLb1nGZ/Ukt
- NbPiPe1mTdCJhXHn/s3tEVeIxh87a9aSvEHkvlPbo12qD9CFTvZlvCoLms3n3m5pem7x
- l8PHFdnk0lLEp6j0Yezc/L4UOT/4kf/NPgty8W1zs+IwlLIIVB+JIPOtlMVvep42SOvx
- Qs8g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=rftnLKxHS7+zpZme7EYzS2C1wCz1KokSsOlEXWgs1+8=;
- fh=BHklnE+uXducJfhFjs0P/QUyub1pLp6ie07u9ArxtS0=;
- b=d/lbFJZJeaBY0rQ6cwkRA5xVOqX2i0sFlc66oldC6UTBYjRANzDu1Rxlo2jDJFIrH9
- D5XcVhZARVbyB1G1KVQfQqbvriJsMUANFDTbbO9pXXA9+gZIwF/NxxgkIaV5TuE1Akrd
- /K5EuKywctD98nPZtKiVVlK5yd3HL8t4HqvlPN+zjxGpY02hxlbM29gvfXgWOMojr1l5
- j4/rfvDiZedi3G+bfFs6FlVt7rw60xEHGmRnE+MsTfzrV346HwMyzlDirr3RXSR17IqT
- svxc8//a6/OKhyl9emyr6JUxQqBg+0Nlfa8WtW2X6GskoaISYhq0BAEr6BtGooXcgnA5
- QsNA==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796401298; x=1797006098; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=rftnLKxHS7+zpZme7EYzS2C1wCz1KokSsOlEXWgs1+8=;
- b=zNKEbpfkVI9H9rvFUM0OwfkRhDaLh1+v68tMP+G3utf3dHpAfoT+emNKrNaprWImx9
- LcpxXMrmabo8xjIUhaf+fd2CENFpcKl2R3//YkjAJ7UD+QElszoogN3azoCwEdtTS0vM
- sODGyS9rufMQHi2FHqVnz/ERGCZaP4+3KorqUYvpBVSacnjZ8IW2fRhLR5rFhHF4s3Sk
- VsSdfezAn+kHXkhIfByzqhWLxpOwNxmfd95kJ8VsOE50hq7y7vdeKcviZKGx/LhNZ8L7
- ZiZVQ1UYadbrt5gjpvrlyA/1NCxmwg+vADne7LKJE/P5pN8Y3mJN2iLGXbDTx4lYA5Y5
- i2Yw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796401298; x=1797006098;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=rftnLKxHS7+zpZme7EYzS2C1wCz1KokSsOlEXWgs1+8=;
- b=u18fI4Kfqkcke3UYlUdxeTii3WtQDpc4leqmBWKZ9BvTKuKFtVGg+3sZiEU+EgUOgl
- KVz4fhKQPtHvNqwI6XZe1UhI04IpZLqJxazMnvIroWQKGap4pd7w3CRHkeudUugqf2As
- mbGhgc1FjgflBpeTE8kbAm37gWQO/FZ4vLg7WotQU1EPAx0qP41/z5ufr0a1ipH3IrU4
- If/83JHNraYE5cQXT7gOjuvYLylkSDPd2r4kqglQZWBOfzmP0iFSha3Jly0OLtgrU/6T
- H0jzFj9b8164q319EsRFbvVEaygdE93U3V22Pl8yS6U71eEeQC5Pv6A66XttsHVuntj8
- 81KA==
-X-Gm-Message-State: APuU4Z/5Sm5+yPcwZMhkzxQzEHXWdu9/V+nM+zWZymR+KbATEiSjXAdE
- xCVJH89O9jiRcr7EbSf+H/9TdLMIB0fzj/kX2bWQrXe+1JHjsfYLqM2DIDV1hlij5qhCe8fruPf
- m0dSXvxHRheFCsOqZxTDx9xW9RRAutF0Eiw==
-X-Gm-Gg: AZFdTZeW6Mb0ovRY6TfYGqNvxIODW+IQmFQlN7FMSv81UlIzB3PZg2vpgMxQnTmDWYw
- YWOtwgq5E7PbINanfKFwjLjsdfRTmXey+r2FGbvdlA6+UBZ0Zb0Id6BieVBc/ryyQOy9fkKBvg7
- 48CRawHKiWRrqy8K/9vfZycvPzln+nWvjAGWqWU9vcDppBmFWHaNtRxOUY6+3F0d5TDgqeVWHk2
- UApdRkPNRU8LqBaBDjABvzQDqpaKxFHuHIs196WMPbdS3o5di09Kn1DnTe2GBn0LmMl0BlpcyJk
- 5YColMZOSWyIxm+4kS+Ks0I2NwPW1IdcIGJLSYvcjMYEQNIaJOJOkwe3D7ksf3/iuA5W5PnrmV/
- 0/BpO/ORXMI5BrCMtOEssNNaay8AkFA33UeZAxaPc5RYrjmnpPUbd+JWOukrrFAKD1lgAEDkaQk
- PAZ6OBwTMRKA/WLadrcLZS62JsLKYd0sapmu14awhOL5n4M3r96qXXapp499s=
-X-Received: by 2002:a05:6820:2a9:b0:71b:c1a8:c624 with SMTP id
- 006d021491bc7-71bf2031ae3mr2561709eaf.2.1796401297390; Fri, 04 Dec 2026
- 08:21:37 -0800 (PST)
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-References: <20261204142408.988734-1-Frank.Min@amd.com>
- <20261204142408.988734-4-Frank.Min@amd.com>
-In-Reply-To: <20261204142408.988734-4-Frank.Min@amd.com>
-From: Alex Deucher <alexdeucher@gmail.com>
-Date: Fri, 4 Dec 2026 11:21:24 -0500
-X-Gm-Features: Aa3M54qQjbGRCXj_6Gx2gIm90cG4--WzhZL195GqFTXkcep3Ih2vkoTDpEbrKlA
-Message-ID: <CADnq5_OjKs-nYM0U0AvSzTrkXWDLhwqckHwQ-qBnuVLxujMZ6g@mail.gmail.com>
-Subject: Re: [PATCH 4/9] drm/amdgpu: add lsdma v8 fw query interface
-To: Frank Min <Frank.Min@amd.com>
-Cc: amd-gfx@lists.freedesktop.org, Kevin Wang <kevin.wang@amd.com>
-Content-Type: text/plain; charset="UTF-8"
+	by gabe.freedesktop.org (Postfix) with ESMTP id A8BAD10E7AA;
+	Fri,  4 Dec 2026 16:31:28 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4DF0A113060
+ for <amd-gfx@lists.freedesktop.org>; Fri,  4 Dec 2026 16:31:23 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 40DDA61241;
+ Fri,  4 Dec 2026 16:31:22 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7F8C1F00897;
+ Fri,  4 Dec 2026 16:31:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796401882;
+ bh=vpRWg73KDmxjs8rP4MRYPRHrgojcsHDMUy6AXBcnMgA=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=cq/kViS0yJPKOJKbGvWyflzA3DYYAxyRcbtu8aC6iVKXTTdYc8TZBo41kpqJ1Q9AR
+ UKhXZBJsyh+1YPm6GYiDm3dK3T4zZ8gu9IzPZaKEV1youT26OpK5L7d4PH4HmVn+wf
+ Mc4l6rp46EY+xyjtBo8NrWGMducah8ta5Bqc4GZ3DtLqUnLejHHKq0gfqg+5FQj8ka
+ ZCC8SUhtytvKQoKzcGtWzc10k31zPmIMNub05sRBXeQXtKNtkAJvejYvfoCyhsAtV8
+ YlbnNWuMpshc4tFNquifdF9rOahywQZ7PPqN/hRfKXnTwXBXbdR1N67dz9q+kCAXIp
+ sUxszGjn/eImQ==
+Message-ID: <sashiko-outbox-250194@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 5/8] drm/amdkfd: keep queue storage until MES confirmed
+ retirement
+To: "Armas Spann" <zappel@simple-co.de>, amd-gfx@lists.freedesktop.org
+In-Reply-To: <20261204125251.10703-6-zappel@simple-co.de>
+References: <20261204125251.10703-1-zappel@simple-co.de>
+ <20261204125251.10703-6-zappel@simple-co.de>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 16:31:21 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -98,83 +47,279 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-11.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-On Fri, Dec 4, 2026 at 9:41=E2=80=AFAM Frank Min <Frank.Min@amd.com> wrote:
->
-> Add lsdma v8 fw query interface.
->
-> Signed-off-by: Frank Min <Frank.Min@amd.com>
-> Reviewed-by: Kevin Wang <kevin.wang@amd.com>
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [High] drm/amdkfd: lockless zombie_queues walk and UAF in
+  kfd_reset_queue_mes()
+- [Medium] drm/amdkfd: remove_all_kfd_queues_mes() skips quarantined
+  zombie queues
+- [Medium] drm/amdkfd: kfd_process_dequeue_from_device() flushes MES ctx
+  with zombies
+- [Medium] drm/amdkfd: kfd_queue_hold_buffers() leaves zombie_no_svm_ref
+  unset
+- [Medium] drm/amdkfd: kfd_queue_hold_bo() calls amdgpu_vm_bo_find()
+  unlocked
+--
 
-This should come after patch 5 to avoid breaking the build.  WIth that fixe=
-d:
-Reviewed-by: Alex Deucher <alexander.deucher@amd.com>
+commit d3b0d0328e67d21504e168f543e5bf4060e74d28
+Author: Armas Spann <zappel@simple-co.de>
 
-> ---
->  drivers/gpu/drm/amd/amdgpu/amdgpu_kms.c | 14 ++++++++++++++
->  include/uapi/drm/amdgpu_drm.h           |  2 ++
->  2 files changed, 16 insertions(+)
->
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_kms.c b/drivers/gpu/drm/am=
-d/amdgpu/amdgpu_kms.c
-> index 75fc49fb4b319..e6872352e0035 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_kms.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_kms.c
-> @@ -332,6 +332,10 @@ static int amdgpu_firmware_info(struct drm_amdgpu_in=
-fo_firmware *fw_info,
->                 fw_info->ver =3D adev->sdma.instance[query_fw->index].fw_=
-version;
->                 fw_info->feature =3D adev->sdma.instance[query_fw->index]=
-.feature_version;
->                 break;
-> +       case AMDGPU_INFO_FW_LSDMA:
-> +               fw_info->ver =3D adev->lsdma.fw_version;
-> +               fw_info->feature =3D adev->lsdma.feature_version;
-> +               break;
->         case AMDGPU_INFO_FW_SOS:
->                 fw_info->ver =3D adev->psp.sos.fw_version;
->                 fw_info->feature =3D adev->psp.sos.feature_version;
-> @@ -2028,6 +2032,16 @@ static int amdgpu_debugfs_firmware_info_show(struc=
-t seq_file *m, void *unused)
->                            i, fw_info.feature, fw_info.ver);
->         }
->
-> +       /* LSDMA */
-> +       if (adev->lsdma.fw) {
-> +               query_fw.fw_type =3D AMDGPU_INFO_FW_LSDMA;
-> +               ret =3D amdgpu_firmware_info(&fw_info, &query_fw, adev);
-> +               if (ret)
-> +                       return ret;
-> +               seq_printf(m, "LSDMA feature version: %u, firmware versio=
-n: 0x%08x\n",
-> +                          fw_info.feature, fw_info.ver);
-> +       }
+drm/amdkfd: keep queue storage until MES confirmed retirement
+
+This commit wires up the MES queue quarantine across queue creation failure,
+queue destruction, and process termination so that doorbell and SDMA IDs,
+MQDs, MES resources, and user buffer references are kept until MES confirms
+queue retirement.  It also defers releasing IDs and buffer references until
+after the DQM unlinks a queue and ensures is_active is cleared on
+deactivation.
+
+> diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c b/driv=
+ers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c
+> index f31765cb8cc5d..58c8efd168011 100644
+> --- a/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c
+> +++ b/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c
+
+[ ... ]
+
+> @@ -1832,9 +1833,9 @@ static int dqm_repin_mqd_bo(struct device_queue_man=
+ager *dqm, struct queue *q)
+>   */
+> =20
+>  /* dqm lock held. @q is off qpd->queues_list already. */
+> -static void __maybe_unused dqm_quarantine_queue(struct device_queue_mana=
+ger *dqm,
+> -						struct qcm_process_device *qpd,
+> -						struct queue *q)
+> +static void dqm_quarantine_queue(struct device_queue_manager *dqm,
+> +				 struct qcm_process_device *qpd,
+> +				 struct queue *q)
+>  {
+>  	struct kfd_process_device *pdd =3D qpd_to_pdd(qpd);
+> =20
+
+[Severity: High]
+Can populating dqm->zombie_queues race with KGD-initiated per-queue resets
+in kfd_reset_queue_mes()?
+
+dqm_quarantine_queue() and kfd_dqm_zombie_worker() mutate dqm->zombie_queues
+under dqm_lock(dqm).  When KGD resets a hung compute queue via
+gfx_v11_0_reset_kcq() -> amdgpu_gfx_reset_mes_compute(), it holds only
+adev->gfx.mec.reset_mutex and calls kfd_reset_queue_mes() without
+dqm_lock(dqm):
+
+CPU0                                  CPU1
+gfx_v11_0_reset_kcq()
+  amdgpu_gfx_reset_mes_compute()
+    kfd_reset_queue_mes()
+      find_queue_by_doorbell_offset()
+        /* walks dqm->zombie_queues
+           without dqm_lock */
+                                      kfd_dqm_zombie_worker()
+                                        dqm_lock(dqm)
+                                        list_move_tail(&q->zombie_node,
+                                                       &retired)
+                                        dqm_unlock(dqm)
+                                        list_del(&q->zombie_node)
+                                        kfd_dqm_release_zombie(dqm, q)
+                                          uninit_queue(q)
+      reset_queue_mes(dqm, q)
+        q->mes_reset_seen =3D true      <-- use-after-free
+
+CPU0 can follow LIST_POISON1 or walk into CPU1's stack-local retired list
+head during traversal, or write to the freed struct queue and concurrently
+release q->mes_ticket in reset_queue_mes().  Note that kfd_reset_queue_mes()
+cannot unconditionally take dqm_lock(dqm) because KFD's own
+reset_queues_mes() invokes amdgpu_gfx_reset_mes_compute() with dqm_lock(dqm)
+already held.
+
+[ ... ]
+
+> @@ -3620,6 +3639,21 @@ static int destroy_queue_cpsch(struct device_queue=
+_manager *dqm,
+>  	pr_debug("Total of %d queues are accountable so far\n",
+>  			dqm->total_queue_count);
+> =20
+> +	/*
+> +	 * MES identifies the queue by its doorbell. The doorbell and SDMA
+> +	 * ids can be handed out again only when MES has forgotten the queue.
+> +	 * Until then the queue keeps them, together with its MQD.
+> +	 */
+> +	retired =3D kfd_mes_queue_retired(dqm, q);
+> +	if (retired) {
+> +		deallocate_doorbell(qpd, q);
+> +		if (q->properties.type =3D=3D KFD_QUEUE_TYPE_SDMA ||
+> +		    q->properties.type =3D=3D KFD_QUEUE_TYPE_SDMA_XGMI)
+> +			deallocate_sdma_queue(dqm, q);
+> +	} else {
+> +		dqm_quarantine_queue(dqm, qpd, q);
+> +	}
 > +
->         /* VCN */
->         query_fw.fw_type =3D AMDGPU_INFO_FW_VCN;
->         ret =3D amdgpu_firmware_info(&fw_info, &query_fw, adev);
-> diff --git a/include/uapi/drm/amdgpu_drm.h b/include/uapi/drm/amdgpu_drm.=
-h
-> index a9aa08c8d3095..37eeef7f43145 100644
-> --- a/include/uapi/drm/amdgpu_drm.h
-> +++ b/include/uapi/drm/amdgpu_drm.h
-> @@ -1228,6 +1228,8 @@ struct drm_amdgpu_cs_chunk_cp_gfx_shadow {
->         #define AMDGPU_INFO_FW_VPE              0x1c
->         /* Subquery id: Query MP5 firmware version */
->         #define AMDGPU_INFO_FW_MP5              0x1d
-> +       /* Subquery id: Query LSDMA firmware version */
-> +       #define AMDGPU_INFO_FW_LSDMA            0x1e
->
->  /* number of bytes moved for TTM migration */
->  #define AMDGPU_INFO_NUM_BYTES_MOVED            0x0f
-> --
-> 2.43.0
->
+
+[Severity: Medium]
+Should remove_all_kfd_queues_mes() also walk dqm->zombie_queues?
+
+When remove_queue_mes() returns -EIO without submitting REMOVE_QUEUE (for
+example during reset_domain->sem contention or a temporary MES fence),
+destroy_queue_cpsch() and process_termination_cpsch() move the queue onto
+dqm->zombie_queues in KFD_MES_QUEUE_MAPPED state.  remove_all_kfd_queues_me=
+s()
+only iterates dqm->queues, so halt_cpsch() and stop_cpsch() return 0 with
+that zombie still mapped in MES.
+
+Callers such as psp_performance_monitor_hw() then fail
+amdgpu_device_ip_wait_for_idle() on GFX, and stop_cpsch() clears
+dqm->sched_running so kfd_dqm_zombie_worker() cannot remove the zombie until
+resume.
+
+[ ... ]
+
+> @@ -3879,6 +3913,25 @@ static int process_termination_cpsch(struct device=
+_queue_manager *dqm,
+>  		up_read(&dqm->dev->adev->reset_domain->sem);
+>  	}
+> =20
+> +	/*
+> +	 * Quarantine what MES has not let go of. All of it now, before the
+> +	 * lock is dropped for the first time below: the process is off
+> +	 * dqm->queues, so from here on the zombie list is the only place
+> +	 * where a per-queue reset finds a queue that MES reports as hung.
+> +	 * Whether MES has let go is decided once per queue. What is left on
+> +	 * the list afterwards is retired and stays that way, and its SDMA id
+> +	 * goes with its MQD.
+> +	 */
+> +	list_for_each_entry_safe(q, q_next, &qpd->queues_list, list) {
+> +		if (kfd_mes_queue_retired(dqm, q))
+> +			continue;
+> +
+> +		list_del(&q->list);
+> +		q->dqm_dequeued =3D true;
+> +		qpd->queue_count--;
+> +		dqm_quarantine_queue(dqm, qpd, q);
+> +	}
+> +
+
+[Severity: Medium]
+Does kfd_process_dequeue_from_device() flush the MES process context even
+when process_termination_cpsch() quarantined queues for that process?
+
+Right after process_termination_cpsch() returns,
+kfd_process_dequeue_from_device() unconditionally calls
+amdgpu_mes_flush_shader_debugger() with flags.process_ctx_flush =3D true.
+When MES is still responsive and owns a quarantined queue, this tells MES
+to retire the process context while that queue still references
+pdd->proc_ctx_gpu_addr and pdd->proc_ctx_array_index.
+
+When MES is fenced off after a timed-out REMOVE_QUEUE,
+amdgpu_mes_flush_shader_debugger() also bypasses kfd_mes_fenced() and
+submits another blocking packet to the stalled MES ring, stalling process
+teardown and the GPU reset needed for recovery.
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_queue.c b/drivers/gpu/drm/amd=
+/amdkfd/kfd_queue.c
+> index 435393221930a..94b23009ca890 100644
+> --- a/drivers/gpu/drm/amd/amdkfd/kfd_queue.c
+> +++ b/drivers/gpu/drm/amd/amdkfd/kfd_queue.c
+
+[ ... ]
+
+> @@ -426,6 +427,81 @@ int kfd_queue_unref_bo_vas(struct kfd_process_device=
+ *pdd,
+>  	return 0;
+>  }
+> =20
+> +static void kfd_queue_hold_bo(struct amdgpu_vm *vm, struct amdgpu_bo *bo)
+> +{
+> +	struct amdgpu_bo_va *bo_va;
+> +
+> +	if (!bo)
+> +		return;
+> +
+> +	amdgpu_bo_ref(bo);
+> +	bo_va =3D amdgpu_vm_bo_find(vm, bo);
+> +	if (bo_va)
+> +		bo_va->queue_refcount++;
+> +}
+
+[ ... ]
+
+> +	err =3D amdgpu_bo_reserve(vm->root.bo, true);
+> +	if (err) {
+> +		/*
+> +		 * Nothing was taken. The pointers are copies of the ones
+> +		 * the caller of the create owns, forget them so that the
+> +		 * release has nothing to drop.
+> +		 */
+> +		properties->wptr_bo =3D NULL;
+> +		properties->rptr_bo =3D NULL;
+> +		properties->ring_bo =3D NULL;
+> +		properties->eop_buf_bo =3D NULL;
+> +		properties->cwsr_bo =3D NULL;
+> +		return err;
+> +	}
+> +
+> +	kfd_queue_hold_bo(vm, properties->wptr_bo);
+> +	kfd_queue_hold_bo(vm, properties->rptr_bo);
+> +	kfd_queue_hold_bo(vm, properties->ring_bo);
+> +	kfd_queue_hold_bo(vm, properties->eop_buf_bo);
+> +	kfd_queue_hold_bo(vm, properties->cwsr_bo);
+
+[Severity: Medium]
+Can kfd_queue_hold_bo() trigger a use-after-free in amdgpu_vm_bo_find()
+because each queue BO is not reserved?
+
+kfd_queue_hold_buffers() reserves only vm->root.bo, but KFD user BOs have
+individual dma_resv locks and amdgpu_vm_bo_find() walks bo->vm_bo across
+all VMs mapping the BO.  If another VM shares the BO, it can concurrently
+unlink and free its amdgpu_bo_va under bo->tbo.base.resv:
+
+CPU0                                  CPU1
+kfd_queue_hold_buffers()
+  amdgpu_bo_reserve(vm->root.bo, ...)
+  kfd_queue_hold_bo(vm, bo)
+    amdgpu_vm_bo_find(vm, bo)
+      /* walks bo->vm_bo unlocked */
+                                      amdgpu_vm_bo_del(adev, bo_va2)
+                                        /* holds bo->tbo.base.resv */
+                                        *base =3D bo_va2->base.next
+                                        kfree(bo_va2)
+      base =3D base->next               <-- use-after-free
+
+This can also miss incrementing bo_va->queue_refcount, leaving an unbalanced
+decrement when the zombie is later released.
+
+[ ... ]
+
+> +	/* The CWSR area of a compute queue is a BO, or an SVM range */
+> +	if (properties->type !=3D KFD_QUEUE_TYPE_COMPUTE || properties->cwsr_bo)
+> +		return 0;
+
+[Severity: Medium]
+Does returning 0 here leave q->zombie_no_svm_ref unset for SDMA and
+BO-backed CWSR queues?
+
+pqm_create_queue() only sets q->zombie_no_svm_ref =3D true when
+kfd_queue_hold_buffers() returns non-zero.  When a quarantined SDMA or
+BO-backed CWSR queue from a failed create is later reaped,
+kfd_dqm_release_zombie() calls kfd_queue_release_buffers() with false,
+which unconditionally calls kfd_queue_buffer_svm_put() on
+properties->ctx_save_restore_area_address.
+
+That drops an SVM queue_refcount belonging to another active compute queue
+sharing the range, allowing munmap() to skip kgd2kfd_quiesce_mm() while GPU
+waves are still running.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204125251.1070=
+3-1-zappel@simple-co.de?part=3D5
