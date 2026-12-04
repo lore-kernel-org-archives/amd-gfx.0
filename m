@@ -2,56 +2,114 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 546CF606A32F
-	for <amd-gfx@archiver.kernel.org>; Fri,  4 Dec 2026 13:56:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD9B5606A680
+	for <amd-gfx@archiver.kernel.org>; Fri,  4 Dec 2026 13:56:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=NWX9tucT
+	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=K6oT8i6d
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DF67C112F89;
-	Fri,  4 Dec 2026 13:56:23 +0000 (UTC)
-Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A91B3112E50;
- Fri,  4 Dec 2026 09:36:52 +0000 (UTC)
-Received: from smtp202.mailbox.org (smtp202.mailbox.org
- [IPv6:2001:67c:2050:b231:465::202])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest
- SHA256) (No client certificate requested)
- by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jgmbj048czKqPy;
- Fri, 04 Dec 2026 10:36:49 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org;
- s=mail20150812; 
- t=1796377009; h=from:from:reply-to:reply-to:subject:subject:date:date:
- message-id:message-id:to:to:cc:cc:mime-version:mime-version:
- content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=W4O8X76ANWNdls9c4DCayrfT2zY4SRkp1sdw/88L368=;
- b=NWX9tucT17DlMMVaUCKPNzC5n4373bcHyOAjebCUH/uf8IhAKGBxQWk0cQe7Q3nY6bkwYq
- dg3SWFJD5URlFc7ua7UjbPQ40GukJvJhj+mC2UoAJ53gyNg5UdS6nWtC83BLmpcmmj6Ify
- Fl586AxkX4b2yn3pnFSynVZuR8S3Yiu3BYjRD+Ggy/r2FIU6D8GlWFQKrrnF2eVY0iL3gb
- Q0XPDllgCeqgWo3PETWTaBHbup95u8nhoOOQrjLb+L23xiH+zW1JG3eFWi6vXxey8sKayw
- Ma1XhYptM4QiR0DjGILijD5N3s/wvTkcV0zp54uowhq9QEtc2/L97vLCxDSWbQ==
-Message-ID: <d29f5d21e5dc165102678b808f13edd2c6b17420.camel@mailbox.org>
-Subject: Re: [PATCH v4] drm/sched: Track sched fence scheduled and finished
- time directly
-From: Philipp Stanner <phasta@mailbox.org>
-To: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>, 
- dri-devel@lists.freedesktop.org
-Cc: kernel-dev@igalia.com, Christian =?ISO-8859-1?Q?K=F6nig?=	
- <christian.koenig@amd.com>, Danilo Krummrich <dakr@kernel.org>, Matthew
- Brost	 <matthew.brost@intel.com>, Philipp Stanner <phasta@kernel.org>, 
- amd-gfx@lists.freedesktop.org
-Date: Fri, 04 Dec 2026 10:36:47 +0100
-In-Reply-To: <20261203174025.10557-1-tvrtko.ursulin@igalia.com>
-References: <20261203174025.10557-1-tvrtko.ursulin@igalia.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5C5A3112F93;
+	Fri,  4 Dec 2026 13:56:28 +0000 (UTC)
+Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 38825112F4F
+ for <amd-gfx@lists.freedesktop.org>; Fri,  4 Dec 2026 13:00:11 +0000 (UTC)
+Received: by mail-dl1-f43.google.com with SMTP id
+ a92af1059eb24-1b5d60183f9so981172c88.1
+ for <amd-gfx@lists.freedesktop.org>; Fri, 04 Dec 2026 05:00:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=ziepe.ca; s=google; t=1796389210; x=1796994010; darn=lists.freedesktop.org; 
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=J9yIobABxybaDA0tbm7o4X5wztbwv4p/JcnrWQh58Dk=;
+ b=K6oT8i6dOhoHG/hZAQkIF06S4tEYzzKUKXXEOfgjguo43D4izs58YV59PZIFYUTmht
+ 5b/wXCIWoprIEn6sAWoU+CrC/lDAQs8tAYJG2S6y2tcO7+1lv9MDZg4Cl6OkLfmwTNSs
+ 1wS/k9xR/PhWkphjxSJjhkwkGaPfmui+tK7hG2GlueSxS+QLI+IuLLyml79krOSMw96f
+ jmrq4E9xmdyMXtI4scU5IjDJA5tNNTREpO2Kb6QiJmlxQeaWpiYsJmCe3fYC17+dud4Q
+ T1FWf2KsdK5ODB+5OM1MWBjuwUyviu1o9hA9RAi7OhppIuG3h+sjXEhXxYcCRGY6MTcK
+ W1Ig==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796389210; x=1796994010;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=J9yIobABxybaDA0tbm7o4X5wztbwv4p/JcnrWQh58Dk=;
+ b=NpLX+3S485zeU927/E8Kg3McKQCFRipJ7Kph+AdO9c106KE6nETYOKYohaDSs0e6D6
+ kXmxlA9kTvjGgJ1jiMzOXICHQLWEPK4LB7/6Y7uWl2QUWschNrRL+avIGz4MbxuJG6Va
+ o5/4S32G5wVh2VceK5CcnZscf2Cayk6hZ252buorvSbO/MVyhJLQS7e3cRk2dp8vqjnM
+ VRNqnqRVI0/BVkK/4qOEMt+wg3CVJ2YR4mClHr8YQkCHGLGh7j/I5rtJbj/ZsKxUj2hb
+ VHcErqeiJYT2ZA89Fij6fycBe0qsrWA6GDSOgRTH/6mYHQJut8NFuEfblui3n8ZGQ2zB
+ i3ew==
+X-Forwarded-Encrypted: i=1;
+ AL+hErGp1a5Q1s1OZnBRf4qFeZ1v+OmBbf+oasQt63LFvvXPJ89EBOzVttAMqeSfWlg3AncgeChcVPmp@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z8Sp8N8eZcn5BIYkeCboKvL7eZU9mck6umZPHc/tmkqLhYRDfGT
+ uI/ZEjAcnasVsZGwhjPK+drKaBoZRHnJMKklH0+s6T6eDzoeBJ1+zGFZ0ku+AbuVSKA=
+X-Gm-Gg: AZFdTZefDWrMduKwhPc2yy+KOk3nLUBjrkV5dWco2Ee64CNIZU+NkA63lbfOeT469ud
+ AjhjJgdaAp0cx59sIitb2cwXRa2F4r1S6n7aUGrBg05kgHXQxq+uF1e4XLvEhGhdQeoXjerGxtc
+ 9RP7QOmV6POZB76SlyTHLgJyCLRIdUoUotlOBCGw2qcAloBB9fOcCLopQLe6YtZ0V4qPhrsVXFo
+ 1+Eio+u52jPSw+wMu/BtZrDS5y5jbQzsBz4MbnsakXIlkgI2UJ5npIWgqDCdrcoxr0MM5pNXDC7
+ SeaRmZZ0TXaENgESojko2pm9U7eoG4hhkMzGzXwCVNghs/Dn5FEL9Re2ssVURKo+fyb3ac4sybb
+ nRer9Ww+vuEtQfX6fKBbLcOjn46r2PAO5DJOD5kBbgW+xMADbsTG2x9YQ7xXPecVKqUsLn+r0u+
+ ems0YVyNqhSrDPOnZKdz8nQsBG7xFrgFdkMB20CgUiQpG48zujpQaVW89Ib72tPbDngFnasH0EX
+ BJSLu8kRaOANcgLQFH9VIsgtSpbg0LI+1YBIzTOpOhRdRm7VddnOvR+XeUz0/fwaAVCQd9xoMyw
+ TQk=
+X-Received: by 2002:a05:7023:e4b:10b0:1b5:25e:958d with SMTP id
+ a92af1059eb24-1b5d705e2d9mr1965389c88.5.1796389209725; 
+ Fri, 04 Dec 2026 05:00:09 -0800 (PST)
+Received: from ziepe.ca ([140.209.225.78]) by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-387521bcc82sm9263297eec.14.2026.12.04.05.00.09
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 04 Dec 2026 05:00:09 -0800 (PST)
+Received: from jgg by wakko with local (Exim 4.97)
+ (envelope-from <jgg@ziepe.ca>) id 1xZStU-00000009FGT-0Sit;
+ Fri, 04 Dec 2026 09:00:08 -0400
+Date: Fri, 4 Dec 2026 09:00:08 -0400
+From: Jason Gunthorpe <jgg@ziepe.ca>
+To: Alistair Popple <apopple@nvidia.com>
+Cc: Dave Airlie <airlied@gmail.com>,
+ Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ Thomas =?utf-8?Q?Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+ Simona Vetter <simona.vetter@ffwll.ch>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>,
+ Dongwon Kim <dongwon.kim@intel.com>, Kevin Tian <kevin.tian@intel.com>,
+ Xu Yilun <yilun.xu@linux.intel.com>,
+ Karl Mehltretter <kmehltretter@gmail.com>,
+ Baolu Lu <baolu.lu@linux.intel.com>,
+ Felix Kuehling <felix.kuehling@amd.com>,
+ Alex Deucher <alexander.deucher@amd.com>,
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ intel-xe@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
+ linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
+ linux-rdma@vger.kernel.org, iommu@lists.linux.dev,
+ Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+ Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+ linux-nvme@lists.infradead.org, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Simon Horman <horms@kernel.org>,
+ Mina Almasry <almasrymina@google.com>, netdev@vger.kernel.org,
+ Alexey Kardashevskiy <aik@amd.com>, zhipingz@meta.com,
+ treding@nvidia.com, jhubbard@nvidia.com, chaitanyak@nvidia.com,
+ Leon Romanovsky <leon@kernel.org>
+Subject: Re: [PATCH v3 03/24] dma-buf: Add the SGT DMA mapping type
+Message-ID: <20261204130008.GH1074888@ziepe.ca>
+References: <aw5yDFk2u_bzMZD8@nvdebian.thelocal>
+ <20f5fb10-b71a-40f9-bbb2-f99b4002bf08@amd.com>
+ <aw6MunWRlt-_MIke@nvdebian.thelocal>
+ <53a32383-4cf6-42ac-bbd5-476e69a3be5f@amd.com>
+ <CAPM=9txYvRT=bdSk5D56W9Wu5+UnfcGz-8Msj+wOns-XNXw1Ww@mail.gmail.com>
+ <20261202013043.GC351887@ziepe.ca>
+ <CAPM=9tzBhoM0cdGVZ-d1T8Dgxtmh6K-zXGLqz9JcswXtQ66EDQ@mail.gmail.com>
+ <aw-FM7FiJvl3R0El@nvdebian.thelocal>
+ <CAPM=9tx41X+t4u1xPM6Z_EYg0DBRYXLB0Z5sZdi0LRPx1HMTCQ@mail.gmail.com>
+ <axEBLdsRSxIauygL@nvdebian.thelocal>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MBO-RS-ID: 442416d67f4c0acf046
-X-MBO-RS-META: bboan4oz377j7xxfkr3m7po5g4yzz6n5
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axEBLdsRSxIauygL@nvdebian.thelocal>
 X-Mailman-Approved-At: Fri, 04 Dec 2026 13:56:23 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -62,309 +120,30 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: phasta@kernel.org
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 2026-12-03 at 17:40 +0000, Tvrtko Ursulin wrote:
-> Philipp reports the current usage of overwriting the dma-fence timestamp
-> from the free_job worker is racy and unsafe due missing memory ordering
-> and especially with drivers which use own unordered submit workqueue for
-> the scheduler. Consider also that the timestamp field is the union in the
-> dma-fence object.
+On Thu, Dec 03, 2026 at 05:33:54PM +1100, Alistair Popple wrote:
+> > I can see this working for the common cross-device ones, but I'm not
+> > really sure what to do about transport specific things like ualink or
+> > protected VRAM. Since who would write/control the swiss piece of the
+> > library in those cases?
+> 
+> That might come back to what Christian was suggesting earlier - separate those
+> cases out and for them dma-buf for ualink/nvlink/XGMI is really just a way to
+> hand some opaque data back to the importer.
 
-I *think* this should de jure be fixed by my series being in misc-
-fixes:
+They probably have to provide their own swiss library for their own
+protocols.
 
-https://lore.kernel.org/dri-devel/944048822422e000f5af5abbb04797dd3159e763.=
-camel@mailbox.org/
+A library for phys_addr_t, a library for ualink, etc.
 
+They have different opaque types and there is clarity when they are
+being used.
 
-Nevertheless, your patch here is desirable. Do we agree that it should
-end up in misc-next as a general improvement?
-
->=20
-> On top of these serious issues, there is also a smaller problem where the
-> said race can cause GPU time overaccounting.
-
-Which race, you mean the unordered worker?
-
-> Lets try and solve all issues in one swoop by stopping messing with
-> dma-fence internals and just track what we want in our own derived fence
-> object.
-
-We'd have to agree on what purpose this patch should have. Either we
-backmerge the ordering fixes into misc-next, then this patch here would
-just be an improvement for better timestamp accuracy, but not a fix of
-UB.
-
-Or we don't backmerge, this patch is rebased onto misc-next and also
-fixes the undefined behavior, but independently from misc-fixes.
-
-I think the former is better? Opinions?
-
-> We care about fence submit and finish times and by adding a dedicated
-> lock to manage them we can safely access both and adjust the former
-> without any races, and without needing to overwrite the internal dma-fenc=
-e
-> timestamp field.
-
-How's it determinend whether a timestamp is not yet set to begin with?
-IOW, what kind of accesses does the lock synchronize?
-
->=20
-> Signed-off-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-> References: https://lore.kernel.org/dri-devel/20261119131830.2535266-2-ph=
-asta@kernel.org/
-> References: https://lore.kernel.org/dri-devel/20261117094324.8256-1-tvrtk=
-o.ursulin@igalia.com/
-> Cc: Christian K=C3=B6nig <christian.koenig@amd.com>
-> Cc: Danilo Krummrich <dakr@kernel.org>
-> Cc: Matthew Brost <matthew.brost@intel.com>
-> Cc: Philipp Stanner <phasta@kernel.org>
-> Cc: amd-gfx@lists.freedesktop.org
-> ---
-> v2:
-> =C2=A0* Fix kerneldoc copy and paste.
-> =C2=A0* Grab timestamps after obtaing locks.
-> =C2=A0* Prevent negative job durations on canceled/timedout jobs.
->=20
-> v3:
-> =C2=A0* Do not miss timestamp adjustment when multiple jobs complete.
->=20
-> v4:
-> =C2=A0* Rebase for upstream changes.
-> =C2=A0* More consolidate advance timestamp helper with a better kerneldoc=
-.
-> ---
-> =C2=A0drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c=C2=A0=C2=A0=C2=A0 | 15 ++++=
-----
-> =C2=A0drivers/gpu/drm/scheduler/sched_entity.c=C2=A0=C2=A0 |=C2=A0 6 ++--
-> =C2=A0drivers/gpu/drm/scheduler/sched_fence.c=C2=A0=C2=A0=C2=A0 | 21 ++++=
-+++++--
-> =C2=A0drivers/gpu/drm/scheduler/sched_internal.h | 41 +++++++++++++++++++=
-+++
-> =C2=A0drivers/gpu/drm/scheduler/sched_main.c=C2=A0=C2=A0=C2=A0=C2=A0 | 19=
- ++--------
-> =C2=A0include/drm/gpu_scheduler.h=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 | 39 ++++++++++++++++++=
-++
-> =C2=A06 files changed, 113 insertions(+), 28 deletions(-)
->=20
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c b/drivers/gpu/drm/am=
-d/amdgpu/amdgpu_ctx.c
-> index 415f23aa08a0..1a6985283acc 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c
-
-Could or should that be a separate patch? What is the change to amdgpu
-achieving, exactly?
-
-> @@ -171,21 +171,20 @@ static unsigned int amdgpu_ctx_get_hw_prio(struct a=
-mdgpu_ctx *ctx, u32 hw_ip)
-> =C2=A0static ktime_t amdgpu_ctx_fence_time(struct dma_fence *fence)
-> =C2=A0{
-> =C2=A0	struct drm_sched_fence *s_fence;
-> +	ktime_t start, end;
-> =C2=A0
-> =C2=A0	if (!fence)
-> =C2=A0		return ns_to_ktime(0);
-> =C2=A0
-> -	/* When the fence is not even scheduled it can't have spend time */
-> =C2=A0	s_fence =3D to_drm_sched_fence(fence);
-> -	if (!test_bit_acquire(DMA_FENCE_FLAG_TIMESTAMP_BIT, &s_fence->scheduled=
-.flags))
-> -		return ns_to_ktime(0);
-> +	drm_sched_fence_get_times(s_fence, &start, &end);
-> +
-> +	/* When the fence is not even scheduled it can't have spend time */
-> +	if (!start)
-
-Is it common to evaluate a ktime_t like that? The readability IMO
-decreases because before you at least saw "timestamp is now set, you
-can read it", whereas now you check whether a time is !=3D 0.
-
-I currently have another patch that modifies dma_fence_timestamp() like
-so:
-
-/**
- * bla bla
- *
- * Return: -EAGAIN if there's no timestamp yet.
- */
-int dma_fence_timestamp(struct dma_fence *fence, ktime_t *ts);
-
-
-An API like that feels far more robust and intuitive to me.
-
-Can it make sense to split your accessor function into two,
-get_start_timestamp() and get_end_timestamp()?
-
-> +		return start;
-> =C2=A0
-> =C2=A0	/* When it is still running account how much already spend */
-> -	if (!test_bit_acquire(DMA_FENCE_FLAG_TIMESTAMP_BIT, &s_fence->finished.=
-flags))
-> -		return ktime_sub(ktime_get(), s_fence->scheduled.timestamp);
-> -
-> -	return ktime_sub(s_fence->finished.timestamp,
-> -			 s_fence->scheduled.timestamp);
-> +	return ktime_sub(end ?: ktime_get(), start);
-> =C2=A0}
-> =C2=A0
-> =C2=A0static ktime_t amdgpu_ctx_entity_time(struct amdgpu_ctx *ctx,
-> diff --git a/drivers/gpu/drm/scheduler/sched_entity.c b/drivers/gpu/drm/s=
-cheduler/sched_entity.c
-> index bc5141c85fbc..fd59844cb989 100644
-> --- a/drivers/gpu/drm/scheduler/sched_entity.c
-> +++ b/drivers/gpu/drm/scheduler/sched_entity.c
-> @@ -78,8 +78,10 @@ ktime_t drm_sched_entity_stats_job_add_gpu_time(struct=
- drm_sched_job *job)
-> =C2=A0	struct drm_sched_fence *s_fence =3D job->s_fence;
-> =C2=A0	ktime_t start, end, duration;
-> =C2=A0
-> -	start =3D dma_fence_timestamp(&s_fence->scheduled);
-> -	end =3D dma_fence_timestamp(&s_fence->finished);
-> +	drm_sched_fence_get_times(s_fence, &start, &end);
-> +	if (WARN_ON_ONCE(!start || !end || ktime_after(start, end)))
-
-The WARN is new. Can this now suddenly occur?
-
-
->=20
-> =C2=A0
-> =C2=A0void drm_sched_fence_finished(struct drm_sched_fence *fence, int re=
-sult)
-> =C2=A0{
-> +	unsigned long flags;
-> +	ktime_t now;
-> +
-> =C2=A0	if (result)
-> =C2=A0		dma_fence_set_error(&fence->finished, result);
-> -	dma_fence_signal(&fence->finished);
-> +
-> +	spin_lock_irqsave(&fence->ts_lock, flags);
-> +	now =3D ktime_get();
-> +	fence->finished_ts =3D now;
-> +	spin_unlock_irqrestore(&fence->ts_lock, flags);
-
-[=E2=80=A6]
-
-> +static inline void
-> +drm_sched_fence_advance_start_time(struct drm_sched_fence *next,
-> +				=C2=A0=C2=A0 struct drm_sched_fence *prev)
-> +{
-> +	spin_lock_irq(&prev->ts_lock);
-> +	spin_lock_nested(&next->ts_lock, SINGLE_DEPTH_NESTING); /* Timeline ord=
-er */
-
-What's the deal with the locking functions here? Why do you lock with
-irqsave above, and here with _irq?
-
-What's _nested supposed to achieve?
-
-> +	if (next->start_ts &&
-> +	=C2=A0=C2=A0=C2=A0 ktime_after(prev->finished_ts, next->start_ts) &&
-> +	=C2=A0=C2=A0=C2=A0 (!next->finished_ts ||
-> +	=C2=A0=C2=A0=C2=A0=C2=A0 !ktime_after(prev->finished_ts, next->finished=
-_ts)))
-> +		next->start_ts =3D prev->finished_ts;
-
-Hard to read logic. Can that be made more readable with `goto unlock`?
-
-
-> +	spin_unlock(&next->ts_lock);
-> +	spin_unlock_irq(&prev->ts_lock);
-> +}
-> +
-
-[=E2=80=A6]
-
-> +	/**
-> +	 * @ts_lock: Lock used for @start_ts and @finished_ts.
-
-nit s/used for/protecting
-
-> +	 */
-> +	spinlock_t			ts_lock;
-> +
-> +	/**
-> +	 * @start_ts: ktime of fence GPU execution start or 0 is not started.
-> +	 *
-> +	 * Must be accessed via helpers.
-> +	 */
-> +	ktime_t				start_ts;
-> +
-> +	/**
-> +	 * @finished_ts: ktime of fence GPU execution end or 0 if not finished.
-
-GPU execution of whom? ;)
-
-This gets me thinking. So it's the GPU execution time of a =E2=80=A6 well, =
-job.
-Not the fences, but they are supposed to track the execution status of
-a job.
-
-Now with sched_fence, we have this weird situation that it's an API
-object, mostly entrenched into amdgpu to do container_of on just one
-fence and then obtain things like the scheduled status.
-
-Still, struct drm_sched_job annoyingly also contains the job->submit_ts
-
-So I am afraid that our API is about to drift further apart regarding
-consistency, because the job tracks when it was submitted, but the
-sched_fence when it was scheduled and when it was finished.
-
-I'm not sure how to set this straight, but if we have so many related
-timestamps it sounds as if there should be a distinct job_times object
-for that. But who would access that when and why? That question mostly
-boils down to amdgpu's desire to obtain these timestamps (why does it
-even need that, btw? Is that related to your scheduling granularity?
-drm_sched does the scheduling, so why does amdgpu need *exact*
-timestamps other than the fence timestamps?)
-
-We also now have the scheduling stats time object, but I guess that's
-fine since it's distinct and just accumulates job-times. But hence my
-question, if the scheduler does the scheduling, then why does an
-external party need the super-duper-exact timestamps?
-
-
-
-> +	 *
-> +	 * Must be accessed via helpers.
-> +	 */
-> +	ktime_t				finished_ts;
-> +
-> =C2=A0	/**
-> =C2=A0	 * @deadline: deadline set on &drm_sched_fence.finished which
-> =C2=A0	 * potentially needs to be propagated to &drm_sched_fence.parent
-> @@ -344,6 +363,26 @@ struct drm_sched_fence {
-> =C2=A0
-> =C2=A0struct drm_sched_fence *to_drm_sched_fence(struct dma_fence *f);
-> =C2=A0
-> +/**
-> + * drm_sched_fence_get_times() - Get scheduler fence start and finished =
-times
-> + * @fence: Scheduler fence
-> + * @scheduled: Pointer to scheduled time storage
-> + * @finished: Pointer to finished time storage
-> + *
-> + * Obtains scheduler fence scheduled and finished times.
-> + */
-> +static inline void
-> +drm_sched_fence_get_times(struct drm_sched_fence *fence,
-> +			=C2=A0 ktime_t *scheduled, ktime_t *finished)
-
-Yeah, I think two functions are the right thing really, because then
-you can return "not yet available".
-
-*if* anyone really needs only the scheduled without the finished time.
-See my question above.
-
-
-P.
+Jason
