@@ -2,102 +2,96 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74EAD606A322
-	for <amd-gfx@archiver.kernel.org>; Fri,  4 Dec 2026 14:42:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB678606A322
+	for <amd-gfx@archiver.kernel.org>; Fri,  4 Dec 2026 14:42:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v1UkRnIO
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=MJRC7FX7
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1428A10EBE2;
-	Fri,  4 Dec 2026 14:42:06 +0000 (UTC)
-Received: from mail-ot1-f52.google.com (mail-ot1-f52.google.com
- [209.85.210.52])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C5893112FD7
- for <amd-gfx@lists.freedesktop.org>; Fri,  4 Dec 2026 14:41:59 +0000 (UTC)
-Received: by mail-ot1-f52.google.com with SMTP id
- 46e09a7af769-7f421638271so129298a34.3
- for <amd-gfx@lists.freedesktop.org>; Fri, 04 Dec 2026 06:41:59 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796395319; cv=none;
- d=google.com; s=arc-20260327;
- b=G5WfIbf0F0CMsdQJhSLxRKkfbb3qUcKa8zhxbsZ9VMlyamWxgfrJq38q8LRVcqpgY2
- Naj65dzp0nE8LzWUpAb1YqUoEPGKCCAdBPUDnz/L+8e7BQelupMgWWZVYSasOv32ipBf
- EqczmjqdZ5uPBRjIQJuFAcTCHnhjeViq0nyvMLWNd5wgAHrDlTRmVuAwMvEM3Q7Kgjq7
- qSJrpzGqeCWQ9YMvddkfDHO8mmFZi3SUeH/apPGm21inuuvpNBKatkxJjVcwMulqyyGL
- +m5hDhHSjCau/q4CYtZVEq5XX3CBH3L6bQsiI4wDWJu93bjZQddZZ8BjH60YVrHhyHoB
- qHDw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=/d4+EKZ7Y05XYEvobLsAw1erGBuXHqJY9NTjqz2AAAg=;
- fh=0eFMDOu5EU23c8vmqlAqQxOQz3bdGb3CQIj+ccx9+Pg=;
- b=blCfectXFdqSSCxPSimaV5kcFlshV6w/LrgwxfvcTJuQMIXbKQupNn0LfPcqBBuggS
- HUKMlYauvRD355Mu7Mc+r7hiu/SpPjnOVpLIcAVODiGnCJYBRzgeGzFb30nCauU4o5KL
- Ujjy/wYmU4lrUnyTSfH3MnxrtEY9MDgBl+wqfyPR4CrOmTzJxy9d7RDu/iR25KnT7lj3
- TgL6h9crwOTh/q2yB+klOqO4ctrwx9Er5N778JpIABIuyFmHnK7XP/uQgxrApn48RJXf
- ecHW5r2GWnzwXnZ+B7zAjeDV3+Ts9/9wgVqDzpfI38pEPoGArT29jVrzQ7gllFSWqdcI
- 6W4g==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796395319; x=1797000119; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=/d4+EKZ7Y05XYEvobLsAw1erGBuXHqJY9NTjqz2AAAg=;
- b=v1UkRnIO81ASob9gmYGSivl3bWi2BYmcLVf9vfcUB4VouqvoIvSlicB6eZ0H6P0NN+
- RJkIXzkC+ulD5yFjizK/VRqYW2ZU81b2DJGTO9Iowi11FOnG/dXxlHPJZyFkaqUdRP0Z
- l8aWq8b62iscSbklkTrnZ4Ep5hpMO9iRIiFNtLICF4BZxWf2L3A2klink2alXz04ukHr
- t1CJTqaMB4Xdw/efNkQbtXvrc92G5iu2p+VyldZiG+r8zuWR8pNitlWz+E+wLk61mI91
- T2qoEaVskeTfCL0CLrFdLdQ7zkrU0LZTjNPMr8sZjAj6N2HxBr9CILeje8H6OZpv0zyH
- L8lQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796395319; x=1797000119;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=/d4+EKZ7Y05XYEvobLsAw1erGBuXHqJY9NTjqz2AAAg=;
- b=cRC7CuIctUBwPfprEDkmjEXXcF92kELToiKD8eY9oSMXwFE/ieqskt824JqFS/cVW+
- ldmqJfw8NrFuFriBgJQ6BRNMRqkdB5uPraUdwoKl5MPvyhV9ryvbIdif4mOAHRRBXjnY
- /86/eUtDXRf2qbk5iX4wgULJIb5VlOIYYHR0QF6fR4px+TNbORmDg3C5LNWVEzUz9gP/
- e2lXATZJslpRQn82d0YTv2eTXhgdn/EVImzvti5rCReRlyfg6z6K37t5lmh4P3npnxrP
- Gr3uRmXPy2eMhw2qdZQ10NoeedDs48Br6hqgu0cqBHeOxnO5GDW7bD1IxHhyX7eA1pgF
- F6Nw==
-X-Forwarded-Encrypted: i=1;
- AL+hErF24RRnr5dIrX/zwwz3t2drRqWTAgzdTLKv8EHLLn3EobSn/QSffbZavL1NFdIDI+R5EXUFTb6J@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z+3ohMINorcm0usEwJJrOHp+N8/c9wvqcnF7nuuV5dgujkAELKD
- PlZ/Bph63tWS9nY9hki6gSOEukqKD8oNqOVsMvaOaBEYMxlWWk/jCa1DKJttVeb5v/3Qa6SBNOg
- HXSV+mT+btB5nS/48ijFHXjmH6yxPNlY=
-X-Gm-Gg: AZFdTZeuAV3nMhFQk4ym5doaOekh1z2s3HFSYJ9WR292Z3zXfSt9AsAapf4XvCfd+hX
- IGQTt/6QnmJIJJSjqCtSfBfen1Fhv2T4sxdwQQKkT1GQ5RhQCP6lJn0o2uT6lK2Jqvs3C60x/EZ
- drf9zOlCo0CSAiCrwL+Q3z5If5wMb5Gzcog8sKzW7yrMySibdvau68r8vc/yZ16bcVuNqL/R+LJ
- V22SlF54zfbgA7s4yMVFynjA6BYi7kX9oITiND1/2iOdplR6wUd4AV63zkUKao0zuvLFq2WS3uu
- bATWfcaTT2m7GqbfhXzPrdg/vwqeBAkBvfSZGqlDlDrYgSkq+ZmgwU28z45OBdhpjL5ZtFDNFjt
- ciS9hYYx9793jIF4HljX3y2JjGi7eQsTjMddrWw2+hNMSdiv9QhRYts8hoCx/6V/2P+YcISNoqg
- NXa5u7w+75OOL2HKySNVa3coiBUWkAZKmnbq7eoZjwlkO7qym+ib/w5q6NmCHF
-X-Received: by 2002:a05:6820:a299:10b0:70d:73e2:ff02 with SMTP id
- 006d021491bc7-71bf1f0d0b7mr2006758eaf.1.1796395318627; Fri, 04 Dec 2026
- 06:41:58 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3C220112FD5;
+	Fri,  4 Dec 2026 14:42:27 +0000 (UTC)
+Received: from PH8PR06CU001.outbound.protection.outlook.com
+ (mail-westus3azon11012008.outbound.protection.outlook.com [40.107.209.8])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 60762112FD5
+ for <amd-gfx@lists.freedesktop.org>; Fri,  4 Dec 2026 14:42:17 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=DVERpLeLOuV+G+jPPPPokTGwfQSSQs3Qp6ObfoAo2LwTmJrDEwKVU6ce0PlUaGT+CIp3OkdZ04lml59gFL2ByvLPGisDKCnVPrflNpxOL/7TI5+68gcLzAC3pQz/m8RK3lxN4dWmK55uiVjZpVS4DKtzzdhVw7t7am8qdh6lh5Hr/sDcunx9eQkw+sWghTBNYuyfR1kJFCo1Vw8MoT/Pckzew9MSwhteppg5FuSfy4NYfpxkSunWOpiumlWfIouXphMW2VN9sQ9qA3pmimUPZq+GCNaLeVw0ADHM9hyGOBWfz3YjzfwC3X1jyz1EGfB8bhKA5C8DwfoQJbyX9ZjRpg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=LoOJPKODwWBpr2O5OJcpfrCutrKBRa+4rNiQcqJoLIg=;
+ b=in2K750rI2GzOCmzLqZMeLfnI81P260C+GZ0OzceaehjL+gwhC6D1AfDHiQWzv2pDTRTqc3xMnFPZFG+lxxArues0qWZuj8yhAXkL3Cxq7EByroIGehMt5b/+0Z8xwbeQ707ZIcXF1/YA2B/oKeMqBRBQvkQI8etXgg1rr2mnxAJP+K+NarnGUU6bHJa9ne6EUDfoteXM3g/zRhMjevYqGeiK3nyLkr45ilASDEAdk8vNquq/3qG50O2EPa82Y+xctZT+3CQP0V/P8d+AEgIpCMtSHOdVArPU9MM623+jaJl2FLa2qSE0qgeoNZVfn2xFmuEprfN2EDKOG5+SGpV6Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=LoOJPKODwWBpr2O5OJcpfrCutrKBRa+4rNiQcqJoLIg=;
+ b=MJRC7FX71BmuBNaEW24M31gQCYLriE2aKWUYaUsPaUXO0ak4cf0s9R/8htnUVUrQOpWyagMhvzmEfITPv+6UNHP+PBMFxCD106GL5rZZr/qcG+qThONqnFbIS6HnBWBpLjaz4SrJTsVQEDPa7Qjo30A7UvW0lr5n7gE/pRoh4yY=
+Received: from BN1PR13CA0024.namprd13.prod.outlook.com (2603:10b6:408:e2::29)
+ by DS5PR12MB106944.namprd12.prod.outlook.com (2603:10b6:8:47c::19)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
+ 2026 14:42:10 +0000
+Received: from LV8PEPF0000006B.namprd03.prod.outlook.com
+ (2603:10b6:408:e2:cafe::25) by BN1PR13CA0024.outlook.office365.com
+ (2603:10b6:408:e2::29) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.7 via Frontend Transport; Fri, 4
+ Dec 2026 14:42:10 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com;
+ dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ LV8PEPF0000006B.mail.protection.outlook.com (10.167.248.40) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 14:42:10 +0000
+Received: from mukjoshi-dev.amd.com (10.180.168.240) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 4 Dec
+ 2026 08:42:09 -0600
+From: Mukul Joshi <mukul.joshi@amd.com>
+To: <amd-gfx@lists.freedesktop.org>
+CC: <Felix.Kuehling@amd.com>, <Harish.Kasiviswanathan@amd.com>,
+ <philip.yang@amd.com>, Mukul Joshi <mukul.joshi@amd.com>
+Subject: [PATCHv2] drm/amdgpu: reject UALink peers outside the vPod active set
+Date: Fri, 4 Dec 2026 09:41:29 -0500
+Message-ID: <20261204144157.965052-1-mukul.joshi@amd.com>
+X-Mailer: git-send-email 2.56.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261203-amdgpu_vm_update_funcs_cleanup-v1-0-bc9e80055e41@igalia.com>
- <20261203-amdgpu_vm_update_funcs_cleanup-v1-1-bc9e80055e41@igalia.com>
- <c965af38-e5db-407e-8fbb-c55fa9f0898d@amd.com>
-In-Reply-To: <c965af38-e5db-407e-8fbb-c55fa9f0898d@amd.com>
-From: Alex Deucher <alexdeucher@gmail.com>
-Date: Fri, 4 Dec 2026 09:41:46 -0500
-X-Gm-Features: Aa3M54qxcf6waX0ssVwES2MIgpOTII1DfUAfHih3CgEJSEIgxm4VG7bfjEJSXHE
-Message-ID: <CADnq5_P-ObEhWFviuiaPVugCaKwkmht-qb=nk_MQ_7-ECj9skg@mail.gmail.com>
-Subject: Re: [PATCH 1/2] drm/amdgpu: make amdgpu_vm_update_funcs commit return
- void
-To: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-Cc: Thadeu Lima de Souza Cascardo <cascardo@igalia.com>,
- Alex Deucher <alexander.deucher@amd.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Sumit Semwal <sumit.semwal@linaro.org>, Zihao Mu <zmu@amd.com>,
- amd-gfx@lists.freedesktop.org, 
- dri-devel@lists.freedesktop.org, kernel-dev@igalia.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: satlexmb07.amd.com (10.181.42.216) To satlexmb07.amd.com
+ (10.181.42.216)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LV8PEPF0000006B:EE_|DS5PR12MB106944:EE_
+X-MS-Office365-Filtering-Correlation-Id: 21e7f400-16e8-4e29-cbbf-08df5214c730
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|82310400026|23010399003|376014|1800799024|36860700016|11063799006|261009223027099003|18002099003|10067099003|56012099006|261022075727099003|261022113327099003|261102123227099003|261021121427099003|261026121527099003;
+X-Microsoft-Antispam-Message-Info: 2YSA/zt/mD2zVhRVQxf39vdmHauqUDTI3Po2L8hFWVgWFMqg1GbmEhbMeCVCOnnrp2tqKQWXweRPSAWrXgHnBFMVbqjWs9jK0xK/nuRPwUHC3cVRg9WB2TSoBZvXa5xlCrE0MzL6ORsNhyodgwKX8GjWnCWgMHXZRAIsM1e/2Utvg0+3qQfGiLqCVlkvzfie+efWHRplQ6Ur9ef/1dBIoFbttzweEvc0ANzWPHwrWWFMjzZCyKwEJKXWhlqaFE4FzmIFxGF4OReB3jnh8yFBKua3dsWson32w6LXtRHQinJEQme7+UVGesmHzqJX7VofuLomhxxs4rSXCK9MrxQ9FDrmHYWgj2MPpc2y8qQjxXCwwzEafDBWp0cBVqFtBno+oSi1bDVje6XciXzoQXhYUDIKfBMhjQiedIBey9SoEOSHII4KczNp0ggRksErl2ZGhLmpLJDtl7vTRaKk76eTsCngsx50vjbzASgtdGbyJpOTHuZpqnawzwrRzK2WOqge74ArMwTKo9nW7JEn6QT94VrkZoe9rGfw5Jlvpit2aHtul+vlUd0B5v7chF0+2JLtTPh5OPFSQkMALWGjy+cdB78/MfFJAWkUva5KUqPKtEZpX6XXZqcc7JHprEQ2iqpbXvuCte4mB/kzG7g1dQJ/L1Tmvnz70DIY6ClxJ1ckN0reEaPjaEzogo3NU/CPKuQb/QBwL77QskBVWv+z3UD1GA==
+X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:satlexmb07.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
+ SFS:(13230040)(82310400026)(23010399003)(376014)(1800799024)(36860700016)(11063799006)(261009223027099003)(18002099003)(10067099003)(56012099006)(261022075727099003)(261022113327099003)(261102123227099003)(261021121427099003)(261026121527099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: Aj5qqQXccmItt7ocSeVgLusN97bpp6Z5WnuCC2lvADE47m7G/pPbB1C9wIl1urRGpw/96wgEG5Ayt0BVavCTwrUvKIhs5TVgrc+Jmxf+o3qtvPtPFtBLqHYLXeN8pASA+gGPCVsBQC6EDdOIR8Mlqhqa5tZJ8hjfAk/XrTlvVYbg2PnGYGwhhQ+jdqVD+3bd1d53U50IOv56uRdq7+dc8R3U5lVFT6VUOa+QxNWudotlNJUT0k2pCmHNgaECmASNw98YdjolDMnI+CWcTHYJC83ERniKh8MDNCz37AHZG8+4v0II5EISX4AcOqzi9ZcCwkZ39Yqc5/gkYh0gaq0S/TETrYJ3ELJ1mOCAWxG5P4vh3vm/fEOLszB8Z+sgQR3UNcU6CDChvWYL1jjNFz7VHh8toMNPqju/26YTc4B3htwwRdj8WrW89WRdHMHFDkEb
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 14:42:10.4136 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 21e7f400-16e8-4e29-cbbf-08df5214c730
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
+ Helo=[satlexmb07.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: LV8PEPF0000006B.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS5PR12MB106944
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -108,173 +102,103 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Applied the series.  Thanks!
+remote->peer[] is only set up for active vPod members other than this
+GPU, but the import ioctl and HELLO processing only range-check the
+accelerator id. An unused id makes connection setup run on a zeroed
+peer: an uninitialized mutex and scheduler entity, and GPU address 0.
 
-Alex
+Reject such ids in the import ioctl, connection setup and HELLO
+processing.
 
-On Fri, Dec 4, 2026 at 5:11=E2=80=AFAM Christian K=C3=B6nig <christian.koen=
-ig@amd.com> wrote:
->
-> On 12/3/26 22:41, Thadeu Lima de Souza Cascardo wrote:
-> > As both SDMA and CPU implementations always return 0, they can as well
-> > just return void.
-> >
-> > Signed-off-by: Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
->
-> Reviewed-by: Christian K=C3=B6nig <christian.koenig@amd.com>
->
-> > ---
-> >  drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c          |  8 ++------
-> >  drivers/gpu/drm/amd/amdgpu/amdgpu_vm_cpu.c      |  8 +++-----
-> >  drivers/gpu/drm/amd/amdgpu/amdgpu_vm_internal.h |  4 ++--
-> >  drivers/gpu/drm/amd/amdgpu/amdgpu_vm_pt.c       |  2 +-
-> >  drivers/gpu/drm/amd/amdgpu/amdgpu_vm_sdma.c     | 11 +++--------
-> >  5 files changed, 11 insertions(+), 22 deletions(-)
-> >
-> > diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c b/drivers/gpu/drm/a=
-md/amdgpu/amdgpu_vm.c
-> > index 19177ff37ac8..f8f28cd99e15 100644
-> > --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
-> > +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
-> > @@ -1073,9 +1073,7 @@ int amdgpu_vm_update_pdes(struct amdgpu_device *a=
-dev,
-> >                       goto error;
-> >       }
-> >
-> > -     r =3D vm->update_funcs->commit(&params, &vm->last_update);
-> > -     if (r)
-> > -             goto error;
-> > +     vm->update_funcs->commit(&params, &vm->last_update);
-> >
-> >       if (flush_tlb_needed)
-> >               atomic64_inc(&vm->tlb_seq);
-> > @@ -1286,9 +1284,7 @@ int amdgpu_vm_update_range(struct amdgpu_device *=
-adev, struct amdgpu_vm *vm,
-> >               start =3D tmp;
-> >       }
-> >
-> > -     r =3D vm->update_funcs->commit(&params, fence);
-> > -     if (r)
-> > -             goto error_free;
-> > +     vm->update_funcs->commit(&params, fence);
-> >
-> >       if (params.needs_flush) {
-> >               amdgpu_vm_tlb_flush(&params, *fence, tlb_cb);
-> > diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_cpu.c b/drivers/gpu/d=
-rm/amd/amdgpu/amdgpu_vm_cpu.c
-> > index d03b9bbe20c7..ec715bcaa0f2 100644
-> > --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_cpu.c
-> > +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_cpu.c
-> > @@ -117,8 +117,8 @@ static int amdgpu_vm_cpu_update(struct amdgpu_vm_up=
-date_params *p,
-> >   *
-> >   * Make sure that the hardware sees the page table updates.
-> >   */
-> > -static int amdgpu_vm_cpu_commit(struct amdgpu_vm_update_params *p,
-> > -                             struct dma_fence **fence)
-> > +static void amdgpu_vm_cpu_commit(struct amdgpu_vm_update_params *p,
-> > +                              struct dma_fence **fence)
-> >  {
-> >       struct amdgpu_device *adev =3D p->adev;
-> >
-> > @@ -128,12 +128,10 @@ static int amdgpu_vm_cpu_commit(struct amdgpu_vm_=
-update_params *p,
-> >       mb();
-> >       /* A reset flushed the HDP anyway, so that here can be skipped wh=
-en a reset is ongoing */
-> >       if (!down_read_trylock(&adev->reset_domain->sem))
-> > -             return 0;
-> > +             return;
-> >
-> >       amdgpu_device_flush_hdp(adev, NULL);
-> >       up_read(&adev->reset_domain->sem);
-> > -
-> > -     return 0;
-> >  }
-> >
-> >  const struct amdgpu_vm_update_funcs amdgpu_vm_cpu_funcs =3D {
-> > diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_internal.h b/drivers/=
-gpu/drm/amd/amdgpu/amdgpu_vm_internal.h
-> > index 8ebb0b033291..0b7cc3a1701e 100644
-> > --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_internal.h
-> > +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_internal.h
-> > @@ -111,8 +111,8 @@ struct amdgpu_vm_update_funcs {
-> >       int (*update)(struct amdgpu_vm_update_params *p,
-> >                     struct amdgpu_bo_vm *bo, uint64_t pe, uint64_t addr=
-,
-> >                     unsigned count, uint32_t incr, uint64_t flags);
-> > -     int (*commit)(struct amdgpu_vm_update_params *p,
-> > -                   struct dma_fence **fence);
-> > +     void (*commit)(struct amdgpu_vm_update_params *p,
-> > +                    struct dma_fence **fence);
-> >  };
-> >
-> >  int amdgpu_vm_pt_clear(struct amdgpu_device *adev, struct amdgpu_vm *v=
-m,
-> > diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_pt.c b/drivers/gpu/dr=
-m/amd/amdgpu/amdgpu_vm_pt.c
-> > index 8f1e0bc7d65a..0eed53863604 100644
-> > --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_pt.c
-> > +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_pt.c
-> > @@ -431,7 +431,7 @@ int amdgpu_vm_pt_clear(struct amdgpu_device *adev, =
-struct amdgpu_vm *vm,
-> >       if (r)
-> >               goto exit;
-> >
-> > -     r =3D vm->update_funcs->commit(&params, &vm->last_update);
-> > +     vm->update_funcs->commit(&params, &vm->last_update);
-> >  exit:
-> >       drm_dev_exit(idx);
-> >       return r;
-> > diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_sdma.c b/drivers/gpu/=
-drm/amd/amdgpu/amdgpu_vm_sdma.c
-> > index d3a5e8487419..9b417bf3ea88 100644
-> > --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_sdma.c
-> > +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_sdma.c
-> > @@ -101,11 +101,9 @@ static int amdgpu_vm_sdma_prepare(struct amdgpu_vm=
-_update_params *p,
-> >   * @p: see amdgpu_vm_update_params definition
-> >   * @fence: resulting fence
-> >   *
-> > - * Returns:
-> > - * Negativ errno, 0 for success.
-> >   */
-> > -static int amdgpu_vm_sdma_commit(struct amdgpu_vm_update_params *p,
-> > -                              struct dma_fence **fence)
-> > +static void amdgpu_vm_sdma_commit(struct amdgpu_vm_update_params *p,
-> > +                               struct dma_fence **fence)
-> >  {
-> >       struct amdgpu_ib *ib =3D p->job->ibs;
-> >       struct amdgpu_ring *ring;
-> > @@ -143,7 +141,6 @@ static int amdgpu_vm_sdma_commit(struct amdgpu_vm_u=
-pdate_params *p,
-> >               swap(*fence, f);
-> >       }
-> >       dma_fence_put(f);
-> > -     return 0;
-> >  }
-> >
-> >  /**
-> > @@ -246,9 +243,7 @@ static int amdgpu_vm_sdma_update(struct amdgpu_vm_u=
-pdate_params *p,
-> >               ndw -=3D p->job->ibs->length_dw;
-> >
-> >               if (ndw < 32) {
-> > -                     r =3D amdgpu_vm_sdma_commit(p, NULL);
-> > -                     if (r)
-> > -                             return r;
-> > +                     amdgpu_vm_sdma_commit(p, NULL);
-> >
-> >                       r =3D amdgpu_vm_sdma_alloc_job(p, count,
-> >                                                    AMDGPU_KERNEL_JOB_ID=
-_VM_UPDATE);
-> >
->
+Fixes: 8c583a03f24c ("drm/amdgpu: Implement UALink handle import ioctl")
+Fixes: aa574f2570d6 ("drm/amdgpu: Resync UALink ring wptr after reboot")
+Signed-off-by: Mukul Joshi <mukul.joshi@amd.com>
+---
+v1->v2:
+- Add the Fixes tag.
+
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c | 33 ++++++++++++++++++++++
+ 1 file changed, 33 insertions(+)
+
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c
+index 0ce5faccfda7..6dcaf297a496 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c
+@@ -58,6 +58,8 @@ static void amdgpu_ualink_reset_peer_rings(struct amdgpu_device *adev,
+ 					   u32 remote_accel_id);
+ static int amdgpu_ualink_ring_resync_ptrs(struct amdgpu_device *adev,
+ 					  u32 remote_accel_id);
++static bool amdgpu_ualink_peer_is_set_up(struct amdgpu_device *adev,
++					 u32 accel_id);
+ 
+ #define STRIP_NPA(addr)						\
+ 	(((u64)(addr) & ~AMDGPU_UALINK_NPA_ADDR_GPUID_MASK))
+@@ -2280,6 +2282,13 @@ static void amdgpu_ualink_process_hello_msg(struct amdgpu_device *adev,
+ 		return;
+ 	}
+ 
++	if (!amdgpu_ualink_peer_is_set_up(adev, sender_acc_id)) {
++		dev_err_ratelimited(adev->dev,
++			"HELLO: sender AccId:%u is not in the vPod\n",
++			sender_acc_id);
++		return;
++	}
++
+ 	conn_state = &adev->ualink.conn_state[sender_acc_id];
+ 
+ 	/* Check if connection is already established. If yes, then receiving HELLO msg
+@@ -2353,6 +2362,9 @@ static int amdgpu_ualink_setup_connection(struct amdgpu_device *adev,
+ 	struct amdgpu_ualink_connection *conn_state;
+ 	int r;
+ 
++	if (!amdgpu_ualink_peer_is_set_up(adev, remote_acc_id))
++		return -EINVAL;
++
+ 	conn_state = &adev->ualink.conn_state[remote_acc_id];
+ 
+ 	/* Connection state management goes through different states.
+@@ -3899,6 +3911,13 @@ int amdgpu_ualink_import_handle(struct drm_device *dev,
+ 		return amdgpu_ualink_local_import(adev, remote_acc_id,
+ 						  &handle, fd_out);
+ 
++	if (!amdgpu_ualink_peer_is_set_up(adev, remote_acc_id)) {
++		dev_dbg(adev->dev,
++			"IMPORT: remote AccId:%u is not in the vPod\n",
++			remote_acc_id);
++		return -EINVAL;
++	}
++
+ 	xa_lock(&adev->ualink.imp_xa);
+ 	imp_xa_node = xa_load(&adev->ualink.imp_xa, handle.handle_lo);
+ 
+@@ -4506,6 +4525,20 @@ static inline enum amdgpu_ualink_addr_mode ualink_addr_mode(struct amdgpu_device
+ 	return adev->ualink.info->vpod.addr_mode;
+ }
+ 
++/*
++ * remote->peer[] (lock, scheduler entity, ring addresses and sizes) is only
++ * set up for members of the activation-time snapshot, excluding this GPU.
++ */
++static bool amdgpu_ualink_peer_is_set_up(struct amdgpu_device *adev,
++					 u32 accel_id)
++{
++	struct amdgpu_ualink_remote *remote = to_remote(adev);
++
++	return remote && accel_id < AMDGPU_UALINK_ACCEL_MAX &&
++	       accel_id != ualink_accel_id(adev) &&
++	       test_bit(accel_id, remote->active_accel_bits);
++}
++
+ /*
+  * address mode and NPA address for ring wptr, rptr, wb status, wb data
+  *
+-- 
+2.56.0
+
