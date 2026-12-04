@@ -2,151 +2,71 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98073606A335
-	for <amd-gfx@archiver.kernel.org>; Fri,  4 Dec 2026 10:29:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A6FD606A33B
+	for <amd-gfx@archiver.kernel.org>; Fri,  4 Dec 2026 10:37:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=5NvzzSXa
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=mJtuyYUk
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2197310E73F;
-	Fri,  4 Dec 2026 10:29:44 +0000 (UTC)
-Received: from MW6PR02CU001.outbound.protection.outlook.com
- (mail-westus2azon11012063.outbound.protection.outlook.com [52.101.48.63])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5365E10E68C;
- Fri,  4 Dec 2026 10:29:33 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=H7RSGqAXhm9HwXYMQ1X5QB26hfThnSYyKwqslB9G68DXq0xiK9RNR9s390n7HSkJANCzvur3TmPz2ghWcXVFUTCcH/RthmNBnpiFO+NjawuOA+lBhOM5NZs7z2yWiLe3cx8YcYGxnHTgWDGmv5aKjOWlX7Ri6a5tsQgZ1IkmkNwF5u9Mv8ifxa7uysDBYR6/211FN/O4VMqjhavumjoFqTTiBreLNPrNMIuYIAIf3Eg4Rto91k1Y2u62SCjndvOnSNcBS6u2WU71hN1sYrmWAw3n+q4m155/9xL12zJIpJRzDuz66cuNL72JSSLxSDRH8n5LBgrIkv+LXu83QyFbVA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=uL7xTBbnUiX0MMO7zsFkbWrcazRT7TxvtdhHgLy+WVQ=;
- b=LTKisI3JPUhHJfrghf1yhdrbcujI5iHC1WFuYdTuU2PBy6cqV48J+g91Ufi2crxx7uXLOTzYFtDZ2xrggY1p2Ebyx611KtFucLrtgvDigQy+CkKO+kDKG2Piaiju6kDTFIdu/LvP46UX2Pphi64gW8Yag/9IMNfdAZPKDTSC5UuZ3PMhVLIDzSPohvcd3XeO4OE8qbv+qYwgxE1DJx7+i/kusmgVY4eEE5jzbsAVvkgN7rffLALTiOK4SvWSuTisj/yoL+TJv+HnKggIlz09iV2IF0WQDNq0m+EIXwFJ0uPbxUTy63V8mRjlJYGYKXX5SoqqJZnbNJFgSboonf9Isg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=uL7xTBbnUiX0MMO7zsFkbWrcazRT7TxvtdhHgLy+WVQ=;
- b=5NvzzSXay2+RDBmtQQsUY8YtB8XVU4Lk3m22RwOlDXdKiHPq1WnRT8poDOZ+vHgCNT5wd9+SILqF5pICS0x2daevmCXm8b41mn7pIK7QY9v5S91vZLArR0MswLDA2qUt//C/Pp5ikZjo+V9sjRgG2w4YwpMRlBBoPU805tVgfoY=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
- by DS8PR12MB701141.namprd12.prod.outlook.com (2603:10b6:8:447::9)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
- 2026 10:29:26 +0000
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c%3]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
- 10:29:24 +0000
-Message-ID: <c9fbf0f7-bc4b-44ed-a1dd-093f43bf1f70@amd.com>
-Date: Fri, 4 Dec 2026 11:29:13 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 03/24] dma-buf: Add the SGT DMA mapping type
-To: Matthew Brost <matthew.brost@intel.com>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>, Alistair Popple <apopple@nvidia.com>,
- Dave Airlie <airlied@gmail.com>, Sumit Semwal <sumit.semwal@linaro.org>,
- =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
- Simona Vetter <simona.vetter@ffwll.ch>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>,
- Dongwon Kim <dongwon.kim@intel.com>, Kevin Tian <kevin.tian@intel.com>,
- Xu Yilun <yilun.xu@linux.intel.com>,
- Karl Mehltretter <kmehltretter@gmail.com>,
- Baolu Lu <baolu.lu@linux.intel.com>, Felix Kuehling
- <felix.kuehling@amd.com>, Alex Deucher <alexander.deucher@amd.com>,
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
- linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
- linux-rdma@vger.kernel.org, iommu@lists.linux.dev,
- Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
- Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
- linux-nvme@lists.infradead.org, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- Mina Almasry <almasrymina@google.com>, netdev@vger.kernel.org,
- Alexey Kardashevskiy <aik@amd.com>, zhipingz@meta.com, treding@nvidia.com,
- jhubbard@nvidia.com, chaitanyak@nvidia.com, Leon Romanovsky <leon@kernel.org>
-References: <aw5yDFk2u_bzMZD8@nvdebian.thelocal>
- <20f5fb10-b71a-40f9-bbb2-f99b4002bf08@amd.com>
- <aw6MunWRlt-_MIke@nvdebian.thelocal>
- <53a32383-4cf6-42ac-bbd5-476e69a3be5f@amd.com>
- <CAPM=9txYvRT=bdSk5D56W9Wu5+UnfcGz-8Msj+wOns-XNXw1Ww@mail.gmail.com>
- <20261202013043.GC351887@ziepe.ca>
- <CAPM=9tzBhoM0cdGVZ-d1T8Dgxtmh6K-zXGLqz9JcswXtQ66EDQ@mail.gmail.com>
- <aw-FM7FiJvl3R0El@nvdebian.thelocal> <20261202132810.GE351887@ziepe.ca>
- <bc502015-2ed3-4093-b52f-d16973cd53fa@amd.com>
- <axKDZhWtBYRzXJ1P@gsse-cloud1.jf.intel.com>
-Content-Language: en-US
-From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-In-Reply-To: <axKDZhWtBYRzXJ1P@gsse-cloud1.jf.intel.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: YT1PR01CA0154.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:2f::33) To PH7PR12MB5685.namprd12.prod.outlook.com
- (2603:10b6:510:13c::22)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 06E93112E22;
+	Fri,  4 Dec 2026 10:37:14 +0000 (UTC)
+Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D3A1A10E743;
+ Fri,  4 Dec 2026 10:37:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com; 
+ s=20170329;
+ h=Content-Transfer-Encoding:Content-Type:Message-ID:Subject:Cc:To
+ :From:Date:MIME-Version:From:Reply-To;
+ bh=H4YV6FlcSUhH2g+nPGcWbwHbVItGo6Z4WAUibrC2UQ8=; t=1796380627; x=2111740627; 
+ b=mJtuyYUkN16MQmSOwl3YzUQE7Rbng0uRENxm/qp0WBwMBQqSI8EH092WH/YYwh0/H0fWEh0X0LL
+ Cz0bAP+/AowoQEEyqB20So/aM552e13dz7jQbwZpVu62j5HsQOUmsf3bkrLJimRxmjvp+sRJatD0U
+ yqf5xqWbr+cgkCByF5XAkNrxNUiq5MFYQJfHVp6dERhpptieT8SIH9VLuqyfjeYbqjCLX10KneJQD
+ DnNkqenXOhstrTBSBhYUdS+HG/unLFQJTtnGYx30XWTd7RkWOvDz/kF2VsPCDkiezOPzqvhMfUttc
+ r6SzixtGQMibWe6zqnqxdDopgldbR3DKHbOw==;
+Received: from maestria.local.igalia.com ([192.168.10.14] helo=mail.igalia.com)
+ by fanzine2.igalia.com with esmtps 
+ (Cipher TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
+ (envelope-from <mwen@igalia.com>) id 1xZQep-000000021Eb-0VGU;
+ Fri, 04 Dec 2026 11:36:51 +0100
+Received: from webmail.service.igalia.com ([192.168.21.45])
+ by mail.igalia.com with esmtp (Exim) id 1xZQeo-00000008Ox3-0eaB;
+ Fri, 04 Dec 2026 11:36:50 +0100
+Received: from [127.0.0.1] (helo=webmail.igalia.com)
+ by webmail.service.igalia.com with esmtp (Exim 4.98.2)
+ (envelope-from <mwen@igalia.com>) id 1xZQen-000000016hx-2f5h;
+ Fri, 04 Dec 2026 11:36:49 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|DS8PR12MB701141:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5f257473-f8c7-400e-10c7-08df51f1772f
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|366016|1800799024|376014|7416014|22082099003|18002099003|10067099003|56012099006|261022105027099003|261028144727099003|261026121527099003|261102123227099003|261021135927099003|261021121427099003|261102130727099003|261026140227099003|4143699003|11063799006;
-X-Microsoft-Antispam-Message-Info: IAn6kHDOMIaGOILgy3/Ir+Y4G3bsK/ED0El0t4+zO1iVxKkDjkIjHl+9hRbjW5yWXMZuX8MeWYpk/elU5L5h+R7tuuyhZGthfeB5KwNKe6Bht8QAPHYd6o5eUD2yN0L7gb9YJUV1LIbfo6XU1md6H8E67Ido/DkMArBtJ+F0UXyH8J6eKP8RttDcuL21nbbghNABFxH6OG/YIcfTYISlU1BTb+TaEw5WFnohJVMxvqTu2LDw8knEERnPeiJr6zYTBXpsx2NNIQroUMaBxaaVvnDoEyRIHfULQSYcVNfv7sBDbMb89rjiHLwqMNZxLf19finNe9E5MiyRHbsYQxwe5zduXTry1rZG28nWuaA26AoToK3xhf8LClrZpWEbDLKivU5Dc3fFr+Q7lPQmPnWN0GHsis0eVjcS5YJTNHPFigzh5m3HGfNWS7DSqNDqWdBvwF6w9dTYfFv9DDTN/EFG5udt0vVDvseciq7qkGnVqzSgyS0NMSP2PKMV0Gk7i5eLNkHmZ5jimN/NBEQAzkzoNs17+t1sj/RuhMpJVn6TgtR8VmNb2Hqt6S1d6bkerm7F03BHdjleQRUaa5i7hC8N+a8DY2bz+1L92Pyzjdkuj/cz1AwKaA7RYoOnZKunlGVnAM9ofrEPGpkwTbrBcyRbWEHAbr1ZMyzmarBcOk9TGOA=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:PH7PR12MB5685.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(7416014)(22082099003)(18002099003)(10067099003)(56012099006)(261022105027099003)(261028144727099003)(261026121527099003)(261102123227099003)(261021135927099003)(261021121427099003)(261102130727099003)(261026140227099003)(4143699003)(11063799006);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?N2FSdzdIcjJaOHhZZEhRdXV3eHdOVCtDUFNsWVpXY1g1K3RubFZHTXNuRFNE?=
- =?utf-8?B?OUtIZ3hOS1ZHYmp6M203cVE1RzdpRElGaHRCZnhIREdoR2ljalpWSFowV0hF?=
- =?utf-8?B?bDBFV3JSRk9TUEIvRFp0TCs0b05pYzg4SzBRc0oxNWRKMllQT0lLUDRxR2JQ?=
- =?utf-8?B?VVdnSTlPRTEvbFQrRzNXYldVd1RNbVM2VTlHV1B5aTROWGVnTXZJS1RJSTZG?=
- =?utf-8?B?VHBMM2FUOGVXckRvQjF6YUd4Y0tCN01FOFBIVHJEeXJLb0dnNTBzY1E5SlRY?=
- =?utf-8?B?dHAzQ1ZDVC9NM1dVekJnSHJpZXZ0S0R2dWRmaGlkMmg5eVQzWE1CUlUvS3Ix?=
- =?utf-8?B?aEQ5Q2o4Tk9HWUVCcTF0L1FSU3hwQVBBN0hGNi90RG9RS3MvVzNkQTJiOFFG?=
- =?utf-8?B?Zk9YS1Izdm5VL29pWk5obkFTNTZJam9sNVZPM3pJNHBUTnF5cUkraUZJM2Z5?=
- =?utf-8?B?UGRtRkpmZHphNzhLYlowVTBFRHlPVTVrSnBSNEVZZnlnQWdIZFZNM1pzQ0wz?=
- =?utf-8?B?QVpNbU5sdTcxeDQ1UGJXV3JqbWc5NGk3bG95STRDOXYySlJtdVdyVUllNzBm?=
- =?utf-8?B?Vk9mNmFZZ214TGdIdGdyV3l5bUE0eGJZQ1Vlc0k2bHYxQU5od1gwM0lpb01v?=
- =?utf-8?B?SkpqUG5MMDIwVEdnZ3B3Y1VEZHVuYnNyNFhpQnlsekowb2tCRFNqcERBN0pr?=
- =?utf-8?B?S3BXTERtTEZScURPdGc0OGdWWDZKSHAwV29sWVRoTG9WY2VwY0VpRmExbVZK?=
- =?utf-8?B?NW5ReEF1cU9GK2k5eitjNGpvM242eSsyOHB3cXk3RHU2Uk9rRWhWRmhKenhn?=
- =?utf-8?B?KzI0TDFVNWNvQVRzcHJVN1FocTRSMkxzaEQ4K0Y1ZjZSdnEwZmRaeEptS2Vz?=
- =?utf-8?B?TmJUTUNDT0tFRDlOc2xESVl6MGg5YVFFVzByeXVOd0dCbmVtZ3prU3IzTVRk?=
- =?utf-8?B?M3NDWm9uU2krTWJqMk1wNVZrOVl5eHdXbmw0cytSSFVUd3ZGRm9HSmlWZm1v?=
- =?utf-8?B?UVMrSTM3UVgvSnNoMjhiTkNaS3pMWk13MnNJbkpGeWNEd2FlVzJMOERmcjl6?=
- =?utf-8?B?anZHZzhUejZVZ3hPaDMyeDBaekZRZmZTdGdCRzNlMThMU1lNL0ozYmtYNDgw?=
- =?utf-8?B?WVVGbGR2bm9SNlgxa1JYY3NGcGpUQUYrVkp6aWJTSGt3T3JJZWVBWm1vSkN2?=
- =?utf-8?B?V1VWMUNxeGxqQ1BuVlY5WU4rcE9LbEY5ZnFKSWtMSlJtU1VaK3VLeEp5SUNl?=
- =?utf-8?B?c2cwNWhvaElZTmtTcTh6UEpTNnVpN2tUMk1ZakpkYkZKOGFvanNlRWNVYTVl?=
- =?utf-8?B?TlR3QUEydHNCaStEKzh6ZFc0OERrQkVFekd3emRCWHA4anU0RjFkSWtwMk52?=
- =?utf-8?B?emliSEx3WWxwdHdtWnRYcW8xbG1qYU5CbmNkYS95b3ZOc25TemFhZVg5QlJW?=
- =?utf-8?B?VHdDZjhaRVpIclIxdncrWDlSSWQ0Sk9wKzlvT0xRV2dzVmwxMzczeXRHTC91?=
- =?utf-8?B?ZTBLVFYwRUkzZDl2L3FjVnJUaXZqK1BnMmp4U2Nmc2FiVGo5NEIzRjdIQm1F?=
- =?utf-8?B?NGpjdFRMRStJSlIyZTJaN3ErQWVQK283VXNMdllPU3g0N2h5dzNzMC9kZ2Rt?=
- =?utf-8?B?cFBlMmJZaUxLNWpTcUhtSWp2NEd3Rk04T0sxdXlYeWhncmJ2RzUralR6dDRV?=
- =?utf-8?B?ZWJUb3JvQVFqSnlqOUZzdk9ucURCUC91M3M3RDB6U3JsZjFTaW45VzJKekJ1?=
- =?utf-8?B?TEhuWkNwb2JiWHBjZEJVbzJzQllOeTRNTm4xeDZKck1Rb3JlYkJaMlMxcWxN?=
- =?utf-8?B?NnE4UHQrVE1iOEpIN3pvcUU0aGJJdThVYUU3dk9maHdtbHgyN1k2M3NXaUFD?=
- =?utf-8?B?T2lUM3l3dEd0Um5idVRXWHlCR2NuT1hTZTlMTWRhRGREd1E3UDZqTVpDZElt?=
- =?utf-8?B?SlZyemxpWmZFK2ZNa1lqOGlCS0lkWWV6aGRVU1pvNDRsT0szcmpkd3d3dENj?=
- =?utf-8?B?TmFzVExYbW9mblUyQ2dVWEs5ZXBPejRXeXAxWWRKSVlQekk4M2ExSU91YVRO?=
- =?utf-8?B?bUdadkhzcE12Nm8xTjBJWm1yRFROVFhOY055dlYvTnE1VlNObnduU2EzZEhx?=
- =?utf-8?B?QnpFYW9MeGJKQUROUjdyK1NkcFJwNmtyWHRubS96Z09vVmVNcExOZXF0U2pY?=
- =?utf-8?B?c09mTVZOMjMzTGtjSHF5TXYrWit0U0NLY2lSSlJNZ0V3NGRKVFRWMndlOXZC?=
- =?utf-8?B?bkgrdlNPc21TeVZwNXF0cE41QWVjNGVaYW4reVlsTXdERENPSmlvQUxkYzlN?=
- =?utf-8?B?NG5aWHVHMFNlYXF5dW5waDhPcnlITlljUGJPb2piYTRJQ2kvRWQvdz09?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5f257473-f8c7-400e-10c7-08df51f1772f
-X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 10:29:24.3802 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: G3PCZ44wxCnwwsXEKHZRZ8nvUHN1Zm2Gijs1PIgNHqrmLolhVJEahg9LRKdkYvOI
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS8PR12MB701141
+Date: Fri, 04 Dec 2026 09:36:49 -0100
+From: Melissa Wen <mwen@igalia.com>
+To: airlied@gmail.com, alexander.deucher@amd.com, alex.hung@amd.com,
+ aurabindo.pillai@amd.com, christian.koenig@amd.com, contact@emersion.fr,
+ daniels@collabora.com, harry.wentland@amd.com,
+ maarten.lankhorst@linux.intel.com, mripard@kernel.org, mwen@igalia.com,
+ sebastian.wick@redhat.com, simona@ffwll.ch, siqueira@igalia.com,
+ sunpeng.li@amd.com, tzimmermann@suse.de
+Cc: Uma Shankar <uma.shankar@intel.com>, Chaitanya Kumar Borah
+ <chaitanya.kumar.borah@intel.com>, Xaver Hugl <xaver.hugl@gmail.com>, Pekka
+ Paalanen <pekka.paalanen@collabora.com>, Matthew Schwartz
+ <matthew.schwartz@linux.dev>, amd-gfx@lists.freedesktop.org,
+ kernel-dev@igalia.com, Rob Clark <robin.clark@oss.qualcomm.com>, Dmitry
+ Baryshkov <lumag@kernel.org>, Sean Paul <sean@poorly.run>, Marijn Suijten
+ <marijn.suijten@somainline.org>, linux-arm-msm@vger.kernel.org,
+ freedreno@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
+ intel-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ louis.chauvet@bootlin.com, John Harrison <John.Harrison@igalia.com>
+Subject: Re: [PATCH v5 00/15] drm/atomic: only add states of active or
+ transient active colorops
+In-Reply-To: <20261111160814.21326-1-mwen@igalia.com>
+References: <20261111160814.21326-1-mwen@igalia.com>
+Message-ID: <c99002d616add3aeadfe7dc1cece43fe@igalia.com>
+X-Sender: mwen@igalia.com
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Spam-Score: -48
+X-Spam-Bar: ----
+X-Rspamd-Score: -3.0
+X-Rspamd-Action: no action
+X-Rspamd-Bar: ---
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -157,80 +77,144 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-7.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Harry, Chaitanya, or anyone else,
 
+Any chance you guys can take a look at this series?
+There are some patches still missing acks.
 
-On 12/4/26 10:09, Matthew Brost wrote:
-> On Wed, Dec 02, 2026 at 02:47:54PM +0100, Christian König wrote:
->> On 12/2/26 14:28, Jason Gunthorpe wrote:
->>> On Wed, Dec 02, 2026 at 02:54:07PM +1100, Alistair Popple wrote:
->>>
->>>> So what I'm hearing is that the exporter should be unmapping as a defense
->>>> against bad importers. I can definitely understand why that might be useful,
->>>> especially as some kind of debug thing, but I don't think we should be basing
->>>> the whole API design around the concept we can't trust importer to implement the
->>>> contract correctly. Especially as that defense might not actually exist in a lot
->>>> of cases anyway (eg. IOMMU disabled), in which case you have no choice but to
->>>> trust the importer got things right.
->>>
->>> +1
->>>
->>>> I also sense there might be a deeper belief that the mapping of a resource
->>>> (ie. the IOVA) is something owned by the resource rather than the user of that
->>>> resource. 
->>>
->>> Well, this would be wrong. The IOVA is owned by the DMA API, the DMA
->>> API is owned by its bound driver. In the kernel it is *never* owned by
->>> the memory object being mapped by it.
->>
->> Yeah I think that pretty much nailed the disagreement.
->>
->> IOMMU was invented in the first place because both HW as well as it's SW driver is not trustworthy.
->>
->> So for system memory the IOVA should be owned by the core memory management and not the SW driver who wants to use it.
->>
->> The same is true for P2P mappings where the exporter who provides the backing store should handle the lifetime of the IOVA for an importer.
->>
->> Letting the importer manage the lifetime is like putting the fox in charge of the henhouse and IOMMU pretty much looses its purpose.
->>
+Thanks in advance,
+
+Melissa
+
+On 11-11-2026 15:05, Melissa Wen wrote:
+> This series is a follow-up of what was discussed in [1] and on #wayland
+> IRC channel regarding policy and userspace expectations on changes in
+> colorop properties and the current status of the color pipeline in which
+> the colorop is part of. In short, we agreed that userspace can change
+> properties of colorops that are currently part of an active color
+> pipeline or when the pipeline is switching status in the same commit.
+> However, userspace cannot change colorop properties of inactive color
+> pipeline in the expactation that it will be activated at some point in
+> the future.
 > 
-> Yes, but that isn't how it works when exporting hands off a physical
-> address. For example, this is how scale-up fabrics operate unless you
-> want translation on fabric ingress, a TLB miss, and network
-> backpressure, none of which is desirable.
+> Userspace also expects persistence of color pipeline already set, even
+> if it becomes inactive for a while, when activated, colorop settings
+> previouly set should be preserved.
 > 
-> In the case of a physical address, the exporter literally cannot revoke
-> it unless the importer behaves according to our cross-driver contract.
+> This series uncovered some bugs on IGT tests that were already fixed [2]
+> and applied. The bad merge conflict resolution mentioned in the previous
+> version [v3] is already resolved. On the other hand, when rebasing this
+> series on drm-misc, other issues on AMD KUnit tests appeared due to the
+> introduction of the new FIXED_MATRIX colorop type. As a result, the
+> first two new patches address them.
 > 
-> Given that, I'm really unsure what this entire thread has devolved
-> into - I don't have solution but I will say: 
+> I also tried to address some Sashiko's complaints on pre-existent issues
+> that affects the stability of this series, but not all since I want to
+> keep a healthy scope for reviews. Now some AMD fixes in this series are
+> attached to the DRM changes, so better apply the whole serie in a single
+> branch and hope that this doesn't get deleted in the event of a merge
+> conflict.
 > 
-> The repeated "I'll nack this" responses, are beyond disappointing and,
-> in my opinion, not how a reasonable maintainer should behave.
-
-Yeah, I have to admit that I have a communication problem when working purely with mails and this is not the first occasion.
-
-In the meantime we had a call with a couple of people and that helped quite a bit to exchange the different views.
-
-I mean mails are great to let everybody participate in a discussion even across multiple times zones, but they are sometimes just not direct enough.
-
-I'm going to keep that in mind and will try to improve here.
-
-Thanks for the feedback,
-Christian.
-
+> [v1] https://lore.kernel.org/dri-devel/20260526142940.504911-1-mwen@igalia.com/
+> Changes:
+> - define a macro to walk in the color pipeline (Alex H.)
+> - fix checkpatch warning (Alex H.)
 > 
-> Matt
+> [v2] https://lore.kernel.org/dri-devel/20260604180457.1110110-1-mwen@igalia.com/
+> Changes:
+> - [Drop] drm/atomic: duplicate state of all colorops
+>   If inactive colorops state are duplicated on resume, the commit will be
+>   rejected. 
+> - [New] Four new patches to make AMD driver match the policy of colorop
+>   updates only for colorops in active color pipelines plus individual
+>   colorop updates. It also tries to untangle COLOR_PIPELINE = Bypass from
+>   colorop BYPASS prop = true. I think patches 3-5 can be cherry-picked and
+>   applied if it looks correct for AMD, I just included them here for
+>   context (for example, Sashiko reported an issue in the previous version
+>   of this series).
 > 
->> Christian.
->>
->>>
->>> Jason
->>
-
+> [v3] https://lore.kernel.org/dri-devel/20260609121230.1358786-1-mwen@igalia.com/
+> Changes:
+> - make drm_atomic_add_affected_colorops static and move to
+>   drm_atomic_helper.c (John H.)
+> - skip check when just duplicating state for suspend/resume persistence.
+> - [re-add] drm/atomic: duplicate state of all colorops to preserve all
+>   colorop status in a suspend/resume
+> - rewite commit message and better explain what's considered an active
+>   colorop (John H.)
+> - [new] drm/atomic: check if an active colorop has a blob if its type
+>   requires one
+> - drop the ternary and add just a warn_on since both current callers
+>   iterate planes already in the atomic state in AMD's active pipeline
+>   check (John H.)
+> - explain the reason to use commited colorop in AMD's active pipeline
+>   check (John H.)
+> - [new] drm/amd/display: don't ignore failure on blend colorop setup
+> - [new] drm/amd/display: distinguish colorop setup error from no colorop support
+> 
+> [v4] https://lore.kernel.org/dri-devel/20260811171011.184964-1-mwen@igalia.com/
+> Changes:
+> - Fixes for Kunit tests related to FIXED_MATRIX type
+>   - [new] drm/amd/display: Update colorop pipeline tests for new fixed matrix op
+>   - [new] drm/amd/display: add missing FIXED_MATRIX colorop to AMD KUnit tests
+> - Fixes for KUnit tests with the new policy in place:
+>   - [new] drm/amd/display: add plane to commit on KUnit cursor mode tests
+> - post-pone making drm_atomic_add_affected_colorops static to a point in this
+>   series in which this is not needed by AMD anymore (Harry):
+>   - In drm/amd/display: allow individual colorop change, drop the
+>     drm_atomic_add_affected_colorops() call from dm_update_plane_state(),
+>     since the colorop helpers now fall back to the committed state
+>   - [new] drm/atomic: make drm_atomic_add_affected_colorops() static
+> - check colorop type when allowing individual changes (Harry)
+> - update __set_dm_plane_colorop_fixed_matrix to get the commited state if no
+>   new state as for other colorop individual changes (Harry)
+> - update KUnit tests accordingly (Harry)
+> - [moved] drm/amd/display: only check colorops of an active color pipeline
+> 
+> [1] https://lore.kernel.org/dri-devel/20260519211111.228303-1-mwen@igalia.com/
+> [2] https://lore.kernel.org/igt-dev/20261021151929.62529-1-mwen@igalia.com/
+> 
+> Best Regards,
+> 
+> Melissa
+> 
+> John Harrison (1):
+>   drm/amd/display: Update colorop pipeline tests for new fixed matrix op
+> 
+> Melissa Wen (14):
+>   drm/amd/display: add missing FIXED_MATRIX colorop to AMD KUnit tests
+>   drm/atomic: only add states of active or transient active colorops
+>   drm/amd/display: add plane to commit on KUnit cursor mode tests
+>   drm/amd/display: only check colorops of an active color pipeline
+>   drm/atomic: reject colorop update from inactive color pipeline
+>   drm/atomic: duplicate state of all colorops
+>   drm/atomic: check if an active colorop has a blob if its type requires
+>     one
+>   drm/amd/display: truly bypass plane colorop 3x4 matrix and hdr mult
+>   drm/amd/display: make shaper bypass mode cleaner
+>   drm/amd/display: make blnd bypass mode clearer
+>   drm/amd/display: don't ignore failure on blend colorop setup
+>   drm/amd/display: allow individual colorop changes
+>   drm/atomic: make drm_atomic_add_affected_colorops() static
+>   drm/amd/display: distinguish colorop setup error from no colorop
+>     support
+> 
+>  .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c |  13 -
+>  .../amd/display/amdgpu_dm/amdgpu_dm_color.c   | 236 ++++++++----------
+>  .../amd/display/amdgpu_dm/amdgpu_dm_cursor.c  |  26 +-
+>  .../amdgpu_dm/tests/amdgpu_dm_color_test.c    | 118 +++++----
+>  .../amdgpu_dm/tests/amdgpu_dm_colorop_test.c  |   4 +
+>  .../amdgpu_dm/tests/amdgpu_dm_cursor_test.c   |  49 ++++
+>  drivers/gpu/drm/drm_atomic.c                  | 199 +++++++++++----
+>  drivers/gpu/drm/drm_atomic_helper.c           |  59 ++++-
+>  drivers/gpu/drm/drm_colorop.c                 |   5 +-
+>  include/drm/drm_atomic.h                      |   4 -
+>  include/drm/drm_colorop.h                     |   9 +-
+>  11 files changed, 456 insertions(+), 266 deletions(-)
