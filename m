@@ -2,127 +2,124 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABBE0606A681
-	for <amd-gfx@archiver.kernel.org>; Fri,  4 Dec 2026 18:59:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EDD8606A68A
+	for <amd-gfx@archiver.kernel.org>; Fri,  4 Dec 2026 19:02:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=iBc0x9m2
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=jUBFnKOb
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4D21310E404;
-	Fri,  4 Dec 2026 18:59:20 +0000 (UTC)
-Received: from MW6PR02CU001.outbound.protection.outlook.com
- (mail-westus2azon11012027.outbound.protection.outlook.com [52.101.48.27])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 46D6510E24C;
- Fri,  4 Dec 2026 18:59:13 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0A27D10EC68;
+	Fri,  4 Dec 2026 19:02:13 +0000 (UTC)
+Received: from BYAPR05CU005.outbound.protection.outlook.com
+ (mail-westusazon11010049.outbound.protection.outlook.com [52.101.85.49])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 28A3710EC48;
+ Fri,  4 Dec 2026 19:02:07 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=BHGAaUk4zujB9WCvqNXVK5GNo1826WD5s0Tq9bMX6NMC8B3IBT8DRE/Yg3OxE8TIaafcotbS5rEGVa8NlGe/p75HCwyqoDjG9ML+rGpSSwBH/aTwje13DP6oc3kMEFb5+Acpf7CpERWJ5lIWZSThaT24A4x1HYyeBjL1kNjSINzxhHrEEA7e1pVBxXcw2U6QN895iK9AXMQLtT/w1TKuj2e/6xFlI7/VT/kGNStuIBI8ekpE36VOFpcPrk0L9wJ7to9rxI8cBCxppnO2vwkIpKDhfY3dLpalUKZp3Pc1LYZw1D8ucGbtVduT6Irs3u8zdPdpw6sGPcPx4FGaa6+6iw==
+ b=gQrdEVq0Yoc8hfneZfz2f3ujgxc5rXDSLPZg2tW5gKKMz1RLX9tgrcRwmi4IxPekh49VGIwKf0OA1sr6LSVZPR6V1hQjgI0dhMXia0XQtXzYSr2p+yHWp0rwdjyyRlvGaowI5XJqOvWwu7P5yh1o1llOXyBCdJpQT5kHaakuUFC3b7wswmC15Pbw0xhaqwkwHOGSkBnfn/VfpMgwfrWJ1qr4eAV3EcXK8sxtQtb0CVYrUMAGhq6MPig8z6YSjSHYUCCre5rI1/ybj+2mb0CbBl9bwAVXB6tkon0q+TNOu7tpQit4i8h10qJRrnXou93Y4gNIUx1qhcYCIh8aJ8sevw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=M2fSvLpJIZNg213CIRnnZEJLREkMdE1+SWIKZpjUKD4=;
- b=opwTLaGsewNIEphcSySeEOt782vK0dUtnR2hvwQeJBrMVTYl34ovthTkYYYmOKgOwgmLaCV9tgU/qiQrP13ms67DlClWY/JV1lB2P+mK4Sv4/aCYz2BSaKxIKrJk0NC1Yi8eVIwIzHawtpgxBezcicu5U7sFPRnj/KVCLhrrHQ2uQysIloNq9OQDNu0R3uulYBIiP/MH45iH1MhVLSio3yRnN7iPT++4dLpR8Zd06TsTBf2nObS9JhBB/ZcexhUQsDHJLim+hHAroNhR/dc5vXE4gzO5IuoznrD9UG2XyNqG+fl6FuoyM0kzVVUzqcQhPmSCezuhMTGOrJAYdqwLIQ==
+ bh=gNX0JgPnJ4uHnlxoAxNiylF+ddEj29la3+f59h69QH8=;
+ b=da/EnfmvSOV9qO6cUqxKzTx++aaWbx6pz4VTdnq8x9GRcv4RmZqO05MUbs0I0JDXQMqANINGilxlTyC+ikXjBIjTd61BLZNc/gbQZmsf+dT36QpmmIMejJeMRsBjTrC8GCagKkKFnWHev87m4IO1fyUsAhKP97AXgAIIaZYRfCh5SKktFlcE/tEenx6bgDd3ZNs0BnYQRNalYn0TDk1wGxbbg7s65s/rJNS+ouSj6cXCDVSYADYSQV1l9JqmxsdlPgwGosA0wOEQh11BiHqlKuPRNu76JY84Ufb6xCqZ1c0s4igr8F9crxfnNqb5XOrcoaqroE1vMmQKYfSJElxBeA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
  header.d=amd.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=M2fSvLpJIZNg213CIRnnZEJLREkMdE1+SWIKZpjUKD4=;
- b=iBc0x9m2w1iqHh7LqGUul5NDvAMnBEdUzGPvym3Tfmr73bIw1RLRP3nDyPS5JjJ7b1Nr9XTR2JrvuOnd0mONfgFHY1qzwQDRYHlF7EWgpUGOC8sIhe/SuNx2U2px9AYmmsS6eDbo6XtnWhBzIjFN3ocSJ1EOz8sXZq9ro+xoBWw=
+ bh=gNX0JgPnJ4uHnlxoAxNiylF+ddEj29la3+f59h69QH8=;
+ b=jUBFnKOb9dwoNI50Mwa3C7StvWWV4M2QCz6CQnBvQYWKhAYNMZYmd0CK5AdoDAAqkE+yvFpQQ1sDBo/9dsFPNOdkS0HtttjJ+fgoiKwzzNSjllKGk6JtWT8HDHNs8/j9gwFVoAy/bTdmxDqPzRcdy8P9JeU2yWLbKi6EmUUXahE=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=amd.com;
 Received: from CC6PR12MB857392.namprd12.prod.outlook.com
- (2603:10b6:170:204::17) by SJ0PR12MB6808.namprd12.prod.outlook.com
- (2603:10b6:a03:47a::10) with Microsoft SMTP Server (version=TLS1_2,
+ (2603:10b6:170:204::17) by LV8PR12MB9269.namprd12.prod.outlook.com
+ (2603:10b6:408:1fe::21) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Fri, 4 Dec
- 2026 18:59:09 +0000
+ 2026 19:00:50 +0000
 Received: from CC6PR12MB857392.namprd12.prod.outlook.com
  ([fe80::9e09:3754:6864:b256]) by CC6PR12MB857392.namprd12.prod.outlook.com
  ([fe80::9e09:3754:6864:b256%5]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
- 18:59:09 +0000
-Message-ID: <775d5ddc-a797-4963-a40e-4a52374766dd@amd.com>
-Date: Fri, 4 Dec 2026 13:59:07 -0500
+ 19:00:50 +0000
+Message-ID: <e9f6c298-fa74-4829-8554-a248e5fe77b1@amd.com>
+Date: Fri, 4 Dec 2026 14:00:48 -0500
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/amd/display: Fix spelling mistake "pre-definied" ->
- "pre-defined"
-To: TAKANO Mitsuhiro <takano32@gmail.com>, amd-gfx@lists.freedesktop.org,
- Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
- Alex Deucher <alexander.deucher@amd.com>
-Cc: Rodrigo Siqueira <siqueira@igalia.com>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-References: <20261121052444.1797470-1-takano32@gmail.com>
+Subject: Re: [PATCH] drm/amd/display: Fix three kernel-doc warnings in dc.h
+To: TAKANO Mitsuhiro <takano32@gmail.com>,
+ Harry Wentland <harry.wentland@amd.com>, amd-gfx@lists.freedesktop.org
+Cc: Leo Li <sunpeng.li@amd.com>, Rodrigo Siqueira <siqueira@igalia.com>,
+ Alex Deucher <alexander.deucher@amd.com>, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
+References: <20261125193813.2444470-1-takano32@gmail.com>
 Content-Language: en-US
 From: George Zhang <george.zhang@amd.com>
-In-Reply-To: <20261121052444.1797470-1-takano32@gmail.com>
+In-Reply-To: <20261125193813.2444470-1-takano32@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: YT4P288CA0094.CANP288.PROD.OUTLOOK.COM
- (2603:10b6:b01:d0::22) To CC6PR12MB857392.namprd12.prod.outlook.com
+X-ClientProxiedBy: YQZPR01CA0038.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:c01:86::9) To CC6PR12MB857392.namprd12.prod.outlook.com
  (2603:10b6:170:204::17)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CC6PR12MB857392:EE_|SJ0PR12MB6808:EE_
-X-MS-Office365-Filtering-Correlation-Id: 3ecd3358-05e5-4b33-20e5-08df5238ad32
+X-MS-TrafficTypeDiagnostic: CC6PR12MB857392:EE_|LV8PR12MB9269:EE_
+X-MS-Office365-Filtering-Correlation-Id: f3b48a07-c75f-4eb0-49e0-08df5238e9aa
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|1800799024|376014|366016|23010399003|11063799006|261009223027099003|18002099003|22082099003|3023799007|261021121427099003|10067099003|56012099006|261102123227099003|261021123027099003|261028144727099003|261022105027099003|261026121527099003|261026140227099003;
-X-Microsoft-Antispam-Message-Info: uw7i6aX2v+5xq9q228GFMhaE+C0GsI/n+fRmPl7JW8AAqxgeC45Y8d7ngJNqzzphDSLcnQiHUx3Z+GD69KkncPshJnW9wZ/TBAT+zi2/hvoH3lmhXdaC/nvmEtJRrY13EVPWdr3T5UmxpzcISJJKQkJo8tKi7cqLwrPXxymlozAPl8lBajjNxt5UuAWzX5Pl51FFo4OY2m1KcvZ0Tu0k+3jjPf/nec5Gku+G5z3ryZuMhnhhidlNAMuCtY4Pt3r3H8n0iHGcsq+8B0c9X4ghtTZlC0fOXs2zlTq7mlAlnuh45n5qUXOfyo/L1aIEI4avhavAVFPAZRCRSawUCvLnwb7l1LIR+cYqiK5wsNPjBh1q2t6qEdGdBiR4nOKj3c6WgRDCcda4sWJkPjWVs51g2goatjhYQcjvkZc+FW4l4zuIFWSg1qYZMrDT+sMh10zuZ3CjtaR38nksrJb7GqkpVgi9ox340rXkocFCHtjIVDsUEe5zTmeP+pr7sODfgslHo6jjd/c0SFrSI6Hji4luB1Foa9/IhxygWDvFHA4wZYpZ9AVwGjahtw5iGiTUZCXzOjbIRieM4088Nrp31Rw/xmBY/GaH9cR+RC0216XwyUhzlzwy2o/MjbYW2uEnmMy+ihJqv4Z10gquKSyJE1sqqcs7lUgbv4lHCVY8fICxs98=
+ ARA:13230040|23010399003|366016|376014|1800799024|11063799006|18002099003|5023799004|261009223027099003|3023799007|22082099003|56012099006|10067099003|261022075727099003|261028144727099003|261102123227099003|261026140227099003|261021123027099003|261022105027099003|261021121427099003|261026121527099003;
+X-Microsoft-Antispam-Message-Info: iMV4b2/tVZcEpCFh7w1VWYTmq6NmCuaPXJbLg+do/TbT8dt2QQg8fOvhDE3LOZl6lbdJQYmVj2k/Qb/aps60Z6Rik5haSk1ZoaIy+lUiHxlqREMYDMxENvB90M/WsumxmBhWLRurSWqjT8yWq5Cw2sR5bUHEfh/j7vRLlv5PL1JEAZVkRytu+usahWMF4JybgZaOm2yMLgRFY0StaRyzhBj+WY18aXHvZ3ntWTdS/hHp3mcJPGyjr3QE8MomcKcs0drr8YIIduuMCjz4wlYgTl7rNMIfSnh6Dfols/LgfhNkA++YliUNX2ahZzgaGIojYAZ+oFjkYQFvFcxOV11fPKO8eNPIjMLO+ttFnXVmTWbNnt7EnChWrPn432KZEHfoLvHYzSi5WhTAsY/+6Wht3fvX7qEmzWsPsDXR1nT+rkbvlXAaWnk5v71esRUe8qFnfJ7JacdDFTfRVoJeKNKVETHraURsVx0GN1LFNA93yBfTD99cUQsZv9REhD7SQwIx4irSmb1koaCSC0xLGvCmj1z/MRuurZfqm8kev7p9y9z7GRvuSIYffYnBtfeLTg7s8UGbOgRtKWR0SMnjjDXpGz6rSKhgDurGtZ5It/2Ots/ds4JnAjdtKHU9Jp/a04s8GjYuGREQ1fu183gIqxJhRGqWyza3UPpG7t/1Lw35zMY=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:CC6PR12MB857392.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(1800799024)(376014)(366016)(23010399003)(11063799006)(261009223027099003)(18002099003)(22082099003)(3023799007)(261021121427099003)(10067099003)(56012099006)(261102123227099003)(261021123027099003)(261028144727099003)(261022105027099003)(261026121527099003)(261026140227099003);
+ SFS:(13230040)(23010399003)(366016)(376014)(1800799024)(11063799006)(18002099003)(5023799004)(261009223027099003)(3023799007)(22082099003)(56012099006)(10067099003)(261022075727099003)(261028144727099003)(261102123227099003)(261026140227099003)(261021123027099003)(261022105027099003)(261021121427099003)(261026121527099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?dkxnRVJ4SjJ5cUlSTEg3dUNFSTdMLzIvYVd4L0x2dFpSU3NOU0xYNFJudmw4?=
- =?utf-8?B?T0hHVzJyN05sMDhjZVorc29EVjZQNGlYRXkyYy9ZL0Q1dHViSmhlV3IrcTZv?=
- =?utf-8?B?SVFjbVFId0lOYnpyYWFpK0tDTTREWmQ3djVzdWJ4Z3laeTdqUlN0QWROdEV2?=
- =?utf-8?B?dVNGcWdJOWpNRnFzcnNsVXJ5S2lGRjViVElXcHBoZFlNZkZWeG9MNWVPWjl2?=
- =?utf-8?B?ZlZEbE5kTkRFb0VsRHNYTCtIR0kzY3pjN3RpRWhMazNTT0RFVlhyY1lqTXNB?=
- =?utf-8?B?TWppTDhWa3pEcVJsSFVlTy9NNEdxSEY1QmZaUzd6NXdQT08ySzdRWG5CUG1q?=
- =?utf-8?B?VmJrQjdaL2NoaGJjMndUMEJLZWxzVWlSSW5neUxUWENQR2Vudkg4bEhmTUZ2?=
- =?utf-8?B?TGFRRVpPVGhNRFpLck0rZ2RlTS9Jd20rbWl2OUdDOGI5TGowZW5id1hnMW0v?=
- =?utf-8?B?S1BpMG8zRWdxeFExbUROVklHeGtCUjZ5eWlsOUd5cHRycHBOckttS1l3UlRD?=
- =?utf-8?B?V3Y4ME9UMFgvbzMvYVJQQzlTcGV4VDlJYnJ3RDVQSFdwc290YzNLYzk3elBB?=
- =?utf-8?B?SnA2UWZjbDcwdFRTWmVGai82Tk81aWVOd2xobXNSR3k0MHJGVzdWOFkycDla?=
- =?utf-8?B?c1ZSTnQ3WlZlVjVVOFFnR1krR3diSktJUTdqM0xTcEJUZFhtQzJ6SmxtQWhx?=
- =?utf-8?B?U1Rnb2ZXSHF1UGdaZ1FZZE9aQTJMdXF0TEdVVEhGOVJGQ3NtRGRXR3dmdWgv?=
- =?utf-8?B?WTRzeklUN2M1ZzB3ZitxaEVZcWhaV202RnlDRjBraW9UbnJMcTUzRGFXdDdt?=
- =?utf-8?B?T09McWtISEN1LzBuYWt0NXNFdUhCVC9kdTRTanpUNjZNRVBnek5jWWV5MUsx?=
- =?utf-8?B?Y0xuTTBhT29lUndSN0sySGEraTU1Qm5ISmtmR0plb3FxRVI3NnFFeGNvWXU3?=
- =?utf-8?B?TTd6NTZ5Z1gzbXdsRE5HMkQrbEg5ZjlRUUZBaitpNnNuZFBVbnhQSktQWEhD?=
- =?utf-8?B?Smh2aXJlZkZsMGtKNU02L1pKOFRSckdvd3poVEF0NXNxOXU0ejZTSHJiMW9R?=
- =?utf-8?B?TERBSE1wOCt0cFNHYmV6OE12MGN4dnZIdjZMWmFqNWlnUE1CVWt2MWlGQlNW?=
- =?utf-8?B?amw2Q1NYaGp4QStEUnkvbE5KUzQzdzdxMkxack16TElxc1hRQnJ6WGZEY1gr?=
- =?utf-8?B?OURvdWF3WHUySnpwZ2tzbk8zMDI3N2ZjWkVLdU94eVlkUDAzemhES1NHeTBz?=
- =?utf-8?B?QXZ4dEVibHVMMUxvc1NkNkMzTmt2UGdyR0VWb0h5VXFUK29sMW5JS0U4NU13?=
- =?utf-8?B?OWg1a0FWVVlkWlNNRFBXbWp6MTJNQmZlb3RZdTJPaDlvUGhyejhYMVcxVXBn?=
- =?utf-8?B?WU5BaEVXTGgzLzRYbUtDS29HMWtOVXBETDA3Uk5LUkVVNWdoazdLa05sZlNz?=
- =?utf-8?B?WFRnTFl3cC94d0E3OVBwQVE3Rmc0c3pvTHZ4Qnk4VkRvOWpCL25Uemd6Wmlv?=
- =?utf-8?B?d3hCRHBCcWxPbGtJUkNTd3p1QlhaaXR0KzVQbVRHTWJGdG0xbm1EbTh4WlFQ?=
- =?utf-8?B?elZVdXdzeFFwdUREenhmaEFjRHptNTRLN1pzSnNEN1NtcnlhVTNqNmdlWTNn?=
- =?utf-8?B?SUhlaXJJKzZ0UTEySzU5SEY5amtGUDRXOG5EczErT0hPNHFrL0d6WjdvaTBa?=
- =?utf-8?B?c05IWDNwU05TejhIRVpBTnpoYndzalNEOVdkRytYbStUSGVJdHVkMVNXSU1Y?=
- =?utf-8?B?Q0lqQXgwbXpWbURaRVlXNG5oeVVvdmw5OVhmalZPcXQxeWpzUzBYRTdNUmZK?=
- =?utf-8?B?YjVtTHhRREh0Y3MrWjAvdWM5dy9BWncvSzErRzNTMXBhTW5VUmlMaTl6U3BB?=
- =?utf-8?B?U2N1YllyMXVxamlmdFJFYUFLNnZVa2MzNXZDMDg4c09IenlSbnIxNCtrRWpN?=
- =?utf-8?B?eGRPRXB6ZnMvQkk2Z2txYjh5UGl1L3ZzcU92U2FJdXJUcWZmc1RiKzF6czAr?=
- =?utf-8?B?Y21sWm5hMWIwK245VlBMc0hrbHA5NDhLWlhWWlFYL0x1OE5LdWhDTEJBNWdG?=
- =?utf-8?B?RTFnRGtKMkNUN08vaVYxQ3VFMmNhaHFSUUFTRndNRXo3QWFJcGs1VmVjYXAz?=
- =?utf-8?B?djI4SHhxYmdkd2h1RG0xNGdBcko4M3hPbm5Bd0NpL0wzNFMzYlBUMlM2L0xo?=
- =?utf-8?B?TTF5VlVaK2ZIa0t2RTNKWXdWeThzR1NkUXRRcS8zTWhZWXJYVmQxSUpWL1Yy?=
- =?utf-8?B?Vm15R3ZhbjJWd1JXWGxWdGtEK1F6WVZEZ0lhRFNicU9JYVY1QWtrN1NCZlFp?=
- =?utf-8?B?bGVzdEhYbkxrakpEN0RFWEMwUzB0SE92aVFxZVJXa3p1WmZlNFR3UT09?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?MHV2cGlWMFpxamdXWXR0UUp4bHFJM3hpZmNha3FvM1Jjbm5UaHNjcVpNSGlB?=
+ =?utf-8?B?UGluWUtaZ2RaL0Yzci9SNHl3ZEJ4TFVkNUtpSFByaVY0a3g0bnovY3lQWkZP?=
+ =?utf-8?B?SXovVEhibmdvSEUzd1E0NG5SZENDTUlVbjJCZUttNW81WVJ4d0xvRU0yWE96?=
+ =?utf-8?B?TTI4U1Y5WllBdTNqOHp6RHd0eU9GaGxVeU40ZUR6MFc3ZEZMZ2tzbC9FUXFv?=
+ =?utf-8?B?bWNKM1h2M0pycnVjS2JvVSt3ZHBkY3pwcUltNVpkd2xxWU9Bcm9oZWtKUlEw?=
+ =?utf-8?B?V3dVRnZFWWhoS1ZFaS95azQ1ZnVGNmZUR2x2MUtZUHVFblRRdjg2a1JtT3ZJ?=
+ =?utf-8?B?dFcwLzZ6YTViVG1CNmQxTjhtcTEvb1h6a1BYTVh0VXIrNzlyNG5wdGJaRnlC?=
+ =?utf-8?B?WFdiK2IycnIvcVRBOGRNRXNrdVhramdUcmZoWDZsY0tJMTBjZjRTUWplN3dQ?=
+ =?utf-8?B?SGRia3ptcUJPdm14QStZK1NsVmtNNXVWK281NUdPMmxvbENWUmgrOEk2ZkV5?=
+ =?utf-8?B?QnFqUkFkNHRHVGQzU1BuUXk5R05zTEtvaEhEakNYSm52NW5vNDVIRVErK08y?=
+ =?utf-8?B?RVFwUlIrcXEzZ2h2Z3ZUcjdoUmJmUGFHN2pJbFd4T0hwTkN4WjdGUkk0Mjh6?=
+ =?utf-8?B?QXFSYTV3U0diSGs1cGd2ZUwzRVU4eW9tNXNwWlBMbENjNlFDTHZrQXlNY3ln?=
+ =?utf-8?B?Rnk0MEhOUnE2QjhIeTNSTzQ3NmJMUU5IY2dPclV2K001bFVlSEZqM0JSamVk?=
+ =?utf-8?B?Vnc2djY1TUR2bjQwWXYvVzFnZjV6N0t6UkZUcGxLREQ1ZXlnSVZlYVV1VmZh?=
+ =?utf-8?B?YUNicW0vNDZIdzFmSkloOVVEMktNYmcxY05JM0JzQjJjUlpmWXpNdTNFSldR?=
+ =?utf-8?B?UTB3YS9zaklNWDNSeS90WWcwRG5YT0s5QWk5SHZvL3R0VTlLREJJaXhnREhx?=
+ =?utf-8?B?djQvSDA4cEp3UGxKRXFPa3RMelhXWC9BelZkcWo5MGc3cU5Hbkxza0o4d0Qv?=
+ =?utf-8?B?U3k3Y1B0Y1pwbnp2TWxPWDQyc3l5V3JuKzliblBETDlCaDh6RWRXSytQSGYz?=
+ =?utf-8?B?SlRnVGE3b3BkSlhnZWRuK1hQV2c4dXpXWmZ0eGRzS29mbCtUQlZ3eXU5VjEr?=
+ =?utf-8?B?cU10OTJPeEo5NzBrLzVtMHRqOXVabjhKRkhYRXpaaFc5dFpVUGpsQ3o1Wk1r?=
+ =?utf-8?B?eU5UWkcyMVVqZTkyUm1pOE1mUyt6T1hyVWp3QXQ1Q0VyMGxHc3RFTVh6QUpJ?=
+ =?utf-8?B?OXJlQXlReXkybGJxK3RrZ1dMMlFCdWs0MEI5d3ZxZjNFbWd5eEYrT1lKNHcv?=
+ =?utf-8?B?VkFTdFlvMWVQcFZEa1QwbUppanBnRm94WWhER09yUkE2TzNPUXo3cUkrN29u?=
+ =?utf-8?B?U21GNGNqNUNBN2gzS1dRSFNiL2tldVhVM1J4Y1QzTE9MMkwyTVErMHp5OHZO?=
+ =?utf-8?B?akd5K3owRkM1aUxtUFo0UkNHQnBGZ2hMUG55emVlR2Z6aVM2aVpBeVVqbFdw?=
+ =?utf-8?B?ZFR2Y3ZIZVUyMmxpeTYvTDdOVGw5aDE2QnBYZmFFZDVaYmxXMVcrNFJFOW95?=
+ =?utf-8?B?aG5aYnhXVXFhWnFHcTJBa0gwVnNvRHRGT0JXb1lmZFl1MUtETkEyUzZJZnkr?=
+ =?utf-8?B?NGFRZ1cwNnMrWHVBYW1RK2d2RWZSV1JhclhieS9JV3RxNE5KMFA0WVZMdVJt?=
+ =?utf-8?B?MWVnY0dNd3lpZERNWjkrdXBhaGljR285TWtTWjRMeDdjcENyeDJSUE1qYkRo?=
+ =?utf-8?B?VGlxaE5BUHhpUFMwUmNNcFZLT2VLU1ZaSmlCcHV5ZERQcW10N0IxdWl2enNO?=
+ =?utf-8?B?MEZXQS94TUdCcTRaS2h4S3FOaE9BM3hOZ1JvWDRXQ3d0cTRSZmxpRUM1WURM?=
+ =?utf-8?B?RkJRYkFWS3hHMTcyZEFFTG1zVFFrbmorc1pxb2I1UDZCUmFsbzR6eklQTUdM?=
+ =?utf-8?B?elVsdzllQ240SEszSUZTVWg2Rnl3aEUzUmljcy8yMGVqWS9yZ1RrN1UrbHFC?=
+ =?utf-8?B?U1BjWEMvN3l0dG9TMThuSWlrcXBBN2xTZzBlcXFPNDJQblVEK054djBHbU40?=
+ =?utf-8?B?R3FlOCtoR3NQYVk1ZW10S1hhVExLQ3JtSnlldyt4OXNzdms3RmNSMUp6T1My?=
+ =?utf-8?B?Yk02Qjc1ZlA4cWgybXBRM0NQbmQ1ZVA2TUcxVVpYL0Z5ZzBkRzJTQnlnaWlK?=
+ =?utf-8?B?aHVoL2JKdHdvVUNROU5CbDVib2hCUGh0TUJsVytYdHVXTTJiN0p1T2NudkFT?=
+ =?utf-8?B?NTBWNjZHWlp5c1hMb3lZbGJoc2MxOS81RnFyYmVkZEhrK3V1dTNyVm9hM3h1?=
+ =?utf-8?B?bGxkZ3lONnpzTW1IOFBYL21mbngzUHczRFBjMDdCRWhyWXluZ282Zz09?=
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3ecd3358-05e5-4b33-20e5-08df5238ad32
+X-MS-Exchange-CrossTenant-Network-Message-Id: f3b48a07-c75f-4eb0-49e0-08df5238e9aa
 X-MS-Exchange-CrossTenant-AuthSource: CC6PR12MB857392.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 18:59:08.8880 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 19:00:50.3051 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 72ZtBVsBZsz4fQ/V5FvvsW+Uu6Wlkv7ERbaMxkKkdff7BHh/TvmeqeFaJlrsye486aLVt/46baGfvw/N7ovXYQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR12MB6808
+X-MS-Exchange-CrossTenant-UserPrincipalName: MvFbmIeIcgXDDIMrc8kpNUDjKRhz9+grXmrcHqrg2S3g/FnUQ3VVtYBof96onzcKiA4UInVIApU7GMfx5Hkthw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV8PR12MB9269
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -143,54 +140,59 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 
 
-On 11/21/26 00:24, TAKANO Mitsuhiro wrote:
-> [Some people who received this message don't often get email from takano32@gmail.com. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
+On 11/25/26 14:38, TAKANO Mitsuhiro wrote:
+> kernel-doc reports three problems in the DC interface header:
 > 
-> Three kernel-doc lines in dc.h spell the word with an extra "i": the
-> @dgam_rom_caps and @ogam_rom_caps entries of dpp_color_caps, and the
-> @ogam_rom_caps entry of mpc_color_caps.  No other file in the tree has
-> this spelling.  The @dgam_rom_for_yuv entry above them already uses the
-> hyphenated form, so fix the three lines to match.
+>    Warning: dc.h:329 struct member 'max_gamut_remap_coeff' not described
+>    in 'mpc_color_caps'
+>    Warning: dc.h:2225 struct member 'u' not described in
+>    'dc_probe_status'
+>    Warning: dc.h:3883 This comment starts with '/**', but isn't a
+>    kernel-doc comment.
 > 
-> No functional change.
+> Describe the two members, and turn the comment above the panel
+> polarity helpers into a plain one, since it documents no symbol.
 > 
-> Written with Hermes Agent, an LLM assistant; the author reviewed it and
-> checked that the change touches comments only.
+> Verification: kernel-doc -none drivers/gpu/drm/amd/display/dc/dc.h
+> prints three warnings before the change and nothing after it.
 > 
 > Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
 
 Reviewed-by: George Zhang <george.zhang@amd.com>
 
 > ---
->   drivers/gpu/drm/amd/display/dc/dc.h | 6 +++---
->   1 file changed, 3 insertions(+), 3 deletions(-)
+>   drivers/gpu/drm/amd/display/dc/dc.h | 4 +++-
+>   1 file changed, 3 insertions(+), 1 deletion(-)
 > 
 > diff --git a/drivers/gpu/drm/amd/display/dc/dc.h b/drivers/gpu/drm/amd/display/dc/dc.h
-> index d3c484f45333..3492ff0af1ab 100644
+> index d3c484f45333..b8b2af988b71 100644
 > --- a/drivers/gpu/drm/amd/display/dc/dc.h
 > +++ b/drivers/gpu/drm/amd/display/dc/dc.h
-> @@ -250,8 +250,8 @@ struct rom_curve_caps {
->    * @ocsc: output color space conversion
->    * @dgam_rom_for_yuv: pre-defined degamma LUT for YUV planes
->    * @upsp_pre_scaler: Ability to upsample 420/422 before scaling
-> - * @dgam_rom_caps: pre-definied curve caps for degamma 1D LUT
-> - * @ogam_rom_caps: pre-definied curve caps for regamma 1D LUT
-> + * @dgam_rom_caps: pre-defined curve caps for degamma 1D LUT
-> + * @ogam_rom_caps: pre-defined curve caps for regamma 1D LUT
->    *
->    * Note: hdr_mult and gamut remap (CTM) are always available in DPP (in that order)
->    */
-> @@ -310,7 +310,7 @@ struct lut3d_caps {
->    * @num_rmcm_3dluts: number of RMCM 3D LUTS; always assumes a preceding shaper LUT
->    * @shared_3d_lut: shared 3D LUT flag. Can be either DPP or MPC, but single
->    * instance
-> - * @ogam_rom_caps: pre-definied curve caps for regamma 1D LUT
-> + * @ogam_rom_caps: pre-defined curve caps for regamma 1D LUT
+> @@ -314,6 +314,7 @@ struct lut3d_caps {
 >    * @mcm_3d_lut_caps: HW support cap for MCM LUT memory
 >    * @rmcm_3d_lut_caps: HW support cap for RMCM LUT memory
 >    * @preblend: whether color manager supports preblend with MPC
+> + * @max_gamut_remap_coeff: largest coefficient the gamut remap matrix allows
+>    */
+>   struct mpc_color_caps {
+>   	uint16_t gamut_remap : 1;
+> @@ -2207,6 +2208,7 @@ struct dc_probe_latencies {
+>    * @valid: true if a measurement was latched.
+>    * @measuring: true if the hardware counter is currently running.
+>    * @type: type of the probe that produced this result.
+> + * @u: the result, whose member depends on @type.
+>    * @u.bandwidth_mbps:         peak BW in Mbps (DC_PROBE_PEAK_MEM_BW).
+>    * @u.latency:                min/max/avg memory latency in ns (DC_PROBE_MEM_LATENCY),
+>    *                            stored as struct dc_probe_latencies.
+> @@ -3880,7 +3882,7 @@ unsigned int dc_override_memory_bandwidth_request(
+>   		struct dc *dc,
+>   		unsigned int bw_mbps);
+>   
+> -/**
+> +/*
+>    * Panel Polarity Control
+>    */
+>   void dc_link_set_panel_polarity_enable(struct dc_link *link, bool enable);
 > 
-> base-commit: d0f871bfb831705d9f55479f5b2b40f636ea7b16
-> --
-> 2.53.0
+> base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
 
