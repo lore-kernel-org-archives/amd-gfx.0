@@ -2,78 +2,41 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7D58606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2987A606A31D
 	for <amd-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 04:11:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g6oj+2f8
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=gl99ynVb
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8267410E954;
-	Mon,  7 Dec 2026 04:11:48 +0000 (UTC)
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com
- [209.85.128.47])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D061510ECF5
- for <amd-gfx@lists.freedesktop.org>; Fri,  4 Dec 2026 23:13:32 +0000 (UTC)
-Received: by mail-wm1-f47.google.com with SMTP id
- 5b1f17b1804b1-4bb6adaf0f1so11204535e9.0
- for <amd-gfx@lists.freedesktop.org>; Fri, 04 Dec 2026 15:13:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796426011; x=1797030811; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:sender:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=bRAqNxF7H+ym+4gIonx65Bmt/wJ8borLUfOz8Id3Up4=;
- b=g6oj+2f80zFc5qCZaWpwazOWBImzdXH0EQVi/5n4kVInQI3SIDfbYmaAQa2wJwy27o
- s3kpk+dmuJZ8HCjFQ9bP6oVr3c+WjWqPal1Dnfav45w/wn7NcF3XD6k/jr6m1CCDx1E+
- /6WybKDs2f8diG/PO/hNQ/447OyuN3gvVu9rJ7s0pnQBuL1YrEP5RD5kTS+e13uCaxZ9
- jPodLm0MefXDh6VHM+ae2fI2NufWaSlqQvaOtBsXVITvCQp6U7jKwVldxd3nVAEEcG7E
- FndOeOxy6xy4pzhhREufLHonZyDxQBPsOu+1kbu63pfthQThvGnHMhNCP/EnCUn+/4Wb
- Yn+g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796426011; x=1797030811;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:sender:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=bRAqNxF7H+ym+4gIonx65Bmt/wJ8borLUfOz8Id3Up4=;
- b=VbaJIC3FibSDYPCG3w8Lh6+ER7Z1gFrC8hqq/FCFnLcRAIjIZimAHOuiMansujex2H
- KmirJiIES5cv9bFsfL6bxTrSRESRmGXNwCmJkWRj+JHqoaPxvLRotXNVfXS3kS7whLkW
- eFJAZqbRRsRXkawg2/SFzlRlvkPvZ2oV9vXqc3iCkR00w37tCAZZY3SOWEZpLDuYHmBQ
- m9Poojp0RNvkhs59yV/Mtvhtzlj8EqXHNT++7MI5FDqHLVVCnH0mwPt2gpqzA3yuRsUe
- fFRnJJb/j4q3IaCcm7YRiZonte5GE3ivJUnoVPJJS4Ux045fY9PU8HZq3YcEBK/jaZZO
- IFqw==
-X-Forwarded-Encrypted: i=1;
- AL+hErEQJv8pxi0bp19hhVk76Vu2E0Amr/kUWH/NeLmsbNIwRvQHuxgr9x4/BgrKeb0VUVbDG7WgjKRP@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z9ptUI73i9qmL6904RnFBo7OHBcbWXpUBYoQpMAK5mYtlwLj+1W
- VHhJQYRMalV1unMCcmLhobvdmncjdMXIepkB7GuTe0q7vh8qKjvvX9P1
-X-Gm-Gg: AZFdTZfQveJONEcVNi5U1mmIcbp8K4qekv4pRw7/jcm6ge10Qss8puLcmLcl95YjZ//
- z5TjoCuVR2B2ED57SyvQBZPw5NKtZGQnXcZ1ywfhaSozWWR7Fx3894a/gVoTwT87s5c77dyCq2m
- zoru8iGoMl/fnrUoEmUHdO7ce9Y6Uun4HRPuzadMoCc309R9Hj6sgCKHK/35kU3OuHWoWdb9NKH
- Tzaym2BTiFefotudfMbsoLrmzEy7Icfx1WMkiw9qbY3i4f66sMmrsIweOw6bVlpHmUPMjgL9c81
- dNo6lcG7KZOn57c3BZYN2ZgG6glY572MRv6BsxkGbf4Jn9l+RmEKMOcrVAEf1A4vJj/aY+fsRUF
- mjeb7e1Ql7iYR8TqXGGKTeJbaqRmQMwKbLAkCAEmvBer6A2ERlIsDNJWvXkj4OJATPB7U26mbov
- GueQvc7XrP3+x+6If2sGrPJHki31WuusqOMRTkwrL6Ld9eGF4U0CRo3GBpD8FHvYJV6vvYhsevP
- Mjd/InBFLh93AVU3zkyEFKQR4Cf/mrKwLikJpl7fXsEtp8O2+nKmVpsysy/vUDIP7VSDkB/qaMA
- zcGoJnCi1wh7fWrm9GT5uKH7JV/r77kZRnICBc4BkNBts3tn/+VrftkLNRlRsRBzd5Jf6RzoLPP
- 6VRXCuhuy+xdko+wihIWnJxeAmKsxpS0cG61so7w=
-X-Received: by 2002:a05:600c:8b86:b0:4bb:b7a7:8377 with SMTP id
- 5b1f17b1804b1-4bbeb8df0dcmr58877365e9.32.1796426010992; 
- Fri, 04 Dec 2026 15:13:30 -0800 (PST)
-Received: from nixos-office (195-23-151-163.net.novis.pt. [195.23.151.163])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bbe00a30absm187638245e9.10.2026.12.04.15.13.29
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 04 Dec 2026 15:13:30 -0800 (PST)
-From: Julian Braha <julianbraha@gmail.com>
-To: harry.wentland@amd.com, sunpeng.li@amd.com, siqueira@igalia.com,
- alexander.deucher@amd.com, christian.koenig@amd.com, airlied@gmail.com,
- simona@ffwll.ch
-Cc: linux-kernel@vger.kernel.org, amd-gfx@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org, Julian Braha <julianbraha@gmail.com>
-Subject: [PATCH] drm/amd/display: cleanup dead link_hwss_hpo_frl.c
-Date: Fri,  4 Dec 2026 23:13:27 +0000
-Message-ID: <20261204231327.2982965-1-julianbraha@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2442610E815;
+	Mon,  7 Dec 2026 04:11:46 +0000 (UTC)
+Received: from mail-4321.protonmail.ch (mail-4321.protonmail.ch [185.70.43.21])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2759B10E8D5
+ for <amd-gfx@lists.freedesktop.org>; Fri,  4 Dec 2026 22:40:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+ s=protonmail2; t=1796423925; x=1796683125;
+ bh=ntFZJEEyYN71i45Z9RFCgr4isormXsoxN0nTmfq3YU4=;
+ h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+ Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+ b=gl99ynVbuJdaQWX8pzQXe+Pf6bMngti34pcGFmazR0vHvXOqzKtLmIc5yVuNoEq5/
+ GhL66SeeE9JcudLClZyAdevIgOtqDQeQ8xflutQMlEMBoZiBW/0/fGZZkmOtrzxK5K
+ sCnSl77jCUmPmkqjA1MqhslHT2QBD13VSZNoWoszKhRIANYyTxlgbBur9oryxiEQTw
+ 28SnYwaV13KC/J8zbCbovrivZYQ6nAWr3KwKrL7hNwPpmvkz0waCQgiXDOM64M8uL0
+ 5h3bbhKccifvnefhWxY++jnGTx3f/o4lZI/DS5lvFZzH2nzviOyu1AMOCihwzBxw1w
+ mUFknrTDYcvsw==
+Date: Fri, 04 Dec 2026 22:38:41 +0000
+To: "amd-gfx@lists.freedesktop.org" <amd-gfx@lists.freedesktop.org>
+From: Tom60chat <contact.tom60@proton.me>
+Cc: "alexander.deucher@amd.com" <alexander.deucher@amd.com>,
+ "christian.koenig@amd.com" <christian.koenig@amd.com>,
+ "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>
+Subject: [PATCH] drm/radeon: enable DP_VIDEO_ON and fractional PLL on iMac10, 1
+Message-ID: <ngwYR5Nt4Ml-S-hCvIPj5F8QfmAxJSy5-LRc5H4m9DMhBlVEp8M8hWMaEwH-TM9NfSv8lP4uadxZR1DXfTdyoPI0PuicEm-Cs7xce2ZYQMw=@proton.me>
+Feedback-ID: 50902898:user:proton
+X-Pm-Message-ID: aad0d5ff06b22a057e54bd5f1f66e63eaf02146c
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailman-Approved-At: Mon, 07 Dec 2026 04:11:42 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -85,106 +48,68 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_INVALID,DKIM_SIGNED,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The link_hwss_hpo_frl.c file in drivers/gpu/drm/amd/display/dc/link/ has
-always been dead code, since it was created with:
-commit fd2492667680 ("drm/amd/display: move link_hwss to link folder and
-break down to files").
+The 27-inch Late 2009 iMac10,1 uses the same Mobility Radeon HD 4850
+(RV770, DCE 3.1) GPU and 2560x1440 eDP internal panel as the iMac11,1,
+but was omitted from the iMac11,1 DMI quirks in atombios_encoders.c
+and atombios_crtc.c.
 
-Commit bc33f5e5f05b ("drm/amd/display: create accessories, hwss and
-protocols sub folders in link") deleted the header link_hwss_hpo_frl.h but
-seemed to miss this link_hwss_hpo_frl.c file, when creating hwss/. 
+Because RV770 is DCE 3.1 rather than DCE 3.2 or DCE 4, omitting
+iMac10,1 skips ATOM_ENCODER_CMD_DP_VIDEO_ON after eDP link training
+and skips RADEON_PLL_USE_FRAC_FB_DIV above 165 MHz, resulting in a
+black internal display at native 2560x1440 resolution.
 
-Later, commit cbb8e2044b9e ("drm/amd/display: Add DC link support for
-FRL") created a copy of link_hwss_hpo_frl.c in hwss/ which is not dead.
+Add DMI_PRODUCT_NAME "iMac10,1" alongside "iMac11,1" in both checks.
 
-drivers/gpu/drm/amd/display/dc/link/link_hwss_hpo_frl.c is not referenced
-by any Makefile, and is not included as a header.
-
-Let's clean up this dead code.
-
-Signed-off-by: Julian Braha <julianbraha@gmail.com>
+Closes: https://gitlab.freedesktop.org/drm/amd/-/work_items/6247
+Signed-off-by: Tom60chat <contact.tom60@proton.me>
 ---
- .../amd/display/dc/link/link_hwss_hpo_frl.c   | 62 -------------------
- 1 file changed, 62 deletions(-)
- delete mode 100644 drivers/gpu/drm/amd/display/dc/link/link_hwss_hpo_frl.c
+ drivers/gpu/drm/radeon/atombios_crtc.c     | 4 +++-
+ drivers/gpu/drm/radeon/atombios_encoders.c | 4 +++-
+ 2 files changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/display/dc/link/link_hwss_hpo_frl.c b/drivers/gpu/drm/amd/display/dc/link/link_hwss_hpo_frl.c
-deleted file mode 100644
-index 4b5eccd994c4..000000000000
---- a/drivers/gpu/drm/amd/display/dc/link/link_hwss_hpo_frl.c
-+++ /dev/null
-@@ -1,62 +0,0 @@
--/*
-- * Copyright 2022 Advanced Micro Devices, Inc.
-- *
-- * Permission is hereby granted, free of charge, to any person obtaining a
-- * copy of this software and associated documentation files (the "Software"),
-- * to deal in the Software without restriction, including without limitation
-- * the rights to use, copy, modify, merge, publish, distribute, sublicense,
-- * and/or sell copies of the Software, and to permit persons to whom the
-- * Software is furnished to do so, subject to the following conditions:
-- *
-- * The above copyright notice and this permission notice shall be included in
-- * all copies or substantial portions of the Software.
-- *
-- * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-- * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-- * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
-- * THE COPYRIGHT HOLDER(S) OR AUTHOR(S) BE LIABLE FOR ANY CLAIM, DAMAGES OR
-- * OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
-- * ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
-- * OTHER DEALINGS IN THE SOFTWARE.
-- *
-- * Authors: AMD
-- *
-- */
--#include "link_hwss_hpo_frl.h"
--#include "core_types.h"
--#include "virtual/virtual_link_hwss.h"
--
--static void setup_hpo_frl_stream_attribute(struct pipe_ctx *pipe_ctx)
--{
--	struct hpo_frl_stream_encoder *stream_enc = pipe_ctx->stream_res.hpo_frl_stream_enc;
--	struct dc_stream_state *stream = pipe_ctx->stream;
--	struct pipe_ctx *odm_pipe;
--	int odm_combine_num_segments = 1;
--
--	/* get number of ODM combine input segments */
--	for (odm_pipe = pipe_ctx->next_odm_pipe; odm_pipe; odm_pipe = odm_pipe->next_odm_pipe)
--		odm_combine_num_segments++;
--
--	stream_enc->funcs->hdmi_frl_set_stream_attribute(
--			stream_enc,
--			&stream->timing,
--			&stream->link->frl_link_settings.borrow_params,
--			odm_combine_num_segments);
--}
--
--static const struct link_hwss hpo_frl_link_hwss = {
--	.setup_stream_encoder = virtual_setup_stream_encoder,
--	.reset_stream_encoder = virtual_reset_stream_encoder,
--	.setup_stream_attribute = setup_hpo_frl_stream_attribute,
--};
--
--bool can_use_hpo_frl_link_hwss(const struct dc_link *link,
--		const struct link_resource *link_res)
--{
--	return link_res->hpo_frl_link_enc != NULL;
--}
--
--const struct link_hwss *get_hpo_frl_link_hwss(void)
--{
--	return &hpo_frl_link_hwss;
--}
--- 
-2.56.1
-
+diff --git a/drivers/gpu/drm/radeon/atombios_crtc.c b/drivers/gpu/drm/radeo=
+n/atombios_crtc.c
+index 075eba2d4..dcb5a3936 100644
+--- a/drivers/gpu/drm/radeon/atombios_crtc.c
++++ b/drivers/gpu/drm/radeon/atombios_crtc.c
+@@ -596,7 +596,9 @@ static u32 atombios_adjust_pll(struct drm_crtc *crtc,
+ =09=09if (((rdev->family =3D=3D CHIP_RS780) || (rdev->family =3D=3D CHIP_R=
+S880))
+ =09=09    && !radeon_crtc->ss_enabled)
+ =09=09=09radeon_crtc->pll_flags |=3D RADEON_PLL_USE_FRAC_FB_DIV;
+-=09=09if ((ASIC_IS_DCE32(rdev) || dmi_match(DMI_PRODUCT_NAME, "iMac11,1"))
++=09=09if ((ASIC_IS_DCE32(rdev) ||
++=09=09     dmi_match(DMI_PRODUCT_NAME, "iMac10,1") ||
++=09=09     dmi_match(DMI_PRODUCT_NAME, "iMac11,1"))
+ =09=09    && mode->clock > 165000)
+ =09=09=09radeon_crtc->pll_flags |=3D RADEON_PLL_USE_FRAC_FB_DIV;
+ =09} else {
+diff --git a/drivers/gpu/drm/radeon/atombios_encoders.c b/drivers/gpu/drm/r=
+adeon/atombios_encoders.c
+index 5b9c72bf4..3150dd896 100644
+--- a/drivers/gpu/drm/radeon/atombios_encoders.c
++++ b/drivers/gpu/drm/radeon/atombios_encoders.c
+@@ -1739,7 +1739,9 @@ radeon_atom_encoder_dpms_dig(struct drm_encoder *enco=
+der, int mode)
+ =09=09if (ENCODER_MODE_IS_DP(atombios_get_encoder_mode(encoder)) && connec=
+tor) {
+ =09=09=09/* DP_SET_POWER_D0 is set in radeon_dp_link_train */
+ =09=09=09radeon_dp_link_train(encoder, connector);
+-=09=09=09if (ASIC_IS_DCE4(rdev) || dmi_match(DMI_PRODUCT_NAME, "iMac11,1")=
+)
++=09=09=09if (ASIC_IS_DCE4(rdev) ||
++=09=09=09    dmi_match(DMI_PRODUCT_NAME, "iMac10,1") ||
++=09=09=09    dmi_match(DMI_PRODUCT_NAME, "iMac11,1"))
+ =09=09=09=09atombios_dig_encoder_setup(encoder, ATOM_ENCODER_CMD_DP_VIDEO_=
+ON, 0);
+ =09=09}
+ =09=09if (radeon_encoder->devices & (ATOM_DEVICE_LCD_SUPPORT)) {
+--=20
+2.43.0
