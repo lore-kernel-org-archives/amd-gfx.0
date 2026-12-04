@@ -2,42 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 041F9606A32D
-	for <amd-gfx@archiver.kernel.org>; Fri,  4 Dec 2026 10:56:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19E84606A32C
+	for <amd-gfx@archiver.kernel.org>; Fri,  4 Dec 2026 10:56:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=fo+0NbGW
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=UG3/RZF0
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 97A84112EB7;
-	Fri,  4 Dec 2026 10:56:20 +0000 (UTC)
-Received: from DM1PR04CU001.outbound.protection.outlook.com
- (mail-centralusazon11010027.outbound.protection.outlook.com [52.101.61.27])
- by gabe.freedesktop.org (Postfix) with ESMTPS id EA5C2112EBC
- for <amd-gfx@lists.freedesktop.org>; Fri,  4 Dec 2026 10:56:13 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A182C112EB5;
+	Fri,  4 Dec 2026 10:56:25 +0000 (UTC)
+Received: from SJ2PR03CU001.outbound.protection.outlook.com
+ (mail-westusazon11012064.outbound.protection.outlook.com [52.101.43.64])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 05A2B112EBE
+ for <amd-gfx@lists.freedesktop.org>; Fri,  4 Dec 2026 10:56:19 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=U9jhsC2YBnacbKwoDBm+BziOf4uVbQ1Ll5ZaG9qqlwlZd3cz94Zi1I5GwMNpZIVn1/P2zFF9HU8DTIgxceYJbteoFivmzj2YwxXOP+GG6C4UlPSNyhh3gVMjcrlbydRWOzhZ3AUhjNLIXYJygtkg9T7WNqEDSLLX0vNKct/F76Ayvi16ahIl4GCzedZNwKIHKE9VS2ePfXGUNBZXUv4YBKyqfY2o/p2XG3jQ0Q4QB0OqG+ghjFVWzl/ewq+bmu0UqXZv3MWJ7hnQQN1SxxxdcvnyOuqUOhKoRpmPHCJJhmHl/TeFGKsFYG6uZBeKyCaSV7e065CamrWjL34kqqXmuA==
+ b=jt/tUeyst+9xHRPPXzsfkWArspEBkIQ6hJQz2WMcpRq1PvHe652CjC5RdtJp8BCVmfOOnaeKQwP21/LTe52gSYYj2ns7mC0ow4BEph73Q6vxzOFOr2cHFRkWrWsh7MTkLj1xkSh+WS99U8VHG5EO90kvyLppZhXPBF5TCtmK6XKIlqyNnzU8qY9gI7maKIrvQrW78a4HuUoLgUM57dSZ/F4pj8/fPu+I8g5Z1YBD/Czj9QeX4SSH+k52PqqdzSwr4JuVEazeI3JZhsnFMGcpWN+Rb/DorAA2xG3i/Tv+yzy7DHpMYWa5WZXeVyVHL1bq1TXURcq4Y1GgwJhlC1C/nw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=qO45cVI/pEKDwJS3PslXR/jji6eKjQrK4f6/jngG6qk=;
- b=REG7zeA2IIdOJ502lkwYXdpjzyr91M3Uu20OGyrRcGZuetknzYLlDXutOX4A5XNAoKI+0wCHsYJYvj1JmVL9kzTMIS6u90OM26ecyUvwFgncolpRAe7hwcdyADT4gEcZXdUFP8rSTqflgxkuAwNM3E4oCQldOqXA006YpnV0TCZJFaHLdSh5OiMHGtHtNgsqf30TDA2zc6q66+s64Y/PWqvj0Vpm0XetYcWc86cLyaiM+kfvjiPArXfiT1xK3tYeZR5W70bIwdmH7YUtdTzReYbeLyfAu+1jesrE5kVbl51I3CaLpxeCntXlVPNXwFbP7Pe/TPJODXR+s3CJgmW+QQ==
+ bh=hN8R27pYYTrXaEdtGmw6htMFv51HEYkT7aEOM+XrFpA=;
+ b=e0jjIpFz2U1iF3peqyxAdMtwGsX3yvy56YeZwgHKkV6MeRv0fUPIUJASxYBz8ixz5/ZAji+J7v+h3PxZwWB8zjs+qRLO58pl5xls9Dr9mV4fyU8d5H9hMExrcYzCTGY1O9Knjjz+PHU7Evpy9jMhqDyzbZRuYmyAdNKU237wy0E3pPzYmZx3ceiuw4mvUneUC4u1mM0mbAJg7nrT1So+Iwg1MdPX1qmimWDEJVick4dxblfZOo0TLecA7QIADOeKiE0POR7aQe36NmGclss8jb9mImCjbpNs8C7y021oAK0V7MpQVkFtisnooxKjaOMVVvzbwf7zwM3ZSO/N444I9Q==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=qO45cVI/pEKDwJS3PslXR/jji6eKjQrK4f6/jngG6qk=;
- b=fo+0NbGWdbXu5Pv158eydF9LRAw3HTsMSRrX89n8ZRFYxJNcKYnoz6lIjZqXlY8zi84rW38tSKSL40V5j/uKtkxdnQmgqO+kRgvb/Et7LZJ0uGH/fvSjOHHrvnmHQ2vIPrLzxoaPUSWG2XOesKiHU8mv7jheG79Zu22AZ3tryRo=
-Received: from PH7PR03CA0011.namprd03.prod.outlook.com (2603:10b6:510:339::12)
- by MW4PR12MB5626.namprd12.prod.outlook.com (2603:10b6:303:169::13)
+ bh=hN8R27pYYTrXaEdtGmw6htMFv51HEYkT7aEOM+XrFpA=;
+ b=UG3/RZF0xJQ4LXGUd1zCFVUcwG9p2n2JhPoFY6xwblupdzXColA/G9EZsMX8qYidBxNyvZjUzqqmjV9BSAHwZUUO0A9B2fO3em/9LPt4VXo9na+AVI0Ds9ppyTI52xqj+mBKl3ReEQwxERBE8YXjiQ93vm1O+oE8ldgstZgaLsg=
+Received: from SJ0PR03CA0196.namprd03.prod.outlook.com (2603:10b6:a03:2ef::21)
+ by LV1PR12MB173649.namprd12.prod.outlook.com (2603:10b6:408:516::16)
  with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Fri, 4 Dec
- 2026 10:56:08 +0000
-Received: from PH4PEPF0000B60B.namprd21.prod.outlook.com
- (2603:10b6:510:339:cafe::5b) by PH7PR03CA0011.outlook.office365.com
- (2603:10b6:510:339::12) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Fri, 4
- Dec 2026 10:56:08 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Fri, 4 Dec
+ 2026 10:56:15 +0000
+Received: from PH4PEPF0000B60F.namprd21.prod.outlook.com
+ (2603:10b6:a03:2ef:cafe::13) by SJ0PR03CA0196.outlook.office365.com
+ (2603:10b6:a03:2ef::21) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.592.11 via Frontend Transport; Fri, 4
+ Dec 2026 10:56:14 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com;
  dkim=none (message not signed)
@@ -46,23 +46,27 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
  client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
 Received: from satlexmb07.amd.com (165.204.84.17) by
- PH4PEPF0000B60B.mail.protection.outlook.com (10.167.243.86) with Microsoft
+ PH4PEPF0000B60F.mail.protection.outlook.com (10.167.243.90) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.0 via Frontend Transport; Fri, 4 Dec 2026 10:56:08 +0000
-Received: from satlexmb07.amd.com (10.181.42.216) by satlexmb07.amd.com
+ 15.21.662.0 via Frontend Transport; Fri, 4 Dec 2026 10:56:14 +0000
+Received: from satlexmb10.amd.com (10.181.42.219) by satlexmb07.amd.com
  (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 4 Dec
- 2026 04:56:06 -0600
+ 2026 04:56:14 -0600
+Received: from satlexmb07.amd.com (10.181.42.216) by satlexmb10.amd.com
+ (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 4 Dec
+ 2026 04:56:13 -0600
 Received: from br10-5-1-emily.amd.com (10.180.168.240) by satlexmb07.amd.com
  (10.181.42.216) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Fri, 4 Dec 2026 04:56:04 -0600
+ Transport; Fri, 4 Dec 2026 04:56:12 -0600
 From: Emily Deng <Emily.Deng@amd.com>
 To: <amd-gfx@lists.freedesktop.org>, <Alexander.Deucher@amd.com>,
  <Christian.Koenig@amd.com>
-Subject: [RFC PATCH v1 24/34] drm/amd/sriov: add NBIF 7.10.0 VF access gate
- headers
-Date: Fri, 4 Dec 2026 18:56:03 +0800
-Message-ID: <25c598322c148ac40e90172cd170853d1aa5d0d9.1796380206.git.Emily.Deng@amd.com>
+Subject: [RFC PATCH v1 25/34] drm/amd/sriov: add NBIF 7.10.0 VF access gate
+ backend
+Date: Fri, 4 Dec 2026 18:56:11 +0800
+Message-ID: <369fd1fd0ea81c74afa9393c2eda3841198ec83d.1796380206.git.Emily.Deng@amd.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <cover.1796380206.git.Emily.Deng@amd.com>
 References: <cover.1796380206.git.Emily.Deng@amd.com>
@@ -72,29 +76,29 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH4PEPF0000B60B:EE_|MW4PR12MB5626:EE_
-X-MS-Office365-Filtering-Correlation-Id: 978b4f95-ec59-434c-a69a-08df51f5336a
+X-MS-TrafficTypeDiagnostic: PH4PEPF0000B60F:EE_|LV1PR12MB173649:EE_
+X-MS-Office365-Filtering-Correlation-Id: 7d0f302a-eb67-4d91-f9af-08df51f53759
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|82310400026|376014|36860700016|23010399003|1800799024|11063799006|261009223027099003|3023799007|22082099003|18002099003|56012099006|261028144727099003|261102123227099003|261022105027099003|261026140227099003|10067099003|261022075727099003|261021121427099003|261026121527099003;
-X-Microsoft-Antispam-Message-Info: 7VlNjZbO/S5yR0+2svk658wyzFuy+S8Ms2jXY11ob46SesiUTRdAEMC+kGnliAZX6jALDG5u5oBdb9Qvotqa+CDVl71ykxm8eFlggvD1O18coq409s7wbIeHWzA0ccHM6aDoX3fbMWov6bjyRPPtFWGr1vV6GMilvsKYg6WBwieCM+0oj7+kY0dOd0kxilEOhjz1Fs2xslclIkipe3yCwVkH+WlNE6Kr4sO3sy024kovfBrc2UCHg00vhcQbCWiHgOTwWvcBD64MGr6IZ1P9Qqi9QreuIRJJC3rq1uq6ysiPJyHF+ejC9cKEcwvfwtrDp0Wtq6EL8gxUZftknkp/apfwWj5NbSucM6xAuJHjzf7jvZf24tHCXmo4WA3t/4kSwkSOsXH0+gvsp2Lu6XeK5LPSlUQSc34mPMbBoPiaRYOS96MS7Cn1wb5WUfa7iV5EfHF8YfdV6/VYDDMV3NKx6noZKwN4u11mTqbDIVSyfVna3vItySEI/nKIzsZZGI4EETfvLo8XQAjKYmL/HJ8zjcTzXNvY5HhqMcn85A1eAv9mxWT7Hhegn7ToFcB/wm6IobxO4nx+CA5nTiO5vU7UAAsawG1UfpY9EoxPa6vknfwz6RMTa3d5xNmXCgwA00rU5TZTIw/kdV7+7rbnz0Q9fXja++WjYKN1HlI1N5Q610EeZr+ltekZJajGQdsLrXg55R85U7dts0CCShyaTl+Jfw==
+ ARA:13230040|1800799024|36860700016|82310400026|376014|23010399003|18002099003|22082099003|10067099003|56012099006|261026121527099003|261102123227099003|261028144727099003|261026140227099003|261021121427099003|261022105027099003|261009223027099003|11063799006;
+X-Microsoft-Antispam-Message-Info: QAZ0056wP7/zqG2eCGhCGp363KM/xPWS8hnhuXGmihTw2UUeAPgoox4FhhMYHJyYtOCqJd6RLtOAZKeQ7ylp3On+B8XFRstdCMCzJ777/Sro0xO6FFugRYVbs4/iY+P26+GWZeQWUXzoFfty9gf2Vdhrt64y6ANw28mCTM2hgrDqErSPYt4qs/hW0XMUtfqpTrVh49ZGU26W0kpMkCVnSUuDgV+Sl5HLUSPQQoFbwNcv/nyDdhwOiiXwU0fshiQcc8UaMxww+6LOLF6GuqNYEf1LmwN9PISAx1tecHYbobXsdkr2LQjjAudlFJ/Q1Cy5Ci0iYnygOVlpSsjIn/I0LhAgyYSTYLJMErZ8tK4pul2TW6+p/EsMPU50lDlM2zsJCuCJVP3BgrdMmX4wuyjCNS4QdBTzU6w5zGwYOfsg37shV4jLUolAREtTVAbyCpjXViLJJAJDQXbZCrFqrge+G2m2z06ikSLBnVSAh1Pbk6v0HoTQkkvXk3faddmsPBR1glxVNhroarX4gU1xkYdK1Izdf8mZSN8E33pnBCJ2wTe8/DCVfbDsulNK6m6EZLA+RI5kgezgEWUi0feL0/0s4tWq/eZ/UIQWiPtQmkQkaOD7Y/XmxCUUEXXCJev4WrBvTF13OpDxKUkd4weWZJLiv/3Kfm4GjzuaIKgUbG3EYQY0sSgv2XXjmpGIAObnBpQQ30Ounc7XaoJCVEpMI/azVg==
 X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:satlexmb07.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(82310400026)(376014)(36860700016)(23010399003)(1800799024)(11063799006)(261009223027099003)(3023799007)(22082099003)(18002099003)(56012099006)(261028144727099003)(261102123227099003)(261022105027099003)(261026140227099003)(10067099003)(261022075727099003)(261021121427099003)(261026121527099003);
+ SFS:(13230040)(1800799024)(36860700016)(82310400026)(376014)(23010399003)(18002099003)(22082099003)(10067099003)(56012099006)(261026121527099003)(261102123227099003)(261028144727099003)(261026140227099003)(261021121427099003)(261022105027099003)(261009223027099003)(11063799006);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: xuY8bozYEsL2icadpmZZiEzmm+4C3XLYTGV2LgjGbCDSR0t6cbLz/Qzs1wrC9ODHBQ8Na8PvbF7jQqkCtBL81L+pEcXcs1gkXDIALiLMaGOrJt2aLa905VLrG9by0w/0WJBEK+96dm9XgbyUN/NIMjILQSswNQrTtGim9w2Fv5jm1SoVk7VTXL6B5u9H+BdNhnsl5+B7kWQ9tseydclLzw/EGxqtcR6GROCUj6SEP/zCn+OCjWNV1oq8t+RpmOtGAylathOsPyAH3YBIVVFyA0UvI170ze0MlBDQL+nZ4OuHUHsnt+B4CC8gUTfmxaCqglWdafTP5hoZWTDohaMNcHftPeYifO36WE1A3QBqA3WcEOzVfMMb9c7w2iGMZ6YTxOLGWwGj1dtO5ki07kGGFblFdmhNRutZISCGM84QC2XxV6jsjsUZzZXpcGXiIy1G
+X-MS-Exchange-AntiSpam-MessageData-0: TRJe1MSuRVZ5L1XDmdvyOOtoVQrTTviHc+OfKxOb7cub1xoP7jYwWGwe/pq7Y3sj/jsM8TDyX2FN7qaJT7IlPJDwS1nObgXCnIxt5Jx1zS3b4BJAwaKL0t0ovYVju2K+WQzX7mApqSFncJf84LLmQFurL2SKKGF1k7XYDGiZ7hWKXLgqgL4jXhWRW55lrsw6+iM8MXhNMrLgqrf56FF1pCya1V+PMqCRETUqoZ4bY07+fgluikVIGw2rVCpT0ljCDBFLlYc9CT7FXPLqHuZ9rzmEr+6xZ8rPAZwjhevRr32QBRoKPA2DIhw7LbS9c3mdjbxWgBfn8rGgPXsRWdLT/8VA2W9NP8mdMo4NaZimvdKje8V47RCO8TOwWk5GXj8wAWTKE2avXdI/8IEE9eIdzrLxSRXbTOTQooq1XKi5aITK+jVxPAen+6WvMWfgPdqe
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 10:56:08.0240 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 978b4f95-ec59-434c-a69a-08df51f5336a
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 10:56:14.6254 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7d0f302a-eb67-4d91-f9af-08df51f53759
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
  Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: PH4PEPF0000B60B.namprd21.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthSource: PH4PEPF0000B60F.namprd21.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR12MB5626
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV1PR12MB173649
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -112,62 +116,371 @@ X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add NBIF 7.10.0 offset and sh_mask definitions used by the VF
-access gate backend.
+Add the NBIF VF access gate backend for VF framebuffer, doorbell, MMIO
+write and GPUIOV gates.
 
 Signed-off-by: Emily Deng <Emily.Deng@amd.com>
-Acked-by: Alex Deucher <alexander.deucher@amd.com>
 ---
- .../amd/include/asic_reg/nbif/nbif_7_10_0_offset.h    |  6 ++++++
- .../amd/include/asic_reg/nbif/nbif_7_10_0_sh_mask.h   | 11 +++++++++++
- 2 files changed, 17 insertions(+)
+ drivers/gpu/drm/amd/sriov/sriov.h            |  12 ++
+ drivers/gpu/drm/amd/sriov/sriov_nbif_v7_10.c | 180 +++++++++++++++++++
+ drivers/gpu/drm/amd/sriov/sriov_vfmgr.c      |  66 +++++++
+ 3 files changed, 258 insertions(+)
 
-diff --git a/drivers/gpu/drm/amd/include/asic_reg/nbif/nbif_7_10_0_offset.h b/drivers/gpu/drm/amd/include/asic_reg/nbif/nbif_7_10_0_offset.h
-index b898e3ebdf6c..760bba31c65a 100644
---- a/drivers/gpu/drm/amd/include/asic_reg/nbif/nbif_7_10_0_offset.h
-+++ b/drivers/gpu/drm/amd/include/asic_reg/nbif/nbif_7_10_0_offset.h
-@@ -5557,6 +5557,8 @@
- #define regGDC_S2A0_S2A_DOORBELL_ENTRY_3_CTRL_BASE_IDX                                                  2
- #define regGDC_S2A0_S2A_DOORBELL_ENTRY_4_CTRL                                                           0x01d3
- #define regGDC_S2A0_S2A_DOORBELL_ENTRY_4_CTRL_BASE_IDX                                                  2
-+#define regGDC_S2A0_S2A_DOORBELL_ENTRY_4_CTRL1                                                          0x01d4
-+#define regGDC_S2A0_S2A_DOORBELL_ENTRY_4_CTRL1_BASE_IDX                                                 2
- #define regGDC_S2A0_S2A_DOORBELL_ENTRY_5_CTRL                                                           0x01d5
- #define regGDC_S2A0_S2A_DOORBELL_ENTRY_5_CTRL_BASE_IDX                                                  2
- #define regGDC_S2A0_S2A_DOORBELL_ENTRY_6_CTRL                                                           0x01d7
-@@ -10373,6 +10375,10 @@
- #define regBIF_BX_DEV0_EPF0_VF7_0_BIF_VMHV_MAILBOX_BASE_IDX                                             2
- #define regBIF_BX0_VF_REGWR_EN                                                                          0x0124
- #define regBIF_BX0_VF_REGWR_EN_BASE_IDX                                                                 2
-+#define regBIF_BX0_VF_DOORBELL_EN                                                                       0x0125
-+#define regBIF_BX0_VF_DOORBELL_EN_BASE_IDX                                                              2
-+#define regBIF_BX0_VF_FB_EN                                                                             0x0126
-+#define regBIF_BX0_VF_FB_EN_BASE_IDX                                                                    2
- #define regDOORBELL_ACCESS_EN_PF                                                                        0x4f3810
- #define regDOORBELL_ACCESS_EN_PF_BASE_IDX                                                               3
- #define regDOORBELL_ACCESS_EN_VF0                                                                       0x4f3811
-diff --git a/drivers/gpu/drm/amd/include/asic_reg/nbif/nbif_7_10_0_sh_mask.h b/drivers/gpu/drm/amd/include/asic_reg/nbif/nbif_7_10_0_sh_mask.h
-index 4039d0251431..d51eddf1ab46 100644
---- a/drivers/gpu/drm/amd/include/asic_reg/nbif/nbif_7_10_0_sh_mask.h
-+++ b/drivers/gpu/drm/amd/include/asic_reg/nbif/nbif_7_10_0_sh_mask.h
-@@ -20355,6 +20355,17 @@
- #define GDC_S2A0_S2A_DOORBELL_ENTRY_4_CTRL__S2A_DOORBELL_PORT4_NEED_DEDUCT_RANGE_OFFSET_MASK                  0x04000000L
- #define GDC_S2A0_S2A_DOORBELL_ENTRY_4_CTRL__S2A_DOORBELL_PORT4_DROP_EN_MASK                                   0x08000000L
- #define GDC_S2A0_S2A_DOORBELL_ENTRY_4_CTRL__S2A_DOORBELL_PORT4_AWADDR_31_28_VALUE_MASK                        0xF0000000L
-+//GDC_S2A0_S2A_DOORBELL_ENTRY_4_CTRL1
-+#define GDC_S2A0_S2A_DOORBELL_ENTRY_4_CTRL1__S2A_DOORBELL_PORT4_TARGET_PORT_TYPE__SHIFT                       0x0
-+#define GDC_S2A0_S2A_DOORBELL_ENTRY_4_CTRL1__S2A_DOORBELL_PORT4_TARGET_DIEID__SHIFT                           0x2
-+#define GDC_S2A0_S2A_DOORBELL_ENTRY_4_CTRL1__S2A_DOORBELL_PORT4_TARGET_PORT_ID__SHIFT                         0x4
-+#define GDC_S2A0_S2A_DOORBELL_ENTRY_4_CTRL1__S2A_DOORBELL_PORT4_OVERRIDE_POISON_DATA__SHIFT                   0x6
-+#define GDC_S2A0_S2A_DOORBELL_ENTRY_4_CTRL1__S2A_DOORBELL_PORT4_4K_PAGE_DECODE_DISABLE__SHIFT                 0x7
-+#define GDC_S2A0_S2A_DOORBELL_ENTRY_4_CTRL1__S2A_DOORBELL_PORT4_TARGET_PORT_TYPE_MASK                         0x00000003L
-+#define GDC_S2A0_S2A_DOORBELL_ENTRY_4_CTRL1__S2A_DOORBELL_PORT4_TARGET_DIEID_MASK                             0x0000000CL
-+#define GDC_S2A0_S2A_DOORBELL_ENTRY_4_CTRL1__S2A_DOORBELL_PORT4_TARGET_PORT_ID_MASK                           0x00000030L
-+#define GDC_S2A0_S2A_DOORBELL_ENTRY_4_CTRL1__S2A_DOORBELL_PORT4_OVERRIDE_POISON_DATA_MASK                     0x00000040L
-+#define GDC_S2A0_S2A_DOORBELL_ENTRY_4_CTRL1__S2A_DOORBELL_PORT4_4K_PAGE_DECODE_DISABLE_MASK                   0x00000080L
- //GDC_S2A0_S2A_DOORBELL_ENTRY_5_CTRL
- #define GDC_S2A0_S2A_DOORBELL_ENTRY_5_CTRL__S2A_DOORBELL_PORT5_ENABLE__SHIFT                                  0x0
- #define GDC_S2A0_S2A_DOORBELL_ENTRY_5_CTRL__S2A_DOORBELL_PORT5_AWID__SHIFT                                    0x1
+diff --git a/drivers/gpu/drm/amd/sriov/sriov.h b/drivers/gpu/drm/amd/sriov/sriov.h
+index f5387c25ac27..e17a88416215 100644
+--- a/drivers/gpu/drm/amd/sriov/sriov.h
++++ b/drivers/gpu/drm/amd/sriov/sriov.h
+@@ -34,6 +34,7 @@
+ #include "sriov_vfmgr.h"
+ 
+ struct amdgpu_device;
++struct pci_dev;
+ 
+ struct sriov_init_func {
+ 	const char *name;
+@@ -75,6 +76,14 @@ struct sriov_gmc_funcs {
+ };
+ 
+ struct sriov_nbio_funcs {
++	void (*enable_func_doorbell_access)(struct amdgpu_device *adev,
++					    bool enable);
++	void (*assign_multi_media_doorbell)(struct amdgpu_device *adev);
++	void (*enable_vf_access_mmio_over_512k)(struct amdgpu_device *adev);
++	void (*enable_vf_reg_write_access)(struct amdgpu_device *adev,
++					   unsigned int vf_idx);
++	void (*enable_pci_atomic_request)(struct amdgpu_device *adev);
++	void (*disable_vf_flr)(struct amdgpu_device *adev);
+ 	int (*mailbox_irq_enable)(struct amdgpu_device *adev,
+ 				  bool valid_enable, bool ack_enable);
+ 	int (*mailbox_get_index)(struct amdgpu_device *adev,
+@@ -89,6 +98,9 @@ struct sriov_nbio_funcs {
+ 				     unsigned int vf_idx, bool valid);
+ 	int (*mailbox_ack_msg)(struct amdgpu_device *adev, unsigned int vf_idx);
+ 	int (*mailbox_reset)(struct amdgpu_device *adev);
++	int (*gpuiov_set_vf_access)(struct amdgpu_device *adev,
++				    struct pci_dev *pdev, unsigned int vf_idx,
++				    u32 access_mask);
+ };
+ 
+ struct sriov_psp_funcs {
+diff --git a/drivers/gpu/drm/amd/sriov/sriov_nbif_v7_10.c b/drivers/gpu/drm/amd/sriov/sriov_nbif_v7_10.c
+index 94dd37110c7a..d0e8b2a34163 100644
+--- a/drivers/gpu/drm/amd/sriov/sriov_nbif_v7_10.c
++++ b/drivers/gpu/drm/amd/sriov/sriov_nbif_v7_10.c
+@@ -30,6 +30,8 @@
+ #include "nbif/nbif_7_10_0_sh_mask.h"
+ 
+ #define NBIF_V7_10_0_MAILBOX_DATA_LEN	4
++#define SRIOV_VPE_DOORBELL_INDEX	0x320
++#define SRIOV_VPE_DOORBELL_SIZE		4
+ 
+ #define SOC15_REG_OFFSET_NBIO_BLOCK(ip, inst, idx_vf, blk, reg_name) \
+ 	((idx_vf) == 0 ? SOC15_REG_OFFSET(ip, inst, reg##blk##_DEV0_EPF0_VF0_0_##reg_name) : \
+@@ -42,6 +44,128 @@
+ 	((idx_vf) == 7 ? SOC15_REG_OFFSET(ip, inst, reg##blk##_DEV0_EPF0_VF7_0_##reg_name) : \
+ 	SOC15_REG_OFFSET(ip, inst, reg##blk##_DEV0_EPF0_VF0_0_##reg_name)))))))))
+ 
++static void
++sriov_nbif_v7_10_enable_func_doorbell_access(struct amdgpu_device *adev,
++					     bool enable)
++{
++	u32 value = enable ? DOORBELL_ACCESS_EN_PF__DOORBELL_ACCESS_EN_PF_MASK : 0;
++	unsigned int num_vfs = min_t(unsigned int, adev->num_vfs, 8);
++
++	WREG32_SOC15(NBIO, 0, regDOORBELL_ACCESS_EN_PF, value);
++	if (num_vfs > 0)
++		WREG32_SOC15(NBIO, 0, regDOORBELL_ACCESS_EN_VF0, value);
++	if (num_vfs > 1)
++		WREG32_SOC15(NBIO, 0, regDOORBELL_ACCESS_EN_VF1, value);
++	if (num_vfs > 2)
++		WREG32_SOC15(NBIO, 0, regDOORBELL_ACCESS_EN_VF2, value);
++	if (num_vfs > 3)
++		WREG32_SOC15(NBIO, 0, regDOORBELL_ACCESS_EN_VF3, value);
++	if (num_vfs > 4)
++		WREG32_SOC15(NBIO, 0, regDOORBELL_ACCESS_EN_VF4, value);
++	if (num_vfs > 5)
++		WREG32_SOC15(NBIO, 0, regDOORBELL_ACCESS_EN_VF5, value);
++	if (num_vfs > 6)
++		WREG32_SOC15(NBIO, 0, regDOORBELL_ACCESS_EN_VF6, value);
++	if (num_vfs > 7)
++		WREG32_SOC15(NBIO, 0, regDOORBELL_ACCESS_EN_VF7, value);
++}
++
++static void sriov_nbif_v7_10_vpe_doorbell_init(struct amdgpu_device *adev)
++{
++	u32 doorbell_ctrl;
++	u32 doorbell_ctrl1;
++
++	doorbell_ctrl = RREG32_SOC15(NBIO, 0, regGDC_S2A0_S2A_DOORBELL_ENTRY_4_CTRL);
++	doorbell_ctrl = REG_SET_FIELD(doorbell_ctrl,
++				      GDC_S2A0_S2A_DOORBELL_ENTRY_4_CTRL,
++				      S2A_DOORBELL_PORT4_ENABLE, 1);
++	doorbell_ctrl = REG_SET_FIELD(doorbell_ctrl,
++				      GDC_S2A0_S2A_DOORBELL_ENTRY_4_CTRL,
++				      S2A_DOORBELL_PORT4_AWID, 0xf);
++	doorbell_ctrl = REG_SET_FIELD(doorbell_ctrl,
++				      GDC_S2A0_S2A_DOORBELL_ENTRY_4_CTRL,
++				      S2A_DOORBELL_PORT4_RANGE_OFFSET,
++				      SRIOV_VPE_DOORBELL_INDEX);
++	doorbell_ctrl = REG_SET_FIELD(doorbell_ctrl,
++				      GDC_S2A0_S2A_DOORBELL_ENTRY_4_CTRL,
++				      S2A_DOORBELL_PORT4_RANGE_SIZE,
++				      SRIOV_VPE_DOORBELL_SIZE);
++	doorbell_ctrl = REG_SET_FIELD(doorbell_ctrl,
++				      GDC_S2A0_S2A_DOORBELL_ENTRY_4_CTRL,
++				      S2A_DOORBELL_PORT4_AWADDR_31_28_VALUE, 0xf);
++	WREG32_SOC15(NBIO, 0, regGDC_S2A0_S2A_DOORBELL_ENTRY_4_CTRL, doorbell_ctrl);
++
++	doorbell_ctrl1 = RREG32_SOC15(NBIO, 0, regGDC_S2A0_S2A_DOORBELL_ENTRY_4_CTRL1);
++	doorbell_ctrl1 = REG_SET_FIELD(doorbell_ctrl1,
++				       GDC_S2A0_S2A_DOORBELL_ENTRY_4_CTRL1,
++				       S2A_DOORBELL_PORT4_TARGET_PORT_TYPE, 0);
++	doorbell_ctrl1 = REG_SET_FIELD(doorbell_ctrl1,
++				       GDC_S2A0_S2A_DOORBELL_ENTRY_4_CTRL1,
++				       S2A_DOORBELL_PORT4_TARGET_DIEID, 0);
++	doorbell_ctrl1 = REG_SET_FIELD(doorbell_ctrl1,
++				       GDC_S2A0_S2A_DOORBELL_ENTRY_4_CTRL1,
++				       S2A_DOORBELL_PORT4_TARGET_PORT_ID, 0);
++	WREG32_SOC15(NBIO, 0, regGDC_S2A0_S2A_DOORBELL_ENTRY_4_CTRL1,
++		     doorbell_ctrl1);
++}
++
++static void
++sriov_nbif_v7_10_assign_multi_media_doorbell(struct amdgpu_device *adev)
++{
++	sriov_nbif_v7_10_vpe_doorbell_init(adev);
++}
++
++static void
++sriov_nbif_v7_10_enable_vf_access_mmio_over_512k(struct amdgpu_device *adev)
++{
++	u32 val;
++
++	val = RREG32(SOC15_REG_OFFSET(NBIO, 0,
++				      regRCC_STRAP0_RCC_DEV0_EPF0_STRAP9));
++	val |= RCC_STRAP0_RCC_DEV0_EPF0_STRAP9__STRAP_NBIF_ROM_BAR_DIS_CHICKEN_DEV0_F0_MASK;
++	WREG32(SOC15_REG_OFFSET(NBIO, 0,
++				regRCC_STRAP0_RCC_DEV0_EPF0_STRAP9), val);
++}
++
++static void
++sriov_nbif_v7_10_enable_vf_reg_write_access(struct amdgpu_device *adev,
++					    unsigned int vf_idx)
++{
++	u32 val;
++
++	val = RREG32(SOC15_REG_OFFSET(NBIO, 0, regBIF_BX0_VF_REGWR_EN));
++	WREG32(SOC15_REG_OFFSET(NBIO, 0, regBIF_BX0_VF_REGWR_EN),
++	       val | BIT(vf_idx));
++}
++
++static void
++sriov_nbif_v7_10_enable_pci_atomic_request(struct amdgpu_device *adev)
++{
++	u16 val;
++	int pos;
++
++	pos = pci_find_capability(adev->pdev, PCI_CAP_ID_EXP);
++	if (!pos) {
++		dev_err(adev->dev, "SR-IOV: PCIE capability not found\n");
++		return;
++	}
++
++	pci_read_config_word(adev->pdev, pos + PCI_EXP_DEVCTL2, &val);
++	val |= PCI_EXP_DEVCTL2_ATOMIC_REQ;
++	pci_write_config_word(adev->pdev, pos + PCI_EXP_DEVCTL2, val);
++}
++
++static void sriov_nbif_v7_10_disable_vf_flr(struct amdgpu_device *adev)
++{
++	u32 val;
++
++	val = RREG32(SOC15_REG_OFFSET(NBIO, 0,
++				      regRCC_STRAP0_RCC_DEV0_EPF0_STRAP4));
++	val &= ~RCC_STRAP0_RCC_DEV0_EPF0_STRAP4__STRAP_FLR_EN_DEV0_F0_MASK;
++	WREG32(SOC15_REG_OFFSET(NBIO, 0,
++				regRCC_STRAP0_RCC_DEV0_EPF0_STRAP4), val);
++}
++
+ static int sriov_nbif_v7_10_mailbox_irq_enable(struct amdgpu_device *adev,
+ 					       bool valid_enable,
+ 					       bool ack_enable)
+@@ -209,7 +333,62 @@ static int sriov_nbif_v7_10_mailbox_reset(struct amdgpu_device *adev)
+ 	return 0;
+ }
+ 
++static int sriov_nbif_v7_10_gpuiov_set_vf_access(struct amdgpu_device *adev,
++						 struct pci_dev *pdev,
++						 unsigned int vf_idx,
++						 u32 access_mask)
++{
++	u32 bit;
++	u32 tmp;
++	u32 origin;
++
++	if (!pdev || vf_idx >= adev->num_vfs || vf_idx >= 31)
++		return -EINVAL;
++
++	bit = BIT(vf_idx);
++
++	tmp = RREG32_SOC15(NBIO, 0, regBIF_BX0_VF_FB_EN);
++	origin = tmp;
++	if (access_mask & SRIOV_VF_ACCESS_FB)
++		tmp |= bit;
++	else
++		tmp &= ~bit;
++	if (tmp != origin)
++		WREG32_SOC15(NBIO, 0, regBIF_BX0_VF_FB_EN, tmp);
++
++	tmp = RREG32_SOC15(NBIO, 0, regBIF_BX0_VF_DOORBELL_EN);
++	origin = tmp;
++	if (access_mask & SRIOV_VF_ACCESS_DOORBELL)
++		tmp |= bit;
++	else
++		tmp &= ~bit;
++	if (tmp != origin)
++		WREG32_SOC15(NBIO, 0, regBIF_BX0_VF_DOORBELL_EN, tmp);
++
++	tmp = RREG32_SOC15(NBIO, 0, regBIF_BX0_VF_REGWR_EN);
++	origin = tmp;
++	if (access_mask & SRIOV_VF_ACCESS_MMIO_REG_WRITE)
++		tmp |= bit;
++	else
++		tmp &= ~bit;
++	if (tmp != origin)
++		WREG32_SOC15(NBIO, 0, regBIF_BX0_VF_REGWR_EN, tmp);
++
++	return 0;
++}
++
+ const struct sriov_nbio_funcs sriov_nbif_v7_10_nbio_funcs = {
++	.enable_func_doorbell_access =
++		sriov_nbif_v7_10_enable_func_doorbell_access,
++	.assign_multi_media_doorbell =
++		sriov_nbif_v7_10_assign_multi_media_doorbell,
++	.enable_vf_access_mmio_over_512k =
++		sriov_nbif_v7_10_enable_vf_access_mmio_over_512k,
++	.enable_vf_reg_write_access =
++		sriov_nbif_v7_10_enable_vf_reg_write_access,
++	.enable_pci_atomic_request =
++		sriov_nbif_v7_10_enable_pci_atomic_request,
++	.disable_vf_flr = sriov_nbif_v7_10_disable_vf_flr,
+ 	.mailbox_irq_enable = sriov_nbif_v7_10_mailbox_irq_enable,
+ 	.mailbox_get_index = sriov_nbif_v7_10_mailbox_get_index,
+ 	.mailbox_update_index = sriov_nbif_v7_10_mailbox_update_index,
+@@ -218,4 +397,5 @@ const struct sriov_nbio_funcs sriov_nbif_v7_10_nbio_funcs = {
+ 	.mailbox_trn_msg_valid = sriov_nbif_v7_10_mailbox_trn_msg_valid,
+ 	.mailbox_ack_msg = sriov_nbif_v7_10_mailbox_ack_msg,
+ 	.mailbox_reset = sriov_nbif_v7_10_mailbox_reset,
++	.gpuiov_set_vf_access = sriov_nbif_v7_10_gpuiov_set_vf_access,
+ };
+diff --git a/drivers/gpu/drm/amd/sriov/sriov_vfmgr.c b/drivers/gpu/drm/amd/sriov/sriov_vfmgr.c
+index e3d5c9c196ef..21afb2e698f6 100644
+--- a/drivers/gpu/drm/amd/sriov/sriov_vfmgr.c
++++ b/drivers/gpu/drm/amd/sriov/sriov_vfmgr.c
+@@ -128,6 +128,59 @@ static int sriov_vfmgr_map_vf_dev_res(struct amdgpu_device *adev,
+ 	return -ENODEV;
+ }
+ 
++static void
++sriov_vfmgr_enable_func_doorbell_access(struct amdgpu_device *adev, bool enable)
++{
++	struct amdgpu_sriov *sriov = adev->sriov;
++
++	if (sriov->nbio_funcs->enable_func_doorbell_access)
++		sriov->nbio_funcs->enable_func_doorbell_access(adev, enable);
++}
++
++static void sriov_vfmgr_assign_multi_media_doorbell(struct amdgpu_device *adev)
++{
++	struct amdgpu_sriov *sriov = adev->sriov;
++
++	if (sriov->nbio_funcs->assign_multi_media_doorbell)
++		sriov->nbio_funcs->assign_multi_media_doorbell(adev);
++}
++
++static void
++sriov_vfmgr_enable_vf_access_mmio_over_512k(struct amdgpu_device *adev)
++{
++	struct amdgpu_sriov *sriov = adev->sriov;
++
++	if (sriov->nbio_funcs->enable_vf_access_mmio_over_512k)
++		sriov->nbio_funcs->enable_vf_access_mmio_over_512k(adev);
++}
++
++static void
++sriov_vfmgr_enable_vf_reg_write_access(struct amdgpu_device *adev,
++				       unsigned int vf_idx)
++{
++	struct amdgpu_sriov *sriov = adev->sriov;
++
++	if (sriov->nbio_funcs->enable_vf_reg_write_access)
++		sriov->nbio_funcs->enable_vf_reg_write_access(adev, vf_idx);
++}
++
++static void
++sriov_vfmgr_enable_pci_atomic_request(struct amdgpu_device *adev)
++{
++	struct amdgpu_sriov *sriov = adev->sriov;
++
++	if (sriov->nbio_funcs->enable_pci_atomic_request)
++		sriov->nbio_funcs->enable_pci_atomic_request(adev);
++}
++
++static void sriov_vfmgr_disable_vf_flr(struct amdgpu_device *adev)
++{
++	struct amdgpu_sriov *sriov = adev->sriov;
++
++	if (sriov->nbio_funcs->disable_vf_flr)
++		sriov->nbio_funcs->disable_vf_flr(adev);
++}
++
+ static int sriov_vfmgr_build_fb_layout(struct amdgpu_device *adev)
+ {
+ 	struct sriov_vfmgr *vfmgr = &adev->sriov->vfmgr;
+@@ -269,6 +322,10 @@ int sriov_vfmgr_set_vf_access(struct amdgpu_device *adev,
+ 	}
+ 
+ 	r = sriov_gpuiov_set_vf_access(adev, vf_idx, access_mode);
++	if (r == -EOPNOTSUPP && adev->sriov->nbio_funcs &&
++	    adev->sriov->nbio_funcs->gpuiov_set_vf_access)
++		r = adev->sriov->nbio_funcs->gpuiov_set_vf_access(
++			adev, res->pdev, vf_idx, access_mask);
+ 	if (r)
+ 		return r;
+ 
+@@ -352,8 +409,15 @@ static int sriov_vfmgr_hw_init(struct amdgpu_device *adev)
+ 		r = sriov_vfmgr_map_vf_dev_res(adev, i);
+ 		if (r)
+ 			goto err_unmap;
++		sriov_vfmgr_enable_vf_reg_write_access(adev, i);
+ 	}
+ 
++	sriov_vfmgr_enable_func_doorbell_access(adev, true);
++	sriov_vfmgr_assign_multi_media_doorbell(adev);
++	sriov_vfmgr_enable_pci_atomic_request(adev);
++	sriov_vfmgr_enable_vf_access_mmio_over_512k(adev);
++	sriov_vfmgr_disable_vf_flr(adev);
++
+ 	r = sriov_vfmgr_build_fb_layout(adev);
+ 	if (r)
+ 		goto err_unmap;
+@@ -370,6 +434,7 @@ static int sriov_vfmgr_hw_init(struct amdgpu_device *adev)
+ 	vfmgr->hw_init = false;
+ 	while (i--)
+ 		sriov_vfmgr_unmap_vf_dev_res(adev, i);
++	sriov_vfmgr_enable_func_doorbell_access(adev, false);
+ 	return r;
+ }
+ 
+@@ -380,6 +445,7 @@ static int sriov_vfmgr_hw_fini(struct amdgpu_device *adev)
+ 
+ 	for (i = 0; i < vfmgr->num_vfs; i++)
+ 		sriov_vfmgr_unmap_vf_dev_res(adev, i);
++	sriov_vfmgr_enable_func_doorbell_access(adev, false);
+ 	vfmgr->resources_ready = false;
+ 	vfmgr->hw_init = false;
+ 
 -- 
 2.34.1
 
