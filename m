@@ -2,102 +2,98 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 957E2606A322
-	for <amd-gfx@archiver.kernel.org>; Fri,  4 Dec 2026 10:57:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1FC8606A337
+	for <amd-gfx@archiver.kernel.org>; Fri,  4 Dec 2026 10:57:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=jASnrdJ4
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=vQKKAIjX
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2B177112ECC;
-	Fri,  4 Dec 2026 10:57:24 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 94351112EC4;
+	Fri,  4 Dec 2026 10:57:37 +0000 (UTC)
 Received: from PH8PR06CU001.outbound.protection.outlook.com
- (mail-westus3azon11012011.outbound.protection.outlook.com [40.107.209.11])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 52200112EC5
- for <amd-gfx@lists.freedesktop.org>; Fri,  4 Dec 2026 10:57:17 +0000 (UTC)
+ (mail-westus3azon11012020.outbound.protection.outlook.com [40.107.209.20])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0DF75112EC4
+ for <amd-gfx@lists.freedesktop.org>; Fri,  4 Dec 2026 10:57:31 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=sacfuQNcG6F70vB77tLTl5okkH7L1wLx612HyKC3Ga4MGwJtZKr8FLt/OsaGpcRRWmHEspfHsExm4WZZCTr90GTE7DG5Z9sWA2yFFwtJ6Qg5VPp9Cl6HMwXq6vBUXgOkzE88t5t87nu//5Sqpr2jZ39wEBrDohhHulkGj3OABxPyOZTrOkIzXIf0dnFX/hCPZpFZGznpSrKL9Q/vtdefKTgVuEiRCXsCaeTP2T+v5KBV+onBpqwx0pijwoqGQ4BoQDtEIcrEUBgTO+4jGScDKFtFqpFdRGsr2oYy8InbcizRnEP+2awi0Xgw372rAkwXSoYQ4/VQ0b/Yc9jB/9RolA==
+ b=iG1URIu59WxYclHviXUd6Wm4i7u7YqUnwHj2yn/jbFwiPxajlahGP+v53xaiJ6wWUduGngyDuIe56AkbQrgA9aTZopSE5Pl9g7M6l1bM4fU7qTkpZQlQP9uQLWqJ/xasUNsf9vjeUQLP2dC7jk23t+FXK3SbpRn64b3FFkyrqcVz+P/vLMj64SUEtyq/Z8RynufyE3WJEFjIENPSbIMutVP9d8lG6gfIpoa8DKUExKPlgVV7dIKrYLvs/poZD+m1MMNucHFmK7Kkyk6Bf60DvOWfdTOYvZ2FEeRs4fec8cqMAMD0IbVQYLFFNq/GuaAjglWKpzw+lVh9yl/WGPBPiA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=7PeDHVfDw4d88z7LuEnFENeiclVuDI0kJkt93u86MfI=;
- b=Rl41MzIOSTJq91IpzE05uLPEwnW4fgBRwo1wurdAkWPAsadEEffquuh6iWQEwnbg8oNfWhuu20RjcQfsgPaEdYZhGWn0V8hkN1//XBle4lqFmHEGMM6GLbaTqmnO1/FybyZEbz6bvSXzCvBkI5zM/4exfvARToUvo+Q6xJErW+K+BndmW0H0HweDnfO81byoW37FWF+rRl6n61Ek5kNKsWN5FhwuFOgbXHZxkbxbueB4IFWvkeNgn9Qrb69O3IklDCJFKWKamY0brZ1pjCzC1leNqMe//a4k6FEeNFCAo4CWsr8dYmIMXh78P2JfQ2mAEum4nA5F6/1wP/NIj/sVJA==
+ bh=ZWtIiuJV/1SAX3F9/nnCJKCFnuBsYeOxNiPJk2bAnuQ=;
+ b=QHLv3QHdffrki5h1Dvi68gcxxQsuPu4vOcnoXc9v8wSSp6Hzz8V7E4Wuk6aWL5eMKADqRfOOBHeOH+pwuGN/G+tzfKjBh5rPlLVC3kdJ56Drx9gcD1XEh1zR4kDSwqanT6RFPNic4z7vZvbAKXLHUFZXuQ1lwGVXHsRFMrXPNYoMQD5BFkFCFwUTs+CxG8W9Yz8gGuvCYwyI+ZI8eJt6ng8ucWyqorRZ1bjXtqkZKLuEgpjSyY4JCynkIIweorsg6qwfvrdb+p3Z1pKo4cvbGWsXV5HchHOZZem/ygSYpYz+UwJxmq1RoGIHRPvNoMGoGM6In9ie90pilDSWmwZNqw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=7PeDHVfDw4d88z7LuEnFENeiclVuDI0kJkt93u86MfI=;
- b=jASnrdJ4GR2ax9CHJ/0W0festiagL2IqvU1HItfLgjPxqFebRaKuyVSXY6Q1w5l1RFOx3+pNxKBPWCI4OfV0ghQM98oLz+FNs2CdNaP6UTkbnO4KW0kr5oC2+Q5lIscbkVnVGlzYWf7pxYV8ye0Wnd+/1k+GzKP/7hUdFJPaCsw=
-Received: from SJ0PR03CA0145.namprd03.prod.outlook.com (2603:10b6:a03:33c::30)
- by CY8PR12MB7756.namprd12.prod.outlook.com (2603:10b6:930:85::19)
- with Microsoft SMTP Server (version=TLS1_2,
+ bh=ZWtIiuJV/1SAX3F9/nnCJKCFnuBsYeOxNiPJk2bAnuQ=;
+ b=vQKKAIjXdIHTs8MANkkwSv5raLwa7XWDPqwPqwhXFvewV2VZJ57cVuILeGbADLIfGRMIy3vMQaIG9t888Uri9k5vSoivwT5m25hpZdK3JfrJZ23zjrG0bMBlGcEbbQtTZEJph20FI8ivOH26jbqOQ+aVndbqjHT0wNNr92sc19w=
+Received: from CH0PR03CA0445.namprd03.prod.outlook.com (2603:10b6:610:10e::31)
+ by DS0PR12MB7948.namprd12.prod.outlook.com (2603:10b6:8:152::17) with
+ Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Fri, 4 Dec
- 2026 10:57:12 +0000
-Received: from SJ5PEPF000001EA.namprd05.prod.outlook.com
- (2603:10b6:a03:33c:cafe::48) by SJ0PR03CA0145.outlook.office365.com
- (2603:10b6:a03:33c::30) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.592.12 via Frontend Transport; Fri, 4
- Dec 2026 10:57:12 +0000
+ 2026 10:57:24 +0000
+Received: from CH2PEPF000166BE.namprd04.prod.outlook.com
+ (2603:10b6:610:10e:cafe::64) by CH0PR03CA0445.outlook.office365.com
+ (2603:10b6:610:10e::31) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Fri, 4
+ Dec 2026 10:57:24 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com;
  dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
 Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
-Received: from satlexmb08.amd.com (165.204.84.17) by
- SJ5PEPF000001EA.mail.protection.outlook.com (10.167.242.198) with Microsoft
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ CH2PEPF000166BE.mail.protection.outlook.com (10.167.252.8) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 10:57:12 +0000
-Received: from satlexmb10.amd.com (10.181.42.219) by satlexmb08.amd.com
- (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
+ 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 10:57:24 +0000
+Received: from satlexmb07.amd.com (10.181.42.216) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 4 Dec
- 2026 04:57:11 -0600
-Received: from satlexmb07.amd.com (10.181.42.216) by satlexmb10.amd.com
- (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 4 Dec
- 2026 04:57:11 -0600
+ 2026 04:57:23 -0600
 Received: from br10-5-1-emily.amd.com (10.180.168.240) by satlexmb07.amd.com
  (10.181.42.216) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Fri, 4 Dec 2026 04:57:10 -0600
+ Transport; Fri, 4 Dec 2026 04:57:22 -0600
 From: Emily Deng <Emily.Deng@amd.com>
 To: <amd-gfx@lists.freedesktop.org>, <Alexander.Deucher@amd.com>,
  <Christian.Koenig@amd.com>
-Subject: [RFC PATCH v1 31/34] drm/amd/sriov: add scheduler event handling
-Date: Fri, 4 Dec 2026 18:57:09 +0800
-Message-ID: <730cf864fc4ddb981d1e00cfdad73db5d4eaa2b6.1796380206.git.Emily.Deng@amd.com>
+Subject: [RFC PATCH v1 32/34] drm/amd/sriov: add manual scheduler topology
+Date: Fri, 4 Dec 2026 18:57:17 +0800
+Message-ID: <25b158400fd3d65d894cb4fc4ac901948f97e684.1796380206.git.Emily.Deng@amd.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <cover.1796380206.git.Emily.Deng@amd.com>
 References: <cover.1796380206.git.Emily.Deng@amd.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ5PEPF000001EA:EE_|CY8PR12MB7756:EE_
-X-MS-Office365-Filtering-Correlation-Id: 55cd8750-56ea-4fa6-7eb6-08df51f559d1
+X-MS-TrafficTypeDiagnostic: CH2PEPF000166BE:EE_|DS0PR12MB7948:EE_
+X-MS-Office365-Filtering-Correlation-Id: b640c4d1-9a28-4106-3fdf-08df51f5611b
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|36860700016|1800799024|23010399003|82310400026|376014|22082099003|18002099003|10067099003|56012099006|261026130827099003|261026140227099003|261028144727099003|261022113327099003|261022105027099003|261026135527099003|261021133027099003|261026121527099003|261021130227099003|261022075727099003|261021121427099003|261021135927099003|261102123227099003|261022115727099003|261021123027099003|261009221227099003|261009223327099003|261009220027099003|261009223027099003|261009221727099003|11063799006|6133799003|3023799007;
-X-Microsoft-Antispam-Message-Info: Mv4Zmyjf5kuoaTNnFrKU3Q9GtQXzD6PYW8BumGCOFwaUAkh/QQjvFpr5PL9lfR3qXaBy38ncGzx34IfI7Fr65UuG5vGdMwKDTZQwG4GTi62CExB8yyK+9raDgFOOIbv4xr23DXwNtO5ADAqazCsISTQQpKRSl9+FPyinol1x1aS4IqPvi6pZYlAXQ6q+IjCA6pca0htr/0LVNjrkgLIxg+J07YLajZvJvR1rzoKEPxBxaSmJmopNTBjNH8h2Nzr62WuHibfkVwBRBbImY1fxe0Tm2I6xUYmZ66XzbsY2w6uzQUwPAdQZJhntSIt5NuRbJAd3WDUnBD9yTJ6eI2REXFKCHGGt1Jpf/PMYFj2tC1C5N2puXCuYVezMJaIlsxl7juxesgPQ69OzNuRPz1vTQv+3+Sy+LHirQT6RUDsA1YtaUDa4ewlthZvqEbGAe00uv1pR1k1VfxqppTmpLQxueDoTHNRni6W2ulWock+wrWVBr0Dsu3rrCG2zB8AtFJqEpQ7WtcQBYVyTAHpXPTO8liz0zVcmf/Av/ad4cE3KTCTaCt2Br372UZNXMiTZbw/aiE02EKoA6qgw4RV/H81QzAZnKpfHdij3/UVdYmfxzj+4/wZls2sv6OVJiVQgSNzP6+91noDdLHU0FVOeeEPJGMH4unfQ9orAyngzlVVNYKIakFJshLCr0zwnZ6/z3miJ25hEIURmc3AZlXA8d6UF6g==
+ ARA:13230040|82310400026|376014|36860700016|23010399003|1800799024|11063799006|6133799003|261009223027099003|3023799007|22082099003|18002099003|261022115727099003|56012099006|10067099003|261022075727099003|261102123227099003|261028144727099003|261022105027099003|261026121527099003|261026140227099003|261022113327099003|261021123027099003|261021121427099003;
+X-Microsoft-Antispam-Message-Info: peVyuiRUVm/WDcQj0mnXELdLnQor6atbamkoD2Q5wMounBY1ROg23UzM6X2DD27aCoaw2VHcu7izfZHcmyc2EhVDHobYqWO1dmyAj9IwTp/UGE7d+tY5eO1jvOldWiI09mZ4ZqE9DXsv13n3OLNY1xyGAxVLe6D29mjMFoeKqLZBFtJMLw7t+XT66hRpteRVStkNShlGakqmYJRXhEvKIdDu5E3S2P4vF4w890w1qHQp7xsKaMYjmAdkNIRWvVmYmVEJ7A5B53GH/jHP4qMszNVGBB1TuhD5jNkasIEO1Qqz5ELR+HWKA9RS2AyqsBhLrQDO5YqusGMhm9cS52D4kV87WIj58Y49nKwbsjJn4vDASNWzyF8HejdcQQqt03Ir0V3IF5jMS+lot580cnsEHTAfOiThQjM1Y/yKfrkwa6cw4ZcKy4aMcEU2UgHu6ikFKg7o9KM5txHn/cNUp58wFOdGaqrxwJF64OQK9DSQeaSxbqaaaP1H4ZWDjRh8uxfJ0S5dXbmovCcF0+41SrREz/euSwnLNgbj/dd9DDobcUOh2di588LrIZhXR2flZLC8hYsHVtAdkVpY02mih9nhytp0TRmqw11QKMyzqarKpqpLHVv2eE35Awoz7J1LT2uROUVdCftUeubdz0o8c0PdTLePYflG6PHCEfrP3QWrgQiGxsuUu0/lPvYpYC0yahKKXikNpVh6CitGze/qOVBiMA==
 X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:satlexmb08.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(36860700016)(1800799024)(23010399003)(82310400026)(376014)(22082099003)(18002099003)(10067099003)(56012099006)(261026130827099003)(261026140227099003)(261028144727099003)(261022113327099003)(261022105027099003)(261026135527099003)(261021133027099003)(261026121527099003)(261021130227099003)(261022075727099003)(261021121427099003)(261021135927099003)(261102123227099003)(261022115727099003)(261021123027099003)(261009221227099003)(261009223327099003)(261009220027099003)(261009223027099003)(261009221727099003)(11063799006)(6133799003)(3023799007);
+ IPV:NLI; SFV:NSPM; H:satlexmb07.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
+ SFS:(13230040)(82310400026)(376014)(36860700016)(23010399003)(1800799024)(11063799006)(6133799003)(261009223027099003)(3023799007)(22082099003)(18002099003)(261022115727099003)(56012099006)(10067099003)(261022075727099003)(261102123227099003)(261028144727099003)(261022105027099003)(261026121527099003)(261026140227099003)(261022113327099003)(261021123027099003)(261021121427099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: a//nklxKIhn6uwBJNzYJ67PrxriD6/Jx7bp8BsnifytHQmqG2HbgHPO1N3JVDMaApbMmpw7lQ6fiqz6sk4j0bvp+OqOq6W22kX6Sk94I0zuY0nKkFFdNwwjr2WchPFAIvh4bn56+QOobyutiTVSFhPQoD+6q07flPl+Edf3XSpbR6FN1Q0lX9Z8dDOLdcCnFB3gKNWl3+58tNWfb//R/lfTtT01jm1nQa5s9spnii3bKL+U/wIYf8eEBBJNex/9Bm84QWBYGGjwmWbuKw1hIDqKMBtqSiEg7MWglc616qyt7wthHRLIN5hQw7jPpkm1XeM8aagFouESq3h828qBopMbKLiGGvuAATV1Bnm9zW6gTkeCCZHVMdmvldHBhqPApCiwj7SBHRVtqRx1IwNm/NnbNIMgW6R3OD6nUIkKAKcoowOaR8Wgfa1UDCugWINVi
+X-MS-Exchange-AntiSpam-MessageData-0: 4Pgi19E8mUPDT6WhAfnsOT/MNLKHeLtUKr21RXXS5mCU50cMdX28hflXJFjpBy0O5MPrGUFlh3rUjMMjBA8YqKX3pkT/3515orvQOh6esNHH0apdPflGgqX/bFcJA8A7E9yDIPTMhm8BPRc5oAsehmbyZ1MAFYoWBwZwhoQWcH2DmAwFEfliCFG4mX5C6bBjHr0vzt1QI+Iw4Q1aTBZONHHTHDvFx2xzk2w/YBJTjnSMusKIETnEaOwOVudPRfdpY17IQaQ5Ya6CQuLgDOZBfSpTeGXQW1PUlzEG8P2kYkECgI62kOe4p1YS+CVAIH82TSzM54aEUZV0GQohypjujBKlvvzdID61Xo27YJaHGFqFRDXdsp7TV4NlGIKkorNLhGnNxqfaCtcUhEDJOwMF90GcJKd8Wb0Tlb7DUvPlNrP7veQvmfp9wLZD0257iPt1
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 10:57:12.4375 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 55cd8750-56ea-4fa6-7eb6-08df51f559d1
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 10:57:24.7346 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: b640c4d1-9a28-4106-3fdf-08df51f5611b
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
- Helo=[satlexmb08.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: SJ5PEPF000001EA.namprd05.prod.outlook.com
+ Helo=[satlexmb07.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: CH2PEPF000166BE.namprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR12MB7756
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB7948
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -115,246 +111,478 @@ X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the PF-side scheduler service, software event queue and worker used
-to serialize VF lifecycle requests from the mailbox layer. Implement
-event queue init/process start/stop, full-access arbitration for GPU
-init/fini/reset request and release handling, mailbox response routing
-and baseline VF event handlers.
+Add GPUIOV spatial-partition tables, VF-to-partition membership,
+world-switch object wiring and spatial-partition topology for
+the single-VF baseline.
 
 Signed-off-by: Emily Deng <Emily.Deng@amd.com>
 ---
- drivers/gpu/drm/amd/sriov/Makefile            |    4 +
- drivers/gpu/drm/amd/sriov/sriov.c             |    1 +
- drivers/gpu/drm/amd/sriov/sriov.h             |    2 +
- drivers/gpu/drm/amd/sriov/sriov_mailbox.c     |   10 +
- drivers/gpu/drm/amd/sriov/sriov_sched.c       |  128 ++
- drivers/gpu/drm/amd/sriov/sriov_sched_event.c | 1125 +++++++++++++++++
- drivers/gpu/drm/amd/sriov/sriov_sched_event.h |  177 +++
- .../drm/amd/sriov/sriov_sched_event_data.h    |   84 ++
- .../amd/sriov/sriov_sched_event_dispatch.c    |   88 ++
- .../amd/sriov/sriov_sched_event_dispatch.h    |   62 +
- .../amd/sriov/sriov_sched_event_handlers.c    |  179 +++
- .../amd/sriov/sriov_sched_event_handlers.h    |   55 +
- .../drm/amd/sriov/sriov_sched_event_priv.h    |   78 ++
- drivers/gpu/drm/amd/sriov/sriov_vfmgr.c       |    3 +
- 14 files changed, 1996 insertions(+)
- create mode 100644 drivers/gpu/drm/amd/sriov/sriov_sched.c
- create mode 100644 drivers/gpu/drm/amd/sriov/sriov_sched_event.c
- create mode 100644 drivers/gpu/drm/amd/sriov/sriov_sched_event.h
- create mode 100644 drivers/gpu/drm/amd/sriov/sriov_sched_event_data.h
- create mode 100644 drivers/gpu/drm/amd/sriov/sriov_sched_event_dispatch.c
- create mode 100644 drivers/gpu/drm/amd/sriov/sriov_sched_event_dispatch.h
- create mode 100644 drivers/gpu/drm/amd/sriov/sriov_sched_event_handlers.c
- create mode 100644 drivers/gpu/drm/amd/sriov/sriov_sched_event_handlers.h
- create mode 100644 drivers/gpu/drm/amd/sriov/sriov_sched_event_priv.h
+ drivers/gpu/drm/amd/sriov/Makefile            |   1 +
+ drivers/gpu/drm/amd/sriov/sriov.c             |   1 +
+ drivers/gpu/drm/amd/sriov/sriov.h             |   1 +
+ drivers/gpu/drm/amd/sriov/sriov_gfx_v13_0.c   |  22 +
+ drivers/gpu/drm/amd/sriov/sriov_gpuiov.c      |  98 ++-
+ drivers/gpu/drm/amd/sriov/sriov_gpuiov.h      |  31 +
+ drivers/gpu/drm/amd/sriov/sriov_sched.c       |  21 +
+ drivers/gpu/drm/amd/sriov/sriov_sched_event.c |  16 +-
+ drivers/gpu/drm/amd/sriov/sriov_sched_event.h |  11 +
+ .../gpu/drm/amd/sriov/sriov_sched_switch.c    | 611 ++++++++++++++++++
+ .../gpu/drm/amd/sriov/sriov_sched_switch.h    | 196 ++++++
+ 11 files changed, 1000 insertions(+), 9 deletions(-)
+ create mode 100644 drivers/gpu/drm/amd/sriov/sriov_sched_switch.c
+ create mode 100644 drivers/gpu/drm/amd/sriov/sriov_sched_switch.h
 
 diff --git a/drivers/gpu/drm/amd/sriov/Makefile b/drivers/gpu/drm/amd/sriov/Makefile
-index 455e6301b7f1..00888dbdaec4 100644
+index 00888dbdaec4..456649b99199 100644
 --- a/drivers/gpu/drm/amd/sriov/Makefile
 +++ b/drivers/gpu/drm/amd/sriov/Makefile
-@@ -34,5 +34,9 @@ AMD_SRIOV_FILES += ../sriov/sriov_mailbox.o
- AMD_SRIOV_FILES += ../sriov/sriov_nbif_v7_10.o
- AMD_SRIOV_FILES += ../sriov/sriov_ffbm.o
- AMD_SRIOV_FILES += ../sriov/sriov_vfmgr.o
-+AMD_SRIOV_FILES += ../sriov/sriov_sched.o
-+AMD_SRIOV_FILES += ../sriov/sriov_sched_event.o
-+AMD_SRIOV_FILES += ../sriov/sriov_sched_event_dispatch.o
-+AMD_SRIOV_FILES += ../sriov/sriov_sched_event_handlers.o
+@@ -38,5 +38,6 @@ AMD_SRIOV_FILES += ../sriov/sriov_sched.o
+ AMD_SRIOV_FILES += ../sriov/sriov_sched_event.o
+ AMD_SRIOV_FILES += ../sriov/sriov_sched_event_dispatch.o
+ AMD_SRIOV_FILES += ../sriov/sriov_sched_event_handlers.o
++AMD_SRIOV_FILES += ../sriov/sriov_sched_switch.o
  AMD_SRIOV_FILES += ../sriov/sriov_psp_15_0_3.o
  AMD_SRIOV_FILES += ../sriov/sriov_ip_discovery.o
 diff --git a/drivers/gpu/drm/amd/sriov/sriov.c b/drivers/gpu/drm/amd/sriov/sriov.c
-index 18ce8a88d4bf..52d97a8fff91 100644
+index 52d97a8fff91..d8000cc35c5e 100644
 --- a/drivers/gpu/drm/amd/sriov/sriov.c
 +++ b/drivers/gpu/drm/amd/sriov/sriov.c
-@@ -115,6 +115,7 @@ static int sriov_set_init_funcs(struct amdgpu_device *adev)
- 	sriov_init_func_add(adev, &sriov_mailbox_func);
- 	sriov_init_func_add(adev, &sriov_ffbm_func);
- 	sriov_init_func_add(adev, &sriov_vfmgr_func);
-+	sriov_init_func_add(adev, &sriov_sched_func);
- 	return 0;
- }
+@@ -136,6 +136,7 @@ static int sriov_early_init(struct amdgpu_ip_block *ip_block)
+ 		return -ENOMEM;
  
+ 	sriov->adev = adev;
++	sriov->flags = SRIOV_FLAG_DISABLE_SELF_SWITCH;
+ 	adev->sriov = sriov;
+ 
+ 	r = sriov_set_gfx_funcs(adev);
 diff --git a/drivers/gpu/drm/amd/sriov/sriov.h b/drivers/gpu/drm/amd/sriov/sriov.h
-index 0d4d4e61fe85..b01f2a36ebce 100644
+index b01f2a36ebce..fbb73be00cd5 100644
 --- a/drivers/gpu/drm/amd/sriov/sriov.h
 +++ b/drivers/gpu/drm/amd/sriov/sriov.h
-@@ -33,6 +33,7 @@
- #include "sriov_mailbox.h"
- #include "sriov_ffbm.h"
- #include "sriov_vfmgr.h"
-+#include "sriov_sched_event.h"
- #include "sriov_ip_discovery.h"
+@@ -54,6 +54,7 @@ struct sriov_init_func {
+ struct sriov_gfx_funcs {
+ 	const struct sriov_gpuiov_hw_sched_static_config *
+ 		(*get_gpuiov_ctrl_blocks)(unsigned int *num_blocks);
++	int (*sched_copy_static_spatial_part_table)(struct amdgpu_device *adev);
+ 	int (*toggle_rlcg_vf_interface)(struct amdgpu_device *adev,
+ 					unsigned int vf_idx, bool enable);
+ 	int (*gpuiov_set_cmd)(struct amdgpu_device *adev,
+diff --git a/drivers/gpu/drm/amd/sriov/sriov_gfx_v13_0.c b/drivers/gpu/drm/amd/sriov/sriov_gfx_v13_0.c
+index 8e96622a46e8..ffc6b2c0af26 100644
+--- a/drivers/gpu/drm/amd/sriov/sriov_gfx_v13_0.c
++++ b/drivers/gpu/drm/amd/sriov/sriov_gfx_v13_0.c
+@@ -24,9 +24,12 @@
  
- struct amdgpu_device;
-@@ -142,6 +143,7 @@ struct amdgpu_sriov {
- 	struct sriov_vf_state vfs[SRIOV_MAX_VF_SLOT];
- 	u64 vf_reserve_offset;
- 	u64 vf_reserve_size;
-+	struct sriov_sched sched;
- 	const struct sriov_init_func
- 		*init_funcs[SRIOV_MAX_INIT_FUNCS];
- 	unsigned int num_init_funcs;
-diff --git a/drivers/gpu/drm/amd/sriov/sriov_mailbox.c b/drivers/gpu/drm/amd/sriov/sriov_mailbox.c
-index 23c0b9a5c79f..a218918990b2 100644
---- a/drivers/gpu/drm/amd/sriov/sriov_mailbox.c
-+++ b/drivers/gpu/drm/amd/sriov/sriov_mailbox.c
-@@ -161,6 +161,16 @@ static void sriov_mailbox_handle_vf2pf_valid(struct amdgpu_device *adev,
- 			 vf_idx, msg_data[1], msg_data[2], msg_data[3]);
- 		return;
- 	}
-+	r = sriov_sched_queue_event_ex(
-+		adev, vf_idx, sched_event, SRIOV_GPUIOV_BLOCK_ALL,
-+		msg_data);
-+	if (r) {
-+		adev->sriov->sched.dropped_event_cnt++;
-+		dev_warn(adev->dev,
-+			 "SR-IOV mailbox: VF%u queue sched_event=%d failed r=%d dropped=%llu\n",
-+			 vf_idx, sched_event, r,
-+			 adev->sriov->sched.dropped_event_cnt);
-+	}
+ #include <linux/delay.h>
+ #include <linux/jiffies.h>
++#include <linux/string.h>
+ 
+ #include "amdgpu.h"
+ #include "sriov.h"
++#include "sriov_gpuiov.h"
++#include "sriov_sched_switch.h"
+ #include "sriov_gfx_v13_0.h"
+ #include "gc/gc_13_0_1_offset.h"
+ #include "gc/gc_13_0_1_sh_mask.h"
+@@ -56,6 +59,14 @@ sriov_gfx_v13_0_gpuiov_blocks[] = {
+ 	GFX_V13_0_GPUIOV_GFX_BLOCK("GFX_SCH0_RLCV", 0),
+ };
+ 
++static const struct sriov_sched_spatial_part
++sriov_gfx_v13_0_block_configs_1x1[] = {
++	{
++		.idx_vf_mask = BIT(0) | BIT(SRIOV_GPUIOV_PF_FUNC_ID),
++		.hw_sched_mask = BIT(SRIOV_GFX_V13_0_HW_SCHED_GFX_SCH0_RLCV),
++	},
++};
++
+ static const struct sriov_gpuiov_hw_sched_static_config *
+ sriov_gfx_v13_0_get_gpuiov_ctrl_blocks(unsigned int *num_blocks)
+ {
+@@ -67,6 +78,15 @@ sriov_gfx_v13_0_get_gpuiov_ctrl_blocks(unsigned int *num_blocks)
+ 	return sriov_gfx_v13_0_gpuiov_blocks;
  }
  
- static void sriov_mailbox_handle_pf2vf_ack(struct amdgpu_device *adev,
++static int
++sriov_gfx_v13_0_sched_copy_static_spatial_part_table(struct amdgpu_device *adev)
++{
++	return sriov_sched_apply_static_spatial_part_table(
++		adev, sriov_gfx_v13_0_block_configs_1x1,
++		ARRAY_SIZE(sriov_gfx_v13_0_block_configs_1x1), 1,
++		SRIOV_GFX_V13_0_HW_SCHED_GFX_SCH0_RLCV);
++}
++
+ static int sriov_gfx_v13_0_toggle_rlcg_vf_interface(struct amdgpu_device *adev,
+ 						    unsigned int vf_idx,
+ 						    bool enable)
+@@ -261,6 +281,8 @@ static u32 sriov_gfx_v13_0_gpuiov_cp_sched_state(struct amdgpu_device *adev,
+ 
+ const struct sriov_gfx_funcs sriov_gfx_v13_0_funcs = {
+ 	.get_gpuiov_ctrl_blocks = sriov_gfx_v13_0_get_gpuiov_ctrl_blocks,
++	.sched_copy_static_spatial_part_table =
++		sriov_gfx_v13_0_sched_copy_static_spatial_part_table,
+ 	.toggle_rlcg_vf_interface =
+ 		sriov_gfx_v13_0_toggle_rlcg_vf_interface,
+ 	.gpuiov_set_cmd = sriov_gfx_v13_0_gpuiov_set_cmd,
+diff --git a/drivers/gpu/drm/amd/sriov/sriov_gpuiov.c b/drivers/gpu/drm/amd/sriov/sriov_gpuiov.c
+index 58ae9a51bbc7..b86273822b3c 100644
+--- a/drivers/gpu/drm/amd/sriov/sriov_gpuiov.c
++++ b/drivers/gpu/drm/amd/sriov/sriov_gpuiov.c
+@@ -31,6 +31,7 @@
+ #include "amdgpu.h"
+ #include "sriov_iovm.h"
+ #include "sriov.h"
++#include "sriov_sched_switch.h"
+ 
+ #define SRIOV_GPUIOV_DEFAULT_CMD_TIMEOUT_US	(500 * 1000)
+ #define SRIOV_GPUIOV_EMU_CMD_TIMEOUT_US	(4 * 60 * 1000 * 1000)
+@@ -59,6 +60,7 @@ sriov_gpuiov_assign_ctrl_block(struct sriov_gpuiov *gpuiov,
+ 	ctrl_block->cur_vf_id = SRIOV_GPUIOV_INVALID_FUNC_ID;
+ 	ctrl_block->hw_inst = block->hw_inst;
+ 	ctrl_block->enabled = true;
++	ctrl_block->saved_rlcv_state = false;
+ 
+ 	return 0;
+ }
+@@ -497,6 +499,12 @@ static int sriov_gpuiov_cmd_locked(struct amdgpu_device *adev,
+ 	if (!hw_sched_mask)
+ 		return -EINVAL;
+ 
++	if (cmd == SRIOV_GPUIOV_CMD_SAVE_RLCV_STATE ||
++	    cmd == SRIOV_GPUIOV_CMD_LOAD_RLCV_STATE) {
++		r = 0;
++		goto mmio;
++	}
++
+ 	r = sriov_gpuiov_cmd_iovm_locked(adev, hw_sched_mask, vf_idx,
+ 					 next_vf_idx, cmd);
+ 	if (!r)
+@@ -504,6 +512,7 @@ static int sriov_gpuiov_cmd_locked(struct amdgpu_device *adev,
+ 	if (r != -EOPNOTSUPP && r != -ENODEV && r != -EIO)
+ 		return r;
+ 
++mmio:
+ 	for (hw_sched_id = 0; hw_sched_id < gpuiov->num_ctrl_blocks;
+ 	     hw_sched_id++) {
+ 		if (!(hw_sched_mask & BIT(hw_sched_id)))
+@@ -543,13 +552,98 @@ int sriov_gpuiov_cmd_vf(struct amdgpu_device *adev,
+ 	return r;
+ }
+ 
++int sriov_gpuiov_get_active_vf_idx(struct amdgpu_device *adev,
++				   unsigned int hw_sched_id,
++				   unsigned int *vf_idx)
++{
++	if (!adev->sriov->gfx_funcs ||
++	    !adev->sriov->gfx_funcs->gpuiov_get_active_vf_idx)
++		return -EOPNOTSUPP;
++
++	return adev->sriov->gfx_funcs->gpuiov_get_active_vf_idx(
++		adev, hw_sched_id, vf_idx);
++}
++
+ int sriov_gpuiov_save_rlcv_state(struct amdgpu_device *adev,
+ 				 unsigned int hw_sched_id,
+ 				 unsigned int vf_idx)
+ {
+-	return sriov_gpuiov_cmd_vf(
+-		adev, BIT(hw_sched_id), vf_idx,
++	struct sriov_hw_state_machine *hwsm;
++	struct sriov_gpuiov *gpuiov = &adev->sriov->gpuiov;
++	u32 state;
++	int r;
++
++	if (!sriov_gpuiov_is_hw_sched_type_gfx(gpuiov, hw_sched_id))
++		return 0;
++	if (!gpuiov->hw_init)
++		return -EINVAL;
++	if (!sriov_gpuiov_valid_func_id(gpuiov, vf_idx))
++		return -EINVAL;
++
++	hwsm = &adev->sriov->sched.hw_state_machine[hw_sched_id];
++	state = hwsm->cur_gpu_state;
++	if (state != SRIOV_GPUIOV_CMD_SAVE_GPU_STATE &&
++	    state != SRIOV_GPUIOV_CMD_RUN_GPU)
++		return 0;
++
++	mutex_lock(&gpuiov->lock);
++	r = sriov_gpuiov_cmd_direct_wait_locked(
++		adev, hw_sched_id, vf_idx,
++		sriov_gpuiov_invalid_idx_vf(gpuiov),
+ 		SRIOV_GPUIOV_CMD_SAVE_RLCV_STATE);
++	mutex_unlock(&gpuiov->lock);
++	if (r) {
++		dev_warn(adev->dev,
++			 "SR-IOV GPUIOV: save_rlcv failed hw_sched=%u vf=%u r=%d\n",
++			 hw_sched_id, vf_idx, r);
++		return r;
++	}
++
++	gpuiov->ctrl_blocks[hw_sched_id].saved_rlcv_state = true;
++
++	return 0;
++}
++
++int sriov_gpuiov_load_rlcv_state(struct amdgpu_device *adev,
++				 unsigned int hw_sched_id,
++				 unsigned int vf_idx)
++{
++	struct sriov_gpuiov *gpuiov = &adev->sriov->gpuiov;
++	int r;
++
++	if (!sriov_gpuiov_is_hw_sched_type_gfx(gpuiov, hw_sched_id))
++		return 0;
++	if (!gpuiov->hw_init)
++		return -EINVAL;
++	if (!sriov_gpuiov_valid_func_id(gpuiov, vf_idx))
++		return -EINVAL;
++
++	if (!gpuiov->ctrl_blocks[hw_sched_id].saved_rlcv_state)
++		return 0;
++
++	mutex_lock(&gpuiov->lock);
++	r = sriov_gpuiov_cmd_direct_wait_locked(
++		adev, hw_sched_id, vf_idx,
++		sriov_gpuiov_invalid_idx_vf(gpuiov),
++		SRIOV_GPUIOV_CMD_LOAD_RLCV_STATE);
++	mutex_unlock(&gpuiov->lock);
++	if (r) {
++		dev_warn(adev->dev,
++			 "SR-IOV GPUIOV: load_rlcv failed hw_sched=%u vf=%u r=%d\n",
++			 hw_sched_id, vf_idx, r);
++		return r;
++	}
++
++	return 0;
++}
++
++void sriov_gpuiov_reset_saved_rlcv_state(struct amdgpu_device *adev)
++{
++	struct sriov_gpuiov *gpuiov = &adev->sriov->gpuiov;
++	unsigned int i;
++
++	for (i = 0; i < gpuiov->num_ctrl_blocks; i++)
++		gpuiov->ctrl_blocks[i].saved_rlcv_state = false;
+ }
+ 
+ const struct sriov_init_func sriov_gpuiov_func = {
+diff --git a/drivers/gpu/drm/amd/sriov/sriov_gpuiov.h b/drivers/gpu/drm/amd/sriov/sriov_gpuiov.h
+index f638e486322c..00bf4f07abef 100644
+--- a/drivers/gpu/drm/amd/sriov/sriov_gpuiov.h
++++ b/drivers/gpu/drm/amd/sriov/sriov_gpuiov.h
+@@ -25,6 +25,7 @@
+ #ifndef __SRIOV_GPUIOV_H__
+ #define __SRIOV_GPUIOV_H__
+ 
++#include <linux/bitops.h>
+ #include <linux/bits.h>
+ #include <linux/mutex.h>
+ #include <linux/types.h>
+@@ -97,6 +98,7 @@ struct sriov_gpuiov_ctrl_block {
+ 	u32 cur_vf_id;
+ 	u8 hw_inst;
+ 	bool enabled;
++	bool saved_rlcv_state;
+ };
+ 
+ #define SRIOV_GPUIOV_MAX_CTRL_BLOCKS	(20)
+@@ -133,6 +135,28 @@ sriov_gpuiov_is_hw_sched_type_gfx(struct sriov_gpuiov *gpuiov,
+ 	       SRIOV_GPUIOV_SCHED_GFX;
+ }
+ 
++static inline bool
++sriov_gpuiov_hw_sched_active(struct sriov_gpuiov *gpuiov,
++			     unsigned int hw_sched_id)
++{
++	if (!gpuiov || hw_sched_id >= gpuiov->num_ctrl_blocks)
++		return false;
++
++	return gpuiov->ctrl_blocks[hw_sched_id].enabled;
++}
++
++#define sriov_gpuiov_vf_gpu_state(_gpuiov, _vf_idx, _hw_sched_id) ( \
++	(&(_gpuiov)->vf_gpu_states \
++	 [((_vf_idx) == SRIOV_GPUIOV_PF_FUNC_ID ? \
++	    (_gpuiov)->num_vfs : (_vf_idx)) * (_gpuiov)->num_ctrl_blocks + \
++	  (_hw_sched_id)]))
++
++#define BIT_MASK_UPPER(i) ((i) >= BITS_PER_LONG ? 0 : ~0UL << (i))
++
++#define sriov_gpuiov_for_each_hw_sched_id(_id, _mask) \
++	for ((_id) = ffs(_mask); (_id)-- != 0; \
++	     (_id) = ffs((_mask) & BIT_MASK_UPPER(_id + 1)))
++
+ extern const struct sriov_init_func sriov_gpuiov_func;
+ bool sriov_gpuiov_is_cmd_complete(struct amdgpu_device *adev,
+ 				  unsigned int hw_sched_id);
+@@ -147,5 +171,12 @@ int sriov_gpuiov_cmd_vf(struct amdgpu_device *adev,
+ int sriov_gpuiov_save_rlcv_state(struct amdgpu_device *adev,
+ 				 unsigned int hw_sched_id,
+ 				 unsigned int vf_idx);
++int sriov_gpuiov_load_rlcv_state(struct amdgpu_device *adev,
++				 unsigned int hw_sched_id,
++				 unsigned int vf_idx);
++void sriov_gpuiov_reset_saved_rlcv_state(struct amdgpu_device *adev);
++int sriov_gpuiov_get_active_vf_idx(struct amdgpu_device *adev,
++				   unsigned int hw_sched_id,
++				   unsigned int *vf_idx);
+ 
+ #endif
 diff --git a/drivers/gpu/drm/amd/sriov/sriov_sched.c b/drivers/gpu/drm/amd/sriov/sriov_sched.c
-new file mode 100644
-index 000000000000..268a6914f7a5
---- /dev/null
+index 268a6914f7a5..4fc1b4006640 100644
+--- a/drivers/gpu/drm/amd/sriov/sriov_sched.c
 +++ b/drivers/gpu/drm/amd/sriov/sriov_sched.c
-@@ -0,0 +1,128 @@
-+// SPDX-License-Identifier: MIT
-+/*
-+ * Copyright 2026 Advanced Micro Devices, Inc.
-+ *
-+ * Permission is hereby granted, free of charge, to any person obtaining a
-+ * copy of this software and associated documentation files (the "Software"),
-+ * to deal in the Software without restriction, including without limitation
-+ * the rights to use, copy, modify, merge, publish, distribute, sublicense,
-+ * and/or sell copies of the Software, and to permit persons to whom the
-+ * Software is furnished to do so, subject to the following conditions:
-+ *
-+ * The above copyright notice and this permission notice shall be included in
-+ * all copies or substantial portions of the Software.
-+ *
-+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
-+ * THE COPYRIGHT HOLDER(S) OR AUTHOR(S) BE LIABLE FOR ANY CLAIM, DAMAGES OR
-+ * OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
-+ * ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
-+ * OTHER DEALINGS IN THE SOFTWARE.
-+ *
-+ */
-+
-+#include "amdgpu.h"
-+#include "sriov.h"
-+
-+static void sriov_sched_reset_vf_runtime_state(struct sriov_sched_vf *vf);
-+
-+void sriov_sched_init_vf_state(struct amdgpu_device *adev,
-+			       struct sriov_sched_vf *vf)
-+{
-+	sriov_sched_reset_vf_runtime_state(vf);
-+}
-+
-+static void
-+sriov_sched_reset_vf_runtime_state(struct sriov_sched_vf *vf)
-+{
-+	vf->state = SRIOV_SCHED_VF_UNAVAILABLE;
-+	vf->full_access_event = SRIOV_EVENT_INVALID;
-+	vf->full_access_start = 0;
-+	vf->init_data_ready = false;
-+	vf->in_full_access = false;
-+	vf->guest_gpu_init_flags = 0;
-+	vf->guest_crit_region_caps = 0;
-+	vf->guest_crit_region_version = 0;
-+}
-+
-+static int sriov_sched_sw_init(struct amdgpu_device *adev)
-+{
-+	struct sriov_sched *sched = &adev->sriov->sched;
-+	unsigned int i;
+@@ -24,6 +24,7 @@
+ 
+ #include "amdgpu.h"
+ #include "sriov.h"
++#include "sriov_sched_switch.h"
+ 
+ static void sriov_sched_reset_vf_runtime_state(struct sriov_sched_vf *vf);
+ 
+@@ -38,6 +39,8 @@ sriov_sched_reset_vf_runtime_state(struct sriov_sched_vf *vf)
+ {
+ 	vf->state = SRIOV_SCHED_VF_UNAVAILABLE;
+ 	vf->full_access_event = SRIOV_EVENT_INVALID;
++	vf->ws_mask = 0;
++	vf->hw_sched_mask = 0;
+ 	vf->full_access_start = 0;
+ 	vf->init_data_ready = false;
+ 	vf->in_full_access = false;
+@@ -89,19 +92,37 @@ static int sriov_sched_sw_fini(struct amdgpu_device *adev)
+ static int sriov_sched_hw_init(struct amdgpu_device *adev)
+ {
+ 	struct sriov_sched *sched = &adev->sriov->sched;
 +	int r;
-+
-+	if (!adev->num_vfs)
-+		return -EINVAL;
-+
-+	sched->num_vfs = adev->num_vfs;
-+	for (i = 0; i < SRIOV_MAX_VF_SLOT; i++)
-+		sriov_sched_reset_vf_runtime_state(&sched->vfs[i]);
-+
-+	sriov_sched_event_queue_init(adev);
-+
-+	r = sriov_sched_event_queue_process_init(adev);
+ 
+ 	if (!sched->sw_init)
+ 		return -EINVAL;
+ 
++	r = sriov_sched_copy_static_spatial_part_table(adev);
 +	if (r)
-+		goto err;
++		return r;
 +
-+	sched->sw_init = true;
++	r = sriov_sched_ws_init(adev);
++	if (r)
++		goto err_switch_fini;
 +
-+	return 0;
+ 	sched->hw_init = true;
+ 
+ 	return 0;
 +
-+err:
-+	sched->num_vfs = 0;
++err_switch_fini:
++	sriov_sched_ws_fini(adev);
 +	return r;
-+}
+ }
+ 
+ static int sriov_sched_hw_fini(struct amdgpu_device *adev)
+ {
+ 	struct sriov_sched *sched = &adev->sriov->sched;
+ 
++	if (!sched->hw_init)
++		return 0;
 +
-+static int sriov_sched_sw_fini(struct amdgpu_device *adev)
-+{
-+	struct sriov_sched *sched = &adev->sriov->sched;
-+
-+	sriov_sched_event_queue_process_fini(adev);
-+	sriov_sched_event_queue_fini(adev);
-+	sched->num_vfs = 0;
-+	sched->sw_init = false;
-+
-+	return 0;
-+}
-+
-+static int sriov_sched_hw_init(struct amdgpu_device *adev)
-+{
-+	struct sriov_sched *sched = &adev->sriov->sched;
-+
-+	if (!sched->sw_init)
-+		return -EINVAL;
-+
-+	sched->hw_init = true;
-+
-+	return 0;
-+}
-+
-+static int sriov_sched_hw_fini(struct amdgpu_device *adev)
-+{
-+	struct sriov_sched *sched = &adev->sriov->sched;
-+
-+	sched->hw_init = false;
-+
-+	return 0;
-+}
-+
-+static int sriov_sched_late_init(struct amdgpu_device *adev)
-+{
-+	return sriov_sched_event_queue_process_start(adev);
-+}
-+
-+static void sriov_sched_late_fini(struct amdgpu_device *adev)
-+{
-+	sriov_sched_event_queue_process_stop(adev);
-+}
-+
-+const struct sriov_init_func sriov_sched_func = {
-+	.name = "sched",
-+	.sw_init = sriov_sched_sw_init,
-+	.sw_fini = sriov_sched_sw_fini,
-+	.hw_init = sriov_sched_hw_init,
-+	.hw_fini = sriov_sched_hw_fini,
-+	.late_init = sriov_sched_late_init,
-+	.late_fini = sriov_sched_late_fini,
-+};
++	sriov_sched_stop_all(adev);
++	sriov_sched_ws_fini(adev);
+ 	sched->hw_init = false;
+ 
+ 	return 0;
 diff --git a/drivers/gpu/drm/amd/sriov/sriov_sched_event.c b/drivers/gpu/drm/amd/sriov/sriov_sched_event.c
-new file mode 100644
-index 000000000000..11155c6539ed
---- /dev/null
+index 11155c6539ed..eadce6abefca 100644
+--- a/drivers/gpu/drm/amd/sriov/sriov_sched_event.c
 +++ b/drivers/gpu/drm/amd/sriov/sriov_sched_event.c
-@@ -0,0 +1,1125 @@
+@@ -28,15 +28,21 @@
+ 
+ #include "amdgpu.h"
+ #include "sriov.h"
++#include "sriov_sched_switch.h"
+ #include "sriov_sched_event_dispatch.h"
+ #include "sriov_sched_event_priv.h"
+ 
++#define SRIOV_SCHED_EXCLUSIVE_TIMEOUT_MS_1VF	3000
+ #define SRIOV_SCHED_EXCLUSIVE_TIMEOUT_MS_COMMON	1500
+ #define SRIOV_SCHED_EVENT_QUEUE_SIZE		256
+ 
+ static unsigned int
+ sriov_sched_full_access_timeout_ms(struct amdgpu_device *adev)
+ {
++	struct sriov_sched *sched = &adev->sriov->sched;
++
++	if (sched->num_vf_per_gfx_sched == 1)
++		return SRIOV_SCHED_EXCLUSIVE_TIMEOUT_MS_1VF;
+ 	return SRIOV_SCHED_EXCLUSIVE_TIMEOUT_MS_COMMON;
+ }
+ 
+@@ -249,7 +255,7 @@ static bool sriov_sched_single_vf_path(struct amdgpu_device *adev)
+ {
+ 	struct sriov_sched *sched = &adev->sriov->sched;
+ 
+-	return sched->num_vfs == 1 ||
++	return sched->num_vf_per_gfx_sched == 1 ||
+ 	       sriov_sched_active_vf_count(sched) == 0;
+ }
+ 
+@@ -533,9 +539,7 @@ sriov_sched_handle_req_gpu_reset(struct amdgpu_device *adev,
+ static void sriov_sched_rlc_enter_safe_mode_vf(struct amdgpu_device *adev,
+ 					       unsigned int vf_idx)
+ {
+-	struct sriov_sched_vf *vf =
+-		sriov_sched_vf_slot(&adev->sriov->sched, vf_idx);
+-	u32 xcc_mask = vf ? vf->xcc_mask : 0;
++	u32 xcc_mask = sriov_sched_get_xcc_mask_by_vf(adev, vf_idx);
+ 	int xcc_id;
+ 
+ 	if (!xcc_mask)
+@@ -548,9 +552,7 @@ static void sriov_sched_rlc_enter_safe_mode_vf(struct amdgpu_device *adev,
+ static void sriov_sched_rlc_exit_safe_mode_vf(struct amdgpu_device *adev,
+ 					      unsigned int vf_idx)
+ {
+-	struct sriov_sched_vf *vf =
+-		sriov_sched_vf_slot(&adev->sriov->sched, vf_idx);
+-	u32 xcc_mask = vf ? vf->xcc_mask : 0;
++	u32 xcc_mask = sriov_sched_get_xcc_mask_by_vf(adev, vf_idx);
+ 	int xcc_id;
+ 
+ 	if (!xcc_mask)
+diff --git a/drivers/gpu/drm/amd/sriov/sriov_sched_event.h b/drivers/gpu/drm/amd/sriov/sriov_sched_event.h
+index 24cd5d0da7ad..8f274bd2c26b 100644
+--- a/drivers/gpu/drm/amd/sriov/sriov_sched_event.h
++++ b/drivers/gpu/drm/amd/sriov/sriov_sched_event.h
+@@ -36,6 +36,7 @@
+ #include "sriov_gpuiov.h"
+ #include "sriov_mailbox.h"
+ #include "sriov_sched_event_data.h"
++#include "sriov_sched_switch.h"
+ 
+ struct amdgpu_device;
+ struct sriov_init_func;
+@@ -100,10 +101,20 @@ struct sriov_sched_vf {
+ 
+ struct sriov_sched {
+ 	unsigned int num_vfs;
++	unsigned int num_ws;
++	unsigned int num_spatial_partitions;
++	unsigned int num_vf_per_gfx_sched;
++	u32 time_quanta_option[SRIOV_GPUIOV_BLOCK_MAX];
+ 	bool setup_vf_timeslice;
+ 	bool sw_init;
+ 	bool hw_init;
+ 	bool event_enabled;
++	struct sriov_hw_state_machine
++		hw_state_machine[SRIOV_GPUIOV_MAX_CTRL_BLOCKS];
++	struct sriov_sched_ws
++		ws[SRIOV_SCHED_MAX_WS];
++	struct sriov_sched_spatial_part
++		spatial_parts[SRIOV_SCHED_MAX_SPATIAL_PARTITIONS];
+ 	struct workqueue_struct *wq;
+ 	struct work_struct work;
+ 	struct delayed_work timeout_work;
+diff --git a/drivers/gpu/drm/amd/sriov/sriov_sched_switch.c b/drivers/gpu/drm/amd/sriov/sriov_sched_switch.c
+new file mode 100644
+index 000000000000..fccd33e49961
+--- /dev/null
++++ b/drivers/gpu/drm/amd/sriov/sriov_sched_switch.c
+@@ -0,0 +1,611 @@
 +// SPDX-License-Identifier: MIT
 +/*
 + * Copyright 2026 Advanced Micro Devices, Inc.
@@ -379,1113 +607,599 @@ index 000000000000..11155c6539ed
 + *
 + */
 +
-+#include <linux/jiffies.h>
-+#include <linux/list.h>
-+#include <linux/slab.h>
-+
 +#include "amdgpu.h"
 +#include "sriov.h"
-+#include "sriov_sched_event_dispatch.h"
-+#include "sriov_sched_event_priv.h"
++#include "sriov_sched_switch.h"
 +
-+#define SRIOV_SCHED_EXCLUSIVE_TIMEOUT_MS_COMMON	1500
-+#define SRIOV_SCHED_EVENT_QUEUE_SIZE		256
-+
-+static unsigned int
-+sriov_sched_full_access_timeout_ms(struct amdgpu_device *adev)
-+{
-+	return SRIOV_SCHED_EXCLUSIVE_TIMEOUT_MS_COMMON;
-+}
-+
-+static int sriov_sched_sanitize_queue_event(struct amdgpu_device *adev,
-+					    unsigned int vf_idx,
-+					    enum sriov_sched_event_id id)
++int sriov_sched_apply_static_spatial_part_table(
++	struct amdgpu_device *adev,
++	const struct sriov_sched_spatial_part *table,
++	unsigned int table_len, unsigned int gfx_partition_count,
++	unsigned int gfx_sch0_hw_sched_id)
 +{
 +	struct sriov_sched *sched = &adev->sriov->sched;
-+	const struct sriov_sched_event_desc *desc;
++	unsigned int i;
++	u32 num_vf = sched->num_vfs;
 +
-+	if (!sched->hw_init || !sched->wq)
++	if (!table || !table_len || !num_vf || !gfx_partition_count)
 +		return -EINVAL;
-+	if (!sriov_sched_vf_idx_valid(sched, vf_idx))
-+		return -EINVAL;
-+
-+	desc = sriov_sched_event_get_desc(id);
-+	if (!desc || desc->priority >= SRIOV_SCHED_EVENT_PRIO_MAX)
++	if (num_vf % gfx_partition_count)
 +		return -EINVAL;
 +
-+	return 0;
-+}
++	memset(sched->spatial_parts, 0, sizeof(sched->spatial_parts));
 +
-+static void sriov_sched_remove_duplicated_event(
-+	struct sriov_sched *sched,
-+	enum sriov_sched_event_priority priority,
-+	const struct sriov_sched_event *new_event)
-+{
-+	struct sriov_sched_event *event;
-+	struct sriov_sched_event *tmp;
++	sched->num_spatial_partitions = table_len;
++	sched->num_vf_per_gfx_sched = num_vf / gfx_partition_count;
 +
-+	list_for_each_entry_safe(event, tmp, &sched->event_list[priority], node) {
-+		if (event->idx_vf != new_event->idx_vf)
-+			continue;
-+
-+		if (sched->next_event == event)
-+			sched->next_event = NULL;
-+		list_del(&event->node);
-+		kfree(event);
-+		sched->dropped_event_cnt++;
-+	}
-+}
-+
-+static void sriov_sched_clear_event_list(struct sriov_sched *sched)
-+{
-+	struct sriov_sched_event *event;
-+	struct sriov_sched_event *tmp;
-+	unsigned int i;
-+
-+	list_for_each_entry_safe(event, tmp, &sched->event_queue, node) {
-+		list_del(&event->node);
-+		kfree(event);
-+	}
-+	sched->queued_event_depth = 0;
-+
-+	for (i = 0; i < SRIOV_SCHED_EVENT_PRIO_MAX; i++) {
-+		list_for_each_entry_safe(event, tmp, &sched->event_list[i], node) {
-+			list_del(&event->node);
-+			kfree(event);
-+		}
++	for (i = 0; i < sched->num_spatial_partitions; i++) {
++		sched->spatial_parts[i].hw_sched_mask = table[i].hw_sched_mask;
++		sched->spatial_parts[i].idx_vf_mask =
++			(table[i].idx_vf_mask & ((1U << num_vf) - 1)) |
++			BIT(SRIOV_GPUIOV_PF_FUNC_ID);
++		sched->spatial_parts[i].xcc_mask =
++			table[i].hw_sched_mask >> gfx_sch0_hw_sched_id;
 +	}
 +
-+	sched->curr_event_priority = 0;
-+	sched->next_event = NULL;
++	return sched->spatial_parts[0].idx_vf_mask &&
++	       sched->spatial_parts[0].hw_sched_mask ? 0 : -EINVAL;
 +}
 +
-+static void sriov_sched_event_queue_pop(struct sriov_sched *sched,
-+					struct list_head *head)
++int sriov_sched_copy_static_spatial_part_table(struct amdgpu_device *adev)
 +{
-+	INIT_LIST_HEAD(head);
-+	list_splice_tail_init(&sched->event_queue, head);
-+	sched->queued_event_depth = 0;
-+}
++	if (!adev->sriov || !adev->sriov->gfx_funcs ||
++	    !adev->sriov->gfx_funcs->sched_copy_static_spatial_part_table)
++		return -EOPNOTSUPP;
 +
-+static bool sriov_sched_has_pending_events(struct sriov_sched *sched)
-+{
-+	unsigned int i;
-+
-+	if (!list_empty(&sched->event_queue))
-+		return true;
-+
-+	for (i = 0; i < SRIOV_SCHED_EVENT_PRIO_MAX; i++) {
-+		if (!list_empty(&sched->event_list[i]))
-+			return true;
-+	}
-+
-+	return false;
-+}
-+
-+static void sriov_sched_arrange_event_list(struct sriov_sched *sched,
-+					   struct list_head *head)
-+{
-+	struct sriov_sched_event *event;
-+	struct sriov_sched_event *tmp;
-+	enum sriov_sched_event_priority priority;
-+
-+	list_for_each_entry_safe(event, tmp, head, node) {
-+		const struct sriov_sched_event_desc *desc;
-+
-+		desc = sriov_sched_event_get_desc(event->id);
-+		if (!desc || desc->priority >= SRIOV_SCHED_EVENT_PRIO_MAX) {
-+			list_del(&event->node);
-+			kfree(event);
-+			sched->dropped_event_cnt++;
-+			continue;
-+		}
-+
-+		priority = desc->priority;
-+		if (desc->remove_duplicate)
-+			sriov_sched_remove_duplicated_event(sched, priority,
-+							    event);
-+		list_move_tail(&event->node, &sched->event_list[priority]);
-+	}
-+
-+	sched->curr_event_priority = 0;
-+	sched->next_event = NULL;
-+}
-+
-+static struct sriov_sched_event *
-+sriov_sched_pick_next_event(struct sriov_sched *sched)
-+{
-+	struct sriov_sched_event *event;
-+	struct list_head *event_list = NULL;
-+	struct list_head queue_events;
-+	unsigned int i;
-+
-+	if (!list_empty(&sched->event_queue)) {
-+		sriov_sched_event_queue_pop(sched, &queue_events);
-+		sriov_sched_arrange_event_list(sched, &queue_events);
-+	}
-+
-+	if (!sched->next_event) {
-+		for (i = 0; i < SRIOV_SCHED_EVENT_PRIO_MAX; i++) {
-+			if (!list_empty(&sched->event_list[i])) {
-+				event_list = &sched->event_list[i];
-+				sched->curr_event_priority = i;
-+				break;
-+			}
-+		}
-+		if (!event_list)
-+			return NULL;
-+
-+		event = list_first_entry(event_list, struct sriov_sched_event,
-+					 node);
-+	} else {
-+		event = sched->next_event;
-+	}
-+
-+	i = sched->curr_event_priority;
-+	event_list = &sched->event_list[i];
-+	if (event->node.next == event_list) {
-+		for (i++; i < SRIOV_SCHED_EVENT_PRIO_MAX; i++) {
-+			if (!list_empty(&sched->event_list[i])) {
-+				event_list = &sched->event_list[i];
-+				sched->curr_event_priority = i;
-+				break;
-+			}
-+		}
-+		sched->next_event = i == SRIOV_SCHED_EVENT_PRIO_MAX ?
-+			NULL : list_first_entry(event_list,
-+						struct sriov_sched_event, node);
-+	} else {
-+		sched->next_event = list_next_entry(event, node);
-+	}
-+
-+	list_del(&event->node);
-+	return event;
-+}
-+
-+bool
-+sriov_sched_is_event_pair(const struct sriov_sched_vf *vf,
-+			  enum sriov_sched_event_id id)
-+{
-+	switch (vf->full_access_event) {
-+	case SRIOV_EVENT_REQ_GPU_INIT:
-+	case SRIOV_EVENT_REQ_GPU_RESET:
-+		return id == SRIOV_EVENT_REL_GPU_INIT;
-+	case SRIOV_EVENT_REQ_GPU_FINI:
-+		return id == SRIOV_EVENT_REL_GPU_FINI;
-+	default:
-+		return false;
-+	}
-+}
-+
-+bool
-+sriov_sched_any_share_engine_vf_in_full_access(
-+	struct sriov_sched *sched, unsigned int vf_idx)
-+{
-+	if (!sriov_sched_vf_idx_valid(sched, vf_idx))
-+		return false;
-+
-+	return sched->logical_sched_fa_mask &
-+	       sched->vfs[vf_idx].ws_mask;
-+}
-+
-+unsigned int
-+sriov_sched_active_vf_count(struct sriov_sched *sched)
-+{
-+	unsigned int i;
-+	unsigned int count = 0;
-+
-+	for (i = 0; i < sched->num_vfs; i++) {
-+		if (sched->vfs[i].state == SRIOV_SCHED_VF_ACTIVE)
-+			count++;
-+	}
-+
-+	return count;
-+}
-+
-+static bool sriov_sched_single_vf_path(struct amdgpu_device *adev)
-+{
-+	struct sriov_sched *sched = &adev->sriov->sched;
-+
-+	return sched->num_vfs == 1 ||
-+	       sriov_sched_active_vf_count(sched) == 0;
-+}
-+
-+static bool sriov_sched_cp_sched_state(struct amdgpu_device *adev,
-+				       unsigned int vf_idx)
-+{
-+	if (!adev->sriov->gfx_funcs ||
-+	    !adev->sriov->gfx_funcs->gpuiov_cp_sched_state)
-+		return true;
-+
-+	return adev->sriov->gfx_funcs->gpuiov_cp_sched_state(adev, vf_idx) != 0;
++	return adev->sriov->gfx_funcs->sched_copy_static_spatial_part_table(adev);
 +}
 +
 +static void
-+sriov_sched_queue_timeout_check(struct amdgpu_device *adev)
++sriov_sched_ws_clear_vf_mapping(struct sriov_sched *sched)
++{
++	unsigned int i;
++
++	for (i = 0; i < SRIOV_MAX_VF_SLOT; i++) {
++		sched->vfs[i].ws_mask = 0;
++		sched->vfs[i].hw_sched_mask = 0;
++		sched->vfs[i].xcc_mask = 0;
++		memset(sched->vfs[i].block_map, 0,
++		       sizeof(sched->vfs[i].block_map));
++	}
++}
++
++static void
++sriov_sched_vf_map_add(struct amdgpu_device *adev,
++		       struct sriov_sched_vf *vf,
++		       struct sriov_sched_spatial_part *spatial_part)
 +{
 +	struct sriov_sched *sched = &adev->sriov->sched;
-+	struct sriov_sched_vf *vf;
-+	unsigned long flags;
-+	unsigned long timeout;
-+	unsigned long now;
-+	unsigned long delay = 0;
-+	unsigned long remain;
-+	unsigned int i;
-+	bool pending = false;
++	struct sriov_gpuiov *gpuiov = &adev->sriov->gpuiov;
++	unsigned int hw_sched_id;
++	unsigned int ws_idx;
++	enum sriov_gpuiov_sched_block sched_block;
 +
-+	timeout = msecs_to_jiffies(sriov_sched_full_access_timeout_ms(adev));
-+	now = jiffies;
-+	spin_lock_irqsave(&sched->lock, flags);
-+	if (!sched->event_enabled)
-+		goto unlock;
++	vf->ws_mask |= spatial_part->ws_mask;
++	vf->hw_sched_mask |= spatial_part->hw_sched_mask;
++	vf->xcc_mask |= spatial_part->xcc_mask;
 +
-+	for (i = 0; i < sched->num_vfs; i++) {
-+		vf = &sched->vfs[i];
-+		if (!vf->in_full_access)
++	for (hw_sched_id = 0; hw_sched_id < gpuiov->num_ctrl_blocks;
++	     hw_sched_id++) {
++		if (!(vf->hw_sched_mask & BIT(hw_sched_id)))
 +			continue;
-+		if (!time_after(vf->full_access_start + timeout, now)) {
-+			delay = 0;
-+			pending = true;
++		if (!gpuiov->ctrl_blocks[hw_sched_id].enabled)
++			continue;
++
++		sched_block = gpuiov->ctrl_blocks[hw_sched_id].sched_block;
++		if (sched_block >= SRIOV_GPUIOV_BLOCK_MAX)
++			continue;
++
++		vf->block_map[sched_block].hw_sched_mask |= BIT(hw_sched_id);
++	}
++
++	for (ws_idx = 0; ws_idx < sched->num_ws; ws_idx++) {
++		if (!(spatial_part->ws_mask & BIT(ws_idx)))
++			continue;
++
++		sched_block = sched->ws[ws_idx].sched_block;
++		if (sched_block >= SRIOV_GPUIOV_BLOCK_MAX)
++			continue;
++
++		vf->block_map[sched_block].ws_mask |= BIT(ws_idx);
++	}
++}
++
++static void
++sriov_sched_part_mapping_init(struct amdgpu_device *adev)
++{
++	struct sriov_sched *sched = &adev->sriov->sched;
++	struct sriov_sched_spatial_part *part;
++	unsigned int idx_part;
++	unsigned int ws_idx;
++	unsigned int vf_idx;
++
++	sriov_sched_ws_clear_vf_mapping(sched);
++
++	for (idx_part = 0; idx_part < sched->num_spatial_partitions; idx_part++) {
++		part = &sched->spatial_parts[idx_part];
++		part->ws_mask = 0;
++
++		for (ws_idx = 0; ws_idx < sched->num_ws; ws_idx++) {
++			if (!sched->ws[ws_idx].enabled)
++				continue;
++			if (!(part->hw_sched_mask &
++			      sched->ws[ws_idx].hw_sched_mask))
++				continue;
++
++			part->ws_mask |= BIT(ws_idx);
++		}
++
++		for (vf_idx = 0; vf_idx <= SRIOV_GPUIOV_PF_FUNC_ID;
++		     vf_idx++) {
++			struct sriov_sched_vf *vf;
++
++			if (!(part->idx_vf_mask & BIT(vf_idx)))
++				continue;
++
++			vf = sriov_sched_vf_slot(sched, vf_idx);
++			if (!vf)
++				continue;
++
++			sriov_sched_vf_map_add(adev, vf, part);
++		}
++	}
++}
++
++static void
++sriov_sched_ws_init_hw_state_baseline(struct amdgpu_device *adev)
++{
++	struct sriov_sched *sched = &adev->sriov->sched;
++	struct sriov_gpuiov *gpuiov = &adev->sriov->gpuiov;
++	unsigned int hw_sched_id;
++	unsigned int vf_idx;
++	unsigned int slot;
++
++	for (hw_sched_id = 0; hw_sched_id < SRIOV_GPUIOV_MAX_CTRL_BLOCKS;
++	     hw_sched_id++)
++		mutex_init(&sched->hw_state_machine[hw_sched_id].lock);
++
++	slot = gpuiov->num_vfs;
++	for (hw_sched_id = 0; hw_sched_id < gpuiov->num_ctrl_blocks;
++	     hw_sched_id++) {
++		if (!gpuiov->ctrl_blocks[hw_sched_id].enabled)
++			continue;
++
++		gpuiov->vf_gpu_states[slot * gpuiov->num_ctrl_blocks +
++				      hw_sched_id] =
++			SRIOV_GPUIOV_CMD_SHUTDOWN_GPU;
++	}
++
++	for (vf_idx = 0; vf_idx < gpuiov->num_vfs; vf_idx++) {
++		for (hw_sched_id = 0; hw_sched_id < gpuiov->num_ctrl_blocks;
++		     hw_sched_id++) {
++			if (!gpuiov->ctrl_blocks[hw_sched_id].enabled)
++				continue;
++
++			*sriov_gpuiov_vf_gpu_state(gpuiov, vf_idx,
++						   hw_sched_id) =
++				SRIOV_GPUIOV_CMD_SHUTDOWN_GPU;
++		}
++	}
++}
++
++static void
++sriov_sched_ws_fini_hw_state_baseline(struct amdgpu_device *adev)
++{
++	struct sriov_sched *sched = &adev->sriov->sched;
++	unsigned int hw_sched_id;
++
++	for (hw_sched_id = 0; hw_sched_id < SRIOV_GPUIOV_MAX_CTRL_BLOCKS;
++	     hw_sched_id++)
++		mutex_destroy(&sched->hw_state_machine[hw_sched_id].lock);
++}
++
++static int sriov_sched_ws_init_sw_config(struct amdgpu_device *adev)
++{
++	struct sriov_sched *sched = &adev->sriov->sched;
++	struct sriov_gpuiov *gpuiov = &adev->sriov->gpuiov;
++	struct sriov_sched_ws *ws;
++	struct sriov_sched_spatial_part *part;
++	unsigned int ws_idx = 0;
++	unsigned int start_idx = 0;
++	unsigned int hw_sched_id;
++	unsigned int idx_part;
++	unsigned int i;
++	bool hit;
++
++	memset(sched->ws, 0, sizeof(sched->ws));
++	sched->num_ws = 0;
++
++	for (idx_part = 0; idx_part < sched->num_spatial_partitions; idx_part++) {
++		part = &sched->spatial_parts[idx_part];
++
++		for (hw_sched_id = 0; hw_sched_id < gpuiov->num_ctrl_blocks;
++		     hw_sched_id++) {
++			if (!(part->hw_sched_mask & BIT(hw_sched_id)))
++				continue;
++			if (!gpuiov->ctrl_blocks[hw_sched_id].enabled)
++				continue;
++
++			hit = false;
++			for (i = 0; i < sched->num_ws; i++) {
++				ws = &sched->ws[i];
++				if (!ws->enabled)
++					continue;
++				if (!(ws->hw_sched_mask & BIT(hw_sched_id)))
++					continue;
++				hit = true;
++				break;
++			}
++			if (hit)
++				continue;
++
++			for (i = start_idx; i < sched->num_ws; i++) {
++				ws = &sched->ws[i];
++				if (!ws->enabled)
++					continue;
++				if (ws->sched_block !=
++				    gpuiov->ctrl_blocks[hw_sched_id].sched_block)
++					continue;
++
++				ws->hw_sched_mask |= BIT(hw_sched_id);
++				hit = true;
++				break;
++			}
++			if (hit)
++				continue;
++
++			if (ws_idx >= SRIOV_SCHED_MAX_WS)
++				return -ENOSPC;
++
++			ws = &sched->ws[ws_idx];
++			ws->adev = adev;
++			ws->enabled = true;
++			ws->sched_block =
++				gpuiov->ctrl_blocks[hw_sched_id].sched_block;
++			ws->sched_mode =
++				gpuiov->ctrl_blocks[hw_sched_id].sched_mode;
++			ws->curr_idx_vf = SRIOV_GPUIOV_PF_FUNC_ID;
++			ws->curr_vf_state =
++				SRIOV_GPUIOV_CMD_SHUTDOWN_GPU;
++			ws->hw_sched_mask = BIT(hw_sched_id);
++			ws_idx++;
++			sched->num_ws = ws_idx;
++		}
++
++		start_idx = ws_idx;
++	}
++
++	return sched->num_ws ? 0 : -EINVAL;
++}
++
++int sriov_sched_ws_init(struct amdgpu_device *adev)
++{
++	struct sriov_sched *sched = &adev->sriov->sched;
++	struct sriov_gpuiov *gpuiov = &adev->sriov->gpuiov;
++	struct sriov_sched_ws *ws;
++	unsigned int i;
++	int r;
++
++	if (!sched->sw_init || !adev->sriov->gpuiov.hw_init)
++		return -EINVAL;
++	if (!sched->num_spatial_partitions)
++		return -EINVAL;
++
++	r = sriov_sched_ws_init_sw_config(adev);
++	if (r)
++		return r;
++
++	r = sriov_sched_ws_remap_vf_assignment(adev);
++	if (r)
++		return r;
++
++	sriov_sched_ws_init_hw_state_baseline(adev);
++
++	for (i = 0; i < sched->num_ws; i++) {
++		ws = &sched->ws[i];
++		unsigned int hw_sched_id;
++
++		if (!ws->enabled)
 +			break;
++
++		ws->funcs = NULL;
++		for (hw_sched_id = 0; hw_sched_id < gpuiov->num_ctrl_blocks;
++		     hw_sched_id++) {
++			if (!(ws->hw_sched_mask & BIT(hw_sched_id)))
++				continue;
++			if (!gpuiov->ctrl_blocks[hw_sched_id].enabled)
++				continue;
++
++			ws->sched_mode =
++				gpuiov->ctrl_blocks[hw_sched_id].sched_mode;
++			sched->hw_state_machine[hw_sched_id].mode =
++				SRIOV_HW_SCHED_MODE_MANUAL;
 +		}
-+		remain = vf->full_access_start + timeout - now;
-+		if (!pending || remain < delay)
-+			delay = remain;
-+		pending = true;
++
++		if (!ws->funcs || !ws->funcs->init)
++			continue;
++
++		r = ws->funcs->init(adev, ws);
++		if (r)
++			goto err_fini;
 +	}
 +
-+	if (pending)
-+		mod_delayed_work(sched->wq, &sched->timeout_work, delay);
-+	else
-+		cancel_delayed_work(&sched->timeout_work);
++	return 0;
 +
-+unlock:
-+	spin_unlock_irqrestore(&sched->lock, flags);
-+}
-+
-+void sriov_sched_clear_init_data_ready(struct amdgpu_device *adev,
-+				       unsigned int vf_idx)
-+{
-+	struct sriov_sched *sched;
-+
-+	if (!adev->sriov)
-+		return;
-+
-+	sched = &adev->sriov->sched;
-+	if (!sriov_sched_vf_idx_valid(sched, vf_idx))
-+		return;
-+
-+	sched->vfs[vf_idx].init_data_ready = false;
-+}
-+
-+static int sriov_sched_psp_set_mb_int(struct amdgpu_device *adev,
-+				      unsigned int vf_idx, bool enable)
-+{
-+	if (!amdgpu_sriov_pf(adev))
-+		return 0;
-+	if (!adev->sriov->psp_funcs || !adev->sriov->psp_funcs->set_mb_int)
-+		return 0;
-+
-+	return adev->sriov->psp_funcs->set_mb_int(adev, vf_idx, enable);
-+}
-+
-+static int
-+sriov_sched_toggle_rlcg_vf_interface(struct amdgpu_device *adev,
-+				     unsigned int vf_idx, bool enable)
-+{
-+	if (!adev->sriov->gfx_funcs ||
-+	    !adev->sriov->gfx_funcs->toggle_rlcg_vf_interface)
-+		return 0;
-+
-+	return adev->sriov->gfx_funcs->toggle_rlcg_vf_interface(adev, vf_idx,
-+								enable);
-+}
-+
-+static void
-+sriov_sched_close_full_access_gates(struct amdgpu_device *adev,
-+				    unsigned int vf_idx, u32 access)
-+{
-+	if (access & SRIOV_VF_ACCESS_MMIO_REG_WRITE)
-+		sriov_sched_toggle_rlcg_vf_interface(adev, vf_idx, false);
-+	sriov_vfmgr_set_vf_access(adev, vf_idx, access, false);
-+	if (access == SRIOV_VF_ACCESS_ALL)
-+		sriov_sched_psp_set_mb_int(adev, vf_idx, false);
-+}
-+
-+int sriov_sched_check_vf2pf_data(struct amdgpu_device *adev,
-+				 unsigned int vf_idx)
-+{
-+	struct amd_sriov_msg_vf2pf_info *vf2pf;
-+	int r;
-+
-+	vf2pf = kzalloc_obj(*vf2pf);
-+	if (!vf2pf)
-+		return -ENOMEM;
-+
-+	r = sriov_vfmgr_retrieve_vf2pf_message(adev, vf_idx, vf2pf);
-+	kfree(vf2pf);
++err_fini:
++	while (i--) {
++		ws = &sched->ws[i];
++		if (ws->enabled && ws->funcs &&
++		    ws->funcs->fini)
++			ws->funcs->fini(adev, ws);
++	}
 +
 +	return r;
 +}
 +
-+int sriov_sched_handle_req_gpu_init_data(struct amdgpu_device *adev,
-+					 struct sriov_sched_event *event)
-+{
-+	unsigned int vf_idx = event->idx_vf;
-+	const u32 *data = event->data;
-+	struct sriov_sched *sched = &adev->sriov->sched;
-+	struct sriov_sched_vf *vf = &sched->vfs[vf_idx];
-+	struct sriov_vf_state *state = &adev->sriov->vfs[vf_idx];
-+	int r;
-+
-+	vf->guest_gpu_init_flags = data[1];
-+	state->guest_gpu_init_flags = data[1];
-+	vf->guest_crit_region_caps = SRIOV_CRIT_CAP_BIT(GPU_CRIT_REGION_V1);
-+	state->guest_crit_region_caps = vf->guest_crit_region_caps;
-+	vf->guest_crit_region_version = GPU_CRIT_REGION_V1;
-+	state->vf_crit_region = GPU_CRIT_REGION_V1;
-+
-+	r = sriov_vfmgr_set_vf_access(adev, vf_idx, SRIOV_VF_ACCESS_FB, true);
-+	if (r)
-+		dev_warn(adev->dev,
-+			 "SR-IOV sched: VF%u enable FB access for init data failed r=%d\n",
-+			 vf_idx, r);
-+
-+	r = sriov_vfmgr_init_crit_region(adev, vf_idx);
-+	if (r) {
-+		dev_warn(adev->dev,
-+			 "SR-IOV sched: VF%u init critical region failed r=%d\n",
-+			 vf_idx, r);
-+		goto set_cond_avail;
-+	}
-+
-+	r = sriov_vfmgr_update_init_data(adev, vf_idx);
-+	if (r) {
-+		dev_err(adev->dev,
-+			"SR-IOV sched: VF%u update init data failed r=%d, not sending GPU_INIT_DATA_READY\n",
-+			vf_idx, r);
-+		goto set_cond_avail;
-+	}
-+
-+	r = sriov_vfmgr_update_pf2vf_message(adev, vf_idx);
-+	if (r) {
-+		dev_err(adev->dev,
-+			"SR-IOV sched: VF%u update PF2VF init data failed r=%d, not sending GPU_INIT_DATA_READY\n",
-+			vf_idx, r);
-+		goto set_cond_avail;
-+	}
-+
-+	r = sriov_mailbox_send_init_data(adev, vf_idx);
-+	if (r)
-+		return r;
-+
-+	vf->init_data_ready = true;
-+	if (vf->state == SRIOV_SCHED_VF_UNAVAILABLE ||
-+	    vf->state == SRIOV_SCHED_VF_COND_AVAIL)
-+		vf->state = SRIOV_SCHED_VF_AVAILABLE;
-+	sched->req_gpu_init_data_cnt++;
-+
-+	return 0;
-+
-+set_cond_avail:
-+	vf->state = SRIOV_SCHED_VF_COND_AVAIL;
-+	vf->init_data_ready = false;
-+	return -EOPNOTSUPP;
-+}
-+
-+static int
-+sriov_sched_handle_req_gpu_init(struct amdgpu_device *adev,
-+				unsigned int vf_idx,
-+				enum sriov_gpuiov_sched_block sched_block)
++void sriov_sched_ws_fini(struct amdgpu_device *adev)
 +{
 +	struct sriov_sched *sched = &adev->sriov->sched;
-+	struct sriov_sched_vf *vf = &sched->vfs[vf_idx];
-+	int r;
++	struct sriov_sched_ws *ws;
++	unsigned int i;
 +
-+	if (vf->state == SRIOV_SCHED_VF_UNAVAILABLE ||
-+	    vf->state == SRIOV_SCHED_VF_COND_AVAIL)
-+		return -EINVAL;
-+
-+	if (!vf->init_data_ready) {
-+		struct sriov_sched_event init_data_event = {
-+			.idx_vf = vf_idx,
-+			.data = { 0, 0, GPU_CRIT_REGION_V1, 0 },
-+		};
-+
-+		r = sriov_sched_handle_req_gpu_init_data(adev,
-+							 &init_data_event);
-+		if (r)
-+			return r;
-+	}
-+
-+	if (!vf->init_data_ready) {
-+		r = sriov_vfmgr_update_init_data(adev, vf_idx);
-+		if (r)
-+			return r;
-+
-+		r = sriov_vfmgr_update_pf2vf_message(adev, vf_idx);
-+		if (r)
-+			return r;
-+	}
-+
-+	vf->init_data_ready = false;
-+	sched->req_gpu_init_cnt++;
-+
-+	return 0;
-+}
-+
-+static int
-+sriov_sched_handle_req_gpu_fini(struct amdgpu_device *adev,
-+				unsigned int vf_idx,
-+				enum sriov_gpuiov_sched_block sched_block)
-+{
-+	struct sriov_sched *sched = &adev->sriov->sched;
-+	struct sriov_sched_vf *vf = &sched->vfs[vf_idx];
-+	int r;
-+
-+	if (vf->state == SRIOV_SCHED_VF_AVAILABLE) {
-+		dev_warn(adev->dev,
-+			 "SR-IOV sched: REQ_GPU_FINI for available VF%u, send READY\n",
-+			 vf_idx);
-+		sriov_mailbox_send_ready_to_access(adev, vf_idx);
-+		return -EINVAL;
-+	}
-+
-+	if (vf->state != SRIOV_SCHED_VF_ACTIVE) {
-+		dev_warn(adev->dev,
-+			 "SR-IOV sched: REQ_GPU_FINI invalid for non-active VF%u\n",
-+			 vf_idx);
-+		return -EINVAL;
-+	}
-+
-+	sched->req_gpu_fini_cnt++;
-+
-+	return 0;
-+}
-+
-+static int
-+sriov_sched_handle_req_gpu_reset(struct amdgpu_device *adev,
-+				 unsigned int vf_idx,
-+				 enum sriov_gpuiov_sched_block sched_block)
-+{
-+	struct sriov_sched *sched = &adev->sriov->sched;
-+	struct sriov_sched_vf *vf = &sched->vfs[vf_idx];
-+	int r;
-+
-+	if (vf->state != SRIOV_SCHED_VF_AVAILABLE &&
-+	    vf->state != SRIOV_SCHED_VF_ACTIVE)
-+		return -EINVAL;
-+
-+	r = sriov_vfmgr_update_pf2vf_message(adev, vf_idx);
-+	if (r)
-+		return r;
-+
-+	vf->state = SRIOV_SCHED_VF_AVAILABLE;
-+	vf->init_data_ready = false;
-+	sched->req_gpu_reset_cnt++;
-+
-+	return 0;
-+}
-+
-+static void sriov_sched_rlc_enter_safe_mode_vf(struct amdgpu_device *adev,
-+					       unsigned int vf_idx)
-+{
-+	struct sriov_sched_vf *vf =
-+		sriov_sched_vf_slot(&adev->sriov->sched, vf_idx);
-+	u32 xcc_mask = vf ? vf->xcc_mask : 0;
-+	int xcc_id;
-+
-+	if (!xcc_mask)
-+		xcc_mask = BIT(0);
-+
-+	for_each_inst(xcc_id, xcc_mask)
-+		amdgpu_gfx_rlc_enter_safe_mode(adev, xcc_id);
-+}
-+
-+static void sriov_sched_rlc_exit_safe_mode_vf(struct amdgpu_device *adev,
-+					      unsigned int vf_idx)
-+{
-+	struct sriov_sched_vf *vf =
-+		sriov_sched_vf_slot(&adev->sriov->sched, vf_idx);
-+	u32 xcc_mask = vf ? vf->xcc_mask : 0;
-+	int xcc_id;
-+
-+	if (!xcc_mask)
-+		xcc_mask = BIT(0);
-+
-+	for_each_inst(xcc_id, xcc_mask)
-+		amdgpu_gfx_rlc_exit_safe_mode(adev, xcc_id);
-+}
-+
-+static void
-+sriov_sched_clear_full_access(struct amdgpu_device *adev, unsigned int vf_idx)
-+{
-+	struct sriov_sched *sched = &adev->sriov->sched;
-+	struct sriov_sched_vf *vf = &sched->vfs[vf_idx];
-+
-+	vf->in_full_access = false;
-+	vf->full_access_event = SRIOV_EVENT_INVALID;
-+	vf->full_access_start = 0;
-+	vf->used_time_full_access = 0;
-+	sched->logical_sched_fa_mask &= ~vf->ws_mask;
-+	sriov_sched_queue_timeout_check(adev);
-+}
-+
-+void sriov_sched_exit_full_access_timeout(struct amdgpu_device *adev,
-+					  unsigned int vf_idx)
-+{
-+	struct sriov_sched *sched = &adev->sriov->sched;
-+	struct sriov_sched_vf *vf = &sched->vfs[vf_idx];
-+
-+	if (!vf->in_full_access)
++	if (!sched->num_ws && !sched->num_spatial_partitions)
 +		return;
 +
-+	dev_warn(adev->dev,
-+		 "SR-IOV sched: VF%u full access timeout/mismatch exit event=0x%x\n",
-+		 vf_idx, vf->full_access_event);
-+
-+	vf->state = SRIOV_SCHED_VF_AVAILABLE;
-+	vf->init_data_ready = false;
-+
-+	sriov_sched_rlc_exit_safe_mode_vf(adev, vf_idx);
-+	sriov_sched_close_full_access_gates(
-+		adev, vf_idx,
-+		SRIOV_VF_ACCESS_DOORBELL |
-+		SRIOV_VF_ACCESS_MMIO_REG_WRITE);
-+
-+	sriov_sched_psp_set_mb_int(adev, vf_idx, false);
-+	sriov_sched_toggle_rlcg_vf_interface(adev, vf_idx, false);
-+	sriov_sched_clear_full_access(adev, vf_idx);
-+	sched->full_access_timeout_cnt++;
++	for (i = 0; i < sched->num_ws; i++) {
++		ws = &sched->ws[i];
++		if (ws->enabled && ws->funcs &&
++		    ws->funcs->fini)
++			ws->funcs->fini(adev, ws);
++	}
++	sriov_sched_ws_fini_hw_state_baseline(adev);
++	memset(sched->ws, 0, sizeof(sched->ws));
++	memset(sched->spatial_parts, 0, sizeof(sched->spatial_parts));
++	sched->num_ws = 0;
++	sched->num_spatial_partitions = 0;
++	if (sched->sw_init)
++		sriov_sched_ws_clear_vf_mapping(sched);
 +}
 +
-+int sriov_sched_handle_orphan_vf(struct amdgpu_device *adev,
-+				 unsigned int vf_idx)
++int sriov_sched_ws_remap_vf_assignment(struct amdgpu_device *adev)
 +{
 +	struct sriov_sched *sched = &adev->sriov->sched;
-+	struct sriov_sched_vf *vf = &sched->vfs[vf_idx];
++	struct sriov_sched_ws *ws;
++	struct sriov_sched_spatial_part *part;
++	unsigned int idx_part;
++	unsigned int ws_idx;
++	bool hit;
 +
-+	if (vf->state != SRIOV_SCHED_VF_ACTIVE)
-+		return 0;
++	sriov_sched_ws_clear_vf_mapping(sched);
 +
-+	vf->state = SRIOV_SCHED_VF_AVAILABLE;
++	for (ws_idx = 0; ws_idx < sched->num_ws; ws_idx++)
++		sched->ws[ws_idx].allowed_vf_assignment = 0;
 +
-+	return 0;
-+}
++	for (idx_part = 0; idx_part < sched->num_spatial_partitions; idx_part++) {
++		part = &sched->spatial_parts[idx_part];
++		part->ws_mask = 0;
++		hit = false;
 +
-+int sriov_sched_enter_full_access(struct amdgpu_device *adev,
-+				  const struct sriov_sched_event *event)
-+{
-+	struct sriov_sched *sched = &adev->sriov->sched;
-+	struct sriov_sched_vf *vf = &sched->vfs[event->idx_vf];
-+	bool rlc_safe_entered = false;
-+	int r;
++		for (ws_idx = 0; ws_idx < sched->num_ws; ws_idx++) {
++			ws = &sched->ws[ws_idx];
++			if (!ws->enabled)
++				continue;
++			if (!(ws->hw_sched_mask & part->hw_sched_mask))
++				continue;
 +
-+	if (vf->in_full_access) {
-+		sched->full_access_error_cnt++;
-+		return -EBUSY;
-+	}
-+
-+	if (event->id == SRIOV_EVENT_REQ_GPU_INIT ||
-+	    event->id == SRIOV_EVENT_REQ_GPU_RESET) {
-+		r = sriov_sched_handle_orphan_vf(adev, event->idx_vf);
-+		if (r)
-+			goto err_restart_sched;
-+	}
-+
-+	r = sriov_sched_psp_set_mb_int(adev, event->idx_vf, true);
-+	if (r)
-+		goto err_restart_sched;
-+
-+	r = sriov_vfmgr_set_vf_access(adev, event->idx_vf,
-+				      SRIOV_VF_ACCESS_ALL, true);
-+	if (r)
-+		goto err_disable_mb_int;
-+
-+	sriov_sched_rlc_enter_safe_mode_vf(adev, event->idx_vf);
-+	rlc_safe_entered = true;
-+
-+	switch (event->id) {
-+	case SRIOV_EVENT_REQ_GPU_INIT:
-+		r = sriov_sched_handle_req_gpu_init(adev,
-+						    event->idx_vf,
-+						    event->sched_block);
-+		break;
-+	case SRIOV_EVENT_REQ_GPU_FINI:
-+		r = sriov_sched_handle_req_gpu_fini(adev,
-+						    event->idx_vf,
-+						    event->sched_block);
-+		break;
-+	case SRIOV_EVENT_REQ_GPU_RESET:
-+		r = sriov_sched_handle_req_gpu_reset(adev,
-+						     event->idx_vf,
-+						     event->sched_block);
-+		break;
-+	default:
-+		r = -EINVAL;
-+		break;
-+	}
-+	if (r)
-+		goto err_close_gates;
-+
-+	vf->in_full_access = true;
-+	vf->full_access_event = event->id;
-+	vf->full_access_start = jiffies;
-+	vf->used_time_full_access = 0;
-+	sched->logical_sched_fa_mask |= vf->ws_mask;
-+
-+	r = sriov_sched_toggle_rlcg_vf_interface(adev, event->idx_vf, true);
-+	if (r)
-+		goto err_cancel_full_access;
-+
-+	r = sriov_mailbox_send_ready_to_access(adev, event->idx_vf);
-+	if (r)
-+		goto err_cancel_full_access;
-+
-+	sriov_sched_queue_timeout_check(adev);
-+	return SRIOV_SCHED_EVENT_STOP_AND_RELEASE;
-+
-+err_cancel_full_access:
-+	sriov_sched_clear_full_access(adev, event->idx_vf);
-+err_close_gates:
-+	if (rlc_safe_entered)
-+		sriov_sched_rlc_exit_safe_mode_vf(adev, event->idx_vf);
-+	sriov_sched_close_full_access_gates(
-+		adev, event->idx_vf,
-+		SRIOV_VF_ACCESS_DOORBELL |
-+		SRIOV_VF_ACCESS_MMIO_REG_WRITE);
-+err_disable_mb_int:
-+	sriov_sched_psp_set_mb_int(adev, event->idx_vf, false);
-+err_restart_sched:
-+	return r;
-+}
-+
-+static int
-+sriov_sched_handle_rel_gpu_init(struct amdgpu_device *adev,
-+				unsigned int vf_idx, bool skip_save,
-+				enum sriov_gpuiov_sched_block sched_block)
-+{
-+	struct sriov_sched *sched = &adev->sriov->sched;
-+	struct sriov_sched_vf *vf = &sched->vfs[vf_idx];
-+
-+	vf->state = SRIOV_SCHED_VF_ACTIVE;
-+	sched->rel_gpu_init_cnt++;
-+
-+	return 0;
-+}
-+
-+static int
-+sriov_sched_handle_rel_gpu_fini(struct amdgpu_device *adev,
-+				unsigned int vf_idx,
-+				enum sriov_gpuiov_sched_block sched_block)
-+{
-+	struct sriov_sched *sched = &adev->sriov->sched;
-+	struct sriov_sched_vf *vf = &sched->vfs[vf_idx];
-+	int r;
-+
-+	if (adev->sriov->psp_funcs && adev->sriov->psp_funcs->clear_vf_fw) {
-+		r = adev->sriov->psp_funcs->clear_vf_fw(adev, vf_idx);
-+		if (r)
-+			return r;
-+	}
-+
-+	vf->state = SRIOV_SCHED_VF_AVAILABLE;
-+	vf->init_data_ready = false;
-+	sched->rel_gpu_fini_cnt++;
-+
-+	return 0;
-+}
-+
-+int sriov_sched_exit_full_access(struct amdgpu_device *adev,
-+				 const struct sriov_sched_event *event)
-+{
-+	struct sriov_sched *sched = &adev->sriov->sched;
-+	struct sriov_sched_vf *vf = &sched->vfs[event->idx_vf];
-+	bool one_vf = false;
-+	int r = 0;
-+	int cleanup_r;
-+
-+	if (!vf->in_full_access ||
-+	    !sriov_sched_is_event_pair(vf, event->id)) {
-+		sched->full_access_error_cnt++;
-+		return -EINVAL;
-+	}
-+
-+	one_vf = sriov_sched_single_vf_path(adev);
-+
-+	sriov_sched_rlc_exit_safe_mode_vf(adev, event->idx_vf);
-+
-+	switch (event->id) {
-+	case SRIOV_EVENT_REL_GPU_INIT:
-+		cleanup_r = sriov_sched_handle_rel_gpu_init(
-+			adev, event->idx_vf, one_vf, event->sched_block);
-+		if (cleanup_r && !r)
-+			r = cleanup_r;
-+		break;
-+	case SRIOV_EVENT_REL_GPU_FINI:
-+		sriov_sched_close_full_access_gates(
-+			adev, event->idx_vf,
-+			SRIOV_VF_ACCESS_DOORBELL |
-+				SRIOV_VF_ACCESS_FB);
-+
-+		cleanup_r = sriov_sched_handle_rel_gpu_fini(
-+			adev, event->idx_vf, event->sched_block);
-+		if (cleanup_r && !r)
-+			r = cleanup_r;
-+		break;
-+	default:
-+		r = -EINVAL;
-+		goto out_clear_full_access;
-+	}
-+
-+	cleanup_r = sriov_sched_toggle_rlcg_vf_interface(adev, event->idx_vf, false);
-+	if (cleanup_r && !r)
-+		r = cleanup_r;
-+	cleanup_r = sriov_vfmgr_set_vf_access(adev, event->idx_vf,
-+					      SRIOV_VF_ACCESS_MMIO_REG_WRITE, false);
-+	if (cleanup_r && !r)
-+		r = cleanup_r;
-+
-+	cleanup_r = sriov_sched_psp_set_mb_int(adev, event->idx_vf, false);
-+	if (cleanup_r && !r)
-+		r = cleanup_r;
-+
-+out_clear_full_access:
-+	sriov_sched_clear_full_access(adev, event->idx_vf);
-+
-+	return r ? r : SRIOV_SCHED_EVENT_CONTINUE;
-+}
-+
-+void sriov_sched_push_back_event(struct sriov_sched *sched,
-+				 struct sriov_sched_event *event)
-+{
-+	const struct sriov_sched_event_desc *desc;
-+	enum sriov_sched_event_priority priority;
-+
-+	desc = sriov_sched_event_get_desc(event->id);
-+	if (!desc || desc->priority >= SRIOV_SCHED_EVENT_PRIO_MAX) {
-+		kfree(event);
-+		sched->dropped_event_cnt++;
-+		return;
-+	}
-+
-+	priority = desc->priority;
-+	sched->curr_event_priority = priority;
-+	list_add(&event->node, &sched->event_list[priority]);
-+	sched->next_event = event;
-+}
-+
-+static int
-+sriov_sched_process_one_event(struct amdgpu_device *adev,
-+			      struct sriov_sched_event *event)
-+{
-+	struct sriov_sched *sched = &adev->sriov->sched;
-+	const struct sriov_sched_event_desc *desc;
-+	sriov_sched_event_process_fn fn;
-+	bool in_fa;
-+
-+	if (!event || !sriov_sched_vf_idx_valid(sched, event->idx_vf))
-+		return -EINVAL;
-+
-+	desc = sriov_sched_event_get_desc(event->id);
-+	if (!desc)
-+		return -EINVAL;
-+
-+	if (sched->vfs[event->idx_vf].init_data_ready &&
-+	    event->id != SRIOV_EVENT_REQ_GPU_INIT)
-+		sched->vfs[event->idx_vf].init_data_ready = false;
-+
-+	fn = desc->process;
-+	if (!fn)
-+		return SRIOV_SCHED_EVENT_CONTINUE;
-+
-+	in_fa = sriov_sched_any_share_engine_vf_in_full_access(sched,
-+							       event->idx_vf);
-+
-+	return fn(adev, event, in_fa);
-+}
-+
-+static void sriov_sched_process_event(struct amdgpu_device *adev)
-+{
-+	struct sriov_sched *sched = &adev->sriov->sched;
-+	struct sriov_sched_event *event;
-+	unsigned long flags;
-+	bool has_queued_events;
-+	int stop;
-+
-+	do {
-+		while (true) {
-+			spin_lock_irqsave(&sched->lock, flags);
-+			event = sched->event_enabled ?
-+				sriov_sched_pick_next_event(sched) : NULL;
-+			spin_unlock_irqrestore(&sched->lock, flags);
-+			if (!event)
-+				break;
-+
-+			stop = sriov_sched_process_one_event(adev, event);
-+
-+			if (stop == SRIOV_SCHED_EVENT_STOP_AND_RELEASE) {
-+				sched->processed_event_cnt++;
-+				kfree(event);
-+				spin_lock_irqsave(&sched->lock, flags);
-+				if (sched->event_enabled &&
-+				    sriov_sched_has_pending_events(sched))
-+					queue_work(sched->wq, &sched->work);
-+				spin_unlock_irqrestore(&sched->lock, flags);
-+				break;
-+			} else if (stop == SRIOV_SCHED_EVENT_STOP_AND_KEEP) {
-+				sriov_sched_push_back_event(sched, event);
-+				break;
-+			}
-+
-+			if (stop < 0)
-+				sched->invalid_event_cnt++;
-+			else
-+				sched->processed_event_cnt++;
-+			kfree(event);
++			ws->allowed_vf_assignment |= part->idx_vf_mask;
++			part->ws_mask |= BIT(ws_idx);
++			hit = true;
 +		}
 +
-+		spin_lock_irqsave(&sched->lock, flags);
-+		has_queued_events = sched->event_enabled &&
-+				    !list_empty(&sched->event_queue);
-+		spin_unlock_irqrestore(&sched->lock, flags);
-+	} while (has_queued_events);
++		if (!hit)
++			return -EINVAL;
++	}
++
++	sriov_sched_part_mapping_init(adev);
++
++	return 0;
 +}
 +
-+static void sriov_sched_work(struct work_struct *work)
++int sriov_sched_start(struct amdgpu_device *adev, unsigned int vf_idx)
 +{
-+	struct sriov_sched *sched =
-+		container_of(work, struct sriov_sched, work);
-+	struct amdgpu_sriov *sriov = container_of(sched, struct amdgpu_sriov, sched);
++	struct sriov_sched *sched = &adev->sriov->sched;
++	u32 ws_mask;
++	unsigned int i;
++	int r;
 +
-+	sriov_sched_process_event(sriov->adev);
++	if (vf_idx >= sched->num_vfs)
++		return -EINVAL;
++
++	ws_mask = sched->vfs[vf_idx].ws_mask;
++	if (!ws_mask)
++		return -EINVAL;
++
++	for (i = 0; i < sched->num_ws; i++) {
++		if (!(ws_mask & BIT(i)))
++			continue;
++		if (!sched->ws[i].funcs ||
++		    !sched->ws[i].funcs->start)
++			return -EOPNOTSUPP;
++
++		r = sched->ws[i].funcs->start(
++			adev, &sched->ws[i]);
++		if (r)
++			return r;
++	}
++
++	return 0;
 +}
 +
-+static void sriov_sched_timeout_work(struct work_struct *work)
++int sriov_sched_start_all(struct amdgpu_device *adev)
 +{
-+	struct sriov_sched *sched =
-+		container_of(to_delayed_work(work), struct sriov_sched,
-+			     timeout_work);
-+	struct amdgpu_sriov *sriov = container_of(sched, struct amdgpu_sriov,
-+						  sched);
++	struct sriov_sched *sched = &adev->sriov->sched;
++	unsigned int i;
++	int r;
++	int phase;
++
++	for (phase = 0; phase < 2; phase++) {
++		for (i = 0; i < sched->num_ws; i++) {
++			if (!sched->ws[i].enabled)
++				continue;
++			if (phase == 0 &&
++			    sched->ws[i].sched_block ==
++				    SRIOV_GPUIOV_BLOCK_GFX)
++				continue;
++			if (phase == 1 &&
++			    sched->ws[i].sched_block !=
++				    SRIOV_GPUIOV_BLOCK_GFX)
++				continue;
++			if (!sched->ws[i].funcs ||
++			    !sched->ws[i].funcs->start)
++				return -EOPNOTSUPP;
++
++			r = sched->ws[i].funcs->start(
++				adev, &sched->ws[i]);
++			if (r)
++				return r;
++		}
++	}
++
++	return 0;
++}
++
++int sriov_sched_stop(struct amdgpu_device *adev, unsigned int vf_idx)
++{
++	struct sriov_sched *sched = &adev->sriov->sched;
++	u32 ws_mask;
++	unsigned int i;
++	int r;
++
++	if (vf_idx >= sched->num_vfs)
++		return -EINVAL;
++
++	ws_mask = sched->vfs[vf_idx].ws_mask;
++	if (!ws_mask)
++		return -EINVAL;
++
++	for (i = 0; i < sched->num_ws; i++) {
++		if (!(ws_mask & BIT(i)))
++			continue;
++
++		if (!sched->ws[i].funcs ||
++		    !sched->ws[i].funcs->stop)
++			return -EOPNOTSUPP;
++
++		r = sched->ws[i].funcs->stop(
++			adev, &sched->ws[i]);
++		if (r)
++			return r;
++	}
++
++	return 0;
++}
++
++int sriov_sched_stop_all(struct amdgpu_device *adev)
++{
++	struct sriov_sched *sched = &adev->sriov->sched;
++	unsigned int i;
++	int r;
++
++	for (i = 0; i < sched->num_ws; i++) {
++		if (!sched->ws[i].enabled)
++			continue;
++		if (!sched->ws[i].funcs ||
++		    !sched->ws[i].funcs->stop)
++			return -EOPNOTSUPP;
++
++		r = sched->ws[i].funcs->stop(
++			adev, &sched->ws[i]);
++		if (r)
++			return r;
++	}
++
++	return 0;
++}
++
++int sriov_sched_add_vf(struct amdgpu_device *adev, unsigned int vf_idx)
++{
++	struct sriov_sched *sched = &adev->sriov->sched;
++	u32 ws_mask;
++	unsigned int i;
++	int r;
++
++	if (vf_idx >= sched->num_vfs)
++		return -EINVAL;
++
++	ws_mask = sched->vfs[vf_idx].ws_mask;
++	if (!ws_mask)
++		return -EINVAL;
++
++	for (i = 0; i < sched->num_ws; i++) {
++		if (!(ws_mask & BIT(i)))
++			continue;
++
++		if (!sched->ws[i].funcs ||
++		    !sched->ws[i].funcs->add_vf)
++			return -EOPNOTSUPP;
++
++		r = sched->ws[i].funcs->add_vf(
++			adev, &sched->ws[i], vf_idx);
++		if (r)
++			return r;
++	}
++
++	return 0;
++}
++
++int sriov_sched_remove_vf(struct amdgpu_device *adev, unsigned int vf_idx)
++{
++	struct sriov_sched *sched = &adev->sriov->sched;
++	u32 ws_mask;
++	unsigned int i;
++	int r;
++
++	if (vf_idx >= sched->num_vfs)
++		return -EINVAL;
++
++	ws_mask = sched->vfs[vf_idx].ws_mask;
++	if (!ws_mask)
++		return -EINVAL;
++
++	for (i = 0; i < sched->num_ws; i++) {
++		if (!(ws_mask & BIT(i)))
++			continue;
++
++		if (!sched->ws[i].funcs ||
++		    !sched->ws[i].funcs->remove_vf)
++			return -EOPNOTSUPP;
++
++		r = sched->ws[i].funcs->remove_vf(
++			adev, &sched->ws[i], vf_idx);
++		if (r)
++			return r;
++	}
++
++	return 0;
++}
++
++u32 sriov_sched_get_xcc_mask_by_vf(struct amdgpu_device *adev,
++				   unsigned int vf_idx)
++{
++	struct sriov_sched *sched = &adev->sriov->sched;
 +	struct sriov_sched_vf *vf;
-+	unsigned long flags;
-+	unsigned long timeout;
-+	unsigned int i;
-+	bool exited = false;
 +
-+	timeout = msecs_to_jiffies(
-+		sriov_sched_full_access_timeout_ms(sriov->adev));
-+	spin_lock_irqsave(&sched->lock, flags);
-+	if (!sched->event_enabled) {
-+		spin_unlock_irqrestore(&sched->lock, flags);
-+		return;
-+	}
-+	if (sched->lock_world_switch) {
-+		spin_unlock_irqrestore(&sched->lock, flags);
-+		return;
-+	}
-+	spin_unlock_irqrestore(&sched->lock, flags);
++	vf = sriov_sched_vf_slot(sched, vf_idx);
++	if (!vf)
++		return 0;
 +
-+	for (i = 0; i < sched->num_vfs; i++) {
-+		vf = &sched->vfs[i];
-+		if (!vf->in_full_access)
-+			continue;
-+		if (time_is_after_jiffies(vf->full_access_start + timeout))
-+			continue;
-+
-+		dev_warn(sriov->adev->dev,
-+			 "SR-IOV sched: VF%u full access timeout event=0x%x\n",
-+			 i, vf->full_access_event);
-+		sriov_sched_exit_full_access_timeout(sriov->adev, i);
-+		exited = true;
-+	}
-+
-+	sriov_sched_queue_timeout_check(sriov->adev);
-+
-+	/*
-+	 * STOP_AND_KEEP events may be waiting on FA. After releasing FA,
-+	 * kick the event worker so they are not stuck until an unrelated
-+	 * new event arrives.
-+	 */
-+	if (exited) {
-+		spin_lock_irqsave(&sched->lock, flags);
-+		if (sched->event_enabled &&
-+		    sriov_sched_has_pending_events(sched))
-+			queue_work(sched->wq, &sched->work);
-+		spin_unlock_irqrestore(&sched->lock, flags);
-+	}
++	return vf->xcc_mask;
 +}
-+
-+int sriov_sched_queue_event_ex(struct amdgpu_device *adev,
-+			       unsigned int vf_idx,
-+			       enum sriov_sched_event_id id,
-+			       enum sriov_gpuiov_sched_block sched_block,
-+			       const u32 *data)
-+{
-+	struct sriov_sched *sched = &adev->sriov->sched;
-+	struct sriov_sched_event *event;
-+	unsigned long flags;
-+	int r;
-+
-+	r = sriov_sched_sanitize_queue_event(adev, vf_idx, id);
-+	if (r)
-+		return r;
-+
-+	event = kzalloc_obj(*event, GFP_ATOMIC);
-+	if (!event)
-+		return -ENOMEM;
-+
-+	INIT_LIST_HEAD(&event->node);
-+	event->idx_vf = vf_idx;
-+	event->id = id;
-+	event->sched_block = sched_block;
-+	if (data)
-+		memcpy(event->data, data, sizeof(event->data));
-+
-+	spin_lock_irqsave(&sched->lock, flags);
-+	if (sched->queued_event_depth >= SRIOV_SCHED_EVENT_QUEUE_SIZE) {
-+		spin_unlock_irqrestore(&sched->lock, flags);
-+		kfree(event);
-+		sched->dropped_event_cnt++;
-+		return -EOVERFLOW;
-+	}
-+	list_add_tail(&event->node, &sched->event_queue);
-+	sched->queued_event_depth++;
-+	if (sched->event_enabled)
-+		queue_work(sched->wq, &sched->work);
-+	spin_unlock_irqrestore(&sched->lock, flags);
-+
-+	sched->queued_event_cnt++;
-+
-+	return 0;
-+}
-+
-+void sriov_sched_event_queue_init(struct amdgpu_device *adev)
-+{
-+	struct sriov_sched *sched = &adev->sriov->sched;
-+	unsigned int i;
-+
-+	INIT_LIST_HEAD(&sched->event_queue);
-+	for (i = 0; i < SRIOV_SCHED_EVENT_PRIO_MAX; i++)
-+		INIT_LIST_HEAD(&sched->event_list[i]);
-+	sched->curr_event_priority = 0;
-+	sched->next_event = NULL;
-+	spin_lock_init(&sched->lock);
-+	INIT_WORK(&sched->work, sriov_sched_work);
-+	INIT_DELAYED_WORK(&sched->timeout_work, sriov_sched_timeout_work);
-+}
-+
-+void sriov_sched_event_queue_fini(struct amdgpu_device *adev)
-+{
-+	struct sriov_sched *sched = &adev->sriov->sched;
-+
-+	cancel_delayed_work_sync(&sched->timeout_work);
-+	cancel_work_sync(&sched->work);
-+	sriov_sched_clear_event_list(sched);
-+}
-+
-+int sriov_sched_event_queue_process_init(struct amdgpu_device *adev)
-+{
-+	struct sriov_sched *sched = &adev->sriov->sched;
-+
-+	sched->event_enabled = false;
-+	sriov_sched_clear_event_list(sched);
-+	sched->wq = alloc_ordered_workqueue("sriov_sched", 0);
-+	if (!sched->wq)
-+		return -ENOMEM;
-+
-+	sched->queued_event_cnt = 0;
-+	sched->queued_event_depth = 0;
-+	sched->processed_event_cnt = 0;
-+	sched->dropped_event_cnt = 0;
-+	sched->invalid_event_cnt = 0;
-+	sched->full_access_error_cnt = 0;
-+	sched->full_access_timeout_cnt = 0;
-+	sched->req_gpu_init_cnt = 0;
-+	sched->rel_gpu_init_cnt = 0;
-+	sched->req_gpu_fini_cnt = 0;
-+	sched->rel_gpu_fini_cnt = 0;
-+	sched->req_gpu_init_data_cnt = 0;
-+	sched->req_gpu_reset_cnt = 0;
-+	sched->curr_event_priority = 0;
-+	sched->next_event = NULL;
-+
-+	return 0;
-+}
-+
-+void sriov_sched_event_queue_process_fini(struct amdgpu_device *adev)
-+{
-+	struct sriov_sched *sched = &adev->sriov->sched;
-+	unsigned int i;
-+	bool vfmgr_hw_init;
-+
-+	sriov_sched_event_queue_process_stop(adev);
-+
-+	vfmgr_hw_init = adev->sriov->vfmgr.hw_init;
-+	if (vfmgr_hw_init) {
-+		for (i = 0; i < sched->num_vfs; i++)
-+			sriov_sched_close_full_access_gates(
-+				adev, i, SRIOV_VF_ACCESS_ALL);
-+	}
-+
-+	for (i = 0; i < sched->num_vfs; i++)
-+		sriov_sched_init_vf_state(adev, &sched->vfs[i]);
-+
-+	if (sched->wq) {
-+		destroy_workqueue(sched->wq);
-+		sched->wq = NULL;
-+	}
-+
-+	sriov_sched_clear_event_list(sched);
-+}
-+
-+int sriov_sched_event_queue_process_start(struct amdgpu_device *adev)
-+{
-+	struct sriov_sched *sched = &adev->sriov->sched;
-+	unsigned long flags;
-+
-+	if (!sched->hw_init || !sched->wq)
-+		return -EINVAL;
-+
-+	spin_lock_irqsave(&sched->lock, flags);
-+	sched->event_enabled = true;
-+	if (sriov_sched_has_pending_events(sched))
-+		queue_work(sched->wq, &sched->work);
-+	spin_unlock_irqrestore(&sched->lock, flags);
-+
-+	sriov_sched_queue_timeout_check(adev);
-+
-+	return 0;
-+}
-+
-+bool sriov_sched_event_queue_process_stop(
-+	struct amdgpu_device *adev)
-+{
-+	struct sriov_sched *sched = &adev->sriov->sched;
-+	unsigned long flags;
-+	bool was_enabled;
-+
-+	if (!sched->sw_init)
-+		return false;
-+
-+	spin_lock_irqsave(&sched->lock, flags);
-+	was_enabled = sched->event_enabled;
-+	sched->event_enabled = false;
-+	spin_unlock_irqrestore(&sched->lock, flags);
-+
-+	if (sched->wq)
-+		flush_workqueue(sched->wq);
-+	cancel_delayed_work_sync(&sched->timeout_work);
-+
-+	return was_enabled;
-+}
-diff --git a/drivers/gpu/drm/amd/sriov/sriov_sched_event.h b/drivers/gpu/drm/amd/sriov/sriov_sched_event.h
+diff --git a/drivers/gpu/drm/amd/sriov/sriov_sched_switch.h b/drivers/gpu/drm/amd/sriov/sriov_sched_switch.h
 new file mode 100644
-index 000000000000..24cd5d0da7ad
+index 000000000000..1d19a9dfd65f
 --- /dev/null
-+++ b/drivers/gpu/drm/amd/sriov/sriov_sched_event.h
-@@ -0,0 +1,177 @@
++++ b/drivers/gpu/drm/amd/sriov/sriov_sched_switch.h
+@@ -0,0 +1,196 @@
 +/* SPDX-License-Identifier: MIT */
 +/*
 + * Copyright 2026 Advanced Micro Devices, Inc.
@@ -1510,762 +1224,178 @@ index 000000000000..24cd5d0da7ad
 + *
 + */
 +
-+#ifndef __SRIOV_SCHED_EVENT_H__
-+#define __SRIOV_SCHED_EVENT_H__
++#ifndef __SRIOV_SCHED_SWITCH_H__
++#define __SRIOV_SCHED_SWITCH_H__
 +
 +#include <linux/list.h>
-+#include <linux/bits.h>
-+#include <linux/completion.h>
 +#include <linux/mutex.h>
-+#include <linux/spinlock.h>
-+#include <linux/types.h>
 +#include <linux/workqueue.h>
 +
 +#include "sriov_gpuiov.h"
-+#include "sriov_mailbox.h"
-+#include "sriov_sched_event_data.h"
 +
-+struct amdgpu_device;
-+struct sriov_init_func;
-+
-+enum sriov_sched_event_priority {
-+	SRIOV_SCHED_EVENT_PRIO_0 = 0,
-+	SRIOV_SCHED_EVENT_PRIO_1,
-+	SRIOV_SCHED_EVENT_PRIO_2,
-+	SRIOV_SCHED_EVENT_PRIO_3,
-+	SRIOV_SCHED_EVENT_PRIO_4,
-+	SRIOV_SCHED_EVENT_PRIO_5,
-+	SRIOV_SCHED_EVENT_PRIO_MAX = 6,
-+};
-+
-+enum sriov_sched_vf_state {
-+	SRIOV_SCHED_VF_UNAVAILABLE = 0,
-+	SRIOV_SCHED_VF_AVAILABLE,
-+	SRIOV_SCHED_VF_COND_AVAIL,
-+	SRIOV_SCHED_VF_ACTIVE,
-+};
-+
-+#ifndef SRIOV_CRIT_CAP_BIT
-+#define SRIOV_CRIT_CAP_BIT(_version)	BIT((_version) - 1)
-+#endif
-+
-+struct sriov_sched_event {
-+	struct list_head node;
-+	u32 idx_vf;
-+	enum sriov_sched_event_id id;
-+	enum sriov_gpuiov_sched_block sched_block;
-+	u32 data[SRIOV_SCHED_EVENT_DATA_WORDS];
-+	struct completion *wait;
-+	int *wait_ret;
-+};
-+
-+struct sriov_sched_block_map {
-+	u32 ws_mask;
-+	u32 hw_sched_mask;
-+};
-+
-+struct sriov_sched_vf {
-+	enum sriov_sched_vf_state state;
-+	enum sriov_sched_event_id full_access_event;
-+	u32 ws_mask;
-+	u32 hw_sched_mask;
-+	u32 xcc_mask;
-+	struct sriov_sched_block_map
-+		block_map[SRIOV_GPUIOV_BLOCK_MAX];
-+	u32 time_slice[SRIOV_GPUIOV_BLOCK_MAX];
-+	unsigned long full_access_start;
-+	unsigned long used_time_full_access;
-+	struct completion ready_to_reset;
-+	bool init_data_ready;
-+	bool in_full_access;
-+	bool unshutdown;
-+	bool skip_run;
-+	bool auto_run;
-+	u32 guest_gpu_init_flags;
-+	u32 guest_crit_region_caps;
-+	u32 guest_crit_region_version;
-+};
-+
-+struct sriov_sched {
-+	unsigned int num_vfs;
-+	bool setup_vf_timeslice;
-+	bool sw_init;
-+	bool hw_init;
-+	bool event_enabled;
-+	struct workqueue_struct *wq;
-+	struct work_struct work;
-+	struct delayed_work timeout_work;
-+	struct list_head event_queue;
-+	struct list_head event_list[SRIOV_SCHED_EVENT_PRIO_MAX];
-+	enum sriov_sched_event_priority curr_event_priority;
-+	struct sriov_sched_event *next_event;
-+	/* Protects the event queues, queue counters and event_enabled. */
-+	spinlock_t lock;
-+	u64 queued_event_cnt;
-+	u32 queued_event_depth;
-+	u64 processed_event_cnt;
-+	u64 dropped_event_cnt;
-+	u64 invalid_event_cnt;
-+	u64 full_access_error_cnt;
-+	u64 full_access_timeout_cnt;
-+	u64 req_gpu_init_cnt;
-+	u64 rel_gpu_init_cnt;
-+	u64 req_gpu_fini_cnt;
-+	u64 rel_gpu_fini_cnt;
-+	u64 req_gpu_init_data_cnt;
-+	u64 req_gpu_reset_cnt;
-+	bool lock_world_switch;
-+	u32 logical_sched_fa_mask;
-+	struct sriov_sched_vf vfs[SRIOV_MAX_VF_SLOT];
-+};
-+
-+static inline bool sriov_sched_vf_idx_valid(const struct sriov_sched *sched,
-+					    unsigned int vf_idx)
-+{
-+	if (vf_idx >= SRIOV_MAX_VF_SLOT)
-+		return false;
-+
-+	return vf_idx == SRIOV_GPUIOV_PF_FUNC_ID || vf_idx < sched->num_vfs;
-+}
-+
-+static inline struct sriov_sched_vf *
-+sriov_sched_vf_slot(struct sriov_sched *sched, unsigned int vf_idx)
-+{
-+	if (!sriov_sched_vf_idx_valid(sched, vf_idx))
-+		return NULL;
-+
-+	return &sched->vfs[vf_idx];
-+}
-+
-+int sriov_sched_queue_event_ex(struct amdgpu_device *adev,
-+			       unsigned int vf_idx,
-+			       enum sriov_sched_event_id id,
-+			       enum sriov_gpuiov_sched_block sched_block,
-+			       const u32 *data);
-+int sriov_sched_queue_event_and_wait(
-+	struct amdgpu_device *adev, unsigned int vf_idx,
-+	enum sriov_sched_event_id id,
-+	enum sriov_gpuiov_sched_block sched_block,
-+	const u32 *data);
-+void sriov_sched_clear_init_data_ready(struct amdgpu_device *adev,
-+				       unsigned int vf_idx);
-+void sriov_sched_init_vf_state(struct amdgpu_device *adev,
-+			       struct sriov_sched_vf *vf);
-+unsigned int sriov_sched_active_vf_count(
-+	struct sriov_sched *sched);
-+void sriov_sched_event_queue_init(struct amdgpu_device *adev);
-+void sriov_sched_event_queue_fini(struct amdgpu_device *adev);
-+int sriov_sched_event_queue_process_init(struct amdgpu_device *adev);
-+void sriov_sched_event_queue_process_fini(struct amdgpu_device *adev);
-+int sriov_sched_event_queue_process_start(struct amdgpu_device *adev);
-+bool sriov_sched_event_queue_process_stop(
-+	struct amdgpu_device *adev);
-+extern const struct sriov_init_func sriov_sched_func;
-+
-+#endif
-diff --git a/drivers/gpu/drm/amd/sriov/sriov_sched_event_data.h b/drivers/gpu/drm/amd/sriov/sriov_sched_event_data.h
-new file mode 100644
-index 000000000000..13e0455fed1c
---- /dev/null
-+++ b/drivers/gpu/drm/amd/sriov/sriov_sched_event_data.h
-@@ -0,0 +1,84 @@
-+/* SPDX-License-Identifier: MIT */
-+/*
-+ * Copyright 2026 Advanced Micro Devices, Inc.
-+ *
-+ * Permission is hereby granted, free of charge, to any person obtaining a
-+ * copy of this software and associated documentation files (the "Software"),
-+ * to deal in the Software without restriction, including without limitation
-+ * the rights to use, copy, modify, merge, publish, distribute, sublicense,
-+ * and/or sell copies of the Software, and to permit persons to whom the
-+ * Software is furnished to do so, subject to the following conditions:
-+ *
-+ * The above copyright notice and this permission notice shall be included in
-+ * all copies or substantial portions of the Software.
-+ *
-+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
-+ * THE COPYRIGHT HOLDER(S) OR AUTHOR(S) BE LIABLE FOR ANY CLAIM, DAMAGES OR
-+ * OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
-+ * ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
-+ * OTHER DEALINGS IN THE SOFTWARE.
-+ *
-+ */
-+
-+#ifndef __SRIOV_SCHED_EVENT_DATA_H__
-+#define __SRIOV_SCHED_EVENT_DATA_H__
-+
-+#include <linux/string.h>
-+#include <linux/types.h>
-+
-+/*
-+ * Packed sched event payload.
-+ *
-+ * Word layout:
-+ *   [0]     type-specific primary
-+ *   [1..2]  primary 64-bit pointer (query, copy, …)
-+ *   [3..4]  optional int *result
-+ *   [5]     reserved
-+ */
-+#define SRIOV_SCHED_EVENT_DATA_WORDS	6
-+
-+static inline void sriov_sched_event_data_clear(u32 data[SRIOV_SCHED_EVENT_DATA_WORDS])
-+{
-+	memset(data, 0, sizeof(u32) * SRIOV_SCHED_EVENT_DATA_WORDS);
-+}
-+
-+static inline void sriov_sched_event_data_set_ptr(u32 data[SRIOV_SCHED_EVENT_DATA_WORDS],
-+						  void *ptr)
-+{
-+	data[1] = lower_32_bits((uintptr_t)ptr);
-+	data[2] = upper_32_bits((uintptr_t)ptr);
-+}
-+
-+static inline void *sriov_sched_event_data_ptr(const u32 data[SRIOV_SCHED_EVENT_DATA_WORDS])
-+{
-+	return (void *)((u64)data[2] << 32 | data[1]);
-+}
-+
-+static inline void sriov_sched_event_data_set_result(u32 data[SRIOV_SCHED_EVENT_DATA_WORDS],
-+						     int *result)
-+{
-+	data[3] = lower_32_bits((uintptr_t)result);
-+	data[4] = upper_32_bits((uintptr_t)result);
-+}
-+
-+static inline int *sriov_sched_event_data_result(const u32 data[SRIOV_SCHED_EVENT_DATA_WORDS])
-+{
-+	uintptr_t addr = (uintptr_t)((u64)data[4] << 32 | data[3]);
-+
-+	if (!addr)
-+		return NULL;
-+	return (int *)addr;
-+}
-+
-+static inline void sriov_sched_event_write_result(
-+	const u32 data[SRIOV_SCHED_EVENT_DATA_WORDS], int val)
-+{
-+	int *result = sriov_sched_event_data_result(data);
-+
-+	if (result)
-+		*result = val;
-+}
-+
-+#endif
-diff --git a/drivers/gpu/drm/amd/sriov/sriov_sched_event_dispatch.c b/drivers/gpu/drm/amd/sriov/sriov_sched_event_dispatch.c
-new file mode 100644
-index 000000000000..6db7832632fa
---- /dev/null
-+++ b/drivers/gpu/drm/amd/sriov/sriov_sched_event_dispatch.c
-@@ -0,0 +1,88 @@
-+// SPDX-License-Identifier: MIT
-+/*
-+ * Copyright 2026 Advanced Micro Devices, Inc.
-+ *
-+ * Permission is hereby granted, free of charge, to any person obtaining a
-+ * copy of this software and associated documentation files (the "Software"),
-+ * to deal in the Software without restriction, including without limitation
-+ * the rights to use, copy, modify, merge, publish, distribute, sublicense,
-+ * and/or sell copies of the Software, and to permit persons to whom the
-+ * Software is furnished to do so, subject to the following conditions:
-+ *
-+ * The above copyright notice and this permission notice shall be included in
-+ * all copies or substantial portions of the Software.
-+ *
-+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
-+ * THE COPYRIGHT HOLDER(S) OR AUTHOR(S) BE LIABLE FOR ANY CLAIM, DAMAGES OR
-+ * OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
-+ * ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
-+ * OTHER DEALINGS IN THE SOFTWARE.
-+ *
-+ */
-+
-+/*
-+ * Static event descriptor table: one process handler per event id.
-+ */
-+
-+#include "amdgpu.h"
-+#include "sriov.h"
-+#include "sriov_sched_event_dispatch.h"
-+#include "sriov_sched_event_handlers.h"
-+
-+#define SRIOV_EVENT_DESC(_name, _priority, _dedup, _process) \
-+	{ \
-+		.name = (_name), \
-+		.priority = (_priority), \
-+		.remove_duplicate = (_dedup), \
-+		.process = (_process), \
-+	}
-+
-+static const struct sriov_sched_event_desc sriov_event_desc_req_gpu_init =
-+	SRIOV_EVENT_DESC("REQ_GPU_INIT",
-+			 SRIOV_SCHED_EVENT_PRIO_4, true,
-+			 sriov_sched_event_req_gpu_init);
-+static const struct sriov_sched_event_desc sriov_event_desc_rel_gpu_init =
-+	SRIOV_EVENT_DESC("REL_GPU_INIT",
-+			 SRIOV_SCHED_EVENT_PRIO_2, true,
-+			 sriov_sched_event_rel_gpu_init);
-+static const struct sriov_sched_event_desc sriov_event_desc_req_gpu_fini =
-+	SRIOV_EVENT_DESC("REQ_GPU_FINI",
-+			 SRIOV_SCHED_EVENT_PRIO_4, true,
-+			 sriov_sched_event_req_gpu_fini);
-+static const struct sriov_sched_event_desc sriov_event_desc_rel_gpu_fini =
-+	SRIOV_EVENT_DESC("REL_GPU_FINI",
-+			 SRIOV_SCHED_EVENT_PRIO_2, true,
-+			 sriov_sched_event_rel_gpu_fini);
-+static const struct sriov_sched_event_desc sriov_event_desc_req_gpu_reset =
-+	SRIOV_EVENT_DESC("REQ_GPU_RESET",
-+			 SRIOV_SCHED_EVENT_PRIO_4, true,
-+			 sriov_sched_event_req_gpu_reset);
-+static const struct sriov_sched_event_desc
-+sriov_event_desc_req_gpu_init_data =
-+	SRIOV_EVENT_DESC("REQ_GPU_INIT_DATA",
-+			 SRIOV_SCHED_EVENT_PRIO_4, true,
-+			 sriov_sched_event_req_gpu_init_data);
-+const struct sriov_sched_event_desc *
-+sriov_sched_event_get_desc(enum sriov_sched_event_id id)
-+{
-+	switch (id) {
-+	case SRIOV_EVENT_REQ_GPU_INIT:
-+		return &sriov_event_desc_req_gpu_init;
-+	case SRIOV_EVENT_REL_GPU_INIT:
-+		return &sriov_event_desc_rel_gpu_init;
-+	case SRIOV_EVENT_REQ_GPU_FINI:
-+		return &sriov_event_desc_req_gpu_fini;
-+	case SRIOV_EVENT_REL_GPU_FINI:
-+		return &sriov_event_desc_rel_gpu_fini;
-+	case SRIOV_EVENT_REQ_GPU_RESET:
-+		return &sriov_event_desc_req_gpu_reset;
-+	case SRIOV_EVENT_REQ_GPU_INIT_DATA:
-+		return &sriov_event_desc_req_gpu_init_data;
-+	default:
-+		return NULL;
-+	}
-+}
-+
-+#undef SRIOV_EVENT_DESC
-diff --git a/drivers/gpu/drm/amd/sriov/sriov_sched_event_dispatch.h b/drivers/gpu/drm/amd/sriov/sriov_sched_event_dispatch.h
-new file mode 100644
-index 000000000000..791b6bdc92dd
---- /dev/null
-+++ b/drivers/gpu/drm/amd/sriov/sriov_sched_event_dispatch.h
-@@ -0,0 +1,62 @@
-+/* SPDX-License-Identifier: MIT */
-+/*
-+ * Copyright 2026 Advanced Micro Devices, Inc.
-+ *
-+ * Permission is hereby granted, free of charge, to any person obtaining a
-+ * copy of this software and associated documentation files (the "Software"),
-+ * to deal in the Software without restriction, including without limitation
-+ * the rights to use, copy, modify, merge, publish, distribute, sublicense,
-+ * and/or sell copies of the Software, and to permit persons to whom the
-+ * Software is furnished to do so, subject to the following conditions:
-+ *
-+ * The above copyright notice and this permission notice shall be included in
-+ * all copies or substantial portions of the Software.
-+ *
-+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
-+ * THE COPYRIGHT HOLDER(S) OR AUTHOR(S) BE LIABLE FOR ANY CLAIM, DAMAGES OR
-+ * OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
-+ * ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
-+ * OTHER DEALINGS IN THE SOFTWARE.
-+ *
-+ */
-+
-+#ifndef __SRIOV_SCHED_EVENT_DISPATCH_H__
-+#define __SRIOV_SCHED_EVENT_DISPATCH_H__
-+
-+#include "sriov_mailbox.h"
-+#include "sriov_sched_event.h"
-+
-+struct amdgpu_device;
-+struct sriov_sched_event;
-+
-+enum sriov_sched_event_process_result {
-+	SRIOV_SCHED_EVENT_CONTINUE = 0,
-+	SRIOV_SCHED_EVENT_STOP_AND_RELEASE,
-+	SRIOV_SCHED_EVENT_STOP_AND_KEEP,
-+};
-+
-+typedef int (*sriov_sched_event_process_fn)(
-+	struct amdgpu_device *adev, struct sriov_sched_event *event,
-+	bool in_fa);
-+
-+/**
-+ * struct sriov_sched_event_desc - static descriptor for one sched event.
-+ *
-+ * @priority: drain band (PRIO_0 .. PRIO_5, highest first).
-+ * @remove_duplicate: per-VF dedup within the same priority band.
-+ * @process: single handler for this event; @in_fa is precomputed by the worker
-+ * (shared-engine full-access context for event->idx_vf).
-+ */
-+struct sriov_sched_event_desc {
-+	const char *name;
-+	enum sriov_sched_event_priority priority;
-+	bool remove_duplicate;
-+	sriov_sched_event_process_fn process;
-+};
-+
-+const struct sriov_sched_event_desc *
-+sriov_sched_event_get_desc(enum sriov_sched_event_id id);
-+
-+#endif
-diff --git a/drivers/gpu/drm/amd/sriov/sriov_sched_event_handlers.c b/drivers/gpu/drm/amd/sriov/sriov_sched_event_handlers.c
-new file mode 100644
-index 000000000000..2f2bfded4989
---- /dev/null
-+++ b/drivers/gpu/drm/amd/sriov/sriov_sched_event_handlers.c
-@@ -0,0 +1,179 @@
-+// SPDX-License-Identifier: MIT
-+/*
-+ * Copyright 2026 Advanced Micro Devices, Inc.
-+ *
-+ * Permission is hereby granted, free of charge, to any person obtaining a
-+ * copy of this software and associated documentation files (the "Software"),
-+ * to deal in the Software without restriction, including without limitation
-+ * the rights to use, copy, modify, merge, publish, distribute, sublicense,
-+ * and/or sell copies of the Software, and to permit persons to whom the
-+ * Software is furnished to do so, subject to the following conditions:
-+ *
-+ * The above copyright notice and this permission notice shall be included in
-+ * all copies or substantial portions of the Software.
-+ *
-+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
-+ * THE COPYRIGHT HOLDER(S) OR AUTHOR(S) BE LIABLE FOR ANY CLAIM, DAMAGES OR
-+ * OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
-+ * ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
-+ * OTHER DEALINGS IN THE SOFTWARE.
-+ *
-+ */
-+
-+/*
-+ * One handler per sched event.  Each handler branches on FA vs NFA
-+ * and owns unavail / lock_world_switch gates for that event on each path.
-+ */
-+
-+#include "amdgpu.h"
-+#include "sriov.h"
-+#include "sriov_sched_event_handlers.h"
-+#include "sriov_sched_event_priv.h"
-+#include "sriov_sched_event.h"
-+
-+int sriov_sched_event_req_gpu_init(struct amdgpu_device *adev,
-+				   struct sriov_sched_event *event,
-+				   bool in_fa)
-+{
-+	struct sriov_sched *sched = &adev->sriov->sched;
-+	struct sriov_sched_vf *vf = &sched->vfs[event->idx_vf];
-+	int r;
-+
-+	if (in_fa || sched->lock_world_switch) {
-+		if (is_unavail_vf(vf))
-+			return 0;
-+		return SRIOV_SCHED_EVENT_STOP_AND_KEEP;
-+	}
-+
-+	if (is_unavail_vf(vf) ||
-+	    is_cond_avail_vf(vf))
-+		return 0;
-+
-+	r = sriov_sched_enter_full_access(adev, event);
-+	return r < 0 ? r : SRIOV_SCHED_EVENT_STOP_AND_RELEASE;
-+}
-+
-+int sriov_sched_event_rel_gpu_init(struct amdgpu_device *adev,
-+				   struct sriov_sched_event *event,
-+				   bool in_fa)
-+{
-+	struct sriov_sched *sched = &adev->sriov->sched;
-+	struct sriov_sched_vf *vf = &sched->vfs[event->idx_vf];
-+	int r;
-+
-+	if (!in_fa || is_unavail_vf(vf) ||
-+	    !is_full_access_vf(vf))
-+		return 0;
-+
-+	if (sched->lock_world_switch)
-+		return SRIOV_SCHED_EVENT_STOP_AND_KEEP;
-+
-+	if (!sriov_sched_is_event_pair(vf, event->id)) {
-+		dev_info(adev->dev,
-+			 "SR-IOV sched: REL_GPU_INIT without REQ_GPU_INIT VF%u\n",
-+			 event->idx_vf);
-+		return 0;
-+	}
-+
-+	r = sriov_sched_exit_full_access(adev, event);
-+	if (r)
-+		return r;
-+
-+	sriov_sched_check_vf2pf_data(adev, event->idx_vf);
-+	return 0;
-+}
-+
-+int sriov_sched_event_req_gpu_fini(struct amdgpu_device *adev,
-+				   struct sriov_sched_event *event,
-+				   bool in_fa)
-+{
-+	struct sriov_sched *sched = &adev->sriov->sched;
-+	struct sriov_sched_vf *vf = &sched->vfs[event->idx_vf];
-+	int r;
-+
-+	if (in_fa || sched->lock_world_switch) {
-+		if (is_unavail_vf(vf))
-+			return 0;
-+		return SRIOV_SCHED_EVENT_STOP_AND_KEEP;
-+	}
-+
-+	if (is_unavail_vf(vf))
-+		return 0;
-+
-+	if (!is_active_vf(vf)) {
-+		dev_warn(adev->dev,
-+			 "SR-IOV sched: REQ_GPU_FINI invalid for non-active VF%u\n",
-+			 event->idx_vf);
-+		return 0;
-+	}
-+
-+	r = sriov_sched_enter_full_access(adev, event);
-+	return r < 0 ? r : SRIOV_SCHED_EVENT_STOP_AND_RELEASE;
-+}
-+
-+int sriov_sched_event_rel_gpu_fini(struct amdgpu_device *adev,
-+				   struct sriov_sched_event *event,
-+				   bool in_fa)
-+{
-+	struct sriov_sched *sched = &adev->sriov->sched;
-+	struct sriov_sched_vf *vf = &sched->vfs[event->idx_vf];
-+
-+	if (!in_fa || is_unavail_vf(vf) ||
-+	    !is_full_access_vf(vf))
-+		return 0;
-+
-+	if (sched->lock_world_switch)
-+		return SRIOV_SCHED_EVENT_STOP_AND_KEEP;
-+
-+	if (!sriov_sched_is_event_pair(vf, event->id)) {
-+		dev_info(adev->dev,
-+			 "SR-IOV sched: REL_GPU_FINI without REQ_GPU_FINI VF%u\n",
-+			 event->idx_vf);
-+		sriov_sched_exit_full_access_timeout(adev, event->idx_vf);
-+		return 0;
-+	}
-+
-+	return sriov_sched_exit_full_access(adev, event);
-+}
-+
-+int sriov_sched_event_req_gpu_reset(struct amdgpu_device *adev,
-+				    struct sriov_sched_event *event,
-+				    bool in_fa)
-+{
-+	struct sriov_sched *sched = &adev->sriov->sched;
-+	struct sriov_sched_vf *vf = &sched->vfs[event->idx_vf];
-+	int r;
-+
-+	if (in_fa || sched->lock_world_switch) {
-+		if (is_unavail_vf(vf))
-+			return 0;
-+		return SRIOV_SCHED_EVENT_STOP_AND_KEEP;
-+	}
-+
-+	if (!is_avail_or_active_vf(vf))
-+		return 0;
-+
-+	r = sriov_sched_enter_full_access(adev, event);
-+	return r < 0 ? r : SRIOV_SCHED_EVENT_STOP_AND_RELEASE;
-+}
-+
-+int sriov_sched_event_req_gpu_init_data(struct amdgpu_device *adev,
-+					struct sriov_sched_event *event,
-+					bool in_fa)
-+{
-+	struct sriov_sched *sched = &adev->sriov->sched;
-+	struct sriov_sched_vf *vf = &sched->vfs[event->idx_vf];
-+
-+	if (in_fa || sched->lock_world_switch) {
-+		if (is_unavail_vf(vf))
-+			return 0;
-+		return SRIOV_SCHED_EVENT_STOP_AND_KEEP;
-+	}
-+
-+	if (is_unavail_vf(vf))
-+		return 0;
-+
-+	return sriov_sched_handle_req_gpu_init_data(adev, event);
-+}
-diff --git a/drivers/gpu/drm/amd/sriov/sriov_sched_event_handlers.h b/drivers/gpu/drm/amd/sriov/sriov_sched_event_handlers.h
-new file mode 100644
-index 000000000000..1bed50abec39
---- /dev/null
-+++ b/drivers/gpu/drm/amd/sriov/sriov_sched_event_handlers.h
-@@ -0,0 +1,55 @@
-+/* SPDX-License-Identifier: MIT */
-+/*
-+ * Copyright 2026 Advanced Micro Devices, Inc.
-+ *
-+ * Permission is hereby granted, free of charge, to any person obtaining a
-+ * copy of this software and associated documentation files (the "Software"),
-+ * to deal in the Software without restriction, including without limitation
-+ * the rights to use, copy, modify, merge, publish, distribute, sublicense,
-+ * and/or sell copies of the Software, and to permit persons to whom the
-+ * Software is furnished to do so, subject to the following conditions:
-+ *
-+ * The above copyright notice and this permission notice shall be included in
-+ * all copies or substantial portions of the Software.
-+ *
-+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
-+ * THE COPYRIGHT HOLDER(S) OR AUTHOR(S) BE LIABLE FOR ANY CLAIM, DAMAGES OR
-+ * OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
-+ * ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
-+ * OTHER DEALINGS IN THE SOFTWARE.
-+ *
-+ */
-+
-+/*
-+ * One handler per sched event id; FA/NFA gates live inside each handler.
-+ */
-+#ifndef __SRIOV_SCHED_EVENT_HANDLERS_H__
-+#define __SRIOV_SCHED_EVENT_HANDLERS_H__
-+
-+#include "sriov_sched_event_dispatch.h"
-+
-+struct amdgpu_device;
-+struct sriov_sched_event;
-+
-+int sriov_sched_event_req_gpu_init(struct amdgpu_device *adev,
-+				   struct sriov_sched_event *event,
-+				   bool in_fa);
-+int sriov_sched_event_rel_gpu_init(struct amdgpu_device *adev,
-+				   struct sriov_sched_event *event,
-+				   bool in_fa);
-+int sriov_sched_event_req_gpu_fini(struct amdgpu_device *adev,
-+				   struct sriov_sched_event *event,
-+				   bool in_fa);
-+int sriov_sched_event_rel_gpu_fini(struct amdgpu_device *adev,
-+				   struct sriov_sched_event *event,
-+				   bool in_fa);
-+int sriov_sched_event_req_gpu_reset(struct amdgpu_device *adev,
-+				    struct sriov_sched_event *event,
-+				    bool in_fa);
-+int sriov_sched_event_req_gpu_init_data(struct amdgpu_device *adev,
-+					struct sriov_sched_event *event,
-+					bool in_fa);
-+
-+#endif
-diff --git a/drivers/gpu/drm/amd/sriov/sriov_sched_event_priv.h b/drivers/gpu/drm/amd/sriov/sriov_sched_event_priv.h
-new file mode 100644
-index 000000000000..61b6cd782e0e
---- /dev/null
-+++ b/drivers/gpu/drm/amd/sriov/sriov_sched_event_priv.h
-@@ -0,0 +1,78 @@
-+/* SPDX-License-Identifier: MIT */
-+/*
-+ * Copyright 2026 Advanced Micro Devices, Inc.
-+ *
-+ * Permission is hereby granted, free of charge, to any person obtaining a
-+ * copy of this software and associated documentation files (the "Software"),
-+ * to deal in the Software without restriction, including without limitation
-+ * the rights to use, copy, modify, merge, publish, distribute, sublicense,
-+ * and/or sell copies of the Software, and to permit persons to whom the
-+ * Software is furnished to do so, subject to the following conditions:
-+ *
-+ * The above copyright notice and this permission notice shall be included in
-+ * all copies or substantial portions of the Software.
-+ *
-+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
-+ * THE COPYRIGHT HOLDER(S) OR AUTHOR(S) BE LIABLE FOR ANY CLAIM, DAMAGES OR
-+ * OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
-+ * ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
-+ * OTHER DEALINGS IN THE SOFTWARE.
-+ *
-+ */
-+
-+/*
-+ * Internal APIs shared between sriov_sched_event.c (framework)
-+ * and sriov_sched_event_handlers.c (per-event bodies).
-+ */
-+#ifndef __SRIOV_SCHED_EVENT_PRIV_H__
-+#define __SRIOV_SCHED_EVENT_PRIV_H__
-+
-+#include "sriov_mailbox.h"
-+#include "sriov_sched_event.h"
++#define SRIOV_SCHED_MAX_WS \
++	SRIOV_GPUIOV_MAX_CTRL_BLOCKS
++#define SRIOV_SCHED_MAX_SPATIAL_PARTITIONS \
++	SRIOV_GPUIOV_MAX_CTRL_BLOCKS
++
++#define sriov_for_each_ws_id(_ws_id, _ws_mask) \
++	for ((_ws_id) = ffs(_ws_mask); (_ws_id)-- != 0; \
++	     (_ws_id) = ffs((_ws_mask) & BIT_MASK_UPPER(_ws_id + 1)))
 +
 +struct amdgpu_device;
 +struct sriov_sched;
-+struct sriov_sched_event;
-+struct sriov_sched_vf;
++struct sriov_sched_ws;
 +
-+#define is_unavail_vf(_vf) \
-+	((_vf)->state == SRIOV_SCHED_VF_UNAVAILABLE)
-+#define is_avail_vf(_vf) \
-+	((_vf)->state == SRIOV_SCHED_VF_AVAILABLE)
-+#define is_cond_avail_vf(_vf) \
-+	((_vf)->state == SRIOV_SCHED_VF_COND_AVAIL)
-+#define is_active_vf(_vf) \
-+	((_vf)->state == SRIOV_SCHED_VF_ACTIVE)
-+#define is_avail_or_active_vf(_vf) \
-+	(is_avail_vf(_vf) || is_active_vf(_vf))
-+#define is_full_access_vf(_vf) \
-+	((_vf)->in_full_access)
-+
-+void sriov_sched_push_back_event(struct sriov_sched *sched,
-+				 struct sriov_sched_event *event);
-+
-+bool sriov_sched_any_share_engine_vf_in_full_access(
-+	struct sriov_sched *sched, unsigned int vf_idx);
-+
-+bool sriov_sched_is_event_pair(const struct sriov_sched_vf *vf,
-+			       enum sriov_sched_event_id id);
-+bool sriov_sched_any_ws_engine_shared(struct amdgpu_device *adev,
-+				      unsigned int vf_idx);
-+
-+int sriov_sched_enter_full_access(struct amdgpu_device *adev,
-+				  const struct sriov_sched_event *event);
-+int sriov_sched_exit_full_access(struct amdgpu_device *adev,
-+				 const struct sriov_sched_event *event);
-+void sriov_sched_exit_full_access_timeout(struct amdgpu_device *adev,
-+					  unsigned int vf_idx);
-+
-+int sriov_sched_handle_req_gpu_init_data(struct amdgpu_device *adev,
-+					 struct sriov_sched_event *event);
-+int sriov_sched_check_vf2pf_data(struct amdgpu_device *adev,
++struct sriov_sched_ws_funcs {
++	int (*init)(struct amdgpu_device *adev,
++		    struct sriov_sched_ws *ws);
++	void (*fini)(struct amdgpu_device *adev,
++		     struct sriov_sched_ws *ws);
++	int (*start)(struct amdgpu_device *adev,
++		     struct sriov_sched_ws *ws);
++	int (*stop)(struct amdgpu_device *adev,
++		    struct sriov_sched_ws *ws);
++	int (*add_vf)(struct amdgpu_device *adev,
++		      struct sriov_sched_ws *ws,
++		      unsigned int vf_idx);
++	int (*remove_vf)(struct amdgpu_device *adev,
++			 struct sriov_sched_ws *ws,
++			 unsigned int vf_idx);
++	int (*update_time_slice)(struct amdgpu_device *adev,
++				 struct sriov_sched_ws *ws,
 +				 unsigned int vf_idx);
-+int sriov_sched_handle_orphan_vf(struct amdgpu_device *adev,
-+				 unsigned int vf_idx);
++};
++
++struct sriov_sched_ws_manual {
++	/* Serializes manual WorldSwitch processing. */
++	struct mutex lock;
++	struct delayed_work work;
++	bool initialized;
++};
++
++struct sriov_sched_ws {
++	struct amdgpu_device *adev;
++	bool enabled;
++	bool switch_running;
++	enum sriov_gpuiov_sched_block sched_block;
++	enum sriov_gpuiov_sched_mode sched_mode;
++	const struct sriov_sched_ws_funcs *funcs;
++	struct sriov_sched_ws_manual manual;
++	u32 curr_idx_vf;
++	u32 curr_vf_state;
++	u32 vf_inited;
++	u32 allowed_vf_assignment;
++	u32 hw_sched_mask;
++	u32 time_quanta_option;
++	bool use_active_status;
++	bool context_abnormal;
++};
++
++struct sriov_sched_spatial_part {
++	u32 idx_vf_mask;
++	u32 hw_sched_mask;
++	u32 xcc_mask;
++	u32 ws_mask;
++};
++
++enum sriov_hw_sched_mode {
++	SRIOV_HW_SCHED_MODE_MANUAL = 0,
++	SRIOV_HW_SCHED_MODE_AUTO,
++};
++
++struct sriov_hw_state_machine {
++	u32 cur_gpu_state;
++	u32 cur_vf_id;
++	enum sriov_hw_sched_mode mode;
++	/* Held while a state transition is in progress. */
++	struct mutex lock;
++	int (*goto_state)(struct amdgpu_device *adev, unsigned int target_vf,
++			  unsigned int hw_sched_id, u32 target_state);
++};
++
++int sriov_sched_copy_static_spatial_part_table(struct amdgpu_device *adev);
++int sriov_sched_apply_static_spatial_part_table(
++	struct amdgpu_device *adev,
++	const struct sriov_sched_spatial_part *table,
++	unsigned int table_len, unsigned int gfx_partition_count,
++	unsigned int gfx_sch0_hw_sched_id);
++int sriov_sched_ws_init(struct amdgpu_device *adev);
++void sriov_sched_ws_fini(struct amdgpu_device *adev);
++int sriov_sched_ws_remap_vf_assignment(struct amdgpu_device *adev);
++int sriov_sched_start(struct amdgpu_device *adev, unsigned int vf_idx);
++int sriov_sched_start_all(struct amdgpu_device *adev);
++int sriov_sched_stop(struct amdgpu_device *adev, unsigned int vf_idx);
++int sriov_sched_stop_all(struct amdgpu_device *adev);
++int sriov_sched_add_vf(struct amdgpu_device *adev, unsigned int vf_idx);
++int sriov_sched_remove_vf(struct amdgpu_device *adev, unsigned int vf_idx);
++void sriov_sched_dump_gpu_state(struct amdgpu_device *adev);
++
++int sriov_sched_update_time_slice(
++	struct amdgpu_device *adev,
++	enum sriov_gpuiov_sched_block sched_block,
++	unsigned int vf_idx);
++int sriov_sched_setup_vf_timeslice(
++	struct amdgpu_device *adev, unsigned int vf_idx,
++	u32 time_slice_us,
++	enum sriov_gpuiov_sched_block sched_block);
++u32 sriov_sched_get_gfx_time_slice(struct amdgpu_device *adev);
++int sriov_sched_ws_get_curr_vf(
++	struct amdgpu_device *adev,
++	struct sriov_sched_ws *ws,
++	unsigned int *vf_idx);
++int sriov_sched_ws_save(
++	struct amdgpu_device *adev,
++	struct sriov_sched_ws *ws);
++int sriov_sched_ws_load(
++	struct amdgpu_device *adev,
++	struct sriov_sched_ws *ws,
++	unsigned int vf_idx);
++bool sriov_sched_ws_vf_allowed(
++	struct sriov_sched_ws *ws,
++	unsigned int vf_idx);
++
++u32 sriov_sched_get_ws_mask(
++	struct amdgpu_device *adev, unsigned int vf_idx,
++	enum sriov_gpuiov_sched_block sched_block);
++u32 sriov_sched_get_hw_sched_mask_by_sched_block(
++	struct amdgpu_device *adev, unsigned int vf_idx,
++	enum sriov_gpuiov_sched_block sched_block);
++u32 sriov_sched_get_hw_sched_mask_by_vf(struct amdgpu_device *adev,
++					unsigned int vf_idx);
++u32 sriov_sched_get_xcc_mask_by_vf(struct amdgpu_device *adev,
++				   unsigned int vf_idx);
++int sriov_sched_context_init(struct amdgpu_device *adev,
++			     unsigned int vf_idx,
++			     enum sriov_gpuiov_sched_block sched_block);
++int sriov_sched_context_load(struct amdgpu_device *adev,
++			     unsigned int vf_idx,
++			     enum sriov_gpuiov_sched_block sched_block);
++int sriov_sched_context_save(struct amdgpu_device *adev,
++			     unsigned int vf_idx,
++			     enum sriov_gpuiov_sched_block sched_block);
++int sriov_sched_context_save_all(struct amdgpu_device *adev,
++				 enum sriov_gpuiov_sched_block sched_block);
++int sriov_sched_context_load_only(struct amdgpu_device *adev,
++				  unsigned int vf_idx,
++				  enum sriov_gpuiov_sched_block sched_block);
++int sriov_sched_context_switch_to_vf_saved(struct amdgpu_device *adev,
++					   unsigned int vf_idx,
++					   enum sriov_gpuiov_sched_block sched_block);
++int sriov_sched_context_clear_state(struct amdgpu_device *adev,
++				    unsigned int vf_idx,
++				    enum sriov_gpuiov_sched_block sched_block);
++bool sriov_sched_is_state_ok(struct amdgpu_device *adev, unsigned int ws_id);
++bool sriov_sched_all_states_ok(struct amdgpu_device *adev);
++int sriov_sched_get_abnormal_ws(struct amdgpu_device *adev);
++int sriov_sched_context_one_time_loop(struct amdgpu_device *adev,
++				      enum sriov_gpuiov_sched_block sched_block);
++int sriov_sched_shutdown_vf(struct amdgpu_device *adev,
++			    unsigned int vf_idx);
++int sriov_sched_reset(struct amdgpu_device *adev,
++		      unsigned int vf_idx,
++		      enum sriov_gpuiov_sched_block sched_block);
 +
 +#endif
-diff --git a/drivers/gpu/drm/amd/sriov/sriov_vfmgr.c b/drivers/gpu/drm/amd/sriov/sriov_vfmgr.c
-index a49683fe5725..6e0686e84aa5 100644
---- a/drivers/gpu/drm/amd/sriov/sriov_vfmgr.c
-+++ b/drivers/gpu/drm/amd/sriov/sriov_vfmgr.c
-@@ -879,6 +879,8 @@ int sriov_vfmgr_prepare_guest_fb(struct amdgpu_device *adev,
- 	if (r)
- 		return r;
- 
-+	sriov_sched_clear_init_data_ready(adev, vf_idx);
-+
- 	return 0;
- }
- 
-@@ -903,6 +905,7 @@ static int sriov_vfmgr_init_vf_fb(struct amdgpu_device *adev,
- 		if (r)
- 			return r;
- 
-+		sriov_sched_clear_init_data_ready(adev, vf_idx);
- 		return 0;
- 	}
- 
 -- 
 2.34.1
 
