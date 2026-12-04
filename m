@@ -2,47 +2,41 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75BC0606A32C
-	for <amd-gfx@archiver.kernel.org>; Fri,  4 Dec 2026 15:37:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 966F6606A322
+	for <amd-gfx@archiver.kernel.org>; Fri,  4 Dec 2026 15:48:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=mgJbS+ol
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R8YqW7zq
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 17257113019;
-	Fri,  4 Dec 2026 15:37:01 +0000 (UTC)
-Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9DF71113019
- for <amd-gfx@lists.freedesktop.org>; Fri,  4 Dec 2026 15:36:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com; 
- s=20170329;
- h=Content-Transfer-Encoding:Content-Type:From:Cc:To:Subject:
- MIME-Version:Date:Message-ID:From:Reply-To;
- bh=JTwf3VQ7nzBnd6zBsO3XVdVJTJ8K3whNPg+K0t06JTI=; t=1796398614; x=2111758614; 
- b=mgJbS+oltr2wghhkyIAqqf8KVc6vEimNyPQLXUVQq8TG+t/+o4KOfRzFAxGfY4xyM507IUei/RZ
- FhN7IXMQfRrvY43xHLcU+9+1X+UREbBK0BB3U94mR12J5DSQ4kAC2+Xb6uvOmRpeJa68lnu0MN10H
- SnJ7kvOEkc2q9AXIdDFkhDT3ZUCn09gfHKqeCD2Txzayu82SbHJC4tR5GElqJxSp0xtQEMmoySOiK
- NisQgpAUW3tJ7kIfssrHPXWYsm7AfxHzAFHwxgMxETnCK8b1lUBgmdeer1ai//qUxUlXBtwOppZPE
- NWkabj50tQshdWWeGhFwrb+sU7pyNb0yXlfg==;
-Received: from [81.79.79.1] (helo=[192.168.0.116])
- by fanzine2.igalia.com with esmtpsa 
- (Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128) (Exim)
- (envelope-from <tvrtko.ursulin@igalia.com>)
- id 1xZVLA-000000028KU-3gfz; Fri, 04 Dec 2026 16:36:52 +0100
-Message-ID: <257877aa-e3c9-45bf-95d1-1be005ba0409@igalia.com>
-Date: Fri, 4 Dec 2026 15:36:52 +0000
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 0/2] amdgpu display debugfs handling fix and refactor
-To: amd-gfx@lists.freedesktop.org
-Cc: kernel-dev@igalia.com, Harry Wentland <harry.wentland@amd.com>,
- Leo Li <sunpeng.li@amd.com>, =?UTF-8?Q?Timur_Krist=C3=B3f?=
- <timur.kristof@gmail.com>, Alex Hung <alex.hung@amd.com>
-References: <20261104120332.34405-1-tvrtko.ursulin@igalia.com>
-Content-Language: en-GB
-From: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-In-Reply-To: <20261104120332.34405-1-tvrtko.ursulin@igalia.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3A79E10EC13;
+	Fri,  4 Dec 2026 15:48:03 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 11FEF10EC1E
+ for <amd-gfx@lists.freedesktop.org>; Fri,  4 Dec 2026 15:47:57 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id C879242AC3;
+ Fri,  4 Dec 2026 15:47:56 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A1A71F000CE;
+ Fri,  4 Dec 2026 15:47:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796399276;
+ bh=jkQATvWxGDy/5N/M1UoS07aEyJFhYyyNMcps7EuBiNk=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=R8YqW7zqXpq5uyP3YJvbKumuQj9pxT70r02I9PudCkUxoZiDvRLXXgTNqlgaAEMny
+ 2NllHtHcDviCGgx+ahLjr03BqSbbydR6+G+8htuoR8feMTuaW+2g/L7TvWs8lVj3Xo
+ lw/atoZe5//MGrCWSPLwBRZduosEDN8Emut1BglI2FgXIoeN9S7tryEk/LisGqEUii
+ ggUoxNPmc0UIVa5i4slE04aG+NSffNtQSVXaNY6f4bqIpApqmwQM7Q6B5sSaL43T3C
+ QhRmHXU/vUojUgLr3prurD5kCdGKZP6zAC3TiOS/mEMEuvHOsnTFKW7X8mxB9JLmUF
+ mZ/cU5N9cH4rA==
+Message-ID: <sashiko-outbox-250130@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 5/9] drm/amdgpu: add lsdma v8 fw loading support
+To: "Frank Min" <Frank.Min@amd.com>, amd-gfx@lists.freedesktop.org
+In-Reply-To: <20261204142408.988734-5-Frank.Min@amd.com>
+References: <20261204142408.988734-1-Frank.Min@amd.com>
+ <20261204142408.988734-5-Frank.Min@amd.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 15:47:56 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -52,47 +46,156 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,HK_RANDOM_FROM,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] drm/amdgpu: struct amdgpu_lsdma fields added after parent
+  commit uses them
+- [Medium] drm/amdgpu: missing LSDMA firmware header, payload, and ALIGN
+  bounds checks
+- [Medium] drm/amdgpu: sdma_v8_0_early_init() leaks SDMA fw on LSDMA
+  init failure
+- [Medium] drm/amdgpu: leak LSDMA firmware on probe failure before
+  sdma_v8_0_sw_init()
+--
 
-Hi folks,
+commit 8d33406c65061fd80329c2978329e7275ecae49b
+Author: Frank Min <Frank.Min@amd.com>
 
-Gentle reminder - a month or so back I understood there was interest to 
-merge this fix plus a simplification but then I haven't heard anything 
-since. I've rebased it to catch up with amdgpu branch changes since. Not 
-sure if by now it is stale yet again. A final verdict would be good so I 
-know if I should forget about this, or try again?
+drm/amdgpu: add lsdma v8 fw loading support
 
-Thanks,
+This commit adds LSDMA v8 firmware loading support, including the v1.0
+firmware header definition, microcode initialization and teardown helpers,
+and PSP/SDMA v8.0 integration.
 
-Tvrtko
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_lsdma.c b/drivers/gpu/drm/=
+amd/amdgpu/amdgpu_lsdma.c
+> index 1f83d9b69135b..5d093e25cac6d 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_lsdma.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_lsdma.c
 
-On 04/11/2026 12:03, Tvrtko Ursulin wrote:
-> I had some patches in this area ages ago so I re-visited them, tweaked and
-> decided to re-post.
-> 
-> First is a clear fix while second is a serious refactor which needs a lot of
-> scrutiny. Mostly closing in on the desired semantics and thinking whether
-> changing any of the existing (incosistent) semantics is likely to break any
-> (hypothetical) scripts used for debugfs configuration. In it probably desirable
-> in principle since it removes a lot of redundant and somewhat questionable code.
-> 
-> Cc: Harry Wentland <harry.wentland@amd.com>
-> Cc: Leo Li <sunpeng.li@amd.com>
-> Cc: Timur Kristóf <timur.kristof@gmail.com>
-> Cc: Alex Hung <alex.hung@amd.com>
-> 
-> Tvrtko Ursulin (2):
->    drm/amd/display: Use memdup_user_nul in debugfs code
->    drm/amd/display: Simplify debugfs token parsing
-> 
->   .../amd/display/amdgpu_dm/amdgpu_dm_debugfs.c | 564 ++++--------------
->   1 file changed, 121 insertions(+), 443 deletions(-)
-> 
+[ ... ]
 
+> +	hdr =3D (const struct lsdma_firmware_header_v1_0 *)adev->lsdma.fw->data;
+> +	switch (le16_to_cpu(hdr->header.header_version_major)) {
+> +	case 1:
+> +		break;
+> +	default:
+> +		err =3D -EINVAL;
+> +		goto out;
+> +	}
+> +
+> +	adev->lsdma.fw_version =3D le32_to_cpu(hdr->header.ucode_version);
+> +	adev->lsdma.feature_version =3D le32_to_cpu(hdr->ucode_feature_version);
+> +
+> +	if (adev->firmware.load_type =3D=3D AMDGPU_FW_LOAD_PSP) {
+> +		info =3D &adev->firmware.ucode[AMDGPU_UCODE_ID_LSDMA];
+> +		info->ucode_id =3D AMDGPU_UCODE_ID_LSDMA;
+> +		info->fw =3D adev->lsdma.fw;
+> +		adev->firmware.fw_size +=3D
+> +			ALIGN(le32_to_cpu(hdr->ucode_size_bytes), PAGE_SIZE);
+> +	}
+
+[Severity: Medium]
+Can a truncated or malformed LSDMA firmware image cause an out-of-bounds
+read from fw->data or an out-of-bounds write into fw_buf here?
+
+amdgpu_ucode_validate() only checks fw->size =3D=3D le32_to_cpu(hdr->size_b=
+ytes),
+so fw->data may be smaller than sizeof(*hdr), and neither this function nor
+amdgpu_ucode_init_single_fw() checks that ucode_array_offset_bytes +
+ucode_size_bytes fits within fw->size before memcpy().  In addition,
+ALIGN(le32_to_cpu(hdr->ucode_size_bytes), PAGE_SIZE) and the addition into
+32-bit adev->firmware.fw_size can wrap around, causing
+amdgpu_ucode_create_bo() to allocate an undersized firmware BO.
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_lsdma.h b/drivers/gpu/drm/=
+amd/amdgpu/amdgpu_lsdma.h
+> index f0a5eeb3529fb..79ac16e352d71 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_lsdma.h
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_lsdma.h
+> @@ -30,6 +30,9 @@ struct amdgpu_lsdma {
+>  	struct mutex lock;
+>  	const struct amdgpu_lsdma_funcs      *funcs;
+>  	uint32_t inst_mask;
+> +	const struct firmware *fw;
+> +	uint32_t fw_version;
+> +	uint32_t feature_version;
+>  };
+
+[Severity: High]
+Does adding fw, fw_version, and feature_version here break git bisect with
+the preceding commit "drm/amdgpu: add lsdma v8 fw query interface"?
+
+That earlier commit already references adev->lsdma.fw_version and
+adev->lsdma.feature_version in amdgpu_firmware_info() and adev->lsdma.fw in
+amdgpu_debugfs_firmware_info_show(), so the tree fails to build at that
+commit.  These struct fields (or this whole commit) should be ordered before
+the query interface patch.
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/amd/amdgpu/sdma_v8_0.c b/drivers/gpu/drm/amd=
+/amdgpu/sdma_v8_0.c
+> index 58b85fbba2ca3..e39a005b0faf4 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/sdma_v8_0.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/sdma_v8_0.c
+> @@ -1293,6 +1293,12 @@ static int sdma_v8_0_early_init(struct amdgpu_ip_b=
+lock *ip_block)
+>  		return r;
+>  	}
+> =20
+> +	r =3D amdgpu_lsdma_init_microcode(adev);
+> +	if (r) {
+> +		DRM_ERROR("Failed to init lsdma firmware!\n");
+> +		return r;
+> +	}
+> +
+>  	sdma_v8_0_set_ring_funcs(adev);
+>  	amdgpu_sdma_set_vm_pte_scheds(adev, &sdma_v8_0_vm_pte_funcs);
+>  	sdma_v8_0_set_irq_funcs(adev);
+
+[Severity: Medium]
+Does returning here leak the SDMA firmware loaded just above by
+amdgpu_sdma_init_microcode()?
+
+When sdma_v8_0_early_init() fails, status.sw stays false and
+amdgpu_device_ip_fini() skips sdma_v8_0_sw_fini(), so
+amdgpu_sdma_destroy_inst_ctx(adev, true) never runs to release
+adev->sdma.instance[0].fw.
+
+> @@ -1377,6 +1383,7 @@ static int sdma_v8_0_sw_fini(struct amdgpu_ip_block=
+ *ip_block)
+> =20
+>  	amdgpu_sdma_sysfs_reset_mask_fini(adev);
+>  	amdgpu_sdma_destroy_inst_ctx(adev, true);
+> +	amdgpu_lsdma_fini_microcode(adev);
+> =20
+>  	if (adev->firmware.load_type =3D=3D AMDGPU_FW_LOAD_DIRECT)
+>  		sdma_v8_0_0_free_ucode_buffer(adev);
+
+[Severity: Medium]
+Can adev->lsdma.fw be leaked if device probe fails after
+sdma_v8_0_early_init() succeeds but before sdma_v8_0_sw_init() completes?
+
+amdgpu_device_ip_init() only sets status.sw after sw_init() returns 0, and
+sdma_v8_0_ip_funcs has no early_fini callback, so amdgpu_device_ip_fini()
+skips sdma_v8_0_sw_fini() on an earlier probe failure (such as another IP
+block's early_init() or an error inside sdma_v8_0_sw_init()).  Moving the
+microcode init into sw_init() or providing an early_fini callback would
+ensure adev->lsdma.fw is released.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204142408.9887=
+34-1-Frank.Min@amd.com?part=3D5
