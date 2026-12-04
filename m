@@ -2,78 +2,84 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CDA3606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9554B606A31D
 	for <amd-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 04:11:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jlF0Omot
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VkBqV0V1
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 50C0710E78C;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4365310E573;
 	Mon,  7 Dec 2026 04:11:44 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 058C711321B;
- Sat,  5 Dec 2026 00:43:42 +0000 (UTC)
+Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com
+ [209.85.222.197])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3C6641131CA
+ for <amd-gfx@lists.freedesktop.org>; Fri,  4 Dec 2026 23:42:39 +0000 (UTC)
+Received: by mail-qk1-f197.google.com with SMTP id
+ af79cd13be357-9495af07676so208689685a.2
+ for <amd-gfx@lists.freedesktop.org>; Fri, 04 Dec 2026 15:42:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796431423; x=1827967423;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=MaJLEyuweDNP8PQIxMwy1Kk6ZQfEdBl8K7k/4RIS9wE=;
- b=jlF0Omot2ZiXiLAKf7UFVqtHbDJIXMDSQzvmlhu1umFts7H9rZvcSwLq
- j8e+dtDge2EeLlS5p+pSYfs9F55ljMlRwdKCBMBQ07u8OuFFINg7RTDDD
- 6lu1F+RVkER2m+ecnxYvcD1znpLlZiACMTMD/BczNZlElnnAwckuzAUrC
- FgytAMOIAefq8UGk0252xjHhd3z6SwOYtvLXNM4KIK5TrPNel4l5BR0rf
- FGr/u0UqMFU92kK1m0gCG6m0PnuHiOUjA+jlDlmPTY3wo+4q18msUD9CZ
- KtjyusLFl0eD5OHxIkNxwkUcAtR73WmDh9lZ12/Mn9J6Vt6O1C6fy09QC Q==;
-X-CSE-ConnectionGUID: Rx0FHFxlRq2L8bQB1Ua3Sg==
-X-CSE-MsgGUID: RgvdAwiaTLepyCn4oiQnlA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5429805"
-X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="5429805"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
- by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 04 Dec 2026 16:43:42 -0800
-X-CSE-ConnectionGUID: KHCdOu98Ssa472IY9mWC+g==
-X-CSE-MsgGUID: kpyP6r1xRAiXVn7NGMjCCQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="14102077"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost)
- ([10.245.245.47])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 04 Dec 2026 16:43:34 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-To: Bjorn Helgaas <bhelgaas@google.com>,
- Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>,
- Rob Herring <robh@kernel.org>,
- =?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kw@linux.com>,
- Alex Deucher <alexander.deucher@amd.com>,
- =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
- Jani Nikula <jani.nikula@linux.intel.com>,
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>,
- Tvrtko Ursulin <tursulin@ursulin.net>,
- Matthew Brost <matthew.brost@intel.com>,
- =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
- =?UTF-8?q?Micha=C5=82=20Winiarski?= <michal.winiarski@intel.com>,
- =?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
- intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- Anthony Pighin <anthony.pighin@nokia.com>, Yinghai Lu <yinghai@kernel.org>,
- Jesse Barnes <jbarnes@virtuousgeek.org>, Alex Chiang <achiang@hp.com>,
- linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org
-Cc: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Subject: [PATCH v2 16/16] PCI: Release only PCI resources when releasing a
- resource tree
-Date: Sat,  5 Dec 2026 02:39:51 +0200
-Message-ID: <20261205003957.3304-17-ilpo.jarvinen@linux.intel.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261205003957.3304-1-ilpo.jarvinen@linux.intel.com>
-References: <20261205003957.3304-1-ilpo.jarvinen@linux.intel.com>
+ d=google.com; s=20260707; t=1796427758; x=1797032558;
+ darn=lists.freedesktop.org; 
+ h=content-type:cc:to:from:subject:message-id:references:mime-version
+ :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=AXRVNYfdG35mc4Rn5rkS3g0cVK4tQHsaGOKMU8rUJ5A=;
+ b=VkBqV0V1QTpQrozytCeFZll9awfNRsWY0u+WonA3vGP3WDCtrOIH6kASlVqFR3Xx4d
+ Z8vW/M0k/VOoV9v9GPhgPYxNNKfAOZkNaaKduA4kPFxBSG7jSYfQVZG+HrOF8ZEpKalJ
+ O/mQE6dW2bYGpTgv4RvCwCS2JLhvH04K3zSkb4X+e+JyyI/HWa7kv2s6ZnXHwnTqFkLJ
+ zNS8Z2Av0tXU9Ch0RnyjUbt9XABIMu4vA5OfiCq+qoBYg4dNag3xl/Cso29CFn3r0WHi
+ s+DIB/bkPbsLZPMedexWGxnWTCGZX3Dif2MxAgVG4ctlxHRR15Fdq4eFcZ9+cgOPAFz6
+ /Ehw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796427758; x=1797032558;
+ h=content-type:cc:to:from:subject:message-id:references:mime-version
+ :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=AXRVNYfdG35mc4Rn5rkS3g0cVK4tQHsaGOKMU8rUJ5A=;
+ b=r0w3zdE4TZWr9Cgyjs2M8z39RVo3vgDvRydF+xv37Yp7ocBdxbqUqfBmIQ3RkBsxYJ
+ ffB609/6tT7oud0FPD1dSv/2rzpx3V5c/cfYAcwDTv6uHwu1osOjumYsDkmj85FRiqoQ
+ H8yP8BP+j3OTP2g4q16MCNa6p34F/mqpkYv8tz/JTgneNK8qlBu12YJJI4UdQlstIBZk
+ zqJKuQrvEW6hhshBSaNT23gu6Z6FzkUVxlky4s8YotuBnqndikPmMF8N0ETJa6gzsGtc
+ Q12gNs+lbsAe3fat/8Y7bHbnc2W0/JNxD4M9NPoLdQvxNNVNNJkMHtzRE5M+EmFjkTLr
+ mfcg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErHBbL8QmTYrq+yG3CWETDNJIgt2ZVY6w1WxfGlH3wI3N0kBB1bWCHirkeMj5l68TjX2IQ1cUzmH@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z+sAwfkzEBTI4Uk/rqZa5UVwd7/lZ/RVOl4LCMcDqBDJpOPydhx
+ WL1jmuHBOVLJWjzqInkgfLrsabIQ+KGRskDKlzN8TC6A59TU1U55dS4UpgEDNiiaXrQPtw5Vvnk
+ zOz/OZHv3mX6zKA==
+X-Received: from qkbd20.prod.google.com ([2002:a05:620a:31f4:b0:93f:2a4f:d0f6])
+ (user=gildekel job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:620a:480b:b0:949:ba11:9612 with SMTP id
+ af79cd13be357-94a82df42dcmr620368985a.69.1796427757992; 
+ Fri, 04 Dec 2026 15:42:37 -0800 (PST)
+Date: Fri,  4 Dec 2026 18:42:37 -0500
+In-Reply-To: <20261111160814.21326-15-mwen@igalia.com>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261111160814.21326-1-mwen@igalia.com>
+ <20261111160814.21326-15-mwen@igalia.com>
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+Message-ID: <20261204234237.2132669-1-gildekel@google.com>
+Subject: Re: [PATCH v5 14/15] drm/atomic: make
+ drm_atomic_add_affected_colorops() static
+From: Gil Dekel <gildekel@google.com>
+To: Melissa Wen <mwen@igalia.com>
+Cc: dri-devel@lists.freedesktop.org, intel-gfx@lists.freedesktop.org, 
+ intel-xe@lists.freedesktop.org, amd-gfx@lists.freedesktop.org, 
+ Uma Shankar <uma.shankar@intel.com>, 
+ Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>,
+ Sean Paul <sean@poorly.run>, airlied@gmail.com, 
+ simona@ffwll.ch, mripard@kernel.org, tzimmermann@suse.de, 
+ maarten.lankhorst@linux.intel.com, alexander.deucher@amd.com, 
+ alex.hung@amd.com, aurabindo.pillai@amd.com, christian.koenig@amd.com, 
+ harry.wentland@amd.com, sunpeng.li@amd.com, contact@emersion.fr, 
+ daniels@collabora.com, sebastian.wick@redhat.com, siqueira@igalia.com, 
+ Xaver Hugl <xaver.hugl@gmail.com>,
+ Pekka Paalanen <pekka.paalanen@collabora.com>, 
+ Matthew Schwartz <matthew.schwartz@linux.dev>, kernel-dev@igalia.com, 
+ Rob Clark <robin.clark@oss.qualcomm.com>, Dmitry Baryshkov <lumag@kernel.org>, 
+ Marijn Suijten <marijn.suijten@somainline.org>, linux-arm-msm@vger.kernel.org, 
+ freedreno@lists.freedesktop.org, louis.chauvet@bootlin.com, 
+ John Harrison <John.Harrison@igalia.com>
+Content-Type: text/plain; charset="UTF-8"
 X-Mailman-Approved-At: Mon, 07 Dec 2026 04:11:42 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -85,220 +91,30 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-21.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-pci_bridge_release_resources() and the BAR resize rollback release
-everything underneath a bridge window using release_child_resources().
-Releasing children does not differentiate between PCI resources and
-other resources, such as regions requested by a driver, so resources
-that are in use can be ripped out. Unlike with pci_release_resource(),
-IORESOURCE_UNSET is not set for the released resources, and the resource
-core logs them only as "release child resource %pR", which gives no hint
-of the PCI device they belong to.
+Hi Melissa,
 
-Add pci_release_resource_tree() that releases a PCI resource and,
-recursively, the resources of the devices on the subordinate bus that
-reside underneath it. The resources of the devices behind a transparent
-bridge may also reside directly in the window above the bridge. Walk the
-PCI hierarchy to find those resources and compare their number with the
-number of children in the resource tree. If anything else resides
-underneath, such as a region requested by a driver or the BARs of
-enabled VFs, fail without releasing anything. Also fail if any of the
-resources is IORESOURCE_PCI_FIXED, as it cannot follow the window should
-the window move. Hold resource_lock across the check and the release so
-that no resource can be requested in between.
+Verified there are no remaining callers in i915, xe, vkms, or KUnit
+after 13/15. One tiny commit-message typo inline.
 
-Update each released resource with pci_resource_post_release(), which
-also logs the release with the PCI device and the resource name.
+> After refactoring the AMD colorop state lifetime,
+> drm_atomic_add_affected_colorops() is no longer used anywhere but
+> drm_atomic_duplicate_state. Move this helper to drm_atomic_helper.c,
 
-Use pci_release_resource_tree() in pci_bridge_release_resources() and in
-the BAR resize rollback. All saved resources were released once before
-the BAR resize, so releasing them in the rollback is not expected to
-fail. Warn and skip restoring a resource if it does.
+Nit: drm_atomic_duplicate_state -> drm_atomic_helper_duplicate_state().
 
-Fixes: 5009b46025ac ("PCI: add pci_bridge_release_resources and pci_bus_release_bridge_resources")
-Link: https://lore.kernel.org/linux-pci/20260727193714.598562-1-anthony.pighin@nokia.com/
-Reported-by: Anthony Pighin <anthony.pighin@nokia.com>
-Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
----
- drivers/pci/pci.h       |   1 +
- drivers/pci/setup-bus.c |  12 ++---
- drivers/pci/setup-res.c | 107 ++++++++++++++++++++++++++++++++++++++++
- 3 files changed, 114 insertions(+), 6 deletions(-)
+With that fixed:
 
-diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
-index 9d0cbe6c8991..09457fc8e11d 100644
---- a/drivers/pci/pci.h
-+++ b/drivers/pci/pci.h
-@@ -604,6 +604,7 @@ struct resource *pbus_select_window(struct pci_bus *bus,
- 				    const struct resource *res);
- void pci_reassigndev_resource_alignment(struct pci_dev *dev);
- void pci_disable_bridge_window(struct pci_dev *dev);
-+int pci_release_resource_tree(struct pci_dev *dev, int resno);
- struct pci_bus *pci_bus_get(struct pci_bus *bus);
- void pci_bus_put(struct pci_bus *bus);
- 
-diff --git a/drivers/pci/setup-bus.c b/drivers/pci/setup-bus.c
-index 033f5fab7cc0..e14066c6aa8d 100644
---- a/drivers/pci/setup-bus.c
-+++ b/drivers/pci/setup-bus.c
-@@ -1666,10 +1666,7 @@ static void pci_bridge_release_resources(struct pci_bus *bus,
- 
- 	idx = pci_resource_num(dev, b_win);
- 
--	/* If there are children, release them all */
--	release_child_resources(b_win);
--
--	ret = pci_release_resource(dev, idx);
-+	ret = pci_release_resource_tree(dev, idx);
- 	if (ret)
- 		return;
- 
-@@ -2472,8 +2469,7 @@ int pci_do_resource_release_and_resize(struct pci_dev *pdev, int resno, int size
- 		if (!resource_assigned(res))
- 			continue;
- 
--		release_child_resources(res);
--		pci_release_resource(dev, i);
-+		pci_release_resource_tree(dev, i);
- 	}
- 
- 	/* Restore parents before their children */
-@@ -2483,6 +2479,10 @@ int pci_do_resource_release_and_resize(struct pci_dev *pdev, int resno, int size
- 
- 		i = pci_resource_num(dev, res);
- 
-+		/* All saved resources were released once before the resize */
-+		if (WARN_ON_ONCE(resource_assigned(res)))
-+			continue;
-+
- 		pci_dev_res_restore(dev_res);
- 
- 		if (pci_claim_resource(dev, i))
-diff --git a/drivers/pci/setup-res.c b/drivers/pci/setup-res.c
-index 82efd4a76c15..848d05fbe76f 100644
---- a/drivers/pci/setup-res.c
-+++ b/drivers/pci/setup-res.c
-@@ -502,6 +502,113 @@ int pci_release_resource(struct pci_dev *dev, int resno)
- }
- EXPORT_SYMBOL(pci_release_resource);
- 
-+/*
-+ * Check whether @res of @dev can be released together with everything
-+ * underneath it. Directly underneath @res, only resources of the devices
-+ * on the subordinate bus of @dev, or behind transparent bridges on it, are
-+ * allowed, and the same applies to each of them in turn. Anything else,
-+ * such as a region requested by a driver or the BARs of enabled VFs, pins
-+ * @res in place. So does an IORESOURCE_PCI_FIXED resource anywhere in the
-+ * tree.
-+ */
-+static bool pci_can_release_resource_tree(struct pci_dev *dev,
-+					  struct resource *res)
-+{
-+	unsigned int children = 0, pci_children = 0;
-+	struct pci_bus *bus = dev->subordinate;
-+	struct pci_dev *child;
-+	struct resource *r;
-+
-+	lockdep_assert_held_write(&resource_lock);
-+
-+	if (res->flags & IORESOURCE_PCI_FIXED) {
-+		int resno = pci_resource_num(dev, res);
-+		const char *res_name = pci_resource_name(dev, resno);
-+
-+		pci_info(dev, "%s %pR: can't release; fixed resource\n",
-+			 res_name, res);
-+		return false;
-+	}
-+
-+	resource_tree_for_each(res, r, true)
-+		children++;
-+
-+	if (!children)
-+		return true;
-+
-+	if (bus) {
-+		pci_bus_for_each_window_resource(bus, res, child, r) {
-+			pci_children++;
-+			if (!pci_can_release_resource_tree(child, r))
-+				return false;
-+		}
-+	}
-+
-+	if (children != pci_children) {
-+		int resno = pci_resource_num(dev, res);
-+		const char *res_name = pci_resource_name(dev, resno);
-+
-+		pci_info(dev, "%s %pR: can't release; contains resources in use\n",
-+			 res_name, res);
-+		return false;
-+	}
-+
-+	return true;
-+}
-+
-+static void __pci_release_resource_tree(struct pci_dev *dev,
-+					struct resource *res)
-+{
-+	int resno = pci_resource_num(dev, res);
-+	struct pci_bus *bus = dev->subordinate;
-+	struct pci_dev *child;
-+	struct resource *r;
-+
-+	lockdep_assert_held_write(&resource_lock);
-+
-+	if (bus) {
-+		pci_bus_for_each_window_resource(bus, res, child, r)
-+			__pci_release_resource_tree(child, r);
-+	}
-+
-+	if (release_resource_locked(res)) {
-+		const char *res_name = pci_resource_name(dev, resno);
-+
-+		pci_dbg(dev, "%s %pR: can't release\n", res_name, res);
-+		return;
-+	}
-+
-+	pci_resource_post_release(dev, resno);
-+}
-+
-+/**
-+ * pci_release_resource_tree - Release a PCI resource and its PCI descendants
-+ * @dev: PCI device
-+ * @resno: Resource number
-+ *
-+ * Release @resno of @dev and, recursively, the resources of the devices
-+ * on the subordinate bus underneath it, including those behind transparent
-+ * bridges. If anything else resides underneath, nothing is released.
-+ *
-+ * Return: 0 on success, or -EBUSY if @resno could not be released.
-+ */
-+int pci_release_resource_tree(struct pci_dev *dev, int resno)
-+{
-+	struct resource *res = pci_resource_n(dev, resno);
-+
-+	guard(write_lock)(&resource_lock);
-+
-+	if (!resource_assigned(res))
-+		return 0;
-+
-+	if (!pci_can_release_resource_tree(dev, res))
-+		return -EBUSY;
-+
-+	__pci_release_resource_tree(dev, res);
-+
-+	return 0;
-+}
-+
- int pci_enable_resources(struct pci_dev *dev, int mask)
- {
- 	u16 cmd, old_cmd;
--- 
-2.47.3
+Assisted-by: Gemini
+Assisted-by: Claude:claude-fable-5.2
+Reviewed-by: Gil Dekel <gildekel@google.com>
 
+Thanks,
+Gil
