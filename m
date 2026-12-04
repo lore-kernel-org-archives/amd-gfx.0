@@ -2,75 +2,83 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B46B606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FE1B606A31D
 	for <amd-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 04:11:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lUq/l/jj
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=opaTpoIu
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A022C10E980;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 957BA10E4A6;
 	Mon,  7 Dec 2026 04:11:49 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1DEAC10EC26;
- Sat,  5 Dec 2026 00:42:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796431369; x=1827967369;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=YXzfugKJv3jBi562TPNMur0ZPPjBeBOa9aCBHOhkqMk=;
- b=lUq/l/jjRXZBJR5jlnw0CQDOXCx4thJRdCXztshF7i/tQ6O+sAeeyko6
- QOqR+3N3BWEyKJXlI24YKUpyzLYaWs8JVxhlmVPrE2ZiwCqoRsQnPiy70
- n80DC4yD/NoA6NFkg6Fx/c7KZs0pMhSgGDXEohLfuSv9zKzy4Lq/mGdlb
- 8KS036RL+Et/Z/+/5b/547CL9b8Rm3bTO2UUx8+778EcI9Y03NMPeAGVZ
- h8azfHYbqidS50hauyzTCZaM1yL2VsT+rluDxowaWyxsPvjkRd8ueTg4w
- anaZs+2cgMhOzz+AkANsnNXexEQRnwLDsONj3wfPVFPIbM49Mra69rPeV g==;
-X-CSE-ConnectionGUID: lzwNwMxqRRChzvam2agCzg==
-X-CSE-MsgGUID: 5yzBCuzlQcek0Wsc818S2A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="100888"
-X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="100888"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
- by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 04 Dec 2026 16:42:48 -0800
-X-CSE-ConnectionGUID: RAgoDYdkT4+8PZcpqlckbQ==
-X-CSE-MsgGUID: ewJ9AsUFQ/KeixRxwLdEJQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="14068957"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost)
- ([10.245.245.47])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 04 Dec 2026 16:42:41 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-To: Bjorn Helgaas <bhelgaas@google.com>,
- Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>,
- Rob Herring <robh@kernel.org>,
- =?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kw@linux.com>,
- Alex Deucher <alexander.deucher@amd.com>,
- =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
- Jani Nikula <jani.nikula@linux.intel.com>,
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>,
- Tvrtko Ursulin <tursulin@ursulin.net>,
- Matthew Brost <matthew.brost@intel.com>,
- =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
- =?UTF-8?q?Micha=C5=82=20Winiarski?= <michal.winiarski@intel.com>,
- =?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
- intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- Anthony Pighin <anthony.pighin@nokia.com>, linux-kernel@vger.kernel.org
-Cc: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Subject: [PATCH v2 12/16] resource: Add release_resource_locked()
-Date: Sat,  5 Dec 2026 02:39:47 +0200
-Message-ID: <20261205003957.3304-13-ilpo.jarvinen@linux.intel.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261205003957.3304-1-ilpo.jarvinen@linux.intel.com>
-References: <20261205003957.3304-1-ilpo.jarvinen@linux.intel.com>
+Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com
+ [209.85.219.70])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 75FCF1131DF
+ for <amd-gfx@lists.freedesktop.org>; Fri,  4 Dec 2026 23:42:36 +0000 (UTC)
+Received: by mail-qv1-f70.google.com with SMTP id
+ 6a1803df08f44-920fb8b9859so45347866d6.2
+ for <amd-gfx@lists.freedesktop.org>; Fri, 04 Dec 2026 15:42:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=google.com; s=20260707; t=1796427755; x=1797032555;
+ darn=lists.freedesktop.org; 
+ h=content-type:cc:to:from:subject:message-id:references:mime-version
+ :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=YitcLbx/Y1bv7B6x3KinwPyxxl7ultKxWoaN7oUj6os=;
+ b=opaTpoIuvDfAc9wb+uMYdVaA2SbP5fwiPtaJ7Qn+bkurooMT+XZy9iRd71Y6G5hpPb
+ NUmeuLY1wCOtXHBQWLW/lAUKQLFtE4W2vCOvW3IakuY59XUIGjMMm1L6Fdr6dkiCrd6n
+ +k0hhV0250FfLPlYddPLY/FDPa7qlNFZgidHRuM8myXhym2wtzsoEqqeCcIBGVl10nHK
+ IdI+K6uWbWLD//1PnV0ohFW4/nexbkZqYYkd6ai+OY2qAozq3O0WSsikaVMjgzZpQMts
+ qP3TwsZ1+77iTD+A/i8OnkSauoHX9OsFytslmZBaZXJ2JTwGs69v0UPMvPYieXCWsnDw
+ eixw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796427755; x=1797032555;
+ h=content-type:cc:to:from:subject:message-id:references:mime-version
+ :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=YitcLbx/Y1bv7B6x3KinwPyxxl7ultKxWoaN7oUj6os=;
+ b=PgTnmyRXN+qST+DLN2+SHuOqF+B+Nc0M2H4pmc2XAAqZTBlcqZ0xQjIKLzjoxjPN1m
+ kk7Qr53S+I1OAAwBHzxG1BsJVRuVmSOc4ISFHC/A+U4UJ80H9poxqQNoZ/YD+LaNII1a
+ vaBZC6pWSE40mSr9VF4+Q+yQVv1pjMdEvjV1OLCbCKml/eigyK2mJPnOuILlKVI5M+DG
+ ei1jcEugukWOF2BWgbw/qQSgb2/O0BfLEmRTTjd8CenUSDk9WJCuEgUkpDw4M+bfcOmM
+ HcLLwRh9xsVqNA0tQmBHAZyX2zjEhXi7ShDXUxlrQiS9PMdq7nNwFtM9RAYqgXGiiFZM
+ 2rsw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErEnst7zmpuGni/mpPBs0a8p0gcqKsxBt3ojoo2jLBZHNkE2Ar7rbVY5M79BGAmHvzLYIaIxcq/R@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uHXRdIz6OHKibxRwOs2PZbyK3zjSqmbmabh5luBO8WscaK8gYNm
+ R/i0+HATmZSuuf22pJI7EK4q7XoH663hlqytBK2zcEn5ontDFfRdOI1sYbwR0nFjP0LDKynpwx2
+ OCEUAeAMQPilJTQ==
+X-Received: from qvxr3.prod.google.com ([2002:ad4:5763:0:b0:921:d55d:e3d3])
+ (user=gildekel job=prod-delivery.src-stubby-dispatcher) by
+ 2002:ad4:5ece:0:b0:921:d5e3:9c29 with SMTP id
+ 6a1803df08f44-921e245b2b5mr60339966d6.23.1796427755080; 
+ Fri, 04 Dec 2026 15:42:35 -0800 (PST)
+Date: Fri,  4 Dec 2026 18:42:34 -0500
+In-Reply-To: <20261111160814.21326-8-mwen@igalia.com>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261111160814.21326-1-mwen@igalia.com>
+ <20261111160814.21326-8-mwen@igalia.com>
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+Message-ID: <20261204234234.2131912-1-gildekel@google.com>
+Subject: Re: [PATCH v5 07/15] drm/atomic: duplicate state of all colorops
+From: Gil Dekel <gildekel@google.com>
+To: Melissa Wen <mwen@igalia.com>
+Cc: dri-devel@lists.freedesktop.org, intel-gfx@lists.freedesktop.org, 
+ intel-xe@lists.freedesktop.org, amd-gfx@lists.freedesktop.org, 
+ Uma Shankar <uma.shankar@intel.com>, 
+ Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>,
+ Sean Paul <sean@poorly.run>, airlied@gmail.com, 
+ simona@ffwll.ch, mripard@kernel.org, tzimmermann@suse.de, 
+ maarten.lankhorst@linux.intel.com, alexander.deucher@amd.com, 
+ alex.hung@amd.com, aurabindo.pillai@amd.com, christian.koenig@amd.com, 
+ harry.wentland@amd.com, sunpeng.li@amd.com, contact@emersion.fr, 
+ daniels@collabora.com, sebastian.wick@redhat.com, siqueira@igalia.com, 
+ Xaver Hugl <xaver.hugl@gmail.com>,
+ Pekka Paalanen <pekka.paalanen@collabora.com>, 
+ Matthew Schwartz <matthew.schwartz@linux.dev>, kernel-dev@igalia.com, 
+ Rob Clark <robin.clark@oss.qualcomm.com>, Dmitry Baryshkov <lumag@kernel.org>, 
+ Marijn Suijten <marijn.suijten@somainline.org>, linux-arm-msm@vger.kernel.org, 
+ freedreno@lists.freedesktop.org, louis.chauvet@bootlin.com, 
+ John Harrison <John.Harrison@igalia.com>
+Content-Type: text/plain; charset="UTF-8"
 X-Mailman-Approved-At: Mon, 07 Dec 2026 04:11:42 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -82,65 +90,35 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-21.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-release_resource() takes resource_lock, so it cannot be used to release
-resources while traversing the resource tree under the lock.
+Hi Melissa,
 
-Add release_resource_locked() for callers that already hold
-resource_lock for writing.
+Checked this against i915/xe suspend/resume paths
+(__intel_display_driver_pm_suspend() / intel_display_reset_prepare()).
+This helps i915/xe as well, since drm_mode_config_reset() resets all
+colorops on resume while i915/xe planes keep their color_pipeline, with
+no regressions or blob ref leaks spotted.
 
-Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
----
- include/linux/ioport.h |  1 +
- kernel/resource.c      | 16 ++++++++++++++++
- 2 files changed, 17 insertions(+)
+> Depends on skipping drm_atomic_colorop_check() for duplicated state
+> done in previous commit.
 
-diff --git a/include/linux/ioport.h b/include/linux/ioport.h
-index 830d621907b7..60d15191bcc3 100644
---- a/include/linux/ioport.h
-+++ b/include/linux/ioport.h
-@@ -265,6 +265,7 @@ struct resource *resource_tree_next(struct resource *p, bool skip_children,
- extern struct resource *request_resource_conflict(struct resource *root, struct resource *new);
- extern int request_resource(struct resource *root, struct resource *new);
- extern int release_resource(struct resource *new);
-+int release_resource_locked(struct resource *old);
- int release_leaf_resource(struct resource *old);
- void release_child_resources(struct resource *new);
- extern void reserve_region_with_split(struct resource *root,
-diff --git a/kernel/resource.c b/kernel/resource.c
-index 5e3853610b58..18127dde53b8 100644
---- a/kernel/resource.c
-+++ b/kernel/resource.c
-@@ -321,6 +321,22 @@ int release_resource(struct resource *old)
- 
- EXPORT_SYMBOL(release_resource);
- 
-+/**
-+ * release_resource_locked - release a previously reserved resource
-+ * @old: resource pointer
-+ *
-+ * Like release_resource() but the caller must hold resource_lock for
-+ * writing.
-+ *
-+ * Return: 0 on success, or -EINVAL if @old is not in a resource tree.
-+ */
-+int release_resource_locked(struct resource *old)
-+{
-+	lockdep_assert_held_write(&resource_lock);
-+
-+	return __release_resource(old, true);
-+}
-+
- /**
-  * release_leaf_resource - release a resource that has no children
-  * @old: resource pointer
--- 
-2.47.3
+Note on Sashiko's suggestion to add a Fixes tag for the earlier colorop
+duplication patch [1]: if tagged for stable, this depends on 06/15's
+state->duplicated skip (and by inspection likely 05/15 on AMD as well,
+though I have not tested AMD).
 
+[1] https://lore.kernel.org/dri-devel/20260318163629.300627-1-mwen@igalia.com/
+
+Assisted-by: Gemini
+Assisted-by: Claude:claude-fable-5.2
+Reviewed-by: Gil Dekel <gildekel@google.com>
+
+Thanks,
+Gil
