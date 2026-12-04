@@ -2,42 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D35C606A330
-	for <amd-gfx@archiver.kernel.org>; Fri,  4 Dec 2026 10:56:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 623DE606A334
+	for <amd-gfx@archiver.kernel.org>; Fri,  4 Dec 2026 10:57:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=fE4LgZdP
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=U+Q+6Ms2
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2004B112EBE;
-	Fri,  4 Dec 2026 10:56:47 +0000 (UTC)
-Received: from PH8PR06CU001.outbound.protection.outlook.com
- (mail-westus3azon11012018.outbound.protection.outlook.com [40.107.209.18])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D1891112EBE
- for <amd-gfx@lists.freedesktop.org>; Fri,  4 Dec 2026 10:56:40 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0299E112EB8;
+	Fri,  4 Dec 2026 10:57:01 +0000 (UTC)
+Received: from PH7PR06CU001.outbound.protection.outlook.com
+ (mail-westus3azon11010013.outbound.protection.outlook.com [52.101.201.13])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 222FB112EB8
+ for <amd-gfx@lists.freedesktop.org>; Fri,  4 Dec 2026 10:56:54 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=qggVhq7xQ4YFSVK/xjN4DagcRfEEDJifqELljVURV3vZaolk26klRb4T3xU4rTL+XtwRS9J8jD0XcqcWtGt13M0zEL1sirpJ+E8IIblzbGKRTWI3XEBbo3rjeyiGygNXlesKWZsDJr8R4LMkyXz7CYKYYjlsxwYj0egTVrTmE4+rIFDt9jI65BEQISTmSd7MMKPMQEtV0fdIGVws8pjO9R680QG5vHvK38RX3u2RlWRS9LnLCowq+tHcgrhCWKRzjTWOmDT6+2Y0IBgU8T0sqdNA+TXrE6zSdUEh6WrMLnWtkFacoUIDWIqGU+tdHJjQirbppC4YO/SmTgBNkfKu6g==
+ b=zPG8dgAlELxu2FIWr01eb0/huh3E0OWNp7h0waF8oGvaV8vuVyCty1sxdagedlTufKS0LM8bHm+AMOL0y+xkirvWcUIDqdidERMBPO1CJSZU0TqZDV8egZVAgXB3fLUvi3s+Np7S99+9TZVCPf/fezn2ta/J+7pKSSngaRgFHe3CjnvPZyG3+0jvz2vktLc2tGta0ViGVvSJGttt32HPi3aGjIG2A95E0KaUNAlSZAB3h9wK2p49OBGIqR8y6laLL+CADdrHrUwe+vI2dLHq0XzjJCn0aNR8SGiAVPpYc8XeNev0aaQTQupbI1FBCss3/IQbEPUbMljs3F+sZOcyqg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=e5RdYUrzOTbt3guR3Ovy242kZ3bYPNujs7aDGmz0g+A=;
- b=d+2pCFkPWiokhAWV1pxv8+m5YFRIeQTL/Wdc+ABcRpSKM+BuLZnk9cqY5ZomoJHc8bQ4tdhQ14pSpibLI2B/cN/TglfBn+Iu3O3EMOF4rOTL0VhTAcMOfkvMVfN8yS6NERUBWkUBevLF91V66pNsh/OS3h7E1JbLeve6HuLX5e5t1ewkBOSkFZ5qKBEsu50cHrnpVtzhrAAx22dFBzi1Rg1kCyEeFOn9Ltb364Aa3u7e4llxp5O+HrY6cPCz0VkLXsV4Rx8VqpfQ4KoinNHdbKeY0dJnLEUiWL0RaDtiOm2bkwBOYiXRVq2XqxMTrOQ8dW6qAWCey+T+HjtLbqwahQ==
+ bh=fv/ufIYkgDvwpyopokP+XvSecqjHpMxKRK2rRysX0AU=;
+ b=Qzlfre3ZEXGKhnIzYG8kuSWS/QaiQx22DC4s+wuA1HnvOeO6jF6zvpXPZNiZXbt3r6VZOXP6ObL9lMtWsXqR02gja2DTKplI31M2EMjxh8HBDuC6pZL05O64Gg7tL/XwrDPeSTRN6UGO5ohyt9gdRxgZuSeZwO6smYCkzTH0QIn+YPgLWkvd3WQZ8MWg3bfzxB6CxEGSBlbBSXg3fmuIVQDddNcDoBxnufpMh20ET7VF4pXWXaBToIwt33qI5zdvr5924/FnPPGyLF8FhaowvqINhD639RnxCDc4B0JZNjknatIFjme6guCexWfq3FwJvZCyStAjUOM7hN1ixorgiQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=e5RdYUrzOTbt3guR3Ovy242kZ3bYPNujs7aDGmz0g+A=;
- b=fE4LgZdPcxLqCleFygC+kiI/3zHlrM91U8RhqLb2vrcvBhckjdZRju7ynLOPbraPlxIAymfKgLQcefGp5hy3KIT1YnZMiUbayT6BqDa786pogJiPW3eU1EfDwZ5Fwju9qCDb9v7tQYUJpwFrTis5vDKrLunFJxQc6aHCPwy3O9I=
-Received: from PH8P223CA0019.NAMP223.PROD.OUTLOOK.COM (2603:10b6:510:2db::24)
- by SA1PR12MB8917.namprd12.prod.outlook.com (2603:10b6:806:386::20)
+ bh=fv/ufIYkgDvwpyopokP+XvSecqjHpMxKRK2rRysX0AU=;
+ b=U+Q+6Ms2c0I64yBydaV5S+FPEKesYgbFExfZeEh+HyFUzWtC3A9T0DXx5Ng1+3X6KvYkBRGJuHLis7iULH/u0/dzbLgv882zqKgJjUvnV2aOtuO+/LjwLEnnCf6nazpBX2+/j4tfeALUAQfG+OFNYMHlCYdfMJdY7ZTpLS0NiVs=
+Received: from BY3PR03CA0003.namprd03.prod.outlook.com (2603:10b6:a03:39a::8)
+ by LVUPR12MB999186.namprd12.prod.outlook.com (2603:10b6:408:3a3::7)
  with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Fri, 4 Dec
- 2026 10:56:36 +0000
-Received: from SJ5PEPF000001EE.namprd05.prod.outlook.com
- (2603:10b6:510:2db:cafe::8b) by PH8P223CA0019.outlook.office365.com
- (2603:10b6:510:2db::24) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Fri, 4
- Dec 2026 10:56:36 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Fri, 4 Dec
+ 2026 10:56:49 +0000
+Received: from SJ5PEPF000001E8.namprd05.prod.outlook.com
+ (2603:10b6:a03:39a:cafe::93) by BY3PR03CA0003.outlook.office365.com
+ (2603:10b6:a03:39a::8) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.12 via Frontend Transport; Fri, 4
+ Dec 2026 10:56:48 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com;
  dkim=none (message not signed)
@@ -46,26 +46,22 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
  client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
 Received: from satlexmb08.amd.com (165.204.84.17) by
- SJ5PEPF000001EE.mail.protection.outlook.com (10.167.242.202) with Microsoft
+ SJ5PEPF000001E8.mail.protection.outlook.com (10.167.242.196) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 10:56:36 +0000
-Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb08.amd.com
+ 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 10:56:48 +0000
+Received: from satlexmb07.amd.com (10.181.42.216) by satlexmb08.amd.com
  (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 4 Dec
- 2026 04:56:35 -0600
-Received: from satlexmb07.amd.com (10.181.42.216) by satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 4 Dec
- 2026 04:56:35 -0600
+ 2026 04:56:47 -0600
 Received: from br10-5-1-emily.amd.com (10.180.168.240) by satlexmb07.amd.com
  (10.181.42.216) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Fri, 4 Dec 2026 04:56:33 -0600
+ Transport; Fri, 4 Dec 2026 04:56:47 -0600
 From: Emily Deng <Emily.Deng@amd.com>
 To: <amd-gfx@lists.freedesktop.org>, <Alexander.Deucher@amd.com>,
  <Christian.Koenig@amd.com>
-Subject: [RFC PATCH v1 27/34] drm/amd/sriov: add VF IP discovery table builder
-Date: Fri, 4 Dec 2026 18:56:27 +0800
-Message-ID: <b983f159505c0ee17bc86777b3490f70fafbccd0.1796380206.git.Emily.Deng@amd.com>
+Subject: [RFC PATCH v1 28/34] drm/amd/sriov: add guest VBIOS image builder
+Date: Fri, 4 Dec 2026 18:56:41 +0800
+Message-ID: <41d5f9db35eec7c44271d97b35292b1616a29ef2.1796380206.git.Emily.Deng@amd.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <cover.1796380206.git.Emily.Deng@amd.com>
 References: <cover.1796380206.git.Emily.Deng@amd.com>
@@ -75,29 +71,29 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ5PEPF000001EE:EE_|SA1PR12MB8917:EE_
-X-MS-Office365-Filtering-Correlation-Id: 4f34dd11-713f-47ef-398b-08df51f5445d
+X-MS-TrafficTypeDiagnostic: SJ5PEPF000001E8:EE_|LVUPR12MB999186:EE_
+X-MS-Office365-Filtering-Correlation-Id: 194cb3a6-9dd0-4b87-e976-08df51f54bb7
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|82310400026|376014|36860700016|1800799024|23010399003|11063799006|261009223027099003|3023799007|18002099003|22082099003|261026135527099003|10067099003|56012099006|261021130227099003|261021133027099003|261028144727099003|261102123227099003|261021135927099003|261026140227099003|261021123027099003|261026121527099003|261022113327099003|261022115727099003|261022105027099003|261022075727099003|261021121427099003|261026130827099003;
-X-Microsoft-Antispam-Message-Info: lNwul8fJGY19DAfhAn2O7Jj8O1T5bckC2TwNm+iPQbd7zA6MrmgYnlk2stHRRxiFYSEFORTOswHYNOHTkMk6SG8Tdw2cJx5Ig6a66pz+VyNX+dVCm5iNGnQMcUmvOiCcfkGpSlsUDwXX3OjpJ+W0gRrH/fZs1zcupNzLI2jc+skzX0EmUN057mDyeBDsvNlq1yIePOp9X/Y1tkP1K0/0sDDWNeyuDPcR/k3amvL2fMqsID3DeAJglEp7b0WDyMm+20Y0LkSl5ewpBGGfopyc8Rs4eojtlKbHDd/LVUvRoc/URFREt4xW69GwAUKPh8QvrV8lvTOQdCtmp/kKpcm3wei+JM5psoV56vQOznnNOkoBZEtrivARsqIPHxQ+oKjDUxcd02IxrjxOiRP7QgfvFkVgdjeWgx3pQyXkiMfnAeFWI3zNA30SpTHW0KYJZuKfeQWHdh3FwKzUpMK76rKabUxuSi5tg3eU7Rg89K9M+fEtr/BQbGIlK19hoGuwRnD0rLgrBPSqnWc8QIivMzwxDwDxQJI/zVdOp7S5J8vFee3l59L7RjCVwq6UdBXraPCdBp+OHV1dXZG0ISSGUx048mqkDpR8HT6Vp+CqHbqor7AOwzm1td6lIMeWdHMQvcfDmcXX316TbqRbn71vYHHIfvqmr50N9FlQ5qPit6SsFZmC/nqYJ+QobM6M3NInqc3RcB5Xfo3in5DYFpTs1JwK7g==
+ ARA:13230040|82310400026|23010399003|36860700016|376014|1800799024|18002099003|22082099003|261021130227099003|11063799006|10067099003|261026121527099003|56012099006|261021133027099003|261022115727099003|261028144727099003|261022113327099003|261026135527099003|261026130827099003|261026140227099003|261102130727099003|261021121427099003|261021135927099003|261021123027099003|261022075727099003|261102123227099003|261009223027099003|261022105027099003;
+X-Microsoft-Antispam-Message-Info: Odxc6nrlO7IsnwSxGdauyo3bNh/S5sxKTXIeGxagxbL7xIslRciAgohBs4VbuBp60FVbPJOhApLugFAjjawdMfKylKrzfcUEhGQGR4E3tEVpQ95und0OKzPI7aLDfminLC/eCWj5BEQLwQVeYSszbdDf0Dq3l4GwwPIIKcNAjzKTeUyOcmvgkJKDJ8y8GJKtqfe7WiHjZHMZJJV7OoXAt3wd8OO0bM0cJRNyCmq8rxzOyfGM5nVL+n5LbrlQei/6PVnuBjzcrsqwmOk+49edzkWsj9SzmUaz9mNrXFf/aSV05iQFv77VKnC7awWm4hPsiNPagEqdRLAdhgkXHeYoGfYdsOquSwuUPIUE7kx6C2QOd/tyF7Ud+jMZbpIrzQES0uRfocj6Yz+Zbyc5Byt+n6y6oC5XrM5962j0GsXZpYhaD0nIcbWO5P5oVn506UaKDlZCbnf+IFT1rInynIdMDTSDpqPXYE8x7YmWj6tZiJldagBZsJD5NSPflxz+bPmm0bee7/PIrBJz2eyVsQC+QKa1Zf1SbPmbL89dBz4WvzLLe+5GHFdGVsC86FPBfWxwXtNP0tLFgpFg87mmmWNo9L95VygrQ7Q5gKvQFhSdU63nWBaAbJ0ZwQ9KZknpny3dMElLfBnVZNMj8tpJtO1yF2s5G7JDKHdnbddPQGtpZB78sy8HAwZHhKElwg5R1nXNRz8hDLadmxF+mRm623kL0A==
 X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:satlexmb08.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(82310400026)(376014)(36860700016)(1800799024)(23010399003)(11063799006)(261009223027099003)(3023799007)(18002099003)(22082099003)(261026135527099003)(10067099003)(56012099006)(261021130227099003)(261021133027099003)(261028144727099003)(261102123227099003)(261021135927099003)(261026140227099003)(261021123027099003)(261026121527099003)(261022113327099003)(261022115727099003)(261022105027099003)(261022075727099003)(261021121427099003)(261026130827099003);
+ SFS:(13230040)(82310400026)(23010399003)(36860700016)(376014)(1800799024)(18002099003)(22082099003)(261021130227099003)(11063799006)(10067099003)(261026121527099003)(56012099006)(261021133027099003)(261022115727099003)(261028144727099003)(261022113327099003)(261026135527099003)(261026130827099003)(261026140227099003)(261102130727099003)(261021121427099003)(261021135927099003)(261021123027099003)(261022075727099003)(261102123227099003)(261009223027099003)(261022105027099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: r/w+j2WGj8lpx1s1w0VtudcXpc+4NFB+rx25gI+sn7OVEQoClLD42u3TuLpdg0V7e2HJntJhbpIl9CjBnLPlDkyD07FO7djpN5+uR+RMW6pL2i7ofdeKC1xhZtLbitsFWWkhDmYSzk12VVUdu63FTB7biH3fU9LDh0d0C7GX02gfjy6JLZ3wB7gHm+4itHNG+TApqIfISn4oaPsBh4qwK0+WPTUozWhEircJeeY/f1PzFSg+xHlZv+kyTxpSPnzlNdQguLHxm0Y7ly2p3q/tyYTi0+3i69pA0709Ya1NRdHr3jjiJAGhPsuMN5El9mJMSDdgi4hSlpe9I2dy+vDWLpyvL55dFJuAVVKx/5zqwMTw2UE/2C4K7XMRqWuaArPuYbxj90EQgRKGAukD70G6JyVa5jlNhucwtb6V44RTX4QS2FgCzbEtbkxDpV5bLZgR
+X-MS-Exchange-AntiSpam-MessageData-0: Zocfu+5XKHNZ3XCmTEm8hZVNhyVbRlqLzBNR1ixnBfWIp1bzphSRHPs9NG+EgYM/zmsMNflrVJrd6lhcfcjIQ3lcQw3Z+etTh3tYDqwz0zsTCO+LwYUCjtB7kUIQviACRcl2xl8mMeA34Gr21Y39grZITVlvms6GfSSKZUuWkmBT8h0X5roX/+hrY4/7FSNZQTAwP+UjG3ThjkFEM43U4SdtVi58tr+L6jphEYaTXz5xspI616LnF0TIXogHWCzic4Dd4EBqUDLSmMx9W8P6WKb6EC9UycDOyDjFWIF5mdJO9gNYGcCWy3X6omh4ATeklyP1as49AHGBIQPKylMEACtMGpHF3Je2DWd/IIJleZ6KnNzSVKBVDc5407pW1Bmijg3dPafaS6dguiU3O/hFfXMvwPDoftsnWD370NLb1X7j5LyhHfKOlpdaiJbr4Oky
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 10:56:36.4428 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4f34dd11-713f-47ef-398b-08df51f5445d
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 10:56:48.7826 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 194cb3a6-9dd0-4b87-e976-08df51f54bb7
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
  Helo=[satlexmb08.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: SJ5PEPF000001EE.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthSource: SJ5PEPF000001E8.namprd05.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB8917
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LVUPR12MB999186
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -115,764 +111,148 @@ X-Spam-Status: No, score=-19.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the SR-IOV IP discovery provider that builds per-VF discovery
-table images from the PF discovery blob.
+Build per-VF guest VBIOS images from the PF ROM with SR-IOV specific
+checksum and table updates used during VF boot data export.
 
 Signed-off-by: Emily Deng <Emily.Deng@amd.com>
 ---
- drivers/gpu/drm/amd/sriov/Makefile            |   1 +
- drivers/gpu/drm/amd/sriov/sriov.c             |  11 +
- drivers/gpu/drm/amd/sriov/sriov.h             |   2 +
- .../gpu/drm/amd/sriov/sriov_ip_discovery.c    | 627 ++++++++++++++++++
- .../gpu/drm/amd/sriov/sriov_ip_discovery.h    |  47 ++
- 5 files changed, 688 insertions(+)
- create mode 100644 drivers/gpu/drm/amd/sriov/sriov_ip_discovery.c
- create mode 100644 drivers/gpu/drm/amd/sriov/sriov_ip_discovery.h
+ drivers/gpu/drm/amd/sriov/sriov_vfmgr.c | 95 ++++++++++++++++++++++++-
+ 1 file changed, 93 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/sriov/Makefile b/drivers/gpu/drm/amd/sriov/Makefile
-index 00b13c6d1c0d..455e6301b7f1 100644
---- a/drivers/gpu/drm/amd/sriov/Makefile
-+++ b/drivers/gpu/drm/amd/sriov/Makefile
-@@ -35,3 +35,4 @@ AMD_SRIOV_FILES += ../sriov/sriov_nbif_v7_10.o
- AMD_SRIOV_FILES += ../sriov/sriov_ffbm.o
- AMD_SRIOV_FILES += ../sriov/sriov_vfmgr.o
- AMD_SRIOV_FILES += ../sriov/sriov_psp_15_0_3.o
-+AMD_SRIOV_FILES += ../sriov/sriov_ip_discovery.o
-diff --git a/drivers/gpu/drm/amd/sriov/sriov.c b/drivers/gpu/drm/amd/sriov/sriov.c
-index 715ada5ca09f..18ce8a88d4bf 100644
---- a/drivers/gpu/drm/amd/sriov/sriov.c
-+++ b/drivers/gpu/drm/amd/sriov/sriov.c
-@@ -102,6 +102,13 @@ static int sriov_set_psp_funcs(struct amdgpu_device *adev)
- 	}
+diff --git a/drivers/gpu/drm/amd/sriov/sriov_vfmgr.c b/drivers/gpu/drm/amd/sriov/sriov_vfmgr.c
+index 6c6b0d259ed3..a3083b383f7b 100644
+--- a/drivers/gpu/drm/amd/sriov/sriov_vfmgr.c
++++ b/drivers/gpu/drm/amd/sriov/sriov_vfmgr.c
+@@ -28,6 +28,7 @@
+ #include <linux/pci.h>
+ #include <linux/slab.h>
+ 
++#include "atomfirmware.h"
+ #include "amdgpu.h"
+ #include "sriov_iovm.h"
+ #include "sriov.h"
+@@ -254,6 +255,17 @@ static void sriov_vfmgr_disable_vf_flr(struct amdgpu_device *adev)
+ 		sriov->nbio_funcs->disable_vf_flr(adev);
  }
  
-+static int sriov_set_ip_discovery_funcs(struct amdgpu_device *adev)
++static u32 sriov_vfmgr_vbios_slot_kb(struct amdgpu_device *adev)
 +{
-+	adev->sriov->ip_discovery_funcs = &sriov_ip_discovery_funcs;
++	u32 need_kb;
 +
-+	return 0;
++	if (!adev->bios_size)
++		return AMD_SRIOV_MSG_VBIOS_SIZE_KB_V1;
++
++	need_kb = DIV_ROUND_UP(adev->bios_size, 1024);
++	return max(AMD_SRIOV_MSG_VBIOS_SIZE_KB_V1, need_kb);
 +}
 +
- static int sriov_set_init_funcs(struct amdgpu_device *adev)
+ static int sriov_vfmgr_init_message_layout(struct amdgpu_device *adev,
+ 					   unsigned int vf_idx)
  {
- 	sriov_init_func_add(adev, &sriov_gpuiov_func);
-@@ -146,6 +153,10 @@ static int sriov_early_init(struct amdgpu_ip_block *ip_block)
- 	if (r)
- 		goto err_fini;
+@@ -264,7 +276,7 @@ static int sriov_vfmgr_init_message_layout(struct amdgpu_device *adev,
+ 	vf = &adev->sriov->vfs[vf_idx];
+ 	vf->vbios_offset = (u64)AMD_SRIOV_MSG_VBIOS_OFFSET_V1 << 10;
+ 	vf->vbios_size = adev->bios_size ?
+-		((u64)AMD_SRIOV_MSG_VBIOS_SIZE_KB_V1 << 10) : 0;
++		((u64)sriov_vfmgr_vbios_slot_kb(adev) << 10) : 0;
+ 	vf->dataexchange_offset =
+ 		(u64)AMD_SRIOV_MSG_DATAEXCHANGE_OFFSET_KB_V1 << 10;
+ 	vf->dataexchange_size = SRIOV_VFMGR_DATAEXCHANGE_SIZE;
+@@ -284,7 +296,7 @@ static int sriov_vfmgr_init_message_layout(struct amdgpu_device *adev,
+ 	vf->vf_table_offsets[AMD_SRIOV_MSG_VBIOS_IMG_TABLE_ID] =
+ 		vf->vbios_offset;
+ 	vf->vf_table_sizes_kb[AMD_SRIOV_MSG_VBIOS_IMG_TABLE_ID] =
+-		vf->vbios_size >> 10;
++		AMD_SRIOV_MSG_VBIOS_SIZE_KB_V1;
+ 	vf->vf_table_offsets[AMD_SRIOV_MSG_DATAEXCHANGE_TABLE_ID] =
+ 		vf->dataexchange_offset;
+ 	vf->vf_table_sizes_kb[AMD_SRIOV_MSG_DATAEXCHANGE_TABLE_ID] =
+@@ -391,6 +403,85 @@ static int sriov_vfmgr_build_fb_layout(struct amdgpu_device *adev)
+ 	return 0;
+ }
  
-+	r = sriov_set_ip_discovery_funcs(adev);
-+	if (r)
-+		goto err_fini;
-+
- 	r = sriov_set_init_funcs(adev);
- 	if (r)
- 		goto err_fini;
-diff --git a/drivers/gpu/drm/amd/sriov/sriov.h b/drivers/gpu/drm/amd/sriov/sriov.h
-index 69c3d7b8789d..0d4d4e61fe85 100644
---- a/drivers/gpu/drm/amd/sriov/sriov.h
-+++ b/drivers/gpu/drm/amd/sriov/sriov.h
-@@ -33,6 +33,7 @@
- #include "sriov_mailbox.h"
- #include "sriov_ffbm.h"
- #include "sriov_vfmgr.h"
-+#include "sriov_ip_discovery.h"
- 
- struct amdgpu_device;
- struct pci_dev;
-@@ -132,6 +133,7 @@ struct amdgpu_sriov {
- 	const struct sriov_nbio_funcs *nbio_funcs;
- 	const struct sriov_gmc_funcs *gmc_funcs;
- 	const struct sriov_psp_funcs *psp_funcs;
-+	const struct sriov_ip_discovery_funcs *ip_discovery_funcs;
- 	u64 flags;
- 	struct sriov_gpuiov gpuiov;
- 	struct sriov_mailbox mailbox;
-diff --git a/drivers/gpu/drm/amd/sriov/sriov_ip_discovery.c b/drivers/gpu/drm/amd/sriov/sriov_ip_discovery.c
-new file mode 100644
-index 000000000000..5ea0bb831635
---- /dev/null
-+++ b/drivers/gpu/drm/amd/sriov/sriov_ip_discovery.c
-@@ -0,0 +1,627 @@
-+// SPDX-License-Identifier: MIT
-+/*
-+ * Copyright 2026 Advanced Micro Devices, Inc.
-+ *
-+ * Permission is hereby granted, free of charge, to any person obtaining a
-+ * copy of this software and associated documentation files (the "Software"),
-+ * to deal in the Software without restriction, including without limitation
-+ * the rights to use, copy, modify, merge, publish, distribute, sublicense,
-+ * and/or sell copies of the Software, and to permit persons to whom the
-+ * Software is furnished to do so, subject to the following conditions:
-+ *
-+ * The above copyright notice and this permission notice shall be included in
-+ * all copies or substantial portions of the Software.
-+ *
-+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
-+ * THE COPYRIGHT HOLDER(S) OR AUTHOR(S) BE LIABLE FOR ANY CLAIM, DAMAGES OR
-+ * OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
-+ * ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
-+ * OTHER DEALINGS IN THE SOFTWARE.
-+ *
-+ */
-+
-+#include <linux/bitops.h>
-+#include <linux/errno.h>
-+#include <linux/kernel.h>
-+#include <linux/minmax.h>
-+#include <linux/overflow.h>
-+#include <linux/string.h>
-+
-+#include "amdgpu.h"
-+#include "sriov.h"
-+#include "sriov_ip_discovery.h"
-+#include "discovery.h"
-+#include "soc15_hw_ip.h"
-+
-+#define SRIOV_IPD_HARVEST_TABLE_ENTRIES	32
-+
-+struct sriov_ip_discovery_copy {
-+	u8 *data;
-+	size_t size;
-+	struct binary_header *bhdr;
-+	struct table_info *table_list;
-+	u16 table_count;
-+	u16 binary_size;
-+	struct ip_discovery_header *ihdr;
-+	struct harvest_table *htbl;
-+};
-+
-+static u16 sriov_ip_discovery_checksum(u8 *data, u32 size)
++static void sriov_vfmgr_update_vbios_checksum(u8 *image, size_t image_size)
 +{
-+	u16 checksum = 0;
-+	u32 i;
++	u8 checksum = 0;
++	size_t i;
 +
-+	for (i = 0; i < size; i++)
-+		checksum += data[i];
++	if (image_size <= SRIOV_VFMGR_VBIOS_CHECKSUM_OFFSET)
++		return;
 +
-+	return checksum;
++	image[SRIOV_VFMGR_VBIOS_CHECKSUM_OFFSET] = 0;
++	for (i = 0; i < image_size; i++)
++		checksum += image[i];
++
++	image[SRIOV_VFMGR_VBIOS_CHECKSUM_OFFSET] = (u8)(0 - checksum);
 +}
 +
-+static int
-+sriov_ip_discovery_table_bounds(struct sriov_ip_discovery_copy *copy,
-+				unsigned int table_id, u16 *offset,
-+				u16 *size)
++static int sriov_vfmgr_prepare_guest_vbios(struct amdgpu_device *adev,
++					   u8 *image,
++					   size_t image_size)
 +{
-+	struct table_info *table;
-+	u16 table_offset;
-+	u16 table_size;
-+	int i;
++	struct atom_context *ctx = adev->mode_info.atom_context;
++	struct vram_usagebyfirmware_v2_2 *fw_usage_v2_2;
++	u16 data_offset = 0;
++	u16 size = 0;
++	u8 frev = 0;
++	u8 crev = 0;
++	int index;
 +
-+	if (le16_to_cpu(copy->bhdr->version_major) == 1) {
-+		if (table_id >= copy->table_count)
-+			return -ENOENT;
-+
-+		table = &copy->table_list[table_id];
-+	} else {
-+		table = NULL;
-+		for (i = 0; i < copy->table_count; i++) {
-+			if (le16_to_cpu(copy->table_list[i].table_id) == table_id) {
-+				table = &copy->table_list[i];
-+				break;
-+			}
-+		}
-+		if (!table)
-+			return -ENOENT;
-+	}
-+
-+	table_offset = le16_to_cpu(table->offset);
-+	table_size = le16_to_cpu(table->size);
-+	if (!table_size)
-+		return -ENOENT;
-+	if (table_offset + table_size > copy->binary_size ||
-+	    table_offset + table_size > copy->size)
-+		return -ERANGE;
-+
-+	if (offset)
-+		*offset = table_offset;
-+	if (size)
-+		*size = table_size;
-+
-+	return 0;
-+}
-+
-+static int
-+sriov_ip_discovery_map(struct sriov_ip_discovery_copy *copy)
-+{
-+	struct binary_header_v2 *bhdr_v2;
-+	size_t header_size;
-+	u16 harvest_offset;
-+	u16 ipd_offset;
-+	u16 major;
-+	int r;
-+
-+	if (!copy->data || copy->size < sizeof(*copy->bhdr))
++	if (!ctx || !adev->bios || !adev->bios_size)
++		return -EINVAL;
++	if (image_size < adev->bios_size)
 +		return -EINVAL;
 +
-+	copy->bhdr = (struct binary_header *)copy->data;
-+	if (le32_to_cpu(copy->bhdr->binary_signature) != BINARY_SIGNATURE)
++	memcpy(image, adev->bios, adev->bios_size);
++
++	index = SRIOV_VFMGR_VRAM_USAGE_TABLE_INDEX;
++	if (!amdgpu_atom_parse_data_header(ctx, index, &size, &frev, &crev,
++					   &data_offset))
 +		return -EINVAL;
 +
-+	major = le16_to_cpu(copy->bhdr->version_major);
-+	copy->binary_size = le16_to_cpu(copy->bhdr->binary_size);
-+	if (!copy->binary_size || copy->binary_size > copy->size)
-+		return -ERANGE;
++	if (frev == 2 && crev == 1) {
++		struct vram_usagebyfirmware_v2_1 *fw_usage_v2_1;
 +
-+	if (major >= 2) {
-+		if (copy->size < sizeof(*bhdr_v2))
-+			return -EINVAL;
-+
-+		bhdr_v2 = (struct binary_header_v2 *)copy->data;
-+		copy->table_count = le16_to_cpu(bhdr_v2->num_tables);
-+		if (!copy->table_count)
-+			return -EINVAL;
-+		if (check_mul_overflow((size_t)copy->table_count,
-+				       sizeof(*copy->table_list),
-+				       &header_size))
-+			return -EOVERFLOW;
-+		if (check_add_overflow(header_size, sizeof(*bhdr_v2),
-+				       &header_size))
-+			return -EOVERFLOW;
-+		if (header_size > copy->binary_size || header_size > copy->size)
-+			return -ERANGE;
-+
-+		copy->table_list = bhdr_v2->table_list;
-+	} else if (major == 1) {
-+		copy->table_count = TOTAL_TABLES;
-+		copy->table_list = copy->bhdr->table_list;
-+	} else {
-+		return -EINVAL;
-+	}
-+
-+	r = sriov_ip_discovery_table_bounds(copy, IP_DISCOVERY,
-+					    &ipd_offset, NULL);
-+	if (r)
-+		return r;
-+	if (ipd_offset + sizeof(*copy->ihdr) > copy->binary_size)
-+		return -ERANGE;
-+
-+	copy->ihdr = (struct ip_discovery_header *)(copy->data + ipd_offset);
-+	if (le32_to_cpu(copy->ihdr->signature) != DISCOVERY_TABLE_SIGNATURE)
-+		return -EINVAL;
-+
-+	r = sriov_ip_discovery_table_bounds(copy, HARVEST_INFO,
-+					    &harvest_offset, NULL);
-+	if (r)
-+		return r;
-+	if (harvest_offset + sizeof(copy->htbl->header) > copy->binary_size)
-+		return -ERANGE;
-+
-+	copy->htbl = (struct harvest_table *)(copy->data + harvest_offset);
-+	if (le32_to_cpu(copy->htbl->header.signature) != HARVEST_TABLE_SIGNATURE)
-+		return -EINVAL;
-+
-+	return 0;
-+}
-+
-+static int
-+sriov_ip_discovery_update_table_checksums(struct sriov_ip_discovery_copy *copy)
-+{
-+	struct table_info *table;
-+	u16 table_offset;
-+	u16 table_size;
-+	int i;
-+
-+	for (i = 0; i < copy->table_count; i++) {
-+		u16 checksum;
-+
-+		table = &copy->table_list[i];
-+		table_offset = le16_to_cpu(table->offset);
-+		table_size = le16_to_cpu(table->size);
-+		if (table_offset + table_size > copy->binary_size ||
-+		    table_offset + table_size > copy->size)
-+			return -ERANGE;
-+
-+		checksum = sriov_ip_discovery_checksum(copy->data +
-+							      table_offset,
-+						       table_size);
-+		table->checksum = cpu_to_le16(checksum);
-+	}
-+
-+	return 0;
-+}
-+
-+static int
-+sriov_ip_discovery_update_binary_checksum(struct sriov_ip_discovery_copy *copy)
-+{
-+	u32 checksum_offset = offsetof(struct binary_header, binary_size);
-+
-+	if (checksum_offset > copy->binary_size)
-+		return -ERANGE;
-+
-+	copy->bhdr->binary_checksum =
-+		cpu_to_le16(sriov_ip_discovery_checksum(copy->data +
-+							       checksum_offset,
-+							copy->binary_size -
-+							       checksum_offset));
-+
-+	return 0;
-+}
-+
-+static u32 sriov_ip_discovery_ip_size(struct ip_v4 *ip, bool addr_64_bit)
-+{
-+	u32 base_addr_size = addr_64_bit ? sizeof(u64) : sizeof(u32);
-+
-+	return sizeof(*ip) + ip->num_base_address * base_addr_size;
-+}
-+
-+static u64
-+sriov_ip_discovery_harvest_mask(struct harvest_table *htbl, u16 hw_id,
-+				unsigned int *num_harvested)
-+{
-+	u64 harvest_mask = 0;
-+	unsigned int i;
-+
-+	*num_harvested = 0;
-+	if (hw_id == MP0_HWID)
++		fw_usage_v2_1 = (void *)(image + data_offset);
++		fw_usage_v2_1->start_address_in_kb =
++			cpu_to_le32(AMD_SRIOV_MSG_VBIOS_OFFSET_V1 |
++				    (ATOM_VRAM_BLOCK_SRIOV_MSG_SHARE_RESERVATION <<
++				     ATOM_VRAM_OPERATION_FLAGS_SHIFT));
++		fw_usage_v2_1->used_by_firmware_in_kb =
++			cpu_to_le16(AMD_SRIOV_MSG_INIT_DATA_TOT_SIZE_KB_V1);
++		sriov_vfmgr_update_vbios_checksum(image, adev->bios_size);
 +		return 0;
-+
-+	for (i = 0; i < SRIOV_IPD_HARVEST_TABLE_ENTRIES; i++) {
-+		if (!htbl->list[i].hw_id)
-+			break;
-+		if (le16_to_cpu(htbl->list[i].hw_id) != hw_id)
-+			continue;
-+
-+		(*num_harvested)++;
-+		if (htbl->list[i].number_instance < BITS_PER_TYPE(u64))
-+			harvest_mask |= BIT_ULL(htbl->list[i].number_instance);
 +	}
-+
-+	return harvest_mask;
-+}
-+
-+static unsigned int
-+sriov_ip_discovery_group_copy_count(unsigned int num_vfs, u16 hw_id,
-+				    unsigned int num_instances,
-+				    unsigned int num_harvested)
-+{
-+	unsigned int available;
-+	unsigned int divisor;
-+
-+	if (num_instances <= num_harvested)
-+		return 1;
-+
-+	available = num_instances - num_harvested;
-+	if (num_vfs == 8 &&
-+	    hw_id != GC_HWID && hw_id != SDMA0_HWID && hw_id != UMC_HWID)
-+		divisor = 4;
-+	else
-+		divisor = max(num_vfs, 1U);
-+
-+	return max(available / divisor, 1U);
-+}
-+
-+static int
-+sriov_ip_discovery_trim_die(struct amdgpu_device *adev,
-+			    struct sriov_ip_discovery_copy *pf_copy,
-+			    struct sriov_ip_discovery_copy *vf_copy,
-+			    u16 die_offset)
-+{
-+	struct die_header *dst_dhdr;
-+	struct die_header *src_dhdr;
-+	bool addr_64_bit;
-+	u32 dst_offset;
-+	u32 src_offset;
-+	u16 num_ips;
-+	u16 total_ips = 0;
-+	unsigned int processed = 0;
-+
-+	if (die_offset + sizeof(*src_dhdr) > pf_copy->binary_size ||
-+	    die_offset + sizeof(*dst_dhdr) > vf_copy->binary_size)
++	if (frev < 2 || crev < 2) {
++		dev_err(adev->dev,
++			"SR-IOV vfmgr: guest vbios VRAM_USAGE rev %u.%u unsupported\n",
++			frev, crev);
++		return -EINVAL;
++	}
++	if (data_offset + sizeof(*fw_usage_v2_2) > adev->bios_size ||
++	    size < sizeof(*fw_usage_v2_2)) {
++		dev_err(adev->dev,
++			"SR-IOV vfmgr: guest vbios VRAM_USAGE v2.2 out of range (off=%u size=%u bios=%u)\n",
++			data_offset, size, adev->bios_size);
 +		return -ERANGE;
-+
-+	src_dhdr = (struct die_header *)(pf_copy->data + die_offset);
-+	dst_dhdr = (struct die_header *)(vf_copy->data + die_offset);
-+	num_ips = le16_to_cpu(src_dhdr->num_ips);
-+	src_offset = die_offset + sizeof(*src_dhdr);
-+	dst_offset = die_offset + sizeof(*dst_dhdr);
-+	addr_64_bit = pf_copy->ihdr->base_addr_64_bit;
-+
-+	while (processed < num_ips) {
-+		struct ip_v4 *first_ip;
-+		unsigned int group_instances;
-+		unsigned int num_harvested;
-+		unsigned int num_to_copy;
-+		unsigned int instances = 0;
-+		unsigned int copied = 0;
-+		u32 group_offset;
-+		u32 walk_offset;
-+		u64 harvest_mask;
-+		u16 hw_id;
-+
-+		if (src_offset + sizeof(*first_ip) > pf_copy->binary_size)
-+			return -ERANGE;
-+
-+		first_ip = (struct ip_v4 *)(pf_copy->data + src_offset);
-+		hw_id = le16_to_cpu(first_ip->hw_id);
-+		group_offset = src_offset;
-+		walk_offset = src_offset;
-+
-+		while (processed + instances < num_ips) {
-+			struct ip_v4 *ip;
-+			u32 ip_size;
-+
-+			if (walk_offset + sizeof(*ip) > pf_copy->binary_size)
-+				return -ERANGE;
-+
-+			ip = (struct ip_v4 *)(pf_copy->data + walk_offset);
-+			if (le16_to_cpu(ip->hw_id) != hw_id)
-+				break;
-+
-+			ip_size = sriov_ip_discovery_ip_size(ip, addr_64_bit);
-+			if (walk_offset + ip_size > pf_copy->binary_size)
-+				return -ERANGE;
-+
-+			walk_offset += ip_size;
-+			instances++;
-+		}
-+		if (!instances)
-+			return -EINVAL;
-+
-+		harvest_mask =
-+			sriov_ip_discovery_harvest_mask(pf_copy->htbl,
-+							hw_id,
-+							&num_harvested);
-+		num_to_copy =
-+			sriov_ip_discovery_group_copy_count(adev->num_vfs,
-+							    hw_id,
-+							    instances,
-+							    num_harvested);
-+
-+		group_instances = instances;
-+		walk_offset = group_offset;
-+		while (instances--) {
-+			struct ip_v4 *ip;
-+			u32 ip_size;
-+
-+			if (walk_offset + sizeof(*ip) > pf_copy->binary_size)
-+				return -ERANGE;
-+
-+			ip = (struct ip_v4 *)(pf_copy->data + walk_offset);
-+			ip_size = sriov_ip_discovery_ip_size(ip, addr_64_bit);
-+			if (walk_offset + ip_size > pf_copy->binary_size)
-+				return -ERANGE;
-+
-+			if (ip->instance_number < 64 &&
-+			    (harvest_mask & BIT_ULL(ip->instance_number))) {
-+				walk_offset += ip_size;
-+				continue;
-+			}
-+			if (copied >= num_to_copy) {
-+				walk_offset += ip_size;
-+				continue;
-+			}
-+			if (dst_offset + ip_size > vf_copy->binary_size)
-+				return -ERANGE;
-+
-+			memcpy(vf_copy->data + dst_offset,
-+			       pf_copy->data + walk_offset, ip_size);
-+			dst_offset += ip_size;
-+			walk_offset += ip_size;
-+			copied++;
-+			total_ips++;
-+		}
-+
-+		src_offset = walk_offset;
-+		processed += group_instances;
 +	}
 +
-+	dst_dhdr->die_id = src_dhdr->die_id;
-+	dst_dhdr->num_ips = cpu_to_le16(total_ips);
++	fw_usage_v2_2 = (void *)(image + data_offset);
++	fw_usage_v2_2->fw_region_start_address_in_kb =
++		cpu_to_le32(ATOM_VRAM_BLOCK_NEEDS_NO_RESERVATION <<
++			    ATOM_VRAM_OPERATION_FLAGS_SHIFT);
++	fw_usage_v2_2->used_by_firmware_in_kb = cpu_to_le16(0);
++	fw_usage_v2_2->driver_region0_start_address_in_kb = cpu_to_le32(0);
++	fw_usage_v2_2->used_by_driver_region0_in_kb =
++		cpu_to_le32(AMD_SRIOV_MSG_INIT_DATA_TOT_SIZE_KB_V1);
++	sriov_vfmgr_update_vbios_checksum(image, adev->bios_size);
 +
 +	return 0;
 +}
 +
-+static int
-+sriov_ip_discovery_trim_ip_list(struct amdgpu_device *adev,
-+				struct sriov_ip_discovery_copy *pf_copy,
-+				struct sriov_ip_discovery_copy *vf_copy)
-+{
-+	u16 num_dies = le16_to_cpu(pf_copy->ihdr->num_dies);
-+	u16 num_xcc = hweight32(adev->gfx.xcc_mask);
-+	unsigned int i;
-+
-+	if (!num_xcc)
-+		num_xcc = 1;
-+	if (adev->num_vfs && num_xcc % adev->num_vfs)
-+		return -EINVAL;
-+	if (num_dies > ARRAY_SIZE(pf_copy->ihdr->die_info))
-+		return -ERANGE;
-+
-+	for (i = 0; i < num_dies; i++) {
-+		u16 die_offset = le16_to_cpu(pf_copy->ihdr->die_info[i].die_offset);
-+		int r;
-+
-+		r = sriov_ip_discovery_trim_die(adev, pf_copy, vf_copy,
-+						die_offset);
-+		if (r)
-+			return r;
-+	}
-+
-+	return 0;
-+}
-+
-+static int
-+sriov_ip_discovery_patch_nps(struct amdgpu_device *adev,
-+			     struct sriov_ip_discovery_copy *copy,
-+			     u64 vf_fb_offset, u64 vf_fb_size)
-+{
-+	struct nps_info_v1_0 *nps_info;
-+	u64 pf_lfb_adjusted = 0;
-+	u16 nps_offset;
-+	u16 nps_size;
-+	u32 count;
-+	int r;
-+	int i;
-+
-+	r = sriov_ip_discovery_table_bounds(copy, NPS_INFO, &nps_offset,
-+					    &nps_size);
-+	if (r == -ENOENT)
-+		return 0;
-+	if (r)
-+		return r;
-+	if (nps_size < sizeof(*nps_info))
-+		return -ERANGE;
-+
-+	nps_info = (struct nps_info_v1_0 *)(copy->data + nps_offset);
-+	if (le16_to_cpu(nps_info->header.version_major) != 1 ||
-+	    le16_to_cpu(nps_info->header.version_minor) != 0)
-+		return -EINVAL;
-+
-+	count = le32_to_cpu(nps_info->count);
-+	if (!count || count > NPS_INFO_TABLE_MAX_NUM_INSTANCES)
-+		return -ERANGE;
-+
-+	if (adev->gmc.vram_start > adev->gmc.fb_start)
-+		pf_lfb_adjusted = adev->gmc.vram_start - adev->gmc.fb_start;
-+
-+	if (adev->num_vfs == 1) {
-+		for (i = 0; i < count; i++) {
-+			u64 base = le64_to_cpu(nps_info->instance_info[i].base_address);
-+			u64 limit = le64_to_cpu(nps_info->instance_info[i].limit_address);
-+			u64 vf_base;
-+			u64 vf_limit;
-+
-+			base = base > pf_lfb_adjusted ? base - pf_lfb_adjusted : 0;
-+			limit = limit > pf_lfb_adjusted ? limit - pf_lfb_adjusted : 0;
-+			vf_base = base > vf_fb_offset ? base - vf_fb_offset : 0;
-+			if (limit > vf_fb_offset + vf_fb_size)
-+				vf_limit = vf_fb_size - 1;
-+			else
-+				vf_limit = limit > vf_fb_offset ?
-+					   limit - vf_fb_offset : 0;
-+
-+			if (adev->gmc.xgmi.num_physical_nodes > 1) {
-+				vf_base += vf_fb_size *
-+					   adev->gmc.xgmi.physical_node_id;
-+				vf_limit += vf_fb_size *
-+					    adev->gmc.xgmi.physical_node_id;
-+			}
-+
-+			nps_info->instance_info[i].base_address =
-+				cpu_to_le64(vf_base);
-+			nps_info->instance_info[i].limit_address =
-+				cpu_to_le64(vf_limit);
-+		}
-+	} else if (adev->num_vfs >= count) {
-+		u64 vf_base = 0;
-+		u64 vf_limit = vf_fb_size - 1;
-+
-+		if (adev->gmc.xgmi.num_physical_nodes > 1) {
-+			vf_base += vf_fb_size * adev->gmc.xgmi.physical_node_id;
-+			vf_limit += vf_fb_size *
-+				    adev->gmc.xgmi.physical_node_id;
-+		}
-+
-+		nps_info->count = cpu_to_le32(1);
-+		memset(nps_info->instance_info, 0,
-+		       sizeof(nps_info->instance_info));
-+		nps_info->instance_info[0].base_address = cpu_to_le64(vf_base);
-+		nps_info->instance_info[0].limit_address = cpu_to_le64(vf_limit);
-+	} else {
-+		return -EINVAL;
-+	}
-+
-+	return 0;
-+}
-+
-+static int
-+sriov_ip_discovery_prepare_host_vf(struct amdgpu_device *adev,
-+				   unsigned int vf_idx,
-+				   u64 vf_fb_offset, u64 vf_fb_size,
-+				   u8 *buf, size_t buf_size,
-+				   size_t *image_size)
-+{
-+	struct sriov_ip_discovery_copy pf_copy = { 0 };
-+	struct sriov_ip_discovery_copy vf_copy = { 0 };
-+	u16 copy_size;
-+	u16 first_die_offset;
-+	u16 gc_offset;
-+	u16 gc_size;
-+	u16 harvest_offset;
-+	u16 mall_offset;
-+	u16 mall_size;
-+	u16 nps_offset;
-+	u16 nps_size;
-+	u16 vcn_offset;
-+	u16 vcn_size;
-+	int r;
-+
-+	if (!adev->discovery.bin || !adev->discovery.size || !buf || !image_size)
-+		return -EINVAL;
-+	if (vf_idx >= adev->num_vfs || adev->discovery.size > buf_size)
-+		return -ERANGE;
-+
-+	pf_copy.data = adev->discovery.bin;
-+	pf_copy.size = adev->discovery.size;
-+	r = sriov_ip_discovery_map(&pf_copy);
-+	if (r)
-+		return r;
-+
-+	memset(buf, 0, buf_size);
-+	if (!le16_to_cpu(pf_copy.ihdr->num_dies))
-+		return -ERANGE;
-+	first_die_offset = le16_to_cpu(pf_copy.ihdr->die_info[0].die_offset);
-+	if (first_die_offset + sizeof(struct die_header) > pf_copy.binary_size)
-+		return -ERANGE;
-+	if (first_die_offset + sizeof(struct die_header) > buf_size)
-+		return -ERANGE;
-+
-+	/* Copy binary header through the first die header. */
-+	copy_size = first_die_offset + sizeof(struct die_header);
-+	memcpy(buf, pf_copy.data, copy_size);
-+
-+	r = sriov_ip_discovery_table_bounds(&pf_copy, HARVEST_INFO,
-+					    &harvest_offset, NULL);
-+	if (r)
-+		return r;
-+	memcpy(buf + harvest_offset, pf_copy.data + harvest_offset,
-+	       sizeof(u32));
-+
-+	vf_copy.data = buf;
-+	vf_copy.size = buf_size;
-+	r = sriov_ip_discovery_map(&vf_copy);
-+	if (r)
-+		return r;
-+
-+	r = sriov_ip_discovery_table_bounds(&pf_copy, GC, &gc_offset, &gc_size);
-+	if (r)
-+		return r;
-+	memcpy(buf + gc_offset, pf_copy.data + gc_offset, gc_size);
-+
-+	if (!sriov_ip_discovery_table_bounds(&pf_copy, VCN_INFO,
-+					     &vcn_offset, &vcn_size))
-+		memcpy(buf + vcn_offset, pf_copy.data + vcn_offset, vcn_size);
-+
-+	if (!sriov_ip_discovery_table_bounds(&pf_copy, MALL_INFO,
-+					     &mall_offset, &mall_size))
-+		memcpy(buf + mall_offset, pf_copy.data + mall_offset, mall_size);
-+
-+	if (!sriov_ip_discovery_table_bounds(&pf_copy, NPS_INFO,
-+					     &nps_offset, &nps_size))
-+		memcpy(buf + nps_offset, pf_copy.data + nps_offset, nps_size);
-+
-+	r = sriov_ip_discovery_trim_ip_list(adev, &pf_copy, &vf_copy);
-+	if (r)
-+		return r;
-+
-+	r = sriov_ip_discovery_patch_nps(adev, &vf_copy,
-+					 vf_fb_offset, vf_fb_size);
-+	if (r)
-+		return r;
-+
-+	r = sriov_ip_discovery_update_table_checksums(&vf_copy);
-+	if (r)
-+		return r;
-+
-+	r = sriov_ip_discovery_update_binary_checksum(&vf_copy);
-+	if (r)
-+		return r;
-+
-+	*image_size = pf_copy.binary_size;
-+
-+	return 0;
-+}
-+
-+const struct sriov_ip_discovery_funcs
-+sriov_ip_discovery_funcs = {
-+	.prepare_vf = sriov_ip_discovery_prepare_host_vf,
-+};
-+
-+int sriov_ip_discovery_prepare_vf(struct amdgpu_device *adev,
-+				  unsigned int vf_idx,
-+				  u64 vf_fb_offset, u64 vf_fb_size,
-+				  u8 *buf, size_t buf_size,
-+				  size_t *image_size)
-+{
-+	if (!adev->sriov || !adev->sriov->ip_discovery_funcs ||
-+	    !adev->sriov->ip_discovery_funcs->prepare_vf)
-+		return -EOPNOTSUPP;
-+
-+	return adev->sriov->ip_discovery_funcs->prepare_vf(adev, vf_idx,
-+							   vf_fb_offset,
-+							   vf_fb_size, buf,
-+							   buf_size,
-+							   image_size);
-+}
-diff --git a/drivers/gpu/drm/amd/sriov/sriov_ip_discovery.h b/drivers/gpu/drm/amd/sriov/sriov_ip_discovery.h
-new file mode 100644
-index 000000000000..f31e745ce4a4
---- /dev/null
-+++ b/drivers/gpu/drm/amd/sriov/sriov_ip_discovery.h
-@@ -0,0 +1,47 @@
-+/* SPDX-License-Identifier: MIT */
-+/*
-+ * Copyright 2026 Advanced Micro Devices, Inc.
-+ *
-+ * Permission is hereby granted, free of charge, to any person obtaining a
-+ * copy of this software and associated documentation files (the "Software"),
-+ * to deal in the Software without restriction, including without limitation
-+ * the rights to use, copy, modify, merge, publish, distribute, sublicense,
-+ * and/or sell copies of the Software, and to permit persons to whom the
-+ * Software is furnished to do so, subject to the following conditions:
-+ *
-+ * The above copyright notice and this permission notice shall be included in
-+ * all copies or substantial portions of the Software.
-+ *
-+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
-+ * THE COPYRIGHT HOLDER(S) OR AUTHOR(S) BE LIABLE FOR ANY CLAIM, DAMAGES OR
-+ * OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
-+ * ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
-+ * OTHER DEALINGS IN THE SOFTWARE.
-+ *
-+ */
-+
-+#ifndef __SRIOV_IP_DISCOVERY_H__
-+#define __SRIOV_IP_DISCOVERY_H__
-+
-+#include <linux/types.h>
-+
-+struct amdgpu_device;
-+
-+struct sriov_ip_discovery_funcs {
-+	int (*prepare_vf)(struct amdgpu_device *adev, unsigned int vf_idx,
-+			  u64 vf_fb_offset, u64 vf_fb_size, u8 *buf,
-+			  size_t buf_size, size_t *image_size);
-+};
-+
-+extern const struct sriov_ip_discovery_funcs
-+	sriov_ip_discovery_funcs;
-+
-+int sriov_ip_discovery_prepare_vf(struct amdgpu_device *adev,
-+				  unsigned int vf_idx,
-+				  u64 vf_fb_offset, u64 vf_fb_size,
-+				  u8 *buf, size_t buf_size,
-+				  size_t *image_size);
-+
-+#endif
+ static int sriov_vfmgr_program_fb_layout(struct amdgpu_device *adev)
+ {
+ 	struct sriov_vfmgr *vfmgr = &adev->sriov->vfmgr;
 -- 
 2.34.1
 
