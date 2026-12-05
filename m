@@ -2,74 +2,76 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1419A606A31D
-	for <amd-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 04:12:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2150A606A31D
+	for <amd-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 04:12:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lNFrv2RR
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XYlldztx
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 90F6410EB2B;
-	Mon,  7 Dec 2026 04:12:06 +0000 (UTC)
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com
- [74.125.82.173])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2BDFD10E815
- for <amd-gfx@lists.freedesktop.org>; Sun,  6 Dec 2026 10:21:30 +0000 (UTC)
-Received: by mail-dy1-f173.google.com with SMTP id
- 5a478bee46e88-38699cf08dfso3500461eec.1
- for <amd-gfx@lists.freedesktop.org>; Sun, 06 Dec 2026 02:21:30 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id AACC010EDE8;
+	Mon,  7 Dec 2026 04:12:09 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2B71D10EC19;
+ Sat,  5 Dec 2026 00:40:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796552489; x=1797157289; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=AfTva0BWATQ9LBe7yJyAZHPohKTsqjsMdNJcs8E5x90=;
- b=lNFrv2RR5Ci+BmmqEtjOaQRtEUkU+Tiu0lBHu7lLQ902PH1IOfOPa09m+GCUDXPFUf
- 7wAIqd/TSZLooSD1rU6shS0GVpec78Cmlpa+sKW+eA8D3fD0/1r8Wr9QwfHn9IoWw7oO
- 8tubcwe1JUz8dOcYCFgLN+FFlQ0eJ4B3EKTOsdOCj6hXsYN2DuXoKOzZir5d8i1JvQ52
- /C78+rwNVP9WSI0VaMq+5gajEm0zLxChkHMonRQm3NogsAfvbr3Ex5oR8SAZ5VJl4hSA
- 4oEY0jsNyr6U5YbmQ3V3JRNfl+4ssOHb3hJGx5Gu8X3E71LLhcfvuNg3EzrzVOL21N0c
- uDLQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796552489; x=1797157289;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=AfTva0BWATQ9LBe7yJyAZHPohKTsqjsMdNJcs8E5x90=;
- b=k0EZ4P7cOr8gVuDEY+Vox9Qt/z/xNiGi7bHNe5IuTQUzi8UPcpvDmIgS5L6OayUIjb
- d8eifhFUI1L2lVUZgb6jJ7eIxCsCFPYxlp9zeWl4I0bvkBg5N377oWf0+AKbXTl40ddf
- wB9HO6w1yC/HoHbAsVtFR/NF3h32oUPzjvBNDOWGT1Z47P8VDMjwkiWpZMH8llvwaMNA
- GYUFeoZpA7E8CYUCkAi92GqoTW0bgyNpXaqtYCzorO7c8ZEoUv1bL+opBt71e1vjH44I
- vKHMKvJ66MEtgiwZ7P4wYlvvYi7ESVHF3dEdIXus1mRhzapRSPan+bXANFJTJ79f/CZ4
- Lscg==
-X-Gm-Message-State: AB4q+uGiQcIFFq2LAhkIrBOKhvDgAPfnvh+/eAzxlXVf4SjT6ixkTipM
- 0LfXaUS99caSw5SGWahvqQu40iPc1ZWtD/+Shpkx1a5xZz/XHkEiGMnnbFZ98w57Ug==
-X-Gm-Gg: AZFdTZdH2DXTryqCl5K9OkW/F1eh1FTzUQOh4ajRil/I1dR5YETJEPZn2DgjpVJVVcx
- Uaqe9q5ZlbBzT9dT69sAKGqHI6w83bAFydQjxxKotEDkpLBOSaJtRzor4andeg1paVpXxhao+1s
- 6bLDEeZ1A85CYk6zi30TSEDOSMnT6uncMBcG2A8Mro/moVxJ1pykld/05Wu5ISGOwwpsJBewzxW
- QsH0FaDRz5OlzGZl95kaP8zfRBroW7xRX2XoQCTpHl0pZ9+blmKuN43ITVCt0HYHqrFx2NKSEJd
- HpzeEm6daljhOgV/QV2pUUK55d8JxEIFrGwPnzSs34Q7AWcD8zQe7hiejkkAxukpDvLH72pKxDr
- 2BeqlJnU3LQ2BStGfXWhB41tdeijfEykwNlcbE9NkHVFWFI0I35xpc8EzQPZrzwrzqo2E2oThTb
- eZhJptK8S5B7OuZ/YwEQMu6rGTxXinuspP4TsdpzIcLcHfo3hYWDdJn5sczYJ0Ft/Adpl0kHh24
- MTihUq17ArmmxOOne7tWzbVykeLo1kEnkJmAKVVYK2uNc2ZSHGBXHcaQuz3seumKfMhG0bTurep
- d9MQYAPyjy9Z4aEkrYe4RhJwdW/WwTINElfIDVdRwhktpywO3w==
-X-Received: by 2002:a05:7301:7d0e:b0:386:b0f2:fb1a with SMTP id
- 5a478bee46e88-3875211c05fmr6790703eec.18.1796552489264; 
- Sun, 06 Dec 2026 02:21:29 -0800 (PST)
-Received: from DESKTOP-6A237H8.localdomain ([106.219.180.164])
- by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-387521bcc82sm32452355eec.14.2026.12.06.02.21.26
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 06 Dec 2026 02:21:28 -0800 (PST)
-From: Harsh Parmar <kaii02ctf@gmail.com>
-To: amd-gfx@lists.freedesktop.org
-Cc: christian.koenig@amd.com, alexander.deucher@amd.com,
- gregkh@linuxfoundation.org, security@kernel.org,
- Harsh Parmar <kaii02ctf@gmail.com>, stable@vger.kernel.org
-Subject: [PATCH] drm/amdgpu: use disable_delayed_work_sync() for
- hang_detect_work teardown
-Date: Sun,  6 Dec 2026 15:51:21 +0530
-Message-ID: <20261206102121.403566-1-kaii02ctf@gmail.com>
-X-Mailer: git-send-email 2.53.0
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796431253; x=1827967253;
+ h=from:to:cc:subject:date:message-id:in-reply-to:
+ references:mime-version:content-transfer-encoding;
+ bh=ZDtS/hmuPU8ivN+GI07v2nsq1uuWuY5jAjXdABkcw7I=;
+ b=XYlldztxGLZMSG02yjOtjNfWpmzoCJNP3CEZJTfhFRpWuwVzw+lvDUrV
+ qmyZza6354kFkgIxIf9dNjWbK61neqE2+INhPcyEcpCroOdnihOVgaJRW
+ Cw7bi0arYWjCm4Pe7tceKFieLMJ4nAOe0bWQOXtiia/hbYqibVq9jw9Lz
+ IEuy3U9xn4l+Pxy5ieZ66O1O7czXb9Ut6ivBwlJB6TaBjM+F8t/2LFpe7
+ 30Y3yyQN0nYEgF/eY0qQJHIbEZ6kFhpvqTW9L3sEaM/N1OOTaiv867dqn
+ UJyAUyM1XB83FfrSrgZEf6fCsZigN6pr/BDfl4B5FNGUCu1+OJkv7zRja Q==;
+X-CSE-ConnectionGUID: z3VNe3yTS8+IwVsBABE36Q==
+X-CSE-MsgGUID: VU+4aQHDRIOGWedgtRapBw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5424589"
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="5424589"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+ by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 04 Dec 2026 16:40:52 -0800
+X-CSE-ConnectionGUID: Lu4X/j0RTIueYy21obe1wg==
+X-CSE-MsgGUID: Kh51ArioTx2wwD0a45Hhcw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="14196724"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost)
+ ([10.245.245.47])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 04 Dec 2026 16:40:45 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+To: Bjorn Helgaas <bhelgaas@google.com>,
+ Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>,
+ Rob Herring <robh@kernel.org>,
+ =?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kw@linux.com>,
+ Alex Deucher <alexander.deucher@amd.com>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+ Jani Nikula <jani.nikula@linux.intel.com>,
+ Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+ Rodrigo Vivi <rodrigo.vivi@intel.com>,
+ Tvrtko Ursulin <tursulin@ursulin.net>,
+ Matthew Brost <matthew.brost@intel.com>,
+ =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+ =?UTF-8?q?Micha=C5=82=20Winiarski?= <michal.winiarski@intel.com>,
+ =?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
+ intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
+ Anthony Pighin <anthony.pighin@nokia.com>, linux-pci@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Cc: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Subject: [PATCH v2 03/16] PCI: Abort BAR resize only if saving the resized BAR
+ fails
+Date: Sat,  5 Dec 2026 02:39:38 +0200
+Message-ID: <20261205003957.3304-4-ilpo.jarvinen@linux.intel.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261205003957.3304-1-ilpo.jarvinen@linux.intel.com>
+References: <20261205003957.3304-1-ilpo.jarvinen@linux.intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Mon, 07 Dec 2026 04:11:42 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
@@ -82,52 +84,47 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-amdgpu_userq_destroy() cancels hang_detect_work before detaching the
-queue's doorbell from the IRQ-visible xarray.  A fence completion IRQ
-firing in this window can find the queue via xa_load() and call
-amdgpu_userq_start_hang_detect_work(), which re-queues the work via
-queue_delayed_work().
+pci_do_resource_release_and_resize() saves and releases the BARs of the
+device that share the bridge window with the BAR being resized, and
+rolls back if saving any of them fails. Only the resized BAR has to be
+saved and released for the resize to be possible. Another BAR that
+cannot be saved remains assigned, which may prevent the bridge window
+from being adjusted, but resize may succeed in some cases despite it.
 
-The race window spans mutex_lock() (contention-dependent) and
-amdgpu_userq_wait_for_last_fence() (blocks on DMA fence, potentially
-seconds).  After kfree() the re-queued work fires and dereferences freed
-memory.
+Roll back only if saving the resized BAR fails. Leave the other BARs
+that cannot be saved in place and continue.
 
-Replace cancel_delayed_work_sync() with disable_delayed_work_sync()
-which atomically prevents any future queueing, closing the window
-without reordering teardown.
-
-Fixes: 38f4fe785b5d ("drm/amdgpu: cancel hang_detect_work before taking userq_mutex")
-Cc: stable@vger.kernel.org
-Signed-off-by: Harsh Parmar <kaii02ctf@gmail.com>
+Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ drivers/pci/setup-bus.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
-@@ -556,9 +556,10 @@ amdgpu_userq_destroy(struct amdgpu_userq_mgr *uq_mgr, struct amdgpu_usermode_qu
+diff --git a/drivers/pci/setup-bus.c b/drivers/pci/setup-bus.c
+index db16c8c2913d..c18664b5e5a2 100644
+--- a/drivers/pci/setup-bus.c
++++ b/drivers/pci/setup-bus.c
+@@ -2407,8 +2407,11 @@ int pci_do_resource_release_and_resize(struct pci_dev *pdev, int resno, int size
+ 			continue;
+ 
+ 		ret = pci_dev_res_add_to_list(&saved, pdev, r, 0, 0);
+-		if (ret)
+-			goto restore;
++		if (ret) {
++			if (i == resno)
++				goto restore;
++			continue;
++		}
+ 		pci_release_resource(pdev, i);
+ 	}
+ 
+-- 
+2.47.3
 
- 	cancel_delayed_work_sync(&uq_mgr->resume_work);
--	/* Cancel before taking userq_mutex: cancel_delayed_work_sync() waits
--	 * for any running instance, which itself takes userq_mutex.
-+	/* Disable before taking userq_mutex: disable_delayed_work_sync() waits
-+	 * for any running instance, which itself takes userq_mutex, and
-+	 * atomically prevents the IRQ handler from re-queueing the work.
- 	 */
--	cancel_delayed_work_sync(&queue->hang_detect_work);
-+	disable_delayed_work_sync(&queue->hang_detect_work);
-
- 	mutex_lock(&uq_mgr->userq_mutex);
- 	amdgpu_userq_wait_for_last_fence(queue);
---
-2.47.0
