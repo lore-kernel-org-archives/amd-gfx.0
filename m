@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7FCB606A31D
-	for <amd-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 04:11:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF9EE606A31D
+	for <amd-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 04:11:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bVJLJ+5m
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=R++vD2Tr
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 17B8710E372;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 35A9610E4E5;
 	Mon,  7 Dec 2026 04:11:44 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2919A113214;
- Sat,  5 Dec 2026 00:42:36 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E50CF10E805;
+ Sat,  5 Dec 2026 00:41:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796431356; x=1827967356;
+ t=1796431319; x=1827967319;
  h=from:to:cc:subject:date:message-id:in-reply-to:
  references:mime-version:content-transfer-encoding;
- bh=lUwilEyetG9Pq4P2PV4gaMsPJW3hxRGti8YHb6TEk4A=;
- b=bVJLJ+5mYonjCZqY52SeP39CvLcVBpT4IzNcwLZmvBYIOnM+WJOGDstF
- j42n12hYWqDeX2zvpRUlfg22BzqqxRkbV1jAOF7crrE44oJB5NSQgsGbv
- lLbklJkiyzHZiNP6qokAz+BMtzWIy6Nwk5LyR6WOF/pESxlDEliWIrM5y
- pd1qm3OuVF9CN2xKTZBGKsc8StFPTFRw1wEe+lEqSvU7hFHWgN4sBb8TB
- gQZ6FwEh9L2JQ8p0GHpKVZZ5EH3PCvSZ1I7D/OJocRsHTpVD7oFXi7KnO
- 9UabHi99HWccecyqxtw8pplLnBwBNtBzds0ffiKFX8TYHLee50l/d2cHw g==;
-X-CSE-ConnectionGUID: +AeGFstwTmirG6K9GkT2SQ==
-X-CSE-MsgGUID: FjUwu4UnRN6qzeSmBLfwqg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5308104"
+ bh=YWmOtWEFMI4HIQquAre9HbRSpF2aBPnM87OJuRtFLfo=;
+ b=R++vD2TrhiU6ie3nJGrkI2D8Iusn+LsWhMakhJMtuFQEiVCRIRlXznr2
+ XUDDET56V2yfVOFJIRuHuZsM9iOSeXbwjxXHbQZTFHaveogpDFpScp7jS
+ 89lB8uOTnH6gO3hRxG57RZUgt9OvVWN8h16TZhRagHZlwdOPgho6IDjcc
+ N4InamyxSrLuVcCUBChA6z9Wg+6TVAWgPKvmkdXNSS0fNRzzTkYMDMiXm
+ 68EdycdWfko3PKH9sJOc5KW903dAx1Znki4+VkTSQ+UzJWnoZubv7qh7c
+ CXWBWa9Rd/1Rzzxh+rqOy342dIOYXC503HsojQEKLFTwhy9c60ylxB0Ib w==;
+X-CSE-ConnectionGUID: fkkHiK+YQ3yK+EFU0smHEw==
+X-CSE-MsgGUID: el9JFdNuT8O7B6U46a2cFA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5308318"
 X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="5308104"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
- by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 04 Dec 2026 16:42:35 -0800
-X-CSE-ConnectionGUID: FVEAKhEETROvzyftwGf5Mg==
-X-CSE-MsgGUID: 1GEbVoMuRVm1zGFREXd4/A==
+   d="scan'208";a="5308318"
+Received: from fmviesa002.fm.intel.com ([10.60.135.142])
+ by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 04 Dec 2026 16:41:57 -0800
+X-CSE-ConnectionGUID: q44X1KPYS9+EUgm+gUVSBw==
+X-CSE-MsgGUID: O4MUs8wGQbC1Xv2S7Pa3Rw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="14412269"
+   d="scan'208";a="14464551"
 Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost)
  ([10.245.245.47])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 04 Dec 2026 16:42:28 -0800
+ 04 Dec 2026 16:41:50 -0800
 From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
 To: Bjorn Helgaas <bhelgaas@google.com>,
  Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>,
@@ -61,10 +61,9 @@ To: Bjorn Helgaas <bhelgaas@google.com>,
  intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
  Anthony Pighin <anthony.pighin@nokia.com>, linux-kernel@vger.kernel.org
 Cc: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Subject: [PATCH v2 11/16] resource: Make resource_lock and resource tree
- traversal available
-Date: Sat,  5 Dec 2026 02:39:46 +0200
-Message-ID: <20261205003957.3304-12-ilpo.jarvinen@linux.intel.com>
+Subject: [PATCH v2 08/16] resource, kunit: Add test for release_leaf_resource()
+Date: Sat,  5 Dec 2026 02:39:43 +0200
+Message-ID: <20261205003957.3304-9-ilpo.jarvinen@linux.intel.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261205003957.3304-1-ilpo.jarvinen@linux.intel.com>
 References: <20261205003957.3304-1-ilpo.jarvinen@linux.intel.com>
@@ -91,107 +90,90 @@ X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Code that needs to look at the resource tree to decide whether it can
-release a resource together with the resources underneath it has to
-traverse the tree, and both the check and the release must be done
-under resource_lock so that no resource gets added in between.
+release_leaf_resource() must not release a resource that has children,
+and must leave the resource tree untouched when it refuses to release.
 
-Make resource_lock and resource_tree_next() available through ioport.h
-and move resource_tree_for_each() there. As resource_tree_next() is now
-public, assert that resource_lock is held.
+Add a test that checks the -EBUSY case with a child, the release once the
+child is gone, and the -EINVAL case for a resource that is not in a tree.
+Export release_leaf_resource() for the test when it is built as a module.
 
 Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 ---
- include/linux/ioport.h | 21 +++++++++++++++++++++
- kernel/resource.c      | 21 +++++++--------------
- 2 files changed, 28 insertions(+), 14 deletions(-)
+ kernel/resource.c       |  3 +++
+ kernel/resource_kunit.c | 28 ++++++++++++++++++++++++++++
+ 2 files changed, 31 insertions(+)
 
-diff --git a/include/linux/ioport.h b/include/linux/ioport.h
-index f38800fb957d..830d621907b7 100644
---- a/include/linux/ioport.h
-+++ b/include/linux/ioport.h
-@@ -14,6 +14,7 @@
- #include <linux/bits.h>
- #include <linux/compiler.h>
- #include <linux/minmax.h>
-+#include <linux/spinlock_types.h>
- #include <linux/types.h>
- /*
-  * Resources are tree-like, allowing
-@@ -241,6 +242,26 @@ extern struct resource ioport_resource;
- extern struct resource iomem_resource;
- extern struct resource soft_reserve_resource;
- 
-+/* Protects all resource trees */
-+extern rwlock_t resource_lock;
-+
-+struct resource *resource_tree_next(struct resource *p, bool skip_children,
-+				    struct resource *subtree_root);
-+
-+/*
-+ * Traverse the resource subtree under @_root in pre-order, excluding
-+ * @_root itself. With @_skip_children, only the children of @_root are
-+ * traversed.
-+ *
-+ * Context: Caller must hold resource_lock.
-+ *
-+ * NOTE: '__p' is introduced to avoid shadowing '_p' outside of loop.
-+ * And it is referenced to avoid unused variable warning.
-+ */
-+#define resource_tree_for_each(_root, _p, _skip_children)			\
-+	for (typeof(_root) __root = (_root), __p = _p = __root->child;	\
-+	     __p && _p; _p = resource_tree_next(_p, _skip_children, __root))
-+
- extern struct resource *request_resource_conflict(struct resource *root, struct resource *new);
- extern int request_resource(struct resource *root, struct resource *new);
- extern int release_resource(struct resource *new);
 diff --git a/kernel/resource.c b/kernel/resource.c
-index fff69b044a6d..5e3853610b58 100644
+index 2ea3fddf8769..9761aae4f4f8 100644
 --- a/kernel/resource.c
 +++ b/kernel/resource.c
-@@ -58,17 +58,21 @@ struct resource soft_reserve_resource = {
- 	.flags	= IORESOURCE_MEM,
- };
+@@ -10,6 +10,8 @@
  
--static DEFINE_RWLOCK(resource_lock);
-+DEFINE_RWLOCK(resource_lock);
+ #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
  
- /*
-  * Return the next node of @p in pre-order tree traversal.  If
-  * @skip_children is true, skip the descendant nodes of @p in
-  * traversal.  If @p is a descendant of @subtree_root, only traverse
-  * the subtree under @subtree_root.
-+ *
-+ * Context: Caller must hold resource_lock.
-  */
--static struct resource *resource_tree_next(struct resource *p, bool skip_children,
--					   struct resource *subtree_root)
-+struct resource *resource_tree_next(struct resource *p, bool skip_children,
-+				    struct resource *subtree_root)
- {
-+	lockdep_assert_held(&resource_lock);
++#include <kunit/visibility.h>
 +
- 	if (!skip_children && p->child)
- 		return p->child;
- 	while (!p->sibling && p->parent) {
-@@ -79,17 +83,6 @@ static struct resource *resource_tree_next(struct resource *p, bool skip_childre
- 	return p->sibling;
+ #include <linux/export.h>
+ #include <linux/errno.h>
+ #include <linux/ioport.h>
+@@ -345,6 +347,7 @@ int release_leaf_resource(struct resource *old)
+ 
+ 	return __release_resource(old, false);
+ }
++EXPORT_SYMBOL_IF_KUNIT(release_leaf_resource);
+ 
+ static bool is_type_match(struct resource *p, unsigned long flags, unsigned long desc)
+ {
+diff --git a/kernel/resource_kunit.c b/kernel/resource_kunit.c
+index c8e49f757efa..d24d5e83b734 100644
+--- a/kernel/resource_kunit.c
++++ b/kernel/resource_kunit.c
+@@ -307,11 +307,38 @@ static void resource_test_release_not_in_tree(struct kunit *test)
+ 	KUNIT_EXPECT_EQ(test, release_resource(&res), -EINVAL);
  }
  
--/*
-- * Traverse the resource subtree under @_root in pre-order, excluding
-- * @_root itself.
-- *
-- * NOTE: '__p' is introduced to avoid shadowing '_p' outside of loop.
-- * And it is referenced to avoid unused variable warning.
-- */
--#define resource_tree_for_each(_root, _p, _skip_children)			\
--	for (typeof(_root) __root = (_root), __p = _p = __root->child;	\
--	     __p && _p; _p = resource_tree_next(_p, _skip_children, __root))
--
- #ifdef CONFIG_PROC_FS
++static void resource_test_release_leaf(struct kunit *test)
++{
++	struct resource root = DEFINE_RES_MEM_NAMED(0, SZ_64K, "test root");
++	struct resource res = DEFINE_RES_MEM_NAMED(0x1000, 0x1000, "test res");
++	struct resource child = DEFINE_RES_MEM_NAMED(0x1100, 0x100, "test child");
++
++	KUNIT_EXPECT_EQ(test, release_leaf_resource(&res), -EINVAL);
++
++	KUNIT_ASSERT_EQ(test, request_resource(&root, &res), 0);
++	KUNIT_ASSERT_EQ(test, request_resource(&res, &child), 0);
++
++	KUNIT_EXPECT_EQ(test, release_leaf_resource(&res), -EBUSY);
++	KUNIT_EXPECT_PTR_EQ(test, root.child, &res);
++	KUNIT_EXPECT_PTR_EQ(test, res.parent, &root);
++	KUNIT_EXPECT_PTR_EQ(test, res.child, &child);
++	KUNIT_EXPECT_PTR_EQ(test, child.parent, &res);
++
++	KUNIT_EXPECT_EQ(test, release_leaf_resource(&child), 0);
++	KUNIT_EXPECT_NULL(test, child.parent);
++	KUNIT_EXPECT_NULL(test, res.child);
++
++	KUNIT_EXPECT_EQ(test, release_leaf_resource(&res), 0);
++	KUNIT_EXPECT_NULL(test, res.parent);
++	KUNIT_EXPECT_NULL(test, root.child);
++}
++
+ static struct kunit_case resource_test_cases[] = {
+ 	KUNIT_CASE(resource_test_union),
+ 	KUNIT_CASE(resource_test_intersection),
+ 	KUNIT_CASE(resource_test_region_intersects),
+ 	KUNIT_CASE(resource_test_release_not_in_tree),
++	KUNIT_CASE(resource_test_release_leaf),
+ 	{}
+ };
  
- enum { MAX_IORES_LEVEL = 8 };
+@@ -321,5 +348,6 @@ static struct kunit_suite resource_test_suite = {
+ };
+ kunit_test_suite(resource_test_suite);
+ 
++MODULE_IMPORT_NS("EXPORTED_FOR_KUNIT_TESTING");
+ MODULE_DESCRIPTION("I/O Port & Memory Resource manager unit tests");
+ MODULE_LICENSE("GPL");
 -- 
 2.47.3
 
