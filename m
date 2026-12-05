@@ -2,41 +2,75 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2987A606A31D
-	for <amd-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 04:11:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B46B606A31F
+	for <amd-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 04:11:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=gl99ynVb
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lUq/l/jj
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2442610E815;
-	Mon,  7 Dec 2026 04:11:46 +0000 (UTC)
-Received: from mail-4321.protonmail.ch (mail-4321.protonmail.ch [185.70.43.21])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2759B10E8D5
- for <amd-gfx@lists.freedesktop.org>; Fri,  4 Dec 2026 22:40:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
- s=protonmail2; t=1796423925; x=1796683125;
- bh=ntFZJEEyYN71i45Z9RFCgr4isormXsoxN0nTmfq3YU4=;
- h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
- Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
- b=gl99ynVbuJdaQWX8pzQXe+Pf6bMngti34pcGFmazR0vHvXOqzKtLmIc5yVuNoEq5/
- GhL66SeeE9JcudLClZyAdevIgOtqDQeQ8xflutQMlEMBoZiBW/0/fGZZkmOtrzxK5K
- sCnSl77jCUmPmkqjA1MqhslHT2QBD13VSZNoWoszKhRIANYyTxlgbBur9oryxiEQTw
- 28SnYwaV13KC/J8zbCbovrivZYQ6nAWr3KwKrL7hNwPpmvkz0waCQgiXDOM64M8uL0
- 5h3bbhKccifvnefhWxY++jnGTx3f/o4lZI/DS5lvFZzH2nzviOyu1AMOCihwzBxw1w
- mUFknrTDYcvsw==
-Date: Fri, 04 Dec 2026 22:38:41 +0000
-To: "amd-gfx@lists.freedesktop.org" <amd-gfx@lists.freedesktop.org>
-From: Tom60chat <contact.tom60@proton.me>
-Cc: "alexander.deucher@amd.com" <alexander.deucher@amd.com>,
- "christian.koenig@amd.com" <christian.koenig@amd.com>,
- "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>
-Subject: [PATCH] drm/radeon: enable DP_VIDEO_ON and fractional PLL on iMac10, 1
-Message-ID: <ngwYR5Nt4Ml-S-hCvIPj5F8QfmAxJSy5-LRc5H4m9DMhBlVEp8M8hWMaEwH-TM9NfSv8lP4uadxZR1DXfTdyoPI0PuicEm-Cs7xce2ZYQMw=@proton.me>
-Feedback-ID: 50902898:user:proton
-X-Pm-Message-ID: aad0d5ff06b22a057e54bd5f1f66e63eaf02146c
+	by gabe.freedesktop.org (Postfix) with ESMTP id A022C10E980;
+	Mon,  7 Dec 2026 04:11:49 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1DEAC10EC26;
+ Sat,  5 Dec 2026 00:42:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796431369; x=1827967369;
+ h=from:to:cc:subject:date:message-id:in-reply-to:
+ references:mime-version:content-transfer-encoding;
+ bh=YXzfugKJv3jBi562TPNMur0ZPPjBeBOa9aCBHOhkqMk=;
+ b=lUq/l/jjRXZBJR5jlnw0CQDOXCx4thJRdCXztshF7i/tQ6O+sAeeyko6
+ QOqR+3N3BWEyKJXlI24YKUpyzLYaWs8JVxhlmVPrE2ZiwCqoRsQnPiy70
+ n80DC4yD/NoA6NFkg6Fx/c7KZs0pMhSgGDXEohLfuSv9zKzy4Lq/mGdlb
+ 8KS036RL+Et/Z/+/5b/547CL9b8Rm3bTO2UUx8+778EcI9Y03NMPeAGVZ
+ h8azfHYbqidS50hauyzTCZaM1yL2VsT+rluDxowaWyxsPvjkRd8ueTg4w
+ anaZs+2cgMhOzz+AkANsnNXexEQRnwLDsONj3wfPVFPIbM49Mra69rPeV g==;
+X-CSE-ConnectionGUID: lzwNwMxqRRChzvam2agCzg==
+X-CSE-MsgGUID: 5yzBCuzlQcek0Wsc818S2A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="100888"
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="100888"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+ by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 04 Dec 2026 16:42:48 -0800
+X-CSE-ConnectionGUID: RAgoDYdkT4+8PZcpqlckbQ==
+X-CSE-MsgGUID: ewJ9AsUFQ/KeixRxwLdEJQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="14068957"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost)
+ ([10.245.245.47])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 04 Dec 2026 16:42:41 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+To: Bjorn Helgaas <bhelgaas@google.com>,
+ Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>,
+ Rob Herring <robh@kernel.org>,
+ =?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kw@linux.com>,
+ Alex Deucher <alexander.deucher@amd.com>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+ Jani Nikula <jani.nikula@linux.intel.com>,
+ Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+ Rodrigo Vivi <rodrigo.vivi@intel.com>,
+ Tvrtko Ursulin <tursulin@ursulin.net>,
+ Matthew Brost <matthew.brost@intel.com>,
+ =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+ =?UTF-8?q?Micha=C5=82=20Winiarski?= <michal.winiarski@intel.com>,
+ =?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
+ intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
+ Anthony Pighin <anthony.pighin@nokia.com>, linux-kernel@vger.kernel.org
+Cc: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Subject: [PATCH v2 12/16] resource: Add release_resource_locked()
+Date: Sat,  5 Dec 2026 02:39:47 +0200
+Message-ID: <20261205003957.3304-13-ilpo.jarvinen@linux.intel.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261205003957.3304-1-ilpo.jarvinen@linux.intel.com>
+References: <20261205003957.3304-1-ilpo.jarvinen@linux.intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Mon, 07 Dec 2026 04:11:42 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -48,68 +82,65 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The 27-inch Late 2009 iMac10,1 uses the same Mobility Radeon HD 4850
-(RV770, DCE 3.1) GPU and 2560x1440 eDP internal panel as the iMac11,1,
-but was omitted from the iMac11,1 DMI quirks in atombios_encoders.c
-and atombios_crtc.c.
+release_resource() takes resource_lock, so it cannot be used to release
+resources while traversing the resource tree under the lock.
 
-Because RV770 is DCE 3.1 rather than DCE 3.2 or DCE 4, omitting
-iMac10,1 skips ATOM_ENCODER_CMD_DP_VIDEO_ON after eDP link training
-and skips RADEON_PLL_USE_FRAC_FB_DIV above 165 MHz, resulting in a
-black internal display at native 2560x1440 resolution.
+Add release_resource_locked() for callers that already hold
+resource_lock for writing.
 
-Add DMI_PRODUCT_NAME "iMac10,1" alongside "iMac11,1" in both checks.
-
-Closes: https://gitlab.freedesktop.org/drm/amd/-/work_items/6247
-Signed-off-by: Tom60chat <contact.tom60@proton.me>
+Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 ---
- drivers/gpu/drm/radeon/atombios_crtc.c     | 4 +++-
- drivers/gpu/drm/radeon/atombios_encoders.c | 4 +++-
- 2 files changed, 6 insertions(+), 2 deletions(-)
+ include/linux/ioport.h |  1 +
+ kernel/resource.c      | 16 ++++++++++++++++
+ 2 files changed, 17 insertions(+)
 
-diff --git a/drivers/gpu/drm/radeon/atombios_crtc.c b/drivers/gpu/drm/radeo=
-n/atombios_crtc.c
-index 075eba2d4..dcb5a3936 100644
---- a/drivers/gpu/drm/radeon/atombios_crtc.c
-+++ b/drivers/gpu/drm/radeon/atombios_crtc.c
-@@ -596,7 +596,9 @@ static u32 atombios_adjust_pll(struct drm_crtc *crtc,
- =09=09if (((rdev->family =3D=3D CHIP_RS780) || (rdev->family =3D=3D CHIP_R=
-S880))
- =09=09    && !radeon_crtc->ss_enabled)
- =09=09=09radeon_crtc->pll_flags |=3D RADEON_PLL_USE_FRAC_FB_DIV;
--=09=09if ((ASIC_IS_DCE32(rdev) || dmi_match(DMI_PRODUCT_NAME, "iMac11,1"))
-+=09=09if ((ASIC_IS_DCE32(rdev) ||
-+=09=09     dmi_match(DMI_PRODUCT_NAME, "iMac10,1") ||
-+=09=09     dmi_match(DMI_PRODUCT_NAME, "iMac11,1"))
- =09=09    && mode->clock > 165000)
- =09=09=09radeon_crtc->pll_flags |=3D RADEON_PLL_USE_FRAC_FB_DIV;
- =09} else {
-diff --git a/drivers/gpu/drm/radeon/atombios_encoders.c b/drivers/gpu/drm/r=
-adeon/atombios_encoders.c
-index 5b9c72bf4..3150dd896 100644
---- a/drivers/gpu/drm/radeon/atombios_encoders.c
-+++ b/drivers/gpu/drm/radeon/atombios_encoders.c
-@@ -1739,7 +1739,9 @@ radeon_atom_encoder_dpms_dig(struct drm_encoder *enco=
-der, int mode)
- =09=09if (ENCODER_MODE_IS_DP(atombios_get_encoder_mode(encoder)) && connec=
-tor) {
- =09=09=09/* DP_SET_POWER_D0 is set in radeon_dp_link_train */
- =09=09=09radeon_dp_link_train(encoder, connector);
--=09=09=09if (ASIC_IS_DCE4(rdev) || dmi_match(DMI_PRODUCT_NAME, "iMac11,1")=
-)
-+=09=09=09if (ASIC_IS_DCE4(rdev) ||
-+=09=09=09    dmi_match(DMI_PRODUCT_NAME, "iMac10,1") ||
-+=09=09=09    dmi_match(DMI_PRODUCT_NAME, "iMac11,1"))
- =09=09=09=09atombios_dig_encoder_setup(encoder, ATOM_ENCODER_CMD_DP_VIDEO_=
-ON, 0);
- =09=09}
- =09=09if (radeon_encoder->devices & (ATOM_DEVICE_LCD_SUPPORT)) {
---=20
-2.43.0
+diff --git a/include/linux/ioport.h b/include/linux/ioport.h
+index 830d621907b7..60d15191bcc3 100644
+--- a/include/linux/ioport.h
++++ b/include/linux/ioport.h
+@@ -265,6 +265,7 @@ struct resource *resource_tree_next(struct resource *p, bool skip_children,
+ extern struct resource *request_resource_conflict(struct resource *root, struct resource *new);
+ extern int request_resource(struct resource *root, struct resource *new);
+ extern int release_resource(struct resource *new);
++int release_resource_locked(struct resource *old);
+ int release_leaf_resource(struct resource *old);
+ void release_child_resources(struct resource *new);
+ extern void reserve_region_with_split(struct resource *root,
+diff --git a/kernel/resource.c b/kernel/resource.c
+index 5e3853610b58..18127dde53b8 100644
+--- a/kernel/resource.c
++++ b/kernel/resource.c
+@@ -321,6 +321,22 @@ int release_resource(struct resource *old)
+ 
+ EXPORT_SYMBOL(release_resource);
+ 
++/**
++ * release_resource_locked - release a previously reserved resource
++ * @old: resource pointer
++ *
++ * Like release_resource() but the caller must hold resource_lock for
++ * writing.
++ *
++ * Return: 0 on success, or -EINVAL if @old is not in a resource tree.
++ */
++int release_resource_locked(struct resource *old)
++{
++	lockdep_assert_held_write(&resource_lock);
++
++	return __release_resource(old, true);
++}
++
+ /**
+  * release_leaf_resource - release a resource that has no children
+  * @old: resource pointer
+-- 
+2.47.3
+
