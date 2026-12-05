@@ -2,62 +2,62 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46C14606A336
-	for <amd-gfx@archiver.kernel.org>; Sat,  5 Dec 2026 13:11:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41342606A332
+	for <amd-gfx@archiver.kernel.org>; Sat,  5 Dec 2026 13:13:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bOikKlbj
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=guFhN6Ak
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E196710E067;
-	Sat,  5 Dec 2026 13:11:32 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4855E10E067
- for <amd-gfx@lists.freedesktop.org>; Sat,  5 Dec 2026 13:11:25 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D264610E4D4;
+	Sat,  5 Dec 2026 13:13:24 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id F00A310E4D4
+ for <amd-gfx@lists.freedesktop.org>; Sat,  5 Dec 2026 13:13:17 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 335AF61124;
- Sat,  5 Dec 2026 13:11:24 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 835891F00A07;
- Sat,  5 Dec 2026 13:11:23 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 5C5B444731;
+ Sat,  5 Dec 2026 13:13:17 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB3D51F00A07;
+ Sat,  5 Dec 2026 13:13:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796476283;
- bh=nrOKAi54/rB0kWo/CSQ6sDGljXA3pjxbd3RlSonp8gI=;
- h=Date:From:To:Cc:Subject;
- b=bOikKlbjQF7PoDJLfszGz6VQNBgxzBNRAvMzZ894+6isbkOxiC0AGk6oI8eGLSFvy
- rqaaF5sZzcuTMTLr8K6yaVg/cluD5UhN53IY6wMXj3kmSbl/Yvwm2y7Ekomw4ZOZKB
- jkta8QnhFDOiq1g07ArN1aRrhO8ETkanIRcY3ndziV1P5utyv7rsOP9ZbpSvI1yapo
- ehycbOEviAOx/XKXdnhna83odaQVgRdFBbfJWbmWNJeBYj4C0v2/7Qo+U9dMNL13nU
- K4CSyZj0Hf5ygVMBYAoPtZAyVb1OXqRqrEXfeEynhoaB4mZjN6b8CQ3NiM1etJwO5a
- K41O67GOtr1Fg==
+ s=k20260515; t=1796476397;
+ bh=LXPfI1Q272rtoi7yKEE1dz6V8Yicp0sAfWfj5aH0snY=;
+ h=Date:From:To:Cc:In-Reply-To:References:Subject;
+ b=guFhN6AkmjZqCSvK/b5fVbGr2SC585B4hwfdkFtyFcy4u1BKsR5cq6vaHVGzp7cER
+ L2sG1A0GNHORQ6wZN5gRVXvB0XnD0x5j65G5mBSVMWP+5J9f5IQHCELJKM6RY4dEEm
+ rRCCc5MssJc57ZEmCSa13Q1Jij1DxoG2J5J7HVK/RNmE1GRlZvRUNir94Nkpmcs4wf
+ psGXyVFs/okAURJbEp0iQ4XFy65o0FPdJb7jR9rnv2yGSK12Jg+sAOEXAIaP2lvaOc
+ IAnDvOfzYJoBZ3/A+HjS0bHKiBu8RG3+6tDaM6ug6/NKPuHOwqhBeerAKreb0qzlHl
+ 6oADddgW0vCdQ==
 Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
- by mailfauth.stl.internal (Postfix) with ESMTP id 0F7DF780043;
- Sat,  5 Dec 2026 08:11:23 -0500 (EST)
+ by mailfauth.stl.internal (Postfix) with ESMTP id 54DE6780043;
+ Sat,  5 Dec 2026 08:13:16 -0500 (EST)
 Received: from stl-imap-13 ([10.204.2.104])
- by stl-compute-04.internal (MEProxy); Sat, 05 Dec 2026 08:11:23 -0500
-X-ME-Sender: <xms:eg0Ua93UMgWPFhDSjUd-QyccTnQ7zyq91ySAP1taJ5T50s-3tnUqag>
- <xme:eg0Ua-4DLp_FgwLu_MCfEsP3ldPOeU5vP358DW31ON2mZ8U8ESe3B4PBaO4jzirWl
- QKWq0LukeT3P6KLb0fj73jzITpi08xufe6pIy4EwArHC-V3yUmjCCAW>
-X-ME-Proxy-Cause: dmFkZTEmtzdTuURZ9uancifEIsG68ynPikjm1tBrk390ubDJpqat8Yi6k2j42oiIjoyr/5
- BqhpyZywoGQcpWZcnahhvx1SWIISxuuDywQIh0Ql9/N/LVMclQMQYmkuqaUC0L5ZCUepcS
- 54f2qH4Rh3vmvhPjMQR6626N766Cg0xLC9p9y8C+N9d5tlFFb9JGZnsvnImOyN0uA410e0
- J6MOr9sQF6NRU1HP6GM5bipuknPl7DdbhKBZEe7uiNUynI99G3l3+RPQdz1a+SFVxqcqTe
- yafz9eOpTdmn6sfd5w6geeBpdIf9qJlGz2D+ERxMPlThOy39OyWOHRO+MLoeKAbqDKiFNk
- FDI0v0sAtLF/nL5IzbsQcGTWXorupzQjvolIya8SkirWj7jFmM+bw8fgja7oj6xvj8yYDv
- Klz/OMFK0PJbIAqnr1ii7gZI5DvDQ9qhGipPd1m2oPHc3jQKQ5Bh9b8hyhckhRpRdJ6K6U
- +BcH/va1uSrTQgGRJaQgYv4J4+7cAny7o2WTFKmTXp81c+s0Gq9ClACJFjU36ZNDenCFkR
- kswHHab7hxmVVAO1Ete53krfEnrr4T2RU5iimMDx1rwsljZrNVBbSJDPmZr2BQzONEKNOk
- QfHCRqQb/PCfFSJY617S15P68K2Fw3LI+FmzfF++6RKccPhn02/kRhYCuBkg
-X-ME-Proxy: <xmx:eg0UazCM7afeTSeMDLTmQjGI5-RdE5RLrQLgKcaWYywe-MnP_jqwhQ>
- <xmx:eg0Ua6xRMWQB54jJ1tFVW9p5dgHZDXTFI4t018lAfHWIIY3f_nu-gA>
- <xmx:eg0Uaz4JkLhtp_pb2jhcn-Z45RcN2jR6KNHU0KlK8OsZoa1L6m0p_Q>
- <xmx:eg0Uazs1AhZCc1mtwzjTwX7g_JPO9C2yB1srxcsg6eYbB4ZffgdjVg>
- <xmx:ew0Ua4t4T2k0wb8GkWYtGvBS0oaYBdyXICvb4eLr2VReT3yt0W3QBCdB>
+ by stl-compute-04.internal (MEProxy); Sat, 05 Dec 2026 08:13:16 -0500
+X-ME-Sender: <xms:7A0UayrKfCyY48Kf5GsndMwQB7TJQH_MLsAlka4Z8Tb1Hb-o6-raGw>
+ <xme:7A0Ua7ejCrXGc1LeYltoYl_vKidpZhbE_8xUJzxii6_mxbcudJ5-kP25bd0NougE6
+ Fo5qHqI3aZxtSuEHYQzHZD6ee8_GM8NlroRcjqLz060AmGnAhNGKbPt>
+X-ME-Proxy-Cause: dmFkZTEsd1M+GZ5rDBTwEIZ8rQm416jL/+bHMYH94OxzkFdUw5DQTQL/lV3FMCnsg8zSrD
+ VE8MGU6p6U91FXN8LPPIYOq918fdeweFb4HPEm3r2kKktcBZp6vlajoQKME2qNA3Rb+evH
+ KtSDd1rfB5A6GCmcKZq/d57+OEsHoxIz0dhWzk1hSrxvIJ61K6ZSPE1P6TUimm3PEnRYr1
+ mwnhBUs977s4Ec9wBHLjHzQaJpDCSLslld7nqJMNNshc4LLMkND9un038QEbIR5SWbhq2U
+ iw0dqBsfhsTl2KkE2lrnYYOvk+w0OKS4M0EN9jhrT2xhTWLOXqY1TgYjuSQG9tlcEzNrDS
+ AGvpAF1xvNFSanEr71zTuZUzxRJd9UDW8scckCEV4hI5OpmFAtINqVQNcqxHNKIXVbZpbZ
+ pjd8EO6nd4Z3iOrnV2yNABjMQ5WAdYdDPZ3o9AnqkQR0HbvX8T4GzyEwDrhlT4/vS9Fp/S
+ Nzr71lpE83gAs3I3m1dCcsUc/m/Sb27E7C+japn3vYEkh2gudMa5mJfqFRfKXJ41l34dTy
+ n+F2Ncm5ykB5OGWdMK46kqDP/xMHIaghzLFlt+nLayJha/rdOJMvPOh7IGD5I5M9vAFWbZ
+ t5WCWR3gfgAE+rk+YMyqTldf4n4/B9odE+AVaHwDiBISwM0IlBSMY3/wq5Bg
+X-ME-Proxy: <xmx:7A0Ua3-lXwPLKo9xlgnIbRw4glqDpF83hnalR1nuQDnEZ00SIQeXbA>
+ <xmx:7A0Ua-F47q_NH4jzr6d0u-6jeXhhlmcILa0pl1IsdszO09zbm8Wj3A>
+ <xmx:7A0UawkfaVKsLEBAAiuMiip_haww5z8uvaj0PUAWScD2jrm-ybezSw>
+ <xmx:7A0Ua9cHkEB2JlIfLUZv9w26aBlWX3vr16bySjbwrRGUDsh0VionSA>
+ <xmx:7A0Ua2ASy18ZpiOrfmIOjZ1cb55A5uLtUoX2f5VdK-yTqq8AzWKR-pIy>
 Feedback-ID: iccae4b50:Fastmail
 Received: by mailuser.stl.internal (Postfix, from userid 501)
- id 9855AF60088; Sat,  5 Dec 2026 08:11:22 -0500 (EST)
+ id 1B44DF60088; Sat,  5 Dec 2026 08:13:16 -0500 (EST)
 X-Mailer: MessagingEngine.com Webmail Interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-ThreadId: AuvvtD4j5FdZ
-Date: Sat, 05 Dec 2026 08:11:02 -0500
+Date: Sat, 05 Dec 2026 08:12:55 -0500
 From: "Chris Mason" <mason@kernel.org>
 To: brauner@kernel.org, oleg@redhat.com, ast@kernel.org, daniel@iogearbox.net, 
  andrii@kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
@@ -70,8 +70,10 @@ Cc: "Felix Kuehling" <Felix.Kuehling@amd.com>, amd-gfx@lists.freedesktop.org,
  emil@etsalapatis.com, ihor.solodrai@linux.dev, sched-ext@lists.linux.dev,
  cgroups@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-mm@kvack.org,
  mason@kernel.org
-Message-Id: <20261204233428.14861-1-mason@kernel.org>
-Subject: [PATCH v2 0/8] fork, exit: fix use-after-frees on task pointers
+Message-Id: <20261204233428.14861-7-mason@kernel.org>
+In-Reply-To: <20261204233428.14861-1-mason@kernel.org>
+References: <20261204233428.14861-1-mason@kernel.org>
+Subject: [PATCH v2 6/8] drm/amdkfd: fix crashes if a debugged process exits
 Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 X-BeenThere: amd-gfx@lists.freedesktop.org
@@ -84,122 +86,171 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi everyone,
+kfd_create_process() hits a NULL dereference or a use-after-free if a
+process exits during a KFD_IOC_DBG_TRAP_ENABLE for it.
 
-This is v2 of the AI generated fixes for stale pointers in task_struct.
+It takes a reference on thread->mm, but it and create_process() read the
+pointer again:
 
-The kernel only updates real_parent, parent and group_leader while a task is in
-the process tree.  BPF programs can find it before that, during the fork, and
-after that, once it's been released.  These pointers can lead to freed memory
-then.
+    kfd_create_process(thread)          thread exits
+    ==========================          ============
+    mmget_not_zero(thread->mm)
+                                        exit_mm()
+                                          /* thread->mm = NULL */
+    mmput(thread->mm)
+      /* NULL dereference */
 
-In v1, a released thread held a reference on its group leader, which I didn't
-love.  v2 takes no references.  Instead, a task outside of the process tree only
-points at tasks that can't go away: the forking task during the fork, and
-init_task or itself after release_task().
+create_process() takes a reference on the group leader without RCU or a
+pid_alive() check:
 
-- Patch 1: taskstats has the same bug without BPF, as Alexei spotted.  It checks
-  pid_alive() now.
-- Patch 2: a prep patch for patch 3.
-- Patch 3: release_task() resets the pointers.
-- Patch 4: the same for tasks that are still being forked, and for idle tasks.
-- Patch 5: the BPF thread iterator doesn't start outside of the process tree.
-- Patch 6: amdkfd can use a freed group leader too, without any BPF.
-- Patches 7 and 8: an optional RFC for Oleg's idea to move group_leader into
-  signal_struct.  BPF programs then see the right leader of a released thread,
-  but have to read it from the new place.
+    create_process(thread)              process exits
+    ======================              =============
+    leader = thread->group_leader
+                                        release_task(leader)
+                                          /* freed after a grace period */
+    get_task_struct(leader)
+      /* use-after-free */
 
-Patch 7/8 aren't required for my series but I had the bots look at Oleg's
-suggestion.
+The fix used here is to remember the mm, and to take the leader's reference
+under RCU if the thread is still alive.
 
-The downside of patches 1-5 is that BPF programs see PID 0 as the parent of a
-released task.  Without patch 8, they also see a released thread as its own
-leader.
+Fixes: 0ab2d7532b05 ("drm/amdkfd: prepare per-process debug enable and disable")
+Signed-off-by: Chris Mason <mason@kernel.org>
+---
+ drivers/gpu/drm/amd/amdkfd/kfd_chardev.c |  2 +-
+ drivers/gpu/drm/amd/amdkfd/kfd_priv.h    |  3 ++-
+ drivers/gpu/drm/amd/amdkfd/kfd_process.c | 33 +++++++++++++++---------
+ 3 files changed, 24 insertions(+), 14 deletions(-)
 
-AI generated tests reproduce the BPF bugs with KASAN on v7.4-rc5, and none of
-them shows up with patches 1-5.  Patch 6 isn't tested on hardware.
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c b/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
+index 3984b2c3bf45d..a46a4e498ac51 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
+@@ -3363,7 +3363,7 @@ static int kfd_ioctl_create_process(struct file *filep, struct kfd_process *p, v
+ 		return -EINVAL;
+ 	}
+ 
+-	process = create_process(current, false);
++	process = create_process(current, current->mm, false);
+ 	if (IS_ERR(process)) {
+ 		mutex_unlock(&kfd_processes_mutex);
+ 		return PTR_ERR(process);
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_priv.h b/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
+index 70d67f9d8cd75..e70d47ec8617d 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
+@@ -1113,7 +1113,8 @@ struct amdkfd_ioctl_desc {
+ };
+ bool kfd_dev_is_large_bar(struct kfd_node *dev);
+ 
+-struct kfd_process *create_process(const struct task_struct *thread, bool primary);
++struct kfd_process *create_process(const struct task_struct *thread,
++				   struct mm_struct *mm, bool primary);
+ int kfd_process_create_wq(void);
+ void kfd_process_destroy_wq(void);
+ void kfd_cleanup_processes(void);
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_process.c b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
+index 336c66d9c5a73..458637a81f66c 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_process.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
+@@ -66,8 +66,6 @@ static struct workqueue_struct *kfd_process_wq;
+  */
+ static struct workqueue_struct *kfd_restore_wq;
+ 
+-static struct kfd_process *find_process(const struct task_struct *thread,
+-					bool ref);
+ static void kfd_process_ref_release(struct kref *ref);
+ 
+ static void evict_process_worker(struct work_struct *work);
+@@ -966,9 +964,11 @@ static void kfd_process_free_id(struct kfd_process *process)
+ struct kfd_process *kfd_create_process(struct task_struct *thread)
+ {
+ 	struct kfd_process *process;
++	struct mm_struct *mm;
+ 	int ret;
+ 
+-	if (!(thread->mm && mmget_not_zero(thread->mm)))
++	mm = get_task_mm(thread);
++	if (!mm)
+ 		return ERR_PTR(-EINVAL);
+ 
+ 	/* If the process just called exec(3), it is possible that the
+@@ -999,13 +999,13 @@ struct kfd_process *kfd_create_process(struct task_struct *thread)
+ 	}
+ 
+ 	/* A prior open of /dev/kfd could have already created the process.
+-	 * find_process will increase process kref in this case
++	 * kfd_lookup_process_by_mm will increase process kref in this case
+ 	 */
+-	process = find_process(thread, true);
++	process = kfd_lookup_process_by_mm(mm);
+ 	if (process) {
+ 		pr_debug("Process already found\n");
+ 	} else {
+-		process = create_process(thread, true);
++		process = create_process(thread, mm, true);
+ 		if (IS_ERR(process))
+ 			goto out;
+ 
+@@ -1025,7 +1025,7 @@ struct kfd_process *kfd_create_process(struct task_struct *thread)
+ 	}
+ out:
+ 	mutex_unlock(&kfd_processes_mutex);
+-	mmput(thread->mm);
++	mmput(mm);
+ 
+ 	return process;
+ }
+@@ -1680,7 +1680,8 @@ void kfd_process_set_trap_debug_flag(struct qcm_process_device *qpd,
+  * On return the kfd_process is fully operational and will be freed when the
+  * mm is released
+  */
+-struct kfd_process *create_process(const struct task_struct *thread, bool primary)
++struct kfd_process *create_process(const struct task_struct *thread,
++				   struct mm_struct *mm, bool primary)
+ {
+ 	struct kfd_process *process;
+ 	struct mmu_notifier *mn;
+@@ -1692,13 +1693,20 @@ struct kfd_process *create_process(const struct task_struct *thread, bool primar
+ 
+ 	kref_init(&process->ref);
+ 	mutex_init(&process->mutex);
+-	process->mm = thread->mm;
+-	process->lead_thread = thread->group_leader;
++	process->mm = mm;
+ 	/*
+ 	 * Take the reference on the lead thread before the process can be
+ 	 * released through kfd_process_wq_release(), which drops it again.
++	 * A process that's being debugged can exit meanwhile.
+ 	 */
+-	get_task_struct(process->lead_thread);
++	rcu_read_lock();
++	if (pid_alive(thread))
++		process->lead_thread = get_task_struct(thread->group_leader);
++	rcu_read_unlock();
++	if (!process->lead_thread) {
++		err = -ESRCH;
++		goto err_lead_thread;
++	}
+ 	process->n_pdds = 0;
+ 	process->queues_paused = false;
+ 
+@@ -1816,8 +1824,9 @@ struct kfd_process *create_process(const struct task_struct *thread, bool primar
+ err_process_pqm_init:
+ 	kfd_event_free_process(process);
+ err_event_init:
+-	mutex_destroy(&process->mutex);
+ 	put_task_struct(process->lead_thread);
++err_lead_thread:
++	mutex_destroy(&process->mutex);
+ 	kfree(process);
+ err_alloc_process:
+ 	return ERR_PTR(err);
 
-Changes since v1:
-
-- Patches 1, 2 and 6-8: new.
-- Patch 3: no reference on the leader any more, because it leaked (sashiko,
-  bpf-ci).
-- Patch 4: pid_alive() now fails during a fork (Oleg), so patch 5 also catches
-  tasks that are still being forked (bpf-ci).  The pointers are reset after a
-  failed fork too (sashiko).  New changelog (Oleg).
-- Patches 3 and 4: no Fixes: lines, because BPF programs could hit these bugs
-  before the commits that v1 named.
-- The title doesn't blame BPF any more (Alexei).
-
-v1: https://lore.kernel.org/all/20261203200612.26376-1-mason@kernel.org/
-
-This is on top of v7.4-rc5.
-
-Chris Mason (8):
-  tsacct: don't dereference a stale group_leader
-  exec, cgroup, prlimit: prepare for group_leader resets
-  exit: reset a released task's parent and leader
-  fork: don't leave stale parent pointers in a new task
-  bpf: Don't start a thread walk at a released task
-  drm/amdkfd: fix crashes if a debugged process exits
-  signal: add task_group_leader()
-  signal: move group_leader into signal_struct
-
- Documentation/bpf/kfuncs.rst                  |  2 +-
- arch/x86/kernel/fpu/core.c                    |  4 +-
- arch/x86/kernel/fpu/xstate.c                  |  6 +-
- arch/x86/kernel/fpu/xstate.h                  |  4 +-
- arch/x86/kernel/signal.c                      |  4 +-
- drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c       |  2 +-
- drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c        |  2 +-
- drivers/gpu/drm/amd/amdkfd/kfd_chardev.c      |  6 +-
- drivers/gpu/drm/amd/amdkfd/kfd_priv.h         |  3 +-
- drivers/gpu/drm/amd/amdkfd/kfd_process.c      | 33 ++++---
- drivers/gpu/drm/panfrost/panfrost_gem.c       |  2 +-
- drivers/gpu/drm/panthor/panthor_gem.c         |  2 +-
- drivers/gpu/drm/panthor/panthor_sched.c       |  8 +-
- drivers/gpu/drm/scheduler/sched_entity.c      |  9 +-
- drivers/iommu/iommufd/ioas.c                  |  4 +-
- drivers/iommu/iommufd/pages.c                 |  4 +-
- drivers/vfio/vfio_iommu_type1.c               |  6 +-
- fs/binfmt_elf.c                               |  2 +-
- fs/binfmt_elf_fdpic.c                         |  2 +-
- fs/exec.c                                     | 17 ++--
- include/linux/cgroup.h                        |  2 +-
- include/linux/pid.h                           |  1 +
- include/linux/sched.h                         |  1 -
- include/linux/sched/signal.h                  | 28 +++++-
- include/linux/sched/task.h                    | 43 +++------
- init/init_task.c                              |  3 +-
- kernel/acct.c                                 |  2 +-
- kernel/bpf/task_iter.c                        | 16 +++-
- kernel/bpf/verifier.c                         |  5 +
- kernel/cgroup/cgroup.c                        | 26 +++---
- kernel/cgroup/cpuset.c                        |  4 +-
- kernel/debug/kdb/kdb_main.c                   |  2 +-
- kernel/exit.c                                 |  5 +-
- kernel/fork.c                                 | 93 +++++++++++++------
- kernel/signal.c                               |  6 +-
- kernel/sys.c                                  | 22 ++---
- kernel/tsacct.c                               |  6 +-
- lib/is_single_threaded.c                      |  2 +-
- rust/helpers/task.c                           |  7 ++
- rust/kernel/task.rs                           |  9 +-
- security/apparmor/resource.c                  |  2 +-
- security/yama/yama_lsm.c                      | 10 +-
- tools/bpf/bpftool/skeleton/pid_iter.bpf.c     | 25 ++++-
- .../selftests/bpf/progs/rcu_read_lock.c       |  4 +-
- .../selftests/bpf/progs/task_kfunc_success.c  |  4 +-
- .../bpf/progs/test_core_reloc_kernel.c        | 47 +++++-----
- .../test.d/dynevent/btf_typecast_accepted.tc  |  4 +-
- 47 files changed, 301 insertions(+), 200 deletions(-)
-
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
