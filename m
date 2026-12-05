@@ -2,61 +2,78 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0040606A31D
-	for <amd-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 04:11:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CDA3606A31D
+	for <amd-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 04:11:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Vk5jvQiE
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jlF0Omot
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 310D110E4A2;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 50C0710E78C;
 	Mon,  7 Dec 2026 04:11:44 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A4A8510E116;
- Sat,  5 Dec 2026 01:29:09 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 058C711321B;
+ Sat,  5 Dec 2026 00:43:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796434150; x=1827970150;
- h=from:date:to:cc:subject:in-reply-to:message-id:
- references:mime-version;
- bh=tiQe5XkepN0r1kZlo2cv72tYjTIGQhdLN7O/QGzJeDs=;
- b=Vk5jvQiEmgUChFrKV2ZfszcLgM9UDdxRIi/OQB2nL8+9dAcZjPZNaSUl
- Cprv3m7auzfFSERoRz8K5mACOkmgIHQlSe0jkC6nSKpMv7y+0lxGx9Ju8
- TPrMRNLPJP23/VHCp0AyJqJ5RkyclQ2QcDLnQ1XCPeC+m/8i5iGBbZSqm
- qe1LCrFIsMmzBVEHmIylMfoF5wrEm7ppxUJ59BsglO+XJshfC98b+5ADd
- 5iueYPi+jQAbXl9kleFzHpaTLfoIXo4OWYjHujaj5raMgTTauk1goCS4Y
- cA0dczLTsuAtBdjCuTwHIpMIfc1NyIXdkFB+Q8B8SOYsFxGXiD0v0phYJ w==;
-X-CSE-ConnectionGUID: 9vLcs0F9SVGletFoXSte+g==
-X-CSE-MsgGUID: PEh1UdeQRiaghVgUTImGRw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5330577"
+ t=1796431423; x=1827967423;
+ h=from:to:cc:subject:date:message-id:in-reply-to:
+ references:mime-version:content-transfer-encoding;
+ bh=MaJLEyuweDNP8PQIxMwy1Kk6ZQfEdBl8K7k/4RIS9wE=;
+ b=jlF0Omot2ZiXiLAKf7UFVqtHbDJIXMDSQzvmlhu1umFts7H9rZvcSwLq
+ j8e+dtDge2EeLlS5p+pSYfs9F55ljMlRwdKCBMBQ07u8OuFFINg7RTDDD
+ 6lu1F+RVkER2m+ecnxYvcD1znpLlZiACMTMD/BczNZlElnnAwckuzAUrC
+ FgytAMOIAefq8UGk0252xjHhd3z6SwOYtvLXNM4KIK5TrPNel4l5BR0rf
+ FGr/u0UqMFU92kK1m0gCG6m0PnuHiOUjA+jlDlmPTY3wo+4q18msUD9CZ
+ KtjyusLFl0eD5OHxIkNxwkUcAtR73WmDh9lZ12/Mn9J6Vt6O1C6fy09QC Q==;
+X-CSE-ConnectionGUID: Rx0FHFxlRq2L8bQB1Ua3Sg==
+X-CSE-MsgGUID: RgvdAwiaTLepyCn4oiQnlA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5429805"
 X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="5330577"
-Received: from fmviesa002.fm.intel.com ([10.60.135.142])
- by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 04 Dec 2026 17:29:10 -0800
-X-CSE-ConnectionGUID: K3Olu85JQB6toTuscyfvsA==
-X-CSE-MsgGUID: QItGEBpFSnqbz+BNzyqdXw==
+   d="scan'208";a="5429805"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+ by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 04 Dec 2026 16:43:42 -0800
+X-CSE-ConnectionGUID: KHCdOu98Ssa472IY9mWC+g==
+X-CSE-MsgGUID: kpyP6r1xRAiXVn7NGMjCCQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="14469493"
+   d="scan'208";a="14102077"
 Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost)
  ([10.245.245.47])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 04 Dec 2026 17:29:07 -0800
+ 04 Dec 2026 16:43:34 -0800
 From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Sat, 5 Dec 2026 03:29:03 +0200 (EET)
-To: sashiko-reviews@lists.linux.dev
-cc: dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org, 
- intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
- linux-pci@vger.kernel.org
-Subject: Re: [PATCH v2 09/16] PCI: Do not release resources with children in
- pci_release_resource()
-In-Reply-To: <sashiko-outbox-250879@kernel.org>
-Message-ID: <9ee27603-b691-ad50-c69b-04018e09970d@linux.intel.com>
+To: Bjorn Helgaas <bhelgaas@google.com>,
+ Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>,
+ Rob Herring <robh@kernel.org>,
+ =?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kw@linux.com>,
+ Alex Deucher <alexander.deucher@amd.com>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+ Jani Nikula <jani.nikula@linux.intel.com>,
+ Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+ Rodrigo Vivi <rodrigo.vivi@intel.com>,
+ Tvrtko Ursulin <tursulin@ursulin.net>,
+ Matthew Brost <matthew.brost@intel.com>,
+ =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+ =?UTF-8?q?Micha=C5=82=20Winiarski?= <michal.winiarski@intel.com>,
+ =?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
+ intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
+ Anthony Pighin <anthony.pighin@nokia.com>, Yinghai Lu <yinghai@kernel.org>,
+ Jesse Barnes <jbarnes@virtuousgeek.org>, Alex Chiang <achiang@hp.com>,
+ linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org
+Cc: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Subject: [PATCH v2 16/16] PCI: Release only PCI resources when releasing a
+ resource tree
+Date: Sat,  5 Dec 2026 02:39:51 +0200
+Message-ID: <20261205003957.3304-17-ilpo.jarvinen@linux.intel.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261205003957.3304-1-ilpo.jarvinen@linux.intel.com>
 References: <20261205003957.3304-1-ilpo.jarvinen@linux.intel.com>
- <20261205003957.3304-10-ilpo.jarvinen@linux.intel.com>
- <sashiko-outbox-250879@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="8323328-1730058943-1796434143=:1171"
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Mon, 07 Dec 2026 04:11:42 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -68,169 +85,220 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-  This message is in MIME format.  The first part should be readable text,
-  while the remaining parts are likely unreadable without MIME-aware tools.
+pci_bridge_release_resources() and the BAR resize rollback release
+everything underneath a bridge window using release_child_resources().
+Releasing children does not differentiate between PCI resources and
+other resources, such as regions requested by a driver, so resources
+that are in use can be ripped out. Unlike with pci_release_resource(),
+IORESOURCE_UNSET is not set for the released resources, and the resource
+core logs them only as "release child resource %pR", which gives no hint
+of the PCI device they belong to.
 
---8323328-1730058943-1796434143=:1171
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: QUOTED-PRINTABLE
+Add pci_release_resource_tree() that releases a PCI resource and,
+recursively, the resources of the devices on the subordinate bus that
+reside underneath it. The resources of the devices behind a transparent
+bridge may also reside directly in the window above the bridge. Walk the
+PCI hierarchy to find those resources and compare their number with the
+number of children in the resource tree. If anything else resides
+underneath, such as a region requested by a driver or the BARs of
+enabled VFs, fail without releasing anything. Also fail if any of the
+resources is IORESOURCE_PCI_FIXED, as it cannot follow the window should
+the window move. Hold resource_lock across the check and the release so
+that no resource can be requested in between.
 
-On Sat, 5 Dec 2026, sashiko-bot@kernel.org wrote:
+Update each released resource with pci_resource_post_release(), which
+also logs the release with the PCI device and the resource name.
 
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [Medium] PCI: unchecked pci_release_resource() failure in
->   __assign_resources_sorted()
-> - [Low] PCI: pci_release_resource() misreports -EINVAL as busy on parent
->   TOCTOU race
-> - [Low] PCI: missing Fixes trailer for pci_release_resource() bug fix
-> --
->=20
-> commit ed0359ff94feed20c50628f709669e28b10a5020
-> Author: Ilpo J=C3=A4rvinen <ilpo.jarvinen@linux.intel.com>
->=20
-> > PCI: Do not release resources with children in pci_release_resource()
-> >
-> > pci_release_resource() releases the resource using release_resource()
-> > which detaches the resource from the resource tree together with its
-> > descendants. The descendants remain attached to the released resource
-> > and keep their addresses. Once the resource is assigned elsewhere, the
-> > descendants may end up outside of their parent, corrupting the resource
-> > tree.
-> >
-> > None of the callers wants that. pbus_reassign_bridge_resources() only
-> > releases bridge windows that have no children. The BAR resize rollback
-> > releases the children before releasing the resource itself. The BARs
-> > released before BAR resize, however, are released even if they contain
-> > regions requested by a driver, and the resize may then move such a BAR
-> > from underneath those regions.
-> >
-> > Use release_leaf_resource() in pci_release_resource() to return -EBUSY
-> > if the resource has children. Remove a BAR that cannot be released from
-> > the saved resources so that the BAR resize rollback leaves it alone, an=
-d
-> > fail BAR resize if it is the resized BAR.
-> >
-> > pbus_reassign_bridge_resources() checks for children without holding
-> > resource_lock, so a child may still appear before the release. Remove
-> > such a bridge window from the saved resources too so that the rollback
-> > does not release the resources underneath it.
-> >
-> > As the release can now fail, log both outcomes.
-> >
-> > Signed-off-by: Ilpo J=C3=A4rvinen <ilpo.jarvinen@linux.intel.com>
->=20
-> [Severity: Low]
-> This looks like a bug fix for pci_release_resource() detaching resources
-> that still have children.  Should this include:
->=20
->   Fixes: 8bb705e3e79d ("PCI: Add pci_resize_resource() for resizing BARs"=
-)
->=20
-> [ ... ]
->=20
-> > diff --git a/drivers/pci/setup-res.c b/drivers/pci/setup-res.c
-> > index 376f09630a4ab..1317d645a178a 100644
-> > --- a/drivers/pci/setup-res.c
-> > +++ b/drivers/pci/setup-res.c
-> > @@ -472,11 +472,15 @@ int pci_release_resource(struct pci_dev *dev, int=
- resno)
-> >  =09if (!res->parent)
-> >  =09=09return 0;
-> > =20
-> > -=09pci_info(dev, "%s %pR: releasing\n", res_name, res);
-> > -
-> > -=09ret =3D release_resource(res);
-> > -=09if (ret)
-> > +=09ret =3D release_leaf_resource(res);
->=20
-> [Severity: Medium]
-> Now that pci_release_resource() can return -EBUSY, does
-> __assign_resources_sorted() need to handle a release failure too?
->=20
-> Its fallback path ignores the return value and leaves dev_res on head,
-> save_head, and realloc_head:
->=20
-> drivers/pci/setup-bus.c:__assign_resources_sorted() {
-> =09...
-> =09/* Release assigned resource */
-> =09list_for_each_entry(dev_res, head, list) {
-> =09=09res =3D dev_res->res;
-> =09=09dev =3D dev_res->dev;
->=20
-> =09=09pci_release_resource(dev, pci_resource_num(dev, res));
-> =09=09pci_dev_res_restore(dev_res);
-> =09}
-> =09...
-> }
->=20
-> Because pci_do_resource_release_and_resize() only holds a read lock on
-> pci_bus_sem, a concurrent bus rescan can insert a child into a newly
-> assigned bridge window before that fallback loop runs:
->=20
-> CPU0                                  CPU1
-> pci_do_resource_release_and_resize()
->   down_read(&pci_bus_sem)
->   ...
->   __assign_resources_sorted()
->     assign_requested_resources_sorted()
->       /* assigns bridge window res,
->        * another resource fails */
->                                       pci_rescan_bus()
->                                         pci_assign_unassigned_bus_resourc=
-es()
->                                           down_read(&pci_bus_sem)
->                                           ...
->                                           allocate_resource()
->                                             /* inserts child under res */
->     pci_release_resource(...)  <-- -EBUSY, ignored
->     pci_dev_res_restore(dev_res)  <-- WARN_ON_ONCE(resource_assigned(res)=
-)
->     assign_requested_resources_sorted()
->       pci_assign_resource(...)  <-- sets IORESOURCE_UNSET on live res
->=20
-> When release fails, res stays in the resource tree and hits
-> WARN_ON_ONCE(resource_assigned(res)) in pci_dev_res_restore().  The retry
-> then calls pci_assign_resource(), which sets IORESOURCE_UNSET before
-> reallocate_resource() fails with -EBUSY, leaving the live window marked
-> IORESOURCE_UNSET.
->=20
-> If a firmware address is available, pci_revert_fw_address() can also muta=
-te
-> res->start and res->end without resource_lock while res is still linked i=
-n
-> the tree.  Removing dev_res from head, save_head, and realloc_head when
-> pci_release_resource() fails would avoid this.
->=20
-> > +=09if (ret) {
-> > +=09=09pci_info(dev, "%s %pR: can't release; contains resources in use\=
-n",
-> > +=09=09=09 res_name, res);
-> >  =09=09return ret;
-> > +=09}
->=20
-> [Severity: Low]
-> Should this distinguish -EINVAL from -EBUSY?
->=20
-> res->parent is checked without resource_lock, so if res is detached befor=
-e
-> release_leaf_resource() acquires the lock, __release_resource() returns
-> -EINVAL instead of -EBUSY.  pci_release_resource() then logs that res
-> contains resources in use and returns -EINVAL rather than 0, causing
-> pci_do_resource_release_and_resize() to drop it from saved and abort the
-> resize if it is the resized BAR.
+Use pci_release_resource_tree() in pci_bridge_release_resources() and in
+the BAR resize rollback. All saved resources were released once before
+the BAR resize, so releasing them in the rollback is not expected to
+fail. Warn and skip restoring a resource if it does.
 
-Neither of the problems is in the scope for this series, see the cover=20
-letter for details (which sashiko clearly failed to do :-( ).
+Fixes: 5009b46025ac ("PCI: add pci_bridge_release_resources and pci_bus_release_bridge_resources")
+Link: https://lore.kernel.org/linux-pci/20260727193714.598562-1-anthony.pighin@nokia.com/
+Reported-by: Anthony Pighin <anthony.pighin@nokia.com>
+Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+---
+ drivers/pci/pci.h       |   1 +
+ drivers/pci/setup-bus.c |  12 ++---
+ drivers/pci/setup-res.c | 107 ++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 114 insertions(+), 6 deletions(-)
 
---=20
- i.
+diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
+index 9d0cbe6c8991..09457fc8e11d 100644
+--- a/drivers/pci/pci.h
++++ b/drivers/pci/pci.h
+@@ -604,6 +604,7 @@ struct resource *pbus_select_window(struct pci_bus *bus,
+ 				    const struct resource *res);
+ void pci_reassigndev_resource_alignment(struct pci_dev *dev);
+ void pci_disable_bridge_window(struct pci_dev *dev);
++int pci_release_resource_tree(struct pci_dev *dev, int resno);
+ struct pci_bus *pci_bus_get(struct pci_bus *bus);
+ void pci_bus_put(struct pci_bus *bus);
+ 
+diff --git a/drivers/pci/setup-bus.c b/drivers/pci/setup-bus.c
+index 033f5fab7cc0..e14066c6aa8d 100644
+--- a/drivers/pci/setup-bus.c
++++ b/drivers/pci/setup-bus.c
+@@ -1666,10 +1666,7 @@ static void pci_bridge_release_resources(struct pci_bus *bus,
+ 
+ 	idx = pci_resource_num(dev, b_win);
+ 
+-	/* If there are children, release them all */
+-	release_child_resources(b_win);
+-
+-	ret = pci_release_resource(dev, idx);
++	ret = pci_release_resource_tree(dev, idx);
+ 	if (ret)
+ 		return;
+ 
+@@ -2472,8 +2469,7 @@ int pci_do_resource_release_and_resize(struct pci_dev *pdev, int resno, int size
+ 		if (!resource_assigned(res))
+ 			continue;
+ 
+-		release_child_resources(res);
+-		pci_release_resource(dev, i);
++		pci_release_resource_tree(dev, i);
+ 	}
+ 
+ 	/* Restore parents before their children */
+@@ -2483,6 +2479,10 @@ int pci_do_resource_release_and_resize(struct pci_dev *pdev, int resno, int size
+ 
+ 		i = pci_resource_num(dev, res);
+ 
++		/* All saved resources were released once before the resize */
++		if (WARN_ON_ONCE(resource_assigned(res)))
++			continue;
++
+ 		pci_dev_res_restore(dev_res);
+ 
+ 		if (pci_claim_resource(dev, i))
+diff --git a/drivers/pci/setup-res.c b/drivers/pci/setup-res.c
+index 82efd4a76c15..848d05fbe76f 100644
+--- a/drivers/pci/setup-res.c
++++ b/drivers/pci/setup-res.c
+@@ -502,6 +502,113 @@ int pci_release_resource(struct pci_dev *dev, int resno)
+ }
+ EXPORT_SYMBOL(pci_release_resource);
+ 
++/*
++ * Check whether @res of @dev can be released together with everything
++ * underneath it. Directly underneath @res, only resources of the devices
++ * on the subordinate bus of @dev, or behind transparent bridges on it, are
++ * allowed, and the same applies to each of them in turn. Anything else,
++ * such as a region requested by a driver or the BARs of enabled VFs, pins
++ * @res in place. So does an IORESOURCE_PCI_FIXED resource anywhere in the
++ * tree.
++ */
++static bool pci_can_release_resource_tree(struct pci_dev *dev,
++					  struct resource *res)
++{
++	unsigned int children = 0, pci_children = 0;
++	struct pci_bus *bus = dev->subordinate;
++	struct pci_dev *child;
++	struct resource *r;
++
++	lockdep_assert_held_write(&resource_lock);
++
++	if (res->flags & IORESOURCE_PCI_FIXED) {
++		int resno = pci_resource_num(dev, res);
++		const char *res_name = pci_resource_name(dev, resno);
++
++		pci_info(dev, "%s %pR: can't release; fixed resource\n",
++			 res_name, res);
++		return false;
++	}
++
++	resource_tree_for_each(res, r, true)
++		children++;
++
++	if (!children)
++		return true;
++
++	if (bus) {
++		pci_bus_for_each_window_resource(bus, res, child, r) {
++			pci_children++;
++			if (!pci_can_release_resource_tree(child, r))
++				return false;
++		}
++	}
++
++	if (children != pci_children) {
++		int resno = pci_resource_num(dev, res);
++		const char *res_name = pci_resource_name(dev, resno);
++
++		pci_info(dev, "%s %pR: can't release; contains resources in use\n",
++			 res_name, res);
++		return false;
++	}
++
++	return true;
++}
++
++static void __pci_release_resource_tree(struct pci_dev *dev,
++					struct resource *res)
++{
++	int resno = pci_resource_num(dev, res);
++	struct pci_bus *bus = dev->subordinate;
++	struct pci_dev *child;
++	struct resource *r;
++
++	lockdep_assert_held_write(&resource_lock);
++
++	if (bus) {
++		pci_bus_for_each_window_resource(bus, res, child, r)
++			__pci_release_resource_tree(child, r);
++	}
++
++	if (release_resource_locked(res)) {
++		const char *res_name = pci_resource_name(dev, resno);
++
++		pci_dbg(dev, "%s %pR: can't release\n", res_name, res);
++		return;
++	}
++
++	pci_resource_post_release(dev, resno);
++}
++
++/**
++ * pci_release_resource_tree - Release a PCI resource and its PCI descendants
++ * @dev: PCI device
++ * @resno: Resource number
++ *
++ * Release @resno of @dev and, recursively, the resources of the devices
++ * on the subordinate bus underneath it, including those behind transparent
++ * bridges. If anything else resides underneath, nothing is released.
++ *
++ * Return: 0 on success, or -EBUSY if @resno could not be released.
++ */
++int pci_release_resource_tree(struct pci_dev *dev, int resno)
++{
++	struct resource *res = pci_resource_n(dev, resno);
++
++	guard(write_lock)(&resource_lock);
++
++	if (!resource_assigned(res))
++		return 0;
++
++	if (!pci_can_release_resource_tree(dev, res))
++		return -EBUSY;
++
++	__pci_release_resource_tree(dev, res);
++
++	return 0;
++}
++
+ int pci_enable_resources(struct pci_dev *dev, int mask)
+ {
+ 	u16 cmd, old_cmd;
+-- 
+2.47.3
 
---8323328-1730058943-1796434143=:1171--
