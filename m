@@ -2,73 +2,86 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56258606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8F19606A31D
 	for <amd-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 04:11:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Sn3jziUd
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wpLOKeed
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1FA6610E39A;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4AD7510E73C;
 	Mon,  7 Dec 2026 04:11:44 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0E25111321C;
- Sat,  5 Dec 2026 00:43:27 +0000 (UTC)
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com
+ [74.125.82.182])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 029DB10E0E8
+ for <amd-gfx@lists.freedesktop.org>; Sat,  5 Dec 2026 02:56:08 +0000 (UTC)
+Received: by mail-dy1-f182.google.com with SMTP id
+ 5a478bee46e88-386bd881d39so2799041eec.1
+ for <amd-gfx@lists.freedesktop.org>; Fri, 04 Dec 2026 18:56:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796431408; x=1827967408;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=7X08e8rxLweKGkJUnyax3XnHhNSB/7+MKfx4dVZVasQ=;
- b=Sn3jziUdabv0oI3/5fTQOJXWHIjawqPdK6JvlI1gAwRpyobJliYHU9bR
- MbB2PACahSqmQvqXZ9nHWSzSwfge3J2tN35I3CFrmcKvG55b1uU20fapH
- X2hdGh35wqXvbKg9vuGJd8Yy39tRhHVFpZFnFwq/anVLTH7h2L6j2Xb2s
- BRQCAxrzNHU2or2A9RXWD0Kv8Kx12gvKeJ/sJPGMOdaIEXY+0T+G9F3kL
- Naj4k6rNRb6C5mWyIzb4z1DCfezd7bfskQo+6hK6e9WmXrQJDyejbR/my
- Iy3qMJiMKRTwxdC9X6XSD5XE33Seo7z5kEpV7IqT8yM++UWD6/RLU+vG7 A==;
-X-CSE-ConnectionGUID: ANVYlBUjSZuFOcAnRdNmEQ==
-X-CSE-MsgGUID: ftQ7mKvKTzeg+//vshTjsA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5429786"
-X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="5429786"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
- by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 04 Dec 2026 16:43:27 -0800
-X-CSE-ConnectionGUID: AeX0MefqRwCdtOkSN9phzg==
-X-CSE-MsgGUID: h7amp8DrSIKytkhJ3TAv+A==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="14102059"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost)
- ([10.245.245.47])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 04 Dec 2026 16:43:20 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-To: Bjorn Helgaas <bhelgaas@google.com>,
- Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>,
- Rob Herring <robh@kernel.org>,
- =?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kw@linux.com>,
- Alex Deucher <alexander.deucher@amd.com>,
- =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
- Jani Nikula <jani.nikula@linux.intel.com>,
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>,
- Tvrtko Ursulin <tursulin@ursulin.net>,
- Matthew Brost <matthew.brost@intel.com>,
+ d=gmail.com; s=20260707; t=1796439367; x=1797044167; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=XFa8mHNfW/QU+OXdsvpqpMN2uZJ9/uvyQYKJ0oHwajU=;
+ b=wpLOKeedpFQzo6Yn5xqzN9Kv5pHrUiC63voQXsYTT7WJXKTRsOVCPMDVsfOhxWPyWh
+ yrnDLw6/V/wIrw9gGrQwl/hEV5GG/B5+2m+PBW9E89EmwujtXVsJepc5cQr1yGlrBFe5
+ 1qij2EiZye9EEGY/cZKdTn/e1s8wHj3XWw62chcIyiSMb7aA/1zJh81gtzSSNBx9hOMl
+ yNi7PfCYw5tSOslC/sRJnfengZd9i8Pm2Rgu9M0hERTHOPTf5oxgm7EXfWLEn9U9hBZ5
+ AFQjprsN88hfQRxyGWfYQzUXghvuxI6eFeXaH6swTGYFD3FG9wZYqvC4l9cDj0hUVxol
+ 8AXw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796439367; x=1797044167;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=XFa8mHNfW/QU+OXdsvpqpMN2uZJ9/uvyQYKJ0oHwajU=;
+ b=TUq4/TSyDTcjmwFTVtEav+WSob4l0KaT/rLjlbKxSGQzsyz3SJbt0EbVcPD3QeGUdh
+ xy6axILNOiJZ48LIHfDlz4Pt49l5nk6DC2+CCLSK4lsndIGHJ4GpF+mLHjhEqSJ+KKGw
+ iBeWUcsa2vqCusZq49aU9DiitkxINcvYaH1/9Hcjea7am/fQNkmXolQvwozb7TtfZJup
+ Mjg2EagidHMDq+clhlQasSeUTvR+egW/eGJsVW/N+vu+zC4Hi+VIdyRr+mqo4HXAzu/m
+ ILGsLGSebOckODYWN5kEyZ+nOCknXuQBSLEiRId0YsMhgf3BbxgzU5K1lQUbb5HZmr6c
+ ON6w==
+X-Forwarded-Encrypted: i=1;
+ AL+hErEkYVxW3GfaMkN+2EUW/BM94eZNxpXFiPCD5ccwfBQexPoiSp5kWE3TF0FSlzFwKYyrrxLzmCcz@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z/UZkIi+dI9JFO6OEwZ7t+lkmVoXXz4jB4J6BvSwnO1LkRsovC8
+ RJk4iCaoU3lML0xqka2J+t4KUABfJdo74DCXMYxsPqk7zJj2x9ABWHhPosfQZvU5Hi+F
+X-Gm-Gg: AZFdTZee3ZuCqihfB51TIV6KRy/RF+HSaew3J08oIXZf+/Wa4jpU7MyLHh66w1f5RyT
+ xi8rW4kbXMlzKB+XmJ8DrSWjMXW13DKbm2CZDm3ihi87YWo/ikKi12E5yWvMHDIUB8vdrq/svhL
+ gy/Uq84UcFCurP3hrM5AeITbHxliQEk5lGOJHrt3t0wh4niK0OkZ36Skg3xEMd4tEN4OnS6V6T3
+ mXJx7IvOh9Qo1baPPZ3H6NIf7lirGNAyP2M9lsHFBbutQppW4q644eXCMGddRevix/Qhbl/gm9I
+ xShzOXVjnNiYuLl/mbyN0PhHDCaGXZRyGdStX+XNt7zDjq9pazEalB1H6gYsnQIERlbup1HPvrX
+ CASP+n0PSEYyWTRMCJvBzBOwP/38z3d/ub1aTsxoyRHs55YbNVpgZpaHcpufPln5QjOi4uCTP/v
+ g+TT5GcAIPg3jQlJ10w6pxgpgu45y/2iPx2qOYfjaodAeApzM+idY6unhUTHhLD7dJdhEy03T++
+ /0/p28djWeLXxiwjsmYqcex7+EbiCUP9FV7BtJ/qDYuFZduCRtj/d1DD6eK3nnrtzBGARAz5gPd
+ 2R9Et/OBXaWntILJpTTGyyhAs4fSIzfoNDbXlh1+Mou3hVsLszbsWmbXZAWWWUrvKQug
+X-Received: by 2002:a05:693c:820a:b0:387:48ee:da5 with SMTP id
+ 5a478bee46e88-38752173a51mr4152791eec.34.1796439367186; 
+ Fri, 04 Dec 2026 18:56:07 -0800 (PST)
+Received: from cachyos-x8664 ([179.182.114.114])
+ by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-3875218bd23sm13276390eec.8.2026.12.04.18.56.03
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 04 Dec 2026 18:56:06 -0800 (PST)
+From: Rogerio Lucas <rogeriolucas@gmail.com>
+To: Natalie Vock <nat@pixelcluster.dev>,
+ Arun Pravin <arunpravin.paneerselvam@amd.com>,
+ Christian Koenig <christian.koenig@amd.com>,
+ Matthew Brost <matthew.brost@intel.com>
+Cc: Rogerio Lucas <rogeriolucas@gmail.com>, Huang Rui <ray.huang@amd.com>,
+ Matthew Auld <matthew.auld@intel.com>,
  =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
- =?UTF-8?q?Micha=C5=82=20Winiarski?= <michal.winiarski@intel.com>,
- =?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
- intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- Anthony Pighin <anthony.pighin@nokia.com>, linux-pci@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Cc: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Subject: [PATCH v2 15/16] PCI: Keep the range of fixed resources when
- releasing them
-Date: Sat,  5 Dec 2026 02:39:50 +0200
-Message-ID: <20261205003957.3304-16-ilpo.jarvinen@linux.intel.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261205003957.3304-1-ilpo.jarvinen@linux.intel.com>
-References: <20261205003957.3304-1-ilpo.jarvinen@linux.intel.com>
+ Alex Deucher <alexander.deucher@amd.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, dri-devel@lists.freedesktop.org,
+ amd-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
+ regressions@lists.linux.dev, stable@vger.kernel.org
+Subject: [PATCH] Revert "drm/ttm/pool: Try harder for beneficial orders"
+Date: Fri,  4 Dec 2026 23:44:57 -0300
+Message-ID: <20261205024457.1581691-2-rogeriolucas@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261205024457.1581691-1-rogeriolucas@gmail.com>
+References: <20261205024457.1581691-1-rogeriolucas@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -84,45 +97,68 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-pci_resource_post_release() resets the start of a released resource to 0
-and marks it IORESOURCE_UNSET. For an IORESOURCE_PCI_FIXED resource,
-this discards the fixed range, whereas the rest of the resource fitting
-and assignment code never changes the range of a fixed resource.
+This reverts commit dd8dde5745eaf7509d5565d539d0c0bf4148bfe7.
 
-None of the callers of pci_release_resource() releases a fixed resource
-in practice, but for consistency, return early from
-pci_resource_post_release() for fixed resources to keep their range and
-flags. The resource is already detached from the resource tree, so
-pdev_assign_fixed_resources() can claim it again.
+With __GFP_RETRY_MAYFAIL instead of __GFP_NORETRY, an allocation at the
+beneficial order no longer fails fast when compaction cannot form a
+block. It enters direct reclaim and the reclaim/compaction retry loops,
+for every chunk of every new BO.
 
-Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+amdgpu sets the beneficial order to 2 MiB, and on APUs most BOs are
+system memory. On a Radeon 610M with fragmented memory, the compositor
+enters direct reclaim at order 9 from amdgpu_gem_create_ioctl(), and the
+cursor and window switching stall. Seen on distribution kernels, with
+kwin_wayland and plasmashell on 7.3-rc4 and with gnome-shell on 7.3.5:
+87 direct reclaims in 15 s, all order 9 with gfp_flags 0x386dc2, the
+gnome-shell cgroup spending up to 514 ms of each second stalled on
+memory with its main thread running in reclaim and compaction rather
+than blocked.
+
+With one page pinned per pageblock on 7.3-rc6, 64 order-9 allocations
+with the TTM flags took 12 ms at the median and up to 321 ms with this
+commit, against 0.1 ms without it. Each run reclaimed about 280 MiB
+directly, pushed about 0.4 GiB to swap, and the retries got one 2 MiB
+page in 128 attempts.
+
+Fixes: dd8dde5745ea ("drm/ttm/pool: Try harder for beneficial orders")
+Cc: stable@vger.kernel.org # v7.3+
+Cc: Matthew Brost <matthew.brost@intel.com>
+Cc: Christian Koenig <christian.koenig@amd.com>
+Cc: Huang Rui <ray.huang@amd.com>
+Cc: Matthew Auld <matthew.auld@intel.com>
+Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+Cc: Alex Deucher <alexander.deucher@amd.com>
+Cc: dri-devel@lists.freedesktop.org
+Cc: amd-gfx@lists.freedesktop.org
+Signed-off-by: Rogerio Lucas <rogeriolucas@gmail.com>
 ---
- drivers/pci/setup-res.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/gpu/drm/ttm/ttm_pool.c | 5 -----
+ 1 file changed, 5 deletions(-)
 
-diff --git a/drivers/pci/setup-res.c b/drivers/pci/setup-res.c
-index a56e0cc3db58..82efd4a76c15 100644
---- a/drivers/pci/setup-res.c
-+++ b/drivers/pci/setup-res.c
-@@ -471,6 +471,10 @@ static void pci_resource_post_release(struct pci_dev *dev, int resno)
+diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_pool.c
+index 1bf37023..48a7d5b6 100644
+--- a/drivers/gpu/drm/ttm/ttm_pool.c
++++ b/drivers/gpu/drm/ttm/ttm_pool.c
+@@ -183,11 +183,6 @@ static struct page *ttm_pool_alloc_page(struct ttm_pool *pool, gfp_t gfp_flags,
+ 	if (order && beneficial_order && order != beneficial_order)
+ 		gfp_flags &= ~__GFP_RECLAIM;
  
- 	pci_info(dev, "%s %pR: released\n", res_name, res);
- 
-+	/* Keep the range so that the fixed resource can be claimed again */
-+	if (res->flags & IORESOURCE_PCI_FIXED)
-+		return;
-+
- 	res->end = resource_size(res) - 1;
- 	res->start = 0;
- 	res->flags |= IORESOURCE_UNSET;
+-	if (beneficial_order && order == beneficial_order) {
+-		gfp_flags &= ~__GFP_NORETRY;
+-		gfp_flags |= __GFP_RETRY_MAYFAIL;
+-	}
+-
+ 	if (!ttm_pool_uses_dma_alloc(pool)) {
+ 		p = alloc_pages_node(pool->nid, gfp_flags, order);
+ 		if (p) {
 -- 
-2.47.3
+2.56.1
 
