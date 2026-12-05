@@ -2,70 +2,76 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AE4B606A31D
-	for <amd-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 04:11:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7FCB606A31D
+	for <amd-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 04:11:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lr9YDE7y
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bVJLJ+5m
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2628110E010;
-	Mon,  7 Dec 2026 04:11:43 +0000 (UTC)
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com
- [74.125.82.199])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 91B4D10E942
- for <amd-gfx@lists.freedesktop.org>; Sun,  6 Dec 2026 17:22:48 +0000 (UTC)
-Received: by mail-dy1-f199.google.com with SMTP id
- 5a478bee46e88-383ec96a7deso4450587eec.1
- for <amd-gfx@lists.freedesktop.org>; Sun, 06 Dec 2026 09:22:48 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 17B8710E372;
+	Mon,  7 Dec 2026 04:11:44 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2919A113214;
+ Sat,  5 Dec 2026 00:42:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1796577768; x=1797182568;
- darn=lists.freedesktop.org; 
- h=content-type:cc:to:from:subject:message-id:mime-version:date:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=oem0LlmFCwFwJ+En3V4N1TW8PkDSpbVu2im9JcNVfys=;
- b=lr9YDE7yF/zGk2sG/tSjOLDahzK58EEHnpsdc0XdzYUGvqb3yGbu7EHc86IYDeNsdg
- sYcUdxXZSlde5sulvKtb0NTIyU9lqIKuMRbuHFApRotvlc1QlSD5HQoG92qUikkzoGUw
- 55zR+wbTK8txwbFPB0yl3pSrJRjJassCV9c7Y7GSvDFpoX9FxPMKTKmXLINlMscDXg1W
- yK/vZW05+6TaaxrSt/S1ECEQX2XNJ0sz2U9ZGZ7N8GuVD5ZYB89wnuqS1O5UALkShibD
- BRDmYDy2TYwsTEokMM44J7z1dKL2KPQOBnZRaNbgCVh/Vntz8LWNSnvD1FdrxJvuv9UW
- S+FA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796577768; x=1797182568;
- h=content-type:cc:to:from:subject:message-id:mime-version:date
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=oem0LlmFCwFwJ+En3V4N1TW8PkDSpbVu2im9JcNVfys=;
- b=lH1O/0Weia90Lao9YsFtzDgz6QmQjLWsu+sK2HuoJLO4t0zfEq7Yj7gh2jrvoDrt3z
- eCO4Vf6WQMX2Q2fqdQnUK+LfKxSNHANhJyMaPaQkIbQtrmyMkF4jzgBVR1+ynA6c1npg
- 3XTfhNrbzDmJmn1AszH3DGAh6xNDDaqI1oG44g0oJ9FoY/joVwjBrEowWQLISPcpn+fB
- J2LrPtEoZUEo8wQnkwfLGk0RQPHO6xXOCLxgB6IfDZYpS7a+dGWMJ2wFoxFb7ENloPNN
- s095RNf8lrZ5xsNxgQyWRerzejgkqSl2u4DKSm3JA6spgB2nca/8xZIVc0OEENZB7sb2
- ipZw==
-X-Forwarded-Encrypted: i=1;
- AL+hErHw8ptisy33ESrjPS+D4DThldAt3zq6FjfR7QWVBHN3GNBwe+wWrx74GbqJkRvjzZgZd66oaYhJ@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uGuxu9vWkOUQMS37LOhuMUulTiatKySGAFzvEXVQxl8Qhg0Q/6i
- H3vGhXr2WqKTPds3xZYu1EfEQxL55/jef18GzhOit4sxSjrJb5x/PUgxBQ+XhXKrbqNgKVuM8JS
- +PqFArR+Alg==
-X-Received: from dycaq2.prod.google.com ([2002:a05:7301:7e02:b0:386:ca3f:244f])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:7301:106:b0:384:d59d:199c
- with SMTP id 5a478bee46e88-38751fc30d4mr8381605eec.1.1796577767524; Sun, 06
- Dec 2026 09:22:47 -0800 (PST)
-Date: Sun,  6 Dec 2026 09:22:40 -0800
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796431356; x=1827967356;
+ h=from:to:cc:subject:date:message-id:in-reply-to:
+ references:mime-version:content-transfer-encoding;
+ bh=lUwilEyetG9Pq4P2PV4gaMsPJW3hxRGti8YHb6TEk4A=;
+ b=bVJLJ+5mYonjCZqY52SeP39CvLcVBpT4IzNcwLZmvBYIOnM+WJOGDstF
+ j42n12hYWqDeX2zvpRUlfg22BzqqxRkbV1jAOF7crrE44oJB5NSQgsGbv
+ lLbklJkiyzHZiNP6qokAz+BMtzWIy6Nwk5LyR6WOF/pESxlDEliWIrM5y
+ pd1qm3OuVF9CN2xKTZBGKsc8StFPTFRw1wEe+lEqSvU7hFHWgN4sBb8TB
+ gQZ6FwEh9L2JQ8p0GHpKVZZ5EH3PCvSZ1I7D/OJocRsHTpVD7oFXi7KnO
+ 9UabHi99HWccecyqxtw8pplLnBwBNtBzds0ffiKFX8TYHLee50l/d2cHw g==;
+X-CSE-ConnectionGUID: +AeGFstwTmirG6K9GkT2SQ==
+X-CSE-MsgGUID: FjUwu4UnRN6qzeSmBLfwqg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5308104"
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="5308104"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+ by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 04 Dec 2026 16:42:35 -0800
+X-CSE-ConnectionGUID: FVEAKhEETROvzyftwGf5Mg==
+X-CSE-MsgGUID: 1GEbVoMuRVm1zGFREXd4/A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="14412269"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost)
+ ([10.245.245.47])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 04 Dec 2026 16:42:28 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+To: Bjorn Helgaas <bhelgaas@google.com>,
+ Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>,
+ Rob Herring <robh@kernel.org>,
+ =?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kw@linux.com>,
+ Alex Deucher <alexander.deucher@amd.com>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+ Jani Nikula <jani.nikula@linux.intel.com>,
+ Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+ Rodrigo Vivi <rodrigo.vivi@intel.com>,
+ Tvrtko Ursulin <tursulin@ursulin.net>,
+ Matthew Brost <matthew.brost@intel.com>,
+ =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+ =?UTF-8?q?Micha=C5=82=20Winiarski?= <michal.winiarski@intel.com>,
+ =?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
+ intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
+ Anthony Pighin <anthony.pighin@nokia.com>, linux-kernel@vger.kernel.org
+Cc: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Subject: [PATCH v2 11/16] resource: Make resource_lock and resource tree
+ traversal available
+Date: Sat,  5 Dec 2026 02:39:46 +0200
+Message-ID: <20261205003957.3304-12-ilpo.jarvinen@linux.intel.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261205003957.3304-1-ilpo.jarvinen@linux.intel.com>
+References: <20261205003957.3304-1-ilpo.jarvinen@linux.intel.com>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261206172242.3911853-1-irogers@google.com>
-Subject: [PATCH 0/2] drm/amdgpu: Wait for xcp and ualink sysfs kobject release
- on teardown
-From: Ian Rogers <irogers@google.com>
-To: Alex Deucher <alexander.deucher@amd.com>, 
- "=?UTF-8?q?Christian=20K=C3=B6nig?=" <christian.koenig@amd.com>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: Danilo Krummrich <dakr@kernel.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Mon, 07 Dec 2026 04:11:42 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -77,64 +83,115 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-21.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Following the Linux Plumbers Conference discussion [1], commit
-b8a53320a885 ("Compiler Attributes: Add __must_init macro") and commit
-45eeed1f8094 ("kobject: Require explicit initialization of struct
-kobj_type::release") have been queued in driver-core-next for v7.5-rc1.
-Commit 45eeed1f8094 marked three amdgpu kobj_types (xcp_cfg_res_sysfs_ktype,
-xcp_sysfs_ktype, and ualink_xcp_info_ktype) with FIXME comments because
-their enclosing structures (struct amdgpu_xcp_cfg and adev->xcp_mgr) can
-be freed before final kobject cleanup finishes (for example under
-CONFIG_DEBUG_KOBJECT_RELEASE=y).
+Code that needs to look at the resource tree to decide whether it can
+release a resource together with the resources underneath it has to
+traverse the tree, and both the check and the release must be done
+under resource_lock so that no resource gets added in between.
 
-This two-patch series resolves those FIXME sites:
-  1. amdgpu_xcp: add completion-based release callbacks for
-     xcp_cfg_res_sysfs_ktype and xcp_sysfs_ktype, wait on teardown and
-     error unwind, and key amdgpu_xcp_sysfs_entries_fini() off
-     xcp->kobj.state_in_sysfs rather than xcp->valid.
-  2. amdgpu_ualink: add a completion-based release callback for
-     ualink_xcp_info_ktype and wait in amdgpu_ualink_xcp_sysfs_remove()
-     and the amdgpu_ualink_xcp_sysfs_add() error path.
+Make resource_lock and resource_tree_next() available through ioport.h
+and move resource_tree_for_each() there. As resource_tree_next() is now
+public, assert that resource_lock is held.
 
-[1] https://lpc.events/event/20/contributions/2392/
+Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+---
+ include/linux/ioport.h | 21 +++++++++++++++++++++
+ kernel/resource.c      | 21 +++++++--------------
+ 2 files changed, 28 insertions(+), 14 deletions(-)
 
-Routing note: Based on driver-core-next (commit 45eeed1f8094). Please
-let us know whether you prefer to Ack these for driver-core-next ahead
-of v7.5-rc1 or take them via drm-next after v7.5-rc1.
-
-Tooling note: An AI coding assistant helped audit teardown/error paths
-and locking, verify Fixes commits, and draft the changelogs. Both files
-were build-tested as part of amdgpu with LLVM=1 (x86_64 allmodconfig)
-and checked with scripts/checkpatch.pl --strict; not runtime-tested on
-hardware.
-
-Ian Rogers (2):
-  drm/amdgpu: Wait for xcp sysfs kobject release on fini
-  drm/amdgpu: Wait for ualink xcp sysfs kobject release on remove
-
- drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c | 29 ++++++-----
- drivers/gpu/drm/amd/amdgpu/amdgpu_xcp.c    | 57 +++++++++++++---------
- drivers/gpu/drm/amd/amdgpu/amdgpu_xcp.h    |  4 ++
- 3 files changed, 57 insertions(+), 33 deletions(-)
-
-
-base-commit: f62fba71a846ebe59423bfd057af023b418935a0
-prerequisite-patch-id: 0c92fd08a2376cb98bfbdcef5ba7bcb32075d477
-prerequisite-patch-id: 1e2cd2b77bef1c236921c67ffb4806ee7cded3b1
-prerequisite-patch-id: 88457d4b66de450f7202f3723fd8a53cf0b82f4e
-prerequisite-patch-id: dd14276baa6d3a7d32438adbcf5c4e4b750911c6
-prerequisite-patch-id: a49888d5ad816edb2081746af3e4fdaa642f819f
-prerequisite-patch-id: e3f207b10ba4584add241557597d6105c6c851a6
-prerequisite-patch-id: f1720b5d072379ec2605eefbb78ff28e20e3ad72
-prerequisite-patch-id: a5fd6ea78746efaaf98efcddf7af7d3d0a3ed90e
+diff --git a/include/linux/ioport.h b/include/linux/ioport.h
+index f38800fb957d..830d621907b7 100644
+--- a/include/linux/ioport.h
++++ b/include/linux/ioport.h
+@@ -14,6 +14,7 @@
+ #include <linux/bits.h>
+ #include <linux/compiler.h>
+ #include <linux/minmax.h>
++#include <linux/spinlock_types.h>
+ #include <linux/types.h>
+ /*
+  * Resources are tree-like, allowing
+@@ -241,6 +242,26 @@ extern struct resource ioport_resource;
+ extern struct resource iomem_resource;
+ extern struct resource soft_reserve_resource;
+ 
++/* Protects all resource trees */
++extern rwlock_t resource_lock;
++
++struct resource *resource_tree_next(struct resource *p, bool skip_children,
++				    struct resource *subtree_root);
++
++/*
++ * Traverse the resource subtree under @_root in pre-order, excluding
++ * @_root itself. With @_skip_children, only the children of @_root are
++ * traversed.
++ *
++ * Context: Caller must hold resource_lock.
++ *
++ * NOTE: '__p' is introduced to avoid shadowing '_p' outside of loop.
++ * And it is referenced to avoid unused variable warning.
++ */
++#define resource_tree_for_each(_root, _p, _skip_children)			\
++	for (typeof(_root) __root = (_root), __p = _p = __root->child;	\
++	     __p && _p; _p = resource_tree_next(_p, _skip_children, __root))
++
+ extern struct resource *request_resource_conflict(struct resource *root, struct resource *new);
+ extern int request_resource(struct resource *root, struct resource *new);
+ extern int release_resource(struct resource *new);
+diff --git a/kernel/resource.c b/kernel/resource.c
+index fff69b044a6d..5e3853610b58 100644
+--- a/kernel/resource.c
++++ b/kernel/resource.c
+@@ -58,17 +58,21 @@ struct resource soft_reserve_resource = {
+ 	.flags	= IORESOURCE_MEM,
+ };
+ 
+-static DEFINE_RWLOCK(resource_lock);
++DEFINE_RWLOCK(resource_lock);
+ 
+ /*
+  * Return the next node of @p in pre-order tree traversal.  If
+  * @skip_children is true, skip the descendant nodes of @p in
+  * traversal.  If @p is a descendant of @subtree_root, only traverse
+  * the subtree under @subtree_root.
++ *
++ * Context: Caller must hold resource_lock.
+  */
+-static struct resource *resource_tree_next(struct resource *p, bool skip_children,
+-					   struct resource *subtree_root)
++struct resource *resource_tree_next(struct resource *p, bool skip_children,
++				    struct resource *subtree_root)
+ {
++	lockdep_assert_held(&resource_lock);
++
+ 	if (!skip_children && p->child)
+ 		return p->child;
+ 	while (!p->sibling && p->parent) {
+@@ -79,17 +83,6 @@ static struct resource *resource_tree_next(struct resource *p, bool skip_childre
+ 	return p->sibling;
+ }
+ 
+-/*
+- * Traverse the resource subtree under @_root in pre-order, excluding
+- * @_root itself.
+- *
+- * NOTE: '__p' is introduced to avoid shadowing '_p' outside of loop.
+- * And it is referenced to avoid unused variable warning.
+- */
+-#define resource_tree_for_each(_root, _p, _skip_children)			\
+-	for (typeof(_root) __root = (_root), __p = _p = __root->child;	\
+-	     __p && _p; _p = resource_tree_next(_p, _skip_children, __root))
+-
+ #ifdef CONFIG_PROC_FS
+ 
+ enum { MAX_IORES_LEVEL = 8 };
 -- 
-2.56.1.915.g69d5ec7298-goog
+2.47.3
 
