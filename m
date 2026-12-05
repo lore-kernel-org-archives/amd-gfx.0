@@ -2,45 +2,78 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB692606A322
-	for <amd-gfx@archiver.kernel.org>; Sat,  5 Dec 2026 01:11:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46C14606A336
+	for <amd-gfx@archiver.kernel.org>; Sat,  5 Dec 2026 13:11:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RbBwXA0E
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bOikKlbj
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 089CD113235;
-	Sat,  5 Dec 2026 01:11:51 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E196710E067;
+	Sat,  5 Dec 2026 13:11:32 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2404110E567;
- Sat,  5 Dec 2026 01:11:44 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4855E10E067
+ for <amd-gfx@lists.freedesktop.org>; Sat,  5 Dec 2026 13:11:25 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 51750601C7;
- Sat,  5 Dec 2026 01:11:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C73BE1F0092B;
- Sat,  5 Dec 2026 01:11:42 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 335AF61124;
+ Sat,  5 Dec 2026 13:11:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 835891F00A07;
+ Sat,  5 Dec 2026 13:11:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796433103;
- bh=SH5WvpbUUp386vGbNjEbtJEGFALquH0tjzAzEuoyxiI=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=RbBwXA0EdG++JkwChFUEgax5ATPPW51xjmk7R5ErXawczHca5CAh0+ic+o6gWSuZ8
- XWQa05DnHKuZigzkJb2pADX+kk/q6lGeuc+xraySbTyD4xD2DQPiHYtaepCLPvWuhh
- E7AxA+lISwxw+bOVaQM4hqavQvc1Wj23lb9rD+D7gQw2fUVkOa0SJ6UmTiiFxz2us0
- sZyG6xHV6yikNtyT6vYyK4uWwuj0gCo8c0zW3g4+UriG6D/kWzNyuZPEeiIbRVqJJL
- znF4TToYhWeGnd1Xuc6DwG+FAPjzlsa4du3l4AUAYmW0G7pZs+JoAgJVpAwJdM9BYa
- TFrs3oetZ0A5A==
-Message-ID: <sashiko-outbox-250885@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 16/16] PCI: Release only PCI resources when releasing
- a resource tree
-To: =?utf-8?b?SWxwbyBKw6RydmluZW4=?= <ilpo.jarvinen@linux.intel.com>,
- dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
- intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- linux-pci@vger.kernel.org
-In-Reply-To: <20261205003957.3304-17-ilpo.jarvinen@linux.intel.com>
-References: <20261205003957.3304-1-ilpo.jarvinen@linux.intel.com>
- <20261205003957.3304-17-ilpo.jarvinen@linux.intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 01:11:42 +0000
+ s=k20260515; t=1796476283;
+ bh=nrOKAi54/rB0kWo/CSQ6sDGljXA3pjxbd3RlSonp8gI=;
+ h=Date:From:To:Cc:Subject;
+ b=bOikKlbjQF7PoDJLfszGz6VQNBgxzBNRAvMzZ894+6isbkOxiC0AGk6oI8eGLSFvy
+ rqaaF5sZzcuTMTLr8K6yaVg/cluD5UhN53IY6wMXj3kmSbl/Yvwm2y7Ekomw4ZOZKB
+ jkta8QnhFDOiq1g07ArN1aRrhO8ETkanIRcY3ndziV1P5utyv7rsOP9ZbpSvI1yapo
+ ehycbOEviAOx/XKXdnhna83odaQVgRdFBbfJWbmWNJeBYj4C0v2/7Qo+U9dMNL13nU
+ K4CSyZj0Hf5ygVMBYAoPtZAyVb1OXqRqrEXfeEynhoaB4mZjN6b8CQ3NiM1etJwO5a
+ K41O67GOtr1Fg==
+Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
+ by mailfauth.stl.internal (Postfix) with ESMTP id 0F7DF780043;
+ Sat,  5 Dec 2026 08:11:23 -0500 (EST)
+Received: from stl-imap-13 ([10.204.2.104])
+ by stl-compute-04.internal (MEProxy); Sat, 05 Dec 2026 08:11:23 -0500
+X-ME-Sender: <xms:eg0Ua93UMgWPFhDSjUd-QyccTnQ7zyq91ySAP1taJ5T50s-3tnUqag>
+ <xme:eg0Ua-4DLp_FgwLu_MCfEsP3ldPOeU5vP358DW31ON2mZ8U8ESe3B4PBaO4jzirWl
+ QKWq0LukeT3P6KLb0fj73jzITpi08xufe6pIy4EwArHC-V3yUmjCCAW>
+X-ME-Proxy-Cause: dmFkZTEmtzdTuURZ9uancifEIsG68ynPikjm1tBrk390ubDJpqat8Yi6k2j42oiIjoyr/5
+ BqhpyZywoGQcpWZcnahhvx1SWIISxuuDywQIh0Ql9/N/LVMclQMQYmkuqaUC0L5ZCUepcS
+ 54f2qH4Rh3vmvhPjMQR6626N766Cg0xLC9p9y8C+N9d5tlFFb9JGZnsvnImOyN0uA410e0
+ J6MOr9sQF6NRU1HP6GM5bipuknPl7DdbhKBZEe7uiNUynI99G3l3+RPQdz1a+SFVxqcqTe
+ yafz9eOpTdmn6sfd5w6geeBpdIf9qJlGz2D+ERxMPlThOy39OyWOHRO+MLoeKAbqDKiFNk
+ FDI0v0sAtLF/nL5IzbsQcGTWXorupzQjvolIya8SkirWj7jFmM+bw8fgja7oj6xvj8yYDv
+ Klz/OMFK0PJbIAqnr1ii7gZI5DvDQ9qhGipPd1m2oPHc3jQKQ5Bh9b8hyhckhRpRdJ6K6U
+ +BcH/va1uSrTQgGRJaQgYv4J4+7cAny7o2WTFKmTXp81c+s0Gq9ClACJFjU36ZNDenCFkR
+ kswHHab7hxmVVAO1Ete53krfEnrr4T2RU5iimMDx1rwsljZrNVBbSJDPmZr2BQzONEKNOk
+ QfHCRqQb/PCfFSJY617S15P68K2Fw3LI+FmzfF++6RKccPhn02/kRhYCuBkg
+X-ME-Proxy: <xmx:eg0UazCM7afeTSeMDLTmQjGI5-RdE5RLrQLgKcaWYywe-MnP_jqwhQ>
+ <xmx:eg0Ua6xRMWQB54jJ1tFVW9p5dgHZDXTFI4t018lAfHWIIY3f_nu-gA>
+ <xmx:eg0Uaz4JkLhtp_pb2jhcn-Z45RcN2jR6KNHU0KlK8OsZoa1L6m0p_Q>
+ <xmx:eg0Uazs1AhZCc1mtwzjTwX7g_JPO9C2yB1srxcsg6eYbB4ZffgdjVg>
+ <xmx:ew0Ua4t4T2k0wb8GkWYtGvBS0oaYBdyXICvb4eLr2VReT3yt0W3QBCdB>
+Feedback-ID: iccae4b50:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+ id 9855AF60088; Sat,  5 Dec 2026 08:11:22 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+X-ThreadId: AuvvtD4j5FdZ
+Date: Sat, 05 Dec 2026 08:11:02 -0500
+From: "Chris Mason" <mason@kernel.org>
+To: brauner@kernel.org, oleg@redhat.com, ast@kernel.org, daniel@iogearbox.net, 
+ andrii@kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
+Cc: "Felix Kuehling" <Felix.Kuehling@amd.com>, amd-gfx@lists.freedesktop.org, 
+ akpm@linux-foundation.org, peterz@infradead.org, mingo@redhat.com,
+ kees@kernel.org, viro@zeniv.linux.org.uk, jack@suse.cz, tj@kernel.org,
+ hannes@cmpxchg.org, mkoutny@suse.com, bsingharora@gmail.com,
+ eddyz87@gmail.com, memxor@gmail.com, yonghong.song@linux.dev,
+ martin.lau@linux.dev, song@kernel.org, jolsa@kernel.org,
+ emil@etsalapatis.com, ihor.solodrai@linux.dev, sched-ext@lists.linux.dev,
+ cgroups@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-mm@kvack.org,
+ mason@kernel.org
+Message-Id: <20261204233428.14861-1-mason@kernel.org>
+Subject: [PATCH v2 0/8] fork, exit: fix use-after-frees on task pointers
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,227 +83,123 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] PCI: BAR resize rollback fails on IORESOURCE_PCI_FIXED
-  resources
-- [Medium] PCI: pci_release_resource_tree() walks bus->devices without
-  pci_bus_sem
-- [Medium] PCI: pci_release_resource_tree() calls pci_info() under
-  resource_lock
-- [Low] PCI: pci_bridge_release_resources() discards -EBUSY causing
-  repeated rescans
---
+Hi everyone,
 
-commit b918bf89459fc478f5ebfe229a3a0bbeb92b6ca2
-Author: Ilpo J=C3=A4rvinen <ilpo.jarvinen@linux.intel.com>
+This is v2 of the AI generated fixes for stale pointers in task_struct.
 
-PCI: Release only PCI resources when releasing a resource tree
+The kernel only updates real_parent, parent and group_leader while a task is in
+the process tree.  BPF programs can find it before that, during the fork, and
+after that, once it's been released.  These pointers can lead to freed memory
+then.
 
-This commit adds pci_release_resource_tree() to check and release only PCI
-resources underneath a bridge window under resource_lock, and switches
-pci_bridge_release_resources() and BAR resize rollback to use it.
+In v1, a released thread held a reference on its group leader, which I didn't
+love.  v2 takes no references.  Instead, a task outside of the process tree only
+points at tasks that can't go away: the forking task during the fork, and
+init_task or itself after release_task().
 
-Link: https://lore.kernel.org/linux-pci/20260727193714.598562-1-anthony.pig=
-hin@nokia.com/
+- Patch 1: taskstats has the same bug without BPF, as Alexei spotted.  It checks
+  pid_alive() now.
+- Patch 2: a prep patch for patch 3.
+- Patch 3: release_task() resets the pointers.
+- Patch 4: the same for tasks that are still being forked, and for idle tasks.
+- Patch 5: the BPF thread iterator doesn't start outside of the process tree.
+- Patch 6: amdkfd can use a freed group leader too, without any BPF.
+- Patches 7 and 8: an optional RFC for Oleg's idea to move group_leader into
+  signal_struct.  BPF programs then see the right leader of a released thread,
+  but have to read it from the new place.
 
-> diff --git a/drivers/pci/setup-bus.c b/drivers/pci/setup-bus.c
-> index 033f5fab7cc06..e14066c6aa8d8 100644
-> --- a/drivers/pci/setup-bus.c
-> +++ b/drivers/pci/setup-bus.c
-> @@ -1666,10 +1666,7 @@ static void pci_bridge_release_resources(struct pc=
-i_bus *bus,
-> =20
->  	idx =3D pci_resource_num(dev, b_win);
-> =20
-> -	/* If there are children, release them all */
-> -	release_child_resources(b_win);
-> -
-> -	ret =3D pci_release_resource(dev, idx);
-> +	ret =3D pci_release_resource_tree(dev, idx);
->  	if (ret)
->  		return;
+Patch 7/8 aren't required for my series but I had the bots look at Oleg's
+suggestion.
 
-[Severity: Low]
-Should pci_bridge_release_resources() propagate the -EBUSY failure instead
-of discarding ret?
+The downside of patches 1-5 is that BPF programs see PID 0 as the parent of a
+released task.  Without patch 8, they also see a released thread as its own
+leader.
 
-When a descendant is pinned, pci_release_resource_tree() leaves b_win
-assigned, so every ancestor bridge in pci_bus_release_bridge_resources(...,
-whole_subtree) re-walks the same unreleased branch under resource_lock and
-repeats the same pci_info() message.
+AI generated tests reproduce the BPF bugs with KASAN on v7.4-rc5, and none of
+them shows up with patches 1-5.  Patch 6 isn't tested on hardware.
 
-Because b_win stays assigned, each remaining failed resource on that bus in
-pci_prepare_next_assign_round() and each retry round in
-pci_assign_unassigned_root_bus_resources() then repeats those rescans and
-duplicate logs.
+Changes since v1:
 
-[ ... ]
+- Patches 1, 2 and 6-8: new.
+- Patch 3: no reference on the leader any more, because it leaked (sashiko,
+  bpf-ci).
+- Patch 4: pid_alive() now fails during a fork (Oleg), so patch 5 also catches
+  tasks that are still being forked (bpf-ci).  The pointers are reset after a
+  failed fork too (sashiko).  New changelog (Oleg).
+- Patches 3 and 4: no Fixes: lines, because BPF programs could hit these bugs
+  before the commits that v1 named.
+- The title doesn't blame BPF any more (Alexei).
 
-> @@ -2472,8 +2469,7 @@ int pci_do_resource_release_and_resize(struct pci_d=
-ev *pdev, int resno, int size
->  		if (!resource_assigned(res))
->  			continue;
-> =20
-> -		release_child_resources(res);
-> -		pci_release_resource(dev, i);
-> +		pci_release_resource_tree(dev, i);
->  	}
-> =20
->  	/* Restore parents before their children */
-> @@ -2483,6 +2479,10 @@ int pci_do_resource_release_and_resize(struct pci_=
-dev *pdev, int resno, int size
-> =20
->  		i =3D pci_resource_num(dev, res);
-> =20
-> +		/* All saved resources were released once before the resize */
-> +		if (WARN_ON_ONCE(resource_assigned(res)))
-> +			continue;
-> +
->  		pci_dev_res_restore(dev_res);
-> =20
->  		if (pci_claim_resource(dev, i))
+v1: https://lore.kernel.org/all/20261203200612.26376-1-mason@kernel.org/
 
-[Severity: Medium]
-Can BAR resize rollback fail here when an IORESOURCE_PCI_FIXED resource
-shares the resized bridge window?
+This is on top of v7.4-rc5.
 
-Before resizing, pci_do_resource_release_and_resize() releases pdev's BARs
-with pci_release_resource(), which allows releasing IORESOURCE_PCI_FIXED
-resources.  During the failed resize attempt,
-__pci_bus_assign_resources_one() -> pdev_assign_fixed_resources() re-claims
-that fixed BAR (or claims a sibling's fixed resource inside a moved window).
+Chris Mason (8):
+  tsacct: don't dereference a stale group_leader
+  exec, cgroup, prlimit: prepare for group_leader resets
+  exit: reset a released task's parent and leader
+  fork: don't leave stale parent pointers in a new task
+  bpf: Don't start a thread walk at a released task
+  drm/amdkfd: fix crashes if a debugged process exits
+  signal: add task_group_leader()
+  signal: move group_leader into signal_struct
 
-On rollback, pci_can_release_resource_tree() rejects fixed resources and
-ancestor windows containing them, so pci_release_resource_tree() returns
--EBUSY.  The restore loop then hits WARN_ON_ONCE(resource_assigned(res))
-and skips restoring the window, stranding other BARs if the window moved.
+ Documentation/bpf/kfuncs.rst                  |  2 +-
+ arch/x86/kernel/fpu/core.c                    |  4 +-
+ arch/x86/kernel/fpu/xstate.c                  |  6 +-
+ arch/x86/kernel/fpu/xstate.h                  |  4 +-
+ arch/x86/kernel/signal.c                      |  4 +-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c       |  2 +-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c        |  2 +-
+ drivers/gpu/drm/amd/amdkfd/kfd_chardev.c      |  6 +-
+ drivers/gpu/drm/amd/amdkfd/kfd_priv.h         |  3 +-
+ drivers/gpu/drm/amd/amdkfd/kfd_process.c      | 33 ++++---
+ drivers/gpu/drm/panfrost/panfrost_gem.c       |  2 +-
+ drivers/gpu/drm/panthor/panthor_gem.c         |  2 +-
+ drivers/gpu/drm/panthor/panthor_sched.c       |  8 +-
+ drivers/gpu/drm/scheduler/sched_entity.c      |  9 +-
+ drivers/iommu/iommufd/ioas.c                  |  4 +-
+ drivers/iommu/iommufd/pages.c                 |  4 +-
+ drivers/vfio/vfio_iommu_type1.c               |  6 +-
+ fs/binfmt_elf.c                               |  2 +-
+ fs/binfmt_elf_fdpic.c                         |  2 +-
+ fs/exec.c                                     | 17 ++--
+ include/linux/cgroup.h                        |  2 +-
+ include/linux/pid.h                           |  1 +
+ include/linux/sched.h                         |  1 -
+ include/linux/sched/signal.h                  | 28 +++++-
+ include/linux/sched/task.h                    | 43 +++------
+ init/init_task.c                              |  3 +-
+ kernel/acct.c                                 |  2 +-
+ kernel/bpf/task_iter.c                        | 16 +++-
+ kernel/bpf/verifier.c                         |  5 +
+ kernel/cgroup/cgroup.c                        | 26 +++---
+ kernel/cgroup/cpuset.c                        |  4 +-
+ kernel/debug/kdb/kdb_main.c                   |  2 +-
+ kernel/exit.c                                 |  5 +-
+ kernel/fork.c                                 | 93 +++++++++++++------
+ kernel/signal.c                               |  6 +-
+ kernel/sys.c                                  | 22 ++---
+ kernel/tsacct.c                               |  6 +-
+ lib/is_single_threaded.c                      |  2 +-
+ rust/helpers/task.c                           |  7 ++
+ rust/kernel/task.rs                           |  9 +-
+ security/apparmor/resource.c                  |  2 +-
+ security/yama/yama_lsm.c                      | 10 +-
+ tools/bpf/bpftool/skeleton/pid_iter.bpf.c     | 25 ++++-
+ .../selftests/bpf/progs/rcu_read_lock.c       |  4 +-
+ .../selftests/bpf/progs/task_kfunc_success.c  |  4 +-
+ .../bpf/progs/test_core_reloc_kernel.c        | 47 +++++-----
+ .../test.d/dynevent/btf_typecast_accepted.tc  |  4 +-
+ 47 files changed, 301 insertions(+), 200 deletions(-)
 
-Also, releasing an IORESOURCE_PCI_FIXED BAR via pci_release_resource() befo=
-re
-the resize can unpin its parent bridge window even on a successful resize.
 
-> diff --git a/drivers/pci/setup-res.c b/drivers/pci/setup-res.c
-> index 82efd4a76c153..848d05fbe76fe 100644
-> --- a/drivers/pci/setup-res.c
-> +++ b/drivers/pci/setup-res.c
-> @@ -502,6 +502,113 @@ int pci_release_resource(struct pci_dev *dev, int r=
-esno)
-
-[ ... ]
-
-> +	if (bus) {
-> +		pci_bus_for_each_window_resource(bus, res, child, r) {
-> +			pci_children++;
-> +			if (!pci_can_release_resource_tree(child, r))
-> +				return false;
-> +		}
-> +	}
-
-[Severity: Medium]
-Is it safe to walk bus->devices here and in __pci_release_resource_tree()
-without holding pci_bus_sem?
-
-CPU0                              CPU1
-pci_host_probe()
-  ...
-  pci_bridge_release_resources()
-    pci_release_resource_tree()
-      write_lock(&resource_lock)
-                                  remove_store()
-                                    ...
-                                    pci_destroy_dev()
-                                      down_write(&pci_bus_sem)
-                                      list_del(&dev->bus_list)
-                                      up_write(&pci_bus_sem)
-      pci_bus_next_window_dev()
-        reads dev->bus_list  <-- LIST_POISON1 / use-after-free
-
-pci_do_resource_release_and_resize() holds down_read(&pci_bus_sem), but
-pci_bridge_release_resources() does not, and callers like pci_host_probe()
-or acpi_pci_root_add() reach it without pci_rescan_remove_lock either
-(SR-IOV probe/remove paths also mutate bus->devices under pci_bus_sem).
-
-pci_destroy_dev() unlinks dev->bus_list before acquiring resource_lock in
-pci_free_resources(), so resource_lock does not prevent list corruption or
-use-after-free.  Asserting lockdep_assert_held(&pci_bus_sem) here and
-taking down_read(&pci_bus_sem) in pci_bridge_release_resources() fixes it.
-
-[ ... ]
-
-> +static void __pci_release_resource_tree(struct pci_dev *dev,
-> +					struct resource *res)
-> +{
-> +	int resno =3D pci_resource_num(dev, res);
-> +	struct pci_bus *bus =3D dev->subordinate;
-> +	struct pci_dev *child;
-> +	struct resource *r;
-> +
-> +	lockdep_assert_held_write(&resource_lock);
-> +
-> +	if (bus) {
-> +		pci_bus_for_each_window_resource(bus, res, child, r)
-> +			__pci_release_resource_tree(child, r);
-> +	}
-> +
-> +	if (release_resource_locked(res)) {
-> +		const char *res_name =3D pci_resource_name(dev, resno);
-> +
-> +		pci_dbg(dev, "%s %pR: can't release\n", res_name, res);
-> +		return;
-> +	}
-> +
-> +	pci_resource_post_release(dev, resno);
-> +}
-
-[ ... ]
-
-> +int pci_release_resource_tree(struct pci_dev *dev, int resno)
-> +{
-> +	struct resource *res =3D pci_resource_n(dev, resno);
-> +
-> +	guard(write_lock)(&resource_lock);
-> +
-> +	if (!resource_assigned(res))
-> +		return 0;
-> +
-> +	if (!pci_can_release_resource_tree(dev, res))
-> +		return -EBUSY;
-> +
-> +	__pci_release_resource_tree(dev, res);
-> +
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Can holding write_lock(&resource_lock) across the pci_info() calls in
-pci_resource_post_release() and pci_can_release_resource_tree() stall other
-CPUs on slow consoles?
-
-At default console_loglevel, LOGLEVEL_INFO messages flush synchronously on
-legacy framebuffer or serial consoles via console_unlock(), holding the
-spinning resource_lock with preemption disabled for tens to hundreds of
-milliseconds while other CPUs spin in ioremap() or /proc/iomem.
-
-Previously, release_child_resources() only logged at KERN_DEBUG under
-resource_lock and pci_release_resource() called pci_info() after dropping
-it.
-
-Also, unlike pci_can_release_resource_tree(), __pci_release_resource_tree()
-does not check res->child before entering pci_bus_for_each_window_resource(=
-),
-scanning subordinate devices even when res has no children.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205003957.3304=
--1-ilpo.jarvinen@linux.intel.com?part=3D16
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
