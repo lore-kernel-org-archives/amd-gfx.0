@@ -2,74 +2,77 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9798606A31D
-	for <amd-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 04:12:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38C25606A31D
+	for <amd-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 04:12:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=NmJMpkF4
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YjsGdl3G
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3FDB410EAC2;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5906210EAFA;
 	Mon,  7 Dec 2026 04:11:55 +0000 (UTC)
-Received: from us-smtp-delivery-124.mimecast.com
- (us-smtp-delivery-124.mimecast.com [170.10.133.124])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BCA4110E660
- for <amd-gfx@lists.freedesktop.org>; Sun,  6 Dec 2026 16:28:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796574496;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=E14CSgIHnZTfN7sY+29e89tBrkJralEXz+XwKpdW5JQ=;
- b=NmJMpkF4HzPjxVDSADfXXEgfwCS6gJ/4PJIMVWGu1EvvhM5E6U/XpJJAdTsud7sPNuYVXj
- 1Ak68YA/1kiATIg2/O+c+3OaqQOLxEl0KTEBftefpTYf4mZMs6EDAYk+XImKXZdL+2R8X2
- 315qzwFI+GLw2ZV+BE7tgAEOrxeoj1o=
-X-MC-Rep: binary re single
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-492-MGmN5zUrOSappdr-w9eCuA-1; Sun,
- 6 Dec 2026 16:28:11 +0000
-X-MC-Unique: MGmN5zUrOSappdr-w9eCuA-1
-X-Mimecast-MFC-AGG-ID: MGmN5zUrOSappdr-w9eCuA_1796574487
-Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com
- (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested)
- by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id B54CF180057F; Sun,  6 Dec 2026 16:28:05 +0000 (UTC)
-Received: from onestero-thinkpadp1gen7.tpbc.csb
- (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
- by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP
- id 2FC281955F6D; Sun,  6 Dec 2026 16:27:57 +0000 (UTC)
-Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
- oleg@redhat.com; Sun,  6 Dec 2026 17:28:05 +0100 (CET)
-Date: Sun, 6 Dec 2026 17:27:56 +0100
-From: Oleg Nesterov <oleg@redhat.com>
-To: Chris Mason <mason@kernel.org>
-Cc: brauner@kernel.org, ast@kernel.org, daniel@iogearbox.net,
- andrii@kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org,
- Felix Kuehling <Felix.Kuehling@amd.com>,
- amd-gfx@lists.freedesktop.org, akpm@linux-foundation.org,
- peterz@infradead.org, mingo@redhat.com, kees@kernel.org,
- viro@zeniv.linux.org.uk, jack@suse.cz, tj@kernel.org,
- hannes@cmpxchg.org, mkoutny@suse.com, bsingharora@gmail.com,
- eddyz87@gmail.com, memxor@gmail.com, yonghong.song@linux.dev,
- martin.lau@linux.dev, song@kernel.org, jolsa@kernel.org,
- emil@etsalapatis.com, ihor.solodrai@linux.dev,
- sched-ext@lists.linux.dev, cgroups@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
-Subject: Re: [PATCH] introduce signal_struct->group_leader
-Message-ID: <axWNDGSeGWIQCV9y@redhat.com>
-References: <20261204233428.14861-1-mason@kernel.org>
- <axWGOnzsTXMjcyRj@redhat.com>
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 79458113200;
+ Sat,  5 Dec 2026 00:42:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796431330; x=1827967330;
+ h=from:to:cc:subject:date:message-id:in-reply-to:
+ references:mime-version:content-transfer-encoding;
+ bh=AgTyWKyyP1oH8x4aSrM88lwflLTeqtzuDG+bYY05jFg=;
+ b=YjsGdl3GF6kGGdpNUNp8nnUpiCEKAi1k4zvIhSUhm2M13dEevAjsCGO9
+ FdIOK6Jac3a7IjYOyKGLMJizWsaHlhA0LCUP5ASOOF1Il4iiAhkkUNe5z
+ BerbKrui/lbpFUlnCc0/xrjl9IGHnQXlHfVOOnnWJlX6YgR8rbrhRATLU
+ Cs3EY9TwlqoNv6OQ2DkMc1Qe9h6MGkUUBf/QtgEto1daK4lhfkS3Diiw4
+ VBcEPhQmyM/74X4xREpOMY0cZPdd460EQPQZQ+BQ1gkJ0pdKJHkbrmcuf
+ PMK6SEx028OeOF0tqbXm2fjIr+vqM2rYnQuL0+XLR8bki9GS6yrk8c3Kt g==;
+X-CSE-ConnectionGUID: lzkgTyUeR06Z8znt/mIuPQ==
+X-CSE-MsgGUID: B8fRYZJkRrKFMurgqZ5PhQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5308015"
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="5308015"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+ by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 04 Dec 2026 16:42:10 -0800
+X-CSE-ConnectionGUID: uaGTojRJQiWLm3rMrVPofw==
+X-CSE-MsgGUID: Ty4kNOgSRQm5GsvdOvyJoA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="14412148"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost)
+ ([10.245.245.47])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 04 Dec 2026 16:42:02 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+To: Bjorn Helgaas <bhelgaas@google.com>,
+ Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>,
+ Rob Herring <robh@kernel.org>,
+ =?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kw@linux.com>,
+ Alex Deucher <alexander.deucher@amd.com>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+ Jani Nikula <jani.nikula@linux.intel.com>,
+ Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+ Rodrigo Vivi <rodrigo.vivi@intel.com>,
+ Tvrtko Ursulin <tursulin@ursulin.net>,
+ Matthew Brost <matthew.brost@intel.com>,
+ =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+ =?UTF-8?q?Micha=C5=82=20Winiarski?= <michal.winiarski@intel.com>,
+ =?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
+ intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
+ Anthony Pighin <anthony.pighin@nokia.com>, linux-pci@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Cc: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Subject: [PATCH v2 09/16] PCI: Do not release resources with children in
+ pci_release_resource()
+Date: Sat,  5 Dec 2026 02:39:44 +0200
+Message-ID: <20261205003957.3304-10-ilpo.jarvinen@linux.intel.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261205003957.3304-1-ilpo.jarvinen@linux.intel.com>
+References: <20261205003957.3304-1-ilpo.jarvinen@linux.intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-In-Reply-To: <axWGOnzsTXMjcyRj@redhat.com>
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
-X-Mimecast-MFC-PROC-ID: imvBrQQSReW_zdGi9aTHHncGbYe8xPvPIAwgs7TeHp8_1796574487
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Mon, 07 Dec 2026 04:11:42 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -81,27 +84,98 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/06, Oleg Nesterov wrote:
->
-> NOTE! the patch moves cgroup_task_free() from __put_task_struct() to
-> free_task() to ensure that signal->group_leader still has ->cgroups
-> even if it has alredy exited/reaped but there is another reference
-> to its sub-thread which keeps ->signal.
+pci_release_resource() releases the resource using release_resource()
+which detaches the resource from the resource tree together with its
+descendants. The descendants remain attached to the released resource
+and keep their addresses. Once the resource is assigned elsewhere, the
+descendants may end up outside of their parent, corrupting the resource
+tree.
 
-Forgot to mention... Of course this (and possibly more similar changes)
-needs a separate patch. Again, we should update the current users one by
-one; so if/when we change (say) bpf to rely on task_group_leader(), we
-should check what else should be deferred to free_task().
+None of the callers wants that. pbus_reassign_bridge_resources() only
+releases bridge windows that have no children. The BAR resize rollback
+releases the children before releasing the resource itself. The BARs
+released before BAR resize, however, are released even if they contain
+regions requested by a driver, and the resize may then move such a BAR
+from underneath those regions.
 
-And just in case... Granted, I am not sure this can actually work ;)
-I sent this "patch" just to explain the approach I have in mind.
+Use release_leaf_resource() in pci_release_resource() to return -EBUSY
+if the resource has children. Remove a BAR that cannot be released from
+the saved resources so that the BAR resize rollback leaves it alone, and
+fail BAR resize if it is the resized BAR.
 
-Oleg.
+pbus_reassign_bridge_resources() checks for children without holding
+resource_lock, so a child may still appear before the release. Remove
+such a bridge window from the saved resources too so that the rollback
+does not release the resources underneath it.
+
+As the release can now fail, log both outcomes.
+
+Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+---
+ drivers/pci/setup-bus.c | 10 ++++++++--
+ drivers/pci/setup-res.c | 12 ++++++++----
+ 2 files changed, 16 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/pci/setup-bus.c b/drivers/pci/setup-bus.c
+index cf062a9ac9a9..033f5fab7cc0 100644
+--- a/drivers/pci/setup-bus.c
++++ b/drivers/pci/setup-bus.c
+@@ -2330,7 +2330,8 @@ static int pbus_reassign_bridge_resources(struct pci_bus *bus, struct resource *
+ 			if (ret)
+ 				return ret;
+ 
+-			pci_release_resource(bridge, i);
++			if (pci_release_resource(bridge, i))
++				pci_dev_res_remove_from_list(saved, res);
+ 		} else {
+ 			const char *res_name = pci_resource_name(bridge, i);
+ 
+@@ -2412,7 +2413,12 @@ int pci_do_resource_release_and_resize(struct pci_dev *pdev, int resno, int size
+ 				goto restore;
+ 			continue;
+ 		}
+-		pci_release_resource(pdev, i);
++		ret = pci_release_resource(pdev, i);
++		if (ret) {
++			pci_dev_res_remove_from_list(&saved, r);
++			if (i == resno)
++				goto restore;
++		}
+ 	}
+ 
+ 	ret = pci_rebar_set_size(pdev, resno, size);
+diff --git a/drivers/pci/setup-res.c b/drivers/pci/setup-res.c
+index 376f09630a4a..1317d645a178 100644
+--- a/drivers/pci/setup-res.c
++++ b/drivers/pci/setup-res.c
+@@ -472,11 +472,15 @@ int pci_release_resource(struct pci_dev *dev, int resno)
+ 	if (!res->parent)
+ 		return 0;
+ 
+-	pci_info(dev, "%s %pR: releasing\n", res_name, res);
+-
+-	ret = release_resource(res);
+-	if (ret)
++	ret = release_leaf_resource(res);
++	if (ret) {
++		pci_info(dev, "%s %pR: can't release; contains resources in use\n",
++			 res_name, res);
+ 		return ret;
++	}
++
++	pci_info(dev, "%s %pR: released\n", res_name, res);
++
+ 	res->end = resource_size(res) - 1;
+ 	res->start = 0;
+ 	res->flags |= IORESOURCE_UNSET;
+-- 
+2.47.3
 
