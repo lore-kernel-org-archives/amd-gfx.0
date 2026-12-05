@@ -2,83 +2,73 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7F9A606A31F
-	for <amd-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 04:12:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50E1C606A31D
+	for <amd-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 04:12:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TNrS5QoP
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=fWG6xPl/
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E30A410E98F;
-	Mon,  7 Dec 2026 04:11:56 +0000 (UTC)
-Received: from mail-yw1-f200.google.com (mail-yw1-f200.google.com
- [209.85.128.200])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E210A10E224
- for <amd-gfx@lists.freedesktop.org>; Sat,  5 Dec 2026 02:59:21 +0000 (UTC)
-Received: by mail-yw1-f200.google.com with SMTP id
- 00721157ae682-8b0f1c06332so24475667b3.3
- for <amd-gfx@lists.freedesktop.org>; Fri, 04 Dec 2026 18:59:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1796439561; x=1797044361;
- darn=lists.freedesktop.org; 
- h=content-type:cc:to:from:subject:message-id:references:mime-version
- :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=lRRj/cQF0fzZCj7nV42CwgTkajGnUcGxi/THqPrb9U4=;
- b=TNrS5QoP5Dw5TxA5Mo/75FLfFYYJDaURGKxU0kvOlEkEwfUATcLG7ZbfKRj6lLGGeR
- /U6OkvtGduJqjLLEHvwu9zKsxOF3cRSjcbto38/5DJJOgot1oGv6ASNyxoYyGc1pTEfB
- tvxpKBP92pK8f1rWTKSyTwsog4g4rJiGxPz3JIg5r9J0xYONzHg0+WgC0brwcjjQiNfh
- DN8wQ5SRWyYiNoQkLBfO4y7qMM22Hl72n/JmK5esMGIwuKlmldFJtkjmPo2ju5ENL4U3
- K5G3R7//kJWYso/cvmDMSAgeKEy5PcPrd4ERiJIWebU6Md0iLk1PZjpnQaKfNtkx5+h4
- a50A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796439561; x=1797044361;
- h=content-type:cc:to:from:subject:message-id:references:mime-version
- :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=lRRj/cQF0fzZCj7nV42CwgTkajGnUcGxi/THqPrb9U4=;
- b=KBJhgcZIykPxinoG5lF4l/GyRQD9FiSyId4UkRx+ITFrjllTqHrCU4GqMnMIoby51n
- A+sUG1+sQikyEEyHy0SgNFgrGshrmQEef0qf08j/0a5fnYy7e+9325XUDnhu+zXmYaoK
- ok6Xq2+PnNRwgg/rgLh/CLCFiHBYsJPEhEiHYv1HOVxO3/tHRdd+stpm3JunKWP9UFFq
- IjMQXo6HBHXgNquM1BfnSWAC5J6lYYn0VY1qrTqx2O/BNRwiaI9Wjnkgc6qgjjwqP25c
- GcP4HBAMxRvmssfHszZIGLriVo3xxluBHQ5jD+o/UsBdCbfeHe143CtxiU2KiMqgYuF2
- H3qA==
-X-Forwarded-Encrypted: i=1;
- AL+hErHUYHq/nD2P0ZcWYkvEx76u8qSRxLzsD9y12UyhLer9VUh7Hi9YLldmH1KlBwEpbiXqkCHPN3bB@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uEaUvCKOhyevxF5PM48AHwL1XBAknyyRL/08W5QNw8MpXzUpOFT
- IAyqx7EB2iot6uLsDsif4mrfIlO97ZToF3xJFBWGEyaVVyTBwb+C+VDqiOOSR/zXKswrEIAJ2fu
- tDk6Mp15kZioTyg==
-X-Received: from yxn17.prod.google.com ([2002:a05:690e:91:b0:67b:ebbb:a796])
- (user=gildekel job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:690e:134a:b0:67d:c046:4f80 with SMTP id
- 956f58d0204a3-67f6ec4adb7mr2094903d50.17.1796439560409; 
- Fri, 04 Dec 2026 18:59:20 -0800 (PST)
-Date: Fri,  4 Dec 2026 21:59:19 -0500
-In-Reply-To: <20261111160814.21326-1-mwen@igalia.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 63BF810EB04;
+	Mon,  7 Dec 2026 04:11:59 +0000 (UTC)
+Received: from us-smtp-delivery-124.mimecast.com
+ (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B231610E106
+ for <amd-gfx@lists.freedesktop.org>; Sat,  5 Dec 2026 15:59:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1796486381;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=Yb9F2ZfnQS1MtzekUuaW4tEdg8DISywU0ZdWNOJLb/s=;
+ b=fWG6xPl/FCOGdtfhpK5REsl3dhs0kzbzkzelEOMYz7BFN+TaRX0BnYvZLIYFEUouVLcmvM
+ 3/XNYgX1jmf+VC/DKHNx/FwaBsxUH3Ham9fWIKtK0GKkUB7uggabu19R0nbwC6plGcMKjK
+ wUXoRjIlkJNlIWe2NZ6zWAMYjbcZDqQ=
+X-MC-Rep: binary re single
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-609-vFC8RMKVNj-vqmcCOzutqA-1; Sat,
+ 5 Dec 2026 15:59:35 +0000
+X-MC-Unique: vFC8RMKVNj-vqmcCOzutqA-1
+X-Mimecast-MFC-AGG-ID: vFC8RMKVNj-vqmcCOzutqA_1796486371
+Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com
+ (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested)
+ by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id D3F4A1955D84; Sat,  5 Dec 2026 15:59:30 +0000 (UTC)
+Received: from onestero-thinkpadp1gen7.tpbc.csb
+ (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
+ by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP
+ id 8FCFE1954193; Sat,  5 Dec 2026 15:59:21 +0000 (UTC)
+Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
+ oleg@redhat.com; Sat,  5 Dec 2026 16:59:30 +0100 (CET)
+Date: Sat, 5 Dec 2026 16:59:20 +0100
+From: Oleg Nesterov <oleg@redhat.com>
+To: Chris Mason <mason@kernel.org>, Nickolai Zeldovich <nickolai@csail.mit.edu>
+Cc: brauner@kernel.org, ast@kernel.org, daniel@iogearbox.net,
+ andrii@kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Felix Kuehling <Felix.Kuehling@amd.com>,
+ amd-gfx@lists.freedesktop.org, akpm@linux-foundation.org,
+ peterz@infradead.org, mingo@redhat.com, kees@kernel.org,
+ viro@zeniv.linux.org.uk, jack@suse.cz, tj@kernel.org,
+ hannes@cmpxchg.org, mkoutny@suse.com, bsingharora@gmail.com,
+ eddyz87@gmail.com, memxor@gmail.com, yonghong.song@linux.dev,
+ martin.lau@linux.dev, song@kernel.org, jolsa@kernel.org,
+ emil@etsalapatis.com, ihor.solodrai@linux.dev,
+ sched-ext@lists.linux.dev, cgroups@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
+Subject: [PATCH] change next_thread() to use list_next_entry_circular()
+Message-ID: <axQ02FJTsnV-P6jA@redhat.com>
+References: <20261204233428.14861-1-mason@kernel.org>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-References: <20261111160814.21326-1-mwen@igalia.com>
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261205025919.4072537-1-gildekel@google.com>
-Subject: Re: [PATCH v5 00/15] drm/atomic: only add states of active or
- transient active colorops
-From: Gil Dekel <gildekel@google.com>
-To: Melissa Wen <mwen@igalia.com>
-Cc: dri-devel@lists.freedesktop.org, intel-gfx@lists.freedesktop.org, 
- intel-xe@lists.freedesktop.org, amd-gfx@lists.freedesktop.org, 
- Uma Shankar <uma.shankar@intel.com>, 
- Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>,
- Sean Paul <sean@poorly.run>, airlied@gmail.com, 
- simona@ffwll.ch, mripard@kernel.org, tzimmermann@suse.de, 
- maarten.lankhorst@linux.intel.com, alexander.deucher@amd.com, 
- alex.hung@amd.com, aurabindo.pillai@amd.com, christian.koenig@amd.com, 
- harry.wentland@amd.com, sunpeng.li@amd.com, contact@emersion.fr, 
- daniels@collabora.com, sebastian.wick@redhat.com, siqueira@igalia.com, 
- Xaver Hugl <xaver.hugl@gmail.com>,
- Pekka Paalanen <pekka.paalanen@collabora.com>, 
- Matthew Schwartz <matthew.schwartz@linux.dev>, kernel-dev@igalia.com, 
- Rob Clark <robin.clark@oss.qualcomm.com>, Dmitry Baryshkov <lumag@kernel.org>, 
- Marijn Suijten <marijn.suijten@somainline.org>, linux-arm-msm@vger.kernel.org, 
- freedreno@lists.freedesktop.org, louis.chauvet@bootlin.com, 
- John Harrison <John.Harrison@igalia.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+In-Reply-To: <20261204233428.14861-1-mason@kernel.org>
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
+X-Mimecast-MFC-PROC-ID: JCObwnrzn2P9BXksOJD5nIxyO8LflXSzJcB6o4leQKY_1796486371
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 X-Mailman-Approved-At: Mon, 07 Dec 2026 04:11:42 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -90,52 +80,86 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT,
-	USER_IN_DEF_DKIM_WL autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Melissa,
+Not for inclusion yet. I need to recheck and write a better changelog.
+Plus see TODO below. Just to get a review from sashiko at least ;)
 
-Follow-up from hardware testing of the DRM core patches in this series
-(03, 06, 07, 08, 14) backported onto a 6.18-based kernel on Intel
-Panther Lake (xe / i915 display, eDP + 2x DP; AMD patches not tested):
+The only problem is that list_next_entry_circular() expects
+signal->thread_head to be not empty, and as Nickolai Zeldovich
+pointed out this is not necessarily true in cgroup code if "leader"
+was already reaped. So change cgroup.c to use for_each_thread().
 
-- IGT: kms_colorop (check-plane-colorop-ids passes; plane subtests skip
-  without writeback), kms_color (degamma, gamma, ctm, deep-color), and
-  kms_vrr (flipline) all pass with zero regressions and zero kernel
-  warnings or FIFO underruns.
-- Direct DRM atomic + Pipe-CRC checks (3x4 CTM on primary plane):
-  * 03/15: DPMS off/on modeset (ACTIVE=0 -> 1) preserves the active
-    pipeline CTM on both stock upstream i915 and with committed-state
-    fallback.
-  * 06/15: mutating an inactive colorop (COLOR_PIPELINE=0) returns
-    -EINVAL; clearing colorops (BYPASS=1, DATA=0) in the same commit
-    that deactivates P1 -> 0 succeeds, while repeating those same
-    no-op writes when already 0 -> 0 (or writing BYPASS=1 on an
-    already-bypassed inactive colorop) returns -EINVAL, matching the
-    question raised on 06/15.
-  * 08/15: BYPASS=0 + DATA=0 returns -EINVAL and reproduces the double
-    debug log noted on 08/15 ("enabled without a DATA blob" followed by
-    "isn't in an active color pipeline.").
-- i915/xe note (Chaitanya, Uma): no regressions on stock upstream i915.
-  As expected, stock i915 still clears plane_state->hw on normal
-  FB_ID-only flips and does not reload persisted colorop state on
-  0 -> P1 re-selects until i915 adds the committed-state fallback
-  counterpart to 13/15; with that i915 fallback applied locally, flip
-  persistence, P1 -> 0 disable, 0 -> P1 re-select, and post-DPMS
-  re-select all match expected CRCs.
-- Internal Googlebook display/color, compositor, and HAL test suites
-  also passed with zero commit failures.
+TODO: we actually need an list_next_entry_circular_rcu() which we
+don't have yet.
 
-Holding off on Tested-by tags for now while the 06/15 and 08/15 items
-are settled (and since the AMD patches were not tested); happy to
-re-test and add Tested-by on the DRM core patches in v6.
+Signed-off-by: Oleg Nesterov <oleg@redhat.com>
+---
+ include/linux/sched/signal.h |  2 +-
+ kernel/cgroup/cgroup.c       | 24 ++++++++++++------------
+ 2 files changed, 13 insertions(+), 13 deletions(-)
 
-Assisted-by: Gemini
+diff --git a/include/linux/sched/signal.h b/include/linux/sched/signal.h
+index 0adb51ab1542..85c71db615e3 100644
+--- a/include/linux/sched/signal.h
++++ b/include/linux/sched/signal.h
+@@ -764,7 +764,7 @@ static inline struct task_struct *__next_thread(struct task_struct *p)
+ 
+ static inline struct task_struct *next_thread(struct task_struct *p)
+ {
+-	return __next_thread(p) ?: p->group_leader;
++	return list_next_entry_circular(p, &p->signal->thread_head, thread_node);
+ }
+ 
+ static inline int thread_group_empty(struct task_struct *p)
+diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
+index b3657e72db99..640af2d4551d 100644
+--- a/kernel/cgroup/cgroup.c
++++ b/kernel/cgroup/cgroup.c
+@@ -3075,12 +3075,12 @@ int cgroup_migrate(struct task_struct *leader, bool threadgroup,
+ 	 * spin_lock_irq() implies RCU critical section here.
+ 	 */
+ 	spin_lock_irq(&css_set_lock);
+-	task = leader;
+-	do {
+-		cgroup_migrate_add_task(task, mgctx);
+-		if (!threadgroup)
+-			break;
+-	} while_each_thread(leader, task);
++	if (threadgroup) {
++		for_each_thread(leader, task)
++			cgroup_migrate_add_task(task, mgctx);
++	} else {
++		cgroup_migrate_add_task(leader, mgctx);
++	}
+ 	spin_unlock_irq(&css_set_lock);
+ 
+ 	return cgroup_migrate_execute(mgctx);
+@@ -3103,12 +3103,12 @@ int cgroup_attach_task(struct cgroup *dst_cgrp, struct task_struct *leader,
+ 
+ 	/* look up all src csets */
+ 	spin_lock_irq(&css_set_lock);
+-	task = leader;
+-	do {
+-		cgroup_migrate_add_src(task_css_set(task), dst_cgrp, &mgctx);
+-		if (!threadgroup)
+-			break;
+-	} while_each_thread(leader, task);
++	if (threadgroup) {
++		for_each_thread(leader, task)
++			cgroup_migrate_add_src(task_css_set(task), dst_cgrp, &mgctx);
++	} else {
++		cgroup_migrate_add_src(task_css_set(leader), dst_cgrp, &mgctx);
++	}
+ 	spin_unlock_irq(&css_set_lock);
+ 
+ 	/* prepare dst csets and commit */
+-- 
+2.55.0
 
-Thanks,
-Gil
+
