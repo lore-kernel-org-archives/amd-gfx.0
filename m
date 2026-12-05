@@ -2,38 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83E7E606A322
-	for <amd-gfx@archiver.kernel.org>; Sat,  5 Dec 2026 00:51:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4055606A333
+	for <amd-gfx@archiver.kernel.org>; Sat,  5 Dec 2026 00:51:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=c9SkouIl
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=JJsv/0dT
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EA98E113229;
-	Sat,  5 Dec 2026 00:51:34 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7372D113228;
+	Sat,  5 Dec 2026 00:51:38 +0000 (UTC)
 Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D065610ED0D;
- Sat,  5 Dec 2026 00:51:27 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 31977113225;
+ Sat,  5 Dec 2026 00:51:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com; 
  s=20170329;
  h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:
- Cc:To:From:From:Reply-To; bh=fr834JASYsE+bA8JnsZ6x91hJ0UvpSXVFln4wXyGEiI=;
- t=1796431887; x=2111791887; b=c9SkouIlnjdmRFlPjvT6Q74/Q8PpxAZQ+eDNPA+LKj5vNiD
- FArnrMryjrL1l+msPVqjRbRuQSkTeesvBeSctuKYTYpalbknaDbnPbfAKof3OQwXIUIZAAUOF54CS
- 5iuw7t6rfTXlRfX9c+bzqLNUoYf3NOhVbRT8lC8QjIgpxxdnVR8nsz2HcQdG0YT/uclJzkY55JQC2
- ChVxsH3a4L1nEuqzPtNF885njBNvn94JCyhmTMF6f17Na+mmj0mOGgCHq8Xn0g/3Sp9Qv+33pq3lv
- L3CejLp+2KNeMHrNgq6/MIHm1uAL6WqHvaJT4W94BSTHq+nSBNX6ITVuTniBOPBw==;
+ Cc:To:From:From:Reply-To; bh=zR4Vo4/Pc0dw482FXP12G7X9TxovySghhA3gIY1BkkE=;
+ t=1796431892; x=2111791892; b=JJsv/0dTPzpPqVZxS1YnCtgLyRk1j1TC0SEL+/fPV5HpL9s
+ ZBgUx5GWA0qhXvfrOpmfrpqb05eMGkUQIxST2Q1ae+Qle2bVvcFGDhdmdirc/I070SmhD37aUpg0g
+ VCE3spZXzRLX3PELxe7yrzg9rZldVdq2NU4U1d2viJlIygRoZe4VkMLQiVEq7Yfp0+wYpsS/B7+H2
+ 7KDKklYv1Gw6UatcsA6biHoKtl70BmqiJ96gqcVrAZ1Ex3aU1yNotmR8qTS32r/i4YH3GYm5e1OKo
+ gY3g9wlwab6EXcubbYuUBqeQ4bXDPMDOcxOKGkC4Gqvr1hdayB9qFwaREZcj9XxA==;
 Received: from c-73-157-168-91.hsd1.or.comcast.net ([73.157.168.91]
  helo=localhost.localdomain) by fanzine2.igalia.com with esmtpsa 
  (Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
  (envelope-from <John.Harrison@Igalia.com>)
- id 1xZdzp-00000002KMl-43sP; Sat, 05 Dec 2026 01:51:26 +0100
+ id 1xZdzt-00000002KMl-2wze; Sat, 05 Dec 2026 01:51:30 +0100
 From: John Harrison <John.Harrison@Igalia.com>
 To: amd-gfx@lists.freedesktop.org
-Cc: dri-devel@lists.freedesktop.org,
-	kernel-dev@igalia.com
-Subject: [PATCH 1/2] drm/amd/display: Fix use-after-free in
- dm_test_vblank_control_worker_enable_increments
-Date: Fri,  4 Dec 2026 16:49:50 -0800
-Message-ID: <20261205004951.404627-2-John.Harrison@Igalia.com>
+Cc: dri-devel@lists.freedesktop.org, kernel-dev@igalia.com,
+ simonit.orig@gmail.com, Wayne Lin <Wayne.Lin@amd.com>,
+ Mario Limonciello <superm1@kernel.org>,
+ Alex Deucher <alexander.deucher@amd.com>, Alex Hung <alex.hung@amd.com>,
+ Bhawanpreet Lakha <bhawanpreet.lakha@amd.com>,
+ Fangzhi Zuo <jerry.zuo@amd.com>, George Zhang <george.zhang@amd.com>,
+ Adrian Betschart <adrian.betschart@cinemaone.ch>,
+ Alex Huang <Alex.Huang2@amd.com>, Ivan Lipski <ivan.lipski@amd.com>,
+ Albert Esteve <aesteve@redhat.com>
+Subject: [PATCH 2/2] drm/amd/display: Fix null pointer deref during
+ dm_test_i2c_xfer_no_ddc_pin
+Date: Fri,  4 Dec 2026 16:49:51 -0800
+Message-ID: <20261205004951.404627-3-John.Harrison@Igalia.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261205004951.404627-1-John.Harrison@Igalia.com>
 References: <20261205004951.404627-1-John.Harrison@Igalia.com>
@@ -57,41 +64,43 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The test runs a worker thread and verifies that it did something.
-However, the worker frees up the work item object that the 'did
-something' check inspects.
+The above selftest creates a mimimal I2C device which does not have
+all the optional extras of a real hardware device. However, since the
+patch below, the I2C code was assuming some of that state was present.
+So add a check that 'ddc_service->link' is not null before trying to
+dereference it.
 
-The check is actually looking at data inside a different object (AMD
-CRTC) but using the work item object to get there. So just save a
-pointer to the desired CRTC object and use that in the test instead.
-
+Fixes: 8525c0e879da ("drm/amd/display: Route connector DDC over AUX for native DP sinks")
+Cc: simonit.orig@gmail.com
+Cc: Wayne Lin <Wayne.Lin@amd.com>
+Cc: Mario Limonciello <superm1@kernel.org>
+Cc: Alex Deucher <alexander.deucher@amd.com>
+Cc: Alex Hung <alex.hung@amd.com>
+Cc: Bhawanpreet Lakha <bhawanpreet.lakha@amd.com>
+Cc: Fangzhi Zuo <jerry.zuo@amd.com>
+Cc: George Zhang <george.zhang@amd.com>
+Cc: Adrian Betschart <adrian.betschart@cinemaone.ch>
+Cc: Alex Huang <Alex.Huang2@amd.com>
+Cc: Ivan Lipski <ivan.lipski@amd.com>
+Cc: Albert Esteve <aesteve@redhat.com>
 Signed-off-by: John Harrison <John.Harrison@Igalia.com>
 ---
- .../gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_crtc_test.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_crtc_test.c b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_crtc_test.c
-index 88f4e9281c4e..fd6fde434ae0 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_crtc_test.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_crtc_test.c
-@@ -2019,14 +2019,16 @@ static void dm_test_vblank_control_worker_enable_increments(struct kunit *test)
- {
- 	struct vblank_control_work *work;
- 	struct amdgpu_display_manager *dm;
-+	struct amdgpu_crtc *acrtc;
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
+index 85f00040c988..5f8b4ee582e7 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
+@@ -3445,7 +3445,7 @@ STATIC_IFN_KUNIT int amdgpu_dm_i2c_xfer(struct i2c_adapter *i2c_adap,
  
- 	work = dm_test_vblank_control_worker_setup(test, true, 0);
- 	dm = work->dm;
-+	acrtc = work->acrtc;
+ 	if (!i2c->oem) {
+ 		struct dc_link *link = ddc_service->link;
+-		struct amdgpu_dm_connector *aconnector = link->priv;
++		struct amdgpu_dm_connector *aconnector = link ? link->priv : NULL;
  
- 	amdgpu_dm_crtc_vblank_control_worker(&work->work);
- 
- 	KUNIT_EXPECT_EQ(test, dm->active_vblank_irq_count, 1);
--	KUNIT_EXPECT_TRUE(test, work->acrtc->dm_irq_params.vblank_irq_programmed);
-+	KUNIT_EXPECT_TRUE(test, acrtc->dm_irq_params.vblank_irq_programmed);
- }
- 
- /**
+ 		/*
+ 		 * DDC to a native DisplayPort sink is tunneled over the AUX
 -- 
 2.43.0
 
