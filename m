@@ -2,61 +2,74 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 698B0606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9798606A31D
 	for <amd-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 04:12:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=adCNyHmG
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=NmJMpkF4
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3446B10EAB9;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3FDB410EAC2;
 	Mon,  7 Dec 2026 04:11:55 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8C34B10E567;
- Sat,  5 Dec 2026 01:12:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796433166; x=1827969166;
- h=from:date:to:cc:subject:in-reply-to:message-id:
- references:mime-version;
- bh=bwGw+7WhOA9gpUXjdxp4M0hkWnm3Zgac2AnmAn1qGtA=;
- b=adCNyHmGaBKTCWio1NTermV24tlTvAKi2AqQtpxMPRZwnzz2eV0AvDQC
- jq1RgPXfoXRXeVGk12/dyZbFjzEpv2u5ZC44kaghSBKjSxEdIUl3sNKEn
- 9fPCgQXmr4hx781eyqDyoq/ZO5QSJolAVYXhhHKxOvY9frxx5ZaYwIYtI
- 8TH5LTMlD9alvibo+oBT03xZbz9W/2YOQcKFG12KPas4tMA1fHvZheZ3x
- l86EfzH2Vj4nXACR8KfP4lZdh6cvmc5Lw0o9iMXArVrmycP6B11ypO5Wz
- 7nB/FIYn3MUgZ4f3W1u9mFqaXACFUt3KFR6LYRjNgraKbiLvdtOz2YOIR A==;
-X-CSE-ConnectionGUID: yApu3a6YRs2xw2LimPj75w==
-X-CSE-MsgGUID: BpI0yrNLRb6l1+U4h5tyrQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5363492"
-X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="5363492"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
- by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 04 Dec 2026 17:12:46 -0800
-X-CSE-ConnectionGUID: qKh2fYN1TmOXofU4d5SBWg==
-X-CSE-MsgGUID: 7rWZaEWXQrGtHQtwwtVOMQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="14106925"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost)
- ([10.245.245.47])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 04 Dec 2026 17:12:44 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Sat, 5 Dec 2026 03:12:41 +0200 (EET)
-To: sashiko-reviews@lists.linux.dev
-cc: dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org, 
- intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
- linux-pci@vger.kernel.org
-Subject: Re: [PATCH v2 14/16] PCI: Add iterators for devices and resources
- in bus windows
-In-Reply-To: <sashiko-outbox-250875@kernel.org>
-Message-ID: <bf375588-f087-a7e8-8fec-c56a39412701@linux.intel.com>
-References: <20261205003957.3304-1-ilpo.jarvinen@linux.intel.com>
- <20261205003957.3304-15-ilpo.jarvinen@linux.intel.com>
- <sashiko-outbox-250875@kernel.org>
+Received: from us-smtp-delivery-124.mimecast.com
+ (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BCA4110E660
+ for <amd-gfx@lists.freedesktop.org>; Sun,  6 Dec 2026 16:28:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1796574496;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=E14CSgIHnZTfN7sY+29e89tBrkJralEXz+XwKpdW5JQ=;
+ b=NmJMpkF4HzPjxVDSADfXXEgfwCS6gJ/4PJIMVWGu1EvvhM5E6U/XpJJAdTsud7sPNuYVXj
+ 1Ak68YA/1kiATIg2/O+c+3OaqQOLxEl0KTEBftefpTYf4mZMs6EDAYk+XImKXZdL+2R8X2
+ 315qzwFI+GLw2ZV+BE7tgAEOrxeoj1o=
+X-MC-Rep: binary re single
+Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-492-MGmN5zUrOSappdr-w9eCuA-1; Sun,
+ 6 Dec 2026 16:28:11 +0000
+X-MC-Unique: MGmN5zUrOSappdr-w9eCuA-1
+X-Mimecast-MFC-AGG-ID: MGmN5zUrOSappdr-w9eCuA_1796574487
+Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com
+ (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested)
+ by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id B54CF180057F; Sun,  6 Dec 2026 16:28:05 +0000 (UTC)
+Received: from onestero-thinkpadp1gen7.tpbc.csb
+ (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+ by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP
+ id 2FC281955F6D; Sun,  6 Dec 2026 16:27:57 +0000 (UTC)
+Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
+ oleg@redhat.com; Sun,  6 Dec 2026 17:28:05 +0100 (CET)
+Date: Sun, 6 Dec 2026 17:27:56 +0100
+From: Oleg Nesterov <oleg@redhat.com>
+To: Chris Mason <mason@kernel.org>
+Cc: brauner@kernel.org, ast@kernel.org, daniel@iogearbox.net,
+ andrii@kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Felix Kuehling <Felix.Kuehling@amd.com>,
+ amd-gfx@lists.freedesktop.org, akpm@linux-foundation.org,
+ peterz@infradead.org, mingo@redhat.com, kees@kernel.org,
+ viro@zeniv.linux.org.uk, jack@suse.cz, tj@kernel.org,
+ hannes@cmpxchg.org, mkoutny@suse.com, bsingharora@gmail.com,
+ eddyz87@gmail.com, memxor@gmail.com, yonghong.song@linux.dev,
+ martin.lau@linux.dev, song@kernel.org, jolsa@kernel.org,
+ emil@etsalapatis.com, ihor.solodrai@linux.dev,
+ sched-ext@lists.linux.dev, cgroups@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
+Subject: Re: [PATCH] introduce signal_struct->group_leader
+Message-ID: <axWNDGSeGWIQCV9y@redhat.com>
+References: <20261204233428.14861-1-mason@kernel.org>
+ <axWGOnzsTXMjcyRj@redhat.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="8323328-755488157-1796433161=:1171"
+In-Reply-To: <axWGOnzsTXMjcyRj@redhat.com>
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
+X-Mimecast-MFC-PROC-ID: imvBrQQSReW_zdGi9aTHHncGbYe8xPvPIAwgs7TeHp8_1796574487
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 X-Mailman-Approved-At: Mon, 07 Dec 2026 04:11:42 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -68,105 +81,27 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-9.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-  This message is in MIME format.  The first part should be readable text,
-  while the remaining parts are likely unreadable without MIME-aware tools.
+On 12/06, Oleg Nesterov wrote:
+>
+> NOTE! the patch moves cgroup_task_free() from __put_task_struct() to
+> free_task() to ensure that signal->group_leader still has ->cgroups
+> even if it has alredy exited/reaped but there is another reference
+> to its sub-thread which keeps ->signal.
 
---8323328-755488157-1796433161=:1171
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: QUOTED-PRINTABLE
+Forgot to mention... Of course this (and possibly more similar changes)
+needs a separate patch. Again, we should update the current users one by
+one; so if/when we change (say) bpf to rely on task_group_leader(), we
+should check what else should be deferred to free_task().
 
-On Sat, 5 Dec 2026, sashiko-bot@kernel.org wrote:
+And just in case... Granted, I am not sure this can actually work ;)
+I sent this "patch" just to explain the approach I have in mind.
 
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] PCI: break inside pci_bus_for_each_window_resource() only exits
->   inner loop
-> --
->=20
-> commit 73da7b0150edfd796b5aa15f8d77912a014f57a3
-> Author: Ilpo J=C3=A4rvinen <ilpo.jarvinen@linux.intel.com>
->=20
-> PCI: Add iterators for devices and resources in bus windows
->=20
-> This commit adds pci_bus_for_each_window_dev() and
-> pci_bus_for_each_window_resource() to iterate over devices on a bus (and
-> below its transparent bridges) and their resources that reside directly i=
-n
-> a given bus window.
->=20
-> > diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
-> > index 77efa4c5c960e..9d0cbe6c89917 100644
-> > --- a/drivers/pci/pci.h
-> > +++ b/drivers/pci/pci.h
->=20
-> [ ... ]
->=20
-> > @@ -546,6 +547,27 @@ bool pci_bus_clip_resource(struct pci_dev *dev, in=
-t idx);
-> >  void pci_walk_bus_locked(struct pci_bus *top,
-> >  =09=09=09 int (*cb)(struct pci_dev *, void *),
-> >  =09=09=09 void *userdata);
-> > +struct pci_dev *pci_bus_next_window_dev(struct pci_bus *bus,
-> > +=09=09=09=09=09struct pci_dev *dev);
-> > +
-> > +/*
-> > + * Iterate over the devices whose resources may reside directly in the
-> > + * windows of @bus: the devices on @bus and, recursively, the devices
-> > + * below its transparent bridges. A transparent bridge also forwards
-> > + * accesses outside of its own windows.
-> > + */
-> > +#define pci_bus_for_each_window_dev(bus, dev)=09=09=09=09\
-> > +=09for (dev =3D pci_bus_next_window_dev(bus, NULL); dev;=09=09\
-> > +=09     dev =3D pci_bus_next_window_dev(bus, dev))
-> > +
-> > +/*
-> > + * Iterate over the resources of the devices of
-> > + * pci_bus_for_each_window_dev() that reside directly in window @win.
-> > + */
-> > +#define pci_bus_for_each_window_resource(bus, win, dev, res)=09=09\
-> > +=09pci_bus_for_each_window_dev(bus, dev)=09=09=09=09\
-> > +=09=09pci_dev_for_each_resource(dev, res)=09=09=09\
-> > +=09=09=09for_each_if((res)->parent =3D=3D (win))
->=20
-> [Severity: Low]
-> Will a break statement inside pci_bus_for_each_window_resource() only exi=
-t
-> the inner pci_dev_for_each_resource() loop?
->=20
-> Because this macro nests two separate for loops, break only stops scannin=
-g
-> the current device's resources while the outer
-> pci_bus_for_each_window_dev() loop silently continues to the remaining
-> devices, executing the loop body again and overwriting dev and res.
->=20
-> Backing the iterator with a single-loop helper that finds the next matchi=
-ng
-> resource, or documenting that break is unsupported, would avoid this trap=
-=2E
+Oleg.
 
-I'm aware of this but these loops generally don't want to use break.=20
-There is not really an use case for looking up a single child resource=20
-for a bridge window. This is not a problem with the current loops and I=20
-don't foresee it becoming a realistic problem.
-
-Converting these tidy loops into next based iteration is nowhere near
-as elegant as this.
-
-C's syntax is lacking here so the macro cannot mark the inner loops=20
-transparent to a break statement (e.g. using a compiler attribute), which=
-=20
-would fulfill the natural expectation by the looks of the macro.
-
-If somebody wants, I can add a comment.
-
---=20
- i.
-
---8323328-755488157-1796433161=:1171--
