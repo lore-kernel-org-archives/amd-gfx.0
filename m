@@ -2,42 +2,89 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA538606A31D
-	for <amd-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 04:11:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D4FE606A31F
+	for <amd-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 04:11:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=beerstra.org header.i=@beerstra.org header.a=rsa-sha256 header.s=mail header.b=es4MNyZ8
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xahZEB+1
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 37D1110E952;
-	Mon,  7 Dec 2026 04:11:46 +0000 (UTC)
-Received: from mail.beerstra.org (mail.beerstra.org [217.148.134.188])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8624010E12D
- for <amd-gfx@lists.freedesktop.org>; Sat,  5 Dec 2026 22:30:20 +0000 (UTC)
-From: Jeroen Beerstra <jeroen@beerstra.org>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=beerstra.org;
- s=mail; t=1796509818;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=tfkXnOIb4AXh4UrPZ5po0GUkItVh72HspLgrIrnywtQ=;
- b=es4MNyZ8X9qWdBUWKryvoSnMLQYpGWgsxObmOeDzvj8UUEWe0tdc+3BlACtGukdU3fVVrG
- dkB7X44LDJBDCrwcz45JtJsQIh3p5etTSWr3w2TheccI8AMVz/TEtWZrT0R6GqhoPlyUyR
- xAbmFeA8DMSTj2ASGQjTA0ma41LM+PBjbhKTdnLzfaEExjMgrO49BP0kX9FnhGhBkrSS5H
- 8d/uOYsMFKVUimAOWa77t0HsFghCfPQ2Ee6fSw+SAnjmiaKTLaOH0qu6gSF4UvfRP0M/qL
- 5p2laLNweM9/UkfIoFR+BY08GWOUnogLA9Lt0th1YincVW7zC1tRvc08GcwP9A==
-X-MS-Reactions: disallow
-Message-Id: <33652FC5-C83F-44F1-9339-E8DFCC417953@beerstra.org>
-Content-Type: multipart/mixed;
- boundary="Apple-Mail=_362C3C19-732F-4C5B-B660-24105C728981"
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3339D10E053;
+	Mon,  7 Dec 2026 04:11:48 +0000 (UTC)
+Received: from mail-yw1-f180.google.com (mail-yw1-f180.google.com
+ [209.85.128.180])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3AC5E10E029
+ for <amd-gfx@lists.freedesktop.org>; Sun,  6 Dec 2026 04:12:01 +0000 (UTC)
+Received: by mail-yw1-f180.google.com with SMTP id
+ 00721157ae682-8b4c2da74c0so11265917b3.1
+ for <amd-gfx@lists.freedesktop.org>; Sat, 05 Dec 2026 20:12:01 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796530320; cv=none;
+ d=google.com; s=arc-20260327;
+ b=CcyVs2jojgnPL8JqwBbCN5nnJSBr+eSKXys6ipxSmOel8uyqZn5j8XPvcwDCm3A0sR
+ 8TzYEbkiBp7DSFLy/UEfzWaKK8FmC3TP7eeTvmuEOzDwjJ6BMvhX1jjQ1k+L6ooVR8+2
+ 0MRN21ZGizr+z4secrmRg3hpZCC8sNxc8cQ+ztvCTjT1/tqhdI7PtdVfo/3ZsVkFOjB0
+ Tl/bS7HO2A3lV6W+A/rpB3kIu9l4/8QfA+d0ojbfm44lfjZBag90u32yeLIrjlF+Tuw1
+ 4upPyJiFG1tCe5Vwdyy75KZZAD2pbKXa/iszEsZKvd7sHG/QH6zjiKW94cxwANu7D9bc
+ 8kVw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+ bh=l2ze7SyGW38YpaqX9U2adZuiSX/lMAA/5PqML/9W3K4=;
+ fh=P+ywZAJShzB9RXrIDHLSH65ms08kKazySdE4rpQAbz0=;
+ b=Mxi/hRrECEdLJNC+AV96TiT4/MN70ys/t3V+xKmeUIK2fIKHYQAC4DTWVum7jq/xZR
+ mCfdJn7fF6T2R/usDOocKc6dWHl/fqhZ4taNxAiW0lrLp9NVsrsIcct30IsyJUrboUND
+ cuqIBX97P4t6zNG5HNUjrUa5S0LlE7HuP0ZDel0HC/BPxDRBacfqGDyu0ez6Wsx1KKc8
+ GXCPznPUdrHK2MByO2nmTpyHmkHVryMC9x+F8kBVG2GnldJfkaXb8+aP+Qu9WHbJj2rg
+ dvI96qT7eDPYPmu6EOnuEdRvD4/dMIsOPxS6HupP6989Xbrys5k0mBX9qFMiaG9W0ovZ
+ XX/w==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796530320; x=1797135120; darn=lists.freedesktop.org;
+ h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=l2ze7SyGW38YpaqX9U2adZuiSX/lMAA/5PqML/9W3K4=;
+ b=xahZEB+15OQwCKM1a0FZj/nit6sNbKpB6YjRGD5Fhu7bhxhvQxRqylHEyl1qVTXUhn
+ RIPN0NqRuCVp64ExrbBUwpMqCkp1+sxrRHlMJs2QiLhYExskWoMXQaO9MIs+ZDZiJcIF
+ 9ZaxoB5RTBrKbNOiR8vZkcsnColUu+K5ebVik9+x9h8+V+fhs72VFSHRN71R6iBcXztg
+ aO1VjhCaKVXPSYjzKCd3PJncPrXE1qvlBGepNBWaDsC4vyGyMcbUIi0gafMmwVEqSn5s
+ smnKHlPM6dgU3J9vXacM6NPc9b/7lNc7vwf8+AiEyTmL25ssihG8J72Bmofid1cO5gFj
+ amWg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796530320; x=1797135120;
+ h=content-type:cc:to:subject:message-id:date:from:mime-version
+ :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=l2ze7SyGW38YpaqX9U2adZuiSX/lMAA/5PqML/9W3K4=;
+ b=0cWF+E38T3C9Qj6iHHqz/R5MVvay4JyVT89zTBFns4Ifb4r9DwlyBn0QY+JwjMQWFI
+ O9/qrQxmmEUQg+j/6UQzTe+udhTeywdzZSjdPXp4X+lUQx8TxwohtOtMT9fKCuotsIc4
+ OiC2BSR50BO/dgkH7Z3d2EPS8QXVW9hS7YssPWY32nQRUVvH+uAWkHwh5Kzg19vqiNux
+ spCDelRgCf53pZqAdfjJnBNw08qM4M0Wl+KTQZolqSQseK1q/f8sB3+ErBtCja4fCWJZ
+ 5/Yztk1n7lc+RodEtFa89qW9101pRkuv+0+gLY6BVDMrncKBZ3Q5aphoOc1QHJd8sLQx
+ npGw==
+X-Gm-Message-State: AB4q+uFL8lpEzKB17xjripY66ZsgIzZ3+fbZ13Wp+JURdjXIjQorSMkW
+ dUOUPIZACihjA6GVO1kJzq+YdaguAHyFblL7DrAYmOV7CAH59ZgQMuk8DcQEUdVnIflanwtteee
+ /q4osUJHMO4OrIGBOeDUE7C0m+wQSOoAPqfHD
+X-Gm-Gg: AZFdTZcbmpUJC9y8XCdD/Y4mXFB2QUMmQQXapCW/k+zuYdEnnnd8nMKWZmsFHduCPTc
+ OvWA+fCcyoNyExPDIXN3Ssl4eubkm54b5ihjaedDMrmhPLX/linuG3jaDCIInnV8h89ddA5TOT4
+ 3uVL4jzGBEM6P2cQ5rZCUdaIAaguep0jXaJgW88I10MAgjiOee4451MmluHvuyly6VZmwZ4qoVv
+ 7U5cqOWPcDcQIk+vo+cYCT0w4dTVx1tgcRB/bWnwZg0Yva21F4cZop55ALqPYzs/pMW+z+saZFj
+ EdRXnfW3n7MG0DY2vc902xADbUT9f8ExdTeJi5BF92j6ZbkK+/eCaDRg/xcpqVjqYTynhY3fwTG
+ ogBh7N2JGTU8+qgJIHrchg+4l/i91Xh8+oemdF6C4s2848U+ah+KCikddDsIvcdGyfIgFkTzRpd
+ 7HawqyzS/T29xDx/m8TYES/rf2N3kktMy2wciju7j7nnWd8Eym1uOUVx+1R9YgtGyJs/Kvwuvtb
+ B0g+Sm97qSvwc3JWJ0f5e3tqiSTGNstnFAVSD2I2+rZnTVX7jrNJroKRUl1QgBCfp4=
+X-Received: by 2002:a05:690c:692:b0:8b4:e9d0:71ed with SMTP id
+ 00721157ae682-8b660db4097mr24436837b3.60.1796530319938; Sat, 05 Dec 2026
+ 20:11:59 -0800 (PST)
+Received: from 101988054943 named unknown by gmailapi.google.com with
+ HTTPREST; Sat, 5 Dec 2026 23:11:59 -0500
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: Re: [REGRESSION] Suspected amdgpu graphics regression on Ryzen 9
- 7950X since 6.18.58
-Date: Sat, 5 Dec 2026 23:30:07 +0100
-In-Reply-To: <729A37E1-250D-469B-B89D-E24DFA4CABE6@beerstra.org>
-Cc: stable@vger.kernel.org,
- regressions@lists.linux.dev
+From: Jerrick Lewis <jerrick.anthony.lewis@gmail.com>
+Date: Sat, 5 Dec 2026 23:11:59 -0500
+X-Gm-Features: Aa3M54oGyLxRDNk_lbeDsXxdSDy2WeQURLnShgpIsfHjO_pZ-FmeZp_gspZoCZI
+Message-ID: <CAD6qoFkztP_ejT4JwHtzphqsL2MgSyHFj6M4f=ANBoCXn4efDA@mail.gmail.com>
+Subject: Status of "[PATCH v4 11/27] drm/amd/display: Add CH7218 PCON ID"
 To: amd-gfx@lists.freedesktop.org
-References: <729A37E1-250D-469B-B89D-E24DFA4CABE6@beerstra.org>
+Cc: harry.wentland@amd.com, alexander.deucher@amd.com
+Content-Type: multipart/alternative; boundary="0000000000008c5a870661ef4f6d"
 X-Mailman-Approved-At: Mon, 07 Dec 2026 04:11:42 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -49,166 +96,74 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=0.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-
---Apple-Mail=_362C3C19-732F-4C5B-B660-24105C728981
+--0000000000008c5a870661ef4f6d
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain;
-	charset=utf-8
 
-It turned out 6.18.57 is also good.
+Hi,
 
-I did a git bisect, good was defined as:
-    =E2=80=A2=20
-Able to boot into run level 5 with gem
-    =E2=80=A2 Able to start a GNOME 40 session
-    =E2=80=A2 Able to reboot the system cleanly form GNOME
-    =E2=80=A2 Able to start and run a Windows 11 kvm/qemu guest with the =
-NVIDIA card in passthrough mode via vfio
-    =E2=80=A2 Able to cleanly power off the Windows 11 cvm/qemu guest =
-from within Windows
-    =E2=80=A2 Able to start the Windows 11 guest again after that
-Bad as anything else.
+I would like to ask about the status of one patch from Tomasz Paku=C5=82a's
+series "drm/amd: VRR fixes, HDMI Gaming Features" (v4, 2026-02-17):
 
-According to git bisect the first offending commit is:
+[PATCH v4 11/27] drm/amd/display: Add CH7218 PCON ID
 
-commit 4b963fddf470fc55838349bdca5e86e816e68df0 (HEAD)
-Author: Long Li <leo.lilong@huawei.com>
-Date:   Tue Mar 17 09:51:54 2026 +0800
+It adds the Chrontel CH7218 (DPCD branch OUI 2B:02:F0, used in the
+Ugreen DP -> HDMI 2.1 adapter) to the FreeSync PCON whitelist and
+carries Harry's Reviewed-by. As of v7.4-rc5 the ID is still not in
+dm_freesync_pcon_whitelist[], so this adapter has no VRR on mainline.
 
-    xfs: factor out xfs_attr3_leaf_init
-        [ Upstream commit e65bb55d7f8c2041c8fdb73cd29b0b4cad4ed847 ]
-        Factor out wrapper xfs_attr3_leaf_init function, which exported =
-for
-    external use.
-        Reviewed-by: Darrick J. Wong <djwong@kernel.org>
-    Signed-off-by: Long Li <leo.lilong@huawei.com>
-    Signed-off-by: Carlos Maiolino <cem@kernel.org>
-    Stable-dep-of: b854e1c4eff3 ("xfs: close crash window in attr =
-dabtree inactivation")
-    Signed-off-by: Sasha Levin <sashal@kernel.org>
+Could this patch be taken on its own, separately from the rest of the
+series? It is two lines and does not depend on the other patches. It
+needs a trivial rebase onto the whitelist array that replaced the
+switch statement; I can send the rebased patch (keeping Tomasz as
+author) if that helps.
 
- fs/xfs/libxfs/xfs_attr_leaf.c | 22 ++++++++++++++++++++++
- fs/xfs/libxfs/xfs_attr_leaf.h |  3 +++
- 2 files changed, 25 insertions(+)
+Test data point: RX 9070 XT -> Ugreen CH7218 (firmware 07.00.54) ->
+Hisense 75U7SG, VRR working at 3840x2160@120 with DSC on 7.3.7
+(CachyOS) with the equivalent whitelist change applied.
 
-Logs are attached. Furthermore I verified that this particular problem =
-does not seem to exist on 7.4-rc5 which was current at the time I ran =
-these tests.
+One caveat from that test: on 7.3 the whitelist entry alone was not
+enough for this TV, because parse_hdmi_amd_vsdb() stopped at the first
+CTA extension block and this TV has its AMD VSDB in the second one. I
+have not tested mainline, where the AMD VSDB now comes from
+display_info.amd_vsdb.
 
-If more information is required I am willing to provide that. I realize =
-this problem is probably very specific and not very common but it has =
-been bugging me for some time now and these days it is just a matter of =
-time before some critical CVE appears that would leave me vurnable and =
-unable to update now.
+Tracker: drm/amd issue #4773 on the freedesktop GitLab.
 
+Thanks,
+Jerrick Lewis
 
---Apple-Mail=_362C3C19-732F-4C5B-B660-24105C728981
-Content-Disposition: attachment;
-	filename=bisect-6.18.57-6.18.58.log
-Content-Type: application/octet-stream;
-	x-unix-mode=0644;
-	name="bisect-6.18.57-6.18.58.log"
-Content-Transfer-Encoding: 7bit
-
-# bad: [2926d88bb7fc4608fd942453d929c39e4e5ec006] Linux 6.18.58
-# good: [2ff600d29ee478d0a8d46ef8a58afb5e038fe692] Linux 6.18.57
-git bisect start 'v6.18.58' 'v6.18.57'
-# good: [d12c834b97c36e89fdfc0684a869c802c620a076] scsi: ufs: core: Move an assignment in ufshcd_mcq_process_cqe()
-git bisect good d12c834b97c36e89fdfc0684a869c802c620a076
-# bad: [7e54ed8a780c8151350c073f3a91ca1da52c11b0] mm/damon/core: cancel damos_walk() before damon_ctx->kdamond reset
-git bisect bad 7e54ed8a780c8151350c073f3a91ca1da52c11b0
-# good: [7d6fd507464821220a40a0e55f53cda862cc15bb] fat: stop reading directory entries past the end-of-directory marker
-git bisect good 7d6fd507464821220a40a0e55f53cda862cc15bb
-# good: [50144efd23ad9f939aed83ecbc83d4a12c8b9a79] xfs: factor out xfs_attr3_node_entry_remove
-git bisect good 50144efd23ad9f939aed83ecbc83d4a12c8b9a79
-# bad: [7ea3850b9ce005e70f502b308edb2d99ca074ed3] xfs: close crash window in attr dabtree inactivation
-git bisect bad 7ea3850b9ce005e70f502b308edb2d99ca074ed3
-# good: [4b963fddf470fc55838349bdca5e86e816e68df0] xfs: factor out xfs_attr3_leaf_init
-git bisect good 4b963fddf470fc55838349bdca5e86e816e68df0
-# first bad commit: [7ea3850b9ce005e70f502b308edb2d99ca074ed3] xfs: close crash window in attr dabtree inactivation
-
---Apple-Mail=_362C3C19-732F-4C5B-B660-24105C728981
+--0000000000008c5a870661ef4f6d
+Content-Type: text/html; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain;
-	charset=utf-8
 
+<html><body><div dir=3D"auto">Hi,<br><br>I would like to ask about the stat=
+us of one patch from Tomasz Paku=C5=82a&#39;s<br>series &quot;drm/amd: VRR =
+fixes, HDMI Gaming Features&quot; (v4, 2026-02-17):<br><br>  [PATCH v4 11/2=
+7] drm/amd/display: Add CH7218 PCON ID<br><br>It adds the Chrontel CH7218 (=
+DPCD branch OUI 2B:02:F0, used in the<br>Ugreen DP -&gt; HDMI 2.1 adapter) =
+to the FreeSync PCON whitelist and<br>carries Harry&#39;s Reviewed-by. As o=
+f v7.4-rc5 the ID is still not in<br>dm_freesync_pcon_whitelist[], so this =
+adapter has no VRR on mainline.<br><br>Could this patch be taken on its own=
+, separately from the rest of the<br>series? It is two lines and does not d=
+epend on the other patches. It<br>needs a trivial rebase onto the whitelist=
+ array that replaced the<br>switch statement; I can send the rebased patch =
+(keeping Tomasz as<br>author) if that helps.<br><br>Test data point: RX 907=
+0 XT -&gt; Ugreen CH7218 (firmware 07.00.54) -&gt;<br>Hisense 75U7SG, VRR w=
+orking at 3840x2160@120 with DSC on 7.3.7<br>(CachyOS) with the equivalent =
+whitelist change applied.<br><br>One caveat from that test: on 7.3 the whit=
+elist entry alone was not<br>enough for this TV, because parse_hdmi_amd_vsd=
+b() stopped at the first<br>CTA extension block and this TV has its AMD VSD=
+B in the second one. I<br>have not tested mainline, where the AMD VSDB now =
+comes from<br>display_info.amd_vsdb.<br><br>Tracker: drm/amd issue #4773 on=
+ the freedesktop GitLab.<br><br>Thanks,<br>Jerrick Lewis<br></div></body></=
+html>
 
-
-Regards,
-
-Jeroen Beerstra
-
-> Op 17 nov 2026, om 13:46 heeft Jeroen Beerstra <jeroen@beerstra.org> =
-het volgende geschreven:
->=20
-> I am experiencing graphics problems on AlmaLinux 9 using the
-> integrated graphics of an AMD Ryzen 9 7950X.
->=20
-> Last known good: Linux 6.18.56
-> First known bad: Linux 6.18.58
-> Still affected: Linux 6.18.63
->=20
-> The symptoms vary between affected versions:
->=20
-> I first noticed a hard lockup when I powered off my Windows 11 kvm =
-session where graphics are rendered to a dedicated Nvidia RTX 5080.
-> So the first suspect was either the Nvidia hardware or kvm/qemu. Later =
-the problem got worse and I was unable to boot into run level 5 where my =
-onboard AMD graphics for my Ryzen 9 7950X gets activated. At some point =
-it appeared my system even needed a cold boot to get in a usable state =
-as there were hardware errors unrelated to the graphics at booted that =
-prevented the boot to continue that disappeared after a complete power =
-off. I think this was with 6.18.59 and 6.18.60 but not completely sure. =
-Currently with 6.18.63 the problem is: hard lockup when I power off my =
-Windows 11 kvm/qemu session with the RTX 5080 in passthrough mode and =
-hard lockup when I end my Gnome session in Linux that uses the onboard =
-AMD graphics, so my primary suspect is the amd driver. Because of the =
-hard lockups nothing gets logged, but I=E2=80=99m sure there are ways =
-around that.
->=20
-> Steps to reproduce:
->=20
->    =E2=80=A2 Boot into run level 5 on AMD graphics
->    =E2=80=A2 Reboot
->    =E2=80=A2 Lockup
->=20
-> I currently use 6.18.56, which does not exhibit the problem.
->=20
-> These kernels are built using rpmbuild from unmodified upstream
-> sources, without additional source patches. The RPM spec is based
-> on ELRepo's spec, with local changes for Secure Boot signing.
-> Secure Boot is enabled.
->=20
-> I haven=E2=80=99t changed the kernel config or firmware in between.
-> My setup is:
->    =E2=80=A2 AlmaLinux 9
->    =E2=80=A2 A custom build 6.18 kernel with secure boot but without =
-patches or other modifications
->    =E2=80=A2 I have kernel modules via dkms for: zfs, nvidia and =
-anbox. However the nvidia modules are currently completely disabled at =
-boot.
->    =E2=80=A2 System has 128GB RAM, a Ryzen 9 7950X and Nvidia RTX =
-5080. On the Linux side I run the standard Gnome that comes with =
-AlmaLinux 9: 40 on the onboard graphics for the 7950X and at the same =
-time Windows 11 via kvm/qemu on the RTX 5080.
->=20
-> Willing to provide further details if required or perform further =
-debugging.
->=20
->=20
-> #regzbot introduced: v6.18.56..v6.18.58
->=20
-> PS second attempt, didn=E2=80=99t ment to send a HTML message :(=20
->=20
-> Kind regards,
-> Jeroen Beerstra
-
-
---Apple-Mail=_362C3C19-732F-4C5B-B660-24105C728981--
+--0000000000008c5a870661ef4f6d--
