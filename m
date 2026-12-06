@@ -2,83 +2,73 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FE1B606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2280606A31D
 	for <amd-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 04:11:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=opaTpoIu
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=QU05bFix
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 957BA10E4A6;
+	by gabe.freedesktop.org (Postfix) with ESMTP id BE97B10E9F6;
 	Mon,  7 Dec 2026 04:11:49 +0000 (UTC)
-Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com
- [209.85.219.70])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 75FCF1131DF
- for <amd-gfx@lists.freedesktop.org>; Fri,  4 Dec 2026 23:42:36 +0000 (UTC)
-Received: by mail-qv1-f70.google.com with SMTP id
- 6a1803df08f44-920fb8b9859so45347866d6.2
- for <amd-gfx@lists.freedesktop.org>; Fri, 04 Dec 2026 15:42:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1796427755; x=1797032555;
- darn=lists.freedesktop.org; 
- h=content-type:cc:to:from:subject:message-id:references:mime-version
- :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=YitcLbx/Y1bv7B6x3KinwPyxxl7ultKxWoaN7oUj6os=;
- b=opaTpoIuvDfAc9wb+uMYdVaA2SbP5fwiPtaJ7Qn+bkurooMT+XZy9iRd71Y6G5hpPb
- NUmeuLY1wCOtXHBQWLW/lAUKQLFtE4W2vCOvW3IakuY59XUIGjMMm1L6Fdr6dkiCrd6n
- +k0hhV0250FfLPlYddPLY/FDPa7qlNFZgidHRuM8myXhym2wtzsoEqqeCcIBGVl10nHK
- IdI+K6uWbWLD//1PnV0ohFW4/nexbkZqYYkd6ai+OY2qAozq3O0WSsikaVMjgzZpQMts
- qP3TwsZ1+77iTD+A/i8OnkSauoHX9OsFytslmZBaZXJ2JTwGs69v0UPMvPYieXCWsnDw
- eixw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796427755; x=1797032555;
- h=content-type:cc:to:from:subject:message-id:references:mime-version
- :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=YitcLbx/Y1bv7B6x3KinwPyxxl7ultKxWoaN7oUj6os=;
- b=PgTnmyRXN+qST+DLN2+SHuOqF+B+Nc0M2H4pmc2XAAqZTBlcqZ0xQjIKLzjoxjPN1m
- kk7Qr53S+I1OAAwBHzxG1BsJVRuVmSOc4ISFHC/A+U4UJ80H9poxqQNoZ/YD+LaNII1a
- vaBZC6pWSE40mSr9VF4+Q+yQVv1pjMdEvjV1OLCbCKml/eigyK2mJPnOuILlKVI5M+DG
- ei1jcEugukWOF2BWgbw/qQSgb2/O0BfLEmRTTjd8CenUSDk9WJCuEgUkpDw4M+bfcOmM
- HcLLwRh9xsVqNA0tQmBHAZyX2zjEhXi7ShDXUxlrQiS9PMdq7nNwFtM9RAYqgXGiiFZM
- 2rsw==
-X-Forwarded-Encrypted: i=1;
- AL+hErEnst7zmpuGni/mpPBs0a8p0gcqKsxBt3ojoo2jLBZHNkE2Ar7rbVY5M79BGAmHvzLYIaIxcq/R@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHXRdIz6OHKibxRwOs2PZbyK3zjSqmbmabh5luBO8WscaK8gYNm
- R/i0+HATmZSuuf22pJI7EK4q7XoH663hlqytBK2zcEn5ontDFfRdOI1sYbwR0nFjP0LDKynpwx2
- OCEUAeAMQPilJTQ==
-X-Received: from qvxr3.prod.google.com ([2002:ad4:5763:0:b0:921:d55d:e3d3])
- (user=gildekel job=prod-delivery.src-stubby-dispatcher) by
- 2002:ad4:5ece:0:b0:921:d5e3:9c29 with SMTP id
- 6a1803df08f44-921e245b2b5mr60339966d6.23.1796427755080; 
- Fri, 04 Dec 2026 15:42:35 -0800 (PST)
-Date: Fri,  4 Dec 2026 18:42:34 -0500
-In-Reply-To: <20261111160814.21326-8-mwen@igalia.com>
+Received: from us-smtp-delivery-124.mimecast.com
+ (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0914810E4A5
+ for <amd-gfx@lists.freedesktop.org>; Sun,  6 Dec 2026 15:59:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1796572750;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=IFJs9FiQ9qI6sPfMJ4UQvHCeahC5LL+nQ3dJzYM8aFM=;
+ b=QU05bFixcrngzfNNvMINPJ4r2ORSVTqXQHYoBRjRKLv9UrhntrCULZuhvGxSsGLnGQD4wl
+ yU45epJt6BNKz+9YICRG6leFeWh1absbZHUV+zHlKDzrPd7JT3Av/xE9meNxeiC5g/6Q7z
+ BhtEh82mvpDL+He31fp9apm3vB1Bv1o=
+X-MC-Rep: binary re single
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-445-KxC3eqGVP266BCS1wgPDJw-1; Sun,
+ 6 Dec 2026 15:59:05 +0000
+X-MC-Unique: KxC3eqGVP266BCS1wgPDJw-1
+X-Mimecast-MFC-AGG-ID: KxC3eqGVP266BCS1wgPDJw_1796572741
+Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com
+ (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested)
+ by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
+ id 51EC61954B19; Sun,  6 Dec 2026 15:59:00 +0000 (UTC)
+Received: from onestero-thinkpadp1gen7.tpbc.csb
+ (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+ by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP
+ id 4123A345; Sun,  6 Dec 2026 15:58:51 +0000 (UTC)
+Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
+ oleg@redhat.com; Sun,  6 Dec 2026 16:59:00 +0100 (CET)
+Date: Sun, 6 Dec 2026 16:58:50 +0100
+From: Oleg Nesterov <oleg@redhat.com>
+To: Chris Mason <mason@kernel.org>
+Cc: brauner@kernel.org, ast@kernel.org, daniel@iogearbox.net,
+ andrii@kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Felix Kuehling <Felix.Kuehling@amd.com>,
+ amd-gfx@lists.freedesktop.org, akpm@linux-foundation.org,
+ peterz@infradead.org, mingo@redhat.com, kees@kernel.org,
+ viro@zeniv.linux.org.uk, jack@suse.cz, tj@kernel.org,
+ hannes@cmpxchg.org, mkoutny@suse.com, bsingharora@gmail.com,
+ eddyz87@gmail.com, memxor@gmail.com, yonghong.song@linux.dev,
+ martin.lau@linux.dev, song@kernel.org, jolsa@kernel.org,
+ emil@etsalapatis.com, ihor.solodrai@linux.dev,
+ sched-ext@lists.linux.dev, cgroups@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
+Subject: [PATCH] introduce signal_struct->group_leader
+Message-ID: <axWGOnzsTXMjcyRj@redhat.com>
+References: <20261204233428.14861-1-mason@kernel.org>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-References: <20261111160814.21326-1-mwen@igalia.com>
- <20261111160814.21326-8-mwen@igalia.com>
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261204234234.2131912-1-gildekel@google.com>
-Subject: Re: [PATCH v5 07/15] drm/atomic: duplicate state of all colorops
-From: Gil Dekel <gildekel@google.com>
-To: Melissa Wen <mwen@igalia.com>
-Cc: dri-devel@lists.freedesktop.org, intel-gfx@lists.freedesktop.org, 
- intel-xe@lists.freedesktop.org, amd-gfx@lists.freedesktop.org, 
- Uma Shankar <uma.shankar@intel.com>, 
- Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>,
- Sean Paul <sean@poorly.run>, airlied@gmail.com, 
- simona@ffwll.ch, mripard@kernel.org, tzimmermann@suse.de, 
- maarten.lankhorst@linux.intel.com, alexander.deucher@amd.com, 
- alex.hung@amd.com, aurabindo.pillai@amd.com, christian.koenig@amd.com, 
- harry.wentland@amd.com, sunpeng.li@amd.com, contact@emersion.fr, 
- daniels@collabora.com, sebastian.wick@redhat.com, siqueira@igalia.com, 
- Xaver Hugl <xaver.hugl@gmail.com>,
- Pekka Paalanen <pekka.paalanen@collabora.com>, 
- Matthew Schwartz <matthew.schwartz@linux.dev>, kernel-dev@igalia.com, 
- Rob Clark <robin.clark@oss.qualcomm.com>, Dmitry Baryshkov <lumag@kernel.org>, 
- Marijn Suijten <marijn.suijten@somainline.org>, linux-arm-msm@vger.kernel.org, 
- freedreno@lists.freedesktop.org, louis.chauvet@bootlin.com, 
- John Harrison <John.Harrison@igalia.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+In-Reply-To: <20261204233428.14861-1-mason@kernel.org>
+X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
+X-Mimecast-MFC-PROC-ID: huQHj-RSinf-ZGMwY091UIU92vSXhZO3sHXGnRsSPv4_1796572741
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 X-Mailman-Approved-At: Mon, 07 Dec 2026 04:11:42 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -90,35 +80,168 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-21.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Melissa,
+which currently "mirrors" task_struct->group_leader pointers. Once we
+change the current users of ->group_leader to use task_group_leader()
+we can kill the task_struct->group_leader member.
 
-Checked this against i915/xe suspend/resume paths
-(__intel_display_driver_pm_suspend() / intel_display_reset_prepare()).
-This helps i915/xe as well, since drm_mode_config_reset() resets all
-colorops on resume while i915/xe planes keep their color_pipeline, with
-no regressions or blob ref leaks spotted.
+Not for inclusion, just a draft to get an early review from AI.
+I am sure I missed something, I didn't even try to check this patch,
+not to mention test it.
 
-> Depends on skipping drm_atomic_colorop_check() for duplicated state
-> done in previous commit.
+Why. task->group_leader points to nowhere if task exits, and people
+often use it incorrectly. For example bacct_add_tsk() does
 
-Note on Sashiko's suggestion to add a Fixes tag for the earlier colorop
-duplication patch [1]: if tagged for stable, this depends on 06/15's
-state->duplicated skip (and by inspection likely 05/15 on AMD as well,
-though I have not tested AMD).
+	delta = now_ns - tsk->group_leader->start_time;
 
-[1] https://lore.kernel.org/dri-devel/20260318163629.300627-1-mwen@igalia.com/
+and tsk->group_leader can already be freed. With this patch it can do
 
-Assisted-by: Gemini
-Assisted-by: Claude:claude-fable-5.2
-Reviewed-by: Gil Dekel <gildekel@google.com>
+	scoped_guard (rcu)
+		delta = now_ns - task_group_leader(tsk)->start_time;
 
-Thanks,
-Gil
+task_group_leader(tsk) always returns an rcu-safe pointer.
+
+If same_thread_group(tsk, current) == T than this pointer is stable
+and can be dereferenced lockless.
+
+Otherwise, it must be dereferenced under rcu/tasklist and its
+->usage may be zero if the leader has already exited.
+
+NOTE! the patch moves cgroup_task_free() from __put_task_struct() to
+free_task() to ensure that signal->group_leader still has ->cgroups
+even if it has alredy exited/reaped but there is another reference
+to its sub-thread which keeps ->signal.
+
+Is it fine? In particular in the err paths in copy_process() ?
+Is it enough?
+
+Signed-off-by: Oleg Nesterov <oleg@redhat.com>
+---
+ fs/exec.c                    |  1 +
+ include/linux/sched/signal.h |  9 +++++++++
+ init/init_task.c             |  1 +
+ kernel/fork.c                | 20 ++++++++++++++++----
+ 4 files changed, 27 insertions(+), 4 deletions(-)
+
+diff --git a/fs/exec.c b/fs/exec.c
+index 8d2b14e1d455..9030fc6919d4 100644
+--- a/fs/exec.c
++++ b/fs/exec.c
+@@ -1015,6 +1015,7 @@ static int de_thread(struct task_struct *tsk)
+ 		list_replace_rcu(&leader->tasks, &tsk->tasks);
+ 		list_replace_init(&leader->sibling, &tsk->sibling);
+ 
++		rcu_assign_pointer(sig->group_leader, tsk);
+ 		tsk->group_leader = tsk;
+ 		leader->group_leader = tsk;
+ 
+diff --git a/include/linux/sched/signal.h b/include/linux/sched/signal.h
+index 85c71db615e3..357e1b5b22b1 100644
+--- a/include/linux/sched/signal.h
++++ b/include/linux/sched/signal.h
+@@ -99,6 +99,9 @@ struct signal_struct {
+ 	int			quick_threads;
+ 	struct list_head	thread_head;
+ 
++	// rcu-safe but ->usage can be 0
++	struct task_struct      *group_leader;
++
+ 	wait_queue_head_t	wait_chldexit;	/* for wait4() */
+ 
+ 	/* current thread group signal load-balancing target: */
+@@ -256,6 +259,12 @@ struct signal_struct {
+ 						 */
+ } __randomize_layout;
+ 
++static inline struct task_struct *task_group_leader(const struct task_struct *p)
++{
++	// assert same_thread_group() || rcu || tasklist
++	return rcu_dereference_raw(p->signal->group_leader);
++}
++
+ /*
+  * Bits in flags field of signal_struct.
+  */
+diff --git a/init/init_task.c b/init/init_task.c
+index ce7c2b07d855..7bef6abd6ab2 100644
+--- a/init/init_task.c
++++ b/init/init_task.c
+@@ -21,6 +21,7 @@
+ 
+ static struct signal_struct init_signals = {
+ 	.nr_threads	= 1,
++	.group_leader	= &init_task,
+ 	.thread_head	= LIST_HEAD_INIT(init_task.thread_node),
+ 	.wait_chldexit	= __WAIT_QUEUE_HEAD_INITIALIZER(init_signals.wait_chldexit),
+ 	.shared_pending	= {
+diff --git a/kernel/fork.c b/kernel/fork.c
+index d55a7d21a8fb..127ab96408f8 100644
+--- a/kernel/fork.c
++++ b/kernel/fork.c
+@@ -532,6 +532,10 @@ void put_task_stack(struct task_struct *tsk)
+ 
+ void free_task(struct task_struct *tsk)
+ {
++	// false if called by bad_fork_free:
++	if (tsk->exit_state)
++		cgroup_task_free(tsk);
++
+ #ifdef CONFIG_SECCOMP
+ 	WARN_ON_ONCE(tsk->seccomp.filter);
+ #endif
+@@ -775,26 +779,33 @@ static inline void free_signal_struct(struct signal_struct *sig)
+ 
+ static inline void put_signal_struct(struct signal_struct *sig)
+ {
+-	if (refcount_dec_and_test(&sig->sigcnt))
++	if (refcount_dec_and_test(&sig->sigcnt)) {
++		// can't do this in free_signal_struct()
++		free_task(READ_ONCE(sig->group_leader));
+ 		free_signal_struct(sig);
++	}
+ }
+ 
+ void __put_task_struct(struct task_struct *tsk)
+ {
++	bool free;
++
+ 	WARN_ON(!tsk->exit_state);
+ 	WARN_ON(refcount_read(&tsk->usage));
+ 	WARN_ON(tsk == current);
+ 
+ 	unwind_task_free(tsk);
+ 	io_uring_free(tsk);
+-	cgroup_task_free(tsk);
+ 	task_numa_free(tsk, true);
+ 	security_task_free(tsk);
+ 	exit_creds(tsk);
+ 	delayacct_tsk_free(tsk);
+-	put_signal_struct(tsk->signal);
+ 	sched_core_free(tsk);
+-	free_task(tsk);
++	// Explain why this check can't be false positive/negative
++	free = rcu_access_pointer(tsk->signal->group_leader) != tsk;
++	put_signal_struct(tsk->signal);
++	if (free)
++		free_task(tsk);
+ }
+ EXPORT_SYMBOL_GPL(__put_task_struct);
+ 
+@@ -1770,6 +1781,7 @@ static int copy_signal(u64 clone_flags, struct task_struct *tsk)
+ 	atomic_set(&sig->live, 1);
+ 	refcount_set(&sig->sigcnt, 1);
+ 
++	RCU_INIT_POINTER(sig->group_leader, tsk);
+ 	/* list_add(thread_node, thread_head) without INIT_LIST_HEAD() */
+ 	sig->thread_head = (struct list_head)LIST_HEAD_INIT(tsk->thread_node);
+ 	tsk->thread_node = (struct list_head)LIST_HEAD_INIT(sig->thread_head);
+-- 
+2.55.0
+
+
