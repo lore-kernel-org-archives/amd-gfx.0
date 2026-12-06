@@ -2,73 +2,76 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2280606A31D
-	for <amd-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 04:11:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AAC9606A31F
+	for <amd-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 04:11:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=QU05bFix
+	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=FuQ52u2M
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BE97B10E9F6;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9F9E110E975;
 	Mon,  7 Dec 2026 04:11:49 +0000 (UTC)
-Received: from us-smtp-delivery-124.mimecast.com
- (us-smtp-delivery-124.mimecast.com [170.10.129.124])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0914810E4A5
- for <amd-gfx@lists.freedesktop.org>; Sun,  6 Dec 2026 15:59:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1796572750;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=IFJs9FiQ9qI6sPfMJ4UQvHCeahC5LL+nQ3dJzYM8aFM=;
- b=QU05bFixcrngzfNNvMINPJ4r2ORSVTqXQHYoBRjRKLv9UrhntrCULZuhvGxSsGLnGQD4wl
- yU45epJt6BNKz+9YICRG6leFeWh1absbZHUV+zHlKDzrPd7JT3Av/xE9meNxeiC5g/6Q7z
- BhtEh82mvpDL+He31fp9apm3vB1Bv1o=
-X-MC-Rep: binary re single
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-445-KxC3eqGVP266BCS1wgPDJw-1; Sun,
- 6 Dec 2026 15:59:05 +0000
-X-MC-Unique: KxC3eqGVP266BCS1wgPDJw-1
-X-Mimecast-MFC-AGG-ID: KxC3eqGVP266BCS1wgPDJw_1796572741
-Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com
- (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de
+ [188.68.63.170])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7945B10E1E6
+ for <amd-gfx@lists.freedesktop.org>; Sun,  6 Dec 2026 10:55:43 +0000 (UTC)
+Received: from mors-relay8203.netcup.net (localhost [127.0.0.1])
+ by mors-relay8203.netcup.net (Postfix) with ESMTPS id 4jj2Fn4LkMz8qs0;
+ Sun,  6 Dec 2026 10:55:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
+ s=key2; t=1796554541;
+ bh=ilucCQSgDSV4H3mTOJnVzguTKnuScxCQfZENrFIdfAs=;
+ h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+ b=FuQ52u2MXLjxyTKcGmDA0+L2sDLDIp4kDe2CmAjm9B56SSybjjMwbgQOu/UqH19cq
+ 2a60GbeORYwjIEIP8CKyoHviEehNeQoHWuKaw7QFYb9mjgqNfDXHx5MQRMXmoterby
+ KiAcm9MZvz5B/2vfXZJkQO/lhGFozAh9J7YWbwUlim6tygObFdc2DMDk8VOk+y7DAo
+ ES684N76F0yb4SUkJqoWnTXu0O7h+GV84dtlAVR73iat9JEFJMz557GW8Tse8Sqs2R
+ H3PRDiu8yx7aThG6UH0Q+9+dB3FuXEvd4L+W9WPHlm1/am1ZIRn3YC3ehcgnidTPDt
+ PNDo2GazxdopA==
+Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
+ by mors-relay8203.netcup.net (Postfix) with ESMTPS id 4jj2Fn3fjlz8qmS;
+ Sun,  6 Dec 2026 10:55:41 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at policy01-mors.netcup.net
+X-Spam-Score: -2.899
+X-Spam-Level: 
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
+Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested)
- by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS
- id 51EC61954B19; Sun,  6 Dec 2026 15:59:00 +0000 (UTC)
-Received: from onestero-thinkpadp1gen7.tpbc.csb
- (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
- by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP
- id 4123A345; Sun,  6 Dec 2026 15:58:51 +0000 (UTC)
-Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
- oleg@redhat.com; Sun,  6 Dec 2026 16:59:00 +0100 (CET)
-Date: Sun, 6 Dec 2026 16:58:50 +0100
-From: Oleg Nesterov <oleg@redhat.com>
-To: Chris Mason <mason@kernel.org>
-Cc: brauner@kernel.org, ast@kernel.org, daniel@iogearbox.net,
- andrii@kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org,
- Felix Kuehling <Felix.Kuehling@amd.com>,
- amd-gfx@lists.freedesktop.org, akpm@linux-foundation.org,
- peterz@infradead.org, mingo@redhat.com, kees@kernel.org,
- viro@zeniv.linux.org.uk, jack@suse.cz, tj@kernel.org,
- hannes@cmpxchg.org, mkoutny@suse.com, bsingharora@gmail.com,
- eddyz87@gmail.com, memxor@gmail.com, yonghong.song@linux.dev,
- martin.lau@linux.dev, song@kernel.org, jolsa@kernel.org,
- emil@etsalapatis.com, ihor.solodrai@linux.dev,
- sched-ext@lists.linux.dev, cgroups@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
-Subject: [PATCH] introduce signal_struct->group_leader
-Message-ID: <axWGOnzsTXMjcyRj@redhat.com>
-References: <20261204233428.14861-1-mason@kernel.org>
+ key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest
+ SHA256) (No client certificate requested)
+ by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jj2Fl26YHz8v1w;
+ Sun,  6 Dec 2026 11:55:39 +0100 (CET)
+Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown
+ [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
+ by mxe9fb.netcup.net (Postfix) with ESMTPSA id 5FE155F8B3;
+ Sun,  6 Dec 2026 11:55:34 +0100 (CET)
+Authentication-Results: mxe9fb;
+ spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f)
+ smtp.mailfrom=regressions@leemhuis.info
+ smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
+Received-SPF: pass (mxe9fb: connection is authenticated)
+Message-ID: <589ace3e-5c10-400c-8273-159bf92d8b56@leemhuis.info>
+Date: Sun, 6 Dec 2026 11:55:32 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-In-Reply-To: <20261204233428.14861-1-mason@kernel.org>
-X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
-X-Mimecast-MFC-PROC-ID: huQHj-RSinf-ZGMwY091UIU92vSXhZO3sHXGnRsSPv4_1796572741
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+User-Agent: Mozilla Thunderbird
+Subject: Re: [REGRESSION] Suspected amdgpu graphics regression on Ryzen 9
+ 7950X since 6.18.58
+To: Jeroen Beerstra <jeroen@beerstra.org>, amd-gfx@lists.freedesktop.org
+Cc: stable@vger.kernel.org, regressions@lists.linux.dev
+References: <729A37E1-250D-469B-B89D-E24DFA4CABE6@beerstra.org>
+ <33652FC5-C83F-44F1-9339-E8DFCC417953@beerstra.org>
+From: Thorsten Leemhuis <regressions@leemhuis.info>
+Content-Language: de-DE, en-US
+In-Reply-To: <33652FC5-C83F-44F1-9339-E8DFCC417953@beerstra.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-PPP-Message-ID: <179655453465.1628396.4255455077903958718@mxe9fb.netcup.net>
+X-Rspamd-Server: rspamd-worker-8404
+X-Rspamd-Queue-Id: 5FE155F8B3
+X-NC-CID: Wsq1vagsDzHgPhAcAMqKVRnFMlW/ZZLREKEFL3gzd8CJ7ctaykc=
 X-Mailman-Approved-At: Mon, 07 Dec 2026 04:11:42 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -80,168 +83,102 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-which currently "mirrors" task_struct->group_leader pointers. Once we
-change the current users of ->group_leader to use task_group_leader()
-we can kill the task_struct->group_leader member.
+On 12/5/26 23:30, Jeroen Beerstra wrote:
+> It turned out 6.18.57 is also good.
+> 
+> I did a git bisect, good was defined as:
+>     • 
+> Able to boot into run level 5 with gem
+>     • Able to start a GNOME 40 session
+>     • Able to reboot the system cleanly form GNOME
+>     • Able to start and run a Windows 11 kvm/qemu guest with the NVIDIA card in passthrough mode via vfio
+>     • Able to cleanly power off the Windows 11 cvm/qemu guest from within Windows
+>     • Able to start the Windows 11 guest again after that
+> Bad as anything else.
+> 
+> According to git bisect the first offending commit is:
 
-Not for inclusion, just a draft to get an early review from AI.
-I am sure I missed something, I didn't even try to check this patch,
-not to mention test it.
+hmmm, a xfs commits is a bit odd, but definitely possible. Just to be
+sure: could you first verify if latest 6.18.y is still affected and if
+reverting that commits there fixes the problem (you might need to revert
+later xfs changes that touch the area to do that, if there are any).
 
-Why. task->group_leader points to nowhere if task exits, and people
-often use it incorrectly. For example bacct_add_tsk() does
+Ciao, Thorsten
 
-	delta = now_ns - tsk->group_leader->start_time;
-
-and tsk->group_leader can already be freed. With this patch it can do
-
-	scoped_guard (rcu)
-		delta = now_ns - task_group_leader(tsk)->start_time;
-
-task_group_leader(tsk) always returns an rcu-safe pointer.
-
-If same_thread_group(tsk, current) == T than this pointer is stable
-and can be dereferenced lockless.
-
-Otherwise, it must be dereferenced under rcu/tasklist and its
-->usage may be zero if the leader has already exited.
-
-NOTE! the patch moves cgroup_task_free() from __put_task_struct() to
-free_task() to ensure that signal->group_leader still has ->cgroups
-even if it has alredy exited/reaped but there is another reference
-to its sub-thread which keeps ->signal.
-
-Is it fine? In particular in the err paths in copy_process() ?
-Is it enough?
-
-Signed-off-by: Oleg Nesterov <oleg@redhat.com>
----
- fs/exec.c                    |  1 +
- include/linux/sched/signal.h |  9 +++++++++
- init/init_task.c             |  1 +
- kernel/fork.c                | 20 ++++++++++++++++----
- 4 files changed, 27 insertions(+), 4 deletions(-)
-
-diff --git a/fs/exec.c b/fs/exec.c
-index 8d2b14e1d455..9030fc6919d4 100644
---- a/fs/exec.c
-+++ b/fs/exec.c
-@@ -1015,6 +1015,7 @@ static int de_thread(struct task_struct *tsk)
- 		list_replace_rcu(&leader->tasks, &tsk->tasks);
- 		list_replace_init(&leader->sibling, &tsk->sibling);
- 
-+		rcu_assign_pointer(sig->group_leader, tsk);
- 		tsk->group_leader = tsk;
- 		leader->group_leader = tsk;
- 
-diff --git a/include/linux/sched/signal.h b/include/linux/sched/signal.h
-index 85c71db615e3..357e1b5b22b1 100644
---- a/include/linux/sched/signal.h
-+++ b/include/linux/sched/signal.h
-@@ -99,6 +99,9 @@ struct signal_struct {
- 	int			quick_threads;
- 	struct list_head	thread_head;
- 
-+	// rcu-safe but ->usage can be 0
-+	struct task_struct      *group_leader;
-+
- 	wait_queue_head_t	wait_chldexit;	/* for wait4() */
- 
- 	/* current thread group signal load-balancing target: */
-@@ -256,6 +259,12 @@ struct signal_struct {
- 						 */
- } __randomize_layout;
- 
-+static inline struct task_struct *task_group_leader(const struct task_struct *p)
-+{
-+	// assert same_thread_group() || rcu || tasklist
-+	return rcu_dereference_raw(p->signal->group_leader);
-+}
-+
- /*
-  * Bits in flags field of signal_struct.
-  */
-diff --git a/init/init_task.c b/init/init_task.c
-index ce7c2b07d855..7bef6abd6ab2 100644
---- a/init/init_task.c
-+++ b/init/init_task.c
-@@ -21,6 +21,7 @@
- 
- static struct signal_struct init_signals = {
- 	.nr_threads	= 1,
-+	.group_leader	= &init_task,
- 	.thread_head	= LIST_HEAD_INIT(init_task.thread_node),
- 	.wait_chldexit	= __WAIT_QUEUE_HEAD_INITIALIZER(init_signals.wait_chldexit),
- 	.shared_pending	= {
-diff --git a/kernel/fork.c b/kernel/fork.c
-index d55a7d21a8fb..127ab96408f8 100644
---- a/kernel/fork.c
-+++ b/kernel/fork.c
-@@ -532,6 +532,10 @@ void put_task_stack(struct task_struct *tsk)
- 
- void free_task(struct task_struct *tsk)
- {
-+	// false if called by bad_fork_free:
-+	if (tsk->exit_state)
-+		cgroup_task_free(tsk);
-+
- #ifdef CONFIG_SECCOMP
- 	WARN_ON_ONCE(tsk->seccomp.filter);
- #endif
-@@ -775,26 +779,33 @@ static inline void free_signal_struct(struct signal_struct *sig)
- 
- static inline void put_signal_struct(struct signal_struct *sig)
- {
--	if (refcount_dec_and_test(&sig->sigcnt))
-+	if (refcount_dec_and_test(&sig->sigcnt)) {
-+		// can't do this in free_signal_struct()
-+		free_task(READ_ONCE(sig->group_leader));
- 		free_signal_struct(sig);
-+	}
- }
- 
- void __put_task_struct(struct task_struct *tsk)
- {
-+	bool free;
-+
- 	WARN_ON(!tsk->exit_state);
- 	WARN_ON(refcount_read(&tsk->usage));
- 	WARN_ON(tsk == current);
- 
- 	unwind_task_free(tsk);
- 	io_uring_free(tsk);
--	cgroup_task_free(tsk);
- 	task_numa_free(tsk, true);
- 	security_task_free(tsk);
- 	exit_creds(tsk);
- 	delayacct_tsk_free(tsk);
--	put_signal_struct(tsk->signal);
- 	sched_core_free(tsk);
--	free_task(tsk);
-+	// Explain why this check can't be false positive/negative
-+	free = rcu_access_pointer(tsk->signal->group_leader) != tsk;
-+	put_signal_struct(tsk->signal);
-+	if (free)
-+		free_task(tsk);
- }
- EXPORT_SYMBOL_GPL(__put_task_struct);
- 
-@@ -1770,6 +1781,7 @@ static int copy_signal(u64 clone_flags, struct task_struct *tsk)
- 	atomic_set(&sig->live, 1);
- 	refcount_set(&sig->sigcnt, 1);
- 
-+	RCU_INIT_POINTER(sig->group_leader, tsk);
- 	/* list_add(thread_node, thread_head) without INIT_LIST_HEAD() */
- 	sig->thread_head = (struct list_head)LIST_HEAD_INIT(tsk->thread_node);
- 	tsk->thread_node = (struct list_head)LIST_HEAD_INIT(sig->thread_head);
--- 
-2.55.0
-
+> commit 4b963fddf470fc55838349bdca5e86e816e68df0 (HEAD)
+> Author: Long Li <leo.lilong@huawei.com>
+> Date:   Tue Mar 17 09:51:54 2026 +0800
+> 
+>     xfs: factor out xfs_attr3_leaf_init
+>         [ Upstream commit e65bb55d7f8c2041c8fdb73cd29b0b4cad4ed847 ]
+>         Factor out wrapper xfs_attr3_leaf_init function, which exported for
+>     external use.
+>         Reviewed-by: Darrick J. Wong <djwong@kernel.org>
+>     Signed-off-by: Long Li <leo.lilong@huawei.com>
+>     Signed-off-by: Carlos Maiolino <cem@kernel.org>
+>     Stable-dep-of: b854e1c4eff3 ("xfs: close crash window in attr dabtree inactivation")
+>     Signed-off-by: Sasha Levin <sashal@kernel.org>
+> 
+>  fs/xfs/libxfs/xfs_attr_leaf.c | 22 ++++++++++++++++++++++
+>  fs/xfs/libxfs/xfs_attr_leaf.h |  3 +++
+>  2 files changed, 25 insertions(+)
+> 
+> Logs are attached. Furthermore I verified that this particular problem does not seem to exist on 7.4-rc5 which was current at the time I ran these tests.
+> 
+> If more information is required I am willing to provide that. I realize this problem is probably very specific and not very common but it has been bugging me for some time now and these days it is just a matter of time before some critical CVE appears that would leave me vurnable and unable to update now.
+> 
+> 
+> 
+> 
+> Regards,
+> 
+> Jeroen Beerstra
+> 
+>> Op 17 nov 2026, om 13:46 heeft Jeroen Beerstra <jeroen@beerstra.org> het volgende geschreven:
+>>
+>> I am experiencing graphics problems on AlmaLinux 9 using the
+>> integrated graphics of an AMD Ryzen 9 7950X.
+>>
+>> Last known good: Linux 6.18.56
+>> First known bad: Linux 6.18.58
+>> Still affected: Linux 6.18.63
+>>
+>> The symptoms vary between affected versions:
+>>
+>> I first noticed a hard lockup when I powered off my Windows 11 kvm session where graphics are rendered to a dedicated Nvidia RTX 5080.
+>> So the first suspect was either the Nvidia hardware or kvm/qemu. Later the problem got worse and I was unable to boot into run level 5 where my onboard AMD graphics for my Ryzen 9 7950X gets activated. At some point it appeared my system even needed a cold boot to get in a usable state as there were hardware errors unrelated to the graphics at booted that prevented the boot to continue that disappeared after a complete power off. I think this was with 6.18.59 and 6.18.60 but not completely sure. Currently with 6.18.63 the problem is: hard lockup when I power off my Windows 11 kvm/qemu session with the RTX 5080 in passthrough mode and hard lockup when I end my Gnome session in Linux that uses the onboard AMD graphics, so my primary suspect is the amd driver. Because of the hard lockups nothing gets logged, but I’m sure there are ways around that.
+>>
+>> Steps to reproduce:
+>>
+>>    • Boot into run level 5 on AMD graphics
+>>    • Reboot
+>>    • Lockup
+>>
+>> I currently use 6.18.56, which does not exhibit the problem.
+>>
+>> These kernels are built using rpmbuild from unmodified upstream
+>> sources, without additional source patches. The RPM spec is based
+>> on ELRepo's spec, with local changes for Secure Boot signing.
+>> Secure Boot is enabled.
+>>
+>> I haven’t changed the kernel config or firmware in between.
+>> My setup is:
+>>    • AlmaLinux 9
+>>    • A custom build 6.18 kernel with secure boot but without patches or other modifications
+>>    • I have kernel modules via dkms for: zfs, nvidia and anbox. However the nvidia modules are currently completely disabled at boot.
+>>    • System has 128GB RAM, a Ryzen 9 7950X and Nvidia RTX 5080. On the Linux side I run the standard Gnome that comes with AlmaLinux 9: 40 on the onboard graphics for the 7950X and at the same time Windows 11 via kvm/qemu on the RTX 5080.
+>>
+>> Willing to provide further details if required or perform further debugging.
+>>
+>>
+>> #regzbot introduced: v6.18.56..v6.18.58
+>>
+>> PS second attempt, didn’t ment to send a HTML message :( 
+>>
+>> Kind regards,
+>> Jeroen Beerstra
+> 
 
