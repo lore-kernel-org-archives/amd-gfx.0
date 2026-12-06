@@ -2,84 +2,92 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 827C8606A31D
-	for <amd-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 04:12:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C68B606A31F
+	for <amd-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 04:12:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=X40bWhqG
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wv2UBzNL
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 07A1910EDA8;
+	by gabe.freedesktop.org (Postfix) with ESMTP id D5F4F10EEB9;
 	Mon,  7 Dec 2026 04:12:15 +0000 (UTC)
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com
- [209.85.222.198])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 96AAE1131CA
- for <amd-gfx@lists.freedesktop.org>; Fri,  4 Dec 2026 23:42:33 +0000 (UTC)
-Received: by mail-qk1-f198.google.com with SMTP id
- af79cd13be357-949dc497896so165201585a.0
- for <amd-gfx@lists.freedesktop.org>; Fri, 04 Dec 2026 15:42:33 -0800 (PST)
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com
+ [209.85.221.47])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4DB8910E2DC
+ for <amd-gfx@lists.freedesktop.org>; Sun,  6 Dec 2026 09:29:07 +0000 (UTC)
+Received: by mail-wr1-f47.google.com with SMTP id
+ ffacd0b85a97d-49083b985d2so211414f8f.2
+ for <amd-gfx@lists.freedesktop.org>; Sun, 06 Dec 2026 01:29:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1796427752; x=1797032552;
- darn=lists.freedesktop.org; 
- h=content-type:cc:to:from:subject:message-id:references:mime-version
- :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=aF7iQSu/0NQxmpbRAjmP5x0afKt9+t2a9N2OBHq7nYo=;
- b=X40bWhqGUQ2vhTTm50+X6RXTVvibqAgYImZpVnJm/IGizGcmbPdB4eXH6oyf/38ZAl
- Fces0i736zQDb6OKYPArs/u37gDCg5iz6RLQS2i36BHKeAKz7fY6aZ1W6/A5Gg22STm0
- M3Vy2OdWUpwKpMkQNTJtgVBnG+PIoLRR0Mff92F+zP8qF2WyFfDX6V6Yr2iQM+1LDuAU
- DDADPefL1z4NhwOFTc7ceJZPn45tmuEEYTVWQM9gxmq49IVVfZnXQraSjnj2RZUdivUd
- Soik2tv7wsYaxL3LWimJgK0XxbJ5Oh0+bmemivQQZdTLUbSFmqX6IH6tBl+l3eHmqEJq
- nSbQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796427752; x=1797032552;
- h=content-type:cc:to:from:subject:message-id:references:mime-version
- :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+ d=gmail.com; s=20260707; t=1796549346; x=1797154146; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=aF7iQSu/0NQxmpbRAjmP5x0afKt9+t2a9N2OBHq7nYo=;
- b=GCAqE3ycaWSrewInkTnYmlSUMM84ReArGnOgOHaUI53M2B6ENCVBAYmvcsipbY1v+I
- tZC2DJsA2iC/OJE6WPbUz2sBDgCkZxmCNXykJS90/JqK0GCVQN10Kt7oWrbkspMN8Q69
- fm0E/RiOe2663BzN+32TNJIQ3tPenAbEAXX0fzcWa5+sPt0tGnhgDWEN8VpLMPrN3C/N
- r0MvxRB9itTGz7VXt7JN1EEWweGuEpbUwygAxUrPyJakqzFeaMY/eiguejovoMXw/3uZ
- bIfmGBXXIIVAS+OhzVzJKSdV2i36uxBu+g2WyVPS2ju1HYqKVLy3zY+9R6CpqyZbhMOA
- TXtQ==
+ bh=CapZqSOv695UbBLoxK6tFBhfCcAiWBX9bfewsPslVZ8=;
+ b=Wv2UBzNLP4SdOiUEO3r/b0N75ghU9nggjJNRNlcbJX8ZCNBX+cAl+oML9uacf8SV2r
+ hWMOGi107l/CNQBZD5mHeDLH856eDaU3ud+2twTh2Qw2pfzXZXFXN9tqT9pc8ayjoDXE
+ tnVbLPLPcdhCrarzh/3PqVoI/L/ER6k6SkRtil4fHK/0gVO3n+qtSq6oPcXt1LL5okAq
+ c/hNcOYrBJTdRHmYkCrb2fPjeAIGWWPcJu13m05XaABKYg/ZGN2GaelEQR8UwP81b0Ue
+ GAQ4MThFTvzpf+R2scgFInq2r25vGALNjZ3DyGKrrTy5k7qmj63sLCD3FNoVNIZHltBj
+ 2otQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796549346; x=1797154146;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=CapZqSOv695UbBLoxK6tFBhfCcAiWBX9bfewsPslVZ8=;
+ b=GmGzP+SAUkOpMmvNJHVKOueNnh1OXB2YSOs8KOgKT9PntFLythlrPmJKm0m09sXAv9
+ VYVDgETWoAHjEB8UMzA8SLMDp2loIlpct5gsoOe1qLXTWiLzNNP5mmTyRLC9A2vl/fGa
+ 5FjbSHSdAs09I8Ptys3pPdOuAP8Z/TqWIpUYnjUQoY8M5e4j55L8fEhx7iBfbQ0LeyoJ
+ 8G8jkJDNR2X9Rnron8ItOTe0G1kIqEoqtlb2g37Isyiz53tx1KrFW0op6yk8HoCRE3d9
+ l9iS6SLHmcxtDKQb9BIAA/Yw6T8c+gG/HJMgvGEVmH5qMJrrXMiP8pdRBCvYW77prKB5
+ PCSA==
 X-Forwarded-Encrypted: i=1;
- AL+hErEGsQ44CtSyHfueCm8gx4XPO9tCcQVT9oR06CBxnzl+msy6obuSAdn5krzKTTS1tcnx3pqtyfWo@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z93P6T6EG2ycaLc6V0MIb5DKzLYkDsnZNMGdEm2cpGsiXLiyaWv
- T4ObfCrJ0ckBQFBJUZtLqJqfSQr4qY6PDCmDyHuBZilJrsBVwBh8s91y/As7kb3KkhxqN4l/Sjt
- jBhNtTqkLFlYZzw==
-X-Received: from qknvm2.prod.google.com ([2002:a05:620a:7182:b0:949:5752:bf6d])
- (user=gildekel job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:620a:488f:b0:949:74d8:470e with SMTP id
- af79cd13be357-94a8268864emr589527985a.5.1796427752202; 
- Fri, 04 Dec 2026 15:42:32 -0800 (PST)
-Date: Fri,  4 Dec 2026 18:42:31 -0500
-In-Reply-To: <20261111160814.21326-4-mwen@igalia.com>
+ AL+hErGQ67Cit8lwlUAtlErNrrGuytKQf5RY4gOPTJFmoohEX4vmoxFD15c6Dp0zs6EO8eIyf1ZG5p7M@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uHpg5QQDyzBzXXbOdUV4qgqbYbM2Qq8B20MqCzUpamhU9RtVWw7
+ /TIOBSALxbdDYpMXJ1q0z6AZW+JabJdshKLpPoykC10plgDgULBxvtfZ
+X-Gm-Gg: AZFdTZfP8TensVimgNSFEhdLyv6du/XU0hOFR/NIYemJRo/HgQqhH9L+LVhZhvkQfqr
+ apD0h2z8ycyqgK7/F6ev8cSRroxBvxvS9rkMOK1nM7zfpINR2HY6uPsf0WeuEtIGAXoUFElvc8B
+ 922TP/OS5tL9W4fIpJHq9CfoK/iDJxI0N5ultggmnanNJ+A+YZBCjzjQBdpX/nMKlxFjdbFSwx+
+ i4zhVodndOFtAdO22aEw464b2Dw6gilfvzijp9F3ohI4CL3qSrlgjSPumWUzdSaQljFaCaUdJu2
+ 1C8R6GWBS7wjRh5WWAZXeL0EQcuVGrtnUslqkrP7yR5kssY5NUUdS9V1pd6N0ZQVQWW3ytSkbQD
+ 4rWSW89F+mo+aPvbIPyvyXmLCAe/F5OnjA8aamTWsi2xGG6uUAdT2C76aOPOejsHJxsN8IpUz+8
+ SYLC12xg1pcboT7b4x9ZGeQins7VJFYEnPlg0VGcj8rVot2VfGBLgnlM5ye2hd3BsVV+2v4cb9t
+ kNCOBG+UBNeXNwN+NoTV8/i8yUdGawiCk2LcaKdhiJyctKf9+jiFOI+7pT2EWP1rAVFdyNkWz/x
+ MgL+VQoNxzzUa3W6djPDrDt+5MfNgwASKB5+oGzJMyOp9A==
+X-Received: by 2002:a05:6000:230e:b0:4c8:1a8:1fb4 with SMTP id
+ ffacd0b85a97d-4d42db336eemr10296817f8f.4.1796549345569; 
+ Sun, 06 Dec 2026 01:29:05 -0800 (PST)
+Received: from Termis-ROG-FLOW-Z13 ([5.156.12.245])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4d174fe6fc7sm17925421f8f.57.2026.12.06.01.29.02
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sun, 06 Dec 2026 01:29:05 -0800 (PST)
+From: Seifelden Abdelmonem <saif.elden.hatim@gmail.com>
+To: Sakari Ailus <sakari.ailus@linux.intel.com>
+Cc: Seifelden Abdelmonem <saif.elden.hatim@gmail.com>,
+ Mario Limonciello <superm1@kernel.org>,
+ Alex Deucher <alexander.deucher@amd.com>, Hans de Goede <hansg@kernel.org>,
+ =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ Bin Du <bin.du@amd.com>, Nirujogi Pratap <pratap.nirujogi@amd.com>,
+ Benjamin Chan <benjamin.chan@amd.com>, King Li <King.Li@amd.com>,
+ Caspar Adriani <caspar.adriani@proton.me>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+ Arec Kao <arec.kao@intel.com>, Mauro Carvalho Chehab <mchehab@kernel.org>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ platform-driver-x86@vger.kernel.org, linux-media@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH 2/3] platform/x86: amd_isp4: add the OV13B10
+ (OMNI13B1) board configuration
+Date: Sun,  6 Dec 2026 12:28:57 +0300
+Message-ID: <20261206092859.29516-1-saif.elden.hatim@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <aw84eTXIVXvRtVKy@kekkonen.localdomain>
+References: <20261103155313.114347-1-saif.elden.hatim@gmail.com>
+ <20261103155313.114347-3-saif.elden.hatim@gmail.com>
+ <aw84eTXIVXvRtVKy@kekkonen.localdomain>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-References: <20261111160814.21326-1-mwen@igalia.com>
- <20261111160814.21326-4-mwen@igalia.com>
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261204234231.2131404-1-gildekel@google.com>
-Subject: Re: [PATCH v5 03/15] drm/atomic: only add states of active or
- transient active colorops
-From: Gil Dekel <gildekel@google.com>
-To: Melissa Wen <mwen@igalia.com>
-Cc: dri-devel@lists.freedesktop.org, intel-gfx@lists.freedesktop.org, 
- intel-xe@lists.freedesktop.org, amd-gfx@lists.freedesktop.org, 
- Uma Shankar <uma.shankar@intel.com>, 
- Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>,
- Sean Paul <sean@poorly.run>, airlied@gmail.com, 
- simona@ffwll.ch, mripard@kernel.org, tzimmermann@suse.de, 
- maarten.lankhorst@linux.intel.com, alexander.deucher@amd.com, 
- alex.hung@amd.com, aurabindo.pillai@amd.com, christian.koenig@amd.com, 
- harry.wentland@amd.com, sunpeng.li@amd.com, contact@emersion.fr, 
- daniels@collabora.com, sebastian.wick@redhat.com, siqueira@igalia.com, 
- Xaver Hugl <xaver.hugl@gmail.com>,
- Pekka Paalanen <pekka.paalanen@collabora.com>, 
- Matthew Schwartz <matthew.schwartz@linux.dev>, kernel-dev@igalia.com, 
- Rob Clark <robin.clark@oss.qualcomm.com>, Dmitry Baryshkov <lumag@kernel.org>, 
- Marijn Suijten <marijn.suijten@somainline.org>, linux-arm-msm@vger.kernel.org, 
- freedreno@lists.freedesktop.org, louis.chauvet@bootlin.com, 
- John Harrison <John.Harrison@igalia.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Mon, 07 Dec 2026 04:11:42 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -91,67 +99,42 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-21.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Melissa,
+Hi Sakari,
 
-Checked this against i915/xe (including intel_load_detect's
-drm_atomic_add_affected_planes() call) and it looks good there. A few
-small comments inline.
+On Tue, Dec 01, 2026 at 11:13:29PM +0200, Sakari Ailus wrote:
+> Just a question about the cameras with AMD ISP4 -- the isp4 driver in
+> upstream doesn't use sensor drivers, which would be consumers of this
+> information, at all. Is there an intention to change this?
 
-> Only consider affected colorop states those that are part of an active
-> color pipeline or a pipeline that is about to be activated or
-> deactivated in the same atomic commit, i.e., colorop is in the chain of
-> old/new plane color pipeline property. To cover color_pipeline
-> deactivation, remove the condition for plane_state->color_pipeline.
->
-> Signed-off-by: Melissa Wen <mwen@igalia.com>
+That is AMD's decision and I don't know their plans, so I'll leave the
+answer to Bin and Pratap. What I can say from the code and from this
+machine:
 
-Should this carry a Fixes tag for the earlier commit adding affected
-colorops with affected planes [1]?
+- Upstream, nothing reads the endpoint properties: the capture driver
+  does not parse the graph, and the ISP firmware sets up the sensor.
+  amd_isp4 registers the nodes and creates the sensor's I2C client,
+  and amdgpu looks up the "isp4" node for the capture device, so the
+  nodes themselves are what patch 3 depends on.
+- The clock, lane and link-frequency values only matter if a host
+  sensor driver binds. That is how my out-of-tree setup starts the
+  OV13B10, since the linux-firmware ISP image does not support it.
+- Pratap wrote in the GZ302 thread [1] that the sensor-agnostic driver
+  will still describe sensors in the amdgpu and amd_isp4 tables. If
+  that driver stays firmware-only, patch 1 can be dropped, and whether
+  the endpoint values in patch 2 are still wanted is up to you and AMD.
+  I am happy to respin either way.
 
-> +/*
-> + * This function walks old and new plane state color pipelines and adds all
-> + * colorops in use by @plane to the atomic configuration @state. This is useful
-> + * when an atomic commit needs to check all currently enabled or about to be
-> + * enabled colorop on @plane, e.g. when changing the mode. This also avoids
-> + * including colorop states that are not part of the atomic state.
+Bin, Pratap: could you say which model the sensor-agnostic driver will
+use for sensors like this one?
 
-"avoids including colorop states that are not part of the atomic state"
-reads a bit unclear. Maybe "avoids pulling in colorops from inactive
-pipelines"?
+[1] https://lore.kernel.org/all/lWYl1YJwDSh-q2Ew2f8b0BweQ4V-SUnPMSMurU5gT1LkqVdrmWFunj0sSgjC7m66bORBAD_jRCFTt1_ZOkotOMukY46rI4ayYbIfPQq4E9U=@proton.me/
 
-> +	/* Same color pipeline as new; no point walking old. */
-> +	if (new_plane_state->color_pipeline == old_plane_state->color_pipeline)
-> +		return 0;
-> +
-> +	drm_for_each_colorop_in_pipeline(colorop,
-> +					 old_plane_state->color_pipeline) {
-> +		colorop_state = drm_atomic_get_colorop_state(state, colorop);
-> +		if (IS_ERR(colorop_state))
-> +			return PTR_ERR(colorop_state);
-> +	}
-
-Small question: on deactivation (P1 -> 0) during a modeset, is there
-still a consumer that needs the old pipeline's colorop states pulled
-here once drivers fall back to committed state?
-
-> +#define drm_for_each_colorop_in_pipeline(colorop, pipeline) \
-> +	for ((colorop) = (pipeline); (colorop); (colorop) = (colorop)->next)
-
-Worth adding brief kerneldoc here since drivers (i915, vkms, amdgpu)
-will reuse this macro.
-
-[1] https://lore.kernel.org/dri-devel/20260310113238.3495981-3-chaitanya.kumar.borah@intel.com/
-
-Assisted-by: Gemini
-Assisted-by: Claude:claude-fable-5.2
-
-Thanks,
-Gil
+Regards,
+Seifelden
