@@ -2,42 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25DB8606A31F
-	for <amd-gfx@archiver.kernel.org>; Sun,  6 Dec 2026 05:14:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABBAA606A339
+	for <amd-gfx@archiver.kernel.org>; Sun,  6 Dec 2026 05:15:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nq1cfdu3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i4VUca2o
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BE4AA10E25D;
-	Sun,  6 Dec 2026 05:14:36 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4C44610E2D5;
+	Sun,  6 Dec 2026 05:15:33 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D1E2D10E25D;
- Sun,  6 Dec 2026 05:14:30 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4180310E2D5;
+ Sun,  6 Dec 2026 05:15:27 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 5BE3E444B5;
- Sun,  6 Dec 2026 05:14:30 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2882A1F0093B;
- Sun,  6 Dec 2026 05:14:30 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 2075144FDD;
+ Sun,  6 Dec 2026 05:15:27 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7BC01F00A1D;
+ Sun,  6 Dec 2026 05:15:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796534070;
- bh=J1Q72nxGHVOwy9/l0tNNlwzzK9zOIH1TqKme0bP/xMY=;
+ s=k20260515; t=1796534127;
+ bh=05SMFChyjhVHkN9kG7UcVM64ILyoPeFVeBrw3ZkncL0=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=nq1cfdu3r4myykXSYsOKSp0VbSci4GIF6abcJCDX+zFuq18+JBTcqOopC18T6pHZq
- /PW5ZYMOrLhdX3496PDzgs4KHnjUGYtO6N40yTz0XQKdsJ/Qzeh8ECaFNTXtQPK5Ge
- e5JYmW7KMAi21W1mlDVX4rIHPyB6v7ZHCZ6aKxbzK0KxThzrMpP5kpYL4MwpLgHmdK
- GIuANfn7PvaYEHp6n3cBm1Va8CVST+hVzf6KUecrQkxTLh8ZiiuTlhZCJtxvDBpOu+
- wxuDlOXOWbbVpRyLHFT7+4vykIydlQ2d6EW+JyWB9JuPLLtJu5yo0sgpGQrxZOcfx/
- jYb2UzNtGv/zg==
-Message-ID: <sashiko-outbox-252161@kernel.org>
+ b=i4VUca2oNzexDM4iNU6XdtKkLM7z8iSiJbeSnm2uTy3RoRgC3WZfU9SRjDV6KH887
+ e/aUrvHnMGLsv2N6s88MgO2LAgrZmmxftuwohtkbFoTQUx7wAUA3659oteB1+VkpNm
+ KpV9XW5od5LZwY7+gej7Iv88/1mTMz04W69pw1pCU51AFTL7hglwSgy26ybVrAOPw+
+ TPfcHNM1sqn28QNt8ochYmO2Ofo5ghOmZP8gH+65xYZ/e2T0reGDdBcvtHt7DmE/8l
+ 7eeNxpCVkwlOwQCWDzDM3rfxs2VbnJqwj6vhdOGJRC6v5CHNU5COHDxXMc8Bvhibop
+ +BLddxnpMvzFQ==
+Message-ID: <sashiko-outbox-252163@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/4] drm/amd/pm: show the smu8 overdrive sclk table
+Subject: Re: [PATCH v3 3/4] drm/amd/pm: allow editing the smu8 overdrive
+ sclk table
 To: "Joshua Horne" <hornejd@etsu.edu>
 Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261205-smu8-overdrive-v3-2-46890aa116e7@etsu.edu>
+In-Reply-To: <20261205-smu8-overdrive-v3-3-46890aa116e7@etsu.edu>
 References: <20261205-smu8-overdrive-v3-0-46890aa116e7@etsu.edu>
- <20261205-smu8-overdrive-v3-2-46890aa116e7@etsu.edu>
+ <20261205-smu8-overdrive-v3-3-46890aa116e7@etsu.edu>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 05:14:29 +0000
+Date: Sun, 06 Dec 2026 05:15:26 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -59,130 +60,205 @@ X-Archived-By: <archiver.kernel.org>
 
 Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] drm/amd/pm: OOB read in smu8_init_od_settings() when
-  od->num_of_pl is 0
-- [Medium] drm/amd/pm: unchecked zero num_of_pl in
-  smu8_init_od_settings()
-- [Medium] drm/amd/pm: smu8_init_od_settings() caches max SCLK before
+- [Medium] drm/amd/pm: smu8_get_sclk_level() returns invalid index after
+  OD SCLK edits
+- [Medium] drm/amd/pm: TOCTOU race between smu8 OD commit validation and
   table upload
+- [Low] drm/amd/pm: smu8_od_commit_sclk_table() validates hidden
+  disabled levels
 --
 
-commit 11d4583ffd83b39f214c04263646787bf1d2e702
+commit d6d2988f15e1e2d033c702075f930806b90d4b90
 Author: Joshua Horne <hornejd@etsu.edu>
 
-drm/amd/pm: show the smu8 overdrive sclk table
+drm/amd/pm: allow editing the smu8 overdrive sclk table
 
-This patch initializes the overdrive SCLK table for SMU8 (Carrizo and Stone=
-y)
-APUs in smu8_init_od_settings() and formats OD_SCLK and OD_RANGE output in
-smu8_emit_clock_levels().
+This commit implements the "s", "r", and "c" pp_od_clk_voltage commands for
+Carrizo and Stoney by adding smu8_odn_edit_dpm_table() and uploading the
+edited SCLK table during power state readjustment.
 
 > diff --git a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c b/driver=
 s/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c
-> index a19f7a258c674..0bfb9ef721512 100644
+> index 0bfb9ef721512..17c720d04728d 100644
 > --- a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c
 > +++ b/drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c
-> @@ -1078,6 +1078,54 @@ static int smu8_apply_state_adjust_rules(struct pp=
-_hwmgr *hwmgr,
->  	return 0;
->  }
-> =20
-> +static void smu8_init_od_settings(struct pp_hwmgr *hwmgr)
-> +{
+> @@ -858,10 +858,92 @@ static void smu8_populate_umdpstate_clocks(struct p=
+p_hwmgr *hwmgr)
 
 [ ... ]
 
-> +	/*
-> +	 * Only expose the levels that the SMU enables: the VBIOS table can
-> +	 * list levels above the fused maximum of the part.
-> +	 */
-> +	od->num_of_pl =3D min(vddc_table->count, smu8_get_max_sclk_level(hwmgr)=
-);
-> +	data->od_min_vddc =3D U32_MAX;
-> +	data->od_max_vddc =3D 0;
+> +static int smu8_od_upload_sclk_table(struct pp_hwmgr *hwmgr)
+
+[ ... ]
+
+> +	/* the NB voltages (GnbVid) of the levels are left untouched */
 > +	for (i =3D 0; i < od->num_of_pl; i++) {
-> +		mv =3D convert_to_vddc((uint8_t)vdd_gfx_table->entries[i].v);
-> +		od->entries[i].clock =3D vddc_table->entries[i].clk;
-> +		od->entries[i].vddc =3D mv;
-> +		od->entries[i].enabled =3D true;
-> +		data->od_min_vddc =3D min(data->od_min_vddc, mv);
-> +		data->od_max_vddc =3D max(data->od_max_vddc, mv);
+> +		vddc_table->entries[i].clk =3D od->entries[i].clock;
+> +		vdd_gfx_table->entries[i].clk =3D od->entries[i].clock;
+> +		vdd_gfx_table->entries[i].v =3D
+> +			convert_to_vid(od->entries[i].vddc);
 > +	}
+> +
+> +	smu8_populate_umdpstate_clocks(hwmgr);
+> +
+> +	/*
+> +	 * The SMU gets the display minimum as a level index, which may differ
+> +	 * in the new table: make smu8_update_sclk_limit() send it again.
+> +	 */
+> +	data->sclk_dpm.hard_min_clk =3D 0;
 
 [Severity: Medium]
-Can od->num_of_pl end up as zero here?
+Can overwriting vddc_dependency_on_sclk cause smu8_get_sclk_level() to retu=
+rn
+an out-of-bounds or disabled level index to the SMU?
 
-smu8_send_msg_to_smc_with_parameter() treats any non-zero response register
-value, including 0xFFFFFFFF on an MMIO fault, as success, and
-smu8_get_max_sclk_level() ignores the return status and increments
-data->max_sclk_level in uint32_t arithmetic:
+Neither search loop in smu8_get_sclk_level() clamps its return value to the
+enabled levels:
 
-drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c:smu8_get_max_sclk_level=
-() {
-	...
-	if (data->max_sclk_level =3D=3D 0) {
-		smum_send_msg_to_smc(hwmgr,
-				PPSMC_MSG_GetMaxSclkLevel,
-				&data->max_sclk_level);
-		data->max_sclk_level +=3D 1;
-	}
-	...
+drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c:smu8_get_sclk_level() {
+    ...
+	case PPSMC_MSG_SetSclkSoftMin:
+	case PPSMC_MSG_SetSclkHardMin:
+		for (i =3D 0; i < (int)table->count; i++) {
+			if (clock <=3D table->entries[i].clk)
+				break;
+		}
+		break;
+
+	case PPSMC_MSG_SetSclkSoftMax:
+	case PPSMC_MSG_SetSclkHardMax:
+		for (i =3D table->count - 1; i >=3D 0; i--) {
+			if (clock >=3D table->entries[i].clk)
+				break;
+		}
+		break;
+    ...
 }
 
-If mmSMU_MP1_SRBM2P_ARG_0 reads 0xFFFFFFFF, data->max_sclk_level wraps to 0
-and od->num_of_pl becomes 0, leaving overdrive enabled with U32_MAX/0 VDDC
-bounds in OD_RANGE.  Checking !od->num_of_pl and clearing hwmgr->od_enabled
-avoids this.
+If all enabled levels are underclocked below display_config->min_core_set_c=
+lock,
+smu8_update_sclk_limit() sends table->count (past the end of the table) or a
+fused-off level >=3D smu8_get_max_sclk_level() to PPSMC_MSG_SetSclkHardMin.
 
-> +	/*
-> +	 * Without an overdrive limit in the VBIOS only allow underclocking,
-> +	 * as smu7 and vega10 do. The voltages are limited to the range that
-> +	 * the VBIOS uses for these levels.
-> +	 */
-> +	if (!hwmgr->platform_descriptor.overdriveLimit.engineClock)
-> +		hwmgr->platform_descriptor.overdriveLimit.engineClock =3D
-> +			od->entries[od->num_of_pl - 1].clock;
-
-[Severity: Medium]
-Does od->entries[od->num_of_pl - 1] read out of bounds when od->num_of_pl is
-zero?
-
-If smu8_get_max_sclk_level() wraps to 0 as above and the VBIOS leaves
-overdriveLimit.engineClock at 0, od->num_of_pl - 1 underflows uint32_t to
-0xFFFFFFFFU and reads far past the 8-entry od->entries array, causing a
-kernel page fault.
+Similarly, on resume smu8_program_bootup_state() looks up the unchanged VBI=
+OS
+bootup_engine_clock; if level 0 was raised above it, the descending loop ex=
+its
+at -1 and sends 0xFFFFFFFF to PPSMC_MSG_SetSclkSoftMax, which stays active =
+in
+manual force-performance-level mode.  Clamping smu8_get_sclk_level() to
+[0, min(table->count, smu8_get_max_sclk_level(hwmgr)) - 1] would prevent th=
+is.
 
 [ ... ]
 
-> @@ -1105,6 +1153,9 @@ static int smu8_hwmgr_backend_init(struct pp_hwmgr =
-*hwmgr)
-> =20
->  	hwmgr->platform_descriptor.hardwareActivityPerformanceLevels =3D  SMU8_=
-MAX_HARDWARE_POWERLEVELS;
-> =20
-> +	if (hwmgr->od_enabled)
-> +		smu8_init_od_settings(hwmgr);
+> @@ -2065,6 +2147,149 @@ static void smu8_dpm_powergate_vce(struct pp_hwmg=
+r *hwmgr, bool bgate)
+
+[ ... ]
+
+> +static int smu8_od_commit_sclk_table(struct pp_hwmgr *hwmgr)
+> +{
+> +	struct smu8_hwmgr *data =3D hwmgr->backend;
+> +	struct phm_odn_clock_levels *od =3D &data->od_edit_sclk;
+> +	struct phm_clock_voltage_dependency_table *table =3D
+> +				hwmgr->dyn_state.vddc_dependency_on_sclk;
+> +	struct amdgpu_device *adev =3D hwmgr->adev;
+> +	uint32_t i, clk, prev =3D 0;
 > +
->  	return result;
->  }
+> +	/* the levels that the SMU does not enable keep their clocks */
+> +	for (i =3D 0; i < table->count; i++) {
+> +		clk =3D i < od->num_of_pl ? od->entries[i].clock :
+> +					  table->entries[i].clk;
+> +		if (clk <=3D prev) {
+> +			dev_info(adev->dev, "OD sclk levels must increase\n");
+> +			return -EINVAL;
+> +		}
+> +		prev =3D clk;
+> +	}
+
+[Severity: Low]
+Will this loop reject clocks that OD_RANGE advertises and
+smu8_od_edit_sclk_level() accepts on fused SKUs where od->num_of_pl <
+table->count?
+
+init_overdrive_limits_V2_1() populates overdriveLimit.engineClock directly
+from the VBIOS without clamping it below table->entries[od->num_of_pl].clk,
+while OD_SCLK hides levels at or above od->num_of_pl and
+smu8_od_edit_sclk_level() forbids editing them.  If overdriveLimit.engineCl=
+ock
+is at or above the first hidden level, committing an accepted clock fails w=
+ith
+-EINVAL against a level the user cannot see or edit.
+
+Also, if the VBIOS contains duplicate or non-increasing clocks in the disab=
+led
+trailing entries, every commit (including voltage-only edits or "r" followed
+by "c") will fail with -EINVAL.
+
+> +
+> +	/* uploaded by the power state readjustment that follows a commit */
+> +	data->od_update_pending =3D true;
+> +
+> +	return 0;
+> +}
+> +
+> +static int smu8_odn_edit_dpm_table(struct pp_hwmgr *hwmgr,
+> +				   enum PP_OD_DPM_TABLE_COMMAND type,
+> +				   long *input, uint32_t size)
+
+[ ... ]
+
+> +	switch (type) {
+> +	case PP_OD_EDIT_SCLK_VDDC_TABLE:
+> +		break;
+> +	case PP_OD_RESTORE_DEFAULT_TABLE:
+> +		data->od_edit_sclk =3D data->od_default_sclk;
+> +		return 0;
+> +	case PP_OD_COMMIT_DPM_TABLE:
+> +		return smu8_od_commit_sclk_table(hwmgr);
+> +	default:
+> +		return -EINVAL;
+> +	}
+
+[ ... ]
+
+> +	data->od_edit_sclk =3D od;
 
 [Severity: Medium]
-Does calling smu8_init_od_settings() in smu8_hwmgr_backend_init() cache
-data->max_sclk_level before the clock table is uploaded to the SMU?
+Can a concurrent write to pp_od_clk_voltage overwrite data->od_edit_sclk
+between commit validation and upload?
 
-In hwmgr_hw_init(), backend_init() runs before phm_setup_asic() calls
-smu8_setup_asic_task(), which previously uploaded the VBIOS clock table via
-smu8_upload_pptable_to_smu() before querying PPSMC_MSG_GetMaxSclkLevel.
+amdgpu_set_pp_od_clk_voltage() releases adev->pm.mutex between
+amdgpu_dpm_odn_edit_dpm_table() and amdgpu_dpm_dispatch_task(), and neither
+PP_OD_EDIT_SCLK_VDDC_TABLE nor PP_OD_RESTORE_DEFAULT_TABLE clears
+data->od_update_pending:
 
-Because smu8_get_max_sclk_level() permanently caches the first response in
-data->max_sclk_level, firmware that updates MaxSclkIndex during
-PPSMC_MSG_ClkTableXferToSmu will leave all later SCLK limit and overdrive
-consumers with a stale max level.
+CPU0                                    CPU1
+amdgpu_set_pp_od_clk_voltage("c")
+  amdgpu_dpm_odn_edit_dpm_table()
+    lock(&adev->pm.mutex)
+    smu8_od_commit_sclk_table()
+      data->od_update_pending =3D true
+    unlock(&adev->pm.mutex)
+                                        amdgpu_set_pp_od_clk_voltage("s ...=
+")
+                                          amdgpu_dpm_odn_edit_dpm_table()
+                                            lock(&adev->pm.mutex)
+                                            data->od_edit_sclk =3D od
+                                            unlock(&adev->pm.mutex)
+  amdgpu_dpm_dispatch_task(...)
+    lock(&adev->pm.mutex)
+    smu8_od_upload_sclk_table()         <-- uploads unvalidated table
+    unlock(&adev->pm.mutex)
 
-Initializing OD settings in smu8_setup_asic_task() after
-smu8_upload_pptable_to_smu(), guarded so resume does not overwrite user
-edits, would preserve the existing hardware initialization order.
+Because smu8_od_upload_sclk_table() reads directly from data->od_edit_sclk
+without re-checking monotonicity, a non-monotonic or duplicate-clock table
+can be written to the dependency tables, power states, and SMU, breaking
+smu8_get_sclk_level() and clock-equality matching in
+smu8_od_update_power_state().  Snapshotting the validated table on commit
+(or clearing od_update_pending on edit and restore) would close this window.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205-smu8-overd=
-rive-v3-0-46890aa116e7@etsu.edu?part=3D2
+rive-v3-0-46890aa116e7@etsu.edu?part=3D3
