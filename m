@@ -2,91 +2,94 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D779606A31D
-	for <amd-gfx@archiver.kernel.org>; Tue,  8 Dec 2026 13:54:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B0F4606A31D
+	for <amd-gfx@archiver.kernel.org>; Tue,  8 Dec 2026 13:54:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fz7c5+Kl
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RZ3LbygO
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B8A0810FA88;
-	Tue,  8 Dec 2026 13:54:08 +0000 (UTC)
-Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com
- [209.85.210.181])
- by gabe.freedesktop.org (Postfix) with ESMTPS id AD36D10E446
- for <amd-gfx@lists.freedesktop.org>; Tue,  8 Dec 2026 04:12:58 +0000 (UTC)
-Received: by mail-pf1-f181.google.com with SMTP id
- d2e1a72fcca58-8c700d6cc0bso284780b3a.1
- for <amd-gfx@lists.freedesktop.org>; Mon, 07 Dec 2026 20:12:58 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 02AC210FA9D;
+	Tue,  8 Dec 2026 13:54:11 +0000 (UTC)
+Received: from mail-qv1-f49.google.com (mail-qv1-f49.google.com
+ [209.85.219.49])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8C06F10EDFD
+ for <amd-gfx@lists.freedesktop.org>; Mon,  7 Dec 2026 04:12:55 +0000 (UTC)
+Received: by mail-qv1-f49.google.com with SMTP id
+ 6a1803df08f44-921d18b2fdfso22454066d6.3
+ for <amd-gfx@lists.freedesktop.org>; Sun, 06 Dec 2026 20:12:55 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796616774; cv=none;
+ d=google.com; s=arc-20260327;
+ b=nK+VbzSC01TS2B7SV2vHuaTyBC+0rCS1T2wMEz7UwQD0OHc8s5OvGr7weIntQlYO7C
+ 1eIRQdSw7GvQWI27tiXMyeOHRkodPoi7Uj57M/o4QkkMDFPYaCJT8e/Ha1okKlclqSaV
+ BEMQn1WX2Uk8nK21FHcGMUwRR6SszEx5J0O0t8g/7qXjYNaqZZSB27t4d28yOdlWZtZ4
+ E+3sOaWDfzs07Qg8FmO5Ns7Rhi2+srlzMgaHtiBcm3s+bFhEstmaIbuflWIywC+l3AAa
+ h3s7o1is//1li0epsueOjn7ex96F8Hp4muolNy7yH7PiWZoaStMGe51BbHtpxHJsUarg
+ 3svg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:dkim-signature;
+ bh=v8edlIVHjxgPoV/oEMGgicnmjaV55AD2f0wEja/kET0=;
+ fh=h0SxQW01DJL9pxBXWMU5EUZcmVxYZcOAussK8dsEEOo=;
+ b=f6V990Hz7eso/xyGL4j8Gv/sONA38n7MfmEf+RA07W3l/X6jv1bvgeFIqkitKitD/O
+ otc+EQkvAQ46NvOgnD4e71RRJfEb4VEdYvpsMH4/BECyNEt+Yt/+ozViIAuSPKIrpU3R
+ u8wFnFNrhBEYmdr+PQZqxe2kLJjXxbS2U7jM8M10MPcfpxkwdpkTpDWu6HsEeH6JI2/w
+ 0C3FL/leo4CslulBzh0J4u5+e4SekFUNi7BI5MI/crhJza2OevAN2WfsHXn8CqYIx/tv
+ fsrNvs1cO1tWpucp9MEVVrIkAToZW5g5DyE4uUjekRcZF/kXXlrNj9NxDyqySDpTwRkb
+ FG8g==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796703178; x=1797307978; darn=lists.freedesktop.org;
- h=in-reply-to:references:cc:to:from:subject:message-id:date
- :content-type:content-transfer-encoding:mime-version:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=eZRqZ01kAbdgzmL+mJr6fU6fUy/PwDWM3MSs60t3rao=;
- b=fz7c5+KlEjqEg8nEFsl5lSxmY1nKa+UCx3221+PP/AssCowgN1FrlN2vBxb/rVv4FB
- 5bhHPVfqbCNHKc5uDifIZQ+fPas5DlOM2iXK8IRZWF6aQJ/F7YQ0IMdDv4BC+mmM0vBf
- xnV0KdpO5eRefOvrw74vssz7vuNHyLIA7E0Sjy5vOaJPuO//m5Mp0Bj+p9DTXWiMYaeX
- JjDHXqgEMNleRVArVeZy/Xb/bI9iSzEeJEXjaKBbuZJeby4pyTxkcXnwXSbJohfxclzH
- prloNKvMNZQ8QvDXFRzKX2Z5D/iXCNk80aDAqYFe7LshaKcBqtN3vSKfmjwkR7UL8WIz
- D4/g==
+ d=gmail.com; s=20260707; t=1796616774; x=1797221574; darn=lists.freedesktop.org;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=v8edlIVHjxgPoV/oEMGgicnmjaV55AD2f0wEja/kET0=;
+ b=RZ3LbygOPP/a5RJTV+OCiNs32l6Pgv27ISdZ3z7QfksF0/8iyAnGrNXAt/8PVa0jn9
+ fVrimNoK9yiTdXEu99QxiUXXx7UthTgbTlIiMk8B37CHK1TzdzLSPP7D9FWcMtWupYtH
+ +tIFE0qjMkB9Hq6nGEWTZz8IxvGG/B7rFC5LarS+4Xd00xZEu/uHZNtW6BZh9hnqOLFe
+ baygQFKCkbKYlJ6p4XSESPoSWgBOmc8NSXRl5Ayh7QBCx8xLfDZL1uvJkE2A+oQA9K3z
+ KWkIlkh/PY9tg/PPHmesAmbHUOLaEOKiOs4pVG21stE/XHPAAkcv5gwcRZwPvXiqJth0
+ Mp5Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796703178; x=1797307978;
- h=in-reply-to:references:cc:to:from:subject:message-id:date
- :content-type:content-transfer-encoding:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=eZRqZ01kAbdgzmL+mJr6fU6fUy/PwDWM3MSs60t3rao=;
- b=jDMgWDXsflGaLtiPWAmAzkjxpbViOzbwyroOWLicyyNQ7DvcGoxKUkpFY4lugc+APH
- J96aKk8/pRoe3qS0q0GSgwtrcLWw6ug3Iuo/9XoftXDT6v8TyufZbC617gCIOGnoLpnm
- Fa1IuyHQ30LiAHwahcBgkLfwaObDmDKXm4tY0os+Q4yByUvHq8yjoR00esI914+ekesT
- go4+NjqBud/Nb2hOs/jRPJicaQeyfnvYAKAiKdGh/a45cJDaw/T6XwWtFvVkAlzyF0kK
- 5+ELzo58ExmSRXebWvWZfO1zgodZQcrnMEK6c9oXGfAy8JFz008gM2uB0qhBGixxeNlI
- 2LGA==
-X-Forwarded-Encrypted: i=1;
- AL+hErGsSBRCxpcqkLAGQRhkIHEIkI2SLcsp2Ij21G+RMScTEE0wjDieL39YJuZ+LKX04Zu5rD3q8sXj@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uGye9nsOS91yBMwufTaAhZH8tt28uziiX7Sxf57+YnhfrG6SxtE
- erJ+4gbeOyzbcAonPapmFa8eaYANEkIjRLcfPz5aVyB3LTMAXUweO6Xe
-X-Gm-Gg: AZFdTZerJMrC4Zstf2GSqj6ARwbczdxBHrDSUE8sgAFwyRVgBaEeIrJgpZcHOwQJWfc
- e5PSuNnuM27YQtOhWYU8zEdygsC1qySW4goYQzZxcjlBN7NZmC1oXxSJigCge11Z360UeTcdmvI
- 7kCh8PRuEm6S5eqNqEjjkT3xsFZrX+g4i1RJjmDm9hyl8eBYPwvNgGQaIjxmnqnp4b/SScZorLs
- st0dvaMwKPE7S0QQUitFmQaNeQ53orIezML0a3/DQujahYouAFSMT/w18G/p8giq5TFB/JiBaCa
- 002kELYH94S1YbKjHIelF7/dbMYsyngfqVlKebgSx4/8PvfzW78itkZireEsincE+We0Ngu8xmb
- Rtv/AzzP7XeuVJiDzKR77k7umsBonF03/bI4pLiVriDgzBYwC4n40j70DivZ6ioPieuVlat42Yu
- gtGNJJBL4A8rYRAEzRlt4y+NOcGFFvwj0MRLG4CN4E9pS6z5r6E3Tt90iUBVaNzzDNr4rNpDBuW
- gwBU72RoIAszD3i4CuWbSQ6yHNoO9uwwFaePCz3lxXGj1WN+exe7GGJXfK3QMjmuaqyUB/33elv
- GrD+OpHtoNF/PCveXc/cHczjZxOo0yzwD1lLZXB8vDM5Jbuphs+zVI1SXZqGM+zbKlOL5bN8lNu
- bmLZ8mUdeycVDJAdaC32VYwEmwr/5b6Grf4o=
-X-Received: by 2002:a17:90b:1cc8:b0:3b3:f97d:608c with SMTP id
- 98e67ed59e1d1-3b84bd6303amr987001a91.7.1796703177816; 
- Mon, 07 Dec 2026 20:12:57 -0800 (PST)
-Received: from localhost ([153.61.198.240]) by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8df62c4e1ddsm4970869b3a.25.2026.12.07.20.12.56
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Mon, 07 Dec 2026 20:12:57 -0800 (PST)
+ d=1e100.net; s=20260707; t=1796616774; x=1797221574;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=v8edlIVHjxgPoV/oEMGgicnmjaV55AD2f0wEja/kET0=;
+ b=hJmpox7a/eg8PMPMzdcyoE9WZvNvnXTmFEqhCQLmobb4orGxYV1YKUO5j3TnTIETWD
+ z02yOvBTND8u6hj5kNp0/7Cmcgq3yymFyeyz24jjjHsJW4SHyIxCkIqzeNKKzDP4LTuD
+ ZuUbc4qsMndqGVg6uwtZb+u5rNVpgYTeXVT22wmNf6dopQ6c1ys7tKGM7vsheQr12RQj
+ z0BJhf6ipfueAUQSxWEyG8Q55+Bypdo5baPw+DfNBhZ3vOwrCren+Il451tzMuLGQ+iA
+ jjhMdk3LyS/+4PG7zaCXNledp+26p061KzGvnm0tQu48huA25G5ZGTDZRd3np8eDMcnz
+ QrJw==
+X-Gm-Message-State: AB4q+uEnHcBxU7ecD7ppKZNbjCgNcAAerK9ysc5yamVkywb7/bXv2fJU
+ SsqGF12ZhlLd/+iNHGtyd+F9Kkl2sg6UUQqdtv25Ms7wQFF97HGkPOe7Q6olR4MyI012+8JuMGJ
+ PtMNhb1C1KHSWTxUu+SuEwTH/g6MASBk=
+X-Gm-Gg: AZFdTZctWcvcEWAYMVlm+34rQl5J/2gD8f52YbeZmn/RUrDg9FvlSWsIj8xnWleBAbp
+ YUPw7hl1NLmfHji0Mj433kUhtEP3uuVQ4q9hrsjyddkitD5bmMqEbYRkSqieR9/NRvLDQ1BbRj9
+ 5MvE0W2p/F2lTEGC+hRZ4eyWgTUkzJf6IYB/kxrNb7rz2wPbR1mTYq1lpqVueEDu/dgbIJQy1rW
+ M8LOtQVohodOEIXOfcMLPc1rReFoGfQYtLMSerJhdMjUJAT+dwmI5YuI+UCuztOCg2SCyJL7+ob
+ 7PBBMaxPBBG58hPKj36/MxRxXfFsDRv2c3kNv5YFTODYBOfYZ+OgiOPGHAx9EgIMA41/3iohgdO
+ khCWZyfEbVFFk9Y8DELxJ1Iok77Z4kAwIrQAG71e6GwyCjrfik9NdwXPhE8jzIhP1OGquelFGce
+ zGizvJS2O8yCjnPt8FFxDPxD9F
+X-Received: by 2002:ad4:4eea:0:b0:91e:ef31:77c3 with SMTP id
+ 6a1803df08f44-921e2465327mr145241106d6.31.1796616774257; Sun, 06 Dec 2026
+ 20:12:54 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 08 Dec 2026 04:12:56 +0000
-Message-Id: <DNF24CNPGA30.LTQN77LZBKR6@gmail.com>
-Subject: Re: [PATCH v3 6/7] bpf: don't trust a task's parent and group leader
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Chris Mason" <mason@kernel.org>, <brauner@kernel.org>,
- <oleg@redhat.com>, <ast@kernel.org>, <daniel@iogearbox.net>,
- <andrii@kernel.org>, <bpf@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-Cc: "Felix Kuehling" <Felix.Kuehling@amd.com>,
- <amd-gfx@lists.freedesktop.org>, <akpm@linux-foundation.org>,
- <peterz@infradead.org>, <mingo@redhat.com>, <kees@kernel.org>,
- <tj@kernel.org>, <bsingharora@gmail.com>, <eddyz87@gmail.com>,
- <memxor@gmail.com>, <yonghong.song@linux.dev>, <martin.lau@linux.dev>,
- <song@kernel.org>, <jolsa@kernel.org>, <emil@etsalapatis.com>,
- <ihor.solodrai@linux.dev>, <jason.wessel@windriver.com>,
- <danielt@kernel.org>, <dianders@chromium.org>,
- <kgdb-bugreport@lists.sourceforge.net>, <sched-ext@lists.linux.dev>,
- <linux-mm@kvack.org>
-X-Mailer: aerc 0.20.1-357-ga8fcb8d99360
-References: <20261207195925.14861-1-mason@kernel.org>
- <20261207210718.14861-7-mason@kernel.org>
-In-Reply-To: <20261207210718.14861-7-mason@kernel.org>
+MIME-Version: 1.0
+References: <20260813112634.11455-1-weber.aulendorf@gmail.com>
+ <20260813112634.11455-3-weber.aulendorf@gmail.com>
+ <481e5381-d9de-4bab-9995-a43637782b06@amd.com>
+In-Reply-To: <481e5381-d9de-4bab-9995-a43637782b06@amd.com>
+From: David Weber <weber.aulendorf@gmail.com>
+Date: Mon, 7 Dec 2026 05:12:41 +0100
+X-Gm-Features: Aa3M54pMv1U0BVWF8Qium9vDIFucbm6EXjolWJAPmUHZvHoeJjnCfpUr6d1R5eI
+Message-ID: <CAGhvhaN30xKvLyViXP-iaNVSGvoJ5myXkRdbmgQOkw-9JG2a8w@mail.gmail.com>
+Subject: Re: [PATCH 2/2] drm/amd/display: Avoid modeset for ABM changes
+To: "Chen, Chen-Yu" <Chen-Yu.Chen@amd.com>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ harry.wentland@amd.com, sunpeng.li@amd.com, siqueira@igalia.com, 
+ alexander.deucher@amd.com, christian.koenig@amd.com, 
+ Hugo Sales <hugo@hsal.es>, Alex Hung <alex.hung@amd.com>
+Content-Type: text/plain; charset="UTF-8"
 X-Mailman-Approved-At: Tue, 08 Dec 2026 13:54:02 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -98,93 +101,40 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+X-Spam-Status: No, score=-2.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
 	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon Dec 7, 2026 at 9:46 PM UTC, Chris Mason wrote:
-> +/**
-> + * bpf_task_from_pid_rcu - Find a struct task_struct from its pid by loo=
-king it
-> + * up in the root pid namespace idr. This takes no reference, so the tas=
-k is
-> + * only valid until the end of the program's RCU read-side critical sect=
-ion.
-> + * @pid: The pid of the task being looked up.
-> + *
-> + * Programs can only read through a task's real_parent, parent and group=
-_leader.
-> + * With this function, they can also pass these tasks to kfuncs and help=
-ers. For
-> + * example, this checks a task's process and all parents of it::
-> + *
-> + *	t =3D bpf_task_from_pid_rcu(task->tgid) ?: task;
-> + *	bpf_repeat(100) {
+Hi Chenyu,
 
-this such an old bpf code style :(
+sorry for the late reply. Sounds good to me. I don't see a  problem in
+dropping stable. Tell me if there is anything I can help with.
 
-> + *		if (!t->pid)
-> + *			break;
-> + *		p =3D bpf_task_from_pid_rcu(t->tgid);
-> + *		if (p)
-> + *			check(p);
-> + *		t =3D t->real_parent;
-> + *	}
-> + */
-> +__bpf_kfunc struct task_struct *bpf_task_from_pid_rcu(s32 pid)
-> +{
-> +	/* For lockdep. The program is in an RCU section already. */
-> +	guard(rcu)();
-> +	return find_task_by_pid_ns(pid, &init_pid_ns);
+Cheers,
+David
 
-and with ...
-
-> -	real_parent =3D task->real_parent;
-> +	real_parent =3D bpf_task_from_pid_rcu(task->real_parent->tgid);
-
-This is not equivalent.
-This would be better:
-__bpf_kfunc struct task_struct *bpf_task_real_parent(struct task_struct *p)
-{
-        guard(rcu)();
-        return pid_alive(p) ? rcu_dereference(p->real_parent) : NULL;
-}
-
-> +/* These can point to freed tasks, so programs can only read through the=
-m. */
-> +static const char * const untrusted_task_ptrs[] =3D {
-> +	"real_parent",
-> +	"parent",
-> +	"group_leader",
-> +};
-> +
->  static bool type_is_rcu(struct bpf_verifier_env *env,
->  			struct bpf_reg_state *reg,
->  			const char *field_name, u32 btf_id)
-> @@ -6665,6 +6670,17 @@ static bool type_is_trusted_or_null(struct bpf_ver=
-ifier_env *env,
->  					  "__safe_trusted_or_null");
->  }
-> =20
-> +static bool is_untrusted_task_ptr(const struct btf *btf, const char *tna=
-me,
-> +				  const char *field_name, u32 btf_id)
-> +{
-> +	const struct btf_type *t =3D btf_type_by_id(btf, btf_id);
-> +
-> +	/* Compare names, as a module's BTF can have its own task_struct. */
-> +	return !strcmp(tname, "task_struct") &&
-> +	       !strcmp(btf_name_by_offset(btf, t->name_off), "task_struct") &&
-> +	       match_string(untrusted_task_ptrs, ARRAY_SIZE(untrusted_task_ptrs=
-), field_name) >=3D 0;
-> +}
-
-drop this part. it's only partially correct.
-task->real_name deref will return legacy ptr_to_btf_id.
-This is known separate issue. Above hunk doesn't close it.
-There is separate effort to fix it.
-
-pw-bot: cr
+Am Mo., 16. Nov. 2026 um 11:07 Uhr schrieb Chen, Chen-Yu <Chen-Yu.Chen@amd.com>:
+>
+> Hi David,
+>
+> Sorry this sat for so long. Hugo's series [1] carries the same change
+> as its 2/5, together with a patch that commits panel_power_savings
+> writes from the kernel, and it's going through our promotion testing
+> this week, so it might be easiest to land it there. I've asked Hugo to
+> credit you.
+>
+> Without the forced modeset, an ABM change goes through the fast update
+> while the panel may still be in PSR, and on DCN 2.1 that hangs DMUB.
+> Hugo's other series [2] takes the panel out of self-refresh first, so
+> this change has to land after it. For the same reason I'd keep it out
+> of stable: the PSR events that series uses only exist since
+> 3c108046e1d6.
+>
+> [1] https://lore.kernel.org/r/20261113-abm-sysfs-commit-v2-0-5808d17a7e89@hsal.es
+> [2] https://lore.kernel.org/r/20261113-amdgpu-psr-abm-update-next-v2-0-27ce790856ea@hsal.es
+>
+> Regards,
+> Chenyu
