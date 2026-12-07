@@ -2,77 +2,73 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2150A606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3377606A31D
 	for <amd-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 04:12:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XYlldztx
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=j1rIOmoE
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id AACC010EDE8;
-	Mon,  7 Dec 2026 04:12:09 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2B71D10EC19;
- Sat,  5 Dec 2026 00:40:53 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7174510EE1A;
+	Mon,  7 Dec 2026 04:12:10 +0000 (UTC)
+Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com
+ [209.85.167.200])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2A95710E439
+ for <amd-gfx@lists.freedesktop.org>; Mon,  7 Dec 2026 00:34:25 +0000 (UTC)
+Received: by mail-oi1-f200.google.com with SMTP id
+ 5614622812f47-57ce46ad0c1so3817087b6e.2
+ for <amd-gfx@lists.freedesktop.org>; Sun, 06 Dec 2026 16:34:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796431253; x=1827967253;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=ZDtS/hmuPU8ivN+GI07v2nsq1uuWuY5jAjXdABkcw7I=;
- b=XYlldztxGLZMSG02yjOtjNfWpmzoCJNP3CEZJTfhFRpWuwVzw+lvDUrV
- qmyZza6354kFkgIxIf9dNjWbK61neqE2+INhPcyEcpCroOdnihOVgaJRW
- Cw7bi0arYWjCm4Pe7tceKFieLMJ4nAOe0bWQOXtiia/hbYqibVq9jw9Lz
- IEuy3U9xn4l+Pxy5ieZ66O1O7czXb9Ut6ivBwlJB6TaBjM+F8t/2LFpe7
- 30Y3yyQN0nYEgF/eY0qQJHIbEZ6kFhpvqTW9L3sEaM/N1OOTaiv867dqn
- UJyAUyM1XB83FfrSrgZEf6fCsZigN6pr/BDfl4B5FNGUCu1+OJkv7zRja Q==;
-X-CSE-ConnectionGUID: z3VNe3yTS8+IwVsBABE36Q==
-X-CSE-MsgGUID: VU+4aQHDRIOGWedgtRapBw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5424589"
-X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="5424589"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
- by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 04 Dec 2026 16:40:52 -0800
-X-CSE-ConnectionGUID: Lu4X/j0RTIueYy21obe1wg==
-X-CSE-MsgGUID: Kh51ArioTx2wwD0a45Hhcw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="14196724"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost)
- ([10.245.245.47])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 04 Dec 2026 16:40:45 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-To: Bjorn Helgaas <bhelgaas@google.com>,
- Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>,
- Rob Herring <robh@kernel.org>,
- =?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kw@linux.com>,
- Alex Deucher <alexander.deucher@amd.com>,
- =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
- Jani Nikula <jani.nikula@linux.intel.com>,
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>,
- Tvrtko Ursulin <tursulin@ursulin.net>,
- Matthew Brost <matthew.brost@intel.com>,
- =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
- =?UTF-8?q?Micha=C5=82=20Winiarski?= <michal.winiarski@intel.com>,
- =?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
- intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- Anthony Pighin <anthony.pighin@nokia.com>, linux-pci@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Cc: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Subject: [PATCH v2 03/16] PCI: Abort BAR resize only if saving the resized BAR
- fails
-Date: Sat,  5 Dec 2026 02:39:38 +0200
-Message-ID: <20261205003957.3304-4-ilpo.jarvinen@linux.intel.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261205003957.3304-1-ilpo.jarvinen@linux.intel.com>
-References: <20261205003957.3304-1-ilpo.jarvinen@linux.intel.com>
+ d=google.com; s=20260707; t=1796603664; x=1797208464;
+ darn=lists.freedesktop.org; 
+ h=content-type:cc:to:from:subject:message-id:references:mime-version
+ :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=3XwoNGitwKtWwHGtaOpHPBWJf5f2bZzkhV7cW0zjnIU=;
+ b=j1rIOmoEpIxGKiCdj3ituajYj1E7GoIKgwxufD+mtjzHGdursntFy4mwxBrAexHGC3
+ x9FDg+tJCtvP7T3vyv2quEBet4TI+CZZ1dL5UK6Vg4M/M7ebErcLS4lx1/gtjZRpmG3+
+ ReF7h8CSuewO9VipcuqmqOSw/phE0aQXY4wkeoiqi+ZrJ976liNVhrvshNWjXE3e8tF1
+ KO0JzyfmnZXUnR3HRY5mCYcIBQfXUsWMi+WMfudAZ3TnlWgPrfmgoCPq+je0+Ifuu+zp
+ VblI1v8j5tuLbtg+dPccIWBiH7B0pgcQFpvPPg0G1jhlbrYWCM344w3FMicV0VwqszMw
+ 0Gww==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796603664; x=1797208464;
+ h=content-type:cc:to:from:subject:message-id:references:mime-version
+ :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=3XwoNGitwKtWwHGtaOpHPBWJf5f2bZzkhV7cW0zjnIU=;
+ b=K+H39pizN2sN/D5hY+KFETCcN1Y2fcdikic0whLWqwaKTXJ9UKgkKnehrHk0YhMRTA
+ D7mvv77+rLBLT40ofQNC8TpMLKjZjTaHdb9cQ/5/PPw/bfasVWmOjfr8Tf7GtqH94D40
+ 0vbsw58ht9vhiH2Enr2fpL6RssBAicRu4m9IFGem6715McPE5CPeKPb9Xey38lpK5DWs
+ 0IVU9OKLLp37MMrtktY0VvjnVZkZJaWMcv8jNm2LUTzS58QB1k7PIZacDkTmMv+atTM5
+ dpciqOO5C11aVNSX7DlFqDBA0FMmE2SDtrHJN+1xZJIRvWMsaxtEIfJgWZJekx2tvPCj
+ +sKw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErGtK3zA63sHBtpr8CTHAxk/gQnFaOofD4r9GBgIK7pdybxjepL0I6iJZQBi+kgR0LZddSyglu04@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z/ORGZzpo084ndrZtV5sDSQYBU6a04iXEzBBKv1vE3IBtP1LGuj
+ 1TPhgeSWo5kkylxOfzEgWxwWancgHsPXi0N3/S9G9hDTJF91XWDviX8cvvjxBdAH23scX4JmJOL
+ LIgq2CncCWg==
+X-Received: from oikx18.prod.google.com ([2002:a05:6808:c052:b0:535:ea48:225c])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6808:1925:b0:573:8745:a983
+ with SMTP id 5614622812f47-57f20602784mr9650480b6e.27.1796603664148; Sun, 06
+ Dec 2026 16:34:24 -0800 (PST)
+Date: Sun,  6 Dec 2026 16:34:18 -0800
+In-Reply-To: <2026120735-outskirts-caloric-4743@gregkh>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261206172242.3911853-1-irogers@google.com>
+ <20261206172242.3911853-2-irogers@google.com>
+ <2026120735-outskirts-caloric-4743@gregkh>
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+Message-ID: <20261207003418.550350-1-irogers@google.com>
+Subject: Re: [PATCH 1/2] drm/amdgpu: Wait for xcp sysfs kobject release on fini
+From: Ian Rogers <irogers@google.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Alex Deucher <alexander.deucher@amd.com>, 
+ "=?UTF-8?q?Christian=20K=C3=B6nig?=" <christian.koenig@amd.com>,
+ David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, Danilo Krummrich <dakr@kernel.org>,
+ amd-gfx@lists.freedesktop.org, 
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 X-Mailman-Approved-At: Mon, 07 Dec 2026 04:11:42 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -84,47 +80,19 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+X-Spam-Status: No, score=-16.7 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT,
+	USER_IN_DEF_DKIM_WL autolearn=unavailable autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-pci_do_resource_release_and_resize() saves and releases the BARs of the
-device that share the bridge window with the BAR being resized, and
-rolls back if saving any of them fails. Only the resized BAR has to be
-saved and released for the resize to be possible. Another BAR that
-cannot be saved remains assigned, which may prevent the bridge window
-from being adjusted, but resize may succeed in some cases despite it.
+Hi Greg,
 
-Roll back only if saving the resized BAR fails. Leave the other BARs
-that cannot be saved in place and continue.
+Agreed on both the changelog style and avoiding untested completion-based
+kobject teardown. I'm withdrawing this 2-patch series and will revisit a
+cleaner approach after v7.5-rc1.
 
-Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
----
- drivers/pci/setup-bus.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/pci/setup-bus.c b/drivers/pci/setup-bus.c
-index db16c8c2913d..c18664b5e5a2 100644
---- a/drivers/pci/setup-bus.c
-+++ b/drivers/pci/setup-bus.c
-@@ -2407,8 +2407,11 @@ int pci_do_resource_release_and_resize(struct pci_dev *pdev, int resno, int size
- 			continue;
- 
- 		ret = pci_dev_res_add_to_list(&saved, pdev, r, 0, 0);
--		if (ret)
--			goto restore;
-+		if (ret) {
-+			if (i == resno)
-+				goto restore;
-+			continue;
-+		}
- 		pci_release_resource(pdev, i);
- 	}
- 
--- 
-2.47.3
-
+Thanks,
+Ian
