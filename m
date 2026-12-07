@@ -2,41 +2,96 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D47C606A68A
-	for <amd-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 21:02:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5448C606A31C
+	for <amd-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 21:12:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bb3Omvgi
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=yNUlX7UA
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 21AAE10E3C4;
-	Mon,  7 Dec 2026 21:02:33 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 88E0F10E011
- for <amd-gfx@lists.freedesktop.org>; Mon,  7 Dec 2026 21:02:26 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 17E2F40D86;
- Mon,  7 Dec 2026 21:02:26 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C1351F00A07;
- Mon,  7 Dec 2026 21:02:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796677346;
- bh=H+XDfnXV0SecfTnpoDA0MSwi6r63rtPJZTLJMJaNN7Q=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=Bb3Omvgiusu++ooaykVKDXf4Tr8NQeI2sDg6IbsmOY4OE3boWl5mgPggc1FDIL6x/
- jilailvE01qIHO25cBv2kjXp4+HjAxxYCY1eU2VHMO6pv6o0Vh1GbfIOMmSocFysOl
- W2MLvLBpk2n3IZbSsgx2XqOySfKnRbbC+RE6zWdl5VcLJPI0d/zzNi08X8uxVCYMGE
- SxqeeIguexB0SQOA41eVO1mLofOLiG3BHfhIpfGmbDzY3214NCg8clJAkwP/birdM0
- vICJ6dk+/P9//L3PrdCYnq8epNgvNJLGOOETLTN6JiMzqGge5aGWmRzzZyrTI/SyRS
- RLP22sgyNZGmw==
-Message-ID: <sashiko-outbox-255096@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] drm/amdkfd: ratelimit doorbell_bo errors
-To: "Harish Kasiviswanathan" <Harish.Kasiviswanathan@amd.com>,
- amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261207204156.3017098-1-Harish.Kasiviswanathan@amd.com>
-References: <20261207204156.3017098-1-Harish.Kasiviswanathan@amd.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 21:02:20 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id EEAC410F62F;
+	Mon,  7 Dec 2026 21:12:47 +0000 (UTC)
+Received: from SN4PR2101CU001.outbound.protection.outlook.com
+ (mail-southcentralusazon11012013.outbound.protection.outlook.com
+ [40.93.195.13])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A0E8010F62F
+ for <amd-gfx@lists.freedesktop.org>; Mon,  7 Dec 2026 21:12:41 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=VS1q+7IymaM9zMq2q28/yi84kJrJC5p11hMep3Da0dke77p78Nl3DsIF/1TpGG9rEq1db32o7yVg63/17ZcT44t3i7xOSzEistNhpfmJ2iOL4Bh/lE/HTslIRZf0FJYN0w5gSdqEp0JGi63xr4xpop38DeOlQsTdDIOu/GXa56m1BIDV1gnTQVFJwr+ucbQ/yf7PaB5KqCSCR+RHA38tDLkxbhLQ8yaFZwuE8YGeK0szd72capg56PqfqULIpfpx00KUytLwYdZFIrucqIfKICQ7CupVlhbBFxB6zKDxxrpOpguHoxVr2mPpQH+sqW/GLkIONC77+ziu/nvnDRz8JA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=D8yLuAmeOiNV7GLsACr5rvpZNLgfkC57f73IXYlUXpc=;
+ b=yYnrbrY1wQgLP5Vdwr5BdEWcgI+e6xa1ZhB1mKg8qn0NVwQmWdS4sqn8c0jthjHMXwgNzIrvKKiwilDz6GCNpLfRY64H1dw6oMes5n9Y8P3e7N0qeh13beuESYAmVk5wk+k1SBYZWnb/+v7AmbmeP+d1yTGrKJ/MX/cA80ooV3sE06aL5fukTF5Igcznc/IFT2oSsNgZULyy+s7QOHUfy6nksR/1oGJN2K00XvEJXj36mC9mx7m2oc9nl4SBzCsZTZgQhIP2WzaLcAq1Kix+Afv8noSNx6YuiYsH+EbR+1JpieGGxFcrvCFnB23bKrTz0FzlmlKHX9Hv+dItL6lFBA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=D8yLuAmeOiNV7GLsACr5rvpZNLgfkC57f73IXYlUXpc=;
+ b=yNUlX7UAs+GGVARAycCfn2jGS4C/h1166/U7bIHapjiq6apQnbwfAgU6Paj3/Uh6j85ca58PI6UYPWdQ4KVf7Wxr0ofr4Uv5JquN3nKpTWPUL4F7ZHDge8/CL5YEtG1xZorGgBsIUUzuFMOjj3ESSlBruP6KL9q/3j2MCOWWIAo=
+Received: from CY5PR15CA0088.namprd15.prod.outlook.com (2603:10b6:930:18::29)
+ by IA0PR12MB8280.namprd12.prod.outlook.com (2603:10b6:208:3df::21)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
+ 2026 21:12:31 +0000
+Received: from CY8PEPF0000004F.namprd05.prod.outlook.com
+ (2603:10b6:930:18:cafe::3b) by CY5PR15CA0088.outlook.office365.com
+ (2603:10b6:930:18::29) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.15 via Frontend Transport; Mon, 7
+ Dec 2026 21:12:28 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com;
+ dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ CY8PEPF0000004F.mail.protection.outlook.com (10.167.247.52) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Mon, 7 Dec 2026 21:12:28 +0000
+Received: from harish-base-compute.amd.com (10.180.168.240) by
+ satlexmb07.amd.com (10.181.42.216) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Mon, 7 Dec 2026 15:12:27 -0600
+From: Harish Kasiviswanathan <Harish.Kasiviswanathan@amd.com>
+To: <amd-gfx@lists.freedesktop.org>
+CC: Harish Kasiviswanathan <Harish.Kasiviswanathan@amd.com>
+Subject: [PATCH v2] drm/amdkfd: ratelimit doorbell_bo errors
+Date: Mon, 7 Dec 2026 16:12:16 -0500
+Message-ID: <20261207211216.3030677-1-Harish.Kasiviswanathan@amd.com>
+X-Mailer: git-send-email 2.43.0
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
+ (10.181.42.216)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CY8PEPF0000004F:EE_|IA0PR12MB8280:EE_
+X-MS-Office365-Filtering-Correlation-Id: aecd9269-7d48-46e1-276a-08df54a6cc72
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|82310400026|23010399003|376014|1800799024|36860700016|11063799006|261009223027099003|261021121427099003|261021123027099003|18002099003|56012099006|261102123227099003|261026121527099003|261026140227099003|261022113327099003|261022075727099003|261028144727099003|261022105027099003|10067099003;
+X-Microsoft-Antispam-Message-Info: uAeEPMnYdzOj3tiHhvP30ixv0gDkRZ+8zgxc7iebKMlyVLATMUWHLtBgcscTUF131IuRlFQQvxZihHWARUD0VFGpfmm4xNe846+41lCogZjWJRSUAgUGs3z8vXVNhUDhNCCYGD3zR2ySELgn2FO8Dqm+vxaPYrXSNj2UKKcbc1LJOKAK0Gndey5bK2iXl+kKzMm3Vi8q7716GSZQL1fh76HAtS9wp/GKO3f175y6VSoJROCVX/6/13qyFk0wIoJOR3AYLOmVL7mZrxr69gliXIuVvOPR8fLk9I6HVEZLeXrFSxnzYbizkfACUAxJ2Kc6jCNJ017m7O5D4WTJ442DQWH2tu02+Vb3M4wXnvVMDwrCKn7XcPgbJZBKnF00dXXizHejy3Qt8PMOxw/XrHwITX0f1v5X+RfoiWfvo8gpWQ/fAPXqt5UhWZS9DwHcUdviqUD272c/eAcAMiWQOQq+E8INXEdcidwxUpTWRh8gy07HFppJIQMuVPdrZ/8kU+J/oGiu34SrLHMtUL+EPwZMcFZ27Cqbj3MfHZyq+0ERH59i7vx3bncdURYN61zPscUOcM1tJA+HfwNdXKZr2v0chIXp750n43BHCVnpHvuDR+t8A9IvmqqpEQwAYUWY2nOWqQ44T8gCTzLYLbzB7+HYjc7tMehLn1XDLLu8+JoPd0RlitWIH4dnQy+H1JnLaTRdjPAk1kNmZoC/4qEMB7HDuA==
+X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:satlexmb07.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
+ SFS:(13230040)(82310400026)(23010399003)(376014)(1800799024)(36860700016)(11063799006)(261009223027099003)(261021121427099003)(261021123027099003)(18002099003)(56012099006)(261102123227099003)(261026121527099003)(261026140227099003)(261022113327099003)(261022075727099003)(261028144727099003)(261022105027099003)(10067099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: W/yKnpouIFOcQ87yXAcKFvN9w1PyqtWgNARxUoeCoh7oGBL9uY3PPgYFMX/uEphbA+zYgy6+9sE1Z6oDWO5wIroiBAcagA77U2Hnw3Vbqpvbhh4gvoFWsqqoxq9xAfrwGxXzj0XiZ9SEaSF0prhHN6A5C5kH1Y+h6J20CCozAJYoYaTW4xPdfCaWbzP+zgAz+qF0f5JJ9uTrazTnapuY3EMz8MSb8O13g+2WR33nIuHaBofEd+TW4+PAPjt5lUdsl85CL81xaNmSmS1JfglzjnPFAVzmIzm89lccsWoK4JwJDkL7cjBlHwiLUQbyHcYyFtuuCc4Qmx0SKH4e/hvIeEYd4021A9Gw50kXvpbboGWYlCgG05j9CKIE7LmcpnUpzt0rFkK4FD1vh/zrOYX5zqw2gzUnOtmAXvchPz9dQ7Ac44rtGvQWlV9yI4cycgV+
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 21:12:28.0353 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: aecd9269-7d48-46e1-276a-08df54a6cc72
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
+ Helo=[satlexmb07.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: CY8PEPF0000004F.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA0PR12MB8280
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -46,75 +101,55 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Archived-By: <archiver.kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] drm/amdkfd: amdgpu_bo_create_reserved() defeats doorbell
-  error ratelimiting
---
+User space can launch way more processes than doorbell range can
+support. Don't flood the kernel log because of this.
 
-commit 8ad97eb82ca9313158f0609777f82401865359c1
-Author: Harish Kasiviswanathan <Harish.Kasiviswanathan@amd.com>
+v2: Make amdgpu_bo_create failure also ratelimited
 
-drm/amdkfd: ratelimit doorbell_bo errors
+Signed-off-by: Harish Kasiviswanathan <Harish.Kasiviswanathan@amd.com>
+---
+ drivers/gpu/drm/amd/amdgpu/amdgpu_object.c | 4 ++--
+ drivers/gpu/drm/amd/amdkfd/kfd_doorbell.c  | 4 +++-
+ 2 files changed, 5 insertions(+), 3 deletions(-)
 
-This commit switches the process doorbell allocation failure log in
-kfd_alloc_process_doorbells() to dev_err_ratelimited() and includes the
-process pid and error code.
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_object.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_object.c
+index c1b5a4019077..16267d1b83c5 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_object.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_object.c
+@@ -294,8 +294,8 @@ int amdgpu_bo_create_reserved(struct amdgpu_device *adev,
+ 	if (!*bo_ptr) {
+ 		r = amdgpu_bo_create(adev, &bp, bo_ptr);
+ 		if (r) {
+-			dev_err(adev->dev, "(%d) failed to allocate kernel bo\n",
+-				r);
++			dev_err_ratelimited(adev->dev,
++				"(%d) failed to allocate kernel bo\n", r);
+ 			return r;
+ 		}
+ 		free = true;
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_doorbell.c b/drivers/gpu/drm/amd/amdkfd/kfd_doorbell.c
+index 6af268a031f2..d0c5c741d77a 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_doorbell.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_doorbell.c
+@@ -288,7 +288,9 @@ int kfd_alloc_process_doorbells(struct kfd_dev *kfd, struct kfd_process_device *
+ 				    NULL,
+ 				    NULL);
+ 	if (r) {
+-		DRM_ERROR("Failed to allocate process doorbells\n");
++		dev_err_ratelimited(kfd->adev->dev,
++				    "Failed to allocate process doorbells for pid %d (%d)\n",
++				    pdd->process->lead_thread->pid, r);
+ 		goto err;
+ 	}
+ 
+-- 
+2.43.0
 
-> diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_doorbell.c b/drivers/gpu/drm/=
-amd/amdkfd/kfd_doorbell.c
-> index 6af268a031f22..d0c5c741d77a0 100644
-> --- a/drivers/gpu/drm/amd/amdkfd/kfd_doorbell.c
-> +++ b/drivers/gpu/drm/amd/amdkfd/kfd_doorbell.c
-> @@ -288,7 +288,9 @@ int kfd_alloc_process_doorbells(struct kfd_dev *kfd, =
-struct kfd_process_device *
->  				    NULL,
->  				    NULL);
->  	if (r) {
-> -		DRM_ERROR("Failed to allocate process doorbells\n");
-> +		dev_err_ratelimited(kfd->adev->dev,
-> +				    "Failed to allocate process doorbells for pid %d (%d)\n",
-> +				    pdd->process->lead_thread->pid, r);
->  		goto err;
->  	}
-
-[Severity: Medium]
-Does amdgpu_bo_create_kernel() still flood the kernel log when doorbell
-allocation fails?
-
-kfd_alloc_process_doorbells() calls amdgpu_bo_create_kernel() ->
-amdgpu_bo_create_reserved(), where every error path logs with an
-un-ratelimited dev_err():
-
-drivers/gpu/drm/amd/amdgpu/amdgpu_object.c:amdgpu_bo_create_reserved() {
-	...
-	if (!*bo_ptr) {
-		r =3D amdgpu_bo_create(adev, &bp, bo_ptr);
-		if (r) {
-			dev_err(adev->dev, "(%d) failed to allocate kernel bo\n",
-				r);
-			return r;
-		}
-		free =3D true;
-	}
-	...
-}
-
-When unprivileged userspace spawns more processes than the doorbell range
-can support and creates queues, each failed allocation still emits an
-un-ratelimited error from amdgpu_bo_create_reserved(), defeating the
-ratelimiting here.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207204156.3017=
-098-1-Harish.Kasiviswanathan@amd.com?part=3D1
