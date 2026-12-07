@@ -2,123 +2,97 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE346606A31D
-	for <amd-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 16:40:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5009606A333
+	for <amd-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 16:49:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=MGTnjG5C
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=N/rg20H8
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 396D510F4AB;
-	Mon,  7 Dec 2026 16:40:03 +0000 (UTC)
-Received: from SA9PR02CU001.outbound.protection.outlook.com
- (mail-southcentralusazon11013039.outbound.protection.outlook.com
- [40.93.196.39])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C99F710F4AB
- for <amd-gfx@lists.freedesktop.org>; Mon,  7 Dec 2026 16:39:56 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4C7E410F4B8;
+	Mon,  7 Dec 2026 16:49:05 +0000 (UTC)
+Received: from CY3PR05CU001.outbound.protection.outlook.com
+ (mail-westcentralusazon11013044.outbound.protection.outlook.com
+ [40.93.201.44])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A60CE10F4BC
+ for <amd-gfx@lists.freedesktop.org>; Mon,  7 Dec 2026 16:48:59 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=wz8GaqeevezrDxyIIbwj39kY7JWLQ7+VHspmkn8Ro5lUmuh+CFdpE8gS0PyCMXdSU7CvOZcqxGjeF1Km9vYCBcLOFwZT2fnZA/J8IvB/dh7el/i4jd7epr/my95QDzGyKFd14saxRRq/hu08ZIyjWmsyzcv5ioqjEL1rCsWY5AtQROQ8SXrNIThGc81xeB495c+pYyS0cLuMj/UJmaBcOEsVHsoRBJtv9RtwLC+6anqA1Nu/JB7LNYzTRXUZ+aPUrUEN0RTCjAXNkQtVpAIt5Tb3Y0P4lOvhhxpobCn5lkLwtVPJTiaeC/ujjmscOX51952ZwpgGDn1iFTgx8fVRbg==
+ b=ywc/Gr9Nq1qNYlbJXj1MXreFCBBv+tn+ilSwxNlVVgIrHLLfe2replrok3PPF1ot91IbuPWsSFBdE0aLHqt16jBpBWSRnnYn4o0dnlvzn1D4nvrhXos89FCGv8RjZaKXogzGBk72e0SGOxRXQD2q41O+R2Ezjo3Zgtw47iTrMivk1QiIGgYAdxkoATem1CXrny0NetIx4u4XCmJmfJUDm5L4L4XV+j8188/XzozYoo5I+RGJ/vtFyKg0p4zezeUGmm/Z6XrTNJ8ewRVWksypffToDIzZVK0wWPFJxyNTlHtGdXZSoJb/vQPQD6fvxrRJ0Q1M4+juoJYnIzZS3wYquw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=8WETZ4vbZffy9XcUYFy7HFnjtlB/s4ykVN4Cm8R8b30=;
- b=IPLaiMk7XAGAxA96niwRz5MhSupUWo8LMDJ7bHEDu/NTXH3ntbj10Sk5Cs+1u1eS08EBUX8Ta50hL8x4qjdayr7K+V2fbCjSYxm4El+yBQpNA873MBs4VIYK8zR0uIdGeJyAH852yMH/ZvHoild+1RhzI7fbvN0S8+xzDq8xRr2jLK9CCYROg3cgifDgIfhXuA5Pxp6F0zqqKD52iUUfmmpYoLSzUNjkddBCvTxTP89RXzdwkJIyM1l5h4GyckTa5wpUFKKf2v5zVo2fmE7y+LSB4jihD4dtvmwMgQjQnCujPdg4gObVwgJVcPiohaav8zfw7sSK2AzBnCFC7hfYAg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
+ bh=BD6QqR60+tT1xsG0wu+ipIf5Ih1Mmr6S4PifM8NU+zM=;
+ b=d9YfwB/tX3iE654obOZJ+ea2smMcX8aqE2oxz+W09D6wGI8uDEyRImUcDxvYpLMCQPYxmhTOVlinIRzbWjf8HLUW5JGRY831mcvgZT+2UhXBIbMirnhwIZHW3CUMjWcW1OjjrJu8eEAAtVQVcHFuCJVmiX0UFVlCvZ23vhmwlS0H9KwzxSLV9zIqrHVkT0y9omqCFeXHETBRAOQRGoFOFV17ANpw8NF/aaCPd9Z2zZhgP4ZzxT7ZiDauvvXTOeDnO1wD81gFqpdBbhqOn2Ta9ZixvrI/EyL/T0+iLlpRF4aRIxqDRnboB/LKlv3ukX8jeC+MxXnkq2/74juw/kCvfw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=8WETZ4vbZffy9XcUYFy7HFnjtlB/s4ykVN4Cm8R8b30=;
- b=MGTnjG5CW3J2/kVvHQgwoHDxkPgN/IUyyDEZxFm7nR3odlFNeQ+2sW1v7zDmaUK5naUzl7B2LcauBuGmNRRla2dDRdAQ5DCEgeScq050mMNEDh2HBCV34jLO1sb8fQaLduMX9KvWK94o4BptJTFnob71nKr3i21wWz/ePdNIlnk=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from DM4PR12MB5167.namprd12.prod.outlook.com (2603:10b6:5:396::10)
- by DS8PR12MB701141.namprd12.prod.outlook.com (2603:10b6:8:447::9) with
- Microsoft SMTP Server (version=TLS1_2,
+ bh=BD6QqR60+tT1xsG0wu+ipIf5Ih1Mmr6S4PifM8NU+zM=;
+ b=N/rg20H89ioYoP5QUaNNVaueVSXbGZX22rLphb3z6wze5WS6BVVHwt1rkIps12PdRo4Usr5YBEVESLbCNlY7Tbw0eJyIpw0LAkC6qwEg+lkZXrn5UB78+++WfHS7f8ab7+WpdOz2IDRoFKBCBbMR8YOJsF7P/TXFnqlyG9MHTNA=
+Received: from SJ0PR03CA0089.namprd03.prod.outlook.com (2603:10b6:a03:331::34)
+ by BY5PR12MB4305.namprd12.prod.outlook.com (2603:10b6:a03:213::17)
+ with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 16:39:53 +0000
-Received: from DM4PR12MB5167.namprd12.prod.outlook.com
- ([fe80::4588:54c1:bc29:2c7c]) by DM4PR12MB5167.namprd12.prod.outlook.com
- ([fe80::4588:54c1:bc29:2c7c%4]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 16:39:52 +0000
-Content-Type: multipart/alternative;
- boundary="------------OJGz29avg5aMu16EeQE3tFfQ"
-Message-ID: <cbe7956a-5bc9-4320-bb5d-39b7d5d848b5@amd.com>
-Date: Mon, 7 Dec 2026 11:39:51 -0500
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCHv2] drm/amdgpu: reject UALink peers outside the vPod active
- set
-To: Mukul Joshi <mukul.joshi@amd.com>, amd-gfx@lists.freedesktop.org
-Cc: Felix.Kuehling@amd.com, Harish.Kasiviswanathan@amd.com, philip.yang@amd.com
-References: <20261204144157.965052-1-mukul.joshi@amd.com>
-Content-Language: en-US
-From: Philip Yang <yangp@amd.com>
-In-Reply-To: <20261204144157.965052-1-mukul.joshi@amd.com>
-X-ClientProxiedBy: YT2PR01CA0022.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:38::27) To DM4PR12MB5167.namprd12.prod.outlook.com
- (2603:10b6:5:396::10)
+ 2026 16:46:31 +0000
+Received: from MW1PEPF00018893.namprd03.prod.outlook.com
+ (2603:10b6:a03:331:cafe::a4) by SJ0PR03CA0089.outlook.office365.com
+ (2603:10b6:a03:331::34) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.15 via Frontend Transport; Mon, 7
+ Dec 2026 16:46:31 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com;
+ dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ MW1PEPF00018893.mail.protection.outlook.com (10.167.249.170) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Mon, 7 Dec 2026 16:46:30 +0000
+Received: from siweihe2-Desktop.taildc40a4.ts.net (10.180.168.240) by
+ satlexmb07.amd.com (10.181.42.216) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Mon, 7 Dec 2026 10:46:27 -0600
+From: Siwei He <siwei.he@amd.com>
+To: <amd-gfx@lists.freedesktop.org>
+CC: <siwei.he@amd.com>
+Subject: [PATCH] drm/amdgpu: add AMDGPU_INFO_CU_BITMAP query for per-XCC CU
+ masks
+Date: Mon, 7 Dec 2026 11:46:16 -0500
+Message-ID: <20261207164616.342131-1-siwei.he@amd.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: satlexmb07.amd.com (10.181.42.216) To satlexmb07.amd.com
+ (10.181.42.216)
+X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DM4PR12MB5167:EE_|DS8PR12MB701141:EE_
-X-MS-Office365-Filtering-Correlation-Id: 63183349-7232-4869-da83-08df5480b78a
+X-MS-TrafficTypeDiagnostic: MW1PEPF00018893:EE_|BY5PR12MB4305:EE_
+X-MS-Office365-Filtering-Correlation-Id: 5f5e85c6-9879-47c9-434d-08df5481a527
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|23010399003|376014|1800799024|11063799006|261009223027099003|261021121427099003|8096899003|18002099003|22082099003|56012099006|261102123227099003|261022105027099003|261026140227099003|261026121527099003|261022113327099003|261022075727099003|261028144727099003|10067099003;
-X-Microsoft-Antispam-Message-Info: QSHdGvM+kNNpnSz2rzJsI1uNtgBXBW9movNPtO+l2Yqv43mHLB94PtfZlUrboOJko9Zd5MF9xQi8HSXAneDFIX4Tvwl0cNZiKdUfLSCYTRVLVqFvz+beAo/c5zODvyzzJ3rA+jlE9Y4ef2r4i0kKX4/XDOEAc5emSlOSMrQ8YYtgLrZu9Hka6bdTOXjLEh6I4foO6xvYNQUHefAsX5GA7GRx7FErKxuih7sRjANF9r1fx79CYccGJaxxS2DqCdAHbnQ1SsK9QKuvDghBDnrvAyCdN20QL19+IR8cG9KPNCu5ugxYswl4L+tLNOFqgEk8NavFpwXAtes99mVjQhfvuo704V6nrON04brcAV2wGwvtxDwX5is7TMl0xaTQpgVM020aI/UWZfUcQxWS1ELtqZURkSBKgM+ooyi2+7xmVuBwOTTuxh+BOBMP1SjUiPq63HExF1mFcZvj8ebbNuMjTWepwWmCsdOG4Cvv/Uh3D4yexMW1kK79fFmoowsofd300wK2YmSL559Ton35JP7MvVb1nJzMXjl0WtcHcdsEcrRJYNXCznOhjbhVLvgJl/js0wYpb9vaegCGcfebxiin7o024Cl3E4DWHs32OF+p47IPrrlT309VyqaIQImngvNpgmWZqf/2TfeYLzi78hq41efT3Ot7QLO3iAXs+wNWkVQ=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:DM4PR12MB5167.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(23010399003)(376014)(1800799024)(11063799006)(261009223027099003)(261021121427099003)(8096899003)(18002099003)(22082099003)(56012099006)(261102123227099003)(261022105027099003)(261026140227099003)(261026121527099003)(261022113327099003)(261022075727099003)(261028144727099003)(10067099003);
+ ARA:13230040|36860700016|1800799024|23010399003|82310400026|376014|18002099003|10067099003|56012099006|261028144727099003|261026135527099003|261102123227099003|261026140227099003|261021133027099003|261021123027099003|261021130227099003|261026121527099003|261021135927099003|261021121427099003|261026130827099003|261022075727099003|261022113327099003|261022105027099003|261022115727099003|261009223027099003|11063799006|13003099007;
+X-Microsoft-Antispam-Message-Info: YaGDzeWNKh/VIB9WR/L7wxcKSOYH3axOJaiyHuLfQn12NNxkQXtxeuo3B+BRhshBTSWS91ZBpCsOwhg5HX8zpB9jKgVLR3YDwt+43AtDxWzW1XQPVud2kIfHcNYZ62SXbYkVjxeo00jM5mKC3AB/xxJZ9+XQ6wgwRBP19djm98wvbsSXwwaohoboqbW5EZCQ7JYJSuSxrdPXOPK0GNsY3sy7kTLebAKNM0+lkQDCLYpp6VJUjUcb3pEOLoOI0viSHt/FIlfZFIg+njz7TE+m86RdjSBOkrEH8nO2a2NUF/QkxHr0dEoTswThTnK3bW1oGgbfKl6V4hNyPOaGoNEDJVszwrhUEwafZHPf8IxfiaRm9xYbPKAKU1fxvsYQPSHp7ma5eebSdWcjqfdwGfdGS1T9RQlrlh5JUw4RNKdwaJDQSJjQXFjjeH9xMPuCjn46dNkDPU0uslroK12NQ15JvncHQDy4RhrjEQtZad4PiUEW0XAHYIgZXtWLAVq5/+qZdh8T2PodSnwNyIagCtImpcAAQ3mNwL2twCkEY4TYixPDgdpl1mPnbHnVboTaTdTHbcFoBEvJJgmVK7X8vJyC+uQEPFXPD1N9wOsGhl4rPPzmPRxx9NUpx66F/YxphNaOeLJ4T54iM7bY2aBCODDjXP+LRIpVAXo8s0CoO+hnfnGj281dld659G5UvyWx0uiOrkQplqGXVn+v/+jFzMJJaQ==
+X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:satlexmb07.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
+ SFS:(13230040)(36860700016)(1800799024)(23010399003)(82310400026)(376014)(18002099003)(10067099003)(56012099006)(261028144727099003)(261026135527099003)(261102123227099003)(261026140227099003)(261021133027099003)(261021123027099003)(261021130227099003)(261026121527099003)(261021135927099003)(261021121427099003)(261026130827099003)(261022075727099003)(261022113327099003)(261022105027099003)(261022115727099003)(261009223027099003)(11063799006)(13003099007);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?Q0tScHk2VklCZnY2eWhYakY3SWw0WXhiTGdYdFhmTDVXNGJPUHFtcEFTT1VQ?=
- =?utf-8?B?ZTJESEJmVGxBTmhlRjhEcDNIZkplLzh3Qy9jTzFXMVYwNjFLbTczYnFtb0t3?=
- =?utf-8?B?K1p4WEFkSlJLanJac3dmL1VnYlN3NGpTWSt2akt2RFcvOTlKZDUrVkNUUEth?=
- =?utf-8?B?Y1BZSG10ZTA2TUNOUDUzRFlYazRrSWpQU3ZrZDR5dDFWTHI0RTBBYnZjaVRt?=
- =?utf-8?B?Y0syVjZTQS8rZU1XRHBhaGV2OCtJVmxlWFdZeDdrRE5VaGNIcDdXc2wrYTF1?=
- =?utf-8?B?NG5Bcyt5a0FXZEJDM2VINzhFR2c0WTNXVDJtaE5zdzArY1pJNUVGL1lnakNQ?=
- =?utf-8?B?K2o5RHJnbEl1TFZMUUxHSmFUNTl6MEhybVlYL1QzVm4wZzJqUUJqZm53Z1R4?=
- =?utf-8?B?Mk5wWEtuaGNmWkplaWQxU2llR0FBV2dTMmhOQk40UlBmaUpCMkNBUTZmZk1r?=
- =?utf-8?B?WlZFYWpoZnVlK2k5UzFZRVY4dVBhT3pGVXhLaDNnSXJBazN1WUNDSWc4VE1J?=
- =?utf-8?B?OUhwNTM4ckpoenBkYlBIaXVITlAyd2E1czlVUDBFTzhNTnVNWmJDYnNycXBD?=
- =?utf-8?B?d2E3RVJZTGRZbDhzV2JiZHBMcXU4OVFXbFAzSXhIeUlUWTJFbkFlbjRuVzV2?=
- =?utf-8?B?Y2RkMjlpMisxZ0M0cEIzMEllSFp1bXpJNXllVHYwVG1YVytHWlBxUGwzUUVh?=
- =?utf-8?B?S0dxSmptbFRyNlBLV0dUNEIybVFMbDNoWkxvL2ZjMC8vdDRtQmE1eENqamtN?=
- =?utf-8?B?ekNDRGFrTmxFekR0TEpZR3NPRmUxeWRkMENXSG5KRmZWY3M2NEdMZTZoa2Q4?=
- =?utf-8?B?Tzd0Qk9YWVlKdWZrNkNQZXl1WUt0dE12ZTRjRG5KM1JEVU1keUFrV2EybmEr?=
- =?utf-8?B?b2d3V3V6ZFRHUmdpL3pDaWtKR3NOZXVhR2RPRVpuZkZibC92cEx0OUJTTmJW?=
- =?utf-8?B?dXNMaHhCVE9ydEFmdllEV1k5RkViL2lsZkkxZEprWmdWZGdudXc1aDg1ZzM4?=
- =?utf-8?B?U2NZdjFEVkVZNDlGZHJKY3E4c3I0VXppZS9WT1FvZTU3NklIc3RpaUs1bHlm?=
- =?utf-8?B?MWIzRWkwNkJIMHNKWFRDcDkzUCttMTJYM0tpcEl0b3VUeXQrZENCdmVxamFZ?=
- =?utf-8?B?bldtSEI1M0Vma2Z4NUFhYlpnK0x1dmYwd053U044aVNjUnhpZXJFYmM2YjYy?=
- =?utf-8?B?MDV5TFF6Q0hCTHI1dGUvN1hTRVVJYUNGOHB3dWM3aUZaRkZFYmZNS1VGRjE1?=
- =?utf-8?B?Y0lkTkQ5Z0lJeStzQkwvaThlM0pabnh0Qk9JWGlILzNZSFo1U2MzUFV6M010?=
- =?utf-8?B?S1NJMzZXZ01uSXhxanFrV2tjd1ZNUWFIbFRaNm4vaitwUFFkUzlkWmlLOHlB?=
- =?utf-8?B?UTJ6Snh0ZjlpM0FVNDQyU0o3ZVVRRXVmSU5KL3A0SW1ZczBVVHdlREEraERT?=
- =?utf-8?B?Tlh0b2dIN2VPODVFdUl4T203YXNHRFhwYXgydHI2QXNmWUNHZStzRCt2aHFh?=
- =?utf-8?B?ZCtXK1NFczVGTHZxYVlXb081VUdFT2xuNVNJK1VwNE9FQnRGeE1XZmlhOFRw?=
- =?utf-8?B?d214Vy91Z0lCTjJrcVNBaWF2L0ZjdEJabitLU2J3aEJoTUNvdGN6SWs4T2Qy?=
- =?utf-8?B?cW9LNkxGMUpuTGVLT3ZqUmVsUWJnckN5azc2U0ZEZGNFK3RaSnlDUU9XZ05B?=
- =?utf-8?B?NDBrV3B4UWdWemtWdm8rd1Y1Y2NISFhKMmNYdWEvVjhEK3JYUm1ncnA5UTFF?=
- =?utf-8?B?QXVLb2NlSUpYK3pJeWxPd0g3UE85L3NvYkdTbys0bzFMeUxJRHB2V3IwNTRV?=
- =?utf-8?B?a1hjbkE1SzRXUDRjS0JTSWJvbDBNWm5HVWNxckxOMGdOcmU4aFUwZW55NDU2?=
- =?utf-8?B?VlI0QXhSREJ0MnRWcVZXZEdyWmRHdTFRMStqUm9MUGp4QkpTTTYrdUEwYXVY?=
- =?utf-8?B?ZEJiNkR3bzZFL2dTcmFFZnpIaXFzL0xxTnNCU3hqV2twNTlJM09yNnhLNExi?=
- =?utf-8?B?cm5vMjJSTTNHSlJsdHlYclJEQnM4SXJrL1FDMjdDVlBOVlRSWmROTzlydWQx?=
- =?utf-8?B?NjU5SkdsN21QRjJSb2R1eEorMXlpQmxmS1hzbUh4UEY5VnZkQU1nMzhLVWV0?=
- =?utf-8?B?b0FLSGxUbW9RWVdLR2hKSDZXNktYTlYxU1hVWWV4K0E5bzNWWjF5RWVkeU9l?=
- =?utf-8?B?R25hbTlJRmZKZzVDTklZZ1NPREZzbmYzUHI2ajBnNndBMmU2VVpYcTY2Q1dC?=
- =?utf-8?B?TTdPTkllbUlmR1VHS1F5SkNjWSsxb0cyeHlyREdmbFBnb04zVEpLK2RMdkE3?=
- =?utf-8?Q?EqsgTnl6UCuhTz+Bfl?=
+X-MS-Exchange-AntiSpam-MessageData-0: kgqLGtualYRPLJ1l8MajPA3ZgZYnmalqRhQ4+2n17tJrjlqji+bYw4xvqr8dec4entsQRbkNpOdJCscWbs9xucLRo1OmfhkOtBZsvMCt7mBDqhZK2l8p1V0fCPwDnXhwpFgtK55BOsEh+gKSPHrLqEW9rAQHYrHtxTTOHvT4R69kbPYdK+Hui5drQpgfBeBJfsN4i8RrFlmY11N+WnS+WEr2W3FVjTuR3n5eajhGUGKGrGgxUrka1nEeT3lMv6V6LYZdS7V0KKxUB+wDsrSGsDNMi5pt2/32SgUweU4CJrB4P3h2mgtJPWsiTv6SjtExYIT4VXgYbmqN6h3txk8aGGVNGzKr1mLhb44Wm4Hp+4myNAa1U3E1hf5OYKAmv1b7s9f2NRbqW8hLyovsszL+8M7E87Tk2mFNHf6i/v0TiueHPj7EZQSJbld8UIhpE0kK
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 63183349-7232-4869-da83-08df5480b78a
-X-MS-Exchange-CrossTenant-AuthSource: DM4PR12MB5167.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 16:39:52.5560 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 16:46:30.6864 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5f5e85c6-9879-47c9-434d-08df5481a527
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: gViRvkUpz/HOJjFCEF01Tfzf+Mvi2+O2rXBQAGAoo2DCDRYW7eaFQX63zQIrVTGY
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS8PR12MB701141
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
+ Helo=[satlexmb07.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: MW1PEPF00018893.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BY5PR12MB4305
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -129,244 +103,262 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-24.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	HTML_MESSAGE,INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---------------OJGz29avg5aMu16EeQE3tFfQ
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+AMDGPU_INFO_DEV_INFO cannot describe the active CU layout of a multi-XCC
+part. Its cu_bitmap[4][4] holds 16 u32 and the handler memcpy()s GC
+instance 0 alone, so a device with several XCCs reports one XCC's corner
+of the topology The 4x4 shape also forces the IP backends to fold shader
+engines 4..7 into shader array columns with ASIC-specific packing, which
+userspace cannot invert without knowing the GC version. Being a fixed field
+mid-struct in a frozen ABI, it cannot be widened in place.
 
+Add AMDGPU_INFO_CU_BITMAP, returning struct drm_amdgpu_info_cu_bitmap:
+a header carrying num_xcc, num_se, num_sa and xcc_mask, followed by a
+flexible array of num_xcc * num_se * num_sa active CU masks in un-folded
+[xcc][se][sa] order, indexed bitmap[(xcc * num_se + se) * num_sa + sa].
 
+Userspace for this can be found at:
+https://github.com/ROCm/rocm-systems/pull/14570
 
-On 2026-12-04 09:41, Mukul Joshi wrote:
-> remote->peer[] is only set up for active vPod members other than this
-> GPU, but the import ioctl and HELLO processing only range-check the
-> accelerator id. An unused id makes connection setup run on a zeroed
-> peer: an uninitialized mutex and scheduler entity, and GPU address 0.
->
-> Reject such ids in the import ioctl, connection setup and HELLO
-> processing.
->
-> Fixes: 8c583a03f24c ("drm/amdgpu: Implement UALink handle import ioctl")
-> Fixes: aa574f2570d6 ("drm/amdgpu: Resync UALink ring wptr after reboot")
-> Signed-off-by: Mukul Joshi<mukul.joshi@amd.com>
-> ---
-> v1->v2:
-> - Add the Fixes tag.
->
->   drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c | 33 ++++++++++++++++++++++
->   1 file changed, 33 insertions(+)
->
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c
-> index 0ce5faccfda7..6dcaf297a496 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c
-> @@ -58,6 +58,8 @@ static void amdgpu_ualink_reset_peer_rings(struct amdgpu_device *adev,
->   					   u32 remote_accel_id);
->   static int amdgpu_ualink_ring_resync_ptrs(struct amdgpu_device *adev,
->   					  u32 remote_accel_id);
-> +static bool amdgpu_ualink_peer_is_set_up(struct amdgpu_device *adev,
-> +					 u32 accel_id);
->   
->   #define STRIP_NPA(addr)						\
->   	(((u64)(addr) & ~AMDGPU_UALINK_NPA_ADDR_GPUID_MASK))
-> @@ -2280,6 +2282,13 @@ static void amdgpu_ualink_process_hello_msg(struct amdgpu_device *adev,
->   		return;
->   	}
->   
-> +	if (!amdgpu_ualink_peer_is_set_up(adev, sender_acc_id)) {
-> +		dev_err_ratelimited(adev->dev,
-> +			"HELLO: sender AccId:%u is not in the vPod\n",
-> +			sender_acc_id);
-> +		return;
-> +	}
-> +
-this check is not needed if adding check inside 
-amdgpu_ualink_import_handle below
->   	conn_state = &adev->ualink.conn_state[sender_acc_id];
->   
->   	/* Check if connection is already established. If yes, then receiving HELLO msg
-> @@ -2353,6 +2362,9 @@ static int amdgpu_ualink_setup_connection(struct amdgpu_device *adev,
->   	struct amdgpu_ualink_connection *conn_state;
->   	int r;
->   
-> +	if (!amdgpu_ualink_peer_is_set_up(adev, remote_acc_id))
-> +		return -EINVAL;
-> +
-this is redundant if adding check inside amdgpu_ualink_import_handle 
-below, as both local and remote path do the validation.
->   	conn_state = &adev->ualink.conn_state[remote_acc_id];
->   
->   	/* Connection state management goes through different states.
-> @@ -3899,6 +3911,13 @@ int amdgpu_ualink_import_handle(struct drm_device *dev,
->   		return amdgpu_ualink_local_import(adev, remote_acc_id,
->   						  &handle, fd_out);
->   
-> +	if (!amdgpu_ualink_peer_is_set_up(adev, remote_acc_id)) {
-> +		dev_dbg(adev->dev,
-> +			"IMPORT: remote AccId:%u is not in the vPod\n",
-> +			remote_acc_id);
-> +		return -EINVAL;
-> +	}
-> +
->   	xa_lock(&adev->ualink.imp_xa);
->   	imp_xa_node = xa_load(&adev->ualink.imp_xa, handle.handle_lo);
->   
-> @@ -4506,6 +4525,20 @@ static inline enum amdgpu_ualink_addr_mode ualink_addr_mode(struct amdgpu_device
->   	return adev->ualink.info->vpod.addr_mode;
->   }
->   
-> +/*
-> + * remote->peer[] (lock, scheduler entity, ring addresses and sizes) is only
-> + * set up for members of the activation-time snapshot, excluding this GPU.
-> + */
-> +static bool amdgpu_ualink_peer_is_set_up(struct amdgpu_device *adev,
-> +					 u32 accel_id)
-> +{
-> +	struct amdgpu_ualink_remote *remote = to_remote(adev);
-> +
-> +	return remote && accel_id < AMDGPU_UALINK_ACCEL_MAX &&
-> +	       accel_id != ualink_accel_id(adev) &&
-> +	       test_bit(accel_id, remote->active_accel_bits);
-> +}
-> +
-
-accel_id != ualink_accel_id(adev) check can be dropped asamdgpu_ualink_is_local_accel() above already handle the accel_id for 
-local accelerators including adev itself. Regards, Philip
-
->   /*
->    * address mode and NPA address for ring wptr, rptr, wb status, wb data
->    *
-
---------------OJGz29avg5aMu16EeQE3tFfQ
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-
-<!DOCTYPE html><html><head>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  </head>
-  <body text="#000000" bgcolor="#FFFFFF">
-    <br>
-    <br>
-    <div class="moz-cite-prefix">On 2026-12-04 09:41, Mukul Joshi wrote:<br>
-    </div>
-    <blockquote type="cite" cite="mid:20261204144157.965052-1-mukul.joshi@amd.com">
-      <pre wrap="" class="moz-quote-pre">remote-&gt;peer[] is only set up for active vPod members other than this
-GPU, but the import ioctl and HELLO processing only range-check the
-accelerator id. An unused id makes connection setup run on a zeroed
-peer: an uninitialized mutex and scheduler entity, and GPU address 0.
-
-Reject such ids in the import ioctl, connection setup and HELLO
-processing.
-
-Fixes: 8c583a03f24c (&quot;drm/amdgpu: Implement UALink handle import ioctl&quot;)
-Fixes: aa574f2570d6 (&quot;drm/amdgpu: Resync UALink ring wptr after reboot&quot;)
-Signed-off-by: Mukul Joshi <a class="moz-txt-link-rfc2396E" href="mailto:mukul.joshi@amd.com">&lt;mukul.joshi@amd.com&gt;</a>
+Signed-off-by: Siwei He <siwei.he@amd.com>
 ---
-v1-&gt;v2:
-- Add the Fixes tag.
+ drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c | 75 +++++++++++++++++++++++++
+ drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.h |  2 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu_kms.c | 64 +++++++++++++++++++++
+ include/uapi/drm/amdgpu_drm.h           | 32 +++++++++++
+ 4 files changed, 173 insertions(+)
 
- drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c | 33 ++++++++++++++++++++++
- 1 file changed, 33 insertions(+)
-
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c
-index 0ce5faccfda7..6dcaf297a496 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c
-@@ -58,6 +58,8 @@ static void amdgpu_ualink_reset_peer_rings(struct amdgpu_device *adev,
- 					   u32 remote_accel_id);
- static int amdgpu_ualink_ring_resync_ptrs(struct amdgpu_device *adev,
- 					  u32 remote_accel_id);
-+static bool amdgpu_ualink_peer_is_set_up(struct amdgpu_device *adev,
-+					 u32 accel_id);
- 
- #define STRIP_NPA(addr)						\
- 	(((u64)(addr) &amp; ~AMDGPU_UALINK_NPA_ADDR_GPUID_MASK))
-@@ -2280,6 +2282,13 @@ static void amdgpu_ualink_process_hello_msg(struct amdgpu_device *adev,
- 		return;
- 	}
- 
-+	if (!amdgpu_ualink_peer_is_set_up(adev, sender_acc_id)) {
-+		dev_err_ratelimited(adev-&gt;dev,
-+			&quot;HELLO: sender AccId:%u is not in the vPod\n&quot;,
-+			sender_acc_id);
-+		return;
-+	}
-+</pre>
-    </blockquote>
-    this check is not needed if adding check inside&nbsp;<span style="white-space: pre-wrap">amdgpu_ualink_import_handle below</span>
-    <blockquote type="cite" cite="mid:20261204144157.965052-1-mukul.joshi@amd.com">
-      <pre wrap="" class="moz-quote-pre">
- 	conn_state = &amp;adev-&gt;ualink.conn_state[sender_acc_id];
- 
- 	/* Check if connection is already established. If yes, then receiving HELLO msg
-@@ -2353,6 +2362,9 @@ static int amdgpu_ualink_setup_connection(struct amdgpu_device *adev,
- 	struct amdgpu_ualink_connection *conn_state;
- 	int r;
- 
-+	if (!amdgpu_ualink_peer_is_set_up(adev, remote_acc_id))
-+		return -EINVAL;
-+</pre>
-    </blockquote>
-    this is redundant if adding check inside&nbsp;<span style="white-space: pre-wrap">amdgpu_ualink_import_handle below, as both local and remote path do the validation.</span>
-    <blockquote type="cite" cite="mid:20261204144157.965052-1-mukul.joshi@amd.com">
-      <pre wrap="" class="moz-quote-pre">
- 	conn_state = &amp;adev-&gt;ualink.conn_state[remote_acc_id];
- 
- 	/* Connection state management goes through different states.
-@@ -3899,6 +3911,13 @@ int amdgpu_ualink_import_handle(struct drm_device *dev,
- 		return amdgpu_ualink_local_import(adev, remote_acc_id,
- 						  &amp;handle, fd_out);
- 
-+	if (!amdgpu_ualink_peer_is_set_up(adev, remote_acc_id)) {
-+		dev_dbg(adev-&gt;dev,
-+			&quot;IMPORT: remote AccId:%u is not in the vPod\n&quot;,
-+			remote_acc_id);
-+		return -EINVAL;
-+	}
-+
- 	xa_lock(&amp;adev-&gt;ualink.imp_xa);
- 	imp_xa_node = xa_load(&amp;adev-&gt;ualink.imp_xa, handle.handle_lo);
- 
-@@ -4506,6 +4525,20 @@ static inline enum amdgpu_ualink_addr_mode ualink_addr_mode(struct amdgpu_device
- 	return adev-&gt;ualink.info-&gt;vpod.addr_mode;
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c
+index 0ae6e990c310..cbff4a608a2d 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c
+@@ -2050,6 +2050,81 @@ static ssize_t amdgpu_gfx_get_gfx_reset_mask(struct device *dev,
+ 	return amdgpu_show_reset_mask(buf, adev->gfx.gfx_supported_reset);
  }
  
-+/*
-+ * remote-&gt;peer[] (lock, scheduler entity, ring addresses and sizes) is only
-+ * set up for members of the activation-time snapshot, excluding this GPU.
++/**
++ * amdgpu_gfx_get_cu_bitmap - un-fold the active CU bitmap for a set of XCCs
++ *
++ * @adev: amdgpu_device pointer
++ * @inst_mask: mask of logical GC (XCC) instances to report
++ * @out: destination, filled in [xcc][se][sa] row-major order
++ * @max_entries: capacity of @out, in u32 entries
++ *
++ * XCCs are written in ascending set-bit order of @inst_mask, densely packed,
++ * so entry (xcc * num_se + se) * num_sa + sa holds shader array @sa of
++ * shader engine @se on the @xcc'th set bit of @inst_mask.
++ *
++ * Returns the number of XCCs written, or a negative error code.
 + */
-+static bool amdgpu_ualink_peer_is_set_up(struct amdgpu_device *adev,
-+					 u32 accel_id)
++int amdgpu_gfx_get_cu_bitmap(struct amdgpu_device *adev, u32 inst_mask,
++			     u32 *out, u32 max_entries)
 +{
-+	struct amdgpu_ualink_remote *remote = to_remote(adev);
++	struct amdgpu_gfx_config *config = &adev->gfx.config;
++	u32 gc_version = amdgpu_ip_version(adev, GC_HWIP, 0);
++	u32 num_se, num_sa, sh_mul, se, sa, n = 0;
++	int xcc;
 +
-+	return remote &amp;&amp; accel_id &lt; AMDGPU_UALINK_ACCEL_MAX &amp;&amp;
-+	       accel_id != ualink_accel_id(adev) &amp;&amp;
-+	       test_bit(accel_id, remote-&gt;active_accel_bits);
++	if (!inst_mask)
++		return -ENODEV;
++
++	/* cu_info.bitmap[] only has AMDGPU_MAX_GC_INSTANCES slots */
++	if (inst_mask & ~GENMASK(AMDGPU_MAX_GC_INSTANCES - 1, 0)) {
++		dev_warn_once(adev->dev,
++			      "CU bitmap: XCC mask %#x exceeds %u slots\n",
++			      inst_mask, AMDGPU_MAX_GC_INSTANCES);
++		return -EOPNOTSUPP;
++	}
++
++	num_se = config->max_shader_engines;
++	num_sa = config->max_sh_per_se;
++	if (!num_se || !num_sa)
++		return -ENODEV;
++
++	if (hweight32(inst_mask) * num_se * num_sa > max_entries)
++		return -EINVAL;
++
++	/* gfx11/gfx12_0 fold SE4-7 into shader array columns 2 and 3 */
++	sh_mul = (gc_version >= IP_VERSION(11, 0, 0) &&
++		  gc_version < IP_VERSION(13, 0, 0)) ? 2 : 1;
++
++	/*
++	 * cu_info.bitmap[] stores a [4][4] tile per XCC, and the IP backend
++	 * packed (se, sa) into it with the fold above. The row index se % 4 is
++	 * in range by construction; the column must both stay inside the tile
++	 * and not alias another shader engine's slot. Shader engines 4 apart
++	 * share a row and are separated by sh_mul columns, so num_sa > sh_mul
++	 * overlaps them. A topology failing either test lost data when the
++	 * backend wrote the tile, and un-folding cannot recover it -- fail
++	 * rather than report some other slot's mask as this shader array's.
++	 */
++	if ((num_se > 4 && num_sa > sh_mul) ||
++	    (num_sa - 1) + ((num_se - 1) / 4) * sh_mul > 3) {
++		dev_warn_once(adev->dev,
++			      "unsupported CU bitmap topology %u SE x %u SA\n",
++			      num_se, num_sa);
++		return -EOPNOTSUPP;
++	}
++
++	for_each_inst(xcc, inst_mask) {
++		for (se = 0; se < num_se; se++)
++			for (sa = 0; sa < num_sa; sa++)
++				out[(n * num_se + se) * num_sa + sa] =
++					adev->gfx.cu_info.bitmap[xcc]
++						[se % 4][sa + (se / 4) * sh_mul];
++		n++;
++	}
++
++	return n;
 +}
-+</pre>
-    </blockquote>
-    <pre wrap="" class="moz-quote-pre">accel_id != ualink_accel_id(adev) check can be dropped as <span style="white-space: pre-wrap">amdgpu_ualink_is_local_accel() above already handle the accel_id for local accelerators including adev itself.
++
+ static ssize_t amdgpu_gfx_get_compute_reset_mask(struct device *dev,
+ 						struct device_attribute *attr,
+ 						char *buf)
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.h
+index 5939e1fb3b24..bd2617dd4c56 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.h
+@@ -663,6 +663,8 @@ int amdgpu_gfx_poison_consumption_handler(struct amdgpu_device *adev,
+ bool amdgpu_gfx_is_master_xcc(struct amdgpu_device *adev, int xcc_id);
+ int amdgpu_gfx_sysfs_init(struct amdgpu_device *adev);
+ void amdgpu_gfx_sysfs_fini(struct amdgpu_device *adev);
++int amdgpu_gfx_get_cu_bitmap(struct amdgpu_device *adev, u32 inst_mask,
++			     u32 *out, u32 max_entries);
+ int amdgpu_gfx_reset_mes_compute(struct amdgpu_device *adev,
+ 				 struct amdgpu_ring *ring,
+ 				 struct amdgpu_fence *guilty_fence,
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_kms.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_kms.c
+index 14a72a406d37..484545488565 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_kms.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_kms.c
+@@ -1453,6 +1453,70 @@ int amdgpu_info_ioctl(struct drm_device *dev, void *data, struct drm_file *filp)
+ 			return -EINVAL;
+ 		}
+ 	}
++	case AMDGPU_INFO_CU_BITMAP: {
++		struct drm_amdgpu_info_cu_bitmap *cu_bitmap;
++		u32 num_xcc, num_se, num_sa, nent;
++		size_t sz;
++
++		fpriv = (struct amdgpu_fpriv *)filp->driver_priv;
++
++		/* scope the reply to the partition this fd was opened against */
++		if (adev->xcp_mgr && adev->xcp_mgr->num_xcps > 0 &&
++		    fpriv->xcp_id != AMDGPU_XCP_NO_PARTITION) {
++			/*
++			 * A mode switch is not blocked on open file
++			 * descriptors, so an fd outlives the partition it was
++			 * opened against. Widening the reply to the whole
++			 * device would break the scoping this query promises,
++			 * so report the partition as gone instead.
++			 */
++			if (fpriv->xcp_id >= adev->xcp_mgr->num_xcps)
++				return -ENODEV;
++
++			xcp = &adev->xcp_mgr->xcp[fpriv->xcp_id];
++			ret = amdgpu_xcp_get_inst_details(xcp, AMDGPU_XCP_GFX,
++							  &inst_mask);
++			if (ret)
++				return ret;
++		} else {
++			/*
++			 * Unpartitioned, or an fd on the primary node: the
++			 * whole device. inst_mask is a logical mask.
++			 */
++			inst_mask = adev->gfx.xcc_mask ?
++				GENMASK(NUM_XCC(adev->gfx.xcc_mask) - 1, 0) : 1;
++		}
++
++		num_xcc = hweight32(inst_mask);
++		num_se = adev->gfx.config.max_shader_engines;
++		num_sa = adev->gfx.config.max_sh_per_se;
++		if (!num_xcc || !num_se || !num_sa)
++			return -ENODEV;
++
++		nent = num_xcc * num_se * num_sa;
++		sz = struct_size(cu_bitmap, bitmap, nent);
++
++		cu_bitmap = kzalloc(sz, GFP_KERNEL);
++		if (!cu_bitmap)
++			return -ENOMEM;
++
++		ret = amdgpu_gfx_get_cu_bitmap(adev, inst_mask,
++					       cu_bitmap->bitmap, nent);
++		if (ret < 0) {
++			kfree(cu_bitmap);
++			return ret;
++		}
++
++		cu_bitmap->num_xcc = ret;
++		cu_bitmap->num_se = num_se;
++		cu_bitmap->num_sa = num_sa;
++		cu_bitmap->xcc_mask = inst_mask;
++
++		ret = copy_to_user(out, cu_bitmap, min_t(size_t, size, sz)) ?
++			      -EFAULT : 0;
++		kfree(cu_bitmap);
++		return ret;
++	}
+ 	default:
+ 		DRM_DEBUG_KMS("Invalid request %d\n", info->query);
+ 		return -EINVAL;
+diff --git a/include/uapi/drm/amdgpu_drm.h b/include/uapi/drm/amdgpu_drm.h
+index 29009f6aabde..b726dc511491 100644
+--- a/include/uapi/drm/amdgpu_drm.h
++++ b/include/uapi/drm/amdgpu_drm.h
+@@ -1289,6 +1289,8 @@ struct drm_amdgpu_cs_chunk_cp_gfx_shadow {
+ #define AMDGPU_INFO_GPUVM_FAULT			0x23
+ /* query FW object size and alignment */
+ #define AMDGPU_INFO_UQ_FW_AREAS			0x24
++/* query the full per-XCC active CU bitmap */
++#define AMDGPU_INFO_CU_BITMAP			0x25
+ 
+ #define AMDGPU_INFO_MMR_SE_INDEX_SHIFT	0
+ #define AMDGPU_INFO_MMR_SE_INDEX_MASK	0xff
+@@ -1363,6 +1365,36 @@ struct drm_amdgpu_info {
+ 	};
+ };
+ 
++/*
++ * Reply to AMDGPU_INFO_CU_BITMAP.
++ *
++ * Reports every XCC visible to the file descriptor in
++ * un-folded [xcc][se][sa] order.
++ *
++ * On a partitioned device the reply covers only the XCCs belonging to the
++ * partition the file descriptor was opened against.
++ *
++ * The reply is variable length and carries no fixed topology limits. Query it
++ * twice: first with return_size = sizeof(struct drm_amdgpu_info_cu_bitmap) to
++ * read the counts, then with return_size large enough for the trailing array.
++ */
++struct drm_amdgpu_info_cu_bitmap {
++	/** number of XCC slices described by bitmap[] */
++	__u32 num_xcc;
++	/** number of shader engines per XCC */
++	__u32 num_se;
++	/** number of shader arrays per shader engine */
++	__u32 num_sa;
++	/** mask of logical XCC instances this reply describes */
++	__u32 xcc_mask;
++	/**
++	 * active CU mask per shader array, num_xcc * num_se * num_sa entries
++	 * in [xcc][se][sa] row-major order. Index as
++	 * bitmap[(xcc * num_se + se) * num_sa + sa].
++	 */
++	__u32 bitmap[];
++};
++
+ struct drm_amdgpu_info_gds {
+ 	/** GDS GFX partition size */
+ 	__u32 gds_gfx_partition_size;
+-- 
+2.43.0
 
-Regards,
-Philip
-
-</span></pre>
-    <blockquote type="cite" cite="mid:20261204144157.965052-1-mukul.joshi@amd.com">
-      <pre wrap="" class="moz-quote-pre">
- /*
-  * address mode and NPA address for ring wptr, rptr, wb status, wb data
-  *
-</pre>
-    </blockquote>
-    <br>
-  </body>
-</html>
-
---------------OJGz29avg5aMu16EeQE3tFfQ--
