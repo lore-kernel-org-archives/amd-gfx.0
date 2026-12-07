@@ -2,106 +2,124 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CA07606A31F
-	for <amd-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 16:09:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98BE3606A31D
+	for <amd-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 16:10:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=4PlWACAS
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=rXUU6pH6
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CACD110F458;
-	Mon,  7 Dec 2026 16:09:25 +0000 (UTC)
-Received: from SN4PR2101CU001.outbound.protection.outlook.com
- (mail-southcentralusazon11012062.outbound.protection.outlook.com
- [40.93.195.62])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0171A10EA5E
- for <amd-gfx@lists.freedesktop.org>; Mon,  7 Dec 2026 16:09:15 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 37BC510F459;
+	Mon,  7 Dec 2026 16:10:07 +0000 (UTC)
+Received: from BL0PR03CU003.outbound.protection.outlook.com
+ (mail-eastusazon11012063.outbound.protection.outlook.com [52.101.53.63])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B37CC10F459
+ for <amd-gfx@lists.freedesktop.org>; Mon,  7 Dec 2026 16:10:00 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=nZn0kEsKX5Qwuu0H1MUragPyY8Fmu5c1oTJRHcBZ44w+4SVVQ5DyO+KHLRXnbvWapanA8Y0cNQYPlkeMyDpjslgnWIcyvpNHanmtXCTRKL6TWpbrjUDyFMOVDorhDGEUVnZJIvxKwKS17+qJrOQrOcI9kxLKf4aR0jZ64pq8NYkvkNlAxaGLwxpO8SuPSq4JsqPbJ46ZqfycUjaeKCACiBi/H311VOHgw3KVJQP8ymBDK864p2tm8lvTaC70EMuXl/7a3V7+rNwRnzXxnftR7IUw3s02YHk58ts7lxONbQ3kUWDUzEGm10THG2zsfv6Lo32fLLgkqcEYbJvffhvXvw==
+ b=fVUkhI0dRom31GYwf1TB6Ls+sAJ+OkjyJx4X0bNu65qKtZmnidyGrBYjqRIAk67dE0rEUInEPr5959CUMXsQlObPaeLIuC+RP7zazfA5Pb6thKaklkBaqbPFdMoJ9OcQ4+rg60uPF2BHw/DX+vWv7rO9OhhoUnH+Ut43bmW6RxUEoduBsmZFI+XCcLzIC5TPFjHy6t5RHhJXSzorC0Gdk/djLyWi6NHOUbalspRb00VasVwgCB418X4mM/WogpnK3AmxMvN3uXFw+bh5DWVcASBIN1O+lmdEupQIb2Y91Ckt588JEjNgdz/O5FF/uptcnjoMy3ijuubH9dkDp5KdDA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=i6XdhTNQdnJAxkPp+P/sGk4LgT/2s2h7ne6KaF7vgIM=;
- b=UpupnzIILx4VX8JcKLctTpINkTIzOsLPf0/bYr6131FHf45e0pySCDZK7NhwYx/1d1vCJuOTPyMceTCXxsGhTVYBL3uBYg/JPuqSkVUB3AfK8k1EbkCGF6Y2IgNu4t2Srz++4Q5Xkshzknw8tr5OjXlP7YWbGoXVba0T5CsFIufQUtptfvWiRvdNjaGFCaKJnR2FattbhO9OVvqRVUGMyvdVp2n+4thvOCELh9pn1XZKK9cv3RmWwFZuej3BZe1sH9Ufx6jclzlxOF1uyfxDfEzgWtaVlXxkt3o7/Huwmoxaf/SOm1lYeuoJtMVntmZHKqUb9mBR3nenWIeeLEw+sA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
- dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
- header.from=amd.com; dkim=none (message not signed); arc=none (0)
+ bh=/nN6AtlcDMk3C08DFEXOQeRKLa7VyaXd3VBBcPPzKeI=;
+ b=ebSvNvcUQi93b3HLqQScZi/uBPcHV/KpVAQaeorW7TCbId//o3QZ7uVMbGzY133CnHZ78GCkT8Do969fNIceBagoxqj5KEtf2tgulvUNU4sIVE8WoSowSwokP749QdjlHpPMDDeD73mY9hkRU4uCE97D3VBljCO4sbABuCsOlUaRik8Bzc7sQPnyaTNGLWFGwOllwVSwYLjezSET1be3qwSIBP6SV7jz1L04XuSAbfbwgUFM0MWlZYtaCS4jcdThM9+VyirGS3Pb47ns0aqX7iRAzgH22Vz/W1/UTFQwLLuCQH2lwBHg+WWeiXIVvwn0uvoEJeyMh5vh0n4dTaW2Vw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=i6XdhTNQdnJAxkPp+P/sGk4LgT/2s2h7ne6KaF7vgIM=;
- b=4PlWACAS09VvF13+zURa1vwcmcKynIW/FFtNyAI2X8Mn9Nx8bLFHuxc3tuBMY3oBssA0MsZrbYzes3PxT09GlCvNS9pm5VpGV6fic8Kyp3h4DjzkU2CnTv6wijj2Th6BGwdq5O7xC0b8Yc/HJVuCKv65CretI/fRdR2XeXImt4I=
-Received: from CYZPR12CA0006.namprd12.prod.outlook.com (2603:10b6:930:8b::22)
- by CY1PR12MB9628.namprd12.prod.outlook.com (2603:10b6:930:105::14)
+ bh=/nN6AtlcDMk3C08DFEXOQeRKLa7VyaXd3VBBcPPzKeI=;
+ b=rXUU6pH6LpqbUUuZ8WLIZTTGbS6Ot3Z+wCli4g4sYieLyeaGLO/eijASnoHSA+Ady2AqZ7e2IpYJ9JYIEYzbbMo+8wldeWuRBfP+yVH+AuvyhMCocdqCHO2c0SeVDZKhnP4apqKBMRuVpELvjbtMi8Vj+cNuprt5GH2ypXG7fj8=
+Received: from PH7PR12MB6812.namprd12.prod.outlook.com (2603:10b6:510:1b6::15)
+ by SJ0PR12MB6853.namprd12.prod.outlook.com (2603:10b6:a03:47b::17)
  with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 16:09:05 +0000
-Received: from CH7PEPF0000001A.namprd21.prod.outlook.com
- (2603:10b6:930:8b:cafe::9e) by CYZPR12CA0006.outlook.office365.com
- (2603:10b6:930:8b::22) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.15 via Frontend Transport; Mon, 7
- Dec 2026 16:09:03 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com;
- dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
-Received: from satlexmb07.amd.com (165.204.84.17) by
- CH7PEPF0000001A.mail.protection.outlook.com (10.167.244.169) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.0 via Frontend Transport; Mon, 7 Dec 2026 16:09:02 +0000
-Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 7 Dec
- 2026 10:08:58 -0600
-Received: from satlexmb07.amd.com (10.181.42.216) by satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 7 Dec
- 2026 10:08:58 -0600
-Received: from jz-tester2.amd.com (10.180.168.240) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Mon, 7 Dec 2026 10:08:58 -0600
-From: James Zhu <James.Zhu@amd.com>
-To: <amd-gfx@lists.freedesktop.org>
-CC: <alexander.deucher@amd.com>, <philip.yang@amd.com>,
- <Harish.Kasiviswanathan@amd.com>, <vladimir.indic@amd.com>, <jamesz@amd.com>
-Subject: [PATCH v2 2/4] drm/amdkfd: rebuild CWSR TBA/TMA in VRAM after system
- resume
-Date: Mon, 7 Dec 2026 11:08:50 -0500
-Message-ID: <20261207160852.4074298-3-James.Zhu@amd.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261207160852.4074298-1-James.Zhu@amd.com>
-References: <20261201141500.3346608-1-James.Zhu@amd.com>
- <20261207160852.4074298-1-James.Zhu@amd.com>
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Mon, 7 Dec
+ 2026 16:09:54 +0000
+Received: from PH7PR12MB6812.namprd12.prod.outlook.com
+ ([fe80::a6a8:1bde:c3fb:1069]) by PH7PR12MB6812.namprd12.prod.outlook.com
+ ([fe80::a6a8:1bde:c3fb:1069%6]) with mapi id 15.21.0688.009; Mon, 7 Dec 2026
+ 16:09:54 +0000
+From: "Deucher, Alexander" <Alexander.Deucher@amd.com>
+To: Bjorn Helgaas <helgaas@kernel.org>, "Zhang, Yifan" <Yifan1.Zhang@amd.com>
+CC: "bhelgaas@google.com" <bhelgaas@google.com>,
+ "amd-gfx@lists.freedesktop.org" <amd-gfx@lists.freedesktop.org>,
+ "linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: RE: [PATCH] PCI: Avoid D3 in rumtime PM for AMD gfx v12 PCIe switch
+ upstream port
+Thread-Topic: [PATCH] PCI: Avoid D3 in rumtime PM for AMD gfx v12 PCIe switch
+ upstream port
+Thread-Index: AQHdgsw1NMVotNOZpUaQeEhxJWCKkLdOtoSAgAMAn3A=
+Date: Mon, 7 Dec 2026 16:09:54 +0000
+Message-ID: <PH7PR12MB6812180844DC1004EE8BF293F7572@PH7PR12MB6812.namprd12.prod.outlook.com>
+References: <20261203021508.3231344-1-yifan1.zhang@amd.com>
+ <20261205172835.GA974792@bhelgaas>
+In-Reply-To: <20261205172835.GA974792@bhelgaas>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+msip_labels: MSIP_Label_2d0b1989-8fc8-4a69-bcac-d46889461ba5_Enabled=True;
+ MSIP_Label_2d0b1989-8fc8-4a69-bcac-d46889461ba5_SiteId=3dd8961f-e488-4e60-8e11-a82d994e183d;
+ MSIP_Label_2d0b1989-8fc8-4a69-bcac-d46889461ba5_SetDate=2026-12-07T15:19:43.0000000Z;
+ MSIP_Label_2d0b1989-8fc8-4a69-bcac-d46889461ba5_Name=AMD Public
+ v26; MSIP_Label_2d0b1989-8fc8-4a69-bcac-d46889461ba5_ContentBits=3;
+ MSIP_Label_2d0b1989-8fc8-4a69-bcac-d46889461ba5_Method=Privileged
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: PH7PR12MB6812:EE_|SJ0PR12MB6853:EE_
+x-ms-office365-filtering-correlation-id: 1251420f-0ef0-4470-85e1-08df547c8807
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;
+ ARA:13230040|366016|376014|1800799024|23010399003|18002099003|22082099003|38070700021|56012099006|261102123227099003|261021121427099003|261022075727099003|261026140227099003|10067099003|261026121527099003|261022105027099003|261028144727099003|261009223027099003|4143699003|5023799004|11063799006|6133799003;
+x-microsoft-antispam-message-info: X+mJuNncgDMhRh0zrikeqrirYB2dJwOBENO8Brl99LInSyO+ZLwrsPuRby/LWSr/pdn9/HXc+M26BXhX3OpGBy17hRm3yL4IZKMRegF/KL/6ChUusYCv/Csz5JIh17cyDJ512T7vivnuS1txJ5ETOFdccEdjSJdlLs2rHrICP9WjWHUkTUEjXCBn6l4J/LAbFY24JzZMgBAqt2DKc286ayH4bz8uLRwGCui9ESJ6ei9khkK8rLveMLPct/c9fyiSK0vYPyTo+Ple8VGSEfNOhgPTcxGVUEb0ADejSKOlGDgQSV3jMyO7VSCq61oSj723GAtgQY33oUK5XaeHKtR6tTyJQpP2vTx08aM9kbQAUcNJl6HewHTh1RPHgG2LqcijpH+bCWT4NeTi2O12+o2tXhMlrEQ9O9XIzcFy+PcHhBGZ36vrbTBrcwxYLyUPiEW5uEzACHcaCiTXbxdhSzVH0OCvsESx6x/rGZcdcWaSBVTCL5sMvoz4ydU1FsjcnCA70m8TesSpfFgKSsJlh/IuqoCCbE3I1aOgB0xUAp8zKK1YPiK5KjqxDLh85uEPT5Rjxidbx1okIfKq8zhMBEg8bZYOPxNid/X7nxJ9TYAGy+8FOz85/7Z0gzgmtx2r2MAC4x5ajs+bJG/YKPdZdLwOdO9l6gPm1UVqmg79XXTHWXuq72Uk6GYh39yScDQsXFCnONNf26b0nB6Ead/6KvT+/p6iGzs/KWP8E2bWrprUoU0=
+x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:PH7PR12MB6812.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(366016)(376014)(1800799024)(23010399003)(18002099003)(22082099003)(38070700021)(56012099006)(261102123227099003)(261021121427099003)(261022075727099003)(261026140227099003)(10067099003)(261026121527099003)(261022105027099003)(261028144727099003)(261009223027099003)(4143699003)(5023799004)(11063799006)(6133799003);
+ DIR:OUT; SFP:1101; 
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?vw54GP/7mBQ2ODqRkycYeReWD0tUZdeg6htkJtPV2cXufhSQ4GMT3xfSkdLO?=
+ =?us-ascii?Q?mxXV4VUnEAp8u98hMqwd9mCjrMwngBgVabiGKWSS7UhfDLxjZ2XIWp9VwAwp?=
+ =?us-ascii?Q?/E+kcjjp8FEGkSvzPBxXUBLmKOGGu1pTStw3nTbzg+aFulPXvrc0Ol1z7JjT?=
+ =?us-ascii?Q?5mVtuh2sEcdcwcbu6jw2vm9Q/gfFqNfiQN4g0tGtbYwRHm7gpGUTLZ/SuWY5?=
+ =?us-ascii?Q?QT7mV86MDDn5MtvcNRsMi0o/07j3NvB17wo8RdJdnDdQcoqA6MiGrACjRAFw?=
+ =?us-ascii?Q?dO11fTAeNiEqGoHa6MBfjF+iCFLXmWF6t6LT5aYTolgoS45ksruUuKA+ZZDv?=
+ =?us-ascii?Q?QwadxEfKmGB3aQGrfgRcTh6/WX1MJbvuB3sa0WVZSUR50fSsY+o2j6+iPjzK?=
+ =?us-ascii?Q?MJ6mb3gw1uwDPoQ4tpV/cV419jMr9OxZCsnoTTqRUyocJwIDjNyVjXKC1NsC?=
+ =?us-ascii?Q?s7+fwfPvlJILju9nPZcQc44zizKn6xfN4IfDEYVIKhDzyDf86snRCcHgTL6R?=
+ =?us-ascii?Q?weTZ+kb34dSVnaYZGiYrEhPMKt58OvlHqsYyhf9nxyaGrgTKtjIrr+C+5Ukm?=
+ =?us-ascii?Q?UozeGI6RF+r4+AOCQUtuXQlsfWATRZp3fxCrog7MvV3vYeucYg76m3oU1lnb?=
+ =?us-ascii?Q?5z4oC6C/15gVtjU/JIUX0IFmQNnu3Chn4XIYpZPF/TybwZLKs0bfX2DmG7Rv?=
+ =?us-ascii?Q?rW2um4XP91O8dZZFF/dLZY7xOqF63whxnPRRhx9l+8LUIf6OHiJH3I9VDpQW?=
+ =?us-ascii?Q?ttPhA8mtuDpdpeYe/qxUO8cIdvUX02ItXbdD28pdLEHLsD7HtZtK3vhR4IIQ?=
+ =?us-ascii?Q?/TbWSYeAB/FiPh/l93Cehp16LwCSj2H1ohEe9LZqmB9f1VhEZyOlAdoEQYs+?=
+ =?us-ascii?Q?S9FWd3IO4gtluIUQwggwn/ips5H3XrhYYjeXSjxG3Ej4lfVxx8yb8cekCQKr?=
+ =?us-ascii?Q?uPlt13t0ljWqmyBxKkhFR40ifxrOnHOieIyU1wPQyKEYRm52BXnzd4KIM6yW?=
+ =?us-ascii?Q?uArjwco/i9r3D//n7bynhZhswTLVFS775qos4DM+MGuKTo9GaOfsYMT6nEF8?=
+ =?us-ascii?Q?ZirXhEAfUWcvHXJgpWXKAAoZAOafy+E46ak9eKVbnlhJjoOaYo+QmK0IPcX7?=
+ =?us-ascii?Q?9zwSO2M2+U3dVud32QwzsAZ0kkJGFCVxJW3p5nj5dlE6Crxz0OTvV05gscXO?=
+ =?us-ascii?Q?gdbGnSnWx7Ur8oLQsVApNajLcmRT3dx1egpweW1K4mGsBizoJyUy82maZRJQ?=
+ =?us-ascii?Q?AgR2P0at5s6YSP6ZK6p79e58MyHib1zZTJuUaj8CBEdRsqlIrjNvE2fqHNFL?=
+ =?us-ascii?Q?IC7EOscEvaUInOWkeyU4X4WulcksZEu7mGQq/M6Ng95Il6K4RjTDhlfSr3Zq?=
+ =?us-ascii?Q?4uzvT5fy4Y7dCM4tEE8MW6NMLJ8fyPn7Uz2vXgFIh+Hc4lxKLRVLGGjTjXYT?=
+ =?us-ascii?Q?1ahGgmGVOqgeNL5FYLBrGcJkMMUQWtkemTG6fyl9wi3QBEAfDKLX/5cUhObU?=
+ =?us-ascii?Q?7G9+IeyeWoHrcZs0XzjvAokqhSnpjXc68G8q/qgNv9sUkXDhMsFPv+sYdTrZ?=
+ =?us-ascii?Q?rqOALW8W3PLgAq5AJDbvYeDYqUE+95IgOeHzvb9mnZrdhQbguG9OjYTJG9Gh?=
+ =?us-ascii?Q?2u5FI8WUwoxP/GdjsCj8aT/TDtZP9adikMs20eT0dxMd8qYJ0EvMoPxM3m/7?=
+ =?us-ascii?Q?FBJzZrnHVA3AXVXScFPV6m+lGPBBDjuKHw3LIiXKlOyXS+01?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH7PEPF0000001A:EE_|CY1PR12MB9628:EE_
-X-MS-Office365-Filtering-Correlation-Id: a94bc0ee-a76d-468d-2db0-08df547c6945
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|82310400026|36860700016|23010399003|1800799024|376014|5023799004|4143699003|11063799006|261009223027099003|18002099003|22082099003|56012099006|10067099003|261102123227099003|261026130827099003|261026140227099003|261026121527099003|261021121427099003|261021133027099003|261021135927099003|261021130227099003|261021123027099003|261022075727099003|261022105027099003|261022113327099003|261026135527099003|261028144727099003|261022115727099003;
-X-Microsoft-Antispam-Message-Info: lFVPWV1cxmltGb+uMmriTuOCJyfyELW8i7mN/WarNRUMEP1Foa3533+2knNNStji8lEuJUgGoKZ5JIQyyKguVvqGvdckLONFrcCzzkWXL0UVykXjN6+MYGlDdlgfIxk4mNLLfBI2aY6p508mSP33d/bGgJ7xwC1UViW9MR5GOQoXvBgmoCgRKNgt9M3TMW8J3tyte2RdCrh4n7mRGTKkX61x/LgWBVXZK/iCuRTdXxv4EXpKKjIlTZK6LNe1Yf6Fn5RCfTVqf2rY799ncgeqdAC/4x7YGU9j3g4T6PcZg1BWJHPsDTctAXEPvEj973K+9BSkb4HJCfWvfNAQH4LGPzi4x3+3g4uvRdj3BbjAGXeHJe6FV/JG2d6fFcdbROLe07iCLwM2FJ7UHzSth78Zpv34pAAXpjeZLkssPmk4+cV2G1JoknmiOYPsx85/G8VbL3ZXIWi+hL7Lkdo4VuryDrmzWWSqddFudWMUznn7pgsJQrcxasY0bCtQvcov/kQ8uAXt1PcN5v8nBvjqUi99oiQ7o/D4uvzs0KiBCmqzzDQYbRbqJY4j9npHwnUaiaIvlxdEq/kjJbzzHQ0480uJbdosdcWoAsRGJ3qDfVCVtEA6iahWkyuT4kD8HWTrvJsSQ1fICLiSnMiR1sQ3E+JQKfkVharh7x62I1XOPYsI4WETFz468R9vzJ58+LgehEkSNl6zAUGpksae3Aq9ojMJKA==
-X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:satlexmb07.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(82310400026)(36860700016)(23010399003)(1800799024)(376014)(5023799004)(4143699003)(11063799006)(261009223027099003)(18002099003)(22082099003)(56012099006)(10067099003)(261102123227099003)(261026130827099003)(261026140227099003)(261026121527099003)(261021121427099003)(261021133027099003)(261021135927099003)(261021130227099003)(261021123027099003)(261022075727099003)(261022105027099003)(261022113327099003)(261026135527099003)(261028144727099003)(261022115727099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: uL0OpddNYh3dvz78uywcb0A/XqGheX5axostnRc6fH2aaugaZDVrtjzQgCHIrvm1iYiOlaA5OCp9tXhaGq70UbMa5EGRXQXgRN+T3Nb/tzpZzBPOwC3TpC8tJSUYS+1WPz/SSpGIR6DCJqqF4R+h2ecLSt+1tSRnbM8VoDMXI73nDPpTNB7eTiI8PfTtfW2FqOaCoiUiDa6i3EbeOKZSVUGc0J4lcXw6FCCvGU7gA+JF+hHuiTW2Xt7XmiKAue9HcGmLXTD/CSaT8BNd2JEszQEZRip/S8HVgJuN10G1Z9IogHqCo7r21+glqYHuocHQu2mvGO20Ngh8v8IqcbAfXsPolHkHYttXbtIGf5UzWX0JE9a5JavJinvSCFs6B4XYy1eVFFg01NsdPp6IOckiV13ZE9K0LITLrCEJz5n3QTmjM8qd1icxWrNjpDg1Lkgu
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 16:09:02.8149 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: a94bc0ee-a76d-468d-2db0-08df547c6945
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
- Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: CH7PEPF0000001A.namprd21.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY1PR12MB9628
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB6812.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1251420f-0ef0-4470-85e1-08df547c8807
+X-MS-Exchange-CrossTenant-originalarrivaltime: 07 Dec 2026 16:09:54.4411 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: X+ocl1RLpOQ0/Jp3jOyETL4Z8QJDNQQuULUMKt5rxB64fVEFK22VduWspjfupo7qHthnowOSv2CRANH4v36yKg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR12MB6853
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -112,314 +130,163 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The CWSR TBA/TMA buffer is pinned, so it is not evicted on suspend. When
-it lives in VRAM its contents are lost once the GPU loses power, and
-nothing writes them again on resume. The first context switch after
-resume then runs a garbage trap handler and hangs the GPU.
+Public
 
-Only the kernel writes this buffer: the CWSR trap handler, the
-second-level TBA/TMA addresses and the debug trap flag. Keep a copy of
-the three TMA values and rebuild the whole buffer from kgd2kfd_resume()
-on system resume, before the queue manager is started, and flush HDP
-so that the GPU sees it.
+> -----Original Message-----
+> From: Bjorn Helgaas <helgaas@kernel.org>
+> Sent: Saturday, December 5, 2026 12:29 PM
+> To: Zhang, Yifan <Yifan1.Zhang@amd.com>
+> Cc: bhelgaas@google.com; Deucher, Alexander
+> <Alexander.Deucher@amd.com>; amd-gfx@lists.freedesktop.org; linux-
+> pci@vger.kernel.org; linux-kernel@vger.kernel.org
+> Subject: Re: [PATCH] PCI: Avoid D3 in rumtime PM for AMD gfx v12 PCIe swi=
+tch
+> upstream port
+>
+> On Thu, Dec 03, 2026 at 10:15:08AM +0800, Yifan Zhang wrote:
+> > Do not put the upstream link on gfx v12 cards to D3 at runtime due to
+> > hardware limitation. It can still runtime suspend, but then stays in
+> > D0.  System suspend is not affected and still uses D3.
+> >
+> > Signed-off-by: Yifan Zhang <yifan1.zhang@amd.com>
+> > ---
+> >  drivers/pci/quirks.c | 50
+> > ++++++++++++++++++++++++++++++++++++++++++++
+> >  1 file changed, 50 insertions(+)
+> >
+> > diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c index
+> > b09f27f7846f..5f87606bf7a2 100644
+> > --- a/drivers/pci/quirks.c
+> > +++ b/drivers/pci/quirks.c
+> > @@ -2085,6 +2085,56 @@
+> DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_AMD,
+> > 0x15e0, quirk_ryzen_xhci_d3hot);
+> > DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_AMD, 0x15e1,
+> > quirk_ryzen_xhci_d3hot);
+> DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_AMD,
+> > 0x1639, quirk_ryzen_xhci_d3hot);
+> >
+> > +/*
+> > + * Do not put the upstream link on gfx v12 cards to D3 at runtime due
+> > +to hardware
+> > + * limitation. It can still runtime suspend, but then stays in D0.
+> > +System
+> > + * suspend is not affected and still uses D3.
+>
+> D3 is a power management state of a device, not of a link.  I guess there=
+'s an
+> integrated switch [1002:1478], and we can't put that device into D3?
 
-This is done once per kfd_dev, for the pdds of all its nodes.
+Right.  The GPU SoC contains an upstream port (the actual port that connect=
+s to the PCIe slot), a down stream port, a GPU endpoint and a possibly an a=
+udio end point.  Everything down stream of the upstream port can be put int=
+o D3 at runtime with no problems.  The upstream port however can be slow to=
+ wake up so something like a PCI config space read of an endpoint downstrea=
+m from the upstream port may end up causing a timeout that could result in =
+an AER depending on the platform.
 
-Until now the ioctls that write the buffer ran under p->mutex. The
-rebuild cannot take p->mutex: it walks the process table under
-kfd_processes_mutex, and p->mutex is already taken outside of
-kfd_processes_mutex. User space is frozen on system resume, but not when
-vga_switcheroo powers the GPU off and on, and there the rebuild would
-race with the set trap handler and debug trap ioctls. Add a per pdd
-cwsr_lock for the buffer, its mapping and the saved values. It is a leaf
-lock, nothing is taken under it.
+>
+> Can we say anything more about the hardware limitation?  Is there some
+> published erratum about it that we can reference?  What happens if we
+> *do* put it in D3?
 
-Runtime suspend would lose the contents the same way, so hold a runtime
-PM reference from the time a CWSR buffer is placed in VRAM until the
-pdd is destroyed, instead of rebuilding there.
+Just putting it into or taking it out of D3 shouldn't be a problem, it's on=
+ly an issue if you try and access something downstream while it is in D3 (e=
+.g., trying to read downstream PCI config space).
 
-The writes at allocation and from the set trap handler and debug trap
-ioctls did not flush HDP either. Do it for a buffer in VRAM, outside of
-cwsr_lock.
+>
+> I'm guessing "It can still runtime suspend, but then stays in D0"
+> basically means runtime suspend won't do anything with this device, excep=
+t
+> maybe save the config state in pci_pm_runtime_suspend()?
+>
 
-v2: flush HDP after the existing writes as well (sashiko-bot)
+The downstream endpoints can still runtime suspend, but we shouldn't put th=
+e upstream port into runtime D3 or if we do, nothing downstream of it shoul=
+d be accessed until we explicitly take it out of D3.  At least that's my un=
+derstanding.
 
-Fixes: fe5966d4fdcb ("drm/amdkfd: move TBA/TMA from system to device memory")
-Signed-off-by: James Zhu <James.Zhu@amd.com>
----
- drivers/gpu/drm/amd/amdkfd/kfd_device.c  |  11 +++
- drivers/gpu/drm/amd/amdkfd/kfd_priv.h    |  16 ++++
- drivers/gpu/drm/amd/amdkfd/kfd_process.c | 116 +++++++++++++++++++++--
- 3 files changed, 136 insertions(+), 7 deletions(-)
+We discovered this issue while testing PCIe passthrough of these devices.  =
+In between testing runs, vfio and the hypervisor kernel would put the ports=
+ and endpoints into runtime D3.  If we used lspci to look at downstream end=
+points while the upstream port was in runtime D3, we would see occasional A=
+ERs.  We discussed this with the windows team as well and apparently window=
+s doesn't put PCI ports or bridges into runtime D3.  They only put bridges =
+and ports into D3 on system level transitions (e.g. S3, S4, etc.).
 
-diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_device.c b/drivers/gpu/drm/amd/amdkfd/kfd_device.c
-index 2200f5c7c38d..8dc48a1eb5aa 100644
---- a/drivers/gpu/drm/amd/amdkfd/kfd_device.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_device.c
-@@ -1134,6 +1134,17 @@ int kgd2kfd_resume(struct kfd_dev *kfd, bool resume_proc)
- 	if (!kfd->init_complete)
- 		return 0;
- 
-+	/*
-+	 * A CWSR buffer pinned in VRAM is not saved across suspend, so rewrite
-+	 * it before any queue can be mapped. This also runs when vga_switcheroo
-+	 * powers the GPU back on, and in the unwind of a failed suspend, where
-+	 * it is merely redundant. Runtime resume is skipped: a pdd with such a
-+	 * buffer holds a runtime PM reference, so the device was never runtime
-+	 * suspended.
-+	 */
-+	if (kfd->adev->in_suspend && !kfd->adev->in_runpm)
-+		kfd_process_restore_cwsr(kfd);
-+
- 	for (i = 0; i < kfd->num_nodes; i++) {
- 		ret = kfd_resume(kfd->nodes[i]);
- 		if (ret)
-diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_priv.h b/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
-index 8eac086aa108..c5cfd2d848fd 100644
---- a/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
-@@ -733,6 +733,21 @@ struct qcm_process_device {
- 	uint64_t cwsr_base;
- 	uint64_t tba_addr;
- 	uint64_t tma_addr;
-+	/*
-+	 * cwsr_lock protects cwsr_map and tba2_addr, tma2_addr and
-+	 * trap_debug_flag, which mirror what the kernel wrote into the
-+	 * first-level TMA so that it can be rebuilt.
-+	 * The ioctls that write them hold p->mutex, but that does not cover
-+	 * kfd_process_restore_cwsr(): it walks the process table under
-+	 * kfd_processes_mutex, where p->mutex cannot be taken (the Arcturus
-+	 * debug trap callback suspends and resumes KFD with p->mutex held),
-+	 * and it can run with user space not frozen (vga_switcheroo).
-+	 * Nothing is taken under this lock.
-+	 */
-+	struct mutex cwsr_lock;
-+	uint64_t tba2_addr;
-+	uint64_t tma2_addr;
-+	bool trap_debug_flag;
- 
- 	/* IB memory */
- 	struct kgd_mem *ib_mem;
-@@ -1141,6 +1156,7 @@ int kfd_process_restore_queues(struct kfd_process *p);
- void kfd_suspend_all_processes(void);
- void kfd_process_wait_gpu_reset_complete(struct kfd_process *p);
- int kfd_resume_all_processes(void);
-+void kfd_process_restore_cwsr(struct kfd_dev *kfd);
- 
- struct kfd_process_device *kfd_process_device_data_by_id(struct kfd_process *process,
- 							 uint32_t gpu_id);
-diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_process.c b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
-index 5dc657f32d38..e52a98248029 100644
---- a/drivers/gpu/drm/amd/amdkfd/kfd_process.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
-@@ -1294,6 +1294,7 @@ static void kfd_process_destroy_pdds(struct kfd_process *p)
- 		mutex_destroy(&pdd->doorbell_mutex);
- 
- 		kfree(pdd->vm_fault_exc_data);
-+		mutex_destroy(&pdd->qpd.cwsr_lock);
- 		kfree(pdd);
- 		p->pdds[i] = NULL;
- 	}
-@@ -1582,6 +1583,66 @@ void kfd_cleanup_processes(void)
- 	mmu_notifier_synchronize();
- }
- 
-+/*
-+ * Write the CWSR trap handler and the TMA fields. Only the kernel writes this
-+ * buffer, so this also rebuilds it after VRAM lost its contents. For a buffer
-+ * in VRAM the caller flushes HDP after dropping cwsr_lock.
-+ */
-+static void kfd_process_device_fill_cwsr(struct kfd_process_device *pdd)
-+{
-+	struct qcm_process_device *qpd = &pdd->qpd;
-+	struct kfd_dev *kfd = pdd->dev->kfd;
-+
-+	lockdep_assert_held(&qpd->cwsr_lock);
-+
-+	iosys_map_memset(&qpd->cwsr_map, 0, 0, KFD_CWSR_TBA_TMA_SIZE);
-+	iosys_map_memcpy_to(&qpd->cwsr_map, 0, kfd->cwsr_isa,
-+			    kfd->cwsr_isa_size);
-+	iosys_map_wr(&qpd->cwsr_map, KFD_CWSR_TMA_OFFSET,
-+		     uint64_t, qpd->tba2_addr);
-+	iosys_map_wr(&qpd->cwsr_map, KFD_CWSR_TMA_OFFSET + sizeof(uint64_t),
-+		     uint64_t, qpd->tma2_addr);
-+	iosys_map_wr(&qpd->cwsr_map, KFD_CWSR_TMA_OFFSET + 2 * sizeof(uint64_t),
-+		     uint64_t, qpd->trap_debug_flag);
-+}
-+
-+/*
-+ * Rebuild the CWSR buffers that the nodes of this kfd_dev keep pinned in
-+ * VRAM. kfd_processes_mutex keeps the processes in the table from being torn
-+ * down. See cwsr_lock for why p->mutex is not used here.
-+ */
-+void kfd_process_restore_cwsr(struct kfd_dev *kfd)
-+{
-+	struct kfd_process *p;
-+	bool rebuilt = false;
-+	unsigned int temp;
-+	int i, idx;
-+
-+	mutex_lock(&kfd_processes_mutex);
-+	idx = srcu_read_lock(&kfd_processes_srcu);
-+	hash_for_each_rcu(kfd_processes_table, temp, p, kfd_processes) {
-+		for (i = 0; i < p->n_pdds; i++) {
-+			struct kfd_process_device *pdd = p->pdds[i];
-+
-+			if (pdd->dev->kfd != kfd)
-+				continue;
-+
-+			mutex_lock(&pdd->qpd.cwsr_lock);
-+			if (pdd->qpd.cwsr_map.is_iomem) {
-+				kfd_process_device_fill_cwsr(pdd);
-+				rebuilt = true;
-+			}
-+			mutex_unlock(&pdd->qpd.cwsr_lock);
-+		}
-+	}
-+	srcu_read_unlock(&kfd_processes_srcu, idx);
-+	mutex_unlock(&kfd_processes_mutex);
-+
-+	/* The GPU must see the CPU writes to VRAM before queues are mapped */
-+	if (rebuilt)
-+		amdgpu_device_flush_hdp(kfd->adev, NULL);
-+}
-+
- static int kfd_process_device_init_cwsr_dgpu(struct kfd_process_device *pdd)
- {
- 	struct kfd_node *dev = pdd->dev;
-@@ -1605,6 +1666,17 @@ static int kfd_process_device_init_cwsr_dgpu(struct kfd_process_device *pdd)
- 	else
- 		flags |= KFD_IOC_ALLOC_MEM_FLAGS_GTT;
- 
-+	/*
-+	 * The buffer is pinned, so it is not evicted and its contents are lost
-+	 * when VRAM loses power. Keep the device out of runtime suspend from
-+	 * here until the pdd is destroyed; system resume rebuilds the buffer.
-+	 */
-+	if (flags & KFD_IOC_ALLOC_MEM_FLAGS_VRAM) {
-+		ret = kfd_process_device_runtime_get(pdd);
-+		if (ret)
-+			return ret;
-+	}
-+
- 	/* Allocate CWSR TBA/TMA buffers */
- 	ret = kfd_process_alloc_gpuvm(pdd, qpd->cwsr_base,
- 				      KFD_CWSR_TBA_TMA_SIZE, flags, &mem, &kaddr);
-@@ -1613,20 +1685,23 @@ static int kfd_process_device_init_cwsr_dgpu(struct kfd_process_device *pdd)
- 
- 	qpd->cwsr_mem = mem;
- 
-+	mutex_lock(&qpd->cwsr_lock);
-+
- 	/* Set up iosys_map based on whether memory is MMIO or system memory */
- 	if (mem->bo->kmap.bo_kmap_type & TTM_BO_MAP_IOMEM_MASK)
- 		iosys_map_set_vaddr_iomem(&qpd->cwsr_map, kaddr);
- 	else
- 		iosys_map_set_vaddr(&qpd->cwsr_map, kaddr);
- 
--	qpd->tba_addr = qpd->cwsr_base;
-+	qpd->trap_debug_flag = pdd->process->debug_trap_enabled;
-+	kfd_process_device_fill_cwsr(pdd);
-+
-+	mutex_unlock(&qpd->cwsr_lock);
- 
--	/* Copy CWSR ISA to buffer using appropriate accessor */
--	iosys_map_memcpy_to(&qpd->cwsr_map, 0, dev->kfd->cwsr_isa,
--			    dev->kfd->cwsr_isa_size);
-+	if (qpd->cwsr_map.is_iomem)
-+		amdgpu_device_flush_hdp(dev->adev, NULL);
- 
--	kfd_process_set_trap_debug_flag(&pdd->qpd,
--					pdd->process->debug_trap_enabled);
-+	qpd->tba_addr = qpd->cwsr_base;
- 
- 	qpd->tma_addr = qpd->tba_addr + KFD_CWSR_TMA_OFFSET;
- 	pr_debug("set tba :0x%llx, tma:0x%llx, cwsr_map:%s at %p for pqm.\n",
-@@ -1642,30 +1717,47 @@ static void kfd_process_device_destroy_cwsr_dgpu(struct kfd_process_device *pdd)
- {
- 	struct kfd_node *dev = pdd->dev;
- 	struct qcm_process_device *qpd = &pdd->qpd;
-+	struct iosys_map map;
- 
- 	if (!dev->kfd->cwsr_enabled || iosys_map_is_null(&qpd->cwsr_map) || !qpd->cwsr_base)
- 		return;
- 
--	kfd_process_free_gpuvm_map(qpd->cwsr_mem, pdd, &qpd->cwsr_map);
-+	/* Hide the mapping from kfd_process_restore_cwsr() before it goes */
-+	mutex_lock(&qpd->cwsr_lock);
-+	map = qpd->cwsr_map;
-+	iosys_map_clear(&qpd->cwsr_map);
-+	mutex_unlock(&qpd->cwsr_lock);
-+
-+	kfd_process_free_gpuvm_map(qpd->cwsr_mem, pdd, &map);
- }
- 
- void kfd_process_set_trap_handler(struct qcm_process_device *qpd,
- 				  uint64_t tba_addr,
- 				  uint64_t tma_addr)
- {
-+	bool flush = false;
-+
-+	mutex_lock(&qpd->cwsr_lock);
- 	if (!iosys_map_is_null(&qpd->cwsr_map)) {
- 		/* KFD trap handler is bound, record as second-level TBA/TMA
- 		 * in first-level TMA. First-level trap will jump to second.
- 		 */
-+		qpd->tba2_addr = tba_addr;
-+		qpd->tma2_addr = tma_addr;
- 		iosys_map_wr(&qpd->cwsr_map, KFD_CWSR_TMA_OFFSET,
- 			     uint64_t, tba_addr);
- 		iosys_map_wr(&qpd->cwsr_map, KFD_CWSR_TMA_OFFSET + sizeof(uint64_t),
- 			     uint64_t, tma_addr);
-+		flush = qpd->cwsr_map.is_iomem;
- 	} else {
- 		/* No trap handler bound, bind as first-level TBA/TMA. */
- 		qpd->tba_addr = tba_addr;
- 		qpd->tma_addr = tma_addr;
- 	}
-+	mutex_unlock(&qpd->cwsr_lock);
-+
-+	if (flush)
-+		amdgpu_device_flush_hdp(qpd->dqm->dev->adev, NULL);
- }
- 
- bool kfd_process_xnack_mode(struct kfd_process *p, bool supported)
-@@ -1726,11 +1818,20 @@ bool kfd_process_xnack_mode(struct kfd_process *p, bool supported)
- void kfd_process_set_trap_debug_flag(struct qcm_process_device *qpd,
- 				     bool enabled)
- {
-+	bool flush = false;
-+
-+	mutex_lock(&qpd->cwsr_lock);
- 	if (!iosys_map_is_null(&qpd->cwsr_map)) {
-+		qpd->trap_debug_flag = enabled;
- 		iosys_map_wr(&qpd->cwsr_map,
- 			     KFD_CWSR_TMA_OFFSET + 2 * sizeof(uint64_t),
- 			     uint64_t, enabled);
-+		flush = qpd->cwsr_map.is_iomem;
- 	}
-+	mutex_unlock(&qpd->cwsr_lock);
-+
-+	if (flush)
-+		amdgpu_device_flush_hdp(qpd->dqm->dev->adev, NULL);
- }
- 
- /*
-@@ -1915,6 +2016,7 @@ struct kfd_process_device *kfd_create_process_device_data(struct kfd_node *dev,
- 	pdd->bound = PDD_UNBOUND;
- 	pdd->already_dequeued = false;
- 	pdd->runtime_inuse = false;
-+	mutex_init(&pdd->qpd.cwsr_lock);
- 	atomic64_set(&pdd->vram_usage, 0);
- 	pdd->sdma_past_activity_counter = 0;
- 	pdd->user_gpu_id = dev->id;
--- 
-2.56.1
+Alex
 
+
+> Wrap this to fit in 80 columns like the rest of the file.
+>
+> Pick either one or two spaces after period and use it consistently (also =
+in
+> commit log).
+>
+> > + *
+> > + * The switch has the same device ID on all Navi cards, so the
+> > +affected ones
+> > + * are identified by the major and minor revision of the port, which
+> > +are the
+> > + * upper and lower nibble of the PCI Revision ID.
+> > + */
+> > +#define AMD_NAVI_SWUS_REV_MAJOR            GENMASK(7, 4)
+> > +#define AMD_NAVI_SWUS_REV_MINOR            GENMASK(3, 0)
+> > +
+> > +static bool amd_gfx12_swus_no_runtime_d3(struct pci_dev *pdev) {
+> > +   u8 major =3D FIELD_GET(AMD_NAVI_SWUS_REV_MAJOR, pdev-
+> >revision);
+> > +   u8 minor =3D FIELD_GET(AMD_NAVI_SWUS_REV_MINOR, pdev-
+> >revision);
+> > +
+> > +   /* gfx v12 sw.us revision id 2.4 - 2.5 */
+> > +   return major =3D=3D 2 && minor >=3D 4 && minor <=3D 5; }
+> > +
+> > +/* Only log that the quirk applies, the suspend fixup below handles
+> > +the flag */ static void quirk_amd_gfx12_swus_no_d3(struct pci_dev
+> > +*pdev) {
+> > +   if (!amd_gfx12_swus_no_runtime_d3(pdev))
+> > +           return;
+>
+> I think it's needlessly confusing to negate a function called "no_runtime=
+_d3".
+>
+> > +   pci_info(pdev, "PCIe switch upstream port (rev %lu.%lu), disabling =
+D3
+> for runtime PM\n",
+> > +            FIELD_GET(AMD_NAVI_SWUS_REV_MAJOR, pdev->revision),
+> > +            FIELD_GET(AMD_NAVI_SWUS_REV_MINOR, pdev->revision)); }
+> > +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_ATI, 0x1478,
+> > +quirk_amd_gfx12_swus_no_d3);
+> > +
+> > +/*
+> > + * pci_fixup_suspend runs before the PCI core selects the power
+> > +state, for
+> > + * runtime suspend as well as for system suspend.  Keep the port out
+> > +of D3
+> > + * only for the former.
+> > + */
+> > +static void quirk_amd_gfx12_swus_suspend(struct pci_dev *pdev) {
+> > +   if (!amd_gfx12_swus_no_runtime_d3(pdev))
+> > +           return;
+> > +
+> > +   if (pm_suspend_in_progress())
+> > +           pdev->dev_flags &=3D ~PCI_DEV_FLAGS_NO_D3;
+> > +   else
+> > +           pdev->dev_flags |=3D PCI_DEV_FLAGS_NO_D3; }
+> > +DECLARE_PCI_FIXUP_SUSPEND(PCI_VENDOR_ID_ATI, 0x1478,
+> > +quirk_amd_gfx12_swus_suspend);
+> > +
+> >  #ifdef CONFIG_X86_IO_APIC
+> >  static int dmi_disable_ioapicreroute(const struct dmi_system_id *d)
+> > {
+> > --
+> > 2.53.0
+> >
