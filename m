@@ -2,81 +2,96 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4661B606A681
-	for <amd-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 13:55:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 183DB606A32D
+	for <amd-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 14:25:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CLfFacNE
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Hg+FrDys
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CC86510EA27;
-	Mon,  7 Dec 2026 13:55:25 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5CEFA10EA27
- for <amd-gfx@lists.freedesktop.org>; Mon,  7 Dec 2026 13:55:19 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 967C361857;
- Mon,  7 Dec 2026 13:55:18 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0C931F00A07;
- Mon,  7 Dec 2026 13:55:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796651718;
- bh=W1cHSDg8LDPMkyTp0VWjt+XmFkCO6OrWPCEGKI/HOfQ=;
- h=Date:From:To:Cc:In-Reply-To:References:Subject;
- b=CLfFacNE8yO+eMOem56MhvMlGoLtEKO1uKcwjDSKGw+930VBbE77r6tOs0kBhHEYI
- kigd66nB7/nGgIZaowNsIiro8PclA+5b6GVQUVj1VatIvfdXRHtak45yv2X8S3GLIj
- h8KmaiEfMmziF7+1O1yCsK0vAda7B6fWoD1ijjHDoLV2mcxzMSoD35uZLOaKE91Hjs
- FeaThni+2w5ftO24b8380a7LZ+lf7sHgSgwB6RbzqYmvswDNmorVqML/WPJYPhN1Ny
- SnydJYBfoAu3z4/Tt7Lkxl7XTV4yM2hNlSJYkatYV/4r3wCu/ZUFoFScmFME/LfC3/
- lxcZPr18u+nSw==
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
- by mailfauth.stl.internal (Postfix) with ESMTP id 774F8780043;
- Mon,  7 Dec 2026 08:55:17 -0500 (EST)
-Received: from stl-imap-13 ([10.204.2.104])
- by stl-compute-04.internal (MEProxy); Mon, 07 Dec 2026 08:55:17 -0500
-X-ME-Sender: <xms:xboWa2lc2GCWGfKOes_QTfTL3P98q-Hv2n7O05OQmM_FFGIV9Vo9vA>
- <xme:xboWa4qCgLmGxpaxCYf4h8z382e5hL1tn8D17YIPtriWuHF2UtKUnZKiCzrMwlPGO
- GR3n4N75NAfajYjevzOxOsLsZeV62kNBKR4tK_W1iv0HN1G1TIB734>
-X-ME-Proxy-Cause: dmFkZTENuoeyBEXF/SQ6CW261cBlMxU+y9T2p+HB/Di3VpdWFC4XeIc590bdIQ70CD6Dvz
- K8Xxi1Bj8VEdHPZCxBu5KUZyzQAvDcNQcGnaAuOynXCmWYi2x4DfJG7f74gSAUlHiqm6ty
- +CPRTPhlTSUndRWirr3fWSpII1FBj479Q1WR23IIEdEc93/P06oiR/XYNuWj2cV9Gd+t9W
- fTP+ykhk+1bs1K0rz3mY1fs7ofvzZ7BJMVrvN81+Z2J5tTiJ/cecshdZoYKsqm236gYFKn
- O2McfqmBbDiJyq02waRlDyapHH1OGmS/XMRFExe+PbHRTxrdyEkMFi3FKvxBuJ0i1Pg/mg
- MhIyEB+i/B+nHREnl7a3Dw8csHpXHjc7RpEjMkLwl6N44FCtIEZ1cOVxf6L/HA1kZObzZ+
- RlgPSWXnT+1JGlI3F6jRkWXSgz7NQ6WUMEpSuM9cCYbbypEd8+hmi5VhRqtpC+LohLArT3
- kKluVg0Io8O4SpqMdNK645kxofQperRsEZ7JnEdRqBQ14fDD4QsCLw3zrtJk7AoidSrmPM
- XHyOn7llfGVXZW5NDzyF36DoWYP1aOsYMAHfbQAB4j1N58uIv2TXjDewM8QvQxWvCteeJG
- bpVzWAi65sNaraWMgk42RXYbY0q58VO72AwRkjoLgQ8WzDl1NWfst2lf89Uw
-X-ME-Proxy: <xmx:xboWa67XSOwyUI7TH-mTlGk3xBdO-wxDUkR76W1C6khWmCePVvggWw>
- <xmx:xboWa2PNK2K8tUhorDJtgSWcVgRH4WTKxWcFlDpt86LzKx64tT3xfA>
- <xmx:xboWa4LCRHViqaalVJv2yyfYeExdqoeDVoC1oiohGS3ifWqB2WCYQA>
- <xmx:xboWa0GzDDrvEVJwsGWJfbGetjhYtiBcmHAweRRPtUlPCSs-zQwJFA>
- <xmx:xboWa7zV8VtpJthbBJaQw6uLL9nF9FBI4Q5wEXoOVnmyeYOUvbdQKaEy>
-Feedback-ID: iccae4b50:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
- id 34D6BF60088; Mon,  7 Dec 2026 08:55:17 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	by gabe.freedesktop.org (Postfix) with ESMTP id A661410ED56;
+	Mon,  7 Dec 2026 14:25:25 +0000 (UTC)
+Received: from BL2PR02CU003.outbound.protection.outlook.com
+ (mail-eastusazon11011011.outbound.protection.outlook.com [52.101.52.11])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8527410E5B0
+ for <amd-gfx@lists.freedesktop.org>; Mon,  7 Dec 2026 14:25:18 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=VtdT7WnsKTfbQ3oS777LsRGM0fMHpkLpmUg/jiwfXhH6/gnnUpGswQEypvs5jXZNQnepfOz3oiMj+bOmcCOqE59HgroCzw7ZE+hX28LZMrRvMCqRZg41Cyc5VTRSohZT8lA0cCULFhqYGNpJHvIwHZJ7GFiG4nB4aKp/ll6tEbFJIt0fsOcCaQZKlQkCvRqx+Nl2b+/weQm6INA8ZRQynYHRbSn2wGUdIxjXm7eAm72CVB7cMkTgI7cAIljJVreBFRQZwvy6pHuzK0xXuLm0UxMkI60wCiz6OkzuX6G6arifB0aRKaokbvtFUyLWpM6sobNLzNQtEms2x4K81nj/LQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=0bYRu61+tOEbZkuxDCNMnMVHs0VCtBPzSFzuNIp5QsU=;
+ b=Nk11u4+uc5XZ/4KaDwpj4naeue9M4TwWD9C0//MG1JVz0eFSWF3O+4IcMDAgI15iIY9Q5nJpN59NrSq02kilnbaizf6I5o9HzHvbKDvT4a/Wr89Q58aKz77YWBLbzlwioaTIzj8AURVSMCT/17+C34rRL21fPkEF6Gv4SSIYdevfWQ03WBDjQufk8qy0ISAK54VgLdVVBNkbhRGilTvgp10RdrK731vnl4IuoAiZwfvpq+/d/0Ymd/dbY0gBPF1z8+MFjOLXha5me0BRAqAjJtBXXQ2wGxk4K9OnJhMwNVrYSAkxsX7pX+5z3mkXVcW9s1yyz4eAwTxwBB8P65B36Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=0bYRu61+tOEbZkuxDCNMnMVHs0VCtBPzSFzuNIp5QsU=;
+ b=Hg+FrDysngEmJn+7kkzPmIkO8VsNAJUZIdr4qotDKa9Ep27qgxJiWoc8gLDJvSARmWJyEjLLnAR9ZOojUDoiTlw6fMB8BGsdrGbk66qMoEgQNBUaI6rEyiXKfeFqMFzo+3SYed1zj9UtFJxKDv0deCWar1qe926JWRtwPv6n2Do=
+Received: from CY5PR19CA0043.namprd19.prod.outlook.com (2603:10b6:930:1a::33)
+ by DM6PR12MB4284.namprd12.prod.outlook.com (2603:10b6:5:21a::12) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Mon, 7 Dec
+ 2026 14:25:15 +0000
+Received: from CY5PEPF00000E83.namprd05.prod.outlook.com
+ (2603:10b6:930:1a:cafe::1c) by CY5PR19CA0043.outlook.office365.com
+ (2603:10b6:930:1a::33) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.15 via Frontend Transport; Mon, 7
+ Dec 2026 14:25:14 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com;
+ dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ CY5PEPF00000E83.mail.protection.outlook.com (10.167.247.182) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Mon, 7 Dec 2026 14:25:14 +0000
+Received: from liuxiang-mlse-vm.amd.com (10.180.168.240) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 7 Dec
+ 2026 08:25:12 -0600
+From: Xiang Liu <xiang.liu@amd.com>
+To: <amd-gfx@lists.freedesktop.org>
+CC: <Hawking.Zhang@amd.com>, <Tao.Zhou1@amd.com>, <Stanley.Yang@amd.com>,
+ <YiPeng.Chai@amd.com>, Xiang Liu <xiang.liu@amd.com>
+Subject: [PATCH] drm/amd/ras: tag the SOC PA lookup record with the current NPS
+Date: Mon, 7 Dec 2026 22:24:48 +0800
+Message-ID: <20261207142448.22792-1-xiang.liu@amd.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-ThreadId: AR6ku7CceNdF
-Date: Mon, 07 Dec 2026 08:54:57 -0500
-From: "Chris Mason" <mason@kernel.org>
-To: "Oleg Nesterov" <oleg@redhat.com>
-Cc: brauner@kernel.org, ast@kernel.org, daniel@iogearbox.net,
- andrii@kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org,
- "Felix Kuehling" <felix.kuehling@amd.com>, amd-gfx@lists.freedesktop.org,
- akpm@linux-foundation.org, peterz@infradead.org, mingo@redhat.com,
- kees@kernel.org, viro@zeniv.linux.org.uk, jack@suse.cz, tj@kernel.org,
- hannes@cmpxchg.org, mkoutny@suse.com, bsingharora@gmail.com,
- eddyz87@gmail.com, memxor@gmail.com, yonghong.song@linux.dev,
- martin.lau@linux.dev, song@kernel.org, jolsa@kernel.org,
- emil@etsalapatis.com, ihor.solodrai@linux.dev, sched-ext@lists.linux.dev,
- cgroups@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-mm@kvack.org
-Message-Id: <1796578874.1.2887.0@kernel.org>
-In-Reply-To: <axWGOnzsTXMjcyRj@redhat.com>
-References: <20261204233428.14861-1-mason@kernel.org>
- <axWGOnzsTXMjcyRj@redhat.com>
-Subject: Re: [PATCH] introduce signal_struct->group_leader
+Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
+ (10.181.42.216)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CY5PEPF00000E83:EE_|DM6PR12MB4284:EE_
+X-MS-Office365-Filtering-Correlation-Id: 99570f69-50e2-464c-d3a3-08df546de914
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|376014|82310400026|36860700016|23010399003|1800799024|11063799006|261009223027099003|18002099003|10067099003|56012099006|261021123027099003|261028144727099003|261102123227099003|261022105027099003|261021121427099003|261026140227099003;
+X-Microsoft-Antispam-Message-Info: saX3wa4qREBwEKe37qlKj4kIHskpBuFiwvgXgpqQsZmOMk7KviA8uSgYa89+5jO1t48pplAoOTgXDQhfM0N34xmmDOxPFno3OT69xtIEsu9AN+UvhOwTtKaCl6/NDLMUlUsG+dK9XdX2ahnpEWSXLx6yGqAOMJMiMNVpy0ULf/XnMXP0+QgsJFDpsigkvsTxlEq1dp9Ece73fgW/L/q6DBzDbd64ZQ0BuM86bYFmTAxlzIn/1SuWbkL8dYiQZSfLUzcqcJoLk48s+GFueffW5fpvmUtimw/ZT3hpI59tUOboxRSSfUj/IHifET/JPO0isW7fwf2ctvBJ4caBF0sN3XymzBmFcw2zY2VRwPZGBxMG2atdxb9DT6UlfjLjfizGv3UsmSO3gvHzBMXYMDtadkDaPy4xCkEp2OyLgt2EMuZ1VWngWUiAyHTwVjq4YuOfI/i0Huh7wiueS7DSNWLLFs/5+mK2JNbQtL9PcscKT1qG0wNMhTc1QU9MdGNkJoHPsn38cHXoXGr6M7LHxqWKr+jwft/5E+hEQyWC51E/uPEcuRHFGp9E25HWk0y3aFEfj0Ml6nOaWcFxIwaRLwxC7oE4nkgtBXXwk7hAN4PyHI5ebMq4DlBWrrPn0BqGeqNbOa0m3aTqpodRwqIzo2d+W5XWzIPDEwvYE/dAZQwUzjd3NC1bWszdjD18mI6FvBEaes/PuVaG1rtaXeLR+FFSTw==
+X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:satlexmb07.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
+ SFS:(13230040)(376014)(82310400026)(36860700016)(23010399003)(1800799024)(11063799006)(261009223027099003)(18002099003)(10067099003)(56012099006)(261021123027099003)(261028144727099003)(261102123227099003)(261022105027099003)(261021121427099003)(261026140227099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: C2Ku66NMDGbaVUMD+DxWUIj93MHefpQs6Jj0Hc5PLEihC7YqIBnDCc5lCDymYxDJuE36xSjC58CLq3AzCibSpFj9u2g5i4VMbBdw1vyUYHLCS7RkpN1GFH/NRqXHdCzYBZQEI7nxCsKr3H8tIqL0gsf9+EcIWtPiTkPkx0owOQ+u3LwmE0zclDDqUpoaiQrfxUC7t0EdZ3Zq5OTzk10+O5nXnuv2AaMa5S5NsyBKj63ORDgMl9L8gj3Y0/syVa6gwzTlTrhVjjGHGI9RDTW/2ErVo9CuEjlom/c1XFQ0dxd8gHg+EXg7RHnZsW31aMX3FjNCTxq//GTQ9W2Lz9jtP0zjEvhzu7evKqZuiDH4Fqm3ID0uoTAjneFNA5MHLB6FuFByHBwbpQHxWNsadwe4CcdsDkTmOuyFNGeC/p40FQTUtyjPF3SzPxaY9YOS2ycr
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 14:25:14.7897 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 99570f69-50e2-464c-d3a3-08df546de914
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
+ Helo=[satlexmb07.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: CY5PEPF00000E83.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM6PR12MB4284
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -87,35 +102,40 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Dec 6, 2026, at 10:58 AM, Oleg Nesterov wrote:
-> NOTE! the patch moves cgroup_task_free() from __put_task_struct() to
-> free_task() to ensure that signal->group_leader still has ->cgroups
-> even if it has alredy exited/reaped but there is another reference
-> to its sub-thread which keeps ->signal.
->
-> Is it fine? In particular in the err paths in copy_process() ?
+The address check wraps a bare SOC PA in an EEPROM record. Without an
+NPS in retired_row_pfn the record looks like an EEPROM entry with no MCA
+address, so the TA is asked to translate PA 0 and the check fails.
 
-The error paths look fine, ->exit_state is 0 there.
+Store the PA and current NPS in retired_row_pfn so the UMC block expands
+the row from the PA itself, using the NPS flip mask on UMC v12.
 
-The use-after-free that sashiko found is real.  The bots hit it in
-css_task_iter_advance() with KASAN, and it's gone if __put_task_struct() calls
-free_task() before put_signal_struct().
+Signed-off-by: Xiang Liu <xiang.liu@amd.com>
+Reviewed-by: YiPeng Chai YiPeng.Chai@amd.com
+---
+ drivers/gpu/drm/amd/ras/core/core.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-> Is it enough?
+diff --git a/drivers/gpu/drm/amd/ras/core/core.c b/drivers/gpu/drm/amd/ras/core/core.c
+index 34353ac12b92..68757ce5b2df 100644
+--- a/drivers/gpu/drm/amd/ras/core/core.c
++++ b/drivers/gpu/drm/amd/ras/core/core.c
+@@ -745,7 +745,8 @@ int ras_core_convert_soc_pa_to_cur_nps_pages(struct ras_core_context *ras_core,
+ 		return -EINVAL;
+ 
+ 	memset(&record, 0, sizeof(record));
+-	record.cur_nps_retired_row_pfn = RAS_ADDR_TO_PFN(soc_pa);
++	EEPROM_RECORD_SETUP_UMC_ADDR_AND_NPS(&record, RAS_ADDR_TO_PFN(soc_pa),
++					     ras_core_get_curr_nps_mode(ras_core));
+ 
+ 	return ras_umc_convert_record_to_row_pages(ras_core, &record, page_pfn, max_pages);
+ }
+-- 
+2.34.1
 
-BPF task storage can't wait for the last thread.  If a BPF program keeps a
-thread in its leader's task storage, neither of them is freed until the map is
-gone.  It works if __put_task_struct() frees the storage, and
-bpf_task_storage_get() refuses tasks with a zero ->usage.
-
-The bots didn't find anything else.  The ptrace, pidfd, cgroup and BPF
-selftests work as before, with KASAN and lockdep.
-
--chris
