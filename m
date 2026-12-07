@@ -2,43 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94C5D606A31D
-	for <amd-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 10:18:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71B65606A31F
+	for <amd-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 10:18:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=B9JNiGim
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Qb7r55zZ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 346AD10F13C;
-	Mon,  7 Dec 2026 10:17:55 +0000 (UTC)
-Received: from CH1PR05CU001.outbound.protection.outlook.com
- (mail-northcentralusazon11010008.outbound.protection.outlook.com
- [52.101.193.8])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 95B9B10F13C
- for <amd-gfx@lists.freedesktop.org>; Mon,  7 Dec 2026 10:17:48 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 09BDE10F149;
+	Mon,  7 Dec 2026 10:18:04 +0000 (UTC)
+Received: from DM1PR04CU001.outbound.protection.outlook.com
+ (mail-centralusazon11010023.outbound.protection.outlook.com [52.101.61.23])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C359310F149
+ for <amd-gfx@lists.freedesktop.org>; Mon,  7 Dec 2026 10:17:57 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=qzu+14nUTKjneLsbLL9Aw0Bw8cmKXdVKBKkHF1WkEXcw2AjFcinEkyQzJiNxLweHRmybH+PZl2iNRZd//Hwryvd+drhtFKdPNgU28ntWKVZdpPFSQ5/VXp3ofqow3ClaQPkWlP2ekpx/7MrCXmmqT9aP6UoBKUCc8eU4sZdxoZQhAVs0gfw3QKBCw4BUlmERN6DJKcINMkeRx3dyoradstsNYF+I+xo/j0yniw9ylGjDon4c3UxU7haQPsBCefYiOAq8RDZpcxSse+jC5w+GgGdtkw6ITwbI54eKTmz+zCemvOexhR4uDEl/1R02rFeaQIR+kYXm3qhviCbfoDTTWw==
+ b=jc29EaRP4zOjRdwMvuqaNIlDPdPS1LWBEds834kw1uRCDQDqQe+bmD4/PL4rzPbyVtuoojrnvafKq/bYaygq1rN2eLnogq+q11CbZj3amD4WwucCwtq7eY0qgeSZMyohyRfkoau1/vtd+85MZ7tz7oX4GXH7R/icmW3ar+IRCnHoT7rxjV95SFgPlMndBzEJlbqc+r+nXc0f8f8xTBW8v4Q97UxIra94hmIA+QA+miZHGNW84/Ng45qPX0bDkKsrjJAFMbbb842ucgxzHGBmLm66HNEy5A+niSXPb7hSH2Pam9d8Zccxf3jTazhTOy26SZVc76gkn8wkU9/HhC0zbQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=hNAerYjAsrRniJevSMeP3+JTvSzTkv6MP7JhDiE7aNY=;
- b=t4ltqi9v4XfzTTHWOoqltNfjqncB/NniX6u7zEeTADfBUElMgjLGif292LSLqEbIE7YiBi0sdU85rKnRC7u/jgvw4tHNlth8EiJZ654n9rLvw0hRZmMS5+NXOl/2z6WXw9HoJPj7is7hVeDhChqvCj1ESQVCAgQ9I74g82r7fiNMn+2PKBYGAYq4iIQjcj2F5ChqGRawSvK1vHgrwElrYDjwIcedHobATY9N1/1u9IHNy9Opiq1moOo8phdPD4imFa8lVaBEAKzUKBQoCClGfGOYPhgDJhADaoUhEc33gSLdxr4ATE96SsN80sFA8C9zk+1xclJJfEZhx0N9csOCqw==
+ bh=CjeW6I7qzM7WAEuDE7MwJh2fnQVsFoRbSd1P7TS1rNM=;
+ b=FlZ6MPhDAGtk7Frq06I0ryOcyvD2FwjsFD6dQ6BI3NsuKh8ktRt838k9Qgam966Y2nT1tDHC2P15z9BB5g5czXHBNmaOyBiuF+WvfoMBZpu8iqlT6b29NlZ4/7W0wa02jlBd9RBHeLhX0HJONDcnUM0PSyCnMNAfYkR9tpgBtvBloEGBkBKhDM/uVFfIlYBmyukvwcOBN6w2e24/hN33IM479Boyb31hOuVTVEseynRnBH+58Ia0zZQmi3QS5vnJteKI7Em5klH6JGmvNEG+VJsciOTwap4j6O+tQgn5aZ+zOoOktk8eZjgCZ+GzuL7H2TFoXfq3E9TZXcmWUbiAhw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=hNAerYjAsrRniJevSMeP3+JTvSzTkv6MP7JhDiE7aNY=;
- b=B9JNiGim3zyXHCmKCSkx+vJDh6Zf7rNeLqiAh8xdb6eM3DUv5vWFl6t2d0SZ2MbaLk1sEVOaA8wWNUWoHAA/4pBf4gvaNqZJ4XJwYAyUk9jKhMzKBxCWVgcwunu8avCXDIZDixjcSr7Yp+07Tq+aVo5VV98JMTynTRC59+vFc/8=
-Received: from PH8P220CA0008.NAMP220.PROD.OUTLOOK.COM (2603:10b6:510:345::14)
- by IA0PR12MB8303.namprd12.prod.outlook.com (2603:10b6:208:3de::10)
- with Microsoft SMTP Server (version=TLS1_2,
+ bh=CjeW6I7qzM7WAEuDE7MwJh2fnQVsFoRbSd1P7TS1rNM=;
+ b=Qb7r55zZc0X9NrJ2WydZHmxzIpD7aiovxDnWJMZY51hiCgp+ktLx968N1AwJAVnRqkYCwbMd7DB8V/ouwKODmagt3KRlkMmkfmnaFJj4hCbIouVRMl2ofkPnL1Nahf9s53pLtjZVv9L7+3IBTQc7U1rMPpOUNnH5oLVZoKgZdR0=
+Received: from PH7PR13CA0023.namprd13.prod.outlook.com (2603:10b6:510:174::23)
+ by DM6PR12MB4481.namprd12.prod.outlook.com (2603:10b6:5:2af::11) with
+ Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 10:17:43 +0000
-Received: from PH5PEPF0000002C.namprd04.prod.outlook.com
- (2603:10b6:510:345:cafe::d) by PH8P220CA0008.outlook.office365.com
- (2603:10b6:510:345::14) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.15 via Frontend Transport; Mon, 7
- Dec 2026 10:17:42 +0000
+ 2026 10:17:55 +0000
+Received: from PH5PEPF0000002F.namprd04.prod.outlook.com
+ (2603:10b6:510:174:cafe::87) by PH7PR13CA0023.outlook.office365.com
+ (2603:10b6:510:174::23) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Mon, 7
+ Dec 2026 10:17:54 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com;
  dkim=none (message not signed)
@@ -47,26 +46,22 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
  client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
 Received: from satlexmb08.amd.com (165.204.84.17) by
- PH5PEPF0000002C.mail.protection.outlook.com (10.167.243.6) with Microsoft
+ PH5PEPF0000002F.mail.protection.outlook.com (10.167.243.9) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Mon, 7 Dec 2026 10:17:42 +0000
-Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb08.amd.com
+ 15.21.709.6 via Frontend Transport; Mon, 7 Dec 2026 10:17:54 +0000
+Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb08.amd.com
  (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 7 Dec
- 2026 04:17:41 -0600
-Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 7 Dec
- 2026 04:17:41 -0600
+ 2026 04:17:53 -0600
 Received: from br10-5-1-emily.amd.com (10.180.168.240) by satlexmb08.amd.com
  (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Mon, 7 Dec 2026 04:17:40 -0600
+ Transport; Mon, 7 Dec 2026 04:17:52 -0600
 From: Emily Deng <Emily.Deng@amd.com>
 To: <amd-gfx@lists.freedesktop.org>, <Alexander.Deucher@amd.com>,
  <Christian.Koenig@amd.com>
-Subject: [RFC PATCH series2 v1 11/69] drm/amd/sriov: ignore clear_vf_fw error
-Date: Mon, 7 Dec 2026 18:17:34 +0800
-Message-ID: <15ba7a633cd1c608d9e13620fbcfe5810b0b0d9c.1796637902.git.Emily.Deng@amd.com>
+Subject: [RFC PATCH series2 v1 12/69] drm/amd/sriov: correct VPE idle work
+Date: Mon, 7 Dec 2026 18:17:46 +0800
+Message-ID: <317e093df697ed627a597320f704b3e6733d0bfc.1796637902.git.Emily.Deng@amd.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <cover.1796637902.git.Emily.Deng@amd.com>
 References: <cover.1796637902.git.Emily.Deng@amd.com>
@@ -76,29 +71,29 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH5PEPF0000002C:EE_|IA0PR12MB8303:EE_
-X-MS-Office365-Filtering-Correlation-Id: 2b4a4e54-01bd-4033-d84c-08df544b5443
+X-MS-TrafficTypeDiagnostic: PH5PEPF0000002F:EE_|DM6PR12MB4481:EE_
+X-MS-Office365-Filtering-Correlation-Id: eab608fa-87dd-4b89-4bbf-08df544b5b90
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|36860700016|1800799024|376014|23010399003|82310400026|10067099003|56012099006|261021123027099003|261021121427099003|261022105027099003|261009223027099003|261102123227099003|261028144727099003|261026140227099003|261026121527099003|22082099003|18002099003|11063799006;
-X-Microsoft-Antispam-Message-Info: aliqwwU6iZKlv8wwUwg88qTWlfeIJe7mIehppfbqyQKWEJyvpw3k6WQZ21fL6wF7zPeKNitSDsXU+TjNzhdpRGG1EewtRMXVFBeO60Sjxs7uQw4xL1/JsXo0HbeE+qfTs5ydlzPHfJ+1PN89LF949ShzYJ1NZ+MViUMT7Tti7RDy2A64MjyacKT6xPogmu0ZcVaC8uVMqJhKRmqjVd05h7ZML4heZ/1GgRt4ywqENXMBLbr6fMEZ/Y8uVQGHhC4dcX1Bqw4a9dMK4cUFEJk/0a1s04vcBwSXEjwdfR7IibTSJr7tS/7sJlvUbj+lH9l2T624mHqERiRxj/FOyfjd2Xv1b4xnGoJPpCcZSLaz5t3G2sZQrgBXWAr7w2Agxr07MRnUFvsXLkI1g8OIyI4WPjHAaqM6ufmgHfpFeZj9DG9wFSu1/qbEMQK4G8ZAY+6AG7F2uQye22zRopLD2enaJGpw52HcHhbu1voyEgJC5qv9nCTbd2/QT9FUKIs58fhVu1ajO3k0aYloQ2hOw3IzWyxAVPwcnD7pFQ0tAimAq/yOcKy4obYjtf04kAXu4ZzuEEjMiF/6w8o5P5vdV1pl+2kzlcbspoNfuMewKsUaFO8a+5VTI/O07fCdpISopyoO0x+Q9SSfIwY9fKHNw1cBx5E28UNdbQxZF63dJhNCPpOGwyz6Zj//JwT1JqemmtqySMeflHoXksvcX3fTqOMqHQ==
+ ARA:13230040|36860700016|1800799024|376014|23010399003|82310400026|261102123227099003|10067099003|56012099006|261022105027099003|261021123027099003|261022075727099003|261021121427099003|261009223027099003|261009221227099003|261009223327099003|261009221727099003|261009220027099003|261028144727099003|261026140227099003|261026121527099003|22082099003|18002099003|11063799006|6133799003;
+X-Microsoft-Antispam-Message-Info: v1TGRJjsb+3HHQlZ03f99YQueQ+0QZDpK67a+TSRqFfuEHHpqkALSeDSQ4irzTTPJUsAzyvc3yr3XfjFPfrHqGNXu6wVgcTk51AFWVqk1cmBj4gvKGPwPxEGUss7MoL/ZMQPk09B3w5G9KhZZB/OUYWWiEGH3UqXFu21buFMAE3eoOw8qADxxhtbBd7vQ2TKkJkTG2M8N4crp+l1zGqMW/dcMVYxzB9fv5KE67MTgNKLbnA4lX2NDDvJ/mFDeTAA1A+8DXHw7iVQ1uZzkm99WcGd2JL7EiqMPx6P1k8d+U6jpYwRtykJiQSnKRpS7tlBJFObkgrlfVZRM8bEgnhH+Uj6AB+w2n+q31Rgglt1NxGbivLzh+bVU2ZkBu4Y+VPjTi27OtsQzOG2o8jQFlMdjNpMXuS1B0Z900tv6P4ZYCQnBCSfKJ6AFrNSIPXsVf1L1vdrCics5R1/Efnpg7eqEpC0l1TS7JTkdbWTTgIkJpr4pwqulgtiVOA35e+dfZeKw3VeDO7VVJdvLajnUeVZM7o4322/DC/pU1Ib+XXMDXN5SpvhDTrEyy3GmSR1XMczxet/EMzjQYD+/kS2v4Dc+pku32f1teZEskhz3DsVa5xJJVmAeRnVJSrPnkgsqpjfLhFsD3ZDqPlaAICx15BNPnK2sKj9XOTyEnwCeT9MHuDpyMC1qmBziDZuWabdqxKO13vo6GygvTyjEQ3wRFIRqA==
 X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:satlexmb08.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(36860700016)(1800799024)(376014)(23010399003)(82310400026)(10067099003)(56012099006)(261021123027099003)(261021121427099003)(261022105027099003)(261009223027099003)(261102123227099003)(261028144727099003)(261026140227099003)(261026121527099003)(22082099003)(18002099003)(11063799006);
+ SFS:(13230040)(36860700016)(1800799024)(376014)(23010399003)(82310400026)(261102123227099003)(10067099003)(56012099006)(261022105027099003)(261021123027099003)(261022075727099003)(261021121427099003)(261009223027099003)(261009221227099003)(261009223327099003)(261009221727099003)(261009220027099003)(261028144727099003)(261026140227099003)(261026121527099003)(22082099003)(18002099003)(11063799006)(6133799003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: 1xC2Y6S/53Yb6BrKte1bnm9fjJrORt0yNW0MVgNUvdZ8xrZOoRGc1L322kzKUZnDCRW6W9pyH/Ar44ERw9oEJv9t/cLzaULIMRUQE7X81TxrEmhQMZi5x44f7wmTBbsVElzh4k9nhmAqXfuXph8CYgGSAoSpG4kTHgG74pWOPLcYSODkCnAsqBLiTOIOdHhMmoGHw8l1eW/DdrhrKfwoxsrCJ1WYzf99RTDSmkE/8AqTTnGHZ2G06iDdWPT7gM/vcFYMHO570PtrY1NTU1T78laUvQdhtMfTWAzSrXxy0SbQRTSchBmyiMfGzE5hTPpPTkZyrJwhvUAz1RrcvQ9bNWr9GGaqxz2aOM7UnBEfjY2/gbkU8GinCcGQftG1blBTT95IeA5a6Me5FCe+xlJumekQyKxyv+/P3Kx0COmk604jrTcdNRgMzKrEnajzELzj
+X-MS-Exchange-AntiSpam-MessageData-0: GKtjvLIPE8Aj1G2/ET4tMLbYnvYx7B3RPYC5GzP6YynBO9LMr2X5v/xJrfb68QBNiUOMR3KIxlx+kGwz6plIlEymQb2kChbO7leIRVIHmY7KLZJAddrxjCoD+GC3rml4w01I+L9GoE6acCMhj/n9n7klmoFOWitxiiBtD4pQYcUSnBjO+xuow7p+TsZJEPX7uzEfqd6Q/jE3vKIbh/azZk3vDVhvndUSVrarStyTcsTaAG3kyLLDR70BvviHYfp5/IhyjCPdH43zp23/+G5BHLcJztpGfznKobhvoUztD8bJ40KWO6u795k1ADi32fSAm1Rckb6J8tg4okdsRAYWV5NfgLbfwv27iO/sGI4Bu+k5KBllvrHk7yQ+GwldFATXQqmphjD2heEEip7nYaXypzUdo2RFBv3Gb6Tr8aaDTdj6NG52uqnawoFBDShBxE0v
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 10:17:42.1690 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2b4a4e54-01bd-4033-d84c-08df544b5443
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 10:17:54.4144 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: eab608fa-87dd-4b89-4bbf-08df544b5b90
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
  Helo=[satlexmb08.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: PH5PEPF0000002C.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthSource: PH5PEPF0000002F.namprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA0PR12MB8303
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM6PR12MB4481
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -116,40 +111,49 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-PSP returns a status for CLEAR_VF_FW, and the submit path turns that
-into an error. Warn and continue when a status is present so guest
-fini does not fail. A submit failure with no status is still returned.
+On unload, VPE's idle work can still run after shutdown starts. It
+reads the ring and may powergate VPE, then queues itself again. Skip
+the handler once adev->shutdown is set, and cancel the work in sw_fini
+before the ring and firmware are freed.
 
 Signed-off-by: Emily Deng <Emily.Deng@amd.com>
 ---
- drivers/gpu/drm/amd/sriov/sriov_psp_15_0_3.c | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vpe.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/amd/sriov/sriov_psp_15_0_3.c b/drivers/gpu/drm/amd/sriov/sriov_psp_15_0_3.c
-index 71aa464b9548..d828812c9600 100644
---- a/drivers/gpu/drm/amd/sriov/sriov_psp_15_0_3.c
-+++ b/drivers/gpu/drm/amd/sriov/sriov_psp_15_0_3.c
-@@ -281,10 +281,17 @@ static int sriov_psp_15_0_3_clear_vf_fw(struct amdgpu_device *adev,
- 	cmd->cmd.cmd_clear_vf_fw.target_vf = vf_idx;
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vpe.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vpe.c
+index f6adbc1906fd..ad663c9accbc 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vpe.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vpe.c
+@@ -358,6 +358,9 @@ static void vpe_idle_work_handler(struct work_struct *work)
+ 		container_of(work, struct amdgpu_device, vpe.idle_work.work);
+ 	unsigned int fences = 0;
  
- 	ret = sriov_psp_15_0_3_submit_cmd(adev, cmd);
--	if (ret)
-+	/*
-+	 * PSP returns a status when CLEAR_VF_FW finishes. The submit path
-+	 * turns that status into an error, which fails guest fini. Warn and
-+	 * continue. A submit failure with no status is still returned.
-+	 */
-+	if (ret && cmd->resp.status) {
- 		dev_warn(adev->dev,
--			 "SR-IOV PSP: VF%u clear VF FW failed r=%d status=0x%x\n",
--			 vf_idx, ret, cmd->resp.status);
-+			 "SR-IOV PSP: VF%u clear VF FW status=0x%x\n",
-+			 vf_idx, cmd->resp.status);
-+		ret = 0;
-+	}
++	if (adev->shutdown)
++		return;
++
+ 	fences += amdgpu_fence_count_emitted(&adev->vpe.ring);
+ 	if (fences)
+ 		goto reschedule;
+@@ -369,7 +372,8 @@ static void vpe_idle_work_handler(struct work_struct *work)
+ 	return;
  
- 	kfree(cmd);
- 	return ret;
+ reschedule:
+-	schedule_delayed_work(&adev->vpe.idle_work, VPE_IDLE_TIMEOUT);
++	if (!adev->shutdown)
++		schedule_delayed_work(&adev->vpe.idle_work, VPE_IDLE_TIMEOUT);
+ }
+ 
+ static int vpe_common_init(struct amdgpu_vpe *vpe)
+@@ -431,6 +435,8 @@ static int vpe_sw_fini(struct amdgpu_ip_block *ip_block)
+ 	struct amdgpu_device *adev = ip_block->adev;
+ 	struct amdgpu_vpe *vpe = &adev->vpe;
+ 
++	cancel_delayed_work_sync(&adev->vpe.idle_work);
++
+ 	release_firmware(vpe->fw);
+ 	vpe->fw = NULL;
+ 
 -- 
 2.34.1
 
