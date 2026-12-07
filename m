@@ -2,101 +2,54 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A2AD606A31D
-	for <amd-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 11:16:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1C69606A31D
+	for <amd-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 11:30:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=SvN2e2Mu
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=F722ksit
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A01EA10E515;
-	Mon,  7 Dec 2026 11:16:21 +0000 (UTC)
-Received: from CH5PR02CU005.outbound.protection.outlook.com
- (mail-northcentralusazon11012059.outbound.protection.outlook.com
- [40.107.200.59])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0C5FB10E515
- for <amd-gfx@lists.freedesktop.org>; Mon,  7 Dec 2026 11:16:16 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=eiC6JxgUAd0DcJZGcEJJT5SNFFHX64xldkd9UeEvdtFjdPr4YOqPyWaO3FWCnMI2anJcLx0t7j1eV7JurjaHHe7/57svL8tdCekEtZCRGyvv4h0R5KB1u0x9IsSnnerncKlh9xxZ4kU9j1mUkzpb7eOye43mZmWufnD9fJMeMGYO8PE9IoBgvQW1JD2jzB+uWtS5S6Su4wTFrZkss/irEYa3L9lf0Z/+MXOtbWKt62xFK5y7j7NY9lv6lr3dIePCCgf4vrrC+zIUT1OsOy2ccYqSkz4UFIAQI7VJJQBtqqJPP7+oMrEAvL7FdPH/Pt49HC2ZcGKUmL1xFbAh+l01aQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=mxUagdxwUZlcCFNbRSQgaGlfFSMdeyr94entacTBMm8=;
- b=swe2zNClHk6U7deH0sdLv0K531iR/rK3KlhUXXwFfRy5Pc1ssYgItN8CdaiqWBEyHud2UChyEHUg0upAnRHwqxzL81YKsESKSxsgFlz0E9nEVaIJEwEzVYNxrWOZdOIj21ISAJR8/48UKuKNzYRfEHjjoEVFh02msoBV7AvWqNulVsGD1VVTyKeN0Qb9biCtboN0dghJUbXadDHh3miX5ukv7hV0QkZNFWjpEzKQRl46AuRazSi13psNjNs3tSGJxptpeuRGIm5phc7MURTs0O8KHuie3O67PPOvYRfv6bHh8+yUr8zGOMvu0574QVz8sywUbUFp2ZOi1dkbOR5KAA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
- dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
- header.from=amd.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=mxUagdxwUZlcCFNbRSQgaGlfFSMdeyr94entacTBMm8=;
- b=SvN2e2MunEUo6iD5LnmD0vkfFThh6tkbhaipOWlBv/iedXRjiUyul/MYuS1uJen1aU8xzDvkYsxw1YKYwxQWoYcxv1rJY8QIa2c/OHX1lSgomMc2MTqFi8HolmIiHb+i1crqbXLbO8dp/NQwgIXT5PQvV6ohbSfsCH3iO2EEMcs=
-Received: from PH7P220CA0180.NAMP220.PROD.OUTLOOK.COM (2603:10b6:510:33b::30)
- by CYYPR12MB8750.namprd12.prod.outlook.com (2603:10b6:930:be::18)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Mon, 7 Dec
- 2026 11:16:07 +0000
-Received: from CY7PEPF000000EC.namprd04.prod.outlook.com
- (2603:10b6:510:33b:cafe::43) by PH7P220CA0180.outlook.office365.com
- (2603:10b6:510:33b::30) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.15 via Frontend Transport; Mon, 7
- Dec 2026 11:16:07 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com;
- dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
-Received: from satlexmb07.amd.com (165.204.84.17) by
- CY7PEPF000000EC.mail.protection.outlook.com (10.167.247.168) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Mon, 7 Dec 2026 11:16:07 +0000
-Received: from satya-SPLINTER.amd.com (10.180.168.240) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 7 Dec
- 2026 05:16:04 -0600
-From: Satyanarayana Yandapalli <Satyanarayana.Yandapalli@amd.com>
-To: <amd-gfx@lists.freedesktop.org>, <Alexander.Deucher@amd.com>,
- <Lijo.Lazar@amd.com>, <Kevin.Wang@amd.com>, <Christian.Koenig@amd.com>,
- <Satyanarayana.Yandapalli@amd.com>
-CC: <Priya.Hosur@amd.com>, <Pratik.Vishwakarma@amd.com>,
- <Veerabadhran.Gopalakrishnan@amd.com>
-Subject: [PATCH v2 1/1] drm/amd/pm: report FCLK levels on SMU v13.0.5
-Date: Mon, 7 Dec 2026 16:45:32 +0530
-Message-ID: <f4f97906ae530cb06e1ddd229a503cc380361d38.1796639944.git.Satyanarayana.Yandapalli@amd.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <cover.1796639944.git.Satyanarayana.Yandapalli@amd.com>
-References: <cover.1796639944.git.Satyanarayana.Yandapalli@amd.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 87AE310F24F;
+	Mon,  7 Dec 2026 11:30:51 +0000 (UTC)
+Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C508910F24E;
+ Mon,  7 Dec 2026 11:30:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com; 
+ s=20170329;
+ h=Content-Transfer-Encoding:Content-Type:Cc:To:From:Subject:
+ MIME-Version:Date:Message-ID:From:Reply-To;
+ bh=Vt1ihD2QaoRFCxpXpxRpVqKSMDqBjWWJfQ9eLlklx0U=; t=1796643044; x=2112003044; 
+ b=F722ksitLUovbZb55vjhG04pXVicQ+DDoMykh/N7jbOakiFk8/nn41zKEEyf0VrtjjoBObxxhu2
+ H5sjHgxGvMNcGv5HRkurLLwNhGLSFF1kp2T9z0WtMFCG4vPD5LJTyxtwa3dXh7a325J4jDBZmgaJp
+ aIpb41Btrq5pXRx2HopIOZCo2PeRmcByD+JejxuSqw+QUrkacpMOScR6uacIqgaId3zDIJ/YQ1g2O
+ si+vo5TOjNX5jXfl1OrWtW+HvzrUu61kQHBYz5tV3FlaKhIbCWG9d6T3tjvjy8zXCqfH7CdJsbGE5
+ YiV+vCMJcpWrws3Ri2EvPY5pJb1sD5e0mVGA==;
+Received: from [81.79.79.1] (helo=[192.168.0.116])
+ by fanzine2.igalia.com with esmtpsa 
+ (Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128) (Exim)
+ (envelope-from <tvrtko.ursulin@igalia.com>)
+ id 1xaWva-000000030ww-2m1t; Mon, 07 Dec 2026 12:30:42 +0100
+Message-ID: <9198c9b7-0e57-4bef-b50b-70dcd5ab7c7a@igalia.com>
+Date: Mon, 7 Dec 2026 11:30:41 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 6/7] drm/sched: Replace the SPSC queue with a list and a
+ spinlock
+From: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+To: phasta@kernel.org, amd-gfx@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org
+Cc: kernel-dev@igalia.com, =?UTF-8?Q?Christian_K=C3=B6nig?=
+ <christian.koenig@amd.com>, Danilo Krummrich <dakr@kernel.org>,
+ Matthew Brost <matthew.brost@intel.com>
+References: <20261106145702.61640-1-tvrtko.ursulin@igalia.com>
+ <20261106145702.61640-7-tvrtko.ursulin@igalia.com>
+ <c3e0decc799da64c09689b85c3db49b0b0a437b4.camel@mailbox.org>
+ <f5e91cef-a9af-4839-b7b7-45351d59d881@igalia.com>
+ <019c8094079a02f582804e735fd73058d5189225.camel@mailbox.org>
+ <6d89e4a9-ce29-4c8f-80c8-75b713b3ac61@igalia.com>
+Content-Language: en-GB
+In-Reply-To: <6d89e4a9-ce29-4c8f-80c8-75b713b3ac61@igalia.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
- (10.181.42.216)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY7PEPF000000EC:EE_|CYYPR12MB8750:EE_
-X-MS-Office365-Filtering-Correlation-Id: 441be102-4d3c-489d-b8c8-08df54537d74
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|82310400026|1800799024|36860700016|23010399003|11063799006|6133799003|261009223027099003|10067099003|18002099003|22082099003|56012099006|261102123227099003|261026121527099003|261022105027099003|261026140227099003|261028144727099003|261021121427099003;
-X-Microsoft-Antispam-Message-Info: oUzUK3MNujgn/0hyD3uC1yMyL4Eo8xQ7sRX69KXH+cmNBk44/HIT1c29Cqs0z/0nJWwT6lcKK44jgLkvPM+TjUP394R3NZ0cKr5X346pvJyVOsF97XPuS/Wejx9u0d55Bzmcs9HHlncOM5AZ20JkHMbh/+Un+il1iIoN2hdSgQoDAxkEHZQfGdcZCj5MJf+Lu/UqEoWl6+DZJuimMHtINrG2YyW2Z4mxC4GKzmb0YaBuM2F1G2zJE66r00BvTeBGhzID/6X/v3MB+zzxjHMFoxXrh1j3M+EwmshCs8ztPHDkPRLVUIMWs8A5FRVjuHFB8tleEpkPfOqqQWN1K13VRDvcPNXNV27wvBReWhEw9/hEUW4vsj153Sb2z1ShEaK0D5UAH/RIl87Rs+GZsSetKb+PVXVJskcJLr2Qj+kKuN07XmFuW194oLr5bEIUEntzSLP43qzOJBBB6fUF6Oq7Yn8C09lc/q/YgNom2jYlK9FjYAuZ0IDrr3AHiDZmnDlHnJVc4KJlq5ULDiTJyw+mcCB4+90y/XOtyNjfLH/U4JF3EGqnz/gZXHWHvZK3dKiptt4UBs0Qz/RgxfwQIavRdP9PKrNUbj4yBJoTb400Ow/Cpe8OtbJWhAJFGoX9WiqKOfiYpSWJ+Hka8objmVA/GqLoyvGE17cR7bDGSvBWnun7MHpfOl9zQ4uc4udUAm4pc0h7ff12a69E1C2p3d8RtA==
-X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:satlexmb07.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(376014)(82310400026)(1800799024)(36860700016)(23010399003)(11063799006)(6133799003)(261009223027099003)(10067099003)(18002099003)(22082099003)(56012099006)(261102123227099003)(261026121527099003)(261022105027099003)(261026140227099003)(261028144727099003)(261021121427099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: HCqDGZXuiwmr6g/LTWVuPjz8G6JaIqUm5SzTTlsCcD0ftrSPwwXSbJ+cyUMJguXWRUWxDewY2Q8gHNDRVoo6ah/cHOZn0Vza1a+lf+uf2EYv202Vt9xm9URnTtUfuI4uI38g+UYdFOmSuND0dr2WW5BZ1HOPcdO20iawoWM6TZKKeqqv6rqpFXTjX7Z0ffrPV5e3hrl1pE4tCGRsaCxvLZSp1IDi09i25Ht1ZRvRZkq3aSrFh5jSxWE12qtg7eTwgt6V7mkzVTWGMoHfNWboeaGfqjpa08Z+ZxZtfNXXIwiFUzxJhAX9xyjnVnY9IUligqmCVcByT7qSvyVz4sMJuJxro2l4Dxdk0fUT3RDnXBCyr8+DNzswWyKXRLiu3NzW2QMrGy61saiTuZTo0SCK2akNyYxp5/DEphYMmoEGObGwPAKDsN0eyzi5wpUS2eBA
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 11:16:07.2883 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 441be102-4d3c-489d-b8c8-08df54537d74
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
- Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: CY7PEPF000000EC.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CYYPR12MB8750
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -107,85 +60,171 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,HK_RANDOM_FROM,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Reading pp_dpm_fclk on SMU v13.0.5 currently returns an empty result.
-Although SmuMetrics does not provide the current FCLK, the DF P-state
-table contains paired MEMCLK and FCLK values.
 
-Report the FCLK levels from the DF P-state table and infer the current
-FCLK by matching the current MEMCLK against the table. If there is no
-match or matching entries have different FCLK values, report the levels
-without marking an active one.
+Gentle ping on this one.
 
-Signed-off-by: Satyanarayana Yandapalli <Satyanarayana.Yandapalli@amd.com>
----
- .../drm/amd/pm/swsmu/smu13/smu_v13_0_5_ppt.c  | 40 +++++++++++++++++++
- 1 file changed, 40 insertions(+)
+I could respin without RCU, replacing it with double lock-unlock cycle 
+in drm_sched_entity_pop_job, as much as needlessly wasteful that would 
+be, if that can help unblock this?
 
-diff --git a/drivers/gpu/drm/amd/pm/swsmu/smu13/smu_v13_0_5_ppt.c b/drivers/gpu/drm/amd/pm/swsmu/smu13/smu_v13_0_5_ppt.c
-index f95b15af436d..9ca3ae32978c 100644
---- a/drivers/gpu/drm/amd/pm/swsmu/smu13/smu_v13_0_5_ppt.c
-+++ b/drivers/gpu/drm/amd/pm/swsmu/smu13/smu_v13_0_5_ppt.c
-@@ -870,6 +870,8 @@ static int smu_v13_0_5_emit_clk_levels(struct smu_context *smu,
- {
- 	int i, idx, size = *offset, ret = 0, start_offset = *offset;
- 	uint32_t cur_value = 0, value = 0, count = 0;
-+	bool found = false, ambiguous = false;
-+	uint32_t mclk, fclk, current_fclk = 0;
- 	uint32_t min = 0, max = 0;
- 
- 	switch (clk_type) {
-@@ -928,6 +930,44 @@ static int smu_v13_0_5_emit_clk_levels(struct smu_context *smu,
- 		size += sysfs_emit_at(buf, size, "2: %uMhz %s\n", max,
- 				i == 2 ? "*" : "");
- 		break;
-+	case SMU_FCLK:
-+		ret = smu_v13_0_5_get_current_clk_freq(smu, SMU_MCLK, &cur_value);
-+		if (ret)
-+			return ret;
-+
-+		ret = smu_v13_0_5_get_dpm_level_count(smu, SMU_FCLK, &count);
-+		if (ret)
-+			return ret;
-+
-+		for (i = 0; i < count; i++) {
-+			ret = smu_v13_0_5_get_dpm_freq_by_index(smu, SMU_MCLK, i, &mclk);
-+			if (ret)
-+				return ret;
-+			if (mclk != cur_value)
-+				continue;
-+
-+			ret = smu_v13_0_5_get_dpm_freq_by_index(smu, SMU_FCLK, i, &fclk);
-+			if (ret)
-+				return ret;
-+
-+			if (found && current_fclk != fclk)
-+				ambiguous = true;
-+			current_fclk = fclk;
-+			found = true;
-+		}
-+
-+		for (i = 0; i < count; i++) {
-+			idx = count - i - 1;
-+			ret = smu_v13_0_5_get_dpm_freq_by_index(smu, SMU_FCLK, idx, &value);
-+			if (ret)
-+				return ret;
-+
-+			size += sysfs_emit_at(buf, size, "%d: %uMhz %s\n",
-+					i, value,
-+					found && !ambiguous &&
-+					value == current_fclk ? "*" : "");
-+		}
-+		break;
- 	default:
- 		break;
- 	}
--- 
-2.53.0
+Tvrtko
+
+On 12/11/2026 15:37, Tvrtko Ursulin wrote:
+> 
+> On 12/11/2026 14:09, Philipp Stanner wrote:
+>> On Thu, 2026-11-12 at 12:59 +0000, Tvrtko Ursulin wrote:
+>>> Since this is a lock inversion site we cannot lock
+>>
+>> Which deadlock-circumvention strategies have you tried?
+>>
+>> Pseudocode:
+>>
+>> bool drm_sched_can_queue(struct drm_gpu_scheduler *sched,
+>>              struct drm_sched_entity *entity)
+>> {
+>>     struct drm_sched_job *s_job;
+>>
+>> +    lockdep_assert_held(&entity->lock)
+>>
+>>     s_job = drm_sched_entity_queue_peek(entity);
+>>
+>>
+>> drm_sched_rq_select_entity(…)
+>> {
+>> retry:
+>>     spin_lock(&rq->lock);
+>>
+>>     walk_tree(…) {
+>>         if (!spin_trylock(&entity->lock) {
+>>             spin_unlock(&rq-lock);
+>>             udelay(20);
+>>             goto retry;
+>>         }
+>>         ready = !list_empty(&entity->job_list);
+>>     }
+>> }
+>>
+>>
+>> It appears very undesirable for someone to re-walk that tree, I get
+>> that. But do we even know whether that would be a measurable problem in
+>> practice? How often would it occur?
+> 
+> Problem there is adding trylock+backoff to achieve MPMC which the 
+> scheduler is designed not to be. Without changing the whole design to 
+> truly be MPMC, making the locking MPMC is just overhead. Do you see a 
+> route to achieve full MPMC? Do you plan to pursue it?
+> 
+>> Alternatively, all the other paths that do entity_lock -> rq_lock could
+>> be tested with trylock-patterns. They might be less impacted.
+>>
+>> In drm_sched_entity_push_job(), for example, only occasionally are both
+>> locks actually needed, when a job is the first job.
+>>
+>>>   but truly have to have an unlocked solution.
+>>
+>> How do you know that?
+> 
+> Please don't cut too much context. I guess you were in a way alluding 
+> again to your trylock proposal.
+> 
+>>> This is effectively replacing one unlocked read (spsc_queue_peek) with a
+>>> different one (READ_ONCE(entity->job_credits)). Something unlocked is
+>>> unavoidable here and I think this is more elegant and simple.
+>>
+>> Code full of ACCESS_ONCE and RCU that is not RCU is most certainly not
+>> elegant.
+>>
+>> This is elegant:
+>>
+>> spin_lock()
+>> list_del()
+>> spin_unlock()
+>>
+>>
+>> With ACCESS_ONCE, manual barriers etc. pp. no one ever knows what's
+>> accessed where with what ordering and why. It would then be better to
+>> have the problem remain centralized in spsc_queue.h
+>>
+>> As you say yourself, this here replaces the half-locked hard to reason
+>> about spsc queue (we don't even know whether that thing is formally
+>> correct) with a half-locked "locked" linked list.
+>>
+>> It's no improvement in any way regarding our shared goal, which is a
+>> consistently locked codebase that finally rids us of the race
+>> conditions which are plagueing this system for >10 years
+> 
+> How it is not an improvement in _any_ way if in your own words we can 
+> remove the hand rolled single kernel user spsc which we don't even know 
+> is formally correct?
+> 
+>> There is really no other way than either redesigning drm_sched so that
+>> the lock inversion disappears altogether, or to address the inversion
+>> with strategies well established in CS.
+>>
+>>>
+>>> And because it is an unlocked read it has to be annotated with
+>>> READ_ONCE(). Which means the write side, even though it is done under
+>>> the lock, is paired up and marked with WRITE_ONCE().
+>>>
+>>> 2. drm_sched_entity_pop_job()
+>>>
+>>> This is not a lock inversion site but needs to call sleepable things
+>>> while considering the head of the job queue (->prepare_job()).
+>>>
+>>> This one is the only remaining reason I used list_add_tail_rcu and
+>>> list_del_rcu, just so from here we can safely touch the first entry
+>>> while elsewhere more are being added.
+>>>
+>>> It is possible to do it, as you suggest, by dropping and re-acquiring
+>>> the lock. Note however that too would need a big fat comment why it is
+>>> safe.
+>>
+>> Sure, one can write code comments. No big deal. The job is not in the
+>> list anymore. The list is lock-protected. No one can race it.
+>>
+>> There's only one worker popping. This must always be that way, the
+>> entire drm_sched design is founded on that principle.
+> 
+> That was my point. :) Same comment applies to both patterns. The rest is 
+> just implementation details. Then what remains is the question of what 
+> is the least bad pattern, is it trylock+back-off & re-locking, or is it 
+> list_add_tail_rcu & remove the need to access the queue in most places 
+> to begin with.
+> 
+> Anyway, it seems to two main points of view you expressed is to either 
+> do it with trylock+backoff or to redesign the whole scheduler to 
+> eliminate entity and run-queue locking need/order. Latter I thought it 
+> was agreed is not feasible and that instead a new scheduler will be 
+> written for new and firmware drivers so they can migrate to it. Equally 
+> as attempts to split the current one into frontend/backend parts was 
+> rejected. So I honestly don't know what is the plan any more.
+> 
+> Regards,
+> 
+> Tvrtko
+> 
+>>
+>>>   At which point, since both cases have a big fat comment explaining
+>>> the same thing apart from the implementation details, I do not see the
+>>> advantage of pointless lock cycling. READ_ONCE and WRITE_ONCE you
+>>> dislike would still remain.
+>>>
+>>> As a side note it would be really good to eliminate the prepare_job
+>>> callback
+>>
+>> Yes, the user should prepare everything needed before even submitting a
+>> job. Maybe we can begin by marking it as deprecated.
+>>
+>>
+>>
+>>
+>> P.
+> 
 
