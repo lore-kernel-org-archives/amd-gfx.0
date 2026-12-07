@@ -2,122 +2,41 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06D17606A31D
-	for <amd-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 17:32:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D285606A33B
+	for <amd-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 17:35:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=l/6tgmtQ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PGVTGY0s
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9C3E310E605;
-	Mon,  7 Dec 2026 17:31:55 +0000 (UTC)
-Received: from BN8PR05CU002.outbound.protection.outlook.com
- (mail-eastus2azon11011007.outbound.protection.outlook.com [52.101.57.7])
- by gabe.freedesktop.org (Postfix) with ESMTPS id AA4A910E1F8
- for <amd-gfx@lists.freedesktop.org>; Mon,  7 Dec 2026 17:31:49 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Are8dJMyCHj0lXyhelsFpyl18QGGbThoG8+moHiAljYTaLHpRTDoGF/91JKnZj5g5X404cY+vUDGVXPSRtr35JzJ3EVqS37SqRHwioHyCdIj0xUaZ7z3BsBDEbg/Mncp3fIAbL+Ws9zDPrs7FptBv312m+1e33psyBUUjS4ZA5zzNxwJbWonG2pYM8iitd9nwaHN9u63CgW4HHUIJocpZcBS+iAx8Y0HKtnkZVIl5qIvl49xG3HdTzbGxrt5TQ1GRdwD9bWhDQq/FsJDZXMbClhe0Bz/dGuou1dQ8vZd9flGmskuJkF0BnXQxGqTplMx/hDxfh3hIqWGK5FnVwtwAA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=gfU9WDfQi30wScYyoLOeqng8BKHUByI3WZj+LwfmRAk=;
- b=dJYriKFXkQTEJ8TWlDrFhNG6Jr5HBYWvsRddR2+w8WPWWGCMVJTln2Rox8gqEW/Wb/tjMb55bJNzQyFYqGZKix1QkAO+3q4wCV8B/Dmx1m5357Hfhv2oF8dqIhkX5HOKYY/SXHL3Mis5/i9iEn8aG7MGJCLN4mHHl6kFrMg3/xcz58Bv1sFLY+E8H4y48/WqC4zoI3Lg8uxjSRF3Ag9mirJwf+k8gslui1dMKzH+PyHA0L/ch0DBMVLkMTG3SacYHY2WYsk5eZ2WSc0gipzOTPkD4RYcS5XNmgc8sWpTLuSMedQ2+whspu8RdiPz56BGufQfCLUWX4FV0zpbcR0qsQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=gfU9WDfQi30wScYyoLOeqng8BKHUByI3WZj+LwfmRAk=;
- b=l/6tgmtQcsWVC+l++IIt9BuIo45tk/KoFtCmdCUNx+L4yA28NCXGnquxbeNYiiBRgCjzf+Xln5zZTFGUVHRNH9yMamScxIWpZvLb2Eqoq8PwSWx4snhyq/LaCG+3phYHOWw+mx2hSPpglzaWRNYtC7CuLom00Eu3POUk631iYCU=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from LV8SPRMB0063.namprd12.prod.outlook.com (2603:10b6:408:242::10)
- by SN7PR12MB8131.namprd12.prod.outlook.com (2603:10b6:806:32d::12)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 17:31:38 +0000
-Received: from LV8SPRMB0063.namprd12.prod.outlook.com
- ([fe80::6cb:fff:7dc4:2fc0]) by LV8SPRMB0063.namprd12.prod.outlook.com
- ([fe80::6cb:fff:7dc4:2fc0%4]) with mapi id 15.21.0688.009; Mon, 7 Dec 2026
- 17:31:35 +0000
-Message-ID: <268a7694-5848-4fa1-a6a3-5ff0a0e2d65f@amd.com>
-Date: Mon, 7 Dec 2026 12:31:33 -0500
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCHv3] drm/amdgpu: reject UALink imports from peers outside
- the vPod
-To: Mukul Joshi <mukul.joshi@amd.com>, amd-gfx@lists.freedesktop.org
-Cc: Harish.Kasiviswanathan@amd.com, philip.yang@amd.com
-References: <20261207165420.1108008-1-mukul.joshi@amd.com>
-Content-Language: en-US
-From: "Kuehling, Felix" <felix.kuehling@amd.com>
-In-Reply-To: <20261207165420.1108008-1-mukul.joshi@amd.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: YT3PR01CA0076.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:84::19) To LV8SPRMB0063.namprd12.prod.outlook.com
- (2603:10b6:408:242::10)
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV8SPRMB0063:EE_|SN7PR12MB8131:EE_
-X-MS-Office365-Filtering-Correlation-Id: 18f7b1e5-5984-4810-9517-08df5487f0ef
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|23010399003|376014|1800799024|11063799006|261009223027099003|261021121427099003|18002099003|22082099003|261102123227099003|56012099006|261022075727099003|261022105027099003|261026121527099003|261026140227099003|261102130727099003|261028144727099003|10067099003;
-X-Microsoft-Antispam-Message-Info: +OxWEdLKVi9ZNPND0xd7Kx2SKDkiv+cH0JKW0hnIoc5NuWFtx7MTFsp87+5hc4Yo8HBj0XTZnPM17nefbrOFkP0Fk0B2GITuAoo9sJoVkz1W1rr9JZACpWKijcR/7pYxazhCj1OecCCZK7HXhiqkCIcYWr/HSwD/L37bu0LbKVz7stRN2FqJPNWBitxXXZP9ADrVU7zZPlgbolnXKYjC7BPPasRn07THJ2MaEeooMMY8ilfaR+8gwtYlGd9aIGG4oIPVBa+aHZWj3nBaibaPka1IMTNjxECnWSsAmYeUPR3K8S1nYpu2iCcF8RGSea1qwdMRKntcid8njvV3jtb8j2O1yLy10gIOFlctz74LmWHafJgUOwrRuDhKthNKQe46Ixu331ooS4LTDfu5UX2AiJi7iZ+s3/xj0LwBiIaoiU1Y3S4gyzBchVUSU/3eTyewN17gEMGXvgTWte/QuHWCdx064Q6UyYTB4Xe5rKf4L88oa9fOY/gvP9unHUN5u3zSgG5p1iMY2fUDIl49VaiectnXkOyRmTevfRj026UQqsLIQVpvzmqw0WzrXh3WqpQpEX14B+Ky4nLfkkerVgEiIs/1uOsLwaXVMUpxMMPgcEdQW5uab1tNgPbyxyFqN5sblYztecuyBv/9kd9wNapaiVAeM2vkf38Cwkj/ldHTmfc=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:LV8SPRMB0063.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(23010399003)(376014)(1800799024)(11063799006)(261009223027099003)(261021121427099003)(18002099003)(22082099003)(261102123227099003)(56012099006)(261022075727099003)(261022105027099003)(261026121527099003)(261026140227099003)(261102130727099003)(261028144727099003)(10067099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?QkRkT0ZYRWdjZDloblRmM1RqcUl0Z2J3MjcrQWtiQjRNZms3YjRCaDNNZ25S?=
- =?utf-8?B?TjVoY2NWaHQ4YkhQTFhYVWlyT0xVbU1GVkU5VVZ3V2pYNzNVTWdDeE0yT2gw?=
- =?utf-8?B?TGN0cHMyZmhrMkhLU0hWTXVWWmcwdlQ2Z3hxRE02aWdWR3piaUFhU0VXV3F1?=
- =?utf-8?B?S2tlQWFNbVBRdzRiMHpxM2NzT2g5R3Jxa0NKbnVIcjBReUFVeGNwNytXVE56?=
- =?utf-8?B?a2JnNkVJck1FS1RHcmZZZGJ6UTQrK0VUSkIrYjV5Ly9DaGNXU2tWS21abUpj?=
- =?utf-8?B?TjJ5Y2psTmxBVGdURFZ6Z09lR0FETml2c0t3bGtsQk5WNmtLNzJSZjRWSTlZ?=
- =?utf-8?B?YUJ0K3Ava1BGcnU4Q1ExcTkwYWQ4eW9vdmVydkhhOVBhR1k0ZURzQzhVaVpU?=
- =?utf-8?B?VUo1bDFsYmFLbG1rWHU1ZEtPMlpwaGZITVJkM3dGckRxejhUVE8zVHJrY0dm?=
- =?utf-8?B?SG0rT1huejlqRDJHYWYraUlheTBKNDArcE51aHNrdllXYUpUNkw4YzRkTVhE?=
- =?utf-8?B?TWRrOUZza3A3Wk02amRFK0lWbVZkRWY1RDc0UVhIZnU0Y3h0bkU5U0dhaitw?=
- =?utf-8?B?TFdwT3VJT1RSdDQ1bjVpQ09zd2tKMU9Fc2RsTUh2aUQxdHZ4ejdENlZ4THlv?=
- =?utf-8?B?aEwvMlVzKzEwa2VCOXpURVcydTEvMzZ3NUZObkRLek1Qb21xVjYyQ2hCM0wz?=
- =?utf-8?B?Qk9QMzNzSjFXTWlUQ0VZYjFFUUVtaWlhTjBkTmhaRUxIekJXUjhkUW9XSkNF?=
- =?utf-8?B?UnBad0RYOUgwdXQ3c2RwdlppTUxVOEFaOHhLWVVXOHZBRmNCcHA3M2pLd1Fs?=
- =?utf-8?B?Zis3WmwwZCt4NGNQWjhiV0JTS04yNHhhR2lYRllnNzVhL041MlNBN3p4eTMy?=
- =?utf-8?B?eitZNlNhdUNZb0dqeXg4dW1DUlREQ2t3TnpqUDI3QkRRd1Zod2FZUkorRVo1?=
- =?utf-8?B?emxqelZqRi9QelY4UG5VWW8rVS9wWGl3ZmFhcmh0UDhmUTR5KzZ5RUM5b0Jk?=
- =?utf-8?B?Mys2QXRib3k4cE12ZFYzb09hMmxreHFqRmtXWTNhWmVqNE1XVjVCVWhVZUNQ?=
- =?utf-8?B?YVJvdjhnTlAwTVhCMlR4ZTFKUzZvdGlkTDViWCsxOXVwM1dTQlp3a2NCMVFZ?=
- =?utf-8?B?aEJZYWVWc2d4TlE0cjlrdElyU3dZZHM5aHpXdDgwR2RPMUV2NVk0YmdIU2c5?=
- =?utf-8?B?WCt5N0d0YTRvc3JybFdCQzVhSkc3WFViS0NjMm9WR2UySFBQdkVuNWMzMmxP?=
- =?utf-8?B?NnlGSUFLR2l6eFJjaStmb0VEcFZFWE9wYjR6VmVpSmtRSHUvTVZRNlJodzRF?=
- =?utf-8?B?Qm1zNnd6eStQREVuSS93YlVoeVh5TkJyYXhwK3Zqd1Z1TFJSMTZnQ05ncnNs?=
- =?utf-8?B?d3NLR2NOU0luYW52WEhkY21oQm5ZaitXUEQxNW43U0ZObCtSc0hLUGF1Ulpt?=
- =?utf-8?B?YjFRR1ZGUGoxK0pQdjZ1WkNMc3ZreGVhbHJMekJaRDlhak5uQ242S3ViUDJ5?=
- =?utf-8?B?Tk1HdHdiYXl0TXp6bDVuTlBWUEdDV3hLOTlwdkVDWkkxUlovMitmTDlkck5j?=
- =?utf-8?B?Q3JES0JOOUtLOWhpSWp2SFUvZTlhOXlzRUxoQzlra2JwdGNFR0pEaTJKYnQz?=
- =?utf-8?B?bElCNGJjZGJpTUZ0NzFFc21Pa2xBZDRVYXV2QVg5bE8xK0tzdjBEb3NlOFJY?=
- =?utf-8?B?eHB5aWdyVXdFRzdMdG9rZWxPNjNnSnR4VWR2L3hicHhYZ2hMOStVczBMV0wy?=
- =?utf-8?B?RElvVXFQM3MrK3BXWHN2U2EwZDI1RW9GOGdTN0dYa1NkbEhmK1FDME9tVDdH?=
- =?utf-8?B?Rnp5YXIxZXcrREEzVmduQ3RSeDVQd05EdUM1Y2t2UUR3ZGJwN084b2kvUWE4?=
- =?utf-8?B?MXIzclJjMTNORFhURzFET29jeGNqYkVCcVB1b3dOaXdIWWo2MWw2cncvdjdB?=
- =?utf-8?B?aTduU3BTK0pIbkhZN3dUY1NadWFMRzM3aFRmY3R1aUMyYmdicFJLdFdOL1J3?=
- =?utf-8?B?RHBuSW42cmsyYlV0NC9vL0VIeFd2MFp6cU5CbzBwelpEazFnN3RKajJQcU1y?=
- =?utf-8?B?S09ycUdQcWJuT1h0R2N1QTdqY1MwVU96NXVqemJrWjA2RTRyL28xVXNJZmFD?=
- =?utf-8?B?YWZEQ2NSRHF5cU1KWWFHNDc5dXJwTjE0NXV2aXhXQ3BKNmhqVHBmdXc0ZTU0?=
- =?utf-8?B?b2VjTlRQVDZkUklYRGROZlFqdFQ2SU9iNDJyd3lrUlU1eHVWUHZ4eHRKMFN4?=
- =?utf-8?B?N1hNaVhiMmlUWk03QUFQVnZKOG5FQWwrN1RzS05NWUZMMHZIQUNTMFplV2NI?=
- =?utf-8?Q?WRYz/gam2w5DJSadWt?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 18f7b1e5-5984-4810-9517-08df5487f0ef
-X-MS-Exchange-CrossTenant-AuthSource: LV8SPRMB0063.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 17:31:35.1267 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: AnrgbZN1AKBpIWUAuyixQd/IYiBjjNp0/sL5iXr4Eak60kxVlYeUwPFBMOKIG8dP13WLossbxreWHQ6vfB1tmg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB8131
+	by gabe.freedesktop.org (Postfix) with ESMTP id DAE1610F1A4;
+	Mon,  7 Dec 2026 17:34:55 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CA51410F1A4
+ for <amd-gfx@lists.freedesktop.org>; Mon,  7 Dec 2026 17:34:49 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 99873403C2;
+ Mon,  7 Dec 2026 17:34:49 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 62FA51F0093B;
+ Mon,  7 Dec 2026 17:34:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796664889;
+ bh=YOgpko/W0Ey8xQXuVE8bk8Kdm+OS/jQ5aW0Cnl5W+oA=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=PGVTGY0sk7DwuPEhyKkY7nBXqakQOG/QVztaT9exnHbhy0R0fY8VTkw0ALxSvt8I1
+ ipgXKEZ+3WpipTKm0p9ONYdqj7lmQhSF/4Qugkxocf9uTrrOPfBMqEiP5wjNqNfC7r
+ kavGeHM0iw/KUW74C09KhaI2WmIkNUwB8N5FRs6+uVf8OiYKXHA03USU3A7gE27CmV
+ G+mGoKGgf6/907G2qNM/OEUNY6/JlbT2DNwBzGL6HeoSsTg2VY9LfRvkoHECckB7Kv
+ 7iKGrN06Q88tjrb97hxQEX9ElrISX5dFozDGy3WHx1psYVpScczMGl5xIdnqlYiXzG
+ eooqcr1kHZhuQ==
+Message-ID: <sashiko-outbox-254618@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] drm/amdgpu: Fix stale page-table entries when VM is not
+ ready
+To: "Gang Ba" <gang.ba@amd.com>, amd-gfx@lists.freedesktop.org
+In-Reply-To: <20261207160813.26170-1-gang.ba@amd.com>
+References: <20261207160813.26170-1-gang.ba@amd.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 17:34:48 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -127,98 +46,327 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-On 2026-12-07 11:53, Mukul Joshi wrote:
-> remote->peer[] is only set up for active vPod members, but the import
-> ioctl only range-checks the exporter's accelerator id. An unused id
-> makes connection setup run on a zeroed peer: an uninitialized mutex
-> and scheduler entity, and GPU address 0.
->
-> Reject such ids in the import ioctl.
->
-> Fixes: 8c583a03f24c ("drm/amdgpu: Implement UALink handle import ioctl")
-> Fixes: aa574f2570d6 ("drm/amdgpu: Resync UALink ring wptr after reboot")
-> Signed-off-by: Mukul Joshi <mukul.joshi@amd.com>
-> ---
-> v1->v2:
-> - Add the Fixes tag.
-> v2-v3:
-> - Drop redundant checks.
->
->   drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c | 21 +++++++++++++++++++++
->   1 file changed, 21 insertions(+)
->
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c
-> index 942292c40dce..f3fad3fd4714 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c
-> @@ -58,6 +58,8 @@ static void amdgpu_ualink_reset_peer_rings(struct amdgpu_device *adev,
->   					   u32 remote_accel_id);
->   static int amdgpu_ualink_ring_resync_ptrs(struct amdgpu_device *adev,
->   					  u32 remote_accel_id);
-> +static bool amdgpu_ualink_peer_is_set_up(struct amdgpu_device *adev,
-> +					 u32 accel_id);
+Thank you for your contribution! Sashiko AI review found 10 potential
+issues to consider:
+- [Critical] drm/amdkfd: -EBUSY in unmap_bo_from_gpuvm() breaks SIGKILL
+  teardown
+- [Critical] drm/amdgpu: deadlock calling amdgpu_vm_clear_freed() on
+  stopped VM entities
+- [High] drm/amdkfd: unmap_bo_from_gpuvm() unmaps VM before
+  amdgpu_vm_ready() check
+- [High] drm/amdkfd: restore_process_bos() discards
+  amdgpu_vm_clear_freed() fence
+- [High] drm/amdgpu: userq restore skips waiting on vm->last_tlb_inv
+  after clear_freed
+- [High] drm/amdkfd: amdgpu_vm_clear_freed() runs after PTE writes in
+  KFD restore
+- [High] drm/amdgpu: amdgpu_vm_clear_freed() runs after BO updates in
+  userq restore
+- [High] drm/amdgpu: missing vm->last_tlb_inv wait before userq restore
+- [High] drm/amdgpu: deadlock when userq restore clears freed PTEs on
+  stopped VM
+- [Low] drm/amdkfd: missing Fixes trailer for unmap_bo_from_gpuvm() fix
+--
 
-I'm not sure I like the name. But see my comment below, maybe you don't 
-need this function at all.
+commit e907d858b40d22d359d189017b087fe24e4bbec0
+Author: Gang Ba <gang.ba@amd.com>
 
+> drm/amdgpu: Fix stale page-table entries when VM is not ready
+>
+> When amdgpu_vm_ready() returns false, unmap and free operations skip
+> clearing page-table entries. This allows queues to access freed memory
+> through stale PTEs if a process is killed while another process shares
+> the VM and keeps compute queues running.
+>
+> Fix by:
+> - Returning -EBUSY in unmap_bo_from_gpuvm() when VM not ready instead
+>   of silently succeeding without clearing PTEs
+> - Adding amdgpu_vm_clear_freed() before amdgpu_vm_handle_moved() in
+>   restore paths to clear stale mappings before queues resume
+> - Moving eviction fence detach after amdgpu_vm_ready() check to keep
+>   queues stopped until PTEs are cleared
+>
+> Assisted-by: Claude:Sonnet-4-5
+> Signed-off-by: Gang Ba <gang.ba@amd.com>
 
->   
->   #define STRIP_NPA(addr)						\
->   	(((u64)(addr) & ~AMDGPU_UALINK_NPA_ADDR_GPUID_MASK))
-> @@ -3899,6 +3901,13 @@ int amdgpu_ualink_import_handle(struct drm_device *dev,
->   		return amdgpu_ualink_local_import(adev, remote_acc_id,
->   						  &handle, fd_out);
->   
-> +	if (!amdgpu_ualink_peer_is_set_up(adev, remote_acc_id)) {
-> +		dev_dbg(adev->dev,
-> +			"IMPORT: remote AccId:%u is not in the vPod\n",
-> +			remote_acc_id);
-> +		return -EINVAL;
-> +	}
+[Severity: Low]
+This modifies the !amdgpu_vm_ready(vm) early return in
+unmap_bo_from_gpuvm() to fix a bug.  Should it include:
+
+  Fixes: 10c382ec6c6d ("drm/amdkfd: Don't clear PT after process killed")
+
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c b/drivers/g=
+pu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c
+> index b5e9647911827..c2496140efa77 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c
+> @@ -1294,9 +1294,12 @@ static int unmap_bo_from_gpuvm(struct kgd_mem *mem,
+> =20
+>  	(void)amdgpu_vm_bo_unmap(adev, bo_va, entry->va);
+> =20
+> -	/* VM entity stopped if process killed, don't clear freed pt bo */
+> +	/*
+> +	 * Fail if VM is not ready - queues may still be running and could
+> +	 * access the freed memory through stale page-table entries.
+> +	 */
+>  	if (!amdgpu_vm_ready(vm))
+> -		return 0;
+> +		return -EBUSY;
+> =20
+>  	(void)amdgpu_vm_clear_freed(adev, vm, &bo_va->last_pt_update);
+
+[Severity: Critical]
+Can returning -EBUSY here leak all mapped KFD BOs and cause a
+use-after-free when a KFD process is killed with SIGKILL?
+
+On SIGKILL, exit_files() -> amdgpu_flush() stops the VM scheduler
+entities so amdgpu_vm_ready(vm) returns false.  During asynchronous
+teardown, kfd_process_device_free_bos() calls
+amdgpu_amdkfd_gpuvm_unmap_memory_from_gpu(), ignores its -EBUSY return
+(which skipped clearing entry->is_mapped and decrementing
+mem->mapped_to_gpu_memory), and then calls
+amdgpu_amdkfd_gpuvm_free_memory_of_gpu().
+
+Because mapped_to_gpu_memory is still non-zero,
+amdgpu_amdkfd_gpuvm_free_memory_of_gpu() returns -EBUSY without
+detaching bo_va or unlinking mem from process_info, and
+kfd_process_device_free_bos() removes the IDR handle anyway.  When
+kfd_process_destroy_pdds() later drops pdd->drm_file,
+amdgpu_amdkfd_gpuvm_destroy_cb() hits WARN_ON on the non-empty lists and
+frees process_info, and amdgpu_driver_postclose_kms() frees fpriv
+(including struct amdgpu_vm).  Any later TTM move or eviction of a leaked
+BO then dereferences the freed bo_base->vm in amdgpu_vm_bo_move(),
+causing a use-after-free write.
+
+[Severity: High]
+Doesn't calling amdgpu_vm_bo_unmap() before checking amdgpu_vm_ready(vm)
+leave KFD attachment tracking out of sync with the VM when -EBUSY is
+returned?
+
+amdgpu_vm_bo_unmap() removes the mapping from vm->va and bo_va->valids
+and queues it on vm->freed.  Returning -EBUSY afterward causes
+amdgpu_amdkfd_gpuvm_unmap_memory_from_gpu() to abort before clearing
+entry->is_mapped or decrementing mem->mapped_to_gpu_memory, leaving KFD
+tracking the attachment as mapped while the VA is already gone from
+vm->va and open for reuse.  Checking amdgpu_vm_ready(vm) before
+amdgpu_vm_bo_unmap() avoids mutating VM state on error.
+
+> @@ -3100,6 +3103,15 @@ int amdgpu_amdkfd_gpuvm_restore_process_bos(void *=
+info, struct dma_fence __rcu *
+>  			goto validate_map_fail;
+>  		}
+> =20
+> +		/* Clear any pending freed mappings before restoring */
+> +		ret =3D amdgpu_vm_clear_freed(adev, peer_vm, NULL);
+> +		if (ret) {
+> +			dev_dbg(adev->dev,
+> +				"Memory eviction: clear freed failed, pid %8d. Try again.\n",
+> +				pid_nr(process_info->pid));
+> +			goto validate_map_fail;
+> +		}
 > +
->   	xa_lock(&adev->ualink.imp_xa);
->   	imp_xa_node = xa_load(&adev->ualink.imp_xa, handle.handle_lo);
->   
-> @@ -4506,6 +4515,18 @@ static inline enum amdgpu_ualink_addr_mode ualink_addr_mode(struct amdgpu_device
->   	return adev->ualink.info->vpod.addr_mode;
->   }
->   
-> +/*
-> + * remote->peer[] (lock, scheduler entity, ring addresses and sizes) is only
-> + * set up for members of the activation-time snapshot.
-> + */
-> +static bool amdgpu_ualink_peer_is_set_up(struct amdgpu_device *adev,
-> +					 u32 accel_id)
-> +{
-> +	struct amdgpu_ualink_remote *remote = to_remote(adev);
+>  		ret =3D amdgpu_vm_handle_moved(adev, peer_vm, drm_exec_ticket(&exec));
+
+[Severity: High]
+Passing NULL for the fence argument drops the SDMA PTE-clearing fence;
+can KFD resume queues before the clear and TLB invalidation finish?
+
+amdgpu_vm_sdma_commit() and amdgpu_vm_tlb_flush() attach the SDMA clear
+fence and peer_vm->last_tlb_inv to peer_vm->root.bo->tbo.base.resv with
+DMA_RESV_USAGE_BOOKKEEP.  process_sync_pds_resv() calls
+amdgpu_sync_resv(), which only iterates up to DMA_RESV_USAGE_READ and
+skips bookkeeping fences, while process_update_pds() returns early when
+peer_vm->kernel.needs_update is empty.
+
+As a result, amdgpu_sync_wait(&sync_obj, false) can return before the
+PTE clear or TLB flush completes, allowing resumed queues to access
+freed pages through stale PTEs or TLBs.  Capturing the fence from
+amdgpu_vm_clear_freed() and syncing both it and peer_vm->last_tlb_inv
+into sync_obj would prevent queues from resuming early.
+
+[Severity: High]
+Can calling amdgpu_vm_clear_freed() here overwrite freshly programmed
+PTEs for KFD BOs and PRT mappings at reused virtual addresses?
+
+Earlier in amdgpu_amdkfd_gpuvm_restore_process_bos(), update_gpuvm_pte()
+writes valid PTEs for all mapped KFD BOs and
+amdgpu_vm_bo_update(adev, fpriv->prt_va, false) updates PRT PTEs.
+Because mappings on peer_vm->freed were already removed from vm->va, a
+new KFD BO or PRT mapping can legally reuse the same VA range, and
+running amdgpu_vm_clear_freed() afterward zeroes those new PTEs, causing
+GPU page faults when queues resume.  Calling amdgpu_vm_clear_freed()
+before update_gpuvm_pte() and amdgpu_vm_bo_update() avoids clobbering
+reused VAs.
+
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c b/drivers/gpu/drm/am=
+d/amdgpu/amdgpu_gem.c
+> index 65b88e6008e46..6d6cee7e89404 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c
+> @@ -356,8 +356,6 @@ static void amdgpu_gem_object_close(struct drm_gem_ob=
+ject *obj,
+>  	if (bo_va && --bo_va->ref_count)
+>  		goto out_unlock;
+> =20
+> -	if (!amdgpu_vm_is_bo_always_valid(vm, bo))
+> -		amdgpu_evf_mgr_detach_fence(&fpriv->evf_mgr, bo);
+>  	if (!bo_va)
+>  		goto out_unlock;
+> =20
+> @@ -366,6 +364,14 @@ static void amdgpu_gem_object_close(struct drm_gem_o=
+bject *obj,
+>  	if (!amdgpu_vm_ready(vm))
+>  		goto out_unlock;
+> =20
+> +	/*
+> +	 * Only detach the eviction fence after we know the VM is ready
+> +	 * and we can clear the page-table entries. Otherwise queues may
+> +	 * still access the freed memory through stale entries.
+> +	 */
+> +	if (!amdgpu_vm_is_bo_always_valid(vm, bo))
+> +		amdgpu_evf_mgr_detach_fence(&fpriv->evf_mgr, bo);
 > +
-> +	return remote && test_bit(accel_id, remote->active_accel_bits);
+>  	r =3D amdgpu_vm_clear_freed(adev, vm, &fence);
 
-Do we need a range-check for the accel_id? It's 10 bit in the UALink 
-handle, 0-1023. But remote->active_accel_bits is only 256 bits wide. 
-This is checked in amdgpu_ualink_import_handle. But it would be safer to 
-make it self-contained.
+[Severity: High]
+Can skipping amdgpu_evf_mgr_detach_fence() when !amdgpu_vm_ready(vm)
+drive resume_work into a permanent ABBA deadlock on a shared DRM fd?
 
-Another idea is to put the checks in amdgpu_ualink_setup_connection. 
-That way it would catch potentially bad accelerator IDs in other 
-situations as well, like a remote driver sending a message to a peer 
-that it shouldn't.
+When two processes share a DRM file and one receives SIGKILL,
+amdgpu_flush() sets vm->delayed.stopped =3D true without setting an entity
+error, while the surviving process keeps the fd open.  When the
+surviving process closes a non-always-valid BO, amdgpu_gem_object_close()
+moves its mappings to vm->freed and now leaves the unsignaled eviction
+fence attached; ttm_bo_release() then flushes that fence and schedules
+uq_mgr->resume_work:
 
-Regards,
-   Felix
+resume_work                       Process B (exit)
+-----------                       ----------------
+amdgpu_userq_vm_validate_and_restore_queue()
+  amdgpu_vm_clear_freed()
+    drm_sched_rq_add_entity()
+      (stopped -> unscheduled)
+  dma_fence_wait(vm->last_update)
+    <-- blocks forever            amdgpu_drm_release()
+                                    amdgpu_userq_mgr_cancel_resume()
+                                      cancel_delayed_work_sync(...)
+                                        <-- blocks before amdgpu_vm_fini()
 
+ *** DEADLOCK ***
 
-> +}
+Because amdgpu_vm_fini_entities() in amdgpu_vm_fini() is the only path
+that would kill the stranded job and signal vm->last_update, resume_work
+holds all drm_exec BO locks indefinitely while amdgpu_drm_release()
+blocks waiting for resume_work.
+
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c b/drivers/gpu/drm/=
+amd/amdgpu/amdgpu_userq.c
+> index ed6f3b67e8720..d5ad531d1d0b1 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
+> @@ -1130,6 +1130,11 @@ amdgpu_userq_vm_validate_and_restore_queue(struct =
+amdgpu_userq_mgr *uq_mgr)
+>  		invalidated =3D false;
+>  	}
+> =20
+> +	/* Clear any pending freed mappings before restoring queues */
+> +	ret =3D amdgpu_vm_clear_freed(adev, vm, &vm->last_update);
+> +	if (ret)
+> +		goto unlock_all;
 > +
->   /*
->    * address mode and NPA address for ring wptr, rptr, wb status, wb data
->    *
+>  	ret =3D amdgpu_vm_handle_moved(adev, vm, NULL);
+>  	if (ret)
+>  		goto unlock_all;
+
+[Severity: Critical]
+Can calling amdgpu_vm_clear_freed() without checking amdgpu_vm_ready()
+deadlock both userq and KFD restore paths when a VM entity is stopped?
+
+If a process sharing a VM is killed with SIGKILL while vm->delayed has
+no pending jobs, drm_sched_entity_kill() sets vm->delayed.stopped =3D true
+while drm_sched_entity_error(&vm->delayed) remains 0, so
+amdgpu_vm_validate() does not recreate the entity.  Calling
+amdgpu_vm_clear_freed() on an SDMA-updated VM then pushes a job onto the
+stopped entity; drm_sched_rq_add_entity() refuses to schedule it, so its
+fence never signals until amdgpu_vm_fini_entities(), yet
+amdgpu_vm_clear_freed() deletes the mapping from vm->freed and returns 0
+without clearing hardware PTEs.
+
+In amdgpu_userq_vm_validate_and_restore_queue(),
+dma_fence_wait(vm->last_update, false) blocks forever while
+amdgpu_drm_release() waits on resume_work before amdgpu_vm_fini().  In
+amdgpu_amdkfd_gpuvm_restore_process_bos(), amdgpu_sync_wait(&sync_obj,
+false) blocks forever holding process_info->lock and drm_exec locks:
+
+KFD restore_work                  Process teardown
+----------------                  ----------------
+lock(&process_info->lock)
+amdgpu_vm_clear_freed()
+  (stopped -> unscheduled)
+amdgpu_sync_wait(&sync_obj)
+  <-- blocks forever              amdgpu_vm_fini()
+                                    amdgpu_amdkfd_gpuvm_destroy_cb()
+                                      lock(&process_info->lock)
+                                        <-- blocks before
+                                            amdgpu_vm_fini_entities()
+
+ *** DEADLOCK ***
+
+Even without process_info->lock contention, amdgpu_vm_fini() waits
+uninterruptibly on vm->last_seq_flush before calling
+amdgpu_vm_fini_entities().
+
+[Severity: High]
+Does calling amdgpu_vm_clear_freed() after amdgpu_userq_bo_validate()
+clobber newly written PTEs for individual BOs that reused a freed VA?
+
+Inside the drm_exec_until_all_locked loop above,
+amdgpu_userq_bo_validate() calls amdgpu_vm_bo_update(adev, bo_va, false)
+for entries on vm->individual.needs_update and moves them onto
+vm->individual.idle.  Because mappings on vm->freed were already removed
+from vm->va, an individual BO can reuse that VA range; calling
+amdgpu_vm_clear_freed() afterward zeroes its new PTEs, and
+amdgpu_vm_handle_moved() will not rewrite them because the bo_va is
+already on the idle list.
+
+[Severity: High]
+After amdgpu_vm_clear_freed() schedules a PASID TLB invalidation,
+shouldn't amdgpu_userq_vm_validate_and_restore_queue() wait on
+vm->last_tlb_inv before resuming userqueues?
+
+When userqueues are enabled, vm->need_tlb_fence is true, so
+amdgpu_vm_clear_freed() -> amdgpu_vm_tlb_flush() schedules asynchronous
+amdgpu_tlb_fence_work() tracked by vm->last_tlb_inv.  Later in
+amdgpu_userq_vm_validate_and_restore_queue(), the function waits only on
+fpriv->prt_va->last_pt_update and vm->last_update (which tracks only the
+PTE write), then calls amdgpu_userq_restore_all() -> mes_userq_map()
+without flushing TLBs, allowing resumed userqueues to hit stale TLB
+entries.
+
+[Severity: High]
+Does omitting dma_fence_wait(vm->last_tlb_inv, false) before
+amdgpu_evf_mgr_rearm() and amdgpu_userq_restore_all() leave a race
+against system_wq?
+
+amdgpu_vm_tlb_fence_create() runs amdgpu_gmc_flush_gpu_tlb_pasid()
+asynchronously on system_wq after the SDMA PTE-write fence signals.
+Unlike amdgpu_gem_va_update_vm() and amdgpu_gem_object_close(),
+amdgpu_userq_vm_validate_and_restore_queue() never waits on
+vm->last_tlb_inv, so physical VRAM or GTT pages freed when the eviction
+fence signaled can still be reached via cached TLB entries if
+amdgpu_userq_restore_all() remaps the queue before
+amdgpu_tlb_fence_work() finishes.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207160813.2617=
+0-1-gang.ba@amd.com?part=3D1
