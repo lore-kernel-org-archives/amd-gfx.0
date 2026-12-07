@@ -2,62 +2,62 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8000606A698
-	for <amd-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 21:47:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 601A1606A32D
+	for <amd-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 21:47:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EgzvN+iv
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SQsnakV4
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6650610F6BF;
-	Mon,  7 Dec 2026 21:47:16 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B2F7A10F6BF
- for <amd-gfx@lists.freedesktop.org>; Mon,  7 Dec 2026 21:47:09 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 017C710F6CF;
+	Mon,  7 Dec 2026 21:47:24 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id AA0CE10F6CC
+ for <amd-gfx@lists.freedesktop.org>; Mon,  7 Dec 2026 21:47:17 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 9C6CC43B1D;
- Mon,  7 Dec 2026 21:47:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2D8C1F00A04;
- Mon,  7 Dec 2026 21:47:08 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 2E94762056;
+ Mon,  7 Dec 2026 21:47:17 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B79D1F00A11;
+ Mon,  7 Dec 2026 21:47:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796680029;
- bh=XKfdvnwSGo2JP5K6cDzGMmy4rcmpkWB5XEQ3CccJXHw=;
+ s=k20260515; t=1796680036;
+ bh=VH+/WYCrB853QNYCoqYxBIleGITD8fJ9CJrVI4xRfcM=;
  h=Date:From:To:Cc:In-Reply-To:References:Subject;
- b=EgzvN+ivUReXuLW+WU/rRvAxwqE9lkn7wT+pbWMkXm1KTgTIOlqafnQ5Jze6PLjkY
- RYP8PJx/ojz4WI7y93cHm7sfv4I1x3Vmcxk4x7eNT97hu+BZFAH/9ZNuLeN8kexv1D
- Y5m+as+8st4KSP/HMwOz7AD6KSmmP/rxYDrd06cBtQKQU890akWL0XdOTQew59YPP9
- 3VbDXmvQNPgVU2zyLxWuddrgu4bcTkkRjn21wpPlMkzUeCbWKu4NHnxeUAQ656C/NY
- 9QQFGzUqBcfQv4QGrbmwgYlTdy68e2RlDYhq81e2Q8WAEnBC1LszlyPpR4tWvS/ETu
- 4Mc/YyqngxAOA==
+ b=SQsnakV4sFKNS9OOOhnGVLUxGk5YZlh3ZCf2KfYDIpReG0YFyniO1wve0msvBcYmZ
+ 5VZzmFUInWqPsaPAJRaoRGXKmJCXxU4ruHe7ZocW/vzv7mF68ExEIZ7yxt9UkHHHtK
+ 0ykLrxL6xSdIIE+HunUoZ8wnwIus3r6CaFbALsA5QcM4Kg2GVtvYbByKwShZ5dfZd+
+ KSQhf9XwiGKUhHm1YJc6QPgj68s3A50sLwzWZWzrbw2csMkuly6rTwf1mwDA90iE6O
+ TCtBfEcdOdEglB+Ggw0zuta9Q3fZzk6ksU0PPC9L1p5236gki+/ZfpJAPAksMhpmnE
+ aFdrOLGKVo2Qw==
 Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
- by mailfauth.stl.internal (Postfix) with ESMTP id 68D04780043;
- Mon,  7 Dec 2026 16:47:08 -0500 (EST)
+ by mailfauth.stl.internal (Postfix) with ESMTP id A4033780043;
+ Mon,  7 Dec 2026 16:47:15 -0500 (EST)
 Received: from stl-imap-13 ([10.204.2.104])
- by stl-compute-04.internal (MEProxy); Mon, 07 Dec 2026 16:47:08 -0500
-X-ME-Sender: <xms:XCkXa5PNGZNr8OPS6ABXym6L0Gea87LgssRItwf_4-Zgh5sVSsemzA>
- <xme:XCkXa2xtwanF5C5gHHlAdJZ2u7qBEPY_Myx2Qit9KqONygTxq40wbsnWTWAd5PJ1W
- Tq8tbeGI4XU19XGOU_JV5y8fWCUs8BX9s4iwCDZ3pRHGzgmf4b0NOU>
-X-ME-Proxy-Cause: dmFkZTGgIY9nDAcDRexlE0RPwe0OnOMwrdtsXrDmQcdgO/kEzOOIUfkk1iOZW13/ly/7gP
- +gRMlpnkRglTnBzz7wBnHc6M7FBYCZNaz++ritpB8AYCOCAu9XOY0SOSwvN0CQX7V/iS+s
- Uj5QdevZEzawtX2Dw6M+igp+xJRYZA/L0m++i+CFC0KgHvxCNtsTzTV62HpMBHOimopcY6
- ujZLebKlJGXzXAhVbsJluy+N5EAVNjQ0qVk+T6VNLZbb2QGEMDYms0JzsYppT7u345krDh
- PNaicNrmoeNI14Hq4KwjjGXTXxHk9RZroVufzLPBWqKIMmeZBqm6YgZliQugYQA1o8YGJM
- UHWC8eITx5EOWd3dnMGVnhm7DPsxDs30xEfaoEjl9oeJcBObGYxgcUT38ZGFDxnQ8UuUm2
- asJ7cLuU6Cn6Kfl8SrYAUMqIUiV1onHolJPrVbpvkBYvWWU9TzPcducV+5ErrvXoe5Km/C
- FhxzbL1mDSoWfLueKYitOvlhDPWlQJ2SkUF0DR9gHyMFO95v1yM0nZXHAZ0L/DEMUe2UJQ
- pvsBFF2XRTOw5HSkipPdOPe/IfbQjR88/LkLtDUOH7lD0BtZxoRI+mYl3UJ6t8YvbfBagv
- aucWH6gdktWw1bA1cEV0HdwOc3IoaOXqdYzOzIGoj7cSRsaFMCCnKp/uTR+Q
-X-ME-Proxy: <xmx:XCkXa_aniemxz9hgS0ofeNpP5FA0XfGRXot4_QUQmou25V-tMpiNBw>
- <xmx:XCkXa_KQvogLmieVIVnRRii9ELXeUVZsAWL5RNL2ZrfytnK_qNLSCQ>
- <xmx:XCkXa61SOhgs228hhqnoPvnTDc9uZHeFJk_CPSR3dYcD1cFB6b9khg>
- <xmx:XCkXa9g3Nzq4v3TYyajCsnMvNNn-5zTj_7XTdZvJaUvX8omJdBw1Rw>
- <xmx:XCkXa5wZoQsVnrOCp3dccfbFX9NsE25CXdEMYKQXSorZe5FT_1hCt_Aj>
+ by stl-compute-04.internal (MEProxy); Mon, 07 Dec 2026 16:47:15 -0500
+X-ME-Sender: <xms:YykXa7RQH6U1QpKlKbBVDUtXbMy4LcEHCR9IweKbY-p4zjENtJ3byA>
+ <xme:YykXa3noVcqUwAoQGt_LZj0KFxqkSSNaCxghYr6tHuonJzWl4LJAbIDo0XhmiFF1Q
+ IwdnuBa0ARSYrho78NTHBjG0Tm-GB1wUvF5MBqg3ilHayPfoA-2u0o>
+X-ME-Proxy-Cause: dmFkZTEpnKPBEjegt+j4+JNPnoIfxqV0hcmq/JO/nQv2Tgt8WO26Ku4JWaY5+plYjow71X
+ cVjyQVJtcB6WJZm2ecKbPrMh9YIISFdhJ4kyuMmgtvzNT5DL6gV8fHol6IXu2esdqlvYXZ
+ z1Pw87jHr7xWT63yTKxDFlHJ1xyqQN+Yvorq/XNQFN5hzAoEn2QlCNMrWpnFbf/6GI4+fy
+ NYp7CtPoGwOnIyhZdKSQArKejaJ/UncSJGVcyRVtxa5YCZP07+ACK8YDuGXeY1PgBw8mw7
+ 6Uhfyy4M3zvZmLah7Z8v+8ahAH80gYiqK70V5n56ibRWWiloPUQa193B9Mc6L3wxOFcSQU
+ XKflvmbotYZkaFNGgiGGOCPS+6N1FUqs27DFWej0X7/9GMKWoJSHs1ZA4J+H5JGpj9DzG0
+ LfXxh2HtrSyIKZKZaqCk7bd/CWW7CDc7NMVFoDSN3o6wBZEJnr3OtqvEIk7wgHJB2+Zxs4
+ Mvq3Yzb+i3ipiENgmIr0zb9Bc2d1/MxhPkYtSrmlksr4AGtFvYaLGBpz5QBCrb3zfXF1Qw
+ TXoYJeGrPPsWaZuD+puUEUIrFTQn3bmm+nk47wwZo8a8s7yYz2fu5DezKOPxpifIHATq84
+ Q/XQqXBF7dqxS3jrcfLtE02TPJrGHTeTtk11F0kUE+7KzHSvsaNgcPFfjYzA
+X-ME-Proxy: <xmx:YykXa_8KhRsTe5BPRk1ORo6mMOmqUZy1j_8hwQ0vmnNb_fnbdVwYIw>
+ <xmx:YykXazb4X7JEseopB94bunrnmuhKBUbSFmToreN9Az5DgCNGslZz_A>
+ <xmx:YykXay3JQxcdeyzt-tXEmr6aMhbE4QeCxkpshCaKVIVOzRLhT24N1g>
+ <xmx:YykXa81Y6SRlvzmsT2PItVM5gWoyUZXADGhnSdJmtU7-X8jHCpGg_g>
+ <xmx:YykXa_5sMldUU-iFiOUcK3Ye_ckV5eAwVhYAv9qDQf2ZXO1BZeCBS3eU>
 Feedback-ID: iccae4b50:Fastmail
 Received: by mailuser.stl.internal (Postfix, from userid 501)
- id 37B06F60088; Mon,  7 Dec 2026 16:47:08 -0500 (EST)
+ id 73D9FF6008B; Mon,  7 Dec 2026 16:47:15 -0500 (EST)
 X-Mailer: MessagingEngine.com Webmail Interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-ThreadId: AIz4UmlSrrao
-Date: Mon, 07 Dec 2026 16:46:47 -0500
+Date: Mon, 07 Dec 2026 16:46:55 -0500
 From: "Chris Mason" <mason@kernel.org>
 To: brauner@kernel.org, oleg@redhat.com, ast@kernel.org, daniel@iogearbox.net, 
  andrii@kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
@@ -69,10 +69,10 @@ Cc: "Felix Kuehling" <Felix.Kuehling@amd.com>, amd-gfx@lists.freedesktop.org,
  ihor.solodrai@linux.dev, jason.wessel@windriver.com, danielt@kernel.org,
  dianders@chromium.org, kgdb-bugreport@lists.sourceforge.net,
  sched-ext@lists.linux.dev, linux-mm@kvack.org, mason@kernel.org
-Message-Id: <20261207195925.14861-8-mason@kernel.org>
+Message-Id: <20261207195925.14861-3-mason@kernel.org>
 In-Reply-To: <20261207195925.14861-1-mason@kernel.org>
 References: <20261207195925.14861-1-mason@kernel.org>
-Subject: [PATCH v3 7/7] selftests/bpf: test untrusted task pointers
+Subject: [PATCH v3 2/7] fork: make init_task the parent of idle tasks
 Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 X-BeenThere: amd-gfx@lists.freedesktop.org
@@ -92,143 +92,33 @@ X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Check that the verifier rejects programs that pass a task's real_parent,
-parent or group_leader to a helper or kfunc. Also check that programs
-can look these tasks up with bpf_task_from_pid_rcu() instead.
+The parent of an idle task can be a stale pointer.
 
+PID 1's first thread forks the idle tasks and becomes their real_parent.
+If another thread of PID 1 calls exec, the first one exits and is freed.
+The idle tasks don't get a new parent then, because they aren't on its
+list of children. So sched_show_task() or a BPF program can read a freed
+task_struct.
+
+The fix used here is to make init_task the real_parent of idle tasks.
+
+Fixes: b637a328bd4f ("rcu: Print remote CPU's stacks in stall warnings")
 Signed-off-by: Chris Mason <mason@kernel.org>
 ---
- .../selftests/bpf/prog_tests/task_kfunc.c     |  1 +
- .../selftests/bpf/progs/task_kfunc_failure.c  | 49 +++++++++++++++++++
- .../selftests/bpf/progs/task_kfunc_success.c  | 22 +++++++++
- .../bpf/progs/verifier_kfunc_prog_types.c     | 12 +++++
- 4 files changed, 84 insertions(+)
+ kernel/fork.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/task_kfunc.c b/tools/testing/selftests/bpf/prog_tests/task_kfunc.c
-index b75fac0207530..9dd4985e1bc86 100644
---- a/tools/testing/selftests/bpf/prog_tests/task_kfunc.c
-+++ b/tools/testing/selftests/bpf/prog_tests/task_kfunc.c
-@@ -176,6 +176,7 @@ static const char * const success_tests[] = {
- 	"test_task_from_pid_current",
- 	"test_task_from_pid_invalid",
- 	"test_task_from_pid_rcu",
-+	"test_task_from_pid_rcu_ancestors",
- 	"task_kfunc_acquire_after_spin_unlock_non_sleepable",
- 	"task_kfunc_acquire_after_spin_unlock_explicit_rcu",
- 	"task_kfunc_acquire_after_spin_unlock_preempt_disabled",
-diff --git a/tools/testing/selftests/bpf/progs/task_kfunc_failure.c b/tools/testing/selftests/bpf/progs/task_kfunc_failure.c
-index 12c8ac6099cae..a825500e00a4c 100644
---- a/tools/testing/selftests/bpf/progs/task_kfunc_failure.c
-+++ b/tools/testing/selftests/bpf/progs/task_kfunc_failure.c
-@@ -316,6 +316,55 @@ int BPF_PROG(task_kfunc_from_lsm_task_free, struct task_struct *task)
- 	return 0;
- }
+diff --git a/kernel/fork.c b/kernel/fork.c
+index 000afd2450fd2..da45d00472ab7 100644
+--- a/kernel/fork.c
++++ b/kernel/fork.c
+@@ -2709,6 +2709,8 @@ struct task_struct * __init fork_idle(int cpu)
+ 	task = copy_process(&init_struct_pid, 0, cpu_to_node(cpu), &args);
+ 	if (!IS_ERR(task)) {
+ 		init_idle_pids(task);
++		/* Idle tasks never get a new parent, so use one that stays. */
++		RCU_INIT_POINTER(task->real_parent, &init_task);
+ 		init_idle(task, cpu);
+ 	}
  
-+SEC("tp_btf/task_newtask")
-+__failure __msg("R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_")
-+int BPF_PROG(task_untrusted_real_parent, struct task_struct *task, u64 clone_flags)
-+{
-+	/* Once a task has been released, its parent can be freed. */
-+	bpf_task_pt_regs(task->real_parent);
-+	return 0;
-+}
-+
-+SEC("tp_btf/task_newtask")
-+__failure __msg("R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_")
-+int BPF_PROG(task_untrusted_parent, struct task_struct *task, u64 clone_flags)
-+{
-+	bpf_task_pt_regs(task->parent);
-+	return 0;
-+}
-+
-+SEC("tp_btf/task_newtask")
-+__failure __msg("R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_")
-+int BPF_PROG(task_untrusted_group_leader, struct task_struct *task, u64 clone_flags)
-+{
-+	bpf_task_pt_regs(task->group_leader);
-+	return 0;
-+}
-+
-+SEC("fentry/__set_task_comm")
-+__failure __msg("R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_")
-+int BPF_PROG(task_untrusted_group_leader_legacy, struct task_struct *task, const char *buf,
-+	     bool exec)
-+{
-+	/* The task is a legacy ptr_to_btf_id, but its leader isn't. */
-+	bpf_task_pt_regs(task->group_leader);
-+	return 0;
-+}
-+
-+SEC("tp_btf/task_newtask")
-+__failure __msg("R1 must be a rcu pointer")
-+int BPF_PROG(task_kfunc_acquire_group_leader, struct task_struct *task, u64 clone_flags)
-+{
-+	struct task_struct *acquired;
-+
-+	/* Can't invoke bpf_task_acquire() on group_leader, which is untrusted. */
-+	acquired = bpf_task_acquire(task->group_leader);
-+	if (acquired)
-+		bpf_task_release(acquired);
-+
-+	return 0;
-+}
-+
- SEC("tp_btf/task_newtask")
- __failure __msg("access beyond the end of member comm")
- int BPF_PROG(task_access_comm1, struct task_struct *task, u64 clone_flags)
-diff --git a/tools/testing/selftests/bpf/progs/task_kfunc_success.c b/tools/testing/selftests/bpf/progs/task_kfunc_success.c
-index 3ba739f308377..a1216d1b83c68 100644
---- a/tools/testing/selftests/bpf/progs/task_kfunc_success.c
-+++ b/tools/testing/selftests/bpf/progs/task_kfunc_success.c
-@@ -374,6 +374,28 @@ int BPF_PROG(test_task_from_pid_rcu, struct task_struct *task, u64 clone_flags)
- 	return 0;
- }
- 
-+SEC("tp_btf/task_newtask")
-+int BPF_PROG(test_task_from_pid_rcu_ancestors, struct task_struct *task, u64 clone_flags)
-+{
-+	struct task_struct *ancestor, *t = task;
-+
-+	if (!is_test_kfunc_task())
-+		return 0;
-+
-+	err = 1;
-+	bpf_repeat(100) {
-+		if (!t->pid)
-+			break;
-+		/* If this process is gone, its parent may still be there. */
-+		ancestor = bpf_task_from_pid_rcu(t->tgid);
-+		if (ancestor && ancestor->pid == pid)
-+			err = 0;
-+		t = t->real_parent;
-+	}
-+
-+	return 0;
-+}
-+
- SEC("fentry/" SYS_PREFIX "sys_getpgid")
- int BPF_PROG(task_kfunc_acquire_after_spin_unlock_non_sleepable)
- {
-diff --git a/tools/testing/selftests/bpf/progs/verifier_kfunc_prog_types.c b/tools/testing/selftests/bpf/progs/verifier_kfunc_prog_types.c
-index 1fce7a7e8d030..397b391d43136 100644
---- a/tools/testing/selftests/bpf/progs/verifier_kfunc_prog_types.c
-+++ b/tools/testing/selftests/bpf/progs/verifier_kfunc_prog_types.c
-@@ -63,6 +63,18 @@ int BPF_PROG(task_kfunc_perf_event)
- 	return 0;
- }
- 
-+SEC("kprobe")
-+__success
-+int BPF_PROG(task_kfunc_kprobe)
-+{
-+	struct task_struct *leader;
-+
-+	leader = bpf_task_from_pid_rcu(bpf_get_current_task_btf()->tgid);
-+	if (leader)
-+		bpf_task_pt_regs(leader);
-+	return 0;
-+}
-+
- /*****************
-  * cgroup kfuncs *
-  *****************/
+
