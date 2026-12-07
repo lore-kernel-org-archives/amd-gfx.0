@@ -2,67 +2,68 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63740606A31D
-	for <amd-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 10:27:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7856606A31D
+	for <amd-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 10:27:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=U5iFkimo
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=jla1ZZt5
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EE6A310F1B6;
-	Mon,  7 Dec 2026 10:27:09 +0000 (UTC)
-Received: from CY3PR05CU001.outbound.protection.outlook.com
- (mail-westcentralusazon11013056.outbound.protection.outlook.com
- [40.93.201.56])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3663810F1B6
- for <amd-gfx@lists.freedesktop.org>; Mon,  7 Dec 2026 10:27:03 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 43C7310F1C0;
+	Mon,  7 Dec 2026 10:27:22 +0000 (UTC)
+Received: from SA9PR02CU001.outbound.protection.outlook.com
+ (mail-southcentralusazon11013036.outbound.protection.outlook.com
+ [40.93.196.36])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BBDC410F1C0
+ for <amd-gfx@lists.freedesktop.org>; Mon,  7 Dec 2026 10:27:15 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=WgT4RAd1UKQrwYyDyqalSSvVfLQ7YS06T9t/mq6Y/lCY4FALbuaSfifUR8pqZ7+B0q6euJt3LvdTAObMDc0Ob7dHFKppMsBOCZwHnmpMQPCvtJEsdKWDQblcttyz99YFAU5nGo7cmRRhm17W3ADOMYtYZiX2L8d37bCSPWhu645luhHySpBFTJ+oqflkCqkZVnMn9/tR4c3qDhSs6VOil7dnBcx6YQqSAkhRKDFpcXjxZbTmCoIbrjbgMd8url0ohbo4R4EWISwGLNoe5GgLJqKzKwqtndCGauflP0zCkgleDcN4wlvULrD/lD2orR+swbHor0OtbJzw6s2LAUcxYw==
+ b=Gj6BrZtqNWK62KzEk2OjrMS8VJbZUWX8YbZp7epgoR58rgAbiOav3cEQ/JDnBpEjNgxg5Jx/+qfK79GfjxF8AZ7SYAhrhiTjGWO9IaAB3VNeP75PBj8eCY2z5sZjZfxXqghXN+AFfjpNMTzCqlNW9PX7dCqlKsfuOtfYdtu59rPUNeNUHhon5WN9ejzLQUFHNo1o9bZSyxui9/rIjpTF+Nt4jxk1SdkJ0aHz50g3GEfjZWVJfmExIBBmAy4kcvUe+fASLzUSQClgf2NkmE0g4VMNXR+JtDWaeEAOcxdjJXNu2rQpXizOb8+Ne1FBCrhqVo/2rwq9/mRdoCHekGmwXw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=1RTMhFF+D9wFgkTsu4laU+IwQJRUSI2/95uy8MuZHLM=;
- b=mgMTyEj/ROTTo+2ZPML0dR8K6FtP82HiuCldUO+FNACzF2NZ4JFZbrKjIEJ4oI7QQDcj8Fa3lMRI7/aZxW8FlNWPN6V5o15TAZOgp/fYkJs+pTyN2Yj2n8fl9fM9fQlSSCJ6njWgf0/w2CEvnuVbnpL0uE1XiaI1mhXm/IY3ZWKfqr5XpVwUs2AZs8BnpjBIa5mEcoV21lbbN/U7zC0ZB0WPJTY8X9rvKeN9LyIBCBcHXAm5UcZ5Np25kWZ4w/tqzX0u4Bf2AILQMwXx9J9E+wUFM4AfOgdkHfNt89Jh/CIx9k1wb+LDU8U1rAfDglqYQayJ/UrO4MfzmQoQaGkzgg==
+ bh=fUf0fHOMTSAsC+btNiH14a2WkgFA4DKtv1F9C+u4adk=;
+ b=X95Be2ztxLfOf8O7DGOm+rlLUzSkYPGVRADTZiTBse+X/NUcIU99oXI4bQ0Z/pzYFWoMsPUZTm4fcpVRRr5HRvMjSmYF1gzyTQe4KDEkqpl0hKUs2/GV4DZpdLkQWNBrhUSu0mQwbpyJ6X92+Yav1AsAoI/TfTzgnw5EsTKSZEB1vQQlJSso6LGE2dWlj3+dMX+TtJ46IsTpQZ/gqRPlpmkhPkpB0NmphQEP3gyzHu7cMrNllcqvBn1l5C0btHRIawpx2CHA4FWwrugp4k6Kr4GbhwKPdsoXQC0tauUayUf1cB4+bBWopkuZFVjpell2Aa18P+RzfJjrtZeU9gj6zg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=1RTMhFF+D9wFgkTsu4laU+IwQJRUSI2/95uy8MuZHLM=;
- b=U5iFkimoEIe/mOAWZh6FtPuQFYEdxoMPuGD0AUFwjVQIKW/g8mFYuXO+olp357Wa9miH4+X5klybK5v5F9mTzSeBLyn9pFibwh1twJ8mejquMV2UiIztxBrGLC0fxzK39ZZQo0Or2nLg5rauodKOr86b8dNSTzOqZ5wrCoHMe90=
-Received: from BN0PR04CA0050.namprd04.prod.outlook.com (2603:10b6:408:e8::25)
- by IA0PPF7646FEBB5.namprd12.prod.outlook.com
- (2603:10b6:20f:fc04::bd3) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Mon, 7 Dec
- 2026 10:26:58 +0000
-Received: from BN6PEPF00000074.namprd03.prod.outlook.com
- (2603:10b6:408:e8:cafe::79) by BN0PR04CA0050.outlook.office365.com
- (2603:10b6:408:e8::25) with Microsoft SMTP Server (version=TLS1_3,
+ bh=fUf0fHOMTSAsC+btNiH14a2WkgFA4DKtv1F9C+u4adk=;
+ b=jla1ZZt5MYTanzpkW42Yukx8Qn/ev9em/Oo6EMC8bRBDk4pZfJgu1l7ZQRClc0OwpvcUpNlNEuHejpthYH8DWRX2hc6vPUvzL+qUSD5WhByQaLuGzLj2qZMXgpYGTwm8b66rBlXcjHWUytD2UN9tINJsGkoaF/n/jAo5UuJTY0E=
+Received: from PH8PR22CA0002.namprd22.prod.outlook.com (2603:10b6:510:2d1::26)
+ by SJ0PR12MB6926.namprd12.prod.outlook.com (2603:10b6:a03:485::8)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
+ 2026 10:27:10 +0000
+Received: from CY8PEPF00000059.namprd21.prod.outlook.com
+ (2603:10b6:510:2d1:cafe::7a) by PH8PR22CA0002.outlook.office365.com
+ (2603:10b6:510:2d1::26) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.15 via Frontend Transport; Mon, 7
- Dec 2026 10:26:58 +0000
+ Dec 2026 10:27:10 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com;
  dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
 Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
-Received: from satlexmb07.amd.com (165.204.84.17) by
- BN6PEPF00000074.mail.protection.outlook.com (10.167.248.201) with Microsoft
+ client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
+Received: from satlexmb08.amd.com (165.204.84.17) by
+ CY8PEPF00000059.mail.protection.outlook.com (10.167.247.22) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Mon, 7 Dec 2026 10:26:58 +0000
-Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ 15.21.662.0 via Frontend Transport; Mon, 7 Dec 2026 10:27:10 +0000
+Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb08.amd.com
+ (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 7 Dec
- 2026 04:26:57 -0600
+ 2026 04:27:09 -0600
 Received: from br10-5-1-emily.amd.com (10.180.168.240) by satlexmb08.amd.com
  (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Mon, 7 Dec 2026 04:26:56 -0600
+ Transport; Mon, 7 Dec 2026 04:27:08 -0600
 From: Emily Deng <Emily.Deng@amd.com>
 To: <amd-gfx@lists.freedesktop.org>, <Alexander.Deucher@amd.com>,
  <Christian.Koenig@amd.com>
-Subject: [RFC PATCH series2 v1 68/69] drm/amd/sriov: add a guard debugfs file
-Date: Mon, 7 Dec 2026 18:26:55 +0800
-Message-ID: <e0277fd25c24b77da662f17d5885e61387fa0617.1796637902.git.Emily.Deng@amd.com>
+Subject: [RFC PATCH series2 v1 69/69] drm/amd/sriov: add an fw_load_errors
+ debugfs file
+Date: Mon, 7 Dec 2026 18:27:03 +0800
+Message-ID: <da6f2e0f08a960243dab9d3798ca6f286aaa5abf.1796637902.git.Emily.Deng@amd.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <cover.1796637902.git.Emily.Deng@amd.com>
 References: <cover.1796637902.git.Emily.Deng@amd.com>
@@ -72,29 +73,29 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN6PEPF00000074:EE_|IA0PPF7646FEBB5:EE_
-X-MS-Office365-Filtering-Correlation-Id: 3a887f94-c9c5-4f54-71e1-08df544c9f9e
+X-MS-TrafficTypeDiagnostic: CY8PEPF00000059:EE_|SJ0PR12MB6926:EE_
+X-MS-Office365-Filtering-Correlation-Id: d26f8df9-e0b4-4eec-0ac0-08df544ca6e2
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|36860700016|23010399003|82310400026|1800799024|10067099003|56012099006|261021121427099003|261021123027099003|261009223027099003|261102123227099003|261022075727099003|18002099003|22082099003|11063799006|6133799003;
-X-Microsoft-Antispam-Message-Info: UBBwZ68BUyx4WF2+Mllzi1KJ47xtKmgTt72SVsW+Swqd86qsveVc4zyjNtpm6Z+UJ9KVh5ggDmU2LbxvlcJldt0NQMRLyg3RM/Oyo+EEr0uhL8B8vlO+3BXWw8Uz1UEvMLAIoteqUvwj01WQIabdwpmNtgSMHQBlc76G1kmH8HyiUuzsBuXoGqDsQ4jOnx6bgKPjx/bEyJtJPDey91WWW5grSrhVeazu2IrBONWU295lFa7p0vv8Eh8WiZFPgwnhHiyKF0kDR+vS0RccLY52b+zj8+X6KAiqao1So+F+N+WauIXzrD1V+LI7+Cv0O0avncD/grQw0AGYIID4GwUl1aK1641WF6rxXnFj/F31/62p3tQ77UD80PwxocscM2wVUTICnBrvNZMjHnO+21GYg2CEwvklbH557vRuHYljPlurw092efW2YkAHncHzY6vDzpiuk46sdaIAlosUe/fgXbuOcHmkgrMlCsIzn2Y6pZsbgV5lPTNu8fGGiFYlg7BCbi9pD8B5vjDm4MpM1gG74FrXFtMTa/22k2B26mZBUUD5nrerQIRsomBeKlp9MPja5HAgHY/w6tF3kfRH3rAqfTxCcp9vFc8JSwCPRwRgvsMjTwvZbyW9ODndK1nRAySS6L4RE6BUKb67mZP0gkA2+JIWiRr5UHV3OuQTUPz3yS6maXCkeLNxHDr8rAjWjRI3tcwa3RtX869hcCrt7VGsAQ==
+ ARA:13230040|36860700016|23010399003|1800799024|376014|82310400026|18002099003|22082099003|10067099003|56012099006|261021123027099003|261022075727099003|261022105027099003|261028144727099003|261026140227099003|261102123227099003|261021121427099003|261009223027099003|11063799006|6133799003;
+X-Microsoft-Antispam-Message-Info: ooFaE6/OWm+x0JBKUNpzSf0wFC6KavW1LO8Huzh1qu5ds1lA4d3zyRGwznPHv/TLwAqI6KAIy1Z1Tfe6iV1OssnVxgsW+wBRdnvnOki1Ae9MOrDKWLVklmXHroKuVhvTB3fJDC538+oABp8VHO37V2cgGBp2C5Xz6xl3/JPUgz7hvdnM/wf2Wmt1Ob1os0pl6ssoq0WXkcaUiL67afuHD/NxM3m3nF/OuxFT4Lv5sJUjA/CPB5HikY0i+Ayn8Bsvq7Bze5D+W8O9qhyNLJrHUR7G4kjISQEAKAlXQPqhCWjO5R4U6aBHUI5zbfAiYub17pxrD3t+OfW9gM7U+g32N5kB6jsrwE0RlZuE9YckPngDE8L4nhfS8gG/4JNgkmOtYQNGc+MRfhxxzG5XsO3OS+WFfSsu4QaypjIOradNKfc/U1AghRm8WgFSiCQqRZKPw8w0pyD4xyCVluj7TP++k3dCWBIooSdBsWCbm/j4cWEFlwnvLUWHNoA7uLiQWY3/6vGfAXeTRLsnyvQ1bH7tpXdtKb12lPCkvW+W3Rn7DRuvsN0V4LcjhPELTvPVTC9zf0ju1A4J+J2uKjrmchD/QxnJEyyUkHZFMM7pPWlzU4ZTN5Wc+tI2ULrwWYJap4wG39BGneqBYe6Kjww4D18gWnNQSPooqrmxUPTcgSkhOLhrcsRpgOyeP53JN5xBzQcUUEtDJVwhmLo0806u8Psgqg==
 X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:satlexmb07.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(376014)(36860700016)(23010399003)(82310400026)(1800799024)(10067099003)(56012099006)(261021121427099003)(261021123027099003)(261009223027099003)(261102123227099003)(261022075727099003)(18002099003)(22082099003)(11063799006)(6133799003);
+ IPV:NLI; SFV:NSPM; H:satlexmb08.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
+ SFS:(13230040)(36860700016)(23010399003)(1800799024)(376014)(82310400026)(18002099003)(22082099003)(10067099003)(56012099006)(261021123027099003)(261022075727099003)(261022105027099003)(261028144727099003)(261026140227099003)(261102123227099003)(261021121427099003)(261009223027099003)(11063799006)(6133799003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: gv6UiL0DGMi7H+OVZx964Mgb3SkKmwOtKuQhVIm1zxq1MC+cjFMlYfRrRsgoFBlRor1SXAQFIitTQ6pUH1WEEDSXC6+DnVqfxL9m5nB20w5l/qLzKsJV/n8kEapUbUeyt5IoiGt6SlAedQmIE52E0MTHYgBbjh4oHbetUtDpWnLyoN1980YnHLWMmpFj6sLKfeU7mtPEZ/Oy2/IyPEANUkSDzfRvmnysHN9eFKysKLywS5ZzUfaAGqrH5gnSXuIkMQlroNCenTeZJm3GkbJnZCdJI3cWiKh4q5gGDF5mppncXC5rZgXVDQQD9pWuq7UW+6GBsz3pjlkPHVyqJqQXsnErIoMRXw4x7mvEOm6X64Mt1Aj2XDlsS8CB4StZlkXpXbdSpzaS+77SYu835Onx5qaBDeW3bp55Vw97/yJ1b9XN0IndWRPtdaV9lsEasr4v
+X-MS-Exchange-AntiSpam-MessageData-0: NUhHbTDnvhjX5knegnR5H7OBsttXKIpw1ddfPVmJ/7TshdKtDSoEbq7ODPp+YAt/aCg95SWHDfH0SmveBjT16H+cRNZy/WX2dPeVjfTUc6aenPlLJ0Ld+eDG1Mgjr3Xf3B16bwvKXJ25k3UXJBRkBF8oaCvoMXc9lc9nOOaq5XWC8114T9AcmtoHZ6Uo2jpPPh7otgA2S2BJVOBN8wNjMWxJDXiwAC24iWZRcv9mZTgF5sGxfuLcX9Q2c44Ml1GipHxPK2MOYL4gXRcWUeFqUgdmEDLnBdlGVWosvKVRcZG9wqhKEfGBVpr4FIvFaXlEtliVTpRhACI67D1WtZK5rsa3YJkbNEUxCXIS1G2F5OP1s4ym0iHw/O5uoHv+FCK8N7kPD/tPs5airf281bUfi0wbqFuYCHW1OF+qizVXZPkh5C6m2v8TKW1DIhivR2aC
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 10:26:58.1671 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3a887f94-c9c5-4f54-71e1-08df544c9f9e
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 10:27:10.3124 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: d26f8df9-e0b4-4eec-0ac0-08df544ca6e2
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
- Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: BN6PEPF00000074.namprd03.prod.outlook.com
+ Helo=[satlexmb08.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: CY8PEPF00000059.namprd21.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA0PPF7646FEBB5
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR12MB6926
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -112,47 +113,148 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Write 0 or 1 to disable or enable the sensitive-event guard on every
-VF. Write an event name and a threshold, such as "FLR 5", to change
-that event's threshold.
+PSP command failures are stored in one ring of 10 entries on this PF.
+Reading the file prints the ring.
 
 Signed-off-by: Emily Deng <Emily.Deng@amd.com>
 ---
- drivers/gpu/drm/amd/sriov/sriov_debugfs.c | 95 +++++++++++++++++++++++
- drivers/gpu/drm/amd/sriov/sriov_guard.c   | 81 +++++++++++++++----
- drivers/gpu/drm/amd/sriov/sriov_guard.h   |  3 +
- 3 files changed, 165 insertions(+), 14 deletions(-)
+ drivers/gpu/drm/amd/sriov/sriov.c             | 30 +++++++++
+ drivers/gpu/drm/amd/sriov/sriov.h             | 18 ++++++
+ drivers/gpu/drm/amd/sriov/sriov_debugfs.c     | 55 +++++++++++++++++
+ drivers/gpu/drm/amd/sriov/sriov_sched_event.c | 61 +++++++++++++------
+ 4 files changed, 144 insertions(+), 20 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/sriov/sriov_debugfs.c b/drivers/gpu/drm/amd/sriov/sriov_debugfs.c
-index 9992a49c6deb..054ff4b35689 100644
---- a/drivers/gpu/drm/amd/sriov/sriov_debugfs.c
-+++ b/drivers/gpu/drm/amd/sriov/sriov_debugfs.c
-@@ -22,9 +22,15 @@
-  */
- 
- #include <linux/debugfs.h>
-+#include <linux/fs.h>
-+#include <linux/kernel.h>
-+#include <linux/slab.h>
-+#include <linux/string.h>
-+#include <linux/uaccess.h>
+diff --git a/drivers/gpu/drm/amd/sriov/sriov.c b/drivers/gpu/drm/amd/sriov/sriov.c
+index 001e9b7873ff..fa4026bc9846 100644
+--- a/drivers/gpu/drm/amd/sriov/sriov.c
++++ b/drivers/gpu/drm/amd/sriov/sriov.c
+@@ -27,6 +27,7 @@
+ #include <linux/pci.h>
+ #include <linux/slab.h>
+ #include <linux/sizes.h>
++#include <linux/timekeeping.h>
  
  #include "amdgpu.h"
- #include "sriov.h"
-+#include "sriov_guard.h"
+ #include "amdgpu_virt.h"
+@@ -126,6 +127,34 @@ void sriov_host_parse_numvfs(struct amdgpu_device *adev)
+ 	kfree(params);
+ }
  
- static int sriov_force_reset_set(void *data, u64 val)
++void sriov_fw_load_error_record(struct amdgpu_device *adev,
++				unsigned int vf_idx, u32 fw_id, u16 status)
++{
++	struct sriov_fw_load_error *entry;
++	unsigned long flags;
++	unsigned int idx;
++
++	if (!adev || !adev->sriov)
++		return;
++
++	spin_lock_irqsave(&adev->sriov->fw_load_error_lock, flags);
++	idx = adev->sriov->fw_load_error_head;
++	entry = &adev->sriov->fw_load_error[idx];
++	entry->timestamp = ktime_get_real_seconds();
++	entry->vf_idx = vf_idx;
++	entry->fw_id = fw_id;
++	entry->status = status;
++	adev->sriov->fw_load_error_head =
++		(idx + 1) % SRIOV_FW_LOAD_ERROR_RING_SIZE;
++	if (adev->sriov->fw_load_error_count < SRIOV_FW_LOAD_ERROR_RING_SIZE)
++		adev->sriov->fw_load_error_count++;
++	spin_unlock_irqrestore(&adev->sriov->fw_load_error_lock, flags);
++
++	dev_warn(adev->dev,
++		 "SR-IOV fw load error: VF%u fw_id=%u status=%u\n",
++		 vf_idx, fw_id, status);
++}
++
+ void sriov_init_func_add(struct amdgpu_device *adev,
+ 			 const struct sriov_init_func *func)
  {
-@@ -216,6 +222,94 @@ static int sriov_cmd_timeout_set(void *data, u64 val)
- DEFINE_DEBUGFS_ATTRIBUTE(sriov_cmd_timeout_fops, NULL,
- 			 sriov_cmd_timeout_set, "%llu\n");
+@@ -232,6 +261,7 @@ static int sriov_early_init(struct amdgpu_ip_block *ip_block)
+ 	sriov->flags = SRIOV_FLAG_DISABLE_SELF_SWITCH;
+ 	sriov->wgr_trigger_vf_idx = ~0U;
+ 	sriov->force_switch_vf_idx = ~0U;
++	spin_lock_init(&sriov->fw_load_error_lock);
+ 	adev->sriov = sriov;
  
-+static ssize_t sriov_guard_read(struct file *file, char __user *buf,
-+				size_t count, loff_t *ppos)
+ 	r = sriov_set_gfx_funcs(adev);
+diff --git a/drivers/gpu/drm/amd/sriov/sriov.h b/drivers/gpu/drm/amd/sriov/sriov.h
+index f7d35e1f0ba7..55e870fb9e18 100644
+--- a/drivers/gpu/drm/amd/sriov/sriov.h
++++ b/drivers/gpu/drm/amd/sriov/sriov.h
+@@ -27,6 +27,7 @@
+ 
+ #include <linux/bits.h>
+ #include <linux/sizes.h>
++#include <linux/spinlock.h>
+ #include <linux/types.h>
+ 
+ #include "sriov_gpuiov.h"
+@@ -141,6 +142,8 @@ struct sriov_psp_funcs {
+ #define SRIOV_BP_MODE_PF	1
+ #define SRIOV_BP_MODE_CMD	2
+ 
++#define SRIOV_FW_LOAD_ERROR_RING_SIZE	10
++
+ #define SRIOV_FLAG_DISABLE_SELF_SWITCH		BIT_ULL(5)
+ #define SRIOV_FLAG_SMU_NO_SUPPORT_PP_ONE_VF	BIT_ULL(12)
+ #define SRIOV_FLAG_IH_REG_PSP_EN		BIT_ULL(19)
+@@ -148,6 +151,13 @@ struct sriov_psp_funcs {
+ #define SRIOV_FLAG_MMHUB_REG_RLC_EN		BIT_ULL(21)
+ #define SRIOV_FLAG_L1_TLB_CNTL_REG_PSP_EN	BIT_ULL(47)
+ 
++struct sriov_fw_load_error {
++	u64 timestamp;
++	unsigned int vf_idx;
++	u32 fw_id;
++	u16 status;
++};
++
+ struct amdgpu_sriov {
+ 	struct amdgpu_device *adev;
+ 	const struct sriov_gfx_funcs *gfx_funcs;
+@@ -186,6 +196,12 @@ struct amdgpu_sriov {
+ 	u32 bp_ws_cmd;
+ 	u32 bp_hw_sched_id;
+ 	unsigned int bp_vf_idx;
++	/* Protects the fw_load_error ring. */
++	spinlock_t fw_load_error_lock;
++	unsigned int fw_load_error_head;
++	unsigned int fw_load_error_count;
++	struct sriov_fw_load_error
++		fw_load_error[SRIOV_FW_LOAD_ERROR_RING_SIZE];
+ 	bool pci_vfs_enabled;
+ 	bool sw_init;
+ 	bool hw_init;
+@@ -203,6 +219,8 @@ void sriov_init_func_add(struct amdgpu_device *adev,
+ int sriov_host_enable_vf_10bit_tag(struct amdgpu_device *adev);
+ int sriov_host_enable_vfs(struct amdgpu_device *adev);
+ void sriov_host_disable_vfs(struct amdgpu_device *adev);
++void sriov_fw_load_error_record(struct amdgpu_device *adev,
++				unsigned int vf_idx, u32 fw_id, u16 status);
+ int sriov_vfmgr_wgr_post(struct amdgpu_device *adev);
+ int sriov_vfmgr_vf_flr_pre(struct amdgpu_device *adev,
+ 			   struct sriov_vf_flr_context *ctx);
+diff --git a/drivers/gpu/drm/amd/sriov/sriov_debugfs.c b/drivers/gpu/drm/amd/sriov/sriov_debugfs.c
+index 054ff4b35689..ef8217065ee1 100644
+--- a/drivers/gpu/drm/amd/sriov/sriov_debugfs.c
++++ b/drivers/gpu/drm/amd/sriov/sriov_debugfs.c
+@@ -614,6 +614,59 @@ static const struct file_operations sriov_ffbm_fops = {
+ 	.llseek = default_llseek,
+ };
+ 
++static ssize_t sriov_fw_load_errors_read(struct file *file, char __user *buf,
++					 size_t count, loff_t *ppos)
 +{
 +	struct amdgpu_device *adev = file->private_data;
-+	struct sriov_guard *guard;
-+	enum sriov_guard_event event_id;
++	struct amdgpu_sriov *sriov;
++	unsigned long flags;
++	unsigned int stored;
++	unsigned int head;
++	unsigned int start;
++	unsigned int i;
++	unsigned int idx;
 +	char *kbuf;
 +	ssize_t len;
 +	int n = 0;
@@ -164,208 +266,140 @@ index 9992a49c6deb..054ff4b35689 100644
 +	if (!kbuf)
 +		return -ENOMEM;
 +
-+	if (!adev->sriov->sched.num_vfs) {
-+		n = scnprintf(kbuf, PAGE_SIZE, "enabled=0\n");
-+	} else {
-+		guard = &adev->sriov->sched.vfs[0].guard;
-+		n = scnprintf(kbuf, PAGE_SIZE, "enabled=%u\n",
-+			      guard->state == SRIOV_GUARD_ENABLED);
-+		for (event_id = 0; event_id < SRIOV_GUARD_EVENT_MAX;
-+		     event_id++)
-+			n += scnprintf(kbuf + n, PAGE_SIZE - n, "%s=%u\n",
-+				       guard->event[event_id].name,
-+				       guard->event[event_id].threshold);
++	sriov = adev->sriov;
++	spin_lock_irqsave(&sriov->fw_load_error_lock, flags);
++	stored = sriov->fw_load_error_count;
++	head = sriov->fw_load_error_head;
++	n = scnprintf(kbuf, PAGE_SIZE, "count=%u\n", stored);
++	start = stored < SRIOV_FW_LOAD_ERROR_RING_SIZE ? 0 : head;
++	for (i = 0; i < stored && n < PAGE_SIZE - 1; i++) {
++		idx = (start + i) % SRIOV_FW_LOAD_ERROR_RING_SIZE;
++		n += scnprintf(kbuf + n, PAGE_SIZE - n,
++			       "%llu %u %u %u\n",
++			       (unsigned long long)
++			       sriov->fw_load_error[idx].timestamp,
++			       sriov->fw_load_error[idx].vf_idx,
++			       sriov->fw_load_error[idx].fw_id,
++			       sriov->fw_load_error[idx].status);
 +	}
++	spin_unlock_irqrestore(&sriov->fw_load_error_lock, flags);
 +
++	dev_info(adev->dev, "SR-IOV fw_load_errors count=%u\n", stored);
 +	len = simple_read_from_buffer(buf, count, ppos, kbuf, n);
 +	kfree(kbuf);
 +	return len;
 +}
 +
-+static ssize_t sriov_guard_write(struct file *file, const char __user *buf,
-+				 size_t count, loff_t *ppos)
-+{
-+	struct amdgpu_device *adev = file->private_data;
-+	char kbuf[64];
-+	char name[32];
-+	unsigned int value;
-+	size_t len;
-+	int r;
-+
-+	if (!adev || !adev->sriov)
-+		return -ENODEV;
-+	if (!count || count >= sizeof(kbuf))
-+		return -EINVAL;
-+	if (copy_from_user(kbuf, buf, count))
-+		return -EFAULT;
-+
-+	kbuf[count] = '\0';
-+	len = count;
-+	while (len && (kbuf[len - 1] == '\n' || kbuf[len - 1] == '\r' ||
-+		       kbuf[len - 1] == ' '))
-+		kbuf[--len] = '\0';
-+
-+	if (!kstrtouint(kbuf, 10, &value)) {
-+		if (value > 1)
-+			return -EINVAL;
-+		r = sriov_guard_set_enabled(adev, value);
-+		if (r)
-+			return r;
-+		dev_info(adev->dev, "SR-IOV guard %s\n",
-+			 value ? "enabled" : "disabled");
-+		return count;
-+	}
-+
-+	if (sscanf(kbuf, "%31s %u", name, &value) != 2 || !value)
-+		return -EINVAL;
-+
-+	r = sriov_guard_set_threshold(adev, name, value);
-+	if (r)
-+		return r;
-+
-+	dev_info(adev->dev, "SR-IOV guard %s threshold %u\n", name, value);
-+	return count;
-+}
-+
-+static const struct file_operations sriov_guard_fops = {
++static const struct file_operations sriov_fw_load_errors_fops = {
 +	.owner = THIS_MODULE,
 +	.open = simple_open,
-+	.read = sriov_guard_read,
-+	.write = sriov_guard_write,
++	.read = sriov_fw_load_errors_read,
 +	.llseek = default_llseek,
 +};
 +
- static int sriov_full_access_timeout_ms_set(void *data, u64 val)
+ void sriov_host_debugfs_init(struct amdgpu_device *adev)
  {
- 	struct amdgpu_device *adev = data;
-@@ -547,6 +641,7 @@ void sriov_host_debugfs_init(struct amdgpu_device *adev)
- 			    &sriov_force_switch_vf_idx_fops);
- 	debugfs_create_file("cmd_timeout", 0200, pf, adev,
- 			    &sriov_cmd_timeout_fops);
-+	debugfs_create_file("guard", 0600, pf, adev, &sriov_guard_fops);
- 	debugfs_create_file("full_access_timeout_ms", 0200, pf, adev,
- 			    &sriov_full_access_timeout_ms_fops);
- 	debugfs_create_file("bp_mode", 0200, pf, adev, &sriov_bp_mode_fops);
-diff --git a/drivers/gpu/drm/amd/sriov/sriov_guard.c b/drivers/gpu/drm/amd/sriov/sriov_guard.c
-index 2d6d9e255564..b56561f463f2 100644
---- a/drivers/gpu/drm/amd/sriov/sriov_guard.c
-+++ b/drivers/gpu/drm/amd/sriov/sriov_guard.c
-@@ -23,6 +23,7 @@
-  */
+ 	struct dentry *root;
+@@ -648,4 +701,6 @@ void sriov_host_debugfs_init(struct amdgpu_device *adev)
+ 	debugfs_create_file("bp_go", 0200, pf, adev, &sriov_bp_go_fops);
+ 	debugfs_create_file("bp_info", 0400, pf, adev, &sriov_bp_info_fops);
+ 	debugfs_create_file("ffbm", 0600, pf, adev, &sriov_ffbm_fops);
++	debugfs_create_file("fw_load_errors", 0400, pf, adev,
++			    &sriov_fw_load_errors_fops);
+ }
+diff --git a/drivers/gpu/drm/amd/sriov/sriov_sched_event.c b/drivers/gpu/drm/amd/sriov/sriov_sched_event.c
+index bbda03697b28..0759bc963bfa 100644
+--- a/drivers/gpu/drm/amd/sriov/sriov_sched_event.c
++++ b/drivers/gpu/drm/amd/sriov/sriov_sched_event.c
+@@ -746,6 +746,41 @@ sriov_sched_clear_full_access(struct amdgpu_device *adev, unsigned int vf_idx)
+ 	sriov_sched_queue_timeout_check(adev);
+ }
  
- #include <linux/jiffies.h>
-+#include <linux/string.h>
++static void sriov_sched_record_psp_mb_error(struct amdgpu_device *adev,
++					    unsigned int vf_idx)
++{
++	u32 mb_status;
++	u32 fw_id;
++	u16 status;
++	int mb_r;
++	bool mb_enabled;
++
++	if (!adev->sriov || !adev->sriov->psp_funcs ||
++	    !adev->sriov->psp_funcs->get_mb_int_status)
++		return;
++	if (vf_idx >= adev->num_vfs || vf_idx == SRIOV_GPUIOV_PF_FUNC_ID)
++		return;
++
++	mb_enabled = false;
++	mb_status = 0;
++	mb_r = adev->sriov->psp_funcs->get_mb_int_status(adev, vf_idx,
++							 &mb_enabled,
++							 &mb_status);
++	if (mb_r) {
++		dev_warn(adev->dev,
++			 "SR-IOV sched: VF%u PSP mailbox status read failed r=%d\n",
++			 vf_idx, mb_r);
++		return;
++	}
++
++	status = mb_status & SRIOV_MBSTATUS_ERRSTATUS_MASK;
++	if (!status)
++		return;
++
++	fw_id = (mb_status & SRIOV_MBSTATUS_ERR_FWTYPE_MASK) >> 8;
++	sriov_fw_load_error_record(adev, vf_idx, fw_id, status);
++}
++
+ void sriov_sched_exit_full_access_timeout(struct amdgpu_device *adev,
+ 					  unsigned int vf_idx)
+ {
+@@ -775,6 +810,8 @@ void sriov_sched_exit_full_access_timeout(struct amdgpu_device *adev,
+ 	sriov_sched_toggle_rlcg_vf_interface(adev, vf_idx, false);
  
- #include "amdgpu.h"
- #include "sriov.h"
-@@ -105,24 +106,25 @@ sriov_guard_set_event_default_threshold(
+ 	r = sriov_reset_vf(adev, vf_idx, SRIOV_GPUIOV_BLOCK_ALL);
++	if (!r)
++		sriov_sched_record_psp_mb_error(adev, vf_idx);
+ 	sriov_sched_clear_full_access(adev, vf_idx);
+ 	sched->full_access_timeout_cnt++;
+ 	if (r)
+@@ -1143,26 +1180,8 @@ int sriov_sched_exit_full_access(struct amdgpu_device *adev,
+ 		need_vf_flr = true;
  	}
- }
  
-+static const char * const sriov_guard_event_names[SRIOV_GUARD_EVENT_MAX] = {
-+	[SRIOV_GUARD_EVENT_FLR] = "FLR",
-+	[SRIOV_GUARD_EVENT_EXCLUSIVE_MOD] = "EXCLUSIVE_MOD",
-+	[SRIOV_GUARD_EVENT_EXCLUSIVE_TIMEOUT] = "EXCLUSIVE_TIMEOUT",
-+	[SRIOV_GUARD_EVENT_ALL_INT] = "ALL_INT",
-+	[SRIOV_GUARD_EVENT_RAS_ERR_COUNT] = "RAS_ERR_COUNT",
-+	[SRIOV_GUARD_EVENT_RAS_CPER_DUMP] = "RAS_CPER_DUMP",
-+	[SRIOV_GUARD_EVENT_RAS_BAD_PAGES] = "RAS_BAD_PAGES",
-+	[SRIOV_GUARD_EVENT_WGR] = "WGR",
-+	[SRIOV_GUARD_EVENT_RAS_CHK_CRITI] = "RAS_CHK_CRITI",
-+};
-+
- static void
- sriov_guard_set_event_name(struct sriov_guard_event_state *event,
- 			   enum sriov_guard_event event_id)
- {
--	static const char * const names[SRIOV_GUARD_EVENT_MAX] = {
--		[SRIOV_GUARD_EVENT_FLR] = "FLR",
--		[SRIOV_GUARD_EVENT_EXCLUSIVE_MOD] = "EXCLUSIVE_MOD",
--		[SRIOV_GUARD_EVENT_EXCLUSIVE_TIMEOUT] =
--			"EXCLUSIVE_TIMEOUT",
--		[SRIOV_GUARD_EVENT_ALL_INT] = "ALL_INT",
--		[SRIOV_GUARD_EVENT_RAS_ERR_COUNT] = "RAS_ERR_COUNT",
--		[SRIOV_GUARD_EVENT_RAS_CPER_DUMP] = "RAS_CPER_DUMP",
--		[SRIOV_GUARD_EVENT_RAS_BAD_PAGES] = "RAS_BAD_PAGES",
--		[SRIOV_GUARD_EVENT_WGR] = "WGR",
--		[SRIOV_GUARD_EVENT_RAS_CHK_CRITI] = "RAS_CHK_CRITI",
--	};
+-	if (adev->sriov->psp_funcs &&
+-	    adev->sriov->psp_funcs->get_mb_int_status) {
+-		bool mb_enabled;
+-		u32 mb_status;
+-		int mb_r;
 -
--	strscpy(event->name, names[event_id] ?: "UNKNOWN", sizeof(event->name));
-+	strscpy(event->name,
-+		sriov_guard_event_names[event_id] ?: "UNKNOWN",
-+		sizeof(event->name));
- }
+-		mb_r = adev->sriov->psp_funcs->get_mb_int_status(
+-			adev, event->idx_vf, &mb_enabled, &mb_status);
+-		if (mb_r) {
+-			dev_warn(adev->dev,
+-				 "SR-IOV sched: VF%u PSP mailbox status read failed r=%d\n",
+-				 event->idx_vf, mb_r);
+-		} else if (mb_status & SRIOV_MBSTATUS_ERRSTATUS_MASK) {
+-			dev_warn(adev->dev,
+-				 "SR-IOV sched: VF%u PSP mailbox error status=0x%x enabled=%d\n",
+-				 event->idx_vf,
+-				 mb_status & SRIOV_MBSTATUS_ERRSTATUS_MASK,
+-				 mb_enabled);
+-		}
+-	}
++	if (!need_vf_flr)
++		sriov_sched_record_psp_mb_error(adev, event->idx_vf);
  
- void sriov_guard_vf_init(struct sriov_sched_vf *vf)
-@@ -269,3 +271,54 @@ int sriov_guard_add_active_event(struct amdgpu_device *adev,
- 	spin_unlock_irqrestore(&event->lock, flags);
- 	return 0;
- }
-+
-+int sriov_guard_set_enabled(struct amdgpu_device *adev, bool enable)
-+{
-+	unsigned int vf_idx;
-+	u32 state;
-+
-+	if (!adev || !adev->sriov)
-+		return -ENODEV;
-+
-+	state = enable ? SRIOV_GUARD_ENABLED : SRIOV_GUARD_DISABLED;
-+	for (vf_idx = 0; vf_idx < adev->sriov->sched.num_vfs; vf_idx++)
-+		adev->sriov->sched.vfs[vf_idx].guard.state = state;
-+
-+	return 0;
-+}
-+
-+int sriov_guard_set_threshold(struct amdgpu_device *adev, const char *name,
-+			      u32 threshold)
-+{
-+	struct sriov_guard_event_state *event;
-+	enum sriov_guard_event event_id;
-+	unsigned long flags;
-+	unsigned int vf_idx;
-+	bool found = false;
-+
-+	if (!adev || !adev->sriov || !name || !threshold ||
-+	    threshold > SRIOV_GUARD_MAX_RECORDS)
-+		return -EINVAL;
-+
-+	for (event_id = 0; event_id < SRIOV_GUARD_EVENT_MAX; event_id++) {
-+		if (sriov_guard_event_names[event_id] &&
-+		    !strcasecmp(sriov_guard_event_names[event_id], name)) {
-+			found = true;
-+			break;
-+		}
-+	}
-+	if (!found)
-+		return -EINVAL;
-+
-+	for (vf_idx = 0; vf_idx < adev->sriov->sched.num_vfs; vf_idx++) {
-+		event = &adev->sriov->sched.vfs[vf_idx].guard.event[event_id];
-+		spin_lock_irqsave(&event->lock, flags);
-+		event->threshold = threshold;
-+		event->active = 0;
-+		event->origin_idx = 0;
-+		event->state = SRIOV_GUARD_EVENT_NORMAL;
-+		spin_unlock_irqrestore(&event->lock, flags);
-+	}
-+
-+	return 0;
-+}
-diff --git a/drivers/gpu/drm/amd/sriov/sriov_guard.h b/drivers/gpu/drm/amd/sriov/sriov_guard.h
-index bdfcfeb6da84..304090e13f66 100644
---- a/drivers/gpu/drm/amd/sriov/sriov_guard.h
-+++ b/drivers/gpu/drm/amd/sriov/sriov_guard.h
-@@ -104,5 +104,8 @@ int sriov_guard_add_active_event(struct amdgpu_device *adev,
- u32 sriov_guard_is_event_full(struct amdgpu_device *adev,
- 			      unsigned int vf_idx,
- 			      enum sriov_guard_event event_id);
-+int sriov_guard_set_enabled(struct amdgpu_device *adev, bool enable);
-+int sriov_guard_set_threshold(struct amdgpu_device *adev, const char *name,
-+			      u32 threshold);
- 
- #endif
+ 	cleanup_r = sriov_sched_psp_set_mb_int(adev, event->idx_vf, false);
+ 	if (cleanup_r && !r)
+@@ -1198,6 +1217,8 @@ int sriov_sched_exit_full_access(struct amdgpu_device *adev,
+ 	if (need_vf_flr) {
+ 		cleanup_r = sriov_reset_vf(
+ 			adev, event->idx_vf, SRIOV_GPUIOV_BLOCK_ALL);
++		if (!cleanup_r)
++			sriov_sched_record_psp_mb_error(adev, event->idx_vf);
+ 		if (cleanup_r && !r)
+ 			r = cleanup_r;
+ 	}
 -- 
 2.34.1
 
