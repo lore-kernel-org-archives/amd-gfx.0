@@ -2,123 +2,125 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39FDF606A6B3
-	for <amd-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 13:40:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58A8D606A332
+	for <amd-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 13:43:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=ViMz75/5
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=rQBRLeUd
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C54D310F361;
-	Mon,  7 Dec 2026 13:39:57 +0000 (UTC)
-Received: from BL0PR03CU003.outbound.protection.outlook.com
- (mail-eastusazon11012027.outbound.protection.outlook.com [52.101.53.27])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 727E810EA1A
- for <amd-gfx@lists.freedesktop.org>; Mon,  7 Dec 2026 13:39:51 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E9AF510E3F0;
+	Mon,  7 Dec 2026 13:43:26 +0000 (UTC)
+Received: from PH8PR06CU001.outbound.protection.outlook.com
+ (mail-westus3azon11012035.outbound.protection.outlook.com [40.107.209.35])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DFC3B10E3F0
+ for <amd-gfx@lists.freedesktop.org>; Mon,  7 Dec 2026 13:43:20 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=G6jyxmXqqFNvCjFPtHiZMZN9lDUJoRemlAWKEM5JU12LpAuGYD9lxEaFmdi3saPuRm9DXzTZgwJQqIp2p/3pSqxz/uBY9+NwJq7wNHhPknuRIMQtvHlLeyDUUTIwftN7Zvhsi2CeydgSSTCqSy3kxsj3b17yAbKZudLxLe1Goggfj4BBpvWqo+sJ+rriMG45v3EfAjUFOtFH3CVl+OJkyl21HXVS7r9iNJaL6g4UHSmTVdkIG1FBsRHoyMdgpcmimYtzDaZPCRUzXjLg88opt/bXLuO+KeH/imEjEd17L5s66SS3TUxHfiVRk48r4U1bTjgWvx7QUp+j4m2Yb9hXIg==
+ b=flf7X0yP8EkTe6MGZlXFW+d7dn2fpbOJ+MLTkRpT36cneeHc3OUwfmdmnxoWApAJAI+1tOHcjgebePyuHZvu5ObehUl54hgaECkx3OvE2aT08VGHZ612Oa97CZrVc/4eqbBTdNBcYJmedWwNzt5tDmuGBIAbjPwymnvzXzygu7yhzmXOIhlwVD/M2sPnGT27F7MMyBE3X/HgrUn4G0gdFUowvVrb6BFgEvqwe8+b/fwEKL69tfvsORtVA85tRjugj4jtGLhmUCa9i1hLKL+RGiyA8VmQPQO309mrzAAtcpv+5IG3wOq7jVeY6fSGLTVC/imjDUPJBoZ46GaFfRE7Hg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ApXZz6IOFZKEpCikzffpvGztAnfx5W4crbpISDzDPlk=;
- b=cR1LEjIUskZ5DYhZTsZZR7gqfY0KaTzj2lMQ1a9yxEgnPqnrEctE3w8Jg8Hn9JM+HF8hob5ag5fK2QQz8EBFC0Www9VbRcIw1yFxsSL/JycOgVLOunzBdAHX2SNia37bw5NMrmPXG1uOh80kPoqTYNarmvUeqrQKBOINGFV2SxbKVJ2+6ps1rY2N9aeoEU00bA8wn7GAw1YmxovkzKCd4XqegBoxp2yQhWcJx4N+q1omYAgAron3KBpU2OuiANGu03NsB3Wd1T7k/XvQvFJyX1ur9/UaOh6E8eHNY12KUif1Cgr0E5IIcXvBPP1cb6gp312zx/7eeyxV/eh4kBHu3w==
+ bh=9BoY/mVeS+6QLOJ193eoJ/eIfd0rJQElvndcgx6xzBE=;
+ b=g7RqHX8Msji655butJctnjDG8nDTGfPS3vPrWzqPYcWHUERWBT+fLoRx1bK097U5fajy0OAXebCucDOSPJzBFCbgfRl3Fb++yNnToZPBi1kZIDJKJxHZDpo+alE6joQuWzf0TqOLDD18nQ6nxvw/umxYHAqG6Dn32geodBOltfp45O37XcikpGm3QN6yY1PynT4+jtC9XRYw0r+/VLWUk72GUPa6tM+d4DR7cgMmU87gnjAA8klmUi3br15kbVWRF8uBWy2Cm1L2JXJpV+enwZUdpVXvYo1521BcJiaWyRfutbCkZzWtZW8Mtt7M2MeetS7hba43BxqB7HDPu8YdUA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
  header.d=amd.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ApXZz6IOFZKEpCikzffpvGztAnfx5W4crbpISDzDPlk=;
- b=ViMz75/56dxMh79YKVuEMXIEaz2DOWsVYVXd/xAXkibkCSDnycIl23saiMldlTKv26AUxrAuGFO6jT5iJgnDNogTzm5SaKLglkpk63iOC7KZlAHn626FVQEbBnFRZv/5aN9B0/KtxoWjmjqgRZv8R9Snma4vIt7Hx+8yjYi5+m4=
+ bh=9BoY/mVeS+6QLOJ193eoJ/eIfd0rJQElvndcgx6xzBE=;
+ b=rQBRLeUdlMAyucliOddIugO3qlepGEkMr9p5gq2aaYGcFzu6yVtfJOuTahc1ymptc3OA0Gq9XD0xwVdbhLUZ/LxENXq+rG8vH/MJ+qF6Ee6v2kbx6b2MaffuMhUN/Z4Zuw42pg5+LqWtMyvsxqHHgeYzXeS5k/D03QIGqH8cSBM=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=amd.com;
 Received: from SA0PR12MB7091.namprd12.prod.outlook.com (2603:10b6:806:2d5::17)
- by CH3PR12MB9027.namprd12.prod.outlook.com (2603:10b6:610:120::15)
- with Microsoft SMTP Server (version=TLS1_2,
+ by CY8PR12MB8337.namprd12.prod.outlook.com (2603:10b6:930:7d::8) with
+ Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 13:39:44 +0000
+ 2026 13:43:18 +0000
 Received: from SA0PR12MB7091.namprd12.prod.outlook.com
  ([fe80::ec33:1213:cfd8:63bc]) by SA0PR12MB7091.namprd12.prod.outlook.com
  ([fe80::ec33:1213:cfd8:63bc%5]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 13:39:44 +0000
-Message-ID: <196a8e3f-bd40-44f5-acac-fe8b346b9e05@amd.com>
-Date: Mon, 7 Dec 2026 19:09:39 +0530
+ 13:43:18 +0000
+Message-ID: <994a37ba-6af9-4a67-a438-4edd4369a152@amd.com>
+Date: Mon, 7 Dec 2026 19:13:11 +0530
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/amd/pm: Use min/2 as deep sleep threshold
-From: "Lazar, Lijo" <lijo.lazar@amd.com>
-To: amd-gfx@lists.freedesktop.org
-Cc: Hawking.Zhang@amd.com, Alexander.Deucher@amd.com, Asad.Kamal@amd.com,
- kevinyang.wang@amd.com
-References: <20261123041850.2586764-1-lijo.lazar@amd.com>
- <a5e7f3df-7a50-468b-95a5-35fa675139ee@amd.com>
+Subject: Re: [PATCH v2 1/1] drm/amd/pm: report FCLK levels on SMU v13.0.5
+To: Satyanarayana Yandapalli <Satyanarayana.Yandapalli@amd.com>,
+ amd-gfx@lists.freedesktop.org, Alexander.Deucher@amd.com,
+ Kevin.Wang@amd.com, Christian.Koenig@amd.com
+Cc: Priya.Hosur@amd.com, Pratik.Vishwakarma@amd.com,
+ Veerabadhran.Gopalakrishnan@amd.com
+References: <cover.1796639944.git.Satyanarayana.Yandapalli@amd.com>
+ <f4f97906ae530cb06e1ddd229a503cc380361d38.1796639944.git.Satyanarayana.Yandapalli@amd.com>
 Content-Language: en-US
-In-Reply-To: <a5e7f3df-7a50-468b-95a5-35fa675139ee@amd.com>
+From: "Lazar, Lijo" <lijo.lazar@amd.com>
+In-Reply-To: <f4f97906ae530cb06e1ddd229a503cc380361d38.1796639944.git.Satyanarayana.Yandapalli@amd.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: MA5P287CA0170.INDP287.PROD.OUTLOOK.COM
- (2603:1096:a01:1af::7) To SA0PR12MB7091.namprd12.prod.outlook.com
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: MA5P287CA0172.INDP287.PROD.OUTLOOK.COM
+ (2603:1096:a01:1af::16) To SA0PR12MB7091.namprd12.prod.outlook.com
  (2603:10b6:806:2d5::17)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA0PR12MB7091:EE_|CH3PR12MB9027:EE_
-X-MS-Office365-Filtering-Correlation-Id: 73de90a0-7262-406e-62a2-08df54678d4c
+X-MS-TrafficTypeDiagnostic: SA0PR12MB7091:EE_|CY8PR12MB8337:EE_
+X-MS-Office365-Filtering-Correlation-Id: 1bb731ee-ab1f-4ad2-24ac-08df54680ce9
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|1800799024|366016|23010399003|376014|11063799006|4143699003|6133799003|22082099003|18002099003|56012099006|261021123027099003|261021121427099003|261028144727099003|261102123227099003|261022105027099003|261026140227099003|261009223027099003|10067099003;
-X-Microsoft-Antispam-Message-Info: slE5/QC+ITXr3yCTfMCGkMQRwMPqM1swaK2LSPvgOAKraBHOynHSTtOQkJLIEoW2otGJJ+XrF3PMHkqzTPf1RhRBtNCpw82dpZmDrv+tMqN8SvnCmNYc2X0yEq/Y5v7/nu477YAFBSfnVtdOQWtnrB6DL05IvJQmDBJdHKljgmmRnEuJ9WK+gF+uhFE/+6UhpR7IhGJUtG8Jh7+/qtwVbXgLaIQ/KStk4+rtv1Lp/kMlCO1Rcm1b+pigKRraWDhsCzKqQT0saUWCRpRCXD4IaBlzId3whcIyIQJbm3aoHyPjVDuEPQlGh3F2niuVxw+ZkVH1RUSlGQw4BblbvqRJr9JNChBZ3wWmILNEHMcFrf7f5pPG9uxVc2wC7uzlCpBhlN1cZ562vUA/oyokmDY7WSvdbFmp+R8lex1hyTapv4zMZZw4siEnS/y2w8S2eG2weVHQDSnFbH7Egpqmm/L0EQxmuHkxH1gUVDTIxb100XQxdjZXQdTA4Huwf7uH8hqq6z3GTyetG4Knd9nonAv32yRlV9ZTY+f2ZKE6fEiTDw9426eWfBeha3R6X/Is5WrBrfUXn+X2Hyvir9fHLP+79xLIAhEkQhNdjXLoYv3+DsqUpkCq0TLvv33kKIHspTtZi+qeEQNGcLYdrrGQlGng+Gl21oPRpuiinHcBt1utHx0=
+ ARA:13230040|366016|23010399003|376014|1800799024|5023799004|11063799006|4143699003|6133799003|261009223027099003|261021121427099003|18002099003|22082099003|56012099006|261102123227099003|261026140227099003|261026121527099003|261022105027099003|261028144727099003|10067099003;
+X-Microsoft-Antispam-Message-Info: 6Kg39zGxGXyqkh1ZlfT8ntlw65Cq6vhhzxhETeMjGrxb+vs7ZqcTxxww2+1G1ebSZ/IUvB4qffAf/OfK5vuRMp8arwo20c/eu9yOFM5XvL7l2JR/GYajtH8YxlrVVW5LbfcnOofYX0vM8h0c2XWL4Tcvv1quzGgo2DNykpGxR+lNufN4NqON75m5KkXhKX+mJtLj7QEzMaZ6Eor+8sgLFXpssLEf6AgmU4ZUZLVgfhsPemsNVfenH56JHDtvditY4eoczQTSmyBQ7GILMwXhHU18lQ/khdhAJaEXs4ghgXjSCR6Jr6AxMcLnjO16MKCK1IIqfMuDrnYNM5YrAck61xfPkfuvVvohc1V8C2I3oEl7/yE4merR/6dy1VIDDYvUrU7iTnN5Bs9AhS1BYfc589vEnQ/8yuIipA3m9xS2aUD9/4UMsL9/Ba7YwQX9iW3v73s4VAwViENpCeclzmPo/VCGRd5rHPWs8VgUAHRnN5pSdWOw1c3cv/Y3vnN+K0XrUGUgSTO/8iVJ+Q+3mxyGIlp9zIam3D5zZ/NZVnAIk+jOxWbn4C9A43hc+dq0pOjcDN/oCq0SdiY+rXgsmqtWkV5rVJPDYO0X8AI+4oXfmRlsIhYyfzQU2qKnP/7zHfSfmLmqsb8/FDhYGtlK+eAFIFaGunnBgHczf8vPu6E5Q64=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:SA0PR12MB7091.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(11063799006)(4143699003)(6133799003)(22082099003)(18002099003)(56012099006)(261021123027099003)(261021121427099003)(261028144727099003)(261102123227099003)(261022105027099003)(261026140227099003)(261009223027099003)(10067099003);
+ SFS:(13230040)(366016)(23010399003)(376014)(1800799024)(5023799004)(11063799006)(4143699003)(6133799003)(261009223027099003)(261021121427099003)(18002099003)(22082099003)(56012099006)(261102123227099003)(261026140227099003)(261026121527099003)(261022105027099003)(261028144727099003)(10067099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?ZmxNMXVORDJZeHBPbXJtSHo5ZEdYSzFLcUhPMG5HQTZCL0lkSkVZWGp5L042?=
- =?utf-8?B?N1liS0w1eGJlc0lqNUdtZFlicHlGUkMyZVE2SnZWeGY3Z1hGdGhYM1FOSFhk?=
- =?utf-8?B?MldXTW1qOXhuczBWNllEQzdZZXc0anFrKzk3UEUrdHZxVjM5aGNNLzNyNWRh?=
- =?utf-8?B?QnFGYS84Z0p6b3JRWllNT29KQWlSQTRNcVpsZUZ3UDNYUFIvaUtScjBGR210?=
- =?utf-8?B?OEN0RFRDT29EcEE1TzdYZUQ3WE9MUWpNa3JZQU93dUNDNVRRc0FXaXhQS0xH?=
- =?utf-8?B?T25RQ0l0S0g3UVVqTHR2ZGNHbHdIK05RcHlabEg0Z0tJRm5Ha1cwR1c0NUhv?=
- =?utf-8?B?YXRkd05iR1FvaDZsRUFsOEZiWjljcUlSUmJNOGlCa1NnVHdSUmdVTmhrUzla?=
- =?utf-8?B?Ukg3UXVxNEJ3bTI1NVA4a0o0MkhobVZoQ0laYjloZndUcFNVOHk5VkFNc1RW?=
- =?utf-8?B?a3hKQXFLTFVnZy9GNjc1TFFML1hLZ21MZ0k2RTdicmZHSjZOK1VnUExCQmt5?=
- =?utf-8?B?T3JJTFIwMkZOZ2ZodTM3NVZhbEVhck1DalNUUnk3WFNIQ09tTlljMzRDRWQ2?=
- =?utf-8?B?a0JoZnJ3eUkrNm8yQXJOLzZ3V2E0aDJhSVJ1anVpRVVOaGFmWVRMT1Nob3BX?=
- =?utf-8?B?YzRBcXV2cVNxYVdDR1pGeC80YzhtTFRielF2aTY5dlhvbjVlYTl6bkcrY1F4?=
- =?utf-8?B?V0JCbjBkWm9xVkY3UkxveG1EejZ4dll5ck12c3hrbitKek1tWjRIRUlaM3lk?=
- =?utf-8?B?aldZWXlZYlQ5M1JEL3FMZjJYeW1mbXhSTG1ZYXlmTUVJbzhWeWpFZmRFVzdG?=
- =?utf-8?B?eFJ2c0d3dGVKemxDTzJqK0UvM2Jzd1dKM3VGYWE1UkhVMXdFM2ZPd25uUXBv?=
- =?utf-8?B?QjUrSk1LQWdVenpzQmNsRlZFamxYQ0dVK0M1WkVLQ1dzWXFtZ09SV09QZTJ4?=
- =?utf-8?B?TGIrNHYrdmNOSkc1akJtL0xtekNVYzJTQ0hubWNiRmE0N001akpqNXQ4cmpl?=
- =?utf-8?B?Qk5DaDlqVGhwMzZDQXAvWlU0dlpmV2tIY2VuNkEzTnhjZEZYcCtHSnhpQjAw?=
- =?utf-8?B?enFDVFgyVXRFSGt3a0FPZnR2MEErS1A0VWoySkZqd3l1Kzl1YXpDbmxuWUt1?=
- =?utf-8?B?QWR1VFEyVHRhM2tnbXFuYWNCalYyVHRpNlEyNG5RN1RRVkpMV1gxSmptcGZY?=
- =?utf-8?B?Uk56SFpXRGZzcDFiUmNLTnN4Y2ozWGFna25SMHVxUWgxYk9wUkJqeE5mN2la?=
- =?utf-8?B?Q3owSVVaUStCMDlNK2NpTzVkTmpxZ1N3NlN4V0w0allTWjJXUDYxUm9BUXIw?=
- =?utf-8?B?MjBOUlZhbi9kRmRMSHUvd05NOFlqUi9ubmFsYkJ4K1FnV1FwZlhXcndad2V2?=
- =?utf-8?B?djJkRVUvRHdxbzNwc1ZFdUJBcXY4Y1AydW5peGtnK012ZWFZQTZOeTBvMW0r?=
- =?utf-8?B?S3Fnc0hTbDZETW1MQU5QREVMQ0c5dWJYWnBwMHJxUVRPYmNHbUVIYVR2eWJJ?=
- =?utf-8?B?WkNsZmlNNGNXd2RZamVRZHQ3WEFCSm15S0VLTmQ1Y3hXVThpSG1KWktIdUQr?=
- =?utf-8?B?OE92NVFpOXV4Z0NKd0hiZ1BCMWl3K2NZenNDODVWd0VHb1FlbkVHV3lvdzYv?=
- =?utf-8?B?VWxnQWo5V0djSGlQVW1jd25qbTdLdXZGc0pyZjc5d0hUYmtwN3EzYVU0NG1r?=
- =?utf-8?B?RmFqaVg3NFIzdmF1Q2Fwc2RjOWJST2dNVjZQaEFJVmc4KzBFZkxpYVhXTk9x?=
- =?utf-8?B?d3JJQ0dNMU9xTEV1QndQT3NHUS9TY1pFaWJMejloRlR1aDJ2enFPb0d4Umdo?=
- =?utf-8?B?NjZpV2V6Ym13T3lMbWZDNjI4THpYK2hJVjNRKytvOHBqdyswQXVjRDBNOVhJ?=
- =?utf-8?B?bkVLd01lSHNXY09YLzlyY1NEOGYxNUVNSFNIeDJDcjloaUJOVVdINE9ONzFw?=
- =?utf-8?B?aEZRVEJuQUU0WFc5K2NlendmR0cvOG55eWJCQ2RXaytBdHhVTytTY2FTZGxP?=
- =?utf-8?B?N1BwV0FzM3pQS3cyUU5hcWdwYmtGS0dsdE5rWDRPV1ArN09pK0kyNGdSMjdU?=
- =?utf-8?B?WE9oeWtFaXltSTRwc0hqblREcEZPVlRPQVlINUxtWWtqNFBETzFONllzbVUx?=
- =?utf-8?B?anByQ01GTGNHR3l2UFFaWkVhbllkTGlncE94ZnlTc05Mb2xDYkJSdGhoeUdT?=
- =?utf-8?B?WUZTa1ZzTUUxM3RRQkx2dmxkdXg3bEZVMFdFKzZqZjBIa3MyZmE1T1lldWwz?=
- =?utf-8?B?Wlo5L3Mxb1phNzhZZFNNNlg0dVYxN3Rjc2hIaHBVSjVRU2dONGh1S1dWLzRD?=
- =?utf-8?Q?Rp88TiWKPQlaaIUgSO?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?azNIVnhnaVROSEd6cER2ekRPNGJRWEZQQm9HdWNrN3lFZ0pNb0lwSGpPSUZK?=
+ =?utf-8?B?djNxNm5LL3hrWkIzeDlEQkZZcXJ1SXNEVjNsaThHc2lkdzZPMG16akNwa3Zq?=
+ =?utf-8?B?MlgwTDFBREF0N2cweHN2SS9mMk94YytxWlpIVXRuMXVMZUZZSnBhM2J3ZXhB?=
+ =?utf-8?B?b2FHMHZnb0habktmSkJGTnNXbjdSWGZqUlhBeXhZbm5DcmdzQmVxb1E5WmJl?=
+ =?utf-8?B?QlJVRTZURHYvdTNqVlp1cFdQUXpuRStVdFpHM09idVVjRWh0UnhET2VUb2x1?=
+ =?utf-8?B?dFFmQlYvTUxZSm9TWGYyelI4NGlvRVJ4N0E3VU5nVXJpWkxPUmk5ZmdnYjB2?=
+ =?utf-8?B?K2FmRXZ0ejA0OG5DNlJ0WUllZk1KSHM5UVU0U1U5TnRmTG90V1RHMDd6cEha?=
+ =?utf-8?B?aFNzRDNESHBnL3htMFVWREpIRnhmYVJVcjFYMDFkS2twNEo1aE9Rdk5KWlY5?=
+ =?utf-8?B?RFJ1YmRXK05GRDVsa3k4dlNjbUQybTZnR0I4WFZUNHN0V2RDNWdkbFhINVoy?=
+ =?utf-8?B?cy8xU1NDUHJWZXl2TEU5c0hWazJCdFg2UFlqaFVTby95TjFXbnlrYWVjNU9l?=
+ =?utf-8?B?TVp6UVRQb3hvT0JBSFZQNzBQYTVRTW9va1NxNWRITExoWWZwa2NQWmJxV3pn?=
+ =?utf-8?B?aXNENU5GYnBMWEtvZWJzRlVZOGlMOGNZR3grU0hyanRQVHkvQmNibjFscnFw?=
+ =?utf-8?B?NnFoMVNXa3Y2SEhaVS8rZnlBYUVvT3JWZHJ2WWRSOTk0SVEyZDZya2VYdlhC?=
+ =?utf-8?B?UFR2c3RaZ2dvem94TUNhcUc5aEtublB4VnpPRU1VN2JacHlNcjdaVHJJYXFD?=
+ =?utf-8?B?aVRlYkY4VUVzN0JlZ0lHUEJVaGE3TlE3N09uaXk1eHVKSnRKVGpWTU04KzYv?=
+ =?utf-8?B?SVJKbmRpUFp4YjBhSks5ek9tNzVzemd1VXdabitVaHpvVjQ4bVlsMEFtZFA3?=
+ =?utf-8?B?ZUpuajFEY2NXcVNPMnZ1bUdoWGZPandVZU5Td256SFZicWZpcjFzakFFaDEz?=
+ =?utf-8?B?NG5LMndGMW5mb3g5M3EzYTd1K2pHVlZjWFIxR1dSRFRHTlArMzFQNkhMdFgz?=
+ =?utf-8?B?QW5VWll0M016K2hQR0xjNkNweU01eXl1eWJad3NIOHlnV2RSbGJIdU9IbXNy?=
+ =?utf-8?B?eGRpeVRhMC9PcEdUaFNLWlRXcEZsUCtVK2tIN1RJbEYwYUx3R0pWNk90ZzNH?=
+ =?utf-8?B?b0trMlQxMkNoLzlPMURBWVpHblZtalhiY25qMFVXR0VUWnJ0cFdjRXhxalE0?=
+ =?utf-8?B?ZHVvRmh4cWhNR0NXOFVnSzVJUlozM2xvMDF6T3NFaGNQcWUxMzFGckN5WWl1?=
+ =?utf-8?B?Um5MSGpyUm9jUDlUV1dPN2V4QXc1SjRkbjk5RXoyMG5aSUVOOVM3cGl1Rkdu?=
+ =?utf-8?B?Y2VJK2l3dERjVFFHS2NUNWN5SnRNRG9VSVEwdUNjbklDVTFrdHVINGlIZTdD?=
+ =?utf-8?B?U0lRakgva2RHaUFnUkovY3c5V292TEk0OU1RaVlrZ1FPaHQ0dGxad0VvRGxy?=
+ =?utf-8?B?cEhCUDgxSUw2djBSYXBLVnhuYStBVFdkMGhWTVJTNzVKTGtUR1FjRk9YbUVT?=
+ =?utf-8?B?a01TSVhOTzNMcnlhN1o1YlJLZFNFVzcwd3ZzVzNuQ24vMHE3emlDNkVKZUlj?=
+ =?utf-8?B?Q1BaNGNMVnFSYjRCeXZ2VUdTMzNzdkRmcnhka0hPSU1EY2tpUm9Fd0dVOTRj?=
+ =?utf-8?B?OHh1eExuN2JjWS9XMmJMamU1RXYwbWJERXhrdVZNRjVzYnpEWTFxWWZLOFRm?=
+ =?utf-8?B?N0hZR0crbUlqTGNsamRJTHpVQnVNSU92bUNGVzBNNzZBM2ZNalIxcGZrcUNL?=
+ =?utf-8?B?Q3Vsa1lRNi9qMUR4VUtHbFNQUlcybGtKK2t3d1Fnc2lLZnIrU3NCUUt5MVBW?=
+ =?utf-8?B?ejFVZWhmbzZUVHpVR0NyWlRJOG5TbG5zZ1ptR3YrdDFseDF0RGlpUVFhQ1lZ?=
+ =?utf-8?B?NUd4SmxlWkt0Q09nQ0RrZTE0aWhSQURaZ1hLa3BRK0YvNmtkc0Z5ZWRkQ1Vk?=
+ =?utf-8?B?NDdhbDNoSS9BS2dyYVdCZTdXV201d1FPZ1lmVzZMZFRtVEV1YkxiTTBVZjAz?=
+ =?utf-8?B?YWhJN2J2VGEyWVdOQm4wV1YyOElEaVVDWm5nbVhBK1NVTUt0dlVJcTNsV25C?=
+ =?utf-8?B?b1RvdWpkdjhpc0g4QzBXVndJRjBaODFVOFg1RlZwV25MM0dCc0pLVlZQbkl1?=
+ =?utf-8?B?RnJGUXROYmpSVnlHeXg2MDlscmFISjYwZjQ4M2hXVWRqQzYzbnpCRy9VeEhj?=
+ =?utf-8?B?QWlkOEtxcGxXaENqR2JmRm42RFA5ZkU1VVptdktNNUJpTXB6NUQ1UlZKVjdP?=
+ =?utf-8?Q?s+H7KPyYkw+Ac8V9uN?=
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 73de90a0-7262-406e-62a2-08df54678d4c
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1bb731ee-ab1f-4ad2-24ac-08df54680ce9
 X-MS-Exchange-CrossTenant-AuthSource: SA0PR12MB7091.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 13:39:44.0508 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 13:43:18.1737 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 1Z8d4b3AKEucZeUu5LY0A9YdTiISLc4CS+OhSIm6eWZtP/gR7w+Mja/2ex4JvZcy
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB9027
+X-MS-Exchange-CrossTenant-UserPrincipalName: NLJ7hIlZYiAics/Jj8uOKiDQuA/AgtBt7ZfJ8cLZHX3A0cN0vi4QKuXRnjRukKBy
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR12MB8337
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -137,67 +139,88 @@ X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-<ping>
 
-On 26-Nov-26 10:31 AM, Lazar, Lijo wrote:
-> <ping>
+
+On 07-Dec-26 4:45 PM, Satyanarayana Yandapalli wrote:
+> Reading pp_dpm_fclk on SMU v13.0.5 currently returns an empty result.
+> Although SmuMetrics does not provide the current FCLK, the DF P-state
+> table contains paired MEMCLK and FCLK values.
 > 
-> On 23-Nov-26 9:48 AM, Lijo Lazar wrote:
->> Deep sleep clock levels are lower than min clock/2. Report as deep sleep
->> level only if current clock is lower than half of min clock.
->>
->> Show current, min, max in ascending order for fine grained clock.
->>
->> Signed-off-by: Lijo Lazar <lijo.lazar@amd.com>
->> ---
->>   drivers/gpu/drm/amd/pm/swsmu/smu_cmn.c | 26 ++++++++++++++++++++------
->>   1 file changed, 20 insertions(+), 6 deletions(-)
->>
->> diff --git a/drivers/gpu/drm/amd/pm/swsmu/smu_cmn.c b/drivers/gpu/drm/ 
->> amd/pm/swsmu/smu_cmn.c
->> index 4b31c99ab7e9..b83ee7cf56e3 100644
->> --- a/drivers/gpu/drm/amd/pm/swsmu/smu_cmn.c
->> +++ b/drivers/gpu/drm/amd/pm/swsmu/smu_cmn.c
->> @@ -1428,8 +1428,8 @@ int smu_cmn_print_dpm_clk_levels(struct 
->> smu_context *smu,
->>       min_clk = SMU_DPM_TABLE_MIN(dpm_table);
->>       max_clk = SMU_DPM_TABLE_MAX(dpm_table);
->> -    /* A clock below DPM0 is reported as a special deep-sleep level. */
->> -    is_deep_sleep = cur_clk < min_clk;
->> +    /* Deep sleep threshold is half of the min clock */
->> +    is_deep_sleep = cur_clk < min_clk / 2;
->>       if (is_deep_sleep) {
->>           size += sysfs_emit_at(buf, size, "S: %uMhz *\n", cur_clk);
->>           level_index = 1;
->> @@ -1475,11 +1475,25 @@ int smu_cmn_print_dpm_clk_levels(struct 
->> smu_context *smu,
->>               } else if (smu_cmn_freqs_match(cur_clk, max_clk)) {
->>                   lvl = 1;
->>               } else {
->> -                /* NOTE: use index '1' to show current clock value */
->> -                lvl = 1;
->>                   count = 3;
->> -                freq_values[1] = cur_clk;
->> -                freq_values[2] = max_clk;
->> +                /*
->> +                 * Current clock may lie outside [min, max].
->> +                 * Print values in ascending order.
->> +                 */
->> +                if (cur_clk < min_clk) {
->> +                    freq_values[0] = cur_clk;
->> +                    freq_values[1] = min_clk;
->> +                    freq_values[2] = max_clk;
->> +                    lvl = 0;
->> +                } else if (cur_clk > max_clk) {
->> +                    freq_values[2] = cur_clk;
->> +                    lvl = 2;
->> +                } else {
->> +                    freq_values[0] = min_clk;
->> +                    freq_values[1] = cur_clk;
->> +                    freq_values[2] = max_clk;
->> +                    lvl = 1;
->> +                }
->>               }
->>           }
+> Report the FCLK levels from the DF P-state table and infer the current
+> FCLK by matching the current MEMCLK against the table. If there is no
+> match or matching entries have different FCLK values, report the levels
+> without marking an active one.
 > 
+> Signed-off-by: Satyanarayana Yandapalli <Satyanarayana.Yandapalli@amd.com>
+> ---
+>   .../drm/amd/pm/swsmu/smu13/smu_v13_0_5_ppt.c  | 40 +++++++++++++++++++
+>   1 file changed, 40 insertions(+)
+> 
+> diff --git a/drivers/gpu/drm/amd/pm/swsmu/smu13/smu_v13_0_5_ppt.c b/drivers/gpu/drm/amd/pm/swsmu/smu13/smu_v13_0_5_ppt.c
+> index f95b15af436d..9ca3ae32978c 100644
+> --- a/drivers/gpu/drm/amd/pm/swsmu/smu13/smu_v13_0_5_ppt.c
+> +++ b/drivers/gpu/drm/amd/pm/swsmu/smu13/smu_v13_0_5_ppt.c
+> @@ -870,6 +870,8 @@ static int smu_v13_0_5_emit_clk_levels(struct smu_context *smu,
+>   {
+>   	int i, idx, size = *offset, ret = 0, start_offset = *offset;
+>   	uint32_t cur_value = 0, value = 0, count = 0;
+> +	bool found = false, ambiguous = false;
+> +	uint32_t mclk, fclk, current_fclk = 0;
+>   	uint32_t min = 0, max = 0;
+>   
+>   	switch (clk_type) {
+> @@ -928,6 +930,44 @@ static int smu_v13_0_5_emit_clk_levels(struct smu_context *smu,
+>   		size += sysfs_emit_at(buf, size, "2: %uMhz %s\n", max,
+>   				i == 2 ? "*" : "");
+>   		break;
+> +	case SMU_FCLK:
+> +		ret = smu_v13_0_5_get_current_clk_freq(smu, SMU_MCLK, &cur_value);
+> +		if (ret)
+> +			return ret;
+> +
+> +		ret = smu_v13_0_5_get_dpm_level_count(smu, SMU_FCLK, &count);
+> +		if (ret)
+> +			return ret;
+> +
+> +		for (i = 0; i < count; i++) {
+> +			ret = smu_v13_0_5_get_dpm_freq_by_index(smu, SMU_MCLK, i, &mclk);
+> +			if (ret)
+> +				return ret;
+> +			if (mclk != cur_value)
+> +				continue;
+> +
+> +			ret = smu_v13_0_5_get_dpm_freq_by_index(smu, SMU_FCLK, i, &fclk);
+> +			if (ret)
+> +				return ret;
+
+The idea with DF Pstate is once you get the pstate index based on MCLK, 
+use the same for FCLK. In this case, you could just break once Pstate 
+index is found using MCLK. Only check if you have a valid pstate index 
+for printing the current clock.
+
+Thanks,
+Lijo
+
+> +
+> +			if (found && current_fclk != fclk)
+> +				ambiguous = true;
+> +			current_fclk = fclk;
+> +			found = true;
+> +		}
+> +
+> +		for (i = 0; i < count; i++) {
+> +			idx = count - i - 1;
+> +			ret = smu_v13_0_5_get_dpm_freq_by_index(smu, SMU_FCLK, idx, &value);
+> +			if (ret)
+> +				return ret;
+> +
+> +			size += sysfs_emit_at(buf, size, "%d: %uMhz %s\n",
+> +					i, value,
+> +					found && !ambiguous &&
+> +					value == current_fclk ? "*" : "");
+> +		}
+> +		break;
+>   	default:
+>   		break;
+>   	}
 
