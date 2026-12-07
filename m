@@ -2,84 +2,87 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1D12606A31F
-	for <amd-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 04:12:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1810C606A31D
+	for <amd-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 04:12:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pgq3YCQ7
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=yiyuzhou.io header.i=@yiyuzhou.io header.a=rsa-sha256 header.s=zmail header.b=YDsnXz4U
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0805210EB96;
-	Mon,  7 Dec 2026 04:12:01 +0000 (UTC)
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com
- [74.125.82.180])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 81A6210E125
- for <amd-gfx@lists.freedesktop.org>; Sat,  5 Dec 2026 05:38:16 +0000 (UTC)
-Received: by mail-dy1-f180.google.com with SMTP id
- 5a478bee46e88-387486ad5abso2615587eec.0
- for <amd-gfx@lists.freedesktop.org>; Fri, 04 Dec 2026 21:38:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796449096; x=1797053896; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=W6BDxFmT8ZuGv1dNP9wEb0iU4ZOIfOy/tDSheNErqgc=;
- b=Pgq3YCQ7C69PO8P7wuXiZWFOgWV+F34/9n+tJhly69YE5MusVZrY9zRpkQZM6wMs1f
- q6vCai7pvTHq5TMAtvQTISoQrATGEUeQlyvT8JeSvJUQ7QbNShKaMnvcnw6c1OxIuICS
- tpdGcf/2739dip5Rd+T6gtNmrVt0KxClSeLAiTgkXhXwydF84NTvK1Wy6l8opSw+sa3D
- GoMh7/XddG6eryb3vuq7uzcIdI4C2X/U3NGFTalb95dAIOQvgIhWTzQ+L01Us/fMeKqG
- 9QbJW/DMjyNt0MjLYASE7w67eLMSUXJiJz4CpWOuoHbYtLWpzW0ELubzos5sM2AmHzbw
- sgdw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796449096; x=1797053896;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=W6BDxFmT8ZuGv1dNP9wEb0iU4ZOIfOy/tDSheNErqgc=;
- b=hm8OgShyMeOiamfU4lzayR+ZdQZp1V8psExPWTmO4tu2UXchVs70lHC7dU6SJjvWrl
- vG+2CyqDkEGQrw3tAqoN8qIiNBc5TeUsxJPtdKsC+l17nmXli8sxpTpCtKIAF80h1Qre
- KID7O2lq0Th3NKF9ZjCloeCxiPeKIYaTZhbmGkWib6/Dy3NQm4TNgeNp4hM1T7NfKlNM
- xplQeLcprHmbMsnN25OJYxTeC7Up1vpWz6mUSC1Nvhpr3vQOrLxJ5+X8uKZ91ClasOhN
- UbKGca25Q9OOxekCGMoOIsMrOS2pCUZcHkKxnt9CE4dGCDGNBq3vtI2DrquS8RRN4kIw
- tFLw==
-X-Forwarded-Encrypted: i=1;
- AL+hErGQaFeuxTet9M0ARTCiHhUN/vCIVtJQKcAiz6skyCdDSWq1JJdV1njjrCbgVHbONVt7gbusRXYB@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uGKZPzu6XKGCvvCjT3Zynyuq4XN8DTasdQ1nAOqs/A3/3aaZtPP
- JkQ+prZOSZ3eeww1lhhk/UJ1xttc4GK5STQboir9Tdk6kXLM6M7Tm2BZ
-X-Gm-Gg: AZFdTZe4rY/E3CQlbJnoxVFUaLDXaiBX5x5kVqdwUzJ6PbA55S5Rr4+NFvylzuAIz3r
- 8iy6oupedawAI9RiSMYaKynjXU5dymZhSS/r1oGfh4Z1ZpHnADoaKM7kxbAKHrIpSAy+4hYqPlY
- kGdfWT3QENtx5xwl74mB4oABINabbyZPugBWw22MCbsrILQqIkvrDkueMEj1I7L//ay8CD9nLz4
- /jsVP3/sx7RyaDfPiaLc7ufCLx/oSDH9Ij7AJlD/WzuPRehoQcsn8DNyjdDbnX1UUyMJPyvrW0r
- bigWPoKuFm/DJ21Kq9hGKbY1Qz/55HFuIx7xaqhjtUwRabgrdpzznEizull6b/yFs3lmty57NMs
- Xrp/0nLQTXv2S4agAU+Ef9g+DCiwxL/uE7ZCPzZEQIdy/UUThDJpO2BMYUCVKes70X+gNlGkmDy
- 1zUiJbZY6ZORZ0GmVPGJsWy5YGTnhQWdz8N9eMOpxZty7AVyNuW56UXuxKmVBh1V/6xZoH3CoIn
- RMCUNorr+w9FbqExFBOqLRYzJrXXD9VQvjPf6DezWK84xfYA8PcIFIT1l2IU6565MrfC10ybGYb
- tm+TsAhZH5cgCrAIrpAaTTXBOssVFAl7R8N5adg6m3NURzw939EESvxxiP4g1TpMwQ66zbs2pwu
- Q3E/2x1G6xcfANmYdmBXv5rfu+LScR/mVX0gpO+bzmZgnxw==
-X-Received: by 2002:a05:7300:4351:b0:383:71a:2b14 with SMTP id
- 5a478bee46e88-3875216184emr5232939eec.10.1796449095590; 
- Fri, 04 Dec 2026 21:38:15 -0800 (PST)
-Received: from lwq-server.tail118c18.ts.net ([74.176.208.23])
- by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-387522491dasm14942808eec.28.2026.12.04.21.38.11
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 04 Dec 2026 21:38:15 -0800 (PST)
-From: Yaohan Li <shunsheng1218@gmail.com>
-To: Felix Kuehling <felix.kuehling@amd.com>,
+	by gabe.freedesktop.org (Postfix) with ESMTP id 63F8010EC8A;
+	Mon,  7 Dec 2026 04:12:02 +0000 (UTC)
+X-Greylist: delayed 906 seconds by postgrey-1.36 at gabe;
+ Mon, 07 Dec 2026 01:37:49 UTC
+Received: from sender6-op-o15.zoho.com (sender6-op-o15.zoho.com
+ [165.173.180.15])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2DB9D10EB07;
+ Mon,  7 Dec 2026 01:37:49 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; t=1796606557; cv=none; 
+ d=zohomail.com; s=zohoarc; 
+ b=WubWxiw5gVTziyn7Hv3wfg6XDRD5GogsiutYROhz/zUudfTscH7a1wkYpH6srkXNouBSSqpCzFvzZiiJGuWeU2dVGjGZj3l91cQTd9Z3rZP7WypiMkaNS5NrOycgZi4zCU69TStH9r2T0g0I+qbMRdrnI+toYkSnMiTFVG1uaFI=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com;
+ s=zohoarc; t=1796606557;
+ h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To;
+ bh=TZLWiA9tZ4pIdtfH5CB7mNiEzc0m9IyIaD6263DWI6k=; 
+ b=d4slp0rYKt0ITDWJ+6yViIHpV+dM4855UbmR3owB4oFaP1tLjhlZN6NPVQzDyzS6ZriTRU3EKBQh4sN4G02oR8xTHDDOzJMSa0mUZww4PKmtlUJ2mlwFwy2VKwAORPAaqjzq/Uj7HrXqEwrjuVnZ9YjJYmUGibtV+TF8eOLcVgE=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+ dkim=pass  header.i=yiyuzhou.io;
+ spf=pass  smtp.mailfrom=yiyu@yiyuzhou.io;
+ dmarc=pass header.from=<yiyu@yiyuzhou.io>
+DKIM-Signature: a=rsa-sha256;
+ b=YDsnXz4UVevOo3euAzyyF45s057ft8fex7l0MPlzLqedNe9VWrHuEIrQVG4IQqmj5yE40MPXMq66wXXuo+ljhh63XHV78zarHzjY16UDpCTfx0mqcnRWQxNFKbncpUNUAcT7w+Lz8gNxzunny83/I92NhnqNyCPFvAiiSeQC8JQ=;
+ c=relaxed/relaxed; s=zmail; d=yiyuzhou.io; v=1;
+ bh=TZLWiA9tZ4pIdtfH5CB7mNiEzc0m9IyIaD6263DWI6k=;
+ h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796606555654368.3514030312725;
+ Sun, 6 Dec 2026 17:22:35 -0800 (PST)
+From: Yiyu Zhou <yiyu@yiyuzhou.io>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: Yiyu Zhou <yiyu@yiyuzhou.io>, Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
+ "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+ Shrikanth Hegde <sshegde@linux.ibm.com>,
  Alex Deucher <alexander.deucher@amd.com>,
- Christian Koenig <christian.koenig@amd.com>
-Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Philip Yang <Philip.Yang@amd.com>, Oded Gabbay <oded.gabbay@gmail.com>,
- Kent Russell <kent.russell@amd.com>, amd-gfx@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v4] drm/amdkfd: invalidate destroyed events and track all
- active waiters
-Date: Sat,  5 Dec 2026 13:38:08 +0800
-Message-Id: <20261205053808.2811171-1-shunsheng1218@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <cb4ec6c4-897c-4652-af23-5d6a1dd35470@amd.com>
-References: <cb4ec6c4-897c-4652-af23-5d6a1dd35470@amd.com>
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
+ Rodrigo Siqueira <siqueira@igalia.com>,
+ Thierry Reding <thierry.reding@kernel.org>,
+ Mikko Perttunen <mperttunen@nvidia.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>,
+ Jonathan Hunter <jonathanh@nvidia.com>,
+ Sunil Goutham <sgoutham@marvell.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Ratheesh Kannoth <rkannoth@marvell.com>,
+ Geetha sowjanya <gakula@marvell.com>,
+ Subbaraya Sundeep <sbhatta@marvell.com>, Alex Austin <alex.austin@amd.com>,
+ Andy Moreton <andy.moreton@amd.com>,
+ Brian Norris <briannorris@chromium.org>,
+ Francesco Dolcini <francesco@dolcini.it>,
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+ "Martin K. Petersen" <mkp@kernel.org>, Nilesh Javali <njavali@marvell.com>,
+ GR-QLogic-Storage-Upstream@marvell.com, "Theodore Ts'o" <tytso@mit.edu>,
+ Jan Kara <jack@suse.cz>, Trond Myklebust <trondmy@kernel.org>,
+ Anna Schumaker <anna@kernel.org>,
+ Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>,
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, Kees Cook <kees@kernel.org>,
+ linuxppc-dev@lists.ozlabs.org, amd-gfx@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org, linux-tegra@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, netdev@vger.kernel.org,
+ linux-net-drivers@amd.com, linux-wireless@vger.kernel.org,
+ linux-scsi@vger.kernel.org, linux-ext4@vger.kernel.org,
+ linux-nfs@vger.kernel.org, linux-i2c@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org
+Subject: [PATCH] treewide: fix typo "accomodate"
+Date: Sun,  6 Dec 2026 17:22:24 -0800
+Message-ID: <20261207012226.3663099-1-yiyu@yiyuzhou.io>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-ZohoMailClient: External
 X-Mailman-Approved-At: Mon, 07 Dec 2026 04:11:42 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -91,360 +94,312 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	T_PDS_OTHER_BAD_TLD,USER_AGENT_GIT autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Fix two event-destruction lifetime issues:
+Correct "accomodate", "accomodated" and "accomodation" to their proper
+spellings. scripts/spelling.txt already lists this typo for checkpatch.
 
-1. RCU readers can access kfd_events after they have been destroyed.
-   Remove the event from p->event_idr first, mark ev->type with an
-   internal KFD_EVENT_TYPE_INVALID state under ev->lock, and check the
-   event type under ev->lock across the RCU signaling paths via a
-   spin_lock_event_type() helper (and in set_event_from_interrupt(),
-   returning false so partial-ID interrupts fall back to the full scan).
-
-2. ev->wq.head does not track all waiters referencing an event, because
-   waiters with satisfied conditions are never queued on ev->wq and
-   others are auto-removed when woken.  Track all active waiters on a
-   separate ev->waiters list so destroy_event() clears every stale
-   waiter->event pointer and wakes any wait_for_all task still sleeping
-   on another event.
-
-Fixes: 5273e82c5f47 ("drm/amdkfd: Improve concurrency of event handling")
-Fixes: 34d292d57973 ("drm/amdkfd: Asynchronously free events")
-Suggested-by: Felix Kuehling <felix.kuehling@amd.com>
-Cc: stable@vger.kernel.org
-Signed-off-by: Yaohan Li <shunsheng1218@gmail.com>
+All changes are in comments. The copy of include/uapi/linux/elf.h under
+tools/ is left alone, as tools/include/uapi/README asks; the perf tools
+maintainers sync it separately.
+Signed-off-by: Yiyu Zhou <yiyu@yiyuzhou.io>
 ---
-Changes in v4:
-- Shorten the commit message per Felix's summary.
-- Drop the redundant changes in lookup_signaled_event_by_partial_id();
-  set_event_from_interrupt() already validates ev->type under ev->lock.
-- Keep wake_up_process(waiter->wait.private) when
-  list_empty(&waiter->wait.entry) with a comment: in wait_for_all, a task
-  whose first event was already signaled (or auto-removed) is still
-  sleeping on another event's wq, so wake_up_all(&ev->wq) cannot wake it
-  to return KFD_IOC_WAIT_RESULT_FAIL.
-- v3: https://lore.kernel.org/r/20261204042056.411925-1-shunsheng1218@gmail.com/
+ arch/powerpc/mm/book3s64/hash_native.c                | 2 +-
+ drivers/gpu/drm/amd/amdgpu/vce_v1_0.c                 | 2 +-
+ drivers/gpu/drm/amd/display/dmub/src/dmub_srv.c       | 2 +-
+ drivers/gpu/drm/tegra/hdmi.c                          | 2 +-
+ drivers/net/ethernet/cavium/thunder/nicvf_queues.c    | 2 +-
+ drivers/net/ethernet/marvell/octeontx2/af/rvu_cn10k.c | 2 +-
+ drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c   | 4 ++--
+ drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c   | 6 +++---
+ drivers/net/ethernet/sfc/siena/mcdi_pcol.h            | 2 +-
+ drivers/net/wireless/marvell/mwifiex/pcie.c           | 2 +-
+ drivers/scsi/atp870u.c                                | 2 +-
+ drivers/scsi/qla2xxx/qla_iocb.c                       | 4 ++--
+ fs/jbd2/transaction.c                                 | 2 +-
+ fs/nfs/flexfilelayout/flexfilelayout.c                | 2 +-
+ include/linux/i2c-atr.h                               | 2 +-
+ include/linux/time64.h                                | 2 +-
+ include/uapi/linux/elf.h                              | 2 +-
+ lib/rcuref.c                                          | 2 +-
+ 18 files changed, 22 insertions(+), 22 deletions(-)
 
-Tested in QEMU (x86_64, KASAN + PROVE_LOCKING) with a test module
-linking the real kfd_events.c (no AMD GPU hardware available): all RCU
-signaling, waiter-lifetime, CIK partial-ID, and CRIU tests pass with 0
-KASAN/lockdep warnings.  For wait_for_all with an already-signaled or
-auto-removed event destroyed while waiting on a second event (2000 ms
-timeout, no signals), destroy_event() wakes the waiter in <=1 ms with
-wake_up_process(), whereas removing it stalls for the full 2000 ms
-timeout.  Build-tested on x86_64 and arm64 with W=1 (0 warnings).
-
-AI assistance: Claude and Gemini helped with the test harness and v4
-edits; I reviewed the code, test results, and final diff myself.
- drivers/gpu/drm/amd/amdkfd/kfd_events.c | 122 +++++++++++++++---------
- drivers/gpu/drm/amd/amdkfd/kfd_events.h |   6 +-
- 2 files changed, 84 insertions(+), 44 deletions(-)
-
-diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_events.c b/drivers/gpu/drm/amd/amdkfd/kfd_events.c
-index 6e32a892d56f0..662476645a56a 100644
---- a/drivers/gpu/drm/amd/amdkfd/kfd_events.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_events.c
-@@ -41,6 +41,7 @@
+diff --git a/arch/powerpc/mm/book3s64/hash_native.c b/arch/powerpc/mm/book3s64/hash_native.c
+index ab2a80e59011..dac0ce89b4af 100644
+--- a/arch/powerpc/mm/book3s64/hash_native.c
++++ b/arch/powerpc/mm/book3s64/hash_native.c
+@@ -75,7 +75,7 @@ static inline unsigned long  ___tlbie(unsigned long vpn, int psize,
+ 	 * We need 14 to 65 bits of va for a tlibe of 4K page
+ 	 * With vpn we ignore the lower VPN_SHIFT bits already.
+ 	 * And top two bits are already ignored because we can
+-	 * only accomodate 76 bits in a 64 bit vpn with a VPN_SHIFT
++	 * only accommodate 76 bits in a 64 bit vpn with a VPN_SHIFT
+ 	 * of 12.
+ 	 */
+ 	va = vpn << VPN_SHIFT;
+diff --git a/drivers/gpu/drm/amd/amdgpu/vce_v1_0.c b/drivers/gpu/drm/amd/amdgpu/vce_v1_0.c
+index f8ad4688c58f..a196f37b549a 100644
+--- a/drivers/gpu/drm/amd/amdgpu/vce_v1_0.c
++++ b/drivers/gpu/drm/amd/amdgpu/vce_v1_0.c
+@@ -550,7 +550,7 @@ static int vce_v1_0_early_init(struct amdgpu_ip_block *ip_block)
+  * Ensure that the VCPU BO has a 32-bit GPU address,
+  * or return an error code when that isn't possible.
+  *
+- * To accomodate that, we put GART to the LOW address range
++ * To accommodate that, we put GART to the LOW address range
+  * and reserve some GART pages where we map the VCPU BO,
+  * so that it gets a 32-bit address.
+  *
+diff --git a/drivers/gpu/drm/amd/display/dmub/src/dmub_srv.c b/drivers/gpu/drm/amd/display/dmub/src/dmub_srv.c
+index 72fc28feefb2..ff2da754ff40 100644
+--- a/drivers/gpu/drm/amd/display/dmub/src/dmub_srv.c
++++ b/drivers/gpu/drm/amd/display/dmub/src/dmub_srv.c
+@@ -895,7 +895,7 @@ enum dmub_status dmub_srv_hw_init(struct dmub_srv *dmub,
+ 	cw4.region.top = cw4.region.base + mail_fb->size;
+ 
+ 	/**
+-	 * Doubled the mailbox region to accomodate inbox and outbox.
++	 * Doubled the mailbox region to accommodate inbox and outbox.
+ 	 * Note: Currently, currently total mailbox size is 16KB. It is split
+ 	 * equally into 8KB between inbox and outbox. If this config is
+ 	 * changed, then uncached base address configuration of outbox1
+diff --git a/drivers/gpu/drm/tegra/hdmi.c b/drivers/gpu/drm/tegra/hdmi.c
+index 54880e5d5256..6cd95f87ca3f 100644
+--- a/drivers/gpu/drm/tegra/hdmi.c
++++ b/drivers/gpu/drm/tegra/hdmi.c
+@@ -520,7 +520,7 @@ static int tegra_hdmi_setup_audio(struct tegra_hdmi *hdmi)
+ 
+ 	/*
+ 	 * Tegra30 and later use a slightly modified version of the register
+-	 * layout to accomodate for changes related to supporting HDA as the
++	 * layout to accommodate for changes related to supporting HDA as the
+ 	 * audio input source for HDMI. The source select field has moved to
+ 	 * the SOR_AUDIO_CNTRL0 register, but the error tolerance and frames
+ 	 * per block fields remain in the AUDIO_CNTRL0 register.
+diff --git a/drivers/net/ethernet/cavium/thunder/nicvf_queues.c b/drivers/net/ethernet/cavium/thunder/nicvf_queues.c
+index 3ffa672ca29f..8e5a7756f8ab 100644
+--- a/drivers/net/ethernet/cavium/thunder/nicvf_queues.c
++++ b/drivers/net/ethernet/cavium/thunder/nicvf_queues.c
+@@ -178,7 +178,7 @@ static inline int nicvf_alloc_rcv_buffer(struct nicvf *nic, struct rbdr *rbdr,
+ {
+ 	struct pgcache *pgcache = NULL;
+ 
+-	/* Check if request can be accomodated in previous allocated page.
++	/* Check if request can be accommodated in previous allocated page.
+ 	 * But in XDP mode only one buffer per page is permitted.
+ 	 */
+ 	if (!rbdr->is_xdp && nic->rb_page &&
+diff --git a/drivers/net/ethernet/marvell/octeontx2/af/rvu_cn10k.c b/drivers/net/ethernet/marvell/octeontx2/af/rvu_cn10k.c
+index fa4ea1258d29..3ff613f6d3c9 100644
+--- a/drivers/net/ethernet/marvell/octeontx2/af/rvu_cn10k.c
++++ b/drivers/net/ethernet/marvell/octeontx2/af/rvu_cn10k.c
+@@ -337,7 +337,7 @@ int rvu_set_channels_base(struct rvu *rvu)
+ 	/* If programmable channels are present then configure
+ 	 * channels such that all channel numbers are contiguous
+ 	 * leaving no holes. This way the new CPT channels can be
+-	 * accomodated. The order of channel numbers assigned is
++	 * accommodated. The order of channel numbers assigned is
+ 	 * LBK, SDP, CGX and CPT. Also the base channel number
+ 	 * of a block must be multiple of number of channels
+ 	 * of the block.
+diff --git a/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c b/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c
+index 199723d5ec94..5505bb0a8c72 100644
+--- a/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c
++++ b/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c
+@@ -2168,7 +2168,7 @@ static int nix_check_txschq_alloc_req(struct rvu *rvu, int lvl, u16 pcifunc,
+ 		return 0;
+ 	}
+ 
+-	/* Get free SCHQ count and check if request can be accomodated */
++	/* Get free SCHQ count and check if request can be accommodated */
+ 	if (hw->cap.nix_fixed_txschq_mapping) {
+ 		nix_get_txschq_range(rvu, pcifunc, link, &start, &end);
+ 		schq = start + (pcifunc & RVU_PFVF_FUNC_MASK);
+@@ -2302,7 +2302,7 @@ int rvu_mbox_handler_nix_txsch_alloc(struct rvu *rvu,
+ 	mutex_lock(&rvu->rsrc_lock);
+ 
+ 	/* Check if request is valid as per HW capabilities
+-	 * and can be accomodated.
++	 * and can be accommodated.
+ 	 */
+ 	for (lvl = 0; lvl < NIX_TXSCH_LVL_CNT; lvl++) {
+ 		rc = nix_check_txschq_alloc_req(rvu, lvl, pcifunc, nix_hw, req);
+diff --git a/drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c b/drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c
+index 7fadd0e1329c..0124d1ea09f0 100644
+--- a/drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c
++++ b/drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c
+@@ -3067,7 +3067,7 @@ npc_get_mcam_search_range_priority(struct npc_mcam *mcam,
+ 	 * - If reference entry is not in hprio zone then
+ 	 *      search range: ref_entry to end.
+ 	 * - If reference entry is in hprio zone and if
+-	 *   request can be accomodated in non-hprio zone then
++	 *   request can be accommodated in non-hprio zone then
+ 	 *      search range: 'start of middle zone' to 'end'
+ 	 * - else search in reverse, so that less number of hprio
+ 	 *   zone entries are allocated.
+@@ -3094,7 +3094,7 @@ npc_get_mcam_search_range_priority(struct npc_mcam *mcam,
+ 	 * - If reference entry is not in lprio zone then
+ 	 *      search range: 0 to ref_entry.
+ 	 * - If reference entry is in lprio zone and if
+-	 *   request can be accomodated in middle zone then
++	 *   request can be accommodated in middle zone then
+ 	 *      search range: 'hprio_end' to 'lprio_start'
+ 	 */
+ 
+@@ -3242,7 +3242,7 @@ static int npc_mcam_alloc_entries(struct npc_mcam *mcam, u16 pcifunc,
+ 	hp_fcnt = npc_mcam_get_free_count(mcam->bmap, 0, mcam->hprio_end);
+ 	fcnt = mcam->bmap_fcnt - lp_fcnt - hp_fcnt;
+ 
+-	/* Check if request can be accomodated in the middle zone */
++	/* Check if request can be accommodated in the middle zone */
+ 	if (fcnt > req->count) {
+ 		start = mcam->hprio_end;
+ 		end = mcam->lprio_start;
+diff --git a/drivers/net/ethernet/sfc/siena/mcdi_pcol.h b/drivers/net/ethernet/sfc/siena/mcdi_pcol.h
+index b81b0aa460d2..0d91f4f36298 100644
+--- a/drivers/net/ethernet/sfc/siena/mcdi_pcol.h
++++ b/drivers/net/ethernet/sfc/siena/mcdi_pcol.h
+@@ -6861,7 +6861,7 @@
+ /***********************************/
+ /* MC_CMD_CLP
+  * Perform a CLP related operation, see SF-110495-PS for details of CLP
+- * processing. This command has been extended to accomodate the requirements of
++ * processing. This command has been extended to accommodate the requirements of
+  * different manufacturers which are to be found in SF-119187-TC, SF-119186-TC,
+  * SF-120509-TC and SF-117282-PS.
   */
- struct kfd_event_waiter {
- 	wait_queue_entry_t wait;
-+	struct list_head event_list; /* Link on ev->waiters */
- 	struct kfd_event *event; /* Event to wait for */
- 	bool activated;		 /* Becomes true when event is signaled */
- 	bool event_age_enabled;  /* set to true when last_event_age is non-zero */
-@@ -219,20 +220,31 @@ int kfd_event_init_process(struct kfd_process *p)
- 
- static void destroy_event(struct kfd_process *p, struct kfd_event *ev)
- {
--	struct kfd_event_waiter *waiter;
-+	struct kfd_event_waiter *waiter, *tmp;
-+	int type = ev->type;
-+
-+	/* Remove from IDR first so new RCU lookups skip the dying event. */
-+	idr_remove(&p->event_idr, ev->event_id);
- 
- 	/* Wake up pending waiters. They will return failure */
- 	spin_lock(&ev->lock);
--	list_for_each_entry(waiter, &ev->wq.head, wait.entry)
-+	WRITE_ONCE(ev->type, KFD_EVENT_TYPE_INVALID);
-+	list_for_each_entry_safe(waiter, tmp, &ev->waiters, event_list) {
-+		list_del_init(&waiter->event_list);
- 		WRITE_ONCE(waiter->event, NULL);
-+		/* A wait_for_all task may still be sleeping on another event. */
-+		if (list_empty(&waiter->wait.entry))
-+			wake_up_process(waiter->wait.private);
-+	}
- 	wake_up_all(&ev->wq);
-+	list_for_each_entry_safe(waiter, tmp, &ev->wq.head, wait.entry)
-+		remove_wait_queue(&ev->wq, &waiter->wait);
- 	spin_unlock(&ev->lock);
- 
--	if (ev->type == KFD_EVENT_TYPE_SIGNAL ||
--	    ev->type == KFD_EVENT_TYPE_DEBUG)
-+	if (type == KFD_EVENT_TYPE_SIGNAL ||
-+	    type == KFD_EVENT_TYPE_DEBUG)
- 		p->signal_event_count--;
- 
--	idr_remove(&p->event_idr, ev->event_id);
- 	kfree_rcu(ev, rcu);
- }
- 
-@@ -264,6 +276,18 @@ static bool event_can_be_cpu_signaled(const struct kfd_event *ev)
- 	return ev->type == KFD_EVENT_TYPE_SIGNAL;
- }
- 
-+static int spin_lock_event_type(struct kfd_event *ev, int type)
-+{
-+	if (READ_ONCE(ev->type) != type)
-+		return -EINVAL;
-+	spin_lock(&ev->lock);
-+	if (ev->type != type) {
-+		spin_unlock(&ev->lock);
-+		return -EINVAL;
-+	}
-+	return 0;
-+}
-+
- static int kfd_event_page_set(struct kfd_process *p, void *kernel_address,
- 		       uint64_t size, uint64_t user_handle)
- {
-@@ -339,8 +363,12 @@ int kfd_event_create(struct file *devkfd, struct kfd_process *p,
- 		     uint64_t *event_page_offset, uint32_t *event_slot_index)
- {
- 	int ret = 0;
--	struct kfd_event *ev = kzalloc_obj(*ev);
-+	struct kfd_event *ev;
-+
-+	if ((int)event_type == KFD_EVENT_TYPE_INVALID)
-+		return -EINVAL;
- 
-+	ev = kzalloc_obj(*ev);
- 	if (!ev)
- 		return -ENOMEM;
- 
-@@ -350,6 +378,7 @@ int kfd_event_create(struct file *devkfd, struct kfd_process *p,
- 
- 	spin_lock_init(&ev->lock);
- 	init_waitqueue_head(&ev->wq);
-+	INIT_LIST_HEAD(&ev->waiters);
- 
- 	*event_page_offset = 0;
- 
-@@ -414,7 +443,8 @@ int kfd_criu_restore_event(struct file *devkfd,
- 	}
- 	*priv_data_offset += sizeof(*ev_priv);
- 
--	if (ev_priv->event_id > INT_MAX) {
-+	if (ev_priv->event_id > INT_MAX ||
-+	    (int)ev_priv->type == KFD_EVENT_TYPE_INVALID) {
- 		ret = -EINVAL;
- 		goto exit;
- 	}
-@@ -431,6 +461,7 @@ int kfd_criu_restore_event(struct file *devkfd,
- 
- 	spin_lock_init(&ev->lock);
- 	init_waitqueue_head(&ev->wq);
-+	INIT_LIST_HEAD(&ev->waiters);
- 
- 	mutex_lock(&p->event_mutex);
- 	switch (ev->type) {
-@@ -668,15 +699,23 @@ static void acknowledge_signal(struct kfd_process *p, struct kfd_event *ev)
- 	WRITE_ONCE(p->signal_page[ev->event_id], UNSIGNALED_EVENT_SLOT);
- }
- 
--static void set_event_from_interrupt(struct kfd_process *p,
--					struct kfd_event *ev)
-+static bool set_event_from_interrupt(struct kfd_process *p,
-+				     struct kfd_event *ev)
- {
--	if (ev && event_can_be_gpu_signaled(ev)) {
-+	bool signaled = false;
-+
-+	if (!ev)
-+		return false;
-+
-+	spin_lock(&ev->lock);
-+	if (event_can_be_gpu_signaled(ev)) {
- 		acknowledge_signal(p, ev);
--		spin_lock(&ev->lock);
- 		set_event(ev);
--		spin_unlock(&ev->lock);
-+		signaled = true;
- 	}
-+	spin_unlock(&ev->lock);
-+
-+	return signaled;
- }
- 
- void kfd_signal_event_interrupt(u32 pasid, uint32_t partial_id,
-@@ -700,9 +739,7 @@ void kfd_signal_event_interrupt(u32 pasid, uint32_t partial_id,
- 		ev = lookup_signaled_event_by_partial_id(p, partial_id,
- 							 valid_id_bits,
- 							 signal_mailbox_updated);
--	if (ev) {
--		set_event_from_interrupt(p, ev);
--	} else if (p->signal_page) {
-+	if (!(ev && set_event_from_interrupt(p, ev)) && p->signal_page) {
- 		/*
- 		 * Partial ID lookup failed. Assume that the event ID
- 		 * in the interrupt payload was invalid and do an
-@@ -754,8 +791,10 @@ static struct kfd_event_waiter *alloc_event_waiters(uint32_t num_events)
- 	if (!event_waiters)
- 		return NULL;
- 
--	for (i = 0; i < num_events; i++)
-+	for (i = 0; i < num_events; i++) {
- 		init_wait(&event_waiters[i].wait);
-+		INIT_LIST_HEAD(&event_waiters[i].event_list);
-+	}
- 
- 	return event_waiters;
- }
-@@ -771,6 +810,7 @@ static int init_event_waiter(struct kfd_process *p,
- 
- 	spin_lock(&ev->lock);
- 	waiter->event = ev;
-+	list_add_tail(&waiter->event_list, &ev->waiters);
- 	waiter->activated = ev->signaled;
- 	ev->signaled = ev->signaled && !ev->auto_reset;
- 
-@@ -886,16 +926,20 @@ static void free_waiters(uint32_t num_events, struct kfd_event_waiter *waiters,
- {
- 	uint32_t i;
- 
--	for (i = 0; i < num_events; i++)
--		if (waiters[i].event) {
--			spin_lock(&waiters[i].event->lock);
--			remove_wait_queue(&waiters[i].event->wq,
--					  &waiters[i].wait);
-+	for (i = 0; i < num_events; i++) {
-+		struct kfd_event *ev = waiters[i].event;
-+
-+		if (ev) {
-+			spin_lock(&ev->lock);
-+			list_del_init(&waiters[i].event_list);
-+			remove_wait_queue(&ev->wq, &waiters[i].wait);
- 			if (undo_auto_reset && waiters[i].activated &&
--			    waiters[i].event && waiters[i].event->auto_reset)
--				set_event(waiters[i].event);
--			spin_unlock(&waiters[i].event->lock);
-+			    ev->type != KFD_EVENT_TYPE_INVALID &&
-+			    ev->auto_reset)
-+				set_event(ev);
-+			spin_unlock(&ev->lock);
- 		}
-+	}
- 
- 	kfree(waiters);
- }
-@@ -1033,12 +1077,10 @@ static void lookup_events_by_type_and_signal(struct kfd_process *p,
- 
- 	id = KFD_FIRST_NONSIGNAL_EVENT_ID;
- 	idr_for_each_entry_continue(&p->event_idr, ev, id)
--		if (ev->type == type) {
-+		if (!spin_lock_event_type(ev, type)) {
- 			send_signal = false;
--			dev_dbg(kfd_device,
--					"Event found: id %X type %d",
--					ev->event_id, ev->type);
--			spin_lock(&ev->lock);
-+			dev_dbg(kfd_device, "Event found: id %X type %d",
-+				ev->event_id, ev->type);
- 			set_event(ev);
- 			if (ev->type == KFD_EVENT_TYPE_MEMORY && ev_data)
- 				ev->memory_exception_data = *ev_data;
-@@ -1145,10 +1187,9 @@ void kfd_signal_vm_fault_event(struct kfd_process_device *pdd,
- 
- 	id = KFD_FIRST_NONSIGNAL_EVENT_ID;
- 	idr_for_each_entry_continue(&p->event_idr, ev, id)
--		if (ev->type == KFD_EVENT_TYPE_MEMORY) {
--			spin_lock(&ev->lock);
-+		if (!spin_lock_event_type(ev, KFD_EVENT_TYPE_MEMORY)) {
- 			ev->memory_exception_data = data ? *data :
--							memory_exception_data;
-+						memory_exception_data;
- 			set_event(ev);
- 			spin_unlock(&ev->lock);
- 		}
-@@ -1218,16 +1259,14 @@ void kfd_signal_reset_event(struct kfd_node *dev)
- 
- 		id = KFD_FIRST_NONSIGNAL_EVENT_ID;
- 		idr_for_each_entry_continue(&p->event_idr, ev, id) {
--			if (ev->type == KFD_EVENT_TYPE_HW_EXCEPTION) {
--				spin_lock(&ev->lock);
-+			if (!spin_lock_event_type(ev, KFD_EVENT_TYPE_HW_EXCEPTION)) {
- 				ev->hw_exception_data = hw_exception_data;
- 				ev->hw_exception_data.gpu_id = user_gpu_id;
- 				set_event(ev);
- 				spin_unlock(&ev->lock);
+diff --git a/drivers/net/wireless/marvell/mwifiex/pcie.c b/drivers/net/wireless/marvell/mwifiex/pcie.c
+index ecbe864b0797..061ee3e2a8ca 100644
+--- a/drivers/net/wireless/marvell/mwifiex/pcie.c
++++ b/drivers/net/wireless/marvell/mwifiex/pcie.c
+@@ -1403,7 +1403,7 @@ static int mwifiex_pcie_send_data_complete(struct mwifiex_adapter *adapter)
+  * are filled with payload length and payload type. Then this payload
+  * is mapped to PCI device memory. Tx ring pointers are advanced accordingly.
+  * Download ready interrupt to FW is deffered if Tx ring is not full and
+- * additional payload can be accomodated.
++ * additional payload can be accommodated.
+  * Caller must ensure tx_param parameter to this function is not NULL.
+  */
+ static int
+diff --git a/drivers/scsi/atp870u.c b/drivers/scsi/atp870u.c
+index c608d22ad2c6..ed00d3625467 100644
+--- a/drivers/scsi/atp870u.c
++++ b/drivers/scsi/atp870u.c
+@@ -1127,7 +1127,7 @@ static void tscam(struct Scsi_Host *host, bool wide_chip, u8 scam_on)
  			}
--			if (ev->type == KFD_EVENT_TYPE_MEMORY &&
--			    reset_cause == KFD_HW_EXCEPTION_ECC) {
--				spin_lock(&ev->lock);
-+			if (reset_cause == KFD_HW_EXCEPTION_ECC &&
-+			    !spin_lock_event_type(ev, KFD_EVENT_TYPE_MEMORY)) {
- 				ev->memory_exception_data = memory_exception_data;
- 				ev->memory_exception_data.gpu_id = user_gpu_id;
- 				set_event(ev);
-@@ -1339,15 +1378,13 @@ void kfd_signal_poison_consumed_event(struct kfd_node *dev, u32 pasid)
- 	rcu_read_lock();
+ 	while (1) {
+ 	/*
+-	 * The funny division into multiple delays is to accomodate
++	 * The funny division into multiple delays is to accommodate
+ 	 * arches like ARM where udelay() multiplies its argument by
+ 	 * a large number to initialize a loop counter.  To avoid
+ 	 * overflow, the maximum supported udelay is 2000 microseconds.
+diff --git a/drivers/scsi/qla2xxx/qla_iocb.c b/drivers/scsi/qla2xxx/qla_iocb.c
+index 88bae1166a24..62e85531a3ce 100644
+--- a/drivers/scsi/qla2xxx/qla_iocb.c
++++ b/drivers/scsi/qla2xxx/qla_iocb.c
+@@ -4425,7 +4425,7 @@ qla25xx_build_bidir_iocb(srb_t *sp, struct scsi_qla_host *vha,
  
- 	idr_for_each_entry_continue(&p->event_idr, ev, id) {
--		if (ev->type == KFD_EVENT_TYPE_HW_EXCEPTION) {
--			spin_lock(&ev->lock);
-+		if (!spin_lock_event_type(ev, KFD_EVENT_TYPE_HW_EXCEPTION)) {
- 			ev->hw_exception_data = hw_exception_data;
- 			set_event(ev);
- 			spin_unlock(&ev->lock);
- 		}
+ 		/* Allocate additional continuation packets */
+ 		if (avail_dsds == 0) {
+-			/* Continuation type 1 IOCB can accomodate
++			/* Continuation type 1 IOCB can accommodate
+ 			 * 5 DSDS
+ 			 */
+ 			cont_pkt = qla2x00_prep_cont_type1_iocb(vha,
+@@ -4448,7 +4448,7 @@ qla25xx_build_bidir_iocb(srb_t *sp, struct scsi_qla_host *vha,
  
--		if (ev->type == KFD_EVENT_TYPE_MEMORY) {
--			spin_lock(&ev->lock);
-+		if (!spin_lock_event_type(ev, KFD_EVENT_TYPE_MEMORY)) {
- 			ev->memory_exception_data = memory_exception_data;
- 			set_event(ev);
- 			spin_unlock(&ev->lock);
-@@ -1377,8 +1414,7 @@ void kfd_signal_process_terminate_event(struct kfd_process *p)
- 	/* iterate from id 1 for KFD_EVENT_TYPE_SIGNAL events */
- 	id = 1;
- 	idr_for_each_entry_continue(&p->event_idr, ev, id)
--		if (ev->type == KFD_EVENT_TYPE_SIGNAL) {
--			spin_lock(&ev->lock);
-+		if (!spin_lock_event_type(ev, KFD_EVENT_TYPE_SIGNAL)) {
- 			set_event(ev);
- 			spin_unlock(&ev->lock);
- 		}
-diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_events.h b/drivers/gpu/drm/amd/amdkfd/kfd_events.h
-index 827a2c7d7721b..3ef593d24a71e 100644
---- a/drivers/gpu/drm/amd/amdkfd/kfd_events.h
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_events.h
-@@ -60,7 +60,8 @@ struct kfd_event {
- 	int type;
- 
- 	spinlock_t lock;
--	wait_queue_head_t wq; /* List of event waiters. */
-+	wait_queue_head_t wq; /* List of sleeping event waiters. */
-+	struct list_head waiters; /* All active waiters referencing ev. */
- 
- 	/* type specific data */
- 	union {
-@@ -80,6 +81,9 @@ struct kfd_event {
- #define KFD_EVENT_TYPE_DEBUG 5
- #define KFD_EVENT_TYPE_MEMORY 8
- 
-+/* Internal state for events being torn down */
-+#define KFD_EVENT_TYPE_INVALID (-1)
-+
- extern void kfd_signal_event_interrupt(u32 pasid, uint32_t partial_id,
- 				       uint32_t valid_id_bits,
- 				       bool signal_mailbox_updated);
+ 		/* Allocate additional continuation packets */
+ 		if (avail_dsds == 0) {
+-			/* Continuation type 1 IOCB can accomodate
++			/* Continuation type 1 IOCB can accommodate
+ 			 * 5 DSDS
+ 			 */
+ 			cont_pkt = qla2x00_prep_cont_type1_iocb(vha,
+diff --git a/fs/jbd2/transaction.c b/fs/jbd2/transaction.c
+index 85d84d909f78..505a65ac3970 100644
+--- a/fs/jbd2/transaction.c
++++ b/fs/jbd2/transaction.c
+@@ -203,7 +203,7 @@ static int jbd2_max_user_trans_buffers(journal_t *journal)
+  * Note: because j_state_lock may be dropped depending on the return
+  * value, we need to fake out sparse so ti doesn't complain about a
+  * locking imbalance.  Callers of add_transaction_credits will need to
+- * make a similar accomodation.
++ * make a similar accommodation.
+  */
+ static int add_transaction_credits(journal_t *journal, int blocks,
+ 				   int rsv_blocks)
+diff --git a/fs/nfs/flexfilelayout/flexfilelayout.c b/fs/nfs/flexfilelayout/flexfilelayout.c
+index 5c289737366f..f3b76c1f87ef 100644
+--- a/fs/nfs/flexfilelayout/flexfilelayout.c
++++ b/fs/nfs/flexfilelayout/flexfilelayout.c
+@@ -135,7 +135,7 @@ static int decode_nfs_fh(struct xdr_stream *xdr, struct nfs_fh *fh)
+  * I.e., kerberos is not supported to the DSes, so no pricipals.
+  *
+  * That means that one common function will suffice, but when
+- * principals are added, this should be split to accomodate
++ * principals are added, this should be split to accommodate
+  * calls to both nfs_map_name_to_uid() and nfs_map_group_to_gid().
+  */
+ static int
+diff --git a/include/linux/i2c-atr.h b/include/linux/i2c-atr.h
+index b52a7b9ec536..3f4d5dca5394 100644
+--- a/include/linux/i2c-atr.h
++++ b/include/linux/i2c-atr.h
+@@ -24,7 +24,7 @@ struct i2c_atr;
+  * @I2C_ATR_F_STATIC: ATR does not support dynamic mapping, use static mapping.
+  *                    Mappings will only be added or removed as a result of
+  *                    devices being added or removed from a child bus.
+- *                    The ATR pool will have to be big enough to accomodate all
++ *                    The ATR pool will have to be big enough to accommodate all
+  *                    devices expected to be added to the child buses.
+  * @I2C_ATR_F_PASSTHROUGH: Allow unmapped incoming addresses to pass through
+  */
+diff --git a/include/linux/time64.h b/include/linux/time64.h
+index 9934331c7b86..49f8f25e4644 100644
+--- a/include/linux/time64.h
++++ b/include/linux/time64.h
+@@ -36,7 +36,7 @@ struct itimerspec64 {
+  * Limits for settimeofday():
+  *
+  * To prevent setting the time close to the wraparound point time setting
+- * is limited so a reasonable uptime can be accomodated. Uptime of 30 years
++ * is limited so a reasonable uptime can be accommodated. Uptime of 30 years
+  * should be really sufficient, which means the cutoff is 2232. At that
+  * point the cutoff is just a small part of the larger problem.
+  */
+diff --git a/include/uapi/linux/elf.h b/include/uapi/linux/elf.h
+index ee30dcd80901..91995dbd3ad3 100644
+--- a/include/uapi/linux/elf.h
++++ b/include/uapi/linux/elf.h
+@@ -408,7 +408,7 @@ typedef struct elf64_shdr {
+ #define NT_AUXV		6
+ /*
+  * Note to userspace developers: size of NT_SIGINFO note may increase
+- * in the future to accomodate more fields, don't assume it is fixed!
++ * in the future to accommodate more fields, don't assume it is fixed!
+  */
+ #define NN_SIGINFO      "CORE"
+ #define NT_SIGINFO      0x53494749
+diff --git a/lib/rcuref.c b/lib/rcuref.c
+index 5bd726b71e39..6e7aa8dea2c3 100644
+--- a/lib/rcuref.c
++++ b/lib/rcuref.c
+@@ -147,7 +147,7 @@
+  * All reference count increment/decrement operations are unconditional and
+  * only verified after the fact. This optimizes for the good case and takes
+  * the occasional race vs. a dead or already saturated refcount into
+- * account. The saturation and dead zones are large enough to accomodate
++ * account. The saturation and dead zones are large enough to accommodate
+  * for that.
+  *
+  * Memory ordering
 -- 
-2.34.1
+2.56.1
 
