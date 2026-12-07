@@ -2,139 +2,80 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0732F606A31D
-	for <amd-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 06:22:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C148606A31D
+	for <amd-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 06:42:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=goNNyq8N
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DqJIO9zu
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9421710E1B1;
-	Mon,  7 Dec 2026 06:22:06 +0000 (UTC)
-Received: from CH5PR02CU005.outbound.protection.outlook.com
- (mail-northcentralusazon11012053.outbound.protection.outlook.com
- [40.107.200.53])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D37B710E1B1;
- Mon,  7 Dec 2026 06:21:59 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=uXlP+VGAoYrnkGbf/L9TsQIBVdv09rpGxJj13YAdhzfqlG6wZVJ2gH4DkIeBDdUAKsciswXJ/G0Ky4cjJPMrutS3Km/31T65GETwAIoYj7vmvxaMO2rbGUDY5890hHobH0WoZuJsKx8J8C9uULj8IwOug8zF8hSacwrFnfK+bNJxpYKDq7enjNtuvpjO1KvD/uyNO6dmNuLy7yJ/eV33eslft8Vu9znt8RpZ2nGXq3DJkdnjnwa6RYgnv0YuDmUJ0Yt5oQZRtFNJAbjA/PPu1i93tM0PzxXfFZGfUfIEmI+2e6KLZHlbnlUq3Y168ZVxadGgeSWaS/tU2uT/zMth2Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=IWqf34+dkjZrT30oeid+qVyCTQ2atuQ4C2MlHs5pAfY=;
- b=ZeuFzHoGhD2E5p/qKub3JYIxVdc2ReJ63SDp3InaYKzd0EWQaFRB/Ct2TM54erHkBjtj3s8jeUPnU9N/aiZjkHsp24cKpcH7b673QCBFRkksfJwkdPrA806SF6iIUoEyzl2bdHrCLSp+tNM0rwj4daTNbmkx3c0icGuuHBG2QZ7o6h0bjKfa8mbujKAi5wkGt0xCaSlD6dYwLqjwLKynF5U7ARCQBi+Xdsa7E5DPimztgURSADB8xp82oCkkJoshW4f31osVcwIuCkfho4R6QjxGU268sNZEdRqmMVek2OGheN81KAQae/+5eQ1b67E7+a/+8l6KVS6tCDQWSmokgQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=IWqf34+dkjZrT30oeid+qVyCTQ2atuQ4C2MlHs5pAfY=;
- b=goNNyq8NOT+mROXQIWd1sgsUIpCQHsWY+j3DfaA7g+eMCKkRMsheEdTfJ6S4uW1Clox7AmIe1V9bZ63VxWMy2Tr7rm9UNlfqp37K9O9SlrZUP6v8gS3B5q2+S91TLXEcFjwK7hKj+CSsDz+reCECtIr6yCz/Z1e+nDnYO6Pp23I=
-Received: from CH2PR12MB4168.namprd12.prod.outlook.com (2603:10b6:610:a8::7)
- by SA3PR12MB307772.namprd12.prod.outlook.com (2603:10b6:806:516::7) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 06:21:56 +0000
-Received: from CH2PR12MB4168.namprd12.prod.outlook.com
- ([fe80::762:c8d0:c9ed:ebcd]) by CH2PR12MB4168.namprd12.prod.outlook.com
- ([fe80::762:c8d0:c9ed:ebcd%4]) with mapi id 15.21.0688.009; Mon, 7 Dec 2026
- 06:21:56 +0000
-From: "Yuan, Perry" <Perry.Yuan@amd.com>
-To: "Koenig, Christian" <Christian.Koenig@amd.com>, Natalie Vock
- <natalie.vock@gmx.de>, "Paneer Selvam, Arunpravin"
- <Arunpravin.PaneerSelvam@amd.com>, "Pelloux-Prayer, Pierre-Eric"
- <Pierre-eric.Pelloux-prayer@amd.com>
-CC: "Deucher, Alexander" <Alexander.Deucher@amd.com>, "Zhang, Yifan"
- <Yifan1.Zhang@amd.com>, "amd-gfx@lists.freedesktop.org"
- <amd-gfx@lists.freedesktop.org>, "dri-devel@lists.freedesktop.org"
- <dri-devel@lists.freedesktop.org>
-Subject: RE: [PATCH 3/3] drm/ttm: Narrow the eviction lock scope when adding
- move fences
-Thread-Topic: [PATCH 3/3] drm/ttm: Narrow the eviction lock scope when adding
- move fences
-Thread-Index: AQHdgXJ5M08JaPypE0G0HeSh4ZhH3LdIMA4AgAjqP/A=
-Date: Mon, 7 Dec 2026 06:21:55 +0000
-Message-ID: <CH2PR12MB4168BFE00F400CDD3DA988639C572@CH2PR12MB4168.namprd12.prod.outlook.com>
-References: <20261201090028.86494-1-perry.yuan@amd.com>
- <20261201090028.86494-3-perry.yuan@amd.com>
- <929f202c-9120-46a7-ba83-98cf37a4a190@amd.com>
-In-Reply-To: <929f202c-9120-46a7-ba83-98cf37a4a190@amd.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-msip_labels: MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Enabled=True;
- MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_SiteId=3dd8961f-e488-4e60-8e11-a82d994e183d;
- MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_SetDate=2026-12-07T05:48:34.0000000Z;
- MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Name=AMD General
- v26; MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_ContentBits=3;
- MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Method=Standard
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: CH2PR12MB4168:EE_|SA3PR12MB307772:EE_
-x-ms-office365-filtering-correlation-id: 779f52dd-a432-4f78-afeb-08df542a645f
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;
- ARA:13230040|376014|23010399003|366016|1800799024|11063799006|4143699003|261009223027099003|261009221227099003|22082099003|18002099003|56012099006|261102130727099003|261102123227099003|261026121527099003|261021123027099003|261021121427099003|261022105027099003|261026140227099003|261028144727099003|10067099003|38070700021;
-x-microsoft-antispam-message-info: VEy+6KPHf0zNlydQNG9pr3/pG2O0fUF802dWWQyMkqmFxjDqJADPli1aBf1azCiqORA52plOHwSZyMj+GszNEcfxL1OAUb2w2IeQ1gmYw6FA9zbbx8SUWqNjqCQGzVrCF2V9vTQ8pTCz3zSmJy4U95rj86qRUzamhAlqFiPrVIqMzTzpgIPfI8N3WK1u4YhmaUkIsjjow3BytyJviJdxwOD9OKDtEVxs/m+d5T2W75NInABhaXfII5S83FqNmpPJ0lW4diiLlhLZtp3lnzTHfEwTwEjlXIiTeRcubel/OeMVEQ11YRwqKFtEpOzJqU+hFqnzCHl78ZJJtiHyL0b3ugb5y3G3fiWLhufGMesGjSKupB4sPI0IxauVGw7k4G+lNp9Xsk3YxMEfITP1DiXoDlDL6BSJr6xL1WayV6XyRRotSsRUYasAdajkwYc89A5dQayMfpey0RyFC5ni3WnR/B4OR0VTahd7PSOA15+TWTd7A5NB2g+WCtb+0GJKvXaI1T2VccEDxol2urIJb9kpga9Tn5fsYhklK1zFw7GCdvPEyzEzugl61wPUYqeqIBI+rhJP8yI8jJrtOPNDPLYjECdDF5mU00bChz7FPbdazSNrMfjzHsHfrATKJm8ZOjS4ofLgOZ2sz+7sb+FebuMmBn4zQmZkt/qoSUF+jdHenbs9sJNA9zs3viW/5fvcebrpiai12MBlSY4NXurizaeevGkKBQmousJpV8jNrbrGmHM=
-x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:CH2PR12MB4168.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(376014)(23010399003)(366016)(1800799024)(11063799006)(4143699003)(261009223027099003)(261009221227099003)(22082099003)(18002099003)(56012099006)(261102130727099003)(261102123227099003)(261026121527099003)(261021123027099003)(261021121427099003)(261022105027099003)(261026140227099003)(261028144727099003)(10067099003)(38070700021);
- DIR:OUT; SFP:1101; 
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?L3pvdTBLOTB4OW04V245R21pMHpSb3Jhb3FjakN2SUhJQjhXUUYrbHBzWFhw?=
- =?utf-8?B?U29tUC9sZTFFY2pwMHFRczFFemxqa3M5Mmsrb1ZsTm85aXp2c202TzNqOE5L?=
- =?utf-8?B?eGpQYUxmR1lCMzVhaTd0dzVweDZrTXlWNHZrdUlqWWNGVnNSamY5ZXVReDY1?=
- =?utf-8?B?SEhmRW15QVdiaWlVc0hTYmpCZXlKMndSQlRjK0FKOU4xV2JmOG5XcGxERFJm?=
- =?utf-8?B?VldiMGwrYk1pTjlaakNNSDNIM3NNQWczM3AvSFl1VWtLWU5mRFlEMXZvekV5?=
- =?utf-8?B?ZCtTR0lyV2I0bjBwdnQyalhSQUd5WWJhWkZnSXRwZkdGTXhVUVEvRkNBd2lD?=
- =?utf-8?B?WDVzSHVpaXMvWENMSmR3aWFzN0YrbmNUVlh4dlo2cmk3SmZOWnRiSFZHY2d2?=
- =?utf-8?B?d21FeDdvRXRmVHlXK0R0SEtsb1ZIKzJPaUxWSk94MU9sWmFYRG1ETmplaXpF?=
- =?utf-8?B?NldwcUVJMVB3TXA0a2I0Z0kxbGxmR0tCNUhhMHRzNWJUN3dIRTJySDByNFlX?=
- =?utf-8?B?bWMwUFNPbDZ1dkV4dkIxbmpDOUp0WWpzT2pFck5JZzl0cUZkNUZYcFZvUEsr?=
- =?utf-8?B?REhxaWpOc1VzOFZZUkx2citWVGlUV3RTcUJEdVBNYkdRdDZZUFlndUNjUXVC?=
- =?utf-8?B?MjdWbWxjZ1RESWZ4c1V0aDg0YU9kdWQ0KzFUSFllMm5DYi8zTUN5WFNqZWxw?=
- =?utf-8?B?TjRmdjdoMkEwT25TRmZsUGdkem9UWW4waWcwdG9QbGVRSkRaeDRDZ1RzbVNn?=
- =?utf-8?B?UkZralZkZTFjL3Rwd1JOeDlYeXh3QUsyYi8rU0hlU2hPeHZzVXFKY1dsSnRR?=
- =?utf-8?B?bjZIbncxVU1pVlRNc1lhVlRkek8yRVNnZkZJQXF6cWtMa2JzVzFDOWtDcVFQ?=
- =?utf-8?B?TTREMjRLem40ZjRMcnZBTHZ5V0FjMUZucHd3Tm1qaVM2OXJqMjloVmNCdFFn?=
- =?utf-8?B?ZWZCU2FjbkV3NXMydytFeHFGMWo0TlkwMnAzRit0OUdpRktKaTh5UlRURURK?=
- =?utf-8?B?eWtkbkpNWjhlZXVPMThXS3kzeTdpSVZ1K2hMUEJZaEVBOVA4cHRvLzB0WFVJ?=
- =?utf-8?B?Snp6UFFtWk4wSzdPS3Z0MXRYaVJHT1llT0c0NVpWY3dob2lqRmQ3R0V6NllW?=
- =?utf-8?B?bFBrYkVHSW1WeWxZaGhKVUxPcDZxMnhTZlIzVlYxOVdteEhyWU90UmVtdHhX?=
- =?utf-8?B?QTZ2V3F4TXo5eTZNQU0vZEpoNVp5ZGpnejZyTC9tcDNValZNRmhab0J0M2Fy?=
- =?utf-8?B?R2o0QXFGZys3QVY1MWVIRmZ5ODhxekhYVTA4bmtFZjdGS1ZQMUV4OUpGajFP?=
- =?utf-8?B?ZjNLWDZWbzc0TFhYdm90VG5RU28zYnFiR3NZN3JOTE96eXpWdExzb29peWtv?=
- =?utf-8?B?Mzh4SUFIM1QzNkcrVHQrWG14bEdlTWptTVRaVmFtQVRId0E3YmVwMnE4aHhO?=
- =?utf-8?B?K05ZS3lJSWQwR3FlOVJ2ejVJS3UyTVBvWWVzY0lvR2ZSWUp5YXRwTWZYY2RE?=
- =?utf-8?B?cFc3NDJGY3QyNFcwS29VMWVZdnhSMVlLcnczaFNvWEtHUmNCR0hzK05tTThL?=
- =?utf-8?B?SFcyM1RkM25NbFk1bE9UT1ZZQ2VIUS9yZGNJUitwUFplOXlJVWRieGxBd1ZB?=
- =?utf-8?B?eGFpeDBFOW1pdDdtUFB6MWh4Q1lEaUZIVExUaGtNVElGQkEzS0tOditxMmho?=
- =?utf-8?B?cWhPamJUcUhia1pZZzlrN0dxYm5NQU1FUHhpZk1vRlV0L1RadnF5VXhFd1B1?=
- =?utf-8?B?Z1ptY3VPZEp5M3lMdUJWSnhoR2ZVWlBuMHQ1ZTlncEliaVdUSjYxNU5udytG?=
- =?utf-8?B?UGxPSTVFbS9nMENreFF6cXNYTGNVNjhWWkZxYlZGUjNxT2pTNzcyRUJGdTk0?=
- =?utf-8?B?YnFQOFVXYUt4dTJCZFg4YUVyQ1Z3dE1lYzBvQm55Rjl0QTU0RExtUzFWQW1R?=
- =?utf-8?B?cmpBN240U2xpcERBZWozaTVJazdtd211QUdNS09HdUF5eUcyMkJBRmtwa29a?=
- =?utf-8?B?ZHM3blpLZGNEcVYzVmF1KzZpOERnYTNidHA4M3prQ3pWQmdUazhOQ1R4QW10?=
- =?utf-8?B?Qm5UWDVoamUwT21CcWIyQ2dkNFo1QkZ3NTNxdW5NaklYRlFKS1Z5OURxSTY5?=
- =?utf-8?B?OHByNk9MQWZSem5sQTJ4Y3lkSkNhVDQzYmtjYjdTcTRFR3cwSy96TTJDQ0RF?=
- =?utf-8?B?b29taU9pc3VELzdidHh2b0Nxa0pRVzJReVpOdkVSOHlJSENURVNMMnpTZ0Fz?=
- =?utf-8?B?L0hPSUlDU1dnRFdWbVpYb05JYXRlbVpYYk8wSitrU3NaVG80MmV6bmZ3dkkw?=
- =?utf-8?Q?uEzjHTgHK1dasLoHzm?=
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0D4F110E2CB;
+	Mon,  7 Dec 2026 06:42:44 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9C18710E2CB;
+ Mon,  7 Dec 2026 06:42:37 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id AD9E060106;
+ Mon,  7 Dec 2026 06:42:36 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A195D1F0093B;
+ Mon,  7 Dec 2026 06:42:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796625756;
+ bh=fqlFaeaGOlZg0J2htee29t1trP2Zg9hrI4PDrKKX5tA=;
+ h=Date:Subject:To:Cc:References:From:In-Reply-To;
+ b=DqJIO9zup+NPnTvtTTlRpVmMPZvJNGWZtgOU9DYJgDIpT/xv8kTKoITAF8ANV98Dc
+ dZhVOyPCsUdQfarGkIR1KPhmEkH5stCSWJrVshskwq8WBAEHDCV5dz5roZ/J5F9LUm
+ HFUNJfhtf4XY2kORIrWjs2d8WJvSb51r+5V1bPZvZS9gsl6DxrOA8pU3bb0/1rrt4+
+ OW2hEDRgeyu9WzXEsn56l1A1r24eAYI2+ftDt4yHQEyqdOrAO5H6op9RB/w+ghPBje
+ /Hiwsu5KPxWT1UVaD0DRGLNsXxJHIxwszCumxcWsj3IFKHlnLHldep4p2RCkkVqA9c
+ VaoC1qhCwUXMg==
+Message-ID: <07f3aae8-bc8d-4ae2-896c-41570da14368@kernel.org>
+Date: Mon, 7 Dec 2026 07:42:20 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: CH2PR12MB4168.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 779f52dd-a432-4f78-afeb-08df542a645f
-X-MS-Exchange-CrossTenant-originalarrivaltime: 07 Dec 2026 06:21:55.8352 (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: 00CizKyt16+hDPmqlNfhxWuvB5nyK3/CIFA+LirYCcN40Fr3LxqdVEy0u3LKKryiR9ugtOve26TPPwurtNRctg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA3PR12MB307772
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] treewide: fix typo "accomodate"
+To: Yiyu Zhou <yiyu@yiyuzhou.io>, Andrew Morton <akpm@linux-foundation.org>
+Cc: Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+ Shrikanth Hegde <sshegde@linux.ibm.com>,
+ Alex Deucher <alexander.deucher@amd.com>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
+ Rodrigo Siqueira <siqueira@igalia.com>,
+ Thierry Reding <thierry.reding@kernel.org>,
+ Mikko Perttunen <mperttunen@nvidia.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ Jonathan Hunter <jonathanh@nvidia.com>, Sunil Goutham
+ <sgoutham@marvell.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Ratheesh Kannoth <rkannoth@marvell.com>, Geetha sowjanya
+ <gakula@marvell.com>, Subbaraya Sundeep <sbhatta@marvell.com>,
+ Alex Austin <alex.austin@amd.com>, Andy Moreton <andy.moreton@amd.com>,
+ Brian Norris <briannorris@chromium.org>,
+ Francesco Dolcini <francesco@dolcini.it>,
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+ "Martin K. Petersen" <mkp@kernel.org>, Nilesh Javali <njavali@marvell.com>,
+ GR-QLogic-Storage-Upstream@marvell.com, Theodore Ts'o <tytso@mit.edu>,
+ Jan Kara <jack@suse.cz>, Trond Myklebust <trondmy@kernel.org>,
+ Anna Schumaker <anna@kernel.org>,
+ Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>,
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, Kees Cook <kees@kernel.org>,
+ linuxppc-dev@lists.ozlabs.org, amd-gfx@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org, linux-tegra@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, netdev@vger.kernel.org,
+ linux-net-drivers@amd.com, linux-wireless@vger.kernel.org,
+ linux-scsi@vger.kernel.org, linux-ext4@vger.kernel.org,
+ linux-nfs@vger.kernel.org, linux-i2c@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org
+References: <20261207012226.3663099-1-yiyu@yiyuzhou.io>
+Content-Language: fr-FR
+From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+In-Reply-To: <20261207012226.3663099-1-yiyu@yiyuzhou.io>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -145,89 +86,325 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,T_PDS_OTHER_BAD_TLD,USER_AGENT_SANE_1 autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-QU1EIEdlbmVyYWwNCg0KSGkgQ2hyaXN0aWFuLA0KDQo+IC0tLS0tT3JpZ2luYWwgTWVzc2FnZS0t
-LS0tDQo+IEZyb206IEtvZW5pZywgQ2hyaXN0aWFuIDxDaHJpc3RpYW4uS29lbmlnQGFtZC5jb20+
-DQo+IFNlbnQ6IFR1ZXNkYXksIERlY2VtYmVyIDEsIDIwMjYgOTo0MCBQTQ0KPiBUbzogWXVhbiwg
-UGVycnkgPFBlcnJ5Lll1YW5AYW1kLmNvbT47IE5hdGFsaWUgVm9jayA8bmF0YWxpZS52b2NrQGdt
-eC5kZT47DQo+IFBhbmVlciBTZWx2YW0sIEFydW5wcmF2aW4gPEFydW5wcmF2aW4uUGFuZWVyU2Vs
-dmFtQGFtZC5jb20+OyBQZWxsb3V4LQ0KPiBQcmF5ZXIsIFBpZXJyZS1FcmljIDxQaWVycmUtZXJp
-Yy5QZWxsb3V4LXByYXllckBhbWQuY29tPg0KPiBDYzogRGV1Y2hlciwgQWxleGFuZGVyIDxBbGV4
-YW5kZXIuRGV1Y2hlckBhbWQuY29tPjsgWmhhbmcsIFlpZmFuDQo+IDxZaWZhbjEuWmhhbmdAYW1k
-LmNvbT47IGFtZC1nZnhAbGlzdHMuZnJlZWRlc2t0b3Aub3JnOyBkcmktDQo+IGRldmVsQGxpc3Rz
-LmZyZWVkZXNrdG9wLm9yZw0KPiBTdWJqZWN0OiBSZTogW1BBVENIIDMvM10gZHJtL3R0bTogTmFy
-cm93IHRoZSBldmljdGlvbiBsb2NrIHNjb3BlIHdoZW4gYWRkaW5nDQo+IG1vdmUgZmVuY2VzDQo+
-DQo+IEhpIFBlcnJ5LA0KPg0KPiBmaXJzdCBvZiBhbGwgVFRNIHBhdGNoZXMgbmVlZHMgdG8gYmUg
-c2VuZCB0byBOYXRhbGllLCBBcnVuIGFuZCB0aGUgZHJpLWRldmVsIG1haWxpbmcNCj4gbGlzdC4N
-Cg0KR290IGl0LCBUaGFua3MgZm9yIHBvaW50aW5nIHRoYXQgb3V0Lg0KDQo+DQo+IEknbSBhbHNv
-IGFkZGluZyBQaWVycmUtRXJpYyBzaW5jZSB3ZSBjYW1lIHVwIHdpdGggdGhlIFRUTV9OVU1fTU9W
-RV9GRU5DRVMNCj4gdG9nZXRoZXIuDQo+DQo+IE9uIDEyLzEvMjYgMTA6MDAsIFBlcnJ5IFl1YW4g
-d3JvdGU6DQo+ID4gVGhlIHJlc291cmNlIG1hbmFnZXIncyBldmljdGlvbl9sb2NrIHByb3RlY3Rz
-IGl0cyBldmljdGlvbl9mZW5jZXMgYXJyYXkuDQo+ID4gV2hlbiBhdHRhY2hpbmcgdGhvc2UgZmVu
-Y2VzIHRvIGEgQk8sIFRUTSBhbHNvIGhvbGRzIGV2aWN0aW9uX2xvY2sNCj4gPiB3aGlsZQ0KPiA+
-IGRtYV9yZXN2X2FkZF9mZW5jZSgpIHNjYW5zIHRoZSBCTydzIHJlc2VydmF0aW9uIGxpc3QgZm9y
-IGFuIGVudHJ5IHRvDQo+ID4gcmVwbGFjZS4gVGhhdCBsaXN0IGlzIHByb3RlY3RlZCBieSB0aGUg
-cmVzZXJ2YXRpb24gbG9jaywgbm90IGJ5IHRoZQ0KPiA+IG1hbmFnZXIgbG9jay4NCj4gPg0KPiA+
-IFRha2UgcmVmZXJlbmNlcyB0byBwZW5kaW5nIGZlbmNlcyB1bmRlciBldmljdGlvbl9sb2NrIGFu
-ZCBhZGQgdGhlbSB0bw0KPiA+IHRoZSByZXNlcnZhdGlvbiBvYmplY3QgYWZ0ZXIgZHJvcHBpbmcg
-aXQuIFRoaXMga2VlcHMgdGhlIGxpc3Qgc2NhbiBvdXQNCj4gPiBvZiB0aGUgY3JpdGljYWwgc2Vj
-dGlvbiBzaGFyZWQgd2l0aCBvdGhlciBhbGxvY2F0b3JzIHVzaW5nIHRoZSBzYW1lDQo+ID4gbWFu
-YWdlci4gU2tpcCBjb21wbGV0ZWQgZmVuY2VzLCB3aGljaCBhcmUgbm8gbG9uZ2VyIGRlcGVuZGVu
-Y2llcywgYW5kDQo+ID4ga2VlcCByZXR1cm5pbmcgLUVCVVNZIGZvciBhIHBlbmRpbmcgZmVuY2Ug
-aW4gdGhlIG5vLXdhaXQgcGF0aC4NCj4gPg0KPiA+IFNpZ25lZC1vZmYtYnk6IFBlcnJ5IFl1YW4g
-PHBlcnJ5Lnl1YW5AYW1kLmNvbT4NCj4gPiAtLS0NCj4gPiAgZHJpdmVycy9ncHUvZHJtL3R0bS90
-dG1fYm8uYyB8IDI1ICsrKysrKysrKysrKysrKy0tLS0tLS0tLS0NCj4gPiAgMSBmaWxlIGNoYW5n
-ZWQsIDE1IGluc2VydGlvbnMoKyksIDEwIGRlbGV0aW9ucygtKQ0KPiA+DQo+ID4gZGlmZiAtLWdp
-dCBhL2RyaXZlcnMvZ3B1L2RybS90dG0vdHRtX2JvLmMNCj4gPiBiL2RyaXZlcnMvZ3B1L2RybS90
-dG0vdHRtX2JvLmMgaW5kZXggZWY1NmMxOGRlZDFiLi40NWFkY2QyNjc4YTMgMTAwNjQ0DQo+ID4g
-LS0tIGEvZHJpdmVycy9ncHUvZHJtL3R0bS90dG1fYm8uYw0KPiA+ICsrKyBiL2RyaXZlcnMvZ3B1
-L2RybS90dG0vdHRtX2JvLmMNCj4gPiBAQCAtOTA5LDMzICs5MDksMzggQEAgdm9pZCB0dG1fYm9f
-dW5waW4oc3RydWN0IHR0bV9idWZmZXJfb2JqZWN0ICpibykNCj4gPiBFWFBPUlRfU1lNQk9MKHR0
-bV9ib191bnBpbik7DQo+ID4NCj4gPiAgLyoNCj4gPiAtICogQWRkIHRoZSBwaXBlbGluZWQgZXZp
-Y3Rpb24gZmVuY2VzdG8gdGhlIEJPIGFzIGtlcm5lbCBkZXBlbmRlbmN5DQo+ID4gYW5kIHJlc2Vy
-dmUgbmV3DQo+ID4gLSAqIGZlbmNlIHNsb3RzLg0KPiA+ICsgKiBBZGQgcGVuZGluZyBldmljdGlv
-biBmZW5jZXMgdG8gdGhlIEJPIGFzIGtlcm5lbCBkZXBlbmRlbmNpZXMgYW5kDQo+ID4gKyByZXNl
-cnZlDQo+ID4gKyAqIG5ldyBmZW5jZSBzbG90cy4NCj4gPiAgICovDQo+ID4gIHN0YXRpYyBpbnQg
-dHRtX2JvX2FkZF9waXBlbGluZWRfZXZpY3Rpb25fZmVuY2VzKHN0cnVjdCB0dG1fYnVmZmVyX29i
-amVjdCAqYm8sDQo+ID4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICBzdHJ1Y3QgdHRtX3Jlc291cmNlX21hbmFnZXIgKm1hbiwNCj4gPiAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgIGJvb2wgbm9fd2FpdF9ncHUpDQo+ID4gIHsNCj4g
-PiArICAgc3RydWN0IGRtYV9mZW5jZSAqZmVuY2VzW1RUTV9OVU1fTU9WRV9GRU5DRVNdOw0KPiA+
-ICAgICBzdHJ1Y3QgZG1hX2ZlbmNlICpmZW5jZTsNCj4gPiAtICAgaW50IGk7DQo+ID4gKyAgIGlu
-dCBpLCBjb3VudCA9IDA7DQo+ID4NCj4gPiAgICAgc3Bpbl9sb2NrKCZtYW4tPmV2aWN0aW9uX2xv
-Y2spOw0KPiA+ICAgICBmb3IgKGkgPSAwOyBpIDwgVFRNX05VTV9NT1ZFX0ZFTkNFUzsgaSsrKSB7
-DQo+ID4gICAgICAgICAgICAgZmVuY2UgPSBtYW4tPmV2aWN0aW9uX2ZlbmNlc1tpXTsNCj4gPiAt
-ICAgICAgICAgICBpZiAoIWZlbmNlKQ0KPiA+ICsgICAgICAgICAgIGlmICghZmVuY2UgfHwgZG1h
-X2ZlbmNlX2lzX3NpZ25hbGVkKGZlbmNlKSkNCj4NCj4gSSB0aGluayB0aGF0IHNob3VsZCBiZSBk
-cm9wcGVkLCBza2lwcGluZyBhZGRpbmcgc2lnbmFsZWQgZmVuY2VzIGRvZXNuJ3QgbWFrZSB0aGlu
-Z3MNCj4gbXVjaCBmYXN0ZXIgYnV0IGNhbiBoaWRlIGJ1Z3MuDQoNCk1ha2Ugc2Vuc2UsIGl0IHdh
-cyBkcm9wcGVkIGluIHRoZSB2MiBwYXRjaC4NCg0KPg0KPiBBcGFydCBmcm9tIHRoYXQgbG9va3Mg
-bGlrZSBhIHZhbGlkIGltcHJvdmVtZW50IHRvIG1lLCBidXQgZGlkIHRoYXQgcmVhbGx5IHNob3cg
-dXAgaW4NCj4gc29tZSBiZW5jaG1hcms/IFRoYXQgc291bmRzIHF1aXRlIHVubGlrZWx5IGZvciBy
-ZWFsIHdvcmxkIHVzZSBjYXNlcy4NCg0KIE5vLCBpdCBkaWQgbm90IHNob3cgdXAgaW4gYSBiZW5j
-aG1hcmsuDQoNClRoYW5rcywNClBlcnJ5DQoNCj4NCj4gUmVnYXJkcywNCj4gQ2hyaXN0aWFuLg0K
-Pg0KPiA+ICAgICAgICAgICAgICAgICAgICAgY29udGludWU7DQo+ID4NCj4gPiAgICAgICAgICAg
-ICBpZiAobm9fd2FpdF9ncHUpIHsNCj4gPiAtICAgICAgICAgICAgICAgICAgIGlmICghZG1hX2Zl
-bmNlX2lzX3NpZ25hbGVkKGZlbmNlKSkgew0KPiA+IC0gICAgICAgICAgICAgICAgICAgICAgICAg
-ICBzcGluX3VubG9jaygmbWFuLT5ldmljdGlvbl9sb2NrKTsNCj4gPiAtICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgcmV0dXJuIC1FQlVTWTsNCj4gPiAtICAgICAgICAgICAgICAgICAgIH0NCj4g
-PiAtICAgICAgICAgICB9IGVsc2Ugew0KPiA+IC0gICAgICAgICAgICAgICAgICAgZG1hX3Jlc3Zf
-YWRkX2ZlbmNlKGJvLT5iYXNlLnJlc3YsIGZlbmNlLA0KPiBETUFfUkVTVl9VU0FHRV9LRVJORUwp
-Ow0KPiA+ICsgICAgICAgICAgICAgICAgICAgc3Bpbl91bmxvY2soJm1hbi0+ZXZpY3Rpb25fbG9j
-ayk7DQo+ID4gKyAgICAgICAgICAgICAgICAgICByZXR1cm4gLUVCVVNZOw0KPiA+ICAgICAgICAg
-ICAgIH0NCj4gPiArDQo+ID4gKyAgICAgICAgICAgLyogVGhlIG1hbmFnZXIgbWF5IHJlcGxhY2Ug
-dGhpcyBmZW5jZSBvbmNlIHdlIGRyb3AgdGhlIGxvY2suICovDQo+ID4gKyAgICAgICAgICAgZmVu
-Y2VzW2NvdW50KytdID0gZG1hX2ZlbmNlX2dldChmZW5jZSk7DQo+ID4gICAgIH0NCj4gPiAgICAg
-c3Bpbl91bmxvY2soJm1hbi0+ZXZpY3Rpb25fbG9jayk7DQo+ID4NCj4gPiArICAgZm9yIChpID0g
-MDsgaSA8IGNvdW50OyBpKyspIHsNCj4gPiArICAgICAgICAgICBkbWFfcmVzdl9hZGRfZmVuY2Uo
-Ym8tPmJhc2UucmVzdiwgZmVuY2VzW2ldLA0KPiBETUFfUkVTVl9VU0FHRV9LRVJORUwpOw0KPiA+
-ICsgICAgICAgICAgIGRtYV9mZW5jZV9wdXQoZmVuY2VzW2ldKTsNCj4gPiArICAgfQ0KPiA+ICsN
-Cj4gPiAgICAgLyogVE9ETzogdGhpcyBjYWxsIHNob3VsZCBiZSByZW1vdmVkLiAqLw0KPiA+ICAg
-ICByZXR1cm4gZG1hX3Jlc3ZfcmVzZXJ2ZV9mZW5jZXMoYm8tPmJhc2UucmVzdiwgMSk7ICB9DQoN
-Cg==
+
+
+Le 07/12/2026 à 02:22, Yiyu Zhou a écrit :
+> [Vous ne recevez pas souvent de courriers de yiyu@yiyuzhou.io. Découvrez pourquoi ceci est important à https://aka.ms/LearnAboutSenderIdentification ]
+> 
+> Correct "accomodate", "accomodated" and "accomodation" to their proper
+> spellings. scripts/spelling.txt already lists this typo for checkpatch.
+> 
+> All changes are in comments. The copy of include/uapi/linux/elf.h under
+> tools/ is left alone, as tools/include/uapi/README asks; the perf tools
+> maintainers sync it separately.
+> Signed-off-by: Yiyu Zhou <yiyu@yiyuzhou.io>
+
+What is the real added value of such a splat ?
+
+It will only introduce a churn and make use of 'git blame' more painful.
+
+
+> ---
+>   arch/powerpc/mm/book3s64/hash_native.c                | 2 +-
+>   drivers/gpu/drm/amd/amdgpu/vce_v1_0.c                 | 2 +-
+>   drivers/gpu/drm/amd/display/dmub/src/dmub_srv.c       | 2 +-
+>   drivers/gpu/drm/tegra/hdmi.c                          | 2 +-
+>   drivers/net/ethernet/cavium/thunder/nicvf_queues.c    | 2 +-
+>   drivers/net/ethernet/marvell/octeontx2/af/rvu_cn10k.c | 2 +-
+>   drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c   | 4 ++--
+>   drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c   | 6 +++---
+>   drivers/net/ethernet/sfc/siena/mcdi_pcol.h            | 2 +-
+>   drivers/net/wireless/marvell/mwifiex/pcie.c           | 2 +-
+>   drivers/scsi/atp870u.c                                | 2 +-
+>   drivers/scsi/qla2xxx/qla_iocb.c                       | 4 ++--
+>   fs/jbd2/transaction.c                                 | 2 +-
+>   fs/nfs/flexfilelayout/flexfilelayout.c                | 2 +-
+>   include/linux/i2c-atr.h                               | 2 +-
+>   include/linux/time64.h                                | 2 +-
+>   include/uapi/linux/elf.h                              | 2 +-
+>   lib/rcuref.c                                          | 2 +-
+>   18 files changed, 22 insertions(+), 22 deletions(-)
+> 
+> diff --git a/arch/powerpc/mm/book3s64/hash_native.c b/arch/powerpc/mm/book3s64/hash_native.c
+> index ab2a80e59011..dac0ce89b4af 100644
+> --- a/arch/powerpc/mm/book3s64/hash_native.c
+> +++ b/arch/powerpc/mm/book3s64/hash_native.c
+> @@ -75,7 +75,7 @@ static inline unsigned long  ___tlbie(unsigned long vpn, int psize,
+>           * We need 14 to 65 bits of va for a tlibe of 4K page
+>           * With vpn we ignore the lower VPN_SHIFT bits already.
+>           * And top two bits are already ignored because we can
+> -        * only accomodate 76 bits in a 64 bit vpn with a VPN_SHIFT
+> +        * only accommodate 76 bits in a 64 bit vpn with a VPN_SHIFT
+>           * of 12.
+>           */
+>          va = vpn << VPN_SHIFT;
+> diff --git a/drivers/gpu/drm/amd/amdgpu/vce_v1_0.c b/drivers/gpu/drm/amd/amdgpu/vce_v1_0.c
+> index f8ad4688c58f..a196f37b549a 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/vce_v1_0.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/vce_v1_0.c
+> @@ -550,7 +550,7 @@ static int vce_v1_0_early_init(struct amdgpu_ip_block *ip_block)
+>    * Ensure that the VCPU BO has a 32-bit GPU address,
+>    * or return an error code when that isn't possible.
+>    *
+> - * To accomodate that, we put GART to the LOW address range
+> + * To accommodate that, we put GART to the LOW address range
+>    * and reserve some GART pages where we map the VCPU BO,
+>    * so that it gets a 32-bit address.
+>    *
+> diff --git a/drivers/gpu/drm/amd/display/dmub/src/dmub_srv.c b/drivers/gpu/drm/amd/display/dmub/src/dmub_srv.c
+> index 72fc28feefb2..ff2da754ff40 100644
+> --- a/drivers/gpu/drm/amd/display/dmub/src/dmub_srv.c
+> +++ b/drivers/gpu/drm/amd/display/dmub/src/dmub_srv.c
+> @@ -895,7 +895,7 @@ enum dmub_status dmub_srv_hw_init(struct dmub_srv *dmub,
+>          cw4.region.top = cw4.region.base + mail_fb->size;
+> 
+>          /**
+> -        * Doubled the mailbox region to accomodate inbox and outbox.
+> +        * Doubled the mailbox region to accommodate inbox and outbox.
+>           * Note: Currently, currently total mailbox size is 16KB. It is split
+>           * equally into 8KB between inbox and outbox. If this config is
+>           * changed, then uncached base address configuration of outbox1
+> diff --git a/drivers/gpu/drm/tegra/hdmi.c b/drivers/gpu/drm/tegra/hdmi.c
+> index 54880e5d5256..6cd95f87ca3f 100644
+> --- a/drivers/gpu/drm/tegra/hdmi.c
+> +++ b/drivers/gpu/drm/tegra/hdmi.c
+> @@ -520,7 +520,7 @@ static int tegra_hdmi_setup_audio(struct tegra_hdmi *hdmi)
+> 
+>          /*
+>           * Tegra30 and later use a slightly modified version of the register
+> -        * layout to accomodate for changes related to supporting HDA as the
+> +        * layout to accommodate for changes related to supporting HDA as the
+>           * audio input source for HDMI. The source select field has moved to
+>           * the SOR_AUDIO_CNTRL0 register, but the error tolerance and frames
+>           * per block fields remain in the AUDIO_CNTRL0 register.
+> diff --git a/drivers/net/ethernet/cavium/thunder/nicvf_queues.c b/drivers/net/ethernet/cavium/thunder/nicvf_queues.c
+> index 3ffa672ca29f..8e5a7756f8ab 100644
+> --- a/drivers/net/ethernet/cavium/thunder/nicvf_queues.c
+> +++ b/drivers/net/ethernet/cavium/thunder/nicvf_queues.c
+> @@ -178,7 +178,7 @@ static inline int nicvf_alloc_rcv_buffer(struct nicvf *nic, struct rbdr *rbdr,
+>   {
+>          struct pgcache *pgcache = NULL;
+> 
+> -       /* Check if request can be accomodated in previous allocated page.
+> +       /* Check if request can be accommodated in previous allocated page.
+>           * But in XDP mode only one buffer per page is permitted.
+>           */
+>          if (!rbdr->is_xdp && nic->rb_page &&
+> diff --git a/drivers/net/ethernet/marvell/octeontx2/af/rvu_cn10k.c b/drivers/net/ethernet/marvell/octeontx2/af/rvu_cn10k.c
+> index fa4ea1258d29..3ff613f6d3c9 100644
+> --- a/drivers/net/ethernet/marvell/octeontx2/af/rvu_cn10k.c
+> +++ b/drivers/net/ethernet/marvell/octeontx2/af/rvu_cn10k.c
+> @@ -337,7 +337,7 @@ int rvu_set_channels_base(struct rvu *rvu)
+>          /* If programmable channels are present then configure
+>           * channels such that all channel numbers are contiguous
+>           * leaving no holes. This way the new CPT channels can be
+> -        * accomodated. The order of channel numbers assigned is
+> +        * accommodated. The order of channel numbers assigned is
+>           * LBK, SDP, CGX and CPT. Also the base channel number
+>           * of a block must be multiple of number of channels
+>           * of the block.
+> diff --git a/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c b/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c
+> index 199723d5ec94..5505bb0a8c72 100644
+> --- a/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c
+> +++ b/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c
+> @@ -2168,7 +2168,7 @@ static int nix_check_txschq_alloc_req(struct rvu *rvu, int lvl, u16 pcifunc,
+>                  return 0;
+>          }
+> 
+> -       /* Get free SCHQ count and check if request can be accomodated */
+> +       /* Get free SCHQ count and check if request can be accommodated */
+>          if (hw->cap.nix_fixed_txschq_mapping) {
+>                  nix_get_txschq_range(rvu, pcifunc, link, &start, &end);
+>                  schq = start + (pcifunc & RVU_PFVF_FUNC_MASK);
+> @@ -2302,7 +2302,7 @@ int rvu_mbox_handler_nix_txsch_alloc(struct rvu *rvu,
+>          mutex_lock(&rvu->rsrc_lock);
+> 
+>          /* Check if request is valid as per HW capabilities
+> -        * and can be accomodated.
+> +        * and can be accommodated.
+>           */
+>          for (lvl = 0; lvl < NIX_TXSCH_LVL_CNT; lvl++) {
+>                  rc = nix_check_txschq_alloc_req(rvu, lvl, pcifunc, nix_hw, req);
+> diff --git a/drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c b/drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c
+> index 7fadd0e1329c..0124d1ea09f0 100644
+> --- a/drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c
+> +++ b/drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c
+> @@ -3067,7 +3067,7 @@ npc_get_mcam_search_range_priority(struct npc_mcam *mcam,
+>           * - If reference entry is not in hprio zone then
+>           *      search range: ref_entry to end.
+>           * - If reference entry is in hprio zone and if
+> -        *   request can be accomodated in non-hprio zone then
+> +        *   request can be accommodated in non-hprio zone then
+>           *      search range: 'start of middle zone' to 'end'
+>           * - else search in reverse, so that less number of hprio
+>           *   zone entries are allocated.
+> @@ -3094,7 +3094,7 @@ npc_get_mcam_search_range_priority(struct npc_mcam *mcam,
+>           * - If reference entry is not in lprio zone then
+>           *      search range: 0 to ref_entry.
+>           * - If reference entry is in lprio zone and if
+> -        *   request can be accomodated in middle zone then
+> +        *   request can be accommodated in middle zone then
+>           *      search range: 'hprio_end' to 'lprio_start'
+>           */
+> 
+> @@ -3242,7 +3242,7 @@ static int npc_mcam_alloc_entries(struct npc_mcam *mcam, u16 pcifunc,
+>          hp_fcnt = npc_mcam_get_free_count(mcam->bmap, 0, mcam->hprio_end);
+>          fcnt = mcam->bmap_fcnt - lp_fcnt - hp_fcnt;
+> 
+> -       /* Check if request can be accomodated in the middle zone */
+> +       /* Check if request can be accommodated in the middle zone */
+>          if (fcnt > req->count) {
+>                  start = mcam->hprio_end;
+>                  end = mcam->lprio_start;
+> diff --git a/drivers/net/ethernet/sfc/siena/mcdi_pcol.h b/drivers/net/ethernet/sfc/siena/mcdi_pcol.h
+> index b81b0aa460d2..0d91f4f36298 100644
+> --- a/drivers/net/ethernet/sfc/siena/mcdi_pcol.h
+> +++ b/drivers/net/ethernet/sfc/siena/mcdi_pcol.h
+> @@ -6861,7 +6861,7 @@
+>   /***********************************/
+>   /* MC_CMD_CLP
+>    * Perform a CLP related operation, see SF-110495-PS for details of CLP
+> - * processing. This command has been extended to accomodate the requirements of
+> + * processing. This command has been extended to accommodate the requirements of
+>    * different manufacturers which are to be found in SF-119187-TC, SF-119186-TC,
+>    * SF-120509-TC and SF-117282-PS.
+>    */
+> diff --git a/drivers/net/wireless/marvell/mwifiex/pcie.c b/drivers/net/wireless/marvell/mwifiex/pcie.c
+> index ecbe864b0797..061ee3e2a8ca 100644
+> --- a/drivers/net/wireless/marvell/mwifiex/pcie.c
+> +++ b/drivers/net/wireless/marvell/mwifiex/pcie.c
+> @@ -1403,7 +1403,7 @@ static int mwifiex_pcie_send_data_complete(struct mwifiex_adapter *adapter)
+>    * are filled with payload length and payload type. Then this payload
+>    * is mapped to PCI device memory. Tx ring pointers are advanced accordingly.
+>    * Download ready interrupt to FW is deffered if Tx ring is not full and
+> - * additional payload can be accomodated.
+> + * additional payload can be accommodated.
+>    * Caller must ensure tx_param parameter to this function is not NULL.
+>    */
+>   static int
+> diff --git a/drivers/scsi/atp870u.c b/drivers/scsi/atp870u.c
+> index c608d22ad2c6..ed00d3625467 100644
+> --- a/drivers/scsi/atp870u.c
+> +++ b/drivers/scsi/atp870u.c
+> @@ -1127,7 +1127,7 @@ static void tscam(struct Scsi_Host *host, bool wide_chip, u8 scam_on)
+>                          }
+>          while (1) {
+>          /*
+> -        * The funny division into multiple delays is to accomodate
+> +        * The funny division into multiple delays is to accommodate
+>           * arches like ARM where udelay() multiplies its argument by
+>           * a large number to initialize a loop counter.  To avoid
+>           * overflow, the maximum supported udelay is 2000 microseconds.
+> diff --git a/drivers/scsi/qla2xxx/qla_iocb.c b/drivers/scsi/qla2xxx/qla_iocb.c
+> index 88bae1166a24..62e85531a3ce 100644
+> --- a/drivers/scsi/qla2xxx/qla_iocb.c
+> +++ b/drivers/scsi/qla2xxx/qla_iocb.c
+> @@ -4425,7 +4425,7 @@ qla25xx_build_bidir_iocb(srb_t *sp, struct scsi_qla_host *vha,
+> 
+>                  /* Allocate additional continuation packets */
+>                  if (avail_dsds == 0) {
+> -                       /* Continuation type 1 IOCB can accomodate
+> +                       /* Continuation type 1 IOCB can accommodate
+>                           * 5 DSDS
+>                           */
+>                          cont_pkt = qla2x00_prep_cont_type1_iocb(vha,
+> @@ -4448,7 +4448,7 @@ qla25xx_build_bidir_iocb(srb_t *sp, struct scsi_qla_host *vha,
+> 
+>                  /* Allocate additional continuation packets */
+>                  if (avail_dsds == 0) {
+> -                       /* Continuation type 1 IOCB can accomodate
+> +                       /* Continuation type 1 IOCB can accommodate
+>                           * 5 DSDS
+>                           */
+>                          cont_pkt = qla2x00_prep_cont_type1_iocb(vha,
+> diff --git a/fs/jbd2/transaction.c b/fs/jbd2/transaction.c
+> index 85d84d909f78..505a65ac3970 100644
+> --- a/fs/jbd2/transaction.c
+> +++ b/fs/jbd2/transaction.c
+> @@ -203,7 +203,7 @@ static int jbd2_max_user_trans_buffers(journal_t *journal)
+>    * Note: because j_state_lock may be dropped depending on the return
+>    * value, we need to fake out sparse so ti doesn't complain about a
+>    * locking imbalance.  Callers of add_transaction_credits will need to
+> - * make a similar accomodation.
+> + * make a similar accommodation.
+>    */
+>   static int add_transaction_credits(journal_t *journal, int blocks,
+>                                     int rsv_blocks)
+> diff --git a/fs/nfs/flexfilelayout/flexfilelayout.c b/fs/nfs/flexfilelayout/flexfilelayout.c
+> index 5c289737366f..f3b76c1f87ef 100644
+> --- a/fs/nfs/flexfilelayout/flexfilelayout.c
+> +++ b/fs/nfs/flexfilelayout/flexfilelayout.c
+> @@ -135,7 +135,7 @@ static int decode_nfs_fh(struct xdr_stream *xdr, struct nfs_fh *fh)
+>    * I.e., kerberos is not supported to the DSes, so no pricipals.
+>    *
+>    * That means that one common function will suffice, but when
+> - * principals are added, this should be split to accomodate
+> + * principals are added, this should be split to accommodate
+>    * calls to both nfs_map_name_to_uid() and nfs_map_group_to_gid().
+>    */
+>   static int
+> diff --git a/include/linux/i2c-atr.h b/include/linux/i2c-atr.h
+> index b52a7b9ec536..3f4d5dca5394 100644
+> --- a/include/linux/i2c-atr.h
+> +++ b/include/linux/i2c-atr.h
+> @@ -24,7 +24,7 @@ struct i2c_atr;
+>    * @I2C_ATR_F_STATIC: ATR does not support dynamic mapping, use static mapping.
+>    *                    Mappings will only be added or removed as a result of
+>    *                    devices being added or removed from a child bus.
+> - *                    The ATR pool will have to be big enough to accomodate all
+> + *                    The ATR pool will have to be big enough to accommodate all
+>    *                    devices expected to be added to the child buses.
+>    * @I2C_ATR_F_PASSTHROUGH: Allow unmapped incoming addresses to pass through
+>    */
+> diff --git a/include/linux/time64.h b/include/linux/time64.h
+> index 9934331c7b86..49f8f25e4644 100644
+> --- a/include/linux/time64.h
+> +++ b/include/linux/time64.h
+> @@ -36,7 +36,7 @@ struct itimerspec64 {
+>    * Limits for settimeofday():
+>    *
+>    * To prevent setting the time close to the wraparound point time setting
+> - * is limited so a reasonable uptime can be accomodated. Uptime of 30 years
+> + * is limited so a reasonable uptime can be accommodated. Uptime of 30 years
+>    * should be really sufficient, which means the cutoff is 2232. At that
+>    * point the cutoff is just a small part of the larger problem.
+>    */
+> diff --git a/include/uapi/linux/elf.h b/include/uapi/linux/elf.h
+> index ee30dcd80901..91995dbd3ad3 100644
+> --- a/include/uapi/linux/elf.h
+> +++ b/include/uapi/linux/elf.h
+> @@ -408,7 +408,7 @@ typedef struct elf64_shdr {
+>   #define NT_AUXV                6
+>   /*
+>    * Note to userspace developers: size of NT_SIGINFO note may increase
+> - * in the future to accomodate more fields, don't assume it is fixed!
+> + * in the future to accommodate more fields, don't assume it is fixed!
+>    */
+>   #define NN_SIGINFO      "CORE"
+>   #define NT_SIGINFO      0x53494749
+> diff --git a/lib/rcuref.c b/lib/rcuref.c
+> index 5bd726b71e39..6e7aa8dea2c3 100644
+> --- a/lib/rcuref.c
+> +++ b/lib/rcuref.c
+> @@ -147,7 +147,7 @@
+>    * All reference count increment/decrement operations are unconditional and
+>    * only verified after the fact. This optimizes for the good case and takes
+>    * the occasional race vs. a dead or already saturated refcount into
+> - * account. The saturation and dead zones are large enough to accomodate
+> + * account. The saturation and dead zones are large enough to accommodate
+>    * for that.
+>    *
+>    * Memory ordering
+> --
+> 2.56.1
+> 
+> 
+
