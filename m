@@ -2,67 +2,68 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC04D606A31D
-	for <amd-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 10:20:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D431606A326
+	for <amd-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 10:20:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=0Jp/ze0x
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=JFVi+Du6
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6BFE110F171;
-	Mon,  7 Dec 2026 10:20:34 +0000 (UTC)
-Received: from BN8PR05CU002.outbound.protection.outlook.com
- (mail-eastus2azon11011007.outbound.protection.outlook.com [52.101.57.7])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 95A7A10F171
- for <amd-gfx@lists.freedesktop.org>; Mon,  7 Dec 2026 10:20:27 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2B01E10F17C;
+	Mon,  7 Dec 2026 10:20:41 +0000 (UTC)
+Received: from CH4PR04CU002.outbound.protection.outlook.com
+ (mail-northcentralusazon11013007.outbound.protection.outlook.com
+ [40.107.201.7])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 49EA410F174
+ for <amd-gfx@lists.freedesktop.org>; Mon,  7 Dec 2026 10:20:35 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=W21uIQfkUnS5/N7DLjgMhpttSEte5MJVKmyV7vs0GSm8g2zxjmjEu0eBFaBqeBXGbzeLRi9biU1Ruia0hrp5lHb4wEMiLpVjDTelxeeyVRVYYU0HTGoaXqtJueATXpd1BPEOVuklBztd/d2GNrd4loj33IshTfaMHLnGvDPN3XPncuUhJg98/7SWHyETwmz+ZqJBQm+HCCCO4YUk0vmmXfgQfMfgKr4reCFKz/fMm5vZ4v8xyyM3OVRV0hluTdXj+O1IfcES6K1iSC6+hJfOhtE3SQcmCoIWHUQH/gG2vNhrrWCG1WqdpJ5X9PmVhAmyohGh5B3hRm8TjKvHIpNVtA==
+ b=GcKCxj8lHWrSRinbIuhjZfeQB3kBOv85pxDK6hR0kgLpc1ueL0jM47EYSBwvVUzMJzyrsa4LPtXyrbVFBvxsKFeeWel2sk3fEHAWJgi4B+Mo93mjQ59YRUWa/mO59NxIguMe/EbF1IyWrI5dmTzAA2sIwJN398wKNk7sD6UCeA02S034ZURAoCBjDH2VT0PD8K1XWGtFN9tBxwE5kJf/VsaGI3GmFZ/Vzgf54Mjdp1o3jIXMoPlv4nbTKKlupbGOMgXXHMuJRR2Hx58tYhKSt56fOed3Zv+wwro4WQMRrgwn0/jPgqsLqpMufyIwUmhm7mcgEe84WbFychk3NpWKiQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=7Sep2SqG433dXWy53GRIn8C7blwvLvi+dKDLGTOvQn8=;
- b=uSkOE+wwkCp2Ytxt2i2tI5kh6DK5GPPahjD22iATXZ8HZchTNXYGc9fhmCHj1GpL7vy17EYIxHs92cpvCoiC3Z2jHI7tvXYiASUCITCR9N2nL0VvE1LnCmLq05POZbIQZluL+0iouYNXjePy6d3wwJ6gdW+ixQz5ZTYhwIXKrJBllZJmQruNnlDnf6hoB2PR7/tmm5n8Xlg6DrEjoFfg5Rp2Hrz7W25yMZ6vJvHtLk7ntkgmgD/ObH1G2Msk30bILaCiooTFEeRkgULj7bo/A1wdY/UB2u2wssZyCfzs3ALUG83yoFy1IYqGzTMwU5yv8CjcSkXz/I0wvzjvbWqLqQ==
+ bh=IvWiDrj6ppHBDQfhD7rHR4TjIoBjpqzFz47wP+LDXMI=;
+ b=DWd/bHs0ky2eHCZTSLJH9l/EskY1HmSlhLqaYbHHsnMxxp7hyS/2zXmkft3t+ypMyBzIdweR1HcQ5kuaicgH3VaFRoov7c+yhqmtKajxOllf1jZWqqg8083blOBorVdZlAA9Nyiu6GAfHBlv3L3wJm0bHSuzmDLTqCMo+fkxaMtI4k2USExadEn63jPwpGe+1D7v2UXJzD/nxdX+FCwB3m+6Nxrtv4EQvg/ACTYpcpiZk4anljVAazA/grbP89h2IeioA1lItDVytVjshi/DQhtb8IsctC/XI0J/8HMcRJgZ5ExSGgZm2MSkFKgjlLMQp+QvQZ3fIwIZCQqP9YZi8w==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=7Sep2SqG433dXWy53GRIn8C7blwvLvi+dKDLGTOvQn8=;
- b=0Jp/ze0x2MhqB4H54EQWP7XwMuvJ2jgJzyac22dW7PCyb2bD+kJA6uT9Nc1rSBHao1EW+WNCB9aJS5X33zS6Ko1TulPavfRXpzf2MZ0+9t7DAc/IDCUCgdr9FrpSw2XLv8VbaEk93tKDcX0zPct6MRiNQp69SUfyvkv22WnvYuM=
-Received: from MN2PR18CA0024.namprd18.prod.outlook.com (2603:10b6:208:23c::29)
- by SJ2PR12MB9007.namprd12.prod.outlook.com (2603:10b6:a03:541::18)
- with Microsoft SMTP Server (version=TLS1_2,
+ bh=IvWiDrj6ppHBDQfhD7rHR4TjIoBjpqzFz47wP+LDXMI=;
+ b=JFVi+Du6Y6O/FPY08dsowAob6zGQzocBs+EKrtBaeJQFPi4TyB2feP29FIHEfe/27KjXBYJypd8oj2paP0DiFFxyAVIkgIqHtW5eZJDMwE+1yzG+7NPHlHrDTeVHUWt3GHTlGLsCvhzUeBaGqyLpGsK3h3kj4GcuiD86vikcfgk=
+Received: from DS7PR03CA0161.namprd03.prod.outlook.com (2603:10b6:5:3b2::16)
+ by CY8PR12MB7563.namprd12.prod.outlook.com (2603:10b6:930:96::19) with
+ Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 10:20:21 +0000
-Received: from MN1PEPF00079400.namprd05.prod.outlook.com
- (2603:10b6:208:23c:cafe::12) by MN2PR18CA0024.outlook.office365.com
- (2603:10b6:208:23c::29) with Microsoft SMTP Server (version=TLS1_3,
+ 2026 10:20:28 +0000
+Received: from DS1PEPF00053453.namprd04.prod.outlook.com
+ (2603:10b6:5:3b2:cafe::7f) by DS7PR03CA0161.outlook.office365.com
+ (2603:10b6:5:3b2::16) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.15 via Frontend Transport; Mon, 7
- Dec 2026 10:20:20 +0000
+ Dec 2026 10:20:28 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com;
  dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
 Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
-Received: from satlexmb07.amd.com (165.204.84.17) by
- MN1PEPF00079400.mail.protection.outlook.com (10.167.249.203) with Microsoft
+ client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
+Received: from satlexmb08.amd.com (165.204.84.17) by
+ DS1PEPF00053453.mail.protection.outlook.com (10.167.23.235) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Mon, 7 Dec 2026 10:20:20 +0000
-Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ 15.21.709.6 via Frontend Transport; Mon, 7 Dec 2026 10:20:28 +0000
+Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb08.amd.com
+ (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 7 Dec
- 2026 04:20:20 -0600
+ 2026 04:20:27 -0600
 Received: from br10-5-1-emily.amd.com (10.180.168.240) by satlexmb08.amd.com
  (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Mon, 7 Dec 2026 04:20:19 -0600
+ Transport; Mon, 7 Dec 2026 04:20:26 -0600
 From: Emily Deng <Emily.Deng@amd.com>
 To: <amd-gfx@lists.freedesktop.org>, <Alexander.Deucher@amd.com>,
  <Christian.Koenig@amd.com>
-Subject: [RFC PATCH series2 v1 27/69] drm/amd/sriov: load DFC firmware on
- SR-IOV PF for psp 15.0.3
-Date: Mon, 7 Dec 2026 18:20:18 +0800
-Message-ID: <85797abade482234eb6e0358ecd9f624ddb699d5.1796637902.git.Emily.Deng@amd.com>
+Subject: [RFC PATCH series2 v1 28/69] drm/amdgpu: fix SDMA instance mapping in
+ IP discovery
+Date: Mon, 7 Dec 2026 18:20:25 +0800
+Message-ID: <f81aeee29d51820f50dd3cf77e5d3428ac41cd82.1796637902.git.Emily.Deng@amd.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <cover.1796637902.git.Emily.Deng@amd.com>
 References: <cover.1796637902.git.Emily.Deng@amd.com>
@@ -72,29 +73,29 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MN1PEPF00079400:EE_|SJ2PR12MB9007:EE_
-X-MS-Office365-Filtering-Correlation-Id: b61bf476-466d-428d-6829-08df544bb2a4
+X-MS-TrafficTypeDiagnostic: DS1PEPF00053453:EE_|CY8PR12MB7563:EE_
+X-MS-Office365-Filtering-Correlation-Id: 41118c4c-e8e1-4142-83d7-08df544bb726
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|36860700016|23010399003|1800799024|82310400026|10067099003|56012099006|261021123027099003|261021121427099003|261026140227099003|261022105027099003|261022075727099003|261022115727099003|261009223027099003|261028144727099003|261102123227099003|22082099003|18002099003|11063799006|6133799003|3023799007;
-X-Microsoft-Antispam-Message-Info: 2GtyDeau0SmFH+czgoHNTwxLIM8Ja0jlYmwknvG75rihX7veIZUA16jmCQhLLnE7XImZDz5DrciPnK6ChjzMnpdgeg4pi49h85rOkdO21upnyfPButcPKhTaPS4r66DBmnuVbBQzEdY5NrtOwYlHyEgOprxUlqY6u638TvQLm9Xso34oFLRB/EGmpJoNHoGGiU0oSHzHHSuK5kwINv7EDVFygdcn5gAX7nL7OftaE07Qq/08QGP70WZjBmNPTHhXa1tY3jzl4U+PY2waW5jeS2K2tR47NHpzuBHfzx8b3hAW5hhBQektK5SRrGgExiS/eCpiXKeCfY9TLgTWt6rL+TADO0NPmEohyUu5PWysDZ+uX1nCSReLYN8U0dVjRDmUKM5cYzWOSt3Mlg5T8T6dfJy2cMJOnTd7JojuEnBrNns5W3Rxko11hrhmj+bRHCJlTkBqWCVwZznS4c68vT4gMFydhte/50qTztk59Rsnc6pKf1+CoZy1RukYzllkA/gzsF0WPgEfKIl537R/tfw7OkNVNyuL93pRu3xBIDMsdnigzQj1Ondf6vxC16wHZs4t+h+8jGy1HF5Kkuente7P+AB3w4D9rnuSsWqZr+RgaDGHV3QdC5nY6FrzumCedMHxz3i7r9WwdSP2HdtY/g9iTQjqF37dfIMpoDjdSH3BgAafDtQJA/2pDZnMy77Fbkz+CBIZB2SQJRBshenUi4d9jA==
+ ARA:13230040|82310400026|23010399003|376014|1800799024|36860700016|11063799006|18002099003|22082099003|10067099003|56012099006|261026121527099003|261102123227099003|261028144727099003|261022105027099003|261021123027099003|261021121427099003|261026140227099003|261009223027099003;
+X-Microsoft-Antispam-Message-Info: IrA3L6gqOfzWijOjRC3kEFAO/ju1k39iWoo2pOHVoD9RqxleYLAP53vtgIwKMpU1HEFORUNHn2Mb03ImFTuWv8TmrJDLl8ZeKJXjocf0NPSHSavyJA3y/LY673Xz6p914m+24NGVNuQ/EezmHMM3CFnTlZpcqckHTEm2VewtlanumdIJ/t01tvFPs7+vslZ8XRj45EW1IMDs3FqDCHPI98LlVxR++TfL47lVFgr+MWq050IrRAodM4Dj4JAbWJnkeiRtMmCvXcQbGQ2uxkVpTFLVrnhCQVG1PlIWy2r42U/hOkXdzG2YT9/Hp2/HmpfEGY0P4VugC1uXW1zxEFK/yBXPvAZDK1kpWhPJEDFfWEn66K9ykGhqH9NOgxksf4RuyjflvuISqCU3LEAKwZGb1UpzDjadtuXSfjusEFD6bLQOM6K++Xa4T8aWrPcdi8L4ENrURV3euCnFSk+CMOc/++10eynXfsvypXF6POWE/UcR5af60YYYaSRokTkYtPnL/wNb510Rqdd2qLiGAK184mFFuLReJfAmeLQXo5zevl5xPiCnCNVQq91pC9KwvSyCbwvR/Dnb0oCskc29lIUs5xiSs6gbEHguYgm45p8DJk8FssTTnNn2XWDvJ0ipvIoAiZb2cZ94klsMKfJsFIfXcT+d4r/angHGYJ3r8FTNE8xOTMSsl9VUGhYjOSCO/yzn
 X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:satlexmb07.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(376014)(36860700016)(23010399003)(1800799024)(82310400026)(10067099003)(56012099006)(261021123027099003)(261021121427099003)(261026140227099003)(261022105027099003)(261022075727099003)(261022115727099003)(261009223027099003)(261028144727099003)(261102123227099003)(22082099003)(18002099003)(11063799006)(6133799003)(3023799007);
+ IPV:NLI; SFV:NSPM; H:satlexmb08.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
+ SFS:(13230040)(82310400026)(23010399003)(376014)(1800799024)(36860700016)(11063799006)(18002099003)(22082099003)(10067099003)(56012099006)(261026121527099003)(261102123227099003)(261028144727099003)(261022105027099003)(261021123027099003)(261021121427099003)(261026140227099003)(261009223027099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: XHiam7I/+P7AYWZAmyCSke5k1bYMGbmumbMtQRQ2rt4iE+8cYzbHnIoOvJz5CTcFbRxjbMVCoHEExbbM97tFOIz2jHhN62wxXU5Ot+3nq+B8TOVIR1NamGY+xL+3cc/NDGK1hX73uCTPv419kryHcOuvJz5BaunYBMTrgxefRuY4i6bCrVOarP4Aeq9uWJSRWOmwrJn5xqnWZV9fcf12YbCqNNPzFyBPngYfcC9R2YX4ELjlumeM93VnQAwGi+vY0dJpgYjYbBVCu/2ibehJEwCDzjO4g6g1P7znuFvR0l9VD7O7GfSRiE8LxyDhIPtIV0NiBp5VKZI3envHZH6dYw9bA9ECx0gd5R93M2ts5oLJiz4AaW3CBgSR6p8ZVBJBZAGeTTqoXORUTYr3NWTVFNiXermwSmTwSZP/ilvmD7CGgL1pQlFzbIqIsqRl5RNp
+X-MS-Exchange-AntiSpam-MessageData-0: vTe2E8/Q1KSSZeuzdPsE4xqJXzeoHNc/hS9pe+YNAcxNIDx3zgXoBuZ/4QwRe3fS19KIvnf4t5Nj8bd9K73ztyGNmGULLfBm/xypjzkFbz9fYBt6ey3uFyZxhdnYpDmEl1Z2aVYZwqE6IP3XPJgzAl/6Pfjp2HryrJfXvsl42+MZ7sV32E39x74e4jROkD8sSgrYGModhUSJNJoddNZ5TZRRMKoLZPhTQJu/rfHJg9KCXuTMSwDx3scyfbfWA+cwdBt3DafwxjHdoK0ijIZGBCD0Q0x06n3v4uQnQxR1MkWDyBsjDQmTgPlT720zq3Nj3WozEESxl6sRSKxHPF/by3CzyDnVWm+TW8vYVGBO3erJFxUp90oS/Z5rsSK6RHbvZoaX75k3DUMWFgkoH94KoVyeTboBbuazHnqk7oqu9J6JM8QLvj1Z3fCmewyCMPxG
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 10:20:20.5838 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: b61bf476-466d-428d-6829-08df544bb2a4
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 10:20:28.1186 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 41118c4c-e8e1-4142-83d7-08df544bb726
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
- Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: MN1PEPF00079400.namprd05.prod.outlook.com
+ Helo=[satlexmb08.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: DS1PEPF00053453.namprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ2PR12MB9007
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR12MB7563
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -113,244 +114,183 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 [why]
-The psp 15.0.3 PF needs the signed DFC compatibility table loaded
-through PSP so guest firmware policy is in place before SR-IOV
-services run. Without it, PF init has no DFC package on the existing
-IP FW path. The psp 15.0.3 DFC package wraps the signed PSP blob
-with a common_firmware_header so amdgpu_ucode_request can validate
-size_bytes.
-Treating the whole file as the PSP image would submit the amdgpu header.
+IP discovery lists SDMA0..SDMA3 under separate hw_ids, each with
+instance_number 0. Building sdma_mask from instance_number alone sets
+only bit 0 for every engine, so the host under-programs the NBIO SDMA
+doorbell range and guest queues on engines 1-3 hang.
 
 [how]
-Add GFX_FW_TYPE_DFC_FW (61) and AMDGPU_UCODE_ID_DFC. On SR-IOV PF,
-psp_v15_0_3 requests amdgpu/psp_15_0_3_dfc.bin as REQUIRED and submits
-the payload via LOAD_IP_FW after non-PSP firmware (and again on
-resume). Parse ucode_size_bytes and ucode_array_offset_bytes like other
-IP firmware and deliver only the signed payload to PSP.
+Map (hw_id, instance_number) to a logical SDMA instance from the IP
+list layout and use it when setting and clearing sdma_mask bits,
+including harvest for SDMA0..SDMA3.
 
 Signed-off-by: Emily Deng <Emily.Deng@amd.com>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_psp.c   | 58 ++++++++++++++++++++++-
- drivers/gpu/drm/amd/amdgpu/amdgpu_psp.h   |  5 ++
- drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.c |  7 +++
- drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.h |  1 +
- drivers/gpu/drm/amd/amdgpu/psp_gfx_if.h   |  1 +
- drivers/gpu/drm/amd/amdgpu/psp_v15_0_3.c  |  9 ++++
- 6 files changed, 80 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c | 107 ++++++++++++++++--
+ 1 file changed, 100 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_psp.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_psp.c
-index 9138095a3bd7..c73bf1950007 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_psp.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_psp.c
-@@ -769,6 +769,7 @@ static int psp_sw_fini(struct amdgpu_ip_block *ip_block)
- 	amdgpu_ucode_release(&psp->asd_fw);
- 	amdgpu_ucode_release(&psp->ta_fw);
- 	amdgpu_ucode_release(&psp->cap_fw);
-+	amdgpu_ucode_release(&psp->dfc_fw);
- 	amdgpu_ucode_release(&psp->toc_fw);
- 	amdgpu_ucode_release(&psp->iovm_drv_fw);
- 	memset(&psp->iovm_drv, 0, sizeof(psp->iovm_drv));
-@@ -3694,6 +3695,9 @@ int amdgpu_psp_get_fw_type(struct amdgpu_firmware_info *ucode,
- 	case AMDGPU_UCODE_ID_CAP:
- 		*type = GFX_FW_TYPE_CAP;
- 		break;
-+	case AMDGPU_UCODE_ID_DFC:
-+		*type = GFX_FW_TYPE_DFC_FW;
-+		break;
- 	case AMDGPU_UCODE_ID_SDMA0:
- 		*type = GFX_FW_TYPE_SDMA0;
- 		break;
-@@ -4253,10 +4257,30 @@ static int psp_load_non_psp_fw(struct psp_context *psp)
- 	return 0;
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c
+index 18aca3380286..5499178fedfa 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c
+@@ -930,6 +930,81 @@ static void amdgpu_discovery_read_harvest_bit_per_ip(struct amdgpu_device *adev,
+ 	}
  }
  
--static int psp_load_fw(struct amdgpu_device *adev)
-+static int psp_load_dfc_fw(struct psp_context *psp)
- {
-+	struct amdgpu_device *adev = psp->adev;
-+	struct amdgpu_firmware_info *dfc_ucode;
- 	int ret;
-+
-+	if (!amdgpu_sriov_pf(adev))
-+		return 0;
-+
-+	dfc_ucode = &adev->firmware.ucode[AMDGPU_UCODE_ID_DFC];
-+	if (!dfc_ucode->fw)
-+		return 0;
-+
-+	ret = psp_execute_ip_fw_load(psp, dfc_ucode);
-+	if (ret)
-+		dev_err(adev->dev, "PSP load DFC failed!\n");
-+
-+	return ret;
-+}
-+
-+static int psp_load_fw(struct amdgpu_device *adev)
++/*
++ * Map an SDMA (hw_id, instance_number) pair to its logical instance, i.e. its
++ * bit in sdma_mask.
++ *
++ * SDMA engines can be listed under up to four hw_ids (SDMA0..SDMA3_HWID), each
++ * with one or more instances. Logical instances are numbered hw_id by hw_id, so
++ * every pair maps to a distinct bit:
++ *
++ *   logical = instance slots of all lower SDMA hw_ids + instance_number
++ *
++ * A hw_id has as many slots as its highest instance_number + 1 in the IP list.
++ * Returns -1 if the pair is not in the IP list or does not fit in sdma_mask.
++ */
++static int amdgpu_discovery_sdma_logical_inst(struct amdgpu_device *adev,
++					      uint16_t hw_id,
++					      uint8_t instance_number)
 +{
- 	struct psp_context *psp = &adev->psp;
-+	int ret;
- 
- 	if (amdgpu_sriov_vf(adev) && amdgpu_in_reset(adev)) {
- 		/* should not destroy ring, only stop */
-@@ -4279,6 +4303,10 @@ static int psp_load_fw(struct amdgpu_device *adev)
- 	if (ret)
- 		goto failed1;
- 
-+	ret = psp_load_dfc_fw(psp);
-+	if (ret)
-+		goto failed1;
++	static const uint16_t sdma_hwid[] = {
++		SDMA0_HWID, SDMA1_HWID, SDMA2_HWID, SDMA3_HWID
++	};
++	uint8_t *discovery_bin = adev->discovery.bin;
++	struct ip_discovery_header *ihdr;
++	struct table_info *info;
++	struct die_header *dhdr;
++	struct ip_v4 *ip;
++	uint32_t slots[ARRAY_SIZE(sdma_hwid)] = { 0 };
++	uint32_t base = 0;
++	uint16_t die_offset, ip_offset, num_dies, num_ips;
++	int i, j, k;
 +
- 	ret = psp_asd_initialize(psp);
- 	if (ret) {
- 		dev_err(adev->dev, "PSP load asd failed!\n");
-@@ -4482,6 +4510,10 @@ static int psp_resume(struct amdgpu_ip_block *ip_block)
- 	if (ret)
- 		goto failed;
- 
-+	ret = psp_load_dfc_fw(psp);
-+	if (ret)
-+		goto failed;
++	if (amdgpu_discovery_get_table_info(adev, &info, IP_DISCOVERY))
++		return -1;
 +
- 	ret = psp_asd_initialize(psp);
- 	if (ret) {
- 		dev_err(adev->dev, "PSP load asd failed!\n");
-@@ -5219,6 +5251,30 @@ int psp_init_cap_microcode(struct psp_context *psp, const char *chip_name)
- 	return err;
- }
- 
-+int psp_init_dfc_microcode(struct psp_context *psp, const char *chip_name)
-+{
-+	struct amdgpu_device *adev = psp->adev;
-+	struct amdgpu_firmware_info *info;
-+	int err;
++	ihdr = (struct ip_discovery_header *)(discovery_bin +
++					      le16_to_cpu(info->offset));
++	num_dies = le16_to_cpu(ihdr->num_dies);
 +
-+	if (!amdgpu_sriov_pf(adev))
-+		return 0;
++	for (i = 0; i < num_dies; i++) {
++		die_offset = le16_to_cpu(ihdr->die_info[i].die_offset);
++		dhdr = (struct die_header *)(discovery_bin + die_offset);
++		num_ips = le16_to_cpu(dhdr->num_ips);
++		ip_offset = die_offset + sizeof(*dhdr);
 +
-+	err = amdgpu_ucode_request(adev, &psp->dfc_fw, AMDGPU_UCODE_REQUIRED,
-+				   "amdgpu/%s_dfc.bin", chip_name);
-+	if (err) {
-+		dev_err(adev->dev, "fail to initialize dfc microcode\n");
-+		return err;
++		for (j = 0; j < num_ips; j++) {
++			ip = (struct ip_v4 *)(discovery_bin + ip_offset);
++
++			for (k = 0; k < ARRAY_SIZE(sdma_hwid); k++) {
++				if (le16_to_cpu(ip->hw_id) == sdma_hwid[k] &&
++				    slots[k] <= ip->instance_number)
++					slots[k] = ip->instance_number + 1;
++			}
++
++			if (ihdr->base_addr_64_bit)
++				ip_offset += struct_size(ip, base_address_64,
++							 ip->num_base_address);
++			else
++				ip_offset += struct_size(ip, base_address,
++							 ip->num_base_address);
++		}
 +	}
 +
-+	info = &adev->firmware.ucode[AMDGPU_UCODE_ID_DFC];
-+	info->ucode_id = AMDGPU_UCODE_ID_DFC;
-+	info->fw = psp->dfc_fw;
-+	adev->firmware.fw_size += ALIGN(psp->dfc_fw->size, PAGE_SIZE);
++	for (k = 0; k < ARRAY_SIZE(sdma_hwid) && sdma_hwid[k] != hw_id; k++)
++		base += slots[k];
 +
-+	return 0;
++	if (k == ARRAY_SIZE(sdma_hwid) || instance_number >= slots[k] ||
++	    base + instance_number >= 8 * sizeof(adev->sdma.sdma_mask)) {
++		dev_warn(adev->dev,
++			 "SDMA hw_id %u instance %u is outside the IP list or sdma_mask, ignoring it\n",
++			 hw_id, instance_number);
++		return -1;
++	}
++
++	return base + instance_number;
 +}
 +
- int psp_config_sq_perfmon(struct psp_context *psp,
- 		uint32_t xcp_id, bool core_override_enable,
- 		bool reg_override_enable, bool perfmon_override_enable)
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_psp.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_psp.h
-index 1ed66754c9bf..252ae2949fde 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_psp.h
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_psp.h
-@@ -468,6 +468,9 @@ struct psp_context {
- 	/* cap firmware */
- 	const struct firmware		*cap_fw;
+ static void amdgpu_discovery_read_from_harvest_table(struct amdgpu_device *adev,
+ 						     uint32_t *vcn_harvest_count,
+ 						     uint32_t *umc_harvest_count)
+@@ -938,7 +1013,7 @@ static void amdgpu_discovery_read_from_harvest_table(struct amdgpu_device *adev,
+ 	struct table_info *info;
+ 	struct harvest_table *harvest_info;
+ 	u16 offset;
+-	int i;
++	int i, sdma_inst;
+ 	u64 umc_harvest_config = 0;
  
-+	/* dfc firmware (SR-IOV PF) */
-+	const struct firmware		*dfc_fw;
-+
- 	/* rl firmware */
- 	const struct firmware		*rl_fw;
- 
-@@ -701,6 +704,8 @@ int psp_init_ta_microcode(struct psp_context *psp,
- 			  const char *chip_name);
- int psp_init_cap_microcode(struct psp_context *psp,
- 			  const char *chip_name);
-+int psp_init_dfc_microcode(struct psp_context *psp,
-+			   const char *chip_name);
- int psp_get_fw_attestation_records_addr(struct psp_context *psp,
- 					uint64_t *output_ptr);
- int psp_update_fw_reservation(struct psp_context *psp);
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.c
-index ea829284b04f..714ef1b69eda 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.c
-@@ -719,6 +719,8 @@ const char *amdgpu_ucode_name(enum AMDGPU_UCODE_ID ucode_id)
- 		return "DMCUB";
- 	case AMDGPU_UCODE_ID_CAP:
- 		return "CAP";
-+	case AMDGPU_UCODE_ID_DFC:
-+		return "DFC";
- 	case AMDGPU_UCODE_ID_VPE_CTX:
- 		return "VPE_CTX";
- 	case AMDGPU_UCODE_ID_VPE_CTL:
-@@ -1044,6 +1046,11 @@ static int amdgpu_ucode_init_single_fw(struct amdgpu_device *adev,
- 			ucode->ucode_size = ucode->fw->size;
- 			ucode_addr = (u8 *)ucode->fw->data;
+ 	if (amdgpu_discovery_get_table_info(adev, &info, HARVEST_INFO))
+@@ -986,7 +1061,14 @@ static void amdgpu_discovery_read_from_harvest_table(struct amdgpu_device *adev,
+ 			adev->gfx.xcc_mask &= ~BIT(inst);
  			break;
-+		case AMDGPU_UCODE_ID_DFC:
-+			ucode->ucode_size = le32_to_cpu(header->ucode_size_bytes);
-+			ucode_addr = (u8 *)ucode->fw->data +
-+				le32_to_cpu(header->ucode_array_offset_bytes);
-+			break;
- 		case AMDGPU_UCODE_ID_IMU_I:
- 			ucode->ucode_size = le32_to_cpu(imu_hdr->imu_iram_ucode_size_bytes);
- 			ucode_addr = (u8 *)ucode->fw->data +
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.h
-index d0ded2c784b8..c750b5ade567 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.h
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.h
-@@ -555,6 +555,7 @@ enum AMDGPU_UCODE_ID {
- 	AMDGPU_UCODE_ID_P2S_TABLE,
- 	AMDGPU_UCODE_ID_JPEG_RAM,
- 	AMDGPU_UCODE_ID_ISP,
-+	AMDGPU_UCODE_ID_DFC,
- 	AMDGPU_UCODE_ID_MAXIMUM,
- };
+ 		case SDMA0_HWID:
+-			adev->sdma.sdma_mask &= ~BIT(inst);
++		case SDMA1_HWID:
++		case SDMA2_HWID:
++		case SDMA3_HWID:
++			sdma_inst = amdgpu_discovery_sdma_logical_inst(adev,
++								       hw_id,
++								       inst);
++			if (sdma_inst >= 0)
++				adev->sdma.sdma_mask &= ~BIT(sdma_inst);
+ 			break;
+ 		case MMHUB_HWID:
+ 			adev->mmhub.inst_mask &= ~BIT(inst);
+@@ -1259,6 +1341,7 @@ static uint8_t amdgpu_discovery_get_harvest_info(struct amdgpu_device *adev,
+ 						 uint16_t hw_id, uint8_t inst)
+ {
+ 	uint8_t harvest = 0;
++	int sdma_inst;
  
-diff --git a/drivers/gpu/drm/amd/amdgpu/psp_gfx_if.h b/drivers/gpu/drm/amd/amdgpu/psp_gfx_if.h
-index 7b8fc65423fc..5eb9523c7c8a 100644
---- a/drivers/gpu/drm/amd/amdgpu/psp_gfx_if.h
-+++ b/drivers/gpu/drm/amd/amdgpu/psp_gfx_if.h
-@@ -289,6 +289,7 @@ enum psp_gfx_fw_type {
- 	GFX_FW_TYPE_SDMA6                           = 56,   /* SDMA6                    MI      */
- 	GFX_FW_TYPE_SDMA7                           = 57,   /* SDMA7                    MI      */
- 	GFX_FW_TYPE_VCN1                            = 58,   /* VCN1                     MI      */
-+	GFX_FW_TYPE_DFC_FW                          = 61,   /* DFC_FW                   SRIOV   */
- 	GFX_FW_TYPE_CAP                             = 62,   /* CAP_FW                           */
- 	GFX_FW_TYPE_SE2_TAP_DELAYS                  = 65,   /* SE2 TAP DELAYS           NV      */
- 	GFX_FW_TYPE_SE3_TAP_DELAYS                  = 66,   /* SE3 TAP DELAYS           NV      */
-diff --git a/drivers/gpu/drm/amd/amdgpu/psp_v15_0_3.c b/drivers/gpu/drm/amd/amdgpu/psp_v15_0_3.c
-index 9aa5d9e6bfdf..b685e6ef21d8 100644
---- a/drivers/gpu/drm/amd/amdgpu/psp_v15_0_3.c
-+++ b/drivers/gpu/drm/amd/amdgpu/psp_v15_0_3.c
-@@ -34,6 +34,7 @@
- MODULE_FIRMWARE("amdgpu/psp_15_0_3_sos.bin");
- MODULE_FIRMWARE("amdgpu/psp_15_0_3_sos_sriov.bin");
- MODULE_FIRMWARE("amdgpu/psp_15_0_3_ta.bin");
-+MODULE_FIRMWARE("amdgpu/psp_15_0_3_dfc.bin");
+ 	/* In early init mode (adev == NULL), harvest info is not available */
+ 	if (!adev)
+@@ -1282,7 +1365,13 @@ static uint8_t amdgpu_discovery_get_harvest_info(struct amdgpu_device *adev,
+ 		harvest = ((1 << inst) & adev->gfx.xcc_mask) == 0;
+ 		break;
+ 	case SDMA0_HWID:
+-		harvest = ((1 << inst) & adev->sdma.sdma_mask) == 0;
++	case SDMA1_HWID:
++	case SDMA2_HWID:
++	case SDMA3_HWID:
++		sdma_inst = amdgpu_discovery_sdma_logical_inst(adev, hw_id,
++							       inst);
++		if (sdma_inst >= 0)
++			harvest = (BIT(sdma_inst) & adev->sdma.sdma_mask) == 0;
+ 		break;
+ 	case MMHUB_HWID:
+ 		harvest = (BIT(inst) & adev->mmhub.inst_mask) == 0;
+@@ -1858,6 +1947,7 @@ static int amdgpu_discovery_reg_base_init(struct amdgpu_device *adev)
+ 	uint8_t inst;
+ 	int hw_ip;
+ 	int i, j, k;
++	int sdma_inst;
+ 	int r;
  
- /* For large FW files the time to complete can be very long */
- #define USBC_PD_POLLING_LIMIT_S 240
-@@ -68,6 +69,11 @@ static int psp_v15_0_3_init_microcode(struct psp_context *psp)
- 		err = psp_init_ta_microcode(psp, ucode_prefix);
- 		if (err)
- 			return err;
-+		if (amdgpu_sriov_pf(adev)) {
-+			err = psp_init_dfc_microcode(psp, ucode_prefix);
-+			if (err)
-+				return err;
-+		}
- 		break;
- 	default:
- 		BUG();
-@@ -716,6 +722,9 @@ static int psp_v15_0_3_get_fw_type(struct amdgpu_firmware_info *ucode,
- 	case AMDGPU_UCODE_ID_CAP:
- 		*type = GFX_FW_TYPE_CAP;
- 		break;
-+	case AMDGPU_UCODE_ID_DFC:
-+		*type = GFX_FW_TYPE_DFC_FW;
-+		break;
- 	case AMDGPU_UCODE_ID_SDMA_RS64:
- 		*type = GFX_FW_TYPE_SDMA0;
- 		break;
+ 	r = amdgpu_discovery_init(adev);
+@@ -1962,12 +2052,15 @@ static int amdgpu_discovery_reg_base_init(struct amdgpu_device *adev)
+ 			    le16_to_cpu(ip->hw_id) == SDMA1_HWID ||
+ 			    le16_to_cpu(ip->hw_id) == SDMA2_HWID ||
+ 			    le16_to_cpu(ip->hw_id) == SDMA3_HWID) {
+-				if (adev->sdma.num_instances <
++				sdma_inst = amdgpu_discovery_sdma_logical_inst(
++					adev, le16_to_cpu(ip->hw_id),
++					ip->instance_number);
++				if (sdma_inst >= 0 &&
++				    adev->sdma.num_instances <
+ 				    AMDGPU_MAX_SDMA_INSTANCES) {
+ 					adev->sdma.num_instances++;
+-					adev->sdma.sdma_mask |=
+-						(1U << ip->instance_number);
+-				} else {
++					adev->sdma.sdma_mask |= BIT(sdma_inst);
++				} else if (sdma_inst >= 0) {
+ 					dev_err(adev->dev, "Too many SDMA instances: %d vs %d\n",
+ 						adev->sdma.num_instances + 1,
+ 						AMDGPU_MAX_SDMA_INSTANCES);
 -- 
 2.34.1
 
