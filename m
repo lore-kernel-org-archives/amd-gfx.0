@@ -2,98 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F02CE606A321
-	for <amd-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 08:29:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9B54606A31D
+	for <amd-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 08:50:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=PV5CvNmv
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k/YDlu+L
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8AC6310F04B;
-	Mon,  7 Dec 2026 08:29:15 +0000 (UTC)
-Received: from BL0PR03CU003.outbound.protection.outlook.com
- (mail-eastusazon11012035.outbound.protection.outlook.com [52.101.53.35])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CDBFD10E0F2
- for <amd-gfx@lists.freedesktop.org>; Mon,  7 Dec 2026 08:29:08 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=vlxegdighuSuFA1HXs+omenVVo6azgA4OMRHa54xfdNcVLURaPMmTSYVBfvBYGF8bQtL3I40ZGt6gIdCikteNVa0xf0enESHnbvEW90u+dd6zRX8Y5kGXu1i4i3SxwIP3Wnj7/FOG3pu5qS5mnEaw1WGvOvchM2mFrz87Y38oITq00mJYD0BAh3g6Hb7BMU1OqmI9ExGaCsb81vvRwIIQXXYl0OCBlniElxzr4QLFks7wHAp0MYv5j8gtpP5JvANsqJ66nc/yJsBsCtKqCubhRHbLBwvef6pgFmlHAAYvvWH8ZxxEcv6sfBOekD1xnH8IFl0tJ3nCB4TX3mlbLwA/w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=6hD5uaFEeczh8A6HPr0TAtExBc8vf0BdEstVzXxZLHs=;
- b=GvjEewKX2GSyDXbYKZaIUVxfl0xEPzUZD6hWSQrs7Sff4rsnlJWPMwQPO+R2I0Zj0sfK44VdVHTRT6HyjM6Nr2QI+iyaZX9OXQX3YV3344Z0XudZcJCn53bwcO+//5WibhB53MytoH4yFXnmoweD3BF3E8wev9F77OMvgocJFJK7Qny0315AzmMRi4nyQJ2GgUvt/2QKbGddFVqUI4p5QE0eO8UuXK4+iEWcHKLA70k8quSkL2NoEL1IjMACNe+kfrsH00Spg4oLrLZfkcUnHBjIGUf6axmiGxncJozbVMyJIocI+p3T4bb9hR+77i7NYya/ghlU+SrWsz0kVwIP1Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=google.com smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=6hD5uaFEeczh8A6HPr0TAtExBc8vf0BdEstVzXxZLHs=;
- b=PV5CvNmvu4+XZIuNXOc5a/Bg37A+Ob3VoLn7zyPO2OJmtmeH2b2hY7sROpQBsL7BpUBqJzOH24Sta47Gbsv81z+EogUavVOjckquFvb0oLHgXYsNna0DDZL7rEG4rMyYpHZdJcKckR63sMWjLd+rSgtDB+UYsfdPoTolND0ezLU=
-Received: from BL0PR05CA0007.namprd05.prod.outlook.com (2603:10b6:208:91::17)
- by DSWPR12MB999129.namprd12.prod.outlook.com (2603:10b6:8:36d::21)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 08:29:02 +0000
-Received: from LV8PEPF00000065.namprd03.prod.outlook.com
- (2603:10b6:208:91:cafe::21) by BL0PR05CA0007.outlook.office365.com
- (2603:10b6:208:91::17) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Mon, 7
- Dec 2026 08:29:01 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com;
- dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
-Received: from satlexmb07.amd.com (165.204.84.17) by
- LV8PEPF00000065.mail.protection.outlook.com (10.167.248.37) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Mon, 7 Dec 2026 08:29:01 +0000
-Received: from yifan.amd.com (10.180.168.240) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 7 Dec
- 2026 02:28:59 -0600
-From: Yifan Zhang <yifan1.zhang@amd.com>
-To: <bhelgaas@google.com>, <Alexander.Deucher@amd.com>
-CC: <amd-gfx@lists.freedesktop.org>, <linux-pci@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, Yifan Zhang <yifan1.zhang@amd.com>, "Alex
- Deucher" <alexander.deucher@amd.com>
-Subject: [PATCH v2] PCI: Avoid D3 in runtime PM for AMD gfx v12 PCIe switch
- upstream port
-Date: Mon, 7 Dec 2026 16:28:44 +0800
-Message-ID: <20261207082844.3937459-1-yifan1.zhang@amd.com>
-X-Mailer: git-send-email 2.53.0
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
- (10.181.42.216)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV8PEPF00000065:EE_|DSWPR12MB999129:EE_
-X-MS-Office365-Filtering-Correlation-Id: 8b961608-4a32-4b43-a14f-08df543c25ba
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|36860700016|1800799024|376014|23010399003|82310400026|10067099003|56012099006|261022105027099003|261021121427099003|261022075727099003|261009223027099003|261102123227099003|261028144727099003|261026140227099003|261026121527099003|18002099003|11063799006;
-X-Microsoft-Antispam-Message-Info: 2owCR2q5jkIGUvp51I5L/t2vGSUJZsB5UKH8vLS1SCn3Lwk+p6wtHwaPZX8Ftm8OW2nr1c4mzVGo57tI2qHDACP3RlLVkurhk6AU/udj4zxKCO8eIj2SdL25EVtkXCA7osOLu/o+j6VmEtn/ih4iw+mMPs2XAbnPLgEC5inPVYLzvZgPcnKF3VoDlesLwgE/QkjIxsnSIasDcIhLDEggJnRsuhW0RkSKaNkdfcJd6FCsCKb24MqJTL7tRDGPH2tWNCos5meyXO6JyssxutOyCa9hh5K9bw+4Qscm1gsocFRtNXEPgS4llBbCjK6tH4+WkfyioUdMnw8hDTnrrea9qQjaHxktBUdsnm3mf0iCiK7oQLaRJ2Pc3B0ECdCiZIT0Ek8E5tQKuVlsthLwD/02aqiL/9OX125DK0jTZZqbAFBWjsYYEY7f+wIiDpDfd23X2GTN1W2x3ATuV/dubcJM2LkSx3+dHaINqHnlg+tMJ6Z6t8AS2eihbKtKjUBnEnRxMrGURI59dMwHHHBdkd72RxEbRLN4wZuKCSS7tN/Yo4LjYjQljwJhyl64qBDJ17gtMaWcIo9kQLG/msF9HakWKTOzPe+8miBbNJJjVHpea92db5SFcuxNHG+wdraeogUTKMKlwDOUEbPbTo8epunBQF98OZVkUFgfVLPw0lg2FEc70aYetrvSoa0lNa/ajJqMmoQ098lmGMo2C4/fqBYCMw==
-X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:satlexmb07.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(36860700016)(1800799024)(376014)(23010399003)(82310400026)(10067099003)(56012099006)(261022105027099003)(261021121427099003)(261022075727099003)(261009223027099003)(261102123227099003)(261028144727099003)(261026140227099003)(261026121527099003)(18002099003)(11063799006);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: 4xaf5E93ObQeHPwXelEfztl8zhCmMNEuL/t2uVwg2cYCq8LrfgV/jcsVzo9PDdbt4wgFUyN4ISkOAJ7xjYVy0tyvo6gRKgACRF3rhdrVNCd05sSBi4yWGz8Qxk53mvwZQuOl177RtPCqF3Xxs3ZZAdEY47Jjx2pvdvk8gpG+/zg48IVXKQDE4uDdrmFDeT4ZvkK0DuCQOhplLUCsBDdzcBd9k+gUoQK56KrSqFdoivmTVgcK9iN0AkifahcnOcWz8SxYdHkK3hjDkiMUqRn4fll29GszTZeQfCxKJZVtAlBy1tuNuLtnQu76LBWeFyN8/mSZhHQw62aUmi+PcINFY+ixmvQqVrebtIeOgeg8N2m8u8fxjwa0XLh6b0oRQ/8aO88SyLMdO8Gl+civf+wkj32BCq4ypn1R3ptvvsMqMzp7fkhsRzsDoohVyAI+3Vjn
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 08:29:01.7280 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8b961608-4a32-4b43-a14f-08df543c25ba
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
- Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: LV8PEPF00000065.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DSWPR12MB999129
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6887F10F06F;
+	Mon,  7 Dec 2026 08:50:13 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 36B2510F06F
+ for <amd-gfx@lists.freedesktop.org>; Mon,  7 Dec 2026 08:50:07 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 3C83261E3F;
+ Mon,  7 Dec 2026 08:50:06 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D35C81F00936;
+ Mon,  7 Dec 2026 08:50:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796633406;
+ bh=G6ek5jVQrJRTCD9WQAtmbPc6RQ1GxpZqPRGA3BIArEQ=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=k/YDlu+Lv00j6i3MFv+8Hdizdb8Q+ajBIAvSuR/Z5pbV5PV5IjTDsoGBP+fQffqvm
+ vHy2/XocKEqp1Ntu2+CJh9f5CAPKBVTg303KKWsphSEUsEQTG3F1UGUXa++089gFgo
+ xQsB1YXZjzoqylVx8vRCYOCV0o2ExfemYxuVMtiLEPekdkKIQmP0qYRsrLOh2gpNjO
+ wWnoq6dyHA3HUL6dV8i/qDsV9asR/Hvhver//bV5IrSYJlnfmEMIH0qAYsaY9SBH9L
+ FZlZvHrvgMiQNkf23SxOW36at81iwL4ZyaPG/fpCWsnNZmRMR0w1pGtr1Z1/cSvbuM
+ amtuVTbTubK2Q==
+Message-ID: <sashiko-outbox-253629@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] PCI: Avoid D3 in runtime PM for AMD gfx v12 PCIe
+ switch upstream port
+To: "Yifan Zhang" <yifan1.zhang@amd.com>
+Cc: amd-gfx@lists.freedesktop.org, linux-pci@vger.kernel.org
+In-Reply-To: <20261207082844.3937459-1-yifan1.zhang@amd.com>
+References: <20261207082844.3937459-1-yifan1.zhang@amd.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 08:50:05 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -103,99 +47,144 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-The PHY of the PCIe switch on AMD gfx v12 graphics cards cannot lock
-fast enough when the link above the switch upstream port [1002:1478]
-exits L1.  The link enters L1 whenever that port is in D3hot and exits
-it for any traffic, so putting the port into D3hot can hang the system.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] PCI: Runtime D0 quirk lets parent Root Port enter D3 above D0
+  switch port
+- [High] PCI: pm_suspend_in_progress() race allows runtime D3hot on AMD
+  gfx12 swus
+- [Medium] PCI: quirk_amd_gfx12_swus_suspend() disables D3 during
+  hibernation poweroff
+- [Low] pci: data race on pdev->dev_flags in
+  quirk_amd_gfx12_swus_suspend()
+--
 
-Do not put the port into D3 at runtime.  It can still runtime suspend:
-the PCI core then saves its config space and sets up wakeup as usual,
-but leaves it in D0. System suspend is not affected due to different
-power sequence and still uses D3.
+commit fdbdeb23b7f38a4078f476395e12192a45db6308
+Author: Yifan Zhang <yifan1.zhang@amd.com>
 
-Signed-off-by: Yifan Zhang <yifan1.zhang@amd.com>
-Reviewed-by: Alex Deucher <alexander.deucher@amd.com>
----
- drivers/pci/quirks.c | 57 ++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 57 insertions(+)
+PCI: Avoid D3 in runtime PM for AMD gfx v12 PCIe switch upstream port
 
-diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
-index b09f27f7846f..b83f8c077544 100644
---- a/drivers/pci/quirks.c
-+++ b/drivers/pci/quirks.c
-@@ -2085,6 +2085,63 @@ DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_AMD, 0x15e0, quirk_ryzen_xhci_d3hot);
- DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_AMD, 0x15e1, quirk_ryzen_xhci_d3hot);
- DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_AMD, 0x1639, quirk_ryzen_xhci_d3hot);
- 
-+/*
-+ * The PHY of the PCIe switch on AMD gfx v12 graphics cards cannot lock fast
-+ * enough when the link above the switch upstream port [1002:1478] exits L1.
-+ * The link enters L1 whenever that port is in D3hot and exits it for any
-+ * traffic, so putting the port into D3hot can hang the system.
-+ *
-+ * Do not put the port into D3 at runtime.  It can still runtime suspend: the
-+ * PCI core then saves its config space and sets up wakeup as usual, but
-+ * leaves it in D0.  System suspend is not affected and still uses D3.
-+ *
-+ * The switch has the same device ID on all Navi cards, so the affected ones
-+ * are identified by the major and minor revision of the port, which are the
-+ * upper and lower nibble of the PCI Revision ID.
-+ */
-+#define AMD_NAVI_SWUS_REV_MAJOR		GENMASK(7, 4)
-+#define AMD_NAVI_SWUS_REV_MINOR		GENMASK(3, 0)
-+
-+static bool quirk_amd_gfx12_swus_match(struct pci_dev *pdev)
-+{
-+	u8 major = FIELD_GET(AMD_NAVI_SWUS_REV_MAJOR, pdev->revision);
-+	u8 minor = FIELD_GET(AMD_NAVI_SWUS_REV_MINOR, pdev->revision);
-+
-+	/* gfx v12 sw.us revision id 2.4 - 2.5 */
-+	return major == 2 && minor >= 4 && minor <= 5;
-+}
-+
-+/* Only log that the quirk applies, the suspend fixup below handles the flag */
-+static void quirk_amd_gfx12_swus_no_d3(struct pci_dev *pdev)
-+{
-+	if (!quirk_amd_gfx12_swus_match(pdev))
-+		return;
-+
-+	pci_info(pdev,
-+		 "Switch upstream port (rev %lu.%lu), disabling runtime D3\n",
-+		 FIELD_GET(AMD_NAVI_SWUS_REV_MAJOR, pdev->revision),
-+		 FIELD_GET(AMD_NAVI_SWUS_REV_MINOR, pdev->revision));
-+}
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_ATI, 0x1478, quirk_amd_gfx12_swus_no_d3);
-+
-+/*
-+ * pci_fixup_suspend runs before the PCI core selects the power state, for
-+ * runtime suspend as well as for system suspend.  Keep the port out of D3
-+ * only for the former.
-+ */
-+static void quirk_amd_gfx12_swus_suspend(struct pci_dev *pdev)
-+{
-+	if (!quirk_amd_gfx12_swus_match(pdev))
-+		return;
-+
-+	if (pm_suspend_in_progress())
-+		pdev->dev_flags &= ~PCI_DEV_FLAGS_NO_D3;
-+	else
-+		pdev->dev_flags |= PCI_DEV_FLAGS_NO_D3;
-+}
-+DECLARE_PCI_FIXUP_SUSPEND(PCI_VENDOR_ID_ATI, 0x1478,
-+			  quirk_amd_gfx12_swus_suspend);
-+
- #ifdef CONFIG_X86_IO_APIC
- static int dmi_disable_ioapicreroute(const struct dmi_system_id *d)
- {
--- 
-2.53.0
+This commit adds PCI quirks for the AMD gfx v12 PCIe switch upstream port
+[1002:1478] (revisions 2.4 and 2.5) to set PCI_DEV_FLAGS_NO_D3 during
+runtime suspend while clearing it during system suspend.
 
+> diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
+> index fff85df3c301c..be7d750984579 100644
+> --- a/drivers/pci/quirks.c
+> +++ b/drivers/pci/quirks.c
+> @@ -2092,6 +2092,63 @@ DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_AMD, 0x15e0,=
+ quirk_ryzen_xhci_d3hot);
+
+[ ... ]
+
+> +/*
+> + * pci_fixup_suspend runs before the PCI core selects the power state, f=
+or
+> + * runtime suspend as well as for system suspend.  Keep the port out of =
+D3
+> + * only for the former.
+> + */
+> +static void quirk_amd_gfx12_swus_suspend(struct pci_dev *pdev)
+> +{
+> +	if (!quirk_amd_gfx12_swus_match(pdev))
+> +		return;
+> +
+> +	if (pm_suspend_in_progress())
+> +		pdev->dev_flags &=3D ~PCI_DEV_FLAGS_NO_D3;
+> +	else
+> +		pdev->dev_flags |=3D PCI_DEV_FLAGS_NO_D3;
+> +}
+> +DECLARE_PCI_FIXUP_SUSPEND(PCI_VENDOR_ID_ATI, 0x1478,
+> +			  quirk_amd_gfx12_swus_suspend);
+
+[Severity: High]
+Does leaving the switch upstream port in D0 while runtime suspend succeeds
+allow the parent Root Port to enter D3hot or D3cold above a D0 child?
+
+With PCI_DEV_FLAGS_NO_D3 set, __pci_set_power_state() returns 0 with
+current_state still PCI_D0, so pci_pm_runtime_suspend() succeeds and lets
+the parent Root Port autosuspend.  pci_dev_check_d3cold() does not check
+PCI_DEV_FLAGS_NO_D3, so bridge_d3 remains enabled on the Root Port.
+
+Unlike pci_pm_suspend_noirq_common(), pci_pm_runtime_suspend() does not
+propagate skip_bus_pm to the parent bridge.  The Root Port can then enter
+D3hot above a D0 child (violating PCI PM r1.2 Table 6-1), or continue into
+D3cold without putting [1002:1478] into D3hot first.
+
+[Severity: Medium]
+Will pm_suspend_in_progress() return false during hibernation poweroff and
+disable D3 for S4 as well?
+
+hibernation_platform_enter() calls dpm_suspend_end(PMSG_HIBERNATE) ->
+pci_pm_poweroff_late() without changing pm_suspend_target_state, so
+pm_suspend_in_progress() returns false and sets PCI_DEV_FLAGS_NO_D3.
+
+pci_pm_poweroff_noirq() then leaves [1002:1478] in D0, and
+pci_pm_suspend_noirq_common() propagates skip_bus_pm to the parent Root
+Port, keeping both out of D3 during S4 poweroff.  Using
+pm_sleep_transition_in_progress() instead would cover hibernation too.
+
+[Severity: High]
+Can a runtime suspend race with pm_suspend_target_state and put [1002:1478]
+into D3hot at runtime?
+
+pm_wq is not freezable, so runtime suspend can run while
+pm_suspend_target_state is still non-PM_SUSPEND_ON.  During resume,
+device_complete() re-enables runtime PM before console_resume_all() and
+platform_resume_end() finish resetting pm_suspend_target_state:
+
+CPU0 (resume)                      CPU1 (pm_wq)
+suspend_devices_and_enter()
+  dpm_resume_end(PMSG_RESUME)
+    device_complete()
+      pm_runtime_unblock(dev)
+      pm_runtime_put(dev)
+                                   pci_pm_runtime_suspend()
+                                     quirk_amd_gfx12_swus_suspend()
+                                       pm_suspend_in_progress() =3D=3D true
+                                       dev_flags &=3D ~PCI_DEV_FLAGS_NO_D3
+                                     pci_finish_runtime_suspend()
+                                       <-- enters D3hot at runtime
+  console_resume_all()
+  platform_resume_end()
+  pm_suspend_target_state =3D PM_SUSPEND_ON
+
+Because PCI_DEV_FLAGS_NO_D3 is cleared, the port enters D3hot at runtime
+and can trigger the exact L1-exit hang this patch avoids (a similar window
+exists on suspend entry before device_prepare() blocks runtime PM).
+Concurrent access to pm_suspend_target_state is also a plain data race.
+
+Distinguishing runtime suspend from system sleep in the PCI PM core rather
+than polling global pm_suspend_target_state would avoid this race.
+
+[Severity: Low]
+Is mutating pdev->dev_flags in pci_pm_runtime_suspend() a data race with
+lockless readers?
+
+__rpm_callback() releases dev->power.lock before calling
+pci_pm_runtime_suspend(), so quirk_amd_gfx12_swus_suspend() updates
+pdev->dev_flags with a plain read-modify-write while holding no lock.
+Previously, dev_flags was only written during enumeration and probe.
+
+Concurrently, updating IRQ affinity for a downstream device runs
+amd_ir_set_affinity() -> iommu_flush_irt_and_complete() ->
+pci_for_each_dma_alias(), which reads ancestor bridge dev_flags with a
+plain load and no runtime PM reference.
+
+Because PCI_DEV_FLAGS_NO_D3 changes value on the first runtime suspend
+after boot and after each system resume, this triggers KCSAN data-race
+reports even though concurrent readers test disjoint bits.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207082844.3937=
+459-1-yifan1.zhang@amd.com?part=3D1
