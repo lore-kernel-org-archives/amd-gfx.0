@@ -2,44 +2,41 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13CB2606A321
-	for <amd-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 04:23:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E106606A693
+	for <amd-gfx@archiver.kernel.org>; Mon,  7 Dec 2026 04:25:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VUgvdL2T
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OIkO8R80
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 99B8710E257;
-	Mon,  7 Dec 2026 04:23:14 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 058F910E2FE;
+	Mon,  7 Dec 2026 04:25:33 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DD11310E257;
- Mon,  7 Dec 2026 04:23:08 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5B87610E2FE
+ for <amd-gfx@lists.freedesktop.org>; Mon,  7 Dec 2026 04:25:27 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 045E161840;
- Mon,  7 Dec 2026 04:23:08 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3AA4B1F00A07;
- Mon,  7 Dec 2026 04:23:06 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 9B5F561B6D;
+ Mon,  7 Dec 2026 04:25:26 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 418821F00A07;
+ Mon,  7 Dec 2026 04:25:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796617387;
- bh=FKF1TU7EAQignk0EuXAC6T60ec08l4tUH//I7TIpNuU=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=VUgvdL2TidpfuSOK0psFha9wsQufCSOzOgd0gfFrqhv52KV0sx0x47/G+O1oSDvNL
- APPj6WJAXUVB+uske3KisKyTdvGOd7YhdpyoEBFRTjwKCs9etfknHPZQzw3eZmn7wT
- 7khDyZ3JVn0+xXyetMio3EG+Ex3nJoOtTqgQpyNU/xPsw90iiaV0UaxxqWFW1C9KtW
- uDW7xvJV8mmlYLKdYKLDCrXFuVbeymS/jh3kwyBQT2w5joGoQGISZuM9UCMlXPP+Gm
- RExoGUp41QiyDAJ4xeK5KUSnr72H/PlmnbGFfNPBzWH0I+CP6ZlyMmF/8JzZV1xxZB
- 9EaZUmQIgR2Vw==
-Message-ID: <sashiko-outbox-253262@kernel.org>
+ s=k20260515; t=1796617526;
+ bh=kZj5/3KvrVRdv2C+ODOq3LTQxPL6v/0BSwZg/1lqMzo=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=OIkO8R80uf3e4sSy4uO2n5sCctQySfBkkJ9Zv8nWr53/3VvTcxfkrplwIFFKrEt2C
+ JOCX74N1c1nLkyIbVg1wBvZSobf7/iz+2vtzjSpo+qPcuPy4596SbLVaQrLYjLfN8S
+ lUY48ObYi/lCJLtqufJDGe6K3PZMXhRvA4TxhDF5UD5I9uiawK6aQmq4SVzV1kVplw
+ fKl8ym1BQoVQh4kTPnsCvb+3yOeNqGDFcfiv0K4wWQIEol7OgHcWh+D3oGKIBmnJgr
+ SfF38LyRP20tVz4Xt/5F16xnINU9GjoJp5Jm5TSwa+OHSlbk1OTMwIZjHChQJW/Tn7
+ cAq/Q6yHCrXxA==
+Message-ID: <sashiko-outbox-253263@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] drm/radeon: enable DP_VIDEO_ON and fractional PLL on
- iMac10, 1
-To: Tom60chat <contact.tom60@proton.me>, =?utf-8?b?YW1kLWdmeEBsaXN0cy5m?=
- =?utf-8?b?cmVlZGVza3RvcC5vcmc=?= <amd-gfx@lists.freedesktop.org>
-Cc: =?utf-8?b?ZHJpLWRldmVsQGxpc3RzLmZyZWVkZXNrdG9wLm9yZw==?=
- <dri-devel@lists.freedesktop.org>
-In-Reply-To: <ngwYR5Nt4Ml-S-hCvIPj5F8QfmAxJSy5-LRc5H4m9DMhBlVEp8M8hWMaEwH-TM9NfSv8lP4uadxZR1DXfTdyoPI0PuicEm-Cs7xce2ZYQMw=@proton.me>
-References: <ngwYR5Nt4Ml-S-hCvIPj5F8QfmAxJSy5-LRc5H4m9DMhBlVEp8M8hWMaEwH-TM9NfSv8lP4uadxZR1DXfTdyoPI0PuicEm-Cs7xce2ZYQMw=@proton.me>
+Subject: Re: [PATCH] drm/amdgpu: use disable_delayed_work_sync() for
+ hang_detect_work teardown
+To: "Harsh Parmar" <kaii02ctf@gmail.com>, amd-gfx@lists.freedesktop.org
+In-Reply-To: <20261206102121.403566-1-kaii02ctf@gmail.com>
+References: <20261206102121.403566-1-kaii02ctf@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 04:23:05 +0000
+Date: Mon, 07 Dec 2026 04:25:25 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,58 +58,65 @@ X-Archived-By: <archiver.kernel.org>
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] drm/radeon: unscoped iMac10,1 quirk in
-  radeon_atom_encoder_dpms_dig()
+- [High] drm/amdgpu: disable_delayed_work_sync() before fence wait
+  deadlocks teardown
 --
 
-commit 92710580d0eeb4314a2371ad8a3b2562100b26b5
-Author: Tom60chat <contact.tom60@proton.me>
+commit 465deb03afc9df645f0a9ba4a9a7f0c8fd8f3f94
+Author: Harsh Parmar <kaii02ctf@gmail.com>
 
-drm/radeon: enable DP_VIDEO_ON and fractional PLL on iMac10, 1
+drm/amdgpu: use disable_delayed_work_sync() for hang_detect_work teardown
 
-This commit adds DMI_PRODUCT_NAME "iMac10,1" alongside "iMac11,1" in
-atombios_adjust_pll() and radeon_atom_encoder_dpms_dig() to enable
-RADEON_PLL_USE_FRAC_FB_DIV above 165 MHz and ATOM_ENCODER_CMD_DP_VIDEO_ON
-after DP link training.
+This patch replaces cancel_delayed_work_sync() with
+disable_delayed_work_sync() on queue->hang_detect_work in
+amdgpu_userq_destroy() to stop IRQ handlers from re-queueing the work
+before the doorbell is detached.
 
-> diff --git a/drivers/gpu/drm/radeon/atombios_encoders.c b/drivers/gpu/drm=
-/radeon/atombios_encoders.c
-> index 5b9c72bf40994..3150dd8963809 100644
-> --- a/drivers/gpu/drm/radeon/atombios_encoders.c
-> +++ b/drivers/gpu/drm/radeon/atombios_encoders.c
-> @@ -1739,7 +1739,9 @@ radeon_atom_encoder_dpms_dig(struct drm_encoder *en=
-coder, int mode)
->  		if (ENCODER_MODE_IS_DP(atombios_get_encoder_mode(encoder)) && connecto=
-r) {
->  			/* DP_SET_POWER_D0 is set in radeon_dp_link_train */
->  			radeon_dp_link_train(encoder, connector);
-> -			if (ASIC_IS_DCE4(rdev) || dmi_match(DMI_PRODUCT_NAME, "iMac11,1"))
-> +			if (ASIC_IS_DCE4(rdev) ||
-> +			    dmi_match(DMI_PRODUCT_NAME, "iMac10,1") ||
-> +			    dmi_match(DMI_PRODUCT_NAME, "iMac11,1"))
->  				atombios_dig_encoder_setup(encoder, ATOM_ENCODER_CMD_DP_VIDEO_ON, 0);
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c b/drivers/gpu/drm/=
+amd/amdgpu/amdgpu_userq.c
+> index ed6f3b67e8720..57589737cfa52 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
+> @@ -550,10 +550,11 @@ amdgpu_userq_destroy(struct amdgpu_userq_mgr *uq_mg=
+r, struct amdgpu_usermode_que
+>  	trace_amdgpu_userq_destroy_start(queue);
+> =20
+>  	cancel_delayed_work_sync(&uq_mgr->resume_work);
+> -	/* Cancel before taking userq_mutex: cancel_delayed_work_sync() waits
+> -	 * for any running instance, which itself takes userq_mutex.
+> +	/* Disable before taking userq_mutex: disable_delayed_work_sync() waits
+> +	 * for any running instance, which itself takes userq_mutex, and
+> +	 * atomically prevents the IRQ handler from re-queueing the work.
+>  	 */
+> -	cancel_delayed_work_sync(&queue->hang_detect_work);
+> +	disable_delayed_work_sync(&queue->hang_detect_work);
+> =20
+>  	mutex_lock(&uq_mgr->userq_mutex);
+>  	amdgpu_userq_wait_for_last_fence(queue);
 
-[Severity: Medium]
-Can this unqualified iMac10,1 DMI match regress iMac10,1 machines with an
-RV730 (DCE 3.2) GPU?
+[Severity: High]
+Can calling disable_delayed_work_sync() on queue->hang_detect_work before
+amdgpu_userq_wait_for_last_fence() hang teardown permanently?
 
-Apple also shipped iMac10,1 with the Mobility Radeon HD 4670 (CHIP_RV730),
-as noted in radeon_atom_apple_edp_pwrseq_restore() in this file.  Because
-ASIC_IS_DCE4(rdev) is false for CHIP_RV730, this check newly invokes
-atombios_dig_encoder_setup() with ATOM_ENCODER_CMD_DP_VIDEO_ON on DPMS-on.
+amdgpu_userq_wait_for_last_fence() waits uninterruptibly with no timeout
+in dma_fence_wait(f, false), relying on amdgpu_userq_hang_detect_work()
+to reset a hung queue and force-complete queue->last_fence.  Once
+disable_delayed_work_sync() runs, later queue_delayed_work() calls fail.
 
-For pre-DCE4 GPUs, atombios_dig_encoder_setup2() dispatches to the legacy
-DIG1EncoderControl or DIG2EncoderControl table, whose v1
-DIG_ENCODER_CONTROL_PARAMETERS ucAction only defines ATOM_DISABLE (0) and
-ATOM_ENABLE (1), not the DCE4 ATOM_ENCODER_CMD_DP_VIDEO_ON (0x0d) action.
+While commit 38f4fe785b5d ("drm/amdgpu: cancel hang_detect_work before
+taking userq_mutex") already broke recovery for an already-hung queue,
+disabling the work also drops re-arming during the wait when an earlier
+fence completes in amdgpu_userq_process_fence_irq() or on a priv fault.
 
-Passing an unsupported action to the RV730 VBIOS can break working internal
-eDP or external DisplayPort output on those models.  Gating the iMac10,1
-check on rdev->family =3D=3D CHIP_RV770 (or !ASIC_IS_DCE32(rdev)) would avo=
-id
-changing behavior on RV730 iMac10,1 hardware.
+If queue->last_fence then hangs, amdgpu_userq_destroy() stays stuck in
+D-state holding uq_mgr->userq_mutex, wedging teardown and stalling TTM
+eviction in amdgpu_eviction_fence_suspend_worker().
+
+Waiting in amdgpu_userq_wait_for_last_fence(queue) before calling
+disable_delayed_work_sync() and before locking uq_mgr->userq_mutex
+preserves hang recovery while avoiding both the lockdep inversion and
+IRQ re-queueing, since queue->last_fence cannot change once kref hits 0.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/ngwYR5Nt4Ml-S-hCvIP=
-j5F8QfmAxJSy5-LRc5H4m9DMhBlVEp8M8hWMaEwH-TM9NfSv8lP4uadxZR1DXfTdyoPI0PuicEm=
--Cs7xce2ZYQMw=3D@proton.me?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206102121.4035=
+66-1-kaii02ctf@gmail.com?part=3D1
