@@ -2,123 +2,122 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C512606A32D
-	for <amd-gfx@archiver.kernel.org>; Tue,  8 Dec 2026 04:52:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 372DD606A31D
+	for <amd-gfx@archiver.kernel.org>; Tue,  8 Dec 2026 04:57:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=WTdMyfgT
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=YL/PB/Al
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B0CD310E033;
-	Tue,  8 Dec 2026 04:52:25 +0000 (UTC)
-Received: from CO1PR03CU002.outbound.protection.outlook.com
- (mail-westus2azon11010067.outbound.protection.outlook.com [52.101.46.67])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 554CC10E083
- for <amd-gfx@lists.freedesktop.org>; Tue,  8 Dec 2026 04:52:19 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id C7CC010E083;
+	Tue,  8 Dec 2026 04:57:21 +0000 (UTC)
+Received: from CH4PR04CU002.outbound.protection.outlook.com
+ (mail-northcentralusazon11013039.outbound.protection.outlook.com
+ [40.107.201.39])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B7F7B10E083
+ for <amd-gfx@lists.freedesktop.org>; Tue,  8 Dec 2026 04:57:15 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=d/BT7EFI433feWlC4ReOaK733lm94KKlt0WJX4Ir8Nvfohkp1p/kgGlhgmHl3ls4L0yOGstLwmR9lhUT07voAZ+njHCl7ffg8Bk6WbIRQNOzXMyJdDoxXrJall7VD9+UsRYwQyYUpS1IFfbr4sj379k84USuV6Y8NJOCXBifTl3DxlyQdHegMHMjCTKgDVXm2pw3mXUonm67aYd1rXKQH/pxFC4A33ek8FnGF1RbOF0XS4v0+OVrPerJ4k4K4Be+9FvZzaVf8ryl0ueQ4UA0U5c7Yzhj6zRxkejffyinrWG3Mpzp6zkyUx4kkRAL3ilebRhAL0IBouHqVg6JTVR0Jw==
+ b=wy0kdFZLKdGGOpfo43GJMSs9jvkfR/xfr/e6RomAIf11F7h19/UlUko0/obwfnsvhzGXoH/dT+0tZKNrh/+EkKPbAOqxwE0VhD4+7ax7kX4EnyZ3f1HgeC37VTEB1lwWFsTyRcNo6A9i+bANK0raIMm5G5DI074Iglb6vBG5g9YC5gf4++3KoQH6ZwMkA7XPb7aDKgEoQvp9OATysEbwDv12vyBfoGFQqLRdAIPQoNCFoLxn60QUTpbim2QHwUcY2NrSDZTU0coO+sRh9PoMyaOAmFNE6NKsQBWfDYlrIsg704Tg3eGikjwVsuPo19v0E8dWk0PaAeRUc/1cFA/ftw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=IXQ6FQMUw00oMqI2LWpdqGRX8XxWZHoeBSns/Vt98rE=;
- b=Iv6bZeBlbrreGlRzas7DQ9DmYyZgxnL50oj/RI3HxZwtTOTjD2/rFteObFlgncWSsCGUcseCM3I6Q84AY4EpN00j0yy31Xd3YvBOh6dfpFYGBHF46OrnYgEhJ9o1gkWNRBzvUT0yHwJZiAGdWOovyr8tTOFgU2zp3L4wNT/fNvdtOXJn39cSVhiCZNxhrWQ3j/yxyYAO9LZFVuiMWWBRung7A2gSGy8TNqKTsvvu/aewjglmHd9IAKQrNLujBFYBfJPWyouKD2fCV3kpUq+hCYs2VkNcJojHLv4cDo0b4EBB2PttLFPCv4Ih/PdqGlDNk/Iyl/UOL8zpMajyOoUZ4g==
+ bh=bquvhy7DfjY02ueDb6Nnf2trdw62mceulnb/jtmaa2Y=;
+ b=G0StoUuYDscZywtdIEwuAGUki6XXI2PjTQAyMayA2u9nsd4bcubyecfMJmFo27wmjcV7Ai9dopR57//XjnJNRofJvt82FkItQe/yRNFeq2hm+3WQnC/cw9Z5cdJBLMXAqprjJwr94Vb7UmjXipWqKYMKGn/qXY1ncizuxqWeraCaMlL+0XLFNEuMW2m+BbZgZuv5QOuJDKi/5Ubtpkt7VeKQPYqJaiGjmFQHLc3cDqRa+bzC/uwKpoaXW7G/4zLfC+39sm5lbc0yNYJT0SY4884vfZoIUqP+IL8bMZPMXHwo/6RDQZa3ttA8/DZHW8Ku0dcwkxaW3z4u/mGLEk6Oyg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
  header.d=amd.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=IXQ6FQMUw00oMqI2LWpdqGRX8XxWZHoeBSns/Vt98rE=;
- b=WTdMyfgTJ+6AETBZ1P+PJpw/xEKEweYt/CVmSwT/yW6tSqZNykSnIkMIBUyXLTCS7Ff0Uzkg53jcumoKmCM9pUegF5JGottAO42spnHW2UCEJJhCtLwSxCiaPY7pGZ2zx/n5Li+AyyIbcF97EoQ34OmEMEnwNAWtz0twMZqU0WE=
+ bh=bquvhy7DfjY02ueDb6Nnf2trdw62mceulnb/jtmaa2Y=;
+ b=YL/PB/AlT7p2VT2+6yhjCPNyMMh0N2l+1dXfs0WfQuX4I6oVrjtUZk0MtGK0ON+QZsI+R0na0YMdabg5aH5kbsb886F6id3ZyavSe6gUAF14ck6h3v7MYNbXsrgauzQhEODIsQUx3U/9J5TOMc6URj8A8VEZfKI069wLm19ubgA=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=amd.com;
 Received: from LV8SPRMB0063.namprd12.prod.outlook.com (2603:10b6:408:242::10)
- by DS7PR12MB9501.namprd12.prod.outlook.com (2603:10b6:8:250::17) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Tue, 8 Dec
- 2026 04:52:15 +0000
+ by SA1PR12MB7102.namprd12.prod.outlook.com (2603:10b6:806:29f::13)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Tue, 8 Dec
+ 2026 04:57:11 +0000
 Received: from LV8SPRMB0063.namprd12.prod.outlook.com
  ([fe80::6cb:fff:7dc4:2fc0]) by LV8SPRMB0063.namprd12.prod.outlook.com
  ([fe80::6cb:fff:7dc4:2fc0%4]) with mapi id 15.21.0688.009; Tue, 8 Dec 2026
- 04:52:15 +0000
-Content-Type: multipart/alternative;
- boundary="------------CDoHltdHIZXT4M0ifsA78xNJ"
-Message-ID: <57822046-f08c-44a4-b801-29a99bddb339@amd.com>
-Date: Mon, 7 Dec 2026 23:52:13 -0500
+ 04:57:11 +0000
+Message-ID: <944e4ec5-42ee-4d06-98f6-9b00ba50fb0d@amd.com>
+Date: Mon, 7 Dec 2026 23:57:10 -0500
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] drm/amdkfd: Preserve GFX11 CU masks during profiling
+Subject: Re: [PATCH 1/2] drm/amdkfd: Report the full SDMA firmware version
 To: Jesse Zhang <Jesse.Zhang@amd.com>, amd-gfx@lists.freedesktop.org
-Cc: Alexander.Deucher@amd.com, Benjamin Welton <benjamin.welton@amd.com>,
- Perry Yuan <perry.yuan@amd.com>
+Cc: Alexander.Deucher@amd.com
 References: <20261207091144.1953839-1-Jesse.Zhang@amd.com>
- <20261207091144.1953839-2-Jesse.Zhang@amd.com>
 Content-Language: en-US
 From: "Kuehling, Felix" <felix.kuehling@amd.com>
-In-Reply-To: <20261207091144.1953839-2-Jesse.Zhang@amd.com>
-X-ClientProxiedBy: YT4PR01CA0204.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:ad::12) To LV8SPRMB0063.namprd12.prod.outlook.com
+In-Reply-To: <20261207091144.1953839-1-Jesse.Zhang@amd.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: YT4PR01CA0195.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:ad::17) To LV8SPRMB0063.namprd12.prod.outlook.com
  (2603:10b6:408:242::10)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV8SPRMB0063:EE_|DS7PR12MB9501:EE_
-X-MS-Office365-Filtering-Correlation-Id: 52290dcd-738c-44f8-1b83-08df54e7076c
+X-MS-TrafficTypeDiagnostic: LV8SPRMB0063:EE_|SA1PR12MB7102:EE_
+X-MS-Office365-Filtering-Correlation-Id: 5c27215f-052e-4e7a-aefb-08df54e7b81a
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|1800799024|23010399003|376014|18002099003|22082099003|10067099003|56012099006|261026140227099003|261028144727099003|261026121527099003|261022105027099003|261021123027099003|261021121427099003|261102123227099003|261009223027099003|11063799006|4143699003|8096899003;
-X-Microsoft-Antispam-Message-Info: tRTgMQcf9Mk5iMhC4BJpxI1PsTkD7yl/NUgkzNPZHaeVhfyyfld61CFWtS6Xuc4Dj6MDeALmK3NcC/Svb+QZeaCBAo2bSNB1Em3SL2ZzaAL1xe9Jg/rPY5b6y89p4iuq72rA4EZ6kVFd3qR4oWQkOVXtFgrgYTyncyxsLuUaBxuwfwiqrV+xhAt6QkXKa59UmRf+3NV3fF+ZcByoKy+UMF3XXDDF0Nll0deh0z9o30+h73yYJ+/gssrmPcivAUOErxUKxLuJmyO2WB8JvNl+86SsFFz23Dpmf/sWdMGChld6WOHMLvh2enlWsnNAS5RznT5DbKQReI2WJn3WTdj9mtCcsBT076E+tMN24qQE8TIeYxj25G0spRSiZ/9O6IpflYxO0f4wPd6mRFsR9WGjFbqDos+v+j+1noRsBuNm9I7KbpOZ/8ibX/FUEoC0YxRrOTwBDyfaRag1Wf1Yig2SLQas8U9UEH06vvJn4xUIkCoILA+lgGUHUTiF/TCpk5urSQXnfWSPwLnLOM05oF1gcI+s8pi3SPJotUlM05x+ytvV7jCvhI+3SDBt65RXIQZawSN1LQc1ZB5VLbe8K18iHbBlO3mjM4s2B+JWygwSdpVSD/U8cAruDnm40A+gCPWKHQAQQ2gQeH1MTz2Ul5+XrS4nTomrDI8YzfqOAqaIdv8=
+ ARA:13230040|23010399003|1800799024|366016|376014|22082099003|18002099003|56012099006|261102123227099003|261021123027099003|261021121427099003|10067099003|11063799006|261009223027099003;
+X-Microsoft-Antispam-Message-Info: PG1QCTcVCuu5goKSftMu6wy1JKXt8SvHuBjJ6crhx87clgSy6MDPRbiT5KBux2qCFmdbZjpXKPn3ZQGOy/c1Sqc2Kn2M1MY7Fn1fuL6WTeNIYNOa45csmh035dXAFzUlgu6Adrl5Nrw48OxqwYgIAofUCMxodmfM4bC2pu0Fqyz/PkfbPBMwXe1878PZJw1Fusje6L0dIUOs6rQAAg4NAIP7yeKYw4JwBlvEq7HFJ9edDAldI4fZPFPMf2cBKyJN5ZuXq0n201L+DaBcF+h4j3Z5zTxMlMege6ZxT8sMcMjjCgA9/FQ0yHr/tZR/jJjR4g4M0Qxv4a3m+xVyI65OeM6HS7Cof74vks458u67L1r7+dqZ7h4BBYNK7G7AI1iFuu1X3PHxdSaswtWUOsJwbQG30+VjwPGvx1n6+FNE8li+pqKlNeBH4I1iONiH9S5BQQXrw7CDn0uH+cdyaUExG+R9IVT7R97meuSttiIMzkedcyTA1xLfaIDttD75MKHZO1E5yPSrocW8JsvGovIvuyu0tVTJWvSvrNiaRAlJtBsPjjHkGYk6Do88kt+JbVWXKppxTBQgDhLjQ99pUcU/jQTzL2/ZmrM+oAkjtbKC3DOD+G44MdUJNyVhZSSTMv2KbtZuXX5ppZn1VLCy3zAuyrK+h4zoY9vWvUaRJnjdTLs=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:LV8SPRMB0063.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(18002099003)(22082099003)(10067099003)(56012099006)(261026140227099003)(261028144727099003)(261026121527099003)(261022105027099003)(261021123027099003)(261021121427099003)(261102123227099003)(261009223027099003)(11063799006)(4143699003)(8096899003);
+ SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(22082099003)(18002099003)(56012099006)(261102123227099003)(261021123027099003)(261021121427099003)(10067099003)(11063799006)(261009223027099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?WVJHazhWWjM3ZFFJcFFwbHZvUW1hZG5aSHJHbUcrMjAzWlQ2U0tPL0NMK3Bi?=
- =?utf-8?B?dzU0TXJkUDg4M2dYRTNtU25xNUZrbDMzZEU2ZDIxRlJjZGtKQ1pnTkhLV0VW?=
- =?utf-8?B?bDFNYlFXeUdDdGR1WWxBcUYreU9wWDdpQmw1VGtNYlFVSEpNM1hRWlArNFQw?=
- =?utf-8?B?dENCWGZxTGRaMm1PQjFURkRDZFJEMzBIdmwyNmN0YXl5VTNlbWg3NjFDSXB5?=
- =?utf-8?B?cXhQZ3JpSHJCQVVpdUVrSU1xbWZHazhBK1lPZmVYZzBLVUtEZFBUWFVjZmVY?=
- =?utf-8?B?a2w4MDdyVmFMVnFjYzJDZHE0WTNPei8yMllQVXNLV0w5U0h6ZWJHRnhiU00x?=
- =?utf-8?B?L3d2MnIwSDBZb3VkMThuak91bWZpMUVaNng3amJZc1BFbGRPYnFyZTk4MGgw?=
- =?utf-8?B?NXVTQTlwYzg5ZjlsSjhzUU9DQlBVbENMS2lEbVlnR09vRmFzZnViV1p4N0px?=
- =?utf-8?B?dms5aUlrSm92aEZvT1Q2ZFpuajRJWkU1c2RHR2oxT2NxWU15VE4xYVh2SUVm?=
- =?utf-8?B?S0hsQm85Zk5mR21TVG1kVnVycVFyVTA5TnZIeHM3NktaVmU0Vk1yVmsyTml2?=
- =?utf-8?B?czNxWEcxYmdHTzVIcmYzNGFQWDE0cW1KRmxnK0RDNnBJejNqdWdLOUUxamhH?=
- =?utf-8?B?STNuREZ4aGpwR1FwVmxxZ0V6aU42WEQ0TkxUcDFSM2xmZFlGWHhiU21KWXNS?=
- =?utf-8?B?aWo5aDRyRjJoQnpXQW90U21tNEpHLzcyb08rRnlDRjdaVzBzL2lzRWo3akRq?=
- =?utf-8?B?Z3VLZ3dURUl0ck9KSXJab1V3YUxrYjMyRmZPTUlkcjAwWmk4U1BMRktzdjE2?=
- =?utf-8?B?VU9RNkJXY0dhZldOQVZmKytmUEdJWWZkcmQ3bjRsVWlzbjg1THluYW9ESU9V?=
- =?utf-8?B?YUR0aHcyUHVmL256Q1k3VG9jZ1pnT0h2ZGxxZm5LQjRYYnpSSFBRZDhlVXEv?=
- =?utf-8?B?ZDdUV2UzVWdLNWlMNVliSzBudWV5Uk92WlhMMTBRdzAyaEpuUXZ6NWZqczA1?=
- =?utf-8?B?TjVpMnRReWpRQmtYQjNweG1tbmJDNDdCZE5xaU1MUTRxQ0ZFVjZ2QXlXN2VC?=
- =?utf-8?B?eGgwQXByK2FtTzJ0QUQ0N0NwaEEzckZTbFBVYVJIcHhrbXhHMWFJQ3M2dFpv?=
- =?utf-8?B?YUQwelVEQTlBRnlkMkQ3LzhpSDRvVCswVk9jRDAyRStMRFNndk9SU285c25X?=
- =?utf-8?B?OFU3MDhZTzN6YkNVWHVjTXBENDNGYm95Y0pPSkczOVVzaFFRYTJMdWhrRGwz?=
- =?utf-8?B?dFBLR01NR2QyTDRXOE1tYWExUmVDb0llR1IrMFE5Slo1dmpORC91OUh4WXl0?=
- =?utf-8?B?aWxCV2pna010Z01mUXhSZ2dUaWs3ZWdFbk94dkJnT3BlV21BalRqekluNDhi?=
- =?utf-8?B?d2FTQVlMR2tqMTV2b1Z0WVY4NC9SSmY5M3NNR044WjJDOGJBUEZEVnU2Q3VE?=
- =?utf-8?B?RWxtajhFZVhRWEM4YUx1NVNMRVN0NjlrREdvVFFpbm1tSFNKNG1ZODZpT2Va?=
- =?utf-8?B?NytwZGU5TFhwSGxUNlg5UHJsTmkySlhGendEUjJWUHp4dDd0cy83YUdhcFFr?=
- =?utf-8?B?QWJsKzlyOUdpaG90QWV6UUtoNzdiZjRIQ2FZNm42SENla0Q2ZWhNN0xIdHRV?=
- =?utf-8?B?aEJURTQxSTMxNTlMQkFOdlQxZkJlQkJoM0pNaWV0NnhQVWhWM2M0NVpBdjgw?=
- =?utf-8?B?alVoSXF3bHN0b1RxVGp5ZHN2R3pVWHc1YWVLdDBxa1J5Ykc4UEpYcWJaN0hN?=
- =?utf-8?B?QW5jMG9Gc09GTDBBUzZza3hoUnBlQjc4ZWxMVjdSOXU5MHlIajdldzM3UXBI?=
- =?utf-8?B?S2NZTWhYL2pNKyttOGg5eXRhRjhzVXdjaFJsQ214RFNyTTlXSTNnQUl2aytN?=
- =?utf-8?B?Wm1wZEp0MkI0eHBqektrbUdieWZ0OUY5YkFXU3ZFZUxqZERCTVcxVGhQamVU?=
- =?utf-8?B?Nk1XRzJuOUN2Uy9FOVpwZkk2VEhGb1U3SW9jUjRtN1hGL2dKWUE3bk5VckZF?=
- =?utf-8?B?T2FHOGZXcHNkRnVxdDZwNFJncGVLc0JpL0FOKzloWkVSWUdCcndFaFQvU1NV?=
- =?utf-8?B?TnVYWTgzeU5FaENRYVdzZ2pneDFQdU03cDBaaW02Q2FSVGhhQUtsOEJZbVBM?=
- =?utf-8?B?QnJCRnFLSWJ1YWtBR0RrUWlQZnVwbkZhaTAvK3Z0QTBhTUtrc1V3dWo5ejlK?=
- =?utf-8?B?OVJISWcrd0N3U0hJM0JYcU1DTFhYQjFHL1BqcWl3VktaN0xpWXljTmpYSjhY?=
- =?utf-8?B?SWVoeUN2RDFqMTJ0TkJOU3dWRDJyalBCL2kvYTJXSmFGQXB5Rlh5eXdvaTJ6?=
- =?utf-8?Q?khwNJ8fujuTPtKZufb?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?aHBaejRHRWNQWjVIekpVSUxWMlUrWHZHUnRTNTlNRjVJNS8wb3FYbUViazRk?=
+ =?utf-8?B?UDZmUzhaTVpxMjdwdHUwQXZxVzc3dG0zMzhCeklnU0p2WHdoQkZ6bjFFbnJt?=
+ =?utf-8?B?dStkNTlxanVZZGFvNUptcUZlWTdQZGNtaFg4NHR6S2l6SFIwYmxGaDFBaVBt?=
+ =?utf-8?B?d2ZWcnlPbGxDTDFMb2hPRFE0WUlGTUUraUpqZDB3S01QMnoxNEYwTFhmVU11?=
+ =?utf-8?B?MEJSVFBKTFZMUXlwa2Rhak95anlOZGUrUS9yKy8zWGdhSmp4SzVkd0xOdWVm?=
+ =?utf-8?B?emI3dWxEY0RwR1hWZU1uYzdlbXhuY3lZVVE1NjlvdGxXczRvTkdraWRNSUNp?=
+ =?utf-8?B?d0dUcjhySkVkT2tFdTI4dXZOcUd6dmoreFBmb2gxQVIyZHorbFFoeHdjbWRP?=
+ =?utf-8?B?MjhiZXJHUlpVUFg1eFM3SVVqcDFxRlc5NHVEaU96eDcwdjQ4KzNrSzlBYlZI?=
+ =?utf-8?B?VFRKallKYnNlMWt5MFNQZGthRjI4b0h1RFJJTnZ1U29uUjJQeUlUUTZ3dmlE?=
+ =?utf-8?B?bkJPMDhtVnJPQ3E5aEFzVytZY3p0SUdxMTBzVXNyZjF6cFhNQ1k3K3RWV0Rq?=
+ =?utf-8?B?TmJVYlI1NVp6MVh3cyt5YUVoazhWdnlST2lTNGR4dmtSeDZzbGd4dWEvS3dE?=
+ =?utf-8?B?eFA2YmFOY2QxME1Jd0lEVnIxd0RNUDlWWi9rUFBYOUtBTU1kemYyOEhBZDgy?=
+ =?utf-8?B?aE1sY29uOW9yMWdVR05WTG1UVVhjVnBONW1tNkxhcUhlOVVXcTNrZGtEeWlB?=
+ =?utf-8?B?WkVUUitSWUprYVJRMnpDaFdBYlNYQnMyNENpTFV2U3gvdGlEclIybUU5Z2pV?=
+ =?utf-8?B?TFF6dnZqYnpPbndMLzhoVkdDZzZ1WDMyYytnYUFmRms2bWxhRjI5ZW44M1pF?=
+ =?utf-8?B?SkpSSjVmTklCUFErWi9uc29TZXZmUWJtNlg1QnBFN1NpVWxyTzJ3OE9hV2dl?=
+ =?utf-8?B?Q2wyVlJkRFhQbHMrQ3grVmZEdGdpcWVMQkZTY3lMbWdkd3RZaXI0WUdqWmo1?=
+ =?utf-8?B?TUtDOUQvSmhjRzZoMUl4N25iUE44ZkdIU3FxZk5nLzVQMW9DVGJhckpNR0tF?=
+ =?utf-8?B?eHZveGNPOEJJUkdlZXlBN1c4dUVqcms0UWFCTmVncWVQQ25id2Y5OUNvekM4?=
+ =?utf-8?B?cTEwV2M5bHpsUy9GRVM1SDNFbGVIVTU1NkFFOXVaMDlnOGlOdGlBajI1NmF0?=
+ =?utf-8?B?K0pSdytmZkQrQVZ6WFBIQjB0ZC8rNWs4a3JvRVdzTkZvU1hPNkk4QUVDQ3RE?=
+ =?utf-8?B?WjV2Q2tOQllKSXlOVE5uZUc2TmhqMUpNNHI3UG1rZlNvMHBXS2VISXdhM3VY?=
+ =?utf-8?B?cVozSWFsRWFpQjZ3Q3pudjJxdUF2OHFqRG80SENHTXU0K2laUkhoaEFiOUc0?=
+ =?utf-8?B?dEZPTVRWdThjL2lYQmNtcHRRNUNEK2IxaVdJTE0raDY1bTNia2ZsWDl1dVNN?=
+ =?utf-8?B?NmFCdVVNaWxIblBqWnQvVXl5UHlkWTRhcVYvbHhCTHFOV3dWRHNnRm5XWFV1?=
+ =?utf-8?B?OEpVeWxZYTQ2bTZ6WkZPM014WHlOenNHVGtWeW1UR3pxbFRtZTJZYTFwUUxk?=
+ =?utf-8?B?ekNlNEFOL3dDVjVpaGJwWXVsT2pKbTF4YXVEMlJpNElSVXhoeE5HSVRlVDZX?=
+ =?utf-8?B?VFQvdC9oQ1AzNkRzZjZEOGxJQmRkN3BiMmdFK0Jnd3lyMmlTaGZvU1RLSDVN?=
+ =?utf-8?B?OExGOHpVMUFkaUpXVmJFTjczcWJVK1ZRRWpFREJrc2lvemlXbC9lMno4eUs0?=
+ =?utf-8?B?UjB1Yy9hQ3VlY1hHdENaK2tpdzQvcllPUlBOTWJnWFF4cnl5S3RRbk03RDhU?=
+ =?utf-8?B?THpCM1c5VjdlaWpjU01FYzZMZkNwNGtMUHdSWERHMmM3a2pkUDVGOHpDY3Rp?=
+ =?utf-8?B?cWhDSUl1bElKaGpTWUZIUzNQeU9yL2xsclVqT1d0S29kWGJZU0ZJRUVmMjg1?=
+ =?utf-8?B?bm5LZU1MbTAxZDZOQndROHFxRFB6OXlxcG9hQkkyMGJCRWRLVU5JRTNyMzlF?=
+ =?utf-8?B?NHFmR05mdkRzM1FDeVRrY3VwZlBRVytJTkVMeFZXL3ZsSzNhZWVTZ0tDSFlE?=
+ =?utf-8?B?RklmWDVSSWcrLytZaXlLRENYQXJlb3ZLMC9OQTRob3phd00zRXNzWEErM2ZG?=
+ =?utf-8?B?bHNwSkZ5aEtqczM4NFQySUJsUlBFNmVnSVVHMUtaWFJvVXM5T2ViUVo4cGc1?=
+ =?utf-8?B?WmFFY21oeE0wdVErMmZQRW94SEs1cHJMUUovc1FoOFFrNWttQXlJNTFMa01W?=
+ =?utf-8?B?SjdNczFPVk1CSmxoUmVkamU3TFlveFFlM0hCczUyaHB6WUdrVGRtbFRZQ0FG?=
+ =?utf-8?Q?CDVlqssTmHLJJcWYOv?=
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 52290dcd-738c-44f8-1b83-08df54e7076c
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5c27215f-052e-4e7a-aefb-08df54e7b81a
 X-MS-Exchange-CrossTenant-AuthSource: LV8SPRMB0063.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 04:52:15.0289 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 04:57:11.4679 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 0w9UuvcGNb/0rjKiwv60pijPfPKIYzOqXFeJctg9cb6rUMAZ0vcdjyXeeHG7HRY1LEy3HNvBsHQWsAazVa626w==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR12MB9501
+X-MS-Exchange-CrossTenant-UserPrincipalName: 8CR788+/b7MfxlktJRVh9TBShKmW+EwaALmeY/8V4xW4InlYFy/7+REOZXscR1eoro+Lw2i9MkOxJ3N9fcy7JQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB7102
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -129,160 +128,44 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	HTML_MESSAGE,INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---------------CDoHltdHIZXT4M0ifsA78xNJ
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-
 
 On 2026-12-07 04:11, Jesse Zhang wrote:
-> update_cu_mask() tests mqd_update_flag as a bitmask.
-> Perfcount enable (5) and disable (6) overlap the debug-workaround values (1 and 2),
-> so enabling counters writes 0xffff and confines the queue to SA0,
-> while disabling them writes 0xffffffff and replaces the user's CU mask.
+> On Navi48, KFD topology truncates the SDMA firmware version from
+> 0x00798e96 to 0x8e96. Widen sdma_fw_version to 32 bits.
 >
-> set_perfcount() supplies no CU mask.
-> Match the workaround values exactly and leave the existing mask unchanged.
-
-I think the problem is that the flags were meant to be a bitmask, but 
-the values 5 and 6 don't follow that convention. The  more appropriate 
-fix would be to change the definition of mqd_update_flag:
-
-enum mqd_update_flag {
-         UPDATE_FLAG_DBG_WA_ENABLE = 1,
-         UPDATE_FLAG_DBG_WA_DISABLE = 2,
-         UPDATE_FLAG_IS_GWS = 4, /* quirk for gfx9 IP */
-         UPDATE_FLAG_PERFCOUNT_ENABLE = 8,
-         UPDATE_FLAG_PERFCOUNT_DISABLE = 16,
-};
-
-Or use BIT macros for it.
-
-Regards,
-   Felix
-
-
+> Fixes: 5ade6c9c35a8 ("drm/amdkfd: Report SDMA firmware version in the topology")
 >
-> Fixes: a789761de305 ("amd/amdkfd: Add kfd_ioctl_profiler to contain profiler kernel driver changes")
->
-> Cc: Felix Kuehling<felix.kuehling@amd.com>
-> Cc: Benjamin Welton<benjamin.welton@amd.com>
-> Cc: Perry Yuan<perry.yuan@amd.com>
->
-> Signed-off-by: Jesse Zhang<Jesse.Zhang@amd.com>
+> Signed-off-by: Jesse Zhang <Jesse.Zhang@amd.com>
 > ---
->   drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v11.c | 6 +++---
->   1 file changed, 3 insertions(+), 3 deletions(-)
+>   drivers/gpu/drm/amd/amdkfd/kfd_priv.h | 2 +-
+>   1 file changed, 1 insertion(+), 1 deletion(-)
 >
-> diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v11.c b/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v11.c
-> index 62c3023152a5..9c9bd56f5bb9 100644
-> --- a/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v11.c
-> +++ b/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v11.c
-> @@ -46,8 +46,8 @@ static void update_cu_mask(struct mqd_manager *mm, void *mqd,
->   {
->   	struct v11_compute_mqd *m;
->   	uint32_t se_mask[KFD_MAX_NUM_SE] = {0};
-> -	bool has_wa_flag = minfo && (minfo->update_flag & (UPDATE_FLAG_DBG_WA_ENABLE |
-> -			UPDATE_FLAG_DBG_WA_DISABLE));
-> +	bool has_wa_flag = minfo && (minfo->update_flag == UPDATE_FLAG_DBG_WA_ENABLE ||
-> +				     minfo->update_flag == UPDATE_FLAG_DBG_WA_DISABLE);
+> diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_priv.h b/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
+> index 4950a8b9d162..df6e31185b6d 100644
+> --- a/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
+> +++ b/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
+> @@ -356,7 +356,7 @@ struct kfd_dev {
+>   	/* Firmware versions */
+>   	uint16_t mec_fw_version;
+>   	uint16_t mec2_fw_version;
+
+I'm just wondering if the CP firmware version should also be 32-bit, 
+since it was in the same commit that you mention in the Fixes tag. 
+Either way, the patch is
+
+Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
+
+
+> -	uint16_t sdma_fw_version;
+> +	uint32_t sdma_fw_version;
 >   
->   	if (!minfo || !(has_wa_flag || minfo->cu_mask.ptr))
->   		return;
-> @@ -56,7 +56,7 @@ static void update_cu_mask(struct mqd_manager *mm, void *mqd,
->   
->   	if (has_wa_flag) {
->   		uint32_t wa_mask =
-> -			(minfo->update_flag & UPDATE_FLAG_DBG_WA_ENABLE) ? 0xffff : 0xffffffff;
-> +			minfo->update_flag == UPDATE_FLAG_DBG_WA_ENABLE ? 0xffff : 0xffffffff;
->   
->   		m->compute_static_thread_mgmt_se0 = wa_mask;
->   		m->compute_static_thread_mgmt_se1 = wa_mask;
---------------CDoHltdHIZXT4M0ifsA78xNJ
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-
-<!DOCTYPE html><html><head>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  </head>
-  <body>
-    <p><br>
-    </p>
-    <div class="moz-cite-prefix">On 2026-12-07 04:11, Jesse Zhang wrote:<br>
-    </div>
-    <blockquote type="cite" cite="mid:20261207091144.1953839-2-Jesse.Zhang@amd.com">
-      <pre wrap="" class="moz-quote-pre">update_cu_mask() tests mqd_update_flag as a bitmask.
-Perfcount enable (5) and disable (6) overlap the debug-workaround values (1 and 2),
-so enabling counters writes 0xffff and confines the queue to SA0,
-while disabling them writes 0xffffffff and replaces the user's CU mask.
-
-set_perfcount() supplies no CU mask.
-Match the workaround values exactly and leave the existing mask unchanged.</pre>
-    </blockquote>
-    <p>I think the problem is that the flags were meant to be a bitmask,
-      but the values 5 and 6 don't follow that convention. The&nbsp; more
-      appropriate fix would be to change the definition of
-      mqd_update_flag:</p>
-    <pre>enum mqd_update_flag {
-        UPDATE_FLAG_DBG_WA_ENABLE = 1,
-        UPDATE_FLAG_DBG_WA_DISABLE = 2,
-        UPDATE_FLAG_IS_GWS = 4, /* quirk for gfx9 IP */
-        UPDATE_FLAG_PERFCOUNT_ENABLE = 8,
-        UPDATE_FLAG_PERFCOUNT_DISABLE = 16,
-};</pre>
-    <p>Or use BIT macros for it.</p>
-    <p>Regards,<br>
-      &nbsp; Felix</p>
-    <p><br>
-    </p>
-    <blockquote type="cite" cite="mid:20261207091144.1953839-2-Jesse.Zhang@amd.com">
-      <pre wrap="" class="moz-quote-pre">
-
-Fixes: a789761de305 (&quot;amd/amdkfd: Add kfd_ioctl_profiler to contain profiler kernel driver changes&quot;)
-
-Cc: Felix Kuehling <a class="moz-txt-link-rfc2396E" href="mailto:felix.kuehling@amd.com">&lt;felix.kuehling@amd.com&gt;</a>
-Cc: Benjamin Welton <a class="moz-txt-link-rfc2396E" href="mailto:benjamin.welton@amd.com">&lt;benjamin.welton@amd.com&gt;</a>
-Cc: Perry Yuan <a class="moz-txt-link-rfc2396E" href="mailto:perry.yuan@amd.com">&lt;perry.yuan@amd.com&gt;</a>
-
-Signed-off-by: Jesse Zhang <a class="moz-txt-link-rfc2396E" href="mailto:Jesse.Zhang@amd.com">&lt;Jesse.Zhang@amd.com&gt;</a>
----
- drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v11.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v11.c b/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v11.c
-index 62c3023152a5..9c9bd56f5bb9 100644
---- a/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v11.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v11.c
-@@ -46,8 +46,8 @@ static void update_cu_mask(struct mqd_manager *mm, void *mqd,
- {
- 	struct v11_compute_mqd *m;
- 	uint32_t se_mask[KFD_MAX_NUM_SE] = {0};
--	bool has_wa_flag = minfo &amp;&amp; (minfo-&gt;update_flag &amp; (UPDATE_FLAG_DBG_WA_ENABLE |
--			UPDATE_FLAG_DBG_WA_DISABLE));
-+	bool has_wa_flag = minfo &amp;&amp; (minfo-&gt;update_flag == UPDATE_FLAG_DBG_WA_ENABLE ||
-+				     minfo-&gt;update_flag == UPDATE_FLAG_DBG_WA_DISABLE);
- 
- 	if (!minfo || !(has_wa_flag || minfo-&gt;cu_mask.ptr))
- 		return;
-@@ -56,7 +56,7 @@ static void update_cu_mask(struct mqd_manager *mm, void *mqd,
- 
- 	if (has_wa_flag) {
- 		uint32_t wa_mask =
--			(minfo-&gt;update_flag &amp; UPDATE_FLAG_DBG_WA_ENABLE) ? 0xffff : 0xffffffff;
-+			minfo-&gt;update_flag == UPDATE_FLAG_DBG_WA_ENABLE ? 0xffff : 0xffffffff;
- 
- 		m-&gt;compute_static_thread_mgmt_se0 = wa_mask;
- 		m-&gt;compute_static_thread_mgmt_se1 = wa_mask;
-</pre>
-    </blockquote>
-  </body>
-</html>
-
---------------CDoHltdHIZXT4M0ifsA78xNJ--
+>   	/* CWSR */
+>   	bool cwsr_enabled;
