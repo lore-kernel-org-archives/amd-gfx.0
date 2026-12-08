@@ -2,80 +2,128 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F0D4606A698
-	for <amd-gfx@archiver.kernel.org>; Tue,  8 Dec 2026 21:30:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAB2E606A31D
+	for <amd-gfx@archiver.kernel.org>; Tue,  8 Dec 2026 21:40:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T5fF3Q7U
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=byWEBPRL
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0939D10FE84;
-	Tue,  8 Dec 2026 21:30:27 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 78DCE10FE7D
- for <amd-gfx@lists.freedesktop.org>; Tue,  8 Dec 2026 21:28:59 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 625C8442A3;
- Tue,  8 Dec 2026 21:28:59 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90C3E1F00A11;
- Tue,  8 Dec 2026 21:28:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796765339;
- bh=jDBxDm1HLkz7+voTc2XvhLed28TaUs0eBgc75TwJ45Y=;
- h=Date:From:To:Cc:In-Reply-To:References:Subject;
- b=T5fF3Q7UihXOgNiPLHos6+x0D1esRLw2rXrvISOzrJw8DVcHPuvaMpZHvHhevbxq/
- Df6o9XALyTD4curdr7ygrt4mdTsJ/qpU/REpJdFWvYRIHlM3oA9UczHH2rP+k/09kC
- 3GNlsUx3VPzN/8WrZedA//sr5WhIBpwH4yx15aqdx3T5RapOIHWIY+pYsNuyPISrSX
- qaRdiiQ7h3JQmOW8Q9dtYdG/g9GCpobSumoZ5Mr484KehHrNdHj6i2pHVQt2Yr6wdp
- +sTEV/FjaOiPmtZwJYLruAFVSDvRROSligAklS3XF3oqZ+MoqDn8Kcj7gOwdrXqHFk
- Eh1/hHtCfPGQQ==
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
- by mailfauth.stl.internal (Postfix) with ESMTP id 27432780043;
- Tue,  8 Dec 2026 16:28:58 -0500 (EST)
-Received: from stl-imap-13 ([10.204.2.104])
- by stl-compute-04.internal (MEProxy); Tue, 08 Dec 2026 16:28:58 -0500
-X-ME-Sender: <xms:mXYYa6NHb166hXAk8UjNUyqnRyJUyrwohrxZZiAg-2ycCqsLsrljAw>
- <xme:mXYYazzGkG9_sWHDHvnzU3ppHWzZwMzGXyF3dY_Cw_UXC_wlVzfvUU4S5h4ahy7fi
- uz2l6muwnZJ74UUl6QabWSmzAMEsJ5TUYZBqomCbPxWci4PMAaJ0e4>
-X-ME-Proxy-Cause: dmFkZTEIFCQqlyqK6TrlgrQ0k0GYCZ9KGsUifZK1g5ceTfVhsINUfBythkKt+3xOF0O3AB
- q3sZ3U3CBlC3T98sV/b6bB1b77Ulsb7y/GruKRpUKcxu9+qPBXO9YbdPGa8gINyDh+2vLV
- Yi3BThI0hRzTED3DyKCrg4ofhMG9Ox+N6OtRlaYE6kUcHFt+3RxpM3/LJejSsXzXApIwUF
- NXUkMDWtPxFsje4j3xlwQLftdbpoMjRhQ1DGKOqqIAUYDwUpPohjiD+cZ8/EbXiLSDAk1c
- mkfOb25DXsnZo3ja4b9PWXY/hTsvqkJcIqTlNCL+T9YoGD1sbLe+gPY6EQMGh5SAbRgoeP
- YADtwMamtLTM5l0O5C9Bf7a4ud4jseaULOHm/ehokoxh/ynO1uszuqy3vTA+HHWwQchpMD
- R4xwOgjdo3exXVsvYUknt6tzrOBmPJZNG1Cmx2oTipuWfYJ0gc0Xllj7NAy+hrJDGRPJfX
- m+2dwBLgk0s/0/mv4ghvEajPPCYz1hf3NQUx4K+kZ//HkRxg4dVlpiTbTzT4OdkpIoX+aZ
- rXkbaN38qVjd/UQTE5q9CriBTAKB8EmbUWGJ4rqTbCSjW8RdL3N1nJrOi8AcMfJ1YiTsVr
- 4ttnlukqrKYrz9xyk8ATlaDwjGLEKXY2/TGz+6FjDTNxl/+zLCdRoDULFd7g
-X-ME-Proxy: <xmx:mnYYawbS4I4gLpwA0X4WbgILcMFLA2NdQErM0yWQOZeM8AHyoGW1BQ>
- <xmx:mnYYa8LZZeWYzpL_WzUvVkaOTk80VsLa-MO1x1gMIzA9JRvv2q2QFA>
- <xmx:mnYYaz0zn1aBheJ3mHi2DT9KTDwsPlQgO23Kfu4WsM5T-9esQxI16g>
- <xmx:mnYYayg1rFGO5RVYSWpWLXMHsxFGvZMPPKstc7RLEPt_p_QE8lzYKw>
- <xmx:mnYYa6zUxgld_A_zeMMqpX_gMIPois8wCKxtbD9k68LB0YQVLlq6RbGJ>
-Feedback-ID: iccae4b50:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
- id CCE17F60088; Tue,  8 Dec 2026 16:28:57 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	by gabe.freedesktop.org (Postfix) with ESMTP id 654FA10EB5B;
+	Tue,  8 Dec 2026 21:40:30 +0000 (UTC)
+Received: from CH1PR05CU001.outbound.protection.outlook.com
+ (mail-northcentralusazon11010029.outbound.protection.outlook.com
+ [52.101.193.29])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8B3CB10E72C;
+ Tue,  8 Dec 2026 21:40:23 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=OyDNAL9bMoE/tl02BGJrtSxKtIpf0B4IL6winrjfwFAKTDEZoAaGAJLAYged7dWt/MhmpZeLJyB7ItG9JG+vzjR1irClm3tReigrbQlochcn1dHfPa4gGJPbUSS16RmgGZch1gNPwvWbul+GZJ6qhEHW3KPchFrnWY8l/Ms/hL2i5RU9JDPum3LRAfHBFiwxqqmqljGgDIGybTEGwOeEb+VRkLtfEtWe7Lt3drZ1oozZEkYgs9vdHXYg2sm/n5bOov+G8MNNqWkqll6B6dmZV+NdLDbKeg6LZvzyDLzBRbAROipAqpQMEKg54PaP3v+Imh3NuRtZLIkOYBQZ3lP3mw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=xl9hZAdEE08+4rauivz6ATrRNsmeDxBLOhtjcyjskmE=;
+ b=awo/G8R3YaNr7goPxhSdD7EslGbgjlAzbusQFRgMNr8LCdD/ype0dX5B3uJb6N4U5zukzp4dX693lGlDXbfpM7nk/F3ne7XJ86ZsuC301+awH2Z5eDptmxiSR/BPHtKZbvHbBUWWXmvS+jYN1NMQcpmIwAleeuOIBT5FYp6GQYoXOKNLb7Nn1jCEPwpEBF8xO4/CSuWLAc7Rw/Fi8hTxZLKEWnzfJv3gnLhJEN5JVZAM+xCGUmR6f09flNyPFFIpiZmmg5eK562Z8w6SyqHAcJcVLvWBgPDq/dse8GTyRRF4UUWcEwcDEU54Iz9yuQ+1cMKOrzbwPoGA8kXZngixjQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=xl9hZAdEE08+4rauivz6ATrRNsmeDxBLOhtjcyjskmE=;
+ b=byWEBPRLdHMjXWi54XABrL5kI9UNvSAQX30AtBOphYsJbohg0I8Cim8zCQIjPGHdXpVqFYri4vt5PYNbXFncR2Ek9i53BZitAqE+TOG7xOE/N9NYPSNIPVYuZcBsp8ZLqmyn0UmFEDby4DxgvXiC4luEfLRSJKMKFov//J9DEHI=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from MW6PR12MB8705.namprd12.prod.outlook.com (2603:10b6:303:24c::18)
+ by DS7PR12MB6069.namprd12.prod.outlook.com (2603:10b6:8:9f::13) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
+ 2026 21:40:17 +0000
+Received: from MW6PR12MB8705.namprd12.prod.outlook.com
+ ([fe80::e75b:745c:ed13:f321]) by MW6PR12MB8705.namprd12.prod.outlook.com
+ ([fe80::e75b:745c:ed13:f321%7]) with mapi id 15.21.0688.010; Tue, 8 Dec 2026
+ 21:40:17 +0000
+Message-ID: <85fe6297-c873-4609-8f5c-b0dfbce0ffbf@amd.com>
+Date: Tue, 8 Dec 2026 15:40:15 -0600
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] drm/amd/display: Drop unneeded semicolons
+To: Li Peng <pengli01@cestc.cn>, "austin.zheng" <austin.zheng@amd.com>,
+ "jun.lei" <jun.lei@amd.com>, "harry.wentland" <harry.wentland@amd.com>,
+ "sunpeng.li" <sunpeng.li@amd.com>,
+ "alexander.deucher" <alexander.deucher@amd.com>,
+ "christian.koenig" <christian.koenig@amd.com>, airlied <airlied@gmail.com>,
+ simona <simona@ffwll.ch>
+Cc: siqueira <siqueira@igalia.com>, amd-gfx <amd-gfx@lists.freedesktop.org>,
+ dri-devel <dri-devel@lists.freedesktop.org>
+References: <202612081458123176402@cestc.cn>
+Content-Language: en-US
+From: Alex Hung <alex.hung@amd.com>
+In-Reply-To: <202612081458123176402@cestc.cn>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: MW4PR04CA0388.namprd04.prod.outlook.com
+ (2603:10b6:303:81::33) To MW6PR12MB8705.namprd12.prod.outlook.com
+ (2603:10b6:303:24c::18)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-ThreadId: A62GmMU3vmcs
-Date: Tue, 08 Dec 2026 16:28:37 -0500
-From: "Chris Mason" <mason@kernel.org>
-To: brauner@kernel.org, oleg@redhat.com, ast@kernel.org, daniel@iogearbox.net, 
- andrii@kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
-Cc: "Felix Kuehling" <Felix.Kuehling@amd.com>,
- "Rik van Riel" <riel@surriel.com>, amd-gfx@lists.freedesktop.org,
- akpm@linux-foundation.org, peterz@infradead.org, mingo@redhat.com,
- kees@kernel.org, tj@kernel.org, bsingharora@gmail.com, eddyz87@gmail.com,
- memxor@gmail.com, yonghong.song@linux.dev, martin.lau@linux.dev,
- song@kernel.org, jolsa@kernel.org, emil@etsalapatis.com,
- ihor.solodrai@linux.dev, jason.wessel@windriver.com, danielt@kernel.org,
- dianders@chromium.org, kgdb-bugreport@lists.sourceforge.net,
- sched-ext@lists.linux.dev, linux-mm@kvack.org
-Message-Id: <20261208195337.14861-8-mason@kernel.org>
-In-Reply-To: <20261208195337.14861-1-mason@kernel.org>
-References: <20261208195337.14861-1-mason@kernel.org>
-Subject: [PATCH bpf-next v4 7/7] selftests/bpf: test bpf_task_real_parent()
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MW6PR12MB8705:EE_|DS7PR12MB6069:EE_
+X-MS-Office365-Filtering-Correlation-Id: 0b0d0dce-8bb5-4259-51cb-08df5573d959
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|1800799024|366016|376014|23010399003|18002099003|22082099003|261102123227099003|10067099003|56012099006|261026140227099003|261022105027099003|261026121527099003|261028144727099003|261022115727099003|261021123027099003|261009223027099003|261021121427099003|5023799004|11063799006|3023799007;
+X-Microsoft-Antispam-Message-Info: mwdIxR5KZzuK+iorcCrwbe8np6swG2/HyM59yBQJhH9DMmY3IcjEUjR91qithVI2JcLYoikuHJg9ekl3OSctzqw9IKnoWrzl4IbLeupA6JeaF/gLf0s7Io3ebMUPASoF7cavlPDgb9I0mO3OfQJdxI4rWyB/ON5ShxuQwq3vS2LJhldyT6QJ9bfah0sj0aa4SQr9vqLXvC8BhEMrAIpRPa6htgvZ0VnFrex1UrSHyMtHnZ5j9tkm4wGFU8MqKBW0InhPrqjmvUZPFirP6tmXfyXawt6ADtBcNmae54J+tFR5FGLVXNwQ4KcW5LF/7qXUL6qIE2eTZC7PErmAJMB4fPJGCB+BID7ey3/2zrTSrRGMUfWtEP9THg5E2JmsHl2dTMLItU6KeOJjoPPMjLUKscvXEfH+FFG/YNOMD3tayPn0dpt5MywEUj5rgMmjtZx1lXywSPC7bMOqjHHH6g0MjezT4/W/OUIpgC2hpvZ08POK0yn6Bk8GT4kdxckaKClZKSMQp5gZuoWvk7n1e6w1PZJ6ukpTZ53QAU6MFuSgeAXN8qewJsTWd0QScLe+TdPC5Rb+2Ba6+X8Nb4gzJPNHw/EDQfinPuBJo43yKgYXBTNxtHnsMeD+dS+mk6u2EHmV3YsgEUTW20xKJJ8fubvyTWjMu+x0pA33QYBL8atUYyk=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:MW6PR12MB8705.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(1800799024)(366016)(376014)(23010399003)(18002099003)(22082099003)(261102123227099003)(10067099003)(56012099006)(261026140227099003)(261022105027099003)(261026121527099003)(261028144727099003)(261022115727099003)(261021123027099003)(261009223027099003)(261021121427099003)(5023799004)(11063799006)(3023799007);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?SW5xTVhzZEYvS1BoMmZHN1hzUFNMY0tqemVwdisyU3dxOWdpQzBRUUFGYUla?=
+ =?utf-8?B?VGF6NGJ6UXFpelM3U00yTnZmb3hQMUpLdTk1WmpIMmp6VElHMHMzdnNJQlNw?=
+ =?utf-8?B?eGxxTVhnTFg5b2R1N09RbUdqKytXNlQvcFpQamYrN2NMaWUxeXhuamViYmw4?=
+ =?utf-8?B?ZnhHOGZtbnNvNTJoK3JlbkVHRWplQ1hOemQxczRWR1ZiaGtDR3ZMZmtFOVZX?=
+ =?utf-8?B?dlFiaXNKbXhyL0R6Um9zb01MeTQxcklhVUM5eEFWQmN1VGc4ZnJhYUtPajlH?=
+ =?utf-8?B?K3JaODA1Tk5CT0lIZjFrMjA0RkpQR2MzWGVlb0xaa3hOak5tZ213NnlkZFdC?=
+ =?utf-8?B?NWsraWE3eHFXbjdYS3JyK0FHSVc3SExNNkt1SDJvN0MxV0VsckRYK3NxeXFT?=
+ =?utf-8?B?VXhneG1tZXN1TlJYQ0didjhheXhqVnVOVkg1OFdldHR2WXVma1JSQ3BNU3BX?=
+ =?utf-8?B?RDA3MlkwMVAvV1BYZHRhL2YvbFY4V2VOejFhcGlSQWlRZVVHOGhwNkVoOEFr?=
+ =?utf-8?B?blZZTlo4eFVvekx5N3Iwc1JQaENZUjdpSmdsNG5QUGw4aWloUm9FcjhDd3hJ?=
+ =?utf-8?B?OGlqc2orajREYXNRaWhnbnBBMUJSb2xZcmJDMGczT0VZZEFKOHJzZnBHR2NH?=
+ =?utf-8?B?bThJaEp3ekI3ejVuS3pZNlJCaHh3allFMWx5ejNwUXBIMjd3YU5jWU9ZVldl?=
+ =?utf-8?B?NklycWVUVTBxSlFKa013dC9oNjBzc0t1WFljQTRvc0YxWkhieEI5cUd2UDM0?=
+ =?utf-8?B?S3BZMmVrSHk3ZGNBU2MyWlFYSkwrOTBmQmo1VXpLK2p6RGhKTWNBUjYwL2NN?=
+ =?utf-8?B?S0xhN2hOeXd1WUJRNVVjM3NBblltb1VKdWZ2c1VGRzBGZ3ZMSS9ZNlZVa0JV?=
+ =?utf-8?B?WVdiaWF0NDZLOVBsTG5ENFhEUFdsSnRnL2RhaXBvdVd0ZW1DeUZ5R0haWm9m?=
+ =?utf-8?B?S0Z4TUtKVkI1WW9ONmI2akQ0OGtlWFhHaVBrc3l5aW44RFVKWGJzWGNscWFi?=
+ =?utf-8?B?RklhK0ttZ1hFRU53TTBJR0VVVnlQS2lvS05meWdMMzNxU2xSMnF4R1Y1MFlw?=
+ =?utf-8?B?YzVOSjFjc2hDVGp6VTRKSkR3YnRycFhHZys4K2Z6WE01TmlWK3hNS2NDQ1BY?=
+ =?utf-8?B?WEcvUkFnQ1A5THNXZkw0eDNWTDc3M0tuMUFuTlNIamtDdWNncWVQanh5akdp?=
+ =?utf-8?B?a293S3V1L2pocVJrbjA4eFNQazhoOC83aVlkYlVSZTFxcEFwbmEzMTd4YTBN?=
+ =?utf-8?B?VkZNaCtCbzVwb2V6TjUxb1gyYlRWdThsR3l0UkxkY2tBQmFLTHp5SWNabGRP?=
+ =?utf-8?B?a1NBRVVIcnRxYzhXbGlNbWxyL3VlMUdxNkNSMVpvdFJmK0JIYzVnMXMrc3pq?=
+ =?utf-8?B?RzdzMWpIOE91NldhdDdBeExXR3JPY1lZWXR2ZFRjeVpQSnNKQzdyVzFyVWtU?=
+ =?utf-8?B?RldxTHlOTE92RDRZSUl6UEtWQ3pPOTF3OWZBbkNZTUczTDVVK2hKalRhY1F6?=
+ =?utf-8?B?NHdldFhUanNCWVk5aHVCSG5tNkFERXR6ai8xd2NkNnNUWGFrQnE5Q2dlVlVn?=
+ =?utf-8?B?SkFGME1Sd1lWamxIbCt5S1dNeUVMMGIyQjRSclB2RGFyMkZFTGdhQW5nK2ZO?=
+ =?utf-8?B?ODU0N1NJeFk5bmVEYzVrZk9WOGNFU2pqc1F5UnNUblJqREFyaFhXVHpTaFd0?=
+ =?utf-8?B?S3AvUThhQXNJT21lT2VPV3ZaYU9SeFFWazJBd3oyVEZud29nMlVPUlJTdW5S?=
+ =?utf-8?B?ZGdPbHFxbmwxcmp3Tjd3VGhiZEJzZTJuOElpWk04QVVZeUNEVXN5c2JjRUJB?=
+ =?utf-8?B?TFFSR2I3elFqZkFRbGNvbFU2VjRiamYxeTBHc1E2MUdQQ0pjVW1DajBpZ3BY?=
+ =?utf-8?B?Q3c1WVlUWjVRTkc0WFFSUDlJTnVpaEtHeFpQRmxkZzVNcWVGUUxRYnZDbVFt?=
+ =?utf-8?B?M3VhQ0NBS2wzRFl1MlllUWlwNi9tM1VIY0JLMWIweWVTSzNzSlJ0RGdjcW5X?=
+ =?utf-8?B?QTFDQnViQzhzbVcyRU8rdGYwSmVtdXp2MjJ5TmFRNFJ2R1VCKzd3NGVSNkJh?=
+ =?utf-8?B?c1A2cDMwaTJqUUFDOFRhenFIUU9tWXJLMWlmaTF3dVJMUHlGUHBkcWozeEVM?=
+ =?utf-8?B?cE41UmJzUkhzZXdEbWRLQ2Z4ZnRlMzF0V2RjaERwRUFiYmlMMTl2Y2Y0RTdC?=
+ =?utf-8?B?ZnoxMVk4S240N2tPa2JoWHpxOXdzMnNPSFdwWGNpSUZWWm5HVWFtblVuL3g2?=
+ =?utf-8?B?NFlQZEVEOHcrQzQ4S3VRc3lUL1BHeW1xSDlzcGJxYTI4WVlJMFpRSmlOb2dG?=
+ =?utf-8?Q?5xzoV5gxeSoZ5mMAYs?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0b0d0dce-8bb5-4259-51cb-08df5573d959
+X-MS-Exchange-CrossTenant-AuthSource: MW6PR12MB8705.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 21:40:16.9516 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: biOWZBvsGw+WAWO6cDXKUTDieBaethZhbJCTnX5i65GhwpbeZE4VsEKOXITrZtCHxeewIlNBFcrD5uS3eHp9nw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR12MB6069
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -86,78 +134,80 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Check that the new kfunc returns the parent, and that programs can pass
-it on.
+Hi Li,
 
-Signed-off-by: Chris Mason <mason@kernel.org>
----
- .../selftests/bpf/prog_tests/task_kfunc.c     |  1 +
- .../selftests/bpf/progs/task_kfunc_common.h   |  1 +
- .../selftests/bpf/progs/task_kfunc_success.c  | 23 +++++++++++++++++++
- 3 files changed, 25 insertions(+)
+Thanks for the patch. Unfortunately it does not apply for two reasons:
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/task_kfunc.c b/tools/testing/selftests/bpf/prog_tests/task_kfunc.c
-index 30d403028f984..b2be4701d08f7 100644
---- a/tools/testing/selftests/bpf/prog_tests/task_kfunc.c
-+++ b/tools/testing/selftests/bpf/prog_tests/task_kfunc.c
-@@ -175,6 +175,7 @@ static const char * const success_tests[] = {
- 	"test_task_from_pid_arg",
- 	"test_task_from_pid_current",
- 	"test_task_from_pid_invalid",
-+	"test_task_real_parent",
- 	"task_kfunc_acquire_trusted_walked",
- 	"task_kfunc_acquire_after_spin_unlock_non_sleepable",
- 	"task_kfunc_acquire_after_spin_unlock_explicit_rcu",
-diff --git a/tools/testing/selftests/bpf/progs/task_kfunc_common.h b/tools/testing/selftests/bpf/progs/task_kfunc_common.h
-index a0c599b58c290..a0e39b2ccd594 100644
---- a/tools/testing/selftests/bpf/progs/task_kfunc_common.h
-+++ b/tools/testing/selftests/bpf/progs/task_kfunc_common.h
-@@ -36,6 +36,7 @@ struct task_struct *bpf_task_acquire(struct task_struct *p) __ksym;
- void bpf_task_release(struct task_struct *p) __ksym;
- struct task_struct *bpf_task_from_pid(s32 pid) __ksym;
- struct task_struct *bpf_task_from_vpid(s32 vpid) __ksym;
-+struct task_struct *bpf_task_real_parent(struct task_struct *p) __ksym;
- void bpf_rcu_read_lock(void) __ksym;
- void bpf_rcu_read_unlock(void) __ksym;
- void bpf_local_irq_save(unsigned long *flags) __weak __ksym;
-diff --git a/tools/testing/selftests/bpf/progs/task_kfunc_success.c b/tools/testing/selftests/bpf/progs/task_kfunc_success.c
-index 6545b124dee14..7e2d9397ceec8 100644
---- a/tools/testing/selftests/bpf/progs/task_kfunc_success.c
-+++ b/tools/testing/selftests/bpf/progs/task_kfunc_success.c
-@@ -351,6 +351,29 @@ int BPF_PROG(test_task_from_pid_invalid, struct task_struct *task, u64 clone_fla
- 	return 0;
- }
- 
-+SEC("tp_btf/task_newtask")
-+int BPF_PROG(test_task_real_parent, struct task_struct *task, u64 clone_flags)
-+{
-+	struct task_struct *parent, *acquired;
-+
-+	if (!is_test_kfunc_task())
-+		return 0;
-+
-+	parent = bpf_task_real_parent(task);
-+	if (!parent || parent->pid != task->real_parent->pid) {
-+		err = 1;
-+		return 0;
-+	}
-+
-+	acquired = bpf_task_acquire(parent);
-+	if (acquired)
-+		bpf_task_release(acquired);
-+	else
-+		err = 2;
-+
-+	return 0;
-+}
-+
- SEC("tp_btf/task_newtask")
- int BPF_PROG(task_kfunc_acquire_trusted_walked, struct task_struct *task, u64 clone_flags)
- {
+1. The patch is whitespace-damaged. It was sent base64-encoded and all
+    tabs were converted to spaces, so none of the hunks match the
+    source. Please send patches with git send-email (see
+    Documentation/process/email-clients.rst).
+
+2. The dml2_core_dcn6_funcs_mode_support.c changes are already in
+    amd-staging-drm-next via commit 86a6826c595f ("drm/amd/display:
+    remove extra trailing semicolon from a couple of statements").
+
+Only the dmub_dcn60.c change is still needed. Could you please rebase
+on the latest amd-staging-drm-next, drop the dml2 hunks, and resend a
+v2 with just the dmub_dcn60.c fix?
+
+Thanks,
+Alex
+
+On 12/8/26 00:58, Li Peng wrote:
+> [Some people who received this message don't often get email from pengli01@cestc.cn. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
+> 
+> Drop unneeded semicolons.
+> 
+> Signed-off-by: Li Peng <pengli01@cestc.cn>
+> ---
+>   .../dml21/src/dml2_core/dml2_core_dcn6_funcs_mode_support.c   | 4 ++--
+>   drivers/gpu/drm/amd/display/dmub/src/dmub_dcn60.c             | 2 +-
+>   2 files changed, 3 insertions(+), 3 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_funcs_mode_support.c b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_funcs_mode_support.c
+> index 71d14fb8c830..5dd22003f165 100644
+> --- a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_funcs_mode_support.c
+> +++ b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_funcs_mode_support.c
+> @@ -328,7 +328,7 @@ void dcn6_ms_calculate_writeback_bandwidth(
+>                  }
+>          }
+> 
+> -       DML_LOG_DEBUG_2D_ARRAY_DOUBLE(outputs->WriteBandwidth, display_cfg->num_planes, DML2_MAX_WRITEBACK);;
+> +       DML_LOG_DEBUG_2D_ARRAY_DOUBLE(outputs->WriteBandwidth, display_cfg->num_planes, DML2_MAX_WRITEBACK);
+>          DML_LOG_FUNC_EXIT();
+>   }
+> 
+> @@ -4255,7 +4255,7 @@ enum dml2_status dml2_core_dcn6_funcs_validate_solution(struct dml2_core_instanc
+>          enum dml2_status status = DML2_STATUS_OK;
+>          struct dml2_core_calculate_ms_context *calc_ms_ctx = &core->scratch.mode_support_locals.calc_ms_ctx;
+>          struct dml2_calculate_mcache_allocation_in_out *calc_mcache_allocation_params =
+> -                       &core->scratch.mode_support_locals.calc_mcache_allocation_params;;
+> +                       &core->scratch.mode_support_locals.calc_mcache_allocation_params;
+>          struct dml2_core_internal_display_mode_lib *mode_lib = &core->clean_me_up.mode_lib;
+>          unsigned int i;
+> 
+> diff --git a/drivers/gpu/drm/amd/display/dmub/src/dmub_dcn60.c b/drivers/gpu/drm/amd/display/dmub/src/dmub_dcn60.c
+> index 8c3cc51c07a3..be666bd651d8 100644
+> --- a/drivers/gpu/drm/amd/display/dmub/src/dmub_dcn60.c
+> +++ b/drivers/gpu/drm/amd/display/dmub/src/dmub_dcn60.c
+> @@ -101,7 +101,7 @@ void dmub_dcn60_reset(struct dmub_srv *dmub)
+>          const uint32_t timeout_us = 1 * 1000 * 1000; //1s
+>          const uint32_t poll_delay_us = 1; //1us
+>          uint32_t i = 0;
+> -       uint32_t enabled, in_reset, scratch, pwait_mode, outstanding_req;;
+> +       uint32_t enabled, in_reset, scratch, pwait_mode, outstanding_req;
+> 
+>          REG_GET(DMCUB_CNTL,
+>                          DMCUB_ENABLE, &enabled);
+> --
+> 2.53.0
+
