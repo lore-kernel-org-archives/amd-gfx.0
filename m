@@ -2,30 +2,31 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A30A606A681
-	for <amd-gfx@archiver.kernel.org>; Tue,  8 Dec 2026 15:09:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D063E606A31D
+	for <amd-gfx@archiver.kernel.org>; Tue,  8 Dec 2026 15:09:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=Ss4PUs+2
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=I3NmUpVE
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 195F810FB53;
-	Tue,  8 Dec 2026 15:09:39 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 66CB910FB54;
+	Tue,  8 Dec 2026 15:09:41 +0000 (UTC)
 Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6D6E710FB50
- for <amd-gfx@lists.freedesktop.org>; Tue,  8 Dec 2026 15:09:30 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 68C7110FB39
+ for <amd-gfx@lists.freedesktop.org>; Tue,  8 Dec 2026 15:09:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com; 
  s=20170329;
- h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:
- Cc:To:From:From:Reply-To; bh=vTZ+Org7sFfhAUlOHYZWtrlBtsMH5ZRg5Xs5PQL3tYM=;
- t=1796742570; x=2112102570; b=Ss4PUs+2SXj9dz1JQleF8ecDpaWn4kmDvGpIFTPqjP1a9rX
- q0Cjw6lv9ohkaPGpFXKaj/Oc5wMYaxnPYiz1xN5OgVsSTAip0zEd3K8sYai79gQSDsxcDtzDm8V6K
- p83ictxz4LOxUT3M4vJ9sfNG6acVnym/kg0l5TJ0juUWRcmQeLcpBGBcyD2Ven+ttrJ0DPD+Ps9qx
- cmE0zRNjR6HznBf+fe8d2ApWYVozpyD76NVPaypNNVHMF8ixXdtlDjafQQ9I03/xYol6UmMSyKKV6
- vUWTaewixkXUkXWsobPp2ZlDyulu3TsP0NHEIi80+cQo6h5l5ZX3F2eM6Jb5gghg==;
+ h=Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:
+ Date:Subject:Cc:To:From:From:Reply-To;
+ bh=Z9RhwzTFcbWxVi7/K4SBum3nLA6h0peL0hgpDe8Y1UA=; t=1796742568; x=2112102568; 
+ b=I3NmUpVEm9LGHzHUEYOB2h+W4+7zN9UZYVmaUHEZB46SkQg9GWXlcviXuWNMpF+mj9A3MzxvEM3
+ UTSbGCrel9xkTnfzO/i/n/YXp6sAM4nxpcAG9pHQ+RatcoAFQBDeOnfznfQ7zVO3rsYA0YrZ6Zf8q
+ q6xiepM8tJy6qkvt50KTk3ZMtVymn/NmDQ2pTapsjQ8nD4dUCEbUC3RKObSgXB8Fl2oZzyWE50L0E
+ fFZZwG9AM43oq1wcteWpomktSWSHFXjUD6qRH/rHVrjG1qQVm+a1PXowOSMIfr0FhJy/r5sfaIes3
+ CKzN8av/IL6bxQ0HOvaj/3zh/gOL43z8q9dA==;
 Received: from [81.79.79.1] (helo=localhost)
  by fanzine2.igalia.com with esmtpsa 
  (Cipher TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
  (envelope-from <tvrtko.ursulin@igalia.com>)
- id 1xawoq-00000003Wh4-3XU2; Tue, 08 Dec 2026 16:09:28 +0100
+ id 1xawoo-00000003Wga-3VeT; Tue, 08 Dec 2026 16:09:26 +0100
 From: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
 To: amd-gfx@lists.freedesktop.org
 Cc: kernel-dev@igalia.com, David Francis <David.Francis@amd.com>,
@@ -34,14 +35,16 @@ Cc: kernel-dev@igalia.com, David Francis <David.Francis@amd.com>,
  Felix Kuehling <Felix.Kuehling@amd.com>,
  =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
  Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-Subject: [PATCH v5 5/7] drm/amdgpu: Add a new ioctl for listing client contexts
-Date: Tue,  8 Dec 2026 15:09:18 +0000
-Message-ID: <20261208150920.40443-6-tvrtko.ursulin@igalia.com>
+Subject: [PATCH v5 2/7] drm/amdgpu: Move amdgpu_ttm_tt_is_userptr() under
+ conditional compilation
+Date: Tue,  8 Dec 2026 15:09:15 +0000
+Message-ID: <20261208150920.40443-3-tvrtko.ursulin@igalia.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261208150920.40443-1-tvrtko.ursulin@igalia.com>
 References: <20261208150920.40443-1-tvrtko.ursulin@igalia.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -60,226 +63,93 @@ X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Similar in principle to DRM_IOCTL_AMDGPU_GEM_LIST_HANDLES, we need a new
-ioctl to list any contexts created by the client.
-
-Lets add it as DRM_IOCTL_AMDGPU_GEM_LIST_CONTEXTS, and the respective uapi
-data structures.
-
-Structures contain all information required to re-create the context,
-modulo the handle id replication, which will be handled in a following
-patch.
+If userptr support is not compiled in there is no point to emit an out of
+line function and respective calls which always returns false. Move the
+declaration and implementation to the the already present conditional blocks.
 
 Signed-off-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-Cc: David Francis <David.Francis@amd.com>
+Cc: Christian König <christian.koenig@amd.com>
+Reviewed-by: Christian König <christian.koenig@amd.com>
 ---
-v2:
- * Use correct total when copying out entries.
- * Clarify flags in uapi kerneldoc.
----
- drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c | 103 ++++++++++++++++++++++++
- drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c |   3 +-
- drivers/gpu/drm/amd/amdgpu/amdgpu_gem.h |   2 +
- include/uapi/drm/amdgpu_drm.h           |  31 +++++++
- 4 files changed, 138 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c | 26 ++++++++++++-------------
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.h |  7 ++++++-
+ 2 files changed, 19 insertions(+), 14 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c
-index 1a6985283acc..9273dc4639e3 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c
-@@ -722,6 +722,109 @@ int amdgpu_ctx_ioctl(struct drm_device *dev, void *data,
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
+index 4061e9c4688c..dadb3b35100f 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
+@@ -804,6 +804,19 @@ int amdgpu_ttm_tt_get_user_pages(struct amdgpu_bo *bo,
  	return r;
  }
  
-+/**
-+ * amdgpu_gem_list_contexts_ioctl - get information about clients contexts
-+ *
-+ * @dev: drm device pointer
-+ * @data: drm_amdgpu_gem_list_handles
-+ * @filp: drm file pointer
-+ *
-+ * Returns:
-+ * 0 for success, -errno for errors.
++/*
++ * amdgpu_ttm_tt_is_userptr - Have the pages backing by userptr?
 + */
-+int amdgpu_gem_list_contexts_ioctl(struct drm_device *dev, void *data,
-+				   struct drm_file *filp)
++bool amdgpu_ttm_tt_is_userptr(struct ttm_tt *ttm)
 +{
-+	struct drm_amdgpu_gem_list_contexts *args = data;
-+	struct drm_amdgpu_gem_list_contexts_entry *contexts;
-+	struct amdgpu_fpriv *fpriv = filp->driver_priv;
-+	struct amdgpu_ctx_mgr *mgr = &fpriv->ctx_mgr;
-+	struct amdgpu_device *adev = mgr->adev;
-+	unsigned long id, idx = 0, num = 0;
-+	struct amdgpu_ctx *ctx;
-+	int ret = 0;
++	struct amdgpu_ttm_tt *gtt = ttm_to_amdgpu_ttm_tt(ttm);
 +
-+	if (args->padding)
-+		return -EINVAL;
++	if (gtt == NULL || !gtt->usertask)
++		return false;
 +
-+	xa_for_each(&mgr->ctx_handles, id, ctx)
-+		num++;
-+
-+	if (num == 0 || args->num_contexts < num) {
-+		args->num_contexts = num;
-+		return 0;
-+	}
-+
-+	contexts = kvzalloc_objs(*contexts, num);
-+	if (!contexts)
-+		return -ENOMEM;
-+
-+	xa_lock(&mgr->ctx_handles);
-+	xa_for_each(&mgr->ctx_handles, id, ctx) {
-+		struct drm_amdgpu_gem_list_contexts_entry *context;
-+		enum amd_dpm_forced_level level;
-+
-+		if (idx >= num) {
-+			ret = -EAGAIN;
-+			break;
-+		}
-+
-+		kref_get(&ctx->refcount);
-+		xa_unlock(&mgr->ctx_handles);
-+
-+		context = &contexts[idx];
-+
-+		context->handle = id;
-+		context->flags = 0;
-+		context->init_priority = ctx->init_priority;
-+		context->override_priority = ctx->override_priority;
-+
-+		mutex_lock(&adev->pm.stable_pstate_ctx_lock);
-+		if (ctx == adev->pm.stable_pstate_ctx) {
-+			level = amdgpu_dpm_get_performance_level(adev);
-+
-+			switch (level) {
-+			case AMD_DPM_FORCED_LEVEL_AUTO:
-+				context->pstate_flags = AMDGPU_CTX_STABLE_PSTATE_NONE;
-+				break;
-+			case AMD_DPM_FORCED_LEVEL_PROFILE_STANDARD:
-+				context->pstate_flags = AMDGPU_CTX_STABLE_PSTATE_STANDARD;
-+				break;
-+			case AMD_DPM_FORCED_LEVEL_PROFILE_MIN_SCLK:
-+				context->pstate_flags = AMDGPU_CTX_STABLE_PSTATE_MIN_SCLK;
-+				break;
-+			case AMD_DPM_FORCED_LEVEL_PROFILE_MIN_MCLK:
-+				context->pstate_flags = AMDGPU_CTX_STABLE_PSTATE_MIN_MCLK;
-+				break;
-+			case AMD_DPM_FORCED_LEVEL_PROFILE_PEAK:
-+				context->pstate_flags = AMDGPU_CTX_STABLE_PSTATE_PEAK;
-+				break;
-+			default:
-+				ret = -EIO;
-+				break;
-+			};
-+
-+		}
-+		mutex_unlock(&adev->pm.stable_pstate_ctx_lock);
-+
-+		idx++;
-+		amdgpu_ctx_put(ctx);
-+		xa_lock(&mgr->ctx_handles);
-+	}
-+	xa_unlock(&mgr->ctx_handles);
-+
-+	args->num_contexts = idx;
-+
-+	if (!ret)
-+		if (copy_to_user(u64_to_user_ptr(args->contexts), contexts,
-+				 idx * sizeof(*contexts)))
-+			ret = -EFAULT;
-+
-+	kvfree(contexts);
-+
-+	return ret;
++	return true;
 +}
 +
- struct amdgpu_ctx *amdgpu_ctx_get(struct amdgpu_fpriv *fpriv, uint32_t id)
+ #endif
+ 
+ /*
+@@ -1411,19 +1424,6 @@ bool amdgpu_ttm_tt_affect_userptr(struct ttm_tt *ttm, unsigned long start,
+ 	return true;
+ }
+ 
+-/*
+- * amdgpu_ttm_tt_is_userptr - Have the pages backing by userptr?
+- */
+-bool amdgpu_ttm_tt_is_userptr(struct ttm_tt *ttm)
+-{
+-	struct amdgpu_ttm_tt *gtt = ttm_to_amdgpu_ttm_tt(ttm);
+-
+-	if (gtt == NULL || !gtt->usertask)
+-		return false;
+-
+-	return true;
+-}
+-
+ /*
+  * amdgpu_ttm_tt_is_readonly - Is the ttm_tt object read only?
+  */
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.h
+index 9856a2fc2d08..9e5addc9ca99 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.h
+@@ -214,12 +214,18 @@ uint64_t amdgpu_ttm_domain_start(struct amdgpu_device *adev, uint32_t type);
+ #if IS_ENABLED(CONFIG_DRM_AMDGPU_USERPTR)
+ int amdgpu_ttm_tt_get_user_pages(struct amdgpu_bo *bo,
+ 				 struct amdgpu_hmm_range *range);
++bool amdgpu_ttm_tt_is_userptr(struct ttm_tt *ttm);
+ #else
+ static inline int amdgpu_ttm_tt_get_user_pages(struct amdgpu_bo *bo,
+ 					       struct amdgpu_hmm_range *range)
  {
- 	struct amdgpu_ctx *ctx;
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
-index 9c1400872006..467e3a005c75 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
-@@ -3205,7 +3205,8 @@ const struct drm_ioctl_desc amdgpu_ioctls_kms[] = {
- 	DRM_IOCTL_DEF_DRV(AMDGPU_USERQ_WAIT, amdgpu_userq_wait_ioctl, DRM_AUTH|DRM_RENDER_ALLOW),
- 	DRM_IOCTL_DEF_DRV(AMDGPU_GEM_LIST_HANDLES, amdgpu_gem_list_handles_ioctl, DRM_AUTH|DRM_RENDER_ALLOW),
- 	DRM_IOCTL_DEF_DRV(AMDGPU_PROC_OPTIONS, amdgpu_proc_options_ioctl, DRM_AUTH|DRM_RENDER_ALLOW),
--	DRM_IOCTL_DEF_DRV(AMDGPU_UALINK_HANDLE, amdgpu_gem_ualink_handle_ioctl, DRM_AUTH|DRM_RENDER_ALLOW)
-+	DRM_IOCTL_DEF_DRV(AMDGPU_UALINK_HANDLE, amdgpu_gem_ualink_handle_ioctl, DRM_AUTH|DRM_RENDER_ALLOW),
-+	DRM_IOCTL_DEF_DRV(AMDGPU_GEM_LIST_CONTEXTS, amdgpu_gem_list_contexts_ioctl, DRM_AUTH|DRM_RENDER_ALLOW),
- };
- 
- static const struct drm_driver amdgpu_kms_driver = {
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.h
-index 718ffe2290f2..811893872da0 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.h
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.h
-@@ -66,6 +66,8 @@ int amdgpu_gem_op_ioctl(struct drm_device *dev, void *data,
- 			struct drm_file *filp);
- int amdgpu_gem_list_handles_ioctl(struct drm_device *dev, void *data,
- 				  struct drm_file *filp);
-+int amdgpu_gem_list_contexts_ioctl(struct drm_device *dev, void *data,
-+				   struct drm_file *filp);
- 
- int amdgpu_gem_metadata_ioctl(struct drm_device *dev, void *data,
- 				struct drm_file *filp);
-diff --git a/include/uapi/drm/amdgpu_drm.h b/include/uapi/drm/amdgpu_drm.h
-index cf2f78f3878d..fd057ba94029 100644
---- a/include/uapi/drm/amdgpu_drm.h
-+++ b/include/uapi/drm/amdgpu_drm.h
-@@ -60,6 +60,7 @@ extern "C" {
- #define DRM_AMDGPU_GEM_LIST_HANDLES	0x19
- #define DRM_AMDGPU_PROC_OPTIONS		0x1A
- #define DRM_AMDGPU_UALINK_HANDLE	0x1B
-+#define DRM_AMDGPU_GEM_LIST_CONTEXTS	0x1C
- 
- #define DRM_IOCTL_AMDGPU_GEM_CREATE	DRM_IOWR(DRM_COMMAND_BASE + DRM_AMDGPU_GEM_CREATE, union drm_amdgpu_gem_create)
- #define DRM_IOCTL_AMDGPU_GEM_MMAP	DRM_IOWR(DRM_COMMAND_BASE + DRM_AMDGPU_GEM_MMAP, union drm_amdgpu_gem_mmap)
-@@ -83,6 +84,7 @@ extern "C" {
- #define DRM_IOCTL_AMDGPU_GEM_LIST_HANDLES DRM_IOWR(DRM_COMMAND_BASE + DRM_AMDGPU_GEM_LIST_HANDLES, struct drm_amdgpu_gem_list_handles)
- #define DRM_IOCTL_AMDGPU_PROC_OPTIONS	DRM_IOWR(DRM_COMMAND_BASE + DRM_AMDGPU_PROC_OPTIONS, struct drm_amdgpu_proc_options)
- #define DRM_IOCTL_AMDGPU_UALINK_HANDLE DRM_IOWR(DRM_COMMAND_BASE + DRM_AMDGPU_UALINK_HANDLE, union drm_amdgpu_ualink_handle)
-+#define DRM_IOCTL_AMDGPU_GEM_LIST_CONTEXTS DRM_IOWR(DRM_COMMAND_BASE + DRM_AMDGPU_GEM_LIST_CONTEXTS, struct drm_amdgpu_gem_list_contexts)
+ 	return -EPERM;
+ }
++
++static inline bool amdgpu_ttm_tt_is_userptr(struct ttm_tt *ttm)
++{
++	return false;
++}
+ #endif
  
  /**
-  * DOC: memory domains
-@@ -888,6 +890,35 @@ struct drm_amdgpu_gem_list_handles_entry {
- 	};
- };
- 
-+struct drm_amdgpu_gem_list_contexts {
-+	/* User pointer to array of drm_amdgpu_gem_list_contexts_entry */
-+	__u64 contexts;
-+
-+	/* Size of the contexts buffer / Number of contexts in the client (if larger than size of buffer, must retry) */
-+	__u32 num_contexts;
-+
-+	__u32 padding;
-+};
-+
-+struct drm_amdgpu_gem_list_contexts_entry {
-+	/* gem context handle */
-+	__u32 handle;
-+
-+	/* struct drm_amdgpu_ctx_in.flags needed to recreate the context */
-+	__u32 flags;
-+
-+	/* context initial priority */
-+	__s32 init_priority;
-+
-+	/* context override priority */
-+	__s32 override_priority;
-+
-+	/* pstate flags */
-+	__u32 pstate_flags;
-+
-+	__u32 padding;
-+};
-+
- #define AMDGPU_VA_OP_MAP			1
- #define AMDGPU_VA_OP_UNMAP			2
- #define AMDGPU_VA_OP_CLEAR			3
+@@ -254,7 +260,6 @@ bool amdgpu_ttm_tt_affect_userptr(struct ttm_tt *ttm, unsigned long start,
+ 				  unsigned long end, unsigned long *userptr);
+ bool amdgpu_ttm_tt_userptr_invalidated(struct ttm_tt *ttm,
+ 				       int *last_invalidated);
+-bool amdgpu_ttm_tt_is_userptr(struct ttm_tt *ttm);
+ bool amdgpu_ttm_tt_is_readonly(struct ttm_tt *ttm);
+ uint64_t amdgpu_ttm_tt_pde_flags(struct ttm_tt *ttm, struct ttm_resource *mem);
+ uint64_t amdgpu_ttm_tt_pte_flags(struct amdgpu_device *adev, struct ttm_tt *ttm,
 -- 
 2.56.0
 
