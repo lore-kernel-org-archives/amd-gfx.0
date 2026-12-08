@@ -2,43 +2,123 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3647606A32D
-	for <amd-gfx@archiver.kernel.org>; Tue,  8 Dec 2026 15:30:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C88AF606A338
+	for <amd-gfx@archiver.kernel.org>; Tue,  8 Dec 2026 16:12:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b/fxfskb
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=CipFnvRf
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7538310FB86;
-	Tue,  8 Dec 2026 15:30:27 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id AE32910FB86
- for <amd-gfx@lists.freedesktop.org>; Tue,  8 Dec 2026 15:30:21 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 76EBD4005D;
- Tue,  8 Dec 2026 15:30:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EF711F0092B;
- Tue,  8 Dec 2026 15:30:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796743821;
- bh=zRnT3FteNl4poU3CqnbmdWExtRfCzDTFsxA9idlcqqs=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=b/fxfskbn3alJ2tW6nvWjhWa9Y3fsaZ4RNswu2I9fejDraQtm9QyqBwQ96pBf+6fQ
- CoPQ4Cx+/In4FiQP9/rh1o+WYX0+5CbM6HhUi85ss9mMuOFABam7x09OaXmP438A37
- Ycdylaw9RynwYD/Wcajs+CsG0c7LIrxnXzC2zH5cGv2+3cUc9oY3W/ZmJse3SoMKw8
- +TTR2VxF1H8s8OdVNMQ7H+toGRC/6bhSpiZn11Ix3F+ssN+skl+LrbrFL/f4KlNTTw
- ykfEOvTqPdq6I0lAjFVDE7PBzphvQoSFNhKkI6A7a5F1GZ+8JS5X/a8S9kviWaiWiJ
- A0P69Qzhv1cvQ==
-Message-ID: <sashiko-outbox-256903@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 7/7] drm/amdgpu: Add driver managed buffer copy
-To: "Tvrtko Ursulin" <tvrtko.ursulin@igalia.com>, amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261208150920.40443-8-tvrtko.ursulin@igalia.com>
-References: <20261208150920.40443-1-tvrtko.ursulin@igalia.com>
- <20261208150920.40443-8-tvrtko.ursulin@igalia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5E6F310FC96;
+	Tue,  8 Dec 2026 16:11:56 +0000 (UTC)
+Received: from SN4PR2101CU001.outbound.protection.outlook.com
+ (mail-southcentralusazon11012057.outbound.protection.outlook.com
+ [40.93.195.57])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0530F10FC99
+ for <amd-gfx@lists.freedesktop.org>; Tue,  8 Dec 2026 16:11:50 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=aKhQrarTs9a0UnRPso4KwwP6w6ssXRSjyUt3oap8J9T6NtbVze6htfAfButnP/iFa1tQG+bWGC/0WWSNEGQoV1NCw86zffDk9CTC6bdvvyhgD85gVEVKMYYfyv4AZ9SO3CMjAVgUNnm690BXYLxWBZ0NszgpQk0hP7semJghT/kd+kKr6Z+ouefr7Viffy8KLwYVwMUEXh6gF9RbkllLYadcqOLhw5uIyELfzwX3HcG4xxypesRAEr3ReQ+UBDGM3xoHkbu9LQYg1H2ZmzrWkBzd5C/aLhycgsVOIwgrF6pdpnZrnz3D+aWU0hxYuGm67tis9XcP70EChMcaGBFTUw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ilSfXgtTp5l7ANVTLJxOYELEPCvlTfhR6IG6VnQKg9k=;
+ b=fHGf9SzMo4nwIWvP2AxDDmijPW1LYdohpo75cyYg+ey35Yu9yLqYkBmWZhOgxJDzNJuZOAQzKrvFwAi5GcD2CV9DzqL1od6t/gDSsA5A3w03KBPG2DAzFe35z9i6JC1FQdN2zeJL/ZicGJGW1XlAh+cCQQ6cGik86wg9uEId6UYPvNzsqDuNrYyCeokQKfHwwo2ITtOJgJbyxlF1bxHfM+7sZQogjuUfXwoJgJpFGyBOFvBHQ1iKPAo1Tim+Nv20FJ5C0nxDCFFspn9avsyUL1dmZmxoJy58kYlWZaFiWOLqCQ/xvsG3jCWu6ahjVt4h3E9LcdZCF9TRpFf5cCz73Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ilSfXgtTp5l7ANVTLJxOYELEPCvlTfhR6IG6VnQKg9k=;
+ b=CipFnvRfsefUvYUtDPmh8ET5y2d6VGAUk8jUP3Y0xCEyzQ9H+dzv1xhNqu15JlbIaxCsFwAWAYPS1h/GAHjlvQR6/KGAOVefEJts3jlpV5LV+SdztSzfTLDwFb6sLdVShC9BQWOZAojaNyYqmkFPQSNZM+HJW3/ASeXoltg/oWQ=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from LV8SPRMB0063.namprd12.prod.outlook.com (2603:10b6:408:242::10)
+ by CY8PR12MB7436.namprd12.prod.outlook.com (2603:10b6:930:50::17)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Tue, 8 Dec 2026
+ 16:11:46 +0000
+Received: from LV8SPRMB0063.namprd12.prod.outlook.com
+ ([fe80::6cb:fff:7dc4:2fc0]) by LV8SPRMB0063.namprd12.prod.outlook.com
+ ([fe80::6cb:fff:7dc4:2fc0%4]) with mapi id 15.21.0688.009; Tue, 8 Dec 2026
+ 16:11:46 +0000
+Content-Type: multipart/alternative;
+ boundary="------------0jNqA0ZJ1Y0jMpwUK1gzwbNj"
+Message-ID: <9ccf7a30-d592-427b-ad7c-70ecc8c0e2b4@amd.com>
+Date: Tue, 8 Dec 2026 11:11:45 -0500
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH V3 2/2] drm/amdkfd: Fix overlapping MQD update flags
+To: Jesse Zhang <Jesse.Zhang@amd.com>, amd-gfx@lists.freedesktop.org
+Cc: Alexander.Deucher@amd.com, Benjamin Welton <benjamin.welton@amd.com>,
+ Perry Yuan <perry.yuan@amd.com>
+References: <20261208095725.2654879-1-Jesse.Zhang@amd.com>
+Content-Language: en-US
+From: "Kuehling, Felix" <felix.kuehling@amd.com>
+In-Reply-To: <20261208095725.2654879-1-Jesse.Zhang@amd.com>
+X-ClientProxiedBy: YT4P288CA0024.CANP288.PROD.OUTLOOK.COM
+ (2603:10b6:b01:d4::25) To LV8SPRMB0063.namprd12.prod.outlook.com
+ (2603:10b6:408:242::10)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 15:30:20 +0000
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LV8SPRMB0063:EE_|CY8PR12MB7436:EE_
+X-MS-Office365-Filtering-Correlation-Id: 4cf7546e-7bda-4cf5-f56d-08df5545f518
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|23010399003|1800799024|376014|366016|261021121427099003|261021123027099003|261022105027099003|261022075727099003|261026140227099003|261009223027099003|261028144727099003|261102123227099003|11063799006|56012099006|10067099003|22082099003|18002099003|8096899003;
+X-Microsoft-Antispam-Message-Info: ZYfNyjEgOTHbt+OoQcspsccV9X8wwO099pa6nhTkscqwryBd8yBjNpxtxqeymTYu+AcslcM6dT031gpSWjnCxYmzG8nLMeDpe/9JuyDmTcrkdlaIP0X2vHm1B8yrO65DbYspLzlwqCoXM9bG9lu8201enCssDVvjZ8SEE72hQdexeUoiB6g8kpDRX1VEfHQLdlBL58MWjQCAa/WR08K8GTbU1Ea+aCAxuRfhMcl2EoXwXtsjzneBtCnDs1C1Dcj0fw6NXC63MkPdiaI0G23Vc+NFJreRqNHOjLx+7NmHNYNcSpQULO56b2lkweg3qP22wU3Ugxm38F0sTQ8c0CRlXoFjXFaS0JAmkWzzqG9DjAkTkq1pJmHQ9J6uIJWwuXLBp3pC8q9HpH87M6CF/KLWatlKTWk+syNi167G3OigShLz+8fyfrMutfN2VS24XNnUU7BMSsKXfgsSdphW2idsJxQw2OmmwNUXRtnucYfTtASvMDkp26vUAjHcDG+oQVsW7AY8QvNvp6F3sWBTNTXNN/8EGaYmvb5FZclXk2ZhLdpGAx0zqSz+qCTky5XIL09NjH2khOFCGp2UPc68X2sy5UpCn2aTjxHngWioFe9nXmEuvVk0ldIE5bdKq2sZw1M5zrjPxXeMEr3DG51XQCdwt7sMHfOLQjl2Xtq9CCjmAak=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:LV8SPRMB0063.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(23010399003)(1800799024)(376014)(366016)(261021121427099003)(261021123027099003)(261022105027099003)(261022075727099003)(261026140227099003)(261009223027099003)(261028144727099003)(261102123227099003)(11063799006)(56012099006)(10067099003)(22082099003)(18002099003)(8096899003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?VllKeFdtSFpLTGwxNHJuV08wQWk4M29hZHhyVWM2UElUc2J4QXVQV0J0VnN4?=
+ =?utf-8?B?TG5EU3lGcnJHazg1VS9MRGJoK0cvYTNqL3UxM1ZsSTFMQnRyYVVRVW5IS3Zt?=
+ =?utf-8?B?VXdzYlpUK1NyNlEvWXBBb1pCcDVIdGJiTCt3UE4yYkh0RFFoYS9EeTdGS0dD?=
+ =?utf-8?B?Tndrbno2TmZFd1lrNnJCMGpLRTlYZzREOWwyd2VPcXl4N1V5aVhhbVFyOS9y?=
+ =?utf-8?B?N0NnaVEyNVBnL1lCb2IzUWpDVzJsdlo3ZW1hcjg1QUZweFdsaGFWSzdWaEdF?=
+ =?utf-8?B?cEdWT0lRRGthUC9EcnBxZ0NGUkd6bHBOeE9oY3pldUtzamlkQ0ttYmcxVCt5?=
+ =?utf-8?B?dUNtY0hrSjZEa2sxOHpQMTlCem81RVpnSnMrRW45R0RMVHVPcHp0Q0N2c2Z2?=
+ =?utf-8?B?SXpUbGcyRkdrZVQySS8vckRsUE01MnpJRDhONWU3NzNoQ3M4Rk9aNVovbUN2?=
+ =?utf-8?B?WW5uVG9mVmFTS1lGeW9CdjJDTTlEREVOSmxpeDJrc0tpa2VsTDBIdDBDd0lr?=
+ =?utf-8?B?TFQrU2RhOTh2VG8rNFoxTm5IM2ZOcGhrNkNQTmdZWk9HTWJxc2d5T0JyQlVm?=
+ =?utf-8?B?ZHgzNGM0VFBIYUNsUkFSTHc5Vm1DL1NUY1oxOGVqWENEWUxJUGtLbGZqdTF5?=
+ =?utf-8?B?NUEwQUsxbjJsWUtlWm5QUDZCWGZ3U09RMTFtdXk4dFJvZDBxZksvV0xVRy9M?=
+ =?utf-8?B?YWNnMzVadzNicTlDMUR6a3gxQ1BRcXJUVUN0K25Gd2NldkFHVHBQTk9iWTJk?=
+ =?utf-8?B?VjRjVENQYmlMVXg1MzY3YUlQbXFNenkra2RXVXZ6NTJuTEFHbFF6Y3QwZ0hM?=
+ =?utf-8?B?YVN5NnRMV0pvckVhSnhPZHZrNmEwTFVlK1U4MFBnRTZLenZMZFlpZUVvcnh6?=
+ =?utf-8?B?MGZ5OVlCNlpHZnJPRGRhVVZUODg2VXQ4R05CZG5mblQ0UU8yaTJnL1VQU0ZG?=
+ =?utf-8?B?MnY2QUxneTcra3Y1dmZOeW9Tb2RoTS9IdzZXYzNGdzVCV0NOM2pvbU5ReU01?=
+ =?utf-8?B?blg5MjU2QUxtTWpGbGJTUXJOenordDd0R3FLbGp6TFgrdmorcVBTVFZDbGJZ?=
+ =?utf-8?B?eFlzejVDQWQ5YjBDT09ITkk3dkZMdnlCcHMwc2toREJMNmMvS2NzcGxtQTRD?=
+ =?utf-8?B?RmRaU0xZSjZjSG9YVEJqdTA1Wmw0THBHTlJ2cVo3ZDhIbnhSMGVMQjVJMldI?=
+ =?utf-8?B?cEpKOVZtcFFRWDk5YVhERzNtWkhiUUtqbmtOMysyMTVudXcrWld0bTk1WUMv?=
+ =?utf-8?B?OWhocE9WQ20wUXRISjlzL3lTVUdUZ3djL2J5TlYrcE1vbU9abkU1TGtTVDZj?=
+ =?utf-8?B?dmdwMDI5eDFiVjh2Qko0RTE2RGkyK2NTa0xCNWlPMmt6YzJncVJad3F6NnJa?=
+ =?utf-8?B?RlFPUGoxUm9yVFBnVTJmNUg2bkRIVGdaMngwTnR0djFvLzFmdnRxTDdCS2hk?=
+ =?utf-8?B?U0lmeU42aEVnUDFGTGt4eVJiSnBuNTFXRjJmUmpsbWg4dDR6K1RvUVMzV3Ex?=
+ =?utf-8?B?R1g0SzY3Q203TFIxa2FlYzA0Y2lHTE9vc2NqcTdxaVJRVTVNUjArZWg0ZFJo?=
+ =?utf-8?B?eUdBbUdVSmpSZllNdkdWMmJ0Y252QTI1cTF5aDNXVEhEOEZxamdkSWlxdkl3?=
+ =?utf-8?B?VkR5a3dqQmMyL2lCa0VMR2FWV24wOWxBTlNtWUdZYm1YTDNiYnJTVG1HZXNE?=
+ =?utf-8?B?c2JkNTBiWEpaMFJtbVBrVk83c0Ftc1VsOEwwVnM3LzlKeHZBcmQ1dWNsVHlr?=
+ =?utf-8?B?VTIyOXEvWXoyK2xRL1J6blgrSm9aRWdpamt0VG84N013TzdzcWhscDNFdEdF?=
+ =?utf-8?B?UFZvaUdURjhhTUN2R2NhWTlMOVhzWVEyOVhMODhYNnpSNEtwMXVueWZXNVA2?=
+ =?utf-8?B?M1NFdDBwN0VyNzhVM0RoSis0T3J1UTdLcjQwdjJkTDkzMTIvL1dyWXNNc041?=
+ =?utf-8?B?YXZCUjh3NS81S0pYYnVueTluL2w4ZWhmWi9DSGJ6czY5aGdESVhoQ0U4SE1T?=
+ =?utf-8?B?cEpCMHgxdWppd3N5cFZNMkhaOG9WcTJuWkhNVTErenowa05McUdZUVpWVjVt?=
+ =?utf-8?B?MytITjg0YlUvdmxwU21ucnUzelVKSVNaSE1ad0xjelo2UGJNMlBhRmlCUmIw?=
+ =?utf-8?B?OEhCeVBPRVFkNUpXTkk5M1ZsM2lJSytjeGUwaG5TQXV1WTBGNHBuMXBYNjlH?=
+ =?utf-8?B?ZThzWUxqZUw5MWpWRFlZQVRoSGFyeWpSaEFSREdjaUNYOXJsSFcvRDFsSm9T?=
+ =?utf-8?B?Nlh5V2V3MGtuSzFYTGV0UHpIdzJBeXB0ZmFNaHpJWGVQYXJqUThVckloTlNW?=
+ =?utf-8?Q?N097WtfM6zJJBbZ8+0?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4cf7546e-7bda-4cf5-f56d-08df5545f518
+X-MS-Exchange-CrossTenant-AuthSource: LV8SPRMB0063.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 16:11:46.5251 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: vyq7KPHuNGXxy0wOh8T1t3b38RKQfsBzqI2JEkfAyQtGnncTipd3hOFBXRsyybNfnvAKFsvds/G63povGNR74A==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR12MB7436
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -48,342 +128,221 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	HTML_MESSAGE,INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 12 potential
-issues to consider:
-- [Critical] drm/amdgpu: missing BO validation in
-  amdgpu_gem_copy_buffer_ioctl()
-- [Critical] drm/amdgpu: unvalidated userptr DMA UAF in
-  amdgpu_gem_copy_buffer_ioctl()
-- [Critical] drm/amdgpu: divide-by-zero and unplug race in
-  amdgpu_gem_copy_buffer_ioctl()
-- [Critical] drm/amdgpu: missing src_bo resv sync in
-  amdgpu_gem_copy_buffer_ioctl()
-- [Critical] drm/amdgpu: OOB dma_address read in amdgpu_ttm_map_buffer()
-  on TMZ GART BO
-- [Critical] drm/amdgpu: OOB VRAM access in amdgpu_ttm_map_buffer() on
-  large-page kernels
-- [High] drm/amdgpu: BOOKKEEP fence usage breaks sync in
-  amdgpu_gem_copy_buffer_ioctl()
-- [High] drm/amdgpu: fence leak and UAF on error in
-  amdgpu_gem_copy_buffer_ioctl()
-- [High] drm/amdgpu: omit DRM_EXEC_IGNORE_DUPLICATES in
-  amdgpu_gem_copy_buffer_ioctl()
-- [High] drm/amdgpu: slab OOB read in amdgpu_res_first() on zero
-  copy_size
-- [Medium] drm/amdgpu: unprivileged kernel move_entities abuse in
-  copy_buffer ioctl
-- [Medium] drm/amdgpu: missing dst_bo TMZ check in
-  amdgpu_gem_copy_buffer_ioctl()
---
+--------------0jNqA0ZJ1Y0jMpwUK1gzwbNj
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-commit 1db077a5aeb6ff0ce31b9b805dc170fe8821fb59
-Author: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
 
-drm/amdgpu: Add driver managed buffer copy
+On 2026-12-08 04:56, Jesse Zhang wrote:
+> The perfcount flags have values 5 and 6. On GFX11 they overlap the
+> debug workaround bits, so toggling profiling overwrites the queue's
+> CU mask. Give each flag its own bit.
+>
+> On GFX9.4.2 and later GFX9 devices, update_mqd() treats a missing
+> GWS bit as an unbind. With distinct perfcount bits, profiling would
+> clear FORCE_SIMD_DIST on a GWS queue. Use explicit GWS enable and
+> disable flags so only a bind or unbind changes FORCE_SIMD_DIST.
+>
+> v2: Use BIT macros for the mqd_update_flag. (Felix)
+> v3: Add a GWS disable flag to preserve FORCE_SIMD_DIST during profiling.
+>
+> Fixes: e3de58f8fd5b ("drm/amdkfd: update SIMD distribution algo for GFXIP 9.4.2 onwards")
+> Fixes: a789761de305 ("amd/amdkfd: Add kfd_ioctl_profiler to contain profiler kernel driver changes")
 
-This commit adds the DRM_IOCTL_AMDGPU_GEM_COPY_BUFFER ioctl to copy content
-between two GEM buffer objects using the kernel's TTM SDMA copy path,
-exporting amdgpu_ttm_copy_mem_to_mem() for use by
-amdgpu_gem_copy_buffer_ioctl().
+This patch also added come code like this in a few places:
 
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c b/drivers/gpu/drm/am=
-d/amdgpu/amdgpu_drv.c
-> index 467e3a005c75b..6ad61ce2dc6c1 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
-> @@ -3207,6 +3207,7 @@ const struct drm_ioctl_desc amdgpu_ioctls_kms[] =3D=
- {
->  	DRM_IOCTL_DEF_DRV(AMDGPU_PROC_OPTIONS, amdgpu_proc_options_ioctl, DRM_A=
-UTH|DRM_RENDER_ALLOW),
->  	DRM_IOCTL_DEF_DRV(AMDGPU_UALINK_HANDLE, amdgpu_gem_ualink_handle_ioctl,=
- DRM_AUTH|DRM_RENDER_ALLOW),
->  	DRM_IOCTL_DEF_DRV(AMDGPU_GEM_LIST_CONTEXTS, amdgpu_gem_list_contexts_io=
-ctl, DRM_AUTH|DRM_RENDER_ALLOW),
-> +	DRM_IOCTL_DEF_DRV(AMDGPU_GEM_COPY_BUFFER, amdgpu_gem_copy_buffer_ioctl,=
- DRM_AUTH|DRM_RENDER_ALLOW),
->  };
++               if (minfo->update_flag == UPDATE_FLAG_PERFCOUNT_ENABLE)
++                       m->compute_perfcount_enable = 1;
 
-[Severity: Medium]
-Can an unprivileged render-node client starve kernel TTM migrations and
-other clients' SDMA work by flooding this ioctl?
+This should be changed to use (minfo->update_flag & 
+UPDATE_FLAG_PERFCOUNT_ENABLE).
 
-amdgpu_gem_copy_buffer_ioctl() dispatches arbitrary user-sized copies
-directly onto adev->mman.move_entities[], which are initialized at
-DRM_SCHED_PRIORITY_KERNEL and limited to a single entity on SDMA 7.0.x.
-Because amdgpu_ttm_copy_mem_to_mem() holds entity->lock across the entire
-chunk loop (splitting GART-windowed transfers into 4 MiB chunks), large
-unthrottled copies contend on entity->lock and preempt kernel evictions
-and normal-priority SDMA queues.  Should this use separate normal-priority
-entities or restrict access?
+> Cc: Felix Kuehling<felix.kuehling@amd.com>
+> Cc: Benjamin Welton<benjamin.welton@amd.com>
+> Cc: Perry Yuan<perry.yuan@amd.com>
+> Signed-off-by: Jesse Zhang<Jesse.Zhang@amd.com>
+> ---
+>   drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v9.c       |  4 ++--
+>   drivers/gpu/drm/amd/amdkfd/kfd_priv.h                 | 11 ++++++-----
+>   .../gpu/drm/amd/amdkfd/kfd_process_queue_manager.c    |  2 +-
+>   3 files changed, 9 insertions(+), 8 deletions(-)
+>
+> diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v9.c b/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v9.c
+> index e18c86c87d1c..22bc7dfcfec4 100644
+> --- a/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v9.c
+> +++ b/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v9.c
+> @@ -336,10 +336,10 @@ static void update_mqd(struct mqd_manager *mm, void *mqd,
+>   	set_priority(m, q);
+>   
+>   	if (minfo && KFD_GC_VERSION(mm->dev) >= IP_VERSION(9, 4, 2)) {
+> -		if (minfo->update_flag & UPDATE_FLAG_IS_GWS)
+> +		if (minfo->update_flag & UPDATE_FLAG_GWS_ENABLE)
+>   			m->compute_resource_limits |=
+>   				COMPUTE_RESOURCE_LIMITS__FORCE_SIMD_DIST_MASK;
+> -		else
+> +		else if (minfo->update_flag & UPDATE_FLAG_GWS_DISABLE)
+>   			m->compute_resource_limits &=
+>   				~COMPUTE_RESOURCE_LIMITS__FORCE_SIMD_DIST_MASK;
+>   	}
+> diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_priv.h b/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
+> index 291d7b89ca8e..c7bc4e4754fa 100644
+> --- a/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
+> +++ b/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
+> @@ -566,11 +566,12 @@ struct queue_properties {
+>   			    !(q).is_suspended)
+>   
+>   enum mqd_update_flag {
+> -	UPDATE_FLAG_DBG_WA_ENABLE = 1,
+> -	UPDATE_FLAG_DBG_WA_DISABLE = 2,
+> -	UPDATE_FLAG_IS_GWS = 4, /* quirk for gfx9 IP */
+> -	UPDATE_FLAG_PERFCOUNT_ENABLE = 5,
+> -	UPDATE_FLAG_PERFCOUNT_DISABLE = 6,
+> +	UPDATE_FLAG_DBG_WA_ENABLE = BIT(0),
+> +	UPDATE_FLAG_DBG_WA_DISABLE = BIT(1),
+> +	UPDATE_FLAG_GWS_ENABLE = BIT(2), /* quirk for gfx9 IP */
+> +	UPDATE_FLAG_PERFCOUNT_ENABLE = BIT(3),
+> +	UPDATE_FLAG_PERFCOUNT_DISABLE = BIT(4),
+> +	UPDATE_FLAG_GWS_DISABLE = BIT(5),
 
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c b/drivers/gpu/drm/am=
-d/amdgpu/amdgpu_gem.c
-> index deaffdf66e5a9..9ae3f2050c6e0 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c
+You can reorder these so GWS_DISABLE is next to GWS_ENABLE.
 
-[ ... ]
+Regards,
+   Felix
 
-> +	if (check_add_overflow(args->src_offset, args->copy_size, &end) ||
-> +	    end > amdgpu_bo_size(src_bo)) {
-> +		r =3D -E2BIG;
-> +		goto err_sizes;
-> +	}
-> +
-> +	if (check_add_overflow(args->dst_offset, args->copy_size, &end) ||
-> +	    end > amdgpu_bo_size(dst_bo)) {
-> +		r =3D -E2BIG;
-> +		goto err_sizes;
-> +	}
 
-[Severity: High]
-What happens if userspace passes args->copy_size =3D=3D 0 with src_offset or
-dst_offset equal to amdgpu_bo_size()?
+>   };
+>   
+>   struct mqd_update_info {
+> diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c b/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c
+> index 6a9d7d31c8d4..53d7b7181d35 100644
+> --- a/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c
+> +++ b/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c
+> @@ -161,7 +161,7 @@ int pqm_set_gws(struct process_queue_manager *pqm, unsigned int qid,
+>   	}
+>   
+>   	pdd->qpd.num_gws = gws ? dev->adev->gds.gws_size : 0;
+> -	minfo.update_flag = gws ? UPDATE_FLAG_IS_GWS : 0;
+> +	minfo.update_flag = gws ? UPDATE_FLAG_GWS_ENABLE : UPDATE_FLAG_GWS_DISABLE;
+>   
+>   	return pqn->q->device->dqm->ops.update_queue(pqn->q->device->dqm,
+>   							pqn->q, &minfo);
+--------------0jNqA0ZJ1Y0jMpwUK1gzwbNj
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-That passes the bounds check and calls amdgpu_res_first(res, res->size, 0,
-&cur).  For a TTM_PL_TT resource, amdgpu_gtt_mgr_new() allocates only a
-single mm_nodes[0] element, so the loop in amdgpu_res_first() advances
-node past the end of mm_nodes[]:
+<!DOCTYPE html><html><head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  </head>
+  <body>
+    <p><br>
+    </p>
+    <div class="moz-cite-prefix">On 2026-12-08 04:56, Jesse Zhang wrote:<br>
+    </div>
+    <blockquote type="cite" cite="mid:20261208095725.2654879-1-Jesse.Zhang@amd.com">
+      <pre wrap="" class="moz-quote-pre">The perfcount flags have values 5 and 6. On GFX11 they overlap the
+debug workaround bits, so toggling profiling overwrites the queue's
+CU mask. Give each flag its own bit.
 
-drivers/gpu/drm/amd/amdgpu/amdgpu_res_cursor.h:amdgpu_res_first() {
-    ...
-		node =3D to_ttm_range_mgr_node(res)->mm_nodes;
-		while (start >=3D node->size << PAGE_SHIFT)
-			start -=3D node++->size << PAGE_SHIFT;
+On GFX9.4.2 and later GFX9 devices, update_mqd() treats a missing
+GWS bit as an unbind. With distinct perfcount bits, profiling would
+clear FORCE_SIMD_DIST on a GWS queue. Use explicit GWS enable and
+disable flags so only a bind or unbind changes FORCE_SIMD_DIST.
 
-		cur->start =3D (node->start << PAGE_SHIFT) + start;
-		cur->size =3D min((node->size << PAGE_SHIFT) - start, size);
-    ...
-}
+v2: Use BIT macros for the mqd_update_flag. (Felix)
+v3: Add a GWS disable flag to preserve FORCE_SIMD_DIST during profiling.
 
-This causes a slab out-of-bounds read and can loop across adjacent zeroed
-slab memory or trigger a KASAN crash.  Even when offset is less than the
-BO size, copy_size =3D=3D 0 skips the copy loop and fails with -ENXIO becau=
-se
-fence remains NULL.  Rejecting args->copy_size =3D=3D 0 up front avoids bot=
-h.
+Fixes: e3de58f8fd5b (&quot;drm/amdkfd: update SIMD distribution algo for GFXIP 9.4.2 onwards&quot;)
+Fixes: a789761de305 (&quot;amd/amdkfd: Add kfd_ioctl_profiler to contain profiler kernel driver changes&quot;)</pre>
+    </blockquote>
+    <p>This patch also added come code like this in a few places:</p>
+    <pre>+               if (minfo-&gt;update_flag == UPDATE_FLAG_PERFCOUNT_ENABLE)
++                       m-&gt;compute_perfcount_enable = 1;
+</pre>
+    <p>This should be changed to use (minfo-&gt;update_flag &amp;
+      UPDATE_FLAG_PERFCOUNT_ENABLE).</p>
+    <blockquote type="cite" cite="mid:20261208095725.2654879-1-Jesse.Zhang@amd.com">
+      <pre wrap="" class="moz-quote-pre">
+Cc: Felix Kuehling <a class="moz-txt-link-rfc2396E" href="mailto:felix.kuehling@amd.com">&lt;felix.kuehling@amd.com&gt;</a>
+Cc: Benjamin Welton <a class="moz-txt-link-rfc2396E" href="mailto:benjamin.welton@amd.com">&lt;benjamin.welton@amd.com&gt;</a>
+Cc: Perry Yuan <a class="moz-txt-link-rfc2396E" href="mailto:perry.yuan@amd.com">&lt;perry.yuan@amd.com&gt;</a>
+Signed-off-by: Jesse Zhang <a class="moz-txt-link-rfc2396E" href="mailto:Jesse.Zhang@amd.com">&lt;Jesse.Zhang@amd.com&gt;</a>
+---
+ drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v9.c       |  4 ++--
+ drivers/gpu/drm/amd/amdkfd/kfd_priv.h                 | 11 ++++++-----
+ .../gpu/drm/amd/amdkfd/kfd_process_queue_manager.c    |  2 +-
+ 3 files changed, 9 insertions(+), 8 deletions(-)
 
-> +	drm_exec_init(&exec, DRM_EXEC_INTERRUPTIBLE_WAIT, 0);
-> +
-> +	drm_exec_until_all_locked(&exec) {
-> +		r =3D drm_exec_prepare_obj(&exec, &src_bo->tbo.base, 1);
-> +		drm_exec_retry_on_contention(&exec);
-> +		if (r)
-> +			goto err_unlock;
-> +
-> +		r =3D drm_exec_prepare_obj(&exec, &dst_bo->tbo.base, 1);
-> +		drm_exec_retry_on_contention(&exec);
-> +		if (r)
-> +			goto err_unlock;
-> +	}
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v9.c b/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v9.c
+index e18c86c87d1c..22bc7dfcfec4 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v9.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v9.c
+@@ -336,10 +336,10 @@ static void update_mqd(struct mqd_manager *mm, void *mqd,
+ 	set_priority(m, q);
+ 
+ 	if (minfo &amp;&amp; KFD_GC_VERSION(mm-&gt;dev) &gt;= IP_VERSION(9, 4, 2)) {
+-		if (minfo-&gt;update_flag &amp; UPDATE_FLAG_IS_GWS)
++		if (minfo-&gt;update_flag &amp; UPDATE_FLAG_GWS_ENABLE)
+ 			m-&gt;compute_resource_limits |=
+ 				COMPUTE_RESOURCE_LIMITS__FORCE_SIMD_DIST_MASK;
+-		else
++		else if (minfo-&gt;update_flag &amp; UPDATE_FLAG_GWS_DISABLE)
+ 			m-&gt;compute_resource_limits &amp;=
+ 				~COMPUTE_RESOURCE_LIMITS__FORCE_SIMD_DIST_MASK;
+ 	}
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_priv.h b/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
+index 291d7b89ca8e..c7bc4e4754fa 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
+@@ -566,11 +566,12 @@ struct queue_properties {
+ 			    !(q).is_suspended)
+ 
+ enum mqd_update_flag {
+-	UPDATE_FLAG_DBG_WA_ENABLE = 1,
+-	UPDATE_FLAG_DBG_WA_DISABLE = 2,
+-	UPDATE_FLAG_IS_GWS = 4, /* quirk for gfx9 IP */
+-	UPDATE_FLAG_PERFCOUNT_ENABLE = 5,
+-	UPDATE_FLAG_PERFCOUNT_DISABLE = 6,
++	UPDATE_FLAG_DBG_WA_ENABLE = BIT(0),
++	UPDATE_FLAG_DBG_WA_DISABLE = BIT(1),
++	UPDATE_FLAG_GWS_ENABLE = BIT(2), /* quirk for gfx9 IP */
++	UPDATE_FLAG_PERFCOUNT_ENABLE = BIT(3),
++	UPDATE_FLAG_PERFCOUNT_DISABLE = BIT(4),
++	UPDATE_FLAG_GWS_DISABLE = BIT(5),</pre>
+    </blockquote>
+    <p>You can reorder these so GWS_DISABLE is next to GWS_ENABLE.</p>
+    <p>Regards,<br>
+      &nbsp; Felix</p>
+    <p><br>
+    </p>
+    <blockquote type="cite" cite="mid:20261208095725.2654879-1-Jesse.Zhang@amd.com">
+      <pre wrap="" class="moz-quote-pre"> };
+ 
+ struct mqd_update_info {
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c b/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c
+index 6a9d7d31c8d4..53d7b7181d35 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c
+@@ -161,7 +161,7 @@ int pqm_set_gws(struct process_queue_manager *pqm, unsigned int qid,
+ 	}
+ 
+ 	pdd-&gt;qpd.num_gws = gws ? dev-&gt;adev-&gt;gds.gws_size : 0;
+-	minfo.update_flag = gws ? UPDATE_FLAG_IS_GWS : 0;
++	minfo.update_flag = gws ? UPDATE_FLAG_GWS_ENABLE : UPDATE_FLAG_GWS_DISABLE;
+ 
+ 	return pqn-&gt;q-&gt;device-&gt;dqm-&gt;ops.update_queue(pqn-&gt;q-&gt;device-&gt;dqm,
+ 							pqn-&gt;q, &amp;minfo);
+</pre>
+    </blockquote>
+  </body>
+</html>
 
-[Severity: High]
-Will the second drm_exec_prepare_obj() fail with -EALREADY when src_bo and
-dst_bo share a dma_resv?
-
-Every AMDGPU_GEM_CREATE_VM_ALWAYS_VALID BO in a VM shares
-vm->root.bo->tbo.base.resv, and the same happens when src_handle equals
-dst_handle.  Without DRM_EXEC_IGNORE_DUPLICATES, drm_exec_lock_obj()
-propagates -EALREADY and breaks copying between per-VM always-valid BOs.
-Note that if intra-BO copies are allowed after adding
-DRM_EXEC_IGNORE_DUPLICATES, overlapping byte ranges should also be
-rejected since SDMA performs forward linear copies without memmove
-semantics.
-
-> +	src_mem.bo =3D &src_bo->tbo;
-> +	src_mem.mem =3D src_bo->tbo.resource;
-> +	src_mem.offset =3D args->src_offset;
-> +	dst_mem.bo =3D &dst_bo->tbo;
-> +	dst_mem.mem =3D dst_bo->tbo.resource;
-> +	dst_mem.offset =3D args->dst_offset;
-
-[Severity: Critical]
-Is tbo.resource guaranteed to be non-NULL and resident in TTM_PL_VRAM or
-TTM_PL_TT here?
-
-Evicted AMDGPU_GEM_CREATE_DISCARDABLE BOs and invalidated dma-buf imports
-pass through ttm_bo_pipeline_gutting(), which leaves bo->tbo.resource as
-NULL; amdgpu_ttm_copy_mem_to_mem() still enters its loop and
-amdgpu_ttm_map_buffer() immediately dereferences mem->mem_type, causing a
-NULL pointer dereference.
-
-For a BO in TTM_PL_SYSTEM (such as an AMDGPU_GEM_DOMAIN_CPU allocation) or
-special domains like GDS, GWS, OA, or doorbell, amdgpu_ttm_domain_start()
-returns 0, so SDMA in VMID 0 reads or writes raw GPU MC address 0 + offset
-(or physical VRAM from offset 0 via amdgpu_gart_map_vram_range() when
-src_bo is TMZ-encrypted).  Preemptible imported dma-buf BOs in
-AMDGPU_PL_PREEMPT also hit WARN_ON(mem->mem_type =3D=3D AMDGPU_PL_PREEMPT) =
-in
-amdgpu_ttm_map_buffer().  Both BOs should be restricted to supported
-domains and validated into VRAM or GTT before copying.
-
-[Severity: Critical]
-Can this perform GPU DMA use-after-free or overwrite read-only file
-mappings when src_bo or dst_bo is a userptr BO?
-
-Unlike amdgpu_gem_mmap_ioctl() and amdgpu_gem_prime_export(), this ioctl
-does not reject userptr BOs, nor does it validate HMM pages under
-adev->notifier_lock or attach the copy fence to bo->parent->tbo.base.resv.
-When userspace unmaps the backing VMA, amdgpu_hmm_invalidate_gfx() waits
-only on bo->parent->tbo.base.resv and leaves the BO in TTM_PL_TT with
-stale bo->tbo.ttm->dma_address[] entries, so amdgpu_ttm_map_buffer() maps
-freed or reallocated host pages into GART for SDMA DMA.
-
-In addition, dst_bo is never checked with amdgpu_ttm_tt_is_readonly(), so
-SDMA maps it writable and can overwrite PROT_READ|MAP_SHARED file pages
-wrapped with AMDGPU_GEM_USERPTR_READONLY.
-
-> +	e =3D atomic_inc_return(&adev->mman.next_move_entity) %
-> +			      adev->mman.num_move_entities;
-
-[Severity: Critical]
-Can this divide by zero or race with PCI hot-unplug teardown of
-adev->mman.move_entities[]?
-
-On APP APUs (adev->gmc.is_app_apu) or whenever buffer functions are
-disabled, amdgpu_ttm_enable_buffer_funcs() leaves
-adev->mman.num_move_entities at 0, so the modulo hits a divide-by-zero
-oops before amdgpu_ttm_copy_mem_to_mem() checks buffer_funcs_enabled.
-
-Because drm_ioctl() only checks drm_dev_is_unplugged() without holding the
-SRCU read lock, a concurrent hot-unplug can also tear down move_entities[]
-while this ioctl is running:
-
-CPU0                              CPU1
-amdgpu_gem_copy_buffer_ioctl()
-  ...
-                                  amdgpu_pci_remove()
-                                    drm_dev_unplug()
-                                    ...
-                                    amdgpu_ttm_disable_buffer_funcs()
-                                      amdgpu_ttm_buffer_entity_fini(...)
-  amdgpu_ttm_copy_mem_to_mem(...)
-    <-- use-after-free
-                                      adev->mman.num_move_entities =3D 0;
-
-Guarding the hardware access with drm_dev_enter()/drm_dev_exit() and
-checking adev->mman.buffer_funcs_enabled and num_move_entities > 0 before
-the modulo would prevent both.
-
-> +	r =3D amdgpu_ttm_copy_mem_to_mem(adev, &adev->mman.move_entities[e],
-> +				       &src_mem, &dst_mem,
-> +				       args->copy_size,
-> +				       amdgpu_bo_encrypted(src_bo),
-> +				       dst_bo->tbo.base.resv, &fence);
-
-[Severity: Critical]
-Why is only dst_bo->tbo.base.resv passed to amdgpu_ttm_copy_mem_to_mem(),
-ignoring fences on src_bo->tbo.base.resv?
-
-amdgpu_ttm_prepare_job() adds scheduler dependencies only from that single
-resv.  Newly created VRAM BOs are cleared asynchronously on
-adev->mman.clear_entities with a DMA_RESV_USAGE_KERNEL fence on
-src_bo->tbo.base.resv, so copying from a fresh VRAM BO on move_entities[]
-without syncing to src_bo's reservation can read uncleared VRAM from
-previous processes (as well as race with pending writes or TTM moves on
-src_bo).
-
-[Severity: Medium]
-Should this verify that src_bo and dst_bo have matching
-AMDGPU_GEM_CREATE_ENCRYPTED flags?
-
-amdgpu_ttm_copy_mem_to_mem() applies the single tmz boolean to both GART
-window mappings and AMDGPU_COPY_FLAGS_TMZ.  Passing only
-amdgpu_bo_encrypted(src_bo) lets an unencrypted src_bo write unencrypted
-data into an encrypted dst_bo without AMDGPU_PTE_TMZ (or vice versa),
-corrupting the buffer or violating TMZ isolation.
-
-[Severity: Critical]
-Does passing tmz =3D true for a GART-bound TTM_PL_TT BO cause an
-out-of-bounds read past bo->ttm->dma_address[] in amdgpu_ttm_map_buffer()?
-
-When a cached GTT BO is bound into GART (for example via a CS user-fence
-or userq wptr BO), amdgpu_res_first() sets cur->start to
-(node->start << PAGE_SHIFT) + offset, which includes the GART aperture
-page offset node->start.  With tmz =3D true, amdgpu_ttm_map_buffer() skips
-the direct-access path and indexes bo->ttm->dma_address[] with
-mm_cur->start >> PAGE_SHIFT:
-
-drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c:amdgpu_ttm_map_buffer() {
-    ...
-	if (mem->mem_type =3D=3D TTM_PL_TT) {
-		dma_addr_t *dma_addr;
-
-		dma_addr =3D &bo->ttm->dma_address[mm_cur->start >> PAGE_SHIFT];
-		amdgpu_gart_map(adev, 0, num_pages, dma_addr, flags, cpu_addr);
-    ...
-}
-
-Because node->start is not subtracted, amdgpu_gart_map() reads past the
-end of bo->ttm->dma_address[] and programs arbitrary kernel heap values as
-physical DMA addresses into the VMID 0 GART window PTEs.
-
-[Severity: Critical]
-Can an unaligned src_offset or dst_offset with tmz =3D true read or write
-out of bounds in physical VRAM on kernels where PAGE_SIZE > 4 KiB?
-
-On 16 KiB or 64 KiB page kernels, amdgpu_ttm_map_buffer() adds
-offset =3D mm_cur->start & ~PAGE_MASK to the GART window GPU address *addr,
-but the VRAM branch passes unmasked mm_cur->start to
-amdgpu_gart_map_vram_range():
-
-drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c:amdgpu_ttm_map_buffer() {
-    ...
-	} else {
-		u64 pa =3D mm_cur->start + adev->vm_manager.vram_base_offset;
-
-		amdgpu_gart_map_vram_range(adev, pa, 0, num_pages, flags, cpu_addr);
-	}
-    ...
-}
-
-Since amdgpu_gmc_set_pte_pde() only masks the low 12 bits, bits
-[PAGE_SHIFT-1:12] of offset are applied twice, shifting the SDMA access up
-to PAGE_SIZE - 4096 bytes past the end of the VRAM BO into adjacent
-physical VRAM.
-
-> +	if (r) {
-> +		goto err_unlock;
-> +	} else if (!fence) {
-> +		r =3D -ENXIO;
-> +		goto err_unlock;
-> +	}
-
-[Severity: High]
-Does jumping directly to err_unlock on r !=3D 0 leak fence and unlock both
-BOs while partial SDMA jobs are still running?
-
-If amdgpu_ttm_copy_mem_to_mem() fails on a later chunk of a multi-chunk
-copy, it still returns the live fence from already-submitted chunks in *f.
-Skipping dma_fence_wait() (or attaching fence to both dma_resv objects)
-and dma_fence_put(fence) leaks the fence and lets either BO be evicted or
-freed while SDMA is still accessing it, causing a GPU DMA use-after-free.
-See amdgpu_move_blit(), which waits on and puts fence on error.
-
-> +	dma_resv_add_fence(src_bo->tbo.base.resv, fence, DMA_RESV_USAGE_BOOKKEE=
-P);
-> +	dma_resv_add_fence(dst_bo->tbo.base.resv, fence, DMA_RESV_USAGE_BOOKKEE=
-P);
-
-[Severity: High]
-Should the copy fence use DMA_RESV_USAGE_READ on src_bo and
-DMA_RESV_USAGE_WRITE on dst_bo instead of DMA_RESV_USAGE_BOOKKEEP?
-
-Both amdgpu_gem_wait_idle_ioctl() and amdgpu_sync_resv() only wait on
-fences up to DMA_RESV_USAGE_READ, so BOOKKEEP fences are ignored.  As a
-result, DRM_IOCTL_AMDGPU_GEM_WAIT_IDLE can report the buffers idle and
-implicit-sync GPU work or display scanout can race with an in-flight SDMA
-copy.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208150920.4044=
-3-1-tvrtko.ursulin@igalia.com?part=3D7
+--------------0jNqA0ZJ1Y0jMpwUK1gzwbNj--
