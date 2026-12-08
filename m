@@ -2,62 +2,62 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FD9E606A32F
-	for <amd-gfx@archiver.kernel.org>; Tue,  8 Dec 2026 21:29:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97FF0606A31D
+	for <amd-gfx@archiver.kernel.org>; Tue,  8 Dec 2026 21:29:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T9SVnWpk
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BS5rJhZT
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D6FE910FE79;
-	Tue,  8 Dec 2026 21:28:58 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B809F10FE7D
- for <amd-gfx@lists.freedesktop.org>; Tue,  8 Dec 2026 21:28:52 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 376BD10FE6C;
+	Tue,  8 Dec 2026 21:29:02 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8EF6810FE6C
+ for <amd-gfx@lists.freedesktop.org>; Tue,  8 Dec 2026 21:28:55 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id A0B5840BE2;
- Tue,  8 Dec 2026 21:28:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1BCDF1F00A25;
- Tue,  8 Dec 2026 21:28:52 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 142BA62492;
+ Tue,  8 Dec 2026 21:28:55 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BB8E1F00A14;
+ Tue,  8 Dec 2026 21:28:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796765332;
- bh=oSg4F0cl3rTH9D/J2ci3TMuhK5ibowyB08o3v8DDL4A=;
+ s=k20260515; t=1796765334;
+ bh=rrsbTQsiR5rVBMbx0MneY2rLsiQDYHKvUGFNxAOV90I=;
  h=Date:From:To:Cc:In-Reply-To:References:Subject;
- b=T9SVnWpkJp7dRoYO9Ws1HnmiUtBRp8mKd7TYCfv+57bgRBiIUATCPjiZ20eWXqMi8
- ZZaRkRDu7ziDJuGK56GW4Cqz9Me/SrMyWY/1D50OD67of7Jj8AsEfEsN9uGj627tJo
- UBzucdrDDW67s8dCAishTwsZXr6+sqd5VaFQIA24sQQASJi4ESdB+wEXYcTA2iPyVU
- FobSfiVtdrzqPwcxGLl/jtO8bcgQ/T+hR98uLXVQa+FezE9YEtkGwRl01AvgyE1nVl
- KNnKA/2J7BYLOVXNA28bNNugYIwST5ita9nAjasBci4uGGi9PRbHqo+4gIoxDdwWOb
- ZYqMTiSgwFK0Q==
+ b=BS5rJhZTWxDDy59VyFdirW3lscGu6UL3FAyApx9kLA6GXx/bg1fPL85i8FvJlVxIM
+ 0eOY5usAtK9kVswgMW7qgnRiC4IdxTnsmwHiQsYadT3vFeGEB0iEpBnAZ+6TZPVsV1
+ IXvS0WOqhYPaC2GlpFOHOXCW8M35IDuQ9IWoYi+Jkh2vok3ZgfBbG887+CBKRS6p+U
+ 0jp1selWDi8U0+MSRJMY7NMRTRKHEya27jKBPZoNneH/51mgeSuV6UnRRROxbtKFhN
+ IAGXhwKpoEs27rWicW2kn8qYXAsqgR3/Vgfi9lNQzFm+aIYKcOVsnioHL6Lh3d16p7
+ 3OC+ajUfprUrw==
 Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
- by mailfauth.stl.internal (Postfix) with ESMTP id 9D8B1780043;
- Tue,  8 Dec 2026 16:28:51 -0500 (EST)
+ by mailfauth.stl.internal (Postfix) with ESMTP id D6963780043;
+ Tue,  8 Dec 2026 16:28:53 -0500 (EST)
 Received: from stl-imap-13 ([10.204.2.104])
- by stl-compute-04.internal (MEProxy); Tue, 08 Dec 2026 16:28:51 -0500
-X-ME-Sender: <xms:k3YYa_Cl9qTFjObvZCW4T8d30IxgvA18yWByxmIe6MgWS8RGav4Now>
- <xme:k3YYawUb6criFARiJuuMvouRR-5pqNQqpAai787wZXpXVZIS4D2-_7_gkMcvZr1ta
- yzST6LlgWy0S7wcgGWl2z5KLUYAhGsBIbYti3GWPaqnWnnd1QChWKY>
+ by stl-compute-04.internal (MEProxy); Tue, 08 Dec 2026 16:28:53 -0500
+X-ME-Sender: <xms:lXYYa88llSzbq56Hj9Xg1KO5MCmawnOGwOZZYqciU-kqL9JGWX2pNg>
+ <xme:lXYYa_jm2zOQmNn_7WhwmUB3LFCpMSP3ePAc9L5X8AL17e-beWTOcDxXPVdgxDYPT
+ 3iWrrezD0fPOpfW8c_BIj-V9rJSl75_tyojr0MBrh8NGs0UV88dOVs>
 X-ME-Proxy-Cause: dmFkZTGTGvKXT5llskpu9+++uWaRiaHMh0+hzOKgs917Ia7xhr2i0cWJEcZ3ZJr/Bpjh6P
  u9teW/TBwxGGNeixBK4h/zMf+mFHfVqEQa6MW8Vt2yaeD40xjE06QFQULRwKKMB/SAHLw1
  7iM3WL1UPMuMZMfZbDqaE77V9Bpg4RcANN0MYkcBvokMVaacCafAM+mwV37DAg0JuRijsC
  mMMVcxLfc3WXyMWHTS5aFcNu6pdWSWZvewzR54tELNd8g7CrfnO2UkFx8QbKEGgSMnwHHh
- e2A1wcnjbeQFFKldj0/F8j+o/85psKRwObH0PHeAkuHPPAvEN+ZH8evOzv6Jq+8asH4tPF
- kngsPXHSaQ0C1A5HVxhkcM8HpGB0IXsfdjuJ6BVf9KDSOK88WzbNVGM0uzBVISVCcDwPpj
- /GuBmbt8delw4TGcffqrRzwU5MWVQKo4KLuRPKtja5Sge+LhDeUsGUtgeIP1dUVgLqcXuN
- 2MueH8WwMWfk/gwhAx+NeflDHsooeY9FwLBmUo2ePHdv2QHTZdDANvxaSWE3sIuUv4A2mh
- fz8Msmpob7vTNbmkY8yxEASDWsT2EwqMn1PJb872VGNcro1iKyN08EqRj4d6TltHtGFyk9
- i7rDdlkStdlUxlCXxOMSQxWTl+I9m879VBwl2QBF7g5Nle5cq0hw6viNFIbA
-X-ME-Proxy: <xmx:k3YYa4uB5kcoT8A-I0mlW_JYNTmJbS2sXA3qKhBurt9Aw6cUT5yDEw>
- <xmx:k3YYa9I5cdmTYopYBKCtfq26-8Zyqvunl46VURwlw8ZPDXHmFtN1_g>
- <xmx:k3YYa5ngXv6p9S9CqRL4CrQBuIsDmNOVIFOrdPw5jCQUcnZfgSruDQ>
- <xmx:k3YYa8lZDSJY0atMECpBYeUkbYJNk-1gooijzuxwZLuaT2XjO8XOgQ>
- <xmx:k3YYa0pAuehluqst61H6p8wOiTZWo8tmZ8-OrDtOyL5uvRO1FjcDwmJ0>
+ e2A1wcnjbeQFFKldj0/F8j+o/85psKRwObH0PHeAkuHPPAvEN+ZH8evOzv6Jq+8asH4tA6
+ dDqvNOPxk1S4ESH1DMoXcrLUKr2qimr7ZF4ACFlrKfU0Rwg+muh3nVxwX+8PKLEWSaaIJj
+ gPxiHcy4Crk2FaeagQgJGtVsT3j8xH0rvv8e45hPhi0ZI9t0EbDl5dR2pwGn3DtRZ0H3R3
+ 0zke065ehV8z5P9KVrrTvt2u2d4zg/jMlSElU9bEKbOscv1d7+6SuvPZ9zlVH9/ZctMgv5
+ QFc+fZdX/xrtnROCjlZl0zyzqEvln23JquibwGFukIk/tq8VLy+o99CUtLwrrZ8l42nThG
+ 50aaUmnGnTbB+t4G5rQvtQ+xbbmt819mwjaJk3P6Brmx5YZXHPChKL6OlmFg
+X-ME-Proxy: <xmx:lXYYazLUIt353aN5RYmbMDAH6Sz2zz2DTSxDJttz2FGVSuG3BQnzpw>
+ <xmx:lXYYa35OBK5SPGgz3GuFXY-QwBXqwG4S39_JKrwRUCwQq-wvzYCsRw>
+ <xmx:lXYYa0nPR8TlenMUR6k4noaTQtNGv8fllGZOA0J2TuZpGVTrV8BjHQ>
+ <xmx:lXYYa0RuucET64gAkpj3PJFTPl_WRQlsDV11zev58pznkggi98jeIg>
+ <xmx:lXYYa5hNh44gXPhk9-Ul4_3wgvn-5rwj66L-oLxM9iQrRtg9tgRhtX3f>
 Feedback-ID: iccae4b50:Fastmail
 Received: by mailuser.stl.internal (Postfix, from userid 501)
- id 5434EF60088; Tue,  8 Dec 2026 16:28:51 -0500 (EST)
+ id 8F522F60088; Tue,  8 Dec 2026 16:28:53 -0500 (EST)
 X-Mailer: MessagingEngine.com Webmail Interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-ThreadId: A62GmMU3vmcs
-Date: Tue, 08 Dec 2026 16:28:30 -0500
+Date: Tue, 08 Dec 2026 16:28:33 -0500
 From: "Chris Mason" <mason@kernel.org>
 To: brauner@kernel.org, oleg@redhat.com, ast@kernel.org, daniel@iogearbox.net, 
  andrii@kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
@@ -70,10 +70,10 @@ Cc: "Felix Kuehling" <Felix.Kuehling@amd.com>,
  ihor.solodrai@linux.dev, jason.wessel@windriver.com, danielt@kernel.org,
  dianders@chromium.org, kgdb-bugreport@lists.sourceforge.net,
  sched-ext@lists.linux.dev, linux-mm@kvack.org
-Message-Id: <20261208195337.14861-6-mason@kernel.org>
+Message-Id: <20261208195337.14861-7-mason@kernel.org>
 In-Reply-To: <20261208195337.14861-1-mason@kernel.org>
 References: <20261208195337.14861-1-mason@kernel.org>
-Subject: [PATCH bpf-next v4 5/7] kdb: don't read the parent of a reaped task
+Subject: [PATCH bpf-next v4 6/7] bpf: add bpf_task_real_parent()
 Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 X-BeenThere: amd-gfx@lists.freedesktop.org
@@ -93,36 +93,73 @@ X-Spam-Status: No, score=-16.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-kdb's ps and bt commands cause a use-after-free if a CPU is still
-running a task that has been reaped.
+A task's real_parent can be a stale pointer once the task has been
+reaped, or while it is still being forked. BPF programs that follow it
+cause a use-after-free.
 
-A task that nobody waits for reaps itself in exit_notify(), and runs on
-for a while. If its parent exits during that time, the task doesn't get
-a new one. kdb_ps1() then reads the PID of a freed parent.
+Add a kfunc that returns NULL instead, so that programs have a safe way
+to get the parent. Nothing changes for programs that read real_parent
+themselves.
 
-The fix used here is to skip the parent of a task that has been reaped.
-This also adds a missing rcu_dereference().
+The kfunc looks at rcu_users to see if fork has set the parent yet, so
+copy_process() now sets that with a release.
 
-Fixes: 5d5314d6795f ("kdb: core for kgdb back end (1 of 2)")
-Reviewed-by: Rik van Riel <riel@surriel.com>
-Reviewed-by: Douglas Anderson <dianders@chromium.org>
 Signed-off-by: Chris Mason <mason@kernel.org>
 ---
- kernel/debug/kdb/kdb_main.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ kernel/bpf/helpers.c | 18 ++++++++++++++++++
+ kernel/fork.c        |  4 +++-
+ 2 files changed, 21 insertions(+), 1 deletion(-)
 
-diff --git a/kernel/debug/kdb/kdb_main.c b/kernel/debug/kdb/kdb_main.c
-index 40c332d2179d8..9cffe1837dd67 100644
---- a/kernel/debug/kdb/kdb_main.c
-+++ b/kernel/debug/kdb/kdb_main.c
-@@ -2197,7 +2197,8 @@ void kdb_ps1(const struct task_struct *p)
+diff --git a/kernel/bpf/helpers.c b/kernel/bpf/helpers.c
+index 1b88725ee2729..af452e8294938 100644
+--- a/kernel/bpf/helpers.c
++++ b/kernel/bpf/helpers.c
+@@ -3131,6 +3131,23 @@ __bpf_kfunc struct task_struct *bpf_task_from_pid(s32 pid)
+ 	return p;
+ }
  
- 	cpu = kdb_process_cpu(p);
- 	kdb_printf("0x%px %8d %8d  %d %4d   %c  0x%px %c%s\n",
--		   (void *)p, p->pid, p->parent->pid,
-+		   (void *)p, p->pid,
-+		   pid_alive(p) ? rcu_dereference(p->parent)->pid : 0,
- 		   kdb_task_has_cpu(p), kdb_process_cpu(p),
- 		   kdb_task_state_char(p),
- 		   (void *)(&p->thread),
++/**
++ * bpf_task_real_parent - Get the parent of a task. This takes no reference, so
++ * the parent is only valid until the end of the program's RCU read-side critical
++ * section. NULL is returned if the task has been reaped, if fork hasn't set its
++ * parent yet, and for init_task.
++ * @p: The task whose parent is being returned.
++ */
++__bpf_kfunc struct task_struct *bpf_task_real_parent(struct task_struct *p)
++{
++	guard(rcu)();
++	/* copy_process() sets real_parent before rcu_users. */
++	if (!pid_alive(p) || !refcount_read(&p->rcu_users))
++		return NULL;
++	smp_acquire__after_ctrl_dep();
++	return rcu_dereference(p->real_parent);
++}
++
+ /**
+  * bpf_task_from_vpid - Find a struct task_struct from its vpid by looking it up
+  * in the pid namespace of the current task. If a task is returned, it must
+@@ -5455,6 +5472,7 @@ BTF_ID_FLAGS(func, bpf_call_rcu_tasks_trace, KF_IMPLICIT_ARGS)
+ BTF_ID_FLAGS(func, bpf_dynptr_from_file)
+ BTF_ID_FLAGS(func, bpf_dynptr_file_discard, KF_RELEASE)
+ BTF_ID_FLAGS(func, bpf_timer_cancel_async)
++BTF_ID_FLAGS(func, bpf_task_real_parent, KF_RCU | KF_RCU_PROTECTED | KF_RET_NULL)
+ BTF_KFUNCS_END(common_btf_ids)
+ 
+ static const struct btf_kfunc_id_set common_kfunc_set = {
+diff --git a/kernel/fork.c b/kernel/fork.c
+index 23f1022189d67..005ac26662050 100644
+--- a/kernel/fork.c
++++ b/kernel/fork.c
+@@ -2523,8 +2523,10 @@ __latent_entropy struct task_struct *copy_process(
+ 	/*
+ 	 * One for the user space visible state that goes away when reaped.
+ 	 * One for the scheduler.
++	 *
++	 * The release pairs with bpf_task_real_parent().
+ 	 */
+-	refcount_set(&p->rcu_users, 2);
++	refcount_set_release(&p->rcu_users, 2);
+ 
+ 	/*
+ 	 * Copy seccomp details explicitly here, in case they were changed
 
