@@ -2,62 +2,62 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12D5A606A31D
-	for <amd-gfx@archiver.kernel.org>; Tue,  8 Dec 2026 21:28:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6578A606A68E
+	for <amd-gfx@archiver.kernel.org>; Tue,  8 Dec 2026 21:29:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mprVmFPK
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DnDz7ixZ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A8A8310FE88;
-	Tue,  8 Dec 2026 21:28:37 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 44EE510FE6C
- for <amd-gfx@lists.freedesktop.org>; Tue,  8 Dec 2026 21:28:31 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0B97210FE6E;
+	Tue,  8 Dec 2026 21:28:55 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A5D8510FE6E
+ for <amd-gfx@lists.freedesktop.org>; Tue,  8 Dec 2026 21:28:49 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 52E456022B;
- Tue,  8 Dec 2026 21:28:30 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0E561F00936;
- Tue,  8 Dec 2026 21:28:29 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 8E17E41253;
+ Tue,  8 Dec 2026 21:28:49 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFBD01F00A14;
+ Tue,  8 Dec 2026 21:28:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796765310;
- bh=tnIa20wDSuzO5C6ExBReFixA+xnq4C0j6BJvYY3Oflk=;
+ s=k20260515; t=1796765329;
+ bh=4E+yOT7olVtqIgXQDXMtz4rcKzwKUdkYnZ1SvjarslA=;
  h=Date:From:To:Cc:In-Reply-To:References:Subject;
- b=mprVmFPKaFr9oi2awaLkK8+g2JleUV8hMcceeQfg4RJI6ep0qboc01w6spVIIHamY
- j/c2D50OadXnEt9g/u2WmeOcWHU7KJoq9+vUlSsTBpuZtU+Ui5KN64Xv2EuX3DzjfK
- urq7Rnj4gltgKZlZDI6wofG22cvlb4Ou5fG7r4F0ouEiYWVeF6DpTUCU/P0ev1++yM
- shwtuFez4h3kEsotit8N9W4ZkkLrEn5kAQ3ZFwVAkZp5zENBMjFzX4gIDBDpWsrmpv
- mGCR58og14z0kBOeZdIAceWo28Q9+sq/xv2FuKYX8u/hmh1qwExzkzpqhm4mdAkoGT
- 1o6NfCmWEPLDg==
+ b=DnDz7ixZ8vR5aFTD3mNR+pC3vCrVb8lv/U7WnhG9kilLLh9GG3LKHv4Z4Sgo3tdgS
+ AupLWJrr56aYqIMVAUwFjvep28NXHFU8s+j+xjdnWSdZn5E9pvyT8eJ7QrDERRS4eu
+ AJA9eYYgy65MKHiHEZbGsm+J61N/a3aacy93XfGh71S92QjoDy3BpggwjzmMcpq+To
+ 9lVKvyPKXSy16YggQ4hvwJygfKyIIC74dZqj1yIob0yTq7NEiNrHgc7XejnhGLTNir
+ +gtBqli1fR4TrSHJm2alGRyvO/FzWzC9Cnj2VAN+mkGkbv4vf/2aY/GU2NPxi5fwWz
+ NLoBwpOVcKXzQ==
 Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
- by mailfauth.stl.internal (Postfix) with ESMTP id 28E12780043;
- Tue,  8 Dec 2026 16:28:29 -0500 (EST)
+ by mailfauth.stl.internal (Postfix) with ESMTP id 6CEEC780043;
+ Tue,  8 Dec 2026 16:28:48 -0500 (EST)
 Received: from stl-imap-13 ([10.204.2.104])
- by stl-compute-04.internal (MEProxy); Tue, 08 Dec 2026 16:28:29 -0500
-X-ME-Sender: <xms:fHYYa_3UPs08Fbq4W7W-KjbcN3j8lrOu6qAdNVxBxq7h0s_WLEV4Mg>
- <xme:fHYYa47R5nHcqv81k6rbzjqMTZe86mEwLzGm_lY0DOgZCeR9DP4FCHfiRRn7Gb_ax
- wjgTup7ej-PoY-K21rKkYf4NnPqGmtdjXh96CCwQlKS63ofR5Uyelc>
-X-ME-Proxy-Cause: dmFkZTF9VP4PPz/tYZOpnSRrn1RPwwCeklsJ8zUq1c7LxnEiliLM40EPxT4RUXpUaqSGQz
- 4adNt0PFEipy5bTyR5HtzX3xY+SLNIy17pKYedO13tEeDo5nwTyxfS/eDm/8dx74ez6tGq
- 5lHkVKG1r5eS3sEkh3XoVaFjYUNO2bbOytdiYx+/C3+QrF4kk0fLXKfcrPBHjD7KZq4ntW
- HMsPQgrdGcenfoVsh85xXhbHYaUx7XRxbEcM78g2RtoN0F8+t2CTwufKX+FU/TcQNLAmXJ
- lvRNIS8A2DJZ52QWWuT5iFjHEOUuR/QKYJSXIXBeTYG15AqnOou1Ou57uIh6iMNSW0yOll
- RvVNvDHp+fXY86RdtjE6Mepuy8YWqIRXZ7LZ7OHFyG1n5kdUIgRICWHq/J6SvMmhiAe6Yn
- bPaZIbodp1qjB9k+vCule52rcDL0c5AbhSryksgY4T7xdNrb6kqxv/V6ReGPgR5clNyx+y
- c+xAj9CuMUt6sjqsiZB+3nzQfB6AoiQURvVjV75i3+P9HWPBiLnecC4dLGBMHnRU7EvLUh
- TY3YyMaPUueILslUhujWgWJIyLcucfGZU1a0gv7+F7rtuUsiGpM9klfmB5HyHL0Pd+0knO
- Z+clsGPmOD540NGZXrsT/+ZDe2Q6dUZQNgr8bfq8QgdNXM20cs0OcbFXOX7w
-X-ME-Proxy: <xmx:fXYYa2AdcNTlbNGvLzli5_pZDepi2Bo7Qpg0tDHwhgfKrST3z32mVA>
- <xmx:fXYYaxTLE8SEQzkICAVPlD7bWii5Ab5jgcSGtC8tqVYlSwZ-11X6Zw>
- <xmx:fXYYayefFgHJknB5pUcgVReyNSjiJNsXHJJ60z2mgmW2OtP8BOvB0w>
- <xmx:fXYYa8pjMZnqkh0Hpr_aws6gH50ZO0KBinh82I5N_qaB_QYu8jzO0A>
- <xmx:fXYYa6Y7uZ5YFgHFz0ayyj7pIg-sHZXLM0bDHDmn_qbfj1Iogeqe-kwD>
+ by stl-compute-04.internal (MEProxy); Tue, 08 Dec 2026 16:28:48 -0500
+X-ME-Sender: <xms:kHYYa3HkFhTu3G2v-2Dj9hIwHNn06IqOUMzxqU3rjemO9cpSZ0RDmQ>
+ <xme:kHYYa_Kdt5DQ4wsnl8By5L07gVrBNC9tBopF0JTlcVi2ymJ-FIRUIu8e2ATKlEz9D
+ qK_IDmKKeRgHq8FUnVAfcYI61Fx4hrsZNJ3nqhafMzWtp7hvlM2pMU>
+X-ME-Proxy-Cause: dmFkZTGTGvKXT5llskpu9+++uWaRiaHMh0+hzOKgs917Ia7xhr2i0cWJEcZ3ZJr/Bpjh6P
+ u9teW/TBwxGGNeixBK4h/zMf+mFHfVqEQa6MW8Vt2yaeD40xjE06QFQULRwKKMB/SAHLw1
+ 7iM3WL1UPMuMZMfZbDqaE77V9Bpg4RcANN0MYkcBvokMVaacCafAM+mwV37DAg0JuRijsC
+ mMMVcxLfc3WXyMWHTS5aFcNu6pdWSWZvewzR54tELNd8g7CrfnO2UkFx8QbKEGgSMnwHHh
+ e2A1wcnjbeQFFKldj0/F8j+o/85psKRwObH0PHeAkuHPPAvEN+ZH8evOzv6Jq+8asH4tUc
+ ujgxi3tS23jgTlHD007hKu/tuE7o65ME9KgL2XqYyVIIkCje0IueyMZkO8wKfWdZ+vflgY
+ 9/qV3awLVRQab5okng+DyUoCSYRWtw3uOm4MfCmYrSIw3n8KaaGZ16omBQ/bvAs4FZGo81
+ H92MmJVDCbyExgZR7RNdCtTt2nPK6jkksUl8fW+EClTsm8SyCaVHzBAUZwFT1j8fXTo0IG
+ xWHpMwRDt/UaBMfqGhWZlVDZElJ848/LssuzY110I532OOmSGCrlRTCDsnVAmQG7WFrwan
+ qrrEd/oeUhhertKIU+SmorpjOvsdPaqC3YKzoAd3i/8QELSu5FsrQI+FgecA
+X-ME-Proxy: <xmx:kHYYa9Tor4OLxz9V2MxdPfdZSIZvNak-4r9Pn7COyjJS3ShEzMzjbw>
+ <xmx:kHYYa3ij99k0ZmXu_e1REvNdM635Bd9AgkVOyuRyo1CKT5BTqN0JAg>
+ <xmx:kHYYa7uZszuo1QM7gJAIuVolpenJ6VsWRqYWtQJCitnZ78h1Q3njjw>
+ <xmx:kHYYa84Mme_c-BF8D0Yi9kldLqn8od2OKUqcqwqRGCbTNLVh9fQdEA>
+ <xmx:kHYYa1rKZdJEcb0jo52PjAlF6NrE99ufMdNpP1JmKPbaT5o4UqAD4mMn>
 Feedback-ID: iccae4b50:Fastmail
 Received: by mailuser.stl.internal (Postfix, from userid 501)
- id CA22FF60088; Tue,  8 Dec 2026 16:28:28 -0500 (EST)
+ id 1A6E6F60088; Tue,  8 Dec 2026 16:28:48 -0500 (EST)
 X-Mailer: MessagingEngine.com Webmail Interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-ThreadId: A62GmMU3vmcs
-Date: Tue, 08 Dec 2026 16:28:07 -0500
+Date: Tue, 08 Dec 2026 16:28:27 -0500
 From: "Chris Mason" <mason@kernel.org>
 To: brauner@kernel.org, oleg@redhat.com, ast@kernel.org, daniel@iogearbox.net, 
  andrii@kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
@@ -70,11 +70,11 @@ Cc: "Felix Kuehling" <Felix.Kuehling@amd.com>,
  ihor.solodrai@linux.dev, jason.wessel@windriver.com, danielt@kernel.org,
  dianders@chromium.org, kgdb-bugreport@lists.sourceforge.net,
  sched-ext@lists.linux.dev, linux-mm@kvack.org
-Message-Id: <20261208195337.14861-4-mason@kernel.org>
+Message-Id: <20261208195337.14861-5-mason@kernel.org>
 In-Reply-To: <20261208195337.14861-1-mason@kernel.org>
 References: <20261208195337.14861-1-mason@kernel.org>
-Subject: [PATCH bpf-next v4 3/7] tsacct: don't read the leader of a reaped
- thread
+Subject: [PATCH bpf-next v4 4/7] drm/amdkfd: fix exit races in
+ kfd_create_process()
 Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 X-BeenThere: amd-gfx@lists.freedesktop.org
@@ -94,38 +94,148 @@ X-Spam-Status: No, score=-16.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-taskstats causes a use-after-free if a process exits while the stats of
-one of its threads are being read.
+KFD_IOC_DBG_TRAP_ENABLE causes a use-after-free or an oops if the
+debugged process exits at the same time.
 
-bacct_add_tsk() reads the start time of the thread's group leader. But
-taskstats only holds a reference on the thread itself, so the leader can
-be reaped and freed in the meantime.
+create_process() takes a reference on the debugged thread's group
+leader. But nothing keeps the leader once that thread has been reaped,
+so it may already have been freed. kfd_create_process() also reads the
+thread's mm several times, although an exiting thread sets it to NULL.
 
-The fix used here is to read the leader under RCU, and only if the
-thread hasn't been reaped. A race with exec can still give the wrong
-time, as before, but it can't read freed memory.
+The fix used here is to read the leader and the mm only once, and to
+take a reference before they can go away.
 
-Fixes: 0e0af57e0e91 ("taskstats: version 12 with thread group and exe info")
+Fixes: 0ab2d7532b05 ("drm/amdkfd: prepare per-process debug enable and disable")
+Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
 Signed-off-by: Chris Mason <mason@kernel.org>
 ---
- kernel/tsacct.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/amd/amdkfd/kfd_chardev.c |  2 +-
+ drivers/gpu/drm/amd/amdkfd/kfd_priv.h    |  3 ++-
+ drivers/gpu/drm/amd/amdkfd/kfd_process.c | 33 +++++++++++++++---------
+ 3 files changed, 24 insertions(+), 14 deletions(-)
 
-diff --git a/kernel/tsacct.c b/kernel/tsacct.c
-index 48320684c7c01..d8e941674fb13 100644
---- a/kernel/tsacct.c
-+++ b/kernel/tsacct.c
-@@ -30,8 +30,10 @@ void bacct_add_tsk(struct user_namespace *user_ns,
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c b/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
+index 3984b2c3bf45d..a46a4e498ac51 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
+@@ -3363,7 +3363,7 @@ static int kfd_ioctl_create_process(struct file *filep, struct kfd_process *p, v
+ 		return -EINVAL;
+ 	}
  
- 	/* calculate task elapsed time in nsec */
- 	now_ns = ktime_get_ns();
--	/* store whole group time first */
--	delta = now_ns - tsk->group_leader->start_time;
-+	/* store whole group time first, or tsk's own if it's been released */
+-	process = create_process(current, false);
++	process = create_process(current, current->mm, false);
+ 	if (IS_ERR(process)) {
+ 		mutex_unlock(&kfd_processes_mutex);
+ 		return PTR_ERR(process);
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_priv.h b/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
+index 70d67f9d8cd75..e70d47ec8617d 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
+@@ -1113,7 +1113,8 @@ struct amdkfd_ioctl_desc {
+ };
+ bool kfd_dev_is_large_bar(struct kfd_node *dev);
+ 
+-struct kfd_process *create_process(const struct task_struct *thread, bool primary);
++struct kfd_process *create_process(const struct task_struct *thread,
++				   struct mm_struct *mm, bool primary);
+ int kfd_process_create_wq(void);
+ void kfd_process_destroy_wq(void);
+ void kfd_cleanup_processes(void);
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_process.c b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
+index 336c66d9c5a73..6d35dd7db4c6f 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_process.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
+@@ -66,8 +66,6 @@ static struct workqueue_struct *kfd_process_wq;
+  */
+ static struct workqueue_struct *kfd_restore_wq;
+ 
+-static struct kfd_process *find_process(const struct task_struct *thread,
+-					bool ref);
+ static void kfd_process_ref_release(struct kref *ref);
+ 
+ static void evict_process_worker(struct work_struct *work);
+@@ -966,9 +964,11 @@ static void kfd_process_free_id(struct kfd_process *process)
+ struct kfd_process *kfd_create_process(struct task_struct *thread)
+ {
+ 	struct kfd_process *process;
++	struct mm_struct *mm;
+ 	int ret;
+ 
+-	if (!(thread->mm && mmget_not_zero(thread->mm)))
++	mm = get_task_mm(thread);
++	if (!mm)
+ 		return ERR_PTR(-EINVAL);
+ 
+ 	/* If the process just called exec(3), it is possible that the
+@@ -999,13 +999,13 @@ struct kfd_process *kfd_create_process(struct task_struct *thread)
+ 	}
+ 
+ 	/* A prior open of /dev/kfd could have already created the process.
+-	 * find_process will increase process kref in this case
++	 * kfd_lookup_process_by_mm will increase process kref in this case
+ 	 */
+-	process = find_process(thread, true);
++	process = kfd_lookup_process_by_mm(mm);
+ 	if (process) {
+ 		pr_debug("Process already found\n");
+ 	} else {
+-		process = create_process(thread, true);
++		process = create_process(thread, mm, true);
+ 		if (IS_ERR(process))
+ 			goto out;
+ 
+@@ -1025,7 +1025,7 @@ struct kfd_process *kfd_create_process(struct task_struct *thread)
+ 	}
+ out:
+ 	mutex_unlock(&kfd_processes_mutex);
+-	mmput(thread->mm);
++	mmput(mm);
+ 
+ 	return process;
+ }
+@@ -1680,7 +1680,8 @@ void kfd_process_set_trap_debug_flag(struct qcm_process_device *qpd,
+  * On return the kfd_process is fully operational and will be freed when the
+  * mm is released
+  */
+-struct kfd_process *create_process(const struct task_struct *thread, bool primary)
++struct kfd_process *create_process(const struct task_struct *thread,
++				   struct mm_struct *mm, bool primary)
+ {
+ 	struct kfd_process *process;
+ 	struct mmu_notifier *mn;
+@@ -1692,13 +1693,20 @@ struct kfd_process *create_process(const struct task_struct *thread, bool primar
+ 
+ 	kref_init(&process->ref);
+ 	mutex_init(&process->mutex);
+-	process->mm = thread->mm;
+-	process->lead_thread = thread->group_leader;
++	process->mm = mm;
+ 	/*
+ 	 * Take the reference on the lead thread before the process can be
+ 	 * released through kfd_process_wq_release(), which drops it again.
++	 * A process that's being debugged can exit meanwhile.
+ 	 */
+-	get_task_struct(process->lead_thread);
 +	rcu_read_lock();
-+	delta = now_ns - (pid_alive(tsk) ? tsk->group_leader : tsk)->start_time;
++	if (pid_alive(thread))
++		process->lead_thread = get_task_struct(READ_ONCE(thread->group_leader));
 +	rcu_read_unlock();
- 	/* Convert to micro seconds */
- 	do_div(delta, NSEC_PER_USEC);
- 	stats->ac_tgetime = delta;
++	if (!process->lead_thread) {
++		err = -ESRCH;
++		goto err_lead_thread;
++	}
+ 	process->n_pdds = 0;
+ 	process->queues_paused = false;
+ 
+@@ -1816,8 +1824,9 @@ struct kfd_process *create_process(const struct task_struct *thread, bool primar
+ err_process_pqm_init:
+ 	kfd_event_free_process(process);
+ err_event_init:
+-	mutex_destroy(&process->mutex);
+ 	put_task_struct(process->lead_thread);
++err_lead_thread:
++	mutex_destroy(&process->mutex);
+ 	kfree(process);
+ err_alloc_process:
+ 	return ERR_PTR(err);
 
