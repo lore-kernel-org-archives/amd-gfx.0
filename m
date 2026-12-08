@@ -2,66 +2,71 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5AE7606A31D
-	for <amd-gfx@archiver.kernel.org>; Tue,  8 Dec 2026 16:29:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C8E7606A31D
+	for <amd-gfx@archiver.kernel.org>; Tue,  8 Dec 2026 16:29:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=w1aUyLnw
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=5MDweqSn
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4A3E710FCEF;
-	Tue,  8 Dec 2026 16:29:36 +0000 (UTC)
-Received: from DM1PR04CU001.outbound.protection.outlook.com
- (mail-centralusazon11010014.outbound.protection.outlook.com [52.101.61.14])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0E64510FCEF
- for <amd-gfx@lists.freedesktop.org>; Tue,  8 Dec 2026 16:29:29 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0A98D10FCEC;
+	Tue,  8 Dec 2026 16:29:40 +0000 (UTC)
+Received: from PH7PR06CU001.outbound.protection.outlook.com
+ (mail-westus3azon11010070.outbound.protection.outlook.com [52.101.201.70])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4D23810FCEC
+ for <amd-gfx@lists.freedesktop.org>; Tue,  8 Dec 2026 16:29:33 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Qndo75Mvv2JmBN3aWBIlFYarGqMLJPoc8w6dNWzM4cuNRujbNllKNbbUsI7t6QQk9Z0kEGxY8if+YXylS2zB7XEWSAW6x0laBhBydeZ+LUpzsNfd1xVmA63x/ZrhhrCOuIAcp6bxyFS6MoDhZdv2ddiSsPu/gdjrxn8lMlhZ8mhw+yLbmsB4s3pGI3GUP/+GxRYv0wTypwkI/3xJ24cHg4aWvbkS4ST7wxRQhLd2jCuGF0tPxRpFY5uP01T7xuvJS4BbbIQMhaRb7XFhhCH2Ll8W4+8p8bfxNlBrPkLTWVVROtszccaUr13iysYmczUbHwu9KTTO99KTN/jO7nh4Tg==
+ b=dJ/tEKcFrostbTvdSMNu5QqVIMtd6od5dWxH4cV70Y5iC05/S17TmYVOMThCfj5fTyIiCfGB5TZOnhjLAKua/OJlr3seuZpv+0Cgs9lGtmbcX4Zsq5chTSvotCmLSVIgqk8QLHeUpRY37+ZiUrLfhiFjr/FbgGypWGwkcOO48o5PY97edEzKUrbP6EW7sjDn2ajib2VhlBBjbdKrKxu7sQksjF5pgalwc2w+oO5sYU92ftGuRIP4N2fOONe9ygCqkkRWqoJkxFgid/4DC2/H6f+q0WgU7QgX5qihMKy2sUXxgJaICAGGTWM7QmwLcdvh9OEdqgLcemEsRscRHCY2Bw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=NLDQZZ+Sotj/a9HNquB9wGQdlbQXoMquLEBHxkuIsMw=;
- b=ekdIcroBBeWnK9o8QpL171xJGBzQZSP6b4kJu5EpLLilzOlyYuep/4rbRwrOpAQ1MSRwhbiNt8oLo1CIAwiVHrie0dqYACZvR6KNncqFOSuo4yqieEt1uss8B30vN31GLamqIVOq70cTqAkwxFrBbsVaq3zYic0DkOSc4f8wQEiaefknzyqa4n5i4t56zrDlPmw3WjIjC/Fms+PRlMiNVJCbV65YfFhPoL+ccjfNHkpSsWSWV5pmNs5dtFF5NZfyY+7QMTrYx6kkeOg6jy8R21nSVxjv5Heubvaf6KUV2niVhjHKM7GRkiRnDi3s31iAvEvreZgjdn57iTFn6tEndA==
+ bh=zvWxfZSWnHqENzabgDqM28xEF71gHBaQ4z1NZ+tR3/g=;
+ b=ck3I30JMMW50idPzb7F6mMlELh/aFw9zWzX2Vm8sXZp3SUIp+h4gZMoLAXk/8/ncwXD1X+rRHzd8uDTZMfx4niflDi+snpsxC42r2FZjZMCg70Ue4aH7yitS4DQWLga70Yv5cWSQad2kGDnOlrjggL6fJyJX2xQ0w42zCSBTaOZ+f7zAefc1NEWfyZEGvfnFzD3durC9iDSSFMlL+hslAf2zstY82D1bBLFBTMqIzAwmWPAnqQ8thvU7eEctdiX/20Kgwd3PXE2LK0W+1S0SaxOfEo+bosrIeJrPjN3m1IBre6Wmo2WG89c2DiWf6+iNUA1kmtBmieSbE5iYmti2ng==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=NLDQZZ+Sotj/a9HNquB9wGQdlbQXoMquLEBHxkuIsMw=;
- b=w1aUyLnwnlNxNGqWITowtL/+FKpUTq2njuicJhQQ8wsDO0RgZvWdrvfleKOmzQpRB+1o0ZuxDmwXQmEDwXgYDS2R3laulI5TKJFwXpQnFYXlxcd3m7lHZgoXVrUh+lFvbDBTALBN1P6rFK5USuXnVbVc+tXpEvkJp+XdO1fnSfY=
-Received: from BN9PR03CA0972.namprd03.prod.outlook.com (2603:10b6:408:109::17)
- by CHBPR12MB971693.namprd12.prod.outlook.com (2603:10b6:610:340::6)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Tue, 8 Dec 2026
- 16:29:25 +0000
-Received: from BN7PEPF000000A4.namprd05.prod.outlook.com
- (2603:10b6:408:109:cafe::1b) by BN9PR03CA0972.outlook.office365.com
- (2603:10b6:408:109::17) with Microsoft SMTP Server (version=TLS1_3,
+ bh=zvWxfZSWnHqENzabgDqM28xEF71gHBaQ4z1NZ+tR3/g=;
+ b=5MDweqSnukXIPgegpBnEzoniFIXyGRxHgwcLJdz7tpLSLKrMi4eINLwQVuForIRpmNvzf4pGKpZifuPrpFw5lZydJsfbYAPKUW2v28TDXdqpGe25De2LD19U3qAEp9t8gVzd0/xPg7wBVsaCJ67K5hPA4cXe9wi/+uwGxPaI3Ko=
+Received: from BL8PEPF00000096.NAMP221.PROD.OUTLOOK.COM
+ (2603:10b6:20f:fc04::6c7) by SA3PR12MB8048.namprd12.prod.outlook.com
+ (2603:10b6:806:31e::6) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
+ 2026 16:29:27 +0000
+Received: from LV8PEPF0000005C.namprd02.prod.outlook.com
+ (2603:10b6:40f:fc02::184) by BL8PEPF00000096.outlook.office365.com
+ (2603:10b6:20f:fc04::6c7) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Tue, 8
- Dec 2026 16:29:25 +0000
+ Dec 2026 16:29:27 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com;
  dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
 Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
-Received: from satlexmb08.amd.com (165.204.84.17) by
- BN7PEPF000000A4.mail.protection.outlook.com (10.167.245.228) with Microsoft
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ LV8PEPF0000005C.mail.protection.outlook.com (10.167.245.132) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Tue, 8 Dec 2026 16:29:25 +0000
-Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb08.amd.com
- (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
+ 15.21.709.6 via Frontend Transport; Tue, 8 Dec 2026 16:29:26 +0000
+Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 8 Dec
- 2026 10:29:24 -0600
+ 2026 10:29:26 -0600
+Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 8 Dec
+ 2026 10:29:25 -0600
 Received: from vbox-mint22-o.amd.com (10.180.168.240) by satlexmb08.amd.com
  (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Tue, 8 Dec 2026 10:29:23 -0600
+ Transport; Tue, 8 Dec 2026 10:29:24 -0600
 From: Frank Min <Frank.Min@amd.com>
 To: <amd-gfx@lists.freedesktop.org>
-CC: Frank Min <Frank.Min@amd.com>, Kevin Wang <kevin.wang@amd.com>
-Subject: [PATCH 2/5] drm/amdgpu: Fix system aperture size for gfx13
-Date: Wed, 9 Dec 2026 00:29:18 +0800
-Message-ID: <20261208162921.1228495-2-Frank.Min@amd.com>
+CC: Frank Min <Frank.Min@amd.com>, Hawking Zhang <Hawking.Zhang@amd.com>
+Subject: [PATCH 3/5] drm/amdgpu: update table info retrieval from discovery
+ binary
+Date: Wed, 9 Dec 2026 00:29:19 +0800
+Message-ID: <20261208162921.1228495-3-Frank.Min@amd.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261208162921.1228495-1-Frank.Min@amd.com>
 References: <20261208162921.1228495-1-Frank.Min@amd.com>
@@ -71,29 +76,29 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN7PEPF000000A4:EE_|CHBPR12MB971693:EE_
-X-MS-Office365-Filtering-Correlation-Id: c339af81-9c91-4054-a3bb-08df55486c34
+X-MS-TrafficTypeDiagnostic: LV8PEPF0000005C:EE_|SA3PR12MB8048:EE_
+X-MS-Office365-Filtering-Correlation-Id: d6e62a36-95d4-4047-995d-08df55486d36
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|36860700016|1800799024|23010399003|376014|82310400026|10067099003|261009223027099003|261102123227099003|261021123027099003|261021121427099003|261022075727099003|18002099003|22082099003|56012099006|11063799006;
-X-Microsoft-Antispam-Message-Info: pweUzm176bCyWr+R58TdzwRq/GMgUDdz33wMaFRwGBb/0+66LSLhov9cBC67twVtkGW9Uw1/vsNCxmyZmuXeZSsBovtDAX/L4rzSBASKVSrTveCh5e2rYqXdpQSe4SQ8BNaoR2/uTPu6h5r+tHh+0b0Ac4IckKApjZhpmIq88u/uLO6XzqKWZiXbELZcsuyFW0ddVha45O5ysBzXrp4+rog9sh4WD6OwFBEuA1a1bicF/WNBHkgBAGTFP1a11LAbFLBPIOqHueS9mbV+8N7tnQUHPM91K1OlKETs2qko1DLXLcQ65OtDn+LsRzWmE/SqyMwOw8C/luM9KoYhJ8/VroOMMGH6bYYojCrt6QK4ztBEngZMij6BkHkqXlKcS+rG2OvpAhXtYsLIRwUn6yA/oipycAyZRMwfdyjjTdLIkWjsf3ur//FHzYheAA8T2/KFEYXdlruGm5vNws3SMaynrCOlqwe56bn1TpQy4/pSNR3ZwCd1QjJ4z2mnI3r36rL6bVF1U844Z/uBUE1z64RjH436vhDDR8oWoz3ajUV0iDRh0mgXCLJuO8HyvQwIpUhKEfmOr3t8Fe+9RmnOfnr1Y9+ej8RBAmgoHPWCzT4S/hA5gxEZKJwvuoRwzQWU1yjf/QvcsbK49Nrg5lnOxTZZPS7GMF2ogDzyhkKFEtxPputgl+Neyj7/uuHh5D4O40FcPitAIhMGqwpI9v/DxLtIzQ==
+ ARA:13230040|376014|82310400026|36860700016|23010399003|1800799024|11063799006|261009223027099003|18002099003|22082099003|56012099006|261102123227099003|261021121427099003|261021123027099003|10067099003;
+X-Microsoft-Antispam-Message-Info: LWLsEcLLLly2HWUgeKLyDPtbuTOsL3yo0EZk3bWgCHU29bFRMoyL4L2tTqdEn1CrL0bC5aU/3pv10SBYfQYIt8eJMmCABgbWDoaFZI2XVQMBgr1Q4V1oL0nHhcTBf+u3xn5yroY9DlOReh8cCVc2srfibHVVzXAyCWJKDM8WsXW0omrZjFvJ/2vob3BaD8SKVmpiUAk4RIwa6TKI9YuiYQuMriLlrOWju760rNpxpqT66eygKiFkG9n8oT+EDvJl/qQiEX/POus6jh9bQucfu/T04aVIU5TuMmQqERZpduCYEUXSOmQweztjyjMuLZeIJX3js4F5z4LTCs8xIkMP2DLU6yA0FJwKyQklUsFShGR8/cE/Ra6PQhbRSZwyVjs8XKrD0z+XRevqKU4HbDYFrfTnuWd26HUHLCtb45msSgkIvuVdMCrRLpYjMYuOQgIIPiaIgkLYf4ZXDbbH+zajUAytuTy4exjMXnFwuMFTFCERT17fREPezBEK05rQ7ikQf/MK9K+vmRJn+dHgNziKU11RFSQVNT0+XoA+nOGoU4gbYgfxa6ZVEjxHtc2C2hdxY1bb5e1KG3toTEYjd+RoJp744R6ikgWDZ/O+ocM4kPfi3aDxlhvACqhEAl2bkVjJ1E/5frhPSQn3O5fqC23gXQmN1heI3E/oH3leAB9Txl52hqquYgvQ4XQzMMQXfzdW1qGATH2gZInwMYslT5bXIQ==
 X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:satlexmb08.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(36860700016)(1800799024)(23010399003)(376014)(82310400026)(10067099003)(261009223027099003)(261102123227099003)(261021123027099003)(261021121427099003)(261022075727099003)(18002099003)(22082099003)(56012099006)(11063799006);
+ IPV:NLI; SFV:NSPM; H:satlexmb07.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
+ SFS:(13230040)(376014)(82310400026)(36860700016)(23010399003)(1800799024)(11063799006)(261009223027099003)(18002099003)(22082099003)(56012099006)(261102123227099003)(261021121427099003)(261021123027099003)(10067099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: 9fWbapfOR4lZzUMPACiQ+KotQ9sOmvbvJ0QMWKd7idCU49vv+hh+oGpT0h0SDJClvXSZ4MhGAsTUsT67sciJ+Vy02lTVuGCkOPGsKYKeygankX7iTTgjIVZJ8w9IYIb0HNv4FPY6zGNLWTbvP88Q2in/61jdaxCZwM4H5DVIAqY559ddtoKnzMsv1vxJpSmO7Idi7swjtnHsVSvQiVhJOmmOzvVZEsiSPFsgwrqF6Q6LiNospk9I/wpP3YQ1ATwYu+ZR79vXOxI/dpmL7x7i1FILxcJ6kXl1Gcm1WIxKaOzGg1Y5S3/p4WfUoBG4nUQXosHF4i3okFk6tXBMOfvUsi6kEp1tOpJwKqazwLPdIVq0dUgTStn0m0Qfvqv5s6vBFzPMefiLjURKeABQvemMiyCVsbsjHwpOXLX0ZUxSOx3eujwevTB0TmMsKu/EU8tb
+X-MS-Exchange-AntiSpam-MessageData-0: crdkCR8vhVOrLot6vJDJuSmq3l3OFElEWYUqkeNXGliXffgQmx6SRP9/4WnUJdFMx/u9+Bk2m/DwB8wZfY85n7dbhk67h1ECvBTcxMruWKlZJd5kjVPrN3wJga6i4dZmdaIlWVC1NgU+pwfLFCVbjRjFETW8iBHKTbJPUvMV0AKZdmcTdIrdchN/d5B3Jk75vo3D9gKPvzK2bw5LrRpDH+HBfEBRi6xKrcHvQIzPrkshi4zDXph7FmwyzM2cnzMtuCYW4Pzna/RdlVIpALyn+cTEjTDPRCKqZC98FocTURFOsbCjdb5qbPujuEgPnFVVf/EQd/YU6ziAKWUtsJ2gXI3fMIRgAdPP8+EnnEpbp4td7lPQEql8drfGAkvSCrJXL+ha4CJI0XlneGIMO1NBk2fXFwXThxnWRhLCRYPqGeMoffv7tA/GFudtL+2AvdNc
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 16:29:25.0855 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: c339af81-9c91-4054-a3bb-08df55486c34
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 16:29:26.7774 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: d6e62a36-95d4-4047-995d-08df55486d36
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
- Helo=[satlexmb08.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: BN7PEPF000000A4.namprd05.prod.outlook.com
+ Helo=[satlexmb07.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: LV8PEPF0000005C.namprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CHBPR12MB971693
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA3PR12MB8048
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -111,55 +116,85 @@ X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Gfx13 vram layout introduced vram offset, but aperture space should
-not be affected. So fix system aperture size to align with it.
+Update table info retrieval from discovery binary to align with
+discovery table update.
+
+V2:
+Look up v2 discovery tables by table_id, as the v2 header only lists
+the tables it carries. v0/v1 keep the fixed index.
 
 Signed-off-by: Frank Min <Frank.Min@amd.com>
-Reviewed-by: Kevin Wang <kevin.wang@amd.com>
+Reviewed-by: Hawking Zhang <Hawking.Zhang@amd.com>
 ---
- drivers/gpu/drm/amd/amdgpu/gmc_v13_0.c | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c | 33 ++++++++++++++-----
+ 1 file changed, 25 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/gmc_v13_0.c b/drivers/gpu/drm/amd/amdgpu/gmc_v13_0.c
-index 49fee18eb5253..b548b748d670e 100644
---- a/drivers/gpu/drm/amd/amdgpu/gmc_v13_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/gmc_v13_0.c
-@@ -618,10 +618,14 @@ static int gmc_v13_0_late_init(struct amdgpu_ip_block *ip_block)
- 	return amdgpu_irq_get(adev, &adev->gmc.vm_fault, 0);
- }
- 
--static void gmc_v13_0_vram_gtt_location(struct amdgpu_device *adev, struct amdgpu_gmc *mc, u64 base, u64 offset)
-+static void gmc_v13_0_vram_gtt_location(struct amdgpu_device *adev,
-+					struct amdgpu_gmc *mc, u64 base)
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c
+index 990d0d1f0199b..fa9c6b9149c8d 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c
+@@ -610,11 +610,21 @@ amdgpu_discovery_get_table_info_from_bin(uint8_t *discovery_bin,
  {
- 	amdgpu_gmc_set_agp_default(adev, mc);
- 	amdgpu_gmc_vram_location(adev, mc, base);
+ 	struct binary_header *bhdr = (struct binary_header *)discovery_bin;
+ 	struct binary_header_v2 *bhdrv2;
++	uint16_t num_tables, i;
+ 
+-	switch (bhdr->version_major) {
++	switch (le16_to_cpu(bhdr->version_major)) {
+ 	case 2:
+ 		bhdrv2 = (struct binary_header_v2 *)discovery_bin;
+-		return &bhdrv2->table_list[table_id];
++		num_tables = le16_to_cpu(bhdrv2->num_tables);
++		if (struct_size(bhdrv2, table_list, num_tables) >
++		    le16_to_cpu(bhdrv2->binary_size))
++			return NULL;
 +
-+	if (!amdgpu_sriov_vf(adev))
-+		mc->fb_start = adev->mmhub.funcs->get_fb_location(adev);
- 	amdgpu_gmc_gart_location(adev, mc, AMDGPU_GART_PLACEMENT_LOW);
- 	if (!amdgpu_sriov_vf(adev) && (amdgpu_agp == 1))
- 		amdgpu_gmc_agp_location(adev, mc);
-@@ -630,7 +634,9 @@ static void gmc_v13_0_vram_gtt_location(struct amdgpu_device *adev, struct amdgp
- 	if (amdgpu_sriov_vf(adev))
- 		adev->vm_manager.vram_base_offset = 0;
- 	else
--		adev->vm_manager.vram_base_offset = adev->mmhub.funcs->get_mc_fb_offset(adev) + offset;
-+		adev->vm_manager.vram_base_offset =
-+			adev->mmhub.funcs->get_mc_fb_offset(adev) +
-+			mc->vram_start - mc->fb_start;
- }
++		for (i = 0; i < num_tables; i++)
++			if (le16_to_cpu(bhdrv2->table_list[i].table_id) == table_id)
++				return &bhdrv2->table_list[i];
++
++		return NULL;
+ 	case 1:
+ 	case 0:
+ 		return &bhdr->table_list[table_id];
+@@ -633,8 +643,8 @@ static int amdgpu_discovery_get_table_info(struct amdgpu_device *adev,
+ 	*info = amdgpu_discovery_get_table_info_from_bin(adev->discovery.bin,
+ 							 table_id);
+ 	if (!*info) {
+-		dev_err(adev->dev, "Invalid ip discovery table version %d\n",
+-			bhdr->version_major);
++		dev_dbg(adev->dev, "Not found table for header version %d table id %d\n",
++			le16_to_cpu(bhdr->version_major), table_id);
+ 		return -EINVAL;
+ 	}
  
- /**
-@@ -689,7 +695,7 @@ static int gmc_v13_0_mc_init(struct amdgpu_device *adev)
- 	/* set the gart size */
- 	amdgpu_gmc_set_gart_size(adev, SZ_512M);
+@@ -645,15 +655,22 @@ static int amdgpu_discovery_table_check(struct amdgpu_device *adev,
+ 					uint8_t *discovery_bin,
+ 					uint16_t table_id)
+ {
+-	int r, act_val, exp_val, table_size;
++	int act_val, exp_val, table_size;
+ 	uint16_t offset, checksum;
+ 	struct table_info *info;
+ 	bool check_table = true;
+ 	char *table_name;
  
--	gmc_v13_0_vram_gtt_location(adev, &adev->gmc, base, mc_vram_offset);
-+	gmc_v13_0_vram_gtt_location(adev, &adev->gmc, base);
+-	r = amdgpu_discovery_get_table_info(adev, &info, table_id);
+-	if (r)
+-		return r;
++	info = amdgpu_discovery_get_table_info_from_bin(discovery_bin, table_id);
++	if (!info) {
++		if (table_id != IP_DISCOVERY)
++			return 0;
++
++		dev_err(adev->dev, "ip discovery data table not found, header version %d\n",
++			le16_to_cpu(((struct binary_header *)discovery_bin)->version_major));
++		return -EINVAL;
++	}
++
+ 	offset = le16_to_cpu(info->offset);
+ 	checksum = le16_to_cpu(info->checksum);
  
- 	return 0;
- }
 -- 
 2.43.0
 
