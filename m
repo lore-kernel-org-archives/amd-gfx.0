@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42D9B606A31D
-	for <amd-gfx@archiver.kernel.org>; Tue,  8 Dec 2026 15:24:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 454F1606A31D
+	for <amd-gfx@archiver.kernel.org>; Tue,  8 Dec 2026 15:26:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gph1YQzh
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZVU8NMHf
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D68C410FB80;
-	Tue,  8 Dec 2026 15:24:32 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D9C6F10FB88;
+	Tue,  8 Dec 2026 15:26:22 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9B0E510FB80
- for <amd-gfx@lists.freedesktop.org>; Tue,  8 Dec 2026 15:24:26 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id EB3E710FB88
+ for <amd-gfx@lists.freedesktop.org>; Tue,  8 Dec 2026 15:26:16 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 52C8E40989;
- Tue,  8 Dec 2026 15:24:26 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 245B61F00936;
- Tue,  8 Dec 2026 15:24:26 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id A6987441D1;
+ Tue,  8 Dec 2026 15:26:16 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C4811F00A12;
+ Tue,  8 Dec 2026 15:26:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796743466;
- bh=F+evV0v3Sf7S2QaBMC35ElX+cSAXgMBlqH+eXh3PCAI=;
+ s=k20260515; t=1796743576;
+ bh=FFIBHI1NFd0MgPX/3uLl0b8Qr3vi/CVLRbIpmWezE3g=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=gph1YQzhXYk7wM8Wf+9Fqc7Lq0tQ06g1MEBZJgL29jE7MNIoBQU0SbayKHJscVk/K
- j2HWXMmythyBvV1jVF3/W4X0dOa1wcJJ+RmNUolTjXiTjA8E7emmMSb0z7zZZcrRnF
- f+bwidKQyJhNtWVwZ49TjjIxbc9abBR9GkJSkqxlEHoJh1RuwF5n3XSpKB9jiflTFR
- LWg3xw/7jOefMIB798VGlFiY8XyxVYOBRiW8BhrxUq1xoe+47Rh+CfS7QjdWEB9VWc
- UT7qeL2dINwOhAPIv02WmJegy184X/CMG8/DrX7b6JKtRget2Xm0Ph2NHzgEWVRkI8
- 1pC0TqOQUJQ9Q==
-Message-ID: <sashiko-outbox-256885@kernel.org>
+ b=ZVU8NMHf2/GcQy4BdIh8qNdKuxYRehpTdYPyOu00xfKmYJc6FO6BZBNnLz9T+ygSE
+ FnS4Bs9oSICzLUUPUfCFiGyE5XQ2UMbdJSBfHi2GdbqGbJx4xdaSjfNarj8k2ccCs8
+ CUuAm3uDzNWO+2v+I5jDC2tIylTmmB7OQU/Bom1sttX6HDJyVQ502ZN38A2l45CRVe
+ IAxMkexGKFVYDo3INsJJ37vKJ/K2C8HCXZWqsTm/6MucgfxzHU1h/bGmVOILO1vydV
+ 6WciAeXel5wqEfFCR5i27gK/WB/DMCFh0ekoRbBK3VEIoT0XhiycwL4ZbnfmlEme+L
+ gO+IWKhZY4q5A==
+Message-ID: <sashiko-outbox-256891@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 2/7] drm/amdgpu: Move amdgpu_ttm_tt_is_userptr()
- under conditional compilation
+Subject: Re: [PATCH v5 4/7] drm/amdgpu: Extend listing of buffer handles
+ with the userptr object flag
 To: "Tvrtko Ursulin" <tvrtko.ursulin@igalia.com>, amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261208150920.40443-3-tvrtko.ursulin@igalia.com>
+In-Reply-To: <20261208150920.40443-5-tvrtko.ursulin@igalia.com>
 References: <20261208150920.40443-1-tvrtko.ursulin@igalia.com>
- <20261208150920.40443-3-tvrtko.ursulin@igalia.com>
+ <20261208150920.40443-5-tvrtko.ursulin@igalia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 15:24:25 +0000
+Date: Tue, 08 Dec 2026 15:26:16 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -58,95 +58,120 @@ X-Spam-Status: No, score=-11.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Critical] drm/amdgpu: amdgpu_ttm_tt_is_userptr() stub causes UAF in
-  amdgpu_vm_bo_del()
-- [Critical] drm/amdgpu: amdgpu_ttm_tt_is_userptr() stub breaks
-  amdgpu_cs_p1_user_fence()
+- [High] drm/amdgpu: unlocked bo->tbo.ttm UAF in
+  amdgpu_gem_list_handles_ioctl()
+- [Medium] drm/amdgpu: stubbed amdgpu_ttm_tt_is_userptr() misclassifies
+  userptr BOs
+- [Low] drm/amdgpu: commit message names wrong ioctl and omits userptr
+  union field
 --
 
-commit 1762b6079474ac66f258eabfe57bf0e65427f78a
+commit baf8f4556b17e983a277fbb4a57c9e7fe0641c2e
 Author: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
 
-drm/amdgpu: Move amdgpu_ttm_tt_is_userptr() under conditional compilation
+drm/amdgpu: Extend listing of buffer handles with the userptr object flag
 
-This commit moves amdgpu_ttm_tt_is_userptr() under
-CONFIG_DRM_AMDGPU_USERPTR and adds a static inline stub returning false
-when that option is disabled.
+This commit adds AMDGPU_GEM_LIST_HANDLES_FLAG_IS_USERPTR to
+DRM_IOCTL_AMDGPU_GEM_LIST_HANDLES and reports userptr flags and userspace
+addresses via a new userptr union member in
+struct drm_amdgpu_gem_list_handles_entry.
 
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.h b/drivers/gpu/drm/am=
-d/amdgpu/amdgpu_ttm.h
-> index 9856a2fc2d084..9e5addc9ca99b 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.h
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.h
-> @@ -214,12 +214,18 @@ uint64_t amdgpu_ttm_domain_start(struct amdgpu_devi=
-ce *adev, uint32_t type);
->  #if IS_ENABLED(CONFIG_DRM_AMDGPU_USERPTR)
->  int amdgpu_ttm_tt_get_user_pages(struct amdgpu_bo *bo,
->  				 struct amdgpu_hmm_range *range);
-> +bool amdgpu_ttm_tt_is_userptr(struct ttm_tt *ttm);
->  #else
->  static inline int amdgpu_ttm_tt_get_user_pages(struct amdgpu_bo *bo,
->  					       struct amdgpu_hmm_range *range)
->  {
->  	return -EPERM;
->  }
+> Add a new flag (AMDGPU_GEM_LIST_HANDLES_FLAG_IS_USERPTR) to the
+> DRM_IOCTL_AMDGPU_GEM_LIST_CONTEXTS ioctl.
+>
+> This is required to allow for checkpoint and restore of userptr objects.
+>
+> The existing struct drm_amdgpu_gem_list_handles_entry is used with the
+> userptr creation flags places in alloc_flags, while the alignment field
+> contains the userspace address.
+
+[Severity: Low]
+The commit message names DRM_IOCTL_AMDGPU_GEM_LIST_CONTEXTS, whereas this
+patch extends DRM_IOCTL_AMDGPU_GEM_LIST_HANDLES.  It also says the
+alignment field holds the userspace address, while the patch turns
+alignment into an anonymous union with a new userptr field.
+
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c b/drivers/gpu/drm/am=
+d/amdgpu/amdgpu_gem.c
+> index 65e7dd4aa14f6..deaffdf66e5a9 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c
+> @@ -1295,14 +1295,23 @@ int amdgpu_gem_list_handles_ioctl(struct drm_devi=
+ce *dev, void *data,
+> =20
+>  		bo_entry =3D &bo_entries[bo_index];
+> =20
+> -		bo_entry->size =3D amdgpu_bo_size(bo);
+> -		bo_entry->alloc_flags =3D bo->flags & AMDGPU_GEM_CREATE_SETTABLE_MASK;
+> -		bo_entry->preferred_domains =3D bo->preferred_domains;
+>  		bo_entry->gem_handle =3D id;
+> -		bo_entry->alignment =3D (u64)bo->tbo.page_alignment << PAGE_SHIFT;
+> -
+> -		if (bo->tbo.base.import_attach)
+> -			bo_entry->flags |=3D AMDGPU_GEM_LIST_HANDLES_FLAG_IS_IMPORT;
+> +		bo_entry->size =3D amdgpu_bo_size(bo);
+> +		if (amdgpu_ttm_tt_is_userptr(bo->tbo.ttm)) {
+
+[Severity: Medium]
+Can amdgpu_ttm_tt_is_userptr() misclassify live userptr BOs when
+CONFIG_HMM_MIRROR=3Dy and CONFIG_DRM_AMDGPU_USERPTR=3Dn?
+
+Commit "drm/amdgpu: Move amdgpu_ttm_tt_is_userptr() under conditional
+compilation" stubs amdgpu_ttm_tt_is_userptr() to return false when
+CONFIG_DRM_AMDGPU_USERPTR is disabled.
+
+However, amdgpu_hmm.o is built under CONFIG_HMM_MIRROR and
+amdgpu_gem_userptr_ioctl() is always compiled.  Calling
+DRM_IOCTL_AMDGPU_GEM_USERPTR without AMDGPU_GEM_USERPTR_VALIDATE still
+creates a live userptr BO with an active MMU notifier.
+
+In that configuration, amdgpu_gem_list_handles_ioctl() takes the
+non-userptr branch and omits the userptr flag, address, and flags.  For the
+same reason, amdgpu_vm_bo_del() skips adev->notifier_lock despite an active
+MMU notifier, and amdgpu_cs_p1_user_fence() fails to reject such BOs.
+
+> +			u32 flags;
 > +
-> +static inline bool amdgpu_ttm_tt_is_userptr(struct ttm_tt *ttm)
-> +{
-> +	return false;
-> +}
->  #endif
+> +			bo_entry->flags =3D AMDGPU_GEM_LIST_HANDLES_FLAG_IS_USERPTR;
+> +			amdgpu_ttm_tt_get_userptr(&bo->tbo, &bo_entry->userptr,
+> +						  &flags);
+> +			bo_entry->alloc_flags =3D flags;
 
-[Severity: Critical]
-Can this stub reintroduce a use-after-free of bo_va in amdgpu_vm_bo_del()
-when CONFIG_DRM_AMDGPU_USERPTR is disabled but CONFIG_HMM_MIRROR is
-enabled?
+[Severity: High]
+Can reading bo->tbo.ttm without bo->tbo.base.resv trigger a use-after-free
+and leak kernel stack or slab memory to userspace?
 
-CONFIG_HMM_MIRROR can be selected independently by other drivers, leaving
-amdgpu_gem_userptr_ioctl() and amdgpu_hmm_register() active.  Creating a
-userptr BO without AMDGPU_GEM_USERPTR_VALIDATE skips
-amdgpu_ttm_tt_get_user_pages(), registers the notifier, and adds a bo_va.
+amdgpu_gem_list_handles_ioctl() holds only filp->table_lock, which does not
+protect bo->tbo.ttm (protected by bo->tbo.base.resv).  An unprivileged
+render-node user can race DRM_IOCTL_AMDGPU_GEM_LIST_HANDLES against a
+thread moving a normal GTT or SYSTEM BO to VRAM:
 
-When userspace closes the handle, amdgpu_vm_bo_del() sees
-amdgpu_ttm_tt_is_userptr() return false and skips adev->notifier_lock
-before unlinking and freeing bo_va, racing with an MMU invalidation:
+CPU0                                  CPU1
+amdgpu_gem_list_handles_ioctl()       ...
+  spin_lock(&filp->table_lock)          dma_resv_lock(bo->tbo.base.resv)
+                                        ttm_bo_tt_destroy(&bo->tbo)
+                                          amdgpu_ttm_backend_destroy()
+                                            kfree(gtt)
+  amdgpu_ttm_tt_is_userptr(...)
+    gtt->usertask  <-- use-after-free
+                                          bo->tbo.ttm =3D NULL
+  amdgpu_ttm_tt_get_userptr(...)
+    returns -EINVAL
+  bo_entry->alloc_flags =3D flags  <-- uninitialized stack leak
 
-CPU0                              CPU1
-amdgpu_gem_object_close()
-  amdgpu_vm_bo_del()
-    /* notifier_lock skipped */
-    /* unlinks bo_va */
-                                  madvise(MADV_DONTNEED)
-                                    amdgpu_hmm_invalidate_gfx()
-                                      mutex_lock(&adev->notifier_lock)
-                                      amdgpu_vm_bo_invalidate()
-  kfree(bo_va)
-                                        amdgpu_vm_bo_needs_update()
-                                          <-- use-after-free
+Because amdgpu_ttm_tt_get_userptr() re-reads bo->tbo.ttm unlocked and its
+-EINVAL return is ignored, an uninitialized 32-bit stack value in flags is
+copied to userspace if bo->tbo.ttm became NULL in between.  If bo->tbo.ttm
+is still dangling, gtt->userptr and gtt->userflags copy freed or
+reallocated slab memory to userspace instead.
 
-This reintroduces the slab use-after-free fixed by 2d5be782e120
-("drm/amdgpu: unlink userptr bo_vas under the notifier_lock").
-
-[Severity: Critical]
-Does returning false here also bypass the userptr check in
-amdgpu_cs_p1_user_fence() and pass NULL pages to dma_map_sgtable()?
-
-With CONFIG_DRM_AMDGPU_USERPTR=3Dn and CONFIG_HMM_MIRROR=3Dy, a userptr BO
-created without AMDGPU_GEM_USERPTR_VALIDATE has gtt->userptr set and
-ttm->pages NULL.  Passing it in AMDGPU_CHUNK_ID_FENCE outside the CS BO
-list now bypasses the rejection in amdgpu_cs_p1_user_fence().
-
-When amdgpu_cs_parser_bos() validates p->uf_bo into GTT,
-amdgpu_ttm_tt_populate() sees gtt->userptr and returns 0 without
-allocating pages, so amdgpu_ttm_backend_bind() ->
-amdgpu_ttm_tt_pin_userptr() passes NULL pages to dma_map_sgtable().
-
-With CONFIG_PCI_P2PDMA=3Dy this triggers a NULL pointer dereference in
-is_pci_p2pdma_page(); otherwise it maps a bogus physical address into
-GART for the GPU user-fence write.
+Collecting GEM references under filp->table_lock, dropping the spinlock,
+and taking dma_resv_lock() before inspecting bo->tbo.ttm (while checking
+amdgpu_ttm_tt_get_userptr() errors), or storing immutable userptr metadata
+on struct amdgpu_bo, would avoid this race.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208150920.4044=
-3-1-tvrtko.ursulin@igalia.com?part=3D2
+3-1-tvrtko.ursulin@igalia.com?part=3D4
