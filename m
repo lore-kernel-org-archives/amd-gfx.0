@@ -2,127 +2,47 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 384DE606A689
-	for <amd-gfx@archiver.kernel.org>; Tue,  8 Dec 2026 15:02:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72F77606A31D
+	for <amd-gfx@archiver.kernel.org>; Tue,  8 Dec 2026 15:09:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=0cX2rTYS
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=Eca581a/
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D37E010E763;
-	Tue,  8 Dec 2026 15:02:13 +0000 (UTC)
-Received: from BN1PR04CU002.outbound.protection.outlook.com
- (mail-eastus2azon11010007.outbound.protection.outlook.com [52.101.56.7])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BE5CE10E763
- for <amd-gfx@lists.freedesktop.org>; Tue,  8 Dec 2026 15:02:07 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=WCqbp+utXksL1ZSMQiXvGUEg3LaryBh84P3ZvYKbYCxcvbY5ldf4lYUcD8I7o2RuaYv5n2e13oUhhZ9gyP8tN6pcGEHt41lOc0hHlNbajpdSSZ4FjreeggOiE9T2XlGto8nEZbFIWHHFEjNBvh1xiMKUT6tLFDoVOr9CSXAImlU7PlIt4SJuhDGi6m+yTcnbfE+CzD9BvVbt3vHM7/RTGXEQUtkYT0UXVmrzbmjwAIXotmNOqyg6/yI8YifRSqeAT8tptYrtXD1GhDCMIWV6aB70xOEGdoCPpBsEH5qTskxB/zFPnyYgzMEf8gRrCMRHstiCCkufeiBwYkBb7oivVg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=QMaOx/ktHDRccULrzHMT8YZH/A342/Wv0EDPeOe3jGk=;
- b=kLWbLsEz/3x1X+PO0Y3XxOfb5aDBY/3+I77ckL4ERPrA9oopwYGUY0gnZuWHyXUORFiAx1LNhvqEgwITOE9XQiQSQ7VGDSV0LZ+Ef3lYUQkUhUBwUFNoHosOGCoRVHMjzimpm2ytmMJtBJCpB9qqIKFbTHNjlZLFU30LbzWY9tbRczvRvp9c4/5dbw3o7HB/2Wn/PcKon+lzGMcA0l1d9oD3YLEv+h2kDnzSjzynC3C+Se2lqNxheLX7l4Pgv6tYrwzYgUC1Aicck/WUIjyiPd6TQuOvPV3HU+hfN2i9vuuoxSGhopS3IvdBdLrkWJIMf66QbM/OXNrv932pTijFiw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=QMaOx/ktHDRccULrzHMT8YZH/A342/Wv0EDPeOe3jGk=;
- b=0cX2rTYSJYJ+nkDxVT5QrrZA4rk9NAot7qoX+k1/HUFOI+vISlvcnaZMOZchzlqom45e/bPD3JdJLF79EpTpsHLvax7zWxeZsk+gBrpCzI5b1qKtp791SIrwSVnI0pp/dsfUwjxQasuNfD8H+9aoIHmVqdB6gBxLJroC3ueq1eA=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from SA0PR12MB7091.namprd12.prod.outlook.com (2603:10b6:806:2d5::17)
- by SJ0PR12MB6941.namprd12.prod.outlook.com (2603:10b6:a03:448::10)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
- 2026 15:02:00 +0000
-Received: from SA0PR12MB7091.namprd12.prod.outlook.com
- ([fe80::ec33:1213:cfd8:63bc]) by SA0PR12MB7091.namprd12.prod.outlook.com
- ([fe80::ec33:1213:cfd8:63bc%5]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 15:02:00 +0000
-Message-ID: <73634832-0601-4372-925e-f247f7a9fdcd@amd.com>
-Date: Tue, 8 Dec 2026 20:31:53 +0530
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] drm/amdgpu: fix NULL dereference in mem_ecc_supported
- without VBIOS
-To: "Vallem, Praneeth" <Praneeth.Vallem@amd.com>,
- "amd-gfx@lists.freedesktop.org" <amd-gfx@lists.freedesktop.org>
-Cc: "Deucher, Alexander" <Alexander.Deucher@amd.com>,
- "Koenig, Christian" <Christian.Koenig@amd.com>,
- "Zhang, Hawking" <Hawking.Zhang@amd.com>,
- "Kasiviswanathan, Harish" <Harish.Kasiviswanathan@amd.com>,
- "Averineni, Sai Ankith" <SaiAnkith.Averineni@amd.com>
-References: <d36ca8165b74713094655d790571baaa9b64159f.1796707799.git.praneeth.vallem@amd.com>
-Content-Language: en-US
-From: "Lazar, Lijo" <lijo.lazar@amd.com>
-In-Reply-To: <d36ca8165b74713094655d790571baaa9b64159f.1796707799.git.praneeth.vallem@amd.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: MA5PR01CA0010.INDPRD01.PROD.OUTLOOK.COM
- (2603:1096:a01:174::12) To SA0PR12MB7091.namprd12.prod.outlook.com
- (2603:10b6:806:2d5::17)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0F93810E78A;
+	Tue,  8 Dec 2026 15:09:33 +0000 (UTC)
+Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 396F710E78A
+ for <amd-gfx@lists.freedesktop.org>; Tue,  8 Dec 2026 15:09:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com; 
+ s=20170329;
+ h=Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:
+ Date:Subject:Cc:To:From:From:Reply-To;
+ bh=08yJg44Qupf9oBwd1cqrROe4xqVFgmTemg9hwwSa3pI=; t=1796742567; x=2112102567; 
+ b=Eca581a/k6grQm5liks3YpSymq7XOFPeDRHzTgqwzpTgIWfmlr3iW85jwJRWD++mOpa1L0dleOr
+ UzlfXSsfcvMxpKvrXNdB8tZ5peaJMCe6bGEgCRceZtfBlUJhEY639L/FbyGf68XmexZ1cESmwY5Jh
+ ElyUQPT49v3iyeB2qp3y+UUKP4AMLmNV+4dJAIbkOSGR+9EsOOei5mf7y0Cp2epJPgxIBQtV8A8Dt
+ JlP/gB3R8VGP4zuv939jwk5m+TVTeV3jThkrqSpkTrLTpH/AuiMCAX2Ify1mfYQArI2A6VDCsz+C8
+ r6AAJu5LHsKYZwci/2Df/rzggyemW9gaMS+A==;
+Received: from [81.79.79.1] (helo=localhost)
+ by fanzine2.igalia.com with esmtpsa 
+ (Cipher TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
+ (envelope-from <tvrtko.ursulin@igalia.com>)
+ id 1xawon-00000003WgQ-2MIg; Tue, 08 Dec 2026 16:09:25 +0100
+From: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+To: amd-gfx@lists.freedesktop.org
+Cc: kernel-dev@igalia.com, David Francis <David.Francis@amd.com>,
+ Harish Kasiviswanathan <Harish.Kasiviswanathan@amd.com>,
+ Alex Deucher <alexander.deucher@amd.com>,
+ Felix Kuehling <Felix.Kuehling@amd.com>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+ Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+Subject: [PATCH v5 0/7] Tiny steps towards amdgpu checkpoint and restore
+Date: Tue,  8 Dec 2026 15:09:13 +0000
+Message-ID: <20261208150920.40443-1-tvrtko.ursulin@igalia.com>
+X-Mailer: git-send-email 2.56.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA0PR12MB7091:EE_|SJ0PR12MB6941:EE_
-X-MS-Office365-Filtering-Correlation-Id: bcd13905-0bba-474e-0ebf-08df553c35e9
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|1800799024|376014|23010399003|366016|22082099003|18002099003|10067099003|261102123227099003|56012099006|261026140227099003|261026121527099003|261022105027099003|261022115727099003|261028144727099003|261022075727099003|261021121427099003|261021123027099003|261009223027099003|261009221227099003|11063799006;
-X-Microsoft-Antispam-Message-Info: TC79kRbBYKWT2nwTlVESeIyBsdyIhEj61Kog9zgAKe1bAv//VpUMRyqAiHI204c8nNCGX4L1mjEzOVrl/6rh1lO8aU1N9Bmmbrc6mlKJ10WLwSxKuff9p/geKjmQPEaxzQ6eYF0Q6GQP2qRXUf8aDoYbpQvEgZ1frYg97LFfyrEMcMozR5Ijna3rpPE5YW9IzP7Ip7h6JHw6F1v+Jefk0w3GK8zaCfQMP8SR8d2Z5XV7522xOtjicI+ZCF+B49vR7dDjQ4QrsBYeRIn2oAq614kD1HLheoaaKUDB7h12Vu5abbHYGg0fveXYM2axgjkYhPcDRixMOsJDa0zXA3jLqcLuBPbZObv8gYkD6/3SPDSgMZgjZt4RBWpBFoBaPVpVmKki9AWWkmz4XnVj6pN/gGd4fxl9iZ4nK+wT7/HcrAHj+8VQN3OcOjUCvbjepx9Z/1KIalFJt3mSumqLClX3bKwx0R4uGvPF9jSAVQk9tm+FbuMWpgx8C5k2viwsLuMDN5z5wX5A1y1lPpt1ZJqWKfG3ttiEnH6e1Sqt2Nz8MI695VruqqI82QTznoxJRejCqg1Hk6JJB7MqQFEiLO4LpBNVi208Uwf9NKfZuVNpxdhfCkznGTIRG/lx0AHJeSxhSQE/Ql6dWiDaRE9tfcPI3qgstz586a+7Xxz/3jTGmDI=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:SA0PR12MB7091.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(1800799024)(376014)(23010399003)(366016)(22082099003)(18002099003)(10067099003)(261102123227099003)(56012099006)(261026140227099003)(261026121527099003)(261022105027099003)(261022115727099003)(261028144727099003)(261022075727099003)(261021121427099003)(261021123027099003)(261009223027099003)(261009221227099003)(11063799006);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?R2FzM3Fzek1vc1Y3Z2ZSRVhaa3U4Kyt4TlJFcFMyS0hHZitVS0pSWDNYbzQ2?=
- =?utf-8?B?WGxPajJtMVkvaUtaek5sbnpMZHhYSnQzR3Rnd0E4ZFcwZ3llNnl3eEZhOE1o?=
- =?utf-8?B?a2V6QXFtR3dmbTlaZ0NCdkVLbTBuQXRDT0xMcnl4MkVuNlF5SE1uN3lvT0hT?=
- =?utf-8?B?YlZZQWNKbTdLc1FvN082dGxtQW1xZkF3ei9hQnBXVDcxQ2c0dHFqNGIvcWdW?=
- =?utf-8?B?RTROTndVQTYrZVNTKzRRL3o5aEk0N1dKN2VrUUJrc3BNZWxKampVQzRFUmll?=
- =?utf-8?B?M3U2bkYwSjBvckhzWG1zckFrVXAzZzJvaXJwTXRSZE15UWFNOG5ta083Q1JK?=
- =?utf-8?B?RnpDRkJkWm9aWmszOTlPNWJ1U0N3SisxelJUMUlIVndLbE10M1RWbGNwQnlO?=
- =?utf-8?B?d21GRWh2WkUyTnNtNEVyV2dOYmVzdGxVMXNGNWx5WTZPc3VhWldCY25YNmt5?=
- =?utf-8?B?ZFJ1SnBKMjZQZ2NuOUJyV1BXa3h1YktGUWdvTFZ2RFZadVQ1c2NIUUN4SFFz?=
- =?utf-8?B?MmFiRWtJdzJ1WUNqS1A0RGhpQjU5NERpWHJPQnZxZWVGZmdXcW8ySXBjRzVy?=
- =?utf-8?B?dUZBYWcydzVhNzZqVDFsVERBTWRtTFBVVnRsTHc3dmVnN3pGSGk4VzR6R0Q5?=
- =?utf-8?B?SkxuY01xVXNzeXBneXd6RkhQSy9mRXVBL0FyTlo3QlBwdFBsSURmQVd0NWQ5?=
- =?utf-8?B?dW4zYTg3SHAwbElJNHJPRFBNVXZxaGI1MlZDTFdFU0xOcys4L0MrYnNjYlFK?=
- =?utf-8?B?VUZPeUF2VTN6UGM1WnY1eXd0MjF0THV5aS85L25kREFRRWplWVJCK1Nad29a?=
- =?utf-8?B?cEpoUDhzUlNuV2haWE8yeE10VFlKQVF5UTZGUGYvUjJBWEpZSkk1eWNPcWw0?=
- =?utf-8?B?MW5DVlVpU01IbW1RMzNyV015aWZEcitDdVFKTkhtWHc4cmNrUS9JR2oyQkpr?=
- =?utf-8?B?NXlOeFFSWTFTVXEzMFVKWmxRU0JUTGhUSkxLb3ZCc2FZQlI5ZjlLMFIxcFZt?=
- =?utf-8?B?bnpPK00xN3pXQkZWSGQyR01NSmpKVzc4ZzBydHZTRWJVaEdKK2N0a0pETk5i?=
- =?utf-8?B?cmE2M3YxbzQ4aW5PYVJXZmlITjI4YXc2dXZLSGZodVBQNnN2bUVKbDV0OUpK?=
- =?utf-8?B?MDhtZjRMOFZIVnNlcTRJMXdxR296N0dLTDBaWlJPU0tTV2h0QW9kck5TMm1F?=
- =?utf-8?B?Q1RDUiswK1RsaW1JRmRXOGk0eEIrMDNFREhOWkY5OHROdUJRdGtCNnZZekhS?=
- =?utf-8?B?VGFYRFArVEhEU01abmVTTk4rbGFHVVFsaTRJZDE1VWhYaWVEVkNQa1l6YWxn?=
- =?utf-8?B?WE5QMGg1aWRnVCtORWtjdXhzS01oSVZPYldDQmZXUTZiVVYxUGZFck1KUEVY?=
- =?utf-8?B?ZWw4OW9LTmlCOCswcGdXbUx4K3RSUTJKK1IwT0xoYnE1dzFQOGMrTEtxdTA0?=
- =?utf-8?B?R2FodVk5OEh5N1prSGdLSk5QM3RTQWwybTN2cUtrZWhlZnpXZDRpdCtyZVdn?=
- =?utf-8?B?ZGR5YSs2bldFM3paWlZ3S05PL013TlluaG94cnJDbWJQRVVIZldxU0lqb3NG?=
- =?utf-8?B?c3FYTTJERGt6a3lENFR4YUhKWHB6QlZ4Qk8vRUFwaGtwWnhydFNJcTEwNUEz?=
- =?utf-8?B?bkdudlp2NFprU1pYWE03c2dlSUwzcjVZSHJmZlo0M3NrM2lhYW9vakJTeE1i?=
- =?utf-8?B?bU9Ja2ptVWR0NU9mQVB2ZXFnOWlaTlIrNXBhQjlnTkhOckdpQ3phUTVkZjJX?=
- =?utf-8?B?cDFncVNxRHFvY1RsOEZIVE5ZTng5eEtlUkh4b0E0SStlT3pkb1pFZWRFS05L?=
- =?utf-8?B?M3JkZWJ3Yy92aWMwS2xmVlNjK2FwSktlYTNhWUZkWjNDYTFGV2pQb0VaY1A2?=
- =?utf-8?B?ZVhSNHNXM0kzVDZsemg2eGllcFNCQ29vZGw0ODU5VXN5cGlMVVdrdW1UanBa?=
- =?utf-8?B?ellsd3E3MVVkRkdTcjlMUXBMb2pTTy9mQkpHVXRVbndSdmZ2aW9wM21ROVox?=
- =?utf-8?B?V1BUOGE0YzdRbng4WXJpdUM0V3Y2Y0M0VjlUMS9kUDdFSU42SkRFQXhTL3Za?=
- =?utf-8?B?MnZCMDk2WUxYR0RVSVhWejVGUHVUekYzTHN5ZnBOaXFTazdobE95NHJDakxH?=
- =?utf-8?B?TjFVeGdJU0ZYclZ5c1htU1BwMHN1LzdWcEpHRHJuQVhEK1hoTzgyRmFLNE0x?=
- =?utf-8?B?b0V6M3ZnNWI2VFUyRXhVRDBsSWhFdGNob2NPYTlodk9lNllUVEM3ZUQ4STB6?=
- =?utf-8?B?NFNzZlRyNDZEc2lWM0tVS2xHd1I0eXVFbHk5bndDaDJzUkF5a0MySTF0bTJY?=
- =?utf-8?Q?AmCfgckscqVHi7Ggj2?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: bcd13905-0bba-474e-0ebf-08df553c35e9
-X-MS-Exchange-CrossTenant-AuthSource: SA0PR12MB7091.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 15:02:00.3496 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: wNmsEb21GP9lXDU9ZJu0oOwbLNShql7N9Zcbd6d9IQD3OtxfAwiH21QLOpgLTkPl
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR12MB6941
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -133,81 +53,127 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,HK_RANDOM_FROM,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Cover letter is written mostly for people who already know what checkpoint and
+restore is, so I will just restate the high level goal - To be able to
+checkpoint and restore purely a rendernode process (so no kfd in the picture).
 
+And for people not too familiar what it is, probably best to first read about it
+here: https://criu.org/Main_Page.
 
-On 08-Dec-26 11:05 AM, Vallem, Praneeth wrote:
-> From: Praneeth Vallem <praneeth.vallem@amd.com>
-> 
-> A multi-AID GPU in whole-GPU passthrough may come up without a VBIOS
-> image (AMDGPU_VBIOS_OPTIONAL), which leaves mode_info.atom_context NULL.
-> When the PSP does not report RAS capability, amdgpu_ras_check_supported()
-> falls back to amdgpu_ras_query_ras_capablity_from_vbios(), which calls
-> amdgpu_atomfirmware_mem_ecc_supported(). That helper passes the NULL
-> atom_context to amdgpu_atom_parse_data_header() and the probe oopses:
-> 
->    BUG: kernel NULL pointer dereference, address: 0000000000000020
->    RIP: 0010:amdgpu_atom_parse_data_header+0xf/0xb0 [amdgpu]
->    Call Trace:
->     amdgpu_atomfirmware_mem_ecc_supported+0x5f/0x100 [amdgpu]
->     amdgpu_ras_init+0x653/0x8f0 [amdgpu]
->     amdgpu_device_init+0x165d/0x2690 [amdgpu]
->     amdgpu_driver_load_kms+0x14/0x80 [amdgpu]
->     amdgpu_pci_probe+0x247/0x650 [amdgpu]
-> 
-> Return false when there is no VBIOS image, as
-> amdgpu_atomfirmware_asic_init() already does for a NULL atom_context.
-> 
-> Fixes: cc0e91a75533 ("drm/amdgpu: Make VBIOS image read optional")
-> Co-developed-by: Sai Ankith Averineni <SaiAnkith.Averineni@amd.com>
-> Signed-off-by: Sai Ankith Averineni <SaiAnkith.Averineni@amd.com>
-> Signed-off-by: Praneeth Vallem <praneeth.vallem@amd.com>
-> ---
->   drivers/gpu/drm/amd/amdgpu/amdgpu_atomfirmware.c | 6 +++++-
->   1 file changed, 5 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_atomfirmware.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_atomfirmware.c
-> index 6d97cf355de7..a0b361443aee 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_atomfirmware.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_atomfirmware.c
-> @@ -654,7 +654,8 @@ int amdgpu_atomfirmware_get_vram_info(struct amdgpu_device *adev,
->   
->   /*
->    * Return true if vbios enabled ecc by default, if umc info table is available
-> - * or false if ecc is not enabled or umc info table is not available
-> + * or false if ecc is not enabled, umc info table is not available, or there is
-> + * no vbios image at all (AMDGPU_VBIOS_OPTIONAL devices may run without one)
->    */
->   bool amdgpu_atomfirmware_mem_ecc_supported(struct amdgpu_device *adev)
->   {
-> @@ -668,6 +669,9 @@ bool amdgpu_atomfirmware_mem_ecc_supported(struct amdgpu_device *adev)
->   	u32 umc_config1;
->   	adev->ras_default_ecc_enabled = false;
->   
-> +	if (!mode_info->atom_context)
-> +		return false;
-> +
+There are three pieces of work here:
 
-Thanks for the fix.
+1.
+This kernel series which adds new uapi to amdgpu.
 
-Please move the check to the caller side - 
-amdgpu_ras_query_ras_capablity_from_vbios
+2.
+A new IGT test cases for newly added UAPI, including a manual test case used
+with the actual checkpoint and restore process, which helped me find what
+doesn't work and to verify what I added.
 
-This call is also invalid amdgpu_atomfirmware_sram_ecc_supported when 
-vbios is not available.
+https://cgit.freedesktop.org/~tursulin/intel-gpu-tools/log/?h=amd-criu
 
-Thanks,
-Lijo
+The IGT starts out adding some very basic tests (first commit) which are laid
+out in order of increasing complexity.
 
+Following commits then add more tests and by the end, with all these series
+combined, they all pass apart from the forking subtest. But that one I am
+leaving out of scope for now.
 
->   	index = get_index_into_master_table(atom_master_list_of_data_tables_v2_1,
->   			umc_info);
->   
+(And to be clear, before this work, none of the tests cases can pass.)
+
+3.
+Changes to the amdgpu CRIU plugin which use the above uapi, among other changes.
+
+https://github.com/tursulin/criu/pull/new/amdgpu-render-node-rfc
+
+As a picture is worth a thousand words the best I can do is some from terminal
+pastes showing it all in action.
+
+Terminal 1:
+
+$ sudo ~/build-holo/tests/amdgpu/amd_criu --r busy-client-content
+IGT-Version: 2.3-ge37a85b91 (x86_64) (Linux: 7.1.0-rc2-cfs x86_64)
+Using IGT_SRANDOM=1779805687 for randomisation
+Opened device: /dev/dri/renderD128
+Starting subtest: busy-client-content
+Start checkpointing within 10 seconds...
+
+Now switch to terminal 2:
+
+$ sudo /usr/local/sbin/criu dump -t `pgrep amd_criu | head -1` \
+  -L /usr/local/lib/criu/ -vvv -o criu.log -j --link-remap --tcp-established \
+  --file-locks --ext-unix-sk
+
+Back to terminal 1:
+
+...
+Killed # This is normal - CRIU dump has saved and terminated the process
+
+Back to terminal 2, lets restore it:
+
+$ sudo /usr/local/sbin/criu restore  -L /usr/local/lib/criu/ -vvv \
+  -o restore.log --shell-job --link-remap --tcp-established --file-locks 
+  --ext-unix-sk
+Subtest busy-client-content: SUCCESS (10.739s)
+
+And that is it. Client which was busy looping submitting a SDMA_NOP IB was
+successfuly checkpointed and restored to completion. It both ran for the
+remainder of the indented duration and we checked buffer content was as
+expected at the end.
+
+There is definitely more to do. Play more with exported buffers, syncobjs,
+fences, buffer objects lists, but for now this looks like a small step in the
+right direction.
+
+v2:
+ * Dropped the reserved VM ID query.
+ * Made userptr address an explicit union in the bo list entry uapi.
+ * Changed copy buffer from synchronous to providing a fence to userspace.
+ * Rebased for removal of ctx->guilty.
+
+v3:
+ * Reworked for XArray context handling which landed in the meantime.
+ * Implemented feedback from Christian:
+   * Copy buffer:
+     * Use syncobj timeline instead of sync_file.
+     * Add offset and size support.
+     * Use DMA_RESV_USAGE_BOOKKEEP.
+   * Rework userptr detection and fetching of flags (new patches in series).
+
+v4:
+ * Catchup with upstream amdgpu changes.
+
+v5:
+ * Review feedback as per individual patch change logs.
+
+Tvrtko Ursulin (7):
+  drm/amdgpu: Check correct field in amdgpu_ttm_tt_is_userptr()
+  drm/amdgpu: Move amdgpu_ttm_tt_is_userptr() under conditional
+    compilation
+  drm/amdgpu: Extend amdgpu_ttm_tt_get_userptr() to return flags
+  drm/amdgpu: Extend listing of buffer handles with the userptr object
+    flag
+  drm/amdgpu: Add a new ioctl for listing client contexts
+  drm/amdgpu: Add context handle renaming operation
+  drm/amdgpu: Add driver managed buffer copy
+
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c  | 144 ++++++++++++++++++++++
+ drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c  |   4 +-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c  | 146 ++++++++++++++++++++++-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_gem.h  |   4 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c  |  46 +++----
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.h  |  16 ++-
+ drivers/gpu/drm/amd/amdkfd/kfd_chardev.c |   4 +-
+ include/uapi/drm/amdgpu_drm.h            |  67 ++++++++++-
+ 8 files changed, 393 insertions(+), 38 deletions(-)
+
+-- 
+2.56.0
 
