@@ -2,44 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2046D606A31D
-	for <amd-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 17:43:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C824E606A31A
+	for <amd-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 17:46:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I8obHn1p
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iAaSOQmw
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B448D10EC29;
-	Wed,  9 Dec 2026 17:43:20 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 67CC010E898;
+	Wed,  9 Dec 2026 17:46:23 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BD3F010E898
- for <amd-gfx@lists.freedesktop.org>; Wed,  9 Dec 2026 17:43:13 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5072510E898
+ for <amd-gfx@lists.freedesktop.org>; Wed,  9 Dec 2026 17:46:17 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id D610860E47;
- Wed,  9 Dec 2026 17:43:12 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D3DD1F0092B;
- Wed,  9 Dec 2026 17:43:12 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 915E960107;
+ Wed,  9 Dec 2026 17:46:16 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 391831F0092B;
+ Wed,  9 Dec 2026 17:46:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796838192;
- bh=LhqPqcdDk/pVr52ArSimALRy1yKU/a0Be2tQTiUa71c=;
+ s=k20260515; t=1796838376;
+ bh=sfLYHtqNa1rU5Lo1vuXwKc+iTV7bRwHn5jOpbCbePN8=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=I8obHn1pIvbri3pQnjfmrvpZX72oVr6755alAnnUMWyUxjKJF2uZrTUmBvIeH/D4F
- Ju9PaoeqmFqCnRLBzsZnP6V2Zhk9fWal85n6sW8nL4HOb1LjFqJfV34vQ7qXw/1l5F
- yl6uYSnRdwSRaYpLbXl6e2Vo1Sy2hWZNCcnyAh+YNQh/eY+vtfP6zZR04tBRKItHfV
- AjlbqvhNl8QUfNF/PetS+IWnA+EjrL9Mg5rpbQBVPFFpZvPgU0ET6mYRdu1Vh396C8
- 7lKJh7ES/ozD98Wk1DoL15YR8LKm7/TluF35ryzCz0BO53zn02fq5XatvRgmuTa3Ti
- RSjA8qOnpHffA==
-Message-ID: <sashiko-outbox-259311@kernel.org>
+ b=iAaSOQmwdengOUx4BVRvP9LgM5Fgbxl8xnqyAmVbIAGPiox8o4A1gONd5DZWMTQJj
+ nNF3tl+4QYb9TqLRWJVpw7wveuMNeLF8pAh7964GvR0osp8zC+2krFAhTWCDpCb8G+
+ Fp+/1LgujhThhMVA86azh1ClzkMAm5pz/GEMNlPXOrLmtXlVG9XbPNJ9fXxzkmZJeF
+ GW961Yl5DlB0FPftf5f4zcHUY81Ym3ju/NkS++GTzFmVEH65cidcnlbr5/6qzSTJTD
+ xGIiGj7QBxal4rPh/BUdAJkVO8ZO/okyVmBDIxL/bxVrOBr/MgFOYabHzrkudshi//
+ JQPMK4PCah2vA==
+Message-ID: <sashiko-outbox-259313@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 4/7] drm/amdgpu: Extend listing of buffer handles
- with the userptr object flag
+Subject: Re: [PATCH v6 7/7] drm/amdgpu: Add driver managed buffer copy
 To: "Tvrtko Ursulin" <tvrtko.ursulin@igalia.com>, amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261209171337.57970-5-tvrtko.ursulin@igalia.com>
+In-Reply-To: <20261209171337.57970-8-tvrtko.ursulin@igalia.com>
 References: <20261209171337.57970-1-tvrtko.ursulin@igalia.com>
- <20261209171337.57970-5-tvrtko.ursulin@igalia.com>
+ <20261209171337.57970-8-tvrtko.ursulin@igalia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 17:43:12 +0000
+Date: Wed, 09 Dec 2026 17:46:15 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -58,179 +57,265 @@ X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 9 potential
 issues to consider:
-- [High] drm/amdgpu: unchecked/unlocked ttm read in
-  amdgpu_gem_list_handles_ioctl()
-- [High] drm/amdgpu: unlocked bo->tbo.ttm UAF in
-  amdgpu_gem_list_handles_ioctl()
-- [Medium] drm/amdgpu: internal AMDGPU_BO_FLAG_USERPTR leaked in
-  amdgpu_gem_op_ioctl()
-- [Medium] drm/amdgpu: AMDGPU_BO_FLAG_USERPTR leaks via
-  AMDGPU_GEM_OP_GET_GEM_CREATE_INFO
-- [Low] drm/amdgpu: AMDGPU_BO_FLAG_USERPTR collides with KFD bit 63 BO
-  flag
-- [Low] drm/amdgpu: commit message cites alignment instead of userptr
-  union member
+- [High] drm/amdgpu: missing dst_bo dma_resv sync in
+  amdgpu_gem_copy_buffer_ioctl()
+- [High] drm/amdgpu: too few dma_resv fence slots in
+  amdgpu_gem_copy_buffer_ioctl()
+- [High] drm/amdgpu: missing domain validation in
+  amdgpu_gem_copy_buffer_ioctl()
+- [High] drm/amdgpu: unvalidated userptr DMA UAF in
+  amdgpu_gem_copy_buffer_ioctl()
+- [High] drm/amdgpu: OOB dma_address read in amdgpu_ttm_map_buffer() on
+  TMZ GART BO
+- [High] drm/amdgpu: OOB VRAM access in amdgpu_ttm_map_buffer() on
+  large-page kernels
+- [Medium] drm/amdgpu: missing dst_bo TMZ check in
+  amdgpu_gem_copy_buffer_ioctl()
+- [Medium] drm/amdgpu: overlapping range copy bug in
+  amdgpu_gem_copy_buffer_ioctl()
+- [Medium] drm/amdgpu: race on num_move_entities in
+  amdgpu_gem_copy_buffer_ioctl()
 --
 
-commit a6d00503d986388ded8fcdc5302c34d277c8c5ed
+commit 48051ecdad1ab08d4663055a174c8a7aa13b863c
 Author: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
 
-drm/amdgpu: Extend listing of buffer handles with the userptr object flag
+drm/amdgpu: Add driver managed buffer copy
 
-This commit adds AMDGPU_BO_FLAG_USERPTR to track userptr buffer objects and
-extends DRM_IOCTL_AMDGPU_GEM_LIST_HANDLES to report userptr handles along
-with their userspace address and creation flags.
-
-> The existing struct drm_amdgpu_gem_list_handles_entry is used with the
-> userptr creation flags places in alloc_flags, while the alignment field
-> contains the userspace address.
-
-[Severity: Low]
-This isn't a bug, but the commit message says the alignment field contains
-the userspace address, whereas the diff replaces alignment with an anonymous
-union and populates the new userptr member instead.
+This commit exposes the kernel's TTM buffer copy path to userspace via a new
+DRM_IOCTL_AMDGPU_GEM_COPY_BUFFER ioctl so buffer contents can be copied
+without GPU virtual memory mappings or dma-buf exports.
 
 > diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c b/drivers/gpu/drm/am=
 d/amdgpu/amdgpu_gem.c
-> index 65e7dd4aa14f6..8ef04463cf12d 100644
+> index 8ef04463cf12d..9ee062dc1839a 100644
 > --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c
 > +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c
-[ ... ]
-> @@ -610,6 +613,7 @@ int amdgpu_gem_userptr_ioctl(struct drm_device *dev, =
-void *data,
->  	bo->preferred_domains =3D AMDGPU_GEM_DOMAIN_GTT;
->  	bo->allowed_domains =3D AMDGPU_GEM_DOMAIN_GTT;
->  	bo->parent =3D amdgpu_bo_ref(fpriv->vm.root.bo);
-> +	bo->flags |=3D AMDGPU_BO_FLAG_USERPTR;
->  	r =3D amdgpu_ttm_tt_set_userptr(&bo->tbo, args->addr, args->flags);
-
-[Severity: Medium]
-Does setting AMDGPU_BO_FLAG_USERPTR on bo->flags leak an internal flag bit
-to userspace through amdgpu_gem_op_ioctl()?
-
-In AMDGPU_GEM_OP_GET_GEM_CREATE_INFO, amdgpu_gem_op_ioctl() copies
-robj->flags directly into info.domain_flags without masking out
-AMDGPU_BO_INTERNAL_FLAGS.  Passing those returned domain_flags back into
-DRM_IOCTL_AMDGPU_GEM_CREATE then fails with -EINVAL because bit 63 is not in
-AMDGPU_GEM_CREATE_SETTABLE_MASK.  Masking with ~AMDGPU_BO_INTERNAL_FLAGS in
-amdgpu_gem_op_ioctl() would keep internal flags out of the UAPI output.
-
-[Severity: Medium]
-Can AMDGPU_GEM_OP_GET_GEM_CREATE_INFO now expose bit 63 in
-drm_amdgpu_gem_create_in.domain_flags for any GEM userptr BO?
-
-Unlike amdgpu_gem_list_handles_ioctl(), AMDGPU_GEM_OP_GET_GEM_CREATE_INFO
-does not filter robj->flags against UAPI-visible flags, so an unprivileged
-render-node caller querying a userptr handle receives the undocumented
-kernel-internal AMDGPU_BO_FLAG_USERPTR bit.
 
 [ ... ]
 
-> @@ -1295,14 +1299,23 @@ int amdgpu_gem_list_handles_ioctl(struct drm_devi=
+> @@ -1332,6 +1333,170 @@ int amdgpu_gem_list_handles_ioctl(struct drm_devi=
 ce *dev, void *data,
-> =20
->  		bo_entry =3D &bo_entries[bo_index];
-> =20
-> -		bo_entry->size =3D amdgpu_bo_size(bo);
-> -		bo_entry->alloc_flags =3D bo->flags & AMDGPU_GEM_CREATE_SETTABLE_MASK;
-> -		bo_entry->preferred_domains =3D bo->preferred_domains;
->  		bo_entry->gem_handle =3D id;
-> -		bo_entry->alignment =3D (u64)bo->tbo.page_alignment << PAGE_SHIFT;
-> -
-> -		if (bo->tbo.base.import_attach)
-> -			bo_entry->flags |=3D AMDGPU_GEM_LIST_HANDLES_FLAG_IS_IMPORT;
-> +		bo_entry->size =3D amdgpu_bo_size(bo);
-> +		if (bo->flags & AMDGPU_BO_FLAG_USERPTR) {
-> +			u32 flags;
+
+[ ... ]
+
+> +	if (check_add_overflow(args->src_offset, args->copy_size, &end) ||
+> +	    end > amdgpu_bo_size(src_bo)) {
+> +		r =3D -E2BIG;
+> +		goto err_sizes;
+> +	}
 > +
-> +			bo_entry->flags =3D AMDGPU_GEM_LIST_HANDLES_FLAG_IS_USERPTR;
-> +			amdgpu_ttm_tt_get_userptr(&bo->tbo, &bo_entry->userptr,
-> +						  &flags);
-> +			bo_entry->alloc_flags =3D flags;
-> +		} else {
+> +	if (check_add_overflow(args->dst_offset, args->copy_size, &end) ||
+> +	    end > amdgpu_bo_size(dst_bo)) {
+> +		r =3D -E2BIG;
+> +		goto err_sizes;
+> +	}
+> +
+> +	drm_exec_init(&exec, DRM_EXEC_INTERRUPTIBLE_WAIT |
+> +			     DRM_EXEC_IGNORE_DUPLICATES, 0);
+
+[Severity: Medium]
+Can an overlapping same-BO copy silently corrupt data here?
+
+DRM_EXEC_IGNORE_DUPLICATES permits src_bo =3D=3D dst_bo, and the offset che=
+cks
+do not reject overlapping byte ranges.  amdgpu_ttm_copy_mem_to_mem() copies
+strictly forward in chunks, so when src_offset < dst_offset < src_offset +
+copy_size, earlier writes overwrite unread source bytes.
+
+> +	drm_exec_until_all_locked(&exec) {
+> +		r =3D drm_exec_prepare_obj(&exec, &src_bo->tbo.base, 1);
+> +		drm_exec_retry_on_contention(&exec);
+> +		if (r)
+> +			goto err_unlock;
+> +
+> +		r =3D drm_exec_prepare_obj(&exec, &dst_bo->tbo.base, 1);
+> +		drm_exec_retry_on_contention(&exec);
+> +		if (r)
+> +			goto err_unlock;
+> +	}
 
 [Severity: High]
-Can ignoring the return value of amdgpu_ttm_tt_get_userptr() leak 4 bytes of
-uninitialized kernel stack memory to userspace in bo_entry->alloc_flags?
+Is reserving one fence slot per BO before ttm_bo_validate() enough to avoid
+a BUG_ON in dma_resv_add_fence()?
 
-If the thread group leader that created a validated userptr BO exits while
-another thread or process still holds the drm_file, gtt->usertask->mm
-becomes NULL and amdgpu_ttm_tt_get_usermm() returns NULL.  That bypasses the
-userptr checks in AMDGPU_GEM_OP_SET_PLACEMENT and amdgpu_bo_list_create(),
-allowing a subsequent DRM_IOCTL_AMDGPU_CS to migrate the BO to VRAM via
-ttm_bo_move_to_ghost(), which sets bo->tbo.ttm =3D NULL while
-AMDGPU_BO_FLAG_USERPTR remains set.
+When ttm_bo_validate() performs an accelerated move, ttm_bo_handle_move_mem=
+()
+calls dma_resv_reserve_fences(bo->base.resv, 1), which is a no-op when one
+slot is already free, and ttm_bo_move_accel_cleanup() consumes that slot
+with a DMA_RESV_USAGE_KERNEL fence.
 
-On any later DRM_IOCTL_AMDGPU_GEM_LIST_HANDLES call,
-amdgpu_ttm_tt_get_userptr() returns -EINVAL without writing *user_flags, so
-the uninitialized stack variable flags is copied into bo_entry->alloc_flags
-and returned to userspace via copy_to_user().
+Because DMA_RESV_USAGE_KERNEL has lower numeric value than
+DMA_RESV_USAGE_WRITE and DMA_RESV_USAGE_READ, dma_resv_add_fence() cannot
+reuse that slot later and hits BUG_ON(fobj->num_fences >=3D fobj->max_fence=
+s).
+Reserving the copy fence slot after validation would avoid this.
+
+> +	r =3D ttm_bo_validate(&src_bo->tbo, &src_bo->placement, &ctx);
+> +	if (r)
+> +		goto err_unlock;
+> +
+> +	r =3D ttm_bo_validate(&dst_bo->tbo, &dst_bo->placement, &ctx);
+> +	if (r)
+> +		goto err_unlock;
 
 [Severity: High]
-Can reading bo->tbo.ttm here without holding bo->tbo.base.resv cause a
-use-after-free on struct amdgpu_ttm_tt?
+Will ttm_bo_validate() leave an evicted or special-domain BO outside VRAM
+and GTT, causing SDMA to access GPU MC address 0?
 
-amdgpu_gem_list_handles_ioctl() holds only filp->table_lock, which pins the
-GEM object in filp->object_idr but does not protect bo->tbo.ttm.  Once the
-creating process exits and gtt->usertask->mm becomes NULL, a second process
-sharing the drm_file can set AMDGPU_GEM_DOMAIN_VRAM via
-AMDGPU_GEM_OP_SET_PLACEMENT and submit a CS to migrate the BO to VRAM while
-racing with DRM_IOCTL_AMDGPU_GEM_LIST_HANDLES:
+amdgpu_evict_flags() overwrites bo->placement with AMDGPU_GEM_DOMAIN_CPU on
+eviction, so validating against the stale bo->placement without calling
+amdgpu_bo_placement_from_domain() leaves evicted BOs in TTM_PL_SYSTEM.  For
+TTM_PL_SYSTEM and special domains such as GDS or DOORBELL,
+amdgpu_ttm_domain_start() returns 0, directing SDMA to MC address 0 plus
+offset.
 
-CPU0                                CPU1
-amdgpu_gem_list_handles_ioctl()
-  spin_lock(&filp->table_lock)
-  amdgpu_ttm_tt_get_userptr()
-    if (!tbo->ttm)  /* non-NULL */
-                                    amdgpu_cs_ioctl()
-                                      dma_resv_lock(bo->tbo.base.resv)
-                                      ...
-                                        ttm_bo_move_to_ghost()
-                                          bo->ttm =3D NULL
-                                          ttm_bo_put(ghost_obj)
-                                            ...
-                                              amdgpu_ttm_backend_destroy()
-                                                kfree(gtt)
-    gtt =3D (void *)tbo->ttm
-    *user_addr =3D gtt->userptr  <-- use-after-free
+In addition, AMDGPU_PL_PREEMPT resources trigger a WARN_ON in
+amdgpu_ttm_map_buffer(), and pinned BOs fail ttm_bo_validate() with -EINVAL
+when their cached placement does not match their current resource.
 
-Because amdgpu_ttm_backend_destroy() frees gtt with plain kfree(), CPU0
-reads freed or reallocated slab memory (and copies it to userspace) or hits
-a NULL pointer dereference if tbo->ttm is reloaded.  Storing the immutable
-userptr address and flags directly on struct amdgpu_bo (or locking
-bo->tbo.base.resv after dropping filp->table_lock) and checking
-AMDGPU_BO_FLAG_USERPTR instead of amdgpu_ttm_tt_get_usermm() in the
-placement and BO-list paths would avoid this.
+> +	src_mem.bo =3D &src_bo->tbo;
+> +	src_mem.mem =3D src_bo->tbo.resource;
+> +	src_mem.offset =3D args->src_offset;
+> +	dst_mem.bo =3D &dst_bo->tbo;
+> +	dst_mem.mem =3D dst_bo->tbo.resource;
+> +	dst_mem.offset =3D args->dst_offset;
 
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_object.h b/drivers/gpu/drm=
-/amd/amdgpu/amdgpu_object.h
-> index 33a1bfce79e10..226e0d7b67d00 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_object.h
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_object.h
-> @@ -100,6 +100,12 @@ struct amdgpu_bo_va {
->  	bool				userq_va_mapped;
->  };
-> =20
-> +/* Internal flags growing top-down, while UAPI flags grow bottom-up. */
-> +#define AMDGPU_BO_FLAG_USERPTR BIT_ULL(63)
+[Severity: High]
+Could a non-PAGE_SIZE-aligned offset on an encrypted VRAM BO cause
+out-of-bounds VRAM DMA on kernels with PAGE_SIZE > 4 KiB?
+
+When tmz is true, amdgpu_ttm_map_buffer() maps the buffer through a GART
+window and adds offset =3D mm_cur->start & ~PAGE_MASK to *addr.  In the VRAM
+branch, however, it does not mask mm_cur->start with PAGE_MASK:
+
+drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c:amdgpu_ttm_map_buffer() {
+	...
+	} else {
+		u64 pa =3D mm_cur->start + adev->vm_manager.vram_base_offset;
+
+		amdgpu_gart_map_vram_range(adev, pa, 0, num_pages, flags, cpu_addr);
+	}
+}
+
+Because amdgpu_gmc_set_pte_pde() only masks the low 12 bits, bits
+[PAGE_SHIFT-1:12] of the offset are applied twice, shifting SDMA access up
+to PAGE_SIZE - 4096 bytes past the end of the BO.
+
+> +	if (amdgpu_ttm_tt_is_readonly(dst_bo->tbo.ttm)) {
+> +		r =3D -EACCES;
+> +		goto err_unlock;
+> +	}
+
+[Severity: High]
+Does allowing userptr BOs here open an SDMA DMA use-after-free on host
+pages?
+
+This check lets userptr BOs proceed without validating user pages via HMM,
+taking adev->notifier_lock, or attaching the copy fence to
+bo->parent->tbo.base.resv.  When a user VMA is unmapped,
+amdgpu_hmm_invalidate_gfx() waits only on bo->parent->tbo.base.resv and
+leaves stale dma_address entries in TTM_PL_TT:
+
+CPU0                              CPU1
+amdgpu_gem_copy_buffer_ioctl()
+  amdgpu_ttm_copy_mem_to_mem()
+  dma_resv_add_fence(bo->resv)
+                                  amdgpu_hmm_invalidate_gfx()
+                                    lock(&adev->notifier_lock)
+                                    dma_resv_wait_timeout(parent->resv)
+                                    unlock(&adev->notifier_lock)
+                                  /* host pages freed while SDMA runs */
+SDMA accesses freed pages         <-- use-after-free
+
+Unpopulated userptr BOs can also pass NULL page pointers to
+sg_alloc_table_from_pages() in amdgpu_ttm_tt_pin_userptr().
+
+> +	if (!drm_dev_enter(dev, &idx)) {
+> +		r =3D -ENODEV;
+> +		goto err_unlock;
+> +	}
 > +
-> +/* Update when adding new internal flags. */
-> +#define AMDGPU_BO_INTERNAL_FLAGS (AMDGPU_BO_FLAG_USERPTR)
-> +
->  struct amdgpu_bo {
+> +	e =3D atomic_inc_return(&adev->mman.next_move_entity) %
+> +			      adev->mman.num_move_entities;
 
-[Severity: Low]
-Does AMDGPU_BO_FLAG_USERPTR collide with AMDGPU_AMDKFD_CREATE_USERPTR_BO
-defined earlier in amdgpu_object.h as (1ULL << 63)?
+[Severity: Medium]
+Can a concurrent PCI shutdown zero adev->mman.num_move_entities before this
+modulo and trigger a divide-by-zero oops?
 
-amdgpu_amdkfd_gpuvm_alloc_memory_of_gpu() sets
-AMDGPU_AMDKFD_CREATE_USERPTR_BO on bo->flags for KFD userptr BOs, while
-AMDGPU_BO_INTERNAL_FLAGS omits it.  Consolidating the two macros or
-assigning a distinct internal bit would avoid silent aliasing between KFD
-and GEM userptr flags.
+num_move_entities is checked only at function entry before sleeping in
+drm_exec_prepare_obj() and ttm_bo_validate().  During reboot or kexec,
+amdgpu_pci_shutdown() runs without freezing userspace or calling
+drm_dev_unplug(), so drm_dev_enter() still succeeds:
+
+CPU0                              CPU1
+amdgpu_gem_copy_buffer_ioctl()
+  check num_move_entities !=3D 0
+  ttm_bo_validate() /* sleeps */
+                                  amdgpu_pci_shutdown()
+                                    amdgpu_device_suspend()
+                                      amdgpu_ttm_disable_buffer_funcs()
+                                        amdgpu_ttm_buffer_entity_fini()
+                                        num_move_entities =3D 0
+  drm_dev_enter() /* succeeds */
+  % adev->mman.num_move_entities  <-- divide-by-zero
+
+If CPU0 runs slightly earlier while buffer_funcs_enabled is still true,
+amdgpu_ttm_copy_mem_to_mem() can also submit to a finalized move entity
+with a destroyed mutex and freed GART node.
+
+> +	r =3D amdgpu_ttm_copy_mem_to_mem(adev, &adev->mman.move_entities[e],
+> +				       &src_mem, &dst_mem,
+> +				       args->copy_size,
+> +				       amdgpu_bo_encrypted(src_bo),
+> +				       src_bo->tbo.base.resv, &fence);
+
+[Severity: High]
+Does omitting dst_bo->tbo.base.resv here allow the SDMA copy to race with
+in-flight operations on dst_bo?
+
+amdgpu_ttm_copy_mem_to_mem() forwards its single resv argument to
+amdgpu_ttm_prepare_job(), which adds scheduler dependencies only from
+src_bo->tbo.base.resv.  A newly allocated VRAM destination BO carries an
+asynchronous clear fence from amdgpu_bo_create() on a separate clear
+entity, so the clear job can run concurrently and zero out newly copied
+data.
+
+[Severity: Medium]
+Should this check that src_bo and dst_bo have matching
+AMDGPU_GEM_CREATE_ENCRYPTED flags?
+
+amdgpu_ttm_copy_mem_to_mem() applies the single tmz flag to both the source
+and destination GART mappings and the SDMA copy packet.  Copying between an
+encrypted BO and an unencrypted BO either writes plaintext into a TMZ
+buffer or maps a non-TMZ destination with AMDGPU_PTE_TMZ, corrupting the
+destination contents.
+
+[Severity: High]
+Would a TMZ copy involving a GART-bound TTM_PL_TT BO read out of bounds
+past bo->ttm->dma_address[]?
+
+When a GTT BO is bound via amdgpu_ttm_alloc_gart(), amdgpu_res_first()
+includes the GART aperture page offset node->start in cur->start.  With
+tmz set, amdgpu_ttm_map_buffer() skips the direct-access path and indexes
+bo->ttm->dma_address[] with mm_cur->start >> PAGE_SHIFT instead of a
+BO-relative page index:
+
+drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c:amdgpu_ttm_map_buffer() {
+	...
+	if (mem->mem_type =3D=3D TTM_PL_TT) {
+		dma_addr_t *dma_addr;
+
+		dma_addr =3D &bo->ttm->dma_address[mm_cur->start >> PAGE_SHIFT];
+		amdgpu_gart_map(adev, 0, num_pages, dma_addr, flags, cpu_addr);
+	...
+}
+
+amdgpu_gart_map() then reads out-of-bounds kernel heap memory and programs
+it as physical DMA addresses into the GART window PTEs.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209171337.5797=
-0-1-tvrtko.ursulin@igalia.com?part=3D4
+0-1-tvrtko.ursulin@igalia.com?part=3D7
