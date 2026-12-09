@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86629606A325
-	for <amd-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 19:09:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCDB6606A327
+	for <amd-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 19:09:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=HRK0axdm
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=d0yt3cu0
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2807A112576;
-	Wed,  9 Dec 2026 19:09:05 +0000 (UTC)
-Received: from CH4PR04CU002.outbound.protection.outlook.com
- (mail-northcentralusazon11013038.outbound.protection.outlook.com
- [40.107.201.38])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9275C112576
- for <amd-gfx@lists.freedesktop.org>; Wed,  9 Dec 2026 19:08:59 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 739FF112590;
+	Wed,  9 Dec 2026 19:09:10 +0000 (UTC)
+Received: from CH5PR02CU005.outbound.protection.outlook.com
+ (mail-northcentralusazon11012031.outbound.protection.outlook.com
+ [40.107.200.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 49717112591
+ for <amd-gfx@lists.freedesktop.org>; Wed,  9 Dec 2026 19:09:01 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=U843OsBlJGkgXqj+lWzvG767HJwgpKkTHxeoPOx1copYgY0kCNG3GpHO8jIh3k1AzlsJrGfHK3UtyJfrhAqoLOPx5ZJlXJixBwDzw+FIBgOkvZDshdkYYzliEgY0EGqYcR3GhYekuoC+P2exWMFQUDl58aFfGX5RN+9HQ119Z2/4pbGnGd4Z6+KwA6i7aRwPzquE1JLzB0RjdC5jkyE9/bP15vJ/tQZv2LL7fC/eBtAL9/wDjicQTxTtehvaZzRzwkIcn3hQ1H31tvYeQiuDA2BhfN0PtDSpUt1tJ/x3YM0MWugtE6yAZW4ziKPQo5zttUfI9LO3S14N0Yf60WdR+w==
+ b=DA8mR7wiNpCoBcansLuYCWmxDT4mZUBOqqN1LXliukfTBBBLsJkAg9kWiGOVJWHd6Ks/85NDrE6vGe2UgYwRlibBF+5Ru7AYVp9DOXtw9ONgwzPY8FSjgqRkYvLatEVx/oiYyoURKUiFMJQbfemL9lV5JOg7CzOjdnk7gd6hqSqaXio3s0bDN5RdR+vR9q/8KAnCeu1YtWHQ4bxBWq9ZZJg4kClCdNbeelCufLitbOgJ/SGtekrnCi5UJfkQDnquDBnUdMVt1ZWSAg1BBSuywyNKkwxkQZH4r99LeARBpr+m2pEtJyfnwBvPQpkLZbFtVm2d8uB78G/KwMXyedmqpA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=tNHamTKFpkzm7ZAaBqGj2ZAB8Ce+E1goSFoUchUVMW4=;
- b=Jd7AEP3GhN5NsrV4ZFxC2iwmwiiyszyRHrPm7JomxGss6hSVwxbSxvtgxWhdY1Llq9TMnJOpd8s6jQSAhQ/nzqgNkrhFvvMwg8y5ln4J7krxanzDVtra8zh8vqsJ5eHe3qSOnfQxx7/2n/hZgdMOYWOwijVJn9pqC/tGaV9CCj+O17bSzbTIqbSgTgppifgVBpAYxERlHMnMY4KhYrj9cXTTfqUqxTb64/s7gau5XUeyIgOtnkuAoNj8hcm1xoZypcTgSvVc2szr/ukqEOKSeZqFkOWaefwgcI1uzNskoJ+doJzns5++XvzGOTkpbSeWvrxuimFN7SG9gFnLpEZ80w==
+ bh=WsLBAzvJIYozy5hvI9e4P6KGPvv/csrWnFRXMm7QQOg=;
+ b=DgUsHlsKUE3ujbF73BrVR+vokruSxFEuT3xySqSoVsdouOuAeZZ622L1i5LhzJ94H70C5W7gofdj3S07gL8L5QfBoVRXERioqZ/mYgcWLchVzbbiUrMEGLorze5tSWy56iuIbiTuesvfqL1VR805VbbZ06eq8POWAjH4qx7YfgopKsZnH5jA7bDQs0HCrpTNaAClAXW14CAFJF4PorHb3vy+UlweIY4XH07e7mIIYqiSqxWEHY5GnsX3Z9iTWxZwStb20gr3inJW79RN6Bpjil2qrHCKTLzXCZYpa2aMxLDnU0l5ainn7mBEKF12J1hJksytm7ijmUxaKYUyK9U2Pg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=tNHamTKFpkzm7ZAaBqGj2ZAB8Ce+E1goSFoUchUVMW4=;
- b=HRK0axdmzIr3X9jc79qYRR8YqR4ikhjF8siWcLtBero6RWN2EQ3umMqkXowln5oEfIJ/nzt4olveA6XuCvVydZG3TBAp2pRAQw7ESvB6A/9kItzzb2FzXYdBkX4pUkeX/udeINxQJU7lUiO3ej2KFMqBjtI0lplydrk63C2PBWA=
+ bh=WsLBAzvJIYozy5hvI9e4P6KGPvv/csrWnFRXMm7QQOg=;
+ b=d0yt3cu0pEWYy0RrxNe8gpuJ9zePg/ERgaxsGx98QaIe11ZRrYRGNzeaRfhbqcEmss7IZVdOEY7BzdfSaGHN2ivz5NABMKuwUkXLVzyl2Diiodh1dOa9zR/+mAhH/TRo2ihbjnJSOjoBLPwKyVSyqcN5ar00tIDlOyn848QCdos=
 Received: from SJ0PR03CA0132.namprd03.prod.outlook.com (2603:10b6:a03:33c::17)
- by DS2PR12MB320397.namprd12.prod.outlook.com (2603:10b6:8:70d::16)
+ by PH7PR12MB7938.namprd12.prod.outlook.com (2603:10b6:510:276::9)
  with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 9 Dec 2026
- 19:08:57 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Wed, 9 Dec
+ 2026 19:08:55 +0000
 Received: from SJ1PEPF000026C7.namprd04.prod.outlook.com
- (2603:10b6:a03:33c:cafe::75) by SJ0PR03CA0132.outlook.office365.com
+ (2603:10b6:a03:33c:cafe::84) by SJ0PR03CA0132.outlook.office365.com
  (2603:10b6:a03:33c::17) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.592.8 via Frontend Transport; Wed, 9
- Dec 2026 19:08:57 +0000
+ Dec 2026 19:08:55 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com;
  dkim=none (message not signed)
@@ -49,14 +49,18 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
 Received: from satlexmb08.amd.com (165.204.84.17) by
  SJ1PEPF000026C7.mail.protection.outlook.com (10.167.244.104) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Wed, 9 Dec 2026 19:08:57 +0000
-Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb08.amd.com
+ 15.21.709.6 via Frontend Transport; Wed, 9 Dec 2026 19:08:55 +0000
+Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb08.amd.com
  (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 9 Dec
- 2026 13:08:55 -0600
+ 2026 13:08:49 -0600
+Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 9 Dec
+ 2026 13:08:49 -0600
 Received: from box-0.amd.com (10.180.168.240) by satlexmb08.amd.com
  (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Wed, 9 Dec 2026 13:08:49 -0600
+ Transport; Wed, 9 Dec 2026 13:08:43 -0600
 From: <ivan.lipski@amd.com>
 To: <amd-gfx@lists.freedesktop.org>
 CC: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
@@ -66,10 +70,10 @@ CC: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
  <Ray.Wu@amd.com>, Ivan Lipski <ivan.lipski@amd.com>, Alex Hung
  <alex.hung@amd.com>, James Lin <PingLei.Lin@amd.com>, Chenyu Chen
  <Chen-Yu.Chen@amd.com>, Ray Wu <ray.wu@amd.com>
-Subject: [PATCH 13/52] drm/amd/display: Compute FRL MST DSC bandwidth in 64
- bits
-Date: Wed, 9 Dec 2026 14:04:01 -0500
-Message-ID: <20261209190716.1867917-14-ivan.lipski@amd.com>
+Subject: [PATCH 12/52] drm/amd/display: Bound the DMCUB tracebuffer debugfs by
+ its window
+Date: Wed, 9 Dec 2026 14:04:00 -0500
+Message-ID: <20261209190716.1867917-13-ivan.lipski@amd.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261209190716.1867917-1-ivan.lipski@amd.com>
 References: <20261209190716.1867917-1-ivan.lipski@amd.com>
@@ -79,29 +83,29 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ1PEPF000026C7:EE_|DS2PR12MB320397:EE_
-X-MS-Office365-Filtering-Correlation-Id: eda448e7-676d-437f-5678-08df5627e031
+X-MS-TrafficTypeDiagnostic: SJ1PEPF000026C7:EE_|PH7PR12MB7938:EE_
+X-MS-Office365-Filtering-Correlation-Id: 7db54c7d-694c-4120-555f-08df5627dee4
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|82310400026|23010399003|1800799024|36860700016|376014|11063799006|18002099003|22082099003|261022105027099003|10067099003|261022075727099003|56012099006|261026121527099003|261028144727099003|261021121427099003|261026140227099003|261102123227099003|261021123027099003|261009223027099003;
-X-Microsoft-Antispam-Message-Info: aE3uKE4sWXmutZmiACQpCJtWfpf9UbVycVyEgonllbZhi2AiV0eVYY766BRVyBOVE6srKSFSK3TloQkr1WqeNFt0p8OneW16NHUCIwOD68jj8gtLzwcM4stGb5LBLqErrWMxC+M25Ry86X1BGecDshhJx66vcegSix+5WXzBwY4KJE9mGH6f3ssSYGz1MlteL9R8vcDfBpW2UiOcfnyLasG6Dxsn+oquOmnl2qvfR4x2f0IE+12DwGub54psSImpKGuYINhle5oXbq3/+nqvxFgBmfKXAzY5vppNJDH7aKA5K03eofvsfV1dQjJ0fHtkvkxsrVCEh2dLWB7F4QkesZWrEhIT9HUOoCEvAY1KYHPraO1YP873Y2gXfrrxpV+ZNPc6UxBNVCY4pTWvCy9Vyqcl7xaL7DkWT3vP0XZCQiR2irjx55vHfbIzMJ8/EbbIaPRvcuBohm/7CXucvILca7LwjVZlukdJ/34frrT6tKh9OrAQEzoF51OmZk++wwONHeJVNjNJkNzZ6Xx/G3Z9MLuVDTJ9VB/KqOgbJgLd/qk2Ayq5bAgFIQ4dOz2u2aJq4g/FklLZxvuCoqWt/m/zdvjkFwbbrDc9NnGxCccKCrESLdynQfFltsSQdJHgElTeBw5q/aLSFSZdCNu6S2gXABKEjjzRIgrh9B7VDYxoDk9WhONHrFZBXn2dToL9EGO7D9t1gpv5hSWxfCgbBynjWw==
+ ARA:13230040|376014|1800799024|23010399003|82310400026|36860700016|18002099003|22082099003|56012099006|261021121427099003|261009223027099003|261021123027099003|261102123227099003|5023799004|261026121527099003|11063799006|10067099003;
+X-Microsoft-Antispam-Message-Info: 6SANV45eOSzqIFIWeZ/C5gE7/2UmVeUZ36NyM+GtY59YOICaCeNINL2ypq7mrwm67Oij5VObm7P9eDN3d8PlPsR0zuuai+0RWWalbauYG7c3j5bUeuuypvARnCU5i4wH+pS7Yu7B8OZurDqnc9yFwKfNPXEwdRc0ICWqWxL+tTwAhqSzUqq6WS5oUmYoQOD0hRd8f3RvDXPC553428uSFu/8vY+J7Qw8GM87xoE3S0pqUOvOF0AzykIB+mgTYvwgV6tTydE1kfrVodyHmeqnhkSUTeWiwOhZ7wnc1h9J4q4EamT1pkc16ctPhpZX1etKESA11JCbwVcMOwuDGkpJ1QtOUzr2iU4yfxJQkIqBuAKmqaF18odIO9pEcVmapjTdFBtiQrCHIPF7iuI6GF08UzKsTisqn81j+yeEZeawlMh1zg6aOa7MApOBcevDLUIUlAsBOVC8jRsG+egAxdYnyvVJQlQ1Qge6dHQUULEMvSdOUBTrQfVT8VsJfonBgqD848xbrbdJPGORUfcrUhgB/B4JRg2Cbag9I5F6iROtP9tGDrrwuBAu+W8ILI8JxVP2UMY+UF+d8o/M6f+66Vv2Pbtgt31NX+xnFaCEWzBiTRv1tvixNvfP8CKJNnH+haYzW08tJM8OJSmPrssXkv61o3XbGAys7JZd0i9aTi44M0fNQXCmb6Gt9uK8iyRhpTlmjptSHiE7TR7+dfS9OOMqgA==
 X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:satlexmb08.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(82310400026)(23010399003)(1800799024)(36860700016)(376014)(11063799006)(18002099003)(22082099003)(261022105027099003)(10067099003)(261022075727099003)(56012099006)(261026121527099003)(261028144727099003)(261021121427099003)(261026140227099003)(261102123227099003)(261021123027099003)(261009223027099003);
+ SFS:(13230040)(376014)(1800799024)(23010399003)(82310400026)(36860700016)(18002099003)(22082099003)(56012099006)(261021121427099003)(261009223027099003)(261021123027099003)(261102123227099003)(5023799004)(261026121527099003)(11063799006)(10067099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: X6NW3M2MU9tgbqaMmNJDJE845UOQbJ82yh+341EHRhC5oEya86ZWfNwHIo9ArDqSQEnbVSTxijoL6i46bZRfu6/ksqdv5UOn6pbNfuNTdTBPHJWebhbEWuqQNWPP89PR4skbydLYP84864KAJYI2DBdQaRrapv245hWG/+EfKUow8ze3rlzNMuOCTUl++33NtLt+QRFuX5xTdyUEF2+9+/xJ5nN2LkT4q8npbqrN3j34YF7Pi4kxhG3OPjKsu+9J4mkWqz6tLUi61Q1cVmel36V822dKiI/ikDHc2QTbnOKT0WmYltxpugjOjQQ+sYK0lyD/grVjdBjFLE8q+cRwjkIriFB5jswQqUgIe5Gdglk5/yU/ri5oZwH3gvDbJUK55QTqSXloRsmOYi/YArTeAgC355frmPzYJZhJYgvbCyx0GUgk2oVJnmepVxobF/M+
+X-MS-Exchange-AntiSpam-MessageData-0: 4RznR2bkfksLsSA4lXaVUz69W1N4bFJnYCuUCYOyWfb5clyHG/7j4uJ/B/rFzq7qavBSQuMghKuterV6Yx6IDrO238Av3Vm0dJLjrAYIPzFRT3HkcqZzCAxAyhSxMLiftQUBBvk88f5B3R5ggOp4iD+QN9pXaDs/8Ol0HAxKni+/Ohs9+vJcQ7nH7ToFKdQjn5ZTQbPlgKVxxIMjpxJQGsaVzlxRKKwP6HNKIeTrvdIg6pK/FGl61eGrKIAaCbr98QYssNl+bq4H/5IbDfLEnJOOTPSKJX6/qf0Lz8RZSJ0IWbkpdTMfD6VzllJN5aoPUcuBK0+qmDntY+lBlMRTEZo0sABKkaGILhZ9GD4+9RH85NzfHURh/3EfdOxHlqvobeuzjXk3Hz0et237+yj4JosfircbLi39dVKkjUd1YAAKV4NeYmyLKOR9sn1LEZDJ
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 19:08:57.3934 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: eda448e7-676d-437f-5678-08df5627e031
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 19:08:55.2156 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7db54c7d-694c-4120-555f-08df5627dee4
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
  Helo=[satlexmb08.amd.com]
 X-MS-Exchange-CrossTenant-AuthSource: SJ1PEPF000026C7.namprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS2PR12MB320397
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB7938
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -122,54 +126,49 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 From: Tom Chung <chiahsuan.chung@amd.com>
 
 [why]
-build_frl_mst_dsc_params() computes the DSC bandwidth range as
-(bpp_x16 * pix_clk_100hz + 159) / 160 in 32 bits. The product wraps
-for pixel clocks above about 1.68 GHz, so 8K60 RGB behind an HDMI 2.1
-FRL PCON gets a max_kbps far below the real bandwidth, and the MST DSC
-fairness loop can allocate time slots for that value.
+dmub_tracebuffer_show() computes the ring size as
+(tbuf_size - sizeof(header)) / sizeof(entry), with tbuf_size taken
+from the firmware metadata and no lower bound. Without metadata
+tbuf_size is 0, since the NULL fallback never fires, so the
+subtraction wraps and the loop reads past the 64 KiB window. A size
+between the header and one entry divides by zero.
 
 [how]
-Do the multiplication in 64 bits with DIV_ROUND_UP_ULL(), which rounds
-the same way.
+Use the window size, narrowed to the firmware's size when there is
+metadata, and show nothing when the buffer cannot hold the header and
+one entry.
 
-Found by CodeQL (CERT-C INT30-C).
+Found by CodeQL (CERT-C INT30-C and INT31-C).
 
-Fixes: 5c9b8b27a883 ("drm/amd/display: Tie FRL support into amdgpu_dm")
+Fixes: 60ec1b5633af ("drm/amd/display: Add DMUB tracebuffer debugfs")
+Fixes: 5a498172c8d0 ("drm/amd/display: Make DMCUB tracebuffer debugfs chronological")
 Cc: Ray Wu <ray.wu@amd.com>
 Signed-off-by: Tom Chung <chiahsuan.chung@amd.com>
 Signed-off-by: Ivan Lipski <ivan.lipski@amd.com>
 ---
- .../drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c  | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_debugfs.c    | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c
-index 75c4f73b7ff3..75dde02dcc06 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c
-@@ -1297,14 +1297,20 @@ static void build_frl_mst_dsc_params(struct amdgpu_dm_connector *aconnector,
- 			// with all supported bpp within the range limit
- 			params->bw_range.max_target_bpp_x16 = min(stream->timing.dsc_cfg.bits_per_pixel, dsc_policy->max_target_bpp * 16);
- 			params->bw_range.min_target_bpp_x16 = min_bpp_x16;
--			params->bw_range.max_kbps = (params->bw_range.max_target_bpp_x16 * stream->timing.pix_clk_100hz + 159) / 160;
--			params->bw_range.min_kbps = (params->bw_range.min_target_bpp_x16 * stream->timing.pix_clk_100hz + 159) / 160;
-+			params->bw_range.max_kbps =
-+				DIV_ROUND_UP_ULL((u64)params->bw_range.max_target_bpp_x16 *
-+						 stream->timing.pix_clk_100hz, 160);
-+			params->bw_range.min_kbps =
-+				DIV_ROUND_UP_ULL((u64)params->bw_range.min_target_bpp_x16 *
-+						 stream->timing.pix_clk_100hz, 160);
- 		} else if (!stream->sink->dsc_caps.dsc_dec_caps.is_vic_all_bpp &&
- 				min_bpp_x16 <= stream->timing.dsc_cfg.bits_per_pixel &&
- 				max_bpp_x16 >= stream->timing.dsc_cfg.bits_per_pixel) {
- 			// with selected bpp only within the range limit
- 			params->bw_range.max_target_bpp_x16 = stream->timing.dsc_cfg.bits_per_pixel;
--			params->bw_range.max_kbps = (params->bw_range.max_target_bpp_x16 * stream->timing.pix_clk_100hz + 159) / 160;
-+			params->bw_range.max_kbps =
-+				DIV_ROUND_UP_ULL((u64)params->bw_range.max_target_bpp_x16 *
-+						 stream->timing.pix_clk_100hz, 160);
- 			params->bw_range.min_target_bpp_x16 = params->bw_range.max_target_bpp_x16;
- 			params->bw_range.min_kbps = params->bw_range.max_kbps;
- 		}
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_debugfs.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_debugfs.c
+index 301ef7351b18..e8611229e412 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_debugfs.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_debugfs.c
+@@ -921,8 +921,13 @@ static int dmub_tracebuffer_show(struct seq_file *m, void *data)
+ 	if (adev->dm.dmub_srv)
+ 		fw_meta_info = &adev->dm.dmub_srv->meta_info;
+ 
+-	tbuf_size = fw_meta_info ? fw_meta_info->trace_buffer_size :
+-				   DMUB_TRACE_BUFFER_SIZE;
++	tbuf_size = fb_info->fb[DMUB_WINDOW_5_TRACEBUFF].size;
++	if (fw_meta_info && fw_meta_info->trace_buffer_size)
++		tbuf_size = min(tbuf_size, fw_meta_info->trace_buffer_size);
++	if (tbuf_size < sizeof(struct dmub_debugfs_trace_header) +
++			sizeof(struct dmub_debugfs_trace_entry))
++		return 0;
++
+ 	max_entries = (tbuf_size - sizeof(struct dmub_debugfs_trace_header)) /
+ 		      sizeof(struct dmub_debugfs_trace_entry);
+ 
 -- 
 2.43.0
 
