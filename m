@@ -2,44 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B146606A31D
-	for <amd-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 19:27:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D74DB606A31D
+	for <amd-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 19:27:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EfCpEP5v
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J7M88+8y
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D119D112602;
-	Wed,  9 Dec 2026 19:27:35 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0C42D1125F9
- for <amd-gfx@lists.freedesktop.org>; Wed,  9 Dec 2026 19:27:29 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6365B1125F9;
+	Wed,  9 Dec 2026 19:27:41 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2E9D51125F9
+ for <amd-gfx@lists.freedesktop.org>; Wed,  9 Dec 2026 19:27:35 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id CF68A413E9;
- Wed,  9 Dec 2026 19:27:28 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F2081F00AC6;
- Wed,  9 Dec 2026 19:27:28 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id A7BD162765;
+ Wed,  9 Dec 2026 19:27:34 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E0351F00936;
+ Wed,  9 Dec 2026 19:27:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796844448;
- bh=7D5W15do/ZZGixRkKQ3W1Fqzg20z3bUzdov2XkWxI2E=;
+ s=k20260515; t=1796844454;
+ bh=de1qxYiJ7ykgl6ew9Iplx1Y8SiAe1x32w2mTGXQTRww=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=EfCpEP5vCi96r6uy5rWe/nS76/LQZFb89iWsbAaBbaC2EeRZGh8/ve58uuHhUQaK8
- KoPl6nFxLiXdEZ179nN0lPChFE0tEzrC6nvljMf9k6dLvUOQEI2H9SdwzYb+QxmECG
- 99lYW5o2e84U7gnOlnYVl/7EhNaDGhrBdajdVqyfjSuW5bMS+XSibrGsXKm5LiPBFG
- AegJA8Kf3PfTMc4Oge49c/DNUFeZdtwpcddzX0PrNpbgqG2FIV8r0OiCin2xX5/K6/
- juS5YHhG1QaYJ6jameLlqEODJvPd++cA9bBv14rlc5lXd+JOAm2z5bmMPYHjva6Z5u
- YqiS/Ahx4c5bQ==
-Message-ID: <sashiko-outbox-259472@kernel.org>
+ b=J7M88+8yoAvyjMsb8ffHhzbaLtPEjIWuAQPnDz/iE6ZH+ofimv7F3hWNX0j9LQ43/
+ Lxk+jSKWwwzjpEYtWi+OgHbDdVjPumqUDWQp1IN9EeduR5kOc72jXRVc9BCrefHlyw
+ FSMbQSL6nZWOjUwRL5QyuqJKl0+j4l+s+kiVeybX9L8RitATH7rEJCix2Z66L2dLc8
+ UU9IL8WZwogPZG6EFTVkWG+zgejnISuiTa5aWp96HLDmDV9vlI4fYWZKNura1bP+B5
+ W5/OLgNibynLPU9vrLsXvaz0goFJmUi+ml8TfWDLixEBHLDqNeO57cvrQL5cZPidiU
+ zrkQz3AZHAwIw==
+Message-ID: <sashiko-outbox-259473@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 16/52] drm/amd/display: Skip the EDID test response when
- no EDID was read
+Subject: Re: [PATCH 07/52] drm/amd/display: Terminate the debugfs write buffer
 To: ivan.lipski@amd.com, amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261209190716.1867917-17-ivan.lipski@amd.com>
+In-Reply-To: <20261209190716.1867917-8-ivan.lipski@amd.com>
 References: <20261209190716.1867917-1-ivan.lipski@amd.com>
- <20261209190716.1867917-17-ivan.lipski@amd.com>
+ <20261209190716.1867917-8-ivan.lipski@amd.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 19:27:28 +0000
+Date: Wed, 09 Dec 2026 19:27:33 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -53,50 +52,55 @@ Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] drm/amd/display: missing Fixes trailer for EDID test underflow
-  fix
+- [Low] drm/amd/display: duplicated +1 wr_buf contract across 12 debugfs
+  write callers
 --
 
-commit e15d00de500cb56c90fe67e405450d2bec0ea32b
+commit 0d65f11ccab9e241041f6c703f01d53e2a5e1233
 Author: Tom Chung <chiahsuan.chung@amd.com>
 
-> drm/amd/display: Skip the EDID test response when no EDID was read
->
-> [why]
-> When a DP sink requests the EDID read test,
-> dm_helpers_read_local_edid() writes raw_edid[dc_edid.length - 1] to
-> DP_TEST_EDID_CHECKSUM. If every EDID read fails without edid_corrupt
-> set, length is still 0, the index wraps to 0xffffffff, and a byte
-> about 4 GiB past raw_edid is sent to the sink.
->
-> [how]
-> Skip the test response when no EDID was read, rather than report a
-> checksum that was never written.
->
-> Found by CodeQL (CERT-C INT30-C).
->
-> Cc: Ray Wu <ray.wu@amd.com>
-> Signed-off-by: Tom Chung <chiahsuan.chung@amd.com>
-> Signed-off-by: Ivan Lipski <ivan.lipski@amd.com>
+drm/amd/display: Terminate the debugfs write buffer
+
+This commit allocates one extra zeroed byte for wr_buf at each of the
+twelve debugfs write handlers that call parse_write_buffer_into_params()
+so that strsep() sees a null terminator.
+
+> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_debugfs.c b/=
+drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_debugfs.c
+> index 7f791288ea766..e4740c3fe41bf 100644
+> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_debugfs.c
+> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_debugfs.c
+> @@ -270,7 +270,7 @@ static ssize_t dp_link_settings_write(struct file *f,=
+ const char __user *buf,
+>  	if (size =3D=3D 0)
+>  		return -EINVAL;
+> =20
+> -	wr_buf =3D kcalloc(wr_buf_size, sizeof(char), GFP_KERNEL);
+> +	wr_buf =3D kcalloc(wr_buf_size + 1, sizeof(char), GFP_KERNEL);
+>  	if (!wr_buf)
+>  		return -ENOSPC;
 
 [Severity: Low]
-This fixes the uint32_t underflow and out-of-bounds read in
-dm_helpers_read_local_edid() introduced when commit 8ea902361734
-("drm/amd/display: Increase EDID read retries") allowed the retry loop to
-exit with sink->dc_edid.length =3D=3D 0.  Should this include:
+Would it be cleaner to handle null termination inside
+parse_write_buffer_into_params() instead of duplicating the +1 allocation
+across all twelve callers?
 
-  Fixes: 8ea902361734 ("drm/amd/display: Increase EDID read retries")
+Right now parse_write_buffer_into_params() relies on an undocumented
+contract that callers provide wr_buf_size + 1 zeroed bytes while passing
+wr_buf_size, so a future caller that allocates wr_buf_size bytes or skips
+zeroing will reintroduce the out-of-bounds strsep() access.
 
-(or its original commit a76d6f2c76c3 ("drm/amd/display: Increase EDID read
-retries")) so stable kernels can track this fix?
+None of the callers use wr_buf after parse_write_buffer_into_params()
+returns, so allocating and freeing the scratch buffer inside the helper
+would enforce termination in one place and remove the duplication.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209190716.1867=
-917-1-ivan.lipski@amd.com?part=3D16
+917-1-ivan.lipski@amd.com?part=3D7
