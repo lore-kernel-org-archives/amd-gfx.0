@@ -2,60 +2,60 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0269606A31A
-	for <amd-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 19:08:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DB6C606A31D
+	for <amd-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 19:08:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=ybgnjarq
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=eFbViRte
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6F495112581;
-	Wed,  9 Dec 2026 19:08:42 +0000 (UTC)
-Received: from DM1PR04CU001.outbound.protection.outlook.com
- (mail-centralusazon11010002.outbound.protection.outlook.com [52.101.61.2])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 63632112581
- for <amd-gfx@lists.freedesktop.org>; Wed,  9 Dec 2026 19:08:36 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D2436112582;
+	Wed,  9 Dec 2026 19:08:46 +0000 (UTC)
+Received: from PH7PR06CU001.outbound.protection.outlook.com
+ (mail-westus3azon11010059.outbound.protection.outlook.com [52.101.201.59])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id EC41011258D
+ for <amd-gfx@lists.freedesktop.org>; Wed,  9 Dec 2026 19:08:39 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=tWIYJww1SYB/3sJt9PoDjB8ZVTq1oZFRXPMRA0qAG48kVP0pivejlipjn3ysT6JQyNt+VxlQXSZqiEC7/UJJB62O7OYfrY9b14oPnsJlA0/rubMGPsB/eu1QRKuamkiGXKOScIrbHrn5QmhjD+UJcemAcrzGjNTvFyG9IfcXQ5Nex919z1oQmNBi5SuDTxrP8idFJrMQ8YaErsb+hmPPwg7Ki4ty0fCo/Z9XEZ6Fyyf/t+BoKpt86duacluZ5UrhDhtNdhcHBRNjEb8c3UcqnXi0caWulmIv2P+KLPsXcxrfRwWs4fvYSqV2WN6WfzoR5BgWJxqpeYp6+L7Pl9c3Bg==
+ b=wyrhszFTeKigm7LO51hlJR1mxWgMNLZZZ6CYQ4j9hR0sQrpbATWBDlTHbh4EQRWWbgIwqIJsdoI/DoaECk7Gxr3QRjbcQrHsVR9WraWqss0uO53skzk5+3PmByD6cXiE/DPwCrKC9hmr3v82Yzx/v2T6LXlTIqVC+FCgqvsEic31sHAlS7dD2FYDWE4MyTOiMIATpQVRBrVd8BH0NGeOWRQdsGn0cyGdtPo6iD5IOjuh1LF7uto5ZyaCWlcfp7PklwJF94YUICQr35a+9D9aCBgMPEOEZe4+i+keqMiK/WN+moUSbBnp/Pq9Ovb1oMsGGVDUb6j/zGEU3PDDsLh6Qw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=HHmzzoxIJSLMAi2n48NWA/nIlg17AjkQWWrHWvVy2gM=;
- b=byWlFT/XafjBSIaPDrGmPuLXS6yOpheiDnajFq3kdskOPFcImGpFrF2lxgqSMw2qgqVbwqc/UxNwnEOrmGZOej2C/j+iercn69p3wQtT2n4Vv/zFvXxZIz9Kop/lf+SVYJ2YqHmRALrlmSYEmKWtyAA6YRt58I7wnXr8ozCEOQy0Um7pZ0npjdSCMevVSmjlCGFrjvtNOgwGa4LKbTJvJ5iJKU22REhJtjJMGhTnZhXPTiVCjfy9ja9OCAtVvxXodYKJmcMNRd2q3v2ATaF91bGjKv/lB+LoNjpp1s9XoNuxT9qRzs+XRmwaXYjEvTnGOQv24sMJ2SRXPyPGcepb7A==
+ bh=Z21IXn89kLRGqx/DfQuF+wlLkj906z1oUmrh2Rzzk+0=;
+ b=nhszr+u1vucFacamiEEKd8j0boxH8sUaruao685AQ6+FuTN3aru5nPvMYmkFkl/06JRnKInod/oJtV8gK7XkHh93TJYW78tp4HQVp6HvOfQbr5y9nRnn47FR0msjbbhBPYjvDUT3XfE4huoG/HEba7r11h7e4NbOnWn4A2PA7kBGZvgqSCWklDOaE6gUaP7PzNRAlk99o1UXF/z8dsWyullvCS375HrUCvYbJJjFIovr9e3R9dxRagb6aidTKJwAXU1J2qVHNTpFq7uM6Rxa4Xys3hQbOTW0cEgwjfLLboNWws7TEAZgYkWqzvkrdnFLSMIDVAaxjFJNosPOK7pbMw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=HHmzzoxIJSLMAi2n48NWA/nIlg17AjkQWWrHWvVy2gM=;
- b=ybgnjarq49KjMLsz77vf5cmp/Yf4Ippu7xEXWWtBTjRF6UemXCnLrVDHG4G5JgBnyel3JpGNAON98RjdHPa3oSl6BKslMcNXw0YaVw2BWRPeTPe4W2eR/esdPgGrrOutQitREHtZkafRLbuuw0C3A8W35ym4D82Jh1uqUWC8rJw=
-Received: from BY3PR03CA0012.namprd03.prod.outlook.com (2603:10b6:a03:39a::17)
- by CY5PR12MB6624.namprd12.prod.outlook.com (2603:10b6:930:40::14)
+ bh=Z21IXn89kLRGqx/DfQuF+wlLkj906z1oUmrh2Rzzk+0=;
+ b=eFbViRteZ7TyCVA/6338yLuR2IjQGNqdwDknJTztf3cm0kNWXn5Wt0YX/aY4hzF4WfOFeA5rYSIcQT2uhjp83wht86LGYJaxVv5vv+iI40zRoHJxUcpAlYj8YuP/PYg8R9HMQ7eWURRvwO4BMU1fIDNc5d+LGSSWAEM/wU1XBOM=
+Received: from SJ0PR03CA0121.namprd03.prod.outlook.com (2603:10b6:a03:33c::6)
+ by CH3PR12MB8481.namprd12.prod.outlook.com (2603:10b6:610:157::21)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
- 2026 19:08:26 +0000
-Received: from SJ5PEPF000001EB.namprd05.prod.outlook.com
- (2603:10b6:a03:39a:cafe::26) by BY3PR03CA0012.outlook.office365.com
- (2603:10b6:a03:39a::17) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.12 via Frontend Transport; Wed, 9
- Dec 2026 19:08:26 +0000
+ 2026 19:08:32 +0000
+Received: from SJ1PEPF000026C7.namprd04.prod.outlook.com
+ (2603:10b6:a03:33c:cafe::5c) by SJ0PR03CA0121.outlook.office365.com
+ (2603:10b6:a03:33c::6) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.592.8 via Frontend Transport; Wed, 9
+ Dec 2026 19:08:32 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com;
  dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
 Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
-Received: from satlexmb07.amd.com (165.204.84.17) by
- SJ5PEPF000001EB.mail.protection.outlook.com (10.167.242.199) with Microsoft
+ client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
+Received: from satlexmb08.amd.com (165.204.84.17) by
+ SJ1PEPF000026C7.mail.protection.outlook.com (10.167.244.104) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Wed, 9 Dec 2026 19:08:26 +0000
-Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ 15.21.709.6 via Frontend Transport; Wed, 9 Dec 2026 19:08:32 +0000
+Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb08.amd.com
+ (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 9 Dec
- 2026 13:08:20 -0600
+ 2026 13:08:32 -0600
 Received: from box-0.amd.com (10.180.168.240) by satlexmb08.amd.com
  (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Wed, 9 Dec 2026 13:08:14 -0600
+ Transport; Wed, 9 Dec 2026 13:08:26 -0600
 From: <ivan.lipski@amd.com>
 To: <amd-gfx@lists.freedesktop.org>
 CC: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
@@ -65,9 +65,10 @@ CC: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
  <Ray.Wu@amd.com>, Ivan Lipski <ivan.lipski@amd.com>, Alex Hung
  <alex.hung@amd.com>, James Lin <PingLei.Lin@amd.com>, Chenyu Chen
  <Chen-Yu.Chen@amd.com>, Ray Wu <ray.wu@amd.com>
-Subject: [PATCH 07/52] drm/amd/display: Terminate the debugfs write buffer
-Date: Wed, 9 Dec 2026 14:03:55 -0500
-Message-ID: <20261209190716.1867917-8-ivan.lipski@amd.com>
+Subject: [PATCH 09/52] drm/amd/display: Count free MST time slots like DRM in
+ increase_dsc_bpp()
+Date: Wed, 9 Dec 2026 14:03:57 -0500
+Message-ID: <20261209190716.1867917-10-ivan.lipski@amd.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261209190716.1867917-1-ivan.lipski@amd.com>
 References: <20261209190716.1867917-1-ivan.lipski@amd.com>
@@ -77,29 +78,29 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ5PEPF000001EB:EE_|CY5PR12MB6624:EE_
-X-MS-Office365-Filtering-Correlation-Id: 3ccffb29-e9ec-4686-c591-08df5627cd79
+X-MS-TrafficTypeDiagnostic: SJ1PEPF000026C7:EE_|CH3PR12MB8481:EE_
+X-MS-Office365-Filtering-Correlation-Id: 4def3ef6-da6f-455a-d214-08df5627d15a
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|82310400026|1800799024|23010399003|36860700016|11063799006|6133799003|261009223027099003|18002099003|22082099003|56012099006|261022075727099003|261026121527099003|261102123227099003|261021123027099003|261021121427099003|261022113327099003|10067099003;
-X-Microsoft-Antispam-Message-Info: lbsmExQpqQaL5w+HN/72fdHKkJpmQmjoBGlBD4G0/sLBK8akch1W0WPM1cljGmSPuynyPy41OnAa57gHWYzfCJDAwHQJAN1Z4EXgc+nHqeg06ifOHxj3OWzDdUgvr5itpc7GR73Sstj+59lS03rnJMudYp9viZ+ktr3JcX78kJ0dIcn5yNPrI/wYdFk7kOrrLKvOcnr3+g87utU2LK3hqGKswrwRgB9eQvKIiavlFcUyo2hC1k4bfWsQB5odWpzULGrLtoHn4aOmljbjaGFLQ4r0oNteLe2KjWlgt/pTrrVyU+tDoelEYzaHZV8bHHrx9FYbuySXQLgfdxLX7+Y+/AT0tUEDAYKBO4XGhobYCDEftWVONjg9szsfSrn2Vfct8UEZ8jlvyRa//OwSRCs6W2L8KGxwwtHsrD2CfGtRTI/uNVOZvd9u4LVGLS7BTRSxbOFEOtT7xVOIvM9WxxJJSG6a13TpT9pZ2nL4SlMhciI7oBXXS4deMUVghBjH0vMTMK+ZOhHh68TaPYW49vnNlRRWuEgG9KolNKbqyzT71yLrMtgGbyf7oieaamG+lE096aQ1J3UO7r+X9Afux/K/IfsRxKoiZ0HWFgnGzgy6e5yzSEekCyI4NnxSee7OgkEGEub0r6l3B19yobHotDg7kyHG48GK4c+9yn69A++xXVNdXbiWee7TolKfFkS0tKmIIY8PNNn7pPavVr1LE3/3aA==
+ ARA:13230040|82310400026|1800799024|23010399003|36860700016|376014|11063799006|261009223027099003|22082099003|18002099003|56012099006|10067099003|261026140227099003|261021123027099003|261028144727099003|261102123227099003|261021121427099003|261022075727099003|261022105027099003;
+X-Microsoft-Antispam-Message-Info: kd+fCGmj4rkO9fqhQzxi0MjTWatQsE6pzN6UNGqQQIYG6i3wq+R8Fi+s+g8JkK03e+NiphXHY9+Z7JhkMFgH/+r6EjMEbt7rK8EVjNuVeslsK9xJpAPegH20i9OvG2PF1Qh5is6oYhXkslAXteI09c3WCl48XaFpzMcOChPeTf3ASRaWTo7fYOWZONhXq6O7EvWD2PYnH7sx6I2iKUHH2iiVKrqA5GNrfvoNLT0qDkgqhSGQ05EPB9DvXnUtG93r9cTlo6mB38L3DRxfr2NibTEESIRxLIbMNzaCuKHZlBCisWdp/eKVin3JOUiNP+IJOWQH/MuLdtaQTZn9eVTPN0/IBX/UAQcbOtZuyGDKg0xL5JwL/mQ5vEACwZ68iy5M5+Yqae3sf28d53YvMl6s/nDdjydqVpJNGenzbwljX6McD9hMFaMJ19tdldv2TtW+3lEse79oJfELw17C9qLU2BKhnRBMqRAC6gOyU1Q0GFlPKQqRN9U7a20IWhW5+DEELBRyGUi7cXNhNUXaIHhzYStAGgbnOR3nu9BN4Dy+DWvSaSZB6A35JEZhSb/wLQSD2jgSTS/cVBZbF4aWfU3J748eaPS+2uN9G2p+hcl1EU/Elp5CGOJAWZlWZL84YbvmNB/GSWRRp/qNoV2E9p2RPMJUhGcTl302VJ+AXGa5AusHU5U/vtuW8pT7IoofJaTgDZP0X0K3eWUVbnQg3j12Jg==
 X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:satlexmb07.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(376014)(82310400026)(1800799024)(23010399003)(36860700016)(11063799006)(6133799003)(261009223027099003)(18002099003)(22082099003)(56012099006)(261022075727099003)(261026121527099003)(261102123227099003)(261021123027099003)(261021121427099003)(261022113327099003)(10067099003);
+ IPV:NLI; SFV:NSPM; H:satlexmb08.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
+ SFS:(13230040)(82310400026)(1800799024)(23010399003)(36860700016)(376014)(11063799006)(261009223027099003)(22082099003)(18002099003)(56012099006)(10067099003)(261026140227099003)(261021123027099003)(261028144727099003)(261102123227099003)(261021121427099003)(261022075727099003)(261022105027099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: tCZVjLnu3+S2TX3MtySGKkOxH4GAMHTKTlHje1ED2buZRECDpr4C9OGfDkaLz2SGjQ/pCqAcaYi20Kul0gNvZ9+Wkh2hidIqTpYYz4X7M8L11+MOdykYUpMR7ZU+ToBM1nEwyhdpm/AMUxWoFypx3jwpE/LKpEBpnSXvmFz0+mW3t5Bw9kN2z9h5huDgesw97nEXSu2rfZAszfGpucscKjGPmOYHiqZ79co3ctRQD1LdA5zItbjTUk0UPMi/dYaLY3F44OI026XpiRj7cP01c2xBm5F4ElygSAbQGlKBbgCdWJjIKagxDauatJd6qzIHczyW7PzprtqpauSrlFfIevktY2RqCOLRvCEiSreiWXIZVDh08GeU3Scmf6IFoOHPSJ4KhI2jGLxtQjx5aqMgCoPR4zKBOjVz1kbWiPSqESt94U7ZCHx6272wKSSNPCr8
+X-MS-Exchange-AntiSpam-MessageData-0: 7m6Lzmv55qU25HJyNvnY49G4qKzl1YHrKElHzBeYwX3NaUviRX7B4GzxfDdWrezZoUw+RXgYkPGOoP+zRa0MokVuPHqJ83jX2SBukEI25gVkWfSTf5F/dYmBYoSlvU2sTw7NsUs3K3cOcP3C44ZViDf625XkYsnLg045Mpf62ptPhFhmGL8jGBy83ptQfB1oCjWbPBmrdqLQHIeN4EJ99PhFPQecWS2Jx+kQrZaYkBoFU2THDQ0ibR9aRsfBEtDO24tT2ttK3Przk26A7BlYZlb6Tun+DCZwUztsWIuaSMG0pNm6HT7iY0zZlHKGHLB6PkP141eM+mZJ8psjdemckXTSxCBxGUNCL62y73R40jfCs3EtQKiFcAdbTtDe7gCRZetN08Y+6vFIanwA9we/KkrhmVuqjgZPvlP95ftn7IihOJ+UZIW0ks2bCRuKh3M7
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 19:08:26.0280 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3ccffb29-e9ec-4686-c591-08df5627cd79
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 19:08:32.4991 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4def3ef6-da6f-455a-d214-08df5627d15a
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
- Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: SJ5PEPF000001EB.namprd05.prod.outlook.com
+ Helo=[satlexmb08.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: SJ1PEPF000026C7.namprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY5PR12MB6624
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB8481
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -120,138 +121,48 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 From: Tom Chung <chiahsuan.chung@amd.com>
 
 [why]
-copy_from_user() fills the whole buffer passed to
-parse_write_buffer_into_params(), so it may hold no NUL. The strsep()
-token scan stops only at a NUL, so a full-length write with no space,
-newline or NUL walks off the end of the allocation, and a delimiter
-found there makes strsep() write a NUL one byte outside the object.
+increase_dsc_bpp() counts the time slots in use with a truncated PBN
+per slot and subtracts them from a hard-coded 63. DRM rounds against
+the exact fractional divider, and a 128b/132b link has 64 slots, so on
+a full or nearly full link the free count goes negative. The stream
+PBN is then reduced below the policy minimum, dc_dsc_compute_config()
+fails, and the stream is programmed with DSC enabled at 0 bits per
+pixel.
 
 [how]
-Allocate one more byte at each of the twelve call sites. kcalloc()
-zeroes it and the helper is still told wr_buf_size, so the bounds
-logic is unchanged and wr_buf[wr_buf_size] is a terminator.
+Count the slots with the rounding drm_dp_atomic_find_time_slots() uses
+and take the total from mst_state->total_avail_slots.
 
-Found by CodeQL (CERT-C INT30-C).
+Found by CodeQL (CERT-C INT31-C).
 
+Fixes: 41724ea273cd ("drm/amd/display: Add DP 2.0 MST DM Support")
+Fixes: 12cdfb61b32a ("drm/amd/display: Fix pbn_div Calculation Error")
 Cc: Ray Wu <ray.wu@amd.com>
 Signed-off-by: Tom Chung <chiahsuan.chung@amd.com>
 Signed-off-by: Ivan Lipski <ivan.lipski@amd.com>
 ---
- .../amd/display/amdgpu_dm/amdgpu_dm_debugfs.c | 24 +++++++++----------
- 1 file changed, 12 insertions(+), 12 deletions(-)
+ drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_debugfs.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_debugfs.c
-index 7f791288ea76..e4740c3fe41b 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_debugfs.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_debugfs.c
-@@ -270,7 +270,7 @@ static ssize_t dp_link_settings_write(struct file *f, const char __user *buf,
- 	if (size == 0)
- 		return -EINVAL;
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c
+index c2073375f166..b86d4c36c7ac 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c
+@@ -1093,10 +1093,12 @@ static int increase_dsc_bpp(struct drm_atomic_commit *state,
+ 		link_timeslots_used = 0;
  
--	wr_buf = kcalloc(wr_buf_size, sizeof(char), GFP_KERNEL);
-+	wr_buf = kcalloc(wr_buf_size + 1, sizeof(char), GFP_KERNEL);
- 	if (!wr_buf)
- 		return -ENOSPC;
+ 		for (i = 0; i < count; i++)
+-			link_timeslots_used += DIV_ROUND_UP(vars[i + k].pbn, dfixed_trunc(mst_state->pbn_div));
++			link_timeslots_used += DIV_ROUND_UP(dfixed_const(vars[i + k].pbn),
++							    mst_state->pbn_div.full);
  
-@@ -407,7 +407,7 @@ static ssize_t dp_mst_link_setting(struct file *f, const char __user *buf,
- 	if (size == 0)
- 		return -EINVAL;
+ 		fair_pbn_alloc =
+-			(63 - link_timeslots_used) / remaining_to_increase * dfixed_trunc(mst_state->pbn_div);
++			(mst_state->total_avail_slots - link_timeslots_used) /
++			remaining_to_increase * dfixed_trunc(mst_state->pbn_div);
  
--	wr_buf = kcalloc(wr_buf_size, sizeof(char), GFP_KERNEL);
-+	wr_buf = kcalloc(wr_buf_size + 1, sizeof(char), GFP_KERNEL);
- 	if (!wr_buf)
- 		return -ENOSPC;
- 
-@@ -625,7 +625,7 @@ static ssize_t dp_phy_settings_write(struct file *f, const char __user *buf,
- 	if (size == 0)
- 		return -EINVAL;
- 
--	wr_buf = kcalloc(wr_buf_size, sizeof(char), GFP_KERNEL);
-+	wr_buf = kcalloc(wr_buf_size + 1, sizeof(char), GFP_KERNEL);
- 	if (!wr_buf)
- 		return -ENOSPC;
- 
-@@ -778,7 +778,7 @@ static ssize_t dp_phy_test_pattern_debugfs_write(struct file *f, const char __us
- 	if (size == 0)
- 		return -EINVAL;
- 
--	wr_buf = kcalloc(wr_buf_size, sizeof(char), GFP_KERNEL);
-+	wr_buf = kcalloc(wr_buf_size + 1, sizeof(char), GFP_KERNEL);
- 	if (!wr_buf)
- 		return -ENOSPC;
- 
-@@ -1209,7 +1209,7 @@ static ssize_t dp_dsc_passthrough_set(struct file *f, const char __user *buf,
- 	if (size == 0)
- 		return -EINVAL;
- 
--	wr_buf = kcalloc(wr_buf_size, sizeof(char), GFP_KERNEL);
-+	wr_buf = kcalloc(wr_buf_size + 1, sizeof(char), GFP_KERNEL);
- 
- 	if (!wr_buf) {
- 		DRM_DEBUG_DRIVER("no memory to allocate write buffer\n");
-@@ -1477,7 +1477,7 @@ static ssize_t trigger_hotplug(struct file *f, const char __user *buf,
- 	if (size == 0)
- 		return -EINVAL;
- 
--	wr_buf = kcalloc(wr_buf_size, sizeof(char), GFP_KERNEL);
-+	wr_buf = kcalloc(wr_buf_size + 1, sizeof(char), GFP_KERNEL);
- 
- 	if (!wr_buf) {
- 		DRM_DEBUG_DRIVER("no memory to allocate write buffer\n");
-@@ -1674,7 +1674,7 @@ static ssize_t dp_dsc_clock_en_write(struct file *f, const char __user *buf,
- 	if (size == 0)
- 		return -EINVAL;
- 
--	wr_buf = kcalloc(wr_buf_size, sizeof(char), GFP_KERNEL);
-+	wr_buf = kcalloc(wr_buf_size + 1, sizeof(char), GFP_KERNEL);
- 
- 	if (!wr_buf) {
- 		DRM_DEBUG_DRIVER("no memory to allocate write buffer\n");
-@@ -1858,7 +1858,7 @@ static ssize_t dp_dsc_slice_width_write(struct file *f, const char __user *buf,
- 	if (size == 0)
- 		return -EINVAL;
- 
--	wr_buf = kcalloc(wr_buf_size, sizeof(char), GFP_KERNEL);
-+	wr_buf = kcalloc(wr_buf_size + 1, sizeof(char), GFP_KERNEL);
- 
- 	if (!wr_buf) {
- 		DRM_DEBUG_DRIVER("no memory to allocate write buffer\n");
-@@ -2042,7 +2042,7 @@ static ssize_t dp_dsc_slice_height_write(struct file *f, const char __user *buf,
- 	if (size == 0)
- 		return -EINVAL;
- 
--	wr_buf = kcalloc(wr_buf_size, sizeof(char), GFP_KERNEL);
-+	wr_buf = kcalloc(wr_buf_size + 1, sizeof(char), GFP_KERNEL);
- 
- 	if (!wr_buf) {
- 		DRM_DEBUG_DRIVER("no memory to allocate write buffer\n");
-@@ -2219,7 +2219,7 @@ static ssize_t dp_dsc_bits_per_pixel_write(struct file *f, const char __user *bu
- 	if (size == 0)
- 		return -EINVAL;
- 
--	wr_buf = kcalloc(wr_buf_size, sizeof(char), GFP_KERNEL);
-+	wr_buf = kcalloc(wr_buf_size + 1, sizeof(char), GFP_KERNEL);
- 
- 	if (!wr_buf) {
- 		DRM_DEBUG_DRIVER("no memory to allocate write buffer\n");
-@@ -2647,7 +2647,7 @@ static ssize_t dp_max_bpc_write(struct file *f, const char __user *buf,
- 	if (size == 0)
- 		return -EINVAL;
- 
--	wr_buf = kcalloc(wr_buf_size, sizeof(char), GFP_KERNEL);
-+	wr_buf = kcalloc(wr_buf_size + 1, sizeof(char), GFP_KERNEL);
- 
- 	if (!wr_buf) {
- 		DRM_DEBUG_DRIVER("no memory to allocate write buffer\n");
-@@ -3848,7 +3848,7 @@ static ssize_t edp_ilr_write(struct file *f, const char __user *buf,
- 	if (size == 0)
- 		return -EINVAL;
- 
--	wr_buf = kcalloc(wr_buf_size, sizeof(char), GFP_KERNEL);
-+	wr_buf = kcalloc(wr_buf_size + 1, sizeof(char), GFP_KERNEL);
- 	if (!wr_buf)
- 		return -ENOMEM;
- 
+ 		if (initial_slack[next_index] > fair_pbn_alloc) {
+ 			vars[next_index].pbn += fair_pbn_alloc;
 -- 
 2.43.0
 
