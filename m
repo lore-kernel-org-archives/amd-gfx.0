@@ -2,43 +2,99 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C824E606A31A
-	for <amd-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 17:46:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26B8E606A31A
+	for <amd-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 18:53:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iAaSOQmw
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QKPPJBBh
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 67CC010E898;
-	Wed,  9 Dec 2026 17:46:23 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5072510E898
- for <amd-gfx@lists.freedesktop.org>; Wed,  9 Dec 2026 17:46:17 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 915E960107;
- Wed,  9 Dec 2026 17:46:16 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 391831F0092B;
- Wed,  9 Dec 2026 17:46:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796838376;
- bh=sfLYHtqNa1rU5Lo1vuXwKc+iTV7bRwHn5jOpbCbePN8=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=iAaSOQmwdengOUx4BVRvP9LgM5Fgbxl8xnqyAmVbIAGPiox8o4A1gONd5DZWMTQJj
- nNF3tl+4QYb9TqLRWJVpw7wveuMNeLF8pAh7964GvR0osp8zC+2krFAhTWCDpCb8G+
- Fp+/1LgujhThhMVA86azh1ClzkMAm5pz/GEMNlPXOrLmtXlVG9XbPNJ9fXxzkmZJeF
- GW961Yl5DlB0FPftf5f4zcHUY81Ym3ju/NkS++GTzFmVEH65cidcnlbr5/6qzSTJTD
- xGIiGj7QBxal4rPh/BUdAJkVO8ZO/okyVmBDIxL/bxVrOBr/MgFOYabHzrkudshi//
- JQPMK4PCah2vA==
-Message-ID: <sashiko-outbox-259313@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 7/7] drm/amdgpu: Add driver managed buffer copy
-To: "Tvrtko Ursulin" <tvrtko.ursulin@igalia.com>, amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261209171337.57970-8-tvrtko.ursulin@igalia.com>
-References: <20261209171337.57970-1-tvrtko.ursulin@igalia.com>
- <20261209171337.57970-8-tvrtko.ursulin@igalia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 870F210E5FC;
+	Wed,  9 Dec 2026 18:53:17 +0000 (UTC)
+Received: from mail-oo1-f45.google.com (mail-oo1-f45.google.com
+ [209.85.161.45])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2A47910E5FC
+ for <amd-gfx@lists.freedesktop.org>; Wed,  9 Dec 2026 18:53:12 +0000 (UTC)
+Received: by mail-oo1-f45.google.com with SMTP id
+ 006d021491bc7-71acd8968cdso59974eaf.1
+ for <amd-gfx@lists.freedesktop.org>; Wed, 09 Dec 2026 10:53:12 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796842391; cv=none;
+ d=google.com; s=arc-20260327;
+ b=hrIjXpTHrvh1T6ZWsvRBZs+2Iy0wmo07bxe9X5BgMe4kAz6DFHwxGhGEzJEZQpKNQg
+ 5h9FvfK5ZE8qGODNkmTcBv69UiTq4lhqnDi/+sE6yac3d0ecO9jAhmZPaJmbpU61vwDs
+ my5I6m6csu+tPDKH6zkQZLU9AzKY4GOLmK9Z44/nVCbgkN6BZraiNsoCSNl5EYyYuXT4
+ mnbPawpWzG1rKFh0i+CgEL/DADChhYgcynCEnRwKoj2uJWQeU1a+JTyCeP85eJvofXMP
+ wrNFE/ei5TETrBiMN6lLtIGPT3XC38G7B41neP3/m+QLEPmF0QVgdfT+Ofn4FgLeAcE1
+ cdMg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=mB9OPYbdI1/qixRqQxFoRI86SufjbImaOl9bqEO9+H4=;
+ fh=EHHRMOcBtY1PEvEcQ6kBwcJU7Axdlgl4A/7KivsLdNA=;
+ b=ppYO00ocOgQsUhy+w+pomfK4wFMIf4yCBKff2qzxcXcSQvgtErMTqOKS/jusPI776S
+ KyfrtkWdF1NiMvFZejuv2Vu5sBi2Rd/MCkJPIgVT8yXlqW+Co4E9mW/DFWwF7FYBnuqS
+ F0sCVHpubO568djaZVTp2pxo9j2tkEfkCPQviGAcQMi1m7W7qj+VK2zKKD1OKHi19CSt
+ RT3c6vT4cAW//OA4/tKIbk2C1n6Bmca26bAMsQuaef3Rgl9QpWJ4xWxv6q9dCv5FAzGp
+ yBA/1+ZyaFoXld6D9gPWixmUT5SDFkytv6pUr5+r0mzVus7W79JK8IeI8DB94/sVj5ef
+ +Jyw==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796842391; x=1797447191; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=mB9OPYbdI1/qixRqQxFoRI86SufjbImaOl9bqEO9+H4=;
+ b=QKPPJBBhcPfCQnopgtXTH6/glPpE2ciPXW0bnI1IUMmU5P/mKqpVKOTqaMXqOfFul6
+ vYLzZ5BRVc8aRDth8ZpJEjt8UbRmah57eUVrt88kJ28qnJFL7sTZkMSxfsB52ziMl2DZ
+ WSMeakCLedxZzrv4Xsjc64YDyRoHkEEGiT5+XrWDM/gKRz1UEAQKnnewJOAkQq3lRCQt
+ y1F3sCOd0NSkAIGjuof5CZt05vwgUiUe8S4OLqDbEJx6I8D3+oojPX4UEN59GaadHKka
+ DFId22TJX5KvApGVbW8MurDabY2tkrRJH5MApUm20VjJvZwKNQKjVPqJcPfahWetElyd
+ AtuQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796842391; x=1797447191;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=mB9OPYbdI1/qixRqQxFoRI86SufjbImaOl9bqEO9+H4=;
+ b=XqdqD/mVpw9iFRC8W11VLCBnonhjBZ3siB5NmraZv+hk1WKiJGT2mlOF+SPwVelCXf
+ BddkZrf0Cw853FYcfNYVrizpYKp5uvT4UBnTsuCQAdnmlTtTcnTKw+LLKaoVS3IePwVq
+ F4Ex3KlB4cphHWnjtQNVFqZaA5xQVsEnn7Rcb6+xPpa94MZWeEcIKzUDSaJAHUo4TWzQ
+ bZ2h6v7NSMf6Nq+AhRaU3U/nSvQN+JT4Traf+G476QUH4LjG795d9ZLKFRh7Uzy4BTft
+ T3TgocaKpfuYXtptxDrZ0BI/FJwgZ4F3itOa20IXSq8gkycqieGrxFZcCQJk18nw5AKs
+ 9g6A==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFV8wA1N/uSXqpwcjCui2TWTvijMGUaT8RS+SyJDQjpV/LrSHzuQuCTnSMGcSr6SXI0BkVnBTlr@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z+5NGisc9zRFH8vVLcSojQ2tTlBcRkbYt5ROEDSAcf0DsBf+rDd
+ p2Tu/b7LmvrhX7WSP6BG1TxZGNuxEw/0bWfKDJdhZdSgOuJwUxe36Gl+wrCsE9jJfJ3w57kaxsd
+ y4MwCQQl8SUyLIPFbDjcPwJAb2MyU010=
+X-Gm-Gg: AZFdTZdcQi1uMam/PPfApGTb1K9+CwLsBwwJuHcKGO6DiMTrDv91KrfizOqqBg4kjdR
+ knx/lFnOwy8dYJY0vK0LT3I5h8L+4V7gzbNcDMu3vMeo7NrpEKxeG9CbbwgA275cIBxc+GR0k7T
+ zizdSl5M8hcaHKTB5pwDZsh9h5zeO5O5Ry6vaxxIE1ZiVvq9LlaHI8dNgPskK/OPyOQzXj+sPOA
+ sJuW5TBVun9pG0LK0+gRxL4ByonlqG6DxiceRn/BJXiPoRvrnLg4sp0MQ+X9npkjuV/It8FkfAT
+ cXsjNx2uayis+Llz9v9VTeZzAYE6kFOry9okPTFjGrmLVU2Erurk8xzVJi8QePdDszTPnpFp5dT
+ H1Z9HabfsJJ96A8dk5kGcKnffugEK7l4LItwDDEF53TRivk35cLVV3OLHb9k9z4d4aRr6vPFX9X
+ mpyF4bEFUeBGl/x9KQ/sTB28dNQnWhrlhYPg0EfRanDEpJQzpDu1YTp3sdD8UG5EnjkIqvRjoNE
+ eBTNuGT
+X-Received: by 2002:a05:6820:83c4:10b0:6d9:f62c:2698 with SMTP id
+ 006d021491bc7-71c2aa3dfe0mr2969882eaf.1.1796842391200; Wed, 09 Dec 2026
+ 10:53:11 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 17:46:15 +0000
+References: <20261208-amd-staging-drm-next-v1-1-c69f7abdb413@amd.com>
+ <09ec55d7-4cde-4e8c-a01d-09dbd3b77e58@amd.com>
+ <12ef1706-b43f-4c93-b7d2-9e3978c18e18@amd.com>
+ <20261209145111.GA1974478@rocinante>
+In-Reply-To: <20261209145111.GA1974478@rocinante>
+From: Alex Deucher <alexdeucher@gmail.com>
+Date: Wed, 9 Dec 2026 13:52:59 -0500
+X-Gm-Features: Aa3M54pjZxpVoSDOiDymrByxG-CdCiuw-JI6F0s9OqteDyj_WW-3elbnsbYVMnY
+Message-ID: <CADnq5_NPe0r3dU0pWd3ahGqaPtE7LoEQJ=T37peZdFKGPEixkQ@mail.gmail.com>
+Subject: Re: [PATCH] drm/amdgpu: add an apu sysfs file
+To: =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>
+Cc: Mario Limonciello <mario.limonciello@amd.com>, "Lazar,
+ Lijo" <lijo.lazar@amd.com>, amd-gfx@lists.freedesktop.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -48,274 +104,66 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 9 potential
-issues to consider:
-- [High] drm/amdgpu: missing dst_bo dma_resv sync in
-  amdgpu_gem_copy_buffer_ioctl()
-- [High] drm/amdgpu: too few dma_resv fence slots in
-  amdgpu_gem_copy_buffer_ioctl()
-- [High] drm/amdgpu: missing domain validation in
-  amdgpu_gem_copy_buffer_ioctl()
-- [High] drm/amdgpu: unvalidated userptr DMA UAF in
-  amdgpu_gem_copy_buffer_ioctl()
-- [High] drm/amdgpu: OOB dma_address read in amdgpu_ttm_map_buffer() on
-  TMZ GART BO
-- [High] drm/amdgpu: OOB VRAM access in amdgpu_ttm_map_buffer() on
-  large-page kernels
-- [Medium] drm/amdgpu: missing dst_bo TMZ check in
-  amdgpu_gem_copy_buffer_ioctl()
-- [Medium] drm/amdgpu: overlapping range copy bug in
-  amdgpu_gem_copy_buffer_ioctl()
-- [Medium] drm/amdgpu: race on num_move_entities in
-  amdgpu_gem_copy_buffer_ioctl()
---
+On Wed, Dec 9, 2026 at 10:26=E2=80=AFAM Krzysztof Wilczy=C5=84ski
+<kwilczynski@kernel.org> wrote:
+>
+> Hello,
+>
+> > > > Scripting software currently has no direct way to tell whether an a=
+mdgpu
+> > > > device is an APU or a dGPU, and has to infer it from heuristics suc=
+h as
+> > > > the presence of other sysfs files or PCI IDs.  Lower level software
+> > > > could use an IOCTL.
+> > > >
+> > > > Add a read-only apu file that reports 1 for an APU and 0 for a disc=
+rete
+> > > > GPU, and document it in the amdgpu driver-misc documentation.
+> > >
+> > > An indirect way is - for a discrete board, we keep a board_info
+> > > attribute. That will be missing for APU
+> > >
+> > > https://github.com/torvalds/linux/blob/master/drivers/gpu/drm/amd/
+> > > amdgpu/amdgpu_device.c#L386
+> > >
+> >
+> > Yeah; there's a variety of indirect ways.  Another is to look for 'rom'=
+ file
+> > missing or not.
+>
+> To add a bit of colour here...
+>
+> The idea here was to have something simple, easy to use and always presen=
+t,
+> such that we wouldn't have to handle odd adjacent attributes, any sort of
+> path presence or absence checks, error codes (e.g., do I get -EINVAL or
+> -ENOTSUPP when I access this attribute?; both are pain to deal with from
+> shell scripts), etc., or as an alternative having to write more/dedicated
+> code to query ioctls (which would require some environments to at least
+> have large Python or Perl distribution installed just to query a single
+> data point, albeit not really a kernel problem, I know).
+>
+> Hence, the "apu" on AMD platforms, and perhaps "dgfx" on Intel for i915 a=
+nd
+> xe, just to keep things aligned with vendor-preferred nomenclature.
+>
+> > I think if we don't do this patch we should at least document the way t=
+hat
+> > everyone should use.
+>
+> If not other way, yes. :)
 
-commit 48051ecdad1ab08d4663055a174c8a7aa13b863c
-Author: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+Can we add something to drm/accel in general rather than having each
+driver roll their own?  I think a dGPU check makes more sense because
+I think there are probably more integrated GPUs out there than
+discrete.
 
-drm/amdgpu: Add driver managed buffer copy
-
-This commit exposes the kernel's TTM buffer copy path to userspace via a new
-DRM_IOCTL_AMDGPU_GEM_COPY_BUFFER ioctl so buffer contents can be copied
-without GPU virtual memory mappings or dma-buf exports.
-
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c b/drivers/gpu/drm/am=
-d/amdgpu/amdgpu_gem.c
-> index 8ef04463cf12d..9ee062dc1839a 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c
-
-[ ... ]
-
-> @@ -1332,6 +1333,170 @@ int amdgpu_gem_list_handles_ioctl(struct drm_devi=
-ce *dev, void *data,
-
-[ ... ]
-
-> +	if (check_add_overflow(args->src_offset, args->copy_size, &end) ||
-> +	    end > amdgpu_bo_size(src_bo)) {
-> +		r =3D -E2BIG;
-> +		goto err_sizes;
-> +	}
-> +
-> +	if (check_add_overflow(args->dst_offset, args->copy_size, &end) ||
-> +	    end > amdgpu_bo_size(dst_bo)) {
-> +		r =3D -E2BIG;
-> +		goto err_sizes;
-> +	}
-> +
-> +	drm_exec_init(&exec, DRM_EXEC_INTERRUPTIBLE_WAIT |
-> +			     DRM_EXEC_IGNORE_DUPLICATES, 0);
-
-[Severity: Medium]
-Can an overlapping same-BO copy silently corrupt data here?
-
-DRM_EXEC_IGNORE_DUPLICATES permits src_bo =3D=3D dst_bo, and the offset che=
-cks
-do not reject overlapping byte ranges.  amdgpu_ttm_copy_mem_to_mem() copies
-strictly forward in chunks, so when src_offset < dst_offset < src_offset +
-copy_size, earlier writes overwrite unread source bytes.
-
-> +	drm_exec_until_all_locked(&exec) {
-> +		r =3D drm_exec_prepare_obj(&exec, &src_bo->tbo.base, 1);
-> +		drm_exec_retry_on_contention(&exec);
-> +		if (r)
-> +			goto err_unlock;
-> +
-> +		r =3D drm_exec_prepare_obj(&exec, &dst_bo->tbo.base, 1);
-> +		drm_exec_retry_on_contention(&exec);
-> +		if (r)
-> +			goto err_unlock;
-> +	}
-
-[Severity: High]
-Is reserving one fence slot per BO before ttm_bo_validate() enough to avoid
-a BUG_ON in dma_resv_add_fence()?
-
-When ttm_bo_validate() performs an accelerated move, ttm_bo_handle_move_mem=
-()
-calls dma_resv_reserve_fences(bo->base.resv, 1), which is a no-op when one
-slot is already free, and ttm_bo_move_accel_cleanup() consumes that slot
-with a DMA_RESV_USAGE_KERNEL fence.
-
-Because DMA_RESV_USAGE_KERNEL has lower numeric value than
-DMA_RESV_USAGE_WRITE and DMA_RESV_USAGE_READ, dma_resv_add_fence() cannot
-reuse that slot later and hits BUG_ON(fobj->num_fences >=3D fobj->max_fence=
-s).
-Reserving the copy fence slot after validation would avoid this.
-
-> +	r =3D ttm_bo_validate(&src_bo->tbo, &src_bo->placement, &ctx);
-> +	if (r)
-> +		goto err_unlock;
-> +
-> +	r =3D ttm_bo_validate(&dst_bo->tbo, &dst_bo->placement, &ctx);
-> +	if (r)
-> +		goto err_unlock;
-
-[Severity: High]
-Will ttm_bo_validate() leave an evicted or special-domain BO outside VRAM
-and GTT, causing SDMA to access GPU MC address 0?
-
-amdgpu_evict_flags() overwrites bo->placement with AMDGPU_GEM_DOMAIN_CPU on
-eviction, so validating against the stale bo->placement without calling
-amdgpu_bo_placement_from_domain() leaves evicted BOs in TTM_PL_SYSTEM.  For
-TTM_PL_SYSTEM and special domains such as GDS or DOORBELL,
-amdgpu_ttm_domain_start() returns 0, directing SDMA to MC address 0 plus
-offset.
-
-In addition, AMDGPU_PL_PREEMPT resources trigger a WARN_ON in
-amdgpu_ttm_map_buffer(), and pinned BOs fail ttm_bo_validate() with -EINVAL
-when their cached placement does not match their current resource.
-
-> +	src_mem.bo =3D &src_bo->tbo;
-> +	src_mem.mem =3D src_bo->tbo.resource;
-> +	src_mem.offset =3D args->src_offset;
-> +	dst_mem.bo =3D &dst_bo->tbo;
-> +	dst_mem.mem =3D dst_bo->tbo.resource;
-> +	dst_mem.offset =3D args->dst_offset;
-
-[Severity: High]
-Could a non-PAGE_SIZE-aligned offset on an encrypted VRAM BO cause
-out-of-bounds VRAM DMA on kernels with PAGE_SIZE > 4 KiB?
-
-When tmz is true, amdgpu_ttm_map_buffer() maps the buffer through a GART
-window and adds offset =3D mm_cur->start & ~PAGE_MASK to *addr.  In the VRAM
-branch, however, it does not mask mm_cur->start with PAGE_MASK:
-
-drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c:amdgpu_ttm_map_buffer() {
-	...
-	} else {
-		u64 pa =3D mm_cur->start + adev->vm_manager.vram_base_offset;
-
-		amdgpu_gart_map_vram_range(adev, pa, 0, num_pages, flags, cpu_addr);
-	}
-}
-
-Because amdgpu_gmc_set_pte_pde() only masks the low 12 bits, bits
-[PAGE_SHIFT-1:12] of the offset are applied twice, shifting SDMA access up
-to PAGE_SIZE - 4096 bytes past the end of the BO.
-
-> +	if (amdgpu_ttm_tt_is_readonly(dst_bo->tbo.ttm)) {
-> +		r =3D -EACCES;
-> +		goto err_unlock;
-> +	}
-
-[Severity: High]
-Does allowing userptr BOs here open an SDMA DMA use-after-free on host
-pages?
-
-This check lets userptr BOs proceed without validating user pages via HMM,
-taking adev->notifier_lock, or attaching the copy fence to
-bo->parent->tbo.base.resv.  When a user VMA is unmapped,
-amdgpu_hmm_invalidate_gfx() waits only on bo->parent->tbo.base.resv and
-leaves stale dma_address entries in TTM_PL_TT:
-
-CPU0                              CPU1
-amdgpu_gem_copy_buffer_ioctl()
-  amdgpu_ttm_copy_mem_to_mem()
-  dma_resv_add_fence(bo->resv)
-                                  amdgpu_hmm_invalidate_gfx()
-                                    lock(&adev->notifier_lock)
-                                    dma_resv_wait_timeout(parent->resv)
-                                    unlock(&adev->notifier_lock)
-                                  /* host pages freed while SDMA runs */
-SDMA accesses freed pages         <-- use-after-free
-
-Unpopulated userptr BOs can also pass NULL page pointers to
-sg_alloc_table_from_pages() in amdgpu_ttm_tt_pin_userptr().
-
-> +	if (!drm_dev_enter(dev, &idx)) {
-> +		r =3D -ENODEV;
-> +		goto err_unlock;
-> +	}
-> +
-> +	e =3D atomic_inc_return(&adev->mman.next_move_entity) %
-> +			      adev->mman.num_move_entities;
-
-[Severity: Medium]
-Can a concurrent PCI shutdown zero adev->mman.num_move_entities before this
-modulo and trigger a divide-by-zero oops?
-
-num_move_entities is checked only at function entry before sleeping in
-drm_exec_prepare_obj() and ttm_bo_validate().  During reboot or kexec,
-amdgpu_pci_shutdown() runs without freezing userspace or calling
-drm_dev_unplug(), so drm_dev_enter() still succeeds:
-
-CPU0                              CPU1
-amdgpu_gem_copy_buffer_ioctl()
-  check num_move_entities !=3D 0
-  ttm_bo_validate() /* sleeps */
-                                  amdgpu_pci_shutdown()
-                                    amdgpu_device_suspend()
-                                      amdgpu_ttm_disable_buffer_funcs()
-                                        amdgpu_ttm_buffer_entity_fini()
-                                        num_move_entities =3D 0
-  drm_dev_enter() /* succeeds */
-  % adev->mman.num_move_entities  <-- divide-by-zero
-
-If CPU0 runs slightly earlier while buffer_funcs_enabled is still true,
-amdgpu_ttm_copy_mem_to_mem() can also submit to a finalized move entity
-with a destroyed mutex and freed GART node.
-
-> +	r =3D amdgpu_ttm_copy_mem_to_mem(adev, &adev->mman.move_entities[e],
-> +				       &src_mem, &dst_mem,
-> +				       args->copy_size,
-> +				       amdgpu_bo_encrypted(src_bo),
-> +				       src_bo->tbo.base.resv, &fence);
-
-[Severity: High]
-Does omitting dst_bo->tbo.base.resv here allow the SDMA copy to race with
-in-flight operations on dst_bo?
-
-amdgpu_ttm_copy_mem_to_mem() forwards its single resv argument to
-amdgpu_ttm_prepare_job(), which adds scheduler dependencies only from
-src_bo->tbo.base.resv.  A newly allocated VRAM destination BO carries an
-asynchronous clear fence from amdgpu_bo_create() on a separate clear
-entity, so the clear job can run concurrently and zero out newly copied
-data.
-
-[Severity: Medium]
-Should this check that src_bo and dst_bo have matching
-AMDGPU_GEM_CREATE_ENCRYPTED flags?
-
-amdgpu_ttm_copy_mem_to_mem() applies the single tmz flag to both the source
-and destination GART mappings and the SDMA copy packet.  Copying between an
-encrypted BO and an unencrypted BO either writes plaintext into a TMZ
-buffer or maps a non-TMZ destination with AMDGPU_PTE_TMZ, corrupting the
-destination contents.
-
-[Severity: High]
-Would a TMZ copy involving a GART-bound TTM_PL_TT BO read out of bounds
-past bo->ttm->dma_address[]?
-
-When a GTT BO is bound via amdgpu_ttm_alloc_gart(), amdgpu_res_first()
-includes the GART aperture page offset node->start in cur->start.  With
-tmz set, amdgpu_ttm_map_buffer() skips the direct-access path and indexes
-bo->ttm->dma_address[] with mm_cur->start >> PAGE_SHIFT instead of a
-BO-relative page index:
-
-drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c:amdgpu_ttm_map_buffer() {
-	...
-	if (mem->mem_type =3D=3D TTM_PL_TT) {
-		dma_addr_t *dma_addr;
-
-		dma_addr =3D &bo->ttm->dma_address[mm_cur->start >> PAGE_SHIFT];
-		amdgpu_gart_map(adev, 0, num_pages, dma_addr, flags, cpu_addr);
-	...
-}
-
-amdgpu_gart_map() then reads out-of-bounds kernel heap memory and programs
-it as physical DMA addresses into the GART window PTEs.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209171337.5797=
-0-1-tvrtko.ursulin@igalia.com?part=3D7
+Alex
