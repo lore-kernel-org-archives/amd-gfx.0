@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1101D606A325
-	for <amd-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 19:38:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 226C8606A31A
+	for <amd-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 19:38:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j5mxOLlb
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ldHYWQpM
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A6CB910EC64;
-	Wed,  9 Dec 2026 19:38:11 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id B3F7A10EC7B;
+	Wed,  9 Dec 2026 19:38:42 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C4AEA10EC64
- for <amd-gfx@lists.freedesktop.org>; Wed,  9 Dec 2026 19:38:05 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2CFE710EC7E
+ for <amd-gfx@lists.freedesktop.org>; Wed,  9 Dec 2026 19:38:37 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 7E1CB44606;
- Wed,  9 Dec 2026 19:38:05 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F3111F0092B;
- Wed,  9 Dec 2026 19:38:05 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 16A1B40AB1;
+ Wed,  9 Dec 2026 19:38:37 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCACE1F00A04;
+ Wed,  9 Dec 2026 19:38:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796845085;
- bh=X2HKUhN/zyAJbXUyi7EbquQ1kUfEuoB+s/AOopVQapw=;
+ s=k20260515; t=1796845117;
+ bh=JLDVMt7Jp+cruzBEMJWrpnrRr3PV3UcdrYttxSgVrXI=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=j5mxOLlbru3EhknclNyixsOiYjYZf8cVObj7c+8H9UKb2KLxhTUL36gH7j/Qesl4D
- 5XTKk4NbZHQCh95coI2+58NN3WwOI1fQsjkbXBYStdgn2UAhA+jM+R0GNTswp6MIfv
- t5PkUlKOQnZa3BRmPqHpYjNRPZyj4cmR4Af3F62jUYSsfBfkKswCMpJ+4N/GmHBFD5
- uqjiaIfO189DTa9F+42lcVkmD/06UgOvLTtBQs6mFWOIhzOvIWO2O3wCKBOQGQ96TA
- wy8qOX2GcCoSWQgqmDJKyUSurrbS0mv+sKv4ND8NyZsyOx8yFqZVD5OE13RZ0tcaKv
- f+3M1JKX9LqnA==
-Message-ID: <sashiko-outbox-259514@kernel.org>
+ b=ldHYWQpMKR+MZuK/Jib9M8ldZl4xcgTTanVLP9IYe3WDMHOadxyS+7cwcf5U9xKYp
+ Bt7MqVgTX+rjln10e+N3y2j8ZT14bS72RrtVVOxTGSpCDZuNVX/AlxQ+jhQhweA8KA
+ iMcmsZy2ig4PKy+AkE3lBJMA1Yu+5cwtvg94NpQbPjgbEoJCbtj6umZfd/woV9/m8P
+ CWNs9SiLcDeLf/TsZk3ANqI8SgRrXdqj8oSWYWR0XckH08jGhYUeXMH9t8L/s7EmwE
+ 6lmqYtCKrDWKbCwaUBbfCWEcA2E+x+DReql9yuVUoHGZaKvOZm8sQpTd/APMZ8Vk0Q
+ Qr+dJA0yWGiQA==
+Message-ID: <sashiko-outbox-259516@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 37/52] drm/amd/display: Keep the HDMI VRR max refresh
- within the u16 range
+Subject: Re: [PATCH 31/52] drm/amd/display: Keep the freesync mode vtotal
+ difference signed
 To: ivan.lipski@amd.com, amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261209190716.1867917-38-ivan.lipski@amd.com>
+In-Reply-To: <20261209190716.1867917-32-ivan.lipski@amd.com>
 References: <20261209190716.1867917-1-ivan.lipski@amd.com>
- <20261209190716.1867917-38-ivan.lipski@amd.com>
+ <20261209190716.1867917-32-ivan.lipski@amd.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 19:38:04 +0000
+Date: Wed, 09 Dec 2026 19:38:36 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,40 +60,42 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] drm/amd/display: missing Fixes trailer for HDMI VRR fallback fix
+- [Low] drm/amd/display: missing Fixes trailer for add_fs_modes() bug
+  fix
 --
 
-commit 300b59fecbe129aae7512ec076ac69b9590ab41c
+commit 8e18cec3372beae43218f751e2350a774cd557c5
 Author: Tom Chung <chiahsuan.chung@amd.com>
 
-> drm/amd/display: Keep the HDMI VRR max refresh within the u16 range
+> drm/amd/display: Keep the freesync mode vtotal difference signed
 >
 > [why]
-> When the HF-VSDB gives no VRR max and the EDID no monitor range,
-> amdgpu_dm_update_freesync_caps() falls back to drm_mode_vrefresh() of
-> the base refresh rate mode, an int truncated from an unbounded u64
-> quotient. A crafted EDID or DisplayID timing can make it negative or
-> larger than 65535, which overflows max_vfreq - min_vfreq and is
-> truncated when stored in the u16 monitor_range.max_vfreq.
+> add_fs_modes() computes target_vtotal - m->vtotal in u64. target_vtotal
+> can be below vtotal, since drm_mode_vrefresh() rounds and doubles the
+> rate for interlaced modes. When the difference exceeds vsync_start or
+> vsync_end, the illegal-mode checks wrap past their bound and accept the
+> mode. The new timings are also u16, so a target_vtotal above U16_MAX is
+> truncated.
 >
 > [how]
-> Compute the max refresh in a local, accept the fallback only in
-> 1..U16_MAX, and use the local for the stores and the range check.
-> Compute the range check in add_freesync_modes() in 64 bits.
+> Skip a rate whose target_vtotal does not fit u16, and compute the
+> difference and the checks as int. Every mode generated before with
+> valid timings is unchanged.
 >
-> Found by CodeQL (CERT-C INT31-C, INT32-C).
+> Found by CodeQL (CERT-C INT30-C).
 >
 > Cc: Ray Wu <ray.wu@amd.com>
 > Signed-off-by: Tom Chung <chiahsuan.chung@amd.com>
 > Signed-off-by: Ivan Lipski <ivan.lipski@amd.com>
 
 [Severity: Low]
-This fixes the HF-VSDB base refresh rate fallback in
-amdgpu_dm_update_freesync_caps().  Should it include:
+This fixes unsigned underflow and u16 truncation bugs in add_fs_modes().
+Should this include a Fixes tag for the commit that re-introduced this
+code?
 
-  Fixes: 8f727f15a2ba ("drm/amd/display: Add HDMI 2.1 VRR support for HF-VS=
-DB")
+  Fixes: a85ba00538cd ("drm/amdgpu/display: re-enable freesync video patche=
+s")
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209190716.1867=
-917-1-ivan.lipski@amd.com?part=3D37
+917-1-ivan.lipski@amd.com?part=3D31
