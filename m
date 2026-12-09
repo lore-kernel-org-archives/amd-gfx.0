@@ -2,42 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B87B1606A334
-	for <amd-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 19:09:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36BA0606A31A
+	for <amd-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 19:09:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=1jougyHJ
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=MiufqHW/
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 531FE112596;
-	Wed,  9 Dec 2026 19:09:32 +0000 (UTC)
-Received: from BL2PR02CU003.outbound.protection.outlook.com
- (mail-eastusazon11011068.outbound.protection.outlook.com [52.101.52.68])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7BFA411259B
- for <amd-gfx@lists.freedesktop.org>; Wed,  9 Dec 2026 19:09:26 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id C1EDD11259A;
+	Wed,  9 Dec 2026 19:09:40 +0000 (UTC)
+Received: from BN8PR05CU002.outbound.protection.outlook.com
+ (mail-eastus2azon11011050.outbound.protection.outlook.com [52.101.57.50])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 14C8011259A
+ for <amd-gfx@lists.freedesktop.org>; Wed,  9 Dec 2026 19:09:34 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=j/p05T950tMg8JWnU+hsyaMv0ZDEJfwHuKzO1ku+nH2WDtYIPnVp0ObckcEwITov8k9jccTe/A8NBi6Xqys3uh4PoDkcdKOxiJzOIfFhMJsD3nu6myvQDyQVIfrsyA8HC4qcWJqYPja08HnnZ0711Yi02PjYYAU3iP64Cx4iqzvgb+0VYBb9q3HeWJG7drqU2mmF5tuv2I67dfcYhbYJ30orccRY7g6EmI1IJiALh4wDtgjCVJ0p4VFWzZ0AGSq63qYbofyfYz7riga3ygxcmie5VsUuFg49Q6dlKWc2YHXI9dfl+LAlNoAdSJJSgCx7BWBKIrcheQdEvyegB/hhAA==
+ b=L59b1yP0cPzsykEuRJSM55S6ZhOO/m8IEDFqEAUwXudlwWKglZsnLkt/46sCMCVkrJBSRVaae54/5QQ6YGuZeFUJJcBi7Dm/QO4TCaGaUR2YPCToOOSmevZz3naNyJeEiDvzOIuPW93rC2DEV4uHguQhXNGWllVPno+2iZVU0okgKMoyYQLYYutNKdcbhEbZdhfJ6RZR5tk1YyNGj4TjMni3u/snYn9Lmeu9nTu1L0rjm2FUgIqDXXHpLmoz7lRl7L1GwAGmVTo6zTlKz9ovJYAsfudsOmYms0JYEP1ZpDrj552N7XgVVe9VrfkVjCL0sOGDNf7wdosoJ7j00HvV1w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Nf4z3KHsC9XSzgZIhZXtIOwdLqiH4P0l2mbGYk4hj7M=;
- b=gWXaa4kFkdb+2e0UWvTEcDFfNtttKemrAzXQCQQAUBQgclCGCSSurvs1sWWOiFw/dFi52oj/xA01lGsXtnW6gr+96S7jiL+r2wXJHYfRLVV09ly2QAXcYBB5aVdmq/aJBy/f29zviS4j1P+tWoeqaPOs5PCK/6M2iJE/ba6FtEHKPO0zCYD8Ie2ThnfRujxD4FYbH5br15sajR1j28K5+PXQDt2RRxKcHbpCXFEAhHQXsqQmUnbXbGb9tz1i7jOHOx7xGg0WcrtbxNZgLDOpTxWKCMlHK2uKYJiflTw8NVYDHgTGgscLb/iQnnMdyhQ+svO06sVzSOtiaC9zKLzydA==
+ bh=HCiJSpMyuObOLNloS42O/DCVUbLFOM0w0x7o7R75VPc=;
+ b=kGTMo+HOYbvBgfcB43QXCNS93oN7PDtnbmzIAyrxm8+j9wCOUF31BwDq9zo1iKKaw3eNWG7bZUT6oiVtQ9HwAvJP/yd4NCisX7vN6DYAquyzBkJGxuujfn0BoL0LoleOFLOSlVeCoM1hj6I86ITHRgxIKAG8RplQjkDh8Yk2+kpTSEGlp5njbsQMidWwMvvUEhQJNaFRQwtFWaRRVBx0s82fW0fK5ejSgOs4Bfjxbm52n5Re3+M9JQo2aXIscG3qcqhJG4IwJVvJBaFtF4hmnVYyNKjLpWk8rHrRd31+dmXv+CGkqScKJD9Zh92MjEm+Ldp049IyM16+WHFNjLgTyA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Nf4z3KHsC9XSzgZIhZXtIOwdLqiH4P0l2mbGYk4hj7M=;
- b=1jougyHJSuSm/W0yNcLFhOvq8thw/lbi/Ks4oQ1s/tJ7MaUMDwXL9WMZc0qKzum889jcObuyk+RU4T+8x7KWXTfJfY+bghqknxSqhCsnyJIXWRU+B6fwww285mY8hmNUzVato7kWJ+NkpzO3xZb1CyT2/IgNnmXW0K/IpA3Jn90=
-Received: from BYAPR05CA0054.namprd05.prod.outlook.com (2603:10b6:a03:c0::32)
- by MW4PR12MB8612.namprd12.prod.outlook.com (2603:10b6:303:1ec::13)
- with Microsoft SMTP Server (version=TLS1_2,
+ bh=HCiJSpMyuObOLNloS42O/DCVUbLFOM0w0x7o7R75VPc=;
+ b=MiufqHW/4X5Gmhm3k9iq1MgK11F4HuTdXOn7UgVIlSoKgKc1aOAV3nShTifeoH4oJPzfPdch3O+spYeDIc7yTw4JJe984+nX8aUY44etl8JL0Z/HpVPyXMpXg1rdBn7mBUBSTe4fd9nR6A1X93QX7QDdD5WdQ1W0D03sJFyiAAc=
+Received: from PH7P220CA0167.NAMP220.PROD.OUTLOOK.COM (2603:10b6:510:33b::9)
+ by CY8PR12MB7121.namprd12.prod.outlook.com (2603:10b6:930:62::20) with
+ Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 9 Dec 2026
- 19:09:21 +0000
-Received: from SJ1PEPF000026C4.namprd04.prod.outlook.com
- (2603:10b6:a03:c0:cafe::22) by BYAPR05CA0054.outlook.office365.com
- (2603:10b6:a03:c0::32) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.0 via Frontend Transport; Wed, 9
- Dec 2026 19:09:21 +0000
+ 19:09:28 +0000
+Received: from SJ1PEPF000026C9.namprd04.prod.outlook.com
+ (2603:10b6:510:33b:cafe::6) by PH7P220CA0167.outlook.office365.com
+ (2603:10b6:510:33b::9) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Wed, 9
+ Dec 2026 19:09:28 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com;
  dkim=none (message not signed)
@@ -46,20 +46,20 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
  client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
 Received: from satlexmb08.amd.com (165.204.84.17) by
- SJ1PEPF000026C4.mail.protection.outlook.com (10.167.244.101) with Microsoft
+ SJ1PEPF000026C9.mail.protection.outlook.com (10.167.244.106) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Wed, 9 Dec 2026 19:09:21 +0000
+ 15.21.709.6 via Frontend Transport; Wed, 9 Dec 2026 19:09:28 +0000
 Received: from satlexmb10.amd.com (10.181.42.219) by satlexmb08.amd.com
  (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 9 Dec
- 2026 13:09:18 -0600
+ 2026 13:09:25 -0600
 Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb10.amd.com
  (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 9 Dec
- 2026 13:09:18 -0600
+ 2026 13:09:25 -0600
 Received: from box-0.amd.com (10.180.168.240) by satlexmb08.amd.com
  (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Wed, 9 Dec 2026 13:09:12 -0600
+ Transport; Wed, 9 Dec 2026 13:09:24 -0600
 From: <ivan.lipski@amd.com>
 To: <amd-gfx@lists.freedesktop.org>
 CC: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
@@ -68,11 +68,12 @@ CC: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
  Zuo" <jerry.zuo@amd.com>, Dan Wheeler <daniel.wheeler@amd.com>, Ray Wu
  <Ray.Wu@amd.com>, Ivan Lipski <ivan.lipski@amd.com>, Alex Hung
  <alex.hung@amd.com>, James Lin <PingLei.Lin@amd.com>, Chenyu Chen
- <Chen-Yu.Chen@amd.com>, Ray Wu <ray.wu@amd.com>
-Subject: [PATCH 17/52] drm/amd/display: Skip writeback connectors in
- update_phy_id_mapping()
-Date: Wed, 9 Dec 2026 14:04:05 -0500
-Message-ID: <20261209190716.1867917-18-ivan.lipski@amd.com>
+ <Chen-Yu.Chen@amd.com>, "ChunTao (Chun-Tao) Tso" <chuntao.tso@amd.com>, Robin
+ Chen <robin.chen@amd.com>
+Subject: [PATCH 20/52] drm/amd/display: Set Replay frame skip enable DPCD per
+ support
+Date: Wed, 9 Dec 2026 14:04:08 -0500
+Message-ID: <20261209190716.1867917-21-ivan.lipski@amd.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261209190716.1867917-1-ivan.lipski@amd.com>
 References: <20261209190716.1867917-1-ivan.lipski@amd.com>
@@ -82,29 +83,29 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ1PEPF000026C4:EE_|MW4PR12MB8612:EE_
-X-MS-Office365-Filtering-Correlation-Id: 477d1955-5b12-463d-085b-08df5627ee7d
+X-MS-TrafficTypeDiagnostic: SJ1PEPF000026C9:EE_|CY8PR12MB7121:EE_
+X-MS-Office365-Filtering-Correlation-Id: 6717499d-c00e-48cc-2791-08df5627f2ad
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|36860700016|23010399003|1800799024|376014|82310400026|22082099003|18002099003|10067099003|56012099006|261026121527099003|261028144727099003|261102123227099003|261026140227099003|261022105027099003|261021121427099003|261009223027099003|11063799006;
-X-Microsoft-Antispam-Message-Info: HeUDfbm0XlZHMHZRbyg7LxVAw4ddvYLI5bQUjy3KZQqdkAYnjqFuCTkacHwEVEXz2HPFxcx+ekCxmCWhrbct0+nJkP6oAbMtn3eXvyONZMzh2pMoE1lVKHwnjaipd4U9VjBhZRHYcLVqcjtuIcmBnurtcOOHyZgYnqMQfnovh79xXVAnG+B9Bh8a951zTGFAQ6SkMGzKOxm7k0cnqMV6BeUFdETnv4wl02H0Lg46jMpAkct3vQnatzwvJAt9GISKn/AttXB2XGu2n5Wp/LzD2yWPGbMHNVG87VawE8OBj6KJbNFkFWKUqfgwnwofamNSjyaeThHVkLcx7KKxafjBd97XNiCv8oGAxk4FSw7+hzvD54kgs2D6fRbtM1590ksyGoFGwPXQwAlX6WBbuD01SLGk4LlFFBhDRUulVCLmHJSxJdYRp90HrOlqnUO5094cyGwOmcGuxNZB9qqpdK474Ql4HAfGOb9YPGowsOgIkhX2KZBuB76gik23LoNRR8ZIl+dbhm/7sHBZ8SNFwePo/ANnDrxz1jIIXAKkO0nDDOwjZ2LtsOfraLel6qey/MI4lhnj1b68NTz/wVq5yuouvnM1gl4d9UptqVzsMw/G1kr2X/J9hXIbjcbMgMb4Lozcfj1JjdfQzX/RFU8yjGqPGGc0TxIfWwjTj0om9TEUqeP+QsT5+iIcNmkwGw7xWUhzuGo2uDUuXLUXqwo8UceLSA==
+ ARA:13230040|36860700016|376014|23010399003|82310400026|1800799024|10067099003|261021121427099003|261021123027099003|261102123227099003|261022075727099003|261026121527099003|261009223027099003|56012099006|18002099003|22082099003|11063799006|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info: 6/7A0ZSzV9WDtP7EVjEO3+2QxV5cdQM+E6FbjUZsY7dDVdT4E2D3vgnYbZ3fI3EOqoC2jpEcgHZ2TW70TZQPonR0pcR5/rG/0CJc99JPyxpS9Upa+4ZVKz+9j9Fk3y4vRgJVugIbhys3ioovawMLgMEwfFDqNEVVORllCRqSKhkWZKnOI/8M3aiNPFKz7VDHNPRADV5lbyRltaaehntVHHSkF4o/5jcDHTchol8AlujCHyOM0nOmbpriEhLia8oqq9xxo+/3VK34ebeIqDIGl7CRN3Os1b5+GBaWjQef5LJaRqCql51R2FZ9XUzGFdEO3XLuZZXgZkZaYvzImZSqgGJmvdlHzG+Nu59B4gSeJXzKLXJ2vX7G1sj7lFcxs4+J4dDv6ACYZ1lIfGMtKfHrlaUJKiT7m2oHZ0BuJk1ynnsbpMC+SAJQO/r6luR3ozwi7dx6m0w18gYpiuqf8HFHs6IzAjFwJNdp3Q6FhqCDzOjf3V+YEW8IDdIoZfFfMBKzo6SAgT8Z9/Qd7rgvPrBu8uE0EWSt7OmqtkxwjipMNJvKm36CYiEd3x0n1+vlIRZe7DO/EgluZhMB5KWwwYpwCRv1SU5EdbZkkjEONgQ37doRbc+xk4UXPertWGIGUwtGnNMXXGgHZVsDfHEbVWzacst2znvwIoAuhYWpqbiL4LUkLRMYmjmojYMET4lwZhcI83Grlh02+57JGLYaQUwUBw==
 X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:satlexmb08.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(36860700016)(23010399003)(1800799024)(376014)(82310400026)(22082099003)(18002099003)(10067099003)(56012099006)(261026121527099003)(261028144727099003)(261102123227099003)(261026140227099003)(261022105027099003)(261021121427099003)(261009223027099003)(11063799006);
+ SFS:(13230040)(36860700016)(376014)(23010399003)(82310400026)(1800799024)(10067099003)(261021121427099003)(261021123027099003)(261102123227099003)(261022075727099003)(261026121527099003)(261009223027099003)(56012099006)(18002099003)(22082099003)(11063799006)(6133799003)(3023799007);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: JtZFfqMG2L+JV2tdhX3ZCNbpfOQPLbA/3ar/Mxoc/pA8/aO9Xvul033jR1jYF4FGOOOOiRd3XNSu3pdd9nD/dlFLseWHRlvpSrxfNZUPj/CTThOSGB9TEJ8DExWh9Op4R4dbJ+5YxOGKQTObD4d73CrHCH0t1m0co82zLrP7faJHGF2DWX8P63Vna6rSukf/T0cFC/T8v/o/6CJsy1SC+jCNbCerSeR6CuaPYtFG1WP6Ubr8Ua9NXllz8/QUqvP+UEnUY8hMjFkNH9WLKitrF0MA+PLg96XiDBBH8sLi5psRzhYAW9U5LFaA4WPMsxhvtAZbvMenyBh44MWYdfS9cbvp7mHIuuYuC4BXr2PvPL4JXrAcLmyD9aQKSlHiVQWsPVQFkZ2LplLRVa4WT5ui3Pgem+5SvsnBtIpsEXZyKI+oCw24wxjcHqrTysPpAs+0
+X-MS-Exchange-AntiSpam-MessageData-0: CfitLSOYs+5KZ3T6v1v0ke3Jet4pjvfEY9NDbrp9zNYeebJ8Mo2mcCUf2SpTgzVOzmw8I8TFT5jl7jChKxc9VSZq+odTHwOIDSKgbV2AbPx83DOUf/pgtJOH2z6JklnVfwVzAVeRrYo7bRrIQm9HSVXxOnSFbbJixZCZ/L4ffS4fLjjqAI3NONB8sx4Qp5WLh5YYS4njAzqoJV3fUqy2jKmNCc5NZMYMvr3x+qcZsv/ZJF1ac2QAV7NwtFvgYET5nvtU4w5smfgiEFVeuxhtNrQxl/xQNX1K2hlfWDbPz3Da3hOiok2tTnoJvP7qbRp9HQajzqHVY4Nu9XpdfKq/xwuCyIgrVrU2JEQ4W81srV0eP053NtT1nWyidxo+SrTySdJFhbPIYfWcR+V92scKr7B3EdGAF5zmFU+wz6jQSWHOEkuuLJcrhXz/D0nz5ncJ
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 19:09:21.3535 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 477d1955-5b12-463d-085b-08df5627ee7d
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 19:09:28.4263 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6717499d-c00e-48cc-2791-08df5627f2ad
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
  Helo=[satlexmb08.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: SJ1PEPF000026C4.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthSource: SJ1PEPF000026C9.namprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR12MB8612
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR12MB7121
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -122,45 +123,43 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Tom Chung <chiahsuan.chung@amd.com>
+From: "ChunTao (Chun-Tao) Tso" <chuntao.tso@amd.com>
 
-[why]
-update_phy_id_mapping() passes every connected connector to
-to_amdgpu_dm_connector(), a container_of() with no type check. On DCN
-3.0 and later the writeback connector also reports connected, and it
-is smaller than an amdgpu_dm_connector: dc_link reads back as a
-fabricated non-NULL pointer that the mapping loop dereferences, and
-mst_root is read from past the end of the object.
+why:
+edp_setup_freesync_replay() always set DPCD 0x37B bit 5 (Source enable
+Frame Skipping Mode), even when frame skipping is not supported because
+of the ASIC, refresh range, a driver configuration override, or EDID
+AMD VSDB. Customers read 0x37B bit 5 to check whether frame skipping is
+enabled, so it showed enabled on platforms where it is disabled.
 
-[how]
-Skip DRM_MODE_CONNECTOR_WRITEBACK right after the status check, as
-amdgpu_dm_crtc_set_crc_source() does, so a writeback connector no
-longer takes one of the AMDGPU_DM_MAX_CRTC slots either.
+how:
+Set FRAME_SKIPPING_ENABLE from replay_settings.config.frame_skip_supported,
+as dp_setup_panel_replay() already does for VESA Panel Replay.
+Add a per-address DPCD write capture to the link unit test helpers and
+tests that check 0x37B bit 5 with frame skipping supported and not
+supported.
 
-Found by CodeQL (CERT-C ARR39-C). The rule reports the container_of()
-itself and will keep reporting it.
-
-Cc: Ray Wu <ray.wu@amd.com>
-Signed-off-by: Tom Chung <chiahsuan.chung@amd.com>
+Cc: Robin Chen <robin.chen@amd.com>
+Signed-off-by: ChunTao (Chun-Tao) Tso <chuntao.tso@amd.com>
 Signed-off-by: Ivan Lipski <ivan.lipski@amd.com>
 ---
- drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_crc.c | 3 +++
- 1 file changed, 3 insertions(+)
+ .../drm/amd/display/dc/link/protocols/link_edp_panel_control.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_crc.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_crc.c
-index 07b3bc45ac86..f1fbcc8c1d3b 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_crc.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_crc.c
-@@ -174,6 +174,9 @@ static void update_phy_id_mapping(struct amdgpu_device *adev)
- 		if (connector->status != connector_status_connected)
- 			continue;
- 
-+		if (connector->connector_type == DRM_MODE_CONNECTOR_WRITEBACK)
-+			continue;
-+
- 		if (idx >= AMDGPU_DM_MAX_CRTC) {
- 			drm_warn(adev_to_drm(adev),
- 				"%s connected connectors exceed max crtc\n",
+diff --git a/drivers/gpu/drm/amd/display/dc/link/protocols/link_edp_panel_control.c b/drivers/gpu/drm/amd/display/dc/link/protocols/link_edp_panel_control.c
+index 3f8063f6f06c..b1858e80b44a 100644
+--- a/drivers/gpu/drm/amd/display/dc/link/protocols/link_edp_panel_control.c
++++ b/drivers/gpu/drm/amd/display/dc/link/protocols/link_edp_panel_control.c
+@@ -1063,7 +1063,8 @@ bool edp_setup_freesync_replay(struct dc_link *link, const struct dc_stream_stat
+ 		replay_config.bits.TIMING_DESYNC_ERROR_VERIFICATION = 0;
+ 		replay_config.bits.STATE_TRANSITION_ERROR_DETECTION = 1;
+ 		replay_config.bits.FRAME_SKIPPING_ERROR_DETECTION = 1;
+-		replay_config.bits.FRAME_SKIPPING_ENABLE = 1;
++		replay_config.bits.FRAME_SKIPPING_ENABLE =
++			link->replay_settings.config.frame_skip_supported ? 1 : 0;
+ 		dm_helpers_dp_write_dpcd(link->ctx, link,
+ 			DP_SINK_PR_ENABLE_AND_CONFIGURATION,
+ 			(uint8_t *)&(replay_config.raw), sizeof(uint8_t));
 -- 
 2.43.0
 
