@@ -2,31 +2,31 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31376606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D23AF606A31D
 	for <amd-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 17:13:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=fTsTyKnc
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=H07TQ9UK
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CB7E71124D3;
+	by gabe.freedesktop.org (Postfix) with ESMTP id DAF401124ED;
 	Wed,  9 Dec 2026 17:13:49 +0000 (UTC)
 Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5E3931124ED
- for <amd-gfx@lists.freedesktop.org>; Wed,  9 Dec 2026 17:13:43 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0E5201124D3
+ for <amd-gfx@lists.freedesktop.org>; Wed,  9 Dec 2026 17:13:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com; 
  s=20170329;
  h=Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:
  Date:Subject:Cc:To:From:From:Reply-To;
- bh=9Jr6R/F7Gucwp5WSqPam873hon6WGqOI5yQY3RTEQg0=; t=1796836423; x=2112196423; 
- b=fTsTyKncGKprwwfDNRA+YPqnp1ZOwIDu0P+6TJnGJ/BMYBpRYLS1d5/eUW+oH0x06AWvlhe+XgD
- MW7owdVvDGTixvwhATHCEHg6uC/NeNGqUub2c8z6i0+B/Kyr1HDkqN4SGfsz9hv3htfy6KJt/SlAW
- wVttD9uUGGx0Uq8S+VHdVjW3ytmPVVL0+R0OeEWQUeOQ7LX/987xXvYLKT+uq7w647hGlUEyd/tHp
- NG+HflfId2jYoBSajW6dDrS+9iq6Q2cQ27F+mCik3sZSsfJn83cNNhADnTK8rplXXlBRVpjUslRcI
- xBb5Vl9WCOhBBjkLUkXwTdy5ggBz2RbULpkw==;
+ bh=MxzAClSXFqTr88fNrOc/yiwD+Mwc4+CF1i3w3qqgxlI=; t=1796836423; x=2112196423; 
+ b=H07TQ9UKtHDlX0HtNsgR+c+SkMhbNa4P9/3C6LTcvXt6j2OISHPrrGh9yoLKtNXwKg+Rv1Q23pS
+ JkRBhcJy2oFIqAuWFtJ+EQR3MWYI/ceCAahYUqKt5RtcQKlcPOXVetm31TC2/NxiFBZhgTkkf43QT
+ +X+0Z5PIc4dfk55H5IN37HX3aDOHD/nH7xuxgQd3rh9GLS/lBSMdrKcafaf5iAxMcnPIOI9ZtI2bi
+ rpnQzrlzMle6oB5bmSnc2RYhAMCQdW0po9RZJURyV98V2vXoiTSCZagb69dbiDfK4UU2bWEV8T4Sd
+ 5fMSRtksctZ0C4cQDqFHPkU+tu/C7mmmiJXg==;
 Received: from [81.79.79.1] (helo=localhost)
  by fanzine2.igalia.com with esmtpsa 
  (Cipher TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
  (envelope-from <tvrtko.ursulin@igalia.com>)
- id 1xbLEb-000000041sj-3ZeZ; Wed, 09 Dec 2026 18:13:41 +0100
+ id 1xbLEc-000000041sp-22Xs; Wed, 09 Dec 2026 18:13:42 +0100
 From: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
 To: amd-gfx@lists.freedesktop.org
 Cc: kernel-dev@igalia.com, David Francis <David.Francis@amd.com>,
@@ -35,10 +35,10 @@ Cc: kernel-dev@igalia.com, David Francis <David.Francis@amd.com>,
  Felix Kuehling <Felix.Kuehling@amd.com>,
  =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
  Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-Subject: [PATCH v6 3/7] drm/amdgpu: Extend amdgpu_ttm_tt_get_userptr() to
- return flags
-Date: Wed,  9 Dec 2026 17:13:33 +0000
-Message-ID: <20261209171337.57970-4-tvrtko.ursulin@igalia.com>
+Subject: [PATCH v6 4/7] drm/amdgpu: Extend listing of buffer handles with the
+ userptr object flag
+Date: Wed,  9 Dec 2026 17:13:34 +0000
+Message-ID: <20261209171337.57970-5-tvrtko.ursulin@igalia.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261209171337.57970-1-tvrtko.ursulin@igalia.com>
 References: <20261209171337.57970-1-tvrtko.ursulin@igalia.com>
@@ -63,79 +63,138 @@ X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Extend amdgpu_ttm_tt_get_userptr() to also return userptr creation flags
-so those can be queried from a subsequent patch.
+Add a new flag (AMDGPU_GEM_LIST_HANDLES_FLAG_IS_USERPTR) to the
+DRM_IOCTL_AMDGPU_GEM_LIST_HANDLES ioctl.
+
+This is required to allow for checkpoint and restore of userptr objects.
+
+The existing struct drm_amdgpu_gem_list_handles_entry is used with the
+userptr creation flags places in alloc_flags, while the alignment field
+contains the userspace address.
 
 Signed-off-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-Suggested-by: Christian König <christian.koenig@amd.com>
-Reviewed-by: Christian König <christian.koenig@amd.com>
+Reviewed-by: David Francis <David.Francis@amd.com> # v1
+Reviewed-by: Christian König <christian.koenig@amd.com> # v1
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c  | 6 ++++--
- drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.h  | 2 +-
- drivers/gpu/drm/amd/amdkfd/kfd_chardev.c | 4 +++-
- 3 files changed, 8 insertions(+), 4 deletions(-)
+v2:
+ * Fix ioctl name in commit message.
+ * Move "is userptr" check to object flag.
+---
+ drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c    | 25 ++++++++++++++++------
+ drivers/gpu/drm/amd/amdgpu/amdgpu_object.h |  6 ++++++
+ include/uapi/drm/amdgpu_drm.h              | 14 ++++++++----
+ 3 files changed, 35 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
-index 5093317961d1..89ac07d455d9 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
-@@ -1315,10 +1315,11 @@ static void amdgpu_ttm_tt_unpopulate(struct ttm_device *bdev,
-  * task
-  *
-  * @tbo: The ttm_buffer_object that contains the userptr
-- * @user_addr:  The returned value
-+ * @user_addr: Returned userptr address
-+ * @user_flags: Returned userptr flags
-  */
- int amdgpu_ttm_tt_get_userptr(const struct ttm_buffer_object *tbo,
--			      uint64_t *user_addr)
-+			      uint64_t *user_addr, uint32_t *user_flags)
- {
- 	struct amdgpu_ttm_tt *gtt;
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c
+index 65e7dd4aa14f..8ef04463cf12 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c
+@@ -183,6 +183,9 @@ int amdgpu_gem_object_create(struct amdgpu_device *adev, unsigned long size,
+ 	*obj = NULL;
+ 	flags |= AMDGPU_GEM_CREATE_VRAM_WIPE_ON_RELEASE;
  
-@@ -1327,6 +1328,7 @@ int amdgpu_ttm_tt_get_userptr(const struct ttm_buffer_object *tbo,
++	if (WARN_ON_ONCE(flags & AMDGPU_BO_INTERNAL_FLAGS))
++		return -EINVAL;
++
+ 	bp.size = size;
+ 	bp.byte_align = alignment;
+ 	bp.type = type;
+@@ -610,6 +613,7 @@ int amdgpu_gem_userptr_ioctl(struct drm_device *dev, void *data,
+ 	bo->preferred_domains = AMDGPU_GEM_DOMAIN_GTT;
+ 	bo->allowed_domains = AMDGPU_GEM_DOMAIN_GTT;
+ 	bo->parent = amdgpu_bo_ref(fpriv->vm.root.bo);
++	bo->flags |= AMDGPU_BO_FLAG_USERPTR;
+ 	r = amdgpu_ttm_tt_set_userptr(&bo->tbo, args->addr, args->flags);
+ 	if (r)
+ 		goto release_object;
+@@ -1295,14 +1299,23 @@ int amdgpu_gem_list_handles_ioctl(struct drm_device *dev, void *data,
  
- 	gtt = (void *)tbo->ttm;
- 	*user_addr = gtt->userptr;
-+	*user_flags = gtt->userflags;
- 	return 0;
- }
+ 		bo_entry = &bo_entries[bo_index];
  
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.h
-index 19b2389a65f4..66358e1fdeaf 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.h
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.h
-@@ -254,7 +254,7 @@ static inline u64 amdgpu_gtt_node_to_byte_offset(const struct drm_mm_node *gtt_n
+-		bo_entry->size = amdgpu_bo_size(bo);
+-		bo_entry->alloc_flags = bo->flags & AMDGPU_GEM_CREATE_SETTABLE_MASK;
+-		bo_entry->preferred_domains = bo->preferred_domains;
+ 		bo_entry->gem_handle = id;
+-		bo_entry->alignment = (u64)bo->tbo.page_alignment << PAGE_SHIFT;
++		bo_entry->size = amdgpu_bo_size(bo);
++		if (bo->flags & AMDGPU_BO_FLAG_USERPTR) {
++			u32 flags;
  
- void amdgpu_ttm_tt_set_user_pages(struct ttm_tt *ttm, struct amdgpu_hmm_range *range);
- int amdgpu_ttm_tt_get_userptr(const struct ttm_buffer_object *tbo,
--			      uint64_t *user_addr);
-+			      uint64_t *user_addr, uint32_t *user_flags);
- int amdgpu_ttm_tt_set_userptr(struct ttm_buffer_object *bo,
- 			      uint64_t addr, uint32_t flags);
- bool amdgpu_ttm_tt_has_userptr(struct ttm_tt *ttm);
-diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c b/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
-index 0548834cebab..6adbd6c5c19c 100644
---- a/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
-@@ -2126,6 +2126,7 @@ static int criu_checkpoint_bos(struct kfd_process *p,
- 			struct kfd_criu_bo_bucket *bo_bucket;
- 			struct kfd_criu_bo_priv_data *bo_priv;
- 			int i, dev_idx = 0;
-+			u32 user_flags;
+-		if (bo->tbo.base.import_attach)
+-			bo_entry->flags |= AMDGPU_GEM_LIST_HANDLES_FLAG_IS_IMPORT;
++			bo_entry->flags = AMDGPU_GEM_LIST_HANDLES_FLAG_IS_USERPTR;
++			amdgpu_ttm_tt_get_userptr(&bo->tbo, &bo_entry->userptr,
++						  &flags);
++			bo_entry->alloc_flags = flags;
++		} else {
++			bo_entry->alloc_flags = bo->flags & AMDGPU_GEM_CREATE_SETTABLE_MASK;
++			bo_entry->preferred_domains = bo->preferred_domains;
++			bo_entry->alignment = (u64)bo->tbo.page_alignment << PAGE_SHIFT;
++
++			if (bo->tbo.base.import_attach)
++				bo_entry->flags = AMDGPU_GEM_LIST_HANDLES_FLAG_IS_IMPORT;
++		}
  
- 			kgd_mem = (struct kgd_mem *)mem;
- 			dumper_bo = kgd_mem->bo;
-@@ -2148,7 +2149,8 @@ static int criu_checkpoint_bos(struct kfd_process *p,
+ 		bo_index += 1;
+ 	}
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_object.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_object.h
+index 33a1bfce79e1..226e0d7b67d0 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_object.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_object.h
+@@ -100,6 +100,12 @@ struct amdgpu_bo_va {
+ 	bool				userq_va_mapped;
+ };
  
- 			if (bo_bucket->alloc_flags & KFD_IOC_ALLOC_MEM_FLAGS_USERPTR) {
- 				ret = amdgpu_ttm_tt_get_userptr(&dumper_bo->tbo,
--								&bo_priv->user_addr);
-+								&bo_priv->user_addr,
-+								&user_flags);
- 				if (ret) {
- 					pr_err("Failed to obtain user address for user-pointer bo\n");
- 					goto exit;
++/* Internal flags growing top-down, while UAPI flags grow bottom-up. */
++#define AMDGPU_BO_FLAG_USERPTR BIT_ULL(63)
++
++/* Update when adding new internal flags. */
++#define AMDGPU_BO_INTERNAL_FLAGS (AMDGPU_BO_FLAG_USERPTR)
++
+ struct amdgpu_bo {
+ 	/* Protected by tbo.reserved */
+ 	u32				preferred_domains;
+diff --git a/include/uapi/drm/amdgpu_drm.h b/include/uapi/drm/amdgpu_drm.h
+index 894fca0a79cc..cf2f78f3878d 100644
+--- a/include/uapi/drm/amdgpu_drm.h
++++ b/include/uapi/drm/amdgpu_drm.h
+@@ -851,6 +851,7 @@ struct drm_amdgpu_gem_op {
+ };
+ 
+ #define AMDGPU_GEM_LIST_HANDLES_FLAG_IS_IMPORT	(1 << 0)
++#define AMDGPU_GEM_LIST_HANDLES_FLAG_IS_USERPTR	(1 << 1)
+ 
+ struct drm_amdgpu_gem_list_handles {
+ 	/* User pointer to array of drm_amdgpu_gem_bo_info_entry */
+@@ -866,7 +867,7 @@ struct drm_amdgpu_gem_list_handles_entry {
+ 	/* gem handle of buffer object */
+ 	__u32 gem_handle;
+ 
+-	/* Currently just one flag: IS_IMPORT */
++	/* AMDGPU_GEM_LIST_HANDLES_FLAG_* */
+ 	__u32 flags;
+ 
+ 	/* Size of bo */
+@@ -875,11 +876,16 @@ struct drm_amdgpu_gem_list_handles_entry {
+ 	/* Preferred domains for GEM_CREATE */
+ 	__u64 preferred_domains;
+ 
+-	/* GEM_CREATE flags for re-creation of buffer */
++	/* GEM_CREATE flags for re-creation of buffer or drm_amdgpu_gem_userptr.flags */
+ 	__u64 alloc_flags;
+ 
+-	/* physical start_addr alignment in bytes for some HW requirements */
+-	__u64 alignment;
++	union {
++		/* physical start_addr alignment in bytes for some HW requirements - AMDGPU_GEM_LIST_HANDLES_FLAG_IS_USERPTR not in flags */
++		__u64 alignment;
++
++		/* drm_amdgpu_gem_userptr.addr for userptr objects - AMDGPU_GEM_LIST_HANDLES_FLAG_IS_USERPTR in flags */
++		__u64 userptr;
++	};
+ };
+ 
+ #define AMDGPU_VA_OP_MAP			1
 -- 
 2.56.0
 
