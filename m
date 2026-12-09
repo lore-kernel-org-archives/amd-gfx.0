@@ -2,42 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68B3D606A31D
-	for <amd-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 21:00:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61204606A31A
+	for <amd-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 21:00:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=2U+JC6pu
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=mwNiFdM9
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 010F111268A;
-	Wed,  9 Dec 2026 21:00:40 +0000 (UTC)
-Received: from BN8PR05CU002.outbound.protection.outlook.com
- (mail-eastus2azon11011036.outbound.protection.outlook.com [52.101.57.36])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 75B4F112610
- for <amd-gfx@lists.freedesktop.org>; Wed,  9 Dec 2026 21:00:33 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0406C11269A;
+	Wed,  9 Dec 2026 21:00:43 +0000 (UTC)
+Received: from PH7PR06CU001.outbound.protection.outlook.com
+ (mail-westus3azon11010065.outbound.protection.outlook.com [52.101.201.65])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 409B61126A9
+ for <amd-gfx@lists.freedesktop.org>; Wed,  9 Dec 2026 21:00:36 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=SfNa5LVG4gtUJgVKO8ZK0db9/C3yGi2lR3285wxCSe4axfpsM2mVIYlL9UAagVeb7KDZXeuQ2mDz2aruTyIU1LXISEKapHolEwX7U80YbxYpBdbnDVSck3ghNDD6qQ/2gzNvkPiyC9ltgJ5EsWxwiZTI5F74Dfo+6Y3QHI2ascMTCQNQfUm87+tQQr9ZPASHO+atsar3qjFa2OqYOCm2Bpa5ZR5i1ZcPRcj2cAdZYN9JyZMrBUKiO5UG/Q5qI0jT4YAhziHxSv09uhOaZrZV4SUukR+vHrAXg7d/csofGCslwK27I2/7CSraeLg6zdxLMhczuXLHVeyycQr4Knqlhg==
+ b=UfZ+1/8OY73MG5n142naEBbB/m12JoO0QDcKyd+3dFp83Yj483ltzOmxGBGMRBBh9URiRPw2uYUoOpkCB3e0agA0tJ3GnvajObjFrC5bS1UK8a+MwjdSp1OLNYi8Sk8pH6OrNVZzejzcLdPczdz7dTE8SjA56LEgQKMMXqOd1dV54KTU45i6rTUpnqrrsuuOLepFNUgzkCVZ5pelUDBovnBEH5Z8CsnYwumeSz9QCmKSQJlNFcdbmru0Fwepi0LrwjFPWVBO+dhKpPILx/t79YKK9LaWCkSb4L20zcEXgcnJGzj6KGK5Vo9iC77E2gjiDF7e04BFWfaCKOa4DZACGQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=t7khQODQgIMtPCj8jXcrn8FiSqY9jIrccq2KodJXmvU=;
- b=VzNTkaq0Pnchi8KuPOJ1cMNPTf0NMn7WaLT1yqVIf4yUxIYQFnMIiJ5nG94Pp0zgYJE7TznNbpxdqploBCpH3M4f72fpOyay3unEcCSd0RTqzez6R6akbm6GlNKeqjEiatURhGxfY7mfhLZkFedhPcjlVmQfzqmNn6Aj6XHACiPtMnkNGtGGwymk682ZPQlSqx4axnv1L+tfO/AfMJKXDoXFMl/58iXvf6BaN1Ye5FASBoFz5Nz0C1Bogn2I47bOr6OqGuW6NJ6ULfNDRGSwsj/uaWI+tSc9hvyX/18X2aB2lBSvQx+zlSY6hKNgZe+6zkse5cnuyIGBVjKGCCX4Zg==
+ bh=kAzPQsIXeZnW3FDUV1xQFLvXQStpuFZxtthcXpEbxeE=;
+ b=YJQQfSUiMuJb13jJLixKJdukGg4vX1VYmMlxgT61eUCYf4mhCpSmVDPRg+w8TiaPlH7CqIdBi1291LdBGQIDd5YNI465Qb1/T6uI/JS6gkqNDW+MkjWqSCD468TgKWWQXGWxXrcYU+fPFHNd/97LVxOgQmkIYeMiVb1SVhIWEbJXf3tNzF7GUGwYZd5QpXkZ0DYmZ5FMTzOwIqijkUQke7LpHsSIx5omOY/JHrUUilGqcgT6dnOq/MpxO0TNQfvxkMc07dU+Q3PNsNMUI4eXP26cBwWh5Ou4AFZqNGK9MJjhN20+nbZ6zZvLvXh5Kb99F5XkS50bqDUX/eVXzzy68A==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=t7khQODQgIMtPCj8jXcrn8FiSqY9jIrccq2KodJXmvU=;
- b=2U+JC6pueiA3RhnMsLnqBHa7TTx//GpCS1qL83d9rvmsflyjgT8NwP3vgdCAuz/uwAKn+tVEm9ITvxbve6x2mdkJDhdxgO6Mg8N45zvRYWO0qAQ47I1NkaDoFPN5H5Im62UK06hU7CMHanUuPeG3RfMkJQE+/WJXWLTUtWJPcOU=
-Received: from CH8P221CA0014.NAMP221.PROD.OUTLOOK.COM (2603:10b6:610:25c::37)
- by BL4PR12MB9535.namprd12.prod.outlook.com (2603:10b6:208:591::21)
+ bh=kAzPQsIXeZnW3FDUV1xQFLvXQStpuFZxtthcXpEbxeE=;
+ b=mwNiFdM9iIbIBJ3OLSws9lGJH3h/J2XCyWddgjBY2FrM5Pt0Cp6IHxhdMcoOb7T5TAbGJ5f1TxLKOtzspWP+O8BmpCyT1BufVNPq3352yA/UoooAALM4Lzf+1bEHUGqfAY4d1kWjA4p9iBQC+wxhmdd+GPT9Zoii0oWVvNQZnDg=
+Received: from CH8P221CA0023.NAMP221.PROD.OUTLOOK.COM (2603:10b6:610:25c::19)
+ by IA1PR12MB7613.namprd12.prod.outlook.com (2603:10b6:208:42a::19)
  with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Wed, 9 Dec
- 2026 21:00:24 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
+ 2026 21:00:27 +0000
 Received: from CH3PEPF0002457A.namprd04.prod.outlook.com
- (2603:10b6:610:25c:cafe::3d) by CH8P221CA0014.outlook.office365.com
- (2603:10b6:610:25c::37) with Microsoft SMTP Server (version=TLS1_3,
+ (2603:10b6:610:25c:cafe::2f) by CH8P221CA0023.outlook.office365.com
+ (2603:10b6:610:25c::19) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Wed, 9
- Dec 2026 21:00:24 +0000
+ Dec 2026 21:00:26 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com;
  dkim=none (message not signed)
@@ -48,51 +48,54 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
 Received: from satlexmb07.amd.com (165.204.84.17) by
  CH3PEPF0002457A.mail.protection.outlook.com (10.167.252.20) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Wed, 9 Dec 2026 21:00:23 +0000
+ 15.21.709.6 via Frontend Transport; Wed, 9 Dec 2026 21:00:26 +0000
 Received: from ruijing-dev0.amd.com (10.180.168.240) by satlexmb07.amd.com
  (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 9 Dec
- 2026 15:00:22 -0600
+ 2026 15:00:24 -0600
 From: Ruijing Dong <ruijing.dong@amd.com>
 To: <amd-gfx@lists.freedesktop.org>
 CC: <Christian.Koenig@amd.com>, <alexander.deucher@amd.com>,
  <leo.liu@amd.com>, <Boyuan.Zhang@amd.com>, <David.Wu3@amd.com>,
  <benjamin.cheng@amd.com>, <yinjie.yao@amd.com>, <ruijing.dong@amd.com>
-Subject: [PATCH 0/9] drm/amdgpu: add NVE v0.5 video engine support
-Date: Wed, 9 Dec 2026 15:59:55 -0500
-Message-ID: <20261209210007.564033-1-ruijing.dong@amd.com>
+Subject: [PATCH 3/9] drm/amdgpu: add NVE v0.5 register headers,
+ IH source IDs and PSP firmware types
+Date: Wed, 9 Dec 2026 15:59:58 -0500
+Message-ID: <20261209210007.564033-4-ruijing.dong@amd.com>
 X-Mailer: git-send-email 2.55.0.193.g27ea71069a
+In-Reply-To: <20261209210007.564033-1-ruijing.dong@amd.com>
+References: <20261209210007.564033-1-ruijing.dong@amd.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
  (10.181.42.216)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH3PEPF0002457A:EE_|BL4PR12MB9535:EE_
-X-MS-Office365-Filtering-Correlation-Id: 36190a6e-e833-4a40-bef4-08df5637719e
+X-MS-TrafficTypeDiagnostic: CH3PEPF0002457A:EE_|IA1PR12MB7613:EE_
+X-MS-Office365-Filtering-Correlation-Id: e6032c40-201e-44e8-cad3-08df5637735f
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|82310400026|376014|23010399003|36860700016|1800799024|11063799006|6133799003|261009223027099003|18002099003|3023799007|261022075727099003|261028144727099003|261022105027099003|56012099006|261026121527099003|10067099003|261102123227099003|261021121427099003|261026140227099003|261021123027099003;
-X-Microsoft-Antispam-Message-Info: ZQvLmT+Z4N5EtU8hHhawO8oZIFUM/HBml2ybESXWE5rIgZeyIm7h5Fz8b/0BbO2BO3bn6/HS+cJ0hIBQNCTvan/RX99cZL06rLZ+1dQuGW7DNLPOmZFa1JZEyRkub3zo4HlMOLHvj4PhMYtNNSnfIHOeKE+T0T0xyeP1e3m/4Pb9K7ikmljxNYjBCC7ektnw8NdmIue8pRL4mSzmYzU+LltXx7IHZ85xQ3UuE8bz4udk6Zsx/SE5dZJWZWZ7IICXTAJKRfUAozIpkeGZN+NbdVeifCmQSvLxNNL7brnGKFu+xiCZYABDQVuGkAUGAcwtplPO2Wgld+95aik2wC5AlN+xElXzGuToGneAz8u0LB9yQo7jtanzhP2vJPVYpfI/v67rFeWW+fw+nORIUxzuQZJYTV86drSr2V03uJ3mdnQqrVUW7d4ddP5RPgxh+MO46pMpin2kEl99y0Q5uLt+JIm8gcxBRuZfYYOvlOsv2UqpXrcey7YSAfeLXSAiS/UKuQWceXT23TKFiaXlZ+aBR+uxcdfENEGRLzjmrnjh8lmnEuYRYb1h1bCu+GivJ9N/5rokYzCO9ww94EbFLLKXNn9nrJrTUtBgBp6gjWoS5buVZO4Og8ZE30X1wv6RSyIZyBKCIgsa+woBP3uUwcgsReAbOBkAQdo8B5XnMcbVM3iDUW02JIp+BeOP2qZCVq0d
+ ARA:13230040|376014|82310400026|36860700016|23010399003|1800799024|11063799006|261009223027099003|3023799007|18002099003|22082099003|56012099006|261102123227099003|261022113327099003|261028144727099003|261026121527099003|261021121427099003|261022075727099003|261022115727099003|261022105027099003|261026140227099003|10067099003;
+X-Microsoft-Antispam-Message-Info: /SkhxctlVRerzcTKmL6KClD1pX4RIdKDUafmtJpbJzSbQBwnOUtvTJLZ6Bjxrvi5eK3Nj6FY96fDOFNAf58Miex6rdKREB3ujpiGMcoNb1HxBh44x0b67ArGp/eIVnwo8FQKvPXlWTd4VYZkyVkZrfbKvvfDDBY6SN6I8Su34oCTuwnuam05OF9+mSACFzoLjRZWrnE6ErnKt1gP8qMpLr7f1YYEuCvb53Npf48p0uNnl7aEiO7Gjd3J3fRKJ0S90doPkGwNHeEN0tMskVLFLGm9wxk0nX1GiBdE9Zut9Qn3pPcprba6xko+SpBueHRLxJiMZvxqN8H0LlMtOB9mygXpFV+GA+IzhXQGlPXcwJYkUag2IS8+PZWh8xQlVc8Ob7NrAnGUMNwRFeY/tdhDXsnGA7LpSzv/gDuv0ECm4PTN72JenFLXkQjbSVCYLq1gL2zOWlVO/PnG/oZx9VVM0RfqXMaMnDRGsUmcDokctWANvZEiJnjX95Ni3+rLuLnXuWIlp5HP71g7xyR+6wlUQma0Y1/5fkbF1N7CUQiKWL6bEtqT8bXLrtTMhknNg7DwZdhVxtUk558KEiOz+l+yT9+ZMQaBX80gBc05riPnAYN22M4SVCeWj9CF90ARlq+NPFjz9gNgX2v/AulZ1blcYWyABF+hmXQoQivf4xWTEzEjPzPQ8BGLyziXgU+inWaYPEn1TFY/zxKRbwJkPAaZ2Q==
 X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:satlexmb07.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(82310400026)(376014)(23010399003)(36860700016)(1800799024)(11063799006)(6133799003)(261009223027099003)(18002099003)(3023799007)(261022075727099003)(261028144727099003)(261022105027099003)(56012099006)(261026121527099003)(10067099003)(261102123227099003)(261021121427099003)(261026140227099003)(261021123027099003);
+ SFS:(13230040)(376014)(82310400026)(36860700016)(23010399003)(1800799024)(11063799006)(261009223027099003)(3023799007)(18002099003)(22082099003)(56012099006)(261102123227099003)(261022113327099003)(261028144727099003)(261026121527099003)(261021121427099003)(261022075727099003)(261022115727099003)(261022105027099003)(261026140227099003)(10067099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: b+MTrRHFWdjLRpuAW+Ej9A3y8J5LVXZdJiWPavsGR9Ct4gwlZlcMHXKGB8LlmPI5n3rJ+No6JqmVri3tYDV8na/g01CwtWakzOew2OITilv/bWFAfsRMWXhbJlePo7xHiQ+gN4DgBMGCn6SsCovAMzB+YdoWfoOtUp9AKlKCGcwVVSyfqeFGSML+5FwFR91QgD4PvBW+bVFObt2KZ/nKz7EH+RQTV3ta0dm672zLMKBdzIxFuUdWSQblguGuyEQOYA1u2MUdkxkhVyTLmLcGme/+YlOWEzXHxzTU5qvTvzx9jcYbvYRQmZdISeSSyLRV6M8ScVh+IUpfk2/L9KGDw444E3h+Nzc7XHSx5egX7bwivSgELvK338K1jGma1OM4hc2V++co5ee+kWfmAh3ITs5jFjgHEhMh/V1cCD2QXIEG1l88FZi8HGKzQW1vO7OV
+X-MS-Exchange-AntiSpam-MessageData-0: zmb0rTJP9hTfG/8XHn5BPLw3xTUa1og8iucFOAQ7YWRwt/McTQgGESWCupyiTVMWCXLWWBD3rxrzOHrxNraa3qhwDBgQ8qZgtNkDk/YPJ46w0hes6SFexvByKjH0TQNFk52pb5bRtOtlJF0qpy+Ju846ovtoX/YTGtRlDkne4DzOuOK7cKJBTsfk1qTnfam7KUFSSQq2jzX/tRpYbZOziL0BbWyjkFwXoij/vNjzGpQawTBOx1qX2XJL13ynd2PqMV/cDZBVYLtu24Gysu9XLEqpwFsd0AQ4ezYFBKmvjOydzzEUtDVNzvJAvbGM3TuQvZPJTI4iZOTMfImruyz9mkjmwtS7GV5tsDa+G8nTXPbrBuwHoSw+ZbKwelph3KYkpwLkRYwxSwe3psZ4WmHZtjGFlwnbI/mx5fXy4kVhW1ygHk/LkPn2m6RlQGEgRhfK
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 21:00:23.8409 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 36190a6e-e833-4a40-bef4-08df5637719e
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 21:00:26.5081 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: e6032c40-201e-44e8-cad3-08df5637735f
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
  Helo=[satlexmb07.amd.com]
 X-MS-Exchange-CrossTenant-AuthSource: CH3PEPF0002457A.namprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL4PR12MB9535
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB7613
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -103,113 +106,582 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series adds driver support for the NVE v0.5 multimedia engine. It
-covers IP discovery, the IP block with its decode, encode, JPEG and VPP
-rings, firmware loading through PSP, the slice power and clock control
-through SMU 15.0.5, and the INFO ioctl additions that report the NVE
-firmware and hardware information to user mode.
+Add the NVE v0.5 register offset and shift/mask headers, the NVE
+interrupt source IDs, the NVE hardware ID used by IP discovery and
+PSP GFX firmware type entries for NVE ucode/data/post-load.
 
-The scheduler firmware runs on its own core. The driver sends commands
-to it through a command queue, and the firmware picks up work from one
-ring buffer per queue type. It signals completion with an interrupt that
-carries the queue type. A hung queue is reset on its own first, and the
-whole instance is reset if that fails.
-
-The driver supports NVE 0.5.0 and 0.5.1. They differ in the firmware
-file and in idle handling: 0.5.0 gates the clocks only, and 0.5.1 turns
-the slices off through the SMU. This series adds the SMU support for
-0.5.1 (SMU 15.0.5).
-
-Patches:
-  1-2  NVE slice power control and clock levels, SMU 15.0.5
-  3    register headers, IH source IDs and PSP firmware types
-  4    common layer, single-bundle firmware loading, HW IP and ring types
-  5    ring ib_begin()/ib_end() callbacks
-  6    NVE v0.5 IP block: start/stop, rings, IB tests, reset
-  7    IP discovery
-  8    queue types and context support
-  9    firmware version, hardware info and video caps (INFO ioctl)
-
-The Mesa userspace support will be posted after this kernel series.
-
-AI disclosure: parts of this series were prepared with the help of
-Anthropic Claude models (Opus and Sonnet), used through Claude Code.
-
-Ruijing Dong (9):
-  drm/amd/pm: add NVE slice power control
-  drm/amd/pm: add NVE slice power control for SMU 15.0.5
-  drm/amdgpu: add NVE v0.5 register headers, IH source IDs and PSP
-    firmware types
-  drm/amdgpu: add NVE common layer and firmware loading
-  drm/amdgpu: add ring ib_begin/ib_end callbacks
-  drm/amdgpu: add NVE v0.5 IP block
-  drm/amdgpu: wire NVE into IP discovery
-  drm/amdgpu: add NVE queue types and context support
-  drm/amdgpu: expose NVE firmware version and hardware info
-
- drivers/gpu/drm/amd/amdgpu/Makefile           |    5 +
- drivers/gpu/drm/amd/amdgpu/amdgpu.h           |    6 +
- drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c       |   14 +
- drivers/gpu/drm/amd/amdgpu/amdgpu_debugfs.c   |    7 +
- drivers/gpu/drm/amd/amdgpu/amdgpu_device.c    |    2 +
- drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c |   45 +
- drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c       |    9 +
- drivers/gpu/drm/amd/amdgpu/amdgpu_ib.c        |    8 +-
- drivers/gpu/drm/amd/amdgpu/amdgpu_ip.c        |    1 +
- drivers/gpu/drm/amd/amdgpu/amdgpu_ip.h        |    1 +
- drivers/gpu/drm/amd/amdgpu/amdgpu_kms.c       |   75 +
- drivers/gpu/drm/amd/amdgpu/amdgpu_nve.c       |  915 ++++++++
- drivers/gpu/drm/amd/amdgpu/amdgpu_nve.h       |  337 +++
- drivers/gpu/drm/amd/amdgpu/amdgpu_psp.c       |    6 +
- drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c      |   34 +-
- drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h      |   12 +-
- drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.c     |   14 +
- drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.h     |   20 +
- drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c        |    2 +-
- drivers/gpu/drm/amd/amdgpu/amdgpu_xcp.h       |    1 +
- drivers/gpu/drm/amd/amdgpu/nve_v0_5.c         | 2009 +++++++++++++++++
- drivers/gpu/drm/amd/amdgpu/nve_v0_5.h         |  225 ++
- drivers/gpu/drm/amd/amdgpu/psp_gfx_if.h       |    3 +
- drivers/gpu/drm/amd/amdgpu/soc21.c            |   36 +
- drivers/gpu/drm/amd/include/amd_shared.h      |    2 +
- .../include/asic_reg/nve/nve_0_5_0_offset.h   |  236 ++
- .../include/asic_reg/nve/nve_0_5_0_sh_mask.h  |  242 ++
- .../amd/include/ivsrcid/nve/irqsrcs_nve_0_5.h |   30 +
- .../gpu/drm/amd/include/kgd_pp_interface.h    |    3 +
- drivers/gpu/drm/amd/include/soc15_hw_ip.h     |    1 +
- .../gpu/drm/amd/include/soc15_ih_clientid.h   |    1 +
- drivers/gpu/drm/amd/pm/amdgpu_dpm.c           |   15 +
- drivers/gpu/drm/amd/pm/amdgpu_pm.c            |   58 +
- drivers/gpu/drm/amd/pm/inc/amdgpu_dpm.h       |   12 +
- drivers/gpu/drm/amd/pm/inc/amdgpu_pm.h        |    3 +
- drivers/gpu/drm/amd/pm/swsmu/amdgpu_smu.c     |  169 +-
- drivers/gpu/drm/amd/pm/swsmu/inc/amdgpu_smu.h |   54 +
- .../inc/pmfw_if/smu15_driver_if_v15_0_0.h     |   13 +-
- .../pm/swsmu/inc/pmfw_if/smu_v15_0_0_pmfw.h   |    3 +
- .../pm/swsmu/inc/pmfw_if/smu_v15_0_0_ppsmc.h  |    6 +-
- drivers/gpu/drm/amd/pm/swsmu/inc/smu_types.h  |   12 +-
- drivers/gpu/drm/amd/pm/swsmu/inc/smu_v15_0.h  |   12 +
- .../gpu/drm/amd/pm/swsmu/smu15/smu_v15_0.c    |   86 +
- .../drm/amd/pm/swsmu/smu15/smu_v15_0_0_ppt.c  |   90 +-
- include/uapi/drm/amdgpu_drm.h                 |   12 +-
- 45 files changed, 4820 insertions(+), 27 deletions(-)
- create mode 100644 drivers/gpu/drm/amd/amdgpu/amdgpu_nve.c
- create mode 100644 drivers/gpu/drm/amd/amdgpu/amdgpu_nve.h
- create mode 100644 drivers/gpu/drm/amd/amdgpu/nve_v0_5.c
- create mode 100644 drivers/gpu/drm/amd/amdgpu/nve_v0_5.h
+Reviewed-by: Boyuan Zhang <Boyuan.Zhang@amd.com>
+Signed-off-by: Ruijing Dong <ruijing.dong@amd.com>
+---
+ drivers/gpu/drm/amd/amdgpu/psp_gfx_if.h       |   3 +
+ .../include/asic_reg/nve/nve_0_5_0_offset.h   | 236 +++++++++++++++++
+ .../include/asic_reg/nve/nve_0_5_0_sh_mask.h  | 242 ++++++++++++++++++
+ .../amd/include/ivsrcid/nve/irqsrcs_nve_0_5.h |  30 +++
+ drivers/gpu/drm/amd/include/soc15_hw_ip.h     |   1 +
+ 5 files changed, 512 insertions(+)
  create mode 100644 drivers/gpu/drm/amd/include/asic_reg/nve/nve_0_5_0_offset.h
  create mode 100644 drivers/gpu/drm/amd/include/asic_reg/nve/nve_0_5_0_sh_mask.h
  create mode 100644 drivers/gpu/drm/amd/include/ivsrcid/nve/irqsrcs_nve_0_5.h
 
-
-base-commit: de66a86b98d3d913eac5962ba4d6a55182dc906d
---
+diff --git a/drivers/gpu/drm/amd/amdgpu/psp_gfx_if.h b/drivers/gpu/drm/amd/amdgpu/psp_gfx_if.h
+index f42dd8ab5350..86ea34956947 100644
+--- a/drivers/gpu/drm/amd/amdgpu/psp_gfx_if.h
++++ b/drivers/gpu/drm/amd/amdgpu/psp_gfx_if.h
+@@ -331,6 +331,9 @@ enum psp_gfx_fw_type {
+ 	GFX_FW_TYPE_RS64_MEC_P6_STACK               = 135,  /* RS64 MEC stack P6                */
+ 	GFX_FW_TYPE_RS64_MEC_P7_STACK               = 136,  /* RS64 MEC stack P7                */
+ 	GFX_FW_TYPE_MP5                             = 158,  /* MP5 ucode    */
++	GFX_FW_TYPE_NVE_UCODE                       = 159,  /* NVE ucode              ATx */
++	GFX_FW_TYPE_NVE_DATA                        = 160,  /* NVE data               ATx */
++	GFX_FW_TYPE_NVE_POST_LOAD                   = 161,  /* NVE post-load cmd      ATx */
+ 	GFX_FW_TYPE_MAX
+ };
+ 
+diff --git a/drivers/gpu/drm/amd/include/asic_reg/nve/nve_0_5_0_offset.h b/drivers/gpu/drm/amd/include/asic_reg/nve/nve_0_5_0_offset.h
+new file mode 100644
+index 000000000000..c1e9c7d484cc
+--- /dev/null
++++ b/drivers/gpu/drm/amd/include/asic_reg/nve/nve_0_5_0_offset.h
+@@ -0,0 +1,236 @@
++/*
++ * Copyright 2026 Advanced Micro Devices, Inc.
++ * All Rights Reserved.
++ *
++ * Permission is hereby granted, free of charge, to any person obtaining a
++ * copy of this software and associated documentation files (the "Software"),
++ * to deal in the Software without restriction, including without limitation
++ * the rights to use, copy, modify, merge, publish, distribute, sublicense,
++ * and/or sell copies of the Software, and to permit persons to whom the
++ * Software is furnished to do so, subject to the following conditions:
++ *
++ * The above copyright notice and this permission notice shall be included in
++ * all copies or substantial portions of the Software.
++ *
++ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
++ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
++ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
++ * THE COPYRIGHT HOLDER(S) OR AUTHOR(S) BE LIABLE FOR ANY CLAIM, DAMAGES OR
++ * OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
++ * ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
++ * OTHER DEALINGS IN THE SOFTWARE.
++ *
++ */
++
++#ifndef _nve_0_5_0_OFFSET_HEADER
++#define _nve_0_5_0_OFFSET_HEADER
++
++#define regsch0_misc_ver                                0x0000
++#define regsch0_misc_ver_BASE_IDX                       0
++#define regsch0_misc_bcp_regs_errinfo0                  0x0009
++#define regsch0_misc_bcp_regs_errinfo0_BASE_IDX         0
++#define regsch0_misc_bcp_regs_errinfo1                  0x000a
++#define regsch0_misc_bcp_regs_errinfo1_BASE_IDX         0
++
++#define regsch0_misc_mb_regs_0_sw0                      0x02fe
++#define regsch0_misc_mb_regs_0_sw0_BASE_IDX             0
++#define regsch0_misc_mb_regs_0_sw1                      0x02ff
++#define regsch0_misc_mb_regs_0_sw1_BASE_IDX             0
++#define regsch0_misc_mb_regs_0_sw2                      0x0300
++#define regsch0_misc_mb_regs_0_sw2_BASE_IDX             0
++#define regsch0_misc_mb_regs_0_sw3                      0x0301
++#define regsch0_misc_mb_regs_0_sw3_BASE_IDX             0
++#define regsch0_misc_mb_regs_0_sw4                      0x0302
++#define regsch0_misc_mb_regs_0_sw4_BASE_IDX             0
++#define regsch0_misc_mb_regs_0_sw5                      0x0303
++#define regsch0_misc_mb_regs_0_sw5_BASE_IDX             0
++#define regsch0_misc_mb_regs_0_sw6                      0x0304
++#define regsch0_misc_mb_regs_0_sw6_BASE_IDX             0
++#define regsch0_misc_mb_regs_0_sw7                      0x0305
++#define regsch0_misc_mb_regs_0_sw7_BASE_IDX             0
++#define regsch0_misc_mb_regs_0_sw8                      0x0306
++#define regsch0_misc_mb_regs_0_sw8_BASE_IDX             0
++#define regsch0_misc_mb_regs_0_sw9                      0x0307
++#define regsch0_misc_mb_regs_0_sw9_BASE_IDX             0
++#define regsch0_misc_mb_regs_1_sw0                      0x0308
++#define regsch0_misc_mb_regs_1_sw0_BASE_IDX             0
++#define regsch0_misc_mb_regs_1_sw1                      0x0309
++#define regsch0_misc_mb_regs_1_sw1_BASE_IDX             0
++#define regsch0_misc_mb_regs_1_sw2                      0x030a
++#define regsch0_misc_mb_regs_1_sw2_BASE_IDX             0
++#define regsch0_misc_mb_regs_1_sw3                      0x030b
++#define regsch0_misc_mb_regs_1_sw3_BASE_IDX             0
++#define regsch0_misc_mb_regs_1_sw4                      0x030c
++#define regsch0_misc_mb_regs_1_sw4_BASE_IDX             0
++#define regsch0_misc_mb_regs_1_sw5                      0x030d
++#define regsch0_misc_mb_regs_1_sw5_BASE_IDX             0
++#define regsch0_misc_mb_regs_1_sw6                      0x030e
++#define regsch0_misc_mb_regs_1_sw6_BASE_IDX             0
++#define regsch0_misc_mb_regs_1_sw7                      0x030f
++#define regsch0_misc_mb_regs_1_sw7_BASE_IDX             0
++#define regsch0_misc_mb_regs_1_sw8                      0x0310
++#define regsch0_misc_mb_regs_1_sw8_BASE_IDX             0
++#define regsch0_misc_mb_regs_1_sw9                      0x0311
++#define regsch0_misc_mb_regs_1_sw9_BASE_IDX             0
++#define regsch0_misc_mb_regs_2_sw0                      0x0312
++#define regsch0_misc_mb_regs_2_sw0_BASE_IDX             0
++#define regsch0_misc_mb_regs_2_sw1                      0x0313
++#define regsch0_misc_mb_regs_2_sw1_BASE_IDX             0
++#define regsch0_misc_mb_regs_2_sw2                      0x0314
++#define regsch0_misc_mb_regs_2_sw2_BASE_IDX             0
++#define regsch0_misc_mb_regs_2_sw3                      0x0315
++#define regsch0_misc_mb_regs_2_sw3_BASE_IDX             0
++#define regsch0_misc_mb_regs_2_sw4                      0x0316
++#define regsch0_misc_mb_regs_2_sw4_BASE_IDX             0
++#define regsch0_misc_mb_regs_2_sw5                      0x0317
++#define regsch0_misc_mb_regs_2_sw5_BASE_IDX             0
++#define regsch0_misc_mb_regs_2_sw6                      0x0318
++#define regsch0_misc_mb_regs_2_sw6_BASE_IDX             0
++#define regsch0_misc_mb_regs_2_sw7                      0x0319
++#define regsch0_misc_mb_regs_2_sw7_BASE_IDX             0
++#define regsch0_misc_mb_regs_2_sw8                      0x031a
++#define regsch0_misc_mb_regs_2_sw8_BASE_IDX             0
++#define regsch0_misc_mb_regs_2_sw9                      0x031b
++#define regsch0_misc_mb_regs_2_sw9_BASE_IDX             0
++#define regsch0_misc_mb_regs_3_sw0                      0x031c
++#define regsch0_misc_mb_regs_3_sw0_BASE_IDX             0
++#define regsch0_misc_mb_regs_3_sw1                      0x031d
++#define regsch0_misc_mb_regs_3_sw1_BASE_IDX             0
++#define regsch0_misc_mb_regs_3_sw2                      0x031e
++#define regsch0_misc_mb_regs_3_sw2_BASE_IDX             0
++#define regsch0_misc_mb_regs_3_sw3                      0x031f
++#define regsch0_misc_mb_regs_3_sw3_BASE_IDX             0
++#define regsch0_misc_mb_regs_3_sw4                      0x0320
++#define regsch0_misc_mb_regs_3_sw4_BASE_IDX             0
++#define regsch0_misc_mb_regs_3_sw5                      0x0321
++#define regsch0_misc_mb_regs_3_sw5_BASE_IDX             0
++#define regsch0_misc_mb_regs_3_sw6                      0x0322
++#define regsch0_misc_mb_regs_3_sw6_BASE_IDX             0
++#define regsch0_misc_mb_regs_3_sw7                      0x0323
++#define regsch0_misc_mb_regs_3_sw7_BASE_IDX             0
++#define regsch0_misc_mb_regs_3_sw8                      0x0324
++#define regsch0_misc_mb_regs_3_sw8_BASE_IDX             0
++#define regsch0_misc_mb_regs_3_sw9                      0x0325
++#define regsch0_misc_mb_regs_3_sw9_BASE_IDX             0
++#define regsch0_misc_mb_regs_4_sw0                      0x0326
++#define regsch0_misc_mb_regs_4_sw0_BASE_IDX             0
++#define regsch0_misc_mb_regs_4_sw1                      0x0327
++#define regsch0_misc_mb_regs_4_sw1_BASE_IDX             0
++#define regsch0_misc_mb_regs_4_sw2                      0x0328
++#define regsch0_misc_mb_regs_4_sw2_BASE_IDX             0
++#define regsch0_misc_mb_regs_4_sw3                      0x0329
++#define regsch0_misc_mb_regs_4_sw3_BASE_IDX             0
++#define regsch0_misc_mb_regs_4_sw4                      0x032a
++#define regsch0_misc_mb_regs_4_sw4_BASE_IDX             0
++#define regsch0_misc_mb_regs_4_sw5                      0x032b
++#define regsch0_misc_mb_regs_4_sw5_BASE_IDX             0
++#define regsch0_misc_mb_regs_4_sw6                      0x032c
++#define regsch0_misc_mb_regs_4_sw6_BASE_IDX             0
++#define regsch0_misc_mb_regs_4_sw7                      0x032d
++#define regsch0_misc_mb_regs_4_sw7_BASE_IDX             0
++#define regsch0_misc_mb_regs_4_sw8                      0x032e
++#define regsch0_misc_mb_regs_4_sw8_BASE_IDX             0
++#define regsch0_misc_mb_regs_4_sw9                      0x032f
++#define regsch0_misc_mb_regs_4_sw9_BASE_IDX             0
++#define regsch0_misc_mb_regs_5_sw0                      0x0330
++#define regsch0_misc_mb_regs_5_sw0_BASE_IDX             0
++#define regsch0_misc_mb_regs_5_sw1                      0x0331
++#define regsch0_misc_mb_regs_5_sw1_BASE_IDX             0
++#define regsch0_misc_mb_regs_5_sw2                      0x0332
++#define regsch0_misc_mb_regs_5_sw2_BASE_IDX             0
++#define regsch0_misc_mb_regs_5_sw3                      0x0333
++#define regsch0_misc_mb_regs_5_sw3_BASE_IDX             0
++#define regsch0_misc_mb_regs_5_sw4                      0x0334
++#define regsch0_misc_mb_regs_5_sw4_BASE_IDX             0
++#define regsch0_misc_mb_regs_5_sw5                      0x0335
++#define regsch0_misc_mb_regs_5_sw5_BASE_IDX             0
++#define regsch0_misc_mb_regs_5_sw6                      0x0336
++#define regsch0_misc_mb_regs_5_sw6_BASE_IDX             0
++#define regsch0_misc_mb_regs_5_sw7                      0x0337
++#define regsch0_misc_mb_regs_5_sw7_BASE_IDX             0
++#define regsch0_misc_mb_regs_5_sw8                      0x0338
++#define regsch0_misc_mb_regs_5_sw8_BASE_IDX             0
++#define regsch0_misc_mb_regs_5_sw9                      0x0339
++#define regsch0_misc_mb_regs_5_sw9_BASE_IDX             0
++#define regsch0_misc_mb_regs_6_sw0                      0x033a
++#define regsch0_misc_mb_regs_6_sw0_BASE_IDX             0
++#define regsch0_misc_mb_regs_6_sw1                      0x033b
++#define regsch0_misc_mb_regs_6_sw1_BASE_IDX             0
++#define regsch0_misc_mb_regs_6_sw2                      0x033c
++#define regsch0_misc_mb_regs_6_sw2_BASE_IDX             0
++#define regsch0_misc_mb_regs_6_sw3                      0x033d
++#define regsch0_misc_mb_regs_6_sw3_BASE_IDX             0
++#define regsch0_misc_mb_regs_6_sw4                      0x033e
++#define regsch0_misc_mb_regs_6_sw4_BASE_IDX             0
++#define regsch0_misc_mb_regs_6_sw5                      0x033f
++#define regsch0_misc_mb_regs_6_sw5_BASE_IDX             0
++#define regsch0_misc_mb_regs_6_sw6                      0x0340
++#define regsch0_misc_mb_regs_6_sw6_BASE_IDX             0
++#define regsch0_misc_mb_regs_6_sw7                      0x0341
++#define regsch0_misc_mb_regs_6_sw7_BASE_IDX             0
++#define regsch0_misc_mb_regs_6_sw8                      0x0342
++#define regsch0_misc_mb_regs_6_sw8_BASE_IDX             0
++#define regsch0_misc_mb_regs_6_sw9                      0x0343
++#define regsch0_misc_mb_regs_6_sw9_BASE_IDX             0
++#define regsch0_misc_mb_regs_7_sw0                      0x0344
++#define regsch0_misc_mb_regs_7_sw0_BASE_IDX             0
++#define regsch0_misc_mb_regs_7_sw1                      0x0345
++#define regsch0_misc_mb_regs_7_sw1_BASE_IDX             0
++#define regsch0_misc_mb_regs_7_sw2                      0x0346
++#define regsch0_misc_mb_regs_7_sw2_BASE_IDX             0
++#define regsch0_misc_mb_regs_7_sw3                      0x0347
++#define regsch0_misc_mb_regs_7_sw3_BASE_IDX             0
++#define regsch0_misc_mb_regs_7_sw4                      0x0348
++#define regsch0_misc_mb_regs_7_sw4_BASE_IDX             0
++#define regsch0_misc_mb_regs_7_sw5                      0x0349
++#define regsch0_misc_mb_regs_7_sw5_BASE_IDX             0
++#define regsch0_misc_mb_regs_7_sw6                      0x034a
++#define regsch0_misc_mb_regs_7_sw6_BASE_IDX             0
++#define regsch0_misc_mb_regs_7_sw7                      0x034b
++#define regsch0_misc_mb_regs_7_sw7_BASE_IDX             0
++#define regsch0_misc_mb_regs_7_sw8                      0x034c
++#define regsch0_misc_mb_regs_7_sw8_BASE_IDX             0
++#define regsch0_misc_mb_regs_7_sw9                      0x034d
++#define regsch0_misc_mb_regs_7_sw9_BASE_IDX             0
++#define regsch0_misc_mb_regs_8_sw0                      0x034e
++#define regsch0_misc_mb_regs_8_sw0_BASE_IDX             0
++#define regsch0_misc_mb_regs_8_sw1                      0x034f
++#define regsch0_misc_mb_regs_8_sw1_BASE_IDX             0
++#define regsch0_misc_mb_regs_8_sw2                      0x0350
++#define regsch0_misc_mb_regs_8_sw2_BASE_IDX             0
++#define regsch0_misc_mb_regs_8_sw3                      0x0351
++#define regsch0_misc_mb_regs_8_sw3_BASE_IDX             0
++#define regsch0_misc_mb_regs_8_sw4                      0x0352
++#define regsch0_misc_mb_regs_8_sw4_BASE_IDX             0
++#define regsch0_misc_mb_regs_8_sw5                      0x0353
++#define regsch0_misc_mb_regs_8_sw5_BASE_IDX             0
++#define regsch0_misc_mb_regs_8_sw6                      0x0354
++#define regsch0_misc_mb_regs_8_sw6_BASE_IDX             0
++#define regsch0_misc_mb_regs_8_sw7                      0x0355
++#define regsch0_misc_mb_regs_8_sw7_BASE_IDX             0
++#define regsch0_misc_mb_regs_8_sw8                      0x0356
++#define regsch0_misc_mb_regs_8_sw8_BASE_IDX             0
++#define regsch0_misc_mb_regs_8_sw9                      0x0357
++#define regsch0_misc_mb_regs_8_sw9_BASE_IDX             0
++#define regsch0_misc_mb_regs_9_sw0                      0x0358
++#define regsch0_misc_mb_regs_9_sw0_BASE_IDX             0
++#define regsch0_misc_mb_regs_9_sw1                      0x0359
++#define regsch0_misc_mb_regs_9_sw1_BASE_IDX             0
++#define regsch0_misc_mb_regs_9_sw2                      0x035a
++#define regsch0_misc_mb_regs_9_sw2_BASE_IDX             0
++#define regsch0_misc_mb_regs_9_sw3                      0x035b
++#define regsch0_misc_mb_regs_9_sw3_BASE_IDX             0
++#define regsch0_misc_mb_regs_9_sw4                      0x035c
++#define regsch0_misc_mb_regs_9_sw4_BASE_IDX             0
++#define regsch0_misc_mb_regs_9_sw5                      0x035d
++#define regsch0_misc_mb_regs_9_sw5_BASE_IDX             0
++#define regsch0_misc_mb_regs_9_sw6                      0x035e
++#define regsch0_misc_mb_regs_9_sw6_BASE_IDX             0
++#define regsch0_misc_mb_regs_9_sw7                      0x035f
++#define regsch0_misc_mb_regs_9_sw7_BASE_IDX             0
++#define regsch0_misc_mb_regs_9_sw8                      0x0360
++#define regsch0_misc_mb_regs_9_sw8_BASE_IDX             0
++#define regsch0_misc_mb_regs_9_sw9                      0x0361
++#define regsch0_misc_mb_regs_9_sw9_BASE_IDX             0
++
++#endif
+diff --git a/drivers/gpu/drm/amd/include/asic_reg/nve/nve_0_5_0_sh_mask.h b/drivers/gpu/drm/amd/include/asic_reg/nve/nve_0_5_0_sh_mask.h
+new file mode 100644
+index 000000000000..aa11fea205ef
+--- /dev/null
++++ b/drivers/gpu/drm/amd/include/asic_reg/nve/nve_0_5_0_sh_mask.h
+@@ -0,0 +1,242 @@
++/*
++ * Copyright 2026 Advanced Micro Devices, Inc.
++ * All Rights Reserved.
++ *
++ * Permission is hereby granted, free of charge, to any person obtaining a
++ * copy of this software and associated documentation files (the "Software"),
++ * to deal in the Software without restriction, including without limitation
++ * the rights to use, copy, modify, merge, publish, distribute, sublicense,
++ * and/or sell copies of the Software, and to permit persons to whom the
++ * Software is furnished to do so, subject to the following conditions:
++ *
++ * The above copyright notice and this permission notice shall be included in
++ * all copies or substantial portions of the Software.
++ *
++ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
++ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
++ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
++ * THE COPYRIGHT HOLDER(S) OR AUTHOR(S) BE LIABLE FOR ANY CLAIM, DAMAGES OR
++ * OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
++ * ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
++ * OTHER DEALINGS IN THE SOFTWARE.
++ *
++ */
++
++#ifndef _nve_0_5_0_SH_MASK_HEADER
++#define _nve_0_5_0_SH_MASK_HEADER
++
++#define sch0_misc_ver__minor_version__SHIFT                         0x0
++#define sch0_misc_ver__major_version__SHIFT                         0xc
++#define sch0_misc_ver__module_id__SHIFT                             0x14
++#define sch0_misc_ver__instance_id__SHIFT                           0x1a
++#define sch0_misc_ver__minor_version_MASK                           0x00000FFFL
++#define sch0_misc_ver__major_version_MASK                           0x000FF000L
++#define sch0_misc_ver__module_id_MASK                               0x03F00000L
++#define sch0_misc_ver__instance_id_MASK                             0xFC000000L
++#define sch0_misc_bcp_regs_errinfo0__err_info__SHIFT                0x0
++#define sch0_misc_bcp_regs_errinfo0__err_info_MASK                  0xFFFFFFFFL
++#define sch0_misc_bcp_regs_errinfo1__err_info__SHIFT                0x0
++#define sch0_misc_bcp_regs_errinfo1__err_info_MASK                  0xFFFFFFFFL
++
++#define sch0_misc_mb_regs_0_sw0__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_0_sw0__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_0_sw1__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_0_sw1__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_0_sw2__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_0_sw2__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_0_sw3__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_0_sw3__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_0_sw4__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_0_sw4__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_0_sw5__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_0_sw5__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_0_sw6__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_0_sw6__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_0_sw7__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_0_sw7__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_0_sw8__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_0_sw8__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_0_sw9__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_0_sw9__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_1_sw0__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_1_sw0__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_1_sw1__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_1_sw1__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_1_sw2__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_1_sw2__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_1_sw3__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_1_sw3__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_1_sw4__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_1_sw4__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_1_sw5__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_1_sw5__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_1_sw6__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_1_sw6__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_1_sw7__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_1_sw7__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_1_sw8__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_1_sw8__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_1_sw9__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_1_sw9__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_2_sw0__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_2_sw0__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_2_sw1__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_2_sw1__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_2_sw2__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_2_sw2__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_2_sw3__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_2_sw3__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_2_sw4__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_2_sw4__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_2_sw5__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_2_sw5__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_2_sw6__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_2_sw6__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_2_sw7__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_2_sw7__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_2_sw8__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_2_sw8__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_2_sw9__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_2_sw9__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_3_sw0__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_3_sw0__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_3_sw1__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_3_sw1__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_3_sw2__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_3_sw2__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_3_sw3__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_3_sw3__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_3_sw4__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_3_sw4__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_3_sw5__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_3_sw5__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_3_sw6__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_3_sw6__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_3_sw7__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_3_sw7__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_3_sw8__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_3_sw8__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_3_sw9__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_3_sw9__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_4_sw0__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_4_sw0__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_4_sw1__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_4_sw1__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_4_sw2__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_4_sw2__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_4_sw3__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_4_sw3__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_4_sw4__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_4_sw4__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_4_sw5__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_4_sw5__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_4_sw6__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_4_sw6__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_4_sw7__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_4_sw7__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_4_sw8__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_4_sw8__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_4_sw9__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_4_sw9__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_5_sw0__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_5_sw0__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_5_sw1__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_5_sw1__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_5_sw2__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_5_sw2__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_5_sw3__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_5_sw3__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_5_sw4__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_5_sw4__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_5_sw5__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_5_sw5__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_5_sw6__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_5_sw6__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_5_sw7__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_5_sw7__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_5_sw8__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_5_sw8__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_5_sw9__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_5_sw9__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_6_sw0__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_6_sw0__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_6_sw1__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_6_sw1__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_6_sw2__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_6_sw2__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_6_sw3__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_6_sw3__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_6_sw4__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_6_sw4__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_6_sw5__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_6_sw5__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_6_sw6__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_6_sw6__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_6_sw7__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_6_sw7__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_6_sw8__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_6_sw8__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_6_sw9__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_6_sw9__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_7_sw0__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_7_sw0__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_7_sw1__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_7_sw1__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_7_sw2__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_7_sw2__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_7_sw3__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_7_sw3__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_7_sw4__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_7_sw4__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_7_sw5__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_7_sw5__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_7_sw6__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_7_sw6__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_7_sw7__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_7_sw7__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_7_sw8__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_7_sw8__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_7_sw9__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_7_sw9__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_8_sw0__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_8_sw0__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_8_sw1__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_8_sw1__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_8_sw2__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_8_sw2__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_8_sw3__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_8_sw3__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_8_sw4__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_8_sw4__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_8_sw5__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_8_sw5__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_8_sw6__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_8_sw6__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_8_sw7__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_8_sw7__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_8_sw8__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_8_sw8__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_8_sw9__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_8_sw9__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_9_sw0__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_9_sw0__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_9_sw1__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_9_sw1__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_9_sw2__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_9_sw2__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_9_sw3__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_9_sw3__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_9_sw4__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_9_sw4__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_9_sw5__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_9_sw5__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_9_sw6__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_9_sw6__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_9_sw7__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_9_sw7__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_9_sw8__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_9_sw8__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_9_sw9__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_9_sw9__val_MASK                           0xFFFFFFFFL
++
++#endif
+diff --git a/drivers/gpu/drm/amd/include/ivsrcid/nve/irqsrcs_nve_0_5.h b/drivers/gpu/drm/amd/include/ivsrcid/nve/irqsrcs_nve_0_5.h
+new file mode 100644
+index 000000000000..6b3f38b60a35
+--- /dev/null
++++ b/drivers/gpu/drm/amd/include/ivsrcid/nve/irqsrcs_nve_0_5.h
+@@ -0,0 +1,30 @@
++/* SPDX-License-Identifier: MIT */
++/*
++ * Copyright 2026 Advanced Micro Devices, Inc.
++ * All Rights Reserved.
++ *
++ * Permission is hereby granted, free of charge, to any person obtaining a
++ * copy of this software and associated documentation files (the "Software"),
++ * to deal in the Software without restriction, including without limitation
++ * the rights to use, copy, modify, merge, publish, distribute, sublicense,
++ * and/or sell copies of the Software, and to permit persons to whom the
++ * Software is furnished to do so, subject to the following conditions:
++ *
++ * The above copyright notice and this permission notice shall be included in
++ * all copies or substantial portions of the Software.
++ *
++ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
++ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
++ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
++ * THE COPYRIGHT HOLDER(S) OR AUTHOR(S) BE LIABLE FOR ANY CLAIM, DAMAGES OR
++ * OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
++ * ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
++ * OTHER DEALINGS IN THE SOFTWARE.
++ */
++
++#ifndef __IRQSRCS_NVE_0_5_H__
++#define __IRQSRCS_NVE_0_5_H__
++
++#define NVE_0_5__SRCID__TRAP				114
++
++#endif /* __IRQSRCS_NVE_0_5_H__ */
+diff --git a/drivers/gpu/drm/amd/include/soc15_hw_ip.h b/drivers/gpu/drm/amd/include/soc15_hw_ip.h
+index 60f588dd0130..d376aaca8e1b 100644
+--- a/drivers/gpu/drm/amd/include/soc15_hw_ip.h
++++ b/drivers/gpu/drm/amd/include/soc15_hw_ip.h
+@@ -86,6 +86,7 @@
+ #define SDMA3_HWID                                        69
+ #define PCIE_HWID                                         70
+ #define PCS_HWID                                          80
++#define NVE_HWID                                          85
+ #define DDCL_HWID                                         89
+ #define SST_HWID                                          90
+ #define LSDMA_HWID                                        91
+-- 
 2.55.0.193.g27ea71069a
 
