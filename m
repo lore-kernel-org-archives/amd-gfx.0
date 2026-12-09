@@ -2,89 +2,95 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3B36606A32E
-	for <amd-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 20:50:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BC9D606A690
+	for <amd-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 20:50:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XV7ZOos3
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f9hT6PMJ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7D9CC112693;
-	Wed,  9 Dec 2026 20:50:23 +0000 (UTC)
-Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7A72310EC74
- for <amd-gfx@lists.freedesktop.org>; Wed,  9 Dec 2026 19:43:59 +0000 (UTC)
-Received: by mail-dl1-f52.google.com with SMTP id
- a92af1059eb24-1b5ffcf1681so1232998c88.1
- for <amd-gfx@lists.freedesktop.org>; Wed, 09 Dec 2026 11:43:59 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796845438; cv=none;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 282FF11243D;
+	Wed,  9 Dec 2026 20:50:27 +0000 (UTC)
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com
+ [209.85.128.54])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8AF0D10EC63
+ for <amd-gfx@lists.freedesktop.org>; Wed,  9 Dec 2026 20:10:50 +0000 (UTC)
+Received: by mail-wm1-f54.google.com with SMTP id
+ 5b1f17b1804b1-4a2d6d01ecbso8851165e9.0
+ for <amd-gfx@lists.freedesktop.org>; Wed, 09 Dec 2026 12:10:50 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796847049; cv=none;
  d=google.com; s=arc-20260327;
- b=Wz+Ly/JWQFC+AXlH6JZy9N7ItJ4sfg5W3l9trjYyU3IYNUw1Idk0KK7YEZl7+exAG/
- auHJlOGxWOov65VkYpncx8tfrXgY0KqozM9byul8Jc9YwV7nv41iCwbsNPTvU2Ifjr2W
- jE2Mc+P1+1368vepu8A9QPy1pDA328XsKqQntzaQFKZD7+8Ejk6APPw3+dTWx30ZFbjC
- 0p61kstMcTrN2Oj3aso+TLRjm6GdNzdP+dTAT758B+8tLkAULN3J3lggCQVdByCjQpwZ
- iZz5HiEC06n/yO/stBG2uURYPRR61w4MlPs+VDWFDKD8zJaFpD0YKm/vASr3snvHyvXB
- 3ang==
+ b=mOFqaoP/r/fFXiDBEkLCLtx/gEzny4fyTNwbGa8bJDDFg+JhzX0ddnmSeAIwTFpzSg
+ I4kOitnJulIaEK9DFV0JYurN5IBBGILfjcLRdz5lUw/PE/WAsJvxVbvFHBE6UFGS3q/q
+ KAViF6MOJ/IdiPSJ+pNISHTh9vULASE51b9Sxag91tVF1LV/YT3Blv7E8RkghWhyoYQF
+ MfhxCgQAPof+P5MPYJK4W1tTJ9kgnJ2DSywOtPzKYsIzSRnPK62uEGbdkB9QyFmlwX0L
+ PMJ3HJVuYYRPFZYySgIuGHpgrlFFNN/ANYdCBO+6mQbspyIfH5bqRra9V/f/W4trYcte
+ vjiw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
- h=to:subject:message-id:date:from:mime-version:dkim-signature;
- bh=jDh5koKOXGje4rw5nzVOPv/fHtjoOoJCs208jQCf3vo=;
- fh=hs9oynQb3YjZT40omR8IZyt+l0QN8nu4Bye5abBVWug=;
- b=cPDyujaeeDgWUCo+5jdhxLD1d7HIb/jXBf86O4QFD+3Wym7b1bavWfGvdfvdYPNtCP
- mjuWzTAU7UHNXKK3hbzgZiRnDdKko2PNj1L5soN5HjnQivs5akSMGu9yLHvWHQ7kMDuq
- RHcROSVl0qcuDCKZy3u8/dfc0Gn49uk2hKl8TknAwVV8hkcTt7B3TxnSCbLF7pUk4ATW
- 8w0wl3OIkcp1J2EwTGWCqs47Ztl2jHKjGHObvRIJgbhpVBDXHjuns1cVidw1+bst1AF5
- V8j2mMceFwSdAird9DbXGA5VaCtVsPzlxUVPTVnK9Zv8xEhvY2X+GdmycVCaHQrIhK5D
- NepQ==; darn=lists.freedesktop.org
+ h=cc:to:subject:message-id:date:mime-version:references:in-reply-to
+ :from:dkim-signature;
+ bh=U/V1F1T+PFHH7SekEMTzjl4IiAfUm77LqK21pWffAEU=;
+ fh=PVhzIZjOzBdf5rt/krzIZQ9MAQI80kuC/t7gYjGJAl0=;
+ b=HGgtxprBqQd9gEg7AKwV8vmRwhYDmgFBKTsrO0trGADo5+RukYrGwyPhFMKflXI4M0
+ Pq+VPYv6dlgL+yBNag9cq495IHuAt9Q89VVbpCkKpkEZmIFM685+qVBE5fxa+wXfZUOf
+ tFIvl+JrqCUp6vHHVmGkwKWq+0O+SdBnwiAS/kkNitePbAjXIyJ2LBTJx0ugNBhTafIv
+ aTIltPL7IPdYyXkTWJT2SdPxjNYe7IFASk8fCQr6x166NWoygBPkiov+PfiHyZf81+rX
+ s1XizZo+IL4HU/KrnleO12P0e/XIZqP9yuFpEE04GGcywWT0hGpnU6VKiLbQS+wLmqKN
+ TyBA==; darn=lists.freedesktop.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796845438; x=1797450238; darn=lists.freedesktop.org;
- h=content-type:to:subject:message-id:date:from:mime-version:from:to
- :cc:subject:date:message-id:reply-to:content-type;
- bh=jDh5koKOXGje4rw5nzVOPv/fHtjoOoJCs208jQCf3vo=;
- b=XV7ZOos3nmLQJYUL+9Q0GzEI69sdYiRq5gC6d+h65tvOr8M6+oPq1n93/fwrrihwYa
- v/9ORXwT6R6r8kPjwhkDkqcm0712kAnxbuLiGxJbMJZ0YUBTDi9J4fat88eZBzySfWAR
- QFwIpTrnlTIVud/fK62p8iZW0X8kbpO4g/IP5i8haGcr9bJq1fYneBnUgK70Wh/AQSld
- 87Dnl7Cwg26rZG1N/6zeefo3J/IBL2/cE2bTCjPcdp2Q8wLEyz7i8Gq4L/wF589O0Jtn
- xe3RnaJwn8y7UQ/SjsV6Zq1VVuGlgrWOeN4puin8bQ8R4ZdmAlhD1HJNLv3t16V8Q9mb
- Ja/Q==
+ d=gmail.com; s=20260707; t=1796847049; x=1797451849; darn=lists.freedesktop.org;
+ h=content-type:cc:to:subject:message-id:date:mime-version:references
+ :in-reply-to:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=U/V1F1T+PFHH7SekEMTzjl4IiAfUm77LqK21pWffAEU=;
+ b=f9hT6PMJS/s2Swv4ctLr2rSJSEL4QS6x2W7BCwWdCQsjW0RjHEe3+E//WpyWNLME9r
+ burQOU11JORZjteJoqA2VMiNl4l50WxtiVFwGjFnx+fWgBhi1LiCuZFMGG9a9ERFdxCK
+ 1se74tSifdP6esWrAXuNT8npao5YYcBMIvxldl3jo+7udMl7Qz9RZxpiyyOxjNO8Wz4Z
+ /hDFz4xlA8MtXdjyWgq5aiGOuYiSlBtCa02p/zi9h+qkd0S3mIN7xmLVKi9gohR926df
+ hEkgHxcfhxVmC8w/O+ctwYKPrTxFxFq8OGAOc/hJopBhllvN8BBoclh91MN6gCrQR9Vl
+ 7w1Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796845438; x=1797450238;
- h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=jDh5koKOXGje4rw5nzVOPv/fHtjoOoJCs208jQCf3vo=;
- b=hgsJ+/G+m9jBi5IXYmcXEF0SQtOdLOI2jNOtKNoGTCl5IZ0oMPmWcwV6GV7JLMoDR1
- lTBI3oyU6gz/EDOa+kRi/8s7if8qaI8dzI0Mm24IC/Mxjokk7G/Nv3rRaR9tK1QcHAeM
- ISr6a1XrVNpsDZPdk462VK7b5xnMtMxqkzNXBJw2CTZDYfBc9WfHiiAZAdn3B7QFYhwV
- p8WnpsLYbzQi4S1Q7gKe4PvzJSXNqbaFqKFwdh34lfkSzHpL3NUsY2OY7JMWkV5Smlcd
- uv/p1bs+KY0/yUbZsuwX0HIXa7avKig0vyh6RQYKCbD4GTMQck4R/QynNVAECX0nJwPA
- vOkg==
-X-Gm-Message-State: APuU4Z/JK7+fpq2BNIbJhvUkBxb2EveokiWkflFnTVUuNjtikiA82sEQ
- AfTtOZtzt9DvP6UPg+aVQ5goIqrje526m7WdCJ/8jPpKcuZcXd6s7PEAfzf/6wZs0xHkWGXL/6l
- wd8wPCGWkWzPZOC405z+71xFoyXnDWkbSB1In
-X-Gm-Gg: AZFdTZdFvDN3gBXVMDuYmWycqSpstUuUzDTwtcMASNoI5sr+fFISgJ1GXNy0GIkCS3o
- wNYu+0SSttGSS5B+2Rej7R1rX8U9SUPD8qjPSHmN+s0rpst2CDILkm8MPFln+tTPMLgDkJHGcAP
- wEH2PQDskiV2m+K1J9+pAYDYsLaPS9Z4kxIvFZk6ks+udKhpSWMeJkSHUOGDiRFwxxiD0rvYpYR
- ysTd7OvhTDEIsNTMLwcTxKrqfLKRFGfGL7a0grc/7s5PcNyxaclBTMCpbgYKx3KoK/nME5CzQqt
- rHezNsuLQgQ3B/aXpqYRcOPKZFfE3yC83JvOmRGcMN/+ehuaUQn+B1fR8NHhowZ1Iy0poAAJ7nG
- AIZlzdf24tzalZ8Fuad4Tt4Uo0vTveN8iXfrtsAjM/+/cnj0PJ1UzHXKqQX3bexDNa1LGOTuTQs
- N7kunkMxzErl+X5PVq8EdMY7PW8k/98Iqom0ThYzkoyUsORmf4vw==
-X-Received: by 2002:a05:7022:b1d3:10b0:1b5:227:7d1f with SMTP id
- a92af1059eb24-1b5fe81d033mr2888217c88.11.1796845438177; Wed, 09 Dec 2026
- 11:43:58 -0800 (PST)
-Received: from 101988054943 named unknown by gmailapi.google.com with
- HTTPREST; Wed, 9 Dec 2026 11:43:57 -0800
-Received: from 101988054943 named unknown by gmailapi.google.com with
- HTTPREST; Wed, 9 Dec 2026 14:34:15 -0500
+ d=1e100.net; s=20260707; t=1796847049; x=1797451849;
+ h=content-type:cc:to:subject:message-id:date:mime-version:references
+ :in-reply-to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=U/V1F1T+PFHH7SekEMTzjl4IiAfUm77LqK21pWffAEU=;
+ b=yT4VprneMMqi0awlI4lBxGkwB4LeyWZhGT0fPvz18/rtvf/5mRO5Ht6hHckkBF1OmG
+ yykC+nhVZ6BEgDOvuLL9bVUfN5O6jO/yUCMRzz+qOw5WsScohrbLwrQwSuegGClXanHE
+ 7OOi9vS32LSQ/voCKfcj7yyrlNJEIMIZuIwhpQTJPgyHXH6De6sTL611eTNBYBm1gnXR
+ xS610i18QmiOX/Epr3aMODiRfPdLrfrNeZdGhzuPGp5u7zA78UFIRc/519FrPzeE/2Fj
+ Bb1KFS0gaJZj0tLu5rhOn5yuY/0KnDNeoHes0umcwoCRUkyn4J6IriXo9Uln6TBcoo7t
+ 5s1g==
+X-Gm-Message-State: APuU4Z/Cm8aJr9c8MR5hXUCB4H5OJmSsUH9epUfVIPTx3BhiJQC3MBIO
+ MJ/xNaBA5w0J5UM0JT3r06D9IKr2cBpjm04d8XAPTaGUVMY5J1WuMTEpFY/i92FT4lBr4Jx3eDG
+ nP6WyQpDJB2mB95+wlE6oZ7yv2gxxn68=
+X-Gm-Gg: AZFdTZebArj9JvZM0lPI2Jj424ROr/uHCUhyIpM3Cl/HJyFhwnrgRxvM3mOhkP7NAXO
+ XpW1zbCxbqWqJbEvoP31M/JvT3NLMsqtc/CjbfgXQdAeG2kDIPA7bjJ1Lcm4Vy+313op7B0Xenf
+ FN5MM/8/Z9petw6BJTosEq6Tiqt0rBva1E+vPENs5sXHFwWJaQI5Mam1a7WzF+1sieET6suDbu2
+ JKccaKFbhHfb5dlbNfF22QlEpkDoKksPN2JN3e7kZ4k7vFkLxUUIhAuPkb+EDXbjIgnu7jgi+7o
+ H9ztPVYUGhZMJ+qnh2PfAQ6Oi+xyOmZVlYC98LnOQU7hkxg5qw78t8VPF1F71qPnGjthJoLpQg0
+ KlKlcNn/l1NpQca26wb0hcrMv8ypiQFMQ8J33XhKwuh2zJRz6E+I6RHthINOXb2TsLF7eLPAQeY
+ YOA/Gd5hc=
+X-Received: by 2002:a05:600c:46cd:b0:4bc:8f7:5e5f with SMTP id
+ 5b1f17b1804b1-4bc0ed5198cmr73421695e9.29.1796847048644; Wed, 09 Dec 2026
+ 12:10:48 -0800 (PST)
+Received: from 398721038863 named unknown by gmailapi.google.com with
+ HTTPREST; Wed, 9 Dec 2026 12:10:47 -0800
+Received: from 398721038863 named unknown by gmailapi.google.com with
+ HTTPREST; Wed, 9 Dec 2026 15:10:46 -0500
+From: Acite Li <acitewhite@gmail.com>
+In-Reply-To: <20261209163220.12819-1-gang.ba@amd.com>
+References: <20261209163220.12819-1-gang.ba@amd.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-From: Dylan Steil <steildylanj@gmail.com>
-Date: Wed, 9 Dec 2026 11:43:57 -0800
-X-Gm-Features: Aa3M54p0Wd5m5Za9-nKOrHSiUHRAJTN5wf6hpSd4WkDlK4gWuU0yyNlbSRGDOKQ
-Message-ID: <CAC1vfiC6YgrAum=CAZPx7eGBwrPe2C6jeEbaDv_W6Mib4-5mLg@mail.gmail.com>
-Subject: [BUG] drm/amd/display: MST payload accounting leaks after failed link
- training, payloads placed past slot 63, monitors black until reboot
-To: amd-gfx@lists.freedesktop.org
-Content-Type: multipart/alternative; boundary="0000000000000f16ce066238ae93"
+Date: Wed, 9 Dec 2026 12:10:47 -0800
+X-Gm-Features: Aa3M54pKIQT9OTT--SlTyLVGKZdbLcpqhEOahQ5bW_HVTFcjSogWzkqUNtEQMLs
+Message-ID: <CAGM2RKEq4UVL_5EQqSGOOwikoU_x5gOiAsoO5UMa-8kYV_5YwQ@mail.gmail.com>
+Subject: Re: [PATCH] drm/amdkfd: Add eviction fence on TTM move to prevent
+ cross-process VRAM aliasing
+To: gang.ba@amd.com
+Cc: amd-gfx@lists.freedesktop.org, alexander.deucher@amd.com, 
+ kent.russell@amd.com
+Content-Type: multipart/alternative; boundary="0000000000000cdd710662390e9c"
 X-Mailman-Approved-At: Wed, 09 Dec 2026 20:50:22 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -96,207 +102,378 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-5.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,HTML_OBFUSCATE_10_20,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---0000000000000f16ce066238ae93
+--0000000000000cdd710662390e9c
 Content-Type: text/plain; charset="UTF-8"
 
-Hi,
+Hi Gang,
 
-After a failed DP link training on an MST link, payload_count /
-next_start_slot of that connector's drm_dp_mst_topology_mgr stay
-permanently too high. Every later modeset on that USB-C port allocates VC
-payloads starting at slot 32 instead of 1, so three streams end at slot 94
-of a 63-slot MTP. The monitors stay black while the connectors report
-connected / enabled / DPMS On / link-status Good with DSC enabled.
-Unplug/replug and DPMS off/on do not recover it; the other USB-C port (its
-own mgr) works immediately; a reboot clears it.
+Thank you for picking this up and working to get the fix upstream.
 
-System
-Framework Laptop 13 (AMD Ryzen AI 300), Ryzen AI 9 HX 370 / Radeon 890M,
-BIOS 04.02
-Kernel 7.3.6 (Arch-based distro build), linux-firmware 20261124, Mesa 26.3.1
-Compositor: Hyprland 0.57.2 (atomic KMS)
-Dock: Dell Pro Smart Dock SD25, USB-C DP alt mode, 2 lanes HBR3, Synaptics
-MST hub (OUI 90-cc-24, sw 9.4)
-3x Acer V277U 2560x1440 (two at 75 Hz on DP, one at 70 Hz on the dock's
-HDMI port). DSC is needed on all three.
+I have one polite request regarding attribution before this is merged.
+Aside from moving the call after amdgpu_vm_bo_move() and trimming the
+comments, the implementation of amdgpu_amdkfd_bo_fence_on_evict() and the
+inline comment in amdgpu_object.c appear to be taken almost verbatim from
+the patch I submitted with my original report.
 
-Broken state (amdgpu_mst_topology, connector 2)
+In my earlier correspondence with AMD PSIRT, I requested that my authorship
+(From: Shiyuan Li <acitewhite@gmail.com>) be preserved if the upstream
+patch is substantially based on my submission, or at least that my
+contribution be reflected with a Co-developed-by tag rather than only
+Reported-by.
 
-payload_mask: 7, max_payloads: 4, start_slot: 1, pbn_div: 29
-# port vcpi slots pbn dsc
-1 2 1 32 - 52 604 Y
-2 3 2 53 - 74 633 Y
-3 4 3 75 - 94 578 Y
-DPCD payload table: slots 1-31 empty, VCPI 1 in 32-52, VCPI 2 in 53-63,
-VCPI 3 absent
+Since my original patch was missing a Signed-off-by line, I am happy to
+provide it here to satisfy the DCO:
 
-After dpms off on all outputs the table is empty (payload_mask 0); on dpms
-on the first stream is again allocated at 32 - 69 (pbn 1101, before DSC),
-then the state above returns. So with no payloads left, payload_count is
-still non-zero and next_start_slot is still 31 too high.
+Signed-off-by: Shiyuan Li <acitewhite@gmail.com>
 
-Same dock moved to the other USB-C port (connector 1), same session:
+Could you please update the author/attribution tags in a v2?
 
-1 2 1 23 - 43 604 Y
-2 3 2 01 - 22 633 Y
-3 4 3 44 - 63 578 Y
+Thanks again for your help.
 
-and all three monitors show a picture.
+Best regards,
+Shiyuan Li
 
-Suspected trigger and leak path
+On Thu, Dec 10, 2026 12:32 AM, Gang Ba <gang.ba@amd.com> wrote:
 
-31 slots is one uncompressed 2560x1440@60 stream on this link (pbn 891 /
-pbn_div 29). At boot, with the dock attached to that port, link training
-failed:
+> When a buffer allocated via VMM API (hipMemCreate) is evicted by TTM,
+> the KFD process's eviction fence is not in the buffer's reservation
+> object. This allows TTM to hand the physical frames to another process
+> before the original process's page tables are updated, causing two
+> processes to access the same physical memory.
+>
+> Add amdgpu_amdkfd_bo_fence_on_evict() which attaches the KFD process's
+> eviction fence to the buffer's reservation object at eviction time.
+> This ensures TTM waits for the process's queues to be evicted and page
+> tables repainted before reusing the frames.
+>
+> The fix uses the same fence mechanism as the existing KFD allocation
+> path (amdgpu_amdkfd_bo_validate_and_fence), with mutex_trylock to avoid
+> ABBA deadlock with the restore path.
+>
+> Reported-by: Shiyuan Li <acitewhite@gmail.com>
+> Closes: https://amd.atlassian.net/browse/AILIKFD-906
+> Assisted-by: Claude:Sonnet-4-5
+> Signed-off-by: Gang Ba <gang.ba@amd.com>
+> ---
+>  drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.h    |  5 +++
+>  .../gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c  | 40 +++++++++++++++++++
+>  drivers/gpu/drm/amd/amdgpu/amdgpu_object.c    |  8 ++++
+>  3 files changed, 53 insertions(+)
+>
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.h
+> b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.h
+> index 74dc307e5140..166009c0c255 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.h
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.h
+> @@ -215,6 +215,7 @@ int amdgpu_amdkfd_bo_validate_and_fence(struct
+> amdgpu_bo *bo,
+>                                         uint32_t domain,
+>                                         struct dma_fence *fence);
+>  int amdgpu_amdkfd_set_sigbus_delay(struct task_struct *task, u32 ms);
+> +void amdgpu_amdkfd_bo_fence_on_evict(struct amdgpu_bo *bo);
+>  #else
+>  static inline
+>  bool amdkfd_fence_check_mm(struct dma_fence *f, struct mm_struct *mm)
+> @@ -251,6 +252,10 @@ int amdgpu_amdkfd_set_sigbus_delay(struct
+> task_struct *task, u32 ms)
+>  {
+>         return -EOPNOTSUPP;
+>  }
+> +static inline
+> +void amdgpu_amdkfd_bo_fence_on_evict(struct amdgpu_bo *bo)
+> +{
+> +}
+>  #endif
+>  /* Shared API */
+>  int amdgpu_amdkfd_alloc_kernel_mem(struct amdgpu_device *adev, size_t
+> size,
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c
+> b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c
+> index b39e7fd7bc32..72bc6cea0725 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c
+> @@ -477,6 +477,46 @@ int amdgpu_amdkfd_bo_validate_and_fence(struct
+> amdgpu_bo *bo,
+>         return ret;
+>  }
+>
+> +/**
+> + * amdgpu_amdkfd_bo_fence_on_evict - Add eviction fence when buffer is
+> evicted
+> + *
+> + * @bo: The buffer object being evicted
+> + *
+> + * When TTM evicts a buffer that is mapped by a KFD process, add the
+> process's
+> + * eviction fence to the buffer's reservation object. This ensures TTM
+> waits
+> + * for the KFD process's queues to be evicted before handing the physical
+> + * frames to another process, preventing cross-process VRAM aliasing.
+> + */
+> +void amdgpu_amdkfd_bo_fence_on_evict(struct amdgpu_bo *bo)
+> +{
+> +       struct amdkfd_process_info *process_info = NULL;
+> +       struct amdgpu_vm_bo_base *base;
+> +       struct amdgpu_amdkfd_fence *ef;
+> +
+> +       for (base = bo->vm_bo; base; base = base->next) {
+> +               if (base->vm && base->vm->process_info) {
+> +                       process_info = base->vm->process_info;
+> +                       break;
+> +               }
+> +       }
+> +       if (!process_info)
+> +               return;
+> +
+> +       if (amdgpu_vm_is_bo_always_valid(bo->vm_bo->vm, bo))
+> +               return;
+> +
+> +       if (!mutex_trylock(&process_info->lock))
+> +               return;
+> +
+> +       ef = process_info->eviction_fence;
+> +       if (ef && !dma_fence_is_signaled(&ef->base) &&
+> +           !dma_resv_reserve_fences(bo->tbo.base.resv, 1))
+> +               dma_resv_add_fence(bo->tbo.base.resv, &ef->base,
+> +                                  DMA_RESV_USAGE_BOOKKEEP);
+> +
+> +       mutex_unlock(&process_info->lock);
+> +}
+> +
+>  static int amdgpu_amdkfd_validate_vm_bo(void *_unused, struct amdgpu_bo
+> *bo)
+>  {
+>         return amdgpu_amdkfd_bo_validate(bo, bo->allowed_domains, false);
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_object.c
+> b/drivers/gpu/drm/amd/amdgpu/amdgpu_object.c
+> index c1b5a4019077..e777ecaef84f 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_object.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_object.c
+> @@ -1357,6 +1357,14 @@ void amdgpu_bo_move_notify(struct ttm_buffer_object
+> *bo,
+>         abo = ttm_to_amdgpu_bo(bo);
+>         amdgpu_vm_bo_move(abo, new_mem, evict);
+>
+> +       /*
+> +        * An eviction hands this buffer's frames to whoever comes next; a
+> KFD
+> +        * process's queues read and write it through its own page tables,
+> so
+> +        * make TTM wait for them.
+> +        */
+> +       if (evict)
+> +               amdgpu_amdkfd_bo_fence_on_evict(abo);
+> +
+>         amdgpu_bo_kunmap(abo);
+>
+>         if (abo->tbo.base.dma_buf && !drm_gem_is_imported(&abo->tbo.base)
+> &&
+> --
+> 2.43.0
+>
+>
 
-07:38:16.436 [drm] DM_MST: DP14, 2-lane link detected
-07:38:17.802 amdgpu 0000:c1:00.0: [drm] *ERROR*
-dpcd_set_link_settings:1123: core_link_write_dpcd (DP_DOWNSPREAD_CTRL)
-failed
-07:38:17.825 amdgpu 0000:c1:00.0: [drm] *ERROR*
-dpcd_set_link_settings:1128: core_link_write_dpcd (DP_LANE_COUNT_SET) failed
-07:38:17.848 amdgpu 0000:c1:00.0: [drm] *ERROR*
-dpcd_set_link_settings:1156: core_link_write_dpcd (DP_LINK_BW_SET) failed
-(these three repeat 3 times)
-07:38:19.549 amdgpu 0000:c1:00.0: [drm] perform_link_training_with_retries:
-Link(2) training attempt 4 of 4 failed @ rate(30) x lane(2) @ spread = 10 :
-fail reason:(1)
-07:38:19.750 amdgpu 0000:c1:00.0: [drm] enabling link 2 failed: 15
-07:38:19.843 amdgpu 0000:c1:00.0: [drm] *ERROR* Failure: unknown encoding
-format
-07:38:19.869 [drm] DM_MST: stopping TM on aconnector: 00000000815ef8dd [id:
-474]
-07:38:37.158 amdgpu 0000:c1:00.0: [drm] *ERROR* Failure: pbn_per_slot==0
-not allowed. Cannot continue, returning DC_UNSUPPORTED_VALUE.
-
-Reading v7.3.6 (master is identical in these functions):
-
-1. allocate_mst_payload() (dc/link/link_dpms.c) first calls
-dm_helpers_dp_mst_write_payload_allocation_table(..., true) ->
-drm_dp_add_payload_part1(), which does mgr->payload_count++ and
-mgr->next_start_slot += payload->time_slots.
-2. It then returns DC_ERROR_UNEXPECTED with "Failure: unknown encoding
-format" because cur_link_settings is empty after the failed training (the
-07:38:19.843 line).
-3. On teardown, deallocate_mst_payload() has the same unknown-encoding
-check, returning before
-dm_helpers_dp_mst_update_mst_mgr_for_deallocation(), the only caller of
-drm_dp_remove_payload_part2(), which is the only place the two counters are
-decremented.
-4. Nothing else resets them (not set_mst(false), not suspend/resume), only
-drm_dp_mst_topology_mgr_init().
-
-I have not instrumented the kernel to confirm step 3 was the path taken,
-but the arithmetic matches exactly: a user-space model of the counter logic
-with one failed 31-slot enable followed by a normal hotplug gives 32-69 for
-the first stream and 32-52 / 53-74 / 75-94 for the final state.
-
-Also, nothing rejects or logs vc_start_slot + time_slots > 63 at commit
-time, so the overflow is programmed silently.
-
-Candidate fix (compile-tested only, not yet run on hardware):
-
---- a/drivers/gpu/drm/amd/display/dc/link/link_dpms.c
-+++ b/drivers/gpu/drm/amd/display/dc/link/link_dpms.c
-@@ -1360,6 +1360,9 @@ static enum dc_status deallocate_mst_payload(struct
-pipe_ctx *pipe_ctx)
-if (link_hwss->ext.update_stream_allocation_table == NULL ||
-link_dp_get_encoding_format(&link->cur_link_settings) ==
-DP_UNKNOWN_ENCODING) {
-DC_LOG_DEBUG("Unknown encoding format\n");
-+ dm_helpers_dp_mst_update_mst_mgr_for_deallocation(
-+ stream->ctx,
-+ stream);
-return DC_ERROR_UNEXPECTED;
-}
-
-Not reproducible on demand yet. I can test patches and capture drm.debug
-logs if you tell me which categories are useful.
-
-Thanks
-
---0000000000000f16ce066238ae93
+--0000000000000cdd710662390e9c
 Content-Type: text/html; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-<html><body><div dir=3D"auto">Hi,<br><br>After a failed DP link training on=
- an MST link, payload_count / next_start_slot of that connector&#39;s drm_d=
-p_mst_topology_mgr stay permanently too high. Every later modeset on that U=
-SB-C port allocates VC payloads starting at slot 32 instead of 1, so three =
-streams end at slot 94 of a 63-slot MTP. The monitors stay black while the =
-connectors report connected / enabled / DPMS On / link-status Good with DSC=
- enabled. Unplug/replug and DPMS off/on do not recover it; the other USB-C =
-port (its own mgr) works immediately; a reboot clears it.<br><br>System<br>=
-  Framework Laptop 13 (AMD Ryzen AI 300), Ryzen AI 9 HX 370 / Radeon 890M, =
-BIOS 04.02<br>  Kernel 7.3.6 (Arch-based distro build), linux-firmware 2026=
-1124, Mesa 26.3.1<br>  Compositor: Hyprland 0.57.2 (atomic KMS)<br>  Dock: =
-Dell Pro Smart Dock SD25, USB-C DP alt mode, 2 lanes HBR3, Synaptics MST hu=
-b (OUI 90-cc-24, sw 9.4)<br>  3x Acer V277U 2560x1440 (two at 75 Hz on DP, =
-one at 70 Hz on the dock&#39;s HDMI port). DSC is needed on all three.<br><=
-br>Broken state (amdgpu_mst_topology, connector 2)<br><br>  payload_mask: 7=
-, max_payloads: 4, start_slot: 1, pbn_div: 29<br>   # port vcpi  slots    p=
-bn  dsc<br>   1    2    1  32 - 52   604   Y<br>   2    3    2  53 - 74   6=
-33   Y<br>   3    4    3  75 - 94   578   Y<br>  DPCD payload table: slots =
-1-31 empty, VCPI 1 in 32-52, VCPI 2 in 53-63, VCPI 3 absent<br><br>After dp=
-ms off on all outputs the table is empty (payload_mask 0); on dpms on the f=
-irst stream is again allocated at 32 - 69 (pbn 1101, before DSC), then the =
-state above returns. So with no payloads left, payload_count is still non-z=
-ero and next_start_slot is still 31 too high.<br><br>Same dock moved to the=
- other USB-C port (connector 1), same session:<br><br>   1    2    1  23 - =
-43   604   Y<br>   2    3    2  01 - 22   633   Y<br>   3    4    3  44 - 6=
-3   578   Y<br><br>and all three monitors show a picture.<br><br>Suspected =
-trigger and leak path<br><br>31 slots is one uncompressed 2560x1440@60 stre=
-am on this link (pbn 891 / pbn_div 29). At boot, with the dock attached to =
-that port, link training failed:<br><br>  07:38:16.436 [drm] DM_MST: DP14, =
-2-lane link detected<br>  07:38:17.802 amdgpu 0000:c1:00.0: [drm] *ERROR* d=
-pcd_set_link_settings:1123: core_link_write_dpcd (DP_DOWNSPREAD_CTRL) faile=
-d<br>  07:38:17.825 amdgpu 0000:c1:00.0: [drm] *ERROR* dpcd_set_link_settin=
-gs:1128: core_link_write_dpcd (DP_LANE_COUNT_SET) failed<br>  07:38:17.848 =
-amdgpu 0000:c1:00.0: [drm] *ERROR* dpcd_set_link_settings:1156: core_link_w=
-rite_dpcd (DP_LINK_BW_SET) failed<br>     (these three repeat 3 times)<br> =
- 07:38:19.549 amdgpu 0000:c1:00.0: [drm] perform_link_training_with_retries=
-: Link(2) training attempt 4 of 4 failed @ rate(30) x lane(2) @ spread =3D =
-10 : fail reason:(1)<br>  07:38:19.750 amdgpu 0000:c1:00.0: [drm] enabling =
-link 2 failed: 15<br>  07:38:19.843 amdgpu 0000:c1:00.0: [drm] *ERROR* Fail=
-ure: unknown encoding format<br>  07:38:19.869 [drm] DM_MST: stopping TM on=
- aconnector: 00000000815ef8dd [id: 474]<br>  07:38:37.158 amdgpu 0000:c1:00=
-.0: [drm] *ERROR* Failure: pbn_per_slot=3D=3D0 not allowed. Cannot continue=
-, returning DC_UNSUPPORTED_VALUE.<br><br>Reading v7.3.6 (master is identica=
-l in these functions):<br><br>1. allocate_mst_payload() (dc/link/link_dpms.=
-c) first calls dm_helpers_dp_mst_write_payload_allocation_table(..., true) =
--&gt; drm_dp_add_payload_part1(), which does mgr-&gt;payload_count++ and mg=
-r-&gt;next_start_slot +=3D payload-&gt;time_slots.<br>2. It then returns DC=
-_ERROR_UNEXPECTED with &quot;Failure: unknown encoding format&quot; because=
- cur_link_settings is empty after the failed training (the 07:38:19.843 lin=
-e).<br>3. On teardown, deallocate_mst_payload() has the same unknown-encodi=
-ng check, returning before dm_helpers_dp_mst_update_mst_mgr_for_deallocatio=
-n(), the only caller of drm_dp_remove_payload_part2(), which is the only pl=
-ace the two counters are decremented.<br>4. Nothing else resets them (not s=
-et_mst(false), not suspend/resume), only drm_dp_mst_topology_mgr_init().<br=
-><br>I have not instrumented the kernel to confirm step 3 was the path take=
-n, but the arithmetic matches exactly: a user-space model of the counter lo=
-gic with one failed 31-slot enable followed by a normal hotplug gives 32-69=
- for the first stream and 32-52 / 53-74 / 75-94 for the final state.<br><br=
->Also, nothing rejects or logs vc_start_slot + time_slots &gt; 63 at commit=
- time, so the overflow is programmed silently.<br><br>Candidate fix (compil=
-e-tested only, not yet run on hardware):<br><br>--- a/drivers/gpu/drm/amd/d=
-isplay/dc/link/link_dpms.c<br>+++ b/drivers/gpu/drm/amd/display/dc/link/lin=
-k_dpms.c<br>@@ -1360,6 +1360,9 @@ static enum dc_status deallocate_mst_payl=
-oad(struct pipe_ctx *pipe_ctx)<br> 	if (link_hwss-&gt;ext.update_stream_all=
-ocation_table =3D=3D NULL ||<br> 			link_dp_get_encoding_format(&amp;link-&=
-gt;cur_link_settings) =3D=3D DP_UNKNOWN_ENCODING) {<br> 		DC_LOG_DEBUG(&quo=
-t;Unknown encoding format\n&quot;);<br>+		dm_helpers_dp_mst_update_mst_mgr_=
-for_deallocation(<br>+				stream-&gt;ctx,<br>+				stream);<br> 		return DC_=
-ERROR_UNEXPECTED;<br> 	}<br><br>Not reproducible on demand yet. I can test =
-patches and capture drm.debug logs if you tell me which categories are usef=
-ul.<br><br>Thanks</div></body></html>
+<html><body><div dir=3D"auto">Hi Gang,<br><br>Thank you for picking this up=
+ and working to get the fix upstream.<br><br>I have one polite request rega=
+rding attribution before this is merged. Aside from moving the call after a=
+mdgpu_vm_bo_move() and trimming the comments, the implementation of amdgpu_=
+amdkfd_bo_fence_on_evict() and the inline comment in amdgpu_object.c appear=
+ to be taken almost verbatim from the patch I submitted with my original re=
+port.<br><br>In my earlier correspondence with AMD PSIRT, I requested that =
+my authorship (From: Shiyuan Li &lt;<a href=3D"mailto:acitewhite@gmail.com"=
+>acitewhite@gmail.com</a>&gt;) be preserved if the upstream patch is substa=
+ntially based on my submission, or at least that my contribution be reflect=
+ed with a Co-developed-by tag rather than only Reported-by.<br><br>Since my=
+ original patch was missing a Signed-off-by line, I am happy to provide it =
+here to satisfy the DCO:<br><br>Signed-off-by: Shiyuan Li &lt;<a href=3D"ma=
+ilto:acitewhite@gmail.com">acitewhite@gmail.com</a>&gt;<br><br>Could you pl=
+ease update the author/attribution tags in a v2?<br><br>Thanks again for yo=
+ur help.<br><br>Best regards,<br>Shiyuan Li</div></body></html><br><div cla=
+ss=3D"gmail_extra"><div>On Thu, Dec 10, 2026 12:32 AM, Gang Ba &lt;<a href=
+=3D"mailto:gang.ba@amd.com">gang.ba@amd.com</a>&gt; wrote:<br><blockquote c=
+lass=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;=
+padding-left:1ex">When a buffer allocated via VMM API (hipMemCreate) is evi=
+cted by TTM,<br>
+the KFD process&#39;s eviction fence is not in the buffer&#39;s reservation=
+<br>
+object. This allows TTM to hand the physical frames to another process<br>
+before the original process&#39;s page tables are updated, causing two<br>
+processes to access the same physical memory.<br>
+<br>
+Add amdgpu_amdkfd_bo_fence_on_evic<wbr>t() which attaches the KFD process&#=
+39;s<br>
+eviction fence to the buffer&#39;s reservation object at eviction time.<br>
+This ensures TTM waits for the process&#39;s queues to be evicted and page<=
+br>
+tables repainted before reusing the frames.<br>
+<br>
+The fix uses the same fence mechanism as the existing KFD allocation<br>
+path (amdgpu_amdkfd_bo_validate_and<wbr>_fence), with mutex_trylock to avoi=
+d<br>
+ABBA deadlock with the restore path.<br>
+<br>
+Reported-by: Shiyuan Li &lt;<a href=3D"mailto:acitewhite@gmail.com" target=
+=3D"_blank">acitewhite@gmail.com</a>&gt;<br>
+Closes: <a href=3D"https://amd.atlassian.net/browse/AILIKFD-906" rel=3D"nor=
+eferrer" target=3D"_blank">https://amd.atlassian.net/brow<wbr>se/AILIKFD-90=
+6</a><br>
+Assisted-by: Claude:Sonnet-4-5<br>
+Signed-off-by: Gang Ba &lt;<a href=3D"mailto:gang.ba@amd.com" target=3D"_bl=
+ank">gang.ba@amd.com</a>&gt;<br>
+---<br>
+=C2=A0drivers/gpu/drm/amd/amdgpu/am<wbr>dgpu_amdkfd.h=C2=A0 =C2=A0 |=C2=A0 =
+5 +++<br>
+=C2=A0.../gpu/drm/amd/amdgpu/<wbr>amdgpu_amdkfd_gpuvm.c=C2=A0 | 40 ++++++++=
++++++++++++<br>
+=C2=A0drivers/gpu/drm/amd/amdgpu/am<wbr>dgpu_object.c=C2=A0 =C2=A0 |=C2=A0 =
+8 ++++<br>
+=C2=A03 files changed, 53 insertions(+)<br>
+<br>
+diff --git a/drivers/gpu/drm/amd/amdgpu/a<wbr>mdgpu_amdkfd.h b/drivers/gpu/=
+drm/amd/amdgpu/a<wbr>mdgpu_amdkfd.h<br>
+index 74dc307e5140..166009c0c255 100644<br>
+--- a/drivers/gpu/drm/amd/amdgpu/a<wbr>mdgpu_amdkfd.h<br>
++++ b/drivers/gpu/drm/amd/amdgpu/a<wbr>mdgpu_amdkfd.h<br>
+@@ -215,6 +215,7 @@ int amdgpu_amdkfd_bo_validate_and_<wbr>fence(struct amd=
+gpu_bo *bo,<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 uint32_t=
+ domain,<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 struct d=
+ma_fence *fence);<br>
+=C2=A0int amdgpu_amdkfd_set_sigbus_delay<wbr>(struct task_struct *task, u32=
+ ms);<br>
++void amdgpu_amdkfd_bo_fence_on_evic<wbr>t(struct amdgpu_bo *bo);<br>
+=C2=A0#else<br>
+=C2=A0static inline<br>
+=C2=A0bool amdkfd_fence_check_mm(struct dma_fence *f, struct mm_struct *mm)=
+<br>
+@@ -251,6 +252,10 @@ int amdgpu_amdkfd_set_sigbus_delay<wbr>(struct task_st=
+ruct *task, u32 ms)<br>
+=C2=A0{<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 return -EOPNOTSUPP;<br>
+=C2=A0}<br>
++static inline<br>
++void amdgpu_amdkfd_bo_fence_on_evic<wbr>t(struct amdgpu_bo *bo)<br>
++{<br>
++}<br>
+=C2=A0#endif<br>
+=C2=A0/* Shared API */<br>
+=C2=A0int amdgpu_amdkfd_alloc_kernel_mem<wbr>(struct amdgpu_device *adev, s=
+ize_t size,<br>
+diff --git a/drivers/gpu/drm/amd/amdgpu/a<wbr>mdgpu_amdkfd_gpuvm.c b/driver=
+s/gpu/drm/amd/amdgpu/a<wbr>mdgpu_amdkfd_gpuvm.c<br>
+index b39e7fd7bc32..72bc6cea0725 100644<br>
+--- a/drivers/gpu/drm/amd/amdgpu/a<wbr>mdgpu_amdkfd_gpuvm.c<br>
++++ b/drivers/gpu/drm/amd/amdgpu/a<wbr>mdgpu_amdkfd_gpuvm.c<br>
+@@ -477,6 +477,46 @@ int amdgpu_amdkfd_bo_validate_and_<wbr>fence(struct am=
+dgpu_bo *bo,<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 return ret;<br>
+=C2=A0}<br>
+<br>
++/**<br>
++ * amdgpu_amdkfd_bo_fence_on_evic<wbr>t - Add eviction fence when buffer i=
+s evicted<br>
++ *<br>
++ * @bo: The buffer object being evicted<br>
++ *<br>
++ * When TTM evicts a buffer that is mapped by a KFD process, add the proce=
+ss&#39;s<br>
++ * eviction fence to the buffer&#39;s reservation object. This ensures TTM=
+ waits<br>
++ * for the KFD process&#39;s queues to be evicted before handing the physi=
+cal<br>
++ * frames to another process, preventing cross-process VRAM aliasing.<br>
++ */<br>
++void amdgpu_amdkfd_bo_fence_on_evic<wbr>t(struct amdgpu_bo *bo)<br>
++{<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0struct amdkfd_process_info *process_info =3D NU=
+LL;<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0struct amdgpu_vm_bo_base *base;<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0struct amdgpu_amdkfd_fence *ef;<br>
++<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0for (base =3D bo-&gt;vm_bo; base; base =3D base=
+-&gt;next) {<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (base-&gt;vm &am=
+p;&amp; base-&gt;vm-&gt;process_info) {<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0process_info =3D base-&gt;vm-&gt;process_info;<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0break;<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0}<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0}<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0if (!process_info)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0return;<br>
++<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0if (amdgpu_vm_is_bo_always_valid(<wbr>bo-&gt;vm=
+_bo-&gt;vm, bo))<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0return;<br>
++<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0if (!mutex_trylock(&amp;process_info-<wbr>&gt;l=
+ock))<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0return;<br>
++<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0ef =3D process_info-&gt;eviction_fence;<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0if (ef &amp;&amp; !dma_fence_is_signaled(&amp;e=
+f-&gt;ba<wbr>se) &amp;&amp;<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0!dma_resv_reserve_fences(bo-&gt;<=
+wbr>tbo.base.resv, 1))<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0dma_resv_add_fence(=
+bo-&gt;<a href=3D"http://tbo.ba">tbo.ba</a><wbr>se.resv, &amp;ef-&gt;base,<=
+br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 DMA_RESV_USAGE_BOOKKEEP);<br>
++<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0mutex_unlock(&amp;process_info-&gt;l<wbr>ock);<=
+br>
++}<br>
++<br>
+=C2=A0static int amdgpu_amdkfd_validate_vm_bo(v<wbr>oid *_unused, struct am=
+dgpu_bo *bo)<br>
+=C2=A0{<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 return amdgpu_amdkfd_bo_validate(bo, bo-&gt;all=
+owed_domains, false);<br>
+diff --git a/drivers/gpu/drm/amd/amdgpu/a<wbr>mdgpu_object.c b/drivers/gpu/=
+drm/amd/amdgpu/a<wbr>mdgpu_object.c<br>
+index c1b5a4019077..e777ecaef84f 100644<br>
+--- a/drivers/gpu/drm/amd/amdgpu/a<wbr>mdgpu_object.c<br>
++++ b/drivers/gpu/drm/amd/amdgpu/a<wbr>mdgpu_object.c<br>
+@@ -1357,6 +1357,14 @@ void amdgpu_bo_move_notify(struct ttm_buffer_object =
+*bo,<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 abo =3D ttm_to_amdgpu_bo(bo);<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 amdgpu_vm_bo_move(abo, new_mem, evict);<br>
+<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0/*<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 * An eviction hands this buffer&#39;s frames t=
+o whoever comes next; a KFD<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 * process&#39;s queues read and write it throu=
+gh its own page tables, so<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 * make TTM wait for them.<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 */<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0if (evict)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0amdgpu_amdkfd_bo_fe=
+nce_on_evi<wbr>ct(abo);<br>
++<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 amdgpu_bo_kunmap(abo);<br>
+<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 if (abo-&gt;tbo.base.dma_buf &amp;&amp; !drm_ge=
+m_is_imported(&amp;abo-&gt;tbo<wbr>.base) &amp;&amp;<br>
+-- <br>
+2.43.0<br>
+<br>
+</blockquote></div></div>
 
---0000000000000f16ce066238ae93--
+--0000000000000cdd710662390e9c--
