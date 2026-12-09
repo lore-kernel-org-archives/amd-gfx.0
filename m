@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B705D606A31A
-	for <amd-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 19:32:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E758606A31D
+	for <amd-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 19:33:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=akpJxaiR
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WrcKixy9
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 521C110E283;
-	Wed,  9 Dec 2026 19:32:39 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3EB94112609;
+	Wed,  9 Dec 2026 19:33:11 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B7C6310E283
- for <amd-gfx@lists.freedesktop.org>; Wed,  9 Dec 2026 19:32:32 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 18E6C112606
+ for <amd-gfx@lists.freedesktop.org>; Wed,  9 Dec 2026 19:33:05 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 73512421FE;
- Wed,  9 Dec 2026 19:32:32 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EE7B1F00A04;
- Wed,  9 Dec 2026 19:32:32 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 010EC4452C;
+ Wed,  9 Dec 2026 19:33:05 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C686B1F0092B;
+ Wed,  9 Dec 2026 19:33:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796844752;
- bh=czYUw4KSCJAchmBdag3Oy27JG0Rtr45BKWarq98s0dg=;
+ s=k20260515; t=1796844784;
+ bh=SfUlF8CFJf0+06CxMZftn/cWw3UzFX8rxREKm/QWHiw=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=akpJxaiRmeeZrb78g/yUSbzxwKdRQlcY3SiEzkEeQ92mMyUm7/jXfUYZtpMRDmeW8
- o2JsSXjlGLVt/KfUNcUykik8XNjEFPz80xjv8q9c/OHNRC3s1d+zhqwDgHtZGrcIF5
- G4yo5sDCfp4dl5Nkmvyasg6i3o9/SlaMU4A1mqMQEVJ6M8aoz882zUhSPbEdM54rRi
- 3obHgXEaldFjuH/DrHPLmRZLRwlbLRIYPZUelwD/bfBSUURxQuyDE8fwfFEXe29Lea
- J860qiKUB/gjW9Th5+vVLzVkRxJd9CzbjdS2yakc0tM28Gnyb406zMGPW7lk1MgITt
- rGwxl0PzObhsg==
-Message-ID: <sashiko-outbox-259481@kernel.org>
+ b=WrcKixy96tBNlNcxnEvnCY+IXl33F34sGrUekN1DZ8j7wpc6rV/HdkdPKqRfwMOA7
+ jCOQAOJsCVo/q2v0O9eEbbM/d0mGgWx6qQEpPmVrBxQ5XAjJO74/n/5dtZumh7GKkt
+ w57erKZnt6NmRwnbXZtII2dqVBtZN+898ThLkejVRouibwo+Wg7coCA2oF5bQ0MCfG
+ Nn37kRkejQb2sG13UMe6Epxoooo1j7RYjHT9U8y2r6dDZchJ0DKCrCHXjs833Avmfu
+ ye+rdtJn0wWi/jsaa/aFnZaUz4kMrpZ0NExWL7qCsMlhymeDaTeTVsEVOs9HOaAPn6
+ llDihr9AcC93g==
+Message-ID: <sashiko-outbox-259482@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 33/52] drm/amd/display: Divide by the full divisor in
- add_fs_modes
+Subject: Re: [PATCH 17/52] drm/amd/display: Skip writeback connectors in
+ update_phy_id_mapping()
 To: ivan.lipski@amd.com, amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261209190716.1867917-34-ivan.lipski@amd.com>
+In-Reply-To: <20261209190716.1867917-18-ivan.lipski@amd.com>
 References: <20261209190716.1867917-1-ivan.lipski@amd.com>
- <20261209190716.1867917-34-ivan.lipski@amd.com>
+ <20261209190716.1867917-18-ivan.lipski@amd.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 19:32:31 +0000
+Date: Wed, 09 Dec 2026 19:33:04 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,36 +60,43 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] drm/amd/display: missing Fixes trailer for bug fix in
-  add_fs_modes()
+- [Low] drm/amd/display: missing Fixes trailer for
+  update_phy_id_mapping() bug fix
 --
 
-commit 5a10b14ff6d8227e37393fc15a7ef6e59b8ff95e
+commit 2ae72d6151f7eaf854805df279fc70b23459b968
 Author: Tom Chung <chiahsuan.chung@amd.com>
 
-> drm/amd/display: Divide by the full divisor in add_fs_modes
+> drm/amd/display: Skip writeback connectors in update_phy_id_mapping()
 >
 > [why]
-> div_u64() takes a u32 divisor, but den =3D common_rates[i] * htotal
-> exceeds U32_MAX once htotal is above 35791 at 120 Hz. The truncated
-> divisor inflates target_vtotal.
+> update_phy_id_mapping() passes every connected connector to
+> to_amdgpu_dm_connector(), a container_of() with no type check. On DCN
+> 3.0 and later the writeback connector also reports connected, and it
+> is smaller than an amdgpu_dm_connector: dc_link reads back as a
+> fabricated non-NULL pointer that the mapping loop dereferences, and
+> mst_root is read from past the end of the object.
 >
 > [how]
-> Use div64_u64(). The result is unchanged whenever den fits in 32 bits.
+> Skip DRM_MODE_CONNECTOR_WRITEBACK right after the status check, as
+> amdgpu_dm_crtc_set_crc_source() does, so a writeback connector no
+> longer takes one of the AMDGPU_DM_MAX_CRTC slots either.
 >
-> Found by CodeQL (CERT-C INT31-C).
+> Found by CodeQL (CERT-C ARR39-C). The rule reports the container_of()
+> itself and will keep reporting it.
 >
 > Cc: Ray Wu <ray.wu@amd.com>
 > Signed-off-by: Tom Chung <chiahsuan.chung@amd.com>
 > Signed-off-by: Ivan Lipski <ivan.lipski@amd.com>
 
 [Severity: Low]
-This fixes a divisor truncation bug in add_fs_modes() that was
-re-introduced with the freesync video patches.  Should this include:
+This fixes a type-confusion and out-of-bounds read introduced when
+update_phy_id_mapping() was added.  Should this include a Fixes tag for
+stable backport tracking?
 
-  Fixes: a85ba00538cd ("drm/amdgpu/display: re-enable freesync video patche=
-s")
+  Fixes: 34b6c4b1306d ("drm/amd/display: Fix phy id mapping issue for secur=
+e display")
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209190716.1867=
-917-1-ivan.lipski@amd.com?part=3D33
+917-1-ivan.lipski@amd.com?part=3D17
