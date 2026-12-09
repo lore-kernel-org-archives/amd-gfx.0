@@ -2,126 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1088606A31D
-	for <amd-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 21:23:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5305606A31A
+	for <amd-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 21:25:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=xFXGomXe
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kGMsPF+S
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 19CEE10ECA4;
-	Wed,  9 Dec 2026 21:23:31 +0000 (UTC)
-Received: from CO1PR03CU002.outbound.protection.outlook.com
- (mail-westus2azon11010015.outbound.protection.outlook.com [52.101.46.15])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E264A10E683
- for <amd-gfx@lists.freedesktop.org>; Wed,  9 Dec 2026 21:23:24 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=k6I2QcifuLuMgvxV4wH4+0EBhXzvAZDpx2dGHEvIL/hZ24vuwKFqZ+0NSDx1eO4nw/oV1RCal2Rsf5CT328XS8lXyXAUf9XHvSeW8fcq+5wYBdoYuNxeBBw1OCzHWPG5csy/BtzYjC7DC9ua00RqjqN0aLVKat7aN77CPpQoHvCdiQUGnJvF3mNUczR0uAbiCvQVAbgE/BZqzbkjmGYHVsnfEWqbM0tRxo5nqq7x30goWJb3AE2dQZUyjGktBHO+EAh4PtgmmhfuJx5lYNcFujSzEjcasXSyE3boxk8NJuw9ip89QOuAcizpuhOAAVRz4FgUiDcBFn5Z1FO+Z5Yk9g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=uK19VdUMF/8hL1yUZJdch8LU4l5jFE1wprwRjEM1zzQ=;
- b=wbnsGlBRsgV4orlPXXasqeh3u5cUb0r6cE3IcYFFWCz+L+bo6uZ5VDaYuwBZkW+ZBAsUJBTxx1ckUqwN9CKPTuzE2f6oawQGg+hBXcGmnVgncKKouOyCaIT8Wu1jgZcZ9QLcTnIg48NURUTkK5ilqxPNRssMT9ngaK7MS/O+UQG+Og2kkx3cUyV4/fSVkWE10EA7UAHGPaVd7x5Efz8xUWLVI1eQioY8LZc62KSOePEycLSyseTdx+Fr4tV1+QlEnJsGIwUiSKxYM0ms24y8HyJrfF4MgneehOwSqy7Ms+DkQ3ShmEbatmoi5phK1EaeyJ7bw6HNDONTSFn2BvmjLQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=uK19VdUMF/8hL1yUZJdch8LU4l5jFE1wprwRjEM1zzQ=;
- b=xFXGomXed2P5TitfNpvwREvAiNlojY1akNtcMe2cRAbbe8oIjqERXhcof8z7GQPRypaAvT7oH+u4hhbj7ApZp/nQQjjkikUyaxm9LO59TnbikImUBWvYX4hu5fEmKHJlxWElI2hYx3C2KGdFCESqLQvNNGrQGqPTbcOC6YCAiwY=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from DM4PR12MB5867.namprd12.prod.outlook.com (2603:10b6:8:66::18) by
- DS7PR12MB6192.namprd12.prod.outlook.com (2603:10b6:8:97::6) with
- Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.15; Wed, 9 Dec 2026 21:23:17 +0000
-Received: from DM4PR12MB5867.namprd12.prod.outlook.com
- ([fe80::69c8:c5a8:c781:a914]) by DM4PR12MB5867.namprd12.prod.outlook.com
- ([fe80::69c8:c5a8:c781:a914%4]) with mapi id 15.21.0709.005; Wed, 9 Dec 2026
- 21:23:17 +0000
-Message-ID: <a7ad14ae-abb1-4eb1-8501-eb37f456a5f1@amd.com>
-Date: Wed, 9 Dec 2026 15:23:15 -0600
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/amdgpu: add an apu sysfs file
-Content-Language: en-US
-To: Alex Deucher <alexdeucher@gmail.com>,
- =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>
-Cc: "Lazar, Lijo" <lijo.lazar@amd.com>, amd-gfx@lists.freedesktop.org
-References: <20261208-amd-staging-drm-next-v1-1-c69f7abdb413@amd.com>
- <09ec55d7-4cde-4e8c-a01d-09dbd3b77e58@amd.com>
- <12ef1706-b43f-4c93-b7d2-9e3978c18e18@amd.com>
- <20261209145111.GA1974478@rocinante>
- <CADnq5_NPe0r3dU0pWd3ahGqaPtE7LoEQJ=T37peZdFKGPEixkQ@mail.gmail.com>
-From: Mario Limonciello <mario.limonciello@amd.com>
-In-Reply-To: <CADnq5_NPe0r3dU0pWd3ahGqaPtE7LoEQJ=T37peZdFKGPEixkQ@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: CH2PR07CA0061.namprd07.prod.outlook.com
- (2603:10b6:610:5b::35) To DM4PR12MB5867.namprd12.prod.outlook.com
- (2603:10b6:8:66::18)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 46F5D10ECA7;
+	Wed,  9 Dec 2026 21:25:54 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 30A1510E683
+ for <amd-gfx@lists.freedesktop.org>; Wed,  9 Dec 2026 21:25:47 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 599A261F5E;
+ Wed,  9 Dec 2026 21:25:46 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC0CB1F0092B;
+ Wed,  9 Dec 2026 21:25:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796851546;
+ bh=HexuCjYsjW2qech9miy4bSuY9oZb2FvFXkjZdoR8rps=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=kGMsPF+SQqt3CXk9ty0yYTXdBC6Fp/gp2EWxb8EMbBQSdyWaXUFJJWBlvabg4Qv+y
+ Ht26BI4WM2cnINZ1XcG3Nd4FW7VICk2N70VcdkthxnsqJCwpRUcFxfw4OSHbAvIGgS
+ KBgsEV1JA9ZZ/sZFFkot5r2019jA3udjY5sbdK1rJ0fufMyx8O+HP2FYXNWpjbUoTl
+ 3crM0H8nWgQnooxB2ebkuMHfMwESypKejFdx/sIT9w4/uZNuSKCAXCmTZxZCBdmw/H
+ //u70zZUW/iCNxjpTOS8CqkCwLZDk7zN9Y6azOIjr8d6xwDbkLMvVHLSZcYSP9yMP5
+ fKJNpKVkzN03g==
+Message-ID: <sashiko-outbox-259747@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 4/9] drm/amdgpu: add NVE common layer and firmware loading
+To: "Ruijing Dong" <ruijing.dong@amd.com>, amd-gfx@lists.freedesktop.org
+In-Reply-To: <20261209210007.564033-5-ruijing.dong@amd.com>
+References: <20261209210007.564033-1-ruijing.dong@amd.com>
+ <20261209210007.564033-5-ruijing.dong@amd.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DM4PR12MB5867:EE_|DS7PR12MB6192:EE_
-X-MS-Office365-Filtering-Correlation-Id: 6a175c93-22fb-484b-c1cf-08df563aa3d3
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|376014|23010399003|1800799024|11063799006|4143699003|18002099003|22082099003|10067099003|56012099006|261028144727099003|261022105027099003|261026140227099003|261026121527099003|261009223027099003;
-X-Microsoft-Antispam-Message-Info: uthKH0ut3wBt8ZW5TZvZ1ODfQuxLc3UHs5GvRdQqUS0Q0vrorDnBla9P4xsmgABa/0XxzWubAjpSfiYnmJilOaU9T0k+QA5m1DngMZv/AynLitb6lS1Vp8+i32XgKh5X8BGg3l4t6NvaOUyci+JG0H7xQCxqR6u8AUcHLr+wQL1WNIguGmi4cx9V9E+QiGXWbnjvR3D9V4HG0z/o6JlEvAQ4myHj5U7tRmONQYj9Pb+VAr++klhktxkllXfhAbtLu7swY1vSHU2PEH8z+oNa5vcgyzjTBph+4tcw6FdLLuJ+MujCy1I3ojo6H03DwlSNmkt2CmvjocZOkkWdBImslCv4eTQstNCiCTI13jimdeIzfZPIQlIwZrNWuK0oaxBlVt1eHV5faB/f46BFkYQ0KRHf7igSA4qo4PTcmaHEBM18anEzJSj4v7fAwrgBSL7lH0+W4r7nzHWhFq74ZotWBfWrKyGHu72y/MTnKPYpNLqu1VJCnD1nLiBLQhHSJArnzc+C9I9AveNQUbWhoGcfO6rLraEsloT1rWRKyR2ujqr2YVYvISU4UjDrUrBfF0vcF7y2uvII2sgrnrel9u9XC4PmaNLZ+BLLqSEJWu+Vhbngq0w444/NNMiydAIkgYpn
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:DM4PR12MB5867.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(376014)(23010399003)(1800799024)(11063799006)(4143699003)(18002099003)(22082099003)(10067099003)(56012099006)(261028144727099003)(261022105027099003)(261026140227099003)(261026121527099003)(261009223027099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?em9JK29UTlM4NXBGVlpTYTF2Z2laS3lTUnpYREFtQ1JDbFBNMTJCMWNTSDc3?=
- =?utf-8?B?K0NwZU8rTE5SU1VVK0ZOR3hqcjkrT1MwNWIvM0J2YmJDWEZaSHI0SXJ0S0FP?=
- =?utf-8?B?VHRIcDI3UWlEUUdyem9aRVpkNjdBVzVXVWZCa0hHQlZVQXBzbUQ5TkRGdUxi?=
- =?utf-8?B?bmhoQnY4ZVlsNEVkT24xL016VXMrZ1ZwZDdaTkVnYVJOcFFWOGV3a2NiR1hx?=
- =?utf-8?B?N2tDbXNiT05hdG5VcEJEcFNkelNIdzh1ZXJES0xYWnlwUkRzeXFhVWdnUjFw?=
- =?utf-8?B?YnN0OTE3VzhoVTFKa05zSEIwQ00rZ3Y5c1RxSVNJSE9oYUJ0RzIwL1JwNXRN?=
- =?utf-8?B?N0dobWFxVFZPRG1xc0ZYcS8vbHpjN0ZoTmp5SFEvNjE4aW02QjBMTGdtbHU4?=
- =?utf-8?B?ajJKMDNrT2tYaHN2Q3gxOWNQN29KU1JkTFRJT3h5VWxIU29mczFzNVdzOU1O?=
- =?utf-8?B?NjhydHd3SnUrOGk1bEh2azM1WGZzaXh1UHZvWGVmaDc3Qm9XLzBlRXNsMTZw?=
- =?utf-8?B?OUR1NTViS3VjZzFabDE4alBFdVE0UW9NaWhBM1lieWRqckUyajhwdHZsNzV0?=
- =?utf-8?B?amdGT20vdnloQXJrRFFaQWFOemRUYVpQdG9SU3AyZzh4QXhlSlJGbzJ3eCtI?=
- =?utf-8?B?Vno5MGVzTjgwNFYvZEhVMlVYZ2FQZzFkSmI3Y1NlbUxVVWZoWUZzdWhIRVFL?=
- =?utf-8?B?YjhIRUZBc25HY3E4QVRydmplK2JJOW9SUXU5dFdFR3ZMSkVQMC9rbElETEN2?=
- =?utf-8?B?aUVLWFpUNHhkTFpaM2ZVWVlGQmdmMmtRdEtlQXF6TkU3NmZ2d2RRUXV3Y2Vk?=
- =?utf-8?B?NDh4eGxQRUM5MWpDUTNKUHV6Vm1LTXBTaGJQYlcvNW5iQjhVclZYVlppWlZK?=
- =?utf-8?B?b29TQ0c1RWRmb3FCWnd0ZDE3K2Rxd1JaMTlhaG1kOVoxZUFKck41Q2QwTUN0?=
- =?utf-8?B?M3hUNWMzOHFBUTdvKzA3aEtCZXVKSVlTSTlSaERiL1Q5dHk0Y2J5WmxzT2ox?=
- =?utf-8?B?MEVyNk1RKzlIc1JQaC9hcmhRQ0Qxbm1mZmFCWFU5c21IcnFQYlU4NWNzM1NY?=
- =?utf-8?B?MFFla3ZJeENFSVZOSmNIbk9hcWh5a29lK3NiRlJEN25leDNhVW5WSWNpRlk3?=
- =?utf-8?B?RGVZQ1BQMWtpSnlhNnhKTGQ3dndYNVN1YUxwbHNMbGdocEdnbFgwY3VITkVn?=
- =?utf-8?B?Tmc0ZnBaaVhHeiswbSt0aWV3Z1dlZjdrZEt0R0xkaDlwQ1BJVkxNWDJNMFVl?=
- =?utf-8?B?RzgwTlFXcjZiaFBZdFVpQnIxS0FkTWhaaUNMSHBUTFNXKzgwdFFrcEl6emtw?=
- =?utf-8?B?UzJ2MHJwZk4rMi9Sc1FzSnR3SlZkenNhck4rR0llN1NoWXBxdzBJOC80cUZO?=
- =?utf-8?B?Q3dWa1I0ZWF1aUpXT3diWCsrc0hYQ0FvM1NveVExZ0lwZHl0c2J1dmw2L3h0?=
- =?utf-8?B?TVhuNUN0VUI2SHc0UHlPSEo5WVBKUnR0RVdQSWxJbUg4clozdTd5MGtaZXVm?=
- =?utf-8?B?U0c2TXhnUVJrUjRTTkVCZm04U1gwdjE3a2lIMzRmSTI1cFhJRENtOTY2dVM2?=
- =?utf-8?B?QlhyRG1kRUhBclZQdnZ6YWtzTmVXYmRrT3MxNmlBeGwzZXkzNG80RGFtcVNR?=
- =?utf-8?B?TGJWdlhGUjM5WDUwZi84RnlyNnJmRWFya1laOXIyQXA0K1FxMWlWM3ZJYk95?=
- =?utf-8?B?bmZFbFdaTFdiVEVJRFltLzNvNXNQclBVdDR4L0tFR296TXkrSzgvVTYvMWxw?=
- =?utf-8?B?MUsxSkZQWVVGdDR0Uk9WVUJmTmFtbW5JV1BQbC9CUlhyU01oTUpJSkhrVlRx?=
- =?utf-8?B?YVVPblBTOC9raWlCL0M1cFFzOFBLWnlxR0JVWVcyL3BDNTFOYXV5c0Zrd0RH?=
- =?utf-8?B?VGJYTTRESmdhNDIwU3R1S2ZOSUpOdjMvdkMrRjNaY1RBNGRCT2FZcTJnSEtm?=
- =?utf-8?B?WUJtWDFZSXdDeE9uQ04yanJJd1BGUlRCWm5hRkFiVitXUWg3b2FZUFpQV3dp?=
- =?utf-8?B?NDFhczE4ZjBXcEFSZGYzNDZNQ3JGcTRMWjZsS2d4QWdmYnVnT2t6YkhZYzJa?=
- =?utf-8?B?bUIvU3E0VWZIdVVkWEVFaXQ5aXR0MWl2WkdONmxsWFhtR2xJWExPb1JPVVZB?=
- =?utf-8?B?UDl3TGl0bC9QdjJPTE9UOS8yUytEZW5sT25rVS9NaUo3QVhJTm94S0swUUZr?=
- =?utf-8?B?V21aT05vS2JFMlJXQ0lzV1E1ZTBWWE02ZFB6TWhRTTY2YXBFVldkY3JzYlM1?=
- =?utf-8?B?UXdDUHp3Ym5TTUpuL3QwNEhzVlNxb2N5NEdoaFlsU2wvTFRDNTBxbHNTVGpa?=
- =?utf-8?Q?F1qfxXTeJ0tEptJ1Np?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6a175c93-22fb-484b-c1cf-08df563aa3d3
-X-MS-Exchange-CrossTenant-AuthSource: DM4PR12MB5867.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 21:23:17.2516 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 1BbfeKfWChlC8Oj0LckhTiaEO4/92CL9r6d+NKlBlf+cMfIrpZEEZ/OwIzPGxB0lC76W0E9zUWNioS2CbL6cpw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR12MB6192
+Date: Wed, 09 Dec 2026 21:25:45 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -131,69 +48,489 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Thank you for your contribution! Sashiko AI review found 16 potential
+issues to consider:
+- [High] drm/amdgpu: NVE idle worker races with GPU reset without
+  reset_domain->sem
+- [Medium] drm/amdgpu: unvalidated FW log offsets in
+  amdgpu_debugfs_nve_fwlog_read()
+- [Medium] drm/amdgpu: firmware leak on validation error in
+  amdgpu_nve_early_init()
+- [Medium] drm/amdgpu: missing fw->size check in amdgpu_nve_early_init()
+- [Medium] drm/amdgpu: unguarded VRAM copy_buf and IOMEM access in NVE
+  fwlog
+- [Medium] drm/amdgpu: race between amdgpu_nve_resume() and NVE fwlog
+  debugfs read
+- [Medium] drm/amdgpu: NVE pg->slices desyncs from SMU on partial split
+  power-off failure
+- [Medium] drm/amdgpu: double jiffies read in amdgpu_nve_idle_release()
+  can skip re-arming
+- [Medium] drm/amdgpu: leak adev->nve.fw on init failures before NVE
+  sw_fini
+- [Medium] drm/amdgpu: missing read barrier in amdgpu_nve_queue_busy()
+  on weak arches
+- [Medium] drm/amdgpu: race between amdgpu_nve_resume() and debugfs
+  fwlog reads
+- [Medium] drm/amdgpu: order-6 kzalloc in amdgpu_xcp_mgr_init() from
+  AMDGPU_HW_IP_NUM
+- [Medium] drm/amdgpu: missing runtime PM ref in
+  amdgpu_debugfs_nve_fwlog_read()
+- [Medium] drm/amdgpu: missing NVE entries in fdinfo and devcoredump IP
+  name tables
+- [Low] drm/amdgpu: spurious EOF in amdgpu_debugfs_nve_fwlog_read() on
+  small reads
+- [Low] drm/amdgpu: 32-bit jiffies wraparound in
+  amdgpu_nve_idle_release()
+--
 
+commit b9fe0b1d7bbef247bd8c414d8f800b9660066858
+Author: Ruijing Dong <ruijing.dong@amd.com>
 
-On 12/9/26 12:52, Alex Deucher wrote:
-> On Wed, Dec 9, 2026 at 10:26 AM Krzysztof Wilczyński
-> <kwilczynski@kernel.org> wrote:
->>
->> Hello,
->>
->>>>> Scripting software currently has no direct way to tell whether an amdgpu
->>>>> device is an APU or a dGPU, and has to infer it from heuristics such as
->>>>> the presence of other sysfs files or PCI IDs.  Lower level software
->>>>> could use an IOCTL.
->>>>>
->>>>> Add a read-only apu file that reports 1 for an APU and 0 for a discrete
->>>>> GPU, and document it in the amdgpu driver-misc documentation.
->>>>
->>>> An indirect way is - for a discrete board, we keep a board_info
->>>> attribute. That will be missing for APU
->>>>
->>>> https://github.com/torvalds/linux/blob/master/drivers/gpu/drm/amd/
->>>> amdgpu/amdgpu_device.c#L386
->>>>
->>>
->>> Yeah; there's a variety of indirect ways.  Another is to look for 'rom' file
->>> missing or not.
->>
->> To add a bit of colour here...
->>
->> The idea here was to have something simple, easy to use and always present,
->> such that we wouldn't have to handle odd adjacent attributes, any sort of
->> path presence or absence checks, error codes (e.g., do I get -EINVAL or
->> -ENOTSUPP when I access this attribute?; both are pain to deal with from
->> shell scripts), etc., or as an alternative having to write more/dedicated
->> code to query ioctls (which would require some environments to at least
->> have large Python or Perl distribution installed just to query a single
->> data point, albeit not really a kernel problem, I know).
->>
->> Hence, the "apu" on AMD platforms, and perhaps "dgfx" on Intel for i915 and
->> xe, just to keep things aligned with vendor-preferred nomenclature.
->>
->>> I think if we don't do this patch we should at least document the way that
->>> everyone should use.
->>
->> If not other way, yes. :)
-> 
-> Can we add something to drm/accel in general rather than having each
-> driver roll their own?  I think a dGPU check makes more sense because
-> I think there are probably more integrated GPUs out there than
-> discrete.
-> 
-> Alex
+drm/amdgpu: add NVE common layer and firmware loading
 
-Thanks for the suggestion.
+This commit adds the common NVE infrastructure, single-bundle firmware
+loading, ring and power-gating helpers, interrupt dispatch, and firmware
+log debugfs support, along with the NVE ucode IDs, ring types, and UAPI
+HW IP definitions.
 
-As it's more generic, I changed the names of sysfs files and what's read 
-and applied it to all drivers.
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_nve.c b/drivers/gpu/drm/am=
+d/amdgpu/amdgpu_nve.c
+> new file mode 100644
+> index 0000000000000..f742266287075
+> --- /dev/null
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_nve.c
 
-https://lore.kernel.org/dri-devel/20261209-amd-staging-drm-next-v2-0-8d301401c16b@amd.com/
+[ ... ]
+
+> +	r =3D amdgpu_ucode_request(adev, &adev->nve.fw,
+> +				 AMDGPU_UCODE_REQUIRED,
+> +				 "amdgpu/%s.bin", ucode_prefix);
+> +	if (r) {
+> +		dev_err(adev->dev, "Failed to load NVE firmware %s\n",
+> +			ucode_prefix);
+> +		return r;
+> +	}
+
+[Severity: Medium]
+Does this error path leak adev->nve.fw when firmware validation fails?
+
+amdgpu_ucode_request() intentionally leaves *fw allocated if
+amdgpu_ucode_validate() returns -EINVAL, expecting every caller to pair
+it with amdgpu_ucode_release().  Because an early_init failure leaves
+status.sw false, amdgpu_device_ip_fini() never calls amdgpu_nve_sw_fini()
+to release adev->nve.fw.
+
+> +	fw_hdr =3D (const struct common_firmware_header *) adev->nve.fw->data;
+> +	version_major =3D le16_to_cpu(fw_hdr->header_version_major);
+> +
+> +	switch (version_major) {
+> +	case 1:
+> +		nve_hdr =3D (const struct nve_firmware_header_v1_0 *) adev->nve.fw->da=
+ta;
+> +
+> +		NVE_LOAD_SS_INFO(&adev->nve, nve_hdr, sss, NVE_SUB_SYSTEM__SSS);
+> +		NVE_LOAD_SS_INFO(&adev->nve, nve_hdr, dss, NVE_SUB_SYSTEM__DSS);
+> +		NVE_LOAD_SS_INFO(&adev->nve, nve_hdr, ess, NVE_SUB_SYSTEM__ESS);
+> +		NVE_LOAD_SS_INFO(&adev->nve, nve_hdr, vpp, NVE_SUB_SYSTEM__VPP);
+
+[Severity: Medium]
+Can this read past the end of adev->nve.fw->data on a truncated firmware
+image?
+
+amdgpu_ucode_validate() only checks fw->size =3D=3D le32_to_cpu(hdr->size_b=
+ytes)
+and does not enforce a minimum size covering the 84-byte
+struct nve_firmware_header_v1_0.  Should case 1 verify
+adev->nve.fw->size >=3D sizeof(*nve_hdr) before dereferencing nve_hdr?
+
+[ ... ]
+
+> +int amdgpu_nve_pg_power_switch_off(struct amdgpu_nve_inst *vinst, uint32=
+_t slices)
+> +{
+> +	struct amdgpu_device *adev =3D vinst->adev;
+> +	struct amdgpu_nve_pg *pg =3D &adev->nve.pg;
+> +	uint32_t release;
+> +	int r =3D 0;
+> +
+> +	guard(mutex)(&pg->lock);
+> +
+> +	release =3D slices & pg->slices;
+> +	if (!release)
+> +		return 0;
+> +
+> +	WRITE_ONCE(pg->slices, pg->slices & ~release);
+> +	r =3D adev->nve.set_power(adev, release, false);
+> +	dev_dbg(adev->dev, "NVE pg: power-off slices 0x%x r=3D%d\n", release, r=
+);
+> +	if (r)
+> +		WRITE_ONCE(pg->slices, pg->slices | release);
+> +
+> +	return r;
+> +}
+
+[Severity: Medium]
+Can restoring all bits of release into pg->slices on error leave pg->slices
+out of sync with the SMU?
+
+In smu_v15_0_5_set_nve_slices(), a power-off covering AMD_NVE_SLICE_BASE
+and ENC/DEC is split into two SMU calls: ENC/DEC are powered off and
+cleared from smu->nve_slices.on first, and AMD_NVE_SLICE_BASE is powered
+off second.  If the second call fails, unconditionally ORing release back
+into pg->slices (here and in amdgpu_nve_pg_release()) marks ENC/DEC as on
+even though hardware powered them off, so subsequent submissions skip
+powering ENC/DEC back on and hang.
+
+> +static bool amdgpu_nve_queue_busy(struct amdgpu_nve_inst *vinst, enum nv=
+e_queue_type q)
+> +{
+> +	return atomic_read(&vinst->submit_cnt[q]) ||
+> +	       amdgpu_fence_count_emitted(&vinst->ring[q]);
+> +}
+
+[Severity: Medium]
+Is a read barrier missing between reading vinst->submit_cnt[q] and reading
+ring->fence_drv.sync_seq inside amdgpu_fence_count_emitted()?
+
+On weakly-ordered architectures, the logical OR does not order those two
+loads:
+
+CPU0 (submission)                 CPU1 (idle work)
+amdgpu_nve_ring_begin_use()
+  atomic_inc(&submit_cnt[q])
+  smp_mb__after_atomic()
+                                  WRITE_ONCE(vinst->gated, true)
+                                  smp_mb()
+                                  speculative load sync_seq (0 emitted)
+amdgpu_fence_emit()
+  sync_seq++
+amdgpu_nve_ring_end_use()
+  atomic_dec_and_test(&submit_cnt[q]) -> 0
+                                  atomic_read(&submit_cnt[q]) -> 0
+                                  returns false <-- gates active job
+
+Using atomic_read_acquire(&vinst->submit_cnt[q]) or placing an smp_rmb()
+before amdgpu_fence_count_emitted() pairs with atomic_dec_and_test() in
+amdgpu_nve_ring_end_use().
+
+[ ... ]
+
+> +	for (int q =3D 0; q < NVE_QUEUE_TYPE__MAX; q++) {
+> +		unsigned long until =3D READ_ONCE(vinst->last_used[q]) + AMDGPU_NVE_GA=
+TE_DELAY;
+> +		unsigned long wait;
+> +
+> +		/* A fence that ends does not queue this work: look again later. */
+> +		if (amdgpu_nve_queue_busy(vinst, q))
+> +			wait =3D AMDGPU_NVE_GATE_DELAY;
+> +		else if (time_before(jiffies, until))
+> +			wait =3D until - jiffies;
+> +		else
+> +			continue;
+
+[Severity: Medium]
+Can reading volatile jiffies twice here produce wait =3D=3D 0 and prevent
+idle_work from being re-armed?
+
+If jiffies equals until - 1 at time_before() and ticks to until before
+until - jiffies is evaluated, wait becomes 0, need becomes non-zero, and
+delay is overwritten with 0.  amdgpu_nve_idle_work_handler() then skips
+schedule_delayed_work() while vinst->gated is still false, leaving NVE
+ungated until another job runs.  Snapshotting unsigned long now =3D jiffies
+once before the loop avoids this.
+
+> +		need |=3D nve_queue_to_slices(q);
+> +		if (!delay || wait < delay)
+> +			delay =3D wait;
+> +	}
+
+[Severity: Low]
+Can vinst->last_used[q] wrap around after 24.85 days on 32-bit kernels and
+block NVE power-gating?
+
+amdgpu_nve_idle_release() checks time_before(jiffies, until) for every
+queue, including idle or inactive queues whose last_used[q] is never
+updated or retired.  After 2^31 jiffies on 32-bit kernels, time_before()
+turns true for those stale timestamps, keeping slices powered on and
+scheduling idle_work weeks into the future.  Using 64-bit timestamps via
+get_jiffies_64() or retiring expired queues avoids the wraparound.
+
+[ ... ]
+
+> +static void amdgpu_nve_idle_work_handler(struct work_struct *work)
+> +{
+> +	struct amdgpu_nve_inst *vinst =3D
+> +		container_of(work, struct amdgpu_nve_inst, idle_work.work);
+> +	unsigned long delay;
+> +
+> +	scoped_guard(mutex, &vinst->reset_mutex)
+> +		delay =3D amdgpu_nve_idle_release(vinst);
+> +
+> +	if (delay)
+> +		schedule_delayed_work(&vinst->idle_work, delay);
+> +}
+> +
+> +/* Do not call with reset_mutex held. */
+> +void amdgpu_nve_cancel_idle_work(struct amdgpu_nve_inst *vinst)
+> +{
+> +	cancel_delayed_work_sync(&vinst->idle_work);
+> +}
+
+[Severity: High]
+Can amdgpu_nve_idle_work_handler() race with full GPU recovery because it
+does not acquire adev->reset_domain->sem?
+
+CPU0 (GPU recovery)               CPU1 (kworker)
+amdgpu_device_lock_reset_domain()
+  down_write(&reset_domain->sem)
+  ...                             amdgpu_nve_idle_work_handler()
+  IP suspend / ASIC reset           mutex_lock(&vinst->reset_mutex)
+                                    amdgpu_nve_idle_release()
+                                      set_pg_state(GATE) / set_power()
+                                      <-- concurrent MMIO/SMU access
+
+Additionally, amdgpu_nve_cancel_idle_work() calls cancel_delayed_work_sync()
+unconditionally without checking amdgpu_in_reset(vinst->adev), which will
+ABBA deadlock with GPU recovery once the worker takes reset_domain->sem.
+This is the same pattern fixed for VCN and JPEG in commit b31014971d84
+("drm/amdgpu: stop GPU recovery wait for the JPEG/VCN idle work").
+
+[ ... ]
+
+> +int amdgpu_nve_resume(struct amdgpu_device *adev, int i)
+> +{
+> +	struct amdgpu_nve_inst *inst =3D &adev->nve.inst[i];
+> +	int idx;
+> +
+> +	if (!drm_dev_enter(adev_to_drm(adev), &idx)) {
+> +		dev_warn(adev->dev, "NVE: device not accessible during resume\n");
+> +		return 0;
+> +	}
+> +
+> +	if (inst->context.vcpu_bo)
+> +		memset_io(inst->context.cpu_addr, 0,
+> +			  amdgpu_bo_size(inst->context.vcpu_bo));
+> +
+> +	drm_dev_exit(idx);
+> +
+> +	return 0;
+> +}
+
+[Severity: Medium]
+Does zeroing inst->context.cpu_addr here race with concurrent debugfs
+reads in amdgpu_debugfs_nve_fwlog_read()?
+
+CPU0 (power-on / resume)          CPU1 (debugfs read)
+                                  amdgpu_debugfs_nve_fwlog_read()
+                                    mutex_lock(&sub->read_lock)
+amdgpu_nve_resume()
+  memset_io(context.cpu_addr, 0)    memcpy(sub->copy_buf, msg_buf, n)
+  <-- zeroes ctl, msg_buf, copy_buf copy_to_user(buf, sub->copy_buf, ...)
+                                    sub->rptr =3D read_idx
+
+Because amdgpu_nve_resume() runs under vinst->reset_mutex without holding
+sub->read_lock, a concurrent fwlog read can observe zeroed headers or
+copy torn/zeroed data to userspace and leave sub->rptr desynchronized.
+
+[ ... ]
+
+> +		for (int i =3D 0; i < NVE_SUB_SYSTEM__MAX; ++i) {
+> +			if (!((1 << i) & amdgpu_nvefw_log))
+> +				continue;
+> +			offsets->subsys_log[i].copy_buf_off =3D total_size;
+> +			total_size +=3D (unsigned long)log_depth * log_entry_size;
+> +		}
+> +	}
+> +#endif
+> +	return total_size;
+> +}
+> +
+> +static void amdgpu_nve_update_addr(struct amdgpu_nve_inst *nve_inst,
+> +			    struct amdgpu_nve_cmd_ring *cmd_ring_ctrl,
+> +			    struct amdgpu_nve_offsets *offsets)
+> +{
+> +	u64 base_gpu =3D nve_inst->context.gpu_addr;
+> +	void *base_cpu =3D (void *)nve_inst->context.cpu_addr;
+> +
+> +	/* cmd ring buffer */
+> +	cmd_ring_ctrl->buf_gpu_addr =3D base_gpu + offsets->cmd_ring_buf_off;
+> +	cmd_ring_ctrl->buf_cpu_addr =3D base_cpu + offsets->cmd_ring_buf_off;
+> +
+> +	/* cmd fence buffer */
+> +	cmd_ring_ctrl->fence_gpu_addr =3D base_gpu + offsets->cmd_fence_buf_off;
+> +	cmd_ring_ctrl->fence_cpu_addr =3D base_cpu + offsets->cmd_fence_buf_off;
+> +	WRITE_ONCE(*(u64 *)cmd_ring_ctrl->fence_cpu_addr, 0);
+
+[Severity: Medium]
+Should sub->copy_buf live in host RAM instead of the VRAM-backed context
+BO, and should I/O memory accesses to context.cpu_addr use IO helpers
+inside drm_dev_enter()?
+
+Placing the CPU-only staging buffer copy_buf in context.vcpu_bo wastes up
+to 256 KiB of pinned VRAM and forces amdgpu_debugfs_nve_fwlog_read() to
+run plain memcpy() and copy_to_user() directly on VRAM I/O memory without
+drm_dev_enter()/drm_dev_exit(), which can fault on strict-IOMEM
+architectures like arm64 and adds redundant PCIe BAR traffic.  In
+addition, WRITE_ONCE(*(u64 *)cmd_ring_ctrl->fence_cpu_addr, 0) in
+amdgpu_nve_update_addr() writes to VRAM right after drm_dev_exit() in
+amdgpu_nve_sw_init().
+
+[ ... ]
+
+> +err_free_bo:
+> +	amdgpu_bo_free_kernel(&adev->nve.inst[i].post_load_mem.vcpu_bo,
+> +			      &adev->nve.inst[i].post_load_mem.gpu_addr,
+> +			      &adev->nve.inst[i].post_load_mem.cpu_addr);
+> +	amdgpu_bo_free_kernel(&adev->nve.inst[i].context.vcpu_bo,
+> +			      &adev->nve.inst[i].context.gpu_addr,
+> +			      &adev->nve.inst[i].context.cpu_addr);
+> +err_destroy_mutex:
+> +#if defined(CONFIG_DEBUG_FS)
+> +	for (int j =3D 0; j < NVE_SUB_SYSTEM__MAX; ++j) {
+> +		if ((1 << j) & amdgpu_nvefw_log)
+> +			mutex_destroy(&adev->nve.inst[i].fw_log.subsys[j].read_lock);
+> +	}
+> +#endif
+> +	return r;
+> +}
+
+[Severity: Medium]
+Does adev->nve.fw leak if amdgpu_nve_sw_init() or another IP block's
+early_init/sw_init fails before NVE sw_init completes?
+
+adev->nve.fw is requested in amdgpu_nve_early_init() and only released in
+amdgpu_nve_sw_fini().  Since amdgpu_device_ip_fini() skips sw_fini
+whenever status.sw is false, any probe failure before NVE sw_init succeeds
+permanently leaks the firmware allocation.
+
+[ ... ]
+
+> +	/* Page is shared with FW; snapshot and validate before use. */
+> +	depth      =3D READ_ONCE(ctl->depth);
+> +	entry_size =3D READ_ONCE(ctl->entry_size);
+> +	count_off  =3D READ_ONCE(ctl->count_buf_off_from_log_ctrl);
+> +	data_off   =3D READ_ONCE(ctl->data_buf_off_from_log_ctrl);
+
+[Severity: Medium]
+Is amdgpu_debugfs_nve_fwlog_read() missing a runtime PM reference
+(pm_runtime_get_sync() / pm_runtime_put_autosuspend()) before accessing
+VRAM-backed context.vcpu_bo?
+
+On a runtime-suspended dGPU in D3cold or BACO/BAMACO, reading ctl, counts,
+msg_buf, and copy_buf issues PCIe BAR transactions to a powered-down
+device, returning 0xffffffff (-EIO) and risking PCIe AER/Unsupported
+Request errors.
+
+[ ... ]
+
+> +	counts  =3D (uint16_t *)((char *)ctl + count_off);
+> +	msg_buf =3D (char *)ctl + data_off;
+
+[Severity: Medium]
+Can unvalidated count_off and data_off from firmware-shared memory cause
+an out-of-bounds read of up to 4 GiB past ctl?
+
+Although depth, entry_size, read_idx, and write_idx are checked, count_off
+and data_off are added directly to ctl without verifying they stay within
+the subsystem log buffer (or match inst->offsets.subsys_log[]) and that
+count_off is 2-byte aligned, which can fault or copy adjacent kernel/VRAM
+memory to userspace.
+
+> +	guard(mutex)(&sub->read_lock);
+
+[Severity: Medium]
+Are ctl->depth, ctl->entry_size, count_off, and data_off snapshotted
+outside sub->read_lock while amdgpu_nve_resume() and nve_v0_5_init_inst_ctx=
+()
+reset the log buffer and sub->rptr without holding sub->read_lock?
+
+Because the snapshot happens before acquiring sub->read_lock and the
+cold-init path resets sub->rptr =3D 0 without taking sub->read_lock, a
+concurrent runtime power-on can produce torn header reads (e.g. non-zero
+depth with zeroed offsets) and let the reader overwrite the freshly reset
+sub->rptr =3D 0 with a stale non-zero read_idx while ctl->wptr is 0.
+
+[ ... ]
+
+> +	while (read_idx !=3D write_idx) {
+> +		unsigned int n =3D READ_ONCE(counts[read_idx]);
+> +
+> +		if (n > entry_size)
+> +			n =3D entry_size;
+> +		if (total + n > size || total + n > max_total)
+> +			break;
+> +		memcpy((char *)sub->copy_buf + total,
+> +		       msg_buf + (size_t)entry_size * read_idx, n);
+> +		total +=3D n;
+> +		read_idx =3D (read_idx + 1) & (depth - 1);
+> +	}
+> +
+> +	if (total && copy_to_user(buf, sub->copy_buf, total))
+> +		return -EFAULT;
+> +
+> +	sub->rptr =3D read_idx;
+> +	*pos +=3D total;
+> +	return total;
+
+[Severity: Low]
+Can a userspace read() with a buffer smaller than the next pending log
+entry return 0 (EOF) while unread entries remain?
+
+If counts[read_idx] exceeds size on the first iteration, the loop breaks
+with total =3D=3D 0 and returns 0 instead of an error (such as -EINVAL or
+-EMSGSIZE), leaving the unread entry stuck at sub->rptr.
+
+> diff --git a/include/uapi/drm/amdgpu_drm.h b/include/uapi/drm/amdgpu_drm.h
+> index 894fca0a79cc9..002d85db0258a 100644
+> --- a/include/uapi/drm/amdgpu_drm.h
+> +++ b/include/uapi/drm/amdgpu_drm.h
+> @@ -959,7 +959,15 @@ struct drm_amdgpu_gem_va {
+>  #define AMDGPU_HW_IP_VCN_ENC      7
+>  #define AMDGPU_HW_IP_VCN_JPEG     8
+>  #define AMDGPU_HW_IP_VPE          9
+> -#define AMDGPU_HW_IP_NUM          10
+> +#define AMDGPU_HW_IP_NVE          10
+> +#define AMDGPU_HW_IP_NVE_DEC      AMDGPU_HW_IP_NVE
+> +#define AMDGPU_HW_IP_NVE_JPEG     11
+> +#define AMDGPU_HW_IP_NVE_ENC      12
+> +#define AMDGPU_HW_IP_NVE_VPP      13
+> +#define AMDGPU_HW_IP_NVE_AES_0    14
+> +#define AMDGPU_HW_IP_NVE_AES_1    15
+> +#define AMDGPU_HW_IP_NVE_VPP_ML   16
+
+[Severity: Medium]
+Are amdgpu_ip_name[] in amdgpu_fdinfo.c and hw_ip_names[] in
+amdgpu_dev_coredump.c missing entries for the new AMDGPU_HW_IP_NVE_* and
+NVE_HWIP values?
+
+Those slots remain NULL through the rest of the series, so
+amdgpu_show_fdinfo() will print malformed "drm-engine-(null):" lines once
+NVE contexts submit work, and amdgpu_devcoredump_format() will print
+"HWIP: (null)" once NVE is discovered.
+
+> +#define AMDGPU_HW_IP_NUM          17
+
+[Severity: Medium]
+Does bumping AMDGPU_HW_IP_NUM from 10 to 17 push struct amdgpu_xcp_mgr
+past 200 KiB in amdgpu_xcp_mgr_init()'s physically contiguous kzalloc?
+
+Because struct amdgpu_xcp_mgr embeds gpu_sched[AMDGPU_HW_IP_NUM][3]
+MAX_XCP (8) times, sizeof(struct amdgpu_xcp_mgr) grows from ~127 KiB
+(order-5) to ~214 KiB (order-6), increasing compaction stalls and -ENOMEM
+probe failures on fragmented hosts unless switched to kvzalloc.  It also
+grows struct amdgpu_ctx from kmalloc-512 to kmalloc-1k across all AMD
+GPUs and increases amdgpu_ctx_fini()'s unconditional atomic64_add() loop
+from 40 to 68 iterations.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209210007.5640=
+33-1-ruijing.dong@amd.com?part=3D4
