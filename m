@@ -2,31 +2,31 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 650A9606A31D
-	for <amd-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 17:13:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31376606A32D
+	for <amd-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 17:13:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=gBRnguaR
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=fTsTyKnc
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0D8C21124EC;
+	by gabe.freedesktop.org (Postfix) with ESMTP id CB7E71124D3;
 	Wed,  9 Dec 2026 17:13:49 +0000 (UTC)
 Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 328981124EA
- for <amd-gfx@lists.freedesktop.org>; Wed,  9 Dec 2026 17:13:42 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5E3931124ED
+ for <amd-gfx@lists.freedesktop.org>; Wed,  9 Dec 2026 17:13:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com; 
  s=20170329;
  h=Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:
  Date:Subject:Cc:To:From:From:Reply-To;
- bh=McW+05WZN210adR7thlwQGxqEXSvFevprTILv/Gvw9w=; t=1796836422; x=2112196422; 
- b=gBRnguaRDO1iFOZIDFc+8/8CN4FB5YzAZz6g4cfW3Th9/ptdi4RHcWx3JRJIlz4SHQZexSgLAUU
- mJyDY2tujxxEyg4ASqlRA853Z7oXjZrXhl2/DPWy6vr9/WLlz+dCR0MGAERtslw1ozd8ethQQuOvZ
- s2qDi8igdCJGqr2Te6Cx3LvQ73qvrf7/Cdqi71MKloFXTDDoHrB3auxAOj8Eqhbou2r8yhN9JnZmq
- fUMuE9y3mj2yBdpmnoakx4nXgW1QqT63TLnYxF1BcsQEEKAE6gi06ek+1Hu8Q4IDk+cff5hRKjTeW
- BVvYivliZMDYca5yHEsQF6a+5SKSPv4Nlu+w==;
+ bh=9Jr6R/F7Gucwp5WSqPam873hon6WGqOI5yQY3RTEQg0=; t=1796836423; x=2112196423; 
+ b=fTsTyKncGKprwwfDNRA+YPqnp1ZOwIDu0P+6TJnGJ/BMYBpRYLS1d5/eUW+oH0x06AWvlhe+XgD
+ MW7owdVvDGTixvwhATHCEHg6uC/NeNGqUub2c8z6i0+B/Kyr1HDkqN4SGfsz9hv3htfy6KJt/SlAW
+ wVttD9uUGGx0Uq8S+VHdVjW3ytmPVVL0+R0OeEWQUeOQ7LX/987xXvYLKT+uq7w647hGlUEyd/tHp
+ NG+HflfId2jYoBSajW6dDrS+9iq6Q2cQ27F+mCik3sZSsfJn83cNNhADnTK8rplXXlBRVpjUslRcI
+ xBb5Vl9WCOhBBjkLUkXwTdy5ggBz2RbULpkw==;
 Received: from [81.79.79.1] (helo=localhost)
  by fanzine2.igalia.com with esmtpsa 
  (Cipher TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
  (envelope-from <tvrtko.ursulin@igalia.com>)
- id 1xbLEa-000000041sX-2baf; Wed, 09 Dec 2026 18:13:40 +0100
+ id 1xbLEb-000000041sj-3ZeZ; Wed, 09 Dec 2026 18:13:41 +0100
 From: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
 To: amd-gfx@lists.freedesktop.org
 Cc: kernel-dev@igalia.com, David Francis <David.Francis@amd.com>,
@@ -35,10 +35,10 @@ Cc: kernel-dev@igalia.com, David Francis <David.Francis@amd.com>,
  Felix Kuehling <Felix.Kuehling@amd.com>,
  =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
  Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-Subject: [PATCH v6 1/7] drm/amdgpu: Check correct field in
- amdgpu_ttm_tt_is_userptr()
-Date: Wed,  9 Dec 2026 17:13:31 +0000
-Message-ID: <20261209171337.57970-2-tvrtko.ursulin@igalia.com>
+Subject: [PATCH v6 3/7] drm/amdgpu: Extend amdgpu_ttm_tt_get_userptr() to
+ return flags
+Date: Wed,  9 Dec 2026 17:13:33 +0000
+Message-ID: <20261209171337.57970-4-tvrtko.ursulin@igalia.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261209171337.57970-1-tvrtko.ursulin@igalia.com>
 References: <20261209171337.57970-1-tvrtko.ursulin@igalia.com>
@@ -63,29 +63,79 @@ X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Presence of a task is a better indicator whether something is a userptr
-than the address of an userspace VMA.
+Extend amdgpu_ttm_tt_get_userptr() to also return userptr creation flags
+so those can be queried from a subsequent patch.
 
 Signed-off-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
 Suggested-by: Christian König <christian.koenig@amd.com>
 Reviewed-by: Christian König <christian.koenig@amd.com>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c  | 6 ++++--
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.h  | 2 +-
+ drivers/gpu/drm/amd/amdkfd/kfd_chardev.c | 4 +++-
+ 3 files changed, 8 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
-index aafc120cf4f0..4061e9c4688c 100644
+index 5093317961d1..89ac07d455d9 100644
 --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
 +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
-@@ -1418,7 +1418,7 @@ bool amdgpu_ttm_tt_is_userptr(struct ttm_tt *ttm)
+@@ -1315,10 +1315,11 @@ static void amdgpu_ttm_tt_unpopulate(struct ttm_device *bdev,
+  * task
+  *
+  * @tbo: The ttm_buffer_object that contains the userptr
+- * @user_addr:  The returned value
++ * @user_addr: Returned userptr address
++ * @user_flags: Returned userptr flags
+  */
+ int amdgpu_ttm_tt_get_userptr(const struct ttm_buffer_object *tbo,
+-			      uint64_t *user_addr)
++			      uint64_t *user_addr, uint32_t *user_flags)
  {
- 	struct amdgpu_ttm_tt *gtt = ttm_to_amdgpu_ttm_tt(ttm);
+ 	struct amdgpu_ttm_tt *gtt;
  
--	if (gtt == NULL || !gtt->userptr)
-+	if (gtt == NULL || !gtt->usertask)
- 		return false;
+@@ -1327,6 +1328,7 @@ int amdgpu_ttm_tt_get_userptr(const struct ttm_buffer_object *tbo,
  
- 	return true;
+ 	gtt = (void *)tbo->ttm;
+ 	*user_addr = gtt->userptr;
++	*user_flags = gtt->userflags;
+ 	return 0;
+ }
+ 
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.h
+index 19b2389a65f4..66358e1fdeaf 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.h
+@@ -254,7 +254,7 @@ static inline u64 amdgpu_gtt_node_to_byte_offset(const struct drm_mm_node *gtt_n
+ 
+ void amdgpu_ttm_tt_set_user_pages(struct ttm_tt *ttm, struct amdgpu_hmm_range *range);
+ int amdgpu_ttm_tt_get_userptr(const struct ttm_buffer_object *tbo,
+-			      uint64_t *user_addr);
++			      uint64_t *user_addr, uint32_t *user_flags);
+ int amdgpu_ttm_tt_set_userptr(struct ttm_buffer_object *bo,
+ 			      uint64_t addr, uint32_t flags);
+ bool amdgpu_ttm_tt_has_userptr(struct ttm_tt *ttm);
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c b/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
+index 0548834cebab..6adbd6c5c19c 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
+@@ -2126,6 +2126,7 @@ static int criu_checkpoint_bos(struct kfd_process *p,
+ 			struct kfd_criu_bo_bucket *bo_bucket;
+ 			struct kfd_criu_bo_priv_data *bo_priv;
+ 			int i, dev_idx = 0;
++			u32 user_flags;
+ 
+ 			kgd_mem = (struct kgd_mem *)mem;
+ 			dumper_bo = kgd_mem->bo;
+@@ -2148,7 +2149,8 @@ static int criu_checkpoint_bos(struct kfd_process *p,
+ 
+ 			if (bo_bucket->alloc_flags & KFD_IOC_ALLOC_MEM_FLAGS_USERPTR) {
+ 				ret = amdgpu_ttm_tt_get_userptr(&dumper_bo->tbo,
+-								&bo_priv->user_addr);
++								&bo_priv->user_addr,
++								&user_flags);
+ 				if (ret) {
+ 					pr_err("Failed to obtain user address for user-pointer bo\n");
+ 					goto exit;
 -- 
 2.56.0
 
