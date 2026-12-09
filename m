@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 226C8606A31A
-	for <amd-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 19:38:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0EBE606A31D
+	for <amd-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 19:39:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ldHYWQpM
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bC846sZy
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B3F7A10EC7B;
-	Wed,  9 Dec 2026 19:38:42 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 42C0F10EC7E;
+	Wed,  9 Dec 2026 19:39:19 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2CFE710EC7E
- for <amd-gfx@lists.freedesktop.org>; Wed,  9 Dec 2026 19:38:37 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1276010EC7E
+ for <amd-gfx@lists.freedesktop.org>; Wed,  9 Dec 2026 19:39:13 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 16A1B40AB1;
- Wed,  9 Dec 2026 19:38:37 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCACE1F00A04;
- Wed,  9 Dec 2026 19:38:36 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id C2B2F43BB7;
+ Wed,  9 Dec 2026 19:39:12 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 928641F0092B;
+ Wed,  9 Dec 2026 19:39:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796845117;
- bh=JLDVMt7Jp+cruzBEMJWrpnrRr3PV3UcdrYttxSgVrXI=;
+ s=k20260515; t=1796845152;
+ bh=iQcOS67Hz8Ix6JyVg8PCFIFk+R3JjsMWZdHNTofsTb8=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=ldHYWQpMKR+MZuK/Jib9M8ldZl4xcgTTanVLP9IYe3WDMHOadxyS+7cwcf5U9xKYp
- Bt7MqVgTX+rjln10e+N3y2j8ZT14bS72RrtVVOxTGSpCDZuNVX/AlxQ+jhQhweA8KA
- iMcmsZy2ig4PKy+AkE3lBJMA1Yu+5cwtvg94NpQbPjgbEoJCbtj6umZfd/woV9/m8P
- CWNs9SiLcDeLf/TsZk3ANqI8SgRrXdqj8oSWYWR0XckH08jGhYUeXMH9t8L/s7EmwE
- 6lmqYtCKrDWKbCwaUBbfCWEcA2E+x+DReql9yuVUoHGZaKvOZm8sQpTd/APMZ8Vk0Q
- Qr+dJA0yWGiQA==
-Message-ID: <sashiko-outbox-259516@kernel.org>
+ b=bC846sZyi3D/AnT3XobSDGgTw+3Zpo60hQsgsboeGQ3fBdl5L8mEeCqE+dGt8lzue
+ nuSvT9eWZ84hVbTe9neCC3ITbWKuqXU1RIp+dGWWZptd0R3q1OsvkEc9FR2XPviVzB
+ W9AK2Ae1dHOxRlMNyW1nPY9OqIHipcJQutZhc8/0SXE7PtbU32C7tymqdM8z1aUCXE
+ +fu4kBKpbBo/y+0i1BuUfHPiyBH2k7IacG+KuRtdxfd2cSWbxkywr0VMu2ivhWMh+V
+ 6QjLenFztaCaD+yoUOwxKzdhe8fy8oursAKqAEfh8hoy0LQ7qnjeyoT1cQlkBOIKDu
+ NN9TN6wRJ6TsQ==
+Message-ID: <sashiko-outbox-259517@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 31/52] drm/amd/display: Keep the freesync mode vtotal
- difference signed
+Subject: Re: [PATCH 41/52] drm/amd/display: Use simple_read_from_buffer() in
+ debugfs read handlers
 To: ivan.lipski@amd.com, amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261209190716.1867917-32-ivan.lipski@amd.com>
+In-Reply-To: <20261209190716.1867917-42-ivan.lipski@amd.com>
 References: <20261209190716.1867917-1-ivan.lipski@amd.com>
- <20261209190716.1867917-32-ivan.lipski@amd.com>
+ <20261209190716.1867917-42-ivan.lipski@amd.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 19:38:36 +0000
+Date: Wed, 09 Dec 2026 19:39:12 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,42 +60,41 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] drm/amd/display: missing Fixes trailer for add_fs_modes() bug
-  fix
+- [Low] drm/amd/display: missing Fixes trailers for put_user() read loop
+  bug
 --
 
-commit 8e18cec3372beae43218f751e2350a774cd557c5
+commit e3ebbcf8604345c9bb57d51aa559e7246e669fcf
 Author: Tom Chung <chiahsuan.chung@amd.com>
 
-> drm/amd/display: Keep the freesync mode vtotal difference signed
+> drm/amd/display: Use simple_read_from_buffer() in debugfs read handlers
 >
 > [why]
-> add_fs_modes() computes target_vtotal - m->vtotal in u64. target_vtotal
-> can be below vtotal, since drm_mode_vrefresh() rounds and doubles the
-> rate for interlaced modes. When the difference exceeds vsync_start or
-> vsync_end, the illegal-mode checks wrap past their bound and accept the
-> mode. The new timings are also u16, so a target_vtotal above U16_MAX is
-> truncated.
+> Several debugfs read handlers copy rd_buf + result one byte at a time,
+> where result restarts at 0 on every call while *pos advances. A read
+> that resumes at a nonzero offset returns the start of the buffer again.
 >
 > [how]
-> Skip a rate whose target_vtotal does not fit u16, and compute the
-> difference and the checks as int. Every mode generated before with
-> valid timings is unchanged.
+> Replace the put_user() loops with simple_read_from_buffer(), which
+> copies from *pos. The alignment checks and the readable length are
+> unchanged.
 >
-> Found by CodeQL (CERT-C INT30-C).
+> Found by CodeQL (CERT-C INT31-C).
 >
 > Cc: Ray Wu <ray.wu@amd.com>
 > Signed-off-by: Tom Chung <chiahsuan.chung@amd.com>
 > Signed-off-by: Ivan Lipski <ivan.lipski@amd.com>
 
 [Severity: Low]
-This fixes unsigned underflow and u16 truncation bugs in add_fs_modes().
-Should this include a Fixes tag for the commit that re-introduced this
-code?
+This fixes nonzero-offset reads across eleven debugfs handlers.  Should
+this include:
 
-  Fixes: a85ba00538cd ("drm/amdgpu/display: re-enable freesync video patche=
-s")
+  Fixes: f8ac2cf78f27 ("drm/amd/display: Linux set/read lane settings throu=
+gh debugfs")
+  Fixes: c06e09b76639 ("drm/amd/display: Add DSC parameters logging to debu=
+gfs")
+  Fixes: cca912e0a6b4 ("drm/amd/display: Add max bpc debugfs")
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209190716.1867=
-917-1-ivan.lipski@amd.com?part=3D31
+917-1-ivan.lipski@amd.com?part=3D41
