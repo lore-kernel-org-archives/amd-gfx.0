@@ -2,44 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CA51606A31A
-	for <amd-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 19:42:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 439BF606A31A
+	for <amd-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 19:43:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gRIVZONp
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=axTYb03K
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A367510EC62;
-	Wed,  9 Dec 2026 19:42:36 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A757510EC62
- for <amd-gfx@lists.freedesktop.org>; Wed,  9 Dec 2026 19:42:30 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id CEE9F112625;
+	Wed,  9 Dec 2026 19:42:56 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CFBD7112625
+ for <amd-gfx@lists.freedesktop.org>; Wed,  9 Dec 2026 19:42:50 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 2C99B601CA;
- Wed,  9 Dec 2026 19:42:30 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5D571F0092B;
- Wed,  9 Dec 2026 19:42:29 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 9D35A41F2E;
+ Wed,  9 Dec 2026 19:42:50 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6BA701F00936;
+ Wed,  9 Dec 2026 19:42:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796845349;
- bh=biMqnF1sPL2tdRyyXOCA4/hU/dXwcgbPwyW8HxVB5ok=;
+ s=k20260515; t=1796845370;
+ bh=RYTsd2KCgzcKFn9NKW5YMTWikIjZ1toHht3xADiOd/Y=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=gRIVZONpt3dI8zg8qLjnt2H2j9aMqZch14ZOBRVYniAebmA+9sSDqk0uK36hryOUv
- mD0ulHMm9EjMnEpPYvVfSK7XdX+DLCeFB2WRR+RBPjU+I/0iowMGUzLo0rh99ZYX7c
- JyjfLDN5m/FsLnI7xgGBQxtySE/lMx9gjS91k8BK6CevHTCiJegt1if0GqKwLdEOat
- Q6cRGBXoBi6QrZ0PYhvZ57KFPnWJ+HbctOxGzxT6onSiTS2mxvdcUOKscwtDGXpT6D
- EyXAYp8pCKiF9hF2X5xBWRBdTeKKVkxLJAYn1QF5gET34oiie8BgsAcQ3BTiz9huan
- x45AgZ2mzVfcg==
-Message-ID: <sashiko-outbox-259526@kernel.org>
+ b=axTYb03KpP6RGrya2+jVuHugrmW921wsP9y4/P5V4lbFCv7/qpg1WwMbVPj868FGC
+ IqLJYmdu9VUfveemLzRh/mX2G58kIzk67szNAeDyYXEE/Rq69As8B4eTzQiI2YBHAR
+ 7Y1cJDlC7FRwYoMLc/15ZoGXYRYSvNQMP5NyV+k1lz3xDodBlWL9Hg+AqMV+JdCMEr
+ D3ZmtazGUqSN4oN12J6CA8NQLnlW4pK1/DLNYc76AfHbetM80NwiPWydY4vbRfLfV+
+ EGacylQiR9oLfAAWRWHNeWZVqc7Jv7MvpXLTbKIgJCnExNHX1ttWdbQdNa3cPd0N4H
+ bYWEGsEUtDy2A==
+Message-ID: <sashiko-outbox-259528@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 36/52] drm/amd/display: Compute the centring offset in
- signed arithmetic
+Subject: Re: [PATCH 40/52] drm/amd/display: Compute the plane scale in 64 bits
 To: ivan.lipski@amd.com, amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261209190716.1867917-37-ivan.lipski@amd.com>
+In-Reply-To: <20261209190716.1867917-41-ivan.lipski@amd.com>
 References: <20261209190716.1867917-1-ivan.lipski@amd.com>
- <20261209190716.1867917-37-ivan.lipski@amd.com>
+ <20261209190716.1867917-41-ivan.lipski@amd.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 19:42:29 +0000
+Date: Wed, 09 Dec 2026 19:42:50 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,25 +59,24 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] drm/amd/display: missing Fixes trailer for scaling underflow fix
+- [Low] drm/amd/display: missing Fixes trailer for dm_get_plane_scale()
+  overflow fix
 --
 
-commit bd565d8b23fc031d4bda758a9f37bdf240bcca8c
+commit dac51bf4931c62706df01bcc987c4a0a84efdd29
 Author: Tom Chung <chiahsuan.chung@amd.com>
 
-> drm/amd/display: Compute the centring offset in signed arithmetic
+> drm/amd/display: Compute the plane scale in 64 bits
 >
 > [why]
-> amdgpu_dm_update_stream_scaling_settings() centres the destination
-> with (h_addressable - dst.width) / 2. h_addressable is unsigned, so
-> with centre scaling and a mode larger than the native timing the
-> difference wraps and dst.x becomes about 2^31 instead of a negative
-> offset, and adding the underscan border can then overflow int. The same
-> applies to dst.y.
+> dm_get_plane_scale() multiplies the u32 crtc_w and crtc_h by 1000 in
+> u32. User space can set them up to INT_MAX, so the product wraps and
+> the cursor mode is chosen from a wrong scale.
 >
 > [how]
-> Do the subtraction in int, so a mode larger than the timing is cropped
-> evenly on both sides as centring intends.
+> Multiply in u64 and clamp the quotient to INT_MAX. The scales are only
+> compared for equality, and only a plane scaled up more than two
+> million times is clamped.
 >
 > Found by CodeQL (CERT-C INT30-C, INT31-C).
 >
@@ -87,11 +85,11 @@ Author: Tom Chung <chiahsuan.chung@amd.com>
 > Signed-off-by: Ivan Lipski <ivan.lipski@amd.com>
 
 [Severity: Low]
-This looks like a bug fix for the unsigned underflow in
-amdgpu_dm_update_stream_scaling_settings().  Should this include:
+This fixes a 32-bit multiplication overflow originally introduced when
+cursor scaling checks were added.  Should this include:
 
-  Fixes: 4562236b3bc0 ("drm/amd/dc: Add dc display driver (v2)")
+  Fixes: 12f4849a1cfd ("drm/amd/display: check cursor scaling")
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209190716.1867=
-917-1-ivan.lipski@amd.com?part=3D36
+917-1-ivan.lipski@amd.com?part=3D40
