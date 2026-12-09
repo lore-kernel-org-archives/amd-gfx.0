@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A7F4606A323
-	for <amd-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 19:08:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED162606A31D
+	for <amd-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 19:08:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=jKZTMNAa
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=ZjD/IbCk
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BF0B9112577;
-	Wed,  9 Dec 2026 19:08:09 +0000 (UTC)
-Received: from CH5PR02CU005.outbound.protection.outlook.com
- (mail-northcentralusazon11012039.outbound.protection.outlook.com
- [40.107.200.39])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5B40210EC69
- for <amd-gfx@lists.freedesktop.org>; Wed,  9 Dec 2026 19:08:01 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8A05211230D;
+	Wed,  9 Dec 2026 19:08:15 +0000 (UTC)
+Received: from CY7PR03CU001.outbound.protection.outlook.com
+ (mail-westcentralusazon11010007.outbound.protection.outlook.com
+ [40.93.198.7])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9F60D112576
+ for <amd-gfx@lists.freedesktop.org>; Wed,  9 Dec 2026 19:08:09 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=dyzpa8Hx/3BJcACF8pEKEbetWv4/tzLrl8bxaTGF3ihccsNxp4B+IS6wGaBTrq98aNoOpaNTZvNXZHsAOKAL6p/31zFdcrRMWJIGHK6KpeN+FTtbJlwgKU2yY8RDIiWhcNgtDJHAVjARw+aa+Sx55Jc5p7D2f78SIPPUVKbAWzjgPyydeY0iO2CITEUGaoGkOBMeT8Pe+nGgDULgvT4qi+wv+rQJy/beHAMXUj/57gDBVeoPt7IGTqQhGHm/qpXYXRZ03LO0vE0qTnIniHKPaOpj62CRsZPz7isrZRxbLPCL4pscpHpe4skgBPATvrQQHtjmY7OMKKXinTNcsuaUSQ==
+ b=c+7bGpbjlvsj0tF+Vu90vI0tUghBcy8BBtd74F0rb+IrqKSr2G6JPfB2JAizwqVVKBDjCtlsXJNU2g3HBZik5F1eKopbWjhc7hsQN2Z9uOLcm3EdNqpByI7aowUqzUJx3NqxHiyH8mP93LdaMekwbZRP1Me+oBgUeX5YPyJ1svpdBbjCHRUAOBTleFp88RWTlgKr7lJ5QfA3bnwDHzybCZqpia2HzHk9wHFhrbyFj3wBvqooM8JcpyFP8r6AEOB2BSPB3xpdq6e3ZGWmseB4/hBi+oCNrfIJYGFOBSCHCxuoGM4lIjoWIrdWO4GnflBNp7lR4tcyXsQvW6He3oXL4w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=r+TOogo6ZUrtY4NPn0es3xjfe2I7bYfm12VtCv1STtk=;
- b=QeHpaKM5aaQLZlhnkyQZCnsaJrtZjuKhlSFXJvskgcUgkBp+6uoi7k8P576XhPk5thK1fvLlSjpnDqIMeQNn+vM//jrERXW1zCY5Gpm8G7M7jDBcJmu4AgjXmwklDMu3gTUkWr7YYAl+vNJdCRgds9e1VnfAGPwy8CNavR2YEsVMRL7msRQ3cmdwpniaO8o0R9kuUlbD9B3Uwjm4nXRkxFwJvPskoia3cw60P74AamV8yrFPachwqvDLT2paVIa11ozfMSC7Xag/hxDOjqj4yjKgm3t9KT6QGv1mWbuVd+JatbbXXFfHbRs/35r9De+xfJxyyb5JcTCzQF7AYgvCgQ==
+ bh=3jqzC2Yz2NzUdwA8wm7bxZ8jbkKN4KAG2EMvplu+Hik=;
+ b=IxHOKU/9hP+ZpiKNSMzK0SQg9LON3hWcoL/xQndaWKK2Ryhec4plj3nEHPt2oKGVrY7GWev4oxkic18Y78qFA9KluYtUouVs89UkL6yrJKuzSJErBcCNk/y0kDQba9amrARIm8TpTIuAP0KruYwBKgP8es18DAiQkcQ5zEGgbtyKcIazwB+mXe7F0dxg0s9JUGwZmj1wjMAZng0duxkdvJDfzBtNfjCY/bqHMXwz57sqxBQ8OaCg8tSF+/VzZLl1hsFemzzHM72g3ry3tjzPqtim7XRE452JvJSQusDnZ7GpIsgPE94jCeHdD+2ZkiL9OYfVMioK7dzLL8oR6M5Zfw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=r+TOogo6ZUrtY4NPn0es3xjfe2I7bYfm12VtCv1STtk=;
- b=jKZTMNAaW84MGB4KF0Ius7dWcY8SNetuOiGljCltCalm3UPVQIGYjoh6he4aMbQsCjBiClCP60wI9OlqAm/xk2O1jGheQ9a1gzf+U5jtzhpRVwexufQg5tNdJD9Eapip+bF5dWubbiBfHqBvR2PMpUndTePjXs5JCFI99hAjPZc=
-Received: from MW3PR06CA0029.namprd06.prod.outlook.com (2603:10b6:303:2a::34)
- by PH7PR12MB6883.namprd12.prod.outlook.com (2603:10b6:510:1b9::15)
- with Microsoft SMTP Server (version=TLS1_2,
+ bh=3jqzC2Yz2NzUdwA8wm7bxZ8jbkKN4KAG2EMvplu+Hik=;
+ b=ZjD/IbCkN8P801n39+iVw2J3cneUeAAlZHNmkVs7PgxV9WkNEFe7WJxfEBjxD/GC8PSj5VC3oUEarlu16oZL1E7eMF1oG9awE3SAbx4p64AAjZtEO1Gx80gFtjrFsSqFzcoBsuPpMp4Z+ap3XFMLA/Xy1aV61VY3jv3UP5tH190=
+Received: from MW4PR04CA0166.namprd04.prod.outlook.com (2603:10b6:303:85::21)
+ by DS0PR12MB9273.namprd12.prod.outlook.com (2603:10b6:8:193::14) with
+ Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
- 2026 19:07:54 +0000
-Received: from SJ5PEPF000001EC.namprd05.prod.outlook.com
- (2603:10b6:303:2a:cafe::94) by MW3PR06CA0029.outlook.office365.com
- (2603:10b6:303:2a::34) with Microsoft SMTP Server (version=TLS1_3,
+ 2026 19:08:02 +0000
+Received: from SJ5PEPF000001E8.namprd05.prod.outlook.com
+ (2603:10b6:303:85:cafe::3c) by MW4PR04CA0166.outlook.office365.com
+ (2603:10b6:303:85::21) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Wed, 9
- Dec 2026 19:07:52 +0000
+ Dec 2026 19:08:01 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com;
  dkim=none (message not signed)
@@ -47,16 +47,20 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
  client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
 Received: from satlexmb07.amd.com (165.204.84.17) by
- SJ5PEPF000001EC.mail.protection.outlook.com (10.167.242.200) with Microsoft
+ SJ5PEPF000001E8.mail.protection.outlook.com (10.167.242.196) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Wed, 9 Dec 2026 19:07:51 +0000
-Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb07.amd.com
+ 15.21.709.6 via Frontend Transport; Wed, 9 Dec 2026 19:08:01 +0000
+Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb07.amd.com
  (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 9 Dec
- 2026 13:07:51 -0600
+ 2026 13:07:57 -0600
+Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 9 Dec
+ 2026 13:07:57 -0600
 Received: from box-0.amd.com (10.180.168.240) by satlexmb08.amd.com
  (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Wed, 9 Dec 2026 13:07:50 -0600
+ Transport; Wed, 9 Dec 2026 13:07:51 -0600
 From: <ivan.lipski@amd.com>
 To: <amd-gfx@lists.freedesktop.org>
 CC: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
@@ -65,11 +69,11 @@ CC: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
  Zuo" <jerry.zuo@amd.com>, Dan Wheeler <daniel.wheeler@amd.com>, Ray Wu
  <Ray.Wu@amd.com>, Ivan Lipski <ivan.lipski@amd.com>, Alex Hung
  <alex.hung@amd.com>, James Lin <PingLei.Lin@amd.com>, Chenyu Chen
- <Chen-Yu.Chen@amd.com>, Tony Cheng <tony.cheng@amd.com>, Jun Lei
- <jun.lei@amd.com>
-Subject: [PATCH 02/52] drm/amd/display: Program ODM 2:1 with MPO in DC2
-Date: Wed, 9 Dec 2026 14:03:50 -0500
-Message-ID: <20261209190716.1867917-3-ivan.lipski@amd.com>
+ <Chen-Yu.Chen@amd.com>, Ray Wu <ray.wu@amd.com>
+Subject: [PATCH 03/52] drm/amd/display: Validate link rate set index in
+ edp_ilr_write
+Date: Wed, 9 Dec 2026 14:03:51 -0500
+Message-ID: <20261209190716.1867917-4-ivan.lipski@amd.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261209190716.1867917-1-ivan.lipski@amd.com>
 References: <20261209190716.1867917-1-ivan.lipski@amd.com>
@@ -79,29 +83,29 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ5PEPF000001EC:EE_|PH7PR12MB6883:EE_
-X-MS-Office365-Filtering-Correlation-Id: 7b911fe2-ce45-43ea-a023-08df5627b91f
+X-MS-TrafficTypeDiagnostic: SJ5PEPF000001E8:EE_|DS0PR12MB9273:EE_
+X-MS-Office365-Filtering-Correlation-Id: 2b7b0c70-4146-4758-d596-08df5627bec9
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|82310400026|23010399003|1800799024|36860700016|11063799006|261009223027099003|18002099003|22082099003|56012099006|261102123227099003|261028144727099003|261026140227099003|261021123027099003|261026121527099003|261021121427099003|261022105027099003|10067099003;
-X-Microsoft-Antispam-Message-Info: +GOwkXadgN8uIdiZaJiFXLMkHUo6WMWKWxaNJZs8h2KOP9qjtkH7MeTm8vgMX/I1Wwatyt+f+J8NuDA3B4bQMMfZxm/Cx2m++zod7N7NXH63IZ0i8f2jBVIpfgwl/GlbbIYru2EWrGYRAN1BWK5r8GCZ6xTHG7ZOlswVi83SwVQz4V/y45L6Al+iXgayk+f3hUkHOWRW1N0CIkxYcCynEgPLRlHPJBLVuP7nNYPBODDr0cv1pe6Lw/JcwfraCIaKiJP8s5/bPM9mQ5VeSugCDDpfmt7G0Ba5YxSwBMOEDP8sTsi9ub3eWTJgB6w7Ox/g72megsbZq29fxI7NacPcdpsCDgAA7LGCcntUBIVXiYERH6JGopq5/bEKUY8ky/ynfGwwkqrw/YSLov/q+xHp56b+o2Y8puVrDljjf0x0Vg5pHmR70sRBTEjGx7tiza7cDJVMQ2WV5GyLmPlZe+wyQXnXfgTvjHn1FaQbbN5G51tz1hGXdf9yqcEAXTXRLViaQC9LmmY+TlU5zB1aZlP2wBoYUcW0HayAgLsNCH9Z3OXuv9K1u89+fFbd30aRRKJpLb3cnQEK67LpQVu0dEcBi5KUnlhM8K/ZSdPEXFS0CPgYY+c05da64Uepsbys/AUi1QXrs3LUw1GDKzpSBC7VRotks6s8DtVGBnoceaKZvcQL+BJldnVM/FVJHgi2nxMCqmWBcmV+mlZJA6INSGBQGw==
+ ARA:13230040|36860700016|1800799024|376014|82310400026|23010399003|18002099003|22082099003|260925022911599003|10067099003|261102123227099003|56012099006|260925021311599003|260925021911599003|261021123027099003|261021121427099003|11063799006|261009223027099003;
+X-Microsoft-Antispam-Message-Info: zjEakwLzdnY/tIzgwgSYRM0K1O68B8E1sDSwQMp3y8DLnLUqvNdjwxf7CiEmB65ybJ6BNNzwTe4U4uEChiaoeVkqNdDpNQngZlUExLJk/uMzRMQfcTruRsOjMkcBh8vfxM0aTaOZSoEPnOIT+5zGNB62pz+Nc3fhb7iF0270lybR0/l+5f5RSQZ1oxjl0j1bksy71iTLKwUkvTZju/8Z4+SG8Dat0vGrl0B+XeDmFev5op93qwzjyTOcZ8riiwiLFAALDR+UxlYF56w1QXbPz18zL/pQuCUCAjkKM++uqSFDL9Jzzzxx3rKWXwBBF3cdfYxpHecEFNXF7TNv9P47Ey9IDQ3rzMgj7m4mjoKAIW+uCJge0lasEbJOXPadxWSAtqov8WK0Yi0AH8+oSqXeIAWEDdjmEqxWkAi3gZFy8sDZKtkAQxRAtyaVXM+Ga6UwOaFt7xSsxobXIbb1MZhGjA792Dm0X0ywPnv/2LqJoSk2Q2gekl2xfY3OBaB/AnxGzoFxA+Lm9X+3cQY0qoxgknlceSsFDRM05VkPQ2b8t+URx19Qy5xQzOqW861dKCSdlyGu+FEdnZWrlphRFb+zk3DPOTxcs3LZcHD8yfHLCTlJ5uuNL4MJxO64d2jo1YGYPDL2cFZvRsfi3nMF/u1xsKi7Nz6ub7wrvNrFHA0o/Vcchz89swqkgC3K4bzJf/NuuJeGP8M+zUnYogk/2nywiA==
 X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:satlexmb07.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(376014)(82310400026)(23010399003)(1800799024)(36860700016)(11063799006)(261009223027099003)(18002099003)(22082099003)(56012099006)(261102123227099003)(261028144727099003)(261026140227099003)(261021123027099003)(261026121527099003)(261021121427099003)(261022105027099003)(10067099003);
+ SFS:(13230040)(36860700016)(1800799024)(376014)(82310400026)(23010399003)(18002099003)(22082099003)(260925022911599003)(10067099003)(261102123227099003)(56012099006)(260925021311599003)(260925021911599003)(261021123027099003)(261021121427099003)(11063799006)(261009223027099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: OYQt+kkc7hwPXVVzd57d9ismEqUKgdPTkULYYeBMlqHjXR7ElKY8wWecUriOReJG7hxzy6i6W6+qffz8vWrdDz/OAt/9ayxookH0wWI7ZyZ2+WH4Uz+gnZNRgoUh/ORsI4eHlp57TtON3bQF3dbPm4c/lJ9Skk7725RAMNWboNs+aigd8ZqRFkmBQsHKGk83a3p9jTSsM9fIaSKscPn9apESHoCpNoyRCXtUOEr0ccVqUbPwLzP3Kv9PYQQ+2b/E4GuQj6L0lOijJEYOI4/oFppTXCLtyjfckUnslbhrpX0YAZuikmNUNJmWN8Y+CSdbXmAN5BTZaTUP6k+0GrwEXeLndiTr9WzFtZWBtQschSLlpFgE8lCqesJ3apS9q7VzHTQilm60kUo4+fOfmETWHH5Pa3Ee6UbOd1n6sxXDpmcYa6Wcxwz89uLu1diOT/rL
+X-MS-Exchange-AntiSpam-MessageData-0: VTkJZR/A+zdQLjebIRjW3hxaAVHciIGRq6Z05JbdRyrQ3OeZnbg8iV7gsqpLqheNgQYyH6wbgZxAJ8CIJDTeON6vIrERoVXKKEdhRa0S9WVIPnopkvS5RHtBuc9+t4bJ7VQr14gLBygYy0Yj62wjMDPsTYC9XD12BxUCZOKB1nssf9SIegpGerunCrL53mBXX4EWfDtOuo2dtLHGiqmTQ0ZRGB/T/wCFX8tOzWyYg/jG25VQKD35yFhALtvTFHhmfFddWO2UfOIN2KUWt73kLbUfvuWB/nzX7zQohJVk13aICk5RZTSUDUvs0f7P6w3eTMi/nwo2rrZ8b22vlZsvWJ9BUZmo9vlG8M51FcOxmACka9v1QMPWaQBkUJCq29AKbV7X76//QtpgsOu1Iuzvs4Gf3tzvcoyB3AV2FB4CrORKOhzzWkbqlWT3lLRDvl5+
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 19:07:51.8368 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7b911fe2-ce45-43ea-a023-08df5627b91f
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 19:08:01.3754 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2b7b0c70-4146-4758-d596-08df5627bec9
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
  Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: SJ5PEPF000001EC.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthSource: SJ5PEPF000001E8.namprd05.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB6883
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB9273
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -119,112 +123,76 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Tony Cheng <tony.cheng@amd.com>
+From: Tom Chung <chiahsuan.chung@amd.com>
 
-[Why]
-The DC2 commit on dcn401 rejects a stream that has both ODM and an MPC
-bottom pipe. When the DM adds a plane to a stream at ODM 2:1, the
-update falls back to the error path.
+[why]
+edp_ilr_write() bounds the user-supplied link rate set index only from
+above, and kstrtol() accepts a leading minus sign. "echo 4 -1 >
+ilr_setting" makes entry wrap to 4294967294, so the reads of
+supported_link_rates[entry] and [entry + 1] land about 4 GiB past the
+16-byte stack array. A single-argument write leaves param[1]
+uninitialized and reaches the same read.
 
-[How]
-Check the MPC blend of each OPP head, not only of the OTG master. Each
-OPP head must have the same number of DPP pipes, at most two. Each
-bottom pipe must use the OTG and the OPP of its OPP head. A stream has
-at most four DPP pipes, so ODM 3:1 and 4:1 with MPO stay rejected.
+[how]
+Initialize param, require two arguments and reject negative indices,
+so entry stays within [0, 14]. Invalid input takes the existing
+rejection path.
 
-The steps already expand per DPP pipe in the order of
-resource_get_dpp_pipes_for_stream, which is each OPP head, then its
-bottom pipe. Thus each OPP tree gets its top MPCC before its bottom
-MPCC, as in DC1. The MPC insert and remove steps use the tree of the
-OPP of the pipe.
+Found by CodeQL (CERT-C INT31-C, INT32-C and INT30-C).
 
-Cc: Jun Lei <jun.lei@amd.com>
-Signed-off-by: Tony Cheng <tony.cheng@amd.com>
+Cc: Ray Wu <ray.wu@amd.com>
+Signed-off-by: Tom Chung <chiahsuan.chung@amd.com>
 Signed-off-by: Ivan Lipski <ivan.lipski@amd.com>
 ---
- .../dc/bls_builder/dcn401_builder_internal.c  | 34 +++++++++++++------
- .../dc/bls_builder/dcn401_builder_internal.h  |  4 +--
- .../bls_builder/dcn401_non_seamless_builder.c |  2 +-
- 3 files changed, 26 insertions(+), 14 deletions(-)
+ .../drm/amd/display/amdgpu_dm/amdgpu_dm_debugfs.c  | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/display/dc/bls_builder/dcn401_builder_internal.c b/drivers/gpu/drm/amd/display/dc/bls_builder/dcn401_builder_internal.c
-index cdfdefb50d67..c6016d0ea07a 100644
---- a/drivers/gpu/drm/amd/display/dc/bls_builder/dcn401_builder_internal.c
-+++ b/drivers/gpu/drm/amd/display/dc/bls_builder/dcn401_builder_internal.c
-@@ -323,22 +323,34 @@ static bool check_odm_combine(const struct dc *dc,
- 	return count;
- }
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_debugfs.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_debugfs.c
+index dc7d5c19eb6c..0cbcffad0a2d 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_debugfs.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_debugfs.c
+@@ -3837,7 +3837,8 @@ static ssize_t edp_ilr_write(struct file *f, const char __user *buf,
+ 	/* 0: lane_count; 1: link_rate */
+ 	int max_param_num = 2;
+ 	uint8_t param_nums = 0;
+-	long param[2];
++	long param[2] = {0};
++	long rate_idx;
+ 	bool valid_input = true;
+ 	uint8_t supported_link_rates[16] = {0};
+ 	uint32_t entry = 0;
+@@ -3874,10 +3875,9 @@ static ssize_t edp_ilr_write(struct file *f, const char __user *buf,
+ 		break;
+ 	}
  
-+/*
-+ * Each OPP head has the same number of bottom pipes, at most one, on its OTG
-+ * and OPP. The stream has at most DCN401_MAX_DPP_PIPES DPP pipes.
-+ */
- static bool check_mpc_blend(const struct dc *dc,
- 		const struct dc_state *state, unsigned int i)
- {
--	struct dc_state_facts facts;
-+	const struct pipe_ctx *opp_head = dcn401_otg_master(state,
-+			state->streams[i]);
-+	const struct pipe_ctx *pipe = NULL;
-+	unsigned int count = 0, per_opp_head = 0, total = 0;
+-	if (param[1] >= link->dpcd_caps.edp_supported_link_rates_count)
+-		valid_input = false;
+-
+-	if (!valid_input) {
++	rate_idx = param[1];
++	if (!valid_input || param_nums < 2 || rate_idx < 0 ||
++	    rate_idx >= link->dpcd_caps.edp_supported_link_rates_count) {
+ 		kfree(wr_buf);
+ 		DRM_DEBUG_DRIVER("Invalid Input value. No HW will be programmed\n");
+ 		prefer_link_settings.use_link_rate_set = false;
+@@ -3897,7 +3897,7 @@ static ssize_t edp_ilr_write(struct file *f, const char __user *buf,
+ 		return size;
+ 	}
  
- 	(void)dc;
--	dc_state_facts_derive(state, &facts);
--	/*
--	 * At most one bottom pipe, on the master's OTG and OPP. A bottom pipe
--	 * and ODM do not go together.
--	 */
--	return facts.global.blend_tree[i].dpp_pipe_count <= 2 &&
--			facts.global.blend_tree[i].on_otg_master_blocks &&
--			(facts.global.blend_tree[i].dpp_pipe_count == 1 ||
--			!dc_state_facts_any_pipe(&facts, (uint8_t)i,
--			DC_TRAIT_MATCH(DC_PIPE_TRAIT_ODM, 0)));
-+	for (; opp_head; opp_head = opp_head->next_odm_pipe) {
-+		count = 0;
-+		for (pipe = opp_head; pipe; pipe = pipe->bottom_pipe)
-+			if (!DCN401_SAME_INST(pipe->stream_res.tg,
-+					opp_head->stream_res.tg) ||
-+					!DCN401_SAME_INST(pipe->stream_res.opp,
-+					opp_head->stream_res.opp) ||
-+					++count > 2)
-+				return false;
-+		if (per_opp_head && count != per_opp_head)
-+			return false;
-+		per_opp_head = count;
-+		total += count;
-+	}
-+	return per_opp_head && total <= DCN401_MAX_DPP_PIPES;
- }
+-	entry = param[1] * 2;
++	entry = rate_idx * 2;
+ 	link_rate_in_khz = (supported_link_rates[entry + 1] * 0x100 +
+ 						supported_link_rates[entry]) * 200;
  
- static bool check_otg_master_blocks(const struct dc *dc,
-diff --git a/drivers/gpu/drm/amd/display/dc/bls_builder/dcn401_builder_internal.h b/drivers/gpu/drm/amd/display/dc/bls_builder/dcn401_builder_internal.h
-index 3f6d66662c9c..e37f81700efb 100644
---- a/drivers/gpu/drm/amd/display/dc/bls_builder/dcn401_builder_internal.h
-+++ b/drivers/gpu/drm/amd/display/dc/bls_builder/dcn401_builder_internal.h
-@@ -15,8 +15,8 @@
-  */
+@@ -3907,7 +3907,7 @@ static ssize_t edp_ilr_write(struct file *f, const char __user *buf,
+ 	prefer_link_settings.link_spread = link->cur_link_settings.link_spread;
+ 	prefer_link_settings.lane_count = param[0];
+ 	prefer_link_settings.use_link_rate_set = true;
+-	prefer_link_settings.link_rate_set = param[1];
++	prefer_link_settings.link_rate_set = rate_idx;
+ 	prefer_link_settings.link_rate = link_rate_in_khz / MULTIPLIER_TO_LR;
  
- /*
-- * The support check allows the OTG master and one MPC bottom pipe, or up to
-- * four ODM slices with one DPP pipe each.
-+ * The support check allows up to four ODM slices with one DPP pipe each, or
-+ * up to two ODM slices with one MPC bottom pipe each.
-  */
- #define DCN401_MAX_OPP_HEADS 4
- #define DCN401_MAX_DPP_PIPES DCN401_MAX_OPP_HEADS
-diff --git a/drivers/gpu/drm/amd/display/dc/bls_builder/dcn401_non_seamless_builder.c b/drivers/gpu/drm/amd/display/dc/bls_builder/dcn401_non_seamless_builder.c
-index a6bab528a7f8..8ee2223a7777 100644
---- a/drivers/gpu/drm/amd/display/dc/bls_builder/dcn401_non_seamless_builder.c
-+++ b/drivers/gpu/drm/amd/display/dc/bls_builder/dcn401_non_seamless_builder.c
-@@ -16,7 +16,7 @@
-  * OTG, and the commit runs the seamless update's front end for it when its
-  * pipes or planes change. Planes are added later by
-  * DCN_DECL_SEAMLESS_UPDATE. Each stream is in ODM bypass, 2:1, 3:1 or 4:1,
-- * with one OPP head and at most one DPP pipe per slice.
-+ * with one OPP head per slice and one or two DPP pipes per OPP head.
-  *
-  * The sequence follows legacy_commit_state_hw on dcn401: the same leaf
-  * calls in the same order, including the calls DC1 repeats. Everything is
+ 	mutex_lock(&adev->dm.dc_lock);
 -- 
 2.43.0
 
