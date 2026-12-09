@@ -2,126 +2,120 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5BBA606A31D
-	for <amd-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 09:14:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3889E606A32F
+	for <amd-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 09:17:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=B/+W1aa+
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=quekERKB
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 49FF710E258;
-	Wed,  9 Dec 2026 09:14:53 +0000 (UTC)
-Received: from SJ2PR03CU001.outbound.protection.outlook.com
- (mail-westusazon11012002.outbound.protection.outlook.com [52.101.43.2])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DADE210E258
- for <amd-gfx@lists.freedesktop.org>; Wed,  9 Dec 2026 09:14:46 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D565D10E213;
+	Wed,  9 Dec 2026 09:17:09 +0000 (UTC)
+Received: from CH4PR04CU002.outbound.protection.outlook.com
+ (mail-northcentralusazon11013054.outbound.protection.outlook.com
+ [40.107.201.54])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 299BF10E213
+ for <amd-gfx@lists.freedesktop.org>; Wed,  9 Dec 2026 09:17:04 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Ewm/cJjh02P9WNGNAAWlu174SvZ/sT7cGoG5zHxWrE9SebASRePwumF9Kj7OHj5fkpqdka7B45ToADXpHOWuUA/MR3bEMuJJK5UnwLs/LBOUW1ijkpzWP1W5s8eA7pVaznTX7ctr90CqTKjqLl6haePUW0SRqmFsRYi+SXuRE5TaV9PAd3gFgW5YuPC9hCr5C5ywbMHwSek7XPMv1ryPeny6TOIW6QpWES2tCM+SM4ddvEjNOYw9nXqZECJ/ZWtrXzw+Ab+evu+vGF5KwJgOIXUWUNY38sGCFZJL9ADymnVTMWqbuDiq0W2KJHH+mRbBmpuThE99pJActIL3wHiheA==
+ b=edQn4uIg83WSVMeroPr7x/GSIu8y8C91Ve7BximZBhFWAZFFwj1/MzOypKUbAPnKVO1bYCli9fB0EfYHxFAveNs3lOo6otIhPYKxTXgYpStSRCvHgnZhJD7wu8QLrRSD8JV0QvYTOqq+9E+XNamb/grlzxk3HGsDpJ7ishFQB1OqxHonA19UoQygmQsyD9lL6LUx//vB1lUlWit5aeOKYO4uThOFaMzg8dFHN4DxiXCdbslo6GITkM0D/mImFeEAh9hbrrrXmnFyZkYCD+ltp+8gOUvKeAYIJlieZQ932QK/PPmOrAwQgXSkS/j3nMU7IFcf4l9gUp7o6wUBur3RPQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=3pPyF5gNpmkNuqpFTkLfKY/D4x3nKzzCklzA5fMQucA=;
- b=gS1SUljDot8OuakqLsgta30NexjoXpIBYW0O3I8xhspktHJAxMBJW2Mtksos8aVzrgX7wIgPjmPummYCpNaPNlJE4HMMzqEpGzqR/4i+GEpyCdmXaqtaiOQjmWazikWUtqLZCVCzTPUxm/WYdP7lZK/fNreBWiwuoo/UOEFmT2n1jgTa+JjeGT2f3TsEFOj+aUf4YKzv4edi1Dk6uSN0Oo32AYeU/vLpBk4EyRFx1FmWXPcDAu4snPnMEX/2fbT1U3EZOHknthvyJ2GufUFcOBX+PbFOu7JaMcmD7h1qslNuUvwPWQC8eT9iI3sXUgF7vSCXzGo8Vu95u++pqMB2ow==
+ bh=sh2uYsZ6eW1pAadnxPYo3n04XNY/exstZt/maSLr2Z0=;
+ b=NdkoZI/1x8Fyyfxo6SBlBSxQItLgNILgzMtUMXY1GTjj3TRr9ZUqkNYQuLI4jTA3GXxmFgQ+rqwy211M3BLHQYQPrlmAgBW55x+6qrIwaKCV1RKS2gnD+qE6ZZj/vdMkuFLqg8y84YjKk+ZN0dOTyMqDh8Rp7c76dYSzZDYeGoUsGLIdLDwum5Q6qHVCgu+KC2e75P2qPHGwQ55LPpAE4PB4Dti1ZhiXr/XsYrWQMmGSapo5lWmENTOtTRcym8jwJt5PfpGMlJ95cvot45jJPnefSn5HbMpYjTQ7doKwHkiIRBxcO0eyZexzicXBtPguCiPUZQWBK+IfB9z5y/tJbA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
  header.d=amd.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=3pPyF5gNpmkNuqpFTkLfKY/D4x3nKzzCklzA5fMQucA=;
- b=B/+W1aa+0O9xVebeRUgWrJa4LumHyIMjzsZjlY54TPjSQZv/Gwgm7P3UewcnS5TuC1YLsMIa7R0kGQ/FwkmFbtXaG0U044yiEdgrbOm0p437/K0wJO3h9hcrLYbDdZKjLNw74B6AUQYpq1vmaT1jQRPPLq2b28kb5be7WV3Ziow=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
- by DS2PR12MB413088.namprd12.prod.outlook.com (2603:10b6:8:400::9)
+ bh=sh2uYsZ6eW1pAadnxPYo3n04XNY/exstZt/maSLr2Z0=;
+ b=quekERKBX2aZNp9XVgJGjKNkpKqj+ITRhquY/fVUiZ+Hul68AtMlcGAF06+8Fl+OuWkns8oO0YPgiN2aocMSHxfPUe5qDEIXgRNlFR1nsLHf+f5PwEVCl5jIG3YFGgjT5JIo+lE1sg0UWexJ7MSPmFRYT8OrfFgackDQmife7r0=
+Received: from BL1PR12MB5302.namprd12.prod.outlook.com (2603:10b6:208:31d::13)
+ by MW6PR12MB9000.namprd12.prod.outlook.com (2603:10b6:303:24b::11)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
- 2026 09:14:44 +0000
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c%3]) with mapi id 15.21.0688.013; Wed, 9 Dec 2026
- 09:14:44 +0000
-Message-ID: <f6295765-95b5-4780-98a1-85412acf97e6@amd.com>
-Date: Wed, 9 Dec 2026 10:14:38 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 4/7] drm/amdgpu: Extend listing of buffer handles with
- the userptr object flag
-To: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>, amd-gfx@lists.freedesktop.org
-Cc: kernel-dev@igalia.com, David Francis <David.Francis@amd.com>,
- Harish Kasiviswanathan <Harish.Kasiviswanathan@amd.com>,
- Alex Deucher <alexander.deucher@amd.com>,
- Felix Kuehling <Felix.Kuehling@amd.com>
-References: <20261208150920.40443-1-tvrtko.ursulin@igalia.com>
- <20261208150920.40443-5-tvrtko.ursulin@igalia.com>
+ 2026 09:17:00 +0000
+Received: from BL1PR12MB5302.namprd12.prod.outlook.com
+ ([fe80::8c78:e3cc:4ac2:d029]) by BL1PR12MB5302.namprd12.prod.outlook.com
+ ([fe80::8c78:e3cc:4ac2:d029%5]) with mapi id 15.21.0709.009; Wed, 9 Dec 2026
+ 09:17:00 +0000
+From: "Deng, Emily" <Emily.Deng@amd.com>
+To: "Aitken, Will" <Will.Aitken@amd.com>, "amd-gfx@lists.freedesktop.org"
+ <amd-gfx@lists.freedesktop.org>
+CC: "Lazar, Lijo" <Lijo.Lazar@amd.com>, "Aitken, Will" <Will.Aitken@amd.com>
+Subject: RE: [PATCH] Revert "drm/amdgpu: Abort guest trn during ras reset"
+Thread-Topic: [PATCH] Revert "drm/amdgpu: Abort guest trn during ras reset"
+Thread-Index: AQHdh1gIZOBIPrb1cEWJl1EXXrvZ+LdUbVvA
+Date: Wed, 9 Dec 2026 09:17:00 +0000
+Message-ID: <BL1PR12MB53027A2BEA6ACBF739A9277F8F552@BL1PR12MB5302.namprd12.prod.outlook.com>
+References: <20261208210357.14118-1-will.aitken@amd.com>
+In-Reply-To: <20261208210357.14118-1-will.aitken@amd.com>
+Accept-Language: en-US
 Content-Language: en-US
-From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-In-Reply-To: <20261208150920.40443-5-tvrtko.ursulin@igalia.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: FR2P281CA0058.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:93::9) To PH7PR12MB5685.namprd12.prod.outlook.com
- (2603:10b6:510:13c::22)
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+msip_labels: MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Enabled=True;
+ MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_SiteId=3dd8961f-e488-4e60-8e11-a82d994e183d;
+ MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_SetDate=2026-12-09T09:16:50.0000000Z;
+ MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Name=AMD General
+ v26; MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_ContentBits=3;
+ MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Method=Standard
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: BL1PR12MB5302:EE_|MW6PR12MB9000:EE_
+x-ms-office365-filtering-correlation-id: eeaaff1b-c887-4237-3844-08df55d52e56
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;
+ ARA:13230040|366016|23010399003|376014|1800799024|22082099003|18002099003|38070700021|260925022911599003|260925021911599003|260925021311599003|56012099006|261028144727099003|261021121427099003|261022105027099003|261022075727099003|261026140227099003|261102123227099003|261021123027099003|10067099003|261026121527099003|261009223027099003|11063799006;
+x-microsoft-antispam-message-info: vrI5Atykg4PBoa/Y6LfQsHegCbQtWtuno2P+9IYFbEzZpgVk1lyRuVMQU+EO4ixp9idx8t0cWDAsTrGwd7hWeqs1H9tS/hijoCiZ1we/AO4d8K7JA6HZx3CsvArSuKbHMtREkXENAF3t8EpuhgdtQm5/kneQgeSmglo67OtXZtUo7gM9+Rs3RMjVEJS6HxyKdhNdC9FggXMew6FZxZ5kzjhQCDKwPWS14wwDdZgXWkNWHOvTJHl4CSVvXsZd05WHWUvfikJjBz33EuDfArLnDw3ZXjvr1wIbKGdJgGvXTlmbni2h2YehF2wk6Np4pPQ2TEy9QVRnsb87ZPnc5tARqtEwwV3JBnEQ7lsBFDCxU2BdviM5GvUU+TZJlP3tCPwCGDOohWEvVQpBksNzJsacQlILRMe+BdVPrxaDP0Vpl9f5ij17HeJF0lXe1FFw3/cZuDDhZ3JWno4Z0cIWH22mW4UaO6LNHrZN6D8iS8zj1zsRNZi3C5Z6mxWMwvpI3oe+Rrxhucu8OQLgc2yERlqPc4fiCp8+HBaMfRAl/ZFP30ld8k1Obp5JGFRq8QV5huyCXNyjnndHcwGkQZE/LM7bfnWqXu1K9VHrv9zMoFz7eAuatS8cgitTPBWO9ZQ5po5IPbAv/nW31KbTnhYSJtmRoCh9Ggabwfs+/4HLy4Z1/AXjDIwrxAQiURZ+Vhtv+7H6b1VNrexrWgJN5yNi2krMDg==
+x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:BL1PR12MB5302.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(366016)(23010399003)(376014)(1800799024)(22082099003)(18002099003)(38070700021)(260925022911599003)(260925021911599003)(260925021311599003)(56012099006)(261028144727099003)(261021121427099003)(261022105027099003)(261022075727099003)(261026140227099003)(261102123227099003)(261021123027099003)(10067099003)(261026121527099003)(261009223027099003)(11063799006);
+ DIR:OUT; SFP:1101; 
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?NSQnKBuZn2mlJpcGHEFzIkq7v7DCJnFRwzjLqnKkUYXwjygGYpR8hPe/CCTE?=
+ =?us-ascii?Q?Eo+EdQKNlFATsNYLbP8jmjckW6+/+ou1FhlHXTz+v5KqjA353of6QSZg6NOJ?=
+ =?us-ascii?Q?0o0JsPj2pIDLOj/+8VyLLrO2GGvH2yMdHphP/vyoLRp7fB3KypXG1pAn939o?=
+ =?us-ascii?Q?OrrUvyG0ucUdxKR5tD6lo18iZsRr/ti2L1M78muD9bEL6r2fj/Yl2gWXmeQ1?=
+ =?us-ascii?Q?jwzrTfruNI9qqrMuzN2HFhyZFC2cvYBkenwpeddTYraCE0YJn79XY869fZ9f?=
+ =?us-ascii?Q?T7veDWf9LjnvP1NTIOyiS5Vab1DVL1Q5f/4KrvElYFkqmwMvaYxDaiTPbzZw?=
+ =?us-ascii?Q?DiiGSK0D4hdhxpYrV9rWP8tcwy/W+ZJTD6Ca1nY2Edl1f6aQYgw6JzKRWobQ?=
+ =?us-ascii?Q?QJridOuA64GaKXHUlf/sqEDGZiFyEyVse9BWUdjp46kAxZcVHoItoCRr9fT2?=
+ =?us-ascii?Q?B7vp5KdQm7RTAFYtXTDlOYgFInkZAstZUJYs0D3zi0/rdTR/6CbhND4easJS?=
+ =?us-ascii?Q?1DpbkwoNEUWCD+cmeX0dvEOJHVLjXff0mlezRr1HUXYQFNcEKQ4zCMoMS3Aj?=
+ =?us-ascii?Q?CE4V8qXy/shKzIEnx6ttf2/e2Pto/8Il2o3cbezIJTNEQR1y54FKOuBXA+bw?=
+ =?us-ascii?Q?ZOMsVVOb0trtAwPWHfVYL2aZuWzRu4rW/0DrQ+rswqhDpGp0iGKLnITy/db9?=
+ =?us-ascii?Q?PYuHV0akVwx9+Al4Tc5Hrc8lvjVmCYZb0hNCasLDn3kkM0POjp8CuCW5PLQo?=
+ =?us-ascii?Q?ZQr4pQrHsWP4flAp7FZNKQllopC3/g8Hbsxs36+g28aqA8kGt8e59jzarT5d?=
+ =?us-ascii?Q?Wi+2nbcvnBu0U0FyhuWVhKkNWO0EQ24B+B3d+OV9miiSNiAAoLDwZuIz6rbR?=
+ =?us-ascii?Q?l301+mTqnDr1ARyxgQYdTHMS4kjN/vsfjkHn5YQm+irmaXy5b+xme/2VswD6?=
+ =?us-ascii?Q?Ucz9Ugv3CAkiPH73PLuqUlqVCX/yVFKkI13E//JSRZhOYpGLcb12Qq8RGIn7?=
+ =?us-ascii?Q?1Bh8x+kJPeZVHXa+zzopaf6XqQT3MX9WWgWEbGYJLL774UlY7O7QuS8aOnsR?=
+ =?us-ascii?Q?U0NI6F/lEVoSavExyczxIBCjR1B4XdM+O3wxl2mvBGFkKngWKVE9UxS2NZsx?=
+ =?us-ascii?Q?+q/8Hu5CU39MYGLtFpHeCzkBH9LM6LOIh64HWLGOc2Icm7JwDPZKwnU1Ervg?=
+ =?us-ascii?Q?l9Tz0fB/KZqNihSbWDtPDMUmlC/ywSLBtgAXMikkXQgZwaYCmOofDPaFOrrI?=
+ =?us-ascii?Q?SrsfNuPzZZwfu6tpgb7szjV4/haNJ4o5S9sLhl0lniLFkFdOQBqj8TJGRsYU?=
+ =?us-ascii?Q?wiXugxc+6BvDzsboFk2M82SGxYvt9f2kY9JMjlJ880oLRLWzwL6LUO6BhNj7?=
+ =?us-ascii?Q?zXSIFrIdASjaOzjvrARw5lFbdqQEwR8cNgP2cOQlolLWu9YDOvcARh3Z5Jk7?=
+ =?us-ascii?Q?xZV8ebp0WBVjThlhN8BJ/AKXXbzDnthZjgK/ITYPaPYQ+vRiA7EObKw/yuRP?=
+ =?us-ascii?Q?jk1sCMIePz6xIu2qR9oo55nPbFA0BhRBU+WHH8R1ieW/ZCFhoJC32H55MWGx?=
+ =?us-ascii?Q?LcGjJwdgIkT6upprIGTUpyYicvFJxf8kiZIww7JzDaYmXMJ1t2gdwiswBs/A?=
+ =?us-ascii?Q?2rHfuFI0rqkDljZstPTDvb0a+8hiXDXzceJQWo0WULspPdo8dVCVJAG4CvJ/?=
+ =?us-ascii?Q?VM1+yUQHfrsMSrQOuLy1yHid7Nc8b67yOtHS9PgSRY3+6l8T?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|DS2PR12MB413088:EE_
-X-MS-Office365-Filtering-Correlation-Id: 43c1be5f-d4e0-4a61-3af1-08df55d4dcef
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|23010399003|366016|1800799024|4143699003|11063799006|261009223027099003|261021123027099003|261021121427099003|10063799003|22082099003|18002099003|261102123227099003|56012099006|261022105027099003|261026121527099003|261026140227099003|261028144727099003|10067099003;
-X-Microsoft-Antispam-Message-Info: BUFNhj7xj8InqDYkQdpqTXOfJagBkiBUO3zx9x66zWxwsRvD3jJzS/TAYwuXSJVD4VRLHmFOdtCVfL6YDbPpX8JEtNcZfgkzIqMPEtqGpSj7NfGA1jkPADW3gUeQk6EZ24sozJ+XieYQBYYcdSQILChY+QnHwg3kztwqh8X6bvxUMdS5YWZd/bX9TE/bcnJ4mjXZQihymShGCwWuG4UDmGMSmS/i+f4/YTxrM/jhzFRgnQZu+vkGsE4valohTRojBdJ5731BQMx4+n4dCCX9xXbEaKiMEcq6XSgEZDPsWRWf3ST65C4PqyvZoERxFaaLwtdaA1rR7afqJdSkJnGOnLC+8aNhGVKcpS4v8DWj37DOFvpjUZ3vgUb+OsrFwkw9xhTaAN0P75gg2N+ibdLNJMsyn2s0rtmBP3sy4d6H436wU+QyUI5D7An0wyFCzTWpda0/4wzEuC7/qmVrO9xNbdGKFAvRRSQcoWB40taKi28ZG9UfJL1bw83vAHD2+GurpBY1dhqlWiX1yuxPpsdq47qH0DGIHyoPQXdAbgusMKADoeKWRa+j7MDMRpH8gxTsFhqcRjnHJlVt6L3KAKqLtv9zfhCgi7cOlybPY8h0mFlgSNLsMDNUQX8W0GVtaH9DhpGpuCsXbllUQPPfxP6P7HeFdxJOyhkrBc5VEYF5GjY=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:PH7PR12MB5685.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(376014)(23010399003)(366016)(1800799024)(4143699003)(11063799006)(261009223027099003)(261021123027099003)(261021121427099003)(10063799003)(22082099003)(18002099003)(261102123227099003)(56012099006)(261022105027099003)(261026121527099003)(261026140227099003)(261028144727099003)(10067099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?ZkNUd09aMFRiNStuYnlJM2NCRHpoOE5teit1YWxzN2dHdWV2dmE1ZE9TREIv?=
- =?utf-8?B?RkxGSUhhZXZ6V1J4SC81TUN0K2x3NkZaeldGUTQyakswbHR2MEVtRTV2eUY1?=
- =?utf-8?B?Z29jYTJGLzRRN2Q5N24vUW5WR3dqOVpqNi9UdlRWL0FONnREakgxUGwwMlB0?=
- =?utf-8?B?NWtSSVBzdWNBTG5kbzB0OWp6TXBrMUNnd2dUU0hodTkzY0k2ZGE0aGgwY0p3?=
- =?utf-8?B?cW5CbWpLM3dMVy9HR3VPL0daR0JnZ01LUVA2MEEzL1MrdUFuMmJkMXBGcDk3?=
- =?utf-8?B?ejN4ZkFKMmF0d1plTHg1Z0p3eTR1bWFUUkhNRmdWODZlWlUxRzAyQ3FvN0gx?=
- =?utf-8?B?cXFuRVBuVXpYVEQ3R2J2eGNuYXl6QkhGZjRzdG1QSzh5Q0RwaEhEbUdjclJr?=
- =?utf-8?B?anBza1FObElzNDl4UmprQTBmNXhVMGpkNTBMTUVKeTRnNXhnUG8zQ0M1QXZm?=
- =?utf-8?B?SGRIdmRNaHFqSUw2bmt3UTBMU1ZnenQ1dm5TNko4aThWbUtxUEJodXFsMHBT?=
- =?utf-8?B?L0E0T2hhTy9uSlJpcmZDRFNaYjUzSS91TFdoVkhkZWxqQkxLK1UwRTdpdVdT?=
- =?utf-8?B?bnU0M0dkN2JsMWF4NGNhUVVwdlk2OTFBWDhvdmpNRXRFdEdISS9mRUF4am1O?=
- =?utf-8?B?djkvTGk2bktlQjRWK3FQUy9WU3BiRm1jQnJCY3JxMzZxWXd6M3JXZ1BNQnF0?=
- =?utf-8?B?azRrRGdoUHduRFNUQ1V0RzUxV1FNa0Z2M1hXcFIzeHpGRlcxWFNsWUV2cTBG?=
- =?utf-8?B?cWg2QkdUN1krS1lrTktkby93by9UVlJoUXo3T0cxeWkzdGFOVUZ0S215WEdX?=
- =?utf-8?B?OHg2UEF4OUhMbVd0bnNhTm5rVGUybWlnRGRPQlNMNzRFakxZWWxwOWc2MU5l?=
- =?utf-8?B?aFdhSlQ0bVBJNnVlNVo1T2I2NEhLVGRNc2Izdk9XOTAza3Y1T0w0eDVYdi9a?=
- =?utf-8?B?ZDRPR1B1OE02NmQxbW55TGh3U25tODFvbjJ6dnlLQzZQbVBlSHZTYlMzOGds?=
- =?utf-8?B?TXZXQmpDWUhTNkhhV2FzL1A1ZkFJTmw0S09FUXJwcWYzRytxbG9rYm1kQjgv?=
- =?utf-8?B?U2k3QUYrbUtoR1F5ZGh1THhLYTdQN0w2am82OUM0RFVpY0NLREpQSXBEdFdS?=
- =?utf-8?B?NWZRcWtMenhNaXZZN1RrU1NNaU8xY2c0TUtNOXl5L3oraTE5Wks1clBoampy?=
- =?utf-8?B?d2M3TkZLbzNyNk9FU1dyRUtranZwM0FCVTNmM2c3Tll4dXdXS1FNTmZSZFY3?=
- =?utf-8?B?S3NDZFlGekNJbTNZbWFSbDJGcm9KMFBuZFh2dDNST2QyL3lFcUo3ZDlOSDRy?=
- =?utf-8?B?bGZYZHZKbW1kTWdhNGJKZHFFTmZXaUpCTVJ4T2xXeFZ3d3hJb0xYdExsMjVv?=
- =?utf-8?B?LzBuZC9wZlFwcXYrNWlLcER5NTVvTUc1SFhuNnVIMmJwZFV0czlOZ1hMOGJr?=
- =?utf-8?B?WlBUTEVOcXh1WjZMSWFhV0x4aUl4NjlVWWN5RHFHZklXQnJQTVgwNkRYQ0xn?=
- =?utf-8?B?ZDFrYWFKWkV3WlhpVUoxMVhpT08zaVBvZm9jdUl3TmVCa2EwS3VCVklUOFcv?=
- =?utf-8?B?SUZpWkREa2U2L2x6Z01HdnVpbHphQkdXWDlTZHhqK0pIVEhEMzlOaXlBWVpG?=
- =?utf-8?B?VzZsZDltbUE0N3ZVMzNLWW91NFkyTDh4ZDVPcjlTVGFJYnRRZkhQamE2clVk?=
- =?utf-8?B?b0YwSnNUUGphclhJcGdJdDRmNFY5Vy9nL2Jib0ZQS3BBaHFCSWIrUy9BRDV0?=
- =?utf-8?B?NzQyMFdiVklEa3hEQkFFWlREVVlYUjBaVTQzaXh4anJBUHFOUlRqQVJlV0J5?=
- =?utf-8?B?ZGtmb1NLZGhsRTRjaUlRa3BhVHRKc3E1b0ROOSsydk42cEhYSnZ5clBaTWZJ?=
- =?utf-8?B?WW81VlVOWWVKUGJ3ZE4rWlNEZ2F1em9FZDI2UzdTa0RuM1J0TGdhMjFTU3pR?=
- =?utf-8?B?aGR1T3BVVDFseTBVNVlpc2JwRVNXZ3FlbU5VRzdMb2tBUloxcVYyVVEyR01s?=
- =?utf-8?B?Y0ZnY21mY2FYTGVsbmk0NjZIbnZqbFhkYlg0bmgyTllXQXdoRktjOWlDbmc3?=
- =?utf-8?B?Si9wUGlaRDBEY1dZVktJdEwzbDhyQ2xZWHBBd2lXZlo1WDMrTGVVUnZSZXpD?=
- =?utf-8?B?OEI1RGxiZTdCbDNXUFhkTW0vR0pyaWFlVUpwTzJTRy9WQ1hzMmVhcGMwQTFT?=
- =?utf-8?B?SnkrTWtzcVQ2NU5BSTExR0dnemhKOXFjRlVEN1BrWGo4aThRNDRnSDRHQ3pD?=
- =?utf-8?B?MlkvS0c3c3NMUEsrazZMU2c4d2xaNXpsc0dHVFpHRlg2ci9hT3Z4MitaR3J1?=
- =?utf-8?Q?Q0SxZfun3+kM3+FBhu?=
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 43c1be5f-d4e0-4a61-3af1-08df55d4dcef
-X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 09:14:44.1573 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: WTbbegrDoDJcozY2EzOjC0lHYFLFtbOPBh2y5NOCB6No2S+ykBUwT0rHJ/bbh4+X
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS2PR12MB413088
+X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5302.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: eeaaff1b-c887-4237-3844-08df55d52e56
+X-MS-Exchange-CrossTenant-originalarrivaltime: 09 Dec 2026 09:17:00.2692 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: DicqhpNeY+7ZH6sCSqV0JAdzGekdvpkqoUIDHq7wFUWoQmX1OGefNIqP53uFUSNT
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW6PR12MB9000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -132,112 +126,206 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/8/26 16:09, Tvrtko Ursulin wrote:
-> Add a new flag (AMDGPU_GEM_LIST_HANDLES_FLAG_IS_USERPTR) to the
-> DRM_IOCTL_AMDGPU_GEM_LIST_CONTEXTS ioctl.
-> 
-> This is required to allow for checkpoint and restore of userptr objects.
-> 
-> The existing struct drm_amdgpu_gem_list_handles_entry is used with the
-> userptr creation flags places in alloc_flags, while the alignment field
-> contains the userspace address.
-> 
-> Signed-off-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-> Reviewed-by: David Francis <David.Francis@amd.com>
+AMD General
 
-Looks good to me, but I think we still need the userspace code to merge that into amd-staging-drm-next.
+Reviewed-by: Emily Deng <Emily.Deng@amd.com>
 
-Reviewed-by: Christian König <christian.koenig@amd.com>
+Emily Deng
+Best Wishes
 
-Regards,
-Christian.
 
-> ---
->  drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c | 21 +++++++++++++++------
->  include/uapi/drm/amdgpu_drm.h           | 14 ++++++++++----
->  2 files changed, 25 insertions(+), 10 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c
-> index 65e7dd4aa14f..deaffdf66e5a 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c
-> @@ -1295,14 +1295,23 @@ int amdgpu_gem_list_handles_ioctl(struct drm_device *dev, void *data,
->  
->  		bo_entry = &bo_entries[bo_index];
->  
-> -		bo_entry->size = amdgpu_bo_size(bo);
-> -		bo_entry->alloc_flags = bo->flags & AMDGPU_GEM_CREATE_SETTABLE_MASK;
-> -		bo_entry->preferred_domains = bo->preferred_domains;
->  		bo_entry->gem_handle = id;
-> -		bo_entry->alignment = (u64)bo->tbo.page_alignment << PAGE_SHIFT;
-> +		bo_entry->size = amdgpu_bo_size(bo);
-> +		if (amdgpu_ttm_tt_is_userptr(bo->tbo.ttm)) {
-> +			u32 flags;
->  
-> -		if (bo->tbo.base.import_attach)
-> -			bo_entry->flags |= AMDGPU_GEM_LIST_HANDLES_FLAG_IS_IMPORT;
-> +			bo_entry->flags = AMDGPU_GEM_LIST_HANDLES_FLAG_IS_USERPTR;
-> +			amdgpu_ttm_tt_get_userptr(&bo->tbo, &bo_entry->userptr,
-> +						  &flags);
-> +			bo_entry->alloc_flags = flags;
-> +		} else {
-> +			bo_entry->alloc_flags = bo->flags & AMDGPU_GEM_CREATE_SETTABLE_MASK;
-> +			bo_entry->preferred_domains = bo->preferred_domains;
-> +			bo_entry->alignment = (u64)bo->tbo.page_alignment << PAGE_SHIFT;
-> +
-> +			if (bo->tbo.base.import_attach)
-> +				bo_entry->flags = AMDGPU_GEM_LIST_HANDLES_FLAG_IS_IMPORT;
-> +		}
->  
->  		bo_index += 1;
->  	}
-> diff --git a/include/uapi/drm/amdgpu_drm.h b/include/uapi/drm/amdgpu_drm.h
-> index 894fca0a79cc..cf2f78f3878d 100644
-> --- a/include/uapi/drm/amdgpu_drm.h
-> +++ b/include/uapi/drm/amdgpu_drm.h
-> @@ -851,6 +851,7 @@ struct drm_amdgpu_gem_op {
->  };
->  
->  #define AMDGPU_GEM_LIST_HANDLES_FLAG_IS_IMPORT	(1 << 0)
-> +#define AMDGPU_GEM_LIST_HANDLES_FLAG_IS_USERPTR	(1 << 1)
->  
->  struct drm_amdgpu_gem_list_handles {
->  	/* User pointer to array of drm_amdgpu_gem_bo_info_entry */
-> @@ -866,7 +867,7 @@ struct drm_amdgpu_gem_list_handles_entry {
->  	/* gem handle of buffer object */
->  	__u32 gem_handle;
->  
-> -	/* Currently just one flag: IS_IMPORT */
-> +	/* AMDGPU_GEM_LIST_HANDLES_FLAG_* */
->  	__u32 flags;
->  
->  	/* Size of bo */
-> @@ -875,11 +876,16 @@ struct drm_amdgpu_gem_list_handles_entry {
->  	/* Preferred domains for GEM_CREATE */
->  	__u64 preferred_domains;
->  
-> -	/* GEM_CREATE flags for re-creation of buffer */
-> +	/* GEM_CREATE flags for re-creation of buffer or drm_amdgpu_gem_userptr.flags */
->  	__u64 alloc_flags;
->  
-> -	/* physical start_addr alignment in bytes for some HW requirements */
-> -	__u64 alignment;
-> +	union {
-> +		/* physical start_addr alignment in bytes for some HW requirements - AMDGPU_GEM_LIST_HANDLES_FLAG_IS_USERPTR not in flags */
-> +		__u64 alignment;
-> +
-> +		/* drm_amdgpu_gem_userptr.addr for userptr objects - AMDGPU_GEM_LIST_HANDLES_FLAG_IS_USERPTR in flags */
-> +		__u64 userptr;
-> +	};
->  };
->  
->  #define AMDGPU_VA_OP_MAP			1
+
+>-----Original Message-----
+>From: amd-gfx <amd-gfx-bounces@lists.freedesktop.org> On Behalf Of
+>will.aitken@amd.com
+>Sent: Wednesday, December 9, 2026 5:04 AM
+>To: amd-gfx@lists.freedesktop.org
+>Cc: Lazar, Lijo <Lijo.Lazar@amd.com>; Aitken, Will <Will.Aitken@amd.com>
+>Subject: [PATCH] Revert "drm/amdgpu: Abort guest trn during ras reset"
+>
+>From: Will Aitken <will.aitken@amd.com>
+>
+>This reverts commit ca2f4ac0fd0532a3309122ecdcd06a649ca2f955.
+>
+>There is a race condition where on a host initiated reset, sometimes the g=
+uest is
+>waiting longer than it takes for NV_MAILBOX_POLL_FLR_TIMEDOUT.
+>After timing out, the guest currently unconditionally proceeds to do the f=
+ollowing
+>IDH_REQ_GPU_INIT_ACCESS, sees that the mailbox is down, assumes there's a
+>ras recovery underway and drops the request for full access.  Programming =
+registers
+>via the rlcg fails after that and the guest cannot recover. Reverting unti=
+l a safer solution
+>is found.
+>
+>Signed-off-by: Will Aitken <will.aitken@amd.com>
+>---
+> drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c |  2 +-
+>drivers/gpu/drm/amd/amdgpu/amdgpu_virt.h |  2 +-
+> drivers/gpu/drm/amd/amdgpu/mxgpu_ai.c    |  7 ++----
+> drivers/gpu/drm/amd/amdgpu/mxgpu_nv.c    | 30 +++++++-----------------
+> 4 files changed, 13 insertions(+), 28 deletions(-)
+>
+>diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c
+>b/drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c
+>index 0af34b036ca8..cf04deaca15b 100644
+>--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c
+>+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c
+>@@ -84,7 +84,7 @@ int amdgpu_virt_request_full_gpu(struct amdgpu_device *a=
+dev,
+>bool init)
+>
+>       if (virt->ops && virt->ops->req_full_gpu) {
+>               r =3D virt->ops->req_full_gpu(adev, init);
+>-              if (r && r !=3D -EBUSY) {
+>+              if (r) {
+>                       adev->no_hw_access =3D true;
+>                       return r;
+>               }
+>diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_virt.h
+>b/drivers/gpu/drm/amd/amdgpu/amdgpu_virt.h
+>index 7b0066758119..162dbe5d07c3 100644
+>--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_virt.h
+>+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_virt.h
+>@@ -106,7 +106,7 @@ struct amdgpu_virt_ops {
+>       int (*reset_gpu)(struct amdgpu_device *adev);
+>       void (*ready_to_reset)(struct amdgpu_device *adev);
+>       int (*wait_reset)(struct amdgpu_device *adev);
+>-      int (*trans_msg)(struct amdgpu_device *adev, enum idh_request req,
+>+      void (*trans_msg)(struct amdgpu_device *adev, enum idh_request req,
+>                         u32 data1, u32 data2, u32 data3);
+>       void (*ras_poison_handler)(struct amdgpu_device *adev,
+>                                       enum amdgpu_ras_block block);
+>diff --git a/drivers/gpu/drm/amd/amdgpu/mxgpu_ai.c
+>b/drivers/gpu/drm/amd/amdgpu/mxgpu_ai.c
+>index e9e3bf792569..e8986142752c 100644
+>--- a/drivers/gpu/drm/amd/amdgpu/mxgpu_ai.c
+>+++ b/drivers/gpu/drm/amd/amdgpu/mxgpu_ai.c
+>@@ -126,9 +126,8 @@ static int xgpu_ai_poll_msg(struct amdgpu_device *adev=
+,
+>enum idh_event event)
+>       return -ETIME;
+> }
+>
+>-static int xgpu_ai_mailbox_trans_msg (struct amdgpu_device *adev,
+>-            enum idh_request req, u32 data1, u32 data2, u32 data3)
+>-{
+>+static void xgpu_ai_mailbox_trans_msg (struct amdgpu_device *adev,
+>+            enum idh_request req, u32 data1, u32 data2, u32 data3) {
+>       u32 reg;
+>       int r;
+>       uint8_t trn;
+>@@ -169,8 +168,6 @@ static int xgpu_ai_mailbox_trans_msg (struct amdgpu_de=
+vice
+>*adev,
+>               dev_err(adev->dev, "Doesn't get ack from pf, continue\n");
+>
+>       xgpu_ai_mailbox_set_valid(adev, false);
+>-
+>-      return r;
+> }
+>
+> static int xgpu_ai_send_access_requests(struct amdgpu_device *adev, diff =
+--git
+>a/drivers/gpu/drm/amd/amdgpu/mxgpu_nv.c
+>b/drivers/gpu/drm/amd/amdgpu/mxgpu_nv.c
+>index f6e99b07c074..711b68dee577 100644
+>--- a/drivers/gpu/drm/amd/amdgpu/mxgpu_nv.c
+>+++ b/drivers/gpu/drm/amd/amdgpu/mxgpu_nv.c
+>@@ -82,22 +82,12 @@ static uint8_t xgpu_nv_peek_ack(struct amdgpu_device
+>*adev)
+>       return RREG8(NV_MAIBOX_CONTROL_TRN_OFFSET_BYTE) & 2;  }
+>
+>-static bool xgpu_nv_rcvd_ras_intr(struct amdgpu_device *adev) -{
+>-      enum idh_event msg =3D xgpu_nv_mailbox_peek_msg(adev);
+>-
+>-      return (msg =3D=3D IDH_RAS_ERROR_DETECTED || msg =3D=3D 0xFFFFFFFF)=
+;
+>-}
+>-
+> static int xgpu_nv_poll_ack(struct amdgpu_device *adev)  {
+>       int timeout  =3D NV_MAILBOX_POLL_ACK_TIMEDOUT;
+>       u8 reg;
+>
+>       do {
+>-              if (xgpu_nv_rcvd_ras_intr(adev))
+>-                      return -EBUSY;
+>-
+>               reg =3D RREG8(NV_MAIBOX_CONTROL_TRN_OFFSET_BYTE);
+>               if (reg & 2)
+>                       return 0;
+>@@ -151,7 +141,7 @@ static int xgpu_nv_poll_msg(struct amdgpu_device *adev=
+,
+>enum idh_event event)
+>       return -ETIME;
+> }
+>
+>-static int xgpu_nv_mailbox_trans_msg(struct amdgpu_device *adev,
+>+static void xgpu_nv_mailbox_trans_msg (struct amdgpu_device *adev,
+>             enum idh_request req, u32 data1, u32 data2, u32 data3)  {
+>       int r;
+>@@ -164,9 +154,6 @@ static int xgpu_nv_mailbox_trans_msg(struct amdgpu_dev=
+ice
+>*adev,
+>        * will return immediatly
+>        */
+>       do {
+>-              if (xgpu_nv_rcvd_ras_intr(adev))
+>-                      return -EBUSY;
+>-
+>               xgpu_nv_mailbox_set_valid(adev, false);
+>               trn =3D xgpu_nv_peek_ack(adev);
+>               if (trn) {
+>@@ -188,8 +175,6 @@ static int xgpu_nv_mailbox_trans_msg(struct amdgpu_dev=
+ice
+>*adev,
+>               dev_err(adev->dev, "Doesn't get ack from pf, continue\n");
+>
+>       xgpu_nv_mailbox_set_valid(adev, false);
+>-
+>-      return r;
+> }
+>
+> static int xgpu_nv_send_access_requests_with_param(struct amdgpu_device *=
+adev,
+>@@ -207,11 +192,7 @@ static int
+>xgpu_nv_send_access_requests_with_param(struct amdgpu_device *adev,
+>               goto out;
+>       }
+>
+>-      r =3D xgpu_nv_mailbox_trans_msg(adev, req, data1, data2, data3);
+>-      if (r =3D=3D -EBUSY) {
+>-              dev_warn(adev->dev, "Ras interrupt detected, dropping reque=
+st
+>0x%x\n", req);
+>-              goto out;
+>-      }
+>+      xgpu_nv_mailbox_trans_msg(adev, req, data1, data2, data3);
+>
+>       switch (req) {
+>       case IDH_REQ_GPU_INIT_ACCESS:
+>@@ -619,6 +600,13 @@ static void xgpu_nv_ras_poison_handler(struct
+>amdgpu_device *adev,
+>       }
+> }
+>
+>+static bool xgpu_nv_rcvd_ras_intr(struct amdgpu_device *adev) {
+>+      enum idh_event msg =3D xgpu_nv_mailbox_peek_msg(adev);
+>+
+>+      return (msg =3D=3D IDH_RAS_ERROR_DETECTED || msg =3D=3D 0xFFFFFFFF)=
+; }
+>+
+> static int xgpu_nv_req_ras_err_count(struct amdgpu_device *adev)  {
+>       return xgpu_nv_send_access_requests(adev,
+>IDH_REQ_RAS_ERROR_COUNT);
+>--
+>2.43.0
 
