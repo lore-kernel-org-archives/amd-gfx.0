@@ -2,97 +2,93 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3FAA606A31A
-	for <amd-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 22:06:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 628F9606A31D
+	for <amd-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 22:15:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xvPm2Naa
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vA/82OuX
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3168010E790;
-	Wed,  9 Dec 2026 22:06:52 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id F2B8E112736;
+	Wed,  9 Dec 2026 22:15:11 +0000 (UTC)
 Received: from mail-oo1-f53.google.com (mail-oo1-f53.google.com
  [209.85.161.53])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CD30D10ECB5
- for <amd-gfx@lists.freedesktop.org>; Wed,  9 Dec 2026 22:06:45 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9560A10ECB5
+ for <amd-gfx@lists.freedesktop.org>; Wed,  9 Dec 2026 22:15:05 +0000 (UTC)
 Received: by mail-oo1-f53.google.com with SMTP id
- 006d021491bc7-6ddaf3b8defso100908eaf.3
- for <amd-gfx@lists.freedesktop.org>; Wed, 09 Dec 2026 14:06:45 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796854005; cv=none;
+ 006d021491bc7-71ac8129d95so72493eaf.2
+ for <amd-gfx@lists.freedesktop.org>; Wed, 09 Dec 2026 14:15:05 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796854505; cv=none;
  d=google.com; s=arc-20260327;
- b=ao78MzhffmuqAusPexNTA+FLXLxxJQc0sNb7eX5/H1ouEYB08/z5jHkN14qJgvI0vi
- h+qBM3PgXpR7nelATn27EXW3YuXILgXgLIYC/NSYIe5Ozc6ORLZoEUHOAMyG25rtUAc9
- ZvStwgnXp0eEJdbwIX/9Stan8wTQ9jUq0p0ndXItyoDH2mUpNQpJQLoQ1Sh0G5uLChAr
- jU7wbZku8p9mcKfvPEM4NnfBCOa/4c8+vthfu1BWTgDczjzrQIe/IwRatOalxgDq5ZUp
- bmxVVGOH6PMaG8JdG6Xr717lcbk7D91pzlkeOG9KQU46P2HYtcMl83f1SId4tQQTbwDs
- 6usQ==
+ b=HClZ36fzUu6YNx1PnprSDWA2xSqSAIOLKdZ3vaUhrTcD6ZBAZEcRIpzf23aEtQ+jpy
+ F+Wk5j/grHUzxed0/Za39rTBati2oaxfFWg7iV1L8Ojhvbb+2K28ocwvNu5bcUY4cLFz
+ WEPi1odZtVRd9ijnUzHYcJYhIgLmfurtjLWcIOX/7ga6POvTEVZwBeT8W/J6QnaM3d50
+ TNpbn/Ulhdm/TZYIRPpYXeUgJF7D3rcO8nmNXoNy48L3wNb9tv/Sv1MKlSmDxJcTk/Cv
+ KaivpmCozdIKrhW+kaB/PhojNBNRbPeg4V7nWbCJv2347l+5i5ueDdL4fZA3IY2GexZ/
+ 9KlQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
  s=arc-20260327; 
  h=content-transfer-encoding:cc:to:subject:message-id:date:from
  :in-reply-to:references:mime-version:dkim-signature;
- bh=C+Mk7OQKiIQx5TakX3qoVZ286JdN6xMEHy1RWMJdCJk=;
- fh=frqUQmjqptvN9EHETHod6QNqpUXBwNPuCpXKa2gGiDE=;
- b=iGwxOpKcIU4R+L5/ld+mLtnnEmwOq8mG8t9z76Z/7sGIwVR9lY0KNiqo3d+pyBff9z
- 1Mskt17Mrxtn/30NbPwoTFqtfyBZ5V5BPHrYU14rCt2SevG4bqhqhkxIoZZ70FrvSWrU
- AMhmxbwptf1XqLunxnlJY4qwVcw7Paa26rtw+bV903X4eSsqjmE9KGnUq8lHTECb01PC
- HyXHVePHya93EfJZ0CtkZlvmJvVz3l7zBd942np7rhD6E5O6g1ebqcGzgzXQM4WcdRZS
- yz+Hugmy6wii4oykadk/5XhO77IZaKOADKg88SCrcrpADToKLAOT++7ksBPNVDjDTTVm
- j55g==; darn=lists.freedesktop.org
+ bh=sUmR51R0gJO99XUNuwD3kG4AQoXHiF7MBP0sMzhOkco=;
+ fh=wB38cO7O3dA/EXJv7kNztzII7psFqoNcT91ZP+pNfYI=;
+ b=Yl78O3gnWPwgBRXV1hlDAfiz2OkCQEZXE4HG+cNa34GwGe2ukUci3yzXdfWW8bMqt+
+ SEX0liHnBGfUNDn584PgP3spR12J3kPdKOVQxJyh+us7zFCy+vhYXOCvD74uMLKSndMW
+ kozuuhyjwZJEbZT1eI8c0gC07AlDW3+V8iqkhpNNe6rFj4WIQEbSTE43JwnYrrJkudk+
+ t72+Baw7JTqfMdLRbfYe/9LKrTg7JwPOJzcB4IWErAgrmBvCNYAgaXTmCoNBXCsAgRY/
+ iXy2iSUi1v4PlA9Ethd6LQpR/IVfCNoyp7sKwApUyIoSBHsCviLsbKRrChCvp6nyq9Bs
+ Y4Xg==; darn=lists.freedesktop.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796854005; x=1797458805; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1796854505; x=1797459305; darn=lists.freedesktop.org;
  h=content-transfer-encoding:content-type:cc:to:subject:message-id
  :date:from:in-reply-to:references:mime-version:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=C+Mk7OQKiIQx5TakX3qoVZ286JdN6xMEHy1RWMJdCJk=;
- b=xvPm2NaafaHyNpathN+3SfLQQsiVOdWSt4cnt4+dTcMTwRIYfBGe9tva9NcNlU/K49
- 7FlmuzHKmUtCtEJHydh6+K/O0EhI7MtzRX2pVx7NikLwuQ0dVj+FQr9+LbXbRKYKMGSJ
- c+T4ODC8QUpHka0l+DirAqNrk9g0Rrrp02oy6RxXyo9kp2KkfSzLTBWgoPUbLT3BU2Si
- kumFHeg45HVAlW42uivBrjHMvBfksIrp14mgXkC6acTpbHGeh0ZnfTrpHSFzzytKfRuU
- ZUyMgUwZ2KQpWCvrOrxzw+R80L8/wLcVC5BUtUVHYq5+0OxAhqEi8rlEtnQbk/TFOe3x
- Tdvw==
+ bh=sUmR51R0gJO99XUNuwD3kG4AQoXHiF7MBP0sMzhOkco=;
+ b=vA/82OuXeuEY1Y0dm/F3p1h96y94vPNnmcR/xJZ4LJjNx/fauyeHQnRpqP7bIBZ396
+ t0TbU2PTuRkTjHuOn+xmeNsqVCOofQlAnjBtDKKoIEkIlk5NkMsKwdHclbNle9WFLY5O
+ cq30WaGu+bUVY6pM//646PpvgulbT1pFb0Bv34p/IM+bVaPvHKo45lNMwGDAQ6Qy2nAm
+ 3mwVtX+HTJKUjb3p1A8w11jaMG795I+DswRZYx+jF0bpgYAJr7XpnYho4ivQM98hBUmg
+ DE750nkP3ggDPvCMsAvyv5Rl4W1q0JrD6HXPBNitJoXGf7wyoxtf0DY3Ksla4e0Ktfuk
+ 2WPw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796854005; x=1797458805;
+ d=1e100.net; s=20260707; t=1796854505; x=1797459305;
  h=content-transfer-encoding:content-type:cc:to:subject:message-id
  :date:from:in-reply-to:references:mime-version:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=C+Mk7OQKiIQx5TakX3qoVZ286JdN6xMEHy1RWMJdCJk=;
- b=zh0D1kibVXAZstYGG0j9bbZdsx5EkEMkOmCfAdTF41m1AxnAxFDjpuJid6DmAyxLEs
- MmLt37XZ8iOo2O8CyEmlxs8LIrd29wW3hf0JqxXzbdtuxWl4vY34lSEF3yw+sE/wscYn
- 7cvFUWC/NgXswNmsY+/gPyg0kEbVsZ9jsKkIw1W9+Lg5gsJDtrP3rrVCOTWeAWgCER9M
- VzFcSRQM/mj+BO1FRBDHjPsmPa827a2JkucfPvJsdo2ioimiQpS5TQga59izwcL2fKeL
- bl2JBBLcYopfDyjSRftDVSyuT0nB23ziJCrWdRJaas0YvWCd/KLEoU+g12Hbi8o7DLU4
- 2imw==
-X-Forwarded-Encrypted: i=1;
- AL+hErGFpuRvos8pOUd3QO9tJHtvrOx1lJna6JPnT37yq67u3O/q6Q3VdYUfD1d4HVBx7vdduR6bIxYh@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z9rPl725p5lIO3kiBoqdepGVguj5KLVMPlbT5L+FdiqNuP3GJJx
- 3N/H28gg6O7gONUEECXf+nzmu5gx5/gJV4gAkbtIME9y6AFffFiz445iRFIxQH68sYWzY6xnOW+
- s42t1U91BgtT5W/1iP/mk49pJXdwnMZ0=
-X-Gm-Gg: AZFdTZdReLh028+myo9MGuVfCKFHKphUPvjmZ30MpvdLE0/Ji9i+3wajGZbBFw0BV1J
- zecyAFfvQAw0a6gWLF96K7bNT/YEqNxXTgk172p5OOFff/ypWT6X/7L3GWTyvqLvPpL3llVmrF3
- 356u9N2QvZMXE/tAWTnbrgUmiqACaKacRwOFXv2RSzVLvQyuf6C99fYtlwOebJZ/7cm2rJrmz9Z
- 3kRI53roDMV0delwX5NVbVwfglzPhn58S9/OzCZSUs9pGKMW3u02M/qSGW763RVm6A+azYdOWc9
- II0by0xWYrFsvvV3O6u69TAYpxrzUkboVPw5RuQsPpEnS+Rvkxdf+546l5XcCn3Q0fg4DBdZE1u
- Wbq43/Zo9pczI48xi/BefHc0/WnIS5gjo27LMUcFKSV2p7kPcur+/66/VbqYu8y+yYdV+11dVIH
- jqmtnEugCjWdONOVNvT8QzuLh7UXZDaVtslC64BbsE+ipEgFDfXVgxQiMOlXE=
-X-Received: by 2002:a05:6820:8585:20b0:71a:ed80:f0 with SMTP id
- 006d021491bc7-71c30c12179mr2261701eaf.2.1796854004961; Wed, 09 Dec 2026
- 14:06:44 -0800 (PST)
+ bh=sUmR51R0gJO99XUNuwD3kG4AQoXHiF7MBP0sMzhOkco=;
+ b=ea4GbzqDqnophhACD0bdsQiW1OSSwXEks1v9FgDzhJ9oASS06z+SNVwoJ5LZ8ikHNd
+ iJYo+5E3bs3zO7bjTKGlmST7K/4bv9m3N3zukwdgoKIsW5BSi27KUpiDf4ICqIBHkNE0
+ WQG8hIzJ0pdTGJDHTuwgyTroiSW41SUOGtEkIpH0W02x9bk+2YK1qWAYVgHAqpcuRiLH
+ HYV5SJOH80hxo7eTAOnrK537VEiEms7CQD8qrM/W0yKJj3MW4sCtAwQDzSGPIth+BVMB
+ dA65OVMtRAj0gAdLfG+kGyxy54ooG3+84pCWpE8luKIgaOk1WUDe7PN3VJhVUVwJc7JA
+ fPOg==
+X-Gm-Message-State: APuU4Z+SBDE5gKpIXywYfnqnMcYRrP6it186sIFvDFNfDFVe5DAXqWtH
+ 3SyE4iwfMAZcq0zpvJfZHAoZ0u2zfrbj0EwwtYEwkUgFV4ufZfT3bJiqEn2T9AJaSR/2B5DovHr
+ s1aN/2+B9gyIP5aITIhe/oEeEHZyQIGHykg==
+X-Gm-Gg: AZFdTZdtAs8jAAVAvXhvgO4u48SnUZx6fVHZ1YRUxz2sIP0o8Sitiv9Ql9B7Ckk30sN
+ jPEMVfN++9DSaIsHlXCdTizFRbhxe5rV8HO6z4Wyv4g+mkJcD25tjBA2MRymdtXcYgbOstS8+Oy
+ 3jfV7TTuI/Xv9P2WH3uMEMkg4cB2tAcV19KwAdkt6yALVzkqd2zFATxijxDRbRMzEdGCn1ZUuow
+ ylwBgVS9h1rkPV97rH3ofkWwENOVhc8hr3qpjVIrqHefqfw7o0BuqXWB0R2J7hxVePXr5xy7Ae3
+ P9CEZ3UYla+t7BKrtlrrG2+AkOSEhcFg0bYs3pPcifURMj48R0aifZFJMswdzyVcI6eTqrurH3J
+ Qeuxb6WHzZFrbH4p9564DoKoVmC6e824Nu5JdsHxkIFwf9zO4h2T2d9/4sRnnDv3/HcPK5hrVw/
+ Arh+Oef3awTvM71SE82kq3t0TxJBeLT5ISWH5s8O0GTe/ma3uro5z9iS8sCwM=
+X-Received: by 2002:a05:6820:3399:10b0:71c:279f:c8b7 with SMTP id
+ 006d021491bc7-71c30a1e115mr2500519eaf.0.1796854504810; Wed, 09 Dec 2026
+ 14:15:04 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261202155137.1102730-1-alexander.deucher@amd.com>
- <20261202155137.1102730-9-alexander.deucher@amd.com>
- <CH1PPF2C6B99E0C5DFBE6D74CE2BBDF23D9FF4C2@CH1PPF2C6B99E0C.namprd12.prod.outlook.com>
- <CADnq5_OTE8sF9cCnuZVH_YrpRcqha6CF_ORgitB_1m-uoZBkZw@mail.gmail.com>
- <CH1PPF2C6B99E0C4FAB657B7A5BE70ED1E2FF4B2@CH1PPF2C6B99E0C.namprd12.prod.outlook.com>
-In-Reply-To: <CH1PPF2C6B99E0C4FAB657B7A5BE70ED1E2FF4B2@CH1PPF2C6B99E0C.namprd12.prod.outlook.com>
+References: <20261117072353.537506-1-Prike.Liang@amd.com>
+In-Reply-To: <20261117072353.537506-1-Prike.Liang@amd.com>
 From: Alex Deucher <alexdeucher@gmail.com>
-Date: Wed, 9 Dec 2026 17:06:33 -0500
-X-Gm-Features: Aa3M54onrRACSfqQHs26sW0g9orq07VO4zBVYR97mSUzRsNzxqdSh1zMnv_Prek
-Message-ID: <CADnq5_OJXqUA_ZfDwc7vX2Uv=A57=UPO0gvtw8wYOs0dT7P2OQ@mail.gmail.com>
-Subject: Re: [PATCH 09/11] drm/amdgpu: add UAPI to create user queue gangs
-To: "Mohan Marimuthu, Yogesh" <Yogesh.Mohanmarimuthu@amd.com>
-Cc: "Deucher, Alexander" <Alexander.Deucher@amd.com>, 
- "amd-gfx@lists.freedesktop.org" <amd-gfx@lists.freedesktop.org>
+Date: Wed, 9 Dec 2026 17:14:51 -0500
+X-Gm-Features: Aa3M54plRPE2sdqp6QXhR29_qd-nDUMN1MhGOcbs_dxhXn0KTpYhRpaQg0yK8Xg
+Message-ID: <CADnq5_Mj-RrJhXD6WNHG2oTwZw-wFCRtAKhHmJ8m1b5S+qXkxQ@mail.gmail.com>
+Subject: Re: [PATCH RESEND 1/4] drm/amdgpu: add UAPI for user queue query
+ status
+To: Prike Liang <Prike.Liang@amd.com>
+Cc: amd-gfx@lists.freedesktop.org, Alexander.Deucher@amd.com, 
+ Christian.Koenig@amd.com, Pierre-eric.Pelloux-prayer@amd.com, 
+ Sunil Khatri <sunil.khatri@amd.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 X-BeenThere: amd-gfx@lists.freedesktop.org
@@ -113,101 +109,69 @@ X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thanks.  What about the doorbell offset query?
+On Tue, Nov 17, 2026 at 2:24=E2=80=AFAM Prike Liang <Prike.Liang@amd.com> w=
+rote:
+>
+> From: Alex Deucher <alexander.deucher@amd.com>
+>
+> Add an API to query whether a queue is broken because it is hung or
+> VRAM has been lost. Report either condition through a single BROKEN flag.
+>
+> Reviewed-by: Christian K=C3=B6nig <christian.koenig@amd.com>
+> Reviewed-by: Sunil Khatri <sunil.khatri@amd.com>
+> Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+> Reviewed-by: Prike Liang <Prike.Liang@amd.com>
 
-Alex
+I think just squash all these patches into two.  One to add the UAPI
+and one for the implementation.  You did most of the work so feel free
+to take ownership of the patches.  Include a link the the proposed
+mesa and libdrm changes and you can add:
+Reviewed-by: Alex Deucher <alexander.deucher@amd.com>
 
-On Wed, Dec 2, 2026 at 11:26=E2=80=AFPM Mohan Marimuthu, Yogesh
-<Yogesh.Mohanmarimuthu@amd.com> wrote:
+> ---
+>  include/uapi/drm/amdgpu_drm.h | 11 +++++++++++
+>  1 file changed, 11 insertions(+)
 >
-> Public
+> diff --git a/include/uapi/drm/amdgpu_drm.h b/include/uapi/drm/amdgpu_drm.=
+h
+> index 29009f6aabde..a1da2833610f 100644
+> --- a/include/uapi/drm/amdgpu_drm.h
+> +++ b/include/uapi/drm/amdgpu_drm.h
+> @@ -340,6 +340,7 @@ union drm_amdgpu_ctx {
+>  /* user queue IOCTL operations */
+>  #define AMDGPU_USERQ_OP_CREATE 1
+>  #define AMDGPU_USERQ_OP_FREE   2
+> +#define AMDGPU_USERQ_OP_QUERY_STATUS   3
 >
-> Hi Alex,
+>  /* queue priority levels */
+>  /* low < normal low < normal high < high */
+> @@ -352,6 +353,9 @@ union drm_amdgpu_ctx {
+>  /* for queues that need access to protected content */
+>  #define AMDGPU_USERQ_CREATE_FLAGS_QUEUE_SECURE  (1 << 2)
 >
-> mesa MR for gang submission is https://gitlab.freedesktop.org/mesa/mesa/-=
-/merge_requests/46550.
+> +/* the queue is broken because it is hung or VRAM was lost */
+> +#define AMDGPU_USERQ_QUERY_STATUS_FLAGS_BROKEN  (1 << 0)
+> +
+>  /*
+>   * This structure is a container to pass input configuration
+>   * info for all supported userqueue related operations.
+> @@ -433,9 +437,16 @@ struct drm_amdgpu_userq_out {
+>         __u32 _pad;
+>  };
 >
-> Thank you,
-> Yogesh
+> +/* The structure to carry output of userqueue ops */
+> +struct drm_amdgpu_userq_out_query_state {
+> +       __u32 flags;
+> +       __u32 _pad;
+> +};
+> +
+>  union drm_amdgpu_userq {
+>         struct drm_amdgpu_userq_in in;
+>         struct drm_amdgpu_userq_out out;
+> +       struct drm_amdgpu_userq_out_query_state out_qs;
+>  };
 >
-> ________________________________
-> From: Alex Deucher <alexdeucher@gmail.com>
-> Sent: Thursday, December 3, 2026 4:32 AM
-> To: Mohan Marimuthu, Yogesh <Yogesh.Mohanmarimuthu@amd.com>
-> Cc: Deucher, Alexander <Alexander.Deucher@amd.com>; amd-gfx@lists.freedes=
-ktop.org <amd-gfx@lists.freedesktop.org>
-> Subject: Re: [PATCH 09/11] drm/amdgpu: add UAPI to create user queue gang=
-s
+>  /* GFX V11 IP specific MQD parameters */
+> --
+> 2.34.1
 >
-> On Wed, Dec 2, 2026 at 11:26=E2=80=AFAM Mohan Marimuthu, Yogesh
-> <Yogesh.Mohanmarimuthu@amd.com> wrote:
-> >
-> > Public
-> >
-> >
-> > This patch is Acked-by: Yogesh Mohan Marimuthu <yogesh.mohanmarimuthu@a=
-md.com>
->
-> Do you have a link to the mesa MRs which use these?
->
-> Alex
->
-> >
-> > ________________________________
-> > From: Alex Deucher <alexander.deucher@amd.com>
-> > Sent: Wednesday, December 2, 2026 9:21 PM
-> > To: amd-gfx@lists.freedesktop.org <amd-gfx@lists.freedesktop.org>
-> > Cc: Deucher, Alexander <Alexander.Deucher@amd.com>; Mohan Marimuthu, Yo=
-gesh <Yogesh.Mohanmarimuthu@amd.com>
-> > Subject: [PATCH 09/11] drm/amdgpu: add UAPI to create user queue gangs
-> >
-> > Queues in a gang will schedule together.
-> >
-> > v2: leader/follower rename
-> >
-> > Cc: Yogesh Mohan Marimuthu <yogesh.mohanmarimuthu@amd.com>
-> > Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-> > ---
-> >  include/uapi/drm/amdgpu_drm.h | 11 +++++++++++
-> >  1 file changed, 11 insertions(+)
-> >
-> > diff --git a/include/uapi/drm/amdgpu_drm.h b/include/uapi/drm/amdgpu_dr=
-m.h
-> > index 2379618f5df1f..b805b05e9e45e 100644
-> > --- a/include/uapi/drm/amdgpu_drm.h
-> > +++ b/include/uapi/drm/amdgpu_drm.h
-> > @@ -340,6 +340,7 @@ union drm_amdgpu_ctx {
-> >  /* user queue IOCTL operations */
-> >  #define AMDGPU_USERQ_OP_CREATE  1
-> >  #define AMDGPU_USERQ_OP_FREE    2
-> > +#define AMDGPU_USERQ_OP_CREATE_GANG    3
-> >
-> >  /* queue priority levels */
-> >  /* low < normal low < normal high < high */
-> > @@ -422,6 +423,15 @@ struct drm_amdgpu_userq_in {
-> >          __u64 mqd_size;
-> >  };
-> >
-> > +struct drm_amdgpu_userq_in_create_gang {
-> > +       /** AMDGPU_USERQ_OP_* */
-> > +       __u32   op;
-> > +       __u32   pad;
-> > +       /** Queue ids passed for operation USERQ_OP_CREATE_GANG */
-> > +       __u32   leader_queue_id;
-> > +       __u32   follower_queue_id;
-> > +};
-> > +
-> >  /* The structure to carry output of userqueue ops */
-> >  struct drm_amdgpu_userq_out {
-> >          /**
-> > @@ -435,6 +445,7 @@ struct drm_amdgpu_userq_out {
-> >
-> >  union drm_amdgpu_userq {
-> >          struct drm_amdgpu_userq_in in;
-> > +       struct drm_amdgpu_userq_in_create_gang in_cg;
-> >          struct drm_amdgpu_userq_out out;
-> >  };
-> >
-> > --
-> > 2.56.1
-> >
