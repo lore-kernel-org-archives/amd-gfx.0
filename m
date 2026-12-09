@@ -2,160 +2,123 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A68D0606A31D
-	for <amd-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 02:20:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E944D606A31D
+	for <amd-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 03:17:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=c991b1lX
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=SV+iQyNN
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8265010FF8D;
-	Wed,  9 Dec 2026 02:20:36 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E447F10EBBD;
- Wed,  9 Dec 2026 02:20:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796782833; x=1828318833;
- h=date:from:to:cc:subject:message-id:references:
- content-transfer-encoding:in-reply-to:mime-version;
- bh=TvL+24BDjMTuClQLP9kMcae2GEv2y/MWIQTsc7HSNUo=;
- b=c991b1lX4E9uGdUfJlb1u7mUuxnmVswL5eSYw41SYf1zeJCi3CGwTxn2
- cwQnqVCoMUU+uTp0H8N4gSBF+iYUYmQz0AXrLcLR1hFfj0OCRiUYwIupJ
- hrtMKSjT/uzraLVtazx8kwiO1mGClSunSCMJADIsdYKdoHPEau9gnCHdE
- 2XuJau4BmS6hyBATpArtz1LBOfhvpp1FKyEV8uYsuTkcpWwiL1zu+Zf/z
- WBou1frIrtIGtqAoYuLkZUAmDFz17BiNSfaHaAYyDsRsRrnjcEz75+9qp
- SLiD0UBANkrjdfWgarLglrGWbWxCDMedq137Mu8Wk09O7BFVVoLve35Im w==;
-X-CSE-ConnectionGUID: eXHN0h3dRvCzbury2lBD3w==
-X-CSE-MsgGUID: wW/d6FZaSEWqX4ViiGKkjw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5632049"
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5632049"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
- by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 08 Dec 2026 18:20:32 -0800
-X-CSE-ConnectionGUID: Gzz41L6IQyO12AhXx38ZKQ==
-X-CSE-MsgGUID: a5nA/hhMStukuwDO9LHrrw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15555870"
-Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
- by fmviesa006.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 08 Dec 2026 18:20:29 -0800
-Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
- fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Tue, 8 Dec 2026 18:20:28 -0800
-Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
- FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Tue, 8 Dec 2026 18:20:28 -0800
-Received: from SA9PR02CU001.outbound.protection.outlook.com (40.93.196.43) by
- edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Tue, 8 Dec 2026 18:20:30 -0800
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8C18210E53A;
+	Wed,  9 Dec 2026 03:16:55 +0000 (UTC)
+Received: from BYAPR05CU005.outbound.protection.outlook.com
+ (mail-westusazon11010026.outbound.protection.outlook.com [52.101.85.26])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C1C2810E53A
+ for <amd-gfx@lists.freedesktop.org>; Wed,  9 Dec 2026 03:16:48 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=cyOWZhum5oOKu1xeiMvLRVnFJ4Wx+Z7xD+iRUi6SLuIEqmzImPM0/h2SyY3/PGmKjHbH3nQYGdKELvHgBIWAvLL0MUt5E2dMKzSHKrtclxls3d441/g+nCFMEaypGwItSg79pgyg91z5NU/bAoqFCJga4UkNNrgVYC7Iedx2C/hmikrquZR7TgIJ9V2pxFzyO2IiwjekVvSjdoE3fREYZWU8kVVLpAcnZWvi8X0ywZnK5+F3ingsvwLbSz8OxXGyQSsjoNYnOLuKXJ0RDLcQHC4CnY27eIgZqh7tvJ9osVFHrUNvLFFSuCt5MAT7dniW9OD9d3jrqmdgo1/IPjuucw==
+ b=aSW6viZKNcHaM4tHzKTal10seOznrL0PKtT0f3QC7zgsW+Ho/u++5Kz+EvpZqby/nRwMSLKXg6cbFGjaaUFBwF+L8RQMCkBnpq/t17RrJNxvZkiMoBZdcXggWw5D2dswuaOucnJxR/Y/3FFD/E5le/I9CQLGgXCYvmEiaOrR/LqR6vZsKbCA99rLeaxO2PxJYYaeoOEdca7gf71Nxzbxrz/NZXmhJPgt3ItA5iu3V/LdniNJ6qoYPSAWyr+NsKmHE/bXDo7QjsIPd319tDkohIEBj39gecMtcO1R/eX20WsQYwqzY+abT6qgw6qtRvpFySEDNcGmpRSOZ6gpJSFKng==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=GNSNXvNmYI4ey+YDwKM9omS2N/GeVD5Bp+hqfrOmWlE=;
- b=phUY704PN9AJ7AUR430zjLQBwqoDMzo6kFIM7OpK6+ETedwAkyKxix+swJ94abHHWo3JnOtd9Tf/8T9Sje92VlzLfjmpBc9jvtfJkV+//fbsjS6B1Lt1EFxCdIFAvdkuXsFR0c5VQCQYZycT2rgPkAHP3wtbepT9TGSJgenIb+onuY3XODCPgoej6H+VHroD3GSLtrZiScupOAxJ/PVbhBCT+IKGzmj8xDKXrZ4PWEaxlUvfs9u3SIjh7UqsFPMEk72wHFaVcvFE058eaYAtpW0TPHJMjvTFtrnOrpoOPgcT14XzIP2eDo/c6Exvj9tVB1km6VjTJtENdk0T+o1RcQ==
+ bh=frWyHFhRMCVV24EhJKEYdRNE86XD5sk00KK5mOMSKes=;
+ b=gYQdZXRARb3J/PNIOOaGvgK87rX6OJyaSsNKN+h5M2c1YnfPsYkP0eIByxOJnlBG34JcgF1uKuHirMYgvwYgeT4ZtKqZ9tJBYvwxk3I2xflM74A4Mdry7g3c3CT7iENUjVn9RVui2GUvJcQk8EojhVMvwtIBaR1PmCSWs9EttPpRXLIciZL04bvwhPJ06ATeVyTcDjPU56gG5F5GKIN5VnFYOFlhRbTrEXjXDmthSkhHmQ6G4srKP1kN0R2ptjXsnyIIAF5dTdAfSZvj4yS0fteAD9kPyKnOKQ9dqPxQC4zN8E42Rx5B2/9AzYxzLm9iOXmK4YguBb2lfngnIJtjaw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from CO1PR11MB4787.namprd11.prod.outlook.com (2603:10b6:303:95::23)
- by DSVPR11MB9719.namprd11.prod.outlook.com (2603:10b6:8:352::22) with
- Microsoft SMTP Server (version=TLS1_2,
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=frWyHFhRMCVV24EhJKEYdRNE86XD5sk00KK5mOMSKes=;
+ b=SV+iQyNN5QFvw+sWlLGIyhbSwfTLoB6HPvfVhABQfDpo375WzmVuTRMn4lv4gGmfrSNAKlHJOZaOPVhgB8z+6f/pz9G11Hbc1Npt04CdCo239U8U6j0QxJGOl1u1D6qVmqaWYuQJit0F+L6ldHuDOrNMcPUDWPEsySEmYKxs9h0=
+Received: from CY1PR12MB9699.namprd12.prod.outlook.com (2603:10b6:930:108::5)
+ by MN2PR12MB4408.namprd12.prod.outlook.com (2603:10b6:208:26c::14)
+ with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 9 Dec 2026
- 02:20:20 +0000
-Received: from CO1PR11MB4787.namprd11.prod.outlook.com
- ([fe80::e7eb:a872:53d1:21fd]) by CO1PR11MB4787.namprd11.prod.outlook.com
- ([fe80::e7eb:a872:53d1:21fd%4]) with mapi id 15.21.0709.005; Wed, 9 Dec 2026
- 02:20:20 +0000
-Date: Tue, 8 Dec 2026 18:20:18 -0800
-From: Matthew Brost <matthew.brost@intel.com>
-To: Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>
-CC: Rogerio Lucas <rogeriolucas@gmail.com>, Natalie Vock
- <nat@pixelcluster.dev>, Arun Pravin <arunpravin.paneerselvam@amd.com>, "Huang
- Rui" <ray.huang@amd.com>, Matthew Auld <matthew.auld@intel.com>, Thomas
- =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>, Alex Deucher
- <alexander.deucher@amd.com>, Maarten Lankhorst
- <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, <dri-devel@lists.freedesktop.org>,
- <amd-gfx@lists.freedesktop.org>, <intel-xe@lists.freedesktop.org>,
- <regressions@lists.linux.dev>, <stable@vger.kernel.org>
-Subject: Re: [PATCH] Revert "drm/ttm/pool: Try harder for beneficial orders"
-Message-ID: <axi64jll2w2eZv6F@gsse-cloud1.jf.intel.com>
-References: <20261205024457.1581691-1-rogeriolucas@gmail.com>
- <20261205024457.1581691-2-rogeriolucas@gmail.com>
- <c07206c0-bf5c-459a-b4e1-529dc9ca1cf2@amd.com>
- <axdHLT36cCyl7AND@gsse-cloud1.jf.intel.com>
- <5b549efb-577e-4721-aab9-d66b565b6077@amd.com>
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <5b549efb-577e-4721-aab9-d66b565b6077@amd.com>
-X-ClientProxiedBy: MW4PR04CA0128.namprd04.prod.outlook.com
- (2603:10b6:303:84::13) To CO1PR11MB4787.namprd11.prod.outlook.com
- (2603:10b6:303:95::23)
+ 03:16:46 +0000
+Received: from CY1PR12MB9699.namprd12.prod.outlook.com
+ ([fe80::e27c:fbef:402c:4440]) by CY1PR12MB9699.namprd12.prod.outlook.com
+ ([fe80::e27c:fbef:402c:4440%5]) with mapi id 15.21.0688.013; Wed, 9 Dec 2026
+ 03:16:45 +0000
+From: "Wang, YuBiao (Ethan)" <YuBiao.Wang@amd.com>
+To: "Deng, Emily" <Emily.Deng@amd.com>, "amd-gfx@lists.freedesktop.org"
+ <amd-gfx@lists.freedesktop.org>
+CC: "Koenig, Christian" <Christian.Koenig@amd.com>, "Lazar, Lijo"
+ <Lijo.Lazar@amd.com>, "Skvortsov, Victor" <Victor.Skvortsov@amd.com>
+Subject: RE: [PATCH] drm/amdgpu: Read nv mailbox payload before acking the host
+Thread-Topic: [PATCH] drm/amdgpu: Read nv mailbox payload before acking the
+ host
+Thread-Index: AQHdgua2tKGokRYv90upJo6yHjrNmbdScGzggABOKwCAAVK48A==
+Date: Wed, 9 Dec 2026 03:16:45 +0000
+Message-ID: <CY1PR12MB9699A955DF0740CBC7646D43E5552@CY1PR12MB9699.namprd12.prod.outlook.com>
+References: <20261203052517.1737243-1-YuBiao.Wang@amd.com>
+ <CY1PR12MB9699BF19833C89F536299146E5562@CY1PR12MB9699.namprd12.prod.outlook.com>
+ <BL1PR12MB53028E41CC58F5F676A824D98F562@BL1PR12MB5302.namprd12.prod.outlook.com>
+In-Reply-To: <BL1PR12MB53028E41CC58F5F676A824D98F562@BL1PR12MB5302.namprd12.prod.outlook.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+msip_labels: MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Enabled=True;
+ MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_SiteId=3dd8961f-e488-4e60-8e11-a82d994e183d;
+ MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_SetDate=2026-12-08T02:23:29.0000000Z;
+ MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Name=AMD General
+ v26; MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_ContentBits=3;
+ MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Method=Standard
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: CY1PR12MB9699:EE_|MN2PR12MB4408:EE_
+x-ms-office365-filtering-correlation-id: 0794e0f8-9f8a-4827-9811-08df55a2db13
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;
+ ARA:13230040|1800799024|23010399003|366016|376014|38070700021|10067099003|56012099006|261102123227099003|261009223027099003|261022115727099003|261021123027099003|261021121427099003|261026140227099003|261026121527099003|261028144727099003|261022105027099003|18002099003|22082099003|11063799006|4143699003;
+x-microsoft-antispam-message-info: uOrvD8bpzIb1C3bwi25EXcmCBRcfopIVk6h6CHe8OLvngBvqNxbebTy9nfnChFHwynrNLCtQzsu13wA2c30OB9H2IK0SaUgA6rRrQWiuDr2KYRhq0Cm9WTM0+JhLasKrHNs0mSKzqxsYGbNfWKuBV9I9aCD1fNQBP3FtxiZooQNvEPfXyj8RMgM1oMHijX4BUnzcVgFQJ6oY08oGrO65ROOJ6W3c8eFWwAtufKJiz3mVZuf9uPMGkZTMaCLzVmi7ixbKBC0NEaNjI2jO3xsSoLwZUq+72JRFh35/ctWBUEv1OBx9jJBaADbZwjLlv55VBmdWHWbUejE8Puv8D7eJCWOuSJ96LVPAkbM8AiBtP1Lb/vrZg/SxarVCE/nOxjkNCusSgP4DLeps38EDqYmiHKSMFbyPfi17sbNkVqFnPkBUuqiudWep4ZMbo2RG5Uw0kOQoz8xaDxIXLnFwuj4mwa1DIcNW9p0KZAIcDAVnK2gAZX6Vzqz7pjr0RELq0fX3V20pmSIGIitAGAv5mda9dwdSpuQuTl/TEGos59YM2kyXUVZD0cBNvghzr2h2O4ikPWhhylKgqetWrVrn/gSTBztscqjJ2u4YRYcMjVXVkWz+XTpJ6qGrow1pxyMLN3SxfR3ex0oI/o+HK8jXljdc6o/ZOjxRYvy0tuJJ5uqIDyHvtq6cWHFF0sVc9lFlqvTLOtoFGvAwkxWQLlAg0jJEs67zZcUJMbnzcjOSFNuofiI=
+x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:CY1PR12MB9699.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(38070700021)(10067099003)(56012099006)(261102123227099003)(261009223027099003)(261022115727099003)(261021123027099003)(261021121427099003)(261026140227099003)(261026121527099003)(261028144727099003)(261022105027099003)(18002099003)(22082099003)(11063799006)(4143699003);
+ DIR:OUT; SFP:1101; 
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?LzqSIq0sU5x8TkpMPVY8b+B+UH5KmtbJpdanNDJDHVGasqJf/0lWVDf8kch2?=
+ =?us-ascii?Q?bhWivFUQzVHEIMbGC1DKeZcYuAvmKZdr50b7gUveI3ZCmNhR1q/gpS7JGVqJ?=
+ =?us-ascii?Q?vgZq0OogJ2HfyCcqrDH7YJJgBDiyux2M1T4wmX/uFuOieqr1r4FPphE2OpBw?=
+ =?us-ascii?Q?SiW+uhUc2mrflmEb3y0bIwaDSxdUDyFI4OeAqTR+HFN9Zdr/SuGK5bnpSLYF?=
+ =?us-ascii?Q?giqx/wSiQCrHC35RXiqpzxAK8GqokRcEs4XteIvCGEhwlQK72lagkgbzGtkU?=
+ =?us-ascii?Q?ThzUnm6VtCyBV6t1Cx1vxE/lAHytEQRtQKPb1DhDr1SNuWqxQLtXEoNgElnF?=
+ =?us-ascii?Q?v6FkF7uENplVshqTK4HegWsQGxNay4xYlYygX6ubVSyAJi/ATIFvtMUB+mXl?=
+ =?us-ascii?Q?iyrowk2SM2wySSSihB5mV2aRNHepQHtLkmocWAgblN/h8jx0SOZ/wTCg5zSl?=
+ =?us-ascii?Q?P4jqRITvRdLh4P/VNGXoveK8MIvc80vPECPsrWEdzsnjWzgeq/miy6srp0s6?=
+ =?us-ascii?Q?w03+6yitzH6gNWkPnbktS4mpuEq3EoWdLdk219FTU75YwKPCUTyxrl57dZMD?=
+ =?us-ascii?Q?4nc872g2owmzCW0HnHQtFWzbw5hnP0RiHaWRCWDQKvWGZs1U3AWyVJi/2e9Q?=
+ =?us-ascii?Q?JyzM/HyHm+U0p62J7XZeIskqMVe7+tlTx09bSr08vAGMvczDWqm4VzIJxMwM?=
+ =?us-ascii?Q?amPeE0wI/pb2Tdx1FbeD7nBnvgWGr2c6aenaXrLPu+zwTj/ZxQlIkIb9u7sn?=
+ =?us-ascii?Q?mEJ9WWTV1bG7GbwAf1iDgmfdNMsT9L8w9yx2cQEvy6lO6VagrQjTijqyvyOu?=
+ =?us-ascii?Q?0xetifbJai9uFJDo9rEU00cNnN2p3oIn4kv6N4FsWhF0hf0i+edJ4cLZ5cFK?=
+ =?us-ascii?Q?opDd6ocJWODqXm843Wa3Lj7VT+Gr6Ip9CnljRLhV2ucM9uBNxwsKGvxeB3Ki?=
+ =?us-ascii?Q?VjBroJNBJioi3A7j9+Zr7jmHE/REr5Q9JT4+zvfCIUvkCeQhNK+Q/WZtSZMj?=
+ =?us-ascii?Q?1mZaW0ZTCuekVUdJFPlIWto9Y7DP0f8yyVAQZERbTub59d7kp0EIV8dHdIEA?=
+ =?us-ascii?Q?ToP3JAVy7QIvuJsFQvYXZGjZA6ZzrBbumW8JyUvuQHNiDkz5WP8m5/Qagn0t?=
+ =?us-ascii?Q?jS1aKLovYR5M4EITT2SAPBx5nM8TlDtlY3+SvOLZ5Hw/Bh/TbswxQFR2Qzcb?=
+ =?us-ascii?Q?gKTU+gySxGFNW8XAAzbs9k1At07umOefHN+MgjysNStPi8AKG6CpSGGKzI7k?=
+ =?us-ascii?Q?EcpZsAu8YQs4ric8p00SFeZtsRIEY2pyuGx/edt7Pf8cS/nNHhqkg4ex4G7j?=
+ =?us-ascii?Q?nkVbkjVXt3KYnRm1rsauk6Aoa6lUu2i/zOxi0yZTtCwev+PnTa/Qsc9KN3Qm?=
+ =?us-ascii?Q?BSJp1bbfXbBuXVmuSg2Fa01bU/Yr3YJ76SbZ/xQA+/BvrmblToJ0iNrHX0J5?=
+ =?us-ascii?Q?En63FHbaDzok85m8UwFuuiG1Ha+JLeL0dbydfpXKBhC/zJFcVWUXZTxr5QaI?=
+ =?us-ascii?Q?OYajbm0ICi+5DEAqwXwIWkMo1g1Tis9y8NljtA5mjxPyeTqc9DRymIiMf/9E?=
+ =?us-ascii?Q?wtukg+Us3XLtmPOA4zDFg2Tleo+WgTlXa4rvUg6gYr/JC/DrUb1QSUeH4ada?=
+ =?us-ascii?Q?kxA4347JQ/S89/s2q0jo9iuq/0Q1F4EyWM9BSUo7wfBk5ffZR7ljxmeqRjHV?=
+ =?us-ascii?Q?8aFdKiKD+7/zkEr7M7N1wyWJnptnr+04VIiABA/udyMAO/Rs?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CO1PR11MB4787:EE_|DSVPR11MB9719:EE_
-X-MS-Office365-Filtering-Correlation-Id: 98dc8cb6-faab-4b04-dcca-08df559af8f5
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|1800799024|23010399003|376014|7416014|18002099003|22082099003|10067099003|56012099006|261026140227099003|261026121527099003|261028144727099003|261022075727099003|261021121427099003|261022105027099003|261021123027099003|261102123227099003|261009221227099003|261009223327099003|261009220027099003|261009223027099003|261009221727099003|6133799003|11063799006|5023799004|4143699003|13003099007;
-X-Microsoft-Antispam-Message-Info: LKVnSmQaz1xNVVrY+rGELpNKNe2RnICPRItCKUUTpGSqw7UIqIN7ftVXCtpob/TwYv9AKfROejPG6gGUTLZuBsN9SfoHaluY6mhJIxRoXfUQJVuTdh8LmiTsQIZ3TotM2GRHYiWoOniQ1Q+Yt4Ioi8kj6ynYjnMffBPBxuzMFTybBk1viatqmClrjEFgpROZTDQMOCCoceYvsXXsaThUb+bkb67YsxLyMblNCWoyoQr5ohOZ84k4qqaOzsMo8brAB311g0QrAvV3lgUSAGDhnLtBAgNUyBOoXkmjWk8dMMH6Mpn+a8ExU9cjZzUIrck788ZuzRanrA+gQGBlNUcL4XzgXtimIyMajaKbQwSIpduNfWinGWd6dmP+wVhgKs6eyQRvtkJBAXoNQS0DBmlPLdXxDR/L8snJBR0ErCI+seFJ7wO/FcJI4tUOVYLBidBxHXjUqxITO6v94zaTAESEyQkq2HxgkmylHXug4qHELPDgMd6m1Q+40pQ96iYqMH6dPZgUNkFJrKG+1ijeopRX+o6FPYn+xbCIz4FjxtobmLXECNnXSIty1Px1Uk37obU9qScvqaGwnyG5xSiiZw+6zXPA+lBwhZabvDylL8uhra1MCu9+Ycdk1BY1NjYGdseZ
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:CO1PR11MB4787.namprd11.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(7416014)(18002099003)(22082099003)(10067099003)(56012099006)(261026140227099003)(261026121527099003)(261028144727099003)(261022075727099003)(261021121427099003)(261022105027099003)(261021123027099003)(261102123227099003)(261009221227099003)(261009223327099003)(261009220027099003)(261009223027099003)(261009221727099003)(6133799003)(11063799006)(5023799004)(4143699003)(13003099007);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?8W0TurPcWFScMgtgI+Ku05hEXYHPHCmEoMD14EFw+IZmdB6P/uNBZwspxa?=
- =?iso-8859-1?Q?vxLP9gBxeZmM8SUMzeWmmUeZomQOvsOGiNvVTMq7HiTzia2a/o3pzUdM9R?=
- =?iso-8859-1?Q?ubsJ7io5sXbocYWAXKJquIXiknMkB+J+aDtGeZ89Hib2Vjhr+D2zyCAEqc?=
- =?iso-8859-1?Q?fSwam2/a/F/w+qTrFi937inwS9ZHRwMa758wBkZ0IX7LglFWAUlx3yScZj?=
- =?iso-8859-1?Q?PwQlyQ6DUD1yhTPOuTRNxIMuzwfCZOLYW+Ls1VR3TQl6fLTsmbM2intY4Q?=
- =?iso-8859-1?Q?7dwDU1vjdMpSDX3SLpjfbbK6abKpxuyq34oIJcm1mCf5IDTVe5Bll+E3Sg?=
- =?iso-8859-1?Q?PiGrhkNM0yLTldWqprOK3Ae5idU9q67XNkLe7sDGR5JFJ7ew/oxNkJ9bTX?=
- =?iso-8859-1?Q?dRTUbgUUaOEyAw1z57ThCw0uzJ/wLyRixMc1xJ0zOAx6eObC49+2BU+pWJ?=
- =?iso-8859-1?Q?5nTCxzxLd3medG0WfGeKdE/OmdJe54mJAkyGbmVyX6RGOAv1xITnga/5uH?=
- =?iso-8859-1?Q?ZM+O4ANNfH6/L5DUHRJ+juNmxuxy6nfD3DHZ0gcAC7SxS/99Pf7SJQqx+k?=
- =?iso-8859-1?Q?oJNrdN3Nmfdvx1eVQb7QvzGt4dUaVf/IKG5ydLlI2JVZCmzucpHa7TJ9/s?=
- =?iso-8859-1?Q?egmz9lMgdO+g4U11mA0e9CMFGhC7v496YHe6h6wzptMwv3N1/HqsuFZZXG?=
- =?iso-8859-1?Q?uvqEMB1RGEiugE0FgJtM0yTcEpLRj4fSNsSx+WCpeo1dkVkrF81935NAKG?=
- =?iso-8859-1?Q?+Q4W/TQvAwzSMNWPDUORaKLpJEKHGaIz/OdsZBcHYjEd4Y2ldrI4YXslMa?=
- =?iso-8859-1?Q?q3JWztOldxCgE+N4+wfDeCQPBHPy43YTNvBsL1igkLREY090A0ia5USpzq?=
- =?iso-8859-1?Q?ohL/Plq3xPRvK6yAbOSg5rGLo+L1BezLJYMwtr8KnV7VWDpCAMCJefHNhy?=
- =?iso-8859-1?Q?ehaA4rmPBc2BhVUOtkMSh+Yjo9MMd2OuQ1LQfno6aJX/igII+g6e/FA+Wf?=
- =?iso-8859-1?Q?T6kqzCusUPaMq+doA/qJryVRMm0BCJNHtSKesl/B33HtWcfntUrB41n22j?=
- =?iso-8859-1?Q?GjYRdRozNh/zuiPRcgIKGuG2o193Krz01BtuktwcaLANMYHb/iQZLu9L9A?=
- =?iso-8859-1?Q?E8/T4KVRjL6Vmu4Y93gCwPJRx+LMRElTANuODLPcr9WgUyxo8e91lw6xL9?=
- =?iso-8859-1?Q?9eRd+8o547OWqsNfodKdDk1hGtWNgklt+hySzDFx6TVLsuRK7Y60fSzPgh?=
- =?iso-8859-1?Q?yAtoWi0DhMjCBh4VtQyy5+asTOcma3WgPVmpEDPRNEu8VK/dLV6h9z+0XR?=
- =?iso-8859-1?Q?CvpC4LgAjIHit1NhGiYlmFmWRpYnDUwNZNaopyiU1u7Pxh32JRavNXdUOX?=
- =?iso-8859-1?Q?tBkmhMVcoAR4hxKmNegWqd8hN9eIw8YUc75Ckz9k6fhad7lxyFtdGVob6f?=
- =?iso-8859-1?Q?yGNKIttdqRHBhqztt5Lji29Pbcno09QNE51+SonaBb0Jqleyp0YcMCJc/o?=
- =?iso-8859-1?Q?DRk4TtQ4/BoUq//vrtyb6KS4dEs3THvHXxRoKifoOyM0jtZ2iGi8enQFt3?=
- =?iso-8859-1?Q?j8oq3+iygqQygGg6nKrtHq3MGjLDscmpT0sB6t8BfKJ5e4mYuAuYbRh4j0?=
- =?iso-8859-1?Q?2Xg6ApYlMfsNPJjg2mIJvjS0N3tXeToJFaVTnaLlO8dmkP4Rh0w+2v5XTY?=
- =?iso-8859-1?Q?jbVWp3AZXJzT1iG4xpqG2fT5nKXzeZ0hq1DAysGFovmGld560UVwCiDv+a?=
- =?iso-8859-1?Q?47eVvsRzXNCj1JaPL5MgTAZxfdVmAmTYsyNd55LPahFHvfKvlIvZEEG1kp?=
- =?iso-8859-1?Q?v9GfDeDIqg=3D=3D?=
-X-Exchange-RoutingPolicyChecked: W7bG2mhXVJ0fpb2xrPmixLP+AETEx6hnl231+d5f6tuojdV8xbmgRQ2bJ4OKy4JJxxap6mua3WwtPcTe7Wp8f8AtWotQKWSxA6KwdhIvXuhz17WfHxHsZoz52dRe1xLSUeweuNgkEwrZvS39C34Od1FamcslkDbEYOphshVb89hK/QYzuT7Ke0ow/NEIDlYw27vn2rkvMisG92pPMWurSwzRkGa4EPSCt/+nRgt25zmNudT71VJa2Bi9BuEIqOzk74KnXgyWfa4qjAgin7glsy6F/5dS3kvekexmRA2fmPWH3CIr2J764q9pej1NRqYNFvC44ak6eX47koy1gDSmzg==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 98dc8cb6-faab-4b04-dcca-08df559af8f5
-X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4787.namprd11.prod.outlook.com
+X-OriginatorOrg: amd.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 02:20:20.2379 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: qeReEq51mFU4et7LfwBgE7e7BoGeO+lmG581qPKIVh4JmA27pEqw2HQ0srFJlLZWLTEZZMraO0M38pDx/1Wf2A==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DSVPR11MB9719
-X-OriginatorOrg: intel.com
+X-MS-Exchange-CrossTenant-AuthSource: CY1PR12MB9699.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0794e0f8-9f8a-4827-9811-08df55a2db13
+X-MS-Exchange-CrossTenant-originalarrivaltime: 09 Dec 2026 03:16:45.8373 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: Ulosmg+LX+BzOE22JlWmRY2wuZ/6YtU3pOzxTRSVqcuWlhjUyQ4cC8EoJ61R5AaNyA8b2BPVU1BDZ0YNYUDlNQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN2PR12MB4408
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -169,235 +132,248 @@ Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 08, 2026 at 09:35:46AM +0100, Christian König wrote:
-> On 12/8/26 00:54, Matthew Brost wrote:
-> > On Mon, Dec 07, 2026 at 09:24:54AM +0100, Christian König wrote:
-> >> On 12/5/26 03:44, Rogerio Lucas wrote:
-> >>> This reverts commit dd8dde5745eaf7509d5565d539d0c0bf4148bfe7.
-> >>>
-> >>> With __GFP_RETRY_MAYFAIL instead of __GFP_NORETRY, an allocation at the
-> >>> beneficial order no longer fails fast when compaction cannot form a
-> >>> block. It enters direct reclaim and the reclaim/compaction retry loops,
-> >>> for every chunk of every new BO.
-> >>>
-> >>> amdgpu sets the beneficial order to 2 MiB, and on APUs most BOs are
-> >>> system memory. On a Radeon 610M with fragmented memory, the compositor
-> >>> enters direct reclaim at order 9 from amdgpu_gem_create_ioctl(), and the
-> >>> cursor and window switching stall. Seen on distribution kernels, with
-> >>> kwin_wayland and plasmashell on 7.3-rc4 and with gnome-shell on 7.3.5:
-> >>> 87 direct reclaims in 15 s, all order 9 with gfp_flags 0x386dc2, the
-> >>> gnome-shell cgroup spending up to 514 ms of each second stalled on
-> >>> memory with its main thread running in reclaim and compaction rather
-> >>> than blocked.
-> >>>
-> >>> With one page pinned per pageblock on 7.3-rc6, 64 order-9 allocations
-> >>> with the TTM flags took 12 ms at the median and up to 321 ms with this
-> >>> commit, against 0.1 ms without it. Each run reclaimed about 280 MiB
-> >>> directly, pushed about 0.4 GiB to swap, and the retries got one 2 MiB
-> >>> page in 128 attempts.
-> >>
-> >> Clear NAK from my side. This is perfectly intended behavior for amdgpu.
-> >>
-> > 
-> > I will say we have seen this on some Googlebook products based on Intel
-> > devices, which is the entire motivation behind this large TTM/Xe series
-> > [1]. This series should provide all the necessary TTM hooks for AMDGPU
-> > to implement a defragmenter similar to Xe's, which I highly recommend.
-> > Doing so allows reclaim to be moved entirely out of the foreground path
-> > (i.e., page flips will not be missed due to reclaim activity). In the
-> > background, memory that is not ideally placed can then be iteratively
-> > shuffled around, with reclaim entered in a way that avoids impacting
-> > page-flip deadlines.
-> > 
-> > With that, I don't think a revert here is the right solution.
-> 
-> Yeah essentially I think we need to move this out of the drivers into common functionality.
-> 
+AMD General
 
-Agreed, and I've put together a PoC of what that could look like (last
-13 patches on new patches rebased on my public series):
+Thank you Emily.
 
-https://gitlab.freedesktop.org/mbrost/xe-kernel-driver-svn-perf-6-15-2025/-/commits/defrag-rebase.12.3.26.feedback.amdgpu
+Could I consider this as an Acked-by and submit the patch? I think no one h=
+as other comments for about a week.
 
-To be clear, this is intended as a follow-up once the baseline series
-[1] is in, not a blocker for it. The baseline series only adds the TTM
-hooks the defragmenter needs (beneficial-order fallback tracking, pool
-preallocation, TEMPORARY placement moves, ...) plus the Xe user, and
-stands on its own.
+Regards,
+Yubiao
 
-On top of the baseline series, the branch is structured as:
+-----Original Message-----
+From: Deng, Emily <Emily.Deng@amd.com>
+Sent: Tuesday, December 8, 2026 3:03 PM
+To: Wang, YuBiao (Ethan) <YuBiao.Wang@amd.com>; Wang, YuBiao (Ethan) <YuBia=
+o.Wang@amd.com>; amd-gfx@lists.freedesktop.org
+Cc: Koenig, Christian <Christian.Koenig@amd.com>; Lazar, Lijo <Lijo.Lazar@a=
+md.com>; Skvortsov, Victor <Victor.Skvortsov@amd.com>
+Subject: RE: [PATCH] drm/amdgpu: Read nv mailbox payload before acking the =
+host
 
- 1. An amdgpu defragmenter implemented directly in the driver, mirroring
-    Xe's, to show the TTM hooks are sufficient for a second driver.
- 2. A common TTM component (struct ttm_defrag: tracking list, worker,
-    budget/backoff, the per-BO prealloc -> validate flow) with driver
-    policy behind a small ttm_defrag_ops.
- 3. amdgpu, then Xe, converted to it. The amdgpu glue ends up at ~180
-    lines (eligibility, which pool, reset / buffer-funcs / runtime PM
-    gating).
+AMD General
 
-I'm aware 2/3 is a midlayer, and midlayers have historically been
-frowned upon in DRM, so I've kept it as a separate step. If the
-consensus is that each driver should own its defragmenter and only
-share the TTM hooks and helpers, we stop after step 1 and lose nothing.
-If it is acceptable, both drivers converge on one implementation. I
-don't have a strong opinion either way and would like to hear what you
-and others think.
+Hi YuBiao,
+Thanks for the patch. The root cause and the fix look right to me: acking b=
+efore DW1-DW3 are read lets the host clear the buffer, and gating on RCV_MS=
+G_VALID makes the snapshot consistent because the host fills
+DW0-DW3 before it sets TRN_MSG_VALID.
 
-The amdgpu parts are compile tested only - I don't have AMD hardware -
-so I'd appreciate it if someone on your side could give it a spin on an
-APU. A few ways to do that, from easiest to most realistic:
+Emily Deng
+Best Wishes
 
- - TTM fault injection: the baseline series adds a
-   beneficial_order_fault_inject attribute under
-   /sys/kernel/debug/ttm/ that fails beneficial-order allocations on
-   demand. With it you can make BOs fall back to small pages without
-   actually fragmenting memory and watch the defragmenter (debugfs
-   stats / dmesg) upgrade them.
 
- - Port the Xe defrag IGT [2] to amdgpu (a decent LLM should be able to
-   this): https://patchwork.freedesktop.org/series/169723/
-
- - Real-world A/B: I can share the programs I use to fragment memory.
-   Fragment the system, run various 3D benchmarks, and watch the
-   defragmenter go to work. Then compare scores between the
-   defragmenter on and foreground reclaim off with no background
-   defragmentation (the "off_backoff" mode in the branch). The
-   difference is the cost of running on 4K pages, which is exactly
-   what the defragmenter wins back without stalling the foreground.
-
-> But saying that I absolutely don't like the approach XE is taking here.
-> 
-> We need to push the pressure down into the core memory management and not start defragmenting allocations in the driver.
+>-----Original Message-----
+>From: amd-gfx <amd-gfx-bounces@lists.freedesktop.org> On Behalf Of
+>Wang, YuBiao
+>(Ethan)
+>Sent: Tuesday, December 8, 2026 10:24 AM
+>To: Wang, YuBiao (Ethan) <YuBiao.Wang@amd.com>;
+>amd-gfx@lists.freedesktop.org
+>Cc: Koenig, Christian <Christian.Koenig@amd.com>; Lazar, Lijo
+><Lijo.Lazar@amd.com>; Skvortsov, Victor <Victor.Skvortsov@amd.com>
+>Subject: RE: [PATCH] drm/amdgpu: Read nv mailbox payload before acking
+>the host
 >
+>AMD General
+>
+>Gent ping on this review. Thanks.
+>
+>-----Original Message-----
+>From: YuBiao Wang <YuBiao.Wang@amd.com>
+>Sent: Thursday, December 3, 2026 1:25 PM
+>To: amd-gfx@lists.freedesktop.org
+>Cc: Koenig, Christian <Christian.Koenig@amd.com>; Lazar, Lijo
+><Lijo.Lazar@amd.com>; Skvortsov, Victor <Victor.Skvortsov@amd.com>;
+>Wang, YuBiao (Ethan) <YuBiao.Wang@amd.com>
+>Subject: [PATCH] drm/amdgpu: Read nv mailbox payload before acking the
+>host
+>
+>The VF accepts a host message as soon as RCV_DW0 matches, without
+>checking RCV_MSG_VALID, and reads DW1-DW3 only after acking, by which
+>time the host may have cleared the buffer, so multi-dword replies such
+>as the CRIT_REGION_V3 size can be read as 0. Wait for RCV_MSG_VALID and
+>snapshot DW0-DW3 before sending the ack.
+>
+>Signed-off-by: YuBiao Wang <YuBiao.Wang@amd.com>
+>---
+> drivers/gpu/drm/amd/amdgpu/mxgpu_nv.c | 45 ++++++++++++++++-----------
+> 1 file changed, 26 insertions(+), 19 deletions(-)
+>
+>diff --git a/drivers/gpu/drm/amd/amdgpu/mxgpu_nv.c
+>b/drivers/gpu/drm/amd/amdgpu/mxgpu_nv.c
+>index f6e99b07c074..3fa6212a2bf9 100644
+>--- a/drivers/gpu/drm/amd/amdgpu/mxgpu_nv.c
+>+++ b/drivers/gpu/drm/amd/amdgpu/mxgpu_nv.c
+>@@ -59,11 +59,14 @@ static enum idh_event
+>xgpu_nv_mailbox_peek_msg(struct amdgpu_device *adev)
+>
+>
+> static int xgpu_nv_mailbox_rcv_msg(struct amdgpu_device *adev,
+>-                                  enum idh_event event)
+>+                                  enum idh_event event, u32 *msg)
+> {
+>        int r =3D 0;
+>        u32 reg;
+>
+>+       if (!(RREG8(NV_MAIBOX_CONTROL_RCV_OFFSET_BYTE) & 1))
+>+               return -ENOENT;
+Suggestion to replace the magic numbers with named
+   definitions in mxgpu_nv.h, for example:
+     #define NV_MAILBOX_RCV_MSG_VALID   BIT(0)
+     #define NV_MAILBOX_RCV_MSG_ACK     BIT(1)
+     #define NV_MAILBOX_MSG_DWS         4
 
-I don't think the core MM can do this, for a few reasons.
+>+
+>        reg =3D RREG32_NO_KIQ(mmMAILBOX_MSGBUF_RCV_DW0);
+>        if (reg =3D=3D IDH_FAIL)
+>                r =3D -EINVAL;
+>@@ -72,6 +75,12 @@ static int xgpu_nv_mailbox_rcv_msg(struct
+>amdgpu_device *adev,
+>        else if (reg !=3D event)
+>                return -ENOENT;
+>
+>+       /* host clears the msg buffer once it sees the ack */
+>+       msg[0] =3D reg;
+>+       msg[1] =3D RREG32_NO_KIQ(mmMAILBOX_MSGBUF_RCV_DW1);
+>+       msg[2] =3D RREG32_NO_KIQ(mmMAILBOX_MSGBUF_RCV_DW2);
+>+       msg[3] =3D RREG32_NO_KIQ(mmMAILBOX_MSGBUF_RCV_DW3);
+>+
+>        xgpu_nv_mailbox_send_ack(adev);
+>
+>        return r;
+>@@ -123,7 +132,8 @@ static void xgpu_nv_set_unrecov_err(struct
+>amdgpu_device
+>*adev)
+>        dev_err(adev->dev, "VF is in an unrecoverable state. Runtime
+>Services are halted.\n");  }
+>
+>-static int xgpu_nv_poll_msg(struct amdgpu_device *adev, enum idh_event
+>event)
+>+static int xgpu_nv_poll_msg(struct amdgpu_device *adev, enum idh_event ev=
+ent,
+>+                           u32 *msg)
+> {
+>        int r;
+>        uint64_t timeout, now;
+>@@ -132,7 +142,7 @@ static int xgpu_nv_poll_msg(struct amdgpu_device
+>*adev, enum idh_event event)
+>        timeout =3D now + NV_MAILBOX_POLL_MSG_TIMEDOUT;
+>
+>        do {
+>-               r =3D xgpu_nv_mailbox_rcv_msg(adev, event);
+>+               r =3D xgpu_nv_mailbox_rcv_msg(adev, event, msg);
+>                if (!r) {
+>                        dev_dbg(adev->dev, "rcv_msg 0x%x after %llu ms\n",
+>                                        event,
+>NV_MAILBOX_POLL_MSG_TIMEDOUT - timeout + now); @@ -197,6 +207,7 @@
+>static int xgpu_nv_send_access_requests_with_param(struct amdgpu_device *a=
+dev,  {
+>        struct amdgpu_virt *virt =3D &adev->virt;
+>        int r =3D 0, retry =3D 1;
+>+       u32 msg[4] =3D {0};
+>        enum idh_event event =3D -1;
+>
+>        mutex_lock(&virt->access_req_mutex);
+>@@ -249,7 +260,7 @@ static int
+>xgpu_nv_send_access_requests_with_param(struct
+>amdgpu_device *adev,
+>        }
+>
+>        if (event !=3D -1) {
+>-               r =3D xgpu_nv_poll_msg(adev, event);
+>+               r =3D xgpu_nv_poll_msg(adev, event, msg);
+>                if (r) {
+>                        if (retry++ < 5)
+>                                goto send_request; @@ -261,15 +272,15
+>@@ static int xgpu_nv_send_access_requests_with_param(struct amdgpu_device=
+ *adev,
+>                                adev->virt.xchg.req_init_data_ver =3D 0;
+>                } else {
+>                        if (req =3D=3D IDH_REQ_GPU_INIT_DATA) {
+>-                               switch (RREG32_NO_KIQ(mmMAILBOX_MSGBUF_RCV=
+_DW1)) {
+>+                               switch (msg[1]) {
+>                                case GPU_CRIT_REGION_V2:
+>                                        adev->virt.xchg.req_init_data_ver =
+=3D GPU_CRIT_REGION_V2;
+>-                                       adev->virt.xchg.header.offset =3D
+>RREG32_NO_KIQ(mmMAILBOX_MSGBUF_RCV_DW2);
+>-                                       adev->virt.xchg.header.size_kb =3D
+>RREG32_NO_KIQ(mmMAILBOX_MSGBUF_RCV_DW3);
+>+                                       adev->virt.xchg.header.offset =3D =
+msg[2];
+>+                                       adev->virt.xchg.header.size_kb
+>+ =3D msg[3];
+>                                        break;
+>                                case GPU_CRIT_REGION_V3:
+>                                        adev->virt.xchg.req_init_data_ver =
+=3D GPU_CRIT_REGION_V3;
+>-                                       adev->virt.xchg.size =3D
+>RREG32_NO_KIQ(mmMAILBOX_MSGBUF_RCV_DW2);
+>+                                       adev->virt.xchg.size =3D msg[2];
+>                                        break;
+>                                default:
+>
+>adev->virt.xchg.req_init_data_ver =3D GPU_CRIT_REGION_V1; @@ -279,12
+>+290,10 @@ static int xgpu_nv_send_access_requests_with_param(struct amdgp=
+u_device *adev,
+>                                }
+>                        }
+>                        if (req =3D=3D IDH_REQ_GPU_INIT_XCHG_REGION) {
+>-                               switch (RREG32_NO_KIQ(mmMAILBOX_MSGBUF_RCV=
+_DW1)) {
+>+                               switch (msg[1]) {
+>                                case GPU_CRIT_REGION_V3:
+>-                                       adev->virt.xchg.header.offset =3D
+>-                                               RREG32_NO_KIQ(mmMAILBOX_MS=
+GBUF_RCV_DW2);
+>-                                       adev->virt.xchg.header.size_kb =3D
+>-                                               RREG32_NO_KIQ(mmMAILBOX_MS=
+GBUF_RCV_DW3);
+>+                                       adev->virt.xchg.header.offset =3D =
+msg[2];
+>+                                       adev->virt.xchg.header.size_kb
+>+ =3D msg[3];
+>                                        break;
+>                                default:
+>                                        break; @@ -293,15 +302,13 @@
+>static int xgpu_nv_send_access_requests_with_param(struct amdgpu_device *a=
+dev,
+>                }
+>
+>                /* Retrieve checksum from mailbox2 */
+>-               if (req =3D=3D IDH_REQ_GPU_INIT_ACCESS || req =3D=3D
+>IDH_REQ_GPU_RESET_ACCESS) {
+>-                       adev->virt.xchg.checksum_key =3D
+>-                               RREG32_NO_KIQ(mmMAILBOX_MSGBUF_RCV_DW2);
+>-               }
+>+               if (req =3D=3D IDH_REQ_GPU_INIT_ACCESS || req =3D=3D
+>IDH_REQ_GPU_RESET_ACCESS)
+>+                       adev->virt.xchg.checksum_key =3D msg[2];
+>
+>                /* Retrieve PTL response from mailbox */
+>                if (req =3D=3D IDH_REQ_PTL_UPDATE) {
+>-                       u32 dw1 =3D RREG32_NO_KIQ(mmMAILBOX_MSGBUF_RCV_DW1=
+);
+>-                       u32 dw2 =3D RREG32_NO_KIQ(mmMAILBOX_MSGBUF_RCV_DW2=
+);
+>+                       u32 dw1 =3D msg[1];
+>+                       u32 dw2 =3D msg[2];
+u32 dw1 =3D msg[1] / dw2 =3D msg[2] in the PTL branch can use
+   msg[] directly. Please also run checkpatch --strict; the quoted patch
+   has line breaks after "size_kb =3D" that I assume are mail wrapping, but
+   please check there is no trailing whitespace.
 
-1. TTM pages aren't movable.
+>                        u32 status =3D AMD_SRIOV_PTL_UNPACK_STATUS(dw1);
+>
+>                        if (status =3D=3D AMD_SRIOV_RESP_UNSUPPORTED) {
+>--
+>2.34.1
 
-   Pool pages are allocated without __GFP_MOVABLE, have no
-   movable_operations and are not on the LRU, so compaction cannot
-   migrate them at all. Every unmovable GPU allocation landing in a
-   pageblock is part of the fragmentation problem, not something
-   compaction can fix.
 
-   Making them movable isn't a small step either. Migrating a GPU page
-   means waiting on the dma-fences of every BO the page backs,
-   invalidating GPU PTEs (PPGTT / GART) and IOMMU mappings, and then
-   rebinding. That is a dma-fence wait in the migration path - the same
-   reason long-term pinned pages are kept out of ZONE_MOVABLE / CMA.
-
-2. Compaction only creates free blocks; it cannot upgrade a BO.
-
-   Even if compaction succeeds perfectly, the BO that already got 4K
-   pages stays on 4K pages. Turning that BO into 2M-backed memory
-   requires allocating a new 2M page, copying into it, and rebinding
-   the GPU mapping - all under the BO's dma-resv. Only TTM / the driver
-   can do that. The core MM has no notion of "this 2M of physical
-   memory should be backing these 512 pages of this BO at this GPU
-   alignment".
-
-3. Only TTM knows where higher order is worth it.
-
-   TTM knows each BO's beneficial order, how many of its pages are
-   below it (ttm_tt_suboptimal_pages()), whether it is pinned,
-   imported, userptr, scanout, purgeable, etc. A BO whose size isn't a
-   multiple of 2M (say 3M) has a tail that can never use a 2M page, so
-   reclaiming or compacting on its behalf is pure waste. The core MM
-   sees an order-9 request and nothing else.
-
-4. Direct reclaim/compaction in the allocating context is the problem,
-   not the solution.
-
-   Rogerio's numbers are what "push the pressure down to the core MM"
-   looks like today: __GFP_RETRY_MAYFAIL at order 9 from
-   amdgpu_gem_create_ioctl() -> ~280 MiB reclaimed and ~0.4 GiB pushed
-   to swap per run, up to 321 ms per batch, one 2M page in 128 attempts,
-   and the compositor stalled for up to ~0.5 s/s. We saw the same on
-   Intel-based Chromebooks with missed page flips. Allocation latency in
-   the ioctl path ends up directly on the compositor's frame deadline.
-
-The defragmenter doesn't avoid the core MM, it changes *when* and
-*from where* we ask it. The foreground allocation fails fast at the
-beneficial order (as before dd8dde5745ea) and falls back. A background
-worker - budgeted, backing off on failure, suspended while the device
-is suspended - later asks the page allocator for 2M pages with reclaim
-allowed, outside any latency-critical context. The copy and rebind run
-on the GPU copy engine, pipelined behind the BO's fences. This is the
-same split the core MM uses for THP: no compaction in the fault path,
-with khugepaged collapsing to huge pages in the background.
-
-Both halves of this are hard requirements for products like
-Googlebooks. A missed page flip because the compositor is sitting in
-direct reclaim in the allocation ioctl is completely unacceptable. It is
-equally unacceptable to launch a game on a fragmented system and lose
-FPS for the rest of the session because its BOs ended up on 4K pages and
-we are now eating GPU TLB and IOMMU TLB misses. Failing fast in the
-foreground alone gives you the second problem, and trying harder in the
-foreground gives you the first. A background defragmenter addresses
-both.
-
-So I think the right solution is a defragmenter built on common TTM
-support functions - what the baseline series adds, plus the few amdgpu
-follow-ups in the branch above - and possibly a common defrag component
-on top if people are OK with that. If you have a concrete core MM
-mechanism in mind that addresses 1-3 above, I'm happy to look at it,
-but that's a much bigger project involving mm folks, and users are
-hitting these problems now.
-
-Matt
-
-[1] https://patchwork.freedesktop.org/series/180217/
-
-> Regards,
-> Christian.
-> 
-> > 
-> > Matt
-> > 
-> > [1] https://patchwork.freedesktop.org/series/180217/ 
-> > 
-> >> Regards,
-> >> Christian.
-> >>
-> >>>
-> >>> Fixes: dd8dde5745ea ("drm/ttm/pool: Try harder for beneficial orders")
-> >>> Cc: stable@vger.kernel.org # v7.3+
-> >>> Cc: Matthew Brost <matthew.brost@intel.com>
-> >>> Cc: Christian Koenig <christian.koenig@amd.com>
-> >>> Cc: Huang Rui <ray.huang@amd.com>
-> >>> Cc: Matthew Auld <matthew.auld@intel.com>
-> >>> Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
-> >>> Cc: Alex Deucher <alexander.deucher@amd.com>
-> >>> Cc: dri-devel@lists.freedesktop.org
-> >>> Cc: amd-gfx@lists.freedesktop.org
-> >>> Signed-off-by: Rogerio Lucas <rogeriolucas@gmail.com>
-> >>> ---
-> >>>  drivers/gpu/drm/ttm/ttm_pool.c | 5 -----
-> >>>  1 file changed, 5 deletions(-)
-> >>>
-> >>> diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_pool.c
-> >>> index 1bf37023..48a7d5b6 100644
-> >>> --- a/drivers/gpu/drm/ttm/ttm_pool.c
-> >>> +++ b/drivers/gpu/drm/ttm/ttm_pool.c
-> >>> @@ -183,11 +183,6 @@ static struct page *ttm_pool_alloc_page(struct ttm_pool *pool, gfp_t gfp_flags,
-> >>>         if (order && beneficial_order && order != beneficial_order)
-> >>>                 gfp_flags &= ~__GFP_RECLAIM;
-> >>>
-> >>> -       if (beneficial_order && order == beneficial_order) {
-> >>> -               gfp_flags &= ~__GFP_NORETRY;
-> >>> -               gfp_flags |= __GFP_RETRY_MAYFAIL;
-> >>> -       }
-> >>> -
-> >>>         if (!ttm_pool_uses_dma_alloc(pool)) {
-> >>>                 p = alloc_pages_node(pool->nid, gfp_flags, order);
-> >>>                 if (p) {
-> >>> --
-> >>> 2.56.1
-> >>>
-> >>
-> 
