@@ -2,43 +2,112 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7E8A606A327
-	for <amd-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 20:20:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A1E7606A68C
+	for <amd-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 20:45:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eap8ytwo
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=DsuOD/km
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4DE6410E876;
-	Wed,  9 Dec 2026 20:20:36 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id F0FF210E876
- for <amd-gfx@lists.freedesktop.org>; Wed,  9 Dec 2026 20:20:29 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id ED5B060D3D;
- Wed,  9 Dec 2026 20:20:28 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 93E8D1F00A04;
- Wed,  9 Dec 2026 20:20:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796847628;
- bh=EKmgBFOAItdGaPELbGHLY/eePRr0q7bykslsolG/F2o=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=eap8ytwoliEg4Mg6XKb8bEyRzJAjQY/ryrXEwXUrZyhVHvusBSg5IQqVQwtn+cY8q
- oZH3R25wrd0wIqTXjITVTgq9fXnnRSCcA2AvuwjjFxEYKm2p8JiSXWcYZpzEF7OR2n
- 2ZXmm4bLfKWR5vHFnN5sPwSkIUvQhQ41KUdCzSTTTPko1yGYgWMFf7rdL/lo2arAo7
- dl3O31ZXczisuh6pcQJvHHUScyg3f6o9rhbN+QHrWWcIcQha31BanCUJNIR5J4eD7Z
- kR337OVrcsriO0p4zbW2yEN5baHPY4jjsWzCBbLFRZXTmhqLjr9Pr2SvLt7G7n9h2t
- UEIyjuasQOJnw==
-Message-ID: <sashiko-outbox-259605@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] drm/amdgpu: filter reported video codecs
-To: "Benjamin Cheng" <benjamin.cheng@amd.com>, amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261209195704.3637289-2-benjamin.cheng@amd.com>
-References: <20261209195704.3637289-1-benjamin.cheng@amd.com>
- <20261209195704.3637289-2-benjamin.cheng@amd.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id CF00C10EC83;
+	Wed,  9 Dec 2026 20:45:53 +0000 (UTC)
+Received: from DM1PR04CU001.outbound.protection.outlook.com
+ (mail-centralusazon11010064.outbound.protection.outlook.com [52.101.61.64])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 62FCC10EC73;
+ Wed,  9 Dec 2026 20:45:47 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=hf0NhlP0gZiEI/UE2jgmGs1Z7I9jOPUymBjbn/gcdbBuiiGSQD1kX6Jo5JcNrXZkJT66bLFs+xJ9zniamCcHSnJ166Z9xhsxo0lmSEUxDVnqVVbErWpba8W+4KwiVzrj4ZGWwVms1dsPB3xSUvsYUmxsfNXrnLmuFM6OSnGZDFUzC5zKJId8uJQvGt69qmNLc95u6EDdrv0abDJIAbX0mRY3vkLk3p75EvUKvw8gENetii+xd+D8crHjU3PI0xiyt4u8CYPTHIiCU8WIRuwDmyCeigFA1KgrDhA8cAhLltfoGKrZc7FZ3657GpEwyqaEjSCkj/4mkS4zpJyAfJBzvw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=iOq5Lf92UXjzluNrFtGl9FyCir57CtE680dU/9u9MlY=;
+ b=fxrEF+QQRekUhJgMryMwQoYTulh7ShaYRN2WctiwcdYqeizP8XlacgrM9GQk47ASOlbm+334/wWozOkDTxYMbGnW1HwwGjg+hdeSWL38diN6pu32T8909X1WVY5C8iQ7n9r3dtsTlpW477ycTOCGbR+ciTxPYTgkoh1OZiFPkKzU5yzujXk9usHkAbTKDxXz3hG0mEW6SuMU2pVXqSlUpbLm4PDKgS+1DLtTLBnjtuGLqSA92JuliDWMJlpEOZ3yovPS0rYvf0FgvrMTPRR+Zi0kHFBs9TBJZteq0X7QRsYH6wCfo0+BGCxwf9IXE8QufyRWmVJ3lVJ5O/YLnNB7zA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=iOq5Lf92UXjzluNrFtGl9FyCir57CtE680dU/9u9MlY=;
+ b=DsuOD/km+6pmDssCUyaYLm+MVQP6y7kh1cwuTl4cCEoEeCQcZIHsIMsdkCwwszb6aym0SDxYjLoj7AvbkCBNyh4SZrvlhWozSRVe+InQW5Zcc92F0D+wx9cOJhkQEmvI3PnDksxXUgeVhEI2LJn8XOspvcM94UM2qrMhVjv9d5A=
+Received: from SJ0PR03CA0383.namprd03.prod.outlook.com (2603:10b6:a03:3a1::28)
+ by AT6PR12MB484643.namprd12.prod.outlook.com (2603:10b6:170:111::9)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 9 Dec 2026
+ 20:45:42 +0000
+Received: from PH1PEPF00062F2F.namprd03.prod.outlook.com
+ (2603:10b6:a03:3a1:cafe::1e) by SJ0PR03CA0383.outlook.office365.com
+ (2603:10b6:a03:3a1::28) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Wed, 9
+ Dec 2026 20:45:42 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com;
+ dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ PH1PEPF00062F2F.mail.protection.outlook.com (10.167.243.136) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Wed, 9 Dec 2026 20:45:41 +0000
+Received: from [127.0.1.1] (10.180.168.240) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 9 Dec
+ 2026 14:45:40 -0600
+From: Mario Limonciello <mario.limonciello@amd.com>
+Subject: [PATCH v2 0/6] drm: add a generic gpu_type sysfs attribute
+Date: Wed, 9 Dec 2026 14:45:15 -0600
+Message-ID: <20261209-amd-staging-drm-next-v2-0-8d301401c16b@amd.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 20:20:28 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIANy9GWsC/4WNQQ6CMBBFr2Jm7RjaYlFX3sOwKO0AY0IxbSUYw
+ t0teACXL3n//QUiBaYIt8MCgSaOPPoM8ngA2xvfEbLLDLKQWsjigmZwGJPp2HfowoCe5oS6EGe
+ jtLJVqSBPX4Fanvfso/5xfDdPsmlrbUbPMY3hs/9OYvP+XEwCBVp9bSvTuKYU6p61kx0HqNd1/
+ QJ7h25IyAAAAA==
+X-Change-ID: 20261208-amd-staging-drm-next-6015a363c743
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
+ <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
+ <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Alex Deucher
+ <alexander.deucher@amd.com>, =?utf-8?q?Christian_K=C3=B6nig?=
+ <christian.koenig@amd.com>, Jani Nikula <jani.nikula@linux.intel.com>,
+ "Joonas Lahtinen" <joonas.lahtinen@linux.intel.com>, Rodrigo Vivi
+ <rodrigo.vivi@intel.com>, Tvrtko Ursulin <tursulin@ursulin.net>, "Matthew
+ Brost" <matthew.brost@intel.com>, =?utf-8?q?Thomas_Hellstr=C3=B6m?=
+ <thomas.hellstrom@linux.intel.com>, Lyude Paul <lyude@redhat.com>, "Danilo
+ Krummrich" <dakr@kernel.org>
+CC: <amd-gfx@lists.freedesktop.org>, Mario Limonciello
+ <mario.limonciello@amd.com>, <linux-kernel@vger.kernel.org>,
+ <dri-devel@lists.freedesktop.org>, <intel-gfx@lists.freedesktop.org>,
+ <intel-xe@lists.freedesktop.org>, <nouveau@lists.freedesktop.org>
+X-Mailer: b4 0.16.0
+X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
+ (10.181.42.216)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH1PEPF00062F2F:EE_|AT6PR12MB484643:EE_
+X-MS-Office365-Filtering-Correlation-Id: 8a6a8f15-eef4-4cdb-5a09-08df563563c0
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|7416014|23010399003|376014|36860700016|1800799024|82310400026|921020|261022105027099003|261026140227099003|10067099003|260925021311599003|260925021911599003|261028144727099003|56012099006|260925022911599003|261102123227099003|261009221227099003|261009223027099003|261026121527099003|261021121427099003|18002099003|11063799006;
+X-Microsoft-Antispam-Message-Info: B7QW5xnZlHvT9o8X9ebTQzhatLaDcvX/BCpW/rlYy8NHFQikOdJU5chyK74MGpw3UCxtCTzFnrH92B9GSxw6ZqcJGpE4Tbd9f+5HDCqY04oTWh+R6Q7iaSnycpsZsNyi+yeicG8QUzSQ0W438fA9i5PYHe0i/h+Pvdc2YigfWxUUNZ2s2DpEJjqf9PVjx96hKjFU1djPUBVGpwQsLuoN0lkkXbmMR4cj/DVKhhRicK5WgPlj9hOCsO8vrh2hAetjykPWa7M6XBYy+lOZkmkEEZanBuzvmdumCnG5uPWdwnHu7jwWUyXWqsj2LKlFq/DIQi0mF0AioVEUfFbzPQNYZJlMy7TJVtbXVJcALEK4BlsjN7BM+Iivy17Nkh7NXcCAiSMWy3uJgzalc7th5IrKOg9cV5tFPxkJZlYz1KWX4BMEYbto52WrN35oyB9EPZBjVRmMMKGVu/eu/axRUIJCaTuQiMjrk/O3gMJYtRRDnCncIBHmQMdPHKuxV+zPAX0bJLJOXlAyHEvsi4cBTBaZCLW/QHGWPU9TBLzvWHI78T59kDfeaDVQiyaFF1LuuLAjckj0DCsXb9QAi3RcsYguJQV9c9LtQYji3mwgBpEcPuowHguGLo96NLdNgijJCmXk3OSsZERN2PySAKC33efnHz3RXllef/gkLbczaspbAfPBNTBTG0IjrmzvqJK5RkVbrTnut5RjCtwvJ33K/zx9Xw==
+X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:satlexmb07.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
+ SFS:(13230040)(7416014)(23010399003)(376014)(36860700016)(1800799024)(82310400026)(921020)(261022105027099003)(261026140227099003)(10067099003)(260925021311599003)(260925021911599003)(261028144727099003)(56012099006)(260925022911599003)(261102123227099003)(261009221227099003)(261009223027099003)(261026121527099003)(261021121427099003)(18002099003)(11063799006);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: OS8kLLp9f//EEsK1RvA4x5P3pVlHgcmHcDfHXeiCmoid6aOc+OdTJ78TVpB1cz+bqTkLRVjK3DOKHP4+dU2IRkT82KoJDfpAOHq58fsIxnuXmU7MJ42BI/+l/KuIMXxcq9/xfUTqGChXlSdTzKeO3+L0juVwMzfUyxxhOuymhhhTN9wGTff2q4KegvVQmu3UfgwIEdwPXtzTQi3rQir9OMu/4wfhUBhCzHpXF7VRaoI5Pq2mfGQkuh9xHa+DRhJukTf7FYLb8iP1iUHJDmwCrAnc8FfU171XyyPRG8qjxsjOorn6qyIq0169flDef6lDzn15qQ/YSpy2gkH4gi+EvJECmWzXSplcAB1E8d3gtTuRS+0wxoUZhL0zDmoLjnxc+YaCwker3bcG8PaWRce/M616GY3HlbEAAwzN/KWAO88hVNnBAUH7YHr2yK/V6XhG
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 20:45:41.5556 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8a6a8f15-eef4-4cdb-5a09-08df563563c0
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
+ Helo=[satlexmb07.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: PH1PEPF00062F2F.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AT6PR12MB484643
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -48,146 +117,77 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] drm/amdgpu: wrong VCN instance indexing in
-  amdgpu_vcn_codec_disabled()
-- [Medium] drm/amdgpu: amdgpu_vcn_codec_disabled() ignores VCN asymmetry
-  and vcn_config
-- [Medium] drm/amdgpu: amdgpu_discovery_get_vcn_info() ignores instance
-  count and num
-- [Low] drm/amdgpu: reuse amdgpu_device_ip_is_valid() in
-  amdgpu_video_codec_disabled()
---
+Userspace has no generic way to tell whether a DRM device is a
+discrete or an integrated GPU.  This series adds a gpu_type file on
+the card and render nodes that reads "integrated" or "discrete", and
+has amdgpu, i915, xe, radeon and nouveau report it.
 
-commit 4848cf433069a290f6dce321bf8b9b9b09a9378f
-Author: Benjamin Cheng <benjamin.cheng@amd.com>
+The file is not present for drivers that don't set the type. 
 
-drm/amdgpu: filter reported video codecs
+Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
+---
+Changes in v2:
+- Replace the amdgpu-only apu file with a generic gpu_type file in the
+  DRM core, as suggested by Alex.
+- Report "integrated" or "discrete" from an enum, and hide the file
+  when the driver does not set it.
+- Convert i915, xe, radeon and nouveau as well as amdgpu.
+- Link to v1: https://patch.msgid.link/20261208-amd-staging-drm-next-v1-1-c69f7abdb413@amd.com
 
-This commit adds amdgpu_video_codec_disabled() and uses it in
-amdgpu_info_ioctl() to filter fused-off VCN codecs out of the
-AMDGPU_INFO_VIDEO_CAPS query results.
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+To: Maxime Ripard <mripard@kernel.org>
+To: Thomas Zimmermann <tzimmermann@suse.de>
+To: David Airlie <airlied@gmail.com>
+To: Simona Vetter <simona@ffwll.ch>
+To: Alex Deucher <alexander.deucher@amd.com>
+To: Christian König <christian.koenig@amd.com>
+To: Jani Nikula <jani.nikula@linux.intel.com>
+To: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
+To: Rodrigo Vivi <rodrigo.vivi@intel.com>
+To: Tvrtko Ursulin <tursulin@ursulin.net>
+To: Matthew Brost <matthew.brost@intel.com>
+To: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+To: Lyude Paul <lyude@redhat.com>
+To: Danilo Krummrich <dakr@kernel.org>
+Cc: linux-kernel@vger.kernel.org
+Cc: dri-devel@lists.freedesktop.org
+Cc: amd-gfx@lists.freedesktop.org
+Cc: intel-gfx@lists.freedesktop.org
+Cc: intel-xe@lists.freedesktop.org
+Cc: nouveau@lists.freedesktop.org
 
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_kms.c b/drivers/gpu/drm/am=
-d/amdgpu/amdgpu_kms.c
-> index d540ed1f365ef..0af83b88db5f8 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_kms.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_kms.c
-> @@ -643,6 +643,18 @@ static int amdgpu_hw_ip_info(struct amdgpu_device *a=
-dev,
->  	return 0;
->  }
-> =20
-> +static bool amdgpu_video_codec_disabled(struct amdgpu_device *adev, u32 =
-codec_idx)
-> +{
-> +	struct amdgpu_ip_block *ip_block;
-> +
-> +	/* UVD/VCE based ASICs don't have a fuse mask */
-> +	ip_block =3D amdgpu_device_ip_get_ip_block(adev, AMD_IP_BLOCK_TYPE_VCN);
-> +	if (ip_block && ip_block->status.valid)
-> +		return amdgpu_vcn_codec_disabled(adev, codec_idx);
-> +
-> +	return false;
-> +}
+---
+Mario Limonciello (6):
+      drm/sysfs: add a gpu_type attribute
+      drm/amdgpu: report the GPU type
+      drm/i915: report the GPU type
+      drm/xe: report the GPU type
+      drm/radeon: report the GPU type
+      drm/nouveau: report the GPU type
 
-[Severity: Medium]
-Does amdgpu_vcn_codec_disabled() index vcn_codec_disable_mask by logical
-VCN instance on ASICs that compact num_vcn_inst?
+ Documentation/ABI/testing/sysfs-class-drm |  9 ++++++++
+ drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c   |  5 ++++
+ drivers/gpu/drm/drm_sysfs.c               | 38 +++++++++++++++++++++++++++++++
+ drivers/gpu/drm/i915/i915_driver.c        |  5 ++++
+ drivers/gpu/drm/nouveau/nouveau_drm.c     | 10 ++++++++
+ drivers/gpu/drm/radeon/radeon_drv.c       |  5 ++++
+ drivers/gpu/drm/xe/xe_device.c            |  2 ++
+ include/drm/drm_device.h                  | 25 ++++++++++++++++++++
+ 8 files changed, 99 insertions(+)
+---
+base-commit: d2764084563d4523cf4d21ba1655656baba67e73
+change-id: 20261208-amd-staging-drm-next-6015a363c743
 
-In amdgpu_discovery_set_ip_blocks(), amdgpu_discovery_get_vcn_info()
-populates inst[v].vcn_codec_disable_mask by physical index before
-aqua_vanjaram_init_soc_config() and soc_v1_0_init_soc_config() clear
-harvest_config and compact num_vcn_inst via hweight32(inst_mask).
+Best regards,
+--  
+Mario Limonciello <mario.limonciello@amd.com>
 
-drivers/gpu/drm/amd/amdgpu/amdgpu_vcn.c:amdgpu_vcn_codec_disabled() {
-	...
-	for (i =3D 0; i < adev->vcn.num_vcn_inst; i++) {
-		if (adev->vcn.harvest_config & (1 << i))
-			continue;
-		if (!(adev->vcn.inst[i].vcn_codec_disable_mask & disable_bit))
-			return false;
-	}
-	...
-}
-
-If a lower-numbered physical instance such as VCN0 is harvested on those
-ASICs, amdgpu_vcn_codec_disabled() inspects the harvested inst[0] slot
-and skips active instances at indices >=3D num_vcn_inst, causing
-AMDGPU_INFO_VIDEO_CAPS to misreport codec support to userspace.
-
-Using GET_INST(VCN, i) or compacting vcn_codec_disable_mask when
-compacting num_vcn_inst would keep the indices aligned.
-
-[Severity: Low]
-Could amdgpu_video_codec_disabled() call
-amdgpu_device_ip_is_valid(adev, AMD_IP_BLOCK_TYPE_VCN) from amdgpu_ip.c
-instead of duplicating the IP block lookup and status.valid check?
-
-[ ... ]
-
-> @@ -1365,6 +1377,9 @@ int amdgpu_info_ioctl(struct drm_device *dev, void =
-*data, struct drm_file *filp)
->  		for (i =3D 0; i < codecs->codec_count; i++) {
->  			int idx =3D codecs->codec_array[i].codec_type;
-> =20
-> +			if (amdgpu_video_codec_disabled(adev, idx))
-> +				continue;
-
-[Severity: Medium]
-Can amdgpu_vcn_codec_disabled() falsely advertise unavailable codecs when
-VCN instances are asymmetric or disabled via vcn_config?
-
-On VCN 3.0 and VCN 4.0, only VCN0 supports AV1 (vcn_v3_0_limit_sched()
-and vcn_v4_0_limit_sched()), yet amdgpu_vcn_codec_disabled() returns
-false if any non-harvested instance has the bit clear.  An unharvested
-VCN1 with the bit clear will still advertise AV1 when VCN0 fuses it off.
-
-In addition, vcn_v3_0_dec_msg() and vcn_v4_0_dec_msg() allow H264, HEVC,
-and VP9 to schedule on any instance without checking
-vcn_codec_disable_mask, so advertising a codec enabled on only one
-instance can still dispatch jobs onto a fused-off instance.
-
-On VCN 3.0 SR-IOV, vcn_v3_0_early_init() forces harvest_config to 0 while
-vcn_v3_0_hw_init() disables decode and encode rings separately via
-vcn_config.  Because direction and vcn_config are ignored, a disabled
-instance can mask a fused-off codec and cause userspace jobs to fail.
-
-[Severity: Medium]
-Now that AMDGPU_INFO_VIDEO_CAPS exposes vcn_codec_disable_mask to
-userspace, is amdgpu_discovery_get_vcn_info() parsing the VCN_INFO table
-correctly?
-
-In discovery.h, struct vcn_info_v1_0 defines num_of_instances as the
-number of used entries in instance_info[] and instance_num as the target
-VCN IP instance, but amdgpu_discovery_get_vcn_info() ignores both:
-
-drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c:amdgpu_discovery_get_vcn_info=
-() {
-	...
-		for (v =3D 0; v < adev->vcn.num_vcn_inst; v++) {
-			adev->vcn.inst[v].vcn_codec_disable_mask =3D
-				le32_to_cpu(vcn_info->v1.instance_info[v].fuse_data.all_bits);
-		}
-	...
-}
-
-If firmware populates only active entries on a harvested GPU (for example
-num_of_instances =3D 1 with instance_num =3D 1 when VCN0 is harvested), VCN=
-1's
-mask is written into inst[0] (skipped via harvest_config) and inst[1]
-reads an unused entry, misreporting codec capabilities to userspace.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209195704.3637=
-289-1-benjamin.cheng@amd.com?part=3D2
