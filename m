@@ -2,65 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82C0E606A31D
-	for <amd-gfx@archiver.kernel.org>; Thu, 10 Dec 2026 13:59:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 182F1606A31A
+	for <amd-gfx@archiver.kernel.org>; Thu, 10 Dec 2026 13:59:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XhATDV8Q
+	dkim=pass (2048-bit key, unprotected) header.d=beerstra.org header.i=@beerstra.org header.a=rsa-sha256 header.s=mail header.b=ycH+YUVj
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E878A112B03;
+	by gabe.freedesktop.org (Postfix) with ESMTP id E1362112AFA;
 	Thu, 10 Dec 2026 13:59:42 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3CB1B10FC66;
- Thu, 10 Dec 2026 13:33:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796909627; x=1828445627;
- h=message-id:subject:from:to:cc:date:in-reply-to:
- references:content-transfer-encoding:mime-version;
- bh=DXs4+rXWdF+4PhrWGmtMgWgqR7bycvz41pn2qKt/O40=;
- b=XhATDV8QLg/LsBE2lPK5JVfsCacx4uOost8ibwBXbUlvrS64W33qzW8c
- o0eD2TSZn2VmJ+tFIP0mrZ9AIy/LMh4Y0Rjv4bBcjrLkN2ecGHRMBQhT0
- GujkzvhpefpWFWdes69iHITnvpHyR4PPcXTR0ylE8Na21hUvOG90SDx/c
- 4zMWFIXL3YnvS1roB6F7XsZ5HZCKkYNC8asiqcIzuvFuePH/VmlzKhja8
- IgN1XdClcF63PYXoEom8y9NjQzC4ObZIWJVQgPi+oA/mPOE3EE+kPyLRG
- D+2f65Yp/JNPtpe7RxXjVjn/8o5XEfcm0ZeHRslP++V41BFS0PI8LybRo Q==;
-X-CSE-ConnectionGUID: I00FI0HySZmZ/otu0yxgUA==
-X-CSE-MsgGUID: lUz4QHUSR0WPEVSh4mXJrw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="6015949"
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="6015949"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
- by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 10 Dec 2026 05:33:46 -0800
-X-CSE-ConnectionGUID: U6Z8ROuoQ8y4MJntzxEsjw==
-X-CSE-MsgGUID: YnjtzD3vQ6iaVi5EekOjXg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="15476733"
-Received: from ncintean-mobl1.ger.corp.intel.com (HELO [10.245.245.225])
- ([10.245.245.225])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 10 Dec 2026 05:33:44 -0800
-Message-ID: <89140524884c07c439fc9bbe030c3984f3a3bb2f.camel@linux.intel.com>
-Subject: Re: [RFC v2 00/11] drm/ttm, drm/xe: Per-BO host NUMA memory policy
-From: Thomas =?ISO-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>
-To: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>, Natalie Vock	
- <natalie.vock@gmx.de>, Arunpravin Paneer Selvam	
- <Arunpravin.PaneerSelvam@amd.com>, Huang Rui <ray.huang@amd.com>, Rodrigo
- Vivi	 <rodrigo.vivi@intel.com>
-Cc: Christian =?ISO-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>, Matthew
- Auld <matthew.auld@intel.com>, Matthew Brost <matthew.brost@intel.com>, 
- dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
- amd-gfx@lists.freedesktop.org
-Date: Thu, 10 Dec 2026 14:33:42 +0100
-In-Reply-To: <20261124062123.2431244-13-himal.prasad.ghimiray@intel.com>
-References: <20261124062123.2431244-13-himal.prasad.ghimiray@intel.com>
-Organization: Intel Sweden AB, Registration Number: 556189-6027
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.58.3 (3.58.3-2.fc43) 
+Received: from mail.beerstra.org (mail.beerstra.org [217.148.134.188])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BA3D010ECB5
+ for <amd-gfx@lists.freedesktop.org>; Wed,  9 Dec 2026 22:08:22 +0000 (UTC)
+Content-Type: text/plain;
+	charset=us-ascii
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=beerstra.org;
+ s=mail; t=1796854100;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=JvcnOMc442CSEG+JkWtUOLUlLCja6mJwMoRGukPJuUs=;
+ b=ycH+YUVjdzO+xeoSUZIeHuDrK3Dhh0ICKkMdQDBofHGQl/t7g6dpupi2mFkztEFZ83J8S7
+ V+gOIdy+aEW5g219oKePmOFIP7qI6ThJJJqH7uBgkNYCVvu1Iat5dKulGC5utVf9woRpnz
+ KlYzHL4VYuf4+mKiJJpT1MRGT4bH5AatZEoKxgQZFLOzecAS1knI7uBPdpj/d9+L/8ySVb
+ 4U/641QfASR4T8NY6CaY9P4Ec4Qh6nO4kn2xYX1J8dayB92R1ngdZ3YhefegVf0TjVQhRu
+ yMjXIMaDlJIvtnV3jBHoXhVMkn7Jm5SNsUNzKjUDScP4z8QP/m+8Tp8mLcOZ/g==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Subject: Re: [REGRESSION] Suspected amdgpu graphics regression on Ryzen 9
+ 7950X since 6.18.58
+From: Jeroen Beerstra <jeroen@beerstra.org>
+In-Reply-To: <2026-12-08-1-daily-reply-0024@kernel.org>
+Date: Wed, 9 Dec 2026 23:08:09 +0100
+Cc: Thorsten Leemhuis <regressions@leemhuis.info>,
+ amd-gfx@lists.freedesktop.org, stable@vger.kernel.org,
+ regressions@lists.linux.dev, linux-xfs@vger.kernel.org
+Content-Transfer-Encoding: quoted-printable
+X-MS-Reactions: disallow
+Message-Id: <40B5B6E2-BB1C-421E-BC33-E5D9BC4922D5@beerstra.org>
+References: <47B92250-6DD8-43ED-9822-DC5F514189A7@beerstra.org>
+ <2026-12-08-1-daily-reply-0024@kernel.org>
+To: Sasha Levin <sashal@kernel.org>
 X-Mailman-Approved-At: Thu, 10 Dec 2026 13:59:41 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -72,226 +53,132 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-9.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 2026-11-24 at 11:51 +0530, Himal Prasad Ghimiray wrote:
-> The backing pages of an Xe system memory BO are allocated on the
-> device
-> local node (dev_to_node()), or on the allocating CPU's node when the
-> device has none. That is fine when CPU and GPU access a buffer from
-> the
-> same place, but not in general:
+Op 8 dec 2026, om 18:01 heeft Sasha Levin <sashal@kernel.org> het =
+volgende geschreven:
 >=20
-> - On multi-socket systems, and where the GPU's PCIe/CXL link attaches
-> =C2=A0 to a different node than the threads using a buffer, the cost of
-> =C2=A0 accessing a BO depends on which node backs its pages. The device
-> =C2=A0 local node is not always the best choice.
-> - A runtime often knows where a BO should live: the node of the CPU
-> =C2=A0 threads producing or consuming it, the node closest to the link th=
-e
-> =C2=A0 GPU uses, or a set of nodes chosen to balance memory bandwidth.
-> Today
-> =C2=A0 it has no way to express that for driver allocated system memory.
-> - mbind()/set_mempolicy() do not help: BO pages are allocated by the
-> =C2=A0 driver, not through the task's fault path, and BO CPU mappings are
-> =C2=A0 VM_PFNMAP.
+>>> hmmm, a xfs commits is a bit odd, but definitely possible. Just to =
+be
+>>> sure: could you first verify if latest 6.18.y is still affected and =
+if
+>>> reverting that commits there fixes the problem
 >=20
-> This series lets userspace select a host NUMA memory policy per BO at
-> creation time, using the same vocabulary as mbind(): a mode and a
-> nodemask.
+> A note on the bisect result:
+> 4b963fddf470 ("xfs: factor out xfs_attr3_leaf_init")
+> only adds a function and its prototype, and nothing calls it at that
+> point, so a kernel built at that step behaves like its parent. The
+> first caller is the next commit,
+> 7ea3850b9ce0 ("xfs: close crash window in attr dabtree inactivation").
 >=20
-> UAPI:
-> - New DRM_XE_GEM_CREATE_EXTENSION_SET_MEMPOLICY GEM_CREATE extension
-> =C2=A0 with struct drm_xe_gem_create_mempolicy { mode, flags, nodemask,
-> =C2=A0 maxnode }. The nodemask is a user pointer to an unsigned long arra=
-y
-> =C2=A0 of maxnode bits, as for mbind().
-> - Modes:
-> =C2=A0 - PREFERRED: one node, best effort, falls back under memory
-> pressure
-> =C2=A0=C2=A0=C2=A0 (like MPOL_PREFERRED).
-> =C2=A0 - BIND: only the nodes in the mask, never falls back outside it, s=
-o
-> =C2=A0=C2=A0=C2=A0 the allocation fails with -ENOMEM when they are exhaus=
-ted (like
-> =C2=A0=C2=A0=C2=A0 MPOL_BIND).
-> =C2=A0 - INTERLEAVE: pages spread round-robin across the nodes in the mas=
-k
-> =C2=A0=C2=A0=C2=A0 (like MPOL_INTERLEAVE).
-> - Not attaching the extension keeps the current default placement.
-> - Unknown modes, non-zero flags or pad, empty masks, bits at or above
-> =C2=A0 maxnode, nodes without memory, PREFERRED with more than one node,
+> So the bisect most likely went wrong at a step where the lockup didn't
+> show up reliably. Could you test the parent of
+> 4b963fddf470 ("xfs: factor out xfs_attr3_leaf_init")
 > and
-> =C2=A0 BOs that can't be placed in system memory are rejected with -
-> EINVAL.
-
-I think BOs that can't be placed in system memory is harmless. Better
-that the contract holds for system placement, "if any."
-
-
-
-> - The policy is captured at creation and applied whenever the backing
-> =C2=A0 pages are allocated, including late populate and shrinker restore.
-> - New DRM_XE_DEVICE_QUERY_MEMPOLICY reports a bitmask of supported
-> =C2=A0 modes, so userspace can probe support before creating BOs.=C2=A0
-
-
-
-> A mode the
-> =C2=A0 device cannot apply is rejected with -EOPNOTSUPP. Further modes,
-> such
-> =C2=A0 as weighted interleave, can be added as new mode values and
-> reported
-> =C2=A0 through the same query.
-
-This is intended to be free-standing from the last bullet, right?
-
+> 7ea3850b9ce0 ("xfs: close crash window in attr dabtree inactivation")
+> several times each? If the lockup follows the second one, please add
+> linux-xfs to Cc.
 >=20
-> TTM:
-> - struct ttm_operation_ctx gains numa_info { policy, nodes }. The
-> =C2=A0 default TTM_NUMA_POLICY_NONE is zero, so existing zero-initialized
-> =C2=A0 users are unaffected.
-> - __ttm_pool_alloc() honors the policy per allocation:
-> =C2=A0 - PREFERRED allocates from the single node and may fall back.
-> =C2=A0 - BIND tries the mask nodes nearest first from the local node, wit=
-h
-> =C2=A0=C2=A0=C2=A0 __GFP_THISNODE so it never leaves the mask.
-> =C2=A0 - INTERLEAVE picks the node for each chunk from its page offset,
-> =C2=A0=C2=A0=C2=A0 scaled by the allocation order as core mm does for lar=
-ge folios.
-> =C2=A0=C2=A0=C2=A0 If that node is short, the other mask nodes are tried =
-nearest
-> first
-> =C2=A0=C2=A0=C2=A0 before the order is lowered.
-> - Pool caches, accounting and the shrinker are already per node. Free
-> =C2=A0 now trims every over-limit node instead of only the pool's default
-> =C2=A0 node.
-> - dma_alloc pools cannot honor a policy and return -EOPNOTSUPP.
+> --=20
+> Thanks,
+> Sasha
 
-User-space can't really whether KMD backs with dma_alloc pools, and the
-UAPI is best effort (unless the BIND policy is used). We need to be
-careful how we translate this to a UAPI error. I think it might be
-reasonable to assume that dma_alloc pools allocate from the node the
-device is attached to. But if BIND is selected and it's the wrong node,
-we should return an allocation error?
+Ofcourse: 6.18.67 (latest) seems stable, it boots, its reboots and it =
+runs the Windows 11 VM and can halt it and start it again.
+I could say: problem solved but that sounds a bit as the easy way out :)
+
+Pretty sure 4b963fddf470 was the last one I booted and marked as bad, =
+7ea3850b9ce0 does has the problem (system locks up completely at the =
+moment gdm should exit). This time I attached a netconsole to capture =
+kernel messages, which probably confirms it is xfs related:
+
+[  523.972409] XFS: Assertion failed: new_size <=3D XFS_ISIZE(ip), file: =
+fs/xfs/xfs_inode.c, line: 1051
+[  523.972499] kernel BUG at fs/xfs/xfs_message.c:102!
+[  523.972511] Oops: invalid opcode: 0000 [#1] SMP NOPTI
+[  523.972518] CPU: 26 UID: 0 PID: 176 Comm: kworker/26:0 Kdump: loaded =
+Tainted: P           O        =
+6.18.57-2.bisect.g7ea3850b9ce0.el9_9.beerstra.x86_64 #1 =
+PREEMPT(voluntary)=20
+[  523.972526] Tainted: [P]=3DPROPRIETARY_MODULE, [O]=3DOOT_MODULE
+[  523.972530] Hardware name: ASUS System Product Name/ProArt =
+X870E-CREATOR WIFI, BIOS 2503 09/18/2026
+[  523.972534] Workqueue: xfs-inodegc/dm-2 xfs_inodegc_worker [xfs]
+[  523.972699] RIP: 0010:assfail+0x34/0x40 [xfs]
+[  523.972783] Code: c9 48 c7 c2 60 a3 82 c2 48 89 f1 48 89 fe 48 c7 c7 =
+5d 9d 81 c2 e8 7c fd ff ff 80 3d 4d c8 dc fe 00 75 07 0f 0b e9 57 c4 43 =
+ca <0f> 0b 66 2e 0f 1f 84 00 00 00 00 00 90 90 90 90 90 90 90 90 90 90
+[  523.972788] RSP: 0018:ffffcbae807f3d50 EFLAGS: 00010202
+[  523.972794] RAX: 0000000000000000 RBX: 0000000000000001 RCX: =
+000000007fffffff
+[  523.972801] RDX: 0000000000000000 RSI: 0000000000000000 RDI: =
+ffffffffc2819d5d
+[  523.972802] RBP: ffff8a4d62e22400 R08: 0000000000000000 R09: =
+000000000000000a
+[  523.972804] R10: 000000000000000a R11: f000000000000000 R12: =
+0000000000000000
+[  523.972812] R13: 0000000000001000 R14: ffffcbae807f3db0 R15: =
+0000000004208060
+[  523.972815] FS:  0000000000000000(0000) GS:ffff8a6a6e0b6000(0000) =
+knlGS:0000000000000000
+[  523.972819] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+[  523.972822] CR2: 00007f89940899f0 CR3: 000000023d5b0000 CR4: =
+0000000000750ef0
+[  523.972826] PKRU: 55555554
+[  523.972828] Call Trace:
+[  523.972836]  <TASK>
+[  523.972841]  xfs_itruncate_extents_flags+0x28b/0x410 [xfs]
+[  523.972919]  xfs_attr_inactive+0x1e2/0x2b0 [xfs]
+[  523.972996]  xfs_inactive+0x3a3/0x410 [xfs]
+[  523.973076]  xfs_inodegc_worker+0xb9/0x190 [xfs]
+[  523.973165]  process_one_work+0x19d/0x3d0
+[  523.973175]  worker_thread+0x196/0x300
+[  523.973180]  ? __pfx_worker_thread+0x10/0x10
+[  523.973185]  kthread+0x10a/0x200
+[  523.973190]  ? __pfx_kthread+0x10/0x10
+[  523.973194]  ? __pfx_kthread+0x10/0x10
+[  523.973199]  ret_from_fork+0x139/0x1a0
+[  523.973207]  ? __pfx_kthread+0x10/0x10
+[  523.973211]  ret_from_fork_asm+0x1a/0x30
+[  523.973221]  </TASK>
+[  523.973224] Modules linked in: netconsole nft_queue uinput =
+nfnetlink_queue rfcomm snd_seq_dummy snd_hrtimer xt_nat vhost_net vhost =
+vhost_iotlb tap xt_addrtype xt_mark ip6t_REJECT xt_comment xt_CHECKSUM =
+veth xt_MASQUERADE xt_conntrack ipt_REJECT rpcrdma rdma_cm iw_cm ib_cm =
+ib_core xt_NFQUEUE nft_compat overlay tun bridge stp llc nf_nat_tftp =
+nf_conntrack_tftp nft_masq nf_conntrack_netbios_ns =
+nf_conntrack_broadcast nft_fib_inet nft_fib_ipv4 nft_fib_ipv6 nft_fib =
+nft_reject_inet nf_reject_ipv4 nf_reject_ipv6 nft_reject nft_ct =
+nft_chain_nat nf_nat nf_conntrack nf_defrag_ipv6 nf_defrag_ipv4 =
+nf_tables nfnetlink qrtr bnep binfmt_misc vfat fat snd_hda_codec_alc882 =
+snd_hda_codec_realtek_lib essiv snd_hda_codec_generic =
+snd_hda_codec_atihdmi dm_crypt snd_hda_codec_hdmi snd_hda_intel amd_atl =
+intel_rapl_msr snd_hda_codec intel_rapl_common snd_hda_core btusb =
+edac_mce_amd snd_intel_dspcfg snd_intel_sdw_acpi btrtl nouveau snd_hwdep =
+btintel snd_seq btbcm snd_seq_device btmtk kvm_amd eeepc_wmi i2c_piix4 =
+asus_wmi snd_pcm bluetooth kvm
+[  523.973326]  snd_timer sparse_keymap mxm_wmi asus_ec_sensors snd =
+i2c_smbus cp210x pcspkr wmi_bmof rfkill k10temp drm_gpuvm rapl soundcore =
+joydev i2c_designware_platform gpio_amdpt i2c_designware_core =
+gpio_generic nfsd auth_rpcgss nfs_acl lockd grace sunrpc xfs amdgpu =
+drm_buddy crc16 amdxcp i2c_algo_bit drm_client_lib drm_ttm_helper ttm =
+drm_exec drm_panel_backlight_quirks gpu_sched drm_suballoc_helper sr_mod =
+sd_mod drm_display_helper cdrom sg drm_kms_helper hid_logitech_hidpp =
+hid_logitech_dj ahci drm atlantic libahci nvme video ghash_clmulni_intel =
+ccp libata cec sp5100_tco igc nvme_core macsec wmi zfs(PO) dm_vdo =
+dm_bufio lz4_compress dm_mod spl(O) vfio_pci vfio_pci_core irqbypass =
+vfio_iommu_type1 vfio iommufd ip_tables wireguard libcurve25519 =
+ip6_udp_tunnel udp_tunnel ip6_tables nct6775 nct6775_core hwmon_vid =
+i2c_dev fuse binder_linux(O)
+
+Kind regards,
+
+Jeroen Beerstra
 
 
-Thanks,
-Thomas
 
-
-
->=20
-> Why a policy in ttm_operation_ctx rather than one ttm_pool per node
-> in
-> the driver:
->=20
-> The NUMA placement is a property of each allocation, not of the pool.
-> TTM already tracks pages per node (per-node LRUs in the pool caches,
-> per-node shrinker, per-node cache limits). Carrying the policy in the
-> operation context reaches populate, restore and backup through the
-> existing TTM helpers, without a second NUMA aware entry point.
->=20
-> One pool per node in the driver does not cover this:
-> - INTERLEAVE spreads a single BO across nodes, which a pool bound to
-> =C2=A0 one node cannot do.
-> - TTM core helpers (ttm_tt_restore(), ttm_tt_backup(), pool debugfs)
-> =C2=A0 all use the device pool. The driver would have to bypass them for
-> =C2=A0 populate, restore, backup and free.
-> - For dma_alloc pools, N pools mean N separate page caches that can't
-> =C2=A0 share pages.
-> - Every TTM driver that wants per-BO placement would have to
-> duplicate
-> =C2=A0 the same per-node pool handling.
->=20
-> amdgpu already creates one pool per memory partition only to select
-> the
-> partition's node. It is converted to the operation context with
-> PREFERRED, after which no caller needs a per-pool node, so the nid
-> argument of ttm_pool_init() is dropped.
->=20
-> Changes since v1:
-> - v1 added ttm_pool_alloc_node(), ttm_tt_restore_node() and
-> =C2=A0 ttm_pool_restore_and_alloc_node(). Christian asked for no secondar=
-y
-> =C2=A0 NUMA aware path, so the placement is now carried in struct
-> =C2=A0 ttm_operation_ctx and reaches the existing TTM helpers.
-> - Thomas asked for the interface to extend beyond a single node to
-> the
-> =C2=A0 other mempolicy modes, so the single node became a policy and a
-> =C2=A0 nodemask, grouped in a numa_info sub-struct, adding BIND and
-> =C2=A0 INTERLEAVE.
-> - The Xe UAPI moved from the DRM_XE_GEM_CREATE_SET_PROPERTY_NUMA_NODE
-> =C2=A0 property to a dedicated mempolicy extension, plus a device query
-> for
-> =C2=A0 the supported modes.
-> - amdgpu converted from per-partition pools to the operation context,
-> =C2=A0 and the nid argument of ttm_pool_init() removed.
-> - Per-node cache limits enforced on free.
-> - GEM_CREATE extensions are parsed once before BO creation through
-> the
-> =C2=A0 existing extension tables (Matt Auld).
-> - NUMA_NO_NODE is kept unresolved for alloc_pages_node() so
-> memoryless
-> =C2=A0 nodes still fall back to numa_mem_id() (sashiko).
->=20
-> v1: https://patchwork.freedesktop.org/series/177437/
->=20
->=20
-> Himal Prasad Ghimiray (11):
-> =C2=A0 drm/ttm: Add NUMA placement policy to ttm_operation_ctx
-> =C2=A0 drm/ttm: Add TTM_NUMA_POLICY_BIND
-> =C2=A0 drm/ttm: Add TTM_NUMA_POLICY_INTERLEAVE
-> =C2=A0 drm/ttm/pool: enforce per-node cache limits on free
-> =C2=A0 drm/amdgpu: Use ttm_operation_ctx numa_info instead of per-
-> partition
-> =C2=A0=C2=A0=C2=A0 pools
-> =C2=A0 drm/ttm/pool: Drop the nid argument from ttm_pool_init()
-> =C2=A0 drm/xe/uapi: Add GEM_CREATE host NUMA mempolicy extension
-> =C2=A0 drm/xe/bo: Carry a per-BO host NUMA mempolicy
-> =C2=A0 drm/xe/uapi: Wire up GEM_CREATE mempolicy extension handler
-> =C2=A0 drm/xe/uapi: Add device query for supported host NUMA mempolicy
-> modes
-> =C2=A0 drm/xe: Implement the host NUMA mempolicy device query
->=20
-> =C2=A0drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c=C2=A0=C2=A0 |=C2=A0 78 ++--=
-----
-> =C2=A0drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.h=C2=A0=C2=A0 |=C2=A0=C2=A0 1=
- -
-> =C2=A0drivers/gpu/drm/ttm/tests/ttm_pool_test.c |=C2=A0 10 +-
-> =C2=A0drivers/gpu/drm/ttm/ttm_device.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0 |=C2=A0=C2=A0 9 +-
-> =C2=A0drivers/gpu/drm/ttm/ttm_pool.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 | 221 +++++++++++++++++++-
-> -
-> =C2=A0drivers/gpu/drm/xe/tests/xe_bo.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0 |=C2=A0 12 +-
-> =C2=A0drivers/gpu/drm/xe/tests/xe_dma_buf.c=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=
-=A0=C2=A0 4 +-
-> =C2=A0drivers/gpu/drm/xe/tests/xe_migrate.c=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=
-=A0=C2=A0 8 +-
-> =C2=A0drivers/gpu/drm/xe/xe_bo.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 | 229 +++++++++++++++++=
-+--
-> --
-> =C2=A0drivers/gpu/drm/xe/xe_bo.h=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=A0=C2=A0 6 +-
-> =C2=A0drivers/gpu/drm/xe/xe_bo_types.h=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0 |=C2=A0 24 +++
-> =C2=A0drivers/gpu/drm/xe/xe_dma_buf.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=A0=C2=A0 3 +-
-> =C2=A0drivers/gpu/drm/xe/xe_query.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=A0 23 +++
-> =C2=A0include/drm/ttm/ttm_bo.h=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=A0 37 +++=
-+
-> =C2=A0include/drm/ttm/ttm_pool.h=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=A0=C2=A0 4 +-
-> =C2=A0include/uapi/drm/xe_drm.h=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=A0 79 ++++++++
-> =C2=A016 files changed, 610 insertions(+), 138 deletions(-)
