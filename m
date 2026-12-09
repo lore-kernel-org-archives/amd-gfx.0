@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D55F9606A31A
-	for <amd-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 19:40:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CC27606A327
+	for <amd-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 19:40:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NhPDRW26
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jjUleEo3
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 73F4611261F;
-	Wed,  9 Dec 2026 19:40:24 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 51B7011261C
- for <amd-gfx@lists.freedesktop.org>; Wed,  9 Dec 2026 19:40:18 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id EFD6011261C;
+	Wed,  9 Dec 2026 19:40:52 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A58DC11261C
+ for <amd-gfx@lists.freedesktop.org>; Wed,  9 Dec 2026 19:40:46 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 7A61060E29;
- Wed,  9 Dec 2026 19:40:17 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 213F61F0092B;
- Wed,  9 Dec 2026 19:40:17 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 8B72A44489;
+ Wed,  9 Dec 2026 19:40:46 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5DC001F0092B;
+ Wed,  9 Dec 2026 19:40:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796845217;
- bh=H0+8gNEQ3yUfGA23JIZgETfhPbiPutmlmOEdKWEmMhQ=;
+ s=k20260515; t=1796845246;
+ bh=7ILMZn2n132fB+q7WeRle6Nksd6NJTjSZ2ValMBCrW0=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=NhPDRW26REmaT/RhEH4OoPQrsbp7tJr14wfds4PmXrI9PbrJhfSxeaBuaFYMG7xJX
- pR58uFexoCETz67/sOIAWxz9ppflyaSuAKAioa3T9Z6YYCGAIdTxWIJYVdQlZfX3al
- 2z4bNMnYNI2j4V6Hc43PDfwH10NS+asdF8YIdrb/bvTsmb9QzHw6xnZHvUxV+yoyf4
- cQJbZTmxaYPgceIAeCwFxffFCpBCxTWPGB6/hDad3U8yOisPMgYC2cEAtpVtV3ozv6
- AEYYHxNiW6KSwtFcBXuRE+zFvzEwtpQzSd3Pa1XYLETvRTME9P1fLt45vt4jkLwecf
- Fs/9qx/rFieIA==
-Message-ID: <sashiko-outbox-259521@kernel.org>
+ b=jjUleEo3o7uUhx6hbhh3YKaQGe+j1Lx4NOJg475hpFFK++rtP3aZ/r4kNLubk2hl0
+ FZnTcDUs8PQuZTzHRe5susurwqOEps391fYko0qYaspuKPTFXA8CqszStmsqRnv0Rc
+ 7xM1mnX3PREOn2J/qvQLNPR7J2MfG5gHbQMOguJbieloPdAon9V3QDUTZU5hGQ6ZGw
+ iDNPna9NUk83Dc0FszMQxv+XOstx+DEBXS+eNOax7kRP6UPg3XELgJsLlmOfHdjQBP
+ d7HJt3KwRI+pvnWOonQkJFOIlexzK5bfIhqKqBuqwplp3RLITFDqs/lys3/iXmoWrj
+ w3j/YVMk0vMZQ==
+Message-ID: <sashiko-outbox-259522@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 29/52] drm/amd/display: Require a stream scope for
- one-shot probes
+Subject: Re: [PATCH 47/52] drm/amd/display: Make the Adaptive-Sync SDP line
+ ASIC specific
 To: ivan.lipski@amd.com, amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261209190716.1867917-30-ivan.lipski@amd.com>
+In-Reply-To: <20261209190716.1867917-48-ivan.lipski@amd.com>
 References: <20261209190716.1867917-1-ivan.lipski@amd.com>
- <20261209190716.1867917-30-ivan.lipski@amd.com>
+ <20261209190716.1867917-48-ivan.lipski@amd.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 19:40:16 +0000
+Date: Wed, 09 Dec 2026 19:40:46 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -53,111 +53,49 @@ Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] drm/amd/display: DC_PROBE_PEAK_MEM_BW_STRESSED still reads
-  stream_status[0]
-- [Low] drm/amd/display: dcn60_get_ref_tg_for_hubbub_probe() comment
-  contradicts code
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] drm/amd/display: missing Fixes trailer for DCN6 AS SDP line
+  regression
 --
 
-commit bcf633d8c4637d9ef65c07ee766f8cbee4b386bf
-Author: Wenjing Liu <wenjing.liu@amd.com>
+commit 4dcb392cd8b811b128a6f7ba245533cad9936f5a
+Author: Ashwin Santhosh <Ashwin.Santhosh@amd.com>
 
-drm/amd/display: Require a stream scope for one-shot probes
-
-This commit requires one-shot (DC_PROBE_MEASURED) probes to use
-DC_PROBE_SCOPE_STREAM in resource_validate_probe_set(), checks per probe
-type whether windowed stream scopes are supported, and updates the scope
-documentation and reference OTG comment.
-
-> diff --git a/drivers/gpu/drm/amd/display/dc/core/dc_resource.c b/drivers/=
-gpu/drm/amd/display/dc/core/dc_resource.c
-> index bea7d68f9cd61..4fda2626559f6 100644
-> --- a/drivers/gpu/drm/amd/display/dc/core/dc_resource.c
-> +++ b/drivers/gpu/drm/amd/display/dc/core/dc_resource.c
-
-[ ... ]
-
-> @@ -4735,6 +4737,9 @@ enum dc_status resource_validate_probe_set(struct d=
-c *dc,
->  				return DC_NOT_SUPPORTED;
->  			break;
->  		case DC_PROBE_MEASURED:
-> +			/* A one-shot measurement is timed by the frame edges of a stream. */
-> +			if (probe->scope.type !=3D DC_PROBE_SCOPE_STREAM)
-> +				return DC_NOT_SUPPORTED;
->  			/* A window must end on a line. Without lines, one whole frame is mea=
-sured. */
->  			if (dc_probe_scope_is_windowed(&probe->scope) && probe->scope.u.strea=
-m.end_line =3D=3D 0)
->  				return DC_NOT_SUPPORTED;
-
-[Severity: Medium]
-Does DC_PROBE_PEAK_MEM_BW_STRESSED still pull its LSDMA contention plane
-from context->stream_status[0] when a caller probes another stream?
-
-drivers/gpu/drm/amd/display/dc/hwss/dcn60/dcn60_hwseq.c:dcn60_build_hubbub_=
-perfmon_sequence() {
-    ...
-	if (probe->type =3D=3D DC_PROBE_PEAK_MEM_BW_STRESSED) {
-		struct dc_plane_state *plane =3D (context->stream_status[0].plane_count >=
- 0) ?
-				context->stream_status[0].plane_states[0] : NULL;
-    ...
-}
-
-Now that DC_PROBE_PEAK_MEM_BW_STRESSED takes DC_PROBE_SCOPE_STREAM,
-probing a non-zero stream skips the LSDMA contention copy whenever stream 0
-has no active planes and reports unstressed bandwidth as valid, or copies
-stream 0's surface instead of the selected stream's.  Looking up the
-dc_stream_status from probe->scope.u.stream.stream_id via
-dc_state_get_stream_from_id() and dc_state_get_stream_status() would match
-the reference OTG lookup.
-
-[ ... ]
-
-> diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn60/dcn60_hwseq.c b/dr=
-ivers/gpu/drm/amd/display/dc/hwss/dcn60/dcn60_hwseq.c
-> index 0bc4e8a8aa400..6ef513d0d36fc 100644
-> --- a/drivers/gpu/drm/amd/display/dc/hwss/dcn60/dcn60_hwseq.c
-> +++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn60/dcn60_hwseq.c
-> @@ -995,9 +995,9 @@ static struct pipe_ctx *dcn60_get_otg_master_pipe(
->   * @context: committed dc state to resolve streams from
->   * @probe:   probe to resolve the OTG master for
->   *
-> - * All probe types gate their measurement window to frame edges of the O=
-TG
-> - * master of the probe's stream, or of stream 0 when the probe has no st=
-ream.
-> - * Returns NULL when that stream is not active.
-> + * A one-shot probe gates its measurement window to frame edges of the O=
-TG
-> + * master of the probe's stream. A continuous probe has no stream and us=
-es
-> + * stream 0. Returns NULL when that stream is not active.
->   */
->  static struct timing_generator *dcn60_get_ref_tg_for_hubbub_probe(
->  		struct dc_state *context,
+> drm/amd/display: Make the Adaptive-Sync SDP line ASIC specific
+>
+> [Why]
+> DCN6 generates the GSP OTG SOF event at ~VSYNC instead of ~VSTARTUP. The
+> vstartup-derived AS SDP line, correct on earlier ASICs, puts the SDP
+> v_front_porch - 2 lines after VSYNC on DCN6 (6 lines at 4K120). DP-HDMI
+> PCONs in MSA-ignore mode then hit a DSC RC buffer overflow and the
+> display stays black at 4K120 DSC with FreeSync on.
+>
+> [How]
+> Add resource_funcs.get_adaptive_sync_sdp_line_num. DCN1.0-4.x keep the
+> existing calculation in dcn10_get_adaptive_sync_sdp_line_num. DCN6 sends
+> the SDP at line 0, the VSYNC leading edge.
+>
+> Cc: Alvin Lee <alvin.lee2@amd.com>
+> Signed-off-by: Ashwin Santhosh <Ashwin.Santhosh@amd.com>
+> Signed-off-by: Ivan Lipski <ivan.lipski@amd.com>
 
 [Severity: Low]
-Does this comment match how DC_PROBE_MEASURING is validated and executed?
+This fixes a DCN6 regression introduced when commit d8a87228e19b
+("drm/amd/display: Updating missing assignments for DCN6") wired
+get_vstartup_for_pipe in dcn60_res_pool_funcs, enabling the
+vstartup-derived Adaptive-Sync SDP line calculation.
 
-In resource_validate_probe_set(), DC_PROBE_MEASURING still accepts a
-non-windowed DC_PROBE_SCOPE_STREAM (unlike DC_PROBE_NOT_MEASURING, which
-requires DC_PROBE_SCOPE_GLOBAL), and struct dc_probe_scope in dc_probe.h
-still describes DC_PROBE_MEASURING under stream-scope line parameters.
+Should this include:
 
-In dcn60_build_hubbub_perfmon_sequence(), every DC_PROBE_MEASURING case
-returns before ref_tg is ever read, so continuous probes do not use
-stream 0's OTG and the context->streams[0] fallback in
-dcn60_get_ref_tg_for_hubbub_probe() is unreachable for validated probes.
+  Fixes: d8a87228e19b ("drm/amd/display: Updating missing assignments for D=
+CN6")
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209190716.1867=
-917-1-ivan.lipski@amd.com?part=3D29
+917-1-ivan.lipski@amd.com?part=3D47
