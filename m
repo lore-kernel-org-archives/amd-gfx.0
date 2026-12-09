@@ -2,43 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE293606A31A
-	for <amd-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 21:22:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5DC9606A31D
+	for <amd-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 21:22:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dIi4g/TH
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K3k65npI
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 81AC710E2AC;
-	Wed,  9 Dec 2026 21:21:58 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 49A1D10E3AF;
+	Wed,  9 Dec 2026 21:22:44 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id ED7D810E186
- for <amd-gfx@lists.freedesktop.org>; Wed,  9 Dec 2026 21:21:50 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B735210E3AF
+ for <amd-gfx@lists.freedesktop.org>; Wed,  9 Dec 2026 21:22:37 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id D517140AD5;
- Wed,  9 Dec 2026 21:21:50 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A5001F0092B;
- Wed,  9 Dec 2026 21:21:50 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id A044F41365;
+ Wed,  9 Dec 2026 21:22:37 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 716221F0092B;
+ Wed,  9 Dec 2026 21:22:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796851310;
- bh=xJTTP7W1nRHnX8gNpBpv3otlY0u90iudhJ6KCvl8ccM=;
+ s=k20260515; t=1796851357;
+ bh=Prw637f+JRLYLUkwaUvWPsc1m5yeIm7h5+CUk+wATVk=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=dIi4g/THg79DKOxIsJwj6fdaC/K/EfOA3xtfy1xSLfujAKBxqVdlmeTf7CmFcS2UC
- uHvmtsxUybFT/C1+2C2gX/yjf53OicHPfVHcUDonpWhy0/UYgXRWN+rjNKW0bqLJGh
- b6DsMYkm+k83B0PhZsMPbxDLOMFu1ROQtXV8Ee70fHhPvxeWuVToOV2vOQ2+2Lv7nQ
- lFp5MQnCPrZPINA/tapCWogBNqud8tAucekqA+qAlFVQE9Kx0DzTpF+8Wm6gOQffhO
- y2g40zphKJRkzcec6yJQBq6pujP4CzaFGfjjm7L5lePjPAcnESP0FhQJaRadkvFYKv
- 5mD+CKJ0OVQRg==
-Message-ID: <sashiko-outbox-259710@kernel.org>
+ b=K3k65npImuYEjnLO65UB2z07Ih/fGEZ2C8dpl0/Enb5XWIaTyA+vnH8EXVifWXcN+
+ DEY7U3cwq2xiXfFGP1QW5/PI9y7DzGqBCj4BGJsD225sOezU4MZdx6VJyX4y4X4wsI
+ ya95kC8NUd0B8Nlwcf2AD9hJ6hPxYJJ8ix8/pmRwUbpgog8ynOcOGoN4NLNCbSYhaj
+ 005ai1GdZM0TSfiP0k28h+S/x04hkwVa2VRzQ5OnQHrmOqvrmeW95fv+8+BkuEO1ks
+ 5vXAY4QUmSj9g0eCy0L2sbhQHXnZgv8QnQTmQYoUrxnph7JeuRvmusByhGe0aW35oq
+ TmwOaigLziKnA==
+Message-ID: <sashiko-outbox-259714@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 7/9] drm/amdgpu: wire NVE into IP discovery
+Subject: Re: [PATCH 9/9] drm/amdgpu: expose NVE firmware version and
+ hardware info
 To: "Ruijing Dong" <ruijing.dong@amd.com>, amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261209210007.564033-8-ruijing.dong@amd.com>
+In-Reply-To: <20261209210007.564033-10-ruijing.dong@amd.com>
 References: <20261209210007.564033-1-ruijing.dong@amd.com>
- <20261209210007.564033-8-ruijing.dong@amd.com>
+ <20261209210007.564033-10-ruijing.dong@amd.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 21:21:50 +0000
+Date: Wed, 09 Dec 2026 21:22:37 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -57,325 +58,110 @@ X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 10 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] drm/amdgpu: NULL dereference in nve_psp_post_load() for non-PSP
-  load_type
-- [Medium] drm/amdgpu: unchecked NVE instance shift in
-  amdgpu_discovery_reg_base_init()
-- [Medium] drm/amdgpu: missing NVE harvest handling leaves nve.inst_mask
-  unused
-- [Medium] drm/amdgpu: nve_v0_5_sw_init() leaks pinned BOs, rings, and
-  firmware on error
-- [Medium] drm/amdgpu: amdgpu_nve_early_init() leaks firmware on
-  validation or init failure
-- [Medium] drm/amdgpu: unvalidated fw-shared log offsets cause OOB read
-  in nve fwlog
-- [Medium] drm/amdgpu: missing read_lock between nve fwlog read and
-  nve_v0_5_cold_init()
-- [Medium] drm/amdgpu: premature fence put before amdgpu_ib_free() in
-  NVE DSS IB test
-- [Medium] drm/amdgpu: missing release/acquire ordering for NVE gated
-  and cur_state
-- [Medium] drm/amdgpu: nve_v0_5_reset_instance() races with debugfs IB
-  tests
+- [Medium] drm/amdgpu: missing NVE entries in amdgpu_ip_name[] breaks
+  fdinfo
+- [Low] drm/amdgpu: AMDGPU_INFO_FW_NVE couples UAPI index to internal
+  enum
 --
 
-commit 9ce6f340a87652db90f0a93e4608758a938e53c2
+commit 47d74897dc27a764c9e8d3e7f4441bc93be0b6d3
 Author: Ruijing Dong <ruijing.dong@amd.com>
 
-drm/amdgpu: wire NVE into IP discovery
+drm/amdgpu: expose NVE firmware version and hardware info
 
-This commit maps NVE_HWID and NVE_HWIP in IP discovery, counts NVE
-instances and builds the instance mask during register base
-initialization, and registers the NVE v0.5.0 and v0.5.1 IP blocks.
+This commit exposes NVE hardware IP types, ring and instance counts, IP
+discovery version, firmware versions, and video codec capabilities through
+the AMDGPU INFO ioctl and firmware debugfs output.
 
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c b/drivers/gpu/=
-drm/amd/amdgpu/amdgpu_discovery.c
-> index 495a4e966d229..5b551bb091180 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c
-
-[ ... ]
-
-> @@ -1874,6 +1877,7 @@ static int amdgpu_discovery_reg_base_init(struct am=
-dgpu_device *adev)
->  	adev->jpeg.inst_mask =3D 0;
->  	adev->mmhub.inst_mask =3D 0;
->  	adev->lsdma.inst_mask =3D 0;
-> +	adev->nve.inst_mask =3D 0;
->  	r =3D amdgpu_discovery_get_table_info(adev, &info, IP_DISCOVERY);
->  	if (r)
->  		return r;
-
-[Severity: Medium]
-Is adev->nve.inst_mask missing harvest handling?
-
-NVE_HWID is absent from amdgpu_discovery_read_from_harvest_table() and
-amdgpu_discovery_get_harvest_info(), and nothing in the driver reads
-adev->nve.inst_mask.  On an ASIC SKU where NVE is listed in the IP
-discovery harvest table, sysfs will report it as unharvested and
-amdgpu_discovery_set_nve_ip_blocks() will still register and try to
-initialize the harvested block.
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_kms.c b/drivers/gpu/drm/am=
+d/amdgpu/amdgpu_kms.c
+> index d540ed1f365ef..17d176e4aab74 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_kms.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_kms.c
 
 [ ... ]
 
-> @@ -1958,6 +1962,19 @@ static int amdgpu_discovery_reg_base_init(struct a=
-mdgpu_device *adev)
->  						AMDGPU_MAX_LSDMA_INSTANCES);
->  			}
-> =20
-> +			if (le16_to_cpu(ip->hw_id) =3D=3D NVE_HWID) {
-> +				if (adev->nve.num_inst <
-> +				    AMDGPU_MAX_NVE_INSTANCES) {
-> +					adev->nve.num_inst++;
-> +					adev->nve.inst_mask |=3D
-> +						(1U << ip->instance_number);
-> +				} else {
-> +					dev_err(adev->dev, "Too many NVE instances: %d vs %d\n",
-> +						adev->nve.num_inst + 1,
-> +						AMDGPU_MAX_NVE_INSTANCES);
-> +				}
-> +			}
+> @@ -234,6 +243,17 @@ static int amdgpu_firmware_info(struct drm_amdgpu_in=
+fo_firmware *fw_info,
+>  		fw_info->ver =3D adev->vcn.fw_version;
+>  		fw_info->feature =3D 0;
+>  		break;
+> +	case AMDGPU_INFO_FW_NVE:
+> +		if (!adev->nve.num_inst)
+> +			return -EINVAL;
+> +		if (query_fw->index =3D=3D 0)
+> +			fw_info->ver =3D adev->nve.fw_version;
+> +		else if (query_fw->index <=3D NVE_SUB_SYSTEM__MAX)
+> +			fw_info->ver =3D adev->nve.subsys[query_fw->index - 1].fw_version;
+> +		else
+> +			return -EINVAL;
+> +		fw_info->feature =3D 0;
+> +		break;
+>  	case AMDGPU_INFO_FW_GMC:
+>  		fw_info->ver =3D adev->gmc.fw_version;
+>  		fw_info->feature =3D 0;
+
+[Severity: Low]
+Should query_fw->index for AMDGPU_INFO_FW_NVE have explicit UAPI constants
+instead of indexing directly into adev->nve.subsys[]?
+
+include/uapi/drm/amdgpu_drm.h adds AMDGPU_INFO_FW_NVE without defining or
+documenting the index values for the bundle and per-subsystem firmware
+versions. Indexing adev->nve.subsys[query_fw->index - 1] couples the UAPI
+directly to the kernel-private enum nve_subsystem_type ordering.
+
+Any future reordering or insertion in that enum would silently break
+userspace ABI. Defining UAPI constants for the NVE firmware indices and
+mapping them via a switch in amdgpu_firmware_info() would decouple the
+ABI from the internal enum.
+
+[ ... ]
+
+> @@ -586,6 +606,28 @@ static int amdgpu_hw_ip_info(struct amdgpu_device *a=
+dev,
+>  		ib_start_alignment =3D 256;
+>  		ib_size_alignment =3D 4;
+>  		break;
+> +	case AMDGPU_HW_IP_NVE_DEC:
+> +	case AMDGPU_HW_IP_NVE_ENC:
+> +	case AMDGPU_HW_IP_NVE_JPEG:
+> +	case AMDGPU_HW_IP_NVE_VPP:
+> +	case AMDGPU_HW_IP_NVE_AES_0:
+> +	case AMDGPU_HW_IP_NVE_AES_1:
+> +	case AMDGPU_HW_IP_NVE_VPP_ML: {
+> +		enum nve_queue_type qtype =3D
+> +			amdgpu_nve_get_queue_type(info->query_hw_ip.type);
 > +
->  			if (le16_to_cpu(ip->hw_id) =3D=3D SDMA0_HWID ||
->  			    le16_to_cpu(ip->hw_id) =3D=3D SDMA1_HWID ||
->  			    le16_to_cpu(ip->hw_id) =3D=3D SDMA2_HWID ||
-
-[Severity: Medium]
-Can (1U << ip->instance_number) shift out of bounds or truncate when
-parsing a non-conforming IP discovery table?
-
-amdgpu_discovery_validate_ip() permits instance numbers up to
-HWIP_MAX_INSTANCE (48), while AMDGPU_MAX_NVE_INSTANCES is 1 and
-adev->nve.inst_mask is uint16_t.  Values 32..47 trigger 32-bit shift
-undefined behavior, values 16..31 truncate to 0 leaving num_inst =3D=3D 1 w=
-ith
-inst_mask =3D=3D 0, and a non-zero instance number leaves inst_mask out of
-sync with amdgpu_discovery_set_nve_ip_blocks(), which only checks
-instance 0.
-
-Guarding on inst < AMDGPU_MAX_NVE_INSTANCES like the MMHUB and LSDMA
-checks above, and only incrementing num_inst when BIT(inst) is not
-already set, avoids both issues.
-
-[Severity: Medium]
-Now that incrementing adev->nve.num_inst activates
-amdgpu_debugfs_nve_fwlog_init(), can corrupted firmware-shared log offsets
-cause an out-of-bounds read in amdgpu_debugfs_nve_fwlog_read()?
-
-amdgpu_debugfs_nve_fwlog_read() validates depth and entry_size from the
-shared header, but adds count_off and data_off directly to ctl without
-bounds-checking them against the allocated log buffer size:
-
-drivers/gpu/drm/amd/amdgpu/amdgpu_nve.c:amdgpu_debugfs_nve_fwlog_read() {
-	...
-	count_off  =3D READ_ONCE(ctl->count_buf_off_from_log_ctrl);
-	data_off   =3D READ_ONCE(ctl->data_buf_off_from_log_ctrl);
-	...
-	counts  =3D (uint16_t *)((char *)ctl + count_off);
-	msg_buf =3D (char *)ctl + data_off;
-	...
-}
-
-With amdgpu.nvefw_log enabled, an out-of-range uint32_t offset in
-firmware-shared memory can fault the kernel or copy up to 64 KiB of
-out-of-bounds memory to userspace.
-
-[Severity: Medium]
-Can amdgpu_debugfs_nve_fwlog_read() race with nve_v0_5_cold_init() on
-sub->copy_buf, sub->rptr, and ctl?
-
-CPU0 (debugfs read)                CPU1 (runtime ungate / reset)
-amdgpu_debugfs_nve_fwlog_read()    nve_v0_5_cold_init()
-  read ctl->count_off, data_off
-  lock(&sub->read_lock)
-  memcpy(sub->copy_buf, ...)
-                                     amdgpu_nve_resume()
-                                       memset_io(context.cpu_addr, 0)
-                                         <-- zeroes copy_buf & ctl
-  copy_to_user(..., sub->copy_buf)
-                                     nve_v0_5_init_inst_ctx()
-                                       sub->rptr =3D 0;
-  sub->rptr =3D read_idx;  <-- rptr > hdr->wptr
-  unlock(&sub->read_lock)
-
-nve_v0_5_cold_init() runs on NVE v0.5.1 runtime ungates, instance resets,
-and system resume without acquiring sub->read_lock, while
-amdgpu_debugfs_nve_fwlog_read() also reads ctl fields before taking
-sub->read_lock.  This can zero sub->copy_buf during copy_to_user(), leave
-sub->rptr past hdr->wptr so later reads dump stale entries, or produce
-torn ctl header reads.
-
-[ ... ]
-
-> @@ -3486,6 +3503,29 @@ static int amdgpu_discovery_set_ualink_ip_blocks(s=
-truct amdgpu_device *adev)
->  	return 0;
->  }
-> =20
-> +static int amdgpu_discovery_set_nve_ip_blocks(struct amdgpu_device *adev)
-> +{
-> +	u32 ver =3D amdgpu_ip_version(adev, NVE_HWIP, 0);
-> +
-> +	switch (ver) {
-> +	case IP_VERSION(0, 5, 0):
-> +		amdgpu_device_ip_block_add(adev, &nve_v0_5_0_ip_block);
-> +		break;
-> +	case IP_VERSION(0, 5, 1):
-> +		amdgpu_device_ip_block_add(adev, &nve_v0_5_1_ip_block);
-> +		break;
-> +	case 0:
-> +		/* NVE not present on this ASIC */
-> +		break;
-> +	default:
-> +		dev_warn(adev->dev,
-> +			 "unknown nve ip version 0x%x, skipping\n", ver);
+> +		type =3D AMD_IP_BLOCK_TYPE_NVE;
+> +		for (i =3D 0; i < adev->nve.num_inst; i++) {
+> +			for (j =3D 0; j < adev->nve.inst[i].num_rings; j++)
+> +				if (qtype =3D=3D j &&
+> +				    adev->nve.inst[i].ring[j].sched.ready &&
+> +				    !adev->nve.inst[i].ring[j].no_user_submission)
+> +					++num_rings;
+> +		}
+> +		ib_start_alignment =3D 256;
+> +		ib_size_alignment =3D 64;
 > +		break;
 > +	}
-> +
-> +	return 0;
-> +}
-> +
->  int amdgpu_discovery_set_ip_blocks(struct amdgpu_device *adev)
->  {
->  	int r;
+>  	default:
+>  		return -EINVAL;
+>  	}
 
 [Severity: Medium]
-Once NVE is registered here, does amdgpu_nve_early_init() leak
-adev->nve.fw on firmware validation or early probe failure?
+Are the NVE entries missing from amdgpu_ip_name[] in
+drivers/gpu/drm/amd/amdgpu/amdgpu_fdinfo.c?
 
-When request_firmware() succeeds but amdgpu_ucode_validate() fails,
-amdgpu_ucode_request() leaves *fw allocated and relies on the caller to
-call amdgpu_ucode_release(&adev->nve.fw), which amdgpu_nve_early_init()
-omits on error.  Even when early_init succeeds, amdgpu_ucode_release()
-only runs in amdgpu_nve_sw_fini(), which amdgpu_device_ip_fini() skips if
-probe fails before nve_v0_5_sw_init() sets status.sw.
+This exposes AMDGPU_HW_IP_NVE_DEC through AMDGPU_HW_IP_NVE_VPP_ML to
+userspace, but those indices in amdgpu_ip_name[] are left NULL.
 
-[Severity: Medium]
-Does nve_v0_5_sw_init() leak pinned kernel BOs, initialized rings, and
-adev->nve.fw if amdgpu_ring_init() fails?
-
-On error, nve_v0_5_sw_init() returns directly without calling
-amdgpu_ring_fini() on already-initialized rings or amdgpu_nve_sw_fini()
-to free context.vcpu_bo, post_load_mem.vcpu_bo, and adev->nve.fw.
-Because amdgpu_device_ip_init() only sets status.sw after sw_init()
-returns 0, amdgpu_device_ip_fini() will not invoke nve_v0_5_sw_fini()
-during probe teardown.
-
-[Severity: Medium]
-Can a timed-out NVE decode or JPEG IB test cause a DMA use-after-free on
-session_buf in nve_v0_5_dss_ring_test_ib()?
-
-Both wait paths release and clear fence before reaching amdgpu_ib_free():
-
-drivers/gpu/drm/amd/amdgpu/nve_v0_5.c:nve_v0_5_dss_ring_test_ib() {
-	...
-	r =3D dma_fence_wait_timeout(fence, false, timeout);
-	if (r =3D=3D 0)
-		r =3D -ETIMEDOUT;
-	else if (r > 0)
-		r =3D 0;
-	dma_fence_put(fence);
-	fence =3D NULL;
-
-error:
-	amdgpu_ib_free(&session_buf, fence);
-	return r;
-}
-
-When either the CREATE or DESTROY submission times out, amdgpu_ib_free()
-receives NULL instead of the unsignaled fence, returning session_buf to
-AMDGPU_IB_POOL_DIRECT while NVE may still access session_buf.gpu_addr.
-Passing the live fence to amdgpu_ib_free() before dma_fence_put(), as
-nve_v0_5_enc_ring_test_ib() does, avoids premature reuse.
-
-[Severity: Medium]
-Is release/acquire ordering missing between vinst->cur_state and
-vinst->gated when waking a gated NVE instance?
-
-CPU0 (DEC waking NVE)             CPU1 (JPEG fast path)
-amdgpu_nve_ring_begin_use()
-  nve_v0_5_set_pg_state_clk_only()
-    WRITE_ONCE(cur_state, UNGATE)
-  WRITE_ONCE(gated, false)
-                                  amdgpu_nve_ring_begin_use()
-                                    amdgpu_nve_queue_ready()
-                                      READ_ONCE(gated) -> false
-                                  amdgpu_ring_commit()
-                                    nve_v0_5_ring_set_wptr()
-                                      READ_ONCE(cur_state) -> GATE
-                                        <-- skips doorbell
-
-On weakly-ordered SMP architectures, a sibling queue sharing the same
-power slices (such as JPEG with DEC on NVE v0.5.0) can take the lockless
-fast path after seeing gated =3D=3D false while still reading stale
-cur_state =3D=3D AMD_PG_STATE_GATE in nve_v0_5_ring_set_wptr(), silently
-skipping the doorbell until TDR timeout.  Pairing
-smp_store_release(&vinst->gated, false) with
-smp_load_acquire(&vinst->gated) in amdgpu_nve_queue_ready() orders these
-accesses.
-
-[Severity: Medium]
-Can nve_v0_5_reset_instance() race with amdgpu_debugfs_test_ib_show() and
-issue doorbell MMIO writes while NVE is powered off?
-
-CPU0 (NVE TDR reset)              CPU1 (debugfs amdgpu_test_ib)
-nve_v0_5_reset_instance()         amdgpu_debugfs_test_ib_show()
-  drm_sched_wqueue_stop(...)        down_write(&reset_domain->sem)
-  lock(&vinst->reset_mutex)         drm_sched_wqueue_stop(...)
-                                    amdgpu_ib_ring_tests()
-                                      amdgpu_nve_ring_begin_use()
-                                        !gated -> skips reset_mutex
-  WRITE_ONCE(vinst->gated, true)
-  amdgpu_nve_pg_power_switch_off()
-                                      nve_v0_5_ring_set_wptr()
-                                        cur_state =3D=3D UNGATE
-                                        nve_v0_5_ring_doorbell()
-                                          <-- MMIO while powered off
-
-Neither amdgpu_job_timedout()'s per-ring reset path nor
-nve_v0_5_reset_instance() acquires adev->reset_domain->sem.  In addition,
-nve_v0_5_reset_instance() sets vinst->gated =3D true without smp_mb(),
-draining vinst->submit_cnt[], or updating vinst->cur_state to
-AMD_PG_STATE_GATE before powering off NVE slices, and clears gated before
-force-completing fences and validating queues.  Because
-drm_sched_wqueue_stop()/start() are not refcounted, either path can also
-unpark ring schedulers while the other is still active.
-
-[ ... ]
-
-> @@ -4162,6 +4202,11 @@ int amdgpu_discovery_set_ip_blocks(struct amdgpu_d=
-evice *adev)
->  	r =3D amdgpu_discovery_set_ualink_ip_blocks(adev);
->  	if (r)
->  		return r;
-> +
-> +	r =3D amdgpu_discovery_set_nve_ip_blocks(adev);
-> +	if (r)
-> +		return r;
-> +
->  	return 0;
->  }
-
-[Severity: High]
-Can calling amdgpu_discovery_set_nve_ip_blocks() unconditionally cause a
-NULL pointer dereference in nve_psp_post_load() when
-adev->firmware.load_type is not AMDGPU_FW_LOAD_PSP?
-
-On bare metal, amdgpu_discovery_set_ip_blocks() skips registering PSP
-when amdgpu is loaded with amdgpu.fw_load_type=3D0 (AMDGPU_FW_LOAD_DIRECT)
-or 3 (AMDGPU_FW_LOAD_RLC_BACKDOOR_AUTO), and amdgpu_nve_sw_init() leaves
-post_load_mem.cpu_addr NULL.  During probe, nve_v0_5_hw_init() ->
-nve_v0_5_start() -> nve_v0_5_start_boot_sequence() -> nve_v0_5_start_sss()
--> nve_psp_post_load() then writes through NULL post_load_mem.cpu_addr
-and calls psp_execute_ip_fw_load() -> acquire_psp_cmd_buf() on an
-uninitialized adev->psp with NULL psp->cmd.
-
-Only registering NVE v0.5 when adev->firmware.load_type =3D=3D
-AMDGPU_FW_LOAD_PSP (or handling non-PSP load types in nve_v0_5_hw_init())
-would prevent this crash.
+When a client runs work on an NVE queue, amdgpu_show_fdinfo() passes NULL
+to drm_printf() and emits "drm-engine-(null):" lines in
+/proc/<pid>/fdinfo/<fd>, collapsing all seven NVE queue types under one
+invalid key.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209210007.5640=
-33-1-ruijing.dong@amd.com?part=3D7
+33-1-ruijing.dong@amd.com?part=3D9
