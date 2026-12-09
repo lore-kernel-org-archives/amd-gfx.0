@@ -2,88 +2,61 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 614F2606A334
-	for <amd-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 15:21:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 513B9606A32F
+	for <amd-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 15:40:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nc8trz8O
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gnAoJrqI
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 001EC10E596;
-	Wed,  9 Dec 2026 15:21:10 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 24D4311237C;
- Wed,  9 Dec 2026 15:21:05 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 0D40B407EF;
- Wed,  9 Dec 2026 15:21:05 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1796829664;
- b=Jhm/k39qWKGgbtojSuaksho07McbftuuClzjc5lBon+8piTTtAmYBJn42fdlmPceP18R
- PuJPP2V98SpPBTUPspqIX80piXKSMmp0yKOnESlUewoMUtnpGBNTMPnqY//W2iTAHgFI4
- rfrrBp676LJineFJpIl2O9OkoIs2YD5xMmpIz0FYYkvfetoH9ttyEpH4rJfIlj7qQfVN5
- 7316l5Yaa64SPj9rxfDDtNRxC8B95IQIIoO1xOerVqrji8BdDfQ7bw/Q81y3FJc5ZMAj4
- pYF71S5Rdo8lM/xXGyiSWRJPlAp5L+lcUrxSDNaSrDSGQCLdUITm/nBYaVGIxwpKI3Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1796829664;
- h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
- Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
- X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
- X-Original-From:Reply-To;
- bh=M8UbVfgLJtlrybj4zJ8DvkgcYWsjmq2srGjCUTrD47U=;
- b=QIaW3TbC1KNSuWD/7ZNaaMoG5HezL7mH3gkDLGp1pycvi4ayI7X953lFKNGQq3g/W9Hx
- MzY9KKud1cZcZZJjmZXVoH83biiutLh/LVojlthEZOfBqKiwZOiGZkneTwOaeWzBPfsll
- lmItKY/7p0bXzwtaLyCxjCQFV7S8D3Au9UY6BcBPV8dyrry5b4TTDMVXRJ9Z2edQLaZuD
- +gbtBBlguufCYlSSMgcfAGTUfqBCib/seH6wRIWtplfzLrQLOSQWOqw3oK+tV0F4FyWNL
- sHx4lWJXzskcdEVMThc0ZQY2rCxSI9zxD+FWbLCVBYs3vQQ45HGiNwrO1Eu0ZQYHVqQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
- arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
- (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 54BD01F00936;
- Wed,  9 Dec 2026 15:21:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796829664;
- bh=M8UbVfgLJtlrybj4zJ8DvkgcYWsjmq2srGjCUTrD47U=;
- h=From:Date:Subject:To:Cc:Reply-To;
- b=nc8trz8OaeB4Dws6iG6yOtui5b+B1UD8GagxW2KB8gQil6gy5pBX5rkwQul9Op6hR
- nsC2O0dwCpct+A5zYODDui6/FJeH6fnvTgUm3+p7ymQIjbHSgm9LK5cPO+QV7x1dC/
- /vwfF+QxkT+gicf0HgKIANURO1NSz7QMN596iJHs+wB1s3+4fDvFJ5o1OiQZMS2E+B
- jGOEPzx7gWIOCQ61Kc/aA4j641YEutCsD0+RTRVr7a+orjnnmcBVQm7JJGbS7S7mMO
- J9fTahXSq20PeAwxXo5ulTXNQJ8vuD1QwX+GjR+le7ssrSXmFGA2ea4KArxrqsViN+
- +mj6HSWrtytsg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id AC3FA519F5;
- Wed,  9 Dec 2026 15:21:03 +0000 (UTC)
-From: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
-Date: Wed, 09 Dec 2026 15:21:02 +0000
-Subject: [PATCH v2] drm/amdgpu: Unreserve the GART BO before freeing it on
- bind failure
+	by gabe.freedesktop.org (Postfix) with ESMTP id ECB9A1123A1;
+	Wed,  9 Dec 2026 15:40:49 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 777A51123A1;
+ Wed,  9 Dec 2026 15:40:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796830844; x=1828366844;
+ h=message-id:date:mime-version:subject:to:cc:references:
+ from:in-reply-to:content-transfer-encoding;
+ bh=gPWn7iEZQM7nmQgl8yCnHNmt345uNCASFcBciLqMYRE=;
+ b=gnAoJrqIEccHiAsd/+Nx1rgmHHFS/kYfAMiZ3XWdKgzjmuKHgGGwAehW
+ ndHUvnMd6ZuJW5iHzocPbx06duhLwUOYurXwfUIgTWlJ01nNM6otGnQyN
+ oufgit5lc04CdFZbpyFGFoq7pNQlbp2IB16LRxI7CGoRQJcBjcnPGqlCx
+ wFFwBvz6EMyCR9abkBkxekyH9Ghiyjrb1yyQ/RFGJDb+90khM50pUYVGM
+ NQDyNhYpF1n2G+zHcTJAYrAUdjjh7E9Bcq+TOauNPvmbjlLoTuIfXfesc
+ 2vPMWfQfQv0CdnNtoga26mAjRSOl8I4c0NjsxyOAm6Kz1iuIxGZcypMJN g==;
+X-CSE-ConnectionGUID: U0bodDsPRqCyiuFQ65EeIA==
+X-CSE-MsgGUID: MorgosasSAyg9gvSRjSExA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5746384"
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="5746384"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+ by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 09 Dec 2026 07:40:43 -0800
+X-CSE-ConnectionGUID: TRXfIVpDQ5GSpWqr5qDXpg==
+X-CSE-MsgGUID: kvfLzPhxSR+e04bF3qFFNA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="17244090"
+Received: from ettammin-mobl3.ger.corp.intel.com (HELO [10.245.245.95])
+ ([10.245.245.95])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 09 Dec 2026 07:40:41 -0800
+Message-ID: <864e6035-cdc2-4582-aa6e-89fa72ef06d2@intel.com>
+Date: Wed, 9 Dec 2026 15:40:37 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] gpu/buddy: clear only the dirty parts of mixed blocks
+To: Arunpravin Paneer Selvam <Arunpravin.PaneerSelvam@amd.com>,
+ dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
+ intel-gfx@lists.freedesktop.org, amd-gfx@lists.freedesktop.org
+Cc: christian.koenig@amd.com, alexander.deucher@amd.com
+References: <20261209111536.253063-1-Arunpravin.PaneerSelvam@amd.com>
+Content-Language: en-GB
+From: Matthew Auld <matthew.auld@intel.com>
+In-Reply-To: <20261209111536.253063-1-Arunpravin.PaneerSelvam@amd.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261209-amdgpu-gart-v2-1-cc05c81ee75c@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAN5xGWsC/yXMSQqAMAxA0atI1hZscL6KuKhtrBEcaFUE8e5WX
- b7F/xd4ckwe6ugCRwd7XuYAjCPQg5otCTbBgAnmEpNKqMnYdRdWuU1II1H3ZaqKrINQrI56Pr9
- b0/72ezeS3t4F3PcDzr/+v28AAAA=
-X-Change-ID: 20261209-amdgpu-gart-1d12cf84a75b
-To: alexander.deucher@amd.com, christian.koenig@amd.com
-Cc: simona@ffwll.ch, Felix.Kuehling@amd.com, linux-kernel@vger.kernel.org, 
- dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org, 
- airlied@gmail.com
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796829662; l=2324;
- i=shyckless@gmail.com; s=default; h=from:subject:message-id;
- bh=L8kesouyyIJHWrStBGZzVZKKMuCwpDS9UlQKqiCC9Dg=;
- b=sNWnIWllLYHjGtI+24u4V15p0xWCOlmoWrNODEk4iR6B5PubX1JgiJPO795A769rcvX5c7ULa
- BB4X4wT6F4pCCJHpeHxsYV32qQFD/qGJNLa4FHcKE5BL7cmn0uhi08z
-X-Developer-Key: i=shyckless@gmail.com; a=ed25519;
- pk=pMtccVGiWES3bV+7YBFuBclkvq2n2HBHQ5azaBrK2lY=
-X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
- auth_id=1498
-X-Original-From: Suyuan Wang <shyckless@gmail.com>
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -93,79 +66,368 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: shyckless@gmail.com
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Suyuan Wang <stevewong@hust.edu.cn>
+On 09/12/2026 11:15, Arunpravin Paneer Selvam wrote:
+> When a partially clear (mixed) block is allocated, save its dirty ranges
+> on the block so drivers clear only those instead of the whole block. The
+> ranges are counted first and stored in an exact-size array, so there is
+> no fixed limit. If the allocation fails, the whole block is cleared.
+> 
+> Only the dirty ranges of a mixed block are cleared and nothing is cleared
+> twice.
+> 
+> Cc: Matthew Auld <matthew.auld@intel.com>
+> Cc: Christian König <christian.koenig@amd.com>
+> Signed-off-by: Arunpravin Paneer Selvam <Arunpravin.PaneerSelvam@amd.com>
 
-When amdgpu_ttm_alloc_gart() fails in amdgpu_gart_table_ram_alloc(),
-the code calls amdgpu_gart_table_ram_free() while the BO is still
-reserved:
+Makes sense. You have say re-merged 64G page, and perhaps most is 
+already cleared, but driver can only take action on something fully 
+clear, so here we want to expose the extent info which gives the exact 
+dirty tracking for that page?
 
-	ret = amdgpu_ttm_alloc_gart(&adev->gart.bo->tbo);
-	if (ret)
-		amdgpu_gart_table_ram_free(adev);
-	amdgpu_bo_unreserve(bo);
+Could we just mostly re-use the extents for this? So put a link in the 
+extent and just turn that into a list of dirty extents? Then have 
+something like for_each_dirty(block, &range) API, which just loops 
+through that list or something?
 
-	return 0;
+As very rough POC: 
+https://gitlab.freedesktop.org/mwa/kernel/-/commit/eec8e7c126d9c5c0f70ea6ebefa594819d98dc5e
 
-amdgpu_gart_table_ram_free() reserves the same BO again, so it waits
-for a reservation that the current task already holds. If the wait is
-interrupted and the cleanup returns, amdgpu_gart_table_ram_alloc()
-still returns success although adev->gart.bo has been cleared, and
-gmc_v9_0_sw_init() goes on without the GART table.
+Thoughts?
 
-Unreserve the BO before calling amdgpu_gart_table_ram_free(), and return
-the error from amdgpu_ttm_alloc_gart() instead of reporting success.
-
-Found with a static analysis tool and checked by hand.
-
-Fixes: c9a502e981a9 ("drm/amdgpu: Allocate GART table in RAM for AMD APU")
-Cc: stable@vger.kernel.org
-Reviewed-by: Christian König <christian.koenig@amd.com>
-Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
----
-Changes in v2:
-- Return ret at the end instead of a separate return in the error
-  branch, and add Christian's Reviewed-by (Christian).
-
-v1: https://lore.kernel.org/all/20261209-amdgpu-gart-v1-1-873601df54d7@gmail.com/
-
-Compile tested on x86_64 (W=1, no new warnings). This path is only
-used when gmc_v9_0 puts the GART table in system memory
-(adev->gmc.real_vram_size == 0), and I don't have such a system to test
-it.
----
- drivers/gpu/drm/amd/amdgpu/amdgpu_gart.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_gart.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_gart.c
-index c4c21dbbbdbf..614c112062e8 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_gart.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_gart.c
-@@ -200,11 +200,11 @@ int amdgpu_gart_table_ram_alloc(struct amdgpu_device *adev)
- 	adev->gart.ptr = page_to_virt(p);
- 	/* Make GART table accessible in VMID0 */
- 	ret = amdgpu_ttm_alloc_gart(&adev->gart.bo->tbo);
-+	amdgpu_bo_unreserve(bo);
- 	if (ret)
- 		amdgpu_gart_table_ram_free(adev);
--	amdgpu_bo_unreserve(bo);
- 
--	return 0;
-+	return ret;
- 
- error_resv:
- 	amdgpu_bo_unreserve(bo);
-
-
-
+> ---
+>   drivers/gpu/buddy.c                           | 98 +++++++++++++++----
+>   .../gpu/drm/amd/amdgpu/amdgpu_res_cursor.h    | 44 +++++++++
+>   drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c       | 14 ++-
+>   include/linux/gpu_buddy.h                     | 31 ++++++
+>   4 files changed, 164 insertions(+), 23 deletions(-)
+> 
+> diff --git a/drivers/gpu/buddy.c b/drivers/gpu/buddy.c
+> index a1e9f5ebe05af9..e8b857447fa769 100644
+> --- a/drivers/gpu/buddy.c
+> +++ b/drivers/gpu/buddy.c
+> @@ -173,6 +173,18 @@ next_extent(struct gpu_dirty_tracker *dirty_tracker, u64 offset)
+>   	return dirty_extent;
+>   }
+>   
+> +static struct gpu_dirty_extent *
+> +first_overlap_extent(struct gpu_dirty_tracker *dirty_tracker, u64 start)
+> +{
+> +	struct gpu_dirty_extent *dirty_extent;
+> +
+> +	dirty_extent = prev_extent(dirty_tracker, start + 1);
+> +	if (!dirty_extent || dirty_extent->end <= start)
+> +		dirty_extent = next_extent(dirty_tracker, start);
+> +
+> +	return dirty_extent;
+> +}
+> +
+>   static void insert_extent(struct gpu_dirty_tracker *dirty_tracker,
+>   			  struct gpu_dirty_extent *dirty_extent)
+>   {
+> @@ -292,16 +304,17 @@ static void gpu_dirty_tracker_mark_dirty(struct gpu_dirty_tracker *dirty_tracker
+>    * the removed range falls strictly inside it.
+>    */
+>   static void gpu_dirty_tracker_remove_range(struct gpu_dirty_tracker *dirty_tracker,
+> -					   u64 start, u64 size)
+> +					   u64 start, u64 size,
+> +					   struct gpu_dirty_range *out,
+> +					   unsigned int cap)
+>   {
+>   	struct gpu_dirty_extent *dirty_extent, *next;
+>   	u64 end = start + size;
+> +	unsigned int i = 0;
+>   
+>   	gpu_buddy_assert(size);
+>   
+> -	dirty_extent = prev_extent(dirty_tracker, start + 1);
+> -	if (!dirty_extent)
+> -		dirty_extent = next_extent(dirty_tracker, start);
+> +	dirty_extent = first_overlap_extent(dirty_tracker, start);
+>   
+>   	while (dirty_extent && dirty_extent->start < end) {
+>   		struct rb_node *next_node = rb_next(&dirty_extent->rb);
+> @@ -313,10 +326,10 @@ static void gpu_dirty_tracker_remove_range(struct gpu_dirty_tracker *dirty_track
+>   		else
+>   			next = NULL;
+>   
+> -		/* Skip a non-overlapping neighbour returned by prev_extent(). */
+> -		if (extent_end <= start) {
+> -			dirty_extent = next;
+> -			continue;
+> +		if (out && i < cap) {
+> +			out[i].start = max(extent_start, start);
+> +			out[i].end = min(extent_end, end);
+> +			i++;
+>   		}
+>   
+>   		if (extent_start < start && extent_end > end) {
+> @@ -368,6 +381,24 @@ static void gpu_dirty_tracker_remove_range(struct gpu_dirty_tracker *dirty_track
+>   	}
+>   }
+>   
+> +static unsigned int gpu_dirty_tracker_count(struct gpu_dirty_tracker *dirty_tracker,
+> +					    u64 start, u64 size)
+> +{
+> +	struct gpu_dirty_extent *dirty_extent;
+> +	u64 end = start + size;
+> +	unsigned int n = 0;
+> +
+> +	dirty_extent = first_overlap_extent(dirty_tracker, start);
+> +
+> +	while (dirty_extent && dirty_extent->start < end) {
+> +		n++;
+> +		dirty_extent = rb_entry_safe(rb_next(&dirty_extent->rb),
+> +					     struct gpu_dirty_extent, rb);
+> +	}
+> +
+> +	return n;
+> +}
+> +
+>   static enum gpu_block_state
+>   gpu_dirty_range_state(struct gpu_dirty_tracker *dirty_tracker,
+>   		      u64 start, u64 size)
+> @@ -613,9 +644,38 @@ static struct gpu_buddy_block *gpu_block_alloc(struct gpu_buddy *mm,
+>   static void gpu_block_free(struct gpu_buddy *mm,
+>   			   struct gpu_buddy_block *block)
+>   {
+> +	kfree(block->dirty_ranges);
+>   	kmem_cache_free(slab_blocks, block);
+>   }
+>   
+> +static void gpu_buddy_remove_dirty(struct gpu_buddy *mm,
+> +				   struct gpu_buddy_block *block)
+> +{
+> +	u64 start = gpu_buddy_block_offset(block);
+> +	u64 size = gpu_buddy_block_size(mm, block);
+> +	struct gpu_dirty_range *ranges = NULL;
+> +	unsigned int num_ranges = 0;
+> +
+> +	if (gpu_buddy_block_is_clear(block))
+> +		return;
+> +
+> +	if (block->has_clear) {
+> +		num_ranges = gpu_dirty_tracker_count(&mm->dirty, start, size);
+> +		if (num_ranges)
+> +			ranges = kmalloc_array(num_ranges, sizeof(*ranges),
+> +					       GFP_KERNEL);
+> +	}
+> +
+> +	gpu_dirty_tracker_remove_range(&mm->dirty, start, size, ranges,
+> +				       num_ranges);
+> +
+> +	if (!ranges)
+> +		return;
+> +
+> +	block->dirty_ranges = ranges;
+> +	block->num_dirty_ranges = num_ranges;
+> +}
+> +
+>   static struct gpu_buddy_block *
+>   rbtree_get_free_block(const struct rb_node *node)
+>   {
+> @@ -758,6 +818,10 @@ static void __mark_free(struct gpu_buddy *mm,
+>   			struct gpu_buddy_block *block,
+>   			enum gpu_block_state block_state)
+>   {
+> +	kfree(block->dirty_ranges);
+> +	block->dirty_ranges = NULL;
+> +	block->num_dirty_ranges = 0;
+> +
+>   	if (gpu_buddy_block_is_allocated(block))
+>   		mm->used_scoreboard[gpu_buddy_block_order(block)]--;
+>   
+> @@ -1634,18 +1698,12 @@ static int __alloc_range(struct gpu_buddy *mm,
+>   
+>   		if (contains(start, end, block_start, block_end)) {
+>   			if (gpu_buddy_block_is_free(block)) {
+> -				u64 block_offset;
+>   				u64 block_size;
+>   
+>   				block_size = gpu_buddy_block_size(mm, block);
+> -				block_offset = gpu_buddy_block_offset(block);
+> -
+> -				if (!gpu_buddy_block_is_clear(block))
+> -					gpu_dirty_tracker_remove_range(&mm->dirty,
+> -								       block_offset,
+> -								       block_size);
+> -
+> +				gpu_buddy_remove_dirty(mm, block);
+>   				mark_allocated(mm, block);
+> +
+>   				total_allocated += block_size;
+>   				mm->avail -= block_size;
+>   
+> @@ -1901,7 +1959,8 @@ int gpu_buddy_block_trim(struct gpu_buddy *mm,
+>   		if (!was_clear) {
+>   			gpu_dirty_tracker_remove_range(&mm->dirty,
+>   						       gpu_buddy_block_offset(block),
+> -						       gpu_buddy_block_size(mm, block));
+> +						       gpu_buddy_block_size(mm, block),
+> +						       NULL, 0);
+>   		}
+>   		if (was_clear)
+>   			block->header |= GPU_BUDDY_HEADER_CLEAR;
+> @@ -2112,10 +2171,7 @@ int gpu_buddy_alloc_blocks(struct gpu_buddy *mm,
+>   			goto err_free;
+>   		} while (1);
+>   
+> -		if (!gpu_buddy_block_is_clear(block))
+> -			gpu_dirty_tracker_remove_range(&mm->dirty,
+> -						       gpu_buddy_block_offset(block),
+> -						       gpu_buddy_block_size(mm, block));
+> +		gpu_buddy_remove_dirty(mm, block);
+>   
+>   		mark_allocated(mm, block);
+>   		mm->avail -= gpu_buddy_block_size(mm, block);
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_res_cursor.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_res_cursor.h
+> index 6650b1194c0f2c..e9a1f27ae3c346 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_res_cursor.h
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_res_cursor.h
+> @@ -192,4 +192,48 @@ static inline bool amdgpu_res_cleared(struct amdgpu_res_cursor *cur)
+>   	return true;
+>   }
+>   
+> +/**
+> + * amdgpu_res_next_dirty - find the next dirty range
+> + *
+> + * @cur: the cursor to check
+> + * @skip: returns the number of clean bytes to skip from @cur
+> + * @len: returns the number of dirty bytes after @skip, 0 if none
+> + *
+> + * Find the next range at @cur that needs clearing, using the dirty ranges
+> + * stored by the buddy allocator. The whole node is dirty if none are stored.
+> + */
+> +static inline void amdgpu_res_next_dirty(struct amdgpu_res_cursor *cur,
+> +					 u64 *skip, u64 *len)
+> +{
+> +	const struct gpu_dirty_range *ranges;
+> +	unsigned int num_ranges, i;
+> +
+> +	*skip = 0;
+> +	*len = cur->size;
+> +
+> +	if (cur->mem_type != TTM_PL_VRAM)
+> +		return;
+> +
+> +	ranges = gpu_buddy_block_dirty_ranges(cur->node, &num_ranges);
+> +	if (!ranges)
+> +		return;
+> +
+> +	for (i = 0; i < num_ranges; i++) {
+> +		if (ranges[i].end <= cur->start)
+> +			continue;
+> +		if (ranges[i].start >= cur->start + cur->size)
+> +			break;
+> +		if (ranges[i].start > cur->start) {
+> +			*skip = ranges[i].start - cur->start;
+> +			*len = 0;
+> +		} else {
+> +			*len = min_t(u64, ranges[i].end - cur->start, cur->size);
+> +		}
+> +		return;
+> +	}
+> +
+> +	*skip = cur->size;
+> +	*len = 0;
+> +}
+> +
+>   #endif
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
+> index 30ec5cb9ddf5c4..bab8230d4ee771 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
+> @@ -2684,16 +2684,26 @@ int amdgpu_ttm_clear_buffer(struct amdgpu_ttm_buffer_entity *entity,
+>   
+>   	mutex_lock(&entity->lock);
+>   	while (dst.remaining) {
+> +		u64 cur_size, to, skip, len;
+>   		struct dma_fence *next;
+> -		uint64_t cur_size, to;
+>   
+>   		if (consider_clear_status && amdgpu_res_cleared(&dst)) {
+>   			amdgpu_res_next(&dst, dst.size);
+>   			continue;
+>   		}
+>   
+> +		/* Only clear the dirty parts of a partially clear block */
+> +		skip = 0;
+> +		len = dst.size;
+> +		if (consider_clear_status)
+> +			amdgpu_res_next_dirty(&dst, &skip, &len);
+> +		if (!len) {
+> +			amdgpu_res_next(&dst, skip);
+> +			continue;
+> +		}
+> +
+>   		/* Never fill more than 256MiB at once to avoid timeouts */
+> -		cur_size = min(dst.size, 256ULL << 20);
+> +		cur_size = min(len, 256ULL << 20);
+>   
+>   		r = amdgpu_ttm_map_buffer(entity, &bo->tbo, bo->tbo.resource, &dst,
+>   					  0, false, &cur_size, &to, &vm_needs_flush, false);
+> diff --git a/include/linux/gpu_buddy.h b/include/linux/gpu_buddy.h
+> index 8037f5a0feb137..bd5a943fd01fbc 100644
+> --- a/include/linux/gpu_buddy.h
+> +++ b/include/linux/gpu_buddy.h
+> @@ -78,6 +78,19 @@ enum gpu_block_state {
+>   	GPU_BLOCK_CLEAR = 2,
+>   };
+>   
+> +/**
+> + * struct gpu_dirty_range - a dirty address range inside an allocated block
+> + *
+> + * A dirty range of a partially clear block that the driver must clear.
+> + *
+> + * @start: absolute start address of the range
+> + * @end: absolute end address of the range
+> + */
+> +struct gpu_dirty_range {
+> +	u64 start;
+> +	u64 end;
+> +};
+> +
+>   /**
+>    * struct gpu_buddy_block - Block within a buddy allocator
+>    *
+> @@ -146,6 +159,8 @@ struct gpu_buddy_block {
+>   	 * GPU_BUDDY_NO_FREE_ORDER if none. Protected by the driver lock.
+>   	 */
+>   	s8 subtree_max_free_order;
+> +	unsigned int num_dirty_ranges;
+> +	struct gpu_dirty_range *dirty_ranges;
+>   };
+>   
+>   #define GPU_BUDDY_NO_FREE_ORDER (-1)
+> @@ -153,6 +168,22 @@ struct gpu_buddy_block {
+>   /* Order-zero must be at least SZ_4K */
+>   #define GPU_BUDDY_MAX_ORDER (63 - 12)
+>   
+> +/**
+> + * gpu_buddy_block_dirty_ranges - dirty sub-ranges of an allocated block
+> + * @block: allocated block
+> + * @num_ranges: returns the number of entries
+> + *
+> + * Returns the dirty ranges of a partially clear block, or NULL if none
+> + * are stored. In that case a dirty block must be cleared entirely.
+> + */
+> +static inline const struct gpu_dirty_range *
+> +gpu_buddy_block_dirty_ranges(const struct gpu_buddy_block *block,
+> +			     unsigned int *num_ranges)
+> +{
+> +	*num_ranges = block->num_dirty_ranges;
+> +	return block->dirty_ranges;
+> +}
+> +
+>   /**
+>    * struct gpu_dirty_extent - a contiguous dirty address range
+>    *
 
