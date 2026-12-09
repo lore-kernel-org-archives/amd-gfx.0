@@ -2,43 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C09F2606A31A
-	for <amd-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 19:41:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A3B9606A31A
+	for <amd-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 19:42:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cHr67Xrz
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hbJuFCWi
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5FC55112617;
-	Wed,  9 Dec 2026 19:41:14 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4CD5E112617
- for <amd-gfx@lists.freedesktop.org>; Wed,  9 Dec 2026 19:41:08 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id DA87910EC36;
+	Wed,  9 Dec 2026 19:41:55 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B764310EC36
+ for <amd-gfx@lists.freedesktop.org>; Wed,  9 Dec 2026 19:41:49 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 354AB40E4D;
- Wed,  9 Dec 2026 19:41:08 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0722B1F0092B;
- Wed,  9 Dec 2026 19:41:07 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 0307C601CA;
+ Wed,  9 Dec 2026 19:41:49 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E8221F0092B;
+ Wed,  9 Dec 2026 19:41:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796845268;
- bh=myyfwkpXqiqoCqNiL/tzDk25v6rFb6y+kjcdRsb7mIM=;
+ s=k20260515; t=1796845308;
+ bh=hO/fRMKKmWPEb41eJnKlr5MQRkUcyq44me2/ABsmafs=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=cHr67Xrz5E5k+KDmpLkSMKPD1i0xHbuhaVmHAKJcBDypeuQbeyd/tJXgnN0jJuikj
- JjpEdKqgFr0eX3kj7MPNLmnIIutDVxXGhxaJtzL/GH8used7wds1qhm1JbYLPWWEBJ
- hh0mYOM2FB9nA99kg1UKQlH9iyY6kCLHnL+4ISi0Nwvu9YFb/0vtlaQyBO/6HnSuel
- KLjMOCRi+8Cwb2DkAesvE+i6mmAeyetlcQDZF+PRxhI7AEBjKkJwXvS9faXgJiMij1
- TLwWVnk9a1j5h/ZSy2g9nFKcJCTsJVgh5gMq4KguwXD4Tg9x9H5VQ0R6tM9vN5vRUH
- Sw/eZjtgw+Osw==
-Message-ID: <sashiko-outbox-259524@kernel.org>
+ b=hbJuFCWiiyIt+4nB0nrDehGjGa3uKn041TU+gNgUgjV/gWp342Z6MqDYKBJOxK8uO
+ 8NLEqAX0KkMQurP7t//lR2A0I1ItRWS58U9FL/uxbzh/juHl35zHv/XGjyIb8Sxhg2
+ ubSfvXo5m4IlI9SquA5FFLEoMVTVLrftuAt9kmB2Yx2btos8okjYSMO/MMSItufi4V
+ uMYBWAVwx59mYJHfQ+GOO7dp+q5Vams6yaYEUSH0kDdT7aNESWSg6301GOTeBJYKM5
+ W9Cw95WY3aZO7LFcuIKcH0R/PY3uew8ysm5MUQ9C0Gk0p476VAiipHaFQH3AYL/OZP
+ 4fd2s0uP6gcCw==
+Message-ID: <sashiko-outbox-259525@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 02/52] drm/amd/display: Program ODM 2:1 with MPO in DC2
+Subject: Re: [PATCH 42/52] drm/amd/display: Saturate the fixed refresh rate
+ to u32
 To: ivan.lipski@amd.com, amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261209190716.1867917-3-ivan.lipski@amd.com>
+In-Reply-To: <20261209190716.1867917-43-ivan.lipski@amd.com>
 References: <20261209190716.1867917-1-ivan.lipski@amd.com>
- <20261209190716.1867917-3-ivan.lipski@amd.com>
+ <20261209190716.1867917-43-ivan.lipski@amd.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 19:41:07 +0000
+Date: Wed, 09 Dec 2026 19:41:48 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,94 +51,94 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Low] drm/amd/display: stale mpc_blend failure log message in
-  dcn401_check_one_stream()
-- [Low] drm/amd/display: unused state_facts.h include in
-  dcn401_builder_internal.c
+- [Medium] drm/amd/display: U32_MAX saturation wraps in
+  build_vrr_infopacket_data_v3()
+- [Low] drm/amd/display: missing Fixes trailer referencing commit
+  a85ba00538cd
 --
 
-commit 7f8b8cee389cd0f7c4d306d0c9b1ee39f3e26f78
-Author: Tony Cheng <tony.cheng@amd.com>
+commit b4a72ea8afc016de223f570607a41d4625a2208a
+Author: Tom Chung <chiahsuan.chung@amd.com>
 
-drm/amd/display: Program ODM 2:1 with MPO in DC2
-
-This commit updates check_mpc_blend() in the dcn401 DC2 builder to allow
-ODM 2:1 streams with one MPC bottom pipe per OPP head, up to four DPP
-pipes total.
-
-> diff --git a/drivers/gpu/drm/amd/display/dc/bls_builder/dcn401_builder_in=
-ternal.c b/drivers/gpu/drm/amd/display/dc/bls_builder/dcn401_builder_intern=
-al.c
-> index cdfdefb50d67a..c6016d0ea07ad 100644
-> --- a/drivers/gpu/drm/amd/display/dc/bls_builder/dcn401_builder_internal.c
-> +++ b/drivers/gpu/drm/amd/display/dc/bls_builder/dcn401_builder_internal.c
-> @@ -323,22 +323,34 @@ static bool check_odm_combine(const struct dc *dc,
->  	return count;
->  }
-> =20
-> +/*
-> + * Each OPP head has the same number of bottom pipes, at most one, on it=
-s OTG
-> + * and OPP. The stream has at most DCN401_MAX_DPP_PIPES DPP pipes.
-> + */
->  static bool check_mpc_blend(const struct dc *dc,
->  		const struct dc_state *state, unsigned int i)
->  {
-> -	struct dc_state_facts facts;
-> +	const struct pipe_ctx *opp_head =3D dcn401_otg_master(state,
-> +			state->streams[i]);
-> +	const struct pipe_ctx *pipe =3D NULL;
-> +	unsigned int count =3D 0, per_opp_head =3D 0, total =3D 0;
-> =20
->  	(void)dc;
-> -	dc_state_facts_derive(state, &facts);
-> -	/*
-> -	 * At most one bottom pipe, on the master's OTG and OPP. A bottom pipe
-> -	 * and ODM do not go together.
-> -	 */
-> -	return facts.global.blend_tree[i].dpp_pipe_count <=3D 2 &&
-> -			facts.global.blend_tree[i].on_otg_master_blocks &&
-> -			(facts.global.blend_tree[i].dpp_pipe_count =3D=3D 1 ||
-> -			!dc_state_facts_any_pipe(&facts, (uint8_t)i,
-> -			DC_TRAIT_MATCH(DC_PIPE_TRAIT_ODM, 0)));
+> drm/amd/display: Saturate the fixed refresh rate to u32
+>
+> [why]
+> amdgpu_dm_set_freesync_fixed_config() stores a u64 refresh rate in uHz
+> into the u32 fixed_refresh_in_uhz. For a degenerate timing above
+> 4294 Hz the value is truncated.
+>
+> [how]
+> Saturate it to U32_MAX before the store.
+>
+> Found by CodeQL (CERT-C INT31-C).
+>
+> Cc: Ray Wu <ray.wu@amd.com>
+> Signed-off-by: Tom Chung <chiahsuan.chung@amd.com>
+> Signed-off-by: Ivan Lipski <ivan.lipski@amd.com>
 
 [Severity: Low]
-Can #include "state_facts/state_facts.h" be removed from
-dcn401_builder_internal.c now?  check_mpc_blend() was the only user of
-dc_state_facts in this file.
+This fixes a u64-to-u32 truncation bug in
+amdgpu_dm_set_freesync_fixed_config().  Should this include:
 
-> +	for (; opp_head; opp_head =3D opp_head->next_odm_pipe) {
-> +		count =3D 0;
-> +		for (pipe =3D opp_head; pipe; pipe =3D pipe->bottom_pipe)
-> +			if (!DCN401_SAME_INST(pipe->stream_res.tg,
-> +					opp_head->stream_res.tg) ||
-> +					!DCN401_SAME_INST(pipe->stream_res.opp,
-> +					opp_head->stream_res.opp) ||
-> +					++count > 2)
-> +				return false;
-> +		if (per_opp_head && count !=3D per_opp_head)
-> +			return false;
-> +		per_opp_head =3D count;
-> +		total +=3D count;
-> +	}
-> +	return per_opp_head && total <=3D DCN401_MAX_DPP_PIPES;
+  Fixes: a85ba00538cd ("drm/amdgpu/display: re-enable freesync video patche=
+s")
+
+> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_freesync.c b=
+/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_freesync.c
+> index 318b0c5c1dcbd..e55c0b08c4b80 100644
+> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_freesync.c
+> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_freesync.c
+> @@ -96,6 +96,8 @@ void amdgpu_dm_set_freesync_fixed_config(struct dm_crtc=
+_state *dm_new_crtc_state
+>  	      (unsigned long long)new_crtc_state->mode.vtotal;
+> =20
+>  	res =3D div_u64(num, den);
+> +	if (res > U32_MAX)
+> +		res =3D U32_MAX;
+>  	dm_new_crtc_state->freesync_config.fixed_refresh_in_uhz =3D res;
 >  }
+>  EXPORT_IF_KUNIT(amdgpu_dm_set_freesync_fixed_config);
 
-[Severity: Low]
-Should the mpc_blend failure message in dcn401_check_one_stream() be
-updated to match?  It still logs "more than one bottom pipe, off the otg
-or opp, or with odm", which reports a misleading reason when a topology
-like ODM 3:1 with MPO is rejected.
+[Severity: Medium]
+Can saturating fixed_refresh_in_uhz to U32_MAX overflow the 32-bit rounding
+addition in build_vrr_infopacket_data_v3()?
+
+vrr->fixed_refresh_in_uhz is uint32_t, and build_vrr_infopacket_data_v3()
+adds 500000 to it in 32-bit unsigned arithmetic before dividing:
+
+drivers/gpu/drm/amd/display/modules/freesync/freesync.c:build_vrr_infopacke=
+t_data_v3() {
+	...
+	fixed_refresh =3D (vrr->fixed_refresh_in_uhz + 500000) / 1000000;
+	...
+	infopacket->sb[7] =3D min_programmed & 0xFF;
+	...
+	infopacket->sb[11] =3D (min_programmed >> 8) & 0x0F;
+}
+
+When fixed_refresh_in_uhz is U32_MAX, U32_MAX + 500000 wraps to 499999 and
+divides down to 0 Hz, which is written into the FreeSync v3 InfoFrame via
+sb[7] and sb[11] when vrr->state is VRR_STATE_ACTIVE_FIXED.
+
+This is reachable with amdgpu.freesync_video=3D1 on a FreeSync v3 sink
+(max_vfreq > 255) when a mode sets vscan > 1 or DRM_MODE_FLAG_DBLSCAN,
+since drm_mode_vrefresh() divides by vscan or 2 to pass the range check
+while amdgpu_dm_set_freesync_fixed_config() does not.
+
+Even without the 32-bit wrap, U32_MAX uHz rounds to 4295 Hz, which still
+overflows the 12-bit InfoFrame field (max 4095 Hz) and truncates to 199 Hz.
+Clamping fixed_refresh_in_uhz to 4095000000 (or widening the rounding and
+clamping min_programmed to 0xFFF) would avoid encoding a wrapped rate.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209190716.1867=
-917-1-ivan.lipski@amd.com?part=3D2
+917-1-ivan.lipski@amd.com?part=3D42
