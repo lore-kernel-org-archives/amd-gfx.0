@@ -2,102 +2,104 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0B7E606A31D
-	for <amd-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 01:39:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5120606A31D
+	for <amd-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 01:39:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=ZdPPxJEU
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=ozuUIfpf
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5037A10E6E2;
-	Wed,  9 Dec 2026 01:39:36 +0000 (UTC)
-Received: from CH5PR02CU005.outbound.protection.outlook.com
- (mail-northcentralusazon11012000.outbound.protection.outlook.com
- [40.107.200.0])
- by gabe.freedesktop.org (Postfix) with ESMTPS id AE6DE10E6E2
- for <amd-gfx@lists.freedesktop.org>; Wed,  9 Dec 2026 01:39:29 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 557D610EB92;
+	Wed,  9 Dec 2026 01:39:38 +0000 (UTC)
+Received: from PH8PR06CU001.outbound.protection.outlook.com
+ (mail-westus3azon11012056.outbound.protection.outlook.com [40.107.209.56])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8F67E10EB92
+ for <amd-gfx@lists.freedesktop.org>; Wed,  9 Dec 2026 01:39:31 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=N0GiFvkzDP0zhBOYazhdVSR67VZmP+q91GeXgQ+x2ykpND+KNg6flOBzxsYS/4zgl4IeFj3Q7aD1ktr/QbQN0GmJOHu+LXG2O7lgov9DWh2NxgDajv/m7jltHx0STi7ND7k2WbetDeRBp8II79qDwG+ZievrYTJ8VY4DG6uLdqBPQ0PGieWyuGnku5BpoLrWToamuN5XNurRBnzLKwJITNmU0zQpu4bkUL9nRazdy8sQyOuMNMmAXuXzrLk8NTk2VKUnodUA6h1bgHocu9YTYpcHVy9U2AcJBf9IBw8pYSrBK7Sc4bKATFJVwYrzCptrU6K1iDG7PtVaR+KRi1Pgeg==
+ b=loDaUwlYwBEJSK+JdeFpNXvqLFcPlCByY5E/88AF8mCtU74fY3xfMwpPx9ffql/vsVXXY2F0/OXjv6XC5SPLhPyOzOusHb/oKbTBVK6IbxCJ2BM7VQe2JM50erZ3DhRu3KV3saKXAS39VpwjGa84lhM6/Q91hJmmNwxo64TkRh2I/O0S9g+LMPf219m5B3tyIbuMmdZ1iXZ2QR08mAvFf18j7uJ631YrJYhLlSWIzbpo1gc/+N5jSJDZkUoRKfsFTmlH+OLUZaBVf60D0VfrKc7hId5BNmx7ai36nzitxISyUe7RpAFWLGeGOyk41pJ/B0GWDKB9fdoNEiOUSdDeng==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ovGHqT0vbiLmH/2oEeCtJhFHUbbquLvh10xeL0o9c5E=;
- b=gtBcXJT1RCvLYfEJv830sXlX2F0/6pZLP8yAJKcarPZ8pn9y9yjHU+BdtKEpo/1XQI+NilRLWhi8ezmTa+bvHEKvjpH3SIa6Lr/me52Vb96U9UfwEmI2cwbZI6IsVeUoO8v0M/0Ri/w0L2SYESAo+Qm5pBvgo6URJVBkHj59sJDroEf9uFx9bJ/lPgFC11JaZ2/jN/HHS+gNX8Iv6Gchh0uX9Ocr9FmKe7/BUvRTwvso6k3dhmPtX+CMpUfTUPDBi8GakkToMOTUf3EZLLWtmCqA+a5XLZrCzldVcYEo2b50oibILTgylk6DuY7Y+vXhw6c1rr2AzFIzeAXMj5zOFw==
+ bh=m70xgQsMo8M3IinskT0N0vTf9Rjw4Ux43WkncDLttbs=;
+ b=R9b/am4ZgdYvnfpaJBPDGCKhUTLD/Z/D/YMwh7CS/m2ePXpSDDhdZvegLCTdYREyI000AshhvlGD3BBAKrf9CSuZRRByzBscGkfw1Q/6Cwx9qgV+V2mOl9hGkLqPKtD3QG/J5Z2VGvC5jefxDuY9gMUhH7GkeDSdLSMsA9KtsvtbmTFNpDTOg0th/YHywJxegp0xTglPKqcg9BN2mCbVVrMDk0Qy51jjp5uYSXHo0iyj6bc8/8b2egXRYx5bODxz9q1Zl4a6XPZCswoH5lFjMu+ahl/n1Umdg4ydpOcg6JaUdwv+xOTitltQPz29SnXKuy1gqGF2BQPOu06iHLptPA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ovGHqT0vbiLmH/2oEeCtJhFHUbbquLvh10xeL0o9c5E=;
- b=ZdPPxJEUT3HH6QgMujln9eBpRhjqIhnD5j0gNgWGy16sUju+T9P7K7uDDO60ZFLkVzbTiX7iBvCW/7DY6pWh7tLLv3TTq1RWIzRiqRLlSm1GZdBrXg0Nw3kg/KP8sIxBiD2n6ICbqhRJQhx2oMeUsQ7DPHSBXH1snb3GWtDgQwA=
-Received: from CH2PR16CA0017.namprd16.prod.outlook.com (2603:10b6:610:50::27)
- by IA1PR12MB8240.namprd12.prod.outlook.com (2603:10b6:208:3f2::14)
+ bh=m70xgQsMo8M3IinskT0N0vTf9Rjw4Ux43WkncDLttbs=;
+ b=ozuUIfpf+sUKg61ORWtNHkBea4Xnr6KmgG8cSd3M5yEniOD2iC0NTd2TNR0V3HA6I/kLhKLDBALMjCR0P5vyExh+Idt89jums0VaSD3AjaxT/7FtbCkgZGKpznhL/kLgzV/cszLeK50CCtzCTTLHiWFL1L35JrGGHPJ7cA7oSJk=
+Received: from CH2PR19CA0023.namprd19.prod.outlook.com (2603:10b6:610:4d::33)
+ by MW6PR12MB8733.namprd12.prod.outlook.com (2603:10b6:303:24c::8)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
- 2026 01:39:20 +0000
-Received: from BN2PEPF0000A803.namprd02.prod.outlook.com
- (2603:10b6:610:50:cafe::3a) by CH2PR16CA0017.outlook.office365.com
- (2603:10b6:610:50::27) with Microsoft SMTP Server (version=TLS1_3,
+ 2026 01:39:27 +0000
+Received: from DM3PEPF000265C6.namprd03.prod.outlook.com
+ (2603:10b6:610:4d:cafe::4f) by CH2PR19CA0023.outlook.office365.com
+ (2603:10b6:610:4d::33) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Wed, 9
- Dec 2026 01:39:20 +0000
+ Dec 2026 01:39:27 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com;
  dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
 Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
-Received: from satlexmb07.amd.com (165.204.84.17) by
- BN2PEPF0000A803.mail.protection.outlook.com (10.167.245.164) with Microsoft
+ client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
+Received: from satlexmb08.amd.com (165.204.84.17) by
+ DM3PEPF000265C6.mail.protection.outlook.com (10.167.23.187) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Wed, 9 Dec 2026 01:39:19 +0000
-Received: from satlexmb10.amd.com (10.181.42.219) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ 15.21.709.6 via Frontend Transport; Wed, 9 Dec 2026 01:39:26 +0000
+Received: from satlexmb10.amd.com (10.181.42.219) by satlexmb08.amd.com
+ (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 8 Dec
- 2026 19:39:19 -0600
+ 2026 19:39:26 -0600
 Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb10.amd.com
  (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 8 Dec
- 2026 19:39:19 -0600
+ 2026 19:39:26 -0600
 Received: from JesseDEV.amd.com (10.180.168.240) by satlexmb08.amd.com
  (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Tue, 8 Dec 2026 19:39:12 -0600
+ Transport; Tue, 8 Dec 2026 19:39:19 -0600
 From: Jesse Zhang <Jesse.Zhang@amd.com>
 To: <amd-gfx@lists.freedesktop.org>
 CC: <Alexander.Deucher@amd.com>, <Felix.Kuehling@amd.com>, Jesse Zhang
- <Jesse.Zhang@amd.com>, Felix Kuehling <felix.kuehling@amd.com>
-Subject: [PATCH v4 1/2] drm/amdkfd: Report the full SDMA firmware version
-Date: Wed, 9 Dec 2026 09:38:31 +0800
-Message-ID: <20261209013912.3102716-1-Jesse.Zhang@amd.com>
+ <Jesse.Zhang@amd.com>, Felix Kuehling <felix.kuehling@amd.com>, "Benjamin
+ Welton" <benjamin.welton@amd.com>, Perry Yuan <perry.yuan@amd.com>
+Subject: [PATCH v4 2/2] drm/amdkfd: Fix overlapping MQD update flags
+Date: Wed, 9 Dec 2026 09:38:32 +0800
+Message-ID: <20261209013912.3102716-2-Jesse.Zhang@amd.com>
 X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261209013912.3102716-1-Jesse.Zhang@amd.com>
+References: <20261209013912.3102716-1-Jesse.Zhang@amd.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN2PEPF0000A803:EE_|IA1PR12MB8240:EE_
-X-MS-Office365-Filtering-Correlation-Id: 237669c0-152a-4d3b-277d-08df55953ea0
+X-MS-TrafficTypeDiagnostic: DM3PEPF000265C6:EE_|MW6PR12MB8733:EE_
+X-MS-Office365-Filtering-Correlation-Id: 70fa50d8-6dbf-45f9-cba6-08df559542dd
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|36860700016|23010399003|1800799024|376014|82310400026|18002099003|10067099003|56012099006|261102123227099003|261021123027099003|261026121527099003|261021121427099003|261009223027099003|11063799006;
-X-Microsoft-Antispam-Message-Info: YCV+Yfg8hlJtJbWBzZyy/1ISoFUTMCFXXLFryHB7XofnPlFMJXxwYEoiRSCiy3JbC6PxWZQKLP8/qN1Rdub1VOERReTT3vW4rMqtSWa/ry6UfZFOBcTVPuH98pQ74/kpMMKM5tFfCuu4MdQtGv3WX62lloj085t5uuNDFcjl2AkZ1FB4+sUUB64ktxTYWQ6RN3YmXh0bQYNO0H/+yuv/k1wKFsbcLsf+3yvF9XTi/rgMedVq5cL0gHbUUhvHmVDDg67irWdRd7l46NHyJHm16ldaD8XJjlr28zH/dpFohwbn2cYMaWt9RkXXly0127/BwA1RYwUq3plYYwE/DH+WPN8OARBAaKfIfekQZIW3RzERByrqojEfKbFK99OOm4JN1I1tOtXXeCYbaCE/ySKQ/0aOxHvVX+LZCEVdgTyF9TMO/jXym65739zsibM4v2PHzyyF8h/aMQwDwMm2KnfwTexxtt6RiGk/iIc9IEUirPaPLNr+4g5nTdnKFw9u6McRz4gaWRx02Fx5YCUtr/F3bOJRemPgZLsljocL2yIrf9as4Ji/J8dFuSeZu95WiGDF8Nb1k17E0LlUM5IWanIBaEXRRMPRu+hVe9d55WqmniV2BNNFr8uvrxw2ns3CY/hy/wu72A9MNU8tWefiEUyJjX3LFCVq8XsguBxKFZLSB9h/mNIJ9hWnwIIob0cAm5CIpEL607m0lp4OojEpZnHRcQ==
+ ARA:13230040|82310400026|36860700016|1800799024|23010399003|376014|11063799006|10067099003|22082099003|18002099003|260925021911599003|260925021311599003|260925022911599003|261102123227099003|56012099006|261028144727099003|261026140227099003|261021123027099003|261021121427099003|261022105027099003|261022075727099003|261009223027099003;
+X-Microsoft-Antispam-Message-Info: hSdSohnFVUIAFz92GfeQkNt7q3D+AzHU5CFAQkMSQy9jA1t/OfsxhM1wHIVqOuG+uo7qcHCMBrQQPKNcH147Yo9ZLTLs9S075sWJQYUgtm/EuZvN9/4JntMpdGjzR/YTjXcCQYVqcn8Z75FL8WpaE3oQYgYVnJI4TSvbQE08dFQMGRI5CoNFl8pz2kwmi4TxkQccp0shrncmShAy0v13Tj1JKGtTc5SJv2lymEC7RnqR+OnivYkexYPt0X3yyZf8dD2RpTUuKZ3di+FHHMrjG7b4bDQUdlD53M17LWjgcYQgaNhKtkF+CkxcfYyoLh+3QeOAkjaYCi4+MTZfIzglVVEKkt4aVGt2gJ2VcfhFhxeeFZHmnI3GLDddj1JZTB+sv5lKs+61NTs5KTNlrHuUAmjjq8St/VWKZErbGF8zEvhq4zsKfVPX5mtq+Psjpii3eYRNjDp29xYblp5Jc4mSKdrs9RisGUMCIMY2eSl7NF9R8wI9OnJ4UuMfWgWTXCTAEyEK58+NmFBEb6pxb5Wa4lRoFrqzE/LHPGsPOSof0dB4vVhQaumq3w6hRL7JorsC8EYNACVRlMs1PQLeoYCsJJD1pIB3Q6hQgrQhYqnGVcTmSpmAH9ZQCYiV2yWBG7FKCL1xiMyvYLuPBHxcGQu13PCU+p5PtIA1CZXnplDJs6Qf4LOWKUrvesP/fjiethvSvUgcs1WILb2/tfgy12uxeA==
 X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:satlexmb07.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(36860700016)(23010399003)(1800799024)(376014)(82310400026)(18002099003)(10067099003)(56012099006)(261102123227099003)(261021123027099003)(261026121527099003)(261021121427099003)(261009223027099003)(11063799006);
+ IPV:NLI; SFV:NSPM; H:satlexmb08.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
+ SFS:(13230040)(82310400026)(36860700016)(1800799024)(23010399003)(376014)(11063799006)(10067099003)(22082099003)(18002099003)(260925021911599003)(260925021311599003)(260925022911599003)(261102123227099003)(56012099006)(261028144727099003)(261026140227099003)(261021123027099003)(261021121427099003)(261022105027099003)(261022075727099003)(261009223027099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: lPZ3A4uvrbZE1l7PomoEQtv5ehae9ZKNU01wJJul3CPL0rVY3bqGwbm55eOnVaVQWSomPxhTTZwNGXCapIWhXeXoGVZqxAflJ+mCXxNhciW4L7uX755Uj+X29CIOizkjlYh7SudYAG5mVVDJwrmWn1QwWiceWU1YeKxat+oK5b1DWWft6aJeKzzWMfI8ZsXJYs5JAdT0FO5MH5MDSe90KI9roBB/lBXxqvi3ZlGF4I849M+znXjuULhOhLM7E+dF/IOWqKae4XtGyV/FoeWfTraFqHVMlfkQq2RyNFM6CGK7j8lx5iovRpFRXO0y3/X2xXbqL834l9O3u1dZ2nmkVthYRrYxuj0IrmXw7WD3Jvrrh8u4c5fEawkNVl2W5M/oAS9nUvPKd/Dl6G9HhQpHV2vtFkX6pps5paIC1pb31xuF8kDk1BMVYJg1BRm2AUIj
+X-MS-Exchange-AntiSpam-MessageData-0: IieLKyCAH4PqiF8MisMxAwZLmHIy9KwjP3BS/cQkXVbd0XuPPj9vlXAlgoGsIaK857zg2/DfbRSVqVkVmN91fbo4N1SrgEiWQEOoQ/TuVe/p0yu4pkeOGEgAZ/8TiGEmnbMwDMwmKtwNkoOQ0Y2gtB1Hy71wC3/7FGGQ4+7OHLkoJYNLihKfTNgX20JqTW7rpYcRxSnwrD/IgjSWCDLcEP1dUN75IT9Ywu9bI5kbnCt4WnzTsLAesIkyK61u6R6oQccBX5oITYi3QWdT9GX8pLbSj7qAHAufyEql09dy72hz5i8KQAZAHjw0OHQmwSHWKSyvaGoa1kiflscbpep1AfXcmGYXOk0Mn0EMlFOHZE9FihDmy5WdRTNkBP7WhiahlIfI4chld6ABXjC/p7K+qzW5H0suu4AIyJ1WUMOwQwmaW2Z9s/kreJHs2bzXePPz
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 01:39:19.8625 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 237669c0-152a-4d3b-277d-08df55953ea0
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 01:39:26.9778 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 70fa50d8-6dbf-45f9-cba6-08df559542dd
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
- Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: BN2PEPF0000A803.namprd02.prod.outlook.com
+ Helo=[satlexmb08.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: DM3PEPF000265C6.namprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB8240
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW6PR12MB8733
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -115,52 +117,147 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Navi48, KFD topology truncates the SDMA firmware version from
-0x00798e96 to 0x8e96. Store the full 32-bit value returned by
-amdgpu_amdkfd_get_fw_version(). Use the same width for MEC and MEC2,
-which KFD reads through the same getter.
+The perfcount flags have values 5 and 6. On GFX11 they overlap the
+debug workaround bits, so toggling profiling overwrites the queue's
+CU mask. Give each flag its own bit and test the perfcount bits so
+they also take effect when combined with another MQD update.
 
-v3: Also widen the MEC and MEC2 firmware version fields to 32 bits
-v4: Print firmware versions as unsigned in the PCI atomics diagnostic.
+On GFX9.4.2 and later GFX9 devices, update_mqd() treats a missing
+GWS bit as an unbind. With distinct perfcount bits, profiling would
+clear FORCE_SIMD_DIST on a GWS queue. Use explicit GWS enable and
+disable flags so only a bind or unbind changes FORCE_SIMD_DIST.
 
-Fixes: 5ade6c9c35a8 ("drm/amdkfd: Report SDMA firmware version in the topology")
-Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
+v2: Use BIT macros for the mqd_update_flag. (Felix)
+v3: Add a GWS disable flag to preserve FORCE_SIMD_DIST during profiling.
+v4: Test both perfcount flags as bits and group the GWS flags. (Felix)
+
+Fixes: e3de58f8fd5b ("drm/amdkfd: update SIMD distribution algo for GFXIP 9.4.2 onwards")
+Fixes: a789761de305 ("amd/amdkfd: Add kfd_ioctl_profiler to contain profiler kernel driver changes")
+Cc: Felix Kuehling <felix.kuehling@amd.com>
+Cc: Benjamin Welton <benjamin.welton@amd.com>
+Cc: Perry Yuan <perry.yuan@amd.com>
 Signed-off-by: Jesse Zhang <Jesse.Zhang@amd.com>
 ---
- drivers/gpu/drm/amd/amdkfd/kfd_device.c | 2 +-
- drivers/gpu/drm/amd/amdkfd/kfd_priv.h   | 6 +++---
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v10.c      |  4 ++--
+ drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v11.c      |  4 ++--
+ drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v9.c       |  8 ++++----
+ drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_vi.c       |  4 ++--
+ drivers/gpu/drm/amd/amdkfd/kfd_priv.h                 | 11 ++++++-----
+ .../gpu/drm/amd/amdkfd/kfd_process_queue_manager.c    |  2 +-
+ 6 files changed, 17 insertions(+), 16 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_device.c b/drivers/gpu/drm/amd/amdkfd/kfd_device.c
-index 2200f5c7c38d..22bc4643c8fe 100644
---- a/drivers/gpu/drm/amd/amdkfd/kfd_device.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_device.c
-@@ -802,7 +802,7 @@ bool kgd2kfd_device_init(struct kfd_dev *kfd,
- 	    (!kfd->device_info.no_atomic_fw_version ||
- 	     kfd->mec_fw_version < kfd->device_info.no_atomic_fw_version)) {
- 		dev_info(kfd_device,
--			 "skipped device %x:%x, PCI rejects atomics %d<%d\n",
-+			 "skipped device %x:%x, PCI rejects atomics %u<%u\n",
- 			 kfd->adev->pdev->vendor, kfd->adev->pdev->device,
- 			 kfd->mec_fw_version,
- 			 kfd->device_info.no_atomic_fw_version);
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v10.c b/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v10.c
+index 922615b713a9..756b5fd15af6 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v10.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v10.c
+@@ -226,9 +226,9 @@ static void update_mqd(struct mqd_manager *mm, void *mqd,
+ 		m->cp_hqd_ctx_save_control = 0;
+ 
+ 	if (minfo) {
+-		if (minfo->update_flag == UPDATE_FLAG_PERFCOUNT_ENABLE)
++		if (minfo->update_flag & UPDATE_FLAG_PERFCOUNT_ENABLE)
+ 			m->compute_perfcount_enable = 1;
+-		else if (minfo->update_flag == UPDATE_FLAG_PERFCOUNT_DISABLE)
++		else if (minfo->update_flag & UPDATE_FLAG_PERFCOUNT_DISABLE)
+ 			m->compute_perfcount_enable = 0;
+ 	}
+ 
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v11.c b/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v11.c
+index 62c3023152a5..7145044542f7 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v11.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v11.c
+@@ -263,9 +263,9 @@ static void update_mqd(struct mqd_manager *mm, void *mqd,
+ 	if (mm->dev->kfd->cwsr_enabled)
+ 		m->cp_hqd_ctx_save_control = 0;
+ 	if (minfo) {
+-		if (minfo->update_flag == UPDATE_FLAG_PERFCOUNT_ENABLE)
++		if (minfo->update_flag & UPDATE_FLAG_PERFCOUNT_ENABLE)
+ 			m->compute_perfcount_enable = 1;
+-		else if (minfo->update_flag == UPDATE_FLAG_PERFCOUNT_DISABLE)
++		else if (minfo->update_flag & UPDATE_FLAG_PERFCOUNT_DISABLE)
+ 			m->compute_perfcount_enable = 0;
+ 	}
+ 
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v9.c b/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v9.c
+index e18c86c87d1c..2419073c8225 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v9.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v9.c
+@@ -323,9 +323,9 @@ static void update_mqd(struct mqd_manager *mm, void *mqd,
+ 		m->cp_hqd_ctx_save_control = 0;
+ 
+ 	if (minfo) {
+-		if (minfo->update_flag == UPDATE_FLAG_PERFCOUNT_ENABLE)
++		if (minfo->update_flag & UPDATE_FLAG_PERFCOUNT_ENABLE)
+ 			m->compute_perfcount_enable = 1;
+-		else if (minfo->update_flag == UPDATE_FLAG_PERFCOUNT_DISABLE)
++		else if (minfo->update_flag & UPDATE_FLAG_PERFCOUNT_DISABLE)
+ 			m->compute_perfcount_enable = 0;
+ 	}
+ 
+@@ -336,10 +336,10 @@ static void update_mqd(struct mqd_manager *mm, void *mqd,
+ 	set_priority(m, q);
+ 
+ 	if (minfo && KFD_GC_VERSION(mm->dev) >= IP_VERSION(9, 4, 2)) {
+-		if (minfo->update_flag & UPDATE_FLAG_IS_GWS)
++		if (minfo->update_flag & UPDATE_FLAG_GWS_ENABLE)
+ 			m->compute_resource_limits |=
+ 				COMPUTE_RESOURCE_LIMITS__FORCE_SIMD_DIST_MASK;
+-		else
++		else if (minfo->update_flag & UPDATE_FLAG_GWS_DISABLE)
+ 			m->compute_resource_limits &=
+ 				~COMPUTE_RESOURCE_LIMITS__FORCE_SIMD_DIST_MASK;
+ 	}
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_vi.c b/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_vi.c
+index 5ead0d5613b6..a406358ba88f 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_vi.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_vi.c
+@@ -239,9 +239,9 @@ static void __update_mqd(struct mqd_manager *mm, void *mqd,
+ 			atc_bit << CP_HQD_CTX_SAVE_CONTROL__ATC__SHIFT |
+ 			mtype << CP_HQD_CTX_SAVE_CONTROL__MTYPE__SHIFT;
+ 	if (minfo) {
+-		if (minfo->update_flag == UPDATE_FLAG_PERFCOUNT_ENABLE)
++		if (minfo->update_flag & UPDATE_FLAG_PERFCOUNT_ENABLE)
+ 			m->compute_perfcount_enable = 1;
+-		else if (minfo->update_flag == UPDATE_FLAG_PERFCOUNT_DISABLE)
++		else if (minfo->update_flag & UPDATE_FLAG_PERFCOUNT_DISABLE)
+ 			m->compute_perfcount_enable = 0;
+ 	}
+ 
 diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_priv.h b/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
-index 4950a8b9d162..291d7b89ca8e 100644
+index 291d7b89ca8e..10bb14b08824 100644
 --- a/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
 +++ b/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
-@@ -354,9 +354,9 @@ struct kfd_dev {
- 	bool init_complete;
+@@ -566,11 +566,12 @@ struct queue_properties {
+ 			    !(q).is_suspended)
  
- 	/* Firmware versions */
--	uint16_t mec_fw_version;
--	uint16_t mec2_fw_version;
--	uint16_t sdma_fw_version;
-+	uint32_t mec_fw_version;
-+	uint32_t mec2_fw_version;
-+	uint32_t sdma_fw_version;
+ enum mqd_update_flag {
+-	UPDATE_FLAG_DBG_WA_ENABLE = 1,
+-	UPDATE_FLAG_DBG_WA_DISABLE = 2,
+-	UPDATE_FLAG_IS_GWS = 4, /* quirk for gfx9 IP */
+-	UPDATE_FLAG_PERFCOUNT_ENABLE = 5,
+-	UPDATE_FLAG_PERFCOUNT_DISABLE = 6,
++	UPDATE_FLAG_DBG_WA_ENABLE = BIT(0),
++	UPDATE_FLAG_DBG_WA_DISABLE = BIT(1),
++	UPDATE_FLAG_GWS_ENABLE = BIT(2), /* quirk for gfx9 IP */
++	UPDATE_FLAG_GWS_DISABLE = BIT(3),
++	UPDATE_FLAG_PERFCOUNT_ENABLE = BIT(4),
++	UPDATE_FLAG_PERFCOUNT_DISABLE = BIT(5),
+ };
  
- 	/* CWSR */
- 	bool cwsr_enabled;
+ struct mqd_update_info {
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c b/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c
+index 6a9d7d31c8d4..53d7b7181d35 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c
+@@ -161,7 +161,7 @@ int pqm_set_gws(struct process_queue_manager *pqm, unsigned int qid,
+ 	}
+ 
+ 	pdd->qpd.num_gws = gws ? dev->adev->gds.gws_size : 0;
+-	minfo.update_flag = gws ? UPDATE_FLAG_IS_GWS : 0;
++	minfo.update_flag = gws ? UPDATE_FLAG_GWS_ENABLE : UPDATE_FLAG_GWS_DISABLE;
+ 
+ 	return pqn->q->device->dqm->ops.update_queue(pqn->q->device->dqm,
+ 							pqn->q, &minfo);
 -- 
 2.50.1
 
