@@ -2,124 +2,117 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB69D606A31D
-	for <amd-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 11:26:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF890606A684
+	for <amd-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 11:32:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=TO8gicME
+	dkim=pass header.d=damsy.net header.i=@damsy.net header.a=ed25519-sha256 header.s=v1-ed25519-20261120 header.b=fJ0GixVa;
+	dkim=pass (2048-bit key) header.d=damsy.net header.i=@damsy.net header.a=rsa-sha256 header.s=v1-rsa-20261120 header.b=hLqvLSPx
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4B2CC1121F8;
-	Wed,  9 Dec 2026 11:26:31 +0000 (UTC)
-Received: from BN1PR04CU002.outbound.protection.outlook.com
- (mail-eastus2azon11010010.outbound.protection.outlook.com [52.101.56.10])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A4FC51121F8
- for <amd-gfx@lists.freedesktop.org>; Wed,  9 Dec 2026 11:26:25 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=jXhN5cF1PVOzzWKweDPImXPmKi00uk+bbWxsiLCRnFOxuMEKr1Ii3mOer80KgJul7wYGB+lZYjM9nC0tN383ZyFulxY48m2IpRSOMqn6ir6OapSLarPkXaQY3w2CjFnuoO6JAUCy+Y/4mDkDO1vyZBr5DXfK4lGIL1OPLtrXbdQbVjm5cJ08rrD3JKPWmrSzP1zFg85hMMLFPT48bthrsDfroxUGlWtUPcATLyWJJy4XkmGeb9ROTNbRizTOOVPIgKIwQGJmcbF8XR9CpWpbI6amWhRS6e992Cdam7/vXU/ed9MR47YZ1vMFSzdfzlt3sjdxzweLeSr0r1ev9D/rMQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Lk0WnCU4DR7NjUx5Hv2YsG9l+6rIjj7d5yBWi8M9rws=;
- b=KsdtQLqIJaGlt/lpRwbOSEnC7ypDUKm0wP1I2lN7t4tPCyCCPvAcUMOEPD1rAFfWpYblG0S4UOKPrmvZaxAgPLkEIPQH7XtVXz4ESkW4jmjTh/+sOi2oyc86yTjnjBlyhBvCX9vrOrGJGfge3hmSpP64uT+YVY2BZrFPEqfYNAEYXlifbZQfUKH07I5UWo7JhQ7inPnONiW/Xu8V1253fdFBltmjJoWBpZM9UaYckq4h/wXV3eVtghRRO+ihVl+auUYwC6YS0Ma74rJ9Veum0UvMrciUdsxQZxjyk2RJRJnV/JsD2M+/PKmKzeBL9b/mhwjnmHpf0sC7n8Utu4dLXw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Lk0WnCU4DR7NjUx5Hv2YsG9l+6rIjj7d5yBWi8M9rws=;
- b=TO8gicMEvVaFAJYJ9rId8R1LfH4dLzTDij4RZjM4Vj3etM5WBC3k8Kb90EDn5QxqcyexW8Pt1Vd/Y1Th+CO9cK7xnYJFAGRdmvynvsUT0RyI7UTuwVmAYYMjVdKnU+difolxpCz0xQSVgcxLhkSIqy/4AF4rGGaLehWTc7wbW5E=
-Received: from CH1PR12MB9598.namprd12.prod.outlook.com (2603:10b6:610:2ae::10)
- by FT1PR12MB266007.namprd12.prod.outlook.com (2603:10b6:170:26::19)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Wed, 9 Dec
- 2026 11:26:22 +0000
-Received: from CH1PR12MB9598.namprd12.prod.outlook.com
- ([fe80::1cf8:469b:2c4:1dd]) by CH1PR12MB9598.namprd12.prod.outlook.com
- ([fe80::1cf8:469b:2c4:1dd%5]) with mapi id 15.21.0688.013; Wed, 9 Dec 2026
- 11:26:22 +0000
-From: "Indic, Vladimir" <Vladimir.Indic@amd.com>
-To: "Six, Lancelot" <Lancelot.Six@amd.com>, "amd-gfx@lists.freedesktop.org"
- <amd-gfx@lists.freedesktop.org>
-CC: "Ahmadi, Mohina" <Mohina.Ahmadi@amd.com>, "Cornwall, Jay"
- <Jay.Cornwall@amd.com>
-Subject: Re: [PATCH v2 2/2] drm/amdkfd: gfx12.1 trap handler skip unallocated
- named barriers
-Thread-Topic: [PATCH v2 2/2] drm/amdkfd: gfx12.1 trap handler skip unallocated
- named barriers
-Thread-Index: AQHdh0285iQtcFhRtEmG9TsOUxf/4bdUkUOt
-Date: Wed, 9 Dec 2026 11:26:22 +0000
-Message-ID: <CH1PR12MB959818E73A4B511DB20B81A29A552@CH1PR12MB9598.namprd12.prod.outlook.com>
-References: <20261208195234.217140-1-lancelot.six@amd.com>
- <20261208195234.217140-2-lancelot.six@amd.com>
-In-Reply-To: <20261208195234.217140-2-lancelot.six@amd.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-msip_labels: MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Enabled=True;
- MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_SiteId=3dd8961f-e488-4e60-8e11-a82d994e183d;
- MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_SetDate=2026-12-09T11:26:21.670Z;
- MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Name=AMD
- General; MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_ContentBits=1;
- MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Method=Standard; 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: CH1PR12MB9598:EE_|FT1PR12MB266007:EE_
-x-ms-office365-filtering-correlation-id: a5036dfe-e532-45bb-dd6f-08df55e740d9
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;
- ARA:13230040|366016|376014|23010399003|1800799024|8096899003|11063799006|4143699003|261009223027099003|18002099003|22082099003|261021121427099003|261102123227099003|261022075727099003|56012099006|261022105027099003|261026140227099003|261021123027099003|10067099003|261028144727099003|38070700021;
-x-microsoft-antispam-message-info: Lg8OM0swsjvrku84VYIwyz8sSQuaEB5owUkGOPaHYBH+DUJFBHD+xRxBghUB+L4D0ZBv5h9VbYaqac1TS/Oq3i0lqfYAEuIX4rPFO0p7uMHJidtojAi3T0wjWd9kmFbJYiFnAL9J5hk11mTSqk2JiIdPJVZiJDLO7cMyXFv9GFSB7F4vc5Jxx5HetCSNkxONSroj9Snms/IW2C5TNfmGmeaNxKk3bRpOCnna9MKUW9/izyVsmbRyBc4wrQ5T8zyyekDO0PjXBMZrppMtGY4GEV4pLteOE2yHVjAinHayUlIBA+ysabhIMmzQ8awCuYWoq415pUsocIhmb9jNiq8OWMGbKM6QHMJheR6QpKK9+AALPGo/350tyuhq9M7vKHc+vEoFDKByFOsXUk5L24xGm7CrOzZDvFahvDANvY0MNCUe5XOYxzUCkdf3rOiABQb/OPdq/ivoTOZVl1DR7ai/Rf9MOB93CSKH3bG4feKqhCqER8nMiA4CDRIKe4oKVe1FvxQSGBCoQUVY6Z8T0syVoisSJ6H/zm9nmG+kHJMqWAbp83oE4i+fuqgkcrX9NoJoxNEoDRf3qzOk62YXZZVIjGCwb/0q2gjoJyrapnJzK6XgOcSqNcd8vOM51D7Xk8OBiu/kA37w3s06sIHaUf72eCNWijg0XL279PfyESxPdgHCj6xts9rDoz2VJHpeb0NPq1j7DDFw87o/nQeEnL1/DkpAAEf1OVYwS08DJEL9oZA=
-x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:CH1PR12MB9598.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(376014)(23010399003)(1800799024)(8096899003)(11063799006)(4143699003)(261009223027099003)(18002099003)(22082099003)(261021121427099003)(261102123227099003)(261022075727099003)(56012099006)(261022105027099003)(261026140227099003)(261021123027099003)(10067099003)(261028144727099003)(38070700021);
- DIR:OUT; SFP:1101; 
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?ngNkfL+NF/eM6kC7pIhzILYdB3PvVWXrTx8rD+KOiGT+TDAs+G2+zsKLD8Zz?=
- =?us-ascii?Q?3MNGV/bIPq33YQi6TlcafCtOKB/MEY01+RhgVFHEBuAwpDoR2G/zIQ1QuJ9N?=
- =?us-ascii?Q?5J3zsmkzBr/a8NnAO2VlWy99wgOXeyMyNp8ZrwwIqw4EDPnVv1sd9WLm8JVn?=
- =?us-ascii?Q?4KMfDwaUlAFmHaKYeX6ASGd08BypDi1SkKNMOcfBkAmsvPQy6yHytUsquZlZ?=
- =?us-ascii?Q?gUlf4jJ/z/ZBZXCwVujTeduPsVEMvZd/nwqQGT02Bk7CrhJBJKMnGXT8yxrm?=
- =?us-ascii?Q?sl05vbs1m9my+N0iUyCjXi50aIqQ2L3TVGGrV2knoljfr9i8wrF8AepYmplf?=
- =?us-ascii?Q?TxHOve34+xqo263lrGYWyklBsxgCzAa3M81X6Px3cO7/zAuOgvW3kodc+pZK?=
- =?us-ascii?Q?kIdg1CtSdcP3ep+chpNSBR09SPoPyTM7mgFp6dO6xyPWXaV/8sOarUbVGeYZ?=
- =?us-ascii?Q?BqzuEzhL0XB9WZQTSlnUEvHqVm9TvgqSos4P16gYC3Q9wzHNTZjuvJlYaBll?=
- =?us-ascii?Q?RfY+Uf6mZ5KOAK698fPEt4vYcJFEmEzdcE26hePFR0GOZPSKtNCB6U9yejnO?=
- =?us-ascii?Q?C1lGBOhoq3St7FM0sw6Z6K+TBVSvNa6REc4gssaRkzfT8xpONWu70CYlMgza?=
- =?us-ascii?Q?yg2YtY15EtjhnHa3tjBAsn+GnU2NpZ0uI5pD+EBBq0+mBVxSGDDVu0gPKacU?=
- =?us-ascii?Q?QGGl0E98FTJJaCyH6aYnF/1IsUBJ4EY+31cwPK7NvkXZcLBqkkwxlmma2Cj1?=
- =?us-ascii?Q?FRE+YG409IV0ztKd8HSrWt7yl2Vvsmrav87WuIEKCv6VWCVNglf9kcO0OM1K?=
- =?us-ascii?Q?oHvSJ2Whx5cPzhPJkoDNF+5GSKCqkHxJpOp/M1ZDjeAVaZPxInjZ2MCnafdA?=
- =?us-ascii?Q?sVaBN5zHEw0rYAnKPPI5eq4cev6Toj/k33FGviL/CaWBx5h0fHLC7WrZVFon?=
- =?us-ascii?Q?fbVtHCEkmYg1LFHeZ3uy1XrcTpy08PejQgNrdnNqDp67Kff1OD1nwu/5Mltg?=
- =?us-ascii?Q?Uu393Ig2GdBvlaDFIsr5qH7N4GcOjPhDPbiBoCSJu/YPr8txdeIlDNgLMZ2c?=
- =?us-ascii?Q?JIf5sobSVS3W+l+vdwvU6ClttWXO6r56skYRMIG1tPsCyDcbKzy+nfPO9Jt4?=
- =?us-ascii?Q?ZqrVL1Y4rSqmf4RKGKTEESaF44DErKeHYwyvA/8nIxGmf2SkJQPOFcCC8S5B?=
- =?us-ascii?Q?0BA9P1AEPPbdNDYLs+23yoR6d+Olx+x5vW0C7HmO1bJC6lDz+iT2xh2qej5O?=
- =?us-ascii?Q?nF2Ie51MhlSHT/ptxNqxJ89aPANhT1Zzjv1k9ih/+DmaD/G6M12MT75VTmz2?=
- =?us-ascii?Q?VUfCM2xtjKTkvBphTX1rHbIIj92krMfbcNpVnfBARCm3hxl5Xczv8HTI0cSE?=
- =?us-ascii?Q?6LhKa3FmEjMetG9RS4Y2BLXt8np8mi0ve6IDextdQhMyWQf3sK3YCbT5hENG?=
- =?us-ascii?Q?RaYgzfIw572QNgBWJQPb8s2BIg0L/rCSXT3IB1Snq+b3jq+t66iJw1Xw6yrN?=
- =?us-ascii?Q?egstPWl6MHR3+/3r+4yFcWPVp9Nxt2aKdLSurkIcS/1urHAn/byyIKSftgxP?=
- =?us-ascii?Q?sfXFmXSUUKwhk1DRzARneo3GmCTgF9Dkq6JOsar7rFRuzUGh7hLOq7fiKY5a?=
- =?us-ascii?Q?xwP/4zPbXoW3ZoTHmeQ2eaB7be2fqm6glQmA6MJtZeBwRegNG8W+E9UTb9Jq?=
- =?us-ascii?Q?MbROckqfbwIQjHOnJsE9/bhYDXwO+poa0RvO/DCYitNekW3rRu6BZPhdvio6?=
- =?us-ascii?Q?3tlMM/kwhQ=3D=3D?=
-Content-Type: multipart/alternative;
- boundary="_000_CH1PR12MB959818E73A4B511DB20B81A29A552CH1PR12MB9598namp_"
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8A26810E663;
+	Wed,  9 Dec 2026 11:32:11 +0000 (UTC)
+Authentication-Results: gabe.freedesktop.org;
+	dkim=permerror (0-bit key) header.d=damsy.net header.i=@damsy.net header.b="fJ0GixVa";
+	dkim=temperror (0-bit key) header.d=damsy.net header.i=@damsy.net header.b="hLqvLSPx";
+	dkim-atps=neutral
+Received: from jeth.damsy.net (jeth.damsy.net [51.159.152.102])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6650B10E5B4;
+ Wed,  9 Dec 2026 11:32:05 +0000 (UTC)
+DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20261120; d=damsy.net;
+ c=relaxed/relaxed; r=y; 
+ h=From:To:Subject:Date:Message-ID; t=1796815912; bh=J8CmH/RndsrPx2RS/KXvIOq
+ nuA954FY8Uwi+Q5beYCY=; b=fJ0GixVaNjhaf1sBbe6edrXJQseGYT4brBqZ4Jvl0Ni7LwSHsK
+ rMuKb67Ph4KHYgvr6zP2TEFtTuWrRqDiXpCQ==;
+DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20261120; d=damsy.net;
+ c=relaxed/relaxed; r=y; 
+ h=From:To:Subject:Date:Message-ID; t=1796815912; bh=J8CmH/RndsrPx2RS/KXvIOq
+ nuA954FY8Uwi+Q5beYCY=; b=hLqvLSPxLNyrqN2hTKa4u/cJzBkEv9nKsdHSZcQf6EAegpVvQH
+ hDt5lDRtGfnDge3aI2xPHZtvHe20H6/RY7fwBM+IHQJFt3+3kDkg2T/1dqwDII7ueO63EnjLL/7
+ lTYB3FRRwZykEK1nbFqlq//ys8kuCEDJlXh2yFRQORHZp+k1E1Q9T/L9+e0DT4Ywk5ZxHsLNLmG
+ mbVaH8DLTxOKmaJdVizw6VECRLSX1MVpAbZdNKJ+BKwc2/EeSmxnKZej+2++BHDfy8JiMT/9z6W
+ Mjkk+EpX/roc6Qg6+x7mnXMViAQX723zfpQ3rxI1v/juVh8MFxhAXRWO7FQOOzAliFw==;
+Message-Instance: m=1; h=sha256:neukXp3NFdHPJRnoxcACQ6OvkuqCZj4oXcp4VgVB
+ b50=:+5IIh7k/6eWvXl+NYab+Vklak3P1lub7KfW5p0XBHqI=;
+DKIM2-Signature: i=1; m=1; t=1796815912; d=damsy.net; mf=PHBpZXJyZS1lcmlj
+ QGRhbXN5Lm5ldD4=; rt=PGFsZXhhbmRlci5kZXVjaGVyQGFtZC5jb20+,PGNocmlzdGlhbi5r
+ b2VuaWdAYW1kLmNvbT4=,PGxlLm1hQGFtZC5jb20+,PGxpam8ubGF6YXJAYW1kLmNvbT4=,PHBp
+ ZXJyZS1lcmljLnBlbGxvdXgtcHJheWVyQGFtZC5jb20+,PHNpbW9uYUBmZndsbC5jaD4=,PGFp
+ cmxpZWRAZ21haWwuY29tPg==,PG1hdHRzdDg4QGdtYWlsLmNvbT4=,PGFtZC1nZnhAbGlzdHMu
+ ZnJlZWRlc2t0b3Aub3JnPg==,PGRyaS1kZXZlbEBsaXN0cy5mcmVlZGVza3RvcC5vcmc+,PGdw
+ ZWFuQG5ldGZsaXguY29tPg==,PGprYXRhcmlhQG5ldGZsaXguY29tPg==,PGxpbnV4LWtlcm5l
+ bEB2Z2VyLmtlcm5lbC5vcmc+; s=v2-mldsa44-20261103:mldsa44:4ifwE+fuHmDwCiFV
+ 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|v2-ed25519-20261120:
+ ed25519-sha256:FnIpWZQTKrRZhph57NgxKCgSECK6CIqWtXUM6bNtr3cFNv/lRk4Ne32RrQdU
+ GfIWd86XOQvr3zqhLapgfZNUBQ==|v2-rsa-20261120:rsa-sha256:hLdllna8Et1AZQYP
+ 0LLOqjQlXU0gbEcQR24OaougSPAn88v0IWxJSAO0CxeqA8/K6fCP1E8seFunZtaBBRF7m+px
+ z5LXkNnDsEmxu97qs+diQBjyDdL+2xrQKNqBvY2XS4UMVKXMqrsDSCGHYHRyKIQUj82WZZdQ
+ 12EQKjkD6mJOtylkDPELWgBLvnhgotJXInkce3aY4M4nvC3M3PVh0piVj8sECobYQ6dFrBvp
+ vA0vGZSVDd4Llqd3ym059ckXzM0ARdcNUigAF0+e8Pxk66wOQdlgq/VuL/naqqAfHYzxhGGq
+ 8TzOkdWGDFi92UglVbEIHSNAX+xf2ddsNVBB1w==;
+Message-ID: <ea8cdb14-21f7-4379-9ca1-620e4b946b18@damsy.net>
+Date: Wed, 9 Dec 2026 12:31:51 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: CH1PR12MB9598.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: a5036dfe-e532-45bb-dd6f-08df55e740d9
-X-MS-Exchange-CrossTenant-originalarrivaltime: 09 Dec 2026 11:26:22.3287 (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: G9f/yc0Q4QpmfBNf3spehhOtSEGNnsmV2KLPWIdmZ878OxdJsslzxVAUNELpQU51nnsZfrMAVUWYJ4wydPBF7A==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: FT1PR12MB266007
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/3] drm/amdgpu: devcoredump and reset fixes
+To: Matt Turner <mattst88@gmail.com>, Alex Deucher
+ <alexander.deucher@amd.com>, =?UTF-8?Q?Christian_K=C3=B6nig?=
+ <christian.koenig@amd.com>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>,
+ Pierre-Eric Pelloux-Prayer <pierre-eric.pelloux-prayer@amd.com>,
+ Le Ma <le.ma@amd.com>, Lijo Lazar <lijo.lazar@amd.com>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, Gregoire Pean <gpean@netflix.com>,
+ Jatin Kataria <jkataria@netflix.com>
+References: <20261202-amdgpu-devcoredump-fixes-v1-0-59f622a29769@gmail.com>
+Content-Language: fr
+From: Pierre-Eric Pelloux-Prayer <pierre-eric@damsy.net>
+In-Reply-To: <20261202-amdgpu-devcoredump-fixes-v1-0-59f622a29769@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -130,874 +123,57 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	HTML_MESSAGE,INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---_000_CH1PR12MB959818E73A4B511DB20B81A29A552CH1PR12MB9598namp_
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+Hi,
 
-AMD General
+Le 02/12/2026 à 23:34, Matt Turner a écrit :
+> Three small fixes found while working on the amdgpu devcoredump.
+> 
+> Patch 1 fixes reading the IB contents into the devcoredump: a NULL
+> dereference for PRT mappings and purged BOs, a wrong offset for
+> mappings that don't start at the beginning of their BO, no bounds
+> check of the IB against its mapping, and clobbering abo->kmap.
+> 
+> Patch 2 clears the JPEG and VCN1 IP dump pointers after freeing them,
+> as the other VCN versions already do.
+> 
+> Patch 3 skips the MES legacy queue unmap during a GPU reset, as the
+> KIQ path already does, so a hung MES doesn't add about 2.1 seconds per
+> queue to recovery.
 
-Hi Lance,
+The series is 'Acked-by: Pierre-Eric Pelloux-Prayer 
+<pierre-eric.pelloux-prayer@amd.com'.
 
-Thanks for the patch. LGTM, so approving.
+Thanks!
 
-One minor nit though: Instead of "// Check if the current barrier is part o=
-f the allocated burriers", I think we should use "// Check if the current b=
-arrier is part of the allocated barriers".
-
-BR,
-Vladimir
-
-Reviewed-by: Vladimir Indic <vladimir.indic@amd.com>
-________________________________
-From: Six, Lancelot <Lancelot.Six@amd.com>
-Sent: Tuesday, December 8, 2026 8:52 PM
-To: amd-gfx@lists.freedesktop.org <amd-gfx@lists.freedesktop.org>
-Cc: Six, Lancelot <Lancelot.Six@amd.com>; Ahmadi, Mohina <Mohina.Ahmadi@amd=
-.com>; Indic, Vladimir <Vladimir.Indic@amd.com>; Cornwall, Jay <Jay.Cornwal=
-l@amd.com>
-Subject: [PATCH v2 2/2] drm/amdkfd: gfx12.1 trap handler skip unallocated n=
-amed barriers
-
-Restoring unallocated named barriers is invalid, and has unwanted side
-effects.  When saving the named barriers, s_get_barrier_state indicates
-the allocated named barrier count in bits 26:24.  Use this information
-to be sure to not restore any barrier outside of the allocated range.
-
-v2: - Add missing addequate Signed-off-by tags
-    - Only rematerialize s_restore_size for gfx12.1 as gfx12 did not
-      clobber it.
-
-Signed-off-by: Lancelot SIX <lancelot.six@amd.com>
-Co-developed-by: Mohina Ahmadi <Mohina.Ahmadi@amd.com>
-Signed-off-by: Mohina Ahmadi <Mohina.Ahmadi@amd.com>
-Cc: Vladimir Indic <vladimir.indic@amd.com>
-Cc: Jay Cornwall <jay.cornwall@amd.com>
----
- .../gpu/drm/amd/amdkfd/cwsr_trap_handler.h    | 196 +++++++++---------
- .../amd/amdkfd/cwsr_trap_handler_gfx12.asm    |  13 ++
- 2 files changed, 115 insertions(+), 94 deletions(-)
-
-diff --git a/drivers/gpu/drm/amd/amdkfd/cwsr_trap_handler.h b/drivers/gpu/d=
-rm/amd/amdkfd/cwsr_trap_handler.h
-index 9e4889f4ffbe9..0622a9563d399 100644
---- a/drivers/gpu/drm/amd/amdkfd/cwsr_trap_handler.h
-+++ b/drivers/gpu/drm/amd/amdkfd/cwsr_trap_handler.h
-@@ -5098,7 +5098,7 @@ static const uint32_t cwsr_trap_gfx12_1_0_rev_0_hex[]=
- =3D {
-         0x018c0000, 0x00030000,
-         0x807d847d, 0x8070ff70,
-         0x00000400, 0xbf0a7b7d,
--       0xbfa2ffe9, 0xbfa0018e,
-+       0xbfa2ffe9, 0xbfa00195,
-         0xbef4007e, 0x8b75ff7f,
-         0x01ffffff, 0xbef1007f,
-         0xb8f20742, 0x84729972,
-@@ -5243,68 +5243,72 @@ static const uint32_t cwsr_trap_gfx12_1_0_rev_0_hex=
-[] =3D {
-         0xb96ef812, 0xf4601bbb,
-         0xf8000030, 0xbf8a0000,
-         0xb96ef813, 0x8b6eff7f,
--       0x04000000, 0xbfa10024,
-+       0x04000000, 0xbfa10029,
-         0xf4601bbb, 0xf8000038,
-         0xbf8a0000, 0xbf0d806e,
--       0xbfa1001f, 0x936eff6e,
-+       0xbfa10024, 0x936eff6e,
-         0x00070010, 0x8b6e6e6e,
-         0xbfa10003, 0xbe804ec1,
-         0x816ec16e, 0xbfa0fffb,
-         0xbef800ff, 0x00000080,
-         0xbefd0081, 0xf4601bbb,
-         0xf0000000, 0xbfc70000,
--       0x80788478, 0x937eff6e,
--       0x00070004, 0x847e907e,
--       0x8c7d7e7d, 0xbe80517d,
--       0x917dff7d, 0x007f0000,
--       0x936eff6e, 0x00070010,
--       0x8b6e6e6e, 0xbfa10003,
--       0xbe804e7d, 0x816ec16e,
--       0xbfa0fffb, 0x807d817d,
--       0xbf08907d, 0xbfa1ffeb,
--       0xf4601bbb, 0xf800003c,
--       0xbfc70000, 0xbf0d806e,
--       0xbfa1000d, 0xbf0d9a7f,
--       0xbfa10002, 0xbf068180,
--       0xbe804fc4, 0xbf94fffc,
--       0xbfa10007, 0x936eff6e,
-+       0x80788478, 0x9372ff6e,
-+       0x00030018, 0x84728272,
-+       0xbf08727d, 0xbfa20011,
-+       0x937eff6e, 0x00070004,
-+       0x847e907e, 0x8c7d7e7d,
-+       0xbe80517d, 0x917dff7d,
-+       0x007f0000, 0x936eff6e,
-         0x00070010, 0x8b6e6e6e,
--       0xbfa10003, 0xbe804ec3,
-+       0xbfa10003, 0xbe804e7d,
-         0x816ec16e, 0xbfa0fffb,
--       0xf4601bbb, 0xf8000040,
--       0xbfc70000, 0xb96ef81a,
--       0xbefd006f, 0xbefe0070,
--       0xbeff0071, 0xb979f822,
--       0xb97b2011, 0x857b867b,
--       0xb97b0191, 0x857b827b,
--       0xb97bba11, 0xb973f801,
--       0xb8ee3b05, 0x806e816e,
--       0xbf0d9972, 0xbfa20002,
--       0x846e896e, 0xbfa00001,
--       0x846e8a6e, 0x806eff6e,
--       0x000001c0, 0x806e746e,
--       0x826f8075, 0xf4605c37,
--       0xf8000010, 0xf4605d37,
--       0xf8000020, 0xf4601e77,
--       0xf8000034, 0xbf8a0000,
--       0x856e9677, 0xb96e04a1,
--       0x856e9577, 0xb96e0421,
--       0x856e8e77, 0xb96e3021,
--       0x8b6dff6d, 0x01ffffff,
--       0x8bfe7e7e, 0x8bea6a6a,
--       0xb97af804, 0xb8eef802,
--       0xbf0c8b6e, 0xbfa20003,
--       0xbe804fc2, 0xbf94fffe,
--       0xbfa10001, 0xbe804ec4,
--       0xbf94fffc, 0x857a897a,
--       0xb97a0244, 0xbe804a6c,
-+       0x807d817d, 0xbf08907d,
-+       0xbfa1ffe6, 0xf4601bbb,
-+       0xf800003c, 0xbfc70000,
-+       0xbf0d806e, 0xbfa1000d,
-+       0xbf0d9a7f, 0xbfa10002,
-+       0xbf068180, 0xbe804fc4,
-+       0xbf94fffc, 0xbfa10007,
-+       0x936eff6e, 0x00070010,
-+       0x8b6e6e6e, 0xbfa10003,
-+       0xbe804ec3, 0x816ec16e,
-+       0xbfa0fffb, 0xf4601bbb,
-+       0xf8000040, 0xbfc70000,
-+       0xb96ef81a, 0xbefd006f,
-+       0xbefe0070, 0xbeff0071,
-+       0xb979f822, 0xb97b2011,
-+       0x857b867b, 0xb97b0191,
-+       0x857b827b, 0xb97bba11,
-+       0xb973f801, 0xb8f20742,
-+       0x84729972, 0xb8ee3b05,
-+       0x806e816e, 0xbf0d9972,
-+       0xbfa20002, 0x846e896e,
-+       0xbfa00001, 0x846e8a6e,
-+       0x806eff6e, 0x000001c0,
-+       0x806e746e, 0x826f8075,
-+       0xf4605c37, 0xf8000010,
-+       0xf4605d37, 0xf8000020,
-+       0xf4601e77, 0xf8000034,
-+       0xbf8a0000, 0x856e9677,
-+       0xb96e04a1, 0x856e9577,
-+       0xb96e0421, 0x856e8e77,
-+       0xb96e3021, 0x8b6dff6d,
-+       0x01ffffff, 0x8bfe7e7e,
-+       0x8bea6a6a, 0xb97af804,
-         0xb8eef802, 0xbf0c8b6e,
-         0xbfa20003, 0xbe804fc2,
-         0xbf94fffe, 0xbfa10001,
-         0xbe804ec4, 0xbf94fffc,
--       0xbfb10000, 0xbf9f0000,
-+       0x857a897a, 0xb97a0244,
-+       0xbe804a6c, 0xb8eef802,
-+       0xbf0c8b6e, 0xbfa20003,
-+       0xbe804fc2, 0xbf94fffe,
-+       0xbfa10001, 0xbe804ec4,
-+       0xbf94fffc, 0xbfb10000,
-         0xbf9f0000, 0xbf9f0000,
-         0xbf9f0000, 0xbf9f0000,
-+       0xbf9f0000, 0x00000000,
- };
-
- static const uint32_t cwsr_trap_gfx12_1_0_rev_1_hex[] =3D {
-@@ -5796,7 +5800,7 @@ static const uint32_t cwsr_trap_gfx12_1_0_rev_1_hex[]=
- =3D {
-         0x018c0000, 0x00030000,
-         0x807d847d, 0x8070ff70,
-         0x00000400, 0xbf0a7b7d,
--       0xbfa2ffe9, 0xbfa0018e,
-+       0xbfa2ffe9, 0xbfa00195,
-         0xbef4007e, 0x8b75ff7f,
-         0x01ffffff, 0xbef1007f,
-         0xb8f20742, 0x84729972,
-@@ -5941,68 +5945,72 @@ static const uint32_t cwsr_trap_gfx12_1_0_rev_1_hex=
-[] =3D {
-         0xb96ef812, 0xf4601bbb,
-         0xf8000030, 0xbf8a0000,
-         0xb96ef813, 0x8b6eff7f,
--       0x04000000, 0xbfa10024,
-+       0x04000000, 0xbfa10029,
-         0xf4601bbb, 0xf8000038,
-         0xbf8a0000, 0xbf0d806e,
--       0xbfa1001f, 0x936eff6e,
-+       0xbfa10024, 0x936eff6e,
-         0x00070010, 0x8b6e6e6e,
-         0xbfa10003, 0xbe804ec1,
-         0x816ec16e, 0xbfa0fffb,
-         0xbef800ff, 0x00000080,
-         0xbefd0081, 0xf4601bbb,
-         0xf0000000, 0xbfc70000,
--       0x80788478, 0x937eff6e,
--       0x00070004, 0x847e907e,
--       0x8c7d7e7d, 0xbe80517d,
--       0x917dff7d, 0x007f0000,
--       0x936eff6e, 0x00070010,
--       0x8b6e6e6e, 0xbfa10003,
--       0xbe804e7d, 0x816ec16e,
--       0xbfa0fffb, 0x807d817d,
--       0xbf08907d, 0xbfa1ffeb,
--       0xf4601bbb, 0xf800003c,
--       0xbfc70000, 0xbf0d806e,
--       0xbfa1000d, 0xbf0d9a7f,
--       0xbfa10002, 0xbf068180,
--       0xbe804fc4, 0xbf94fffc,
--       0xbfa10007, 0x936eff6e,
-+       0x80788478, 0x9372ff6e,
-+       0x00030018, 0x84728272,
-+       0xbf08727d, 0xbfa20011,
-+       0x937eff6e, 0x00070004,
-+       0x847e907e, 0x8c7d7e7d,
-+       0xbe80517d, 0x917dff7d,
-+       0x007f0000, 0x936eff6e,
-         0x00070010, 0x8b6e6e6e,
--       0xbfa10003, 0xbe804ec3,
-+       0xbfa10003, 0xbe804e7d,
-         0x816ec16e, 0xbfa0fffb,
--       0xf4601bbb, 0xf8000040,
--       0xbfc70000, 0xb96ef81a,
--       0xbefd006f, 0xbefe0070,
--       0xbeff0071, 0xb979f822,
--       0xb97b2011, 0x857b867b,
--       0xb97b0191, 0x857b827b,
--       0xb97bba11, 0xb973f801,
--       0xb8ee3b05, 0x806e816e,
--       0xbf0d9972, 0xbfa20002,
--       0x846e896e, 0xbfa00001,
--       0x846e8a6e, 0x806eff6e,
--       0x000001c0, 0x806e746e,
--       0x826f8075, 0xf4605c37,
--       0xf8000010, 0xf4605d37,
--       0xf8000020, 0xf4601e77,
--       0xf8000034, 0xbf8a0000,
--       0x856e9677, 0xb96e04a1,
--       0x856e9577, 0xb96e0421,
--       0x856e8e77, 0xb96e3021,
--       0x8b6dff6d, 0x01ffffff,
--       0x8bfe7e7e, 0x8bea6a6a,
--       0xb97af804, 0xb8eef802,
--       0xbf0c8b6e, 0xbfa20003,
--       0xbe804fc2, 0xbf94fffe,
--       0xbfa10001, 0xbe804ec4,
--       0xbf94fffc, 0x857a897a,
--       0xb97a0244, 0xbe804a6c,
-+       0x807d817d, 0xbf08907d,
-+       0xbfa1ffe6, 0xf4601bbb,
-+       0xf800003c, 0xbfc70000,
-+       0xbf0d806e, 0xbfa1000d,
-+       0xbf0d9a7f, 0xbfa10002,
-+       0xbf068180, 0xbe804fc4,
-+       0xbf94fffc, 0xbfa10007,
-+       0x936eff6e, 0x00070010,
-+       0x8b6e6e6e, 0xbfa10003,
-+       0xbe804ec3, 0x816ec16e,
-+       0xbfa0fffb, 0xf4601bbb,
-+       0xf8000040, 0xbfc70000,
-+       0xb96ef81a, 0xbefd006f,
-+       0xbefe0070, 0xbeff0071,
-+       0xb979f822, 0xb97b2011,
-+       0x857b867b, 0xb97b0191,
-+       0x857b827b, 0xb97bba11,
-+       0xb973f801, 0xb8f20742,
-+       0x84729972, 0xb8ee3b05,
-+       0x806e816e, 0xbf0d9972,
-+       0xbfa20002, 0x846e896e,
-+       0xbfa00001, 0x846e8a6e,
-+       0x806eff6e, 0x000001c0,
-+       0x806e746e, 0x826f8075,
-+       0xf4605c37, 0xf8000010,
-+       0xf4605d37, 0xf8000020,
-+       0xf4601e77, 0xf8000034,
-+       0xbf8a0000, 0x856e9677,
-+       0xb96e04a1, 0x856e9577,
-+       0xb96e0421, 0x856e8e77,
-+       0xb96e3021, 0x8b6dff6d,
-+       0x01ffffff, 0x8bfe7e7e,
-+       0x8bea6a6a, 0xb97af804,
-         0xb8eef802, 0xbf0c8b6e,
-         0xbfa20003, 0xbe804fc2,
-         0xbf94fffe, 0xbfa10001,
-         0xbe804ec4, 0xbf94fffc,
--       0xbfb10000, 0xbf9f0000,
-+       0x857a897a, 0xb97a0244,
-+       0xbe804a6c, 0xb8eef802,
-+       0xbf0c8b6e, 0xbfa20003,
-+       0xbe804fc2, 0xbf94fffe,
-+       0xbfa10001, 0xbe804ec4,
-+       0xbf94fffc, 0xbfb10000,
-         0xbf9f0000, 0xbf9f0000,
-         0xbf9f0000, 0xbf9f0000,
-+       0xbf9f0000, 0x00000000,
- };
-
- static const uint32_t cwsr_trap_gfx13_hex[] =3D {
-diff --git a/drivers/gpu/drm/amd/amdkfd/cwsr_trap_handler_gfx12.asm b/drive=
-rs/gpu/drm/amd/amdkfd/cwsr_trap_handler_gfx12.asm
-index 132e1a3e31633..f1c720a9e1293 100644
---- a/drivers/gpu/drm/amd/amdkfd/cwsr_trap_handler_gfx12.asm
-+++ b/drivers/gpu/drm/amd/amdkfd/cwsr_trap_handler_gfx12.asm
-@@ -124,6 +124,9 @@ var BARRIER_STATE_SIGNAL_SIZE                       =3D=
- 7
- var BARRIER_STATE_MEMBER_OFFSET                 =3D 4
- var BARRIER_STATE_MEMBER_SIZE                   =3D 7
- var BARRIER_STATE_VALID_OFFSET                  =3D 0
-+var BARRIER_STATE_ALLOC_OFFSET                 =3D 24
-+var BARRIER_STATE_ALLOC_SIZE                   =3D 3
-+var BARRIER_STATE_ALLOC_GRANULARITY            =3D 2
-
- #if RELAXED_SCHEDULING_IN_TRAP
- var TTMP11_SCHED_MODE_SHIFT                     =3D 26
-@@ -1253,6 +1256,12 @@ L_RESTORE_NAMED_BARRIER_LOOP:
-         s_wait_kmcnt    0
-         s_add_u32       s_restore_mem_offset, s_restore_mem_offset, 0x4
-
-+       // Check if the current barrier is part of the allocated burriers
-+       s_bfe_u32       ttmp6, s_restore_tmp, (BARRIER_STATE_ALLOC_OFFSET |=
- (BARRIER_STATE_ALLOC_SIZE << 0x10))
-+       s_lshl_b32      ttmp6, ttmp6, BARRIER_STATE_ALLOC_GRANULARITY
-+       s_cmp_gt_u32    m0, ttmp6
-+       s_cbranch_scc1  L_SKIP_GROUP_BARRIER_RESTORE
-+
-         // Restore named barrier member count.
-         s_bfe_u32       exec_lo, s_restore_tmp, (BARRIER_STATE_MEMBER_OFFS=
-ET | (BARRIER_STATE_MEMBER_SIZE << 16))
-         s_lshl_b32      exec_lo, exec_lo, S_BARRIER_INIT_MEMBERCNT_SHIFT
-@@ -1323,6 +1332,10 @@ L_SKIP_CLUSTER_BARRIER_RESTORE:
-         // ttmp SR memory offset :
-         // - gfx12:   size(VGPR)+size(SGPR)+0x40
-         // - gfx12.5: size(VGPR)+size(SGPR)-0x40
-+#if NUM_NAMED_BARRIERS
-+       // ttmp6 (s_restore_size) is clobbered when restoring named barrier=
-s.
-+       get_wave_size2(s_restore_size)
-+#endif
-         get_vgpr_size_bytes(s_restore_ttmps_lo, s_restore_size)
-         s_add_u32       s_restore_ttmps_lo, s_restore_ttmps_lo, (get_sgpr_=
-size_bytes() + TTMP_SR_OFFSET_FROM_HWREG)
-         s_add_u32       s_restore_ttmps_lo, s_restore_ttmps_lo, s_restore_=
-base_addr_lo
---
-2.53.0
+Pierre-Eric
 
 
---_000_CH1PR12MB959818E73A4B511DB20B81A29A552CH1PR12MB9598namp_
-Content-Type: text/html; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+> 
+> Signed-off-by: Matt Turner <mattst88@gmail.com>
+> ---
+> Matt Turner (3):
+>        drm/amdgpu: fix IB content read in the devcoredump
+>        drm/amdgpu: clear stale JPEG and VCN1 IP dump pointers
+>        drm/amdgpu: don't unmap legacy queues through MES during reset
+> 
+>   drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c | 67 ++++++++++++++++--------
+>   drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c          |  8 +++
+>   drivers/gpu/drm/amd/amdgpu/amdgpu_jpeg.c         |  1 +
+>   drivers/gpu/drm/amd/amdgpu/vcn_v1_0.c            |  1 +
+>   4 files changed, 56 insertions(+), 21 deletions(-)
+> ---
+> base-commit: a69db917063c539fa09325ea22f3ff7b0626b478
+> change-id: 20261118-amdgpu-devcoredump-fixes-03f0342dc0a2
+> 
+> Best regards,
+> --
+> Matt Turner <mattst88@gmail.com>
 
-<html>
-<head>
-<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dus-ascii"=
->
-<style type=3D"text/css" style=3D"display:none;"> P {margin-top:0;margin-bo=
-ttom:0;} </style>
-</head>
-<body dir=3D"ltr">
-<div>
-<div style=3D"font-family: Calibri; text-align: left; color: rgb(0, 0, 255)=
-; margin-left: 5pt; font-size: 10pt;">
-AMD General</div>
-<br>
-</div>
-<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
-nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; c=
-olor: rgb(0, 0, 0);">
-Hi Lance,</div>
-<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
-nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; c=
-olor: rgb(0, 0, 0);">
-<br>
-</div>
-<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
-nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; c=
-olor: rgb(0, 0, 0);">
-Thanks for the patch. LGTM, so approving.&nbsp;</div>
-<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
-nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; c=
-olor: rgb(0, 0, 0);">
-<br>
-</div>
-<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
-nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; c=
-olor: rgb(0, 0, 0);">
-One minor nit though: Instead of &quot;// Check if the current barrier is p=
-art of the allocated
-<b>burriers</b>&quot;, I think we should use<b> </b>&quot;// Check if the c=
-urrent barrier is part of the allocated
-<b>barriers</b>&quot;.</div>
-<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
-nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; c=
-olor: rgb(0, 0, 0);">
-<br>
-</div>
-<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
-nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; c=
-olor: rgb(0, 0, 0);">
-BR,</div>
-<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
-nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; c=
-olor: rgb(0, 0, 0);">
-Vladimir</div>
-<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
-nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; c=
-olor: rgb(0, 0, 0);">
-<br>
-</div>
-<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
-nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; c=
-olor: rgb(0, 0, 0);">
-Reviewed-by: Vladimir Indic &lt;vladimir.indic@amd.com&gt;</div>
-<div id=3D"appendonsend"></div>
-<hr style=3D"display:inline-block;width:98%" tabindex=3D"-1">
-<div id=3D"divRplyFwdMsg" dir=3D"ltr"><font face=3D"Calibri, sans-serif" st=
-yle=3D"font-size:11pt" color=3D"#000000"><b>From:</b> Six, Lancelot &lt;Lan=
-celot.Six@amd.com&gt;<br>
-<b>Sent:</b> Tuesday, December 8, 2026 8:52 PM<br>
-<b>To:</b> amd-gfx@lists.freedesktop.org &lt;amd-gfx@lists.freedesktop.org&=
-gt;<br>
-<b>Cc:</b> Six, Lancelot &lt;Lancelot.Six@amd.com&gt;; Ahmadi, Mohina &lt;M=
-ohina.Ahmadi@amd.com&gt;; Indic, Vladimir &lt;Vladimir.Indic@amd.com&gt;; C=
-ornwall, Jay &lt;Jay.Cornwall@amd.com&gt;<br>
-<b>Subject:</b> [PATCH v2 2/2] drm/amdkfd: gfx12.1 trap handler skip unallo=
-cated named barriers</font>
-<div>&nbsp;</div>
-</div>
-<div class=3D"BodyFragment"><font size=3D"2"><span style=3D"font-size:11pt;=
-">
-<div class=3D"PlainText">Restoring unallocated named barriers is invalid, a=
-nd has unwanted side<br>
-effects.&nbsp; When saving the named barriers, s_get_barrier_state indicate=
-s<br>
-the allocated named barrier count in bits 26:24.&nbsp; Use this information=
-<br>
-to be sure to not restore any barrier outside of the allocated range.<br>
-<br>
-v2: - Add missing addequate Signed-off-by tags<br>
-&nbsp;&nbsp;&nbsp; - Only rematerialize s_restore_size for gfx12.1 as gfx12=
- did not<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; clobber it.<br>
-<br>
-Signed-off-by: Lancelot SIX &lt;lancelot.six@amd.com&gt;<br>
-Co-developed-by: Mohina Ahmadi &lt;Mohina.Ahmadi@amd.com&gt;<br>
-Signed-off-by: Mohina Ahmadi &lt;Mohina.Ahmadi@amd.com&gt;<br>
-Cc: Vladimir Indic &lt;vladimir.indic@amd.com&gt;<br>
-Cc: Jay Cornwall &lt;jay.cornwall@amd.com&gt;<br>
----<br>
-&nbsp;.../gpu/drm/amd/amdkfd/cwsr_trap_handler.h&nbsp;&nbsp;&nbsp; | 196 ++=
-+++++++---------<br>
-&nbsp;.../amd/amdkfd/cwsr_trap_handler_gfx12.asm&nbsp;&nbsp;&nbsp; |&nbsp; =
-13 ++<br>
-&nbsp;2 files changed, 115 insertions(+), 94 deletions(-)<br>
-<br>
-diff --git a/drivers/gpu/drm/amd/amdkfd/cwsr_trap_handler.h b/drivers/gpu/d=
-rm/amd/amdkfd/cwsr_trap_handler.h<br>
-index 9e4889f4ffbe9..0622a9563d399 100644<br>
---- a/drivers/gpu/drm/amd/amdkfd/cwsr_trap_handler.h<br>
-+++ b/drivers/gpu/drm/amd/amdkfd/cwsr_trap_handler.h<br>
-@@ -5098,7 +5098,7 @@ static const uint32_t cwsr_trap_gfx12_1_0_rev_0_hex[]=
- =3D {<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x018c0000, 0x00030000,<br=
->
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x807d847d, 0x8070ff70,<br=
->
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x00000400, 0xbf0a7b7d,<br=
->
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbfa2ffe9, 0xbfa0018e,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbfa2ffe9, 0xbfa00195,<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbef4007e, 0x8b75ff7f,<br=
->
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x01ffffff, 0xbef1007f,<br=
->
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xb8f20742, 0x84729972,<br=
->
-@@ -5243,68 +5243,72 @@ static const uint32_t cwsr_trap_gfx12_1_0_rev_0_hex=
-[] =3D {<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xb96ef812, 0xf4601bbb,<br=
->
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xf8000030, 0xbf8a0000,<br=
->
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xb96ef813, 0x8b6eff7f,<br=
->
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x04000000, 0xbfa10024,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x04000000, 0xbfa10029,<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xf4601bbb, 0xf8000038,<br=
->
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbf8a0000, 0xbf0d806e,<br=
->
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbfa1001f, 0x936eff6e,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbfa10024, 0x936eff6e,<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x00070010, 0x8b6e6e6e,<br=
->
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbfa10003, 0xbe804ec1,<br=
->
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x816ec16e, 0xbfa0fffb,<br=
->
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbef800ff, 0x00000080,<br=
->
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbefd0081, 0xf4601bbb,<br=
->
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xf0000000, 0xbfc70000,<br=
->
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x80788478, 0x937eff6e,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x00070004, 0x847e907e,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x8c7d7e7d, 0xbe80517d,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x917dff7d, 0x007f0000,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x936eff6e, 0x00070010,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x8b6e6e6e, 0xbfa10003,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbe804e7d, 0x816ec16e,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbfa0fffb, 0x807d817d,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbf08907d, 0xbfa1ffeb,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xf4601bbb, 0xf800003c,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbfc70000, 0xbf0d806e,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbfa1000d, 0xbf0d9a7f,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbfa10002, 0xbf068180,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbe804fc4, 0xbf94fffc,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbfa10007, 0x936eff6e,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x80788478, 0x9372ff6e,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x00030018, 0x84728272,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbf08727d, 0xbfa20011,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x937eff6e, 0x00070004,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x847e907e, 0x8c7d7e7d,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbe80517d, 0x917dff7d,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x007f0000, 0x936eff6e,<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x00070010, 0x8b6e6e6e,<br=
->
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbfa10003, 0xbe804ec3,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbfa10003, 0xbe804e7d,<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x816ec16e, 0xbfa0fffb,<br=
->
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xf4601bbb, 0xf8000040,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbfc70000, 0xb96ef81a,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbefd006f, 0xbefe0070,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbeff0071, 0xb979f822,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xb97b2011, 0x857b867b,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xb97b0191, 0x857b827b,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xb97bba11, 0xb973f801,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xb8ee3b05, 0x806e816e,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbf0d9972, 0xbfa20002,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x846e896e, 0xbfa00001,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x846e8a6e, 0x806eff6e,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x000001c0, 0x806e746e,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x826f8075, 0xf4605c37,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xf8000010, 0xf4605d37,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xf8000020, 0xf4601e77,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xf8000034, 0xbf8a0000,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x856e9677, 0xb96e04a1,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x856e9577, 0xb96e0421,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x856e8e77, 0xb96e3021,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x8b6dff6d, 0x01ffffff,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x8bfe7e7e, 0x8bea6a6a,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xb97af804, 0xb8eef802,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbf0c8b6e, 0xbfa20003,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbe804fc2, 0xbf94fffe,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbfa10001, 0xbe804ec4,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbf94fffc, 0x857a897a,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xb97a0244, 0xbe804a6c,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x807d817d, 0xbf08907d,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbfa1ffe6, 0xf4601bbb,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xf800003c, 0xbfc70000,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbf0d806e, 0xbfa1000d,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbf0d9a7f, 0xbfa10002,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbf068180, 0xbe804fc4,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbf94fffc, 0xbfa10007,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x936eff6e, 0x00070010,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x8b6e6e6e, 0xbfa10003,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbe804ec3, 0x816ec16e,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbfa0fffb, 0xf4601bbb,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xf8000040, 0xbfc70000,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xb96ef81a, 0xbefd006f,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbefe0070, 0xbeff0071,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xb979f822, 0xb97b2011,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x857b867b, 0xb97b0191,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x857b827b, 0xb97bba11,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xb973f801, 0xb8f20742,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x84729972, 0xb8ee3b05,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x806e816e, 0xbf0d9972,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbfa20002, 0x846e896e,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbfa00001, 0x846e8a6e,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x806eff6e, 0x000001c0,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x806e746e, 0x826f8075,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xf4605c37, 0xf8000010,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xf4605d37, 0xf8000020,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xf4601e77, 0xf8000034,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbf8a0000, 0x856e9677,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xb96e04a1, 0x856e9577,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xb96e0421, 0x856e8e77,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xb96e3021, 0x8b6dff6d,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x01ffffff, 0x8bfe7e7e,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x8bea6a6a, 0xb97af804,<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xb8eef802, 0xbf0c8b6e,<br=
->
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbfa20003, 0xbe804fc2,<br=
->
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbf94fffe, 0xbfa10001,<br=
->
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbe804ec4, 0xbf94fffc,<br=
->
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbfb10000, 0xbf9f0000,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x857a897a, 0xb97a0244,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbe804a6c, 0xb8eef802,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbf0c8b6e, 0xbfa20003,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbe804fc2, 0xbf94fffe,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbfa10001, 0xbe804ec4,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbf94fffc, 0xbfb10000,<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbf9f0000, 0xbf9f0000,<br=
->
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbf9f0000, 0xbf9f0000,<br=
->
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbf9f0000, 0x00000000,<br>
-&nbsp;};<br>
-&nbsp;<br>
-&nbsp;static const uint32_t cwsr_trap_gfx12_1_0_rev_1_hex[] =3D {<br>
-@@ -5796,7 +5800,7 @@ static const uint32_t cwsr_trap_gfx12_1_0_rev_1_hex[]=
- =3D {<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x018c0000, 0x00030000,<br=
->
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x807d847d, 0x8070ff70,<br=
->
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x00000400, 0xbf0a7b7d,<br=
->
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbfa2ffe9, 0xbfa0018e,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbfa2ffe9, 0xbfa00195,<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbef4007e, 0x8b75ff7f,<br=
->
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x01ffffff, 0xbef1007f,<br=
->
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xb8f20742, 0x84729972,<br=
->
-@@ -5941,68 +5945,72 @@ static const uint32_t cwsr_trap_gfx12_1_0_rev_1_hex=
-[] =3D {<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xb96ef812, 0xf4601bbb,<br=
->
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xf8000030, 0xbf8a0000,<br=
->
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xb96ef813, 0x8b6eff7f,<br=
->
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x04000000, 0xbfa10024,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x04000000, 0xbfa10029,<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xf4601bbb, 0xf8000038,<br=
->
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbf8a0000, 0xbf0d806e,<br=
->
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbfa1001f, 0x936eff6e,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbfa10024, 0x936eff6e,<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x00070010, 0x8b6e6e6e,<br=
->
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbfa10003, 0xbe804ec1,<br=
->
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x816ec16e, 0xbfa0fffb,<br=
->
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbef800ff, 0x00000080,<br=
->
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbefd0081, 0xf4601bbb,<br=
->
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xf0000000, 0xbfc70000,<br=
->
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x80788478, 0x937eff6e,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x00070004, 0x847e907e,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x8c7d7e7d, 0xbe80517d,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x917dff7d, 0x007f0000,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x936eff6e, 0x00070010,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x8b6e6e6e, 0xbfa10003,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbe804e7d, 0x816ec16e,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbfa0fffb, 0x807d817d,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbf08907d, 0xbfa1ffeb,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xf4601bbb, 0xf800003c,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbfc70000, 0xbf0d806e,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbfa1000d, 0xbf0d9a7f,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbfa10002, 0xbf068180,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbe804fc4, 0xbf94fffc,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbfa10007, 0x936eff6e,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x80788478, 0x9372ff6e,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x00030018, 0x84728272,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbf08727d, 0xbfa20011,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x937eff6e, 0x00070004,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x847e907e, 0x8c7d7e7d,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbe80517d, 0x917dff7d,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x007f0000, 0x936eff6e,<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x00070010, 0x8b6e6e6e,<br=
->
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbfa10003, 0xbe804ec3,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbfa10003, 0xbe804e7d,<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x816ec16e, 0xbfa0fffb,<br=
->
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xf4601bbb, 0xf8000040,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbfc70000, 0xb96ef81a,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbefd006f, 0xbefe0070,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbeff0071, 0xb979f822,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xb97b2011, 0x857b867b,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xb97b0191, 0x857b827b,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xb97bba11, 0xb973f801,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xb8ee3b05, 0x806e816e,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbf0d9972, 0xbfa20002,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x846e896e, 0xbfa00001,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x846e8a6e, 0x806eff6e,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x000001c0, 0x806e746e,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x826f8075, 0xf4605c37,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xf8000010, 0xf4605d37,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xf8000020, 0xf4601e77,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xf8000034, 0xbf8a0000,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x856e9677, 0xb96e04a1,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x856e9577, 0xb96e0421,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x856e8e77, 0xb96e3021,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x8b6dff6d, 0x01ffffff,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x8bfe7e7e, 0x8bea6a6a,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xb97af804, 0xb8eef802,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbf0c8b6e, 0xbfa20003,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbe804fc2, 0xbf94fffe,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbfa10001, 0xbe804ec4,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbf94fffc, 0x857a897a,<br>
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xb97a0244, 0xbe804a6c,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x807d817d, 0xbf08907d,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbfa1ffe6, 0xf4601bbb,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xf800003c, 0xbfc70000,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbf0d806e, 0xbfa1000d,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbf0d9a7f, 0xbfa10002,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbf068180, 0xbe804fc4,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbf94fffc, 0xbfa10007,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x936eff6e, 0x00070010,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x8b6e6e6e, 0xbfa10003,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbe804ec3, 0x816ec16e,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbfa0fffb, 0xf4601bbb,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xf8000040, 0xbfc70000,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xb96ef81a, 0xbefd006f,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbefe0070, 0xbeff0071,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xb979f822, 0xb97b2011,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x857b867b, 0xb97b0191,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x857b827b, 0xb97bba11,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xb973f801, 0xb8f20742,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x84729972, 0xb8ee3b05,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x806e816e, 0xbf0d9972,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbfa20002, 0x846e896e,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbfa00001, 0x846e8a6e,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x806eff6e, 0x000001c0,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x806e746e, 0x826f8075,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xf4605c37, 0xf8000010,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xf4605d37, 0xf8000020,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xf4601e77, 0xf8000034,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbf8a0000, 0x856e9677,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xb96e04a1, 0x856e9577,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xb96e0421, 0x856e8e77,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xb96e3021, 0x8b6dff6d,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x01ffffff, 0x8bfe7e7e,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x8bea6a6a, 0xb97af804,<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xb8eef802, 0xbf0c8b6e,<br=
->
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbfa20003, 0xbe804fc2,<br=
->
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbf94fffe, 0xbfa10001,<br=
->
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbe804ec4, 0xbf94fffc,<br=
->
--&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbfb10000, 0xbf9f0000,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0x857a897a, 0xb97a0244,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbe804a6c, 0xb8eef802,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbf0c8b6e, 0xbfa20003,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbe804fc2, 0xbf94fffe,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbfa10001, 0xbe804ec4,<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbf94fffc, 0xbfb10000,<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbf9f0000, 0xbf9f0000,<br=
->
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbf9f0000, 0xbf9f0000,<br=
->
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0xbf9f0000, 0x00000000,<br>
-&nbsp;};<br>
-&nbsp;<br>
-&nbsp;static const uint32_t cwsr_trap_gfx13_hex[] =3D {<br>
-diff --git a/drivers/gpu/drm/amd/amdkfd/cwsr_trap_handler_gfx12.asm b/drive=
-rs/gpu/drm/amd/amdkfd/cwsr_trap_handler_gfx12.asm<br>
-index 132e1a3e31633..f1c720a9e1293 100644<br>
---- a/drivers/gpu/drm/amd/amdkfd/cwsr_trap_handler_gfx12.asm<br>
-+++ b/drivers/gpu/drm/amd/amdkfd/cwsr_trap_handler_gfx12.asm<br>
-@@ -124,6 +124,9 @@ var BARRIER_STATE_SIGNAL_SIZE&nbsp;&nbsp;&nbsp;&nbsp;&n=
-bsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp=
-;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; =3D 7<br>
-&nbsp;var BARRIER_STATE_MEMBER_OFFSET&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n=
-bsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; =3D 4<br>
-&nbsp;var BARRIER_STATE_MEMBER_SIZE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbs=
-p;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; =3D 7<=
-br>
-&nbsp;var BARRIER_STATE_VALID_OFFSET&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
-sp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; =3D 0<br>
-+var BARRIER_STATE_ALLOC_OFFSET&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n=
-bsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; =3D 24<br>
-+var BARRIER_STATE_ALLOC_SIZE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbs=
-p;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; =3D 3<br>
-+var BARRIER_STATE_ALLOC_GRANULARITY&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
-sp;&nbsp;&nbsp;&nbsp;&nbsp; =3D 2<br>
-&nbsp;<br>
-&nbsp;#if RELAXED_SCHEDULING_IN_TRAP<br>
-&nbsp;var TTMP11_SCHED_MODE_SHIFT&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
-sp; =3D 26<br>
-@@ -1253,6 +1256,12 @@ L_RESTORE_NAMED_BARRIER_LOOP:<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; s_wait_kmcnt&nbsp;&nbsp;&n=
-bsp; 0<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; s_add_u32&nbsp;&nbsp;&nbsp=
-;&nbsp;&nbsp;&nbsp; s_restore_mem_offset, s_restore_mem_offset, 0x4<br>
-&nbsp;<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // Check if the current barrier is pa=
-rt of the allocated burriers<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; s_bfe_u32&nbsp;&nbsp;&nbsp;&nbsp;&nbs=
-p;&nbsp; ttmp6, s_restore_tmp, (BARRIER_STATE_ALLOC_OFFSET | (BARRIER_STATE=
-_ALLOC_SIZE &lt;&lt; 0x10))<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; s_lshl_b32&nbsp;&nbsp;&nbsp;&nbsp;&nb=
-sp; ttmp6, ttmp6, BARRIER_STATE_ALLOC_GRANULARITY<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; s_cmp_gt_u32&nbsp;&nbsp;&nbsp; m0, tt=
-mp6<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; s_cbranch_scc1&nbsp; L_SKIP_GROUP_BAR=
-RIER_RESTORE<br>
-+<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // Restore named barrier m=
-ember count.<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; s_bfe_u32&nbsp;&nbsp;&nbsp=
-;&nbsp;&nbsp;&nbsp; exec_lo, s_restore_tmp, (BARRIER_STATE_MEMBER_OFFSET | =
-(BARRIER_STATE_MEMBER_SIZE &lt;&lt; 16))<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; s_lshl_b32&nbsp;&nbsp;&nbs=
-p;&nbsp;&nbsp; exec_lo, exec_lo, S_BARRIER_INIT_MEMBERCNT_SHIFT<br>
-@@ -1323,6 +1332,10 @@ L_SKIP_CLUSTER_BARRIER_RESTORE:<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // ttmp SR memory offset :=
-<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // - gfx12:&nbsp;&nbsp; si=
-ze(VGPR)+size(SGPR)+0x40<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // - gfx12.5: size(VGPR)+s=
-ize(SGPR)-0x40<br>
-+#if NUM_NAMED_BARRIERS<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; // ttmp6 (s_restore_size) is clobbere=
-d when restoring named barriers.<br>
-+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; get_wave_size2(s_restore_size)<br>
-+#endif<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; get_vgpr_size_bytes(s_rest=
-ore_ttmps_lo, s_restore_size)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; s_add_u32&nbsp;&nbsp;&nbsp=
-;&nbsp;&nbsp;&nbsp; s_restore_ttmps_lo, s_restore_ttmps_lo, (get_sgpr_size_=
-bytes() + TTMP_SR_OFFSET_FROM_HWREG)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; s_add_u32&nbsp;&nbsp;&nbsp=
-;&nbsp;&nbsp;&nbsp; s_restore_ttmps_lo, s_restore_ttmps_lo, s_restore_base_=
-addr_lo<br>
--- <br>
-2.53.0<br>
-<br>
-</div>
-</span></font></div>
-</body>
-</html>
-
---_000_CH1PR12MB959818E73A4B511DB20B81A29A552CH1PR12MB9598namp_--
