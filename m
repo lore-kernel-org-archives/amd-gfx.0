@@ -2,42 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D1CE606A31D
-	for <amd-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 19:09:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86629606A325
+	for <amd-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 19:09:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=s04CY3yN
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=HRK0axdm
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2A8BD11258E;
-	Wed,  9 Dec 2026 19:09:00 +0000 (UTC)
-Received: from BN1PR04CU002.outbound.protection.outlook.com
- (mail-eastus2azon11010060.outbound.protection.outlook.com [52.101.56.60])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 293B1112576
- for <amd-gfx@lists.freedesktop.org>; Wed,  9 Dec 2026 19:08:54 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2807A112576;
+	Wed,  9 Dec 2026 19:09:05 +0000 (UTC)
+Received: from CH4PR04CU002.outbound.protection.outlook.com
+ (mail-northcentralusazon11013038.outbound.protection.outlook.com
+ [40.107.201.38])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9275C112576
+ for <amd-gfx@lists.freedesktop.org>; Wed,  9 Dec 2026 19:08:59 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=FzO7CwUgAez47JksUg2xxiE1S0iEqvSJHrjHhvgz/Q/8K7bzwywhfnLWEXlZr73Zy7e3Oa1AA4qwjXAXIuWfTq2T0rQpFzZwcZm2zXNlkqTHxhF0rZcrnjSEoUOazGh7eLOQG0ixnhuW6fGJBeEav/Wv+0ZJqtqb36OSFdSLWNlKMxpOV/9d5JskjvMlvVaGFXOMtuMW8hqZBYvpqSlkLlAoatH1BlXxFeT6lz1KMa3kdZl2CLfLZzePJuvuXYPjsfx4+t62LHChADp1l9d0oTwSGaAM0pR0ABkJv8dO3r/9hR0bkydtaiaeUw7uICqXYoyQqOmT8AgwPNux+26Ozg==
+ b=U843OsBlJGkgXqj+lWzvG767HJwgpKkTHxeoPOx1copYgY0kCNG3GpHO8jIh3k1AzlsJrGfHK3UtyJfrhAqoLOPx5ZJlXJixBwDzw+FIBgOkvZDshdkYYzliEgY0EGqYcR3GhYekuoC+P2exWMFQUDl58aFfGX5RN+9HQ119Z2/4pbGnGd4Z6+KwA6i7aRwPzquE1JLzB0RjdC5jkyE9/bP15vJ/tQZv2LL7fC/eBtAL9/wDjicQTxTtehvaZzRzwkIcn3hQ1H31tvYeQiuDA2BhfN0PtDSpUt1tJ/x3YM0MWugtE6yAZW4ziKPQo5zttUfI9LO3S14N0Yf60WdR+w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=kkRLuCCO/+wEh4hmwrhZmPBPZX9IGveqsHz7gRxEuOE=;
- b=HHWDbJjFOtknXYpXXL8AuYKjGBkwtehXJ4JdAeXfrDg9DWidyUgB3vx4kcj8OmxtuNIijeOw/g1jWHyjQj+P4W/CneHl3VFquylyvIye4NvVif2aJNDU8J222PTd4yvY/CVrNQq1ylRBpzJANCi/KhcVmh0uD28AIGoI0WYNuQeZzJrDbdraQy1ps+xCoZ51QDMHhQYL3STa7ayayJtWNERU0Hldiy41DMpQLJ2rXEtDTGqTIEdjoLGAatDE+jJKtDnNux9iWu/tLKKxSiz+yhNpJHxl//NlhcSNCLx2uIKTyfNia7RiObrjB/QCDUnPTMDruFGnEp8klrOefI998w==
+ bh=tNHamTKFpkzm7ZAaBqGj2ZAB8Ce+E1goSFoUchUVMW4=;
+ b=Jd7AEP3GhN5NsrV4ZFxC2iwmwiiyszyRHrPm7JomxGss6hSVwxbSxvtgxWhdY1Llq9TMnJOpd8s6jQSAhQ/nzqgNkrhFvvMwg8y5ln4J7krxanzDVtra8zh8vqsJ5eHe3qSOnfQxx7/2n/hZgdMOYWOwijVJn9pqC/tGaV9CCj+O17bSzbTIqbSgTgppifgVBpAYxERlHMnMY4KhYrj9cXTTfqUqxTb64/s7gau5XUeyIgOtnkuAoNj8hcm1xoZypcTgSvVc2szr/ukqEOKSeZqFkOWaefwgcI1uzNskoJ+doJzns5++XvzGOTkpbSeWvrxuimFN7SG9gFnLpEZ80w==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=kkRLuCCO/+wEh4hmwrhZmPBPZX9IGveqsHz7gRxEuOE=;
- b=s04CY3yN2YC58pfB3rT7ndSsgNWwB25Nh5+5gpDPq0KuT24MLTz4z19A6GuthYemFTAb4qbRyZlBHZ4KUQJqixwIjTWqq0KVMeH2Y8EJePElvhwvaR6915S+EvBb4krBJQ3Xb/7Tzep5U/Lo6X9zMEQZFhZJwspTCVoCJLQQ96U=
-Received: from PH7P220CA0174.NAMP220.PROD.OUTLOOK.COM (2603:10b6:510:33b::21)
- by PH8PR12MB6796.namprd12.prod.outlook.com (2603:10b6:510:1c7::8)
+ bh=tNHamTKFpkzm7ZAaBqGj2ZAB8Ce+E1goSFoUchUVMW4=;
+ b=HRK0axdmzIr3X9jc79qYRR8YqR4ikhjF8siWcLtBero6RWN2EQ3umMqkXowln5oEfIJ/nzt4olveA6XuCvVydZG3TBAp2pRAQw7ESvB6A/9kItzzb2FzXYdBkX4pUkeX/udeINxQJU7lUiO3ej2KFMqBjtI0lplydrk63C2PBWA=
+Received: from SJ0PR03CA0132.namprd03.prod.outlook.com (2603:10b6:a03:33c::17)
+ by DS2PR12MB320397.namprd12.prod.outlook.com (2603:10b6:8:70d::16)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 9 Dec 2026
- 19:08:43 +0000
-Received: from SJ1PEPF000026C9.namprd04.prod.outlook.com
- (2603:10b6:510:33b:cafe::a2) by PH7P220CA0174.outlook.office365.com
- (2603:10b6:510:33b::21) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Wed, 9
- Dec 2026 19:08:43 +0000
+ 19:08:57 +0000
+Received: from SJ1PEPF000026C7.namprd04.prod.outlook.com
+ (2603:10b6:a03:33c:cafe::75) by SJ0PR03CA0132.outlook.office365.com
+ (2603:10b6:a03:33c::17) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.592.8 via Frontend Transport; Wed, 9
+ Dec 2026 19:08:57 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com;
  dkim=none (message not signed)
@@ -46,20 +47,16 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
  client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
 Received: from satlexmb08.amd.com (165.204.84.17) by
- SJ1PEPF000026C9.mail.protection.outlook.com (10.167.244.106) with Microsoft
+ SJ1PEPF000026C7.mail.protection.outlook.com (10.167.244.104) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Wed, 9 Dec 2026 19:08:42 +0000
-Received: from satlexmb10.amd.com (10.181.42.219) by satlexmb08.amd.com
+ 15.21.709.6 via Frontend Transport; Wed, 9 Dec 2026 19:08:57 +0000
+Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb08.amd.com
  (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 9 Dec
- 2026 13:08:38 -0600
-Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb10.amd.com
- (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 9 Dec
- 2026 13:08:38 -0600
+ 2026 13:08:55 -0600
 Received: from box-0.amd.com (10.180.168.240) by satlexmb08.amd.com
  (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Wed, 9 Dec 2026 13:08:32 -0600
+ Transport; Wed, 9 Dec 2026 13:08:49 -0600
 From: <ivan.lipski@amd.com>
 To: <amd-gfx@lists.freedesktop.org>
 CC: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
@@ -69,10 +66,10 @@ CC: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
  <Ray.Wu@amd.com>, Ivan Lipski <ivan.lipski@amd.com>, Alex Hung
  <alex.hung@amd.com>, James Lin <PingLei.Lin@amd.com>, Chenyu Chen
  <Chen-Yu.Chen@amd.com>, Ray Wu <ray.wu@amd.com>
-Subject: [PATCH 10/52] drm/amd/display: Test DSC fair share on 128b/132b MST
- links
-Date: Wed, 9 Dec 2026 14:03:58 -0500
-Message-ID: <20261209190716.1867917-11-ivan.lipski@amd.com>
+Subject: [PATCH 13/52] drm/amd/display: Compute FRL MST DSC bandwidth in 64
+ bits
+Date: Wed, 9 Dec 2026 14:04:01 -0500
+Message-ID: <20261209190716.1867917-14-ivan.lipski@amd.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261209190716.1867917-1-ivan.lipski@amd.com>
 References: <20261209190716.1867917-1-ivan.lipski@amd.com>
@@ -82,29 +79,29 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ1PEPF000026C9:EE_|PH8PR12MB6796:EE_
-X-MS-Office365-Filtering-Correlation-Id: 29041f8f-9302-43cf-d909-08df5627d794
+X-MS-TrafficTypeDiagnostic: SJ1PEPF000026C7:EE_|DS2PR12MB320397:EE_
+X-MS-Office365-Filtering-Correlation-Id: eda448e7-676d-437f-5678-08df5627e031
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|36860700016|376014|1800799024|82310400026|23010399003|18002099003|22082099003|261102123227099003|10067099003|56012099006|261026140227099003|261022105027099003|261026121527099003|261021121427099003|261028144727099003|261009223027099003|5023799004|11063799006;
-X-Microsoft-Antispam-Message-Info: SSzsAio3lixBSCSWVCx2GmHGdas+PCrJ45hGqBXBgUns8Iw466ZmtqxLIVYElZpP6nr9eVE37BnR0zFi5Ow3VY8fkPI4bNPPrPqn4JLMz9ma71Z/q5z+8Dizcxl5wXseKCx4itKCbNkI7cTI4B/DEHohr/zcSefW3qdVsptvwq2+ShYAs9+GFy/FML9pCjQihTz/Bw3VtQRSpfHAWoIs1H5lmJgioiszfJKA6FfADHlDYz1IHpiysuhbMYDjEoYFB+X5JiqXRohS8NXMDecR4FdERdZLp5wv0ZuGy2xvhcLvD2RsoP9nygA0sg0y7aCxezfuWED0pDh3j9zMk23y+7sNo2sBIyV5Jj7lu+Zqdj0EmdxaSc2ME59AdwpiZQi/+shBb7ii3lxgs/gEr3npkj0NnuQFAxu3b93jEChy4/JO1fqi4kwZU1S9o2kPFBftr40EqO4hqVxzEmG6W0N2edA0R38hpF+uIvIaEKc1Bd0TunFPRIp5fm5tKfHlw56c2SpEY1TrpIOhIGXfEd+eI1shNvetUJa9TfyLLsLYyHFSQz4X6AQ2mvPuESkBnIxsprQd1jDYX5/Lc9sdspqaLfHWmuRw58V2rsx0bpdKwy9+kyxDA4T1xNxDsS12pcKSwySo2ib0ZepL+YQbc0a5mxeYjPxHx9Z0t1lOeFbKoB9qoLv4iWdiuaGqw6pRN6rmWy8yaAcqmI56Ubt3TJ8qEg==
+ ARA:13230040|82310400026|23010399003|1800799024|36860700016|376014|11063799006|18002099003|22082099003|261022105027099003|10067099003|261022075727099003|56012099006|261026121527099003|261028144727099003|261021121427099003|261026140227099003|261102123227099003|261021123027099003|261009223027099003;
+X-Microsoft-Antispam-Message-Info: aE3uKE4sWXmutZmiACQpCJtWfpf9UbVycVyEgonllbZhi2AiV0eVYY766BRVyBOVE6srKSFSK3TloQkr1WqeNFt0p8OneW16NHUCIwOD68jj8gtLzwcM4stGb5LBLqErrWMxC+M25Ry86X1BGecDshhJx66vcegSix+5WXzBwY4KJE9mGH6f3ssSYGz1MlteL9R8vcDfBpW2UiOcfnyLasG6Dxsn+oquOmnl2qvfR4x2f0IE+12DwGub54psSImpKGuYINhle5oXbq3/+nqvxFgBmfKXAzY5vppNJDH7aKA5K03eofvsfV1dQjJ0fHtkvkxsrVCEh2dLWB7F4QkesZWrEhIT9HUOoCEvAY1KYHPraO1YP873Y2gXfrrxpV+ZNPc6UxBNVCY4pTWvCy9Vyqcl7xaL7DkWT3vP0XZCQiR2irjx55vHfbIzMJ8/EbbIaPRvcuBohm/7CXucvILca7LwjVZlukdJ/34frrT6tKh9OrAQEzoF51OmZk++wwONHeJVNjNJkNzZ6Xx/G3Z9MLuVDTJ9VB/KqOgbJgLd/qk2Ayq5bAgFIQ4dOz2u2aJq4g/FklLZxvuCoqWt/m/zdvjkFwbbrDc9NnGxCccKCrESLdynQfFltsSQdJHgElTeBw5q/aLSFSZdCNu6S2gXABKEjjzRIgrh9B7VDYxoDk9WhONHrFZBXn2dToL9EGO7D9t1gpv5hSWxfCgbBynjWw==
 X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:satlexmb08.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(36860700016)(376014)(1800799024)(82310400026)(23010399003)(18002099003)(22082099003)(261102123227099003)(10067099003)(56012099006)(261026140227099003)(261022105027099003)(261026121527099003)(261021121427099003)(261028144727099003)(261009223027099003)(5023799004)(11063799006);
+ SFS:(13230040)(82310400026)(23010399003)(1800799024)(36860700016)(376014)(11063799006)(18002099003)(22082099003)(261022105027099003)(10067099003)(261022075727099003)(56012099006)(261026121527099003)(261028144727099003)(261021121427099003)(261026140227099003)(261102123227099003)(261021123027099003)(261009223027099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: XYKivY0o3w+/lRhNT9RAWisg04fdj7LjA8IUPADe0K66U3g2H5VwGOX/g4AaOgBk9wn7h/WDNBpBxEzxzuUApRm39HGP3fNnOzoXRTqqyAXsP661hUx33YPZG8UOOsYTYsRmG3ChHReoCm4UePEVPlO6ld19r/wcAEYQ2hJfnsUMvTI7gQE5j5pG6b3XpyNaewTywbUNcyggebd+Gp7QDN2CbkVzbMwWJAw3RvHapegsZPzwLYAJiFxmdSw3iWM5/4mYd8byXM3WdZs6UcP9MXngWhqdbLn/c/dJjAblpD3w6yXzgyJC7+F+OPXUp9MAp0R9gAGiwUdoE+oBxIpmWKphuw0tfPgPYiENA2Zs6L7yVbX1Jlxh4OL5TJb2C/X6WtK8F8FY3wgozW9IsGQgO4l25wsYcgBSEtcwWdI1/waRshNGHpDaqdxUCy3G75Rq
+X-MS-Exchange-AntiSpam-MessageData-0: X6NW3M2MU9tgbqaMmNJDJE845UOQbJ82yh+341EHRhC5oEya86ZWfNwHIo9ArDqSQEnbVSTxijoL6i46bZRfu6/ksqdv5UOn6pbNfuNTdTBPHJWebhbEWuqQNWPP89PR4skbydLYP84864KAJYI2DBdQaRrapv245hWG/+EfKUow8ze3rlzNMuOCTUl++33NtLt+QRFuX5xTdyUEF2+9+/xJ5nN2LkT4q8npbqrN3j34YF7Pi4kxhG3OPjKsu+9J4mkWqz6tLUi61Q1cVmel36V822dKiI/ikDHc2QTbnOKT0WmYltxpugjOjQQ+sYK0lyD/grVjdBjFLE8q+cRwjkIriFB5jswQqUgIe5Gdglk5/yU/ri5oZwH3gvDbJUK55QTqSXloRsmOYi/YArTeAgC355frmPzYJZhJYgvbCyx0GUgk2oVJnmepVxobF/M+
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 19:08:42.9345 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 29041f8f-9302-43cf-d909-08df5627d794
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 19:08:57.3934 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: eda448e7-676d-437f-5678-08df5627e031
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
  Helo=[satlexmb08.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: SJ1PEPF000026C9.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthSource: SJ1PEPF000026C7.namprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR12MB6796
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS2PR12MB320397
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -125,107 +122,54 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 From: Tom Chung <chiahsuan.chung@amd.com>
 
 [why]
-No test covered increase_dsc_bpp() on a 64 slot 128b/132b link, where
-the previous commit fixed the free time slot count.
+build_frl_mst_dsc_params() computes the DSC bandwidth range as
+(bpp_x16 * pix_clk_100hz + 159) / 160 in 32 bits. The product wraps
+for pixel clocks above about 1.68 GHz, so 8K60 RGB behind an HDMI 2.1
+FRL PCON gets a max_kbps far below the real bandwidth, and the MST DSC
+fairness loop can allocate time slots for that value.
 
 [how]
-Add two cases: one where the maximum compression allocation fills
-every slot, and one with a fractional PBN per slot that leaves two
-slots free. Before the fix both ended with DSC enabled at 0 bits per
-pixel.
+Do the multiplication in 64 bits with DIV_ROUND_UP_ULL(), which rounds
+the same way.
 
+Found by CodeQL (CERT-C INT30-C).
+
+Fixes: 5c9b8b27a883 ("drm/amd/display: Tie FRL support into amdgpu_dm")
 Cc: Ray Wu <ray.wu@amd.com>
 Signed-off-by: Tom Chung <chiahsuan.chung@amd.com>
 Signed-off-by: Ivan Lipski <ivan.lipski@amd.com>
 ---
- .../tests/amdgpu_dm_mst_types_test.c          | 60 +++++++++++++++++++
- 1 file changed, 60 insertions(+)
+ .../drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c  | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_mst_types_test.c b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_mst_types_test.c
-index 05decad30510..60647d022453 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_mst_types_test.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_mst_types_test.c
-@@ -3721,6 +3721,11 @@ static enum dp_link_encoding dm_mst_test_mst_encoding_format(const struct dc_lin
- 	return DP_8b_10b_ENCODING;
- }
- 
-+static enum dp_link_encoding dm_mst_test_mst_encoding_format_128b132b(const struct dc_link *link)
-+{
-+	return DP_128b_132b_ENCODING;
-+}
-+
- struct dm_mst_test_dsc_link_ctx {
- 	struct drm_modeset_acquire_ctx acquire_ctx;
- 	struct amdgpu_dm_connector *aconnector;
-@@ -4042,6 +4047,59 @@ static void dm_mst_test_dsc_link_bpp_between_limits(struct kunit *test)
- 	KUNIT_EXPECT_LT(test, vars[0].bpp_x16, 16 * 16);
- }
- 
-+/**
-+ * dm_mst_test_dsc_link_full_128b132b_link - all 64 slots taken leaves no share
-+ * @test: KUnit test context
-+ *
-+ * A 128b/132b link has 64 time slots. At 160 MHz the maximum compression PBN
-+ * is 191, which needs exactly 64 slots of 3 PBN, so nothing is free and the
-+ * optimisation loop must leave the stream at the policy minimum rather than
-+ * take PBN away from it.
-+ */
-+static void dm_mst_test_dsc_link_full_128b132b_link(struct kunit *test)
-+{
-+	struct dsc_mst_fairness_vars vars[MAX_PIPES] = {};
-+	struct dm_mst_test_dsc_link_ctx *ctx;
-+
-+	ctx = dm_mst_test_alloc_dsc_link_ctx(test, 64);
-+	ctx->aconnector->dc_link->dc->link_srv->mst_decide_link_encoding_format =
-+		dm_mst_test_mst_encoding_format_128b132b;
-+	ctx->mst_state->pbn_div.full = dfixed_const(3);
-+	ctx->stream->timing.pix_clk_100hz = 1600000;
-+
-+	KUNIT_EXPECT_EQ(test, pre_compute_mst_dsc_configs_for_state(ctx->state, ctx->dc_state, vars), 0);
-+	KUNIT_EXPECT_TRUE(test, vars[0].dsc_enabled);
-+	KUNIT_EXPECT_EQ(test, vars[0].pbn, 191);
-+	KUNIT_EXPECT_GE(test, vars[0].bpp_x16, 8 * 16);
-+	KUNIT_EXPECT_EQ(test, ctx->stream->timing.dsc_cfg.bits_per_pixel, vars[0].bpp_x16);
-+}
-+
-+/**
-+ * dm_mst_test_dsc_link_fractional_pbn_div - slots are counted like DRM does
-+ * @test: KUnit test context
-+ *
-+ * UHBR rates give a fractional PBN per time slot. The 178 PBN maximum
-+ * compression allocation takes 62 slots of 2.875 PBN, leaving two free on a
-+ * 64 slot link. Counting slots with the divider truncated to 2 would claim 89
-+ * are in use and shrink the stream instead of growing it.
-+ */
-+static void dm_mst_test_dsc_link_fractional_pbn_div(struct kunit *test)
-+{
-+	struct dsc_mst_fairness_vars vars[MAX_PIPES] = {};
-+	struct dm_mst_test_dsc_link_ctx *ctx;
-+
-+	ctx = dm_mst_test_alloc_dsc_link_ctx(test, 64);
-+	ctx->aconnector->dc_link->dc->link_srv->mst_decide_link_encoding_format =
-+		dm_mst_test_mst_encoding_format_128b132b;
-+	ctx->mst_state->pbn_div.full = dfixed_const(23) / 8;
-+
-+	KUNIT_EXPECT_EQ(test, pre_compute_mst_dsc_configs_for_state(ctx->state, ctx->dc_state, vars), 0);
-+	KUNIT_EXPECT_TRUE(test, vars[0].dsc_enabled);
-+	KUNIT_EXPECT_GT(test, vars[0].pbn, 178);
-+	KUNIT_EXPECT_GT(test, vars[0].bpp_x16, 8 * 16);
-+	KUNIT_EXPECT_EQ(test, ctx->stream->timing.dsc_cfg.bits_per_pixel, vars[0].bpp_x16);
-+}
-+
- static struct kunit_case dm_mst_types_test_cases[] = {
- 	/* needs_dsc_aux_workaround tests */
- 	KUNIT_CASE(dm_mst_test_needs_dsc_aux_workaround_match),
-@@ -4188,6 +4246,8 @@ static struct kunit_case dm_mst_types_test_cases[] = {
- 	KUNIT_CASE(dm_mst_test_dsc_link_bpp_overwrite),
- 	KUNIT_CASE(dm_mst_test_dsc_link_compression_disabled),
- 	KUNIT_CASE(dm_mst_test_dsc_link_bpp_between_limits),
-+	KUNIT_CASE(dm_mst_test_dsc_link_full_128b132b_link),
-+	KUNIT_CASE(dm_mst_test_dsc_link_fractional_pbn_div),
- 	{}
- };
- 
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c
+index 75c4f73b7ff3..75dde02dcc06 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c
+@@ -1297,14 +1297,20 @@ static void build_frl_mst_dsc_params(struct amdgpu_dm_connector *aconnector,
+ 			// with all supported bpp within the range limit
+ 			params->bw_range.max_target_bpp_x16 = min(stream->timing.dsc_cfg.bits_per_pixel, dsc_policy->max_target_bpp * 16);
+ 			params->bw_range.min_target_bpp_x16 = min_bpp_x16;
+-			params->bw_range.max_kbps = (params->bw_range.max_target_bpp_x16 * stream->timing.pix_clk_100hz + 159) / 160;
+-			params->bw_range.min_kbps = (params->bw_range.min_target_bpp_x16 * stream->timing.pix_clk_100hz + 159) / 160;
++			params->bw_range.max_kbps =
++				DIV_ROUND_UP_ULL((u64)params->bw_range.max_target_bpp_x16 *
++						 stream->timing.pix_clk_100hz, 160);
++			params->bw_range.min_kbps =
++				DIV_ROUND_UP_ULL((u64)params->bw_range.min_target_bpp_x16 *
++						 stream->timing.pix_clk_100hz, 160);
+ 		} else if (!stream->sink->dsc_caps.dsc_dec_caps.is_vic_all_bpp &&
+ 				min_bpp_x16 <= stream->timing.dsc_cfg.bits_per_pixel &&
+ 				max_bpp_x16 >= stream->timing.dsc_cfg.bits_per_pixel) {
+ 			// with selected bpp only within the range limit
+ 			params->bw_range.max_target_bpp_x16 = stream->timing.dsc_cfg.bits_per_pixel;
+-			params->bw_range.max_kbps = (params->bw_range.max_target_bpp_x16 * stream->timing.pix_clk_100hz + 159) / 160;
++			params->bw_range.max_kbps =
++				DIV_ROUND_UP_ULL((u64)params->bw_range.max_target_bpp_x16 *
++						 stream->timing.pix_clk_100hz, 160);
+ 			params->bw_range.min_target_bpp_x16 = params->bw_range.max_target_bpp_x16;
+ 			params->bw_range.min_kbps = params->bw_range.max_kbps;
+ 		}
 -- 
 2.43.0
 
