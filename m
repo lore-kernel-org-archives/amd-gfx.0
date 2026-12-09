@@ -2,46 +2,88 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28BBB606A31D
-	for <amd-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 15:02:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 614F2606A334
+	for <amd-gfx@archiver.kernel.org>; Wed,  9 Dec 2026 15:21:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eVvcEo50
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nc8trz8O
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BF2DA10E845;
-	Wed,  9 Dec 2026 15:01:54 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 001EC10E596;
+	Wed,  9 Dec 2026 15:21:10 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 12B1B11233C
- for <amd-gfx@lists.freedesktop.org>; Wed,  9 Dec 2026 15:01:49 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 24D4311237C;
+ Wed,  9 Dec 2026 15:21:05 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id D99AB41674;
- Wed,  9 Dec 2026 15:01:48 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E4DE1F0092B;
- Wed,  9 Dec 2026 15:01:48 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 0D40B407EF;
+ Wed,  9 Dec 2026 15:21:05 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+ t=1796829664;
+ b=Jhm/k39qWKGgbtojSuaksho07McbftuuClzjc5lBon+8piTTtAmYBJn42fdlmPceP18R
+ PuJPP2V98SpPBTUPspqIX80piXKSMmp0yKOnESlUewoMUtnpGBNTMPnqY//W2iTAHgFI4
+ rfrrBp676LJineFJpIl2O9OkoIs2YD5xMmpIz0FYYkvfetoH9ttyEpH4rJfIlj7qQfVN5
+ 7316l5Yaa64SPj9rxfDDtNRxC8B95IQIIoO1xOerVqrji8BdDfQ7bw/Q81y3FJc5ZMAj4
+ pYF71S5Rdo8lM/xXGyiSWRJPlAp5L+lcUrxSDNaSrDSGQCLdUITm/nBYaVGIxwpKI3Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+ c=relaxed/relaxed; t=1796829664;
+ h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+ Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+ X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+ X-Original-From:Reply-To;
+ bh=M8UbVfgLJtlrybj4zJ8DvkgcYWsjmq2srGjCUTrD47U=;
+ b=QIaW3TbC1KNSuWD/7ZNaaMoG5HezL7mH3gkDLGp1pycvi4ayI7X953lFKNGQq3g/W9Hx
+ MzY9KKud1cZcZZJjmZXVoH83biiutLh/LVojlthEZOfBqKiwZOiGZkneTwOaeWzBPfsll
+ lmItKY/7p0bXzwtaLyCxjCQFV7S8D3Au9UY6BcBPV8dyrry5b4TTDMVXRJ9Z2edQLaZuD
+ +gbtBBlguufCYlSSMgcfAGTUfqBCib/seH6wRIWtplfzLrQLOSQWOqw3oK+tV0F4FyWNL
+ sHx4lWJXzskcdEVMThc0ZQY2rCxSI9zxD+FWbLCVBYs3vQQ45HGiNwrO1Eu0ZQYHVqQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+ arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+ (No client certificate requested)
+ by smtp.kernel.org (Postfix) with ESMTPS id 54BD01F00936;
+ Wed,  9 Dec 2026 15:21:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796828508;
- bh=RqKs/dX0G4NTTI0zghxrorrKWjXo4TH/OCCSA+Mq9Wo=;
- h=Date:From:To:Cc:Subject:References:In-Reply-To;
- b=eVvcEo506hP76oTBgo6MyU60YcTPZXSohF34Qf2YeqZwRZfZcScJwDa73b2r2SkpW
- tuztg3xRBotud3tnMC9eCt2bAVZ+dQ51USMSUYJr71lgFLKtH9kWoHeIeL8WOuM3oA
- SeaP/t+6dOsu7ZRSanztyEdbd4bCFxDpC4ie/1TLKihfCIVO6ybwwxJXZ0B6HkKGIK
- UFc0cVC2t6FbQx+E35PmBy2mL7gW3YNPa0XfsDQHRKAZSdtYZTXDFVTlpB1FC1Qh5B
- cCvnAICJHm3VT1hHzXPJn5yWfFmZ2uYiXfpgajOhuChqe3H5TEnHjUhyN+nL0QrfZp
- KrGfEz+e4RdPQ==
-Date: Thu, 10 Dec 2026 00:01:46 +0900
-From: Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>
-To: Mario Limonciello <mario.limonciello@amd.com>
-Cc: "Lazar, Lijo" <lijo.lazar@amd.com>, amd-gfx@lists.freedesktop.org
-Subject: Re: [PATCH] drm/amdgpu: add an apu sysfs file
-Message-ID: <20261209145111.GA1974478@rocinante>
-References: <20261208-amd-staging-drm-next-v1-1-c69f7abdb413@amd.com>
- <09ec55d7-4cde-4e8c-a01d-09dbd3b77e58@amd.com>
- <12ef1706-b43f-4c93-b7d2-9e3978c18e18@amd.com>
+ s=k20260515; t=1796829664;
+ bh=M8UbVfgLJtlrybj4zJ8DvkgcYWsjmq2srGjCUTrD47U=;
+ h=From:Date:Subject:To:Cc:Reply-To;
+ b=nc8trz8OaeB4Dws6iG6yOtui5b+B1UD8GagxW2KB8gQil6gy5pBX5rkwQul9Op6hR
+ nsC2O0dwCpct+A5zYODDui6/FJeH6fnvTgUm3+p7ymQIjbHSgm9LK5cPO+QV7x1dC/
+ /vwfF+QxkT+gicf0HgKIANURO1NSz7QMN596iJHs+wB1s3+4fDvFJ5o1OiQZMS2E+B
+ jGOEPzx7gWIOCQ61Kc/aA4j641YEutCsD0+RTRVr7a+orjnnmcBVQm7JJGbS7S7mMO
+ J9fTahXSq20PeAwxXo5ulTXNQJ8vuD1QwX+GjR+le7ssrSXmFGA2ea4KArxrqsViN+
+ +mj6HSWrtytsg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+ by lkml.kernel.org (Postfix) with ESMTP id AC3FA519F5;
+ Wed,  9 Dec 2026 15:21:03 +0000 (UTC)
+From: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
+Date: Wed, 09 Dec 2026 15:21:02 +0000
+Subject: [PATCH v2] drm/amdgpu: Unreserve the GART BO before freeing it on
+ bind failure
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <12ef1706-b43f-4c93-b7d2-9e3978c18e18@amd.com>
+Message-Id: <20261209-amdgpu-gart-v2-1-cc05c81ee75c@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAN5xGWsC/yXMSQqAMAxA0atI1hZscL6KuKhtrBEcaFUE8e5WX
+ b7F/xd4ckwe6ugCRwd7XuYAjCPQg5otCTbBgAnmEpNKqMnYdRdWuU1II1H3ZaqKrINQrI56Pr9
+ b0/72ezeS3t4F3PcDzr/+v28AAAA=
+X-Change-ID: 20261209-amdgpu-gart-1d12cf84a75b
+To: alexander.deucher@amd.com, christian.koenig@amd.com
+Cc: simona@ffwll.ch, Felix.Kuehling@amd.com, linux-kernel@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org, 
+ airlied@gmail.com
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796829662; l=2324;
+ i=shyckless@gmail.com; s=default; h=from:subject:message-id;
+ bh=L8kesouyyIJHWrStBGZzVZKKMuCwpDS9UlQKqiCC9Dg=;
+ b=sNWnIWllLYHjGtI+24u4V15p0xWCOlmoWrNODEk4iR6B5PubX1JgiJPO795A769rcvX5c7ULa
+ BB4X4wT6F4pCCJHpeHxsYV32qQFD/qGJNLa4FHcKE5BL7cmn0uhi08z
+X-Developer-Key: i=shyckless@gmail.com; a=ed25519;
+ pk=pMtccVGiWES3bV+7YBFuBclkvq2n2HBHQ5azaBrK2lY=
+X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
+ auth_id=1498
+X-Original-From: Suyuan Wang <shyckless@gmail.com>
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,53 +93,79 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: shyckless@gmail.com
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello,
+From: Suyuan Wang <stevewong@hust.edu.cn>
 
-> > > Scripting software currently has no direct way to tell whether an amdgpu
-> > > device is an APU or a dGPU, and has to infer it from heuristics such as
-> > > the presence of other sysfs files or PCI IDs.  Lower level software
-> > > could use an IOCTL.
-> > > 
-> > > Add a read-only apu file that reports 1 for an APU and 0 for a discrete
-> > > GPU, and document it in the amdgpu driver-misc documentation.
-> > 
-> > An indirect way is - for a discrete board, we keep a board_info
-> > attribute. That will be missing for APU
-> > 
-> > https://github.com/torvalds/linux/blob/master/drivers/gpu/drm/amd/
-> > amdgpu/amdgpu_device.c#L386
-> > 
-> 
-> Yeah; there's a variety of indirect ways.  Another is to look for 'rom' file
-> missing or not.
+When amdgpu_ttm_alloc_gart() fails in amdgpu_gart_table_ram_alloc(),
+the code calls amdgpu_gart_table_ram_free() while the BO is still
+reserved:
 
-To add a bit of colour here...
+	ret = amdgpu_ttm_alloc_gart(&adev->gart.bo->tbo);
+	if (ret)
+		amdgpu_gart_table_ram_free(adev);
+	amdgpu_bo_unreserve(bo);
 
-The idea here was to have something simple, easy to use and always present,
-such that we wouldn't have to handle odd adjacent attributes, any sort of
-path presence or absence checks, error codes (e.g., do I get -EINVAL or
--ENOTSUPP when I access this attribute?; both are pain to deal with from
-shell scripts), etc., or as an alternative having to write more/dedicated
-code to query ioctls (which would require some environments to at least
-have large Python or Perl distribution installed just to query a single
-data point, albeit not really a kernel problem, I know).
+	return 0;
 
-Hence, the "apu" on AMD platforms, and perhaps "dgfx" on Intel for i915 and
-xe, just to keep things aligned with vendor-preferred nomenclature.
+amdgpu_gart_table_ram_free() reserves the same BO again, so it waits
+for a reservation that the current task already holds. If the wait is
+interrupted and the cleanup returns, amdgpu_gart_table_ram_alloc()
+still returns success although adev->gart.bo has been cleared, and
+gmc_v9_0_sw_init() goes on without the GART table.
 
-> I think if we don't do this patch we should at least document the way that
-> everyone should use.
+Unreserve the BO before calling amdgpu_gart_table_ram_free(), and return
+the error from amdgpu_ttm_alloc_gart() instead of reporting success.
 
-If not other way, yes. :)
+Found with a static analysis tool and checked by hand.
 
-Thank you,
+Fixes: c9a502e981a9 ("drm/amdgpu: Allocate GART table in RAM for AMD APU")
+Cc: stable@vger.kernel.org
+Reviewed-by: Christian König <christian.koenig@amd.com>
+Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+---
+Changes in v2:
+- Return ret at the end instead of a separate return in the error
+  branch, and add Christian's Reviewed-by (Christian).
 
-	Krzysztof
+v1: https://lore.kernel.org/all/20261209-amdgpu-gart-v1-1-873601df54d7@gmail.com/
+
+Compile tested on x86_64 (W=1, no new warnings). This path is only
+used when gmc_v9_0 puts the GART table in system memory
+(adev->gmc.real_vram_size == 0), and I don't have such a system to test
+it.
+---
+ drivers/gpu/drm/amd/amdgpu/amdgpu_gart.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_gart.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_gart.c
+index c4c21dbbbdbf..614c112062e8 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_gart.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_gart.c
+@@ -200,11 +200,11 @@ int amdgpu_gart_table_ram_alloc(struct amdgpu_device *adev)
+ 	adev->gart.ptr = page_to_virt(p);
+ 	/* Make GART table accessible in VMID0 */
+ 	ret = amdgpu_ttm_alloc_gart(&adev->gart.bo->tbo);
++	amdgpu_bo_unreserve(bo);
+ 	if (ret)
+ 		amdgpu_gart_table_ram_free(adev);
+-	amdgpu_bo_unreserve(bo);
+ 
+-	return 0;
++	return ret;
+ 
+ error_resv:
+ 	amdgpu_bo_unreserve(bo);
+
+
+
+
