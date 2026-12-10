@@ -2,60 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A824606A31A
-	for <amd-gfx@archiver.kernel.org>; Thu, 10 Dec 2026 20:13:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 088E0606A31A
+	for <amd-gfx@archiver.kernel.org>; Thu, 10 Dec 2026 20:25:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BhRO/Kwx
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mmp8Ixdc
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E84CF10E8FA;
-	Thu, 10 Dec 2026 20:13:12 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9DFB010E143;
+	Thu, 10 Dec 2026 20:25:27 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B525E10E305;
- Thu, 10 Dec 2026 20:13:06 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2FCDE10E143
+ for <amd-gfx@lists.freedesktop.org>; Thu, 10 Dec 2026 20:25:22 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 6D56940918;
- Thu, 10 Dec 2026 20:13:06 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 254FE1F0092B;
- Thu, 10 Dec 2026 20:13:01 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id AEF5242342;
+ Thu, 10 Dec 2026 20:25:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FA321F0092B;
+ Thu, 10 Dec 2026 20:25:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796933586;
- bh=X4HBGU1z1F4c1gsWh/rDBXGwkn805OBS9XgGTPYH7QY=;
- h=Date:From:Subject:Cc:To:References:In-Reply-To;
- b=BhRO/KwxNI/DFLZw8c9no7IhC85HhLiChTV4ExtNGQPDv7Y0abFPAtwXBehtVi91B
- FpqPDyb4yX7Gk2rP7fte1CGa6hqklhnw4AkM+ZsPE39Tx2R8JarCr+nvLv60Z6A7je
- u87H4FZkgqNvu9dnDvRKk5EKYptLdNj/Ng3RZjaimiw9ifW/G/VCAZbWAQ2TDyniU8
- CUfugDOrZOXzO5BJz9ibJetD+RCuccHN8ImOJZdrYFSjuVLuSQZVzyeb6LyPE7Eajj
- gtaLGNvFe54pBeyrAxU2coC5PyWfTQjjDTI4Gzv73NFD3rQ1OYf/Xy9cozc8fpLEtX
- 6D9HLRWUyEHPg==
-X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
+ s=k20260515; t=1796934321;
+ bh=qcRdMGVOGclWaDYtlT7E3RLmbeKnaa74hNIl1gBYoh0=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=Mmp8IxdcCaeb2ZveLfFppTgOv+iEAaGP5v/eD/frIlg6GXtt5TDrFGiAWhILAJq5o
+ D0OVr/9RNjTsjZfeXfY1AEtX08gKWdLBe/EgNG2jNwbFBZ8dl4FROWX9OfJ3X1lpei
+ OpAXBN4bBeFCtRSej/hgF6syiRrKDqCfcDGJTgETi5K2tNbJlb6YlAOK2lmd0C6uzX
+ OXTsRI6T6/m/TnYHq9wZw+1DXoeEio7sP6ak2vplFuRnxLQPwcxS8S+kZMSl0b3CUG
+ 4sIUpiuN//dgrkBPf3h52pmJc44JR5gIcr9njNv9qg0Qz/HI8TE8lCLgmyeHxkttdL
+ rCuCPKeMWb/bg==
+Message-ID: <sashiko-outbox-262021@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] drm/amdkfd: gfx12.1 trap handler tensor op save PC
+ workaround
+To: "Siwei He" <siwei.he@amd.com>, amd-gfx@lists.freedesktop.org
+In-Reply-To: <20261210200236.1149105-1-siwei.he@amd.com>
+References: <20261210200236.1149105-1-siwei.he@amd.com>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 10 Dec 2026 21:13:00 +0100
-Message-Id: <DNHBSITVX8NU.1KZXSFNL3X0DL@kernel.org>
-From: "Danilo Krummrich" <dakr@kernel.org>
-Subject: Re: [PATCH v3 0/7] drm: add a generic dev_type sysfs attribute
-Cc: "Maarten Lankhorst" <maarten.lankhorst@linux.intel.com>, "Maxime Ripard"
- <mripard@kernel.org>, "Thomas Zimmermann" <tzimmermann@suse.de>, "David
- Airlie" <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Alex
- Deucher" <alexander.deucher@amd.com>, =?utf-8?q?Christian_K=C3=B6nig?=
- <christian.koenig@amd.com>, "Jani Nikula" <jani.nikula@linux.intel.com>,
- "Joonas Lahtinen" <joonas.lahtinen@linux.intel.com>, "Rodrigo Vivi"
- <rodrigo.vivi@intel.com>, "Tvrtko Ursulin" <tursulin@ursulin.net>, "Matthew
- Brost" <matthew.brost@intel.com>, =?utf-8?q?Thomas_Hellstr=C3=B6m?=
- <thomas.hellstrom@linux.intel.com>, "Lyude Paul" <lyude@redhat.com>, "Min
- Ma" <mamin506@gmail.com>, "Lizhi Hou" <lizhi.hou@amd.com>, "Oded Gabbay"
- <ogabbay@kernel.org>, <amd-gfx@lists.freedesktop.org>,
- <linux-kernel@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
- <intel-gfx@lists.freedesktop.org>, <intel-xe@lists.freedesktop.org>,
- <nouveau@lists.freedesktop.org>
-To: "Mario Limonciello" <mario.limonciello@amd.com>
-References: <20261210-amd-staging-drm-next-v3-0-455f9141ea0b@amd.com>
- <DNHBBXKBY6C3.3OQOKT6ETFN9O@kernel.org>
- <b5bf2eee-c4d4-4694-ae8b-3585e582eb1f@amd.com>
- <DNHBO7NG0AQW.YCMDRWO8BZXZ@kernel.org>
- <b51007a4-2003-4fc3-99b2-f17f4a051433@amd.com>
-In-Reply-To: <b51007a4-2003-4fc3-99b2-f17f4a051433@amd.com>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Date: Thu, 10 Dec 2026 20:25:21 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -65,64 +48,77 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu Dec 10, 2026 at 9:09 PM CET, Mario Limonciello wrote:
->
->
-> On 12/10/26 14:07, Danilo Krummrich wrote:
->> On Thu Dec 10, 2026 at 9:00 PM CET, Mario Limonciello wrote:
->>>
->>>
->>> On 12/10/26 13:51, Danilo Krummrich wrote:
->>>> On Thu Dec 10, 2026 at 8:35 PM CET, Mario Limonciello wrote:
->>>>> Userspace has no generic way to tell whether a DRM device is a
->>>>> discrete or an integrated one.  This series adds a dev_type file on
->>>>> the card, render and accel nodes that reads "integrated" or "discrete=
-",
->>>>> and has amdgpu, i915, xe, radeon, nouveau and amdxdna report it.
->>>>
->>>> The series leaves the Rust DRM core code and drivers behind, do you mi=
-nd adding
->>>> it? It should be an argument of drm::Registration::new().
->>>>
->>>> Thanks,
->>>> Danilo
->>>
->>> I don't mind putting in the DRM core rust changes, but I'm going to nee=
-d
->>> some help.
->>=20
->> Of course, thanks!
->>=20
->>> I checked with an LLM and it thinks
->>> * all 'nova' supported GPUs are discrete
->>> * all 'tyr' GPUs integrated
->>>
->>> Is that true?  If so I'll add those in the next spin.  If it's not true=
-,
->>> how do you tell?
->>=20
->> Yes, for now this is both correct; we can also just land this series as-=
-is and
->> do it subsequently, i.e. no need to defer this series.
->>=20
->> Thanks,
->> Danilo
->
-> Well it's no big deal to send out a v4 with 3 more patches.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] drm/amdkfd: fixup_tdm_save_pc() skips page-straddling tensor
+  ops
+--
 
-Sure, up to you. :) But you may not want to keep carrying them in case you =
-have
-to respin for the Rust changes.
+commit ee8d15a4481eaa07c8f217dcb3145d8646e9c2d4
+Author: Siwei He <siwei.he@amd.com>
 
-> As long as those are accurate right now, I'll wait a little for more=20
-> feedback on other patches and send something out tomorrow or Monday.
+drm/amdkfd: gfx12.1 trap handler tensor op save PC workaround
 
-Sounds good, thanks!
+This commit adds a context-save workaround to the gfx12.1 CWSR trap
+handler that rewinds the saved PC by 4 or 8 bytes when a tensor load or
+store instruction is dropped during preemption.
+
+> diff --git a/drivers/gpu/drm/amd/amdkfd/cwsr_trap_handler_gfx12.asm b/dri=
+vers/gpu/drm/amd/amdkfd/cwsr_trap_handler_gfx12.asm
+> index 89844d08f3ce2..1789deda46f9a 100644
+> --- a/drivers/gpu/drm/amd/amdkfd/cwsr_trap_handler_gfx12.asm
+> +++ b/drivers/gpu/drm/amd/amdkfd/cwsr_trap_handler_gfx12.asm
+
+[ ... ]
+
+> @@ -1518,6 +1523,60 @@ L_BARRIER_RESTORE_LOOP:
+>  L_BARRIER_RESTORE_DONE:
+>  end
+> =20
+> +#if HAVE_TDM_SAVE_PC_FIXUP
+> +function fixup_tdm_save_pc
+
+[ ... ]
+
+> +	s_and_b32	ttmp13, ttmp0, 0xfff					// PC-4 may be on an unmapped page
+> +	s_cbranch_scc0	L_TDM_SAVE_PC_DONE
+
+[ ... ]
+
+> +L_TDM_SAVE_PC_8:
+> +	// DW1 at PC-4, DW2 at PC, V_NOP at PC+4 and the op itself at PC-8.
+> +	s_and_b32	ttmp14, ttmp14, 0xff83feff
+> +	s_cmp_eq_u32	ttmp14, 0x7c000000
+> +	s_cbranch_scc0	L_TDM_SAVE_PC_DONE
+> +	s_and_b32	ttmp15, ttmp15, 0x80808080				// DW2: D# groups 0-3, SGPRs or=
+ NULL
+> +	s_cbranch_scc1	L_TDM_SAVE_PC_DONE
+> +	s_and_b32	ttmp13, ttmp0, 0xff8					// PC-8 may be on an unmapped page
+> +	s_cbranch_scc0	L_TDM_SAVE_PC_DONE
+
+[Severity: Medium]
+Can these page-offset guards skip rewinding the PC when a 12-byte tensor
+op straddles a 4 KiB page boundary?
+
+In a multi-page kernel, a tensor_load_to_lds or tensor_store_from_lds
+starting at offset 0xffc leaves the saved PC at 0x000 on the next page
+(or 0x004 when v_nop co-issues), and an op at 0xff8 with a co-issued
+v_nop also lands at 0x000.
+
+Even though the preceding page is mapped (the wave just fetched the op
+from it), the 0xfff and 0xff8 checks bail out to L_TDM_SAVE_PC_DONE.  On
+restore the dropped tensor op is never re-issued and the wave resumes
+mid-instruction, leaving stale LDS data or missing tile stores.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210200236.1149=
+105-1-siwei.he@amd.com?part=3D1
