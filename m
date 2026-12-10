@@ -2,72 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E3A5606A31A
-	for <amd-gfx@archiver.kernel.org>; Thu, 10 Dec 2026 10:57:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7740C606A31A
+	for <amd-gfx@archiver.kernel.org>; Thu, 10 Dec 2026 10:57:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nVaMMYeC
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X/92h3Xo
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 78E7A1129F3;
-	Thu, 10 Dec 2026 10:57:50 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3CF8510E4A8;
+	by gabe.freedesktop.org (Postfix) with ESMTP id F1693112A02;
+	Thu, 10 Dec 2026 10:57:52 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id AABB6112952;
  Thu, 10 Dec 2026 10:57:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796900261; x=1828436261;
- h=from:to:cc:subject:in-reply-to:references:date:
- message-id:mime-version;
- bh=4LgWEOMkkpAQRpk2rte3GAfIJ0D453EPOWhSgfw6PsY=;
- b=nVaMMYeCNfqrnkKF5e/lDcvBShXF55OVXPJpSBhli+sS0EoX0sARXNk7
- fbeJ2U5yVfiIIAUS4C1kbAZzAE5iK4f7J5tyrF9iqU3eYNnMkQ0KVp8SW
- pNvm+NFq8PBptCGAR1pRuhnIIui7ilQSXffOEZSfPbYmoFnKAV4pDJ2iP
- AUIC/olaWelNCWA+92nR9HCppEPgwXuWt7Il+3E/XHM9PYqND5/HTIKm8
- se3Eew8CoT91zWYTnyzMT8xznGnCp5pFlaWgUAiAYMOpFpqzy6XMHFFj7
- jDyozYvy1+BzS1zXHZuRaDjo2RAKqn/NvLWeQ3XFnK/YOFe9Gt8Pqp0TA g==;
-X-CSE-ConnectionGUID: P4o8Dr+2TsKeLQ+RyLD9IA==
-X-CSE-MsgGUID: h96euQc4SlO9CVy/G9jgWw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5919045"
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="5919045"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
- by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 10 Dec 2026 02:57:39 -0800
-X-CSE-ConnectionGUID: Tml5O/p8RNKNfOt1DcAQWw==
-X-CSE-MsgGUID: ir5P6h2xQMGFsahwKQEuzA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="15667928"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost)
- ([10.245.244.32])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 10 Dec 2026 02:57:34 -0800
-From: Jani Nikula <jani.nikula@linux.intel.com>
-To: Matthew Brost <matthew.brost@intel.com>, Mario Limonciello
- <mario.limonciello@amd.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
- <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David
- Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Alex Deucher
- <alexander.deucher@amd.com>, Christian =?utf-8?Q?K=C3=B6nig?=
- <christian.koenig@amd.com>,
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>, Rodrigo Vivi
- <rodrigo.vivi@intel.com>, Tvrtko Ursulin <tursulin@ursulin.net>, Thomas
- =?utf-8?Q?Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, Lyude Paul
- <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>,
- amd-gfx@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- dri-devel@lists.freedesktop.org, intel-gfx@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org, nouveau@lists.freedesktop.org
-Subject: Re: [PATCH v2 4/6] drm/xe: report the GPU type
-In-Reply-To: <axnGvuHHEADEz+wH@gsse-cloud1.jf.intel.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
- 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
-References: <20261209-amd-staging-drm-next-v2-0-8d301401c16b@amd.com>
- <20261209-amd-staging-drm-next-v2-4-8d301401c16b@amd.com>
- <axnGvuHHEADEz+wH@gsse-cloud1.jf.intel.com>
-Date: Thu, 10 Dec 2026 12:57:30 +0200
-Message-ID: <6cf54a48505f052ea6d27e8a9ec5af70115b76bf@intel.com>
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 5B7604018E;
+ Thu, 10 Dec 2026 10:57:41 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2474F1F00936;
+ Thu, 10 Dec 2026 10:57:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796900261;
+ bh=lOSZcxM1NVADKiIRlaXy7MaSXdoLFfSOcUO1K3Ekzws=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=X/92h3Xo8WAW/Nv0bmR/zB8M27h1Sv3tb/sDWghaGlM/UAISnISEMnNII85GXLloK
+ BJw1NQljzQS3UrURkUOJKdjURqjoxbmxulQ+p9R0e8j/GUATX33Hd9UcvU9wvHAmKO
+ QvHA0l28E++yJHH40IM+C5u8IaMaK2fGahssnYV0WQnVH/D8yFoVzJkQtWB39zHksy
+ 3eua8cfzVV9aNeRYuOsLJBCQNQhvursOROZY3R8pGwlfMXVQnyBVtcant+6tDbZ+aJ
+ 1nGolRvCtky9jZaWjXxir0dCiLFTUrvBwE+t8xm5+4o+QZmjqgVtTXyy82Fa9ENVJj
+ WOe670g3DIbag==
+Message-ID: <sashiko-outbox-260861@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 3/3] drm/amd/pm: stop disabling overdrive on Carrizo
+ and Stoney
+To: "Joshua Horne" <hornejd@etsu.edu>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
+In-Reply-To: <20261210-smu8-overdrive-v4-3-24f71f1ad13a@etsu.edu>
+References: <20261210-smu8-overdrive-v4-0-24f71f1ad13a@etsu.edu>
+ <20261210-smu8-overdrive-v4-3-24f71f1ad13a@etsu.edu>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain
+Date: Thu, 10 Dec 2026 10:57:40 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -77,56 +50,79 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 09 Dec 2026, Matthew Brost <matthew.brost@intel.com> wrote:
-> On Wed, Dec 09, 2026 at 02:45:19PM -0600, Mario Limonciello wrote:
->> Set drm_device->gpu_type so that the generic gpu_type sysfs attribute
->> reports whether the device is discrete or integrated.  The type comes
->> from IS_DGFX().
->> 
->> Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
->> ---
->>  drivers/gpu/drm/xe/xe_device.c | 2 ++
->>  1 file changed, 2 insertions(+)
->> 
->> diff --git a/drivers/gpu/drm/xe/xe_device.c b/drivers/gpu/drm/xe/xe_device.c
->> index 7e6027f49a4ca..5235eaee5dc91 100644
->> --- a/drivers/gpu/drm/xe/xe_device.c
->> +++ b/drivers/gpu/drm/xe/xe_device.c
->> @@ -1049,6 +1049,8 @@ int xe_device_probe(struct xe_device *xe)
->>  	if (err)
->>  		return err;
->>  
->> +	xe->drm.gpu_type = IS_DGFX(xe) ? DRM_GPU_DISCRETE : DRM_GPU_INTEGRATED;
->
-> No opinion on if DRM_GPU_* is needed but should DRM provide an inline
-> helper to set the gpu_type field?
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] drm/amd/pm: smu8_get_sclk_level() returns invalid SMU index
+  after OD edits
+- [Low] drm/amd/pm: smu8 OD_RANGE upper bound conflicts with commit
+  check on fused parts
+--
 
-Yeah, it would be helpful for future refactoring, should something
-arise.
+commit c9817b3454d50d64b2e73b45300996438ce7a664
+Author: Joshua Horne <hornejd@etsu.edu>
 
-BR,
-Jani.
+drm/amd/pm: stop disabling overdrive on Carrizo and Stoney
 
->
-> Either way, if this series lands:
-> Reviewed-by: Matthew Brost <matthew.brost@intel.com>
->
->> +
->>  	err = drm_dev_register(&xe->drm, 0);
->>  	if (err)
->>  		return err;
->> 
->> -- 
->> 2.43.0
->> 
+This commit re-enables overdrive on Carrizo and Stoney APUs so that
+PP_OVERDRIVE_MASK in amdgpu.ppfeaturemask controls it, and documents the
+pp_od_clk_voltage format for those APUs.
 
--- 
-Jani Nikula, Intel
+> diff --git a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/hwmgr.c b/drivers/gpu=
+/drm/amd/pm/powerplay/hwmgr/hwmgr.c
+> index 4d553be56396f..1567b8fa2a6b7 100644
+> --- a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/hwmgr.c
+> +++ b/drivers/gpu/drm/amd/pm/powerplay/hwmgr/hwmgr.c
+> @@ -120,7 +120,6 @@ int hwmgr_early_init(struct pp_hwmgr *hwmgr)
+>  		break;
+>  	case AMDGPU_FAMILY_CZ:
+>  		adev->pm.pp_feature &=3D ~PP_GFXOFF_MASK;
+> -		hwmgr->od_enabled =3D false;
+>  		hwmgr->smumgr_funcs =3D &smu8_smu_funcs;
+>  		hwmgr->feature_mask &=3D ~PP_GFXOFF_MASK;
+>  		smu8_init_function_pointers(hwmgr);
+
+[Severity: Medium]
+Can enabling overdrive here send out-of-range SCLK level indices to the
+SMU?
+
+smu8_get_sclk_level() does not clamp its returned index to the enabled
+levels.  If all SCLK levels are underclocked below min_core_set_clock,
+smu8_od_upload_sclk_table() clears hard_min_clk so
+smu8_update_sclk_limit() sends table->count via PPSMC_MSG_SetSclkHardMin.
+
+Likewise, on resume smu8_program_bootup_state() looks up
+bootup_engine_clock against the edited table and can send 0xffffffff via
+PPSMC_MSG_SetSclkSoftMax if level 0 was raised above it.  Invalid level
+indices can cause SMU message failures or broken DPM clock enforcement.
+
+Commit "drm/amd/pm: allow editing the smu8 overdrive sclk table" notes a
+prerequisite fix ("drm/amd/pm: keep smu8 sclk level lookups within the
+table") for this, but that change is not present in the tree.
+
+[Severity: Low]
+Will smu8_od_commit_sclk_table() reject valid OD_RANGE edits on fused
+parts where smu8_get_max_sclk_level() is smaller than vddc_table->count?
+
+smu8_init_od_settings() exposes only od->num_of_pl levels, while leaving
+a non-zero VBIOS overdriveLimit.engineClock uncapped against the hidden
+entry at table->entries[od->num_of_pl].clk.
+
+Because smu8_od_commit_sclk_table() checks monotonicity across all
+table->count entries, committing a top-level clock at or above that
+hidden entry fails with -EINVAL.  If disabled trailing VBIOS slots are
+zero or non-increasing, every commit including reset fails with -EINVAL.
+
+Checking monotonicity only up to od->num_of_pl would avoid this.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-smu8-overd=
+rive-v4-0-24f71f1ad13a@etsu.edu?part=3D3
