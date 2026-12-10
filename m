@@ -2,124 +2,93 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A28B606A329
-	for <amd-gfx@archiver.kernel.org>; Thu, 10 Dec 2026 14:39:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E4DE606A31A
+	for <amd-gfx@archiver.kernel.org>; Thu, 10 Dec 2026 14:44:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=as47DdIX
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QcyCK9BH
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1E18B112B6D;
-	Thu, 10 Dec 2026 14:39:38 +0000 (UTC)
-Received: from PH0PR06CU001.outbound.protection.outlook.com
- (mail-westus3azon11011053.outbound.protection.outlook.com [40.107.208.53])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5BA0D112B67
- for <amd-gfx@lists.freedesktop.org>; Thu, 10 Dec 2026 14:39:31 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=aUWCOjMoSWvkbW0EPN05d6ErOjxHQnVKEGWSOua9XfQ7WxSvIfieqC8NH4+K29q6ClHqBO3gjJt5athosX0F1cL94UIAW+Be8jX4DIm76pjV55/Dwn875vOKdBSlwoGGrsYluImsMqLwaAJGl5ilwAjSyE4hBhbPzna/P2Qoiz4ijfyxfMTjToflvidGgifVPSARLjf8geQEkJCSULE18EpeejH8Vj4xYEI1/o3sJZsN91w6lKOCl41rAErZA/Bn0tjOtDrMQTiDu8iCsf2uCnzR4ZCiF/VlR8EdfG6nQIa9fub2n9kZ3qk5OIh8nLgPdvnqckWJSTmP4qM4t3y/Tw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=mb3BwwmAcH10xuJeGEIj5QKfxC+d32Npqb7eomX5J1c=;
- b=feHbGI6pZTdagPGrBT0JCVV9v08XpGPnIfNIcDRNgQi45SZq6dIHgSDoZ1wRkKtuNI+cROheGmUq+Qclxnz8Lik+Bsrmt2t1BsqwzqCQXglKG44TyWYeCwmK+0RladXEMvBdo7v2ZooU0VrSUn9IJYxkWBkigX5HRggdw7yeLp0EvfpieLRsd9LE03w/50B0izaYRrJCLv80VTNSzIqSnZgS3G2Hs/FnuRqq0H5UWWmOD/JCgtw7as+ieC07x+o4AHs1oXBq0S8rak+E2DB3Im81PGKXfC4k5/pjU19XWmkGHbZlFsmx8ij8geXpjIGyYmEjsMz8DnSNAYz4lzzS7w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=mb3BwwmAcH10xuJeGEIj5QKfxC+d32Npqb7eomX5J1c=;
- b=as47DdIXlfXyIsLozxcw6Ag+V70VBI/ohrRcYsaHDmbgaLfP8IhclJduiO1IlLYEs9ER+nRYt9COvJNyF4k6ijBZMaR7ErTS1331dO7uLXrABWao21YWoIeWHsJVGU0frBmHrn3+TbZ3yaWEVFaKbdkGJNFfS80bVvdsLHYlfhA=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from PH7PR12MB5805.namprd12.prod.outlook.com (2603:10b6:510:1d1::13)
- by CY8PR12MB7684.namprd12.prod.outlook.com (2603:10b6:930:87::16)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 10 Dec
- 2026 14:39:25 +0000
-Received: from PH7PR12MB5805.namprd12.prod.outlook.com
- ([fe80::35dc:5b7a:52da:c8f1]) by PH7PR12MB5805.namprd12.prod.outlook.com
- ([fe80::35dc:5b7a:52da:c8f1%6]) with mapi id 15.21.0688.013; Thu, 10 Dec 2026
- 14:39:24 +0000
-Message-ID: <2f965a0c-22a8-4520-90be-f83522bd2b90@amd.com>
-Date: Thu, 10 Dec 2026 09:39:11 -0500
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 9/9] drm/amdgpu: expose NVE firmware version and
- hardware info
-To: Ruijing Dong <ruijing.dong@amd.com>, amd-gfx@lists.freedesktop.org
-Cc: Christian.Koenig@amd.com, alexander.deucher@amd.com, leo.liu@amd.com,
- Boyuan.Zhang@amd.com, David.Wu3@amd.com, yinjie.yao@amd.com
-References: <20261210042743.1253273-1-ruijing.dong@amd.com>
- <20261210042743.1253273-10-ruijing.dong@amd.com>
-Content-Language: en-US
-From: Benjamin Cheng <benjamin.cheng@amd.com>
-In-Reply-To: <20261210042743.1253273-10-ruijing.dong@amd.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: YQBPR0101CA0288.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:c01:6d::8) To PH7PR12MB5805.namprd12.prod.outlook.com
- (2603:10b6:510:1d1::13)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1D7A6112B7E;
+	Thu, 10 Dec 2026 14:44:39 +0000 (UTC)
+Received: from mail-oo1-f47.google.com (mail-oo1-f47.google.com
+ [209.85.161.47])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A39E8112B7E
+ for <amd-gfx@lists.freedesktop.org>; Thu, 10 Dec 2026 14:44:33 +0000 (UTC)
+Received: by mail-oo1-f47.google.com with SMTP id
+ 006d021491bc7-6ddea4b8ec9so40244eaf.0
+ for <amd-gfx@lists.freedesktop.org>; Thu, 10 Dec 2026 06:44:33 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796913873; cv=none;
+ d=google.com; s=arc-20260327;
+ b=IqLeOhPvd71a87h20VTj1ZU9qDIrywPuW6OZzmHPQj+vGCZtyFnCzBZcJUBjQ6vfkE
+ 95IonS8kRnJSdObw9Z2Hb7+XTbnK0+uikbzV6jdVa/eZtd+1JjXbOhmA2oqa691yT+Zh
+ o8wj+m6Y+ZpCjyCqk+o54LqRcsj8OAGaaw+oXMsR1uPPBTg+J5NGVdcJo1PKgTcuNaPB
+ 3onvRb4hy2WLP6L3GqpramWITpOaYsdy8FFlBhNzX5misLMx+2m501qvlYEoItrGA84o
+ dsug37f3LEb1/6XOwNV5ilBBCTOY9eY+lp9dz4SgSvltN6X31bIs7P0+TUreQFTV8iKX
+ tT4A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=o6+A8KOhf7DW5F/bX0OmxAkXd/zmph/CVwENIsSqTHY=;
+ fh=1a1ELqvRXYJA8XRXq7cZkp5LHRtnL5583g3bTtXEY+I=;
+ b=JtL2/KknR888i77BRJ0+zm5u4p/RRVCPHL6y3FEJGbt0b32SgKMY5jzDEdk2xdSj7z
+ jeCdLVzRv7gsZ1XiRPnQa2sR9TEN07cW5IiVlkp5ruNYXbRd/Bor4tn6qfTwURyUV2yj
+ /+1o2lzFlJZz3wvqr7zPg8B+taxGdCBizV9zTHxDJu+TTiy6OtON5YYVVSzjtEj4ZwLF
+ nG5F/7bZ4x6FMJwSKx+jh2b4MrwNnP5GJR5vxW3OlSznGQNDUOK116S6vac+FAMVaLLp
+ LAZYeSxzlQCq/+8PhC19KzOF9Zy32n0zDQ9IokJxDsfP6bNCnTg3DHvlejA5brDyKqTV
+ M11Q==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796913873; x=1797518673; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=o6+A8KOhf7DW5F/bX0OmxAkXd/zmph/CVwENIsSqTHY=;
+ b=QcyCK9BHev9GvR8FQGj2XkiwpEGCzgBxCxskDPPrRg849jjZ/OyB2vZGdzV5c6qzhx
+ zWN75Q8qDXNs9Wc/HsmVi34FeFFjx9r8X0Ndeqbc4jSiqae2ob+qiBaLQxxvJiHwfKPO
+ Zxl5QhMmUvWRTWxXOkSSuY7j+Mo+3B11efuHnJdxR7Jc6fTB07Crl5Ga/NKVbhoPbi7N
+ 3y7I7kmBQxZ7xiBI4dB+RUR6y7jwpKZB5Je90ni7qED0D0kddwULlLGA1U5TrJJ4fCvs
+ lxAMGus3mmYpjeVTx6UlpxLkv5GT0o14t5QKokDWtysCfjHojpnaI2J67a043g/uVCtK
+ SKTw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796913873; x=1797518673;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=o6+A8KOhf7DW5F/bX0OmxAkXd/zmph/CVwENIsSqTHY=;
+ b=qY4G1jKAcLmMjN+d0RaIImyBRHPiohu6En4YXJTZHamTfXH89WfVEf9YbnVi62FKE1
+ rBzOEKPTL2IFvChNI+5dW4b7j0OTpK2lIpBhuu91L4We3ZKdQFxhPeUxjEANuGw+1iDR
+ jC5Zk8hFntCImveyiDXiw2t/CY1COiyKb5T9hTVPDcZrZ/BpJWPaMFgs18U8p+Dbxl0b
+ LmyuTIcVfEKVgGu0Sva9QBoMrF6Y1s4XZstDE9CqwZy8lA5OJCSlYrkVSrkJ3BQWdFMG
+ yN+rIyuFON1dQAccWPVBfZhpYpyOJq/Vp6TcmkD7IZ5zfach8JgDy8AnhydQcGX4U3Fp
+ 0DNA==
+X-Gm-Message-State: APuU4Z8TAM1ok+cp+P2usZQCsTy1+beg9DPfiR6C9JREev2AEaVyzik4
+ F0Ex0BxXMkvGMfvkTGzGC6MIGSJ8LOuMvetU9+5QiEWSbisuO0zpI15pRyPiRv2EEx0mG9rYC7+
+ JZInYFFAxL1y2Hn6T+0ZBzJg3IFo9Z+w=
+X-Gm-Gg: AZFdTZcpCh2VqlkqG1gar5UsawWGK8gPtAiPhVnGR57UmwuF9XqjZHsLhtmxgcs+hmi
+ CAwlHbNCIOoEGzX+aiqViv5TOGEflm7oW95wj0ltSZck7GD8SqrUt6YNMMgvjxd0nOWOK3tt3UC
+ XpdB0GiHcfiWRIl5xKZ+OyQwmSFKmQ9qoE9D/gerWVAyDhHHzxAN380dfitTNintPx7cFWmoNw8
+ TE1yo8IB9iSOkIWO+gKp3awD6/S0GkkhjJ2k/hvN/UYm2GBQKezGY8KVpCZEHaNaIU65np8olx+
+ iIF4clfEWYnOrPCQ4p35IhRgL/ZBWPtDeEdAoVH8tDDmUiwZQAZULCQA+qBfYDsNP7QGYY/blZr
+ +2cvZm/X55hrJSNiD6xmNZ/pKpm1aL1MnxO2A4sVmNSd3WrvAyDUxB5IIduL997Zkb9vujXoGpw
+ 8tNV//CURrryz1FKwFir8DUlSsFeVtSk5Pi95SIqtQzt/FVmMgum/9rp0D4TY=
+X-Received: by 2002:a05:6820:c0c3:20b0:6d4:d6ba:c744 with SMTP id
+ 006d021491bc7-71c30a1e05bmr4160830eaf.0.1796913872679; Thu, 10 Dec 2026
+ 06:44:32 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH7PR12MB5805:EE_|CY8PR12MB7684:EE_
-X-MS-Office365-Filtering-Correlation-Id: e3056856-acb9-4e8a-f081-08df56cb62b4
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|1800799024|23010399003|366016|376014|18002099003|22082099003|261021121427099003|10067099003|56012099006|261026140227099003|261102123227099003|261022115727099003|261028144727099003|261026121527099003|261022105027099003|261009223027099003|4143699003|11063799006|6133799003;
-X-Microsoft-Antispam-Message-Info: FZSOmXfft/p28cB28rpwp3e9NvP+Um2C5CjxKdVZ8F2qkrXSQPGY6n9YHu+vuAarjMzTUR9xsOBS2nqIiCP15qhohiIiZJm6frTno2PjHUGszoAeGquRJsRrEYPeEZBLEXSAQAxcjryozSRysNlLcWSVL976MGZLW0jYsdfVX2X2bChSayIU/3AMUwLcoUBDGW8AZQomPZ4O0jMJSXUM0GNiKhIZkn+AIdGc15QZtpinRJntCWxLGbPHIYInN0B2MuOiapDLJvViJS7QcGOSPBLjtmMuMhlFXvvCGg4IkJvwKT8WbXMAP9KX/wNGYZ8UGvLSxTcVKjQmn/rEBCqyZ1EHvh1y6fJBofvHJJGWL2WigM/fHUnuETk+P0WawLc6Xc9TgxQUx2+/ncYx5Pt+NxF38YeVuOyP5kEok0qEVfqwRik8yD9aVOwa7zVaF/CWaJmdKFOwAsw0W0g9OFgLMg4XJdvK3vL35TTmSQY9GJzbbaBYzWR1ygOAXNudTgh/eMjSQV+XINlyYV+9V7N+BoozHoLwt5xiD8etzPJYFuzRoaRO/FN1h0ZTlqL2LzW8l3Nk644V8+p5jn01MNnvmqIVIDriySwMSMULeZBhk+X3fmpMEPxMdBKah2mLAZ8pk4/pmrM0lNQCZUUvujKo6VW7QuyHxfLSiDciTarnv54=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:PH7PR12MB5805.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(18002099003)(22082099003)(261021121427099003)(10067099003)(56012099006)(261026140227099003)(261102123227099003)(261022115727099003)(261028144727099003)(261026121527099003)(261022105027099003)(261009223027099003)(4143699003)(11063799006)(6133799003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?RmdDcEptRk1JNzgrS0N3MWlkRGppckYveGQwSCtFQ1Z3NHJNWHo2Y2hhYStV?=
- =?utf-8?B?cDJEeC9jclNacmk2a3F1U0dCbVUzbjdIVi8wWGd6aXI5U2VYM3VZTnlrMERp?=
- =?utf-8?B?MWdxZTFjd1J4ZE1ZNEFTemtyTi90dDhSRUlpZkt3ZWE1VWZrdFlwa1NnZDU3?=
- =?utf-8?B?SjdMN2dPWUZnSFBiTHRlMkRHdU8wUG9FUm1iTE5XR1k0YVIyK0JNalUyMjJW?=
- =?utf-8?B?aWUrNHNFNS96ZjdnMWNnSWhFTzNpL0VrbDI0dlN4VjNqS2dNNnN4dHdqekZC?=
- =?utf-8?B?bmsybFJOZU52RzMzczQ5Rk1vN21jdUJuaUZVVy9WYml6M1ZucU1SYWMzNEI2?=
- =?utf-8?B?S01UUnNmYWJDODBjVVI3VXRhaGFWK3Q0aGR3VVlYUWJWUTJrRVgzSGRWQjdZ?=
- =?utf-8?B?ZEdGR3hwVE1QUFBiQ3hKckV1ZUc0Kzd4WmhyT2NnQUx1SG05Sm1SMW9nWVhp?=
- =?utf-8?B?VlBaTFEycjVIeVEyOU9YbjlKajJVREMxT2U0S1kvSFlCbkh2bjlmN0Nrdnk3?=
- =?utf-8?B?eStYcHR6K1hqZFU3VzdlUjlhamxnby95d2FBbmgwbkJXa3NTSWxhN0xyTVRV?=
- =?utf-8?B?WkVsclpNR1crQmh3bW9weGx3TmdXczh3clJPeE9tbklPUXVQdVMvQUZIN2N3?=
- =?utf-8?B?MFJrcTBjelBBUC8vN1M0Q3pJU0ZobnFQRTJMSklLbDdEZ2dTbVA1TUtkL01n?=
- =?utf-8?B?UkVrNjVpbEN4TjRiT0VRODVnTVdMSUJEczJlcmVHNWZvcksvR3V1eWpzMUFi?=
- =?utf-8?B?dkR6NUxScWdlNlNyY0gvcG16MlFzTTlCdWcvMEpBbFUwQjExL2xMQ1dpakI4?=
- =?utf-8?B?eTRYc3YrS0xHWW1kK1hUZjF0Qmd6RXF6WHpXYlNYNkM3SHVOZTIrRVg2eVZT?=
- =?utf-8?B?clFkR1FWN2hXRExveXJDaEIwazNFT0dPcFBTb1I3eDN5SkU1ekdEbUFzTTdG?=
- =?utf-8?B?S2FqN1lLdmZzV1h1aWk1cVpITG5TbzYyZjgzOVhtQTRrZDg3U0FCcTRZRzcv?=
- =?utf-8?B?VDZHb1VRRWt1TzQ4SzdjeHZZait3VnZwMU5PZ2NFa2ExYVdwV2hsWWdyOGZN?=
- =?utf-8?B?WkF6TGlndUFRZDJEYTNuRlJJaUxzNFRST2RzMFNsQWt4S2JYL0JMRldnOVU5?=
- =?utf-8?B?K0ZnRExFclRRaE13TFJCZWV4N1ptSTdPVkQ4bjBkdm13anpETm1TaHF4U1JJ?=
- =?utf-8?B?TUpFMWVVc2h6SkFidGJrK3NWNGZqdWNYV3h6L2ZKYjZRd2ExNWpEUjdLVFkv?=
- =?utf-8?B?OFVLZHBnc3l1cTJwUFlDUmdNYnZFRE9sVTcvVzFpN09ScERmZEZKRnBNRm0v?=
- =?utf-8?B?Wml5MFZjM2VYZEFPNWowMk5DNURUMjFDamFON0pQMWl1Y0FCYmZ2ck1iQ0Va?=
- =?utf-8?B?R1h4NlFWVTUwQUQ3elh6NEFsTGEwamRyNkRCZVZ6eVQvSUhqYWk0d2ZkbldS?=
- =?utf-8?B?V3UyRXZ1aFNEVTBpS3g3Rm1LQlJNVlAxTFdubmNNRVVQL3NDYVpNbG1HcVBs?=
- =?utf-8?B?WW14ZmJPRUpZaFBUZmcwYXJzQWk0bS8rcmFhSjNGUjd1OVMxczh4N2h6TkxQ?=
- =?utf-8?B?cHV5NEpXbkkwRGZBMkpyc2RIZU9TMFRYc2hKWURZUG9nR1ZPTit0YjN6bkpY?=
- =?utf-8?B?UXhSSkJHd2NyNm1YTnA5cmFSNnYyVkk2amtkRFJUV3hQM1BVRHROUkVOUmx4?=
- =?utf-8?B?MlJ3UXFnWmdRNDl5aE41TTJQcWNrMUJUM0tCenZkNWFRaTM2aHNpZ0xJdDZR?=
- =?utf-8?B?cjFpREdLbjJzOUpya29jQU5oeXpxMXB3cTdEbGZ2bklaaHBET1cwTE9NUFJJ?=
- =?utf-8?B?OUhKeWFPZnBOaWVLVjVVZTRhc3hxV0NNNXd3Q0RmWlRYUUhyU2dmeTJGSW9i?=
- =?utf-8?B?K1ZTS05NbldacnVzTThKZDN6THRoZDkwUExZZElsTmNKVHRwdmUraVJlYU53?=
- =?utf-8?B?aDBUdnpTZlVEMkduRk9tRElLRC92SzBESGJjd05JVmpSVUdDOUhPblRqeTNl?=
- =?utf-8?B?LzNTdk9DUlJDNm51eWF6MWRSdWYrencxNHViSzdkK3NrUEk4SmFwaG9sY1hM?=
- =?utf-8?B?a2h5eWxzWWNudUxwdDFDWnVqVWFwTkdjaS9SMkZuallJbkZzWkcrSE45V0pH?=
- =?utf-8?B?NXAwMWVnNWkwVTYzTXB2RGpoNEhqWG1NWFFNLzNOMGRMQnBHNzY0TkE2NlhD?=
- =?utf-8?B?Y21WMStoRkNTWXJBdTh0ajBxWVZDMWYzNUNPSSsrNUc1YlNvenVOTGNJTVZw?=
- =?utf-8?B?ZGFVdHhQMHRidUthbkd0MmpNM013S2wzcFppUmg5TWlqbThnYUNpRTVYS3pw?=
- =?utf-8?B?VUJkWm9iOVgxTFJVWjBMdGtmRXEyQVJDRHJwZktITVZkLzVtbnNTdz09?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: e3056856-acb9-4e8a-f081-08df56cb62b4
-X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5805.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 14:39:24.6479 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: CqcVlWrMroCgyHKMcyJcrlhoIalxshFb6gJL0FlzWu/5gTMdyRUTQMg/8fhExjxIjq/F+I1r9UkBdLI4zbDPbg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR12MB7684
+References: <20261210124559.3554698-1-kenneth.feng@amd.com>
+In-Reply-To: <20261210124559.3554698-1-kenneth.feng@amd.com>
+From: Alex Deucher <alexdeucher@gmail.com>
+Date: Thu, 10 Dec 2026 09:44:21 -0500
+X-Gm-Features: Aa3M54o0bojfu9kjSL_WSuEWN744RP6039cgRq_-jMMWeDpZF-dgdHYKe_REyIw
+Message-ID: <CADnq5_OY+ey=hJLuBsnrhVCgCKiXZVB7Wtd796qvkv1DDH58YA@mail.gmail.com>
+Subject: Re: [PATCH] drm/amd/pm: send EnableAudioStutterWA on smu
+ 13.0.0/13.0.7/14.0.2/14.0.3
+To: Kenneth Feng <kenneth.feng@amd.com>
+Cc: amd-gfx@lists.freedesktop.org, Kevin.Wang@amd.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -130,238 +99,228 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-
-On 2026-12-09 23:27, Ruijing Dong wrote:
-> Report NVE through the INFO ioctl: map the NVE hardware ip types to
-> the NVE IP block, count NVE rings and instances, expose the NVE IP
-> discovery version, and add the AMDGPU_INFO_FW_NVE subquery for the
-> firmware bundle and per-subsystem versions. Also report the NVE decode
-> and encode codec limits through the video caps query.
+On Thu, Dec 10, 2026 at 7:46=E2=80=AFAM Kenneth Feng <kenneth.feng@amd.com>=
+ wrote:
 >
-> Signed-off-by: David (Ming Qiang) Wu <David.Wu3@amd.com>
-> Signed-off-by: Ruijing Dong <ruijing.dong@amd.com>
+> audio fifo underrun workaround
+>
+> Closes: https://gitlab.freedesktop.org/drm/amd/-/work_items/5949
+> Signed-off-by: Kenneth Feng <kenneth.feng@amd.com>
+
+Acked-by: Alex Deucher <alexander.deucher@amd.com>
+
 > ---
-> v2:
-> - document the AMDGPU_INFO_FW_NVE indexes
+>  drivers/gpu/drm/amd/pm/swsmu/inc/smu_types.h  |  3 ++-
+>  .../drm/amd/pm/swsmu/smu13/smu_v13_0_0_ppt.c  | 23 +++++++++++++++++++
+>  .../drm/amd/pm/swsmu/smu13/smu_v13_0_7_ppt.c  | 23 +++++++++++++++++++
+>  .../drm/amd/pm/swsmu/smu14/smu_v14_0_2_ppt.c  | 23 +++++++++++++++++++
+>  4 files changed, 71 insertions(+), 1 deletion(-)
 >
->  drivers/gpu/drm/amd/amdgpu/amdgpu_kms.c | 75 +++++++++++++++++++++++++
->  drivers/gpu/drm/amd/amdgpu/amdgpu_xcp.h |  1 +
->  drivers/gpu/drm/amd/amdgpu/soc21.c      | 36 ++++++++++++
->  include/uapi/drm/amdgpu_drm.h           |  2 +
->  4 files changed, 114 insertions(+)
+> diff --git a/drivers/gpu/drm/amd/pm/swsmu/inc/smu_types.h b/drivers/gpu/d=
+rm/amd/pm/swsmu/inc/smu_types.h
+> index 31b4ef025351..74156cdfd41d 100644
+> --- a/drivers/gpu/drm/amd/pm/swsmu/inc/smu_types.h
+> +++ b/drivers/gpu/drm/amd/pm/swsmu/inc/smu_types.h
+> @@ -307,7 +307,8 @@
+>         __SMU_DUMMY_MAP(SetSoftMinGl2clk), \
+>         __SMU_DUMMY_MAP(GetSystemMetricsVersion), \
+>         __SMU_DUMMY_MAP(SetNpmLimit), \
+> -       __SMU_DUMMY_MAP(PrepareNodeForUnload),
+> +       __SMU_DUMMY_MAP(PrepareNodeForUnload), \
+> +       __SMU_DUMMY_MAP(EnableAudioStutterWA),
 >
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_kms.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_kms.c
-> index 75cbe0d90bd1..8622cc65d577 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_kms.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_kms.c
-> @@ -209,6 +209,15 @@ static enum amd_ip_block_type
->  	case AMDGPU_HW_IP_VPE:
->  		type = AMD_IP_BLOCK_TYPE_VPE;
->  		break;
-> +	case AMDGPU_HW_IP_NVE_DEC:
-> +	case AMDGPU_HW_IP_NVE_ENC:
-> +	case AMDGPU_HW_IP_NVE_JPEG:
-> +	case AMDGPU_HW_IP_NVE_VPP:
-> +	case AMDGPU_HW_IP_NVE_AES_0:
-> +	case AMDGPU_HW_IP_NVE_AES_1:
-> +	case AMDGPU_HW_IP_NVE_VPP_ML:
-> +		type = AMD_IP_BLOCK_TYPE_NVE;
-> +		break;
->  	default:
->  		type = AMD_IP_BLOCK_TYPE_NUM;
->  		break;
-> @@ -234,6 +243,17 @@ static int amdgpu_firmware_info(struct drm_amdgpu_info_firmware *fw_info,
->  		fw_info->ver = adev->vcn.fw_version;
->  		fw_info->feature = 0;
->  		break;
-> +	case AMDGPU_INFO_FW_NVE:
-> +		if (!adev->nve.num_inst)
-> +			return -EINVAL;
-> +		if (query_fw->index == 0)
-> +			fw_info->ver = adev->nve.fw_version;
-> +		else if (query_fw->index <= NVE_SUB_SYSTEM__MAX)
-> +			fw_info->ver = adev->nve.subsys[query_fw->index - 1].fw_version;
-> +		else
-> +			return -EINVAL;
-> +		fw_info->feature = 0;
-> +		break;
->  	case AMDGPU_INFO_FW_GMC:
->  		fw_info->ver = adev->gmc.fw_version;
->  		fw_info->feature = 0;
-> @@ -586,6 +606,28 @@ static int amdgpu_hw_ip_info(struct amdgpu_device *adev,
->  		ib_start_alignment = 256;
->  		ib_size_alignment = 4;
->  		break;
-> +	case AMDGPU_HW_IP_NVE_DEC:
-> +	case AMDGPU_HW_IP_NVE_ENC:
-> +	case AMDGPU_HW_IP_NVE_JPEG:
-> +	case AMDGPU_HW_IP_NVE_VPP:
-> +	case AMDGPU_HW_IP_NVE_AES_0:
-> +	case AMDGPU_HW_IP_NVE_AES_1:
-> +	case AMDGPU_HW_IP_NVE_VPP_ML: {
-> +		enum nve_queue_type qtype =
-> +			amdgpu_nve_get_queue_type(info->query_hw_ip.type);
-> +
-> +		type = AMD_IP_BLOCK_TYPE_NVE;
-> +		for (i = 0; i < adev->nve.num_inst; i++) {
-> +			for (j = 0; j < adev->nve.inst[i].num_rings; j++)
-> +				if (qtype == j &&
-> +				    adev->nve.inst[i].ring[j].sched.ready &&
-> +				    !adev->nve.inst[i].ring[j].no_user_submission)
-> +					++num_rings;
-> +		}
-> +		ib_start_alignment = 256;
-> +		ib_size_alignment = 64;
-> +		break;
-> +	}
->  	default:
->  		return -EINVAL;
->  	}
-> @@ -628,6 +670,10 @@ static int amdgpu_hw_ip_info(struct amdgpu_device *adev,
->  			result->ip_discovery_version =
->  				IP_VERSION_MAJ_MIN_REV(amdgpu_ip_version(adev, VPE_HWIP, 0));
->  			break;
-> +		case AMD_IP_BLOCK_TYPE_NVE:
-> +			result->ip_discovery_version =
-> +				IP_VERSION_MAJ_MIN_REV(amdgpu_ip_version(adev, NVE_HWIP, 0));
-> +			break;
->  		default:
->  			result->ip_discovery_version = 0;
->  			break;
-> @@ -745,6 +791,12 @@ int amdgpu_info_ioctl(struct drm_device *dev, void *data, struct drm_file *filp)
->  					return ret;
->  				count = hweight32(inst_mask);
->  				break;
-> +			case AMD_IP_BLOCK_TYPE_NVE:
-> +				ret = amdgpu_xcp_get_inst_details(xcp, AMDGPU_XCP_NVE, &inst_mask);
-> +				if (ret)
-> +					return ret;
-> +				count = hweight32(inst_mask);
-> +				break;
->  			default:
->  				return -EINVAL;
->  			}
-> @@ -772,6 +824,9 @@ int amdgpu_info_ioctl(struct drm_device *dev, void *data, struct drm_file *filp)
->  		case AMD_IP_BLOCK_TYPE_VPE:
->  			count = adev->vpe.num_instances;
->  			break;
-> +		case AMD_IP_BLOCK_TYPE_NVE:
-> +			count = adev->nve.num_inst;
-> +			break;
->  		/* For all other IP block types not listed in the switch statement
->  		 * the ip status is valid here and the instance count is one.
->  		 */
-> @@ -2024,6 +2079,26 @@ static int amdgpu_debugfs_firmware_info_show(struct seq_file *m, void *unused)
->  	seq_printf(m, "VCN feature version: %u, firmware version: 0x%08x\n",
->  		   fw_info.feature, fw_info.ver);
->  
-> +	/* NVE */
-> +	if (adev->nve.num_inst) {
-> +		query_fw.fw_type = AMDGPU_INFO_FW_NVE;
-> +		query_fw.index = 0;
-> +		ret = amdgpu_firmware_info(&fw_info, &query_fw, adev);
-> +		if (ret)
-> +			return ret;
-> +		seq_printf(m, "NVE feature version: %u, firmware version: 0x%08x\n",
-> +			   fw_info.feature, fw_info.ver);
-> +		for (i = 0; i < NVE_SUB_SYSTEM__MAX; i++) {
-> +			query_fw.index = i + 1;
-> +			ret = amdgpu_firmware_info(&fw_info, &query_fw, adev);
-> +			if (ret)
-> +				return ret;
-> +			seq_printf(m, "NVE %s feature version: %u, firmware version: 0x%08x\n",
-> +				   amdgpu_nve_get_subsys_name(i),
-> +				   fw_info.feature, fw_info.ver);
-> +		}
-> +	}
-> +
->  	/* DMCU */
->  	query_fw.fw_type = AMDGPU_INFO_FW_DMCU;
->  	ret = amdgpu_firmware_info(&fw_info, &query_fw, adev);
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_xcp.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_xcp.h
-> index 2f595c221cf4..b40303e86108 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_xcp.h
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_xcp.h
-> @@ -52,6 +52,7 @@ enum AMDGPU_XCP_IP_BLOCK {
->  	AMDGPU_XCP_GFX,
->  	AMDGPU_XCP_SDMA,
->  	AMDGPU_XCP_VCN,
-> +	AMDGPU_XCP_NVE,
->  	AMDGPU_XCP_MAX_BLOCKS
+>  #undef __SMU_DUMMY_MAP
+>  #define __SMU_DUMMY_MAP(type)  SMU_MSG_##type
+> diff --git a/drivers/gpu/drm/amd/pm/swsmu/smu13/smu_v13_0_0_ppt.c b/drive=
+rs/gpu/drm/amd/pm/swsmu/smu13/smu_v13_0_0_ppt.c
+> index 1a02ba70d300..21bd1aee02fc 100644
+> --- a/drivers/gpu/drm/amd/pm/swsmu/smu13/smu_v13_0_0_ppt.c
+> +++ b/drivers/gpu/drm/amd/pm/swsmu/smu13/smu_v13_0_0_ppt.c
+> @@ -171,6 +171,7 @@ static struct cmn2asic_msg_mapping smu_v13_0_0_messag=
+e_map[SMU_MSG_MAX_COUNT] =3D
+>         MSG_MAP(AllowGpo,                       PPSMC_MSG_SetGpoAllow,   =
+        0),
+>         MSG_MAP(AllowIHHostInterrupt,           PPSMC_MSG_AllowIHHostInte=
+rrupt,       0),
+>         MSG_MAP(ReenableAcDcInterrupt,          PPSMC_MSG_ReenableAcDcInt=
+errupt,       0),
+> +       MSG_MAP(EnableAudioStutterWA,           PPSMC_MSG_EnableAudioStut=
+terWA,        0),
+>         MSG_MAP(DALNotPresent,          PPSMC_MSG_DALNotPresent,       0)=
+,
+>         MSG_MAP(EnableUCLKShadow,               PPSMC_MSG_EnableUCLKShado=
+w,            0),
 >  };
->  
-> diff --git a/drivers/gpu/drm/amd/amdgpu/soc21.c b/drivers/gpu/drm/amd/amdgpu/soc21.c
-> index 8b8847c30d51..afa4ccb08d64 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/soc21.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/soc21.c
-> @@ -166,10 +166,46 @@ static const struct amdgpu_video_codecs vcn_5_3_0_video_codecs_decode_vcn0 = {
->          .codec_array = vcn_5_3_0_video_codecs_decode_array_vcn0,
->  };
->  
-> +static const struct amdgpu_video_codec_info nve_v0_5_video_codecs_decode_array[] = {
-> +	{codec_info_build(AMDGPU_INFO_VIDEO_CAPS_CODEC_IDX_MPEG4_AVC, 4096, 2160, 52)},
-> +	{codec_info_build(AMDGPU_INFO_VIDEO_CAPS_CODEC_IDX_HEVC, 7680, 4320, 186)},
-> +	{codec_info_build(AMDGPU_INFO_VIDEO_CAPS_CODEC_IDX_JPEG, 8192, 8192, 0)},
-> +	{codec_info_build(AMDGPU_INFO_VIDEO_CAPS_CODEC_IDX_VP9, 7680, 4352, 0)},
-> +	{codec_info_build(AMDGPU_INFO_VIDEO_CAPS_CODEC_IDX_AV1, 7680, 4352, 0)},
-> +};
+> @@ -2985,6 +2986,27 @@ static int smu_v13_0_0_set_df_cstate(struct smu_co=
+ntext *smu,
+>                                                NULL);
+>  }
+>
+> +static int smu_v13_0_0_post_init(struct smu_context *smu)
+> +{
+> +       struct amdgpu_device *adev =3D smu->adev;
+> +       int ret;
 > +
-> +static const struct amdgpu_video_codecs nve_v0_5_video_codecs_decode = {
-> +	.codec_count = ARRAY_SIZE(nve_v0_5_video_codecs_decode_array),
-> +	.codec_array = nve_v0_5_video_codecs_decode_array,
-> +};
+> +       if (amdgpu_sriov_vf(adev))
+> +               return 0;
 > +
-> +/* NVE encode: AVC/HEVC/AV1 up to 4096x4096 */
-> +static const struct amdgpu_video_codec_info nve_v0_5_video_codecs_encode_array[] = {
-> +	{codec_info_build(AMDGPU_INFO_VIDEO_CAPS_CODEC_IDX_MPEG4_AVC, 4096, 4096, 0)},
-> +	{codec_info_build(AMDGPU_INFO_VIDEO_CAPS_CODEC_IDX_HEVC, 4096, 4096, 0)},
-> +	{codec_info_build(AMDGPU_INFO_VIDEO_CAPS_CODEC_IDX_AV1, 4096, 4096, 0)},
-> +};
+> +       /*
+> +        * Audio stutter may be observed when PMFW puts the memory clock
+> +        * into its low power states. Ask PMFW to apply the workaround
+> +        * once, right after the SMU is brought up.
+> +        */
+> +       ret =3D smu_cmn_send_smc_msg_with_param(smu, SMU_MSG_EnableAudioS=
+tutterWA,
+> +                                             1, NULL);
+> +       if (ret)
+> +               dev_err(adev->dev, "Failed to enable audio stutter workar=
+ound!\n");
 > +
-> +static const struct amdgpu_video_codecs nve_v0_5_video_codecs_encode = {
-> +	.codec_count = ARRAY_SIZE(nve_v0_5_video_codecs_encode_array),
-> +	.codec_array = nve_v0_5_video_codecs_encode_array,
-> +};
->  
->  static int soc21_query_video_codecs(struct amdgpu_device *adev, bool encode,
->  				 const struct amdgpu_video_codecs **codecs)
+> +       return ret;
+> +}
+> +
+>  static void smu_v13_0_0_set_mode1_reset_param(struct smu_context *smu,
+>                                                 uint32_t supported_versio=
+n,
+>                                                 uint32_t *param)
+> @@ -3380,6 +3402,7 @@ static const struct pptable_funcs smu_v13_0_0_ppt_f=
+uncs =3D {
+>         .enable_gfx_features =3D smu_v13_0_0_enable_gfx_features,
+>         .set_mp1_state =3D smu_v13_0_0_set_mp1_state,
+>         .set_df_cstate =3D smu_v13_0_0_set_df_cstate,
+> +       .post_init =3D smu_v13_0_0_post_init,
+>         .send_hbm_bad_pages_num =3D smu_v13_0_0_smu_send_bad_mem_page_num=
+,
+>         .send_hbm_bad_channel_flag =3D smu_v13_0_0_send_bad_mem_channel_f=
+lag,
+>         .gpo_control =3D smu_v13_0_gpo_control,
+> diff --git a/drivers/gpu/drm/amd/pm/swsmu/smu13/smu_v13_0_7_ppt.c b/drive=
+rs/gpu/drm/amd/pm/swsmu/smu13/smu_v13_0_7_ppt.c
+> index fcc7646fb55f..e19ff0d8ed7a 100644
+> --- a/drivers/gpu/drm/amd/pm/swsmu/smu13/smu_v13_0_7_ppt.c
+> +++ b/drivers/gpu/drm/amd/pm/swsmu/smu13/smu_v13_0_7_ppt.c
+> @@ -151,6 +151,7 @@ static struct cmn2asic_msg_mapping smu_v13_0_7_messag=
+e_map[SMU_MSG_MAX_COUNT] =3D
+>         MSG_MAP(OverridePcieParameters,         PPSMC_MSG_OverridePciePar=
+ameters,      0),
+>         MSG_MAP(ReenableAcDcInterrupt,          PPSMC_MSG_ReenableAcDcInt=
+errupt,       0),
+>         MSG_MAP(AllowIHHostInterrupt,           PPSMC_MSG_AllowIHHostInte=
+rrupt,       0),
+> +       MSG_MAP(EnableAudioStutterWA,           PPSMC_MSG_EnableAudioStut=
+terWA,        0),
+>         MSG_MAP(DramLogSetDramAddrHigh,         PPSMC_MSG_DramLogSetDramA=
+ddrHigh,      0),
+>         MSG_MAP(DramLogSetDramAddrLow,          PPSMC_MSG_DramLogSetDramA=
+ddrLow,       0),
+>         MSG_MAP(DramLogSetDramSize,             PPSMC_MSG_DramLogSetDramS=
+ize,          0),
+> @@ -2793,6 +2794,27 @@ static int smu_v13_0_7_set_df_cstate(struct smu_co=
+ntext *smu,
+>                                                NULL);
+>  }
+>
+> +static int smu_v13_0_7_post_init(struct smu_context *smu)
+> +{
+> +       struct amdgpu_device *adev =3D smu->adev;
+> +       int ret;
+> +
+> +       if (amdgpu_sriov_vf(adev))
+> +               return 0;
+> +
+> +       /*
+> +        * Audio stutter may be observed when PMFW puts the memory clock
+> +        * into its low power states. Ask PMFW to apply the workaround
+> +        * once, right after the SMU is brought up.
+> +        */
+> +       ret =3D smu_cmn_send_smc_msg_with_param(smu, SMU_MSG_EnableAudioS=
+tutterWA,
+> +                                             1, NULL);
+> +       if (ret)
+> +               dev_err(adev->dev, "Failed to enable audio stutter workar=
+ound!\n");
+> +
+> +       return ret;
+> +}
+> +
+>  static bool smu_v13_0_7_wbrf_support_check(struct smu_context *smu)
 >  {
-> +	if (adev->nve.num_inst) {
-> +		switch (amdgpu_ip_version(adev, NVE_HWIP, 0)) {
-> +		case IP_VERSION(0, 5, 0):
-> +		case IP_VERSION(0, 5, 1):
-> +			*codecs = encode ? &nve_v0_5_video_codecs_encode
-> +					 : &nve_v0_5_video_codecs_decode;
-> +			return 0;
-> +		default:
-> +			break;
-> +		}
-> +	}
+>         return smu->smc_fw_version > 0x00524600;
+> @@ -3040,6 +3062,7 @@ static const struct pptable_funcs smu_v13_0_7_ppt_f=
+uncs =3D {
+>         .mode1_reset =3D smu_v13_0_7_mode1_reset,
+>         .set_mp1_state =3D smu_v13_0_7_set_mp1_state,
+>         .set_df_cstate =3D smu_v13_0_7_set_df_cstate,
+> +       .post_init =3D smu_v13_0_7_post_init,
+>         .gpo_control =3D smu_v13_0_gpo_control,
+>         .is_asic_wbrf_supported =3D smu_v13_0_7_wbrf_support_check,
+>         .enable_uclk_shadow =3D smu_v13_0_enable_uclk_shadow,
+> diff --git a/drivers/gpu/drm/amd/pm/swsmu/smu14/smu_v14_0_2_ppt.c b/drive=
+rs/gpu/drm/amd/pm/swsmu/smu14/smu_v14_0_2_ppt.c
+> index 6459d5b7ed9b..8dac4bd28bd9 100644
+> --- a/drivers/gpu/drm/amd/pm/swsmu/smu14/smu_v14_0_2_ppt.c
+> +++ b/drivers/gpu/drm/amd/pm/swsmu/smu14/smu_v14_0_2_ppt.c
+> @@ -150,6 +150,7 @@ static struct cmn2asic_msg_mapping smu_v14_0_2_messag=
+e_map[SMU_MSG_MAX_COUNT] =3D
+>                             PPSMC_MSG_SetBadMemoryPagesRetiredFlagsPerCha=
+nnel,   0),
+>         MSG_MAP(AllowIHHostInterrupt,           PPSMC_MSG_AllowIHHostInte=
+rrupt,       0),
+>         MSG_MAP(ReenableAcDcInterrupt,          PPSMC_MSG_ReenableAcDcInt=
+errupt,       0),
+> +       MSG_MAP(EnableAudioStutterWA,           PPSMC_MSG_EnableAudioStut=
+terWA,        0),
+>  };
+>
+>  static struct cmn2asic_mapping smu_v14_0_2_clk_map[SMU_CLK_COUNT] =3D {
+> @@ -2221,6 +2222,27 @@ static int smu_v14_0_2_enable_gfx_features(struct =
+smu_context *smu)
+>                 return -EOPNOTSUPP;
+>  }
+>
+> +static int smu_v14_0_2_post_init(struct smu_context *smu)
+> +{
+> +       struct amdgpu_device *adev =3D smu->adev;
+> +       int ret;
 > +
->  	if (adev->vcn.num_vcn_inst == hweight8(adev->vcn.harvest_config))
->  		return -EINVAL;
->  
-> diff --git a/include/uapi/drm/amdgpu_drm.h b/include/uapi/drm/amdgpu_drm.h
-> index 002d85db0258..072f2bc15ccc 100644
-> --- a/include/uapi/drm/amdgpu_drm.h
-> +++ b/include/uapi/drm/amdgpu_drm.h
-> @@ -1193,6 +1193,8 @@ struct drm_amdgpu_cs_chunk_cp_gfx_shadow {
->  	#define AMDGPU_INFO_FW_VPE		0x1c
->  	/* Subquery id: Query MP5 firmware version */
->  	#define AMDGPU_INFO_FW_MP5		0x1d
-> +	/* Subquery id: Query NVE firmware version. Index 0: bundle; 1-4: DSS, ESS, VPP, SSS */
-
-If the index is to be part of the uapi I think it should be defined explicitly. Otherwise userspace would access these with magic values.
-
-> +	#define AMDGPU_INFO_FW_NVE		0x1e
->  
->  /* number of bytes moved for TTM migration */
->  #define AMDGPU_INFO_NUM_BYTES_MOVED		0x0f
+> +       if (amdgpu_sriov_vf(adev))
+> +               return 0;
+> +
+> +       /*
+> +        * Audio stutter may be observed when PMFW puts the memory clock
+> +        * into its low power states. Ask PMFW to apply the workaround
+> +        * once, right after the SMU is brought up.
+> +        */
+> +       ret =3D smu_cmn_send_smc_msg_with_param(smu, SMU_MSG_EnableAudioS=
+tutterWA,
+> +                                             1, NULL);
+> +       if (ret)
+> +               dev_err(adev->dev, "Failed to enable audio stutter workar=
+ound!\n");
+> +
+> +       return ret;
+> +}
+> +
+>  static void smu_v14_0_2_init_msg_ctl(struct smu_context *smu)
+>  {
+>         struct amdgpu_device *adev =3D smu->adev;
+> @@ -3098,6 +3120,7 @@ static const struct pptable_funcs smu_v14_0_2_ppt_f=
+uncs =3D {
+>         .enable_gfx_features =3D smu_v14_0_2_enable_gfx_features,
+>         .set_mp1_state =3D smu_v14_0_2_set_mp1_state,
+>         .set_df_cstate =3D smu_v14_0_2_set_df_cstate,
+> +       .post_init =3D smu_v14_0_2_post_init,
+>  #if 0
+>         .gpo_control =3D smu_v14_0_gpo_control,
+>  #endif
+> --
+> 2.43.0
+>
