@@ -2,124 +2,141 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF06A606A329
-	for <amd-gfx@archiver.kernel.org>; Thu, 10 Dec 2026 14:14:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD5A9606A31A
+	for <amd-gfx@archiver.kernel.org>; Thu, 10 Dec 2026 14:26:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=prBrT04x
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=kbqMW7E5
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 54ADA10EBCB;
-	Thu, 10 Dec 2026 14:14:41 +0000 (UTC)
-Received: from MW6PR02CU001.outbound.protection.outlook.com
- (mail-westus2azon11012023.outbound.protection.outlook.com [52.101.48.23])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3ABAA10E368;
- Thu, 10 Dec 2026 14:14:27 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D668E112B60;
+	Thu, 10 Dec 2026 14:26:12 +0000 (UTC)
+Received: from SA9PR02CU001.outbound.protection.outlook.com
+ (mail-southcentralusazon11013062.outbound.protection.outlook.com
+ [40.93.196.62])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 56B20112B4F;
+ Thu, 10 Dec 2026 14:26:01 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=oROwq0GUuUeKtZXg3ZwiVgHDq93Z/NmYQ4r6eWiL6km3BmEZI6oU5bQtuJkWQjhStfM7Tsgz8Nuv1maeboxSIcIuIO/hTon3H411qJ+DBzHhTWj3p2pUvwm5G/r8cObMBs4uMIVsMZH7iBwpz+zvC2F2XfboelHBsZYcHOCfPcW6HbLov9RJAno3AD5Yeplz4yK7kAqLG/iO06gS/FGpUKJhXgz6C+w0zuJAJ62MOj604Ot9Z4a4c9mgytKnXr8suic1fHOT7u6xJDWBE4MdwK/w0w9KGaMA7C1yyDYzHmaofBa5W/pV1X/frE3jgFds8kcMeLPFqLmzE/dxE+ivhA==
+ b=h36quyjIa1O5pYyDUSGA62dXIAiJMlNeIVsfRchjgzIL5X+3Vk41tPj02nfqLEdoFD38jAh//56HUm/IPWGbSFqfHc1Y+EzWJzGwI6y6QNd71HE/1JUgCRZrSDcBSLA1cfC72zW8nqJobAL2M/WJuPEyV+hGKW2D8VTHt2Jw341k0uu9oDXvAwODLB132hQhym4rCdcVDdQkXLExVmsOKwWQmj8Nh1BboQlKssiFh76NRS/CQEY/nRsIj98OaPHWvlbxBTbM0BWkT5xWBcCtwsXje304QFp17roOX9ZkYFSAN3T44MeA+Vt8/9FKxgVol3N8IjbB3rqp4ET/fNUg2A==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=OCUTL/to9YLcZRHJ24KXxObGCTpvpUIdmEL/YdCpQEY=;
- b=DFfn6ZZWSxXpm/TGGNGb0CvYgB1MxE615BarVXu6nSEHb6bpGxM4m40S9x6/YUQ9wsPunwv6CPcN0NMHMzqezNIKJRMtpnrqHVAF82l41uEqMv3aUVvTyyyqXcIA3WY2xWJJ85tal+9bgoQd/cdPZ0NH0s9n7/VN+x+nwscyuTLZ3kVlOdw53FGR0PdMTxYAeXtq3mQOhkiaaN/ihl5R2rUHQMy6MjKTg+rlFJRqCJdYCnX3bXPxqTF9w6+G4yZQE2BU+CUKseVs03tt5o24360mZEj2noruGlDImLW3c8WZhU6YBJT8BJpDELqyCkbqgsqazpe4o38EeYAep3hGCg==
+ bh=Q3T//9aRPtCU3eoP64jLcglnjB2UBOohpj3tflmIqME=;
+ b=t5S2WL/51/QEhs7tVMZ9yybS4z2bIdx+gZRBmU7tJx5RGnMM0gKix1JMzYca7Ktlf2GMw8fXEaFnwSRU/ZCeJWWM5GN+ksTVHQfz2dmd7x1LL2PZg6lH6ZdRZJRu4bDnfAtW3f9wPddEBEjm9tG0m2agMRB2T66w8f8OoAmzVOKlwJTF2yz+EVZLd+C8oV3cbwSVNe/zY+jSbdoj7lMs+Oqi6UMeo63IBBAVDAU3Voxi86TDWNM9XmrfhJ4Ztwk3pLm8bFH+DGoexNOesz5isn7SoJCFRw6z42Ph57MkF8pK5vwb0lTwffFhKy59pEwg/qhqz4/TH3HVhxgLt3FvYw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
  header.d=amd.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=OCUTL/to9YLcZRHJ24KXxObGCTpvpUIdmEL/YdCpQEY=;
- b=prBrT04xPGXHH4fyfi27aEJJOpTufIsBuSjW46omgugFClS5dZ5LCE3xM69bGwzCaC24TznO/nJQF1OjQRQ1OOJ6egBHN3NjKc9uyRbXE+m1IpjnhwVuDdx5KpySp+MzfciZpCJ5U7FJOHuxbjY+MWm/s05mmmGG5ejYJak3xzI=
+ bh=Q3T//9aRPtCU3eoP64jLcglnjB2UBOohpj3tflmIqME=;
+ b=kbqMW7E5ltnGkeAGlCDm2sbMD7wVfdDSm8kr0L2BzgY46YSw8WB/Rn6ALHdZx/d+14D9TzDjYNSCMEm3hHzXMhSRKj8Vdo+xWqm4PdrlZZDss/N4uKegf2vrI5niO8iP7SsH98MTNe2DCfgXS16ZrbsgiFlzeyaDst2xumX0UgE=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from IA4PR12MB461082.namprd12.prod.outlook.com
- (2603:10b6:207:10f::5) by PH0PR12MB8051.namprd12.prod.outlook.com
- (2603:10b6:510:26d::19) with Microsoft SMTP Server (version=TLS1_2,
+Received: from DM4PR12MB5867.namprd12.prod.outlook.com (2603:10b6:8:66::18) by
+ SA3PR12MB8761.namprd12.prod.outlook.com (2603:10b6:806:312::15) with
+ Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 10 Dec
- 2026 14:14:22 +0000
-Received: from IA4PR12MB461082.namprd12.prod.outlook.com
- ([fe80::e271:aade:e10e:5184]) by IA4PR12MB461082.namprd12.prod.outlook.com
- ([fe80::e271:aade:e10e:5184%6]) with mapi id 15.21.0688.013; Thu, 10 Dec 2026
- 14:14:22 +0000
-Message-ID: <cccf50b1-684a-436c-861a-2cd13ff051a6@amd.com>
-Date: Thu, 10 Dec 2026 19:44:16 +0530
+ 2026 14:25:51 +0000
+Received: from DM4PR12MB5867.namprd12.prod.outlook.com
+ ([fe80::69c8:c5a8:c781:a914]) by DM4PR12MB5867.namprd12.prod.outlook.com
+ ([fe80::69c8:c5a8:c781:a914%4]) with mapi id 15.21.0709.005; Thu, 10 Dec 2026
+ 14:25:46 +0000
+Message-ID: <1edd47f1-2d0c-4905-afd3-04c518d64d67@amd.com>
+Date: Thu, 10 Dec 2026 08:25:43 -0600
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] gpu/buddy: clear only the dirty parts of mixed blocks
-To: Matthew Auld <matthew.auld@intel.com>, dri-devel@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org, intel-gfx@lists.freedesktop.org,
- amd-gfx@lists.freedesktop.org
-Cc: christian.koenig@amd.com, alexander.deucher@amd.com
-References: <20261209111536.253063-1-Arunpravin.PaneerSelvam@amd.com>
- <864e6035-cdc2-4582-aa6e-89fa72ef06d2@intel.com>
+Subject: Re: [PATCH v2 1/6] drm/sysfs: add a gpu_type attribute
 Content-Language: en-US
-From: Arunpravin Paneer Selvam <arunpravin.paneerselvam@amd.com>
-In-Reply-To: <864e6035-cdc2-4582-aa6e-89fa72ef06d2@intel.com>
+To: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+ "Lazar, Lijo" <lijo.lazar@amd.com>, Alex Deucher
+ <alexander.deucher@amd.com>, =?UTF-8?Q?Christian_K=C3=B6nig?=
+ <christian.koenig@amd.com>, Danilo Krummrich <dakr@kernel.org>,
+ David Airlie <airlied@gmail.com>, Jani Nikula <jani.nikula@linux.intel.com>,
+ Lyude Paul <lyude@redhat.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Mario Limonciello <superm1@kernel.org>,
+ Matthew Brost <matthew.brost@intel.com>, Maxime Ripard <mripard@kernel.org>,
+ Rodrigo Vivi <rodrigo.vivi@intel.com>, Simona Vetter <simona@ffwll.ch>,
+ =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+ Thomas Zimmermann <tzimmermann@suse.de>,
+ Tvrtko Ursulin <tursulin@ursulin.net>
+Cc: amd-gfx@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, intel-gfx@lists.freedesktop.org,
+ intel-xe@lists.freedesktop.org, nouveau@lists.freedesktop.org
+References: <20261209-amd-staging-drm-next-v2-0-8d301401c16b@amd.com>
+ <20261209-amd-staging-drm-next-v2-1-8d301401c16b@amd.com>
+ <6e446e3e-1cde-4121-a6f2-2582b00b94ec@amd.com>
+ <27e4d10c-992d-4c61-b690-b46d9d44269a@kernel.org>
+ <06304278-540e-4326-8475-0fa0ecb51ef2@amd.com>
+ <179691164619.136079.9426672205250245524@jlahtine-mobl>
+From: Mario Limonciello <mario.limonciello@amd.com>
+In-Reply-To: <179691164619.136079.9426672205250245524@jlahtine-mobl>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: PN2PR01CA0245.INDPRD01.PROD.OUTLOOK.COM
- (2603:1096:c01:21a::10) To IA4PR12MB461082.namprd12.prod.outlook.com
- (2603:10b6:207:10f::5)
+X-ClientProxiedBy: CH2PR07CA0049.namprd07.prod.outlook.com
+ (2603:10b6:610:5b::23) To DM4PR12MB5867.namprd12.prod.outlook.com
+ (2603:10b6:8:66::18)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA4PR12MB461082:EE_|PH0PR12MB8051:EE_
-X-MS-Office365-Filtering-Correlation-Id: da1e181b-16ae-4a2f-d234-08df56c7e2f8
+X-MS-TrafficTypeDiagnostic: DM4PR12MB5867:EE_|SA3PR12MB8761:EE_
+X-MS-Office365-Filtering-Correlation-Id: ca8c2840-9baf-4dd1-ff79-08df56c97ae0
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|23010399003|1800799024|376014|4143699003|5023799004|11063799006|6133799003|261009223027099003|18002099003|22082099003|261026121527099003|261022105027099003|56012099006|261021121427099003|261021123027099003|10067099003|261026140227099003|261102123227099003|261022113327099003|261028144727099003;
-X-Microsoft-Antispam-Message-Info: 51FAqUKusBymqrH/c2nftEYFAyTeCQyHU78FEDTX/vQAehPA3hMtZF5YnHt6zWrA5j3ur+H/fCJ5rtF2DBfG2JKQg/Wk0TaDY+sf2+SyZds1YO6tC9RCQTzDHootzeaHROZIkbJH9riki2PMvavDYX2XNj/HdwPwuwdh6+QtTcJSodLgd76BINE2ljY51x29CX3nSiKw9bhkKZjsmBNZ+WgU+N3rMJlHcoOT+4cE254XzVnIYxiUwW9XWg5jd5A5U44Te8H8QIhMbQX2FigdsI3O/i6uq64J5ypquBo7g3B7t4A7060ei+4VND6qhEpHoJ/a7/uw6wSLx0qjIQpfIFUvifqvnFwOcJzNNncyf/xphhd5DY0ZYC5Koeci4ttlbgjt2TBOrgfLtRUF3AQoHYdLO/s0QS2xL3JAxr2nTtzp8rBv304t1FEWBXjCqVYgfLNf+YiEpkDy+KukKOhwsIPRIeJ8ijNF8QR8NFBgLnXUtf0diu0yznj1SORn5JiKogegmgz4GSGlIU2exgtijI/tkkoKaoiW6qaEKUPtuZKPdKDTozx7vtnjwnGzjvMzW5kf6Jk2W5Ea+oaTiket94ngb2pdyGiMLUODl1lXQtD8n5iCLcCirclZ04SnUUpH
+ ARA:13230040|1800799024|366016|23010399003|376014|7416014|22082099003|921020|18002099003|10067099003|261022105027099003|56012099006|261026140227099003|261026121527099003|261028144727099003|261021121427099003|261102123227099003|261009223027099003|11063799006|4143699003|6133799003;
+X-Microsoft-Antispam-Message-Info: SqrktObmKZdV985aA7NIycH7UH2SQp8PNLRvxKubQ1L7J+CpgW/ugYrOab3MEGbGlUlkuZhmWXuaf9ksZxILKDeH+ONEku0jWc9WFtK384sinE0BElplhiFGsKaDRXTk2HzHztUH6jiNMQ+7TTZHrOzxRABqqHd3jd9QutR2e8LVZpDdlGy6cvOUoZ6BNIOm+rhS//H5ki9RFCaScky2DAgj5ZQHdEdVa5bOk06ey3/y+rg1F3ZqXFFpAs/RzOQo7yIsG0Q1YB8T1+NSywQCjcWLFWiMSE4T+SULSIVN5hJI4sdvSBqP3VmiL+NC2nN88EUSuGKw9XZYxEtClFNzzK/g1aF0StMPBeXjxM7FjKGSpo/iXP0oBhDbTnsfzk0pWqy65XT3cJOvnxSmAKzTVnUCU4KZphRZiySDPrFDXL6VXhjtYLIRSia+0GKakHC1oGgoRwEdKtgAysaaladhOTkY7mYAEk8arPufzbdsciKgLJciRoAdRQmFr/KMaUVoSrXVnVzClyCKQLvn2uctZBFbq22PjDSbr3tNOeldjvZkM4BulKkjAo3C3eznBRAL94DHlX41McPpRiQH5TNKMOFEdauM8Pdf7jIBTzijT1CwY7z5eJd8EHtAg7rNZBiDQUn9I1bjwlhQNgMzmJFcKwN05OVU0BtzmMG17AVErtnKvx2j2bSOF5DkevwtrTLQFdj2cZsGHYLg+J8dVEa7nA==
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:IA4PR12MB461082.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(4143699003)(5023799004)(11063799006)(6133799003)(261009223027099003)(18002099003)(22082099003)(261026121527099003)(261022105027099003)(56012099006)(261021121427099003)(261021123027099003)(10067099003)(261026140227099003)(261102123227099003)(261022113327099003)(261028144727099003);
+ IPV:NLI; SFV:NSPM; H:DM4PR12MB5867.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(7416014)(22082099003)(921020)(18002099003)(10067099003)(261022105027099003)(56012099006)(261026140227099003)(261026121527099003)(261028144727099003)(261021121427099003)(261102123227099003)(261009223027099003)(11063799006)(4143699003)(6133799003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?K2lnNytTTnpOKytHTzBCVFlkZnlUc1J3cGp0Ylc2RHhlbjdML0t3R2lJK3ZJ?=
- =?utf-8?B?SysvUEh6RDhUVXJVb1NLOW4wUExiV3hhb2hrM1R6REhtUlNhbVJITSs5MUh2?=
- =?utf-8?B?ZzJ3UG90cm9SWE1tQ3ZiNEUxNWlVV2pzMnVXbEFFVlNISURpQWh4WlNSMFFy?=
- =?utf-8?B?NnRuaCs5QkcxTncvRmlrektwV0ZGTWQxSHZ1bFdEL0M3Q241b2prcW1zUGdJ?=
- =?utf-8?B?am40eVptT1N0N3dqMUdGU01TWVA1ZVZCU1NoMlB2ejJ0NHdoUWw5WUVWa3FR?=
- =?utf-8?B?QzBFVHZRR25NZU1aaDlLQUVYUWhSMTA3dnJ3QkhFdThuSzg0dEIySFhwanMr?=
- =?utf-8?B?QTQwRy9laFloL0NVdmFjT2Q1RG0xNFhwUGlOSjQyTUh6TjFENUxtSmpQSDkr?=
- =?utf-8?B?VThTbUw5VkpTQW5PMG1mc2h2RG14L0RwTjh6UjFpSVlBNGxUS0tkeGE0VWtQ?=
- =?utf-8?B?aHNaNHpmdlVyN0EvanlkS2JsQzNHdjZMRG9QV0hmYzdWUHVoRTl5QUI0M2FT?=
- =?utf-8?B?S2VEUExjTloxR216S05rLzJoYzl2MWxCSGhFaUJEamhxbVFRUDZSZ1hiUkJh?=
- =?utf-8?B?MFgrQXhmQ0RKd2FDa2FueCt3ZEc1N0ZaQllkbFZlK1BMTWd2cnhOZjZSR083?=
- =?utf-8?B?SnlhRENaK3JMMEpRZXRZbitoM3ZKbFhlR245VGdleCtpZzZMYjZRMHJXN1Zv?=
- =?utf-8?B?dVU4Mm1oYjBTcWVOOWxTS0E3bUd4VUxaMy9TZ0RzNWRoN0h4c1V0WFRRZ25o?=
- =?utf-8?B?clJXb2VQbUgvWUJ5dlVPbkQzVUNhQ2lFNGw2ZGNoMWRHVXlkWVMxalRCaFh2?=
- =?utf-8?B?OHlodTlydnpJOGxOeVdSNk8wbGFoWCtrY1B3b3dDdHV2YzlVVzdFTW1OcExt?=
- =?utf-8?B?SkVlUjFZVlpFR2VxNmRBa3JMQVF6N0hFOTFveTJJSHNQUnZzc0ZRWENoTWF5?=
- =?utf-8?B?Mk1lM3lvRG0rb1QwTGR4amR0TkF3TVJoSWozbXBLUTdCMzNHcWpEUE4vNmRP?=
- =?utf-8?B?SDdkdUsxVi9tSWhCQkJZV3dJNlZwNnUwb3dRcExPSFpVZ3AzVytIeFdySFpB?=
- =?utf-8?B?OFd3ZElzcWJlWTYrT2hySHU0ZG5pcFViY294MEdvelNKQ25BZXlaNUxXM3o0?=
- =?utf-8?B?WC9GcDZiMzNYTVEzZWpPdEF2VEtucnJpNVJpcFpUdEZZTnIxUkFDWTBoYXFx?=
- =?utf-8?B?SVNCSnNxeS9MbTk0V0pvV1p5UHRwOStBNDd6aU5jbmMwQ1MwcTE4TlB6eUlO?=
- =?utf-8?B?OFJTQWZKcGZpY3YybHFDN0h0dzBPQTBwc3BRZC82djhvd21iUzB1bXF0RjRB?=
- =?utf-8?B?ZHRSSFplTWhsYWtiSGhsODJQbDZFc2NWUk5ybndPZklNOWlHaExOblFYWStU?=
- =?utf-8?B?SmxReWFnai9zam9obzllOG9HUTNnd1FRTDdDMjFxRERPV1Bsc0lPZ0NWMGJ5?=
- =?utf-8?B?cWREUGFEOEdLVDlwUGJOb2hxdk9WMHRUdnVPRnNYM0I5ZGI0OWlkc3FQLzIw?=
- =?utf-8?B?eWxDT1lPcGNKOHBrNWkydHJhNXhzazhjZnY4NWtSSzJIRWhFZkV2QXNBVmkv?=
- =?utf-8?B?cjVFRG9TU242ZWtjU29PbHRFSEJQbWxpNlJQR2xrbWxWMlBnSTQ1MFVtdnh2?=
- =?utf-8?B?OW4wZ2pWRWRMbzhHYncyOGxxM2IyM3dhNTRQT2JYNFRWMS95dEVvZld0VEov?=
- =?utf-8?B?bk9NL2I0ZzBjaDYyWXdIWGdIQnhlZG1OelFjRkk0RjBMZHNQZ0hRdlQ1RmN1?=
- =?utf-8?B?QXU4cE53MEczMXdVcWJkVkNXT25BNmZuQSt1WXJkQkxoOEZueDU0d3BuVmRT?=
- =?utf-8?B?NHQyN3ovazJsQmFrbEV1ZElNeklodXhERzRSZFBUSyt6dCs5YlAyZk5xL0Ry?=
- =?utf-8?B?V2hRWWhDQzkzdG5EREs2ODc0ODhMVzRGNEhBaUdsczd1bm1LamVvYVV0a2pu?=
- =?utf-8?B?V2FETVJzMWdkckNMekNvNitlR1IxSll5OC9XcWgwL3dRaTFoY3FTeEl6WEt5?=
- =?utf-8?B?SGl1R05sU1RiNjJldG5ET2w2KzhhRGJTd1ZBa1RUUTZkOHEydFhmNnpuKzVC?=
- =?utf-8?B?VDRQZjNtT3pwMFRmM0lpTHZ0bUZzKy9wODdLd2c5T0xvSVFQVFZzRmhzOWRU?=
- =?utf-8?B?cXFhYlBwRjFVVkRQa3R3YmNCYmZuTUh0eHVtMnYvU01aMC9admlaTGNWUjZz?=
- =?utf-8?B?OEk2NGNiU1E4MEx5Vjl3dEhEeHhGRlFIMWlQcHdzZ1VqNkNHUHB6QnhtZDBq?=
- =?utf-8?B?eWdScHJsQ2xLbFJlVm5qdVZKbGU0N1o1bjB0ZGVPYVZiMld5SHBBLzAwaVNT?=
- =?utf-8?B?YTMzdHZ4NEFrMkZBNzh3Mm9aSVE0a0k1UDZJWUw0d1kwQ01sZ2dlUT09?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?Qk03SmNydm8rSWNjc0xCS0gxdW9paGozSjdOZ3pETWx3MkdTZHMvcDcvOUZB?=
+ =?utf-8?B?RThJcXdvdDQ5eW1QWjRRcDBCYWw3SE9Mc0NWQUlCbG5yNHpERWxnSGxybDFz?=
+ =?utf-8?B?UnBFVVVvZlRRaDlCeDlyZlFPTU5jVGRFREdDVE5hL0dVdFlCY3JVTm83VUk4?=
+ =?utf-8?B?aVZEZlVmbWJGVG82cGR2cGx5dC9sNlB3d0ZKMzlxQ3FJTXJ6b2kvM09kc1FB?=
+ =?utf-8?B?UG9FMDZVVGRUVXQweDJNVmpLTGtIQ1pTMXZXTElyVmNCUVdyOW5YZ0E1NkZx?=
+ =?utf-8?B?V1g4eFBUQ1VnRXNxYjNsLzJsc1JjcE5ieFduZjdiRVVaL0hYZ21PbncwUVdl?=
+ =?utf-8?B?YnZYdlRyeWhmekJCbUg4cVJVdHlyRDg3SENwV2oyWm1YY0VNZHpMUDBBRDhR?=
+ =?utf-8?B?OGhZYmJyL1hCYTBNRll3SjRJaTl2Z3RnQkFLbDFWNHRvaWFlZUVrdGpGZk9P?=
+ =?utf-8?B?Q0JKRTNpWTFLa2tyWDJsSHpvcDhweHRnT0d1cWY4bm55SE1XcEc5MmV2aTg5?=
+ =?utf-8?B?TWJkOEpjR3BGaEQ5SExtUlpTZ3draVlIcnZJdGQ4WHJQaWNFcXlOQ2ZXLy9N?=
+ =?utf-8?B?ZGVzbVNkWWJ4QVYzWXdnb0V5MDk4K25ZWHRVK2pSU1hXMWNPUDhaNS8xSmZa?=
+ =?utf-8?B?dW9wTnY4bmJmcHVGOGU5M0RNQTRCL2h1b0RuVlNHeE9uM29hOFJpY1BOS1c1?=
+ =?utf-8?B?KzQzNVNnWDJwN0VJTlN1aDduaE9lUXB4dlhEV1V1Y01seVc5VHNYdDQ1a1Ru?=
+ =?utf-8?B?OWpvRkFVNGdnaWduY2FEc2NuNjZhanpYeWZqZFA2dTE1azhuR1NGWjRmaWp1?=
+ =?utf-8?B?c0pYRGhuQmZDWHdscWFWdXJyN3huUUxEWldyYXBrNmIyU3lReXVmL1A4MVYz?=
+ =?utf-8?B?N2hDUTgzYk81akxPZ292QTFoUW5GSG9wVHJXN1RaQ2oxMG9pZCttaUFzYitt?=
+ =?utf-8?B?UXQ4YlRnQUQ0djhpL0EyWUo4ejBYRWF2SlA3WDFJMEdZaC9TeUJlcExFZEpl?=
+ =?utf-8?B?b0JmMW5GSjZoVGxtbldmbzVabFlBYTc1NWhkZ2k2RDJWNTBFYW93aU1sOWFM?=
+ =?utf-8?B?a3YyeWw2N2JObFY5SmVZNTJzclllZXpXVWVtcFhSNC9XVlM3T3luN0lHZFky?=
+ =?utf-8?B?UHkxdW9HVTlmSkxTTm5TU0JRRXZFZk1pTGhveG9GZDBNL3FYZHBKcVVCSGJM?=
+ =?utf-8?B?SUdhTUVyVTF2Q2NLWEZBU21TR3prQkNQcHN4ZUF4TE1CZmtVV1laWk8vVFpI?=
+ =?utf-8?B?d0JzakFFRE5ZTTVGa0xtdzRnS2ZvaHNGRnd1dkprcU9PbnNwcGFKZ3NHTnFN?=
+ =?utf-8?B?Vkk1OEpvWEM4ZURsRzJRZnpqWENuRHZoc1BBd2J6a1RYN0JmMXdtM251S2sz?=
+ =?utf-8?B?Qll6U2I5dzh2QVJSKzN4Vm1lY25MeDhPRERFTGZiWEEwRkVnZUR1YjZMU3kw?=
+ =?utf-8?B?RmdiZURpYlRsa2VRc2h0NUY2NFAxMnNJQWYwWEJUNjBGK1BEM2JESFh2VDJj?=
+ =?utf-8?B?OUhuWDJ4YWE2VUZoc0cvOXBQbDJURXBjOGM2SUNBU2cwNmwxaHl6cm0rbk10?=
+ =?utf-8?B?NmJyNUlQcFZpUlNvWkRaRUNWQk1qOUxONUorU0lLQnBUeHh0aVhPdVgvdlRF?=
+ =?utf-8?B?a1VtdmlsYkNGRC9oV0NTQ0g0RHJxeDdoYjBSVlJnTitLYXVLaENPZXJKRWhG?=
+ =?utf-8?B?N3orM25MVmplVWZIQWxxM2g0ZldrUnNRMGF6bnVRdkJCaGI5ekVNc3ppcmhw?=
+ =?utf-8?B?NnpoWkF5QU9ybktnUXgyZURFTWlDUEM3RFNzYi93UHNubUtxaURlYlRkUGl6?=
+ =?utf-8?B?a0lWMDVpOFpsWVRxN0ZqaVFQRkVkTXVKS3FseXdjOFVVR25vT0RmL3dUbisw?=
+ =?utf-8?B?MityeEJDY0VJcVpGTkxKVjNlWS92VG40enVXR25ZQTAzQXFVNDhyQzF5OWJV?=
+ =?utf-8?B?cGlmZndOVklaTlFsVzg3RE1Iei9JNlFaNXcrbVl0YXdlRDF4aW1EWFg1WXdE?=
+ =?utf-8?B?MWNCT2NQZFpaREc1UTRPYk40SDh3ZXIwSVdIcld2N05ib0JhdXpNZGJBT0lv?=
+ =?utf-8?B?cUxwSDR5UzZsTXl1N05SYzQ2cVdNSENNdE5aUmwwM0pHYkVmMjREVTltY0hU?=
+ =?utf-8?B?K0xBQml0alBRQUxTaWwwS21sM2tlVlpZZVBEWitUTVB4TVN6MVdrL0V6ZGdZ?=
+ =?utf-8?B?Vm5VMXIwdnBnVm9xN3NWWm9JWmpTaTlMMXUvKzB0RmVVSEhmYXlETG9jdWdh?=
+ =?utf-8?B?QmFiZ1llVFQrV0d5a1NhT2oxRnBCcVFsNUNpWFBSSWJmdE92U29kcFNMcEZx?=
+ =?utf-8?B?cGd0c084aHlLaEJoOVlUczM5V0RrbjVWZFF5K29EeVJrc3JHZDFiZz09?=
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: da1e181b-16ae-4a2f-d234-08df56c7e2f8
-X-MS-Exchange-CrossTenant-AuthSource: IA4PR12MB461082.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: ca8c2840-9baf-4dd1-ff79-08df56c97ae0
+X-MS-Exchange-CrossTenant-AuthSource: DM4PR12MB5867.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 14:14:21.9438 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 14:25:46.2652 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 72HD+qLiR5dbkUnrPa17vOWT4HRA6ZYMehOVs5NR4o2l5OXE2vk+T85x+EEZO/Z9Ax6toyKlzRKF2qegw9+uxg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR12MB8051
+X-MS-Exchange-CrossTenant-UserPrincipalName: qPYrZ1zMP+mXwUPa+0BdGKN/hPaYjjBAyOjjafKujW/hB9tVoAOlKdZdfDG5nhF2hHA2EaSeSomiHoR73Pj7JQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA3PR12MB8761
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -140,365 +157,65 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 
 
-On 12/9/2026 9:10 PM, Matthew Auld wrote:
-> On 09/12/2026 11:15, Arunpravin Paneer Selvam wrote:
->> When a partially clear (mixed) block is allocated, save its dirty ranges
->> on the block so drivers clear only those instead of the whole block. The
->> ranges are counted first and stored in an exact-size array, so there is
->> no fixed limit. If the allocation fails, the whole block is cleared.
+On 12/10/26 08:07, Joonas Lahtinen wrote:
+> Quoting Lazar, Lijo (2026-12-10 08:06:45)
 >>
->> Only the dirty ranges of a mixed block are cleared and nothing is 
->> cleared
->> twice.
 >>
->> Cc: Matthew Auld <matthew.auld@intel.com>
->> Cc: Christian König <christian.koenig@amd.com>
->> Signed-off-by: Arunpravin Paneer Selvam 
->> <Arunpravin.PaneerSelvam@amd.com>
->
-> Makes sense. You have say re-merged 64G page, and perhaps most is 
-> already cleared, but driver can only take action on something fully 
-> clear, so here we want to expose the extent info which gives the exact 
-> dirty tracking for that page?
->
-> Could we just mostly re-use the extents for this? So put a link in the 
-> extent and just turn that into a list of dirty extents? Then have 
-> something like for_each_dirty(block, &range) API, which just loops 
-> through that list or something?
->
-> As very rough POC: 
-> https://gitlab.freedesktop.org/mwa/kernel/-/commit/eec8e7c126d9c5c0f70ea6ebefa594819d98dc5e
->
-> Thoughts?
-Yes, this approach looks better. Thanks for the suggestion and the PoC. 
-I will incorporate it and send out the next version.
+>> On 10-Dec-26 11:07 AM, Mario Limonciello wrote:
+>>>
+>>>
+>>> On 12/9/26 11:28 PM, Lazar, Lijo wrote:
+>>>>
+>>>>
+>>>> On 10-Dec-26 2:15 AM, Mario Limonciello wrote:
+>>>>> Userspace has no generic way to tell whether a DRM device is a
+>>>>> discrete or an integrated GPU.  A sysfs file can be read directly by
+>>>>> scripts and udev rules, while an IOCTL needs a program to open the
+>>>>> device and issue it.
+>>>>>
+>>>>> Add a gpu_type enum to struct drm_device that drivers can set before
+>>>>> registering the device, and expose it as a read-only gpu_type file on
+>>>>> the card and render nodes.  It reads "integrated" or "discrete".
+>>>>>
+>>>>> The file is only present when a driver sets the type, so a driver that
+>>>>> has not been converted does not report a wrong answer.
+>>>>>
+>>>>> Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
+>>>>> ---
+>>>>>    Documentation/ABI/testing/sysfs-class-drm |  9 ++++++++
+>>>>>    drivers/gpu/drm/drm_sysfs.c               | 38 ++++++++++++++++++++
+>>>>> + ++++++++++
+>>>>>    include/drm/drm_device.h                  | 25 ++++++++++++++++++++
+>>>>>    3 files changed, 72 insertions(+)
+>>>>>
+>>>>> diff --git a/Documentation/ABI/testing/sysfs-class-drm b/
+>>>>> Documentation/ABI/testing/sysfs-class-drm
+>>>>> index d23fed5e29a74..fc28b32357293 100644
+>>>>> --- a/Documentation/ABI/testing/sysfs-class-drm
+>>>>> +++ b/Documentation/ABI/testing/sysfs-class-drm
+>>>>> @@ -6,3 +6,12 @@ Description:
+>>>>>            used to display the boot sequence.  If a display connected to
+>>>>>            the device was used to display the boot sequence the file will
+>>>>>            be present and contain "1".
+>>>>> +
+>>>>> +What:        /sys/class/drm/.../gpu_type
+>>>>
+>>>> Can this be made as a generic dev_type?
+>>>>
+>>>> Thanks,
+>>>> Lijo
+>>>>
+>>>
+>>> Yeah of course.  Where are you going with this?  I wonder is the enum
+>>> sufficient enough when making this generic?
+>>
+>> I thought accel type (+ any variants) could use the same.
+> 
+> dev_type with "iGPU" or "dGPU" returns for integrated and discrete
+> GPUs respectively might make this easier to consume, indeed.
+> 
 
-Thanks,
-Arun.
->
->> ---
->>   drivers/gpu/buddy.c                           | 98 +++++++++++++++----
->>   .../gpu/drm/amd/amdgpu/amdgpu_res_cursor.h    | 44 +++++++++
->>   drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c       | 14 ++-
->>   include/linux/gpu_buddy.h                     | 31 ++++++
->>   4 files changed, 164 insertions(+), 23 deletions(-)
->>
->> diff --git a/drivers/gpu/buddy.c b/drivers/gpu/buddy.c
->> index a1e9f5ebe05af9..e8b857447fa769 100644
->> --- a/drivers/gpu/buddy.c
->> +++ b/drivers/gpu/buddy.c
->> @@ -173,6 +173,18 @@ next_extent(struct gpu_dirty_tracker 
->> *dirty_tracker, u64 offset)
->>       return dirty_extent;
->>   }
->>   +static struct gpu_dirty_extent *
->> +first_overlap_extent(struct gpu_dirty_tracker *dirty_tracker, u64 
->> start)
->> +{
->> +    struct gpu_dirty_extent *dirty_extent;
->> +
->> +    dirty_extent = prev_extent(dirty_tracker, start + 1);
->> +    if (!dirty_extent || dirty_extent->end <= start)
->> +        dirty_extent = next_extent(dirty_tracker, start);
->> +
->> +    return dirty_extent;
->> +}
->> +
->>   static void insert_extent(struct gpu_dirty_tracker *dirty_tracker,
->>                 struct gpu_dirty_extent *dirty_extent)
->>   {
->> @@ -292,16 +304,17 @@ static void gpu_dirty_tracker_mark_dirty(struct 
->> gpu_dirty_tracker *dirty_tracker
->>    * the removed range falls strictly inside it.
->>    */
->>   static void gpu_dirty_tracker_remove_range(struct gpu_dirty_tracker 
->> *dirty_tracker,
->> -                       u64 start, u64 size)
->> +                       u64 start, u64 size,
->> +                       struct gpu_dirty_range *out,
->> +                       unsigned int cap)
->>   {
->>       struct gpu_dirty_extent *dirty_extent, *next;
->>       u64 end = start + size;
->> +    unsigned int i = 0;
->>         gpu_buddy_assert(size);
->>   -    dirty_extent = prev_extent(dirty_tracker, start + 1);
->> -    if (!dirty_extent)
->> -        dirty_extent = next_extent(dirty_tracker, start);
->> +    dirty_extent = first_overlap_extent(dirty_tracker, start);
->>         while (dirty_extent && dirty_extent->start < end) {
->>           struct rb_node *next_node = rb_next(&dirty_extent->rb);
->> @@ -313,10 +326,10 @@ static void 
->> gpu_dirty_tracker_remove_range(struct gpu_dirty_tracker *dirty_track
->>           else
->>               next = NULL;
->>   -        /* Skip a non-overlapping neighbour returned by 
->> prev_extent(). */
->> -        if (extent_end <= start) {
->> -            dirty_extent = next;
->> -            continue;
->> +        if (out && i < cap) {
->> +            out[i].start = max(extent_start, start);
->> +            out[i].end = min(extent_end, end);
->> +            i++;
->>           }
->>             if (extent_start < start && extent_end > end) {
->> @@ -368,6 +381,24 @@ static void 
->> gpu_dirty_tracker_remove_range(struct gpu_dirty_tracker *dirty_track
->>       }
->>   }
->>   +static unsigned int gpu_dirty_tracker_count(struct 
->> gpu_dirty_tracker *dirty_tracker,
->> +                        u64 start, u64 size)
->> +{
->> +    struct gpu_dirty_extent *dirty_extent;
->> +    u64 end = start + size;
->> +    unsigned int n = 0;
->> +
->> +    dirty_extent = first_overlap_extent(dirty_tracker, start);
->> +
->> +    while (dirty_extent && dirty_extent->start < end) {
->> +        n++;
->> +        dirty_extent = rb_entry_safe(rb_next(&dirty_extent->rb),
->> +                         struct gpu_dirty_extent, rb);
->> +    }
->> +
->> +    return n;
->> +}
->> +
->>   static enum gpu_block_state
->>   gpu_dirty_range_state(struct gpu_dirty_tracker *dirty_tracker,
->>                 u64 start, u64 size)
->> @@ -613,9 +644,38 @@ static struct gpu_buddy_block 
->> *gpu_block_alloc(struct gpu_buddy *mm,
->>   static void gpu_block_free(struct gpu_buddy *mm,
->>                  struct gpu_buddy_block *block)
->>   {
->> +    kfree(block->dirty_ranges);
->>       kmem_cache_free(slab_blocks, block);
->>   }
->>   +static void gpu_buddy_remove_dirty(struct gpu_buddy *mm,
->> +                   struct gpu_buddy_block *block)
->> +{
->> +    u64 start = gpu_buddy_block_offset(block);
->> +    u64 size = gpu_buddy_block_size(mm, block);
->> +    struct gpu_dirty_range *ranges = NULL;
->> +    unsigned int num_ranges = 0;
->> +
->> +    if (gpu_buddy_block_is_clear(block))
->> +        return;
->> +
->> +    if (block->has_clear) {
->> +        num_ranges = gpu_dirty_tracker_count(&mm->dirty, start, size);
->> +        if (num_ranges)
->> +            ranges = kmalloc_array(num_ranges, sizeof(*ranges),
->> +                           GFP_KERNEL);
->> +    }
->> +
->> +    gpu_dirty_tracker_remove_range(&mm->dirty, start, size, ranges,
->> +                       num_ranges);
->> +
->> +    if (!ranges)
->> +        return;
->> +
->> +    block->dirty_ranges = ranges;
->> +    block->num_dirty_ranges = num_ranges;
->> +}
->> +
->>   static struct gpu_buddy_block *
->>   rbtree_get_free_block(const struct rb_node *node)
->>   {
->> @@ -758,6 +818,10 @@ static void __mark_free(struct gpu_buddy *mm,
->>               struct gpu_buddy_block *block,
->>               enum gpu_block_state block_state)
->>   {
->> +    kfree(block->dirty_ranges);
->> +    block->dirty_ranges = NULL;
->> +    block->num_dirty_ranges = 0;
->> +
->>       if (gpu_buddy_block_is_allocated(block))
->> mm->used_scoreboard[gpu_buddy_block_order(block)]--;
->>   @@ -1634,18 +1698,12 @@ static int __alloc_range(struct gpu_buddy *mm,
->>             if (contains(start, end, block_start, block_end)) {
->>               if (gpu_buddy_block_is_free(block)) {
->> -                u64 block_offset;
->>                   u64 block_size;
->>                     block_size = gpu_buddy_block_size(mm, block);
->> -                block_offset = gpu_buddy_block_offset(block);
->> -
->> -                if (!gpu_buddy_block_is_clear(block))
->> - gpu_dirty_tracker_remove_range(&mm->dirty,
->> -                                       block_offset,
->> -                                       block_size);
->> -
->> +                gpu_buddy_remove_dirty(mm, block);
->>                   mark_allocated(mm, block);
->> +
->>                   total_allocated += block_size;
->>                   mm->avail -= block_size;
->>   @@ -1901,7 +1959,8 @@ int gpu_buddy_block_trim(struct gpu_buddy *mm,
->>           if (!was_clear) {
->>               gpu_dirty_tracker_remove_range(&mm->dirty,
->>                                  gpu_buddy_block_offset(block),
->> -                               gpu_buddy_block_size(mm, block));
->> +                               gpu_buddy_block_size(mm, block),
->> +                               NULL, 0);
->>           }
->>           if (was_clear)
->>               block->header |= GPU_BUDDY_HEADER_CLEAR;
->> @@ -2112,10 +2171,7 @@ int gpu_buddy_alloc_blocks(struct gpu_buddy *mm,
->>               goto err_free;
->>           } while (1);
->>   -        if (!gpu_buddy_block_is_clear(block))
->> -            gpu_dirty_tracker_remove_range(&mm->dirty,
->> -                               gpu_buddy_block_offset(block),
->> -                               gpu_buddy_block_size(mm, block));
->> +        gpu_buddy_remove_dirty(mm, block);
->>             mark_allocated(mm, block);
->>           mm->avail -= gpu_buddy_block_size(mm, block);
->> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_res_cursor.h 
->> b/drivers/gpu/drm/amd/amdgpu/amdgpu_res_cursor.h
->> index 6650b1194c0f2c..e9a1f27ae3c346 100644
->> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_res_cursor.h
->> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_res_cursor.h
->> @@ -192,4 +192,48 @@ static inline bool amdgpu_res_cleared(struct 
->> amdgpu_res_cursor *cur)
->>       return true;
->>   }
->>   +/**
->> + * amdgpu_res_next_dirty - find the next dirty range
->> + *
->> + * @cur: the cursor to check
->> + * @skip: returns the number of clean bytes to skip from @cur
->> + * @len: returns the number of dirty bytes after @skip, 0 if none
->> + *
->> + * Find the next range at @cur that needs clearing, using the dirty 
->> ranges
->> + * stored by the buddy allocator. The whole node is dirty if none 
->> are stored.
->> + */
->> +static inline void amdgpu_res_next_dirty(struct amdgpu_res_cursor *cur,
->> +                     u64 *skip, u64 *len)
->> +{
->> +    const struct gpu_dirty_range *ranges;
->> +    unsigned int num_ranges, i;
->> +
->> +    *skip = 0;
->> +    *len = cur->size;
->> +
->> +    if (cur->mem_type != TTM_PL_VRAM)
->> +        return;
->> +
->> +    ranges = gpu_buddy_block_dirty_ranges(cur->node, &num_ranges);
->> +    if (!ranges)
->> +        return;
->> +
->> +    for (i = 0; i < num_ranges; i++) {
->> +        if (ranges[i].end <= cur->start)
->> +            continue;
->> +        if (ranges[i].start >= cur->start + cur->size)
->> +            break;
->> +        if (ranges[i].start > cur->start) {
->> +            *skip = ranges[i].start - cur->start;
->> +            *len = 0;
->> +        } else {
->> +            *len = min_t(u64, ranges[i].end - cur->start, cur->size);
->> +        }
->> +        return;
->> +    }
->> +
->> +    *skip = cur->size;
->> +    *len = 0;
->> +}
->> +
->>   #endif
->> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c 
->> b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
->> index 30ec5cb9ddf5c4..bab8230d4ee771 100644
->> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
->> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
->> @@ -2684,16 +2684,26 @@ int amdgpu_ttm_clear_buffer(struct 
->> amdgpu_ttm_buffer_entity *entity,
->>         mutex_lock(&entity->lock);
->>       while (dst.remaining) {
->> +        u64 cur_size, to, skip, len;
->>           struct dma_fence *next;
->> -        uint64_t cur_size, to;
->>             if (consider_clear_status && amdgpu_res_cleared(&dst)) {
->>               amdgpu_res_next(&dst, dst.size);
->>               continue;
->>           }
->>   +        /* Only clear the dirty parts of a partially clear block */
->> +        skip = 0;
->> +        len = dst.size;
->> +        if (consider_clear_status)
->> +            amdgpu_res_next_dirty(&dst, &skip, &len);
->> +        if (!len) {
->> +            amdgpu_res_next(&dst, skip);
->> +            continue;
->> +        }
->> +
->>           /* Never fill more than 256MiB at once to avoid timeouts */
->> -        cur_size = min(dst.size, 256ULL << 20);
->> +        cur_size = min(len, 256ULL << 20);
->>             r = amdgpu_ttm_map_buffer(entity, &bo->tbo, 
->> bo->tbo.resource, &dst,
->>                         0, false, &cur_size, &to, &vm_needs_flush, 
->> false);
->> diff --git a/include/linux/gpu_buddy.h b/include/linux/gpu_buddy.h
->> index 8037f5a0feb137..bd5a943fd01fbc 100644
->> --- a/include/linux/gpu_buddy.h
->> +++ b/include/linux/gpu_buddy.h
->> @@ -78,6 +78,19 @@ enum gpu_block_state {
->>       GPU_BLOCK_CLEAR = 2,
->>   };
->>   +/**
->> + * struct gpu_dirty_range - a dirty address range inside an 
->> allocated block
->> + *
->> + * A dirty range of a partially clear block that the driver must clear.
->> + *
->> + * @start: absolute start address of the range
->> + * @end: absolute end address of the range
->> + */
->> +struct gpu_dirty_range {
->> +    u64 start;
->> +    u64 end;
->> +};
->> +
->>   /**
->>    * struct gpu_buddy_block - Block within a buddy allocator
->>    *
->> @@ -146,6 +159,8 @@ struct gpu_buddy_block {
->>        * GPU_BUDDY_NO_FREE_ORDER if none. Protected by the driver lock.
->>        */
->>       s8 subtree_max_free_order;
->> +    unsigned int num_dirty_ranges;
->> +    struct gpu_dirty_range *dirty_ranges;
->>   };
->>     #define GPU_BUDDY_NO_FREE_ORDER (-1)
->> @@ -153,6 +168,22 @@ struct gpu_buddy_block {
->>   /* Order-zero must be at least SZ_4K */
->>   #define GPU_BUDDY_MAX_ORDER (63 - 12)
->>   +/**
->> + * gpu_buddy_block_dirty_ranges - dirty sub-ranges of an allocated 
->> block
->> + * @block: allocated block
->> + * @num_ranges: returns the number of entries
->> + *
->> + * Returns the dirty ranges of a partially clear block, or NULL if none
->> + * are stored. In that case a dirty block must be cleared entirely.
->> + */
->> +static inline const struct gpu_dirty_range *
->> +gpu_buddy_block_dirty_ranges(const struct gpu_buddy_block *block,
->> +                 unsigned int *num_ranges)
->> +{
->> +    *num_ranges = block->num_dirty_ranges;
->> +    return block->dirty_ranges;
->> +}
->> +
->>   /**
->>    * struct gpu_dirty_extent - a contiguous dirty address range
->>    *
->
+As we have other types of accelerators besides GPUs, I'm cautious to use 
+GPU in the name.
 
+That's why I intentionally picked 'integrated' and 'discrete'.
