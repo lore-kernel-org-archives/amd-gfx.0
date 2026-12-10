@@ -2,80 +2,47 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A30260A3814
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB8DF60A381A
 	for <amd-gfx@archiver.kernel.org>; Thu, 10 Dec 2026 14:00:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y5FnRUMb
+	dkim=pass (2048-bit key, unprotected) header.d=ai-b.eu header.i=@ai-b.eu header.a=rsa-sha256 header.s=a1 header.b=TADsjUdw
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 01F1B112B11;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7D402112B1C;
 	Thu, 10 Dec 2026 13:59:55 +0000 (UTC)
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com
- [209.85.221.53])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1E92E10E051
- for <amd-gfx@lists.freedesktop.org>; Thu, 10 Dec 2026 13:38:28 +0000 (UTC)
-Received: by mail-wr1-f53.google.com with SMTP id
- ffacd0b85a97d-4a357b1c649so1365370f8f.3
- for <amd-gfx@lists.freedesktop.org>; Thu, 10 Dec 2026 05:38:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796909906; x=1797514706; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:sender:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=eg7VBH25fJr0Zi6hpRGj3VdKJI8JFpqsMfVxW6woTA0=;
- b=Y5FnRUMbMkbeYB7iwKN5A4Gu3JpQMMOCHt7CvUuJSLsu6xHoV4xwJKAHW2kWwEyxcq
- eT2AykOyAf+TAR4bE1iDfeizMbWdSOs3T7tF07911tWoT0sRS+px3tiVyDMiBYvU0bNT
- g9S6fDBpT0zvZqmMG+bkKL5wITU8VmqMZqndwDOXF0VSwUc2b27Y0EXz3GKTNf+naJYN
- nyX7i4I5URLBwGAdBuXZ+mp7x9AYHTqEsNoudh+Cc5WqJjgWyfZBgtyCGRLb7CZ0MTm7
- 3iPvq37X+Rs9Dglsi+uahP+ma3lWv8eW/UFchjrWDlXZl8mI4QGMudlHQJN9jWtqrv3P
- tFCw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796909906; x=1797514706;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:sender:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=eg7VBH25fJr0Zi6hpRGj3VdKJI8JFpqsMfVxW6woTA0=;
- b=M51TaSOGpaakvkZGcELWMGhlEiaLBYqL2r1QWVcpgSh+bmetATmcUVQAAwDyyINt2j
- En0yzx3aZ4+gA68ecwMCfghY9VHFsv0mUFyoSQqxkRIjML+QpROoM2tDf/nopIzZDfoL
- Mpz+CcDq8rAIMhph7zTuu6bpYZ30FEyBzqvaivFaNjMsr0MFfUroxA70Wvm4ILW6Xo/L
- nVxrgjyNu/9aUzOGYiAOLZr5XBIjF8djSGWbpctmKexKeBMxwQMAjw7QmIag79EBN9Rq
- RsYVkFHCuOXqmDFc6I8bkkBObkteN7figDaFA74Go8g8xjEAxcPf57BD5OVj+CvL5fK+
- DqjQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErGCxU0h22yN4j82MXesYaM5NQg5cwESdu6KZYpZ5YxKRRl07cy1QJQDcrJz6tmfc9C0jYLt8sBa@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z8zF5XRks6fj6LuQBBsFQ6cr51hUv6dseFBWc3FAYwlwJTAx0Td
- fjDGparpxXbtjwC9JujRYbraB1o6mEpEwnuK7foP0PC6tjj5tPDsHloT
-X-Gm-Gg: AZFdTZfMSdMZQ4hruL67nxMx47OXEn+5s7j7c9scN3rtsX9rgkDlj7PtF2ssK3vJikh
- sZS/3YfHwA4QYDYWOFrFQaeHcipP+IcT/eTYErS/p/21EluPEqTQyC7qDVw5qSE4VeAUtQ0/ifZ
- 18uzG6mEPF08thOCFdOJcDATZAHOJcg6iPDWj0vWOIZGVzoQXmp1ZhCMTPiEwUe7jYswCnJ+WtM
- 4ls7ZXFlgVWLrWJNo/x5R0yodRaq1Yt941YdoymBJpeDpHX7Erw9Vi6ZoT9wgznIWa3gtaykeU5
- 1gyzA2iZi/hH/DkXsnMCW0psF+7Car/aEVF30Uic4z7Ox0Yvhqs6PtUVfrcEvqUMRwC1mjK8SGc
- V//WVFRFh4A+3ml9ncntP23Z86iW3KT/Te3kytPfoMAN8v7nhkn2eiiqt+/pGgPd/yAYMQAqNLa
- xwRIdh794UcCUJeG5YIlviO7Wx0vzvCYBvMX4FtK1IZJtSJ8vdh2EuEDfJrSInMhVWETc8qHDRg
- NJniZOeZ7+CV12q1fUwPY/m52Kzd9RGuf8scT+cin2cBzc4uvRkynIH/M833Pc02uOtLzy2bl/s
- msf5SnNoc6GFWFxZxo+I8x/oXYnbcZV4dGjpeGrDe2hnGBevRCLRm/3iCQOEe4XGFS0X6niVp2c
- BADu2FuPln99IasA=
-X-Received: by 2002:a05:600c:a00d:b0:4bb:f74e:eafc with SMTP id
- 5b1f17b1804b1-4bc0ed28b87mr119388605e9.31.1796909906206; 
- Thu, 10 Dec 2026 05:38:26 -0800 (PST)
-Received: from nixos-office (bl22-190-205.dsl.telepac.pt. [2.83.190.205])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bc1b4b6d5asm79974535e9.7.2026.12.10.05.38.24
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 10 Dec 2026 05:38:25 -0800 (PST)
-From: Julian Braha <julianbraha@gmail.com>
-To: harry.wentland@amd.com, sunpeng.li@amd.com, alexander.deucher@amd.com,
- christian.koenig@amd.com, airlied@gmail.com, simona@ffwll.ch,
- austin.zheng@amd.com
-Cc: siqueira@igalia.com, ivan.lipski@amd.com, gaghik.khachatrian@amd.com,
- dillon.varone@amd.com, chuanyu.tseng@amd.com, linux-kernel@vger.kernel.org,
- amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- Julian Braha <julianbraha@gmail.com>
-Subject: [PATCH] drm/amd/display: cleanup dead dcn10_dwb.c
-Date: Thu, 10 Dec 2026 13:38:22 +0000
-Message-ID: <20261210133822.555802-1-julianbraha@gmail.com>
-X-Mailer: git-send-email 2.56.1
+X-Greylist: delayed 422 seconds by postgrey-1.36 at gabe;
+ Thu, 10 Dec 2026 10:28:35 UTC
+Received: from smtpdh19-2.aruba.it (smtpdh19-2.aruba.it [62.149.155.149])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 838861129D6
+ for <amd-gfx@lists.freedesktop.org>; Thu, 10 Dec 2026 10:28:35 +0000 (UTC)
+Received: from [10.0.0.80] ([93.43.221.111]) by Aruba SMTP with ESMTPSA
+ id bbHFxFCfS1OaIbbHFxmbto; Thu, 10 Dec 2026 11:21:29 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ai-b.eu; s=a1;
+ t=1796898090; bh=bBLFfm3Gs/MU/NL5B8TriBsI0GNdcUEd3gyGjBwfq7Q=;
+ h=Date:MIME-Version:To:From:Subject:Content-Type;
+ b=TADsjUdw5XmXik0NgtQ7xsGC1sfOLNYws5iQU/Ae1je9yKn+MYL1TxmyBW15M+HeR
+ FWxtdwOw2zd0yZV/d4Tq6Q+8etkWc/bWYzEkhsgZgaRXlXIsx45B0661Br5OgGT+aJ
+ ENVZWqkbuJkYUtGA3M1Z6txn/NeTfu8xKZmaXGxcKpUt0oIlttq9dpOQG21rSaDDTB
+ KrJkjESQPtNtyY/tBN879jEMpvqYogWIeKdVIq/5jxF/odBTzdbK9aRlImOGKxjLxH
+ 5XMBJn0pugoVIpqlVrR95S/mA0GOIIDO2g9kcqvS5jqrl3qCR/98DdipY0DZylSHLI
+ 6mA02trWHeHeg==
+Message-ID: <76959eee-d71e-4281-97a0-2b7146e8f9ba@ai-b.eu>
+Date: Thu, 10 Dec 2026 11:21:29 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Content-Language: it-IT
+To: support@ultralytics.com, amd-gfx@lists.freedesktop.org
+Cc: "giovanni.mica@hotmail.it" <giovanni.mica@hotmail.it>,
+ Claudio Sizzi <claudio@pietrapiana.it>
+From: =?UTF-8?Q?Progetto_AI-B=C2=AE?= <info@ai-b.eu>
+Subject: =?UTF-8?Q?Technical_Bug_Report_=E2=80=93_AMD_Radeon_AI_PRO_R9700_?=
+ =?UTF-8?Q?=E2=80=93_GPU_Resets=2C_AMDGPU_Timeout_Issues_and_Severe_YOLO_Tra?=
+ =?UTF-8?Q?ining_Delays_=7C_AI-B=2Eeu?=
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-CMAE-Envelope: MS4xfF1CKR35Qz94yp6lwGVC4SDmhmxHrfEiQMl7Z+eonDrYLkTNpn7YgNTs1ogv1BEJv+DD9lqSCblgelMAju0Vc8/utUyBimzB6zON3A9mnIPHUW9J22Jc
+ eBnbes4XQceZVdcdqvdK8VShroU2t9nGdY3OVwtHLPMoQTiZZzrTNeoK15pMMS6yvmqJlwLEaHFBhOLWOYLj7L1rIcv6WYTR0UcbJG4ha3MdP/HvOxEMOCqb
+ Npy5RX9AMTa81W1JH1VcR2Wxz+D7Kt+Os24pXpJ2oafxaIks9kndcFPy1cXGxNND
 X-Mailman-Approved-At: Thu, 10 Dec 2026 13:59:41 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -87,165 +54,262 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_INVALID,DKIM_SIGNED,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-dcn10_dwb.c has been dead code since it was introduced in
-commit 345429a67c48 ("drm/amd/display: Add DCN2 DWB") and it may have been
-checked in with the commit accidentally.
+Dear AMD, GIGABYTE, Ultralytics and PyTorch Engineering Teams,
 
-No Makefile builds it, and no C file includes it.
-Let's remove this dead file.
+My name is Giovanni, and I am one of the developers of AI-B.eu, an 
+artificial intelligence project dedicated to wildfire prevention, early 
+smoke detection and environmental monitoring.
 
-Signed-off-by: Julian Braha <julianbraha@gmail.com>
----
- .../gpu/drm/amd/display/dc/dcn10/dcn10_dwb.c  | 131 ------------------
- 1 file changed, 131 deletions(-)
- delete mode 100644 drivers/gpu/drm/amd/display/dc/dcn10/dcn10_dwb.c
+We recently upgraded our AI training workstation from an NVIDIA GeForce 
+RTX 3060 12 GB to a GIGABYTE Radeon AI PRO R9700 32 GB, specifically to 
+improve training performance and enable larger neural network workloads.
 
-diff --git a/drivers/gpu/drm/amd/display/dc/dcn10/dcn10_dwb.c b/drivers/gpu/drm/amd/display/dc/dcn10/dcn10_dwb.c
-deleted file mode 100644
-index e9efbb49586e..000000000000
---- a/drivers/gpu/drm/amd/display/dc/dcn10/dcn10_dwb.c
-+++ /dev/null
-@@ -1,131 +0,0 @@
--/*
-- * Copyright 2012-17 Advanced Micro Devices, Inc.
-- *
-- * Permission is hereby granted, free of charge, to any person obtaining a
-- * copy of this software and associated documentation files (the "Software"),
-- * to deal in the Software without restriction, including without limitation
-- * the rights to use, copy, modify, merge, publish, distribute, sublicense,
-- * and/or sell copies of the Software, and to permit persons to whom the
-- * Software is furnished to do so, subject to the following conditions:
-- *
-- * The above copyright notice and this permission notice shall be included in
-- * all copies or substantial portions of the Software.
-- *
-- * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-- * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-- * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
-- * THE COPYRIGHT HOLDER(S) OR AUTHOR(S) BE LIABLE FOR ANY CLAIM, DAMAGES OR
-- * OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
-- * ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
-- * OTHER DEALINGS IN THE SOFTWARE.
-- *
-- * Authors: AMD
-- *
-- */
--
--#include "reg_helper.h"
--#include "resource.h"
--#include "dwb.h"
--#include "dcn10_dwb.h"
--
--
--#define REG(reg)\
--	dwbc10->dwbc_regs->reg
--
--#define CTX \
--	dwbc10->base.ctx
--
--#undef FN
--#define FN(reg_name, field_name) \
--	dwbc10->dwbc_shift->field_name, dwbc10->dwbc_mask->field_name
--
--#define TO_DCN10_DWBC(dwbc_base) \
--	container_of(dwbc_base, struct dcn10_dwbc, base)
--
--static bool dwb1_get_caps(struct dwbc *dwbc, struct dwb_caps *caps)
--{
--	(void)dwbc;
--	if (caps) {
--		caps->adapter_id = 0;	/* we only support 1 adapter currently */
--		caps->hw_version = DCN_VERSION_1_0;
--		caps->num_pipes = 2;
--		memset(&caps->reserved, 0, sizeof(caps->reserved));
--		memset(&caps->reserved2, 0, sizeof(caps->reserved2));
--		caps->sw_version = dwb_ver_1_0;
--		caps->caps.support_dwb = true;
--		caps->caps.support_ogam = false;
--		caps->caps.support_wbscl = true;
--		caps->caps.support_ocsc = false;
--		return true;
--	} else {
--		return false;
--	}
--}
--
--static bool dwb1_enable(struct dwbc *dwbc, struct dc_dwb_params *params)
--{
--	(void)params;
--	struct dcn10_dwbc *dwbc10 = TO_DCN10_DWBC(dwbc);
--
--	/* disable first. */
--	dwbc->funcs->disable(dwbc);
--
--	/* disable power gating */
--	REG_UPDATE_5(WB_EC_CONFIG, DISPCLK_R_WB_GATE_DIS, 1,
--		 DISPCLK_G_WB_GATE_DIS, 1, DISPCLK_G_WBSCL_GATE_DIS, 1,
--		 WB_LB_LS_DIS, 1, WB_LUT_LS_DIS, 1);
--
--	REG_UPDATE(WB_ENABLE, WB_ENABLE, 1);
--
--	return true;
--}
--
--static bool dwb1_disable(struct dwbc *dwbc)
--{
--	struct dcn10_dwbc *dwbc10 = TO_DCN10_DWBC(dwbc);
--
--	/* disable CNV */
--	REG_UPDATE(CNV_MODE, CNV_FRAME_CAPTURE_EN, 0);
--
--	/* disable WB */
--	REG_UPDATE(WB_ENABLE, WB_ENABLE, 0);
--
--	/* soft reset */
--	REG_UPDATE(WB_SOFT_RESET, WB_SOFT_RESET, 1);
--	REG_UPDATE(WB_SOFT_RESET, WB_SOFT_RESET, 0);
--
--	/* enable power gating */
--	REG_UPDATE_5(WB_EC_CONFIG, DISPCLK_R_WB_GATE_DIS, 0,
--		 DISPCLK_G_WB_GATE_DIS, 0, DISPCLK_G_WBSCL_GATE_DIS, 0,
--		 WB_LB_LS_DIS, 0, WB_LUT_LS_DIS, 0);
--
--	return true;
--}
--
--const struct dwbc_funcs dcn10_dwbc_funcs = {
--	.get_caps			= dwb1_get_caps,
--	.enable				= dwb1_enable,
--	.disable			= dwb1_disable,
--	.update				= NULL,
--	.set_stereo			= NULL,
--	.set_new_content		= NULL,
--	.set_warmup			= NULL,
--	.dwb_set_scaler			= NULL,
--};
--
--void dcn10_dwbc_construct(struct dcn10_dwbc *dwbc10,
--		struct dc_context *ctx,
--		const struct dcn10_dwbc_registers *dwbc_regs,
--		const struct dcn10_dwbc_shift *dwbc_shift,
--		const struct dcn10_dwbc_mask *dwbc_mask,
--		int inst)
--{
--	dwbc10->base.ctx = ctx;
--
--	dwbc10->base.inst = inst;
--	dwbc10->base.funcs = &dcn10_dwbc_funcs;
--
--	dwbc10->dwbc_regs = dwbc_regs;
--	dwbc10->dwbc_shift = dwbc_shift;
--	dwbc10->dwbc_mask = dwbc_mask;
--}
+Unfortunately, despite the considerable hardware capabilities of this 
+professional GPU, we have encountered significant stability and 
+performance issues during YOLO model training.
+
+Following an extensive technical investigation, we would like to 
+formally report our findings and request coordinated support from the 
+engineering teams responsible for the GPU, AMDGPU, ROCm, PyTorch and 
+Ultralytics.
+
+1. HARDWARE AND SOFTWARE CONFIGURATION
+
+- GPU: GIGABYTE Radeon AI PRO R9700 AI TOP 32G
+- GPU architecture: RDNA 4 – gfx1201
+- GPU memory: 32 GB GDDR6
+- VBIOS: F40
+- CPU: AMD Ryzen 5 3600
+- Motherboard: ASUS PRIME B550M-K
+- BIOS: 4304
+- Power supply: 850 W Gold, with native GPU power connection
+- Operating system: Ubuntu MATE 26.04.1 LTS
+- Linux kernel: 7.0.0-48-generic
+- Graphics driver: AMDGPU
+- Mesa: 26.2.4
+- ROCm: 10.2.0
+- PyTorch: 2.15.0+rocm10.2.0
+- HIP: 7.17.26434
+- Torchvision: 0.29.2
+- Torchaudio: 2.11.1
+- Python: 3.14.4
+- Ultralytics: 8.4.231
+
+2. CRITICAL GPU STABILITY ISSUE
+
+During YOLO26 segmentation training, particularly when increasing the 
+batch size, the GPU repeatedly becomes unresponsive.
+
+The desktop session crashes, the display turns black, GPU memory 
+contents are lost, and the graphical environment subsequently restarts.
+
+The Linux kernel reports errors including:
+
+- ring gfx_0.0.0 timeout
+- GPU reset begin
+- MES failed to respond to msg=REMOVE_QUEUE
+- Failed to remove KFD queues
+- VRAM is lost due to GPU reset
+- device wedged, but recovered through reset
+
+In some cases, multiple consecutive GPU resets are required before the 
+system recovers.
+
+This behavior is particularly concerning because exceeding the available 
+GPU memory should normally produce a controlled out-of-memory exception 
+rather than a GPU reset and the loss of the active desktop session.
+
+3. AMDGPU TIMEOUT INVESTIGATION
+
+During our investigation, we discovered that the installed AMDGPU driver 
+reports a default GPU lockup timeout of only 2,000 milliseconds.
+
+We performed a series of controlled tests by modifying the AMDGPU kernel 
+timeout parameters.
+
+The results were as follows:
+
+Default GFX timeout: 2 seconds
+
+- YOLO26m-seg, batch 7: training successfully started and ran for more 
+than 17 minutes.
+- YOLO26m-seg, batch 8: GPU instability and resets.
+- YOLO26m-seg, batch 14: GPU instability and resets.
+
+Modified timeout configuration:
+
+amdgpu.lockup_timeout=10000,60000,10000,10000
+
+- Batch 8: successfully started.
+- Batch 14: successfully started.
+- Batch 16: GPU instability remained.
+
+Further modified timeout configuration:
+
+amdgpu.lockup_timeout=30000,60000,10000,10000
+
+- Batch 16: successfully started and progressed into training.
+
+These results indicate a strong relationship between the AMDGPU timeout 
+configuration and the observed GPU instability.
+
+However, increasing watchdog timeouts should be considered a workaround 
+rather than a definitive correction. We would like to understand whether 
+the original failures are caused by excessive kernel execution times, 
+GPU scheduling problems, resource contention, premature timeout 
+detection or another issue within the AMD software stack.
+
+Long-duration stability validation is still ongoing.
+
+4. SIGNIFICANT TRAINING INITIALIZATION AND EPOCH TRANSITION DELAYS
+
+In addition to the GPU reset problem, we have observed substantial delays:
+
+- After Ultralytics displays “Starting training” and before the first 
+training iteration begins.
+- Between the completion of one training epoch and the beginning of the 
+next.
+- During the initial preparation of GPU workloads.
+
+These delays were not observed to the same extent with our previous 
+NVIDIA RTX 3060 12 GB GPU.
+
+The delays remain noticeable even when ordinary per-epoch validation is 
+disabled using val=False.
+
+We suspect that one or more of the following components may contribute 
+to this behavior:
+
+- MIOpen convolution algorithm selection.
+- GPU kernel compilation and caching.
+- HIP runtime initialization.
+- PyTorch GPU memory allocation and synchronization.
+- GPU memory cache cleanup and subsequent reallocation.
+- Ultralytics training-loop operations.
+- AMDGPU scheduling and preemption.
+
+These are currently working hypotheses, not confirmed root causes. We 
+would appreciate assistance in identifying the precise operations 
+responsible for the delays and recommendations for profiling them.
+
+5. TRAINING PERFORMANCE
+
+Our dataset contains 34,817 training images and 31,860 validation 
+images, with 15 object classes.
+
+Using YOLO26m-seg at an image size of 1024 pixels and Automatic Mixed 
+Precision enabled, we observed approximately:
+
+- Batch 7: 2.9 iterations per second.
+- Batch 8: 2.4 iterations per second, approximately 30 minutes per epoch.
+- Batch 14: 1.5 iterations per second, approximately 24.6 GB of reported 
+GPU memory usage.
+- Batch 16: 1.3 iterations per second, with an estimated epoch duration 
+of approximately 26–28 minutes.
+
+Although the larger batch sizes are now usable with modified timeouts, 
+the observed initialization and epoch transition delays remain a concern.
+
+We would like to determine whether additional performance optimizations 
+are required for the Radeon AI PRO R9700 and its gfx1201 architecture.
+
+6. TROUBLESHOOTING ALREADY PERFORMED
+
+Before submitting this report, we conducted extensive troubleshooting, 
+including:
+
+- Replacement of the previous power supply with an 850 W Gold unit.
+- Removal of the previous NVIDIA proprietary graphics driver stack.
+- Linux kernel update.
+- Mesa graphics stack update.
+- Verification of available ROCm updates.
+- Verification of PyTorch and ROCm Python package versions.
+- Python dependency integrity checks.
+- GPU temperature and power monitoring.
+- PCIe connection verification.
+- GPU memory testing.
+- FP16 matrix multiplication stress testing.
+- Combined GPU computation and memory stress testing with approximately 
+25.26 GiB allocated.
+- Synthetic neural network training with forward and backward propagation.
+- Testing with Automatic Mixed Precision disabled.
+- Testing with SGD instead of MuSGD.
+- Testing with TORCH_BLAS_PREFER_HIPBLASLT=0.
+- Controlled AMDGPU timeout modifications.
+
+The GPU memory tests did not detect errors within the tested memory 
+regions, and the synthetic workloads completed successfully. These 
+results do not completely exclude hardware defects, but the failures 
+appear to depend strongly on the actual YOLO training workload and 
+driver timeout configuration.
+
+7. REPRODUCTION COMMAND
+
+The following command represents our current training workload:
+
+yolo segment train data=/home/ginevra/Desktop/dataset/data.yaml 
+model=yolo26m-seg.pt imgsz=1024 epochs=350 batch=16 cache=disk 
+patience=0 workers=10 amp=True optimizer=auto device=0 val=False 
+save_period=50 flipud=0.0 fliplr=0.5 close_mosaic=50 translate=0.05 
+cos_lr=True
+
+The workload uses a custom instance segmentation dataset.
+
+8. REQUEST FOR ENGINEERING INVESTIGATION
+
+We kindly request that the relevant engineering teams investigate:
+
+1. AMDGPU lockup timeout behavior on RDNA 4 professional GPUs under 
+Linux kernel 7.0.
+2. GPU resets involving the graphics ring and MES queue management.
+3. Potential compatibility or optimization issues affecting ROCm-based 
+YOLO training.
+4. Excessive delays before the first training iteration.
+5. Excessive delays between consecutive training epochs.
+6. MIOpen kernel compilation, algorithm selection and caching behavior.
+7. GPU memory allocation and synchronization overhead.
+8. Recommended stable software configurations specifically validated for 
+the Radeon AI PRO R9700.
+9. Potential driver, firmware, ROCm, PyTorch or Ultralytics corrections 
+that could eliminate the need for extended watchdog timeouts.
+
+Given the professional positioning of this GPU and its intended use for 
+artificial intelligence workloads, we believe these issues deserve a 
+coordinated technical investigation.
+
+Our project is dedicated to wildfire prevention and early detection, 
+where the reliability, accuracy and continuity of AI development are 
+particularly important.
+
+We selected this GPU because of its 32 GB memory capacity and its 
+potential for professional AI workloads. We would therefore appreciate 
+assistance in achieving stable and efficient operation without relying 
+on undocumented or manually tuned workarounds.
+
+We are available to provide diagnostic logs, kernel traces, hardware 
+information, GPU coredumps and additional controlled benchmark results.
+
+Thank you for your attention. We look forward to receiving technical 
+feedback and recommendations from your engineering teams.
+
+Kind regards,
+
+Giovanni Pio
+AI-B.eu Development Team
+Artificial Intelligence for Wildfire Prevention and Early Detection
+
+Website: https://ai-b.eu
+
+Italy
+
 -- 
-2.56.1
+Progetto AI-B®
+Artificial Intelligence for Bushfires
 
