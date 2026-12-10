@@ -2,43 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E3B6606A31A
-	for <amd-gfx@archiver.kernel.org>; Thu, 10 Dec 2026 04:48:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4134606A31A
+	for <amd-gfx@archiver.kernel.org>; Thu, 10 Dec 2026 04:48:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QI37aeyS
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WOgBp1jk
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1505A10E7CE;
-	Thu, 10 Dec 2026 04:48:47 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5DCAB10E25A;
+	Thu, 10 Dec 2026 04:48:51 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3485F10E695
- for <amd-gfx@lists.freedesktop.org>; Thu, 10 Dec 2026 04:48:40 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4E9E010E696;
+ Thu, 10 Dec 2026 04:48:45 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 33E0B61213;
- Thu, 10 Dec 2026 04:48:39 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE2941F0092B;
- Thu, 10 Dec 2026 04:48:38 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id C6D4F612DE;
+ Thu, 10 Dec 2026 04:48:44 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 622201F0092B;
+ Thu, 10 Dec 2026 04:48:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796878118;
- bh=j2LmXhJF4iP7roTKm/kRn9bcoyX0tVH7PTTzs0uDvIw=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=QI37aeySyIkeuZG2XXT5nF9IOdCv5F8rd3I9P22qTfROwI6oiRkkPDAZ6gBHc0qa3
- HDFmO69n21qVtq/PzPQZ+D9U0m0PULK4ebrDNxZyAy8um4vqDdlXKyh3S+L1D7HIPF
- RBK/nsFa2f+zn9E/MdYwYcvBW2bCetxuMq9N/Ls1T6YxMkqzv7u6Vhv6oxZpEWEI3h
- ZXRN3hHbQTa6AFCDBV2VGs7inkmxjOCcjP0f0F3RwYa6p9StFadCNLEsQEPugjf02i
- GgcLm8aK8rlPgqi8av/GGOemPael6BYGjqx3D/lf/OFFQJhT9350NBUACUkBVz5n9L
- DjlMj50PmjdxA==
-Message-ID: <sashiko-outbox-260200@kernel.org>
+ s=k20260515; t=1796878124;
+ bh=hzG+k5dUAiQBkDRYRECCjnqSQeL4s9zoeWBMFZZrHyQ=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=WOgBp1jkJFzSyjkrcKKQkCIvPeX54qXxb/Yx7GtfIBdOglPhqAbTg4osGHQ1dl8ew
+ ldjdXBH0QDj8T+ED03AE51JuPsMcYi2S1vQ2Mvun+T74C6kcX4ApiRvogLNxiXE58Y
+ N5yoztvXUoXKm+csEVojC6V3f3WL2NeYwqwZQGCN1lLXeIJB9V7ylnxva8ltRrpw+b
+ /0UhVYc3vy7LHQR8i47cnVZYzP36OdVlv9AeK94v6fmJZ763yG9Erq8f46LqJdG4v4
+ 6BjpGxL3bYrKNs1yFKk/AeOL2lrG/lU/pZ0HLM24mtRQAvnIIIon6c99/gDEGZSfiR
+ ZB0qzbH9vnvRw==
+Message-ID: <sashiko-outbox-260201@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 7/9] drm/amdgpu: wire NVE into IP discovery
-To: "Ruijing Dong" <ruijing.dong@amd.com>, amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261210042743.1253273-8-ruijing.dong@amd.com>
-References: <20261210042743.1253273-1-ruijing.dong@amd.com>
- <20261210042743.1253273-8-ruijing.dong@amd.com>
+Subject: Re: [PATCH v2 1/2] drm/amdgpu: post the card after the S3 suspend
+ abort reset on soc15
+To: "Rosen Penev" <rosenp@gmail.com>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
+In-Reply-To: <20261210042709.270006-2-rosenp@gmail.com>
+References: <20261210042709.270006-1-rosenp@gmail.com>
+ <20261210042709.270006-2-rosenp@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 04:48:38 +0000
+Date: Thu, 10 Dec 2026 04:48:44 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -57,169 +59,94 @@ X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] drm/amdgpu: missing HDP flush for VRAM-backed NVE context BO
-- [Medium] drm/amdgpu: leak BOs, rings, and firmware on
-  nve_v0_5_sw_init() error
-- [Medium] drm/amdgpu: leak adev->nve.fw if probe fails before
-  nve_v0_5_sw_init()
-- [Medium] drm/amdgpu: NVE reset paths race with direct IB tests and
-  sched wqueue
-- [Medium] drm/amdgpu: amdgpu_nve_pg_power_switch_off() desyncs
-  pg->slices on split failure
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] drm/amdgpu: soc15_reset_needs_post() omits original Raven
+  reset-skip guard
 --
 
-commit 5894cb0d827d60f3fe1b3180760ca1fd3c13767e
-Author: Ruijing Dong <ruijing.dong@amd.com>
+commit 28e18c81b9304788736a8e6e59fe78e0c17532ba
+Author: Rosen Penev <rosenp@gmail.com>
 
-drm/amdgpu: wire NVE into IP discovery
+drm/amdgpu: post the card after the S3 suspend abort reset on soc15
 
-This commit adds NVE hardware ID recognition and instance counting to IP
-discovery, and registers the NVE v0.5 IP block when a supported version is
-detected.
+This commit exports amdgpu_device_asic_init() and calls it from
+soc15_common_resume() after a full ASIC reset on an aborted S3 suspend.
 
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c b/drivers/gpu/=
-drm/amd/amdgpu/amdgpu_discovery.c
-> index 495a4e966d229..8122716351f3d 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c
-
-[ ... ]
-
-> @@ -3486,6 +3500,30 @@ static int amdgpu_discovery_set_ualink_ip_blocks(s=
-truct amdgpu_device *adev)
->  	return 0;
+> diff --git a/drivers/gpu/drm/amd/amdgpu/soc15.c b/drivers/gpu/drm/amd/amd=
+gpu/soc15.c
+> index b2024d05aa5fd..f1916a15a3c94 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/soc15.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/soc15.c
+> @@ -1313,13 +1313,48 @@ static int soc15_common_suspend(struct amdgpu_ip_=
+block *ip_block)
+>  	return soc15_common_hw_fini(ip_block);
 >  }
 > =20
-> +static int amdgpu_discovery_set_nve_ip_blocks(struct amdgpu_device *adev)
+> +/*
+> + * Whether the reset on an aborted suspend undoes the vbios post. A MODE2
+> + * reset keeps it, original Raven skips the reset and a VF never posts.
+> + */
+> +static bool soc15_reset_needs_post(struct amdgpu_device *adev)
 > +{
-> +	u32 ver =3D amdgpu_ip_version(adev, NVE_HWIP, 0);
+> +	if (amdgpu_sriov_vf(adev))
+> +		return false;
 > +
-> +	switch (ver) {
-> +	case IP_VERSION(0, 5, 0):
-> +		amdgpu_device_ip_block_add(adev, &nve_v0_5_0_ip_block);
-> +		break;
-> +	case IP_VERSION(0, 5, 1):
-> +		amdgpu_device_ip_block_add(adev, &nve_v0_5_1_ip_block);
-> +		break;
-
-[Severity: High]
-Once NVE v0.5 is wired in, can the firmware read stale command entries or
-ring_ctx->wptr values from context.vcpu_bo because HDP is never flushed?
-
-amdgpu_nve_sw_init() allocates context.vcpu_bo with AMDGPU_GEM_DOMAIN_VRAM |
-AMDGPU_GEM_DOMAIN_GTT, placing it in VRAM behind PCIe BAR0 and HDP on
-discrete GPUs (such as MP1 15.0.3) and passthrough APUs.  nve_submit_cmd()
-and nve_v0_5_ring_set_wptr() write into context.vcpu_bo and immediately ring
-mmNVE_SCHED_CMDQ_WPTR or mmNVE_SCHED_DOORBELL_SET without mb() and
-amdgpu_device_flush_hdp(adev, NULL).
-
-The same applies to nve_init_cmd_queue() before mmNVE_SCHED_CMDQ_ENABLE and
-nve_v0_5_reset_queue() before nve_add_queue().  Note that
-nve_v0_5_ring_emit_hdp_flush() only emits a GPU-side packet into the ring
-buffer and does not flush the CPU write to ring_ctx->wptr before the doorbe=
-ll
-fires, which can cause init/reset failures or timed-out media jobs.
-
-Either flush HDP with mb() and amdgpu_device_flush_hdp(adev, NULL) before
-those MMIO writes, or allocate context.vcpu_bo in AMDGPU_GEM_DOMAIN_GTT if
-supported by NVE firmware.
-
-[Severity: Medium]
-Does enabling nve_v0_5_sw_init() leak pinned kernel BOs, initialized rings,
-and adev->nve.fw if amdgpu_ring_init() fails?
-
-When amdgpu_ring_init() fails in nve_v0_5_sw_init() (or amdgpu_nve_sw_init()
-fails on a subsequent instance), it returns directly without unwinding
-previously initialized rings, calling amdgpu_nve_sw_fini(), or calling
-amdgpu_nve_pg_fini().  Because amdgpu_device_ip_init() leaves status.sw fal=
-se
-on error, amdgpu_device_ip_fini() skips nve_v0_5_sw_fini() and leaks
-context.vcpu_bo, post_load_mem.vcpu_bo, the earlier rings, and adev->nve.fw.
-
-[Severity: Medium]
-Can nve_v0_5_reset_instance() and nve_v0_5_reset_queue() race with
-amdgpu_debugfs_test_ib_show() and corrupt NVE rings or ring a powered-off
-doorbell?
-
-CPU0 (amdgpu_job_timedout)            CPU1 (amdgpu_debugfs_test_ib_show)
-nve_v0_5_reset_instance()             down_write_killable(&reset_domain->se=
-m)
-  drm_sched_wqueue_stop(...)          drm_sched_wqueue_stop(...)
-  mutex_lock(&vinst->reset_mutex)     amdgpu_ib_ring_tests()
-  WRITE_ONCE(vinst->gated, true)        amdgpu_nve_ring_begin_use()
-                                          atomic_inc(&vinst->submit_cnt[q])
-                                          /* fast path: skips reset_mutex */
-  amdgpu_nve_pg_power_switch_off(...)
-  nve_v0_5_cold_init()
-                                        nve_v0_5_ring_set_wptr()
-                                          /* cur_state still UNGATE */
-                                          nve_v0_5_ring_doorbell() <-- off
-
-Neither amdgpu_job_timedout() nor the NVE reset paths hold
-adev->reset_domain->sem, so they run concurrently with direct IB tests.
-nve_v0_5_reset_instance() sets vinst->gated without smp_mb(), draining
-vinst->submit_cnt[], or setting cur_state to AMD_PG_STATE_GATE before
-powering off NVE and running nve_v0_5_cold_init(), allowing an in-flight IB
-test to corrupt ring_ctx and ring mmNVE_SCHED_DOORBELL_SET while NVE is off.
-
-nve_v0_5_reset_instance() also clears vinst->gated before
-amdgpu_fence_driver_force_completion() and nve_v0_5_validate_queue(), letti=
-ng
-concurrent IB tests collide with validation or have their fences
-force-completed.  nve_v0_5_reset_queue() similarly resets the queue and
-ring_ctx without holding reset_domain->sem or draining submit_cnt[q].
-
-Without reset_domain->sem, both paths also toggle the non-refcounted
-sched->pause_submit via drm_sched_wqueue_stop() and drm_sched_wqueue_start(=
-),
-so either side can unpark NVE schedulers while the other is mid-reset or
-running IB tests.
-
-[Severity: Medium]
-Can amdgpu_nve_pg_power_switch_off() leave adev->nve.pg.slices out of sync
-with PMFW if a split power-off fails partway through?
-
-On SMU 15.0.5, smu_v15_0_5_set_nve_slices() splits powering off
-AMD_NVE_SLICE_ALL into two messages: first it powers off ENC and DEC and
-clears them in smu->nve_slices.on, then it powers off AMD_NVE_SLICE_BASE.
-If the second message fails, amdgpu_nve_pg_power_switch_off() unconditional=
-ly
-restores the full release mask into pg->slices, leaving ENC and DEC marked
-on.
-
-Subsequent amdgpu_nve_pg_power_switch_on() calls then compute
-(slices & ~pg->slices) =3D=3D 0 and skip re-enabling ENC and DEC, causing m=
-edia
-jobs to hang until suspend or full GPU reset.
-
-[ ... ]
-
-> @@ -4162,6 +4200,11 @@ int amdgpu_discovery_set_ip_blocks(struct amdgpu_d=
-evice *adev)
->  	r =3D amdgpu_discovery_set_ualink_ip_blocks(adev);
->  	if (r)
->  		return r;
+> +	switch (soc15_asic_reset_method(adev)) {
+> +	case AMD_RESET_METHOD_MODE1:
+> +	case AMD_RESET_METHOD_BACO:
+> +	case AMD_RESET_METHOD_PCI:
+> +		return true;
+> +	default:
+> +		return false;
+> +	}
+> +}
 > +
-> +	r =3D amdgpu_discovery_set_nve_ip_blocks(adev);
-> +	if (r)
-> +		return r;
-> +
->  	return 0;
+>  static int soc15_common_resume(struct amdgpu_ip_block *ip_block)
+>  {
+>  	struct amdgpu_device *adev =3D ip_block->adev;
+> +	bool need_post;
+> +	int r;
+> =20
+>  	if (soc15_need_reset_on_resume(adev)) {
+>  		dev_info(adev->dev, "S3 suspend abort case, let's reset ASIC.\n");
+> -		soc15_asic_reset(adev);
+> +		need_post =3D soc15_reset_needs_post(adev);
+> +		r =3D soc15_asic_reset(adev);
+> +		if (r) {
+> +			dev_err(adev->dev, "ASIC reset failed (%d)\n", r);
+> +		} else if (need_post) {
+> +			/*
+> +			 * amdgpu_device_resume() decided whether to post the
+> +			 * card before this reset, and the card had kept power,
+> +			 * so it did not. A full reset undoes the vbios init:
+> +			 * post again, as the GPU reset path does after one.
+> +			 */
+> +			r =3D amdgpu_device_asic_init(adev);
+> +			if (r)
+> +				dev_err(adev->dev, "asic init failed (%d)\n", r);
+> +		}
+>  	}
+>  	return soc15_common_hw_init(ip_block);
 >  }
 
 [Severity: Medium]
-Does this leak adev->nve.fw if probe fails after nve_v0_5_early_init() but
-before nve_v0_5_sw_init() succeeds?
+Can soc15_reset_needs_post() return true on original Raven even though
+soc15_asic_reset() skips the reset?
 
-amdgpu_nve_early_init() loads adev->nve.fw via amdgpu_ucode_request(), and
-the only subsequent amdgpu_ucode_release(&adev->nve.fw) call is in
-amdgpu_nve_sw_fini().  Because NVE is registered last, if any earlier IP
-block fails early_init, sw_init, or hw_init, status.sw remains false for NVE
-and amdgpu_device_ip_fini() skips nve_v0_5_sw_fini(), leaking the loaded
-firmware image.
+In soc15_asic_reset(), original Raven (AMD_APU_IS_RAVEN without
+AMD_APU_IS_PICASSO) returns 0 without resetting the ASIC.  If the global
+amdgpu.reset_method parameter is overridden to mode1, baco, or pci,
+soc15_asic_reset_method() returns that override before checking MP1_HWIP.
+
+soc15_common_resume() then calls amdgpu_device_asic_init() on an un-reset,
+already-posted APU, risking hardware state corruption or resume failure.
+
+Calling soc15_asic_reset_method() twice also reads the unsynchronized
+global amdgpu_reset_method twice, which can race with another GPU changing
+it in amdgpu_device_init().  Deciding whether to skip and which reset
+method to use once in lockstep with soc15_asic_reset() avoids both issues.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210042743.1253=
-273-1-ruijing.dong@amd.com?part=3D7
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210042709.2700=
+06-1-rosenp@gmail.com?part=3D1
