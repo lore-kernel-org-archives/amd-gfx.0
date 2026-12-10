@@ -2,43 +2,97 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAF1D606A33E
-	for <amd-gfx@archiver.kernel.org>; Thu, 10 Dec 2026 13:02:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 631F8606A325
+	for <amd-gfx@archiver.kernel.org>; Thu, 10 Dec 2026 13:45:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gwnyxXW7
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=EPwAwP+T
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5B91E10E369;
-	Thu, 10 Dec 2026 13:02:21 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B62F910E369
- for <amd-gfx@lists.freedesktop.org>; Thu, 10 Dec 2026 13:02:14 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 84D68409C5;
- Thu, 10 Dec 2026 13:02:14 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 543381F0092B;
- Thu, 10 Dec 2026 13:02:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796907734;
- bh=+vBt0Qaz6YePSjjSG3q9qJ4IzUc1tZbJi/XxzlzJNbo=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=gwnyxXW7O0fl2QzwUAx2vVK7EVzlvxf8kbpuJh+6vBC0B6Lued6KYENX62nlT32HO
- UO9fRuK/5e9YsTIo+WLurdEKwF9w0AQVpOwngNQGcRy1T2Ytm0ZNISyi0jzZorSdXN
- +NLohaVEHxkZfOOiqg0Y1TK7RvW+wtHegTxZJW0VLKVGjQwsCeSCAzIgn956kbv6LJ
- l2os1+7okl6qPQzDrhP8iz7BbzfLj5r3QTSfXh7HFeStSthTXXVchx9cRIPpZzznJR
- Q4muA0TP/iowp8lOx3SDZ8oFNjrGiuyun2jmjxuyXaPm5wUtTfaxE1Xt4NtExVm7Fj
- bW9OjBPwsBBiw==
-Message-ID: <sashiko-outbox-261112@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] drm/amd/pm: send EnableAudioStutterWA on smu
- 13.0.0/13.0.7/14.0.2/14.0.3
-To: "Kenneth Feng" <kenneth.feng@amd.com>, amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261210124559.3554698-1-kenneth.feng@amd.com>
-References: <20261210124559.3554698-1-kenneth.feng@amd.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id ED59E112AC4;
+	Thu, 10 Dec 2026 13:45:53 +0000 (UTC)
+Received: from CH5PR02CU005.outbound.protection.outlook.com
+ (mail-northcentralusazon11012017.outbound.protection.outlook.com
+ [40.107.200.17])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A47C4112AC4
+ for <amd-gfx@lists.freedesktop.org>; Thu, 10 Dec 2026 13:45:47 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=LeeqootEIZWkBxjbduVMTaim9Bhj3gv2nIu0ZUbKpjuxTqh7ReuR25lKgPxr612zVxIFBpUd2Sy4y2Ks9tcnZpQ0m/2H95jaxJTlxk58LHlyrXtbG+trrPO300Y7KEdR+PAYAdawrAcKD26Zw7PinMFyq85faw7CWkU5XnvtjkRkUU2vjQLnCNcKneTaNb8IgscbgL3K0cUN9xRKrIuiRHBpNOpfLzjvb3V77jrX/LxBwyQGjy9f+UOzsMCU4+VgRwGPhv8PnrWB9/MRuc+r4id5DuSSrsg/b7/epOxw2V6qaGXtPgY68qikQZUHXFp4pe30To3irYSz2NO/L1pOsQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=j8BE8VbPPMJZDyfqdCKJRnfFL9bpKCwAnKWwuvx9LmA=;
+ b=X8EtFPMV7RnZ1Cjl3y3AkI1T6qNkI1RIPeOWa3IkF0h1P0q1eTHlC4C+stLQubQztKWdby8qQmPUMA7LiqfGbLZBdjN6z78GxOE9eCGzvEAPJgQBrkXG+ezdPsxeD+/3kN7LcMJ0X1/9W6MQoy/b1MnzKmHJFxe2qjnpqF3sVcFqRC6phtbPUJG8rkqVJoQIexzGmF/bnz1eqmBDNMsOm8ARnFLRINzDuVxDTd6SPjUkuTZ6FO7//xfjjlU0CXG9Xs6xVe+IsGz4aMmL09qzqWDuzyXmmirVvBOeCxB9FGtZWvT+CG8WGmhnGck6xlBN3T+WFPFc1WczxInm0kSh/g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=j8BE8VbPPMJZDyfqdCKJRnfFL9bpKCwAnKWwuvx9LmA=;
+ b=EPwAwP+T+8SdQ3/QuZhPS6R6C6TTRcZIh6GFtxSIEvFN2cVE6Z4qEft3nWVUFFNyeMctpMUZmzI5o/yaCKQvILm+J78SJCWVfuX6U2avkTd7q3wJk+PEYZIN9ZevSEKlP2ALoSYp4mua6SpCFFC3N25CNyMvD4AJrdIDPqrkBpU=
+Received: from CY8PR11CA0044.namprd11.prod.outlook.com (2603:10b6:930:4a::9)
+ by CH1PPFB21296325.namprd12.prod.outlook.com (2603:10b6:61f:fc00::620) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 10 Dec
+ 2026 13:45:40 +0000
+Received: from CY5PEPF00000E88.namprd05.prod.outlook.com
+ (2603:10b6:930:4a:cafe::46) by CY8PR11CA0044.outlook.office365.com
+ (2603:10b6:930:4a::9) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Thu,
+ 10 Dec 2026 13:45:39 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com;
+ dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ CY5PEPF00000E88.mail.protection.outlook.com (10.167.247.187) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Thu, 10 Dec 2026 13:45:39 +0000
+Received: from amberlin-dev.amd.com (10.180.168.240) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 10 Dec
+ 2026 07:45:38 -0600
+From: Amber Lin <amber.lin@amd.com>
+To: <amd-gfx@lists.freedesktop.org>
+CC: Amber Lin <amber.lin@amd.com>
+Subject: [PATCH] drm/amdkfd: Fix DQM lock self-deadlock in
+ clean_process_queues_cpsch
+Date: Thu, 10 Dec 2026 08:45:20 -0500
+Message-ID: <20261210134520.2459421-1-amber.lin@amd.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 13:02:13 +0000
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: satlexmb07.amd.com (10.181.42.216) To satlexmb07.amd.com
+ (10.181.42.216)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CY5PEPF00000E88:EE_|CH1PPFB21296325:EE_
+X-MS-Office365-Filtering-Correlation-Id: 36db7a83-cbd3-4eb4-1245-08df56c3e08f
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|36860700016|23010399003|376014|82310400026|1800799024|261026121527099003|261021121427099003|56012099006|261102123227099003|10067099003|261026140227099003|261022105027099003|261022075727099003|261009223027099003|261028144727099003|18002099003|11063799006;
+X-Microsoft-Antispam-Message-Info: 2p1hnMORmI3J+lL5gwIMgzpuxd38fzoUdyUfLHrUxN3i6TkQTUJlfzB+IBVBkHoQDhPP5bYxywjTuutnKGoNFDrR/NKGLGl2B5YmBjJHhekMn2to1oUY+aA2kwmdcXY/0A0NN18QoXoOKuyEGBehef1Sz8PihnK0ymxjdEWD/CwPJqMF8/9y9hRFJToISnfjKDnRUrO3RY9b2dINjcet4aR3L/+/ISTbWu3dMu6Dl5ZdsjyperRUwtalV55FbrG2kat4bAj/EKLhcAiWw54SKSbgFEJjFcq0X0V11JQ/0KWCcCJEsdn75VEzeiVJFOB6lCQwULuT4MdRAmuUVpSzQ+A3M9BRyPKwpHGSp+69bmvq/lQ8/VHJCGfswbBQzCO8hyj+kfWtZrnLJhi336LWTwQMPc4M53bqH7iO71wZekCzZlvtDN3nSsvgVFH89KmH0ovUubcKKC6vjhhLsPOHo2yw3zKtLZzI47PEjMFOPEX+AC93OgqDpHDbG+Q4QD6CwNBNhjMSUqmoCKONkpa0y63z2122G2KL/fl8g0qQ6pEh5uQDxKshsGXvjmd3AZRX0bSCbgwO0cIG8USKllGoCJY0LjsPAvtaTchYdnmKIgqelP2fgmkFfEtNxHsHMKMdf+Ioyb+u6hPrQrUeZ6lt4ME64lCOpUILKKjGFY1bmUinkjXtesfiVU6dnoNBNBA3zW2bko7DTUucgZ8LEt24zg==
+X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:satlexmb07.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
+ SFS:(13230040)(36860700016)(23010399003)(376014)(82310400026)(1800799024)(261026121527099003)(261021121427099003)(56012099006)(261102123227099003)(10067099003)(261026140227099003)(261022105027099003)(261022075727099003)(261009223027099003)(261028144727099003)(18002099003)(11063799006);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: shnE3a9dWOiF/jF2uNOQLRjz0itA7+cnFK4yPPtfsfcvEMBgWxq/f7gZZLsUWFqs8ruQdTva8d9V+THfo2UN/muZKACF/XNfhU4RMbosnhhlMMMr30pIjN4ghc5FhGJZfsEnEiHIvEYEYl0NDZ2K8jel0mL4d8/qjvcQfhp+j4I7R682Tqr6h0f29hY7KUK1i7fC7LyQtkJtg5zy6MFfYRdgJqc9MeR4VmzS/BBv2OoelPcyFZ5leA3GGBS+yO2OhmxdXecECkKAVygk/VBWHQiIjVIev8qdd597Km7Ja8S9bpK2JHK9Z+Lp0+rgR2Nfpc/6dwaVM6BAKjMU3LkcnUUsN4sU5tGR0RXzVQCjT3BzGrpG/kfSBmEkX6VBppO++pstvp2cxCXsB/EBANHTiB14Ti3OisgIlVv2DwRAI6IFfHD8agEiWb2WkFqEd90R
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 13:45:39.5105 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 36db7a83-cbd3-4eb4-1245-08df56c3e08f
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
+ Helo=[satlexmb07.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: CY5PEPF00000E88.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH1PPFB21296325
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -48,137 +102,71 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] drm/amd/pm: smu_v13_0_0_post_init() runs on SMU 13.0.10 and
-  displayless SKUs
-- [Low] drm/amd/pm: triplicated post_init() across smu13 and smu14
-  backends
---
+clean_process_queues_cpsch() holds the DQM lock while calling
+hqd_gfx_clean_fault(). On GFX9 this runs the cleaner shader through
+amdgpu_job_submit_direct() on the GFX ring. With enforce isolation
+enabled, amdgpu_ring_alloc() -> amdgpu_gfx_enforce_isolation_ring_begin_use()
+-> amdgpu_gfx_kfd_sch_ctrl() stops the KFD scheduler via
+kgd2kfd_stop_sched() -> halt_cpsch(), which takes the same non-recursive
+DQM lock. The KFD IH interrupt_wq worker then blocks forever on its own
+lock:
 
-commit 9a134b52e005e7fb4f05c609160e7bb906b8572d
-Author: Kenneth Feng <kenneth.feng@amd.com>
+  mutex_lock
+  halt_cpsch
+  kgd2kfd_stop_sched
+  amdgpu_amdkfd_stop_sched
+  amdgpu_gfx_kfd_sch_ctrl
+  amdgpu_gfx_enforce_isolation_ring_begin_use
+  amdgpu_ring_alloc
+  amdgpu_ib_schedule
+  amdgpu_job_submit_direct
+  gfx_v9_4_2_run_shader
+  gfx_v9_fault_cleaner
+  kgd_gfx_v9_clean_fault
+  clean_process_queues_cpsch      <- already holds dqm lock
+  event_interrupt_wq_v9
 
-drm/amd/pm: send EnableAudioStutterWA on smu 13.0.0/13.0.7/14.0.2/14.0.3
+Drop the DQM lock around hqd_gfx_clean_fault(). The dynamic queues have
+already been unmapped at that point, the faulting process' queues are
+marked evicted/inactive, and map_queues_cpsch() skips mapping if the
+scheduler was halted in the meantime (sched_halt).
 
-This commit adds the SMU_MSG_EnableAudioStutterWA message and wires up
-post_init callbacks for SMU 13.0.0, 13.0.7, and 14.0.2/14.0.3 to enable
-the PMFW audio stutter workaround after SMU bring-up.
+Signed-off-by: Amber Lin <amber.lin@amd.com>
+---
+ drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-> diff --git a/drivers/gpu/drm/amd/pm/swsmu/smu13/smu_v13_0_0_ppt.c b/drive=
-rs/gpu/drm/amd/pm/swsmu/smu13/smu_v13_0_0_ppt.c
-> index 1a02ba70d3000..21bd1aee02fce 100644
-> --- a/drivers/gpu/drm/amd/pm/swsmu/smu13/smu_v13_0_0_ppt.c
-> +++ b/drivers/gpu/drm/amd/pm/swsmu/smu13/smu_v13_0_0_ppt.c
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c b/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c
+index f79d678760af..91d5e6ca71be 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c
+@@ -1681,7 +1681,18 @@ static int clean_process_queues_cpsch(struct device_queue_manager *dqm,
+ 			    false);
+ 
+ 	if (!retval) {
++		/* The fault cleaner runs a shader through a direct IB submission
++		 * on the GFX ring. With enforce isolation enabled, the ring's
++		 * begin_use handler stops the KFD scheduler, which ends up in
++		 * halt_cpsch() and takes the (non-recursive) DQM lock. Holding
++		 * the lock here would deadlock against ourselves, so drop it
++		 * while the shader runs. All dynamic queues are already
++		 * unmapped at this point. If the scheduler gets halted in the
++		 * meantime, map_queues_cpsch() will skip mapping.
++		 */
++		dqm_unlock(dqm);
+ 		dqm->dev->kfd2kgd->hqd_gfx_clean_fault(dqm->dev->adev);
++		dqm_lock(dqm);
+ 		retval = map_queues_cpsch(dqm);
+ 	}
+ 	up_read(&dqm->dev->adev->reset_domain->sem);
+-- 
+2.43.0
 
-[ ... ]
-
-> @@ -2985,6 +2986,27 @@ static int smu_v13_0_0_set_df_cstate(struct smu_co=
-ntext *smu,
->  					       NULL);
->  }
-> =20
-> +static int smu_v13_0_0_post_init(struct smu_context *smu)
-> +{
-> +	struct amdgpu_device *adev =3D smu->adev;
-> +	int ret;
-> +
-> +	if (amdgpu_sriov_vf(adev))
-> +		return 0;
-> +
-> +	/*
-> +	 * Audio stutter may be observed when PMFW puts the memory clock
-> +	 * into its low power states. Ask PMFW to apply the workaround
-> +	 * once, right after the SMU is brought up.
-> +	 */
-> +	ret =3D smu_cmn_send_smc_msg_with_param(smu, SMU_MSG_EnableAudioStutter=
-WA,
-> +					      1, NULL);
-> +	if (ret)
-> +		dev_err(adev->dev, "Failed to enable audio stutter workaround!\n");
-> +
-> +	return ret;
-> +}
-> +
->  static void smu_v13_0_0_set_mode1_reset_param(struct smu_context *smu,
->  						uint32_t supported_version,
->  						uint32_t *param)
-
-[Severity: Medium]
-Should smu_v13_0_0_post_init() also run on SMU 13.0.10 and displayless SKUs?
-
-smu_set_funcs() binds both IP_VERSION(13, 0, 0) and IP_VERSION(13, 0, 10)
-to smu_v13_0_0_ppt_funcs, including headless 13.0.10 SKUs without display
-hardware, while the commit subject omits 13.0.10.
-
-Because smu_late_init() aborts on a non-zero return from smu_post_init(),
-any 13.0.10 PMFW that rejects SMU_MSG_EnableAudioStutterWA will break device
-initialization; even if accepted, it restricts memory-clock low-power states
-on headless SKUs with no audio output.
-
-Could this check amdgpu_ip_version(adev, MP1_HWIP, 0) and
-amdgpu_device_has_display_hardware(adev), or note 13.0.10 in the commit
-message if it is intended there?
-
-[ ... ]
-
-> diff --git a/drivers/gpu/drm/amd/pm/swsmu/smu14/smu_v14_0_2_ppt.c b/drive=
-rs/gpu/drm/amd/pm/swsmu/smu14/smu_v14_0_2_ppt.c
-> index 62f16d17e22bc..f97ccefc042af 100644
-> --- a/drivers/gpu/drm/amd/pm/swsmu/smu14/smu_v14_0_2_ppt.c
-> +++ b/drivers/gpu/drm/amd/pm/swsmu/smu14/smu_v14_0_2_ppt.c
-
-[ ... ]
-
-> @@ -2221,6 +2222,27 @@ static int smu_v14_0_2_enable_gfx_features(struct =
-smu_context *smu)
->  		return -EOPNOTSUPP;
->  }
-> =20
-> +static int smu_v14_0_2_post_init(struct smu_context *smu)
-> +{
-> +	struct amdgpu_device *adev =3D smu->adev;
-> +	int ret;
-> +
-> +	if (amdgpu_sriov_vf(adev))
-> +		return 0;
-> +
-> +	/*
-> +	 * Audio stutter may be observed when PMFW puts the memory clock
-> +	 * into its low power states. Ask PMFW to apply the workaround
-> +	 * once, right after the SMU is brought up.
-> +	 */
-> +	ret =3D smu_cmn_send_smc_msg_with_param(smu, SMU_MSG_EnableAudioStutter=
-WA,
-> +					      1, NULL);
-> +	if (ret)
-> +		dev_err(adev->dev, "Failed to enable audio stutter workaround!\n");
-> +
-> +	return ret;
-> +}
-> +
->  static void smu_v14_0_2_init_msg_ctl(struct smu_context *smu)
->  {
->  	struct amdgpu_device *adev =3D smu->adev;
-
-[Severity: Low]
-Can smu_v13_0_0_post_init(), smu_v13_0_7_post_init(), and
-smu_v14_0_2_post_init() share a single helper in smu_cmn.c?
-
-All three functions are identical copies that only call
-smu_cmn_send_smc_msg_with_param() with SMU_MSG_EnableAudioStutterWA.  The
-explicit amdgpu_sriov_vf() check is also redundant because
-smu_msg_v1_send_msg() already skips messages without SMU_MSG_VF_FLAG on VFs.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210124559.3554=
-698-1-kenneth.feng@amd.com?part=3D1
