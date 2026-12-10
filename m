@@ -2,46 +2,56 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8B06606A33B
-	for <amd-gfx@archiver.kernel.org>; Thu, 10 Dec 2026 02:57:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9748A606A31A
+	for <amd-gfx@archiver.kernel.org>; Thu, 10 Dec 2026 03:10:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jF1ZTi+A
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i2XYQsKd
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8EE8710E097;
-	Thu, 10 Dec 2026 02:57:06 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 382C510E2AA;
+	Thu, 10 Dec 2026 03:10:19 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 80D0D10E097;
- Thu, 10 Dec 2026 02:57:00 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1090110E2AA
+ for <amd-gfx@lists.freedesktop.org>; Thu, 10 Dec 2026 03:10:13 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 3898040627;
- Thu, 10 Dec 2026 02:57:00 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF78D1F00936;
- Thu, 10 Dec 2026 02:56:59 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id C97294351E;
+ Thu, 10 Dec 2026 03:10:12 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A34281F0092B;
+ Thu, 10 Dec 2026 03:10:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796871420;
- bh=JUWh3odoIQkMxbC8MIIXmLnx5Qwjb5yOOX7K3SvDnUw=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=jF1ZTi+AdqH+VA0beQwSyKXIBMqNjFA6iXOmpAU4yyUg6p2hO+e2tOutGPUQCIDcU
- jc8eAC/elLsWePiF0Qy6B/bMa4mqy5POPe/Pj0nNuO4gSmqEiLmDzaB0+IA559cAUX
- nE6kShrUAmGiAapzQPwSmlIVZ02MEkoxtHmQDm51CmOyi/qM9J5lwWcF5cc9hK+ayQ
- 6GiZlq/cyA5w++x9SxLOyHbcI/dcxZJKcrj2NNS5aJfAJbw6SMfcrT6/mhoyM1n6KT
- 94wOnm8r/J1caUVFuiRbpSnUe+gDvDnpf0d/hXvM3T01kwXkyYaHESXmD0nV84C+mB
- +WNLmQcL4ys+Q==
-Message-ID: <sashiko-outbox-260009@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] drm/amd/display: Drop unneeded semicolons
-To: "Li Peng" <pengli01@cestc.cn>
-Cc: amd-gfx <amd-gfx@lists.freedesktop.org>,
- dri-devel <dri-devel@lists.freedesktop.org>
-In-Reply-To: <38aa7e17-d07b-4690-856b-500060b03266@cestc.cn>
-References: <202612081458123176402@cestc.cn>
- <85fe6297-c873-4609-8f5c-b0dfbce0ffbf@amd.com>
- <38aa7e17-d07b-4690-856b-500060b03266@cestc.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+ s=k20260515; t=1796872212;
+ bh=2yszxzVTRzQdVvTBfSQIb9YQPeMgGI2zkKSxeWUGhrk=;
+ h=Subject:From:Date:References:In-Reply-To:To:Cc;
+ b=i2XYQsKdIy4y5c861YBB6ng27N3TsGklXYjW4DgiRjpmP5W8gJvTqC9v4CnR6WjHP
+ Vt3poOVAWopKm/e9EpCt1IFg91p2NBvDp8fmPNEK+jKH018mXTtEM0MD2WTboa3xgZ
+ o4L0YCUG4lf1jTU9i0d0owB52M1rXh/jIYPcA/nUgwZ5KT0lRxWVtAjW+D3g9r/O9D
+ vlt7omINnt+8nbDsHc/+iTGVMV2iEdfXT+lDT2R2Y5JpxCyWUW31OExqOl1FM21MUb
+ Z8VI7Rz/xIaz1WjIcUCchLbLvmvU4HfUCJbuawL8wFRTtKrz4YD7c5cpNcb7ugxt6T
+ VX0l0HBdENYXA==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+ by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id
+ 96B34380AADC; Thu, 10 Dec 2026 03:10:12 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 02:56:59 +0000
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH bpf-next v4 0/7] bpf,
+ fork: fix use-after-frees on task pointers
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: <179687221114.2793291.6741615734093784385.git-patchwork-notify@kernel.org>
+Date: Thu, 10 Dec 2026 03:10:11 +0000
+References: <20261208195337.14861-1-mason@kernel.org>
+In-Reply-To: <20261208195337.14861-1-mason@kernel.org>
+To: Chris Mason <mason@kernel.org>
+Cc: brauner@kernel.org, oleg@redhat.com, ast@kernel.org, daniel@iogearbox.net, 
+ andrii@kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Felix.Kuehling@amd.com, riel@surriel.com, amd-gfx@lists.freedesktop.org,
+ akpm@linux-foundation.org, peterz@infradead.org, mingo@redhat.com,
+ kees@kernel.org, tj@kernel.org, bsingharora@gmail.com, eddyz87@gmail.com,
+ memxor@gmail.com, yonghong.song@linux.dev, martin.lau@linux.dev,
+ song@kernel.org, jolsa@kernel.org, emil@etsalapatis.com,
+ ihor.solodrai@linux.dev, jason.wessel@windriver.com, danielt@kernel.org,
+ dianders@chromium.org, kgdb-bugreport@lists.sourceforge.net,
+ sched-ext@lists.linux.dev, linux-mm@kvack.org
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,41 +61,50 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
 	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] drm/amd/display: commit log contains email greeting and v2
-  chatter
---
+Hello:
 
-commit 27998442e07ccd6e6b253e58148bc32b490434e4
-Author: Li Peng <pengli01@cestc.cn>
+This series was applied to bpf/bpf-next.git (master)
+by Alexei Starovoitov <ast@kernel.org>:
 
-> drm/amd/display: Drop unneeded semicolons
->
-> Hi Alex,
->
-> Updated to v2.
->
-> Signed-off-by: Li Peng <pengli01@cestc.cn>
+On Tue, 08 Dec 2026 16:27:49 -0500 you wrote:
+> Hi everyone,
+> 
+> This is v4 of the AI generated fixes for stale pointers in task_struct.
+> 
+> Once a task has been released, its pointers to other tasks can be stale, and so
+> can some of them while it's still being forked.  Patches 1-5 fix the kernel code
+> that trips over that, and patch 6 gives BPF programs a safe way to get a task's
+> parent.
+> 
+> [...]
 
-[Severity: Low]
-Should the greeting and revision note ("Hi Alex," and "Updated to v2.") be
-moved below the "---" separator line and replaced with a brief description
-of the change?  As written, the email chatter ends up in the permanent git
-changelog.
+Here is the summary with links:
+  - [bpf-next,v4,1/7] bpf: don't let the task iterator reach freed tasks
+    https://git.kernel.org/bpf/bpf-next/c/7a5b6f89ebd9
+  - [bpf-next,v4,2/7] fork: make init_task the parent of idle tasks
+    (no matching commit)
+  - [bpf-next,v4,3/7] tsacct: don't read the leader of a reaped thread
+    (no matching commit)
+  - [bpf-next,v4,4/7] drm/amdkfd: fix exit races in kfd_create_process()
+    (no matching commit)
+  - [bpf-next,v4,5/7] kdb: don't read the parent of a reaped task
+    (no matching commit)
+  - [bpf-next,v4,6/7] bpf: add bpf_task_real_parent()
+    https://git.kernel.org/bpf/bpf-next/c/fc489ba89a32
+  - [bpf-next,v4,7/7] selftests/bpf: test bpf_task_real_parent()
+    https://git.kernel.org/bpf/bpf-next/c/f3e0605bdef6
 
-Also, the subject uses the plural "semicolons", while the diff only drops a
-single duplicate semicolon in dmub_dcn60_reset().
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/38aa7e17-d07b-4690-=
-856b-500060b03266@cestc.cn?part=3D1
+
