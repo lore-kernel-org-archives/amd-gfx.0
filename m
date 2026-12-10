@@ -2,110 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9148606A31A
-	for <amd-gfx@archiver.kernel.org>; Thu, 10 Dec 2026 19:36:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D4A1606A31D
+	for <amd-gfx@archiver.kernel.org>; Thu, 10 Dec 2026 19:42:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=dG7f3tda
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ff8jYKg/
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1440D112DFA;
-	Thu, 10 Dec 2026 19:36:23 +0000 (UTC)
-Received: from DM1PR04CU001.outbound.protection.outlook.com
- (mail-centralusazon11010069.outbound.protection.outlook.com [52.101.61.69])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 82748112E07;
- Thu, 10 Dec 2026 19:36:07 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=iksqo1t6+aYjevd6hqLK5geG3Q7tExIl4aTDbIOk6IQJmaI7xXrc2PQtZAep0PhmC/XKv+jmeGhbJIFGOLjxoYxd9iSL0kxr8q1AUn0zTFtUXvF7MLzQ0v66WwF1Q23F578Z9HRdP9jWESy48O7+JFcDCnBw8eswaCm0KBbzNdolUxlTLramAuzluVYea+WzA1kLL8nmHdEvEM9ao7SASXpgOa72XGwWPRWNCuwSArfajvjmpmwl9IklIA98OLbkkmfUnJrtx0uiCw+wfLpSKT6PrRrbpYlnLG2as0aqvn8jS38k9a+VZ8G5GoIi1hqhbqz8+DDyE2PXOKdZWkrPiw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=9f1kvAndJDBhvs+eCN228XbbJgHGQc4RAwVuK5tm4i0=;
- b=ZOzv5/ST6Q/R/elkZJrNyLwDSLzbdP4GSxI55fkZKdm9rotsR5wcvNEj9XdYcg4dgqxSQQddpgn0TkTtlVNVVYhueZ6MiugIEnVy8+aqCitXluwDGI//sgs+vwd5PzXfnjCI/pDbvdlWd/zob8gzyWmyOuES02G7PXC+sKEOd0+u2Ir3prEEYK5VCoQHOx/Uwppcndi6LeDXFeaeBub9JSwIzSDy6EVxmp7z1uT9tztsPvzSaV6WuwrwAGnctol3fYkTtC4krZwvfySUmpByvZHapmJs/WP5WLq5FTJH2KBBrnCCDlFKyaLGOIw+AcpL+zihkMj58ldnWbEtCZyKzA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
- dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
- header.from=amd.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=9f1kvAndJDBhvs+eCN228XbbJgHGQc4RAwVuK5tm4i0=;
- b=dG7f3tdadjnzNOlc0AuO5byy4aSV26HjBSFUvpqximaDjf+OsHo1pB9ldYvD2xAE6f63kXBZhQZgp2NmpgZFwNiCaT+g29gejFOBqBJ+JCLdCwd2VNNY/Go5G2Q0mWqE8+kisc79JnY0bpiD/Er69z9c0lu9vMlae+ccnVaQ3gM=
-Received: from CH8P221CA0031.NAMP221.PROD.OUTLOOK.COM (2603:10b6:610:25c::39)
- by LVUPR12MB999161.namprd12.prod.outlook.com (2603:10b6:408:3a2::8)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 10 Dec
- 2026 19:36:02 +0000
-Received: from IA0PEPF00000045.namprd04.prod.outlook.com
- (2603:10b6:610:25c:cafe::19) by CH8P221CA0031.outlook.office365.com
- (2603:10b6:610:25c::39) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Thu,
- 10 Dec 2026 19:36:02 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com;
- dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
-Received: from satlexmb07.amd.com (165.204.84.17) by
- IA0PEPF00000045.mail.protection.outlook.com (10.167.249.169) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Thu, 10 Dec 2026 19:36:02 +0000
-Received: from [127.0.1.1] (10.180.168.240) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 10 Dec
- 2026 13:36:01 -0600
-From: Mario Limonciello <mario.limonciello@amd.com>
-Date: Thu, 10 Dec 2026 13:35:48 -0600
-Subject: [PATCH v3 7/7] accel/amdxdna: report the device type
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1F25F10E063;
+	Thu, 10 Dec 2026 19:41:58 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5940310E063
+ for <amd-gfx@lists.freedesktop.org>; Thu, 10 Dec 2026 19:41:51 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 6B170605CB;
+ Thu, 10 Dec 2026 19:41:50 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07AFF1F0092B;
+ Thu, 10 Dec 2026 19:41:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796931710;
+ bh=9wirIB9pPMUpEYkiBWyw6S0U9UDD+t9YEwItQZCvfVU=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=ff8jYKg/Xjef/gUPy1xIhDvfgVXRzKoRMkQ2SnqMBC7HSPFSzJ52A8S0NN4DdK6DK
+ ya39bRaw0EOqEo/R6TCX+7XNdUuBFrjD7wT4PYmexQsjGv49omKPyNkwPkp08M1RH/
+ 0YpotoPM4DfwgNVmocFDvdK5Qm54Rvw19V3t9SJg5rfX8zsPFkBnn0FhPQBxWosBTu
+ rZWnkN/5flICYmxduartPSFcIXLHwpUU31WPPwMVQYZN2BhwK2TBlDEcfhLjU/AjTi
+ HCnlovauXAySbZppf3AShvb6eyMJqSf0ZUCixE+PAFIfl+xfaNY4YhR/SinwCC9IsE
+ +FPuhUMgyhUcw==
+Message-ID: <sashiko-outbox-261944@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 2/9] drm/amd/pm: add NVE slice power control for SMU
+ 15.0.5
+To: "Ruijing Dong" <ruijing.dong@amd.com>, amd-gfx@lists.freedesktop.org
+In-Reply-To: <20261210192156.2354487-3-ruijing.dong@amd.com>
+References: <20261210192156.2354487-1-ruijing.dong@amd.com>
+ <20261210192156.2354487-3-ruijing.dong@amd.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261210-amd-staging-drm-next-v3-7-455f9141ea0b@amd.com>
-References: <20261210-amd-staging-drm-next-v3-0-455f9141ea0b@amd.com>
-In-Reply-To: <20261210-amd-staging-drm-next-v3-0-455f9141ea0b@amd.com>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
- <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
- <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Alex Deucher
- <alexander.deucher@amd.com>, =?utf-8?q?Christian_K=C3=B6nig?=
- <christian.koenig@amd.com>, Jani Nikula <jani.nikula@linux.intel.com>,
- "Joonas Lahtinen" <joonas.lahtinen@linux.intel.com>, Rodrigo Vivi
- <rodrigo.vivi@intel.com>, Tvrtko Ursulin <tursulin@ursulin.net>, "Matthew
- Brost" <matthew.brost@intel.com>, =?utf-8?q?Thomas_Hellstr=C3=B6m?=
- <thomas.hellstrom@linux.intel.com>, Lyude Paul <lyude@redhat.com>, "Danilo
- Krummrich" <dakr@kernel.org>, Min Ma <mamin506@gmail.com>, Lizhi Hou
- <lizhi.hou@amd.com>, Oded Gabbay <ogabbay@kernel.org>
-CC: <amd-gfx@lists.freedesktop.org>, Mario Limonciello
- <mario.limonciello@amd.com>, <linux-kernel@vger.kernel.org>,
- <dri-devel@lists.freedesktop.org>, <intel-gfx@lists.freedesktop.org>,
- <intel-xe@lists.freedesktop.org>, <nouveau@lists.freedesktop.org>
-X-Mailer: b4 0.16.0
-X-ClientProxiedBy: satlexmb07.amd.com (10.181.42.216) To satlexmb07.amd.com
- (10.181.42.216)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA0PEPF00000045:EE_|LVUPR12MB999161:EE_
-X-MS-Office365-Filtering-Correlation-Id: ef216a08-4249-41eb-5e60-08df56f4d308
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|82310400026|1800799024|7416014|376014|36860700016|11063799006|6133799003|22082099003|18002099003|921020|261026121527099003|56012099006|10067099003|261026140227099003|261028144727099003|261102123227099003|261022105027099003|261009223027099003|261021121427099003;
-X-Microsoft-Antispam-Message-Info: ChQZXDe3Xp9HpvAjmZLcH5D91thGk9fAQfJQiIbjWjrzLyiJMzm8qsJHreiSeXZqSddW9urLnQhfJGXNtM5yg5bcKr3KRHvAXNEKTYVsymbrlhz2WOsyw2bWNr4AyeYg1jc9BrF9nRE2eEeIgQ4xZm79dMsL9ruM5O3lTjfXGK+9lOru17R1TI23uEqnWMWJL/o5AVcbQbD6YJGEpxUO3jBLrqdUDr+wFl7DmEIEaY+6IO0w/jXSqcblTM4RBxcJB/gXn/2Y8u/Ag7TWX9kMQrlOWUKekTOG3/Tf1ZgP+ANlThyvi8/s06Ki8OKP3jzTaa5tk+WwBAIQ23nDS31rO/2QizR2F7fY20K4u/2i1zxIL8Gzp3m4Xx+y2k7UuGi9yvq49+L2wGn2BlvDi4NnM910DnUfd1w6ja6mIhwhjjT/iZVfch1SmS7Q/c0JxeMtVzfAlbVKdiImPMAtDHEWvFfPZsB81HtefhVoXOElmx2M6W+Qjfk5MkbWiIzw5QYkudiNDwQUwASHqwaJ12J9D2JSnFNRS+MYSDdBInCyZDpGf/6GKcLgISKMKtWmUQN4uuHdbqMYAxc0UuPQETSWOuEbZYfg+z3JER5MABoI+dMdo+ofHSgQhPU6eegrfiJ87tr0pmksiXSMl5cPjRcmauo1LlQNRM1fLzCZWwi68pwSwadhpKegJA0N2fiqNxs+DOuByYGOpE+tdY2RhYyaM8ITnr2QAGrHAuEf9G8Z6fpH6JWpuw6Cj5Tjs1oXf2n4
-X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:satlexmb07.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(23010399003)(82310400026)(1800799024)(7416014)(376014)(36860700016)(11063799006)(6133799003)(22082099003)(18002099003)(921020)(261026121527099003)(56012099006)(10067099003)(261026140227099003)(261028144727099003)(261102123227099003)(261022105027099003)(261009223027099003)(261021121427099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: 3CuMEaj59ONpLxdFlGksnS9C8xxdAWvymag9QDP4fZ4XbWfk0SQeC3dJ1qrAUGLhOSgqHtdkHf/jkU8cJpjUP9RHXTibtVX++JwzilM6/meijtKtzLtvc7YcZ3eJyJVuM4+ynXUPWLC/yFNhoPgXtgh+WNO0a1w8UqYNLnM/dENgi5kLPzFhEaWJHG7TCr0yoM/9y9sJ3q99Dx39o2WUiMCFPds+ukxKJbR8DMoi4Zer+x1C7GTGArbt88FgOHuDAb3VzzOVIIgmauXLqgry/rXIXP7abmGLuOrvLnx/QDDwKFcALfdxTVSBIgfUcd5ffKB6XoViXYo3i1DC27biasbGqF/QflRr6sEWkK2jpCrGYDsmPejONZTKHMwKCZt5jf98ew69t9+OvE3X0hJp81Yzcffsyy0oYzVflnlh62fsoWjQ5fDs/JaMuKDDsTGj
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 19:36:02.2006 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: ef216a08-4249-41eb-5e60-08df56f4d308
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
- Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: IA0PEPF00000045.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LVUPR12MB999161
+Date: Thu, 10 Dec 2026 19:41:48 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -115,42 +49,104 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The NPU is integrated into an AMD client APU, as described in
-Documentation/accel/amdxdna/amdnpu.rst.  Report it as integrated through
-the generic dev_type sysfs attribute, which is also exposed on accel
-nodes, using drm_dev_set_dev_type().
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] drm/amd/pm: uninitialized upper bits in
+  smu_v15_0_0_get_enabled_mask()
+- [Low] drm/amd/pm: missing smu_feature_init() for 96-bit SMU 15.0.5
+  feature mask
+--
 
-Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
+commit e00fe3204b5960540b5c0c9e2832e1affa5d0f04
+Author: Ruijing Dong <ruijing.dong@amd.com>
 
----
-v3: new patch.
----
- drivers/accel/amdxdna/amdxdna_pci_drv.c | 2 ++
- 1 file changed, 2 insertions(+)
+drm/amd/pm: add NVE slice power control for SMU 15.0.5
 
-diff --git a/drivers/accel/amdxdna/amdxdna_pci_drv.c b/drivers/accel/amdxdna/amdxdna_pci_drv.c
-index e4688d7c77e10..b652645de651f 100644
---- a/drivers/accel/amdxdna/amdxdna_pci_drv.c
-+++ b/drivers/accel/amdxdna/amdxdna_pci_drv.c
-@@ -459,6 +459,8 @@ static int amdxdna_probe(struct pci_dev *pdev, const struct pci_device_id *id)
- 		goto failed_dev_fini;
- 	}
- 
-+	drm_dev_set_dev_type(ddev, DRM_DEV_TYPE_INTEGRATED);
-+
- 	ret = drm_dev_register(ddev, 0);
- 	if (ret) {
- 		XDNA_ERR(xdna, "DRM register failed, ret %d", ret);
+This commit adds NVE slice power control and clock level reporting for
+SMU 15.0.5, including reading three dwords of the feature mask for NVE
+DPM (bit 67) and turning off the ENC and DEC slices before the base
+slice.
 
--- 
-2.43.0
+> diff --git a/drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0_0_ppt.c b/drive=
+rs/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0_0_ppt.c
+> index c6ff61f419b27..7d9bcb8d0bed7 100644
+> --- a/drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0_0_ppt.c
+> +++ b/drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0_0_ppt.c
 
+[ ... ]
+
+> @@ -576,20 +608,26 @@ static int smu_v15_0_0_read_sensor(struct smu_conte=
+xt *smu,
+>  static int smu_v15_0_0_get_enabled_mask(struct smu_context *smu,
+>  					struct smu_feature_bits *feature_mask)
+>  {
+> -	uint32_t out[2];
+> +	uint32_t out[3] =3D {};
+> +	unsigned int nbits =3D SMU_FEATURE_NUM_DEFAULT;
+> +	size_t nout =3D 2;
+>  	int ret;
+> =20
+>  	if (!feature_mask)
+>  		return -EINVAL;
+> =20
+> +	/* On 15.0.5 NVE DPM is bit 67: read the first three dwords of the feat=
+ure mask. */
+> +	if (amdgpu_ip_version(smu->adev, MP1_HWIP, 0) =3D=3D IP_VERSION(15, 0, =
+5)) {
+> +		nout =3D 3;
+> +		nbits =3D nout * 32;
+> +	}
+
+[Severity: Low]
+Does smu->smu_feature.feature_num stay at SMU_FEATURE_NUM_DEFAULT (64) on
+SMU 15.0.5?
+
+smu_v15_0_0_set_ppt_funcs() never calls smu_feature_init(), so
+smu_early_init() leaves feature_num at 64.  smu_smc_hw_setup() then copies
+only 64 bits into SMU_FEATURE_LIST_SUPPORTED, dropping bit 67 and making
+smu_cmn_feature_is_supported() always return false for DPM_NVE.
+
+This also makes smu_cmn_feature_is_enabled() check smu_feature_bits_full()
+over only 64 bits and smu_cmn_get_pp_feature_mask() stop at bit 63.
+Calling smu_feature_init(smu, 96) for IP_VERSION(15, 0, 5) in
+smu_v15_0_0_set_ppt_funcs() would keep feature_num consistent.
+
+>  	ret =3D smu_cmn_send_smc_msg_with_params(smu,
+>  					       SMU_MSG_GetEnabledSmuFeatures,
+> -					       NULL, 0, out,
+> -					       ARRAY_SIZE(out));
+> +					       NULL, 0, out, nout);
+> =20
+>  	if (!ret)
+> -		smu_feature_bits_from_arr32(feature_mask, out,
+> -					    SMU_FEATURE_NUM_DEFAULT);
+> +		smu_feature_bits_from_arr32(feature_mask, out, nbits);
+
+[Severity: Medium]
+Can this leave the upper bits of feature_mask uninitialized?
+
+smu_feature_bits_from_arr32() wraps bitmap_from_arr32(), which only writes
+BITS_TO_LONGS(nbits) words of the 128-bit struct smu_feature_bits.  Callers
+like smu_v15_0_0_is_dpm_running() and smu_cmn_feature_is_enabled() pass an
+uninitialized stack buffer.
+
+On 32-bit builds the 96-bit path leaves bits 96..127 uninitialized, and on
+SMU 15.0.0/15.0.9 bits 64..127 remain uninitialized.
+smu_v15_0_0_is_dpm_running() tests all 128 bits, and querying the newly
+mapped SMU_FEATURE_DPM_NVE_BIT on 15.0.0/15.0.9 reads uninitialized bit 67.
+
+Calling smu_feature_bits_clearall(feature_mask) before
+smu_feature_bits_from_arr32() would ensure all 128 bits are initialized.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210192156.2354=
+487-1-ruijing.dong@amd.com?part=3D2
