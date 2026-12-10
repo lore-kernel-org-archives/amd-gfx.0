@@ -2,44 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D4A1606A31D
-	for <amd-gfx@archiver.kernel.org>; Thu, 10 Dec 2026 19:42:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 479BA606A335
+	for <amd-gfx@archiver.kernel.org>; Thu, 10 Dec 2026 19:43:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ff8jYKg/
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mb36fCLl
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1F25F10E063;
-	Thu, 10 Dec 2026 19:41:58 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5940310E063
- for <amd-gfx@lists.freedesktop.org>; Thu, 10 Dec 2026 19:41:51 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E125E112E09;
+	Thu, 10 Dec 2026 19:43:24 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6ADFB10E542
+ for <amd-gfx@lists.freedesktop.org>; Thu, 10 Dec 2026 19:43:18 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 6B170605CB;
- Thu, 10 Dec 2026 19:41:50 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07AFF1F0092B;
- Thu, 10 Dec 2026 19:41:49 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 25FCD44F0F;
+ Thu, 10 Dec 2026 19:43:18 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAC061F0092B;
+ Thu, 10 Dec 2026 19:43:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796931710;
- bh=9wirIB9pPMUpEYkiBWyw6S0U9UDD+t9YEwItQZCvfVU=;
+ s=k20260515; t=1796931798;
+ bh=n+dU7paFaIAZbUIuDc3ggtqZevMMYQFysYbol9ZDibc=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=ff8jYKg/Xjef/gUPy1xIhDvfgVXRzKoRMkQ2SnqMBC7HSPFSzJ52A8S0NN4DdK6DK
- ya39bRaw0EOqEo/R6TCX+7XNdUuBFrjD7wT4PYmexQsjGv49omKPyNkwPkp08M1RH/
- 0YpotoPM4DfwgNVmocFDvdK5Qm54Rvw19V3t9SJg5rfX8zsPFkBnn0FhPQBxWosBTu
- rZWnkN/5flICYmxduartPSFcIXLHwpUU31WPPwMVQYZN2BhwK2TBlDEcfhLjU/AjTi
- HCnlovauXAySbZppf3AShvb6eyMJqSf0ZUCixE+PAFIfl+xfaNY4YhR/SinwCC9IsE
- +FPuhUMgyhUcw==
-Message-ID: <sashiko-outbox-261944@kernel.org>
+ b=mb36fCLlc96RGLxV/MuQkXXOUSI9e/N7kSD6rmOKGK9942eFL9djKuW7AhGl2GXzt
+ orfbtSUZhICSmPblqOy9I9Nx/nOSYQxIBARFuzgXb1QRrwbh3DjcJ80upSDsujNY7k
+ cdQQ8CpwikwLMElB4gHyH9UFMWSWONAHJzPtPwDQXTmxj7OgSdrA2PgY+wU2u61D+c
+ 5WPiGuQr2fJAvX070lSzYPMfOMfMB3h1RuWC8ZXuMOicksC994GIWqWlDN698XV/2X
+ 3xyipYaIvlcX6HkX29PnOcowBBH5xKVmYleprMaevpIqOyE7io8Hk6hnmDEr0q6S76
+ F4+OI8CV/x4PQ==
+Message-ID: <sashiko-outbox-261948@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/9] drm/amd/pm: add NVE slice power control for SMU
- 15.0.5
+Subject: Re: [PATCH v3 7/9] drm/amdgpu: wire NVE into IP discovery
 To: "Ruijing Dong" <ruijing.dong@amd.com>, amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261210192156.2354487-3-ruijing.dong@amd.com>
+In-Reply-To: <20261210192156.2354487-8-ruijing.dong@amd.com>
 References: <20261210192156.2354487-1-ruijing.dong@amd.com>
- <20261210192156.2354487-3-ruijing.dong@amd.com>
+ <20261210192156.2354487-8-ruijing.dong@amd.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 19:41:48 +0000
+Date: Thu, 10 Dec 2026 19:43:17 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -58,95 +57,190 @@ X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [Medium] drm/amd/pm: uninitialized upper bits in
-  smu_v15_0_0_get_enabled_mask()
-- [Low] drm/amd/pm: missing smu_feature_init() for 96-bit SMU 15.0.5
-  feature mask
+- [High] drm/amdgpu: missing HDP flush for VRAM-backed NVE context BO
+- [Medium] drm/amdgpu: leak BOs, rings, and firmware on
+  nve_v0_5_sw_init() error
+- [Medium] drm/amdgpu: leak adev->nve.fw if probe fails before
+  nve_v0_5_sw_init()
+- [Medium] drm/amdgpu: NVE reset paths race with direct IB tests and
+  sched wqueue
+- [Medium] drm/amdgpu: stale NVE pg.slices mask across non-S0ix resume
+- [Medium] drm/amdgpu: nve_v0_5_ring_doorbell() may sleep under spinlock
+  in SR-IOV
 --
 
-commit e00fe3204b5960540b5c0c9e2832e1affa5d0f04
+commit 74848aebe89998407234a7834177671fd4b44cc0
 Author: Ruijing Dong <ruijing.dong@amd.com>
 
-drm/amd/pm: add NVE slice power control for SMU 15.0.5
+drm/amdgpu: wire NVE into IP discovery
 
-This commit adds NVE slice power control and clock level reporting for
-SMU 15.0.5, including reading three dwords of the feature mask for NVE
-DPM (bit 67) and turning off the ENC and DEC slices before the base
-slice.
+This commit maps NVE_HWID in IP discovery, counts NVE instances during
+register base initialization, and registers the NVE v0.5.0 and v0.5.1 IP
+blocks when detected.
 
-> diff --git a/drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0_0_ppt.c b/drive=
-rs/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0_0_ppt.c
-> index c6ff61f419b27..7d9bcb8d0bed7 100644
-> --- a/drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0_0_ppt.c
-> +++ b/drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0_0_ppt.c
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c b/drivers/gpu/=
+drm/amd/amdgpu/amdgpu_discovery.c
+> index 495a4e966d229..8122716351f3d 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c
 
 [ ... ]
 
-> @@ -576,20 +608,26 @@ static int smu_v15_0_0_read_sensor(struct smu_conte=
-xt *smu,
->  static int smu_v15_0_0_get_enabled_mask(struct smu_context *smu,
->  					struct smu_feature_bits *feature_mask)
->  {
-> -	uint32_t out[2];
-> +	uint32_t out[3] =3D {};
-> +	unsigned int nbits =3D SMU_FEATURE_NUM_DEFAULT;
-> +	size_t nout =3D 2;
->  	int ret;
+> @@ -3486,6 +3500,30 @@ static int amdgpu_discovery_set_ualink_ip_blocks(s=
+truct amdgpu_device *adev)
+>  	return 0;
+>  }
 > =20
->  	if (!feature_mask)
->  		return -EINVAL;
-> =20
-> +	/* On 15.0.5 NVE DPM is bit 67: read the first three dwords of the feat=
-ure mask. */
-> +	if (amdgpu_ip_version(smu->adev, MP1_HWIP, 0) =3D=3D IP_VERSION(15, 0, =
-5)) {
-> +		nout =3D 3;
-> +		nbits =3D nout * 32;
-> +	}
+> +static int amdgpu_discovery_set_nve_ip_blocks(struct amdgpu_device *adev)
+> +{
+> +	u32 ver =3D amdgpu_ip_version(adev, NVE_HWIP, 0);
+> +
+> +	switch (ver) {
+> +	case IP_VERSION(0, 5, 0):
+> +		amdgpu_device_ip_block_add(adev, &nve_v0_5_0_ip_block);
+> +		break;
+> +	case IP_VERSION(0, 5, 1):
+> +		amdgpu_device_ip_block_add(adev, &nve_v0_5_1_ip_block);
+> +		break;
 
-[Severity: Low]
-Does smu->smu_feature.feature_num stay at SMU_FEATURE_NUM_DEFAULT (64) on
-SMU 15.0.5?
+[Severity: High]
+Does wiring in NVE v0.5 miss an HDP flush after CPU writes to the
+VRAM-backed context.vcpu_bo?
 
-smu_v15_0_0_set_ppt_funcs() never calls smu_feature_init(), so
-smu_early_init() leaves feature_num at 64.  smu_smc_hw_setup() then copies
-only 64 bits into SMU_FEATURE_LIST_SUPPORTED, dropping bit 67 and making
-smu_cmn_feature_is_supported() always return false for DPM_NVE.
+amdgpu_nve_sw_init() allocates context.vcpu_bo with
+AMDGPU_GEM_DOMAIN_VRAM | AMDGPU_GEM_DOMAIN_GTT, placing the scheduler
+command ring, completion fence, and per-queue ring_ctx in VRAM behind
+HDP on discrete GPUs and passthrough APUs.  nve_submit_cmd() writes
+scheduler commands into context.vcpu_bo and immediately writes
+mmNVE_SCHED_CMDQ_WPTR, and nve_v0_5_ring_set_wptr() writes ring_ctx->wptr
+and immediately rings mmNVE_SCHED_DOORBELL_SET without mb() and
+amdgpu_device_flush_hdp(adev, NULL).
 
-This also makes smu_cmn_feature_is_enabled() check smu_feature_bits_full()
-over only 64 bits and smu_cmn_get_pp_feature_mask() stop at bit 63.
-Calling smu_feature_init(smu, 96) for IP_VERSION(15, 0, 5) in
-smu_v15_0_0_set_ppt_funcs() would keep feature_num consistent.
-
->  	ret =3D smu_cmn_send_smc_msg_with_params(smu,
->  					       SMU_MSG_GetEnabledSmuFeatures,
-> -					       NULL, 0, out,
-> -					       ARRAY_SIZE(out));
-> +					       NULL, 0, out, nout);
-> =20
->  	if (!ret)
-> -		smu_feature_bits_from_arr32(feature_mask, out,
-> -					    SMU_FEATURE_NUM_DEFAULT);
-> +		smu_feature_bits_from_arr32(feature_mask, out, nbits);
+nve_init_cmd_queue() and nve_v0_5_reset_queue() have the same gap.
+Without an HDP flush (or allocating context.vcpu_bo in GTT), NVE firmware
+can read stale command descriptors or ring_ctx->wptr values, causing
+init/reset failures or timed-out media jobs.
 
 [Severity: Medium]
-Can this leave the upper bits of feature_mask uninitialized?
+Can nve_v0_5_sw_init() leak pinned kernel BOs, initialized rings, and
+adev->nve.fw on an error path?
 
-smu_feature_bits_from_arr32() wraps bitmap_from_arr32(), which only writes
-BITS_TO_LONGS(nbits) words of the 128-bit struct smu_feature_bits.  Callers
-like smu_v15_0_0_is_dpm_running() and smu_cmn_feature_is_enabled() pass an
-uninitialized stack buffer.
+For each instance, nve_v0_5_sw_init() calls amdgpu_nve_sw_init() (which
+allocates context.vcpu_bo, post_load_mem.vcpu_bo, and optional fw_log
+bounce buffers) and then loops over active queues calling
+amdgpu_ring_init().  If amdgpu_ring_init() fails, or amdgpu_nve_sw_init()
+fails on a later instance, nve_v0_5_sw_init() returns immediately without
+unwinding earlier rings, instances, or amdgpu_nve_pg_fini().
 
-On 32-bit builds the 96-bit path leaves bits 96..127 uninitialized, and on
-SMU 15.0.0/15.0.9 bits 64..127 remain uninitialized.
-smu_v15_0_0_is_dpm_running() tests all 128 bits, and querying the newly
-mapped SMU_FEATURE_DPM_NVE_BIT on 15.0.0/15.0.9 reads uninitialized bit 67.
+Because amdgpu_device_ip_init() only sets status.sw after sw_init()
+returns 0, amdgpu_device_ip_fini() skips nve_v0_5_sw_fini() during
+teardown, leaving pinned kernel BOs alive when GMC tears down TTM.
 
-Calling smu_feature_bits_clearall(feature_mask) before
-smu_feature_bits_from_arr32() would ensure all 128 bits are initialized.
+[Severity: Medium]
+Can nve_v0_5_reset_instance() and nve_v0_5_reset_queue() race with direct
+IB tests and scheduler parking in amdgpu_debugfs_test_ib_show()?
+
+amdgpu_debugfs_test_ib_show() holds adev->reset_domain->sem while parking
+schedulers and running amdgpu_ib_ring_tests(), whereas
+amdgpu_job_timedout() -> amdgpu_nve_ring_reset() does not take
+reset_domain->sem.  nve_v0_5_reset_instance() sets vinst->gated without
+smp_mb(), without draining vinst->submit_cnt[], and without updating
+vinst->cur_state to AMD_PG_STATE_GATE before powering off NVE and running
+nve_v0_5_cold_init():
+
+CPU0 (amdgpu_job_timedout)          CPU1 (amdgpu_debugfs_test_ib_show)
+                                    down_write_killable(&reset_domain->sem)
+                                    amdgpu_ib_ring_tests()
+                                      amdgpu_nve_ring_begin_use()
+                                        atomic_inc(&vinst->submit_cnt[q])
+                                        /* !gated && queues_up */
+nve_v0_5_reset_instance()
+  WRITE_ONCE(vinst->gated, true)
+  amdgpu_nve_pg_power_switch_off()
+  nve_v0_5_cold_init()              nve_v0_5_ring_set_wptr()
+    /* zeroes context BO */           /* cur_state is still UNGATE */
+                                      nve_v0_5_ring_doorbell() <-- NVE off
+
+This lets an in-flight direct IB corrupt the ring or context BO during
+cold_init() and ring the MMIO doorbell while NVE is powered off.
+
+nve_v0_5_reset_instance() also clears vinst->gated before
+amdgpu_fence_driver_force_completion() and nve_v0_5_validate_queue(),
+allowing concurrent direct IB tests to write the ring during validation
+or have newly emitted fences force-completed.  nve_v0_5_reset_queue()
+similarly resets the queue and reinitializes ring_ctx without holding
+reset_domain->sem or draining submit_cnt[q].  Finally, because
+drm_sched_wqueue_stop() and drm_sched_wqueue_start() are not refcounted,
+either path can unpark NVE schedulers while the other is mid-reset or
+running IB tests.
+
+[Severity: Medium]
+Can adev->nve.pg.slices stay stale across a non-S0ix resume and prevent
+NVE slices from powering back on?
+
+If adev->nve.set_power() fails during GPU reset or S3/S4 suspend,
+amdgpu_nve_pg_power_switch_off() restores the non-zero pg->slices mask,
+and nve_v0_5_suspend() logs a warning and returns 0 so reset or suspend
+can continue.  After ASIC reset or power-down, smu_resume() resets
+smu->nve_slices.on to 0 when !adev->in_s0ix, but nve_v0_5_resume() never
+clears adev->nve.pg.slices.
+
+When nve_v0_5_hw_init() calls amdgpu_nve_pg_power_switch_on(),
+slices & ~pg->slices evaluates to 0 and skips powering on NVE, leaving
+the slices powered off when nve_v0_5_start_boot_sequence() accesses NVE
+registers and invokes nve_psp_post_load().
+
+[Severity: Medium]
+Can nve_v0_5_ring_doorbell() sleep while holding vinst->doorbell_lock on
+an SR-IOV VF?
+
+amdgpu_discovery_set_nve_ip_blocks() registers NVE v0.5 unconditionally
+without excluding SR-IOV VFs.  Under amdgpu_sriov_runtime(adev),
+nve_v0_5_ring_doorbell() calls RREG32_SOC15_OFFSET() and
+WREG32_SOC15_OFFSET() without AMDGPU_REGS_NO_KIQ while holding
+spin_lock_irqsave(&vinst->doorbell_lock, flags):
+
+  nve_v0_5_ring_doorbell() -> amdgpu_device_rreg()/wreg() ->
+  amdgpu_kiq_rreg()/wreg() -> amdgpu_mes_rreg()/wreg() ->
+  mutex_lock(&mes->mutex_hidden)
+
+The legacy non-MES KIQ path also calls might_sleep() and msleep().  This
+triggers sleeping-in-atomic bugs or deadlocks with IRQs disabled on every
+NVE submission in SR-IOV runtime; since callers already run in process
+context, using a mutex for doorbell_lock (or skipping NVE v0.5 on SR-IOV
+VFs if unsupported) avoids the issue.
+
+[ ... ]
+
+> @@ -4162,6 +4200,11 @@ int amdgpu_discovery_set_ip_blocks(struct amdgpu_d=
+evice *adev)
+>  	r =3D amdgpu_discovery_set_ualink_ip_blocks(adev);
+>  	if (r)
+>  		return r;
+> +
+> +	r =3D amdgpu_discovery_set_nve_ip_blocks(adev);
+> +	if (r)
+> +		return r;
+> +
+>  	return 0;
+>  }
+
+[Severity: Medium]
+Does registering the NVE IP block leak adev->nve.fw if probe fails before
+nve_v0_5_sw_init() succeeds?
+
+nve_v0_5_early_init() loads adev->nve.fw via amdgpu_ucode_request()
+(non-devm request_firmware()), and the only release call is in
+amdgpu_nve_sw_fini().  Because NVE is registered last in adev->ip_blocks[],
+if any earlier IP block fails early_init() or sw_init(), or any probe step
+before nve_v0_5_sw_init() fails, status.sw remains false.
+
+nve_v0_5_ip_funcs defines no early_fini callback and
+amdgpu_device_ip_fini() skips sw_fini() when status.sw is false, so
+adev->nve.fw is never released.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210192156.2354=
-487-1-ruijing.dong@amd.com?part=3D2
+487-1-ruijing.dong@amd.com?part=3D7
