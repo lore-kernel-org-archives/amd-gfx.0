@@ -2,47 +2,80 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB8DF60A381A
-	for <amd-gfx@archiver.kernel.org>; Thu, 10 Dec 2026 14:00:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3403606A6B7
+	for <amd-gfx@archiver.kernel.org>; Thu, 10 Dec 2026 14:00:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ai-b.eu header.i=@ai-b.eu header.a=rsa-sha256 header.s=a1 header.b=TADsjUdw
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0aUY1L29
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7D402112B1C;
-	Thu, 10 Dec 2026 13:59:55 +0000 (UTC)
-X-Greylist: delayed 422 seconds by postgrey-1.36 at gabe;
- Thu, 10 Dec 2026 10:28:35 UTC
-Received: from smtpdh19-2.aruba.it (smtpdh19-2.aruba.it [62.149.155.149])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 838861129D6
- for <amd-gfx@lists.freedesktop.org>; Thu, 10 Dec 2026 10:28:35 +0000 (UTC)
-Received: from [10.0.0.80] ([93.43.221.111]) by Aruba SMTP with ESMTPSA
- id bbHFxFCfS1OaIbbHFxmbto; Thu, 10 Dec 2026 11:21:29 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ai-b.eu; s=a1;
- t=1796898090; bh=bBLFfm3Gs/MU/NL5B8TriBsI0GNdcUEd3gyGjBwfq7Q=;
- h=Date:MIME-Version:To:From:Subject:Content-Type;
- b=TADsjUdw5XmXik0NgtQ7xsGC1sfOLNYws5iQU/Ae1je9yKn+MYL1TxmyBW15M+HeR
- FWxtdwOw2zd0yZV/d4Tq6Q+8etkWc/bWYzEkhsgZgaRXlXIsx45B0661Br5OgGT+aJ
- ENVZWqkbuJkYUtGA3M1Z6txn/NeTfu8xKZmaXGxcKpUt0oIlttq9dpOQG21rSaDDTB
- KrJkjESQPtNtyY/tBN879jEMpvqYogWIeKdVIq/5jxF/odBTzdbK9aRlImOGKxjLxH
- 5XMBJn0pugoVIpqlVrR95S/mA0GOIIDO2g9kcqvS5jqrl3qCR/98DdipY0DZylSHLI
- 6mA02trWHeHeg==
-Message-ID: <76959eee-d71e-4281-97a0-2b7146e8f9ba@ai-b.eu>
-Date: Thu, 10 Dec 2026 11:21:29 +0100
+	by gabe.freedesktop.org (Postfix) with ESMTP id 837FF112B14;
+	Thu, 10 Dec 2026 13:59:57 +0000 (UTC)
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com
+ [74.125.82.182])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1A04510ECF1
+ for <amd-gfx@lists.freedesktop.org>; Thu, 10 Dec 2026 04:27:16 +0000 (UTC)
+Received: by mail-dy1-f182.google.com with SMTP id
+ 5a478bee46e88-38747f42472so2731179eec.0
+ for <amd-gfx@lists.freedesktop.org>; Wed, 09 Dec 2026 20:27:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796876835; x=1797481635; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=Psd04mNn5bTkIKMvsOWBeZV5/WqhG2rHcx1jy6NyBh4=;
+ b=0aUY1L29L9AS/Cb4IFy6XW1704V9inOIpCi01fVdfmQrcoxHaIDj2ovs39csvoZz/Z
+ nFZUGUCb0tnyoXVrcL6aaHFCg5O9GOGkFW8zennB+phtXOgeyu7XSKwnUYv8IOj8lz5F
+ bLj27MJihLMqcat+nCtJeaEySLM92sbXvYYVSCkPv6VaIH7wt3VnWgTFRgMlz0roTy9L
+ fOxu+7uAF0MaAb9cqS37n3+vTXCzFpvYuF9I22O6F5vRnvl5t/wMFhNU+6wiEdWKt0sw
+ mDQyBJzoyopWWyczV8dqXdDnOl5yBOs9Ua/vEpBJtU49zcUTYVV3WCA9MKFHW9TtThCE
+ ++9A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796876835; x=1797481635;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=Psd04mNn5bTkIKMvsOWBeZV5/WqhG2rHcx1jy6NyBh4=;
+ b=WjM8K87+cLJS3vx1EAC5ZKyh5PO6HKRmhnCwuyHJExECoxY94aGsnF9loBojQW8v1V
+ yz7xMScfbWMs0aIVmbWPl93vpgFOcxdzUFx8OZlKGzV1fxBVJn1gxU2yxW00JF1wZtsu
+ 8w9nMk4S9UJQiIw4mM8ftHPd9fRXOIOF2A12ZK19SLZbNdqgPHeUaf9aCXuTupWb+l24
+ A/4PD/FzSEUAZ00fkWeT2/i2pp5Ql/4bSqTlEqM9MJugVjgWZKY+hzc/AsaGM5a/gtQb
+ QuRPtiqrcE1HOSidqtB2XGoOcGfx7HZB7Blw4cTt6Youby/Es6+SdHSChoNgaKB1Gkl8
+ k92w==
+X-Gm-Message-State: AB4q+uG2HNqypjhJ93rhEXRLd73TdW66SbKWG2/g9kqFIq+uOVd9Kto3
+ YRGWEOJtFpYF5wcnWQRyF08EAQfQTwhwNj0RvgCmt4rnq+rLsCTmyiVI
+X-Gm-Gg: AZFdTZcilta1QT0rNcObz3WPZM6Jxx40G3BAtNQwfE3ZF9KbyCLsUcqgAVHcn+m/G93
+ sG76mp+9bZSEL5vWUTb38708oYNEXlCqpB9FSEyOH9SuwDVylQ9eOUXRDnUX6uxbejwOl4TPthF
+ 4q6OZ6jXrlUA9tLDN/EwFDGCeBxa/5xgae51iwW0yIJSKCUMmCMZ4Eo8gisGrn6lbmPkpRzd0lR
+ eZwtlJcn9XU2a+aI2DSd+SLbZW6W3ctX+2wlh9Ps96gHvA3x/eq0EF/urdQA7AqJvCpsL4Np8mG
+ 9/vEJhb2Z0+ZfhuXbr1PpKs0btmr5K+e80L7VE04OOY2C/jT195LxCgmBdjgw8dEoQ4T4jUB05Z
+ hDyCBWaFrqzyUqvvP3cfpsBwxfKXIZf8LzwyIaqyN8EfHrd5A8Jkk8+7qPqu2R8JADuTvbP4ABB
+ wky4DmLFYhGIP8KH9zsSp5ZFF6OhfRyMqTHKDRs1X53sAxaC3Q+yNxOn33J7TVAApW451OhX+O5
+ SxyKbfH7OFL22yKqcTO3GX6cQmmuMPwknrM2/kUubuDm6ByQwMsM7gLZL2kfCHgAg7o1S9Urxib
+ 5emG7Nj6OryAcXtXYtJL9aZLMPMNt6cxd9iXaiKBoquQeo1itnVSjS32riGa07QJPWB/3jySwyG
+ ji8qlr81SI5CNRDlK5ymIdfr9slEPYUvIH+sVdpdsBjNnvvLfKkxqKF/qrTsvclozCTzLByA0U0
+ jS9Q==
+X-Received: by 2002:a05:7301:5091:b0:386:a93c:a637 with SMTP id
+ 5a478bee46e88-389bc39d46amr5031619eec.34.1796876834815; 
+ Wed, 09 Dec 2026 20:27:14 -0800 (PST)
+Received: from ryzen.lan ([2601:644:8000:37f::e35])
+ by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-389be5382fcsm13015162eec.0.2026.12.09.20.27.13
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 09 Dec 2026 20:27:14 -0800 (PST)
+From: Rosen Penev <rosenp@gmail.com>
+To: Alex Deucher <alexander.deucher@amd.com>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Mario Limonciello <mario.limonciello@amd.com>,
+ Jiang Liu <gerry@linux.alibaba.com>
+Cc: amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org
+Subject: [PATCH v2 0/2] drm/amdgpu: fix the S3 suspend abort reset on soc15
+ dGPUs
+Date: Wed,  9 Dec 2026 20:27:07 -0800
+Message-ID: <20261210042709.270006-1-rosenp@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Content-Language: it-IT
-To: support@ultralytics.com, amd-gfx@lists.freedesktop.org
-Cc: "giovanni.mica@hotmail.it" <giovanni.mica@hotmail.it>,
- Claudio Sizzi <claudio@pietrapiana.it>
-From: =?UTF-8?Q?Progetto_AI-B=C2=AE?= <info@ai-b.eu>
-Subject: =?UTF-8?Q?Technical_Bug_Report_=E2=80=93_AMD_Radeon_AI_PRO_R9700_?=
- =?UTF-8?Q?=E2=80=93_GPU_Resets=2C_AMDGPU_Timeout_Issues_and_Severe_YOLO_Tra?=
- =?UTF-8?Q?ining_Delays_=7C_AI-B=2Eeu?=
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-CMAE-Envelope: MS4xfF1CKR35Qz94yp6lwGVC4SDmhmxHrfEiQMl7Z+eonDrYLkTNpn7YgNTs1ogv1BEJv+DD9lqSCblgelMAju0Vc8/utUyBimzB6zON3A9mnIPHUW9J22Jc
- eBnbes4XQceZVdcdqvdK8VShroU2t9nGdY3OVwtHLPMoQTiZZzrTNeoK15pMMS6yvmqJlwLEaHFBhOLWOYLj7L1rIcv6WYTR0UcbJG4ha3MdP/HvOxEMOCqb
- Npy5RX9AMTa81W1JH1VcR2Wxz+D7Kt+Os24pXpJ2oafxaIks9kndcFPy1cXGxNND
 X-Mailman-Approved-At: Thu, 10 Dec 2026 13:59:41 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -54,262 +87,74 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Dear AMD, GIGABYTE, Ultralytics and PyTorch Engineering Teams,
+Since the S3 suspend abort reset was enabled for dGPUs, an aborted
+suspend or a pm_test suspend leaves a Radeon VII (Vega 20) with a white
+screen on every output and dead HDMI/DP audio. The reset undoes the
+vbios init, which nothing redoes, and it clears the config space of the
+HD audio function after the PCI core restored it.
 
-My name is Giovanni, and I am one of the developers of AI-B.eu, an 
-artificial intelligence project dedicated to wildfire prevention, early 
-smoke detection and environmental monitoring.
+Tested on a Radeon VII with 7.3.8 and
 
-We recently upgraded our AI training workstation from an NVIDIA GeForce 
-RTX 3060 12 GB to a GIGABYTE Radeon AI PRO R9700 32 GB, specifically to 
-improve training performance and enable larger neural network workloads.
+  echo devices > /sys/power/pm_test; echo mem > /sys/power/state
 
-Unfortunately, despite the considerable hardware capabilities of this 
-professional GPU, we have encountered significant stability and 
-performance issues during YOLO model training.
+Without the series the display is garbage and the audio controller
+reads all ones; with v1 both work and the compositor keeps running.
+v2 narrows both fixes to full resets and is build-tested only, on
+next-20261208.
 
-Following an extensive technical investigation, we would like to 
-formally report our findings and request coordinated support from the 
-engineering teams responsible for the GPU, AMDGPU, ROCm, PyTorch and 
-Ultralytics.
+Two problems on this path remain open; I could not find their cause:
 
-1. HARDWARE AND SOFTWARE CONFIGURATION
+- After an abort before the noirq phase (pm_test=devices), UVD
+  interrupts no longer reach the IH. Every UVD fence completes only
+  through the fallback timer: the resume takes 4 s longer and VA-API
+  H.264 decode of 30 frames takes 9.8 s instead of 0.13 s, until a
+  reboot. UVD0 shows INT_OVERRUN in UVD_MASTINT_EN, and an amdgpu_iv
+  trace has no entries from client 16. An abort after the noirq
+  phase (pm_test=platform), whose noirq ASIC reset comes first,
+  leaves UVD working. This happens with or without this series.
 
-- GPU: GIGABYTE Radeon AI PRO R9700 AI TOP 32G
-- GPU architecture: RDNA 4 – gfx1201
-- GPU memory: 32 GB GDDR6
-- VBIOS: F40
-- CPU: AMD Ryzen 5 3600
-- Motherboard: ASUS PRIME B550M-K
-- BIOS: 4304
-- Power supply: 850 W Gold, with native GPU power connection
-- Operating system: Ubuntu MATE 26.04.1 LTS
-- Linux kernel: 7.0.0-48-generic
-- Graphics driver: AMDGPU
-- Mesa: 26.2.4
-- ROCm: 10.2.0
-- PyTorch: 2.15.0+rocm10.2.0
-- HIP: 7.17.26434
-- Torchvision: 0.29.2
-- Torchaudio: 2.11.1
-- Python: 3.14.4
-- Ultralytics: 8.4.231
+- After a pm_test=platform cycle, whose resume-time reset fails with
+  "psp is not working correctly before mode1 reset!", the next
+  pm_test=devices abort fails its MODE1 reset with -ETIME and the GPU
+  does not resume.
 
-2. CRITICAL GPU STABILITY ISSUE
+soc21_common_resume() and soc24_common_resume() also reset the ASIC on
+an aborted suspend without posting the card again, so they may have the
+same problem. I have no hardware to check them.
 
-During YOLO26 segmentation training, particularly when increasing the 
-batch size, the GPU repeatedly becomes unresponsive.
+The analysis, patches and messages were written with Claude Code
+(Claude Opus 5.5); I reproduced and tested the fixes on hardware.
 
-The desktop session crashes, the display turns black, GPU memory 
-contents are lost, and the graphical environment subsequently restarts.
+Changes in v2:
+- patch 1: post only after a MODE1, BACO or PCI reset, and never on an
+  SR-IOV VF. A MODE2 reset keeps the post and original Raven skips the
+  reset, so posting there is wrong (review).
+- patch 2: save the live state of the audio function before the reset
+  instead of restoring the PCI core's saved state, which may be the
+  one from enumeration after an abort before the noirq phase. Only
+  touch function 1 when it is the HD audio function of a display
+  function 0, only on a full reset, and skip it when runtime
+  suspended (review).
+- Link to v1: https://lore.kernel.org/dri-devel/20261209040158.12894-1-rosenp@gmail.com/
 
-The Linux kernel reports errors including:
+Rosen Penev (2):
+  drm/amdgpu: post the card after the S3 suspend abort reset on soc15
+  drm/amdgpu: restore the HD audio function after the S3 suspend abort
+    reset
 
-- ring gfx_0.0.0 timeout
-- GPU reset begin
-- MES failed to respond to msg=REMOVE_QUEUE
-- Failed to remove KFD queues
-- VRAM is lost due to GPU reset
-- device wedged, but recovered through reset
-
-In some cases, multiple consecutive GPU resets are required before the 
-system recovers.
-
-This behavior is particularly concerning because exceeding the available 
-GPU memory should normally produce a controlled out-of-memory exception 
-rather than a GPU reset and the loss of the active desktop session.
-
-3. AMDGPU TIMEOUT INVESTIGATION
-
-During our investigation, we discovered that the installed AMDGPU driver 
-reports a default GPU lockup timeout of only 2,000 milliseconds.
-
-We performed a series of controlled tests by modifying the AMDGPU kernel 
-timeout parameters.
-
-The results were as follows:
-
-Default GFX timeout: 2 seconds
-
-- YOLO26m-seg, batch 7: training successfully started and ran for more 
-than 17 minutes.
-- YOLO26m-seg, batch 8: GPU instability and resets.
-- YOLO26m-seg, batch 14: GPU instability and resets.
-
-Modified timeout configuration:
-
-amdgpu.lockup_timeout=10000,60000,10000,10000
-
-- Batch 8: successfully started.
-- Batch 14: successfully started.
-- Batch 16: GPU instability remained.
-
-Further modified timeout configuration:
-
-amdgpu.lockup_timeout=30000,60000,10000,10000
-
-- Batch 16: successfully started and progressed into training.
-
-These results indicate a strong relationship between the AMDGPU timeout 
-configuration and the observed GPU instability.
-
-However, increasing watchdog timeouts should be considered a workaround 
-rather than a definitive correction. We would like to understand whether 
-the original failures are caused by excessive kernel execution times, 
-GPU scheduling problems, resource contention, premature timeout 
-detection or another issue within the AMD software stack.
-
-Long-duration stability validation is still ongoing.
-
-4. SIGNIFICANT TRAINING INITIALIZATION AND EPOCH TRANSITION DELAYS
-
-In addition to the GPU reset problem, we have observed substantial delays:
-
-- After Ultralytics displays “Starting training” and before the first 
-training iteration begins.
-- Between the completion of one training epoch and the beginning of the 
-next.
-- During the initial preparation of GPU workloads.
-
-These delays were not observed to the same extent with our previous 
-NVIDIA RTX 3060 12 GB GPU.
-
-The delays remain noticeable even when ordinary per-epoch validation is 
-disabled using val=False.
-
-We suspect that one or more of the following components may contribute 
-to this behavior:
-
-- MIOpen convolution algorithm selection.
-- GPU kernel compilation and caching.
-- HIP runtime initialization.
-- PyTorch GPU memory allocation and synchronization.
-- GPU memory cache cleanup and subsequent reallocation.
-- Ultralytics training-loop operations.
-- AMDGPU scheduling and preemption.
-
-These are currently working hypotheses, not confirmed root causes. We 
-would appreciate assistance in identifying the precise operations 
-responsible for the delays and recommendations for profiling them.
-
-5. TRAINING PERFORMANCE
-
-Our dataset contains 34,817 training images and 31,860 validation 
-images, with 15 object classes.
-
-Using YOLO26m-seg at an image size of 1024 pixels and Automatic Mixed 
-Precision enabled, we observed approximately:
-
-- Batch 7: 2.9 iterations per second.
-- Batch 8: 2.4 iterations per second, approximately 30 minutes per epoch.
-- Batch 14: 1.5 iterations per second, approximately 24.6 GB of reported 
-GPU memory usage.
-- Batch 16: 1.3 iterations per second, with an estimated epoch duration 
-of approximately 26–28 minutes.
-
-Although the larger batch sizes are now usable with modified timeouts, 
-the observed initialization and epoch transition delays remain a concern.
-
-We would like to determine whether additional performance optimizations 
-are required for the Radeon AI PRO R9700 and its gfx1201 architecture.
-
-6. TROUBLESHOOTING ALREADY PERFORMED
-
-Before submitting this report, we conducted extensive troubleshooting, 
-including:
-
-- Replacement of the previous power supply with an 850 W Gold unit.
-- Removal of the previous NVIDIA proprietary graphics driver stack.
-- Linux kernel update.
-- Mesa graphics stack update.
-- Verification of available ROCm updates.
-- Verification of PyTorch and ROCm Python package versions.
-- Python dependency integrity checks.
-- GPU temperature and power monitoring.
-- PCIe connection verification.
-- GPU memory testing.
-- FP16 matrix multiplication stress testing.
-- Combined GPU computation and memory stress testing with approximately 
-25.26 GiB allocated.
-- Synthetic neural network training with forward and backward propagation.
-- Testing with Automatic Mixed Precision disabled.
-- Testing with SGD instead of MuSGD.
-- Testing with TORCH_BLAS_PREFER_HIPBLASLT=0.
-- Controlled AMDGPU timeout modifications.
-
-The GPU memory tests did not detect errors within the tested memory 
-regions, and the synthetic workloads completed successfully. These 
-results do not completely exclude hardware defects, but the failures 
-appear to depend strongly on the actual YOLO training workload and 
-driver timeout configuration.
-
-7. REPRODUCTION COMMAND
-
-The following command represents our current training workload:
-
-yolo segment train data=/home/ginevra/Desktop/dataset/data.yaml 
-model=yolo26m-seg.pt imgsz=1024 epochs=350 batch=16 cache=disk 
-patience=0 workers=10 amp=True optimizer=auto device=0 val=False 
-save_period=50 flipud=0.0 fliplr=0.5 close_mosaic=50 translate=0.05 
-cos_lr=True
-
-The workload uses a custom instance segmentation dataset.
-
-8. REQUEST FOR ENGINEERING INVESTIGATION
-
-We kindly request that the relevant engineering teams investigate:
-
-1. AMDGPU lockup timeout behavior on RDNA 4 professional GPUs under 
-Linux kernel 7.0.
-2. GPU resets involving the graphics ring and MES queue management.
-3. Potential compatibility or optimization issues affecting ROCm-based 
-YOLO training.
-4. Excessive delays before the first training iteration.
-5. Excessive delays between consecutive training epochs.
-6. MIOpen kernel compilation, algorithm selection and caching behavior.
-7. GPU memory allocation and synchronization overhead.
-8. Recommended stable software configurations specifically validated for 
-the Radeon AI PRO R9700.
-9. Potential driver, firmware, ROCm, PyTorch or Ultralytics corrections 
-that could eliminate the need for extended watchdog timeouts.
-
-Given the professional positioning of this GPU and its intended use for 
-artificial intelligence workloads, we believe these issues deserve a 
-coordinated technical investigation.
-
-Our project is dedicated to wildfire prevention and early detection, 
-where the reliability, accuracy and continuity of AI development are 
-particularly important.
-
-We selected this GPU because of its 32 GB memory capacity and its 
-potential for professional AI workloads. We would therefore appreciate 
-assistance in achieving stable and efficient operation without relying 
-on undocumented or manually tuned workarounds.
-
-We are available to provide diagnostic logs, kernel traces, hardware 
-information, GPU coredumps and additional controlled benchmark results.
-
-Thank you for your attention. We look forward to receiving technical 
-feedback and recommendations from your engineering teams.
-
-Kind regards,
-
-Giovanni Pio
-AI-B.eu Development Team
-Artificial Intelligence for Wildfire Prevention and Early Detection
-
-Website: https://ai-b.eu
-
-Italy
+ drivers/gpu/drm/amd/amdgpu/amdgpu.h        |  1 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu_device.c |  2 +-
+ drivers/gpu/drm/amd/amdgpu/soc15.c         | 83 +++++++++++++++++++++-
+ 3 files changed, 84 insertions(+), 2 deletions(-)
 
 -- 
-Progetto AI-B®
-Artificial Intelligence for Bushfires
+2.56.1
 
