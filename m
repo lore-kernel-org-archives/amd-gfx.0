@@ -2,106 +2,109 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0354606A338
-	for <amd-gfx@archiver.kernel.org>; Thu, 10 Dec 2026 18:12:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64BB7606A330
+	for <amd-gfx@archiver.kernel.org>; Thu, 10 Dec 2026 18:13:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=q+svhmsD
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=yexUBDY2
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5022010ED77;
-	Thu, 10 Dec 2026 18:12:26 +0000 (UTC)
-Received: from PH0PR06CU001.outbound.protection.outlook.com
- (mail-westus3azon11011033.outbound.protection.outlook.com [40.107.208.33])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CEFFE10ED77
- for <amd-gfx@lists.freedesktop.org>; Thu, 10 Dec 2026 18:12:20 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0BDB710ED93;
+	Thu, 10 Dec 2026 18:13:41 +0000 (UTC)
+Received: from SA9PR02CU001.outbound.protection.outlook.com
+ (mail-southcentralusazon11013027.outbound.protection.outlook.com
+ [40.93.196.27])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5EE1D10ED79
+ for <amd-gfx@lists.freedesktop.org>; Thu, 10 Dec 2026 18:13:34 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Ar05GeDrP8E7yJgs8xJClhBM+r2pT425L3hC9BPqKABRjyq2Rr3yIa5KLIighuIwV6XT8LVwdrAdRz7q3oK9SyMKtdg+R09Z466mHIkvazccOOI0rv3FMLomAy7B1MqmDmhFDWRChIWDcFPVpprV9y/RpCfb1CBh7Y6gRxp2wtZkBdxQ0w5GGo71JAVq5Nw7WaXl2hzYkKypC0R4RElmKfTeeoPwKxYr2UJjSpYnlAIis3uPLesl72fV9oBxTwdbvXlx9EN7aQraZxMuU4vQiJKfooyiPP6OeG4z0kEzi4fE7oKbtfZIBqDh3vwoZ/6pyFN+INAnq8mdE8Q5I2iBfA==
+ b=cyjyvFH8uswzWOGYAJtCAqchHSItvzc2JYGNXE4+PSFNrpn4zrTLTzZQHNCIItAg1LYCNDe4BzNigZnpbbgPTvyyNdNkzIv06tjJEXt2LSftV4yxWY3SZHf9clq6fjDtJVw81d8yH5jXMHb/dUpm7H/Synfzl1bSh9OqIr0eNFcy6yV97HUS2+Vh1oOPhZgrn9P+tYm017wrqIcnhX3ejdv+m7swGMhFRnLw4UHn856szXnME/HPSiobQoOQZ4Vq03g3QtOTqqawl6rf3LPIvOu3R/r0zrxg/JQg2TWejoMq8DJbGFZxN18vlU0dpEUqbT5mzObUQ0PS9TLEi4Aiew==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=KdcTfILCJ5T35st6v1uW+6DoFO97d4DkBCVq1Kl77Ek=;
- b=OQE6rjtYvWQxlKpWzy9Db2XnJhzKH5wBXdsSMUX0BV+W9wVVIqWqi5fTBuFQSKqGJpzn8HZpjUMFHFbyN1IekFAr9m2rt4qyIs+sFgFnCcjW8dYahuqytqSf9VxsltfvV6ZY5Ru/xQHaxVGumFY4VR1c/Ay45nW6o/obwWxiYehduKqkPRW4uTQcuIgHGfS+UVBNZ/1oynRzpFc99X7E4Gqy1N3dRnJ07QmiqP6Qfn95QcR5RN3jxj35U/3V9DF2KEtfsBZuzDuhzkNUTSsl6yiZYc8sGXWZXgufAA3IrbTzuPTm29qtz1YT3+H63o0qIN76C2C06PZNf/AQJJowmw==
+ bh=p4TUoj/aQbKNpmPsVPZCwVml/Dsp7Sxf0B4PboMFnp8=;
+ b=VENpRqbm7NrHy8QEHJZ1kwjGB7IkAXm7f4gZRn/L9B3qDN5jqOd+2FMvojj7XMQ1OoZs+2RTUvKjWOCLLpTQRy9C4QCc1gGS2/pg3WeJjTFNGEMsg/88DHIPZobordF7mPX+B88vjpQZP57pDrawjhyxgbdt7PPOh+aQXmkNTokjrtSAgy3/Nj01db66sAXtrarVz0RXgyF6rxJtEGsi8cha59WRM9myj+VaTCZnuL3MnEjp9FQDG8ahxetLKAu9C/TdY1NdvgxQNcZtJb2bCTceudwI0F9HwRx3I7QMEJYJe1qFf5SJHV+gtqHnLsnH+sKLQ5fu4GHBjYEpbmicaQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
  header.d=amd.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=KdcTfILCJ5T35st6v1uW+6DoFO97d4DkBCVq1Kl77Ek=;
- b=q+svhmsD+xq9jcHapoSf+8jC1W+CYPui2eokO4Ox9QHrFi6ubaf4Ud8X8ps61BYDHWPxca+iwhq3xYALAlW0jU2uy7TvnUAN6oaTJTct3Q9zPR/wu9LH1AKAwSw4qeSePw0tWUsyS5/2Qzhx7IyasRJzW1LIbFjXPvzIGiEEHGA=
+ bh=p4TUoj/aQbKNpmPsVPZCwVml/Dsp7Sxf0B4PboMFnp8=;
+ b=yexUBDY2IYTDGydM3ZS912CuMw8KTy7krP/+GASn1CUNbaDDxTYn6SHbprHa7F7/1deIxqiEBSXvXLHEESleuBoQgcPLy3al42U9Aj2llwIudynk+Q5p3xvGd+p8qTcm+CMbjyC4zthiR3y9EXjoXVpsuy4njqCBs0zhRLEjoCs=
 Received: from PH7PR12MB6812.namprd12.prod.outlook.com (2603:10b6:510:1b6::15)
- by DS8PR12MB540605.namprd12.prod.outlook.com (2603:10b6:8:447::15)
+ by CH9PR12MB809658.namprd12.prod.outlook.com (2603:10b6:610:314::22)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 10 Dec
- 2026 18:12:18 +0000
+ 2026 18:13:30 +0000
 Received: from PH7PR12MB6812.namprd12.prod.outlook.com
  ([fe80::a6a8:1bde:c3fb:1069]) by PH7PR12MB6812.namprd12.prod.outlook.com
  ([fe80::a6a8:1bde:c3fb:1069%6]) with mapi id 15.21.0688.009; Thu, 10 Dec 2026
- 18:12:18 +0000
+ 18:13:29 +0000
 From: "Deucher, Alexander" <Alexander.Deucher@amd.com>
 To: "Min, Frank" <Frank.Min@amd.com>, "amd-gfx@lists.freedesktop.org"
  <amd-gfx@lists.freedesktop.org>
-CC: "Min, Frank" <Frank.Min@amd.com>, "Wang, Kevin" <Kevin.Wang@amd.com>
-Subject: RE: [PATCH 2/5] drm/amdgpu: Fix system aperture size for gfx13
-Thread-Topic: [PATCH 2/5] drm/amdgpu: Fix system aperture size for gfx13
-Thread-Index: AQHdhzFY1B7JuwQf60K5msXwW7BrdbdWlXnQ
-Date: Thu, 10 Dec 2026 18:12:17 +0000
-Message-ID: <PH7PR12MB681268BC2CBD87AC34C5ACE5F7542@PH7PR12MB6812.namprd12.prod.outlook.com>
+CC: "Min, Frank" <Frank.Min@amd.com>, "Zhang, Hawking" <Hawking.Zhang@amd.com>
+Subject: RE: [PATCH 3/5] drm/amdgpu: update table info retrieval from
+ discovery binary
+Thread-Topic: [PATCH 3/5] drm/amdgpu: update table info retrieval from
+ discovery binary
+Thread-Index: AQHdhzFkiBeooPPVyU+S6oXfSxBE9bdWlaEQ
+Date: Thu, 10 Dec 2026 18:13:29 +0000
+Message-ID: <PH7PR12MB6812A7185602995E58846D6EF7542@PH7PR12MB6812.namprd12.prod.outlook.com>
 References: <20261208162921.1228495-1-Frank.Min@amd.com>
- <20261208162921.1228495-2-Frank.Min@amd.com>
-In-Reply-To: <20261208162921.1228495-2-Frank.Min@amd.com>
+ <20261208162921.1228495-3-Frank.Min@amd.com>
+In-Reply-To: <20261208162921.1228495-3-Frank.Min@amd.com>
 Accept-Language: en-US
 Content-Language: en-US
 X-MS-Has-Attach: 
 X-MS-TNEF-Correlator: 
-msip_labels: MSIP_Label_2d0b1989-8fc8-4a69-bcac-d46889461ba5_Enabled=True;
- MSIP_Label_2d0b1989-8fc8-4a69-bcac-d46889461ba5_SiteId=3dd8961f-e488-4e60-8e11-a82d994e183d;
- MSIP_Label_2d0b1989-8fc8-4a69-bcac-d46889461ba5_SetDate=2026-12-10T18:11:59.0000000Z;
- MSIP_Label_2d0b1989-8fc8-4a69-bcac-d46889461ba5_Name=AMD Public
- v26; MSIP_Label_2d0b1989-8fc8-4a69-bcac-d46889461ba5_ContentBits=3;
- MSIP_Label_2d0b1989-8fc8-4a69-bcac-d46889461ba5_Method=Privileged
+msip_labels: MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Enabled=True;
+ MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_SiteId=3dd8961f-e488-4e60-8e11-a82d994e183d;
+ MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_SetDate=2026-12-10T18:12:25.0000000Z;
+ MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Name=AMD General
+ v26; MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_ContentBits=3;
+ MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Method=Standard
 authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=amd.com;
 x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: PH7PR12MB6812:EE_|DS8PR12MB540605:EE_
-x-ms-office365-filtering-correlation-id: d29d0e29-769a-430f-97b4-08df56e92060
+x-ms-traffictypediagnostic: PH7PR12MB6812:EE_|CH9PR12MB809658:EE_
+x-ms-office365-filtering-correlation-id: 6567581f-fd25-4eeb-1d94-08df56e94b28
 x-ms-exchange-senderadcheck: 1
 x-ms-exchange-antispam-relay: 0
 x-microsoft-antispam: BCL:0;
- ARA:13230040|376014|23010399003|1800799024|366016|11063799006|4143699003|261021123027099003|261021121427099003|261009223027099003|22082099003|18002099003|56012099006|261102123227099003|261022075727099003|10067099003|38070700021;
-x-microsoft-antispam-message-info: fMoG9tsSnGhWGmaN1QlpOU7Yy+5CL4PRw2/DDRTfS8/Yw7pEPFrsEUDVCZdYQN/GZP/GwO+X/k+WYgiMQc2nKUmAmvu4pUpybyTOSfQ6pawf00eEvd3hsnXS1RcC++vF8v2ATUPkaz+cuZMKlLX+/t6/mcCjVbyijEeuiVje6atJ9QBLI8OTzFROPTsxRWV/DQ1hyXceqEwiQMG6IMNegDmsLR6fIElas69GkJYVUJxd9tcFh053NSC2k5lnknE9ybV1STukTZdnJwqql0DJMRVvfPT12LJxQf3Bznwx3Mizf/++rKuroetk9oRkC6EhvwiFrnjWvsmFE1jPj6YvnN24qiNOXwk+XHhlBvtHX+K57HljW7OzpDr8F1fMeiWP74/JqWZ02G7IdBmSRSD6tW1J/EVkAGJEsRd4SNDf8DkgD0iAsbUGmpRk9PMY2R+cfgQboZCAJx7u4D6K1KIKplSUC1JdEYNPlfbaqFvv1zDog8RcLK5dDXBQrYxfRog7QBa5l7Du5NFvBSB1fwoUmB0MoMQZRrrUEXmR1ba46TAAxac/qy9Q969OdXpSC+Zfmg5Z/Ux8MtoxowrNQUmmwywWaUol/3FEQ70dDEhLSrmzGB5dxTebR21w6qwxacIvZoR6huecquRJsXtAHv9uaeDLr78PxaAZGAg9Nw/+t1LZP+1Gx74o9tVxXgXumRewZqNgsEsbr97b9kfJYlNhtzJGgPI+VqUWxVWBueYjiv8=
+ ARA:13230040|1800799024|23010399003|366016|376014|10067099003|261026121527099003|261102123227099003|261021121427099003|261021123027099003|261009223027099003|38070700021|11063799006|4143699003|56012099006|22082099003|18002099003;
+x-microsoft-antispam-message-info: nb84fgyweRJfc/2UOfE4cjgxJYKiKnhoPGRLVneWAgMF1/t1I5aRWgTUpxL+PK+8VRAUgk/D2J2NMnGZlU7CUlQa7bAYxrEFSmEA8bSIAYnvbhFT8mf2y0q9SXwCmbbjfY/oUs3RNe4f0NFZJsBeJnHPb/rK8wtsS0C8ZiO3fRDCGi38Af4Gs/2O37Gkh7/iZoyg1CmTZVN4nps/d0DwRFrxK9B6wdzekGxc2Xfky/NYU34dn6w+3zuLEdfxLpYLWvq0v0z2S9gfrgEfzBKhid1A/L5XdU4xPbT/+TRd2M4bR7StPnv+Oyb9t17pEHUGOQGIa/+c5PxMirFBm30/iKdYc0CLLf4mQ4OKmO3dHwUCj8R7spDl9xztz+9pYNjkBqTTYVgpXPqOPPK9WGDiA0uZK43J/A0uxEgOfs+h62fXAAe9JAxeH9qor18L3/PwxUVnHU10Io1MGw3grKx4IeSFrW5pdt38HKrHMS1E7Xc0eOHFeUqEB9+st5+3w9yjESxqXmNlLOY2m8QAxeypSiBRy7rFlemX5WFPRuVVgMA3CWS2mDAv1fg2CDDb93Urgu1CAhbfJJIp0e6mbYgahHpvNikDKA76PPPBNynM5kBCHRegO/vULUzce4ASQf5IEXm/twCinTammfDpsVHnVo4GUpinXigS/Hf8V7TU6PeeSlmPaXCI7Cuasvk5OXxdTHFsiA0gC0CQk+5Axrto9qqJfL+9OYQsf+p6nyTKC+Y=
 x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:PH7PR12MB6812.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(376014)(23010399003)(1800799024)(366016)(11063799006)(4143699003)(261021123027099003)(261021121427099003)(261009223027099003)(22082099003)(18002099003)(56012099006)(261102123227099003)(261022075727099003)(10067099003)(38070700021);
+ SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(10067099003)(261026121527099003)(261102123227099003)(261021121427099003)(261021123027099003)(261009223027099003)(38070700021)(11063799006)(4143699003)(56012099006)(22082099003)(18002099003);
  DIR:OUT; SFP:1101; 
 x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?ROJP1SKjtiPYYLbbf7mtbCt+nZiRp9CEr9FQOcvmmKK/3Vpa8DZFcmZND6sY?=
- =?us-ascii?Q?kUJ1vF+Ear7Dicgo2THOnpyyrBfWvLzEFVovBhT+Z0aKCwuhYERQX6TdWh4x?=
- =?us-ascii?Q?O3T5v2LpAvIh8Ss1RQHwaoeXRri4J364zHYdVrLzUSNSlIBORrw3iFfZ2g2c?=
- =?us-ascii?Q?znHQGVMlpIIjxWITmR2o//lAP4NlHcvt5sdRJvD0l7HIR0NG2v+KN/1UGF8R?=
- =?us-ascii?Q?A8yBx6QeY8A7RLk/bjcN6fnzhWpfPlhnUiiHBM9yh8iDkenzcjb/6Jf4jH8G?=
- =?us-ascii?Q?isM0Oo41vxK8UTplxAf0WLg8oMQZ3MOJmFxKTq0YT+F5tTmZNk4mhY22prt3?=
- =?us-ascii?Q?DwWcdWL7MbAvzi+vYkYhXIeDYc8M2oRWk/UWeT2V8BQXrZ84Q571JdEeVcCa?=
- =?us-ascii?Q?gevuRwC1ilJ3Nhdl7HvNqU6WVfcfkF4VKk6C7QkxQN9ElwM5PrILOM34TjmT?=
- =?us-ascii?Q?bjCDF/PvoNta0wKNwCDb6W9zfSCy3ac7PGPwytDJuKYYbWq/K8Jztsqnp7d9?=
- =?us-ascii?Q?HBzkZhbPDzl9MczD46aLQGH91JX1t4WAHtpNIfqhNxu7ZPCMSXbNlFSLZCM1?=
- =?us-ascii?Q?mAvuzRJ+ihiV9nuV0PHCMgNUB6gkvwCqGZvGQ643vNf+K6kkxgHVyVJWIQvf?=
- =?us-ascii?Q?M5ZkWSjGcQfPyIVjfaWLUbpUWeE0NgETHp47bvDcPwm07kOiKQ8tVHUmuqSg?=
- =?us-ascii?Q?lkRXDQFRNmveFzlJWzvfkAtrxAbm4iN2OLuEKJqevQ5i/pXt/L7WxZ4dsvPG?=
- =?us-ascii?Q?DG09zuXnLqA2KozINAh9qe1Sijf8miEHJPznJJPrpkFU3hB6CKLc2d/xLj11?=
- =?us-ascii?Q?BQCB0Rn+sIALfZKh0IMDde75vebbCeHJ+I3v7HrmCthzhUPonKgTWjYDV8Iv?=
- =?us-ascii?Q?8BE6CYA/3UApab5gwey9ns8GiEJCyrdKes8IwCasdO0VJsS7eySQ8hYaRfoJ?=
- =?us-ascii?Q?GguTJFfPybZO7rmAH6FvA3k6FmAdaOvaPNFxNZe9dH6zU2kSViBytplXD8jf?=
- =?us-ascii?Q?SQejufh3S3Zp/YmIzAwpGcETCvwbVOVAAO5BcmQ5SvSU+EUHZmWcJIP6Z9ib?=
- =?us-ascii?Q?fmb6TRPvugtEIorcYT4BcGTFBxL20w+YvlTo1DGwv/wEu62EaLbLCr8LIQEH?=
- =?us-ascii?Q?QdKT2xrMXZf/TbSMzftpfqfffDa11og+2hR4ncw05Wcw4c5+1IQ108XzrZv8?=
- =?us-ascii?Q?pdhJ9Ni1Ts3EiqZSx2Lt5m1b/P3vvuHwX5BDxkbabjHbIXGQ2i2PpuixPs+M?=
- =?us-ascii?Q?oZj99MfYRejU+srRBSjpVWjOz0gmVumH1JFXB/Q9s6jWQ/ouGRF4HfWJcdMY?=
- =?us-ascii?Q?1omM5yXDwh/opV4kc1R2fMRAkg6NEUw7DR8oLETyDXapshUdTBstuQpG1cj9?=
- =?us-ascii?Q?1p1zaUt0TBoWnMkGrEnGBR4ROj2cq2Q23zbL4kurxjaa68ZN7Pu7pISJZj9Y?=
- =?us-ascii?Q?Rc8uWceqjZXNPE/mL9SKBkEKB++caufMcjVswa5+kkph0lbYf07r7Nwg47cf?=
- =?us-ascii?Q?jjChZej9j2yQNRewr47/8iovbmaepPpCv5GYtVz7qpup4sNRN5PST28VQ07K?=
- =?us-ascii?Q?VBvYnP36E6S0FmGuD6KOxEeB3T7Hc5d65cKTNgTnuGAOAPe5wdOm/trTr5xS?=
- =?us-ascii?Q?df1CrKE8GlKP+NHlxZ5mnObv2lOc4Y2UIKPmqsjZy/FYOWvkVaUB7163eF14?=
- =?us-ascii?Q?GmsCnLtREKV82SWnIE9mRltK0nLwZclyXXir+lDTBH+rKAv2?=
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?eO68W6lFx7LI25wZ3OHnlnw1MAE0e/w/s5wwNkirMzZkQY6I03oW5vPLHJ3p?=
+ =?us-ascii?Q?oopCQCqibiNxdwcZLBGO6w5sUR56m+nVCZX7jbAdIWNyEIwtF1TuBa2Xp+iW?=
+ =?us-ascii?Q?dVNcyguplBSbh5KW8NxiHvcVft5Pq75KDlraqtRZzt6ZItpD6R/R49UY/qjS?=
+ =?us-ascii?Q?J7pyBaLwC6Zsy0Jsjb821M90iJH7QkjCtMFQ2wNoO6XpyGdRuCFE1XS0d4iS?=
+ =?us-ascii?Q?/qlTpeKD9tHoNYH8uXEHq5Uck4xTNpk8JWAmMIaOEWUe2fGWDX8vQF3cjMwI?=
+ =?us-ascii?Q?GzBAQPaXbkLoI5GDIaHYDI7/rdC9SwnZ7dYAWf4E2hX9tZMbD2+JmhHAUIWt?=
+ =?us-ascii?Q?yINNHMO58On1TDZx/+/+qXbR5By3zGrXMqSMZmhcQMAr3H/t7QNPRoiqL0iW?=
+ =?us-ascii?Q?bP6GlvmlsgMgt9E6jpw9bnOWOsTH18AREBEoGv36Fa9Xy7bviZ5nyk6vZQiH?=
+ =?us-ascii?Q?WqTIKo1epc9OOXVdPzUmahetjRYCCQU5CubnRQvHpmvx81VH3pU4A+QVU3nt?=
+ =?us-ascii?Q?8XshKltI7RiR71ixZVlYucg2k+cEBbdc+qwEFB7vsmn6Xy6QY8AiFu2bSXzv?=
+ =?us-ascii?Q?nK1wr52T8WAhIK74X7rFdO32qq8XTIifQXg2Yaq99vrE71/VAbFGvBLkn55n?=
+ =?us-ascii?Q?wgfXl5kdFldLSDpq3DB1NzT5uKXd6vyQhqxlktYWWfdqkW3vPNfNCvF/ejjN?=
+ =?us-ascii?Q?06dH+rqgUeobCysW/wet+uBiBiiOHk6HM6/s/lh2q6oe2U6AjvXtixX0wceP?=
+ =?us-ascii?Q?WKqYmlXgdDdjIxwlBPh183YJ0HU4M6Q0bsEi9De9YzEbilCX81kAzVY1CKl/?=
+ =?us-ascii?Q?nQ9O3NEG6PT9EDTbwLUydxFZyAoaEQ14gJZEK8GVM4ZaPhxvpvUQm33HKVA1?=
+ =?us-ascii?Q?1K35iD/0xQV/tRV6iEsy+P9vdYisi+84d5b1PzOqEmk2i87/NvJyUUUwqbTs?=
+ =?us-ascii?Q?NyE+aFHRs4mgKrmCAdSiugVk70zE+TWqdEMCAe2A8geyvm7qXDhjwwTbL1E3?=
+ =?us-ascii?Q?cXbrWt+SmsnNbbOw8g9S4dxatCnG6k0g0hgyU2pfHt3aedHf42ofN44ydKeo?=
+ =?us-ascii?Q?lo+e8EdLCAJ2WBcWg5UdqWKCwVnzQpeUyWtQUMxqE2p8WedPEcpdw/tqIcgC?=
+ =?us-ascii?Q?yXX0ZwI5BMT5E+VG0w83hNuQRRjAX1Upp5i8Eg9nAHlASLFiBp6VdAZDNb6Y?=
+ =?us-ascii?Q?Nr8SrzOfTqQaXHukiP5KciOPo5hNx3NXc9+4wU5tL3j/3zvUg5mehceug37o?=
+ =?us-ascii?Q?Uqm5dnafz9xM7/xDCH6GIAhd/cy3wfpZmvWcl2MhVCZzFJa5ngEIQCYPmAXo?=
+ =?us-ascii?Q?cIHXc1x/zXzrNGQog4qUG5k2bkkP2xfaUjwGnWqPbJIL4pNhPgtspFkBPAn5?=
+ =?us-ascii?Q?Af6iN8S5D1meReBGiFxiwNI6QYsLN4NXP+67jkOkgq0TsPNMUGneWp2xjILi?=
+ =?us-ascii?Q?kw/CJ7qP+wwHKNam8nR05noYLzerVlyGFlorfHdXjyBn/T/DjWyEZHsN+KE3?=
+ =?us-ascii?Q?3EAeqh5ht6SN3Ahd9rItYBf9xnvzBzojrMTyQT5xhp1YdAMuCKN0wUr2/MO9?=
+ =?us-ascii?Q?L4ZhlYU6v9Ce8VLM6U10tGYpU1p7nxtAaAwKvY+JyipwQBx4qQUMIwq9P4kX?=
+ =?us-ascii?Q?B80P42a64jScIqgNlBhTo+l+TUNhYj4jJHr6lBHPnUW6GfXKgqm3uA8Qkj+8?=
+ =?us-ascii?Q?I8eU+KJr4m96qfhtHKMTCUruFDjibzEj9/T3jCXUCPRALIK7?=
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
@@ -109,13 +112,13 @@ MIME-Version: 1.0
 X-OriginatorOrg: amd.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
 X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB6812.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: d29d0e29-769a-430f-97b4-08df56e92060
-X-MS-Exchange-CrossTenant-originalarrivaltime: 10 Dec 2026 18:12:18.0116 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6567581f-fd25-4eeb-1d94-08df56e94b28
+X-MS-Exchange-CrossTenant-originalarrivaltime: 10 Dec 2026 18:13:29.7833 (UTC)
 X-MS-Exchange-CrossTenant-fromentityheader: Hosted
 X-MS-Exchange-CrossTenant-id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: GpdvezHSEARRiVPyCuSFZF6MWQQxLaq1vNuEIaoDQhsQ88aY3H9ej7BNd3tu+F0Sv3Y2muWi8h9SczOucBJq2w==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS8PR12MB540605
+X-MS-Exchange-CrossTenant-userprincipalname: ghgxJsziVMQkMBY1HUdNnPwHXncAfd3TeaZH2zq/Lp8Gldp97vaVc5qqUVjJcUam9+YJZmrqK65wnVcny9cADw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH9PR12MB809658
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -133,77 +136,121 @@ X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Public
+AMD General
 
 > -----Original Message-----
 > From: amd-gfx <amd-gfx-bounces@lists.freedesktop.org> On Behalf Of Frank
 > Min
 > Sent: Tuesday, December 8, 2026 11:29 AM
 > To: amd-gfx@lists.freedesktop.org
-> Cc: Min, Frank <Frank.Min@amd.com>; Wang, Kevin <Kevin.Wang@amd.com>
-> Subject: [PATCH 2/5] drm/amdgpu: Fix system aperture size for gfx13
+> Cc: Min, Frank <Frank.Min@amd.com>; Zhang, Hawking
+> <Hawking.Zhang@amd.com>
+> Subject: [PATCH 3/5] drm/amdgpu: update table info retrieval from discove=
+ry
+> binary
 >
-> Gfx13 vram layout introduced vram offset, but aperture space should not b=
-e
-> affected. So fix system aperture size to align with it.
+> Update table info retrieval from discovery binary to align with discovery=
+ table
+> update.
 >
-> Signed-off-by: Frank Min <Frank.Min@amd.com>
-> Reviewed-by: Kevin Wang <kevin.wang@amd.com>
+> V2:
+> Look up v2 discovery tables by table_id, as the v2 header only lists the =
+tables it
+> carries. v0/v1 keep the fixed index.
 
+Please double check that this doesn't regress any previous families.  I thi=
+nk I ran into a regression when I tested this patch a while ago.  If that i=
+s verified, the patch is:
 Acked-by: Alex Deucher <alexander.deucher@amd.com>
 
+
+>
+> Signed-off-by: Frank Min <Frank.Min@amd.com>
+> Reviewed-by: Hawking Zhang <Hawking.Zhang@amd.com>
 > ---
->  drivers/gpu/drm/amd/amdgpu/gmc_v13_0.c | 12 +++++++++---
->  1 file changed, 9 insertions(+), 3 deletions(-)
+>  drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c | 33 ++++++++++++++-----
+>  1 file changed, 25 insertions(+), 8 deletions(-)
 >
-> diff --git a/drivers/gpu/drm/amd/amdgpu/gmc_v13_0.c
-> b/drivers/gpu/drm/amd/amdgpu/gmc_v13_0.c
-> index 49fee18eb5253..b548b748d670e 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/gmc_v13_0.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/gmc_v13_0.c
-> @@ -618,10 +618,14 @@ static int gmc_v13_0_late_init(struct
-> amdgpu_ip_block *ip_block)
->       return amdgpu_irq_get(adev, &adev->gmc.vm_fault, 0);  }
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c
+> b/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c
+> index 990d0d1f0199b..fa9c6b9149c8d 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c
+> @@ -610,11 +610,21 @@ amdgpu_discovery_get_table_info_from_bin(uint8_t
+> *discovery_bin,  {
+>       struct binary_header *bhdr =3D (struct binary_header *)discovery_bi=
+n;
+>       struct binary_header_v2 *bhdrv2;
+> +     uint16_t num_tables, i;
 >
-> -static void gmc_v13_0_vram_gtt_location(struct amdgpu_device *adev, stru=
-ct
-> amdgpu_gmc *mc, u64 base, u64 offset)
-> +static void gmc_v13_0_vram_gtt_location(struct amdgpu_device *adev,
-> +                                     struct amdgpu_gmc *mc, u64 base)
->  {
->       amdgpu_gmc_set_agp_default(adev, mc);
->       amdgpu_gmc_vram_location(adev, mc, base);
+> -     switch (bhdr->version_major) {
+> +     switch (le16_to_cpu(bhdr->version_major)) {
+>       case 2:
+>               bhdrv2 =3D (struct binary_header_v2 *)discovery_bin;
+> -             return &bhdrv2->table_list[table_id];
+> +             num_tables =3D le16_to_cpu(bhdrv2->num_tables);
+> +             if (struct_size(bhdrv2, table_list, num_tables) >
+> +                 le16_to_cpu(bhdrv2->binary_size))
+> +                     return NULL;
 > +
-> +     if (!amdgpu_sriov_vf(adev))
-> +             mc->fb_start =3D adev->mmhub.funcs->get_fb_location(adev);
->       amdgpu_gmc_gart_location(adev, mc,
-> AMDGPU_GART_PLACEMENT_LOW);
->       if (!amdgpu_sriov_vf(adev) && (amdgpu_agp =3D=3D 1))
->               amdgpu_gmc_agp_location(adev, mc);
-> @@ -630,7 +634,9 @@ static void gmc_v13_0_vram_gtt_location(struct
-> amdgpu_device *adev, struct amdgp
->       if (amdgpu_sriov_vf(adev))
->               adev->vm_manager.vram_base_offset =3D 0;
->       else
-> -             adev->vm_manager.vram_base_offset =3D adev->mmhub.funcs-
-> >get_mc_fb_offset(adev) + offset;
-> +             adev->vm_manager.vram_base_offset =3D
-> +                     adev->mmhub.funcs->get_mc_fb_offset(adev) +
-> +                     mc->vram_start - mc->fb_start;
->  }
+> +             for (i =3D 0; i < num_tables; i++)
+> +                     if (le16_to_cpu(bhdrv2->table_list[i].table_id) =3D=
+=3D
+> table_id)
+> +                             return &bhdrv2->table_list[i];
+> +
+> +             return NULL;
+>       case 1:
+>       case 0:
+>               return &bhdr->table_list[table_id];
+> @@ -633,8 +643,8 @@ static int amdgpu_discovery_get_table_info(struct
+> amdgpu_device *adev,
+>       *info =3D amdgpu_discovery_get_table_info_from_bin(adev-
+> >discovery.bin,
+>                                                        table_id);
+>       if (!*info) {
+> -             dev_err(adev->dev, "Invalid ip discovery table version %d\n=
+",
+> -                     bhdr->version_major);
+> +             dev_dbg(adev->dev, "Not found table for header version %d
+> table id %d\n",
+> +                     le16_to_cpu(bhdr->version_major), table_id);
+>               return -EINVAL;
+>       }
 >
->  /**
-> @@ -689,7 +695,7 @@ static int gmc_v13_0_mc_init(struct amdgpu_device
-> *adev)
->       /* set the gart size */
->       amdgpu_gmc_set_gart_size(adev, SZ_512M);
+> @@ -645,15 +655,22 @@ static int amdgpu_discovery_table_check(struct
+> amdgpu_device *adev,
+>                                       uint8_t *discovery_bin,
+>                                       uint16_t table_id)
+>  {
+> -     int r, act_val, exp_val, table_size;
+> +     int act_val, exp_val, table_size;
+>       uint16_t offset, checksum;
+>       struct table_info *info;
+>       bool check_table =3D true;
+>       char *table_name;
 >
-> -     gmc_v13_0_vram_gtt_location(adev, &adev->gmc, base,
-> mc_vram_offset);
-> +     gmc_v13_0_vram_gtt_location(adev, &adev->gmc, base);
+> -     r =3D amdgpu_discovery_get_table_info(adev, &info, table_id);
+> -     if (r)
+> -             return r;
+> +     info =3D amdgpu_discovery_get_table_info_from_bin(discovery_bin,
+> table_id);
+> +     if (!info) {
+> +             if (table_id !=3D IP_DISCOVERY)
+> +                     return 0;
+> +
+> +             dev_err(adev->dev, "ip discovery data table not found, head=
+er
+> version %d\n",
+> +                     le16_to_cpu(((struct binary_header *)discovery_bin)=
+-
+> >version_major));
+> +             return -EINVAL;
+> +     }
+> +
+>       offset =3D le16_to_cpu(info->offset);
+>       checksum =3D le16_to_cpu(info->checksum);
 >
->       return 0;
->  }
 > --
 > 2.43.0
 
