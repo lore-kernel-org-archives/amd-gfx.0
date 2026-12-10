@@ -2,73 +2,69 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED077606A330
-	for <amd-gfx@archiver.kernel.org>; Thu, 10 Dec 2026 10:06:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78B7B606A33F
+	for <amd-gfx@archiver.kernel.org>; Thu, 10 Dec 2026 10:06:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ukwfd3FF
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QuzTkgIw
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 87E7910E1FB;
-	Thu, 10 Dec 2026 10:06:24 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id AC5F81128F1;
- Thu, 10 Dec 2026 10:06:18 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 49073112984;
+	Thu, 10 Dec 2026 10:06:26 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 594D1112984;
+ Thu, 10 Dec 2026 10:06:19 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 16B7E6261B;
- Thu, 10 Dec 2026 10:06:18 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 2292F44DF0;
+ Thu, 10 Dec 2026 10:06:19 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1796897177;
- b=QW6OkTdSWgQd4+DEXL4MGNc9lAQ4RJe3KBW9YnTaevbANdxdUuVVOrQLyvS8l1tVyXiB
- D2VmVEFDg3mUHP5dObNO/82XbpzT9OMnoodk0zGXe5b3dpgR2u9iZE1pvVKqozypUOAiP
- jzYR/zsLDFHZQWLsgCZZPYqPTExVyQQHthPPHTiAoW0ivFSfe2AhUYJie/9zA3AbMj6Y4
- 9EnsW7r63spWHStEcgP3VUcmq2sHHTEJu88b8LFqGVNeRZJCBoocW76hgcTvzsLlfYAqC
- rwvvnpPr2daaAa+wDOvJte31oVLzJwR6qoqU8V3bWa8TZZlVR6zD8qTvLBGOcZ5wSFA==
+ t=1796897179;
+ b=BWZdHIP8dyNQt/AyugVmZrHYTMrqMU1t74I9yMv4wPIuKiq/rS3dOeF0XHLrRsM725zY
+ vYAs597gxqlSpq2JZZVRMsg0qnWklTBPwPzHtDFA9ELyCCKH9whVU3LHgTNYHwvu8zYyF
+ S3WBgKZOt6QHsKz+o9ZOQe2L1YAwF0mVwYtcWoaHaCB9Bbte5aKacVcDlfPj3gNxOPx5z
+ Vj0UpWCPilDzYFnzWpw+5Kw1c6fOi7Ov7SvIfomdvwDFgQTkSA7uz1CR4FGwwmRWE/J6M
+ 00aoFoqCmceEiTYopHBdBpwn4oItjPGmAoGykU5+jWRBB14pIZDuPvSkPhmOOlkClUA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1796897177;
- h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
- Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
- Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
- X-Original-From:Reply-To;
- bh=nR7ck20nqSltLhDQ3+weO5aQlBMXV28b18S/QsGuKN4=;
- b=H2Ue2PWsGGB+qCTakH3trSWF1KgZshHYWOAMnhOOMolNx99SZITu+1wmMR3h8sZODtw8
- EX7SntfOAdF+LUkBCdBuHUvqgFVDyXhGiitfiDwMosGoRn4fXW4qaV56bde8ODfCWWHqz
- tmM1lZpMkZPqcIpdnqia8NW1VTePhXOVdQpcfyJKUl//UxzhICgeofP5TUdfboKsinz1o
- PhoDUdSwNH+/SPp/6GEJdY6XuY4CQrBpTyg+cDR4JGbwXLk6P9rhnmNSpkB2X5Y6SWNq2
- fhtohCbwjbrjLN6p9C4ANC8mwIvNIA9wmq459V/3MabFLTMF8XidZ4H/L9xU/+z8fuQ==
+ c=relaxed/relaxed; t=1796897179;
+ h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+ Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+ X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+ X-Original-From:Reply-To:Content-Transfer-Encoding;
+ bh=3RyL6F16P6pjiFUaKSnxAznLwCX4hLXEJ2aJOIcN1+Q=;
+ b=tmR2TtlpET8bENvIFtTMnIMTP1Aj0WE/IVZo36YVT+k8bamlm2rQALGl9FaJQxEmdWoJ
+ Rqr3bS7TbNHy5gDhNKsx2UUeT+GeXvCddKtBhwpmrvNryjQJt8eQocKX92Ha4pXvf7W+Z
+ LUFrvwc8RijczOVz1G+VKeo8RvelfjDMbZMfC5UHT0tiIVs6sbHhkMaL9sIUe5Bgmht8X
+ 5YbmYxuOZ2ddq/6sAnQ3RPeI09v1nMx9nZFntKzx+IibVpg3i3InDMOV5vh0u1MfzCWN8
+ 2GAczH166qRZOjN3fCL0ZSHkC3G9DHgNsBktVPePgDbMQ7oU91OKW02q8ht2KbkjG6w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
  arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 0579F1F0092B;
+ by smtp.kernel.org (Postfix) with ESMTPS id 4D0571F00A06;
  Thu, 10 Dec 2026 10:06:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796897177;
- bh=nR7ck20nqSltLhDQ3+weO5aQlBMXV28b18S/QsGuKN4=;
- h=From:Subject:Date:To:Cc:Reply-To;
- b=Ukwfd3FFAkWzmACX0YmiNlOW+n77M2rkvcmeqjvFgPohI4sAZ+i+Y4y1GrwU3gfom
- 6VuHOmJkIPagbu4SIQxryIDChaJ5lsfQM9czDDtHc0b9oqqU7okHwQDQrKX9ujv3DU
- RAJy4xbVusZaJi9stI68bj9pF3uKCzfxWpe4HtJQgqkh4/KJMqLnhQqalcmwjrJtiX
- LMojtpUMZETWbqo27Lxme6t5PGUi4/YuVG8o2b/iNPPw8OLGU4r8a5X/TIkq6WZMVL
- 15a7FKCizRJu+KKinQtfXGyuGEVgMF/2DxpsMUWbk3Q9mu1oAroFnOn8ri8w6mXsIz
- C+Um8j7jTQR6A==
+ s=k20260515; t=1796897179;
+ bh=3RyL6F16P6pjiFUaKSnxAznLwCX4hLXEJ2aJOIcN1+Q=;
+ h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+ b=QuzTkgIw3yTh5RhLqFZPPM/ZwQM3bTbwSmE3ThlxyyXLTOtDzwg1ZvzfB9ZP00Seu
+ 3HAdJsx0fKwf9TLMi2cIdUwm0ivrSwiq6n4oPxijD4HTH5wfGtsNXitzBySsmVmg4k
+ OBuJGst2pL3/fHRc+5aO996YESyZCbAWqB46+9VbhllgWCLR0VOzAWS8Pr60NTkIi8
+ QyjHrI+7Ty3XAqXg2gQ3+Fvn5Ns7c39B9HqnKgQfoWokpHSRSNIn4ALlZNiEHPY2Hv
+ sfYMApyWHh0UPgC2D/hmb2jhb9HtJkxZIQQquTEXoOZrnhsQQHdbz6jRDPe7l6enyj
+ Vd5rkX8Ide/OQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 5CB1651F17;
+ by lkml.kernel.org (Postfix) with ESMTP id D047351F1B;
  Thu, 10 Dec 2026 10:06:16 +0000 (UTC)
 From: Joshua Horne via B4 Relay <devnull+hornejd.etsu.edu@kernel.org>
-Subject: [PATCH v4 0/3] drm/amd/pm: overdrive support for smu8 (Carrizo/Stoney)
-Date: Thu, 10 Dec 2026 05:05:25 -0500
-Message-Id: <20261210-smu8-overdrive-v4-0-24f71f1ad13a@etsu.edu>
+Date: Thu, 10 Dec 2026 05:05:27 -0500
+Subject: [PATCH v4 2/3] drm/amd/pm: allow editing the smu8 overdrive sclk table
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNyw6CMBQFf4XctTV9QAuu/A/jotCL1EQwLW00h
- H+3xYUmxuUkZ+Ys4NFZ9HAoFnAYrbfTmKDcFdANerwgsSYxcMolY0wQfws1mSI642xEUnJaa6E
- qaSoFSbo77O1jC57Ob/ahvWI350peDNbPk3tuj5Hl3d94ZIQSJUVPVWv6TjdHnH3YowmQ21F8b
- E6rH1sku5R1Q7VmTKL6std1fQHO61H6+wAAAA==
-X-Change-ID: 20261113-smu8-overdrive-4208a3756d57
+Message-Id: <20261210-smu8-overdrive-v4-2-24f71f1ad13a@etsu.edu>
+References: <20261210-smu8-overdrive-v4-0-24f71f1ad13a@etsu.edu>
+In-Reply-To: <20261210-smu8-overdrive-v4-0-24f71f1ad13a@etsu.edu>
 To: Alex Deucher <alexander.deucher@amd.com>, 
  Kenneth Feng <kenneth.feng@amd.com>
 Cc: =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
@@ -78,16 +74,17 @@ Cc: =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
  Joshua Horne <hornejd@etsu.edu>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796897175; l=4479;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796897175; l=11115;
  i=hornejd@etsu.edu; s=20261109; h=from:subject:message-id;
- bh=ecxJFJE6U8/05xfI4pgWMncc4QAhKSZtcoCxazDW1AE=;
- b=3eEVWQIY7485yVF3+zb1QZdQIJz+Qt/21CUk7hu0JJZyHt2lBdv7/IFfGl6C59pwFaGm5vg8R
- Ypko5STe1M6CuIqToEGaxcTQaibOxZ9QRquuuADlb5WFqS/1EvRU2kq
+ bh=qPk5+8RBqBWz0u2UrueH8XVyzfAfphPvDUksNG0y7O8=;
+ b=XlyFq3xU6/HbFUAJv60btU+5htfRguukD6x282SX1kVH7zEQ8Hv7eSQqhvAgLpkRS0d+8PTAK
+ Lo4El+v9LXaA36XWoJ59G074liFKankpAOB1WFic+hoJYbCPWq8llW9
 X-Developer-Key: i=hornejd@etsu.edu; a=ed25519;
  pk=HNOtiwerBbrJhfhzLHLxj3GDsUH9udRXflqnaI8sQmQ=
 X-Endpoint-Received: by B4 Relay for hornejd@etsu.edu/20261109 with
  auth_id=1469
 X-Original-From: Joshua Horne <hornejd@etsu.edu>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -99,100 +96,335 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Reply-To: hornejd@etsu.edu
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series implements pp_od_clk_voltage for the smu8 backend, so the
-graphics DPM levels of Carrizo and Stoney can be underclocked and
-undervolted, or overclocked where the VBIOS declares an overdrive
-limit. It uses the existing smu7 format, so no new interface is added,
-and stays behind PP_OVERDRIVE_MASK.
+From: Joshua Horne <hornejd@etsu.edu>
 
-smu8 uploads two voltages per graphics DPM level: GfxVid from
-vdd_gfx_dependency_on_sclk and GnbVid from vddc_dependency_on_sclk.
-The series only edits GfxVid. On the A10-8700P, editing it moves the
-VDDGFX voltage the SMU reports (SMUSVI_GFX_CURRENTVID); the BKDGs
-(50742, 55072, table 9) put VDDGFX on its own SVI2 port, separate from
-VDD and VDDNB. GnbVid keeps its VBIOS value. The allowed range is the
-GfxVid range of the enabled VBIOS levels, so nothing goes above the
-highest stock graphics voltage.
+Implement the "s <level> <MHz> <mV>", "r" and "c" commands of
+pp_od_clk_voltage for Carrizo and Stoney.
 
-Of the other APU backends with overdrive, cyan_skillfish also edits the
-voltage (OD_VDDC); smu10 (Raven/Picasso), renoir, vangogh, yellow_carp,
-smu_v13_0_4, smu_v13_0_5, smu_v14_0_0 and smu_v15_0_0 allow clock edits
-only. I can send a clock-only version if that is preferred.
+The levels given in one write are checked against OD_RANGE and applied
+all or none. A new clock is rounded to the one the engine PLL produces,
+as reported by the ComputeMemoryEnginePLL table, or kept if that lookup
+fails. OD_SCLK and OD_RANGE show whole MHz, so a level written back with
+the clock OD_SCLK shows or with its VBIOS clock keeps that exact clock,
+and the OD_RANGE maximum stands for the exact limit. A voltage between
+two VID steps is rounded up by convert_to_vid(). A commit is refused
+unless the clocks increase from level to level over the whole table, in
+which the levels that the SMU does not enable keep their VBIOS clocks.
+Two levels cannot share a clock, as the power states refer to the levels
+by clock.
 
-Patch 2 depends on "drm/amd/pm: keep smu8 sclk level lookups within
-the table" [1], which is a fix on its own.
+As on smu7 and vega10, a commit only marks the table as pending. It
+keeps a copy of the checked levels, and only that copy is uploaded, so
+an edit written between the commit and the upload is not uploaded
+unchecked, as smu_v13_0_0 and smu_v13_0_7 do since commit 39b867f6a463
+("drm/amd/pm: preserve committed OD features for SMU 13.0.0/13.0.7").
+The power state readjustment that follows the commit writes the clocks
+and VDDGFX voltages into the dependency tables and uploads them through
+smu8_upload_pptable_to_smu(), the path used at init and resume, so the
+settings also survive suspend. GnbVid keeps its VBIOS value. The power
+states refer to the levels by clock and are read by
+amdgpu_dpm_get_sclk(), so update them as well, like
+vega10_odn_update_power_state() does.
 
-Known limitation: DCE 11.0 reads the sclk levels only once, so after a
-large underclock its bandwidth calculations still assume the VBIOS
-clocks. smu7 and vega10 overdrive have the same issue on DCE 11.2/11.22
-(Polaris, VegaM) and DCE 12.0 (Vega10); the fix belongs in DC.
+smu8_update_sclk_limit() sends the display's minimum engine clock to
+the SMU as a level index, but only when that clock changes. The upload
+clears the cached clock, so the minimum is looked up again in the new
+table. With the highest level underclocked below that minimum, the
+lookup returns an index past the end of the table; "drm/amd/pm: keep
+smu8 sclk level lookups within the table" fixes that and should be
+applied first.
 
-Tested on an A10-8700P (ASUS X555DA) with v2 of [1], on a kernel with
-KASAN, UBSAN and lockdep: underclocking, undervolting, invalid input, a
-commit racing another writer's edits, and S3. This VBIOS has no
-overdrive limit; with firmware patched to set one, the top level ran
-at 847 MHz instead of 800 under a short GPU load. Stoney is untested;
-Tested-by from Stoney owners would be welcome, or the series can be
-limited to CHIP_CARRIZO.
+The SMU accepts the new table at runtime.
 
-Changes in v4 (after the reviews of v3 by Timur Kristóf and Sashiko):
-- Dropped v3 1/4, which moved smu8_populate_umdpstate_clocks(); 2/3
-  declares it instead (Timur)
-- 1/3: read the levels once, after the first clock table upload, so a
-  resume keeps the user's settings (Sashiko)
-- 2/3: upload the levels as checked by the commit, not later edits
-  (Sashiko)
-- 2/3: name the dependency on [1]; explain why two levels cannot share
-  a clock (Sashiko)
-- 2/3: drop the claims that a level switches to its new clock the next
-  time the GPU enters it and that no other backend forces a level
-  change (Timur)
-- 3/3: drop the same claim from the kernel-doc (Timur)
-- 3/3: say in the kernel-doc that a clock is rounded down
-- Cover: what GfxVid and GnbVid drive, which other APUs have overdrive
-  (Timur), and which DCE versions share the known limitation
-- 1/3, 2/3, 3/3: corrected and trimmed comments and commit messages
-
-Changes in v3:
-- Sent the lookup fix (v2 1/5) on its own [1]
-- 3/4: removed two redundant comments
-- Rebased onto amd-staging-drm-next
-
-Changes in v2 (only 4/5 was resent [2], after the Sashiko review):
-- 4/5: resend SclkHardMin after a commit
-- 4/5: keep the exact clock for a level's VBIOS clock and the OD_RANGE
-  limits
-
-I used an AI coding assistant (Claude Code) for this series. It wrote
-the code, the changelogs and a draft of this letter, and wrote and ran
-the test scripts on my hardware. I reviewed the series and the test
-results, and I am responsible for it.
-
-[1] https://lore.kernel.org/amd-gfx/20261210-smu8-sclk-lookup-fix-v2-1-4e80d50c1116@etsu.edu/
-[2] https://lore.kernel.org/amd-gfx/179481705669.12281.9149615824591242380@etsu.edu/
-v3: https://lore.kernel.org/amd-gfx/20261205-smu8-overdrive-v3-0-46890aa116e7@etsu.edu/
-v1: https://lore.kernel.org/amd-gfx/20261113-smu8-overdrive-v1-0-763f07bdfca9@etsu.edu/
-
+Signed-off-by: Joshua Horne <hornejd@etsu.edu>
 ---
-Joshua Horne (3):
-      drm/amd/pm: show the smu8 overdrive sclk table
-      drm/amd/pm: allow editing the smu8 overdrive sclk table
-      drm/amd/pm: stop disabling overdrive on Carrizo and Stoney
+ .../gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c    | 226 +++++++++++++++++++++
+ .../gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.h    |   4 +-
+ 2 files changed, 229 insertions(+), 1 deletion(-)
 
- drivers/gpu/drm/amd/pm/amdgpu_pm.c                 |   6 +
- drivers/gpu/drm/amd/pm/powerplay/hwmgr/hwmgr.c     |   1 -
- .../gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c    | 297 ++++++++++++++++++++-
- .../gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.h    |   9 +
- 4 files changed, 311 insertions(+), 2 deletions(-)
----
-base-commit: 64181d5f84b51a3f80b7667ae468891de18a5eb9
-change-id: 20261113-smu8-overdrive-4208a3756d57
+diff --git a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c b/drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c
+index 15a820b1e6b7..7a622848c26f 100644
+--- a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c
++++ b/drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c
+@@ -846,10 +846,90 @@ static int smu8_update_low_mem_pstate(struct pp_hwmgr *hwmgr, const void *input)
+ 	return 0;
+ }
+ 
++static void smu8_populate_umdpstate_clocks(struct pp_hwmgr *hwmgr);
++
++static void smu8_od_update_power_state(struct pp_hwmgr *hwmgr,
++				       struct pp_power_state *ps)
++{
++	struct smu8_hwmgr *data = hwmgr->backend;
++	const struct phm_odn_clock_levels *od = &data->od_commit_sclk;
++	const struct phm_clock_voltage_dependency_table *old =
++				hwmgr->dyn_state.vddc_dependency_on_sclk;
++	struct smu8_power_state *smu8_ps;
++	struct smu8_power_level *level;
++	uint32_t i, j;
++
++	if (!ps)
++		return;
++
++	smu8_ps = cast_smu8_power_state(&ps->hardware);
++	if (!smu8_ps)
++		return;
++
++	for (i = 0; i < smu8_ps->level; i++) {
++		level = &smu8_ps->levels[i];
++		for (j = 0; j < od->num_of_pl; j++) {
++			if (level->engineClock == old->entries[j].clk) {
++				level->engineClock = od->entries[j].clock;
++				break;
++			}
++		}
++	}
++}
++
++static int smu8_od_upload_sclk_table(struct pp_hwmgr *hwmgr)
++{
++	struct smu8_hwmgr *data = hwmgr->backend;
++	const struct phm_odn_clock_levels *od = &data->od_commit_sclk;
++	struct phm_clock_voltage_dependency_table *vddc_table =
++				hwmgr->dyn_state.vddc_dependency_on_sclk;
++	struct phm_clock_voltage_dependency_table *vdd_gfx_table =
++				hwmgr->dyn_state.vdd_gfx_dependency_on_sclk;
++	struct pp_power_state *ps;
++	uint32_t i;
++
++	data->od_update_pending = false;
++
++	/* the power states refer to the levels by clock, update them first */
++	ps = hwmgr->ps;
++	for (i = 0; i < hwmgr->num_ps; i++) {
++		smu8_od_update_power_state(hwmgr, ps);
++		ps = (struct pp_power_state *)
++			((unsigned long)ps + hwmgr->ps_size);
++	}
++	smu8_od_update_power_state(hwmgr, hwmgr->current_ps);
++	smu8_od_update_power_state(hwmgr, hwmgr->request_ps);
++
++	/* only GfxVid is edited, GnbVid keeps its VBIOS value */
++	for (i = 0; i < od->num_of_pl; i++) {
++		vddc_table->entries[i].clk = od->entries[i].clock;
++		vdd_gfx_table->entries[i].clk = od->entries[i].clock;
++		vdd_gfx_table->entries[i].v =
++			convert_to_vid(od->entries[i].vddc);
++	}
++
++	smu8_populate_umdpstate_clocks(hwmgr);
++
++	/*
++	 * The SMU gets the display minimum as a level index, which may differ
++	 * in the new table: make smu8_update_sclk_limit() send it again.
++	 */
++	data->sclk_dpm.hard_min_clk = 0;
++
++	return smu8_upload_pptable_to_smu(hwmgr);
++}
++
+ static int smu8_set_power_state_tasks(struct pp_hwmgr *hwmgr, const void *input)
+ {
++	struct smu8_hwmgr *data = hwmgr->backend;
+ 	int ret = 0;
+ 
++	if (data->od_update_pending) {
++		ret = smu8_od_upload_sclk_table(hwmgr);
++		if (ret)
++			return ret;
++	}
++
+ 	smu8_update_sclk_limit(hwmgr);
+ 	smu8_set_deep_sleep_sclk_threshold(hwmgr);
+ 	smu8_set_watermark_threshold(hwmgr);
+@@ -2061,6 +2141,151 @@ static void smu8_dpm_powergate_vce(struct pp_hwmgr *hwmgr, bool bgate)
+ 	}
+ }
+ 
++static uint32_t smu8_od_real_sclk(struct pp_hwmgr *hwmgr, uint32_t clk)
++{
++	pp_atomctrl_clock_dividers_kong dividers;
++
++	if (atomctrl_get_engine_pll_dividers_kong(hwmgr, clk, &dividers) ||
++	    !dividers.real_clock)
++		return clk;
++
++	return dividers.real_clock;
++}
++
++static int smu8_od_edit_sclk_level(struct pp_hwmgr *hwmgr,
++				   struct phm_odn_clock_levels *od,
++				   long level, long mhz, long mv)
++{
++	struct smu8_hwmgr *data = hwmgr->backend;
++	struct amdgpu_device *adev = hwmgr->adev;
++	uint32_t min_clk, max_clk, clk;
++
++	min_clk = data->od_default_sclk.entries[0].clock;
++	max_clk = hwmgr->platform_descriptor.overdriveLimit.engineClock;
++
++	if (level < 0 || level >= od->num_of_pl) {
++		dev_info(adev->dev,
++			 "OD sclk level %ld is out of range [0 - %u]\n",
++			 level, od->num_of_pl - 1);
++		return -EINVAL;
++	}
++
++	if (mhz < min_clk / 100 || mhz > max_clk / 100) {
++		dev_info(adev->dev,
++			 "OD engine clock is out of range [%u - %u] MHz\n",
++			 min_clk / 100, max_clk / 100);
++		return -EINVAL;
++	}
++
++	if (mv < data->od_min_vddc || mv > data->od_max_vddc) {
++		dev_info(adev->dev, "OD voltage is out of range [%u - %u] mV\n",
++			 data->od_min_vddc, data->od_max_vddc);
++		return -EINVAL;
++	}
++
++	/*
++	 * OD_SCLK and OD_RANGE show whole MHz: map a level's shown or VBIOS
++	 * clock and the OD_RANGE maximum back to the exact clocks.
++	 */
++	clk = mhz * 100;
++	if (clk == od->entries[level].clock / 100 * 100)
++		clk = od->entries[level].clock;
++	else if (clk == data->od_default_sclk.entries[level].clock / 100 * 100)
++		clk = data->od_default_sclk.entries[level].clock;
++	else if (clk == max_clk / 100 * 100)
++		clk = smu8_od_real_sclk(hwmgr, max_clk);
++	else
++		clk = smu8_od_real_sclk(hwmgr, clk);
++
++	if (clk < min_clk || clk > max_clk) {
++		dev_info(adev->dev,
++			 "OD engine clock %u.%02u MHz is out of range\n",
++			 clk / 100, clk % 100);
++		return -EINVAL;
++	}
++
++	od->entries[level].clock = clk;
++	/* a voltage between two VID steps is rounded up */
++	od->entries[level].vddc = convert_to_vddc(convert_to_vid(mv));
++
++	return 0;
++}
++
++static int smu8_od_commit_sclk_table(struct pp_hwmgr *hwmgr)
++{
++	struct smu8_hwmgr *data = hwmgr->backend;
++	struct phm_odn_clock_levels *od = &data->od_edit_sclk;
++	struct phm_clock_voltage_dependency_table *table =
++				hwmgr->dyn_state.vddc_dependency_on_sclk;
++	struct amdgpu_device *adev = hwmgr->adev;
++	uint32_t i, clk, prev = 0;
++
++	/*
++	 * Check the whole table: the level lookups also walk the levels that
++	 * the SMU does not enable, which keep their VBIOS clocks.
++	 */
++	for (i = 0; i < table->count; i++) {
++		clk = i < od->num_of_pl ? od->entries[i].clock :
++					  table->entries[i].clk;
++		if (clk <= prev) {
++			dev_info(adev->dev, "OD sclk levels must increase\n");
++			return -EINVAL;
++		}
++		prev = clk;
++	}
++
++	/* the upload after a commit uses this copy, not later edits */
++	data->od_commit_sclk = *od;
++	data->od_update_pending = true;
++
++	return 0;
++}
++
++static int smu8_odn_edit_dpm_table(struct pp_hwmgr *hwmgr,
++				   enum PP_OD_DPM_TABLE_COMMAND type,
++				   long *input, uint32_t size)
++{
++	struct smu8_hwmgr *data = hwmgr->backend;
++	struct amdgpu_device *adev = hwmgr->adev;
++	struct phm_odn_clock_levels od;
++	uint32_t i;
++	int ret;
++
++	if (!hwmgr->od_enabled) {
++		dev_info(adev->dev, "OverDrive feature not enabled\n");
++		return -EINVAL;
++	}
++
++	switch (type) {
++	case PP_OD_EDIT_SCLK_VDDC_TABLE:
++		break;
++	case PP_OD_RESTORE_DEFAULT_TABLE:
++		data->od_edit_sclk = data->od_default_sclk;
++		return 0;
++	case PP_OD_COMMIT_DPM_TABLE:
++		return smu8_od_commit_sclk_table(hwmgr);
++	default:
++		return -EINVAL;
++	}
++
++	if (!input || !size || size % 3) {
++		dev_info(adev->dev,
++			 "OD sclk input must be <level> <MHz> <mV>\n");
++		return -EINVAL;
++	}
++
++	od = data->od_edit_sclk;
++	for (i = 0; i < size; i += 3) {
++		ret = smu8_od_edit_sclk_level(hwmgr, &od, input[i],
++					      input[i + 1], input[i + 2]);
++		if (ret)
++			return ret;
++	}
++	data->od_edit_sclk = od;
++
++	return 0;
++}
++
+ static const struct pp_hwmgr_func smu8_hwmgr_funcs = {
+ 	.backend_init = smu8_hwmgr_backend_init,
+ 	.backend_fini = smu8_hwmgr_backend_fini,
+@@ -2091,6 +2316,7 @@ static const struct pp_hwmgr_func smu8_hwmgr_funcs = {
+ 	.dynamic_state_management_disable = smu8_disable_dpm_tasks,
+ 	.notify_cac_buffer_info = smu8_notify_cac_buffer_info,
+ 	.get_thermal_temperature_range = smu8_get_thermal_temperature_range,
++	.odn_edit_dpm_table = smu8_odn_edit_dpm_table,
+ };
+ 
+ int smu8_init_function_pointers(struct pp_hwmgr *hwmgr)
+diff --git a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.h b/drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.h
+index 490fcc352a8f..7414e816d0ff 100644
+--- a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.h
++++ b/drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.h
+@@ -308,11 +308,13 @@ struct smu8_hwmgr {
+ 	uint32_t max_sclk_level;
+ 	uint32_t num_of_clk_entries;
+ 
+-	/* overdrive: the VBIOS levels, the user's edits, the VDDGFX range */
++	/* overdrive: VBIOS, edited and committed levels, VDDGFX range */
+ 	struct phm_odn_clock_levels od_default_sclk;
+ 	struct phm_odn_clock_levels od_edit_sclk;
++	struct phm_odn_clock_levels od_commit_sclk;
+ 	uint32_t od_min_vddc;		/* in mV */
+ 	uint32_t od_max_vddc;		/* in mV */
++	bool od_update_pending;		/* committed, not uploaded yet */
+ };
+ 
+ #endif /* _SMU8_HWMGR_H_ */
+
+-- 
+2.56.1
 
 
