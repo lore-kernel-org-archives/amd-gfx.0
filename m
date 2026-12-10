@@ -2,51 +2,95 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D7C3606A31D
-	for <amd-gfx@archiver.kernel.org>; Thu, 10 Dec 2026 17:51:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4017F606A31A
+	for <amd-gfx@archiver.kernel.org>; Thu, 10 Dec 2026 17:57:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=EOztA4xJ
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=VCSjNxBo
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2B544112D5A;
-	Thu, 10 Dec 2026 17:51:08 +0000 (UTC)
-Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 91E1210ED7C
- for <amd-gfx@lists.freedesktop.org>; Thu, 10 Dec 2026 17:51:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com; 
- s=20170329;
- h=Content-Transfer-Encoding:Content-Type:From:Cc:To:Subject:
- MIME-Version:Date:Message-ID:From:Reply-To;
- bh=0X5z5PWuHR6iw29ajclV4+IBE1Wb1lkOlzPeNOxDarE=; t=1796925062; x=2112285062; 
- b=EOztA4xJzPc6qN6fZXC8V+5mTrYEvvsqaPmIlxAjFhaoUsTGS2uETZbpttm3zQtfh8FzL5klmok
- YKc1Qi+RV0PN06jR0eKbORMrPdJendN0xb6SWmadBREbwhk5dhNVJGjwSiQ/+k+yYJ6NNgtY+74Jt
- FO8uwlzTBN89l+P9oNL7SPvOzqPtNd13CNBM5JC2nApGxFCgUXHfmto6w4sYL8u9OL+E0F6ajg2zu
- VxdoKwoSFIbaIcdxkd6ZW9ORPBRjzo4Adldj4s7zV9SARLGtalixgmTo0kQKtlGsmh6tKZVv8KlZ6
- 6pQHVtRt6bhVPUkH5NBD85S8nKmcJW8JaROw==;
-Received: from [81.79.79.1] (helo=[192.168.0.116])
- by fanzine2.igalia.com with esmtpsa 
- (Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128) (Exim)
- (envelope-from <tvrtko.ursulin@igalia.com>)
- id 1xbiIG-00000004XBH-4784; Thu, 10 Dec 2026 18:51:01 +0100
-Message-ID: <65f2a775-ae0f-4ade-b0f9-3a1d99ad214e@igalia.com>
-Date: Thu, 10 Dec 2026 17:51:00 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id C3DFF10E16C;
+	Thu, 10 Dec 2026 17:57:30 +0000 (UTC)
+Received: from PH8PR06CU001.outbound.protection.outlook.com
+ (mail-westus3azon11012051.outbound.protection.outlook.com [40.107.209.51])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E0E7210E16C
+ for <amd-gfx@lists.freedesktop.org>; Thu, 10 Dec 2026 17:57:23 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Yf4CqfHTd9RRPymMaKdYyWO79N96TTZX5Wg1wSCDNksCeDpss0dlr2/4ImjD/2RN2G2C3WBI3bwovZG0W/Cbp2lAt9u8i3+0DzvMcNL5ReXsMfr7DkSZ+/W7FeU4iG7VvNhVEMl4MFUSq255CgataD7HseRa7iHOQIUyA+g74bXSgs+Dz4X6waY12nBfUeZ2SfPIxz4rRHo0Gtbv4Z1ZCwMaBbrP7IBjBt0jDpsW2b1cYAcgf1/p1qrGy2MqskVGVdnNI5k9uZYqsN3rMaWRBzAj8RSQHpwRpMasOxuwaBfHZvOmaNxqn5WfU6QiorTgDlB12jrDQtLERSyOadK9og==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=x8MmL4Q52K/mMSt1DQywTFYT9UtVp0I3KTI0nrIKLs8=;
+ b=Box7JjPVTcmRSe88XlGOl7DV+zscJvRtghem2QVaujIJBwqXoa94qRo9+lB2Q5vQvEcqL6e0CiDzp56gxyi5+nAYSuqgXNWHo9I+H3mmu2S9RfGPPkEGSCNa2c1wXwTqfU7ltMWkusYSdTgSjrlYCtRr5K8LJbf7YAQ002sGYgL3yl28zcZFgTOnaDypW1dh5assYHAclY7xFJwjtCuQs8uUT50Mir3jUvEi4XKYIFC2dJRyx76qhIGdKaC/Cm1hIEcVFBgWNs1ECmenJX2J1eGOuZ7t5FN9/ZK821RfhS4GL+LPVlzwZYPPG8ehG59ZVmAm9b1R8R+QwRswoU6bPQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=x8MmL4Q52K/mMSt1DQywTFYT9UtVp0I3KTI0nrIKLs8=;
+ b=VCSjNxBobX6/aGs7FX6qhrguv1H3oIolwsiideYNhh/vPg7JxyC5oqGN56GoalGhnWOVPD7iOOLRK/wj9vCEMjd6aRDO1i6TPvmx+1l46oN/ZXkQXnPmxqxDMYw28zD0DcixKF3K9CzbU+ARX1zVT9Mbli86ScB/L2zObGjugsk=
+Received: from PH8P220CA0057.NAMP220.PROD.OUTLOOK.COM (2603:10b6:510:2d9::17)
+ by CY5PR12MB6525.namprd12.prod.outlook.com (2603:10b6:930:32::21)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Thu, 10 Dec
+ 2026 17:57:18 +0000
+Received: from BY1PEPF0001AE18.namprd04.prod.outlook.com
+ (2603:10b6:510:2d9:cafe::a5) by PH8P220CA0057.outlook.office365.com
+ (2603:10b6:510:2d9::17) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Thu,
+ 10 Dec 2026 17:57:18 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com;
+ dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ BY1PEPF0001AE18.mail.protection.outlook.com (10.167.242.100) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Thu, 10 Dec 2026 17:57:17 +0000
+Received: from 0yonsun-linux-dev.amd.com (10.180.168.240) by
+ satlexmb07.amd.com (10.181.42.216) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Thu, 10 Dec 2026 11:57:15 -0600
+From: Yongqiang Sun <Yongqiang.Sun@amd.com>
+To: <amd-gfx@lists.freedesktop.org>
+CC: Yongqiang Sun <Yongqiang.Sun@amd.com>
+Subject: [PATCH] drm/amdkfd: reject KFD fd inherited across execve
+Date: Thu, 10 Dec 2026 12:56:53 -0500
+Message-ID: <20261210175653.2139458-1-Yongqiang.Sun@amd.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 3/7] drm/amdgpu: Extend amdgpu_ttm_tt_get_userptr() to
- return flags
-To: amd-gfx@lists.freedesktop.org
-Cc: kernel-dev@igalia.com, David Francis <David.Francis@amd.com>,
- Harish Kasiviswanathan <Harish.Kasiviswanathan@amd.com>,
- Alex Deucher <alexander.deucher@amd.com>,
- Felix Kuehling <Felix.Kuehling@amd.com>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-References: <20261209171337.57970-1-tvrtko.ursulin@igalia.com>
- <20261209171337.57970-4-tvrtko.ursulin@igalia.com>
-Content-Language: en-GB
-From: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-In-Reply-To: <20261209171337.57970-4-tvrtko.ursulin@igalia.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
+ (10.181.42.216)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BY1PEPF0001AE18:EE_|CY5PR12MB6525:EE_
+X-MS-Office365-Filtering-Correlation-Id: 289cffeb-95c7-41d6-fba6-08df56e707de
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|82310400026|23010399003|376014|36860700016|1800799024|11063799006|261009223027099003|18002099003|261022075727099003|10067099003|56012099006|261026121527099003|261026140227099003|261022105027099003|261102123227099003|261028144727099003|261021121427099003|261021123027099003;
+X-Microsoft-Antispam-Message-Info: Li+nUU27QIYxZ0eX8TcUtqBieRXPGVbdkkHpg3zbR7HFS5mJgdj/mOxp7dOhIeWQlz5a0EE7TO9nLOWtt+RvPSyfrACZ7O9uUIIPrXiJMCBT+e59sy5w55U4jw82P4uwXqOZIlnaT7Nb64m2R6VCvGtIZg5DvZygNxCplaoA92kjeF/g+uyQ+d9ldGZtmrrynRwvcgeJTnhQELG+bdLMgW4t0XXRM1u56GQREKe8nBACRoj3sLxQUFyImhm56F/sgAECNM+TyOsX8VYKraQAIfCLPuO56rZ1BIBd7UCxWTPX5nnEQYVCPJvUUwQyY+/y+ds13JEoAwG/cNX0fF2u0amzecgLhqAW2QG8paY3LfZo+NtMeYYyHZxryFG5whY2deKY1SotPaFoERl+tfka8dGnz+/NnBrfm+ttxkKe4VlAmNvgO1uIZviH2NB3pvCPcappO8k2/mEPbrEqg+OBC+IFqXJ4B7ySutXJIL5m+1IvTZ/EWZwW2m4sVS5/8hes84MyOT53ceFrps9E/r8ZyeuMa+zoF2YTjgVKoEZxHkiY7Ul7XKo2Gz47z0Y1t40Lf88toOihg5GqNT5yNardh0ODbSjajLr9swCQv1afn5EnjPFr16BeqKWWrFTDn0ia5jVL0f7GwyJtfKppY1DewgbKLan6aG+OsgJdwaqtqVtdDnx+ZQKopUczle9QFoZkHoakQD3gmWJeJKoXWDXIXw==
+X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:satlexmb07.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
+ SFS:(13230040)(82310400026)(23010399003)(376014)(36860700016)(1800799024)(11063799006)(261009223027099003)(18002099003)(261022075727099003)(10067099003)(56012099006)(261026121527099003)(261026140227099003)(261022105027099003)(261102123227099003)(261028144727099003)(261021121427099003)(261021123027099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: wfZxIRptlwb3bLGG/EZwaCuluIZkSOAMD12OC6H8Oe3sO8P2YI3XBnkiigAK8r+D9dgP6V/9557HtKl7a4AlSD7C92HAYvCWr2JsGY+txMmtLuqFBebHDA/bT515sRNBimhboCFguJDPYQ72UzABHyLK/MGYZqabX/p5xNXgn0pZq3lcS52L/aSQlB7c3sSLps/TIlMMAba0QoLiibES8rW9fqHnp+FLukjwQ/+VXGqSlfT7hJDjoBEOZAXix8xVNqdi3ETdfWyvVQuUCrWnNlV+h50HQRU/wRcoWcR5EC+s0doYgC9mNK3D/i6CqgC1OscUPFmKncljTPTT9Bv2ZvmJduKwzn3mMGTgdD4N1bCY8ysmBTrn2i1SHfuKqfAvwQ3gN2eOtwGDC3SW6Y1RF6z1TEhnSay3Jnb/ea91LT7T0FuZiBm2dq1g2SM0k6rU
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 17:57:17.8109 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 289cffeb-95c7-41d6-fba6-08df56e707de
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
+ Helo=[satlexmb07.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: BY1PEPF0001AE18.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY5PR12MB6525
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -57,105 +101,67 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,HK_RANDOM_FROM,
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+A /dev/kfd fd opened without O_CLOEXEC survives execve() of the group
+leader. The old mm is then released through the MMU notifier, which
+destroys the process queue manager and sets p->mm to NULL. kfd_ioctl()
+and kfd_mmap() still accepted the fd, because they only checked the
+group leader.
 
-FWIW given sashiko found bugs relating to unlocked 
-amdgpu_ttm_tt_get_userptr() access later in my series, I feel into the 
-rabbit hole of trying to clean up how amdgpu handles the "is this an 
-userptr" question. There seems to be a lot of confusion there and a 
-genuine sashiko concern that userptr object should never be able to 
-transition to a non-userptr object (existing race it seems). So I will 
-try to convert this, and many call sites, to check immutable flag. Plus 
-replace recording of the usertask with a mm reference.
+A later AMDKFD_IOC_CREATE_QUEUE then reached find_available_queue_slot()
+with a NULL queue_slot_bitmap and oopsed in find_first_zero_bit() with
+p->mutex held. The mutex stays locked after the oops, which can block
+the release worker. Reproduced on a Navi 33 with the unpatched module.
 
-One question is regarding object internal flags, currently 
-AMDGPU_AMDKFD_CREATE_USERPTR_BO can leak out to userspace via 
-AMDGPU_GEM_OP_GET_GEM_CREATE_INFO. Any concerns if I filter it out? 
-Since I plan to add another internal flag into that "reverse" namespace.
+Require process->mm to match current->mm in kfd_ioctl() and
+kfd_mmap(), so only the task that owns the address space can use the
+fd. This also covers a clone(CLONE_VM) sibling that keeps the old mm
+alive after exec.
 
-Regards,
+Signed-off-by: Yongqiang Sun <Yongqiang.Sun@amd.com>
+---
+ drivers/gpu/drm/amd/amdkfd/kfd_chardev.c | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
-Tvrtko
-
-On 09/12/2026 17:13, Tvrtko Ursulin wrote:
-> Extend amdgpu_ttm_tt_get_userptr() to also return userptr creation flags
-> so those can be queried from a subsequent patch.
-> 
-> Signed-off-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-> Suggested-by: Christian König <christian.koenig@amd.com>
-> Reviewed-by: Christian König <christian.koenig@amd.com>
-> ---
->   drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c  | 6 ++++--
->   drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.h  | 2 +-
->   drivers/gpu/drm/amd/amdkfd/kfd_chardev.c | 4 +++-
->   3 files changed, 8 insertions(+), 4 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
-> index 5093317961d1..89ac07d455d9 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
-> @@ -1315,10 +1315,11 @@ static void amdgpu_ttm_tt_unpopulate(struct ttm_device *bdev,
->    * task
->    *
->    * @tbo: The ttm_buffer_object that contains the userptr
-> - * @user_addr:  The returned value
-> + * @user_addr: Returned userptr address
-> + * @user_flags: Returned userptr flags
->    */
->   int amdgpu_ttm_tt_get_userptr(const struct ttm_buffer_object *tbo,
-> -			      uint64_t *user_addr)
-> +			      uint64_t *user_addr, uint32_t *user_flags)
->   {
->   	struct amdgpu_ttm_tt *gtt;
->   
-> @@ -1327,6 +1328,7 @@ int amdgpu_ttm_tt_get_userptr(const struct ttm_buffer_object *tbo,
->   
->   	gtt = (void *)tbo->ttm;
->   	*user_addr = gtt->userptr;
-> +	*user_flags = gtt->userflags;
->   	return 0;
->   }
->   
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.h
-> index 19b2389a65f4..66358e1fdeaf 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.h
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.h
-> @@ -254,7 +254,7 @@ static inline u64 amdgpu_gtt_node_to_byte_offset(const struct drm_mm_node *gtt_n
->   
->   void amdgpu_ttm_tt_set_user_pages(struct ttm_tt *ttm, struct amdgpu_hmm_range *range);
->   int amdgpu_ttm_tt_get_userptr(const struct ttm_buffer_object *tbo,
-> -			      uint64_t *user_addr);
-> +			      uint64_t *user_addr, uint32_t *user_flags);
->   int amdgpu_ttm_tt_set_userptr(struct ttm_buffer_object *bo,
->   			      uint64_t addr, uint32_t flags);
->   bool amdgpu_ttm_tt_has_userptr(struct ttm_tt *ttm);
-> diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c b/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
-> index 0548834cebab..6adbd6c5c19c 100644
-> --- a/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
-> +++ b/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
-> @@ -2126,6 +2126,7 @@ static int criu_checkpoint_bos(struct kfd_process *p,
->   			struct kfd_criu_bo_bucket *bo_bucket;
->   			struct kfd_criu_bo_priv_data *bo_priv;
->   			int i, dev_idx = 0;
-> +			u32 user_flags;
->   
->   			kgd_mem = (struct kgd_mem *)mem;
->   			dumper_bo = kgd_mem->bo;
-> @@ -2148,7 +2149,8 @@ static int criu_checkpoint_bos(struct kfd_process *p,
->   
->   			if (bo_bucket->alloc_flags & KFD_IOC_ALLOC_MEM_FLAGS_USERPTR) {
->   				ret = amdgpu_ttm_tt_get_userptr(&dumper_bo->tbo,
-> -								&bo_priv->user_addr);
-> +								&bo_priv->user_addr,
-> +								&user_flags);
->   				if (ret) {
->   					pr_err("Failed to obtain user address for user-pointer bo\n");
->   					goto exit;
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c b/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
+index 345e46b7cf1d7..e1c79277e57b4 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
+@@ -3737,8 +3737,15 @@ static long kfd_ioctl(struct file *filep, unsigned int cmd, unsigned long arg)
+ 		ptrace_attached = true;
+ 	rcu_read_unlock();
+ 
+-	if (process->lead_thread != current->group_leader
+-	    && !ptrace_attached) {
++	/*
++	 * The fd must be used by the task that opened it, with the address
++	 * space it was opened in. A fd that survives execve() (no O_CLOEXEC)
++	 * keeps the group leader, but current->mm is then a new mm and the old
++	 * one is torn down by the MMU notifier, which also destroys the
++	 * queue manager.
++	 */
++	if ((process->lead_thread != current->group_leader ||
++	     process->mm != current->mm) && !ptrace_attached) {
+ 		dev_dbg(kfd_device, "Using KFD FD in wrong process\n");
+ 		retcode = -EBADF;
+ 		goto err_i1;
+@@ -3861,7 +3868,9 @@ static int kfd_mmap(struct file *filep, struct vm_area_struct *vma)
+ 	if (!process)
+ 		return -ESRCH;
+ 
+-	if (process->lead_thread != current->group_leader)
++	/* Same check as kfd_ioctl(): refuse a fd inherited across execve() */
++	if (process->lead_thread != current->group_leader ||
++	    process->mm != current->mm)
+ 		return -EBADF;
+ 
+ 	mmap_offset = vma->vm_pgoff << PAGE_SHIFT;
+-- 
+2.43.0
 
