@@ -2,53 +2,53 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D2B5606A31D
-	for <amd-gfx@archiver.kernel.org>; Fri, 11 Dec 2026 16:03:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FF27606A31A
+	for <amd-gfx@archiver.kernel.org>; Fri, 11 Dec 2026 16:03:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=4ObXQQfm
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=b+YOEWXb
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 299461134F3;
-	Fri, 11 Dec 2026 16:03:20 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id AB2571134FA;
+	Fri, 11 Dec 2026 16:03:25 +0000 (UTC)
 Received: from CH5PR02CU005.outbound.protection.outlook.com
  (mail-northcentralusazon11012009.outbound.protection.outlook.com
  [40.107.200.9])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6D9DA10E9D8
- for <amd-gfx@lists.freedesktop.org>; Fri, 11 Dec 2026 16:03:13 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D0F6610E9D8
+ for <amd-gfx@lists.freedesktop.org>; Fri, 11 Dec 2026 16:03:18 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=UbsPIG1KJWhdizzpMWhqNnFNb2p5nTJp3KiboqBwhicASY44TSzDd+jP0mw+lplk/hDErzaUvzrO3GRDkzVqvVH33PMN0/O87G1BTA5aKfaSbaz45CwBUWVulFkVk2O6frKhyjX7bWfpMutDbIBGkkRqWn1EPjEZxk6F/Gtnt6NjrhrppL1MQmgeHZMy73oZm98UWrt0sTXsoGL+t/7GraT0MAkSv+ReMqDJpISebK6qoP9Kf+H2YQ/+J9VgOm4vKtZwbaHeeyeKszo3cULiJZNmEYYRgGVO0TQdsJ2Iai22usgAx/vqFRjCdc4HwlVezlTcaQhHBM9wDHRwDoU+Ng==
+ b=sSlEHpK+7UZukMw4eOIMpzkpN22qxT59GM/9KtlI6qhZVSZl13duha6WzvbntERmPjIEQeKGS5IKSgu+EO2DdPzsSDj+xQV2Q2i8HsIQlFACtVn8tRxMlnDPzkzFHXmz1DU3xrDltJIwdQwRrCqzjAaoecnovwTB2nU1wHoU/3V/KFqljdJR48rnJzOHAfzCxhfvwrgyIa60T0ww9T7cAVMgzvE+va/7H2iakh9zW/6hehTPX1GIqZQUa1+lH2Q1iIaRfbziDpt7q9tyF9TJKzEA0UAPYWcoq9TNbXL4Y3Zs1OKtECzafBaWvSX/vcpWeZeueAzol0EGhZGe7lxdUw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=J/VS6d9PczvLvdtDIyHBOvlZtwDeHvjxeuYIRKhAAI0=;
- b=f69LBQDaKnwMQ67IS4DTQfxwBDhd7ZisvMPPvIrrwNnvTYS8Bud9WC7C1/69CN4HTMt4x3VK+BCMy67s/eUFEtCNiocnWTgXB9W7hSw2+YI9be8zqSza5l1oap84O9YlU4qtSJOsizuL1CgUx5iMU+VRLs9oB5M6BS/qYGTeB+DJUQhx2LP5Uyj9lHo4iNkcFS9CECeWqAf4mTTzracHv7u3hsluBy5dvBtkm2fuAWmzvZIPmaXpUxYbeCF/+6K9L2bjakc+P/BYjejalDs1Ls3XXsegxrWMH9ZC2zECtynPL+PmHAJ0AH4eNsDZuPjLyDp84cMcWmXwu6PqF/Z2fg==
+ bh=9w3zghNzzcEjeyHx3LzZVKCH2tHOCh2MdEQNVUyPASs=;
+ b=w5HW7sHnjw+6HQ4dgDYY4DY3PtlTjxcoBfejqIqwVB/UAGn2/0RrKAzpwmYx1wvmPs7kq8i3Rn/p6f7hideh/3aSgdyeFie3Qeg2Fb6x3CeCliJSt/9eeKVccGYi4a4YaQuLuxviJQ51ZBSzTcNtrGj/BbFB87Tqa1jAIM2wjMQW8hVj5U1tPXvawwdSTUUnRDbdoMsKkOmmZ9wfoJJIwKbgn78i7FheIhNkqJv8x+6Rjm+ZD1sqK49k9rkopD4FgrfMSrHpBVhx3wSpA/NS+dY1k/7+RHSnC25pvd1fze2Pcv401EYP6f6BqFZCTXD3j57rKlLyIUBmHtkZBDBlEw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
  header.d=amd.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=J/VS6d9PczvLvdtDIyHBOvlZtwDeHvjxeuYIRKhAAI0=;
- b=4ObXQQfmn+7lGDZlgpDXMNITNLvTYkzeRCUlAkoTMdn8Akgsgz1O4fghLKW42T0/vk076DemGUgwfka3qV1wB1aWQRjuXGXK6JOl5U/VS4qXHEXt3WwIOrSTIbqIxLjuIIbA2ZhxWIAKQfz9Pi21AGRonaM3uyecIVIZSD7nzR4=
+ bh=9w3zghNzzcEjeyHx3LzZVKCH2tHOCh2MdEQNVUyPASs=;
+ b=b+YOEWXbJEpBc09dZXtOGhSXi1IkL6LpS/B77k0vdLdp1VG/nLRA6cWD0p+NLfCevDxkcSHflOGQPAWCOrJL/uEhutAJPTI+oZL4Rh+YYAWwKTYAXpDvTPyNP6xe+nDc4ai2didEyrhkmwcmn4vATkx59GglKNXmGBzr6yfhYK8=
 Received: from MN0PR12MB5978.namprd12.prod.outlook.com (2603:10b6:208:37d::10)
  by PH7PR12MB6418.namprd12.prod.outlook.com (2603:10b6:510:1fe::18)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Fri, 11 Dec
- 2026 16:02:55 +0000
+ 2026 16:02:57 +0000
 Received: from MN0PR12MB5978.namprd12.prod.outlook.com
  ([fe80::df7d:bdcf:b449:407b]) by MN0PR12MB5978.namprd12.prod.outlook.com
  ([fe80::df7d:bdcf:b449:407b%7]) with mapi id 15.21.0688.011; Fri, 11 Dec 2026
- 16:02:55 +0000
+ 16:02:57 +0000
 From: "Dong, Ruijing" <Ruijing.Dong@amd.com>
 To: "sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>
 CC: "amd-gfx@lists.freedesktop.org" <amd-gfx@lists.freedesktop.org>
-Subject: RE: [PATCH v3 1/9] drm/amd/pm: add NVE slice power control
-Thread-Topic: [PATCH v3 1/9] drm/amd/pm: add NVE slice power control
-Thread-Index: AQHdiNvKCi0vvalwV0WBwHwNYHv4HLdWrHYAgAFTHO8=
-Date: Fri, 11 Dec 2026 16:02:55 +0000
-Message-ID: <MN0PR12MB5978A76572949CCE92F5B17D95532@MN0PR12MB5978.namprd12.prod.outlook.com>
+Subject: RE: [PATCH v3 7/9] drm/amdgpu: wire NVE into IP discovery
+Thread-Topic: [PATCH v3 7/9] drm/amdgpu: wire NVE into IP discovery
+Thread-Index: AQHdiNvLAkW0Y7nSMkGds2HSBf9bKbdWq6+AgAFT4RQ=
+Date: Fri, 11 Dec 2026 16:02:57 +0000
+Message-ID: <MN0PR12MB59787F01AFF66A31C889D62995532@MN0PR12MB5978.namprd12.prod.outlook.com>
 References: <20261210192156.2354487-1-ruijing.dong@amd.com>
- <20261210192156.2354487-2-ruijing.dong@amd.com>
- <sashiko-outbox-261953@kernel.org>
-In-Reply-To: <sashiko-outbox-261953@kernel.org>
+ <20261210192156.2354487-8-ruijing.dong@amd.com>
+ <sashiko-outbox-261948@kernel.org>
+In-Reply-To: <sashiko-outbox-261948@kernel.org>
 Accept-Language: en-US
 Content-Language: en-US
 X-MS-Has-Attach: 
@@ -57,59 +57,59 @@ authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=amd.com;
 x-ms-publictraffictype: Email
 x-ms-traffictypediagnostic: MN0PR12MB5978:EE_|PH7PR12MB6418:EE_
-x-ms-office365-filtering-correlation-id: 12889e3e-c7b4-4880-7b22-08df57a037e3
+x-ms-office365-filtering-correlation-id: b0f1a25e-2091-4e73-31c8-08df57a03944
 x-ms-exchange-senderadcheck: 1
 x-ms-exchange-antispam-relay: 0
 x-microsoft-antispam: BCL:0;
- ARA:13230040|23010399003|1800799024|366016|376014|18002099003|38070700021|22082099003|261022075727099003|56012099006|10067099003|261026121527099003|261026140227099003|261022105027099003|261022113327099003|261028144727099003|261009223027099003|11063799006|4143699003|13003099007|8096899003;
-x-microsoft-antispam-message-info: ReAobQ7D2XNPbbOwzovk9AcFCj3RBIU4wnbLK3bwVkAs2DkpXi0kewzt/g5J+7rpqNVhEi3gTGia5avFK/nYRCIYSLUFxvzIJ+xm6rnuTzu3HefhBnsuiZFkI1TjgyJbBI9WoizfStOQe6rVLemIzFnAhBQ21qq8nCHJqh9LGMl+h+w9rCgR/IacflyEOH6sD+TTKimiNCMZCR7ltSshUUtK926WSQNpXmhiIBnhiY9tkKkFpBQ/30Aj8RHMaugUWBg/YoHQ5ODQ4nYEIUL0GhnH063KQWb9IThBTKo6l++mw3df8odpQK4LhswzmkMMvQ4fNyApsqODo5f3Xhztte1WWYDEnlW2g4Wn1EOAun/ZcN7gRvXs58YU4ODFfjq0Xpo+/yN3Edba/W0bTvPIvzDrCPITTRIcv0uZrErkmftOysE6F2UPDNzJ3QwoY4yXF8eO2gxL9pjshBxVUosdF48CAAXQo7b6AHZlGAwiYqgrJRH2xIToMtoeF24PMKxG6KHqUGvnzszPta2d8uvuMBoUOsHY7a5X+yu7EZLALQ1CtZxxRzCkTmEBfgyKuhqGvnV6u1Ii1OEUiIN350HbBYslJd6lVqxvLmr/rIvJHvNZP81B8t70mJLbUu2ZNm+3tiBf+pkQxyIGBBufAT212C6n3DP4pTrEYAo6HkUPfh0=
+ ARA:13230040|23010399003|1800799024|366016|376014|18002099003|38070700021|22082099003|260925021311599003|261022075727099003|56012099006|260925022911599003|260925021911599003|10067099003|261026121527099003|261021123027099003|261026140227099003|261022105027099003|261021121427099003|261102123227099003|261028144727099003|261009223027099003|5023799004|11063799006|4143699003|6133799003|13003099007|8096899003|3023799007;
+x-microsoft-antispam-message-info: zGvcMzi4FhNHLK+oz00phO9SYrQYgSwtkPmKpD94gLWPEkoDbMK7Yk5Ve3khmVj6nGmeQuE/OF7E3Gd82FqTS8hedMSBBaOhDvyDg7O+Xv3MEgSQQkveJhB10xjgmlEeufJ1HQJDcOUeDBCitDcALkFzQyrJ2fjiNJmaJ8HvXqOsZ4z2z8opx5VOS0xmVaAbWH8YwcIOrnfdNY5asATguWYKpY/4iUJBWoBFH0kqvfXoVKxCIoJ5D4EfAJlOt5sHCrWHyj0HUIU0Lzt80tobXUAonl4C3crumOB83MxjmbSpfcQKWZk6tzt7sdi/w/0cL0CaadTZorowh7qCNpdFesSv9b/oq2RfBk7sq0IxomnZGmIjIc39o94Z2Zg1tVoDm+ssEhI+VLpNagk+aX4UNkxwl7gjTT9Map3gBXcmZ2JqJVcHU91v4ARXBj0SyZeI9qoMg8/z48bZnIP3XdbjIw3qGvKerQOpjGyAxAxJtuKiyO2+GZ8+twKRx35M7x1OZqsgwTzOx0W0lRlGoYJercxBqink9Yf4DAsGG6NB20AW/AydQAj3fc9Rbw2Nm9vQZBhjUbqgXWV8HEV90Uhun0GHKGsoEH0O0Fj4zXc/cfm3+/HR/DcnZScdMzwls51DN9PTslZYGwq4d/8DalhzFrpEGpamVQTaf+nrfsSI/KI=
 x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:MN0PR12MB5978.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(18002099003)(38070700021)(22082099003)(261022075727099003)(56012099006)(10067099003)(261026121527099003)(261026140227099003)(261022105027099003)(261022113327099003)(261028144727099003)(261009223027099003)(11063799006)(4143699003)(13003099007)(8096899003);
+ SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(18002099003)(38070700021)(22082099003)(260925021311599003)(261022075727099003)(56012099006)(260925022911599003)(260925021911599003)(10067099003)(261026121527099003)(261021123027099003)(261026140227099003)(261022105027099003)(261021121427099003)(261102123227099003)(261028144727099003)(261009223027099003)(5023799004)(11063799006)(4143699003)(6133799003)(13003099007)(8096899003)(3023799007);
  DIR:OUT; SFP:1101; 
 x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?2NzWIuE3R0VLyFJPOCbgXmVLPu7skSs/UponuCyRpY6CguBoxutCt8gvrAe9?=
- =?us-ascii?Q?4fDuOT8HTjaMTahuVvXyqqtDcraxbf0I02GDGz8TMHfQobaUt/hql62DaVqf?=
- =?us-ascii?Q?36pphVvkL1sbVSaIJ8lluAMAdeE2fUBJ9dy4o0AYX2dSQPscmPkyl1W0OuYv?=
- =?us-ascii?Q?8W1JrrmTGaJHdM1dtSPfgflVc+paxuBixAgeaa9l3TkIKf8Pj3Zk7gqyDFtI?=
- =?us-ascii?Q?caDL2wW1x9dFFeB1nMhvuhf2kF5GSyo0KqcHhr79i8HgC74xVgdScNccsbFJ?=
- =?us-ascii?Q?ShokTATpu1Gdn4KfcehigTCf5B9+6jqdHoRsAbkKqSTCqt/rTWifcDnoO4K3?=
- =?us-ascii?Q?o/yZ8/lcC148PL5RxLPGDJJ86fKTttI9PPdiU6y+GjgRWEVsc28kjW4LpZjk?=
- =?us-ascii?Q?siWJxJa4sWnIT070zzs+T/k+CituSqx+YmNXmXetYPEz23ZLv06IQi2xpvRj?=
- =?us-ascii?Q?F24JsIfBgdHqIBB56YGmj58E8jxdfVDhQfmoUngOnEsbxQtvruksIa6hNiR1?=
- =?us-ascii?Q?DADyPs+1XZUcJ9wxAn3k/SeeKLmeRszAaKwNBvT7Qq1N9Q/AjC8dUjAZMlY7?=
- =?us-ascii?Q?43jowUROrpsYlgliFfbUdM6+Z+3GnLDp2hTpcsE2qVJg02biv1nyzQk0nq2J?=
- =?us-ascii?Q?9idY+jjAE3Z7Lnq5HNyNBaYWssPUXnnp3JnbN1WlmuMhCFc59ZZULeaquNDT?=
- =?us-ascii?Q?/YkHixdsQ55LGQHo4RyuVE092wD4shsNQqJ7x+17ID+Vt2ohelA+wkYwGdKt?=
- =?us-ascii?Q?WA51g+0h6EyeY5KWC7t69DngUOaAJ/5uaMcvwY97U7PCD/Fpj2HTvf+ufTqV?=
- =?us-ascii?Q?R1cy49WfunDFMzEDxOLHFOI21YCYoYuCMyAZN9erh8W5FjLT7B7CGBdtSh+l?=
- =?us-ascii?Q?3bdNKT/8z1E9OEWkJ3khNhcr/+OsedimTnE9TWlWGqH3SAS3qxBmoqgJnwCR?=
- =?us-ascii?Q?07sKZorTQcCenu2f6QZsH3FfgxnsFnTy25JhA/bJn6e1yDmdJytLZMzm2bH6?=
- =?us-ascii?Q?WgUdAY8mRXd1JFSK0ua8Rc5NIfPCx4gENAby30O1U4NfK370Ed1UM/zkK5h1?=
- =?us-ascii?Q?VC+IclITJlIGUUI+M6mNcxPSC5Q5p8JZAYRWQLPsLLs88/T5VQFaH1sp0Fvt?=
- =?us-ascii?Q?6dNvTZxFSgGTVuMC0cmgyWSmrrJlgFW0FOX4OQUcPqAZm3LrojkMp95od7ni?=
- =?us-ascii?Q?GI2+TAJoJSOdTE1xSnWd7SPbdXJPNEj5ZdSoMtuvO/rP96+mf6wMmJDPdRjn?=
- =?us-ascii?Q?59jJazoEYpXQqZAWrJ8fwO9W+/dQ8+uq5CP5gaXUwV5bcpC69tZ0xah+7sR5?=
- =?us-ascii?Q?74ppHJXcBpEyrHQSqpnhI2RiAGA/XgSP5gH2CDPnYqYEBnq4yLc+FDtbfZDE?=
- =?us-ascii?Q?uejaTQLjSD/mZ2Uj6hFaTqbosXrFHCsBjR5m2q7u9ocm31on5CEdp3H5I863?=
- =?us-ascii?Q?7cQoLGpd5wRDieFsowx6VOYQnC9YWcJr/YMEg1rqcTpT6tC6NJtCQHs6vjTj?=
- =?us-ascii?Q?SA7ZrbghEZl9zF4FHTSQzK9ELweIbtukxetmRQqDkRLmE/1HuH7WKRAtHI/M?=
- =?us-ascii?Q?JC/Piywsvf5Sa/BJ4XdUdrif9+CDx1VLkchPFjmc00JCB+bMIs90TDU0GJDL?=
- =?us-ascii?Q?uNHFsnaJ6kI8uyv1udltholHn1/o9/TK7UAoHrPW4lWsxlEb/3Bg22h9mA1m?=
- =?us-ascii?Q?yBh9V+TSv0zFz1c8OFV+62ISAV84JXu0w+hrPIGgUu5QQRd+?=
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?WWoNL16/gVi2O2/MHMm5bquPj0qINKPUdsoO/P1i0EmmFSkpAoHK//0biZPY?=
+ =?us-ascii?Q?IWIRQ3f/s6pwrkpcFxGSEFhtniXMLXSQRROqFO4dyxaBv1rFkZdHAlBbTCxt?=
+ =?us-ascii?Q?9AUTgAc8eh1pAcw/Dp5cKw4sfXmeZKygkJUFzN3XpDeSf7TEZR7gWX9rb1PA?=
+ =?us-ascii?Q?kSUWR5U6caaYW7zmvyXM1nGXH0YsL8Lia/4cm3vUsQsri+1v4PJhmNmQmlxT?=
+ =?us-ascii?Q?NxMCJIgk/kXpPPxSRv+C76s7Ii8W6rF2goRlDyNIpETi9m6fyfIN14I8LnFL?=
+ =?us-ascii?Q?IbcvXW01OBzYZIucypgvTDbL7fPTAfAMMO/4wCU4ouFZiuVQqGbHS4N/kK+6?=
+ =?us-ascii?Q?P5cOyGblXgYMFdru7P0jW6l10qpVLkRFHuYA7VHqm+XlLwb8fg2komD+ySxE?=
+ =?us-ascii?Q?yhiGKAdimK3f1FRAaaHzg8TPSeTpGSUEDhe8Z7dZb0+8iHdLwEIDm5JOf2H8?=
+ =?us-ascii?Q?PZ5ce0i2rCc4KQVCDZdlEJJJvGwcGMG26/kOEzSOSSpaWft2pqTwF7Zq7kmw?=
+ =?us-ascii?Q?r7QMSXAyk10cif9DXZOcTQzsL3xowlpD6QQ3vvXUPWEVUZY7xoCDRkqAWkc4?=
+ =?us-ascii?Q?9vTjnMJm4+GELCXJW5VWOS3215l5QZbIch+69Zm2bMot2qTcx+phH99yazOo?=
+ =?us-ascii?Q?kZis/BZGEQkIyVNLr8jkh6MN2QngTWN4Cg0g5RD+4utGVGftHD7R3vM+a2hV?=
+ =?us-ascii?Q?KIGvrgKY0qzI4aPPZou6ikhZE5mRXRv4jHHaWr0g5GeNvEo9bsraod5+l3w1?=
+ =?us-ascii?Q?QQzyT1lQvo1gN1Nl3PJtkrNlmbgnM9p2eMZSGRI3ypm9BMcxuVSd4F9hKmIQ?=
+ =?us-ascii?Q?uk9BXrUCwhjJSp7ep3YNGk8ANUJ5phgzbVnEeyo+Y2L6iWI8oweoJw3s420p?=
+ =?us-ascii?Q?x6rmXm2QNR3XSVWS1Rqk7UeL6Njph5IGJ9P9QnXPe5gryErkeCHVktc2pwk+?=
+ =?us-ascii?Q?y69CBZNlN3t2onL3zef5TZ5x/FIL9TOjJkRD4i+S/FTcZXbtgXWC0pM+yrD9?=
+ =?us-ascii?Q?afiGHoK7YlQVk81z6xcb/hiVlK+bMtZ2fjlXIwdPwS7eVZP9Ws1Nz5xX6kdr?=
+ =?us-ascii?Q?zwz7o2SQldKnoWk5IWcQJT46vNY5ql8c4M5v2F9tlI2IR3Ovisf0HcXDwciE?=
+ =?us-ascii?Q?B6dOiQyGJsCOrJ5rg9kibgWKgbauuVpj3mVtcqZSp0NcJny5FIk6y6Ewioib?=
+ =?us-ascii?Q?urUK48+Gf3IhhrGINEd9xSorKgU07bn+UzwNp2oJv8h4wuv77HvySKSzvjaX?=
+ =?us-ascii?Q?iSILgIMjeZaWgO/FHwVgTAbdjrr+dY30iJx7Qo1/SnCty0hwLHWJKLyXwf/F?=
+ =?us-ascii?Q?XQy/3EQGY7VN5uo1y/EqQSfFnN3cwzU6YPuZFpH8p85yXiX3OhLfmm1+jiRk?=
+ =?us-ascii?Q?V9FrnLJBaVxKghOwMcGQtNsn0nfyJPJ/tu/iWp8c09UduSH4+THgX+dV97Ih?=
+ =?us-ascii?Q?rKRIX/KxBr0ekjjDE3A/rtlN/DjMLD9nTMsg0sJ66AI+vMCtiXCqMvcgQ3wJ?=
+ =?us-ascii?Q?XocMtjnwvLxJJiv4D2lcX4z1/ac7Rb5K1Sn+4SfJVrI3ECUcWUULvwKMmqGb?=
+ =?us-ascii?Q?w77V6YSwHmGbqi8dbYCQupYIYlz3s7rapvp/mc36EJz+AVTa7RmjM7Rzj6up?=
+ =?us-ascii?Q?kdt/Zxg8quk5hD+UVFJypJvE/Si7l8EM1ROSAw/0wAquRRsEqpPSc+gj80Vf?=
+ =?us-ascii?Q?yNRRqfmDFRuX8O6q/aHeblaZJndNe5ZdP4/G/1pKmu3Faw9J?=
 Content-Type: multipart/alternative;
- boundary="_000_MN0PR12MB5978A76572949CCE92F5B17D95532MN0PR12MB5978namp_"
+ boundary="_000_MN0PR12MB59787F01AFF66A31C889D62995532MN0PR12MB5978namp_"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-OriginatorOrg: amd.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
 X-MS-Exchange-CrossTenant-AuthSource: MN0PR12MB5978.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 12889e3e-c7b4-4880-7b22-08df57a037e3
-X-MS-Exchange-CrossTenant-originalarrivaltime: 11 Dec 2026 16:02:55.3379 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: b0f1a25e-2091-4e73-31c8-08df57a03944
+X-MS-Exchange-CrossTenant-originalarrivaltime: 11 Dec 2026 16:02:57.6818 (UTC)
 X-MS-Exchange-CrossTenant-fromentityheader: Hosted
 X-MS-Exchange-CrossTenant-id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: YG93Io75aE81PSGLmlJM71lKpjV8KWFGDDcHQZpJcUGX4+WU6koKFjlMGpBZAZkt
+X-MS-Exchange-CrossTenant-userprincipalname: wQ9E6FUAqGVru+F4ZbHuAAzh9ou4S0sAJMORBwKPCtPZ+fZFCO+82S7dFwCz/Xdw
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB6418
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -128,301 +128,245 @@ X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---_000_MN0PR12MB5978A76572949CCE92F5B17D95532MN0PR12MB5978namp_
+--_000_MN0PR12MB59787F01AFF66A31C889D62995532MN0PR12MB5978namp_
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: quoted-printable
 
 Thanks for the review. Replies below.
 
-> - [Medium] drm/amd/pm: race on smu->nve_slices between smu_resume() and p=
-p_dpm_nveclk
+> - [High] drm/amdgpu: missing HDP flush for VRAM-backed NVE context BO
 
-Pre-existing for all pp_dpm_* files: smu_resume() re-reads the whole DPM
-clock table without pm.mutex, and sysfs only checks amdgpu_in_reset().
-The NVE table is filled from that table at the same point.
+Same as on patch 6, as a correction to my earlier answer: will be fixed
+in v4 with an HDP flush after the CPU writes to the context BO and before
+the CMDQ_WPTR and doorbell writes.
 
-> - [Low] drm/amd/pm: smu_nve_set_soft_freq() desyncs limits on partial fai=
-lure
+> - [Medium] drm/amdgpu: leak BOs, rings, and firmware on nve_v0_5_sw_init(=
+) error
 
-Only after a PMFW message fails mid-way, and the write then fails. PMFW
-resets the slice clocks at the next turn-on, and the idle gate turns the
-slice off soon after the last job. The other clocks have no undo either.
-Leaving it as is.
+Same as on patch 6: will be fixed in v4; nve_v0_5_sw_init() will undo
+what it set up when it fails.
 
-> - [Low] drm/amd/pm: smu_reset_nve_clk_limits() ignores NVE clock reset er=
-rors
+> - [Medium] drm/amdgpu: leak adev->nve.fw if probe fails before nve_v0_5_s=
+w_init()
 
-Intended. The level change is already done here, so we do not fail it for
-this step.
+Same as on patch 4: will be fixed in v4; a new early_fini will release
+the firmware when sw_init did not run.
 
-> - [Low] drm/amd/pm: smu_nve_force_clk_levels() skips DPM_NVE check when s=
-lice is off
+> - [Medium] drm/amdgpu: NVE reset paths race with direct IB tests and sche=
+d wqueue
 
-The check could be done at write time, but this needs root, manual mode
-and a PMFW with DPM_NVE disabled, and the turn-on warning reports it.
-Leaving it as is.
+Same as on patch 6: the overlap with the debugfs and delayed-init IB tests
+exists for every per-queue reset, because amdgpu_job_timedout() does not
+take reset_domain->sem; amdgpu_vcn_ring_reset() is the VCN equivalent.
 
-> - [Low] drm/amd/pm: smu_hw_fini() rolls back partial NVE slice turn-off
+> - [Medium] drm/amdgpu: stale NVE pg.slices mask across non-S0ix resume
 
-This needs PMFW to fail the base slice turn-off at teardown. The base
-slice is then still on with or without the undo; the undo only turns
-ENC/DEC back on. Leaving it as is.
+Same as on patch 6: will be fixed in v4.
+
+> - [Medium] drm/amdgpu: nve_v0_5_ring_doorbell() may sleep under spinlock =
+in SR-IOV
+
+Same as on patch 6: SR-IOV VF is not part of this series.
 
 Thanks,
 Ruijing
 ________________________________
 From: sashiko-bot@kernel.org <sashiko-bot@kernel.org>
-Sent: Thursday, 10 December 2026 19:46:04
+Sent: Thursday, 10 December 2026 19:43:17
 To: Dong, Ruijing <Ruijing.Dong@amd.com>; amd-gfx@lists.freedesktop.org <am=
 d-gfx@lists.freedesktop.org>
-Subject: Re: [PATCH v3 1/9] drm/amd/pm: add NVE slice power control
+Subject: Re: [PATCH v3 7/9] drm/amdgpu: wire NVE into IP discovery
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [Medium] drm/amd/pm: race on smu->nve_slices between smu_resume() and
-  pp_dpm_nveclk
-- [Low] drm/amd/pm: smu_nve_set_soft_freq() desyncs limits on partial
-  failure
-- [Low] drm/amd/pm: smu_reset_nve_clk_limits() ignores NVE clock reset
-  errors
-- [Low] drm/amd/pm: smu_nve_force_clk_levels() skips DPM_NVE check when
-  slice is off
-- [Low] drm/amd/pm: smu_hw_fini() rolls back partial NVE slice turn-off
+- [High] drm/amdgpu: missing HDP flush for VRAM-backed NVE context BO
+- [Medium] drm/amdgpu: leak BOs, rings, and firmware on
+  nve_v0_5_sw_init() error
+- [Medium] drm/amdgpu: leak adev->nve.fw if probe fails before
+  nve_v0_5_sw_init()
+- [Medium] drm/amdgpu: NVE reset paths race with direct IB tests and
+  sched wqueue
+- [Medium] drm/amdgpu: stale NVE pg.slices mask across non-S0ix resume
+- [Medium] drm/amdgpu: nve_v0_5_ring_doorbell() may sleep under spinlock
+  in SR-IOV
 --
 
-commit a771c471a8c4c731bff8dd447f32ae650c3191e1
+commit 74848aebe89998407234a7834177671fd4b44cc0
 Author: Ruijing Dong <ruijing.dong@amd.com>
 
-drm/amd/pm: add NVE slice power control
+drm/amdgpu: wire NVE into IP discovery
 
-This patch adds amdgpu_dpm_set_nve_slices() to power NVE slices on and off,
-along with pp_dpm_nveclk1..3 sysfs interfaces and SMU v15.0 helpers to
-manage their soft clock limits.
+This commit maps NVE_HWID in IP discovery, counts NVE instances during
+register base initialization, and registers the NVE v0.5.0 and v0.5.1 IP
+blocks when detected.
 
-[ ... ]
-
-> diff --git a/drivers/gpu/drm/amd/pm/swsmu/amdgpu_smu.c b/drivers/gpu/drm/=
-amd/pm/swsmu/amdgpu_smu.c
-> index e679b95a3bf37..22a38700df419 100644
-> --- a/drivers/gpu/drm/amd/pm/swsmu/amdgpu_smu.c
-> +++ b/drivers/gpu/drm/amd/pm/swsmu/amdgpu_smu.c
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c b/drivers/gpu/=
+drm/amd/amdgpu/amdgpu_discovery.c
+> index 495a4e966d229..8122716351f3d 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c
 
 [ ... ]
 
-> @@ -2660,6 +2676,78 @@ static enum amd_dpm_forced_level smu_get_performan=
-ce_level(void *handle)
->        return smu_dpm_ctx->dpm_level;
+> @@ -3486,6 +3500,30 @@ static int amdgpu_discovery_set_ualink_ip_blocks(s=
+truct amdgpu_device *adev)
+>        return 0;
 >  }
 >
-> +/* PMFW rejects a max below the current min. */
-> +static int smu_nve_set_soft_freq(struct smu_context *smu, int slice,
-> +                              uint32_t min_mhz, uint32_t max_mhz)
+> +static int amdgpu_discovery_set_nve_ip_blocks(struct amdgpu_device *adev=
+)
 > +{
-> +     const struct pptable_funcs *funcs =3D smu->ppt_funcs;
-> +     uint32_t lowest =3D smu->nve_slices.table[slice].dpm_levels[0].valu=
-e;
-> +     int ret;
+> +     u32 ver =3D amdgpu_ip_version(adev, NVE_HWIP, 0);
 > +
-> +     ret =3D funcs->set_nve_soft_min(smu, slice, lowest);
-> +     if (ret)
-> +             return ret;
-> +
-> +     ret =3D funcs->set_nve_soft_max(smu, slice, max_mhz);
-> +     if (ret || min_mhz =3D=3D lowest)
-> +             return ret;
-> +
-> +     return funcs->set_nve_soft_min(smu, slice, min_mhz);
-> +}
+> +     switch (ver) {
+> +     case IP_VERSION(0, 5, 0):
+> +             amdgpu_device_ip_block_add(adev, &nve_v0_5_0_ip_block);
+> +             break;
+> +     case IP_VERSION(0, 5, 1):
+> +             amdgpu_device_ip_block_add(adev, &nve_v0_5_1_ip_block);
+> +             break;
 
-[Severity: Low]
-Can a failure in set_nve_soft_max() or the second set_nve_soft_min() leave
-PMFW and nve->soft_min_mhz/soft_max_mhz out of sync?
+[Severity: High]
+Does wiring in NVE v0.5 miss an HDP flush after CPU writes to the
+VRAM-backed context.vcpu_bo?
 
-When an active slice is first limited, if set_nve_soft_max() succeeds and t=
-he
-second set_nve_soft_min() fails, smu_nve_force_clk_levels() returns early
-without updating nve->soft_max_mhz[slice].  Hardware stays clamped to max_m=
-hz
-while soft_max_mhz[slice] remains 0, so smu_reset_nve_clk_limits() will ski=
-p
-unclamping that slice when leaving manual DPM mode until the slice
-power-cycles.
+amdgpu_nve_sw_init() allocates context.vcpu_bo with
+AMDGPU_GEM_DOMAIN_VRAM | AMDGPU_GEM_DOMAIN_GTT, placing the scheduler
+command ring, completion fence, and per-queue ring_ctx in VRAM behind
+HDP on discrete GPUs and passthrough APUs.  nve_submit_cmd() writes
+scheduler commands into context.vcpu_bo and immediately writes
+mmNVE_SCHED_CMDQ_WPTR, and nve_v0_5_ring_set_wptr() writes ring_ctx->wptr
+and immediately rings mmNVE_SCHED_DOORBELL_SET without mb() and
+amdgpu_device_flush_hdp(adev, NULL).
 
-> +
-> +static int smu_nve_force_clk_levels(struct smu_context *smu,
-> +                                 enum smu_clk_type clk_type, uint32_t ma=
-sk)
-> +{
-
-[ ... ]
-
-> +     if (nve->on & BIT(slice)) {
-> +             ret =3D smu_nve_set_soft_freq(smu, slice, min_mhz, max_mhz)=
-;
-> +             if (ret)
-> +                     return ret;
-> +     }
-> +
-> +     nve->soft_min_mhz[slice] =3D min_mhz;
-> +     nve->soft_max_mhz[slice] =3D max_mhz;
-> +
-> +     return 0;
-> +}
-
-[Severity: Low]
-Should this check SMU_FEATURE_DPM_NVE_BIT even when the slice is powered of=
-f?
-
-smu_v15_0_set_nve_soft_min() and smu_v15_0_set_nve_soft_max() only check
-SMU_FEATURE_DPM_NVE_BIT when smu_nve_set_soft_freq() is called.  If DPM_NVE
-is disabled in PMFW, writing pp_dpm_nveclk1..3 while a slice is off succeed=
-s
-and caches soft_min_mhz/soft_max_mhz, then every later smu_set_nve_slices()
-turn-on fails to apply them and logs a warning.
-
-> +
-> +static void smu_reset_nve_clk_limits(struct smu_context *smu)
-> +{
-> +     struct smu_nve_slices *nve =3D &smu->nve_slices;
-> +     int i;
-> +
-> +     for (i =3D 0; i < SMU_NVE_NUM_SLICES; i++) {
-> +             if (!nve->soft_max_mhz[i])
-> +                     continue;
-> +             if (nve->table[i].count)
-> +                     smu_nve_force_clk_levels(smu, SMU_NVECLK1 + nve->sl=
-ot[i],
-> +                                              GENMASK(nve->table[i].coun=
-t - 1, 0));
-> +             nve->soft_min_mhz[i] =3D 0;
-> +             nve->soft_max_mhz[i] =3D 0;
-> +     }
-> +}
-
-[Severity: Low]
-Is it safe to ignore the return value of smu_nve_force_clk_levels() and
-clear soft_min_mhz/soft_max_mhz here?
-
-If widening an active slice fails in PMFW (for example with SMU_RESP_CMD_FA=
-IL,
-which smu_cmn does not log), smu_force_performance_level() still returns 0.
-The slice stays clamped at the old manual limit until it power-cycles, and
-clearing soft_max_mhz[i] prevents later mode changes from retrying.
-
-[ ... ]
-
-> @@ -4356,3 +4464,57 @@ int smu_reset_vcn(struct smu_context *smu, uint32_=
-t inst_mask)
-
-[ ... ]
-
-> +     ret =3D smu->ppt_funcs->dpm_set_nve_slices(smu, send, on, mhz);
-> +     if (ret) {
-> +             dev_err(smu->adev->dev, "NVE slices %s 0x%x failed\n",
-> +                     on ? "on" : "off", send);
-> +             /* Undo a partial split turn-off. */
-> +             if (!on && (send & ~nve->on))
-> +                     smu_set_nve_slices(smu, send & ~nve->on, true);
-> +             return ret;
-> +     }
-
-[Severity: Low]
-Should this rollback be skipped when called from smu_hw_fini()?
-
-During teardown, smu_hw_fini() calls smu_set_nve_slices() to turn off any
-lingering slices right before disabling DPM and tearing down the SMU.  If a
-split turn-off powers down ENC/DEC and then fails on BASE, this rollback
-turns ENC/DEC back on and reapplies soft clock limits instead of leaving on=
-ly
-BASE powered.
-
-[ ... ]
-
-> diff --git a/drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0.c b/drivers/gpu=
-/drm/amd/pm/swsmu/smu15/smu_v15_0.c
-> index e7a74b7326397..8349145f1786c 100644
-> --- a/drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0.c
-> +++ b/drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0.c
-> @@ -1508,3 +1508,89 @@ int smu_v15_0_disable_thermal_alert(struct smu_con=
-text *smu)
->
->        return amdgpu_irq_put(smu->adev, &smu->irq_source, 0);
->  }
-> +
-> +/* @clk and @lvl are in PMFW clock order. */
-> +void smu_v15_0_init_nve_slices(struct smu_context *smu,
-> +                            const uint32_t * const clk[SMU_NVE_NUM_SLICE=
-S],
-> +                            const uint8_t lvl[SMU_NVE_NUM_SLICES],
-> +                            uint8_t max_lvl,
-> +                            const uint8_t slot[SMU_NVE_NUM_SLICES])
-> +{
-> +     struct smu_nve_slices *nve =3D &smu->nve_slices;
-> +     int i, j;
-> +
-> +     for (i =3D 0; i < SMU_NVE_NUM_SLICES; i++) {
-> +             struct smu_dpm_table *table =3D &nve->table[i];
-> +             uint8_t s =3D slot[i];
-> +
-> +             nve->slot[i] =3D s;
-> +             nve->start_mhz[i] =3D 0;
-> +             memset(table, 0, sizeof(*table));
-> +             if (!lvl[s] || lvl[s] > max_lvl || lvl[s] > SMU_MAX_DPM_LEV=
-ELS)
-> +                     continue;
-> +
-> +             nve->start_mhz[i] =3D clk[s][lvl[s] - 1];
-> +             table->clk_type =3D SMU_NVECLK1 + s;
-> +             table->count =3D lvl[s];
-> +             for (j =3D 0; j < lvl[s]; j++) {
-> +                     table->dpm_levels[j].value =3D clk[s][j];
-> +                     table->dpm_levels[j].enabled =3D true;
-> +             }
-> +     }
-> +}
+nve_init_cmd_queue() and nve_v0_5_reset_queue() have the same gap.
+Without an HDP flush (or allocating context.vcpu_bo in GTT), NVE firmware
+can read stale command descriptors or ring_ctx->wptr values, causing
+init/reset failures or timed-out media jobs.
 
 [Severity: Medium]
-Can smu_resume() during GPU reset race with pp_dpm_nveclk1..3 sysfs accesse=
-s
-on smu->nve_slices?
+Can nve_v0_5_sw_init() leak pinned kernel BOs, initialized rings, and
+adev->nve.fw on an error path?
 
-struct smu_nve_slices is documented as protected by adev->pm.mutex, which t=
-he
-sysfs handlers acquire, but amdgpu_pm_dev_state_check() only checks
-amdgpu_in_reset() locklessly without taking adev->reset_domain->sem.  Durin=
-g
-GPU reset, smu_suspend() and smu_resume() hold reset_domain->sem without
-adev->pm.mutex:
+For each instance, nve_v0_5_sw_init() calls amdgpu_nve_sw_init() (which
+allocates context.vcpu_bo, post_load_mem.vcpu_bo, and optional fw_log
+bounce buffers) and then loops over active queues calling
+amdgpu_ring_init().  If amdgpu_ring_init() fails, or amdgpu_nve_sw_init()
+fails on a later instance, nve_v0_5_sw_init() returns immediately without
+unwinding earlier rings, instances, or amdgpu_nve_pg_fini().
 
-CPU0 (pp_dpm_nveclk write)        CPU1 (GPU reset)
-amdgpu_pm_get_access()
-  amdgpu_pm_dev_state_check()
-  /* passes before reset starts */
-amdgpu_dpm_force_clock_level()
-  mutex_lock(&adev->pm.mutex)
-                                  amdgpu_device_lock_reset_domain()
-                                  smu_suspend()
-                                  smu_resume()
-                                    smu->nve_slices.on =3D 0
-                                    ... -> smu_v15_0_init_nve_slices()
-                                      memset(table, 0, sizeof(*table))
-                                      table->count =3D lvl[s]
-  smu_nve_force_clk_levels()
-    min_mhz =3D dpm_levels[...].value  <-- reads 0 MHz before fill
-                                      dpm_levels[j].value =3D clk[s][j]
+Because amdgpu_device_ip_init() only sets status.sw after sw_init()
+returns 0, amdgpu_device_ip_fini() skips nve_v0_5_sw_fini() during
+teardown, leaving pinned kernel BOs alive when GMC tears down TTM.
 
-Because table->count is written before dpm_levels[j].value is populated, a
-concurrent sysfs write can read 0 MHz (sending 0 MHz to PMFW or caching it =
-in
-soft_min_mhz/soft_max_mhz) or issue SetSoftMinNve/SetSoftMaxNve during rese=
-t,
-and a concurrent sysfs read can report 0 MHz levels.
+[Severity: Medium]
+Can nve_v0_5_reset_instance() and nve_v0_5_reset_queue() race with direct
+IB tests and scheduler parking in amdgpu_debugfs_test_ib_show()?
+
+amdgpu_debugfs_test_ib_show() holds adev->reset_domain->sem while parking
+schedulers and running amdgpu_ib_ring_tests(), whereas
+amdgpu_job_timedout() -> amdgpu_nve_ring_reset() does not take
+reset_domain->sem.  nve_v0_5_reset_instance() sets vinst->gated without
+smp_mb(), without draining vinst->submit_cnt[], and without updating
+vinst->cur_state to AMD_PG_STATE_GATE before powering off NVE and running
+nve_v0_5_cold_init():
+
+CPU0 (amdgpu_job_timedout)          CPU1 (amdgpu_debugfs_test_ib_show)
+                                    down_write_killable(&reset_domain->sem)
+                                    amdgpu_ib_ring_tests()
+                                      amdgpu_nve_ring_begin_use()
+                                        atomic_inc(&vinst->submit_cnt[q])
+                                        /* !gated && queues_up */
+nve_v0_5_reset_instance()
+  WRITE_ONCE(vinst->gated, true)
+  amdgpu_nve_pg_power_switch_off()
+  nve_v0_5_cold_init()              nve_v0_5_ring_set_wptr()
+    /* zeroes context BO */           /* cur_state is still UNGATE */
+                                      nve_v0_5_ring_doorbell() <-- NVE off
+
+This lets an in-flight direct IB corrupt the ring or context BO during
+cold_init() and ring the MMIO doorbell while NVE is powered off.
+
+nve_v0_5_reset_instance() also clears vinst->gated before
+amdgpu_fence_driver_force_completion() and nve_v0_5_validate_queue(),
+allowing concurrent direct IB tests to write the ring during validation
+or have newly emitted fences force-completed.  nve_v0_5_reset_queue()
+similarly resets the queue and reinitializes ring_ctx without holding
+reset_domain->sem or draining submit_cnt[q].  Finally, because
+drm_sched_wqueue_stop() and drm_sched_wqueue_start() are not refcounted,
+either path can unpark NVE schedulers while the other is mid-reset or
+running IB tests.
+
+[Severity: Medium]
+Can adev->nve.pg.slices stay stale across a non-S0ix resume and prevent
+NVE slices from powering back on?
+
+If adev->nve.set_power() fails during GPU reset or S3/S4 suspend,
+amdgpu_nve_pg_power_switch_off() restores the non-zero pg->slices mask,
+and nve_v0_5_suspend() logs a warning and returns 0 so reset or suspend
+can continue.  After ASIC reset or power-down, smu_resume() resets
+smu->nve_slices.on to 0 when !adev->in_s0ix, but nve_v0_5_resume() never
+clears adev->nve.pg.slices.
+
+When nve_v0_5_hw_init() calls amdgpu_nve_pg_power_switch_on(),
+slices & ~pg->slices evaluates to 0 and skips powering on NVE, leaving
+the slices powered off when nve_v0_5_start_boot_sequence() accesses NVE
+registers and invokes nve_psp_post_load().
+
+[Severity: Medium]
+Can nve_v0_5_ring_doorbell() sleep while holding vinst->doorbell_lock on
+an SR-IOV VF?
+
+amdgpu_discovery_set_nve_ip_blocks() registers NVE v0.5 unconditionally
+without excluding SR-IOV VFs.  Under amdgpu_sriov_runtime(adev),
+nve_v0_5_ring_doorbell() calls RREG32_SOC15_OFFSET() and
+WREG32_SOC15_OFFSET() without AMDGPU_REGS_NO_KIQ while holding
+spin_lock_irqsave(&vinst->doorbell_lock, flags):
+
+  nve_v0_5_ring_doorbell() -> amdgpu_device_rreg()/wreg() ->
+  amdgpu_kiq_rreg()/wreg() -> amdgpu_mes_rreg()/wreg() ->
+  mutex_lock(&mes->mutex_hidden)
+
+The legacy non-MES KIQ path also calls might_sleep() and msleep().  This
+triggers sleeping-in-atomic bugs or deadlocks with IRQs disabled on every
+NVE submission in SR-IOV runtime; since callers already run in process
+context, using a mutex for doorbell_lock (or skipping NVE v0.5 on SR-IOV
+VFs if unsupported) avoids the issue.
+
+[ ... ]
+
+> @@ -4162,6 +4200,11 @@ int amdgpu_discovery_set_ip_blocks(struct amdgpu_d=
+evice *adev)
+>        r =3D amdgpu_discovery_set_ualink_ip_blocks(adev);
+>        if (r)
+>                return r;
+> +
+> +     r =3D amdgpu_discovery_set_nve_ip_blocks(adev);
+> +     if (r)
+> +             return r;
+> +
+>        return 0;
+>  }
+
+[Severity: Medium]
+Does registering the NVE IP block leak adev->nve.fw if probe fails before
+nve_v0_5_sw_init() succeeds?
+
+nve_v0_5_early_init() loads adev->nve.fw via amdgpu_ucode_request()
+(non-devm request_firmware()), and the only release call is in
+amdgpu_nve_sw_fini().  Because NVE is registered last in adev->ip_blocks[],
+if any earlier IP block fails early_init() or sw_init(), or any probe step
+before nve_v0_5_sw_init() fails, status.sw remains false.
+
+nve_v0_5_ip_funcs defines no early_fini callback and
+amdgpu_device_ip_fini() skips sw_fini() when status.sw is false, so
+adev->nve.fw is never released.
 
 --
 Sashiko AI review * https://sashiko.dev/#/patchset/20261210192156.2354487-1=
--ruijing.dong@amd.com?part=3D1
+-ruijing.dong@amd.com?part=3D7
 
---_000_MN0PR12MB5978A76572949CCE92F5B17D95532MN0PR12MB5978namp_
+--_000_MN0PR12MB59787F01AFF66A31C889D62995532MN0PR12MB5978namp_
 Content-Type: text/html; charset="us-ascii"
 Content-Transfer-Encoding: quoted-printable
 
@@ -481,44 +425,45 @@ k-word">
 <div class=3D"WordSection1">
 <p class=3D"MsoNormal">Thanks for the review. Replies below.<br>
 <br>
-&gt; - [Medium] drm/amd/pm: race on smu-&gt;nve_slices between smu_resume()=
- and pp_dpm_nveclk<br>
+&gt; - [High] drm/amdgpu: missing HDP flush for VRAM-backed NVE context BO<=
+br>
 <br>
-Pre-existing for all pp_dpm_* files: smu_resume() re-reads the whole DPM<br=
->
-clock table without pm.mutex, and sysfs only checks amdgpu_in_reset().<br>
-The NVE table is filled from that table at the same point.<br>
-<br>
-&gt; - [Low] drm/amd/pm: smu_nve_set_soft_freq() desyncs limits on partial =
-failure<br>
-<br>
-Only after a PMFW message fails mid-way, and the write then fails. PMFW<br>
-resets the slice clocks at the next turn-on, and the idle gate turns the<br=
->
-slice off soon after the last job. The other clocks have no undo either.<br=
->
-Leaving it as is.<br>
-<br>
-&gt; - [Low] drm/amd/pm: smu_reset_nve_clk_limits() ignores NVE clock reset=
- errors<br>
-<br>
-Intended. The level change is already done here, so we do not fail it for<b=
+Same as on patch 6, as a correction to my earlier answer: will be fixed<br>
+in v4 with an HDP flush after the CPU writes to the context BO and before<b=
 r>
-this step.<br>
+the CMDQ_WPTR and doorbell writes.<br>
 <br>
-&gt; - [Low] drm/amd/pm: smu_nve_force_clk_levels() skips DPM_NVE check whe=
-n slice is off<br>
+&gt; - [Medium] drm/amdgpu: leak BOs, rings, and firmware on nve_v0_5_sw_in=
+it() error<br>
 <br>
-The check could be done at write time, but this needs root, manual mode<br>
-and a PMFW with DPM_NVE disabled, and the turn-on warning reports it.<br>
-Leaving it as is.<br>
+Same as on patch 6: will be fixed in v4; nve_v0_5_sw_init() will undo<br>
+what it set up when it fails.<br>
 <br>
-&gt; - [Low] drm/amd/pm: smu_hw_fini() rolls back partial NVE slice turn-of=
-f<br>
+&gt; - [Medium] drm/amdgpu: leak adev-&gt;nve.fw if probe fails before nve_=
+v0_5_sw_init()<br>
 <br>
-This needs PMFW to fail the base slice turn-off at teardown. The base<br>
-slice is then still on with or without the undo; the undo only turns<br>
-ENC/DEC back on. Leaving it as is.<br>
+Same as on patch 4: will be fixed in v4; a new early_fini will release<br>
+the firmware when sw_init did not run.<br>
+<br>
+&gt; - [Medium] drm/amdgpu: NVE reset paths race with direct IB tests and s=
+ched wqueue<br>
+<br>
+Same as on patch 6: the overlap with the debugfs and delayed-init IB tests<=
+br>
+exists for every per-queue reset, because amdgpu_job_timedout() does not<br=
+>
+take reset_domain-&gt;sem; amdgpu_vcn_ring_reset() is the VCN equivalent.<b=
+r>
+<br>
+&gt; - [Medium] drm/amdgpu: stale NVE pg.slices mask across non-S0ix resume=
+<br>
+<br>
+Same as on patch 6: will be fixed in v4.<br>
+<br>
+&gt; - [Medium] drm/amdgpu: nve_v0_5_ring_doorbell() may sleep under spinlo=
+ck in SR-IOV<br>
+<br>
+Same as on patch 6: SR-IOV VF is not part of this series.<br>
 <br>
 Thanks,<br>
 Ruijing<o:p></o:p></p>
@@ -530,361 +475,260 @@ Ruijing<o:p></o:p></p>
 ;Calibri&quot;,sans-serif;color:black">From:</span></b><span style=3D"font-=
 size:11.0pt;font-family:&quot;Calibri&quot;,sans-serif;color:black"> sashik=
 o-bot@kernel.org &lt;sashiko-bot@kernel.org&gt;<br>
-<b>Sent:</b> Thursday, 10 December 2026 19:46:04<br>
+<b>Sent:</b> Thursday, 10 December 2026 19:43:17<br>
 <b>To:</b> Dong, Ruijing &lt;Ruijing.Dong@amd.com&gt;; amd-gfx@lists.freede=
 sktop.org &lt;amd-gfx@lists.freedesktop.org&gt;<br>
-<b>Subject:</b> Re: [PATCH v3 1/9] drm/amd/pm: add NVE slice power control<=
-/span><o:p></o:p></p>
+<b>Subject:</b> Re: [PATCH v3 7/9] drm/amdgpu: wire NVE into IP discovery</=
+span><o:p></o:p></p>
 <p class=3D"MsoNormal">&nbsp;<o:p></o:p></p>
 </div>
 <p class=3D"MsoNormal"><span style=3D"font-size:11.0pt">Thank you for your =
-contribution! Sashiko AI review found 5 potential<br>
+contribution! Sashiko AI review found 6 potential<br>
 issues to consider:<br>
-- [Medium] drm/amd/pm: race on smu-&gt;nve_slices between smu_resume() and<=
-br>
-&nbsp; pp_dpm_nveclk<br>
-- [Low] drm/amd/pm: smu_nve_set_soft_freq() desyncs limits on partial<br>
-&nbsp; failure<br>
-- [Low] drm/amd/pm: smu_reset_nve_clk_limits() ignores NVE clock reset<br>
-&nbsp; errors<br>
-- [Low] drm/amd/pm: smu_nve_force_clk_levels() skips DPM_NVE check when<br>
-&nbsp; slice is off<br>
-- [Low] drm/amd/pm: smu_hw_fini() rolls back partial NVE slice turn-off<br>
+- [High] drm/amdgpu: missing HDP flush for VRAM-backed NVE context BO<br>
+- [Medium] drm/amdgpu: leak BOs, rings, and firmware on<br>
+&nbsp; nve_v0_5_sw_init() error<br>
+- [Medium] drm/amdgpu: leak adev-&gt;nve.fw if probe fails before<br>
+&nbsp; nve_v0_5_sw_init()<br>
+- [Medium] drm/amdgpu: NVE reset paths race with direct IB tests and<br>
+&nbsp; sched wqueue<br>
+- [Medium] drm/amdgpu: stale NVE pg.slices mask across non-S0ix resume<br>
+- [Medium] drm/amdgpu: nve_v0_5_ring_doorbell() may sleep under spinlock<br=
+>
+&nbsp; in SR-IOV<br>
 --<br>
 <br>
-commit a771c471a8c4c731bff8dd447f32ae650c3191e1<br>
+commit 74848aebe89998407234a7834177671fd4b44cc0<br>
 Author: Ruijing Dong &lt;ruijing.dong@amd.com&gt;<br>
 <br>
-drm/amd/pm: add NVE slice power control<br>
+drm/amdgpu: wire NVE into IP discovery<br>
 <br>
-This patch adds amdgpu_dpm_set_nve_slices() to power NVE slices on and off,=
+This commit maps NVE_HWID in IP discovery, counts NVE instances during<br>
+register base initialization, and registers the NVE v0.5.0 and v0.5.1 IP<br=
+>
+blocks when detected.<br>
 <br>
-along with pp_dpm_nveclk1..3 sysfs interfaces and SMU v15.0 helpers to<br>
-manage their soft clock limits.<br>
-<br>
-[ ... ]<br>
-<br>
-&gt; diff --git a/drivers/gpu/drm/amd/pm/swsmu/amdgpu_smu.c b/drivers/gpu/d=
-rm/amd/pm/swsmu/amdgpu_smu.c<br>
-&gt; index e679b95a3bf37..22a38700df419 100644<br>
-&gt; --- a/drivers/gpu/drm/amd/pm/swsmu/amdgpu_smu.c<br>
-&gt; +++ b/drivers/gpu/drm/amd/pm/swsmu/amdgpu_smu.c<br>
+&gt; diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c b/drivers/g=
+pu/drm/amd/amdgpu/amdgpu_discovery.c<br>
+&gt; index 495a4e966d229..8122716351f3d 100644<br>
+&gt; --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c<br>
+&gt; +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c<br>
 <br>
 [ ... ]<br>
 <br>
-&gt; @@ -2660,6 +2676,78 @@ static enum amd_dpm_forced_level smu_get_perfor=
-mance_level(void *handle)<br>
-&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; return smu_dpm_ctx-&gt;dpm_l=
-evel;<br>
+&gt; @@ -3486,6 +3500,30 @@ static int amdgpu_discovery_set_ualink_ip_block=
+s(struct amdgpu_device *adev)<br>
+&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; return 0;<br>
 &gt;&nbsp; }<br>
 &gt;&nbsp; <br>
-&gt; +/* PMFW rejects a max below the current min. */<br>
-&gt; +static int smu_nve_set_soft_freq(struct smu_context *smu, int slice,<=
-br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
-sp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; uint32_t min_mhz, uint32_t max_mhz)<br>
+&gt; +static int amdgpu_discovery_set_nve_ip_blocks(struct amdgpu_device *a=
+dev)<br>
 &gt; +{<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp; const struct pptable_funcs *funcs =3D smu-&g=
-t;ppt_funcs;<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp; uint32_t lowest =3D smu-&gt;nve_slices.table=
-[slice].dpm_levels[0].value;<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp; int ret;<br>
+&gt; +&nbsp;&nbsp;&nbsp;&nbsp; u32 ver =3D amdgpu_ip_version(adev, NVE_HWIP=
+, 0);<br>
 &gt; +<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp; ret =3D funcs-&gt;set_nve_soft_min(smu, slic=
-e, lowest);<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp; if (ret)<br>
+&gt; +&nbsp;&nbsp;&nbsp;&nbsp; switch (ver) {<br>
+&gt; +&nbsp;&nbsp;&nbsp;&nbsp; case IP_VERSION(0, 5, 0):<br>
 &gt; +&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
-sp; return ret;<br>
-&gt; +<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp; ret =3D funcs-&gt;set_nve_soft_max(smu, slic=
-e, max_mhz);<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp; if (ret || min_mhz =3D=3D lowest)<br>
+sp; amdgpu_device_ip_block_add(adev, &amp;nve_v0_5_0_ip_block);<br>
 &gt; +&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
-sp; return ret;<br>
-&gt; +<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp; return funcs-&gt;set_nve_soft_min(smu, slice=
-, min_mhz);<br>
-&gt; +}<br>
-<br>
-[Severity: Low]<br>
-Can a failure in set_nve_soft_max() or the second set_nve_soft_min() leave<=
-br>
-PMFW and nve-&gt;soft_min_mhz/soft_max_mhz out of sync?<br>
-<br>
-When an active slice is first limited, if set_nve_soft_max() succeeds and t=
-he<br>
-second set_nve_soft_min() fails, smu_nve_force_clk_levels() returns early<b=
-r>
-without updating nve-&gt;soft_max_mhz[slice].&nbsp; Hardware stays clamped =
-to max_mhz<br>
-while soft_max_mhz[slice] remains 0, so smu_reset_nve_clk_limits() will ski=
-p<br>
-unclamping that slice when leaving manual DPM mode until the slice<br>
-power-cycles.<br>
-<br>
-&gt; +<br>
-&gt; +static int smu_nve_force_clk_levels(struct smu_context *smu,<br>
+sp; break;<br>
+&gt; +&nbsp;&nbsp;&nbsp;&nbsp; case IP_VERSION(0, 5, 1):<br>
 &gt; +&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
-sp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; enum smu_clk_type clk_type=
-, uint32_t mask)<br>
-&gt; +{<br>
-<br>
-[ ... ]<br>
-<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp; if (nve-&gt;on &amp; BIT(slice)) {<br>
+sp; amdgpu_device_ip_block_add(adev, &amp;nve_v0_5_1_ip_block);<br>
 &gt; +&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
-sp; ret =3D smu_nve_set_soft_freq(smu, slice, min_mhz, max_mhz);<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
-sp; if (ret)<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
-sp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; return ret;<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp; }<br>
-&gt; +<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp; nve-&gt;soft_min_mhz[slice] =3D min_mhz;<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp; nve-&gt;soft_max_mhz[slice] =3D max_mhz;<br>
-&gt; +<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp; return 0;<br>
-&gt; +}<br>
+sp; break;<br>
 <br>
-[Severity: Low]<br>
-Should this check SMU_FEATURE_DPM_NVE_BIT even when the slice is powered of=
-f?<br>
+[Severity: High]<br>
+Does wiring in NVE v0.5 miss an HDP flush after CPU writes to the<br>
+VRAM-backed context.vcpu_bo?<br>
 <br>
-smu_v15_0_set_nve_soft_min() and smu_v15_0_set_nve_soft_max() only check<br=
+amdgpu_nve_sw_init() allocates context.vcpu_bo with<br>
+AMDGPU_GEM_DOMAIN_VRAM | AMDGPU_GEM_DOMAIN_GTT, placing the scheduler<br>
+command ring, completion fence, and per-queue ring_ctx in VRAM behind<br>
+HDP on discrete GPUs and passthrough APUs.&nbsp; nve_submit_cmd() writes<br=
 >
-SMU_FEATURE_DPM_NVE_BIT when smu_nve_set_soft_freq() is called.&nbsp; If DP=
-M_NVE<br>
-is disabled in PMFW, writing pp_dpm_nveclk1..3 while a slice is off succeed=
-s<br>
-and caches soft_min_mhz/soft_max_mhz, then every later smu_set_nve_slices()=
+scheduler commands into context.vcpu_bo and immediately writes<br>
+mmNVE_SCHED_CMDQ_WPTR, and nve_v0_5_ring_set_wptr() writes ring_ctx-&gt;wpt=
+r<br>
+and immediately rings mmNVE_SCHED_DOORBELL_SET without mb() and<br>
+amdgpu_device_flush_hdp(adev, NULL).<br>
 <br>
-turn-on fails to apply them and logs a warning.<br>
-<br>
-&gt; +<br>
-&gt; +static void smu_reset_nve_clk_limits(struct smu_context *smu)<br>
-&gt; +{<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp; struct smu_nve_slices *nve =3D &amp;smu-&gt;=
-nve_slices;<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp; int i;<br>
-&gt; +<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp; for (i =3D 0; i &lt; SMU_NVE_NUM_SLICES; i++=
-) {<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
-sp; if (!nve-&gt;soft_max_mhz[i])<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
-sp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; continue;<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
-sp; if (nve-&gt;table[i].count)<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
-sp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; smu_nve_force_clk_level=
-s(smu, SMU_NVECLK1 + nve-&gt;slot[i],<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
-sp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
-sp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; GENMASK(nve-&gt;table[i=
-].count - 1, 0));<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
-sp; nve-&gt;soft_min_mhz[i] =3D 0;<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
-sp; nve-&gt;soft_max_mhz[i] =3D 0;<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp; }<br>
-&gt; +}<br>
-<br>
-[Severity: Low]<br>
-Is it safe to ignore the return value of smu_nve_force_clk_levels() and<br>
-clear soft_min_mhz/soft_max_mhz here?<br>
-<br>
-If widening an active slice fails in PMFW (for example with SMU_RESP_CMD_FA=
-IL,<br>
-which smu_cmn does not log), smu_force_performance_level() still returns 0.=
-<br>
-The slice stays clamped at the old manual limit until it power-cycles, and<=
-br>
-clearing soft_max_mhz[i] prevents later mode changes from retrying.<br>
-<br>
-[ ... ]<br>
-<br>
-&gt; @@ -4356,3 +4464,57 @@ int smu_reset_vcn(struct smu_context *smu, uint=
-32_t inst_mask)<br>
-<br>
-[ ... ]<br>
-<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp; ret =3D smu-&gt;ppt_funcs-&gt;dpm_set_nve_sl=
-ices(smu, send, on, mhz);<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp; if (ret) {<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
-sp; dev_err(smu-&gt;adev-&gt;dev, &quot;NVE slices %s 0x%x failed\n&quot;,<=
-br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
-sp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; on ? &quot;on&quot; : &=
-quot;off&quot;, send);<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
-sp; /* Undo a partial split turn-off. */<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
-sp; if (!on &amp;&amp; (send &amp; ~nve-&gt;on))<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
-sp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; smu_set_nve_slices(smu,=
- send &amp; ~nve-&gt;on, true);<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
-sp; return ret;<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp; }<br>
-<br>
-[Severity: Low]<br>
-Should this rollback be skipped when called from smu_hw_fini()?<br>
-<br>
-During teardown, smu_hw_fini() calls smu_set_nve_slices() to turn off any<b=
+nve_init_cmd_queue() and nve_v0_5_reset_queue() have the same gap.<br>
+Without an HDP flush (or allocating context.vcpu_bo in GTT), NVE firmware<b=
 r>
-lingering slices right before disabling DPM and tearing down the SMU.&nbsp;=
- If a<br>
-split turn-off powers down ENC/DEC and then fails on BASE, this rollback<br=
->
-turns ENC/DEC back on and reapplies soft clock limits instead of leaving on=
-ly<br>
-BASE powered.<br>
-<br>
-[ ... ]<br>
-<br>
-&gt; diff --git a/drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0.c b/drivers/=
-gpu/drm/amd/pm/swsmu/smu15/smu_v15_0.c<br>
-&gt; index e7a74b7326397..8349145f1786c 100644<br>
-&gt; --- a/drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0.c<br>
-&gt; +++ b/drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0.c<br>
-&gt; @@ -1508,3 +1508,89 @@ int smu_v15_0_disable_thermal_alert(struct smu_=
-context *smu)<br>
-&gt;&nbsp; <br>
-&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; return amdgpu_irq_put(smu-&g=
-t;adev, &amp;smu-&gt;irq_source, 0);<br>
-&gt;&nbsp; }<br>
-&gt; +<br>
-&gt; +/* @clk and @lvl are in PMFW clock order. */<br>
-&gt; +void smu_v15_0_init_nve_slices(struct smu_context *smu,<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
-sp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=
-&nbsp;&nbsp;&nbsp; const uint32_t * const clk[SMU_NVE_NUM_SLICES],<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
-sp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=
-&nbsp;&nbsp;&nbsp; const uint8_t lvl[SMU_NVE_NUM_SLICES],<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
-sp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=
-&nbsp;&nbsp;&nbsp; uint8_t max_lvl,<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
-sp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=
-&nbsp;&nbsp;&nbsp; const uint8_t slot[SMU_NVE_NUM_SLICES])<br>
-&gt; +{<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp; struct smu_nve_slices *nve =3D &amp;smu-&gt;=
-nve_slices;<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp; int i, j;<br>
-&gt; +<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp; for (i =3D 0; i &lt; SMU_NVE_NUM_SLICES; i++=
-) {<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
-sp; struct smu_dpm_table *table =3D &amp;nve-&gt;table[i];<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
-sp; uint8_t s =3D slot[i];<br>
-&gt; +<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
-sp; nve-&gt;slot[i] =3D s;<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
-sp; nve-&gt;start_mhz[i] =3D 0;<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
-sp; memset(table, 0, sizeof(*table));<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
-sp; if (!lvl[s] || lvl[s] &gt; max_lvl || lvl[s] &gt; SMU_MAX_DPM_LEVELS)<b=
-r>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
-sp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; continue;<br>
-&gt; +<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
-sp; nve-&gt;start_mhz[i] =3D clk[s][lvl[s] - 1];<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
-sp; table-&gt;clk_type =3D SMU_NVECLK1 + s;<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
-sp; table-&gt;count =3D lvl[s];<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
-sp; for (j =3D 0; j &lt; lvl[s]; j++) {<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
-sp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; table-&gt;dpm_levels[j]=
-.value =3D clk[s][j];<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
-sp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; table-&gt;dpm_levels[j]=
-.enabled =3D true;<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
-sp; }<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp; }<br>
-&gt; +}<br>
+can read stale command descriptors or ring_ctx-&gt;wptr values, causing<br>
+init/reset failures or timed-out media jobs.<br>
 <br>
 [Severity: Medium]<br>
-Can smu_resume() during GPU reset race with pp_dpm_nveclk1..3 sysfs accesse=
-s<br>
-on smu-&gt;nve_slices?<br>
+Can nve_v0_5_sw_init() leak pinned kernel BOs, initialized rings, and<br>
+adev-&gt;nve.fw on an error path?<br>
 <br>
-struct smu_nve_slices is documented as protected by adev-&gt;pm.mutex, whic=
-h the<br>
-sysfs handlers acquire, but amdgpu_pm_dev_state_check() only checks<br>
-amdgpu_in_reset() locklessly without taking adev-&gt;reset_domain-&gt;sem.&=
-nbsp; During<br>
-GPU reset, smu_suspend() and smu_resume() hold reset_domain-&gt;sem without=
+For each instance, nve_v0_5_sw_init() calls amdgpu_nve_sw_init() (which<br>
+allocates context.vcpu_bo, post_load_mem.vcpu_bo, and optional fw_log<br>
+bounce buffers) and then loops over active queues calling<br>
+amdgpu_ring_init().&nbsp; If amdgpu_ring_init() fails, or amdgpu_nve_sw_ini=
+t()<br>
+fails on a later instance, nve_v0_5_sw_init() returns immediately without<b=
+r>
+unwinding earlier rings, instances, or amdgpu_nve_pg_fini().<br>
 <br>
-adev-&gt;pm.mutex:<br>
+Because amdgpu_device_ip_init() only sets status.sw after sw_init()<br>
+returns 0, amdgpu_device_ip_fini() skips nve_v0_5_sw_fini() during<br>
+teardown, leaving pinned kernel BOs alive when GMC tears down TTM.<br>
 <br>
-CPU0 (pp_dpm_nveclk write)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; CPU1 (=
-GPU reset)<br>
-amdgpu_pm_get_access()<br>
-&nbsp; amdgpu_pm_dev_state_check()<br>
-&nbsp; /* passes before reset starts */<br>
-amdgpu_dpm_force_clock_level()<br>
-&nbsp; mutex_lock(&amp;adev-&gt;pm.mutex)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
-sp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; amdgpu_device_lock_reset_d=
-omain()<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
-sp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; smu_suspend()<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
-sp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; smu_resume()<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
-sp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; smu-&gt;nve_sl=
-ices.on =3D 0<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
-sp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ... -&gt; smu_=
-v15_0_init_nve_slices()<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
-sp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; me=
-mset(table, 0, sizeof(*table))<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
-sp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ta=
-ble-&gt;count =3D lvl[s]<br>
-&nbsp; smu_nve_force_clk_levels()<br>
-&nbsp;&nbsp;&nbsp; min_mhz =3D dpm_levels[...].value&nbsp; &lt;-- reads 0 M=
-Hz before fill<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
-sp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; dp=
-m_levels[j].value =3D clk[s][j]<br>
+[Severity: Medium]<br>
+Can nve_v0_5_reset_instance() and nve_v0_5_reset_queue() race with direct<b=
+r>
+IB tests and scheduler parking in amdgpu_debugfs_test_ib_show()?<br>
 <br>
-Because table-&gt;count is written before dpm_levels[j].value is populated,=
- a<br>
-concurrent sysfs write can read 0 MHz (sending 0 MHz to PMFW or caching it =
-in<br>
-soft_min_mhz/soft_max_mhz) or issue SetSoftMinNve/SetSoftMaxNve during rese=
-t,<br>
-and a concurrent sysfs read can report 0 MHz levels.<br>
+amdgpu_debugfs_test_ib_show() holds adev-&gt;reset_domain-&gt;sem while par=
+king<br>
+schedulers and running amdgpu_ib_ring_tests(), whereas<br>
+amdgpu_job_timedout() -&gt; amdgpu_nve_ring_reset() does not take<br>
+reset_domain-&gt;sem.&nbsp; nve_v0_5_reset_instance() sets vinst-&gt;gated =
+without<br>
+smp_mb(), without draining vinst-&gt;submit_cnt[], and without updating<br>
+vinst-&gt;cur_state to AMD_PG_STATE_GATE before powering off NVE and runnin=
+g<br>
+nve_v0_5_cold_init():<br>
+<br>
+CPU0 (amdgpu_job_timedout)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&=
+nbsp; CPU1 (amdgpu_debugfs_test_ib_show)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
+sp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; down_write_kil=
+lable(&amp;reset_domain-&gt;sem)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
+sp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; amdgpu_ib_ring=
+_tests()<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
+sp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; am=
+dgpu_nve_ring_begin_use()<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
+sp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
+sp;&nbsp; atomic_inc(&amp;vinst-&gt;submit_cnt[q])<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
+sp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
+sp;&nbsp; /* !gated &amp;&amp; queues_up */<br>
+nve_v0_5_reset_instance()<br>
+&nbsp; WRITE_ONCE(vinst-&gt;gated, true)<br>
+&nbsp; amdgpu_nve_pg_power_switch_off()<br>
+&nbsp; nve_v0_5_cold_init()&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; nve_v0_5_ring_set_wptr()<br>
+&nbsp;&nbsp;&nbsp; /* zeroes context BO */&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
+sp;&nbsp;&nbsp;&nbsp;&nbsp; /* cur_state is still UNGATE */<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
+sp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; nv=
+e_v0_5_ring_doorbell() &lt;-- NVE off<br>
+<br>
+This lets an in-flight direct IB corrupt the ring or context BO during<br>
+cold_init() and ring the MMIO doorbell while NVE is powered off.<br>
+<br>
+nve_v0_5_reset_instance() also clears vinst-&gt;gated before<br>
+amdgpu_fence_driver_force_completion() and nve_v0_5_validate_queue(),<br>
+allowing concurrent direct IB tests to write the ring during validation<br>
+or have newly emitted fences force-completed.&nbsp; nve_v0_5_reset_queue()<=
+br>
+similarly resets the queue and reinitializes ring_ctx without holding<br>
+reset_domain-&gt;sem or draining submit_cnt[q].&nbsp; Finally, because<br>
+drm_sched_wqueue_stop() and drm_sched_wqueue_start() are not refcounted,<br=
+>
+either path can unpark NVE schedulers while the other is mid-reset or<br>
+running IB tests.<br>
+<br>
+[Severity: Medium]<br>
+Can adev-&gt;nve.pg.slices stay stale across a non-S0ix resume and prevent<=
+br>
+NVE slices from powering back on?<br>
+<br>
+If adev-&gt;nve.set_power() fails during GPU reset or S3/S4 suspend,<br>
+amdgpu_nve_pg_power_switch_off() restores the non-zero pg-&gt;slices mask,<=
+br>
+and nve_v0_5_suspend() logs a warning and returns 0 so reset or suspend<br>
+can continue.&nbsp; After ASIC reset or power-down, smu_resume() resets<br>
+smu-&gt;nve_slices.on to 0 when !adev-&gt;in_s0ix, but nve_v0_5_resume() ne=
+ver<br>
+clears adev-&gt;nve.pg.slices.<br>
+<br>
+When nve_v0_5_hw_init() calls amdgpu_nve_pg_power_switch_on(),<br>
+slices &amp; ~pg-&gt;slices evaluates to 0 and skips powering on NVE, leavi=
+ng<br>
+the slices powered off when nve_v0_5_start_boot_sequence() accesses NVE<br>
+registers and invokes nve_psp_post_load().<br>
+<br>
+[Severity: Medium]<br>
+Can nve_v0_5_ring_doorbell() sleep while holding vinst-&gt;doorbell_lock on=
+<br>
+an SR-IOV VF?<br>
+<br>
+amdgpu_discovery_set_nve_ip_blocks() registers NVE v0.5 unconditionally<br>
+without excluding SR-IOV VFs.&nbsp; Under amdgpu_sriov_runtime(adev),<br>
+nve_v0_5_ring_doorbell() calls RREG32_SOC15_OFFSET() and<br>
+WREG32_SOC15_OFFSET() without AMDGPU_REGS_NO_KIQ while holding<br>
+spin_lock_irqsave(&amp;vinst-&gt;doorbell_lock, flags):<br>
+<br>
+&nbsp; nve_v0_5_ring_doorbell() -&gt; amdgpu_device_rreg()/wreg() -&gt;<br>
+&nbsp; amdgpu_kiq_rreg()/wreg() -&gt; amdgpu_mes_rreg()/wreg() -&gt;<br>
+&nbsp; mutex_lock(&amp;mes-&gt;mutex_hidden)<br>
+<br>
+The legacy non-MES KIQ path also calls might_sleep() and msleep().&nbsp; Th=
+is<br>
+triggers sleeping-in-atomic bugs or deadlocks with IRQs disabled on every<b=
+r>
+NVE submission in SR-IOV runtime; since callers already run in process<br>
+context, using a mutex for doorbell_lock (or skipping NVE v0.5 on SR-IOV<br=
+>
+VFs if unsupported) avoids the issue.<br>
+<br>
+[ ... ]<br>
+<br>
+&gt; @@ -4162,6 +4200,11 @@ int amdgpu_discovery_set_ip_blocks(struct amdgp=
+u_device *adev)<br>
+&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; r =3D amdgpu_discovery_set_u=
+alink_ip_blocks(adev);<br>
+&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if (r)<br>
+&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp=
+;&nbsp;&nbsp;&nbsp; return r;<br>
+&gt; +<br>
+&gt; +&nbsp;&nbsp;&nbsp;&nbsp; r =3D amdgpu_discovery_set_nve_ip_blocks(ade=
+v);<br>
+&gt; +&nbsp;&nbsp;&nbsp;&nbsp; if (r)<br>
+&gt; +&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
+sp; return r;<br>
+&gt; +<br>
+&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; return 0;<br>
+&gt;&nbsp; }<br>
+<br>
+[Severity: Medium]<br>
+Does registering the NVE IP block leak adev-&gt;nve.fw if probe fails befor=
+e<br>
+nve_v0_5_sw_init() succeeds?<br>
+<br>
+nve_v0_5_early_init() loads adev-&gt;nve.fw via amdgpu_ucode_request()<br>
+(non-devm request_firmware()), and the only release call is in<br>
+amdgpu_nve_sw_fini().&nbsp; Because NVE is registered last in adev-&gt;ip_b=
+locks[],<br>
+if any earlier IP block fails early_init() or sw_init(), or any probe step<=
+br>
+before nve_v0_5_sw_init() fails, status.sw remains false.<br>
+<br>
+nve_v0_5_ip_funcs defines no early_fini callback and<br>
+amdgpu_device_ip_fini() skips sw_fini() when status.sw is false, so<br>
+adev-&gt;nve.fw is never released.<br>
 <br>
 -- <br>
 Sashiko AI review &middot; <a href=3D"https://sashiko.dev/#/patchset/202612=
-10192156.2354487-1-ruijing.dong@amd.com?part=3D1">
+10192156.2354487-1-ruijing.dong@amd.com?part=3D7">
 https://sashiko.dev/#/patchset/20261210192156.2354487-1-ruijing.dong@amd.co=
-m?part=3D1</a><o:p></o:p></span></p>
+m?part=3D7</a><o:p></o:p></span></p>
 </div>
 </body>
 </html>
 
---_000_MN0PR12MB5978A76572949CCE92F5B17D95532MN0PR12MB5978namp_--
+--_000_MN0PR12MB59787F01AFF66A31C889D62995532MN0PR12MB5978namp_--
