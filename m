@@ -2,97 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA7D260A2610
-	for <amd-gfx@archiver.kernel.org>; Fri, 11 Dec 2026 08:40:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 335C7606A690
+	for <amd-gfx@archiver.kernel.org>; Fri, 11 Dec 2026 08:51:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=VJflTNnW
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FrnCsImf
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7943810E009;
-	Fri, 11 Dec 2026 08:40:07 +0000 (UTC)
-Received: from PH0PR06CU001.outbound.protection.outlook.com
- (mail-westus3azon11011070.outbound.protection.outlook.com [40.107.208.70])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E0B4C10E174
- for <amd-gfx@lists.freedesktop.org>; Fri, 11 Dec 2026 08:40:00 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=eW6hXLm3XT6LRvpkt4Muh8NYD3X1RU1joyJLuol7eKbLMSnX+o0jp/tlCYF6c0TogQ6vYg4dbhgk2hHv+N7nEsXn5zNqTFImgk+O3341NoFwF2pLlDBTzrDH5Mj1Ur2LFPnTzM9dmh1LpKfWCXyLLiYPt9s8Th9VjnaG+2wm9rv9UQFgrtST1UOIDHmvyhYjyZaLMPsH9Y9NXU2tCvfrqUcRwy8475wAYjWaz8y5eqNxubdciJqyZlwjE7wEBVtpY86RXdMrY31FUolOXG8K6AModUxDxioCiICEqrtG9+KL64173mDBPh2zHlrcsP0/kTLTICpjZRART0beEPKBZQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=fhZcdp7SHZyA6Cd7QjY8vWRrqWMMAVrlHmipisYYdF4=;
- b=clSYi/Kr17Qcn9Yj5XC1Kvf4OSGNa8Ud9LV4PbJwf5XJsENkqNKPIIg5yN+DgTpVEV4YdEkCYKijK+sWDH+iOtHOECiY228waC/dDmKpOzVMtcsH3snanu+CAx6iQuCdBt3sKdI7Di1b2TrydvJQkF5YieBlddKvE1hfBxt8ppfZeVRPFsl3jtRykEZ1QjQpgdcmzoeEeQy89cmZVSFmgNlnWuv1HSnOBpna3n8v28EBJClPBiiG/U1phk2KH3X07Cnxf+D4T1iPD8nZfRI1EwxrRQGN2OkPX/OuxlhgIUtGUHh9cy0Atyg5xT/2flYimOq/WRKE1f/cTEo1mL9PnA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
- dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
- header.from=amd.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=fhZcdp7SHZyA6Cd7QjY8vWRrqWMMAVrlHmipisYYdF4=;
- b=VJflTNnW4eeAoet0UbHxoclOHRWJYTzEKpO/m+7XehoBxN8j5HaPfjtMW6c4cML400Y/y47rKow5w9q7QFhzC3Gbxd79ZTvkcRaNWBcvJ3w73wtqbHbicvtwh0g4Ow5pQ+35eIpKgI5kt+U/uzV9JBqYg62P15BJxrsvj5G3rbI=
-Received: from CH2PR14CA0020.namprd14.prod.outlook.com (2603:10b6:610:60::30)
- by MN2PR12MB4422.namprd12.prod.outlook.com (2603:10b6:208:265::9)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Fri, 11 Dec
- 2026 08:39:57 +0000
-Received: from BN5PEPF00046987.namprd02.prod.outlook.com
- (2603:10b6:610:60:cafe::82) by CH2PR14CA0020.outlook.office365.com
- (2603:10b6:610:60::30) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Fri,
- 11 Dec 2026 08:39:57 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com;
- dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
-Received: from satlexmb08.amd.com (165.204.84.17) by
- BN5PEPF00046987.mail.protection.outlook.com (10.167.245.36) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Fri, 11 Dec 2026 08:39:57 +0000
-Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb08.amd.com
- (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 11 Dec
- 2026 02:39:56 -0600
-Received: from JesseDEV.amd.com (10.180.168.240) by satlexmb08.amd.com
- (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Fri, 11 Dec 2026 02:39:55 -0600
-From: Jesse Zhang <Jesse.Zhang@amd.com>
-To: <amd-gfx@lists.freedesktop.org>
-CC: <Alexander.Deucher@amd.com>, Felix Kuehling <felix.kuehling@amd.com>,
- Jesse Zhang <Jesse.Zhang@amd.com>
-Subject: [PATCH] drm/amdkfd: Update the perfcount bit on existing GFX12 queues
-Date: Fri, 11 Dec 2026 16:39:20 +0800
-Message-ID: <20261211083949.126838-1-Jesse.Zhang@amd.com>
-X-Mailer: git-send-email 2.50.1
+	by gabe.freedesktop.org (Postfix) with ESMTP id C527E10E334;
+	Fri, 11 Dec 2026 08:51:31 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2B6A910E334
+ for <amd-gfx@lists.freedesktop.org>; Fri, 11 Dec 2026 08:51:25 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 2E71E601FE;
+ Fri, 11 Dec 2026 08:51:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C657A1F0092B;
+ Fri, 11 Dec 2026 08:51:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796979083;
+ bh=y43hZcMKLZ3/ULav5YG9P1MKCQmvECwXjNxZWP40WbM=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=FrnCsImfMqg7eqz/ATV9dc06Okvb4sNJ6djbEjfk73tGJLdNZFn/kr96XRDkySd4a
+ 7VzkcfhiWHVUOCOu8cmYpfwIPxZ9NNyvSl1QdBRIGsTGoa5ITfl+BfjeX4IPy+XoQA
+ ErFGGXs52rosXxaRKQ7Bg/Fz3a/Xg3fNygmeBFUku8zFwimbq83/pCk1VfJPnzZ7MK
+ Zv0XkXPDjeKgnZwOHWCO6PiNLoQBMZcenO0Fp8wUa76Z28We4U3k89j+u/qNJuXhns
+ e8/4IdaFh5jC+J5/nk+Om8cvFSFGh2rCDyL2TgIW1ORxUhndIuSbbXkXxdpXJf6EoZ
+ de7bkWAhqtiEg==
+Message-ID: <sashiko-outbox-262920@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] drm/amdkfd: Update the perfcount bit on existing GFX12
+ queues
+To: "Jesse Zhang" <Jesse.Zhang@amd.com>, amd-gfx@lists.freedesktop.org
+In-Reply-To: <20261211083949.126838-1-Jesse.Zhang@amd.com>
+References: <20261211083949.126838-1-Jesse.Zhang@amd.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN5PEPF00046987:EE_|MN2PR12MB4422:EE_
-X-MS-Office365-Filtering-Correlation-Id: fa95a8b8-077d-4d2f-380d-08df57625609
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|82310400026|376014|23010399003|1800799024|36860700016|11063799006|261009223027099003|18002099003|56012099006|261028144727099003|261022105027099003|261026140227099003|261021121427099003|261102123227099003|10067099003;
-X-Microsoft-Antispam-Message-Info: o5Cpbl/ZAjijmkxl9TLdQ3o4qFnqO10wfJbnQSWXWm7tqQOZ/AogF8HTf3lyJoPu+FqpB+TdUffJ99lZpAEHtPvdyrCj6cRaagKC9kbV5jfYuq/lQwhf1vjdzOw6IS74EpKqV71qlhyiLEHMmxuPGDVZN5vR4tk263LuFPk4B4x82bhISbqHc4w3ZgxCodpZ+2ZW/SwMwvDQyZqCkq8aON1o/eyH0V93gqQo9mtA62JaQS3qwpZUKROBiRBEMKGb89b+ZL/7kwSQjuLoP1yhmVFQAnnybIn0shDuaQLLv/d8sRxRxd4w/1CapFgLsDSNgi98G1IUEM1g64F9yDSyGuISbFGzgDX++yP5xK32HfUyYgEj77CCNWsevZSOTAbuU5361vQU0DNnm+3/c8u542/GFGdO+gfgT6G7yt7o1/ss2MfLSD4jT+K2t6brE+tm7yBM6ZUYZf+ShragPJ2+TOxgSGdacWLupO3rIP+rIl8mMzPwEyQdZoFA21zTkBbAjLe5ssr0EeSVR5EIB8uNcfY1nKg3bjZ06Xa084RiigsEgqXRhVcpRGhsvfez1TOi7D4yczim8busjJq4WLSlZNFxkPIveD8mI4CusWI91YJUKOU1Ajh9F65g3awSpikBBLWNEHNCoQYyGDHef19F1+mwQWv7oiw+XrSztQOMEAxj+CDTukv9CN5vsmPMDxd55HpnAVUb//IIlK4dzct7pQ==
-X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:satlexmb08.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(82310400026)(376014)(23010399003)(1800799024)(36860700016)(11063799006)(261009223027099003)(18002099003)(56012099006)(261028144727099003)(261022105027099003)(261026140227099003)(261021121427099003)(261102123227099003)(10067099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: yWY3zGXooaPQU1TxNCkpeNeuT5b2H6/a6VfH8oFgfMA6HCktoh4pMFUAxEgdjMugz6wnZAzXb23TL79sJMeNGmp78yI7dI5nZI/Dyf39TQM/66AlyD2vBDFg4CSfEI1YeZ5rU673iTEW3kklvfG1aVWjcjKHVLVQljqxwY2fC+SOtv+2ih3ASKcP8mtXNP1REiUfCQTXPIJo2WMVV2+Jrz32XvG/gCJnwBea6EzQ3REu4TJBPPRgs9D4UAeutyD40Ng2BhBwe5OtAY6gqYKdK+9EsCexuQ68CgX23pNhbzgwa21O76800XEJZ1xxWlGTMyI7IXcbL34ml1+MHon2BGi88a/fuqo6vIYtORfvrqb6OIgN55e04i2uJWrO7aQImy/kNMWAaXV/c1mU8ylYMGPAohGysBfPAlpDWoibBZwGFFQYy9NGKfeU2AR3FYut
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 08:39:57.1365 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: fa95a8b8-077d-4d2f-380d-08df57625609
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
- Helo=[satlexmb08.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: BN5PEPF00046987.namprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN2PR12MB4422
+Date: Fri, 11 Dec 2026 08:51:23 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -102,45 +48,74 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-GFX12 sets compute_perfcount_enable when creating a compute MQD, but
-update_mqd() ignores the perfcount flags for existing queues. Handle
-both flags so enabling or disabling profiling updates those MQDs.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] drm/amdkfd: bitwise AND breaks perfcount disable in GFX12
+  update_mqd()
+--
 
-Cc:Felix Kuehling <felix.kuehling@amd.com>
-Cc:Benjamin Welton <benjamin.welton@amd.com>
-Cc:Perry Yuan <perry.yuan@amd.com>
-Fixes: a789761de305 ("amd/amdkfd: Add kfd_ioctl_profiler to contain profiler kernel driver changes")
-Signed-off-by: Jesse Zhang <Jesse.Zhang@amd.com>
----
- drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v12.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+commit 680dd0d4e0a2dcf4d15e94fe41e3b57413cb7bae
+Author: Jesse Zhang <Jesse.Zhang@amd.com>
 
-diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v12.c b/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v12.c
-index 1d9b4890909f..42587dacd48d 100644
---- a/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v12.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v12.c
-@@ -238,6 +238,13 @@ static void update_mqd(struct mqd_manager *mm, void *mqd,
- 	if (mm->dev->kfd->cwsr_enabled)
- 		m->cp_hqd_ctx_save_control = 0;
- 
-+	if (minfo) {
-+		if (minfo->update_flag & UPDATE_FLAG_PERFCOUNT_ENABLE)
-+			m->compute_perfcount_enable = 1;
-+		else if (minfo->update_flag & UPDATE_FLAG_PERFCOUNT_DISABLE)
-+			m->compute_perfcount_enable = 0;
-+	}
-+
- 	update_cu_mask(mm, mqd, minfo);
- 	set_priority(m, q);
- 
--- 
-2.50.1
+drm/amdkfd: Update the perfcount bit on existing GFX12 queues
 
+This commit updates GFX12 update_mqd() to set or clear
+compute_perfcount_enable based on the perfcount flags in
+minfo->update_flag.
+
+> diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v12.c b/drivers/g=
+pu/drm/amd/amdkfd/kfd_mqd_manager_v12.c
+> index 1d9b4890909f8..42587dacd48d9 100644
+> --- a/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v12.c
+> +++ b/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v12.c
+> @@ -238,6 +238,13 @@ static void update_mqd(struct mqd_manager *mm, void =
+*mqd,
+>  	if (mm->dev->kfd->cwsr_enabled)
+>  		m->cp_hqd_ctx_save_control =3D 0;
+> =20
+> +	if (minfo) {
+> +		if (minfo->update_flag & UPDATE_FLAG_PERFCOUNT_ENABLE)
+> +			m->compute_perfcount_enable =3D 1;
+> +		else if (minfo->update_flag & UPDATE_FLAG_PERFCOUNT_DISABLE)
+> +			m->compute_perfcount_enable =3D 0;
+> +	}
+
+[Severity: High]
+Does the bitwise AND on minfo->update_flag prevent
+compute_perfcount_enable from ever being cleared?
+
+In drivers/gpu/drm/amd/amdkfd/kfd_priv.h, the perfcount constants are
+not single-bit masks:
+
+drivers/gpu/drm/amd/amdkfd/kfd_priv.h:enum mqd_update_flag {
+	UPDATE_FLAG_DBG_WA_ENABLE =3D 1,
+	UPDATE_FLAG_DBG_WA_DISABLE =3D 2,
+	UPDATE_FLAG_IS_GWS =3D 4, /* quirk for gfx9 IP */
+	UPDATE_FLAG_PERFCOUNT_ENABLE =3D 5,
+	UPDATE_FLAG_PERFCOUNT_DISABLE =3D 6,
+};
+
+Because UPDATE_FLAG_PERFCOUNT_ENABLE (5) and
+UPDATE_FLAG_PERFCOUNT_DISABLE (6) both have bit 2 set,
+set_perfcount(dqm, 0) matches the first branch (6 & 5 =3D=3D 4) and writes
+1 instead of 0, leaving perfcount permanently enabled on existing queues.
+
+For the same reason, pqm_set_gws() passing UPDATE_FLAG_IS_GWS (4) also
+matches (4 & 5 =3D=3D 4) and spuriously enables perfcount.
+
+Comparing minfo->update_flag with =3D=3D (as the other MQD managers do) or
+assigning disjoint power-of-two values in enum mqd_update_flag would
+avoid the collision.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211083949.1268=
+38-1-Jesse.Zhang@amd.com?part=3D1
