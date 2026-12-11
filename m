@@ -2,31 +2,31 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 795EB606A31D
-	for <amd-gfx@archiver.kernel.org>; Fri, 11 Dec 2026 11:48:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 420BD606A31A
+	for <amd-gfx@archiver.kernel.org>; Fri, 11 Dec 2026 11:53:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VRpE8QzX
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SOEM1/8T
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1BE2510E928;
-	Fri, 11 Dec 2026 11:48:27 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7D8D510E928
- for <amd-gfx@lists.freedesktop.org>; Fri, 11 Dec 2026 11:48:21 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D1987113315;
+	Fri, 11 Dec 2026 11:53:21 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8C1A510E943
+ for <amd-gfx@lists.freedesktop.org>; Fri, 11 Dec 2026 11:53:15 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 8BF5562770;
- Fri, 11 Dec 2026 11:48:20 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 442321F00A06;
- Fri, 11 Dec 2026 11:48:14 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 306B1458D2;
+ Fri, 11 Dec 2026 11:53:15 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CB6D1F0092B;
+ Fri, 11 Dec 2026 11:53:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796989700;
- bh=8KI3yGX4vjviAJZ1SLzk0xbeDMRvBo8Jp5BvK0nLO0w=;
+ s=k20260515; t=1796989995;
+ bh=Pdy+2b4yREQqoRLiaMQfX9J9kZVNPoBPJZpGhUJE2mg=;
  h=From:To:Cc:In-Reply-To:References:Subject:Date;
- b=VRpE8QzXAy4BvLpZsLOidSNntrxnz3Cs9t9qUVjn5kjJJw3MHtjN2gVjHpa8PLKzY
- O7SlpJ7NGUhS1NhvKSD8n1PuVmevFMqacm0KLSHOUDTemn0tzJaHWjAhDZcqmvq1IU
- SO2b5vEU7+CKEEuyUsGiuvxiC9cdCMLcn5e/9qJ1CwrUZ5EOPAO7gipNWvl4Vd5k6R
- n2+ZNS3HCQb2nyqqayhU9ooGWx4KYWlnXyYie4m6Mg2cPKbk6LqqYmsXHbjjTmK7vy
- iYtkYiZ90ByuKfG4egECPxQGpauc6vGit+9bWsG/HAN08Ap11Al30QmXbNm7796dn7
- tyvpFYCMNsmbA==
+ b=SOEM1/8TgO/r8dkxhPCVdOxGdUcgrLttyFDaw/BnnfQZ/DD0pqSgJZDxGT5h25wGp
+ eyXnaj/J7uHEkrVmzx4v0uJajO6LGjzjjqFMd25MT5V7yls7mhQ98br9PZM89CbQm4
+ JzMoLf6feEc58Gm6rMDFcjTtB+t5iIg2ffEfP5lv/ESZwlzRyW9J7wIdeHmLNxO2mg
+ c2rrPGCjHF1cCF5EUXNeKke4PKSLkNpAPWHXVIb0EzPZZSZucSQyxvrxEfJ71+UMMC
+ ix0+irHbqD263iBf4rSBAfb9z/+fFz+kC/AEQG/H2wg13Bf1mMuns8Hw+VRuAMRmEe
+ kriNEoFUWOsmg==
 From: Christian Brauner <brauner@kernel.org>
 To: oleg@redhat.com, ast@kernel.org, daniel@iogearbox.net, 
  andrii@kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org, 
@@ -40,12 +40,12 @@ Cc: Felix Kuehling <Felix.Kuehling@amd.com>,
  ihor.solodrai@linux.dev, jason.wessel@windriver.com, danielt@kernel.org, 
  dianders@chromium.org, kgdb-bugreport@lists.sourceforge.net, 
  sched-ext@lists.linux.dev, linux-mm@kvack.org
-In-Reply-To: <20261208195337.14861-4-mason@kernel.org>
-References: <20261208195337.14861-4-mason@kernel.org>
-Subject: Re: (subset) [PATCH bpf-next v4 3/7] tsacct: don't read the leader
- of a reaped thread
-Message-Id: <20261211-bandbreite-ingwer-rohrleitung-c6ee8ece554b@brauner>
-Date: Fri, 11 Dec 2026 12:48:12 +0100
+In-Reply-To: <20261208195337.14861-3-mason@kernel.org>
+References: <20261208195337.14861-3-mason@kernel.org>
+Subject: Re: (subset) [PATCH bpf-next v4 2/7] fork: make init_task the
+ parent of idle tasks
+Message-Id: <20261211-minuten-pollen-dreidimensional-23488f2bbe9c@brauner>
+Date: Fri, 11 Dec 2026 12:53:07 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
@@ -68,13 +68,14 @@ X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 08 Dec 2026 16:28:07 -0500, Chris Mason wrote:
-> taskstats causes a use-after-free if a process exits while the stats of
-> one of its threads are being read.
+On Tue, 08 Dec 2026 16:28:03 -0500, Chris Mason wrote:
+> The parent of an idle task can be a stale pointer.
 > 
-> bacct_add_tsk() reads the start time of the thread's group leader. But
-> taskstats only holds a reference on the thread itself, so the leader can
-> be reaped and freed in the meantime.
+> PID 1's first thread forks the idle tasks and becomes their real_parent.
+> If another thread of PID 1 calls exec, the first one exits and is freed.
+> The idle tasks don't get a new parent then, because they aren't on its
+> list of children. So an RCU stall warning or a BPF program can read a
+> freed task_struct.
 > 
 > [...]
 
@@ -93,6 +94,6 @@ trailer updates or similar. If in doubt, please check the listed branch.
 tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
 branch: vfs.fixes
 
-[3/7] tsacct: don't read the leader of a reaped thread
-      https://git.kernel.org/vfs/vfs/c/d11eae30ac55
+[2/7] fork: make init_task the parent of idle tasks
+      https://git.kernel.org/vfs/vfs/c/ab9e830e9669
 
