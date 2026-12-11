@@ -2,31 +2,31 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34A0B606A31A
-	for <amd-gfx@archiver.kernel.org>; Fri, 11 Dec 2026 11:48:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 795EB606A31D
+	for <amd-gfx@archiver.kernel.org>; Fri, 11 Dec 2026 11:48:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mQLEwAOB
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VRpE8QzX
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CDFE410E031;
-	Fri, 11 Dec 2026 11:47:57 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5251010E031
- for <amd-gfx@lists.freedesktop.org>; Fri, 11 Dec 2026 11:47:51 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1BE2510E928;
+	Fri, 11 Dec 2026 11:48:27 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7D8D510E928
+ for <amd-gfx@lists.freedesktop.org>; Fri, 11 Dec 2026 11:48:21 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id DD90B43D40;
- Fri, 11 Dec 2026 11:47:50 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4C8D1F0092B;
- Fri, 11 Dec 2026 11:47:44 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 8BF5562770;
+ Fri, 11 Dec 2026 11:48:20 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 442321F00A06;
+ Fri, 11 Dec 2026 11:48:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796989670;
- bh=s4TFH11knC9hwEyz9oycyRsDMBodxkzAz+ovSMHh/Qg=;
+ s=k20260515; t=1796989700;
+ bh=8KI3yGX4vjviAJZ1SLzk0xbeDMRvBo8Jp5BvK0nLO0w=;
  h=From:To:Cc:In-Reply-To:References:Subject:Date;
- b=mQLEwAOBDkS9GdEbl0HBHGigmJtQLvTnTYj0QQoWeaktMspwjiNvGqG1UZCvtCA8v
- WLTtidYrudtKOwdEJHiFSn+hniTEnHF4+JXGSd7n+qKjGaitXX9YokcP3G+NJnV8eL
- wQr2fGo4z4BfVOIGH7U7Eq5VbyZOAW2RWeoXHJ+0Upa+Y2Y/3QwL+22nkxcOkIfVyw
- vJ+PwczAIT6YFHIRy27Hhvm6mOgw9K7qu8SZEtoQxfus4PjClGXUIDDwVAs2S0BEoO
- AsITpYIRoGXzaS5wd+0t2CWqENWcsr4QscJWie4oXnoLie2fqlgr+sdYJrke6xF8fa
- zVbWZ6ev/8DgQ==
+ b=VRpE8QzXAy4BvLpZsLOidSNntrxnz3Cs9t9qUVjn5kjJJw3MHtjN2gVjHpa8PLKzY
+ O7SlpJ7NGUhS1NhvKSD8n1PuVmevFMqacm0KLSHOUDTemn0tzJaHWjAhDZcqmvq1IU
+ SO2b5vEU7+CKEEuyUsGiuvxiC9cdCMLcn5e/9qJ1CwrUZ5EOPAO7gipNWvl4Vd5k6R
+ n2+ZNS3HCQb2nyqqayhU9ooGWx4KYWlnXyYie4m6Mg2cPKbk6LqqYmsXHbjjTmK7vy
+ iYtkYiZ90ByuKfG4egECPxQGpauc6vGit+9bWsG/HAN08Ap11Al30QmXbNm7796dn7
+ tyvpFYCMNsmbA==
 From: Christian Brauner <brauner@kernel.org>
 To: oleg@redhat.com, ast@kernel.org, daniel@iogearbox.net, 
  andrii@kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org, 
@@ -40,12 +40,12 @@ Cc: Felix Kuehling <Felix.Kuehling@amd.com>,
  ihor.solodrai@linux.dev, jason.wessel@windriver.com, danielt@kernel.org, 
  dianders@chromium.org, kgdb-bugreport@lists.sourceforge.net, 
  sched-ext@lists.linux.dev, linux-mm@kvack.org
-In-Reply-To: <20261208195337.14861-1-mason@kernel.org>
-References: <20261208195337.14861-1-mason@kernel.org>
-Subject: Re: (subset) [PATCH bpf-next v4 0/7] bpf, fork: fix
- use-after-frees on task pointers
-Message-Id: <20261211-umkleiden-datei-unbrauchbar-254586f81788@brauner>
-Date: Fri, 11 Dec 2026 12:47:42 +0100
+In-Reply-To: <20261208195337.14861-4-mason@kernel.org>
+References: <20261208195337.14861-4-mason@kernel.org>
+Subject: Re: (subset) [PATCH bpf-next v4 3/7] tsacct: don't read the leader
+ of a reaped thread
+Message-Id: <20261211-bandbreite-ingwer-rohrleitung-c6ee8ece554b@brauner>
+Date: Fri, 11 Dec 2026 12:48:12 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
@@ -68,13 +68,13 @@ X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 08 Dec 2026 16:27:49 -0500, Chris Mason wrote:
-> This is v4 of the AI generated fixes for stale pointers in task_struct.
+On Tue, 08 Dec 2026 16:28:07 -0500, Chris Mason wrote:
+> taskstats causes a use-after-free if a process exits while the stats of
+> one of its threads are being read.
 > 
-> Once a task has been released, its pointers to other tasks can be stale, and so
-> can some of them while it's still being forked.  Patches 1-5 fix the kernel code
-> that trips over that, and patch 6 gives BPF programs a safe way to get a task's
-> parent.
+> bacct_add_tsk() reads the start time of the thread's group leader. But
+> taskstats only holds a reference on the thread itself, so the leader can
+> be reaped and freed in the meantime.
 > 
 > [...]
 
