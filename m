@@ -2,126 +2,126 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49B42606A31A
-	for <amd-gfx@archiver.kernel.org>; Fri, 11 Dec 2026 22:18:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 999DE606A31A
+	for <amd-gfx@archiver.kernel.org>; Fri, 11 Dec 2026 22:19:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Z8VU0+CX
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=XfoYVLP8
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E166F10EE7C;
-	Fri, 11 Dec 2026 22:18:12 +0000 (UTC)
-Received: from CY3PR05CU001.outbound.protection.outlook.com
- (mail-westcentralusazon11013070.outbound.protection.outlook.com
- [40.93.201.70])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7D01910EE7C
- for <amd-gfx@lists.freedesktop.org>; Fri, 11 Dec 2026 22:18:06 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3B57010EF82;
+	Fri, 11 Dec 2026 22:19:00 +0000 (UTC)
+Received: from CY7PR03CU001.outbound.protection.outlook.com
+ (mail-westcentralusazon11010054.outbound.protection.outlook.com
+ [40.93.198.54])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D7C7410E3E9
+ for <amd-gfx@lists.freedesktop.org>; Fri, 11 Dec 2026 22:18:53 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=P43plvdxx9fJp1prAufzdqMzFI6RHuEoS6wT+qMAw7qwSAg+3ayAKTj+1YNkHBhUP0GwVL4NcKpDb60ujwZzYPaZkQHgfBVyz21Vra2nX8MWbGX7KCAD03OiIy286ra4LvHoKEfbqBN4BYLHB6o498GPjFeXIZp9SQAgEPwYka+6o2OWQ4KofnGgG089veLDtkxLH4DJUP/UPH/5oCMojKep4jz7a9TVKB9zKENYE5McJkIOHfNxzOP8vOYXme+miuxMMQojn+C+iJvf6QqyesF/deyHfB5iFB81kkHvlFbivUKutVcEyLPurh/7dc9rJEREj4BXju+62622EY2e2A==
+ b=B20WbigJMNr6BhtxxavR6q9a8tjw9G/GRb81zHY9C0MdbH9u9lqNuzw+kHgW+BJa/TU+i29lV5EHfgfBx0/JVPgN5sNjaEaHzbYFIvkNhNAXwS9I+jWhWJ74LqlvVmikd2iWYpmrFhxYdhLIN6oB2abFS3qJ+i2VpjHB14YaJ786P3FDaz8vFiAsEOSHDXLAjplSOVo6PqMEtiE5uAUPl/iFVm+Vm7BLZKPrs/aKyNC6ntleljru8uIzBQRRgV45HZDXzuWcHSYi+aNpMPmkA6xMhKl1/drGDq2+9rAt/yU8RgFMchM4a9L7fH66I4WOtu9AjHE13RdPxhT2WQYquQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=NANCRNEB86wQK/tXF8WbOCE8LdB3MuK+s8Hyek9DO84=;
- b=H40zm/febGbR0ZwKqgbhpJYFi9BDwvcQcgcTwVcWNCCWMUOJCs4sRm9smX6CoQrf/uGTmiTPL92AL9pKNyMXMFIlpdS29R2xR6haG99HIo4i/CzfaWRXuI3HXQJhtOslY/e4MNlmTHYitlN9UivSbEqXXrqSUJe5+2uRyZHMexEfm0RYctkILzsqlpW4M4X/+x7firRch1MFDP3F7e8U9SkoOnBUl09ude6BwaATsfbHspEPo/tr59RNQkxjsk59tzsMBps35vq9V6TmuzT6AO0eoEk2O0NNWRHkiD9neIYWJMPFk8cn08ad1dxwzdzAWasZmcqUYjLbDjdntH3IxQ==
+ bh=SEldQ5t+wyArSAZnoBtiTpMLZjYQLBWDD7pM7V0wCG8=;
+ b=tQXpu4YCLIKw3jIIGI/evYVS4daekppHJRDTHtHJ3+X90UzG6u/5bnhfnreWtMnACyIJODQufESld4o4mrS6d/fbM0F2McNXWmFp4HX2fMNs0vGGg8AN+e6t05XU4bstiuyf7Vfa5D1vUQLA3rk5nyzYbTraRNRCZ68Zn7V3yWv+8UrRi/BCeQ6QOEmffhxd46gPMmxDCgCp5UDJjOyPr4PxhjJVsSmAOcIa+TiWFsFcgbiBk1x2YUFOf7ibee1Cbf8DJ7seuVimfGHQTud9H/GTRdab4QBVMdY4g7y8ZqeKgt9vkdnSS3nc2NNeO0qr4KFP2fOgVJrvci5dtXx4fg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
  header.d=amd.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=NANCRNEB86wQK/tXF8WbOCE8LdB3MuK+s8Hyek9DO84=;
- b=Z8VU0+CX7t7F8a0tFYQ88nbyMDIPnNZ41+6iPDAVwpjiwhkmNxmsncftcQU0LDKBByMJ387uYa2IpcLVy5itPay98si+4n3+6BrPwPAGBbVu7oKPIUL6g0MM6HOksvUvBFVMllhUkowxnWmQOb0dwRkUmeZyhbU/OzSqzzPvYzQ=
+ bh=SEldQ5t+wyArSAZnoBtiTpMLZjYQLBWDD7pM7V0wCG8=;
+ b=XfoYVLP8XemQWyz/rZKzNeN/4amOXLxHM6AmU/CEA0ZVdcojBbXK6SI6pmWBGS0ITsF4precBI07iYrlHWTqsQi/z3w7gfsOYLFSrLcHgTQfwGvcfE34+0Kdu7UGZP/KrXYeaZ05SQ4XIU+kBMKiWgMXl1X6YTiHNxascnwAcSw=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=amd.com;
 Received: from DM4PR12MB5167.namprd12.prod.outlook.com (2603:10b6:5:396::10)
  by DS3PR12MB999241.namprd12.prod.outlook.com (2603:10b6:8:38e::15) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Fri, 11 Dec
- 2026 22:18:03 +0000
+ 2026 22:18:51 +0000
 Received: from DM4PR12MB5167.namprd12.prod.outlook.com
  ([fe80::4588:54c1:bc29:2c7c]) by DM4PR12MB5167.namprd12.prod.outlook.com
  ([fe80::4588:54c1:bc29:2c7c%7]) with mapi id 15.21.0709.009; Fri, 11 Dec 2026
- 22:18:03 +0000
+ 22:18:51 +0000
 Content-Type: multipart/alternative;
- boundary="------------z07vVWG0V5rH9223BVJZjk2X"
-Message-ID: <da28903c-1835-4546-848b-19c9020e7e20@amd.com>
-Date: Fri, 11 Dec 2026 17:18:02 -0500
+ boundary="------------t7dhuzG2ztnRc4S0WGhSGffl"
+Message-ID: <af0d6cb1-f6eb-4498-a4d4-66b0274ee9b9@amd.com>
+Date: Fri, 11 Dec 2026 17:18:50 -0500
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 3/4] drm/amdkfd: allocate the CWSR buffer in CPU
- visible VRAM
+Subject: Re: [PATCH v3 4/4] Revert "drm/amdkfd: move TBA/TMA back to system
+ memory"
 To: James Zhu <James.Zhu@amd.com>, amd-gfx@lists.freedesktop.org
 Cc: alexander.deucher@amd.com, philip.yang@amd.com,
  Harish.Kasiviswanathan@amd.com, vladimir.indic@amd.com, Heng.Zhou@amd.com,
  Felix.Kuehling@amd.com, jamesz@amd.com
 References: <20261207160852.4074298-1-James.Zhu@amd.com>
  <20261207181319.4089368-1-James.Zhu@amd.com>
- <20261207181319.4089368-4-James.Zhu@amd.com>
+ <20261207181319.4089368-5-James.Zhu@amd.com>
 Content-Language: en-US
 From: Philip Yang <yangp@amd.com>
-In-Reply-To: <20261207181319.4089368-4-James.Zhu@amd.com>
-X-ClientProxiedBy: YT4P288CA0078.CANP288.PROD.OUTLOOK.COM
- (2603:10b6:b01:d0::11) To DM4PR12MB5167.namprd12.prod.outlook.com
+In-Reply-To: <20261207181319.4089368-5-James.Zhu@amd.com>
+X-ClientProxiedBy: YT4P288CA0085.CANP288.PROD.OUTLOOK.COM
+ (2603:10b6:b01:d0::16) To DM4PR12MB5167.namprd12.prod.outlook.com
  (2603:10b6:5:396::10)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: DM4PR12MB5167:EE_|DS3PR12MB999241:EE_
-X-MS-Office365-Filtering-Correlation-Id: 6e8bf8fd-c0ca-45a9-75a0-08df57d49f9c
+X-MS-Office365-Filtering-Correlation-Id: 3e4cd7a3-87d7-4374-b7d1-08df57d4bc78
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|1800799024|366016|23010399003|376014|11063799006|4143699003|261009223027099003|261021121427099003|8096899003|22082099003|18002099003|56012099006|261102123227099003|261022105027099003|261026140227099003|261028144727099003|10067099003;
-X-Microsoft-Antispam-Message-Info: iJkmEIVPus9hbwsTX3MV95cIMUI83C3Z2ZqV2sQsx1AjJeSdnvgEvrv5N0hJFgjULdsrFzdIDf2RKECidzEUE77fbMewMTtGbXRER0dp2tgoAOZ6dD0Wp27KBC0WgHBIgr4IaNxYBxKIpzK4bsLM8wF3kFE1infjIz7BIEdUQ3emYKrTjVD9x/6aiVB8dDHg+XD9/HJIbeDjqmHJJeqz4HjoIHgkMq7FPo2Nc2EKrQ4bEFvZwZKd74qIsbk4sxr2RBpGiyisvelMSkXSoUhkHkZiy7BAShRx/8vxxvzT6IgdFM75sq34wGNUF4Jo7CPpeQze6W6azp6A9Al8SJqY8b73RlQ1Soo3lN68bE4m4MWDp1vIUbM/ChN0CsxhJpR0pw+XFhGgaJb9dED7+uK/SqwYMLAhdnGEWDMROG9Pf23VU8Pre7JHfERuNAoWKsM8z0XYuUN4/FSrsOmJ7n9aKxaL1n3ZqUBeYIz0/m2CCWm1hpoEOJ0ffduX8oEreBZpovtDpk86CWHbfpZqmtPZ8ZADzeBQ1LBvDo9tJOh155SrzZ6/33mhEbw9dfetPe02K9tAcbyIsrv7cxO7D0zFkEStR8WO+k/wNRyREjqrFlDkiteGerpkqCjkp6P8N8HyvFAEHpE/Ai9miHSu3It8dMRg2AaBQezSZuLWPEoi4SE=
+ ARA:13230040|1800799024|366016|23010399003|376014|11063799006|4143699003|261009223027099003|261021121427099003|261021123027099003|8096899003|13003099007|22082099003|18002099003|56012099006|261102123227099003|261022105027099003|261026140227099003|261028144727099003|10067099003;
+X-Microsoft-Antispam-Message-Info: 63IPvmJtJBsP1upOloAWBBEsxcXoMiJbUqKP/JRxgBFVwSVUUi6+cOgN1melx+J3+iM8Y77kDyKvVRRa/Tu0Skem+s5j3bk61DP8HaIMGv7oLcKNoOfcVYUDaxtnc+ZPMomvVNNXN+Tt9+9uVP1QbP85rU6JwM0nFDRt+5mDz4vpNreiIrr4d9JgsJQnE+uaFEWaDS6zgcJlA7s1myW7DW8LlIpSSJgJH5nPseLQnwPJU2dMsG2DLSIQovi8BVTlMJSZUQ5XNgYbL9xCsHclfXnk2I0djUmVXR0VEz6RotxeelNBoG4+mvDXr0E/Uz9D01YcQsPzA+BfEq2rG4U3nmJkPrCU1Svu+abDDpO+SzZ2nc5Tc5yBWYzq8W0ob+MEzkszQsc7I1XoN4ycheWB4embAopuMZ5Zz+IWVMTKxBwfOkUouE/pkPBfFmWT5NySTdFbIKGGtSCswNbTaBWZvgd70u6uQKVhaAfAcKIo1d3J40pzyirPlbWxgewE191r+HWI0r9ubwrucb4EODHFmXSd3UmfC/Wqm4GmcTKDyi2IzdT/WhZQjwYEcuqv8MFW+xRBoSfvk4PGW2zWEqQcYENuxeIymyxXB75TdeIZJhwcU179yOt4sMWJxEzjv/8g
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:DM4PR12MB5167.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(11063799006)(4143699003)(261009223027099003)(261021121427099003)(8096899003)(22082099003)(18002099003)(56012099006)(261102123227099003)(261022105027099003)(261026140227099003)(261028144727099003)(10067099003);
+ SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(11063799006)(4143699003)(261009223027099003)(261021121427099003)(261021123027099003)(8096899003)(13003099007)(22082099003)(18002099003)(56012099006)(261102123227099003)(261022105027099003)(261026140227099003)(261028144727099003)(10067099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?N0ZYcU9kQ3M5bWYvUXFGZDFjN1hiZTJjaDJrYUNVVm81MTlnUHFucDBvNW54?=
- =?utf-8?B?Mkg0KzFIUVl2eWVsSEhlbGUzeTRjSk0yMGRkUXk5SFRSdFg1THVWSktOeisx?=
- =?utf-8?B?S3g2S3NReGhLeDFmUkM3bmlpZFBqTHNuZlk0cGlURVp2S1dkWWdaOFBvbWxy?=
- =?utf-8?B?Q2gzZHlscG5JTzI5ZU1nUGVjMW1TRzVlbGNmek00dTFjTlprZnVzbU9ENlZX?=
- =?utf-8?B?N2Y5YzdHTHJ4QW1kQWRaQVVUSDg0RjhUVGxnOGFOZTIyYWUxaTBwU0ZZZkJs?=
- =?utf-8?B?c2k1UTdaOVFCRW1RTVpxTVE1bVk0cVNGMWZqcnBxTkpSVWdycGFockxYYTRI?=
- =?utf-8?B?ajNRMTZhUHhVOGxIL2tUM1NGa3MvRC96THppS01lN1E3cUdiV0gxcXpqMjJk?=
- =?utf-8?B?bENnUk8vWG1IOEl3WmYzWmlkR05TUmk3QWpLM3VBb3BudlNWc2VZaXhsUExx?=
- =?utf-8?B?U3MwOGs5T1RsT0JZNDlINTI2S21iT0Y1bTN6NVVqMUpmZ1F1Y2lGZFVFMTBx?=
- =?utf-8?B?QlVwYTIrWUY5amt2SFVOR2pPRVoyQUlsODVubmJTT0pESElVYVo5YWFuZDBa?=
- =?utf-8?B?clhCNk9xaHUxaVd5R1VWZm5vY3lxUmczVzZENVo0NmdtV3FuZ09uZ2prOUZE?=
- =?utf-8?B?SlpnbjAydWk2eXA3S2liaTZ5T3djbXdDQmczK0tPUGh3MUJ3blROR3VXalY4?=
- =?utf-8?B?Sm0rNDhITHVNVy9SSVVzV3IvT2xXSDJvMWZIdVVsb2Nrd0FsUUhhdmIyaWls?=
- =?utf-8?B?NkgwNEFuTHd1dW9wQTR6akF0cGhtRUJJaEt0Tis3UHByUFBPZlRtU0hmR1c1?=
- =?utf-8?B?d1BtaEtWUTg1TFZ1N0xKWFJvaFZmcm9FQUxxRUNERzhPN1NrZnJkaXNzajEz?=
- =?utf-8?B?Wm9sZGxrcGxHU1VTeUIzS0pxQklWSEFTUzhYcGphTGkwWktya1o1UzRCdTVX?=
- =?utf-8?B?VlpCamJiRk4wcEVUVUZqenVBcEZqOThRUjBxRVNITnRobFM3Y0EvYUUzTVlM?=
- =?utf-8?B?VEFzeUNUdTNUYkhVRjdiT1Vvbld6Ui9vYUZ5UGl6aHAyeG9jdzRudVVvTzQv?=
- =?utf-8?B?YitkYXVFTlBESUZ0NkxQWWwzS0NwMWRFK2lhbzJwZ0RDR2Y0LytYUENkOXRx?=
- =?utf-8?B?VkxnRGNxZDBZYjdZNjVNemFrelVTb3NxQldScUFtYTU3dFBScEZvWlJoZ3V3?=
- =?utf-8?B?bFZqN0VDUkwxSDhrVzlkL1BSeTN0WFM5MlhBZkd3Yk1iZG56K0EwREJscWhF?=
- =?utf-8?B?SUdFc0xrMVppUTFjdWxSS2Y5aHBoaTVYTkp4QmhrRWJUR0ZjTUFoa1ZoS0R5?=
- =?utf-8?B?SzJxYVVNUXdsdEdWTzFJMXVqeTI4RGxzQ1I3L1NWM2NFQ1FBQTFqM2VKRHRy?=
- =?utf-8?B?ZTdoeUZYNXZhblFKc2Jsd1Z3QXo0c21yT3pRV2g0UzBvUThkd1k3c3d2Q1BE?=
- =?utf-8?B?VG9lSjgwRFpZZmRYbC9QbjhlWlM1dHg3dzkvOWdZWE9QbDExa05YVEJHTnQv?=
- =?utf-8?B?bytDczlFc2pwTWpvTWxzbFlTd2JDc1pkSlk2R2pMZGJ4cHpsdTd6RGgralBM?=
- =?utf-8?B?UGhjZ29jaE5Hb0loc1JFU2VxVUxUK2tQRDVqWXdmVU5qY0piSjlCaDBQYmFR?=
- =?utf-8?B?UHlXUUkvOEFuVmlqMytxcDNDQ0k2bk1wTGZ1SEVnVU0vcHJGeWdvNmx5K3Vy?=
- =?utf-8?B?YWFjaDVTZkRvM1pNa2ZUUEFIZEJFdG9RbTIwclI1LzI1MEdmcHAvekR3VDNO?=
- =?utf-8?B?N2h1TDNFWXAxOUQzaVcrQmNhRUhxVUgzQ3hWZUdBKzdDc21WRVdTSlhjbE5N?=
- =?utf-8?B?dGVGckdic1hmLzRmU1lDZHowcmtNWkpsVzRBM0Y5M0VSQU5pNnRlM0hlWEo5?=
- =?utf-8?B?aEExQzB1Z3hjYjN2djBVZkF0NHZ4T3FGN1JlMldXdG5lUU5kcTJraElaZVFp?=
- =?utf-8?B?Q1NWRXJrTGN5b1BMTlRXQWU4S0N5REFRSkxxWTkvbEtvVGJXTnI1dTBweW5w?=
- =?utf-8?B?QzBrTUVwS0pNallSSWRsMzFEaWpXTmNQL1pZSzRvRlZKMStSUHd3cTVPSlB0?=
- =?utf-8?B?WEZDQ1BpVzJSSlZNSkRzWE5vSjhnMjhrTElqNHdtbGRaK2EydEh1ejc5MWdL?=
- =?utf-8?B?akx0blk0UjdsTUw3NTJMT3ZXV1djaTllSm5nV0hiMHlqdkRtK3Bwa0x4Mnov?=
- =?utf-8?B?WjJTZDZiNmQraHRxWER6c0l0Q1hBMzdIWXl5MmRtOTFpMHM2cUxTK2gxbHVk?=
- =?utf-8?B?aE5CdXBzNDFPYmpSczdnNFl2TGViQWI1UzlaV1gxZ0YyUWJiWnRKRFVuOEEw?=
- =?utf-8?Q?uIn75xXdz8Ub3PtdEk?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?WU1qQlN1eTVKaVZYa1hBRGtway9XZjdvNlpWNzQySEJ5TmFVbm9sTFpEazBD?=
+ =?utf-8?B?Vkw4QlJocHQ0WXZtTVFnRGdjWVArU05RSldDbEU2TSs5SlFVL2lpSEs4OW50?=
+ =?utf-8?B?RDcvSEVteU53R0RkUDNUOEswT1lGNjJDcWxwRkdQdjZhUGoyWHpXaEYzNGY5?=
+ =?utf-8?B?SE9teGlEWWkxSi84UEFadktZY3JUVG1oMkhNL3J6K1FmZjlOVVVKMTA5RGxX?=
+ =?utf-8?B?QjhYbnZWWGdPWTVvOUF3MnZVa2NyZnZvYWVIM3NjVFZmbGt4eHRDeTN5TlhY?=
+ =?utf-8?B?MmNtU3FLbnhFK3RNV25iS2RzYXNkTFRCWU1IVFQ5RjJXdFZ2NHg4WlZQL3NR?=
+ =?utf-8?B?OUNoSU9NWGhMTnp4TXJsRFpVVEZsdzBOcXozRExOUWIzUVAzb1d4YW9zNVp2?=
+ =?utf-8?B?SGlLalFUVlZCdnlLMExWR243dnJ2SkRuVFZjZmdTZDdMMlNCbDcrZ2lnZGRm?=
+ =?utf-8?B?RzYrWVNhczh2YW1aSmxPaGp4OFdqQ3BCYS9lbERQV1J3eWhHYVR0NlZQY3FG?=
+ =?utf-8?B?OUYwOVJRL3JPU0ZyczBqZExRbTN4NlBaQVBvQVZUOWRualVpL0h6YzRXMWVB?=
+ =?utf-8?B?OVhGRnE5b0puMmRBLzVjTSs4SEpnc3huVkhkTGNLa3ZUdzZQUlRRaGpRS0px?=
+ =?utf-8?B?V2dleStiSHc0eTZPZEpxbVpvSDFXby8rZnV6OEJHUHkyMmwxQlAycm5WeVdU?=
+ =?utf-8?B?YVRsZXNQK3BRSmc3akpMbXV1Mk9aeDg0dGljcHE0U09QNXpLekJTSmdsTHQ4?=
+ =?utf-8?B?R3A2MXJvZGpDc3Mwb2xXNGF2OWpOSTV5azJUTEw3ZlFsSTQxcUsydjN6dTZm?=
+ =?utf-8?B?NW1rZElua0VTT3MyZXVNdUlKQm5vendyd25ObWxiR2xVLzVGeExyNGlZUFRl?=
+ =?utf-8?B?cDRTN3AybnR5ZzJSN2ltNGsrWFFvbFRKZElGenRpbkV0MHlBTHByZHRkYnBo?=
+ =?utf-8?B?VlhEbmx6SFZZaDU4a3BQK05iZ01oK29hajNzM1BWVldWVVJHTkhxdzhiMVNV?=
+ =?utf-8?B?YS84aHVBT1lUbitJc1ZWRHdRcFFXWmU0R2dmUXVKOFhxcVRXV1NjaTF0dXRQ?=
+ =?utf-8?B?UnlSaHJjeHdMSFhUb0xXdVBSMi93ZEJvQ2VET25HNFhSZWk2VXRaRFVoYWY0?=
+ =?utf-8?B?NEUvK255cEZGMmgvRmpySlJCdTV1dVFES0RyaDJKRFhUOWorU3FubmpkcWhv?=
+ =?utf-8?B?U0QrSTRJT3BnMUphUFhNcnNhRXpqeWY3cm5KeHNRTHZsV3ZSbUFPa0hnT0cz?=
+ =?utf-8?B?NUM5dno2YkpnU3BOOEdYQjVCakhXT2tYWmZQTlgrUDBLcVF1T25kTElHNVlX?=
+ =?utf-8?B?b1JuL3ZQQTRZeXVLY1JtRmFyNVF2VEg4TDc2OHhsZ1dDdEVWWDd4WDZCeExF?=
+ =?utf-8?B?OEZqMjd2SlZ2a0dGREcrWTNCVmViNzU3Y1BEeFVjRStZMUJhWFcxZWo4NVJB?=
+ =?utf-8?B?S1kvZnFaN0F4R2pOYnlkV1l0TXlHbGtpWXdxTzBMcVJaV2JPWHBid2xYQWZr?=
+ =?utf-8?B?T0FRUGY3RVNSOHZoWlYvK3hWUmdjd3l3L09oNTFLYU5jTmt0WkxqVHBrYnVL?=
+ =?utf-8?B?SmdrUEc0SktsUjgwSTdzYTBGVGJvcmVWa1RHbEdWL3ROQ1FPTFIzbW8wc2I5?=
+ =?utf-8?B?aHNQYkw5c1QyaGw3cUZzdzdmVXEwaC9mNjQwTHd0RS85dERKaDVhVHlOdWx3?=
+ =?utf-8?B?QjNBOGp5Y0swUzhuUGNYT1ZvZ1pLdW9BdG9pamJGbGNzNHNFa3diYlI0UjVX?=
+ =?utf-8?B?ZHV3eEtERHMrTE5EZExGanR4M0d1YVlZUlhuQ3JBV2ZqU1F4MkJ2cmIzRmVO?=
+ =?utf-8?B?RXZjcVJHL1ZGRkZjS3hFNE9hby85OXVRcUJyeDRBb05DYldQRGRHT3pxQ1NV?=
+ =?utf-8?B?MzhiaE12ZjVCNEQvSVFHSVcvN2NmbTk4bzJ5VTcxNFJ5U202TjBQcXVEQnI0?=
+ =?utf-8?B?ZHVoTkdYSlVFQzk5ajNiSmd2Y2MweWlYczJYWXIwaUNRYmpkS1Zjd1hhN29B?=
+ =?utf-8?B?dUdrY01LTnh5NmVES1NrZ2p4UkIyRC9UU1I2SnZYMkJNR0NaU1I4WjA4bzFi?=
+ =?utf-8?B?RmFTMDNCM1g2cithLzVyd2JINzVKZDgzTXRhSnJGbHdJRERGZWw5M1Iwb3VL?=
+ =?utf-8?B?WG9CbEp1MytUWVY5V1dYNUtLOGg4K0w0K1p2Snd4cVg5VU5yZWh2T25hWmxK?=
+ =?utf-8?B?RlNaRDkxcEpzMTdGZlVLMlR0d3BadnJPdXEwR1VYWHRFSnFUKy96bmtLcThn?=
+ =?utf-8?B?VkVHYU5JZ3pQWXk2Qk0xWWp4d3NkVVloZzBvZFlMdVJhQkdHcUpLVlVRL0l4?=
+ =?utf-8?Q?+0ooq8T/cIpB0lUlI9?=
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6e8bf8fd-c0ca-45a9-75a0-08df57d49f9c
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3e4cd7a3-87d7-4374-b7d1-08df57d4bc78
 X-MS-Exchange-CrossTenant-AuthSource: DM4PR12MB5167.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 22:18:03.3734 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 22:18:51.8005 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: jDDob8B8qHBJ4ySvKKruSJWSY47THyNxOVtls6HhP2953n2QwylY189aLCWiis44
+X-MS-Exchange-CrossTenant-UserPrincipalName: i99Rd/ADTHyH8ZZ433pFN0HLGXIRSlBswUHdftEGepRa7qfcLarjFGFGUhM3xXYG
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS3PR12MB999241
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -141,52 +141,47 @@ X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---------------z07vVWG0V5rH9223BVJZjk2X
+--------------t7dhuzG2ztnRc4S0WGhSGffl
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
 
 
 On 2026-12-07 13:13, James Zhu wrote:
-> kfd_process_device_init_cwsr_dgpu() allocates the CWSR TBA/TMA buffer in
-> VRAM without KFD_IOC_ALLOC_MEM_FLAGS_PUBLIC. When not all of VRAM is CPU
-> visible the buffer is placed outside of the visible part and the GPU
-> mapping is set up for that location. amdgpu_bo_pin(), called to map the
-> buffer into the kernel, then moves it into visible VRAM, and the process
-> has to be evicted and restored to fix up the GPU mapping.
+> This reverts commit e5e12a10e817.
 >
-> The kernel always writes this buffer, so ask for CPU visible VRAM from
-> the start.
+> That commit moved TBA/TMA back to system memory on most parts to work
+> around GPU hangs after suspend, at a performance cost. The buffer is now
+> rebuilt on system resume, so keep it in VRAM again for GFX 9.4.2 and
+> above, unless apu_prefer_gtt is set.
 >
-> v2: new patch (sashiko-bot)
->
-> Fixes: fe5966d4fdcb ("drm/amdkfd: move TBA/TMA from system to device memory")
+> Link:https://gitlab.freedesktop.org/drm/amd/-/work_items/6116
 > Signed-off-by: James Zhu<James.Zhu@amd.com>
 Reviewed-by: Philip Yang <philip.yang@amd.com>
 > ---
->   drivers/gpu/drm/amd/amdkfd/kfd_process.c | 7 +++++++
->   1 file changed, 7 insertions(+)
+>   drivers/gpu/drm/amd/amdkfd/kfd_process.c | 7 +------
+>   1 file changed, 1 insertion(+), 6 deletions(-)
 >
 > diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_process.c b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
-> index 0f1a132ade3b..b9a94237d3c9 100644
+> index b9a94237d3c9..4e99e804dc8b 100644
 > --- a/drivers/gpu/drm/amd/amdkfd/kfd_process.c
 > +++ b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
-> @@ -1686,6 +1686,13 @@ static int kfd_process_device_init_cwsr_dgpu(struct kfd_process_device *pdd)
->   		ret = kfd_process_device_runtime_get(pdd);
->   		if (ret)
->   			return ret;
-> +
-> +		/*
-> +		 * The kernel writes this buffer. Ask for CPU visible VRAM, or
-> +		 * pinning it for the kernel mapping moves it after the GPU
-> +		 * mapping was set up.
-> +		 */
-> +		flags |= KFD_IOC_ALLOC_MEM_FLAGS_PUBLIC;
->   	}
+> @@ -1667,12 +1667,7 @@ static int kfd_process_device_init_cwsr_dgpu(struct kfd_process_device *pdd)
+>   	if (!dev->kfd->cwsr_enabled || !iosys_map_is_null(&qpd->cwsr_map) || !qpd->cwsr_base)
+>   		return 0;
 >   
->   	/* Allocate CWSR TBA/TMA buffers */
+> -	if ((KFD_GC_VERSION(dev) == IP_VERSION(9, 4, 2) ||
+> -	     KFD_GC_VERSION(dev) == IP_VERSION(9, 4, 3) ||
+> -	     KFD_GC_VERSION(dev) == IP_VERSION(9, 4, 4) ||
+> -	     KFD_GC_VERSION(dev) == IP_VERSION(9, 5, 0) ||
+> -	     KFD_GC_VERSION(dev) == IP_VERSION(12, 1, 0)) &&
+> -	    !dev->adev->apu_prefer_gtt)
+> +	if (KFD_GC_VERSION(dev) >= IP_VERSION(9, 4, 2) && !dev->adev->apu_prefer_gtt)
+>   		flags |= KFD_IOC_ALLOC_MEM_FLAGS_VRAM;
+>   	else
+>   		flags |= KFD_IOC_ALLOC_MEM_FLAGS_GTT;
 
---------------z07vVWG0V5rH9223BVJZjk2X
+--------------t7dhuzG2ztnRc4S0WGhSGffl
 Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
@@ -198,51 +193,46 @@ Content-Transfer-Encoding: 7bit
     <br>
     <div class="moz-cite-prefix">On 2026-12-07 13:13, James Zhu wrote:<br>
     </div>
-    <blockquote type="cite" cite="mid:20261207181319.4089368-4-James.Zhu@amd.com">
-      <pre wrap="" class="moz-quote-pre">kfd_process_device_init_cwsr_dgpu() allocates the CWSR TBA/TMA buffer in
-VRAM without KFD_IOC_ALLOC_MEM_FLAGS_PUBLIC. When not all of VRAM is CPU
-visible the buffer is placed outside of the visible part and the GPU
-mapping is set up for that location. amdgpu_bo_pin(), called to map the
-buffer into the kernel, then moves it into visible VRAM, and the process
-has to be evicted and restored to fix up the GPU mapping.
+    <blockquote type="cite" cite="mid:20261207181319.4089368-5-James.Zhu@amd.com">
+      <pre wrap="" class="moz-quote-pre">This reverts commit e5e12a10e817.
 
-The kernel always writes this buffer, so ask for CPU visible VRAM from
-the start.
+That commit moved TBA/TMA back to system memory on most parts to work
+around GPU hangs after suspend, at a performance cost. The buffer is now
+rebuilt on system resume, so keep it in VRAM again for GFX 9.4.2 and
+above, unless apu_prefer_gtt is set.
 
-v2: new patch (sashiko-bot)
-
-Fixes: fe5966d4fdcb (&quot;drm/amdkfd: move TBA/TMA from system to device memory&quot;)
+Link: <a class="moz-txt-link-freetext" href="https://gitlab.freedesktop.org/drm/amd/-/work_items/6116">https://gitlab.freedesktop.org/drm/amd/-/work_items/6116</a>
 Signed-off-by: James Zhu <a class="moz-txt-link-rfc2396E" href="mailto:James.Zhu@amd.com">&lt;James.Zhu@amd.com&gt;</a></pre>
     </blockquote>
     Reviewed-by: Philip Yang <a class="moz-txt-link-rfc2396E" href="mailto:philip.yang@amd.com">&lt;philip.yang@amd.com&gt;</a>
-    <blockquote type="cite" cite="mid:20261207181319.4089368-4-James.Zhu@amd.com">
+    <blockquote type="cite" cite="mid:20261207181319.4089368-5-James.Zhu@amd.com">
       <pre wrap="" class="moz-quote-pre">
 ---
- drivers/gpu/drm/amd/amdkfd/kfd_process.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ drivers/gpu/drm/amd/amdkfd/kfd_process.c | 7 +------
+ 1 file changed, 1 insertion(+), 6 deletions(-)
 
 diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_process.c b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
-index 0f1a132ade3b..b9a94237d3c9 100644
+index b9a94237d3c9..4e99e804dc8b 100644
 --- a/drivers/gpu/drm/amd/amdkfd/kfd_process.c
 +++ b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
-@@ -1686,6 +1686,13 @@ static int kfd_process_device_init_cwsr_dgpu(struct kfd_process_device *pdd)
- 		ret = kfd_process_device_runtime_get(pdd);
- 		if (ret)
- 			return ret;
-+
-+		/*
-+		 * The kernel writes this buffer. Ask for CPU visible VRAM, or
-+		 * pinning it for the kernel mapping moves it after the GPU
-+		 * mapping was set up.
-+		 */
-+		flags |= KFD_IOC_ALLOC_MEM_FLAGS_PUBLIC;
- 	}
+@@ -1667,12 +1667,7 @@ static int kfd_process_device_init_cwsr_dgpu(struct kfd_process_device *pdd)
+ 	if (!dev-&gt;kfd-&gt;cwsr_enabled || !iosys_map_is_null(&amp;qpd-&gt;cwsr_map) || !qpd-&gt;cwsr_base)
+ 		return 0;
  
- 	/* Allocate CWSR TBA/TMA buffers */
+-	if ((KFD_GC_VERSION(dev) == IP_VERSION(9, 4, 2) ||
+-	     KFD_GC_VERSION(dev) == IP_VERSION(9, 4, 3) ||
+-	     KFD_GC_VERSION(dev) == IP_VERSION(9, 4, 4) ||
+-	     KFD_GC_VERSION(dev) == IP_VERSION(9, 5, 0) ||
+-	     KFD_GC_VERSION(dev) == IP_VERSION(12, 1, 0)) &amp;&amp;
+-	    !dev-&gt;adev-&gt;apu_prefer_gtt)
++	if (KFD_GC_VERSION(dev) &gt;= IP_VERSION(9, 4, 2) &amp;&amp; !dev-&gt;adev-&gt;apu_prefer_gtt)
+ 		flags |= KFD_IOC_ALLOC_MEM_FLAGS_VRAM;
+ 	else
+ 		flags |= KFD_IOC_ALLOC_MEM_FLAGS_GTT;
 </pre>
     </blockquote>
     <br>
   </body>
 </html>
 
---------------z07vVWG0V5rH9223BVJZjk2X--
+--------------t7dhuzG2ztnRc4S0WGhSGffl--
