@@ -2,53 +2,54 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FF27606A31A
-	for <amd-gfx@archiver.kernel.org>; Fri, 11 Dec 2026 16:03:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1466606A31D
+	for <amd-gfx@archiver.kernel.org>; Fri, 11 Dec 2026 16:03:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=b+YOEWXb
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=b/9nn5Nb
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id AB2571134FA;
-	Fri, 11 Dec 2026 16:03:25 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 55E6810E9D8;
+	Fri, 11 Dec 2026 16:03:30 +0000 (UTC)
 Received: from CH5PR02CU005.outbound.protection.outlook.com
  (mail-northcentralusazon11012009.outbound.protection.outlook.com
  [40.107.200.9])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D0F6610E9D8
- for <amd-gfx@lists.freedesktop.org>; Fri, 11 Dec 2026 16:03:18 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2B2B110E9D8
+ for <amd-gfx@lists.freedesktop.org>; Fri, 11 Dec 2026 16:03:24 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=sSlEHpK+7UZukMw4eOIMpzkpN22qxT59GM/9KtlI6qhZVSZl13duha6WzvbntERmPjIEQeKGS5IKSgu+EO2DdPzsSDj+xQV2Q2i8HsIQlFACtVn8tRxMlnDPzkzFHXmz1DU3xrDltJIwdQwRrCqzjAaoecnovwTB2nU1wHoU/3V/KFqljdJR48rnJzOHAfzCxhfvwrgyIa60T0ww9T7cAVMgzvE+va/7H2iakh9zW/6hehTPX1GIqZQUa1+lH2Q1iIaRfbziDpt7q9tyF9TJKzEA0UAPYWcoq9TNbXL4Y3Zs1OKtECzafBaWvSX/vcpWeZeueAzol0EGhZGe7lxdUw==
+ b=YJsWmWaZW9SYxKijyNLSw+vtyul1e6k8cZDTYLo7d0GG9tyy3DIC6fzEq91sXQEcarsTN5Bh7zj3I3E1wnATN3jg/QfLAq3QkDLH2XKvlBGLUqej8iz0hjN1eq8BAp482qGP2oOQjFd0DQyjQ0EKj+6D81qyA/YhGYysekZhNKjRemRWXJdVjLLybb1pGXJaN43VeTmmNQPnVAjeYOsPRwhcIp9eQV17ebmhF6R+KTvy6aElHBUwgtDPulKALhqR0Yrgp7C4nmlAELh791bnyR5lClHaEasFA62hrrx3MzqlY5ke3JC2MqjJ5dAGSmDUEmlRuM06w/m7vu9XUhhI9Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=9w3zghNzzcEjeyHx3LzZVKCH2tHOCh2MdEQNVUyPASs=;
- b=w5HW7sHnjw+6HQ4dgDYY4DY3PtlTjxcoBfejqIqwVB/UAGn2/0RrKAzpwmYx1wvmPs7kq8i3Rn/p6f7hideh/3aSgdyeFie3Qeg2Fb6x3CeCliJSt/9eeKVccGYi4a4YaQuLuxviJQ51ZBSzTcNtrGj/BbFB87Tqa1jAIM2wjMQW8hVj5U1tPXvawwdSTUUnRDbdoMsKkOmmZ9wfoJJIwKbgn78i7FheIhNkqJv8x+6Rjm+ZD1sqK49k9rkopD4FgrfMSrHpBVhx3wSpA/NS+dY1k/7+RHSnC25pvd1fze2Pcv401EYP6f6BqFZCTXD3j57rKlLyIUBmHtkZBDBlEw==
+ bh=FQU5/bBxT/dXbncpWymuY1JJPlq5+OjkIb+wGYB8174=;
+ b=BzmWaxlqtMZ7K0UnPgilBF6DXr5jc2m79MPjhv+S9ORCoMxXzkMs2avxGcWcPpKXxptInAdwGdr0a7U8tB5elSEo1L7SlH7e9RTzTrEZs9vfipIE0840nQB2eY7952HbU+S935dV/WxVnqByFu2sQQU24noTnlEANN3nGtjzZImxH/p+Uu7avTB0xJGdAQHyQCADkKf+nhKbJxvvKTNYNvKxVDxPbBZx/T4HEkAg0KdlCrgQd+3m3FD09h2kx8nIABwox+13r7bWgnug038yJ5Igy7qinPAOiHVteJaEhNXkjkWFQc8dnlly1NYyGQn4YRK8CnInvl3YFPN+vDO8Gw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
  header.d=amd.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=9w3zghNzzcEjeyHx3LzZVKCH2tHOCh2MdEQNVUyPASs=;
- b=b+YOEWXbJEpBc09dZXtOGhSXi1IkL6LpS/B77k0vdLdp1VG/nLRA6cWD0p+NLfCevDxkcSHflOGQPAWCOrJL/uEhutAJPTI+oZL4Rh+YYAWwKTYAXpDvTPyNP6xe+nDc4ai2didEyrhkmwcmn4vATkx59GglKNXmGBzr6yfhYK8=
+ bh=FQU5/bBxT/dXbncpWymuY1JJPlq5+OjkIb+wGYB8174=;
+ b=b/9nn5NbOypSdhF9YOvLGWVccmHfAs99NxReF5ZerOwFEaPNuHGCfqzTATirA8oG9ZitMFTW08A9DN/yVLzRBh/ppV18IMjB2yIgfiJnrIzdbri7STCHcAjRGwCjv9HjyjPzC0HD9BLn1KJDXY/L+azmI2m9Vrq1i4ZomYg3rhw=
 Received: from MN0PR12MB5978.namprd12.prod.outlook.com (2603:10b6:208:37d::10)
  by PH7PR12MB6418.namprd12.prod.outlook.com (2603:10b6:510:1fe::18)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Fri, 11 Dec
- 2026 16:02:57 +0000
+ 2026 16:03:02 +0000
 Received: from MN0PR12MB5978.namprd12.prod.outlook.com
  ([fe80::df7d:bdcf:b449:407b]) by MN0PR12MB5978.namprd12.prod.outlook.com
  ([fe80::df7d:bdcf:b449:407b%7]) with mapi id 15.21.0688.011; Fri, 11 Dec 2026
- 16:02:57 +0000
+ 16:03:02 +0000
 From: "Dong, Ruijing" <Ruijing.Dong@amd.com>
 To: "sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>
 CC: "amd-gfx@lists.freedesktop.org" <amd-gfx@lists.freedesktop.org>
-Subject: RE: [PATCH v3 7/9] drm/amdgpu: wire NVE into IP discovery
-Thread-Topic: [PATCH v3 7/9] drm/amdgpu: wire NVE into IP discovery
-Thread-Index: AQHdiNvLAkW0Y7nSMkGds2HSBf9bKbdWq6+AgAFT4RQ=
-Date: Fri, 11 Dec 2026 16:02:57 +0000
-Message-ID: <MN0PR12MB59787F01AFF66A31C889D62995532@MN0PR12MB5978.namprd12.prod.outlook.com>
+Subject: RE: [PATCH v3 8/9] drm/amdgpu: add NVE queue types and context support
+Thread-Topic: [PATCH v3 8/9] drm/amdgpu: add NVE queue types and context
+ support
+Thread-Index: AQHdiNvR9jHSV9j+9EmpKyAr3Rzq17dWq9qAgAFTsbo=
+Date: Fri, 11 Dec 2026 16:03:02 +0000
+Message-ID: <MN0PR12MB5978D291D0BB68AD24FC917895532@MN0PR12MB5978.namprd12.prod.outlook.com>
 References: <20261210192156.2354487-1-ruijing.dong@amd.com>
- <20261210192156.2354487-8-ruijing.dong@amd.com>
- <sashiko-outbox-261948@kernel.org>
-In-Reply-To: <sashiko-outbox-261948@kernel.org>
+ <20261210192156.2354487-9-ruijing.dong@amd.com>
+ <sashiko-outbox-261950@kernel.org>
+In-Reply-To: <sashiko-outbox-261950@kernel.org>
 Accept-Language: en-US
 Content-Language: en-US
 X-MS-Has-Attach: 
@@ -57,59 +58,59 @@ authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=amd.com;
 x-ms-publictraffictype: Email
 x-ms-traffictypediagnostic: MN0PR12MB5978:EE_|PH7PR12MB6418:EE_
-x-ms-office365-filtering-correlation-id: b0f1a25e-2091-4e73-31c8-08df57a03944
+x-ms-office365-filtering-correlation-id: fbca26c0-af6a-4e45-a082-08df57a03c16
 x-ms-exchange-senderadcheck: 1
 x-ms-exchange-antispam-relay: 0
 x-microsoft-antispam: BCL:0;
- ARA:13230040|23010399003|1800799024|366016|376014|18002099003|38070700021|22082099003|260925021311599003|261022075727099003|56012099006|260925022911599003|260925021911599003|10067099003|261026121527099003|261021123027099003|261026140227099003|261022105027099003|261021121427099003|261102123227099003|261028144727099003|261009223027099003|5023799004|11063799006|4143699003|6133799003|13003099007|8096899003|3023799007;
-x-microsoft-antispam-message-info: zGvcMzi4FhNHLK+oz00phO9SYrQYgSwtkPmKpD94gLWPEkoDbMK7Yk5Ve3khmVj6nGmeQuE/OF7E3Gd82FqTS8hedMSBBaOhDvyDg7O+Xv3MEgSQQkveJhB10xjgmlEeufJ1HQJDcOUeDBCitDcALkFzQyrJ2fjiNJmaJ8HvXqOsZ4z2z8opx5VOS0xmVaAbWH8YwcIOrnfdNY5asATguWYKpY/4iUJBWoBFH0kqvfXoVKxCIoJ5D4EfAJlOt5sHCrWHyj0HUIU0Lzt80tobXUAonl4C3crumOB83MxjmbSpfcQKWZk6tzt7sdi/w/0cL0CaadTZorowh7qCNpdFesSv9b/oq2RfBk7sq0IxomnZGmIjIc39o94Z2Zg1tVoDm+ssEhI+VLpNagk+aX4UNkxwl7gjTT9Map3gBXcmZ2JqJVcHU91v4ARXBj0SyZeI9qoMg8/z48bZnIP3XdbjIw3qGvKerQOpjGyAxAxJtuKiyO2+GZ8+twKRx35M7x1OZqsgwTzOx0W0lRlGoYJercxBqink9Yf4DAsGG6NB20AW/AydQAj3fc9Rbw2Nm9vQZBhjUbqgXWV8HEV90Uhun0GHKGsoEH0O0Fj4zXc/cfm3+/HR/DcnZScdMzwls51DN9PTslZYGwq4d/8DalhzFrpEGpamVQTaf+nrfsSI/KI=
+ ARA:13230040|23010399003|1800799024|366016|376014|18002099003|38070700021|22082099003|261022075727099003|56012099006|10067099003|261026121527099003|261026140227099003|261022105027099003|261021121427099003|261102123227099003|261028144727099003|261009223027099003|11063799006|4143699003|6133799003|13003099007|8096899003;
+x-microsoft-antispam-message-info: eM/mdoJ2ljAUBFT4FwfxfoYkVRHwP5BWgz49TwCOWAbR7qoiY9fdPEx/2HrR6FWTfxpKYnCg4qFELxCqtFp8l1PfulEJs+ROW5pyk2pDzUpMHqTnjoWyKcxBpJLztWK4Ya2GIAFbFiFEyOgG14WqEFPcoGNl9TiVJXhk/41ldzVPZlSbBaKGjgG/Zxv9qrTQQxWJQ/5YLBqcdLftc3YcN6sEZM6fw/PigsjjGMgdbtb2ZVb9JOW2n754/cz9pAP0EOckadmpAq/xi2oGw7Ctb5sO9H2ax2oLlgJzDNW1coDulBDNQuX5Giz0+TUH9bkTatYYQsd3swlpHO9N0ZA+DydCc/PGZRarVeNKTwnsjn7H7psy61f2Wf9MwiddmaPc+nVeq+b6VoLqzmlT90yQWKzsGFzEbCv5ciCxvk0yT42dEANuvpknP6nklfW1/vH5qQzWNELaaxI5F2nFw/LJM+w2dOFiKk6rs+UG8djF+gdEqYB2930j3vilBCymBpIisRLC5IsRaAELYMVOBpyqUdwAjlqKiDRMbs+gl0n+a1kAH71815IsAYf/bU0E+4gP0aSHzHJWzYWcsfIBGqcoEiSovfOEW/P0fL3Q8e21V70oiId87ysO3dCq9nb5NrpEtYxLmXRRJaIdcu7J+43rnYtHFr51R8mBpVJX8wFuRc4=
 x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:MN0PR12MB5978.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(18002099003)(38070700021)(22082099003)(260925021311599003)(261022075727099003)(56012099006)(260925022911599003)(260925021911599003)(10067099003)(261026121527099003)(261021123027099003)(261026140227099003)(261022105027099003)(261021121427099003)(261102123227099003)(261028144727099003)(261009223027099003)(5023799004)(11063799006)(4143699003)(6133799003)(13003099007)(8096899003)(3023799007);
+ SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(18002099003)(38070700021)(22082099003)(261022075727099003)(56012099006)(10067099003)(261026121527099003)(261026140227099003)(261022105027099003)(261021121427099003)(261102123227099003)(261028144727099003)(261009223027099003)(11063799006)(4143699003)(6133799003)(13003099007)(8096899003);
  DIR:OUT; SFP:1101; 
 x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?WWoNL16/gVi2O2/MHMm5bquPj0qINKPUdsoO/P1i0EmmFSkpAoHK//0biZPY?=
- =?us-ascii?Q?IWIRQ3f/s6pwrkpcFxGSEFhtniXMLXSQRROqFO4dyxaBv1rFkZdHAlBbTCxt?=
- =?us-ascii?Q?9AUTgAc8eh1pAcw/Dp5cKw4sfXmeZKygkJUFzN3XpDeSf7TEZR7gWX9rb1PA?=
- =?us-ascii?Q?kSUWR5U6caaYW7zmvyXM1nGXH0YsL8Lia/4cm3vUsQsri+1v4PJhmNmQmlxT?=
- =?us-ascii?Q?NxMCJIgk/kXpPPxSRv+C76s7Ii8W6rF2goRlDyNIpETi9m6fyfIN14I8LnFL?=
- =?us-ascii?Q?IbcvXW01OBzYZIucypgvTDbL7fPTAfAMMO/4wCU4ouFZiuVQqGbHS4N/kK+6?=
- =?us-ascii?Q?P5cOyGblXgYMFdru7P0jW6l10qpVLkRFHuYA7VHqm+XlLwb8fg2komD+ySxE?=
- =?us-ascii?Q?yhiGKAdimK3f1FRAaaHzg8TPSeTpGSUEDhe8Z7dZb0+8iHdLwEIDm5JOf2H8?=
- =?us-ascii?Q?PZ5ce0i2rCc4KQVCDZdlEJJJvGwcGMG26/kOEzSOSSpaWft2pqTwF7Zq7kmw?=
- =?us-ascii?Q?r7QMSXAyk10cif9DXZOcTQzsL3xowlpD6QQ3vvXUPWEVUZY7xoCDRkqAWkc4?=
- =?us-ascii?Q?9vTjnMJm4+GELCXJW5VWOS3215l5QZbIch+69Zm2bMot2qTcx+phH99yazOo?=
- =?us-ascii?Q?kZis/BZGEQkIyVNLr8jkh6MN2QngTWN4Cg0g5RD+4utGVGftHD7R3vM+a2hV?=
- =?us-ascii?Q?KIGvrgKY0qzI4aPPZou6ikhZE5mRXRv4jHHaWr0g5GeNvEo9bsraod5+l3w1?=
- =?us-ascii?Q?QQzyT1lQvo1gN1Nl3PJtkrNlmbgnM9p2eMZSGRI3ypm9BMcxuVSd4F9hKmIQ?=
- =?us-ascii?Q?uk9BXrUCwhjJSp7ep3YNGk8ANUJ5phgzbVnEeyo+Y2L6iWI8oweoJw3s420p?=
- =?us-ascii?Q?x6rmXm2QNR3XSVWS1Rqk7UeL6Njph5IGJ9P9QnXPe5gryErkeCHVktc2pwk+?=
- =?us-ascii?Q?y69CBZNlN3t2onL3zef5TZ5x/FIL9TOjJkRD4i+S/FTcZXbtgXWC0pM+yrD9?=
- =?us-ascii?Q?afiGHoK7YlQVk81z6xcb/hiVlK+bMtZ2fjlXIwdPwS7eVZP9Ws1Nz5xX6kdr?=
- =?us-ascii?Q?zwz7o2SQldKnoWk5IWcQJT46vNY5ql8c4M5v2F9tlI2IR3Ovisf0HcXDwciE?=
- =?us-ascii?Q?B6dOiQyGJsCOrJ5rg9kibgWKgbauuVpj3mVtcqZSp0NcJny5FIk6y6Ewioib?=
- =?us-ascii?Q?urUK48+Gf3IhhrGINEd9xSorKgU07bn+UzwNp2oJv8h4wuv77HvySKSzvjaX?=
- =?us-ascii?Q?iSILgIMjeZaWgO/FHwVgTAbdjrr+dY30iJx7Qo1/SnCty0hwLHWJKLyXwf/F?=
- =?us-ascii?Q?XQy/3EQGY7VN5uo1y/EqQSfFnN3cwzU6YPuZFpH8p85yXiX3OhLfmm1+jiRk?=
- =?us-ascii?Q?V9FrnLJBaVxKghOwMcGQtNsn0nfyJPJ/tu/iWp8c09UduSH4+THgX+dV97Ih?=
- =?us-ascii?Q?rKRIX/KxBr0ekjjDE3A/rtlN/DjMLD9nTMsg0sJ66AI+vMCtiXCqMvcgQ3wJ?=
- =?us-ascii?Q?XocMtjnwvLxJJiv4D2lcX4z1/ac7Rb5K1Sn+4SfJVrI3ECUcWUULvwKMmqGb?=
- =?us-ascii?Q?w77V6YSwHmGbqi8dbYCQupYIYlz3s7rapvp/mc36EJz+AVTa7RmjM7Rzj6up?=
- =?us-ascii?Q?kdt/Zxg8quk5hD+UVFJypJvE/Si7l8EM1ROSAw/0wAquRRsEqpPSc+gj80Vf?=
- =?us-ascii?Q?yNRRqfmDFRuX8O6q/aHeblaZJndNe5ZdP4/G/1pKmu3Faw9J?=
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?vAMhmvgUdpELxGPSZgBX1zz8ID+SOTtRIxi0ftVCYpY2NPFpUPIhZAg5a5w0?=
+ =?us-ascii?Q?7mj2sfpUy/jd2ChETHhxmVTm6MfnzgNBK2Ng247YDzkAgtLd9im8nHWD+5JD?=
+ =?us-ascii?Q?AxbZCb35sELngz8pmyWVGsVJT8+D2ZXImrWoUReDBitXul/2rAleWouZ0isW?=
+ =?us-ascii?Q?yVh4KogWJhNzxkHA0rNUNHZ/ciXPy4G82uQaiVJXlkzK/seuwXBHRDATheel?=
+ =?us-ascii?Q?v8zRbBZXUXFrU3yzKGkXFJJ0kyOlOvr1cCTg8jALXHfGjGdKUK1l4FnecfVB?=
+ =?us-ascii?Q?U6Le5kaLsvZE/JHsQ83kdFsWxoePbgZeuZTYhPf6ucyuSlcD0ctakPP5fx9h?=
+ =?us-ascii?Q?254jxuvfm/7OJBySU5nrHfuHoQ9cD/Zhwpm+MXf0PAITCy8sSv4QtSOCcj/d?=
+ =?us-ascii?Q?AfCrei29fGHYD9rE8dNji9+jcKXkpE57J6znnqeZKkCMJpRsE1OmWqI/bR+2?=
+ =?us-ascii?Q?+FP0ec0wq9EoE3zUcJb1GCAKM9Gs0lk/cKkB5em80KDU2wJJoJtan8b5dxNG?=
+ =?us-ascii?Q?GCk06d6mGhivCFp2MbE9g8zBegjp/0d9gX/fgoPRWi5U8QgWVh1cpmjLbohU?=
+ =?us-ascii?Q?BmDSKYuwEpIPy5eKUGdLcmIhtfP/fdoo5uCvYuXIlZM5GpTgFVLzlLKdL+vZ?=
+ =?us-ascii?Q?GHF3VGLjFHZBQShbKRt4KX1K7D0P388lpVZb5dulPWytiiBMNVDd/v76ICbv?=
+ =?us-ascii?Q?vcm++7LT2NTK/GzFKQaqlRYz6eD6gCZEE7++Ip+dhVZy8PizsFYIKZnziOX7?=
+ =?us-ascii?Q?rqTJcnE/q90HVJngcorJvDxi1REPVF6P/oNeluOIztkT2ETWAe3Y8sQxt834?=
+ =?us-ascii?Q?MHDGhPPMmZZ9MgYptcFKzWy+XWiLH5+BKO9UwEDH8xGukYpWZC/pFfx6flEf?=
+ =?us-ascii?Q?vyALRuMQSOxBFvHDXXJzPKG8CFb5g6Y+wSJksHwIUvuhB+THW5UdUkqemQVI?=
+ =?us-ascii?Q?mpa+eyh0bHf6ogRcKiY9vcXkZ3CxwFgIJl7UCbqrX79X18RHxItn7i8++MUI?=
+ =?us-ascii?Q?Dkpz7c/GI7u7AJ+rG4qoB+RLylABRQ6TR4jlVKEdD4GF/wit3iWDakTK6mW/?=
+ =?us-ascii?Q?mDaqJVGt010vrsrJvb9j5dJl+Cz819IZL3AhOUcS0/rZY9qwzTatxCLDC2K+?=
+ =?us-ascii?Q?BOrqThjjOjrBAcFpMuARs3uf2ox6x5uJo4raYivjkR8jcHgbc3rg16X/bKun?=
+ =?us-ascii?Q?ff16wz3ZgApOc48va51lMavM67eXkVSHbjGXBXnsS2d7pJQwUucaSMIYxA57?=
+ =?us-ascii?Q?Pn4LvqxEbV43QlL8juAtary4a9OmGKrQO5MO2gxVoXUbJqdj4uQG5CQdciSG?=
+ =?us-ascii?Q?M87GjGxya/scCBdFXo6G90u792IsB4gmhF1a/IW6lYITAPpdxJbFvAOuv665?=
+ =?us-ascii?Q?L4TTlGNIVndzD816PyxSi3MC0PmSbLEX7fm2i9D6VmRK3UwewqgdnYI8H4IQ?=
+ =?us-ascii?Q?beMwxLfhNpkE+hV4Xb1bAs8KQ65jleDqhYXYI3NY5pa0tq6NQt5jRGrD0NJf?=
+ =?us-ascii?Q?gwCRPHWQk/fP7/gxn4gqkeiBFqtBiDyhkGJpOgj2R3hw2HrGLqumZScuqg3Z?=
+ =?us-ascii?Q?H299S0Xh6eJHuYDzbRnI5o1MAR+TuTlBEf/YQ60HDjcqqopL6nICHDEQIcTL?=
+ =?us-ascii?Q?SROf6pTicw61qKZLbJFvMEkNDIdX6VhaPRhhHMxenGY+Rj0mUYh066U8+vg+?=
+ =?us-ascii?Q?iyaV/4nIINMsx1IQy/DbcRVDckkQlMynNlMjkHRCurpX6wR5?=
 Content-Type: multipart/alternative;
- boundary="_000_MN0PR12MB59787F01AFF66A31C889D62995532MN0PR12MB5978namp_"
+ boundary="_000_MN0PR12MB5978D291D0BB68AD24FC917895532MN0PR12MB5978namp_"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-OriginatorOrg: amd.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
 X-MS-Exchange-CrossTenant-AuthSource: MN0PR12MB5978.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b0f1a25e-2091-4e73-31c8-08df57a03944
-X-MS-Exchange-CrossTenant-originalarrivaltime: 11 Dec 2026 16:02:57.6818 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: fbca26c0-af6a-4e45-a082-08df57a03c16
+X-MS-Exchange-CrossTenant-originalarrivaltime: 11 Dec 2026 16:03:02.4167 (UTC)
 X-MS-Exchange-CrossTenant-fromentityheader: Hosted
 X-MS-Exchange-CrossTenant-id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: wQ9E6FUAqGVru+F4ZbHuAAzh9ou4S0sAJMORBwKPCtPZ+fZFCO+82S7dFwCz/Xdw
+X-MS-Exchange-CrossTenant-userprincipalname: ewojWYetBNA6TDhHSLuBtw/2qE5hzBWv+ZQTz3wMrXvBI8AaxjG0/Ke3o0TfYh+T
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB6418
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -128,245 +129,116 @@ X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---_000_MN0PR12MB59787F01AFF66A31C889D62995532MN0PR12MB5978namp_
+--_000_MN0PR12MB5978D291D0BB68AD24FC917895532MN0PR12MB5978namp_
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: quoted-printable
 
 Thanks for the review. Replies below.
 
-> - [High] drm/amdgpu: missing HDP flush for VRAM-backed NVE context BO
+> - [Medium] drm/amdgpu: NVE cold wake in nve_v0_5_cold_init() races peer r=
+ing submission
 
-Same as on patch 6, as a correction to my earlier answer: will be fixed
-in v4 with an HDP flush after the CPU writes to the context BO and before
-the CMDQ_WPTR and doorbell writes.
-
-> - [Medium] drm/amdgpu: leak BOs, rings, and firmware on nve_v0_5_sw_init(=
-) error
-
-Same as on patch 6: will be fixed in v4; nve_v0_5_sw_init() will undo
-what it set up when it fails.
-
-> - [Medium] drm/amdgpu: leak adev->nve.fw if probe fails before nve_v0_5_s=
-w_init()
-
-Same as on patch 4: will be fixed in v4; a new early_fini will release
-the firmware when sw_init did not run.
-
-> - [Medium] drm/amdgpu: NVE reset paths race with direct IB tests and sche=
-d wqueue
-
-Same as on patch 6: the overlap with the debugfs and delayed-init IB tests
-exists for every per-queue reset, because amdgpu_job_timedout() does not
-take reset_domain->sem; amdgpu_vcn_ring_reset() is the VCN equivalent.
-
-> - [Medium] drm/amdgpu: stale NVE pg.slices mask across non-S0ix resume
-
-Same as on patch 6: will be fixed in v4.
-
-> - [Medium] drm/amdgpu: nve_v0_5_ring_doorbell() may sleep under spinlock =
-in SR-IOV
-
-Same as on patch 6: SR-IOV VF is not part of this series.
+Same two cases as on patch 6. On the normal path only ring->wptr_old can
+go stale, and no NVE path reads it. The other case needs a failed
+power-on first; the failed job times out and the timeout reset rebuilds
+the ring.
 
 Thanks,
 Ruijing
 ________________________________
 From: sashiko-bot@kernel.org <sashiko-bot@kernel.org>
-Sent: Thursday, 10 December 2026 19:43:17
+Sent: Thursday, 10 December 2026 19:43:53
 To: Dong, Ruijing <Ruijing.Dong@amd.com>; amd-gfx@lists.freedesktop.org <am=
 d-gfx@lists.freedesktop.org>
-Subject: Re: [PATCH v3 7/9] drm/amdgpu: wire NVE into IP discovery
+Subject: Re: [PATCH v3 8/9] drm/amdgpu: add NVE queue types and context sup=
+port
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [High] drm/amdgpu: missing HDP flush for VRAM-backed NVE context BO
-- [Medium] drm/amdgpu: leak BOs, rings, and firmware on
-  nve_v0_5_sw_init() error
-- [Medium] drm/amdgpu: leak adev->nve.fw if probe fails before
-  nve_v0_5_sw_init()
-- [Medium] drm/amdgpu: NVE reset paths race with direct IB tests and
-  sched wqueue
-- [Medium] drm/amdgpu: stale NVE pg.slices mask across non-S0ix resume
-- [Medium] drm/amdgpu: nve_v0_5_ring_doorbell() may sleep under spinlock
-  in SR-IOV
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] drm/amdgpu: NVE cold wake in nve_v0_5_cold_init() races peer
+  ring submission
 --
 
-commit 74848aebe89998407234a7834177671fd4b44cc0
+commit 3ccb6d1396c290b0fb8288a2c079631c7fcef409
 Author: Ruijing Dong <ruijing.dong@amd.com>
 
-drm/amdgpu: wire NVE into IP discovery
+drm/amdgpu: add NVE queue types and context support
 
-This commit maps NVE_HWID in IP discovery, counts NVE instances during
-register base initialization, and registers the NVE v0.5.0 and v0.5.1 IP
-blocks when detected.
+This commit enables user-mode context entity creation for the NVE queue
+types, adds their engine names to fdinfo, sets the per-engine ring IB
+limit and scheduler submission depth, and wires up NVE ring reset
+reporting.
 
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c b/drivers/gpu/=
-drm/amd/amdgpu/amdgpu_discovery.c
-> index 495a4e966d229..8122716351f3d 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c
-
-[ ... ]
-
-> @@ -3486,6 +3500,30 @@ static int amdgpu_discovery_set_ualink_ip_blocks(s=
-truct amdgpu_device *adev)
->        return 0;
->  }
->
-> +static int amdgpu_discovery_set_nve_ip_blocks(struct amdgpu_device *adev=
-)
-> +{
-> +     u32 ver =3D amdgpu_ip_version(adev, NVE_HWIP, 0);
-> +
-> +     switch (ver) {
-> +     case IP_VERSION(0, 5, 0):
-> +             amdgpu_device_ip_block_add(adev, &nve_v0_5_0_ip_block);
-> +             break;
-> +     case IP_VERSION(0, 5, 1):
-> +             amdgpu_device_ip_block_add(adev, &nve_v0_5_1_ip_block);
-> +             break;
-
-[Severity: High]
-Does wiring in NVE v0.5 miss an HDP flush after CPU writes to the
-VRAM-backed context.vcpu_bo?
-
-amdgpu_nve_sw_init() allocates context.vcpu_bo with
-AMDGPU_GEM_DOMAIN_VRAM | AMDGPU_GEM_DOMAIN_GTT, placing the scheduler
-command ring, completion fence, and per-queue ring_ctx in VRAM behind
-HDP on discrete GPUs and passthrough APUs.  nve_submit_cmd() writes
-scheduler commands into context.vcpu_bo and immediately writes
-mmNVE_SCHED_CMDQ_WPTR, and nve_v0_5_ring_set_wptr() writes ring_ctx->wptr
-and immediately rings mmNVE_SCHED_DOORBELL_SET without mb() and
-amdgpu_device_flush_hdp(adev, NULL).
-
-nve_init_cmd_queue() and nve_v0_5_reset_queue() have the same gap.
-Without an HDP flush (or allocating context.vcpu_bo in GTT), NVE firmware
-can read stale command descriptors or ring_ctx->wptr values, causing
-init/reset failures or timed-out media jobs.
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c b/drivers/gpu/drm/am=
+d/amdgpu/amdgpu_ctx.c
+> index 2f03492336956..6d0f9d0a1975e 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c
+> @@ -44,6 +44,13 @@ const unsigned int amdgpu_ctx_num_entities[AMDGPU_HW_I=
+P_NUM] =3D {
+>        [AMDGPU_HW_IP_VCN_ENC]  =3D       1,
+>        [AMDGPU_HW_IP_VCN_JPEG] =3D       1,
+>        [AMDGPU_HW_IP_VPE]      =3D       1,
+> +     [AMDGPU_HW_IP_NVE_DEC]  =3D       1,
+> +     [AMDGPU_HW_IP_NVE_JPEG] =3D       1,
+> +     [AMDGPU_HW_IP_NVE_ENC]  =3D       1,
+> +     [AMDGPU_HW_IP_NVE_VPP]  =3D       1,
+> +     [AMDGPU_HW_IP_NVE_AES_0]        =3D       1,
+> +     [AMDGPU_HW_IP_NVE_AES_1]        =3D       1,
+> +     [AMDGPU_HW_IP_NVE_VPP_ML]       =3D       1,
+>  };
 
 [Severity: Medium]
-Can nve_v0_5_sw_init() leak pinned kernel BOs, initialized rings, and
-adev->nve.fw on an error path?
+Can exposing concurrent NVE queues let nve_v0_5_cold_init() wipe an active
+peer ring mid-submission?
 
-For each instance, nve_v0_5_sw_init() calls amdgpu_nve_sw_init() (which
-allocates context.vcpu_bo, post_load_mem.vcpu_bo, and optional fw_log
-bounce buffers) and then loops over active queues calling
-amdgpu_ring_init().  If amdgpu_ring_init() fails, or amdgpu_nve_sw_init()
-fails on a later instance, nve_v0_5_sw_init() returns immediately without
-unwinding earlier rings, instances, or amdgpu_nve_pg_fini().
+Each NVE queue type runs on its own drm_gpu_scheduler worker without
+cross-ring serialization.  When NVE is power-gated and a wake fails on
+queue A, amdgpu_nve_ring_begin_use() drops vinst->reset_mutex and
+returns void with vinst->cur_state still AMD_PG_STATE_GATE.
 
-Because amdgpu_device_ip_init() only sets status.sw after sw_init()
-returns 0, amdgpu_device_ip_fini() skips nve_v0_5_sw_fini() during
-teardown, leaving pinned kernel BOs alive when GMC tears down TTM.
+Because amdgpu_ring_alloc() still returns 0, queue A enters
+amdgpu_ib_schedule() while a peer queue B can run nve_v0_5_cold_init()
+and wipe every active queue's ring state:
 
-[Severity: Medium]
-Can nve_v0_5_reset_instance() and nve_v0_5_reset_queue() race with direct
-IB tests and scheduler parking in amdgpu_debugfs_test_ib_show()?
+CPU0 (queue A)                      CPU1 (queue B)
+amdgpu_ring_alloc()
+  amdgpu_nve_ring_begin_use()
+    lock(reset_mutex)
+    set_pg_state(UNGATE) fails
+    unlock(reset_mutex)
+  returns 0 (cur_state still GATE)
+amdgpu_ib_schedule()
+  emits frames, advances ring->wptr
+                                    amdgpu_nve_ring_begin_use()
+                                      lock(reset_mutex)
+                                      nve_v0_5_cold_init()
+                                        nve_v0_5_init_ring_ctx(qA)
+                                          ring->wptr =3D 0  <-- wipes activ=
+e
+                                          amdgpu_ring_clear_ring()
+  nve_v0_5_close_frame()
+  nve_v0_5_ring_set_wptr()  <-- writes corrupt ring_ctx->wptr
 
-amdgpu_debugfs_test_ib_show() holds adev->reset_domain->sem while parking
-schedulers and running amdgpu_ib_ring_tests(), whereas
-amdgpu_job_timedout() -> amdgpu_nve_ring_reset() does not take
-reset_domain->sem.  nve_v0_5_reset_instance() sets vinst->gated without
-smp_mb(), without draining vinst->submit_cnt[], and without updating
-vinst->cur_state to AMD_PG_STATE_GATE before powering off NVE and running
-nve_v0_5_cold_init():
+Clearing rb_frame_start_wptr[qA], ring_ctx[qA], ring->wptr, and the ring
+buffer mid-submission can trip WARN_ON_ONCE(total_dw > NVE_RB_ALIGN_DW)
+in nve_v0_5_close_frame().  Once queue B succeeds and queue A is added
+or rung, the corrupted ring and wptr state can wedge or hang NVE.
 
-CPU0 (amdgpu_job_timedout)          CPU1 (amdgpu_debugfs_test_ib_show)
-                                    down_write_killable(&reset_domain->sem)
-                                    amdgpu_ib_ring_tests()
-                                      amdgpu_nve_ring_begin_use()
-                                        atomic_inc(&vinst->submit_cnt[q])
-                                        /* !gated && queues_up */
-nve_v0_5_reset_instance()
-  WRITE_ONCE(vinst->gated, true)
-  amdgpu_nve_pg_power_switch_off()
-  nve_v0_5_cold_init()              nve_v0_5_ring_set_wptr()
-    /* zeroes context BO */           /* cur_state is still UNGATE */
-                                      nve_v0_5_ring_doorbell() <-- NVE off
+Even on a successful concurrent wake from full power gate,
+amdgpu_ring_alloc() reads ring->wptr and writes ring->wptr_old before
+begin_use() acquires vinst->reset_mutex, racing with
+nve_v0_5_init_ring_ctx() zeroing those fields across all active queues.
 
-This lets an in-flight direct IB corrupt the ring or context BO during
-cold_init() and ring the MMIO doorbell while NVE is powered off.
-
-nve_v0_5_reset_instance() also clears vinst->gated before
-amdgpu_fence_driver_force_completion() and nve_v0_5_validate_queue(),
-allowing concurrent direct IB tests to write the ring during validation
-or have newly emitted fences force-completed.  nve_v0_5_reset_queue()
-similarly resets the queue and reinitializes ring_ctx without holding
-reset_domain->sem or draining submit_cnt[q].  Finally, because
-drm_sched_wqueue_stop() and drm_sched_wqueue_start() are not refcounted,
-either path can unpark NVE schedulers while the other is mid-reset or
-running IB tests.
-
-[Severity: Medium]
-Can adev->nve.pg.slices stay stale across a non-S0ix resume and prevent
-NVE slices from powering back on?
-
-If adev->nve.set_power() fails during GPU reset or S3/S4 suspend,
-amdgpu_nve_pg_power_switch_off() restores the non-zero pg->slices mask,
-and nve_v0_5_suspend() logs a warning and returns 0 so reset or suspend
-can continue.  After ASIC reset or power-down, smu_resume() resets
-smu->nve_slices.on to 0 when !adev->in_s0ix, but nve_v0_5_resume() never
-clears adev->nve.pg.slices.
-
-When nve_v0_5_hw_init() calls amdgpu_nve_pg_power_switch_on(),
-slices & ~pg->slices evaluates to 0 and skips powering on NVE, leaving
-the slices powered off when nve_v0_5_start_boot_sequence() accesses NVE
-registers and invokes nve_psp_post_load().
-
-[Severity: Medium]
-Can nve_v0_5_ring_doorbell() sleep while holding vinst->doorbell_lock on
-an SR-IOV VF?
-
-amdgpu_discovery_set_nve_ip_blocks() registers NVE v0.5 unconditionally
-without excluding SR-IOV VFs.  Under amdgpu_sriov_runtime(adev),
-nve_v0_5_ring_doorbell() calls RREG32_SOC15_OFFSET() and
-WREG32_SOC15_OFFSET() without AMDGPU_REGS_NO_KIQ while holding
-spin_lock_irqsave(&vinst->doorbell_lock, flags):
-
-  nve_v0_5_ring_doorbell() -> amdgpu_device_rreg()/wreg() ->
-  amdgpu_kiq_rreg()/wreg() -> amdgpu_mes_rreg()/wreg() ->
-  mutex_lock(&mes->mutex_hidden)
-
-The legacy non-MES KIQ path also calls might_sleep() and msleep().  This
-triggers sleeping-in-atomic bugs or deadlocks with IRQs disabled on every
-NVE submission in SR-IOV runtime; since callers already run in process
-context, using a mutex for doorbell_lock (or skipping NVE v0.5 on SR-IOV
-VFs if unsupported) avoids the issue.
-
-[ ... ]
-
-> @@ -4162,6 +4200,11 @@ int amdgpu_discovery_set_ip_blocks(struct amdgpu_d=
-evice *adev)
->        r =3D amdgpu_discovery_set_ualink_ip_blocks(adev);
->        if (r)
->                return r;
-> +
-> +     r =3D amdgpu_discovery_set_nve_ip_blocks(adev);
-> +     if (r)
-> +             return r;
-> +
->        return 0;
->  }
-
-[Severity: Medium]
-Does registering the NVE IP block leak adev->nve.fw if probe fails before
-nve_v0_5_sw_init() succeeds?
-
-nve_v0_5_early_init() loads adev->nve.fw via amdgpu_ucode_request()
-(non-devm request_firmware()), and the only release call is in
-amdgpu_nve_sw_fini().  Because NVE is registered last in adev->ip_blocks[],
-if any earlier IP block fails early_init() or sw_init(), or any probe step
-before nve_v0_5_sw_init() fails, status.sw remains false.
-
-nve_v0_5_ip_funcs defines no early_fini callback and
-amdgpu_device_ip_fini() skips sw_fini() when status.sw is false, so
-adev->nve.fw is never released.
+Serializing cold init against peer ring submission (or stopping peer
+schedulers before nve_v0_5_cold_init() and letting begin_use() abort
+submission on wake error) would avoid the concurrent wipe.
 
 --
 Sashiko AI review * https://sashiko.dev/#/patchset/20261210192156.2354487-1=
--ruijing.dong@amd.com?part=3D7
+-ruijing.dong@amd.com?part=3D8
 
---_000_MN0PR12MB59787F01AFF66A31C889D62995532MN0PR12MB5978namp_
+--_000_MN0PR12MB5978D291D0BB68AD24FC917895532MN0PR12MB5978namp_
 Content-Type: text/html; charset="us-ascii"
 Content-Transfer-Encoding: quoted-printable
 
@@ -425,45 +297,14 @@ k-word">
 <div class=3D"WordSection1">
 <p class=3D"MsoNormal">Thanks for the review. Replies below.<br>
 <br>
-&gt; - [High] drm/amdgpu: missing HDP flush for VRAM-backed NVE context BO<=
-br>
+&gt; - [Medium] drm/amdgpu: NVE cold wake in nve_v0_5_cold_init() races pee=
+r ring submission<br>
 <br>
-Same as on patch 6, as a correction to my earlier answer: will be fixed<br>
-in v4 with an HDP flush after the CPU writes to the context BO and before<b=
-r>
-the CMDQ_WPTR and doorbell writes.<br>
+Same two cases as on patch 6. On the normal path only ring-&gt;wptr_old can=
 <br>
-&gt; - [Medium] drm/amdgpu: leak BOs, rings, and firmware on nve_v0_5_sw_in=
-it() error<br>
-<br>
-Same as on patch 6: will be fixed in v4; nve_v0_5_sw_init() will undo<br>
-what it set up when it fails.<br>
-<br>
-&gt; - [Medium] drm/amdgpu: leak adev-&gt;nve.fw if probe fails before nve_=
-v0_5_sw_init()<br>
-<br>
-Same as on patch 4: will be fixed in v4; a new early_fini will release<br>
-the firmware when sw_init did not run.<br>
-<br>
-&gt; - [Medium] drm/amdgpu: NVE reset paths race with direct IB tests and s=
-ched wqueue<br>
-<br>
-Same as on patch 6: the overlap with the debugfs and delayed-init IB tests<=
-br>
-exists for every per-queue reset, because amdgpu_job_timedout() does not<br=
->
-take reset_domain-&gt;sem; amdgpu_vcn_ring_reset() is the VCN equivalent.<b=
-r>
-<br>
-&gt; - [Medium] drm/amdgpu: stale NVE pg.slices mask across non-S0ix resume=
-<br>
-<br>
-Same as on patch 6: will be fixed in v4.<br>
-<br>
-&gt; - [Medium] drm/amdgpu: nve_v0_5_ring_doorbell() may sleep under spinlo=
-ck in SR-IOV<br>
-<br>
-Same as on patch 6: SR-IOV VF is not part of this series.<br>
+go stale, and no NVE path reads it. The other case needs a failed<br>
+power-on first; the failed job times out and the timeout reset rebuilds<br>
+the ring.<br>
 <br>
 Thanks,<br>
 Ruijing<o:p></o:p></p>
@@ -475,260 +316,138 @@ Ruijing<o:p></o:p></p>
 ;Calibri&quot;,sans-serif;color:black">From:</span></b><span style=3D"font-=
 size:11.0pt;font-family:&quot;Calibri&quot;,sans-serif;color:black"> sashik=
 o-bot@kernel.org &lt;sashiko-bot@kernel.org&gt;<br>
-<b>Sent:</b> Thursday, 10 December 2026 19:43:17<br>
+<b>Sent:</b> Thursday, 10 December 2026 19:43:53<br>
 <b>To:</b> Dong, Ruijing &lt;Ruijing.Dong@amd.com&gt;; amd-gfx@lists.freede=
 sktop.org &lt;amd-gfx@lists.freedesktop.org&gt;<br>
-<b>Subject:</b> Re: [PATCH v3 7/9] drm/amdgpu: wire NVE into IP discovery</=
-span><o:p></o:p></p>
+<b>Subject:</b> Re: [PATCH v3 8/9] drm/amdgpu: add NVE queue types and cont=
+ext support</span><o:p></o:p></p>
 <p class=3D"MsoNormal">&nbsp;<o:p></o:p></p>
 </div>
 <p class=3D"MsoNormal"><span style=3D"font-size:11.0pt">Thank you for your =
-contribution! Sashiko AI review found 6 potential<br>
-issues to consider:<br>
-- [High] drm/amdgpu: missing HDP flush for VRAM-backed NVE context BO<br>
-- [Medium] drm/amdgpu: leak BOs, rings, and firmware on<br>
-&nbsp; nve_v0_5_sw_init() error<br>
-- [Medium] drm/amdgpu: leak adev-&gt;nve.fw if probe fails before<br>
-&nbsp; nve_v0_5_sw_init()<br>
-- [Medium] drm/amdgpu: NVE reset paths race with direct IB tests and<br>
-&nbsp; sched wqueue<br>
-- [Medium] drm/amdgpu: stale NVE pg.slices mask across non-S0ix resume<br>
-- [Medium] drm/amdgpu: nve_v0_5_ring_doorbell() may sleep under spinlock<br=
->
-&nbsp; in SR-IOV<br>
+contribution! Sashiko AI review found 1 potential<br>
+issue to consider:<br>
+- [Medium] drm/amdgpu: NVE cold wake in nve_v0_5_cold_init() races peer<br>
+&nbsp; ring submission<br>
 --<br>
 <br>
-commit 74848aebe89998407234a7834177671fd4b44cc0<br>
+commit 3ccb6d1396c290b0fb8288a2c079631c7fcef409<br>
 Author: Ruijing Dong &lt;ruijing.dong@amd.com&gt;<br>
 <br>
-drm/amdgpu: wire NVE into IP discovery<br>
+drm/amdgpu: add NVE queue types and context support<br>
 <br>
-This commit maps NVE_HWID in IP discovery, counts NVE instances during<br>
-register base initialization, and registers the NVE v0.5.0 and v0.5.1 IP<br=
->
-blocks when detected.<br>
+This commit enables user-mode context entity creation for the NVE queue<br>
+types, adds their engine names to fdinfo, sets the per-engine ring IB<br>
+limit and scheduler submission depth, and wires up NVE ring reset<br>
+reporting.<br>
 <br>
-&gt; diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c b/drivers/g=
-pu/drm/amd/amdgpu/amdgpu_discovery.c<br>
-&gt; index 495a4e966d229..8122716351f3d 100644<br>
-&gt; --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c<br>
-&gt; +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c<br>
-<br>
-[ ... ]<br>
-<br>
-&gt; @@ -3486,6 +3500,30 @@ static int amdgpu_discovery_set_ualink_ip_block=
-s(struct amdgpu_device *adev)<br>
-&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; return 0;<br>
-&gt;&nbsp; }<br>
-&gt;&nbsp; <br>
-&gt; +static int amdgpu_discovery_set_nve_ip_blocks(struct amdgpu_device *a=
-dev)<br>
-&gt; +{<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp; u32 ver =3D amdgpu_ip_version(adev, NVE_HWIP=
-, 0);<br>
-&gt; +<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp; switch (ver) {<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp; case IP_VERSION(0, 5, 0):<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
-sp; amdgpu_device_ip_block_add(adev, &amp;nve_v0_5_0_ip_block);<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
-sp; break;<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp; case IP_VERSION(0, 5, 1):<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
-sp; amdgpu_device_ip_block_add(adev, &amp;nve_v0_5_1_ip_block);<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
-sp; break;<br>
-<br>
-[Severity: High]<br>
-Does wiring in NVE v0.5 miss an HDP flush after CPU writes to the<br>
-VRAM-backed context.vcpu_bo?<br>
-<br>
-amdgpu_nve_sw_init() allocates context.vcpu_bo with<br>
-AMDGPU_GEM_DOMAIN_VRAM | AMDGPU_GEM_DOMAIN_GTT, placing the scheduler<br>
-command ring, completion fence, and per-queue ring_ctx in VRAM behind<br>
-HDP on discrete GPUs and passthrough APUs.&nbsp; nve_submit_cmd() writes<br=
->
-scheduler commands into context.vcpu_bo and immediately writes<br>
-mmNVE_SCHED_CMDQ_WPTR, and nve_v0_5_ring_set_wptr() writes ring_ctx-&gt;wpt=
-r<br>
-and immediately rings mmNVE_SCHED_DOORBELL_SET without mb() and<br>
-amdgpu_device_flush_hdp(adev, NULL).<br>
-<br>
-nve_init_cmd_queue() and nve_v0_5_reset_queue() have the same gap.<br>
-Without an HDP flush (or allocating context.vcpu_bo in GTT), NVE firmware<b=
-r>
-can read stale command descriptors or ring_ctx-&gt;wptr values, causing<br>
-init/reset failures or timed-out media jobs.<br>
+&gt; diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c b/drivers/gpu/drm=
+/amd/amdgpu/amdgpu_ctx.c<br>
+&gt; index 2f03492336956..6d0f9d0a1975e 100644<br>
+&gt; --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c<br>
+&gt; +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c<br>
+&gt; @@ -44,6 +44,13 @@ const unsigned int amdgpu_ctx_num_entities[AMDGPU_H=
+W_IP_NUM] =3D {<br>
+&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [AMDGPU_HW_IP_VCN_ENC]&nbsp;=
+ =3D&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1,<br>
+&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [AMDGPU_HW_IP_VCN_JPEG] =3D&=
+nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1,<br>
+&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [AMDGPU_HW_IP_VPE]&nbsp;&nbs=
+p;&nbsp;&nbsp;&nbsp; =3D&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1,<br>
+&gt; +&nbsp;&nbsp;&nbsp;&nbsp; [AMDGPU_HW_IP_NVE_DEC]&nbsp; =3D&nbsp;&nbsp;=
+&nbsp;&nbsp;&nbsp;&nbsp; 1,<br>
+&gt; +&nbsp;&nbsp;&nbsp;&nbsp; [AMDGPU_HW_IP_NVE_JPEG] =3D&nbsp;&nbsp;&nbsp=
+;&nbsp;&nbsp;&nbsp; 1,<br>
+&gt; +&nbsp;&nbsp;&nbsp;&nbsp; [AMDGPU_HW_IP_NVE_ENC]&nbsp; =3D&nbsp;&nbsp;=
+&nbsp;&nbsp;&nbsp;&nbsp; 1,<br>
+&gt; +&nbsp;&nbsp;&nbsp;&nbsp; [AMDGPU_HW_IP_NVE_VPP]&nbsp; =3D&nbsp;&nbsp;=
+&nbsp;&nbsp;&nbsp;&nbsp; 1,<br>
+&gt; +&nbsp;&nbsp;&nbsp;&nbsp; [AMDGPU_HW_IP_NVE_AES_0]&nbsp;&nbsp;&nbsp;&n=
+bsp;&nbsp;&nbsp;&nbsp; =3D&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1,<br>
+&gt; +&nbsp;&nbsp;&nbsp;&nbsp; [AMDGPU_HW_IP_NVE_AES_1]&nbsp;&nbsp;&nbsp;&n=
+bsp;&nbsp;&nbsp;&nbsp; =3D&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1,<br>
+&gt; +&nbsp;&nbsp;&nbsp;&nbsp; [AMDGPU_HW_IP_NVE_VPP_ML]&nbsp;&nbsp;&nbsp;&=
+nbsp;&nbsp;&nbsp; =3D&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1,<br>
+&gt;&nbsp; };<br>
 <br>
 [Severity: Medium]<br>
-Can nve_v0_5_sw_init() leak pinned kernel BOs, initialized rings, and<br>
-adev-&gt;nve.fw on an error path?<br>
+Can exposing concurrent NVE queues let nve_v0_5_cold_init() wipe an active<=
+br>
+peer ring mid-submission?<br>
 <br>
-For each instance, nve_v0_5_sw_init() calls amdgpu_nve_sw_init() (which<br>
-allocates context.vcpu_bo, post_load_mem.vcpu_bo, and optional fw_log<br>
-bounce buffers) and then loops over active queues calling<br>
-amdgpu_ring_init().&nbsp; If amdgpu_ring_init() fails, or amdgpu_nve_sw_ini=
-t()<br>
-fails on a later instance, nve_v0_5_sw_init() returns immediately without<b=
-r>
-unwinding earlier rings, instances, or amdgpu_nve_pg_fini().<br>
+Each NVE queue type runs on its own drm_gpu_scheduler worker without<br>
+cross-ring serialization.&nbsp; When NVE is power-gated and a wake fails on=
 <br>
-Because amdgpu_device_ip_init() only sets status.sw after sw_init()<br>
-returns 0, amdgpu_device_ip_fini() skips nve_v0_5_sw_fini() during<br>
-teardown, leaving pinned kernel BOs alive when GMC tears down TTM.<br>
+queue A, amdgpu_nve_ring_begin_use() drops vinst-&gt;reset_mutex and<br>
+returns void with vinst-&gt;cur_state still AMD_PG_STATE_GATE.<br>
 <br>
-[Severity: Medium]<br>
-Can nve_v0_5_reset_instance() and nve_v0_5_reset_queue() race with direct<b=
-r>
-IB tests and scheduler parking in amdgpu_debugfs_test_ib_show()?<br>
+Because amdgpu_ring_alloc() still returns 0, queue A enters<br>
+amdgpu_ib_schedule() while a peer queue B can run nve_v0_5_cold_init()<br>
+and wipe every active queue's ring state:<br>
 <br>
-amdgpu_debugfs_test_ib_show() holds adev-&gt;reset_domain-&gt;sem while par=
-king<br>
-schedulers and running amdgpu_ib_ring_tests(), whereas<br>
-amdgpu_job_timedout() -&gt; amdgpu_nve_ring_reset() does not take<br>
-reset_domain-&gt;sem.&nbsp; nve_v0_5_reset_instance() sets vinst-&gt;gated =
-without<br>
-smp_mb(), without draining vinst-&gt;submit_cnt[], and without updating<br>
-vinst-&gt;cur_state to AMD_PG_STATE_GATE before powering off NVE and runnin=
-g<br>
-nve_v0_5_cold_init():<br>
-<br>
-CPU0 (amdgpu_job_timedout)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&=
-nbsp; CPU1 (amdgpu_debugfs_test_ib_show)<br>
+CPU0 (queue A)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&=
+nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; CPU1 (que=
+ue B)<br>
+amdgpu_ring_alloc()<br>
+&nbsp; amdgpu_nve_ring_begin_use()<br>
+&nbsp;&nbsp;&nbsp; lock(reset_mutex)<br>
+&nbsp;&nbsp;&nbsp; set_pg_state(UNGATE) fails<br>
+&nbsp;&nbsp;&nbsp; unlock(reset_mutex)<br>
+&nbsp; returns 0 (cur_state still GATE)<br>
+amdgpu_ib_schedule()<br>
+&nbsp; emits frames, advances ring-&gt;wptr<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
 sp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; down_write_kil=
-lable(&amp;reset_domain-&gt;sem)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; amdgpu_nve_rin=
+g_begin_use()<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
 sp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; amdgpu_ib_ring=
-_tests()<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
-sp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; am=
-dgpu_nve_ring_begin_use()<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
-sp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
-sp;&nbsp; atomic_inc(&amp;vinst-&gt;submit_cnt[q])<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
-sp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
-sp;&nbsp; /* !gated &amp;&amp; queues_up */<br>
-nve_v0_5_reset_instance()<br>
-&nbsp; WRITE_ONCE(vinst-&gt;gated, true)<br>
-&nbsp; amdgpu_nve_pg_power_switch_off()<br>
-&nbsp; nve_v0_5_cold_init()&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; nve_v0_5_ring_set_wptr()<br>
-&nbsp;&nbsp;&nbsp; /* zeroes context BO */&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
-sp;&nbsp;&nbsp;&nbsp;&nbsp; /* cur_state is still UNGATE */<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; lo=
+ck(reset_mutex)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
 sp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; nv=
-e_v0_5_ring_doorbell() &lt;-- NVE off<br>
+e_v0_5_cold_init()<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
+sp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
+sp;&nbsp; nve_v0_5_init_ring_ctx(qA)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
+sp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
+sp;&nbsp;&nbsp;&nbsp; ring-&gt;wptr =3D 0&nbsp; &lt;-- wipes active<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
+sp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
+sp;&nbsp;&nbsp;&nbsp; amdgpu_ring_clear_ring()<br>
+&nbsp; nve_v0_5_close_frame()<br>
+&nbsp; nve_v0_5_ring_set_wptr()&nbsp; &lt;-- writes corrupt ring_ctx-&gt;wp=
+tr<br>
 <br>
-This lets an in-flight direct IB corrupt the ring or context BO during<br>
-cold_init() and ring the MMIO doorbell while NVE is powered off.<br>
+Clearing rb_frame_start_wptr[qA], ring_ctx[qA], ring-&gt;wptr, and the ring=
 <br>
-nve_v0_5_reset_instance() also clears vinst-&gt;gated before<br>
-amdgpu_fence_driver_force_completion() and nve_v0_5_validate_queue(),<br>
-allowing concurrent direct IB tests to write the ring during validation<br>
-or have newly emitted fences force-completed.&nbsp; nve_v0_5_reset_queue()<=
+buffer mid-submission can trip WARN_ON_ONCE(total_dw &gt; NVE_RB_ALIGN_DW)<=
 br>
-similarly resets the queue and reinitializes ring_ctx without holding<br>
-reset_domain-&gt;sem or draining submit_cnt[q].&nbsp; Finally, because<br>
-drm_sched_wqueue_stop() and drm_sched_wqueue_start() are not refcounted,<br=
->
-either path can unpark NVE schedulers while the other is mid-reset or<br>
-running IB tests.<br>
+in nve_v0_5_close_frame().&nbsp; Once queue B succeeds and queue A is added=
 <br>
-[Severity: Medium]<br>
-Can adev-&gt;nve.pg.slices stay stale across a non-S0ix resume and prevent<=
-br>
-NVE slices from powering back on?<br>
+or rung, the corrupted ring and wptr state can wedge or hang NVE.<br>
 <br>
-If adev-&gt;nve.set_power() fails during GPU reset or S3/S4 suspend,<br>
-amdgpu_nve_pg_power_switch_off() restores the non-zero pg-&gt;slices mask,<=
-br>
-and nve_v0_5_suspend() logs a warning and returns 0 so reset or suspend<br>
-can continue.&nbsp; After ASIC reset or power-down, smu_resume() resets<br>
-smu-&gt;nve_slices.on to 0 when !adev-&gt;in_s0ix, but nve_v0_5_resume() ne=
-ver<br>
-clears adev-&gt;nve.pg.slices.<br>
+Even on a successful concurrent wake from full power gate,<br>
+amdgpu_ring_alloc() reads ring-&gt;wptr and writes ring-&gt;wptr_old before=
 <br>
-When nve_v0_5_hw_init() calls amdgpu_nve_pg_power_switch_on(),<br>
-slices &amp; ~pg-&gt;slices evaluates to 0 and skips powering on NVE, leavi=
-ng<br>
-the slices powered off when nve_v0_5_start_boot_sequence() accesses NVE<br>
-registers and invokes nve_psp_post_load().<br>
+begin_use() acquires vinst-&gt;reset_mutex, racing with<br>
+nve_v0_5_init_ring_ctx() zeroing those fields across all active queues.<br>
 <br>
-[Severity: Medium]<br>
-Can nve_v0_5_ring_doorbell() sleep while holding vinst-&gt;doorbell_lock on=
-<br>
-an SR-IOV VF?<br>
-<br>
-amdgpu_discovery_set_nve_ip_blocks() registers NVE v0.5 unconditionally<br>
-without excluding SR-IOV VFs.&nbsp; Under amdgpu_sriov_runtime(adev),<br>
-nve_v0_5_ring_doorbell() calls RREG32_SOC15_OFFSET() and<br>
-WREG32_SOC15_OFFSET() without AMDGPU_REGS_NO_KIQ while holding<br>
-spin_lock_irqsave(&amp;vinst-&gt;doorbell_lock, flags):<br>
-<br>
-&nbsp; nve_v0_5_ring_doorbell() -&gt; amdgpu_device_rreg()/wreg() -&gt;<br>
-&nbsp; amdgpu_kiq_rreg()/wreg() -&gt; amdgpu_mes_rreg()/wreg() -&gt;<br>
-&nbsp; mutex_lock(&amp;mes-&gt;mutex_hidden)<br>
-<br>
-The legacy non-MES KIQ path also calls might_sleep() and msleep().&nbsp; Th=
-is<br>
-triggers sleeping-in-atomic bugs or deadlocks with IRQs disabled on every<b=
-r>
-NVE submission in SR-IOV runtime; since callers already run in process<br>
-context, using a mutex for doorbell_lock (or skipping NVE v0.5 on SR-IOV<br=
->
-VFs if unsupported) avoids the issue.<br>
-<br>
-[ ... ]<br>
-<br>
-&gt; @@ -4162,6 +4200,11 @@ int amdgpu_discovery_set_ip_blocks(struct amdgp=
-u_device *adev)<br>
-&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; r =3D amdgpu_discovery_set_u=
-alink_ip_blocks(adev);<br>
-&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if (r)<br>
-&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp=
-;&nbsp;&nbsp;&nbsp; return r;<br>
-&gt; +<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp; r =3D amdgpu_discovery_set_nve_ip_blocks(ade=
-v);<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp; if (r)<br>
-&gt; +&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
-sp; return r;<br>
-&gt; +<br>
-&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; return 0;<br>
-&gt;&nbsp; }<br>
-<br>
-[Severity: Medium]<br>
-Does registering the NVE IP block leak adev-&gt;nve.fw if probe fails befor=
-e<br>
-nve_v0_5_sw_init() succeeds?<br>
-<br>
-nve_v0_5_early_init() loads adev-&gt;nve.fw via amdgpu_ucode_request()<br>
-(non-devm request_firmware()), and the only release call is in<br>
-amdgpu_nve_sw_fini().&nbsp; Because NVE is registered last in adev-&gt;ip_b=
-locks[],<br>
-if any earlier IP block fails early_init() or sw_init(), or any probe step<=
-br>
-before nve_v0_5_sw_init() fails, status.sw remains false.<br>
-<br>
-nve_v0_5_ip_funcs defines no early_fini callback and<br>
-amdgpu_device_ip_fini() skips sw_fini() when status.sw is false, so<br>
-adev-&gt;nve.fw is never released.<br>
+Serializing cold init against peer ring submission (or stopping peer<br>
+schedulers before nve_v0_5_cold_init() and letting begin_use() abort<br>
+submission on wake error) would avoid the concurrent wipe.<br>
 <br>
 -- <br>
 Sashiko AI review &middot; <a href=3D"https://sashiko.dev/#/patchset/202612=
-10192156.2354487-1-ruijing.dong@amd.com?part=3D7">
+10192156.2354487-1-ruijing.dong@amd.com?part=3D8">
 https://sashiko.dev/#/patchset/20261210192156.2354487-1-ruijing.dong@amd.co=
-m?part=3D7</a><o:p></o:p></span></p>
+m?part=3D8</a><o:p></o:p></span></p>
 </div>
 </body>
 </html>
 
---_000_MN0PR12MB59787F01AFF66A31C889D62995532MN0PR12MB5978namp_--
+--_000_MN0PR12MB5978D291D0BB68AD24FC917895532MN0PR12MB5978namp_--
