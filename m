@@ -2,38 +2,38 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A854606A327
-	for <amd-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 13:55:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0755F606A31D
+	for <amd-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 13:55:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=aurorasilicon.org header.i=@aurorasilicon.org header.a=rsa-sha256 header.s=sig1 header.b=f0betNHB
+	dkim=pass (2048-bit key, unprotected) header.d=aurorasilicon.org header.i=@aurorasilicon.org header.a=rsa-sha256 header.s=sig1 header.b=deGnO30l
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7210E10F68D;
-	Mon, 14 Dec 2026 13:55:36 +0000 (UTC)
-Received: from outbound.mr.icloud.com (mr-2002i-snip4-11.eps.apple.com
- [57.103.68.173])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5785610EF8E
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9572310F696;
+	Mon, 14 Dec 2026 13:55:44 +0000 (UTC)
+Received: from outbound.mr.icloud.com (mr-2002d-snip4-3.eps.apple.com
+ [57.103.68.156])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6320710EFA1
  for <amd-gfx@lists.freedesktop.org>; Sat, 12 Dec 2026 11:10:40 +0000 (UTC)
 Received: from outbound.mr.icloud.com (unknown [127.0.0.2])
  by p00-icloudmta-asmtp-us-west-2a-20-percent-1 (Postfix) with ESMTPS id
- B3CB5180023A; Sat, 12 Dec 2026 10:34:39 +0000 (UTC)
-X-ICL-RepId: 01a269d1-b0af-7959-abbf-72324f57befc
+ 0E5F21800220; Sat, 12 Dec 2026 10:34:35 +0000 (UTC)
+X-ICL-RepId: 01a269d1-a24e-7bad-bb28-afcd72268d6c
 Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aurorasilicon.org;
- s=sig1; t=1797071681; x=1828607681;
- bh=jeKBkv8JyP5bdr8XObixiO28ibDz8BTAa9zKa4BNIXg=;
+ s=sig1; t=1797071677; x=1828607677;
+ bh=sseBtLzEejtPijj8Yky9dxMyjcSgDsLAZSCd/atBWbk=;
  h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:To:x-icloud-hme;
- b=f0betNHBAYxonzRoTXosKvQJIhjR5US9RuSiMdKbOlzhgIb5epi52Lpyralk9YnNKr8vorEGoGEw1Lv49OqWFBFdVSJT2S8GoqvuCXVb9l/ZIpJvwNZSevK4Gb023ry6ujlP8/TQBfUZ7qlSJoR7H6iNeJgHbwM/L4RMzBvVmYpgvNDJFI6DUdbv/gcr8SmRCiOLYr211QoK03dXCFSoLrPn1hB4j9c/x9STZh/gFMdWNMNK05mWPGuXka4zASoBz4PnIxib4gCcC/8OVOGbaDm8DYg1OeqMFt9CetqlsQ4GsLvLkDagVad3++7W++qxFxQMowhIqSRXarbIaRmjrg==
+ b=deGnO30l+0uNzj9n9px2GVggwVFeyGyIxbqFsIYbSglNWofjm6IZN/KB4y4NmZa1+Ye77xYTrv3YzLRN5z9ufFlRsJW/DSDKqmUk8xdxK+a/2tiacciChMF/gsov9CNw8oSgzK7Oay+jSK0pdi0ScwbIUQdoqkvdCTLqs0ZbFuexVQ+oW6QXloi58a3lrf63IfkSHejHXUi0aXzBgX2Bag13GdPFOCNVsHeJ1m1IFflHQPQZMhN9GQDoOFkicqPQC7/VxMze/LC6Dcx9SumJC99gdVguJm7by5jdLbNsoLWoLcwSy7yKrWhf4l/GdSgwrSZhYav6J+3zcf4JIL+e1Q==
 mail-alias-created-date: 1786334582283
 Received: from [100.86.161.70] (unknown [17.156.200.36])
  by p00-icloudmta-asmtp-us-west-2a-20-percent-1 (Postfix) with ESMTPSA id
- A922218000A8; Sat, 12 Dec 2026 10:34:37 +0000 (UTC)
+ F3B62180009A; Sat, 12 Dec 2026 10:34:33 +0000 (UTC)
 From: Ryan Murray <ryan@aurorasilicon.org>
-Date: Sat, 12 Dec 2026 21:34:30 +1100
-Subject: [PATCH 3/4] drm/amdgpu: use I/O accessors for UVD messages in VRAM
+Date: Sat, 12 Dec 2026 21:34:28 +1100
+Subject: [PATCH 1/4] drm/radeon: use I/O accessors for the VCE firmware upload
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261212-patchdrop-drm-radeon-use-i-o-accessors-for-the-vce-gl54y-v1-3-141d39615d7d@aurorasilicon.org>
+Message-Id: <20261212-patchdrop-drm-radeon-use-i-o-accessors-for-the-vce-gl54y-v1-1-141d39615d7d@aurorasilicon.org>
 References: <20261212-patchdrop-drm-radeon-use-i-o-accessors-for-the-vce-gl54y-v1-0-141d39615d7d@aurorasilicon.org>
 In-Reply-To: <20261212-patchdrop-drm-radeon-use-i-o-accessors-for-the-vce-gl54y-v1-0-141d39615d7d@aurorasilicon.org>
 To: Alex Deucher <alexander.deucher@amd.com>, 
@@ -44,37 +44,37 @@ Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
  =?utf-8?q?Marek_Ol=C5=A1=C3=A1k?= <maraeo@gmail.com>, 
  Ryan Murray <ryan@aurorasilicon.org>
 X-Mailer: b4 0.16.0
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEyMDA0MiBTYWx0ZWRfX13oIQuQZAYaI
- Wf8zp73vnsuvEKvQTh8Kggf0HffWDSNld7Ng9fQFJImzZwlQxNysnyhfg20VuDlUB+DXG/K5Oys
- LgY7TKhMNdN4KzQyHRdJJPrZDpoUvimUArF7/4hQBQ8HPQqnZfaGYvE0UCPnM5TvGCfVQJhI0Rd
- mj3y6MFNUPPEJ8GUaeP+6C/QMz+e41nq27lTXy0ccIwWi4idb/bJMrGEXNDq65Ur9gNqNL77QA1
- 3GciuDw/mSo4mFJZlDfHaSBR5vD03cyc3ZILN0SmRuHND9fk7Dl64otQcRKIM/aEe5yav1CCWHS
- 7Q0AxJzn7CPxmTIkJALfOOpFb6qrMYB8YagFuYw3jRt4bkrJLig/y/8y/LZtuE=
-X-Authority-Info-Out: v=2.4 cv=c+0+0h9l c=1 sm=1 tr=0 ts=6b1d2340
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEyMDA0MiBTYWx0ZWRfX9xjjhIiz1v33
+ HUQQlNVnH/g7Wo3hNch7qevzyPNA3EdcyoTutqE6x6SBtPMXxFq912M4gUmhz8y6Hct+K+f8y7J
+ 7EJXLHxMCgeACTphIuPpMpfth16VG/rfU9cqfGNOYk9JnTbXy+dNY2BvB8gMLCzTPEUI0hG8ui+
+ ylsVkh50Dl8C2XAdKbYH/lj6GTOwsjeWMdUAWkvYjKhhvMpbITK0YCgw2miJUTwhIeicFeFeAKE
+ 5YWj5W0x6kGSKa1s6SBbNltFjTkpVu4RlJpr3kLh/w620/nHSMdXCdvlEVJKZNdz4RtyQaSu0aN
+ w9BadMWpBgsQZlcbLCNhEMoUwGY3Qi5qrerMOQ1hNqsGjDwu6VQnApYVEFvPU4=
+X-Authority-Info-Out: v=2.4 cv=c+0+0h9l c=1 sm=1 tr=0 ts=6b1d233c
  cx=c_apl:c_pps:t_out a=9mRn2PO/+PIrVdEbaIuMPg==:117
  a=9mRn2PO/+PIrVdEbaIuMPg==:17 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
  a=VkNPw1HP01LnGYTKEx00:22 a=wbbCu9YnSpm8ZdSLOl1R:22 a=AAKO-It69yxVJjVG_j8g:22
- a=CKCxWeCRAAAA:8 a=VguhUmhD1Lg5kz5KbHsA:9 a=QEXdDO2ut3YA:10
+ a=CKCxWeCRAAAA:8 a=5t1yb-0OdP1-Edu-w30A:9 a=QEXdDO2ut3YA:10
  a=98DSvwJP-PC3Li7B9DIO:22
-X-Proofpoint-GUID: 0tjkHVorvaaSWt24HougAfJqRCevkLp9
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEyMDA0MiBTYWx0ZWRfX78S28WxtUtL9
- /klG6t91ljfZq6GQfnb3PN28uEqBDOr7Rsi/HApERKu/cBouAu94VVIWpNO9Yu2W9bXy/gZhDLX
- F1S+3Q/b8MwggaF8tX6zRz+HuGOzYHg=
-X-Proofpoint-ORIG-GUID: 0tjkHVorvaaSWt24HougAfJqRCevkLp9
-X-JNJ: AAAAAAABGbwNDuMWFu+pgdpLhLGBdN4B4EJrRVgBS/eNbIbViI8qDDdcOgOnUltATscOVp
- t2z8eRdVuQjw5ZUI7m7Zc3jayTOdwOAof5teJ6R/yvniaLDdNot/hgXu8I4I66hV0W1G+S
- TW/REwtOjxtNVXtH+BSiHaDcUN0o2/BxPgmnFd5ci9J7WHqZ9wJEXoEBaraTxmBqJmBfbi
- qXhTIYUpkm8HIC751b9Lw5ZIJ4GHF9b8La/ELBCR/aRuu7vkQrotmhUbenqZjEoEESDZxU
- qOXSvPj3Tm77StIOSBF3aFLgwyjZ5XvNrUO6KLaCMO7+nQMb1/Oru1YherRYK92yfmc4r9
- J4do8oWPS6ebvM6IDMqkC/X79/ZbBU64WXXqFZa1pTqZalXv/XgY3OtVXMpY1ttZcN5dOC
- moF6zdgfhPsGEGJll2kXwEAylPHI6mqXRxFg1IHyJwV3iivGI5Vd5CGqySikwCx1QAyvhf
- SBq6GUvYM9PrT08KrHIjmkRjr76jTu576tAhzAPqjvRfyGDWfTG3T6cJTfbo88/NzVq0Jq
- gXW+VEkMtS8ms8J+IVsTW2OjyGjdyxT1vD07jIorrBc1g/pOHd524tVJNJa2wVTWe1VZWq
- i47r1n6MS5AjAjp03OH63OriTSpXRVSx/j/6854weS9FGQUOqZwrZ5dp9FOd3S3zbCpEBz
- ChUiLGqrG6zFjlKqy0RnpKoLcwNngjEHtWq72/KPiBDp2Y5dLX30WXpIF9jWm9lnMC4l0a
- rHp3abgQFMZ6RbDjDgidTqurq1gIcaCOq6H7lG9pl863ySY/GqYJUUQBj75JxBSFKc6Kj1
- Gp47o6tdXTKF+hOr7ZJ8fZoxVwu4NoXcBdzm5gwHtq6QTCD6cap/tx2+a7ZiVkRrh/pBKN
- /8
+X-Proofpoint-GUID: xyn7WRZu-dZfbsTNFKYziRm3vKxe_AZS
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEyMDA0MiBTYWx0ZWRfX+stkZaa6CImv
+ wUQ8Pmeq301aX7GMxZU66hibnJfT+a52Z/ICMWjFQiUlZEBhnyAn1QaVmJlvuCE5LY1E3BOsdEC
+ DWhxJDDzuh7n2kNhN7bTBNDYfXN3ER4=
+X-Proofpoint-ORIG-GUID: xyn7WRZu-dZfbsTNFKYziRm3vKxe_AZS
+X-JNJ: AAAAAAABPlGt5HyPpZHjp3lyYcbY18BaeaU5CNGDvhcCy1iRmXi17A2clvJiMTxmKsGsq+
+ 0IxxD/3w3/FCFyPIneIEC2Nai4802vvhlmnbmPQANAR+1cShJ/HP6ZrLT7Xil7UaYHmcpv
+ sIb4F8FUFa617di+hTs/c37VvR2UUgRU/o4/e/XfDeh9ZUNaM4ZB/Ofm2zRLxGUvKQ1pF+
+ 6t7LAmV66iJ+FQv0Y1VdMuEQzTvJy5WJG8eJDryG5VzAR5V/ovwXIhi0otBh/XoKBIkBeH
+ SmOvs/wLQwyIkEcCts8fuhGyDEvpeOPH2Gd2Nh/7qVmZdEu6TRSmZ4qk+PzGTGwYBWGcwD
+ fA8Vnll5/200TwM5peeGzJmsSxD40F8E/n2ElTLK5VsNk6VkrX0kvy3Lwl+k8Dd6qcOwln
+ ZM5O+uShAwsX8YQd4krCnbg+M+55biSJONrjJgCMTH30JCbgOfzDQXnl1XQxTXuLnn8IK4
+ wP+1bJcJH7yGQ6e6vAfJZ9jInqGTDadqKj/V0Q23PKCeZJfbHyi+9Wtj+S8+Qfc1F7TgbT
+ N+bpaRa8fBI/AuaPo59qGcAzS7aoc58oo5iICsJN8pwfdkzevCrKX9jSFIqSY/YwWuNK4E
+ SmduFLex5NnN1LsAZ6EoxPMeLgWdoEUAlcL7nn8QDhJ9L+bnGoPxiuse+W/T7xzSxRdguJ
+ zi4WTYMP/TGxFWfL6WHHSu1kp1bI2gMIxrrqIrXCEoCzUcl6VpB/SOcsfYkcBt2TlCV7vb
+ jS43RA0ZX1rAicaIA6Jlfq5FHuUr+06fcDFQMf8oSuHvVXwiI2LfgtjQFMrqFq8fcSYfqB
+ S/oGc7xsbtS0Rfu5mZsEPtLJLqynI1I5LWuWsPTqAmsqSvSLhAsFPDHnCwHmmPHQ3h4j6E
+ HVxewULjgGNdtU4g6kjNs=
 X-Mailman-Approved-At: Mon, 14 Dec 2026 13:55:20 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -94,130 +94,146 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Ordinary stores to the UVD message buffer can be combined into
-unaligned accesses to a PCI BAR. On a K114s MacBook Pro (M5 Pro)
-with a Hawaii R9 390X over Thunderbolt 5, the UVD IB test failed
-during amdgpu initialization after fixing the GFX7 HPD EOP clear:
+The VCE VCPU buffer is pinned in VRAM and mapped through the PCI BAR.
+Clearing it with memset() can issue DC ZVA on arm64. On a K114s
+MacBook Pro (M5 Pro) with a Hawaii R9 390X in a Thunderbolt 5
+enclosure, loading radeon on the downstream kernel panicked during
+this clear:
 
-  ESR = 0x96000061 (write, alignment fault)
-  pc : amdgpu_uvd_ring_test_ib+0x48/0x244 [amdgpu]
-  Code: aa1503e0 97fa2e82 5281bc88 52800029 (f800c01f)
+  pc : __pi_memset_generic+0x170/0x188
+  lr : radeon_vce_resume+0x70/0x1b4 [radeon]
+  Kernel panic - not syncing: Asynchronous SError Interrupt
 
-The faulting arm64 instruction, stur xzr, [x0, #12], stores eight
-bytes at offset 12. The downstream kernel mapped the buffer as
-Device memory, which requires naturally aligned accesses.
+The SError was asynchronous. A separate BAR test reproduced the
+failure with DC ZVA and a zero fill on the write-combined mapping.
+A nonzero fill and ordinary stores completed.
 
-Build each header in RAM and use amdgpu_bo_kmap_is_iomem() to
-select the clear and copy operations. Keep the 4 KiB message size,
-zero padding and little-endian words. With the downstream fixes, no
-further IB test error was logged. The card rendered with radeonsi
-and enumerated in RADV.
+Use memset_io() and memcpy_toio() for the upload and writel() for
+the little-endian VCE 1.0 words. Preserve the dword rounding of the
+signature offset. After the downstream fix, the card passed all
+eight ring and eight IB tests and rendered with radeonsi. Hawaii
+does not exercise the SI VCE 1.0 loader.
 
-Fixes: d38ceaf99ed0 ("drm/amdgpu: add core driver (v4)")
+Fixes: d93f79376f21 ("drm/radeon: initial VCE support v4")
+Fixes: a918efab631a ("drm/radeon: add VCE 1.0 support v4")
 Signed-off-by: Ryan Murray <ryan@aurorasilicon.org>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_uvd.c | 62 ++++++++++++++++-----------------
- 1 file changed, 31 insertions(+), 31 deletions(-)
+ drivers/gpu/drm/radeon/radeon_asic.h |  2 +-
+ drivers/gpu/drm/radeon/radeon_vce.c  |  8 +++---
+ drivers/gpu/drm/radeon/vce_v1_0.c    | 50 +++++++++++++++++++-----------------
+ 3 files changed, 32 insertions(+), 28 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_uvd.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_uvd.c
-index 1d9a18203..9db6d9396 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_uvd.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_uvd.c
-@@ -1192,6 +1192,20 @@ static int amdgpu_uvd_send_msg(struct amdgpu_ring *ring, struct amdgpu_bo *bo,
- 	return r;
- }
- 
-+static void amdgpu_uvd_write_msg(struct amdgpu_bo *bo, const __le32 *hdr,
-+				 size_t hdr_size)
-+{
-+	void *msg = amdgpu_bo_kptr(bo);
-+
-+	if (amdgpu_bo_kmap_is_iomem(bo)) {
-+		memset_io((void __iomem *)msg, 0, 4096);
-+		memcpy_toio((void __iomem *)msg, hdr, hdr_size);
-+	} else {
-+		memset(msg, 0, 4096);
-+		memcpy(msg, hdr, hdr_size);
-+	}
-+}
-+
- /* multiple fence commands without any stream commands in between can
-  * crash the vcpu so just try to emmit a dummy create/destroy msg to
-  * avoid this
-@@ -1201,27 +1215,15 @@ int amdgpu_uvd_get_create_msg(struct amdgpu_ring *ring, uint32_t handle,
- {
- 	struct amdgpu_device *adev = ring->adev;
- 	struct amdgpu_bo *bo = adev->uvd.ib_bo;
--	uint32_t *msg;
--	int i;
-+	const __le32 hdr[] = {
-+		cpu_to_le32(0x00000de4), 0, cpu_to_le32(handle), 0,
-+		0, 0, 0, cpu_to_le32(0x00000780),
-+		cpu_to_le32(0x00000440), 0, cpu_to_le32(0x01b37000),
-+	};
- 
--	msg = amdgpu_bo_kptr(bo);
--	/* stitch together an UVD create msg */
--	msg[0] = cpu_to_le32(0x00000de4);
--	msg[1] = cpu_to_le32(0x00000000);
--	msg[2] = cpu_to_le32(handle);
--	msg[3] = cpu_to_le32(0x00000000);
--	msg[4] = cpu_to_le32(0x00000000);
--	msg[5] = cpu_to_le32(0x00000000);
--	msg[6] = cpu_to_le32(0x00000000);
--	msg[7] = cpu_to_le32(0x00000780);
--	msg[8] = cpu_to_le32(0x00000440);
--	msg[9] = cpu_to_le32(0x00000000);
--	msg[10] = cpu_to_le32(0x01b37000);
--	for (i = 11; i < 1024; ++i)
--		msg[i] = cpu_to_le32(0x0);
-+	amdgpu_uvd_write_msg(bo, hdr, sizeof(hdr));
- 
- 	return amdgpu_uvd_send_msg(ring, bo, true, fence);
--
- }
- 
- int amdgpu_uvd_get_destroy_msg(struct amdgpu_ring *ring, uint32_t handle,
-@@ -1229,8 +1231,11 @@ int amdgpu_uvd_get_destroy_msg(struct amdgpu_ring *ring, uint32_t handle,
- {
- 	struct amdgpu_device *adev = ring->adev;
- 	struct amdgpu_bo *bo = NULL;
--	uint32_t *msg;
--	int r, i;
-+	const __le32 hdr[] = {
-+		cpu_to_le32(0x00000de4), cpu_to_le32(0x00000002),
-+		cpu_to_le32(handle), 0,
-+	};
-+	int r;
- 
- 	if (direct) {
- 		bo = adev->uvd.ib_bo;
-@@ -1240,19 +1245,14 @@ int amdgpu_uvd_get_destroy_msg(struct amdgpu_ring *ring, uint32_t handle,
- 			return r;
+diff --git a/drivers/gpu/drm/radeon/radeon_asic.h b/drivers/gpu/drm/radeon/radeon_asic.h
+index 9e697f10f..31cc2fb11 100644
+--- a/drivers/gpu/drm/radeon/radeon_asic.h
++++ b/drivers/gpu/drm/radeon/radeon_asic.h
+@@ -972,7 +972,7 @@ uint32_t vce_v1_0_get_wptr(struct radeon_device *rdev,
+ 			   struct radeon_ring *ring);
+ void vce_v1_0_set_wptr(struct radeon_device *rdev,
+ 		       struct radeon_ring *ring);
+-int vce_v1_0_load_fw(struct radeon_device *rdev, uint32_t *data);
++int vce_v1_0_load_fw(struct radeon_device *rdev, void __iomem *data);
+ unsigned vce_v1_0_bo_size(struct radeon_device *rdev);
+ int vce_v1_0_resume(struct radeon_device *rdev);
+ int vce_v1_0_init(struct radeon_device *rdev);
+diff --git a/drivers/gpu/drm/radeon/radeon_vce.c b/drivers/gpu/drm/radeon/radeon_vce.c
+index ed631c0e5..7fc0a7e21 100644
+--- a/drivers/gpu/drm/radeon/radeon_vce.c
++++ b/drivers/gpu/drm/radeon/radeon_vce.c
+@@ -239,11 +239,13 @@ int radeon_vce_resume(struct radeon_device *rdev)
+ 		return r;
  	}
  
--	msg = amdgpu_bo_kptr(bo);
--	/* stitch together an UVD destroy msg */
--	msg[0] = cpu_to_le32(0x00000de4);
--	msg[1] = cpu_to_le32(0x00000002);
--	msg[2] = cpu_to_le32(handle);
--	msg[3] = cpu_to_le32(0x00000000);
--	for (i = 4; i < 1024; ++i)
--		msg[i] = cpu_to_le32(0x0);
--
-+	amdgpu_uvd_write_msg(bo, hdr, sizeof(hdr));
- 	r = amdgpu_uvd_send_msg(ring, bo, direct, fence);
+-	memset(cpu_addr, 0, radeon_bo_size(rdev->vce.vcpu_bo));
++	/* The VCPU BO lives in VRAM: only access it through the I/O helpers. */
++	memset_io((void __iomem *)cpu_addr, 0, radeon_bo_size(rdev->vce.vcpu_bo));
+ 	if (rdev->family < CHIP_BONAIRE)
+-		r = vce_v1_0_load_fw(rdev, cpu_addr);
++		r = vce_v1_0_load_fw(rdev, (void __iomem *)cpu_addr);
+ 	else
+-		memcpy(cpu_addr, rdev->vce_fw->data, rdev->vce_fw->size);
++		memcpy_toio((void __iomem *)cpu_addr, rdev->vce_fw->data,
++			    rdev->vce_fw->size);
  
--	if (!direct)
--		amdgpu_bo_free_kernel(&bo, NULL, (void **)&msg);
-+	if (!direct) {
-+		void *addr = amdgpu_bo_kptr(bo);
-+
-+		amdgpu_bo_free_kernel(&bo, NULL, &addr);
-+	}
+ 	radeon_bo_kunmap(rdev->vce.vcpu_bo);
  
- 	return r;
+diff --git a/drivers/gpu/drm/radeon/vce_v1_0.c b/drivers/gpu/drm/radeon/vce_v1_0.c
+index 09fc1572a..58b72cfdb 100644
+--- a/drivers/gpu/drm/radeon/vce_v1_0.c
++++ b/drivers/gpu/drm/radeon/vce_v1_0.c
+@@ -38,14 +38,14 @@
+ 
+ struct vce_v1_0_fw_signature
+ {
+-	int32_t off;
+-	uint32_t len;
+-	int32_t num;
++	__le32 off;
++	__le32 len;
++	__le32 num;
+ 	struct {
+-		uint32_t chip_id;
+-		uint32_t keyselect;
+-		uint32_t nonce[4];
+-		uint32_t sigval[4];
++		__le32 chip_id;
++		__le32 keyselect;
++		__le32 nonce[4];
++		__le32 sigval[4];
+ 	} val[8];
+ };
+ 
+@@ -155,9 +155,9 @@ static void vce_v1_0_init_cg(struct radeon_device *rdev)
+ 	WREG32(VCE_UENC_REG_CLOCK_GATING, tmp);
  }
+ 
+-int vce_v1_0_load_fw(struct radeon_device *rdev, uint32_t *data)
++int vce_v1_0_load_fw(struct radeon_device *rdev, void __iomem *data)
+ {
+-	struct vce_v1_0_fw_signature *sign = (void*)rdev->vce_fw->data;
++	const struct vce_v1_0_fw_signature *sign = (const void *)rdev->vce_fw->data;
+ 	uint32_t chip_id;
+ 	int i;
+ 
+@@ -186,21 +186,23 @@ int vce_v1_0_load_fw(struct radeon_device *rdev, uint32_t *data)
+ 	if (i == le32_to_cpu(sign->num))
+ 		return -EINVAL;
+ 
+-	data += (256 - 64) / 4;
+-	data[0] = sign->val[i].nonce[0];
+-	data[1] = sign->val[i].nonce[1];
+-	data[2] = sign->val[i].nonce[2];
+-	data[3] = sign->val[i].nonce[3];
+-	data[4] = cpu_to_le32(le32_to_cpu(sign->len) + 64);
+-
+-	memset(&data[5], 0, 44);
+-	memcpy(&data[16], &sign[1], rdev->vce_fw->size - sizeof(*sign));
+-
+-	data += (le32_to_cpu(sign->len) + 64) / 4;
+-	data[0] = sign->val[i].sigval[0];
+-	data[1] = sign->val[i].sigval[1];
+-	data[2] = sign->val[i].sigval[2];
+-	data[3] = sign->val[i].sigval[3];
++	/* data points into the VRAM BO: only access it through the I/O helpers. */
++	data += 256 - 64;
++	writel(le32_to_cpu(sign->val[i].nonce[0]), data);
++	writel(le32_to_cpu(sign->val[i].nonce[1]), data + 4);
++	writel(le32_to_cpu(sign->val[i].nonce[2]), data + 8);
++	writel(le32_to_cpu(sign->val[i].nonce[3]), data + 12);
++	writel(le32_to_cpu(sign->len) + 64, data + 16);
++
++	memset_io(data + 20, 0, 44);
++	memcpy_toio(data + 64, &sign[1], rdev->vce_fw->size - sizeof(*sign));
++
++	/* Keep the original word offset: (len + 64) / 4 dwords. */
++	data += round_down(le32_to_cpu(sign->len) + 64, 4);
++	writel(le32_to_cpu(sign->val[i].sigval[0]), data);
++	writel(le32_to_cpu(sign->val[i].sigval[1]), data + 4);
++	writel(le32_to_cpu(sign->val[i].sigval[2]), data + 8);
++	writel(le32_to_cpu(sign->val[i].sigval[3]), data + 12);
+ 
+ 	rdev->vce.keyselect = le32_to_cpu(sign->val[i].keyselect);
+ 
 
 -- 
 2.56.1
