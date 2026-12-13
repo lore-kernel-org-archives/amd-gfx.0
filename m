@@ -2,122 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A312606A327
-	for <amd-gfx@archiver.kernel.org>; Sun, 13 Dec 2026 20:01:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7464606A31D
+	for <amd-gfx@archiver.kernel.org>; Sun, 13 Dec 2026 20:03:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Xqx9Rs0a
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jz4JYGZ/
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9A07810EB53;
-	Sun, 13 Dec 2026 20:01:35 +0000 (UTC)
-Received: from PH7PR06CU001.outbound.protection.outlook.com
- (mail-westus3azon11010059.outbound.protection.outlook.com [52.101.201.59])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 90CF010EB53
- for <amd-gfx@lists.freedesktop.org>; Sun, 13 Dec 2026 20:01:29 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=x5wlGrrEzoSHBAdxFmeSJ76yvO/fyIfJb/Xtt1i3ZeVlv0oEuZak3Dsh5xcIzQ5ml/Acr2yuFiWBOwMDx4szoiLecnL9bXolIZJXZKTkN9E08kTT9//S5Rho3Q5USeYvjelQqqWL/UlnxT3yW4cHP7EAvsptVhwufnXf866ePHM23ZlgTCHHlHT1x/0PRJmTT3Wh1cMuTe3Qsh2dJDb1j9HeRNqx4fFKjlbNmuQCqKMcxpgm9PAwY9bkYE8sI7Lkyyj02PL7cKGrjrngGbiFmdVpi6y6zKSkPdDeypyAdxn84SYnbx3UmvG+EcC/WPpGTjtaRZQjxTxE/gLGrcoEfA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Fb6usojqn8J37T9uWT6YiafnrU0Tez3d8a0Gg8QPvOE=;
- b=IlWF/2oshzmw4NRqKzPmrU9buECWGB4oOV1UqbkOEYO21XetCp3IkEgOeGbClzgsXSNfFjw5f6XZj8+lYCQzyAuJeXMUJGdFggmHR37vtyoO3wiyLd0VswXY8yHFxXKxP0K2gi/a1sesunC7uBT3VlAvJpK8Hd3A8LbV0aM1D65sjMVN4faWUK4OCIonfMT4gUgiQJNPNmntRuW0yhMzaJ3eQhBm1ra7Uj5vioQBsmF2lOO6D663dUbMseWboC3zIIc6TDEQWpcCXbEWT5NseS2QkFKXfgecNlYZNh5BgS6DMrk0SlqgyRyDecx40x4VXMQo2dFU5Amw7pxeFJESfw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Fb6usojqn8J37T9uWT6YiafnrU0Tez3d8a0Gg8QPvOE=;
- b=Xqx9Rs0a3YmP3JzptHyQaiG8qum1Z0BCMxInn/tueuGDDmG9OPI9d4GqMFrvgOc0G/4kPDkkC0Vcg9sVfZPjNpmBp5A+pF7mwCv/iotwk+XzKrlEjmRj64q0W0PtmQeIjOoSpOBAD/WNH6NnyjB2ULBI7dVCKs9Ejb1NBb/aABw=
-Received: from MN0PR12MB5978.namprd12.prod.outlook.com (2603:10b6:208:37d::10)
- by BN7PPFFF39339DD.namprd12.prod.outlook.com
- (2603:10b6:40f:fc02::6eb) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Sun, 13 Dec
- 2026 20:01:13 +0000
-Received: from MN0PR12MB5978.namprd12.prod.outlook.com
- ([fe80::df7d:bdcf:b449:407b]) by MN0PR12MB5978.namprd12.prod.outlook.com
- ([fe80::df7d:bdcf:b449:407b%7]) with mapi id 15.21.0688.011; Sun, 13 Dec 2026
- 20:01:12 +0000
-From: "Dong, Ruijing" <Ruijing.Dong@amd.com>
-To: "sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>
-CC: "amd-gfx@lists.freedesktop.org" <amd-gfx@lists.freedesktop.org>
-Subject: RE: [PATCH v4 9/9] drm/amdgpu: expose NVE firmware version and
- hardware info
-Thread-Topic: [PATCH v4 9/9] drm/amdgpu: expose NVE firmware version and
- hardware info
-Thread-Index: AQHdiZ33el4xjV46zE6d7tXFz1+UILda+nKAgABegMA=
-Date: Sun, 13 Dec 2026 20:01:12 +0000
-Message-ID: <MN0PR12MB597867C73B9EB842216298CE95512@MN0PR12MB5978.namprd12.prod.outlook.com>
-References: <20261211183129.3936196-1-ruijing.dong@amd.com>
- <20261211183129.3936196-10-ruijing.dong@amd.com>
- <sashiko-outbox-266822@kernel.org>
-In-Reply-To: <sashiko-outbox-266822@kernel.org>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-msip_labels: MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Enabled=True;
- MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_SiteId=3dd8961f-e488-4e60-8e11-a82d994e183d;
- MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_SetDate=2026-12-13T19:13:52.0000000Z;
- MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Name=AMD General
- v26; MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_ContentBits=3;
- MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Method=Standard
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: MN0PR12MB5978:EE_|BN7PPFFF39339DD:EE_
-x-ms-office365-filtering-correlation-id: 630d9527-ae11-4f58-e51d-08df5953d6b4
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;
- ARA:13230040|23010399003|366016|1800799024|376014|56012099006|11063799006|4143699003|261009223327099003|261009221227099003|261009220027099003|261009221727099003|261009223027099003|6133799003|38070700021|22082099003|18002099003|260925021311599003|260925022911599003|260925021911599003|261102123227099003|261028144727099003|261026121527099003|261026140227099003|261022105027099003|261022075727099003|261021121427099003|10067099003;
-x-microsoft-antispam-message-info: v1G0qyGsanxeLaXbJvo4gtLAyYNgQPN2oVK+KzZel4iPhh5kwN3I4Og1k8pBmA/LtZmvsTEVL6UgG7tgFpKPdyavaiMeCw63OByQgEFvlKTsSGAk88fjIBNBSZ8Ty8HSwDK5G1F2nLL8sXHZqJPx0dMC4eo4AI8tv9fyoejOHEo7N1PLu9lppk3XO/jO/ZFatoZLsLvfxEuuOwAVXm1Ju8gg3WtwNyl3tq4bIjSWq8KrY66RN8X6NNWcZfozNOB3RWW9hb6RDKL8nGFIw9G6VtcY+x+1ZKtt2khbodZJfWI+Iqs+sQOgIjJGwDC5yxzJqWKaWGsdAwd0muqR4A5wmVyRgKhvPOwocgZlM/5SYK3sobfQ4cPGcEwWT4zjPX77qrpKLojUgC1qd1UiIXeyoOWlfDytoWRM3F3Hzg8BjRDmu9e0GW0qTMFQJ9TH6/T/35ahUUfoDLH53dCGxzM5aB0tKmBkLn6VUHI6WWEusbEi6r8CvgjDkRAfusExcLSyI9HWAGj1+1FrEVuEUiKY8+9pQj+YIM0dB4pgvy0vOhhef2RrEC/ih7KSNfmzv18SjIJ+01L00JT3bwAW5rvbD4QGpjUMr8kp2l/9YpNW6OclJW5x3k703PFRPs3acxD2eCBlLwBA1uhlwZm62TcKbjVQSTm6oKSq73NuhHOApAY=
-x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:MN0PR12MB5978.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(56012099006)(11063799006)(4143699003)(261009223327099003)(261009221227099003)(261009220027099003)(261009221727099003)(261009223027099003)(6133799003)(38070700021)(22082099003)(18002099003)(260925021311599003)(260925022911599003)(260925021911599003)(261102123227099003)(261028144727099003)(261026121527099003)(261026140227099003)(261022105027099003)(261022075727099003)(261021121427099003)(10067099003);
- DIR:OUT; SFP:1101; 
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?BMfIgxnL94R9uNcM8awlSGPJ1xJ67pfRKEJqigyPmVx7sPE1l8UotzEzOhBZ?=
- =?us-ascii?Q?sh08+aalreLcHNEaVOJdElNAwbd7psw8/Gdb0ccT2ttsuhAtEdePs6UH9nIz?=
- =?us-ascii?Q?ouOJw9hU3ANkP+BvyAvkR3Q6OJZCQruwyL/eV5cBMI+oDQC6VSsrkHrm/lif?=
- =?us-ascii?Q?cEPSyJWchZVke9x4n7vXmndnWuNiGVAMBLok05LIh+GH3fzehdW0hojGpdg8?=
- =?us-ascii?Q?Ox/uwPNxi5wexaXrvKj7d3UQkTVmoCNdXNCEXd0qk8s+sGQtG/eJ5Rr1NWIz?=
- =?us-ascii?Q?lTDDjmNPXcmlY0CebJaosIrVF4yoOj+QHUyMwmXT8XcdQ3ZCorh/clKNzNcJ?=
- =?us-ascii?Q?arSaQsxZ+v56E/mE7wjxzmVjk3ApnCrorGGH+tju4Bxf8EMLojhHXNcCjQ1a?=
- =?us-ascii?Q?KBUWKAvaSoyVjry7aAbZbZY/9vOYNMBW2LB7ruQH5na1H2ithLUlF1S18h9X?=
- =?us-ascii?Q?obYpGVDStJUQh81+gxwlqOn8+wQ5XwUVMYfmgdnOL9izvJWVPrP5p9jT3AE+?=
- =?us-ascii?Q?ateSuordiLyBRKU8T9Ae8+MEbLBvKeUW3ImvYKX4YMDZaakznq4q7Xqn6kj5?=
- =?us-ascii?Q?zDvaRphSyAuVtYjlJ2/o1ERJ287A555qh0/G4tZDmlYQHJwxiW1toATGFB7w?=
- =?us-ascii?Q?RMuFB2ey+TZ2/hph1A5NQp2yf+4dk5Chp6wh5zRDCdwHmujPuYXzv5hsoeU1?=
- =?us-ascii?Q?nMTf921w2KYsHJ1IEROJuheufp2fsOAX9g7i4D1nyJNStb7RB2sXQa0pc1zT?=
- =?us-ascii?Q?OSvhyMBaYZTMEeNZl/azIkoJB3ID8fzKicBzHurDGHulokvZw2Tij2hAGdZ8?=
- =?us-ascii?Q?DelmgtCIZcMzUhaonD/D6/p5H5eVWDkhN+ziIeY/h+57CfoMC2KHxdz+PFtj?=
- =?us-ascii?Q?xSqmIXreB2kMvF1OQeDeLKDJofIWcsTOLgI/O3HeLYZVcX2GawsJPcV6hrNW?=
- =?us-ascii?Q?tdTFPYGDRrQ8v/UTp8zh2P3CNN5RN1dn0J5LD9bxTGn7OFYorml7/a4Pnv0J?=
- =?us-ascii?Q?wlu8aJ4QLXCRDImO6uo5DBVZQ2WntWVVIoAHScVRkL9f2reRwj+A8xkXioge?=
- =?us-ascii?Q?MC6eALsaT+FhZNLVR2ZKXxjXNDABGjNlWNRhuRdPU9tigtljDMAzzafBBPf3?=
- =?us-ascii?Q?QjB5PwXLi1WmFN1uE0NRJnpYE4PcOgvGWZUAanT+GYh6LIv1YFqk5EjQxkXL?=
- =?us-ascii?Q?GbQxeWWMRsPJ3do4xfymw8/ix9ysnYPSzqIh8OdKcL7fhtXhOIvgJzuAtR3X?=
- =?us-ascii?Q?G71cRefdE9gsAXFoRyc6vrPLHzUiwvch+Ei6jmBeF/S68nlU4b4QVwdvjBLw?=
- =?us-ascii?Q?KH7vcWy8Lw8kS2AQIg1+IxK2Z4ShfhDKpJToTdM8V1YB/1P6hqDAPjkGMSkp?=
- =?us-ascii?Q?28p1ohwqGspsqAARHiIJcuy4ZOSNfMQPp1YA9xYdvUlA/iy05pWiQ2Z4D0YD?=
- =?us-ascii?Q?CgzOJIuVWLIYHl71Vvb1cU2QNXjPJfJwCVUb69gNxVC28Z5RNgwbv1BR2Zb4?=
- =?us-ascii?Q?HlNO3Rh0LrfTLP7Jagpl80qeiYlUMYRKdqVqGSJKvNaLtMwofldAhjYnCCkU?=
- =?us-ascii?Q?Vjssv7saAKQZdJh6+1YrqOV347khuApUtK3p7HMrHlrbQsFiLDHPzg5BxY9Q?=
- =?us-ascii?Q?gj5HCvaXRN5vdl0emIbcynAr3KUOOO+yqxmsGbIdp7NSGIGrFYBdrK5ELdHj?=
- =?us-ascii?Q?F2C+tgapZAIGQFs6aIROwG3oRQskkUYU14kbhnWE2kFGLLIr?=
-Content-Type: text/plain; charset="us-ascii"
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6293610E569;
+	Sun, 13 Dec 2026 20:03:00 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3CAC110E569
+ for <amd-gfx@lists.freedesktop.org>; Sun, 13 Dec 2026 20:02:54 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 369F26021D;
+ Sun, 13 Dec 2026 20:02:53 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CEBE31F00936;
+ Sun, 13 Dec 2026 20:02:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797192172;
+ bh=bCCYLn5rtAYtZaDERFou6AMm+Qr4uBZy8rM8xMwJGTs=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=jz4JYGZ/TUjFmatQWGlT/NP/BlBTmUvkV/IZT97p32WygFPdb5tMEHOZX3z2N0+wt
+ MvTMkg5AAfPASVe9DW9UgoyVhRye9YiBm+HAIsCoXzeMS/3Iw3p47aafQIVWUFD2As
+ 8MvYSOIih06b+yTKsy4WvQIrjmotAPMs0q2yOoRMfAHtHp0t1m2sjWfUmbgElmQJuZ
+ vbqJkEaiapCwcUIgMMm8I4g6aCoatz53jxiU4xHTfyURjfA9nmNsNNYYz26CoQBGuL
+ OwhMpHCXVqSeyiW5lW5Vke9mHqk3w/zKa2BwOMSR9eVedRdQA8RQEBOmOKEOW+awRa
+ 3HZTVxibr5KWw==
+Message-ID: <sashiko-outbox-267208@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] drm/amd/display: skip the UCLK min=max pin on S3 resume
+To: "Robin van Westrenen" <tribbin@gmail.com>, amd-gfx@lists.freedesktop.org
+In-Reply-To: <20261213195202.15901-1-tribbin@gmail.com>
+References: <20261213195202.15901-1-tribbin@gmail.com>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: MN0PR12MB5978.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 630d9527-ae11-4f58-e51d-08df5953d6b4
-X-MS-Exchange-CrossTenant-originalarrivaltime: 13 Dec 2026 20:01:12.8892 (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: 9OwNIozYLShMcYc6v+kTexpMwXdI0OGByOT/4r7Yx6Hxaf32JnVx7GOoRgCEuDs8
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BN7PPFFF39339DD
+Date: Sun, 13 Dec 2026 20:02:52 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -127,105 +47,149 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-AMD General
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] drm/amd/display: resume_uclk_pin_guard breaks DCN30
+  UCLK/watermark invariants
+- [Medium] drm/amd/display: resume_uclk_pin_guard breaks FPO bring-up
+  UCLK pin
+- [Medium] drm/amd/display: resume_uclk_pin_guard fails to clear in
+  steady state
+- [Low] drm/amd/display: force_clock_mode permanently re-arms
+  resume_uclk_pin_guard
+--
 
-On Sun, 13 Dec 2026 13:35:39 +0000, sashiko-bot@kernel.org wrote:
+commit 3f365831b2b9e6b6e4eda76972d4aeb2eea15e7a
+Author: Robin van Westrenen <tribbin@gmail.com>
 
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] drm/amdgpu: amdgpu_hw_ip_info() misreports NVE rings during
->   suspend/reset
+drm/amd/display: skip the UCLK min=3Dmax pin on S3 resume
 
-Right, v4 started to clear sched.ready in hw_fini(), and suspend calls
-hw_fini(). Will be fixed in v5: suspend keeps sched.ready set, as VCN and
-JPEG do. Only hw_fini() and a failed resume clear it.
+This commit adds a resume_uclk_pin_guard flag to struct clk_mgr_internal,
+sets it on the boot/resume force_reset path in dcn3_update_clocks(), clears
+it when p_state_change_support is true, and skips the SMU UCLK min=3Dmax pin
+while the guard is set.
 
-> --
->
-> commit fc61e2bf6cf0c9a3e3f0626fda6626165794c9a3
-> Author: Ruijing Dong <ruijing.dong@amd.com>
->
-> drm/amdgpu: expose NVE firmware version and hardware info
->
-> This commit exposes NVE hardware IP info, ring counts, codec limits, and
-> firmware versions through the INFO ioctl and the amdgpu_firmware_info
-> debugfs file.
->
-> > diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_kms.c b/drivers/gpu/drm/=
-amd/amdgpu/amdgpu_kms.c
-> > index d540ed1f365ef..641fc23b623c8 100644
-> > --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_kms.c
-> > +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_kms.c
->
-> [ ... ]
->
-> > @@ -586,6 +626,28 @@ static int amdgpu_hw_ip_info(struct amdgpu_device =
-*adev,
-> >             ib_start_alignment =3D 256;
-> >             ib_size_alignment =3D 4;
-> >             break;
-> > +   case AMDGPU_HW_IP_NVE_DEC:
-> > +   case AMDGPU_HW_IP_NVE_ENC:
-> > +   case AMDGPU_HW_IP_NVE_JPEG:
-> > +   case AMDGPU_HW_IP_NVE_VPP:
-> > +   case AMDGPU_HW_IP_NVE_AES_0:
-> > +   case AMDGPU_HW_IP_NVE_AES_1:
-> > +   case AMDGPU_HW_IP_NVE_VPP_ML: {
-> > +           enum nve_queue_type qtype =3D
-> > +                   amdgpu_nve_get_queue_type(info->query_hw_ip.type);
-> > +
-> > +           type =3D AMD_IP_BLOCK_TYPE_NVE;
-> > +           for (i =3D 0; i < adev->nve.num_inst; i++) {
-> > +                   for (j =3D 0; j < adev->nve.inst[i].num_rings; j++)
-> > +                           if (qtype =3D=3D j &&
-> > +                               adev->nve.inst[i].ring[j].sched.ready &=
-&
-> > +                               !adev->nve.inst[i].ring[j].no_user_subm=
-ission)
-> > +                                   ++num_rings;
-> > +           }
-> > +           ib_start_alignment =3D 256;
-> > +           ib_size_alignment =3D 64;
-> > +           break;
-> > +   }
-> >     default:
-> >             return -EINVAL;
-> >     }
->
-> [Severity: Medium]
-> Can this report available_rings as 0 while the GPU is runtime-suspended
-> or resetting?
->
-> DRM_IOCTL_AMDGPU_INFO is listed in amdgpu_ioctls_skip_resume[], and
-> AMDGPU_INFO_HW_IP_INFO does not take a runtime PM reference or
-> synchronize with GPU reset.  Unlike VCN and JPEG rings, NVE clears
-> sched.ready during runtime suspend (via nve_v0_5_suspend()) and reset:
->
-> drivers/gpu/drm/amd/amdgpu/nve_v0_5.c:nve_v0_5_hw_fini() {
->     ...
->       for (int j =3D 0; j < NVE_QUEUE_TYPE__MAX; ++j) {
->               if (nve_v0_5_queue_active(j))
->                       vinst->ring[j].sched.ready =3D false;
->       }
->     ...
-> }
->
-> Because amdgpu_driver_open_kms() drops its runtime PM reference before
-> returning, a client querying AMDGPU_INFO_HW_IP_INFO after autosuspend
-> will see sched.ready as false and get available_rings =3D 0, causing
-> userspace media stacks to treat NVE acceleration as unavailable.
->
-> --
-> Sashiko AI review * https://sashiko.dev/#/patchset/20261211183129.3936196=
--1-ruijing.dong@amd.com?part=3D9
+> diff --git a/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn30/dcn30_clk_mgr.c=
+ b/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn30/dcn30_clk_mgr.c
+> index 80bdaf762a236..9d6aa6e98dc99 100644
+> --- a/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn30/dcn30_clk_mgr.c
+> +++ b/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn30/dcn30_clk_mgr.c
+> @@ -216,6 +216,9 @@ static void dcn3_update_clocks(struct clk_mgr *clk_mg=
+r_base,
+>  		/* this is from resume or boot up, if forced_clock cfg option used, we=
+ bypass program dispclk and DPPCLK, but need set them for S3. */
+>  		force_reset =3D true;
+> =20
+> +		/* Resume/boot: hold off the UCLK min=3Dmax pin (resume_uclk_pin_guard=
+). */
+> +		clk_mgr->resume_uclk_pin_guard =3D true;
+> +
+>  		dcn2_read_clocks_from_hw_dentist(clk_mgr_base);
+> =20
+>  		/* force_clock_mode 0x1:  force reset the clock even it is the same cl=
+ock as long as it is in Passive level. */
 
-Thanks,
-Ruijing
+[Severity: Low]
+Should setting resume_uclk_pin_guard be restricted to the dispclk_khz =3D=
+=3D 0
+case rather than the combined condition with dc->debug.force_clock_mode &
+0x1?
+
+When dc->debug.force_clock_mode & 0x1 is enabled, every dcn3_update_clocks()
+call enters this block and re-arms resume_uclk_pin_guard, permanently
+suppressing the SMU UCLK min=3Dmax pin on any runtime !p_state_change_suppo=
+rt
+transition even after P-State support was established.
+
+> @@ -252,6 +255,10 @@ static void dcn3_update_clocks(struct clk_mgr *clk_m=
+gr_base,
+>  	clk_mgr_base->clks.prev_p_state_change_support =3D clk_mgr_base->clks.p=
+_state_change_support;
+>  	p_state_change_support =3D new_clocks->p_state_change_support;
+> =20
+> +	/* P-State support observed; close the resume guard */
+> +	if (p_state_change_support)
+> +		clk_mgr->resume_uclk_pin_guard =3D false;
+> +
+>  	// invalidate the current P-State forced min in certain dc_mode_softmax=
+ situations
+>  	if (dc->clk_mgr->dc_mode_softmax_enabled && safe_to_lower && !p_state_c=
+hange_support) {
+>  		int softmax_memclk_khz =3D dc->clk_mgr->bw_params->dc_mode_softmax_mem=
+clk * 1000;
+
+[Severity: Medium]
+Can resume_uclk_pin_guard ever clear in the post-resume steady state this
+patch targets?
+
+If p_state_change_support were only transiently false during S3 resume and
+later became true, the existing unpin path below already restores PPCLK_UCLK
+to dramclk_khz when p_state_change_support && !prev_p_state_change_support.
+
+UCLK therefore stays latched high only when p_state_change_support remains
+false in steady state, in which case this check never clears the guard.
+resume_uclk_pin_guard then stays armed for the rest of the session,
+suppressing the pin on later mode changes and masking the root cause.
+
+> @@ -265,8 +272,9 @@ static void dcn3_update_clocks(struct clk_mgr *clk_mg=
+r_base,
+>  			update_pstate_unsupported_clk) {
+>  		clk_mgr_base->clks.p_state_change_support =3D p_state_change_support;
+> =20
+> -		/* to disable P-State switching, set UCLK min =3D max */
+> -		if (!clk_mgr_base->clks.p_state_change_support) {
+> +		/* to disable P-State switching, set UCLK min =3D max; skip while guar=
+d open */
+> +		if (!clk_mgr_base->clks.p_state_change_support &&
+> +				!clk_mgr->resume_uclk_pin_guard) {
+>  			if (dc->clk_mgr->dc_mode_softmax_enabled &&
+>  				new_clocks->dramclk_khz <=3D (int)(dc->clk_mgr->bw_params->dc_mode_s=
+oftmax_memclk * 1000))
+>  				dcn30_smu_set_hard_min_by_freq(clk_mgr, PPCLK_UCLK,
+
+[Severity: High]
+Does skipping the UCLK min=3Dmax pin here break the DCN30 watermark and UCLK
+contract on boot or S3 resume for modes that genuinely lack MCLK P-State
+switching support (such as multi-monitor or short-vblank setups)?
+
+After dcn3_init_clocks(), the first dcn3_update_clocks(..., false) arms the
+guard, sets clks.p_state_change_support to false, and skips the SMU UCLK
+pin.  Because clks.p_state_change_support is now false, the later
+dramclk_khz update is also skipped, leaving PPCLK_UCLK unprogrammed.
+
+Meanwhile, dcn30_fpu_calculate_wm_and_dlg() computes dummy P-State
+watermarks assuming UCLK is pinned at max memclk_mhz, and
+dcn20_prepare_bandwidth() immediately forces them into HUBBUB.  With SMU
+still free to switch UCLK or run below dramclk_khz, scanout can underflow.
+
+Until a P-State-supported mode is entered, resume_uclk_pin_guard stays armed
+and clks.p_state_change_support stays false, so later !p_state_change_suppo=
+rt
+mode changes and dc_mode_softmax_enabled transitions also skip PPCLK_UCLK.
+
+[Severity: Medium]
+Does resume_uclk_pin_guard also break the temporary UCLK pin during boot or
+S3 resume into a firmware-assisted MCLK switching (FPO/FAMS) mode?
+
+In dcn30_prepare_bandwidth(), entering fw_based_mclk_switching clears
+p_state_change_support before calling dcn3_update_clocks(..., false) and
+disables DMUB delegation via dc_dmub_srv_p_state_delegate().  HUBBUB is then
+programmed with 4-second pstate_change_ns watermarks to block MCLK switches.
+
+With resume_uclk_pin_guard set, UCLK stays unpinned until
+dcn20_optimize_bandwidth() enables DMUB delegation, risking underflow or
+P-State handshake stalls.  Clearing clks.p_state_change_support without
+pinning SMU also desynchronizes dcn30_hardware_release().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213195202.1590=
+1-1-tribbin@gmail.com?part=3D1
