@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF708606A327
-	for <amd-gfx@archiver.kernel.org>; Sun, 13 Dec 2026 13:23:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7349606A31D
+	for <amd-gfx@archiver.kernel.org>; Sun, 13 Dec 2026 13:28:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GkPjVHEw
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RTNakN7R
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5D8BD10E6C0;
-	Sun, 13 Dec 2026 13:23:33 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0B10D10E6C2
- for <amd-gfx@lists.freedesktop.org>; Sun, 13 Dec 2026 13:23:27 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4D72610E065;
+	Sun, 13 Dec 2026 13:28:43 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B047010E065
+ for <amd-gfx@lists.freedesktop.org>; Sun, 13 Dec 2026 13:28:37 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id D3094611A9;
- Sun, 13 Dec 2026 13:23:25 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74ECA1F00936;
- Sun, 13 Dec 2026 13:23:25 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 4326040ADD;
+ Sun, 13 Dec 2026 13:28:37 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13E291F01562;
+ Sun, 13 Dec 2026 13:28:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797168205;
- bh=0IJSRUKzO8saeRyxPZtbcZSie0fkucAQX7eBbMMoNPQ=;
+ s=k20260515; t=1797168517;
+ bh=klsGrjyKZi2hl6AWQ0GtBjWQ1xiU4LMTHvd4Q8Ba3UU=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=GkPjVHEwUMLy8dIcpvUbsZVeDGjQdZVfk11X11ddtjKwEHifbYmM1XUM2AefFes3d
- EGGTEGFPD8zWn1hZPtA/3tTjeqmP5JfUyLUCZDvA0lt1QRcrmeuf4cpQO+a159d+pn
- w6VyTq5F1oCK88OlDRLpMEaYM7DgnMhjpsCf24qhdbySFTHJiSNRq10R9sRYQCgRy8
- csw8ofOtLJ6W2TmfC1jiAqPVUiWrmAVX29uzP8LYpPw5VHVQf5todpww1kZ3cOYNrP
- fR771LQMO7tq3y7xnodrA7cp5fYNbad3m1q02El2oPqfWioBViLeBj2iCyDALVn/ZW
- 9gEIEuMqHq6Rg==
-Message-ID: <sashiko-outbox-266807@kernel.org>
+ b=RTNakN7R/K8Q59RttpAoGUW12OP5VLgKen9qjD7882U6ofIPntT7GE9dgqLWvo+Al
+ QRObOyw6XRAspXGZlHN3K48/9Ev6d6hbDVDV+mD9uTD332gTp+6dnzaR7i2NMsB6kv
+ 7IjMti1LEDdN/HXixuwVVrbqLETmeYJc2teZeE0gRgb2JgA5fBsV+cqAOiIumRDIj7
+ oFlbHzxQFgWx4IOZ0BTtWDgE5PYhhNw90+FUiRL7u/L7z6gz09hgDQYAz3FJH5dXBa
+ fk9TaVyVcjOojeTm2r0tDCxaIY6+lF30VR6/UubJQywA4/XYBiVhLQWXWLYg6RY33D
+ hZbmWi+WmhsLQ==
+Message-ID: <sashiko-outbox-266814@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 5/9] drm/amdgpu: add ring ib_begin/ib_end callbacks
+Subject: Re: [PATCH v4 7/9] drm/amdgpu: wire NVE into IP discovery
 To: "Ruijing Dong" <ruijing.dong@amd.com>, amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261211183129.3936196-6-ruijing.dong@amd.com>
+In-Reply-To: <20261211183129.3936196-8-ruijing.dong@amd.com>
 References: <20261211183129.3936196-1-ruijing.dong@amd.com>
- <20261211183129.3936196-6-ruijing.dong@amd.com>
+ <20261211183129.3936196-8-ruijing.dong@amd.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 13:23:25 +0000
+Date: Sun, 13 Dec 2026 13:28:36 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -57,62 +57,123 @@ X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] drm/amdgpu: amdgpu_ring_ib_begin() calls ib_begin before
-  sw_ring_ib_begin
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] drm/amdgpu: NVE reset paths race with debugfs IB test and
+  sched wqueue
+- [Medium] drm/amdgpu: nve_v0_5_ring_doorbell() may sleep under spinlock
+  in SR-IOV
 --
 
-commit 71741ff06fcda11f4bf8755e653a653716ad5f09
+commit 6e4687d5b9a68795065b480899b6c44a6879f374
 Author: Ruijing Dong <ruijing.dong@amd.com>
 
-drm/amdgpu: add ring ib_begin/ib_end callbacks
+drm/amdgpu: wire NVE into IP discovery
 
-This commit adds optional ib_begin() and ib_end() callbacks to struct
-amdgpu_ring_funcs and invokes them from amdgpu_ring_ib_begin() and
-amdgpu_ring_ib_end(), passing the job's vmid to ib_begin().
+This commit registers the NVE hardware ID in IP discovery, counts NVE
+instances, and adds the NVE v0.5.0 or v0.5.1 IP block based on the discover=
+ed
+IP version.
 
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c b/drivers/gpu/drm/a=
-md/amdgpu/amdgpu_ring.c
-> index 411c74802d20c..ba09c8760bf83 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
-> @@ -861,14 +861,20 @@ int amdgpu_ring_init_mqd(struct amdgpu_ring *ring)
->  	return mqd_mgr->init_mqd(adev, ring->mqd_ptr, &prop);
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c b/drivers/gpu/=
+drm/amd/amdgpu/amdgpu_discovery.c
+> index 495a4e966d229..8122716351f3d 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c
+
+[ ... ]
+
+> @@ -3486,6 +3500,30 @@ static int amdgpu_discovery_set_ualink_ip_blocks(s=
+truct amdgpu_device *adev)
+>  	return 0;
 >  }
 > =20
-> -void amdgpu_ring_ib_begin(struct amdgpu_ring *ring)
-> +void amdgpu_ring_ib_begin(struct amdgpu_ring *ring, unsigned int vmid)
->  {
-> +	if (ring->funcs->ib_begin)
-> +		ring->funcs->ib_begin(ring, vmid);
+> +static int amdgpu_discovery_set_nve_ip_blocks(struct amdgpu_device *adev)
+> +{
+> +	u32 ver =3D amdgpu_ip_version(adev, NVE_HWIP, 0);
 > +
->  	if (ring->is_sw_ring)
->  		amdgpu_sw_ring_ib_begin(ring);
->  }
-> =20
->  void amdgpu_ring_ib_end(struct amdgpu_ring *ring)
->  {
-> +	if (ring->funcs->ib_end)
-> +		ring->funcs->ib_end(ring);
-> +
->  	if (ring->is_sw_ring)
->  		amdgpu_sw_ring_ib_end(ring);
->  }
+> +	switch (ver) {
+> +	case IP_VERSION(0, 5, 0):
+> +		amdgpu_device_ip_block_add(adev, &nve_v0_5_0_ip_block);
+> +		break;
+> +	case IP_VERSION(0, 5, 1):
+> +		amdgpu_device_ip_block_add(adev, &nve_v0_5_1_ip_block);
+> +		break;
 
-[Severity: Low]
-Should amdgpu_sw_ring_ib_begin() be called before ring->funcs->ib_begin()?
+[Severity: Medium]
+Can the NVE reset paths activated here race with amdgpu_debugfs_test_ib_sho=
+w()
+and corrupt shared ring state or issue MMIO doorbell writes while NVE is
+powered off?
 
-In amdgpu_ring_ib_begin(), ring->funcs->ib_begin() runs before
-amdgpu_sw_ring_ib_begin() -> amdgpu_ring_mux_start_ib() snapshots
-chunk->start =3D ring->wptr, while amdgpu_ring_ib_end() runs
-ring->funcs->ib_end() before chunk->end is recorded.
+amdgpu_debugfs_test_ib_show() holds adev->reset_domain->sem across
+drm_sched_wqueue_stop(), amdgpu_ib_ring_tests(), and drm_sched_wqueue_start=
+(),
+but neither amdgpu_job_timedout() nor nve_v0_5_reset_instance() takes that
+lock.
 
-If a software-multiplexed ring implements these callbacks, preemption
-replay in amdgpu_mux_resubmit_chunks() will omit the opening ib_begin()
-packets while keeping the closing ib_end() packets, leaving a malformed
-packet stream on the hardware ring.
+CPU0 (debugfs amdgpu_test_ib)      CPU1 (reset_domain->wq)
+down_write(&reset_domain->sem)
+amdgpu_ib_ring_tests()
+  amdgpu_nve_ring_begin_use()
+    atomic_inc(&submit_cnt[q])
+    !gated && queues_up
+                                   amdgpu_job_timedout()
+                                     nve_v0_5_reset_instance()
+                                       WRITE_ONCE(vinst->gated, true)
+                                       amdgpu_nve_pg_power_switch_off()
+                                       nve_v0_5_cold_init()
+  ring->ring[] / ring_ctx writes   <-- races with cold_init()
+  nve_v0_5_ring_set_wptr()
+    cur_state =3D=3D UNGATE
+    nve_v0_5_ring_doorbell()       <-- MMIO while NVE powered off
+
+Unlike amdgpu_nve_idle_release(), nve_v0_5_reset_instance() sets vinst->gat=
+ed
+without smp_mb(), does not drain vinst->submit_cnt[], and leaves
+vinst->cur_state at AMD_PG_STATE_UNGATE across power-off, so an in-flight
+direct IB test can race with nve_v0_5_cold_init() and ring the doorbell.
+
+nve_v0_5_reset_queue() similarly calls nve_reset_engine() before clearing
+BIT(q) in vinst->queues_up and never drains vinst->submit_cnt[q] before
+removing the queue and reinitializing ring_ctx.
+
+Both reset paths also clear vinst->gated or restore vinst->queues_up before
+amdgpu_fence_driver_force_completion() and nve_v0_5_validate_queue(), letti=
+ng
+concurrent direct IBs collide with validation or get force-completed.
+
+Without adev->reset_domain->sem, amdgpu_debugfs_test_ib_show() and NVE reset
+can also toggle the non-refcounted sched->pause_submit flag under each othe=
+r,
+unparking schedulers mid-reset or while IB tests are still running.
+
+[Severity: Medium]
+Will registering the NVE v0.5 IP blocks without checking
+!amdgpu_sriov_vf(adev) cause nve_v0_5_ring_doorbell() to sleep under
+vinst->doorbell_lock on an SR-IOV VF?
+
+nve_v0_5_ring_doorbell() calls RREG32_SOC15_OFFSET() and WREG32_SOC15_OFFSE=
+T()
+while holding spin_lock_irqsave(&vinst->doorbell_lock, flags).  Once
+amdgpu_device_init() enters SR-IOV runtime and runs IB ring tests, those
+accessors pass acc_flags =3D 0 and route through KIQ or MES:
+
+nve_v0_5_ring_doorbell()
+  RREG32_SOC15_OFFSET() / WREG32_SOC15_OFFSET()
+    amdgpu_device_rreg() / amdgpu_device_wreg()
+      amdgpu_kiq_rreg() / amdgpu_kiq_wreg()
+        amdgpu_mes_rreg() / amdgpu_mes_wreg()
+          mutex_lock(&mes->mutex_hidden)
+
+The legacy KIQ path also calls might_sleep() and msleep(), so both paths
+trigger scheduling-while-atomic bugs or deadlock with IRQs disabled.
+
+Since all callers of nve_v0_5_ring_doorbell() run in process context, either
+converting vinst->doorbell_lock to a mutex or skipping NVE block registrati=
+on
+when amdgpu_sriov_vf(adev) is true would avoid this.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211183129.3936=
-196-1-ruijing.dong@amd.com?part=3D5
+196-1-ruijing.dong@amd.com?part=3D7
