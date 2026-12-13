@@ -2,32 +2,32 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE265606A327
-	for <amd-gfx@archiver.kernel.org>; Sun, 13 Dec 2026 17:40:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2AE2606A31D
+	for <amd-gfx@archiver.kernel.org>; Sun, 13 Dec 2026 17:40:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=BidP0YD6
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=YF+GA7C5
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8443A10F236;
-	Sun, 13 Dec 2026 17:40:23 +0000 (UTC)
-Received: from CY7PR03CU001.outbound.protection.outlook.com
- (mail-westcentralusazon11010068.outbound.protection.outlook.com
- [40.93.198.68])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3F4AC10F22F
- for <amd-gfx@lists.freedesktop.org>; Sun, 13 Dec 2026 17:40:17 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 780EA10F21A;
+	Sun, 13 Dec 2026 17:40:28 +0000 (UTC)
+Received: from SN4PR0501CU005.outbound.protection.outlook.com
+ (mail-southcentralusazon11011017.outbound.protection.outlook.com
+ [40.93.194.17])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 00CC110F235
+ for <amd-gfx@lists.freedesktop.org>; Sun, 13 Dec 2026 17:40:22 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=sPiBkwBwOmqyI36Yt+I1RBbsH4i3WaBQITLQMLBvD/SO5Wv8s2bHwD+4L1MpXGK6bwcckS0OXh6YldzFedPH4Vt2nAkfeIJh9ncW9toVMflsG5x6LOde5rO974tL5VGcD9L3bMD30HK4ulsjnCNo1ET7XwBx5orN3g8+0QMsmUhCk+5zwGsFsOJP3WifwkPSkvqpDUfjWRnD74YADQ3JLtOOGQ8uVU0MpIJy/cQwL35DbvHYsOFUnFvluSegtn3vX2DUyUbEtUB/VuKf7GR1bQSFL3AQbFtjnsgv2GvsdoNY/TsCxfu0s4gab5GyDqf5ij2YW6t1r8lS6Wpu66hu9w==
+ b=FSeCOWqtx5ITX/If8Pfm7yyjfAWVeODmEqjO9nHkMl5d3iUub6prFcP5DrcrrpTdc7Ylv9R6xIHfqzRJeyiQUo93gju4YRihls4ODhYLhTkHmFTknAI3C8H1qbBQ9410ZWsBxvcy6jmNeY1zLSOcwgcFhj+TfLDGXLfTtVvDXqIn+aNQwktO9HOEKYVlNpwMA8ILfaV2HOAfR+kqYr4+aR77ycWQQD9erOX/n+7sstYrhB/JlY7qmOFl+x6XuTspZWZwaV1B6KGS7me3WHGGy7u7By5HCc9TJFGeE0lIy+DtIKucG1iTqd/q8zsBSYMn8gexDDEO2Jl8FJ4gyl4ToA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=T0VK4sAY80mAYXMCfsxx6xpMdiGmSBa/fVrtD9RXFIA=;
- b=lFBYRKpktkL1P2GF1Q8/FnO+Mrkr9o3VhP4TrRqsEYaGyS9j18Jytwb4JWqslksPE4siD7+jghkJRMGt91oN34nmZiSl2G9RXoPlpccqfnHcWQvzla0ihO8IjIDU9Zy6PsE21E5UwSk76Rjke3ikNQpbZqW7zTwmxgdp7qnl5kgqAjXlyXvl/8KNppZjISEXyIPzJVHCfA00xjy6Kb4iuwqztu86dmBJ2hI1TIW+MajGAv2ffNTgIQGcSIacbhRPN8Kwf2Xu+c0v0lyQEFjGdXzV5k01WTd0Njcs/FoGmqI/deBIvtDd0x3wTckABuyFXWpgGaLR8k6E42BKZmwNIw==
+ bh=8PlM7qbs0jn4ZYe00MPOLn02b9W/Sn5V8aW6mCuWF/Y=;
+ b=UHQe1meCi1pMa92KnPzRzkedxHPATnP0lJhZUAvVtoPBs+TVspUDXuZWgBeddYL2lfxFrjeuJD77A7+/1pgPbJbkiIodC4iObaresTg538Y1auCAurDZ/+B3pLnyyjjyMxRZ8Mp6xEvcKrP4tm0yl73YPhmgEjaIMDGqDzwOvfPaPtd96mzAOhzZCeEloGwD6kVCE5ORtyWaVkiJqf5u2eJU04B2yi7M7BgRMEWm0CsC0L4D+HThgpigW6FpI4Y8NoJtH5b+wpqNk5ctGeveV/dyL0A4SNET+XbFTpFPGQVfGacn3lZ7kjXyJ2BmFLH6alTZmKa75jrQj4WVTbs3LA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
  header.d=amd.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=T0VK4sAY80mAYXMCfsxx6xpMdiGmSBa/fVrtD9RXFIA=;
- b=BidP0YD6O5KofCeG6E3Htg4Um8arWkLhugVIcYJk0VCI7W5h/tXOycZHHaZgs7s7/aIed14cMC3gYqB56CZwFUmeWNUrSOgubYgKjFM4GpnA9wklBUkq9OIDu4DN5WSLiTmqb2MJllHtVYsB3WuP1BIkHzkx59uv/t8cXw27S0o=
+ bh=8PlM7qbs0jn4ZYe00MPOLn02b9W/Sn5V8aW6mCuWF/Y=;
+ b=YF+GA7C5+QQjXWiPf2Yo3zkysfUxSY0687Gz7FFVRHOEcUF6tjjza7g3sIyFiAWuHh+CwfDxEXQVakn0us8rV95gsgKpP8GtrXOQLCsndyxCiZ2IKctFvc1y0+cDXfuXR+HRlFlw7c8ySsWN/O+2lXVrx2UjJ/0VuUOexsYCoGc=
 Received: from LV2PR12MB903269.namprd12.prod.outlook.com
  (2603:10b6:408:40f::22) by SA3PR12MB7950.namprd12.prod.outlook.com
  (2603:10b6:806:31c::13) with Microsoft SMTP Server (version=TLS1_2,
@@ -43,13 +43,13 @@ CC: "Kuehling, Felix" <Felix.Kuehling@amd.com>, "Deucher, Alexander"
  <Alexander.Deucher@amd.com>, "Koenig, Christian" <Christian.Koenig@amd.com>,
  "Yang, Philip" <Philip.Yang@amd.com>, "Averineni, Sai Ankith"
  <SaiAnkith.Averineni@amd.com>
-Subject: [PATCH v4 3/5] drm/amdkfd: reject AQL_QUEUE_MEM for DOORBELL and
- MMIO_REMAP BOs
-Thread-Topic: [PATCH v4 3/5] drm/amdkfd: reject AQL_QUEUE_MEM for DOORBELL and
- MMIO_REMAP BOs
-Thread-Index: AQHdiyj+9JdKZgq/o0avCmUBXmfmTg==
+Subject: [PATCH v4 4/5] drm/amdkfd: reject the render fd of another GPU in
+ ACQUIRE_VM
+Thread-Topic: [PATCH v4 4/5] drm/amdkfd: reject the render fd of another GPU
+ in ACQUIRE_VM
+Thread-Index: AQHdiyj+EGesMxLQckGImiTGZr78eQ==
 Date: Sun, 13 Dec 2026 17:40:08 +0000
-Message-ID: <ca9457b0771f4bef09f0428f260617f314140a79.1797143530.git.praneeth.vallem@amd.com>
+Message-ID: <cfebeee20085ce52895452ecc1b3fc1f95ccf219.1797143530.git.praneeth.vallem@amd.com>
 References: <cover.1797143530.git.praneeth.vallem@amd.com>
 In-Reply-To: <cover.1797143530.git.praneeth.vallem@amd.com>
 Accept-Language: en-US
@@ -60,47 +60,47 @@ authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=amd.com;
 x-ms-publictraffictype: Email
 x-ms-traffictypediagnostic: LV2PR12MB903269:EE_|SA3PR12MB7950:EE_
-x-ms-office365-filtering-correlation-id: d3fb8c86-0296-4263-c0cd-08df59402166
+x-ms-office365-filtering-correlation-id: 373b2637-b6f2-4f47-2099-08df5940218f
 x-ms-exchange-senderadcheck: 1
 x-ms-exchange-antispam-relay: 0
 x-microsoft-antispam: BCL:0;
- ARA:13230040|23010399003|366016|1800799024|376014|11063799006|261022105027099003|261022075727099003|261021123027099003|261021135927099003|261021121427099003|261026121527099003|261026140227099003|38070700021|18002099003|22082099003|56012099006|261009223027099003|261009221227099003|261028144727099003|261102123227099003|10067099003;
-x-microsoft-antispam-message-info: I11R3+ts2nZTU5GqCCcSfQ1RYLcGngJKo2tjIpJa9h67AyF2lMwvZ4D2ptk/MlOZjHpHBMszUZK3Wv96cfL2Efurjv5JqhaFNbwzrat2s9mPLwrrqcfYiUXGY0Hg+PNISxFJz/EiwYyR96pIUSh9Pm8cRTSJww3huWb+LBPl8bZrsTohA+sGD98JZMgNZB03Cp1ibONvHCcRq6m/m0MEMxE7pY2R1wVCUYOa5dtajMKrvqr67Qg0qwrtGWLkhV7n+hrVCegG4Gs3kZZhtWkQwDpX5sqqioVzebFEM9Bqqr8xN2i1L5A/9npMgFVBwbhlB2wK3ps4QjKyrRRz3JUgzeARZdn20yE+7K7UIBeRkBF3ZqwwDIsDklItRbcpmxMj9FAiYChZXZeXszAN0w6kTrxvfVIXL0+ClkjSfHN+tcYcGnwLtXmrwhxE4ebn7MW3bEbm2jWDnMhnbtiOXEM4uRknPmWthkhrcDvULEtmFJTZa+9WSFrg4qCxmJBkXTxYzOGIhKiccDxDARMkEqGTcRRfAYupj078AmLZ9xuuu/1J5GtaYMZLrkVYsU6hqiRsbQtsoZwLeDM4itGPlBvgCd/iP1tumgHpajWtEWmRYAMkIYfHT4pKCCu5oq/8yoGyufIpbLRzX12K9tZgWa8Rgn01EDku5IPV4qBBVl5n/Zbvp9jT4j7Wd4Fc3TABbz4kU8zNX5DNooH6TYOTZVHkCCAsvaCNkQJJ+83GQ4Xcigs=
+ ARA:13230040|23010399003|366016|1800799024|376014|11063799006|261022105027099003|261021123027099003|261021121427099003|261026121527099003|261026140227099003|38070700021|18002099003|22082099003|56012099006|261009223027099003|261028144727099003|261102123227099003|10067099003;
+x-microsoft-antispam-message-info: TGEIxK7ocHCwTy/DFisqTGEMMtinZSC3VFHmT0+VJlz65o6U2nB2o4BWUriGOzmDjfaOkveqIIuq6xXRe+YW2wyqCFdzqwL99B4lCzgyD999yXITCncdZevWBAORtUdilzMtYwUVToUqaS1fB4tFGNV6Xv0UHmj68Hxp+R0JfyT6WNhWnPaOuBd8mbVG1M8wLLTmWs0ZZ8fbw+M91DUaERywMg8hcrbLxXo52VnRMKe25hf9A70tiB25ASLO6eRng7X1lYM/2nTM6lFX7ooK3u4sV20vnuM5doOlZbOvZZ8IpD8j/70dMIfWXPH2mEap5b09t/6btjDUB9twVnpDjXXe8urt81hM/SHkKnVXMP+/DZNPOxMGcclA2V5CC+h8epd3gobd2HqCQfDQ/zl7re+8EEZs2XOp+l2SMstNgAOyC6LiW9i3JFuPMfWMOiitYaDnNI5EluTw7EpD6sUrZE/aaldnYW/ptemA0yk8JyzrWtm6jeAAh+fSTyS3Oij+keAlC454D2SjgUWNT35vexEsxotdhQCXSV57gYYSKuGAk1E63mdyD6CSdpv4puS+NvsZPwuRMQUL7RKC9xS42Iq1R+eI0+iMmIX3jt1JVUqIa+y77rWdfUCZm+kGVMnuWdV8zOiIOCxBkt8Xkdb2l+oe0G55CB3q1gxolC55ONQcnZF/r9Le1l7qbby7nLVMtis9pAUuSodzwPNBYmDXWMycvIqSqCOlJ4Gu1+GbtrU=
 x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:LV2PR12MB903269.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(11063799006)(261022105027099003)(261022075727099003)(261021123027099003)(261021135927099003)(261021121427099003)(261026121527099003)(261026140227099003)(38070700021)(18002099003)(22082099003)(56012099006)(261009223027099003)(261009221227099003)(261028144727099003)(261102123227099003)(10067099003);
+ SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(11063799006)(261022105027099003)(261021123027099003)(261021121427099003)(261026121527099003)(261026140227099003)(38070700021)(18002099003)(22082099003)(56012099006)(261009223027099003)(261028144727099003)(261102123227099003)(10067099003);
  DIR:OUT; SFP:1101; 
 x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?iso-8859-1?Q?8R0wEHKf2MoHkMiVN+kHibENVc9uthW37DCeCnLivSqmCzQRf8GSTVWGuL?=
- =?iso-8859-1?Q?gvCAAUtyQooNYX6+42MQHERQCNv0JXJG+fjj0j0M0Up9j3zBQeOUBBM74U?=
- =?iso-8859-1?Q?usg/uTpCv7TtUDlJW7wYlW7fVPgI+4NWVTRgTYuPVvd6MJRnfAkPTAFZyk?=
- =?iso-8859-1?Q?NoQkL3Rm7DpO4FH7B+hfrU5CoWdWVedhfskUPBpD/pzLbQ6m7CIevBUqPR?=
- =?iso-8859-1?Q?gmDqawVRomtp9bv3wFxhsAtkCBrbM/a8/ps/YZ0ed+JY4vPXfJ1COh25Qb?=
- =?iso-8859-1?Q?9KyPyOFoHXmLaQJN2IpHvvD5UDMcctCoV23S1wHB2Ot4ZT7/0516aZhUaK?=
- =?iso-8859-1?Q?UODPo/7v/yUAkDSGnZSgcPHtWkDgEiLc6j8pZIn1hNdOna0RUXQbcM+MmB?=
- =?iso-8859-1?Q?HKg6NQCgtnEmBT67pWo0CnUPZXxZtsrXQfKeujhk76HqtESWu+Kdeytq81?=
- =?iso-8859-1?Q?qVtmb9bJIOx12U0hmBYFsXL5ilhb1s4XC90Ey93Jk+jvhFGRQNNCMFoJ+y?=
- =?iso-8859-1?Q?zCSGz/HrhMyO5Nnf0vh9w+eK4PEj2S+R9tYh20a6doaplyoAYRIudjN5Np?=
- =?iso-8859-1?Q?XXON3BIa+qF4MYna1C3VL2JqXnQXYJpwnZa/JuaM3ppxkA6KEKDGLdUgfE?=
- =?iso-8859-1?Q?cccDE5DUa4EpBij4HWocReNYgWZj7IQ6zJ8lV3O9yy+qUa8kR7ZeXlZ4e5?=
- =?iso-8859-1?Q?nMe0v8w8VO/rBYyB4qGvMCAboH+B1vIjH5U177lmp6MhVCYnvzP7sKn80i?=
- =?iso-8859-1?Q?0o+Zalj3DQqcmKzoymoQ+8EixfPbhEBuD4MI2L/iPlbDRaa0O+Lw/KvkFS?=
- =?iso-8859-1?Q?VXFy6gs3Jk64w5t5EGm7XMwcnw8C4I1Z696rk7JblRepL+vZYf3Pf+elnB?=
- =?iso-8859-1?Q?57ErzY/CNQIjCofm5lkqb3PYFYFgPrI+AJUUDS/wl4tYXhPXio5VqTNJvM?=
- =?iso-8859-1?Q?wR54V0orybrzB9Tabk+uOSfNwyd8xuzQYibwonGw0EIffbnKMGua0WJSDa?=
- =?iso-8859-1?Q?ZZ2rDWnstBxQr5lMS59b4zea99j1On6Fv/OiqJ3ggHeGUUbi4VrVbnoire?=
- =?iso-8859-1?Q?swTybFZUaG3b4Z5EhcvMLoRJtiYEo4/f3/IxeeeConJXDLX46kR0YCmAcU?=
- =?iso-8859-1?Q?zI/62GVVIOhjyweBFt2uxIrt1NsXNhB8nZZVPSdWDmPs4KDRPKO5nSHIMm?=
- =?iso-8859-1?Q?1EsE5qIxvSgYlo+lbaX050scwZTmCejanITWTKg7JoAbg059ZZx4DUwdhh?=
- =?iso-8859-1?Q?saTTj9/QAqHNG53i1t0nB1hUBK4BDqDw0/52r6mWNi6Mi4yVdC3oi1IhzW?=
- =?iso-8859-1?Q?ElFmH+5ocDwYUlw8A/52SbEusJhQd8uVk5TKkdv/Dw5xyysKaG/wmDvA+K?=
- =?iso-8859-1?Q?wAaYIVyzQRu6EZtOH0zgCdYvTJV1VrBcmSHQgGlDvwRYAmHjUhbo1nj9ZA?=
- =?iso-8859-1?Q?9QqBCki7iArtsJvrW6d8zaboW80rlEkhFZEwgSs52G+MnUgsWueRfXQIt7?=
- =?iso-8859-1?Q?uL4NTo/IirTnD9Et1nQE65MjvwAkk3JavSRYohI3DeY3hBZ+0VwUUCvO6p?=
- =?iso-8859-1?Q?mA3UfKZOml5EZJ2ci2A0G7D3ctWnuK8Q+EG/qthos4BCw6m1FiqQifOJwI?=
- =?iso-8859-1?Q?PzZGopQFupWpYJ4OMmpYf0kZdqTxPqcDRBGouLsUw7P9VoIfgcZZJnA6dP?=
- =?iso-8859-1?Q?3z6Ah40mimDXssmVCHIfNVSBDBQ3rmenJA4BBfl+0lqOSdQhTNoKpss/jf?=
- =?iso-8859-1?Q?MfChiCUZMzwc8x6FqpsHWHrJPu448PbHG2z9CbKk3txgzy?=
+x-ms-exchange-antispam-messagedata-0: =?iso-8859-1?Q?CLJjXHlfF3zeGpwV9MGXnpuf0EMbOBz3qJsQBHjKE4TX1katVWZsZH6fQP?=
+ =?iso-8859-1?Q?2JAH6R+N+loi9qaFARVnv2t4pY5Uh1rA0Ust5TM+HlYYb8NnPHnGp8i/rf?=
+ =?iso-8859-1?Q?RC9H/LxZs+LsRpXWtEPPiPKxCDwzN76aC87FaQ8YQVkMz+zdJobPIF+Rb7?=
+ =?iso-8859-1?Q?DKDi9ClinWVp675p8E0xV8S5JIyToXpmyZA99HStyj9u0o895nPOvyvfIP?=
+ =?iso-8859-1?Q?YU7L2E2Y0AL0/SLTvADb2dQ/8ZmgoywNXpnCV2Q0pYr9btKZPRTzPQXq40?=
+ =?iso-8859-1?Q?rSY0tnjgvQ7yJCZIoZ05wFz/loaBfEw/xAjmKzKvVJ0dP0b7sEjmWzg6WV?=
+ =?iso-8859-1?Q?A4hhCt3VgjH+CWWCeaw3jcXH/nhjWZJiiaKjEwXf1BVwssMMUdDUcOnidM?=
+ =?iso-8859-1?Q?4/i82xa+nIvWixZiPr1sZBbkU3BUFDLkqIZrPpmIWfAZymFy239nCCB3YP?=
+ =?iso-8859-1?Q?zoh1PDZG+Qoi3E1Q08Ymm08gfjSpQh0w1lE1+83apc01amreezCEZMap4F?=
+ =?iso-8859-1?Q?WU1eDZv+y9QMcKy2djWjVlYU9gWRGErOJti/vzQheeEFFQqHSb7PLsz82I?=
+ =?iso-8859-1?Q?ymATse7dh5gz65TaWncJRWFu5/IvZ1ZbW1CN1EYg5Xc7rieHqdNzZo2K8c?=
+ =?iso-8859-1?Q?ZkOckimzy69IqP0Aw4nFnVl+z7sPDPxG5RFQYvnVANI8uxloOcTEoPckM1?=
+ =?iso-8859-1?Q?C3fk30e2Y5s9zGHVkDgrZXWI0dF2IB8ct5PYQAPeHUcauHHJqMhvTsv3JF?=
+ =?iso-8859-1?Q?IGtka/FRDuEl6ZJLl1EoqB/ZSj2pa/A4JmPYyF+Wv5d64HsoTTSjm24vVt?=
+ =?iso-8859-1?Q?zK5BhfvVMFfcRiOtVayPMV/0MO1HVtjUhA2n0vngCXIt7YtTEONqZjq9M5?=
+ =?iso-8859-1?Q?V+9K2jsEteVtsr3AauDZ6B/LwJGe2gHOBq+PsI4y5mqbeiAMdY/BSfbJRV?=
+ =?iso-8859-1?Q?n3UBOwUPusGKMcQN8++OKtqULZtokVL4KSJFK/W1mScEgtXeLTjYobZ5sQ?=
+ =?iso-8859-1?Q?T6jcPXNLv7Ch1lmCwAeTHlM4etv19+ujrpZx3WRzhNbkR50UdfebSqzZhX?=
+ =?iso-8859-1?Q?Xhm6Duf70V9BUxznP432YzdPvIDxROqQ6krX6d9lJDpcsxew1GYFuZEDQB?=
+ =?iso-8859-1?Q?+xP7gYkXGRtwlqvedz7aWJtLAqlP4q6nFRjEPE9VzpNDnbrx1Bq+qMTcmH?=
+ =?iso-8859-1?Q?NWn5dZboCYo3/vT45dUKCsxtdLTMaEVazAOR2k5mECZcqAR6qXIn79FJyG?=
+ =?iso-8859-1?Q?+qKCVTAhO2DIu/YoPQyV5ZeFG+4yYaiMLzduV0HaJUZ19kgGiM4yOU1d0r?=
+ =?iso-8859-1?Q?s9jA12fvjH4wvN9b6xiGQdjugtj8/9W8tMjBHMuP2r1KOOaDcSFGkt4XjQ?=
+ =?iso-8859-1?Q?U/b9gmfkubepD/LcDyCgzOFpJNliqZfv4PtYbfWjrm+WuH/mLHvch9q7aA?=
+ =?iso-8859-1?Q?WfI0N1HxMkon/3UN6IStZCViRLNxxPj6p5G3/P74b0I+wILazam8XD0ltJ?=
+ =?iso-8859-1?Q?jm42twkX9/lkLWSL5WfcW4/ZBKI21fypK+n+Qbbt5nbhBkZs7GpsHa7fJC?=
+ =?iso-8859-1?Q?iDHbqkAzoAJFrn50g+AD6lprgiwEJadFPV0TGow7ReSbB4x0sIOyoKYDf7?=
+ =?iso-8859-1?Q?pu/FPfBReW0t2APcWg5KmVGo3KmGv44agH82QKjom5O/2pM9Iu9zuiCFE3?=
+ =?iso-8859-1?Q?NZ4rQsGf+3AkO/iyfIN6NN3HVjpl3L7yUqrHxNhyFAIefHBOV0E3y76fgg?=
+ =?iso-8859-1?Q?Clr90BSfVhpvDXHZqotZ7+pp4QKeGb6hAB7eCaDRR/5gXl?=
 Content-Type: text/plain; charset="iso-8859-1"
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
@@ -108,12 +108,12 @@ MIME-Version: 1.0
 X-OriginatorOrg: amd.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
 X-MS-Exchange-CrossTenant-AuthSource: LV2PR12MB903269.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: d3fb8c86-0296-4263-c0cd-08df59402166
-X-MS-Exchange-CrossTenant-originalarrivaltime: 13 Dec 2026 17:40:08.0488 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 373b2637-b6f2-4f47-2099-08df5940218f
+X-MS-Exchange-CrossTenant-originalarrivaltime: 13 Dec 2026 17:40:08.3467 (UTC)
 X-MS-Exchange-CrossTenant-fromentityheader: Hosted
 X-MS-Exchange-CrossTenant-id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: 5T5TM3m+S0uBTv5+8qsG1POP6w+Vg+Dlte7GBLqDW16Kxp9NzvTJsFN/ksp/teXt
+X-MS-Exchange-CrossTenant-userprincipalname: 1XJDO6omrwGEq0oNa3SPfplq5+KrKmlSFt5At1KEfEDYsT2fkliWRgowA4cwIxWE
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA3PR12MB7950
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -132,62 +132,93 @@ X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-amdgpu_amdkfd_gpuvm_alloc_memory_of_gpu() builds the SG table of a=0A=
-DOORBELL or MMIO_REMAP BO from the full requested size, then halves the=0A=
-size for AQL_QUEUE_MEM before it creates the BO. With DOORBELL |=0A=
-AQL_QUEUE_MEM and the two-page doorbell slice, the BO has one page and=0A=
-its SG table two. Pinning it at alloc makes=0A=
-drm_prime_sg_to_dma_addr_array() find more SG pages than the BO's DMA=0A=
-address array holds: it fills the array, warns and returns an error=0A=
-that the bind ignores. The ioctl still returns 0, with a BO that covers=0A=
-only half of the process doorbells. Any process that can open /dev/kfd=0A=
-and a render node can do this, and with panic_on_warn=3D1 it takes the=0A=
-machine down. A reproducer that allocates DOORBELL | AQL_QUEUE_MEM=0A=
-with the doorbell slice size gives:=0A=
+kfd_process_device_init_vm() only checks that the file passed to=0A=
+AMDKFD_IOC_ACQUIRE_VM is an amdgpu DRM file, not that it belongs to the=0A=
+GPU of the process device. Any process with access to /dev/kfd and two=0A=
+GPUs can pass the render fd of GPU A with the gpu_id of GPU B: the call=0A=
+returns 0, amdgpu_vm_make_compute() runs with B's adev on A's VM, A's VM=0A=
+becomes a compute VM and B's process device keeps A's file and VM.=0A=
+Later KFD allocations and mappings on B then go to the VM of A. CRIU=0A=
+restore passes its render fds through the same function.=0A=
 =0A=
-  WARNING: drivers/gpu/drm/drm_prime.c:1089 at drm_prime_sg_to_dma_addr_arr=
-ay+0x84/0xc0=0A=
-  RIP: 0010:drm_prime_sg_to_dma_addr_array+0x84/0xc0=0A=
-  Call Trace:=0A=
-   amdgpu_bo_move+0x213/0x840 [amdgpu]=0A=
-   ttm_bo_handle_move_mem+0xb6/0x160=0A=
-   ttm_bo_validate+0xde/0x190=0A=
-   amdgpu_bo_pin+0x13c/0x250 [amdgpu]=0A=
-   amdgpu_amdkfd_gpuvm_pin_bo+0x78/0x1c0 [amdgpu]=0A=
-   amdgpu_amdkfd_gpuvm_alloc_memory_of_gpu+0x69e/0xa30 [amdgpu]=0A=
-   kfd_ioctl_alloc_memory_of_gpu+0x314/0x530 [amdgpu]=0A=
+Return -EINVAL unless the file belongs to the DRM device of the process=0A=
+device. Partition render nodes point at the DRM device of the whole=0A=
+GPU, so the render fd of any partition of the same GPU is still=0A=
+accepted, as before. Also drop the stale kernel-doc about a NULL file,=0A=
+which amdgpu_file_to_fpriv() has rejected for a long time.=0A=
 =0A=
-AQL queue memory is ordinary memory mapped twice, which does not apply=0A=
-to doorbells or MMIO, and user space never sets AQL_QUEUE_MEM on these=0A=
-BOs. Reject the combination with -EINVAL, next to the existing size=0A=
-check for the SG table.=0A=
+Fixes: 5ec7e02854b3 ("drm/amdkfd: Add ioctls for GPUVM memory management")=
 =0A=
-Fixes: b408a548846f ("drm/amdkfd: Add support for doorbell BOs")=0A=
 Co-developed-by: Sai Ankith Averineni <SaiAnkith.Averineni@amd.com>=0A=
 Signed-off-by: Sai Ankith Averineni <SaiAnkith.Averineni@amd.com>=0A=
 Signed-off-by: Praneeth Vallem <praneeth.vallem@amd.com>=0A=
 ---=0A=
- drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c | 6 +++++-=0A=
- 1 file changed, 5 insertions(+), 1 deletion(-)=0A=
+ drivers/gpu/drm/amd/amdkfd/kfd_process.c | 22 +++++++++++++++-------=0A=
+ 1 file changed, 15 insertions(+), 7 deletions(-)=0A=
 =0A=
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c b/drivers/gpu=
-/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c=0A=
-index a6616447abc8..143f30a4c38d 100644=0A=
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c=0A=
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c=0A=
-@@ -1790,7 +1790,11 @@ int amdgpu_amdkfd_gpuvm_alloc_memory_of_gpu(=0A=
- 		} else if (flags & (KFD_IOC_ALLOC_MEM_FLAGS_DOORBELL |=0A=
- 				    KFD_IOC_ALLOC_MEM_FLAGS_MMIO_REMAP)) {=0A=
- 			bo_type =3D ttm_bo_type_sg;=0A=
--			if (size > UINT_MAX)=0A=
-+			/* The SG table covers the full size, so the AQL=0A=
-+			 * halving below would make it larger than the BO.=0A=
-+			 */=0A=
-+			if (size > UINT_MAX ||=0A=
-+			    (flags & KFD_IOC_ALLOC_MEM_FLAGS_AQL_QUEUE_MEM))=0A=
- 				return -EINVAL;=0A=
- 			sg =3D create_sg_table(*offset, size);=0A=
- 			if (!sg)=0A=
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_process.c b/drivers/gpu/drm/amd=
+/amdkfd/kfd_process.c=0A=
+index a5ec822077b6..0e62593f3f47 100644=0A=
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_process.c=0A=
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_process.c=0A=
+@@ -1939,13 +1939,12 @@ struct kfd_process_device *kfd_create_process_devic=
+e_data(struct kfd_node *dev,=0A=
+  * kfd_process_device_init_vm - Initialize a VM for a process-device=0A=
+  *=0A=
+  * @pdd: The process-device=0A=
+- * @drm_file: Optional pointer to a DRM file descriptor=0A=
++ * @drm_file: Pointer to a DRM file descriptor=0A=
+  *=0A=
+- * If @drm_file is specified, it will be used to acquire the VM from=0A=
+- * that file descriptor. If successful, the @pdd takes ownership of=0A=
+- * the file descriptor.=0A=
+- *=0A=
+- * If @drm_file is NULL, a new VM is created.=0A=
++ * @drm_file is used to acquire the VM from that file descriptor. It must=
+=0A=
++ * be a DRM file of the GPU of @pdd (of any of its partitions), otherwise=
+=0A=
++ * -EINVAL is returned. If successful, the @pdd takes ownership of the=0A=
++ * file descriptor.=0A=
+  *=0A=
+  * Returns 0 on success, -errno on failure.=0A=
+  */=0A=
+@@ -1953,6 +1952,7 @@ int kfd_process_device_init_vm(struct kfd_process_dev=
+ice *pdd,=0A=
+ 			       struct file *drm_file)=0A=
+ {=0A=
+ 	struct amdgpu_fpriv *drv_priv;=0A=
++	struct drm_file *file_priv;=0A=
+ 	struct amdgpu_vm *avm;=0A=
+ 	struct kfd_process *p;=0A=
+ 	struct dma_fence *ef;=0A=
+@@ -1970,6 +1970,14 @@ int kfd_process_device_init_vm(struct kfd_process_de=
+vice *pdd,=0A=
+ 	p =3D pdd->process;=0A=
+ 	dev =3D pdd->dev;=0A=
+ =0A=
++	/*=0A=
++	 * Reject a DRM file of another GPU. Partition render nodes point at=0A=
++	 * the DRM device of the whole GPU, so any partition of it is accepted.=
+=0A=
++	 */=0A=
++	file_priv =3D drm_file->private_data;=0A=
++	if (file_priv->minor->dev !=3D adev_to_drm(dev->adev))=0A=
++		return -EINVAL;=0A=
++=0A=
+ 	ret =3D amdgpu_amdkfd_gpuvm_acquire_process_vm(dev->adev, avm,=0A=
+ 						     &p->kgd_process_info,=0A=
+ 						     p->ef ? NULL : &ef);=0A=
+@@ -1981,7 +1989,7 @@ int kfd_process_device_init_vm(struct kfd_process_dev=
+ice *pdd,=0A=
+ 	if (!p->ef)=0A=
+ 		RCU_INIT_POINTER(p->ef, ef);=0A=
+ =0A=
+-	pdd->drm_priv =3D drm_file->private_data;=0A=
++	pdd->drm_priv =3D file_priv;=0A=
+ =0A=
+ 	ret =3D kfd_process_device_reserve_ib_mem(pdd);=0A=
+ 	if (ret)=0A=
 -- =0A=
 2.43.0=0A=
 =0A=
