@@ -2,74 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F589606A31D
-	for <amd-gfx@archiver.kernel.org>; Sun, 13 Dec 2026 20:49:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 965A9606A327
+	for <amd-gfx@archiver.kernel.org>; Sun, 13 Dec 2026 21:05:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=smWDZrxL
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AtDjmsbi
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 025C710E7C1;
-	Sun, 13 Dec 2026 20:49:00 +0000 (UTC)
-Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com
- [209.85.208.41])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2D92710E7C1
- for <amd-gfx@lists.freedesktop.org>; Sun, 13 Dec 2026 20:48:54 +0000 (UTC)
-Received: by mail-ed1-f41.google.com with SMTP id
- 4fb4d7f45d1cf-6ba12b00c76so2927390a12.0
- for <amd-gfx@lists.freedesktop.org>; Sun, 13 Dec 2026 12:48:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797194932; x=1797799732; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=HeeOzjrYOcK/1LFurrGvv3qvBvhR1k2TBeH0iQ9ry0w=;
- b=smWDZrxLjTop3VB8DjWaTxMFbvbulNUdjrF9LzD+RkQ157w1mk82KeoDaa/LSRjdeG
- 389ScgO5HQi1AJwCMraRyx2svvyiFEetQ4E17GpsgiP38RT7jYRGCjsaVIJ8p4Pa84s1
- I9DtEnnPZXGZYcoQVZzdx1bZN/x1vZ3iWSaTTd1gVw89dnRF9hUvXFBYx4zuX9FhLsdG
- OZHY8vK3eyduuQktBUqKyvBVCMZoAXDUudD7qs4+q8IGHt/7kaPpCZylhqpfte7tWO2w
- MvMKkNmbTWCBj1kEg2VDp//patFzxS3/Z4K76o1DGfaRpGHWhNGzGs5+sSXsCs4sQpfB
- z0kQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797194932; x=1797799732;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=HeeOzjrYOcK/1LFurrGvv3qvBvhR1k2TBeH0iQ9ry0w=;
- b=n1n1doaupdzWNoxv8cGYYDkDQFVOYe/jddLr0gHy4JomQzxFsTtA2VAoUQCVb6Oxol
- tff5EOW0G+LRXto32vH5JxZtUzomM/akoHlofRlVpHAMmikE0VUS9jAVCEHzMtwtsaUx
- 4vPrRCqTnaAP3aQb6iZJQdmS7lEcfoA8tiyaz7lVDUHHhLDhbS5WcsSGZ4/gH0J6/4wY
- 4dUWYIT+J4HK4zwSL5t0UnV3dOfZ068jmmuMcb4fJHQRC8ZSwIlvsK46cIRC3gg3u/Oi
- 8rdrWwazK6VNORgwWhtF31TkCPlptpmuKZ3bxvYtiZ3nDR2S1xZGTHVQcL22n415evd3
- Ru9Q==
-X-Gm-Message-State: AB4q+uE2vIA/L93OtIKHQRMKtngjghm7xt434ZO8Efj5Zt10fKaiECiV
- XxrZq6Nlom/tQD3oH1v+YJYOMCHpPS6YJ8N6qg0PJsVb8krMuKG2HTxFKwCUbaKS
-X-Gm-Gg: AZFdTZdkRpxkc+toxy5vJ2Lr1ssdZ9E3m+kGzDLNpMZgIIfQheZIJrns6NA3HTkkJie
- SSfdmEfTJ5pOJSbwW20dQJ6RX4JlguzL2y3xeE/Obl6e75cz6lTov1p9GlOiOqU2lrwztSXLJw+
- tcvebjhRYgqpR7qAOOZHOPjxfikdZb2ZjlpzWHislp6mTsdHvu286nixrQWcvoRUpo2TMS3Sw8Y
- GezSQqVs7QrlxZ07g1JXU7QG1ofutmQ8teAx7XcladBvS0ZxF3nX8LDAdkhLJ21TjqZKEW9pgxf
- Y284BreB6l9MTvB/yzqioZXqkStMM2OMSpCkERfpSNGYhvMY3fFWE+5qtFBvBEVRGMFrYwnSdVd
- CHLP9dIvKYve5WIeG8B6oFgjP0DVniCH7gAuKUJj36zDEZWycQwzC52SgxfSLpaYga8Daq3mzK7
- F2pKqdAfA4ReavNvSi5EqivXbcPLxIMWUGVrWXxRK6xu7gYP6UWPm8PgRJb3TCuRKVWa4hdIvxt
- wtx/8v/Flnx3lnZQvg0m6lCdGPng99GBEo/NpGocAIyMSCYNjoZB8xg8/D8ZRFdeZw9POq3h2Lc
- PuTHD0QSeScS8CJNIf0cXv1ExBHp+7LccSay9CKJVHx49YpD8ggHTZglYyfZqmVQ6Tp3opYkJWw
- mu5Ssi/1wuVvKZn4=
-X-Received: by 2002:a05:6402:5d6:b0:6c5:d31d:6142 with SMTP id
- 4fb4d7f45d1cf-6c5d31d633emr377123a12.15.1797194932358; 
- Sun, 13 Dec 2026 12:48:52 -0800 (PST)
-Received: from trixie.lab.pionet (133-115-20-31.ftth.glasoperator.nl.
- [31.20.115.133]) by smtp.gmail.com with ESMTPSA id
- 4fb4d7f45d1cf-6c40e4dfe72sm1358748a12.33.2026.12.13.12.48.51
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 13 Dec 2026 12:48:52 -0800 (PST)
-From: Robin van Westrenen <tribbin@gmail.com>
-To: amd-gfx@lists.freedesktop.org
-Cc: Robin van Westrenen <tribbin@gmail.com>, harry.wentland@amd.com,
- sunpeng.li@amd.com, siqueira@igalia.com, alexander.deucher@amd.com
-Subject: [PATCH v3] drm/amd/display: skip the UCLK min=max pin on S3 resume
-Date: Sun, 13 Dec 2026 21:48:51 +0100
-Message-ID: <20261213204851.10581-1-tribbin@gmail.com>
-X-Mailer: git-send-email 2.47.3
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2A04C10E5EE;
+	Sun, 13 Dec 2026 21:05:07 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B4CEE10E5EE
+ for <amd-gfx@lists.freedesktop.org>; Sun, 13 Dec 2026 21:05:00 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 8524C411A8;
+ Sun, 13 Dec 2026 21:05:00 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5309D1F00936;
+ Sun, 13 Dec 2026 21:05:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797195900;
+ bh=aliE/Cn0TtlVD0KpFqKw9YCQ4bjxer1DkvluoCq6Yjg=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=AtDjmsbiEJQeEZbcgdABGF66+pA1XC8SFJIpwMjQ48iWfsuamT/kkIRk8WwwDMYIh
+ 4iYJvoG7F7n0qGMrXTQoCk7+2L251y3KlDutQfSiYxVYRigxJubyzIkB8NXNeX+/X5
+ EBE3mNsNBy9ZVT5+qRskIWjAHyK38yKgz6wprVN7Jkv0HhE1ArEbLvrUBJus72RW2s
+ 5f6/MIMZZtpCsHjmdU/8r3ZAL+0xFR5tJzGpYHRr2WekYmLvpZJcmt66duA0QnaM24
+ F7lh477ISYuJRuNdKlqKDu+73WcadlyWPQmb5l3LEXOYAdcM49+3IyB6XsPdUf92gk
+ 3KcFXzPcVGBGw==
+Message-ID: <sashiko-outbox-267261@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3] drm/amd/display: skip the UCLK min=max pin on S3 resume
+To: "Robin van Westrenen" <tribbin@gmail.com>, amd-gfx@lists.freedesktop.org
+In-Reply-To: <20261213204851.10581-1-tribbin@gmail.com>
+References: <20261213204851.10581-1-tribbin@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Sun, 13 Dec 2026 21:04:59 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -79,139 +47,220 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A single S3 suspend/resume cycle reproduces the idle UCLK stuck-high
-state on one Navi 21: after resume the memory clock sits at the top of
-the table (1124 MHz) with the GPU idle. The captured post-resume state
-has p_state_change_support and fw_based_mclk_switching clear and
-dramclk_khz at the lowest level, and the probe trace shows
-dcn3_update_clocks() sending UCLK min=max=1124 twice through the
-!p_state_change_support branch.
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [High] drm/amd/display: resume_uclk_pin_guard leaves UCLK unprogrammed
+  after resume
+- [Medium] drm/amd/display: resume_uclk_pin_guard breaks FPO/FAMS
+  bring-up UCLK pin
+- [Medium] drm/amd/display: resume_uclk_pin_guard fails to clear in
+  steady resume state
+- [Medium] drm/amd/display: dcn3_update_clocks() prematurely clears
+  resume_uclk_pin_guard
+- [Low] drm/amd/display: dispclk_khz=3D=3D0 heuristic arms resume guard
+  outside S3 resume
+--
 
-Why P-State support is clear after resume is not established here: it
-is consistent with the post-resume bandwidth state not being
-re-established yet, and with the SMU not re-advertising mclk switching
-support. The min=max send is a driver-side action either way, and it is
-what latches UCLK high.
+commit a10dd09c1df73f80f0d1370edadb1183fe617b94
+Author: Robin van Westrenen <tribbin@gmail.com>
 
-Add a resume_uclk_pin_guard. It is armed when the force_reset path
-finds the clocks field unprogrammed and at least one clock update has
-completed since probe, which is the resume case; the first post-probe
-call is boot and keeps the stock pin. While it is armed, a 1-to-0
-transition of P-State support skips the min=max send; the guard clears
-as soon as P-State support is observed established, so at most the
-first transition after a resume is skipped and a later drop of support
-sends the stock pin. A mode whose P-State support was already 0 before
-the resume never triggers the skip, and entering firmware based MCLK
-switching after the window keeps the stock pin.
+drm/amd/display: skip the UCLK min=3Dmax pin on S3 resume
 
-The reproduced transient is the firmware-MCLK-switching entry: support
-evaluates as available while the committed state still lacks it, and the
-entry pin is what latches UCLK high. The dummy-P-State watermarks assume
-a pinned UCLK; skipping the send inside the resume window accepts that
-assumption gap for the window, and the residual is a mode change into a
-P-State unsupported mode inside the window. With the guard clear the
-number sent is unchanged.
+This commit adds resume_uclk_pin_guard and update_clocks_done to
+struct clk_mgr_internal so dcn3_update_clocks() skips setting the SMU
+PPCLK_UCLK hard minimum to the maximum memory clock on the first 1-to-0
+p_state_change_support transition after S3 resume.
 
-Signed-off-by: Robin van Westrenen <tribbin@gmail.com>
----
-Changes in v3:
-- Address the review of v2. The guard is armed only when the force_reset
-  path finds the clocks field unprogrammed and an update has completed
-  since probe, so boot keeps the stock pin.
-- The min=max send is skipped only for a 1-to-0 transition of P-State
-  support while the guard is armed, and the guard clears as soon as
-  support is observed established, so the pin is not suppressed for the
-  whole session and modes that genuinely lack P-State switching keep it.
-- The commit message documents the firmware-MCLK-switching entry-pin
-  tension and the residuals.
+> diff --git a/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn30/dcn30_clk_mgr.c=
+ b/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn30/dcn30_clk_mgr.c
+> index 80bdaf762a236..41cbf2465253c 100644
+> --- a/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn30/dcn30_clk_mgr.c
+> +++ b/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn30/dcn30_clk_mgr.c
+> @@ -216,6 +216,13 @@ static void dcn3_update_clocks(struct clk_mgr *clk_m=
+gr_base,
+>  		/* this is from resume or boot up, if forced_clock cfg option used, we=
+ bypass program dispclk and DPPCLK, but need set them for S3. */
+>  		force_reset =3D true;
+> =20
+> +		/* Resume only: boot keeps the stock pin, which a mode that
+> +		 * genuinely lacks P-State switching needs. update_clocks_done
+> +		 * marks the first post-probe call as boot rather than resume.
+> +		 */
+> +		if (clk_mgr_base->clks.dispclk_khz =3D=3D 0 && clk_mgr->update_clocks_=
+done)
+> +			clk_mgr->resume_uclk_pin_guard =3D true;
+> +
+>  		dcn2_read_clocks_from_hw_dentist(clk_mgr_base);
+> =20
+>  		/* force_clock_mode 0x1:  force reset the clock even it is the same cl=
+ock as long as it is in Passive level. */
 
- .../display/dc/clk_mgr/dcn30/dcn30_clk_mgr.c  | 22 +++++++++++++++++--
- .../amd/display/dc/inc/hw/clk_mgr_internal.h  |  9 ++++++++
- 2 files changed, 29 insertions(+), 2 deletions(-)
+[Severity: Low]
+Can this dispclk_khz =3D=3D 0 check arm resume_uclk_pin_guard outside S3
+resume?
 
-diff --git a/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn30/dcn30_clk_mgr.c b/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn30/dcn30_clk_mgr.c
-index 80bdaf762..41cbf2465 100644
---- a/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn30/dcn30_clk_mgr.c
-+++ b/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn30/dcn30_clk_mgr.c
-@@ -216,6 +216,13 @@ static void dcn3_update_clocks(struct clk_mgr *clk_mgr_base,
- 		/* this is from resume or boot up, if forced_clock cfg option used, we bypass program dispclk and DPPCLK, but need set them for S3. */
- 		force_reset = true;
- 
-+		/* Resume only: boot keeps the stock pin, which a mode that
-+		 * genuinely lacks P-State switching needs. update_clocks_done
-+		 * marks the first post-probe call as boot rather than resume.
-+		 */
-+		if (clk_mgr_base->clks.dispclk_khz == 0 && clk_mgr->update_clocks_done)
-+			clk_mgr->resume_uclk_pin_guard = true;
-+
- 		dcn2_read_clocks_from_hw_dentist(clk_mgr_base);
- 
- 		/* force_clock_mode 0x1:  force reset the clock even it is the same clock as long as it is in Passive level. */
-@@ -252,6 +259,10 @@ static void dcn3_update_clocks(struct clk_mgr *clk_mgr_base,
- 	clk_mgr_base->clks.prev_p_state_change_support = clk_mgr_base->clks.p_state_change_support;
- 	p_state_change_support = new_clocks->p_state_change_support;
- 
-+	/* P-State support observed; close the resume guard */
-+	if (p_state_change_support)
-+		clk_mgr->resume_uclk_pin_guard = false;
-+
- 	// invalidate the current P-State forced min in certain dc_mode_softmax situations
- 	if (dc->clk_mgr->dc_mode_softmax_enabled && safe_to_lower && !p_state_change_support) {
- 		int softmax_memclk_khz = dc->clk_mgr->bw_params->dc_mode_softmax_memclk * 1000;
-@@ -265,8 +276,13 @@ static void dcn3_update_clocks(struct clk_mgr *clk_mgr_base,
- 			update_pstate_unsupported_clk) {
- 		clk_mgr_base->clks.p_state_change_support = p_state_change_support;
- 
--		/* to disable P-State switching, set UCLK min = max */
--		if (!clk_mgr_base->clks.p_state_change_support) {
-+		/* to disable P-State switching, set UCLK min = max; skip the
-+		 * first unsupported transition after a resume while the guard
-+		 * is armed
-+		 */
-+		if (!clk_mgr_base->clks.p_state_change_support &&
-+				!(clk_mgr->resume_uclk_pin_guard &&
-+					clk_mgr_base->clks.prev_p_state_change_support)) {
- 			if (dc->clk_mgr->dc_mode_softmax_enabled &&
- 				new_clocks->dramclk_khz <= (int)(dc->clk_mgr->bw_params->dc_mode_softmax_memclk * 1000))
- 				dcn30_smu_set_hard_min_by_freq(clk_mgr, PPCLK_UCLK,
-@@ -324,6 +340,8 @@ static void dcn3_update_clocks(struct clk_mgr *clk_mgr_base,
- 		/*update dmcu for wait_loop count*/
- 		dmcu->funcs->set_psr_wait_loop(dmcu,
- 				clk_mgr_base->clks.dispclk_khz / 1000 / 7);
-+
-+	clk_mgr->update_clocks_done = true;
- }
- 
- 
-diff --git a/drivers/gpu/drm/amd/display/dc/inc/hw/clk_mgr_internal.h b/drivers/gpu/drm/amd/display/dc/inc/hw/clk_mgr_internal.h
-index ff43c1814..ef9f770dc 100644
---- a/drivers/gpu/drm/amd/display/dc/inc/hw/clk_mgr_internal.h
-+++ b/drivers/gpu/drm/amd/display/dc/inc/hw/clk_mgr_internal.h
-@@ -552,6 +552,15 @@ struct clk_mgr_internal {
- 
- 	bool dpm_present;
- 	bool pme_trigger_pending;
-+	/* Set on resume, not boot; while set, the first 1-to-0 P-State
-+	 * support transition skips the UCLK min=max pin. Cleared when P-State
-+	 * support is observed established.
-+	 */
-+	bool resume_uclk_pin_guard;
-+	/* Set when dcn3_update_clocks() completes; distinguishes the first
-+	 * post-probe call (boot) from later force_reset entries (resume).
-+	 */
-+	bool update_clocks_done;
- };
- 
- struct clk_mgr_internal_funcs {
--- 
-2.47.3
+During GPU reset recovery, dm_resume() under amdgpu_in_reset() calls
+dc_set_power_state(DC_ACPI_CM_POWER_STATE_D0) -> dcn30_init_hw() ->
+dcn3_init_clocks(), which zeroes clks.dispclk_khz while leaving
+update_clocks_done set.  A later dc_commit_streams() then arms the guard
+during GPU reset rather than S3 resume.
 
+The same heuristic also leaves clks.dispclk_khz at zero after a 0-display
+S3 resume, arming the guard arbitrarily late on a future monitor hotplug.
+Tracking the S3 resume window explicitly would avoid firing on unrelated
+resets or late hotplugs.
+
+[ ... ]
+
+> @@ -252,6 +259,10 @@ static void dcn3_update_clocks(struct clk_mgr *clk_m=
+gr_base,
+>  	clk_mgr_base->clks.prev_p_state_change_support =3D clk_mgr_base->clks.p=
+_state_change_support;
+>  	p_state_change_support =3D new_clocks->p_state_change_support;
+> =20
+> +	/* P-State support observed; close the resume guard */
+> +	if (p_state_change_support)
+> +		clk_mgr->resume_uclk_pin_guard =3D false;
+> +
+>  	// invalidate the current P-State forced min in certain dc_mode_softmax=
+ situations
+
+[Severity: Medium]
+Does clearing resume_uclk_pin_guard here disarm it before planes are
+committed on S3 resume?
+
+amdgpu_dm_atomic_commit_tail() restores display state in two phases:
+amdgpu_dm_commit_streams() -> dc_commit_streams() runs first with zero
+planes attached, and amdgpu_dm_commit_planes() attaches planes later.
+
+In the first phase, dcn20_calculate_dlg_params() forces
+p_state_change_support =3D true whenever active_hubp_count is zero.
+dcn3_update_clocks() therefore arms and immediately clears the guard in
+the same call (or via dcn20_optimize_bandwidth() before phase two).
+
+When amdgpu_dm_commit_planes() then evaluates real bandwidth with planes
+attached, dispclk_khz is already non-zero and resume_uclk_pin_guard is
+false, so the guard does not suppress the UCLK pin for that commit.
+
+Separately, clearing the guard on new_clocks->p_state_change_support
+before should_update_pstate_support() checks safe_to_lower disarms it on
+safe_to_lower =3D=3D false calls while clks.p_state_change_support is still
+false and unprogrammed.
+
+[Severity: Medium]
+Can resume_uclk_pin_guard ever clear in the steady post-resume state that
+actually latches UCLK high?
+
+In unpatched dcn3_update_clocks(), if p_state_change_support is only
+transiently false and later turns true (for example in
+dcn20_optimize_bandwidth()), the existing check on
+clks.p_state_change_support && !clks.prev_p_state_change_support already
+unpins PPCLK_UCLK back to dramclk_khz.
+
+UCLK can therefore stay latched at max only when p_state_change_support
+remains false in the steady post-resume state, as captured in the commit
+message.  In that steady state, this if (p_state_change_support) branch
+never runs, so resume_uclk_pin_guard stays armed.
+
+Because clks.p_state_change_support is already false,
+should_update_pstate_support() returns false on later non-softmax
+!p_state_change_support mode changes, keeping UCLK pinning suppressed for
+the rest of the session.
+
+[ ... ]
+
+> @@ -265,8 +276,13 @@ static void dcn3_update_clocks(struct clk_mgr *clk_m=
+gr_base,
+>  			update_pstate_unsupported_clk) {
+>  		clk_mgr_base->clks.p_state_change_support =3D p_state_change_support;
+> =20
+> -		/* to disable P-State switching, set UCLK min =3D max */
+> -		if (!clk_mgr_base->clks.p_state_change_support) {
+> +		/* to disable P-State switching, set UCLK min =3D max; skip the
+> +		 * first unsupported transition after a resume while the guard
+> +		 * is armed
+> +		 */
+> +		if (!clk_mgr_base->clks.p_state_change_support &&
+> +				!(clk_mgr->resume_uclk_pin_guard &&
+> +					clk_mgr_base->clks.prev_p_state_change_support)) {
+>  			if (dc->clk_mgr->dc_mode_softmax_enabled &&
+>  				new_clocks->dramclk_khz <=3D (int)(dc->clk_mgr->bw_params->dc_mode_s=
+oftmax_memclk * 1000))
+>  				dcn30_smu_set_hard_min_by_freq(clk_mgr, PPCLK_UCLK,
+
+[Severity: High]
+Does this skip leave PPCLK_UCLK completely unprogrammed after resume for
+modes that genuinely lack P-State switching?
+
+On every D0 resume, dc_set_power_state() -> dcn30_init_hw() ->
+dcn3_init_clocks() zeroes clks and resets both p_state_change_support and
+prev_p_state_change_support to true, erasing any pre-suspend false state:
+
+drivers/gpu/drm/amd/display/dc/clk_mgr/dcn30/dcn30_clk_mgr.c:dcn3_init_cloc=
+ks() {
+	memset(&(clk_mgr_base->clks), 0, sizeof(struct dc_clocks));
+	clk_mgr_base->clks.p_state_change_support =3D true;
+	clk_mgr_base->clks.prev_p_state_change_support =3D true;
+}
+
+When resuming a genuinely P-State-unsupported mode, dcn3_update_clocks()
+therefore still sees a 1-to-0 transition, contradicting the commit
+message claim that modes with P-State support 0 before resume never
+trigger the skip.
+
+It commits clks.p_state_change_support =3D false while skipping the UCLK
+min=3Dmax pin, and the subsequent dramclk_khz floor update is also skipped
+because it is gated on clks.p_state_change_support.  Meanwhile,
+dcn30_fpu_calculate_wm_and_dlg() programs dummy-P-State watermarks
+assuming UCLK is pinned at max memclk_mhz.
+
+Leaving PPCLK_UCLK unprogrammed at DPM0 under those watermarks can cause
+display FIFO underflow, flicker, or blanking.  Because
+clks.p_state_change_support is latched to false, later
+!p_state_change_support commits also never update PPCLK_UCLK.
+
+In addition, a later move to a P-State-supported mode requiring higher
+dramclk_khz skips raising PPCLK_UCLK until optimize_bandwidth runs after
+pipes are enabled.  If the first post-resume call arrives with
+safe_to_lower =3D=3D true and p_state_change_support =3D=3D false, both
+clks.p_state_change_support and resume_uclk_pin_guard stay true after
+dispclk_khz becomes non-zero, so an arbitrary future transition to an
+unsupported mode skips the pin.
+
+[Severity: Medium]
+Does skipping the UCLK pin here break the temporary pin required during
+firmware-assisted MCLK switching (FPO/FAMS) bring-up?
+
+On S3 resume into an FPO mode, dcn30_prepare_bandwidth() intentionally
+sets p_state_change_support =3D false and disables DMUB delegation via
+dc_dmub_srv_p_state_delegate(dc, false, context), while
+dcn30_setup_mclk_switch_using_fw_based_vblank_stretch() programs 4-second
+HUBBUB watermarks that block natural MCLK switches.
+
+Suppressing the temporary UCLK min=3Dmax pin leaves UCLK unpinned across
+the prepare_bandwidth-to-optimize_bandwidth window while DMUB delegation
+is disabled, risking transient FIFO underflow or P-State handshake
+stalls.
+
+Mutating clks.p_state_change_support to false without pinning SMU also
+desynchronizes the shadow state read by dcn30_hardware_release() and
+dc_get_power_feature_status().  Moreover, dcn20_optimize_bandwidth()
+already sets p_state_change_support =3D true and unpins UCLK in stock code,
+so the FAMS entry pin itself does not leave UCLK latched high.
+
+Finally, resume_uclk_pin_guard and update_clocks_done are DCN30-only
+fields added to the shared struct clk_mgr_internal used across all DCE
+and DCN generations.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213204851.1058=
+1-1-tribbin@gmail.com?part=3D1
