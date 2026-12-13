@@ -2,92 +2,125 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39142606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1E62606A31D
 	for <amd-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 13:55:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=aurorasilicon.org header.i=@aurorasilicon.org header.a=rsa-sha256 header.s=sig1 header.b=G6DvunWi
+	dkim=pass (2048-bit key, unprotected) header.d=mail.etsu.edu header.i=@mail.etsu.edu header.a=rsa-sha256 header.s=selector2 header.b=JjP8NDCv
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EC6D210F647;
-	Mon, 14 Dec 2026 13:55:22 +0000 (UTC)
-X-Greylist: delayed 2165 seconds by postgrey-1.36 at gabe;
- Sat, 12 Dec 2026 11:10:40 UTC
-Received: from outbound.mr.icloud.com (mr-2002d-snip4-11.eps.apple.com
- [57.103.68.163])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3F8F710EE9D
- for <amd-gfx@lists.freedesktop.org>; Sat, 12 Dec 2026 11:10:40 +0000 (UTC)
-Received: from outbound.mr.icloud.com (unknown [127.0.0.2])
- by p00-icloudmta-asmtp-us-west-2a-20-percent-1 (Postfix) with ESMTPS id
- 219B31800151; Sat, 12 Dec 2026 10:34:33 +0000 (UTC)
-X-ICL-RepId: 01a269d1-9ac2-7597-a73e-a6c0a3842f38
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aurorasilicon.org;
- s=sig1; t=1797071675; x=1828607675;
- bh=AmJ5XMzFstpVNtsbz6ScR4d4vVohDZS/WHSQnU2HyhQ=;
- h=From:Subject:Date:Message-Id:MIME-Version:Content-Type:To:x-icloud-hme;
- b=G6DvunWih1viqH0Q3LDtpBRE6OigtPZ7yqq620znlrTBP4wGNJ72W//dyb579F5S8jj+sQvIc2eI6g1gXt+QvaXpZS5y617Otj2TuEGnhbWC5Hh6UeaeF6xiZWNQIBtVNL2+D7fVbQDz/Lq+aRcWoVxvY+i8N7zNA/D8xjnVix/G/+sLnl1a7B3fNXSooRx4DS4hNzRB7yGgH8riRW0R4wZkO1CMwCWcs9t6/dj70w3gKVze6z6sOLWVQ5QgtKb156zpZFFmFV//aJV//7v+yKqraRZYlw0y6sF+girP5kP/Bo7hiPVP7ssSdMT+oigp8zhpxFjBQ8z29mRPKssq3Q==
-mail-alias-created-date: 1786334582283
-Received: from [100.86.161.70] (unknown [17.156.200.36])
- by p00-icloudmta-asmtp-us-west-2a-20-percent-1 (Postfix) with ESMTPSA id
- 17CC91800205; Sat, 12 Dec 2026 10:34:31 +0000 (UTC)
-From: Ryan Murray <ryan@aurorasilicon.org>
-Subject: [PATCH 0/4] drm/radeon and amdgpu: fix CPU accesses to VRAM on arm64
-Date: Sat, 12 Dec 2026 21:34:27 +1100
-Message-Id: <20261212-patchdrop-drm-radeon-use-i-o-accessors-for-the-vce-gl54y-v1-0-141d39615d7d@aurorasilicon.org>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3606210F660;
+	Mon, 14 Dec 2026 13:55:23 +0000 (UTC)
+Received: from BYAPR05CU005.outbound.protection.outlook.com
+ (mail-westusazon11020086.outbound.protection.outlook.com [52.101.85.86])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 109B010E7A9;
+ Sun, 13 Dec 2026 17:39:49 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=TNUhnCmJd4Ti5/jwKGBbCOzoY2YGkGWyVJShJyA0zVdjILGjyjnpR7LcRXkuyk4H5UipvTAhsFrQCh4uEFhyeCu/EgVEHQv1xxto3LNopnl63RfUQD/cu5xEdayh2Hit+DprDmbY9mPAPTNyIJU7cubcY+3YSY0u+D2g4LoIbwmlb5Puv+CPxvG6OKJdv+gtdalZvUNKRD7EQkcT2YmYN8Hp1e5Mymx1wWCiwHhMVUn6jEdQ+isVokfsIVUMkH8H4aIaN4s9T0C3g8vev9IV/tQxvMljvPygfobEmpW0oSA5MUyO8g8+yJnGs1A8HWrClcXaFXqA+37ivRF5rnvpmQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=RW5Q2l0bWHsCCCoRiv8SiQD98JP+1iBRsOT9OdDelrY=;
+ b=dAmYgFS9gInqgu5yLfbkfKKoZ3hsotKf5w1tMFfzyw+RSKWemAEK34v4ZNVJOfwq+xptsFMb1bTi87l+3aAzgmBkxopNYoQCDj84ixWDOOv/q1ilhEpllD0lg1MnhqU5XCjRHj3NhOKPpTlkXrgsiQPiZDB7MKmbZ/53nxI8AWEkTk+HymmnlfoohORpBbhUUry6ykNAu2okvNozPvMDj91mShq8KH0VAl/ag05pNuaG7BEE6PgboGsa+K7hyJI8NXxn6wQpIB6PogORYbgOpNBTyYWNlgq8raN6nJpSSjT+jUpY6n8lk2Bge52FmpVA4bZyROpv7CSVqMV10XUbRA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=mail.etsu.edu; dmarc=pass action=none
+ header.from=mail.etsu.edu; dkim=pass header.d=mail.etsu.edu; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mail.etsu.edu;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=RW5Q2l0bWHsCCCoRiv8SiQD98JP+1iBRsOT9OdDelrY=;
+ b=JjP8NDCvwSzf7LixXQueHBShNItRAYhd3/qSdc5QKHojj98MrxMHdQN7COYePvnvVJ1aLbxfgKwSE+YLJyEatl+l9nGRcl56c8JGacRucXCGMbREC3Rg53ju78RRjIMIyG5WdBWWnKESe06ibacLhCx/hqaOBLNs2wnwO1vuRopnHyUZa82XCfR+Qtomr3CxeSRfq4gswE8cdzjL0bsCwJm0z5Vkm9cfVS0Fb5m5Xh8Jk7KGZJkAfsKGvYAn4aBFWd7r9imbZHsZekfXss8QI9Qh0g1G1Lj4RSK0sW0Ef8TsW/HW9RYvheqf3/vfKpoGHr7+V198HLDXlwFlIQXFAQ==
+Received: from EA2P222MB0664.NAMP222.PROD.OUTLOOK.COM (2603:10b6:303:24f::13)
+ by CO1P222MB0387.NAMP222.PROD.OUTLOOK.COM (2603:10b6:303:15e::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Sun, 13 Dec
+ 2026 17:39:46 +0000
+Received: from EA2P222MB0664.NAMP222.PROD.OUTLOOK.COM
+ ([fe80::273:2936:ba29:b9ab]) by EA2P222MB0664.NAMP222.PROD.OUTLOOK.COM
+ ([fe80::273:2936:ba29:b9ab%5]) with mapi id 15.21.0688.013; Sun, 13 Dec 2026
+ 17:39:44 +0000
+From: "Horne, Joshua David" <HORNEJD@mail.etsu.edu>
+To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
+ Rodrigo Siqueira <siqueira@igalia.com>, Alex Deucher
+ <alexander.deucher@amd.com>, =?iso-8859-1?Q?Christian_K=F6nig?=
+ <christian.koenig@amd.com>, David Airlie <airlied@gmail.com>, Simona Vetter
+ <simona@ffwll.ch>, Nicholas Kazlauskas <nicholas.kazlauskas@amd.com>, Mario
+ Kleiner <mario.kleiner.de@gmail.com>, "Horne, Joshua David"
+ <HORNEJD@mail.etsu.edu>
+CC: "amd-gfx@lists.freedesktop.org" <amd-gfx@lists.freedesktop.org>,
+ "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: [PATCH 1/2] drm/amd/display: stop advertising fp16 on DCE 11.0
+Thread-Topic: [PATCH 1/2] drm/amd/display: stop advertising fp16 on DCE 11.0
+Thread-Index: AQHdiyjwgE6lC8cj5ESjcYwX/taJBA==
+Date: Sun, 13 Dec 2026 17:39:44 +0000
+Message-ID: <EA2P222MB0664A2827514470B6ABB0BCBE0512@EA2P222MB0664.NAMP222.PROD.OUTLOOK.COM>
+References: <20261212-dce11-64bpp-v1-0-ffb9ccb42dd4@etsu.edu>
+ <20261212-dce11-64bpp-v1-1-ffb9ccb42dd4@etsu.edu>
+In-Reply-To: <20261212-dce11-64bpp-v1-1-ffb9ccb42dd4@etsu.edu>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+msip_labels: 
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=mail.etsu.edu;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: EA2P222MB0664:EE_|CO1P222MB0387:EE_
+x-ms-office365-filtering-correlation-id: ae12dbb3-7d5a-449d-f97a-08df59401338
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;
+ ARA:13230040|1800799024|366016|23010399003|786006|376014|7416014|18002099003|22082099003|38070700021|921020|10067099003|261022075727099003|261009223027099003|56012099006|11063799006|4143699003;
+x-microsoft-antispam-message-info: M5D5Uog0Zxu5OLBXgRxVoHvCAmeX/xY4JApmSPBNcPb7jl+VYkMqDXELiShPkRTe73F31b/eS2LdxiNEURPoOhm0ieA8PGkFKQVmE2LaC3jzI4FT05+bX9FEtwkFXq/7UAtFwoCMGVZ1a/ukkQh/n1il3oaWmZ7JLsDQnYh0lbBSVRNXmyJZ3BRKXTpvP59Cc8ZotZYMd3qoOgW7Lzg8IkPkyMYAvAmdS+yXP3LkGODmaq5enxWRNn2wxyT13Pgyd0wGQyBZtmijwXwF4t5Z1oMBC0jCBlga5ko4kj1ZAQVmxGyuWeoW7he6WDq1QQu/vGlHs9GTkYy9yzkyfFQqpqG0keNnA2FIir1Cn3vlVQ4pNTxsUugCaJnQBW8w7RIk5IZDf8jNN7ktvzpcsa+5MlR5oAmWPozdjDkhWCjfeT+WubPQ3/q5TTsgbZ+MFE62xLEYT7ieThUx8zBCpefmcoJEb6WFJrhKX4IpeWDcGqIAjBIV4IHlzic+yYkh1d5iVrzmQ0FwVmVRKwjskhJHZ6WNHgyzcduDWs9CkrlmUHy0S4mf7rpkT+BU/yxeR6epwPlIjiSQxuSAzJQuf/5r9FfA7DqG6quDPSyf5t6KzvhILlUlSMFiVyHxmtvBElRz0ektm8EfZ0DhMWAM6y3XkNnA40lD+Bd+IVhb6d5GY+6V3mi6Zw2rzcJ1fOm/VzwH
+x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:EA2P222MB0664.NAMP222.PROD.OUTLOOK.COM; PTR:; CAT:NONE;
+ SFS:(13230040)(1800799024)(366016)(23010399003)(786006)(376014)(7416014)(18002099003)(22082099003)(38070700021)(921020)(10067099003)(261022075727099003)(261009223027099003)(56012099006)(11063799006)(4143699003);
+ DIR:OUT; SFP:1102; 
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?iso-8859-1?Q?6xlTeTJ4SIBiEjRyMhjpJUsUgXU4JFxee1uCjR69LsVyJEe0goWzQFKvdV?=
+ =?iso-8859-1?Q?MmRq5LlcqRZr2LckaqKCJPYqzg19SKGavcojCEykL4y5EMcHcrfFVE2xEI?=
+ =?iso-8859-1?Q?MAgp5AZqVopB7ovA3QVolxSdfdq6gOzhPNa65wXl49VweDf/TYFeiqflUp?=
+ =?iso-8859-1?Q?F/DGXt3BSfq3dRp2lvUqmQJAO7eujnTHLMQE2xDf1tbcx+GKQXqQB4QtHW?=
+ =?iso-8859-1?Q?mZvBdBUdWNpcWXqn5uHbH/cGskUv6g252g/48Rph6gxrheJsuLXqEkhtSs?=
+ =?iso-8859-1?Q?ImSJrobjbxyNK7EHc9NInPFzwnPQgcjJegE2XGX3ydna3nLguLi4G19YeN?=
+ =?iso-8859-1?Q?1IC1GDHca3dXZSw6RkUhCQt0IYsHPW4MvcuNWNDp0qufbF0HO818bxICDZ?=
+ =?iso-8859-1?Q?hUuU85pZ0XLO3J+Bk78Abmmt5PEiFZjvKFms/ZbjK1SXiWGqCT7bi1TMB1?=
+ =?iso-8859-1?Q?KJdtGCbjwZCK/CJxEOPhiwaowLi4jrR0oLan8G50hItfeGgJW9Hx9YClMF?=
+ =?iso-8859-1?Q?5/28rATR0y+Kl/gWRfRjCVm/X6ULx7UEVA8wklTDSBKwli8SZSwypAcw7j?=
+ =?iso-8859-1?Q?Kq41B+PGTcUKTfknmu8JV9sj+LfBFxO4HFoMYzWi7+WLfLBhLiJZEoJDVu?=
+ =?iso-8859-1?Q?Z82zkh5ZFy2I5aKJYnGgeMmWMI3d5JJIHEjXDWsu1u7BV+BvPpxOnru2cc?=
+ =?iso-8859-1?Q?iIi/805mN4ljFxIzrgt5/+/eDY4vWBVB1VAvj+wb88k7nycJlEVE8BoLXz?=
+ =?iso-8859-1?Q?Kovx5Y4SCIPH1mpiv2fAq8faEKJ8AyB6EfCTUKD400owzBRC3sQHXMUlZE?=
+ =?iso-8859-1?Q?K/gaGNp2BRyFxAakPSTSSAVKX7+0X4HnMLfYjbpFW8zo81KcsMm/F3AbYI?=
+ =?iso-8859-1?Q?HTkwQ6Oc28RljrCZEBR0Rbv+PH1uZy0GoJzgIWUmUCNTxsnBUJoQ7z5hT2?=
+ =?iso-8859-1?Q?NpAFvvbeqy8eP2DnFpGMlaeKLUUlF3Yr1pvOUHo5/X36SScsuZyv9bZXyO?=
+ =?iso-8859-1?Q?azaGoskQU+T+tRbnf28qyJL/he/aIX+dEEYSvCCf3d/2FzuMJa3DgDOX+r?=
+ =?iso-8859-1?Q?PGktEmNc2W9WpOAw4QSkMUbZi2soBP5/C0baDlknEe7saAkjLbHA+cIybf?=
+ =?iso-8859-1?Q?aAwtkJBmlWiZonRO+m3xAIZmDe4oium3tLLXWEA77qOYlxulu8036Kig7W?=
+ =?iso-8859-1?Q?sCwTvHWCHKhV7XZHva+1mZ5zhvGbClNwcIBBPE9e2rueu4Vd16TYMS9D+i?=
+ =?iso-8859-1?Q?wD9vFYmL8saOPfpS6VX7+60VaLaT8wiFKgy9agge0hbYnr1gc4rcHfuEmT?=
+ =?iso-8859-1?Q?20hSana2cU/2zLuQjuA5RP1WcxT5MIQqLmzsLD8yfLVE0LRz9fdx+MSq/C?=
+ =?iso-8859-1?Q?sqrQ9NDeP05M7boBO5sfxvfYxs69NcocJkWXn+MimDTJesFPRbuhfiT0pi?=
+ =?iso-8859-1?Q?RPnvHACc+iUbRiqC4Zbw91YaHYnhMGy2opHb2TbOIHWcOM5yygrl9MWP3s?=
+ =?iso-8859-1?Q?OvE9rhS970Rh5aMXyNdwwhwF+F3kWxGCv0TJB9w2OhoI+MPUoGolPynSzB?=
+ =?iso-8859-1?Q?/EvchWNetrdoq3vxda78FY77L5GRZ9w1EwTJ2uUKxWG8lS7A6bb3qRRd22?=
+ =?iso-8859-1?Q?tvwHYFwz7wv+6XFF5QpiXunshC6euszJ/RwP4kL6NIUhHX4C5RdSv9y8DS?=
+ =?iso-8859-1?Q?xPXokUdTHtFa/m7mxV+0in5vvBGodStLcQG8lBu5/y0QdFTAAHGgYEcURt?=
+ =?iso-8859-1?Q?TC+1JX1Fme3Q0FTmD7as1qKHT12dP1rAY0eUrxzlKfUnXc?=
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5WNQQrCMBBFr1KydrAJtohXERfTZNpENCkzbamU3
- t1Ewb3L9/m8tykhDiTqUm2KaQkSUsygD5WyHuNAEFxmZWrTaqMNjDhZ7ziN4PgJjI5ShFnyDxK
- gtSSSWKBPDJMnWCzB8GhOLzgTamx1WzfYqKwfmfqwftLX25dl7u5kp9Irjw6ztmOM1pfpVz7+W
- S4ete9v10JaduwAAAA=
-X-Change-ID: 20261212-patchdrop-drm-radeon-use-i-o-accessors-for-the-vce-gl54y-8ea1a61605a5
-To: Alex Deucher <alexander.deucher@amd.com>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, 
- =?utf-8?q?Marek_Ol=C5=A1=C3=A1k?= <maraeo@gmail.com>, 
- Ryan Murray <ryan@aurorasilicon.org>
-X-Mailer: b4 0.16.0
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEyMDA0MiBTYWx0ZWRfX0rzPL8vWt3cY
- N8xsllCISwb0OJGAU/CFysjVI9akihuwAmoEy0rfO+z21Iv1I0xrZ5Y9fz5oyseeTpVMDE5fpMH
- J6pjBmcNzJ1EbVr8+F1KZPKen4Z/9WYCmAZG8VdwpLrYq8DGHoyizlMjZLfDRl+9V+WC/mBy8V5
- rzKRfnaDytDtuk7QXwxoBNeVKBHNXv0kC3veOdkQtUPwnuTTmDjq41LL2x5FgLtM2KbnxNpSTeT
- zxXlMMCJYDu70wTcnX/5Art4iGLbFDtdKr/0yduhTth46uj+ZOIPVRTUJBAbHALHt3o0HeZc712
- WNF8QeSzSKuCzblxjsYwLAgn/3yan4Xm14jKAVjA86pvYndxuB4QbSeAI7kwwk=
-X-Proofpoint-GUID: d6jFuYc5zelddBa0W6xhdemc0gt0Xvjh
-X-Authority-Info-Out: v=2.4 cv=NddzRGD4 c=1 sm=1 tr=0 ts=6b1d233a
- cx=c_apl:c_pps:t_out a=9mRn2PO/+PIrVdEbaIuMPg==:117
- a=9mRn2PO/+PIrVdEbaIuMPg==:17 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=HxOO8S7qDNDRVQTpMkN7:22 a=sDovXfaXSf7fhjjRrxC9:22
- a=CKCxWeCRAAAA:8 a=Odd-irbtAFhHJkxYSJwA:9 a=QEXdDO2ut3YA:10
- a=98DSvwJP-PC3Li7B9DIO:22
-X-Proofpoint-ORIG-GUID: d6jFuYc5zelddBa0W6xhdemc0gt0Xvjh
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEyMDA0MiBTYWx0ZWRfX1NXY25VHHPcs
- 4ZW5ATesyGNfjjfPlqV/LY0xsa8c08AhygE13VmJ08G1CwXrXvmHWDoAIiljQhqIV24fpBkmYEf
- c1o5qdWgbzNnEHZ6rIiQHqi4Hksk+Ws=
-X-JNJ: AAAAAAABFVwV4IQAOvIyRk4ZfGX2o0NC/dZYdvGPextRbXwcO87wWlS0DukGG+VBN6VvDs
- II4Xivxj3KSshaPQsKFhfkSvZXOwMmL/qTSj5jPhc4p9DHqk9o2fMyTD+13dLm/gtKmKQi
- f91CLLyE6T5R6nZ9vdOF0qOwnXX19l95VP3mqPNTnZl/YU/0cqGWJhZaRUrxDfxw0gMnwx
- DSp3ToULa2q6pOOWYNaJPjxPWWrN/bxA8fx1JV76sMZ+05MdZYJ3Yd4zj1Qm88qCRqAo5I
- xCSD7Cgu0cJGVh1ffrH5ev/AtCmeZXC2HQbqXvZAsqbLlWLuijAzRSD2djam+gcw2YtP4O
- 5lu64GOJ2mj60CnREoLtc2Jzl19FOYYfz2p/4CipWpy4yFa76/stwrOVprnG2P68Kpg5Jh
- m2L8iZYouG7IgiiSYrnOhSwPqzHc9UmZnu3Yr63hdcDDzPYLrQbvdH9YhrGvUpeDXIPXzr
- LzsqzsrJYe6xyUzgtQUVVSvsI9I4wnccAFXhx6XfiOEFcokY8YYG1Txp0TJV4H9OYSQemB
- nijcFyWXGDZVpD12vkCSNXOXd/OV1nITkRohdwM62scEtpKQz3yOXQ26aLZQCIihJ+xRXj
- DLdD7j9lvU769xvLhxhegWDKZ48H0S24Wg2XkoQc0tRducwGgkAls9cW5Jj83r38jqq3dQ
- 5TUhCsJRG6crTiZrd75Fc1cLiX+vRC1V2KBMo5/DqotjhhUg80E3iWb/Vm92I4dNkbLiJN
- gY5dnCqRs7Zu+4meUn3Oeo834lNT3w5ocvTIYF03p7qumVcEgviTNwdTrKB2Zl9uy0ZyvP
- UsOpn/Fw8G7calyvzbwhzLg+fj9xLF2Y3PIKZ8/pTQtt6QVcz86cNyeyqVb5map7BfoONP
- 7moSsIpa72kyLPALYcdZhWoBxZ938ZLx1gn/6uMCXjEtXPRO62rm4o4LKVmfGEyy2HjtLT
- eidT4xYFwTlN2oT/SA7SoqobdoQHrsBAdGJ2RhQSzE8qkVioIqkEdQNACmmPdcug+3HXqr
- UiywIDaT2fIQ/hRh2fYoyyTJfH1R9cJ96pZ+ETVOdCuqDvH7Zx2GvE9k0IY5zV6Dl1KMer
- tn3Y4jrbXs2F2irQnHN/QAYpSuSsQg1ZeR2GpMJfQr3aVzDAdqJ/x/KcJ9IhzxpO8MwQRy
- gWZjiDYUg5sj4gdb4rYz/C12ADfMeTHMbkj2USVkmT5RgAvnReVYhPFmBkrzYtWiXgpBGz
- yjSGypoOjiIK3F6E4DRNXllY09FSq2LEgNd0i5xwAhbx44dEcAND9IHkUBxgrxNOJ3XnCY
- 2SHqr9Q480YwlFIrTtFSgc0SB+XHk4Jw8b431N+whF04Rf4PgseY0Uz+PHS/9mIrjid9c3
- 7dMbe5Mk43hmRnMeckzsexvQScuGxLexpzF6XD2R6/IacTs=
-X-Mailman-Approved-At: Mon, 14 Dec 2026 13:55:20 +0000
+X-OriginatorOrg: mail.etsu.edu
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: EA2P222MB0664.NAMP222.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-Network-Message-Id: ae12dbb3-7d5a-449d-f97a-08df59401338
+X-MS-Exchange-CrossTenant-originalarrivaltime: 13 Dec 2026 17:39:44.4882 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 962441d5-5055-4349-bad3-baec43c3d741
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: gh9UzPaHpEjaeTYdQJGebXcyLVHYIq8Ybrs77miB/G6N5Gcee2N+/foNWwIj7gQu8QfGiONxmCG0RZ9E4/c6EQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CO1P222MB0387
+X-Mailman-Approved-At: Mon, 14 Dec 2026 13:55:19 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -98,113 +131,24 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The problem
-
-radeon and amdgpu write to a few buffers in VRAM with plain memset(),
-memcpy() and pointer stores. Those buffers are reached through the
-PCI BAR, so they are I/O memory. x86 generally tolerates this. arm64
-does not: memset() may zero memory with DC ZVA, and the compiler may
-merge stores into wide or unaligned accesses. Neither is allowed on
-a Device mapping, and DC ZVA also failed on a write-combined BAR
-mapping.
-
-We hit this with a Hawaii R9 390X (1002:67b0) in a Thunderbolt 5
-enclosure attached to an arm64 host (14-inch MacBook Pro, M5 Pro,
-K114s) running a downstream 7.3.0 kernel:
-
- - radeon panicked with an asynchronous SError while clearing the
-   VCE firmware buffer.
- - amdgpu took an alignment fault (DC ZVA) clearing the GFX7 HPD
-   EOP buffer, and, once that was fixed, another alignment fault
-   on an eight-byte store at offset 12 while building a UVD message.
-
-The approach
-
-Switch these accesses to the I/O helpers (memset_io(), memcpy_toio(),
-memcpy_fromio(), writel()). Patches 2 to 4 do this only when the
-buffer's live mapping is I/O memory, and keep memset()/memcpy() for
-buffers in system RAM. The bytes written, their offsets and the
-buffer sizes are unchanged.
-
- 1. radeon: upload the VCE firmware (including the VCE 1.0
-    signature block used by SI) with I/O helpers. This BO is always
-    pinned in VRAM, so no check is needed. Stands alone.
- 2. amdgpu: clear the GFX7 HPD EOP buffer with memset_io() when its
-    kmap is I/O memory. Adds a small helper,
-    amdgpu_bo_kmap_is_iomem(), that asks TTM whether the live
-    mapping is I/O.
- 3. amdgpu: build the UVD create/destroy message headers in RAM and
-    copy them into the BO with the right helper.
- 4. amdgpu: read the GART reset marker with memcpy_fromio() when
-    the GART table is in VRAM. This one was found by reading the
-    code, not from a crash.
-
-Patches 3 and 4 use the helper from patch 2.
-
-On x86 the generated instructions for these accesses can change,
-but the data written, the allocations and the reset decisions are
-the same. No map, unmap or free operation is added.
-
-Tool use
-
-LLM coding assistants helped port the fixes to amd-staging-drm-next,
-assist commit messages, and review the series. I have reviewed the changes.
-
-Testing:
-Hardware (downstream 7.3.0 kernel, M5 Pro host, R9 390X over
-Thunderbolt 5): with the downstream versions of these fixes, radeon
-passed all eight ring and eight IB tests and rendered with radeonsi.
-With amdgpu, UVD and VCE initialized, no further IB test error was
-logged, the card rendered with radeonsi and enumerated in RADV.
-
-Not tested on hardware:
- - This port to amd-staging-drm-next itself. Upstream does not yet
-   support the M5 Pro host, so it could not be booted.
- - The SI VCE 1.0 upload path in patch 1 (Hawaii uses the other
-   loader).
- - The GART reset path in patch 4. No reset was reproduced.
- - Any x86 GCN system.
-
-Build checks: the affected objects were built with GCC and W=1 for
-arm64 and x86_64 after each patch. Sparse and Smatch reported no
-new diagnostics.
-
-To reproduce on a similar setup, build both drivers as modules with
-CONFIG_DRM_AMDGPU_CIK=y, keep them from loading at boot, capture
-output over netconsole, then on separate boots load one driver:
-
-    modprobe radeon cik_support=1
-    modprobe amdgpu cik_support=1
-
-and compare probe and ring/IB results before and after the series.
-
----
-Ryan Murray (4):
-      drm/radeon: use I/O accessors for the VCE firmware upload
-      drm/amdgpu: clear the GFX7 HPD EOP buffer with I/O accessors
-      drm/amdgpu: use I/O accessors for UVD messages in VRAM
-      drm/amdgpu: use I/O reads for the GART reset marker in VRAM
-
- drivers/gpu/drm/amd/amdgpu/amdgpu_device.c | 32 ++++++++-------
- drivers/gpu/drm/amd/amdgpu/amdgpu_object.h |  8 ++++
- drivers/gpu/drm/amd/amdgpu/amdgpu_uvd.c    | 62 +++++++++++++++---------------
- drivers/gpu/drm/amd/amdgpu/gfx_v7_0.c      |  6 ++-
- drivers/gpu/drm/radeon/radeon_asic.h       |  2 +-
- drivers/gpu/drm/radeon/radeon_vce.c        |  8 ++--
- drivers/gpu/drm/radeon/vce_v1_0.c          | 50 ++++++++++++------------
- 7 files changed, 94 insertions(+), 74 deletions(-)
----
-base-commit: 64181d5f84b51a3f80b7667ae468891de18a5eb9
-change-id: 20261212-patchdrop-drm-radeon-use-i-o-accessors-for-the-vce-gl54y-8ea1a61605a5
-
-Best regards,
---  
-Ryan Murray <ryan@aurorasilicon.org>
-
+> eDP panel, a color-bar pattern in DRM_FORMAT_XBGR16161616F is shown as=0A=
+> green and black bars, and a gray ramp below it as stripes; in=0A=
+> DRM_FORMAT_XRGB16161616F the screen stays black. The same pattern in=0A=
+=0A=
+The black screen with DRM_FORMAT_XRGB16161616F is not a Carrizo=0A=
+limitation. It comes from a missing prescale case in the driver, fixed=0A=
+separately here:=0A=
+=0A=
+https://lore.kernel.org/r/20261212-dce-argb16161616f-v1-1-f52667a5f09c@etsu=
+.edu=0A=
+=0A=
+With that fix, DRM_FORMAT_XRGB16161616F shows the same wrong colors as=0A=
+DRM_FORMAT_XBGR16161616F, so the conclusion of this patch stands. The=0A=
+same applies to the cover letter. v2 will correct both.=
