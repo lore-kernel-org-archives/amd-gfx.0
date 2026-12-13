@@ -2,81 +2,84 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D401D606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EECF3606A32C
 	for <amd-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 13:55:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=aurorasilicon.org header.i=@aurorasilicon.org header.a=rsa-sha256 header.s=sig1 header.b=AKaI32Zg
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C2qjV+iY
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4A61B10F665;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 602EF10F66D;
 	Mon, 14 Dec 2026 13:55:28 +0000 (UTC)
-Received: from outbound.mr.icloud.com (mr-2002e-snip4-7.eps.apple.com
- [57.103.68.230])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4F33C10EED5
- for <amd-gfx@lists.freedesktop.org>; Sat, 12 Dec 2026 11:10:40 +0000 (UTC)
-Received: from outbound.mr.icloud.com (unknown [127.0.0.2])
- by p00-icloudmta-asmtp-us-west-2a-20-percent-1 (Postfix) with ESMTPS id
- AF3BC1800170; Sat, 12 Dec 2026 10:34:41 +0000 (UTC)
-X-ICL-RepId: 01a269d1-b856-725f-a373-e5c4a1064a0a
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aurorasilicon.org;
- s=sig1; t=1797071684; x=1828607684;
- bh=FAKUFO3DfLaF0Xekt6cU2c64t8FpP2PdEqZx8n0PSoU=;
- h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:To:x-icloud-hme;
- b=AKaI32ZgqeSU5F3VbMTr4vECa1f94OLlKMzWoLdts8VILNLjn8Gm+WBSPM6GzBSTCsiwjrs2b0UGIeF1MkQRpy2PWgKWApLfZcnRZiApJDqxVlQxcLZRKuT6QAoxnOwuyhvddKTge9htjHRBYeqerbneDu7/FtkbD6vx0nnhnviGGZ5F8K6rlqgfdlWiK1f9FRCnQe6MWGYWXYK8o9aEl9PxuFtL5xbB3+0Wx756bWsvUKPpybEwXlO2AeDo6DV85JU32HQOQj1oA35L3xsUxQs+i5RPwekMtLGlE1MKM+al5S7cUEW9i/tOETAMJ/kHxrhJSfxWtaYu8m9H3HT+Zg==
-mail-alias-created-date: 1786334582283
-Received: from [100.86.161.70] (unknown [17.156.200.36])
- by p00-icloudmta-asmtp-us-west-2a-20-percent-1 (Postfix) with ESMTPSA id
- 80CEE1800237; Sat, 12 Dec 2026 10:34:39 +0000 (UTC)
-From: Ryan Murray <ryan@aurorasilicon.org>
-Date: Sat, 12 Dec 2026 21:34:31 +1100
-Subject: [PATCH 4/4] drm/amdgpu: use I/O reads for the GART reset marker in
- VRAM
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com
+ [74.125.82.176])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 473AA10E3CD
+ for <amd-gfx@lists.freedesktop.org>; Sun, 13 Dec 2026 06:09:51 +0000 (UTC)
+Received: by mail-dy1-f176.google.com with SMTP id
+ 5a478bee46e88-385c497bf94so4897503eec.1
+ for <amd-gfx@lists.freedesktop.org>; Sat, 12 Dec 2026 22:09:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797142190; x=1797746990; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=X2K3iVacX9Iu3U/SHv3HcfGCxqZk3W2b/91gQgCNVtM=;
+ b=C2qjV+iYfrVMNl+Ja/aAWsNWsLDO2/A1DjZc0Gfqjc08mrBXxNxqHzvneFeGwe9eWC
+ 2z2dyHkcuYkHlYHgHOz1t7YKnmyddoXlaMvprJaOwOh0LoUVkbtfAQ2lhAt0WCIFVcUh
+ hG7H0NoQaT9b8Fbk6UXH9iGINh9xA0A7wXPB63UvYnHoRghupv4aqjmXWMWyTfgmBd57
+ AQxV0hKDqoktfx4YiQf24bS1nCA96LAGIJdQUEVPSRZ8TZGWE30OQmyJX+UaJy6Z/4Pr
+ IUCgUbK5IMwg1ycsenBqnvDG7868+hMuDNPX4LbF2TcHdOIO5/eP6izFZDIkng1+T67n
+ Q8vA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797142190; x=1797746990;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=X2K3iVacX9Iu3U/SHv3HcfGCxqZk3W2b/91gQgCNVtM=;
+ b=P/xkiUoYj4SR21TZ+k4BJYHbucpWQq2/e5eaGX47q6ctlHExMzLUqTJZJhSwwtT5c5
+ hco+RXfm1iQ/i0k1vxSgOJSWSRjCjeAogCHAvRUeqgaSpdVPfxzEWIf3vtfoHmhPucOX
+ WpSsvm6/al4y01B8RDzbnqI1tHkiXsMUBrc7ayBHnC1YKXx8hj6gJPZd5388P9uQmLPQ
+ eur2aADeiIcY5ZVI1Ay6gKYuFhUpLEAbqSIMepCuCrqP6KwC8OoZk5KWN1pE7jg8SM5C
+ UMZm0yRrN1uv1dYJIlgvn50v3S/Cen3eXfMv0nMu39vCuNlW1lGXSlIjWdFta5sfNpG+
+ 3yXA==
+X-Gm-Message-State: AB4q+uHv7qaSl2SsQmOXsuo+ox5yscN7rmDAvN93hUCc6tV2uroZPaNu
+ q++F0dEc2N3C+Jeskqi2Q1BOZeaE0pO1MdzkBZ6EDtUnXZXsR7QkZoOG
+X-Gm-Gg: AZFdTZcPnohfGqlqeeJFUZ13T8y9gX+ylnm4B86Q3fZoW6eaCYDUklnXzfmsQ8sFR8v
+ JEEnLOWoINhGNgDA5/KVHHx6Y2cx4PqMGJ/5vU6DB76ar5QVd9PRmYbZa7JeyMFf4PM5U14t0nb
+ H3H9QNELwJec5Re4nk7MGVjguDFxzvdvsZcdTdUFTspopCiMuYRn28kf20J7VaqNmFOEHlsTsVz
+ TJQMCj3LTdxsZYVrBVVCi8qc8f7wNf6jnfreimzKsRCaGnrekDPAbGDMO/T7YiVzBXKBZhtMDQ8
+ cLWkTCIvz0YqsbGxltijwFuiZ1/DY9Octau/YkB2PhdfbBDywuE9bJqCh39fF0eFrBUfjKjqr2L
+ ZzU9g8e2CTAK+fixbOwDlSsTVkdH59xVdsdw/kmbd8Yl07AHFt7AO6kCq6S4wyNEdHTFDojhOrr
+ FmGpf25iJtHi56cuHoVqnUA1M6+ZSOR2d+lh2W3pcvMv4S3s2KctPZ8thsfH0KgNKourE9sc9NQ
+ KmECtQnudRsE/FLlkvVOr/RdCKtsXMHzHVexeFDe/Wsgvgqk7duVo00lVNxF6zfXLrCBe1/EQWU
+ q0CiD7Ql6lSl1S/rJT66TylehdLfS4KGk6P/LpPI5jteQ82xW41HR9gENyn6omGEhPcugP/mVOO
+ cPri3BnXKRrX04UGlmfC1zSWajBdbEfc39k5OLQutmook785S3n1dbbtzGiLh+vfB2f6RVN6euI
+ MNHQfIrtqFxDY+ph37Qe5lQSWC9kZzx91UGCJed0TROxkd/CzSlmHayZ8pOkU=
+X-Received: by 2002:a05:7300:6d08:b0:386:688:7f25 with SMTP id
+ 5a478bee46e88-389f634421cmr4377784eec.18.1797142190409; 
+ Sat, 12 Dec 2026 22:09:50 -0800 (PST)
+Received: from ryzen.lan ([2601:644:8000:37f::e34])
+ by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-389f758f6fesm17088374eec.7.2026.12.12.22.09.49
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sat, 12 Dec 2026 22:09:49 -0800 (PST)
+From: Rosen Penev <rosenp@gmail.com>
+To: Alex Deucher <alexander.deucher@amd.com>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Mario Limonciello <mario.limonciello@amd.com>,
+ Jiang Liu <gerry@linux.alibaba.com>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ stable@vger.kernel.org
+Subject: [PATCH v3 2/2] drm/amdgpu: restore the HD audio function after the S3
+ suspend abort reset
+Date: Sat, 12 Dec 2026 22:09:44 -0800
+Message-ID: <20261213060944.3251741-3-rosenp@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261213060944.3251741-1-rosenp@gmail.com>
+References: <20261213060944.3251741-1-rosenp@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261212-patchdrop-drm-radeon-use-i-o-accessors-for-the-vce-gl54y-v1-4-141d39615d7d@aurorasilicon.org>
-References: <20261212-patchdrop-drm-radeon-use-i-o-accessors-for-the-vce-gl54y-v1-0-141d39615d7d@aurorasilicon.org>
-In-Reply-To: <20261212-patchdrop-drm-radeon-use-i-o-accessors-for-the-vce-gl54y-v1-0-141d39615d7d@aurorasilicon.org>
-To: Alex Deucher <alexander.deucher@amd.com>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, 
- =?utf-8?q?Marek_Ol=C5=A1=C3=A1k?= <maraeo@gmail.com>, 
- Ryan Murray <ryan@aurorasilicon.org>
-X-Mailer: b4 0.16.0
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEyMDA0MiBTYWx0ZWRfXyTXPoTFku/XT
- +H5WlOO8robz6Vmbs2TNI8cM4ptOjo9BI7KGIE7e2WsZhojpXHvNeeR7bc/Jn2EqBjmb12Duzwj
- hvownve1DX7NWUO96T1+OB/HCSHGkW4=
-X-Proofpoint-GUID: iMoHiHZY1tmX5Jalq2CAwD_ZgguspSRJ
-X-Proofpoint-ORIG-GUID: iMoHiHZY1tmX5Jalq2CAwD_ZgguspSRJ
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEyMDA0MiBTYWx0ZWRfX+jGc8w652izV
- KfiN0+n9J+2Z/pS/puyhBh/3/hOO1ToBNTSP82QE6jbM/XPm4kCvNW9Zqp5sDXQB0wkvKdCtOKS
- 55mCX8WAOeJLTiB1f7UyIM395dhauqSnso0y9OzQZFcRrhyLsGfKneQfhByqmnrPsGvVu/roGlV
- cIZBSGxOFJx/F/x45WsBw4Erd/TnlpJJMnwR+pR2h+MggFlkzMu13cL12TXL7t/c2mzjiZQ8MKD
- 6f2fHJhcisc1H28JdDGSLQsbb3/mbueRZ2+cCLU6YLIpQTACmufJEtPcY+N4q3DIe8/Xbz/A7uI
- iVyzG81shEtJz9yxCjWEf4AZtr0+jbYe824XqeCG9enHaSBVOietrXT/r7D8kQ=
-X-Authority-Info-Out: v=2.4 cv=O7ysLx9W c=1 sm=1 tr=0 ts=6b1d2342
- cx=c_apl:c_pps:t_out a=9mRn2PO/+PIrVdEbaIuMPg==:117
- a=9mRn2PO/+PIrVdEbaIuMPg==:17 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=wbbCu9YnSpm8ZdSLOl1R:22 a=x5V6o3jQhs1ZutABD8oB:22
- a=CKCxWeCRAAAA:8 a=SN12Q1JqfMoISZrO-AIA:9 a=QEXdDO2ut3YA:10
- a=98DSvwJP-PC3Li7B9DIO:22
-X-JNJ: AAAAAAABKg5tVE8A8Z4xNp2VAmODDR9VsI/qZow063FUAjT0EzY1TQh4tlKtTOOw3f3ZIW
- knUwrM9jCp1WoltVdfyVbA0ah+vpq0+YGf+OKaD+6nAXMHYHfoN4xLl8O5yZUz+1Ns+I5D
- l3GOZW3Pq+AFZkbLdIO9rLhj3k4dEl9VkCGCtTWzIDAdEa2au8kKVEtCxrTJb+9oOEWJxT
- iyM6Pdw8DyUlTLUyFhb+jiX6fdmbDb263BOia6OYQdcYc82+8KhYW0n9DXFPuY9woIK+cI
- cQlWLVCRvu+EaXQ1JMFQz9HaKjcbOvRoH/g8QsIAZpZkbheAKmpIhJ8krrZs5JveUIYeSB
- 1eVotMaCo7ffQEpJ1b03QPi9G8IbT6ndGoKSkYFGXGS6RoopQs0AAdmzzEuA3j3EEQiqr0
- ugY8fF4w/NBkTkfYYucE2JqyJZhWCLVTXQy8DeVTbcZ6STNVNgmT7RneX0RedPVji/mqGz
- kzTtAM36MnIrrm54fiVZv13sOpkPgNfcgdx+DyKVYBaQEK3JapokElFkrDQAdM5Qmum+d4
- 7rFnG8Z93VQxOu7ZnkOKa3IGuM//pEzOXULywfPRDagII0F2VZGfs9UM3O7r/3sn8ym1eB
- xwcWIor0ilTEOSPlgPCgy1SJIRJxiFdddIz8yqV2a8FIji9d/lb+yw2HAOk1Fbc1q/MeV1
- RgIYgaxCt/tE7MmZLeM8RmEUejrzq0OH2mJf+1Z1czvz+CW/Tj8SgKLEr3nmq3Wi0B65er
- da+BTe88vPmSudcobGqb+C7FmsmSik9WV6zgfA2pjuWuBQdxfFMhNHq8kk4zTwTBOqZCgf
- LVKgTVm7sQVonrQsK4hgs0PexSALtbI8bmYoxad30yvH6ERV0NrmLLpMtKTLC/jRfOyRum
- l3IYP/252JsQ==
-X-Mailman-Approved-At: Mon, 14 Dec 2026 13:55:20 +0000
+Content-Transfer-Encoding: 8bit
+X-Mailman-Approved-At: Mon, 14 Dec 2026 13:55:19 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -87,92 +90,137 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Saving the GART reset marker with memcpy() and checking it with
-memcmp() both assume an ordinary memory mapping. When the GART
-table is in VRAM, the source can be a PCI BAR. Neither routine
-guarantees access widths and alignment suitable for I/O memory.
+On an aborted S3 suspend, soc15_common_resume() resets the ASIC after
+the PCI core has restored the config space of the GPU's HD audio
+function. The reset clears it again: on a Radeon VII the function comes
+back with its command register and BAR0 at zero, every register read
+returns all ones and HDMI/DP audio stays dead until a reboot:
 
-Use amdgpu_bo_kmap_is_iomem() to select memcpy_fromio() for an I/O
-kmap and compare the 64 bytes in RAM. System-memory GART tables
-use a direct RAM pointer with no I/O kmap and retain memcpy().
-Leave the reset method checks unchanged.
+  snd_hda_intel 0000:0b:00.1: CORB reset timeout#2, CORBRP = 65535
 
-This path was found by inspecting the reset code after the arm64
-bind failures. No GART reset fault was observed or reproduced.
+Save the live config space of the audio function before a full reset
+and restore it afterwards. The saved state of the PCI core cannot be
+used: when the suspend is aborted before the noirq phase it was never
+saved, and may still be the one from enumeration, before the driver
+enabled the device. The device link from quirk_gpu_hda() makes the
+audio driver resume after ours. Only touch function 1 when it is the
+HD audio function of a display function 0.
 
-Fixes: 0c49e0b8a43c ("drm/amdgpu: check if vram is lost v2")
-Signed-off-by: Ryan Murray <ryan@aurorasilicon.org>
+A runtime-suspended audio function may skip its system resume
+(direct-complete), and its runtime PM is enabled again while ours runs.
+Keep runtime PM off it across the reset, so that it cannot be resumed
+under the reset. If it was runtime suspended, the reset left it in D0
+while the PCI core still records D3hot: save its state again after the
+restore and request a runtime resume, as pci_pm_complete() does for a
+suspended device that the firmware reset, so that its driver sets it
+up again and it can suspend for real.
+
+Fixes: 38e8ca3e4b6d ("amdgpu/soc15: enable asic reset for dGPU in case of suspend abort")
+Cc: stable@vger.kernel.org # 6.15+
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_device.c | 32 ++++++++++++++++++------------
- 1 file changed, 19 insertions(+), 13 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/soc15.c | 63 ++++++++++++++++++++++++++++++
+ 1 file changed, 63 insertions(+)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-index 557292ea2..43e49385a 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-@@ -2612,34 +2612,40 @@ static int amdgpu_device_ip_init(struct amdgpu_device *adev)
- 	return r;
+diff --git a/drivers/gpu/drm/amd/amdgpu/soc15.c b/drivers/gpu/drm/amd/amdgpu/soc15.c
+index ddd0e9b424f1..d5688121cdc0 100644
+--- a/drivers/gpu/drm/amd/amdgpu/soc15.c
++++ b/drivers/gpu/drm/amd/amdgpu/soc15.c
+@@ -24,6 +24,7 @@
+ #include <linux/slab.h>
+ #include <linux/module.h>
+ #include <linux/pci.h>
++#include <linux/pm_runtime.h>
+ 
+ #include <drm/amdgpu_drm.h>
+ 
+@@ -1332,16 +1333,78 @@ static bool soc15_reset_needs_post(struct amdgpu_device *adev)
+ 	}
  }
  
-+static void amdgpu_device_read_reset_magic(struct amdgpu_device *adev,
-+					   u8 *magic)
++/*
++ * A full reset also resets the HD audio function of the GPU, after the PCI
++ * core restored its config space for this resume. Save the live state of
++ * the function before the reset, so that it can be put back afterwards.
++ * The device link from quirk_gpu_hda() makes its driver resume after ours,
++ * but a runtime-suspended function may skip its system resume and be
++ * runtime resumed at any time. Keep runtime PM off it across the reset. A
++ * pending resume request is dropped rather than run before the reset, and
++ * soc15_restore_audio_state() requests it again.
++ */
++static struct pci_dev *soc15_save_audio_state(struct amdgpu_device *adev,
++					      bool *suspended)
 +{
-+	if (amdgpu_bo_kmap_is_iomem(adev->gart.bo))
-+		memcpy_fromio(magic, (const void __iomem *)adev->gart.ptr,
-+			      AMDGPU_RESET_MAGIC_NUM);
-+	else
-+		memcpy(magic, adev->gart.ptr, AMDGPU_RESET_MAGIC_NUM);
++	struct pci_dev *pdev = adev->pdev;
++	struct pci_dev *audio;
++
++	if (PCI_FUNC(pdev->devfn) != 0 ||
++	    (pdev->class >> 16) != PCI_BASE_CLASS_DISPLAY)
++		return NULL;
++
++	audio = pci_get_slot(pdev->bus, PCI_DEVFN(PCI_SLOT(pdev->devfn), 1));
++	if (!audio)
++		return NULL;
++
++	if ((audio->class >> 8) != PCI_CLASS_MULTIMEDIA_HD_AUDIO) {
++		pci_dev_put(audio);
++		return NULL;
++	}
++
++	__pm_runtime_disable(&audio->dev, false);
++	*suspended = pm_runtime_status_suspended(&audio->dev);
++	pci_save_state(audio);
++	return audio;
 +}
 +
- /**
-- * amdgpu_device_fill_reset_magic - writes reset magic to gart pointer
-- *
-+ * amdgpu_device_fill_reset_magic - save the GART reset marker
-  * @adev: amdgpu_device pointer
-  *
-- * Writes a reset magic value to the gart pointer in VRAM.  The driver calls
-- * this function before a GPU reset.  If the value is retained after a
-- * GPU reset, VRAM has not been lost. Some GPU resets may destroy VRAM contents.
-+ * Save the current bytes at the start of the GART table for comparison
-+ * after a GPU reset.
-  */
- static void amdgpu_device_fill_reset_magic(struct amdgpu_device *adev)
- {
--	memcpy(adev->reset_magic, adev->gart.ptr, AMDGPU_RESET_MAGIC_NUM);
-+	amdgpu_device_read_reset_magic(adev, adev->reset_magic);
- }
- 
- /**
-  * amdgpu_device_check_vram_lost - check if vram is valid
-- *
-  * @adev: amdgpu_device pointer
-  *
-- * Checks the reset magic value written to the gart pointer in VRAM.
-- * The driver calls this after a GPU reset to see if the contents of
-- * VRAM is lost or now.
-- * returns true if vram is lost, false if not.
-+ * Compare the GART table with the saved reset marker.
-  */
- static bool amdgpu_device_check_vram_lost(struct amdgpu_device *adev)
- {
--	if (memcmp(adev->gart.ptr, adev->reset_magic,
--			AMDGPU_RESET_MAGIC_NUM))
-+	u8 magic[AMDGPU_RESET_MAGIC_NUM];
++static void soc15_restore_audio_state(struct pci_dev *audio, bool suspended)
++{
++	if (!audio)
++		return;
 +
-+	amdgpu_device_read_reset_magic(adev, magic);
-+	if (memcmp(magic, adev->reset_magic, AMDGPU_RESET_MAGIC_NUM))
- 		return true;
++	pci_restore_state(audio);
++	if (suspended) {
++		/*
++		 * The reset left the function in D0, while the PCI core still
++		 * has the power state it was runtime suspended in. Keep a
++		 * saved state for its runtime resume, and resume it so that
++		 * its driver sets it up again, as pci_pm_complete() does for
++		 * a suspended device that the firmware reset.
++		 */
++		pci_save_state(audio);
++	}
++	pm_runtime_enable(&audio->dev);
++	if (suspended)
++		pm_request_resume(&audio->dev);
++	pci_dev_put(audio);
++}
++
+ static int soc15_common_resume(struct amdgpu_ip_block *ip_block)
+ {
+ 	struct amdgpu_device *adev = ip_block->adev;
++	struct pci_dev *audio = NULL;
++	bool audio_suspended = false;
+ 	bool need_post;
+ 	int r;
  
- 	if (!amdgpu_in_reset(adev))
-
+ 	if (soc15_need_reset_on_resume(adev)) {
+ 		dev_info(adev->dev, "S3 suspend abort case, let's reset ASIC.\n");
+ 		need_post = soc15_reset_needs_post(adev);
++		if (need_post)
++			audio = soc15_save_audio_state(adev, &audio_suspended);
+ 		r = soc15_asic_reset(adev);
++		soc15_restore_audio_state(audio, audio_suspended);
+ 		if (r) {
+ 			dev_err(adev->dev, "ASIC reset failed (%d)\n", r);
+ 		} else if (need_post) {
 -- 
 2.56.1
 
