@@ -2,107 +2,108 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D13E606A31D
-	for <amd-gfx@archiver.kernel.org>; Sun, 13 Dec 2026 19:53:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2135606A327
+	for <amd-gfx@archiver.kernel.org>; Sun, 13 Dec 2026 20:01:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=QqvX4fcc
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=PYWTGxji
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id ECF5310E4DF;
-	Sun, 13 Dec 2026 19:53:51 +0000 (UTC)
-Received: from SA9PR02CU001.outbound.protection.outlook.com
- (mail-southcentralusazon11013002.outbound.protection.outlook.com
- [40.93.196.2])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A2D3B10E80C
- for <amd-gfx@lists.freedesktop.org>; Sun, 13 Dec 2026 19:53:45 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 55B5510EA73;
+	Sun, 13 Dec 2026 20:01:10 +0000 (UTC)
+Received: from PH7PR06CU001.outbound.protection.outlook.com
+ (mail-westus3azon11010059.outbound.protection.outlook.com [52.101.201.59])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8898910E80C
+ for <amd-gfx@lists.freedesktop.org>; Sun, 13 Dec 2026 20:01:03 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=TLVL+esZoRYElPUl2Nu7Oi4Vo67b9SgKDXpxzYYvJ9Feo9ikrDEY1J545L9X+zQZuu3AXDCyWuBjhfb2PkJZA04+t3JLd0oLwpWDXOzBsaJb6LZOJyaMvWr8wzVPvKYn9m3Vs1aD/tmgn5/G7wTqY6+yBftqFZUbqkpk4/54wTYonOjSJa1b7KCKZkqxH2RgOYTUaHiaCrSK5FjfqSJ1tXvIHhuqTXePeb2yxiohIeWwxrhaC1/40UxeUKJdShv4RVqgF5gXKounY34JVkdkupzxpRT7In8ZvROVZzHxbwewGN/zCV2fb10j+nstc45ZSKTt+J0Hy7HhNW3XJEmx9w==
+ b=RNggJE1Ww+IgnjqS8aMgJKyShnRxIryEtdPBpu56Ax8A7gfyVHIQ3BL20cjm4iTWjpL7OZLfHJ1WoAY9I28ydxJK6102fo6mV7yITWJtP710bvPn/g/Z3e5Ypj7J4+CgvMNgkey/MW/u03ddK7GInmyXlSlvUwhT0tN5HLNkllwFMpC1CDoFAZhEKqUeIE2kBXFbEwKtE4S7/3HW23TcjqBKVj3bbsmN+8MKbxB0Gedh7wASTqcag1XDGCjKIRA4At2icNCKg8xrSOkJG4bJGDYGnzm2EiVnfiGCXG2DdQidvhh7qGQ4+xCYjBQ4zw+SysQ5x7xScGTqOongDYAaRg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=RSv1+YshZYgHyFqpmcc4K5KzUnK0lfNRAlUbSyjc1ng=;
- b=VRMWcYViTYSxO7WFlrR6RFZQvs3KDnmrf5v3O5B+O2zjBD1GKFZgvZDCe8IgbHgd5IAbJPtW+gX4CxzvskqhwTZXQ+zLLCcDpLCOB4kqk9PKVICWSjxZeKbqwTj2YMGDMs7g1TKm4vjgJxDygX+l+gSfRtJf1+6ihDYqji319HhxOunjQ6nqiIO/IRKL3fDSmzitzT6FH9MQVjI7xXj5fbBv2IdprZtBKiwNchaucsteo9/NVHYFoCeudoS9/iO4ofgS0Vp+BbS98sYB+HSxL6uJtamqzZxwmD0JnwDv0ZWjzhrcDcH7SCXqyEGq4lSnIDvRDsmSjAgkqHeGCBxfLQ==
+ bh=Ag2MSbdnOaSN6Zd06cahb9U7Iw3R7s9nHaECrnvNH6g=;
+ b=zMoWEZt380bPJtWUokHGSvAFS6VSDQyTg1IBsOs/o+I+S6qEjhvvEj6hyrTtzPTXbmCcDqinzWLBYXjQyEdkv2/4AkEyUjcUr7g7t+1lziGxhh7l6Wlxp2aiIlmL+yWNFf2d9zcqqvp585wWiBii7mbr0mIfrlAfdC86ac7vesy9tT3R4kwuWDEoKs0sdkAGM9+6zFThMHGUuyeyF+FLsp2ffZ4n+enDMVqnDQHOCc9GbahKkvY5M27lWHOqN2ktTM9jsRTI1dLd3bjFEgyZSO989faMVOxrdFmRvkKN0l3BuQB/g55wZXfWHC5APECnuzaot7Q69o0+xnMMHP1KuA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
  header.d=amd.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=RSv1+YshZYgHyFqpmcc4K5KzUnK0lfNRAlUbSyjc1ng=;
- b=QqvX4fcc7hXqu6LMX2rrSmWrnVP6pdwvVvItvNYxZh2+3WW7kgKAA9fTO8K019knyX1wotPFSYf8NC5SSLwfjQDRUfrRsa3oI3c9J8qcI1UMA/ymqXfBT1FrjmBv1Mp1C0rfXzlKAr+Kayqxr934vh9dQH5/CiRaxeltuWdy1kU=
+ bh=Ag2MSbdnOaSN6Zd06cahb9U7Iw3R7s9nHaECrnvNH6g=;
+ b=PYWTGxjiRIudJV/GzGg5W4jzNO3cnegyKsxgZFAid6i5UEQiyYsGP4dSpQyFKN2UEXcXALtsdHcHjOkglHBboIaNDtoz8KXR8AdQ+Bt4s3E1VG9tWHAUH0TCfuQ2xHVUYVakiXr58H0DsuxkENTS+jcC6Q4Yt4syFDIyb1fQg5c=
 Received: from MN0PR12MB5978.namprd12.prod.outlook.com (2603:10b6:208:37d::10)
- by SJ2PR12MB7822.namprd12.prod.outlook.com (2603:10b6:a03:4ca::12)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Sun, 13 Dec
- 2026 19:53:40 +0000
+ by BN7PPFFF39339DD.namprd12.prod.outlook.com
+ (2603:10b6:40f:fc02::6eb) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Sun, 13 Dec
+ 2026 20:00:59 +0000
 Received: from MN0PR12MB5978.namprd12.prod.outlook.com
  ([fe80::df7d:bdcf:b449:407b]) by MN0PR12MB5978.namprd12.prod.outlook.com
  ([fe80::df7d:bdcf:b449:407b%7]) with mapi id 15.21.0688.011; Sun, 13 Dec 2026
- 19:53:40 +0000
+ 20:00:59 +0000
 From: "Dong, Ruijing" <Ruijing.Dong@amd.com>
 To: "sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>
 CC: "amd-gfx@lists.freedesktop.org" <amd-gfx@lists.freedesktop.org>
-Subject: RE: [PATCH v4 1/9] drm/amd/pm: add NVE slice power control
-Thread-Topic: [PATCH v4 1/9] drm/amd/pm: add NVE slice power control
-Thread-Index: AQHdiZ3y8PmhERBEOke1+dA1IGAlNLda+hGAgABeO6A=
-Date: Sun, 13 Dec 2026 19:53:40 +0000
-Message-ID: <MN0PR12MB5978093B2D2506EB42325F5595512@MN0PR12MB5978.namprd12.prod.outlook.com>
+Subject: RE: [PATCH v4 4/9] drm/amdgpu: add NVE common layer and firmware
+ loading
+Thread-Topic: [PATCH v4 4/9] drm/amdgpu: add NVE common layer and firmware
+ loading
+Thread-Index: AQHdiZ326wd0sywj7kW45mcJRw4gEbda+4EAgABdcOA=
+Date: Sun, 13 Dec 2026 20:00:59 +0000
+Message-ID: <MN0PR12MB5978C8A78338ED70B933195B95512@MN0PR12MB5978.namprd12.prod.outlook.com>
 References: <20261211183129.3936196-1-ruijing.dong@amd.com>
- <20261211183129.3936196-2-ruijing.dong@amd.com>
- <sashiko-outbox-266820@kernel.org>
-In-Reply-To: <sashiko-outbox-266820@kernel.org>
+ <20261211183129.3936196-5-ruijing.dong@amd.com>
+ <sashiko-outbox-266826@kernel.org>
+In-Reply-To: <sashiko-outbox-266826@kernel.org>
 Accept-Language: en-US
 Content-Language: en-US
 X-MS-Has-Attach: 
 X-MS-TNEF-Correlator: 
 msip_labels: MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Enabled=True;
  MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_SiteId=3dd8961f-e488-4e60-8e11-a82d994e183d;
- MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_SetDate=2026-12-13T19:11:33.0000000Z;
+ MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_SetDate=2026-12-13T19:13:51.0000000Z;
  MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Name=AMD General
  v26; MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_ContentBits=3;
  MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Method=Standard
 authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=amd.com;
 x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: MN0PR12MB5978:EE_|SJ2PR12MB7822:EE_
-x-ms-office365-filtering-correlation-id: 553c29c8-57ac-48fa-caeb-08df5952c8d3
+x-ms-traffictypediagnostic: MN0PR12MB5978:EE_|BN7PPFFF39339DD:EE_
+x-ms-office365-filtering-correlation-id: 5e78a4d1-1163-49fb-5a85-08df5953cebd
 x-ms-exchange-senderadcheck: 1
 x-ms-exchange-antispam-relay: 0
 x-microsoft-antispam: BCL:0;
- ARA:13230040|366016|23010399003|1800799024|376014|18002099003|22082099003|38070700021|10067099003|261022075727099003|261021121427099003|261026121527099003|261026140227099003|261022105027099003|261028144727099003|261102123227099003|261009223027099003|6133799003|4143699003|11063799006|56012099006;
-x-microsoft-antispam-message-info: MHpLDkvf8c6Ky3g2JcMU8DRfQRL9I6mKxf6Qom1356NQTREfTuydE0qVv8/szAR+tJpEXwd98BYkkfqJhq8BxxaC51htCZazPcpSM/ZDXm/vSHiWpQE4FtGTtUs1snsqceCS1gfhRFOqtobnLaKMSBiW435Kzj+ARZH0BZGHlDYgzvhr3XxGymdrdUXt6OJ34NdTPMtWOrv42SiMTgV/ZxFvd8Q3HJ5kzqQMj8Gb9EOXF8PyhkbFZx4i3lNsSJEGJHse/xZHh6gE7a8PATZKt0QjIOhNmrk0+eEyaBC6/h2DbWwZWnuk4y9itVVWI88nSWJqb4kVSlDaFb5scfavhCffMV1NoRKSOxAKrADr7Z0vSWHk4OxgXXU18aOnJerqmoNkbuhLHP83+jIvrqcjv91omTyZ0Gr/EfjOzldRdzCHpC3Y35OvRjPNDWiPTCMJzZI22XzsE+qX6w/RLFXnllsk1nudBPuGlx5oHoEI2wie5/ghK86oswuIwpntJSysdyMtcxWBFlsjgTUDqo7zcDn/aQNpcZ1h6/GH6S6Y6Nb1sfJ8NbG32aJo+yOcSNKbQshgbObMedWjwuBGtqv8R71LtZbVkV6HfXCB0w2L9UczCu0xfvNHp5SgqdWFG2IDCeJTpeSf7V7/FeA+MAYUvj4fp7yLc1rty2p33J32lPk=
+ ARA:13230040|23010399003|366016|1800799024|376014|56012099006|11063799006|4143699003|261009223027099003|6133799003|38070700021|22082099003|18002099003|261102123227099003|261026130827099003|261028144727099003|261026121527099003|261026140227099003|261021123027099003|261022113327099003|261022105027099003|261022075727099003|261021135927099003|261021130227099003|261021121427099003|261021133027099003|261022115727099003|261026135527099003|10067099003;
+x-microsoft-antispam-message-info: CrFWu+DQzsqSn6RkQ3JLAFHZGV92e4qHlAx+YVRkeuKwV44nP/D2YsHXoYXE2rzBSVHWxGSG/jBu/FnnQNc8hLy2UmemP2ks3sEcz+s7KIKyHIiXtaMJFqZxUULQ6+qS6669ktlOXFeCTVEiRaJDfSRc7I0tHN+9HjEguTS4bIqmyKsQnYZ28N4H/xYywjEiBGGSY+a4mo/cYDOrqbigNjqHB2PlNnFdzKk57iL8luVB1V3UtHxGJGuF42IcL7ubDSXKeXcV91NudTuRRBDwrYBUtIRbBjCRZPJ19JrcdcqoESG1Xv02CsG0A3Czk9xBL9FYyn7PZVrVocRjYjgnTuw0F8VS20XzBGihAzUo/b3gg+4k+s6rVdW20DvA+3ScsIovIp7xvZCwE3lkeTOzDTsQgEitaakA1Hf93ngX68gRDUbrjG+oHmkW2yX8EDqtD8Pyb10US3Dz+x7Fzsr0exJSu7I8yNVwHY6pdIYmaPAswmRujIlu0ZEd7DYG0ZYpaVmuxZL+NDS2Kbn5y5Tx8itbRENfaGpebeSMDKtyvFXkpBqc6ehgCQZRNKFfDUSK/OMAJQmGM/ad7eILTGf4jdH8dhnwyYv835OiR1adSMYKYy3uaXo04cb4VPF6qwl8c4kUJUzr3NaU3J1tFDikRFVIHF4nuLTo302Mu4P60lM=
 x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:MN0PR12MB5978.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(18002099003)(22082099003)(38070700021)(10067099003)(261022075727099003)(261021121427099003)(261026121527099003)(261026140227099003)(261022105027099003)(261028144727099003)(261102123227099003)(261009223027099003)(6133799003)(4143699003)(11063799006)(56012099006);
+ SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(56012099006)(11063799006)(4143699003)(261009223027099003)(6133799003)(38070700021)(22082099003)(18002099003)(261102123227099003)(261026130827099003)(261028144727099003)(261026121527099003)(261026140227099003)(261021123027099003)(261022113327099003)(261022105027099003)(261022075727099003)(261021135927099003)(261021130227099003)(261021121427099003)(261021133027099003)(261022115727099003)(261026135527099003)(10067099003);
  DIR:OUT; SFP:1101; 
 x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?HmnR7M6tUYvvxrXJikolBLYe/7+u07Qp3kTjbmE5GzmbUkXQHvZJUcEvTLPk?=
- =?us-ascii?Q?YRaFcLv1ptzedUuH51CviAsRCdJaV5HLPjykLxe5NSAKYtRZVUQp7m8fEArH?=
- =?us-ascii?Q?0YHdym6hEWEIyk9KXHeQ/srBn6Q6a8Q9PoK+c4RC+LpQduhcxizDJz0py/Cb?=
- =?us-ascii?Q?z+Vwt5fH18Kmc5sxpx8OuJjehSZcGEjdjxAJm4257EfRafMA6K2aaSE+2CKn?=
- =?us-ascii?Q?fxr1NX2AyFCeubPobaKnZ5MNS3n5smneYDYyhQhNRXNOrjhQEdMkKEPFHcPo?=
- =?us-ascii?Q?SICTtalX63w9fkD3WylCd29ehh9zVGurNJXvTBHtRaLufzh1hQjDJPb1YKUa?=
- =?us-ascii?Q?KXQJU9rilePY29mjTHf1RBZezu4MsSB9LhOxTZnmEZrRdVwgd+IJwr+2yKvY?=
- =?us-ascii?Q?Zr9jYuQQs8EWEbPvPKUDAVuj+AUg5UchjDMf+SotkkxhsaIcQwc4LoZwPuyL?=
- =?us-ascii?Q?FTuYWvL9y6d4/xzLxm5Trtb5b0PJKXKreiFd3941gHxiVDxqf8w9nYy3qq0m?=
- =?us-ascii?Q?l4Zhl/vHlXyDhbaYEpEq66A8eU4g6dM9V1x9yheh+E7LYhC/40MTTUMM+vyD?=
- =?us-ascii?Q?D2yet5gthMO3boqraSwqoIqG2F6JdVrs+sVypnN6+CJSos+Z2wX005wDhJ6q?=
- =?us-ascii?Q?w54TdBUHCehN/kA8M6j94GiJL18ObyYQze4WCB3P9eiNN7KOQIhC76hfRcme?=
- =?us-ascii?Q?SlrpcyGG6eZgtjaTkcHESYll/h+U9731zRiVBOulIoEHk0iIqDCP/t2XR9Q6?=
- =?us-ascii?Q?dnoe51zNXDzWbVM/tdQ/OjUKJwRi5auOHPpBPVOa5fbvXR068Nwwdcij07lE?=
- =?us-ascii?Q?ieMqAvKV0nSmDCEcphL83l/nhf3zH0VViYmYH0WKMYUqFuP3fU1EDbs6wH9j?=
- =?us-ascii?Q?a7w2Pe15hicX4vYuIDcWKyTrPOmKrfkxZlTj359GKAIyhKSi3gdL3kiHwOkj?=
- =?us-ascii?Q?kPEvrNUQZSwW7SaRAzmJLd5WqRgXpjwhRDEUQyJLeL4HICVCSyb0ozZiCzjj?=
- =?us-ascii?Q?BhoXUDEUw/f3Yx771Xr2m+Y9n2Mj2UOGAZDZyC/CUn29Xb99MULQmKRaHAxm?=
- =?us-ascii?Q?QE85iruZGoCx9N6Q3i5g05R48AahU3vsZveCtvFdYMP2VdVIcnErie7/3pDM?=
- =?us-ascii?Q?yrhzttZpRDwGvYK6u1sXbykYKSFwYRn0Slr12DLamgm1rerhB2LvDJy8q84J?=
- =?us-ascii?Q?lceOsxlQ77uxv8zuP4ZAhvGFEb8ry5pSorbe0duBwRmUbJnt84MUrePh8h3h?=
- =?us-ascii?Q?EZAvJgdsEC4LD8a2bt0IUxxobW/CIboKYiazxjJUm4ozZeVKnkdf/JIV+F1s?=
- =?us-ascii?Q?nQZDOV1b4kyjqZrwJ2kpAMTQoad82K0ZxmD8u0HIlTnIApK8OlYHoQwW3nxh?=
- =?us-ascii?Q?RUoEyqZjmVYCyb39GBKCFSDnFb+GEbDgMAd5O4F9on0ZsIY1Vo9f8ZzUADqz?=
- =?us-ascii?Q?xRG2xHipcFu8pa0jbBI/RBAjCGGIz1C5fKrW6iYfj6HxocB4CUrhrlEYE/oi?=
- =?us-ascii?Q?qd23L3FjaOn5vH7Lv2Y5VMs1AZgpAXOcQVE/lAY4RMrrkh3lB18ynJsn5O3e?=
- =?us-ascii?Q?LSGk4SP7SucjN7DUdLErapuI9IgAULak5jCUpj5g3HpvBp2nKW2YoTni7kN/?=
- =?us-ascii?Q?1qBgHsnQEOBDA7kjZVRQWLJccdvKB9y4Nd1u7IKThsd9wpFvAkNYBFScXvoK?=
- =?us-ascii?Q?9dfoNOLX8MErgdgtaRQNf8q0b699BErJoQeY60/cQWUTXDxQ?=
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?OfcZUofgQ100/K9v78aYWJEs/8RzeCwrLFlgq6DySzx8YPmWLc5WolVL8To2?=
+ =?us-ascii?Q?BKCmKUfK1RnG/Jo8hLIVkKZIB95Cdyvc9YvPggaT7B1dk0VeDDr36WjHkulU?=
+ =?us-ascii?Q?y2nIGtX8rFkxXiz6hXTIOi7YIyPtMuhG9LChjz9/QDzZYwLr91XZ5p+01ML6?=
+ =?us-ascii?Q?SaU3+4MCHOuUYRWyWZ8ncORG9uPDuZZ/xh59wMIba/aF6rWjIW09nPZVhbmo?=
+ =?us-ascii?Q?LwsF9i3uXB35N6zaUE+3sLXjnHwc0mufCtaCeVJ89/xerxEw4qqLtg1abyzk?=
+ =?us-ascii?Q?id46QAEfd5t/Nx2HRPhgOYQ1F3Wxis7XbHo3+LIJQ///wA4w0515M0360bKx?=
+ =?us-ascii?Q?JQmt/9HMuO8W7vwATkqMKBPM3Jd2ETjEdWsUXAWz5bZYhWA07gwI1ilq+acR?=
+ =?us-ascii?Q?h6tYZZBypkGQrfwJSZcqSuz8uHjDIbCwivDsLRNdwt+uLTM2M78jdpFFO8Dh?=
+ =?us-ascii?Q?+ofcdIatfLvpZOZ4qA41aGOrWVAIA/KlBcEr+pF7ZVX3EfhKcyvbfmHys5i6?=
+ =?us-ascii?Q?ZimGV1UKqPkaENOk7NDkkH4lNAEx5Ln+KY7HjhN2XYtIV9s4NwSeemgkI+Ex?=
+ =?us-ascii?Q?wrk6rrQw9d9EB65cQ9GVoEN8RSe6b4UdgWdzz+dRGrKVFY+W37RZM3VI94kD?=
+ =?us-ascii?Q?JZi0d8QOM9Rvv4g7eB9zU2EQXv9IGrljJI+rThcx2H1mlm3cOQKbjYpCPE5Q?=
+ =?us-ascii?Q?OQSwM+E7qJ9jod7TefNlTcSLByXXZU4zse9u+YWjw64vWCK003IQeL9mo9z3?=
+ =?us-ascii?Q?Oo3KmypFPrwI++pMeDNhaD8URQ0cw+4zbSSQPLypcznlrliMMZME2FP92Ni3?=
+ =?us-ascii?Q?n6VqabEvO1ETQgRejrAwjtM6K1SBBXhoCRwMxCP5br8frr1tjFSAePDijm2e?=
+ =?us-ascii?Q?XE/aWef75TS1vWfk9vaCuE8QxLeGBoQqIPxw5c1GUHMQy3sGTzaxNMAMDM3X?=
+ =?us-ascii?Q?9eRqTU9gHuf4LT/j3homyE2qxHqlBFEPFkJVLtHXyygxaeAH7X+kfnGnjWXp?=
+ =?us-ascii?Q?tZw2JI4Y1tJV8kIlQO+7lcUaWLZg/92kbl1joqvYZeGUCGEsgG2RoPEzccGd?=
+ =?us-ascii?Q?HO0I2+05kDpImy26HJ4tF/dY+Lecm36mYvgWinUaW6TDNOV8W51Eduft9b0l?=
+ =?us-ascii?Q?/BbpBZI+6/HISDBOa140qs1JoqGROPM5E8MMyIdzB5B8B63rp58eRrYKp1Xc?=
+ =?us-ascii?Q?am9Bobu0Z5cZ0xNRwS63UmBsEly4yNq2xXojz3bdmQUaDGht9IyL0BvPboUi?=
+ =?us-ascii?Q?JamJzPpPFmJDj5Q8T2b/0i6pKELBbMxSC+ChdHulmbX4lgzy5H8BHMw/KIdR?=
+ =?us-ascii?Q?aob1kz2BHzO3PRMrQHR66r8T1pxtTAkSaxInG5V2GHb1L80sm8ChSzjJA/QJ?=
+ =?us-ascii?Q?LHBmhOpXt4XsEAKGHPgBK8phJYbjRwRYIuixNGkuEO0h+eLCuRKMWjLWxDL/?=
+ =?us-ascii?Q?RcyivHAp2+eoM4znOkUGgW8CArjQGoqsLNJr813Dv+ukBodnhifxRApkNuuE?=
+ =?us-ascii?Q?XkqAF4q8BLHvmfbvQCA3kameGsFIUNdPHsncP6CXcaVhufftAMZf9ZmtDPf8?=
+ =?us-ascii?Q?zx6hOxbAx6E51cNg3E0+XjLljlc4JYMN47riklTX7tyq4at0kMSvMq6tofZa?=
+ =?us-ascii?Q?Yh9V1DAKzGsmioHhWw5/ZptofOeHBMLZMyH7uuZWfN8+j2YVu0OnA0iV2y4g?=
+ =?us-ascii?Q?sdJDas1VCkFaVQmdjjqXRYfD2rkc5+I517I+m94Myi5S/brI?=
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
@@ -110,13 +111,13 @@ MIME-Version: 1.0
 X-OriginatorOrg: amd.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
 X-MS-Exchange-CrossTenant-AuthSource: MN0PR12MB5978.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 553c29c8-57ac-48fa-caeb-08df5952c8d3
-X-MS-Exchange-CrossTenant-originalarrivaltime: 13 Dec 2026 19:53:40.0903 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5e78a4d1-1163-49fb-5a85-08df5953cebd
+X-MS-Exchange-CrossTenant-originalarrivaltime: 13 Dec 2026 20:00:59.5541 (UTC)
 X-MS-Exchange-CrossTenant-fromentityheader: Hosted
 X-MS-Exchange-CrossTenant-id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: 9t7wNdQl2GQ3DtR9CMY066SPaKgpYJACOY9quZolhMUR0l1CMvSVgJ36KtjlNMdJ
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ2PR12MB7822
+X-MS-Exchange-CrossTenant-userprincipalname: 5YzJwiOVWdw7YKYYT3rSzMg0ebYxyJHayaMdR0npACZefD4ejuHBtZ2HeECS747j
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BN7PPFFF39339DD
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -136,260 +137,289 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 AMD General
 
-On Sun, 13 Dec 2026 13:34:17 +0000, sashiko-bot@kernel.org wrote:
+On Sun, 13 Dec 2026 13:39:26 +0000, sashiko-bot@kernel.org wrote:
 
-> Thank you for your contribution! Sashiko AI review found 6 potential
+> Thank you for your contribution! Sashiko AI review found 5 potential
 > issues to consider:
-> - [Medium] drm/amd/pm: unlocked smu->nve_slices update in smu_resume()
->   races with sysfs
+> - [Medium] drm/amdgpu: missing NVE firmware header and payload bounds
+>   checks
 
-Pre-existing for all pp_dpm_* files: smu_resume() re-reads the whole DPM
-clock table without pm.mutex, and sysfs only checks amdgpu_in_reset().
-The NVE table is filled from that table at the same point.
+The NVE firmware is parsed like the other IP blocks:
+amdgpu_ucode_validate() only checks size_bytes, VPE reads its larger
+header the same way, and VCN uses the same default copy in
+amdgpu_ucode_init_single_fw(). No change here.
 
-> - [Low] drm/amd/pm: smu_nve_force_clk_levels() skips DPM_NVE check when
->   slice is off
+> - [Medium] drm/amdgpu: missing NVE ucode mappings in
+>   psp_v15_0_3_get_fw_type()
 
-The check could be done at write time, but this needs root, manual mode
-and a PMFW with DPM_NVE disabled, and the turn-on warning reports it.
-Leaving it as is.
+The PSP 15.0.3 mapping comes with the NVE 0.5.0 support, which follows
+this series. This series adds the NVE firmware types to the common PSP
+mapping.
 
-> - [Low] drm/amd/pm: smu_nve_force_clk_levels() accepts mask 0 and
->   desyncs clk_mask
+> - [Medium] drm/amdgpu: order-6 kzalloc in amdgpu_xcp_mgr_init() from
+>   AMDGPU_HW_IP_NUM
 
-Same as the other force_clk_levels implementations (navi10_ppt.c,
-smu_v13_0_0_ppt.c, smu_v14_0_2_ppt.c, ...), which also map mask 0 to
-level 0, and smu_restore_dpm_user_profile() skips a zero mask for every
-clock.
+Correct, struct amdgpu_xcp_mgr grows from an order-5 to an order-6
+allocation. It is allocated once per probe and only on GPUs with an XCP
+manager, and it was already order 5 before this series.
 
-> - [Low] drm/amd/pm: smu_reset_nve_clk_limits() ignores NVE clock reset
->   errors
+> - [Medium] drm/amdgpu: amdgpu_debugfs_nve_fwlog_read() misses
+>   reset_domain->sem
 
-Intended. The level change is already done here, so we do not fail it for
-this step.
+Will be fixed in v5: the read takes reset_domain->sem for read around
+the fetch, so neither the HDP invalidate nor the log reads run during a
+GPU reset. copy_to_user() stays outside it.
 
-> - [Low] drm/amd/pm: smu_nve_set_soft_freq() desyncs limits on partial
->   failure
+> - [Low] drm/amdgpu: raw host-endian reads of VRAM fwlog metadata
 
-Only after a PMFW message fails mid-way, and the write then fails. PMFW
-resets the slice clocks at the next turn-on, and the idle gate turns the
-slice off soon after the last job. The other clocks have no undo either.
-Leaving it as is.
-
-> - [Low] drm/amd/pm: smu_hw_fini() rolls back partial NVE slice turn-off
-
-This needs PMFW to fail the base slice turn-off at teardown. The base
-slice is then still on with or without the undo; the undo only turns
-ENC/DEC back on. Leaving it as is.
+Same as the VCN log: amdgpu_debugfs_vcn_fwlog_read() reads its host-endian
+header with plain loads from the same kind of BO, and the other structures
+shared with the NVE firmware are host-endian too. These are aligned loads.
 
 > --
 >
-> commit 596a83c38ed441d9a33e1fa17a700dde04714f53
+> commit c22db156966270732d972bb348c8e2b66aca6e95
 > Author: Ruijing Dong <ruijing.dong@amd.com>
 >
-> drm/amd/pm: add NVE slice power control
+> drm/amdgpu: add NVE common layer and firmware loading
 >
-> This commit adds amdgpu_dpm_set_nve_slices() to turn the NVE clock slices
-> (base, ENC, DEC) on and off, along with pp_dpm_nveclk1..3 sysfs attribute=
-s
-> and SMU 15.0 helpers to configure NVE soft clock limits.
+> This commit adds the device-wide NVE state, common helper layer,
+> single-bundle firmware loading, interrupt handling, debugfs firmware log
+> readers, and UAPI hardware IP definitions for NVE.
 >
-> > diff --git a/drivers/gpu/drm/amd/pm/swsmu/amdgpu_smu.c b/drivers/gpu/dr=
-m/amd/pm/swsmu/amdgpu_smu.c
-> > index e679b95a3bf37..22a38700df419 100644
-> > --- a/drivers/gpu/drm/amd/pm/swsmu/amdgpu_smu.c
-> > +++ b/drivers/gpu/drm/amd/pm/swsmu/amdgpu_smu.c
->
-> [ ... ]
->
-> > @@ -2245,6 +2248,12 @@ static int smu_hw_fini(struct amdgpu_ip_block *i=
-p_block)
-> >     if (!smu->pm_enabled)
-> >             return 0;
-> >
-> > +   if (smu->nve_slices.on) {
-> > +           dev_warn(adev->dev, "NVE slices 0x%x on at hw_fini\n",
-> > +                    smu->nve_slices.on);
-> > +           smu_set_nve_slices(smu, smu->nve_slices.on, false);
-> > +   }
-> > +
->
-> [Severity: Low]
-> Should smu_hw_fini() avoid triggering the split turn-off rollback in
-> smu_set_nve_slices()?
->
-> If a split turn-off backend turns off ENC/DEC and then fails to turn off
-> the BASE slice, smu_set_nve_slices() powers ENC/DEC back on and reapplies
-> cached soft clock limits right before smu_hw_fini() clears
-> adev->pm.dpm_enabled and tears down the SMU.  During teardown, skipping
-> the rollback would leave the already-disabled slices off.
+> > diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_nve.c b/drivers/gpu/drm/=
+amd/amdgpu/amdgpu_nve.c
+> > new file mode 100644
+> > index 0000000000000..6e5f897525ab0
+> > --- /dev/null
+> > +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_nve.c
 >
 > [ ... ]
 >
-> > @@ -2342,6 +2355,9 @@ static int smu_resume(struct amdgpu_ip_block *ip_=
-block)
-> >
-> >     dev_info(adev->dev, "SMU is resuming...\n");
-> >
-> > +   if (!adev->in_s0ix)
-> > +           smu->nve_slices.on =3D 0;
+> > +   fw_hdr =3D (const struct common_firmware_header *) adev->nve.fw->da=
+ta;
+> > +   version_major =3D le16_to_cpu(fw_hdr->header_version_major);
 > > +
-> >     ret =3D smu_start_smc_engine(smu);
+> > +   switch (version_major) {
+> > +   case 1:
+> > +           nve_hdr =3D (const struct nve_firmware_header_v1_0 *) adev-=
+>nve.fw->data;
+> > +
+> > +           NVE_LOAD_SS_INFO(&adev->nve, nve_hdr, sss, NVE_SUB_SYSTEM__=
+SSS);
+> > +           NVE_LOAD_SS_INFO(&adev->nve, nve_hdr, dss, NVE_SUB_SYSTEM__=
+DSS);
+> > +           NVE_LOAD_SS_INFO(&adev->nve, nve_hdr, ess, NVE_SUB_SYSTEM__=
+ESS);
+> > +           NVE_LOAD_SS_INFO(&adev->nve, nve_hdr, vpp, NVE_SUB_SYSTEM__=
+VPP);
 >
 > [Severity: Medium]
-> Can smu_resume() race with concurrent pp_dpm_nveclk1..3 sysfs accesses on
-> smu->nve_slices?
+> Can this read past the end of adev->nve.fw->data when loading a truncated=
+ or
+> malformed NVE firmware image?
 >
-> struct smu_nve_slices is documented as protected by adev->pm.mutex, which
-> sysfs handlers hold.  However, amdgpu_pm_dev_state_check() checks
-> amdgpu_in_reset() without holding adev->reset_domain->sem, and during GPU
-> reset smu_suspend() and smu_resume() access smu->nve_slices without takin=
-g
-> adev->pm.mutex:
+> amdgpu_ucode_validate() only checks fw->size =3D=3D le32_to_cpu(hdr->size=
+_bytes)
+> and enforces no minimum header size, so casting adev->nve.fw->data to str=
+uct
+> nve_firmware_header_v1_0 without checking adev->nve.fw->size >=3D
+> sizeof(*nve_hdr) can read out of bounds on a short file.
 >
-> CPU0 (sysfs)                      CPU1 (GPU reset)
-> amdgpu_set_pp_dpm_nveclk1()
->   amdgpu_pm_dev_state_check()
->   mutex_lock(&adev->pm.mutex)
->   smu_force_smuclk_levels()
->                                   amdgpu_device_gpu_recover()
->                                     smu_suspend()
->                                     ...
->                                     smu_resume()
->                                       smu->nve_slices.on =3D 0
->                                       smu_v15_0_init_nve_slices()
->                                         memset(table, 0, ...)
->                                         table->count =3D lvl[s]
->     smu_nve_force_clk_levels()
->       min_mhz =3D dpm_levels[].value  <-- reads 0 MHz (data race)
->                                         dpm_levels[j].value =3D ...
->
-> Because smu_v15_0_init_nve_slices() zeros nve->table[i] in place and sets
-> table->count before filling dpm_levels[j].value, a concurrent sysfs write
-> can read 0 MHz levels and cache or send 0 MHz to PMFW, and a concurrent
-> sysfs read can report torn 0 MHz entries.
+> Similarly, amdgpu_nve_setup_ucode() registers hdr->ucode_size_bytes witho=
+ut
+> verifying that ucode_array_offset_bytes + ucode_size_bytes does not overf=
+low
+> and fits within adev->nve.fw->size, allowing amdgpu_ucode_init_single_fw(=
+) to
+> memcpy() past the firmware buffer into the GPU firmware BO.
 >
 > [ ... ]
 >
-> > @@ -2660,6 +2676,78 @@ static enum amd_dpm_forced_level smu_get_perform=
-ance_level(void *handle)
-> >     return smu_dpm_ctx->dpm_level;
-> >  }
-> >
-> > +/* PMFW rejects a max below the current min. */
-> > +static int smu_nve_set_soft_freq(struct smu_context *smu, int slice,
-> > +                            uint32_t min_mhz, uint32_t max_mhz)
-> > +{
-> > +   const struct pptable_funcs *funcs =3D smu->ppt_funcs;
-> > +   uint32_t lowest =3D smu->nve_slices.table[slice].dpm_levels[0].valu=
-e;
-> > +   int ret;
+> > +   /* Page is shared with FW; snapshot and validate before use. */
+> > +   depth      =3D READ_ONCE(ctl->depth);
+> > +   entry_size =3D READ_ONCE(ctl->entry_size);
+> > +   count_off  =3D inst->offsets.subsys_log[type].count_buf_off_from_lo=
+g_ctrl;
+> > +   data_off   =3D inst->offsets.subsys_log[type].data_buf_off_from_log=
+_ctrl;
 > > +
-> > +   ret =3D funcs->set_nve_soft_min(smu, slice, lowest);
-> > +   if (ret)
-> > +           return ret;
+> > +   if (!is_power_of_2(depth) || !is_power_of_2(entry_size))
+> > +           return -EIO;
 > > +
-> > +   ret =3D funcs->set_nve_soft_max(smu, slice, max_mhz);
-> > +   if (ret || min_mhz =3D=3D lowest)
-> > +           return ret;
+> > +   if (depth > AMDGPU_NVE_FW_LOG_DEPTH ||
+> > +       entry_size > AMDGPU_NVE_FW_LOG_ENTRY_SIZE)
+> > +           return -EIO;
 > > +
-> > +   return funcs->set_nve_soft_min(smu, slice, min_mhz);
-> > +}
+> > +   max_total =3D min_t(size_t, len, (size_t)depth * entry_size);
+> > +
+> > +   counts  =3D (uint16_t *)((char *)ctl + count_off);
+> > +   msg_buf =3D (void __force __iomem *)((char *)ctl + data_off);
+> > +
+> > +   write_idx =3D READ_ONCE(ctl->wptr);
+> > +   /* Pair with FW writes to slot data + counts before it advances wpt=
+r. */
+> > +   dma_rmb();
+> > +
+> > +   read_idx =3D sub->rptr;
+> > +   if (read_idx >=3D depth || write_idx >=3D depth)
+> > +           return -EIO;
+> > +   if (read_idx =3D=3D write_idx)
+> > +           return 0;
+> > +
+> > +   while (read_idx !=3D write_idx) {
+> > +           unsigned int n =3D READ_ONCE(counts[read_idx]);
+> > +
+> > +           if (n > entry_size)
+> > +                   n =3D entry_size;
+> > +           if (total + n > max_total)
+> > +                   break;
+> > +           memcpy_fromio(dst + total, msg_buf + (size_t)entry_size * r=
+ead_idx, n);
 >
 > [Severity: Low]
-> Does a partial failure in smu_nve_set_soft_freq() leave PMFW limits out o=
-f
-> sync with nve->soft_max_mhz[]?
+> Should ctl->depth, ctl->entry_size, ctl->wptr, and counts[read_idx] be re=
+ad
+> with little-endian IOMEM accessors instead of raw host-endian READ_ONCE()=
+?
 >
-> If set_nve_soft_max() succeeds and the second set_nve_soft_min() fails,
-> smu_nve_force_clk_levels() returns early without updating
-> nve->soft_max_mhz[slice].  When soft_max_mhz[slice] was 0, PMFW remains
-> clamped at max_mhz while smu_reset_nve_clk_limits() skips that slice on
-> exiting manual DPM mode, leaving it clamped until the slice power-cycles.
->
-> > +static int smu_nve_force_clk_levels(struct smu_context *smu,
-> > +                               enum smu_clk_type clk_type, uint32_t ma=
-sk)
-> > +{
-> > +   struct smu_nve_slices *nve =3D &smu->nve_slices;
-> > +   int slice =3D smu_nve_clk_to_slice(nve, clk_type);
-> > +   struct smu_dpm_table *dpm_table;
-> > +   uint32_t min_level =3D mask ? (ffs(mask) - 1) : 0;
-> > +   uint32_t max_level =3D mask ? (fls(mask) - 1) : 0;
->
-> [Severity: Low]
-> Should smu_nve_force_clk_levels() reject mask =3D=3D 0 with -EINVAL?
->
-> Writing leading whitespace (for example " " or " 2") to pp_dpm_nveclk1..3
-> passes amdgpu_read_mask() with *mask =3D=3D 0.  Mapping mask =3D=3D 0 to =
-level 0
-> silently pins the slice to level 0 in nve->soft_min_mhz/soft_max_mhz whil=
-e
-> smu_force_smuclk_levels() stores 0 in user_dpm_profile.clk_mask[clk_type]=
-,
-> leaving the saved profile out of sync with the cached NVE limits.
+> inst->context.vcpu_bo is allocated in AMDGPU_GEM_DOMAIN_VRAM |
+> AMDGPU_GEM_DOMAIN_GTT and msg_buf in the same BO is copied with
+> memcpy_fromio(), while struct amdgpu_nve_fw_log types these firmware-shar=
+ed
+> fields as uint32_t rather than __le32.  On big-endian hosts, raw READ_ONC=
+E()
+> either fails validation with -EIO or clamps byte-swapped counts to entry_=
+size
+> and returns stale trailing slot bytes; on strict-IOMEM architectures, raw=
+ CPU
+> dereferences of PCIe BAR memory also violate IOMEM accessor requirements.
 >
 > [ ... ]
 >
-> > +   if (nve->on & BIT(slice)) {
-> > +           ret =3D smu_nve_set_soft_freq(smu, slice, min_mhz, max_mhz)=
-;
-> > +           if (ret)
-> > +                   return ret;
-> > +   }
+> > +   PM_RUNTIME_ACQUIRE_IF_ENABLED_AUTOSUSPEND(inst->adev->dev, pm);
+> > +   r =3D PM_RUNTIME_ACQUIRE_ERR(&pm);
+> > +   if (r)
+> > +           return r;
 > > +
-> > +   nve->soft_min_mhz[slice] =3D min_mhz;
-> > +   nve->soft_max_mhz[slice] =3D max_mhz;
+> > +   guard(mutex)(&sub->read_lock);
 > > +
-> > +   return 0;
-> > +}
+> > +   if (!drm_dev_enter(adev_to_drm(inst->adev), &idx))
+> > +           return -ENODEV;
+> > +   total =3D amdgpu_nve_fwlog_fetch(inst, fwlog_file->type, sub->bounc=
+e,
+> > +                                  min_t(size_t, size, AMDGPU_NVE_FW_LO=
+G_SIZE));
+> > +   drm_dev_exit(idx);
 >
-> [Severity: Low]
-> Should SMU_FEATURE_DPM_NVE_BIT also be checked when the slice is powered
-> off?
+> [Severity: Medium]
+> Can amdgpu_debugfs_nve_fwlog_read() read BAR0 VRAM concurrently with a fu=
+ll
+> GPU ASIC reset?
 >
-> Currently that check only runs inside smu_v15_0_set_nve_soft_min() and
-> smu_v15_0_set_nve_soft_max().  When DPM_NVE is disabled in PMFW, writes t=
-o
-> pp_dpm_nveclk1..3 fail if the slice is active, but succeed and cache soft
-> limits if the slice is powered off, causing smu_set_nve_slices() to log a
-> warning on every later slice turn-on without clearing those limits.
+> drm_dev_enter() only guards against PCI removal, and inst->fw_log.lock is=
+ not
+> held during the ASIC reset window while sub->hdr remains non-NULL:
 >
-> > +static void smu_reset_nve_clk_limits(struct smu_context *smu)
-> > +{
-> > +   struct smu_nve_slices *nve =3D &smu->nve_slices;
-> > +   int i;
-> > +
-> > +   for (i =3D 0; i < SMU_NVE_NUM_SLICES; i++) {
-> > +           if (!nve->soft_max_mhz[i])
-> > +                   continue;
-> > +           if (nve->table[i].count)
-> > +                   smu_nve_force_clk_levels(smu, SMU_NVECLK1 + nve->sl=
-ot[i],
-> > +                                            GENMASK(nve->table[i].coun=
-t - 1, 0));
-> > +           nve->soft_min_mhz[i] =3D 0;
-> > +           nve->soft_max_mhz[i] =3D 0;
-> > +   }
-> > +}
+> CPU0                                CPU1
+> amdgpu_debugfs_nve_fwlog_read()     amdgpu_device_gpu_recover()
+>   drm_dev_enter()                     down_write(&reset_domain->sem)
+>   amdgpu_nve_fwlog_fetch()            unmap_mapping_range()
+>     mutex_lock(&fw_log.lock)          ... (ASIC reset in progress)
+>     amdgpu_device_invalidate_hdp()
+>     READ_ONCE(ctl->depth)  <-- BAR0 VRAM read during ASIC reset
 >
-> [Severity: Low]
-> Should smu_reset_nve_clk_limits() check or log errors from
-> smu_nve_force_clk_levels()?
+> Issuing direct PCIe BAR0 VRAM reads during reset can cause uncompleted PC=
+Ie
+> transactions, AER errors, NMI panics, or system hangs, and on ASICs with
+> .invalidate_hdp implemented, amdgpu_device_invalidate_hdp() would also tr=
+ip
+> lockdep_assert_held(&adev->reset_domain->sem) in
+> amdgpu_device_skip_hw_access().
 >
-> If unclamping an active slice fails in PMFW (for instance SMU_RESP_CMD_FA=
-IL,
-> which smu_cmn does not log) when leaving manual DPM mode, the failure is
-> completely silent while the slice stays clamped until it power-cycles, an=
+> Acquiring down_read_killable(&inst->adev->reset_domain->sem) (or
+> down_read_trylock()) around amdgpu_nve_fwlog_fetch() outside copy_to_user=
+()
+> would serialize these accesses against GPU reset.
+>
+> > diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_psp.c b/drivers/gpu/drm/=
+amd/amdgpu/amdgpu_psp.c
+> > index 2e97a69bb00e5..91d80f38ec1fd 100644
+> > --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_psp.c
+> > +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_psp.c
+> > @@ -3869,6 +3869,12 @@ int amdgpu_psp_get_fw_type(struct amdgpu_firmwar=
+e_info *ucode,
+> >     case AMDGPU_UCODE_ID_MP5:
+> >             *type =3D GFX_FW_TYPE_MP5;
+> >             break;
+> > +   case AMDGPU_UCODE_ID_NVE:
+> > +           *type =3D GFX_FW_TYPE_NVE_UCODE;
+> > +           break;
+> > +   case AMDGPU_UCODE_ID_NVE_POST_LOAD:
+> > +           *type =3D GFX_FW_TYPE_NVE_POST_LOAD;
+> > +           break;
+> >     case AMDGPU_UCODE_ID_MAXIMUM:
+> >     default:
+> >             return -EINVAL;
+>
+> [Severity: Medium]
+> Does psp_v15_0_3_get_fw_type() also need cases for AMDGPU_UCODE_ID_NVE an=
 d
-> clearing soft_max_mhz[i] prevents later transitions from retrying.  Loggi=
-ng
-> a warning on failure as smu_set_nve_slices() does would at least surface =
-it.
+> AMDGPU_UCODE_ID_NVE_POST_LOAD?
+>
+> psp_get_fw_type() dispatches exclusively to psp->funcs->get_fw_type() whe=
+n
+> non-NULL without falling back to amdgpu_psp_get_fw_type().  psp_v15_0_3_f=
+uncs
+> installs psp_v15_0_3_get_fw_type(), whose switch ends at AMDGPU_UCODE_ID_=
+MP5
+> and returns -EINVAL for both NVE ucode IDs, breaking PSP hw_init and NVE
+> initialization on any ASIC pairing MP0 15.0.3 with NVE.
+>
+> > diff --git a/include/uapi/drm/amdgpu_drm.h b/include/uapi/drm/amdgpu_dr=
+m.h
+> > index 894fca0a79cc9..002d85db0258a 100644
+> > --- a/include/uapi/drm/amdgpu_drm.h
+> > +++ b/include/uapi/drm/amdgpu_drm.h
+> > @@ -959,7 +959,15 @@ struct drm_amdgpu_gem_va {
+> >  #define AMDGPU_HW_IP_VCN_ENC      7
+> >  #define AMDGPU_HW_IP_VCN_JPEG     8
+> >  #define AMDGPU_HW_IP_VPE          9
+> > -#define AMDGPU_HW_IP_NUM          10
+> > +#define AMDGPU_HW_IP_NVE          10
+> > +#define AMDGPU_HW_IP_NVE_DEC      AMDGPU_HW_IP_NVE
+> > +#define AMDGPU_HW_IP_NVE_JPEG     11
+> > +#define AMDGPU_HW_IP_NVE_ENC      12
+> > +#define AMDGPU_HW_IP_NVE_VPP      13
+> > +#define AMDGPU_HW_IP_NVE_AES_0    14
+> > +#define AMDGPU_HW_IP_NVE_AES_1    15
+> > +#define AMDGPU_HW_IP_NVE_VPP_ML   16
+> > +#define AMDGPU_HW_IP_NUM          17
+> >
+> >  #define AMDGPU_HW_IP_INSTANCE_MAX_COUNT 1
+>
+> [Severity: Medium]
+> Does raising AMDGPU_HW_IP_NUM from 10 to 17 push amdgpu_xcp_mgr_init() in=
+to
+> an order-6 kzalloc?
+>
+> struct amdgpu_xcp_mgr embeds struct amdgpu_xcp xcp[MAX_XCP], and each
+> amdgpu_xcp embeds struct amdgpu_sched
+> gpu_sched[AMDGPU_HW_IP_NUM][AMDGPU_RING_PRIO_MAX].  Adding seven IP types
+> grows struct amdgpu_xcp_mgr by 87,360 bytes, pushing it past 128 KiB to
+> roughly 215 KiB (order-6, 256 KiB).
+>
+> amdgpu_xcp_mgr_init() allocates it with physically contiguous
+> kzalloc_obj(*xcp_mgr) (paired with kfree() in amdgpu_device_fini_sw()), w=
+hich
+> can cause compaction stalls or -ENOMEM probe failures on fragmented syste=
+ms.
+> Switching it to kvzalloc_obj() and kvfree() would avoid the high-order
+> contiguous allocation.
 >
 > --
 > Sashiko AI review * https://sashiko.dev/#/patchset/20261211183129.3936196=
--1-ruijing.dong@amd.com?part=3D1
+-1-ruijing.dong@amd.com?part=3D4
 
 Thanks,
 Ruijing
