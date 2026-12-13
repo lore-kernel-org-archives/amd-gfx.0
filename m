@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 120B1606A31D
-	for <amd-gfx@archiver.kernel.org>; Sun, 13 Dec 2026 13:29:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 360FD606A31D
+	for <amd-gfx@archiver.kernel.org>; Sun, 13 Dec 2026 13:29:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k66+h5OH
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NO9KDBRs
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id AB5C910E141;
-	Sun, 13 Dec 2026 13:29:29 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id F29B910E141
- for <amd-gfx@lists.freedesktop.org>; Sun, 13 Dec 2026 13:29:22 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id CF0F610E18C;
+	Sun, 13 Dec 2026 13:29:40 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C45BB10E18C
+ for <amd-gfx@lists.freedesktop.org>; Sun, 13 Dec 2026 13:29:34 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id DA88F41F47;
- Sun, 13 Dec 2026 13:29:22 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABF841F00936;
- Sun, 13 Dec 2026 13:29:22 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 9F751605F4;
+ Sun, 13 Dec 2026 13:29:33 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 426051F00936;
+ Sun, 13 Dec 2026 13:29:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797168562;
- bh=E/fFuSWiRDmGYd+c1tdcyhONZjDw3n0oV/msqIDfVhM=;
+ s=k20260515; t=1797168573;
+ bh=dFOXaNWJjp9qvalC5bVG6BpC+zZmjKE6GM0uGNKzfGg=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=k66+h5OHjAjfu/ZxIzYB7GXlYpyHVlSA5WVnEsvOGHDM1snXIQ/16IyePN2jXDwbI
- heMtsysdOEKNKYV+8HsO6pOBgU5jtcGlbfKnDjxEdY0EXWwPl0Nh/x6g6oRHLFuGkM
- xsCt8Djyu0JfRvIN2KGciD6OIOAe4LDXuCXebTRWe4ZOWhYKduDkV9onIDLIprhNpU
- oMe7BWjfWArZuFEyC2BWNg7WctKQ6RZYYi0U06O+rHCBc+mThkphTyVHU8dMRInWa3
- urBTBHs89/iFj0RR/QRAQea1irCZbgiJbU+JpKp4C8Fg+Ec4mkLHyn6q5fx2EsoRNP
- OZQRkgiQfbbqw==
-Message-ID: <sashiko-outbox-266816@kernel.org>
+ b=NO9KDBRsXNXM62o2ud+5e6sXj3qdNuvaLL1B/K09jBUSZIA2pn5KgewDO6RXFfYuB
+ 1+MSszwf//fLsQPxaDjDi8ljs8s5BeKie3+thzvzJUwjx5O2BFEkfz7Wiro3JJCmQW
+ fJ6DShzfb3WmHY5uIrGzEOPHh4Ibqxa2XoGKJIURZ3F4mZnbTI2/daHKFvCEMyQ5kT
+ W8ZlRxfXXqwI+ZX+A1VC9hZiv7kuAIvp0Qydc01De2hcJh3YaUtOQtrBcU/g3XPJVa
+ 8IqvyMu1mIl0k9Yqlesybk0Hiyd+KPDW5BgKCONyum7QnOdPEn7swj6P3PUA+zmZf2
+ jsXvaoCuuL/Gg==
+Message-ID: <sashiko-outbox-266817@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] drm/amdkfd: clear freed mappings before restarting KFD
- queues
-To: "Amir Shetaia" <amir.shetaia@amd.com>, amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261211214811.3219956-1-amir.shetaia@amd.com>
-References: <20261211214811.3219956-1-amir.shetaia@amd.com>
+Subject: Re: [PATCH v4 8/9] drm/amdgpu: add NVE queue types and context support
+To: "Ruijing Dong" <ruijing.dong@amd.com>, amd-gfx@lists.freedesktop.org
+In-Reply-To: <20261211183129.3936196-9-ruijing.dong@amd.com>
+References: <20261211183129.3936196-1-ruijing.dong@amd.com>
+ <20261211183129.3936196-9-ruijing.dong@amd.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 13:29:22 +0000
+Date: Sun, 13 Dec 2026 13:29:32 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -57,243 +57,95 @@ X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] drm/amdkfd: missing amdgpu_vm_ready() check before
-  amdgpu_vm_clear_freed()
-- [High] drm/amdkfd: missing TLB invalidation wait after
-  process_clear_freed()
-- [Medium] drm/amdkfd: unsynced clear_freed fence in map_memory_to_gpu()
-  when mapped
-- [Medium] drm/amdkfd: TOCTOU race between drm_exec_fini() and KFD queue
-  restart
-- [Medium] drm/amdkfd: per-mapping KIQ TLB flush storm in
-  amdgpu_vm_clear_freed()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] drm/amdgpu: NVE cold wake in nve_v0_5_cold_init() races peer
+  ring submission
 --
 
-commit a246b9448ea87ee0298d8b7c4843e8dd3c8ddd41
-Author: Amir Shetaia <amir.shetaia@amd.com>
+commit 46a27915518833649d86eb38d951e0b74b4213d5
+Author: Ruijing Dong <ruijing.dong@amd.com>
 
-drm/amdkfd: clear freed mappings before restarting KFD queues
+drm/amdgpu: add NVE queue types and context support
 
-This commit adds calls to amdgpu_vm_clear_freed() in the KFD userptr
-validation, eviction restore, and GPU mapping paths so delayed unmaps are
-flushed before KFD queues resume or new mappings are written.  It also keeps
-a mapping on vm->freed if amdgpu_vm_update_range() fails during
-amdgpu_vm_clear_freed().
+This commit registers context entities, fdinfo engine names, IB limits,
+scheduler submission depth, and reset-type checks for the NVE queue types.
 
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c b/drivers/g=
-pu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c
-> index b5e9647911827..26135f5432204 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c
-> @@ -1377,6 +1377,25 @@ static int process_validate_vms(struct amdkfd_proc=
-ess_info *process_info,
->  	return 0;
->  }
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c b/drivers/gpu/drm/am=
+d/amdgpu/amdgpu_ctx.c
+> index 415f23aa08a0c..c55f0a98624eb 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c
+> @@ -44,6 +44,13 @@ const unsigned int amdgpu_ctx_num_entities[AMDGPU_HW_I=
+P_NUM] =3D {
+>  	[AMDGPU_HW_IP_VCN_ENC]	=3D	1,
+>  	[AMDGPU_HW_IP_VCN_JPEG]	=3D	1,
+>  	[AMDGPU_HW_IP_VPE]	=3D	1,
+> +	[AMDGPU_HW_IP_NVE_DEC]	=3D	1,
+> +	[AMDGPU_HW_IP_NVE_JPEG]	=3D	1,
+> +	[AMDGPU_HW_IP_NVE_ENC]	=3D	1,
+> +	[AMDGPU_HW_IP_NVE_VPP]	=3D	1,
+> +	[AMDGPU_HW_IP_NVE_AES_0]	=3D	1,
+> +	[AMDGPU_HW_IP_NVE_AES_1]	=3D	1,
+> +	[AMDGPU_HW_IP_NVE_VPP_ML]	=3D	1,
+>  };
 > =20
-> +/* Mappings removed with AMDGPU_VM_DELAY_UPDATE keep valid PTEs until cl=
-eared.
-> + * CS clears them, KFD queues have no CS, so do it before they restart.
-> + */
-> +static int process_clear_freed(struct amdkfd_process_info *process_info)
-> +{
-> +	struct amdgpu_vm *peer_vm;
-> +	int ret;
-> +
-> +	list_for_each_entry(peer_vm, &process_info->vm_list_head,
-> +			    vm_list_node) {
-> +		ret =3D amdgpu_vm_clear_freed(amdgpu_ttm_adev(peer_vm->root.bo->tbo.bd=
-ev),
-> +					    peer_vm, &peer_vm->last_update);
-> +		if (ret)
-> +			return ret;
-> +	}
-> +
-> +	return 0;
-> +}
-> +
->  static int process_sync_pds_resv(struct amdkfd_process_info *process_inf=
-o,
->  				 struct amdgpu_sync *sync)
->  {
-
-[Severity: High]
-Can process_clear_freed() deadlock process teardown if a peer VM's scheduler
-entity has already been killed?
-
-When a process exits on SIGKILL while vm->delayed is empty,
-drm_sched_entity_kill() sets vm->delayed.stopped =3D true without changing
-amdgpu_vm_generation(), so process_validate_vms() still succeeds.  Calling
-amdgpu_vm_clear_freed() without checking amdgpu_vm_ready() then submits a
-job to the stopped entity, where drm_sched_rq_add_entity() returns NULL and
-leaves peer_vm->last_update unsignaled forever:
-
-CPU0 (SIGKILL exit)                 CPU1 (KFD restore worker)
-amdgpu_flush()
-  amdgpu_vm_wait_idle()
-    drm_sched_entity_kill()
-      vm->delayed.stopped =3D true
-                                    mutex_lock(&process_info->lock)
-                                    process_clear_freed()
-                                      amdgpu_vm_clear_freed()
-                                        drm_sched_rq_add_entity()
-                                          (stopped -> returns NULL)
-                                    process_update_pds()
-                                    amdgpu_sync_wait(..., false)
-                                      <-- blocks forever on last_update
-amdgpu_vm_fini()
-  amdgpu_amdkfd_gpuvm_destroy_cb()
-    mutex_lock(&process_info->lock)
-      <-- deadlocked before amdgpu_vm_fini_entities()
-
-amdgpu_amdkfd_gpuvm_map_memory_to_gpu() below has the same missing
-amdgpu_vm_ready() guard, unlike unmap_bo_from_gpuvm() in this file.
-
-> @@ -2119,6 +2138,11 @@ int amdgpu_amdkfd_gpuvm_map_memory_to_gpu(
->  	if (unlikely(ret))
->  		goto out_unreserve;
-> =20
-> +	/* Clear freed mappings first, or a later clear wipes new PTEs at the s=
-ame VA */
-> +	ret =3D amdgpu_vm_clear_freed(adev, avm, &avm->last_update);
-> +	if (unlikely(ret))
-> +		goto out_unreserve;
-> +
->  	list_for_each_entry(entry, &mem->attachments, list) {
->  		if (entry->bo_va->base.vm !=3D avm || entry->is_mapped)
->  			continue;
+>  bool amdgpu_ctx_priority_is_valid(int32_t ctx_prio)
 
 [Severity: Medium]
-If all attachments for avm are already mapped, does
-amdgpu_amdkfd_gpuvm_map_memory_to_gpu() leave the avm->last_update fence
-from amdgpu_vm_clear_freed() out of ctx.sync?
+Can exposing all NVE queue types to concurrent user-mode submission allow
+nve_v0_5_cold_init() on one queue to wipe a peer queue's ring state
+mid-submission?
 
-On an SDMA-updated VM, amdgpu_vm_clear_freed() submits async PTE clears,
-stores the fence in avm->last_update, and bumps avm->tlb_seq immediately in
-amdgpu_vm_sdma_commit().  When every attachment for avm already has
-entry->is_mapped set, the loop skips vm_update_pds(avm, ctx.sync), so
-avm->last_update is never added to mem->sync.
+Each NVE ring has its own drm_gpu_scheduler worker with no cross-ring
+serialization.  When NVE is gated and set_pg_state() fails for queue A in
+amdgpu_nve_ring_begin_use(), vinst->reset_mutex is dropped with cur_state
+still AMD_PG_STATE_GATE and amdgpu_ring_alloc() still returns 0.
 
-kfd_ioctl_map_memory_to_gpu() then returns immediately from
-amdgpu_amdkfd_gpuvm_sync_memory() and calls kfd_flush_tlb(), which consumes
-vm->kfd_last_flushed_seq and flushes the TLB before SDMA has zeroed the
-freed PTEs in VRAM.
+Queue A then emits into its ring while a peer queue B can run
+nve_v0_5_cold_init() and reset every active queue's ring context and
+buffer:
 
-> @@ -2752,6 +2776,10 @@ static int validate_invalid_user_pages(struct amdk=
-fd_process_info *process_info)
->  	if (ret)
->  		goto unreserve_out;
-> =20
-> +	ret =3D process_clear_freed(process_info);
-> +	if (ret)
-> +		goto unreserve_out;
-> +
->  	/* Validate BOs and update GPUVM page tables */
->  	list_for_each_entry_safe(mem, tmp_mem,
->  				 &process_info->userptr_inval_list,
+CPU0 (queue A)                     CPU1 (queue B)
+amdgpu_ring_alloc()
+  amdgpu_nve_ring_begin_use()
+    lock(reset_mutex)
+    set_pg_state() fails
+    unlock(reset_mutex)
+  returns 0
+amdgpu_ib_schedule()
+  writes ring buffer / wptr
+                                   amdgpu_nve_ring_begin_use()
+                                     lock(reset_mutex)
+                                     nve_v0_5_cold_init()
+                                       nve_v0_5_init_ring_ctx(qA)
+                                         zeros ring_ctx, wptr, ring
+  nve_v0_5_close_frame()  <-- bogus frame length
+  nve_v0_5_ring_set_wptr()  <-- writes non-zero ring_ctx->wptr
+                                     cur_state =3D AMD_PG_STATE_UNGATE
+                                     unlock(reset_mutex)
+next job on queue A:
+  nve_v0_5_set_pg_state_full()
+    nve_add_queue()  <-- hands corrupted ring_ctx to firmware
 
-[Severity: High]
-Should validate_invalid_user_pages() and
-amdgpu_amdkfd_gpuvm_restore_process_bos() also wait on peer_vm->last_tlb_inv
-before KFD queues restart?
+Zeroing ring->wptr or rb_frame_start_wptr mid-frame can trigger
+WARN_ON_ONCE(total_dw > NVE_RB_ALIGN_DW) in nve_v0_5_close_frame() and
+leave a corrupted non-zero ring_ctx->wptr, which nve_v0_5_ring_set_wptr()
+writes before checking cur_state.
 
-Because KFD compute VMs set vm->need_tlb_fence =3D true,
-amdgpu_vm_clear_freed() schedules an asynchronous TLB invalidation work item
-tracked by peer_vm->last_tlb_inv, whereas peer_vm->last_update only tracks
-the SDMA PTE write (and is left unchanged in CPU update mode).
-validate_invalid_user_pages() only waits on peer_vm->last_update via
-process_update_pds(), and amdgpu_amdkfd_gpuvm_restore_process_bos() uses
-process_sync_pds_resv() -> amdgpu_sync_resv(), which stops at
-DMA_RESV_USAGE_READ and skips peer_vm->last_tlb_inv attached with
-DMA_RESV_USAGE_BOOKKEEP.
+Once queue B sets cur_state to AMD_PG_STATE_UNGATE, a second job on
+queue A (allowed by sched_hw_submission =3D 4) skips nve_v0_5_cold_init()
+and passes that corrupted ring_ctx to firmware via nve_add_queue(),
+wedging NVE.
 
-On MES-enabled GPUs, restore_process_queues_cpsch() does not call
-kfd_flush_tlb(), so queues can resume and access freed physical pages
-through stale TLB entries before invalidation completes.  In addition,
-amdgpu_tlb_fence_work() passes 0 as the XCC mask to
-amdgpu_gmc_flush_gpu_tlb_pasid(), so non-zero XCCs on multi-XCC compute
-partitions are never invalidated.
+Even on the normal cold-wake path, amdgpu_ring_alloc() reads ring->wptr
+and writes ring->wptr_old before begin_use() acquires vinst->reset_mutex,
+creating a data race with nve_v0_5_init_ring_ctx() zeroing those fields.
 
-> @@ -3065,6 +3093,12 @@ int amdgpu_amdkfd_gpuvm_restore_process_bos(void *=
-info, struct dma_fence __rcu *
->  		goto validate_map_fail;
->  	}
-> =20
-> +	ret =3D process_clear_freed(process_info);
-> +	if (ret) {
-> +		pr_debug("Memory eviction: clear freed failed. Try again\n");
-> +		goto validate_map_fail;
-> +	}
-> +
->  	/* Update mappings managed by KFD. */
->  	list_for_each_entry(mem, &process_info->kfd_bo_list,
->  			    validate_list) {
-
-[Severity: Medium]
-Can a concurrent AMDGPU_VM_DELAY_UPDATE unmap repopulate vm->freed after
-process_clear_freed() finishes and before KFD queues restart?
-
-amdgpu_gem_va_ioctl() only locks fpriv->vm.root.bo and does not serialize
-against process_info->lock or queue restoration:
-
-CPU0 (KFD restore)                  CPU1 (userspace thread)
-drm_exec_until_all_locked()
-process_clear_freed()
-...
-drm_exec_fini(&exec)
-mutex_unlock(&process_info->lock)
-                                    amdgpu_gem_va_ioctl(DELAY_UPDATE)
-                                      amdgpu_vm_lock_pd()
-                                      adds mapping to vm->freed
-                                        (PTEs still valid)
-kfd_process_restore_queues()
-  <-- queues resume with valid PTEs for unmapped range
-
-The same unlocked window exists in validate_invalid_user_pages(), which
-releases the VM locks in drm_exec_fini(&exec) before
-amdgpu_amdkfd_restore_userptr_worker() calls kgd2kfd_resume_mm().
-
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c b/drivers/gpu/drm/amd=
-/amdgpu/amdgpu_vm.c
-> index 1a90f1b057ce8..94eeb5506fe37 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
-> @@ -1648,11 +1648,13 @@ int amdgpu_vm_clear_freed(struct amdgpu_device *a=
-dev,
->  		r =3D amdgpu_vm_update_range(adev, vm, false, false, true, false,
->  					   &sync, mapping->start, mapping->last,
->  					   0, 0, 0, NULL, NULL, &f);
-> -		amdgpu_vm_free_mapping(adev, vm, mapping, f);
->  		if (r) {
-> +			/* PTEs may still be valid, keep the mapping for a retry */
-> +			list_add(&mapping->list, &vm->freed);
->  			dma_fence_put(f);
->  			goto error_free;
->  		}
-> +		amdgpu_vm_free_mapping(adev, vm, mapping, f);
->  	}
-> =20
->  	if (fence && f) {
-
-[Severity: Medium]
-With KFD compute VMs now calling amdgpu_vm_clear_freed(), can hardcoding
-flush_tlb to true inside the vm->freed loop trigger a per-mapping KIQ TLB
-flush storm?
-
-Because amdgpu_vm_make_compute() sets vm->need_tlb_fence =3D true, every
-iteration calls amdgpu_vm_tlb_fence_create() and queues a separate
-amdgpu_tlb_fence_work() item that runs an all-hub
-amdgpu_gmc_flush_gpu_tlb_pasid() over KIQ without coalescing by tlb_seq.
-Under memory pressure during eviction restore, an allocation failure in
-amdgpu_vm_tlb_fence_create() also falls back to synchronous dma_fence_wait()
-and inline KIQ flushes per mapping while holding the VM PD lock and
-process_info->lock.
-
-Passing list_empty(&vm->freed) for flush_tlb (or coalescing the flush after
-the loop) would collapse N KIQ flushes into one for a batch of delayed
-unmaps.
+Reinitializing a queue's ring context before nve_add_queue() (or failing
+ring submission when begin_use() cannot power on NVE) would avoid handing
+a corrupted ring to firmware.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211214811.3219=
-956-1-amir.shetaia@amd.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211183129.3936=
+196-1-ruijing.dong@amd.com?part=3D8
