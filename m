@@ -2,44 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75958606A33F
-	for <amd-gfx@archiver.kernel.org>; Sun, 13 Dec 2026 20:37:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8653606A31D
+	for <amd-gfx@archiver.kernel.org>; Sun, 13 Dec 2026 20:37:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mdUeco3R
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yvr75YEG
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 12A6B10EB20;
-	Sun, 13 Dec 2026 20:36:57 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7919810EB24;
+	Sun, 13 Dec 2026 20:37:43 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4139D10EB20
- for <amd-gfx@lists.freedesktop.org>; Sun, 13 Dec 2026 20:36:51 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E976410EB24
+ for <amd-gfx@lists.freedesktop.org>; Sun, 13 Dec 2026 20:37:37 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id F101441199;
- Sun, 13 Dec 2026 20:36:50 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C04A71F01563;
- Sun, 13 Dec 2026 20:36:50 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id D1BFD4062F;
+ Sun, 13 Dec 2026 20:37:37 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A10C51F00936;
+ Sun, 13 Dec 2026 20:37:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797194210;
- bh=QxnEdIrIt/278olBM7KLhHO3JbY0/VlMa14g91yhtrM=;
+ s=k20260515; t=1797194257;
+ bh=QFzMMswfI+15gY1SGHq+AqngrpiYbWy0jg4KL3LwPm8=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=mdUeco3RmCSDNAlBpYi2XiLJOopr8CBoY8rStWQwJevUgCVLrWHfBEvupEVdWsSv0
- HvPj9FbGi0RhT45rm54bj7CM0QlsTvCzV6jVm6aNY1+F8XFQZsIEXh3rJEKnJNHAIO
- NMH7Dlxr631J7pGulBKWum+U/bG2We+pCg0k5mPwEJX/Ok+JuHRrNh3QZ6fV9sCSmC
- GzegumhDZEvBp9ynpjs5vf021wwjyJGjb4mz36V1SxoTZ77o7H6CKj3rgjyT0oVSM8
- 0WuwJ0g4+aOJytEgVOX2m2uA139Bm4mLLDT+K58gFkLHdiSV3mKYOq+ukJjbHmmTJn
- tuHUVwS9Cai0w==
-Message-ID: <sashiko-outbox-267221@kernel.org>
+ b=Yvr75YEGuyf2/C6zZaAAMOMMF+FSV4+RsWyfJwvCvak989o5yZ0wMvunYER5j2xXj
+ 05LffvK3wwa3fEM+iJ/UXYlbkTFZSuDGP1+riLBeAzaJBYv59oTBTenikfxUFQTAXT
+ vvA78AfbB8eiK4WvnaxhGDsG4N9CvZyGnrksCtAFJCb+mZ37d+UPdzAPJFRDJEZ5z+
+ 2R7Wtlqbb9gP/UesBUsObyg0p3NRMklMaPtM4Tj3qmr7kLrUO6Jpfoc17Tn8Ng4R5Z
+ QBAmhjXFa8ak/ZY4fbZL/wv8JC7JT+Y2/zxnwXb/4DE/9G4iKmcQ8yoScHR8/9XgQU
+ sF0W8X+JXXxbA==
+Message-ID: <sashiko-outbox-267222@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 2/9] drm/amd/pm: add NVE slice power control for SMU
- 15.0.5
+Subject: Re: [PATCH v5 8/9] drm/amdgpu: add NVE queue types and context support
 To: "Ruijing Dong" <ruijing.dong@amd.com>, amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261213202243.2872267-3-ruijing.dong@amd.com>
+In-Reply-To: <20261213202243.2872267-9-ruijing.dong@amd.com>
 References: <20261213202243.2872267-1-ruijing.dong@amd.com>
- <20261213202243.2872267-3-ruijing.dong@amd.com>
+ <20261213202243.2872267-9-ruijing.dong@amd.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 20:36:50 +0000
+Date: Sun, 13 Dec 2026 20:37:37 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,84 +59,96 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] drm/amd/pm: leave feature_num at 64 on SMU 15.0.5 despite bit 67
-  NVE DPM
+- [Medium] drm/amdgpu: NVE cold wake in nve_v0_5_cold_init() races peer
+  ring submission
 --
 
-commit 3cbd3cb0960747684adac5ebc0f1d7e4ac07cb0b
+commit 7262d2a2bc44a564b94c438da6073e3524db6a68
 Author: Ruijing Dong <ruijing.dong@amd.com>
 
-drm/amd/pm: add NVE slice power control for SMU 15.0.5
+drm/amdgpu: add NVE queue types and context support
 
-This commit adds NVE slice power control, clock table initialization,
-and feature mask handling for SMU 15.0.5.
-
-> diff --git a/drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0_0_ppt.c b/drive=
-rs/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0_0_ppt.c
-> index c6ff61f419b27..d43cdfe4dd0fe 100644
-> --- a/drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0_0_ppt.c
-> +++ b/drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0_0_ppt.c
+This commit registers one context entity per NVE queue type, adds NVE
+engine names to fdinfo, configures the NVE ring IB limit and scheduler
+submission depth, and wires up NVE ring reset support.
 
 [ ... ]
 
-> @@ -576,20 +608,29 @@ static int smu_v15_0_0_read_sensor(struct smu_conte=
-xt *smu,
->  static int smu_v15_0_0_get_enabled_mask(struct smu_context *smu,
->  					struct smu_feature_bits *feature_mask)
->  {
-> -	uint32_t out[2];
-> +	uint32_t out[3] =3D {};
-> +	unsigned int nbits =3D SMU_FEATURE_NUM_DEFAULT;
-> +	size_t nout =3D 2;
->  	int ret;
-> =20
->  	if (!feature_mask)
->  		return -EINVAL;
-> =20
-> +	/* On 15.0.5 NVE DPM is bit 67: read the first three dwords of the feat=
-ure mask. */
-> +	if (amdgpu_ip_version(smu->adev, MP1_HWIP, 0) =3D=3D IP_VERSION(15, 0, =
-5)) {
-> +		nout =3D 3;
-> +		nbits =3D nout * 32;
-> +	}
-> +
->  	ret =3D smu_cmn_send_smc_msg_with_params(smu,
->  					       SMU_MSG_GetEnabledSmuFeatures,
-> -					       NULL, 0, out,
-> -					       ARRAY_SIZE(out));
-> +					       NULL, 0, out, nout);
-> =20
-> -	if (!ret)
-> -		smu_feature_bits_from_arr32(feature_mask, out,
-> -					    SMU_FEATURE_NUM_DEFAULT);
-> +	if (!ret) {
-> +		/* from_arr32() sets only nbits. */
-> +		smu_feature_bits_clearall(feature_mask);
-> +		smu_feature_bits_from_arr32(feature_mask, out, nbits);
-> +	}
-> =20
->  	return ret;
->  }
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c b/drivers/gpu/drm/a=
+md/amdgpu/amdgpu_ring.c
+> index ba09c8760bf83..349275e69200a 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
 
-[Severity: Low]
-Does leaving smu->smu_feature.feature_num at 64 drop FEATURE_NVE_DPM_BIT
-(bit 67) from pp_features and SMU_FEATURE_LIST_SUPPORTED on SMU 15.0.5?
+[ ... ]
 
-smu_v15_0_0_set_ppt_funcs() does not call smu_feature_init(), so
-smu_early_init() defaults feature_num to SMU_FEATURE_NUM_DEFAULT (64).
-As a result, smu_cmn_get_pp_feature_mask() stops iterating at 64 and
-silently omits DPM_NVE from the pp_features sysfs output.
+> @@ -238,6 +246,14 @@ int amdgpu_ring_init(struct amdgpu_device *adev, str=
+uct amdgpu_ring *ring,
+>  		sched_hw_submission =3D 8;
+>  	else if (ring =3D=3D &adev->sdma.instance[0].page)
+>  		sched_hw_submission =3D 256;
+> +	if (ring->funcs->type =3D=3D AMDGPU_RING_TYPE_NVE_DEC ||
+> +	    ring->funcs->type =3D=3D AMDGPU_RING_TYPE_NVE_JPEG ||
+> +	    ring->funcs->type =3D=3D AMDGPU_RING_TYPE_NVE_ENC ||
+> +	    ring->funcs->type =3D=3D AMDGPU_RING_TYPE_NVE_VPP ||
+> +	    ring->funcs->type =3D=3D AMDGPU_RING_TYPE_NVE_AES_0 ||
+> +	    ring->funcs->type =3D=3D AMDGPU_RING_TYPE_NVE_AES_1 ||
+> +	    ring->funcs->type =3D=3D AMDGPU_RING_TYPE_NVE_VPP_ML)
+> +		sched_hw_submission =3D 4;
+> =20
+>  	if (ring->adev =3D=3D NULL) {
+>  		if (adev->num_rings >=3D AMDGPU_MAX_RINGS)
 
-For the same reason, smu_smc_hw_setup() only copies 64 bits into
-SMU_FEATURE_LIST_SUPPORTED (making smu_cmn_feature_is_supported() always
-return false for SMU_FEATURE_DPM_NVE_BIT), and smu_cmn_feature_is_enabled()
-tests smu_feature_bits_full() over only 64 bits.
+[Severity: Medium]
+Can a cold wake in nve_v0_5_cold_init() race with concurrent submission on
+a peer NVE ring and corrupt ring_ctx and ring state?
 
-Calling smu_feature_init(smu, 96) for IP_VERSION(15, 0, 5) in
-smu_v15_0_0_set_ppt_funcs() would keep feature_num consistent with the
-three-dword mask read here.
+Exposing all NVE queues via amdgpu_ctx_num_entities[] lets independent
+scheduler workers submit to peer NVE rings concurrently, and setting
+sched_hw_submission =3D 4 allows a second job to dispatch on a queue before
+a failed job times out:
+
+CPU0 (queue A)                      CPU1 (queue B)
+amdgpu_ring_alloc()
+  amdgpu_nve_ring_begin_use()
+    set_pg_state(..., UNGATE, ...)
+      -> fails, cur_state is GATE
+    unlock(&vinst->reset_mutex)
+  returns 0
+amdgpu_ib_schedule()
+  emitting frame on ring A
+                                    amdgpu_nve_ring_begin_use()
+                                      lock(&vinst->reset_mutex)
+                                      nve_v0_5_cold_init()
+                                        nve_v0_5_init_ring_ctx(vinst, A)
+                                          <-- wipes ring_ctx, wptr, ring
+  nve_v0_5_close_frame()
+    WARN_ON_ONCE(total_dw > ...)
+  nve_v0_5_ring_set_wptr()
+    ring_ctx[A]->wptr =3D ...
+                                      cur_state =3D AMD_PG_STATE_UNGATE
+                                      unlock(&vinst->reset_mutex)
+job A2: nve_v0_5_set_pg_state_full()
+  cur_state =3D=3D UNGATE
+    nve_v0_5_start()
+      nve_add_queue(vinst, A, 0)    <-- hands corrupted ring_ctx to firmware
+
+Because amdgpu_nve_ring_begin_use() returns void and drops reset_mutex on
+power-on failure, job A1 proceeds into amdgpu_ib_schedule() while queue B
+runs nve_v0_5_cold_init() without stopping peer schedulers.  This wipes
+rb_frame_start_wptr, ring_ctx, ring->wptr, and the ring buffer mid-frame.
+
+Job A1 then writes a non-zero ring_ctx->wptr in nve_v0_5_ring_set_wptr()
+before checking cur_state.  Once queue B sets cur_state to
+AMD_PG_STATE_UNGATE, job A2 skips nve_v0_5_cold_init() and passes that
+corrupted ring_ctx directly to firmware via nve_add_queue(), which can
+wedge NVE before any timeout reset runs.
+
+Even on a normal cold wake without errors, amdgpu_ring_alloc() reads
+ring->wptr and writes ring->wptr_old before begin_use() takes
+vinst->reset_mutex, racing with nve_v0_5_init_ring_ctx() zeroing those
+fields.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213202243.2872=
-267-1-ruijing.dong@amd.com?part=3D2
+267-1-ruijing.dong@amd.com?part=3D8
