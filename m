@@ -2,43 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCECA606A31D
-	for <amd-gfx@archiver.kernel.org>; Sun, 13 Dec 2026 13:36:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B43DB606A327
+	for <amd-gfx@archiver.kernel.org>; Sun, 13 Dec 2026 13:39:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UYyiUM0W
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QC+eUk6C
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 66E9310E678;
-	Sun, 13 Dec 2026 13:35:57 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 57C9210E494;
+	Sun, 13 Dec 2026 13:39:33 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 662EB10E678
- for <amd-gfx@lists.freedesktop.org>; Sun, 13 Dec 2026 13:35:51 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CB94610E494
+ for <amd-gfx@lists.freedesktop.org>; Sun, 13 Dec 2026 13:39:26 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 121AA41855;
- Sun, 13 Dec 2026 13:35:51 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CECDF1F00936;
- Sun, 13 Dec 2026 13:35:50 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 9B171413F0;
+ Sun, 13 Dec 2026 13:39:26 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B6051F01562;
+ Sun, 13 Dec 2026 13:39:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797168951;
- bh=V3XbLrwjhSCafX0AuYYRKdPyroeX/bzoKEaKAFR7aug=;
+ s=k20260515; t=1797169166;
+ bh=ts6A08m6xJpyL2rseAOLeFgjdJzCUjOXnUBLBHVttGM=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=UYyiUM0WnWRoubsWbyuXl1g4CwHYMC1t/A9Til38HR/nFeSWuxKYiP0oOVOAe1EuB
- KCzi8SMZjKMNSgidfvCSlfAh9cxO3ZRpH4RK0TnTifi4IryEQdKNgKBldqO1QYfBpA
- EY/YEn7RTloZJAwaBJAccP57Y7AXVinJ3nhxevR4FBISY6jONX0rukIhAWYmRI4Ej9
- /4rXazXAvpNy6b3JirGpIHk1Bq9LVh0Yfd0Pihs07XZffwXLMsT7LN91BgGvGYDkcG
- I3j8FPMUAomL8hv6DC3rzwkGr86zAiYcLWCIpsa22zTE+swEr7u9lr/UteDMtyJppd
- X1dlpUzZ1mrXQ==
-Message-ID: <sashiko-outbox-266823@kernel.org>
+ b=QC+eUk6CfWR9p9u+x8shQCh2/0/nuJYFZo25/j+i8bp4PDnY5t0ZaOCopEK06as5z
+ fR6uZS9HwPHUC9JM3eXN6OlTTCwNJ9/on4oCAf4wxn5HkXZ71+1v5bpa2FyEcUL7JX
+ S3AtLXOrNtPUNlJ+wGgAnhriFU1sGpOMJJhGR8bT8vc8wE6FwbTGIiocJInO2Icgl4
+ KemQZSWqSt7sBLFiUifXKrU8zM/VL2f2DOyj9WOSBlWNKrGvZmUAyH4nYf1YOwabWA
+ nekQsgZceB4hQdczVW19vT1pl8LgVqlHvJRn8jA9/G0EMv8tLGiwWLzuPqB0+YuJ7J
+ tK1nu4ETrP1CQ==
+Message-ID: <sashiko-outbox-266826@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 6/9] drm/amdgpu: add NVE v0.5 IP block
+Subject: Re: [PATCH v4 4/9] drm/amdgpu: add NVE common layer and firmware
+ loading
 To: "Ruijing Dong" <ruijing.dong@amd.com>, amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261211183129.3936196-7-ruijing.dong@amd.com>
+In-Reply-To: <20261211183129.3936196-5-ruijing.dong@amd.com>
 References: <20261211183129.3936196-1-ruijing.dong@amd.com>
- <20261211183129.3936196-7-ruijing.dong@amd.com>
+ <20261211183129.3936196-5-ruijing.dong@amd.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 13:35:50 +0000
+Date: Sun, 13 Dec 2026 13:39:26 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -57,455 +58,231 @@ X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 11 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [High] drm/amdgpu: sleep in atomic context in nve_v0_5_ring_doorbell()
-- [Medium] drm/amdgpu: nve_v0_5_full_gate() runs stop with released
-  slices off
-- [Medium] drm/amdgpu: nve_v0_5_hw_fini() ignores slice power-on failure
-  before stop
-- [Medium] drm/amdgpu: double-free and WB slot 0 corruption on ring init
-  fail in nve_v0_5_sw_init()
-- [Medium] drm/amdgpu: NVE reset races with direct IB tests and PCI
-  error recovery
-- [Medium] drm/amdgpu: nve_v0_5_cold_init() races with peer ring emit
-  after ungate failure
-- [Low] drm/amdgpu: missing cpu_to_le32() in NVE encode and VPP IB tests
-- [Low] drm/amdgpu: nve_v0_5_set_pg_state_clk_only() skips checking
-  vinst->queues_up
-- [Low] drm/amdgpu: nve_v0_5_start_boot_sequence() keeps polling after
-  -ETIMEDOUT
-- [Low] drm/amdgpu: unaligned context buffers over-allocated in NVE v0.5
-  IB tests
-- [Low] drm/amdgpu: data race on ring wptr/wptr_old in
-  nve_v0_5_init_ring_ctx()
+- [Medium] drm/amdgpu: missing NVE firmware header and payload bounds
+  checks
+- [Medium] drm/amdgpu: missing NVE ucode mappings in
+  psp_v15_0_3_get_fw_type()
+- [Medium] drm/amdgpu: order-6 kzalloc in amdgpu_xcp_mgr_init() from
+  AMDGPU_HW_IP_NUM
+- [Medium] drm/amdgpu: amdgpu_debugfs_nve_fwlog_read() misses
+  reset_domain->sem
+- [Low] drm/amdgpu: raw host-endian reads of VRAM fwlog metadata
 --
 
-commit e2a11651468978ef83650e977b0110676ea0d7e1
+commit c22db156966270732d972bb348c8e2b66aca6e95
 Author: Ruijing Dong <ruijing.dong@amd.com>
 
-drm/amdgpu: add NVE v0.5 IP block
+drm/amdgpu: add NVE common layer and firmware loading
 
-This commit adds the NVE v0.5 IP block implementation, including power
-gating, reset handling, ring buffer and firmware queue helpers, and the
-per-engine IB tests.  It also registers the NVE IP block type and IH
-client ID.
+This commit adds the device-wide NVE state, common helper layer,
+single-bundle firmware loading, interrupt handling, debugfs firmware log
+readers, and UAPI hardware IP definitions for NVE.
 
-> diff --git a/drivers/gpu/drm/amd/amdgpu/nve_v0_5.c b/drivers/gpu/drm/amd/=
-amdgpu/nve_v0_5.c
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_nve.c b/drivers/gpu/drm/am=
+d/amdgpu/amdgpu_nve.c
 > new file mode 100644
-> index 0000000000000..fd843f1ca532a
+> index 0000000000000..6e5f897525ab0
 > --- /dev/null
-> +++ b/drivers/gpu/drm/amd/amdgpu/nve_v0_5.c
-> @@ -0,0 +1,2088 @@
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_nve.c
 
 [ ... ]
 
-> +	ring->wptr =3D 0;
-> +	ring->wptr_old =3D 0;
-> +	if (ring->wptr_cpu_addr)
-> +		*ring->wptr_cpu_addr =3D 0;
-> +	amdgpu_ring_clear_ring(ring);
-> +}
+> +	fw_hdr =3D (const struct common_firmware_header *) adev->nve.fw->data;
+> +	version_major =3D le16_to_cpu(fw_hdr->header_version_major);
 > +
-> +static void nve_v0_5_init_inst_ctx(struct amdgpu_device *adev, int insta=
-nce)
-> +{
-> +	struct amdgpu_nve_inst *nve =3D adev->nve.inst + instance;
+> +	switch (version_major) {
+> +	case 1:
+> +		nve_hdr =3D (const struct nve_firmware_header_v1_0 *) adev->nve.fw->da=
+ta;
 > +
-> +	for (int i =3D 0; i < NVE_QUEUE_TYPE__MAX; ++i) {
-> +		nve->rb_frame_start_wptr[i] =3D 0;
-> +
-> +		if (nve_v0_5_queue_active(i))
-> +			nve_v0_5_init_ring_ctx(nve, i);
-> +	}
-
-[Severity: Low]
-Can nve_v0_5_init_ring_ctx() race with amdgpu_ring_alloc() on a peer queue
-during wake-up from idle power-gating?
-
-On NVE 0.5.1, each active queue has its own scheduler workqueue.  When one
-queue wakes a gated instance via nve_v0_5_cold_init(),
-nve_v0_5_init_inst_ctx() zeroes ring->wptr and ring->wptr_old for every
-active queue while a peer queue can enter amdgpu_ring_alloc() before
-begin_use() acquires vinst->reset_mutex:
-
-CPU0 (queue q1)                   CPU1 (queue q2)
-amdgpu_ib_schedule()
-  amdgpu_nve_ring_begin_use()
-    mutex_lock(&vinst->reset_mutex)
-    nve_v0_5_cold_init()
-      nve_v0_5_init_inst_ctx()
-        nve_v0_5_init_ring_ctx(q2)
-                                  amdgpu_ib_schedule()
-                                    amdgpu_ring_alloc()
-          ring->wptr =3D 0;             ring->wptr_old =3D ring->wptr; <-- =
-race
-          ring->wptr_old =3D 0;
-                                      ring->funcs->begin_use()
-
-This causes a data race on ring->wptr and ring->wptr_old under KCSAN,
-though wptr_old is not read on NVE rings.  Initializing each queue's ring
-context lazily when that queue is added would avoid touching peer rings.
-
-[ ... ]
-
-> +			r =3D amdgpu_ring_init(adev, ring, 512, &adev->nve.irq, i,
-> +					     AMDGPU_RING_PRIO_DEFAULT,
-> +					     &adev->nve.inst[i].sched_score);
-> +			if (r) {
-> +				amdgpu_nve_sw_fini(adev, i);
-> +				goto err_fini;
-> +			}
+> +		NVE_LOAD_SS_INFO(&adev->nve, nve_hdr, sss, NVE_SUB_SYSTEM__SSS);
+> +		NVE_LOAD_SS_INFO(&adev->nve, nve_hdr, dss, NVE_SUB_SYSTEM__DSS);
+> +		NVE_LOAD_SS_INFO(&adev->nve, nve_hdr, ess, NVE_SUB_SYSTEM__ESS);
+> +		NVE_LOAD_SS_INFO(&adev->nve, nve_hdr, vpp, NVE_SUB_SYSTEM__VPP);
 
 [Severity: Medium]
-Can calling amdgpu_nve_sw_fini(adev, i) on an amdgpu_ring_init() failure
-double free ring->ring_backup and corrupt writeback slot 0?
+Can this read past the end of adev->nve.fw->data when loading a truncated or
+malformed NVE firmware image?
 
-amdgpu_ring_init() sets ring->adev and adev->rings[ring->idx] before
-allocating writeback slots, ring->ring_backup, and the ring BO.  Because
-amdgpu_nve_sw_fini() runs amdgpu_ring_fini() on every ring slot in the
-instance, the partially initialized failed ring passes the guard in
-amdgpu_ring_fini().
+amdgpu_ucode_validate() only checks fw->size =3D=3D le32_to_cpu(hdr->size_b=
+ytes)
+and enforces no minimum header size, so casting adev->nve.fw->data to struct
+nve_firmware_header_v1_0 without checking adev->nve.fw->size >=3D
+sizeof(*nve_hdr) can read out of bounds on a short file.
 
-If amdgpu_bo_create_kernel() fails, amdgpu_ring_init() frees
-ring->ring_backup without clearing it to NULL, so amdgpu_ring_fini() frees
-it a second time.  If an earlier step in amdgpu_ring_init() fails, zeroed
-*_offs fields cause amdgpu_ring_fini() to clear bit 0 in adev->wb.used.
-In addition, amdgpu_nve_sw_fini() releases adev->nve.fw after
-amdgpu_nve_setup_ucode() already stored it in
-adev->firmware.ucode[AMDGPU_UCODE_ID_NVE].fw, leaving a dangling pointer.
+Similarly, amdgpu_nve_setup_ucode() registers hdr->ucode_size_bytes without
+verifying that ucode_array_offset_bytes + ucode_size_bytes does not overflow
+and fits within adev->nve.fw->size, allowing amdgpu_ucode_init_single_fw() =
+to
+memcpy() past the firmware buffer into the GPU firmware BO.
 
 [ ... ]
 
-> +	if (!(vinst->subsys_up & BIT(type))) {
-> +		r =3D nve_enable_logging(vinst, type);
-> +		if (r)
-> +			dev_err(adev->dev, "Failed to enable logging for subsystem[%d]!\n",
-> +				type);
+> +	/* Page is shared with FW; snapshot and validate before use. */
+> +	depth      =3D READ_ONCE(ctl->depth);
+> +	entry_size =3D READ_ONCE(ctl->entry_size);
+> +	count_off  =3D inst->offsets.subsys_log[type].count_buf_off_from_log_ct=
+rl;
+> +	data_off   =3D inst->offsets.subsys_log[type].data_buf_off_from_log_ctr=
+l;
 > +
-> +		r =3D nve_boot_subsystem(vinst, type);
-> +		if (r) {
-> +			*failure =3D "boot";
-> +			return r;
-> +		}
-
-[ ... ]
-
-> +	for (int i =3D 0; i < NVE_SUB_SYSTEM__MAX; i++) {
-> +		enum nve_subsystem_type type =3D i;
-> +		const char *subsystem_name;
-> +		const char *failure;
-> +		uint32_t to_add =3D nve_subsys_queues(type, queues) & ~vinst->queues_u=
-p;
+> +	if (!is_power_of_2(depth) || !is_power_of_2(entry_size))
+> +		return -EIO;
 > +
-> +		if (!to_add)
-> +			continue;
+> +	if (depth > AMDGPU_NVE_FW_LOG_DEPTH ||
+> +	    entry_size > AMDGPU_NVE_FW_LOG_ENTRY_SIZE)
+> +		return -EIO;
 > +
-> +		r =3D nve_v0_5_start_subsystem(vinst, type, to_add, &failure);
-> +		if (!r)
-> +			continue;
+> +	max_total =3D min_t(size_t, len, (size_t)depth * entry_size);
 > +
-> +		subsystem_name =3D amdgpu_nve_get_subsys_name(type);
-> +		dev_err(adev->dev,
-> +			"%s subsystem failed to %s (%d); stopping rings for upper-layer escal=
-ation\n",
-> +			subsystem_name, failure, r);
-> +		if (stop_rings)
-> +			nve_v0_5_stop_rings_for_subsystem(vinst, type);
-> +		ret =3D r;
-> +	}
-
-[Severity: Low]
-Should nve_v0_5_start_subsystem() and nve_v0_5_start_boot_sequence() bail
-out once the scheduler command queue returns -ETIMEDOUT?
-
-Unlike nve_v0_5_stop(), which stops issuing commands after a timeout, both
-functions keep polling the hung command queue across the remaining
-subsystems.  Because multi-subsystem callers like nve_v0_5_reset_instance()
-immediately abort and power off the instance on any error, this stacks 3 to
-6 seconds of synchronous timeouts while holding vinst->reset_mutex.
-
-[ ... ]
-
-> +	/* A clock-only gate keeps the queues: skip only when nothing is booted=
-. */
-> +	if (vinst->cur_state =3D=3D AMD_PG_STATE_GATE && !vinst->subsys_up)
+> +	counts  =3D (uint16_t *)((char *)ctl + count_off);
+> +	msg_buf =3D (void __force __iomem *)((char *)ctl + data_off);
+> +
+> +	write_idx =3D READ_ONCE(ctl->wptr);
+> +	/* Pair with FW writes to slot data + counts before it advances wptr. */
+> +	dma_rmb();
+> +
+> +	read_idx =3D sub->rptr;
+> +	if (read_idx >=3D depth || write_idx >=3D depth)
+> +		return -EIO;
+> +	if (read_idx =3D=3D write_idx)
 > +		return 0;
 > +
-> +	ret =3D nve_v0_5_stop(vinst);
-> +	r =3D amdgpu_nve_pg_power_switch_off(vinst, AMD_NVE_SLICE_ALL);
-
-[Severity: Medium]
-Can nve_v0_5_full_gate() call nve_v0_5_stop() while ENC or DEC slices are
-already powered off?
-
-On NVE 0.5.1, when one slice idles past AMDGPU_NVE_GATE_DELAY before the
-other, amdgpu_nve_idle_release() powers off the idle slice via
-amdgpu_nve_pg_release() while leaving its bits set in vinst->subsys_up and
-vinst->queues_up.  When the remaining slice later idles,
-nve_v0_5_set_pg_state_full() enters nve_v0_5_full_gate() directly without
-powering the released slice back on, unlike nve_v0_5_hw_fini().
-
-Running NVE_SCHED_CMD__DISABLE_LOG or NVE_SCHED_CMD__REMOVE_QUEUE with a
-slice unclocked can stall nve_v0_5_stop() for NVE_WAIT_COMPLETION while
-holding vinst->reset_mutex and adev->reset_domain->sem, blocking NVE
-submissions and GPU reset.  Powering on AMD_NVE_SLICE_ALL before calling
-nve_v0_5_stop() when vinst->subsys_up is non-zero would keep the idle path
-consistent with nve_v0_5_hw_fini().
-
-[ ... ]
-
-> +	ret =3D nve_v0_5_cold_init(vinst);
-> +	if (ret)
-> +		return ret;
+> +	while (read_idx !=3D write_idx) {
+> +		unsigned int n =3D READ_ONCE(counts[read_idx]);
 > +
-> +	ret =3D nve_v0_5_start(vinst, false, queues);
-> +	if (ret) {
-> +		nve_v0_5_abort_start(vinst);
-> +		return ret;
-> +	}
-
-[Severity: Medium]
-Can nve_v0_5_cold_init() wipe a peer ring that is still emitting a job
-after an ungate failure?
-
-Because amdgpu_nve_ring_begin_use() returns void, if
-set_pg_state(AMD_PG_STATE_UNGATE) fails on queue q1, begin_use() releases
-vinst->reset_mutex with vinst->gated still true and amdgpu_ib_schedule()
-continues writing packets to ring[q1].  A concurrent submission on peer
-queue q2 then enters nve_v0_5_cold_init() without checking peer
-submit_cnt[], zeroing context.cpu_addr and resetting ring[q1]:
-
-CPU0 (queue q1)                   CPU1 (queue q2)
-amdgpu_nve_ring_begin_use()
-  set_pg_state(UNGATE) -> err
-  mutex_unlock(&vinst->reset_mutex)
-amdgpu_ib_schedule()
-  writes packets to ring[q1]
-                                  amdgpu_nve_ring_begin_use()
-                                    mutex_lock(&vinst->reset_mutex)
-                                    nve_v0_5_cold_init()
-                                      zeroes ring[q1] & ring_ctx[q1]
-                                      <-- corrupts in-flight frame
-  nve_v0_5_close_frame()
-  nve_v0_5_ring_set_wptr()
-
-Zeroing ring[q1].wptr mid-frame trips WARN_ON_ONCE(total_dw >
-NVE_RB_ALIGN_DW) in nve_v0_5_close_frame(), and if CPU1 finishes ungating
-before CPU0 reaches nve_v0_5_ring_set_wptr(), CPU0 rings the doorbell on a
-torn frame.
-
-[ ... ]
-
-> +	if (vinst->cur_state =3D=3D AMD_PG_STATE_UNGATE)
-> +		return 0;
+> +		if (n > entry_size)
+> +			n =3D entry_size;
+> +		if (total + n > max_total)
+> +			break;
+> +		memcpy_fromio(dst + total, msg_buf + (size_t)entry_size * read_idx, n);
 
 [Severity: Low]
-Should nve_v0_5_set_pg_state_clk_only() check (queues & ~vinst->queues_up)
-when cur_state is AMD_PG_STATE_UNGATE, as nve_v0_5_set_pg_state_full()
-does?
+Should ctl->depth, ctl->entry_size, ctl->wptr, and counts[read_idx] be read
+with little-endian IOMEM accessors instead of raw host-endian READ_ONCE()?
 
-If nve_v0_5_reset_queue() fails after clearing BIT(q) from
-vinst->queues_up, it releases vinst->reset_mutex while cur_state stays
-AMD_PG_STATE_UNGATE.  Before the fallback nve_v0_5_reset_instance() runs,
-a concurrent direct IB test entering amdgpu_nve_ring_begin_use() gets 0
-here and submits to a queue that is not registered with firmware, causing
-that IB to time out.
-
-[ ... ]
-
-> +	spin_lock_irqsave(&vinst->doorbell_lock, flags);
-> +	val =3D RREG32_SOC15_OFFSET(NVE, inst, mmNVE_SCHED_DOORBELL_SET, off);
-> +	WREG32_SOC15_OFFSET(NVE, inst, mmNVE_SCHED_DOORBELL_SET, off,
-> +			    val | mask);
-> +	spin_unlock_irqrestore(&vinst->doorbell_lock, flags);
-
-[Severity: High]
-Can these register accesses sleep while holding vinst->doorbell_lock with
-interrupts disabled under SR-IOV runtime?
-
-RREG32_SOC15_OFFSET() and WREG32_SOC15_OFFSET() do not pass
-AMDGPU_REGS_NO_KIQ, so when amdgpu_sriov_runtime(adev) is true the call
-chain goes through amdgpu_device_rreg() -> amdgpu_kiq_rreg(), which either
-calls amdgpu_mes_rreg() (acquiring mes->mutex_hidden) or invokes
-might_sleep() and msleep() in process context.  vinst->doorbell_lock is
-never acquired in interrupt context, so either using
-RREG32_NO_KIQ()/WREG32_NO_KIQ() or converting doorbell_lock to a mutex
-would avoid sleeping in atomic context.
+inst->context.vcpu_bo is allocated in AMDGPU_GEM_DOMAIN_VRAM |
+AMDGPU_GEM_DOMAIN_GTT and msg_buf in the same BO is copied with
+memcpy_fromio(), while struct amdgpu_nve_fw_log types these firmware-shared
+fields as uint32_t rather than __le32.  On big-endian hosts, raw READ_ONCE()
+either fails validation with -EIO or clamps byte-swapped counts to entry_si=
+ze
+and returns stale trailing slot bytes; on strict-IOMEM architectures, raw C=
+PU
+dereferences of PCIe BAR memory also violate IOMEM accessor requirements.
 
 [ ... ]
 
-> +	/* Jobs that bypass the schedulers wait on reset_mutex until the queues=
- are back. */
-> +	WRITE_ONCE(vinst->gated, true);
-> +
-> +	r =3D amdgpu_nve_pg_power_switch_off(vinst, AMD_NVE_SLICE_ALL);
-
-[ ... ]
-
-> +	/* The queue tests below go through begin_use: take its fast path. */
-> +	WRITE_ONCE(vinst->cur_state, AMD_PG_STATE_UNGATE);
-> +	/* Pairs with smp_load_acquire() of ->gated. */
-> +	smp_store_release(&vinst->gated, false);
-> +
-> +	/* Queues are wiped: fail stale fences before validation IBs signal the=
-m. */
-> +	for (j =3D 0; j < NVE_QUEUE_TYPE__MAX; j++) {
-> +		if (nve_v0_5_queue_active(j))
-> +			amdgpu_fence_driver_force_completion(&vinst->ring[j], guilty);
-> +	}
-> +
-> +	for (j =3D 0; j < NVE_QUEUE_TYPE__MAX; j++) {
-> +		/* Skip rings that failed their boot IB test. */
-> +		if (!nve_v0_5_queue_active(j) || !vinst->ring[j].sched.ready)
-> +			continue;
-> +		r =3D nve_v0_5_validate_queue(&vinst->ring[j]);
-
-[ ... ]
-
-> +unlock:
-> +	if (!r) {
-> +		for (j =3D 0; j < NVE_QUEUE_TYPE__MAX; j++) {
-> +			if (nve_v0_5_queue_active(j))
-> +				drm_sched_wqueue_start(&vinst->ring[j].sched);
-> +		}
-> +	} else {
-
-[ ... ]
-
-> +	r =3D nve_reset_engine(vinst, amdgpu_nve_queue_info[q].reset_target);
+> +	PM_RUNTIME_ACQUIRE_IF_ENABLED_AUTOSUSPEND(inst->adev->dev, pm);
+> +	r =3D PM_RUNTIME_ACQUIRE_ERR(&pm);
 > +	if (r)
 > +		return r;
 > +
-> +	WRITE_ONCE(vinst->queues_up, vinst->queues_up & ~BIT(q));
-> +	r =3D nve_v0_5_remove_queue(vinst, q);
-> +	if (r)
-> +		return r;
+> +	guard(mutex)(&sub->read_lock);
 > +
-> +	nve_v0_5_init_ring_ctx(vinst, q);
-> +	r =3D nve_add_queue(vinst, q, 0);
-> +	if (r)
-> +		return r;
-> +	WRITE_ONCE(vinst->queues_up, vinst->queues_up | BIT(q));
-> +
-> +	amdgpu_fence_driver_force_completion(ring, guilty);
-> +
-> +	return nve_v0_5_validate_queue(ring);
+> +	if (!drm_dev_enter(adev_to_drm(inst->adev), &idx))
+> +		return -ENODEV;
+> +	total =3D amdgpu_nve_fwlog_fetch(inst, fwlog_file->type, sub->bounce,
+> +				       min_t(size_t, size, AMDGPU_NVE_FW_LOG_SIZE));
+> +	drm_dev_exit(idx);
 
 [Severity: Medium]
-Can nve_v0_5_reset_instance() and nve_v0_5_reset_queue() race with direct
-IB tests in amdgpu_debugfs_test_ib_show() and PCI error recovery?
+Can amdgpu_debugfs_nve_fwlog_read() read BAR0 VRAM concurrently with a full
+GPU ASIC reset?
 
-amdgpu_job_timedout() invokes amdgpu_ring_reset() without holding
-adev->reset_domain->sem, whereas amdgpu_debugfs_test_ib_show() and
-amdgpu_pci_error_detected() hold it for write and expect schedulers to stay
-stopped.  In nve_v0_5_reset_instance(), setting vinst->gated does not drain
-in-flight submit_cnt[] or change cur_state before powering off and zeroing
-the rings, and vinst->gated is cleared before force-completion and
-validation:
+drm_dev_enter() only guards against PCI removal, and inst->fw_log.lock is n=
+ot
+held during the ASIC reset window while sub->hdr remains non-NULL:
 
-CPU0 (job timeout)                CPU1 (debugfs test_ib)
-amdgpu_job_timedout()             down_write(&adev->reset_domain->sem)
-  nve_v0_5_reset_instance()       drm_sched_wqueue_stop()
-    WRITE_ONCE(vinst->gated, true)
-    ...                           amdgpu_ib_ring_tests()
-    smp_store_release(gated, 0)     amdgpu_nve_ring_begin_use()
-                                      takes lockless fast path
-    force_completion()              writes to resetting ring <-- race
-    nve_v0_5_validate_queue()       concurrent ring access   <-- race
-    drm_sched_wqueue_start()      <-- unparks schedulers under write lock
+CPU0                                CPU1
+amdgpu_debugfs_nve_fwlog_read()     amdgpu_device_gpu_recover()
+  drm_dev_enter()                     down_write(&reset_domain->sem)
+  amdgpu_nve_fwlog_fetch()            unmap_mapping_range()
+    mutex_lock(&fw_log.lock)          ... (ASIC reset in progress)
+    amdgpu_device_invalidate_hdp()
+    READ_ONCE(ctl->depth)  <-- BAR0 VRAM read during ASIC reset
 
-Similarly, nve_v0_5_reset_queue() leaves BIT(q) set during
-nve_reset_engine() and restores BIT(q) before force-completion and
-validation.  On success, nve_v0_5_reset_instance() also calls
-drm_sched_wqueue_start() on all active rings without checking sched.ready,
-which unparks rings that failed boot IB tests or were stopped by
-reset_domain->sem holders.
+Issuing direct PCIe BAR0 VRAM reads during reset can cause uncompleted PCIe
+transactions, AER errors, NMI panics, or system hangs, and on ASICs with
+.invalidate_hdp implemented, amdgpu_device_invalidate_hdp() would also trip
+lockdep_assert_held(&adev->reset_domain->sem) in
+amdgpu_device_skip_hw_access().
 
-[ ... ]
+Acquiring down_read_killable(&inst->adev->reset_domain->sem) (or
+down_read_trylock()) around amdgpu_nve_fwlog_fetch() outside copy_to_user()
+would serialize these accesses against GPU reset.
 
-> +		/* The stop commands run with every clock on. */
-> +		if (vinst->subsys_up) {
-> +			r =3D amdgpu_nve_pg_power_switch_on(vinst, AMD_NVE_SLICE_ALL);
-> +			if (r)
-> +				dev_err(adev->dev, "NVE[%d]: clock on before stop failed (%d)\n",
-> +					vinst->inst, r);
-> +		}
-> +
-> +		r =3D nve_v0_5_full_gate(vinst);
-> +		if (r && !ret)
-> +			ret =3D r;
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_psp.c b/drivers/gpu/drm/am=
+d/amdgpu/amdgpu_psp.c
+> index 2e97a69bb00e5..91d80f38ec1fd 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_psp.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_psp.c
+> @@ -3869,6 +3869,12 @@ int amdgpu_psp_get_fw_type(struct amdgpu_firmware_=
+info *ucode,
+>  	case AMDGPU_UCODE_ID_MP5:
+>  		*type =3D GFX_FW_TYPE_MP5;
+>  		break;
+> +	case AMDGPU_UCODE_ID_NVE:
+> +		*type =3D GFX_FW_TYPE_NVE_UCODE;
+> +		break;
+> +	case AMDGPU_UCODE_ID_NVE_POST_LOAD:
+> +		*type =3D GFX_FW_TYPE_NVE_POST_LOAD;
+> +		break;
+>  	case AMDGPU_UCODE_ID_MAXIMUM:
+>  	default:
+>  		return -EINVAL;
 
 [Severity: Medium]
-If amdgpu_nve_pg_power_switch_on() fails here, should nve_v0_5_hw_fini()
-preserve the error and skip nve_v0_5_stop()?
+Does psp_v15_0_3_get_fw_type() also need cases for AMDGPU_UCODE_ID_NVE and
+AMDGPU_UCODE_ID_NVE_POST_LOAD?
 
-Right now, r is overwritten by nve_v0_5_full_gate(), which still calls
-nve_v0_5_stop() with the slices powered off.  On a clock-only-gated NVE
-0.5.0 instance where vinst->subsys_up is still set and AMD_NVE_SLICE_BASE
-is off, this runs unclocked MMIO accesses, trips WARN_ON_ONCE in
-nve_submit_cmd(), and stalls up to NVE_WAIT_COMPLETION; if
-nve_v0_5_full_gate() returns 0, the power-on error is also masked.
+psp_get_fw_type() dispatches exclusively to psp->funcs->get_fw_type() when
+non-NULL without falling back to amdgpu_psp_get_fw_type().  psp_v15_0_3_fun=
+cs
+installs psp_v15_0_3_get_fw_type(), whose switch ends at AMDGPU_UCODE_ID_MP5
+and returns -EINVAL for both NVE ucode IDs, breaking PSP hw_init and NVE
+initialization on any ASIC pairing MP0 15.0.3 with NVE.
 
-[ ... ]
+> diff --git a/include/uapi/drm/amdgpu_drm.h b/include/uapi/drm/amdgpu_drm.h
+> index 894fca0a79cc9..002d85db0258a 100644
+> --- a/include/uapi/drm/amdgpu_drm.h
+> +++ b/include/uapi/drm/amdgpu_drm.h
+> @@ -959,7 +959,15 @@ struct drm_amdgpu_gem_va {
+>  #define AMDGPU_HW_IP_VCN_ENC      7
+>  #define AMDGPU_HW_IP_VCN_JPEG     8
+>  #define AMDGPU_HW_IP_VPE          9
+> -#define AMDGPU_HW_IP_NUM          10
+> +#define AMDGPU_HW_IP_NVE          10
+> +#define AMDGPU_HW_IP_NVE_DEC      AMDGPU_HW_IP_NVE
+> +#define AMDGPU_HW_IP_NVE_JPEG     11
+> +#define AMDGPU_HW_IP_NVE_ENC      12
+> +#define AMDGPU_HW_IP_NVE_VPP      13
+> +#define AMDGPU_HW_IP_NVE_AES_0    14
+> +#define AMDGPU_HW_IP_NVE_AES_1    15
+> +#define AMDGPU_HW_IP_NVE_VPP_ML   16
+> +#define AMDGPU_HW_IP_NUM          17
+> =20
+>  #define AMDGPU_HW_IP_INSTANCE_MAX_COUNT 1
 
-> +	r =3D amdgpu_ib_get(ring->adev, NULL,
-> +			  AMDGPU_NVE_DEC_CONTEXT_BUF_SIZE +
-> +			  AMDGPU_GPU_PAGE_SIZE,
-> +			  AMDGPU_IB_POOL_DIRECT, &session_buf);
-> +	if (r)
-> +		return r;
-> +
-> +	ctx_gpu_addr =3D session_buf.gpu_addr;
+[Severity: Medium]
+Does raising AMDGPU_HW_IP_NUM from 10 to 17 push amdgpu_xcp_mgr_init() into
+an order-6 kzalloc?
 
-[ ... ]
+struct amdgpu_xcp_mgr embeds struct amdgpu_xcp xcp[MAX_XCP], and each
+amdgpu_xcp embeds struct amdgpu_sched
+gpu_sched[AMDGPU_HW_IP_NUM][AMDGPU_RING_PRIO_MAX].  Adding seven IP types
+grows struct amdgpu_xcp_mgr by 87,360 bytes, pushing it past 128 KiB to
+roughly 215 KiB (order-6, 256 KiB).
 
-> +	r =3D amdgpu_ib_get(adev, NULL,
-> +			  AMDGPU_NVE_ENC_CONTEXT_BUF_SIZE +
-> +			  AMDGPU_GPU_PAGE_SIZE,
-> +			  AMDGPU_IB_POOL_DIRECT, &sw_ctx_buf);
-> +	if (r)
-> +		return r;
-> +
-> +	sw_ctx_addr =3D sw_ctx_buf.gpu_addr;
-
-[Severity: Low]
-Should ctx_gpu_addr and sw_ctx_addr be aligned with AMDGPU_GPU_PAGE_ALIGN()
-to match the extra AMDGPU_GPU_PAGE_SIZE allocated for both buffers?
-
-AMDGPU_IB_POOL_DIRECT only guarantees 256-byte alignment.  If firmware
-requires 4 KiB alignment as the extra page suggests, passing the raw
-gpu_addr can fail the IB test or overwrite adjacent direct-pool
-suballocations; if 256-byte alignment is sufficient, the extra
-AMDGPU_GPU_PAGE_SIZE on both buffers is unused padding in the 512 KiB
-direct pool.
-
-[ ... ]
-
-> +	/* SESSION_PACKAGE: {size, type, sw_ctx_hi, sw_ctx_lo, version, fresh} =
-*/
-> +	*ptr++ =3D 24;
-> +	*ptr++ =3D NVE_ENC_IB_PARAM__SESSION_PACKAGE;
-> +	*ptr++ =3D upper_32_bits(sw_ctx_addr);
-> +	*ptr++ =3D lower_32_bits(sw_ctx_addr);
-> +	*ptr++ =3D NVE_ENC_IB_INTERFACE_VERSION;
-> +	*ptr++ =3D 1;					/* is_fresh_session */
-
-[ ... ]
-
-> +	*ptr++ =3D 2 * 4; /* 2 dw */
-> +	*ptr++ =3D NVE_VPP_INVALID_IB_TYPE;
-
-[Severity: Low]
-Should the dwords written to ib->ptr in nve_v0_5_enc_ring_test_ib() and
-nve_v0_5_vpp_video_ring_test_ib() use cpu_to_le32() like the DSS IB test
-above?
-
-Without cpu_to_le32(), big-endian hosts write byte-swapped headers and
-addresses into the DMA IB buffer, causing the encoder and VPP IB tests to
-fail.
+amdgpu_xcp_mgr_init() allocates it with physically contiguous
+kzalloc_obj(*xcp_mgr) (paired with kfree() in amdgpu_device_fini_sw()), whi=
+ch
+can cause compaction stalls or -ENOMEM probe failures on fragmented systems.
+Switching it to kvzalloc_obj() and kvfree() would avoid the high-order
+contiguous allocation.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211183129.3936=
-196-1-ruijing.dong@amd.com?part=3D6
+196-1-ruijing.dong@amd.com?part=3D4
