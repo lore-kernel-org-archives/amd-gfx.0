@@ -2,59 +2,60 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3880606A31D
-	for <amd-gfx@archiver.kernel.org>; Sun, 13 Dec 2026 20:01:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07C8D606A31D
+	for <amd-gfx@archiver.kernel.org>; Sun, 13 Dec 2026 20:01:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=n36YPMln
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=FwcNa90x
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 70B1D10EB54;
-	Sun, 13 Dec 2026 20:01:25 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9199F10EA28;
+	Sun, 13 Dec 2026 20:01:30 +0000 (UTC)
 Received: from PH7PR06CU001.outbound.protection.outlook.com
  (mail-westus3azon11010059.outbound.protection.outlook.com [52.101.201.59])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2CE7910EA28
- for <amd-gfx@lists.freedesktop.org>; Sun, 13 Dec 2026 20:01:19 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5DED710EA28
+ for <amd-gfx@lists.freedesktop.org>; Sun, 13 Dec 2026 20:01:24 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Dx/eBwsIZmxzVcnnkH4x7dw7bQ8gI0UjBHWYqXbViaWSj9dCcv8q0JiRAd+i/26hKRYQvu/pe+e1dN8kcQICDbAG//4Ut76+WP0cQb1vWe38+YU1STvvGqKCNzJlJ4KRUGglh0pqijQ5OMmGD1c0JUE//w2emozQsGDr0NFArdX7CjpvhP64ENrGYtnMQ6g6YIuJ5NDV03ksoceKYHEIDaz7qiwvMR2xt6/zMWfFan8fUeoBm1NOrAXFgyQLpOnoqncm+GV1eFRHe1d8dQWQz3SYYsazwXCqOPkKbrUiJ/xfAIjwrqOM+Q/BF2S5t0gEYt1ne2aySaTwpODfJXt9ZQ==
+ b=CwIx6zTRd3X7Ujh1IlUYvVQ9pg5o+j7Zzc9ODusNqBqc8y2BpcT4odbaEB0R2A9VCD488yk4P32/JtmB/VK3RP2LHiJbr2p7IkMtrJ4GIO0o9RNGQb6dhB1Mw81PxOQa2gIkKZbobq8C9H23HtmX+nejqdgpUOFQMc4BJ2yybkBXx+7sabpsBUaYwKbLp3SPu4C4BWC6FyZHbWNUbC7bDUPwLmpBxzxWcpm+8q8bYEdlqz+TituewLH/JU2f8Q0GEsz7oOLx/clv1C9fTE19G+E0jgjr/j5N9p2W9rWapbVa6dK+TxzFzSOGh4YNEXwGIVWBMRfS2k80UxxiRUxJWg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=4Fn8x8TRG6uZZT24jfZA9b5AlthnfpjxAbx99bmk5vQ=;
- b=mt6w3/plYPtrSqyDexcEvOBel+8M5/EQU+WOGBl7L1f5tdA72u0hYcw8RqTN0WAQ7apawHgfaat5wW1L/R6oACsR7Fq9Huv2IJNzb7yxbSm1t8I6N6fDHW9jzexD4sJI5NCMUuXMFhZ9KY1PIxmYeFeZ2sJv7ygF7nN3MN8dQHn/AS24FVu3BIFDEcrxXs76zVj/lX6FzMsYHPIze8Wm3UNC3REMR79VtwgvbWQLtuvd7nJqMLNX3No5we5YPYR1x+z8ah84s2JJR3ozBwOc58QfiBHGIm5DwfPWYkrTwMSCgCbXY6ExzvHHuatlgljt9+duT8pHOy6Ujg0+BW6SLA==
+ bh=yODUiJDIKb6/jql6waR/GbEtnG0ap615UUoEgXcJUQU=;
+ b=QrKfcdqKC61Tfa+npTvXs+5jxRWsIL3iOi6xENXT5Mb8zwo3964U/3oiQpeB24OyB+jrUn//+Jr5gF9HiCbwEXzqCcdF+334j0UDe3uUWPR3BOMtBNtUSPZ6XTof43RUXzod5z3D9mLiVJAXO07cOyvbiovMFGEqK+AqhuUx2wUVLxJAD5PNsMrpHWUIQhCX3ZiQklq4Uy17ZCVRghLgRUN4S2yWxibVLJNl1SuF3JBR7mMK0pTXty4akX7SfHXgYuYcjy+FYTNlLyV5HWhFTyIYpVUu/RxBHepAiG5x+/9gQeDLNbfsqAemysP72dWTY2hNb17WeAqzmrkMxVnYVw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
  header.d=amd.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=4Fn8x8TRG6uZZT24jfZA9b5AlthnfpjxAbx99bmk5vQ=;
- b=n36YPMlnXMYKKITd4pkRgCrJ+CdvKzechOP1aRZiwIli+ZpkiLYsm9DvF14fA6Lp9LCNpUEDjDw/5xmeHnnGaxnxJve5mPdrAZ91esWjc2u9hQ+R2msjIoSYHvPrnpRV/oqM0Dkftu+lwXmCA/SOX/SJ8Fpqjin8E3gmoAIgiTw=
+ bh=yODUiJDIKb6/jql6waR/GbEtnG0ap615UUoEgXcJUQU=;
+ b=FwcNa90x6rDRa+GWPXNAyBMGnKL4xropIt7DMueEf6xaVJC2D7mPIWeTJgUMu5EBV2rVVwhnm204rA445Rkvp09s7ZOT5ex24oW5Kq5bKXeV7wxcGYtLLyKDrkS6RnxjgwVtxjNrRTphDbuX19tm67rISjGxU1h2RUlRhtQQqDk=
 Received: from MN0PR12MB5978.namprd12.prod.outlook.com (2603:10b6:208:37d::10)
  by BN7PPFFF39339DD.namprd12.prod.outlook.com
  (2603:10b6:40f:fc02::6eb) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Sun, 13 Dec
- 2026 20:01:08 +0000
+ 2026 20:01:11 +0000
 Received: from MN0PR12MB5978.namprd12.prod.outlook.com
  ([fe80::df7d:bdcf:b449:407b]) by MN0PR12MB5978.namprd12.prod.outlook.com
  ([fe80::df7d:bdcf:b449:407b%7]) with mapi id 15.21.0688.011; Sun, 13 Dec 2026
- 20:01:08 +0000
+ 20:01:11 +0000
 From: "Dong, Ruijing" <Ruijing.Dong@amd.com>
 To: "sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>
 CC: "amd-gfx@lists.freedesktop.org" <amd-gfx@lists.freedesktop.org>
-Subject: RE: [PATCH v4 7/9] drm/amdgpu: wire NVE into IP discovery
-Thread-Topic: [PATCH v4 7/9] drm/amdgpu: wire NVE into IP discovery
-Thread-Index: AQHdiZ31AaXxK2Ex8UOaAG0gKfAjYbda+HoAgABgdwA=
-Date: Sun, 13 Dec 2026 20:01:08 +0000
-Message-ID: <MN0PR12MB59786D43518ED45A303956DD95512@MN0PR12MB5978.namprd12.prod.outlook.com>
+Subject: RE: [PATCH v4 8/9] drm/amdgpu: add NVE queue types and context support
+Thread-Topic: [PATCH v4 8/9] drm/amdgpu: add NVE queue types and context
+ support
+Thread-Index: AQHdiZ31EBIGOLLw006ztIIhoidfn7da+L0AgABgNGA=
+Date: Sun, 13 Dec 2026 20:01:11 +0000
+Message-ID: <MN0PR12MB59784C00D0F950DB38097D0195512@MN0PR12MB5978.namprd12.prod.outlook.com>
 References: <20261211183129.3936196-1-ruijing.dong@amd.com>
- <20261211183129.3936196-8-ruijing.dong@amd.com>
- <sashiko-outbox-266814@kernel.org>
-In-Reply-To: <sashiko-outbox-266814@kernel.org>
+ <20261211183129.3936196-9-ruijing.dong@amd.com>
+ <sashiko-outbox-266817@kernel.org>
+In-Reply-To: <sashiko-outbox-266817@kernel.org>
 Accept-Language: en-US
 Content-Language: en-US
 X-MS-Has-Attach: 
 X-MS-TNEF-Correlator: 
 msip_labels: MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Enabled=True;
  MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_SiteId=3dd8961f-e488-4e60-8e11-a82d994e183d;
- MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_SetDate=2026-12-13T19:13:51.0000000Z;
+ MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_SetDate=2026-12-13T19:13:52.0000000Z;
  MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Name=AMD General
  v26; MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_ContentBits=3;
  MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Method=Standard
@@ -62,46 +63,46 @@ authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=amd.com;
 x-ms-publictraffictype: Email
 x-ms-traffictypediagnostic: MN0PR12MB5978:EE_|BN7PPFFF39339DD:EE_
-x-ms-office365-filtering-correlation-id: 2fefb468-775c-4dda-cf8a-08df5953d3ef
+x-ms-office365-filtering-correlation-id: 77db4dc3-130c-4a62-0f02-08df5953d5c5
 x-ms-exchange-senderadcheck: 1
 x-ms-exchange-antispam-relay: 0
 x-microsoft-antispam: BCL:0;
- ARA:13230040|23010399003|366016|1800799024|376014|5023799004|56012099006|11063799006|4143699003|261009223027099003|6133799003|38070700021|22082099003|18002099003|260925021311599003|260925022911599003|260925021911599003|261102123227099003|261028144727099003|261026121527099003|261026140227099003|261022105027099003|261022075727099003|261021121427099003|10067099003;
-x-microsoft-antispam-message-info: 7vAR2CCak2DeX4YM3YvzW3YvDhv37fd1FrSH4EQJvnUR5PDjkETmlC+sbP7xDSkE0HcHa9Ed57x2bRxIxZI+d52PhkGZq0ewlfJkD4csOPaljB65aSz0pHqdmJ/AHWl4ACMLX1WZjgViMdlbhc6N7L5UHLaiBTrXiWQDQczRZturt6nZnN/Fm4U1h90jOf2G0MFjozyOe9DIXVP1feHa1hVZjrknI98KfexgL+f9W1t11Hh/QQg75dFk7OfJ3BhYRZYsR77IZJ/+f52QagtZq8vhxWIG1LqS1kSPdF0VI9EiD+vrRKmr08b0cvaHCDTWg8IlkSrlKYkZ5eowCJ7WpEo8s5ScqQ51hPWaGFz+nzFqry+1joBNVHWDXmP10BbcKJZ4EyV+OZlCMr5Kd50A8wZC5zrrUuoiYdxtDm/WYs0woU6mRDXEy2eaDnb6U47qOFZZaBRqvrUvuv5R+Hhusq1zdP2SFju6y/UqOhQ8k08evZh8J2UWBAr2FevGgtV86UIKge86u+u63IoO1f0KBxeFyQJ9cXyvYtSb0qqEM5OLXvtyZnXvPbxQH05Kk+wZIb34y7LJvWHvd7Qs4pB4uQIwPhKdOZuTNaSn4YpUyzmiEgVOLm5Mozh+rXTI7Cbz9rqoJc+PaFmp3lgwxw7MJ1uOaITiMte03jQMlhpJ8i4=
+ ARA:13230040|23010399003|366016|1800799024|376014|56012099006|11063799006|4143699003|261009223027099003|6133799003|38070700021|22082099003|18002099003|261102123227099003|261028144727099003|261026121527099003|261026140227099003|261022105027099003|261022075727099003|261021121427099003|10067099003;
+x-microsoft-antispam-message-info: ZPAPmG7bVAIc1/7gvg+unumKDx4QFlPoQaBUoSelA9cArUrd9p5Uv66YZ44kScVIf8aYz4EkRbUUFtihydGTLz2rKmObWX47zuBNVPEjv4Y5gI3hHLSqvJPGkY+JQqjgPMKUQos8mH4ewVD/f4+YCndMQ1Y7zLAkWpvSEivhR0rUvPgaEuUTrma/3puuf1FdRXK8IWZVaQUSvtxIEBtoQMA/hF+a+wvRUJSN3a/tKmwg7G9UIhRTPQVzAs5U9lhN2j5zQjqghPUq8tDCHUp6EnEuMNmv3FX6yf14m64rjxaZJ0qWAJAfFvmYIEwqhQ9/lyYH8TvOmR0SPp05wxI8kh4SuzqJKmM3G8aUoBop1AmjcAC2Z5NB0ueyayuiKxYSpfe+snFIS2CXp7RcHVyS1iK4XA28hTGkgLSkFIcOxX50aBPG6fWjFOGD+3KOCjAnvW7PDO0+DYnT1GhCZpGQoJR3krlZNr4owOWPQ7S97jXzuBZ8o5sVbOJqWOH6vlj4UHrbU+SNZbCZavLvufoVx3CB+vMT+TLJ1kdjchX6akIwHWNNfulFd+F6XXz6z9xABh8rG7zVm1w4FwqnFRSabKsUIOBerKELLEM/UPCWzTbfSO3xPK+XDOBNFFwnYnx0pZzhzzCrtamQfN0Hq/KyqFgUyrkc9B0gdNeJ+73k3rY=
 x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:MN0PR12MB5978.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(5023799004)(56012099006)(11063799006)(4143699003)(261009223027099003)(6133799003)(38070700021)(22082099003)(18002099003)(260925021311599003)(260925022911599003)(260925021911599003)(261102123227099003)(261028144727099003)(261026121527099003)(261026140227099003)(261022105027099003)(261022075727099003)(261021121427099003)(10067099003);
+ SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(56012099006)(11063799006)(4143699003)(261009223027099003)(6133799003)(38070700021)(22082099003)(18002099003)(261102123227099003)(261028144727099003)(261026121527099003)(261026140227099003)(261022105027099003)(261022075727099003)(261021121427099003)(10067099003);
  DIR:OUT; SFP:1101; 
 x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?FVY5EQ7D4y8h2zKZp99PHXU3ijyIOjXuOgGjVO658jD4zomISyKZ8ItwPL7v?=
- =?us-ascii?Q?kJBadxIlRy7sZkp25I7Z+DIoDvancCk+XbB3vZRk/w4CK7PqXwIIY10eUjsC?=
- =?us-ascii?Q?1plHZJOHw3WDrY/izF0+rqRHtIubQW+V+E5bzVjeoxZebKB1V/iJM7KCjlZ1?=
- =?us-ascii?Q?eqVTEIK8Ksm6NCRlqKbp0T43tHKPEY3Zxv45ahGaWCFtSSPObC1pVcmkcsJO?=
- =?us-ascii?Q?Ag1UIWTk8lZTQGYMrFGGdnCkrTZEI0T95vF+nJunyd2DaXHhoxrBe3bQmcTb?=
- =?us-ascii?Q?TkPy4whYKG3u1rAdNdfHoiUc5dc6MXIUGqWTlcrOZ2Ox57l2QUKxudpqybQT?=
- =?us-ascii?Q?7o5aIknUvsnDkktWdML5UgNquFmVfsSapwnlnCZ4Y/r5z7ZRg0U2E11edDHD?=
- =?us-ascii?Q?awpeJTvhXos93+DZZhJxiVaZEFaka3e04q2ff6fu/35rBzYTPzDL2U9krHr6?=
- =?us-ascii?Q?k8X9G7+K0GrapcTgySOQsSkPI1Jo0GziioinrF/a3j2bk1kqRchoeTVAEW39?=
- =?us-ascii?Q?W3Z1G5TfDySoRSvJj1Gc8H5gYMNzDn+wzYlQcDGuribxZJgzXi3qt49yeRMj?=
- =?us-ascii?Q?sqKnyA/qr6oSHGsp71Iol7x4FQFAxukwT2px3PEyAwbFyMXwlfOBUsjjxplj?=
- =?us-ascii?Q?fp6zKC/fa1/UbyAYcapqOSOXpHgJjexpCm4sXHON/0QqPEjlEV1NbrLt+PQp?=
- =?us-ascii?Q?QcFNnHfWOSBKwXrbjbf2vJgoPhJQcA0oGZbwn7AiIm/jYbNNgzEo+zEwhbhW?=
- =?us-ascii?Q?sWMCI5dyr+fjUCdl/JnaRsmw8OWljkr2DBj+RLqL/7pVSzm4O9oW6xtbjtk7?=
- =?us-ascii?Q?fwWDdmF+rnIqz1IZcJCOBEJb7vXJttd/Q6xMz5a/2TxgVe0NNJ3R3lhM9hP4?=
- =?us-ascii?Q?LBOAOD4dS2ZQjn0SXOQ8qhm3+MqLmZIr8PpnU785E27UKZ3OtQbDA9Z8c9rM?=
- =?us-ascii?Q?pPYc1hShuZpoakga+ZmPTPlWsTGmJNe5jHP/YhjFAXuAdjoNHVSrYCjEkdAp?=
- =?us-ascii?Q?xFpuLQjuQDLaIh2sgesW9BQa4OGb5Skv3nqiSjniqlK/6Mucj9OoNp0IBVqO?=
- =?us-ascii?Q?FJyzVNP5hJTH+lU+tgLtXTn4kBmcPaCE0gi3tHy6xProNUXX92bdDaGneC5a?=
- =?us-ascii?Q?yXb2AMPjQgvoVmJYsvQDKE2TNVlLlf51EIdyK1mMRplbJg1j5+9EdAb3Itk/?=
- =?us-ascii?Q?fLlGzA7pnGgtvKuMXQ5prcwVNACd91+nuuaG/6Bm7eVaN2gup0ThLRsoBlIe?=
- =?us-ascii?Q?mi9NC8+pQSd9ArBO/0s0J15GS0qyV6Av1N4KQzZkwWfD4u9AxNDT8ino51qK?=
- =?us-ascii?Q?M8rwKKAjvRLV2MXXok8QqnTzantWeD5XwSf62zlg/Tn0A0qhepmVlz/IJD8M?=
- =?us-ascii?Q?MKjcUufDOD1lT5woVt0t37SOtIVn0ZGRtNbxRpcD0qwrcHhHrFc3Ep5gIhql?=
- =?us-ascii?Q?55dHdEs+q6b8vSaM0n1r2tYAcQ62bZ+MkXDHth3Kzj/thZagKG9fOoFRXDF/?=
- =?us-ascii?Q?1zUL81rKl29QQFRXlDA81wXl0YnDFAVY7DvfEB+QkfS0N+C2s1IrrROuzno3?=
- =?us-ascii?Q?xonkpbo+tduHrGwirhWj1Cbyn7K05meM5Ljejd+GJRY3mAJ/NITunu4sx9g5?=
- =?us-ascii?Q?ZG4jxAvKkj5ub3BB9wPcHxBdSTCUW1tHyo2s+/qH1xVjjZN1wLpRGKusU7dG?=
- =?us-ascii?Q?NgbNxmumgXaPZRH573jb/tAA6/V5R9Gjhu76AsiZ/NkreptG?=
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?I3zRDCG0JZGtTCQvPiZgFPBXMZAbO/7kH0pbIrbxr2OZK68ZclBHygEkb1GY?=
+ =?us-ascii?Q?wlD0npuUSrWru26okQ8IusKIzFhicEqVjGOqrnnAlH/qURcczbKJ4UdcsBdH?=
+ =?us-ascii?Q?7/j4OgpcNE1ksl7qxu1Stkb8HMbQyg4clNxtzFoUoSLUXzeUo4VdmrEfRsOi?=
+ =?us-ascii?Q?hPMFudOSIbeNM/OijT4OicfDpe7T1mnDJ28XULnrQb/j82mYdHa0HFbEQziE?=
+ =?us-ascii?Q?KI9PRKUa2HgYPaIz2Tb6A35oj4RMh3fC4LJsStlaixtA1imsqMAj65cKDZfi?=
+ =?us-ascii?Q?J2dpX3amfnLhgDibherUv7LC8SJ+yQc8yh87zIotWr7rNSohrERwGRBCtorq?=
+ =?us-ascii?Q?k30EtuWRnPxggQ3o2QVphhdLLhKNFxdA9Y8gPHENUd6EzJOf/Wt3nKsGq+am?=
+ =?us-ascii?Q?UUEMG4nBNAYJ4q1uMNtLo7wlslyWOcChO38GEf2FQ1CgFTM07eaRLNNgyVEK?=
+ =?us-ascii?Q?+d6itwenWAm0JNEAmtGAGY0bvEnqTwajnETtvN8ameMY2cmldd0b9ldqRYMP?=
+ =?us-ascii?Q?sKphPslGzmwYpeb/0EX7W9LXren8wkx/VeBmIFZDB0WYUF5BMwm7MCNSIuup?=
+ =?us-ascii?Q?IRVNoQQNHV3emoyx+ItRpgz8zwxUjpoOgWEZtLW5seiyYjVz1ko6Vqxt8mYw?=
+ =?us-ascii?Q?+US6FKkKu6WgnkVYUG0ADdFsYvUH1b3Zp+yGdu3EivebJTdB195DLB4MHTWF?=
+ =?us-ascii?Q?FTHOgNTUY7CsKEIaDBFKig0MiM377jlsPf59hVYyoht7qPfZLvbyrlIz1sGX?=
+ =?us-ascii?Q?fvuzNN8PESFdLSuLSrXCEtC7ULZhZDc+0leV+fQyyby2hsszmXCNOrGGyHi5?=
+ =?us-ascii?Q?EJKW5wCEVG3PqD1VMwcbhE/cXEPz/CyEEDgafpkgzZn6JMVTTyHPbgA3pYMP?=
+ =?us-ascii?Q?Rm3G8AemAEJxy4s2lLSAQxWL1zJsUUp5Vvvd++4tAriX1KCpKGje5eo0YLeD?=
+ =?us-ascii?Q?kIisr6krK1Fux3s5jBIDMkZbDfQzrQ4RkKYkY8ybU11ayhLbMFLgCVDZVu2X?=
+ =?us-ascii?Q?t84A0f4sHRxVwGsXfI7XQFkAVBuCrYKu89/8p0KkIR2st9/ooYykGqoFD8kc?=
+ =?us-ascii?Q?8ttYMn9FFlTfQGGmyI8ixD116slcTqKW76KXSdqG+cnxJbXMQsuv5kMAPrFR?=
+ =?us-ascii?Q?uUXuz2GJdQU2ALUBRKXRoElCH9/ME0jfhxDiivhMHu7nDflFUhzoNj9KXC9s?=
+ =?us-ascii?Q?NPDS4e7lsbGASq+A42VqmFQCFb9qOA/xalcMUoM6t3NoWK1KjXkp4dBK7D6M?=
+ =?us-ascii?Q?VhGF/YlNZ5Bu7qiKe8epzmg/24q9Akzu3AFAOtJTWA4N79zYlLJmmGp6Qh86?=
+ =?us-ascii?Q?zfg3N6eOIEXU4+VO+y1VTKKTJOQ6W8xRicIUvRUwZBLupqrf/mi9zupHReT9?=
+ =?us-ascii?Q?835q0kL0KkAMrbbAC7VHVnpXOzmcZRxhCD172SQ2goF0J/l9gApOrTLU20IF?=
+ =?us-ascii?Q?lswdr8p8Y2c41IhwKfrngfMvb+OJmacj/S3KYD3C4be2aoJzZBKQzwtRsaDA?=
+ =?us-ascii?Q?Nb0x2Tl2j6JOT5W8DCeRv8MSLL6NZNoMJ50Idv2XgycL85fb7p2Ygt/r6T0Q?=
+ =?us-ascii?Q?wIZ3fje3jq8i5pvO7peWeFcfSMldFMqrfbeHticZdJ1uFq/sJSf0dNHA5ro9?=
+ =?us-ascii?Q?aJkXdkva5KfO9o7Nu2YXL+alBHTAY9OhX7ES6AbV2IUheZ3OxLd/BZKz3wWu?=
+ =?us-ascii?Q?Ye/KBFmDUJChTIxQmECSutbNnBlmFTYQo2S2EMGJrV4i66JU?=
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
@@ -109,12 +110,12 @@ MIME-Version: 1.0
 X-OriginatorOrg: amd.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
 X-MS-Exchange-CrossTenant-AuthSource: MN0PR12MB5978.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2fefb468-775c-4dda-cf8a-08df5953d3ef
-X-MS-Exchange-CrossTenant-originalarrivaltime: 13 Dec 2026 20:01:08.1950 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 77db4dc3-130c-4a62-0f02-08df5953d5c5
+X-MS-Exchange-CrossTenant-originalarrivaltime: 13 Dec 2026 20:01:11.2975 (UTC)
 X-MS-Exchange-CrossTenant-fromentityheader: Hosted
 X-MS-Exchange-CrossTenant-id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: 5cIHPcF+AnwGHtl9g0JqLYpIkT5BuS69b6Owyf2mZ4gV84dzhrXinoFW1MS7jrxe
+X-MS-Exchange-CrossTenant-userprincipalname: 09xItoDShVQDClBBy/fdaWPjB5YfH942dMFGaYmYXxH9yMi7VzcOO9Y0RFr9QxU7
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: BN7PPFFF39339DD
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -135,141 +136,107 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 AMD General
 
-On Sun, 13 Dec 2026 13:28:36 +0000, sashiko-bot@kernel.org wrote:
+On Sun, 13 Dec 2026 13:29:32 +0000, sashiko-bot@kernel.org wrote:
 
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] drm/amdgpu: NVE reset paths race with debugfs IB test and
->   sched wqueue
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] drm/amdgpu: NVE cold wake in nve_v0_5_cold_init() races peer
+>   ring submission
 
-Same as on patch 6: the overlap with the debugfs IB test exists for every
-per-queue reset, because amdgpu_job_timedout() does not take
-reset_domain->sem; amdgpu_vcn_ring_reset() is the VCN equivalent.
-
-> - [Medium] drm/amdgpu: nve_v0_5_ring_doorbell() may sleep under spinlock
->   in SR-IOV
-
-Same as on patch 6: SR-IOV VF is not part of this series.
+Same two cases as on patch 6. On the normal path only ring->wptr_old can
+go stale, and no NVE path reads it. The other case needs a failed
+power-on first; that queue's job then times out, and the reset
+re-initializes the queue's ring context before it adds the queue again.
 
 > --
 >
-> commit 6e4687d5b9a68795065b480899b6c44a6879f374
+> commit 46a27915518833649d86eb38d951e0b74b4213d5
 > Author: Ruijing Dong <ruijing.dong@amd.com>
 >
-> drm/amdgpu: wire NVE into IP discovery
+> drm/amdgpu: add NVE queue types and context support
 >
-> This commit registers the NVE hardware ID in IP discovery, counts NVE
-> instances, and adds the NVE v0.5.0 or v0.5.1 IP block based on the discov=
-ered
-> IP version.
+> This commit registers context entities, fdinfo engine names, IB limits,
+> scheduler submission depth, and reset-type checks for the NVE queue types=
+.
 >
-> > diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c b/drivers/gp=
-u/drm/amd/amdgpu/amdgpu_discovery.c
-> > index 495a4e966d229..8122716351f3d 100644
-> > --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c
-> > +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c
->
-> [ ... ]
->
-> > @@ -3486,6 +3500,30 @@ static int amdgpu_discovery_set_ualink_ip_blocks=
-(struct amdgpu_device *adev)
-> >     return 0;
-> >  }
+> > diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c b/drivers/gpu/drm/=
+amd/amdgpu/amdgpu_ctx.c
+> > index 415f23aa08a0c..c55f0a98624eb 100644
+> > --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c
+> > +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c
+> > @@ -44,6 +44,13 @@ const unsigned int amdgpu_ctx_num_entities[AMDGPU_HW=
+_IP_NUM] =3D {
+> >     [AMDGPU_HW_IP_VCN_ENC]  =3D       1,
+> >     [AMDGPU_HW_IP_VCN_JPEG] =3D       1,
+> >     [AMDGPU_HW_IP_VPE]      =3D       1,
+> > +   [AMDGPU_HW_IP_NVE_DEC]  =3D       1,
+> > +   [AMDGPU_HW_IP_NVE_JPEG] =3D       1,
+> > +   [AMDGPU_HW_IP_NVE_ENC]  =3D       1,
+> > +   [AMDGPU_HW_IP_NVE_VPP]  =3D       1,
+> > +   [AMDGPU_HW_IP_NVE_AES_0]        =3D       1,
+> > +   [AMDGPU_HW_IP_NVE_AES_1]        =3D       1,
+> > +   [AMDGPU_HW_IP_NVE_VPP_ML]       =3D       1,
+> >  };
 > >
-> > +static int amdgpu_discovery_set_nve_ip_blocks(struct amdgpu_device *ad=
-ev)
-> > +{
-> > +   u32 ver =3D amdgpu_ip_version(adev, NVE_HWIP, 0);
-> > +
-> > +   switch (ver) {
-> > +   case IP_VERSION(0, 5, 0):
-> > +           amdgpu_device_ip_block_add(adev, &nve_v0_5_0_ip_block);
-> > +           break;
-> > +   case IP_VERSION(0, 5, 1):
-> > +           amdgpu_device_ip_block_add(adev, &nve_v0_5_1_ip_block);
-> > +           break;
+> >  bool amdgpu_ctx_priority_is_valid(int32_t ctx_prio)
 >
 > [Severity: Medium]
-> Can the NVE reset paths activated here race with amdgpu_debugfs_test_ib_s=
-how()
-> and corrupt shared ring state or issue MMIO doorbell writes while NVE is
-> powered off?
+> Can exposing all NVE queue types to concurrent user-mode submission allow
+> nve_v0_5_cold_init() on one queue to wipe a peer queue's ring state
+> mid-submission?
 >
-> amdgpu_debugfs_test_ib_show() holds adev->reset_domain->sem across
-> drm_sched_wqueue_stop(), amdgpu_ib_ring_tests(), and drm_sched_wqueue_sta=
-rt(),
-> but neither amdgpu_job_timedout() nor nve_v0_5_reset_instance() takes tha=
-t
-> lock.
+> Each NVE ring has its own drm_gpu_scheduler worker with no cross-ring
+> serialization.  When NVE is gated and set_pg_state() fails for queue A in
+> amdgpu_nve_ring_begin_use(), vinst->reset_mutex is dropped with cur_state
+> still AMD_PG_STATE_GATE and amdgpu_ring_alloc() still returns 0.
 >
-> CPU0 (debugfs amdgpu_test_ib)      CPU1 (reset_domain->wq)
-> down_write(&reset_domain->sem)
-> amdgpu_ib_ring_tests()
+> Queue A then emits into its ring while a peer queue B can run
+> nve_v0_5_cold_init() and reset every active queue's ring context and
+> buffer:
+>
+> CPU0 (queue A)                     CPU1 (queue B)
+> amdgpu_ring_alloc()
 >   amdgpu_nve_ring_begin_use()
->     atomic_inc(&submit_cnt[q])
->     !gated && queues_up
->                                    amdgpu_job_timedout()
->                                      nve_v0_5_reset_instance()
->                                        WRITE_ONCE(vinst->gated, true)
->                                        amdgpu_nve_pg_power_switch_off()
->                                        nve_v0_5_cold_init()
->   ring->ring[] / ring_ctx writes   <-- races with cold_init()
->   nve_v0_5_ring_set_wptr()
->     cur_state =3D=3D UNGATE
->     nve_v0_5_ring_doorbell()       <-- MMIO while NVE powered off
+>     lock(reset_mutex)
+>     set_pg_state() fails
+>     unlock(reset_mutex)
+>   returns 0
+> amdgpu_ib_schedule()
+>   writes ring buffer / wptr
+>                                    amdgpu_nve_ring_begin_use()
+>                                      lock(reset_mutex)
+>                                      nve_v0_5_cold_init()
+>                                        nve_v0_5_init_ring_ctx(qA)
+>                                          zeros ring_ctx, wptr, ring
+>   nve_v0_5_close_frame()  <-- bogus frame length
+>   nve_v0_5_ring_set_wptr()  <-- writes non-zero ring_ctx->wptr
+>                                      cur_state =3D AMD_PG_STATE_UNGATE
+>                                      unlock(reset_mutex)
+> next job on queue A:
+>   nve_v0_5_set_pg_state_full()
+>     nve_add_queue()  <-- hands corrupted ring_ctx to firmware
 >
-> Unlike amdgpu_nve_idle_release(), nve_v0_5_reset_instance() sets vinst->g=
-ated
-> without smp_mb(), does not drain vinst->submit_cnt[], and leaves
-> vinst->cur_state at AMD_PG_STATE_UNGATE across power-off, so an in-flight
-> direct IB test can race with nve_v0_5_cold_init() and ring the doorbell.
+> Zeroing ring->wptr or rb_frame_start_wptr mid-frame can trigger
+> WARN_ON_ONCE(total_dw > NVE_RB_ALIGN_DW) in nve_v0_5_close_frame() and
+> leave a corrupted non-zero ring_ctx->wptr, which nve_v0_5_ring_set_wptr()
+> writes before checking cur_state.
 >
-> nve_v0_5_reset_queue() similarly calls nve_reset_engine() before clearing
-> BIT(q) in vinst->queues_up and never drains vinst->submit_cnt[q] before
-> removing the queue and reinitializing ring_ctx.
+> Once queue B sets cur_state to AMD_PG_STATE_UNGATE, a second job on
+> queue A (allowed by sched_hw_submission =3D 4) skips nve_v0_5_cold_init()
+> and passes that corrupted ring_ctx to firmware via nve_add_queue(),
+> wedging NVE.
 >
-> Both reset paths also clear vinst->gated or restore vinst->queues_up befo=
-re
-> amdgpu_fence_driver_force_completion() and nve_v0_5_validate_queue(), let=
-ting
-> concurrent direct IBs collide with validation or get force-completed.
+> Even on the normal cold-wake path, amdgpu_ring_alloc() reads ring->wptr
+> and writes ring->wptr_old before begin_use() acquires vinst->reset_mutex,
+> creating a data race with nve_v0_5_init_ring_ctx() zeroing those fields.
 >
-> Without adev->reset_domain->sem, amdgpu_debugfs_test_ib_show() and NVE re=
-set
-> can also toggle the non-refcounted sched->pause_submit flag under each ot=
-her,
-> unparking schedulers mid-reset or while IB tests are still running.
->
-> [Severity: Medium]
-> Will registering the NVE v0.5 IP blocks without checking
-> !amdgpu_sriov_vf(adev) cause nve_v0_5_ring_doorbell() to sleep under
-> vinst->doorbell_lock on an SR-IOV VF?
->
-> nve_v0_5_ring_doorbell() calls RREG32_SOC15_OFFSET() and WREG32_SOC15_OFF=
-SET()
-> while holding spin_lock_irqsave(&vinst->doorbell_lock, flags).  Once
-> amdgpu_device_init() enters SR-IOV runtime and runs IB ring tests, those
-> accessors pass acc_flags =3D 0 and route through KIQ or MES:
->
-> nve_v0_5_ring_doorbell()
->   RREG32_SOC15_OFFSET() / WREG32_SOC15_OFFSET()
->     amdgpu_device_rreg() / amdgpu_device_wreg()
->       amdgpu_kiq_rreg() / amdgpu_kiq_wreg()
->         amdgpu_mes_rreg() / amdgpu_mes_wreg()
->           mutex_lock(&mes->mutex_hidden)
->
-> The legacy KIQ path also calls might_sleep() and msleep(), so both paths
-> trigger scheduling-while-atomic bugs or deadlock with IRQs disabled.
->
-> Since all callers of nve_v0_5_ring_doorbell() run in process context, eit=
-her
-> converting vinst->doorbell_lock to a mutex or skipping NVE block registra=
-tion
-> when amdgpu_sriov_vf(adev) is true would avoid this.
+> Reinitializing a queue's ring context before nve_add_queue() (or failing
+> ring submission when begin_use() cannot power on NVE) would avoid handing
+> a corrupted ring to firmware.
 >
 > --
 > Sashiko AI review * https://sashiko.dev/#/patchset/20261211183129.3936196=
--1-ruijing.dong@amd.com?part=3D7
+-1-ruijing.dong@amd.com?part=3D8
 
 Thanks,
 Ruijing
