@@ -2,71 +2,75 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BD26606A32C
-	for <amd-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 15:07:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F467606A33B
+	for <amd-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 15:07:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ApO883rN
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oZNEWZ2/
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A0E1610F6F8;
-	Mon, 14 Dec 2026 15:07:16 +0000 (UTC)
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com
- [209.85.221.43])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 88C2710F6F8
+	by gabe.freedesktop.org (Postfix) with ESMTP id A5AE310F707;
+	Mon, 14 Dec 2026 15:07:19 +0000 (UTC)
+Received: from mail-lf1-f45.google.com (mail-lf1-f45.google.com
+ [209.85.167.45])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C94AE10F707
  for <amd-gfx@lists.freedesktop.org>; Mon, 14 Dec 2026 15:07:10 +0000 (UTC)
-Received: by mail-wr1-f43.google.com with SMTP id
- ffacd0b85a97d-48dfc0421d9so2507141f8f.1
+Received: by mail-lf1-f45.google.com with SMTP id
+ 2adb3069b0e04-5c37939f91fso116859e87.0
  for <amd-gfx@lists.freedesktop.org>; Mon, 14 Dec 2026 07:07:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797260827; x=1797865627; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=nDDwy2sOigEkqNv81zh3a63rlASv6JXnrlAqZstIu+k=;
- b=ApO883rNjphEmlNPmRKmATnJFuV/V49m+Y5xQvT9vxpKwKfImXgdRzOUqIQSFnAiS6
- tZKcjHJSrhdc0FLrzoO9OlbmjSRrr33Jbhg/uyptRe7ilcgl9xnTqeprMfQ+QZXd+CZX
- 0TCTMgPxuHpEX0uhIl68emTDpDv12DZ6bzXvTonBRL3kq7j2H/09zJDp2CcQj5oAOr8M
- +jckGG3eI1CCPM16/pCY2aixzKr4IV40yJXx+vqA8ggJ4Lmb+YdUzl3tIRAt0PBFg3qA
- F/OdetBL67qaY+XYCHeRyfO+ke3fz7gPsrz7rQ+GDsLU2F0qCr4x+L5mnJtjiEN20A9P
- kW9w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797260827; x=1797865627;
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ d=gmail.com; s=20260707; t=1797260829; x=1797865629; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=nDDwy2sOigEkqNv81zh3a63rlASv6JXnrlAqZstIu+k=;
- b=Ck6E7v3QmkQe/FtgvCVJN268Zfnh3IRbT4M/u9CD4oB3LaA33oPeZNl0YOkUcfvDyv
- AFPWWyQMnzfV8YVQnrEtj81VaicQ6lzdaZS8bvYbrAflieel1bs7LN8GwDza9C4vceYP
- ozV9c9AhPYsbKOvet4gawPjfyPV+b5ET7BLS6EGvhy5q1NyAgRYLacxrAotoiNsM4A5I
- 0D4vTCMMItilvlWTBQds3MYvLN05ITSBd4BRdmC7BJSh7VmidwaHTyHDy8dqDwjmpVWq
- ehhOuUHo8lftLtim8DKR3u9Bfq/ll9yDZ1eFEhBJ2zYvi9JiUIpvzGQtp95KEkzirbaI
- Vx1Q==
-X-Gm-Message-State: APuU4Z8C6aTa7MDzLot4n09VdMDI77H0oFhsaGJKIqGqBmMDi8QQmW/h
- ojetyWFBVKGqziZhqNwwCI+KNoB0dF+r/Erzs4O9vpTHvGY6RWYh7bFKfyLLJA==
-X-Gm-Gg: AZFdTZdAblSvHI/n1zJaQFBCMClCjj+D12IW7tbCjPunEKw7WwU+brcI0GkNTNZYekl
- Gp/01e34qWMC/0xE03We58lKl1YZO15c/mdkNrUnJ46btln1knLpBtdS0CNc6zmoSLRAd5s1Pnd
- bS53LBAKdC5JoXLnGe/0Hhf5iurGucl5JntL0qUED16M1qeL0R2QLwS3FFl3IE2GiaGKd2EGXuc
- CZj/4sPlRDVkXZsip/5ngBHdYGz6s2xx38aWB9s3KXBAs7yPj6psIwgXKkAPScKGE9Sgr8pd+W2
- bI7EO5wXRV8J9l0wVpHJVUGS+ztYu7aoKSXO78j/03F+ooYZ2MjUMjDuA75wNgU8yWXSmxy18tZ
- AGYYBzo0StUPO29Uutln3cWR0jHiDSOwZ/1EeehYTRLAKyUbSConBEqogiOb8kJ1UtoLR05wetk
- gOmBN/q+S7qV5O3w33oNCFYBKNTd8RMrIA1PQeo381uuk4AFy0T1DYE8kiv4KMdhMUUhtlNglb2
- 2rDFfZfSMxv85waiiYJntn3X2/ZVoeXBP1ugbisUwsfWgAEnthNQevjYiQllu46QIFwQFCg4y+J
- LZYOyIY57nfUVv2eoz8=
-X-Received: by 2002:a05:600c:6748:b0:4bd:8377:c230 with SMTP id
- 5b1f17b1804b1-4bd8377c31dmr43999225e9.4.1797260826677; 
- Mon, 14 Dec 2026 07:07:06 -0800 (PST)
+ bh=tll4sQna//iWjg62INf+qrK+2u3VYqF4N65OOqx6BDc=;
+ b=oZNEWZ2/pO8lv7/kwyI+37BO1gsnHQamdhG6G5Q5Au7t4/VzUBepykRL9HdBfiWYCn
+ 2C9sAD/VhYeGKygQD8Xgf/RdKUHHum3lApvXdwJLLnaGtm5FkrlNeJeJFWZXYNkNab/L
+ 1nZZnXqD0sKX7My53uv+MKxgi+nlW0T5JICpPXUJSHkRM+rsSRWWoad9ZJ0TGW0yGiGw
+ SH2AYFthH9syLjg1FF83os9UD97ZGIFkgirscYyxcH3WFyvDLO/caMV6QuIJ1nTpRQ0W
+ V6CtMtjeXbox0VIUDiPxmQM9viDaWXcnpSTsR7YYxQWyepwFw51SsvyxcrKn45LXSzvY
+ SoKw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797260829; x=1797865629;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=tll4sQna//iWjg62INf+qrK+2u3VYqF4N65OOqx6BDc=;
+ b=xuMmkbOSOIxPZ3Q7L3dl9xK1eS5oKhyv4e2MB5HZNcAGvLOxlxWR+0xEvxsKSIK7V4
+ ZTGMkGvOasT53hkJW1g/tPFYR8M+1km2m1gLrJMCsnE0F/1WwXElMVayGDGkwV+to2mi
+ Kvt+ExkOLT5ZbS/XXECp7HASXYYH+mmXvxBWRqY6QdUJ8dC2xBSPVCFeBhVHgokXnW/I
+ U/uwPkrLyB7oeQzPg37lgA9TvVDZYIW+SVyagd9bweOVAMfpwLsVoVjpZ3js0Xu1oUa8
+ 8eX95JQbg04Ig4JRPj+5wyS31OthCr+mitil6CaoJ3B+dT7GptiOMlVoq/aMiOm08Y37
+ dt5Q==
+X-Gm-Message-State: AB4q+uFps0/W0DfGQ9AXqatw6cW36LS/UbCBhWIACkYK/4KmqNkyEQdE
+ C4CkvYIEAg8fGs4QqRL9A9CITGwP3yP3ECn5LZBbfWFBHnWRpOntpPckXe3rYw==
+X-Gm-Gg: AZFdTZfG8f9kmdfKVIGhwp9OI3/koYbFynHkPDFBlSVVa5qgJySKG2iW8Xnchy7ktjT
+ 59zZYIJgrdg2QzAHK/1sT5aGgQqRhPm8SdRb6Dr+ui0Ea1pzwHTtF8EeYYrB1JF0KbyQnRWprEE
+ sp7J2WkqQ4ods2J7RoP1LbvIAe9EVvuFAn4L9QC/x05CKMPp/OC4qlcqutAjP2LGlFSEoRXD85c
+ BEvaOevKvQq3eWsJpR+NQlxMAKHKwQtcItbhOhiF6D7eR42hU7lVHWZ1cXbirMRpH6ljxXudMLs
+ DxI/6p9XHes5k31TU7+LtoBWdt0mirQKv6REkH1kwIhafgS9yJXVLgx1n13UwBXpTErxumrI/sY
+ i1FD9cPKbMa4+Z9VoC+eq4HOR+/GCxuAtsIofGgzmyJ+Jb3oznP0ECcEYxBY3RvzHWYHCxavKGe
+ yfQyA3F2eC4UtHxji8MSp3OdgS72T0EAy8t9hgw/fQHh7iI4GFNt44x0Rdi8IYSSR50zw7r6agr
+ DrT7/F3C+ySk489Z0+uYEgd4P2wAc99xPbtPHEcf8m1nhXvuXVKRKE/IcP0nis2NLrM26c5Lse5
+ rsy7zCZMt7c/e1Hr0HkuqEFAw+8axnhlAGpexmcB
+X-Received: by 2002:a05:6512:10cf:b0:5c3:9c93:6281 with SMTP id
+ 2adb3069b0e04-5c53ba65314mr83197e87.41.1797260828623; 
+ Mon, 14 Dec 2026 07:07:08 -0800 (PST)
 Received: from term011.lan (95C81074.dsl.pool.telekom.hu. [149.200.16.116])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4e64cc9ce04sm9879304f8f.40.2026.12.14.07.07.05
+ ffacd0b85a97d-4e64cc9ce04sm9879304f8f.40.2026.12.14.07.07.07
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 14 Dec 2026 07:07:06 -0800 (PST)
+ Mon, 14 Dec 2026 07:07:08 -0800 (PST)
 From: =?UTF-8?q?Zolt=C3=A1n=20B=C3=B6sz=C3=B6rm=C3=A9nyi?= <zboszor@gmail.com>
 To: amd-gfx@lists.freedesktop.org
 Cc: =?UTF-8?q?Timur=20Krist=C3=B3f?= <timur.kristof@gmail.com>,
  =?UTF-8?q?Zolt=C3=A1n=20B=C3=B6sz=C3=B6rm=C3=A9nyi?= <zboszor@gmail.com>
-Subject: [PATCH 1/3] drm/amd/display: Preserve link state across same-sink
- HDMI HPD debounce
-Date: Mon, 14 Dec 2026 16:07:01 +0100
-Message-ID: <20261214150703.1702299-1-zboszor@gmail.com>
+Subject: [PATCH 3/3] drm/amd/display: Debounce HDMI HPD disconnects for sinks
+ with the HPD pulse quirk
+Date: Mon, 14 Dec 2026 16:07:03 +0100
+Message-ID: <20261214150703.1702299-3-zboszor@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261214150703.1702299-1-zboszor@gmail.com>
+References: <20261214150703.1702299-1-zboszor@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -89,198 +93,122 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-dc_link_detect() clears link_state_valid when a sink reconnects, even if
-the same sink comes back with an identical EDID. After the HDMI HPD
-debounce worker recognised an unchanged sink it only suppressed the
-hotplug event, so the next commit still saw an invalid link and fully
-restarted the stream, interrupting TMDS on sinks that briefly pulse HPD.
+Sinks flagged with DRM_EDID_QUIRK_HDMI_HPD_PULSE pulse HPD low shortly
+after TMDS is enabled. Use a 2000 ms HDMI HPD debounce for them when
+amdgpu.hdmi_hpd_debounce_delay_ms is not set, so the pulse does not tear
+the link down; a non-zero module parameter still takes precedence.
 
-Cache link_state_valid when the disconnect is deferred and restore it
-after re-detection if the sink is unchanged.
-
-Add a KUnit case for the restore helper.
+The debounce work can now be needed even when the module parameter is
+unset, so initialise it for every connector and cancel it on destroy
+whenever it was initialised.
 
 Signed-off-by: Zoltán Böszörményi <zboszor@gmail.com>
 Link: https://gitlab.freedesktop.org/drm/amd/-/work_items/6018
 Co-authored-by: Copilot
 ---
- .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h |  1 +
- .../display/amdgpu_dm/amdgpu_dm_connector.c   |  2 +
- .../drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c | 31 +++++++++++----
- .../drm/amd/display/amdgpu_dm/amdgpu_dm_irq.h |  3 ++
- .../amdgpu_dm/tests/amdgpu_dm_irq_test.c      | 38 +++++++++++++++++++
- 5 files changed, 67 insertions(+), 8 deletions(-)
+ drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h   |  5 +++++
+ .../drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c |  9 +++++----
+ .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c   | 13 ++++++++++---
+ 3 files changed, 20 insertions(+), 7 deletions(-)
 
 diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
-index c34185641695..0b82930576e1 100644
+index 0b82930576e1..44269b47a6b5 100644
 --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
 +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
-@@ -974,6 +974,7 @@ struct amdgpu_dm_connector {
- 	unsigned int hdmi_hpd_debounce_delay_ms;
- 	struct delayed_work hdmi_hpd_debounce_work;
- 	struct dc_sink *hdmi_prev_sink;
-+	bool hdmi_prev_link_state_valid;
- 
- 	/* HDMI compliance automation */
- 	bool hdmi_comp_auto;
+@@ -64,6 +64,11 @@ enum amd_vsdb_panel_type {
+  * Maximum HDMI HPD debounce delay in milliseconds
+  */
+ #define AMDGPU_DM_MAX_HDMI_HPD_DEBOUNCE_MS 5000
++/*
++ * HPD debounce delay used for sinks with DRM_EDID_QUIRK_HDMI_HPD_PULSE when
++ * the module parameter is not set
++ */
++#define AMDGPU_DM_HDMI_HPD_QUIRK_DEBOUNCE_MS 2000
+ /*
+  * #include "include/amdgpu_dal_power_if.h"
+  * #include "amdgpu_dm_irq.h"
 diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-index 9cbc0d8ce21d..69a05dc8d935 100644
+index 69a05dc8d935..9725f942bacf 100644
 --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
 +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-@@ -2019,6 +2019,7 @@ STATIC_IFN_KUNIT void amdgpu_dm_connector_destroy(struct drm_connector *connecto
- 			dc_sink_release(aconnector->hdmi_prev_sink);
- 			aconnector->hdmi_prev_sink = NULL;
- 		}
-+		aconnector->hdmi_prev_link_state_valid = false;
- 	}
+@@ -2013,7 +2013,7 @@ STATIC_IFN_KUNIT void amdgpu_dm_connector_destroy(struct drm_connector *connecto
+ 		drm_dp_mst_topology_mgr_destroy(&aconnector->mst_mgr);
  
- 	if (aconnector->bl_idx != -1) {
-@@ -3328,6 +3329,7 @@ void amdgpu_dm_connector_init_helper(struct amdgpu_display_manager *dm,
+ 	/* Cancel and flush any pending HDMI HPD debounce work */
+-	if (aconnector->hdmi_hpd_debounce_delay_ms) {
++	if (aconnector->hdmi_hpd_debounce_work.work.func) {
+ 		cancel_delayed_work_sync(&aconnector->hdmi_hpd_debounce_work);
+ 		if (aconnector->hdmi_prev_sink) {
+ 			dc_sink_release(aconnector->hdmi_prev_sink);
+@@ -3327,12 +3327,13 @@ void amdgpu_dm_connector_init_helper(struct amdgpu_display_manager *dm,
+ 	if (amdgpu_hdmi_hpd_debounce_delay_ms) {
+ 		aconnector->hdmi_hpd_debounce_delay_ms = min(amdgpu_hdmi_hpd_debounce_delay_ms,
  							     AMDGPU_DM_MAX_HDMI_HPD_DEBOUNCE_MS);
- 		INIT_DELAYED_WORK(&aconnector->hdmi_hpd_debounce_work, amdgpu_dm_hdmi_hpd_debounce_work);
- 		aconnector->hdmi_prev_sink = NULL;
-+		aconnector->hdmi_prev_link_state_valid = false;
+-		INIT_DELAYED_WORK(&aconnector->hdmi_hpd_debounce_work, amdgpu_dm_hdmi_hpd_debounce_work);
+-		aconnector->hdmi_prev_sink = NULL;
+-		aconnector->hdmi_prev_link_state_valid = false;
  	} else {
  		aconnector->hdmi_hpd_debounce_delay_ms = 0;
  	}
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c
-index 58470dd5a074..30db276ec78b 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c
-@@ -1292,6 +1292,18 @@ STATIC_IFN_KUNIT bool are_sinks_equal(const struct dc_sink *sink1, const struct
- }
- EXPORT_IF_KUNIT(are_sinks_equal);
- 
-+STATIC_IFN_KUNIT bool amdgpu_dm_restore_link_state_if_sink_unchanged(
-+	struct dc_link *link, const struct dc_sink *prev_sink,
-+	bool prev_link_state_valid)
-+{
-+	if (!are_sinks_equal(link->local_sink, prev_sink))
-+		return false;
-+
-+	link->link_state_valid = prev_link_state_valid;
-+	return true;
-+}
-+EXPORT_IF_KUNIT(amdgpu_dm_restore_link_state_if_sink_unchanged);
-+
- 
- /**
-  * DOC: amdgpu_dm_hdmi_hpd_debounce_work
-@@ -1330,19 +1342,17 @@ void amdgpu_dm_hdmi_hpd_debounce_work(struct work_struct *work)
- 			reallow_idle = true;
- 		}
- 		ret = dc_link_detect(aconnector->dc_link, DETECT_REASON_HPD);
-+		if (ret)
-+			fake_reconnect = amdgpu_dm_restore_link_state_if_sink_unchanged(
-+				aconnector->dc_link, aconnector->hdmi_prev_sink,
-+				aconnector->hdmi_prev_link_state_valid);
- 	}
- 
- 	if (ret) {
- 		/* Apply workaround delay for certain panels */
- 		amdgpu_dm_apply_delay_after_dpcd_poweroff(adev, aconnector->dc_sink);
--		/* Compare sinks to determine if this was a spontaneous HPD toggle */
--		if (are_sinks_equal(aconnector->dc_link->local_sink, aconnector->hdmi_prev_sink)) {
--			/*
--			 * Sinks match - this was a spontaneous HDMI HPD toggle.
--			 */
--			drm_dbg_kms(dev, "HDMI HPD: Sink unchanged after debounce, internal re-enable\n");
--			fake_reconnect = true;
--		}
-+		if (fake_reconnect)
-+			drm_dbg_kms(dev, "HDMI HPD: Sink unchanged after debounce, preserving link state\n");
- 
- 		/* Update connector state */
- 		amdgpu_dm_update_connector_after_detect(aconnector);
-@@ -1361,6 +1371,7 @@ void amdgpu_dm_hdmi_hpd_debounce_work(struct work_struct *work)
- 		dc_sink_release(aconnector->hdmi_prev_sink);
- 		aconnector->hdmi_prev_sink = NULL;
- 	}
++	/* Also needed for sinks with DRM_EDID_QUIRK_HDMI_HPD_PULSE */
++	INIT_DELAYED_WORK(&aconnector->hdmi_hpd_debounce_work, amdgpu_dm_hdmi_hpd_debounce_work);
++	aconnector->hdmi_prev_sink = NULL;
 +	aconnector->hdmi_prev_link_state_valid = false;
  
- 	scoped_guard(mutex, &adev->dm.dc_lock) {
- 		if (reallow_idle && dc->caps.ips_support)
-@@ -1435,6 +1446,10 @@ STATIC_IFN_KUNIT void handle_hpd_irq_helper(struct amdgpu_dm_connector *aconnect
- 		aconnector->hdmi_prev_sink = aconnector->dc_link->local_sink;
- 		if (aconnector->hdmi_prev_sink)
- 			dc_sink_retain(aconnector->hdmi_prev_sink);
-+		scoped_guard(mutex, &adev->dm.dc_lock) {
-+			aconnector->hdmi_prev_link_state_valid =
-+				aconnector->dc_link->link_state_valid;
-+		}
- 
- 		/* Schedule delayed detection. */
- 		if (mod_delayed_work(system_percpu_wq,
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.h b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.h
-index b9d90b0c62df..91224e10fd95 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.h
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.h
-@@ -166,6 +166,9 @@ enum amdgpu_interrupt_state;
- 
- enum dc_irq_source amdgpu_dm_hpd_to_dal_irq_source(unsigned int type);
- bool are_sinks_equal(const struct dc_sink *sink1, const struct dc_sink *sink2);
-+bool amdgpu_dm_restore_link_state_if_sink_unchanged(
-+	struct dc_link *link, const struct dc_sink *prev_sink,
-+	bool prev_link_state_valid);
- const char *dmub_notification_type_str(enum dmub_notification_type e);
- int amdgpu_dm_set_hpd_irq_state(struct amdgpu_device *adev,
- 				struct amdgpu_irq_src *source,
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_irq_test.c b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_irq_test.c
-index 3123c6d7b392..f9d91bda72cd 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_irq_test.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_irq_test.c
-@@ -828,6 +828,43 @@ static void dm_test_are_sinks_equal_full_edid_last_byte_differs(struct kunit *te
- 	KUNIT_EXPECT_FALSE(test, are_sinks_equal(sink1, sink2));
- }
- 
-+static void dm_test_restore_link_state_if_sink_unchanged(struct kunit *test)
-+{
-+	struct dc_sink *sink, *prev_sink;
-+	struct dc_link *link;
-+
-+	link = kunit_kzalloc(test, sizeof(*link), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, link);
-+	sink = kunit_kzalloc(test, sizeof(*sink), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, sink);
-+	prev_sink = kunit_kzalloc(test, sizeof(*prev_sink), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, prev_sink);
-+
-+	link->local_sink = sink;
-+	sink->sink_signal = SIGNAL_TYPE_HDMI_TYPE_A;
-+	prev_sink->sink_signal = SIGNAL_TYPE_HDMI_TYPE_A;
-+	sink->dc_edid.length = 1;
-+	prev_sink->dc_edid.length = 1;
-+	sink->dc_edid.raw_edid[0] = 0x5a;
-+	prev_sink->dc_edid.raw_edid[0] = 0x5a;
-+
-+	link->link_state_valid = false;
-+	KUNIT_EXPECT_TRUE(test, amdgpu_dm_restore_link_state_if_sink_unchanged(
-+				link, prev_sink, true));
-+	KUNIT_EXPECT_TRUE(test, link->link_state_valid);
-+
-+	link->link_state_valid = true;
-+	KUNIT_EXPECT_TRUE(test, amdgpu_dm_restore_link_state_if_sink_unchanged(
-+				link, prev_sink, false));
-+	KUNIT_EXPECT_FALSE(test, link->link_state_valid);
-+
-+	prev_sink->dc_edid.raw_edid[0] ^= 0xff;
-+	link->link_state_valid = false;
-+	KUNIT_EXPECT_FALSE(test, amdgpu_dm_restore_link_state_if_sink_unchanged(
-+				 link, prev_sink, true));
-+	KUNIT_EXPECT_FALSE(test, link->link_state_valid);
-+}
-+
- /* Tests for dmub_notification_type_str() */
+ 	dm->hdmi_frl_status_polling_delay_ms = 200;
+ 	INIT_DELAYED_WORK(&dm->hdmi_frl_status_polling_work, hdmi_frl_status_polling_work);
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c
+index 30db276ec78b..ed0ce5483fb5 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c
+@@ -45,6 +45,7 @@
+ #include "ivsrcid/dcn/irqsrcs_dcn_1_0.h"
+ #include "modules/inc/mod_freesync.h"
+ #include <drm/drm_vblank.h>
++#include <drm/drm_edid.h>
  
  /**
-@@ -5144,6 +5181,7 @@ static struct kunit_case amdgpu_dm_irq_tests[] = {
- 	KUNIT_CASE(dm_test_are_sinks_equal_zero_length),
- 	KUNIT_CASE(dm_test_are_sinks_equal_full_edid_identical),
- 	KUNIT_CASE(dm_test_are_sinks_equal_full_edid_last_byte_differs),
-+	KUNIT_CASE(dm_test_restore_link_state_if_sink_unchanged),
- 	/* dmub_notification_type_str */
- 	KUNIT_CASE(dm_test_notification_str_no_data),
- 	KUNIT_CASE(dm_test_notification_str_aux_reply),
+  * DOC: overview
+@@ -1391,6 +1392,7 @@ STATIC_IFN_KUNIT void handle_hpd_irq_helper(struct amdgpu_dm_connector *aconnect
+ 	struct dc *dc = aconnector->dc_link->ctx->dc;
+ 	bool ret = false;
+ 	bool debounce_required = false;
++	unsigned int debounce_delay_ms;
+ 
+ 	if (adev->dm.disable_hpd_irq)
+ 		return;
+@@ -1416,7 +1418,12 @@ STATIC_IFN_KUNIT void handle_hpd_irq_helper(struct amdgpu_dm_connector *aconnect
+ 	/*
+ 	 * Check for HDMI disconnect with debounce enabled.
+ 	 */
+-	debounce_required = (aconnector->hdmi_hpd_debounce_delay_ms > 0 &&
++	debounce_delay_ms = aconnector->hdmi_hpd_debounce_delay_ms;
++	if (!debounce_delay_ms &&
++	    drm_edid_has_quirk(connector, DRM_EDID_QUIRK_HDMI_HPD_PULSE))
++		debounce_delay_ms = AMDGPU_DM_HDMI_HPD_QUIRK_DEBOUNCE_MS;
++
++	debounce_required = (debounce_delay_ms > 0 &&
+ 			      dc_is_hdmi_signal(aconnector->dc_link->connector_signal) &&
+ 			      new_connection_type == dc_connection_none &&
+ 			      aconnector->dc_link->local_sink != NULL);
+@@ -1438,7 +1445,7 @@ STATIC_IFN_KUNIT void handle_hpd_irq_helper(struct amdgpu_dm_connector *aconnect
+ 		 * HDMI signals from physical unplugs.
+ 		 */
+ 		drm_dbg_kms(dev, "HDMI HPD: Disconnect detected, scheduling debounce work (%u ms)\n",
+-			    aconnector->hdmi_hpd_debounce_delay_ms);
++			    debounce_delay_ms);
+ 
+ 		/* Cache the current sink for later comparison */
+ 		if (aconnector->hdmi_prev_sink)
+@@ -1454,7 +1461,7 @@ STATIC_IFN_KUNIT void handle_hpd_irq_helper(struct amdgpu_dm_connector *aconnect
+ 		/* Schedule delayed detection. */
+ 		if (mod_delayed_work(system_percpu_wq,
+ 				 &aconnector->hdmi_hpd_debounce_work,
+-				 msecs_to_jiffies(aconnector->hdmi_hpd_debounce_delay_ms)))
++				 msecs_to_jiffies(debounce_delay_ms)))
+ 			drm_dbg_kms(dev, "HDMI HPD: Re-scheduled debounce work\n");
+ 
+ 	} else {
 -- 
 2.56.1
 
