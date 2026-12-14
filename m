@@ -2,97 +2,97 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AD15606A31D
-	for <amd-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 14:14:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8009E606A327
+	for <amd-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 14:24:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=zaNnZbd8
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Dm+FqhLT
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 103F810F624;
-	Mon, 14 Dec 2026 14:14:36 +0000 (UTC)
-Received: from CY7PR03CU001.outbound.protection.outlook.com
- (mail-westcentralusazon11010006.outbound.protection.outlook.com
- [40.93.198.6])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8AC7310F624
- for <amd-gfx@lists.freedesktop.org>; Mon, 14 Dec 2026 14:14:29 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=oaNMNlP4Qw7yo2lMBhXQ/2YnIa6S4jKjJb0+qLIj9H2hfG7NJTmi5qTJbfWZIBoZvuFK/raBAAHCBsqGiQtgXZqasyy/G/nH9H/wOh5Q9RUKoY7lInvLXlvdMswBIrXFzMVOi2p5/wMG9gtZZBDhGSokymAHIJ8nABWhihjM4w6Yf2zR/TZi60r30gLvsTY8U+B9PIYgtwaziCzZk02VrasgXo1P/yQHrv7JSpfQ8bfh4t5goUnoqk+Bxc5Uvfm+GzYHI7JeeGs/CogfyaT9lm4Dvbsrk/+RTsdMVg7VFbMnx9Hwor8oV7xrh+/0inRxCPvKsAf5wgQ0ARuQ7jvufw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=RBXHGT25I4/b2wCZGfRNJ+yfJMpaKStPX16ejcGyJF8=;
- b=wo4KGHVaG4o0In+4P1q/nlwTpxPvIjHS0ToTD+nEB3eZGF4sBHp/4ep6EbQYvnaUwrmeqcWy1ITONnJoWuFZAL64HpaYUGicifePbwnSkhC6WNx6xRvaUvMmpmcoNhr73wQnA2+0ea1NiTePgV4eET9ETEKC+dCxwLuHdXMQFe5eVDsXVyVvSJ/l1MmvdVmKnQF0Mvd9mi1sHEHl/WN9oSxsZVvDhedxdHzrhexe7rbecXeWe/gyRUn2jt95vuRkwZGxX9lO6EJz83ruMw3HOU3EDXaYZkVtP5rmYRWvJyvZJmAkt3esA7JPTLvIle10JlxQXV/pi4ZxsbMMQEVQYA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
- dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
- header.from=amd.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=RBXHGT25I4/b2wCZGfRNJ+yfJMpaKStPX16ejcGyJF8=;
- b=zaNnZbd8+43gC+UNCrdUTxun2cP72PkUrPKfylGEZP1KYU3bfKKnYaHdqgX5F0YZJU0PKM3XGuKJqqW0HK+tyClU/Zk0TQ0gVM3Nbd2vP365Qm4LCYMhbJmnhueGRFwfe9cEj1FKyuqSe10eS2CCP6tT/1e/Epv1vHanOXD9Tf0=
-Received: from DM6PR02CA0145.namprd02.prod.outlook.com (2603:10b6:5:332::12)
- by IA1PR12MB7640.namprd12.prod.outlook.com (2603:10b6:208:424::17) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 14 Dec
- 2026 14:14:13 +0000
-Received: from CY8PEPF0000005B.namprd21.prod.outlook.com
- (2603:10b6:5:332:cafe::68) by DM6PR02CA0145.outlook.office365.com
- (2603:10b6:5:332::12) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Mon,
- 14 Dec 2026 14:14:12 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com;
- dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
-Received: from satlexmb09.amd.com (165.204.84.17) by
- CY8PEPF0000005B.mail.protection.outlook.com (10.167.247.25) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.2 via Frontend Transport; Mon, 14 Dec 2026 14:14:11 +0000
-Received: from devkfd.amd.com (10.180.168.240) by satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 14 Dec
- 2026 08:14:09 -0600
-From: Gang Ba <gang.ba@amd.com>
-To: <amd-gfx@lists.freedesktop.org>
-CC: <Alexander.Deucher@amd.com>, <Kent.Russell@amd.com>, <acitewhite@gmail.com>
-Subject: [PATCH v2] drm/amdkfd: Add eviction fence on TTM move to prevent
- cross-process VRAM aliasing
-Date: Mon, 14 Dec 2026 09:13:39 -0500
-Message-ID: <20261214141339.43426-1-gang.ba@amd.com>
-X-Mailer: git-send-email 2.56.1
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1970A10E82D;
+	Mon, 14 Dec 2026 14:24:06 +0000 (UTC)
+Received: from mail-yw1-f180.google.com (mail-yw1-f180.google.com
+ [209.85.128.180])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E558E10E82D
+ for <amd-gfx@lists.freedesktop.org>; Mon, 14 Dec 2026 14:23:59 +0000 (UTC)
+Received: by mail-yw1-f180.google.com with SMTP id
+ 00721157ae682-8b4d5e645d1so20488127b3.1
+ for <amd-gfx@lists.freedesktop.org>; Mon, 14 Dec 2026 06:23:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797258239; x=1797863039; darn=lists.freedesktop.org;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=Oyk6XDoBzQ826x9phxDtEb+/tlT2UOzHtOvi9K6P1Po=;
+ b=Dm+FqhLTLT+pIMfwpsRWK/tQ7i9npmE7uhNz1E3rIppQ6DZO/VHjV4nbYWvOBoNH7Z
+ r5DlPzJQ5mWLuPm+15H/fPPq0RLoXAMQq6EDmBmn2YFVMZeb7ug9CJ0OUxgjSn1PrzqB
+ nKyvSXyAzo3pEtlMxcyxNoj8hpHokdHpFHoFq3TAP1jU6JV4ZxGw0z1VN+3zL83fCmwA
+ MGC1WHcrGWJVT6J/9B406S7js7XLyOI/+t7QkIf7BhiVt3iyHVrTHizqfIMv7d8/vn2V
+ rvxDzsIOq0Q95Z8VJz2YgmZ41/NTEXPutRQhsl7OwmiEx9H5gYYvQw3KIyMXqEW5IUCk
+ Hg7g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797258239; x=1797863039;
+ h=cc:to:content-transfer-encoding:content-type:mime-version
+ :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=Oyk6XDoBzQ826x9phxDtEb+/tlT2UOzHtOvi9K6P1Po=;
+ b=kSqf4wxqRn8m6tWiawkeYmQfJW4HdWp6wKb5quDYRK+9aXeeiUgd7lB6tfLom3DuW0
+ qRlnN6Fd+9AOxhwnPwvd108afNFLWm+WrUj0u+0aXis+Cm2nWw8HdJeJXSG/Q94fRhFV
+ QVqKBj3PVROfw7Dv4pjptFAOtUfNmsYWCUX8RGO9l/F6z2695ZodX2a6h9ov0XXvasDL
+ O3eAcWeUdYCjR1uSell8MM/tsxDrlvJylhlh7KU/2KEkL0xGlJ0PB/C0qw1fw4qKKV1o
+ 2WJyltsvwftJf/nLj/q5WQmwWaWwzu3sdsRb6kEQmpAmCbdNulzIuVC2JpSKaPOpK/R4
+ zrxQ==
+X-Gm-Message-State: AB4q+uFz7GIyHs5OPPtnpW4TOhwanUw4h6umiwvMWzQHgANNtZ7b/M7m
+ 3Kv3qZc2G5JS2nFoWD2WTGf/eMLOA4ffEfIE7V0kAB8hzJro5v8s7NHn
+X-Gm-Gg: AZFdTZfE2yVR4NAvGxqqPz2tK93zYJCN2MkwCEqE6Y5yHgCKJQN55gL2/XhMLQ8Zb/c
+ 5pYtAAWvv1/G+oKTH7F0oAyOhq6Eq5RjHWMn96rUu6ATE2gZWE0h/VZrk2Pzl0CNEzCo1/Q5juU
+ r2i+e4uorpbH+Tj3Q5iOD4ZusmngCD7w3h1fxdzdoCOILU32cvV+PBBe7lrhjTZfF543x95gplU
+ tVZKiQBf9am6RROGzspw2DovW0OAyM1o8rHCV2uVW57VU6kk5Mv1oFuRkVhc3M5wRCh9CPqQyWM
+ YKUtJqj6wy7i5jE1Ldkx9p1G/OZ+DhaBq3aYNBsWiRec8aniE+jCe/ciizFOEXFsoJItynXSafp
+ Z3GVhlvMk8FGQDPgJ55Bchcus6F52jO9ZbwCGE6N7bYSOaasGGWuV0A52EMgx39Go0tgm9VyyXy
+ F0s6f8qY9H/grGK0GVAX9h2qzqscsVBVWupZyaCvS1DLQ9P1dMy1EqMbd7jBDKUzxQhJ2Rje57c
+ QaYk+dHhZzcyRwzPqY8XjsCq1VrjVVORGBYliwyH1Dd6Mhx1LtfR6beHA5H0f8+2JYm7a1X+E1o
+ Bj58I+4f3SLSTl/ZJ7yozV93MKY9+mJ+JF772HpQ5Qt7DDCwC83ZYlckjtV6g+pFiNnDLhwXcrz
+ PhEfwGIVsYhCqeW5Z+4vgm7NkwPMFgO1W7RZYJ8/tvw==
+X-Received: by 2002:a05:690c:389:b0:8b4:c71b:e4fe with SMTP id
+ 00721157ae682-8b7726fa6c2mr26494447b3.29.1797258238527; 
+ Mon, 14 Dec 2026 06:23:58 -0800 (PST)
+Received: from localhost ([2600:1702:7a90:6f9f:8bc4:8aec:108d:7a04])
+ by smtp.gmail.com with ESMTPSA id
+ 00721157ae682-8b77b83c4d3sm25457207b3.28.2026.12.14.06.23.57
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 14 Dec 2026 06:23:57 -0800 (PST)
+From: Matt Turner <mattst88@gmail.com>
+Subject: [PATCH v3 0/2] drm/amdgpu: devcoredump and reset fixes
+Date: Mon, 14 Dec 2026 09:23:56 -0500
+Message-Id: <20261214-amdgpu-devcoredump-fixes-v3-0-27bdb51dc5af@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb09.amd.com
- (10.181.42.218)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY8PEPF0000005B:EE_|IA1PR12MB7640:EE_
-X-MS-Office365-Filtering-Correlation-Id: acecb907-7737-4820-82ed-08df59ec86e9
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|82310400026|23010399003|36860700016|1800799024|13003099007|11063799006|261021121427099003|261021123027099003|261026140227099003|261022105027099003|261026121527099003|261009223027099003|18002099003|56012099006|261028144727099003|261102123227099003|10067099003;
-X-Microsoft-Antispam-Message-Info: ss+Gt5Zu47kyEn7fSZz2WyfJj4STolDOQ9n6xbRpwnv9zoIGhcHAPONOk2lMkDcwaHt3gWqJ9tqesdP/aXf1in2ceWIwBpowLYxTxWe0RKiUzBia4qaQONsTcX/NErCKfujTz8A7qiBqTf+Wu2dY1eEYmCIXIUrUG+BOuVJt1EhXrfGW+YF6ejXEKGEmMA06yCJ/I42Lz8+MyCzdl59JavYYjPE0s9Q9vn2sUqbFmcMBPUhJeTB0rJJIdq932VG6AIzpbx5w8UJ9aNMrzCj6xwsGg9UCOQUjEqYubOFcxjFGPMtT+L3NvN3vjhNlG3ItJlCDJMN1WdSJgik6kF5FsT7rTCDVlF0PfUNPSa+sp/GTd+u4BHUnjSVrfuPUiG9i49VPeTFhjx7zc2D022hygOWxBv6c2R+dnhA4KsLQE967il7elDV2Bc3D1dMwxIN3mZGqNcN/8hj94xsONkmMfd06wQ7XABwwvf3hZtavzw3sB9d0ImFmbeOSEWLIH/1hyAEcOcqau9LaAEwJEP6/sXZ7RESXGZiH3fK+Z9gQ40+tZsIenRASPnAKGBjlwJrHnhjk18tOWI3xz1KFVFqC9F4m+N4uAENlPGH1Y+uyddIYYuLRn8o34t030g2JbhoLi1aKCt4U+eZq4EeDy5aNCeXEpau0KvBKfbzB2+3/7SU=
-X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:satlexmb09.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(376014)(82310400026)(23010399003)(36860700016)(1800799024)(13003099007)(11063799006)(261021121427099003)(261021123027099003)(261026140227099003)(261022105027099003)(261026121527099003)(261009223027099003)(18002099003)(56012099006)(261028144727099003)(261102123227099003)(10067099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: ABr0rQhxoOytXprW9QGxeZ3XTr2jmt22NqLZfu8R8Ig38MVC1dJw+uQ2/24ESjDYgtmmNE+vhX+rqYkq1O8mzI1pxqjbO5dtQ61U+0IHXKYqZtlU9sk8uoEUWPKDra2w0lgU6SdqXiUhOFO6g0+ABeNqHIMfr14YDAHRoydaXAt/suUlJZ8pW6H+0QdnGubaNlFBlf5A4W+YoXy+Zcd/mN0z/2tUsLU1uADyX/3y68KjTPbat+xER5CDqh7nGuwFffrb/S1fTWFlmvGWJcvMx/lwdkk7kGBEf1srgsxuXvdYVS8acUduui8UTKt/Ngy759UPnW9ylcHQ0pJVDxwYJC8in4qWvWB8xfWfNDtdYGlGwtmK0L799ZcCtYfImI9jh4PiTE8IwFCadIIt4Y35R4mozBQMwMDKufyBV+P59wibuDlCbCHZd/G01Hn7I+27
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 14:14:11.9610 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: acecb907-7737-4820-82ed-08df59ec86e9
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
- Helo=[satlexmb09.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: CY8PEPF0000005B.namprd21.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB7640
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32OQQ6CMBBFr0K6ttoOAuLKexgXpR2giS2khQZDu
+ LsFY8JGN5P8/Lz3ZyYenUZPrslMHAbtdWdjSA8Jka2wDVKtYibAIOecX6gwqulHqjDIzqEaTU9
+ rPaGnLK1ZegYlmQAS8d7hVkT6/oi5Eh5p5YSV7SqMnpNy5uuzOA0r1Wo/dO61/RP4yn6m4/k9H
+ ThlNCvrHEBAWeTlrTFCP4+yM2SdDrATcfZHBFHEUWUyRVRFXu1Fy7K8AdQdJ/4vAQAA
+X-Change-ID: 20261118-amdgpu-devcoredump-fixes-03f0342dc0a2
+To: Alex Deucher <alexander.deucher@amd.com>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Pierre-Eric Pelloux-Prayer <pierre-eric.pelloux-prayer@amd.com>, 
+ Le Ma <le.ma@amd.com>, Lijo Lazar <lijo.lazar@amd.com>, 
+ Jack Xiao <Jack.Xiao@amd.com>, Hawking Zhang <Hawking.Zhang@amd.com>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, Matt Turner <mattst88@gmail.com>, 
+ Gregoire Pean <gpean@netflix.com>, Jatin Kataria <jkataria@netflix.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3264; i=mattst88@gmail.com;
+ h=from:subject:message-id; bh=YmQo8E30hFwktFBj2Jj/jeo68r/WKBr7wnaMc8nwjnY=;
+ b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLLlf/95w1zcU77pwGwZi6MhpxYfXOvTsDVw+Z/5LHtuX
+ +i9cWtZcsdHFgYxLoaZYooscesVWWa17Vjqc1r6F8wcViaQIdIiDQxAwMLAl5uYV2qkY6Rnqm2o
+ Zwhk6BjFQ+T0GDQyi4tLU4t00wqKHPLySxJLMvPzivXyC1LzCtIL9NIy00oyMvKLilOBRujlpZa
+ Yujq6GRkamFg6Wpg5WTiamjg7Oxk6uTk6Ors6GVmamxg4WzqauFqaM3BxCsBcUxfIyDDn8ZHHXx
+ nYPjhdOacoc87ARLVHzeJTkNlxI31zTt05+qIM/3O3LJh578E/A96On1PcdeZUv//L9Vi88/GdC
+ UEzIp7MX84IAA==
+X-Developer-Key: i=mattst88@gmail.com; a=openpgp;
+ fpr=3BB639E56F861FA2E86505690FDD682D974CA72A
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -103,134 +103,83 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Shiyuan Li <acitewhite@gmail.com>
+Two small fixes found while working on the amdgpu devcoredump.
 
-When a buffer allocated via VMM API (hipMemCreate) is evicted by TTM,
-the KFD process's eviction fence is not in the buffer's reservation
-object. This allows TTM to hand the physical frames to another process
-before the original process's page tables are updated, causing two
-processes to access the same physical memory.
+Patch 1 fixes reading the IB contents into the devcoredump: a NULL
+dereference for PRT mappings and purged BOs, a wrong offset for
+mappings that don't start at the beginning of their BO, no bounds
+check of the IB against its mapping, clobbering abo->kmap, dumping
+uninitialized memory for an IB address that isn't dword aligned,
+reading VRAM of another device in an XGMI hive through the wrong
+device, and mapping placements with no CPU view or that are registers.
 
-Add amdgpu_amdkfd_bo_fence_on_evict() which attaches the KFD process's
-eviction fence to the buffer's reservation object at eviction time.
-This ensures TTM waits for the process's queues to be evicted and page
-tables repainted before reusing the frames.
+Patch 2 skips the MES legacy queue unmap during a GPU reset, as the
+KIQ path already does, so a hung MES doesn't add about 2.1 seconds per
+queue to recovery.
 
-The fix uses the same fence mechanism as the existing KFD allocation
-path (amdgpu_amdkfd_bo_validate_and_fence), with mutex_trylock to avoid
-ABBA deadlock with the restore path.
-
-Reported-by: Shiyuan Li <acitewhite@gmail.com>
-Closes: https://amd.atlassian.net/browse/AILIKFD-906
-Signed-off-by: Shiyuan Li <acitewhite@gmail.com>
-Co-developed-by: Gang Ba <gang.ba@amd.com>
-Signed-off-by: Gang Ba <gang.ba@amd.com>
+Signed-off-by: Matt Turner <mattst88@gmail.com>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.h    |  5 +++
- .../gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c  | 40 +++++++++++++++++++
- drivers/gpu/drm/amd/amdgpu/amdgpu_object.c    |  8 ++++
- 3 files changed, 53 insertions(+)
+Changes in v3:
+- Patch 1: read VRAM through the device the BO belongs to, which can be
+  another device in the XGMI hive (Sashiko).
+- Patch 1: only kmap GTT and preemptible BOs, and system memory BOs
+  whose pages are already allocated. Skip GDS, GWS, OA, doorbell and
+  MMIO remap BOs, which v2 kmapped once the NO_CPU_ACCESS check was gone
+  (Sashiko).
+- Patch 1: drop the memcpy_fromio() path, which none of the remaining
+  placements needs, and with it the __iomem cast without __force
+  (Sashiko).
+- Patch 2: point Fixes at f7fb9d677faf, which added the MES branch, and
+  credit 11815bb0e309 for the amdgpu_gfx_disable_kgq() reset check
+  (Sashiko).
+- Link to v2: https://lore.kernel.org/r/20261210-amdgpu-devcoredump-fixes-v2-0-1ed5c3eed76b@gmail.com
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.h
-index 74dc307e5140..166009c0c255 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.h
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.h
-@@ -215,6 +215,7 @@ int amdgpu_amdkfd_bo_validate_and_fence(struct amdgpu_bo *bo,
- 					uint32_t domain,
- 					struct dma_fence *fence);
- int amdgpu_amdkfd_set_sigbus_delay(struct task_struct *task, u32 ms);
-+void amdgpu_amdkfd_bo_fence_on_evict(struct amdgpu_bo *bo);
- #else
- static inline
- bool amdkfd_fence_check_mm(struct dma_fence *f, struct mm_struct *mm)
-@@ -251,6 +252,10 @@ int amdgpu_amdkfd_set_sigbus_delay(struct task_struct *task, u32 ms)
- {
- 	return -EOPNOTSUPP;
- }
-+static inline
-+void amdgpu_amdkfd_bo_fence_on_evict(struct amdgpu_bo *bo)
-+{
-+}
- #endif
- /* Shared API */
- int amdgpu_amdkfd_alloc_kernel_mem(struct amdgpu_device *adev, size_t size,
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c
-index b39e7fd7bc32..72bc6cea0725 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c
-@@ -477,6 +477,46 @@ int amdgpu_amdkfd_bo_validate_and_fence(struct amdgpu_bo *bo,
- 	return ret;
- }
- 
-+/**
-+ * amdgpu_amdkfd_bo_fence_on_evict - Add eviction fence when buffer is evicted
-+ *
-+ * @bo: The buffer object being evicted
-+ *
-+ * When TTM evicts a buffer that is mapped by a KFD process, add the process's
-+ * eviction fence to the buffer's reservation object. This ensures TTM waits
-+ * for the KFD process's queues to be evicted before handing the physical
-+ * frames to another process, preventing cross-process VRAM aliasing.
-+ */
-+void amdgpu_amdkfd_bo_fence_on_evict(struct amdgpu_bo *bo)
-+{
-+	struct amdkfd_process_info *process_info = NULL;
-+	struct amdgpu_vm_bo_base *base;
-+	struct amdgpu_amdkfd_fence *ef;
-+
-+	for (base = bo->vm_bo; base; base = base->next) {
-+		if (base->vm && base->vm->process_info) {
-+			process_info = base->vm->process_info;
-+			break;
-+		}
-+	}
-+	if (!process_info)
-+		return;
-+
-+	if (amdgpu_vm_is_bo_always_valid(bo->vm_bo->vm, bo))
-+		return;
-+
-+	if (!mutex_trylock(&process_info->lock))
-+		return;
-+
-+	ef = process_info->eviction_fence;
-+	if (ef && !dma_fence_is_signaled(&ef->base) &&
-+	    !dma_resv_reserve_fences(bo->tbo.base.resv, 1))
-+		dma_resv_add_fence(bo->tbo.base.resv, &ef->base,
-+				   DMA_RESV_USAGE_BOOKKEEP);
-+
-+	mutex_unlock(&process_info->lock);
-+}
-+
- static int amdgpu_amdkfd_validate_vm_bo(void *_unused, struct amdgpu_bo *bo)
- {
- 	return amdgpu_amdkfd_bo_validate(bo, bo->allowed_domains, false);
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_object.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_object.c
-index c1b5a4019077..e777ecaef84f 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_object.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_object.c
-@@ -1357,6 +1357,14 @@ void amdgpu_bo_move_notify(struct ttm_buffer_object *bo,
- 	abo = ttm_to_amdgpu_bo(bo);
- 	amdgpu_vm_bo_move(abo, new_mem, evict);
- 
-+	/*
-+	 * An eviction hands this buffer's frames to whoever comes next; a KFD
-+	 * process's queues read and write it through its own page tables, so
-+	 * make TTM wait for them.
-+	 */
-+	if (evict)
-+		amdgpu_amdkfd_bo_fence_on_evict(abo);
-+
- 	amdgpu_bo_kunmap(abo);
- 
- 	if (abo->tbo.base.dma_buf && !drm_gem_is_imported(&abo->tbo.base) &&
--- 
-2.56.1
+Changes in v2:
+- Drop "drm/amdgpu: clear stale JPEG and VCN1 IP dump pointers", which
+  Alex applied.
+- Patch 1: skip IBs that aren't dword aligned and zero the IB buffer,
+  since amdgpu_device_vram_access() can fail without reporting it and
+  the uninitialized buffer was dumped (Sashiko).
+- Patch 2: gfx_v11_0_cp_resume() also runs after a reset, so unmap its
+  temporary gfx ring through MES directly instead of through
+  amdgpu_gfx_disable_kgq(), which now skips the unmap during a reset
+  and left the ring on an HQD meant for user queues (Sashiko).
+- Add Pierre-Eric's Acked-by, which was given for v1.
+- Link to v1: https://lore.kernel.org/r/20261202-amdgpu-devcoredump-fixes-v1-0-59f622a29769@gmail.com
+
+To: Alex Deucher <alexander.deucher@amd.com>
+To: Christian König <christian.koenig@amd.com>
+To: David Airlie <airlied@gmail.com>
+To: Simona Vetter <simona@ffwll.ch>
+To: Pierre-Eric Pelloux-Prayer <pierre-eric.pelloux-prayer@amd.com>
+To: Jack Xiao <Jack.Xiao@amd.com>
+To: Hawking Zhang <Hawking.Zhang@amd.com>
+Cc: amd-gfx@lists.freedesktop.org
+Cc: dri-devel@lists.freedesktop.org
+Cc: linux-kernel@vger.kernel.org
+
+---
+Matt Turner (2):
+      drm/amdgpu: fix IB content read in the devcoredump
+      drm/amdgpu: don't unmap legacy queues through MES during reset
+
+ drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c | 102 +++++++++++++++++------
+ drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c          |   8 ++
+ drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c           |  12 ++-
+ 3 files changed, 96 insertions(+), 26 deletions(-)
+---
+base-commit: a69db917063c539fa09325ea22f3ff7b0626b478
+change-id: 20261118-amdgpu-devcoredump-fixes-03f0342dc0a2
+
+Best regards,
+--  
+Matt Turner <mattst88@gmail.com>
 
