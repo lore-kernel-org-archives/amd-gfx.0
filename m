@@ -2,42 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB409606A682
-	for <amd-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 16:29:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ECCB606A69A
+	for <amd-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 16:29:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=PbTL+OsF
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=aNa+YBze
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6D3B510F7E6;
-	Mon, 14 Dec 2026 16:29:24 +0000 (UTC)
-Received: from PH7PR06CU001.outbound.protection.outlook.com
- (mail-westus3azon11010032.outbound.protection.outlook.com [52.101.201.32])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B066210F7DF
- for <amd-gfx@lists.freedesktop.org>; Mon, 14 Dec 2026 16:29:11 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8EFF010F7E8;
+	Mon, 14 Dec 2026 16:29:26 +0000 (UTC)
+Received: from BL0PR03CU003.outbound.protection.outlook.com
+ (mail-eastusazon11012029.outbound.protection.outlook.com [52.101.53.29])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5FA8910EC13
+ for <amd-gfx@lists.freedesktop.org>; Mon, 14 Dec 2026 16:29:16 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=mHJ+FDFwQma/m77t2S9d8PT57g+BAuL60BCMX1DsGGlCprh60CcrDBQqcb0HCxHapSIa+WAnfvLIHyeFjtE9e9nZYFoZKCchBNuQdLvra5okcIp8sPQ//p2vniZq1/qPSq56LaCp4/UnHFmuoPuPysN6jqQA5x07AH0qWCo1lJwOuoUcqX+RqE/HEIyeHvMoAS+4EmbGMEC7YVP2cd3yVcPOllznqc9YM/Aap1II0ZWC8Nr9sLTjjOixxNtwh/SBiy3sKoU7DSBZysPFMXWKfP6tGklTWpnUCOwlggfc3vr57UZfSeOaECYeORWbY5OsfMAsXEBOP5sc6MpQYhEk0A==
+ b=R5CwW8mIjC6hxKyfz+MrxmAa0o3tw+0LGw+ES2AVIxPb1aOOAHZN7tg4LBUlhaAapxzXdZkLEodhpTHESXF4usDXchD7N+7ItvQAe1pKjx2AhPKpsGD+mMNYDDE+IVp0C7oH2fW8p0zD/8kuWKiq48225we8b4PqVf25CD4QN66sy8hJnqKvrpej60nKc0kd8rQG+UbTfHtgtV1A8AeJGSp4+h6CdvY+qBQMKqr6bd9aY3qbE2oPKvCfcIJojh3k3TdSYq4CD6QmAKy7FsWNbEoXhfqK1NZNN0PR4r98eDVP/pXBaOqX6MqENuc0IRs18kNb6R2ktBYbliKis5ynvQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=SNARTQHuRWvSbl/WpxSbF3870iWnDqfcoJ0MyZRV5WQ=;
- b=a4DfT78oBjB7YjZxPdSFG/NXK2TZ03w6mzPoTKme//Ja6bVrkLZlwDcD7qfWJXLAFhoNWiz6s840sSzw+CL43T51iPppSgRzWQ85ir9B3JHyef4V6+TRwgu92ne4iycMaeObCrT+xMX9ZcTtBPJereGPqdGMuMNua/drmlQ+T9koRUIPolFxD1oM6JesVhqngaLHs8jCc1Bpqcnvu2CA/rZVPG3uklSc0Qdr3/zLFg0Qwy173yWvinkOVkPGuW716u9k5olB60o9muicIc2QqCyHS8mUxbuwSZuCfa5nOySXM51au0lTSlB+7+zF49zb2wBstqHiNLwMA5vq+0zXfg==
+ bh=JuCQFBClDvZKAcD+y1yIyB9xji8N//AcXeENgG2YLV8=;
+ b=pKUcR7whTHEhQStvdUSfWu/u/jT1JYOglg30sRKHXq3l3FLzyo/v1s+rx3jh5k5oGg19h0yHbHdtjCxcsf0U3/Te/C9HQ5U0QW3uaUMjyIKvCQwCOlKBnLCbBle4Ij+JIJNM50ya9O4zlZGtqMa8pbsy8RcGGdYBKxWiTTil482wF1MHtPf5GL23GSLhe3YPFVAwFFEgcwTvZmHdK70h5b932xz3rQgTWXY1WkK7xGcboV/TvfpfEUGgexpfzJUVMQ0LEcbM5RzvY1B+9D8IhZsyJGLqjrrtfj95LVQr11H2JUA1N9yySm9e1kiwHUAi2kagzvz6njOfvwnM6Indsw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=SNARTQHuRWvSbl/WpxSbF3870iWnDqfcoJ0MyZRV5WQ=;
- b=PbTL+OsFs31WnVIUyMsGxLKjtd9wKolrAn2cQHOlGVKgWb66eK1Op189uhYfv2vswKkNoyJ4aHq1VEg0XUWQWEd5wXRNelIUEepu0EXoJYYkr9EB034MC1t5jjYtvi9kjY4n2rJ0Oefze5faavH56Pdx/MsSm81FFn7KdbknKjI=
-Received: from DM6P244CA0015.NAMP244.PROD.OUTLOOK.COM (2603:10b6:5:174::24) by
- DM4PR12MB8452.namprd12.prod.outlook.com (2603:10b6:8:184::18) with
- Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.15; Mon, 14 Dec 2026 16:29:07 +0000
-Received: from CH1PEPF0005BD62.namprd02.prod.outlook.com
- (2603:10b6:5:174:cafe::1a) by DM6P244CA0015.outlook.office365.com
- (2603:10b6:5:174::24) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.755.4 via Frontend Transport; Mon, 14
- Dec 2026 16:29:07 +0000
+ bh=JuCQFBClDvZKAcD+y1yIyB9xji8N//AcXeENgG2YLV8=;
+ b=aNa+YBze8detAezZaJ+yaTHfZ29/RHSzOXBg76jspzezhv7TwQP4Mg60qRutaeOzVz4hRFX3BbiFnayGSHdOlt/hqJ9bS9O7a7dxgoHmjAodnwTZye6sZLCsfvqW3ql9OUfwC05DKr2Y54MtupoFbf0UZWObnSGhmQGQlhapw/U=
+Received: from DS7PR03CA0175.namprd03.prod.outlook.com (2603:10b6:5:3b2::30)
+ by PH7PR12MB6882.namprd12.prod.outlook.com (2603:10b6:510:1b8::12) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Mon, 14 Dec
+ 2026 16:29:07 +0000
+Received: from CH1PEPF0005BD60.namprd02.prod.outlook.com
+ (2603:10b6:5:3b2:cafe::9b) by DS7PR03CA0175.outlook.office365.com
+ (2603:10b6:5:3b2::30) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Mon,
+ 14 Dec 2026 16:29:07 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com;
  dkim=none (message not signed)
@@ -46,55 +46,56 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
  client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
 Received: from satlexmb09.amd.com (165.204.84.17) by
- CH1PEPF0005BD62.mail.protection.outlook.com (10.167.244.251) with Microsoft
+ CH1PEPF0005BD60.mail.protection.outlook.com (10.167.244.249) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
  15.21.731.6 via Frontend Transport; Mon, 14 Dec 2026 16:29:07 +0000
 Received: from ruijing-dev0.amd.com (10.180.168.240) by satlexmb09.amd.com
  (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 14 Dec
- 2026 10:29:02 -0600
+ 2026 10:29:01 -0600
 From: Ruijing Dong <ruijing.dong@amd.com>
 To: <amd-gfx@lists.freedesktop.org>
 CC: <Christian.Koenig@amd.com>, <alexander.deucher@amd.com>,
  <leo.liu@amd.com>, <Boyuan.Zhang@amd.com>, <David.Wu3@amd.com>,
- <benjamin.cheng@amd.com>, <yinjie.yao@amd.com>, <ruijing.dong@amd.com>
-Subject: [PATCH v6 7/9] drm/amdgpu: wire NVE into IP discovery
-Date: Mon, 14 Dec 2026 11:28:43 -0500
-Message-ID: <20261214162845.961970-8-ruijing.dong@amd.com>
+ <benjamin.cheng@amd.com>, <yinjie.yao@amd.com>, <ruijing.dong@amd.com>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>
+Subject: [PATCH v6 5/9] drm/amdgpu: add ring ib_begin/ib_end callbacks
+Date: Mon, 14 Dec 2026 11:28:41 -0500
+Message-ID: <20261214162845.961970-6-ruijing.dong@amd.com>
 X-Mailer: git-send-email 2.55.0.193.g27ea71069a
 In-Reply-To: <20261214162845.961970-1-ruijing.dong@amd.com>
 References: <20261214162845.961970-1-ruijing.dong@amd.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
 X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb09.amd.com
  (10.181.42.218)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH1PEPF0005BD62:EE_|DM4PR12MB8452:EE_
-X-MS-Office365-Filtering-Correlation-Id: 304be4ce-414c-4623-195d-08df59ff6046
+X-MS-TrafficTypeDiagnostic: CH1PEPF0005BD60:EE_|PH7PR12MB6882:EE_
+X-MS-Office365-Filtering-Correlation-Id: 6b687641-b470-4043-bc83-08df59ff5fea
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|1800799024|376014|36860700016|82310400026|23010399003|56012099006|11063799006|22082099003|18002099003|261022075727099003|261022105027099003|261026121527099003|261028144727099003|261026140227099003|261009223027099003|261102123227099003|261021121427099003|10067099003;
-X-Microsoft-Antispam-Message-Info: l2zzWZBbpgNcKaANXum/wJ73cBkB8Uuvuukz47gciTuspufYpbRZUzDjWnzTl8FCm9VGgDBiFkf7Wi/jzEKQVSAlPlxx3PueosXS3rDjDsFbZDaKcEgH8qWT0JwC6nQawtJASvs8mCKE6oaZMkrfZFGTMcCW6QiuuDbnfDvcwgzfy2vH8ACbRo59umQn8uLqsS5xenH7O6O98MwYVy+VmYIgZ3YCDbr3VhPZNPGFCXEWO2k30kZ6ODVPPjCkiB4iT12q/yE+hZ4WkbMI8meLrR40GibWgkaqu2cR3vgX5u+bpOOPo3biYBLVPCKY1BGOdsXwxQWz6o6afhmnqUop59pt8rpBHGlk8lldZ6RPMlbJrRbj6wKl/Uzk/4Gknl/u5PV+gtR6e0kIRH6ZNF1vTJLztND0JW3qZr7uECgRFw+uBG1sbwCkfJkmXQX/SZ/Z1K6BqoJf//THrP47gb50Qg2SsNftzC2+jectfvPLU6IJN3pczhzs5zSQCLU4GGfzH8whMaz1SZ3GpyauyfZzlPyX47KeW3lnYPF/c2xmjcPuSRcQTU/YWRmrN1aV2XnbEZsgIwXF+kIkKrzTR7kOlgQWOxHLgKkuDJKwtEvG7apzBuooRfqwpNOYuVG3c1bV3Knzw0srchGXHC0+SAmn6GrMKQaDDyK1h0DYne39r5yFaO0/QwjXntTJmnjomC1y65p8GqFuqtdvGp4h0AbAyQ==
+ ARA:13230040|23010399003|36860700016|1800799024|376014|82310400026|18002099003|22082099003|10067099003|261022075727099003|261021121427099003|261021123027099003|261026121527099003|261102123227099003|261009223027099003|6133799003|56012099006|11063799006|5023799004;
+X-Microsoft-Antispam-Message-Info: ObZiuNON5wtnx+kl+B+OptehvgkkiN+A7b0Da33nsNzT0HSGH4vhdrFnXu90e07aYpPrbOp494N/BfY+PAtAW535mc6mktZUiXTCCs7B9Gzy4kQq/KwzQAc0wQ+xgYyxe8QvBFa/KWOTxMikL9IFNihESNHRqEABTqjJt8MabbVaC0TJMmO3vdqzyz7Kna5nmxiU7VBOWN3HQ3mnn4mrsJwvz5jf6s+hGwFxYfXFVPYxSTmMdIfUyDVcQDPd4Iifhy9LG5g4c2T78u2s6rThlRq+j5PF40c53TJGIxdddqILUclVqEXccDD/ehRaTRRFFc5lOuZNiyx9gMZaRU7xLGk2U1TjY2e7m7E+liyWq5EYD1J1g5sfdzvydbeypj8Wn2HbUf2HmJCOSPuxdmgcHa7hoZ3xN7U51VgpFN3H09pbrc+WQNZc/DH5fTWMi3ErrIgErP+TZ+6J7E6otNUyggf9+SbvqFGouzo0gubOFq/GrSMbCfRpe6GxgY6d+/7Q9uMLWOI9INHIlHSV0bPKVgSW9L+fFdO/b5gxBNKM014jYypezAcLqZTuJzS6hHatEa/IQhgwOoI/bVuKChamQUdlunMM2IQhEsCUDbj0OsIbpzueoomb7B/1niMfDWM8gqWrEHBggbggdGEEVneyxZWb5haIjUzaxeIWIfb7jRrRWClJBRxKeMvVmYP6XYJMxZMaOMWnYpCSHj6TAoePHA==
 X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:satlexmb09.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(1800799024)(376014)(36860700016)(82310400026)(23010399003)(56012099006)(11063799006)(22082099003)(18002099003)(261022075727099003)(261022105027099003)(261026121527099003)(261028144727099003)(261026140227099003)(261009223027099003)(261102123227099003)(261021121427099003)(10067099003);
+ SFS:(13230040)(23010399003)(36860700016)(1800799024)(376014)(82310400026)(18002099003)(22082099003)(10067099003)(261022075727099003)(261021121427099003)(261021123027099003)(261026121527099003)(261102123227099003)(261009223027099003)(6133799003)(56012099006)(11063799006)(5023799004);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: 6XisX2WxhEufYnEsKkAhKkPJ7Of37iVi3LHJBGmUy1sNQG5Brc5NMmtyzDSuGTlyn9SaRD55KguTKseVr3r49TB/KGOg31osHestj5YEd0PYRmfkiIgP4VOBCgtTLmDZrbgH80hIsavLD2lCMZ1Jxub8E1r/bL/MFVeujLozhroi1ZL3tdmrGy4y28fJ3jt9PI6ALn5QZ7s7RahRRKgs69bLewFur+zB1oQ8TmAKFq88J3xFTTaelYtYqFRjQVYcYSsSesIpz0ObgiUskmUleedWcEAjyQT/GiUif4mfRiCtwNoA8o0Jnn3PYEOulzKJ/ZaJybniyj8c+gQIoiIFXEXHhLd6OrQnn5ezf9/Sm8oUi3qYfi4yxuRQER9mkO7KeUqFWsmv18vJIvdWfFEbiBMfwmTBb2CQ0ehFzzEquiz8D0eEnVfY4aTsoXMqf9CC
+X-MS-Exchange-AntiSpam-MessageData-0: HVhKe8Es0NnNZAhEzvYkYPIly6o5Jbb4ZCvHl0+e/PSeIJ/cN9mm798rQmeaGTiiTmWq5vwWaOiU4Ob/6JJCtL7KXZVJVVX9sgbAQpeSRcDcWLKKck9Bcbgf4AMch8dmZVocumX2pKIsKEhnRcDLHMnL3/pk3IiKzZt+dEfveovnns5BWbvE8rjGc3Mi+XNXPPjGLohD8CR8lEdiD2+B787n8W+WDZ7iukGm1U8IwTvfgMOGpGvrTKsHyCHwBuFhv3BhLH7QAUYzp/rhDdGu9dC96BsqgLngulsUo2UkEBWMgJd4Xhxxc7OXewYB35tYotpzmOAOJJuCvYWHjlxt+RM8lMLy9AQShl/j5INx313yZrGRK7PpIDOG5y+wx6iSJ/MjMdDED6KRDU+YI5naYY6iJMhmaLdcfkGJHVpwuL3Z180v6PC2c47vHFAP+DGF
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 16:29:07.6072 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 304be4ce-414c-4623-195d-08df59ff6046
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 16:29:07.0089 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6b687641-b470-4043-bc83-08df59ff5fea
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
  Helo=[satlexmb09.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: CH1PEPF0005BD62.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthSource: CH1PEPF0005BD60.namprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR12MB8452
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB6882
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -112,107 +113,97 @@ X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Detect the NVE hardware id during IP discovery, count NVE instances,
-and add the NVE v0.5 IP block for the detected IP version.
+Add optional ib_begin()/ib_end() ring callbacks, invoked from
+amdgpu_ring_ib_begin()/amdgpu_ring_ib_end(), so a ring can emit
+engine-specific packets around a submission's IB sequence. ib_begin()
+also takes the job's vmid for per-job state.
 
-Signed-off-by: David (Ming Qiang) Wu <David.Wu3@amd.com>
+No ring implements these yet; NVE wires them up in a later change.
+
+Acked-by: Christian König <christian.koenig@amd.com>
 Signed-off-by: Ruijing Dong <ruijing.dong@amd.com>
 ---
-v2:
-- drop the instance mask; no instance on an unknown version
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ib.c   | 2 +-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c | 8 +++++++-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h | 5 ++++-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c   | 2 +-
+ 4 files changed, 13 insertions(+), 4 deletions(-)
 
- drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c | 43 +++++++++++++++++++
- 1 file changed, 43 insertions(+)
-
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c
-index fa734ace703b..9972806aed85 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c
-@@ -132,6 +132,7 @@
- #include "jpeg_v5_0_1.h"
- #include "jpeg_v5_0_2.h"
- #include "jpeg_v5_3_0.h"
-+#include "nve_v0_5.h"
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ib.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ib.c
+index ae028eeacaed..5df89cbe7e21 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ib.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ib.c
+@@ -204,7 +204,7 @@ int amdgpu_ib_schedule(struct amdgpu_ring *ring, struct amdgpu_job *job,
  
- #include "amdgpu_ras_mgr.h"
+ 	/* IB sequence */
+ 	af->ib_wptr = ring->wptr;
+-	amdgpu_ring_ib_begin(ring);
++	amdgpu_ring_ib_begin(ring, vmid);
  
-@@ -264,6 +265,7 @@ static const char *hw_id_names[HW_ID_MAX] = {
- 	[UMSCH_HWID]		= "UMSCH",
- 	[ATU_HWID]		= "ATU",
- 	[AIGC_HWID]		= "AIGC",
-+	[NVE_HWID]		= "NVE",
- };
- 
- static int hw_id_map[MAX_HWIP] = {
-@@ -297,6 +299,7 @@ static int hw_id_map[MAX_HWIP] = {
- 	[UMSCH_HWIP]	= UMSCH_HWID,
- 	[ISP_HWIP]	= ISP_HWID,
- 	[ATU_HWIP]	= ATU_HWID,
-+	[NVE_HWIP]	= NVE_HWID,
- };
- 
- static u32 amdgpu_discovery_get_config_memsize(struct amdgpu_device *adev)
-@@ -1958,6 +1961,17 @@ static int amdgpu_discovery_reg_base_init(struct amdgpu_device *adev)
- 						AMDGPU_MAX_LSDMA_INSTANCES);
- 			}
- 
-+			if (le16_to_cpu(ip->hw_id) == NVE_HWID) {
-+				if (adev->nve.num_inst <
-+				    AMDGPU_MAX_NVE_INSTANCES) {
-+					adev->nve.num_inst++;
-+				} else {
-+					dev_err(adev->dev, "Too many NVE instances: %d vs %d\n",
-+						adev->nve.num_inst + 1,
-+						AMDGPU_MAX_NVE_INSTANCES);
-+				}
-+			}
-+
- 			if (le16_to_cpu(ip->hw_id) == SDMA0_HWID ||
- 			    le16_to_cpu(ip->hw_id) == SDMA1_HWID ||
- 			    le16_to_cpu(ip->hw_id) == SDMA2_HWID ||
-@@ -3486,6 +3500,30 @@ static int amdgpu_discovery_set_ualink_ip_blocks(struct amdgpu_device *adev)
- 	return 0;
+ 	if (ring->funcs->insert_start)
+ 		ring->funcs->insert_start(ring);
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
+index 411c74802d20..ba09c8760bf8 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
+@@ -861,14 +861,20 @@ int amdgpu_ring_init_mqd(struct amdgpu_ring *ring)
+ 	return mqd_mgr->init_mqd(adev, ring->mqd_ptr, &prop);
  }
  
-+static int amdgpu_discovery_set_nve_ip_blocks(struct amdgpu_device *adev)
-+{
-+	u32 ver = amdgpu_ip_version(adev, NVE_HWIP, 0);
-+
-+	switch (ver) {
-+	case IP_VERSION(0, 5, 0):
-+		amdgpu_device_ip_block_add(adev, &nve_v0_5_0_ip_block);
-+		break;
-+	case IP_VERSION(0, 5, 1):
-+		amdgpu_device_ip_block_add(adev, &nve_v0_5_1_ip_block);
-+		break;
-+	case 0:
-+		/* NVE not present on this ASIC */
-+		break;
-+	default:
-+		dev_warn(adev->dev,
-+			 "unknown nve ip version 0x%x, skipping\n", ver);
-+		adev->nve.num_inst = 0;
-+		break;
-+	}
-+
-+	return 0;
-+}
-+
- int amdgpu_discovery_set_ip_blocks(struct amdgpu_device *adev)
+-void amdgpu_ring_ib_begin(struct amdgpu_ring *ring)
++void amdgpu_ring_ib_begin(struct amdgpu_ring *ring, unsigned int vmid)
  {
- 	int r;
-@@ -4162,6 +4200,11 @@ int amdgpu_discovery_set_ip_blocks(struct amdgpu_device *adev)
- 	r = amdgpu_discovery_set_ualink_ip_blocks(adev);
- 	if (r)
- 		return r;
++	if (ring->funcs->ib_begin)
++		ring->funcs->ib_begin(ring, vmid);
 +
-+	r = amdgpu_discovery_set_nve_ip_blocks(adev);
-+	if (r)
-+		return r;
-+
- 	return 0;
+ 	if (ring->is_sw_ring)
+ 		amdgpu_sw_ring_ib_begin(ring);
  }
  
+ void amdgpu_ring_ib_end(struct amdgpu_ring *ring)
+ {
++	if (ring->funcs->ib_end)
++		ring->funcs->ib_end(ring);
++
+ 	if (ring->is_sw_ring)
+ 		amdgpu_sw_ring_ib_end(ring);
+ }
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h
+index 78fddae54f1d..60779b9cc12d 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h
+@@ -269,6 +269,9 @@ struct amdgpu_ring_funcs {
+ 	int (*test_ib)(struct amdgpu_ring *ring, long timeout);
+ 	/* insert NOP packets */
+ 	void (*insert_nop)(struct amdgpu_ring *ring, uint32_t count);
++	void (*ib_begin)(struct amdgpu_ring *ring,
++			 unsigned int vmid);
++	void (*ib_end)(struct amdgpu_ring *ring);
+ 	void (*insert_start)(struct amdgpu_ring *ring);
+ 	void (*insert_end)(struct amdgpu_ring *ring);
+ 	/* pad the indirect buffer to the necessary number of dw */
+@@ -463,7 +466,7 @@ struct amdgpu_ring {
+ 
+ unsigned int amdgpu_ring_max_ibs(enum amdgpu_ring_type type);
+ int amdgpu_ring_alloc(struct amdgpu_ring *ring, unsigned ndw);
+-void amdgpu_ring_ib_begin(struct amdgpu_ring *ring);
++void amdgpu_ring_ib_begin(struct amdgpu_ring *ring, unsigned int vmid);
+ void amdgpu_ring_ib_end(struct amdgpu_ring *ring);
+ void amdgpu_ring_ib_on_emit_cntl(struct amdgpu_ring *ring);
+ void amdgpu_ring_ib_on_emit_ce(struct amdgpu_ring *ring);
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
+index 592a018598ba..04b39cdf8d9c 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
+@@ -868,7 +868,7 @@ void amdgpu_vm_flush(struct amdgpu_ring *ring, struct amdgpu_job *job,
+ 	if (!emit_fence)
+ 		return;
+ 
+-	amdgpu_ring_ib_begin(ring);
++	amdgpu_ring_ib_begin(ring, job->vmid);
+ 
+ 	/* There is no matching insert_end for this on purpose for the vm flush.
+ 	 * The IB portion of the submission has both.  Having multiple
 -- 
 2.55.0.193.g27ea71069a
 
