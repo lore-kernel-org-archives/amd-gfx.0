@@ -2,63 +2,48 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDD18606A31D
-	for <amd-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 08:05:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50F75606A31D
+	for <amd-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 08:05:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=freenet.de header.i=@freenet.de header.a=rsa-sha256 header.s=mjaymdexmjqk header.b=pZmGyI7f
+	dkim=pass (2048-bit key, unprotected) header.d=empyreal.works header.i=@empyreal.works header.a=rsa-sha256 header.s=protonmail2 header.b=OKUYuFX5
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 50A7710FC41;
-	Tue, 15 Dec 2026 08:05:47 +0000 (UTC)
-X-Greylist: delayed 307 seconds by postgrey-1.36 at gabe;
- Mon, 14 Dec 2026 21:06:12 UTC
-Received: from mout.freenet.de (mout.freenet.de [194.97.204.12])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B06BF10E0FB
- for <amd-gfx@lists.freedesktop.org>; Mon, 14 Dec 2026 21:06:12 +0000 (UTC)
-Received: from [2001:748:400:1319::4] (helo=sub4.mail.fnrz.de)
- by mout5.mail.fnrz.de with esmtpa (ID viktor.jaegerskuepper@freenet.de) (port
- 25) (Exim 4.98.2 #2) id 1xdDAM-00000002KqL-09NU;
- Mon, 14 Dec 2026 22:01:02 +0100
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=freenet.de; 
- s=mjaymdexmjqk;
- h=Content-Transfer-Encoding:Content-Type:Subject:Cc:To:From:
- MIME-Version:Date:Message-ID:Sender:Reply-To:Content-ID:Content-Description:
- Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
- In-Reply-To:References; bh=bI+k2DgLuqGn8wsBBt7jpVrCLAv0dahwJpkFYYiJZ2M=; b=pZ
- mGyI7f3x99wv3CugGmfslQiqIY+Bq2IXkH+gehzHNflqil8tYr0mIVDqYfXIUCCWFfgxzk24/IyoB
- NhJXwvSs6d8gkrkd2lmtkcjSNrEKBrGrHMhEbrPekGwN7exRvz8BdyIPPWNoSO6lYbcaVwhTTLzQi
- TaxUBZfxUR8Elz0F0H7SzzJvjXeV0QnKRZo/X8Dk0ZT8qc39Q/GK3K+7FKZBiIb6wjM/zcLgHZRRY
- IRHOZ2l/8jtfi7frgi8l3v2WkEtvuMLVSZT2NMcU5NelfYx0kHIY6RpgfiT7/x9n3lC9hd4/+DJCM
- S+PQMz6I+xwhTMO66+4ByepkRZIWSyHA==;
-Authentication-Results: freenet.de;
- iprev=fail smtp.remote-ip=2a02:8071:6b15:3140:a9f5:d7bf:8f8b:83e8;
- auth=pass (PLAIN) smtp.auth=viktor.jaegerskuepper@freenet.de
-Received: from [2a02:8071:6b15:3140:a9f5:d7bf:8f8b:83e8] (port=40292
- helo=[127.0.0.1])
- by sub4.mail.fnrz.de with esmtpsa (ID viktor.jaegerskuepper@freenet.de)
- (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128) (port 465) (Exim
- 4.98.2 #2) id 1xdDAL-00000009H81-3a6s;
- Mon, 14 Dec 2026 22:01:01 +0100
-Message-ID: <1ab91277-e7cd-4493-b533-92bbce76e0a4@freenet.de>
-Date: Mon, 14 Dec 2026 22:00:55 +0100
+	by gabe.freedesktop.org (Postfix) with ESMTP id BDA6A10FC1A;
+	Tue, 15 Dec 2026 08:05:52 +0000 (UTC)
+X-Greylist: delayed 11780 seconds by postgrey-1.36 at gabe;
+ Mon, 14 Dec 2026 23:20:26 UTC
+Received: from mail-106116.protonmail.ch (mail-106116.protonmail.ch
+ [79.135.106.116])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id F2CDB10ECCB
+ for <amd-gfx@lists.freedesktop.org>; Mon, 14 Dec 2026 23:20:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=empyreal.works;
+ s=protonmail2; t=1797290424; x=1797549624;
+ bh=hpt4eda4IKk21XLn9iJvpV5kAWGu7yD4aHDdJBooj54=;
+ h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+ Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+ b=OKUYuFX5i/oqLR4JqP6bbsZp+e/PtecMpryJAnvWQliAmhnQNBcWhvRlC0oimTqQb
+ pLb5NDnaZ11l9PkVag14JUDf4ntIUiroTCk7mvNdBqnLCrawsL/teD5yDCKWT9haO7
+ 8oDxK8+z2ZvEbXFjaY+suYPED2pRACz8CDRBH6BBAGBmuCZMXCern3zUUExjTyXrIJ
+ lUq3h7FLsBH4EugklzKd4WmArJVLhzREpHexOhWlx8X18SgZ37bAyJie9YJ0bYBNpV
+ hT/WeyR4ui6OuEEU0cCaXVB03iBAfSR3w6uzdpmd3tSx1nQ/HAoe8fg5kzOcSzoQpJ
+ SKmoVDzjgs+mw==
+Date: Mon, 14 Dec 2026 23:20:16 +0000
+To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
+ Rodrigo Siqueira <siqueira@igalia.com>,
+ Alex Deucher <alexander.deucher@amd.com>,
+ =?utf-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+From: Andrei Rusu de Castro <arc@empyreal.works>
+Cc: Fangzhi Zuo <jerry.zuo@amd.com>, Ivan Lipski <ivan.lipski@amd.com>,
+ Mario Limonciello <mario.limonciello@amd.com>, amd-gfx@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v2 0/2] drm/amd/display: scope USB4 8 bpp DSC cap and fit SST
+ DP-to-HDMI FRL
+Message-ID: <20261215-amdgpu-usb4-dsc-v2-cover-7a41d9e2@empyreal.works>
+Feedback-ID: 182420409:user:proton
+X-Pm-Message-ID: d5037c9e17df2b3cefd7fa9cd2b8580b9cb65077
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Content-Language: en-US
-From: =?UTF-8?B?VmlrdG9yIErDpGdlcnNrw7xwcGVy?=
- <viktor_jaegerskuepper@freenet.de>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Sasha Levin <sashal@kernel.org>
-Cc: stable@vger.kernel.org, Dan Wheeler <daniel.wheeler@amd.com>,
- Wayne Lin <Wayne.Lin@amd.com>,
- Nicholas Kazlauskas <nicholas.kazlauskas@amd.com>,
- Harry Wentland <harry.wentland@amd.com>, James Lin <pinglei.lin@amd.com>,
- Alex Deucher <alexander.deucher@amd.com>, amd-gfx@lists.freedesktop.org,
- viktor_jaegerskuepper@freenet.de
-Subject: Backport request for two AMD display commits
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-FN-MUUID: 179728206144A37DB47402O
-X-Scan-TS: Mon, 14 Dec 2026 22:01:01 +0100
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailman-Approved-At: Tue, 15 Dec 2026 08:05:18 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -70,26 +55,66 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-2.3 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Greg and Sasha,
+Commit 0d7ee3341609 ("drm/amd/display: Cap DSC bpp for USB4 DP tunnels")
+caps DSC at 8 bpp across all USB4 DPIA tunnels when USB4 DP bandwidth
+allocation is unavailable, degrading single-monitor USB4 setups and
+multi-monitor setups connected to separate USB4 host routers or root
+ports from 14 bpp to 8 bpp.
 
-please backport the following two commits from mainline to the 7.3 stable kernel:
+Patch 1 scopes that 8 bpp cap to enabled DPIA links sharing the same
+USB4 host router (dc_get_host_router_index()) and root port
+(usb4_topology_id[0]), rebuilding surviving DPIA DSC streams in either
+direction when enabling or disabling a second tunnel on that port flips
+the shared cap.
 
-7e3c6322940e drm/amd/display: Add RGBA8888 surface pixel format support
-3024a6cb596a drm/amd/display: Fix DCE crossbar for RGBA8888 surface format
+Patch 2 handles USB-C and DisplayPort-to-HDMI 2.1 protocol converters
+that clear DOWNSTREAMPORT_PRESENT and appear as DISPLAY_DONGLE_NONE SST
+sinks while exposing DPCD branch/converter identity and forwarding the
+HDMI sink's EDID HF-VSDB, bounding DSC to the sink's FRL DSC line budget
+and rejecting uncompressed timings that exceed Max_FRL_Rate.
 
-Both have "Cc: stable@vger.kernel.org". They fix an issue which can lead to
-freezes of the KDE GUI under certain conditions and which affects all
-generations supported by the amdgpu driver, see [1].
+Changes in v2:
+- Patch 1: place DPIA helpers outside CONFIG_DRM_AMD_DC_FP; identify
+  separate host routers via dc_get_host_router_index() (usb4_driver_id is
+  0 when BW allocation is disabled); clear usb4_dp_tun_info on DPCD read
+  failure or disconnect, read it under dc_lock, and fail closed to the
+  8 bpp cap when DP tunneling topology is absent; skip CRTC locking when
+  usb4_dpia_count is 0, lock all CRTCs for DPIA MST pre-validation as
+  well as modesets, check crtc_state->enable rather than active, only
+  rebuild surviving streams that use DSC, and add affected connectors
+  plus re-run drm_atomic_helper_check_modeset() when adding surviving
+  CRTCs.
+- Patch 2: require DPCD branch/converter identity or DSC passthrough in
+  addition to the EDID HF-VSDB; keep uncompressed streams when they fit
+  both DP and uncompressed Max_FRL_Rate; compute FRL DSC target
+  bandwidth from the line budget after unreduced 24-bit HBlank tri-bytes
+  without dividing by h_total twice (and cap RGB/4:4:4 at 12 bpp when
+  DSC_All_bpp is clear); reject uncompressed timings exceeding
+  Max_FRL_Rate in link_validate_mode_timing().
 
-Thanks,
-Viktor
+Andrei Rusu de Castro (2):
+  drm/amd/display: only cap USB4 DSC at 8 bpp when tunnels share a port
+  drm/amd/display: bound SST DP DSC by EDID HDMI FRL ceiling
 
-[1] https://gitlab.freedesktop.org/drm/amd/-/issues/5339
+ .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c | 108 +++++++
+ .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h |  11 +
+ .../display/amdgpu_dm/amdgpu_dm_connector.c   | 264 +++++++++++++++++-
+ .../amd/display/amdgpu_dm/amdgpu_dm_crtc.c    |   1 +
+ .../display/amdgpu_dm/amdgpu_dm_mst_types.c   |  41 ++-
+ .../drm/amd/display/dc/core/dc_link_exports.c |  26 ++
+ drivers/gpu/drm/amd/display/dc/dc.h           |   3 +
+ .../drm/amd/display/dc/link/link_detection.c  |   2 +
+ .../drm/amd/display/dc/link/link_validation.c |  14 +
+ .../display/dc/link/protocols/link_dp_dpia.c  |   7 +
+ 10 files changed, 457 insertions(+), 20 deletions(-)
+
+--=20
+2.56.0
+
