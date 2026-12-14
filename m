@@ -2,42 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21661606A327
-	for <amd-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 16:29:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14219606A329
+	for <amd-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 16:29:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=biGsUcnU
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Sfo0FCgQ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9CC0010F7E2;
-	Mon, 14 Dec 2026 16:29:23 +0000 (UTC)
-Received: from PH8PR06CU001.outbound.protection.outlook.com
- (mail-westus3azon11012024.outbound.protection.outlook.com [40.107.209.24])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8086A10EC13
- for <amd-gfx@lists.freedesktop.org>; Mon, 14 Dec 2026 16:29:10 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5FDDB10F7D8;
+	Mon, 14 Dec 2026 16:29:24 +0000 (UTC)
+Received: from BN1PR04CU002.outbound.protection.outlook.com
+ (mail-eastus2azon11010028.outbound.protection.outlook.com [52.101.56.28])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C10B010F7E3
+ for <amd-gfx@lists.freedesktop.org>; Mon, 14 Dec 2026 16:29:13 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=x71mL8qeYeZ/DwnBkLm00bA3NV96p6yY1PbByJrmXbTeLx4y40xP1T/wR9Nd9vcM8kZWdlT46UJBTgt3kFbFfPgejLgJ2Usd0BcplMw9B4ddZh9PGlGAjqv+mJ+bMO7VtSw2B2uJ0/eHDxnerPSNBqBo9OH7X7VKMIhwMnwRzKi4p1sJtmPuJZyyZ1VNea+6HUI0w7OV4jYEKp4TT4sApJb8Q0eZqgN4dtgw2SRCfQy/mV7/4yH+Y7C2Q6zvvqh1GKZ9dDXzvYue38iwfLvQlqkxGRwIp/5kdDGMY6T063vizSLTSuft/TU7aNKjXDpKwN5JVq9cm5c7QESDuhj1Bw==
+ b=AsMmltezziUqJ0HKIJJSucBqDkQZtuXBLb+/EOnjthK6fUAKPknE7FCI5+DRLI1k2CBQKZFZ8vWMrLblRZ/zLK3qAlynNXZK7H4gUD2SRUWKS1wlKGBCQPUsI5b8CPd4CEpA9YThr+hF21pl53KUl75YYhhticns1qrwaFdI2j/ygHfaCAY2C90bJtPIRkttN43vN0YvDRU7gCaNTl2OPq72M5SFtL5QNTSobCIjraV3HozCVD4nbeW5KnZJG7C9dPLjirScECYTkEDdUG/iTFU6rsOJ/yMP6RPddm1pFbOren3YluA5UJCLTcilEST7Bhf/ZmE9uXL/jNGNDQx0Lw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=0tveexbouCZXdoppCcXFZdBKmEeE+37MVrIAcf4eymw=;
- b=CYpHmE0F/nnjZvgFlAbYNg98eNi7QnShGbIdEcePQnykIUHss6sReqPUg3o5Bbknjd4ExmEhuOTgI6RwDnYfs/Gu/11SJlsxA7+SlXjYgqmnCYkd6g15H7eKpiyLHcMQp0ogZDtoeIXxk8h2VYv3+s0AGKpfoinBGSVJAnQFdAbsrvO3eRsYZiTufd0Uow1kAhTodlH5ZRknGPvCF9+dITEHMcDtNfZdEL1ogN2zMLLNlpUXtG40zibyCFJHfOQBSsGErvssPKLCvN+nkHahtV5rH4F3M2qSJX1LdZUUKSK8aawF+7/HGtb/G3Qy9PVctFnRfYdpm9hmyQG0whVDyw==
+ bh=yzWzyvNAuD1Si5vpIgKITtvV+4drihFmkN39EGH+SM8=;
+ b=ml7+JnBRk6TfiQMaqlRBfjE3m/nAPlqJvnLEA3mxvYmHqDQWmbmJhPViPgy1b/EgFUqyzyvT8k1zgIO0OwepYQsUJBUXZk2A/a5ZTzsYs5scF6Nvgzt1G1CJoiIk2fP1ROiAGAWh59eNiZQbQh0vcD99hx1aquKYb9ZCg3qyifjFaxaTjZU5q/R5l+nZ6PRG3Gn2ZfTfZJPumdcVR7cZ5rHzk1ND0NTOwTjS2Nb7tZ5XIJdVEemvEYEwnZtqK/AC8PWyJy98MaLfSlzqhcBBdHye92ySKcxEw5abEA/ayYQbGio/Sg/teltbgoQzKs20QrnuOzyQ85Sa11NAXpsPDA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=0tveexbouCZXdoppCcXFZdBKmEeE+37MVrIAcf4eymw=;
- b=biGsUcnUhzV2J0NdrzRTkofuGZBD8ZGdyizfW9DaClyguXGxCGrSKpntvtNVhQ0xrPK5gQdru6Rh61bDqhwGtLfof6JKp6TuFk6lgCWLoVGfNM3nF9KHitc8uBZ0YndaeA2f/ggegUTJFmlY+5diszeHQAJPmgERjKHSGnwJwCA=
-Received: from DM6P244CA0030.NAMP244.PROD.OUTLOOK.COM (2603:10b6:5:174::18) by
- DM3PR12MB9435.namprd12.prod.outlook.com (2603:10b6:0:40::6) with
- Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.9; Mon, 14 Dec 2026 16:29:01 +0000
+ bh=yzWzyvNAuD1Si5vpIgKITtvV+4drihFmkN39EGH+SM8=;
+ b=Sfo0FCgQ/kcjZmU64zSyGltu+MPQgDxfE4mB/qTGwl28sMAS42qo99IaO2exJhIgrdwedHbeJsjSmcRJHqIFlWRJpWcmcNlH/76Xdzcff2tWr5CvMeeAMEU8bUlOF/ZBT9g8xvemQVotvmNJCUDUBjUSzOI37f6VpbrWkzxf+BU=
+Received: from DM6P244CA0019.NAMP244.PROD.OUTLOOK.COM (2603:10b6:5:174::39) by
+ LV1PR12MB999306.namprd12.prod.outlook.com (2603:10b6:408:3f8::23)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 14 Dec
+ 2026 16:29:09 +0000
 Received: from CH1PEPF0005BD62.namprd02.prod.outlook.com
- (2603:10b6:5:174:cafe::5a) by DM6P244CA0030.outlook.office365.com
- (2603:10b6:5:174::18) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.755.5 via Frontend Transport; Mon, 14
- Dec 2026 16:29:01 +0000
+ (2603:10b6:5:174:cafe::6c) by DM6P244CA0019.outlook.office365.com
+ (2603:10b6:5:174::39) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.755.4 via Frontend Transport; Mon, 14
+ Dec 2026 16:29:08 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com;
  dkim=none (message not signed)
@@ -48,51 +48,53 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
 Received: from satlexmb09.amd.com (165.204.84.17) by
  CH1PEPF0005BD62.mail.protection.outlook.com (10.167.244.251) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Mon, 14 Dec 2026 16:29:00 +0000
+ 15.21.731.6 via Frontend Transport; Mon, 14 Dec 2026 16:29:08 +0000
 Received: from ruijing-dev0.amd.com (10.180.168.240) by satlexmb09.amd.com
  (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 14 Dec
- 2026 10:28:58 -0600
+ 2026 10:29:03 -0600
 From: Ruijing Dong <ruijing.dong@amd.com>
 To: <amd-gfx@lists.freedesktop.org>
 CC: <Christian.Koenig@amd.com>, <alexander.deucher@amd.com>,
  <leo.liu@amd.com>, <Boyuan.Zhang@amd.com>, <David.Wu3@amd.com>,
  <benjamin.cheng@amd.com>, <yinjie.yao@amd.com>, <ruijing.dong@amd.com>
-Subject: [PATCH v6 0/9] drm/amdgpu: add NVE v0.5 video engine support
-Date: Mon, 14 Dec 2026 11:28:36 -0500
-Message-ID: <20261214162845.961970-1-ruijing.dong@amd.com>
+Subject: [PATCH v6 8/9] drm/amdgpu: add NVE queue types and context support
+Date: Mon, 14 Dec 2026 11:28:44 -0500
+Message-ID: <20261214162845.961970-9-ruijing.dong@amd.com>
 X-Mailer: git-send-email 2.55.0.193.g27ea71069a
+In-Reply-To: <20261214162845.961970-1-ruijing.dong@amd.com>
+References: <20261214162845.961970-1-ruijing.dong@amd.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb09.amd.com
  (10.181.42.218)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH1PEPF0005BD62:EE_|DM3PR12MB9435:EE_
-X-MS-Office365-Filtering-Correlation-Id: f6cec3b6-92a0-4453-34d9-08df59ff5c0e
+X-MS-TrafficTypeDiagnostic: CH1PEPF0005BD62:EE_|LV1PR12MB999306:EE_
+X-MS-Office365-Filtering-Correlation-Id: ee3c9434-fff4-4339-e1a1-08df59ff608d
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|1800799024|23010399003|82310400026|36860700016|376014|18002099003|10067099003|261026121527099003|261028144727099003|261026140227099003|261022105027099003|261021123027099003|261021121427099003|261022075727099003|261102123227099003|261009223027099003|6133799003|56012099006|11063799006|5023799004|3023799007;
-X-Microsoft-Antispam-Message-Info: WtROTC6TX114uKaAbT48xjZh21+jqa6yDWtnwFuvGgTkqqejRCk1Kvp+OihuDou3WcF29/98IwtPXXC1DDpjPxozJJVUqnd57HOzvFQ+fgni2A6WepOtT3aJUDzomgIT/G4y+BAO3yd1oFRE1hVGVpqGkBcRll7g3x83yKbCl/1u27cA7QojJpdzwmHQjhrjstmYJ5qZIuR1MqnPWfaX3D8lQU/bbGW6dKfiSKyhK2CnXttzjTPAPB1ipHg3w+KbPWWrbWxW1SFQws4hi90QA9OvfH+HQuUvd9/9GcwEeAT1gw/HK8BaJ1kn/hAFl62EdGIRD5v3p/c8errKhiSkQ3kTMZ4Gv1E+/IQ6c2geldc+AnJqvUMQLcYKPL9OrfTjgO+NpcZw/isYrGmNQxlnJ4OOHWk6SEnoGGObKFA+FG0HayGFeC2r1iej0Ct0sK/4g07ajNwXIINDSQixWoZWNqczvE+oQUvYTMsbWmWEDoo83+0DH0Lglb4Doi4hFxF7FdXAkYGW4Qs4VVgoglqByURswY1BCAudO/or4Q7zTQ4gCuo611qAiFAEhAnnDdCkp6BFXNtl0pQ4TzwboCVEf27WS3JP1PTzff+/eGOqXjgvFD8ttZ+p0RDuspXi0g6bkuF/HwJ1F2FaXEHsyYaY5A==
+ ARA:13230040|36860700016|82310400026|23010399003|1800799024|376014|11063799006|261022075727099003|261026121527099003|261021121427099003|22082099003|18002099003|56012099006|260925022911599003|260925021911599003|260925021311599003|261009223027099003|261102123227099003|10067099003;
+X-Microsoft-Antispam-Message-Info: NSG2vVryDtluiQxfT/NEqFpqgaXRSkrp3sKt2ptMMDiS3H7MfN6qm0SgwcPJEhlG2G0grxpLsv/59Z8Fo1Oh/WaVDLqac0aGvk09PtJm9M3s7VTnk7LmgjV5UVZK5ccoYu+ekIyXdBeRIW6zx5uiXChzQvKpj6PWrdZqwslS6RePn8qXuMcOd9fB2E0vIrXMqUkXe5N3BKwcz+qdzyNGUwfYsO9dTCo1iD+05R86C1gq0ddLN6v4RqoW8xyQP3xhc/GKkg4k3Kho0Ci8u8zN2Y+6KWv5a0vUuDjbqkro9JP3go9BMlsEEwgD4Trd4D64rp3p4gK2ZPQkntW7NwUyAgWYsvddDr87QoIn06yJtTTx615zodq2kFBov9oB4MXXA9cCEokmRWNW3nkrGGhj/Orm1HjBxA1mWhL3oXeQKWpw1flx/7owhTI9PVnBfrQ8eqGYGEKFlSTVDjUbAvzNVkdc3rERGX7XQHxV+/N35d2MQ2mKX22rFnsOsDpvm+EMD7hapfA30Qv367QZUJ9taQ1O5d043tCinIuxv+mahqx5c4crV6ie2kRNvTT0kvtnbD89ZJQnie/7mx2GnLNKSWJJ7NNhxITP87GPxQl5ETpB18ePm0WyOgNrB0e9Z3+CH5nT0i1e6bc/hlCi4ylQg9LHoQAdVye8Z9m6RWS5aNgRRFkUAFqARz6ki8wt41m3nmfEVmZN3Skh91e0BkHRIg==
 X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:satlexmb09.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(1800799024)(23010399003)(82310400026)(36860700016)(376014)(18002099003)(10067099003)(261026121527099003)(261028144727099003)(261026140227099003)(261022105027099003)(261021123027099003)(261021121427099003)(261022075727099003)(261102123227099003)(261009223027099003)(6133799003)(56012099006)(11063799006)(5023799004)(3023799007);
+ SFS:(13230040)(36860700016)(82310400026)(23010399003)(1800799024)(376014)(11063799006)(261022075727099003)(261026121527099003)(261021121427099003)(22082099003)(18002099003)(56012099006)(260925022911599003)(260925021911599003)(260925021311599003)(261009223027099003)(261102123227099003)(10067099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: P+3pPUr6LwY1klNGC7JyGAjPyJoDbRfBVYzn+nXR0UF9dtSw+z5RGttJRWBwB3Grx8ff+Hp8+wWLDAv2pYbhAu4iVvdtQW5zYWPZPN+KZhNPh4Wn3nSanVGWUkdZX3LlF7+/nezzCKne6BGDxSWaTXjcwzNeZ0pr/JSj/4dnoJoL9pPyhZOTxTd4rPwRzYj7PcKbyPb06vKUEeUAJQ4QVvXpZLOLyPb+WYgTEshG/dIvwKUb0xIpeCs5GKl/YR7eu9T83MgRhMLBA8/QOsZaLhTMODYIZGsA1DF/TbKlfYpwM6TyJirGWp9H//4lD/gq/cbRobei32Z0jeSZAjj6nxLp5kfkdiDq3f4LWuP7TMFDMFiOVP+d8nG2Ec+o0Ti22Wh8IEUx4lYtCM6i/UShBAlVv8KZNZxNukLD5J0lzu+DItRAwignGfEVJB4Ern+7
+X-MS-Exchange-AntiSpam-MessageData-0: wCK/Gq7+Z7VBOgcMgkDuEaDlNt2rmuVbWXP2cgsABt06kzKpnXy9ABRXs+8xlJUX+E5/lPrXdTF9//PrZ/T7N3iiRRbG2ocKY0yRPa6wF8shS5mdd07WqmuqB5WqFS/gfsdO5/eH6MSba9tjyrDUueccdL/KQCN7uddM5yWOP/hLfYaASJ3EQq8Nz6qAZgNfLxnZe4xly/WIBQnzgM6qlOaA0eSO6jXV4AD0NocUfzhOr3FjKb4nn0+ebpLZQ8aVOFKh2DUVPetzvWXekNEARZm2NKRLu9ahhUY39sKqGHvxzc8m46ftGW9c0rOTOu2DYLUz45iT6XACFAgFsfry25iZV8LONnoaj+J1K5OSeQxTVqSZMQT0b87ty4ZzAtiFSdXYuOaKWviKgT4A9meW77VqyUYnkDa7vJ+KRstDymqbYB7RoI7LrWCnXcDmqdnL
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 16:29:00.5285 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: f6cec3b6-92a0-4453-34d9-08df59ff5c0e
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 16:29:08.0775 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: ee3c9434-fff4-4339-e1a1-08df59ff608d
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
  Helo=[satlexmb09.amd.com]
 X-MS-Exchange-CrossTenant-AuthSource: CH1PEPF0005BD62.namprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM3PR12MB9435
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV1PR12MB999306
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -103,153 +105,118 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series adds driver support for the NVE v0.5 multimedia engine. It
-covers IP discovery, the IP block with its decode, encode, JPEG and VPP
-rings, firmware loading through PSP, the slice power and clock control
-through SMU 15.0.5, and the INFO ioctl additions that report the NVE
-firmware and hardware information to user mode.
+Allow user-mode contexts to allocate NVE queues: register one entity
+per NVE queue type, name the NVE engines in fdinfo, set the per-engine
+ring IB limit and scheduler submission depth, and report NVE ring reset
+support.
 
-The scheduler firmware runs on its own core. The driver sends commands
-to it through a command queue, and the firmware picks up work from one
-ring buffer per queue type. It signals completion with an interrupt that
-carries the queue type. A hung queue is reset on its own first, and the
-whole instance is reset if that fails.
+Reviewed-by: Boyuan Zhang <Boyuan.Zhang@amd.com>
+Signed-off-by: David (Ming Qiang) Wu <David.Wu3@amd.com>
+Signed-off-by: Ruijing Dong <ruijing.dong@amd.com>
+---
+v2:
+- name the NVE engines in fdinfo
+- drop the hw_prio cases that had no effect
 
-The driver supports NVE 0.5.0 and 0.5.1. They differ in the firmware
-file and in idle handling: 0.5.0 gates the clocks only, and 0.5.1 turns
-the slices off through the SMU. This series adds the SMU support for
-0.5.1 (SMU 15.0.5).
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c    |  7 ++++++
+ drivers/gpu/drm/amd/amdgpu/amdgpu_fdinfo.c |  7 ++++++
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c   | 26 ++++++++++++++++++++++
+ 3 files changed, 40 insertions(+)
 
-Patches:
-  1-2  NVE slice power control and clock levels, SMU 15.0.5
-  3    register headers, IH source IDs and PSP firmware types
-  4    common layer, single-bundle firmware loading, HW IP and ring types
-  5    ring ib_begin()/ib_end() callbacks
-  6    NVE v0.5 IP block: start/stop, rings, IB tests, reset
-  7    IP discovery
-  8    queue types and context support
-  9    firmware version, hardware info and video caps (INFO ioctl)
-
-The Mesa userspace support will be posted after this kernel series.
-
-Changes in v6:
-- patches 4 and 6: drop the HDP invalidate and its barrier before the
-  CPU reads of firmware data; amdgpu_device_invalidate_hdp() does
-  nothing on the parts with NVE
-
-Changes in v5 (from the Sashiko review of v4):
-- patch 4: the fwlog read takes reset_domain->sem around the fetch
-- patch 6: keep sched.ready over suspend, so HW_IP_INFO still reports
-  the NVE rings; cpu_to_le32() in the encode and VPP IB tests; no
-  extra page for the IB test context buffers
-
-Changes in v4 (from the Sashiko review of v3):
-- patch 2: clear the SMU feature mask before it is filled
-- patch 4: idle work re-arm and last_used ordering; HDP invalidate
-  before the fwlog read
-- patch 6: HDP flush/invalidate for the CPU accesses to the context BO;
-  clear the slice mask on a non-S0ix resume; no ring stop under
-  reset_mutex in the instance reset; undo sw_init on failure and
-  release the firmware in early_fini; clear sched.ready in hw_fini;
-  fail MMIO waits on all-ones reads
-
-Changes in v3:
-- patch 1: turn the slices back on when a split turn-off fails halfway
-- patch 4: fwlog fixes (-EINVAL after empty entries, fixed file size, read
-  guarded against unplug); drop a redundant ucode name case
-- patch 9: define the AMDGPU_INFO_FW_NVE index values in the uapi header
-
-Changes in v2:
-- fixes from the Sashiko review of v1 and from internal review;
-  details below "---" in patches 4, 6, 7, 8 and 9
-
-v5: https://lore.kernel.org/r/20261213202243.2872267-1-ruijing.dong@amd.com
-v4: https://lore.kernel.org/r/20261211183129.3936196-1-ruijing.dong@amd.com
-v3: https://lore.kernel.org/r/20261210192156.2354487-1-ruijing.dong@amd.com
-v2: https://lore.kernel.org/r/20261210042743.1253273-1-ruijing.dong@amd.com
-v1: https://lore.kernel.org/r/20261209210007.564033-1-ruijing.dong@amd.com
-
-AI disclosure: parts of this series were prepared with the help of
-Anthropic Claude models (Opus and Sonnet), used through Claude Code.
-
-Ruijing Dong (9):
-  drm/amd/pm: add NVE slice power control
-  drm/amd/pm: add NVE slice power control for SMU 15.0.5
-  drm/amdgpu: add NVE v0.5 register headers, IH source IDs and PSP
-    firmware types
-  drm/amdgpu: add NVE common layer and firmware loading
-  drm/amdgpu: add ring ib_begin/ib_end callbacks
-  drm/amdgpu: add NVE v0.5 IP block
-  drm/amdgpu: wire NVE into IP discovery
-  drm/amdgpu: add NVE queue types and context support
-  drm/amdgpu: expose NVE firmware version and hardware info
-
- drivers/gpu/drm/amd/amdgpu/Makefile           |    5 +
- drivers/gpu/drm/amd/amdgpu/amdgpu.h           |    6 +
- drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c       |    7 +
- drivers/gpu/drm/amd/amdgpu/amdgpu_debugfs.c   |    7 +
- .../gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c  |    1 +
- drivers/gpu/drm/amd/amdgpu/amdgpu_device.c    |    2 +
- drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c |   43 +
- drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c       |    9 +
- drivers/gpu/drm/amd/amdgpu/amdgpu_fdinfo.c    |    7 +
- drivers/gpu/drm/amd/amdgpu/amdgpu_ib.c        |    8 +-
- drivers/gpu/drm/amd/amdgpu/amdgpu_ip.c        |    1 +
- drivers/gpu/drm/amd/amdgpu/amdgpu_ip.h        |    1 +
- drivers/gpu/drm/amd/amdgpu/amdgpu_job.h       |    1 +
- drivers/gpu/drm/amd/amdgpu/amdgpu_kms.c       |   95 +
- drivers/gpu/drm/amd/amdgpu/amdgpu_nve.c       |  967 ++++++++
- drivers/gpu/drm/amd/amdgpu/amdgpu_nve.h       |  337 +++
- drivers/gpu/drm/amd/amdgpu/amdgpu_psp.c       |    6 +
- drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c      |   34 +-
- drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h      |   12 +-
- drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.c     |    7 +
- drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.h     |   20 +
- drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c        |    2 +-
- drivers/gpu/drm/amd/amdgpu/amdgpu_xcp.h       |    1 +
- drivers/gpu/drm/amd/amdgpu/nve_v0_5.c         | 2066 +++++++++++++++++
- drivers/gpu/drm/amd/amdgpu/nve_v0_5.h         |  225 ++
- drivers/gpu/drm/amd/amdgpu/psp_gfx_if.h       |    3 +
- drivers/gpu/drm/amd/amdgpu/soc21.c            |   36 +
- drivers/gpu/drm/amd/include/amd_shared.h      |    2 +
- .../include/asic_reg/nve/nve_0_5_0_offset.h   |  236 ++
- .../include/asic_reg/nve/nve_0_5_0_sh_mask.h  |  242 ++
- .../amd/include/ivsrcid/nve/irqsrcs_nve_0_5.h |   30 +
- .../gpu/drm/amd/include/kgd_pp_interface.h    |    3 +
- drivers/gpu/drm/amd/include/soc15_hw_ip.h     |    1 +
- .../gpu/drm/amd/include/soc15_ih_clientid.h   |    1 +
- drivers/gpu/drm/amd/pm/amdgpu_dpm.c           |   15 +
- drivers/gpu/drm/amd/pm/amdgpu_pm.c            |   58 +
- drivers/gpu/drm/amd/pm/inc/amdgpu_dpm.h       |   12 +
- drivers/gpu/drm/amd/pm/inc/amdgpu_pm.h        |    3 +
- drivers/gpu/drm/amd/pm/swsmu/amdgpu_smu.c     |  172 +-
- drivers/gpu/drm/amd/pm/swsmu/inc/amdgpu_smu.h |   54 +
- .../inc/pmfw_if/smu15_driver_if_v15_0_0.h     |   13 +-
- .../pm/swsmu/inc/pmfw_if/smu_v15_0_0_pmfw.h   |    3 +
- .../pm/swsmu/inc/pmfw_if/smu_v15_0_0_ppsmc.h  |    6 +-
- drivers/gpu/drm/amd/pm/swsmu/inc/smu_types.h  |   12 +-
- drivers/gpu/drm/amd/pm/swsmu/inc/smu_v15_0.h  |   12 +
- .../gpu/drm/amd/pm/swsmu/smu15/smu_v15_0.c    |   86 +
- .../drm/amd/pm/swsmu/smu15/smu_v15_0_0_ppt.c  |   95 +-
- include/uapi/drm/amdgpu_drm.h                 |   17 +-
- 48 files changed, 4954 insertions(+), 28 deletions(-)
- create mode 100644 drivers/gpu/drm/amd/amdgpu/amdgpu_nve.c
- create mode 100644 drivers/gpu/drm/amd/amdgpu/amdgpu_nve.h
- create mode 100644 drivers/gpu/drm/amd/amdgpu/nve_v0_5.c
- create mode 100644 drivers/gpu/drm/amd/amdgpu/nve_v0_5.h
- create mode 100644 drivers/gpu/drm/amd/include/asic_reg/nve/nve_0_5_0_offset.h
- create mode 100644 drivers/gpu/drm/amd/include/asic_reg/nve/nve_0_5_0_sh_mask.h
- create mode 100644 drivers/gpu/drm/amd/include/ivsrcid/nve/irqsrcs_nve_0_5.h
-
-
-base-commit: de66a86b98d3d913eac5962ba4d6a55182dc906d
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c
+index 2f0349233695..6d0f9d0a1975 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c
+@@ -44,6 +44,13 @@ const unsigned int amdgpu_ctx_num_entities[AMDGPU_HW_IP_NUM] = {
+ 	[AMDGPU_HW_IP_VCN_ENC]	=	1,
+ 	[AMDGPU_HW_IP_VCN_JPEG]	=	1,
+ 	[AMDGPU_HW_IP_VPE]	=	1,
++	[AMDGPU_HW_IP_NVE_DEC]	=	1,
++	[AMDGPU_HW_IP_NVE_JPEG]	=	1,
++	[AMDGPU_HW_IP_NVE_ENC]	=	1,
++	[AMDGPU_HW_IP_NVE_VPP]	=	1,
++	[AMDGPU_HW_IP_NVE_AES_0]	=	1,
++	[AMDGPU_HW_IP_NVE_AES_1]	=	1,
++	[AMDGPU_HW_IP_NVE_VPP_ML]	=	1,
+ };
+ 
+ bool amdgpu_ctx_priority_is_valid(int32_t ctx_prio)
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_fdinfo.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_fdinfo.c
+index b349bb3676d5..c63261aa7c01 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_fdinfo.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_fdinfo.c
+@@ -53,6 +53,13 @@ static const char *amdgpu_ip_name[AMDGPU_HW_IP_NUM] = {
+ 	[AMDGPU_HW_IP_VCN_ENC]	=	"enc",
+ 	[AMDGPU_HW_IP_VCN_JPEG]	=	"jpeg",
+ 	[AMDGPU_HW_IP_VPE]	=	"vpe",
++	[AMDGPU_HW_IP_NVE_DEC]	=	"dec",
++	[AMDGPU_HW_IP_NVE_JPEG]	=	"jpeg",
++	[AMDGPU_HW_IP_NVE_ENC]	=	"enc",
++	[AMDGPU_HW_IP_NVE_VPP]	=	"vpp",
++	[AMDGPU_HW_IP_NVE_AES_0]	=	"aes0",
++	[AMDGPU_HW_IP_NVE_AES_1]	=	"aes1",
++	[AMDGPU_HW_IP_NVE_VPP_ML]	=	"vpp_ml",
+ };
+ 
+ void amdgpu_show_fdinfo(struct drm_printer *p, struct drm_file *file)
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
+index ba09c8760bf8..349275e69200 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
+@@ -65,6 +65,14 @@ unsigned int amdgpu_ring_max_ibs(enum amdgpu_ring_type type)
+ 		return 125;
+ 	case AMDGPU_RING_TYPE_VCN_JPEG:
+ 		return 16;
++	case AMDGPU_RING_TYPE_NVE_DEC:
++	case AMDGPU_RING_TYPE_NVE_JPEG:
++	case AMDGPU_RING_TYPE_NVE_ENC:
++	case AMDGPU_RING_TYPE_NVE_VPP:
++	case AMDGPU_RING_TYPE_NVE_AES_0:
++	case AMDGPU_RING_TYPE_NVE_AES_1:
++	case AMDGPU_RING_TYPE_NVE_VPP_ML:
++		return 1;
+ 	default:
+ 		return 49;
+ 	}
+@@ -238,6 +246,14 @@ int amdgpu_ring_init(struct amdgpu_device *adev, struct amdgpu_ring *ring,
+ 		sched_hw_submission = 8;
+ 	else if (ring == &adev->sdma.instance[0].page)
+ 		sched_hw_submission = 256;
++	if (ring->funcs->type == AMDGPU_RING_TYPE_NVE_DEC ||
++	    ring->funcs->type == AMDGPU_RING_TYPE_NVE_JPEG ||
++	    ring->funcs->type == AMDGPU_RING_TYPE_NVE_ENC ||
++	    ring->funcs->type == AMDGPU_RING_TYPE_NVE_VPP ||
++	    ring->funcs->type == AMDGPU_RING_TYPE_NVE_AES_0 ||
++	    ring->funcs->type == AMDGPU_RING_TYPE_NVE_AES_1 ||
++	    ring->funcs->type == AMDGPU_RING_TYPE_NVE_VPP_ML)
++		sched_hw_submission = 4;
+ 
+ 	if (ring->adev == NULL) {
+ 		if (adev->num_rings >= AMDGPU_MAX_RINGS)
+@@ -1144,6 +1160,16 @@ bool amdgpu_ring_is_reset_type_supported(struct amdgpu_ring *ring,
+ 		if (ring->adev->jpeg.supported_reset & reset_type)
+ 			return true;
+ 		break;
++	case AMDGPU_RING_TYPE_NVE_DEC:
++	case AMDGPU_RING_TYPE_NVE_JPEG:
++	case AMDGPU_RING_TYPE_NVE_ENC:
++	case AMDGPU_RING_TYPE_NVE_VPP:
++	case AMDGPU_RING_TYPE_NVE_AES_0:
++	case AMDGPU_RING_TYPE_NVE_AES_1:
++	case AMDGPU_RING_TYPE_NVE_VPP_ML:
++		if (ring->adev->nve.supported_reset & reset_type)
++			return true;
++		break;
+ 	default:
+ 		break;
+ 	}
 -- 
 2.55.0.193.g27ea71069a
 
