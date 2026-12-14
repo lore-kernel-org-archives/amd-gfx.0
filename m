@@ -2,45 +2,120 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AEF3606A31D
-	for <amd-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 20:26:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13374606A32F
+	for <amd-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 20:27:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e0103KsC
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=dpnQGxIA
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id F0DFF10FA43;
-	Mon, 14 Dec 2026 20:26:37 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 612B510FA43;
- Mon, 14 Dec 2026 20:26:31 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 7EAC260235;
- Mon, 14 Dec 2026 20:26:30 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0DE991F00936;
- Mon, 14 Dec 2026 20:26:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797279990;
- bh=KUX79ouugP1fJrPSBXHkF7h8X2EZu5TiaCMkcyA9g10=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=e0103KsCYbaAehiIq0PFdmFnszRk+Me0A9S3GOcX+40CpMyMB7C9rdL2EfUugTjRF
- AwLU1pXbl7WO/vswZXeCNRyx5V9zDOYlMA9ncVLMLZPs7ZUej1oiu0pZf37vibEx29
- 4E8cYp0bUQIpv5uQm2URkVs4Re/fnVLN//8HpM846HwjBVJxIIVGgbUIXQ7ORCKAiQ
- JlDlGmWzvc3/+eWLNqGMK8KjF/tpkSf2Zba6RZj8/6pEmoAeiJ5vc3pRIeAQ6KnPFU
- If7PM1c6K8NuAsSfrDkwCzoklMZBfo2mYRCXV/fDWHoCNUaObMig+W/3SDzVL/71zM
- 2nUTCnsS0Co1A==
-Message-ID: <sashiko-outbox-269432@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] drm/amd/display: only cap USB4 DSC at 8 bpp when
- tunnels share a port
-To: "Andrei Rusu de Castro" <arc@empyreal.works>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261214-amdgpu-usb4-dsc-1-5b92e310@empyreal.works>
-References: <20261214-amdgpu-usb4-dsc-cover-5b92e310@empyreal.works>
- <20261214-amdgpu-usb4-dsc-1-5b92e310@empyreal.works>
-Content-Type: text/plain; charset=utf-8
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9E27510FA51;
+	Mon, 14 Dec 2026 20:27:43 +0000 (UTC)
+Received: from BYAPR05CU005.outbound.protection.outlook.com
+ (mail-westusazon11010039.outbound.protection.outlook.com [52.101.85.39])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1A4E610FA51
+ for <amd-gfx@lists.freedesktop.org>; Mon, 14 Dec 2026 20:27:37 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=UuKg5r55omjaI3OqYBwqOZc/Uj9pFZE0yl/m75yrAkN/PeSQIood50OE76ByploqFPEgImuIvyxjn6sLb92Zj7Uw3ZVRygb112xuI/5fbNO39LcFEOPWq4dcU3oH7qM0kpdxa4Bk2SY6Uz3iY+X3SYqsa7OntpMWx1jLZU7yptzPWuq8yZSHuKAurjGVdcPn65vsdhf3AEaoy/z1grIVxCK1GqLJmN90MVAciYL7A6z8ulQDPOEVZJVkC/O2Ede4htE4ue2tKOeZ8CB6BJzWqtaQFXI9Eaj4XgSs3QVO+78xVyjgEkNt1KOLsq9utYHpCD8FUN8ZdBUGjvTb4p5wRQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=4a5nmpCT+KIiiueN64N5x59cJG3CWiACL12KV2DBnc8=;
+ b=sRYLr88LJaUgIVXQJfLuovpNtSND7asosbzcHPzc7LQgjo2qAtCH1ep2FCMuZ0O272c/uZRkKbfXq3TgV6cMtVwI8aFCcJhWavNM8rOihsiYWztIeZILsz2/7idYEfVhPDr0EDB1LIq3aoN8tLOi197H6P1Pvd7wJOvqF8IfD9XM7tvv5P7YxZ8kPgQSrEGSvGn25BVxdr7AHuLA5hAZ2LfBjmnP6jb/20dCJEgAuOKGVwKjplcw0AF7AVXzYOwRdIy3mktKikM/0OrunthWd00ICM0PHR9e8d2av9pF1myyncS5Cn9nbltczL1N+daZWtg7Mw3ts9ifs49I3CWf7Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=4a5nmpCT+KIiiueN64N5x59cJG3CWiACL12KV2DBnc8=;
+ b=dpnQGxIA2WkJ8n/VobBCGlLtl8NGaqDC5FXJWJOTE6OmyUHZyuEkWui6Pa+BJgcVPwap0Aojd7jJaA6eF/R/0yv5iEXuX3tDJ0zKgrJt5L6z0vVPPhWaQTjnUHN5xWD27i1RpUgXF8sL0HJRRu1nid1KuKu+8TouYgDGs2LVWo8=
+Received: from SA3PR12MB214768.namprd12.prod.outlook.com
+ (2603:10b6:806:53d::12) by LV0PR12MB193244.namprd12.prod.outlook.com
+ (2603:10b6:408:3f0::11) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.17; Mon, 14 Dec
+ 2026 20:27:34 +0000
+Received: from SA3PR12MB214768.namprd12.prod.outlook.com
+ ([fe80::fece:244b:def:9ab0]) by SA3PR12MB214768.namprd12.prod.outlook.com
+ ([fe80::fece:244b:def:9ab0%4]) with mapi id 15.21.0709.015; Mon, 14 Dec 2026
+ 20:27:34 +0000
+From: "Sierra Guiza, Alejandro (Alex)" <Alex.Sierra@amd.com>
+To: "Chen, Michael" <Michael.Chen@amd.com>, "amd-gfx@lists.freedesktop.org"
+ <amd-gfx@lists.freedesktop.org>
+Subject: RE: [PATCH] drm/amdgpu: send MES limit_single_process change on the
+ scheduler pipe
+Thread-Topic: [PATCH] drm/amdgpu: send MES limit_single_process change on the
+ scheduler pipe
+Thread-Index: AQHdjAk8LlIa+2vtcUCe2sdLzkumMbdc+uuQ
+Date: Mon, 14 Dec 2026 20:27:34 +0000
+Message-ID: <SA3PR12MB21476836791559815B721DB1D3FD502@SA3PR12MB214768.namprd12.prod.outlook.com>
+References: <20261214202456.259178-1-michael.chen@amd.com>
+In-Reply-To: <20261214202456.259178-1-michael.chen@amd.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+msip_labels: MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Enabled=True;
+ MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_SiteId=3dd8961f-e488-4e60-8e11-a82d994e183d;
+ MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_SetDate=2026-12-14T20:27:10.0000000Z;
+ MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Name=AMD General
+ v26; MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_ContentBits=3;
+ MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Method=Standard
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: SA3PR12MB214768:EE_|LV0PR12MB193244:EE_
+x-ms-office365-filtering-correlation-id: bbec4be3-5ab7-4442-3d44-08df5a20afd5
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;
+ ARA:13230040|366016|23010399003|1800799024|376014|22082099003|18002099003|38070700021|10067099003|261009223027099003|261102123227099003|261026140227099003|261021121427099003|261022105027099003|261028144727099003|261022075727099003|11063799006|56012099006;
+x-microsoft-antispam-message-info: SBaPOg1YF9aaIlXm6hXHEh00LG+4U4Ur3Z6tKCJ6dqk36DN3U4r2mKI7Guz19GzrPAkI7ksvVTaoMo8HGq7D6+IQbscGFBDfNGRRZ9iXSlGg4th6JDyoQj/dT3Q5kbHAoKlSyHnSr658k3TG2WD+utZA5BlatSfY7KWXbaBlz5jBXTdYtVCWkwkRgXONI6QyfJ3XZJnPJLbXANxjSKqtXmZesn6jahGa+wAWkVGPIxlAb70XD43FxxXJF56qR9GeE/1D9D0w9kNJpoGW+FYlEhvMyTybVOF5SA8Op1Tv6FM4OZnNAKk+BpPNDnc/3RrqIbX1jeLt60ODGj5BLZ2C1rl9WUYCS56NpNhyjMYjPxtJyu6osnM3SsIbN+i6itmSAIlcBw73N23Kc/ChEeGi/HmwDHDdBQOE71Kfmtl88w1p8g7DraJz7/bA9Ya95DzdjbJFOGyjTi8qwYiunLSJfGcVcG2m71cO+HkyoDX4mKxM5qrHDt1pzA5SzFbOFDEp+wUHJGGKiD1B1UA+19JjK49hKV6t67xAOMT7qiQAMO9sfa0C1WlKI68yCm5AFwu70zRJIeu2Njn7C/cvDAIH6MOkTNDuynpveb3H1M/15Tae9WjIW50LyypS1W7pzexJsUOiDQvFpGX+y51o3on2qyK39ZhmBLU5Ix6VXIrutPLnR/HFL4Ef1dZ9yaIi8mwb+Ev6ldI+6bzONrRVMQ/pCOvzgXewm06cGeF953ULtVk=
+x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:SA3PR12MB214768.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(22082099003)(18002099003)(38070700021)(10067099003)(261009223027099003)(261102123227099003)(261026140227099003)(261021121427099003)(261022105027099003)(261028144727099003)(261022075727099003)(11063799006)(56012099006);
+ DIR:OUT; SFP:1101; 
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?BC7Uuqjmw+K2Sp7aeJT2H5Xid7LhPOdSzzirB8J785XWO4f9pa/BBspqjQ2g?=
+ =?us-ascii?Q?cMVebVuRJUjMY+SBc5KO3lWkXtir44qqXDKmNmz5le3k9uEHidJYgRf98AvO?=
+ =?us-ascii?Q?iBZjE3anNbK51IdIwySleTC1TrY+z4Ytad+l9XziVQ/jq7usUPyhUcsr5KoW?=
+ =?us-ascii?Q?GigHq6yKF+LZxBW9ELdarKwfKtlVdVfcG8y6NC2OmVynDP4DkkKKhypFH3gV?=
+ =?us-ascii?Q?iRcxPFe07dS0oDRCf9yYm6YM+kLgtWsYmHdzgAqOZBh5GL9DtZTR+sERcaCf?=
+ =?us-ascii?Q?k6adRHXDdHtie3SZgxeLso5uNiWLRKY4c2EJIXIzA1JVD0N1SQZC56CThh/N?=
+ =?us-ascii?Q?E9e79gLuKskp9gEqseDMHoEsxq3dNzUnOyhwTNuPrg6ZAlmqYH9QczdugH4Y?=
+ =?us-ascii?Q?OZ3tTwPaz5AvvhNyoCjCzSTJPNe7UXsupmqtI0LejcVrUNsyvoW/TfTij2i2?=
+ =?us-ascii?Q?ggv1N//60E5qTavXmkNItlM81FtkEpWaI++LAC5jIYJZceFO2YM2FYf6Kysy?=
+ =?us-ascii?Q?1Sm+NUYGX3ptO1FGH5YnKf7S5ewWlwmCadw6c8EXdHR6WIf+Nhz3C5G60oDh?=
+ =?us-ascii?Q?8hhJfWXE5PdTTGYXzQj0X6kEjjdQitYdm1Uun2jVM48cTb1jkgpzvfu4rKLN?=
+ =?us-ascii?Q?qLxz4he6QB6Ek1w0bHMNdnUf18kP7OP0W1obyOp6OEPym3WPUNZoxVKbSKPD?=
+ =?us-ascii?Q?qRszOoS1aIoaRO0qVB6zOTW8MBMRIXUv2nbUPxbyMh7biHfOaOto+RMcz7pZ?=
+ =?us-ascii?Q?x5hQr81aYnt8PVpxHjFsW2GUsLorWnLyCsdzybpFjGft6B8M7Vqe8o+1h6SM?=
+ =?us-ascii?Q?tVMoJIaBEt1Ne9YUo+VFOjZx700Eo7nMiqBzolxKmHAFUVAeQSF7N7k79pMV?=
+ =?us-ascii?Q?Ft3G/XwvuxwCfdrS5IXq1Re/NVvMaL5/n7kj4RHaIXwhIpsM2OjOURQDPeQv?=
+ =?us-ascii?Q?JDDKjm31pldwbzfwZm/qWA5Z+1WdnWzIt1mB2u8wZ47ktbOXJBw4XiBNhoWM?=
+ =?us-ascii?Q?Y9fumDFsEzPrUR5lqAZIORWDZDAAGtxTUj+11W7jH5ZHCnPEFJID7Dnz5rMR?=
+ =?us-ascii?Q?ddKRFaLxWJ8Dyp8hOJvVvab+QNp8s3kRElc2mZRtN1rkLewJ8nysihx1hCk+?=
+ =?us-ascii?Q?jgFFD0367eO/OpQ463EpeBTpcsVW02UAjwsdyrQeEEJxn+P/oawfN0X7jcmP?=
+ =?us-ascii?Q?C84M6iCAi2jnTGJRdk+8MO3fZ/Z7pve26+aVL/wIXzejM7f2XIIj0sZyH58a?=
+ =?us-ascii?Q?NHEr8LadptnmOfX95xG+SJ+kCTyY5TD61LAnzjr4DluOC9/kYHqUZR+enYR3?=
+ =?us-ascii?Q?JVQbbmIZdQ+iaNzQALezsdjzO2U4Rl9XA/VbCVHnywz45Jd7qszJy0Rmk7uW?=
+ =?us-ascii?Q?5nlkAYn4RqVQC74rIHvuZUDw17yYKwhBABdNXV4mQVpD5APT40l6DgpwPIL1?=
+ =?us-ascii?Q?FF78N1WNdwUu8pnyeJp/hl99xOpzUSq6xhkp/kL4uL5NC0Vv4z02yLHh8fxX?=
+ =?us-ascii?Q?W2DS750SCdugSW6ByLx7chP4dw839CaFU89N/iFtyTHfiAFVWHaUM0oTIeT2?=
+ =?us-ascii?Q?GSsmNs2QDftNvwhnI9MQMF88zkEiS388oZUlt27qnkcJ/oEeNmXREdn97Oxw?=
+ =?us-ascii?Q?stxkc+UyRF3djLc2c+D2rayVBVr5ER0siscDHNCnDtgjgvWUVaSAoMSeaDmH?=
+ =?us-ascii?Q?s63VvRB/2vpeYc0MXk7uoLBAZucK/wRlZQjV1/kghem12M5C?=
+Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 20:26:29 +0000
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: SA3PR12MB214768.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: bbec4be3-5ab7-4442-3d44-08df5a20afd5
+X-MS-Exchange-CrossTenant-originalarrivaltime: 14 Dec 2026 20:27:34.5295 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: 5kM5z4mF4VjzkaoXno7a9pMXP/ktgf6QSPQ47SWM2DigLPPXgdkGXOBHPAJrphlEhCQR1zsoU++kOTP5eNc4IA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV0PR12MB193244
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,435 +125,53 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 11 potential
-issues to consider:
-- [High] drm/amd/display: forced MST modeset bypasses
-  dm_encoder_helper_atomic_check()
-- [High] drm/amd/display: add_affected_mst_dsc_crtcs() runs before
-  connectors added
-- [High] drm/amd/display: unlocked crtc->state UAF in
-  amdgpu_dm_crtc_active_link()
-- [Medium] drm/amd/display: DPIA helpers fail to link without
-  CONFIG_DRM_AMD_DC_FP
-- [Medium] drm/amd/display: amdgpu_dm_crtc_active_link() gates shared
-  port on active
-- [Medium] drm/amd/display: amdgpu_dm_dpia_links_share_usb4_port() can
-  fail open
-- [Medium] drm/amd/display: dm_update_dpia_dsc_streams() modesets
-  non-DSC streams
-- [Medium] drm/amd/display: usb4_driver_id is zero in DPIA shared-port
-  check
-- [Medium] drm/amd/display: data race reading usb4_dp_tun_info and
-  bw_alloc_enabled
-- [Low] drm/amd/display: dm_update_dpia_dsc_streams() locks all CRTCs
-  without DPIA
-- [Low] drm/amd/display: stale link fallback in
-  amdgpu_dm_crtc_active_link()
---
+AMD General
 
-commit 6b09ace2f24cc927828d980245cf64389839c621
-Author: Andrei Rusu de Castro <arc@empyreal.works>
+Reviewed-by: Alex Sierra <alex.sierra@amd.com>
 
-drm/amd/display: only cap USB4 DSC at 8 bpp when tunnels share a port
+> -----Original Message-----
+> From: Chen, Michael <Michael.Chen@amd.com>
+> Sent: Monday, December 14, 2026 2:25 PM
+> To: amd-gfx@lists.freedesktop.org
+> Cc: Sierra Guiza, Alejandro (Alex) <Alex.Sierra@amd.com>
+> Subject: [PATCH] drm/amdgpu: send MES limit_single_process change on the
+> scheduler pipe
+>
+> MESAPI_MISC__CHANGE_CONFIG was submitted on the KIQ pipe. Force it to
+> AMDGPU_MES_SCHED_PIPE, which is the scheduler that enforces
+> limit_single_process.
+>
+> Signed-off-by: Michael Chen <michael.chen@amd.com>
+> ---
+>  drivers/gpu/drm/amd/amdgpu/mes_v12_1.c | 2 ++
+>  1 file changed, 2 insertions(+)
+>
+> diff --git a/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c
+> b/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c
+> index 54657c958dc5..a64dc96a01c8 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c
+> @@ -660,6 +660,8 @@ static int mes_v12_1_misc_op(struct amdgpu_mes
+> *mes,
+>
+>       MESAPI_MISC__CHANGE_CONFIG_OPTION_LIMIT_SINGLE_PROCESS;
+>               misc_pkt.change_config.option.bits.limit_single_process =3D
+>                       input->change_config.option.limit_single_process;
+> +             /* The scheduler pipe is the one that enforces this. */
+> +             pipe =3D AMDGPU_MES_SCHED_PIPE;
+>               break;
+>       case MES_MISC_OP_SETUP_MES_DBGEXT:
+>               /* The log buffer attaches to the pipe that receives this p=
+acket.
+> */
+> --
+> 2.34.1
 
-This commit limits the 8 bpp DSC target cap on USB4 DPIA links without
-bandwidth allocation to cases where another active DPIA link shares the
-same USB4 host router and root port.  It also adds a check in
-amdgpu_dm_atomic_check() to force modesets on surviving DPIA streams when
-their shared-port state changes.
-
-> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/=
-gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-> index 604d458dd2da3..2c8a28156b65c 100644
-> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-
-[ ... ]
-
-> @@ -6544,6 +6551,71 @@ STATIC_IFN_KUNIT int add_affected_mst_dsc_crtcs(st=
-ruct drm_atomic_commit *state,
->  }
->  EXPORT_IF_KUNIT(add_affected_mst_dsc_crtcs);
-> =20
-> +/*
-> + * Without USB4 bandwidth allocation, a USB4 DPIA link keeps its full DS=
-C range
-> + * unless another active DPIA link shares the same USB4 host router and =
-root
-> + * port. When a modeset changes which tunnels are active, lock all CRTCs=
- so
-> + * active-tunnel checks are serialized and force a modeset on any surviv=
-ing
-> + * DPIA stream whose shared-cap state flips in either direction.
-> + */
-> +static int dm_update_dpia_dsc_streams(struct drm_atomic_commit *state)
-> +{
-> +	struct drm_crtc_state *new_crtc_state;
-> +	struct drm_crtc *crtc;
-> +	bool modeset =3D false;
-> +	int i, ret;
-> +
-> +	for_each_new_crtc_in_state(state, crtc, new_crtc_state, i) {
-> +		if (drm_atomic_crtc_needs_modeset(new_crtc_state)) {
-> +			modeset =3D true;
-> +			break;
-> +		}
-> +	}
-> +
-> +	if (!modeset)
-> +		return 0;
-> +
-> +	drm_for_each_crtc(crtc, state->dev) {
-> +		ret =3D drm_modeset_lock(&crtc->mutex, state->acquire_ctx);
-> +		if (ret)
-> +			return ret;
-> +	}
-
-[Severity: Low]
-Does dm_update_dpia_dsc_streams() need to lock every CRTC on GPUs that have
-no USB4 DPIA links?
-
-On discrete DCN2+ GPUs and non-USB4 APUs (dc->res_pool->usb4_dpia_count =3D=
-=3D 0),
-this acquires crtc->mutex for every CRTC early in amdgpu_dm_atomic_check(),
-serializing concurrent page flips and cursor updates on unaffected CRTCs ev=
-en
-for commits that never need global locks, such as FreeSync video mode refre=
-sh
-switches or early-failing test-only checks.  Returning early when
-dc->res_pool->usb4_dpia_count is zero would avoid this contention.
-
-> +	drm_for_each_crtc(crtc, state->dev) {
-> +		const struct drm_crtc_state *cur_state;
-> +		const struct dc_link *link;
-> +		bool shared;
-> +
-> +		new_crtc_state =3D drm_atomic_get_new_crtc_state(state, crtc);
-> +		if (new_crtc_state && drm_atomic_crtc_needs_modeset(new_crtc_state))
-> +			continue;
-> +
-> +		cur_state =3D new_crtc_state ? new_crtc_state : crtc->state;
-> +		link =3D amdgpu_dm_crtc_active_link(state, crtc, cur_state);
-> +		if (!link || link->ep_type !=3D DISPLAY_ENDPOINT_USB4_DPIA ||
-> +		    link->dpia_bw_alloc_config.bw_alloc_enabled)
-> +			continue;
-> +
-> +		shared =3D amdgpu_dm_dpia_port_shared_active(state->dev, state,
-> +							   link);
-> +		if (to_dm_crtc_state(cur_state)->dpia_dsc_capped =3D=3D shared)
-> +			continue;
-> +
-> +		new_crtc_state =3D drm_atomic_get_crtc_state(state, crtc);
-> +		if (IS_ERR(new_crtc_state))
-> +			return PTR_ERR(new_crtc_state);
-> +
-> +		new_crtc_state->mode_changed =3D true;
-> +		to_dm_crtc_state(new_crtc_state)->mode_changed_independent_from_dsc =
-=3D true;
-
-[Severity: Medium]
-Can this force a full modeset on surviving DPIA displays that do not use DS=
-C?
-
-dm_update_crtc_state() sets dpia_dsc_capped without checking
-new_stream->timing.flags.DSC or DSC support, and when bw_alloc_enabled is
-false, the shared flag only caps max_target_bpp without setting
-force_dsc_when_not_needed.  Flipping shared cannot change an uncompressed
-stream (or a DSC stream already at or below 8 bpp), yet setting mode_changed
-causes the disable pass of dm_update_crtc_state() to tear down the old stre=
-am
-and defeat the dc_is_stream_unchanged() fast path, causing unnecessary
-blanking and flicker.
-
-[Severity: High]
-For a surviving non-DSC MST display, can forcing mode_changed =3D true here
-bypass dm_encoder_helper_atomic_check() and leave mst_mgr out of the atomic
-state?
-
-drm_atomic_helper_check_modeset() already ran before
-dm_update_dpia_dsc_streams(), so dm_encoder_helper_atomic_check() is skipped
-for the newly added CRTC.  Because add_affected_mst_dsc_crtcs() sees no
-connectors in state yet and compute_mst_dsc_configs_for_state() skips sinks
-where is_dsc_supported is false, drm_atomic_get_mst_topology_state() is nev=
-er
-called for that hub.
-
-As a result, mst_mgr->base.lock is never acquired (do_aquire_global_lock()
-does not lock private objects), mst_state is never duplicated, and
-drm_dp_mst_atomic_wait_for_dependencies() skips the topology.  During commit
-tail, dm_helpers_dp_mst_write_payload_allocation_table() then tears down and
-re-adds the payload directly against the live mst_mgr->base.state without M=
-ST
-locking or commit synchronization.
-
-> +
-> +		ret =3D add_affected_mst_dsc_crtcs(state, crtc);
-> +		if (ret)
-> +			return ret;
-> +	}
-
-[Severity: High]
-Is add_affected_mst_dsc_crtcs() always a no-op here?
-
-This loop skips CRTCs that already need a modeset, so a surviving CRTC added
-via drm_atomic_get_crtc_state() does not have its connectors in state yet;
-drm_atomic_add_affected_connectors() only runs later in
-amdgpu_dm_atomic_check().  Because add_affected_mst_dsc_crtcs() only walks
-for_each_oldnew_connector_in_state(), it never finds the connector and
-silently returns 0.
-
-Sibling MST DSC CRTCs on the same hub are therefore not pulled into state a=
-nd
-are skipped by compute_mst_dsc_configs_for_link() when new_conn_state is
-NULL.  When disabling a peer DPIA tunnel, drm_dp_mst_update_slots() can also
-be skipped for the surviving hub, risking MST bandwidth miscalculation or
-display failure.
-
-[ ... ]
-
-> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c =
-b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-> index c0ff0e1788ffa..85028b51c375a 100644
-> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-> @@ -1270,9 +1270,99 @@ static void apply_dsc_policy_for_edp(struct amdgpu=
-_dm_connector *aconnector,
->  	}
->  }
-> =20
-> +/*
-> + * Two USB4 DPIA links contend for tunnel bandwidth only when they belon=
-g to
-> + * the same USB4 host router (usb4_driver_id) and, when router topology =
-IDs
-> + * are populated, the same root downstream port (usb4_topology_id[0]).
-> + */
-> +bool amdgpu_dm_dpia_links_share_usb4_port(const struct dc_link *a,
-> +					  const struct dc_link *b)
-> +{
-> +	const struct dpcd_usb4_dp_tunneling_info *ta, *tb;
-> +
-> +	if (!a || !b || a =3D=3D b ||
-> +	    a->ep_type !=3D DISPLAY_ENDPOINT_USB4_DPIA ||
-> +	    b->ep_type !=3D DISPLAY_ENDPOINT_USB4_DPIA)
-> +		return false;
-> +
-> +	ta =3D &a->dpcd_caps.usb4_dp_tun_info;
-> +	tb =3D &b->dpcd_caps.usb4_dp_tun_info;
-> +	if (ta->usb4_driver_id !=3D tb->usb4_driver_id)
-> +		return false;
-> +
-> +	if (ta->usb4_topology_id[0] && tb->usb4_topology_id[0] &&
-> +	    ta->usb4_topology_id[0] !=3D tb->usb4_topology_id[0])
-> +		return false;
-> +
-> +	return true;
-> +}
-
-[Severity: Medium]
-Do the three new USB4 DPIA helpers fail to link when CONFIG_DRM_AMD_DC_FP is
-disabled?
-
-amdgpu_dm_dpia_links_share_usb4_port(), amdgpu_dm_crtc_active_link(), and
-amdgpu_dm_dpia_port_shared_active() are defined inside the
-#if defined(CONFIG_DRM_AMD_DC_FP) block even though none of them use floati=
-ng
-point.  amdgpu_dm.c calls them unconditionally (and amdgpu_dm_mst_types.c
-calls amdgpu_dm_dpia_port_shared_active() when KUnit is enabled without
-CONFIG_DRM_AMD_DC_FP), which breaks linking on architectures without kernel
-FPU support or Clang builds on arm64, loongarch, and riscv.  Moving these
-three helpers outside the CONFIG_DRM_AMD_DC_FP guard would fix the build.
-
-[Severity: Medium]
-Can amdgpu_dm_dpia_links_share_usb4_port() fail open when
-dp_tun_cap.bits.dp_tunneling is false or tunneling metadata is stale?
-
-dpcd_get_tunneling_device_data() returns on a DPCD read error or when
-dp_tunneling is false (such as TBT3 compatibility mode) without clearing
-usb4_driver_id or usb4_topology_id[], and link_disconnect_sink() never clea=
-rs
-usb4_dp_tun_info on unplug.  If one DPIA link on a shared port lacks valid
-tunneling metadata or retains a stale usb4_topology_id[0] from an earlier
-port, this returns false and drops the 8 bpp cap, reintroducing the tunnel
-oversubscription fixed by 0d7ee3341609 ("drm/amd/display: Cap DSC bpp for
-USB4 DP tunnels").
-
-[Severity: Medium]
-Does usb4_driver_id actually distinguish separate USB4 host routers when DP
-bandwidth allocation mode is unavailable?
-
-In the Linux USB4 connection manager, tb_dp_pre_activate() returns early
-before calling usb4_dp_port_set_cm_id() whenever
-usb4_dp_port_bandwidth_mode_supported() is false, leaving DP_USB4_DRIVER_ID
-at 0 on pre-DCN4.2 multi-host-router APUs.  Two displays connected to
-separate USB4 controllers on the same root port index (or with
-usb4_topology_id[0] =3D=3D 0) will both see usb4_driver_id =3D=3D 0 and be
-misclassified as sharing a port, staying capped at 8 bpp.
-
-DC already provides dc_get_host_router_index() to identify each DPIA link's
-physical host router without depending on usb4_driver_id.
-
-[Severity: Medium]
-Is there a data race reading usb4_dp_tun_info and bw_alloc_enabled without
-dc_lock or hpd_lock?
-
-Hotplug detection (dc_link_detect()) updates these fields under hpd_lock and
-dc_lock without DRM modeset locks, while atomic check reads them under only
-DRM modeset locks:
-
-CPU0                              CPU1
-handle_hpd_irq_helper()
-  mutex_lock(&hpd_lock)
-  mutex_lock(&dc_lock)
-  dpcd_get_tunneling_device_data()
-    usb4_driver_id =3D new_id
-    ... blocking DPCD AUX reads ...
-                                  amdgpu_dm_atomic_check()
-                                    amdgpu_dm_dpia_links_share_usb4_port()
-                                      reads new usb4_driver_id +
-                                      stale usb4_topology_id[0]  <-- torn r=
-ead
-    usb4_topology_id[] =3D new_topo
-
-Similarly, link_dpia_enable_usb4_dp_bw_alloc_mode() resets bw_alloc_enabled
-to false across four blocking DPCD AUX reads before restoring it to true, so
-apply_dsc_policy_for_stream() and dm_update_crtc_state() can observe opposi=
-te
-values and persist a dpia_dsc_capped flag that disagrees with the stream's
-DSC policy.
-
-> +
-> +const struct dc_link *
-> +amdgpu_dm_crtc_active_link(struct drm_atomic_commit *state,
-> +			   struct drm_crtc *crtc,
-> +			   const struct drm_crtc_state *crtc_state)
-> +{
-> +	const struct dc_stream_state *stream;
-> +
-> +	if (!crtc_state || !crtc_state->enable || !crtc_state->active)
-> +		return NULL;
-
-[Severity: Medium]
-Should amdgpu_dm_crtc_active_link() gate shared-port accounting on
-crtc_state->enable rather than crtc_state->active?
-
-Per struct drm_crtc_state, enable controls shared resource reservations whi=
-le
-active controls DPMS power state, and drivers must not release shared
-resources when active becomes false while enable stays true.  Returning NULL
-for a DPMS-off CRTC causes a DPMS off on one display to pull an untouched
-sibling display on the same USB4 port into the commit and force a full
-modeset, followed by another full modeset on DPMS on.
-
-> +
-> +	if (state) {
-> +		struct drm_connector *conn;
-> +		struct drm_connector_state *conn_state;
-> +		int i;
-> +
-> +		for_each_new_connector_in_state(state, conn, conn_state, i) {
-> +			struct amdgpu_dm_connector *aconn;
-> +
-> +			if (conn_state->crtc !=3D crtc ||
-> +			    conn->connector_type =3D=3D DRM_MODE_CONNECTOR_WRITEBACK)
-> +				continue;
-> +
-> +			aconn =3D to_amdgpu_dm_connector(conn);
-> +			return aconn->mst_root ?
-> +				aconn->mst_root->dc_link : aconn->dc_link;
-> +		}
-> +	}
-> +
-> +	stream =3D to_dm_crtc_state(crtc_state)->stream;
-> +	if (!stream && crtc->state)
-> +		stream =3D to_dm_crtc_state(crtc->state)->stream;
-> +
-> +	return stream ? stream->link : NULL;
-> +}
-
-[Severity: Low]
-If an active CRTC switches directly from a USB4 DPIA connector to a writeba=
-ck
-connector, does skipping DRM_MODE_CONNECTOR_WRITEBACK fall through to the
-stale DPIA stream->link?
-
-Because continue skips the writeback connector instead of returning NULL,
-execution falls through to to_dm_crtc_state(crtc_state)->stream (or
-crtc->state->stream), which still points to the committed old DPIA stream.
-amdgpu_dm_dpia_port_shared_active() then falsely reports the USB4 port as
-still shared and leaves a sibling display stuck at 8 bpp until another
-modeset occurs.
-
-> +
-> +bool amdgpu_dm_dpia_port_shared_active(struct drm_device *dev,
-> +				       struct drm_atomic_commit *state,
-> +				       const struct dc_link *link)
-> +{
-> +	struct drm_crtc *crtc;
-> +
-> +	if (!dev || !state || !link ||
-> +	    link->ep_type !=3D DISPLAY_ENDPOINT_USB4_DPIA)
-> +		return false;
-> +
-> +	drm_for_each_crtc(crtc, dev) {
-> +		const struct drm_crtc_state *crtc_state;
-> +		const struct dc_link *other;
-> +
-> +		crtc_state =3D drm_atomic_get_new_crtc_state(state, crtc);
-> +		if (!crtc_state)
-> +			crtc_state =3D crtc->state;
-> +
-> +		other =3D amdgpu_dm_crtc_active_link(state, crtc, crtc_state);
-> +		if (amdgpu_dm_dpia_links_share_usb4_port(link, other))
-> +			return true;
-> +	}
-> +
-> +	return false;
-> +}
-
-[Severity: High]
-Can reading crtc->state here trigger a use-after-free when a CRTC is not in
-state?
-
-Reading another CRTC's crtc->state (and stream->link in
-amdgpu_dm_crtc_active_link()) requires holding crtc->mutex, which
-dm_update_dpia_dsc_streams() only acquires when a modeset is already pendin=
-g.
-On a non-modeset commit (such as a color-management or VRR update on an MST
-hub CRTC and an SST USB4 DPIA CRTC), pre_validate_dsc() still reaches
-apply_dsc_policy_for_stream() -> amdgpu_dm_dpia_port_shared_active() before
-do_aquire_global_lock() without locking other CRTCs:
-
-CPU0                              CPU1
-amdgpu_dm_atomic_check()
-  dm_update_dpia_dsc_streams()
-    !modeset -> returns 0
-  pre_validate_dsc()
-    ...
-    amdgpu_dm_dpia_port_shared_active()
-      crtc_state =3D crtc2->state
-                                  nonblocking fast flip on crtc2
-                                    drm_atomic_helper_swap_state()
-                                    amdgpu_dm_crtc_destroy_state()
-                                      dc_stream_release(cur->stream)
-                                      kfree(old_state)
-      amdgpu_dm_crtc_active_link()
-        crtc_state->enable        <-- use-after-free
-
-The same unlocked read can also occur via dsc_force_changed (which sets
-mode_changed after dm_update_dpia_dsc_streams() already ran) or when
-dc_resource_is_dsc_encoding_supported() is false (where
-dm_update_crtc_state() still calls amdgpu_dm_dpia_port_shared_active()).
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-amdgpu-usb=
-4-dsc-cover-5b92e310@empyreal.works?part=3D1
