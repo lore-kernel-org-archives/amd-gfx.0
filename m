@@ -2,64 +2,75 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E765F606A326
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBF22606A31F
 	for <amd-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 08:05:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=integralblue.com header.i=@integralblue.com header.a=rsa-sha256 header.s=s202612 header.b=UcndF5lg
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HXlsjBnN
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BA38310FC10;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7D05410FC09;
 	Tue, 15 Dec 2026 08:05:19 +0000 (UTC)
-Received: from smtpauth.rollernet.us (smtpauth.rollernet.us [208.79.240.5])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 78C7D10FAB9;
- Mon, 14 Dec 2026 21:26:14 +0000 (UTC)
-Received: from smtpauth.rollernet.us (localhost [127.0.0.1])
- by smtpauth.rollernet.us (Postfix) with ESMTP id EF0F8280085F;
- Mon, 14 Dec 2026 13:26:08 -0800 (PST)
-Received: from irrational.integralblue.com
- (pool-173-76-3-207.bstnma.fios.verizon.net [173.76.3.207])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (Client did not present a certificate)
- by smtpauth.rollernet.us (Postfix) with ESMTPSA;
- Mon, 14 Dec 2026 13:26:08 -0800 (PST)
-Received: by irrational.integralblue.com (Postfix, from userid 1000)
- id 031574A4C05; Mon, 14 Dec 2026 16:25:55 -0500 (EST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=integralblue.com;
- s=s202612; t=1797283556;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=Nu/srrEw7bdijchM3QNgSN2yjRJwdOJU5Ymjwi9BLhc=;
- b=UcndF5lgMlZU+SLvj69ggbXM8DX49GlTu9FZgEiIrgZOgqMUXG5D8VZvGo3iVeugztg/O2
- MShq7YR8iXNfLhaTmZWS59rK0Pkli0++QOUqamK8DQwxjvjDJ6FnKF5fUP+L+RJjq9M4xq
- hUTNkaIKefM5RvBw4ZBZxhtZbDvvghcEzizZPRUdFV+WLuHzOBKpcBTEpqpiHV9ES9exOW
- OeLe9zC8p0Y0pt0HB7btsQY5tP0mT0PJ8qfHjijXF16CPYrW4FXiJ6QlurQaxdAO4nr8gY
- ydkcdmzE0QIJgzEHbaVi4G60dJAsHNXkr603aE9P6bFlzrzCXG66T3pGux7nfQlsrXzFX2
- aDEJvzeE7MXT8Aa2EsLyX+cQaEPDG7AzsKSiFXkNK1UvgBhyFnVyhm8IRfUvAEzDh8oWCV
- GnMHdV4WmB2mFHmOBedTKZE/eS/XS8qyNCFFRPtJ3DKfGnJpG4MR2s2p/XURDef7h/ifiA
- AcdEpB16BQN+5bklnlXyTTHxr+2smev+NxxQDC5mvoYISazvmlU9NZXnVQWrd0EDrbrjeX
- Sg+RCBgMNZIlJjFi+QsR0g0+zK7o3vlbBExEz4aXpgd1FmwBNkBCmzsN2nXF90k8zbh1mX
- 104j8P8H72EjnRZzXexc05zzVcQPFDgwiZuaYBecVju3C15MUrnWw=
-From: Craig Andrews <candrews@integralblue.com>
-To: Alex Deucher <alexander.deucher@amd.com>,
- =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- ZhenGuo Yin <zhenguo.yin@amd.com>,
- Craig Andrews <candrews@integralblue.com>
-Subject: [PATCH v2] drm/amdgpu: fail the guilty context's queued jobs on soft
- recovery
-Date: Mon, 14 Dec 2026 16:25:42 -0500
-Message-ID: <20261214212544.37708-1-candrews@integralblue.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <ed850bcc-6bde-4849-b6c5-148f1ace2fbe@amd.com>
-References: <ed850bcc-6bde-4849-b6c5-148f1ace2fbe@amd.com>
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A02BD10F9CF;
+ Mon, 14 Dec 2026 19:35:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797276956; x=1828812956;
+ h=from:to:cc:subject:date:message-id:in-reply-to:
+ references:mime-version:content-transfer-encoding;
+ bh=kEcelfhlnAWdm7uC/s5UMNP8bM69a8YrBNhPw6yEHT4=;
+ b=HXlsjBnNqQjRBrTLAiDmt4Jk6hrIi7yCe9+zBYFOvOMzmGJGhbn36lIO
+ 9BfIECe+2pBSxXwSHAqQFYpX1+NvveO4W2Rt1XZXMzkpSZUX8BzIrvJ+V
+ YGKPW17EfvV21A7DwzKpOgINiY4NB59yLxdatv7uxkt11+Lq5bEX6LVUn
+ O2zx6YSbLITeHkNVopMT7Cwz9vr/vzCPcb0jthJJD0AwexdfjcwfcijS9
+ a3bKgEPNReT4neDhbBA/URLw8dBmwMVYCM9Gwtm6a47J5cpQWw8sJo+d6
+ T/8T0+bGkdREVixWbidWruJBK2OYmiPnNKuAPmtxx2fa2S/ik9z7Tf8VK A==;
+X-CSE-ConnectionGUID: IAd/mGw9TPGF2QisO3+jww==
+X-CSE-MsgGUID: g7dqsSC3R8SMpItBXbVMAA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6334363"
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
+   d="scan'208";a="6334363"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+ by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 14 Dec 2026 11:35:56 -0800
+X-CSE-ConnectionGUID: jLKGrTlDRrCizSQt6JU0Wg==
+X-CSE-MsgGUID: 0fcEvigHRWClZ1PMMjMsGg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; d="scan'208";a="16663279"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost)
+ ([10.245.245.177])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 14 Dec 2026 11:35:49 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+To: linux-pci@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>,
+ Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>,
+ Rob Herring <robh@kernel.org>,
+ =?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kw@linux.com>,
+ Alex Deucher <alexander.deucher@amd.com>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+ Jani Nikula <jani.nikula@linux.intel.com>,
+ Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+ Rodrigo Vivi <rodrigo.vivi@intel.com>,
+ Tvrtko Ursulin <tursulin@ursulin.net>,
+ Matthew Brost <matthew.brost@intel.com>,
+ =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+ =?UTF-8?q?Micha=C5=82=20Winiarski?= <michal.winiarski@intel.com>,
+ =?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
+ intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
+ Anthony Pighin <anthony.pighin@nokia.com>, linux-kernel@vger.kernel.org
+Cc: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Subject: [PATCH v3 11/16] resource: Make resource_lock and resource tree
+ traversal available
+Date: Mon, 14 Dec 2026 21:32:54 +0200
+Message-ID: <20261214193310.1954-12-ilpo.jarvinen@linux.intel.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261214193310.1954-1-ilpo.jarvinen@linux.intel.com>
+References: <20261214193310.1954-1-ilpo.jarvinen@linux.intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Rollernet-Abuse: mailto:abuse@rollernet.us https://www.rollernet.us/policy
-X-Rollernet-Submit: Submit ID 19aceb.6b205ef0.de470.0
 X-Mailman-Approved-At: Tue, 15 Dec 2026 08:05:18 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -71,142 +82,115 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-18.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
 	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Soft recovery sets -ENODATA only on the fence of the timed out job. The
-jobs of the same context that are already on the ring then run normally
-and signal without an error.
+Code that needs to look at the resource tree to decide whether it can
+release a resource together with the resources underneath it has to
+traverse the tree, and both the check and the release must be done
+under resource_lock so that no resource gets added in between.
 
-The error is meant to be passed on to later jobs of the context:
-amdgpu_job_prepare_job() fails a job when the job popped before it
-has an error, and the CS ioctl fails when the last scheduled job has
-one. But the job after the timed out one is usually already on the
-ring, and the job after that is popped as soon as the timed out job
-signals, while the one before it still runs without an error. So the
-error is lost, and userspace keeps using the incomplete results of the
-killed job.
+Make resource_lock and resource_tree_next() available through ioport.h
+and move resource_tree_for_each() there. As resource_tree_next() is now
+public, assert that resource_lock is held.
 
-Reproduced on Polaris10 with a Vulkan compute dispatch that runs longer
-than lockup_timeout, with more submissions queued behind it:
-
-  amdgpu 0000:08:00.0: ring comp_1.1.0 timeout, but soft recovered
-
-About two thirds of the dispatch results are never written, but every
-later vkQueueSubmit() returns VK_SUCCESS. Without the extra queued
-submissions, the next vkQueueSubmit() returns VK_ERROR_DEVICE_LOST as
-expected.
-
-Before the soft recovery, also set the error on the scheduler fences of
-the unfinished jobs of the same context on this ring. Do it before the
-recovery, so that none of them can signal without the error in between.
-The next job then gets the error from amdgpu_job_prepare_job(), and so
-does every job after it.
-
-Fixes: 71eaac368dcc ("drm/amdgpu: add entity error check in amdgpu_ctx_get_entity")
-Closes: https://gitlab.freedesktop.org/drm/amd/-/issues/6294
-Signed-off-by: Craig Andrews <candrews@integralblue.com>
+Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 ---
-v2: rework as suggested by Christian König: instead of also checking
-older fences in amdgpu_ctx_get_entity(), fail the guilty context's jobs
-on the ring when the soft recovery happens.
+ include/linux/ioport.h | 21 +++++++++++++++++++++
+ kernel/resource.c      | 21 +++++++--------------
+ 2 files changed, 28 insertions(+), 14 deletions(-)
 
-The error is set on the scheduler (finished) fences, not on the
-hardware fences. A hardware fence error reaches the finished fence only
-when the job signals, but the job after it is popped as soon as the
-timed out job signals, so amdgpu_job_prepare_job() would still see no
-error there.
-
-This also changes what happens when the soft recovery fails: the
-context's jobs on the ring keep -ENODATA, so after a full GPU reset
-they are skipped instead of run again. That context is marked guilty in
-that case anyway.
-
-v1: https://lore.kernel.org/amd-gfx/20261213193223.66958-1-candrews@integralblue.com/
-
-Tested on an RX 580 (Polaris10) with kernel 7.3.8 (gentoo-sources;
-amdgpu_ring.c has the same soft recovery code as amd-staging-drm-next),
-Mesa RADV and the default lockup_timeout, using the reproducer attached
-to the issue. Each mode runs one dispatch for about 5 s and is soft
-recovered after 2 s; the "probe" step is one more vkQueueSubmit() after
-the dispatch:
-
-- 1 short job queued behind the dispatch: the probe returned
-  VK_SUCCESS before, VK_ERROR_DEVICE_LOST after.
-- 4 short jobs queued behind it: VK_ERROR_DEVICE_LOST after (not run
-  before the patch).
-- nothing queued behind it: VK_ERROR_DEVICE_LOST before and after.
-- llama.cpp (Vulkan) under VRAM pressure, the workload where I first
-  saw this: before, wrong output with no error (26k token prompt);
-  after, the request fails with ErrorDeviceLost (50k token prompt; at
-  26k this run had no soft recovery).
-
-No new warnings in the kernel log. Built with W=1, no warnings in
-amdgpu_ring.c.
-
-Not tested: other GPU generations, gang submits, and lockdep, KASAN or
-sparse.
-
-Tool use: the investigation, the reproducer, this patch and the
-changelog were made with an AI coding assistant (Claude Code with
-Claude Opus 5.5) in a session I directed. The tests ran on my machine.
-I reviewed the change and can answer questions about it.
-
- drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c | 28 ++++++++++++++++++++++++
- 1 file changed, 28 insertions(+)
-
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
-index 411c748..306fcb2 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
-@@ -428,6 +428,33 @@ void amdgpu_ring_emit_reg_write_reg_wait_helper(struct amdgpu_ring *ring,
- 	amdgpu_ring_emit_reg_wait(ring, reg1, mask, mask);
+diff --git a/include/linux/ioport.h b/include/linux/ioport.h
+index f38800fb957d..830d621907b7 100644
+--- a/include/linux/ioport.h
++++ b/include/linux/ioport.h
+@@ -14,6 +14,7 @@
+ #include <linux/bits.h>
+ #include <linux/compiler.h>
+ #include <linux/minmax.h>
++#include <linux/spinlock_types.h>
+ #include <linux/types.h>
+ /*
+  * Resources are tree-like, allowing
+@@ -241,6 +242,26 @@ extern struct resource ioport_resource;
+ extern struct resource iomem_resource;
+ extern struct resource soft_reserve_resource;
+ 
++/* Protects all resource trees */
++extern rwlock_t resource_lock;
++
++struct resource *resource_tree_next(struct resource *p, bool skip_children,
++				    struct resource *subtree_root);
++
++/*
++ * Traverse the resource subtree under @_root in pre-order, excluding
++ * @_root itself. With @_skip_children, only the children of @_root are
++ * traversed.
++ *
++ * Context: Caller must hold resource_lock.
++ *
++ * NOTE: '__p' is introduced to avoid shadowing '_p' outside of loop.
++ * And it is referenced to avoid unused variable warning.
++ */
++#define resource_tree_for_each(_root, _p, _skip_children)			\
++	for (typeof(_root) __root = (_root), __p = _p = __root->child;	\
++	     __p && _p; _p = resource_tree_next(_p, _skip_children, __root))
++
+ extern struct resource *request_resource_conflict(struct resource *root, struct resource *new);
+ extern int request_resource(struct resource *root, struct resource *new);
+ extern int release_resource(struct resource *new);
+diff --git a/kernel/resource.c b/kernel/resource.c
+index 52a6bb1a6e73..2c88a20a0539 100644
+--- a/kernel/resource.c
++++ b/kernel/resource.c
+@@ -58,17 +58,21 @@ struct resource soft_reserve_resource = {
+ 	.flags	= IORESOURCE_MEM,
+ };
+ 
+-static DEFINE_RWLOCK(resource_lock);
++DEFINE_RWLOCK(resource_lock);
+ 
+ /*
+  * Return the next node of @p in pre-order tree traversal.  If
+  * @skip_children is true, skip the descendant nodes of @p in
+  * traversal.  If @p is a descendant of @subtree_root, only traverse
+  * the subtree under @subtree_root.
++ *
++ * Context: Caller must hold resource_lock.
+  */
+-static struct resource *resource_tree_next(struct resource *p, bool skip_children,
+-					   struct resource *subtree_root)
++struct resource *resource_tree_next(struct resource *p, bool skip_children,
++				    struct resource *subtree_root)
+ {
++	lockdep_assert_held(&resource_lock);
++
+ 	if (!skip_children && p->child)
+ 		return p->child;
+ 	while (!p->sibling && p->parent) {
+@@ -79,17 +83,6 @@ static struct resource *resource_tree_next(struct resource *p, bool skip_childre
+ 	return p->sibling;
  }
  
-+/*
-+ * Fail the jobs of the guilty context that are already on the ring, so that
-+ * none of them signals without an error. Jobs not yet on the ring get the
-+ * error from amdgpu_job_prepare_job().
-+ */
-+static void amdgpu_ring_set_context_error(struct amdgpu_ring *ring,
-+					  struct dma_fence *guilty, int error)
-+{
-+	u64 context = container_of(guilty, struct amdgpu_fence, base)->context;
-+	struct drm_sched_job *s_job;
-+	struct dma_fence *f;
-+	unsigned long flags;
-+
-+	spin_lock(&ring->sched.job_list_lock);
-+	list_for_each_entry(s_job, &ring->sched.pending_list, list) {
-+		f = &s_job->s_fence->finished;
-+		if (f->context != context)
-+			continue;
-+
-+		dma_fence_lock_irqsave(f, flags);
-+		if (!dma_fence_is_signaled_locked(f))
-+			dma_fence_set_error(f, error);
-+		dma_fence_unlock_irqrestore(f, flags);
-+	}
-+	spin_unlock(&ring->sched.job_list_lock);
-+}
-+
- /**
-  * amdgpu_ring_soft_recovery - try to soft recover a ring lockup
-  *
-@@ -453,6 +480,7 @@ bool amdgpu_ring_soft_recovery(struct amdgpu_ring *ring, unsigned int vmid,
- 	if (!dma_fence_is_signaled_locked(fence))
- 		dma_fence_set_error(fence, -ENODATA);
- 	dma_fence_unlock_irqrestore(fence, flags);
-+	amdgpu_ring_set_context_error(ring, fence, -ENODATA);
+-/*
+- * Traverse the resource subtree under @_root in pre-order, excluding
+- * @_root itself.
+- *
+- * NOTE: '__p' is introduced to avoid shadowing '_p' outside of loop.
+- * And it is referenced to avoid unused variable warning.
+- */
+-#define resource_tree_for_each(_root, _p, _skip_children)			\
+-	for (typeof(_root) __root = (_root), __p = _p = __root->child;	\
+-	     __p && _p; _p = resource_tree_next(_p, _skip_children, __root))
+-
+ #ifdef CONFIG_PROC_FS
  
- 	while (!dma_fence_is_signaled(fence) &&
- 	       ktime_to_ns(ktime_sub(deadline, ktime_get())) > 0)
-base-commit: 64181d5f84b51a3f80b7667ae468891de18a5eb9
+ enum { MAX_IORES_LEVEL = 8 };
 -- 
-2.56.1
+2.47.3
 
