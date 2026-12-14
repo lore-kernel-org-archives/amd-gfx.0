@@ -2,107 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F37A606A329
-	for <amd-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 16:43:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3700C606A33C
+	for <amd-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 16:45:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SEi9JXVQ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UtjvA5Kc
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3787910EC14;
-	Mon, 14 Dec 2026 16:43:03 +0000 (UTC)
-Received: from mail-lf1-f50.google.com (mail-lf1-f50.google.com
- [209.85.167.50])
- by gabe.freedesktop.org (Postfix) with ESMTPS id AAA4810EC14
- for <amd-gfx@lists.freedesktop.org>; Mon, 14 Dec 2026 16:42:57 +0000 (UTC)
-Received: by mail-lf1-f50.google.com with SMTP id
- 2adb3069b0e04-5c39fd557d5so3127207e87.0
- for <amd-gfx@lists.freedesktop.org>; Mon, 14 Dec 2026 08:42:57 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797266576; cv=none;
- d=google.com; s=arc-20260327;
- b=GRZ8DMJ88kp5O/ONNPuEAZ1UGbaruxa0R7o1r0kLBTObeRkl75GJn8hcSl15O/Rcu5
- NnN13p+jmCo6Y1hrDbfc70wf1kDHUpsKy/CcQlqcPOWdVFaFZH3U0Whu7PNgtM6KJ7Ds
- HWKqUPXWna7P/rSjOBcKYXhwle8koUwNxTmfU6t2Wrwl/lfEptS9SLLLnWDtJODuIljH
- FsFTneKaxrI8cUVX//hV/dhaVe1fTeOi1A/ji5NT8N6Yv052y5zYk8Bx/5qwdRVgvIGw
- W4KiBNYnROIRqwxs3LZwHj8JG9zyl/GpK+pI+UTXbicuWLRboyECeVfihpna/Ufij4Ay
- pSFw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=Nx3MX0Fe3S6LsGRjxBwfNqEg27gYYq9FE0qKoa5D4zQ=;
- fh=KkBEn6cwHYw+bT1zgoFeTn0gfKDqcAqogAR2Y17+WRc=;
- b=ZyYdcJoqnx+g284H9T2Q/nDqwWIjBCK4z4mzluEeH/7b2dYWha5RVQs1eVGcPkpB1v
- 4JICEbyp0FeLmRceS1qVGOzcGtWekjSRTF1sgodRAg7mAN6HaqSLpcXvc9xOJ9v9v0lP
- b9RBXpdEl07qziWLVs72UpksUJ0HPcQpztqLohJ9ruWiGV2zP+B1l14iT8l8Sqh+AF3c
- jNl7wdVpMKkA6oV3hvrpeW05Hj+7rhFmJfWyn1EHvD2U3lFBncMaz6EP7ip8w72MeauZ
- 72SgRjFc0BkXNg3YAsqS6c+eDuHAStRcRZh2GEWpuGNw5J5Wa/VIZf52fTpe/oVnFzp5
- tFGQ==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797266576; x=1797871376; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=Nx3MX0Fe3S6LsGRjxBwfNqEg27gYYq9FE0qKoa5D4zQ=;
- b=SEi9JXVQE7x8XO2PmJQSAA9VwvMwhGPlxjbyZ340VugGuP1ICUy1XWql5xtBXEcYH7
- fHUEsN7zd4Rr1kp6lE9RrRalQrEOmfVmKFXsOhfnMoOL6PFPKmDO9kTj39XXF06h8La2
- dRI2ShBfzTiyH+5+iFuAc2dKd9ADnkv/+rbarx+9ib+lv7wOBzUzOdm/dG70zhFqyifI
- SgW0RciSaqMS/5V3m9/43YWeMUZsdisUslXZ1nMk4XOtd+Xb+r0iGhl1i6gpuVkbS0hT
- RPVHz5aISPsX+krv2ICPI0ebSPIK3sDckN1JkW2QC72uCIHP05SOm7cu1a7AFYYdy/nn
- 2VJA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797266576; x=1797871376;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=Nx3MX0Fe3S6LsGRjxBwfNqEg27gYYq9FE0qKoa5D4zQ=;
- b=bd/uWWHhY2zNuJpgeDI1SPBcYtnzh5Ttb2kK66C5w0OCEgME5BaobwZtvEVcJxNQ/f
- /1Ad6ft55jXNfcvcAZ/KlEX0hIPNiTsDPTh17M9k/QFofpiFap2JTyF7gZCsLJnSdIYl
- YZvk+ZEXuq6Fwqojefw6eo9eTlW0V5HsH2rYNu6FThF9jpDriZ8JCZckoHfloGTCamS7
- P9z/FAwUmjjxt3hV7kFvWrAS6f5sxDhrPFv2jAt6lpjq+1NhpuRN7HB4DNALh/67dECu
- n5YXwI2C+egiLJ452Tte9kgLHuz7nB/2Wq7CUq6DEfX0utwCJwXrRwVrNKHfy8nkjceE
- 5oOw==
-X-Forwarded-Encrypted: i=1;
- AL+hErF2elqEEknqOPhnNT4Hry5G/nE4gI5wTdI0WcbxaioSJ2yfjCLWCk/CyDupyqknyvH4JYSBP8N/@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uG+XBCi+0NQHRs6kfbg7NKbJ9CNF+InvGyWm6vYQnftRcy7gfQD
- 61yqJOMHSoE00Rpx3637ESVUlEfF0pUXm2SNODoYa3wDDV4nXH5YGIsdmbhNY/0SlJu0sYIJf99
- McETzjl9HIipkyIlzkl61TD7EQ5ZoJKo=
-X-Gm-Gg: AZFdTZeHM8UD4wfWpVn9PDMjxX4k2m9iU6d44XKAfq1M7vsKSKlmNsZ5PeQRcFjiq5+
- L2JSODo+tQSrtiPtaYWqMfqoyaKX/v+7ZfUks21hxb2Vpr1wC5CLbqY1X/qfy2LUrB/rgM2xDAP
- Oh7WKBrzdFiLpj1DUL1QWZjUUmd2zp1i7aoJfD0A2+qxMvq80S9+E8AxXOoODefFpb7+vwxWjei
- dxPCINTT5q9vSZhmN9HQ3hTWkoWDmv7By3G2I28WalaY6MZnipyCWEAKQoAjeXEcozdIxqZ16Sx
- aJ2ZGzozvdjtf0CaEdZL/xrUzSIV+/hUhrJYXA+sJTfULFUAAnrGbeSETCl2sVQjUXo3+SPDyaB
- SriygcucNp3iZ0aGMHnW/GBIvm1clcZVAW1a+bk0rOCwCWoMGYiypyeGKJ527e6L+Xpih0+aMqa
- u92uXPgtJnTI+j7RbHFaqgOsLwFglhcOpIfni9dBPA5NjdqqqkbkuIGW0GfwSkNnYBOpefDarwW
- MMtnVbUaxAw
-X-Received: by 2002:a05:6512:33cc:b0:5c1:4e90:27d0 with SMTP id
- 2adb3069b0e04-5c5161129b8mr1983278e87.66.1797266575474; Mon, 14 Dec 2026
- 08:42:55 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id C862610EC0B;
+	Mon, 14 Dec 2026 16:45:31 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3E81F10EC0B
+ for <amd-gfx@lists.freedesktop.org>; Mon, 14 Dec 2026 16:45:25 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id B1946601F6;
+ Mon, 14 Dec 2026 16:45:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55E8E1F01564;
+ Mon, 14 Dec 2026 16:45:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797266724;
+ bh=yN8L5DYBy14zvijhDM30O06n0Ohymgk4WJD1VfzSsWQ=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=UtjvA5Kc8teiFyb9wEieE30aK9IRPZoqBTTkE3tTccmRkP90lYzhdRaa1zc2N+0h+
+ 77RpCOCAcHwwAo+Aa2wVKfCBALUJUpm0JZIR8sg5WeJ8JTKij/l3IcwDT+9EX7Dh9d
+ v6Krdlv9LiWMpcH0Vzg7ghXP7CbQsoQ1pS7KEfMLxZPM0dt781UwnwmaRKfXDjVuPs
+ a3ibp+XE3LGFPosPVgoc75q95apkL8i6Tpo8dfLYS0eBf7WUjSgQHsc1GBTNgbwLm3
+ PIyDWScuybkb7qSb2xw+Nlo3Bn6YlUt8xCnSYkfjRuf+0RT28AtrOHjfU/choBU5C5
+ pTiSteU70aijA==
+Message-ID: <sashiko-outbox-269040@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v6 2/9] drm/amd/pm: add NVE slice power control for SMU
+ 15.0.5
+To: "Ruijing Dong" <ruijing.dong@amd.com>, amd-gfx@lists.freedesktop.org
+In-Reply-To: <20261214162845.961970-3-ruijing.dong@amd.com>
+References: <20261214162845.961970-1-ruijing.dong@amd.com>
+ <20261214162845.961970-3-ruijing.dong@amd.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261214-amdgpu-devcoredump-fixes-v3-0-27bdb51dc5af@gmail.com>
- <20261214-amdgpu-devcoredump-fixes-v3-2-27bdb51dc5af@gmail.com>
- <SN7PR12MB8769562AE73A95BB07D48E88F7502@SN7PR12MB8769.namprd12.prod.outlook.com>
-In-Reply-To: <SN7PR12MB8769562AE73A95BB07D48E88F7502@SN7PR12MB8769.namprd12.prod.outlook.com>
-From: Matt Turner <mattst88@gmail.com>
-Date: Mon, 14 Dec 2026 11:42:40 -0500
-X-Gm-Features: Aa3M54rxHVhUZwjpKaPNSx6HQ2NioJ4leXp5TCEp9diMQaJrfsCWZSFtwjDjZAQ
-Message-ID: <CAEdQ38FexfsNSivZP6PnCVTihnXTdh_T+ORCmECQ6ezYDDipSg@mail.gmail.com>
-Subject: Re: [PATCH v3 2/2] drm/amdgpu: don't unmap legacy queues through MES
- during reset
-To: "Deucher, Alexander" <Alexander.Deucher@amd.com>
-Cc: "Koenig, Christian" <Christian.Koenig@amd.com>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- "Pelloux-Prayer, Pierre-Eric" <Pierre-eric.Pelloux-prayer@amd.com>, "Ma,
- Le" <Le.Ma@amd.com>, 
- "Lazar, Lijo" <Lijo.Lazar@amd.com>, "Xiao, Jack" <Jack.Xiao@amd.com>, 
- "Zhang, Hawking" <Hawking.Zhang@amd.com>, 
- "amd-gfx@lists.freedesktop.org" <amd-gfx@lists.freedesktop.org>, 
- "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>, 
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- Jatin Kataria <jkataria@netflix.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Date: Mon, 14 Dec 2026 16:45:24 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -112,19 +49,95 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 14, 2026 at 11:05=E2=80=AFAM Deucher, Alexander
-<Alexander.Deucher@amd.com> wrote:
-> You can drop the enable_mes and check and else clause.  Gfx11 only suppor=
-ts MES.  There is no legacy HWS/KIQ support.  Other than that, the patch lo=
-oks good to me.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] drm/amd/pm: leave feature_num at 64 on SMU 15.0.5 despite bit 67
+  NVE DPM
+--
 
-Thanks! I'll send a v4 with this fixed and a couple other fixes for
-things the latest Sashiko review noted.
+commit c1da44eae23d2cfc2dc9de1e145ff2dfb2e84b79
+Author: Ruijing Dong <ruijing.dong@amd.com>
+
+drm/amd/pm: add NVE slice power control for SMU 15.0.5
+
+This commit adds SMU 15.0.5 NVE slice power control messages, clock table
+parsing, two-step slice turn-off, and 96-bit feature mask reading for NVE D=
+PM.
+
+> diff --git a/drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0_0_ppt.c b/drive=
+rs/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0_0_ppt.c
+> index c6ff61f419b27..d43cdfe4dd0fe 100644
+> --- a/drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0_0_ppt.c
+> +++ b/drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0_0_ppt.c
+
+[ ... ]
+
+> @@ -576,20 +608,29 @@ static int smu_v15_0_0_read_sensor(struct smu_conte=
+xt *smu,
+>  static int smu_v15_0_0_get_enabled_mask(struct smu_context *smu,
+>  					struct smu_feature_bits *feature_mask)
+>  {
+> -	uint32_t out[2];
+> +	uint32_t out[3] =3D {};
+> +	unsigned int nbits =3D SMU_FEATURE_NUM_DEFAULT;
+> +	size_t nout =3D 2;
+>  	int ret;
+> =20
+>  	if (!feature_mask)
+>  		return -EINVAL;
+> =20
+> +	/* On 15.0.5 NVE DPM is bit 67: read the first three dwords of the feat=
+ure mask. */
+> +	if (amdgpu_ip_version(smu->adev, MP1_HWIP, 0) =3D=3D IP_VERSION(15, 0, =
+5)) {
+> +		nout =3D 3;
+> +		nbits =3D nout * 32;
+> +	}
+> +
+>  	ret =3D smu_cmn_send_smc_msg_with_params(smu,
+>  					       SMU_MSG_GetEnabledSmuFeatures,
+> -					       NULL, 0, out,
+> -					       ARRAY_SIZE(out));
+> +					       NULL, 0, out, nout);
+> =20
+> -	if (!ret)
+> -		smu_feature_bits_from_arr32(feature_mask, out,
+> -					    SMU_FEATURE_NUM_DEFAULT);
+> +	if (!ret) {
+> +		/* from_arr32() sets only nbits. */
+> +		smu_feature_bits_clearall(feature_mask);
+> +		smu_feature_bits_from_arr32(feature_mask, out, nbits);
+> +	}
+> =20
+>  	return ret;
+>  }
+
+[Severity: Low]
+Should smu_v15_0_0_set_ppt_funcs() also call smu_feature_init(smu, 96) for
+IP_VERSION(15, 0, 5)?
+
+Without it, smu_early_init() leaves smu->smu_feature.feature_num at
+SMU_FEATURE_NUM_DEFAULT (64), while FEATURE_NVE_DPM_BIT is bit 67.  As a
+result, smu_cmn_get_pp_feature_mask() stops iterating at feature_num and
+silently omits DPM_NVE from the pp_features sysfs output.
+
+smu_smc_hw_setup() also copies only feature_num bits into
+SMU_FEATURE_LIST_SUPPORTED, so smu_cmn_feature_is_supported(smu,
+SMU_FEATURE_DPM_NVE_BIT) always returns false.
+
+In addition, the smu_feature_bits_full() shortcut in
+smu_cmn_feature_is_enabled() only checks bits 0..63 and returns 1 when all
+lower 64 bits are set even if bit 67 is clear.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214162845.9619=
+70-1-ruijing.dong@amd.com?part=3D2
