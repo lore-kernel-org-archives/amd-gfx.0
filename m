@@ -2,80 +2,93 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23CF9606A31D
-	for <amd-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 22:39:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12162606A31D
+	for <amd-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 22:44:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BraLvOXg
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BNafzwXW
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B193510FAFF;
-	Mon, 14 Dec 2026 22:39:26 +0000 (UTC)
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com
- [209.85.128.47])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B76CF10FAF3
- for <amd-gfx@lists.freedesktop.org>; Mon, 14 Dec 2026 22:39:19 +0000 (UTC)
-Received: by mail-wm1-f47.google.com with SMTP id
- 5b1f17b1804b1-4bd882d75dcso1359815e9.0
- for <amd-gfx@lists.freedesktop.org>; Mon, 14 Dec 2026 14:39:19 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A335610ECD0;
+	Mon, 14 Dec 2026 22:44:39 +0000 (UTC)
+Received: from mail-oo1-f51.google.com (mail-oo1-f51.google.com
+ [209.85.161.51])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E160D10ECD0
+ for <amd-gfx@lists.freedesktop.org>; Mon, 14 Dec 2026 22:44:32 +0000 (UTC)
+Received: by mail-oo1-f51.google.com with SMTP id
+ 006d021491bc7-71acd8968cdso20796eaf.1
+ for <amd-gfx@lists.freedesktop.org>; Mon, 14 Dec 2026 14:44:32 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797288272; cv=none;
+ d=google.com; s=arc-20260327;
+ b=TsDV5AaoMVcIlCucoIvwoOpOth33K9Ah2HYFpmPIn6G0t/cVpXiiOIUliypbA9sg17
+ skVG6nTC0huJvAux88/BzyiGgW/KSCsklzPke2lsqB4WBuHx7858eJBhL40DdLi7X6cq
+ 8KilkO2cD+KZLy+tznVE3orrDWqvukCAIgSMlcMisU/vD7hfduSQmbma4d/GW0yoB/LS
+ kL4naA9s/HgOxsK1hliJExVjBWVcUt8GPJ9EAzhOSv3hgPEyvn4uD5pJfvA6JRFc+cyM
+ WWttVnityyOYIKeqWYbsDEq8lsJu7ZB/IXmyKzvvUn+YJoWiDVI3vX+bFZUhlKo0Lt54
+ g0Pg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=CyQ7nhIr3z7ZXlcYEp8dame0QZiCz3RVSMRzVB4rZmQ=;
+ fh=CEUeixQ7/eVlnwUbcWSKXLfevlOCLifpSs5g9t+BFIg=;
+ b=aodDvQF73KrohKC+6OD6/7WswoD48dfGR2u61/rhO8qTC79S0Qb0J5tP6VAwt5uUcI
+ 2dBlPPOQW59sxvw6u+/jhipIkfJaBVh0+dPNytRj4nMpVFChhbm/nhk1ksl0euowVvk7
+ QR97mHRYQIVPkGPjeWKqQzC5kHPW4hH43ZUT1PzzcCUCLVCoiT07OgqvnhNwS5Hw4i0W
+ ulhUpH2tf0f4hzRTGsius1piQFXnBvEZAoSpgi8j6hPofbHX/KG9XEZcduTOF5YUEYOC
+ EW1m6mIWk8NSqdPjZb/jJesee6hbklxYDAxoUyOQGGjgXwg4K49S5jJmnfX3XHNsB7Tc
+ MlJQ==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797287958; x=1797892758; darn=lists.freedesktop.org;
- h=mime-version:user-agent:content-transfer-encoding:content-type
- :references:in-reply-to:date:to:from:subject:message-id:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=g8a2UMBYp7dFJ0HUr+uIIIm1I81mBUf5Vgr4fDbI1F0=;
- b=BraLvOXgR1HEJ/zQJoN/3yfj+sSVt1qMxPGYMB0R+q0q4tt+ZkC8yxR/5ysaQ6ZWwX
- HgxIVrkErWQRRUdsUm5sNCgG4mWnufKIDXuIQegZrvrdPIH27WtLGFLccwwCgAYtXw7m
- FjWNNPfWdXQfl57g14jRWcubau1EBfCWLE3n/WWGYuo8suyOSigznReLVtn2yJnVDCFs
- xR6fa33nzQQV8Tov60WiObx1987JUNwyREEtn0IsDYmfeIKC59+pxSUOrNPWLPwrBZW3
- W58Dwqe4YOFpg0YZ2irnVamKfOLvcfJ8R4HdzC7ghE1NKkku8BQL2MNwXvuun+ikULxj
- Xg0g==
+ d=gmail.com; s=20260707; t=1797288272; x=1797893072; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=CyQ7nhIr3z7ZXlcYEp8dame0QZiCz3RVSMRzVB4rZmQ=;
+ b=BNafzwXWzu0q2EXCAQoDzmfrNwfJDcJZJtrCrn1xfeMckuxhPX5jDFzyikX2vuRgV+
+ uL37QnrMD6jjf2U64OAlggNm6QiXWjHMiLPpse6dudTlSgvvDtSQ1Iz3yRBmMgdnYftp
+ tkJa+EJrBvyohUzgLZZ9z9ubQegY1wPgFoqbrAndi4iUn9V7D8LL40CxlODEo3Jr9diq
+ HE1VVqczWZpJjHBAdzKMrRxkWoife5/0WZqBSI+9q2gliCOAQtEOCiRcZoLRN2zl9+7d
+ QrTNGy+RDvvtOfAVajEogeXFkGSAZ4tY2Y5dfB50tiA6qztYxRFXfbfyHLUf8H0lluJo
+ vU7w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797287958; x=1797892758;
- h=mime-version:user-agent:content-transfer-encoding:content-type
- :references:in-reply-to:date:to:from:subject:message-id:x-gm-gg
+ d=1e100.net; s=20260707; t=1797288272; x=1797893072;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=g8a2UMBYp7dFJ0HUr+uIIIm1I81mBUf5Vgr4fDbI1F0=;
- b=iaSHXNo9HyKSIDueC7SSPkxVYokWsU07kr0iitAOXzxJfCNe1QnTL3tROouHug9SJW
- yRy4n6PNEA71FYda8roa+BaQXpu0hh5pW/b7pkeGD8KIJ/fqTLJwssZD/BdoxWyGo+Uq
- mCWlfMt1oOKGl2jjcn0ishn465yMMOvwi87m9Vy+k5jnBu2qL9UChrrnM5N7V0J5gRoV
- 1urmqqGrPt81byOki6k/I3eMz0vpQ7XtckVGPXdHkxflZOCz3AHLBAoWXB+N4K/BiUq1
- +CADb0ARgbVdbQbZkirIAAYt06AKViikUJAu23vuBRfjDYfu5YR53FJWEh2gcjar/1F3
- 6WFQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErFyHy7BC0+CcmUHY/wYYEx2LoWrf6HEC/CJkFoiw5llv5F1flQoMC9s8/quDzroAGfrBLLS5qNx@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z82QvnnIQZesiXKUykQsf5an1qaLTvTDee4+EkFbFrwCeLn8KVn
- 8A1aDla3tIMVJV0L4ddT93ABEaIfOOzgH2q0F2bqnv1dPMVJQY1RckZk
-X-Gm-Gg: AZFdTZc3pWxFzk26PaJP1c+4CQ9p2akNElFquFmYTasSgOsORX2nuVCfLgvYAtVzTli
- 7ebBPN3FPg3NXrebftGrEF+IaHMb6goVDvQX53s/CfPhFvLbXUCFadUZM3nYa9/G4WlBKvNkh6z
- qKvEG3lymB6oTKZs2LUe69SPao8aU700+1SWKipYfP8/K3DjpqT/yz5RvQgGJh6jQGz5q7xBJS8
- rF5KLUjBUwkUujDg+GnBeJpIWewjd+yiOigj0EmC/iMf02RLXnqH4L7Vm+MpD2XxEGHKR2VLGlb
- OFSxTdnoMI41PETuXL9H3MhGz9XnbTmWBOKODqVdsTK25GzisMzoDcOibf0yaYHsRFy64OOqKUz
- Ho5LIJI9QbxDxGKTymEtKthLnUTE54HOoY4JhinJh+a24ucJ5+gFl6m890PQliByjiWxDVhMBjg
- D5IB8aXHqHSYG5rXQBf2SLHsh/lgcc1x5SnX9dNnIwQSz8nIE4NGUF4vuzFUMXGUkD1wEo5QhX0
- eiL9JoF8EVtHjgNjHa5Gfm6txfAfmZO7gqXtEnIHL72sXl6IjGDdZv/MYuUxnyE9jUvnYa8hwQR
- iYqIadF6wLGZ77k9FWNPkcgRc1lHp/TVs9H8Ox4=
-X-Received: by 2002:a05:600c:628e:b0:4bd:84ee:f6d4 with SMTP id
- 5b1f17b1804b1-4bd8b92dce2mr8037495e9.16.1797287957974; 
- Mon, 14 Dec 2026 14:39:17 -0800 (PST)
-Received: from [10.131.91.174] ([79.117.174.17])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bd8bfcaf37sm4464615e9.11.2026.12.14.14.39.17
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 14 Dec 2026 14:39:17 -0800 (PST)
-Message-ID: <980910a59dc1c0110c6d9f6333818355c709331d.camel@gmail.com>
-Subject: Re: [PATCH 1/3] drm/amd/display: Preserve link state across
- same-sink HDMI HPD debounce
-From: Timur =?ISO-8859-1?Q?Krist=F3f?= <timur.kristof@gmail.com>
-To: =?ISO-8859-1?Q?Zolt=E1n_B=F6sz=F6rm=E9nyi?= <zboszor@gmail.com>, 
- amd-gfx@lists.freedesktop.org
-Date: Mon, 14 Dec 2026 23:39:16 +0100
-In-Reply-To: <20261214150703.1702299-1-zboszor@gmail.com>
-References: <20261214150703.1702299-1-zboszor@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+ bh=CyQ7nhIr3z7ZXlcYEp8dame0QZiCz3RVSMRzVB4rZmQ=;
+ b=YImLwQColzJDU6larFddxrB1MKCB8ZfUiyGoiWJHLy9guxcDepwKr8B6L164UYK5Rq
+ PzQ51cI7L4/NOjRwxpXJNEPWsc3oYPyMbXS5kG6d9wrp8kXT5vOmPUp8YPJ4w+6Ms4LR
+ AiS80bYiMP5wUSydsTGPOHDkYUeekVh4BZWNkk3zMWovVcT95pB+BTsFZyLVXd/QbGJH
+ SJ36vXMQGwSUay7RI1s6vfokXWAW8DzxS4gU3jy+Qjsl2RiKTCg+aOC77cngFo5+lZIq
+ ga4E70nT0jBbxa2E/RiA35VZTDPFMLkUIiMEorHX8+lhkh+HcN6yGBgdtUcjBS6lvPHb
+ KRXg==
+X-Gm-Message-State: APuU4Z+LuWqB6ADbu7OEQwJ2KbpuWBMgr3RBqPK5LM1JPaVg/2DZIIbT
+ SmBXtn3oIG0J59e2Bzoo2OulPhFNWMioUo27HZL3I6oD04OnJfNOhs5bgQmPCHxXHTYENRzga4/
+ 6KblgXW+JlOpVHqAC1LlZ5gmMO/shJJg=
+X-Gm-Gg: AZFdTZeRwlIoDG6CW8/fd06XKXPJkplmH+cRSn7H38m6BAhHCKRBTeUfOsihPsAhFLt
+ 5h4VyMHQ1XTJd/T9EqGbFpl8cDn9n/YuItRQ+Mb4DRDxdg8QSCSdpRNq+BPK9H0LqeWrjZYWlQE
+ 01XcmsO9TCH9lsxbMJwxr9X8CNASX4m+8l0Q35T7z50Q9CCFORcjaUD6Sx/0PeAGLQYxtAle7/3
+ XClhzimwtbLLYlK31u/wiVFQrn9fkx0n/HyfCqHsMxzHSPQFW2CjsjMS+tHSsOwq3oljND3k7IF
+ 1S0otBuhILT+rMHMZ6JBOUwNqKGRCE7HKiQWpgGAKPb+kuhfFR1/rxK1tNb/SG9cR0602UNwbs0
+ ZRSQW+LrcqXbtOL8AL8bFh8i3jAsRlr+oncCljBIYeeM8nMVYGWDtVvDIOt87mDoX2mqRrd7Ums
+ 4QCbnnqZi1y3pWl2zRww/+Sz9mhGmoCJpL43jSggxjopdSJEDtKesN2FjC3hg=
+X-Received: by 2002:a05:6820:339a:20b0:71b:c1a8:c624 with SMTP id
+ 006d021491bc7-71c52a935a1mr12956843eaf.2.1797288271950; Mon, 14 Dec 2026
+ 14:44:31 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+References: <20261214202456.259178-1-michael.chen@amd.com>
+In-Reply-To: <20261214202456.259178-1-michael.chen@amd.com>
+From: Alex Deucher <alexdeucher@gmail.com>
+Date: Mon, 14 Dec 2026 17:44:20 -0500
+X-Gm-Features: Aa3M54r_qT28aED7DZI672fimGA96eMM2JegdfLVR7lA72iZnX6-7uZ3mISm7-c
+Message-ID: <CADnq5_OU5fmAEz_537xwXmGgdKVK6YtUz_RS=aa-pnxsOzo0rw@mail.gmail.com>
+Subject: Re: [PATCH] drm/amdgpu: send MES limit_single_process change on the
+ scheduler pipe
+To: Michael Chen <michael.chen@amd.com>
+Cc: amd-gfx@lists.freedesktop.org, Alex.Sierra@amd.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -94,252 +107,40 @@ X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 2026-12-14 at 16:07 +0100, Zolt=C3=A1n B=C3=B6sz=C3=B6rm=C3=A9nyi w=
-rote:
-> dc_link_detect() clears link_state_valid when a sink reconnects, even
-> if
-> the same sink comes back with an identical EDID. After the HDMI HPD
-> debounce worker recognised an unchanged sink it only suppressed the
-> hotplug event, so the next commit still saw an invalid link and fully
-> restarted the stream, interrupting TMDS on sinks that briefly pulse
-> HPD.
->=20
-> Cache link_state_valid when the disconnect is deferred and restore it
-> after re-detection if the sink is unchanged.
->=20
-> Add a KUnit case for the restore helper.
->=20
-> Signed-off-by: Zolt=C3=A1n B=C3=B6sz=C3=B6rm=C3=A9nyi <zboszor@gmail.com>
-> Link: https://gitlab.freedesktop.org/drm/amd/-/work_items/6018
-> Co-authored-by: Copilot
-
-Thanks for the patches! I'm still working on reviewing them.
-
-Just want to make a comment on the tags. The "Co-authored-by" tag is
-meant for human authors and should not be used for LLMs.
-Also, recently the requirement to attribute these tools has been
-lifted, see:
-https://lore.kernel.org/lkml/20261009083137.3-1-sashal@kernel.org/
-So you can simply remove this tag.
-
+On Mon, Dec 14, 2026 at 3:31=E2=80=AFPM Michael Chen <michael.chen@amd.com>=
+ wrote:
+>
+> MESAPI_MISC__CHANGE_CONFIG was submitted on the KIQ pipe. Force it to
+> AMDGPU_MES_SCHED_PIPE, which is the scheduler that enforces
+> limit_single_process.
+>
+> Signed-off-by: Michael Chen <michael.chen@amd.com>
 > ---
-> =C2=A0.../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h |=C2=A0 1 +
-> =C2=A0.../display/amdgpu_dm/amdgpu_dm_connector.c=C2=A0=C2=A0 |=C2=A0 2 +
-> =C2=A0.../drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c | 31 +++++++++++----
-> =C2=A0.../drm/amd/display/amdgpu_dm/amdgpu_dm_irq.h |=C2=A0 3 ++
-> =C2=A0.../amdgpu_dm/tests/amdgpu_dm_irq_test.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0 | 38
-> +++++++++++++++++++
-> =C2=A05 files changed, 67 insertions(+), 8 deletions(-)
->=20
-> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
-> b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
-> index c34185641695..0b82930576e1 100644
-> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
-> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
-> @@ -974,6 +974,7 @@ struct amdgpu_dm_connector {
-> =C2=A0	unsigned int hdmi_hpd_debounce_delay_ms;
-> =C2=A0	struct delayed_work hdmi_hpd_debounce_work;
-> =C2=A0	struct dc_sink *hdmi_prev_sink;
-> +	bool hdmi_prev_link_state_valid;
-> =C2=A0
-> =C2=A0	/* HDMI compliance automation */
-> =C2=A0	bool hdmi_comp_auto;
-> diff --git
-> a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-> b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-> index 9cbc0d8ce21d..69a05dc8d935 100644
-> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-> @@ -2019,6 +2019,7 @@ STATIC_IFN_KUNIT void
-> amdgpu_dm_connector_destroy(struct drm_connector *connecto
-> =C2=A0			dc_sink_release(aconnector->hdmi_prev_sink);
-> =C2=A0			aconnector->hdmi_prev_sink =3D NULL;
-> =C2=A0		}
-> +		aconnector->hdmi_prev_link_state_valid =3D false;
-> =C2=A0	}
-> =C2=A0
-> =C2=A0	if (aconnector->bl_idx !=3D -1) {
-> @@ -3328,6 +3329,7 @@ void amdgpu_dm_connector_init_helper(struct
-> amdgpu_display_manager *dm,
-> =C2=A0							=C2=A0=C2=A0=C2=A0=C2=A0
-> AMDGPU_DM_MAX_HDMI_HPD_DEBOUNCE_MS);
-> =C2=A0		INIT_DELAYED_WORK(&aconnector-
-> >hdmi_hpd_debounce_work, amdgpu_dm_hdmi_hpd_debounce_work);
-> =C2=A0		aconnector->hdmi_prev_sink =3D NULL;
-> +		aconnector->hdmi_prev_link_state_valid =3D false;
-> =C2=A0	} else {
-> =C2=A0		aconnector->hdmi_hpd_debounce_delay_ms =3D 0;
-> =C2=A0	}
-> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c
-> b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c
-> index 58470dd5a074..30db276ec78b 100644
-> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c
-> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c
-> @@ -1292,6 +1292,18 @@ STATIC_IFN_KUNIT bool are_sinks_equal(const
-> struct dc_sink *sink1, const struct
-> =C2=A0}
-> =C2=A0EXPORT_IF_KUNIT(are_sinks_equal);
-> =C2=A0
-> +STATIC_IFN_KUNIT bool
-> amdgpu_dm_restore_link_state_if_sink_unchanged(
-> +	struct dc_link *link, const struct dc_sink *prev_sink,
-> +	bool prev_link_state_valid)
-> +{
-> +	if (!are_sinks_equal(link->local_sink, prev_sink))
-> +		return false;
-> +
-> +	link->link_state_valid =3D prev_link_state_valid;
-> +	return true;
-> +}
-> +EXPORT_IF_KUNIT(amdgpu_dm_restore_link_state_if_sink_unchanged);
-> +
-> =C2=A0
-> =C2=A0/**
-> =C2=A0 * DOC: amdgpu_dm_hdmi_hpd_debounce_work
-> @@ -1330,19 +1342,17 @@ void amdgpu_dm_hdmi_hpd_debounce_work(struct
-> work_struct *work)
-> =C2=A0			reallow_idle =3D true;
-> =C2=A0		}
-> =C2=A0		ret =3D dc_link_detect(aconnector->dc_link,
-> DETECT_REASON_HPD);
-> +		if (ret)
-> +			fake_reconnect =3D
-> amdgpu_dm_restore_link_state_if_sink_unchanged(
-> +				aconnector->dc_link, aconnector-
-> >hdmi_prev_sink,
-> +				aconnector-
-> >hdmi_prev_link_state_valid);
-> =C2=A0	}
-> =C2=A0
-> =C2=A0	if (ret) {
-> =C2=A0		/* Apply workaround delay for certain panels */
-> =C2=A0		amdgpu_dm_apply_delay_after_dpcd_poweroff(adev,
-> aconnector->dc_sink);
-> -		/* Compare sinks to determine if this was a
-> spontaneous HPD toggle */
-> -		if (are_sinks_equal(aconnector->dc_link->local_sink,
-> aconnector->hdmi_prev_sink)) {
-> -			/*
-> -			 * Sinks match - this was a spontaneous HDMI
-> HPD toggle.
-> -			 */
-> -			drm_dbg_kms(dev, "HDMI HPD: Sink unchanged
-> after debounce, internal re-enable\n");
-> -			fake_reconnect =3D true;
-> -		}
-> +		if (fake_reconnect)
-> +			drm_dbg_kms(dev, "HDMI HPD: Sink unchanged
-> after debounce, preserving link state\n");
-> =C2=A0
-> =C2=A0		/* Update connector state */
-> =C2=A0		amdgpu_dm_update_connector_after_detect(aconnector);
-> @@ -1361,6 +1371,7 @@ void amdgpu_dm_hdmi_hpd_debounce_work(struct
-> work_struct *work)
-> =C2=A0		dc_sink_release(aconnector->hdmi_prev_sink);
-> =C2=A0		aconnector->hdmi_prev_sink =3D NULL;
-> =C2=A0	}
-> +	aconnector->hdmi_prev_link_state_valid =3D false;
-> =C2=A0
-> =C2=A0	scoped_guard(mutex, &adev->dm.dc_lock) {
-> =C2=A0		if (reallow_idle && dc->caps.ips_support)
-> @@ -1435,6 +1446,10 @@ STATIC_IFN_KUNIT void
-> handle_hpd_irq_helper(struct amdgpu_dm_connector *aconnect
-> =C2=A0		aconnector->hdmi_prev_sink =3D aconnector->dc_link-
-> >local_sink;
-> =C2=A0		if (aconnector->hdmi_prev_sink)
-> =C2=A0			dc_sink_retain(aconnector->hdmi_prev_sink);
-> +		scoped_guard(mutex, &adev->dm.dc_lock) {
-> +			aconnector->hdmi_prev_link_state_valid =3D
-> +				aconnector->dc_link-
-> >link_state_valid;
-> +		}
-> =C2=A0
-> =C2=A0		/* Schedule delayed detection. */
-> =C2=A0		if (mod_delayed_work(system_percpu_wq,
-> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.h
-> b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.h
-> index b9d90b0c62df..91224e10fd95 100644
-> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.h
-> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.h
-> @@ -166,6 +166,9 @@ enum amdgpu_interrupt_state;
-> =C2=A0
-> =C2=A0enum dc_irq_source amdgpu_dm_hpd_to_dal_irq_source(unsigned int
-> type);
-> =C2=A0bool are_sinks_equal(const struct dc_sink *sink1, const struct
-> dc_sink *sink2);
-> +bool amdgpu_dm_restore_link_state_if_sink_unchanged(
-> +	struct dc_link *link, const struct dc_sink *prev_sink,
-> +	bool prev_link_state_valid);
-> =C2=A0const char *dmub_notification_type_str(enum dmub_notification_type
-> e);
-> =C2=A0int amdgpu_dm_set_hpd_irq_state(struct amdgpu_device *adev,
-> =C2=A0				struct amdgpu_irq_src *source,
-> diff --git
-> a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_irq_test.c
-> b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_irq_test.c
-> index 3123c6d7b392..f9d91bda72cd 100644
-> ---
-> a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_irq_test.c
-> +++
-> b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_irq_test.c
-> @@ -828,6 +828,43 @@ static void
-> dm_test_are_sinks_equal_full_edid_last_byte_differs(struct kunit *te
-> =C2=A0	KUNIT_EXPECT_FALSE(test, are_sinks_equal(sink1, sink2));
-> =C2=A0}
-> =C2=A0
-> +static void dm_test_restore_link_state_if_sink_unchanged(struct
-> kunit *test)
-> +{
-> +	struct dc_sink *sink, *prev_sink;
-> +	struct dc_link *link;
-> +
-> +	link =3D kunit_kzalloc(test, sizeof(*link), GFP_KERNEL);
-> +	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, link);
-> +	sink =3D kunit_kzalloc(test, sizeof(*sink), GFP_KERNEL);
-> +	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, sink);
-> +	prev_sink =3D kunit_kzalloc(test, sizeof(*prev_sink),
-> GFP_KERNEL);
-> +	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, prev_sink);
-> +
-> +	link->local_sink =3D sink;
-> +	sink->sink_signal =3D SIGNAL_TYPE_HDMI_TYPE_A;
-> +	prev_sink->sink_signal =3D SIGNAL_TYPE_HDMI_TYPE_A;
-> +	sink->dc_edid.length =3D 1;
-> +	prev_sink->dc_edid.length =3D 1;
-> +	sink->dc_edid.raw_edid[0] =3D 0x5a;
-> +	prev_sink->dc_edid.raw_edid[0] =3D 0x5a;
-> +
-> +	link->link_state_valid =3D false;
-> +	KUNIT_EXPECT_TRUE(test,
-> amdgpu_dm_restore_link_state_if_sink_unchanged(
-> +				link, prev_sink, true));
-> +	KUNIT_EXPECT_TRUE(test, link->link_state_valid);
-> +
-> +	link->link_state_valid =3D true;
-> +	KUNIT_EXPECT_TRUE(test,
-> amdgpu_dm_restore_link_state_if_sink_unchanged(
-> +				link, prev_sink, false));
-> +	KUNIT_EXPECT_FALSE(test, link->link_state_valid);
-> +
-> +	prev_sink->dc_edid.raw_edid[0] ^=3D 0xff;
-> +	link->link_state_valid =3D false;
-> +	KUNIT_EXPECT_FALSE(test,
-> amdgpu_dm_restore_link_state_if_sink_unchanged(
-> +				 link, prev_sink, true));
-> +	KUNIT_EXPECT_FALSE(test, link->link_state_valid);
-> +}
-> +
-> =C2=A0/* Tests for dmub_notification_type_str() */
-> =C2=A0
-> =C2=A0/**
-> @@ -5144,6 +5181,7 @@ static struct kunit_case amdgpu_dm_irq_tests[]
-> =3D {
-> =C2=A0	KUNIT_CASE(dm_test_are_sinks_equal_zero_length),
-> =C2=A0	KUNIT_CASE(dm_test_are_sinks_equal_full_edid_identical),
-> =C2=A0	KUNIT_CASE(dm_test_are_sinks_equal_full_edid_last_byte_diffe
-> rs),
-> +	KUNIT_CASE(dm_test_restore_link_state_if_sink_unchanged),
-> =C2=A0	/* dmub_notification_type_str */
-> =C2=A0	KUNIT_CASE(dm_test_notification_str_no_data),
-> =C2=A0	KUNIT_CASE(dm_test_notification_str_aux_reply),
+>  drivers/gpu/drm/amd/amdgpu/mes_v12_1.c | 2 ++
+>  1 file changed, 2 insertions(+)
+>
+> diff --git a/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c b/drivers/gpu/drm/amd=
+/amdgpu/mes_v12_1.c
+> index 54657c958dc5..a64dc96a01c8 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c
+
+Does mes_v12_0.c need a similar fix?
+
+Alex
+
+> @@ -660,6 +660,8 @@ static int mes_v12_1_misc_op(struct amdgpu_mes *mes,
+>                         MESAPI_MISC__CHANGE_CONFIG_OPTION_LIMIT_SINGLE_PR=
+OCESS;
+>                 misc_pkt.change_config.option.bits.limit_single_process =
+=3D
+>                         input->change_config.option.limit_single_process;
+> +               /* The scheduler pipe is the one that enforces this. */
+> +               pipe =3D AMDGPU_MES_SCHED_PIPE;
+>                 break;
+>         case MES_MISC_OP_SETUP_MES_DBGEXT:
+>                 /* The log buffer attaches to the pipe that receives this=
+ packet. */
+> --
+> 2.34.1
+>
