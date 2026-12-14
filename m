@@ -2,78 +2,74 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F467606A33B
-	for <amd-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 15:07:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1D7B606A32C
+	for <amd-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 15:10:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oZNEWZ2/
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QNcd7Ldf
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A5AE310F707;
-	Mon, 14 Dec 2026 15:07:19 +0000 (UTC)
-Received: from mail-lf1-f45.google.com (mail-lf1-f45.google.com
- [209.85.167.45])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C94AE10F707
- for <amd-gfx@lists.freedesktop.org>; Mon, 14 Dec 2026 15:07:10 +0000 (UTC)
-Received: by mail-lf1-f45.google.com with SMTP id
- 2adb3069b0e04-5c37939f91fso116859e87.0
- for <amd-gfx@lists.freedesktop.org>; Mon, 14 Dec 2026 07:07:10 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 54B6110F70E;
+	Mon, 14 Dec 2026 15:10:02 +0000 (UTC)
+Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com
+ [209.85.218.46])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0BA3810F709
+ for <amd-gfx@lists.freedesktop.org>; Mon, 14 Dec 2026 15:09:56 +0000 (UTC)
+Received: by mail-ej1-f46.google.com with SMTP id
+ a640c23a62f3a-c55b2b09e44so521454066b.0
+ for <amd-gfx@lists.freedesktop.org>; Mon, 14 Dec 2026 07:09:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797260829; x=1797865629; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=tll4sQna//iWjg62INf+qrK+2u3VYqF4N65OOqx6BDc=;
- b=oZNEWZ2/pO8lv7/kwyI+37BO1gsnHQamdhG6G5Q5Au7t4/VzUBepykRL9HdBfiWYCn
- 2C9sAD/VhYeGKygQD8Xgf/RdKUHHum3lApvXdwJLLnaGtm5FkrlNeJeJFWZXYNkNab/L
- 1nZZnXqD0sKX7My53uv+MKxgi+nlW0T5JICpPXUJSHkRM+rsSRWWoad9ZJ0TGW0yGiGw
- SH2AYFthH9syLjg1FF83os9UD97ZGIFkgirscYyxcH3WFyvDLO/caMV6QuIJ1nTpRQ0W
- V6CtMtjeXbox0VIUDiPxmQM9viDaWXcnpSTsR7YYxQWyepwFw51SsvyxcrKn45LXSzvY
- SoKw==
+ d=gmail.com; s=20260707; t=1797260994; x=1797865794; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=/AeRO00t1LcMQjy9GY7A3G0ns55LqTlpqM7ucMVrwuY=;
+ b=QNcd7LdfUItjmJmBRKbh8TrAvfPw+6b9PoqVHgEv9xa7R8bXIJw0YQkEwssRSlglLD
+ ehAA+bscbVGBxOAwtljOScTmQlJQfd2DHsEWrMM+U3WZ2P5PnnJ/uwriRi3DtsaTTqjT
+ v4JZuw6NqNIdjy19e+Xumc0PjwTDFvZ9MLBKIAsbupb1KC+tv060/NhAeMFTx7LxyJ6h
+ /YXjmW9kOC8pwyzV8/i9eF2BH6JSRuRsTv355+qvkhq6r6/LyCadoetvFTySc1hKod71
+ blgrIFZXQenB2nr7nX+TOarUqx2vnqCfSg896Z+cuRqVRQ8l4NwfL+8T0bIiQCOS4csS
+ 0k/Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797260829; x=1797865629;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=tll4sQna//iWjg62INf+qrK+2u3VYqF4N65OOqx6BDc=;
- b=xuMmkbOSOIxPZ3Q7L3dl9xK1eS5oKhyv4e2MB5HZNcAGvLOxlxWR+0xEvxsKSIK7V4
- ZTGMkGvOasT53hkJW1g/tPFYR8M+1km2m1gLrJMCsnE0F/1WwXElMVayGDGkwV+to2mi
- Kvt+ExkOLT5ZbS/XXECp7HASXYYH+mmXvxBWRqY6QdUJ8dC2xBSPVCFeBhVHgokXnW/I
- U/uwPkrLyB7oeQzPg37lgA9TvVDZYIW+SVyagd9bweOVAMfpwLsVoVjpZ3js0Xu1oUa8
- 8eX95JQbg04Ig4JRPj+5wyS31OthCr+mitil6CaoJ3B+dT7GptiOMlVoq/aMiOm08Y37
- dt5Q==
-X-Gm-Message-State: AB4q+uFps0/W0DfGQ9AXqatw6cW36LS/UbCBhWIACkYK/4KmqNkyEQdE
- C4CkvYIEAg8fGs4QqRL9A9CITGwP3yP3ECn5LZBbfWFBHnWRpOntpPckXe3rYw==
-X-Gm-Gg: AZFdTZfG8f9kmdfKVIGhwp9OI3/koYbFynHkPDFBlSVVa5qgJySKG2iW8Xnchy7ktjT
- 59zZYIJgrdg2QzAHK/1sT5aGgQqRhPm8SdRb6Dr+ui0Ea1pzwHTtF8EeYYrB1JF0KbyQnRWprEE
- sp7J2WkqQ4ods2J7RoP1LbvIAe9EVvuFAn4L9QC/x05CKMPp/OC4qlcqutAjP2LGlFSEoRXD85c
- BEvaOevKvQq3eWsJpR+NQlxMAKHKwQtcItbhOhiF6D7eR42hU7lVHWZ1cXbirMRpH6ljxXudMLs
- DxI/6p9XHes5k31TU7+LtoBWdt0mirQKv6REkH1kwIhafgS9yJXVLgx1n13UwBXpTErxumrI/sY
- i1FD9cPKbMa4+Z9VoC+eq4HOR+/GCxuAtsIofGgzmyJ+Jb3oznP0ECcEYxBY3RvzHWYHCxavKGe
- yfQyA3F2eC4UtHxji8MSp3OdgS72T0EAy8t9hgw/fQHh7iI4GFNt44x0Rdi8IYSSR50zw7r6agr
- DrT7/F3C+ySk489Z0+uYEgd4P2wAc99xPbtPHEcf8m1nhXvuXVKRKE/IcP0nis2NLrM26c5Lse5
- rsy7zCZMt7c/e1Hr0HkuqEFAw+8axnhlAGpexmcB
-X-Received: by 2002:a05:6512:10cf:b0:5c3:9c93:6281 with SMTP id
- 2adb3069b0e04-5c53ba65314mr83197e87.41.1797260828623; 
- Mon, 14 Dec 2026 07:07:08 -0800 (PST)
-Received: from term011.lan (95C81074.dsl.pool.telekom.hu. [149.200.16.116])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4e64cc9ce04sm9879304f8f.40.2026.12.14.07.07.07
+ d=1e100.net; s=20260707; t=1797260994; x=1797865794;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=/AeRO00t1LcMQjy9GY7A3G0ns55LqTlpqM7ucMVrwuY=;
+ b=AXJ/3a8ZmsGxdnuqTObUbKaLrqvci6pYaOOYd16WrRg9I6UaXQNZRHg7+6gkIKiKwZ
+ xqtvnpSMAXn/pYyPN7pOeKLd5q3U4TZD2VQFRf9qeUJF/PTqrYVOS95bxtKayHQEh2l2
+ MGsPGDDfzZO3qENfAnSsGIj5AZjSGxjzafFxzyXa9TAvQkkAQXBClS98BBefl8DT406S
+ d5QG+QTz8mqlh3m5lSLnIjUoarMCLGnfZUyqfKxYeEiTR8jQNS6Lhd14EqlRFfUeiRUU
+ ba8EHLODTYEq4lgyBe5rMcVoTS37OI3tXJkaQjIlHytZJ6M4oVvEtxW1qgWW7FoXZP8v
+ rDnA==
+X-Gm-Message-State: APuU4Z8niro9hcZCNS31ZLWpK1inA6O1npG3zp67iQ7/x+Cnr2gRPy6I
+ BXbMxIlfc2qWqrtZiZBOgfWkTydWe0fiX2RgwsTdsZf699zge0FOnu+JKvdR3Ftj
+X-Gm-Gg: AZFdTZdjZ5yOa0IrBGCUhnidjETZAnmpZzdse+fkaGO98nYZ2kdCz0sCA0LjK1UtNq3
+ GnyXkIhF6pTijcK4bQ3Hp/tXv2kHEj5setWWVnNtFHst/yJOA3fAoS5uVUxlpf1adH6Y9nLkbbq
+ osHhZCmDQytSN3Hm5sH/kcNv+Vbg3vOem7BM5iMgXnp4IlJLbsjG+0uBT/sJmRPzjJcxsDXjOd1
+ Ryc0qpyjKAYFA2K/g0JaIM9HkmvtxcZWhIveZUwTuOUIT5XNIXQ5LI86pOIZrq7gkH/kN6m3mtP
+ /K1eXdBTkaoEpziSzJg+Gzur6Nt7OfKSldb554vkSdESKhIro+lpO8SISMnKDjthIFbfczbGini
+ nGLRfOhvqTslLRPUFlhlfZ1T1utCwr+NI/gnUkWagx08NutDBhziueFcWK8HxgoGd/wvbowAIqs
+ yjQGII0MVt/f2RNs34e7pfCO99EXgMjksc8l44SRAUIgTcP1K0Y4A/MKUrrh0l58w/aFQc8HAhk
+ CIAdLioghov5TynFWbL7/F813TsS5y3iFz2R54dI/3H/PVKmR4eLQM5DFcf9l7iBcw9aUQz11t9
+ jNVrsVNCPQzfA6G6862qX3ajicwt8EfmZ4yy/qrhtcKWLlcG73IgabDLsjzTlNe46ZIvoKGB9Zm
+ 0mpUgHW+L9BO99oVTTBTKXZMJ4ytYoJ+ApBjn
+X-Received: by 2002:a17:907:d8e:b0:c55:6192:70f4 with SMTP id
+ a640c23a62f3a-c55f3bdac24mr396535866b.38.1797260993522; 
+ Mon, 14 Dec 2026 07:09:53 -0800 (PST)
+Received: from trixie.lab.pionet (133-115-20-31.ftth.glasoperator.nl.
+ [31.20.115.133]) by smtp.gmail.com with ESMTPSA id
+ a640c23a62f3a-c56017b811dsm189792266b.60.2026.12.14.07.09.53
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 14 Dec 2026 07:07:08 -0800 (PST)
-From: =?UTF-8?q?Zolt=C3=A1n=20B=C3=B6sz=C3=B6rm=C3=A9nyi?= <zboszor@gmail.com>
+ Mon, 14 Dec 2026 07:09:53 -0800 (PST)
+From: Robin van Westrenen <tribbin@gmail.com>
 To: amd-gfx@lists.freedesktop.org
-Cc: =?UTF-8?q?Timur=20Krist=C3=B3f?= <timur.kristof@gmail.com>,
- =?UTF-8?q?Zolt=C3=A1n=20B=C3=B6sz=C3=B6rm=C3=A9nyi?= <zboszor@gmail.com>
-Subject: [PATCH 3/3] drm/amd/display: Debounce HDMI HPD disconnects for sinks
- with the HPD pulse quirk
-Date: Mon, 14 Dec 2026 16:07:03 +0100
-Message-ID: <20261214150703.1702299-3-zboszor@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261214150703.1702299-1-zboszor@gmail.com>
-References: <20261214150703.1702299-1-zboszor@gmail.com>
+Cc: Robin van Westrenen <tribbin@gmail.com>, harry.wentland@amd.com,
+ sunpeng.li@amd.com, siqueira@igalia.com, alexander.deucher@amd.com
+Subject: [PATCH v5] drm/amd/display: keep the lowest UCLK unused when a debug
+ bit is set
+Date: Mon, 14 Dec 2026 16:09:52 +0100
+Message-ID: <20261214150952.418796-1-tribbin@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -93,122 +89,198 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Sinks flagged with DRM_EDID_QUIRK_HDMI_HPD_PULSE pulse HPD low shortly
-after TMDS is enabled. Use a 2000 ms HDMI HPD debounce for them when
-amdgpu.hdmi_hpd_debounce_delay_ms is not set, so the pulse does not tear
-the link down; a non-zero module parameter still takes precedence.
+A short blank cannot finish the full DRAM clock change required to enter
+or leave the lowest UCLK level.
 
-The debounce work can now be needed even when the module parameter is
-unset, so initialise it for every connector and cancel it on destroy
-whenever it was initialised.
+When the blank is too short, natural p-state validation fails and the
+driver falls back to firmware based vblank stretching. The dummy p-state
+table gives that fallback a 38 us latency entry that fits the blank, and
+dcn20_calculate_dlg_params() sets p_state_change_support whenever
+firmware switching is active, so the stock driver still sends the low
+request. This patch does not touch the dummy table, the fallback, or
+that flag. It changes only the number sent to the SMU.
 
-Signed-off-by: Zoltán Böszörményi <zboszor@gmail.com>
-Link: https://gitlab.freedesktop.org/drm/amd/-/work_items/6018
-Co-authored-by: Copilot
+On one Navi 21 with one 3440x1440 panel, the 165 Hz blank is about
+168 us. The full DRAM watermark was 412.7 us and does not fit. The dummy
+entry in use was 38 us and does fit, so the stock driver also runs this
+mode at 96 MHz. While UCLK was idle at 1124 MHz and about 38 W, the live
+state still had dramclk_khz at 96000 and both p-state support flags
+clear. With those flags clear, the stock function sends the top of the
+table.
+
+DC_DISABLE_LOWEST_UCLK (amdgpu.dcdebugmask=0x400000) raises every UCLK
+hard-min below clock-table entry 1 to that entry. It does not look at
+the blank. Entry 0 is the full DRAM change and the table is in DPM
+order. A request already at or above entry 1 is sent unchanged,
+including the path that pins UCLK at the top. The bit is clear by
+default, and with it clear the number sent is unchanged. The clamp
+lives in the DCN 3.0 clock manager; other clock managers ignore the
+bit.
+
+With the bit clear, idle still uses 96 MHz at about 16 W, and a GPU load
+reaches 1124 MHz and returns to 96 MHz. With the bit set, at 165 Hz,
+idle stays at 456 MHz and about 23 W, and a load reaches 1124 MHz and
+returns to 456 MHz.
+
+Signed-off-by: Robin van Westrenen <tribbin@gmail.com>
 ---
- drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h   |  5 +++++
- .../drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c |  9 +++++----
- .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c   | 13 ++++++++++---
- 3 files changed, 20 insertions(+), 7 deletions(-)
+Changes in v5:
+- Correct the DCN scope wording in the kernel-doc and commit message per
+  review: the clamp lives in the DCN 3.0 clock manager, which also
+  serves Dimgrey Cavefish and Beige Goby (3.0.2/3.0.3); Van Gogh
+  (3.0.1) uses a separate clock manager. No logic change; a
+  DCN_VERSION_3_0 check was not added because it would disable the
+  floor on 3.0.2/3.0.3 without benefit.
+ .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c |  3 +
+ .../display/dc/clk_mgr/dcn30/dcn30_clk_mgr.c  | 58 ++++++++++++++-----
+ drivers/gpu/drm/amd/display/dc/dc.h           |  1 +
+ drivers/gpu/drm/amd/include/amd_shared.h      |  7 +++
+ 4 files changed, 55 insertions(+), 14 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
-index 0b82930576e1..44269b47a6b5 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
-@@ -64,6 +64,11 @@ enum amd_vsdb_panel_type {
-  * Maximum HDMI HPD debounce delay in milliseconds
-  */
- #define AMDGPU_DM_MAX_HDMI_HPD_DEBOUNCE_MS 5000
-+/*
-+ * HPD debounce delay used for sinks with DRM_EDID_QUIRK_HDMI_HPD_PULSE when
-+ * the module parameter is not set
-+ */
-+#define AMDGPU_DM_HDMI_HPD_QUIRK_DEBOUNCE_MS 2000
- /*
-  * #include "include/amdgpu_dal_power_if.h"
-  * #include "amdgpu_dm_irq.h"
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-index 69a05dc8d935..9725f942bacf 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-@@ -2013,7 +2013,7 @@ STATIC_IFN_KUNIT void amdgpu_dm_connector_destroy(struct drm_connector *connecto
- 		drm_dp_mst_topology_mgr_destroy(&aconnector->mst_mgr);
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
+index f3fe64288..47d9e4b60 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
+@@ -793,6 +793,9 @@ static int amdgpu_dm_init(struct amdgpu_device *adev)
+ 	if (amdgpu_dc_debug_mask & DC_SKIP_DETECTION_LT)
+ 		adev->dm.dc->debug.skip_detection_link_training = true;
  
- 	/* Cancel and flush any pending HDMI HPD debounce work */
--	if (aconnector->hdmi_hpd_debounce_delay_ms) {
-+	if (aconnector->hdmi_hpd_debounce_work.work.func) {
- 		cancel_delayed_work_sync(&aconnector->hdmi_hpd_debounce_work);
- 		if (aconnector->hdmi_prev_sink) {
- 			dc_sink_release(aconnector->hdmi_prev_sink);
-@@ -3327,12 +3327,13 @@ void amdgpu_dm_connector_init_helper(struct amdgpu_display_manager *dm,
- 	if (amdgpu_hdmi_hpd_debounce_delay_ms) {
- 		aconnector->hdmi_hpd_debounce_delay_ms = min(amdgpu_hdmi_hpd_debounce_delay_ms,
- 							     AMDGPU_DM_MAX_HDMI_HPD_DEBOUNCE_MS);
--		INIT_DELAYED_WORK(&aconnector->hdmi_hpd_debounce_work, amdgpu_dm_hdmi_hpd_debounce_work);
--		aconnector->hdmi_prev_sink = NULL;
--		aconnector->hdmi_prev_link_state_valid = false;
- 	} else {
- 		aconnector->hdmi_hpd_debounce_delay_ms = 0;
- 	}
-+	/* Also needed for sinks with DRM_EDID_QUIRK_HDMI_HPD_PULSE */
-+	INIT_DELAYED_WORK(&aconnector->hdmi_hpd_debounce_work, amdgpu_dm_hdmi_hpd_debounce_work);
-+	aconnector->hdmi_prev_sink = NULL;
-+	aconnector->hdmi_prev_link_state_valid = false;
- 
- 	dm->hdmi_frl_status_polling_delay_ms = 200;
- 	INIT_DELAYED_WORK(&dm->hdmi_frl_status_polling_work, hdmi_frl_status_polling_work);
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c
-index 30db276ec78b..ed0ce5483fb5 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c
-@@ -45,6 +45,7 @@
- #include "ivsrcid/dcn/irqsrcs_dcn_1_0.h"
- #include "modules/inc/mod_freesync.h"
- #include <drm/drm_vblank.h>
-+#include <drm/drm_edid.h>
- 
- /**
-  * DOC: overview
-@@ -1391,6 +1392,7 @@ STATIC_IFN_KUNIT void handle_hpd_irq_helper(struct amdgpu_dm_connector *aconnect
- 	struct dc *dc = aconnector->dc_link->ctx->dc;
- 	bool ret = false;
- 	bool debounce_required = false;
-+	unsigned int debounce_delay_ms;
- 
- 	if (adev->dm.disable_hpd_irq)
- 		return;
-@@ -1416,7 +1418,12 @@ STATIC_IFN_KUNIT void handle_hpd_irq_helper(struct amdgpu_dm_connector *aconnect
- 	/*
- 	 * Check for HDMI disconnect with debounce enabled.
- 	 */
--	debounce_required = (aconnector->hdmi_hpd_debounce_delay_ms > 0 &&
-+	debounce_delay_ms = aconnector->hdmi_hpd_debounce_delay_ms;
-+	if (!debounce_delay_ms &&
-+	    drm_edid_has_quirk(connector, DRM_EDID_QUIRK_HDMI_HPD_PULSE))
-+		debounce_delay_ms = AMDGPU_DM_HDMI_HPD_QUIRK_DEBOUNCE_MS;
++	if (amdgpu_dc_debug_mask & DC_DISABLE_LOWEST_UCLK)
++		adev->dm.dc->debug.disable_lowest_uclk = true;
 +
-+	debounce_required = (debounce_delay_ms > 0 &&
- 			      dc_is_hdmi_signal(aconnector->dc_link->connector_signal) &&
- 			      new_connection_type == dc_connection_none &&
- 			      aconnector->dc_link->local_sink != NULL);
-@@ -1438,7 +1445,7 @@ STATIC_IFN_KUNIT void handle_hpd_irq_helper(struct amdgpu_dm_connector *aconnect
- 		 * HDMI signals from physical unplugs.
- 		 */
- 		drm_dbg_kms(dev, "HDMI HPD: Disconnect detected, scheduling debounce work (%u ms)\n",
--			    aconnector->hdmi_hpd_debounce_delay_ms);
-+			    debounce_delay_ms);
+ 	adev->dm.dc->debug.visual_confirm = amdgpu_dc_visual_confirm;
  
- 		/* Cache the current sink for later comparison */
- 		if (aconnector->hdmi_prev_sink)
-@@ -1454,7 +1461,7 @@ STATIC_IFN_KUNIT void handle_hpd_irq_helper(struct amdgpu_dm_connector *aconnect
- 		/* Schedule delayed detection. */
- 		if (mod_delayed_work(system_percpu_wq,
- 				 &aconnector->hdmi_hpd_debounce_work,
--				 msecs_to_jiffies(aconnector->hdmi_hpd_debounce_delay_ms)))
-+				 msecs_to_jiffies(debounce_delay_ms)))
- 			drm_dbg_kms(dev, "HDMI HPD: Re-scheduled debounce work\n");
+ 	/* TODO: Remove after DP2 receiver gets proper support of Cable ID feature */
+diff --git a/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn30/dcn30_clk_mgr.c b/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn30/dcn30_clk_mgr.c
+index 80bdaf762..b43091125 100644
+--- a/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn30/dcn30_clk_mgr.c
++++ b/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn30/dcn30_clk_mgr.c
+@@ -190,6 +190,35 @@ static int dcn30_get_vco_frequency_from_reg(struct clk_mgr_internal *clk_mgr)
+ 	return dc_fixpt_floor(pll_req);
+ }
  
++static unsigned int dcn3_uclk_min_mhz(struct clk_mgr *clk_mgr_base,
++			unsigned int requested_mhz)
++{
++	struct dc *dc = clk_mgr_base->ctx->dc;
++	struct clk_bw_params *bw = clk_mgr_base->bw_params;
++	unsigned int floor;
++
++	if (!dc || !dc->debug.disable_lowest_uclk)
++		return requested_mhz;
++
++	if (!bw || bw->clk_table.num_entries < 2)
++		return requested_mhz;
++
++	/* the floor is the next level up; the table is in DPM order */
++	floor = bw->clk_table.entries[1].memclk_mhz;
++	if (!floor || requested_mhz >= floor)
++		return requested_mhz;
++
++	return floor;
++}
++
++static void dcn3_send_uclk_hard_min(struct clk_mgr *clk_mgr_base,
++			struct clk_mgr_internal *clk_mgr, unsigned int requested_mhz)
++{
++	uint16_t mhz = (uint16_t)dcn3_uclk_min_mhz(clk_mgr_base, requested_mhz);
++
++	dcn30_smu_set_hard_min_by_freq(clk_mgr, PPCLK_UCLK, mhz);
++}
++
+ static void dcn3_update_clocks(struct clk_mgr *clk_mgr_base,
+ 			struct dc_state *context,
+ 			bool safe_to_lower)
+@@ -269,12 +298,12 @@ static void dcn3_update_clocks(struct clk_mgr *clk_mgr_base,
+ 		if (!clk_mgr_base->clks.p_state_change_support) {
+ 			if (dc->clk_mgr->dc_mode_softmax_enabled &&
+ 				new_clocks->dramclk_khz <= (int)(dc->clk_mgr->bw_params->dc_mode_softmax_memclk * 1000))
+-				dcn30_smu_set_hard_min_by_freq(clk_mgr, PPCLK_UCLK,
+-					(uint16_t)dc->clk_mgr->bw_params->dc_mode_softmax_memclk);
++				dcn3_send_uclk_hard_min(clk_mgr_base, clk_mgr,
++						dc->clk_mgr->bw_params->dc_mode_softmax_memclk);
+ 			else
+-				dcn30_smu_set_hard_min_by_freq(clk_mgr, PPCLK_UCLK,
+-					(uint16_t)clk_mgr_base->bw_params->clk_table.entries[
+-						clk_mgr_base->bw_params->clk_table.num_entries - 1].memclk_mhz);
++				dcn3_send_uclk_hard_min(clk_mgr_base, clk_mgr,
++						clk_mgr_base->bw_params->clk_table.entries[
++							clk_mgr_base->bw_params->clk_table.num_entries - 1].memclk_mhz);
+ 		}
+ 	}
+ 
+@@ -287,7 +316,8 @@ static void dcn3_update_clocks(struct clk_mgr *clk_mgr_base,
+ 	/* set UCLK to requested value if P-State switching is supported, or to re-enable P-State switching */
+ 	if (clk_mgr_base->clks.p_state_change_support &&
+ 			(update_uclk || !clk_mgr_base->clks.prev_p_state_change_support))
+-		dcn30_smu_set_hard_min_by_freq(clk_mgr, PPCLK_UCLK, (uint16_t)khz_to_mhz_ceil(clk_mgr_base->clks.dramclk_khz));
++		dcn3_send_uclk_hard_min(clk_mgr_base, clk_mgr,
++				khz_to_mhz_ceil(clk_mgr_base->clks.dramclk_khz));
+ 
+ 	if (should_set_clock(safe_to_lower, new_clocks->dppclk_khz, clk_mgr_base->clks.dppclk_khz)) {
+ 		if (clk_mgr_base->clks.dppclk_khz > new_clocks->dppclk_khz)
+@@ -368,15 +398,15 @@ static void dcn3_set_hard_min_memclk(struct clk_mgr *clk_mgr_base, bool current_
+ 
+ 	if (current_mode) {
+ 		if (clk_mgr_base->clks.p_state_change_support)
+-			dcn30_smu_set_hard_min_by_freq(clk_mgr, PPCLK_UCLK,
+-					(uint16_t)khz_to_mhz_ceil(clk_mgr_base->clks.dramclk_khz));
++			dcn3_send_uclk_hard_min(clk_mgr_base, clk_mgr,
++					khz_to_mhz_ceil(clk_mgr_base->clks.dramclk_khz));
+ 		else
+-			dcn30_smu_set_hard_min_by_freq(clk_mgr, PPCLK_UCLK,
+-					(uint16_t)clk_mgr_base->bw_params->clk_table.entries[
+-							clk_mgr_base->bw_params->clk_table.num_entries - 1].memclk_mhz);
++			dcn3_send_uclk_hard_min(clk_mgr_base, clk_mgr,
++					clk_mgr_base->bw_params->clk_table.entries[
++						clk_mgr_base->bw_params->clk_table.num_entries - 1].memclk_mhz);
  	} else {
+-		dcn30_smu_set_hard_min_by_freq(clk_mgr, PPCLK_UCLK,
+-				(uint16_t)clk_mgr_base->bw_params->clk_table.entries[0].memclk_mhz);
++		dcn3_send_uclk_hard_min(clk_mgr_base, clk_mgr,
++				clk_mgr_base->bw_params->clk_table.entries[0].memclk_mhz);
+ 	}
+ }
+ 
+@@ -408,7 +438,7 @@ static void dcn3_set_min_memclk(struct clk_mgr *clk_mgr_base, unsigned int memcl
+ 
+ 	if (!clk_mgr->smu_present)
+ 		return;
+-	dcn30_smu_set_hard_min_by_freq(clk_mgr, PPCLK_UCLK, (uint16_t)memclk_mhz);
++	dcn3_send_uclk_hard_min(clk_mgr_base, clk_mgr, memclk_mhz);
+ }
+ 
+ /* Get current memclk states, update bounding box */
+diff --git a/drivers/gpu/drm/amd/display/dc/dc.h b/drivers/gpu/drm/amd/display/dc/dc.h
+index d30cb747d..385fcd4a2 100644
+--- a/drivers/gpu/drm/amd/display/dc/dc.h
++++ b/drivers/gpu/drm/amd/display/dc/dc.h
+@@ -1247,6 +1247,7 @@ struct dc_debug_options {
+ 	uint32_t fixed_vs_aux_delay_config_wa;
+ 	bool force_disable_subvp;
+ 	bool force_subvp_mclk_switch;
++	bool disable_lowest_uclk;
+ 	bool allow_sw_cursor_fallback;
+ 	unsigned int force_subvp_num_ways;
+ 	unsigned int force_mall_ss_num_ways;
+diff --git a/drivers/gpu/drm/amd/include/amd_shared.h b/drivers/gpu/drm/amd/include/amd_shared.h
+index db24bacb8..792c8b4f2 100644
+--- a/drivers/gpu/drm/amd/include/amd_shared.h
++++ b/drivers/gpu/drm/amd/include/amd_shared.h
+@@ -418,6 +418,13 @@ enum DC_DEBUG_MASK {
+ 	 * @DC_SKIP_DETECTION_LT: (0x200000) If set, skip detection link training
+ 	 */
+ 	DC_SKIP_DETECTION_LT = 0x200000,
++
++	/**
++	 * @DC_DISABLE_LOWEST_UCLK: (0x400000) If set, do not use the lowest
++	 * UCLK level. Implemented in the DCN 3.0 clock manager; other clock
++	 * managers ignore the bit.
++	 */
++	DC_DISABLE_LOWEST_UCLK = 0x400000,
+ };
+ 
+ enum amd_dpm_forced_level;
 -- 
-2.56.1
+2.47.3
 
