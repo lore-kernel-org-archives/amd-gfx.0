@@ -2,100 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A3EB606A32E
-	for <amd-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 15:30:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58EFA606A31D
+	for <amd-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 15:31:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YbPfH+PE
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bJubeIfc
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A292710F754;
-	Mon, 14 Dec 2026 15:30:02 +0000 (UTC)
-Received: from mail-oo1-f53.google.com (mail-oo1-f53.google.com
- [209.85.161.53])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CCD2A10F6E0
- for <amd-gfx@lists.freedesktop.org>; Mon, 14 Dec 2026 15:29:55 +0000 (UTC)
-Received: by mail-oo1-f53.google.com with SMTP id
- 006d021491bc7-71ad3b9de7aso191011eaf.3
- for <amd-gfx@lists.freedesktop.org>; Mon, 14 Dec 2026 07:29:55 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797262195; cv=none;
- d=google.com; s=arc-20260327;
- b=b4OXOdHC/kYDo62+XqkvHsvz0nIMYKEPwUrre/pMLx4GIM+u1OqsrF3lYaJgdLK0HI
- YNxvGrvk+OPg/GU2jK1a1mL1Gkt72gkqq7gyNKiaxYzOr9fTS/jhUb7KFS1m5Wjw7w7D
- 0BT3Tpy1s+l4WqML0QXojn5/z5qwXTAwsRVAgo2MDli+lX5CAkAim5S/BjTlukbY+9V+
- XRbIxw+DcUC1HHVLPc2UWCUQnlmvjP4VtQ5FVlVxVdqC24jkcVLK3JPw3G1bjgsD6l5t
- 5uBgADRYYt/xjTah6W5myeJiUyAaUc8T2XsfqIrdUmJoa9pn0gAyZ+XwTVvPn2QebWOw
- Szxg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=content-transfer-encoding:cc:to:subject:message-id:date:from
- :in-reply-to:references:mime-version:dkim-signature;
- bh=JuA/LdemjKB5oNco209sbhtGIrXKPO1QFRo656iTilA=;
- fh=w+8JgTzd4lQIOxnbfEeHfcX0LqFIuMko7sIZ7AIk9F4=;
- b=feiavFL4oqDrFKodhYUpAtFFnOT2cnc+IX7RyfEVfmshfY6XQVnJNeoo+LaOtSz9sZ
- 1c3LuFVWxnmmV0ZtcB8cUraHlrwOELomEszvPW7hXvpUSjfaHWSI6vIyRJllfyDALYW8
- 2upv73brlzEZsna/sExZmoNy7Xo6o8YpQDmXfl7dl2dZsAVTQ8+c29DdFLKeUQb9NedM
- XOF4ZMLNWNyIlvmA0u2x+ZvaE8L2ChJ5WL6nUXtajC7CXrnHJvx6B6wMO6GH9hKbAAOu
- tXrrSJsFYsF9m/+vaZDpHCpUSD6thusxvIrRIUAWv4k9FUFZ+7yMtyDPX6/2X5m5tViZ
- O+QQ==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797262195; x=1797866995; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=JuA/LdemjKB5oNco209sbhtGIrXKPO1QFRo656iTilA=;
- b=YbPfH+PEVdm5qFRkW0AoVhBuKUgKac4aIU6iXnJNDOnG+Jke+mrsEnTrEVZiRPj1gY
- jRpAIti9GiSRhT05NfahbMbeBoVhxvEFkYQWZiZZTX8v/EaPpB41hH4cvwjoFPQu6HK6
- Hh5UOsVsws6iTCT+GQ3I58rtlb+NdQYcIpLzIebvhZCBaUX30sjE2pyLPEZG/lEh/vgq
- vyMzWoFRdd0J/ixlzYpdZknjNcb6NLNpHfWjhHCzU8rl08s9NbQWiIKkzA1jp95ztLCk
- i/Ab2p08nRO7jOfFp5E5eN+S856LBES61Za+m9J+8KoVgUjiNZ4EfRLEJEjB8sCw1ry4
- 3qKw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797262195; x=1797866995;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=JuA/LdemjKB5oNco209sbhtGIrXKPO1QFRo656iTilA=;
- b=uaOVt1MbfyjgcZKOH/+v+AGNJNRjuSnCk7X6JB3MH7HTt3moZ3g8VhprG3pzFI6MnZ
- 2jUayqO+xOn3/yA5cnPEizkAtSLIwdS3bLneav5tFYn8QyKYcHqTCyDGUAECXtw74uxC
- GHpuHkWPAwX7SM71U5+/UCP291wKWEIkHqXepW8k4tZp73FMJbzQXKGBmqQLtLvuLEvC
- Pz5KclLhl//4AqrTGLPlo/anRgbdLoeLij7tCb36dnnVAIWqUYoewUQlJqcsU8nzP6Ij
- wF/s5rZa4nAt351gTgNIXhLuuphV3qZj3F2QHNWsnMQkz4QzXodIKqYOWxsLfjDXks7L
- r/cw==
-X-Gm-Message-State: APuU4Z89VV3ao8K8lNW7ojz83QsUSGXVs3t9V7XUEU41QLrCMJToCeFw
- LfWKgiNwAFWG74ojipo+2MdXbx4p7ly3UvKR5KRwvIxsieHiV98OP46OuCQJVBUC+HxJ6S3YFpH
- Zh4H62S04l+dXykiC4perS1RPFWmUKPk=
-X-Gm-Gg: AZFdTZdg6hwqpzCLhx/Gq827AQdKeIs5LvhdXtfqQqxScTOcUekAUywfGCZCwZ7PTQD
- aHlwIGSh0Zgl9RR1Mfvy6k3sCxe4oeip3FX0SB25UMyFkKOyOHPJf8OFDmKHgxNQ5EiG7w84xkm
- 1Yt7324OhXmjCIB4qurC+0+hMQzr7LldXuaf4Yj0E6OkRQ4hkzy11Q6+RZxDVrllw9YB+mMGdw0
- eBrdMb1Wy3sT8om3zYm5c0wGjMrmeSmkoz+u3KUQb2sGysxHuGqB6E73qzENLSc5XECCM6W95DE
- f2jfyZbuJJHL8ebrXC2QVnkR3+vALQY4PoGAGTxka/oYuSmC6H1P28pYPwF1mw9AZtdoHczq0fv
- U6i0TFFApXTUGBPTUR8QAZYD4K8fuRQdlPFAQGBUOtmmS21rjtDjb+2aQvv191isNJnpNKO0/f8
- h2fN2h+knhSDfw5uNsxR7gQAvXBdJ0msqWqyhefXhqvnFx+j2rvriy9LmqHogfc0Hfp1N8PuLgR
- phvWyNC
-X-Received: by 2002:a05:6820:339a:20b0:71b:c1a8:c624 with SMTP id
- 006d021491bc7-71c52a935a1mr11541652eaf.2.1797262194788; Mon, 14 Dec 2026
- 07:29:54 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id EEE7710F750;
+	Mon, 14 Dec 2026 15:31:09 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A492D10F750
+ for <amd-gfx@lists.freedesktop.org>; Mon, 14 Dec 2026 15:31:03 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id CC65561B4A;
+ Mon, 14 Dec 2026 15:31:02 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DE2F1F00936;
+ Mon, 14 Dec 2026 15:31:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797262262;
+ bh=zItknyTRWORK/mzSfALx2DVCD5VoutTfZDRtl7+GKA8=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=bJubeIfc4ihntrehnot6HFSYIzysmJ6FeJrA917rgt+Q1R223M1Y9JQtKaLJY/bvm
+ SVT+FULkPOaZOKJ6drT8d29mi/E/i8WQI9pJl86rSsJVkNR1JgcyAFJvmqnsn0HZ6l
+ k2AasFAmoCG4jT78I9bkTu3xjeQuZ4SyBzZJc92JlYsP5t7FmbchK3JcsvxpG+aO/3
+ ELRhXYarD+HXMTO3ienWOg6vPYVN7E7AQ8QGNh6nxUnOQnOivkyooSmvs+eWf8dLTF
+ vaRvZ4hxM4zMCHWBqNjK5kg6+vrZcDKLAqpCK4gUlO5plYHfxDQ+N3/Y5KVag6nt/4
+ GjlbjblxTc+6A==
+Message-ID: <sashiko-outbox-268876@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/3] drm/amd/display: Preserve link state across
+ same-sink HDMI HPD debounce
+To: =?utf-8?b?Wm9sdMOhbiBCw7ZzesO2cm3DqW55aQ==?= <zboszor@gmail.com>,
+ amd-gfx@lists.freedesktop.org
+In-Reply-To: <20261214150703.1702299-1-zboszor@gmail.com>
+References: <20261214150703.1702299-1-zboszor@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261024162109.307247-1-dev@deq.rocks>
-In-Reply-To: <20261024162109.307247-1-dev@deq.rocks>
-From: Alex Deucher <alexdeucher@gmail.com>
-Date: Mon, 14 Dec 2026 10:29:43 -0500
-X-Gm-Features: Aa3M54o9xIS2dxlG-EWF3LcQt2XmkbUO-hedgZP8jeGntLYms_Ci2foNFlW81sI
-Message-ID: <CADnq5_OYBi0=9oFG2Z8Sgrw8Q6FDtvTmAYEbckKANNZdqgBGsA@mail.gmail.com>
-Subject: Re: [PATCH] drm/amd/pm: use the VBIOS trained UCLK levels on the
- MacBookPro16, 1
-To: Andre Eikmeyer <dev@deq.rocks>
-Cc: amd-gfx@lists.freedesktop.org, Alex Deucher <alexander.deucher@amd.com>, 
- Kenneth Feng <kenneth.feng@amd.com>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Jesse Zhang <Jesse.Zhang@amd.com>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, 
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Date: Mon, 14 Dec 2026 15:31:02 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -105,131 +49,198 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Acked and applied.  Thanks.
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [High] drm/amd/display: GPU reset deadlock on dc_lock in
+  handle_hpd_irq_helper()
+- [High] drm/amd/display: restoring link_state_valid breaks HDMI FRL
+  verification
+- [Medium] drm/amd/display: stale hdmi_prev_link_state_valid TOCTOU
+  across debounce
+- [Medium] drm/amd/display: link_state_valid restore skips HDMI 2.0 SCDC
+  re-enable
+- [Low] drm/amd/display: missing Fixes trailer for HDMI HPD filter
+  commit
+--
 
-Alex
+commit 194d03b4835dd67c4f4a45f080812173f98924f3
+Author: Zolt=C3=A1n B=C3=B6sz=C3=B6rm=C3=A9nyi <zboszor@gmail.com>
 
-On Sat, Oct 24, 2026 at 12:29=E2=80=AFPM Andre Eikmeyer <dev@deq.rocks> wro=
-te:
+> drm/amd/display: Preserve link state across same-sink HDMI HPD debounce
 >
-> The Radeon Pro 5300M and 5500M of the MacBookPro16,1 (Navi 14 boards
-> 1002:7340/106b:0210 and 1002:7340/106b:020f) stop answering SMU messages
-> as soon as UCLK switches into its third level. This happens at boot or
-> at the latest under dGPU load and ends in a CPU CATERR that resets the
-> machine.
+> dc_link_detect() clears link_state_valid when a sink reconnects, even if
+> the same sink comes back with an identical EDID. After the HDMI HPD
+> debounce worker recognised an unchanged sink it only suppressed the
+> hotplug event, so the next commit still saw an invalid link and fully
+> restarted the stream, interrupting TMDS on sinks that briefly pulse HPD.
 >
-> Apple's VBIOS trains the UMC p-state sets at 95, 496, 598 and 736 MHz
-> (umc_info v3.3), but its pptable lists 95, 496, 736 and 750 MHz. Level 2
-> then runs 736 MHz on a set trained at 598 MHz.
+> Cache link_state_valid when the disconnect is deferred and restore it
+> after re-detection if the sink is unchanged.
 >
-> Take the UCLK levels of these boards from umc_info.
+> Add a KUnit case for the restore helper.
 >
-> Tested on three MacBookPro16,1, two with the 5500M and one with the 5300M=
-.
->
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Andre Eikmeyer <dev@deq.rocks>
-> ---
->  .../gpu/drm/amd/pm/swsmu/smu11/navi10_ppt.c   | 56 +++++++++++++++++++
->  1 file changed, 56 insertions(+)
->
-> diff --git a/drivers/gpu/drm/amd/pm/swsmu/smu11/navi10_ppt.c b/drivers/gp=
-u/drm/amd/pm/swsmu/smu11/navi10_ppt.c
-> index 2d0508861..63b773252 100644
-> --- a/drivers/gpu/drm/amd/pm/swsmu/smu11/navi10_ppt.c
-> +++ b/drivers/gpu/drm/amd/pm/swsmu/smu11/navi10_ppt.c
-> @@ -470,6 +470,60 @@ static int navi10_store_powerplay_table(struct smu_c=
-ontext *smu)
->         return 0;
+> Signed-off-by: Zolt=C3=A1n B=C3=B6sz=C3=B6rm=C3=A9nyi <zboszor@gmail.com>
+> Link: https://gitlab.freedesktop.org/drm/amd/-/work_items/6018
+> Co-authored-by: Copilot
+
+[Severity: Low]
+This fixes a bug in the HDMI HPD debounce filter where same-sink reconnects
+still restarted the stream.  Should this include:
+
+  Fixes: c918e75e1ed9 ("drm/amd/display: Add an HPD filter for HDMI")
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c b/driv=
+ers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c
+> index 58470dd5a074b..30db276ec78b4 100644
+> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c
+> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c
+> @@ -1292,6 +1292,18 @@ STATIC_IFN_KUNIT bool are_sinks_equal(const struct=
+ dc_sink *sink1, const struct
 >  }
->
-> +static bool navi14_needs_trained_uclk(struct amdgpu_device *adev)
+>  EXPORT_IF_KUNIT(are_sinks_equal);
+> =20
+> +STATIC_IFN_KUNIT bool amdgpu_dm_restore_link_state_if_sink_unchanged(
+> +	struct dc_link *link, const struct dc_sink *prev_sink,
+> +	bool prev_link_state_valid)
 > +{
-> +       struct pci_dev *pdev =3D adev->pdev;
+> +	if (!are_sinks_equal(link->local_sink, prev_sink))
+> +		return false;
 > +
-> +       return pdev->vendor =3D=3D PCI_VENDOR_ID_ATI &&
-> +               pdev->device =3D=3D 0x7340 &&
-> +               pdev->subsystem_vendor =3D=3D PCI_VENDOR_ID_APPLE &&
-> +               (pdev->subsystem_device =3D=3D 0x020f ||
-> +                pdev->subsystem_device =3D=3D 0x0210);
+> +	link->link_state_valid =3D prev_link_state_valid;
+> +	return true;
 > +}
-> +
-> +/*
-> + * The pptable of these boards lists other UCLK levels than the VBIOS tr=
-ained
-> + * the UMC p-state sets at, and the SMU hangs switching into such a leve=
-l.
-> + */
-> +static void navi14_use_trained_uclk_levels(struct smu_context *smu)
-> +{
-> +       struct amdgpu_device *adev =3D smu->adev;
-> +       PPTable_t *pptable =3D smu->smu_table.driver_pptable;
-> +       struct atom_umc_info_v3_3 *umc_info;
-> +       uint16_t trained[NUM_UCLK_DPM_LEVELS];
-> +       uint16_t size;
-> +       uint8_t frev, crev;
-> +       int index, i;
-> +
-> +       if (!navi14_needs_trained_uclk(adev) ||
-> +           pptable->DpmDescriptor[PPCLK_UCLK].NumDiscreteLevels !=3D NUM=
-_UCLK_DPM_LEVELS)
-> +               return;
-> +
-> +       index =3D get_index_into_master_table(atom_master_list_of_data_ta=
-bles_v2_1,
-> +                                           umc_info);
-> +       if (amdgpu_atombios_get_data_table(adev, index, &size, &frev, &cr=
-ev,
-> +                                          (uint8_t **)&umc_info) ||
-> +           frev !=3D 3 || crev !=3D 3 || size < sizeof(*umc_info))
-> +               return;
-> +
-> +       for (i =3D 0; i < NUM_UCLK_DPM_LEVELS; i++) {
-> +               trained[i] =3D le32_to_cpu(umc_info->pstate_uclk_10khz[MA=
-X_UCLK_DPM_LEVEL - i]) / 100;
-> +               if (!trained[i] || (i && trained[i] <=3D trained[i - 1]))
-> +                       return;
-> +       }
-> +
-> +       for (i =3D 0; i < NUM_UCLK_DPM_LEVELS; i++) {
-> +               if (pptable->FreqTableUclk[i] =3D=3D trained[i])
-> +                       continue;
-> +               dev_info(adev->dev, "UCLK level %d: %u MHz -> %u MHz, as =
-trained by the VBIOS\n",
-> +                        i, pptable->FreqTableUclk[i], trained[i]);
-> +               pptable->FreqTableUclk[i] =3D trained[i];
-> +       }
-> +
-> +       pptable->DcModeMaxFreq[PPCLK_UCLK] =3D min(pptable->DcModeMaxFreq=
-[PPCLK_UCLK],
-> +                                                trained[MAX_UCLK_DPM_LEV=
-EL]);
-> +}
-> +
->  static int navi10_setup_pptable(struct smu_context *smu)
->  {
->         int ret =3D 0;
-> @@ -482,6 +536,8 @@ static int navi10_setup_pptable(struct smu_context *s=
-mu)
->         if (ret)
->                 return ret;
->
-> +       navi14_use_trained_uclk_levels(smu);
-> +
->         ret =3D navi10_append_powerplay_table(smu);
->         if (ret)
->                 return ret;
->
-> base-commit: 77f548b127c6de34ce271fa09ba270cb1ef9f2da
-> --
-> 2.56.0
->
+> +EXPORT_IF_KUNIT(amdgpu_dm_restore_link_state_if_sink_unchanged);
+
+[Severity: High]
+Can restoring link_state_valid leave HDMI 2.1 FRL-capable displays dark
+after a same-sink HPD debounce?
+
+For an HDMI FRL-capable connector and sink, dc_link_detect() runs
+verify_link_capability_destructive(), which blanks active streams via
+link_set_all_streams_dpms_off_for_link() and calls hdmi_frl_verify_link_cap=
+()
+to disable link output and power down the PHY clock source.  In addition,
+when the EDID matches, detect_link_and_local_sink() remaps link->local_sink
+to the same dc_sink pointer cached in hdmi_prev_sink; if FRL verification
+downgrades local_sink->sink_signal in place to SIGNAL_TYPE_HDMI_TYPE_A,
+prev_sink->sink_signal changes too, so are_sinks_equal() still returns true.
+
+Forcing link_state_valid back to true without checking whether the link is
+still active or its signal type changed causes subsequent dc_commit_streams=
+()
+calls to treat the stream as unchanged in streams_changed() and
+apply_ctx_to_hw(), skipping re-enablement of the torn-down hardware link.
+
+[Severity: Medium]
+Does restoring link_state_valid to true skip HDMI 2.0 SCDC re-enablement
+when a sink resets its scrambler state across the HPD drop?
+
+For HDMI 2.0 modes above 340 MHz (or LTE_340MCSC_SCRAMBLE), write_scdc_data=
+()
+only runs from link enable paths such as enable_link_hdmi().  During
+dc_link_detect(), read_scdc_caps() reads only the SCDC OUI and Device ID and
+never checks TMDS_CONFIG or scrambler status.
+
+If the sink clears SCDC TMDS_Config during a debounced HPD pulse or brief
+replug, restoring link_state_valid to true skips enable_link_hdmi(), leaving
+the GPU transmitting scrambled 1/40 TMDS while the sink expects unscrambled
+1/10 TMDS and stays dark.
+
+[ ... ]
+
+> @@ -1330,19 +1342,17 @@ void amdgpu_dm_hdmi_hpd_debounce_work(struct work=
+_struct *work)
+>  			reallow_idle =3D true;
+>  		}
+>  		ret =3D dc_link_detect(aconnector->dc_link, DETECT_REASON_HPD);
+> +		if (ret)
+> +			fake_reconnect =3D amdgpu_dm_restore_link_state_if_sink_unchanged(
+> +				aconnector->dc_link, aconnector->hdmi_prev_sink,
+> +				aconnector->hdmi_prev_link_state_valid);
+>  	}
+
+[Severity: Medium]
+Can hdmi_prev_link_state_valid go stale during the debounce delay and
+clobber link->link_state_valid?
+
+CPU0 (HPD / debounce)             CPU1 (FRL poll)
+handle_hpd_irq_helper()
+  lock(&dm->dc_lock)
+  hdmi_prev_link_state_valid =3D true
+  unlock(&dm->dc_lock)
+  mod_delayed_work(...)
+                                  hdmi_frl_status_polling_work()
+                                    lock(&dm->dc_lock)
+                                    dc_link_detect(..., RETRAIN)
+                                      link_state_valid =3D false
+                                    unlock(&dm->dc_lock)
+amdgpu_dm_hdmi_hpd_debounce_work()
+  lock(&dm->dc_lock)
+  dc_link_detect(..., HPD)
+  link_state_valid =3D true  <-- overwrites false
+  unlock(&dm->dc_lock)
+
+handle_hpd_irq_helper() snapshots link_state_valid and drops both dc_lock
+and hpd_lock up to 5000 ms before the debounce worker runs.  During that
+window, hdmi_frl_status_polling_work() (or an atomic commit enabling the
+stream) can update link_state_valid under dc_lock alone, and the worker
+later overwrites it with the stale snapshot.
+
+Sampling aconnector->dc_link->link_state_valid locally inside
+amdgpu_dm_hdmi_hpd_debounce_work() under its existing dc_lock guard right
+before dc_link_detect() makes the read-detect-restore atomic and removes
+the need for hdmi_prev_link_state_valid.
+
+[ ... ]
+
+> @@ -1435,6 +1446,10 @@ STATIC_IFN_KUNIT void handle_hpd_irq_helper(struct=
+ amdgpu_dm_connector *aconnect
+>  		aconnector->hdmi_prev_sink =3D aconnector->dc_link->local_sink;
+>  		if (aconnector->hdmi_prev_sink)
+>  			dc_sink_retain(aconnector->hdmi_prev_sink);
+> +		scoped_guard(mutex, &adev->dm.dc_lock) {
+> +			aconnector->hdmi_prev_link_state_valid =3D
+> +				aconnector->dc_link->link_state_valid;
+> +		}
+> =20
+>  		/* Schedule delayed detection. */
+>  		if (mod_delayed_work(system_percpu_wq,
+
+[Severity: High]
+Can acquiring adev->dm.dc_lock here without checking amdgpu_in_reset(adev)
+deadlock GPU reset?
+
+CPU0 (GPU reset)                  CPU1 (HPD work)
+dm_suspend()
+  lock(&dm->dc_lock)
+  amdgpu_dm_irq_suspend()
+    flush_work(&handler->work)
+                                  handle_hpd_irq_helper()
+                                    lock(&dm->dc_lock)  <-- blocks
+
+ *** DEADLOCK ***
+
+During GPU reset, dm_suspend() holds dm->dc_lock across
+amdgpu_dm_irq_suspend(), which flushes all HPD work items.  Unlike the
+sibling else branch in handle_hpd_irq_helper() that guards dc_lock with
+!amdgpu_in_reset(adev), this scoped_guard() acquires dc_lock unconditionall=
+y,
+hanging GPU reset recovery until reboot.
+
+Sampling link_state_valid inside amdgpu_dm_hdmi_hpd_debounce_work() under
+its existing dc_lock scope removes the dc_lock acquisition here altogether.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214150703.1702=
+299-1-zboszor@gmail.com?part=3D1
