@@ -2,99 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E014606A31D
-	for <amd-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 08:52:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 887BB606A31D
+	for <amd-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 09:05:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Bnq7vNIK
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SrPn2Sgl
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D02C910F355;
-	Mon, 14 Dec 2026 08:52:00 +0000 (UTC)
-Received: from SN4PR2101CU001.outbound.protection.outlook.com
- (mail-southcentralusazon11012038.outbound.protection.outlook.com
- [40.93.195.38])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3122110F3A9
- for <amd-gfx@lists.freedesktop.org>; Mon, 14 Dec 2026 08:51:54 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=HQ3ixBEx/E6beA+QsDOOdol7Ekd0TERZWoeNet30y6sBGP9g2sheyg9GeszUPEfpbE9XQkba2AykXWFmmY4kzeqw/Pbds+9WbUYczLKdl7GJvO+ZoLv/90flVq5bLpLkhQlZsXc10TvGtYxhCA1R4cxl7thaadWAtG7vn8QpdHuH60FhNVj/b/8+ci4yd8rk0XtJVXWA/aAa5K6eyWL4iHJQDy2U/5+k6ZV3DDX8yLelLLnYrfSw0IkIime7jdo0kZHw3QG3cqioyf/1hsZqbePcJHofroG/u/vvw5fr64RJoxgjdzdse4iyhhvQR6t17QTRLDPfVvt0X4NqWKs03A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=YL9rndOoGw/zJinv7HrSh1pM8fF1nJg0aVi4UYaMJnE=;
- b=SuQ+FAiuSmodCMwXfzlqwHAS7BBxnDkuf1w4hlN1PB1cbwoV4014tUJXpgE/Hxpov3ksqDJ+deSY7m4oPEqLMtdUA+IFGzbqLQjXeaNAS940K6MiX1HC5mt4oc4yaAOJYi2anBz54uB8dzhlIPuyD3aTcVU3zR7LQN0AzsdkX2Z5thR4yG5yS5MGBZekOBuV0HT1eM5tcgffarVpgMgDQsPkTxfs99hFcSnLJj5qWx2yMRRrGMOXwFEM8knlarKY75PuDDM5aOungvWrAKH0tSh5Gp4ESftIpJsoVSWGmG9uTfBtNeiVJJQr6vFA8Ym5mVj4PdwGVX9WuwqUz5WB2Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
- dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
- header.from=amd.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=YL9rndOoGw/zJinv7HrSh1pM8fF1nJg0aVi4UYaMJnE=;
- b=Bnq7vNIKHyTXV8vD7zwdSGMwdOEOt1qd5IuByd9O9p5a9Dn8LqXss3va3PzOlmGVjAn7dyb1yxsL3EGGPifBQHYua9lJt430riKdaD86tZuJAq12cUpUnQQ5ZcqbGuWUQl2W9lUct6aFDp5jwYmwRCvxdO7wuC4KzY7W6ZFHJNE=
-Received: from BN0PR07CA0028.namprd07.prod.outlook.com (2603:10b6:408:141::27)
- by MW3PR12MB4409.namprd12.prod.outlook.com (2603:10b6:303:2d::23)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.16; Mon, 14 Dec
- 2026 08:51:48 +0000
-Received: from BN3PEPF00022BD5.namprd03.prod.outlook.com
- (2603:10b6:408:141:cafe::23) by BN0PR07CA0028.outlook.office365.com
- (2603:10b6:408:141::27) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Mon,
- 14 Dec 2026 08:51:48 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com;
- dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
-Received: from satlexmb09.amd.com (165.204.84.17) by
- BN3PEPF00022BD5.mail.protection.outlook.com (10.167.248.100) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Mon, 14 Dec 2026 08:51:47 +0000
-Received: from prike-code-pc.amd.com (10.180.168.240) by satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 14 Dec
- 2026 02:51:46 -0600
-From: Prike Liang <Prike.Liang@amd.com>
-To: <amd-gfx@lists.freedesktop.org>
-CC: <Pierre-eric.Pelloux-prayer@amd.com>, Prike Liang <Prike.Liang@amd.com>,
- Alex Deucher <alexander.deucher@amd.com>, Sunil Khatri <sunil.khatri@amd.com>
-Subject: [PATCH 2/2] drm/amdgpu/userq: implement the queue status query
-Date: Mon, 14 Dec 2026 16:51:22 +0800
-Message-ID: <20261214085122.1146437-2-Prike.Liang@amd.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261214085122.1146437-1-Prike.Liang@amd.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 21D6E10E1F3;
+	Mon, 14 Dec 2026 09:05:40 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1930510E1F3
+ for <amd-gfx@lists.freedesktop.org>; Mon, 14 Dec 2026 09:05:33 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id AF0F343446;
+ Mon, 14 Dec 2026 09:05:32 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 812071F00936;
+ Mon, 14 Dec 2026 09:05:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797239132;
+ bh=HhOVeZlWDVTdozcVT+Ys6R5pUdbq1DSo8vC7GLEcyTU=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=SrPn2SglP6ciFRoY+h4vlP3peMd8vNtHpyZMUI3Uxt+ER1gz9UL2MwdYims/ude3R
+ orhxFEXIERAdKs5Zcj2chYgZ/E31I1el37h402xBbAWthq2TzpyRPIuPy4f+61ht+g
+ wMDHL8F8t+/gsX2v1v9ZwgEzJ7Wk7ic2TXMDQDnzahtSmZO5Pu6GmsIs48SUtW6cmj
+ UWJCuG+BYAMSjqmTmVySQa2JnrOjmrVISE6qU+e/qvfdtXJExJsMJmutAqXROx9vve
+ bB9k0mryTCw8eIuowldLpYwrNWtCz5BeaaLtLU//dkIf+vWmCCNc9GCR8wiS8j9jr8
+ NYsxBgBE8WcBg==
+Message-ID: <sashiko-outbox-268174@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/2] drm/amdgpu/userq: implement the queue status query
+To: "Prike Liang" <Prike.Liang@amd.com>, amd-gfx@lists.freedesktop.org
+In-Reply-To: <20261214085122.1146437-2-Prike.Liang@amd.com>
 References: <20261214085122.1146437-1-Prike.Liang@amd.com>
+ <20261214085122.1146437-2-Prike.Liang@amd.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb09.amd.com
- (10.181.42.218)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN3PEPF00022BD5:EE_|MW3PR12MB4409:EE_
-X-MS-Office365-Filtering-Correlation-Id: 2ff9d67c-bd43-4b41-2f26-08df59bf7cf2
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|376014|1800799024|36860700016|82310400026|10067099003|13003099007|261102123227099003|261028144727099003|261026140227099003|261021121427099003|261022105027099003|261026121527099003|261009223027099003|11063799006|56012099006|22082099003|18002099003;
-X-Microsoft-Antispam-Message-Info: rTIo3WF80Rc6I+mNtG/qze5GhnfUc6udZLrGZbUwtBtK7Gx1irusM0lNw+B+S5vc9P20mkLlFGWtLG2ieLak0hAfeNbk7KeaXvJAD/5JW8ftZD/NMbkYS1ZvhdIAw0isl8YErrUkJ86NEW9uFeQBONDfduMyE30ieRhSHYghOxb6bd9qe820yMDWaViB7+EjJ1u1qEIELI1QfnqMCEYBYrQIaxwPRHYbS2oH1jEX0VPeZ1NFTgQ9L/GBusfTkeV2ebLTENsGsReBaUp3XAkHaP5dg1ua30RfFMzdnuaNaqjYljTWPLgy7JxZPvdqSnc+wayTzkD+pVfbNQKwMRlnM+wO0iCjphkjBfitq6/rNCB55Mf17jGidvkX05QDdhdRbo3xf5VfjdS1DyaRo+qJSqYTu6AfRPPDL4bZ+mycFkcnkP2Y5CwEkNCR58VGESDh2WuRMR6O/KNI2tQ0DM3jgoEoAT7uU9SEHBJz2xjefjNLAlq85yJJRLaemwkU3CwtyfqbBncCePqM69EHUxo0L+aJ45mfVT2rp8fpdPN4bROl7h2ZFYDdX6mSgXQRDmGCNtmiULeFFG+PAT0uYa31p0uCuMlWd+Obgc7VM8Z/cBxolSGhfpim0RCQnh7/bRX3sylZ1QEifQite0/9JudACA==
-X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:satlexmb09.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(23010399003)(376014)(1800799024)(36860700016)(82310400026)(10067099003)(13003099007)(261102123227099003)(261028144727099003)(261026140227099003)(261021121427099003)(261022105027099003)(261026121527099003)(261009223027099003)(11063799006)(56012099006)(22082099003)(18002099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: REvIB5/PjGAvEvyJ3jFkZE3GiCBeKeD0RvSaBzmaPGs7IQMfDVdxzVF3TvL0GsQy7mx0pwyup9VCora7cRSd8cHrmncPSEcrNXw5Fb3KBYbaiC1xNh61CSCNgoBkBO3Wp0KiADb8ADeLn+jmktt7aBa0fJKFD47FRDOOkTlyRxnPNoYzortMvf854nbno7abYUptcA5YeQPCbpBNIMwOx4gs3enXNdWfzdLInnc1v/ciSGoIzJtf0QhRZcavN3q/EnCIv8s8k7T6vTOO9QfiWSEElUmAsrjtQAkY8pUkxHuIJcD/sP59Y8YRzyzrlavoe8P32SvEYJA947Stt+qOSWTmiElxVVeaJStys+dD+PqMw5fsWb1eelH82o1eaz9l0W6XBh7wlKqfnkfZRWIta2aq6gMXWe6QbPNvX00RJDIguF5FPLJoYjcTr6pvwvjV
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 08:51:47.9342 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2ff9d67c-bd43-4b41-2f26-08df59bf7cf2
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
- Helo=[satlexmb09.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: BN3PEPF00022BD5.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW3PR12MB4409
+Date: Mon, 14 Dec 2026 09:05:32 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -104,119 +48,209 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Save the VM generation at queue creation. Report BROKEN if the queue is
-hung, has an invalid VA, or its saved generation differs from the
-current VM generation. Set RESET_IN_PROGRESS whenever the device is in
-reset, including when the queue is still usable.
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [High] drm/amdgpu: unlocked amdgpu_vm_generation() races with
+  amdgpu_vm_validate()
+- [Medium] drm/amdgpu: spurious BROKEN status during recoverable GPU
+  reset
+- [Medium] drm/amdgpu: unsynchronized queue->state reads in
+  amdgpu_userq_query_status()
+- [Medium] drm/amdgpu: coarse userq_mutex lock stalls
+  amdgpu_userq_query_status()
+- [Low] drm/amdgpu: amdgpu_userq_query_status() leaves input queue_id in
+  out_qs._pad
+--
 
-Validate the query inputs like a queue free and look up the queue by ID
-under userq_mutex. Drop the queue reference after unlocking because the
-final put may destroy the queue and acquire the same mutex.
+commit cf48573cfa2a691f6a53d920c0fcf0b528ffab80
+Author: Prike Liang <Prike.Liang@amd.com>
 
-Link: https://lists.freedesktop.org/archives/amd-gfx/2026-September/153422.html # Mesa design discussion
+drm/amdgpu/userq: implement the queue status query
+
+This commit implements AMDGPU_USERQ_OP_QUERY_STATUS to report whether a
+usermode queue is broken or whether a GPU reset is in progress.  It saves
+the VM generation at queue creation and checks the queue state, VM
+generation, and device reset status under userq_mutex.
+
+Link: https://lists.freedesktop.org/archives/amd-gfx/2026-September/153422.=
+html # Mesa design discussion
 Link: https://gitlab.freedesktop.org/mesa/libdrm/-/merge_requests/487
 Link: https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/47411
-Co-developed-by: Alex Deucher <alexander.deucher@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-Reviewed-by: Sunil Khatri <sunil.khatri@amd.com>
-Reviewed-by: Alex Deucher <alexander.deucher@amd.com>
-Signed-off-by: Prike Liang <Prike.Liang@amd.com>
----
- drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c | 39 +++++++++++++++++++++++
- drivers/gpu/drm/amd/amdgpu/amdgpu_userq.h |  1 +
- 2 files changed, 40 insertions(+)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
-index 902be400d2b7..783459f1c841 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
-@@ -726,6 +726,7 @@ amdgpu_userq_create(struct drm_file *filp, union drm_amdgpu_userq *args)
- 	queue->queue_type = args->in.ip_type;
- 	queue->vm = &fpriv->vm;
- 	queue->priority = priority;
-+	queue->generation = amdgpu_vm_generation(adev, &fpriv->vm);
- 	queue->xcp_id = (fpriv->xcp_id != AMDGPU_XCP_NO_PARTITION) ?
- 				fpriv->xcp_id : 0;
- 	queue->userq_mgr = uq_mgr;
-@@ -841,6 +842,37 @@ amdgpu_userq_create(struct drm_file *filp, union drm_amdgpu_userq *args)
- 	return r;
- }
- 
-+static int
-+amdgpu_userq_query_status(struct drm_file *filp, union drm_amdgpu_userq *args)
-+{
-+	struct amdgpu_fpriv *fpriv = filp->driver_priv;
-+	struct amdgpu_userq_mgr *uq_mgr = &fpriv->userq_mgr;
-+	struct amdgpu_device *adev = uq_mgr->adev;
-+	struct amdgpu_usermode_queue *queue;
-+	int queue_id = args->in.queue_id;
-+
-+	mutex_lock(&uq_mgr->userq_mutex);
-+
-+	queue = amdgpu_userq_get(uq_mgr, queue_id);
-+	if (!queue) {
-+		mutex_unlock(&uq_mgr->userq_mutex);
-+		return -EINVAL;
-+	}
-+
-+	args->out_qs.flags = 0;
-+	if (queue->state == AMDGPU_USERQ_STATE_HUNG ||
-+	    queue->state == AMDGPU_USERQ_STATE_INVALID_VA ||
-+	    queue->generation != amdgpu_vm_generation(adev, &fpriv->vm))
-+		args->out_qs.flags |= AMDGPU_USERQ_QUERY_STATUS_FLAGS_BROKEN;
-+	if (amdgpu_in_reset(adev))
-+		args->out_qs.flags |= AMDGPU_USERQ_QUERY_STATUS_FLAGS_RESET_IN_PROGRESS;
-+	mutex_unlock(&uq_mgr->userq_mutex);
-+	/* The final put may destroy the queue and take userq_mutex. */
-+	amdgpu_userq_put(queue);
-+
-+	return 0;
-+}
-+
- static int amdgpu_userq_input_args_validate(struct drm_device *dev,
- 					union drm_amdgpu_userq *args,
- 					struct drm_file *filp)
-@@ -898,6 +930,7 @@ static int amdgpu_userq_input_args_validate(struct drm_device *dev,
- 		}
- 		break;
- 	case AMDGPU_USERQ_OP_FREE:
-+	case AMDGPU_USERQ_OP_QUERY_STATUS:
- 		if (args->in.ip_type ||
- 		    args->in.doorbell_handle ||
- 		    args->in.doorbell_offset ||
-@@ -962,6 +995,12 @@ int amdgpu_userq_ioctl(struct drm_device *dev, void *data,
- 		break;
- 	}
- 
-+	case AMDGPU_USERQ_OP_QUERY_STATUS:
-+		r = amdgpu_userq_query_status(filp, args);
-+		if (r)
-+			drm_dbg_driver(dev, "Failed to query usermode queue status\n");
-+		break;
-+
- 	default:
- 		drm_dbg_driver(dev, "Invalid user queue op specified: %d\n", args->in.op);
- 		return -EINVAL;
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.h
-index 9878ee038500..bc763da006bd 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.h
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.h
-@@ -82,6 +82,7 @@ struct amdgpu_usermode_queue {
- 	struct dma_fence	*last_fence;
- 	u32			xcp_id;
- 	int			priority;
-+	uint64_t		generation;
- 	struct dentry		*debugfs_queue;
- 
- 	/**
--- 
-2.34.1
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c b/drivers/gpu/drm/=
+amd/amdgpu/amdgpu_userq.c
+> index 902be400d2b7e..783459f1c8414 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
+> @@ -726,6 +726,7 @@ amdgpu_userq_create(struct drm_file *filp, union drm_=
+amdgpu_userq *args)
+>  	queue->queue_type =3D args->in.ip_type;
+>  	queue->vm =3D &fpriv->vm;
+>  	queue->priority =3D priority;
+> +	queue->generation =3D amdgpu_vm_generation(adev, &fpriv->vm);
+>  	queue->xcp_id =3D (fpriv->xcp_id !=3D AMDGPU_XCP_NO_PARTITION) ?
+>  				fpriv->xcp_id : 0;
+>  	queue->userq_mgr =3D uq_mgr;
 
+[Severity: High]
+Can calling amdgpu_vm_generation() here (and in amdgpu_userq_query_status())
+without reserving fpriv->vm.root.bo race with amdgpu_vm_validate()?
+
+When a VM generation mismatch occurs (for example after a VRAM-lost reset),
+amdgpu_userq_restore_worker() runs amdgpu_userq_vm_validate_and_restore_que=
+ue()
+-> amdgpu_vm_validate() holding only vm->root.bo->tbo.base.resv.  Inside
+amdgpu_vm_validate(), amdgpu_vm_fini_entities() calls
+drm_sched_entity_fini(&vm->delayed), which puts entity->last_scheduled with=
+out
+taking entity->lock or clearing the pointer, and amdgpu_vm_init_entities()
+then sleeps initializing vm->immediate before zeroing vm->delayed:
+
+CPU0                                CPU1
+amdgpu_vm_validate()
+  amdgpu_vm_fini_entities()
+    drm_sched_entity_fini()
+      dma_fence_put(last_scheduled)
+  amdgpu_vm_init_entities()
+    ... (fence freed via RCU) ...
+                                    amdgpu_vm_generation()
+                                      drm_sched_entity_error()
+                                        spin_lock(&entity->lock)
+                                        fence =3D entity->last_scheduled
+                                        fence->error  <-- use-after-free
+    drm_sched_entity_init()
+      memset(entity, 0, ...)  <-- zeroes live entity->lock
+
+In addition to the use-after-free read of fence->error,
+drm_sched_entity_init() can memset and re-initialize entity->lock while
+drm_sched_entity_error() holds it.
+
+There is also a torn-generation window between amdgpu_vm_init_entities()
+clearing the entity error and amdgpu_vm_validate() updating vm->generation
+after clearing evicted page tables, during which amdgpu_userq_create() can
+record the stale generation and permanently report the new queue as broken.
+
+Moving this call inside the existing fpriv->vm.root.bo reservation in
+amdgpu_userq_create(), and reserving vm->root.bo outside uq_mgr->userq_mutex
+in amdgpu_userq_query_status() to match the lock order in
+amdgpu_userq_vm_validate_and_restore_queue(), would serialize both callers
+against amdgpu_vm_validate().
+
+> @@ -841,6 +842,37 @@ amdgpu_userq_create(struct drm_file *filp, union drm=
+_amdgpu_userq *args)
+>  	return r;
+>  }
+> =20
+> +static int
+> +amdgpu_userq_query_status(struct drm_file *filp, union drm_amdgpu_userq =
+*args)
+> +{
+> +	struct amdgpu_fpriv *fpriv =3D filp->driver_priv;
+> +	struct amdgpu_userq_mgr *uq_mgr =3D &fpriv->userq_mgr;
+> +	struct amdgpu_device *adev =3D uq_mgr->adev;
+> +	struct amdgpu_usermode_queue *queue;
+> +	int queue_id =3D args->in.queue_id;
+> +
+> +	mutex_lock(&uq_mgr->userq_mutex);
+
+[Severity: Medium]
+Does amdgpu_userq_query_status() need to acquire uq_mgr->userq_mutex?
+
+amdgpu_userq_get() already synchronizes the xarray lookup and kref_get()
+under xa_lock(&uq_mgr->userq_xa), queue->generation is set once before
+xa_alloc(), and reset writers do not hold userq_mutex when updating
+queue->state.
+
+Meanwhile, amdgpu_eviction_fence_suspend_worker() holds userq_mutex across
+uninterruptible dma_fence_wait() calls and flush_work(&uq_mgr->reset_work),
+and amdgpu_userq_destroy() holds it across down_read(&adev->reset_domain->s=
+em).
+Polling AMDGPU_USERQ_OP_QUERY_STATUS during a GPU reset can therefore stall
+uninterruptibly for the entire reset instead of returning
+AMDGPU_USERQ_QUERY_STATUS_FLAGS_RESET_IN_PROGRESS promptly, and frequent
+polling also contends with amdgpu_userq_signal_ioctl() via
+amdgpu_userq_ensure_ev_fence().
+
+> +
+> +	queue =3D amdgpu_userq_get(uq_mgr, queue_id);
+> +	if (!queue) {
+> +		mutex_unlock(&uq_mgr->userq_mutex);
+> +		return -EINVAL;
+> +	}
+> +
+> +	args->out_qs.flags =3D 0;
+
+[Severity: Low]
+Should args->out_qs._pad (or the full args union) be zeroed here?
+
+In union drm_amdgpu_userq, out_qs._pad overlays in.queue_id, which is always
+non-zero for valid queues because xa_alloc() starts at 1.  Since drm_ioctl()
+copies the full union back to userspace, every successful query echoes
+in.queue_id in out_qs._pad, preventing future kernels from repurposing that
+padding field as a zero-defaulted output.
+
+> +	if (queue->state =3D=3D AMDGPU_USERQ_STATE_HUNG ||
+> +	    queue->state =3D=3D AMDGPU_USERQ_STATE_INVALID_VA ||
+> +	    queue->generation !=3D amdgpu_vm_generation(adev, &fpriv->vm))
+> +		args->out_qs.flags |=3D AMDGPU_USERQ_QUERY_STATUS_FLAGS_BROKEN;
+> +	if (amdgpu_in_reset(adev))
+> +		args->out_qs.flags |=3D AMDGPU_USERQ_QUERY_STATUS_FLAGS_RESET_IN_PROGR=
+ESS;
+
+[Severity: Medium]
+Does mapping AMDGPU_USERQ_STATE_HUNG directly to
+AMDGPU_USERQ_QUERY_STATUS_FLAGS_BROKEN report healthy queues as broken duri=
+ng
+a recoverable GPU reset?
+
+amdgpu_userq_pre_reset() unconditionally sets every mapped queue's state to
+AMDGPU_USERQ_STATE_HUNG, and amdgpu_userq_post_reset() remaps them back to
+AMDGPU_USERQ_STATE_MAPPED when VRAM is not lost.  Any query during a
+non-VRAM-lost reset will report both flags for an intact queue, causing
+userspace to tear down and recreate usable queues unnecessarily.
+
+Conversely, a queue that was genuinely hung before a non-VRAM-lost reset is
+transitioned back to AMDGPU_USERQ_STATE_MAPPED in amdgpu_userq_post_reset()
+and stops reporting broken on later queries.
+
+[Severity: Medium]
+Can reading queue->state and amdgpu_in_reset(adev) without
+adev->reset_domain->sem race with GPU reset and return
+AMDGPU_USERQ_QUERY_STATUS_FLAGS_BROKEN without
+AMDGPU_USERQ_QUERY_STATUS_FLAGS_RESET_IN_PROGRESS for a recovered queue?
+
+amdgpu_userq_pre_reset() and amdgpu_userq_post_reset() write queue->state
+under down_write(&adev->reset_domain->sem) without uq_mgr->userq_mutex (and
+mes_userq_reset_hw() / mes_userq_reset_queue() also write queue->state
+without uq_mgr->userq_mutex):
+
+CPU0                                  CPU1
+amdgpu_device_lock_reset_domain()
+  in_gpu_reset =3D 1
+amdgpu_userq_pre_reset()
+  queue->state =3D STATE_HUNG
+                                      amdgpu_userq_query_status()
+                                        reads queue->state =3D=3D STATE_HUNG
+                                        flags |=3D FLAGS_BROKEN
+amdgpu_userq_post_reset()
+  queue->state =3D STATE_MAPPED
+amdgpu_device_unlock_reset_domain()
+  in_gpu_reset =3D 0
+                                        reads amdgpu_in_reset() =3D=3D 0
+                                        returns broken only <-- stale
+
+Userspace then observes a broken queue with no reset in progress even though
+the queue recovered cleanly.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214085122.1146=
+437-1-Prike.Liang@amd.com?part=3D2
