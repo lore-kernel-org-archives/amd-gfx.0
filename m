@@ -2,131 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C945E606A31D
-	for <amd-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 15:37:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84D89606A31D
+	for <amd-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 15:52:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=1DetxnbK
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eFjOCm1M
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 60F1A10E88F;
-	Mon, 14 Dec 2026 15:37:21 +0000 (UTC)
-Received: from MW6PR02CU001.outbound.protection.outlook.com
- (mail-westus2azon11012008.outbound.protection.outlook.com [52.101.48.8])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DCAA010E88F
- for <amd-gfx@lists.freedesktop.org>; Mon, 14 Dec 2026 15:37:14 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=vQ+PJ8pxht8Qccs73CEbsqAlfAFdJrVGEimurYYdiN2xxIYw3x3R8fj0AnxFWmeuAZp6gLKc801RQMDV/sLtJw5B8dpchiCTAMOdPgB81oK0+uAcaswue45vhed7rr7+LVSabJ1CPug0Op1icYc/qd0HKsxpizxn41rFARhFw32AI6UvY6Aux/vZAfpvBg79H4PprlwzguFCSjZcmQAOmiRgJbL99NIBiSGPolLqcE6RD5jj/LWYQAxGPd73gm+fPYlCdZbR7M3jWh2rr6evobXdiZefT9KKaWOwZaAbNM9DkvIEJzdqoy0Kk32TY1RcE4NNPMqh27+vap+NR31ZNg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=jrdfi5TwIH1QigmrPTdUCmBzNDwaDMLGWT61EAQMfS0=;
- b=qiD5giu/UdumCqHXFvG6lr2zhajdtph9nsscQo3riLQ8fbESBBCNiiy3lVca1Z4ll1yMKNPgPYyADPs+EzQCgDKCASt++t1NUmhU3UdvBELANr/PR3SJmYYBsFlZrAkRzi7q8g3o2XVA3ouJ9TI0T2d3m0C22b9UJoYrTinGrCRdr38Uf3q2Bzw+gnFzHOp/7j6mL+SRIKuKyxO8BJWJddCYBdyqj9Y4EKv5C/au7zrtYN6d3OuxncGdWcymkABHEbaR7fn9WAexkCznIGeOZnEiMDRZZGLkoG6QVkuGZscQ9YmJPdp9VQH04MuuN7xiebT7sXbY0BJLQwgvHQlkbg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=jrdfi5TwIH1QigmrPTdUCmBzNDwaDMLGWT61EAQMfS0=;
- b=1DetxnbKR6Mea4GTXtC2W3f9rd056ZH0qx6ies8Dwtajqq70mWG2JGgh7MT66YPgk7Sah/Bv0lRuttwZIWiaC8KkResxyzGBBlOBcXN12UUZma7a5kP3SQOHfUo6dwajEkqy8QhNZ2XG64AGRdenBKC3VRmZrng91c1Dtmknxww=
-Received: from LV2PR12MB903269.namprd12.prod.outlook.com
- (2603:10b6:408:40f::22) by DS5PPF922753E5F.namprd12.prod.outlook.com
- (2603:10b6:f:fc00::65a) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Mon, 14 Dec
- 2026 15:37:03 +0000
-Received: from LV2PR12MB903269.namprd12.prod.outlook.com
- ([fe80::29c8:652e:e2b0:4dd1]) by LV2PR12MB903269.namprd12.prod.outlook.com
- ([fe80::29c8:652e:e2b0:4dd1%4]) with mapi id 15.21.0688.013; Mon, 14 Dec 2026
- 15:37:03 +0000
-From: "Vallem, Praneeth" <Praneeth.Vallem@amd.com>
-To: "Koenig, Christian" <Christian.Koenig@amd.com>,
- "amd-gfx@lists.freedesktop.org" <amd-gfx@lists.freedesktop.org>
-CC: "Kuehling, Felix" <Felix.Kuehling@amd.com>, "Deucher, Alexander"
- <Alexander.Deucher@amd.com>, "Yang, Philip" <Philip.Yang@amd.com>,
- "Averineni, Sai Ankith" <SaiAnkith.Averineni@amd.com>, "SHANMUGAM,
- SRINIVASAN" <SRINIVASAN.SHANMUGAM@amd.com>
-Subject: Re: [PATCH 6/6] drm/amdkfd: DMA map an MMIO_REMAP BO on its own GPU
- too
-Thread-Topic: [PATCH 6/6] drm/amdkfd: DMA map an MMIO_REMAP BO on its own GPU
- too
-Thread-Index: AQHdimsk3Dxe2q5gNkml3CnMDXsQz7dcXtGAgABOHIA=
-Date: Mon, 14 Dec 2026 15:37:03 +0000
-Message-ID: <179726258782.1907181.7841441077915620039@amd.com>
-References: <cover.1797102002.git.praneeth.vallem@amd.com>
- <c153d4578f822d0d84fc62d30745d515281b4b65.1797102002.git.praneeth.vallem@amd.com>
- <e8a46d5b-a9c9-44d6-bd38-8217bb905bec@amd.com>
-In-Reply-To: <e8a46d5b-a9c9-44d6-bd38-8217bb905bec@amd.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: LV2PR12MB903269:EE_|DS5PPF922753E5F:EE_
-x-ms-office365-filtering-correlation-id: fac45eb3-bf7e-4601-9d1d-08df59f81a5a
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;
- ARA:13230040|23010399003|366016|1800799024|376014|11063799006|56012099006|4143699003|38070700021|22082099003|18002099003|260925022911599003|260925021311599003|260925021911599003|261102123227099003|261021121427099003|10067099003;
-x-microsoft-antispam-message-info: 5mDlMBxx1XEBaPkqze67ZW2iE5tYRA35UdYIxi1rCKYOG05UoJ9ITa4Ix0OkuG6QH73s7N2uCC3/mcb2bA6aw1KPoREIRXPVM6BZQ+MJVXzkSsHWRgRS5eUIwVeccnTEnW4vwIuiuy3gCSHcbwCRs4PLwQwYFr/9tiN3JDkNNTGTrEpXQRasi3l1ZvP19uToF2QxZxQzcMRbMsKam5eGADsCLN/uOEf2yZtijz+b+En/qaTCoWo4vSC/DmP5ZYbIhnwTVLWBxRd7Mn57u4bCaxKZbE08uEiSo4YuEK6RtCi5ZBHr512K/Spd5lGgpT/CGjA24v4IMntdUNbvdLF7av4XgZhMhsEDNwvTDGYvqPZ7HBUhU3hEiWs2xjYVxFrTTYvSwjSoRhlfmDtrP3gQb/ybrL7+LoqrhoNDcJzfXO6zT84qxrzvx+EXjTKFDGRi3Gh35pLyPkVwcvHnikLLdp8wUhLPNRWgag7UHuveajKM2gXNCpA9Ra2aOl2hxmpJ3zKgsEM6rw3Fb4kcSzEqJ3GxHhVc21aEGtKn4uN7kvEMJ72tPhzVqq6gUcKUsW1mlyqeJYMiEoEAZXNdRPQfvBxIqxaaOHXs1ne2mampE4PxyEpBMqdjY5CFh2Sb6eLT8oe8bFmqsO84Pr58k5AGVEhgQg8d5rHfe3rpZOriuTtSIWPwanbnUreZN81zEnGJ
-x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:LV2PR12MB903269.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(11063799006)(56012099006)(4143699003)(38070700021)(22082099003)(18002099003)(260925022911599003)(260925021311599003)(260925021911599003)(261102123227099003)(261021121427099003)(10067099003);
- DIR:OUT; SFP:1101; 
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?YlhGSmN2d2RLOENrOUNXenkrd2NLakk5K1J4dTZHVWR6azlUTWtyTnpCVXJh?=
- =?utf-8?B?SHdOV21iWEZzOG0vdUZaRXRoKzRTelZRYzdGb0JiT2p5d0huR1dIenhjOFpU?=
- =?utf-8?B?NEhFcGVMdHdtWWxiUk1lcTUxckM0dFFJemJOUFUwaXUwSElJaTRQYzJ6TWlQ?=
- =?utf-8?B?bmthM0FKTGZYRWhTY2NtTlRGVkdaSlJicGNQMmp1dmg5ajUvN2hCZnVPbHdv?=
- =?utf-8?B?SWVWV3ozV0IzZGhDTG92alRBZHpIajVaRm84Q2lmQkozM1JTVHgzU2VnRjdu?=
- =?utf-8?B?ZGhCb1RWdHM3Y2FSNXQ2MENWWlQzMkY4TGF0UlhnQUdnUS80bnVmNkJ3WDBB?=
- =?utf-8?B?RXZ1R25LOVhHdmlyTlhEMUVyWGRlQmpSRHR1cjZFL2F4ZHJwVWxqM09rWEth?=
- =?utf-8?B?NnkzR0hNbWlzQlBaQjlpdi91cTQ4cklpczVxbFBSQUdtWmZhVXZXdHc1OENl?=
- =?utf-8?B?d1RQWjJienZaZ0lWV3NpdnRiU2RlcmJHZFVoSjdyK1puR3NNUTU0NmlmMHJY?=
- =?utf-8?B?QnJIVWRmclp0SzRzaVBOU1lSWnBhR0tjVzdaWUhEOEYvdjdJSWZBTzRYdWc0?=
- =?utf-8?B?VEV4aWJSa25QcmdpcmhFZ0Njd1FNNHhkK2wvcGcrTi9Lcm50eXArbkxHS1NM?=
- =?utf-8?B?eDV2M0tQOVFUclRVbnI3Q1lKTVp3MmZ4Z2FPdFZPRmNRdHJUMGJtV3ZES2t3?=
- =?utf-8?B?T1FQckVSV2hEb0VKbnNqTHUzNE1FTEhBT1JuSWE2M1czQ0VWYTlQcnVCMm1U?=
- =?utf-8?B?cTVscGlRYm9vM1BjKzFOaDAvS1A3eHBiOURET1FFK3BsRXdmU01xN2QybFN4?=
- =?utf-8?B?TVMvM3MrdjF3aVJ0ekdxQjRjYStJc3B1ZVQwVWdOd3FpcTNzUGJabjZPb3RV?=
- =?utf-8?B?TkZhRDQ2aW1EZGMyZzUyMnlZSHFPNDl0b0M5bFhmdStjVlBtbFRMZ1l4d2Jy?=
- =?utf-8?B?OGRxdjlGNVBPUDlzZ3RKSEkwQW80ZlJ4RDVIK0UrSHVxVnA2R1lGTTUxeitV?=
- =?utf-8?B?eGpnNlFET3pNL25Ib1pPa1pjUXB4Zjd4ejlQWEVqdjdBaFZram5DWUR5cGJ1?=
- =?utf-8?B?RjgvSWFLT1VpMERTdVNPTE51bFdhMWh3bjVSSlF0QVVUMmcvM3BjejFRVGJM?=
- =?utf-8?B?M0hjMC9hK0wxTG95UkxaNm9mYUc2bXVOdWhRdHRqSlhNYlhSYmE3NFpoWHc1?=
- =?utf-8?B?Zk9vYzViaTJaYUZhd0thS2ErZ2R4eGlTZXdLbDZLT3p2Y2txR1ROOWxJYUZC?=
- =?utf-8?B?U3I0SzlYYmtWaVJVSHhmQXpMN09sNFdpaExCZStWdHUxYmxsRjVyMTFrMmFQ?=
- =?utf-8?B?Z2libHB0UHIrbVRsV2Yrb0J3RHdldjJrdzdkcG5XQy9kU2YrUDJwQjNuN3Bp?=
- =?utf-8?B?VXlXZnBveEJ4dGtFSXpuUXBnTlRRZFBWMlBFVVlmZUs4OFdiQjRpL2FadXhF?=
- =?utf-8?B?L0swT1ZOVFRCdUk0ZURuQnFPMkxwUHBQZWVWc3FJalM2V3JwTkwvUCtwUGs0?=
- =?utf-8?B?VVIzVU9BUUNUM0Jmc0lDeitSRWErdXZmL25UNTNWcE9WUG4yM3RITFJrNzZR?=
- =?utf-8?B?NnZ0azlrTktORTJwc3VmUFYzMGRzOWRjdUVhTGZKUU5NUnRqVldpTXRIQXZ1?=
- =?utf-8?B?RGZ2RTFoRzF6Y2ZZS3RlZlpOQmtMaFFtUUJjQXV6VXp2cEJlNk1obGNuZmFa?=
- =?utf-8?B?bGdNcUpqc2lXb3dteU54TU5pSExoQUhkM1BDejhFVjNMN0FlaTZpWEtGS1px?=
- =?utf-8?B?Nmpid3A2N0h3WFVFU0R2RWoxdjBrU0NSaW9haW9XeXlhS0tCSHQ5aS9EM1c4?=
- =?utf-8?B?R3E1WkNzYVFlSUxWODFRK3dwRHcrQm9xbzU4QXgrSyswTTFISWhhTkVwaW5r?=
- =?utf-8?B?bTg2Q2pVR0tuci9UZGw1RjI3OVUrOXNHVThlblJZbzFwcTNuVjBJbFlhSFN4?=
- =?utf-8?B?RStXVjNydU9pSDg5UjgzQmk3VUcxWDRBMkhMY3dHOGNDdXQxSHNsYWkwMThI?=
- =?utf-8?B?UUptdFp2bU5QVHRYQmUwM2o2bjNwSTBhaFlLenRlcURJOEZDMDRxVVVlUjls?=
- =?utf-8?B?RjhCTlhCM1JsTjQ0cEh3SGthVkRMaCtZalVMZmZKZzJUNThCUGFHNThxVmNT?=
- =?utf-8?B?VVNzN00wcm1IVkViejNCWVhGY1o3NjNQYjI1OU91NlJkRDBKYi81ajNSKzdD?=
- =?utf-8?B?d09rM1BSMlpJUzRHandaRzlKZ3ZjOFFSOU5ZcFJqeEFlMUdlblVhZGR0djRk?=
- =?utf-8?B?V2NucXlTYVl0dE5rRW14aDdHREw3TnRSTUFnbmVnSVAyd1poaWdKVWRReXBO?=
- =?utf-8?Q?uhmJFBiL8d9guDuTSB?=
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <AD2F20D9AE2EA746A340DA5CBB7AC728@namprd12.prod.outlook.com>
-Content-Transfer-Encoding: base64
+	by gabe.freedesktop.org (Postfix) with ESMTP id 24A5510EBDF;
+	Mon, 14 Dec 2026 15:52:27 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7992E10EBDF
+ for <amd-gfx@lists.freedesktop.org>; Mon, 14 Dec 2026 15:52:21 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 5BC1060CC8;
+ Mon, 14 Dec 2026 15:52:20 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0DF61F01564;
+ Mon, 14 Dec 2026 15:52:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797263540;
+ bh=y1vawBocHlA+a5wEFkTSpxX5iTvTUEJLZB1DOpHQWa8=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=eFjOCm1M3RKwP0P16nwcuauAFjrwrTYQ+taMe/+hB5g1yVgYvyCAk1Z4naOTJxYvK
+ eLS6LVtt4WIfLDoZXA2PZBYctvKqTR4rxw9PWJC1V6Wr1OAIDplS2dpdBcC5kWtuNP
+ 0CaA693nDoRU+nOP7F3jrKi3bPwYbsVS2pN3btyn6GCykfUFA8eRekheWJj08oU/gl
+ UpNgxpmTM1uGO+SpB/YaRX2NUqB67RUM9TDz0CYlaqvWATvMWuWdr/rEfik8kL9ZXo
+ NB6fZP//E5OKfd5xM0XguZbKjMXKLt9y+lM2NVNIT+GimJVXR8JKCQB2FepnZVV2Uy
+ vuTGbsonHAucA==
+Message-ID: <sashiko-outbox-268934@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 3/3] drm/amd/display: Debounce HDMI HPD disconnects for
+ sinks with the HPD pulse quirk
+To: =?utf-8?b?Wm9sdMOhbiBCw7ZzesO2cm3DqW55aQ==?= <zboszor@gmail.com>,
+ amd-gfx@lists.freedesktop.org
+In-Reply-To: <20261214150703.1702299-3-zboszor@gmail.com>
+References: <20261214150703.1702299-1-zboszor@gmail.com>
+ <20261214150703.1702299-3-zboszor@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: LV2PR12MB903269.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: fac45eb3-bf7e-4601-9d1d-08df59f81a5a
-X-MS-Exchange-CrossTenant-originalarrivaltime: 14 Dec 2026 15:37:03.8377 (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: IagDRW+vQCTbe90/0rBaAdeBi2QSsZ5KPkKY5e3KTo4ApyLHjDyqYXxG1n2v+WH+
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS5PPF922753E5F
+Date: Mon, 14 Dec 2026 15:52:19 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -136,15 +50,186 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-SGkgQ2hyaXN0aWFuLA0KDQpJIGRyb3BwZWQgdGhpcyBwYXRjaCBmcm9tIHRoZSBzZXJpZXMgaW4g
-djMuIFRoZSBjdXJyZW50IHZlcnNpb24gaXMgdjQ6DQpodHRwczovL2xvcmUua2VybmVsLm9yZy9h
-bWQtZ2Z4L2NvdmVyLjE3OTcxNDM1MzAuZ2l0LnByYW5lZXRoLnZhbGxlbUBhbWQuY29tLw0KDQpU
-aGFua3MsDQpQcmFuZWV0aA0K
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [High] drm/amd/display: dc_lock deadlock in handle_hpd_irq_helper()
+  during GPU reset
+- [Medium] drm/amd/display: unlocked display_info.quirks read in
+  handle_hpd_irq_helper()
+- [Medium] drm/amd/display: quirk debounce misses DP++/DVI-to-HDMI sinks
+- [Low] drm/amd/display: amdgpu_dm_connector_destroy() inspects private
+  work.func
+- [Low] drm/amd/display: hdmi_hpd_debounce_delay_ms=3D0 no longer disables
+  quirk
+--
+
+commit 644ad966dac2c98a7d58616e9fa067ca3c9f7d5e
+Author: Zolt=C3=A1n B=C3=B6sz=C3=B6rm=C3=A9nyi <zboszor@gmail.com>
+
+drm/amd/display: Debounce HDMI HPD disconnects for sinks with the HPD pulse=
+ quirk
+
+This commit enables a 2000 ms HDMI HPD disconnect debounce for sinks
+flagged with DRM_EDID_QUIRK_HDMI_HPD_PULSE when the module parameter is
+unset, and initializes the debounce delayed_work for every connector.
+
+Link: https://gitlab.freedesktop.org/drm/amd/-/work_items/6018
+
+> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c =
+b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
+> index 74f54c89d71ab..cd93b3d60cdb8 100644
+> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
+> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
+> @@ -2013,7 +2013,7 @@ STATIC_IFN_KUNIT void amdgpu_dm_connector_destroy(s=
+truct drm_connector *connecto
+>  		drm_dp_mst_topology_mgr_destroy(&aconnector->mst_mgr);
+> =20
+>  	/* Cancel and flush any pending HDMI HPD debounce work */
+> -	if (aconnector->hdmi_hpd_debounce_delay_ms) {
+> +	if (aconnector->hdmi_hpd_debounce_work.work.func) {
+>  		cancel_delayed_work_sync(&aconnector->hdmi_hpd_debounce_work);
+>  		if (aconnector->hdmi_prev_sink) {
+>  			dc_sink_release(aconnector->hdmi_prev_sink);
+
+[Severity: Low]
+Should this avoid inspecting the private work.func field of
+struct delayed_work?
+
+work.func is an internal workqueue implementation detail, so checking it
+couples the driver to the internal struct layout.  Tracking
+initialization with a driver-owned boolean, or initializing
+hdmi_hpd_debounce_work before the fallible atomic_create_state() return
+in amdgpu_dm_connector_init_helper() (and in KUnit destroy test
+helpers), would avoid reaching into workqueue internals.
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c b/driv=
+ers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c
+> index 30db276ec78b4..ed0ce5483fb53 100644
+> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c
+> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c
+> @@ -1416,7 +1418,12 @@ STATIC_IFN_KUNIT void handle_hpd_irq_helper(struct=
+ amdgpu_dm_connector *aconnect
+>  	/*
+>  	 * Check for HDMI disconnect with debounce enabled.
+>  	 */
+> -	debounce_required =3D (aconnector->hdmi_hpd_debounce_delay_ms > 0 &&
+> +	debounce_delay_ms =3D aconnector->hdmi_hpd_debounce_delay_ms;
+> +	if (!debounce_delay_ms &&
+> +	    drm_edid_has_quirk(connector, DRM_EDID_QUIRK_HDMI_HPD_PULSE))
+> +		debounce_delay_ms =3D AMDGPU_DM_HDMI_HPD_QUIRK_DEBOUNCE_MS;
+
+[Severity: Low]
+Does treating debounce_delay_ms =3D=3D 0 as unset break the documented
+0-to-disable contract for amdgpu.hdmi_hpd_debounce_delay_ms?
+
+amdgpu_drv.c declares hdmi_hpd_debounce_delay_ms as a uint and documents
+0 as disabling debouncing.  Overriding 0 with 2000 ms for quirked sinks
+contradicts that description and leaves users no way to disable
+debouncing if an EDID matches by mistake.  Switching the parameter to an
+int with -1 for auto and 0 to disable (like nearby amdgpu parameters
+such as rebar or user_queue) would preserve a way to opt out.
+
+[Severity: Medium]
+Can drm_edid_has_quirk() race with concurrent EDID updates to
+connector->display_info.quirks?
+
+handle_hpd_irq_helper() holds only aconnector->hpd_lock here, not
+dev->mode_config.mutex which protects connector->display_info.  A
+concurrent DRM_IOCTL_MODE_GETCONNECTOR probe updates display_info under
+mode_config.mutex without taking hpd_lock:
+
+CPU0                              CPU1
+handle_hpd_irq_helper()           drm_helper_probe_single_connector_modes()
+  lock(&aconnector->hpd_lock)       lock(&dev->mode_config.mutex)
+                                    ...
+                                      update_display_info()
+                                        drm_reset_display_info()
+                                          info->quirks =3D 0
+                                        clear_eld()  (sleeps on eld_mutex)
+  drm_edid_has_quirk()
+    reads info->quirks =3D=3D 0  <-- data race, skips debounce
+                                        info->quirks =3D edid_get_quirks(..=
+.)
+
+If the read lands during that window, handle_hpd_irq_helper() sees
+quirks =3D=3D 0, skips debouncing, and tears down the HDMI link.  Caching
+the quirk flag on aconnector under hpd_lock avoids both the data race
+and an ABBA lock inversion with amdgpu_dm_connector_poll(), which
+acquires hpd_lock while holding mode_config.mutex.
+
+> +
+> +	debounce_required =3D (debounce_delay_ms > 0 &&
+>  			      dc_is_hdmi_signal(aconnector->dc_link->connector_signal) &&
+>  			      new_connection_type =3D=3D dc_connection_none &&
+>  			      aconnector->dc_link->local_sink !=3D NULL);
+
+[Severity: Medium]
+Does checking aconnector->dc_link->connector_signal miss quirked HDMI
+sinks attached through passive DP++ or DVI-to-HDMI adapters?
+
+link->connector_signal is fixed to the physical port type in
+construct_phy() (SIGNAL_TYPE_DISPLAY_PORT or DVI), while passive DP++
+and DVI-to-HDMI adapters drive TMDS directly and set
+local_sink->sink_signal to SIGNAL_TYPE_HDMI_TYPE_A.  Checking
+dc_is_hdmi_signal(aconnector->dc_link->local_sink->sink_signal) instead
+would let the quirk trigger on those connections as well.
+
+[ ... ]
+
+> @@ -1454,7 +1461,7 @@ STATIC_IFN_KUNIT void handle_hpd_irq_helper(struct =
+amdgpu_dm_connector *aconnect
+>  		/* Schedule delayed detection. */
+>  		if (mod_delayed_work(system_percpu_wq,
+>  				 &aconnector->hdmi_hpd_debounce_work,
+> -				 msecs_to_jiffies(aconnector->hdmi_hpd_debounce_delay_ms)))
+> +				 msecs_to_jiffies(debounce_delay_ms)))
+>  			drm_dbg_kms(dev, "HDMI HPD: Re-scheduled debounce work\n");
+
+[Severity: High]
+Can enabling the debounce_required branch by default for quirked HDMI
+sinks deadlock GPU reset on adev->dm.dc_lock?
+
+Just above this mod_delayed_work() call, handle_hpd_irq_helper() takes
+dc_lock unconditionally, unlike the sibling else branch which skips the
+lock when amdgpu_in_reset(adev) is true:
+
+drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c:handle_hpd_irq_helper=
+() {
+    ...
+	scoped_guard(mutex, &adev->dm.dc_lock) {
+		aconnector->hdmi_prev_link_state_valid =3D
+			aconnector->dc_link->link_state_valid;
+	}
+    ...
+}
+
+During GPU reset, dm_suspend() holds dm->dc_lock across
+amdgpu_dm_commit_zero_streams() and amdgpu_dm_irq_suspend(), which
+flushes the HPD workqueue:
+
+CPU0                              CPU1
+dm_suspend()                      handle_hpd_irq()
+  lock(&dm->dc_lock)                handle_hpd_irq_helper()
+  amdgpu_dm_commit_zero_streams()     /* debounce_required =3D=3D true */
+  amdgpu_dm_irq_suspend()             lock(&adev->dm.dc_lock)  <-- blocks
+    flush_work(&handler->work)  <-- waits for CPU1
+
+This hangs GPU reset recovery indefinitely whenever a quirked HDMI sink
+triggers an HPD disconnect during reset.  Guarding the dc_lock
+acquisition with !amdgpu_in_reset(adev), matching the sibling else
+branch, would avoid the deadlock.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214150703.1702=
+299-1-zboszor@gmail.com?part=3D3
