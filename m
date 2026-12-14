@@ -2,74 +2,70 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3203606A31D
-	for <amd-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 08:05:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 407AE606A31D
+	for <amd-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 08:05:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=moDnC/m4
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pZIn1uwv
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id AB5E910FBFF;
-	Tue, 15 Dec 2026 08:05:21 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6396F10F9C4;
- Mon, 14 Dec 2026 19:35:04 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 406A510FC13;
+	Tue, 15 Dec 2026 08:05:22 +0000 (UTC)
+Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com
+ [209.85.167.198])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 639C410E7AA
+ for <amd-gfx@lists.freedesktop.org>; Mon, 14 Dec 2026 18:12:32 +0000 (UTC)
+Received: by mail-oi1-f198.google.com with SMTP id
+ 5614622812f47-57ce46ad0c1so4668286b6e.2
+ for <amd-gfx@lists.freedesktop.org>; Mon, 14 Dec 2026 10:12:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797276905; x=1828812905;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=+YzvV1OTz4KlW9rjPFjFQXLTwyVdxpsnhgEcHEs16CE=;
- b=moDnC/m40aNGD2iI0Rd5IZ/EMb0P7lgRZfyQiAn/Q6+jWVaNvJn9nymS
- jf/ZGH8OJaC/UBo479ax3B0vL4yAArTH6BA4+SuX48IzTte28N9yFGjwa
- +A21nAcuuYiqqntA9fNxRci3DIMlWXgmzVvefSHPVdrZPOizIhbUMD9v5
- Q+UxhYLZqCYsiy7CdgD6Z5xcMmwMWYPtHux/2LU/n1SeAZyAllLGHGnn5
- Yyjb/m31dfeVeFJbhqFrqI2XNgbQYhjYmKmGzUKV6s1xauq3/k5qT8hUN
- spnAuihKg9ydxpzpKRVtso+njPzKLiU6hPKhnmW1WjPaPJdYCTgQV8003 w==;
-X-CSE-ConnectionGUID: PLcY2jwIR9q/GaXRsGoxWA==
-X-CSE-MsgGUID: HQUYkYzIQlWU2yZ+LffVjw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6264517"
-X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="6264517"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
- by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 14 Dec 2026 11:35:04 -0800
-X-CSE-ConnectionGUID: Z1z1B7oSReS5GOoeN8GThQ==
-X-CSE-MsgGUID: d8eFjBaJRr+gxXS0LhFieQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; d="scan'208";a="16656105"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost)
- ([10.245.245.177])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 14 Dec 2026 11:34:56 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-To: linux-pci@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>,
- Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>,
- Rob Herring <robh@kernel.org>,
- =?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kw@linux.com>,
- Alex Deucher <alexander.deucher@amd.com>,
- =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
- Jani Nikula <jani.nikula@linux.intel.com>,
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>,
- Tvrtko Ursulin <tursulin@ursulin.net>,
- Matthew Brost <matthew.brost@intel.com>,
- =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
- =?UTF-8?q?Micha=C5=82=20Winiarski?= <michal.winiarski@intel.com>,
- =?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
- intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- Anthony Pighin <anthony.pighin@nokia.com>, linux-kernel@vger.kernel.org
-Cc: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Subject: [PATCH v3 07/16] resource: Add release_leaf_resource()
-Date: Mon, 14 Dec 2026 21:32:50 +0200
-Message-ID: <20261214193310.1954-8-ilpo.jarvinen@linux.intel.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261214193310.1954-1-ilpo.jarvinen@linux.intel.com>
-References: <20261214193310.1954-1-ilpo.jarvinen@linux.intel.com>
+ d=google.com; s=20260707; t=1797271951; x=1797876751;
+ darn=lists.freedesktop.org; 
+ h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=Ysi6RrfKaE953CgkTAG8g5xpsaMEmN+E4/u6v4eboQ0=;
+ b=pZIn1uwvqhlvcqpmCWS9WqkgybMOup9RBdw+kiXx/2THlgDy3XJ22eSZZmmw//gdsH
+ BDlKdO1oMdrb35j9GoZnyfnxrm+59DfVcTOgPReURmS/yxA2GobUZbXWFUIWOJBWvOB7
+ qHN7XXYuN2/W5hQoQKgDU7pTwsaF5XuvBMn0bdzuZHOksUKaq7pBwo+MaDAioJZLVmdW
+ ELFW/S3PqlpSwnNdR1/J3xuPTt7pCVuw6Ec2xPlrZT/3sAL9a5VqdlXUujEML5PToGd/
+ 2+oBcYDoB9gF3IQOf9YgEcV6e0nS1HqJfNg3UQYDZbr7WinjWesT6k5lNeWwOdLfkG7Q
+ pEeg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797271951; x=1797876751;
+ h=content-type:cc:to:from:subject:message-id:mime-version:date
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=Ysi6RrfKaE953CgkTAG8g5xpsaMEmN+E4/u6v4eboQ0=;
+ b=na+m17WgADSQxdbVnUPZ9COqHgLszNXAhBnjnv9UginXq7T/6nmxEGgAY9jZJtpy9b
+ VoTcazhUXqD7jPqLegazGa9UCj9ju0U2JVgA2ILBrWqz1q9SWH6cyu2bHKB9AjzmyJ1f
+ KbonRKKZcgguxeeJ/dsK8Ti0jdtB5udgB2T4hbq0Kfsp7ybPX8EJuqB1i+8BY5otvkYn
+ fWMiZqWWfci8hpH+cqnAf07ycE9Wcwu7dpr5N91nxwkjEIaYHDfyuWnGk9jzytZpxBYB
+ OlR7Xc6k1Ws/fDOg7lUAK51ORwt3vCIZE9h4pChTufSYqiKnSSkdpm56p404QT9gc3mS
+ +zCQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFSlpqsflFj88WLEK2cCx2tpPAgw8G40anK6Kenrb97AQaGmRh+kHjAziMamV7HEzKgeJ1ZQEvw@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z9KUal/eLVNrgADbK2vM4p/6M63l2jpA/InWn6R2PBdmhOMGdAP
+ wLyHdlojb8r9FJhWP1sJ0o7RGze7FWY2wSL3CgVU39xdc+Bo2qqsnnbBoB1795QpnkZrH7SCpcd
+ OmbR7sFDnqw==
+X-Received: from oodz11.prod.google.com ([2002:a05:6820:c20b:b0:71b:7a0d:a879])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6820:3084:b0:71b:89ce:bb4b
+ with SMTP id 006d021491bc7-71c5fc76808mr6232866eaf.88.1797271951216; Mon, 14
+ Dec 2026 10:12:31 -0800 (PST)
+Date: Mon, 14 Dec 2026 10:12:26 -0800
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261214181226.525799-1-irogers@google.com>
+Subject: [PATCH] drm/amd/display: Restore payload->reply on success in
+ dce_aux_transfer_with_retries()
+From: Ian Rogers <irogers@google.com>
+To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>, 
+ Alex Deucher <alexander.deucher@amd.com>, 
+ "=?UTF-8?q?Christian=20K=C3=B6nig?=" <christian.koenig@amd.com>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: Rodrigo Siqueira <siqueira@igalia.com>, amd-gfx@lists.freedesktop.org, 
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ Ian Rogers <irogers@google.com>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 X-Mailman-Approved-At: Tue, 15 Dec 2026 08:05:18 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -81,72 +77,58 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-release_resource() releases a resource together with its descendants.
-The descendants remain attached to the released resource and keep their
-addresses, so when the resource is placed elsewhere afterwards, the
-descendants may end up outside of their parent.
+When a caller passes `payload->reply == NULL` to
+dce_aux_transfer_with_retries(), the function temporarily redirects
+`payload->reply` to its local stack variable `reply` and sets
+`payload_reply = false`. While the `fail:` path restores
+`payload->reply = NULL`, the `return true` success path leaves
+`payload->reply` pointing to the dead stack variable `reply` in the
+caller-owned `struct aux_payload`.
 
-Add release_leaf_resource() that does not release a resource that has
-children. Check for the children under resource_lock so that no child
-can be added in between.
+Restore `payload->reply = NULL` when `!payload_reply` on the success
+return path as well.
 
-Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Fixes: 8ae5b1d78d4a ("drm/amd/display: Respect aux return values")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- include/linux/ioport.h |  1 +
- kernel/resource.c      | 20 ++++++++++++++++++++
- 2 files changed, 21 insertions(+)
+Found by GCC 15.2 (-Wdangling-pointer=2) on an x86_64 allyesconfig
+build; Gemini helped audit the warning and draft the patch.
 
-diff --git a/include/linux/ioport.h b/include/linux/ioport.h
-index f7930b3dfd0a..f38800fb957d 100644
---- a/include/linux/ioport.h
-+++ b/include/linux/ioport.h
-@@ -244,6 +244,7 @@ extern struct resource soft_reserve_resource;
- extern struct resource *request_resource_conflict(struct resource *root, struct resource *new);
- extern int request_resource(struct resource *root, struct resource *new);
- extern int release_resource(struct resource *new);
-+int release_leaf_resource(struct resource *old);
- void release_child_resources(struct resource *new);
- extern void reserve_region_with_split(struct resource *root,
- 			     resource_size_t start, resource_size_t end,
-diff --git a/kernel/resource.c b/kernel/resource.c
-index d0cd5b3d99a2..e6e79a7bc676 100644
---- a/kernel/resource.c
-+++ b/kernel/resource.c
-@@ -326,6 +326,26 @@ int release_resource(struct resource *old)
+Verified in QEMU (x86_64 + KASAN/UBSAN) via a temporary KUnit harness
+with a mocked dce_aux_transfer_raw() returning AUX_ACK: before the
+patch, dce_aux_transfer_with_retries() returned true with payload->reply
+still pointing to its dead stack variable (object_is_on_stack() ==
+true); after the patch, payload->reply is restored to NULL.
+
+ drivers/gpu/drm/amd/display/dc/dce/dce_aux.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/gpu/drm/amd/display/dc/dce/dce_aux.c b/drivers/gpu/drm/amd/display/dc/dce/dce_aux.c
+index 4abf51c8ab52..ae959247b295 100644
+--- a/drivers/gpu/drm/amd/display/dc/dce/dce_aux.c
++++ b/drivers/gpu/drm/amd/display/dc/dce/dce_aux.c
+@@ -993,8 +993,11 @@ bool dce_aux_transfer_with_retries(struct ddc_service *ddc,
+ 					payload->write_status_update = true;
+ 					payload->length = 0;
+ 					udelay(300);
+-				} else
++				} else {
++					if (!payload_reply)
++						payload->reply = NULL;
+ 					return true;
++				}
+ 			break;
  
- EXPORT_SYMBOL(release_resource);
- 
-+/**
-+ * release_leaf_resource - release a resource that has no children
-+ * @old: resource pointer
-+ *
-+ * Unlike release_resource(), do not release @old if it has children as
-+ * they would remain attached to @old with their addresses.
-+ *
-+ * Return: 0 on success, -EBUSY if @old has children, or -EINVAL if @old is
-+ * not in a resource tree.
-+ */
-+int release_leaf_resource(struct resource *old)
-+{
-+	guard(write_lock)(&resource_lock);
-+
-+	if (old->child)
-+		return -EBUSY;
-+
-+	return __release_resource(old, false);
-+}
-+
- static bool is_type_match(struct resource *p, unsigned long flags, unsigned long desc)
- {
- 	return (p->flags & flags) == flags && (desc == IORES_DESC_NONE || desc == p->desc);
+ 			case AUX_TRANSACTION_REPLY_AUX_DEFER:
 -- 
-2.47.3
+2.56.1.987.g2ec0ab4260-goog
 
