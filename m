@@ -2,101 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A049606A31D
-	for <amd-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 18:50:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8204D606A68A
+	for <amd-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 19:05:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=ggssmY1n
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oSr9j+4/
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 08C9E10F987;
-	Mon, 14 Dec 2026 18:50:49 +0000 (UTC)
-Received: from BN1PR04CU002.outbound.protection.outlook.com
- (mail-eastus2azon11010056.outbound.protection.outlook.com [52.101.56.56])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A857B10F981
- for <amd-gfx@lists.freedesktop.org>; Mon, 14 Dec 2026 18:50:42 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=C59MNHQGx/HEKXGyyYlN48GstJUtNAN6QQ9HjreXOCTefN9LWN+TGktbspp2bBbAL1zqHGZpMjrd5JS1baGY06SzIhPj7A+htQA4gPrz4ppnwiPnPDgzDlIeQuGTeVP5Nx3zOkD7pWQDN1brrd3LuE1o/8vkfItBPeIYBW+jUbvCmj8s5QTzubhkWh2lYEPf2U3XtlLS441pv6ie0mAAvpBeIdSA9IWYzO0tAhx4BJsjM01IsTeTzRYSrfe6x6xB9TtFJCPDx2RHKjuoZegknBp9ifT9UkCcJIn5vLKgGUGXz3IRfdIDGwSvF3X1mPV2uuSLO+oiW+UJkuq0ABzDsg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=64RBbgvgDr1NKsfk12X+J2khNxurb7tAo+svWJ8pAQw=;
- b=fuYjwGNluX/UBCgJgFttxfwqMakXALjaRAtIVaZ7I5SQxHMe/M9zURCN2JQHgsWtQWQtyjgtplb0aQLa22JYx3Z6U+tUKnQCYIX2BRvpaS5ad9CMCicQPgSZJ3PVa3lSTocijOqgXd4YgGC9EFrSbM9jbnpVIA+3/RbPW4o7bi6kJpUohy4VaVPGiJwmwjjw1noMhFA5Fl8kxj9UbgT6rqNsdM0f9+uVpMJkiPTyWeotktD+TjGzsCpLG9aeaoSf6yDwEDWUdOpBKBDoFHAaxpstgznLaupYHSefOFXfFdlvDP3xYucOKUh0bQ9WuU5WhI5GU3OSk0eFRRQBF8iDfA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
- dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
- header.from=amd.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=64RBbgvgDr1NKsfk12X+J2khNxurb7tAo+svWJ8pAQw=;
- b=ggssmY1nKv+JaEVTXD6yGlkRG75qgmP8V5mfzsHl7MM2qj7ew1Gc0tIrEGecAze8zWofROMY3MJEGSkrS8g63xBi1uifp68xadxZM05XmKniybjvXr0bF25SCwCb7dpP6xbca4fog5m2RoqicEvhz2m1cgVz1hKK5VbYZGFn7EA=
-Received: from DS7PR03CA0019.namprd03.prod.outlook.com (2603:10b6:5:3b8::24)
- by BL3PR12MB6570.namprd12.prod.outlook.com (2603:10b6:208:38d::15) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Mon, 14 Dec
- 2026 18:50:29 +0000
-Received: from BL6PEPF0006C3E0.namprd02.prod.outlook.com
- (2603:10b6:5:3b8:cafe::99) by DS7PR03CA0019.outlook.office365.com
- (2603:10b6:5:3b8::24) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Mon,
- 14 Dec 2026 18:50:29 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com;
- dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
-Received: from satlexmb09.amd.com (165.204.84.17) by
- BL6PEPF0006C3E0.mail.protection.outlook.com (10.167.249.235) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Mon, 14 Dec 2026 18:50:28 +0000
-Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 14 Dec
- 2026 12:50:28 -0600
-Received: from jz-tester2.amd.com (10.180.168.240) by Satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Mon, 14 Dec 2026 12:50:28 -0600
-From: James Zhu <James.Zhu@amd.com>
-To: <amd-gfx@lists.freedesktop.org>
-CC: <alexander.deucher@amd.com>, <philip.yang@amd.com>,
- <Harish.Kasiviswanathan@amd.com>, <vladimir.indic@amd.com>,
- <Heng.Zhou@amd.com>, <Felix.Kuehling@amd.com>, <jamesz@amd.com>
-Subject: [PATCH v5 2/4] drm/amdkfd: allocate the CWSR buffer in CPU visible
- VRAM
-Date: Mon, 14 Dec 2026 13:50:25 -0500
-Message-ID: <20261214185027.390012-3-James.Zhu@amd.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261214185027.390012-1-James.Zhu@amd.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 160F810EC2B;
+	Mon, 14 Dec 2026 19:05:35 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 65D4110EC2B
+ for <amd-gfx@lists.freedesktop.org>; Mon, 14 Dec 2026 19:05:28 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 9674362367;
+ Mon, 14 Dec 2026 19:05:27 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A36A1F00936;
+ Mon, 14 Dec 2026 19:05:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797275127;
+ bh=Qp5t5fNpyKyOwn9nQFXaSYO1Q5oNyWBn3QXObWCZsn0=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=oSr9j+4/yAYcZ9n+PcuQyjXp0Q9cdgqejk0AxSYybAPRyYMmUcYnR1chGBdGOhCpM
+ N3DWvkbz+hihIVdK+2AC1fqtNuaOJtrXeLIRSGinVtBWxJv4ySOg/A5LXbGshoEcx0
+ JsscbqgeNqu1dEy6+MvXKiA0+NFAcPw2e5SbxAxRJm8bqOTSGqAKXfuYhEAzHSWw/Q
+ 8H0PGnSU5EQ80DMf/T+G1y2McwO4prHbB6Y3tamdsDVOmoWfizjQdOTqZvwsniQCVL
+ 6hfjG3DxcvsR+oPmIDnQExECaB7JQmPGWysHYz8lEU0AJs8G21yOl0/gv1OJwHpICp
+ BOaxJR5FpX5pw==
+Message-ID: <sashiko-outbox-269322@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 1/4] drm/amdkfd: rebuild CWSR TBA/TMA in VRAM after
+ system resume
+To: "James Zhu" <James.Zhu@amd.com>, amd-gfx@lists.freedesktop.org
+In-Reply-To: <20261214185027.390012-2-James.Zhu@amd.com>
 References: <20261214185027.390012-1-James.Zhu@amd.com>
+ <20261214185027.390012-2-James.Zhu@amd.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL6PEPF0006C3E0:EE_|BL3PR12MB6570:EE_
-X-MS-Office365-Filtering-Correlation-Id: e12a42c0-a24d-43f7-d426-08df5a131f82
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|82310400026|1800799024|23010399003|36860700016|11063799006|56012099006|261009223027099003|22082099003|18002099003|261021121427099003|261102123227099003|10067099003;
-X-Microsoft-Antispam-Message-Info: iITi4+nHsDb8CkeuGlaURFj/41bY5yrZVY1//qHkcCYQA9sxhhoz4Tdf/VZOcsrp+JBE+pvgoiC77PQxx3sh+WdTdNPlIFb562j+S1hJteQpCTdPr7Jr+uaQs1KdCj5sSlU9bF95T63x/AfQCdZ5zNFEQjrHLNeZmBHvI+Sn2apgYL0lpuAFzKGkXIvAjh/xlnjuTajLfPrRa9ZVQou7a6unUrv3tzVRlgzLEm5caGjRDq4CV9LVVjWs9euiCi08wSvOo5qEnwPNtKumnDf+DTUOIyBJ87RP3lXZBteGaoIOF8cMSERk1oyPH9JkOWlix+atQDMcsIdQAnQ+E1t5uicddzgTBkbe2m6Vj3SFRBJS2egPx3PLdzECZJAH0uReeFKQ+lbzBj4vdhEkkunjWsmaQ8Q1oCaqmA0zwSUirOKqPW3o3x+S6xsqFZtc9vGS8u3LjMTmU6zT1iGu7oVnKYMeMixg1NfOkdv9K1EFWmuD8UH1xUx0a5kPwByrkY0w48J3PJe4QMuckDZmCCQttOfQg3TcIQ/0vbFtGs+dxMjt5xLok4auCTkmN4G42gkboNIJ5GJqHAK+wrj5m6eUVkmvJ1ovNbAcuXAiMJNRj6EMtckgfXX7MKXJmra8bxtPvixeE95s/PkCtRRCV4VDWIJnmvWe00YYiuRNEdRSx0ztr9D4jOBPqonTmPgg6r6TPegyDfM0USRiZpMiRU1jfA==
-X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:satlexmb09.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(376014)(82310400026)(1800799024)(23010399003)(36860700016)(11063799006)(56012099006)(261009223027099003)(22082099003)(18002099003)(261021121427099003)(261102123227099003)(10067099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: m5XUe5CwAEMk4R2WZ9vi/vWVR3pkjYuOExwuNVDRBl06CM0v1z1DDOdM4Di3ZHjguk4cDQ8uFYb/syBN0ZXKLmmcFZp/Mwdyooca9U3maox+tu5wQds/3/pvuF2WG+R/x9poK9hb5uH5t0wyKIrZX3ZC6Ro1kIGGoA+zWd5GINnX0uDq0dhI9yTPqMoac63IVb5/D6E+kztZ/x7onM3iaBCpy8iJP9EQCwzTDUJxMIYfCA3SltdqC7p6+HgMONGXvTEkXqvGempIWhjvCovBvw1q83XvgnUTQF62YWH3pcmxz/iWEwa7xxUFUmqz/IQBXQaTa5noFboKkyhWbY+Siosc1R7kT4L/maAnEJ+HZXG/GAVYajGMfNXl6wyVwKJFOzh7f39GeJjUvhADpvf258uWjPy+xBOhlcPwFaiiTViyD+Bd3kB+p3OE8yTIC8SM
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 18:50:28.8974 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: e12a42c0-a24d-43f7-d426-08df5a131f82
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
- Helo=[satlexmb09.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: BL6PEPF0006C3E0.namprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL3PR12MB6570
+Date: Mon, 14 Dec 2026 19:05:26 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -106,51 +49,173 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-kfd_process_device_init_cwsr_dgpu() allocates the CWSR TBA/TMA buffer in
-VRAM without KFD_IOC_ALLOC_MEM_FLAGS_PUBLIC. When not all of VRAM is CPU
-visible the buffer is placed outside of the visible part and the GPU
-mapping is set up for that location. amdgpu_bo_pin(), called to map the
-buffer into the kernel, then moves it into visible VRAM, and the process
-has to be evicted and restored to fix up the GPU mapping.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] drm/amdkfd: unsynchronized CWSR buffer access in
+  kfd_process_restore_cwsr()
+- [Medium] drm/amdkfd: runtime PM hold left set on CWSR or VM init
+  failure
+- [Medium] drm/amdkfd: kfd_process_flush_cwsr() drops HDP flush under
+  reset_domain->sem
+--
 
-The kernel always writes this buffer, so ask for CPU visible VRAM from
-the start.
+commit d8b5151cd4e5a1893a6b48b8d265cd9266635513
+Author: James Zhu <James.Zhu@amd.com>
 
-v2: new patch (sashiko-bot)
+drm/amdkfd: rebuild CWSR TBA/TMA in VRAM after system resume
 
-Fixes: fe5966d4fdcb ("drm/amdkfd: move TBA/TMA from system to device memory")
-Signed-off-by: James Zhu <James.Zhu@amd.com>
-Reviewed-by: Philip Yang <philip.yang@amd.com>
----
- drivers/gpu/drm/amd/amdkfd/kfd_process.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+This commit caches the TMA fields, rebuilds pinned VRAM CWSR buffers on
+system resume from kgd2kfd_resume(), holds a runtime PM reference while a
+CWSR buffer lives in VRAM, and flushes HDP after writing VRAM CWSR buffers.
 
-diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_process.c b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
-index 2ffe247b0d72..c7296a0b284a 100644
---- a/drivers/gpu/drm/amd/amdkfd/kfd_process.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
-@@ -1686,6 +1686,13 @@ static int kfd_process_device_init_cwsr_dgpu(struct kfd_process_device *pdd)
- 		ret = kfd_process_device_runtime_get(pdd);
- 		if (ret)
- 			return ret;
-+
-+		/*
-+		 * The kernel writes this buffer. Ask for CPU visible VRAM, or
-+		 * pinning it for the kernel mapping moves it after the GPU
-+		 * mapping was set up.
-+		 */
-+		flags |= KFD_IOC_ALLOC_MEM_FLAGS_PUBLIC;
- 	}
- 
- 	/* Allocate CWSR TBA/TMA buffers */
--- 
-2.56.1
+> diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_process.c b/drivers/gpu/drm/a=
+md/amdkfd/kfd_process.c
+> index a5ec822077b61..8bf50c653305d 100644
+> --- a/drivers/gpu/drm/amd/amdkfd/kfd_process.c
+> +++ b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
+> @@ -1582,6 +1582,74 @@ void kfd_cleanup_processes(void)
+>  	mmu_notifier_synchronize();
+>  }
+> =20
+> +/*
+> + * Make the GPU see CPU writes to a CWSR buffer in VRAM. A GPU reset flu=
+shes
+> + * HDP anyway, so skip the flush while one is running.
+> + */
+> +static void kfd_process_flush_cwsr(struct amdgpu_device *adev)
+> +{
+> +	if (!down_read_trylock(&adev->reset_domain->sem))
+> +		return;
+> +
+> +	amdgpu_device_flush_hdp(adev, NULL);
+> +	up_read(&adev->reset_domain->sem);
+> +}
 
+[Severity: Medium]
+Can skipping amdgpu_device_flush_hdp() when reset_domain->sem is write-lock=
+ed
+leave CWSR or TMA writes stranded in the HDP write cache?
+
+In amdgpu_device_gpu_recover(), reset_domain->sem stays write-locked across
+amdgpu_device_gpu_resume() after amdgpu_amdkfd_post_reset() has already
+unlocked KFD and restarted DQM, with no trailing HDP flush before unlock
+(and the hardware reset is skipped when job_signaled is true).
+
+A KFD process initializing a VRAM CWSR buffer or updating its trap handler
+during that window drops its HDP flush, leaving the GPU to read stale or
+uninitialized trap handler contents on the next trap or context switch.
+
+[ ... ]
+
+> +/*
+> + * Rebuild the CWSR buffers that the nodes of this kfd_dev keep pinned in
+> + * VRAM. This runs on system resume, when user space is frozen, so nothi=
+ng
+> + * else writes the buffers. kfd_processes_mutex keeps the processes in t=
+he
+> + * table from being torn down.
+> + */
+> +void kfd_process_restore_cwsr(struct kfd_dev *kfd)
+> +{
+> +	struct kfd_process *p;
+> +	bool rebuilt =3D false;
+> +	unsigned int temp;
+> +	int i;
+> +
+> +	mutex_lock(&kfd_processes_mutex);
+> +	hash_for_each(kfd_processes_table, temp, p, kfd_processes) {
+> +		for (i =3D 0; i < p->n_pdds; i++) {
+> +			struct kfd_process_device *pdd =3D p->pdds[i];
+> +
+> +			if (pdd->dev->kfd !=3D kfd)
+> +				continue;
+> +
+> +			if (pdd->qpd.cwsr_map.is_iomem) {
+> +				kfd_process_device_fill_cwsr(pdd);
+> +				rebuilt =3D true;
+> +			}
+> +		}
+> +	}
+> +	mutex_unlock(&kfd_processes_mutex);
+
+[Severity: Medium]
+Can kfd_process_restore_cwsr() race with concurrent CWSR teardown or TMA
+updates because it holds only kfd_processes_mutex while writers and teardown
+paths hold p->mutex?
+
+kgd2kfd_resume() also runs when userspace is not frozen, such as in
+amdgpu_switcheroo_set_state().  On kfd_process_device_init_vm() error unwin=
+d,
+kfd_process_free_gpuvm_map() unmaps the kernel BO before clearing cwsr_map
+while p is still in kfd_processes_table:
+
+CPU0 (resume)                    CPU1 (ioctl)
+kfd_process_restore_cwsr()       kfd_process_device_init_vm()
+  mutex_lock(&kfd_processes_mutex)
+                                   mutex_lock(&p->mutex)
+                                   ... err_get_pasid ...
+                                   kfd_process_free_gpuvm_map()
+                                     ..._unmap_bo_from_kernel(mem)
+  if (qpd.cwsr_map.is_iomem)
+    kfd_process_device_fill_cwsr()
+      iosys_map_memset(...)      <-- write to unmapped VRAM
+                                     iosys_map_clear(map)
+
+Even on normal system resume with userspace frozen, mmput_async() runs on
+non-freezable system_wq, so kfd_process_notifier_release_internal() can call
+kfd_dbg_trap_disable() under target->mutex and have its trap_debug_flag cle=
+ar
+overwritten in VRAM.
+
+A per-qpd leaf lock nested below both p->mutex and kfd_processes_mutex,
+clearing cwsr_map before unmapping in kfd_process_free_gpuvm_map(), would
+close both races without inverting lock order against p->mutex.
+
+[ ... ]
+
+> @@ -1605,6 +1673,17 @@ static int kfd_process_device_init_cwsr_dgpu(struc=
+t kfd_process_device *pdd)
+>  	else
+>  		flags |=3D KFD_IOC_ALLOC_MEM_FLAGS_GTT;
+> =20
+> +	/*
+> +	 * The buffer is pinned, so it is not evicted and its contents are lost
+> +	 * when VRAM loses power. Keep the device out of runtime suspend from
+> +	 * here until the pdd is destroyed; system resume rebuilds the buffer.
+> +	 */
+> +	if (flags & KFD_IOC_ALLOC_MEM_FLAGS_VRAM) {
+> +		ret =3D kfd_process_device_runtime_get(pdd);
+> +		if (ret)
+> +			return ret;
+> +	}
+> +
+>  	/* Allocate CWSR TBA/TMA buffers */
+>  	ret =3D kfd_process_alloc_gpuvm(pdd, qpd->cwsr_base,
+>  				      KFD_CWSR_TBA_TMA_SIZE, flags, &mem, &kaddr);
+
+[Severity: Medium]
+Does this leave pdd->runtime_inuse set and a runtime PM reference held if
+kfd_process_alloc_gpuvm() fails?
+
+If kfd_process_alloc_gpuvm() returns an error (such as -ERESTARTSYS from
+amdgpu_amdkfd_gpuvm_sync_memory()), or if kfd_process_device_init_vm() later
+unwinds through err_get_pasid and destroys the CWSR buffer, the pdd remains
+attached to the process and prevents runtime suspend until process exit.
+
+Tracking whether this call transitioned pdd->runtime_inuse from false to tr=
+ue
+would allow releasing the runtime PM reference on those error paths without
+disturbing a pre-existing hold.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214185027.3900=
+12-1-James.Zhu@amd.com?part=3D1
