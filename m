@@ -2,97 +2,96 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 283EB606A31D
-	for <amd-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 17:34:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A390C606A31D
+	for <amd-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 17:40:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=N1/vcuwj
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xN4YDS3J
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C319B10E19C;
-	Mon, 14 Dec 2026 17:33:55 +0000 (UTC)
-Received: from CH5PR02CU005.outbound.protection.outlook.com
- (mail-northcentralusazon11012044.outbound.protection.outlook.com
- [40.107.200.44])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 51EC610E19C
- for <amd-gfx@lists.freedesktop.org>; Mon, 14 Dec 2026 17:33:49 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=bq1ZfFk3bkaIxF2fkjIcWwi4XsikYpNim6lEil02EVNEfVOShhPrD0JbXqtlydf9Ki4Pyy03Tv3EV/cOByJGM49+pSQP9/S5FSIduqntyLOZrcE2zFvb8ViNr0o/fglXTIuoPek7uODCAlVEhRloqXHGyCVZbfEqLl8ER713P+n2Zet85jvS8x7mEw0MW4VmFBmUlqLOr9809xBOK3yR0jGodn8IXY6zlZvyg4qiifV7mI3dD79BxgcaVrlZwW2hXXUzZSIFhcsWrgF6dqPY4mhnnz//g42vm7DEfedIKzbzTDEZJ5+q5ik9U2s0Sz64JF1EEfDoTDfZLyvbkpLIgA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=SV/1L6ZeKSViXsGC/bdziujHGfShrrGKsrFVL2i5Fpk=;
- b=eqX97FL5sFjzzBGSmQ7vFqjOiOtvtF+yWoo8uV9SJpDO3KtR3JuHZKNjnRNuCShIzJiw3iWiG6nbLa+jqx5PMtfl5CEBg8kIGp7dxdx/lBeDfIT3FuMRu24DYs8Lxn2v2F6ITDUJzuJyKOKIxvqgPqVH5o6Qc9FAyBoKmnVUM7vAHg6iBqx+/cTF90hl+J9ZPi+04D+c9qCCpAIXaRp8vXXuOn8JIDTzkTn5dENF1A8w2cgVhkppwKzVELt/Mr0lVSrzd3b6UxNkNG9dAa8xv/iR2faVnH/usoU2sZO93ggbZUHrqQHB/1Gvd6jdtRJXfcPLvBXTmdaza0T03oCHtQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
- dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
- header.from=amd.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=SV/1L6ZeKSViXsGC/bdziujHGfShrrGKsrFVL2i5Fpk=;
- b=N1/vcuwjHahIn9TP4dDOZ7gRzv6qU9xgU9UZiLg0LLgRWEGrERRCZ1GFy23h+KXHWOx/5xfnPtqZt+dV8l0lD4HsilvkyoT4VYejQfXOOl0scYw5psVNRqArHQfaY+CQagcAVO6QCyiwCnQ1uKV78VcQ+vypTqv3zaT9J/gmcPY=
-Received: from BN9PR03CA0678.namprd03.prod.outlook.com (2603:10b6:408:10e::23)
- by SA1PR12MB7441.namprd12.prod.outlook.com (2603:10b6:806:2b9::8)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Mon, 14 Dec
- 2026 17:33:40 +0000
-Received: from IA0PEPF00000041.namprd04.prod.outlook.com
- (2603:10b6:408:10e:cafe::38) by BN9PR03CA0678.outlook.office365.com
- (2603:10b6:408:10e::23) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Mon,
- 14 Dec 2026 17:33:38 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com;
- dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
-Received: from satlexmb10.amd.com (165.204.84.17) by
- IA0PEPF00000041.mail.protection.outlook.com (10.167.249.171) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Mon, 14 Dec 2026 17:33:37 +0000
-Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb10.amd.com
- (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 14 Dec
- 2026 11:33:35 -0600
-Received: from p8.amd.com (10.180.168.240) by Satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Mon, 14 Dec 2026 11:33:35 -0600
-From: Alex Deucher <alexander.deucher@amd.com>
-To: <amd-gfx@lists.freedesktop.org>
-CC: Alex Deucher <alexander.deucher@amd.com>
-Subject: [PATCH 1/2] drm/amdgpu: remove redundant enable_mes checks
-Date: Mon, 14 Dec 2026 12:33:27 -0500
-Message-ID: <20261214173328.38239-1-alexander.deucher@amd.com>
-X-Mailer: git-send-email 2.56.1
+	by gabe.freedesktop.org (Postfix) with ESMTP id 218D410F8FA;
+	Mon, 14 Dec 2026 17:40:09 +0000 (UTC)
+Received: from mail-oo1-f48.google.com (mail-oo1-f48.google.com
+ [209.85.161.48])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 937E010F8FA
+ for <amd-gfx@lists.freedesktop.org>; Mon, 14 Dec 2026 17:40:00 +0000 (UTC)
+Received: by mail-oo1-f48.google.com with SMTP id
+ 006d021491bc7-71c590bdb84so65069eaf.3
+ for <amd-gfx@lists.freedesktop.org>; Mon, 14 Dec 2026 09:40:00 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797269999; cv=none;
+ d=google.com; s=arc-20260327;
+ b=bdXIXx84vBoKeGtce87IXaZb5VaLqxispAVcNs7IXFQhNSe0UEZUFpxZaUjgC+7xfB
+ 0QdFn9Wzw5Nsx6mxG862SEbpXgLMBw1LaGHYzPPpknFRmhURMjt9nNjqYM+Ne4ILmHsP
+ CJqQvryMequbKP9JHE6zW/4dh0vt9QESAe+avt9n7qfv1DSutyQUlfDfAjFxjQIpuS2o
+ ynsILV+uXuU95jboGI1JuQn7q69zYOEHhkaah+Yoa7/tdG4u4fMQiu5iorzPuE8tFbU7
+ RQLC0tm9znFsGVRN4XiETy2bEqtHe2t1v0o7LTpyPQE93Qc9WLDJVqURe0j3IFWxNrYo
+ 8yng==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=tX5Kn/d9hZI19EVDNH3w4+LeYdoGZ7OIrY/OcwzfTWw=;
+ fh=8x176uvxnFqKsnfID0Te/AH5mp76M1a0IvTSerUoOdM=;
+ b=Cd9GQvpF/J23q3ZW0XuKpst4Kduc4DgFxz54UwjPgCkUVXmCi9/UIjAqlkOr+3D/fe
+ n9BJTs49uXnCx2revpsG41LYohTqouT2h1Xee9MCwbbuOFxZT+5Paio+fOnjiORmlL5t
+ rrcK2XAvHnKsHKDmkxKBBe4A4UMdV4Dsd0PNOp0PPL4fpPZPQAIugwLoJ2Wo9YEgaGZ9
+ VBx3o0aJfio43sGFZBC2/aZiCUbP7C9z1S8xYYfbMcId+l9Yc2WEsM2dQnbuPcXedwte
+ UT2TM2b1N+1G6mykfWj+wpGMcchQQ2+vmOQ+6+TuJacQLcC/G1ybyOndXLPo05NYs9mM
+ eRKQ==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797269999; x=1797874799; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=tX5Kn/d9hZI19EVDNH3w4+LeYdoGZ7OIrY/OcwzfTWw=;
+ b=xN4YDS3JE4jrN+gIOszHnZcJ96pzvi5TSOuaHm95GRqw3Et48s3VmhXsjt0HPS1ti0
+ 9xIFA38NdY5TKEnZsNmMibwKl+BrWigJhXe5mQZpNXMXM8vd7PsTwqA41rDvACWlmZ2T
+ tbKPs8lD/pn9Ih62Vo9EgPKRT0w10AfEqTmUr5o2FJH7d673eKWbsD/xDFVe5/SoAtkw
+ dWHy1jY3bkuVMjQXu8kSVGeGC1Ax09RV7yy2UvlBeYZfJC7yOpTfVr4bewtjCIlz5pdk
+ hPtoKo7dueLbd2+CiZKwB+jJn/QlmHNDu7vZF+Evfd7FCONrxg0TksAZmiLVEkR6ZIDy
+ Ig9A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797269999; x=1797874799;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=tX5Kn/d9hZI19EVDNH3w4+LeYdoGZ7OIrY/OcwzfTWw=;
+ b=OZSImjEdwPodTSSJNSO6sGF40BWEV3VgWYNqekgKClmbC8qtH+82GplQcztONH/juh
+ G8O//ghePciXWZ782iybB2FYWcRASKqQP9QgGVpo+7QsbBbQ0yGodwhAEc/XOCs9+9S8
+ TKF/z3FJLp9Q81fwW7uZpwsoq5168B/qIhdX8gy6eN+gQhvQA14t3qH08y3BySAW/GLw
+ 2gK7oLkKHuPmajR3KlJz66+nTvTQHG6sWarcoVWnNSaw0M+SjtrcOP55t2H0pEov8qSO
+ 5jFmEepyuiyANQfnXGK+pdkFJstWyc5hGHxMd2KbjRo0onWqwmj20VYy10XIjZdFZyUr
+ XvDg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErH5F8tQIEdxD96aoYR9KSQP3yFaY/AwCINmcTp9Tq2vTyk4B3PhodAY5sMLJmdeFQI6p7cD33yF@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z8CNRbJtc/Ao7OkwJql7yz9vv4UYs4eqiyuSI+KM8mfzFY/ByZc
+ rzT4XunWzUlSq5MBtdnB7RWz0tJHEBzPKW8L7y3hKO73SR5UEG4c8cHlq1BDbzcR/MBKcMxZsNI
+ PTwJvV1+P+T92Mzvcj+wIpDTjTrGnD8w=
+X-Gm-Gg: AZFdTZdyEtYbMPMCT750g1BqvOaTf+VV6JPXpR64cItQZMoEA6YVM5FPD0OP4EpAMRR
+ 9bxmdKZOIthdBEhXhKezE4b1mDLjfq9/tQRW2cLHsAjYLwePkFII/apzrm008arHUwHRt1CdtDI
+ sGjT0nf7FuL90Uc0zHJlQ2X4GW+r3jmWHJW20S32k3gN2Ov1QvkwSg04Jb0X7VEIHCeP8oiQ8Z7
+ ELuyvA0JHyCFQCv9mDkjFvWNyUfWdLnIrkJqOljYYvfqAlosBRk5HL9fJJdB4NOymqFiP3gqQ8X
+ 9P/Ef4+LNrBadiPv+Zt9fh1KQJddSn2+Wb3jSK2MWkrEtZjVELZPy8Pt1hVCpbV1YaLbY4AfqXN
+ IgweXEfnoz4TyULCgvf8/tWwTdieqkBsbWKBDuuSSb0k/shv8lV4JTxkGsBAwu9GZwk0E/MCxnd
+ 3r230CGw9Zu8KM4deL5Z63Fw0lAz5z6TsG6dH6+49/m9LXVM42AWS4LCCmBUI=
+X-Received: by 2002:a05:6820:c7d3:b0:71a:ed80:f0 with SMTP id
+ 006d021491bc7-71c5b4ba555mr10323606eaf.2.1797269999502; Mon, 14 Dec 2026
+ 09:39:59 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA0PEPF00000041:EE_|SA1PR12MB7441:EE_
-X-MS-Office365-Filtering-Correlation-Id: 1f2099df-5150-4f55-f499-08df5a0862f3
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|36860700016|23010399003|1800799024|82310400026|376014|18002099003|10067099003|260925021311599003|260925022911599003|260925021911599003|261021121427099003|261021123027099003|261022105027099003|261026140227099003|261009223027099003|261026121527099003|261028144727099003|261102123227099003|6133799003|56012099006|11063799006;
-X-Microsoft-Antispam-Message-Info: 5GEnbPwww5xYW/50Z+aHZDrIjEvdxjW33pb83rRe4re5pDxjT4cf8qZ/jXs/zgIZoTW1fvfjzK8BYn+PmpBMfs6uII3hd2i8VSxNCsz+UG1BKRGsoq2RycKYTZMJyMiUPvXXh5ZtsdYAkQSTs0uiTbdVaFcrF9hioX1QRUJkSIZmOADWyDpaW5fctbD7RAdTZ1MFIeyiT8oBi9QL3ImoxRFe9ThJzUrpiWyQvMLgmzc+sKiokfO3S/mbbIjxM9gTW5mZ1Ospk6idWBTITqMilTo9QWwxeJZ2nnjCvil8adtzgaG7mq/CEhGuoN4teng0K1Acy3HCalcc6uvjbleEBCVLmLaAqXPckvUJ1S4y3/OzvdR0u9SHQvaSv7wwcZ3kzWtnM9Gzi8v5UbY3VJNbb3cckS/L+GvLyLa5nKiIc2LKluargVhGbBWwoOQ0ZcDgJO4rsPw8uBTH/mtrVaWWxEfpn4+TOj82ZuI3tbzoPfdn+N/1EjCqdVnGO4m6CapIybPzuc5XhlVbXAGnuMlZ3RmWw+sQSubcjKYuScvUg7AAFFJOY5UvXi5fKjepHoQDGDDO0EciMeP3igiHXDLwAaF2TOtMO+lZ0WgE74zFMk8Z89VK11MxNNvYbAvgrM9NrQHgBH3IYWGz1p9cyUV5Xq5FP6ZTa6Qsod5tdGZClJ7gAQNYOtIxLFejjNz+CwQNOweH8WM0o24SBeLatyxDyQ==
-X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:satlexmb10.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(36860700016)(23010399003)(1800799024)(82310400026)(376014)(18002099003)(10067099003)(260925021311599003)(260925022911599003)(260925021911599003)(261021121427099003)(261021123027099003)(261022105027099003)(261026140227099003)(261009223027099003)(261026121527099003)(261028144727099003)(261102123227099003)(6133799003)(56012099006)(11063799006);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: JvU5wbeAhOcvW6z7cbcbbohkJpHi5D3VmikOK4nJWkXQcV6ZH/SrdeMU5lJlKSTpaoQFgVeXycM6BXuCpjjP4i7xmWHTUqa1tCwVyPOFlrkk3MmDAaSbaUTHvSp23moDJyqyR9ZfwG+KOHQsERXJwi5bMZ8m55hfD1LNOP4q/zEl1fXHpBP6v2usd6E8Uh3GeQW4Gk9OE8COc0C3zjCi7JkN0/7i2MxnBwH4nAIt68o3qVB6I4+QO4MvEXu9IxHpqxrGq7ruXbRvGzl1WDlQ53mnRFtbTCgIHroVthqkodd2HOKbQ8kcDf0aD1lkyDyznP/WOc8oHBlfoP5N2q/xq0oCLfUYhjrOAN14VJLGLCFOSXc5Whibmu7L7NvxzVtH66RHkxF/73l2dAER8rBljI7S1kpwRevpcdePk98YjJMUAiZRiCuf0cFxj+Cjy8p6
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 17:33:37.5830 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 1f2099df-5150-4f55-f499-08df5a0862f3
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
- Helo=[satlexmb10.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: IA0PEPF00000041.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB7441
+References: <20261214160949.11959-1-alexander.deucher@amd.com>
+ <20261214160949.11959-2-alexander.deucher@amd.com>
+ <sashiko-outbox-268982@kernel.org>
+In-Reply-To: <sashiko-outbox-268982@kernel.org>
+From: Alex Deucher <alexdeucher@gmail.com>
+Date: Mon, 14 Dec 2026 12:39:45 -0500
+X-Gm-Features: Aa3M54pYOqfXd6D3F7_HH6H_FZR2noeqKjYIHzro_kll-r-cfTCCSw0VPKpkfyY
+Message-ID: <CADnq5_MD-2UYAtM_REsDxRfnYAk_ZcFwR1hj=hdCuWa8vZYVdw@mail.gmail.com>
+Subject: Re: [PATCH 2/7] drm/amdgpu/sdma5: don't access registers in MQD setup
+To: sashiko-reviews@lists.linux.dev
+Cc: Alex Deucher <alexander.deucher@amd.com>, amd-gfx@lists.freedesktop.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -103,255 +102,96 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-gfx11 and newer only support MES so the non-MES code is
-unused.  Remove it.
+On Mon, Dec 14, 2026 at 11:26=E2=80=AFAM <sashiko-bot@kernel.org> wrote:
+>
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] drm/amdgpu: sdma_v5_0_mqd_init() passes 0 to REG_SET_FIELD(),
+>   wiping tmp
+> - [Low] drm/amdgpu: sdma_v5_0_mqd_init() drops IB_SWAP_ENABLE on
+>   big-endian builds
+> --
+>
+> commit f73d29d91f28dfd786c158f20b59b7b58eb0324a
+> Author: Alex Deucher <alexander.deucher@amd.com>
+>
+> drm/amdgpu/sdma5: don't access registers in MQD setup
+>
+> This commit replaces hardware register reads in sdma_v5_0_mqd_init() with
+> explicit field initialization for sdmax_rlcx_rb_wptr_poll_cntl and
+> sdmax_rlcx_ib_cntl.
+>
+> > diff --git a/drivers/gpu/drm/amd/amdgpu/sdma_v5_0.c b/drivers/gpu/drm/a=
+md/amdgpu/sdma_v5_0.c
+> > index b5b347b7b17ec..4693e32d6c02c 100644
+> > --- a/drivers/gpu/drm/amd/amdgpu/sdma_v5_0.c
+> > +++ b/drivers/gpu/drm/amd/amdgpu/sdma_v5_0.c
+>
+> [ ... ]
+>
+> > @@ -946,8 +947,10 @@ static int sdma_v5_0_mqd_init(struct amdgpu_device=
+ *adev, void *mqd,
+> >       m->sdmax_rlcx_rb_base =3D lower_32_bits(prop->hqd_base_gpu_addr >=
+> 8);
+> >       m->sdmax_rlcx_rb_base_hi =3D upper_32_bits(prop->hqd_base_gpu_add=
+r >> 8);
+> >
+> > -     m->sdmax_rlcx_rb_wptr_poll_cntl =3D RREG32(sdma_v5_0_get_reg_offs=
+et(adev, 0,
+> > -                                               mmSDMA0_GFX_RB_WPTR_POL=
+L_CNTL));
+> > +     tmp =3D REG_SET_FIELD(0, SDMA0_RLC0_RB_WPTR_POLL_CNTL, FREQUENCY,=
+ 0x300);
+> > +     tmp =3D REG_SET_FIELD(tmp, SDMA0_RLC0_RB_WPTR_POLL_CNTL, IDLE_POL=
+L_COUNT, 0x40);
+> > +     tmp =3D REG_SET_FIELD(0, SDMA0_RLC0_RB_WPTR_POLL_CNTL, F32_POLL_E=
+NABLE, 1);
+> > +     m->sdmax_rlcx_rb_wptr_poll_cntl =3D tmp;
+>
+> [Severity: Medium]
+> Should the third REG_SET_FIELD() call pass tmp instead of 0?  Passing 0
+> wipes out the FREQUENCY and IDLE_POLL_COUNT fields just set in tmp,
+> leaving both cleared to 0 in m->sdmax_rlcx_rb_wptr_poll_cntl and
+> misconfiguring SDMA WPTR polling cadence and idle poll thresholds.
+>
 
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
----
- drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c |  5 +--
- drivers/gpu/drm/amd/amdgpu/gfx_v12_0.c |  5 +--
- drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c |  2 +-
- drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c | 57 +-------------------------
- drivers/gpu/drm/amd/amdgpu/gmc_v10_0.c |  2 +-
- drivers/gpu/drm/amd/amdgpu/sdma_v6_0.c |  2 +-
- drivers/gpu/drm/amd/amdgpu/sdma_v7_0.c |  2 +-
- drivers/gpu/drm/amd/amdgpu/sdma_v7_1.c |  1 -
- drivers/gpu/drm/amd/amdgpu/sdma_v8_0.c |  2 +-
- 9 files changed, 11 insertions(+), 67 deletions(-)
+This and sdma 5.2 are fixed locally.
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c b/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c
-index 1b1da53a62ca5..e6762c8d608fe 100644
---- a/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c
-@@ -458,7 +458,7 @@ static void gfx11_kiq_unmap_queues(struct amdgpu_ring *kiq_ring,
- 	struct amdgpu_device *adev = kiq_ring->adev;
- 	uint32_t eng_sel = ring->funcs->type == AMDGPU_RING_TYPE_GFX ? 4 : 0;
- 
--	if (adev->enable_mes && !adev->gfx.kiq[0].ring.sched.ready) {
-+	if (!adev->gfx.kiq[0].ring.sched.ready) {
- 		amdgpu_mes_unmap_legacy_queue(adev, ring, action,
- 					      gpu_addr, seq, 0);
- 		return;
-@@ -6563,7 +6563,7 @@ static int gfx_v11_0_eop_irq(struct amdgpu_device *adev,
- 		}
- 	}
- 
--	if (adev->enable_mes && doorbell_offset)
-+	if (doorbell_offset)
- 		amdgpu_userq_process_fence_irq(adev, doorbell_offset);
- 
- 	return 0;
-@@ -7085,7 +7085,6 @@ static const struct amdgpu_ring_funcs gfx_v11_0_ring_funcs_gfx = {
- 	.emit_cntxcntl = gfx_v11_0_ring_emit_cntxcntl,
- 	.emit_gfx_shadow = gfx_v11_0_ring_emit_gfx_shadow,
- 	.init_cond_exec = gfx_v11_0_ring_emit_init_cond_exec,
--	.preempt_ib = amdgpu_gfx_ring_preempt_ib,
- 	.emit_frame_cntl = gfx_v11_0_ring_emit_frame_cntl,
- 	.emit_wreg = gfx_v11_0_ring_emit_wreg,
- 	.emit_reg_wait = gfx_v11_0_ring_emit_reg_wait,
-diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v12_0.c b/drivers/gpu/drm/amd/amdgpu/gfx_v12_0.c
-index 56276bca87295..9e40543900889 100644
---- a/drivers/gpu/drm/amd/amdgpu/gfx_v12_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/gfx_v12_0.c
-@@ -360,7 +360,7 @@ static void gfx_v12_0_kiq_unmap_queues(struct amdgpu_ring *kiq_ring,
- 	struct amdgpu_device *adev = kiq_ring->adev;
- 	uint32_t eng_sel = ring->funcs->type == AMDGPU_RING_TYPE_GFX ? 4 : 0;
- 
--	if (adev->enable_mes && !adev->gfx.kiq[0].ring.sched.ready) {
-+	if (!adev->gfx.kiq[0].ring.sched.ready) {
- 		amdgpu_mes_unmap_legacy_queue(adev, ring, action,
- 					      gpu_addr, seq, 0);
- 		return;
-@@ -4908,7 +4908,7 @@ static int gfx_v12_0_eop_irq(struct amdgpu_device *adev,
- 		}
- 	}
- 
--	if (adev->enable_mes && doorbell_offset)
-+	if (doorbell_offset)
- 		amdgpu_userq_process_fence_irq(adev, doorbell_offset);
- 
- 	return 0;
-@@ -5409,7 +5409,6 @@ static const struct amdgpu_ring_funcs gfx_v12_0_ring_funcs_gfx = {
- 	.pad_ib = amdgpu_ring_generic_pad_ib,
- 	.emit_cntxcntl = gfx_v12_0_ring_emit_cntxcntl,
- 	.init_cond_exec = gfx_v12_0_ring_emit_init_cond_exec,
--	.preempt_ib = amdgpu_gfx_ring_preempt_ib,
- 	.emit_wreg = gfx_v12_0_ring_emit_wreg,
- 	.emit_reg_wait = gfx_v12_0_ring_emit_reg_wait,
- 	.emit_reg_write_reg_wait = gfx_v12_0_ring_emit_reg_write_reg_wait,
-diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c b/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c
-index e3cbb45e9c43c..122edf8a1184a 100644
---- a/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c
-+++ b/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c
-@@ -3549,7 +3549,7 @@ static int gfx_v12_1_eop_irq(struct amdgpu_device *adev,
- 		return 0;
- 	}
- 
--	if (adev->enable_mes && doorbell_offset) {
-+	if (doorbell_offset) {
- 		amdgpu_userq_process_fence_irq(adev, doorbell_offset);
- 	} else {
- 		me_id = (entry->ring_id & 0x0c) >> 2;
-diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c b/drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c
-index 6722212997e54..c12f8d71664a6 100644
---- a/drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c
-@@ -345,7 +345,7 @@ static void gfx_v13_0_kiq_unmap_queues(struct amdgpu_ring *kiq_ring,
- 	struct amdgpu_device *adev = kiq_ring->adev;
- 	uint32_t eng_sel = ring->funcs->type == AMDGPU_RING_TYPE_GFX ? 4 : 0;
- 
--	if (adev->enable_mes && !adev->gfx.kiq[0].ring.sched.ready) {
-+	if (!adev->gfx.kiq[0].ring.sched.ready) {
- 		amdgpu_mes_unmap_legacy_queue(adev, ring, action,
- 					      gpu_addr, seq, 0);
- 		return;
-@@ -4598,58 +4598,6 @@ static unsigned gfx_v13_0_ring_emit_init_cond_exec(struct amdgpu_ring *ring,
- 	return ret;
- }
- 
--static int gfx_v13_0_ring_preempt_ib(struct amdgpu_ring *ring)
--{
--	int i, r = 0;
--	struct amdgpu_device *adev = ring->adev;
--	struct amdgpu_kiq *kiq = &adev->gfx.kiq[0];
--	struct amdgpu_ring *kiq_ring = &kiq->ring;
--	unsigned long flags;
--
--	if (adev->enable_mes)
--		return -EINVAL;
--
--	if (!kiq->pmf || !kiq->pmf->kiq_unmap_queues)
--		return -EINVAL;
--
--	spin_lock_irqsave(&kiq->ring_lock, flags);
--
--	if (amdgpu_ring_alloc(kiq_ring, kiq->pmf->unmap_queues_size)) {
--		spin_unlock_irqrestore(&kiq->ring_lock, flags);
--		return -ENOMEM;
--	}
--
--	/* assert preemption condition */
--	amdgpu_ring_set_preempt_cond_exec(ring, false);
--
--	/* assert IB preemption, emit the trailing fence */
--	kiq->pmf->kiq_unmap_queues(kiq_ring, ring, PREEMPT_QUEUES_NO_UNMAP,
--				   ring->trail_fence_gpu_addr,
--				   ++ring->trail_seq);
--	amdgpu_ring_commit(kiq_ring);
--
--	spin_unlock_irqrestore(&kiq->ring_lock, flags);
--
--	/* poll the trailing fence */
--	for (i = 0; i < adev->usec_timeout; i++) {
--		if (ring->trail_seq ==
--		    le32_to_cpu(*(ring->trail_fence_cpu_addr)))
--			break;
--		udelay(1);
--		if (amdgpu_emu_mode == 1)
--			msleep(1);
--	}
--
--	if (i >= adev->usec_timeout) {
--		r = -EINVAL;
--		DRM_ERROR("ring %d failed to preempt ib\n", ring->idx);
--	}
--
--	/* deassert preemption condition */
--	amdgpu_ring_set_preempt_cond_exec(ring, true);
--	return r;
--}
--
- static void gfx_v13_0_ring_emit_rreg(struct amdgpu_ring *ring, uint32_t reg,
- 				     uint32_t reg_val_offs)
- {
-@@ -4894,7 +4842,7 @@ static int gfx_v13_0_eop_irq(struct amdgpu_device *adev,
- 		}
- 	}
- 
--	if (adev->enable_mes && doorbell_offset)
-+	if (doorbell_offset)
- 		amdgpu_userq_process_fence_irq(adev, doorbell_offset);
- 
- 	return 0;
-@@ -5526,7 +5474,6 @@ static const struct amdgpu_ring_funcs gfx_v13_0_ring_funcs_gfx = {
- 	.pad_ib = amdgpu_ring_generic_pad_ib,
- 	.emit_cntxcntl = gfx_v13_0_ring_emit_cntxcntl,
- 	.init_cond_exec = gfx_v13_0_ring_emit_init_cond_exec,
--	.preempt_ib = gfx_v13_0_ring_preempt_ib,
- 	.emit_wreg = gfx_v13_0_ring_emit_wreg,
- 	.emit_reg_wait = gfx_v13_0_ring_emit_reg_wait,
- 	.emit_reg_write_reg_wait = gfx_v13_0_ring_emit_reg_write_reg_wait,
-diff --git a/drivers/gpu/drm/amd/amdgpu/gmc_v10_0.c b/drivers/gpu/drm/amd/amdgpu/gmc_v10_0.c
-index 61e4b535d0a30..6e59ef24fc3ee 100644
---- a/drivers/gpu/drm/amd/amdgpu/gmc_v10_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/gmc_v10_0.c
-@@ -256,7 +256,7 @@ static void gmc_v10_0_flush_gpu_tlb(struct amdgpu_device *adev, uint32_t vmid,
- 	/* This is necessary for SRIOV as well as for GFXOFF to function
- 	 * properly under bare metal
- 	 */
--	if (adev->gfx.kiq[0].ring.sched.ready && !adev->enable_mes &&
-+	if (adev->gfx.kiq[0].ring.sched.ready &&
- 	    (amdgpu_sriov_runtime(adev) || !amdgpu_sriov_vf(adev))) {
- 		amdgpu_gmc_fw_reg_write_reg_wait(adev, req, ack, inv_req,
- 						 1 << vmid, GET_INST(GC, 0));
-diff --git a/drivers/gpu/drm/amd/amdgpu/sdma_v6_0.c b/drivers/gpu/drm/amd/amdgpu/sdma_v6_0.c
-index bfceb3b5c49f2..9fa91820b9a84 100644
---- a/drivers/gpu/drm/amd/amdgpu/sdma_v6_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/sdma_v6_0.c
-@@ -1623,7 +1623,7 @@ static int sdma_v6_0_process_fence_irq(struct amdgpu_device *adev,
- {
- 	u32 doorbell_offset = entry->src_data[0];
- 
--	if (adev->enable_mes && doorbell_offset) {
-+	if (doorbell_offset) {
- 		doorbell_offset >>= SDMA0_QUEUE0_DOORBELL_OFFSET__OFFSET__SHIFT;
- 		amdgpu_userq_process_fence_irq(adev, doorbell_offset);
- 	}
-diff --git a/drivers/gpu/drm/amd/amdgpu/sdma_v7_0.c b/drivers/gpu/drm/amd/amdgpu/sdma_v7_0.c
-index 2c61ab015982f..a820c3d8bb799 100644
---- a/drivers/gpu/drm/amd/amdgpu/sdma_v7_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/sdma_v7_0.c
-@@ -1572,7 +1572,7 @@ static int sdma_v7_0_process_fence_irq(struct amdgpu_device *adev,
- {
- 	u32 doorbell_offset = entry->src_data[0];
- 
--	if (adev->enable_mes && doorbell_offset) {
-+	if (doorbell_offset) {
- 		doorbell_offset >>= SDMA0_QUEUE0_DOORBELL_OFFSET__OFFSET__SHIFT;
- 		amdgpu_userq_process_fence_irq(adev, doorbell_offset);
- 	}
-diff --git a/drivers/gpu/drm/amd/amdgpu/sdma_v7_1.c b/drivers/gpu/drm/amd/amdgpu/sdma_v7_1.c
-index ed2928b26a0ed..471020a3c3ac0 100644
---- a/drivers/gpu/drm/amd/amdgpu/sdma_v7_1.c
-+++ b/drivers/gpu/drm/amd/amdgpu/sdma_v7_1.c
-@@ -1522,7 +1522,6 @@ static int sdma_v7_1_process_trap_irq(struct amdgpu_device *adev,
- 	DRM_DEBUG("IH: SDMA trap\n");
- 
- 	if (drm_WARN_ON_ONCE(&adev->ddev,
--			     adev->enable_mes &&
- 			     (entry->src_data[0] & AMDGPU_FENCE_MES_QUEUE_FLAG)))
- 		return 0;
- 
-diff --git a/drivers/gpu/drm/amd/amdgpu/sdma_v8_0.c b/drivers/gpu/drm/amd/amdgpu/sdma_v8_0.c
-index 2fa12c03fdd87..600d380a357cb 100644
---- a/drivers/gpu/drm/amd/amdgpu/sdma_v8_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/sdma_v8_0.c
-@@ -1585,7 +1585,7 @@ static int sdma_v8_0_process_fence_irq(struct amdgpu_device *adev,
- {
- 	u32 doorbell_offset = entry->src_data[0];
- 
--	if (adev->enable_mes && doorbell_offset) {
-+	if (doorbell_offset) {
- 		doorbell_offset >>= SDMA0_SDMA_QUEUE0_DOORBELL_OFFSET__OFFSET__SHIFT;
- 		amdgpu_userq_process_fence_irq(adev, doorbell_offset);
- 	}
--- 
-2.56.1
+Alex
 
+
+> [ ... ]
+>
+> > @@ -957,8 +960,9 @@ static int sdma_v5_0_mqd_init(struct amdgpu_device =
+*adev, void *mqd,
+> >       m->sdmax_rlcx_rb_rptr_addr_lo =3D lower_32_bits(wb_gpu_addr);
+> >       m->sdmax_rlcx_rb_rptr_addr_hi =3D upper_32_bits(wb_gpu_addr);
+> >
+> > -     m->sdmax_rlcx_ib_cntl =3D RREG32(sdma_v5_0_get_reg_offset(adev, 0=
+,
+> > -                                                     mmSDMA0_GFX_IB_CN=
+TL));
+> > +     tmp =3D REG_SET_FIELD(0, SDMA0_RLC0_IB_CNTL, IB_ENABLE, 1);
+> > +     tmp =3D REG_SET_FIELD(tmp, SDMA0_RLC0_IB_CNTL, SWITCH_INSIDE_IB, =
+1);
+> > +     m->sdmax_rlcx_ib_cntl =3D tmp;
+>
+> [Severity: Low]
+> Does this drop IB_SWAP_ENABLE on big-endian builds?  Previously
+> sdma_v5_0_mqd_init() read mmSDMA0_GFX_IB_CNTL, which
+> sdma_v5_0_gfx_resume_instance() configures with IB_SWAP_ENABLE under
+> #ifdef __BIG_ENDIAN.
+>
+> Without setting IB_SWAP_ENABLE here, indirect buffer dwords fetched for
+> SDMA v5.0 MQD queues will not be byte-swapped on big-endian kernels.
+>
+> --
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214160949.11=
+959-1-alexander.deucher@amd.com?part=3D2
