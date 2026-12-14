@@ -2,75 +2,60 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6605A606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 865C6606A31F
 	for <amd-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 08:05:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QxM8MNNk
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QuJpkRqH
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 780CA10FC19;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7C12C10FC1B;
 	Tue, 15 Dec 2026 08:05:30 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D46F710F9CC;
- Mon, 14 Dec 2026 19:35:44 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BCEFE10E830;
+ Mon, 14 Dec 2026 20:05:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797276945; x=1828812945;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=sJK7vMXP7B5+DlZ77NhPsNmSySK2O+8TZQoBUlqBWSY=;
- b=QxM8MNNkbfd5lEK47MQ3rg0/jkGC3wmIdfmMxPUKy0mycfDhx6p9/z41
- TOC7EKZ9b3tU4gGM7DAGV5RIqHZFSoxT0WNgyRfHSYqi1kxLAlaC85k1c
- BjZy/mUPZ10fF12JQig7LRkqLNW/pEZh8ZshpOYPUAR1ZErWf5kp+CBiL
- u7U86C4BkQH2MxQFLkklRRWvQKkxdaQ4zwMbmgdopqdlIpppJFbd4CaIO
- 3dF5n8gBp3guNuL3VEnSif2eLlmFNgm2Wv7PUr2KmNdaLrnweLV34bKZy
- g5VIDkxZHsnOAfSv4rx1lnC4UO5IW5aNrA9qRp5j0bkvZ0pRrFwpqqRdK A==;
-X-CSE-ConnectionGUID: m4l661+RQ/2mI6RNaV6KPA==
-X-CSE-MsgGUID: jRFsCTXAQ3iGkm/9/Kpo2Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6334344"
+ t=1797278734; x=1828814734;
+ h=from:date:to:cc:subject:in-reply-to:message-id:
+ references:mime-version;
+ bh=75sLLlsZFL3cCqqjssQgzP+uReW7NJTL3vquTNmde7A=;
+ b=QuJpkRqHn4+FM5wbB2OPa8vl8RFvC+khuTy+l1u1AiRR4StgaV+jccrp
+ aQPvJDhOBjrF5G1A64GATHHXhxcYeIWLBNOHbZNwD+fG8SB1Z8nL7UPgn
+ bBSZqOzA9s+3WlThwswjRBXv9t03qEBgC16+AUS3JC1y1c4z2lU+RKCTr
+ DJNe6UMzp8WzSSZXNKTUTU1QElQG+zKg8ZkLlvQNkYTsrU+d2813FzwaT
+ qDgj0febWZ/RJteEUlHR0DwwQINZRzj45inQ/MAFJOb+lpttTswvcvCT2
+ 7zq/BziGGqslBJdrDfvBerEqf3ZZ6ciFwSfOKoS+vfoWsBqxefn1BqY1G Q==;
+X-CSE-ConnectionGUID: xULQkg62QmiR3Y46mlMXGg==
+X-CSE-MsgGUID: qv7EHbzyS9We4KZqchxlEw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6237883"
 X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
-   d="scan'208";a="6334344"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
- by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 14 Dec 2026 11:35:44 -0800
-X-CSE-ConnectionGUID: GZ9Ot6oyQxCTUiTfhJtyPA==
-X-CSE-MsgGUID: FZlO/pEeRv2GhXuU/OKWtg==
+   d="scan'208";a="6237883"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+ by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 14 Dec 2026 12:05:33 -0800
+X-CSE-ConnectionGUID: tc6nCGokR/OkaNHekdpO5w==
+X-CSE-MsgGUID: B2TvC3TiS8uip8gRXg/Ntw==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; d="scan'208";a="16663193"
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; d="scan'208";a="16675426"
 Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost)
  ([10.245.245.177])
  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 14 Dec 2026 11:35:37 -0800
+ 14 Dec 2026 12:05:29 -0800
 From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-To: linux-pci@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>,
- Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>,
- Rob Herring <robh@kernel.org>,
- =?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kw@linux.com>,
- Alex Deucher <alexander.deucher@amd.com>,
- =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
- Jani Nikula <jani.nikula@linux.intel.com>,
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>,
- Tvrtko Ursulin <tursulin@ursulin.net>,
- Matthew Brost <matthew.brost@intel.com>,
- =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
- =?UTF-8?q?Micha=C5=82=20Winiarski?= <michal.winiarski@intel.com>,
- =?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
- intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- Anthony Pighin <anthony.pighin@nokia.com>, linux-kernel@vger.kernel.org
-Cc: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Subject: [PATCH v3 10/16] resource: Rename next_resource() and
- for_each_resource()
-Date: Mon, 14 Dec 2026 21:32:53 +0200
-Message-ID: <20261214193310.1954-11-ilpo.jarvinen@linux.intel.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261214193310.1954-1-ilpo.jarvinen@linux.intel.com>
+Date: Mon, 14 Dec 2026 22:05:26 +0200 (EET)
+To: sashiko-reviews@lists.linux.dev
+cc: linux-pci@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ amd-gfx@lists.freedesktop.org, intel-gfx@lists.freedesktop.org, 
+ intel-xe@lists.freedesktop.org
+Subject: Re: [PATCH v3 15/16] PCI: Keep the range of fixed resources when
+ releasing them
+In-Reply-To: <sashiko-outbox-269389@kernel.org>
+Message-ID: <a7aa9c61-e81c-6a9b-5966-2993d29e752b@linux.intel.com>
 References: <20261214193310.1954-1-ilpo.jarvinen@linux.intel.com>
+ <20261214193310.1954-16-ilpo.jarvinen@linux.intel.com>
+ <sashiko-outbox-269389@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/mixed; boundary="8323328-665571494-1797278726=:44090"
 X-Mailman-Approved-At: Tue, 15 Dec 2026 08:05:18 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -82,110 +67,111 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-10.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The names of next_resource() and for_each_resource() do not tell that
-they traverse the resource tree. for_each_resource() is also already
-used by drbd for its own resources, which prevents making the macro
-available outside of resource.c under that name.
+  This message is in MIME format.  The first part should be readable text,
+  while the remaining parts are likely unreadable without MIME-aware tools.
 
-Rename next_resource() to resource_tree_next() and for_each_resource()
-to resource_tree_for_each().
+--8323328-665571494-1797278726=:44090
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: QUOTED-PRINTABLE
 
-No functional changes.
+On Mon, 14 Dec 2026, sashiko-bot@kernel.org wrote:
 
-Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
----
- kernel/resource.c | 20 ++++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] PCI: released fixed BARs omit IORESOURCE_UNSET, bypassing
+>   mapping guards
+> - [Low] PCI: preserved start on fixed BAR release can wrap in
+>   pci_resize_resource()
+> --
+>=20
+> commit 45b5b55b9ed7f1aaa22e4f07420455740a24b3c0
+> Author: Ilpo J=C3=A4rvinen <ilpo.jarvinen@linux.intel.com>
+>=20
+> PCI: Keep the range of fixed resources when releasing them
+>=20
+> This commit changes pci_resource_post_release() to return early for
+> IORESOURCE_PCI_FIXED resources, preserving their start/end range and
+> flags instead of zeroing the range and setting IORESOURCE_UNSET.
+>=20
+> > diff --git a/drivers/pci/setup-res.c b/drivers/pci/setup-res.c
+> > index 17b0ecf44826f..effddf7ca252b 100644
+> > --- a/drivers/pci/setup-res.c
+> > +++ b/drivers/pci/setup-res.c
+> > @@ -492,6 +492,10 @@ static void pci_resource_post_release(struct pci_d=
+ev *dev, int resno)
+> > =20
+> >  =09pci_info(dev, "%s %pR: released\n", res_name, res);
+> > =20
+> > +=09/* Keep the range so that the fixed resource can be claimed again *=
+/
+> > +=09if (res->flags & IORESOURCE_PCI_FIXED)
+> > +=09=09return;
+> > +
+> >  =09res->end =3D resource_size(res) - 1;
+> >  =09res->start =3D 0;
+> >  =09res->flags |=3D IORESOURCE_UNSET;
+>=20
+> [Severity: Medium]
+> Can omitting IORESOURCE_UNSET and keeping res->start non-zero here let
+> callers map a detached fixed resource?
 
-diff --git a/kernel/resource.c b/kernel/resource.c
-index ddd89a9f5850..52a6bb1a6e73 100644
---- a/kernel/resource.c
-+++ b/kernel/resource.c
-@@ -66,8 +66,8 @@ static DEFINE_RWLOCK(resource_lock);
-  * traversal.  If @p is a descendant of @subtree_root, only traverse
-  * the subtree under @subtree_root.
-  */
--static struct resource *next_resource(struct resource *p, bool skip_children,
--				      struct resource *subtree_root)
-+static struct resource *resource_tree_next(struct resource *p, bool skip_children,
-+					   struct resource *subtree_root)
- {
- 	if (!skip_children && p->child)
- 		return p->child;
-@@ -86,9 +86,9 @@ static struct resource *next_resource(struct resource *p, bool skip_children,
-  * NOTE: '__p' is introduced to avoid shadowing '_p' outside of loop.
-  * And it is referenced to avoid unused variable warning.
-  */
--#define for_each_resource(_root, _p, _skip_children) \
-+#define resource_tree_for_each(_root, _p, _skip_children)			\
- 	for (typeof(_root) __root = (_root), __p = _p = __root->child;	\
--	     __p && _p; _p = next_resource(_p, _skip_children, __root))
-+	     __p && _p; _p = resource_tree_next(_p, _skip_children, __root))
- 
- #ifdef CONFIG_PROC_FS
- 
-@@ -102,7 +102,7 @@ static void *r_start(struct seq_file *m, loff_t *pos)
- 	loff_t l = *pos;
- 
- 	read_lock(&resource_lock);
--	for_each_resource(root, p, false) {
-+	resource_tree_for_each(root, p, false) {
- 		if (l-- == 0)
- 			break;
- 	}
-@@ -116,7 +116,7 @@ static void *r_next(struct seq_file *m, void *v, loff_t *pos)
- 
- 	(*pos)++;
- 
--	return (void *)next_resource(p, false, NULL);
-+	return (void *)resource_tree_next(p, false, NULL);
- }
- 
- static void r_stop(struct seq_file *m, void *v)
-@@ -388,7 +388,7 @@ static int find_next_res(struct resource *parent, resource_size_t start,
- 
- 	read_lock(&resource_lock);
- 
--	for_each_resource(parent, p, skip_children) {
-+	resource_tree_for_each(parent, p, skip_children) {
- 		/* If we passed the resource we are looking for, stop */
- 		if (p->start > end) {
- 			p = NULL;
-@@ -654,7 +654,7 @@ static int __region_intersects(struct resource *parent, resource_size_t start,
- 		 * |-- "System RAM" --||-- "CXL Window 0a" --|
- 		 */
- 		covered = false;
--		for_each_resource(p, dp, false) {
-+		resource_tree_for_each(p, dp, false) {
- 			if (!resource_overlaps(dp, &res))
- 				continue;
- 			if (is_type_match(dp, flags, desc)) {
-@@ -1870,7 +1870,7 @@ int iomem_map_sanity_check(resource_size_t addr, unsigned long size)
- 	int err = 0;
- 
- 	read_lock(&resource_lock);
--	for_each_resource(&iomem_resource, p, false) {
-+	resource_tree_for_each(&iomem_resource, p, false) {
- 		/*
- 		 * We can probably skip the resources without
- 		 * IORESOURCE_IO attribute?
-@@ -1919,7 +1919,7 @@ bool resource_is_exclusive(struct resource *root, u64 addr, resource_size_t size
- 	struct resource *p;
- 
- 	read_lock(&resource_lock);
--	for_each_resource(root, p, skip_children) {
-+	resource_tree_for_each(root, p, skip_children) {
- 		if (p->start >= addr + size)
- 			break;
- 		if (p->end < addr) {
--- 
-2.47.3
+This is plain wrong.
 
+UNSET would invalidate res->start (make it a pseudo address), and nothing=
+=20
+would clear that flag either (which would make sashiko complain about that=
+=20
+problem).
+
+> __pci_do_resource_release_and_resize() releases sibling fixed BARs or ROM=
+s
+> sharing the bridge window with a resized BAR.
+
+This is not a realistic case.
+
+> When reclaiming a fixed
+> resource fails in pdev_assign_fixed_resources(), pci_resize_resource()
+> still returns 0 with res->parent left NULL.
+>=20
+> Mapping helpers such as __pci_ioremap_resource() and pci_iomap_range()
+> check IORESOURCE_UNSET or !start instead of res->parent, so callers can
+> map a physical range that now belongs to another BAR or device.  For a
+> detached fixed ROM, pci_map_rom() similarly maps the unclaimed range.
+
+It must be pre-existing problem, PCI_FIXED resources never should have=20
+UNSET but in practice this is just among bogus corner cases sashiko comes=
+=20
+up.
+
+> [Severity: Low]
+> Does preserving a non-zero res->start break pci_resize_resource() when th=
+e
+> target BAR itself has IORESOURCE_PCI_FIXED set?
+
+Yeah, right. ...I actually knew it's gonna suggest this one. :-D
+
+> Neither pci_resize_resource() nor __pci_do_resource_release_and_resize()
+> rejects a fixed BAR.  After releasing resno, pci_resize_resource_set_size=
+()
+> calls resource_set_size(res, res_size), which computes res->start +
+> res_size - 1 assuming res->start was zeroed.
+>=20
+> With res->start kept non-zero, this mutates the fixed BAR's end address a=
+nd
+> can wrap resource_size_t so res->end < res->start, leaving a detached,
+> corrupted resource after pci_resize_resource() returns 0.  Should
+> pci_resize_resource() reject IORESOURCE_PCI_FIXED resources up front?
+>=20
+>=20
+
+--=20
+ i.
+
+--8323328-665571494-1797278726=:44090--
