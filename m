@@ -2,45 +2,126 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CB1B606A31D
-	for <amd-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 13:58:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99787606A327
+	for <amd-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 14:00:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZJE+I5IM
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=BtgqhW3B
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DEA7C10E69A;
-	Mon, 14 Dec 2026 13:58:11 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 20F4210E69A
- for <amd-gfx@lists.freedesktop.org>; Mon, 14 Dec 2026 13:58:06 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 4CFF961133;
- Mon, 14 Dec 2026 13:58:05 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E06A31F00936;
- Mon, 14 Dec 2026 13:58:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797256685;
- bh=sEEPKF/0MEZUDGrpv0/h8iq3gCn3jpbqHv/LYBL+on4=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=ZJE+I5IMrmrLzmzD6vO31xuqHWOStddIJur1JF1CK29YxfVtF1X3FrHr+TgEnc02n
- wlBEHNMFTqSCC3br9vHdFqEFn9Scis8Grd5VB5grqW5KF+SeXY6FaWyBUG+z2WLn0t
- kb6N4bOjeYk4kL/KuiTvwVEc9/2eoRopVr61WUGPZURQCMgAyLEX3p7f5bKwbrq3LR
- NoFyZsgFes5gyeCVI9vZcNfEj+RQdOOdWqus/LEJ+rdKLQjt8H08UkCuNt3qLkcyBQ
- 2DVVW7LBjnuTghNjty5V5rWzUxHTcp/E/Yxdb8kckmqEX7lKkoJaMYltAZn1T/Euf7
- BX25/b6kFqM5Q==
-Message-ID: <sashiko-outbox-268656@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3] drm/amdgpu: force complete HW fences only after the
- engines are stopped
-To: "Dusica Milinkovic" <Dusica.Milinkovic@amd.com>
-Cc: amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261214133415.34718-1-Dusica.Milinkovic@amd.com>
-References: <20261211141241.23975-1-Dusica.Milinkovic@amd.com>
- <20261214133415.34718-1-Dusica.Milinkovic@amd.com>
-Content-Type: text/plain; charset=utf-8
+	by gabe.freedesktop.org (Postfix) with ESMTP id 13C9E10EBBA;
+	Mon, 14 Dec 2026 14:00:06 +0000 (UTC)
+Received: from BL2PR02CU003.outbound.protection.outlook.com
+ (mail-eastusazon11011044.outbound.protection.outlook.com [52.101.52.44])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B9BC110EBBA
+ for <amd-gfx@lists.freedesktop.org>; Mon, 14 Dec 2026 13:59:59 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=WhlwY/5YDjQOaww24EiS/gFhzKXqkJF95Ahx6/xaD87hD7ir8taFGQcICcIKW2DyRvJ5HOk7MGQ2KrkATeQhbNAxx4v7sP75vboA8Z/vKWdBl1HeOPtFTp7b+eXMc6FLWs/Nk4QWy3NIbgKlMmNpEiVejOXLlAVSj1TohPkMgVnPweKNfqOKXdDDLvYOHuby0zWhaFE66LCVNlFBKyQVi57dHMULOTN0TpC4dqo7d9e1JKlB4qmosKp1wj4HvvMbLw7MXO752/MFmjpUCYuld97mOx4sSjPzGRvTv5ALwSZnJBLr6nSbssQhpgIGa3+YJBBISwAkqJuZZTWtw71iQA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=BIaTEg11cDp9QL5MlmG1cre2mU7YFMwWvthZriMt27M=;
+ b=GhNCxufHmCfoteemkcd95jnEX212Nvxp2bVYVjZwzAZA362ij2nNwqqw3yK7rPsWRjf6yZBT+ERg7w4u+VvX62Nd1wUOaat1vHB/jg7tkkdZFR7YL/vcd/xet/LNFtbiqJzIHOzG0COKTsbChkOQZkEq/gNHR5tJMfPutEoBh1rWrkY6eGENx7RhwVsSDHBo7ytTihI4wi6q2f++JtzhrSCT9DaZl0yBn1nNLN09LupajjYe1392A8DqaWrpxoDmrCG7h/cb0vIQXz9WheQZ2Z4q8USXq+H4RPJItyxgodIw3ZdFxSPiytp9dXwUNtcOBYJpWqdXRWZvIDfjhQrwzA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=BIaTEg11cDp9QL5MlmG1cre2mU7YFMwWvthZriMt27M=;
+ b=BtgqhW3BFc+2DP4kehYVMGqvJdCW49iWIGjUT8eIRCUf0af9qpIQMLZbO/pYrrTA21wtEr31IfK/P67S/chMWCMv3rLsGCQyM4yDaO26k1/Is7PTPPThh7DBLRrs4ScKCEdIxgStuD9p9eS6B2dYFn1L60GdIybDcZiLl68Hzao=
+Received: from DS0PR12MB6534.namprd12.prod.outlook.com (2603:10b6:8:c1::19) by
+ DM4PR12MB6109.namprd12.prod.outlook.com (2603:10b6:8:ae::11) with
+ Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.9; Mon, 14 Dec 2026 13:59:52 +0000
+Received: from DS0PR12MB6534.namprd12.prod.outlook.com
+ ([fe80::b2e1:64e5:3b9e:738a]) by DS0PR12MB6534.namprd12.prod.outlook.com
+ ([fe80::b2e1:64e5:3b9e:738a%4]) with mapi id 15.21.0688.011; Mon, 14 Dec 2026
+ 13:59:52 +0000
+From: "Wheeler, Daniel" <Daniel.Wheeler@amd.com>
+To: "LIPSKI, IVAN" <IVAN.LIPSKI@amd.com>, "amd-gfx@lists.freedesktop.org"
+ <amd-gfx@lists.freedesktop.org>
+CC: "Wentland, Harry" <Harry.Wentland@amd.com>, "Li, Sun peng (Leo)"
+ <Sunpeng.Li@amd.com>, "Pillai, Aurabindo" <Aurabindo.Pillai@amd.com>, "Li,
+ Roman" <Roman.Li@amd.com>, "Lin, Wayne" <Wayne.Lin@amd.com>, "Chung,
+ ChiaHsuan (Tom)" <ChiaHsuan.Chung@amd.com>, "Zuo, Jerry" <Jerry.Zuo@amd.com>, 
+ "Wu, Ray" <Ray.Wu@amd.com>, "LIPSKI, IVAN" <IVAN.LIPSKI@amd.com>, "Hung,
+ Alex" <Alex.Hung@amd.com>, "Lin, Ping Lei" <PingLei.Lin@amd.com>, "Chen,
+ Chen-Yu" <Chen-Yu.Chen@amd.com>
+Subject: RE: [PATCH 00/52] DC Patches December 7, 2026
+Thread-Topic: [PATCH 00/52] DC Patches December 7, 2026
+Thread-Index: AQHdiBCbRr+oBiWDXE+Sc0MbqrD9x7dclgIQ
+Date: Mon, 14 Dec 2026 13:59:52 +0000
+Message-ID: <DS0PR12MB6534C8CFDAF4E7183F827AEF9C502@DS0PR12MB6534.namprd12.prod.outlook.com>
+References: <20261209190716.1867917-1-ivan.lipski@amd.com>
+In-Reply-To: <20261209190716.1867917-1-ivan.lipski@amd.com>
+Accept-Language: en-CA, en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+msip_labels: MSIP_Label_2d0b1989-8fc8-4a69-bcac-d46889461ba5_Enabled=True;
+ MSIP_Label_2d0b1989-8fc8-4a69-bcac-d46889461ba5_SiteId=3dd8961f-e488-4e60-8e11-a82d994e183d;
+ MSIP_Label_2d0b1989-8fc8-4a69-bcac-d46889461ba5_SetDate=2026-12-14T13:59:16.0000000Z;
+ MSIP_Label_2d0b1989-8fc8-4a69-bcac-d46889461ba5_Name=AMD Public
+ v26; MSIP_Label_2d0b1989-8fc8-4a69-bcac-d46889461ba5_ContentBits=3;
+ MSIP_Label_2d0b1989-8fc8-4a69-bcac-d46889461ba5_Method=Privileged
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: DS0PR12MB6534:EE_|DM4PR12MB6109:EE_
+x-ms-office365-filtering-correlation-id: 2e78c499-6644-440e-1857-08df59ea86aa
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;
+ ARA:13230040|366016|23010399003|1800799024|376014|18002099003|22082099003|38070700021|10067099003|261022113327099003|261022075727099003|261021135927099003|261021121427099003|261021123027099003|261022105027099003|261026121527099003|261028144727099003|261102123227099003|261026140227099003|261009223027099003|6133799003|56012099006|11063799006|3023799007;
+x-microsoft-antispam-message-info: fFy+Ejvp4SxxQ1tQL4qHtmS8s5Jzm8DwlrnLqD5VBp2MX7VGyCszU5Pea6R5VS0Q1gR/eXaWaLyWLWWreiTHrtxDBm8whOiYpaqKsizrX+npssOjY+gR2MYpfcyg1TBlDfqaDzncL08MGKBs16Aql2mc4+oGslOe0W+rli7RcM688v2PZ+uwBr07NrA/G5tPY3pBzyEosQ7nCSYplBr6Qibeq+9MP1oZT9yjW6v7pHQSyu8CsifKJWpP7smKhFmPQ2e8Ix7xy1Ws4UzWLirkiHTC9diKtFx64RSxewxvldm//CXWQXDldSz/6ZAzy7OcAVH4SmS+KAz7HJ2uP1lvtA0R7Kg7tkCU0xs+5KTKvH5ppnhBbLht6dWZ/mrOIvGRppo4PSdLsnxxsTx8ZoEcr/X2n6cjh4ZAiXp7WVuDxDg10/dx+O/9pK9oMtIiKAiA5gHrSZMmUyhByM18E8KGJWumXRfxYZ3BYmiB/nMkeIz+QAeng/5U4zvhRpsoHbIuLPUAvJwY1qvi8Jwdhka/UvjLQRQlfjvoVDJh/JzDSM4xlhqGNHcHo7jAesV8iXca2lEpE/v7ylwbyxhfBtNej8K8McUCiM9dBHdFUD9WMl1Q1kTbJysOPyGZUWRfuN+FftssPqd+cZVGtmVPDcP8ju0Fr7/lRsm49vTaHy1HQsIPguNvhOTWu7UjpJm9RlgX5g0GBAWx0keK+DGbmyCL0w==
+x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:DS0PR12MB6534.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(18002099003)(22082099003)(38070700021)(10067099003)(261022113327099003)(261022075727099003)(261021135927099003)(261021121427099003)(261021123027099003)(261022105027099003)(261026121527099003)(261028144727099003)(261102123227099003)(261026140227099003)(261009223027099003)(6133799003)(56012099006)(11063799006)(3023799007);
+ DIR:OUT; SFP:1101; 
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?iso-8859-1?Q?PJa+u/Rdc4P+vWTq2oloZJIWledLHjRHnEBjSPTfT6Cn/5iz9rJuhvKNNy?=
+ =?iso-8859-1?Q?Aw9gkLloAeQb0wtOHQmvshLT2vMJJQPGMiZK1ou77Xhota/dIZM6VWSQLs?=
+ =?iso-8859-1?Q?ba6vDoiSXLzZCHOZ5zFn9EbiLP0/7UQDbGKod5tZ1zdN5BoDc+7o5t9fQi?=
+ =?iso-8859-1?Q?0iNCANtBsYcPFoNOKhNnFehyKEw2FlETYb9t9wqZdQxV6WzcFDoczukJdP?=
+ =?iso-8859-1?Q?vmXZrXzyfwQR1WED5NiaxI6UDBJcAigWa6b9p+42Q5qmvL8YguOmpnQXRq?=
+ =?iso-8859-1?Q?t998Rtvu4t1ZuevFQsJnLPbVw3+5vO09w3N+rGscqE+CD6rpL5qCUQymH7?=
+ =?iso-8859-1?Q?EfD2Wo0pO25+j4ptuRWz0ljc5AvB2AAOX6qapB580ITO9DfzuFbXh8BqH0?=
+ =?iso-8859-1?Q?/Pz7bcBHkrYVj6Xy+Wc9v3xVRuoSBFPGpqk72x8KUzaZJ3NHDFiV6e9WMm?=
+ =?iso-8859-1?Q?sEcrtDB0vaMGiTsjpE/Q2WjCRh7VVVUTX+vT+rIR4he7vpvscjIhxcTIFc?=
+ =?iso-8859-1?Q?GKcGYXjO3Y9mHCwLsI+p839kkDY8aO0nzxr4LaC+v3u6qKLILxlcHq4UBY?=
+ =?iso-8859-1?Q?FbA/TGDdGhVoWiaCEY+2NIbTtDYjAeFX8o/8KBkPv9SwGXCLZl2/E/1CT4?=
+ =?iso-8859-1?Q?IdK85Y5zCY9Kk0QZSy9+46w49vULIYl882P5h812f0/PtdEGvDVgoQZlBa?=
+ =?iso-8859-1?Q?LW/YzX7FPc5eIHqiMvZApmwcxGGnH4c3H6X1OZHBjrJK3CFSf0EEPIptnz?=
+ =?iso-8859-1?Q?VESHO7gUW9IwTLL3daE4nsC79Viwv7pW85mlCY9mFItZw7kwSmtDu2GRXT?=
+ =?iso-8859-1?Q?GKBPbLDlVQgotM+hOENEeSGVW3dmZEWa7hOPbHipeAwwWxbn2ETJkqcSQ+?=
+ =?iso-8859-1?Q?jzjBFNzM4ixzbuyeMSpJwAJr5o83qByRkgAARrEj7Pg2IClaVCC3wczJEC?=
+ =?iso-8859-1?Q?UapVu2McUphPk4u4zDYaA9OfffpIt6+ekRCAx5MSksFOsE4xIA5cfPR+Hl?=
+ =?iso-8859-1?Q?3V1/tVr/mz9ybVMmexStB/NPPkz8jM295wIPqVsOZJ8mZLr2MxwuwpVoOX?=
+ =?iso-8859-1?Q?4d2YNODjPa2Nxw0/9VfxpdEq9vP5n6vEftCP8SNhi8xrnelVgI8pG5AvVL?=
+ =?iso-8859-1?Q?J+vCw8DK3iPUgCsBn87n4oE2IGfjC2EQKyYKTo/TSsHbaoj2Ymvgm/JfbN?=
+ =?iso-8859-1?Q?f4ks7E0wliUWY0+l+OKM8vD7IlvMOn4ujXO/4gaNVgqUILouQ0MJ/lsAF5?=
+ =?iso-8859-1?Q?Tdcsd7ghZ4SMfmLFzGOiFp4Po13ZYV/l0PR454Wt/lSirU3gtf9UvUong3?=
+ =?iso-8859-1?Q?+X3kwb/weI9CrBbFUBI83A5HelCXpq/KKhNljepwpuKr3eDq/3y0+CBk1c?=
+ =?iso-8859-1?Q?z6a4CK0V1n9ldf7SecZWQR7jVZrBYsxkMm1dC3OtETwYouzLaZ41u3N3Dr?=
+ =?iso-8859-1?Q?1YWqti4qZwwzEK6gZvp/Ggt1rTYI3qOdgW6bUlwrVAZ9hhHVvtfvuL4V1T?=
+ =?iso-8859-1?Q?SZz4PuDG7O8fZ+t0iS3Z/UvKyam3THzlTJrJKEkz0EalC8vb6kUZOp7FKl?=
+ =?iso-8859-1?Q?fSJwUUgAgIVdQnlV318sNlpwPZd1RzxcozSbRRndrfDFjf6qw0Gn4ctbp4?=
+ =?iso-8859-1?Q?q4rnz7BzvB8W2sBGOn6fDLNxE7djm7pRKyt9dDHeMeRXkJWZfBu08uF+kk?=
+ =?iso-8859-1?Q?CZRmtXrJv4kOYEHy+itV4GTz5CQCKIHa0MsbWmTxMGUXCbxCkzQIoJFIiW?=
+ =?iso-8859-1?Q?eBfjCEGxv+BPqUCDe66GsXbjNB9ArHtYPTlZMHYOuoIHlw?=
+Content-Type: text/plain; charset="iso-8859-1"
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 13:58:04 +0000
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: DS0PR12MB6534.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2e78c499-6644-440e-1857-08df59ea86aa
+X-MS-Exchange-CrossTenant-originalarrivaltime: 14 Dec 2026 13:59:52.6020 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: STS4l00kHEpVSAqV0o3Y2R0XMgfZS7MXjpo8gxPmN0FgzaP55qF2zTjcufgoSuc7RAYwMbKMyNTwmvLMki185A==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR12MB6109
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,289 +131,314 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [High] drm/amdgpu: armed UVD fallback_timer reads unposted or zeroed
-  VRAM during reset
-- [High] drm/amdgpu: deadlock between amdgpu_dpm_compute_clocks() and
-  reset IP suspend
-- [Medium] drm/amdgpu: amdgpu_uvd_resume() overwrites timed-out UVD
-  fence error to -ECANCELED
-- [Medium] drm/amdgpu: amdgpu_uvd_resume() skips UVD fence completion
-  when saved_bo is set
-- [Medium] drm/amdgpu: reset failure fallback touches unposted UVD VRAM
-  fence
-- [Medium] drm/amdgpu: failed ip_suspend skips amdgpu_uvd_resume() and
-  orphans UVD fences
+Public
+
+Hi all,
+
+This week this patchset was tested on 4 systems, two dGPU and two APU based=
+, and tested across multiple display and connection types.
+
+APU
+        * Single Display eDP -> 1080p 60hz, 1920x1200 165hz, 3840x2400 60hz
+        * Single Display DP (SST DSC) -> 4k144hz, 4k240hz
+        * Multi display -> eDP + DP/HDMI/USB-C -> 1080p 60hz eDP + 4k 144hz=
+, 4k 240hz (Includes USB-C to DP/HDMI adapters)
+        * Thunderbolt -> LG Ultrafine 5k
+        * MST DSC -> Cable Matters 101075 (DP to 3x DP) with 3x 4k60hz disp=
+lays, HP Hook G2 with 2x 4k60hz displays
+        * USB 4 -> HP Hook G4, Lenovo Thunderbolt Dock, both with 2x 4k60hz=
+ DP and 1x 4k60hz HDMI displays
+        * SST PCON -> Club3D CAC-1085 + 1x 4k 144hz, FRL3, at a max resolut=
+ion supported by the dongle of 4k 120hz YUV420 12bpc.
+        * MST PCON -> 1x 4k 144hz, FRL3, at a max resolution supported by t=
+he adapter of 4k 120hz RGB 8bpc.
+
+DGPU
+        * Single Display DP (SST DSC) -> 4k144hz, 4k240hz
+        * Multiple Display DP -> 4k240hz + 4k144hz
+        * MST (Startech MST14DP123DP [DP to 3x DP] and 2x 4k 60hz displays)
+        * MST DSC (with Cable Matters 101075 [DP to 3x DP] with 3x 4k60hz d=
+isplays)
+
+The testing is a mix of automated and manual tests. Manual testing includes=
+ (but is not limited to)
+        * Changing display configurations and settings
+        * Video/Audio playback
+        * Benchmark testing
+        * Suspend/Resume testing
+        * Feature testing (Freesync, HDCP, etc.)
+
+Automated testing includes (but is not limited to)
+        * Script testing (scripts to automate some of the manual checks)
+        * IGT testing
+
+The testing is mainly tested on the following displays, but occasionally th=
+ere are tests with other displays
+        * Samsung G8 Neo 4k240hz
+        * Samsung QN55QN95B 4k 120hz
+        * Acer XV322QKKV 4k144hz
+        * HP U27 4k Wireless 4k60hz
+        * LG 27UD58B 4k60hz
+        * LG 32UN650WA 4k60hz
+        * LG Ultrafine 5k 5k60hz
+        * AU Optronics B140HAN01.1 1080p 60hz eDP
+        * AU Optronics B160UAN01.J 1920x1200 165hz eDP
+        * Samsung ATNA60YV02-0 3840x2400 60Hz OLED eDP
+
+
+The patchset consists of the amd-staging-drm-next branch (Head commit -> bc=
+6130f7111a0eab9beed6d841bda139d66d6a21 -> drm/amd/display: guard NULL secon=
+dary pipe in dcn_validate_bandwidth()) with new patches added on top of it.
+
+Tested on Ubuntu 26.04, on Gnome Wayland.
+
+Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
+
+Thank you,
+
+Dan Wheeler
+Sr. Technologist | AMD
+SW Display
+---------------------------------------------------------------------------=
+---------------------------------------
+1 Commerce Valley Dr E, Thornhill, ON L3T 7X6
+amd.com
+
+
+-----Original Message-----
+From: ivan.lipski@amd.com <ivan.lipski@amd.com>
+Sent: Wednesday, December 9, 2026 2:04 PM
+To: amd-gfx@lists.freedesktop.org
+Cc: Wentland, Harry <Harry.Wentland@amd.com>; Li, Sun peng (Leo) <Sunpeng.L=
+i@amd.com>; Pillai, Aurabindo <Aurabindo.Pillai@amd.com>; Li, Roman <Roman.=
+Li@amd.com>; Lin, Wayne <Wayne.Lin@amd.com>; Chung, ChiaHsuan (Tom) <ChiaHs=
+uan.Chung@amd.com>; Zuo, Jerry <Jerry.Zuo@amd.com>; Wheeler, Daniel <Daniel=
+.Wheeler@amd.com>; Wu, Ray <Ray.Wu@amd.com>; LIPSKI, IVAN <IVAN.LIPSKI@amd.=
+com>; Hung, Alex <Alex.Hung@amd.com>; Lin, Ping Lei <PingLei.Lin@amd.com>; =
+Chen, Chen-Yu <Chen-Yu.Chen@amd.com>
+Subject: [PATCH 00/52] DC Patches December 7, 2026
+
+From: Ivan Lipski <ivan.lipski@amd.com>
+
+This DC patchset brings improvements in multiple areas. In summary, we high=
+light:
+
+- DCN6: Add Alternate + DRR p-state strategies and force disable DPP
+  cursor on plane reset
+- DC2: Program ODM 4:1 and ODM 2:1 with MPO
+- Harden debugfs: validate link rate set index in edp_ilr_write, use
+  scnprintf() in dcc_en_bits_read(), test bounds before dereferencing
+  in the parser, terminate the write buffer, bound the DMCUB
+  tracebuffer by its window and use simple_read_from_buffer() in read
+  handlers
+- Fix trigger_hpd_mst_set() to skip writeback connectors and end the
+  connector list iteration; skip writeback connectors in
+  update_phy_id_mapping()
+- Fix MST DSC: count free time slots like DRM in increase_dsc_bpp(),
+  test DSC fair share on 128b/132b links, offset fairness vars by
+  link, compute FRL MST DSC bandwidth in 64 bits, give unallocated
+  payloads no old time slots and report failed DSC enable DPCD writes
+- Apple XDR display fix
+- Skip the EDID test response when no EDID was read
+- Clamp brightness to max in convert_brightness_to_user()
+- Probes: support windowed average bandwidth probes, disallow P-state
+  during measurement and require a stream scope for one-shot probes
+- Replace DISABLE_AUDIO_STREAM with AUDIO_AZ_DISABLE and remove the
+  PREPARE_BANDWIDTH block sequence opcode
+- Correct pg_status check
+- Do not read unused HPO stream encoders in hw state log
+- Add is_odm_enabled callback to skip init_odm on active ODM pipes
+- Pause memory latency counters in cstate
+- Block CAB notifications per ASIC
+- Fix arithmetic and range checks: keep freesync vtotal difference
+  signed, take bandwidth as u32 in kbps_to_peak_pbn, divide by the
+  full divisor in add_fs_modes, bound the clock before HDMI colour
+  depth search, clamp out-of-order timings, compute centring offset
+  signed, keep HDMI VRR max refresh within u16, compute refresh rate,
+  plane scale and max refresh (uHz) in 64 bits and saturate the fixed
+  refresh rate to u32
+- Reject 10-bit and out-of-range i2c addresses
+- Add KUnit tests for the connector range checks
+- Update cable ID precedence to match spec
+- Make the Adaptive-Sync SDP line ASIC specific
+- Add set_low_power_state for DCN315 clk_mgr
+- Promote DMUB firmware to 0.1.88.0
+
+Cc: Dan Wheeler <daniel.wheeler@amd.com>
+
+Alvin Lee (1):
+  drm/amd/display: Add Alternate + DRR p-state strategies for DCN6
+
+Ashwin Santhosh (1):
+  drm/amd/display: Make the Adaptive-Sync SDP line ASIC specific
+
+Charlene Liu (1):
+  drm/amd/display: Correct pg_status check
+
+ChunTao (Chun-Tao) Tso (1):
+  drm/amd/display: Set Replay frame skip enable DPCD per support
+
+Deshui Guo (1):
+  drm/amd/display: Add set_low_power_state for DCN315 clk_mgr
+
+Dillon Varone (1):
+  drm/amd/display: Block CAB notifications per ASIC
+
+Eric Bernstein (1):
+  drm/amd/display: Do not read unused HPO stream encoders in hw state
+    log
+
+Fangzhi Zuo (2):
+  drm/amd/display: Manage Apple secondary DP links
+  drm/amd/display: Disable FEC for 6K tiled displays
+
+Ivan Lipski (1):
+  drm/amd/display: Force disable DCN6 DPP cursor on plane reset
+
+Michael Strauss (1):
+  drm/amd/display: Update cable ID precedence to match spec
+
+Rafal Ostrowski (2):
+  drm/amd/display: Replace DISABLE_AUDIO_STREAM with AUDIO_AZ_DISABLE
+  drm/amd/display: Remove PREPARE_BANDWIDTH block sequence opcode
+
+Taimur Hassan (2):
+  drm/amd/display: [FW Promotion] Release 0.1.88.0
+  drm/amd/display: Promote DC to 3.2.411
+
+Tom Chung (30):
+  drm/amd/display: Validate link rate set index in edp_ilr_write
+  drm/amd/display: Use scnprintf() in dcc_en_bits_read()
+  drm/amd/display: skip writeback connectors in trigger_hpd_mst_set()
+  drm/amd/display: Test the bound before dereferencing in debugfs parser
+  drm/amd/display: Terminate the debugfs write buffer
+  drm/amd/display: End the connector list iteration in
+    trigger_hpd_mst_set()
+  drm/amd/display: Count free MST time slots like DRM in
+    increase_dsc_bpp()
+  drm/amd/display: Test DSC fair share on 128b/132b MST links
+  drm/amd/display: Offset the DSC fairness vars by link in the MST loops
+  drm/amd/display: Bound the DMCUB tracebuffer debugfs by its window
+  drm/amd/display: Compute FRL MST DSC bandwidth in 64 bits
+  drm/amd/display: Give an unallocated MST payload no old time slots
+  drm/amd/display: Do not report a failed DSC enable DPCD write as
+    success
+  drm/amd/display: Skip the EDID test response when no EDID was read
+  drm/amd/display: Skip writeback connectors in update_phy_id_mapping()
+  drm/amd/display: Clamp brightness to max in
+    convert_brightness_to_user()
+  drm/amd/display: Keep the freesync mode vtotal difference signed
+  drm/amd/display: Take the bandwidth as u32 in kbps_to_peak_pbn
+  drm/amd/display: Divide by the full divisor in add_fs_modes
+  drm/amd/display: Bound the clock before the HDMI colour depth search
+  drm/amd/display: Clamp out-of-order timings when filling the stream
+  drm/amd/display: Compute the centring offset in signed arithmetic
+  drm/amd/display: Keep the HDMI VRR max refresh within the u16 range
+  drm/amd/display: Reject 10-bit and out-of-range i2c addresses
+  drm/amd/display: Compute the refresh rate in 64 bits in
+    set_master_stream
+  drm/amd/display: Compute the plane scale in 64 bits
+  drm/amd/display: Use simple_read_from_buffer() in debugfs read
+    handlers
+  drm/amd/display: Saturate the fixed refresh rate to u32
+  drm/amd/display: Compute the max refresh in uHz in 64 bits
+  drm/amd/display: Add KUnit tests for the connector range checks
+
+Tony Cheng (2):
+  drm/amd/display: Program ODM 4:1 in DC2
+  drm/amd/display: Program ODM 2:1 with MPO in DC2
+
+Wenjing Liu (4):
+  drm/amd/display: Support windowed average bandwidth probes
+  drm/amd/display: Pause memory latency counters in cstate
+  drm/amd/display: Disallow P-state during probe measurement
+  drm/amd/display: Require a stream scope for one-shot probes
+
+Yi-Ling Chen (1):
+  drm/amd/display: Add is _odm_enabled callback to skip init_odm on
+    active ODM pipes
+
+ .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c |  10 +-
+ .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h |   1 +
+ .../display/amdgpu_dm/amdgpu_dm_backlight.c   |   2 +
+ .../display/amdgpu_dm/amdgpu_dm_connector.c   | 129 ++++--
+ .../display/amdgpu_dm/amdgpu_dm_connector.h   |   1 +
+ .../drm/amd/display/amdgpu_dm/amdgpu_dm_crc.c |   3 +
+ .../amd/display/amdgpu_dm/amdgpu_dm_cursor.c  |   7 +-
+ .../amd/display/amdgpu_dm/amdgpu_dm_debugfs.c | 314 ++++-----------
+ .../display/amdgpu_dm/amdgpu_dm_freesync.c    |   7 +-
+ .../amd/display/amdgpu_dm/amdgpu_dm_helpers.c |  35 +-
+ .../amd/display/amdgpu_dm/amdgpu_dm_helpers.h |   6 +-
+ .../display/amdgpu_dm/amdgpu_dm_mst_types.c   |  64 +--
+ .../tests/amdgpu_dm_backlight_test.c          |  24 +-
+ .../tests/amdgpu_dm_connector_test.c          | 380 ++++++++++++++++++
+ .../amdgpu_dm/tests/amdgpu_dm_helpers_test.c  |  32 ++
+ .../tests/amdgpu_dm_mst_types_test.c          |  60 +++
+ .../amd/display/dc/bls_builder/bls_builder.h  |   2 +-
+ .../dc/bls_builder/dcn401_builder_internal.c  |  36 +-
+ .../dc/bls_builder/dcn401_builder_internal.h  |   6 +-
+ .../bls_builder/dcn401_non_seamless_builder.c |   4 +-
+ .../dc/clk_mgr/dcn315/dcn315_clk_mgr.c        |  26 +-
+ drivers/gpu/drm/amd/display/dc/core/dc.c      |   2 +-
+ .../drm/amd/display/dc/core/dc_hw_sequencer.c |  57 +--  .../gpu/drm/amd/d=
+isplay/dc/core/dc_resource.c |  80 ++--
+ drivers/gpu/drm/amd/display/dc/dc.h           |   2 +-
+ drivers/gpu/drm/amd/display/dc/dc_dp_types.h  |   8 +
+ drivers/gpu/drm/amd/display/dc/dc_probe.h     |  15 +-
+ .../dml2_core/dml2_core_dcn6_calcs_dchub.c    |  17 +-
+ .../dml2_core_dcn6_funcs_mode_programming.c   |  22 +-
+ .../dml2_0/dml21/src/dml2_pmo/dml2_pmo_dcn6.c |  50 ++-  .../dml2_pmo/dml2=
+_pmo_dcn6_stage_optimizers.c | 107 +++--
+ .../src/inc/dml2_internal_shared_types.h      |  13 +-
+ .../drm/amd/display/dc/dpp/dcn60/dcn60_dpp.c  |   3 +
+ .../display/dc/hubbub/dcn60/dcn60_hubbub.c    |  36 +-
+ .../amd/display/dc/hwss/dcn10/dcn10_hwseq.c   |   7 +
+ .../amd/display/dc/hwss/dcn35/dcn35_hwseq.c   |   4 +-
+ .../amd/display/dc/hwss/dcn42/dcn42_hwseq.c   | 187 +++++++++
+ .../amd/display/dc/hwss/dcn42/dcn42_hwseq.h   |   5 +
+ .../amd/display/dc/hwss/dcn42/dcn42_init.c    |   6 +-
+ .../amd/display/dc/hwss/dcn42b/dcn42b_hwseq.c |   4 +-
+ .../amd/display/dc/hwss/dcn60/dcn60_hwseq.c   |  62 ++-
+ .../drm/amd/display/dc/hwss/hw_sequencer.h    |  27 +-
+ .../gpu/drm/amd/display/dc/inc/core_types.h   |   3 +
+ .../dc/link/protocols/link_dp_capability.c    |  36 +-
+ .../link/protocols/link_edp_panel_control.c   |   3 +-
+ .../amd/display/dc/pg/dcn42/dcn42_pg_cntl.c   | 218 ++++++----
+ .../amd/display/dc/pg/dcn42/dcn42_pg_cntl.h   |   8 +
+ .../dc/resource/dcn10/dcn10_resource.c        |  27 ++
+ .../dc/resource/dcn10/dcn10_resource.h        |   4 +
+ .../dc/resource/dcn20/dcn20_resource.c        |   1 +
+ .../dc/resource/dcn201/dcn201_resource.c      |   1 +
+ .../dc/resource/dcn21/dcn21_resource.c        |   1 +
+ .../dc/resource/dcn30/dcn30_resource.c        |   1 +
+ .../dc/resource/dcn301/dcn301_resource.c      |   1 +
+ .../dc/resource/dcn302/dcn302_resource.c      |   1 +
+ .../dc/resource/dcn303/dcn303_resource.c      |   1 +
+ .../dc/resource/dcn31/dcn31_resource.c        |   1 +
+ .../dc/resource/dcn314/dcn314_resource.c      |   1 +
+ .../dc/resource/dcn315/dcn315_resource.c      |   1 +
+ .../dc/resource/dcn316/dcn316_resource.c      |   1 +
+ .../dc/resource/dcn32/dcn32_resource.c        |   1 +
+ .../dc/resource/dcn321/dcn321_resource.c      |   1 +
+ .../dc/resource/dcn35/dcn35_resource.c        |   1 +
+ .../dc/resource/dcn351/dcn351_resource.c      |   1 +
+ .../dc/resource/dcn36/dcn36_resource.c        |   1 +
+ .../dc/resource/dcn401/dcn401_resource.c      |   1 +
+ .../dc/resource/dcn42/dcn42_resource.c        |   1 +
+ .../dc/resource/dcn42b/dcn42b_resource.c      |   1 +
+ .../dc/resource/dcn60/dcn60_resource.c        |  15 +-
+ .../dc/resource/dcn60/dcn60_resource.h        |   4 +
+ .../gpu/drm/amd/display/dmub/inc/dmub_cmd.h   |  25 ++
+ 71 files changed, 1627 insertions(+), 598 deletions(-)
+
 --
+2.43.0
 
-commit 6a6ae744718eee316f6261b718beaa011f3dcfd6
-Author: Dusica Milinkovic <Dusica.Milinkovic@amd.com>
-
-drm/amdgpu: force complete HW fences only after the engines are stopped
-
-This patch moves HW fence force completion out of
-amdgpu_device_pre_asic_reset() into amdgpu_device_force_complete_fences()
-called after the engines have stopped, skips VRAM-backed UVD fences on
-bare-metal full resets, and avoids waiting on ring fences in
-amdgpu_dpm_compute_clocks() during a reset.
-
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c b/drivers/gpu/drm=
-/amd/amdgpu/amdgpu_device.c
-> index b12da3d50be9d..24ea8a3c0cc33 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-> @@ -4894,6 +4894,53 @@ int amdgpu_device_resume(struct drm_device *dev, b=
-ool notify_clients)
->  	return 0;
->  }
-> =20
-> +void amdgpu_device_force_complete_fences(struct amdgpu_device *adev,
-> +					 struct amdgpu_reset_context *reset_context,
-> +					 bool skip_vram_fences)
-> +{
-> +	struct dma_fence *fence =3D NULL;
-> +	int i;
-> +
-> +	if (reset_context->reset_req_dev =3D=3D adev && reset_context->job)
-> +		fence =3D &reset_context->job->hw_fence->base;
-> +
-> +	amdgpu_fence_driver_isr_toggle(adev, true);
-> +
-> +	for (i =3D 0; i < AMDGPU_MAX_RINGS; ++i) {
-> +		struct amdgpu_ring *ring =3D adev->rings[i];
-> +
-> +		if (!ring || !ring->fence_drv.initialized)
-> +			continue;
-> +
-> +		if (skip_vram_fences && ring->funcs->type =3D=3D AMDGPU_RING_TYPE_UVD)
-> +			continue;
-> +
-> +		amdgpu_fence_driver_force_completion(ring, fence);
-> +	}
-> +
-> +	amdgpu_fence_driver_isr_toggle(adev, false);
-> +}
-
-[Severity: High]
-Can skipping the UVD ring here leave ring->fence_drv.fallback_timer armed
-while UVD VRAM is unposted or zeroed?
-
-When a UVD fence is pending, amdgpu_fence_enable_signaling() arms
-fallback_timer (500 ms).  amdgpu_fence_driver_isr_toggle() only disables
-the IRQ and does not stop the timer, while full ASIC reset, VBIOS POST, and
-firmware reload routinely exceed 500 ms:
-
-CPU0                                  <softirq>
-amdgpu_asic_reset()
-amdgpu_device_force_complete_fences(..., true)
-  /* skips UVD, timer stays armed */
-amdgpu_device_asic_init()             amdgpu_fence_fallback()
-                                        amdgpu_fence_process()
-                                          amdgpu_fence_read()
-                                            *drv->cpu_addr <-- unposted VRAM
-
-Reading unposted BAR0 VRAM (or zeroed VRAM after memset_io() in
-amdgpu_uvd_resume()) risks PCIe errors or returns 0xffffffff (or 0),
-causing amdgpu_fence_process() to corrupt drv->last_seq and prematurely
-signal pending UVD fences with error 0 instead of -ETIME/-ECANCELED.
-Stopping fallback_timer with timer_delete_sync() before skipping UVD would
-prevent this.
-
-[Severity: Medium]
-Does deferring UVD fence completion to amdgpu_uvd_resume() break
-AMDGPU_CTX_QUERY2_FLAGS_GUILTY reporting when a UVD job times out?
-
-amdgpu_job_timedout() sets s_fence->finished.error to -ETIME, but
-amdgpu_uvd_resume() calls amdgpu_fence_driver_force_completion() with
-timedout_fence =3D=3D NULL.  That marks the timed-out UVD hw_fence with
--ECANCELED, and drm_sched_job_done_cb() -> drm_sched_fence_finished()
-overwrites s_fence->finished.error from -ETIME to -ECANCELED.  Because
-amdgpu_ctx_guilty() checks strictly for -ETIME, AMDGPU_CTX_OP_QUERY_STATE2
-no longer reports AMDGPU_CTX_QUERY2_FLAGS_GUILTY for the guilty UVD
-context.
-
-[ ... ]
-
-> @@ -5432,6 +5434,10 @@ int amdgpu_do_asic_reset(struct list_head *device_=
-list_handle,
->  		}
->  	}
-> =20
-> +	list_for_each_entry(tmp_adev, device_list_handle, reset_list)
-> +		amdgpu_device_force_complete_fences(tmp_adev, reset_context,
-> +						    need_full_reset);
-> +
->  	if (!r && amdgpu_ras_intr_triggered()) {
-
-[Severity: Medium]
-What happens if a bare-metal full reset runs while
-adev->uvd.inst[i].saved_bo is non-NULL?
-
-During system suspend, amdgpu_device_prepare() ->
-amdgpu_uvd_prepare_suspend() saves the pre-reset UVD VCPU BO (including the
-VRAM fence) into saved_bo.  If a GPU hang triggers recovery before
-amdgpu_device_suspend() finishes, amdgpu_do_asic_reset() skips UVD fences
-and amdgpu_uvd_resume() takes the saved_bo !=3D NULL branch:
-
-drivers/gpu/drm/amd/amdgpu/amdgpu_uvd.c:amdgpu_uvd_resume() {
-    ...
-	if (adev->uvd.inst[i].saved_bo !=3D NULL) {
-		if (drm_dev_enter(adev_to_drm(adev), &idx)) {
-			memcpy_toio(ptr, adev->uvd.inst[i].saved_bo, size);
-			drm_dev_exit(idx);
-		}
-		kvfree(adev->uvd.inst[i].saved_bo);
-		adev->uvd.inst[i].saved_bo =3D NULL;
-	} else {
-		...
-		if (adev->uvd.inst[i].ring.fence_drv.initialized)
-			amdgpu_fence_driver_force_completion(&adev->uvd.inst[i].ring, NULL);
-	}
-}
-
-That restores the stale fence sequence and skips
-amdgpu_fence_driver_force_completion().  On UVD 6.0,
-uvd_v6_0_ring_emit_pipeline_sync() then waits forever for sync_seq during
-amdgpu_ib_ring_tests(), timing out and disabling the UVD ring
-(ring->sched.ready =3D false); on other UVD versions, a passing IB test
-signals hung or canceled fences with status 0, or leaves them unsignaled if
-the ring was already not ready.
-
-[Severity: Medium]
-Can a failed amdgpu_device_ip_suspend() in amdgpu_device_pre_asic_reset()
-leave UVD fences permanently unsignaled?
-
-amdgpu_device_asic_reset() continues into amdgpu_do_asic_reset() even when
-amdgpu_device_ip_suspend() fails.  If suspend fails in phase 1 (or unwinds
-in phase 2), UVD's ip_block.status.hw remains true, so
-amdgpu_device_ip_resume_phase2() skips uvd_v*_resume() and
-amdgpu_uvd_resume() never runs.
-
-On the first pass, amdgpu_ib_ring_tests() times out on the unresumed UVD
-ring, sets ring->sched.ready =3D false, and returns -EAGAIN.  If suspend
-fails again on retry, amdgpu_ib_ring_tests() skips the now non-ready UVD
-ring and returns 0, leaving pending UVD fences permanently orphaned and
-leaking their dma_fence and runtime PM references.
-
-[ ... ]
-
-> @@ -5717,12 +5725,22 @@ static int amdgpu_device_asic_reset(struct amdgpu=
-_device *adev,
->  			amdgpu_virt_release_full_gpu(adev, true);
->  			goto retry;
->  		}
-> -		if (r)
-> +		if (r) {
-> +			/* the FLR may have never happened, still release the waiters */
-> +			amdgpu_device_force_complete_fences(adev, reset_context, false);
->  			adev->asic_reset_res =3D r;
-> +		}
->  	} else {
->  		r =3D amdgpu_do_asic_reset(device_list, reset_context);
->  		if (r && r =3D=3D -EAGAIN)
->  			goto retry;
-> +		if (r) {
-> +			/* the ASIC may have never been reset, still release the waiters */
-> +			list_for_each_entry(tmp_adev, device_list, reset_list)
-> +				amdgpu_device_force_complete_fences(tmp_adev,
-> +								    reset_context,
-> +								    false);
-> +		}
->  	}
-
-[Severity: Medium]
-Does passing skip_vram_fences =3D false here access unposted UVD VRAM when
-the reset fails before VBIOS POST?
-
-If amdgpu_asic_reset() fails, or amdgpu_device_reinit_after_reset() fails
-in amdgpu_device_asic_init() or amdgpu_device_ip_resume_phase1(),
-amdgpu_do_asic_reset() returns an error while BAR0 VRAM is still unposted.
-Calling amdgpu_device_force_complete_fences() with skip_vram_fences =3D fal=
-se
-then runs amdgpu_fence_write() and amdgpu_fence_read() directly against
-UVD's VRAM-backed drv->cpu_addr.
-
-Besides risking PCIe errors on unposted VRAM, if the readback returns
-0xffffffff, amdgpu_fence_process() sets drv->last_seq to 0xffffffff and
-stops at num_fences_mask, leaving wrapped UVD fence slots unsignaled and
-leaking their dma_fence and runtime PM references.
-
-> diff --git a/drivers/gpu/drm/amd/pm/amdgpu_dpm.c b/drivers/gpu/drm/amd/pm=
-/amdgpu_dpm.c
-> index 081335f626994..4cfe951871a1b 100644
-> --- a/drivers/gpu/drm/amd/pm/amdgpu_dpm.c
-> +++ b/drivers/gpu/drm/amd/pm/amdgpu_dpm.c
-> @@ -576,10 +576,17 @@ void amdgpu_dpm_compute_clocks(struct amdgpu_device=
- *adev)
->  	if (adev->mode_info.num_crtc)
->  		amdgpu_display_bandwidth_update(adev);
-> =20
-> -	for (i =3D 0; i < AMDGPU_MAX_RINGS; i++) {
-> -		struct amdgpu_ring *ring =3D adev->rings[i];
-> -		if (ring && ring->sched.ready)
-> -			amdgpu_fence_wait_empty(ring);
-> +	/*
-> +	 * During a reset the fences of a hung ring are only force completed
-> +	 * after the ASIC reset, waiting for them here would never return.
-> +	 */
-> +	if (!amdgpu_in_reset(adev)) {
-> +		for (i =3D 0; i < AMDGPU_MAX_RINGS; i++) {
-> +			struct amdgpu_ring *ring =3D adev->rings[i];
-> +
-> +			if (ring && ring->sched.ready)
-> +				amdgpu_fence_wait_empty(ring);
-> +		}
->  	}
-
-[Severity: High]
-Can checking amdgpu_in_reset() once before amdgpu_fence_wait_empty() still
-ABBA deadlock the reset thread with display commits or SI UVD/VCE idle
-work?
-
-Between a ring hang and TDR setting in_gpu_reset, a concurrent caller
-passes the amdgpu_in_reset() check and enters an uninterruptible, unbounded
-dma_fence_wait() on the hung ring while holding a lock that IP suspend
-needs.  On DCE 6-12 with DC and PowerPlay or legacy DPM,
-amdgpu_dm_commit_streams() holds dm->dc_lock across
-amdgpu_dpm_compute_clocks():
-
-CPU0                              CPU1
-----                              ----
-lock(&dm->dc_lock)
-  amdgpu_fence_wait_empty()
-                                  lock(&reset_domain->sem)
-                                  amdgpu_device_pre_asic_reset()
-                                    dm_suspend()
-                                      lock(&dm->dc_lock)
-(waits for hung fence)
-
- *** DEADLOCK ***
-
-CPU0: amdgpu_dm_commit_streams() -> dc_commit_streams() ->
-      dm_pp_apply_display_requirements() -> amdgpu_dpm_compute_clocks()
-CPU1: amdgpu_device_gpu_recover() -> amdgpu_device_pre_asic_reset() ->
-      amdgpu_device_ip_suspend() -> dm_suspend()
-
-Previously, amdgpu_device_pre_asic_reset() force-completed fences before
-amdgpu_device_ip_suspend(), waking CPU0.  Now CPU1 cannot reach
-amdgpu_device_force_complete_fences() until dm_suspend() finishes,
-permanently wedging GPU recovery.
-
-The same deadlock hits SI GPUs when amdgpu_uvd_idle_work_handler() or
-amdgpu_vce_idle_work_handler() blocks in amdgpu_dpm_compute_clocks() while
-uvd_v3_1_suspend() or vce_v1_0_suspend() waits in
-cancel_delayed_work_sync().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214133415.3471=
-8-1-Dusica.Milinkovic@amd.com?part=3D1
