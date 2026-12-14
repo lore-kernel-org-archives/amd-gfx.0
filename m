@@ -2,49 +2,48 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C3006079A28
-	for <amd-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 09:08:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0FB8607B1A1
+	for <amd-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 09:08:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lfpb282c
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GAhVRVSn
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A35D210F3BC;
-	Mon, 14 Dec 2026 09:08:06 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A0E8110F3C7;
+	Mon, 14 Dec 2026 09:08:07 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 661F410F3BE;
- Mon, 14 Dec 2026 09:08:00 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 117B510F3C0;
+ Mon, 14 Dec 2026 09:08:01 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 6762245334;
+ by sea.source.kernel.org (Postfix) with ESMTP id B161541FB1;
  Mon, 14 Dec 2026 09:07:58 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B6881F01D63;
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E06D41F01D6D;
  Mon, 14 Dec 2026 09:07:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
  s=k20260515; t=1797239278;
- bh=EhKefCIz2GJsJeTAV29ffAUp49ySSbja98550oORSTw=;
+ bh=BEy9A2WAv8LFZvr5VkqpXcapLzvwCEd6EpbgsqvasAQ=;
  h=Date:From:To:Cc:Subject:References:In-Reply-To;
- b=lfpb282cxP/ZwsmVqv7GyCJu7U9xYnSSzbtJN57WbpEsgZhijA1HZg4eju9CZFEMq
- +ACW0zmnKY+ctiYa9lF7KFPMwF47WN1swnHYoiqedsekmkoiTt1gsh1cY5EdhexHWq
- YVhLvciJr0VJBonIgavulbTGrr9IrZ8ARKuw2wuatAQsjQk0hUrfY3twXLzDw8kHSu
- CPMdGizL22k60HXJBZzVgUHUzRPzSRTiY3AUwRIEPno05lVIArDoknn7mQHnkRUR8n
- ecNztjBmY+yQIAXjRqDPEVml8U+35ccFaefn/cp1kQXs748qQEaaci1kjreUY08EiH
- 072SZKwtiqd0A==
+ b=GAhVRVSn44wzahr2kJ7gyflww1ug5a+Iq9HEBvs44Smv17Un6Y5DoiiIsD74Vmcon
+ y5hsl+4ikyFDrDlP8S9PRTAUr7d/zYXRkN0XB8hlHCvwZtqS01KN/CeMSrp5koQ1mP
+ QAXjFQEbhOMo6d3+wvRPCnC84dbWQ2Qukt0t7V/YmC5dpbZKMlnfggGZM4HKhOtS1M
+ bLlCr2XXj/n2KyOz0ukORGPbNbQmc8GSPQLFwKLs6n/2EwWr4xOuBUsiAjSRTVUm90
+ EfnWXbV3yQ9gweLlX/ObU6miIYxuRRFEGcprx0g+he6OPjqf7E+M1P6CCd5BA5Yg/R
+ PCbyxdGTAs2/w==
 Date: Mon, 14 Dec 2026 10:07:55 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Simona Vetter <simona@ffwll.ch>, 
- Alex Deucher <alexander.deucher@amd.com>, dri-devel@lists.freedesktop.org,
- stable@vger.kernel.org, 
- David Airlie <airlied@gmail.com>, linux-kernel@vger.kernel.org,
- amd-gfx@lists.freedesktop.org, 
- Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ Alex Deucher <alexander.deucher@amd.com>,
+ Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>, 
+ dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
 Subject: Re: [PATCH] drm/radeon: initialize backlight data before registering
  device
-Message-ID: <20261214-adamant-thoughtful-galago-34bd3d@quoll>
-References: <20261212150538.3853426-1-yuanfuxie@stu.pku.edu.cn>
+Message-ID: <20261214-nonchalant-subtle-ocelot-4eb8dd@quoll>
+References: <20261212150010.3831162-1-yuanfuxie@stu.pku.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212150538.3853426-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212150010.3831162-1-yuanfuxie@stu.pku.edu.cn>
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -58,12 +57,12 @@ Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Sat, 12 Dec 2026 23:05:38 +0800, Yuanfu Xie wrote:
+On Sat, 12 Dec 2026 23:00:09 +0800, Yuanfu Xie wrote:
 > radeon_legacy_backlight_init() allocates pdata with kmalloc_obj(),
 > which does not zero the memory, and registers the backlight device
 > before assigning pdata->encoder.  backlight_device_register() creates
