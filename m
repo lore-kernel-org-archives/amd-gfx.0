@@ -2,75 +2,94 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1D7B606A32C
-	for <amd-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 15:10:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A7A1606A31D
+	for <amd-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 15:22:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QNcd7Ldf
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VstG2FcT
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 54B6110F70E;
-	Mon, 14 Dec 2026 15:10:02 +0000 (UTC)
-Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com
- [209.85.218.46])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0BA3810F709
- for <amd-gfx@lists.freedesktop.org>; Mon, 14 Dec 2026 15:09:56 +0000 (UTC)
-Received: by mail-ej1-f46.google.com with SMTP id
- a640c23a62f3a-c55b2b09e44so521454066b.0
- for <amd-gfx@lists.freedesktop.org>; Mon, 14 Dec 2026 07:09:55 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id BEE8310F71B;
+	Mon, 14 Dec 2026 15:22:24 +0000 (UTC)
+Received: from mail-ot1-f44.google.com (mail-ot1-f44.google.com
+ [209.85.210.44])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9A81F10F71B
+ for <amd-gfx@lists.freedesktop.org>; Mon, 14 Dec 2026 15:22:18 +0000 (UTC)
+Received: by mail-ot1-f44.google.com with SMTP id
+ 46e09a7af769-862b273ed58so222534a34.2
+ for <amd-gfx@lists.freedesktop.org>; Mon, 14 Dec 2026 07:22:18 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797261737; cv=none;
+ d=google.com; s=arc-20260327;
+ b=Ls45biUX5JXEzfG2hllYi2OFs4rR+TWvcJ5ALt+nc9elAhnuSnZKCc28oTw/3J9MMP
+ SOo/CRMYraLjOLDsnVq07evP+W/bBbBZD+2RWpGiJvgj3o99VQIFp2cGXbeSO3WL6vkQ
+ /DtGndMSIiekodn+FEOFq+ILKFkEls/MtK0c/O3s6B2+sRaVcvlZX5U6lvkkpIkZPrbk
+ LhrdqY/KMayxHCzhniR32RxIRfhws+2JU0NwHy51ToEO05a4NH4R66/eW8JS7fnB/H/G
+ rQJ69Lnv08IA8zUpoV/UTocNG0iX4/Apo3oLUGEQdfaqozW49uqSZujp80AdhhExo+wF
+ DwtA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=99IoOKJWyEOb4XoMUfMQIrIYoG7F+qYJoFMHh5oRBHE=;
+ fh=5Akv6YTd/r+LAtMW+DgaH45vVxOGXzypgJO4I7TnxLo=;
+ b=DCgd/PtcnIlSlNOQzpLKpT5c0vXfQLyv9zoplX06PuZmkD1lFTE8awEe1/N/FDkJCl
+ feAm8uaQ6IddPlK9lM546qdaI/HWJjHWelAlkDzdnFkmeSvkBmQeJxIvtwHGphye/TUn
+ cnfn/oJH02oWv7PE+Q15emzHCu+eU2O2caMyVWoGmmxt7aho6dQOwllCJVxBRU1FaLfT
+ FDlyhpRFr5RnUA/dOsf5vo7cmOSpG7zEzadTQsprXizwqRs/ghrfNpfgwbkeAJa6TnED
+ SJGmn8N1Utcfw0Mj1vpT57b2Y0sP6KyWngOjwv7aSBPUhIOh+s24VdZTAB6EJ4cH8zRk
+ XAPA==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797260994; x=1797865794; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=/AeRO00t1LcMQjy9GY7A3G0ns55LqTlpqM7ucMVrwuY=;
- b=QNcd7LdfUItjmJmBRKbh8TrAvfPw+6b9PoqVHgEv9xa7R8bXIJw0YQkEwssRSlglLD
- ehAA+bscbVGBxOAwtljOScTmQlJQfd2DHsEWrMM+U3WZ2P5PnnJ/uwriRi3DtsaTTqjT
- v4JZuw6NqNIdjy19e+Xumc0PjwTDFvZ9MLBKIAsbupb1KC+tv060/NhAeMFTx7LxyJ6h
- /YXjmW9kOC8pwyzV8/i9eF2BH6JSRuRsTv355+qvkhq6r6/LyCadoetvFTySc1hKod71
- blgrIFZXQenB2nr7nX+TOarUqx2vnqCfSg896Z+cuRqVRQ8l4NwfL+8T0bIiQCOS4csS
- 0k/Q==
+ d=gmail.com; s=20260707; t=1797261737; x=1797866537; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=99IoOKJWyEOb4XoMUfMQIrIYoG7F+qYJoFMHh5oRBHE=;
+ b=VstG2FcT2cUd/KG1H7dnT3epU5dHHj1uhK3BajBEVIzowAMycKk3aNqNd2BIhF46LD
+ zP9COc0qH7jHB7Z0P9Nq6vWbgl+I55SXeeNZ4cj/aE+Ah+/oKpoNZa4zL1xN8cc04QpC
+ QDAWkpjMBulSTSNaqhSS2kfBB/twAq1nXUVNqmE4oIHmkKUyLsdT9+TNsN54zR/cGRRz
+ Ie31+5ifVMrCT+ONnEQ+1vEKNUKlxLC2N52lTKhwIryibCqeUu+gLaWRrgyLD1raDg1q
+ y48XOzC0iXAhTyV7Pu0Z236OzYehPWEANIU/3gJQuaaHJ9rljXSZgTXv8RCAoaGr57j0
+ QhCg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797260994; x=1797865794;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=/AeRO00t1LcMQjy9GY7A3G0ns55LqTlpqM7ucMVrwuY=;
- b=AXJ/3a8ZmsGxdnuqTObUbKaLrqvci6pYaOOYd16WrRg9I6UaXQNZRHg7+6gkIKiKwZ
- xqtvnpSMAXn/pYyPN7pOeKLd5q3U4TZD2VQFRf9qeUJF/PTqrYVOS95bxtKayHQEh2l2
- MGsPGDDfzZO3qENfAnSsGIj5AZjSGxjzafFxzyXa9TAvQkkAQXBClS98BBefl8DT406S
- d5QG+QTz8mqlh3m5lSLnIjUoarMCLGnfZUyqfKxYeEiTR8jQNS6Lhd14EqlRFfUeiRUU
- ba8EHLODTYEq4lgyBe5rMcVoTS37OI3tXJkaQjIlHytZJ6M4oVvEtxW1qgWW7FoXZP8v
- rDnA==
-X-Gm-Message-State: APuU4Z8niro9hcZCNS31ZLWpK1inA6O1npG3zp67iQ7/x+Cnr2gRPy6I
- BXbMxIlfc2qWqrtZiZBOgfWkTydWe0fiX2RgwsTdsZf699zge0FOnu+JKvdR3Ftj
-X-Gm-Gg: AZFdTZdjZ5yOa0IrBGCUhnidjETZAnmpZzdse+fkaGO98nYZ2kdCz0sCA0LjK1UtNq3
- GnyXkIhF6pTijcK4bQ3Hp/tXv2kHEj5setWWVnNtFHst/yJOA3fAoS5uVUxlpf1adH6Y9nLkbbq
- osHhZCmDQytSN3Hm5sH/kcNv+Vbg3vOem7BM5iMgXnp4IlJLbsjG+0uBT/sJmRPzjJcxsDXjOd1
- Ryc0qpyjKAYFA2K/g0JaIM9HkmvtxcZWhIveZUwTuOUIT5XNIXQ5LI86pOIZrq7gkH/kN6m3mtP
- /K1eXdBTkaoEpziSzJg+Gzur6Nt7OfKSldb554vkSdESKhIro+lpO8SISMnKDjthIFbfczbGini
- nGLRfOhvqTslLRPUFlhlfZ1T1utCwr+NI/gnUkWagx08NutDBhziueFcWK8HxgoGd/wvbowAIqs
- yjQGII0MVt/f2RNs34e7pfCO99EXgMjksc8l44SRAUIgTcP1K0Y4A/MKUrrh0l58w/aFQc8HAhk
- CIAdLioghov5TynFWbL7/F813TsS5y3iFz2R54dI/3H/PVKmR4eLQM5DFcf9l7iBcw9aUQz11t9
- jNVrsVNCPQzfA6G6862qX3ajicwt8EfmZ4yy/qrhtcKWLlcG73IgabDLsjzTlNe46ZIvoKGB9Zm
- 0mpUgHW+L9BO99oVTTBTKXZMJ4ytYoJ+ApBjn
-X-Received: by 2002:a17:907:d8e:b0:c55:6192:70f4 with SMTP id
- a640c23a62f3a-c55f3bdac24mr396535866b.38.1797260993522; 
- Mon, 14 Dec 2026 07:09:53 -0800 (PST)
-Received: from trixie.lab.pionet (133-115-20-31.ftth.glasoperator.nl.
- [31.20.115.133]) by smtp.gmail.com with ESMTPSA id
- a640c23a62f3a-c56017b811dsm189792266b.60.2026.12.14.07.09.53
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 14 Dec 2026 07:09:53 -0800 (PST)
-From: Robin van Westrenen <tribbin@gmail.com>
-To: amd-gfx@lists.freedesktop.org
-Cc: Robin van Westrenen <tribbin@gmail.com>, harry.wentland@amd.com,
- sunpeng.li@amd.com, siqueira@igalia.com, alexander.deucher@amd.com
-Subject: [PATCH v5] drm/amd/display: keep the lowest UCLK unused when a debug
- bit is set
-Date: Mon, 14 Dec 2026 16:09:52 +0100
-Message-ID: <20261214150952.418796-1-tribbin@gmail.com>
-X-Mailer: git-send-email 2.47.3
+ d=1e100.net; s=20260707; t=1797261737; x=1797866537;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=99IoOKJWyEOb4XoMUfMQIrIYoG7F+qYJoFMHh5oRBHE=;
+ b=Y1hxVKUXWtjGeSd1u2tAxhvcCMep91uHiZDe7MaetIPufEK3CV5GXFMcFss/pQn8uN
+ 9M9XKKzAO4pUWfxiUsiYXgR00uGqQQfr6rRqBB9i3/srYe4qj0rAQzzjvoxurJUzQYEL
+ cYmnj0HIAeHbNRR0/laCMcz5vBKVt3ep/78IyFpLlhFUoPD64P1oxivUI81f4TI+lNCE
+ FHuXl/1JJPhMMRrqgeEzM0A0X8rP/1NC2m2VuNgFWYo8ayqddw0B157k4qppmPNWN5RR
+ axwW3oJaBl6CSiH1I+2sGTGEkWtEdC8DRl8YxjRY+Vn35ocWPKL2Km5FNnpeg7Ce/nJE
+ pP4A==
+X-Gm-Message-State: APuU4Z9lyaVPy+4JgYI/FPPA7xb0X+8vzgjeRHvfZ/bqUTKffAuA624+
+ qOnJ781DvYtJ6u4B910IkyJGny+PcnzvMSkdGc5wyTcUr5Zr0duurRPOkr7rknrY/OsqOuQHtdn
+ x0XzLTj+6K0G718iu5oLBvJyD5TIlUFY=
+X-Gm-Gg: AZFdTZesrUp3pedqECIYUQFXnnarynI4iTnyPajwvjMJZwQmaJkeC2+obmSp1OYv92d
+ dmJrD91u4covt2D8RRGoR01qVbuPU8najtUgAJcFCPmRixIjQ+2DSPFq5BOXweqJWU12i5D3ZPq
+ hudXQoengzbLMnounheWrjlmSgaJ5Hv6wGaGp83EfniTL9g3Zeo82AHRuqHAHQ12KyVXYmKNE1u
+ 6rAXTCyT5b0EF9aDb3ncdWKWVHpJsB4hv7OfsPBZ2AaGkov3pCIRRvnRt6n6wIwojtHJQTjNqIN
+ wJHaaMEdac1bOJF3zjvpuzfNRFQalxfn2dDPJ7sKCgezYdtK++ONCrPpIqZr+R+IoXd6E20AGTW
+ CAsBGcHdmRC/uFL17IADoU1Q8V67pQCNyVMKp61tb6zZBY79qbrCZF9ivEVZ4kswc+AlYQinr/N
+ Wbn7yJTsNwD1pJGQCv/5xI7QqRHmxO/nOgqeWouYgLfWdsf9fWaCHMz5ra+wY=
+X-Received: by 2002:a05:6820:a1c8:b0:71a:ee8a:5d26 with SMTP id
+ 006d021491bc7-71c52873cfdmr12736564eaf.0.1797261737370; Mon, 14 Dec 2026
+ 07:22:17 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261213212104.15959-1-xavier.payn@gmail.com>
+In-Reply-To: <20261213212104.15959-1-xavier.payn@gmail.com>
+From: Alex Deucher <alexdeucher@gmail.com>
+Date: Mon, 14 Dec 2026 10:22:05 -0500
+X-Gm-Features: Aa3M54oUH99PICQVi4foglcfr1PlbFwF1I7sVUCDzO3yP5OldudLVVzDN1qTRJA
+Message-ID: <CADnq5_NwSaxfsPrSkhYapEuYitTmz-tWQARLRz8Dr2gw=rZu1g@mail.gmail.com>
+Subject: Re: [PATCH] drm/radeon: fix garbled LVDS panel on iMac10,
+ 1 (21.5-inch)
+To: Xavier Payn <xavier.payn@gmail.com>
+Cc: amd-gfx@lists.freedesktop.org, alexander.deucher@amd.com, 
+ mario.kleiner.de@gmail.com, gilles.risch@gmail.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -81,206 +100,155 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,
+	DKIM_ADSP_CUSTOM_MED,DKIM_INVALID,DKIM_SIGNED,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A short blank cannot finish the full DRAM clock change required to enter
-or leave the lowest UCLK level.
+On Sun, Dec 13, 2026 at 4:21=E2=80=AFPM Xavier Payn <xavier.payn@gmail.com>=
+ wrote:
+>
+> The 21.5-inch Apple iMac10,1 (A1311, Mac-F2268CC8) uses a Mobility
+> Radeon HD 4670 (RV730, DCE3.2, subsystem 106b:00b6) with a 1920x1080
+> dual-link LVDS panel on UNIPHY2 link B.  The panel's ATOM LCD_Info
+> table (format 1, content revision 2) carries only a 1400x1050 @ 108 MHz
+> placeholder timing and does not set the LCDPANEL_CAP_READ_EDID
+> capability, while the panel's real EDID (read correctly over the LVDS
+> DDC bus) specifies a 138.5 MHz dual-link mode.
+>
+> radeon therefore ends up with a native_mode whose clock (108 MHz,
+> single-link range) disagrees with the mode actually selected from the
+> EDID (138.5 MHz, requiring both link halves).  The transmitter/DIG
+> programming then does not match the programmed CRTC timing, and the
+> internal panel displays a garbled, tiled image as soon as KMS takes
+> over.  nomodeset is the only workaround; the bug has been reported in
+> 2015 and never resolved:
+>
+>   https://bugs.freedesktop.org/show_bug.cgi?id=3D88799 (now drm/amd#580)
+>
+> Fix it by correcting the driver's in-RAM copy of the LCD_Info table
+> (10800 -> 13850 in 10 kHz units, RGB888 + FPDI) in
+> radeon_fixup_lvds_native_mode(), after the EDID has provided the real
+> panel mode.  The change is guarded to this exact board (PCI device
+> 1002:9488 with subsystem 106b:00b6, DMI-independent, plus the exact
+> table format/content revisions and placeholder pixel clock), so no
+> other board is affected; the ROM itself is never touched.
+>
+> This is the same class of Apple panel quirk as commit 564d8a2cf3ab
+> ("drm/radeon: Fix eDP for single-display iMac10,1 (v2)", dark eDP panel
+> on the 27-inch model) and the 2026 iMac11,1 fix, but a distinct defect:
+> here the panel garbles instead of going dark.
+>
+> With this patch the internal panel works at its native 1920x1080 mode
+> under KMS, brightness control appears via radeon's DIG backlight
+> (/sys/class/backlight/radeon_bl1), and suspend/resume restores the
+> picture and backlight (with the mainline LVTMA_PWRSEQ restore in
+> place).
+>
+> The fix originated in the out-of-tree OmaBoot project
+> (omarchy-vintage-intel-imac-fix, patches/panel-encoder-combined.patch,
+> GPL-2.0); this patch adapts it with a widened guard that accepts both
+> known VBIOS revisions of the LCD_Info table (ucLVDS_Misc 0x4d on the
+> OmaBoot test unit, 0x03 on the submitter's unit).  The adaptation and
+> hardware testing were carried out with the assistance of an AI coding
+> agent under the direction of the submitter.
+>
+> Link: https://bugs.freedesktop.org/show_bug.cgi?id=3D88799
+> Link: https://gitlab.freedesktop.org/drm/amd/-/issues/580
+> Signed-off-by: Xavier Payn <xavier.payn@gmail.com>
+> Cc: Alex Deucher <alexander.deucher@amd.com>
+> Cc: Mario Kleiner <mario.kleiner.de@gmail.com>
+> Cc: Gilles Risch <gilles.risch@gmail.com>
+> Cc: amd-gfx@lists.freedesktop.org
+> ---
+>  drivers/gpu/drm/radeon/radeon_connectors.c | 36 ++++++++++++++++++++++
+>  1 file changed, 36 insertions(+)
+>
+> diff --git a/drivers/gpu/drm/radeon/radeon_connectors.c b/drivers/gpu/drm=
+/radeon/radeon_connectors.c
+> diff --git a/drivers/gpu/drm/radeon/radeon_connectors.c b/drivers/gpu/drm=
+/radeon/radeon_connectors.c
+> index b84b589..fd91bca 100644
+> --- a/drivers/gpu/drm/radeon/radeon_connectors.c
+> +++ b/drivers/gpu/drm/radeon/radeon_connectors.c
+> @@ -34,6 +34,7 @@
+>  #include "radeon_audio.h"
+>  #include "atom.h"
+>
+> +#include <linux/pci.h>
+>  #include <linux/pm_runtime.h>
+>  #include <linux/vga_switcheroo.h>
+>
+> @@ -774,6 +775,42 @@ static void radeon_fixup_lvds_native_mode(struct drm=
+_encoder *encoder,
+>                 }
+>         }
+>
+> +       /*
+> +        * iMac10,1 (21.5-inch, Late 2009, Mac-F2268CC8): the ATOM LVDS p=
+anel
+> +        * table carries a 108 MHz placeholder clock while the panel EDID
+> +        * requires 138.5 MHz over dual-link LVDS. Keeping the table cloc=
+k at
+> +        * 108 MHz makes the transmitter/DIG setup disagree with the
+> +        * programmed CRTC timing and the internal panel shows a garbled
+> +        * tiled image (freedesktop bug 88799). Correct the driver's in-R=
+AM
+> +        * copy of LCD_Info only; the ROM is never flashed. Guarded to th=
+is
+> +        * exact board; accepts both known VBIOS revisions of the table.
+> +        */
+> +       {
+> +               struct radeon_device *rdev =3D connector->dev->dev_privat=
+e;
+> +               u16 size, offset;
+> +               u8 frev, crev;
+> +               ATOM_LVDS_INFO_V12 *lcd;
+> +
+> +               if (rdev->pdev->device =3D=3D 0x9488 &&
+> +                   rdev->pdev->subsystem_vendor =3D=3D 0x106b &&
+> +                   rdev->pdev->subsystem_device =3D=3D 0x00b6 &&
+> +                   native_mode->hdisplay =3D=3D 1920 && native_mode->vdi=
+splay =3D=3D 1080 &&
+> +                   native_mode->clock =3D=3D 138500 &&
+> +                   atom_parse_data_header(rdev->mode_info.atom_context,
+> +                                          GetIndexIntoMasterTable(DATA, =
+LVDS_Info),
+> +                                          &size, &frev, &crev, &offset) =
+&&
+> +                   frev =3D=3D 1 && crev =3D=3D 2 && size >=3D sizeof(*l=
+cd)) {
+> +                       lcd =3D (ATOM_LVDS_INFO_V12 *)(rdev->bios + offse=
+t);
+> +                       if (le16_to_cpu(lcd->sLCDTiming.usPixClk) =3D=3D =
+10800 &&
+> +                           (lcd->ucLVDS_Misc =3D=3D 0x03 || lcd->ucLVDS_=
+Misc =3D=3D 0x4d)) {
+> +                               lcd->sLCDTiming.usPixClk =3D cpu_to_le16(=
+13850);
+> +                               /* RGB888 and FPDI; preserve dual-link/di=
+thering/SS. */
+> +                               lcd->ucLVDS_Misc |=3D 0x12;
+> +                               DRM_INFO("iMac10,1 LVDS: ATOM panel clock=
+ 108000 -> 138500 kHz (RGB888/FPDI)\n");
+> +                       }
+> +               }
+> +       }
+> +
 
-When the blank is too short, natural p-state validation fails and the
-driver falls back to firmware based vblank stretching. The dummy p-state
-table gives that fallback a 38 us latency entry that fits the blank, and
-dcn20_calculate_dlg_params() sets p_state_change_support whenever
-firmware switching is active, so the stock driver still sends the low
-request. This patch does not touch the dummy table, the fallback, or
-that flag. It changes only the number sent to the SMU.
+Can this be moved to radeon_atombios_get_lvds_info()?  Seems like a
+cleaner place for this.
 
-On one Navi 21 with one 3440x1440 panel, the 165 Hz blank is about
-168 us. The full DRAM watermark was 412.7 us and does not fit. The dummy
-entry in use was 38 us and does fit, so the stock driver also runs this
-mode at 96 MHz. While UCLK was idle at 1124 MHz and about 38 W, the live
-state still had dramclk_khz at 96000 and both p-state support flags
-clear. With those flags clear, the stock function sends the top of the
-table.
+Alex
 
-DC_DISABLE_LOWEST_UCLK (amdgpu.dcdebugmask=0x400000) raises every UCLK
-hard-min below clock-table entry 1 to that entry. It does not look at
-the blank. Entry 0 is the full DRAM change and the table is in DPM
-order. A request already at or above entry 1 is sent unchanged,
-including the path that pins UCLK at the top. The bit is clear by
-default, and with it clear the number sent is unchanged. The clamp
-lives in the DCN 3.0 clock manager; other clock managers ignore the
-bit.
-
-With the bit clear, idle still uses 96 MHz at about 16 W, and a GPU load
-reaches 1124 MHz and returns to 96 MHz. With the bit set, at 165 Hz,
-idle stays at 456 MHz and about 23 W, and a load reaches 1124 MHz and
-returns to 456 MHz.
-
-Signed-off-by: Robin van Westrenen <tribbin@gmail.com>
----
-Changes in v5:
-- Correct the DCN scope wording in the kernel-doc and commit message per
-  review: the clamp lives in the DCN 3.0 clock manager, which also
-  serves Dimgrey Cavefish and Beige Goby (3.0.2/3.0.3); Van Gogh
-  (3.0.1) uses a separate clock manager. No logic change; a
-  DCN_VERSION_3_0 check was not added because it would disable the
-  floor on 3.0.2/3.0.3 without benefit.
- .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c |  3 +
- .../display/dc/clk_mgr/dcn30/dcn30_clk_mgr.c  | 58 ++++++++++++++-----
- drivers/gpu/drm/amd/display/dc/dc.h           |  1 +
- drivers/gpu/drm/amd/include/amd_shared.h      |  7 +++
- 4 files changed, 55 insertions(+), 14 deletions(-)
-
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-index f3fe64288..47d9e4b60 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-@@ -793,6 +793,9 @@ static int amdgpu_dm_init(struct amdgpu_device *adev)
- 	if (amdgpu_dc_debug_mask & DC_SKIP_DETECTION_LT)
- 		adev->dm.dc->debug.skip_detection_link_training = true;
- 
-+	if (amdgpu_dc_debug_mask & DC_DISABLE_LOWEST_UCLK)
-+		adev->dm.dc->debug.disable_lowest_uclk = true;
-+
- 	adev->dm.dc->debug.visual_confirm = amdgpu_dc_visual_confirm;
- 
- 	/* TODO: Remove after DP2 receiver gets proper support of Cable ID feature */
-diff --git a/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn30/dcn30_clk_mgr.c b/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn30/dcn30_clk_mgr.c
-index 80bdaf762..b43091125 100644
---- a/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn30/dcn30_clk_mgr.c
-+++ b/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn30/dcn30_clk_mgr.c
-@@ -190,6 +190,35 @@ static int dcn30_get_vco_frequency_from_reg(struct clk_mgr_internal *clk_mgr)
- 	return dc_fixpt_floor(pll_req);
- }
- 
-+static unsigned int dcn3_uclk_min_mhz(struct clk_mgr *clk_mgr_base,
-+			unsigned int requested_mhz)
-+{
-+	struct dc *dc = clk_mgr_base->ctx->dc;
-+	struct clk_bw_params *bw = clk_mgr_base->bw_params;
-+	unsigned int floor;
-+
-+	if (!dc || !dc->debug.disable_lowest_uclk)
-+		return requested_mhz;
-+
-+	if (!bw || bw->clk_table.num_entries < 2)
-+		return requested_mhz;
-+
-+	/* the floor is the next level up; the table is in DPM order */
-+	floor = bw->clk_table.entries[1].memclk_mhz;
-+	if (!floor || requested_mhz >= floor)
-+		return requested_mhz;
-+
-+	return floor;
-+}
-+
-+static void dcn3_send_uclk_hard_min(struct clk_mgr *clk_mgr_base,
-+			struct clk_mgr_internal *clk_mgr, unsigned int requested_mhz)
-+{
-+	uint16_t mhz = (uint16_t)dcn3_uclk_min_mhz(clk_mgr_base, requested_mhz);
-+
-+	dcn30_smu_set_hard_min_by_freq(clk_mgr, PPCLK_UCLK, mhz);
-+}
-+
- static void dcn3_update_clocks(struct clk_mgr *clk_mgr_base,
- 			struct dc_state *context,
- 			bool safe_to_lower)
-@@ -269,12 +298,12 @@ static void dcn3_update_clocks(struct clk_mgr *clk_mgr_base,
- 		if (!clk_mgr_base->clks.p_state_change_support) {
- 			if (dc->clk_mgr->dc_mode_softmax_enabled &&
- 				new_clocks->dramclk_khz <= (int)(dc->clk_mgr->bw_params->dc_mode_softmax_memclk * 1000))
--				dcn30_smu_set_hard_min_by_freq(clk_mgr, PPCLK_UCLK,
--					(uint16_t)dc->clk_mgr->bw_params->dc_mode_softmax_memclk);
-+				dcn3_send_uclk_hard_min(clk_mgr_base, clk_mgr,
-+						dc->clk_mgr->bw_params->dc_mode_softmax_memclk);
- 			else
--				dcn30_smu_set_hard_min_by_freq(clk_mgr, PPCLK_UCLK,
--					(uint16_t)clk_mgr_base->bw_params->clk_table.entries[
--						clk_mgr_base->bw_params->clk_table.num_entries - 1].memclk_mhz);
-+				dcn3_send_uclk_hard_min(clk_mgr_base, clk_mgr,
-+						clk_mgr_base->bw_params->clk_table.entries[
-+							clk_mgr_base->bw_params->clk_table.num_entries - 1].memclk_mhz);
- 		}
- 	}
- 
-@@ -287,7 +316,8 @@ static void dcn3_update_clocks(struct clk_mgr *clk_mgr_base,
- 	/* set UCLK to requested value if P-State switching is supported, or to re-enable P-State switching */
- 	if (clk_mgr_base->clks.p_state_change_support &&
- 			(update_uclk || !clk_mgr_base->clks.prev_p_state_change_support))
--		dcn30_smu_set_hard_min_by_freq(clk_mgr, PPCLK_UCLK, (uint16_t)khz_to_mhz_ceil(clk_mgr_base->clks.dramclk_khz));
-+		dcn3_send_uclk_hard_min(clk_mgr_base, clk_mgr,
-+				khz_to_mhz_ceil(clk_mgr_base->clks.dramclk_khz));
- 
- 	if (should_set_clock(safe_to_lower, new_clocks->dppclk_khz, clk_mgr_base->clks.dppclk_khz)) {
- 		if (clk_mgr_base->clks.dppclk_khz > new_clocks->dppclk_khz)
-@@ -368,15 +398,15 @@ static void dcn3_set_hard_min_memclk(struct clk_mgr *clk_mgr_base, bool current_
- 
- 	if (current_mode) {
- 		if (clk_mgr_base->clks.p_state_change_support)
--			dcn30_smu_set_hard_min_by_freq(clk_mgr, PPCLK_UCLK,
--					(uint16_t)khz_to_mhz_ceil(clk_mgr_base->clks.dramclk_khz));
-+			dcn3_send_uclk_hard_min(clk_mgr_base, clk_mgr,
-+					khz_to_mhz_ceil(clk_mgr_base->clks.dramclk_khz));
- 		else
--			dcn30_smu_set_hard_min_by_freq(clk_mgr, PPCLK_UCLK,
--					(uint16_t)clk_mgr_base->bw_params->clk_table.entries[
--							clk_mgr_base->bw_params->clk_table.num_entries - 1].memclk_mhz);
-+			dcn3_send_uclk_hard_min(clk_mgr_base, clk_mgr,
-+					clk_mgr_base->bw_params->clk_table.entries[
-+						clk_mgr_base->bw_params->clk_table.num_entries - 1].memclk_mhz);
- 	} else {
--		dcn30_smu_set_hard_min_by_freq(clk_mgr, PPCLK_UCLK,
--				(uint16_t)clk_mgr_base->bw_params->clk_table.entries[0].memclk_mhz);
-+		dcn3_send_uclk_hard_min(clk_mgr_base, clk_mgr,
-+				clk_mgr_base->bw_params->clk_table.entries[0].memclk_mhz);
- 	}
- }
- 
-@@ -408,7 +438,7 @@ static void dcn3_set_min_memclk(struct clk_mgr *clk_mgr_base, unsigned int memcl
- 
- 	if (!clk_mgr->smu_present)
- 		return;
--	dcn30_smu_set_hard_min_by_freq(clk_mgr, PPCLK_UCLK, (uint16_t)memclk_mhz);
-+	dcn3_send_uclk_hard_min(clk_mgr_base, clk_mgr, memclk_mhz);
- }
- 
- /* Get current memclk states, update bounding box */
-diff --git a/drivers/gpu/drm/amd/display/dc/dc.h b/drivers/gpu/drm/amd/display/dc/dc.h
-index d30cb747d..385fcd4a2 100644
---- a/drivers/gpu/drm/amd/display/dc/dc.h
-+++ b/drivers/gpu/drm/amd/display/dc/dc.h
-@@ -1247,6 +1247,7 @@ struct dc_debug_options {
- 	uint32_t fixed_vs_aux_delay_config_wa;
- 	bool force_disable_subvp;
- 	bool force_subvp_mclk_switch;
-+	bool disable_lowest_uclk;
- 	bool allow_sw_cursor_fallback;
- 	unsigned int force_subvp_num_ways;
- 	unsigned int force_mall_ss_num_ways;
-diff --git a/drivers/gpu/drm/amd/include/amd_shared.h b/drivers/gpu/drm/amd/include/amd_shared.h
-index db24bacb8..792c8b4f2 100644
---- a/drivers/gpu/drm/amd/include/amd_shared.h
-+++ b/drivers/gpu/drm/amd/include/amd_shared.h
-@@ -418,6 +418,13 @@ enum DC_DEBUG_MASK {
- 	 * @DC_SKIP_DETECTION_LT: (0x200000) If set, skip detection link training
- 	 */
- 	DC_SKIP_DETECTION_LT = 0x200000,
-+
-+	/**
-+	 * @DC_DISABLE_LOWEST_UCLK: (0x400000) If set, do not use the lowest
-+	 * UCLK level. Implemented in the DCN 3.0 clock manager; other clock
-+	 * managers ignore the bit.
-+	 */
-+	DC_DISABLE_LOWEST_UCLK = 0x400000,
- };
- 
- enum amd_dpm_forced_level;
--- 
-2.47.3
-
+>         if (!native_mode->clock) {
+>                 DRM_DEBUG_KMS("No LVDS native mode details, disabling RMX=
+\n");
+>                 radeon_encoder->rmx_type =3D RMX_OFF;
+>
+> --
+> 2.43.0
+>
