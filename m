@@ -2,45 +2,139 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84D89606A31D
-	for <amd-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 15:52:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BB33606A327
+	for <amd-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 16:06:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eFjOCm1M
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=P0KQ3YmH
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 24A5510EBDF;
-	Mon, 14 Dec 2026 15:52:27 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7992E10EBDF
- for <amd-gfx@lists.freedesktop.org>; Mon, 14 Dec 2026 15:52:21 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 5BC1060CC8;
- Mon, 14 Dec 2026 15:52:20 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0DF61F01564;
- Mon, 14 Dec 2026 15:52:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797263540;
- bh=y1vawBocHlA+a5wEFkTSpxX5iTvTUEJLZB1DOpHQWa8=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=eFjOCm1M3RKwP0P16nwcuauAFjrwrTYQ+taMe/+hB5g1yVgYvyCAk1Z4naOTJxYvK
- eLS6LVtt4WIfLDoZXA2PZBYctvKqTR4rxw9PWJC1V6Wr1OAIDplS2dpdBcC5kWtuNP
- 0CaA693nDoRU+nOP7F3jrKi3bPwYbsVS2pN3btyn6GCykfUFA8eRekheWJj08oU/gl
- UpNgxpmTM1uGO+SpB/YaRX2NUqB67RUM9TDz0CYlaqvWATvMWuWdr/rEfik8kL9ZXo
- NB6fZP//E5OKfd5xM0XguZbKjMXKLt9y+lM2NVNIT+GimJVXR8JKCQB2FepnZVV2Uy
- vuTGbsonHAucA==
-Message-ID: <sashiko-outbox-268934@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/3] drm/amd/display: Debounce HDMI HPD disconnects for
- sinks with the HPD pulse quirk
-To: =?utf-8?b?Wm9sdMOhbiBCw7ZzesO2cm3DqW55aQ==?= <zboszor@gmail.com>,
- amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261214150703.1702299-3-zboszor@gmail.com>
-References: <20261214150703.1702299-1-zboszor@gmail.com>
- <20261214150703.1702299-3-zboszor@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id B4CF710F789;
+	Mon, 14 Dec 2026 16:06:16 +0000 (UTC)
+Received: from BL0PR03CU003.outbound.protection.outlook.com
+ (mail-eastusazon11012040.outbound.protection.outlook.com [52.101.53.40])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 12C1410F796;
+ Mon, 14 Dec 2026 16:06:10 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=THJosZg0SpWxTnd6wuLzoIXkui83sfAViYUfLmBK/6PEwEirHM93GxXwNN13zbZxOh9nMCApuM2SXMrRcMD3DE243evHqHZBSM2X4BpJtIU9pA2Bf1Hbl+qsWWKw3KVlCQFSQYkSDLMxzDbtnvu/cBT8jPGto/9KTlTNvQCJHzdsufDnCPNrsosWaSYk8+K0siao1/eDaFTsizDXAnTCoFu1+Wy7KhbOB169ue6XiVgdCh65JVD74fcIoNGl5dZrEYVTvRkdNQHH6jDuY8WGzw3jGweLI2QUJ2dBq9McQ58mf/noMlVa5/1CGXF8jUeJYoYj7cEKxSOR6657Q/TH+w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=YDDNRMCiO9fsJk0/HSlVLIvIM4+A40q3f/EPfog7pHI=;
+ b=GuZm/TdFIsph0KtQ7ha0D0qZ9KKv5YOmHWvMtzTLQem5K0tUcA0BT1rf2NTW4UWSvc5TpU9TVxyvO9jlz4Ml+Amqwg+NwUM7WA6oVVwNZhZhNGKdm1Hd+ps3wYkRwCFMVsDfjKk/0sxmS0cABZv6jUMfbr2sJVn4iP+W2pVCAltfuGCaCtb35hE/g38PUl1AONgCdOTvsDtra29eJOO0YbzfzwmlGnkl+x7qS3+kiXSRe9riKuTctsXXDZPpW4XFR3VrKJYcRiufOk3GfgUgrSiIS1uXf4LCoAvEIwU4h/Nzomd8uXTWrYdl8IUPDBwGWO+QOdT2gt98PDiXBZ51uQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=YDDNRMCiO9fsJk0/HSlVLIvIM4+A40q3f/EPfog7pHI=;
+ b=P0KQ3YmHYrnwFjpLHbUKGpUVtk8/76vgdn0hmlps1YNypVjzHP51gyA8EC48ETo+QXY9l+t6l02RuJkpPpjVTB+6UKJk8BKos+cuOc/Q4bgAvip1joztdZe2jtP/YWzsgDDEdFYl8p7xUZnDRzI76jmi+DgPUe6ikfvNeaRY1QM=
+Received: from SN7PR12MB8769.namprd12.prod.outlook.com (2603:10b6:806:34b::12)
+ by DS7PR12MB8274.namprd12.prod.outlook.com (2603:10b6:8:da::13) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.18; Mon, 14 Dec
+ 2026 16:05:53 +0000
+Received: from SN7PR12MB8769.namprd12.prod.outlook.com
+ ([fe80::e094:b6a7:4598:8f1a]) by SN7PR12MB8769.namprd12.prod.outlook.com
+ ([fe80::e094:b6a7:4598:8f1a%4]) with mapi id 15.21.0709.014; Mon, 14 Dec 2026
+ 16:05:53 +0000
+From: "Deucher, Alexander" <Alexander.Deucher@amd.com>
+To: Matt Turner <mattst88@gmail.com>, "Koenig, Christian"
+ <Christian.Koenig@amd.com>, David Airlie <airlied@gmail.com>, Simona Vetter
+ <simona@ffwll.ch>, "Pelloux-Prayer, Pierre-Eric"
+ <Pierre-eric.Pelloux-prayer@amd.com>, "Ma, Le" <Le.Ma@amd.com>, "Lazar, Lijo"
+ <Lijo.Lazar@amd.com>, "Xiao, Jack" <Jack.Xiao@amd.com>, "Zhang, Hawking"
+ <Hawking.Zhang@amd.com>
+CC: "amd-gfx@lists.freedesktop.org" <amd-gfx@lists.freedesktop.org>,
+ "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, Jatin Kataria
+ <jkataria@netflix.com>
+Subject: RE: [PATCH v3 2/2] drm/amdgpu: don't unmap legacy queues through MES
+ during reset
+Thread-Topic: [PATCH v3 2/2] drm/amdgpu: don't unmap legacy queues through MES
+ during reset
+Thread-Index: AQHdi9bHu87b5SyNTk2Xs5qFj5vz6LdcscdA
+Date: Mon, 14 Dec 2026 16:05:52 +0000
+Message-ID: <SN7PR12MB8769562AE73A95BB07D48E88F7502@SN7PR12MB8769.namprd12.prod.outlook.com>
+References: <20261214-amdgpu-devcoredump-fixes-v3-0-27bdb51dc5af@gmail.com>
+ <20261214-amdgpu-devcoredump-fixes-v3-2-27bdb51dc5af@gmail.com>
+In-Reply-To: <20261214-amdgpu-devcoredump-fixes-v3-2-27bdb51dc5af@gmail.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+msip_labels: MSIP_Label_2d0b1989-8fc8-4a69-bcac-d46889461ba5_Enabled=True;
+ MSIP_Label_2d0b1989-8fc8-4a69-bcac-d46889461ba5_SiteId=3dd8961f-e488-4e60-8e11-a82d994e183d;
+ MSIP_Label_2d0b1989-8fc8-4a69-bcac-d46889461ba5_SetDate=2026-12-14T16:04:06.0000000Z;
+ MSIP_Label_2d0b1989-8fc8-4a69-bcac-d46889461ba5_Name=AMD Public
+ v26; MSIP_Label_2d0b1989-8fc8-4a69-bcac-d46889461ba5_ContentBits=3;
+ MSIP_Label_2d0b1989-8fc8-4a69-bcac-d46889461ba5_Method=Privileged
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: SN7PR12MB8769:EE_|DS7PR12MB8274:EE_
+x-ms-office365-filtering-correlation-id: cfd66f91-e5dd-4dbe-71e3-08df59fc210a
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;
+ ARA:13230040|376014|23010399003|366016|1800799024|4143699003|5023799004|11063799006|261021121427099003|261026140227099003|261022105027099003|261022075727099003|261026121527099003|261009223027099003|261021123027099003|921020|18002099003|22082099003|56012099006|261028144727099003|261102123227099003|38070700021|10067099003;
+x-microsoft-antispam-message-info: ZVS1Jrkf8m3LXK/LhSrMrcH5G6OscF11T1vrmwdwz1WIwU5mo9D3MmThoDXlH3+oV689sBI7QdqWOB+AlKBJEDIO3/blLEU6j9Q7djapI8XSZRJl8YRTlVDZTnawjBGGXwToAipWGNfqtShRRhOYlldFe2SvUdail7S60R3aUwx/jQeckk0iuPMbT8XvxOE0aXb3lUopI5lbayfGBthMBx01pl12o4F+Qc+zpVbXfspre92MbTdfoViGZTfGgEfbDsljj0u/D7k673AUnwVSsoW1okOSPr8JYAWkod6HXtyTT5c0Rd+xS2V68kVGFVSRRrMqYtYZSt2LAhMPXikqdjrEA6naA20jv9c6IMGhKAIiWkZmJvidGOvnt/lT6FMyDcL8vY0VUi6GHl+QZaCWX7dKe4rBXZ0ho4BSCiy6yv2MXI8Gye8FqRWIrzgpphpav6YakHdku1iBVSPXI2carQVeCIVDKOHycaugEqDp6dnLG929Vv3aVWbMPBJn7yaZUWScXAqAzDZHggJHToJl5wbG5DNKX2HjSCO8R52mhh6yB7JLKAJkjLuRrmIk+kk0L0NuYQ24Vrta5EcqeRP7SjzkA+sFWWMJ7mb+F154ppRSIXoNoy8okQikB69NDfRyI3b+MhqUxJcT7ScHyyvZRHoq1KPlYyUZPd18vXBUVoUyLJN9OfJSYEDM03BVYzT4vQQW5HNTGndwe8F8pKPZEYj2DjH9B10eW6YqQ4DVEVVAnS2HwFqmog08aJd3j51G
+x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:SN7PR12MB8769.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(376014)(23010399003)(366016)(1800799024)(4143699003)(5023799004)(11063799006)(261021121427099003)(261026140227099003)(261022105027099003)(261022075727099003)(261026121527099003)(261009223027099003)(261021123027099003)(921020)(18002099003)(22082099003)(56012099006)(261028144727099003)(261102123227099003)(38070700021)(10067099003);
+ DIR:OUT; SFP:1101; 
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?utf-8?B?UG5WZUcvYzdidi8vRlVhUVlYZGs2Mzk0ckp4VkFJc25hd0c0eGljRU1nTk5n?=
+ =?utf-8?B?STVnOUQ3dmlsMGJNd1pvZjhKa2hQUWx3R25OMklnZjhPY3lTT1FZSlp2WlRH?=
+ =?utf-8?B?Q0M3cjhVVTRKSmhpTkRSMXllZWErbDBPQmFmYTY5OU1wcTNvejhrL20wdlNO?=
+ =?utf-8?B?YjVtdzZhaTNzZzBDUzV2VlJ3Lzl4MzZiUTN1MVpVc1dTMU1sWU5VaGtMYXp1?=
+ =?utf-8?B?ek1vcHF3ZS9jSitDdlQ1NllIUU1UTURZaExsSjM0N1BGT0FNMm1YL0FvaURC?=
+ =?utf-8?B?bTFhZmF0QXpKOU9VdHFySTZiclZDeVVNSDhJcS9QRTNmYzZYS1FyZDNwMkd0?=
+ =?utf-8?B?SEVzRnFGZEtINzlVeHhRYk5LdTlJTTZrV1BzZlM3ajQrcG0vTEIzempyZVZC?=
+ =?utf-8?B?Z1FOZHducVhNWGtlblBWcVVvZ2pwU3NLamtWUFFaSTZPUkUrUXc3ZlBIZldI?=
+ =?utf-8?B?OG0wcG52bmp1RkwwN0pRL01aUFVOTHB1UENDVW9tOFNMdnMva1ZZUEZIT1Z3?=
+ =?utf-8?B?cGkxREhMdW1rdXlVbmxzQTJYWW9JL3U1VzdUenphNzRPclVFVXcrVG1ITlk3?=
+ =?utf-8?B?T0lDcU92QzF1OWEveXVYYkZWWG4vblZQUi9GZ0x3MHUycyt6YjZiYWd0QzBH?=
+ =?utf-8?B?RFpUS1BpeTFQeERVYjI4eG9BS2piUk56clpUV3lwQ0NUa0M5TG5vZ3Z2NC9B?=
+ =?utf-8?B?N0FuN013Zkt0TmpzWWdRQkR3QUlpUjByRmtqaVdkL3NuRUt3dnFiY0JYV0Ux?=
+ =?utf-8?B?REZyY2V4Vmx4STdCK0tCWnhvQnJRSzc1RytFQVBiVTBsV0xLczh3N2ljZ0E2?=
+ =?utf-8?B?NExULzFTdXYwVkF4OEpxK1VqWmRNWklPbDkrUDI3UTNmWFlnUFAyTmFJOWhG?=
+ =?utf-8?B?ZEJKbWJ1OTFyL0lXTWg1akh5UjAwS1VuZ0RjSldFME1yeXpsNUdBbWNHT1JE?=
+ =?utf-8?B?SFg0MkdmSFZJZGNTT0xRRnBadExmYUphd3ZJYW9IRGt0SitkYk9jREg2QkQx?=
+ =?utf-8?B?Zkpac0lhbGkxWVhyTFNONjFTUmEvK2FibERsQnhiYlZNRzNjTmRkWXJsRVJM?=
+ =?utf-8?B?UkY1cUFYNFFrWTc1QWFyNGtHMThocEtHbXVXS2kveEwvZVB3My8yVmFVYW5n?=
+ =?utf-8?B?QXVhMGdsVEZaZmhIMXQ1TkV0Z1J6V215MFJsZDZudGZOYjkwUFJDcmdURzl1?=
+ =?utf-8?B?bXdWSS93d0JXa1pTYTRTRUw5anpqblp5Wi9lUG1zaFZkZkU5TExRbGNQamd2?=
+ =?utf-8?B?S2hhdFBYRDZJQUd1bUI5MXZnL2tUMDlON2tTRDUvRVBTYkRFbS9IeXhoMEFY?=
+ =?utf-8?B?Qi9oVkU4elBjZkNQd0xLZ2o1dmtxeVpUQ2g0TlRJNjdKMGd2c2VUV2wrZGpR?=
+ =?utf-8?B?YzVOb09SQzFYR1JoR2tUT1RxRWF3UU04RGljSStJNjZlc0wvM2lpOFJFMk9U?=
+ =?utf-8?B?SXI3ZFp4Kyt6aUJmeGNkUnZvalhJbGw3WUJhSUtXRDBLT0huMUJTbk43RHpt?=
+ =?utf-8?B?amNhN3NCd3BMRTJxWmlwTWJjMlAxRUdnN3lvMDFJSHMveUh4bWpYaStGSTc4?=
+ =?utf-8?B?azJoQUJ5V1paT2k2TTg5M2FZWU9lcjlWWTRyTkdlZEFUaUpaWi9wSTRvb3Rz?=
+ =?utf-8?B?RXJZNk80OHBjcDVwZi8zYUovcFlPRmsvNGFjYjJqUDhZTTdqTlBoOUVPOSt6?=
+ =?utf-8?B?QmZMdThWbWE5aWxGcUJGcHlPelh4eUdWQ3lyZXdMZGtaS2JBcExWUEZVNlpL?=
+ =?utf-8?B?cXM2VWdaL1dvdmlpTmlyUjRCYWwxUXFkc0JiOFpWMWdOUENGSDFiSm80T2dJ?=
+ =?utf-8?B?TUQ5c292Z3k5Sm5WZEl1UTBtUnh4UGtuNlpVZnlYbFpOUXA3MU92Q3ZueVBz?=
+ =?utf-8?B?VEZjbG1rbTJNWndyV1NUcGFGM1VjM3p5cFk3VW9EclcyM1hacnNLUlNLdmto?=
+ =?utf-8?B?K0s3QTVNOFdYazE5L0xxNithNEVQalhxZytFeThxNkFTMm8rL2NFaUQ5OHpH?=
+ =?utf-8?B?dzcrUU12YTRpR3VYNVFvMjFOOUYwMktiN0FjU1BBSDQzVkx1cmUwTkthV3J5?=
+ =?utf-8?B?d3VOeEN1VFdtbXNtckZCbkhDVGs1NGpSb3BlV25uaGVxVTRwQVBtdEFvT21S?=
+ =?utf-8?B?Uk5RNzkzUkZrYlB3VTA0Z2h2QVZrMnFHa1pNVk9Mc1NMZ2tKUHAwcnNEb1FJ?=
+ =?utf-8?B?Ym5BdTBGMWw3TEVXUFV6QjNzMmhKS3BvOHRNaU9wY2pTWTNzdVYrd29ZOElM?=
+ =?utf-8?B?ZmV5RGU4K00xeFdITUExb0ZRUnAvRXZ0bFNENFowMjFTM3ZpUTNWQTJNakR0?=
+ =?utf-8?Q?pKn4br2YmiaDEOJevF?=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 15:52:19 +0000
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: SN7PR12MB8769.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: cfd66f91-e5dd-4dbe-71e3-08df59fc210a
+X-MS-Exchange-CrossTenant-originalarrivaltime: 14 Dec 2026 16:05:53.0490 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: 8IfyxXNOteWQLdWURlUfr0uacjyoXRVbO7K92j2WosrTuDM6zUHYjC0A0YxjNOSzwc0oImZHK2ldpWxxCVwMUg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR12MB8274
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,186 +144,102 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] drm/amd/display: dc_lock deadlock in handle_hpd_irq_helper()
-  during GPU reset
-- [Medium] drm/amd/display: unlocked display_info.quirks read in
-  handle_hpd_irq_helper()
-- [Medium] drm/amd/display: quirk debounce misses DP++/DVI-to-HDMI sinks
-- [Low] drm/amd/display: amdgpu_dm_connector_destroy() inspects private
-  work.func
-- [Low] drm/amd/display: hdmi_hpd_debounce_delay_ms=3D0 no longer disables
-  quirk
---
-
-commit 644ad966dac2c98a7d58616e9fa067ca3c9f7d5e
-Author: Zolt=C3=A1n B=C3=B6sz=C3=B6rm=C3=A9nyi <zboszor@gmail.com>
-
-drm/amd/display: Debounce HDMI HPD disconnects for sinks with the HPD pulse=
- quirk
-
-This commit enables a 2000 ms HDMI HPD disconnect debounce for sinks
-flagged with DRM_EDID_QUIRK_HDMI_HPD_PULSE when the module parameter is
-unset, and initializes the debounce delayed_work for every connector.
-
-Link: https://gitlab.freedesktop.org/drm/amd/-/work_items/6018
-
-> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c =
-b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-> index 74f54c89d71ab..cd93b3d60cdb8 100644
-> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-> @@ -2013,7 +2013,7 @@ STATIC_IFN_KUNIT void amdgpu_dm_connector_destroy(s=
-truct drm_connector *connecto
->  		drm_dp_mst_topology_mgr_destroy(&aconnector->mst_mgr);
-> =20
->  	/* Cancel and flush any pending HDMI HPD debounce work */
-> -	if (aconnector->hdmi_hpd_debounce_delay_ms) {
-> +	if (aconnector->hdmi_hpd_debounce_work.work.func) {
->  		cancel_delayed_work_sync(&aconnector->hdmi_hpd_debounce_work);
->  		if (aconnector->hdmi_prev_sink) {
->  			dc_sink_release(aconnector->hdmi_prev_sink);
-
-[Severity: Low]
-Should this avoid inspecting the private work.func field of
-struct delayed_work?
-
-work.func is an internal workqueue implementation detail, so checking it
-couples the driver to the internal struct layout.  Tracking
-initialization with a driver-owned boolean, or initializing
-hdmi_hpd_debounce_work before the fallible atomic_create_state() return
-in amdgpu_dm_connector_init_helper() (and in KUnit destroy test
-helpers), would avoid reaching into workqueue internals.
-
-[ ... ]
-
-> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c b/driv=
-ers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c
-> index 30db276ec78b4..ed0ce5483fb53 100644
-> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c
-> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c
-> @@ -1416,7 +1418,12 @@ STATIC_IFN_KUNIT void handle_hpd_irq_helper(struct=
- amdgpu_dm_connector *aconnect
->  	/*
->  	 * Check for HDMI disconnect with debounce enabled.
->  	 */
-> -	debounce_required =3D (aconnector->hdmi_hpd_debounce_delay_ms > 0 &&
-> +	debounce_delay_ms =3D aconnector->hdmi_hpd_debounce_delay_ms;
-> +	if (!debounce_delay_ms &&
-> +	    drm_edid_has_quirk(connector, DRM_EDID_QUIRK_HDMI_HPD_PULSE))
-> +		debounce_delay_ms =3D AMDGPU_DM_HDMI_HPD_QUIRK_DEBOUNCE_MS;
-
-[Severity: Low]
-Does treating debounce_delay_ms =3D=3D 0 as unset break the documented
-0-to-disable contract for amdgpu.hdmi_hpd_debounce_delay_ms?
-
-amdgpu_drv.c declares hdmi_hpd_debounce_delay_ms as a uint and documents
-0 as disabling debouncing.  Overriding 0 with 2000 ms for quirked sinks
-contradicts that description and leaves users no way to disable
-debouncing if an EDID matches by mistake.  Switching the parameter to an
-int with -1 for auto and 0 to disable (like nearby amdgpu parameters
-such as rebar or user_queue) would preserve a way to opt out.
-
-[Severity: Medium]
-Can drm_edid_has_quirk() race with concurrent EDID updates to
-connector->display_info.quirks?
-
-handle_hpd_irq_helper() holds only aconnector->hpd_lock here, not
-dev->mode_config.mutex which protects connector->display_info.  A
-concurrent DRM_IOCTL_MODE_GETCONNECTOR probe updates display_info under
-mode_config.mutex without taking hpd_lock:
-
-CPU0                              CPU1
-handle_hpd_irq_helper()           drm_helper_probe_single_connector_modes()
-  lock(&aconnector->hpd_lock)       lock(&dev->mode_config.mutex)
-                                    ...
-                                      update_display_info()
-                                        drm_reset_display_info()
-                                          info->quirks =3D 0
-                                        clear_eld()  (sleeps on eld_mutex)
-  drm_edid_has_quirk()
-    reads info->quirks =3D=3D 0  <-- data race, skips debounce
-                                        info->quirks =3D edid_get_quirks(..=
-.)
-
-If the read lands during that window, handle_hpd_irq_helper() sees
-quirks =3D=3D 0, skips debouncing, and tears down the HDMI link.  Caching
-the quirk flag on aconnector under hpd_lock avoids both the data race
-and an ABBA lock inversion with amdgpu_dm_connector_poll(), which
-acquires hpd_lock while holding mode_config.mutex.
-
-> +
-> +	debounce_required =3D (debounce_delay_ms > 0 &&
->  			      dc_is_hdmi_signal(aconnector->dc_link->connector_signal) &&
->  			      new_connection_type =3D=3D dc_connection_none &&
->  			      aconnector->dc_link->local_sink !=3D NULL);
-
-[Severity: Medium]
-Does checking aconnector->dc_link->connector_signal miss quirked HDMI
-sinks attached through passive DP++ or DVI-to-HDMI adapters?
-
-link->connector_signal is fixed to the physical port type in
-construct_phy() (SIGNAL_TYPE_DISPLAY_PORT or DVI), while passive DP++
-and DVI-to-HDMI adapters drive TMDS directly and set
-local_sink->sink_signal to SIGNAL_TYPE_HDMI_TYPE_A.  Checking
-dc_is_hdmi_signal(aconnector->dc_link->local_sink->sink_signal) instead
-would let the quirk trigger on those connections as well.
-
-[ ... ]
-
-> @@ -1454,7 +1461,7 @@ STATIC_IFN_KUNIT void handle_hpd_irq_helper(struct =
-amdgpu_dm_connector *aconnect
->  		/* Schedule delayed detection. */
->  		if (mod_delayed_work(system_percpu_wq,
->  				 &aconnector->hdmi_hpd_debounce_work,
-> -				 msecs_to_jiffies(aconnector->hdmi_hpd_debounce_delay_ms)))
-> +				 msecs_to_jiffies(debounce_delay_ms)))
->  			drm_dbg_kms(dev, "HDMI HPD: Re-scheduled debounce work\n");
-
-[Severity: High]
-Can enabling the debounce_required branch by default for quirked HDMI
-sinks deadlock GPU reset on adev->dm.dc_lock?
-
-Just above this mod_delayed_work() call, handle_hpd_irq_helper() takes
-dc_lock unconditionally, unlike the sibling else branch which skips the
-lock when amdgpu_in_reset(adev) is true:
-
-drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c:handle_hpd_irq_helper=
-() {
-    ...
-	scoped_guard(mutex, &adev->dm.dc_lock) {
-		aconnector->hdmi_prev_link_state_valid =3D
-			aconnector->dc_link->link_state_valid;
-	}
-    ...
-}
-
-During GPU reset, dm_suspend() holds dm->dc_lock across
-amdgpu_dm_commit_zero_streams() and amdgpu_dm_irq_suspend(), which
-flushes the HPD workqueue:
-
-CPU0                              CPU1
-dm_suspend()                      handle_hpd_irq()
-  lock(&dm->dc_lock)                handle_hpd_irq_helper()
-  amdgpu_dm_commit_zero_streams()     /* debounce_required =3D=3D true */
-  amdgpu_dm_irq_suspend()             lock(&adev->dm.dc_lock)  <-- blocks
-    flush_work(&handler->work)  <-- waits for CPU1
-
-This hangs GPU reset recovery indefinitely whenever a quirked HDMI sink
-triggers an HPD disconnect during reset.  Guarding the dc_lock
-acquisition with !amdgpu_in_reset(adev), matching the sibling else
-branch, would avoid the deadlock.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214150703.1702=
-299-1-zboszor@gmail.com?part=3D3
+UHVibGljDQoNCj4gLS0tLS1PcmlnaW5hbCBNZXNzYWdlLS0tLS0NCj4gRnJvbTogTWF0dCBUdXJu
+ZXIgPG1hdHRzdDg4QGdtYWlsLmNvbT4NCj4gU2VudDogTW9uZGF5LCBEZWNlbWJlciAxNCwgMjAy
+NiA5OjI0IEFNDQo+IFRvOiBEZXVjaGVyLCBBbGV4YW5kZXIgPEFsZXhhbmRlci5EZXVjaGVyQGFt
+ZC5jb20+OyBLb2VuaWcsIENocmlzdGlhbg0KPiA8Q2hyaXN0aWFuLktvZW5pZ0BhbWQuY29tPjsg
+RGF2aWQgQWlybGllIDxhaXJsaWVkQGdtYWlsLmNvbT47IFNpbW9uYQ0KPiBWZXR0ZXIgPHNpbW9u
+YUBmZndsbC5jaD47IFBlbGxvdXgtUHJheWVyLCBQaWVycmUtRXJpYyA8UGllcnJlLWVyaWMuUGVs
+bG91eC0NCj4gcHJheWVyQGFtZC5jb20+OyBNYSwgTGUgPExlLk1hQGFtZC5jb20+OyBMYXphciwg
+TGlqbw0KPiA8TGlqby5MYXphckBhbWQuY29tPjsgWGlhbywgSmFjayA8SmFjay5YaWFvQGFtZC5j
+b20+OyBaaGFuZywgSGF3a2luZw0KPiA8SGF3a2luZy5aaGFuZ0BhbWQuY29tPg0KPiBDYzogYW1k
+LWdmeEBsaXN0cy5mcmVlZGVza3RvcC5vcmc7IGRyaS1kZXZlbEBsaXN0cy5mcmVlZGVza3RvcC5v
+cmc7IGxpbnV4LQ0KPiBrZXJuZWxAdmdlci5rZXJuZWwub3JnOyBNYXR0IFR1cm5lciA8bWF0dHN0
+ODhAZ21haWwuY29tPjsgSmF0aW4gS2F0YXJpYQ0KPiA8amthdGFyaWFAbmV0ZmxpeC5jb20+DQo+
+IFN1YmplY3Q6IFtQQVRDSCB2MyAyLzJdIGRybS9hbWRncHU6IGRvbid0IHVubWFwIGxlZ2FjeSBx
+dWV1ZXMgdGhyb3VnaCBNRVMNCj4gZHVyaW5nIHJlc2V0DQo+DQo+IENvbW1pdCBmN2ZiOWQ2Nzdm
+YWYgKCJkcm0vYW1kZ3B1L21lczEyOiBmaXggc3VzcGVuZCBpc3N1ZSIpIGFkZGVkIGEgTUVTDQo+
+IGJyYW5jaCB0byBhbWRncHVfZ2Z4X2Rpc2FibGVfa2NxKCkgYW5kIGFtZGdwdV9nZnhfZGlzYWJs
+ZV9rZ3EoKSB0aGF0DQo+IHVubWFwcyB0aGUgbGVnYWN5IHF1ZXVlcyB0aHJvdWdoIE1FUyBhbmQg
+cmV0dXJucyBiZWZvcmUgdGhlIEtJUSBwYXRoLA0KPiBieXBhc3NpbmcgaXRzIGNoZWNrIHRoYXQg
+c2tpcHMgdGhlIHVubWFwIGFmdGVyIGEgam9iIGhhbmcuIFRoYXQgY2hlY2sgbGF0ZXINCj4gYmVj
+YW1lIGFtZGdwdV9pbl9yZXNldCgpLCBpbiBjb21taXQgN2IxZWJiZTg1NmZjDQo+ICgiZHJtL2Ft
+ZGdwdTogQXZvaWQga2NxIGRpc2FibGUgZHVyaW5nIHJlc2V0IikgZm9yDQo+IGFtZGdwdV9nZnhf
+ZGlzYWJsZV9rY3EoKSBhbmQgaW4gY29tbWl0IDExODE1YmIwZTMwOSAoImRybS9hbWRncHU6DQo+
+IHBhcnRpYWxseSByZXZlcnQgInJlZHVjZSByZXNldCB0aW1lIiIpIGZvciBhbWRncHVfZ2Z4X2Rp
+c2FibGVfa2dxKCksIHNpbmNlIHRoZQ0KPiByZXNldCB0ZWFycyBkb3duIGFuZCByZWJ1aWxkcyB0
+aGUgcXVldWVzIGFueXdheS4gVGhlIE1FUyBicmFuY2ggbmV2ZXIgZ290IGENCj4gY2hlY2sgYXQg
+YWxsLg0KPg0KPiBXaGVuIE1FUyBpcyBodW5nLCBlYWNoIG9mIHRob3NlIHVubWFwIHJlcXVlc3Rz
+IHdhaXRzIG91dCB0aGUgTUVTIHN1Ym1pc3Npb24NCj4gdGltZW91dCBvZiBhYm91dCAyLjEgc2Vj
+b25kcyBiZWZvcmUgZmFpbGluZywgYW5kIHRoZSBmYWlsdXJlIGlzIGlnbm9yZWQsIHNvDQo+IHJl
+Y292ZXJ5IHN0YWxscyBmb3IgdGhhdCBsb25nIHBlciBxdWV1ZSBmb3Igbm90aGluZy4NCj4NCj4g
+U2tpcCB0aGUgTUVTIHVubWFwIGR1cmluZyByZXNldCBhcyB3ZWxsLCBtYXRjaGluZyB0aGUgS0lR
+IHBhdGguDQo+DQo+IFdpdGggYW1kZ3B1X3VzZXJfcXVldWU9MiwgZ2Z4X3YxMV8wX2NwX3Jlc3Vt
+ZSgpIG1hcHMgYSBnZnggcmluZyBmb3IgYQ0KPiBtb21lbnQgdG8gc2V0IHVwIHRoZSBjbGVhciBz
+dGF0ZSwgdGhlbiB1bm1hcHMgaXQgYWdhaW4gc28gdGhhdCBpdHMgSFFEIGlzIGZyZWUNCj4gZm9y
+IHVzZXIgcXVldWVzLiBUaGF0IHJ1bnMgYWZ0ZXIgYSByZXNldCB0b28sIHdoZW4gTUVTIGlzIGJh
+Y2sgdXAsIGFuZCBoYXMgdG8NCj4gaGFwcGVuIHRoZW4gYXMgd2VsbCwgc28gZG8gaXQgdGhyb3Vn
+aCBNRVMgZGlyZWN0bHkuDQo+DQo+IEZpeGVzOiBmN2ZiOWQ2NzdmYWYgKCJkcm0vYW1kZ3B1L21l
+czEyOiBmaXggc3VzcGVuZCBpc3N1ZSIpDQo+IFN1Z2dlc3RlZC1ieTogSmF0aW4gS2F0YXJpYSA8
+amthdGFyaWFAbmV0ZmxpeC5jb20+DQo+IEFja2VkLWJ5OiBQaWVycmUtRXJpYyBQZWxsb3V4LVBy
+YXllciA8cGllcnJlLWVyaWMucGVsbG91eC1wcmF5ZXJAYW1kLmNvbT4NCj4gU2lnbmVkLW9mZi1i
+eTogTWF0dCBUdXJuZXIgPG1hdHRzdDg4QGdtYWlsLmNvbT4NCj4gLS0tDQo+ICBkcml2ZXJzL2dw
+dS9kcm0vYW1kL2FtZGdwdS9hbWRncHVfZ2Z4LmMgfCAgOCArKysrKysrKw0KPiBkcml2ZXJzL2dw
+dS9kcm0vYW1kL2FtZGdwdS9nZnhfdjExXzAuYyAgfCAxMiArKysrKysrKysrKy0NCj4gIDIgZmls
+ZXMgY2hhbmdlZCwgMTkgaW5zZXJ0aW9ucygrKSwgMSBkZWxldGlvbigtKQ0KPg0KPiBkaWZmIC0t
+Z2l0IGEvZHJpdmVycy9ncHUvZHJtL2FtZC9hbWRncHUvYW1kZ3B1X2dmeC5jDQo+IGIvZHJpdmVy
+cy9ncHUvZHJtL2FtZC9hbWRncHUvYW1kZ3B1X2dmeC5jDQo+IGluZGV4IGM1YTJkY2ZmNTA1OC4u
+MGU5NDU2YjU3NTc3IDEwMDY0NA0KPiAtLS0gYS9kcml2ZXJzL2dwdS9kcm0vYW1kL2FtZGdwdS9h
+bWRncHVfZ2Z4LmMNCj4gKysrIGIvZHJpdmVycy9ncHUvZHJtL2FtZC9hbWRncHUvYW1kZ3B1X2dm
+eC5jDQo+IEBAIC01ODYsNiArNTg2LDEwIEBAIGludCBhbWRncHVfZ2Z4X2Rpc2FibGVfa2NxKHN0
+cnVjdCBhbWRncHVfZGV2aWNlDQo+ICphZGV2LCBpbnQgeGNjX2lkKQ0KPiAgICAgICBpbnQgajsN
+Cj4NCj4gICAgICAgaWYgKGFkZXYtPmVuYWJsZV9tZXMpIHsNCj4gKyAgICAgICAgICAgICAvKiBB
+cyBiZWxvdyBmb3IgS0lROiB0aGUgcmVzZXQgdGVhcnMgZG93biBhbmQgcmVidWlsZHMgdGhlDQo+
+IHF1ZXVlcy4gKi8NCj4gKyAgICAgICAgICAgICBpZiAoYW1kZ3B1X2luX3Jlc2V0KGFkZXYpKQ0K
+PiArICAgICAgICAgICAgICAgICAgICAgcmV0dXJuIDA7DQo+ICsNCj4gICAgICAgICAgICAgICBm
+b3IgKGkgPSAwOyBpIDwgYWRldi0+Z2Z4Lm51bV9jb21wdXRlX3JpbmdzOyBpKyspIHsNCj4gICAg
+ICAgICAgICAgICAgICAgICAgIGogPSBpICsgeGNjX2lkICogYWRldi0+Z2Z4Lm51bV9jb21wdXRl
+X3JpbmdzOw0KPiAgICAgICAgICAgICAgICAgICAgICAgYW1kZ3B1X21lc191bm1hcF9sZWdhY3lf
+cXVldWUoYWRldiwNCj4gQEAgLTYzNiw2ICs2NDAsMTAgQEAgaW50IGFtZGdwdV9nZnhfZGlzYWJs
+ZV9rZ3Eoc3RydWN0IGFtZGdwdV9kZXZpY2UNCj4gKmFkZXYsIGludCB4Y2NfaWQpDQo+ICAgICAg
+IGludCBqOw0KPg0KPiAgICAgICBpZiAoYWRldi0+ZW5hYmxlX21lcykgew0KPiArICAgICAgICAg
+ICAgIC8qIEFzIGJlbG93IGZvciBLSVE6IHRoZSByZXNldCB0ZWFycyBkb3duIGFuZCByZWJ1aWxk
+cyB0aGUNCj4gcXVldWVzLiAqLw0KPiArICAgICAgICAgICAgIGlmIChhbWRncHVfaW5fcmVzZXQo
+YWRldikpDQo+ICsgICAgICAgICAgICAgICAgICAgICByZXR1cm4gMDsNCj4gKw0KPiAgICAgICAg
+ICAgICAgIGlmIChhbWRncHVfZ2Z4X2lzX21hc3Rlcl94Y2MoYWRldiwgeGNjX2lkKSkgew0KPiAg
+ICAgICAgICAgICAgICAgICAgICAgZm9yIChpID0gMDsgaSA8IGFkZXYtPmdmeC5udW1fZ2Z4X3Jp
+bmdzOyBpKyspIHsNCj4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgaiA9IGkgKyB4Y2Nf
+aWQgKiBhZGV2LT5nZngubnVtX2dmeF9yaW5nczsgZGlmZiAtLQ0KPiBnaXQgYS9kcml2ZXJzL2dw
+dS9kcm0vYW1kL2FtZGdwdS9nZnhfdjExXzAuYw0KPiBiL2RyaXZlcnMvZ3B1L2RybS9hbWQvYW1k
+Z3B1L2dmeF92MTFfMC5jDQo+IGluZGV4IDU3MGYwZjNhMmVhNS4uMDlhMGNkOGY3MjU0IDEwMDY0
+NA0KPiAtLS0gYS9kcml2ZXJzL2dwdS9kcm0vYW1kL2FtZGdwdS9nZnhfdjExXzAuYw0KPiArKysg
+Yi9kcml2ZXJzL2dwdS9kcm0vYW1kL2FtZGdwdS9nZnhfdjExXzAuYw0KPiBAQCAtNDY2MSw3ICs0
+NjYxLDE3IEBAIHN0YXRpYyBpbnQgZ2Z4X3YxMV8wX2NwX3Jlc3VtZShzdHJ1Y3QNCj4gYW1kZ3B1
+X2RldmljZSAqYWRldikNCj4gICAgICAgICAgICAgICAgICAgICAgIGlmIChyKQ0KPiAgICAgICAg
+ICAgICAgICAgICAgICAgICAgICAgICByZXR1cm4gcjsNCj4gICAgICAgICAgICAgICB9DQo+IC0g
+ICAgICAgICAgICAgYW1kZ3B1X2dmeF9kaXNhYmxlX2tncShhZGV2LCAwKTsNCj4gKyAgICAgICAg
+ICAgICAvKg0KPiArICAgICAgICAgICAgICAqIGFtZGdwdV9nZnhfZGlzYWJsZV9rZ3EoKSBza2lw
+cyB0aGUgTUVTIHVubWFwIGR1cmluZyBhDQo+IHJlc2V0LA0KPiArICAgICAgICAgICAgICAqIGJ1
+dCB0aGlzIGFsc28gcnVucyBhZnRlciB0aGUgcmVzZXQsIHdoZW4gTUVTIGlzIGJhY2sgdXAsIGFu
+ZA0KPiArICAgICAgICAgICAgICAqIHRoZSBIUUQgYmVsb25ncyB0byB0aGUgdXNlciBxdWV1ZXMu
+DQo+ICsgICAgICAgICAgICAgICovDQo+ICsgICAgICAgICAgICAgaWYgKGFkZXYtPmVuYWJsZV9t
+ZXMpDQo+ICsgICAgICAgICAgICAgICAgICAgICBhbWRncHVfbWVzX3VubWFwX2xlZ2FjeV9xdWV1
+ZShhZGV2LA0KPiArICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
+ICAgICAgJmFkZXYtPmdmeC5nZnhfcmluZ1swXSwNCj4gKyAgICAgICAgICAgICAgICAgICAgICAg
+ICAgICAgICAgICAgICAgICAgICAgICAgICAgIFBSRUVNUFRfUVVFVUVTLCAwLCAwLA0KPiAwKTsN
+Cj4gKyAgICAgICAgICAgICBlbHNlDQo+ICsgICAgICAgICAgICAgICAgICAgICBhbWRncHVfZ2Z4
+X2Rpc2FibGVfa2dxKGFkZXYsIDApOw0KDQpZb3UgY2FuIGRyb3AgdGhlIGVuYWJsZV9tZXMgYW5k
+IGNoZWNrIGFuZCBlbHNlIGNsYXVzZS4gIEdmeDExIG9ubHkgc3VwcG9ydHMgTUVTLiAgVGhlcmUg
+aXMgbm8gbGVnYWN5IEhXUy9LSVEgc3VwcG9ydC4gIE90aGVyIHRoYW4gdGhhdCwgdGhlIHBhdGNo
+IGxvb2tzIGdvb2QgdG8gbWUuDQoNClRoYW5rcywNCg0KQWxleA0KDQoNCj4gICAgICAgfSBlbHNl
+IHsNCj4gICAgICAgICAgICAgICBmb3IgKGkgPSAwOyBpIDwgYWRldi0+Z2Z4Lm51bV9nZnhfcmlu
+Z3M7IGkrKykgew0KPiAgICAgICAgICAgICAgICAgICAgICAgcmluZyA9ICZhZGV2LT5nZnguZ2Z4
+X3JpbmdbaV07DQo+DQo+IC0tDQo+IDIuNTYuMQ0KDQo=
