@@ -2,44 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 734DB606A31D
-	for <amd-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 21:24:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6B1A606A31D
+	for <amd-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 21:26:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LKPGvlhF
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N5jWPIzi
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0945210FAD6;
-	Mon, 14 Dec 2026 21:24:31 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5988010E828;
+	Mon, 14 Dec 2026 21:26:41 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2DAC110FAE0;
- Mon, 14 Dec 2026 21:24:25 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8024210E828;
+ Mon, 14 Dec 2026 21:26:35 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id CB99742B6A;
- Mon, 14 Dec 2026 21:24:24 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EA091F00936;
- Mon, 14 Dec 2026 21:24:24 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 3C4F743D8F;
+ Mon, 14 Dec 2026 21:26:35 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3CBC1F00936;
+ Mon, 14 Dec 2026 21:26:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797283464;
- bh=pUOLB1P+f+SPMPCNg08npO0phmItLjtD6pxr0eoqvTM=;
+ s=k20260515; t=1797283595;
+ bh=H+XeOH+KtDRYRvVVSZhJ87NWBQ4Yx0Zw2bMvCTVr7KY=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=LKPGvlhF5DKHuNliu6e7aboxomWjpJzS4Jwcj2NPMU5bpHFFeRKG6rOhx2Zfwbrn1
- hqrGVlcOs49amZJfaf1gWn8ny4PL+DUaBnGQvWCpCGrfecg7hTZPkCoSaDo5dS1EGM
- n+gYKZ2/nsp78tmYb8ALZwo8cVOY6ctaID7oANu7UCUlVCb4XSttPmyB6bRrraHU2N
- +K55ztw19l7vE5GKRi4mSMtJXTVNhpldLx40zVPEPcIH+lXMWxqHi/AlQ1XuDKr1Nj
- DLIkMSC8J6wG4msr2YE0hN2QIU6CfHp1qCS8u+dnNI66pd1fQIqcNNFH1S+XB7D+xX
- 39z+kIKpQ/uTw==
-Message-ID: <sashiko-outbox-269487@kernel.org>
+ b=N5jWPIziPwBRbcaWiGcUEWUo+BZH0JPPSNozCQW2IU06T8gDu9MxXoUswExWq8YiW
+ f9JsCCXxlsxEQ3N9slCmcAclVB2onEMoBxeEJ4/OC9PqhM6PCWvhDDlfwhig4hVpw9
+ xAs2Dp/Ro+oGVQTQ/7hK+wYPhkVniZxBgih+b/zWAtXtmpM2jYfwzwz+JiCFxVDoPV
+ kYhWdF5WmUI/wzSvZH7MNt6TX4u8gN+Aeih+1tHL7vBPlwUbWd3C0lmD7f9O2EqRK1
+ 9Tgw3hhPDHnPazTCjZO1QSq4neSY1vdP5y0IrJyT9QUCziYcPhCSKnsJ7/VCazdAYn
+ xBADx/Ve7fV+A==
+Message-ID: <sashiko-outbox-269488@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 1/4] drm/amdgpu: fix IB content read in the devcoredump
+Subject: Re: [PATCH v5 2/4] drm/amdgpu: queue the devcoredump worker once
+ the recovery is done
 To: "Matt Turner" <mattst88@gmail.com>
 Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261214-amdgpu-devcoredump-fixes-v5-1-20eb1499f00b@gmail.com>
+In-Reply-To: <20261214-amdgpu-devcoredump-fixes-v5-2-20eb1499f00b@gmail.com>
 References: <20261214-amdgpu-devcoredump-fixes-v5-0-20eb1499f00b@gmail.com>
- <20261214-amdgpu-devcoredump-fixes-v5-1-20eb1499f00b@gmail.com>
+ <20261214-amdgpu-devcoredump-fixes-v5-2-20eb1499f00b@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 21:24:24 +0000
+Date: Mon, 14 Dec 2026 21:26:34 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -58,140 +59,234 @@ X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] drm/amdgpu: missing runtime PM ref for VRAM reads in
-  devcoredump IB dump
-- [Low] drm/amdgpu: wrong le32_to_cpus() byte swap on big-endian
-  devcoredump IBs
+- [Medium] drm/amdgpu: teardown race in amdgpu_coredump_fini() against
+  reset_domain->wq
+- [Medium] drm/amdgpu: coredump worker reads VRAM after failed health
+  check or ASIC reset
+- [Medium] drm/amdgpu: amdgpu_job_timedout() queues coredump early on
+  RAS recovery yield
+- [Low] drm/amdgpu: race on adev->coredump and duplicate coredump_work
+  queueing
 --
 
-commit 0f27ab371108b124373372c9bae5e3b6446a70e5
+commit acb5e7bd403315b4fa9d0f26876ae41da052a6d1
 Author: Matt Turner <mattst88@gmail.com>
 
-drm/amdgpu: fix IB content read in the devcoredump
+drm/amdgpu: queue the devcoredump worker once the recovery is done
 
-This commit hardens IB content dumping in amdgpu_devcoredump_print_ibs()
-by validating mappings, BO resources, bounds, and alignment, and by
-dispatching reads by placement type with a new VRAM helper and per-IB
-kmap.
+This commit defers queueing adev->coredump_work until after GPU recovery
+completes in amdgpu_job_timedout() and amdgpu_device_gpu_recover(), and
+queues any pending coredump in amdgpu_coredump_fini() before flushing
+the worker.
 
 > diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c b/drivers/g=
 pu/drm/amd/amdgpu/amdgpu_dev_coredump.c
-> index 30a8b4c5591dd..f093f924986be 100644
+> index f093f924986be..46f21db293cb8 100644
 > --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
 > +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
 
 [ ... ]
 
-> @@ -209,6 +211,30 @@ static void amdgpu_devcoredump_fw_info(struct amdgpu=
-_device *adev,
->  	}
+> @@ -634,8 +637,12 @@ void amdgpu_coredump(struct amdgpu_device *adev, boo=
+l skip_vram_check,
+>  	struct amdgpu_ring *ring;
+>  	int i, idx;
+> =20
+> -	/* No need to generate a new coredump if there's one in progress alread=
+y. */
+> -	if (work_busy(&adev->coredump_work))
+> +	/*
+> +	 * No need to generate a new coredump if there's one in progress
+> +	 * already, either waiting for the recovery to finish or being
+> +	 * formatted.
+> +	 */
+> +	if (adev->coredump || work_busy(&adev->coredump_work))
+>  		return;
+> =20
+>  	if (job && job->pasid)
+> @@ -717,14 +724,26 @@ void amdgpu_coredump(struct amdgpu_device *adev, bo=
+ol skip_vram_check,
+>  	 * from a single thread)
+>  	 */
+>  	adev->coredump =3D coredump;
+> -	/* Kick off coredump formatting to a worker thread. */
+> -	queue_work(system_dfl_wq, &adev->coredump_work);
+> =20
+>  	drm_info(dev, "AMDGPU device coredump file has been created\n");
+>  	drm_info(dev, "Check your /sys/class/drm/card%d/device/devcoredump/data=
+\n",
+>  		 dev->primary->index);
 >  }
 > =20
-> +static struct amdgpu_bo *
-> +amdgpu_devcoredump_mapping_bo(struct amdgpu_bo_va_mapping *mapping)
-> +{
-> +	/* PRT mappings have a bo_va with no BO behind it. */
-> +	return mapping ? mapping->bo_va->base.bo : NULL;
-> +}
-> +
-> +/*
-> + * Read VRAM into dwords in host byte order. The CPU visible aperture gi=
-ves
-> + * the bytes as they are in VRAM, while MM_DATA gives dwords.
+> +/**
+> + * amdgpu_coredump_queue - format a captured coredump
+> + * @adev: amdgpu_device pointer
+> + *
+> + * The worker that formats the coredump reads the GPU, so it is only que=
+ued
+> + * once the recovery from the hang has finished. Called after that recov=
+ery,
+> + * whether or not a coredump was captured.
 > + */
-> +static void amdgpu_devcoredump_read_vram(struct amdgpu_device *adev,
-> +					 loff_t pos, u32 *buf, size_t size)
+> +void amdgpu_coredump_queue(struct amdgpu_device *adev)
 > +{
-> +	size_t count =3D amdgpu_device_aper_access(adev, pos, buf, size, false);
-> +
-> +	for (size_t i =3D 0; i < count / 4; i++)
-> +		le32_to_cpus(&buf[i]);
-> +
-> +	if (count < size)
-> +		amdgpu_device_mm_access(adev, pos + count, buf + count / 4,
-> +					size - count, false);
+> +	if (adev->coredump)
+> +		queue_work(system_dfl_wq, &adev->coredump_work);
 > +}
+> +
 
 [Severity: Low]
-Does calling le32_to_cpus() here (and after memcpy() in the system/GTT
-path of amdgpu_devcoredump_print_ibs()) byte-swap the dumped IB dwords
-on big-endian hosts?
+Can the plain reads of adev->coredump in amdgpu_coredump() and
+amdgpu_coredump_queue() race with adev->coredump =3D NULL at the end of
+amdgpu_devcoredump_deferred_work(), and re-queue coredump_work while it
+is already running?
 
-Under __BIG_ENDIAN, amdgpu enables 32-bit hardware byte-swapping on IB
-fetch (for example bit 1 in gfx_v10_0_ring_emit_ib_gfx() and
-IB_SWAP_ENABLE in sdma_v5_0_gfx_resume_single()), so IB dwords in system
-memory, GTT, and VRAM are already stored in host byte order.  memcpy()
-and memcpy_fromio() therefore return host-order values, and
-le32_to_cpus() corrupts the dumped hex output.
+Because adev->coredump is only cleared after formatting completes while
+the workqueue clears WORK_STRUCT_PENDING_BIT as soon as the worker
+starts, a second amdgpu_coredump_queue() call sees adev->coredump still
+non-NULL and schedules a spurious no-op second run.  This happens on
+every job timeout that falls back to a full reset, where
+amdgpu_device_gpu_recover() queues the worker at end_reset: and
+amdgpu_job_timedout() then re-acquires hive->hive_lock and calls
+amdgpu_coredump_queue() again at exit:.
 
-Conversely, amdgpu_device_mm_access() reads mmMM_DATA via
-RREG32_NO_KIQ() -> readl(), which byte-swaps the 4 VRAM bytes on
-big-endian hosts, so that path is the one that needs swapping to match
-host byte order.
+Consuming adev->coredump via xchg(&adev->coredump, NULL) at the start of
+amdgpu_devcoredump_deferred_work() with READ_ONCE()/WRITE_ONCE() in the
+callers, and skipping the duplicate queue pass in amdgpu_job_timedout()
+when amdgpu_device_gpu_recover() already ran, would avoid both the data
+race and the extra workqueue round-trip.
+
+>  void amdgpu_coredump_init(struct amdgpu_device *adev)
+>  {
+>  	INIT_WORK(&adev->coredump_work, amdgpu_devcoredump_deferred_work);
+> @@ -733,6 +752,7 @@ void amdgpu_coredump_init(struct amdgpu_device *adev)
+>  void amdgpu_coredump_fini(struct amdgpu_device *adev)
+>  {
+>  	/* Finish deferred coredump formatting before HW/IP teardown. */
+> +	amdgpu_coredump_queue(adev);
+>  	flush_work(&adev->coredump_work);
+>  }
+>  #endif
+
+[Severity: Medium]
+Is amdgpu_coredump_fini() safe against a concurrent reset on
+adev->reset_domain->wq during device removal?
+
+amdgpu_device_fini_hw() calls amdgpu_coredump_fini() while
+adev->reset_domain->wq is still active (it is only destroyed later in
+amdgpu_device_fini_sw()).  Reset workers such as
+amdgpu_amdkfd_reset_work() and amdgpu_userq_mgr_reset_work() do not
+check drm_dev_enter() or set AMDGPU_SKIP_COREDUMP, so they can race
+with teardown:
+
+CPU0 (pci_remove)                 CPU1 (reset_domain->wq)
+amdgpu_device_fini_hw()
+  amdgpu_coredump_fini()
+    amdgpu_coredump_queue()
+    flush_work(&coredump_work)
+                                  amdgpu_amdkfd_reset_work()
+                                    amdgpu_device_gpu_recover()
+                                      amdgpu_coredump()
+                                      amdgpu_coredump_queue()
+  amdgpu_device_ip_fini_early()
+  amdgpu_device_fini_sw()
+                                  amdgpu_devcoredump_deferred_work()
+                                    <-- runs during/after teardown
+
+In the reverse ordering, amdgpu_coredump_fini() reads adev->coredump
+without synchronization while amdgpu_coredump() is writing it mid-reset
+and queues coredump_work before recovery finishes.
+
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c b/drivers/gpu/drm=
+/amd/amdgpu/amdgpu_device.c
+> index d0ed92761ef94..babdc2aed9ad2 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
 
 [ ... ]
 
-> +		switch (abo->tbo.resource->mem_type) {
-> +		case TTM_PL_VRAM: {
-> +			/*
-> +			 * The BO can be in the VRAM of another device in the
-> +			 * XGMI hive, which KFD maps into this VM directly.
-> +			 */
-> +			struct amdgpu_device *bo_adev =3D
-> +				amdgpu_ttm_adev(abo->tbo.bdev);
-> +			struct amdgpu_res_cursor cursor;
-> +			int idx;
-> =20
-> -			if (abo->tbo.resource->mem_type !=3D TTM_PL_VRAM)
-> -				goto output_ib_content;
-> +			/* The aperture path doesn't check for unplug itself. */
-> +			if (!drm_dev_enter(adev_to_drm(bo_adev), &idx))
-> +				break;
-> =20
-> -			amdgpu_res_first(abo->tbo.resource, offset,
-> -					 coredump->ibs[i].ib_size_dw * 4, &cursor);
-> +			off =3D 0;
-> +			amdgpu_res_first(abo->tbo.resource, offset, size,
-> +					 &cursor);
->  			while (cursor.remaining) {
-> -				amdgpu_device_mm_access(adev, cursor.start,
-> -							&ib_content[off], cursor.size,
-> -							false);
-> -				off +=3D cursor.size / 4;
-> -				amdgpu_res_next(&cursor, cursor.size);
-> +				/*
-> +				 * The MM_INDEX/MM_DATA fallback for CPU invisible
-> +				 * VRAM keeps interrupts disabled for the whole
-> +				 * call, so read 4 KiB at a time.
-> +				 */
-> +				u64 len =3D min_t(u64, cursor.size, SZ_4K);
+> @@ -5923,6 +5924,10 @@ int amdgpu_device_gpu_recover(struct amdgpu_device=
+ *adev,
+>  	amdgpu_device_recovery_put_reset_lock(adev, &device_list);
+>  	amdgpu_ras_post_reset(adev, &device_list);
+>  end_reset:
+> +	/* Format the coredumps taken during the reset now that it is done. */
+> +	list_for_each_entry(tmp_adev, &device_list, reset_list)
+> +		amdgpu_coredump_queue(tmp_adev);
 > +
-> +				amdgpu_devcoredump_read_vram(bo_adev, cursor.start,
-> +							     &ib_content[off], len);
-> +				off +=3D len / 4;
-> +				amdgpu_res_next(&cursor, len);
-> +				cond_resched();
->  			}
-> +			drm_dev_exit(idx);
+>  	if (hive) {
+>  		mutex_unlock(&hive->hive_lock);
+>  		amdgpu_put_xgmi_hive(hive);
 
 [Severity: Medium]
-Can amdgpu_devcoredump_read_vram() access BAR0 and MMIO registers on a
-runtime-suspended GPU?
+Should amdgpu_coredump_queue() avoid reading GPU VRAM when
+amdgpu_device_health_check() or amdgpu_device_asic_reset() failed?
 
-amdgpu_devcoredump_deferred_work() runs asynchronously without holding a
-runtime PM reference, while amdgpu_fence_process() drops the job's
-reference via pm_runtime_put_autosuspend() once the fence signals.  If
-adev or a peer bo_adev enters BACO, BOCO, or D3cold via
-amdgpu_pmops_runtime_suspend(), the HDP invalidation, BAR0
-memcpy_fromio(), and mmMM_INDEX/mmMM_DATA accesses can cause PCIe AER
-errors, bus hangs, or corrupted IB dumps.
+If amdgpu_device_health_check() fails because the device is lost from
+the PCIe bus, amdgpu_device_gpu_recover() jumps directly to end_reset:
+without unplugging the DRM device or setting adev->no_hw_access.
+Similarly, a failed amdgpu_device_asic_reset() jumps to reset_unlock:
+leaving IP blocks suspended and skipping amdgpu_device_gpu_resume(), and
+amdgpu_job_timedout() also falls through to exit: when
+amdgpu_device_gpu_recover() returns an error.
 
-Taking a runtime PM reference on bo_adev (for example via
-pm_runtime_get_if_active(), or pm_runtime_get_sync() outside the
-drm_exec locks) would guard these hardware accesses.
+Unconditionally queueing coredump_work on those error paths makes the
+worker perform BAR0 memcpy_fromio(), HDP invalidation, and
+mmMM_INDEX/mmMM_DATA loops under mmio_idx_lock against a bus-lost or
+suspended GPU, risking PCIe completion timeout stalls, lockups, or
+0xffffffff garbage in the dumped IBs.
+
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_job.c b/drivers/gpu/drm/am=
+d/amdgpu/amdgpu_job.c
+> index 8689a3c933b27..0efb3a4c57c89 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_job.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_job.c
+
+[ ... ]
+
+> @@ -190,6 +197,13 @@ static enum drm_gpu_sched_stat amdgpu_job_timedout(s=
+truct drm_sched_job *s_job)
+>  	}
+> =20
+>  exit:
+> +	/*
+> +	 * The recovery is done, so the coredumps can be formatted, which reads
+> +	 * the GPU. Don't pass the job, which the recovery may have freed.
+> +	 */
+> +	if (!amdgpu_sriov_vf(adev))
+> +		amdgpu_job_core_dump(adev, NULL, true);
+> +
+>  	amdgpu_vm_put_task_info(ti);
+>  	drm_dev_exit(idx);
+>  	/* This is needed to add the job back to the pending list */
+
+[Severity: Medium]
+Will this queue coredump_work before the GPU reset when
+amdgpu_device_gpu_recover() yields to RAS recovery?
+
+When a job timeout coincides with a RAS error state on bare metal,
+amdgpu_device_gpu_recover() returns 0 early to yield to
+ras->recovery_work without resetting the GPU or reaching end_reset:.
+amdgpu_job_timedout() then falls through to exit: and queues
+coredump_work right as RAS recovery runs:
+
+CPU0 (reset_domain->wq)           CPU1 (system_dfl_wq)
+amdgpu_job_timedout()
+  amdgpu_job_core_dump(..., false)
+  amdgpu_device_gpu_recover()
+    -> yields to RAS, returns 0
+  amdgpu_job_core_dump(..., true)
+    -> queues coredump_work
+amdgpu_ras_do_recovery()
+  amdgpu_device_gpu_recover()     amdgpu_devcoredump_deferred_work()
+                                    <-- reads VRAM during RAS reset
+
+Leaving the coredump queued for amdgpu_ras_do_recovery()'s end_reset:
+path instead of queueing it on a yielded recovery would keep the worker
+from racing with the RAS reset.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-amdgpu-dev=
-coredump-fixes-v5-0-20eb1499f00b@gmail.com?part=3D1
+coredump-fixes-v5-0-20eb1499f00b@gmail.com?part=3D2
