@@ -2,47 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8233E606A327
-	for <amd-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 17:16:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80D0A606A684
+	for <amd-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 17:23:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=VWq2xvV3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mUCNHJiV
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2386310E66C;
-	Mon, 14 Dec 2026 17:16:29 +0000 (UTC)
-Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8A39D10E66C
- for <amd-gfx@lists.freedesktop.org>; Mon, 14 Dec 2026 17:16:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com; 
- s=20170329;
- h=Content-Transfer-Encoding:Content-Type:From:Cc:To:Subject:
- MIME-Version:Date:Message-ID:From:Reply-To;
- bh=RvsACB8/rN1xh2cRZT/SpN1efQxfHWp8yc/POcfgnE0=; t=1797268582; x=2112628582; 
- b=VWq2xvV3PAUVwK3byOUMEjd+n5cguU7oGAKf48iJh/odxCeP7DINpKwJ2tv02tXjFWtUIF36jP5
- cSVOmpH0vudTLCI1cbIzTGCMDvEdNPVGeS+YfIhGqK0l85TBoEk2EyN/ZDtWL3yhWeLXE7lC6ppqp
- kmgZ9qXPZ1jDHXOXlMmCjBAHaveDnAVafuC041zJ0d60/x5hRwKvvYsg3yn5XaaoyAE24TzVTjc+R
- KNJ9b6v5Z0muHFl8bFf8Ihahp6a5DxS3iJ6Av4UhgdnDav3R/zE5skjDkM2Tiz5OzOCOuPzIwdVUT
- QBNegjgBCVtNLF0J72sshlLSVgxQkSplj8cA==;
-Received: from [81.79.79.1] (helo=[192.168.0.116])
- by fanzine2.igalia.com with esmtpsa 
- (Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128) (Exim)
- (envelope-from <tvrtko.ursulin@igalia.com>)
- id 1xd9eu-00000005y5Z-3td2; Mon, 14 Dec 2026 18:16:20 +0100
-Message-ID: <07c3d6e7-cd97-43ba-b0ff-3f66354159ab@igalia.com>
-Date: Mon, 14 Dec 2026 17:16:20 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id 57E3C10EC35;
+	Mon, 14 Dec 2026 17:23:03 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B52CD10E23E;
+ Mon, 14 Dec 2026 17:22:56 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 53EB644549;
+ Mon, 14 Dec 2026 17:22:56 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19B961F00936;
+ Mon, 14 Dec 2026 17:22:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797268976;
+ bh=vt9O/i3ZhhSioTfHgdbVuyfz5WmEwZp6jdrewiBs0Xw=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=mUCNHJiVls7+RQ1eDf8Eqa7l2B0KUgNQR7g0m+vLzAYJMHJIjR/RnV863OdHq37/T
+ Vyg9pbSykb2+iLQ1LNSqS6o+QI7IXZLtEjRW3zKQFd5mULl8ILbgsb+Ko9e9yG3X9R
+ 1aE47lqUKt05bJqZQHeGMimsJ9FBtngSOETIP0QTxJJE7Z1qYuNX8wZg/TZ8TWx7nS
+ kKikUoS+q4ceuyHZ9vuhpp+9nLKQ/jxrEz1Xb06MbQ7eNT/ePRqb+CEoW9Qce/QS90
+ zIYpvb3R3DsYzuV44aM9Won73lfsgkZvMmSgRVAQKemE42OwV0oqTbwTqyQKYMcQhf
+ 563/cg8Mp1+fg==
+Message-ID: <sashiko-outbox-269139@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 1/3] drm/amdgpu: fix IB content read in the devcoredump
+To: "Matt Turner" <mattst88@gmail.com>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
+In-Reply-To: <20261214-amdgpu-devcoredump-fixes-v4-1-e9f6e2f55a06@gmail.com>
+References: <20261214-amdgpu-devcoredump-fixes-v4-0-e9f6e2f55a06@gmail.com>
+ <20261214-amdgpu-devcoredump-fixes-v4-1-e9f6e2f55a06@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: drm/amdgpu: userptr BOs can be mmapped after their creator has
- exited
-To: Zakaria <zakaria.belkadi@inria.fr>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-Cc: Alex Deucher <alexander.deucher@amd.com>, amd-gfx@lists.freedesktop.org
-References: <20261214163231.55223-1-zakaria.belkadi@inria.fr>
-Content-Language: en-GB
-From: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-In-Reply-To: <20261214163231.55223-1-zakaria.belkadi@inria.fr>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Date: Mon, 14 Dec 2026 17:22:55 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -52,58 +49,80 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,HK_RANDOM_FROM,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] drm/amdgpu: inconsistent big-endian IB dump via
+  amdgpu_device_vram_access()
+--
 
-On 14/12/2026 16:32, Zakaria wrote:
-> Hi,
-> 
-> It is already known on this list that amdgpu_ttm_tt_get_usermm() returns
-> NULL once the thread which created a userptr BO has exited (commit
-> 7a56d929dc23 for the user fence, and the review comments of 25 November
-> and 9 December for the bo_va unlink and the placement change).
-> 
-> The checks which refuse mmap, export and pin of a userptr BO use the
-> same test, and I have not seen them mentioned.
+commit 1a5edede23c90b6d1a7552fe755cc49f6dc25d8f
+Author: Matt Turner <mattst88@gmail.com>
 
-Those are among the ones I am fixing, yes.
+drm/amdgpu: fix IB content read in the devcoredump
 
-> What I observed, as an ordinary user on the render node:
-> 
->   - a userptr BO is created with AMDGPU_GEM_USERPTR_READONLY over a
->     read-only mapping of a root-owned file;
->   - after the creating thread exits, DRM_IOCTL_AMDGPU_GEM_MMAP and mmap()
->     of that BO succeed;
->   - a write that goes through vm_ops->access (ttm_bo_vm_access) on this
->     mapping is copied into the file's page: 16 bytes chosen by the user
->     showed up when the file was read back.
-> 
-> Tested on Ubuntu 26.04.1, kernel 7.0.0-30-generic. I did not test
-> mainline, but the callers look unchanged in mainline and
-> amd-staging-drm-next.
-> 
-> Tvrtko, I saw your mail of 10 December about converting the call sites
-> to an immutable flag. These callers may be worth including. Until then,
-> would replacing the test with amdgpu_ttm_tt_is_userptr() in them be
-> acceptable as a small change for stable? I can send that patch.
+This commit reworks amdgpu_devcoredump_print_ibs() to validate IB mappings
+and BO resources before reading them, dispatch reads by placement type, and
+read VRAM through amdgpu_device_vram_access() in 4 KiB chunks.
 
-I removed 11 amdgpu_ttm_tt_get_usermm() calls in total so far. Just did 
-not get round finishing up the patch yet. But it may be a good idea to 
-fix the most critical subset first and push to stable. I can easily 
-rebase on top.
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c b/drivers/g=
+pu/drm/amd/amdgpu/amdgpu_dev_coredump.c
+> index 30a8b4c5591dd..ae8cc076b635e 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
 
-> I have a reproducer, which needs no race, and can send it privately on
-> request.
+[ ... ]
 
-You are probably not adding any security by keeping it under wraps in 
-this day and age. :) Anyway, I am not asking you to send it, just 
-commenting how the cat already was out of the bag for a while.
+> @@ -271,51 +283,106 @@ amdgpu_devcoredump_print_ibs(struct drm_printer *p,
 
-Tvrtko
+[ ... ]
 
+>  			while (cursor.remaining) {
+> -				amdgpu_device_mm_access(adev, cursor.start,
+> -							&ib_content[off], cursor.size,
+> -							false);
+> -				off +=3D cursor.size / 4;
+> -				amdgpu_res_next(&cursor, cursor.size);
+> +				/*
+> +				 * The MM_INDEX/MM_DATA fallback for CPU invisible
+> +				 * VRAM keeps interrupts disabled for the whole
+> +				 * call, so read 4 KiB at a time.
+> +				 */
+> +				u64 len =3D min_t(u64, cursor.size, SZ_4K);
+> +
+> +				amdgpu_device_vram_access(bo_adev, cursor.start,
+> +							  &ib_content[off], len,
+> +							  false);
+> +				off +=3D len / 4;
+> +				amdgpu_res_next(&cursor, len);
+> +				cond_resched();
+>  			}
+
+[Severity: Low]
+Can amdgpu_device_vram_access() produce mixed byte orders in ib_content[] on
+big-endian hosts?
+
+amdgpu_device_aper_access() copies visible VRAM with memcpy_fromio() as raw
+little-endian bytes, whereas the amdgpu_device_mm_access() fallback reads
+invisible VRAM via RREG32_NO_KIQ(mmMM_DATA) -> readl(), converting each dwo=
+rd
+to host byte order.
+
+Since amdgpu_devcoredump_print_ibs() prints ib_content[j] directly as
+host-endian u32, an IB straddling visible_vram_size mixes opposite byte ord=
+ers
+in the same dump, and visible-VRAM AMDGPU_GEM_CREATE_NO_CPU_ACCESS BOs regr=
+ess
+to byte-swapped output on CONFIG_CPU_BIG_ENDIAN.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-amdgpu-dev=
+coredump-fixes-v4-0-e9f6e2f55a06@gmail.com?part=3D1
