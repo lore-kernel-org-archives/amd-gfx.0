@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EE70606A321
-	for <amd-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 23:36:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8045A606A31D
+	for <amd-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 23:43:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n4PkrQgB
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jRKcj1AD
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1C80410ECBD;
-	Mon, 14 Dec 2026 23:36:26 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 17C9610FB27;
+	Mon, 14 Dec 2026 23:43:14 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 66C3510E040;
- Mon, 14 Dec 2026 23:36:19 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D948510ED00;
+ Mon, 14 Dec 2026 23:43:07 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 5264260E37;
- Mon, 14 Dec 2026 23:36:18 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D395A1F00936;
- Mon, 14 Dec 2026 23:36:17 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id E42A2600F1;
+ Mon, 14 Dec 2026 23:43:06 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75DF71F01564;
+ Mon, 14 Dec 2026 23:43:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797291378;
- bh=xcnXtPTLy24wI8E5waJ91BIn5vKJexR1646LJR8R2ik=;
+ s=k20260515; t=1797291786;
+ bh=PnO262wSAGxgwXg4PIFRRA64EnYFGEDo91spGCVQxNc=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=n4PkrQgB4BwfWPEtJe53ndRzCRTQgFXGxbbWmKJGCMlg7fBa+3F8FxckM/MAvqVEK
- y9XLR5Bss1Y/QVfjXTCC+SYnb1HpNVe2f+xRJOOnOgici2/Pu4gFILCss8VZiPb4qN
- H1qZNCD0EWIX1wRIR4kJCBMHPndntNte8k6wqaKEFQDM9tndwmB+E/yyoe+kPP5ANU
- In8infGWODaJiHTRY6mbLBkWjgJ7epMm/BgcaU4LR/OVc0U5iY1BUbTKQpnjzQ4pwW
- kfSaL/6W33qrJatA/+CkEWZ83mafVVNYagJbQjZtDVFw3QVfHdWsMSrkOX6h+AMTOW
- 4z/rko8dQF3pw==
-Message-ID: <sashiko-outbox-269620@kernel.org>
+ b=jRKcj1ADMkrUvUlqM3hr1446ixDbn9IvM27VTiBDqJCOAk2rT6YUSdsW6MvEELdyj
+ SBe+D933JAlq5KWGExidxI9+DiBNN4qI09jo31Z980w4+4dIsdxW2dDZdpTHECShfP
+ zUMTCHaRMY0ZVnjDzrmjXy8hj/Pw6iNEeQmsmlJfRf9M2XP/unHIEkyt77TLIlC/ds
+ Y6SNeCJw8QTUGHqmGz3USRDJfMA55lzjXdm9BTPbfU2VFk2abSNIS44pcFiWCtOnki
+ 4/x8G7JxEAaGLbvKMcVtkOLZHSn4Ppv9AsWXULk/XptVq1kKOIMk61QbgFtDoYjsjI
+ FOkD8B+//Jw8Q==
+Message-ID: <sashiko-outbox-269627@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/2] drm/amd/display: bound SST DP DSC by EDID HDMI
- FRL ceiling
+Subject: Re: [PATCH v2 1/2] drm/amd/display: only cap USB4 DSC at 8 bpp when
+ tunnels share a port
 To: "Andrei Rusu de Castro" <arc@empyreal.works>
 Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261215-amdgpu-usb4-dsc-v2-2-7a41d9e2@empyreal.works>
+In-Reply-To: <20261215-amdgpu-usb4-dsc-v2-1-7a41d9e2@empyreal.works>
 References: <20261215-amdgpu-usb4-dsc-v2-cover-7a41d9e2@empyreal.works>
- <20261215-amdgpu-usb4-dsc-v2-2-7a41d9e2@empyreal.works>
+ <20261215-amdgpu-usb4-dsc-v2-1-7a41d9e2@empyreal.works>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 23:36:16 +0000
+Date: Mon, 14 Dec 2026 23:43:06 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -59,384 +59,491 @@ X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 13 potential
+Thank you for your contribution! Sashiko AI review found 12 potential
 issues to consider:
-- [High] drm/amd/display: amdgpu_dm_bound_dp_frl_dsc() disables DP DSC
-  on non-DSC HDMI
-- [High] drm/amd/display: wrong HBlank FRL math in
-  amdgpu_dm_edid_frl_dsc_bw_kbps()
-- [High] drm/amd/display: amdgpu_dm_bound_dp_frl_dsc() breaks
-  local-decode DP DSC
-- [Medium] drm/amd/display: uncompressed FRL checks omit 16b/18b and
-  framing overhead
-- [Medium] drm/amd/display: disguised FRL converter fallback selects
-  invalid 6 bpc RGB
-- [Medium] drm/amd/display: amdgpu_dm_bound_dp_frl_dsc() omits 12 bpp
-  cap for 4:2:2/4:2:0
-- [Medium] drm/amd/display: update_dsc_caps() ignores EDID DSC for
-  disguised FRL bridges
-- [Medium] drm/amd/display: missing force_dsc_when_not_needed for FRL
-  DSC
-- [Medium] drm/amd/display: dc_dp_is_disguised_hdmi_frl_converter()
-  matches DP branches
-- [Medium] drm/amd/display: stale branch revisions misclassify
-  hotplugged DP sinks
-- [Medium] drm/amd/display: unlocked link->dpcd_caps reads race with
-  dc_link_detect()
-- [Low] drm/amd/display: forced DSC sets flags.DSC with zeroed dsc_cfg
-  on FRL bridges
-- [Low] drm/amd/display: unclamped frl_dsc_max_frl_rate in FRL DSC cap
+- [High] drm/amd/display: unlocked peer CRTC UAF via pre_validate_dsc()
+- [High] drm/amd/display: link_disconnect_sink() wipes usb4_dp_tun_info
+  on MST handoff
+- [High] drm/amd/display: link_disconnect_sink() clears usb4_dp_tun_info
+  on MST
+- [Medium] drm/amd/display: pre_validate_dsc() corrupts live
+  dpia_dsc_capped state
+- [Medium] drm/amd/display: amdgpu_dm_crtc_dpia_link() misses untouched
+  DPMS-off CRTCs
+- [Medium] drm/amd/display: dm_update_dpia_dsc_streams() breaks
+  unregistered MST commits
+- [Medium] drm/amd/display: lockless bw_alloc_enabled reads race with
+  link detection
+- [Medium] drm/amd/display: dm_update_dpia_dsc_streams() locks all CRTCs
+  on fast updates
+- [Medium] drm/amd/display: skip dpia_dsc_capped reset on uncompressed
+  MST exit
+- [Medium] drm/amd/display: dc_lock taken in atomic_check stalls
+  concurrent flips
+- [Medium] drm/amd/display: dpcd_get_tunneling_device_data() wipes caps
+  on topology error
+- [Low] drm/amd/display: dm_update_crtc_state() leaves dpia_dsc_capped
+  stale
 --
 
-commit 715983450ffd506143bc0d574dbaac215b8efc7b
+commit 7315dcf31237d36288be180f03b6e0f7b3c4395d
 Author: Andrei Rusu de Castro <arc@empyreal.works>
 
-drm/amd/display: bound SST DP DSC by EDID HDMI FRL ceiling
+drm/amd/display: only cap USB4 DSC at 8 bpp when tunnels share a port
 
-This commit detects DP-to-HDMI 2.1 converters that clear
-DOWNSTREAMPORT_PRESENT and bounds their SST DP DSC bandwidth and
-uncompressed mode validation against the downstream HDMI sink's EDID FRL
-capabilities.
+This commit restricts the 8 bpp DSC target cap on USB4 DPIA links without
+bandwidth allocation to cases where another enabled DPIA link shares the
+same USB4 host router and root port.  It tracks per-CRTC capping state,
+locks CRTCs to inspect peer states during atomic check, rebuilds surviving
+DPIA DSC streams when port-sharing changes, and clears usb4_dp_tun_info on
+disconnect or read failure.
+
+> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/=
+gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
+> index 604d458dd2da3..61282ae03c988 100644
+> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
+> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
+> @@ -5964,6 +5964,9 @@ STATIC_IFN_KUNIT int dm_update_crtc_state(struct am=
+dgpu_display_manager *dm,
+>  		if (!dm_old_crtc_state->stream)
+>  			goto skip_modeset;
+> =20
+> +		if (!new_crtc_state->enable)
+> +			dm_new_crtc_state->dpia_dsc_capped =3D false;
+> +
+
+[Severity: Low]
+Can this leave dpia_dsc_capped stuck at true when a DPMS-off CRTC is
+disabled?
+
+When a capped SST USB4 DPIA CRTC enters DPMS-off (enable stays true,
+active becomes false), dm_update_crtc_state() releases and nulls
+dm_new_crtc_state->stream while leaving dpia_dsc_capped set.  If userspace
+later disables that CRTC, dm_old_crtc_state->stream is already NULL, so
+the early goto skip_modeset bypasses this reset and leaves a stale
+dpia_dsc_capped on the disabled state (which also persists if the CRTC is
+reused for a writeback connector, since create_stream_for_sink() returns
+before clearing it).
+
+Moving the reset before the !dm_old_crtc_state->stream check avoids this.
+
+[ ... ]
+
+> @@ -6544,6 +6547,104 @@ STATIC_IFN_KUNIT int add_affected_mst_dsc_crtcs(s=
+truct drm_atomic_commit *state,
+
+[ ... ]
+
+> +static int dm_update_dpia_dsc_streams(struct drm_device *dev,
+> +				      struct dc *dc,
+> +				      struct drm_atomic_commit *state)
+> +{
+
+[ ... ]
+
+> +	for_each_oldnew_crtc_in_state(state, crtc, old_crtc_state, new_crtc_sta=
+te, i) {
+> +		struct dm_crtc_state *dm_old =3D to_dm_crtc_state(old_crtc_state);
+> +
+> +		if (drm_atomic_crtc_needs_modeset(new_crtc_state) ||
+> +		    dm_old->dsc_force_changed) {
+> +			modeset =3D true;
+> +			break;
+> +		}
+> +
+> +		if ((new_crtc_state->color_mgmt_changed ||
+> +		     old_crtc_state->vrr_enabled !=3D new_crtc_state->vrr_enabled) &&
+> +		    dm_old->stream && dm_old->stream->link &&
+> +		    dm_old->stream->link->ep_type =3D=3D DISPLAY_ENDPOINT_USB4_DPIA &&
+> +		    dm_old->stream->link->type =3D=3D dc_connection_mst_branch)
+> +			dpia_mst =3D true;
+> +	}
+> +
+> +	if (!modeset && !dpia_mst)
+> +		return 0;
+> +
+> +	drm_for_each_crtc(crtc, dev) {
+> +		ret =3D drm_modeset_lock(&crtc->mutex, state->acquire_ctx);
+> +		if (ret)
+> +			return ret;
+> +	}
+
+[Severity: Medium]
+Does locking every CRTC here regress fast updates on multi-monitor setups?
+
+Previously, amdgpu_dm_atomic_check() only locked all CRTCs in
+do_aquire_global_lock() once dm_update_crtc_state() confirmed a DC state
+reallocation was needed.  On any USB4-capable APU (where usb4_dpia_count
+is statically non-zero even with no USB4 displays attached), this loop now
+locks every CRTC mutex on DPIA MST color-management or VRR fast updates,
+and on seamless FreeSync video switches or non-DPIA modeset probes before
+dm_update_crtc_state() clears mode_changed.
+
+That serializes concurrent page flips and cursor updates on unrelated
+displays behind ww_mutex contention and -EDEADLK retries.
+
+[ ... ]
+
+> +		link =3D amdgpu_dm_crtc_dpia_link(state, crtc, cur_state);
+> +		if (!link || READ_ONCE(link->dpia_bw_alloc_config.bw_alloc_enabled))
+> +			continue;
+> +
+> +		shared =3D amdgpu_dm_dpia_port_shared_active(dev, state, link);
+
+[Severity: Medium]
+Is this lockless READ_ONCE() of bw_alloc_enabled safe against concurrent
+USB4 link re-detection?
+
+All writers in link_dp_dpia_bw.c update bw_alloc_enabled with plain stores
+under adev->dm.dc_lock, and link_dpia_enable_usb4_dp_bw_alloc_mode()
+temporarily clears it to false across four blocking DPCD AUX reads:
+
+CPU0                              CPU1
+----                              ----
+                                  dc_link_detect()
+                                    mutex_lock(&adev->dm.dc_lock)
+                                    link_dpia_enable_usb4_dp_bw_alloc_mode()
+                                      reset_bw_alloc_struct()
+                                        bw_alloc_enabled =3D false
+amdgpu_dm_atomic_check()
+  READ_ONCE(bw_alloc_enabled)  <-- data race, sees false
+  amdgpu_dm_dpia_port_shared_active()
+    mutex_lock(&adev->dm.dc_lock) (blocks)
+                                      ... 4 DPCD AUX reads ...
+                                      bw_alloc_enabled =3D true
+                                    mutex_unlock(&adev->dm.dc_lock)
+    (unblocks, acts on stale false)
+
+The same lockless read appears in apply_dsc_policy_for_stream() and
+compute_mst_dsc_configs_for_link(), where acting on the stale false can
+spuriously force a modeset or omit forced DSC and the 8 bpp /
+min_target_bpp_x16 bandwidth-allocation cap.  Reading bw_alloc_enabled
+under dc_lock closes both the data race and the transient-false window.
+
+[ ... ]
+
+> +		new_crtc_state->mode_changed =3D true;
+> +
+> +		ret =3D drm_atomic_add_affected_connectors(state, crtc);
+> +		if (ret)
+> +			return ret;
+> +
+> +		added =3D true;
+> +	}
+> +
+> +	if (added)
+> +		return drm_atomic_helper_check_modeset(dev, state);
+
+[Severity: Medium]
+Will calling drm_atomic_add_affected_connectors() before re-running
+drm_atomic_helper_check_modeset() reject valid commits with -EINVAL when a
+surviving DP-MST connector is unregistered?
+
+At entry, drm_atomic_helper_check_modeset() marks every connector already
+present in state in user_connectors_mask and passes that as added_by_user
+to update_connector_routing().  If a surviving active CRTC holds a
+hot-unplugged, unregistered MST connector, update_connector_routing()
+rejects the commit with -EINVAL because the driver-added connector is
+misclassified as user-added.
+
+[ ... ]
 
 > diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c =
 b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-> index 5c44eea585471..4c1ec3f29d90c 100644
+> index c0ff0e1788ffa..5c44eea585471 100644
 > --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
 > +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-> @@ -1386,6 +1386,87 @@ static void apply_dsc_policy_for_edp(struct amdgpu=
-_dm_connector *aconnector,
->  	}
+> @@ -1170,6 +1170,122 @@ bool amdgpu_dm_is_freesync_video_mode(const struc=
+t drm_display_mode *mode,
 >  }
+>  EXPORT_IF_KUNIT(amdgpu_dm_is_freesync_video_mode);
 > =20
-> +static u32 amdgpu_dm_edid_frl_dsc_bw_kbps(const struct dc *dc,
-> +					  const struct dc_sink *sink,
-> +					  const struct dc_crtc_timing *timing)
+> +bool amdgpu_dm_dpia_links_share_usb4_port(const struct dc_link *a,
+> +					  const struct dc_link *b)
 > +{
-> +	u8 rate =3D sink->edid_caps.frl_dsc_max_frl_rate;
-> +	u64 frl_payload_kbps, hblank_kbps, target_kbps;
-> +	u32 raw_kbps, hblank_pixels;
-> +
-> +	if (!sink->edid_caps.frl_dsc_support || !rate ||
-> +	    !timing->h_addressable || timing->h_total < timing->h_addressable)
-> +		return 0;
-> +
-> +	raw_kbps =3D dc_link_bw_kbps_from_raw_frl_link_rate_data(dc, rate);
-
-[Severity: Low]
-Should rate be clamped to sink->edid_caps.max_frl_rate?
-
-drm_edid.c parses dsc_max_frl_rate and max_frl_rate independently, so a
-non-conforming EDID advertising frl_dsc_max_frl_rate > max_frl_rate would
-budget DSC above the sink's maximum FRL link rate.  The sibling
-DISPLAY_DONGLE_DP_HDMI_CONVERTER path in apply_dsc_policy_for_stream() caps
-dsc_sink_bw_in_kbps against sink_bw_in_kbps.
 
 [ ... ]
 
-> +	frl_payload_kbps =3D mul_u64_u32_div(raw_kbps, 865, 1000);
-> +	hblank_pixels =3D timing->h_total - timing->h_addressable;
-> +	hblank_kbps =3D mul_u64_u32_div((u64)(timing->pix_clk_100hz / 10) * 24,
-> +				      hblank_pixels, timing->h_total);
-> +	if (frl_payload_kbps <=3D hblank_kbps)
-> +		return 0;
+> +	if (a->ctx && a->ctx->driver_context) {
+> +		struct amdgpu_device *adev =3D a->ctx->driver_context;
 > +
-> +	target_kbps =3D mul_u64_u32_div(frl_payload_kbps - hblank_kbps,
-> +				      timing->h_total, timing->h_addressable);
+> +		scoped_guard(mutex, &adev->dm.dc_lock) {
+> +			ta =3D a->dpcd_caps.usb4_dp_tun_info;
+> +			tb =3D b->dpcd_caps.usb4_dp_tun_info;
+> +		}
+> +	} else {
 
-[Severity: High]
-Does hblank_kbps overcharge HBlank by multiplying by 24 payload bits instead
-of 16?
+[Severity: Medium]
+Can acquiring adev->dm.dc_lock here stall concurrent flips across all
+displays?
 
-In HDMI 2.1 Section 7.7.4.2 (as implemented in dml1_frl_cap_chk_compressed()
-and compute_bpp_x16_from_frl_params()), active tri-bytes take 1.5 FRL
-characters (24 payload bits) while blanking tri-bytes take 1.0 FRL character
-(16 payload bits).  Because of that 50% overcharge, valid CTA-861 DSC modes
-like 3840x2160@240Hz on FRL3 drop below the 8 bpp DSC minimum and are
-rejected with DC_EXCEED_DONGLE_CAP.
+amdgpu_dm_atomic_check() previously never took dc_lock, whereas
+amdgpu_dm_dpia_links_share_usb4_port() now sleeps on it while holding
+crtc->mutex for every CRTC on the GPU.  Because dc_lock is held across
+long-running dc_commit_streams() hardware commits and multi-millisecond
+HPD dc_link_detect() AUX/EDID reads, atomic checks (including TEST_ONLY
+probes) can block page flips and cursor updates on unrelated displays.
 
-This also omits halving the pixel clock for YCbCr 4:2:0 (tripling its HBlank
-deduction), proportional compressed HCblank scaling, the HDMI 2.1 minimum
-audio HBlank floor (hc_blank_audio_min >=3D 64 FRL characters), and
-h_border_left + h_border_right in the active width.
+Protecting usb4_dp_tun_info snapshots with a dedicated lightweight spinlock
+or seqlock would avoid coupling atomic_check latency to hardware I/O.
 
 [ ... ]
 
-> +	timing_frl_kbps =3D dc_bandwidth_in_kbps_from_timing(&stream->timing,
-> +							   DC_LINK_ENCODING_HDMI_FRL);
-> +	uncomp_frl_kbps =3D dc_link_bw_kbps_from_raw_frl_link_rate_data(dc,
-> +								      sink->edid_caps.max_frl_rate);
-> +	force_dsc =3D aconnector->dsc_settings.dsc_force_enable =3D=3D DSC_CLK_=
-FORCE_ENABLE ||
-> +		    dsc_options->force_dsc_when_not_needed;
-> +
-> +	if (!force_dsc && timing_dp_kbps <=3D link_bw_kbps &&
-> +	    (!uncomp_frl_kbps || timing_frl_kbps <=3D uncomp_frl_kbps))
-> +		return false;
-
-[Severity: Medium]
-Does comparing timing_frl_kbps directly against uncomp_frl_kbps omit HDMI
-2.1 16b/18b coding and FRL framing overhead?
-
-dc_link_bw_kbps_from_raw_frl_link_rate_data() returns the raw wire rate
-(e.g. 40 Gbps for FRL5), whereas dc_bandwidth_in_kbps_from_timing() returns
-raw uncompressed pixel bitrate with no FRL overhead.  Reduced-blanking modes
-between the ~86.5% usable FRL payload and 100% raw rate (such as
-3840x2160@144Hz 10bpc RGB CVT-RB2 at 38.1 Gbps on FRL5) bypass DSC here and
-pass the same raw comparison in link_validate_mode_timing(), overflowing the
-downstream FRL link.
-
-> +	frl_dsc_kbps =3D amdgpu_dm_edid_frl_dsc_bw_kbps(dc, sink, &stream->timi=
-ng);
-> +	if (!frl_dsc_kbps)
-> +		return false;
-> +
-> +	*target_bw_kbps =3D min(link_bw_kbps, frl_dsc_kbps);
-
-[Severity: High]
-Does returning false when frl_dsc_kbps is 0 break DP DSC on non-DSC HDMI 2.1
-sinks?
-
-Many HDMI 2.1 TVs advertise 40 or 48 Gbps uncompressed FRL (max_frl_rate >
-0) with frl_dsc_support =3D=3D false.  When a disguised converter drives su=
-ch a
-sink over DP 1.4 HBR3 at 4K@120Hz 8/10bpc RGB (or when USB4 DPIA bw_alloc
-sets force_dsc_when_not_needed), amdgpu_dm_edid_frl_dsc_bw_kbps() returns 0,
-skipping dc_dsc_compute_config() and causing dp_validate_mode_timing() to
-reject previously working modes with DC_NO_DP_LINK_BANDWIDTH.
-
-[Severity: High]
-Should amdgpu_dm_bound_dp_frl_dsc() check DSC_PASSTHROUGH_SUPPORT and
-aconnector->dsc_settings.dsc_force_disable_passthrough before applying HDMI
-FRL DSC ceilings?
-
-Unlike the sibling DISPLAY_DONGLE_DP_HDMI_CONVERTER path in
-update_dsc_caps() and apply_dsc_policy_for_stream(), this path treats every
-matched converter as a DSC passthrough bridge.  Converters that decompress
-DP DSC locally into uncompressed HDMI 2.1 FRL fail mode validation on
-non-DSC HDMI 2.1 displays or get unnecessarily capped to HDMI FRL DSC
-limits, and the dsc_force_disable_passthrough override is ignored.
-
-[Severity: Medium]
-Does amdgpu_dm_bound_dp_frl_dsc() need to set
-dsc_options->force_dsc_when_not_needed when timing_frl_kbps exceeds
-uncomp_frl_kbps?
-
-When timing_dp_kbps <=3D link_bw_kbps and timing_frl_kbps > uncomp_frl_kbps,
-scaling by h_total / h_addressable can make min(link_bw_kbps, frl_dsc_kbps)
->=3D range.stream_kbps (for example, wide-HBlank 12 bpc RGB timings on FRL3=
-).
-With force_dsc_when_not_needed still false, decide_dsc_target_bpp_x16()
-leaves target_bpp_x16 at 0 and returns false, so DSC stays disabled and
-link_validate_mode_timing() rejects the mode with DC_EXCEED_DONGLE_CAP.
-
-> +	if (!sink->edid_caps.frl_dsc_all_bpp &&
-> +	    (stream->timing.pixel_encoding =3D=3D PIXEL_ENCODING_RGB ||
-> +	     stream->timing.pixel_encoding =3D=3D PIXEL_ENCODING_YCBCR444) &&
-> +	    (!dsc_options->max_target_bpp_limit_override_x16 ||
-> +	     dsc_options->max_target_bpp_limit_override_x16 > 12 * 16))
-> +		dsc_options->max_target_bpp_limit_override_x16 =3D 12 * 16;
-
-[Severity: Medium]
-Why is the 12 bpp cap for !frl_dsc_all_bpp restricted to RGB and YCbCr 4:4:=
-4?
-
-Because dc_dsc_compute_config() is called with DP link encoding,
-dc_dsc_get_policy_for_timing() allows up to 16 bpp for YCbCr 4:2:2 and 15 or
-16 bpp for 10/12-bpc YCbCr 4:2:0.  Native HDMI FRL DSC in
-compute_bpp_x16_from_frl_params() enforces the 12 bpp (192 x16) ceiling
-unconditionally across all pixel encodings when !hdmi_all_bpp.
-
-[ ... ]
-
-> @@ -1446,13 +1527,21 @@ static void apply_dsc_policy_for_stream(struct am=
-dgpu_dm_connector *aconnector,
-> =20
->  	} else if (sink->sink_signal =3D=3D SIGNAL_TYPE_DISPLAY_PORT) {
->  		if (sink->link->dpcd_caps.dongle_type =3D=3D DISPLAY_DONGLE_NONE) {
-> -			if (dc_dsc_compute_config(aconnector->dc_link->ctx->dc->res_pool->dsc=
-s[0],
-> -						dsc_caps,
-> -						&dsc_options,
-> -						link_bandwidth_kbps,
-> -						&stream->timing,
-> -						dc_link_get_highest_encoding_format(aconnector->dc_link),
-> -						&stream->timing.dsc_cfg)) {
-> +			enum dc_link_encoding_format dp_enc =3D
-> +				dc_link_get_highest_encoding_format(aconnector->dc_link);
-> +			u32 target_bw_kbps;
-> +
-> +			if (amdgpu_dm_bound_dp_frl_dsc(aconnector, sink, stream,
-> +						       &dsc_options,
-> +						       link_bandwidth_kbps,
-> +						       &target_bw_kbps) &&
-> +			    dc_dsc_compute_config(aconnector->dc_link->ctx->dc->res_pool->dsc=
-s[0],
-> +						  dsc_caps,
-> +						  &dsc_options,
-> +						  target_bw_kbps,
-> +						  &stream->timing,
-> +						  dp_enc,
-> +						  &stream->timing.dsc_cfg)) {
-
-[Severity: Low]
-Can this short-circuit leave stream->timing.flags.DSC set with an all-zero
-stream->timing.dsc_cfg?
-
-When debugfs forces DSC_CLK_FORCE_ENABLE on a disguised converter whose sink
-has !frl_dsc_support, amdgpu_dm_bound_dp_frl_dsc() returns false and skips
-dc_dsc_compute_config(), but the end of apply_dsc_policy_for_stream() still
-sets stream->timing.flags.DSC =3D 1.  dc_bandwidth_in_kbps_from_timing() th=
-en
-returns 0 kbps, bypassing bandwidth checks, and dsc_prepare_config() later
-trips ASSERT(dsc_cfg->dc_dsc_cfg.num_slices_h).
-
-> diff --git a/drivers/gpu/drm/amd/display/dc/core/dc_link_exports.c b/driv=
-ers/gpu/drm/amd/display/dc/core/dc_link_exports.c
-> index 5926e8a4f95a6..20d96d2d9d633 100644
-> --- a/drivers/gpu/drm/amd/display/dc/core/dc_link_exports.c
-> +++ b/drivers/gpu/drm/amd/display/dc/core/dc_link_exports.c
-> @@ -331,6 +331,32 @@ uint32_t dc_link_bw_kbps_from_raw_frl_link_rate_data=
-(const struct dc *dc, uint8_
->  	return dc->link_srv->bw_kbps_from_raw_frl_link_rate_data(bw);
->  }
-> =20
-> +bool dc_dp_is_disguised_hdmi_frl_converter(const struct dc_link *link,
-> +					   const struct dc_sink *sink)
+> +const struct dc_link *
+> +amdgpu_dm_crtc_dpia_link(struct drm_atomic_commit *state,
+> +			 struct drm_crtc *crtc,
+> +			 const struct drm_crtc_state *crtc_state)
 > +{
-> +	unsigned int i;
+> +	const struct dc_stream_state *stream;
+> +	const struct dc_link *link;
 > +
-> +	if (!link || !sink ||
-> +	    link->dpcd_caps.dongle_type !=3D DISPLAY_DONGLE_NONE ||
-> +	    !sink->edid_caps.edid_hdmi || !sink->edid_caps.max_frl_rate)
-> +		return false;
+> +	if (!crtc_state || !crtc_state->enable || !crtc_state->connector_mask)
+> +		return NULL;
+
+[ ... ]
+
+> +	stream =3D to_dm_crtc_state(crtc_state)->stream;
+> +	if (!stream && crtc->state)
+> +		stream =3D to_dm_crtc_state(crtc->state)->stream;
 > +
-> +	if (link->dpcd_caps.is_branch_dev ||
-> +	    link->dpcd_caps.branch_dev_id ||
-> +	    link->dpcd_caps.branch_hw_revision ||
-> +	    link->dpcd_caps.branch_fw_revision[0] ||
-> +	    link->dpcd_caps.branch_fw_revision[1] ||
-> +	    link->dpcd_caps.dsc_caps.dsc_basic_caps.fields.dsc_support.DSC_PASS=
-THROUGH_SUPPORT)
-> +		return true;
-> +
-> +	for (i =3D 0; i < sizeof(link->dpcd_caps.branch_dev_name); i++) {
-> +		if (link->dpcd_caps.branch_dev_name[i])
-> +			return true;
-> +	}
-> +
-> +	return false;
+> +	link =3D stream ? stream->link : NULL;
+> +	return (link && link->ep_type =3D=3D DISPLAY_ENDPOINT_USB4_DPIA) ? link=
+ : NULL;
 > +}
 
 [Severity: Medium]
-Does checking link->dpcd_caps.is_branch_dev (and branch IDs without
-excluding is_branch_dev) misclassify spec-compliant DP-to-DP branch devices?
+Does this miss untouched DPMS-off CRTCs whose stream has been cleared?
 
-In get_active_converter_info(), is_branch_dev is always false when
-PORT_PRESENT is cleared, and true only when PORT_PRESENT is 1.  A DP-to-DP
-branch (such as a dock, hub, KVM switch, or MST hub in SST mode) has
-is_branch_dev =3D=3D true with dongle_type =3D=3D DISPLAY_DONGLE_NONE; if t=
-he
-attached DP monitor exposes an HDMI 2.1 HF-VSDB in its shared EDID, this
-function falsely matches it and applies HDMI FRL bandwidth and DSC limits to
-a native DisplayPort path.
+When a USB4 DPIA CRTC enters DPMS-off (enable remains true, active
+becomes false), dm_update_crtc_state() releases dm_old_crtc_state->stream
+and leaves dm_new_crtc_state->stream as NULL.  On a later unrelated
+modeset where that DPMS-off CRTC's connector is not in state, the
+fallback to dm_crtc_state->stream returns NULL even though enable is true.
 
-[Severity: Medium]
-Can stale branch_hw_revision and branch_fw_revision values misclassify a
-direct-attached native DP monitor after a hotplug?
+As a result, amdgpu_dm_dpia_port_shared_active() flips from true to false
+and forces a full modeset to uncap the active sibling USB4 display, then
+forces a second full modeset back down to 8 bpp when DPMS ON wakes the
+first display.
 
-get_active_converter_info() only writes branch_hw_revision and
-branch_fw_revision when PORT_PRESENT is set and returns early without
-clearing them when !PORT_PRESENT, and link_disconnect_sink() never zeroes
-link->dpcd_caps.  Unplugging a DP branch device and plugging a native DP
-monitor carrying an HDMI 2.1 HF-VSDB into the same port leaves those bytes
-non-zero, causing dc_dp_is_disguised_hdmi_frl_converter() to return true
-until driver reload.
+> +bool amdgpu_dm_dpia_port_shared_active(struct drm_device *dev,
+> +				       struct drm_atomic_commit *state,
+> +				       const struct dc_link *link)
+> +{
 
-[Severity: Medium]
-If a disguised converter advertises DSC_PASSTHROUGH_SUPPORT without
-DP_DSC_DECOMPRESSION_IS_SUPPORTED, can it ever enable DSC?
+[ ... ]
 
-create_stream_for_sink() gates apply_dsc_policy_for_stream() on
-dsc_caps.is_dsc_supported from update_dsc_caps().  For DISPLAY_DONGLE_NONE,
-update_dsc_caps() only calls dc_dsc_parse_dsc_dpcd(), which checks bit 0
-(DP_DSC_DECOMPRESSION_IS_SUPPORTED) and ignores bit 1
-(DP_DSC_PASSTHROUGH_IS_SUPPORTED), so passthrough-only bridges bypass DSC
-while link_validate_mode_timing() still rejects uncompressed modes above
-max_frl_rate.
-
-Even when bit 0 is also set, skipping dc_dsc_parse_dsc_edid() ignores the
-HDMI sink's EDID DSC limits (10/12 bpc, native 4:2:0, max slices, total
-chunk kbytes), and passing dp_enc instead of DC_LINK_ENCODING_HDMI_FRL
-selects Simple 4:2:2 rather than HDMI 2.1 Native 4:2:2.
-
-[Severity: Medium]
-Does dc_dp_is_disguised_hdmi_frl_converter() race with dc_link_detect()
-when reading link->dpcd_caps without dm->dc_lock?
-
-amdgpu_dm_connector_mode_valid() and amdgpu_dm_atomic_check() call this
-helper via amdgpu_dm_bound_dp_frl_dsc() and link_validate_mode_timing()
-without holding adev->dm.dc_lock or aconnector->hpd_lock, while HPD workers
-update link->dpcd_caps across blocking AUX DPCD reads under dm->dc_lock:
-
-CPU0 (HPD worker)                 CPU1 (atomic_check / mode_valid)
-handle_hpd_irq_helper()
-  mutex_lock(&dm->dc_lock)
-  dc_link_detect()
-    read_dp_device_vendor_id()
-      write branch_dev_id/name
-    get_active_converter_info()
-      write is_branch_dev
-      write provisional dongle_type
-      core_link_read_dpcd() [sleeps]
-                                  amdgpu_dm_bound_dp_frl_dsc()
-                                    dc_dp_is_disguised_hdmi_frl_converter()
-                                      reads dongle_type, branch_dev_id,
-                                      dsc_caps  <-- data race / torn read
-      finalize dongle_type
-    memset(&dpcd_caps.dsc_caps, 0)
-  mutex_unlock(&dm->dc_lock)
-
-Because dc_commit_streams() also reaches link_validate_mode_timing() with
-dm->dc_lock already held, snapshotting or caching the needed dpcd_caps state
-(as amdgpu_dm_dpia_links_share_usb4_port() does) needs to avoid recursively
-acquiring dm->dc_lock on the commit path.
-
-> diff --git a/drivers/gpu/drm/amd/display/dc/link/link_validation.c b/driv=
-ers/gpu/drm/amd/display/dc/link/link_validation.c
-> index d7bd352880b3b..6b7b8137406cb 100644
-> --- a/drivers/gpu/drm/amd/display/dc/link/link_validation.c
-> +++ b/drivers/gpu/drm/amd/display/dc/link/link_validation.c
-> @@ -639,6 +639,20 @@ enum dc_status link_validate_mode_timing(
->  				link,
->  				timing))
->  			return DC_NO_DP_LINK_BANDWIDTH;
-> +		if (stream->signal =3D=3D SIGNAL_TYPE_DISPLAY_PORT &&
-> +		    !timing->flags.DSC &&
-> +		    dc_dp_is_disguised_hdmi_frl_converter(link, stream->sink)) {
-> +			u8 max_frl =3D stream->sink->edid_caps.max_frl_rate;
-> +			u32 sink_frl_bw =3D
-> +				dc_link_bw_kbps_from_raw_frl_link_rate_data(link->dc,
-> +									    max_frl);
-> +			u32 timing_frl_bw =3D
-> +				dc_bandwidth_in_kbps_from_timing(timing,
-> +								 DC_LINK_ENCODING_HDMI_FRL);
-> +
-> +			if (sink_frl_bw && timing_frl_bw > sink_frl_bw)
-> +				return DC_EXCEED_DONGLE_CAP;
+> +		crtc_state =3D drm_atomic_get_new_crtc_state(state, crtc);
+> +		if (!crtc_state) {
+> +			if (drm_WARN_ON_ONCE(dev, !drm_modeset_is_locked(&crtc->mutex)))
+> +				return true;
+> +			crtc_state =3D crtc->state;
 > +		}
->  		break;
+> +
+> +		other =3D amdgpu_dm_crtc_dpia_link(state, crtc, crtc_state);
+
+[Severity: High]
+Can this cause a use-after-free of crtc->state and stream->link when a
+non-modeset commit reaches pre_validate_dsc()?
+
+dm_update_dpia_dsc_streams() only locks all CRTC mutexes when modeset or
+dpia_mst is true, so a non-modeset commit changing color_mgmt or VRR on a
+non-DPIA MST DSC CRTC and a USB4 DPIA SST DSC CRTC skips locking an
+untouched third CRTC (crtc2) yet still reaches
+amdgpu_dm_dpia_port_shared_active() via pre_validate_dsc() ->
+create_stream_for_sink() -> apply_dsc_policy_for_stream() before
+do_aquire_global_lock().
+
+Because drm_modeset_is_locked(&crtc2->mutex) returns true whenever any
+task holds the lock, a concurrent nonblocking fast flip on crtc2 bypasses
+the guard:
+
+CPU0                              CPU1
+----                              ----
+                                  fast flip on crtc2
+                                    drm_modeset_lock(&crtc2->mutex)
+amdgpu_dm_atomic_check()
+  pre_validate_dsc()
+    amdgpu_dm_dpia_port_shared_active()
+      drm_modeset_is_locked() -> true
+      crtc_state =3D crtc2->state
+                                    swap crtc2->state
+                                    drm_modeset_unlock(&crtc2->mutex)
+                                    amdgpu_dm_crtc_destroy_state()
+                                      dc_stream_release(cur->stream)
+                                      kfree(old_state)
+      amdgpu_dm_crtc_dpia_link()
+        reads crtc_state->stream->link  <-- use-after-free
+
+When crtc2 is not concurrently locked, the same path triggers
+drm_WARN_ON_ONCE() and returns true, spuriously setting dpia_dsc_capped on
+an unshared DPIA SST link.
+
+[ ... ]
+
+> @@ -1667,10 +1809,19 @@ create_stream_for_sink(struct drm_connector *conn=
+ector,
+>  	}
+> =20
+>  #if defined(CONFIG_DRM_AMD_DC_FP)
+> +	if (dm_state && dm_state->base.state && dm_state->base.crtc) {
+> +		struct drm_crtc_state *crtc_state =3D
+> +			drm_atomic_get_new_crtc_state(dm_state->base.state,
+> +						      dm_state->base.crtc);
+> +
+> +		if (crtc_state)
+> +			to_dm_crtc_state(crtc_state)->dpia_dsc_capped =3D false;
+> +	}
+>  	/* SST DSC determination policy */
+>  	update_dsc_caps(aconnector, sink, stream, &dsc_caps);
+>  	if (aconnector->dsc_settings.dsc_force_enable !=3D DSC_CLK_FORCE_DISABL=
+E && dsc_caps.is_dsc_supported)
+> -		apply_dsc_policy_for_stream(aconnector, sink, stream, &dsc_caps);
+> +		apply_dsc_policy_for_stream(aconnector, sink, stream, &dsc_caps,
+> +					    dm_state);
+>  #endif
 
 [Severity: Medium]
-When this check rejects 8 bpc RGB without DSC, does the fallback loop in
-amdgpu_dm_create_validate_stream_for_sink() pick invalid 6 bpc RGB?
+Does mutating dpia_dsc_capped inside create_stream_for_sink() and
+apply_dsc_policy_for_stream() corrupt the live CRTC state during
+pre_validate_dsc()?
 
-is_hdmi_ep in amdgpu_dm_create_validate_stream_for_sink() only checks
-SIGNAL_TYPE_HDMI_* and DISPLAY_DONGLE_DP_HDMI_CONVERTER, so it stays false
-for disguised HDMI FRL converters and leaves 6 bpc in bpc_mask.  When 8 bpc
-RGB exceeds sink_frl_bw (for example, 4K@120Hz on FRL3 at 28.51 Gbps vs
-21.38 Gbps at 6 bpc), the inner bpc_order loop selects COLOR_DEPTH_666
-(which is undefined in HDMI/FRL) before trying YCbCr 4:2:2 or YCbCr 4:2:0.
+pre_validate_dsc() calls amdgpu_dm_create_validate_stream_for_sink() with
+the live dm_new_conn_state to build disposable streams in local_dc_state
+without replacing dm_new_crtc_state->stream.  On a non-modeset color_mgmt
+or VRR commit for a capped USB4 DPIA MST CRTC, create_stream_for_sink()
+clears dpia_dsc_capped to false, update_dsc_caps() skips
+apply_dsc_policy_for_stream() for MST, and is_dsc_need_re_compute() skips
+compute_mst_dsc_configs_for_link().
+
+The commit then swaps dpia_dsc_capped =3D=3D false into crtc->state while
+hardware remains capped at 8 bpp, preventing the display from uncapping
+when the peer tunnel later disables.  dpia_dsc_capped should only be
+updated when dm_new_crtc_state->stream is actually replaced or recomputed.
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c =
+b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c
+> index 2acc465ee2eb2..5b97ebcc552d4 100644
+> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c
+> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c
+
+[ ... ]
+
+> @@ -1504,6 +1510,24 @@ static int compute_mst_dsc_configs_for_link(struct=
+ drm_atomic_commit *state,
+> =20
+>  	set_dsc_configs_from_fairness_vars(params, vars, count, k);
+> =20
+> +	for (i =3D 0; i < count; i++) {
+> +		struct drm_crtc_state *crtc_state;
+> +
+> +		if (!params[i].aconnector)
+> +			continue;
+> +
+> +		new_conn_state =3D drm_atomic_get_new_connector_state(state,
+> +								    &params[i].aconnector->base);
+> +		if (!new_conn_state || !new_conn_state->crtc)
+> +			continue;
+> +
+> +		crtc_state =3D drm_atomic_get_new_crtc_state(state,
+> +							   new_conn_state->crtc);
+> +		if (crtc_state)
+> +			to_dm_crtc_state(crtc_state)->dpia_dsc_capped =3D
+> +				params[i].timing->flags.DSC && dpia_shared;
+> +	}
+> +
+>  	return 0;
+>  }
+
+[Severity: Medium]
+Does the early return for uncompressed MST streams bypass this
+dpia_dsc_capped update?
+
+Earlier in compute_mst_dsc_configs_for_link(), when the uncompressed
+drm_dp_mst_atomic_check() pass succeeds, it calls
+set_dsc_configs_from_fairness_vars() and returns 0 before reaching this
+loop.  If a capped MST CRTC transitions from DSC to uncompressed without
+recreating its stream (for instance, on an MST hub where
+drm_dp_mst_dsc_aux_for_port() is NULL while a sibling MST CRTC is
+disabled), it commits with flags.DSC =3D=3D 0 and a stale dpia_dsc_capped =
+=3D=3D
+true.
+
+When the peer USB4 DPIA link later disables, dm_update_dpia_dsc_streams()
+sees dpia_dsc_capped !=3D shared and forces an unnecessary full modeset on
+the uncompressed display.
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/amd/display/dc/link/link_detection.c b/drive=
+rs/gpu/drm/amd/display/dc/link/link_detection.c
+> index 0880b2bf5d19b..6ac41152fa98e 100644
+> --- a/drivers/gpu/drm/amd/display/dc/link/link_detection.c
+> +++ b/drivers/gpu/drm/amd/display/dc/link/link_detection.c
+> @@ -500,6 +500,8 @@ static void link_disconnect_sink(struct dc_link *link)
+>  	}
+> =20
+>  	link->dpcd_sink_count =3D 0;
+> +	memset(&link->dpcd_caps.usb4_dp_tun_info, 0,
+> +	       sizeof(link->dpcd_caps.usb4_dp_tun_info));
+>  	//link->dpcd_caps.dpcd_rev.raw =3D 0;
+>  }
+
+[Severity: High]
+Does zeroing usb4_dp_tun_info here wipe active tunneling state on every
+USB4 DP MST link?
+
+During link_detect(), detect_link_and_local_sink() populates
+link->dpcd_caps.usb4_dp_tun_info and enables USB4 bandwidth allocation,
+then discover_dp_mst_topology() calls link_disconnect_sink() right after
+dm_helpers_dp_mst_start_top_mgr() succeeds solely to release the temporary
+local_sink.
+
+Clearing usb4_dp_tun_info on that handoff zeroes dp_tunneling,
+dpia_bw_alloc, and usb4_topology_id[] for the active MST link.  That
+breaks DP tunneling and USB4 bandwidth allocation
+(link_decide_dp_tunnel_settings() and link_dp_is_bw_alloc_available()),
+drops DP tunneling IRQs in dp_handle_hpd_rx_irq(), and makes
+amdgpu_dm_dpia_links_share_usb4_port() always fail closed to the 8 bpp cap
+on MST docks.  Clearing usb4_dp_tun_info only on actual disconnect
+(new_connection_type =3D=3D dc_connection_none) avoids wiping MST links.
+
+> diff --git a/drivers/gpu/drm/amd/display/dc/link/protocols/link_dp_dpia.c=
+ b/drivers/gpu/drm/amd/display/dc/link/protocols/link_dp_dpia.c
+> index da227889e007d..eeccfc5770422 100644
+> --- a/drivers/gpu/drm/amd/display/dc/link/protocols/link_dp_dpia.c
+> +++ b/drivers/gpu/drm/amd/display/dc/link/protocols/link_dp_dpia.c
+
+[ ... ]
+
+> @@ -107,7 +110,11 @@ enum dc_status dpcd_get_tunneling_device_data(struct=
+ dc_link *link)
+>  	for (i =3D 0; i < DPCD_USB4_TOPOLOGY_ID_LEN; i++)
+>  		link->dpcd_caps.usb4_dp_tun_info.usb4_topology_id[i] =3D dpcd_topology=
+_data[i];
+> =20
+> +	return DC_OK;
+> +
+>  err:
+> +	memset(&link->dpcd_caps.usb4_dp_tun_info, 0,
+> +	       sizeof(link->dpcd_caps.usb4_dp_tun_info));
+>  	return status;
+>  }
+
+[Severity: Medium]
+Does zeroing the entire usb4_dp_tun_info struct at the err label discard
+valid tunneling capabilities when only DP_USB4_ROUTER_TOPOLOGY_ID fails?
+
+Because dpcd_get_tunneling_device_data() already zeroes usb4_dp_tun_info
+at entry, a failed DP_USB4_ROUTER_TOPOLOGY_ID read already leaves
+usb4_topology_id[0] =3D=3D 0 so amdgpu_dm_dpia_links_share_usb4_port() fails
+closed.  Wiping the whole struct at err discards the already-read
+dp_tun_cap, dpia_info, usb4_driver_id, and driver_bw_cap, which prevents
+link_dpia_enable_usb4_dp_bw_alloc_mode() from enabling USB4 bandwidth
+allocation and disables tunneling IRQ handling on devices where reading
+DP_USB4_ROUTER_TOPOLOGY_ID fails.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-amdgpu-usb=
-4-dsc-v2-cover-7a41d9e2@empyreal.works?part=3D2
+4-dsc-v2-cover-7a41d9e2@empyreal.works?part=3D1
