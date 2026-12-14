@@ -2,89 +2,95 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02F20606A331
-	for <amd-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 15:01:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5F31606A338
+	for <amd-gfx@archiver.kernel.org>; Mon, 14 Dec 2026 15:03:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dzoE/BJv
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=kXG4VTVd
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8E9F410E1B6;
-	Mon, 14 Dec 2026 15:01:50 +0000 (UTC)
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com
- [209.85.128.50])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 52B2E10F700
- for <amd-gfx@lists.freedesktop.org>; Mon, 14 Dec 2026 15:01:44 +0000 (UTC)
-Received: by mail-wm1-f50.google.com with SMTP id
- 5b1f17b1804b1-4bcb9d0f8c0so1038805e9.0
- for <amd-gfx@lists.freedesktop.org>; Mon, 14 Dec 2026 07:01:44 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797260503; cv=none;
- d=google.com; s=arc-20260327;
- b=hJZw8KQjBjWZjyYTHc6ZfOlJQ4Kld5/RSwjaYboB+jUYKIxEiwfvaByGbbuC08e3Fu
- DM+ieR2/EnWwh+k1IQ2bDTYCd6S2sCnbF9hVPfm++duHToBExVdA5MSl0ED3CQsv7y4i
- ITHl0xP5qfrpbBmEyNCPFCDC/E49nxMXmpp9ddBcOTmzyqcfCfQms9pOyiPtS6u6UUxv
- j2JqxEQGvt70HC3vTGpSYh+DnQUC9U8gK//FvH8w/BFOvbvKryqJZEhEj86V34b3ZYOE
- vc8eWimT3nM4Gk9wwfJY3H9EY8xFFHnmusqQv8hiUmMV8Pl92fdrLaue+U6XqVspR09x
- V/dA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:dkim-signature;
- bh=pYUTc+ivgLbmSAyyg+PS7ToHtvjtaZlToXaj/IZMaP4=;
- fh=uNrDyZ4Z0PwcDlJzyXftuy6IP6LYjoQtMYJ2TsASHpo=;
- b=mLDJ/jozvhzZgVQa0ioBh2NAWuqOz/TnmEgtKwgH9m4qVl0RunrmknhfwJ/Wy1zYzC
- xhBsEDbE5lYQQ3WGiWuhajKpYLcGaAq5bgCbEpPl41Ct6236t/gTjC7vI0Ni1vahXsT/
- zspUKQMOMnn9Cn63sY3+f6/HN4wysEFeVgUP578WrenIvGzOhZVA42hJEJOKg31sH7Wx
- DgOwne1tuMQAr7GiwHrytpI2cx57vQHfnKwgiiQIGyD+3zvs/smGtw9WvJntgJmKnw0C
- g+ZwbgdPaLpZVPVtJQEQuHiwf8cAN8TZaBIM7It6xv4y+dL25JWUL1qGipc3oAV/ciTp
- mAXA==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797260503; x=1797865303; darn=lists.freedesktop.org;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=pYUTc+ivgLbmSAyyg+PS7ToHtvjtaZlToXaj/IZMaP4=;
- b=dzoE/BJvFYd1LeFJOZtPjmeQ9/xw2cL1tA4L7dU6Zs3SmdTsGvagTD8yI9DpKkb4ys
- FS18I/dTuLBTDHPaiL3djRLPT0dRmzDIKLJcZOdk1LGZlGQEnpcBsH1IGFj9nXH12Qu4
- TwnrwMMP7J9+wIb2Emf59z3nH1eTdvbeAK/rSh67BRl1BLGmdvxV+2XL6787U+igVa06
- oV2teek1NWWOWhabb0uujK9AC5bU2ViqM/45V3SAzJuZTXpUugsCvvHYErol8mGZNoAX
- w7WQyLt9SUYP3Fq8icZQ6JbhbdPrY/Xz7HYqKzFHa4ZnOPvbezuBrTJScjl4TKhDCUfV
- QpaQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797260503; x=1797865303;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=pYUTc+ivgLbmSAyyg+PS7ToHtvjtaZlToXaj/IZMaP4=;
- b=QyLs/ccYdiAorgZBF8n7kMNVyT8vc2kUNtJQs/roEJ3njI+SrJC2/A4PyVEeRdHDl1
- 2SXaYcMZdP8E35wsP9Np3PG23cqhg5JT4R6ZeJoTSmq3jdq0P7sK7nrp92krPrjswo+a
- 7VSM4mjAWuPGFbumnupVjy/eCfgLta1r03D6MeLDIvZIL5kzDMB4E5F+DfG6jlbByaM0
- qJvMrgguMu3xqZjn9L08mjDwlwFj/PQFrn32G/qPi0Jj65N8c5o+gSaq4ZbBwRFW/GN3
- N+jIsJqVBhibSREqU6BaEgXsmC7I2TjlmkzBRkmQ63Uxw+RJ2bMbzZc9Qe55/KPQbvEm
- MARQ==
-X-Gm-Message-State: APuU4Z/kkv4ic2PpeDTyCObmvDuWPGT+IzzYKKkI7Lt2XnmsQF/pGwCr
- HCAJPFpTRmqxwZ8UvNP3FX5W0svTGDBf7mqsXsPnixvzGCLkk/0zooZdbcDuvnzTztooRbHiq11
- fbHCtI9DZXVBgdbRb0cDQbbQ+bmd3QPaG6t521Ho=
-X-Gm-Gg: AZFdTZc3NN6bgnpUwgJrXwXbpOKD3NsTRfnKDwQNnDRBoby8R2ekqpjOwxUANcH1slf
- opzvy7mCanN6ptV1JNlqz54CLm73Y7zKs22N7mKx+0sNRXt0LvAa9KQyZM0E/Rz+4zhMZZ/upB4
- M7gdc5gx2BSC+H/rYyeF1+zxnMiLBmwP0kmJklPDqblG+Qr7Dk3ieOOiBAVgc8SQbSqgXIM/51i
- r5Zjhtj0cPW5jhsW2Nwr8e/JcfQtgAKFLRC7pqBBp03kHgpqaAplSzvXrlWcIRB1ArgcUi7qtzi
- KHBm5hAooCJ/C1+9YTlOo0rXeZkNuA/uzSzGdEbUURYXAjBtZlyXojieNZ5w7FY3FOZKYytDk7v
- YfTMVRnPb4xJu486ZnC1VdMW2xdOgKSMuF8+bQBsgH0KSVok6cqDsnG2A8g==
-X-Received: by 2002:a05:600c:2259:b0:4bb:6816:127c with SMTP id
- 5b1f17b1804b1-4bd896cfb25mr5800185e9.8.1797260502438; Mon, 14 Dec 2026
- 07:01:42 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 680A410EBFC;
+	Mon, 14 Dec 2026 15:03:29 +0000 (UTC)
+Received: from SJ2PR03CU001.outbound.protection.outlook.com
+ (mail-westusazon11012051.outbound.protection.outlook.com [52.101.43.51])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4004A10EBFC
+ for <amd-gfx@lists.freedesktop.org>; Mon, 14 Dec 2026 15:03:23 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=MBQ7Zp+WgpeU2LTWka4eZzAIc+KZkG5OZ3H4Pjxs/EkolgkSZFnGe1qF7j9JtwIq0ryRojlh/iKUxGjnJA6WZrEPKfj6o4T8WZWgEOSWPd9UxTRmsvQLhgtMNGLU4lej62iQcA6mK52Z1rjct1M9vUQrmQKZdA05zdKiYPuHiebrg/EHfVx3C05GQ2ujwLnF41UkuT1B9sN0DG+SoG+kvHQRmdttPRKXJobr5X8OIliuy41j/xtPvs0U0EsrtglJDPUNNGvyJ7W9/dErRmdvd3wvpgXT3hz599SOdLfCjSt4aVy08svC+TEGO2U1bVJKcW2BXN/SN1s6VjGJDivnbg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=qKa257sGbHfjKcSq/mLtPPVcXaa1Tb2ScIwPrbPp8KY=;
+ b=E/Hu+qfZmJaydVnNaAbHCXN/+F7TSlLYO5xS6Ol8K1/yrEpyTGV6bLaW2AvAz6IsEQJ5/Sy6ZmDBN19q8B+4HvnlGYOwkf0m3Bgqss6u1PLkICYVZQXgee1Yaj2Pw93edwQjJb+++LyG1/WnMoa9mJjcJEN6QSmwIXogp5lUe7QKAWm+AdSqPcbfIOOi+cuX/MA40BC1BG+XH4qpbyRXEWEJrkTe5k5JFI3ZIC+FCjBbhTmOZ0pQqGLdjtbAzIhDRGsC3DZq64+/xPKiV8DFnKI2Hrr4ig1YQNMnBsI4Z82BQN07rzKZ+FqFs4yD/UxgSsTub97kAv4KP1idzUijjA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=qKa257sGbHfjKcSq/mLtPPVcXaa1Tb2ScIwPrbPp8KY=;
+ b=kXG4VTVdilnpr+k00yCpmlrKqKWRaqg+AgCFLxsoDu90M54vAC/rg74n98XPmXgYkNoU3vMwyi4YsM7YwmWavTQFrzRJ3/O9NKHNHVYLFOFj85MfKlGgtec2rEZ6tSMtxch6aMokw553k4+6KQyGU6MusQ4mgpBhCTcDVDcCgyc=
+Received: from DS1PR02CA0015.namprd02.prod.outlook.com (2603:10b6:8:44a::13)
+ by CY8PR12MB7730.namprd12.prod.outlook.com (2603:10b6:930:85::17) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 14 Dec
+ 2026 15:03:16 +0000
+Received: from CY6PEPF00000047.namprd03.prod.outlook.com
+ (2603:10b6:8:44a:cafe::9) by DS1PR02CA0015.outlook.office365.com
+ (2603:10b6:8:44a::13) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Mon,
+ 14 Dec 2026 15:03:16 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com;
+ dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
+Received: from satlexmb10.amd.com (165.204.84.17) by
+ CY6PEPF00000047.mail.protection.outlook.com (10.167.247.132) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Mon, 14 Dec 2026 15:03:16 +0000
+Received: from siweihe2-Desktop.taildc40a4.ts.net (10.180.168.240) by
+ satlexmb10.amd.com (10.181.42.219) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Mon, 14 Dec 2026 09:03:16 -0600
+From: Siwei He <siwei.he@amd.com>
+To: <amd-gfx@lists.freedesktop.org>
+CC: <siwei.he@amd.com>, <Lancelot.Six@amd.com>, Adil Lashab <adlashab@amd.com>
+Subject: [PATCH] drm/amdkfd: gfx12.1 trap handler tensor op save PC workaround
+Date: Mon, 14 Dec 2026 10:03:06 -0500
+Message-ID: <20261214150306.1835647-1-siwei.he@amd.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261213164644.5549-1-tribbin@gmail.com>
- <sashiko-outbox-268666@kernel.org>
-In-Reply-To: <sashiko-outbox-268666@kernel.org>
-From: Robin van Westrenen <tribbin@gmail.com>
-Date: Mon, 14 Dec 2026 16:01:29 +0100
-X-Gm-Features: Aa3M54qUFNzIJlNgH-f1quRihI92IMfURqiFsLlvekvL4R7E80hMbjN0gxXsFII
-Message-ID: <CAF2PE3YLTK_5Q6kEVv-aB+40jxnBcgthrOuW9oqhwt2P-nA3Rw@mail.gmail.com>
-Subject: Re: [PATCH] drm/amd/display: skip the UCLK min=max pin on S3 resume
-To: sashiko-reviews@lists.linux.dev
-Cc: amd-gfx@lists.freedesktop.org
-Content-Type: multipart/alternative; boundary="000000000000d1217a066299511f"
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb10.amd.com
+ (10.181.42.219)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CY6PEPF00000047:EE_|CY8PR12MB7730:EE_
+X-MS-Office365-Filtering-Correlation-Id: 99f7f515-ffa1-4d3d-6032-08df59f36219
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|82310400026|376014|36860700016|23010399003|1800799024|11063799006|261021123027099003|261021121427099003|261009223027099003|261022105027099003|261022075727099003|261022115727099003|3023799007|18002099003|56012099006|261028144727099003|261026121527099003|261026140227099003|261102123227099003|10067099003;
+X-Microsoft-Antispam-Message-Info: c4jm2zgYngzAHOeJs+v4iNVIzDV4ESUVUQ/nM+NFzG3U2hw0yqs1SFaE+20yujwdHnWVFoe5cPskY7Xtmu2ehbq+1Avok0vprTcHF3rEdskAYhSurpbAVruRdprfmEQPPnBhoW7MzffoLVz4F876zDb9S30q2ueMwF5IskUyis5B+yUUUTnrvP7TYlFhYzH7K6Xn1VKpIZ77dqbQ7P/ux+q0q1QjKGAZUyX0j22CodpQ06BPBG1vxbVLE7Iez6uGJTdnefiIB/kuAMK5wLoSWBLAwUoLN2izwda80da38HgkImrpF4pR03EkyRrSafUuoxKwXFd89TDlxNRABexu7gXZbWgm8fvx9tZl0aDj+a4YMRrFa/ywVb0x711Yrbfw66cUAo5WcrQh3jarEaVrmZ+a4KmZqzeiRbHDhAumh0wNTN6EjdcLuERFPWNA+tx3Kp2Fsdvla1xwrtR95N7puzzrHZSaNI1EAjQbVUiioFfko+3dkQlI53844q4xLG5xZ/Hnm3Bs668wxbeUaBSNpw9lCkfrJjwX2aaKm5iv2AiAdE1Mwo88ORJpiPWG7p3UFp8pQ42Tg3yotH27EN0ZVADiu5qpeBIqSixnLVx8v1kqQBX/Tcg6QhkwrAq1PmBe1RMTPG9hTGa8EHcn+osv+op7uLPXKqgxaQ/6lIaYOUv0yMtIOCQZP+89ZwX6MYggz2ZHR1/EdDROaEetlWkVjg==
+X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:satlexmb10.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
+ SFS:(13230040)(82310400026)(376014)(36860700016)(23010399003)(1800799024)(11063799006)(261021123027099003)(261021121427099003)(261009223027099003)(261022105027099003)(261022075727099003)(261022115727099003)(3023799007)(18002099003)(56012099006)(261028144727099003)(261026121527099003)(261026140227099003)(261102123227099003)(10067099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: DyxQ83UOuByLr87tWsro4ogf1yYYdD5yFLAOlvEngVs6FmeerXYQdVXMeWrOxcnjKs7xBATRc/j3+SSH5U2FtY178pddaU/zrFQxSMVhND7TpObeWnjLQsou+YT6o0Qeg4M7m2AcFSSScGmhhJ6+vwgVxGfKFV/D1UbO0Ep30JQp6kTlegmkGhtuCJFmJI3jwN/Kr8clhhMgn0obOEz8E8NJuT9oM77yl/VkeyHhoSt3m8UQp3aU+kSb70hT31SPSoRuILvTNqonOj3n4olItM3HdGMFHG8uk2OC753PXGxLT00wRB7BIHLbcSutv+4UbS7zqxQuTyd7keAMhmjX1p1JLe4yj9c2iyA22uluQTo/AZ4FubAJj/zeJq1KV2xb42p8BGkHd/hc6DQoTlP//fNCF8HAyT5kEWwwunsRm4/274YBCegl6nmNqHD6GlG2
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 15:03:16.6941 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 99f7f515-ffa1-4d3d-6032-08df59f36219
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
+ Helo=[satlexmb10.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: CY6PEPF00000047.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR12MB7730
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -95,261 +101,2058 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-5.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---000000000000d1217a066299511f
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+On gfx12.1 a context save can drop a tensor_load_to_lds or
+tensor_store_from_lds that the wave already issued and still save a PC
+inside the op. After restore the op never runs and the wave goes on
+from one of its later dwords, so the kernel works on stale LDS data or
+never writes its tile out.
 
-Note: This v1 copy was held in the pre-subscription moderation queue and
-was released to the list late on 2026-12-14. It is superseded by v5:
-https://lore.kernel.org/amd-gfx/20261213221627.25841-1-tribbin@gmail.com/
+The handler can't see this case by itself. The workaround puts a v_nop
+right after every tensor op in the kernel. The saved PC is then 4 bytes
+into the op, or 8 bytes when the v_nop co-issues with the instruction
+after it (s_set_vgpr_msb, s_delay_alu, s_wait_alu). The save path
+checks for both:
 
-Both findings apply to the v1 code and were addressed in later versions:
-The guard is now cleared as soon as P-State support is observed established
-(v2 onward), and the skip is scoped to the first 1-to-0 transition inside
-the resume window with firmware-based MCLK switching active (v3-v5). No
-action needed on this thread.
+- 4 bytes in: PC-4 is a tensor load or store (encoding and opcode only,
+  dim, dmask and the other fields are ignored, so the LLVM and the sp3
+  encodings both match), PC looks like the second dword of a tensor op
+  (vaddr4 NULL, no tfe, rsrc or vdata) and PC+8 is a v_nop.
+- 8 bytes in: PC-8 is a tensor load or store, PC-4 looks like the
+  second dword, PC looks like the third one (the D# group registers,
+  every byte below 0x80) and PC+4 is a v_nop.
 
-Every claim in it is tree-verified: the guard clear exists since v2, and
-the v3-v5 scoping (resume-only arming, first 1-to-0 transition, context
-fw_based_mclk_switching required) is what bounds both High findings.
+If one of them holds, the save path moves the PC back onto the op so
+restore issues it again. Running the co-issued instruction a second
+time is fine for those three, s_set_vgpr_msb sets the MSBs outright and
+the other two only wait. The cache policy bits are not checked, thats
+on purpose: a version that checked them missed every system scope
+tensor store.
 
-On Mon, Dec 14, 2026 at 3:05=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
+A literal that looks like a tensor op, followed by dwords that fit the
+other checks and a v_nop, still matches. The dword checks make that a
+lot less likely, they can't rule it out.
 
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [High] drm/amd/display: resume_uclk_pin_guard never cleared in
->   dcn3_update_clocks()
-> - [High] drm/amd/display: dcn3_update_clocks() desyncs
->   p_state_change_support from SMU
-> --
->
-> commit e065a1bb242f110e8a614f8c516db7abc1c0e269
-> Author: Robin van Westrenen <tribbin@gmail.com>
->
-> drm/amd/display: skip the UCLK min=3Dmax pin on S3 resume
->
-> This commit adds a resume_uclk_pin_guard flag to struct clk_mgr_internal,
-> sets it in dcn3_update_clocks() on boot and resume, and skips pinning
-> PPCLK_UCLK to its maximum frequency while the flag is set.
->
-> > diff --git
-> a/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn30/dcn30_clk_mgr.c
-> b/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn30/dcn30_clk_mgr.c
-> > index 80bdaf762a236..9f21349e519bf 100644
-> > --- a/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn30/dcn30_clk_mgr.c
-> > +++ b/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn30/dcn30_clk_mgr.c
-> > @@ -216,6 +216,9 @@ static void dcn3_update_clocks(struct clk_mgr
-> *clk_mgr_base,
-> >               /* this is from resume or boot up, if forced_clock cfg
-> option used, we bypass program dispclk and DPPCLK, but need set them for
-> S3. */
-> >               force_reset =3D true;
-> >
-> > +             /* Resume/boot: hold off the UCLK min=3Dmax pin
-> (resume_uclk_pin_guard). */
-> > +             clk_mgr->resume_uclk_pin_guard =3D true;
-> > +
-> >               dcn2_read_clocks_from_hw_dentist(clk_mgr_base);
-> >
-> >               /* force_clock_mode 0x1:  force reset the clock even it i=
-s
-> the same clock as long as it is in Passive level. */
->
-> [Severity: High]
-> Is resume_uclk_pin_guard ever cleared back to false?  Nothing in the tree
-> clears it, contradicting the commit message and field comment.  Even if
-> a later force_reset did clear it, force_reset only fires when dispclk_khz
-> is 0 or force_clock_mode & 0x1 is set, not during normal runtime.
->
-> On boot, dcn3_init_clocks() zeroes clk_mgr_base->clks, so the first
-> dcn3_update_clocks() latches resume_uclk_pin_guard to true.  That makes
-> the PPCLK_UCLK min=3Dmax lockout permanently dead code, leaving SMU free =
-to
-> switch MCLK on P-state-unsupported modes and risking display underflows.
->
-> > @@ -265,8 +268,9 @@ static void dcn3_update_clocks(struct clk_mgr
-> *clk_mgr_base,
-> >                       update_pstate_unsupported_clk) {
-> >               clk_mgr_base->clks.p_state_change_support =3D
-> p_state_change_support;
-> >
-> > -             /* to disable P-State switching, set UCLK min =3D max */
-> > -             if (!clk_mgr_base->clks.p_state_change_support) {
-> > +             /* to disable P-State switching, set UCLK min =3D max; sk=
-ip
-> while guard open */
-> > +             if (!clk_mgr_base->clks.p_state_change_support &&
-> > +                             !clk_mgr->resume_uclk_pin_guard) {
-> >                       if (dc->clk_mgr->dc_mode_softmax_enabled &&
-> >                               new_clocks->dramclk_khz <=3D
-> (int)(dc->clk_mgr->bw_params->dc_mode_softmax_memclk * 1000))
-> >                               dcn30_smu_set_hard_min_by_freq(clk_mgr,
-> PPCLK_UCLK,
->
-> [Severity: High]
-> Does setting clk_mgr_base->clks.p_state_change_support to false before
-> checking resume_uclk_pin_guard desynchronize the cached clock state from
-> the SMU?
->
-> Just below, dcn3_update_clocks() caches new_clocks->dramclk_khz but only
-> sends the PPCLK_UCLK hard-min floor when clks.p_state_change_support is
-> true.  While the guard skips the max-UCLK pin, SMU gets neither the pin
-> nor the required dramclk_khz floor, risking display underflow or flicker.
->
-> Even if resume_uclk_pin_guard were cleared later,
-> should_update_pstate_support() returns false while
-> clks.p_state_change_support is already false, so the skipped pin is never
-> sent retroactively until p_state_change_support cycles through true.
->
-> --
-> Sashiko AI review =C2=B7
-> https://sashiko.dev/#/patchset/20261213164644.5549-1-tribbin@gmail.com?pa=
-rt=3D1
->
+Tested on a gfx12.1 B0 board, queue evicted once in every launch, 40
+launches per run, with the opcode match of this patch built into the
+driver. A hand written kernel from the bug report with the v_nop after
+every tensor op had 0 wrong work-groups, 716 and 652 on the stock save
+path in two runs. A second one with two tensor stores per step was
+clean with the change and wrong on stock. Compiled kernels with the
+v_nop were clean on both drivers. The kfdtest save / restore tests
+passed 25 of 25 on both. Not tested on A0.
 
---000000000000d1217a066299511f
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Signed-off-by: Adil Lashab <adlashab@amd.com>
+Signed-off-by: Siwei He <siwei.he@amd.com>
+---
+ .../gpu/drm/amd/amdkfd/cwsr_trap_handler.h    | 1762 +++++++++--------
+ .../amd/amdkfd/cwsr_trap_handler_gfx12.asm    |   61 +
+ 2 files changed, 971 insertions(+), 852 deletions(-)
 
-<div dir=3D"ltr">Note: This v1 copy was held in the pre-subscription modera=
-tion queue and was released to the list late on 2026-12-14. It is supersede=
-d by v5:<br><a href=3D"https://lore.kernel.org/amd-gfx/20261213221627.25841=
--1-tribbin@gmail.com/">https://lore.kernel.org/amd-gfx/20261213221627.25841=
--1-tribbin@gmail.com/</a><br><br>Both findings apply to the v1 code and wer=
-e addressed in later versions:<br>The guard is now cleared as soon as P-Sta=
-te support is observed established (v2 onward), and the skip is scoped to t=
-he first 1-to-0 transition inside the resume window with firmware-based MCL=
-K switching active (v3-v5). No action needed on this thread.<div><br>Every =
-claim in it is tree-verified: the guard clear exists since v2, and the v3-v=
-5 scoping (resume-only arming, first 1-to-0 transition, context fw_based_mc=
-lk_switching required) is what bounds both High findings.</div></div><br><d=
-iv class=3D"gmail_quote gmail_quote_container"><div dir=3D"ltr" class=3D"gm=
-ail_attr">On Mon, Dec 14, 2026 at 3:05=E2=80=AFPM &lt;<a href=3D"mailto:sas=
-hiko-bot@kernel.org">sashiko-bot@kernel.org</a>&gt; wrote:<br></div><blockq=
-uote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1p=
-x solid rgb(204,204,204);padding-left:1ex">Thank you for your contribution!=
- Sashiko AI review found 2 potential<br>
-issues to consider:<br>
-- [High] drm/amd/display: resume_uclk_pin_guard never cleared in<br>
-=C2=A0 dcn3_update_clocks()<br>
-- [High] drm/amd/display: dcn3_update_clocks() desyncs<br>
-=C2=A0 p_state_change_support from SMU<br>
---<br>
-<br>
-commit e065a1bb242f110e8a614f8c516db7abc1c0e269<br>
-Author: Robin van Westrenen &lt;<a href=3D"mailto:tribbin@gmail.com" target=
-=3D"_blank">tribbin@gmail.com</a>&gt;<br>
-<br>
-drm/amd/display: skip the UCLK min=3Dmax pin on S3 resume<br>
-<br>
-This commit adds a resume_uclk_pin_guard flag to struct clk_mgr_internal,<b=
-r>
-sets it in dcn3_update_clocks() on boot and resume, and skips pinning<br>
-PPCLK_UCLK to its maximum frequency while the flag is set.<br>
-<br>
-&gt; diff --git a/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn30/dcn30_clk_mg=
-r.c b/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn30/dcn30_clk_mgr.c<br>
-&gt; index 80bdaf762a236..9f21349e519bf 100644<br>
-&gt; --- a/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn30/dcn30_clk_mgr.c<br>
-&gt; +++ b/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn30/dcn30_clk_mgr.c<br>
-&gt; @@ -216,6 +216,9 @@ static void dcn3_update_clocks(struct clk_mgr *clk=
-_mgr_base,<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0/* this is from =
-resume or boot up, if forced_clock cfg option used, we bypass program dispc=
-lk and DPPCLK, but need set them for S3. */<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0force_reset =3D =
-true;<br>
-&gt;=C2=A0 <br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0/* Resume/boot: hold =
-off the UCLK min=3Dmax pin (resume_uclk_pin_guard). */<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0clk_mgr-&gt;resume_uc=
-lk_pin_guard =3D true;<br>
-&gt; +<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0dcn2_read_clocks=
-_from_hw_dentist(clk_mgr_base);<br>
-&gt;=C2=A0 <br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0/* force_clock_m=
-ode 0x1:=C2=A0 force reset the clock even it is the same clock as long as i=
-t is in Passive level. */<br>
-<br>
-[Severity: High]<br>
-Is resume_uclk_pin_guard ever cleared back to false?=C2=A0 Nothing in the t=
-ree<br>
-clears it, contradicting the commit message and field comment.=C2=A0 Even i=
-f<br>
-a later force_reset did clear it, force_reset only fires when dispclk_khz<b=
-r>
-is 0 or force_clock_mode &amp; 0x1 is set, not during normal runtime.<br>
-<br>
-On boot, dcn3_init_clocks() zeroes clk_mgr_base-&gt;clks, so the first<br>
-dcn3_update_clocks() latches resume_uclk_pin_guard to true.=C2=A0 That make=
-s<br>
-the PPCLK_UCLK min=3Dmax lockout permanently dead code, leaving SMU free to=
-<br>
-switch MCLK on P-state-unsupported modes and risking display underflows.<br=
->
-<br>
-&gt; @@ -265,8 +268,9 @@ static void dcn3_update_clocks(struct clk_mgr *clk=
-_mgr_base,<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0update_pstate_unsupported_clk) {<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0clk_mgr_base-&gt=
-;clks.p_state_change_support =3D p_state_change_support;<br>
-&gt;=C2=A0 <br>
-&gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0/* to disable P-State=
- switching, set UCLK min =3D max */<br>
-&gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (!clk_mgr_base-&gt=
-;clks.p_state_change_support) {<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0/* to disable P-State=
- switching, set UCLK min =3D max; skip while guard open */<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (!clk_mgr_base-&gt=
-;clks.p_state_change_support &amp;&amp;<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
- =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0!clk_mgr-&gt;resume_uclk_pin_guard) {<br=
->
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0if (dc-&gt;clk_mgr-&gt;dc_mode_softmax_enabled &amp;&amp;<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0new_clocks-&gt;dramclk_khz &lt;=3D=
- (int)(dc-&gt;clk_mgr-&gt;bw_params-&gt;dc_mode_softmax_memclk * 1000))<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0dcn30_smu_set_hard_min_by_freq(clk=
-_mgr, PPCLK_UCLK,<br>
-<br>
-[Severity: High]<br>
-Does setting clk_mgr_base-&gt;clks.p_state_change_support to false before<b=
-r>
-checking resume_uclk_pin_guard desynchronize the cached clock state from<br=
->
-the SMU?<br>
-<br>
-Just below, dcn3_update_clocks() caches new_clocks-&gt;dramclk_khz but only=
-<br>
-sends the PPCLK_UCLK hard-min floor when clks.p_state_change_support is<br>
-true.=C2=A0 While the guard skips the max-UCLK pin, SMU gets neither the pi=
-n<br>
-nor the required dramclk_khz floor, risking display underflow or flicker.<b=
-r>
-<br>
-Even if resume_uclk_pin_guard were cleared later,<br>
-should_update_pstate_support() returns false while<br>
-clks.p_state_change_support is already false, so the skipped pin is never<b=
-r>
-sent retroactively until p_state_change_support cycles through true.<br>
-<br>
--- <br>
-Sashiko AI review =C2=B7 <a href=3D"https://sashiko.dev/#/patchset/20261213=
-164644.5549-1-tribbin@gmail.com?part=3D1" rel=3D"noreferrer" target=3D"_bla=
-nk">https://sashiko.dev/#/patchset/20261213164644.5549-1-tribbin@gmail.com?=
-part=3D1</a><br>
-</blockquote></div>
+diff --git a/drivers/gpu/drm/amd/amdkfd/cwsr_trap_handler.h b/drivers/gpu/drm/amd/amdkfd/cwsr_trap_handler.h
+index 0622a9563d39..9747ce101a5d 100644
+--- a/drivers/gpu/drm/amd/amdkfd/cwsr_trap_handler.h
++++ b/drivers/gpu/drm/amd/amdkfd/cwsr_trap_handler.h
+@@ -4601,7 +4601,7 @@ static const uint32_t cwsr_trap_gfx9_5_0_hex[] = {
+ };
+ 
+ static const uint32_t cwsr_trap_gfx12_1_0_rev_0_hex[] = {
+-	0xbfa00001, 0xbfa003e2,
++	0xbfa00001, 0xbfa0041d,
+ 	0xb0804009, 0xb8f8f804,
+ 	0xbefa007e, 0xbefe0081,
+ 	0xbeee0080, 0xbeef00c1,
+@@ -4812,162 +4812,226 @@ static const uint32_t cwsr_trap_gfx12_1_0_rev_0_hex[] = {
+ 	0xbefb006f, 0xbfa0ffa4,
+ 	0x80ec886c, 0x82ed806d,
+ 	0xbfa0fff7, 0xbfc70000,
+-	0xbeee007e, 0xbeef007f,
+-	0xbefe0180, 0xbefe4d84,
+-	0xbf8a0000, 0x8b7aff7f,
+-	0x04000000, 0x847a857a,
+-	0x8c6d7a6d, 0xb8eff822,
+-	0xb980f822, 0x00000000,
+-	0xb8fa2b01, 0x847a997a,
+-	0x8c6d7a6d, 0xbefa0080,
+-	0xb97a2b01, 0xbefa007e,
++	0xb8fbf811, 0xbf0d847b,
++	0xbfa20038, 0x8b79ff6c,
++	0x00000fff, 0xbfa10035,
++	0xf4001eb6, 0xf8fffffc,
++	0xf4001ef6, 0xf8000000,
++	0xbfc70000, 0x8b79ff7a,
++	0xfc3f8000, 0xbf06ff79,
++	0xd0310000, 0xbfa10011,
++	0x8b7bff7b, 0xff83feff,
++	0xbf06ff7b, 0x7c000000,
++	0xbfa10026, 0xf4003eb6,
++	0xf8000004, 0xbfc70000,
++	0x8b7aff7a, 0x80808080,
++	0xbfa20020, 0xbf06ff7b,
++	0x7e000000, 0xbfa1001d,
++	0x80ec846c, 0x82ed806d,
++	0xbfa0001a, 0x8b7aff7a,
++	0xff83feff, 0xbf06ff7a,
++	0x7c000000, 0xbfa10015,
++	0x8b7bff7b, 0x80808080,
++	0xbfa20012, 0x8b79ff6c,
++	0x00000ff8, 0xbfa1000f,
++	0xf4001eb6, 0xf8fffff8,
++	0xf4001e76, 0xf8000004,
++	0xbfc70000, 0x8b7aff7a,
++	0xfc3f8000, 0xbf06ff7a,
++	0xd0310000, 0xbfa10005,
++	0xbf06ff79, 0x7e000000,
++	0xbfa10002, 0x80ec886c,
++	0x82ed806d, 0xbeee007e,
++	0xbeef007f, 0xbefe0180,
++	0xbefe4d84, 0xbf8a0000,
++	0x8b7aff7f, 0x04000000,
++	0x847a857a, 0x8c6d7a6d,
++	0xb8eff822, 0xb980f822,
++	0x00000000, 0xb8fa2b01,
++	0x847a997a, 0x8c6d7a6d,
++	0xbefa0080, 0xb97a2b01,
++	0xbefa007e, 0x8b7bff7f,
++	0x01ffffff, 0xbefe00c1,
++	0xbeff00c1, 0xee0a407a,
++	0x000c0000, 0x00000000,
++	0x7e000280, 0xbefe007a,
++	0xbeff007b, 0xb8fb0742,
++	0x847b997b, 0xb8fa3b05,
++	0x807a817a, 0xbf0d997b,
++	0xbfa20002, 0x847a897a,
++	0xbfa00001, 0x847a8a7a,
+ 	0x8b7bff7f, 0x01ffffff,
+-	0xbefe00c1, 0xbeff00c1,
+-	0xee0a407a, 0x000c0000,
+-	0x00000000, 0x7e000280,
++	0x807aff7a, 0x000001c0,
++	0x807a7e7a, 0x827b807b,
++	0xd7610000, 0x00010870,
++	0xd7610000, 0x00010a71,
++	0xd7610000, 0x00010c72,
++	0xd7610000, 0x00010e73,
++	0xd7610000, 0x00011074,
++	0xd7610000, 0x00011275,
++	0xd7610000, 0x00011476,
++	0xd7610000, 0x00011677,
++	0xd7610000, 0x00011a79,
++	0xd7610000, 0x00011c7e,
++	0xd7610000, 0x00011e7f,
++	0xbefe00ff, 0x00003fff,
++	0xbeff0080, 0xee0a407a,
++	0x000c0000, 0x00000000,
++	0xd760007a, 0x00011d00,
++	0xd760007b, 0x00011f00,
+ 	0xbefe007a, 0xbeff007b,
+-	0xb8fb0742, 0x847b997b,
+-	0xb8fa3b05, 0x807a817a,
+-	0xbf0d997b, 0xbfa20002,
+-	0x847a897a, 0xbfa00001,
+-	0x847a8a7a, 0x8b7bff7f,
+-	0x01ffffff, 0x807aff7a,
+-	0x000001c0, 0x807a7e7a,
+-	0x827b807b, 0xd7610000,
+-	0x00010870, 0xd7610000,
+-	0x00010a71, 0xd7610000,
+-	0x00010c72, 0xd7610000,
+-	0x00010e73, 0xd7610000,
+-	0x00011074, 0xd7610000,
+-	0x00011275, 0xd7610000,
+-	0x00011476, 0xd7610000,
+-	0x00011677, 0xd7610000,
+-	0x00011a79, 0xd7610000,
+-	0x00011c7e, 0xd7610000,
+-	0x00011e7f, 0xbefe00ff,
+-	0x00003fff, 0xbeff0080,
+-	0xee0a407a, 0x000c0000,
+-	0x00000000, 0xd760007a,
+-	0x00011d00, 0xd760007b,
+-	0x00011f00, 0xbefe007a,
+-	0xbeff007b, 0xbef4007e,
+-	0x8b75ff7f, 0x01ffffff,
+-	0xbef1007d, 0xb8f30742,
+-	0x84739973, 0xbefe00c1,
+-	0x857d9973, 0x8b7d817d,
+-	0xbf06817d, 0xbfa20002,
+-	0xbeff0080, 0xbfa00002,
+-	0xbeff00c1, 0xbfa0000a,
+-	0xee0a4074, 0x008c0000,
+-	0x00008000, 0xee0a4074,
+-	0x010c0000, 0x00010000,
+-	0xee0a4074, 0x018c0000,
+-	0x00018000, 0xbfa00009,
+-	0xee0a4074, 0x008c0000,
++	0xbef4007e, 0x8b75ff7f,
++	0x01ffffff, 0xbef1007d,
++	0xb8f30742, 0x84739973,
++	0xbefe00c1, 0x857d9973,
++	0x8b7d817d, 0xbf06817d,
++	0xbfa20002, 0xbeff0080,
++	0xbfa00002, 0xbeff00c1,
++	0xbfa0000a, 0xee0a4074,
++	0x008c0000, 0x00008000,
++	0xee0a4074, 0x010c0000,
+ 	0x00010000, 0xee0a4074,
+-	0x010c0000, 0x00020000,
+-	0xee0a4074, 0x018c0000,
+-	0x00030000, 0xb8f03b05,
+-	0x80708170, 0xbf0d9973,
+-	0xbfa20002, 0x84708970,
+-	0xbfa00001, 0x84708a70,
+-	0x8070ff70, 0x00000200,
+-	0x7e000280, 0x7e020280,
+-	0x7e040280, 0xbefd0080,
+-	0xd7610002, 0x0000fa71,
+-	0x807d817d, 0xb8faf802,
+-	0xbf0c8b7a, 0xbfa20003,
+-	0xbe804fc2, 0xbf94fffe,
+-	0xbfa10001, 0xbe804ec4,
+-	0xbf94fffc, 0xbefa4c88,
+-	0xbfc70000, 0xbf0c807a,
+-	0xbfa20006, 0x9371ff7a,
+-	0x00070004, 0x937aff7a,
+-	0x00070010, 0xbf06717a,
+-	0xbfa2fff6, 0xb8faf804,
+-	0x8b7aff7a, 0x0001000c,
+-	0x9178ff78, 0x0001000c,
+-	0x8c787a78, 0xd7610002,
+-	0x0000fa6c, 0x807d817d,
+-	0x8b7aff6d, 0x01ffffff,
+-	0xd7610002, 0x0000fa7a,
+-	0x807d817d, 0xd7610002,
+-	0x0000fa6e, 0x807d817d,
+-	0xbefa0080, 0xd7610002,
++	0x018c0000, 0x00018000,
++	0xbfa00009, 0xee0a4074,
++	0x008c0000, 0x00010000,
++	0xee0a4074, 0x010c0000,
++	0x00020000, 0xee0a4074,
++	0x018c0000, 0x00030000,
++	0xb8f03b05, 0x80708170,
++	0xbf0d9973, 0xbfa20002,
++	0x84708970, 0xbfa00001,
++	0x84708a70, 0x8070ff70,
++	0x00000200, 0x7e000280,
++	0x7e020280, 0x7e040280,
++	0xbefd0080, 0xd7610002,
++	0x0000fa71, 0x807d817d,
++	0xb8faf802, 0xbf0c8b7a,
++	0xbfa20003, 0xbe804fc2,
++	0xbf94fffe, 0xbfa10001,
++	0xbe804ec4, 0xbf94fffc,
++	0xbefa4c88, 0xbfc70000,
++	0xbf0c807a, 0xbfa20006,
++	0x9371ff7a, 0x00070004,
++	0x937aff7a, 0x00070010,
++	0xbf06717a, 0xbfa2fff6,
++	0xb8faf804, 0x8b7aff7a,
++	0x0001000c, 0x9178ff78,
++	0x0001000c, 0x8c787a78,
++	0xd7610002, 0x0000fa6c,
++	0x807d817d, 0x8b7aff6d,
++	0x01ffffff, 0xd7610002,
+ 	0x0000fa7a, 0x807d817d,
+-	0xd7610002, 0x0000fa78,
+-	0x807d817d, 0xb8faf811,
++	0xd7610002, 0x0000fa6e,
++	0x807d817d, 0xbefa0080,
+ 	0xd7610002, 0x0000fa7a,
+ 	0x807d817d, 0xd7610002,
+-	0x0000fa6f, 0x807d817d,
+-	0xb8f1f801, 0x937aff6d,
+-	0x00060019, 0x847a8c7a,
+-	0x8c717a71, 0xd7610002,
+-	0x0000fa71, 0x807d817d,
+-	0xb8f1f814, 0xd7610002,
+-	0x0000fa71, 0x807d817d,
+-	0xb8f1f815, 0xd7610002,
+-	0x0000fa71, 0x807d817d,
+-	0xb8f1f812, 0xd7610002,
+-	0x0000fa71, 0x807d817d,
+-	0xb8f1f813, 0xd7610002,
+-	0x0000fa71, 0x807d817d,
+-	0xb8faf802, 0xd7610002,
++	0x0000fa78, 0x807d817d,
++	0xb8faf811, 0xd7610002,
+ 	0x0000fa7a, 0x807d817d,
+-	0xbefa50c1, 0xbfc70000,
++	0xd7610002, 0x0000fa6f,
++	0x807d817d, 0xb8f1f801,
++	0x937aff6d, 0x00060019,
++	0x847a8c7a, 0x8c717a71,
++	0xd7610002, 0x0000fa71,
++	0x807d817d, 0xb8f1f814,
++	0xd7610002, 0x0000fa71,
++	0x807d817d, 0xb8f1f815,
++	0xd7610002, 0x0000fa71,
++	0x807d817d, 0xb8f1f812,
++	0xd7610002, 0x0000fa71,
++	0x807d817d, 0xb8f1f813,
++	0xd7610002, 0x0000fa71,
++	0x807d817d, 0xb8faf802,
+ 	0xd7610002, 0x0000fa7a,
+-	0x807d817d, 0xbefa4c88,
++	0x807d817d, 0xbefa50c1,
+ 	0xbfc70000, 0xd7610002,
+ 	0x0000fa7a, 0x807d817d,
+-	0xb8faf81a, 0xd7610002,
+-	0x0000fa7a, 0x807d817d,
+-	0xbefe00c1, 0xbeff0080,
+-	0x80767074, 0x82778075,
++	0xbefa4c88, 0xbfc70000,
++	0xd7610002, 0x0000fa7a,
++	0x807d817d, 0xb8faf81a,
++	0xd7610002, 0x0000fa7a,
++	0x807d817d, 0xbefe00c1,
++	0xbeff0080, 0x80767074,
++	0x82778075, 0xee0a4076,
++	0x010c0000, 0x00000000,
++	0xbefe00c1, 0x7e040280,
++	0xbefa5081, 0xbfc70000,
++	0xd7610002, 0x0001007a,
++	0xbefa5082, 0xbfc70000,
++	0xd7610002, 0x0001027a,
++	0xbefa5083, 0xbfc70000,
++	0xd7610002, 0x0001047a,
++	0xbefa5084, 0xbfc70000,
++	0xd7610002, 0x0001067a,
++	0xbefa5085, 0xbfc70000,
++	0xd7610002, 0x0001087a,
++	0xbefa5086, 0xbfc70000,
++	0xd7610002, 0x00010a7a,
++	0xbefa5087, 0xbfc70000,
++	0xd7610002, 0x00010c7a,
++	0xbefa5088, 0xbfc70000,
++	0xd7610002, 0x00010e7a,
++	0xbefa5089, 0xbfc70000,
++	0xd7610002, 0x0001107a,
++	0xbefa508a, 0xbfc70000,
++	0xd7610002, 0x0001127a,
++	0xbefa508b, 0xbfc70000,
++	0xd7610002, 0x0001147a,
++	0xbefa508c, 0xbfc70000,
++	0xd7610002, 0x0001167a,
++	0xbefa508d, 0xbfc70000,
++	0xd7610002, 0x0001187a,
++	0xbefa508e, 0xbfc70000,
++	0xd7610002, 0x00011a7a,
++	0xbefa508f, 0xbfc70000,
++	0xd7610002, 0x00011c7a,
++	0xbefa5090, 0xbfc70000,
++	0xd7610002, 0x00011e7a,
+ 	0xee0a4076, 0x010c0000,
+-	0x00000000, 0xbefe00c1,
+-	0x7e040280, 0xbefa5081,
+-	0xbfc70000, 0xd7610002,
+-	0x0001007a, 0xbefa5082,
+-	0xbfc70000, 0xd7610002,
+-	0x0001027a, 0xbefa5083,
+-	0xbfc70000, 0xd7610002,
+-	0x0001047a, 0xbefa5084,
+-	0xbfc70000, 0xd7610002,
+-	0x0001067a, 0xbefa5085,
+-	0xbfc70000, 0xd7610002,
+-	0x0001087a, 0xbefa5086,
+-	0xbfc70000, 0xd7610002,
+-	0x00010a7a, 0xbefa5087,
+-	0xbfc70000, 0xd7610002,
+-	0x00010c7a, 0xbefa5088,
+-	0xbfc70000, 0xd7610002,
+-	0x00010e7a, 0xbefa5089,
+-	0xbfc70000, 0xd7610002,
+-	0x0001107a, 0xbefa508a,
+-	0xbfc70000, 0xd7610002,
+-	0x0001127a, 0xbefa508b,
+-	0xbfc70000, 0xd7610002,
+-	0x0001147a, 0xbefa508c,
+-	0xbfc70000, 0xd7610002,
+-	0x0001167a, 0xbefa508d,
+-	0xbfc70000, 0xd7610002,
+-	0x0001187a, 0xbefa508e,
+-	0xbfc70000, 0xd7610002,
+-	0x00011a7a, 0xbefa508f,
+-	0xbfc70000, 0xd7610002,
+-	0x00011c7a, 0xbefa5090,
+-	0xbfc70000, 0xd7610002,
+-	0x00011e7a, 0xee0a4076,
+-	0x010c0000, 0x00008000,
+-	0xb8f03b05, 0x80708170,
+-	0xbf0d9973, 0xbfa20002,
+-	0x84708970, 0xbfa00001,
+-	0x84708a70, 0xbef90080,
+-	0xbefd0080, 0xbf800000,
++	0x00008000, 0xb8f03b05,
++	0x80708170, 0xbf0d9973,
++	0xbfa20002, 0x84708970,
++	0xbfa00001, 0x84708a70,
++	0xbef90080, 0xbefd0080,
++	0xbf800000, 0xbe804100,
++	0xbe824102, 0xbe844104,
++	0xbe864106, 0xbe884108,
++	0xbe8a410a, 0xbe8c410c,
++	0xbe8e410e, 0xd7610002,
++	0x0000f200, 0x80798179,
++	0xd7610002, 0x0000f201,
++	0x80798179, 0xd7610002,
++	0x0000f202, 0x80798179,
++	0xd7610002, 0x0000f203,
++	0x80798179, 0xd7610002,
++	0x0000f204, 0x80798179,
++	0xd7610002, 0x0000f205,
++	0x80798179, 0xd7610002,
++	0x0000f206, 0x80798179,
++	0xd7610002, 0x0000f207,
++	0x80798179, 0xd7610002,
++	0x0000f208, 0x80798179,
++	0xd7610002, 0x0000f209,
++	0x80798179, 0xd7610002,
++	0x0000f20a, 0x80798179,
++	0xd7610002, 0x0000f20b,
++	0x80798179, 0xd7610002,
++	0x0000f20c, 0x80798179,
++	0xd7610002, 0x0000f20d,
++	0x80798179, 0xd7610002,
++	0x0000f20e, 0x80798179,
++	0xd7610002, 0x0000f20f,
++	0x80798179, 0xbf06a079,
++	0xbfa10009, 0x80767074,
++	0x82778075, 0xee0a4076,
++	0x010c0000, 0x00000000,
++	0x8070ff70, 0x00000080,
++	0xbef90080, 0x7e040280,
++	0x807d907d, 0xbf0aff7d,
++	0x00000060, 0xbfa2ffb9,
+ 	0xbe804100, 0xbe824102,
+ 	0xbe844104, 0xbe864106,
+ 	0xbe884108, 0xbe8a410a,
+-	0xbe8c410c, 0xbe8e410e,
+ 	0xd7610002, 0x0000f200,
+ 	0x80798179, 0xd7610002,
+ 	0x0000f201, 0x80798179,
+@@ -4986,63 +5050,39 @@ static const uint32_t cwsr_trap_gfx12_1_0_rev_0_hex[] = {
+ 	0xd7610002, 0x0000f20a,
+ 	0x80798179, 0xd7610002,
+ 	0x0000f20b, 0x80798179,
+-	0xd7610002, 0x0000f20c,
+-	0x80798179, 0xd7610002,
+-	0x0000f20d, 0x80798179,
+-	0xd7610002, 0x0000f20e,
+-	0x80798179, 0xd7610002,
+-	0x0000f20f, 0x80798179,
+-	0xbf06a079, 0xbfa10009,
++	0xbefe00ff, 0x0000ffff,
+ 	0x80767074, 0x82778075,
+ 	0xee0a4076, 0x010c0000,
+-	0x00000000, 0x8070ff70,
+-	0x00000080, 0xbef90080,
+-	0x7e040280, 0x807d907d,
+-	0xbf0aff7d, 0x00000060,
+-	0xbfa2ffb9, 0xbe804100,
+-	0xbe824102, 0xbe844104,
+-	0xbe864106, 0xbe884108,
+-	0xbe8a410a, 0xd7610002,
+-	0x0000f200, 0x80798179,
+-	0xd7610002, 0x0000f201,
+-	0x80798179, 0xd7610002,
+-	0x0000f202, 0x80798179,
+-	0xd7610002, 0x0000f203,
+-	0x80798179, 0xd7610002,
+-	0x0000f204, 0x80798179,
+-	0xd7610002, 0x0000f205,
+-	0x80798179, 0xd7610002,
+-	0x0000f206, 0x80798179,
+-	0xd7610002, 0x0000f207,
+-	0x80798179, 0xd7610002,
+-	0x0000f208, 0x80798179,
+-	0xd7610002, 0x0000f209,
+-	0x80798179, 0xd7610002,
+-	0x0000f20a, 0x80798179,
+-	0xd7610002, 0x0000f20b,
+-	0x80798179, 0xbefe00ff,
+-	0x0000ffff, 0x80767074,
++	0x00000000, 0xbefe00c1,
++	0x857d9973, 0x8b7d817d,
++	0xbf06817d, 0xbfa20002,
++	0xbeff0080, 0xbfa00001,
++	0xbeff00c1, 0xb8fb4306,
++	0x8b7bc17b, 0xbfa10042,
++	0x8b7aff6d, 0x80000000,
++	0xbfa1003f, 0x847b8a7b,
++	0xb8f03b05, 0x80708170,
++	0xbf0d9973, 0xbfa20002,
++	0x84708970, 0xbfa00001,
++	0x84708a70, 0x8070ff70,
++	0x00000200, 0x8070ff70,
++	0x00000200, 0xd71f0000,
++	0x000100c1, 0xd7200000,
++	0x000200c1, 0x16000084,
++	0x857d9973, 0x8b7d817d,
++	0xbf06817d, 0xbefd0080,
++	0xbfa20015, 0xbe8300ff,
++	0x00000080, 0xbf800000,
++	0xbf800000, 0xbf800000,
++	0xd8d80000, 0x01000000,
++	0xbf8a0000, 0x80767074,
+ 	0x82778075, 0xee0a4076,
+-	0x010c0000, 0x00000000,
+-	0xbefe00c1, 0x857d9973,
+-	0x8b7d817d, 0xbf06817d,
+-	0xbfa20002, 0xbeff0080,
+-	0xbfa00001, 0xbeff00c1,
+-	0xb8fb4306, 0x8b7bc17b,
+-	0xbfa10042, 0x8b7aff6d,
+-	0x80000000, 0xbfa1003f,
+-	0x847b8a7b, 0xb8f03b05,
+-	0x80708170, 0xbf0d9973,
+-	0xbfa20002, 0x84708970,
+-	0xbfa00001, 0x84708a70,
+-	0x8070ff70, 0x00000200,
+-	0x8070ff70, 0x00000200,
+-	0xd71f0000, 0x000100c1,
+-	0xd7200000, 0x000200c1,
+-	0x16000084, 0x857d9973,
+-	0x8b7d817d, 0xbf06817d,
+-	0xbefd0080, 0xbfa20015,
+-	0xbe8300ff, 0x00000080,
++	0x008c0000, 0x00000000,
++	0x807d037d, 0x80700370,
++	0xd5250000, 0x0001ff00,
++	0x00000080, 0xbf0a7b7d,
++	0xbfa2fff1, 0xbfa00014,
++	0xbe8300ff, 0x00000100,
+ 	0xbf800000, 0xbf800000,
+ 	0xbf800000, 0xd8d80000,
+ 	0x01000000, 0xbf8a0000,
+@@ -5050,269 +5090,258 @@ static const uint32_t cwsr_trap_gfx12_1_0_rev_0_hex[] = {
+ 	0xee0a4076, 0x008c0000,
+ 	0x00000000, 0x807d037d,
+ 	0x80700370, 0xd5250000,
+-	0x0001ff00, 0x00000080,
++	0x0001ff00, 0x00000100,
+ 	0xbf0a7b7d, 0xbfa2fff1,
+-	0xbfa00014, 0xbe8300ff,
+-	0x00000100, 0xbf800000,
+-	0xbf800000, 0xbf800000,
+-	0xd8d80000, 0x01000000,
+-	0xbf8a0000, 0x80767074,
+-	0x82778075, 0xee0a4076,
+-	0x008c0000, 0x00000000,
+-	0x807d037d, 0x80700370,
+-	0xd5250000, 0x0001ff00,
+-	0x00000100, 0xbf0a7b7d,
+-	0xbfa2fff1, 0xbefe00c1,
+-	0x857d9973, 0x8b7d817d,
+-	0xbf06817d, 0xbfa20004,
+-	0xbef000ff, 0x00000200,
+-	0xbeff0080, 0xbfa00003,
+-	0xbef000ff, 0x00000400,
+-	0xbeff00c1, 0xb8fb3b05,
+-	0x807b817b, 0x847b827b,
+-	0x857d9973, 0x8b7d817d,
+-	0xbf06817d, 0xbfa2001b,
++	0xbefe00c1, 0x857d9973,
++	0x8b7d817d, 0xbf06817d,
++	0xbfa20004, 0xbef000ff,
++	0x00000200, 0xbeff0080,
++	0xbfa00003, 0xbef000ff,
++	0x00000400, 0xbeff00c1,
++	0xb8fb3b05, 0x807b817b,
++	0x847b827b, 0x857d9973,
++	0x8b7d817d, 0xbf06817d,
++	0xbfa2001b, 0xbefd0084,
++	0xbf0a7b7d, 0xbfa10032,
++	0x7e008700, 0x7e028701,
++	0x7e048702, 0x7e068703,
++	0x80767074, 0x82778075,
++	0xee0a4076, 0x000c0000,
++	0x00000000, 0xee0a4076,
++	0x008c0000, 0x00008000,
++	0xee0a4076, 0x010c0000,
++	0x00010000, 0xee0a4076,
++	0x018c0000, 0x00018000,
++	0x807d847d, 0x8070ff70,
++	0x00000200, 0xbf0a7b7d,
++	0xbfa2ffe9, 0xbfa0001a,
+ 	0xbefd0084, 0xbf0a7b7d,
+-	0xbfa10032, 0x7e008700,
++	0xbfa10017, 0x7e008700,
+ 	0x7e028701, 0x7e048702,
+ 	0x7e068703, 0x80767074,
+ 	0x82778075, 0xee0a4076,
+ 	0x000c0000, 0x00000000,
+ 	0xee0a4076, 0x008c0000,
+-	0x00008000, 0xee0a4076,
+-	0x010c0000, 0x00010000,
++	0x00010000, 0xee0a4076,
++	0x010c0000, 0x00020000,
+ 	0xee0a4076, 0x018c0000,
+-	0x00018000, 0x807d847d,
+-	0x8070ff70, 0x00000200,
++	0x00030000, 0x807d847d,
++	0x8070ff70, 0x00000400,
+ 	0xbf0a7b7d, 0xbfa2ffe9,
+-	0xbfa0001a, 0xbefd0084,
+-	0xbf0a7b7d, 0xbfa10017,
+-	0x7e008700, 0x7e028701,
+-	0x7e048702, 0x7e068703,
+-	0x80767074, 0x82778075,
+-	0xee0a4076, 0x000c0000,
+-	0x00000000, 0xee0a4076,
+-	0x008c0000, 0x00010000,
+-	0xee0a4076, 0x010c0000,
+-	0x00020000, 0xee0a4076,
+-	0x018c0000, 0x00030000,
+-	0x807d847d, 0x8070ff70,
+-	0x00000400, 0xbf0a7b7d,
+-	0xbfa2ffe9, 0xbfa00195,
+-	0xbef4007e, 0x8b75ff7f,
+-	0x01ffffff, 0xbef1007f,
+-	0xb8f20742, 0x84729972,
+-	0x8b6eff7f, 0x04000000,
+-	0xbfa1004b, 0xbefe00c1,
+-	0x857d9972, 0x8b7d817d,
+-	0xbf06817d, 0xbfa20002,
+-	0xbeff0080, 0xbfa00001,
+-	0xbeff00c1, 0xb8ef4306,
+-	0x8b6fc16f, 0xbfa10040,
+-	0x846f8a6f, 0xb8f83b05,
+-	0x80788178, 0xbf0d9972,
+-	0xbfa20002, 0x84788978,
+-	0xbfa00001, 0x84788a78,
+-	0x8078ff78, 0x00000200,
+-	0x8078ff78, 0x00000200,
+-	0x857d9972, 0x8b7d817d,
+-	0xbf06817d, 0xbefd0080,
+-	0xd71f0001, 0x000100c1,
+-	0xd7200001, 0x000202c1,
+-	0x30020282, 0xbfa20019,
+-	0x80767874, 0x82778075,
+-	0xee0a0076, 0x000c0000,
+-	0x00000000, 0xbf8a0000,
+-	0xd8340000, 0x00000001,
+-	0xd5250001, 0x0001ff01,
+-	0x00000080, 0x807dff7d,
+-	0x00000080, 0x8078ff78,
+-	0x00000080, 0xbf0a6f7d,
+-	0xbfa2ffef, 0x7e000280,
+-	0x7e020280, 0xbefe00bf,
+-	0xd8280000, 0x00000001,
+-	0xbefe00c1, 0xbfc60000,
+-	0xbfa00011, 0x80767874,
++	0xbfa00195, 0xbef4007e,
++	0x8b75ff7f, 0x01ffffff,
++	0xbef1007f, 0xb8f20742,
++	0x84729972, 0x8b6eff7f,
++	0x04000000, 0xbfa1004b,
++	0xbefe00c1, 0x857d9972,
++	0x8b7d817d, 0xbf06817d,
++	0xbfa20002, 0xbeff0080,
++	0xbfa00001, 0xbeff00c1,
++	0xb8ef4306, 0x8b6fc16f,
++	0xbfa10040, 0x846f8a6f,
++	0xb8f83b05, 0x80788178,
++	0xbf0d9972, 0xbfa20002,
++	0x84788978, 0xbfa00001,
++	0x84788a78, 0x8078ff78,
++	0x00000200, 0x8078ff78,
++	0x00000200, 0x857d9972,
++	0x8b7d817d, 0xbf06817d,
++	0xbefd0080, 0xd71f0001,
++	0x000100c1, 0xd7200001,
++	0x000202c1, 0x30020282,
++	0xbfa20019, 0x80767874,
+ 	0x82778075, 0xee0a0076,
+ 	0x000c0000, 0x00000000,
+ 	0xbf8a0000, 0xd8340000,
+ 	0x00000001, 0xd5250001,
+-	0x0001ff01, 0x00000100,
+-	0x807dff7d, 0x00000100,
+-	0x8078ff78, 0x00000100,
++	0x0001ff01, 0x00000080,
++	0x807dff7d, 0x00000080,
++	0x8078ff78, 0x00000080,
+ 	0xbf0a6f7d, 0xbfa2ffef,
+-	0xbef80080, 0xbefe00c1,
+-	0x857d9972, 0x8b7d817d,
+-	0xbf06817d, 0xbfa20002,
+-	0xbeff0080, 0xbfa00001,
+-	0xbeff00c1, 0xb8ef3b05,
+-	0x806f816f, 0x846f826f,
+-	0x857d9972, 0x8b7d817d,
+-	0xbf06817d, 0xbfa2002c,
+-	0xbeee0078, 0x8078ff78,
+-	0x00000200, 0xbefd0084,
++	0x7e000280, 0x7e020280,
++	0xbefe00bf, 0xd8280000,
++	0x00000001, 0xbefe00c1,
++	0xbfc60000, 0xbfa00011,
+ 	0x80767874, 0x82778075,
+ 	0xee0a0076, 0x000c0000,
+-	0x00000000, 0xee0a0076,
+-	0x000c0001, 0x00008000,
+-	0xee0a0076, 0x000c0002,
+-	0x00010000, 0xee0a0076,
+-	0x000c0003, 0x00018000,
+-	0xbf8a0000, 0x7e008500,
+-	0x7e028501, 0x7e048502,
+-	0x7e068503, 0x807d847d,
++	0x00000000, 0xbf8a0000,
++	0xd8340000, 0x00000001,
++	0xd5250001, 0x0001ff01,
++	0x00000100, 0x807dff7d,
++	0x00000100, 0x8078ff78,
++	0x00000100, 0xbf0a6f7d,
++	0xbfa2ffef, 0xbef80080,
++	0xbefe00c1, 0x857d9972,
++	0x8b7d817d, 0xbf06817d,
++	0xbfa20002, 0xbeff0080,
++	0xbfa00001, 0xbeff00c1,
++	0xb8ef3b05, 0x806f816f,
++	0x846f826f, 0x857d9972,
++	0x8b7d817d, 0xbf06817d,
++	0xbfa2002c, 0xbeee0078,
+ 	0x8078ff78, 0x00000200,
+-	0xbf0a6f7d, 0xbfa2ffe8,
+-	0x80766e74, 0x82778075,
+-	0xee0a0076, 0x000c0000,
+-	0x00000000, 0xee0a0076,
+-	0x000c0001, 0x00008000,
+-	0xee0a0076, 0x000c0002,
+-	0x00010000, 0xee0a0076,
+-	0x000c0003, 0x00018000,
+-	0xbf8a0000, 0xbfa0002d,
+-	0xbeee0078, 0x8078ff78,
+-	0x00000400, 0xbefd0084,
+-	0xbf0a6f7d, 0xbfa10018,
+-	0x80767874, 0x82778075,
+-	0xee0a0076, 0x000c0000,
+-	0x00000000, 0xee0a0076,
+-	0x000c0001, 0x00010000,
+-	0xee0a0076, 0x000c0002,
+-	0x00020000, 0xee0a0076,
+-	0x000c0003, 0x00030000,
+-	0xbf8a0000, 0x7e008500,
+-	0x7e028501, 0x7e048502,
+-	0x7e068503, 0x807d847d,
++	0xbefd0084, 0x80767874,
++	0x82778075, 0xee0a0076,
++	0x000c0000, 0x00000000,
++	0xee0a0076, 0x000c0001,
++	0x00008000, 0xee0a0076,
++	0x000c0002, 0x00010000,
++	0xee0a0076, 0x000c0003,
++	0x00018000, 0xbf8a0000,
++	0x7e008500, 0x7e028501,
++	0x7e048502, 0x7e068503,
++	0x807d847d, 0x8078ff78,
++	0x00000200, 0xbf0a6f7d,
++	0xbfa2ffe8, 0x80766e74,
++	0x82778075, 0xee0a0076,
++	0x000c0000, 0x00000000,
++	0xee0a0076, 0x000c0001,
++	0x00008000, 0xee0a0076,
++	0x000c0002, 0x00010000,
++	0xee0a0076, 0x000c0003,
++	0x00018000, 0xbf8a0000,
++	0xbfa0002d, 0xbeee0078,
+ 	0x8078ff78, 0x00000400,
+-	0xbf0a6f7d, 0xbfa2ffe8,
+-	0x80766e74, 0x82778075,
+-	0xee0a0076, 0x000c0000,
+-	0x00000000, 0xee0a0076,
+-	0x000c0001, 0x00010000,
+-	0xee0a0076, 0x000c0002,
+-	0x00020000, 0xee0a0076,
+-	0x000c0003, 0x00030000,
+-	0xbf8a0000, 0xb8f83b05,
+-	0x80788178, 0xbf0d9972,
+-	0xbfa20002, 0x84788978,
+-	0xbfa00001, 0x84788a78,
+-	0x8078ff78, 0x00000200,
+-	0x80f8ff78, 0x00000060,
+-	0x80767874, 0x82778075,
+-	0xbefd00ff, 0x0000006c,
+-	0xf460403b, 0xf8000000,
+-	0xbf8a0000, 0x80fd847d,
+-	0xbf800000, 0xbe804300,
+-	0xbe824302, 0x80f6a076,
+-	0x82f78077, 0xf460603b,
++	0xbefd0084, 0xbf0a6f7d,
++	0xbfa10018, 0x80767874,
++	0x82778075, 0xee0a0076,
++	0x000c0000, 0x00000000,
++	0xee0a0076, 0x000c0001,
++	0x00010000, 0xee0a0076,
++	0x000c0002, 0x00020000,
++	0xee0a0076, 0x000c0003,
++	0x00030000, 0xbf8a0000,
++	0x7e008500, 0x7e028501,
++	0x7e048502, 0x7e068503,
++	0x807d847d, 0x8078ff78,
++	0x00000400, 0xbf0a6f7d,
++	0xbfa2ffe8, 0x80766e74,
++	0x82778075, 0xee0a0076,
++	0x000c0000, 0x00000000,
++	0xee0a0076, 0x000c0001,
++	0x00010000, 0xee0a0076,
++	0x000c0002, 0x00020000,
++	0xee0a0076, 0x000c0003,
++	0x00030000, 0xbf8a0000,
++	0xb8f83b05, 0x80788178,
++	0xbf0d9972, 0xbfa20002,
++	0x84788978, 0xbfa00001,
++	0x84788a78, 0x8078ff78,
++	0x00000200, 0x80f8ff78,
++	0x00000060, 0x80767874,
++	0x82778075, 0xbefd00ff,
++	0x0000006c, 0xf460403b,
+ 	0xf8000000, 0xbf8a0000,
+-	0x80fd887d, 0xbf800000,
++	0x80fd847d, 0xbf800000,
+ 	0xbe804300, 0xbe824302,
+-	0xbe844304, 0xbe864306,
+-	0x80f6c076, 0x82f78077,
+-	0xf460803b, 0xf8000000,
+-	0xbf8a0000, 0x80fd907d,
++	0x80f6a076, 0x82f78077,
++	0xf460603b, 0xf8000000,
++	0xbf8a0000, 0x80fd887d,
+ 	0xbf800000, 0xbe804300,
+ 	0xbe824302, 0xbe844304,
+-	0xbe864306, 0xbe884308,
+-	0xbe8a430a, 0xbe8c430c,
+-	0xbe8e430e, 0xbf06807d,
+-	0xbfa1ffef, 0xb980f801,
+-	0x00000000, 0xb8f83b05,
+-	0x80788178, 0xbf0d9972,
+-	0xbfa20002, 0x84788978,
+-	0xbfa00001, 0x84788a78,
+-	0x8078ff78, 0x00000200,
+-	0x80767874, 0x82778075,
+-	0xbeff0071, 0xf4601bfb,
+-	0xf8000000, 0xf4601b3b,
+-	0xf8000004, 0xf4601b7b,
+-	0xf8000008, 0xf4601c3b,
+-	0xf800000c, 0xf4601c7b,
+-	0xf8000010, 0xf4601ebb,
+-	0xf8000014, 0xf4601efb,
+-	0xf8000018, 0xf4601e7b,
+-	0xf800001c, 0xf4601cfb,
+-	0xf8000020, 0xf4601bbb,
+-	0xf8000024, 0xbf8a0000,
+-	0xb96ef814, 0xf4601bbb,
+-	0xf8000028, 0xbf8a0000,
+-	0xb96ef815, 0xf4601bbb,
+-	0xf800002c, 0xbf8a0000,
+-	0xb96ef812, 0xf4601bbb,
+-	0xf8000030, 0xbf8a0000,
+-	0xb96ef813, 0x8b6eff7f,
+-	0x04000000, 0xbfa10029,
+-	0xf4601bbb, 0xf8000038,
+-	0xbf8a0000, 0xbf0d806e,
+-	0xbfa10024, 0x936eff6e,
+-	0x00070010, 0x8b6e6e6e,
+-	0xbfa10003, 0xbe804ec1,
+-	0x816ec16e, 0xbfa0fffb,
+-	0xbef800ff, 0x00000080,
+-	0xbefd0081, 0xf4601bbb,
+-	0xf0000000, 0xbfc70000,
+-	0x80788478, 0x9372ff6e,
+-	0x00030018, 0x84728272,
+-	0xbf08727d, 0xbfa20011,
+-	0x937eff6e, 0x00070004,
+-	0x847e907e, 0x8c7d7e7d,
+-	0xbe80517d, 0x917dff7d,
+-	0x007f0000, 0x936eff6e,
+-	0x00070010, 0x8b6e6e6e,
+-	0xbfa10003, 0xbe804e7d,
+-	0x816ec16e, 0xbfa0fffb,
+-	0x807d817d, 0xbf08907d,
+-	0xbfa1ffe6, 0xf4601bbb,
+-	0xf800003c, 0xbfc70000,
+-	0xbf0d806e, 0xbfa1000d,
+-	0xbf0d9a7f, 0xbfa10002,
+-	0xbf068180, 0xbe804fc4,
+-	0xbf94fffc, 0xbfa10007,
++	0xbe864306, 0x80f6c076,
++	0x82f78077, 0xf460803b,
++	0xf8000000, 0xbf8a0000,
++	0x80fd907d, 0xbf800000,
++	0xbe804300, 0xbe824302,
++	0xbe844304, 0xbe864306,
++	0xbe884308, 0xbe8a430a,
++	0xbe8c430c, 0xbe8e430e,
++	0xbf06807d, 0xbfa1ffef,
++	0xb980f801, 0x00000000,
++	0xb8f83b05, 0x80788178,
++	0xbf0d9972, 0xbfa20002,
++	0x84788978, 0xbfa00001,
++	0x84788a78, 0x8078ff78,
++	0x00000200, 0x80767874,
++	0x82778075, 0xbeff0071,
++	0xf4601bfb, 0xf8000000,
++	0xf4601b3b, 0xf8000004,
++	0xf4601b7b, 0xf8000008,
++	0xf4601c3b, 0xf800000c,
++	0xf4601c7b, 0xf8000010,
++	0xf4601ebb, 0xf8000014,
++	0xf4601efb, 0xf8000018,
++	0xf4601e7b, 0xf800001c,
++	0xf4601cfb, 0xf8000020,
++	0xf4601bbb, 0xf8000024,
++	0xbf8a0000, 0xb96ef814,
++	0xf4601bbb, 0xf8000028,
++	0xbf8a0000, 0xb96ef815,
++	0xf4601bbb, 0xf800002c,
++	0xbf8a0000, 0xb96ef812,
++	0xf4601bbb, 0xf8000030,
++	0xbf8a0000, 0xb96ef813,
++	0x8b6eff7f, 0x04000000,
++	0xbfa10029, 0xf4601bbb,
++	0xf8000038, 0xbf8a0000,
++	0xbf0d806e, 0xbfa10024,
+ 	0x936eff6e, 0x00070010,
+ 	0x8b6e6e6e, 0xbfa10003,
+-	0xbe804ec3, 0x816ec16e,
+-	0xbfa0fffb, 0xf4601bbb,
+-	0xf8000040, 0xbfc70000,
+-	0xb96ef81a, 0xbefd006f,
+-	0xbefe0070, 0xbeff0071,
+-	0xb979f822, 0xb97b2011,
+-	0x857b867b, 0xb97b0191,
+-	0x857b827b, 0xb97bba11,
+-	0xb973f801, 0xb8f20742,
+-	0x84729972, 0xb8ee3b05,
+-	0x806e816e, 0xbf0d9972,
+-	0xbfa20002, 0x846e896e,
+-	0xbfa00001, 0x846e8a6e,
+-	0x806eff6e, 0x000001c0,
+-	0x806e746e, 0x826f8075,
+-	0xf4605c37, 0xf8000010,
+-	0xf4605d37, 0xf8000020,
+-	0xf4601e77, 0xf8000034,
+-	0xbf8a0000, 0x856e9677,
+-	0xb96e04a1, 0x856e9577,
+-	0xb96e0421, 0x856e8e77,
+-	0xb96e3021, 0x8b6dff6d,
+-	0x01ffffff, 0x8bfe7e7e,
+-	0x8bea6a6a, 0xb97af804,
++	0xbe804ec1, 0x816ec16e,
++	0xbfa0fffb, 0xbef800ff,
++	0x00000080, 0xbefd0081,
++	0xf4601bbb, 0xf0000000,
++	0xbfc70000, 0x80788478,
++	0x9372ff6e, 0x00030018,
++	0x84728272, 0xbf08727d,
++	0xbfa20011, 0x937eff6e,
++	0x00070004, 0x847e907e,
++	0x8c7d7e7d, 0xbe80517d,
++	0x917dff7d, 0x007f0000,
++	0x936eff6e, 0x00070010,
++	0x8b6e6e6e, 0xbfa10003,
++	0xbe804e7d, 0x816ec16e,
++	0xbfa0fffb, 0x807d817d,
++	0xbf08907d, 0xbfa1ffe6,
++	0xf4601bbb, 0xf800003c,
++	0xbfc70000, 0xbf0d806e,
++	0xbfa1000d, 0xbf0d9a7f,
++	0xbfa10002, 0xbf068180,
++	0xbe804fc4, 0xbf94fffc,
++	0xbfa10007, 0x936eff6e,
++	0x00070010, 0x8b6e6e6e,
++	0xbfa10003, 0xbe804ec3,
++	0x816ec16e, 0xbfa0fffb,
++	0xf4601bbb, 0xf8000040,
++	0xbfc70000, 0xb96ef81a,
++	0xbefd006f, 0xbefe0070,
++	0xbeff0071, 0xb979f822,
++	0xb97b2011, 0x857b867b,
++	0xb97b0191, 0x857b827b,
++	0xb97bba11, 0xb973f801,
++	0xb8f20742, 0x84729972,
++	0xb8ee3b05, 0x806e816e,
++	0xbf0d9972, 0xbfa20002,
++	0x846e896e, 0xbfa00001,
++	0x846e8a6e, 0x806eff6e,
++	0x000001c0, 0x806e746e,
++	0x826f8075, 0xf4605c37,
++	0xf8000010, 0xf4605d37,
++	0xf8000020, 0xf4601e77,
++	0xf8000034, 0xbf8a0000,
++	0x856e9677, 0xb96e04a1,
++	0x856e9577, 0xb96e0421,
++	0x856e8e77, 0xb96e3021,
++	0x8b6dff6d, 0x01ffffff,
++	0x8bfe7e7e, 0x8bea6a6a,
++	0xb97af804, 0xb8eef802,
++	0xbf0c8b6e, 0xbfa20003,
++	0xbe804fc2, 0xbf94fffe,
++	0xbfa10001, 0xbe804ec4,
++	0xbf94fffc, 0x857a897a,
++	0xb97a0244, 0xbe804a6c,
+ 	0xb8eef802, 0xbf0c8b6e,
+ 	0xbfa20003, 0xbe804fc2,
+ 	0xbf94fffe, 0xbfa10001,
+ 	0xbe804ec4, 0xbf94fffc,
+-	0x857a897a, 0xb97a0244,
+-	0xbe804a6c, 0xb8eef802,
+-	0xbf0c8b6e, 0xbfa20003,
+-	0xbe804fc2, 0xbf94fffe,
+-	0xbfa10001, 0xbe804ec4,
+-	0xbf94fffc, 0xbfb10000,
++	0xbfb10000, 0xbf9f0000,
+ 	0xbf9f0000, 0xbf9f0000,
+ 	0xbf9f0000, 0xbf9f0000,
+-	0xbf9f0000, 0x00000000,
+ };
+ 
+ static const uint32_t cwsr_trap_gfx12_1_0_rev_1_hex[] = {
+-	0xbfa00001, 0xbfa003d0,
++	0xbfa00001, 0xbfa0040b,
+ 	0xb0804009, 0xb8f8f804,
+ 	0xbefa007e, 0xbefe0081,
+ 	0xbeee0080, 0xbeef00c1,
+@@ -5514,162 +5543,226 @@ static const uint32_t cwsr_trap_gfx12_1_0_rev_1_hex[] = {
+ 	0xbefb006e, 0xbfa0ffad,
+ 	0xbfc70000, 0xbefb006f,
+ 	0xbfa0ffaa, 0xbfc70000,
+-	0xbeee007e, 0xbeef007f,
+-	0xbefe0180, 0xbefe4d84,
+-	0xbf8a0000, 0x8b7aff7f,
+-	0x04000000, 0x847a857a,
+-	0x8c6d7a6d, 0xb8eff822,
+-	0xb980f822, 0x00000000,
+-	0xb8fa2b01, 0x847a997a,
+-	0x8c6d7a6d, 0xbefa0080,
+-	0xb97a2b01, 0xbefa007e,
++	0xb8fbf811, 0xbf0d847b,
++	0xbfa20038, 0x8b79ff6c,
++	0x00000fff, 0xbfa10035,
++	0xf4001eb6, 0xf8fffffc,
++	0xf4001ef6, 0xf8000000,
++	0xbfc70000, 0x8b79ff7a,
++	0xfc3f8000, 0xbf06ff79,
++	0xd0310000, 0xbfa10011,
++	0x8b7bff7b, 0xff83feff,
++	0xbf06ff7b, 0x7c000000,
++	0xbfa10026, 0xf4003eb6,
++	0xf8000004, 0xbfc70000,
++	0x8b7aff7a, 0x80808080,
++	0xbfa20020, 0xbf06ff7b,
++	0x7e000000, 0xbfa1001d,
++	0x80ec846c, 0x82ed806d,
++	0xbfa0001a, 0x8b7aff7a,
++	0xff83feff, 0xbf06ff7a,
++	0x7c000000, 0xbfa10015,
++	0x8b7bff7b, 0x80808080,
++	0xbfa20012, 0x8b79ff6c,
++	0x00000ff8, 0xbfa1000f,
++	0xf4001eb6, 0xf8fffff8,
++	0xf4001e76, 0xf8000004,
++	0xbfc70000, 0x8b7aff7a,
++	0xfc3f8000, 0xbf06ff7a,
++	0xd0310000, 0xbfa10005,
++	0xbf06ff79, 0x7e000000,
++	0xbfa10002, 0x80ec886c,
++	0x82ed806d, 0xbeee007e,
++	0xbeef007f, 0xbefe0180,
++	0xbefe4d84, 0xbf8a0000,
++	0x8b7aff7f, 0x04000000,
++	0x847a857a, 0x8c6d7a6d,
++	0xb8eff822, 0xb980f822,
++	0x00000000, 0xb8fa2b01,
++	0x847a997a, 0x8c6d7a6d,
++	0xbefa0080, 0xb97a2b01,
++	0xbefa007e, 0x8b7bff7f,
++	0x01ffffff, 0xbefe00c1,
++	0xbeff00c1, 0xee0a407a,
++	0x000c0000, 0x00000000,
++	0x7e000280, 0xbefe007a,
++	0xbeff007b, 0xb8fb0742,
++	0x847b997b, 0xb8fa3b05,
++	0x807a817a, 0xbf0d997b,
++	0xbfa20002, 0x847a897a,
++	0xbfa00001, 0x847a8a7a,
+ 	0x8b7bff7f, 0x01ffffff,
+-	0xbefe00c1, 0xbeff00c1,
+-	0xee0a407a, 0x000c0000,
+-	0x00000000, 0x7e000280,
++	0x807aff7a, 0x000001c0,
++	0x807a7e7a, 0x827b807b,
++	0xd7610000, 0x00010870,
++	0xd7610000, 0x00010a71,
++	0xd7610000, 0x00010c72,
++	0xd7610000, 0x00010e73,
++	0xd7610000, 0x00011074,
++	0xd7610000, 0x00011275,
++	0xd7610000, 0x00011476,
++	0xd7610000, 0x00011677,
++	0xd7610000, 0x00011a79,
++	0xd7610000, 0x00011c7e,
++	0xd7610000, 0x00011e7f,
++	0xbefe00ff, 0x00003fff,
++	0xbeff0080, 0xee0a407a,
++	0x000c0000, 0x00000000,
++	0xd760007a, 0x00011d00,
++	0xd760007b, 0x00011f00,
+ 	0xbefe007a, 0xbeff007b,
+-	0xb8fb0742, 0x847b997b,
+-	0xb8fa3b05, 0x807a817a,
+-	0xbf0d997b, 0xbfa20002,
+-	0x847a897a, 0xbfa00001,
+-	0x847a8a7a, 0x8b7bff7f,
+-	0x01ffffff, 0x807aff7a,
+-	0x000001c0, 0x807a7e7a,
+-	0x827b807b, 0xd7610000,
+-	0x00010870, 0xd7610000,
+-	0x00010a71, 0xd7610000,
+-	0x00010c72, 0xd7610000,
+-	0x00010e73, 0xd7610000,
+-	0x00011074, 0xd7610000,
+-	0x00011275, 0xd7610000,
+-	0x00011476, 0xd7610000,
+-	0x00011677, 0xd7610000,
+-	0x00011a79, 0xd7610000,
+-	0x00011c7e, 0xd7610000,
+-	0x00011e7f, 0xbefe00ff,
+-	0x00003fff, 0xbeff0080,
+-	0xee0a407a, 0x000c0000,
+-	0x00000000, 0xd760007a,
+-	0x00011d00, 0xd760007b,
+-	0x00011f00, 0xbefe007a,
+-	0xbeff007b, 0xbef4007e,
+-	0x8b75ff7f, 0x01ffffff,
+-	0xbef1007d, 0xb8f30742,
+-	0x84739973, 0xbefe00c1,
+-	0x857d9973, 0x8b7d817d,
+-	0xbf06817d, 0xbfa20002,
+-	0xbeff0080, 0xbfa00002,
+-	0xbeff00c1, 0xbfa0000a,
+-	0xee0a4074, 0x008c0000,
+-	0x00008000, 0xee0a4074,
+-	0x010c0000, 0x00010000,
+-	0xee0a4074, 0x018c0000,
+-	0x00018000, 0xbfa00009,
+-	0xee0a4074, 0x008c0000,
++	0xbef4007e, 0x8b75ff7f,
++	0x01ffffff, 0xbef1007d,
++	0xb8f30742, 0x84739973,
++	0xbefe00c1, 0x857d9973,
++	0x8b7d817d, 0xbf06817d,
++	0xbfa20002, 0xbeff0080,
++	0xbfa00002, 0xbeff00c1,
++	0xbfa0000a, 0xee0a4074,
++	0x008c0000, 0x00008000,
++	0xee0a4074, 0x010c0000,
+ 	0x00010000, 0xee0a4074,
+-	0x010c0000, 0x00020000,
+-	0xee0a4074, 0x018c0000,
+-	0x00030000, 0xb8f03b05,
+-	0x80708170, 0xbf0d9973,
+-	0xbfa20002, 0x84708970,
+-	0xbfa00001, 0x84708a70,
+-	0x8070ff70, 0x00000200,
+-	0x7e000280, 0x7e020280,
+-	0x7e040280, 0xbefd0080,
+-	0xd7610002, 0x0000fa71,
+-	0x807d817d, 0xb8faf802,
+-	0xbf0c8b7a, 0xbfa20003,
+-	0xbe804fc2, 0xbf94fffe,
+-	0xbfa10001, 0xbe804ec4,
+-	0xbf94fffc, 0xbefa4c88,
+-	0xbfc70000, 0xbf0c807a,
+-	0xbfa20006, 0x9371ff7a,
+-	0x00070004, 0x937aff7a,
+-	0x00070010, 0xbf06717a,
+-	0xbfa2fff6, 0xb8faf804,
+-	0x8b7aff7a, 0x0001000c,
+-	0x9178ff78, 0x0001000c,
+-	0x8c787a78, 0xd7610002,
+-	0x0000fa6c, 0x807d817d,
+-	0x8b7aff6d, 0x01ffffff,
+-	0xd7610002, 0x0000fa7a,
+-	0x807d817d, 0xd7610002,
+-	0x0000fa6e, 0x807d817d,
+-	0xbefa0080, 0xd7610002,
++	0x018c0000, 0x00018000,
++	0xbfa00009, 0xee0a4074,
++	0x008c0000, 0x00010000,
++	0xee0a4074, 0x010c0000,
++	0x00020000, 0xee0a4074,
++	0x018c0000, 0x00030000,
++	0xb8f03b05, 0x80708170,
++	0xbf0d9973, 0xbfa20002,
++	0x84708970, 0xbfa00001,
++	0x84708a70, 0x8070ff70,
++	0x00000200, 0x7e000280,
++	0x7e020280, 0x7e040280,
++	0xbefd0080, 0xd7610002,
++	0x0000fa71, 0x807d817d,
++	0xb8faf802, 0xbf0c8b7a,
++	0xbfa20003, 0xbe804fc2,
++	0xbf94fffe, 0xbfa10001,
++	0xbe804ec4, 0xbf94fffc,
++	0xbefa4c88, 0xbfc70000,
++	0xbf0c807a, 0xbfa20006,
++	0x9371ff7a, 0x00070004,
++	0x937aff7a, 0x00070010,
++	0xbf06717a, 0xbfa2fff6,
++	0xb8faf804, 0x8b7aff7a,
++	0x0001000c, 0x9178ff78,
++	0x0001000c, 0x8c787a78,
++	0xd7610002, 0x0000fa6c,
++	0x807d817d, 0x8b7aff6d,
++	0x01ffffff, 0xd7610002,
+ 	0x0000fa7a, 0x807d817d,
+-	0xd7610002, 0x0000fa78,
+-	0x807d817d, 0xb8faf811,
++	0xd7610002, 0x0000fa6e,
++	0x807d817d, 0xbefa0080,
+ 	0xd7610002, 0x0000fa7a,
+ 	0x807d817d, 0xd7610002,
+-	0x0000fa6f, 0x807d817d,
+-	0xb8f1f801, 0x937aff6d,
+-	0x00060019, 0x847a8c7a,
+-	0x8c717a71, 0xd7610002,
+-	0x0000fa71, 0x807d817d,
+-	0xb8f1f814, 0xd7610002,
+-	0x0000fa71, 0x807d817d,
+-	0xb8f1f815, 0xd7610002,
+-	0x0000fa71, 0x807d817d,
+-	0xb8f1f812, 0xd7610002,
+-	0x0000fa71, 0x807d817d,
+-	0xb8f1f813, 0xd7610002,
+-	0x0000fa71, 0x807d817d,
+-	0xb8faf802, 0xd7610002,
++	0x0000fa78, 0x807d817d,
++	0xb8faf811, 0xd7610002,
+ 	0x0000fa7a, 0x807d817d,
+-	0xbefa50c1, 0xbfc70000,
++	0xd7610002, 0x0000fa6f,
++	0x807d817d, 0xb8f1f801,
++	0x937aff6d, 0x00060019,
++	0x847a8c7a, 0x8c717a71,
++	0xd7610002, 0x0000fa71,
++	0x807d817d, 0xb8f1f814,
++	0xd7610002, 0x0000fa71,
++	0x807d817d, 0xb8f1f815,
++	0xd7610002, 0x0000fa71,
++	0x807d817d, 0xb8f1f812,
++	0xd7610002, 0x0000fa71,
++	0x807d817d, 0xb8f1f813,
++	0xd7610002, 0x0000fa71,
++	0x807d817d, 0xb8faf802,
+ 	0xd7610002, 0x0000fa7a,
+-	0x807d817d, 0xbefa4c88,
++	0x807d817d, 0xbefa50c1,
+ 	0xbfc70000, 0xd7610002,
+ 	0x0000fa7a, 0x807d817d,
+-	0xb8faf81a, 0xd7610002,
+-	0x0000fa7a, 0x807d817d,
+-	0xbefe00c1, 0xbeff0080,
+-	0x80767074, 0x82778075,
++	0xbefa4c88, 0xbfc70000,
++	0xd7610002, 0x0000fa7a,
++	0x807d817d, 0xb8faf81a,
++	0xd7610002, 0x0000fa7a,
++	0x807d817d, 0xbefe00c1,
++	0xbeff0080, 0x80767074,
++	0x82778075, 0xee0a4076,
++	0x010c0000, 0x00000000,
++	0xbefe00c1, 0x7e040280,
++	0xbefa5081, 0xbfc70000,
++	0xd7610002, 0x0001007a,
++	0xbefa5082, 0xbfc70000,
++	0xd7610002, 0x0001027a,
++	0xbefa5083, 0xbfc70000,
++	0xd7610002, 0x0001047a,
++	0xbefa5084, 0xbfc70000,
++	0xd7610002, 0x0001067a,
++	0xbefa5085, 0xbfc70000,
++	0xd7610002, 0x0001087a,
++	0xbefa5086, 0xbfc70000,
++	0xd7610002, 0x00010a7a,
++	0xbefa5087, 0xbfc70000,
++	0xd7610002, 0x00010c7a,
++	0xbefa5088, 0xbfc70000,
++	0xd7610002, 0x00010e7a,
++	0xbefa5089, 0xbfc70000,
++	0xd7610002, 0x0001107a,
++	0xbefa508a, 0xbfc70000,
++	0xd7610002, 0x0001127a,
++	0xbefa508b, 0xbfc70000,
++	0xd7610002, 0x0001147a,
++	0xbefa508c, 0xbfc70000,
++	0xd7610002, 0x0001167a,
++	0xbefa508d, 0xbfc70000,
++	0xd7610002, 0x0001187a,
++	0xbefa508e, 0xbfc70000,
++	0xd7610002, 0x00011a7a,
++	0xbefa508f, 0xbfc70000,
++	0xd7610002, 0x00011c7a,
++	0xbefa5090, 0xbfc70000,
++	0xd7610002, 0x00011e7a,
+ 	0xee0a4076, 0x010c0000,
+-	0x00000000, 0xbefe00c1,
+-	0x7e040280, 0xbefa5081,
+-	0xbfc70000, 0xd7610002,
+-	0x0001007a, 0xbefa5082,
+-	0xbfc70000, 0xd7610002,
+-	0x0001027a, 0xbefa5083,
+-	0xbfc70000, 0xd7610002,
+-	0x0001047a, 0xbefa5084,
+-	0xbfc70000, 0xd7610002,
+-	0x0001067a, 0xbefa5085,
+-	0xbfc70000, 0xd7610002,
+-	0x0001087a, 0xbefa5086,
+-	0xbfc70000, 0xd7610002,
+-	0x00010a7a, 0xbefa5087,
+-	0xbfc70000, 0xd7610002,
+-	0x00010c7a, 0xbefa5088,
+-	0xbfc70000, 0xd7610002,
+-	0x00010e7a, 0xbefa5089,
+-	0xbfc70000, 0xd7610002,
+-	0x0001107a, 0xbefa508a,
+-	0xbfc70000, 0xd7610002,
+-	0x0001127a, 0xbefa508b,
+-	0xbfc70000, 0xd7610002,
+-	0x0001147a, 0xbefa508c,
+-	0xbfc70000, 0xd7610002,
+-	0x0001167a, 0xbefa508d,
+-	0xbfc70000, 0xd7610002,
+-	0x0001187a, 0xbefa508e,
+-	0xbfc70000, 0xd7610002,
+-	0x00011a7a, 0xbefa508f,
+-	0xbfc70000, 0xd7610002,
+-	0x00011c7a, 0xbefa5090,
+-	0xbfc70000, 0xd7610002,
+-	0x00011e7a, 0xee0a4076,
+-	0x010c0000, 0x00008000,
+-	0xb8f03b05, 0x80708170,
+-	0xbf0d9973, 0xbfa20002,
+-	0x84708970, 0xbfa00001,
+-	0x84708a70, 0xbef90080,
+-	0xbefd0080, 0xbf800000,
++	0x00008000, 0xb8f03b05,
++	0x80708170, 0xbf0d9973,
++	0xbfa20002, 0x84708970,
++	0xbfa00001, 0x84708a70,
++	0xbef90080, 0xbefd0080,
++	0xbf800000, 0xbe804100,
++	0xbe824102, 0xbe844104,
++	0xbe864106, 0xbe884108,
++	0xbe8a410a, 0xbe8c410c,
++	0xbe8e410e, 0xd7610002,
++	0x0000f200, 0x80798179,
++	0xd7610002, 0x0000f201,
++	0x80798179, 0xd7610002,
++	0x0000f202, 0x80798179,
++	0xd7610002, 0x0000f203,
++	0x80798179, 0xd7610002,
++	0x0000f204, 0x80798179,
++	0xd7610002, 0x0000f205,
++	0x80798179, 0xd7610002,
++	0x0000f206, 0x80798179,
++	0xd7610002, 0x0000f207,
++	0x80798179, 0xd7610002,
++	0x0000f208, 0x80798179,
++	0xd7610002, 0x0000f209,
++	0x80798179, 0xd7610002,
++	0x0000f20a, 0x80798179,
++	0xd7610002, 0x0000f20b,
++	0x80798179, 0xd7610002,
++	0x0000f20c, 0x80798179,
++	0xd7610002, 0x0000f20d,
++	0x80798179, 0xd7610002,
++	0x0000f20e, 0x80798179,
++	0xd7610002, 0x0000f20f,
++	0x80798179, 0xbf06a079,
++	0xbfa10009, 0x80767074,
++	0x82778075, 0xee0a4076,
++	0x010c0000, 0x00000000,
++	0x8070ff70, 0x00000080,
++	0xbef90080, 0x7e040280,
++	0x807d907d, 0xbf0aff7d,
++	0x00000060, 0xbfa2ffb9,
+ 	0xbe804100, 0xbe824102,
+ 	0xbe844104, 0xbe864106,
+ 	0xbe884108, 0xbe8a410a,
+-	0xbe8c410c, 0xbe8e410e,
+ 	0xd7610002, 0x0000f200,
+ 	0x80798179, 0xd7610002,
+ 	0x0000f201, 0x80798179,
+@@ -5688,63 +5781,39 @@ static const uint32_t cwsr_trap_gfx12_1_0_rev_1_hex[] = {
+ 	0xd7610002, 0x0000f20a,
+ 	0x80798179, 0xd7610002,
+ 	0x0000f20b, 0x80798179,
+-	0xd7610002, 0x0000f20c,
+-	0x80798179, 0xd7610002,
+-	0x0000f20d, 0x80798179,
+-	0xd7610002, 0x0000f20e,
+-	0x80798179, 0xd7610002,
+-	0x0000f20f, 0x80798179,
+-	0xbf06a079, 0xbfa10009,
++	0xbefe00ff, 0x0000ffff,
+ 	0x80767074, 0x82778075,
+ 	0xee0a4076, 0x010c0000,
+-	0x00000000, 0x8070ff70,
+-	0x00000080, 0xbef90080,
+-	0x7e040280, 0x807d907d,
+-	0xbf0aff7d, 0x00000060,
+-	0xbfa2ffb9, 0xbe804100,
+-	0xbe824102, 0xbe844104,
+-	0xbe864106, 0xbe884108,
+-	0xbe8a410a, 0xd7610002,
+-	0x0000f200, 0x80798179,
+-	0xd7610002, 0x0000f201,
+-	0x80798179, 0xd7610002,
+-	0x0000f202, 0x80798179,
+-	0xd7610002, 0x0000f203,
+-	0x80798179, 0xd7610002,
+-	0x0000f204, 0x80798179,
+-	0xd7610002, 0x0000f205,
+-	0x80798179, 0xd7610002,
+-	0x0000f206, 0x80798179,
+-	0xd7610002, 0x0000f207,
+-	0x80798179, 0xd7610002,
+-	0x0000f208, 0x80798179,
+-	0xd7610002, 0x0000f209,
+-	0x80798179, 0xd7610002,
+-	0x0000f20a, 0x80798179,
+-	0xd7610002, 0x0000f20b,
+-	0x80798179, 0xbefe00ff,
+-	0x0000ffff, 0x80767074,
++	0x00000000, 0xbefe00c1,
++	0x857d9973, 0x8b7d817d,
++	0xbf06817d, 0xbfa20002,
++	0xbeff0080, 0xbfa00001,
++	0xbeff00c1, 0xb8fb4306,
++	0x8b7bc17b, 0xbfa10042,
++	0x8b7aff6d, 0x80000000,
++	0xbfa1003f, 0x847b8a7b,
++	0xb8f03b05, 0x80708170,
++	0xbf0d9973, 0xbfa20002,
++	0x84708970, 0xbfa00001,
++	0x84708a70, 0x8070ff70,
++	0x00000200, 0x8070ff70,
++	0x00000200, 0xd71f0000,
++	0x000100c1, 0xd7200000,
++	0x000200c1, 0x16000084,
++	0x857d9973, 0x8b7d817d,
++	0xbf06817d, 0xbefd0080,
++	0xbfa20015, 0xbe8300ff,
++	0x00000080, 0xbf800000,
++	0xbf800000, 0xbf800000,
++	0xd8d80000, 0x01000000,
++	0xbf8a0000, 0x80767074,
+ 	0x82778075, 0xee0a4076,
+-	0x010c0000, 0x00000000,
+-	0xbefe00c1, 0x857d9973,
+-	0x8b7d817d, 0xbf06817d,
+-	0xbfa20002, 0xbeff0080,
+-	0xbfa00001, 0xbeff00c1,
+-	0xb8fb4306, 0x8b7bc17b,
+-	0xbfa10042, 0x8b7aff6d,
+-	0x80000000, 0xbfa1003f,
+-	0x847b8a7b, 0xb8f03b05,
+-	0x80708170, 0xbf0d9973,
+-	0xbfa20002, 0x84708970,
+-	0xbfa00001, 0x84708a70,
+-	0x8070ff70, 0x00000200,
+-	0x8070ff70, 0x00000200,
+-	0xd71f0000, 0x000100c1,
+-	0xd7200000, 0x000200c1,
+-	0x16000084, 0x857d9973,
+-	0x8b7d817d, 0xbf06817d,
+-	0xbefd0080, 0xbfa20015,
+-	0xbe8300ff, 0x00000080,
++	0x008c0000, 0x00000000,
++	0x807d037d, 0x80700370,
++	0xd5250000, 0x0001ff00,
++	0x00000080, 0xbf0a7b7d,
++	0xbfa2fff1, 0xbfa00014,
++	0xbe8300ff, 0x00000100,
+ 	0xbf800000, 0xbf800000,
+ 	0xbf800000, 0xd8d80000,
+ 	0x01000000, 0xbf8a0000,
+@@ -5752,265 +5821,254 @@ static const uint32_t cwsr_trap_gfx12_1_0_rev_1_hex[] = {
+ 	0xee0a4076, 0x008c0000,
+ 	0x00000000, 0x807d037d,
+ 	0x80700370, 0xd5250000,
+-	0x0001ff00, 0x00000080,
++	0x0001ff00, 0x00000100,
+ 	0xbf0a7b7d, 0xbfa2fff1,
+-	0xbfa00014, 0xbe8300ff,
+-	0x00000100, 0xbf800000,
+-	0xbf800000, 0xbf800000,
+-	0xd8d80000, 0x01000000,
+-	0xbf8a0000, 0x80767074,
+-	0x82778075, 0xee0a4076,
+-	0x008c0000, 0x00000000,
+-	0x807d037d, 0x80700370,
+-	0xd5250000, 0x0001ff00,
+-	0x00000100, 0xbf0a7b7d,
+-	0xbfa2fff1, 0xbefe00c1,
+-	0x857d9973, 0x8b7d817d,
+-	0xbf06817d, 0xbfa20004,
+-	0xbef000ff, 0x00000200,
+-	0xbeff0080, 0xbfa00003,
+-	0xbef000ff, 0x00000400,
+-	0xbeff00c1, 0xb8fb3b05,
+-	0x807b817b, 0x847b827b,
+-	0x857d9973, 0x8b7d817d,
+-	0xbf06817d, 0xbfa2001b,
++	0xbefe00c1, 0x857d9973,
++	0x8b7d817d, 0xbf06817d,
++	0xbfa20004, 0xbef000ff,
++	0x00000200, 0xbeff0080,
++	0xbfa00003, 0xbef000ff,
++	0x00000400, 0xbeff00c1,
++	0xb8fb3b05, 0x807b817b,
++	0x847b827b, 0x857d9973,
++	0x8b7d817d, 0xbf06817d,
++	0xbfa2001b, 0xbefd0084,
++	0xbf0a7b7d, 0xbfa10032,
++	0x7e008700, 0x7e028701,
++	0x7e048702, 0x7e068703,
++	0x80767074, 0x82778075,
++	0xee0a4076, 0x000c0000,
++	0x00000000, 0xee0a4076,
++	0x008c0000, 0x00008000,
++	0xee0a4076, 0x010c0000,
++	0x00010000, 0xee0a4076,
++	0x018c0000, 0x00018000,
++	0x807d847d, 0x8070ff70,
++	0x00000200, 0xbf0a7b7d,
++	0xbfa2ffe9, 0xbfa0001a,
+ 	0xbefd0084, 0xbf0a7b7d,
+-	0xbfa10032, 0x7e008700,
++	0xbfa10017, 0x7e008700,
+ 	0x7e028701, 0x7e048702,
+ 	0x7e068703, 0x80767074,
+ 	0x82778075, 0xee0a4076,
+ 	0x000c0000, 0x00000000,
+ 	0xee0a4076, 0x008c0000,
+-	0x00008000, 0xee0a4076,
+-	0x010c0000, 0x00010000,
++	0x00010000, 0xee0a4076,
++	0x010c0000, 0x00020000,
+ 	0xee0a4076, 0x018c0000,
+-	0x00018000, 0x807d847d,
+-	0x8070ff70, 0x00000200,
++	0x00030000, 0x807d847d,
++	0x8070ff70, 0x00000400,
+ 	0xbf0a7b7d, 0xbfa2ffe9,
+-	0xbfa0001a, 0xbefd0084,
+-	0xbf0a7b7d, 0xbfa10017,
+-	0x7e008700, 0x7e028701,
+-	0x7e048702, 0x7e068703,
+-	0x80767074, 0x82778075,
+-	0xee0a4076, 0x000c0000,
+-	0x00000000, 0xee0a4076,
+-	0x008c0000, 0x00010000,
+-	0xee0a4076, 0x010c0000,
+-	0x00020000, 0xee0a4076,
+-	0x018c0000, 0x00030000,
+-	0x807d847d, 0x8070ff70,
+-	0x00000400, 0xbf0a7b7d,
+-	0xbfa2ffe9, 0xbfa00195,
+-	0xbef4007e, 0x8b75ff7f,
+-	0x01ffffff, 0xbef1007f,
+-	0xb8f20742, 0x84729972,
+-	0x8b6eff7f, 0x04000000,
+-	0xbfa1004b, 0xbefe00c1,
+-	0x857d9972, 0x8b7d817d,
+-	0xbf06817d, 0xbfa20002,
+-	0xbeff0080, 0xbfa00001,
+-	0xbeff00c1, 0xb8ef4306,
+-	0x8b6fc16f, 0xbfa10040,
+-	0x846f8a6f, 0xb8f83b05,
+-	0x80788178, 0xbf0d9972,
+-	0xbfa20002, 0x84788978,
+-	0xbfa00001, 0x84788a78,
+-	0x8078ff78, 0x00000200,
+-	0x8078ff78, 0x00000200,
+-	0x857d9972, 0x8b7d817d,
+-	0xbf06817d, 0xbefd0080,
+-	0xd71f0001, 0x000100c1,
+-	0xd7200001, 0x000202c1,
+-	0x30020282, 0xbfa20019,
+-	0x80767874, 0x82778075,
+-	0xee0a0076, 0x000c0000,
+-	0x00000000, 0xbf8a0000,
+-	0xd8340000, 0x00000001,
+-	0xd5250001, 0x0001ff01,
+-	0x00000080, 0x807dff7d,
+-	0x00000080, 0x8078ff78,
+-	0x00000080, 0xbf0a6f7d,
+-	0xbfa2ffef, 0x7e000280,
+-	0x7e020280, 0xbefe00bf,
+-	0xd8280000, 0x00000001,
+-	0xbefe00c1, 0xbfc60000,
+-	0xbfa00011, 0x80767874,
++	0xbfa00195, 0xbef4007e,
++	0x8b75ff7f, 0x01ffffff,
++	0xbef1007f, 0xb8f20742,
++	0x84729972, 0x8b6eff7f,
++	0x04000000, 0xbfa1004b,
++	0xbefe00c1, 0x857d9972,
++	0x8b7d817d, 0xbf06817d,
++	0xbfa20002, 0xbeff0080,
++	0xbfa00001, 0xbeff00c1,
++	0xb8ef4306, 0x8b6fc16f,
++	0xbfa10040, 0x846f8a6f,
++	0xb8f83b05, 0x80788178,
++	0xbf0d9972, 0xbfa20002,
++	0x84788978, 0xbfa00001,
++	0x84788a78, 0x8078ff78,
++	0x00000200, 0x8078ff78,
++	0x00000200, 0x857d9972,
++	0x8b7d817d, 0xbf06817d,
++	0xbefd0080, 0xd71f0001,
++	0x000100c1, 0xd7200001,
++	0x000202c1, 0x30020282,
++	0xbfa20019, 0x80767874,
+ 	0x82778075, 0xee0a0076,
+ 	0x000c0000, 0x00000000,
+ 	0xbf8a0000, 0xd8340000,
+ 	0x00000001, 0xd5250001,
+-	0x0001ff01, 0x00000100,
+-	0x807dff7d, 0x00000100,
+-	0x8078ff78, 0x00000100,
++	0x0001ff01, 0x00000080,
++	0x807dff7d, 0x00000080,
++	0x8078ff78, 0x00000080,
+ 	0xbf0a6f7d, 0xbfa2ffef,
+-	0xbef80080, 0xbefe00c1,
+-	0x857d9972, 0x8b7d817d,
+-	0xbf06817d, 0xbfa20002,
+-	0xbeff0080, 0xbfa00001,
+-	0xbeff00c1, 0xb8ef3b05,
+-	0x806f816f, 0x846f826f,
+-	0x857d9972, 0x8b7d817d,
+-	0xbf06817d, 0xbfa2002c,
+-	0xbeee0078, 0x8078ff78,
+-	0x00000200, 0xbefd0084,
++	0x7e000280, 0x7e020280,
++	0xbefe00bf, 0xd8280000,
++	0x00000001, 0xbefe00c1,
++	0xbfc60000, 0xbfa00011,
+ 	0x80767874, 0x82778075,
+ 	0xee0a0076, 0x000c0000,
+-	0x00000000, 0xee0a0076,
+-	0x000c0001, 0x00008000,
+-	0xee0a0076, 0x000c0002,
+-	0x00010000, 0xee0a0076,
+-	0x000c0003, 0x00018000,
+-	0xbf8a0000, 0x7e008500,
+-	0x7e028501, 0x7e048502,
+-	0x7e068503, 0x807d847d,
++	0x00000000, 0xbf8a0000,
++	0xd8340000, 0x00000001,
++	0xd5250001, 0x0001ff01,
++	0x00000100, 0x807dff7d,
++	0x00000100, 0x8078ff78,
++	0x00000100, 0xbf0a6f7d,
++	0xbfa2ffef, 0xbef80080,
++	0xbefe00c1, 0x857d9972,
++	0x8b7d817d, 0xbf06817d,
++	0xbfa20002, 0xbeff0080,
++	0xbfa00001, 0xbeff00c1,
++	0xb8ef3b05, 0x806f816f,
++	0x846f826f, 0x857d9972,
++	0x8b7d817d, 0xbf06817d,
++	0xbfa2002c, 0xbeee0078,
+ 	0x8078ff78, 0x00000200,
+-	0xbf0a6f7d, 0xbfa2ffe8,
+-	0x80766e74, 0x82778075,
+-	0xee0a0076, 0x000c0000,
+-	0x00000000, 0xee0a0076,
+-	0x000c0001, 0x00008000,
+-	0xee0a0076, 0x000c0002,
+-	0x00010000, 0xee0a0076,
+-	0x000c0003, 0x00018000,
+-	0xbf8a0000, 0xbfa0002d,
+-	0xbeee0078, 0x8078ff78,
+-	0x00000400, 0xbefd0084,
+-	0xbf0a6f7d, 0xbfa10018,
+-	0x80767874, 0x82778075,
+-	0xee0a0076, 0x000c0000,
+-	0x00000000, 0xee0a0076,
+-	0x000c0001, 0x00010000,
+-	0xee0a0076, 0x000c0002,
+-	0x00020000, 0xee0a0076,
+-	0x000c0003, 0x00030000,
+-	0xbf8a0000, 0x7e008500,
+-	0x7e028501, 0x7e048502,
+-	0x7e068503, 0x807d847d,
++	0xbefd0084, 0x80767874,
++	0x82778075, 0xee0a0076,
++	0x000c0000, 0x00000000,
++	0xee0a0076, 0x000c0001,
++	0x00008000, 0xee0a0076,
++	0x000c0002, 0x00010000,
++	0xee0a0076, 0x000c0003,
++	0x00018000, 0xbf8a0000,
++	0x7e008500, 0x7e028501,
++	0x7e048502, 0x7e068503,
++	0x807d847d, 0x8078ff78,
++	0x00000200, 0xbf0a6f7d,
++	0xbfa2ffe8, 0x80766e74,
++	0x82778075, 0xee0a0076,
++	0x000c0000, 0x00000000,
++	0xee0a0076, 0x000c0001,
++	0x00008000, 0xee0a0076,
++	0x000c0002, 0x00010000,
++	0xee0a0076, 0x000c0003,
++	0x00018000, 0xbf8a0000,
++	0xbfa0002d, 0xbeee0078,
+ 	0x8078ff78, 0x00000400,
+-	0xbf0a6f7d, 0xbfa2ffe8,
+-	0x80766e74, 0x82778075,
+-	0xee0a0076, 0x000c0000,
+-	0x00000000, 0xee0a0076,
+-	0x000c0001, 0x00010000,
+-	0xee0a0076, 0x000c0002,
+-	0x00020000, 0xee0a0076,
+-	0x000c0003, 0x00030000,
+-	0xbf8a0000, 0xb8f83b05,
+-	0x80788178, 0xbf0d9972,
+-	0xbfa20002, 0x84788978,
+-	0xbfa00001, 0x84788a78,
+-	0x8078ff78, 0x00000200,
+-	0x80f8ff78, 0x00000060,
+-	0x80767874, 0x82778075,
+-	0xbefd00ff, 0x0000006c,
+-	0xf460403b, 0xf8000000,
+-	0xbf8a0000, 0x80fd847d,
+-	0xbf800000, 0xbe804300,
+-	0xbe824302, 0x80f6a076,
+-	0x82f78077, 0xf460603b,
++	0xbefd0084, 0xbf0a6f7d,
++	0xbfa10018, 0x80767874,
++	0x82778075, 0xee0a0076,
++	0x000c0000, 0x00000000,
++	0xee0a0076, 0x000c0001,
++	0x00010000, 0xee0a0076,
++	0x000c0002, 0x00020000,
++	0xee0a0076, 0x000c0003,
++	0x00030000, 0xbf8a0000,
++	0x7e008500, 0x7e028501,
++	0x7e048502, 0x7e068503,
++	0x807d847d, 0x8078ff78,
++	0x00000400, 0xbf0a6f7d,
++	0xbfa2ffe8, 0x80766e74,
++	0x82778075, 0xee0a0076,
++	0x000c0000, 0x00000000,
++	0xee0a0076, 0x000c0001,
++	0x00010000, 0xee0a0076,
++	0x000c0002, 0x00020000,
++	0xee0a0076, 0x000c0003,
++	0x00030000, 0xbf8a0000,
++	0xb8f83b05, 0x80788178,
++	0xbf0d9972, 0xbfa20002,
++	0x84788978, 0xbfa00001,
++	0x84788a78, 0x8078ff78,
++	0x00000200, 0x80f8ff78,
++	0x00000060, 0x80767874,
++	0x82778075, 0xbefd00ff,
++	0x0000006c, 0xf460403b,
+ 	0xf8000000, 0xbf8a0000,
+-	0x80fd887d, 0xbf800000,
++	0x80fd847d, 0xbf800000,
+ 	0xbe804300, 0xbe824302,
+-	0xbe844304, 0xbe864306,
+-	0x80f6c076, 0x82f78077,
+-	0xf460803b, 0xf8000000,
+-	0xbf8a0000, 0x80fd907d,
++	0x80f6a076, 0x82f78077,
++	0xf460603b, 0xf8000000,
++	0xbf8a0000, 0x80fd887d,
+ 	0xbf800000, 0xbe804300,
+ 	0xbe824302, 0xbe844304,
+-	0xbe864306, 0xbe884308,
+-	0xbe8a430a, 0xbe8c430c,
+-	0xbe8e430e, 0xbf06807d,
+-	0xbfa1ffef, 0xb980f801,
+-	0x00000000, 0xb8f83b05,
+-	0x80788178, 0xbf0d9972,
+-	0xbfa20002, 0x84788978,
+-	0xbfa00001, 0x84788a78,
+-	0x8078ff78, 0x00000200,
+-	0x80767874, 0x82778075,
+-	0xbeff0071, 0xf4601bfb,
+-	0xf8000000, 0xf4601b3b,
+-	0xf8000004, 0xf4601b7b,
+-	0xf8000008, 0xf4601c3b,
+-	0xf800000c, 0xf4601c7b,
+-	0xf8000010, 0xf4601ebb,
+-	0xf8000014, 0xf4601efb,
+-	0xf8000018, 0xf4601e7b,
+-	0xf800001c, 0xf4601cfb,
+-	0xf8000020, 0xf4601bbb,
+-	0xf8000024, 0xbf8a0000,
+-	0xb96ef814, 0xf4601bbb,
+-	0xf8000028, 0xbf8a0000,
+-	0xb96ef815, 0xf4601bbb,
+-	0xf800002c, 0xbf8a0000,
+-	0xb96ef812, 0xf4601bbb,
+-	0xf8000030, 0xbf8a0000,
+-	0xb96ef813, 0x8b6eff7f,
+-	0x04000000, 0xbfa10029,
+-	0xf4601bbb, 0xf8000038,
+-	0xbf8a0000, 0xbf0d806e,
+-	0xbfa10024, 0x936eff6e,
+-	0x00070010, 0x8b6e6e6e,
+-	0xbfa10003, 0xbe804ec1,
+-	0x816ec16e, 0xbfa0fffb,
+-	0xbef800ff, 0x00000080,
+-	0xbefd0081, 0xf4601bbb,
+-	0xf0000000, 0xbfc70000,
+-	0x80788478, 0x9372ff6e,
+-	0x00030018, 0x84728272,
+-	0xbf08727d, 0xbfa20011,
+-	0x937eff6e, 0x00070004,
+-	0x847e907e, 0x8c7d7e7d,
+-	0xbe80517d, 0x917dff7d,
+-	0x007f0000, 0x936eff6e,
+-	0x00070010, 0x8b6e6e6e,
+-	0xbfa10003, 0xbe804e7d,
+-	0x816ec16e, 0xbfa0fffb,
+-	0x807d817d, 0xbf08907d,
+-	0xbfa1ffe6, 0xf4601bbb,
+-	0xf800003c, 0xbfc70000,
+-	0xbf0d806e, 0xbfa1000d,
+-	0xbf0d9a7f, 0xbfa10002,
+-	0xbf068180, 0xbe804fc4,
+-	0xbf94fffc, 0xbfa10007,
++	0xbe864306, 0x80f6c076,
++	0x82f78077, 0xf460803b,
++	0xf8000000, 0xbf8a0000,
++	0x80fd907d, 0xbf800000,
++	0xbe804300, 0xbe824302,
++	0xbe844304, 0xbe864306,
++	0xbe884308, 0xbe8a430a,
++	0xbe8c430c, 0xbe8e430e,
++	0xbf06807d, 0xbfa1ffef,
++	0xb980f801, 0x00000000,
++	0xb8f83b05, 0x80788178,
++	0xbf0d9972, 0xbfa20002,
++	0x84788978, 0xbfa00001,
++	0x84788a78, 0x8078ff78,
++	0x00000200, 0x80767874,
++	0x82778075, 0xbeff0071,
++	0xf4601bfb, 0xf8000000,
++	0xf4601b3b, 0xf8000004,
++	0xf4601b7b, 0xf8000008,
++	0xf4601c3b, 0xf800000c,
++	0xf4601c7b, 0xf8000010,
++	0xf4601ebb, 0xf8000014,
++	0xf4601efb, 0xf8000018,
++	0xf4601e7b, 0xf800001c,
++	0xf4601cfb, 0xf8000020,
++	0xf4601bbb, 0xf8000024,
++	0xbf8a0000, 0xb96ef814,
++	0xf4601bbb, 0xf8000028,
++	0xbf8a0000, 0xb96ef815,
++	0xf4601bbb, 0xf800002c,
++	0xbf8a0000, 0xb96ef812,
++	0xf4601bbb, 0xf8000030,
++	0xbf8a0000, 0xb96ef813,
++	0x8b6eff7f, 0x04000000,
++	0xbfa10029, 0xf4601bbb,
++	0xf8000038, 0xbf8a0000,
++	0xbf0d806e, 0xbfa10024,
+ 	0x936eff6e, 0x00070010,
+ 	0x8b6e6e6e, 0xbfa10003,
+-	0xbe804ec3, 0x816ec16e,
+-	0xbfa0fffb, 0xf4601bbb,
+-	0xf8000040, 0xbfc70000,
+-	0xb96ef81a, 0xbefd006f,
+-	0xbefe0070, 0xbeff0071,
+-	0xb979f822, 0xb97b2011,
+-	0x857b867b, 0xb97b0191,
+-	0x857b827b, 0xb97bba11,
+-	0xb973f801, 0xb8f20742,
+-	0x84729972, 0xb8ee3b05,
+-	0x806e816e, 0xbf0d9972,
+-	0xbfa20002, 0x846e896e,
+-	0xbfa00001, 0x846e8a6e,
+-	0x806eff6e, 0x000001c0,
+-	0x806e746e, 0x826f8075,
+-	0xf4605c37, 0xf8000010,
+-	0xf4605d37, 0xf8000020,
+-	0xf4601e77, 0xf8000034,
+-	0xbf8a0000, 0x856e9677,
+-	0xb96e04a1, 0x856e9577,
+-	0xb96e0421, 0x856e8e77,
+-	0xb96e3021, 0x8b6dff6d,
+-	0x01ffffff, 0x8bfe7e7e,
+-	0x8bea6a6a, 0xb97af804,
++	0xbe804ec1, 0x816ec16e,
++	0xbfa0fffb, 0xbef800ff,
++	0x00000080, 0xbefd0081,
++	0xf4601bbb, 0xf0000000,
++	0xbfc70000, 0x80788478,
++	0x9372ff6e, 0x00030018,
++	0x84728272, 0xbf08727d,
++	0xbfa20011, 0x937eff6e,
++	0x00070004, 0x847e907e,
++	0x8c7d7e7d, 0xbe80517d,
++	0x917dff7d, 0x007f0000,
++	0x936eff6e, 0x00070010,
++	0x8b6e6e6e, 0xbfa10003,
++	0xbe804e7d, 0x816ec16e,
++	0xbfa0fffb, 0x807d817d,
++	0xbf08907d, 0xbfa1ffe6,
++	0xf4601bbb, 0xf800003c,
++	0xbfc70000, 0xbf0d806e,
++	0xbfa1000d, 0xbf0d9a7f,
++	0xbfa10002, 0xbf068180,
++	0xbe804fc4, 0xbf94fffc,
++	0xbfa10007, 0x936eff6e,
++	0x00070010, 0x8b6e6e6e,
++	0xbfa10003, 0xbe804ec3,
++	0x816ec16e, 0xbfa0fffb,
++	0xf4601bbb, 0xf8000040,
++	0xbfc70000, 0xb96ef81a,
++	0xbefd006f, 0xbefe0070,
++	0xbeff0071, 0xb979f822,
++	0xb97b2011, 0x857b867b,
++	0xb97b0191, 0x857b827b,
++	0xb97bba11, 0xb973f801,
++	0xb8f20742, 0x84729972,
++	0xb8ee3b05, 0x806e816e,
++	0xbf0d9972, 0xbfa20002,
++	0x846e896e, 0xbfa00001,
++	0x846e8a6e, 0x806eff6e,
++	0x000001c0, 0x806e746e,
++	0x826f8075, 0xf4605c37,
++	0xf8000010, 0xf4605d37,
++	0xf8000020, 0xf4601e77,
++	0xf8000034, 0xbf8a0000,
++	0x856e9677, 0xb96e04a1,
++	0x856e9577, 0xb96e0421,
++	0x856e8e77, 0xb96e3021,
++	0x8b6dff6d, 0x01ffffff,
++	0x8bfe7e7e, 0x8bea6a6a,
++	0xb97af804, 0xb8eef802,
++	0xbf0c8b6e, 0xbfa20003,
++	0xbe804fc2, 0xbf94fffe,
++	0xbfa10001, 0xbe804ec4,
++	0xbf94fffc, 0x857a897a,
++	0xb97a0244, 0xbe804a6c,
+ 	0xb8eef802, 0xbf0c8b6e,
+ 	0xbfa20003, 0xbe804fc2,
+ 	0xbf94fffe, 0xbfa10001,
+ 	0xbe804ec4, 0xbf94fffc,
+-	0x857a897a, 0xb97a0244,
+-	0xbe804a6c, 0xb8eef802,
+-	0xbf0c8b6e, 0xbfa20003,
+-	0xbe804fc2, 0xbf94fffe,
+-	0xbfa10001, 0xbe804ec4,
+-	0xbf94fffc, 0xbfb10000,
++	0xbfb10000, 0xbf9f0000,
+ 	0xbf9f0000, 0xbf9f0000,
+ 	0xbf9f0000, 0xbf9f0000,
+-	0xbf9f0000, 0x00000000,
+ };
+ 
+ static const uint32_t cwsr_trap_gfx13_hex[] = {
+diff --git a/drivers/gpu/drm/amd/amdkfd/cwsr_trap_handler_gfx12.asm b/drivers/gpu/drm/amd/amdkfd/cwsr_trap_handler_gfx12.asm
+index 2c47e22d4fb8..01972ba08483 100644
+--- a/drivers/gpu/drm/amd/amdkfd/cwsr_trap_handler_gfx12.asm
++++ b/drivers/gpu/drm/amd/amdkfd/cwsr_trap_handler_gfx12.asm
+@@ -41,6 +41,7 @@
+ #define HAVE_VOP3PX_FIXUP (ASIC_FAMILY == CHIP_GC_12_0_3_REV_0)
+ #define HAVE_VGPR_MSB_FIXUP (ASIC_FAMILY >= CHIP_GC_12_0_3_REV_0)
+ #define HAVE_INSTRUCTION_FIXUP (HAVE_VOP3PX_FIXUP || HAVE_VGPR_MSB_FIXUP)
++#define HAVE_TDM_SAVE_PC_FIXUP (ASIC_FAMILY >= CHIP_GC_12_0_3_REV_0)
+ 
+ #define SINGLE_STEP_MISSED_WORKAROUND 1	//workaround for lost TRAP_AFTER_INST exception when SAVECTX raised
+ #define HAVE_VALU_SGPR_HAZARD (ASIC_FAMILY == CHIP_GFX12)
+@@ -533,6 +534,10 @@ L_HAVE_VGPRS:
+ 	fixup_instruction()
+ #endif
+ 
++#if HAVE_TDM_SAVE_PC_FIXUP
++	fixup_tdm_save_pc()
++#endif
++
+ 	/* inform SPI the readiness and wait for SPI's go signal */
+ 	s_mov_b32	s_save_exec_lo, exec_lo					//save EXEC and use EXEC for the go signal from SPI
+ 	s_mov_b32	s_save_exec_hi, exec_hi
+@@ -1531,6 +1536,62 @@ L_BARRIER_RESTORE_LOOP:
+ L_BARRIER_RESTORE_DONE:
+ end
+ 
++#if HAVE_TDM_SAVE_PC_FIXUP
++function fixup_tdm_save_pc
++	// A save can drop a TENSOR_LOAD_TO_LDS / TENSOR_STORE_FROM_LDS the wave already issued and leave
++	// the PC 4 bytes into it, so restore would never run the op. The workaround puts a V_NOP right
++	// after every tensor op in the kernel, so a tensor op at PC-4 and a V_NOP at PC+8 means this
++	// case. Move the PC back onto the op.
++	// The dwords at PC and PC+4 have to look like the op's second and third dword too, so most
++	// literals that happen to look like a tensor op dont move the PC.
++	// When the V_NOP co-issues with the instruction after it (S_SET_VGPR_MSB, S_DELAY_ALU,
++	// S_WAIT_ALU) the PC is left 8 bytes into the op instead, see L_TDM_SAVE_PC_8.
++	s_getreg_b32	ttmp15, hwreg(HW_REG_WAVE_EXCP_FLAG_PRIV)
++	s_bitcmp1_b32	ttmp15, SQ_WAVE_EXCP_FLAG_PRIV_MEM_VIOL_SHIFT		// PC read may fault, as in fixup_instruction
++	s_cbranch_scc1	L_TDM_SAVE_PC_DONE
++	s_and_b32	ttmp13, ttmp0, 0xfff					// PC-4 may be on an unmapped page
++	s_cbranch_scc0	L_TDM_SAVE_PC_DONE
++	s_load_b32	ttmp14, [ttmp0, ttmp1], -4 scope:SCOPE_CU
++	s_load_b32	ttmp15, [ttmp0, ttmp1], 0 scope:SCOPE_CU
++	s_wait_kmcnt	0
++	s_and_b32	ttmp13, ttmp14, 0xfc3f8000				// ENC_VIMAGE 31:26 and opcode 196 / 197 at 21:14
++	s_cmp_eq_u32	ttmp13, 0xd0310000
++	s_cbranch_scc0	L_TDM_SAVE_PC_8
++	s_and_b32	ttmp15, ttmp15, 0xff83feff				// DW1: vaddr4 NULL, no tfe / rsrc / vdata
++	s_cmp_eq_u32	ttmp15, 0x7c000000
++	s_cbranch_scc0	L_TDM_SAVE_PC_DONE
++	s_load_b64	[ttmp14, ttmp15], [ttmp0, ttmp1], 4 scope:SCOPE_CU	// DW2 at PC+4 and V_NOP at PC+8
++	s_wait_kmcnt	0
++	s_and_b32	ttmp14, ttmp14, 0x80808080				// DW2: D# groups 0-3, SGPRs or NULL
++	s_cbranch_scc1	L_TDM_SAVE_PC_DONE
++	s_cmp_eq_u32	ttmp15, 0x7e000000					// V_NOP
++	s_cbranch_scc0	L_TDM_SAVE_PC_DONE
++	s_sub_co_u32	ttmp0, ttmp0, 4
++	s_sub_co_ci_u32	ttmp1, ttmp1, 0
++	s_branch	L_TDM_SAVE_PC_DONE
++L_TDM_SAVE_PC_8:
++	// DW1 at PC-4, DW2 at PC, V_NOP at PC+4 and the op itself at PC-8.
++	s_and_b32	ttmp14, ttmp14, 0xff83feff
++	s_cmp_eq_u32	ttmp14, 0x7c000000
++	s_cbranch_scc0	L_TDM_SAVE_PC_DONE
++	s_and_b32	ttmp15, ttmp15, 0x80808080				// DW2: D# groups 0-3, SGPRs or NULL
++	s_cbranch_scc1	L_TDM_SAVE_PC_DONE
++	s_and_b32	ttmp13, ttmp0, 0xff8					// PC-8 may be on an unmapped page
++	s_cbranch_scc0	L_TDM_SAVE_PC_DONE
++	s_load_b32	ttmp14, [ttmp0, ttmp1], -8 scope:SCOPE_CU
++	s_load_b32	ttmp13, [ttmp0, ttmp1], 4 scope:SCOPE_CU
++	s_wait_kmcnt	0
++	s_and_b32	ttmp14, ttmp14, 0xfc3f8000
++	s_cmp_eq_u32	ttmp14, 0xd0310000
++	s_cbranch_scc0	L_TDM_SAVE_PC_DONE
++	s_cmp_eq_u32	ttmp13, 0x7e000000					// V_NOP
++	s_cbranch_scc0	L_TDM_SAVE_PC_DONE
++	s_sub_co_u32	ttmp0, ttmp0, 8
++	s_sub_co_ci_u32	ttmp1, ttmp1, 0
++L_TDM_SAVE_PC_DONE:
++end
++#endif
++
+ #if HAVE_INSTRUCTION_FIXUP
+ function fixup_instruction
+ 	// PC read may fault if memory violation has been asserted.
+-- 
+2.43.0
 
---000000000000d1217a066299511f--
