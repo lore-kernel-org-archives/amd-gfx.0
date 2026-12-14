@@ -2,75 +2,74 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99227606A31F
-	for <amd-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 08:05:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6605A606A31D
+	for <amd-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 08:05:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lItU9YY/
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QxM8MNNk
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8F7D310FC14;
-	Tue, 15 Dec 2026 08:05:27 +0000 (UTC)
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com
- [209.85.128.44])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 567D410E783
- for <amd-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 03:38:51 +0000 (UTC)
-Received: by mail-wm1-f44.google.com with SMTP id
- 5b1f17b1804b1-4bd8c5f3c53so999685e9.0
- for <amd-gfx@lists.freedesktop.org>; Mon, 14 Dec 2026 19:38:51 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 780CA10FC19;
+	Tue, 15 Dec 2026 08:05:30 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D46F710F9CC;
+ Mon, 14 Dec 2026 19:35:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797305930; x=1797910730; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=Gir2BUWKx5ThVKKKD0gzNTkLGafFYiv5Fz88BEO4eSw=;
- b=lItU9YY/aVNO0JNrblIAOh5Wc2yk8B5WgO080ZdPtypqmy4VyEsgbCkrw+8IojGjoz
- 1Mb2BF7NSlrUdHFmxPbYEk8fQwtKgrlqGpKxcayDRW3sepgOtj7zLPxWEYadCAXbaEVo
- 2LWa9/ArTehH/s4ohvbwtngP/dQTC5eUUXYF0VSryEWSRLmZ+ka6iM9Ih9g06mShvmcV
- Dai5TAIxnRhiQLqyBb71nezgGCwjEQR6gckIdWzuILcD52JGboIfmYck/Xi6SXrsSVi/
- 7fBPEfs4ifm7sj6sQqy3Onapu5eNCo+T+5pLByij8+Nm5ITIB3hRrM0TPg9nXg0jaRpB
- 4lMA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797305930; x=1797910730;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=Gir2BUWKx5ThVKKKD0gzNTkLGafFYiv5Fz88BEO4eSw=;
- b=J4OH9lm1OG2sizU7iKRhuINJOCoBeT9+gV7LZBNYDbDMvM1rh/hMyj9XHAWJpwWOcs
- /URbLilNay3nDlhAIM+Umi9Zo0yklL+w0tqEO6aibQbnV2KP1pNIG+UgARnlsAaTtbEL
- DisN1o7zpxnWp85AWp7nFOm5R3XkC0W0OFhSjEoyaWih9vyCTFyoXRvYuyi09Dr0qWW4
- 1oZ//GcCBUpNASqOb85zqcV7m0xI9SozTl+lsvraOHet5aDnFG7YFcAEbM8GAO3XpEDN
- w2NCyUSmAgNnGWSdZLW57cBHod7YwOg/OCayiNhJuZI6Mw8lOcIu9JwAa4UVEIuXFsL7
- zvCA==
-X-Gm-Message-State: APuU4Z/STcUy8OsQ/7GLHGMcT06+jJw4e5+0PQv7MhhgNYq8SS3/bhSX
- EFCCaPZUKudOqJBy0QsqKeBDX3yG2UpU2g8MOI8sy967S9UWLsII9M7M
-X-Gm-Gg: AZFdTZcEqBj2D2w66xEDgPMgma6zubuoY40N9B4lIEVLapCYD2QccDPUF0oeltJ13yH
- pAqhIfS7Z9zNtcoWd63PH08WzR7ajp3l/l9ySzAy4W1piReCHzvDEFEx4nFG8si2p68AiGEoqeV
- kYaxYwV9+tWfr9D2cZOSI5b92K8zbIu91gI8SfCrLre6Q/Z5TZBj3Q3JCw1GCKW7ieZJHcYwDAr
- tkMbB2sjd4C+HfO6JDGmpFNzvzsXIPe1AENCai86FHlTxHtY60/dTB9Ar7T+H5O/gzaCFpR4azL
- 81vYrna0YUW4e4arIJM3AWdlQRh1BsNP4z1TZnm+SfTNcEbGIEo5aE3VrBGlWFojdqfFN7CZ8bM
- j6GGvVEH4jh+SE+xL8Y/GkcagqxBsyo1wC1NUk+4dcvFOqqsw4DWUXH2de2WdFlDjSJWTVnMG9s
- Nrv6BtndzVs0y4cnLhGEBizqHjWFfEoKm42qY2BTrqEF0kPxLQYqRNrSjLpgSk0csEWU5jubLFw
- l3hMkCX2rZfNOjyhDQL0ixs3iyy/spTa6DnZNjOfjtWzsQxs9WC8dtr3M+42EuOkZcylfA25/Sk
- 1Dp96+Ls1LN+1gJ8h4avHbf+7yI+GV6cmGQWjfGxt7oa
-X-Received: by 2002:a05:600c:8584:b0:4bc:3a74:5cda with SMTP id
- 5b1f17b1804b1-4bc3a745ef6mr100977795e9.10.1797305929421; 
- Mon, 14 Dec 2026 19:38:49 -0800 (PST)
-Received: from fedora.tail081132.ts.net ([196.178.38.8])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bd897b5d08sm38655005e9.14.2026.12.14.19.38.47
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 14 Dec 2026 19:38:49 -0800 (PST)
-From: Bedis Nbiba <bedisnbiba@gmail.com>
-To: dri-devel@lists.freedesktop.org
-Cc: amd-gfx@lists.freedesktop.org, alexander.deucher@amd.com,
- christian.koenig@amd.com, Felix.Kuehling@amd.com, Philip.Yang@amd.com,
- maarten.lankhorst@linux.intel.com, mripard@kernel.org, tzimmermann@suse.de,
- airlied@gmail.com, simona@ffwll.ch, linux-kernel@vger.kernel.org,
- Bedis Nbiba <bedisnbiba@gmail.com>
-Subject: [PATCH] drm: Ignore device private memory in drm_need_swiotlb()
-Date: Tue, 15 Dec 2026 04:38:25 +0100
-Message-ID: <20261215033825.27519-1-bedisnbiba@gmail.com>
-X-Mailer: git-send-email 2.56.1
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797276945; x=1828812945;
+ h=from:to:cc:subject:date:message-id:in-reply-to:
+ references:mime-version:content-transfer-encoding;
+ bh=sJK7vMXP7B5+DlZ77NhPsNmSySK2O+8TZQoBUlqBWSY=;
+ b=QxM8MNNkbfd5lEK47MQ3rg0/jkGC3wmIdfmMxPUKy0mycfDhx6p9/z41
+ TOC7EKZ9b3tU4gGM7DAGV5RIqHZFSoxT0WNgyRfHSYqi1kxLAlaC85k1c
+ BjZy/mUPZ10fF12JQig7LRkqLNW/pEZh8ZshpOYPUAR1ZErWf5kp+CBiL
+ u7U86C4BkQH2MxQFLkklRRWvQKkxdaQ4zwMbmgdopqdlIpppJFbd4CaIO
+ 3dF5n8gBp3guNuL3VEnSif2eLlmFNgm2Wv7PUr2KmNdaLrnweLV34bKZy
+ g5VIDkxZHsnOAfSv4rx1lnC4UO5IW5aNrA9qRp5j0bkvZ0pRrFwpqqRdK A==;
+X-CSE-ConnectionGUID: m4l661+RQ/2mI6RNaV6KPA==
+X-CSE-MsgGUID: jRFsCTXAQ3iGkm/9/Kpo2Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6334344"
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
+   d="scan'208";a="6334344"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+ by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 14 Dec 2026 11:35:44 -0800
+X-CSE-ConnectionGUID: GZ9Ot6oyQxCTUiTfhJtyPA==
+X-CSE-MsgGUID: FZlO/pEeRv2GhXuU/OKWtg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; d="scan'208";a="16663193"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost)
+ ([10.245.245.177])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 14 Dec 2026 11:35:37 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+To: linux-pci@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>,
+ Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>,
+ Rob Herring <robh@kernel.org>,
+ =?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kw@linux.com>,
+ Alex Deucher <alexander.deucher@amd.com>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+ Jani Nikula <jani.nikula@linux.intel.com>,
+ Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+ Rodrigo Vivi <rodrigo.vivi@intel.com>,
+ Tvrtko Ursulin <tursulin@ursulin.net>,
+ Matthew Brost <matthew.brost@intel.com>,
+ =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+ =?UTF-8?q?Micha=C5=82=20Winiarski?= <michal.winiarski@intel.com>,
+ =?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
+ intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
+ Anthony Pighin <anthony.pighin@nokia.com>, linux-kernel@vger.kernel.org
+Cc: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Subject: [PATCH v3 10/16] resource: Rename next_resource() and
+ for_each_resource()
+Date: Mon, 14 Dec 2026 21:32:53 +0200
+Message-ID: <20261214193310.1954-11-ilpo.jarvinen@linux.intel.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261214193310.1954-1-ilpo.jarvinen@linux.intel.com>
+References: <20261214193310.1954-1-ilpo.jarvinen@linux.intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Tue, 15 Dec 2026 08:05:18 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
@@ -83,72 +82,110 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-drm_need_swiotlb() returns true when any top level iomem resource ends
-above the DMA mask. Device private memory registered with
-devm_request_free_mem_region() is placed near the top of the physical
-address space. So once amdkfd registers the HMM region of a dGPU (just
-below 2^46 here), subsequent callers of drm_need_swiotlb(44) are told
-they need swiotlb.
+The names of next_resource() and for_each_resource() do not tell that
+they traverse the resource tree. for_each_resource() is also already
+used by drbd for its own resources, which prevents making the macro
+available outside of resource.c under that name.
 
-On a desktop with a Navi 33 dGPU and a Phoenix APU, the dGPU probes
-first and the APU's TTM pool then gets TTM_ALLOCATION_POOL_USE_DMA_ALLOC,
-so all its pages come from dma_alloc_attrs(). All real memory and MMIO
-on that machine is below 1 TiB. As a side effect GPUActive reads 0 and
-GPUReclaim grows past the size of RAM, because the DMA pool path doesn't
-keep NR_GPU_ACTIVE and NR_GPU_RECLAIM balanced. That accounting bug has
-its own fix. This patch only stops the APU from taking the DMA path.
+Rename next_resource() to resource_tree_next() and for_each_resource()
+to resource_tree_for_each().
 
-Device private ranges only reserve PFNs for ZONE_DEVICE pages and
-impose no DMA addressing requirement. Skip them when looking for the
-highest iomem address.
+No functional changes.
 
-Fixes: 814ab9930cfd ("drm/amdkfd: register HMM device private zone")
-Closes: https://gitlab.freedesktop.org/drm/amd/-/issues/6208
-Signed-off-by: Bedis Nbiba <bedisnbiba@gmail.com>
+Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 ---
+ kernel/resource.c | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
-Notes:
-    Compile tested only (W=1, x86_64_defconfig plus amdgpu). I haven't
-    booted it, because Secure Boot makes swapping the drm module awkward
-    here.
-    
-    Lucas Frendorf's TTM patch fixes the counter imbalance on the DMA pool
-    path [1]. This one stops the APU from taking that path at all.
-    
-    [1] https://lore.kernel.org/all/20261008-ttm-gpu-stats-dma-v1-1-8660b659fe52@proton.me/
-
- drivers/gpu/drm/drm_cache.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/gpu/drm/drm_cache.c b/drivers/gpu/drm/drm_cache.c
-index 2eed55b46..98526b02a 100644
---- a/drivers/gpu/drm/drm_cache.c
-+++ b/drivers/gpu/drm/drm_cache.c
-@@ -201,8 +201,15 @@ bool drm_need_swiotlb(int dma_bits)
- 	if (cc_platform_has(CC_ATTR_MEM_ENCRYPT))
- 		return true;
+diff --git a/kernel/resource.c b/kernel/resource.c
+index ddd89a9f5850..52a6bb1a6e73 100644
+--- a/kernel/resource.c
++++ b/kernel/resource.c
+@@ -66,8 +66,8 @@ static DEFINE_RWLOCK(resource_lock);
+  * traversal.  If @p is a descendant of @subtree_root, only traverse
+  * the subtree under @subtree_root.
+  */
+-static struct resource *next_resource(struct resource *p, bool skip_children,
+-				      struct resource *subtree_root)
++static struct resource *resource_tree_next(struct resource *p, bool skip_children,
++					   struct resource *subtree_root)
+ {
+ 	if (!skip_children && p->child)
+ 		return p->child;
+@@ -86,9 +86,9 @@ static struct resource *next_resource(struct resource *p, bool skip_children,
+  * NOTE: '__p' is introduced to avoid shadowing '_p' outside of loop.
+  * And it is referenced to avoid unused variable warning.
+  */
+-#define for_each_resource(_root, _p, _skip_children) \
++#define resource_tree_for_each(_root, _p, _skip_children)			\
+ 	for (typeof(_root) __root = (_root), __p = _p = __root->child;	\
+-	     __p && _p; _p = next_resource(_p, _skip_children, __root))
++	     __p && _p; _p = resource_tree_next(_p, _skip_children, __root))
  
--	for (tmp = iomem_resource.child; tmp; tmp = tmp->sibling)
-+	for (tmp = iomem_resource.child; tmp; tmp = tmp->sibling) {
-+		/*
-+		 * Device private ranges reserve synthetic PFNs for ZONE_DEVICE
-+		 * pages and impose no DMA addressing requirements.
-+		 */
-+		if (tmp->desc == IORES_DESC_DEVICE_PRIVATE_MEMORY)
-+			continue;
- 		max_iomem = max(max_iomem,  tmp->end);
-+	}
+ #ifdef CONFIG_PROC_FS
  
- 	return max_iomem > ((u64)1 << dma_bits);
+@@ -102,7 +102,7 @@ static void *r_start(struct seq_file *m, loff_t *pos)
+ 	loff_t l = *pos;
+ 
+ 	read_lock(&resource_lock);
+-	for_each_resource(root, p, false) {
++	resource_tree_for_each(root, p, false) {
+ 		if (l-- == 0)
+ 			break;
+ 	}
+@@ -116,7 +116,7 @@ static void *r_next(struct seq_file *m, void *v, loff_t *pos)
+ 
+ 	(*pos)++;
+ 
+-	return (void *)next_resource(p, false, NULL);
++	return (void *)resource_tree_next(p, false, NULL);
  }
+ 
+ static void r_stop(struct seq_file *m, void *v)
+@@ -388,7 +388,7 @@ static int find_next_res(struct resource *parent, resource_size_t start,
+ 
+ 	read_lock(&resource_lock);
+ 
+-	for_each_resource(parent, p, skip_children) {
++	resource_tree_for_each(parent, p, skip_children) {
+ 		/* If we passed the resource we are looking for, stop */
+ 		if (p->start > end) {
+ 			p = NULL;
+@@ -654,7 +654,7 @@ static int __region_intersects(struct resource *parent, resource_size_t start,
+ 		 * |-- "System RAM" --||-- "CXL Window 0a" --|
+ 		 */
+ 		covered = false;
+-		for_each_resource(p, dp, false) {
++		resource_tree_for_each(p, dp, false) {
+ 			if (!resource_overlaps(dp, &res))
+ 				continue;
+ 			if (is_type_match(dp, flags, desc)) {
+@@ -1870,7 +1870,7 @@ int iomem_map_sanity_check(resource_size_t addr, unsigned long size)
+ 	int err = 0;
+ 
+ 	read_lock(&resource_lock);
+-	for_each_resource(&iomem_resource, p, false) {
++	resource_tree_for_each(&iomem_resource, p, false) {
+ 		/*
+ 		 * We can probably skip the resources without
+ 		 * IORESOURCE_IO attribute?
+@@ -1919,7 +1919,7 @@ bool resource_is_exclusive(struct resource *root, u64 addr, resource_size_t size
+ 	struct resource *p;
+ 
+ 	read_lock(&resource_lock);
+-	for_each_resource(root, p, skip_children) {
++	resource_tree_for_each(root, p, skip_children) {
+ 		if (p->start >= addr + size)
+ 			break;
+ 		if (p->end < addr) {
 -- 
-2.56.1
+2.47.3
 
