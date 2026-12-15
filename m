@@ -2,45 +2,122 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 707A1606A31D
-	for <amd-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 03:23:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56196606A31D
+	for <amd-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 03:32:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K3xlhC1Q
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=W69LGbU0
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0BFE810E54F;
-	Tue, 15 Dec 2026 03:23:17 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 33B3110E54F;
- Tue, 15 Dec 2026 03:23:11 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id D7012436AF;
- Tue, 15 Dec 2026 03:23:10 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9AB0D1F00936;
- Tue, 15 Dec 2026 03:23:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797304990;
- bh=EvVJIQzyRYlayIR5vOylNgPfmrtTw6sFCAJzMjRPYeY=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=K3xlhC1QPGmCb9ifJq/xoVvw5/M+HBvbty4i02U++xRsT33iUE7cVrXZaDsMHyxNY
- XniwNR/5d1MpMhiEs///SIhdXgTtKnS+cWVlA4/ISr21Pgquip9YIdWDWDO9+J+JCh
- 7WhGDxP+VrgXJxOt7WCWz146wxxZ5185DSw9TxmYAydIEz6ZXKcl9Ki2ZDPs0OvaPF
- Itd+lmJ5Wmrt9hgy1n/pSDmAJYJetdDPq4j52oiHtzqYXf1TuTILmZSKGL6/4r8aSm
- RsQjK2O84iJ4d4nU9h/YDd8Uw6t/AUFsNwSyHtkjfY5ozaXov7vbRFSvR2d0t5VVDU
- oTA4gsWhIkIRw==
-Message-ID: <sashiko-outbox-269915@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/2] drm/amdgpu: cancel SR-IOV bad-page works in
- fini_hw before teardown
-To: "Ziheng Wei" <zihengw03@163.com>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261215030755.276310-2-zihengw03@163.com>
-References: <20261215030755.276310-1-zihengw03@163.com>
- <20261215030755.276310-2-zihengw03@163.com>
-Content-Type: text/plain; charset=utf-8
+	by gabe.freedesktop.org (Postfix) with ESMTP id E71CB10E1D3;
+	Tue, 15 Dec 2026 03:32:36 +0000 (UTC)
+Received: from CH4PR04CU002.outbound.protection.outlook.com
+ (mail-northcentralusazon11013061.outbound.protection.outlook.com
+ [40.107.201.61])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2F9BF10E1D3
+ for <amd-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 03:32:30 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=n4IWUeD7oW13aDMUEf3sfLBu6Xerx0UI2BJ7CfiFF0irzFY0P7NuNFAyXAAPyZRBcGc6e9GWufLCxSZxdqHfxT+4wgAoH7H/l/Oo8xi1ecfSfltvG3s9nz6l6xQp3IaftiNTd4dh8hEGzmKxzaT77RHNmGteTGAoqWknS9RyWZcMbmDZZXExiZYd55cguPjMRxOvg0R8byRuaHrGdWj+Qo+XVUZ+mYiHr0MIYvz7XlPaoz8yirAIRNu0AYkW3xcxv5zkQLtqoWHcouZXlZadjTkeId0pRx7XMV+Dmelp1Rp8kABKlbaaLRFSkWISjl/imQTgJFgjMTZRb7GJ4ED4XA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=qWE0UPIRDQKuCpmJhzY1uAvUQMIex8UxodFG0lFKrus=;
+ b=JDkUMFVFyy0bKbSZwzWjyLX/2AKQCy6roZDANQk6Al7E/OcJdCkw5//CUlRRhd5O05vg9ylBYDXf9PkVt6WFd4NEVC33i4hU0G9uOYAwTNCZi/a9tfVfhvO0jF/W0Zj/ur+03Ghs34GJtBr+a5ATld/9ATlh3dvpd1k5XbmLSA+lCiu7kcLeYRT96OzQ+8bC4aXMZM+vgz6ShyYFiLOxc5Xp2uIQA6AAQJpYc2lXxAf5pfulnm0fAZUmvJyDMwY4Rgoa3NdHyD19ZJDpoKKadhcsHbMPtAT8cN0aEztLNCX8pmXwgIAf0dgIydy7bJZ7ENZxZdej06Gve+9z95taDw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=qWE0UPIRDQKuCpmJhzY1uAvUQMIex8UxodFG0lFKrus=;
+ b=W69LGbU0tD+lfXXe7RiYyNEfCUTRNhe7NAWRzNtZeP2gxamT/0oolo2u/l9jqJaWxiJCr1eWjWaOs2svtWG3c7Ka/x8Uo39sA5C1risHIs7h5GZSOrkDmU2pSdf401u5s7aZ0nJgLdoAEXJMjmGa2kNxnurLu76mpzJVWVsIsWs=
+Received: from CH2PR12MB4168.namprd12.prod.outlook.com (2603:10b6:610:a8::7)
+ by DS7PR12MB6262.namprd12.prod.outlook.com (2603:10b6:8:96::7) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.10; Tue, 15 Dec 2026 03:32:26 +0000
+Received: from CH2PR12MB4168.namprd12.prod.outlook.com
+ ([fe80::762:c8d0:c9ed:ebcd]) by CH2PR12MB4168.namprd12.prod.outlook.com
+ ([fe80::762:c8d0:c9ed:ebcd%5]) with mapi id 15.21.0688.018; Tue, 15 Dec 2026
+ 03:32:26 +0000
+From: "Yuan, Perry" <Perry.Yuan@amd.com>
+To: "Zhang, Jesse(Jie)" <Jesse.Zhang@amd.com>, "amd-gfx@lists.freedesktop.org"
+ <amd-gfx@lists.freedesktop.org>
+CC: "Deucher, Alexander" <Alexander.Deucher@amd.com>, "Kuehling, Felix"
+ <Felix.Kuehling@amd.com>, "Zhang, Jesse(Jie)" <Jesse.Zhang@amd.com>
+Subject: RE: [PATCH] drm/amdkfd: Update the perfcount bit on existing GFX12
+ queues
+Thread-Topic: [PATCH] drm/amdkfd: Update the perfcount bit on existing GFX12
+ queues
+Thread-Index: AQHdiUtAlOf0i7w3w06JZtMHjvY47LdddvFA
+Date: Tue, 15 Dec 2026 03:32:26 +0000
+Message-ID: <CH2PR12MB41689347A121A5D09249E6869C5F2@CH2PR12MB4168.namprd12.prod.outlook.com>
+References: <20261211083949.126838-1-Jesse.Zhang@amd.com>
+In-Reply-To: <20261211083949.126838-1-Jesse.Zhang@amd.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+msip_labels: MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Enabled=True;
+ MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_SiteId=3dd8961f-e488-4e60-8e11-a82d994e183d;
+ MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_SetDate=2026-12-15T03:31:26.0000000Z;
+ MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Name=AMD General
+ v26; MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_ContentBits=3;
+ MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Method=Standard
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: CH2PR12MB4168:EE_|DS7PR12MB6262:EE_
+x-ms-office365-filtering-correlation-id: ed7a4994-016a-4c3e-7772-08df5a5c09f5
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;
+ ARA:13230040|23010399003|376014|366016|1800799024|11063799006|261022105027099003|261009223027099003|261021121427099003|38070700021|22082099003|56012099006|261026140227099003|18002099003|261028144727099003|261102123227099003|10067099003;
+x-microsoft-antispam-message-info: nnD5DJCEKrv3QS3YcHt3+qB9ZS3UvhifHi3nbxXy/hl4JG5uO4YRAp+gMJnVGT6X52ZwFOz3t0linHpceLqIS84P52zXCa1dj/TrAbdnsphQK5nWxm9ftb3HCwTlXL3UMCOB1U8MbSIPQWhQXjVJIAKjVJULjuJdCHD2fhy8d0DcvvJoYv/LP9qI5AxRu1q1phlyXjVxirh7GgxTerv83uRzYVf+gJBdE7cHQYCRx1mKcQ8Hjs4H88QAjHslr3xkXAtk35TGi3kJml/2UQdukGvj3UfbZUp2IpZ4Annr1ykZETs03RmwBJdIagqWRILz9vu9BDjZf8VosJsv+EM+TARedwYh5aIEOr18RPi7Y7i8OG0wtykZSEXO/yVfygRVUUzFTeh2pwpceWu7aNOAENHXaYsfi+RoyISoknVfEMGX+ZvoP4jRa7GMGpBMBjU+vWvJO12PH8VkQLzcGR8TRJEnTEb/5B6r5oq50lPxFk9EIumEYDb5KnSnh0qkYDh0k9JpjohkEaZD1Lj1lGn9RZWE4bL4hVtMlqC++70G4tEO5XrD/XsJUSF5gPYj00Pz/bGkt1aa3G9j9/pAGEnGNLkHrI8SEde2XJdSbe+4EWVl6YGj8is7wVCQyzIyYR8SXTr9Yt52yKep6rXL3yh+SmysG0UcE3LBvnU5+IrlImC3rRPge2DgtmsgGDt0SSEDsBA1yhe1Ne/dPDVNwhLD/P9IirFuaVgngriMu5qfzRo=
+x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:CH2PR12MB4168.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(23010399003)(376014)(366016)(1800799024)(11063799006)(261022105027099003)(261009223027099003)(261021121427099003)(38070700021)(22082099003)(56012099006)(261026140227099003)(18002099003)(261028144727099003)(261102123227099003)(10067099003);
+ DIR:OUT; SFP:1101; 
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?QQ/M7A1k5/k9NbOmZCDKJ/nAM6leCK5gpTGhpC8EeOH43LagSzYzLCWkv3F8?=
+ =?us-ascii?Q?tE/r3RCquyZkggFD8mFFvWC6kMmHm3/axqPdrkPeLEesqt1kcGI/TzTxbB6T?=
+ =?us-ascii?Q?DwY0T6O3SqWebUma4quFPT/hgY+VduElFIISGBc95j7CTQ21zD45VXbzTaFq?=
+ =?us-ascii?Q?H30g8d3Bxg+Fw/odrSEnaInLEyBe5HtUZVmDkzp8a9xXVwvyEDt5PypilZX/?=
+ =?us-ascii?Q?1A8GPrBNcYg9jBVU4iOX8ssozDeto+kOL9+ECtnVxcEYjEHDyFWFaZ9LujNC?=
+ =?us-ascii?Q?uY+gH84zCd6H8MNLt+CEArEa/nGs13BzlbvVo297sBZkpAvEHYhQ9KgexLWb?=
+ =?us-ascii?Q?r7nv9BNzsC1r4TlvU+30DbGLDTvpyL8c1SIZQLEJfijMOarU962cdebZzOHt?=
+ =?us-ascii?Q?rWON9mmjz2/XwlEcvqH+waPq8seJHaQ2Z4syjPvoXVJLQFpK8uhERlbqD17q?=
+ =?us-ascii?Q?L4KSkDPHFNu1kfDwwLnGxlBCMAnTGYahlP0sL9iMRLXlM88cwGnIvX7JgQ3U?=
+ =?us-ascii?Q?DA31TSbPmlacalY2Jh/qKW3BENOVH9LnioXQYPDc+7CgoOvNqpuHSgHBHEt0?=
+ =?us-ascii?Q?3MEEOdB7hhbm/4w3aVFbwCt72FA/AABxK6Avd1harjJ12ic+4jRuRJ2dIgXM?=
+ =?us-ascii?Q?XNsKcVp1xH5gECQ+/wI3hSrOKd7pxnSyAOd5npe6YN9em5p8farFmWw5FxBI?=
+ =?us-ascii?Q?N6iKz57wnSSb9u7bW5Vu8s2qTDXcycZOYiAzZJ/DB6zKGHo6A6nYWvYfpdtQ?=
+ =?us-ascii?Q?wyGf3UH0A8IcFjDXh3jxx7WIZzjY8p1IZUVNs9zNGAYuEA9G86EXnoqj5kw9?=
+ =?us-ascii?Q?Lmeb/eMDub/FQHuBkRUokAk6JdV4KsacoxqzLRiz2R2kzCStoWZsNbPFIAf3?=
+ =?us-ascii?Q?JPteBGE3foQ3XAUmomdd8nZCVFrlvAwWNU47tXq7OX7HXFcRTA+/n7mmoUS7?=
+ =?us-ascii?Q?eS95q/vy9OmHPr2QscQpyeLCUJDsriV7HVFsLK2i1IA8z4RIJPpzqp9IqWW7?=
+ =?us-ascii?Q?cqdcg9pAm1qhmaRUnoi8CMeRfdHsAQMFW332UbKvwRWdep0OZXySyMd/TXFD?=
+ =?us-ascii?Q?TEAnapnwcSgaNw5CtMd2wJ3/mfw0oDcNNnRHKFyIaZIEoIxGpkfUf3JN6PXq?=
+ =?us-ascii?Q?you62I1nsrG8OxwCEJ6bXkOXp4TG9q2fpVkHf/WDcsCxgcDNSY0Yqlbb27jB?=
+ =?us-ascii?Q?ym7lfvbwob/eTUsFKsKfH1R+URsYVUKHHQR7dWg1fxvf6UAIZpEkj9L845Q5?=
+ =?us-ascii?Q?617cIUz60NnDZYAJ2OzqLeb4DynsWHxkaWHWBAtXNr24czHG8bPTh3l21HLS?=
+ =?us-ascii?Q?3bG08f2NVFAC77UBFsDNTQH0AlV+o6i8hnPkw5ydy0Xbv8GjcFKzowbTR6WO?=
+ =?us-ascii?Q?t8BwWFE2hgYmIzRcBhXfcwzxaf+PH1eklrTJ5ZzQHXyDb2fgXQV9EwSBvl5a?=
+ =?us-ascii?Q?zM+GFXCKutGRKRJ921cgDXhmDBGGozMVRgAEr0dwYBzDzqRLtGF+2qSUheSU?=
+ =?us-ascii?Q?WFrm0QVYTeEyd+Z0Vo+nxW4lVKgUv2IpaN4ukcUC6KTuDqDFw+AJfOTaAeEm?=
+ =?us-ascii?Q?1WSVdKngQXHBDOzzYL1DtWQjstvepRljw6jGBCABZRcV/V0XenoUmjC5okIV?=
+ =?us-ascii?Q?18uJZQeS5+5U8ZBl1IxykweBfXUF7QqlSUCLTNV18CJoCLnRn6+m9Dt0RFWP?=
+ =?us-ascii?Q?GlguLv1WqJwV+aUQ9Ds2j4t+pm24/xgLpr0jhpt44TYXnjNi?=
+Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 03:23:10 +0000
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: CH2PR12MB4168.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: ed7a4994-016a-4c3e-7772-08df5a5c09f5
+X-MS-Exchange-CrossTenant-originalarrivaltime: 15 Dec 2026 03:32:26.0224 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: URryQBEhtavmZz9Sd7XmSwvgoDIX97xFfmYGqfiMlbXsBKixONSONSKPk+E5UlJW8ZJRr3KFLNDIqPL7k05Beg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR12MB6262
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,266 +127,65 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [Medium] drm/amdgpu: concurrent replay of SR-IOV bad-page works breaks
-  PF2VF handshake
-- [Medium] drm/amdgpu: amdgpu_device_suspend() drops queued bad-page
-  works on cancel
-- [Medium] drm/amdgpu: amdgpu_device_suspend() early exits stall
-  deferred bad-page works
-- [Medium] drm/amdgpu: amdgpu_device_resume() early exits stall deferred
-  bad-page works
-- [Medium] drm/amdgpu: amdgpu_device_suspend() unwind replays bad-page
-  work out of runtime
-- [Medium] drm/amdgpu: 1-byte xchg() on bool pending flags breaks
-  non-x86 builds
-- [Low] drm/amdgpu: duplicate open-coded lockless bad-page work state
-  machine
---
+AMD General
 
-commit 76e0dd476250aa90e950f970f218e14fc9dbf9ee
-Author: Ziheng Wei <zihengw03@163.com>
+> -----Original Message-----
+> From: amd-gfx <amd-gfx-bounces@lists.freedesktop.org> On Behalf Of Jesse
+> Zhang
+> Sent: Friday, December 11, 2026 4:39 PM
+> To: amd-gfx@lists.freedesktop.org
+> Cc: Deucher, Alexander <Alexander.Deucher@amd.com>; Kuehling, Felix
+> <Felix.Kuehling@amd.com>; Zhang, Jesse(Jie) <Jesse.Zhang@amd.com>
+> Subject: [PATCH] drm/amdkfd: Update the perfcount bit on existing GFX12 q=
+ueues
+>
+> GFX12 sets compute_perfcount_enable when creating a compute MQD, but
+> update_mqd() ignores the perfcount flags for existing queues. Handle both=
+ flags so
+> enabling or disabling profiling updates those MQDs.
+>
+> Cc:Felix Kuehling <felix.kuehling@amd.com> Cc:Benjamin Welton
+> <benjamin.welton@amd.com> Cc:Perry Yuan <perry.yuan@amd.com>
+> Fixes: a789761de305 ("amd/amdkfd: Add kfd_ioctl_profiler to contain profi=
+ler kernel
+> driver changes")
+> Signed-off-by: Jesse Zhang <Jesse.Zhang@amd.com>
+LGTM
+Reviewed-by: Perry Yuan <perry.yuan@amd.com>
 
-drm/amdgpu: cancel SR-IOV bad-page works in fini_hw before teardown
+> ---
+>  drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v12.c | 7 +++++++
+>  1 file changed, 7 insertions(+)
+>
+> diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v12.c
+> b/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v12.c
+> index 1d9b4890909f..42587dacd48d 100644
+> --- a/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v12.c
+> +++ b/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v12.c
+> @@ -238,6 +238,13 @@ static void update_mqd(struct mqd_manager *mm, void
+> *mqd,
+>       if (mm->dev->kfd->cwsr_enabled)
+>               m->cp_hqd_ctx_save_control =3D 0;
+>
+> +     if (minfo) {
+> +             if (minfo->update_flag & UPDATE_FLAG_PERFCOUNT_ENABLE)
+> +                     m->compute_perfcount_enable =3D 1;
+> +             else if (minfo->update_flag &
+> UPDATE_FLAG_PERFCOUNT_DISABLE)
+> +                     m->compute_perfcount_enable =3D 0;
+> +     }
+> +
+>       update_cu_mask(mm, mqd, minfo);
+>       set_priority(m, q);
+>
+> --
+> 2.50.1
 
-This commit consolidates the SR-IOV bad-page work handlers into
-amdgpu_virt.c, initializes them once in amdgpu_virt_init(), and cancels
-them during hardware teardown and suspend while deferring notifications
-that arrive during suspend into pending flags for later replay.
-
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c b/drivers/gpu/drm=
-/amd/amdgpu/amdgpu_device.c
-> index 557292ea265f7..bdef55f7bda68 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-
-[ ... ]
-
-> @@ -4664,11 +4672,13 @@ int amdgpu_device_suspend(struct drm_device *dev,=
- bool notify_clients)
-> =20
->  	amdgpu_vm_flush_entities(adev);
-> =20
-> -	adev->in_suspend =3D true;
-> +	WRITE_ONCE(adev->in_suspend, true);
-> =20
->  	if (amdgpu_sriov_vf(adev)) {
->  		if (!adev->in_runpm)
->  			amdgpu_amdkfd_suspend_process(adev);
-> +		cancel_work_sync(&adev->virt.req_bad_pages_work);
-> +		cancel_work_sync(&adev->virt.handle_bad_pages_work);
->  		amdgpu_virt_xchg_stop_work(adev);
->  		r =3D amdgpu_virt_request_full_gpu(adev, false);
->  		if (r)
-
-[Severity: Medium]
-Can discarding the return value of cancel_work_sync() permanently drop an
-already-acknowledged bad-page notification?
-
-When IDH_RAS_BAD_PAGES_NOTIFICATION arrives right before suspend, the
-mailbox IRQ handler ACKs the host, clears req_bad_pages_pending back to
-false, and queues req_bad_pages_work.  If suspend cancels that work before
-it starts executing, the worker never sets req_bad_pages_pending again:
-
-CPU0 (suspend)                    CPU1 (mailbox IRQ)
-                                  xgpu_nv_mailbox_rcv_irq()
-                                    xgpu_nv_mailbox_send_ack()
-                                    req_bad_pages_pending =3D true
-                                    !in_suspend && xchg(..., false)
-                                    schedule_work(&req_bad_pages_work)
-amdgpu_device_suspend()
-  in_suspend =3D true
-  cancel_work_sync(&req_bad_pages_work)  <-- dequeues work, returns true
-                                             (return value ignored)
-
-On resume, req_bad_pages_pending is false and amdgpu_device_resume() never
-calls amdgpu_virt_request_bad_pages(), so the newly retired VRAM pages are
-never queried or reserved.  On suspend unwind, a canceled
-handle_bad_pages_work is similarly lost.
-
-[Severity: Medium]
-Do the early error returns in amdgpu_device_suspend() leave adev->in_suspend
-stuck at true and skip the pending bad-page replay?
-
-If amdgpu_virt_request_full_gpu(adev, false) fails here, or if a recovery
-step in the unwind path (such as amdgpu_userq_resume() or
-amdgpu_virt_request_full_gpu(adev, true)) returns an error, the function
-returns r directly before clearing adev->in_suspend and replaying the
-pending flags.  Deferred and future SR-IOV bad-page notifications then
-remain stalled while vf2pf_work stays stopped.
-
-> @@ -4768,7 +4778,15 @@ int amdgpu_device_suspend(struct drm_device *dev, =
-bool notify_clients)
->  		}
->  	}
-> =20
-> -	adev->in_suspend =3D adev->in_s0ix =3D adev->in_s3 =3D false;
-> +	WRITE_ONCE(adev->in_suspend, false);
-> +	if (amdgpu_sriov_vf(adev) && !READ_ONCE(adev->shutdown)) {
-> +		if (xchg(&adev->virt.req_bad_pages_pending, false))
-> +			schedule_work(&adev->virt.req_bad_pages_work);
-> +		if (xchg(&adev->virt.handle_bad_pages_pending, false))
-> +			schedule_work(&adev->virt.handle_bad_pages_work);
-> +	}
-> +	adev->in_s0ix =3D false;
-> +	adev->in_s3 =3D false;
-> =20
->  	return r;
->  }
-
-[Severity: Medium]
-Does this unwind path replay runtime bad-page workers while the VF is still
-out of SR-IOV runtime mode?
-
-Earlier in amdgpu_device_suspend(), amdgpu_virt_request_full_gpu(adev,
-false) clears AMDGPU_SRIOV_CAPS_RUNTIME, and unwind_sriov calls
-amdgpu_virt_request_full_gpu(adev, true) without a matching
-amdgpu_virt_release_full_gpu(adev, true).  Scheduling req_bad_pages_work
-here sends IDH_REQ_RAS_BAD_PAGES while still holding exclusive full-GPU
-access, and the host's IDH_RAS_BAD_PAGES_READY reply is then dropped by the
-mailbox IRQ handler because amdgpu_sriov_runtime(adev) is false.
-
-> @@ -4909,7 +4927,13 @@ int amdgpu_device_resume(struct drm_device *dev, b=
-ool notify_clients)
->  	}
-> =20
->  	amdgpu_vram_mgr_clear_reset_blocks(adev);
-> -	adev->in_suspend =3D false;
-> +	WRITE_ONCE(adev->in_suspend, false);
-> +	if (amdgpu_sriov_vf(adev) && !READ_ONCE(adev->shutdown)) {
-> +		if (xchg(&adev->virt.req_bad_pages_pending, false))
-> +			schedule_work(&adev->virt.req_bad_pages_work);
-> +		if (xchg(&adev->virt.handle_bad_pages_pending, false))
-> +			schedule_work(&adev->virt.handle_bad_pages_work);
-> +	}
-> =20
->  	if (amdgpu_acpi_smart_shift_update(adev, AMDGPU_SS_DEV_D0))
->  		dev_warn(adev->dev, "smart shift update failed\n");
-
-[Severity: Medium]
-Can early error returns in amdgpu_device_resume() leave adev->in_suspend
-set after SR-IOV runtime mode has already been restored?
-
-At the exit label, amdgpu_device_resume() calls
-amdgpu_virt_xchg_start_work() and amdgpu_virt_release_full_gpu(adev, true),
-restoring AMDGPU_SRIOV_CAPS_RUNTIME, and then returns early if r is
-non-zero (for example when amdgpu_amdkfd_resume_process() fails).  Because
-adev->in_suspend is never cleared, deferred and subsequent bad-page
-interrupts are latched into the pending flags and never scheduled.
-
-[Severity: Medium]
-Does scheduling req_bad_pages_work and handle_bad_pages_work back-to-back
-break the two-stage PF2VF bad-page handshake?
-
-Both pending flags can be set while adev->in_suspend is true, and both
-amdgpu_virt_req_bad_pages_work() and amdgpu_virt_handle_bad_pages_work()
-acquire only a shared read lock via down_read_trylock(&adev->reset_domain->=
-sem),
-allowing them to run concurrently:
-
-CPU0 (kworker)                   CPU1 (kworker)
-amdgpu_virt_req_bad_pages_work() amdgpu_virt_handle_bad_pages_work()
-  down_read_trylock(sem)           down_read_trylock(sem)
-  amdgpu_virt_xchg_stop_work()
-  amdgpu_virt_request_bad_pages()
-                                   amdgpu_virt_xchg_stop_work()
-                                   amdgpu_virt_xchg_start_work()
-                                     <-- reads PF2VF during host update
-
-This lets handle_bad_pages_work read PF2VF and re-arm vf2pf_work while the
-host is populating bad pages into the shared exchange region, risking torn
-bad-page data, PF2VF checksum mismatches, and spurious FED/GPU resets.  The
-same concurrent replay occurs on the amdgpu_device_suspend() unwind path,
-and amdgpu_device_resume() has also already called
-amdgpu_virt_xchg_start_work() before replaying handle_bad_pages_pending.
-
-[ ... ]
-
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_virt.h b/drivers/gpu/drm/a=
-md/amdgpu/amdgpu_virt.h
-> index 7b00667581190..942f094bb6bdc 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_virt.h
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_virt.h
-> @@ -319,6 +319,8 @@ struct amdgpu_virt {
->  	struct work_struct		flr_work;
->  	struct work_struct		req_bad_pages_work;
->  	struct work_struct		handle_bad_pages_work;
-> +	bool				req_bad_pages_pending;
-> +	bool				handle_bad_pages_pending;
-> =20
->  	struct amdgpu_mm_table		mm_table;
->  	const struct amdgpu_virt_ops	*ops;
-
-[Severity: Medium]
-Will calling xchg() on these 1-byte bool fields break builds on non-x86
-architectures?
-
-DRM_AMDGPU has no architecture restriction in Kconfig, and architectures
-that do not implement 1-byte xchg() -- such as sparc64
-(arch/sparc/include/asm/cmpxchg_64.h), sparc32, and 32-bit ARM with
-CONFIG_CPU_V6 (arch/arm/include/asm/cmpxchg.h) -- fail to link with an
-undefined reference to __xchg_called_with_bad_pointer or __bad_xchg.
-Using atomic_t with atomic_set()/atomic_xchg() or unsigned long flags with
-set_bit()/test_and_clear_bit() would be portable across all architectures.
-
-[ ... ]
-
-> diff --git a/drivers/gpu/drm/amd/amdgpu/mxgpu_ai.c b/drivers/gpu/drm/amd/=
-amdgpu/mxgpu_ai.c
-> index 77c9119651b5a..fd5cb4875726c 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/mxgpu_ai.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/mxgpu_ai.c
-
-[ ... ]
-
-> @@ -370,13 +339,23 @@ static int xgpu_ai_mailbox_rcv_irq(struct amdgpu_de=
-vice *adev,
->  	switch (event) {
->  	case IDH_RAS_BAD_PAGES_READY:
->  		xgpu_ai_mailbox_send_ack(adev);
-> -		if (amdgpu_sriov_runtime(adev))
-> -			schedule_work(&adev->virt.handle_bad_pages_work);
-> +		if (amdgpu_sriov_runtime(adev) && !READ_ONCE(adev->shutdown)) {
-> +			WRITE_ONCE(adev->virt.handle_bad_pages_pending, true);
-> +			smp_mb(); /* Order pending store before in_suspend re-check */
-> +			if (!READ_ONCE(adev->in_suspend) &&
-> +			    xchg(&adev->virt.handle_bad_pages_pending, false))
-> +				schedule_work(&adev->virt.handle_bad_pages_work);
-> +		}
->  		break;
->  	case IDH_RAS_BAD_PAGES_NOTIFICATION:
->  		xgpu_ai_mailbox_send_ack(adev);
-> -		if (amdgpu_sriov_runtime(adev))
-> -			schedule_work(&adev->virt.req_bad_pages_work);
-> +		if (amdgpu_sriov_runtime(adev) && !READ_ONCE(adev->shutdown)) {
-> +			WRITE_ONCE(adev->virt.req_bad_pages_pending, true);
-> +			smp_mb(); /* Order pending store before in_suspend re-check */
-> +			if (!READ_ONCE(adev->in_suspend) &&
-> +			    xchg(&adev->virt.req_bad_pages_pending, false))
-> +				schedule_work(&adev->virt.req_bad_pages_work);
-> +		}
->  		break;
-
-[Severity: Low]
-This open-coded lockless pending/barrier/xchg sequence is duplicated four
-times across xgpu_ai_mailbox_rcv_irq() and xgpu_nv_mailbox_rcv_irq(), and
-the corresponding in_suspend re-deferral, cancellation, and replay blocks
-are also duplicated across amdgpu_virt.c and amdgpu_device.c.  Since these
-are cold RAS and power-management paths, moving scheduling, cancellation,
-and replay into shared helpers in amdgpu_virt.c synchronized with an
-IRQ-safe spinlock would eliminate the duplication and avoid fragile
-open-coded lockless ordering.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215030755.2763=
-10-1-zihengw03@163.com?part=3D2
