@@ -2,74 +2,74 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73EA8606A33B
-	for <amd-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 18:09:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E32FE606A334
+	for <amd-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 18:09:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p9BNiJTz
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RwobYgJp
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E58C211219F;
-	Tue, 15 Dec 2026 18:09:37 +0000 (UTC)
-Received: from mail-yx1-f48.google.com (mail-yx1-f48.google.com
- [74.125.224.48])
- by gabe.freedesktop.org (Postfix) with ESMTPS id ABA28112199
- for <amd-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 18:09:31 +0000 (UTC)
-Received: by mail-yx1-f48.google.com with SMTP id
- 956f58d0204a3-67df3b1ca06so1115689d50.2
- for <amd-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 10:09:31 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4F7171121A5;
+	Tue, 15 Dec 2026 18:09:40 +0000 (UTC)
+Received: from mail-yw1-f176.google.com (mail-yw1-f176.google.com
+ [209.85.128.176])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A8B5B11218F
+ for <amd-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 18:09:28 +0000 (UTC)
+Received: by mail-yw1-f176.google.com with SMTP id
+ 00721157ae682-8b724a664ebso11982437b3.2
+ for <amd-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 10:09:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797358171; x=1797962971; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1797358168; x=1797962968; darn=lists.freedesktop.org;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=Tv5EdNzZNQUDcN0nOlu8dcFeySHz3CKkeGLL4Sfz4iE=;
- b=p9BNiJTz89A4N22sdsvd0NLkCAYuOzYLB6CMm5uPjnVq2lYO9TYWtOYR5NPsV/u/mN
- SwNVauK/tLw10UWpHikJzQzsg62DMJqy6ASMCKp0w1KES79ePNNS6Icf+cDIF06/M7ge
- dHAq3yohzEHhc6985ICKFkTPupbyJgNVAlxlvXSPsx0T5XX9v3vPEfKaH//FtHhloef7
- OA6AMDQSx19HsWBFVLHDPc7fpR6ahudtfcI4uorCb5tnqnv41zc49Ni/NNO+sSDZRG52
- vVBdtH0sJIWf5W1VthXVq6UHEz8L1fZDWaUfiw2K6MMSNcg86wKwVddOoQquWkX87Qee
- PPEA==
+ bh=Op08AFaz2dZexn/qWP6pXt79QXTZBCTlCgpKcaf519Q=;
+ b=RwobYgJpUDOOjkXViNfjCdjKUxTT/mvSNPXAfELlflQ8C5jWVf9eMX5CeTQBnCC6Ce
+ nk8kfMWcdEMl+0YOBSahdgjBX2PMsMTKJjs1bdAoMFmz06ssRNimeAKGjNPMO8Mv5lbY
+ 0ZKqwgD1n7Zs7K+F0dJxImhm4b4yIQtIDRMAuD33zqzTDBmsv4ctiHJ2jSJb0t/GtjKZ
+ AWtVGF2Rv22JCI+O79jwRZ4QyVtDk5IQR3VOA1/I7iEW5sJePaWm1Rb/3/nagLbpUhnp
+ b8gZ5WKKogznLWqGogwb380RpUx1ErInGlgF0qZ4W9X/ZST2J/6jfakLRCxttBEMZS4E
+ vKQw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797358171; x=1797962971;
+ d=1e100.net; s=20260707; t=1797358168; x=1797962968;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=Tv5EdNzZNQUDcN0nOlu8dcFeySHz3CKkeGLL4Sfz4iE=;
- b=kLM+UR5IRjzbLMWx20rCfAiO1Sudgk1HM9d9+8OGMPE6pHKJvkn8J32/C4rJoiBx6m
- U5UCY5wtz/GIo5b0MBZsW/EBveDFS720sAb9mPP/jMIPtnpXg2TGtmL72w7BRAhrCXqg
- O4NNx8wAClZ6xqm84687KKDN2VhFE7rxC0RSBp+GoDJousbo9EVGAhh/NUfTDxmbGjPd
- e5ONDUh+WPk7N42YIH4TMNaRfXS7aKCMuLd3IAmFeuKbH+B9rFmBliRVVwWR+aZklGA0
- d1iZvvQ+xxBJmHNYFa0r4O9hivrocmEROVASitlZwcpKTLfbOadjoMKLEm51UIKeVhre
- vyaw==
-X-Gm-Message-State: AB4q+uEmrnXGpbxdHzSPqHGS38EXS8HD+aQBGnEXVSVubulj2Hl4mqtp
- 8e7goZFPRAMt4Bhn5epX5om2p0ZIS+KUPVrBQQ3AUV8r3y3KK8KNkgjw
-X-Gm-Gg: AZFdTZfen0OHedrC1mkopJESQ65tRISRv/xsuJLAo7szvqvyOHycOpt8SV4JhMQMjpA
- 0JL+z4Hsqf4o2KoDmw7QZrO7+zYVu2bfUhnhsId/HV6ge+d/Q2Zr7ArzXWcmRNYDtSdvpb/ivl1
- jXIsnlAFMzfDxVDC60flMGxopAiW8zkQdqMo5IxYr1AnGQQ/N1ji867t0b4niOhtxUD2EaWbUMx
- zvbQhgo8tj2Wzfw0qm2APwot3tp/yQKpyPeTBVPb4RMfYZVKd64hHCMprSIY0Ok9QRYIRdJ/IrQ
- HMuhf1WBRA8mQE3QjIgbbuFpJrzFnhUvakcH9XkST1YXTDilB3BUNlPTLStp+PputjX1SJKMxp+
- H7c8/9W34g3N1NQ1XXcIjQSirU4XfFN+mDqqBOG91RgvVbFhssJ2Y3XRdx25Ibe7rHe43DCNA8v
- ogTsOYBCnnZfzWpjbJ4W70Gyyw0WESUCwmuptYiuPmghH9GFT1FD58APZT021X0vpAC2usgua5U
- vjQlnYVOOrBQfyvdM3g1v5vzzNcSXLp7LUsViQOxUXzJ9EE4AvIxwBo67kdudpxgdBWj+XWIcU5
- axUrjHAJpyQE3BK9fUEtXHSLbAU6BMGggZmkUIKm7clecsx+x7GxvDMt3j6/CpqPnyK6+y25fcO
- LxwkaitQo80++rg7VmPAdssW/Dz45qftoQ3ymAaTMt3kHupNKQUwTchEa9Gajze8=
-X-Received: by 2002:a05:690e:c8a:b0:67d:b34c:9f08 with SMTP id
- 956f58d0204a3-68067e20aecmr4549655d50.50.1797358170577; 
- Tue, 15 Dec 2026 10:09:30 -0800 (PST)
+ bh=Op08AFaz2dZexn/qWP6pXt79QXTZBCTlCgpKcaf519Q=;
+ b=OdRuxdskTH4kGiIB5YsIbFnsB+2C5yRsP1/uPk9gWChjc+5POFO2OEOmSUHiTk/bfJ
+ H/AKiLTS9alMoMLyS3yzJ9jArcALHogza1dnUQtKaTBY+fBQ+LBspMh0uTl2WwgRbe6e
+ mnt05znDtVK27wgHrEu5LB0FfqaQzS2gjV/dNPE5WW5tjHJwGrCsfkg9xZzUHXEgnykX
+ 8Wy4rc7fpArxREQ5tcbtj2TL0+jNiK/kYEz8YUPd+hbJ270VN5N1p/rVduuwKEhSqyoC
+ nNf0BuuqNrVfmi050aEE9teSTN1Y7bMB4DX1LNdIms1ttSW6y4vDslxddXXiXYlhh2xq
+ mv2A==
+X-Gm-Message-State: AB4q+uEQp47ZHYR3A9trYDC3BlwuNMjcIjAX3sJSxQALRbsvDuxy+WzJ
+ rY/+BeswGMB0KYTNHch9XBlCmJ+xKVhEL4ogav7grLVtewro30T1mObt
+X-Gm-Gg: AZFdTZcoUswJ3OBtlWakDgJUXk4ijDvb/OMzhDRFZpWtjWiiDEeO/lNvuJlC1//3NDO
+ qpW6lLAxY2SAV40F8/Y6o0ftM8AWPhmREjfwuXQglF8CDrWE1p3NwLlhJlBsP/aYnUpRIgGClYn
+ pahR3SSqTSTo55F2HEuTh9BCHW2geAvSaf2VC+OU4y3BnDq8LTdguEJ8SxCTChBdy/3fjrjY0Up
+ fM4Mi8eVYfSS7uF+yv7HqUQt3iuWRUJRDPG4Wbg2ZaoR9BGRoZCzdP5dfoWBtRHtDVFdLud/PuQ
+ KXaZZ/2SIh5WOjNjeU8bH6xMSzpR8j9PxfS4GK+swjW9ELnR9zFdp9MHHGC225/p38S+yyYFDje
+ 6ZbM4u3fyWDXs9h7ejk7YIIgdfWq21P9Hi4WE3T7k4qnGvWow5MAAEOiohxmWSXWBmNi1u7xhcU
+ VD40FduNPSBeBCW3v6sVNgJbK8pAxF42BAbIRaNgPq8pIIzgqOZxNdJ37FB4vKc/iKqg3eBSkG2
+ 3s9VUuRzT81uKTwkclr+jJ1kWrWwoUXOjnildo3F57qLJkJ9BHoF5n/YGb53HinA9YXeznNo0lP
+ mIJwOIC+fXj8B2xsdIHnWPbRzOC+ZgohLhkcaOm594+MBiMnUwwJzFaO0wkumEQzmBJgAko2tAJ
+ QUiYgQOfhU/21taZNkddDVw43IYPogw7kI4Cl//CUKe7A0fsTRHmPemyZEAhmiL0=
+X-Received: by 2002:a05:690c:c14b:b0:8b1:55ea:c6cf with SMTP id
+ 00721157ae682-8b7a5530139mr9622907b3.52.1797358166052; 
+ Tue, 15 Dec 2026 10:09:26 -0800 (PST)
 Received: from localhost ([2600:1702:7a90:6f9f:66f3:d5d6:2d12:d460])
  by smtp.gmail.com with ESMTPSA id
- 956f58d0204a3-68095382792sm979227d50.10.2026.12.15.10.09.28
+ 00721157ae682-8b7a8431065sm12292037b3.8.2026.12.15.10.09.25
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 15 Dec 2026 10:09:28 -0800 (PST)
+ Tue, 15 Dec 2026 10:09:25 -0800 (PST)
 From: Matt Turner <mattst88@gmail.com>
-Date: Tue, 15 Dec 2026 13:09:24 -0500
-Subject: [PATCH v6 5/5] drm/amdgpu: don't unmap legacy queues through MES
- during reset
+Date: Tue, 15 Dec 2026 13:09:22 -0500
+Subject: [PATCH v6 3/5] drm/amdgpu: don't wait for reservations in the
+ devcoredump worker
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-amdgpu-devcoredump-fixes-v6-5-c26b64697cb3@gmail.com>
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261215-amdgpu-devcoredump-fixes-v6-3-c26b64697cb3@gmail.com>
 References: <20261215-amdgpu-devcoredump-fixes-v6-0-c26b64697cb3@gmail.com>
 In-Reply-To: <20261215-amdgpu-devcoredump-fixes-v6-0-c26b64697cb3@gmail.com>
 To: Alex Deucher <alexander.deucher@amd.com>, 
@@ -81,17 +81,16 @@ To: Alex Deucher <alexander.deucher@amd.com>,
  Hawking Zhang <Hawking.Zhang@amd.com>, Jack Xiao <Jack.Xiao@amd.com>
 Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
  linux-kernel@vger.kernel.org, Matt Turner <mattst88@gmail.com>, 
- linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
- Jatin Kataria <jkataria@netflix.com>
+ linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3534; i=mattst88@gmail.com;
- h=from:subject:message-id; bh=A7anqQ0uYOmfYW0SgW5O0kZJgv4F3VxeGcAFNF3p8Kc=;
- b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLIVmwLyEysk27mdPVpOR24/ob5AlDVLpeiDy4OyOF89G
- ed9p2o6PrIwiHExzBRTZIlbr8gyq23HUp/T0r9g5rAygQyRFmlgAAIWBr7cxLxSIx0jPVNtQz1D
- IEPHKB4ip8egkVlcXJpapJtWUOSQl1+SWJKZn1esl1+QmleQXqCXlplWkpGRX1ScCjRCLy+1xNT
- V0c3I0MDE0tHCzMnC0dTE2dnJ0MnN0dHZ1cnI0tzEwNnS0cTV0pyBi1MA5prjcxj+ZxtrbHVZbJ
- 1ZU3lWavrGM/Lp+y8UVfzVZ2jKl/tYavb5OsM/q0ilvrqp89vLmt6/t5rwlrmkyiRrSbIZ49R7E
- S4aeQK8AA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=7775; i=mattst88@gmail.com;
+ h=from:subject:message-id; bh=OElcA56LH7zBXUg5DaT+iOgQk5uACLaH9mD9azRDwyQ=;
+ b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLIVmwLcf7XtsrIq2lL9f5X5k+2BrYLrxayeWG55u1/1Z
+ V943NO0jo8sDGJcDDPFFFni1iuyzGrbsdTntPQvmDmsTCBDpEUaGICAhYEvNzGv1EjHSM9U21DP
+ EMjQMYqHyOkxaGQWF5emFummFRQ55OWXJJZk5ucV6+UXpOYVpBfopWWmlWRk5BcVpwKN0MtLLTF
+ 1dXQzMjQwsXS0MHOycDQ1cXZ2MnRyc3R0dnUysjQ3MXC2dDRxtTRn4OIUgLlGp4/hf/D176+ePt
+ szVWd2b76Qc6eo56of6w6YGWycf/hYtVS7tTAjw8x8N46IuEnnksx21aZcKw5/1Cl87PCdu2GfH
+ v4Iv7kjjgcA
 X-Developer-Key: i=mattst88@gmail.com; a=openpgp;
  fpr=3BB639E56F861FA2E86505690FDD682D974CA72A
 X-BeenThere: amd-gfx@lists.freedesktop.org
@@ -112,86 +111,208 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Commit f7fb9d677faf ("drm/amdgpu/mes12: fix suspend issue") added a
-MES branch to amdgpu_gfx_disable_kcq() and amdgpu_gfx_disable_kgq()
-that unmaps the legacy queues through MES and returns before the KIQ
-path, bypassing its check that skips the unmap after a job hang. That
-check later became amdgpu_in_reset(), in commit 7b1ebbe856fc
-("drm/amdgpu: Avoid kcq disable during reset") for
-amdgpu_gfx_disable_kcq() and in commit 11815bb0e309 ("drm/amdgpu:
-partially revert "reduce reset time"") for amdgpu_gfx_disable_kgq(),
-since the reset tears down and rebuilds the queues anyway. The MES
-branch never got a check at all.
+The coredump worker reserves the VM root PD and the BOs of the IBs of the
+hung job with drm_exec, which waits for the reservations to be released.
+amdgpu_pci_remove() runs with the device lock held, and flushes the
+worker in amdgpu_coredump_fini(). If the holder of one of those
+reservations waits for a reset, and the reset takes the device lock, as
+a PCI reset does in pci_reset_function(), none of them can make
+progress. amdgpu_userq_vm_validate_and_restore_queue() for one holds the
+root PD while it takes the reset domain lock for read in
+amdgpu_userq_map_helper().
 
-When MES is hung, each of those unmap requests waits out the MES
-submission timeout of about 2.1 seconds before failing, and the
-failure is ignored, so recovery stalls for that long per queue for
-nothing.
+Only trylock the reservations, and leave out the contents of an IB whose
+BO is busy. Trylock the root PD for the whole dump, which keeps the
+mappings and the BOs behind them alive, through a new
+amdgpu_vm_trylock_by_pasid(), and then the BO of each IB while it is
+read, unless it shares the root PD's reservation. Locking the IB BOs
+one at a time also avoids taking the same reservation twice for IBs in
+the same BO.
 
-Skip the MES unmap during reset as well, matching the KIQ path.
-
-With amdgpu_user_queue=2, gfx_v11_0_cp_resume() maps the gfx rings for
-a moment to set up the clear state, then unmaps them again so that their
-HQDs are free for user queues. That runs after a reset too, when MES is
-back up, and has to happen then as well, so do it through MES directly,
-which gfx11 always uses.
-
-Fixes: f7fb9d677faf ("drm/amdgpu/mes12: fix suspend issue")
-Suggested-by: Jatin Kataria <jkataria@netflix.com>
-Acked-by: Pierre-Eric Pelloux-Prayer <pierre-eric.pelloux-prayer@amd.com>
+Fixes: 7b15fc2d1f1a ("drm/amdgpu: dump job ibs in the devcoredump")
+Reported-by: Christian König <christian.koenig@amd.com>
+Closes: https://lore.kernel.org/r/a38323a3-dfcd-4e12-b482-a777bc325cd2@amd.com
 Signed-off-by: Matt Turner <mattst88@gmail.com>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c |  8 ++++++++
- drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c  | 10 +++++++++-
- 2 files changed, 17 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c | 56 +++++++++++-------------
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c           | 36 +++++++++++++++
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h           |  2 +
+ 3 files changed, 64 insertions(+), 30 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c
-index c5a2dcff5058..0e9456b57577 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c
-@@ -586,6 +586,10 @@ int amdgpu_gfx_disable_kcq(struct amdgpu_device *adev, int xcc_id)
- 	int j;
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
+index d768513f9bc9..619c76048e18 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
+@@ -26,7 +26,6 @@
+ #include <linux/pm_runtime.h>
+ #include <linux/utsname.h>
+ #include <drm/drm_drv.h>
+-#include <drm/drm_exec.h>
+ #include <drm/ttm/ttm_tt.h>
+ #include "amdgpu_dev_coredump.h"
+ #include "atom.h"
+@@ -261,8 +260,8 @@ amdgpu_devcoredump_print_ibs(struct drm_printer *p,
+ {
+ 	struct amdgpu_device *adev = coredump->adev;
+ 	struct amdgpu_bo_va_mapping *mapping;
++	struct dma_resv *root_resv;
+ 	struct amdgpu_bo *abo;
+-	struct drm_exec exec;
+ 	struct amdgpu_vm *vm;
+ 	u32 *ib_content;
+ 	u64 va_start, offset;
+@@ -288,35 +287,20 @@ amdgpu_devcoredump_print_ibs(struct drm_printer *p,
+ 	}
  
- 	if (adev->enable_mes) {
-+		/* As below for KIQ: the reset tears down and rebuilds the queues. */
-+		if (amdgpu_in_reset(adev))
-+			return 0;
-+
- 		for (i = 0; i < adev->gfx.num_compute_rings; i++) {
- 			j = i + xcc_id * adev->gfx.num_compute_rings;
- 			amdgpu_mes_unmap_legacy_queue(adev,
-@@ -636,6 +640,10 @@ int amdgpu_gfx_disable_kgq(struct amdgpu_device *adev, int xcc_id)
- 	int j;
+ 	/*
+-	 * Lock the VM root PD and every IB BO together in a single drm_exec
+-	 * ticket. Reserving the IB BOs one by one while the root PD is held
+-	 * would be a recursive reservation_ww_class_mutex acquire without a
+-	 * ww_acquire_ctx, which trips lockdep and self-deadlocks for IB BOs
+-	 * that share their dma_resv with the root PD (always-valid BOs).
++	 * Only trylock the reservations. amdgpu_pci_remove() flushes this
++	 * worker with the device lock held, so waiting here for a reservation
++	 * whose holder waits for a reset, which can need the device lock,
++	 * deadlocks. Holding the root PD keeps the mappings, and the BOs
++	 * behind them, from going away.
+ 	 */
+-	drm_exec_init(&exec, DRM_EXEC_IGNORE_DUPLICATES, 1 + coredump->num_ibs);
+-	drm_exec_until_all_locked(&exec) {
+-		vm = amdgpu_vm_lock_by_pasid(adev, coredump->pasid, &exec);
+-		if (!vm)
+-			goto unlock;
+-
+-		for (int i = 0; i < coredump->num_ibs; i++) {
+-			u64 addr = coredump->ibs[i].gpu_addr & AMDGPU_GMC_HOLE_MASK;
+-
+-			mapping = amdgpu_vm_bo_lookup_mapping(vm, addr);
+-			abo = amdgpu_devcoredump_mapping_bo(mapping);
+-			if (!abo)
+-				continue;
+-
+-			r = drm_exec_lock_obj(&exec, &abo->tbo.base);
+-			drm_exec_retry_on_contention(&exec);
+-			if (r)
+-				goto unlock;
+-		}
+-	}
++	vm = amdgpu_vm_trylock_by_pasid(adev, coredump->pasid);
++	if (IS_ERR(vm))
++		return;
++	root_resv = vm->root.bo->tbo.base.resv;
  
- 	if (adev->enable_mes) {
-+		/* As below for KIQ: the reset tears down and rebuilds the queues. */
-+		if (amdgpu_in_reset(adev))
-+			return 0;
+ 	for (int i = 0; i < coredump->num_ibs; i++) {
+ 		u64 size = (u64)coredump->ibs[i].ib_size_dw * 4;
++		struct dma_resv *resv = NULL;
+ 		bool emit_content = false;
+ 
+ 		/* amdgpu_device_mm_access() can fail without telling us. */
+@@ -328,7 +312,7 @@ amdgpu_devcoredump_print_ibs(struct drm_printer *p,
+ 		va_start = coredump->ibs[i].gpu_addr & AMDGPU_GMC_HOLE_MASK;
+ 		mapping = amdgpu_vm_bo_lookup_mapping(vm, va_start);
+ 		abo = amdgpu_devcoredump_mapping_bo(mapping);
+-		if (!abo || !abo->tbo.resource)
++		if (!abo)
+ 			goto output_ib_content;
+ 
+ 		if (va_start + size >
+@@ -345,6 +329,16 @@ amdgpu_devcoredump_print_ibs(struct drm_printer *p,
+ 		if (!IS_ALIGNED(offset, 4))
+ 			goto output_ib_content;
+ 
++		/* Always valid BOs share the root PD's reservation. */
++		if (abo->tbo.base.resv != root_resv) {
++			if (!dma_resv_trylock(abo->tbo.base.resv))
++				goto output_ib_content;
++			resv = abo->tbo.base.resv;
++		}
 +
- 		if (amdgpu_gfx_is_master_xcc(adev, xcc_id)) {
- 			for (i = 0; i < adev->gfx.num_gfx_rings; i++) {
- 				j = i + xcc_id * adev->gfx.num_gfx_rings;
-diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c b/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c
-index 570f0f3a2ea5..49058043544f 100644
---- a/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c
-@@ -4661,7 +4661,15 @@ static int gfx_v11_0_cp_resume(struct amdgpu_device *adev)
- 			if (r)
- 				return r;
++		if (!abo->tbo.resource)
++			goto unlock_bo;
++
+ 		switch (abo->tbo.resource->mem_type) {
+ 		case TTM_PL_VRAM: {
+ 			/*
+@@ -433,6 +427,9 @@ amdgpu_devcoredump_print_ibs(struct drm_printer *p,
+ 			break;
  		}
--		amdgpu_gfx_disable_kgq(adev, 0);
-+		/*
-+		 * amdgpu_gfx_disable_kgq() skips the MES unmap during a reset,
-+		 * but this also runs after the reset, when MES is back up, and
-+		 * the HQDs belong to the user queues.
-+		 */
-+		for (i = 0; i < adev->gfx.num_gfx_rings; i++)
-+			amdgpu_mes_unmap_legacy_queue(adev,
-+						      &adev->gfx.gfx_ring[i],
-+						      PREEMPT_QUEUES, 0, 0, 0);
- 	} else {
- 		for (i = 0; i < adev->gfx.num_gfx_rings; i++) {
- 			ring = &adev->gfx.gfx_ring[i];
+ 
++unlock_bo:
++		if (resv)
++			dma_resv_unlock(resv);
+ output_ib_content:
+ 		drm_printf(p, "\nIB #%d 0x%llx %d dw\n", i,
+ 			   coredump->ibs[i].gpu_addr, coredump->ibs[i].ib_size_dw);
+@@ -443,8 +440,7 @@ amdgpu_devcoredump_print_ibs(struct drm_printer *p,
+ 		kvfree(ib_content);
+ 	}
+ 
+-unlock:
+-	drm_exec_fini(&exec);
++	dma_resv_unlock(root_resv);
+ }
+ 
+ static ssize_t
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
+index a627a3092990..41cdbaeb1943 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
+@@ -3106,6 +3106,42 @@ struct amdgpu_vm *amdgpu_vm_lock_by_pasid(struct amdgpu_device *adev,
+ 	return vm;
+ }
+ 
++/**
++ * amdgpu_vm_trylock_by_pasid - look up a VM by PASID and trylock its root PD
++ * @adev: amdgpu device pointer
++ * @pasid: PASID of the VM
++ *
++ * Like amdgpu_vm_lock_by_pasid(), but never sleeps, for callers that must not
++ * wait for a reservation, such as the devcoredump worker, which is flushed
++ * with the device lock held at teardown. The root PD is trylocked under the
++ * PASID lock, and holding its reservation keeps the VM alive without a
++ * reference: amdgpu_driver_postclose_kms() clears the PASID's owner before
++ * amdgpu_vm_fini() reserves the root PD to free it. On success the caller
++ * must unlock vm->root.bo with dma_resv_unlock().
++ *
++ * Return: the VM on success, ERR_PTR(-ESRCH) if the PASID has no VM, or
++ * ERR_PTR(-EBUSY) if the root PD is contended.
++ */
++struct amdgpu_vm *amdgpu_vm_trylock_by_pasid(struct amdgpu_device *adev,
++					     u32 pasid)
++{
++	struct amdgpu_vm *vm = ERR_PTR(-ESRCH);
++	struct amdgpu_fpriv *fpriv;
++	unsigned long irqflags;
++
++	amdgpu_pasid_lock(&irqflags);
++	fpriv = amdgpu_pasid_get_fpriv_locked(pasid);
++	if (fpriv && fpriv->vm.root.bo) {
++		if (dma_resv_trylock(fpriv->vm.root.bo->tbo.base.resv))
++			vm = &fpriv->vm;
++		else
++			vm = ERR_PTR(-EBUSY);
++	}
++	amdgpu_pasid_unlock(irqflags);
++
++	return vm;
++}
++
+ /**
+  * amdgpu_vm_handle_fault - graceful handling of VM faults.
+  * @adev: amdgpu device pointer
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h
+index f6285a9d9e98..10fd477f7765 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h
+@@ -529,6 +529,8 @@ bool amdgpu_vm_handle_fault(struct amdgpu_device *adev, u32 pasid,
+ 
+ struct amdgpu_vm *amdgpu_vm_lock_by_pasid(struct amdgpu_device *adev,
+ 					  u32 pasid, struct drm_exec *exec);
++struct amdgpu_vm *amdgpu_vm_trylock_by_pasid(struct amdgpu_device *adev,
++					     u32 pasid);
+ 
+ void amdgpu_vm_set_task_info(struct amdgpu_vm *vm);
+ 
 
 -- 
 2.56.1
