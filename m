@@ -2,82 +2,128 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68E1E606A31D
-	for <amd-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 22:13:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A744E606A31D
+	for <amd-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 22:15:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=NffRuYh6
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=NebD3tlQ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DB46210EDE1;
-	Tue, 15 Dec 2026 22:13:16 +0000 (UTC)
-Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com
- [209.85.216.49])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 33CFA112358
- for <amd-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 22:13:10 +0000 (UTC)
-Received: by mail-pj1-f49.google.com with SMTP id
- 98e67ed59e1d1-3b5e015ce05so804361a91.0
- for <amd-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 14:13:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=tle.id.au; s=google; t=1797372790; x=1797977590; darn=lists.freedesktop.org; 
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=5KBESQZbE5lOxbPxJVzYK5OKGEaS4+Srnnl6BUMeRHI=;
- b=NffRuYh6xMX2BCy1Lh6UXtr0+MTauZ1HYCCuM2CmEgjo2Ec0YREMWeNQrQ5PzlmZ4d
- yhGmtgTAXVFSmDLC6AsHZcG9XMwZTiRqc64+3GEWMjfa3Hp2H2kmZMV9vkAJvnAHBJFB
- 6CiLjmrw1N66xaxZa79h46Ikb6l25/hPdLMdf2bkdHzaDrEuxIcg6q4cm1Sb9hX7hnqA
- rT6Ko5zbDOxYd8vNJm7BsibopoSlM9Vj/WG3Dy8LSDy3XoOQ8fYwLZvGnS7ua9JtFhxl
- mcszKS5+fAk2Cf8Bi38IPPxT1hRJ+zjtixlDTlPFXXdYg1HwX642cVtRAvYVCDDzGWoi
- Jf7w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797372790; x=1797977590;
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=5KBESQZbE5lOxbPxJVzYK5OKGEaS4+Srnnl6BUMeRHI=;
- b=xtlGgp0ExsjczzMANNeRZHWXr4V2Mh6vfTPYf4aWiKgDKd0x7mTiSQuF55KGmr4QgQ
- XCtDn/+BERuCU0AEIST5tc6ZiMaaSAN+KDZ1x7c30mlaLAaWVyEJjkbwYF9EP+oBqYJZ
- eXOCs8ddZYuOVy1WO4srstGpB6tdFq/NCDCGdwdqfNUfoD1fPWQotk9BbnMbLY3JxOcb
- ntnrQ45X1qOjGvbRJxJQLMNRyF2xLUEKC52EOLFkHPxF04yvL2EKsW7lTdbaD+f/0oXc
- PbG4LwKBGnj+VQnunqZxuLVXtykpfXu/wegvEayLk0XxIpq7UB689TjqPKPjHpaUmu7y
- gXhw==
-X-Gm-Message-State: AB4q+uEPbIaQqL7xrkzRdOizCSh3Q13WVTnv9IjqIIrutf7A2gKHMmGX
- GZyvdL6gKT3fIuJkNcqg7PtOJK8ncB4vVdMeAAUGjxKDbNsSinbx2NLdhXB2QFWIzDEuScy4X9d
- iTV0wE7MRnw==
-X-Gm-Gg: AZFdTZeDwB2XZrnEYQQPTJJii8YylubaOxQ/CWYX1RVQEKaQfevD9CC+VHZjsGg/Zy5
- J7I/q/I9005QrLHb5XnXHcMvxB2fmE33WmR+kSJh8pMrTxio1jJTM8PgHO72LouQ2PJZIJqayH6
- mQXchI38gt0O9/JW9CA7JF1Od/YkT4uMO3G/lbj15one6wnMfd/frJchOc/zchB/NQKsc2fYzBs
- SkDZ14iJ55zQvRagtR8t8SvTW5miuKSwKbupAQ+sY7Se4UUblijTJzYiYVBcIuKyYtUTEhjXa4O
- suazrINUPsfpeQ0emolstmDNfZ9LllcS/vpZhrrwhACNLCmT8U2cC8jC4NOftBKZg7udHcWuOWa
- /Bo5kAPVGMqnyav1MdPrbJ2k3nK+59gmpIfQX0N3WWEQZXDOEVZKAigTegPF/y6YA6l/ndorhZN
- 6P7FucCqe/LMKFQl5NP1Wd1RszEaekNjA39vlr6VAWiK8HI+/wkO/5i1Gei8MlKWAFB7ShnyOKB
- j5C5Rc+Ilupgdr2wup3skKlYoEv0nG8dsIuVA27UfaCoowfDsKzw5rRfIloDh845B6a0OJAIPPZ
- Upn0QXJe92C6bZ72iZ340bUUQt1XinNykFOtEG/5TBnnp1v5B0/jVIfWGHJK4ZBmYMCjm9KlCaX
- D9KA2nGUgcXa4MwwuD/pvhW0pmxK+69iIBUjzcAdcftPHDBylyWW8eDVIXRy8hXS5nfFnBpbZ81
- wqsym4DymzjScNwbpO
-X-Received: by 2002:a17:90b:1d51:b0:3b4:d22:8600 with SMTP id
- 98e67ed59e1d1-3b94c902f00mr37680a91.18.1797372789568; 
- Tue, 15 Dec 2026 14:13:09 -0800 (PST)
-Received: from MacBookPro.lan
- (2403-4800-34cf-9200-90fa-ce94-a96a-7eec.sta.dodo.net.au.
- [2403:4800:34cf:9200:90fa:ce94:a96a:7eec])
- by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b94aefd74asm276465a91.4.2026.12.15.14.13.06
- (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Tue, 15 Dec 2026 14:13:09 -0800 (PST)
-From: =?UTF-8?q?Trung=20L=C3=AA?= <8@tle.id.au>
-To: amd-gfx@lists.freedesktop.org
-Cc: =?UTF-8?q?Trung=20L=C3=AA?= <8@tle.id.au>,
- Alex Deucher <alexander.deucher@amd.com>,
- =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
- dri-devel@lists.freedesktop.org, linuxppc-dev@lists.ozlabs.org,
- linux-kernel@vger.kernel.org
-Subject: [PATCH] drm/amdgpu: don't unload MP1 at shutdown on PowerNV (OPAL)
-Date: Wed, 16 Dec 2026 09:13:00 +1100
-Message-ID: <20261215221300.49296-1-8@tle.id.au>
-X-Mailer: git-send-email 2.50.1
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2E23C10EDEC;
+	Tue, 15 Dec 2026 22:15:28 +0000 (UTC)
+Received: from MW6PR02CU001.outbound.protection.outlook.com
+ (mail-westus2azon11012016.outbound.protection.outlook.com [52.101.48.16])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E967110EDED
+ for <amd-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 22:15:22 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=PykxJevFCCMQWDZWVL3+eCw9ZcZeM1QxFWAaDxYHD8g1K3RPcM+gG6ZEmCMLdpTs1x/tZFW79S2SxkBHmJx5NbxwU67BVDVCvhS7xg+sX9RGOKqpfz4eOjBKSHbQ8iyCqolzD5k/zXKEdGtPvSinMLhsiCg7knBhkzFM2otoLnih9R8VeFRQ/4q1KeIPYEp1jOe7iivamyx52SbEV3wfLUPCeu82cjeZONqd0I6eE3BifCF4Ct9i5zlF8FgZT4Wc2wOj8QWZuYprInB5jO6y2ZUvMezv3jyAYyMafk6k59W11c4mc9c5hDrcOdipN4rGZS9RYitVIiLZgquHFzkIHw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=yWHBCY+J3BRvr8WoTIxObVCq+DMJOmpP53HLiBwQrTk=;
+ b=oTTO3LSIxs2E4BnL+MowOy9EnXUcGQmq9SDpx4Fc4c69CafJxQm4B8sPzzvhY5pidtpctyMFYSrprVXYj/rn8wg5Dgs6TQ2s2xsso1sv2aH52ufgj3+844htNWOymY+Q0XBbjOh/83E9r8LFSGuY8Lruoq6/EcxS3o/fPCamJWeYiqW8UW0gGDCuhDrScEsPP18eUpTq4D7jpNIEub8b6Q3sIND6yF05g8GJ5Z+PpquRhxWj7XwDCiFP17O853RDQoTJe1qdhagSsK2mv+dTVdipkNN7QrMBDrC4c1n6gZi0nSte6E6csTEzOVLIhgGnY/C/DzrA809zFaNwlboxEw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=yWHBCY+J3BRvr8WoTIxObVCq+DMJOmpP53HLiBwQrTk=;
+ b=NebD3tlQ6hl1EkBx9hVJJnefKr0F1jD67OJFXxUYsrrHOv0Hl7SmtwqPH2Z5ot/Qm7IlW3fCFjO0ZP8XLa+8so62/VwVBk1k4iU0Domt/bs+4x7AS0F4hlct88F1FrhKs+rovcksqISRxPHfGPOsWCmDlN66GY2XRLHo8V/YwAw=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from MN6PR12MB8567.namprd12.prod.outlook.com (2603:10b6:208:478::12)
+ by SN7PR12MB6958.namprd12.prod.outlook.com (2603:10b6:806:262::15)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Tue, 15 Dec
+ 2026 22:15:17 +0000
+Received: from MN6PR12MB8567.namprd12.prod.outlook.com
+ ([fe80::5875:b3ab:e23d:e146]) by MN6PR12MB8567.namprd12.prod.outlook.com
+ ([fe80::5875:b3ab:e23d:e146%6]) with mapi id 15.21.0709.015; Tue, 15 Dec 2026
+ 22:15:17 +0000
+Message-ID: <6c24697c-ed11-4418-a9c1-4f8941b804d9@amd.com>
+Date: Tue, 15 Dec 2026 17:15:15 -0500
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 3/4] drm/amdkfd: ask for a contiguous CWSR buffer in
+ VRAM
+To: Philip Yang <yangp@amd.com>, James Zhu <James.Zhu@amd.com>,
+ amd-gfx@lists.freedesktop.org
+Cc: alexander.deucher@amd.com, philip.yang@amd.com,
+ Harish.Kasiviswanathan@amd.com, vladimir.indic@amd.com, Heng.Zhou@amd.com,
+ Felix.Kuehling@amd.com
+References: <20261214185027.390012-1-James.Zhu@amd.com>
+ <20261214185027.390012-4-James.Zhu@amd.com>
+ <0300442e-70ca-49fe-af33-6e1dcaf63d20@amd.com>
+Content-Language: en-US
+From: James Zhu <jamesz@amd.com>
+Organization: AMD RTG
+In-Reply-To: <0300442e-70ca-49fe-af33-6e1dcaf63d20@amd.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: YQ1P288CA0018.CANP288.PROD.OUTLOOK.COM
+ (2603:10b6:c01:9e::20) To MN6PR12MB8567.namprd12.prod.outlook.com
+ (2603:10b6:208:478::12)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MN6PR12MB8567:EE_|SN7PR12MB6958:EE_
+X-MS-Office365-Filtering-Correlation-Id: 4281540a-47dc-4d29-299c-08df5af8e616
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|1800799024|376014|23010399003|366016|56012099006|4143699003|11063799006|22082099003|18002099003|261021121427099003|261028144727099003|261022105027099003|261026140227099003|261009223027099003|261102123227099003|10067099003;
+X-Microsoft-Antispam-Message-Info: dQv4e6wRtt0IeS+/lixzKiEdZHIk6zfStm563htBrqVX4dqFvu2ZMvxmjPX2+Eah1aPIYnYa+hwKZtE3K2U2X9h2+08WRNu46xsnreP/kHkF1P3zbKCeSduhtvBXd1F1ab/uwPwWs6ILS9fjz6fvgwIoSX55rYgH1my8Z2bl4ANVoP1T5qgFWYjv4s96I0i8jDctrGQdOP7UVygHzd0hrcHmpz58fK60aNgdcC/b/sRjlYuoQkyJEwB46wSnfh1w6BvjMyOwZs3PcBK5xaQCjWoxAnJd7VVrhXc44ZkGV8Dn84rE8OlZKkmsMs8kaeczVkYt6sfdkx4bS2z8BVmWr/5g1P27Q4vLIAW1yiPM/QxBm+AYDNSryqQro2Tqq1e9Ph/pggxvZHNShL3ejAsmX/4Rlezrjtgj9wBeL3lqgJRzvYAnCzxXcF8EjMCB7ennnHt6MAB6WbYBZVWvYW2iAJRH79jZ+t65U4fOr+SD9eApdmViT9iUrqi0kIdoUOt9yxXcy1LHweh8iPcirehiy4EkRtH9zE9CjcZan87uQn4c7d5QCvhEtWJCPiXYqN5GAm36BcGID9zV3uiFjVtq22TAU+UORsPJbj9r58Cs8Za54lBJTt/yULZiBWfX5CKTRBd6jrG66iFU4v9Mh8R5fwUu4dOh/DjN7luJ5uNRYUo=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:MN6PR12MB8567.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(1800799024)(376014)(23010399003)(366016)(56012099006)(4143699003)(11063799006)(22082099003)(18002099003)(261021121427099003)(261028144727099003)(261022105027099003)(261026140227099003)(261009223027099003)(261102123227099003)(10067099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?SzRXZkt3ZHg1RWFMV0IzeVRTUzE0cFdpOWZWRlF0cUtBc2oyRVdXRlJ2eVVs?=
+ =?utf-8?B?a0o0elJBRmMra2pKaGJIdmdQcS8xSlF1YllXUVEyU29aTFlKbUc2ZW8xUSta?=
+ =?utf-8?B?QlpoTWxvODBLaThnaW0yTUNIcjN4a1ZlWThMeFNGVVNKT0JsaGhOTFlNNXZ4?=
+ =?utf-8?B?Mk5DQ05uN1FjV0FhQmgxMEZjRllqOFhFdklPRlVkRkZRQitpbDhhUU95MlRU?=
+ =?utf-8?B?bnBXdlJnU21EVk42akdwbGVtSDQ1OUNETVdraTVnaWtQd0NyZWNqZ0JFSWZW?=
+ =?utf-8?B?RG10ZVYrc0hWQXlTOS9NdTJmWmc4NnNSOEZKaGlzWThtZFJKTytZNjdlNjM2?=
+ =?utf-8?B?cDhPMkpOcisxM1J0dmVsWlFoWW9wam9NMm5ndmNPWDlLdmMyZ1hYTmVMa1ZZ?=
+ =?utf-8?B?WWlpdmpnTGQvYVJBSEFYbHBETFlRWlV6NEdRQkhmQ2p2dm40cWNhUW1TdVZF?=
+ =?utf-8?B?aEJLU2tVZjY0OU5Bb0FvSGhuSE1rYlJmdVJ2YnBadlllOVBFUVlnRFRlVmNj?=
+ =?utf-8?B?U0U1b2ZqajRGRU10c2h6TSt1OFlUaVpjZTNZRThVZ1pvMFhiSHVRM1RCQ1hO?=
+ =?utf-8?B?eHR0azBWclRPNTdWQklRT0VSK3VxbGdNL0YyZFh1clI1bWFQVFRzeFdHNk9I?=
+ =?utf-8?B?NnZ3ZjR4NmNlZG11UFJJWGpLcExBdU5hYUpZTEcvK3pZMHdUYUV4SkZXN29v?=
+ =?utf-8?B?R0ZONFU3RjBWYWlZeXhaZHdZUi91Y3d6MEF2OS9YajM3K2pGaGx5RnFtMExh?=
+ =?utf-8?B?L1dYclB5Snh2b3BZRUlDd1FQYzNVaE44blRzcU8yTmFGRmFRUHU4WWFSZEpC?=
+ =?utf-8?B?TkZoYUNwamVZNys2SHR5dUFnMDk0WVkvVlBYOWZFVkxkTmtiQkZNcTd4Y2tx?=
+ =?utf-8?B?bDc3ZWtOcjVlUDRpUUtXMEhZbVJpZm45M1g2Y3JveEtHcWx0VmRpMUU4NkpL?=
+ =?utf-8?B?bXRDMUIxWGpEeDVYRUEvOUlXWG5CVHV3cERRQTRnVVJGTnpoSDlySUI5Vzgw?=
+ =?utf-8?B?UnJRSDJYZmFnV0VxeEdkYlFvU0RQWDZ6VFZ0WFZJb2tRaTQ3cUlFUUhtRW5B?=
+ =?utf-8?B?YW80bEd1VlpsWndEbXlZcmlnWDdRVnJlMUVhR1NySElKWjlHTkJqN1BlTkEy?=
+ =?utf-8?B?MC9kVnI3K0Y4MmI5WTVtZjVTNkkreUZiMUVHWm5Va2ZHaS93SkQrSnhlYVpU?=
+ =?utf-8?B?T05uOW5ERk9Hd3VHcHNXRUQ3d2J3b3VkbXkzaVk1KzFlR24vVCt1a3phK3JR?=
+ =?utf-8?B?aFhkdmYvb0Nab2VpemVjRGEwRlVXWWlSVWRITGl4di85a3BEVEg0WGZ6U21s?=
+ =?utf-8?B?ZmFOVXUzSlNqeWdZZ2FGaWhPTENjYlRwdWVtWURQUlRpTzM5MHZ5OFYrYjBR?=
+ =?utf-8?B?MkNnL0VvU0twU3o4RmRmSy9VNGxiUktCNHVFMVVEdXFWOElEcVlZTnQ0UkRF?=
+ =?utf-8?B?SVF3V1dEbk9lUW9ERlRkTTZ1bm9tTmdSOEwxUnU4RENTS2RsT0hITXVNSHZ5?=
+ =?utf-8?B?cXlsVVZreHFJT2dkYzNNNHI3VXRLZjFUMVZqTzNKUTBlaVdzQ0M2aVRSWEVz?=
+ =?utf-8?B?TFRkSlBmZm45VThoNnpLekxBV3BnSXFack1aVjFYTHJqUysySFcweGlKc1Zh?=
+ =?utf-8?B?QnJsWDhFY3pJYXpMR3pXRHBqdHFaT2pGRzFIS3IyUGlPVEtQNURSRUlFSVlO?=
+ =?utf-8?B?QnpMcExGN014ZndnYXVKWmRmdjExS0t1T2Z2aERLQmFld1NCL3dxMHZENjlr?=
+ =?utf-8?B?T05CcFFxejZCanVPV2RJY2Vob2ltRTNlQ3hyb1FDUHlZLzNaZXF4YVFYM05j?=
+ =?utf-8?B?bjNOdzJTRlV3UnpCbmhCR0ZYZ291dFB2S3M5R1pjV1lMdVRrMjU4dVRxek00?=
+ =?utf-8?B?VlA2dzJqYUg3blVxT2pvVzFnM1pxS01vcE9ZRzZJOGVlR1orc0VlQzZ0TW1Y?=
+ =?utf-8?B?UUp1aW9mVHBYd0djN0p0Z09lVGZMU015VTJtS1d6Rk4rUGM3d1ZYRzlla1No?=
+ =?utf-8?B?a1BXV1NMQlRUL0ZmaUdjSlY5V0pVUVJ2amYvKzE0QXJPNnlrVEQwK0IrajFQ?=
+ =?utf-8?B?UXU2c3V1c1dFa2NyODNxOUcvandGT2JTQ2NnUkROTXl2T2lNb0w3R2VZdzhq?=
+ =?utf-8?B?YnBUQ1JJTzFNVHMxbGtHTzlJSEFNMEFFWkUzRk1BVUx1Yzg1OXo1UWh0TG5T?=
+ =?utf-8?B?RU1MenBXajFwcjdsYmpKUnFhTC9RaVlacjRGVitKVmZGTHFKVWlDQWpmZEIw?=
+ =?utf-8?B?T1MyQkZ2Yms4OFVJeHUrVkhsLytpZ0lnVVk0UC8yYlhOczNGTEVjY25ld1h0?=
+ =?utf-8?Q?moi9XN8WK/G5n/Vi/0?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4281540a-47dc-4d29-299c-08df5af8e616
+X-MS-Exchange-CrossTenant-AuthSource: MN6PR12MB8567.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 22:15:17.0478 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: OIRwdeAeeJQ3R7Cvmw+d1P4lwBPd6XSBc+5Alts5WalZdKn5ruS1HyfUQ2xz1xCz
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB6958
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -88,137 +134,93 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Background, for those who have not met these machines: OpenPOWER systems
-(IBM POWER8 and POWER9 servers, and the Raptor Talos II and Blackbird
-desktop boards) run Linux on bare metal as the "powernv" platform. Their
-firmware is OPAL, not a BIOS or UEFI. Two things about it matter here:
 
- - It does not run a video option ROM. The GPU is posted by amdgpu.
- - When the machine is restarted, a card in a PCIe slot is neither power
-   cycled nor reset. It reaches the next kernel in the state the previous
-   one left it in.
-
-The result is that on these machines a Radeon card works after a cold
-boot, but gives no picture after any restart ("reboot"), until power has
-been removed. The machine itself boots normally. amdgpu fails to probe:
-on a Navi 23 (RX 6600 XT), the MODE1 reset it does on init is refused by
-the SMU.
-
-  amdgpu 0000:03:00.0: enabling device (0544 -> 0546)
-  amdgpu 0000:03:00.0: MODE1 reset
-  amdgpu 0000:03:00.0: GPU mode1 reset
-  amdgpu 0000:03:00.0: SMU: valid command, bad prerequisites msg_reg: 2 resp_reg: fd
-  amdgpu 0000:03:00.0: GPU psp mode1 reset
-  amdgpu 0000:03:00.0: psp reg (0x16080) wait timed out, mask: 8000ffff, read: 70000 exp: 80000000
-  amdgpu 0000:03:00.0: PSP firmware loading failed
-  amdgpu 0000:03:00.0: hw_init of IP block <psp> failed -22
-  amdgpu 0000:03:00.0: Fatal error during GPU init
-
-The first line shows that the card was not reset: its PCI command
-register still has bus mastering enabled (0544). After a cold boot it
-reads 0140.
-
-The cause is in the shutdown path. amdgpu_pci_shutdown() sets mp1_state
-to PP_MP1_STATE_UNLOAD, so the SMU is sent PrepareMp1ForUnload on every
-shutdown and restart. That leaves the SMU waiting for the platform to
-reset the GPU. PC firmware does that on a restart, so the next kernel
-finds a fresh card. OPAL does not, so the next kernel finds the SMU still
-unloaded, and the SMU refuses the reset.
-
-If the driver is unbound before the restart instead, which does not send
-PrepareMp1ForUnload, the same reset on the next boot succeeds:
-
-  amdgpu 0000:03:00.0: enabling device (0140 -> 0142)
-  amdgpu 0000:03:00.0: MODE1 reset
-  amdgpu 0000:03:00.0: GPU mode1 reset
-  amdgpu 0000:03:00.0: GPU smu mode1 reset
-  amdgpu 0000:03:00.0: GPU posting now...
-  amdgpu 0000:03:00.0: SMU is initialized successfully!
-
-The unload is already skipped for a GPU that is passed through to a
-virtual machine, where restarting the guest does not reset the GPU
-either. A restart under OPAL is the same situation on bare metal, so skip
-the unload there as well.
-
-Resetting the slot afterwards is not an alternative. With the GPU in the
-failed state, an EEH recovery of its slot completes, but the reset on
-init then fails with the SMU not responding at all.
-
-Tested on a Raptor Blackbird (POWER9, OPAL) with a PowerColor RX 6600 XT,
-on 7.3.8: with this change, the GPU probes after a plain reboot, with the
-command register still reading 0544.
-
-Closes: https://gitlab.freedesktop.org/drm/amd/-/issues/5056
-Signed-off-by: Trung Lê <8@tle.id.au>
----
-Notes for reviewers (not for the commit message):
-
- - kexec looks like the same situation on any platform: the next kernel
-   takes over without a platform reset. I have not tested it, so this patch
-   leaves it alone. If it is wanted, the helper could also return
-   kexec_in_progress.
-
- - I have only tested a card with SMU v11. I would appreciate advice on
-   whether skipping the unload is right for other generations, and whether
-   a firmware property would be a better test than FW_FEATURE_OPAL.
-
- - On warm boots there is also a delay of about 40 seconds between "register
-   mmio size" and "detected ip block". It is not affected by this patch.
-
- drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c | 21 ++++++++++++++++++++-
- 1 file changed, 20 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
-index d671471..c20b094 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
-@@ -40,6 +40,10 @@
- #include <linux/suspend.h>
- #include <linux/vga_switcheroo.h>
- 
-+#ifdef CONFIG_PPC_POWERNV
-+#include <asm/firmware.h>
-+#endif
-+
- #include "amdgpu.h"
- #include "amdgpu_amdkfd.h"
- #include "amdgpu_dma_buf.h"
-@@ -2603,6 +2607,21 @@ amdgpu_pci_remove(struct pci_dev *pdev)
- 	pci_wait_for_pending_transaction(pdev);
- }
- 
-+/*
-+ * PrepareMp1ForUnload leaves the SMU waiting for the platform to reset the
-+ * GPU. Where the firmware does not reset PCI devices when the machine is
-+ * restarted, the SMU is still in that state when the next kernel probes the
-+ * GPU, and it refuses the reset that the driver then needs.
-+ */
-+static bool amdgpu_no_platform_reset_on_restart(void)
-+{
-+#ifdef CONFIG_PPC_POWERNV
-+	return firmware_has_feature(FW_FEATURE_OPAL);
-+#else
-+	return false;
-+#endif
-+}
-+
- static void
- amdgpu_pci_shutdown(struct pci_dev *pdev)
- {
-@@ -2621,7 +2640,7 @@ amdgpu_pci_shutdown(struct pci_dev *pdev)
- 	 * unfortunately we can't detect certain
- 	 * hypervisors so just do this all the time.
- 	 */
--	if (!amdgpu_passthrough(adev))
-+	if (!amdgpu_passthrough(adev) && !amdgpu_no_platform_reset_on_restart())
- 		adev->mp1_state = PP_MP1_STATE_UNLOAD;
- 	amdgpu_device_prepare(dev);
- 	amdgpu_device_suspend(dev, true);
+On 2026-12-15 15:43, Philip Yang wrote:
+>
+>
+> On 2026-12-14 13:50, James Zhu wrote:
+>> The kernel maps the CWSR TBA/TMA buffer in VRAM linearly from its first
+>> block through the BAR. When VRAM is too fragmented for one 8 KB block the
+>> VRAM manager splits the buffer into two separate pages, and the mapping
+>> then covers an unrelated page: the trap handler can be written over
+>> other VRAM, and one page of the buffer is never initialized.
+>>
+>> Ask for a contiguous buffer. For a device BO the VRAM manager still
+>> falls back to separate pages when no contiguous range is free, but
+>> amdgpu_bo_pin(), which runs before the kernel mapping is made, then
+>> moves the buffer to a contiguous range and evicts other buffers if
+>> needed. The process has to be evicted and restored to fix up the GPU
+>> mapping, as for a buffer that is moved into CPU visible VRAM.
+>>
+>> If VRAM cannot give a contiguous range even then, the pin fails and the
+>> buffer is placed in system memory instead of failing the process setup.
+>>
+>> v4: new patch (sashiko-bot)
+>> v5: ask for a contiguous buffer, instead of checking the result after
+>>      the pin and always using system memory
+>>
+>> Fixes: fe5966d4fdcb ("drm/amdkfd: move TBA/TMA from system to device memory")
+>> Signed-off-by: James Zhu<James.Zhu@amd.com>
+>> ---
+>>   drivers/gpu/drm/amd/amdkfd/kfd_process.c | 18 ++++++++++++++++++
+>>   1 file changed, 18 insertions(+)
+>>
+>> diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_process.c b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
+>> index c7296a0b284a..13aa33d5a0a5 100644
+>> --- a/drivers/gpu/drm/amd/amdkfd/kfd_process.c
+>> +++ b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
+>> @@ -1693,11 +1693,29 @@ static int kfd_process_device_init_cwsr_dgpu(struct kfd_process_device *pdd)
+>>   		 * mapping was set up.
+>>   		 */
+>>   		flags |= KFD_IOC_ALLOC_MEM_FLAGS_PUBLIC;
+>> +
+>> +		/*
+>> +		 * The kernel maps a VRAM buffer linearly from its first block,
+>> +		 * so it must be one contiguous block. The pin for the kernel
+>> +		 * mapping makes it contiguous if VRAM was too fragmented.
+>> +		 */
+>> +		flags |= KFD_IOC_ALLOC_MEM_FLAGS_CONTIGUOUS;
+>>   	}
+>>   
+>>   	/* Allocate CWSR TBA/TMA buffers */
+>>   	ret = kfd_process_alloc_gpuvm(pdd, qpd->cwsr_base,
+>>   				      KFD_CWSR_TBA_TMA_SIZE, flags, &mem, &kaddr);
+>> +	if (ret && ret != -ERESTARTSYS &&
+>> +	    (flags & KFD_IOC_ALLOC_MEM_FLAGS_VRAM)) {
+>> +		/* VRAM cannot give a contiguous buffer, use system memory */
+>> +		flags &= ~(KFD_IOC_ALLOC_MEM_FLAGS_VRAM |
+>> +			   KFD_IOC_ALLOC_MEM_FLAGS_PUBLIC |
+>> +			   KFD_IOC_ALLOC_MEM_FLAGS_CONTIGUOUS);
+>> +		flags |= KFD_IOC_ALLOC_MEM_FLAGS_GTT;
+>> +		ret = kfd_process_alloc_gpuvm(pdd, qpd->cwsr_base,
+>> +					      KFD_CWSR_TBA_TMA_SIZE, flags,
+>> +					      &mem, &kaddr);
+>> +	}
+> I suggest removing the GTT fallback from this patch. The primary 
+> purpose is to ensure contiguous VRAM allocation for CWSR, not to 
+> change the existing allocation failure handling.
+>
+> CWSR requires only 8 KB of contiguous VRAM. If VRAM is full or 
+> fragmented, TTM can evict other BOs to satisfy the allocation. If 
+> eviction fails, we may have more serious memory pressure issues that 
+> could also affect subsequent operations, such as updating GPU page tables.
+>
+> Perhaps we could squash this patch into the previous one, since both 
+> modify the CWSR allocation flags.
+[JZ] sure.
+>
+> Regards,
+> Philip
+>
+>>   	if (ret)
+>>   		return ret;
+>>   
+>
