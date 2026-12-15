@@ -2,90 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17B4E606A321
-	for <amd-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 09:32:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06DA6606A339
+	for <amd-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 09:46:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ko4ZQW7X
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EFK4PLIg
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8961210FCE1;
-	Tue, 15 Dec 2026 09:32:24 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 98AC910FCFA;
+	Tue, 15 Dec 2026 09:46:46 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BAF3110E5A6;
- Tue, 15 Dec 2026 09:32:08 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9735110FCFC;
+ Tue, 15 Dec 2026 09:46:40 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 3EC3961C72;
- Tue, 15 Dec 2026 09:32:08 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1797327128;
- b=d+b4Rss7i7gsN1YF1kH8lygyyfVmp4KhSUMNeaM5udV8/rzBAmW63Ckif7pUoQUBCRvl
- +0zXCEX+xnlXNkHFNm6X11CZIbKtSsKZBV9HAWeIYNcDXO9jpV1fiGcKrviD1VELn91yx
- dxEXA08NlYNiGgHuZq6YP58mnPrAbu8WQNHr4bmGFJ8YgNA47BGFnXt+DYul9+KFftM0L
- bi29QvIcrcR1tcH4pNWhb/nvkerBqfU8Pqy3WNwjOjLxDWnzpHTzYEWp1yF5NvIa6Mr2H
- hZHRuIVgZXEnMd2TxHodztO/aJuu4qBhrqZdiNPWGX+4BTuarcpFbeXutKsVN60nX+Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1797327128;
- h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
- Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
- X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
- X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=CYARxRdgjyRx24H+tS4+R+9s4RuTfMVDbwTiML0gNQQ=;
- b=dMHX/5opFKcMR0oj8BOhrFU3vWpNvcgC/AG8yrQ5O52Lz4btzCrN9wpWQm1az38DjXRx
- n1SWrczw38nR2d7v3kBbQiNuycHLh/iniolQttXdw2ekektGYrs3eXrn+TkIn8OzbaF++
- QLnE9q9lTdHr9x2aP4rzMgW8yTW0cliHj/Z3XPEhbVBOAPR85joN1GxKwak4UgEteWwdg
- mkzinpxJh2TC60mkKuzkpGwxpOK6V/fWAZtdb1zMAJAH1cSbq+TVEjqGH97cpv+noWi5e
- 4KBx4T6OHMC8RHHTqXm16rPyNUA707AHmsvwjLnhJ9BwIwI6O+iX3iD3DQ9i8vbWu6A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
- arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
- (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 40C371F01569;
- Tue, 15 Dec 2026 09:32:07 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id A3C4A611E4;
+ Tue, 15 Dec 2026 09:46:39 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EC691F01564;
+ Tue, 15 Dec 2026 09:46:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797327127;
- bh=CYARxRdgjyRx24H+tS4+R+9s4RuTfMVDbwTiML0gNQQ=;
- h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=ko4ZQW7XGhIW+yc+0LHJDcyev6vmWWIPuSV6R6AbeJUpAuu9rrnNQjpQfV1xnQKBE
- 7jDMyXCxBmSaJ2g20oUcdNnKXV3dFV/23js4oMKIt9yPwljv6CB16TQv9QTPLNfUGO
- EZItyIxO/4PrGK5rm0YXQLQ4hVXmXs/bh31R0dXKL57MSre+oQx+asq4JzmpAWqLHI
- +AbJMXWUvyAHkWO11K/WVHIgq9qPW9tslKcK17JpzD/0F7kD+w+8UQkyGA7cF5OPQi
- 2iwtEXK/FL9hJ3z153ljo/znxbhm9nrA3eOq3uUCf+MjiTXrtG7EvCrpQquwzTOI+1
- VKW0m2ynR+uMg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id C12D55408F;
- Tue, 15 Dec 2026 09:32:06 +0000 (UTC)
-From: Joshua Horne via B4 Relay <devnull+hornejd.etsu.edu@kernel.org>
-Date: Tue, 15 Dec 2026 04:30:47 -0500
-Subject: [PATCH v5 5/5] drm/amd/pm: stop disabling overdrive on Carrizo and
- Stoney
+ s=k20260515; t=1797327999;
+ bh=tBT7mL5eLGyzdOkVD8t+E9VVEMrl4n5jidNFyQQA4XQ=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=EFK4PLIg2MbHcgPTopasjUr6d/+tAhaPc4rr3Keazwcx7tu6UjanFxb/LpDMKE+iz
+ uGNzHAN4qPrC+VP1qHheOdyvB2jZU6nLtGe6LnJsnADY7eO7TqlhE948EMPNp7GtSA
+ OaM6CoC3JsOyPlYrTzNfPhXdN4lmE9yDwe4e2iqTrgFzVz3skFHHs0lgjf3n+ZRoFv
+ QbGD4/OsoHhA/BccNruVI9/yln1J2mzZ27Nwu3S1FH4VhUSCWSN+40Pp92vShPk9gj
+ fh2cellHiJrNr6p769CjYiPzNnj+6dsinIoYbCXJ/wM7HY4oSqsbvk25fQtgZ6b+tq
+ NJhY9H6rb0bxA==
+Message-ID: <sashiko-outbox-270331@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 4/5] drm/amd/pm: allow editing the smu8 overdrive
+ sclk table
+To: "Joshua Horne" <hornejd@etsu.edu>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
+In-Reply-To: <20261215-smu8-overdrive-v5-4-e67f37990220@etsu.edu>
+References: <20261215-smu8-overdrive-v5-0-e67f37990220@etsu.edu>
+ <20261215-smu8-overdrive-v5-4-e67f37990220@etsu.edu>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-smu8-overdrive-v5-5-e67f37990220@etsu.edu>
-References: <20261215-smu8-overdrive-v5-0-e67f37990220@etsu.edu>
-In-Reply-To: <20261215-smu8-overdrive-v5-0-e67f37990220@etsu.edu>
-To: Alex Deucher <alexander.deucher@amd.com>, 
- Kenneth Feng <kenneth.feng@amd.com>
-Cc: =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- =?utf-8?q?Timur_Krist=C3=B3f?= <timur.kristof@gmail.com>, 
- Lijo Lazar <lijo.lazar@amd.com>, Melissa Wen <mwen@igalia.com>, 
- amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, Joshua Horne <hornejd@etsu.edu>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797327124; l=1929;
- i=hornejd@etsu.edu; s=20261109; h=from:subject:message-id;
- bh=Zf0jn86JKDO6GCBscdwCMG/0Y1fKqx0BwqtPwHnywDo=;
- b=EwTvBdpfgjUpG1zuRxaNulaEEc7ZRDL4dxV3UXfwmcHOJ2EhOX2wCD0qemLsxgTaNcey1Eqi/
- W51kQFn46KwA/F1bkPWExNk+xIEoMh4a+CtaKSFRI3OWNYLfPgItoiD
-X-Developer-Key: i=hornejd@etsu.edu; a=ed25519;
- pk=HNOtiwerBbrJhfhzLHLxj3GDsUH9udRXflqnaI8sQmQ=
-X-Endpoint-Received: by B4 Relay for hornejd@etsu.edu/20261109 with
- auth_id=1469
-X-Original-From: Joshua Horne <hornejd@etsu.edu>
-Content-Transfer-Encoding: 7bit
+Date: Tue, 15 Dec 2026 09:46:38 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -95,62 +50,149 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: hornejd@etsu.edu
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Joshua Horne <hornejd@etsu.edu>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] drm/amd/pm: smu8_od_upload_sclk_table() mutates state before
+  upload succeeds
+- [Low] drm/amd/pm: smu8_od_upload_sclk_table() zero hard_min_clk
+  collides with 0
+--
 
-Commit b7e919b9403f ("drm/amd/pp: Disable OD feature on APU/Iceland")
-disabled overdrive on these APUs, which the smu8 backend did not
-implement then. Now that it does, let the PP_OVERDRIVE_MASK bit of
-amdgpu.ppfeaturemask decide.
+commit 8a51cd04d9934f78121aee320a2328b2afd10095
+Author: Joshua Horne <hornejd@etsu.edu>
 
-Document the pp_od_clk_voltage format for Carrizo and Stoney.
+drm/amd/pm: allow editing the smu8 overdrive sclk table
 
-Signed-off-by: Joshua Horne <hornejd@etsu.edu>
----
- drivers/gpu/drm/amd/pm/amdgpu_pm.c             | 7 +++++++
- drivers/gpu/drm/amd/pm/powerplay/hwmgr/hwmgr.c | 1 -
- 2 files changed, 7 insertions(+), 1 deletion(-)
+This commit implements the overdrive sclk editing, reset, and commit
+commands for Carrizo and Stoney via pp_od_clk_voltage.  Committed sclk
+levels are applied to the power states and dependency tables and uploaded
+to the SMU on the next power state readjustment.
 
-diff --git a/drivers/gpu/drm/amd/pm/amdgpu_pm.c b/drivers/gpu/drm/amd/pm/amdgpu_pm.c
-index 48c52ac0fc77..12d178591c4b 100644
---- a/drivers/gpu/drm/amd/pm/amdgpu_pm.c
-+++ b/drivers/gpu/drm/amd/pm/amdgpu_pm.c
-@@ -705,6 +705,13 @@ static ssize_t amdgpu_set_pp_table(struct device *dev,
-  * "c" (commit) to the file to commit your changes.  If you want to reset to the
-  * default power levels, write "r" (reset) to the file to reset them.
-  *
-+ * < For Carrizo and Stoney APUs >
-+ *
-+ * As for Vega10 and previous ASICs, for the engine clock only: there is
-+ * no OD_MCLK, no mclk range in OD_RANGE and no "m" command. The voltages
-+ * are those of the graphics (VDDGFX) rail. A clock is rounded down to one
-+ * the hardware can generate; OD_SCLK shows the result.
-+ *
-  *
-  * < For Vega20 and newer ASICs >
-  *
-diff --git a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/hwmgr.c b/drivers/gpu/drm/amd/pm/powerplay/hwmgr/hwmgr.c
-index 4d553be56396..1567b8fa2a6b 100644
---- a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/hwmgr.c
-+++ b/drivers/gpu/drm/amd/pm/powerplay/hwmgr/hwmgr.c
-@@ -120,7 +120,6 @@ int hwmgr_early_init(struct pp_hwmgr *hwmgr)
- 		break;
- 	case AMDGPU_FAMILY_CZ:
- 		adev->pm.pp_feature &= ~PP_GFXOFF_MASK;
--		hwmgr->od_enabled = false;
- 		hwmgr->smumgr_funcs = &smu8_smu_funcs;
- 		hwmgr->feature_mask &= ~PP_GFXOFF_MASK;
- 		smu8_init_function_pointers(hwmgr);
+> diff --git a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c b/driver=
+s/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c
+> index f8428c24fa716..c89058083392b 100644
+> --- a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c
+> +++ b/drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c
+> @@ -864,10 +864,97 @@ static int smu8_update_low_mem_pstate(struct pp_hwm=
+gr *hwmgr, const void *input)
+>  	return 0;
+>  }
+> =20
+> +static void smu8_populate_umdpstate_clocks(struct pp_hwmgr *hwmgr);
 
--- 
-2.56.1
+[ ... ]
 
+> +static int smu8_od_upload_sclk_table(struct pp_hwmgr *hwmgr)
+> +{
+> +	struct smu8_hwmgr *data =3D hwmgr->backend;
+> +	const struct phm_odn_clock_levels *od =3D &data->od_commit_sclk;
+> +	struct phm_clock_voltage_dependency_table *vddc_table =3D
+> +				hwmgr->dyn_state.vddc_dependency_on_sclk;
+> +	struct phm_clock_voltage_dependency_table *vdd_gfx_table =3D
+> +				hwmgr->dyn_state.vdd_gfx_dependency_on_sclk;
+> +	struct pp_power_state *ps;
+> +	uint32_t i;
+> +	int ret;
+> +
+> +	/* the power states refer to the levels by clock, update them first */
+> +	ps =3D hwmgr->ps;
+> +	for (i =3D 0; i < hwmgr->num_ps; i++) {
+> +		smu8_od_update_power_state(hwmgr, ps);
+> +		ps =3D (struct pp_power_state *)
+> +			((unsigned long)ps + hwmgr->ps_size);
+> +	}
+> +	smu8_od_update_power_state(hwmgr, hwmgr->current_ps);
+> +	smu8_od_update_power_state(hwmgr, hwmgr->request_ps);
+> +
+> +	/* only GfxVid is edited, GnbVid keeps its VBIOS value */
+> +	for (i =3D 0; i < od->num_of_pl; i++) {
+> +		vddc_table->entries[i].clk =3D od->entries[i].clock;
+> +		vdd_gfx_table->entries[i].clk =3D od->entries[i].clock;
+> +		vdd_gfx_table->entries[i].v =3D
+> +			convert_to_vid(od->entries[i].vddc);
+> +	}
+> +
+> +	smu8_populate_umdpstate_clocks(hwmgr);
+> +
+> +	/*
+> +	 * The SMU gets the display minimum as a level index, which may differ
+> +	 * in the new table: make smu8_update_sclk_limit() send it again.
+> +	 */
+> +	data->sclk_dpm.hard_min_clk =3D 0;
 
+[Severity: Low]
+Can resetting data->sclk_dpm.hard_min_clk to 0 skip updating
+PPSMC_MSG_SetSclkHardMin when min_core_set_clock is also 0?
+
+smu8_update_sclk_limit() only sends PPSMC_MSG_SetSclkHardMin when
+data->sclk_dpm.hard_min_clk !=3D clock.  If the SMU holds a non-zero
+SclkHardMin and hwmgr->display_config->min_core_set_clock drops to 0
+(for example via dm_pp_apply_display_requirements() before
+amdgpu_dpm_compute_clocks() takes adev->pm.mutex), smu8_update_sclk_limit()
+sees 0 =3D=3D 0 and skips sending PPSMC_MSG_SetSclkHardMin(0).
+
+When DPM is not in AMD_DPM_FORCED_LEVEL_AUTO, smu8_phm_unforce_dpm_levels()
+does not overwrite hard_min_clk, leaving the SMU stuck at the old SCLK
+floor until min_core_set_clock becomes non-zero again.  Using an invalid
+sentinel like U32_MAX avoids colliding with 0.
+
+> +
+> +	/*
+> +	 * If the SMU did not get the new table, keep the update pending so
+> +	 * that smu8_set_power_state_tasks() tries again.
+> +	 */
+> +	ret =3D smu8_upload_pptable_to_smu(hwmgr);
+> +	if (!ret)
+> +		data->od_update_pending =3D false;
+> +
+> +	return ret;
+> +}
+> +
+>  static int smu8_set_power_state_tasks(struct pp_hwmgr *hwmgr, const void=
+ *input)
+>  {
+> +	struct smu8_hwmgr *data =3D hwmgr->backend;
+>  	int ret =3D 0;
+> =20
+> +	if (data->od_update_pending) {
+> +		ret =3D smu8_od_upload_sclk_table(hwmgr);
+> +		if (ret)
+> +			return ret;
+> +	}
+> +
+>  	smu8_update_sclk_limit(hwmgr);
+>  	smu8_set_deep_sleep_sclk_threshold(hwmgr);
+>  	smu8_set_watermark_threshold(hwmgr);
+
+[Severity: Medium]
+Can a failed smu8_upload_pptable_to_smu() leave driver state out of sync
+with the SMU?
+
+smu8_od_upload_sclk_table() overwrites hwmgr->ps, current_ps, request_ps,
+vddc_dependency_on_sclk, vdd_gfx_dependency_on_sclk, pstate_sclk, and
+hard_min_clk before calling smu8_upload_pptable_to_smu(), with no rollback
+if it fails (for example, -ENOMEM in amdgpu_atom_execute_table_locked()
+via atomctrl_get_engine_pll_dividers_kong()).
+
+On error, smu8_set_power_state_tasks() returns early and skips
+smu8_update_sclk_limit(), but power_state_management() discards the return
+value of phm_set_power_state().  Userspace sees success while the SMU
+still uses the old table, and the following phm_force_dpm_levels() looks
+up stale soft_min_clk/soft_max_clk values in the mutated
+vddc_dependency_on_sclk table and selects the wrong DPM level index.
+
+Validating or building the SMU table before mutating the driver state, or
+rolling back the updates on error, would keep the driver and SMU in sync.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-smu8-overd=
+rive-v5-0-e67f37990220@etsu.edu?part=3D4
