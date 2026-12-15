@@ -2,42 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BAB6606A31D
-	for <amd-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 21:21:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AEC4606A31D
+	for <amd-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 21:21:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=NLrR3xMM
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=G6hnAvDe
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2B5041122E1;
-	Tue, 15 Dec 2026 21:21:44 +0000 (UTC)
-Received: from PH8PR06CU001.outbound.protection.outlook.com
- (mail-westus3azon11012030.outbound.protection.outlook.com [40.107.209.30])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C707D1122DC
- for <amd-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 21:21:35 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id EC3181122DA;
+	Tue, 15 Dec 2026 21:21:45 +0000 (UTC)
+Received: from PH0PR06CU001.outbound.protection.outlook.com
+ (mail-westus3azon11011029.outbound.protection.outlook.com [40.107.208.29])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5DD3A1122E1
+ for <amd-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 21:21:37 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=v83cQTjZHR1O9Rtz92A8+U5/T3PfUzVtnum2Ydw24bPM0ayiu16lMIE4Q6n0ONSEraUGhcwsBaq4vOhZDn+54R2SspPBMffCUxyGsYfatbnB+3L6x1lRlJ58sCqiZXB9eRCsyYtErYHxlJanmSGbJZ8WMJb/M6WTiVNcbvkDyXPTmrv8Zho78oSVmvvbpyD/UZVgr4NJ+olSlOi4KefU/0n9b137chtyBiImQiWw3bGicpLWjBqDiO1aHcOneyeISP7EH/femff53axEc4JO6wfV3xh2AJNuHMAet5dBp59nsVFLwRdSZ+pNj280Ygwvr2o6ZNFJssKXSpBY+YPR3Q==
+ b=JMKqTeYwMgcdXwo8giBhk3z1dBFiqqYUpZ+V1D9RukPrLnDyoJV2EWT7TwDwkQsLPlgFHxXwy+LJenItFWSotjP6HxmYicZ0xQAYBL3I+BnPyidGDThMVvGJNvSb5NM/vh7/22Cg1EI+sr3AXCZa5mOt7qNMTuDrD81cDkMdXWGb6gH5W+8+c2kcgch7a0TVkLT1uJ/0T4P5JOGuD75sJk2k4H2rL55kGaKVYZ5vPrWFVTqbfUxYAzQ5utjQFrthfprOTDz75+52SdPtxYtr4obs9t+RH+UkmAaJp0rchMG32L1+qXNEAfMItNqReJ/ImL57JHamLPGlzSK0Z10DAg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=JuCQFBClDvZKAcD+y1yIyB9xji8N//AcXeENgG2YLV8=;
- b=R+eI2rprTVRaD2oZDgJutZT7ikzn/N2tGkVW3hnubzG7oGHKO7klogiVlvVsvjChVWtVRdXKRPm7/fYIVpkk99HthXfdGHvrqMmbKG/JOYx7Cuys19sjo0AzSJpLDLCB2WFYuhxg5k75juuayc4rv21uaXuTKfkajx8gtJ80rNWWIpc9uXBWnDVOIHYJuRHnaaq5OsMG4OePZCJVZQXVaPw2vOMjpQFCydQUupxdiQWKU/i2j2pbD8glfKJgmBYZ/X7jG/H3KJ7ECOrwJanofzAq4saYTQMgBlMmMAum6v9dUteeyWCnAvDwo6OamCOVTINHFvoLjy/J9x/zC/tXLg==
+ bh=lX5887DuNAn6hiw4FIFKxw5fw0MavYmPeRfdAyxegs8=;
+ b=iYdUa8SigkxKftrt1s5/Le7wzp0R4Az30LD69hbO/NnDpAYyhOgmnB8/9HFxle3VM5i0+tcB6KcFdg+Q9FJZ75WxANGK7OhZZDPv4WpqgsAAnQ0rT+QgiaGji5RyzvmUiDPmE94H1/4J7cueTJ/TtEZAK+wF7MqMOgkKeb2Wa585fVkjapgjckEM2y+dgz9COHiL3EGjKwBmu9psSaIX6R/H4Q86g9GymN3LS4sIL9B/38sG3JVnAJZ+nwlspEtZPVuO6F3jH7rKwn0oqKwxiXGAT5diHgYoKhNduoX2ShuIqXSGKmU57+5NehjJvMJ4q07tu5/BhZdzUKHUzoRbhg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=JuCQFBClDvZKAcD+y1yIyB9xji8N//AcXeENgG2YLV8=;
- b=NLrR3xMMLrq1iWN7D3EHtAkVCokLTrxLmtPob2dbmpv5Ie6GhlCTxQTPAVOZIn4J2hZIJIOGYirD8Q+MlgjYpFq6azFgrKOB5y52QwK1I8q2boWz3OoJj7hbsvk6YhLPVvgnGzQiquSR/T2u/AsSKULR+KFWPDwR6uVNaeqT2mY=
-Received: from BY3PR05CA0049.namprd05.prod.outlook.com (2603:10b6:a03:39b::24)
- by MW5PR12MB5652.namprd12.prod.outlook.com (2603:10b6:303:1a0::15)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Tue, 15 Dec
- 2026 21:21:32 +0000
+ bh=lX5887DuNAn6hiw4FIFKxw5fw0MavYmPeRfdAyxegs8=;
+ b=G6hnAvDecFmmSsFDnQ4T2TNjuzWIeBGVdYao3O81un3aZ34e0vbr0Ewqp/SLs5UeVGmQV97nRjjpVSubPCO2yJHWh/psHucS6Ahb8QBUKfAPrb83d2zu2AAOuZO+F3cwr+UWWfqrXHk++RjE2aNKAZbH/EyGtzUxVUlr0D3jNOA=
+Received: from BY3PR05CA0032.namprd05.prod.outlook.com (2603:10b6:a03:39b::7)
+ by DM4PR12MB6231.namprd12.prod.outlook.com (2603:10b6:8:a6::18) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.19; Tue, 15 Dec
+ 2026 21:21:28 +0000
 Received: from MWH0EPF000DD30E.namprd05.prod.outlook.com
- (2603:10b6:a03:39b:cafe::56) by BY3PR05CA0049.outlook.office365.com
- (2603:10b6:a03:39b::24) with Microsoft SMTP Server (version=TLS1_3,
+ (2603:10b6:a03:39b:cafe::5e) by BY3PR05CA0032.outlook.office365.com
+ (2603:10b6:a03:39b::7) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.4 via Frontend Transport; Tue, 15
- Dec 2026 21:21:31 +0000
+ Dec 2026 21:21:28 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com;
  dkim=none (message not signed)
@@ -48,54 +48,54 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
 Received: from satlexmb09.amd.com (165.204.84.17) by
  MWH0EPF000DD30E.mail.protection.outlook.com (10.167.249.6) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Tue, 15 Dec 2026 21:21:31 +0000
+ 15.21.731.6 via Frontend Transport; Tue, 15 Dec 2026 21:21:28 +0000
 Received: from ruijing-dev0.amd.com (10.180.168.240) by satlexmb09.amd.com
  (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 15 Dec
- 2026 15:21:28 -0600
+ 2026 15:21:25 -0600
 From: Ruijing Dong <ruijing.dong@amd.com>
 To: <amd-gfx@lists.freedesktop.org>
 CC: <Christian.Koenig@amd.com>, <alexander.deucher@amd.com>,
  <leo.liu@amd.com>, <Boyuan.Zhang@amd.com>, <David.Wu3@amd.com>,
  <benjamin.cheng@amd.com>, <yinjie.yao@amd.com>, <ruijing.dong@amd.com>,
- =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>
-Subject: [PATCH v9 5/9] drm/amdgpu: add ring ib_begin/ib_end callbacks
-Date: Tue, 15 Dec 2026 16:20:51 -0500
-Message-ID: <20261215212055.2966004-6-ruijing.dong@amd.com>
+ Suresh Guttula <suresh.guttula@amd.com>
+Subject: [PATCH v9 2/9] drm/amd/pm: add NVE slice power control for SMU 15.0.5
+Date: Tue, 15 Dec 2026 16:20:48 -0500
+Message-ID: <20261215212055.2966004-3-ruijing.dong@amd.com>
 X-Mailer: git-send-email 2.55.0.193.g27ea71069a
 In-Reply-To: <20261215212055.2966004-1-ruijing.dong@amd.com>
 References: <20261215212055.2966004-1-ruijing.dong@amd.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb09.amd.com
  (10.181.42.218)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MWH0EPF000DD30E:EE_|MW5PR12MB5652:EE_
-X-MS-Office365-Filtering-Correlation-Id: 54931201-af61-414a-03e7-08df5af163e0
+X-MS-TrafficTypeDiagnostic: MWH0EPF000DD30E:EE_|DM4PR12MB6231:EE_
+X-MS-Office365-Filtering-Correlation-Id: ba7434b8-c7d9-4e72-faf8-08df5af161ba
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|36860700016|1800799024|376014|82310400026|22082099003|18002099003|261009223027099003|10067099003|261021123027099003|261021121427099003|261102123227099003|261022075727099003|261026121527099003|6133799003|5023799004|11063799006|56012099006;
-X-Microsoft-Antispam-Message-Info: 4EuF5cxjyKfCQtcvIJPf6rpzOOOM4hPlfOKhvMumnWSXsasek2d3OPvk+fz7h+9Xpx00tHe1roTOkE/FYIifiFZ3C3aoREY74jaRGlVXd8Di/AWkMjjYNjWpaGjyuAbNRqbAtqfYbgjDg8tGqsVUV76SQdeBIrDKxups0Oihs67+5oTQ+NPm5ORpxDdZbzvIrD+u8uG2rEcuPHFHsgAjGLqJi8EJFoJzddnmNiLAId4ee0XbPeq7bnb+j/wV3V6D6ylDFvefPiEHzbWqXTx5E3+TNhFnpH7vB4GtUpl4RqrSJ9iMSqli+Fvi9K3VzlqTuS9iqP/GzB2nff/vER+nSUUS0i3xi5J/BgJQXMo2KuokpxQvwT4/nIHolP8U0zlnwyGbcGA+ETO0T9VMKheAXX6VmgOu9hMWAZBhMACpewbG6kh8JZLUkjs7WBZbDQxLm/14qBJkrMQYy/g2rhjwC6YfQGpqZPukbCCk4QKRfuIP8owik4vrtIVgQgXqYzWYvAswL/gJ2xEhkTtEE1WM5TbDKnqujI3kEdQUIvXXMLrhfsj4L9m/666ri9K3dyYoXjX3Js//CgFcnnxHMDwj2R+4/Bb2Wvw5HAu5PJGtsyqLi/9AEER4bmlX3lkViiFCDSh5PxIZEppNBC3xDKQzY49SEZOIi/KQgb8/Mm83kzmdNBXrazB8xIK0NlE+JhXjp1m4sX+yKoj1l8Cqg+EPdw==
+ ARA:13230040|1800799024|23010399003|36860700016|82310400026|376014|18002099003|22082099003|6133799003|56012099006|261102123227099003|261026121527099003|261026140227099003|11063799006|261021121427099003|261021123027099003|261022105027099003|261009223027099003|261028144727099003|10067099003;
+X-Microsoft-Antispam-Message-Info: Y6J5LVYW0+n+GTuSfBq9U1SI93XRmplBup8XPZNZiXiDH1Bi9vKqgIL/QuXmTsEewYx/63bmhpehaOWnY2Mk0lMkg8blPlZPjcA2GyK4zRbFgLaRk5Stk8WiHrjKvyaaLKNncznmLnMtGQ6GycWXnQTYmA29xzNjqY8QkO9N4W/uhHlK5effy+4sLrsCG3J1grOMmuk7wY48o2fn67cpC1QVXhNd6xjGhGags8hFoeiqQ4/yrI+6dxif3WGfhlnC6tOwcjeE5TfQitheVlHfm8aO3630TtheH/U+g8Wj8vZbFDIllQRi08Yks6aP+9hRFnmIM/705SWi55qrwDWa7so9VQGedpb5g9ZSQQzSYe0xB5GeFmHfIEcVua8Sv8Xr8BIXUB71z8Vfwpd9l7b/03j7ur1tAopNCpEfTQ4JdOYHQYVJte4UT1sKeH2XzgqvLOseKhWLG8MT6gNzbQk46X6rkmZJmBg0NPgPpArEVGesa+A9b4DS81W/H+FEfdHZT8IQTAlI95mWkRWKAg3UGWVnqGSX0xT45R5PC2Ixmx79K7gcledZMjL8mN1IH/GKJtNiz/T1yMnztGjGibkLdrT2DhwQ2HsHfcCDpXfgnu+a3Bm7VQqUfBlcgTwfzeBnxLpsRm3Hh2dO4HeKPml87oWcD86GtDvkOaGxtWVv8KYgIRoWKbBH3sq+1dfq8zpUcOwTSagStdEFWujOUYNhdA==
 X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:satlexmb09.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(23010399003)(36860700016)(1800799024)(376014)(82310400026)(22082099003)(18002099003)(261009223027099003)(10067099003)(261021123027099003)(261021121427099003)(261102123227099003)(261022075727099003)(261026121527099003)(6133799003)(5023799004)(11063799006)(56012099006);
+ SFS:(13230040)(1800799024)(23010399003)(36860700016)(82310400026)(376014)(18002099003)(22082099003)(6133799003)(56012099006)(261102123227099003)(261026121527099003)(261026140227099003)(11063799006)(261021121427099003)(261021123027099003)(261022105027099003)(261009223027099003)(261028144727099003)(10067099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: sJLEgd+svw7qpQaUTJG07JfxovMyOiSHBZMOrlqBR9bx9ZwfU6jfJ2D3y4NJPqGZWGsbhyzvgMZP/tIguBJMFdFmF2wbpHXwEOlLJyzvaFbzShn3TkBtOXGJug/GQokjfuhZZAt54bPNXd5ZT3WM4gUQ3mKTWjQrg6sP+8OTuem1CL7uQID6ayP3w6DoPBVthJJYg029OXXLqN/aTwYncDEUjiIKJX+yVy5m+3nPgaQeKmZfIEfbYFVPpxLqciNf7cIDeGOdxsMWvIbvlouWm9/jl8cogPK6icpxlphSYm9i0CFA9b7+c0rj3rmh7B36aZ342UnvURzsKFH3JqEtMOFlfwWSCnZhMNuYF6CIa3Fs6iYf2QGv6aV0Jeo7DIOaIEpmEFmP47iYb9iOC3edC+TvtgLML6oCTkpu6+JgGpP6IPkHa6KOFc6BGCQZ/9Cv
+X-MS-Exchange-AntiSpam-MessageData-0: dOvekm4GIxGtEoTz7cqKOpc3wdxd9xrooIr2mcgPfBbc+DmxAOJm81HG3CC26v6M5+Lh/7yWRbat/M1JX6O+s15zjoYkGF3xgjhu5rWKq3jpk3fYNSQC294pOOCu6YXjq3uPVZV/iwBlO07BWe5KLZ/l8M1KnXmXeDj95sVsoPHjaEzcKEEuJV5pIxlvwRD5RG03/ivTb6qx8aJoyogVm8kryeeetWx70jHHfq8BiCsGyVgnbpy1Iznnhr2vogXZyfpXJq/kwOXwzu60jDuEsOcD0Pou5MqYbroJhFOECtJC4ObPxbZsfCpIwvnEQt2PnwxP6GtG5b4RN7VaxlWWvow/BSSdYeafjJ8P70Z850E7YYmT4ZxTwaOxQESjuaTzQsjUmfJ0AYF2IbdkKxkmsrhEfizD1tmyq6wwyO/01w+u2/IBI8T2k4+Ey4Jz/DnR
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 21:21:31.7729 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 54931201-af61-414a-03e7-08df5af163e0
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 21:21:28.1725 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: ba7434b8-c7d9-4e72-faf8-08df5af161ba
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
  Helo=[satlexmb09.amd.com]
 X-MS-Exchange-CrossTenant-AuthSource: MWH0EPF000DD30E.namprd05.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW5PR12MB5652
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR12MB6231
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -113,97 +113,268 @@ X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add optional ib_begin()/ib_end() ring callbacks, invoked from
-amdgpu_ring_ib_begin()/amdgpu_ring_ib_end(), so a ring can emit
-engine-specific packets around a submission's IB sequence. ib_begin()
-also takes the job's vmid for per-job state.
+Add the TurnOnNve (0x27), TurnOffNve (0x28), SetSoftMinNve (0x0D) and
+SetSoftMaxNve (0x14) messages. TurnOnNve takes the ENC, DEC and base
+clocks in MHz, and 0 leaves a slice unchanged. TurnOffNve takes the
+mask of the slices that turn off.
 
-No ring implements these yet; NVE wires them up in a later change.
+The SMU 15.0.5 clocks are NVEClk1 = ENC, NVEClk2 = DEC and NVEClk3 =
+base. Map the logical slices to them and read the clock levels from
+the driver info table. NVE DPM is bit 67 of the feature mask, so read
+three dwords of it.
 
-Acked-by: Christian König <christian.koenig@amd.com>
+Turn the slices off in two steps: the ENC and DEC slices first, then
+the base slice alone. A single TurnOffNve with every slice set removes
+the NVE power rail, and a later TurnOnNve does not always bring it back.
+
+Signed-off-by: Suresh Guttula <suresh.guttula@amd.com>
 Signed-off-by: Ruijing Dong <ruijing.dong@amd.com>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_ib.c   | 2 +-
- drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c | 8 +++++++-
- drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h | 5 ++++-
- drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c   | 2 +-
- 4 files changed, 13 insertions(+), 4 deletions(-)
+v4:
+- clear the feature mask before it is filled
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ib.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ib.c
-index ae028eeacaed..5df89cbe7e21 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ib.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ib.c
-@@ -204,7 +204,7 @@ int amdgpu_ib_schedule(struct amdgpu_ring *ring, struct amdgpu_job *job,
+ .../inc/pmfw_if/smu15_driver_if_v15_0_0.h     | 13 +--
+ .../pm/swsmu/inc/pmfw_if/smu_v15_0_0_pmfw.h   |  3 +
+ .../pm/swsmu/inc/pmfw_if/smu_v15_0_0_ppsmc.h  |  6 +-
+ .../drm/amd/pm/swsmu/smu15/smu_v15_0_0_ppt.c  | 95 +++++++++++++++++--
+ 4 files changed, 102 insertions(+), 15 deletions(-)
+
+diff --git a/drivers/gpu/drm/amd/pm/swsmu/inc/pmfw_if/smu15_driver_if_v15_0_0.h b/drivers/gpu/drm/amd/pm/swsmu/inc/pmfw_if/smu15_driver_if_v15_0_0.h
+index 94932d8f3e61..c99ab2743738 100644
+--- a/drivers/gpu/drm/amd/pm/swsmu/inc/pmfw_if/smu15_driver_if_v15_0_0.h
++++ b/drivers/gpu/drm/amd/pm/swsmu/inc/pmfw_if/smu15_driver_if_v15_0_0.h
+@@ -101,6 +101,7 @@ typedef struct {
+ #define NUM_DPPCLK_DPM_LEVELS     8
+ #define NUM_SOCCLK_DPM_LEVELS     8
+ #define NUM_VCN_DPM_LEVELS        8
++#define NUM_NVE_DPM_LEVELS        8
+ #define NUM_SOC_VOLTAGE_LEVELS    8
+ #define NUM_VPE_DPM_LEVELS        8
+ #define NUM_FCLK_DPM_LEVELS       8
+@@ -166,19 +167,19 @@ typedef struct {
  
- 	/* IB sequence */
- 	af->ib_wptr = ring->wptr;
--	amdgpu_ring_ib_begin(ring);
-+	amdgpu_ring_ib_begin(ring, vmid);
+ 	uint8_t  NumMemPstatesEnabled;
+ 	uint8_t  NumFclkLevelsEnabled;
+-	uint8_t  Spare1;
+-	uint8_t  Spare2;
++	uint8_t  NumNVEClk1LevelsEnabled;
++	uint8_t  NumNVEClk2LevelsEnabled;
  
- 	if (ring->funcs->insert_start)
- 		ring->funcs->insert_start(ring);
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
-index 411c74802d20..ba09c8760bf8 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
-@@ -861,14 +861,20 @@ int amdgpu_ring_init_mqd(struct amdgpu_ring *ring)
- 	return mqd_mgr->init_mqd(adev, ring->mqd_ptr, &prop);
- }
+-	uint8_t  Spare3;
++	uint8_t  NumNVEClk3LevelsEnabled;
+ 	uint8_t  Spare4;
+ 	uint8_t  Spare5[2];
  
--void amdgpu_ring_ib_begin(struct amdgpu_ring *ring)
-+void amdgpu_ring_ib_begin(struct amdgpu_ring *ring, unsigned int vmid)
- {
-+	if (ring->funcs->ib_begin)
-+		ring->funcs->ib_begin(ring, vmid);
+ 	uint32_t MinGfxClk;
+ 	uint32_t MaxGfxClk;
+ 
+-	uint32_t Spare6[8];
+-	uint32_t Spare7[8];
+-	uint32_t Spare8[8];
++	uint32_t NVEClk1Clocks[NUM_NVE_DPM_LEVELS]; /* ENC */
++	uint32_t NVEClk2Clocks[NUM_NVE_DPM_LEVELS]; /* DEC */
++	uint32_t NVEClk3Clocks[NUM_NVE_DPM_LEVELS]; /* base */
+ 	uint32_t Spare9[8];
+ } DpmClocks_t_v15_0_5;
+ 
+diff --git a/drivers/gpu/drm/amd/pm/swsmu/inc/pmfw_if/smu_v15_0_0_pmfw.h b/drivers/gpu/drm/amd/pm/swsmu/inc/pmfw_if/smu_v15_0_0_pmfw.h
+index c3b67ffa1bfa..501debb6ed95 100644
+--- a/drivers/gpu/drm/amd/pm/swsmu/inc/pmfw_if/smu_v15_0_0_pmfw.h
++++ b/drivers/gpu/drm/amd/pm/swsmu/inc/pmfw_if/smu_v15_0_0_pmfw.h
+@@ -98,6 +98,9 @@
+ #define FEATURE_MMHUB_PG_BIT                63
+ #define NUM_FEATURES                        64
+ 
++/* 15.0.5: feature mask is 128 bits. Bit 67 is NVE DPM. */
++#define FEATURE_NVE_DPM_BIT                 67
 +
- 	if (ring->is_sw_ring)
- 		amdgpu_sw_ring_ib_begin(ring);
+ // Firmware Header/Footer
+ struct SMU_Firmware_Footer {
+   uint32_t Signature;
+diff --git a/drivers/gpu/drm/amd/pm/swsmu/inc/pmfw_if/smu_v15_0_0_ppsmc.h b/drivers/gpu/drm/amd/pm/swsmu/inc/pmfw_if/smu_v15_0_0_ppsmc.h
+index 9f627b5fef5b..bad04debc8f2 100644
+--- a/drivers/gpu/drm/amd/pm/swsmu/inc/pmfw_if/smu_v15_0_0_ppsmc.h
++++ b/drivers/gpu/drm/amd/pm/swsmu/inc/pmfw_if/smu_v15_0_0_ppsmc.h
+@@ -103,7 +103,11 @@
+ #define PPSMC_MSG_GetMetricsTableVersion        0x22
+ #define PPSMC_MSG_GetMetricsTableLogSample      0x23
+ #define PPSMC_MSG_GetMetricsTableLogDramAddr    0x24
+-#define PPSMC_Message_Count                     0x25 ///< Total number of PPSMC messages
++#define PPSMC_MSG_SetSoftMinNve                 0x0D ///< 15.0.5: soft min; arg = slice << 16 | MHz
++#define PPSMC_MSG_SetSoftMaxNve                 0x14 ///< 15.0.5: soft max; arg = slice << 16 | MHz
++#define PPSMC_MSG_TurnOnNve                     0x27 ///< 15.0.5: on; args = ENC, DEC, base MHz
++#define PPSMC_MSG_TurnOffNve                    0x28 ///< 15.0.5: off; arg0 = slice mask
++#define PPSMC_Message_Count                     0x29 ///< Total number of PPSMC messages
+ /** @}*/
+ 
+ /**
+diff --git a/drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0_0_ppt.c b/drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0_0_ppt.c
+index facb7ddf904c..89be1158d69f 100644
+--- a/drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0_0_ppt.c
++++ b/drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0_0_ppt.c
+@@ -125,6 +125,10 @@ static struct cmn2asic_msg_mapping smu_v15_0_0_message_map[SMU_MSG_MAX_COUNT] =
+ 	MSG_MAP(GetMetricsTableVersion,         PPSMC_MSG_GetMetricsTableVersion,		1),
+ 	MSG_MAP(GetMetricsTableLogSample,       PPSMC_MSG_GetMetricsTableLogSample,		1),
+ 	MSG_MAP(GetMetricsTableLogDramAddr,     PPSMC_MSG_GetMetricsTableLogDramAddr,	1),
++	MSG_MAP(TurnOnNve,                      PPSMC_MSG_TurnOnNve,				1),
++	MSG_MAP(TurnOffNve,                     PPSMC_MSG_TurnOffNve,				1),
++	MSG_MAP(SetSoftMinNve,                  PPSMC_MSG_SetSoftMinNve,			1),
++	MSG_MAP(SetSoftMaxNve,                  PPSMC_MSG_SetSoftMaxNve,			1),
+ };
+ 
+ static struct cmn2asic_mapping smu_v15_0_0_feature_mask_map[SMU_FEATURE_COUNT] = {
+@@ -157,6 +161,7 @@ static struct cmn2asic_mapping smu_v15_0_0_feature_mask_map[SMU_FEATURE_COUNT] =
+ 	FEA_MAP(CPPC),
+ 	FEA_MAP(DF_CSTATES),
+ 	FEA_MAP(ATHUB_PG),
++	[SMU_FEATURE_DPM_NVE_BIT] = {1, FEATURE_NVE_DPM_BIT},
+ };
+ 
+ static struct cmn2asic_mapping smu_v15_0_0_table_map[SMU_TABLE_COUNT] = {
+@@ -338,12 +343,39 @@ static int smu_v15_0_0_update_table(struct smu_context *smu,
+ 	return 0;
  }
  
- void amdgpu_ring_ib_end(struct amdgpu_ring *ring)
- {
-+	if (ring->funcs->ib_end)
-+		ring->funcs->ib_end(ring);
++static void smu_v15_0_5_init_nve_levels(struct smu_context *smu)
++{
++	DpmClocks_t_v15_0_5 *t = smu->smu_table.clocks_table;
++	/* Slice order matches PMFW: NVEClk1 = ENC, NVEClk2 = DEC, NVEClk3 = base. */
++	const uint32_t *clk[SMU_NVE_NUM_SLICES] = {
++		t->NVEClk1Clocks, t->NVEClk2Clocks, t->NVEClk3Clocks,
++	};
++	const uint8_t lvl[SMU_NVE_NUM_SLICES] = {
++		t->NumNVEClk1LevelsEnabled, t->NumNVEClk2LevelsEnabled,
++		t->NumNVEClk3LevelsEnabled,
++	};
 +
- 	if (ring->is_sw_ring)
- 		amdgpu_sw_ring_ib_end(ring);
++	/* SMU 15.0.5: NVEClk1 = ENC, NVEClk2 = DEC, NVEClk3 = base */
++	static const uint8_t slot[SMU_NVE_NUM_SLICES] = {
++		[AMD_NVE_SLICE_IDX_BASE] = 2,
++		[AMD_NVE_SLICE_IDX_ENC]  = 0,
++		[AMD_NVE_SLICE_IDX_DEC]  = 1,
++	};
++
++	smu_v15_0_init_nve_slices(smu, clk, lvl, NUM_NVE_DPM_LEVELS, slot);
++}
++
+ static int smu_v15_0_0_set_default_dpm_tables(struct smu_context *smu)
+ {
+ 	struct smu_table_context *smu_table = &smu->smu_table;
++	int ret;
+ 
+-	return smu_v15_0_0_update_table(smu, SMU_TABLE_DPMCLOCKS, 0,
+-				    smu_table->clocks_table, false);
++	ret = smu_v15_0_0_update_table(smu, SMU_TABLE_DPMCLOCKS, 0,
++				       smu_table->clocks_table, false);
++	if (!ret && amdgpu_ip_version(smu->adev, MP1_HWIP, 0) == IP_VERSION(15, 0, 5))
++		smu_v15_0_5_init_nve_levels(smu);
++
++	return ret;
  }
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h
-index 78fddae54f1d..60779b9cc12d 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h
-@@ -269,6 +269,9 @@ struct amdgpu_ring_funcs {
- 	int (*test_ib)(struct amdgpu_ring *ring, long timeout);
- 	/* insert NOP packets */
- 	void (*insert_nop)(struct amdgpu_ring *ring, uint32_t count);
-+	void (*ib_begin)(struct amdgpu_ring *ring,
-+			 unsigned int vmid);
-+	void (*ib_end)(struct amdgpu_ring *ring);
- 	void (*insert_start)(struct amdgpu_ring *ring);
- 	void (*insert_end)(struct amdgpu_ring *ring);
- 	/* pad the indirect buffer to the necessary number of dw */
-@@ -463,7 +466,7 @@ struct amdgpu_ring {
  
- unsigned int amdgpu_ring_max_ibs(enum amdgpu_ring_type type);
- int amdgpu_ring_alloc(struct amdgpu_ring *ring, unsigned ndw);
--void amdgpu_ring_ib_begin(struct amdgpu_ring *ring);
-+void amdgpu_ring_ib_begin(struct amdgpu_ring *ring, unsigned int vmid);
- void amdgpu_ring_ib_end(struct amdgpu_ring *ring);
- void amdgpu_ring_ib_on_emit_cntl(struct amdgpu_ring *ring);
- void amdgpu_ring_ib_on_emit_ce(struct amdgpu_ring *ring);
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
-index 592a018598ba..04b39cdf8d9c 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
-@@ -868,7 +868,7 @@ void amdgpu_vm_flush(struct amdgpu_ring *ring, struct amdgpu_job *job,
- 	if (!emit_fence)
- 		return;
+ /*
+@@ -576,20 +608,29 @@ static int smu_v15_0_0_read_sensor(struct smu_context *smu,
+ static int smu_v15_0_0_get_enabled_mask(struct smu_context *smu,
+ 					struct smu_feature_bits *feature_mask)
+ {
+-	uint32_t out[2];
++	uint32_t out[3] = {};
++	unsigned int nbits = SMU_FEATURE_NUM_DEFAULT;
++	size_t nout = 2;
+ 	int ret;
  
--	amdgpu_ring_ib_begin(ring);
-+	amdgpu_ring_ib_begin(ring, job->vmid);
+ 	if (!feature_mask)
+ 		return -EINVAL;
  
- 	/* There is no matching insert_end for this on purpose for the vm flush.
- 	 * The IB portion of the submission has both.  Having multiple
++	/* On 15.0.5 NVE DPM is bit 67: read the first three dwords of the feature mask. */
++	if (amdgpu_ip_version(smu->adev, MP1_HWIP, 0) == IP_VERSION(15, 0, 5)) {
++		nout = 3;
++		nbits = nout * 32;
++	}
++
+ 	ret = smu_cmn_send_smc_msg_with_params(smu,
+ 					       SMU_MSG_GetEnabledSmuFeatures,
+-					       NULL, 0, out,
+-					       ARRAY_SIZE(out));
++					       NULL, 0, out, nout);
+ 
+-	if (!ret)
+-		smu_feature_bits_from_arr32(feature_mask, out,
+-					    SMU_FEATURE_NUM_DEFAULT);
++	if (!ret) {
++		/* from_arr32() sets only nbits. */
++		smu_feature_bits_clearall(feature_mask);
++		smu_feature_bits_from_arr32(feature_mask, out, nbits);
++	}
+ 
+ 	return ret;
+ }
+@@ -1250,6 +1291,7 @@ static int smu_v15_0_0_emit_clk_levels(struct smu_context *smu,
+ {
+ 	int i, idx, ret = 0, size = *offset;
+ 	uint32_t cur_value = 0, value = 0, count = 0;
++	struct smu_dpm_table *table;
+ 	uint32_t min, max;
+ 
+ 	switch (clk_type) {
+@@ -1292,6 +1334,18 @@ static int smu_v15_0_0_emit_clk_levels(struct smu_context *smu,
+ 					      cur_value == value ? "*" : "");
+ 		}
+ 		break;
++	case SMU_NVECLK1:
++	case SMU_NVECLK2:
++	case SMU_NVECLK3:
++		/* PMFW reports no NVE clock, so no level is marked as current. */
++		table = smu_nve_clk_table(&smu->nve_slices, clk_type);
++		if (!table || !table->count)
++			return -ENOENT;
++
++		for (i = 0; i < table->count; i++)
++			size += sysfs_emit_at(buf, size, "%d: %uMhz\n", i,
++					      table->dpm_levels[i].value);
++		break;
+ 	case SMU_GFXCLK:
+ 	case SMU_SCLK:
+ 		ret = smu_v15_0_0_get_current_clk_freq(smu, clk_type, &cur_value);
+@@ -1702,6 +1756,28 @@ static int smu_v15_0_common_get_dpm_table(struct smu_context *smu, struct dpm_cl
+ 	return 0;
+ }
+ 
++/*
++ * A single turn-off of all slices removes the NVE power rail, and a later
++ * turn-on does not always bring it back. Turn off the ENC and DEC slices
++ * first, then the base slice alone.
++ */
++static int smu_v15_0_5_set_nve_slices(struct smu_context *smu, uint32_t mask,
++				      bool on, const uint32_t *mhz)
++{
++	uint32_t rest = mask & ~AMD_NVE_SLICE_BASE;
++	int ret;
++
++	if (on || !(mask & AMD_NVE_SLICE_BASE) || !rest)
++		return smu_v15_0_set_nve_slices(smu, mask, on, mhz);
++
++	ret = smu_v15_0_set_nve_slices(smu, rest, false, mhz);
++	if (ret)
++		return ret;
++	smu->nve_slices.on &= ~rest;
++
++	return smu_v15_0_set_nve_slices(smu, AMD_NVE_SLICE_BASE, false, mhz);
++}
++
+ static const struct pptable_funcs smu_v15_0_0_ppt_funcs = {
+ 	.check_fw_status = smu_v15_0_check_fw_status,
+ 	.check_fw_version = smu_cmn_check_fw_version,
+@@ -1729,6 +1805,9 @@ static const struct pptable_funcs smu_v15_0_0_ppt_funcs = {
+ 	.set_gfx_power_up_by_imu = smu_v15_0_set_gfx_power_up_by_imu,
+ 	.dpm_set_vpe_enable = smu_v15_0_0_set_vpe_enable,
+ 	.dpm_set_umsch_mm_enable = smu_v15_0_0_set_umsch_mm_enable,
++	.dpm_set_nve_slices = smu_v15_0_5_set_nve_slices,
++	.set_nve_soft_min = smu_v15_0_set_nve_soft_min,
++	.set_nve_soft_max = smu_v15_0_set_nve_soft_max,
+ 	.get_dpm_clock_table = smu_v15_0_common_get_dpm_table,
+ };
+ 
 -- 
 2.55.0.193.g27ea71069a
 
