@@ -2,62 +2,47 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C78A606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7ED6606A31F
 	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 09:39:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=integralblue.com header.i=@integralblue.com header.a=rsa-sha256 header.s=s202612 header.b=hWRkYIz0
+	dkim=pass (1024-bit key, unprotected) header.d=extraqube.com header.i=@extraqube.com header.a=rsa-sha256 header.s=resend header.b=iRXQPdzU;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=mAmWT7U9
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D6643112676;
-	Wed, 16 Dec 2026 09:39:34 +0000 (UTC)
-Received: from smtpauth.rollernet.us (smtpauth.rollernet.us [208.79.240.5])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6BDBD11244C;
- Wed, 16 Dec 2026 02:23:03 +0000 (UTC)
-Received: from smtpauth.rollernet.us (localhost [127.0.0.1])
- by smtpauth.rollernet.us (Postfix) with ESMTP id A73272801E2A;
- Tue, 15 Dec 2026 18:22:56 -0800 (PST)
-Received: from irrational.integralblue.com
- (pool-173-76-3-207.bstnma.fios.verizon.net [173.76.3.207])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (Client did not present a certificate)
- by smtpauth.rollernet.us (Postfix) with ESMTPSA;
- Tue, 15 Dec 2026 18:22:56 -0800 (PST)
-Received: by irrational.integralblue.com (Postfix, from userid 1000)
- id 472C24AEEB0; Tue, 15 Dec 2026 21:22:44 -0500 (EST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=integralblue.com;
- s=s202612; t=1797387764;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=YNiDahCt2AgtTCdYg964yhvtGXu7ivEQclCU1NHI8Ac=;
- b=hWRkYIz0o82Ic12I+sjkEBOmuisOwxqHHnZ2E+Ud4RDHF0StIy8qBHKChGPT9Ge57priOe
- KOkcJXFNG/PKbZF1ObfVWYTmOw21gf+siO42sNQhchczCqav4YEYdrlEATDLzXSYGqn26H
- rbiwsafaRIuAqXS6f5ZaTUkiNWUUXvWUG7vb0DECLuXmTBsVciMlPL8VaeKTVrgS4hWO7k
- kEOUrHrpxwTawmGCPEMKvut02Or559d9UCJq/fmJpvsp6H3ujed+5WdH+WMRTjPjJyqOTX
- CHcP5mbmybdHfrvr6DVW/CY2iDdexmeX50jmz3Je4niAG1Vs5VZX5JjbEf1CFQfAKBfuOq
- 1boqLPmuIPTDvxkyfnoV+khjPQj4olpnIojZZohHFEfPErfwdaWHIprdcMKeMLNcyObreH
- WZjYmYN6RtUhQwGoVdSxuSfV5yxfR6cG3KUJWVuP8ct6g+HauLrTKUQUn7GIAUKpe/494s
- xJsjgeksng5jwfGutYJoiALbHSAOFpRp9mwhudD59acgCOXqclt5aL/iZNxZe+hXCZakWC
- Q3OIA9ZSLc1jVgJIIYkDGjkeyho594gTkMgxD4BhmjZcuMeWLthbPr5924s7Zjia5HpqNV
- WcYsUWcGM0KbbUm8IVTzE9WqSOjDNl9OkJ2+asrGEUmz7VsFi1+Dc=
-From: Craig Andrews <candrews@integralblue.com>
-To: =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
- Alex Deucher <alexander.deucher@amd.com>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- ZhenGuo Yin <zhenguo.yin@amd.com>
-Subject: Re: [PATCH v2] drm/amdgpu: fail the guilty context's queued jobs on
- soft recovery
-Date: Tue, 15 Dec 2026 21:22:44 -0500
-Message-ID: <20261216022244.1472243-1-candrews@integralblue.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <bc507ca7-c9ac-437e-a568-ae9ca7215026@amd.com>
-References: <bc507ca7-c9ac-437e-a568-ae9ca7215026@amd.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 50597112670;
+	Wed, 16 Dec 2026 09:39:30 +0000 (UTC)
+X-Greylist: delayed 451 seconds by postgrey-1.36 at gabe;
+ Tue, 15 Dec 2026 15:15:01 UTC
+Received: from e234-51.smtp-out.ap-northeast-1.amazonses.com
+ (e234-51.smtp-out.ap-northeast-1.amazonses.com [23.251.234.51])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A044610E2D0
+ for <amd-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 15:15:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
+ d=extraqube.com; t=1797347249;
+ h=From:To:Cc:Reply-To:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
+ bh=9WrActb3XLUSub668SjAIXQsLDQ87Y9KuexBY+oo4qA=;
+ b=iRXQPdzUD+x0JoQnDLLq5M/IugOJGr7ce8PxqxzK32jfwN1ETY27Ln0pIQkXR4NK
+ hS+8FalOnH4mVooVsEUKDdCOxjMbpMXWDqi7nVLQ7fx9HGPUKOFiKxXbRYQfhFfL8Zq
+ X/kuwFLdrnc9x4VH9u9t+d8d8eLllA8vBqjDlUaA=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+ s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1797347249;
+ h=From:To:Cc:Reply-To:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
+ bh=9WrActb3XLUSub668SjAIXQsLDQ87Y9KuexBY+oo4qA=;
+ b=mAmWT7U9CF4LU7pfxpeRqmVDsOhB5gmwndPlN8ndELLlFdPxpG4wTBJfmNYeDapR
+ M7PScnVjA9z+ZMmVypjQHX+HpiYBgy8QQBpXvbxju8EkxwUh4kRh4vrySgTFYEtF+Bd
+ dLplNSBN1/5o5Jk3vWOdFlOcjaOiDb7vSWW1/8GI=
+From: ExtraQube <contact@extraqube.com>
+To: amd-gfx@lists.freedesktop.org
+Cc: alexander.deucher@amd.com, christian.koenig@amd.com
+Subject: drm/amdgpu: reset_method=5 (BACO) is rejected at load since
+ AMD_RESET_METHOD_LINK was added
+Message-ID: <010601a27a3e8a1d-fe06305b-82fb-4091-8586-067891a3cc2b-000000@ap-northeast-1.amazonses.com>
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 15 Dec 2026 15:07:28 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-X-Rollernet-Abuse: mailto:abuse@rollernet.us https://www.rollernet.us/policy
-X-Rollernet-Submit: Submit ID 1a262f.6b21f600.8c190.0
+Content-Type: text/plain; charset=utf-8
+Feedback-ID: :1.ap-northeast-1.sKoJahzMsSo/h/ic7pdO9lEkhYFCbbX7rTtjv/dWxRZvOq+uNd0Byy4eDwJ4LSLHk1udYSuVpC/OiULxtS4LJZticT4yzMR9vN1r14I1rx4adjssx/f4xCN8n8nV1xz1lZtdrWkqtSlLtAj1gXdI6cZcOzWwUhf+46ZApGEQ9bl52SU7nwbxbleT/3wPdErX:1.ap-northeast-1.tL27A1JIpKR2Y51a8BkHZBekDcSR82jwOhKrSwgRw2U=:AmazonSES
+X-SES-Outgoing: 2026.12.15-23.251.234.51
 X-Mailman-Approved-At: Wed, 16 Dec 2026 09:39:08 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -68,46 +53,76 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: contact@extraqube.com
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/15/26, Christian K=C3=B6nig wrote:=0D
-> No, with soft recovery VK_ERROR_DEVICE_LOST is not expected behavior.=0D
->=0D
-> Vulkan doesn't have a concept for killing only parts of a submission=0D
-> chain, so the current behavior of only setting -ENODATA on the fence=0D
-> which has killed waves is already correct.=0D
-=0D
-Thanks, that's helpful; however, two things still confuse me:=0D
-=0D
-First, the kernel already returns an error after a soft recovery in=0D
-some cases. When nothing is queued behind the killed job, the next CS=0D
-ioctl fails with -ENODATA from the drm_sched_entity_error() check in=0D
-amdgpu_ctx_get_entity(), and RADV reports VK_ERROR_DEVICE_LOST. When=0D
-one or more jobs are queued behind it, the error is not seen and every=0D
-later submit succeeds. So today the result depends on queue depth. Is=0D
-the check in amdgpu_ctx_get_entity() meant to fire after a soft=0D
-recovery, or should it ignore -ENODATA?=0D
-=0D
-Second, if the application is meant to continue, how should it find=0D
-out that one submission did not complete? As far as I can tell, RADV=0D
-waits on syncobjs, which don't report the fence error, so the=0D
-application gets VK_SUCCESS and uses incomplete results. In my case=0D
-that was llama.cpp silently producing wrong output. Is there an=0D
-interface userspace should use for this, or is silent loss of one=0D
-submission the accepted cost of soft recovery?=0D
-=0D
-> We also wanted to drop soft recovery and use queue recovery instead=0D
-> exactly because of such issues.=0D
-=0D
-For Polaris, gfx_v8_0 has no per-queue reset, so I assume that means=0D
-a full GPU reset there. That would at least give the application=0D
-VK_ERROR_DEVICE_LOST.=0D
-=0D
-Thanks,=0D
-Craig=0D
+Hello,
+
+Since AMD_RESET_METHOD_LINK was added to enum amd_reset_method
+(amdgpu_reset.h), the values are LINK =3D 4, BACO =3D 5 and PCI =3D 6.
+Two places still use the older numbering, where BACO was 4:
+
+1. amdgpu_device_check_arguments() still rejects
+   amdgpu_reset_method > 4=
+ with "invalid option for reset method,
+   reverting to default". So amdgpu=
+.reset_method=3D5 (BACO) cannot be
+   set on the kernel command line or in =
+modprobe options. Writing 5
+   to /sys/module/amdgpu/parameters/reset_metho=
+d after the module has
+   loaded is accepted, and GPU recovery then uses =
+BACO as expected.
+
+2. MODULE_PARM_DESC(reset_method, ...) in amdgpu_drv.c =
+still reads
+   "4 =3D baco/bamaco". A user who follows it selects LINK. On =
+our
+   Navi 22 card LINK is not supported, so the driver falls back to
+   mode1.
+
+The upper bound of 4 looks like it dates from when BACO was the =
+last
+selectable method and PCI (then 5) was deliberately excluded. With
+LINK inserted, the equivalent bound is now AMD_RESET_METHOD_BACO.
+
+Seen on the 7.0.14 kernel shipped by Proxmox VE, and the same code is
+in mainline master as of 741be8d29b7e (2026-12-14). Hardware: Radeon
+RX 6700 XT (Navi 22, 1002:73df). Our use case is a card passed
+through to a KVM guest with vfio-pci: mode1 reset fails on this card
+there, so BACO is the only reset method that works for us. We
+currently set it through sysfs after load as a workaround.
+
+A possible fix:
+
+-	if (amdgpu_reset_method < -1 || amdgpu_reset_method > 4) {
++	if (amdgpu_reset_method < -1 || amdgpu_reset_method > =
+AMD_RESET_METHOD_BACO) {
+
+-MODULE_PARM_DESC(reset_method, "GPU reset method=
+ (-1 =3D auto (default), 0 =3D legacy, 1 =3D mode0, 2 =3D mode1, 3 =3D =
+mode2, 4 =3D baco/bamaco)");
++MODULE_PARM_DESC(reset_method, "GPU reset =
+method (-1 =3D auto (default), 0 =3D legacy, 1 =3D mode0, 2 =3D mode1, 3 =
+=3D mode2, 4 =3D link, 5 =3D baco/bamaco)");
+
+Whether LINK (4) should be =
+user selectable at all is your call. If it
+should not be, the check also =
+needs to reject 4.
+
+We are not sending this as a formal patch because we =
+cannot add a
+personal Signed-off-by here. Please feel free to take the =
+change as
+your own.
+
+Thanks,
+ExtraQube
+https://extraqube.com
