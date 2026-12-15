@@ -2,62 +2,62 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6E07606A326
-	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 09:39:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44BE3606A31F
+	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 09:39:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Aaxv8lAv
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oHd5BcZL
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1922C112678;
-	Wed, 16 Dec 2026 09:39:35 +0000 (UTC)
-Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com
- [209.85.167.200])
- by gabe.freedesktop.org (Postfix) with ESMTPS id ABA5D10EDA7
- for <amd-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 21:54:21 +0000 (UTC)
-Received: by mail-oi1-f200.google.com with SMTP id
- 5614622812f47-5804343488cso1271071b6e.1
- for <amd-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 13:54:21 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id B569C112679;
+	Wed, 16 Dec 2026 09:39:40 +0000 (UTC)
+Received: from mail-oo1-f70.google.com (mail-oo1-f70.google.com
+ [209.85.161.70])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4573E11233C
+ for <amd-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 21:54:26 +0000 (UTC)
+Received: by mail-oo1-f70.google.com with SMTP id
+ 006d021491bc7-71c802b53deso1018277eaf.0
+ for <amd-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 13:54:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797371661; x=1797976461;
+ d=google.com; s=20260707; t=1797371665; x=1797976465;
  darn=lists.freedesktop.org; 
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=jasII1J0TS3jtG5Cr/pvSmJWGn5adGlVLRbrrWpKrhk=;
- b=Aaxv8lAvdbWEjCPEuF7XzkTWK4y8dIVBndLtkde/5uDnSWzvwN3Q9npF8Lw8fJ9ylk
- 0yUUKI9WJvsZsU/63zewRBa9X29cwVPhq8z0Z66SAGnS1SROcu17hwj7TyPG0wicfG8h
- m/bQAXQn6OtnyEmi89sY/LtxYt7GkgmDxC73AcWJ16fbO/htocTauxVpsAI0IFv8VbtR
- EjWnIJXWsTd239C2stQS9j4Zer2ZYmoGA3crbdyW9vJOGAOXen4rkBNpcb5Wu3ydfK/r
- NsZ9GRlZ3lMuJ7I13eAllBbobU02EJWLP5CHLecF8ep7zEtMzffPab17UhHLLrS4aWxx
- 7DJg==
+ :content-type; bh=xfDZ0ScuUyJIciljXxFtcG3cywliyGc/U7Q9nFXeUEw=;
+ b=oHd5BcZLkbaVD9w7mnl+eNXCeMYPfX+pX2d/hJWTECS0V8/1a24wnwElETzreOiqdJ
+ rtgM03N4skVwfd43Sb6w6Znr+oBgCdsRno69kyj+DkoMrDa60dUeYDx4YezTuAQrTtrt
+ awvd0b7fUP9LZQGtZdv3KcmKrLJ/yHb2D7TtWNLq29MRa4GuUWT9o1f8mbkVyVDZVQe0
+ k4xWhf+Z0Gcg5W4M8wh9W+VDCqOdXoF3Wniynq2KGzRkZsLRpXbrP4GrG1Ok8F3QuReO
+ FLhZRb2Rkh2NwGCQSezOo1TvblE6vetHB8MhkwYTW9oc5ex8PZpszXjPY/nfH04P51DQ
+ 4mkg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797371661; x=1797976461;
+ d=1e100.net; s=20260707; t=1797371665; x=1797976465;
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=jasII1J0TS3jtG5Cr/pvSmJWGn5adGlVLRbrrWpKrhk=;
- b=xgN4S+kn/aDuvT0TmC/EI0WuFSJEqHp+odkZ2yVBelZTo30R/mPaqPs+uNwUj8m0zK
- fJt8NBgPlgdNgxHuSXKb80WPfPYLTMze7zgMn4Gx/zAxWwr30WJ0zZf582QMCq/TL0M6
- FSNQ3jHb09bOzIUZ7MTvp9GM5TM2rOXEEblTS2kq41NLkbykDzP+0vnqpCiAI78w4kPP
- qCD3mLCauDGOCTu4GbcM4ZqayutrJlxZbGXXKPASi9Ih15ABCvwAT43XPQs0Cn8RoC0S
- EJtOcDyImifwnUlpP9s3hOiWm8Lbg69fduviMCni+SuJUG/SM10vF8nbmE2kXKGX+P4e
- lz5A==
-X-Gm-Message-State: AB4q+uFBnAKzBdIeAlbuHzZDiJ+5vG8YVEhjiFDQ3YktL/WBnm/kS0U/
- BaMxKljXIOmj3XeVDlP7TPbvlLpIVc1scoFsEUZKtR7Vzwe9kpsALtmBgBOVzMAI65mdXGkc555
- DPV165n2zrbVvHYZDTIC02mOuBLoZTtxExaPl8zQHR5295nlvVqyWVTFPpb9+TJpGlhB8QCKwMw
- KFSYKC0aKyC8CM4Whqqc7P+pWUgS2oqeQKMNulZTU1ipRrszJW5DMGqw3P
-X-Received: from jabci14.prod.google.com
- ([2002:a05:6638:3d8e:b0:61c:f132:938b])
+ bh=xfDZ0ScuUyJIciljXxFtcG3cywliyGc/U7Q9nFXeUEw=;
+ b=rfXbQZN13MCLG+RS2id+P9j/BalOyXkEefSsiABSf6KVC9TpUFXgboNzlCmunEJtJx
+ 2jqqfnk7oXs3LKYMRtD6KOH+FroKzmSkTgN1xFDaKvWLhN8TPPumt2GsizbmR2CGaorD
+ 7WyV9gCex4veMSEvfSGpFc6D6G7fdGbl8maFznr+NA+q+cbyas+bA9tgEFMbogaIZT6X
+ C3oPKshhxNNYYTt7CsgPW+IvqGgM2RJGFuqoCwI0vRTGxUYdwQYOS+d6TJrRjntuFbui
+ H/Hy9fiOxkFS2nFS0sc6lZ4vGJOGznmDnTpQMSg6XB4iDOetjhEnK6c07zxw4Ae6fpP8
+ veBA==
+X-Gm-Message-State: AB4q+uH/YUyXTAXotz+P6PiqvticSxBtx7nk1bjVmdexumLCfXhg7Dm0
+ X8WO6RBUEh6e0/0HOZYTVl4l0BJalBJd9OeU+3ScmbrS+MUjVSqIr9aXSRg76girtxP78KAG9En
+ 84FNqbka/oTvF+0H6SHu+VQdBZeaFouso+6QU2yeXz8UsiIUqtvrIquvcAPedV0A2T13ZfS8fVU
+ iHQkyYBIUu8rkyZQUzzBTmOt1dDBTLNG4HZUSwmTQmCPAqlqf/25x6K1PL
+X-Received: from jagi4-n1.prod.google.com
+ ([2002:a05:6639:44:10b0:61a:c6d0:40f4])
  (user=dmatlack job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:4dc6:b0:71b:7b35:562e with SMTP id
- 006d021491bc7-71fe3d50fc9mr105678eaf.8.1797371660507; 
- Tue, 15 Dec 2026 13:54:20 -0800 (PST)
-Date: Tue, 15 Dec 2026 21:53:56 +0000
+ 2002:a05:6820:99b:b0:71b:87ac:6eda with SMTP id
+ 006d021491bc7-71ff7513317mr62196eaf.73.1797371664861; 
+ Tue, 15 Dec 2026 13:54:24 -0800 (PST)
+Date: Tue, 15 Dec 2026 21:54:00 +0000
 In-Reply-To: <20261215215406.985352-1-dmatlack@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261215215406.985352-1-dmatlack@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261215215406.985352-11-dmatlack@google.com>
-Subject: [PATCH v3 10/20] PCI/ASPM: Save L1SS state in the saved config store
+Message-ID: <20261215215406.985352-15-dmatlack@google.com>
+Subject: [PATCH v3 14/20] PCI/DPC: Save DPC state in the saved config store
 From: David Matlack <dmatlack@google.com>
 To: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
  linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
@@ -98,167 +98,120 @@ X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Save and restore the L1 PM Substates control registers through the
-per-device saved config store instead of a private pci_cap_saved_state
-buffer.
+Save and restore the DPC Control register through the per-device saved
+config store instead of a private pci_cap_saved_state buffer.
 
-pci_restore_aspm_l1ss_state() needs both the Upstream and Downstream
-Port's saved L1SS configuration, and had to fetch two buffers and decode
-each by index. Read the saved values by configuration space offset
-instead, which names the register at every use. Skip the restore unless
-both devices' L1SS registers are reserved, as it was skipped before if
-either buffer was missing.
+DPC Control is now saved whenever the OS has DPC control, i.e. the host
+bridge has native_dpc set, rather than only after the DPC service binds
+to the port. Reserve the register in pci_reserve_dpc_state(), called
+from pci_dpc_init(), only if native_dpc is set, and save and restore it
+only if it was reserved.
 
-Reserve PCI_L1SS_CTL1 and PCI_L1SS_CTL2 with a single request in
-pci_reserve_aspm_l1ss_state(), since they are adjacent DWORDs. Skip the
-reservation when the device has no L1SS capability, which
-pci_add_ext_cap_save_buffer() did implicitly.
+PCI Firmware r3.3, Table 4-6, bit 7 says the OS must not modify DPC
+unless firmware granted it control of DPC. Until now, DPC Control was
+only saved once the DPC service bound to the port, since dpc_probe()
+allocated the save buffer. The store has to be complete before device
+setup finishes, so check the grant itself instead. native_dpc is final
+before any device below the host bridge is enumerated.
 
-pci_configure_aspm_l1ss() allocated the buffer, but it runs from
-pci_configure_device(), before pci_init_capabilities() initializes the
-saved config store. Keep finding the capability there, and reserve the
-registers from pci_allocate_cap_save_buffers() with the other
-capabilities.
-
-No functional change intended, other than dropping the per-capability
-error message.
+Key the save and restore paths off dev->dpc_cap rather than
+pci_is_pcie(). The old code relied on the save buffer existing only when
+the capability did, and the store has no per-capability entry to check.
 
 Signed-off-by: David Matlack <dmatlack@google.com>
 ---
- drivers/pci/pci.c       |  1 +
- drivers/pci/pci.h       |  1 +
- drivers/pci/pcie/aspm.c | 61 ++++++++++++++++++-----------------------
- 3 files changed, 29 insertions(+), 34 deletions(-)
+This patch should be applied after commit b7e91bf93854 ("PCI/portdrv:
+Bind DPC service based on host_bridge->native_dpc") in the PCI tree's
+aer branch. Without that commit, the DPC service can also bind on ports
+where the OS owns AER but not DPC. DPC Control is not saved on those
+ports, so DPC is left disabled after the port is reset, e.g. during
+error recovery.
 
-diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
-index 555f6fb9ffb2..718a971dbfb3 100644
---- a/drivers/pci/pci.c
-+++ b/drivers/pci/pci.c
-@@ -3782,6 +3782,7 @@ void pci_allocate_cap_save_buffers(struct pci_dev *dev)
- 	pci_reserve_pcie_state(dev);
- 	pci_reserve_pcix_state(dev);
- 	pci_reserve_ltr_state(dev);
-+	pci_reserve_aspm_l1ss_state(dev);
+ drivers/pci/pcie/dpc.c | 42 +++++++++++++++++++++---------------------
+ 1 file changed, 21 insertions(+), 21 deletions(-)
+
+diff --git a/drivers/pci/pcie/dpc.c b/drivers/pci/pcie/dpc.c
+index 2b779bd1d861..1cf683ef813d 100644
+--- a/drivers/pci/pcie/dpc.c
++++ b/drivers/pci/pcie/dpc.c
+@@ -45,34 +45,20 @@ static const char * const rp_pio_error_string[] = {
  
- 	pci_allocate_acs_save_buffer(dev);
- 	pci_allocate_vc_save_buffers(dev);
-diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
-index df3ff5ea6e7d..579f32a86e98 100644
---- a/drivers/pci/pci.h
-+++ b/drivers/pci/pci.h
-@@ -1166,6 +1166,7 @@ void pci_save_ltr_state(struct pci_dev *dev);
- void pci_reserve_ltr_state(struct pci_dev *dev);
- void pci_restore_ltr_state(struct pci_dev *dev);
- void pci_configure_aspm_l1ss(struct pci_dev *dev);
-+void pci_reserve_aspm_l1ss_state(struct pci_dev *dev);
- void pci_save_aspm_l1ss_state(struct pci_dev *dev);
- void pci_restore_aspm_l1ss_state(struct pci_dev *dev);
- 
-diff --git a/drivers/pci/pcie/aspm.c b/drivers/pci/pcie/aspm.c
-index 02185642b1fc..db59a537eb8b 100644
---- a/drivers/pci/pcie/aspm.c
-+++ b/drivers/pci/pcie/aspm.c
-@@ -67,22 +67,26 @@ void pci_restore_ltr_state(struct pci_dev *dev)
- 
- void pci_configure_aspm_l1ss(struct pci_dev *pdev)
+ void pci_save_dpc_state(struct pci_dev *dev)
  {
--	int rc;
+-	struct pci_cap_saved_state *save_state;
+-	u16 *cap;
 -
- 	pdev->l1ss = pci_find_ext_capability(pdev, PCI_EXT_CAP_ID_L1SS);
-+}
+-	if (!pci_is_pcie(dev))
+-		return;
+-
+-	save_state = pci_find_saved_ext_cap(dev, PCI_EXT_CAP_ID_DPC);
+-	if (!save_state)
++	if (!dev->dpc_cap ||
++	    !pci_saved_config_reserved(dev, dev->dpc_cap + PCI_EXP_DPC_CTL))
+ 		return;
  
--	rc = pci_add_ext_cap_save_buffer(pdev, PCI_EXT_CAP_ID_L1SS,
--					 2 * sizeof(u32));
--	if (rc)
--		pci_err(pdev, "unable to allocate ASPM L1SS save buffer (%pe)\n",
--			ERR_PTR(rc));
-+/*
-+ * Called from pci_init_capabilities(), not pci_configure_aspm_l1ss(), which
-+ * runs before the saved config store is initialized.
-+ */
-+void pci_reserve_aspm_l1ss_state(struct pci_dev *pdev)
+-	cap = (u16 *)&save_state->cap.data[0];
+-	pci_read_config_word(dev, dev->dpc_cap + PCI_EXP_DPC_CTL, cap);
++	pci_saved_config_save_word(dev, dev->dpc_cap + PCI_EXP_DPC_CTL);
+ }
+ 
+ void pci_restore_dpc_state(struct pci_dev *dev)
+ {
+-	struct pci_cap_saved_state *save_state;
+-	u16 *cap;
+-
+-	if (!pci_is_pcie(dev))
++	if (!dev->dpc_cap ||
++	    !pci_saved_config_reserved(dev, dev->dpc_cap + PCI_EXP_DPC_CTL))
+ 		return;
+ 
+-	save_state = pci_find_saved_ext_cap(dev, PCI_EXT_CAP_ID_DPC);
+-	if (!save_state)
+-		return;
+-
+-	cap = (u16 *)&save_state->cap.data[0];
+-	pci_write_config_word(dev, dev->dpc_cap + PCI_EXP_DPC_CTL, *cap);
++	pci_saved_config_restore_word(dev, dev->dpc_cap + PCI_EXP_DPC_CTL);
+ }
+ 
+ static DECLARE_WAIT_QUEUE_HEAD(dpc_completed_waitqueue);
+@@ -400,6 +386,19 @@ static irqreturn_t dpc_irq(int irq, void *context)
+ 	return IRQ_HANDLED;
+ }
+ 
++static void pci_reserve_dpc_state(struct pci_dev *pdev)
 +{
-+	if (!pdev->l1ss)
++	/*
++	 * The OS may only modify DPC Control if firmware granted it control of
++	 * DPC (PCI Firmware r3.3, Table 4-6), so only save and restore it then.
++	 */
++	if (!pci_find_host_bridge(pdev->bus)->native_dpc)
 +		return;
 +
-+	/* PCI_L1SS_CTL1 and PCI_L1SS_CTL2 are adjacent DWORDs */
-+	pci_saved_config_reserve(pdev, pdev->l1ss + PCI_L1SS_CTL1,
-+				 2 * sizeof(u32));
- }
- 
- void pci_save_aspm_l1ss_state(struct pci_dev *pdev)
++	pci_saved_config_reserve(pdev, pdev->dpc_cap + PCI_EXP_DPC_CTL,
++				 sizeof(u16));
++}
++
+ void pci_dpc_init(struct pci_dev *pdev)
  {
- 	struct pci_dev *parent = pdev->bus->self;
--	struct pci_cap_saved_state *save_state;
--	u32 *cap;
- 
- 	/*
- 	 * If this is a Downstream Port, we never restore the L1SS state
-@@ -99,32 +103,21 @@ void pci_save_aspm_l1ss_state(struct pci_dev *pdev)
- 	 * Save L1 substate configuration. The ASPM L0s/L1 configuration
- 	 * in PCI_EXP_LNKCTL_ASPMC is saved by pci_save_pcie_state().
- 	 */
--	save_state = pci_find_saved_ext_cap(pdev, PCI_EXT_CAP_ID_L1SS);
--	if (!save_state)
--		return;
--
--	cap = &save_state->cap.data[0];
--	pci_read_config_dword(pdev, pdev->l1ss + PCI_L1SS_CTL2, cap++);
--	pci_read_config_dword(pdev, pdev->l1ss + PCI_L1SS_CTL1, cap++);
-+	pci_saved_config_save_dword(pdev, pdev->l1ss + PCI_L1SS_CTL2);
-+	pci_saved_config_save_dword(pdev, pdev->l1ss + PCI_L1SS_CTL1);
- 
- 	/*
- 	 * Save parent's L1 substate configuration so we have it for
- 	 * pci_restore_aspm_l1ss_state(pdev) to restore.
- 	 */
--	save_state = pci_find_saved_ext_cap(parent, PCI_EXT_CAP_ID_L1SS);
--	if (!save_state)
--		return;
--
--	cap = &save_state->cap.data[0];
--	pci_read_config_dword(parent, parent->l1ss + PCI_L1SS_CTL2, cap++);
--	pci_read_config_dword(parent, parent->l1ss + PCI_L1SS_CTL1, cap++);
-+	pci_saved_config_save_dword(parent, parent->l1ss + PCI_L1SS_CTL2);
-+	pci_saved_config_save_dword(parent, parent->l1ss + PCI_L1SS_CTL1);
- }
- 
- void pci_restore_aspm_l1ss_state(struct pci_dev *pdev)
- {
--	struct pci_cap_saved_state *pl_save_state, *cl_save_state;
- 	struct pci_dev *parent = pdev->bus->self;
--	u32 *cap, pl_ctl1, pl_ctl2, pl_l1_2_enable;
-+	u32 pl_ctl1, pl_ctl2, pl_l1_2_enable;
- 	u32 cl_ctl1, cl_ctl2, cl_l1_2_enable;
- 	u16 clnkctl, plnkctl;
- 
-@@ -139,17 +132,17 @@ void pci_restore_aspm_l1ss_state(struct pci_dev *pdev)
- 	if (!pdev->l1ss || !parent->l1ss)
+ 	u16 cap;
+@@ -408,6 +407,8 @@ void pci_dpc_init(struct pci_dev *pdev)
+ 	if (!pdev->dpc_cap)
  		return;
  
--	cl_save_state = pci_find_saved_ext_cap(pdev, PCI_EXT_CAP_ID_L1SS);
--	pl_save_state = pci_find_saved_ext_cap(parent, PCI_EXT_CAP_ID_L1SS);
--	if (!cl_save_state || !pl_save_state)
-+	/* CTL1 and CTL2 are reserved together */
-+	if (!pci_saved_config_reserved(pdev, pdev->l1ss + PCI_L1SS_CTL1) ||
-+	    !pci_saved_config_reserved(parent, parent->l1ss + PCI_L1SS_CTL1))
++	pci_reserve_dpc_state(pdev);
++
+ 	pci_read_config_word(pdev, pdev->dpc_cap + PCI_EXP_DPC_CAP, &cap);
+ 	if (!(cap & PCI_EXP_DPC_CAP_RP_EXT))
  		return;
+@@ -499,7 +500,6 @@ static int dpc_probe(struct pcie_device *dev)
+ 		 FLAG(cap, PCI_EXP_DPC_CAP_SW_TRIGGER), pdev->dpc_rp_log_size,
+ 		 FLAG(cap, PCI_EXP_DPC_CAP_DL_ACTIVE));
  
--	cap = &cl_save_state->cap.data[0];
--	cl_ctl2 = *cap++;
--	cl_ctl1 = *cap;
--	cap = &pl_save_state->cap.data[0];
--	pl_ctl2 = *cap++;
--	pl_ctl1 = *cap;
-+	cl_ctl1 = pci_saved_config_get_dword(pdev, pdev->l1ss + PCI_L1SS_CTL1);
-+	cl_ctl2 = pci_saved_config_get_dword(pdev, pdev->l1ss + PCI_L1SS_CTL2);
-+	pl_ctl1 = pci_saved_config_get_dword(parent,
-+					     parent->l1ss + PCI_L1SS_CTL1);
-+	pl_ctl2 = pci_saved_config_get_dword(parent,
-+					     parent->l1ss + PCI_L1SS_CTL2);
+-	pci_add_ext_cap_save_buffer(pdev, PCI_EXT_CAP_ID_DPC, sizeof(u16));
+ 	return status;
+ }
  
- 	/* Make sure L0s/L1 are disabled before updating L1SS config */
- 	pcie_capability_read_word(pdev, PCI_EXP_LNKCTL, &clnkctl);
 -- 
 2.98.0.rc1.299.g237ac43ce3-goog
 
