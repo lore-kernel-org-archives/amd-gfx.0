@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E41D9606A31D
-	for <amd-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 21:21:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BBB2606A31D
+	for <amd-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 21:21:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=27TN9Jrx
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=epclIwpi
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 84F041122D5;
-	Tue, 15 Dec 2026 21:21:00 +0000 (UTC)
-Received: from CH5PR02CU005.outbound.protection.outlook.com
- (mail-northcentralusazon11012060.outbound.protection.outlook.com
- [40.107.200.60])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6F2671122D6
- for <amd-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 21:20:54 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id C510E1122D7;
+	Tue, 15 Dec 2026 21:21:20 +0000 (UTC)
+Received: from SN4PR0501CU005.outbound.protection.outlook.com
+ (mail-southcentralusazon11011001.outbound.protection.outlook.com
+ [40.93.194.1])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4B3961122D7
+ for <amd-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 21:21:15 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=QnaHeU4o3sLFAN2DOND+BiPSSdTMhHPs7hGFmQ+FN+2VWKzE0Uhg06qSKNPkRx5ZvwzF0tg96l9ZNL+OEP4X2Dk3Hc8ncFl2hfqDHVCQ9usd5UmKj/Eca+o6j+5hoUQkHsMA2mXXrf7V/bn27+wlPFgN9j85yGDmHHTbprxlzxSDe1Infqg2AMJ/4fHXqX0jtgyinAnH/E5HDndLQbUR41Y8iUqornBis0cgQW5/kBO9KlvfbTBLpgHEZM2yJW+FXpey+MJ4J0r2pXvra2xw6cfnN4o4Vk1Tk8FH9Tuea78AcwuAGYcZgQlMR4H6iS81iFTm7HVAnMcbZ9RZT8UFjg==
+ b=Q1irwKaCiCNWBoGOsR4kAB86Oxb2X0/BDxmeDbaAP/9Pppl14JegUf1d8W6eR6hLW4vp2VRj75Q/HJ3BlSG2xNM0VUBkHnXU9kYu36DMtK3u+6nWgE405h8UyASFV+i3KpomoVNGoJ6Oj0VVpopgJG8gQhtgzRM5ztbw/GkIeh1HrxAJf4oA/ge0CcL8iTvM06VJATkPG97eEKQyKv0CA9N2lgq47ojLA6rhzrshOBcfITAxZDTji9L2NZpbbd/Nfjc68atXfDElmh+7hPTVUdEt1wsYh89J+ARRjrUVkzgl7IIBK9+mlGan6UU9uoeY9r8vTXqoLpii+WCr2J/M0Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=0yAGQwnkRoI1QE+3UjuH6gm1WAz1lYtW+jw8eVdLquM=;
- b=ii8q7t/gSskMpVZzdUo0lVqIV6TLIsA2Rxw758GLBx89KalA91SSEIyNkE2KbcXEbcVOxGoxpWuJg/IQyC+jY9jh3zz6k9+djnd3VJTRX5Q+2u3aI5lL/1nvbX2khJIqDaKgF1yXonqEM2mRKmvNHo5gEaUyUS+q73wX/NWuqbklVktOSyfUSx/wI91TS2coEys4JLix3L8CyTXgvATocsKGhP9b3CL+ebIDX/h48rkkMy5HdNY+CkNJuA084vlxDktWfLhkl7fV/eM0ATpXOmvLHPrteVhGEG+UrOJXmwY1hTbBNBFtcuj9n5xyuHBe1JT1XjObShoD5isf4CSr7A==
+ bh=Xm5KbYgxYLIzmqPRMkL0jTOj2K9OgJDWQ9ONoJxHCe0=;
+ b=A+TagdGpV+YcEAoxurrfVX71rNHehJGAKedaH3v8qeFmpNqw807NlRz8PeTmoAJyxOx4t51NsnhwAOChB3Pq6M59FUXkDO1+ekPDCH+8VrDcbnZMPPyy5AJR+pjpb3t/UKsstg4+191UmOPAyq4VJbb1C7aAQlrx094bmpGNmaebJbnqjxxDwv0o352RkoSrvuTGhCdYbCACNA8yMbzYwyErkmch+h0I2V77DCUK1gJ98Ta9bNXb1hEbfV7/4VT6J+C/zK0W4HIWijSOGPITTXBXpMGEO9Q/0+py7HP+Vtl/cUa13UYpFfajJMF0/wNhLm5NeSjCf36JQnStuuf4qA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=0yAGQwnkRoI1QE+3UjuH6gm1WAz1lYtW+jw8eVdLquM=;
- b=27TN9JrxqlFq+cD0+0/oxHNaxWnGL3bEnGm0+H+4mGfiiARBJk+N644Vn5HGOCTw5oPDPPa65fAUL/dWDK3BepxMpJeW/tUREZhSX6ZP4v7ofXGKMjaobtugKUUFkozWM8cwfoSlbBxpsjQjRWlrAR6dp1Cv6dq0qfGkY5m02F0=
-Received: from CY5PR15CA0169.namprd15.prod.outlook.com (2603:10b6:930:81::11)
- by BL3PR12MB6452.namprd12.prod.outlook.com (2603:10b6:208:3bb::17)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Tue, 15 Dec
- 2026 21:20:47 +0000
-Received: from MWH0EPF000DD30F.namprd05.prod.outlook.com
- (2603:10b6:930:81:cafe::83) by CY5PR15CA0169.outlook.office365.com
- (2603:10b6:930:81::11) with Microsoft SMTP Server (version=TLS1_3,
+ bh=Xm5KbYgxYLIzmqPRMkL0jTOj2K9OgJDWQ9ONoJxHCe0=;
+ b=epclIwpi3wwvjWJkyGldcrbyygovzqFgxee6g3QP8xil+UuSGC6BbVCK0uyvaWvopUmFx2/FG9nITm9TcismVXeshDzD8zfou/MTurdtS50U3vNSAsM0/4swhFXaS+3HUCWD1y9JztJwpqSb3sYYSm7GjscwXX9ATl4rMVhZ1qg=
+Received: from CY5PR15CA0183.namprd15.prod.outlook.com (2603:10b6:930:81::29)
+ by DS0PR12MB8197.namprd12.prod.outlook.com (2603:10b6:8:f1::16) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 15 Dec
+ 2026 21:20:59 +0000
+Received: from MWH0EPF000DD311.namprd05.prod.outlook.com
+ (2603:10b6:930:81:cafe::3e) by CY5PR15CA0183.outlook.office365.com
+ (2603:10b6:930:81::29) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Tue,
- 15 Dec 2026 21:20:47 +0000
+ 15 Dec 2026 21:20:59 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com;
  dkim=none (message not signed)
@@ -47,13 +47,13 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
  client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
 Received: from satlexmb09.amd.com (165.204.84.17) by
- MWH0EPF000DD30F.mail.protection.outlook.com (10.167.249.7) with Microsoft
+ MWH0EPF000DD311.mail.protection.outlook.com (10.167.249.9) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Tue, 15 Dec 2026 21:20:47 +0000
+ 15.21.731.6 via Frontend Transport; Tue, 15 Dec 2026 21:20:58 +0000
 Received: from MKMAUYOUSOF02.amd.com (10.180.168.240) by satlexmb09.amd.com
  (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 15 Dec
- 2026 15:20:46 -0600
+ 2026 15:20:57 -0600
 From: Dmitry Artemenko <dmitry.artemenko@amd.com>
 To: <amd-gfx@lists.freedesktop.org>
 CC: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
@@ -62,11 +62,12 @@ CC: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
  Zuo" <jerry.zuo@amd.com>, Dan Wheeler <daniel.wheeler@amd.com>, Ray Wu
  <Ray.Wu@amd.com>, Ivan Lipski <ivan.lipski@amd.com>, Alex Hung
  <alex.hung@amd.com>, James Lin <PingLei.Lin@amd.com>, Chenyu Chen
- <Chen-Yu.Chen@amd.com>, Dillon Varone <Dillon.Varone@amd.com>, Alvin Lee
+ <Chen-Yu.Chen@amd.com>, Piotr Maziarz <piotr.maziarz@amd.com>, Alvin Lee
  <alvin.lee2@amd.com>
-Subject: [PATCH 20/29] drm/amd/display: Add runtime logs for BLS sequences
-Date: Tue, 15 Dec 2026 16:15:13 -0500
-Message-ID: <655100bc1add55bcc3c254c5c690c662f69f3479.1797368165.git.dmitry.artemenko@amd.com>
+Subject: [PATCH 21/29] drm/amd/display: Split cursor position programming into
+ BLS block steps
+Date: Tue, 15 Dec 2026 16:15:14 -0500
+Message-ID: <122a9c69ff95888bfa86294fc299e217584c47fa.1797368165.git.dmitry.artemenko@amd.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1797368165.git.dmitry.artemenko@amd.com>
 References: <cover.1797368165.git.dmitry.artemenko@amd.com>
@@ -78,29 +79,29 @@ X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb09.amd.com
  (10.181.42.218)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MWH0EPF000DD30F:EE_|BL3PR12MB6452:EE_
-X-MS-Office365-Filtering-Correlation-Id: db030711-d812-4e14-c90a-08df5af14962
+X-MS-TrafficTypeDiagnostic: MWH0EPF000DD311:EE_|DS0PR12MB8197:EE_
+X-MS-Office365-Filtering-Correlation-Id: aa8de95e-d798-47e0-2c7c-08df5af15055
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|36860700016|1800799024|376014|82310400026|22082099003|18002099003|10067099003|260925021911599003|260925022911599003|260925021311599003|261021121427099003|261026121527099003|261009221227099003|261009223327099003|261009220027099003|261009223027099003|261009221727099003|261102123227099003|261022105027099003|261026140227099003|261028144727099003|6133799003|11063799006|56012099006;
-X-Microsoft-Antispam-Message-Info: AsIszSUeVZw0HeO3cHBbOydEuWVMUyNfSUUwP0oNM9Kc8DvPtgf7vuxxlnHiAi3DX9anazo7xJY1kYRL0LwO57w1Qo+zDCoZ+aHldb/4Xz2tehKMKqIx9NQrufnIT5+5Xjs3QldS9bQBTvVbrKqJp2W79+jsFBHD76aGF4sAAdIFSLHuJf6ebD30JmuuXm0aPCTVh/H8Ica3n0QzlLaJRRI6aB/Y+4mj/icKhOTCw0Fn2Q6AV0Zwn5Q6o35sNHv0ZEHOv1PniQPM6UwJYVit3665RoQe5vZ65mPXzEHd55sVfhH08L9QW0U4ZUcbOv7SAQ1rsvMbpI5IJs6U5U5i8Gz99a1ab1eRffm7x2W3QrSVC13phG8zzMrJFmZjc877TFD73P6/aom7c+QOZMNxhRtTK2WJSZlGHBV7pS3ZLkwQvjIoew/rFD1e6nBEhDpHc2gbe+PR6XnUQlnCfCvOPDXHUwJi6QIWCbnzHAN88Ie9G8BNbDVdE2CUoVdnhDyY7HkAcC0bFTaM9o/1Y9jar9drtW4xN9Kt3PyneSjwRVYFM8mZqs268nZSVW9ffiFchWXMJ60ZcIt7LO4IV0xo3fu47EBEeWCKCzhf9xPQhw+Lox75uBqnKltgCX/5r0Puw48dBNJp5pUIlLmCZ7Ogw+ob//VQ/kYJPQmk+XgbRjPFKJJCphpl3ZhQNMG2Q2y54XRkz6BP/fxLciJFofxd3g==
+ ARA:13230040|82310400026|36860700016|23010399003|1800799024|376014|5023799004|11063799006|6133799003|261021123027099003|261009223027099003|261021121427099003|3023799007|22082099003|18002099003|56012099006|261102123227099003|10067099003;
+X-Microsoft-Antispam-Message-Info: E4QVS25nH0SmGPf4uFBA90CFMmmEZGUmUbXU7uLEAeSz2EzYf5iTIuRsXS/VPPkwDhqp5WUrHwcu0FeWolAPV3y/5tuaVnJJMZA8m2X+DvPrBWVlNFEWyV0YIzs5OAvu19nQRqGAh9YG5vlYkSmwiRZsU/Tg/2H+5+HOl5u9zSATn2FpIGtKDfXjrkINfyRflg82NEa8gb02r1YNZTPqPnJm7kM8iIS96SRV8dYhmCOFQ7EndCQ2JoHBYsIZQPn8IGOLSXox1XWEu4rZpn7RbviE0hnQvnm0NqfC0jja/rhO645pj7LYnHu02WybTrlKprZ59CRmvajShCgj7QOPt/e25q4/RAGQHcri6RygQXposl1tdeFcBBreJskXvObxSmRVv3O83sn3BNffqjD0yWq/Lg9twFKshYHG1TKSGuogaEvwjlUEJ3umDXOA56J2U0eudIi5kZ43UIQrdkK1ui60eg30toY49JvbXCMozC2ZjLvwWHRzNfHC/8U+dkh+JpHJoEDXHLoQAu/9/rJBkTRMou13OmwI9SwDgJLCdJrHZ36W8nXUVAqALqt2skmoJU3e9FH8BsgG6TSQX52TNMyHp2wj9xN5rkC7yb389iFpSP8MCbjd4vkVhZgJOKejjfEnkzW23HqVXD8+3BLFF5i3WdCIAhxYjYldRmuTjVxNQu3Xm/kMirGdC8z909fb
 X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:satlexmb09.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(23010399003)(36860700016)(1800799024)(376014)(82310400026)(22082099003)(18002099003)(10067099003)(260925021911599003)(260925022911599003)(260925021311599003)(261021121427099003)(261026121527099003)(261009221227099003)(261009223327099003)(261009220027099003)(261009223027099003)(261009221727099003)(261102123227099003)(261022105027099003)(261026140227099003)(261028144727099003)(6133799003)(11063799006)(56012099006);
+ SFS:(13230040)(82310400026)(36860700016)(23010399003)(1800799024)(376014)(5023799004)(11063799006)(6133799003)(261021123027099003)(261009223027099003)(261021121427099003)(3023799007)(22082099003)(18002099003)(56012099006)(261102123227099003)(10067099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: pCeIWAu5tYGVOOE1+hUzGwdcWpqEX+00F2O2WEmdT9ppFPQLA43uY2J/6SLOse2OnQGCjynabvyBUBSoYkZDPi0CzRFPF5uukN2eP3V0PykQPqJ+hCLmNsIDphsbCqmGAvpcrERhMgNj6rl0mAApzNeShDgDuH6e0Y+ePuicCIcVn1SquRKs/t5vAFU/xOwyue/vqXKLG9nXKK40xGu9S/2DhCZNiyl3T3wdPzuy7qOChWsEwOidFAG1nkzlu2sOvqsWzpV/RSM5wcoLnXggRRBmK6qMvw2N7lMcfXk75mYpke6ljmn/QisXIbfIkaEKV40eGN+pCaENuku5twKewnigo32lxtO6s3qh/IFm5/yU4hrDCH3s4Lv4RKnffNn3Hydvj5tKnX4N5DkBMnJig8CVFHIGtIDX+62PzmvatFQio4hYXdMX7iv8sJJ5BjuR
+X-MS-Exchange-AntiSpam-MessageData-0: FvbgJDvlpDD9TU6tTVbvYKR36JJjByf53CqhjC5nokWTom+VkJOtxmaOT7OjHFs7K7CdULZ9K0/vMFiIEOCXMCscPWT0QaHenV5qRDVx/MYDX5OhEwY+gxajD7WT9NoKbX+Jv5Xk0MyrVro/+7sEB771K1IomLu+3jJ6PzGWpmGpgQyjGvS9j/9Yz7lEZg1B4mGpMmqdoiX8LpOszu8CzGirERDeZEGh+6IrBxvOCFIN8VMf3LBkCS+JvhaH1Bx8pt3l1S/M7lVdGwWP/G3HmD2Q+aErjXjaum3qMkRIeTf/Sl2TdoIInwGNEiM507Tj5pGyoMcTubhktalC5bxAZSxbB3M2qi7YyGxJddh6EtZ0az07H1i4Jh5df15nkXBuHy7oAN57iCbD6MZDDEkmV4k7ZoSbGrknG948aQWbJp7rJVvSAp2uHHjYuhmFlwSI
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 21:20:47.3289 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: db030711-d812-4e14-c90a-08df5af14962
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 21:20:58.9801 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: aa8de95e-d798-47e0-2c7c-08df5af15055
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
  Helo=[satlexmb09.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: MWH0EPF000DD30F.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthSource: MWH0EPF000DD311.namprd05.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL3PR12MB6452
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB8197
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -118,116 +119,311 @@ X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Dillon Varone <Dillon.Varone@amd.com>
+From: Piotr Maziarz <piotr.maziarz@amd.com>
 
-[WHY&HOW]
-Adds logging support for BLS sequences, to improve diagnostics and
-debugability of BLS sequences at runtime.
+why:
+SET_CURSOR_POSITION carried a dc pointer only to call
+hwss.set_cursor_position, which programs both HUBP and DPP. The DPP part
+read the cursor size from hubp->curs_attr while the sequence ran, so one
+step touched two blocks and read another block's SW state.
+
+how:
+Replace SET_CURSOR_POSITION with HUBP_SET_CURSOR_POSITION and
+DPP_SET_CURSOR_POSITION, which carry the block instance and copies of the
+cursor position and MI parameters and call the block functions directly.
+The DPP step also carries the cursor width and height, taken from
+stream->cursor_attributes when the sequence is built, the same size the
+attribute steps program into HUBP. hwss_add_cursor_position replaces
+hwss_add_set_cursor_position and the inline steps in
+hwss_build_fast_sequence.
 
 Cc: Alvin Lee <alvin.lee2@amd.com>
-Signed-off-by: Dillon Varone <Dillon.Varone@amd.com>
+Signed-off-by: Piotr Maziarz <piotr.maziarz@amd.com>
 Signed-off-by: Dmitry Artemenko <dmitry.artemenko@amd.com>
 ---
- .../display/dc/bls_executor/bls_executor.c    | 43 +++++++++++++++++++
- drivers/gpu/drm/amd/display/dc/dc.h           |  1 +
- .../drm/amd/display/dc/hwss/hw_sequencer.h    |  4 ++
- 3 files changed, 48 insertions(+)
+ drivers/gpu/drm/amd/display/dc/core/dc.c      |   2 +-
+ .../drm/amd/display/dc/core/dc_hw_sequencer.c | 104 ++++++++++++------
+ .../amd/display/dc/hwss/dcn401/dcn401_hwseq.c |   2 +-
+ .../amd/display/dc/hwss/dcn50/dcn50_hwseq.c   |   2 +-
+ .../drm/amd/display/dc/hwss/hw_sequencer.h    |  34 +++++-
+ 5 files changed, 99 insertions(+), 45 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/display/dc/bls_executor/bls_executor.c b/drivers/gpu/drm/amd/display/dc/bls_executor/bls_executor.c
-index f5f1aea3ab82..fcf8e6ab5184 100644
---- a/drivers/gpu/drm/amd/display/dc/bls_executor/bls_executor.c
-+++ b/drivers/gpu/drm/amd/display/dc/bls_executor/bls_executor.c
-@@ -28,6 +28,10 @@
- #include "bls_executor/bls_executor.h"
- #include "dmub_messenger/dmub_messenger.h"
+diff --git a/drivers/gpu/drm/amd/display/dc/core/dc.c b/drivers/gpu/drm/amd/display/dc/core/dc.c
+index 8b4c1052c1df..6d3956e24b01 100644
+--- a/drivers/gpu/drm/amd/display/dc/core/dc.c
++++ b/drivers/gpu/drm/amd/display/dc/core/dc.c
+@@ -4201,7 +4201,7 @@ static void program_cursor_position_sequence(
+ 				hwss_add_cursor_lock(seq_state, dc, pipe_to_program, true);
+ 		}
  
-+#undef DC_LOGGER
-+#define DC_LOGGER \
-+	(dc2 && dc2->dc.ctx ? dc2->dc.ctx->logger : NULL)
-+
- static noinline_for_stack bool dc2_bls_step_supported(const struct dc2 *dc2,
- 		const struct block_sequence *step)
- {
-@@ -880,6 +884,42 @@ static noinline_for_stack void dc2_bls_program_surface_config(
- 	p->hubp->power_gated = false;
+-		hwss_add_set_cursor_position(seq_state, dc, tmp_pipe);
++		hwss_add_cursor_position(seq_state, dc, tmp_pipe);
+ 		if (enable_cursor_offload && dc->hwss.update_cursor_offload_pipe)
+ 			hwss_add_update_cursor_offload_pipe(seq_state, dc, tmp_pipe);
+ 
+diff --git a/drivers/gpu/drm/amd/display/dc/core/dc_hw_sequencer.c b/drivers/gpu/drm/amd/display/dc/core/dc_hw_sequencer.c
+index 8abe3e3a0056..5817b5e78a82 100644
+--- a/drivers/gpu/drm/amd/display/dc/core/dc_hw_sequencer.c
++++ b/drivers/gpu/drm/amd/display/dc/core/dc_hw_sequencer.c
+@@ -1469,9 +1469,6 @@ void hwss_build_fast_sequence(struct dc *dc,
+ 		struct pipe_ctx *cursor_pipe_to_program = NULL;
+ 
+ 		for (i = 0; i < MAX_PIPES; i++) {
+-			struct dc_cursor_position pos;
+-			struct dc_cursor_mi_param param;
+-
+ 			current_pipe = &context->res_ctx.pipe_ctx[i];
+ 
+ 			if (current_pipe->stream != stream ||
+@@ -1491,15 +1488,7 @@ void hwss_build_fast_sequence(struct dc *dc,
+ 				}
+ 			}
+ 
+-			dc->hwseq->funcs.build_cursor_pos_update_params(current_pipe, &pos, &param);
+-
+-			block_sequence[*num_steps].params.set_cursor_position_params.dc = dc;
+-			block_sequence[*num_steps].params.set_cursor_position_params.hubp = current_pipe->plane_res.hubp;
+-			block_sequence[*num_steps].params.set_cursor_position_params.dpp = current_pipe->plane_res.dpp;
+-			block_sequence[*num_steps].params.set_cursor_position_params.pos = pos;
+-			block_sequence[*num_steps].params.set_cursor_position_params.param = param;
+-			block_sequence[*num_steps].func = SET_CURSOR_POSITION;
+-			(*num_steps)++;
++			hwss_add_cursor_position(&seq_state, dc, current_pipe);
+ 
+ 			if (enable_cursor_offload && dc->hwss.update_cursor_offload_pipe) {
+ 				hwss_add_update_cursor_offload_pipe(&seq_state, dc, current_pipe);
+@@ -2175,8 +2164,11 @@ void hwss_execute_sequence(struct dc *dc,
+ 		case XFM_SET_CURSOR_ATTRIBUTES:
+ 			hwss_xfm_set_cursor_attributes(params);
+ 			break;
+-		case SET_CURSOR_POSITION:
+-			hwss_set_cursor_position(params);
++		case HUBP_SET_CURSOR_POSITION:
++			hwss_hubp_set_cursor_position(params);
++			break;
++		case DPP_SET_CURSOR_POSITION:
++			hwss_dpp_set_cursor_position(params);
+ 			break;
+ 		case SET_CURSOR_SDR_WHITE_LEVEL:
+ 			hwss_set_cursor_sdr_white_level(params);
+@@ -4799,17 +4791,20 @@ void hwss_xfm_set_cursor_attributes(union block_sequence_params *params)
+ 		xfm->funcs->set_cursor_attributes(xfm, attributes);
  }
  
-+#define DC2_BLS_TRACE_IDS_SIZE 768
-+
-+/*
-+ * Logs "[DC2_BLS_TRACE] n=<steps> c=<func count> <func ids>", the ids in
-+ * hex. Tools can rebuild the run from it, so the func values must never
-+ * change. Ids that do not fit the line are dropped; n shows how many.
-+ */
-+static noinline_for_stack void dc2_bls_trace(
-+		struct dc2 *dc2,
-+		const struct block_sequence *steps,
-+		unsigned int num_steps)
+-void hwss_set_cursor_position(union block_sequence_params *params)
++void hwss_hubp_set_cursor_position(union block_sequence_params *params)
 +{
-+	static const char hex[] = "0123456789abcdef";
-+	char ids[DC2_BLS_TRACE_IDS_SIZE];
-+	unsigned int i, len = 0, func;
-+	int shift;
++	struct hubp_set_cursor_position_params *p = &params->hubp_set_cursor_position_params;
 +
-+	/* On Linux DC_LOG_DEBUG dereferences the logger. */
-+	if (!dc2->dc.ctx || !dc2->dc.ctx->logger)
-+		return;
-+
-+	/* An id is at most 8 digits plus a comma. */
-+	for (i = 0; i < num_steps && len + 9 < sizeof(ids); i++) {
-+		func = (unsigned int)steps[i].func;
-+		if (len)
-+			ids[len++] = ',';
-+		for (shift = 28; shift > 0 && !(func >> shift); shift -= 4)
-+			;
-+		for (; shift >= 0; shift -= 4)
-+			ids[len++] = hex[(func >> shift) & 0xf];
-+	}
-+	ids[len] = '\0';
-+	DC_LOG_DEBUG("[DC2_BLS_TRACE] n=%u c=%u %s\n", num_steps,
-+			(unsigned int)HWSS_BLOCK_SEQUENCE_FUNC_COUNT, ids);
++	if (p->hubp && p->hubp->funcs && p->hubp->funcs->set_cursor_position)
++		p->hubp->funcs->set_cursor_position(p->hubp, &p->pos, &p->param);
 +}
 +
- enum dc2_bls_exec_result dc2_bls_execute(
- 		struct dc2 *dc2,
- 		struct block_sequence *steps,
-@@ -900,6 +940,9 @@ enum dc2_bls_exec_result dc2_bls_execute(
- 	if (!steps || num_steps > MAX_HWSS_BLOCK_SEQUENCE_SIZE)
- 		return DC2_BLS_EXEC_ERROR;
++void hwss_dpp_set_cursor_position(union block_sequence_params *params)
+ {
+-	struct dc *dc = params->set_cursor_position_params.dc;
+-	struct hubp *hubp = params->set_cursor_position_params.hubp;
+-	struct dpp *dpp = params->set_cursor_position_params.dpp;
+-	const struct dc_cursor_position *pos = &params->set_cursor_position_params.pos;
+-	const struct dc_cursor_mi_param *param = &params->set_cursor_position_params.param;
++	struct dpp_set_cursor_position_params *p = &params->dpp_set_cursor_position_params;
  
-+	if (dc2 && dc2->dc.debug.enable_bls_trace)
-+		dc2_bls_trace(dc2, steps, num_steps);
+-	/* DCN path: SW logic ran in the builder; just invoke the BLCs */
+-	if (dc && dc->hwss.set_cursor_position)
+-		dc->hwss.set_cursor_position(hubp, dpp, pos, param);
++	if (p->dpp && p->dpp->funcs && p->dpp->funcs->set_cursor_position)
++		p->dpp->funcs->set_cursor_position(p->dpp, &p->pos, &p->param, p->width, p->height);
+ }
+ 
+ void hwss_program_cursor_position(struct dc *dc, struct pipe_ctx *pipe_ctx)
+@@ -6486,24 +6481,61 @@ void hwss_add_xfm_set_cursor_attributes(struct block_sequence_state *seq_state,
+ 	}
+ }
+ 
+-void hwss_add_set_cursor_position(struct block_sequence_state *seq_state,
++void hwss_add_cursor_position(struct block_sequence_state *seq_state,
+ 		struct dc *dc,
+ 		struct pipe_ctx *pipe_ctx)
+ {
+-	if (*seq_state->num_steps < MAX_HWSS_BLOCK_SEQUENCE_SIZE &&
+-			dc->hwseq && dc->hwseq->funcs.build_cursor_pos_update_params &&
+-			dc->hwss.set_cursor_position) {
+-		struct dc_cursor_position pos;
+-		struct dc_cursor_mi_param param;
++	struct dc_cursor_position pos;
++	struct dc_cursor_mi_param param;
+ 
+-		dc->hwseq->funcs.build_cursor_pos_update_params(pipe_ctx, &pos, &param);
++	if (!dc->hwseq || !dc->hwseq->funcs.build_cursor_pos_update_params)
++		return;
 +
- 	for (i = 0; i < num_steps; i++)
- 		if (!dc2_bls_step_supported(dc2, &steps[i]))
- 			return DC2_BLS_EXEC_ERROR;
-diff --git a/drivers/gpu/drm/amd/display/dc/dc.h b/drivers/gpu/drm/amd/display/dc/dc.h
-index 36eece3b57bd..e30dd1072f31 100644
---- a/drivers/gpu/drm/amd/display/dc/dc.h
-+++ b/drivers/gpu/drm/amd/display/dc/dc.h
-@@ -1360,6 +1360,7 @@ struct dc_debug_options {
- 	uint8_t utm_client_qc_profiles[4];
- 	/* keep HW viewport unchanged by shrinking only recout for visual confirm */
- 	bool visual_confirm_full_viewport;
-+	bool enable_bls_trace;
- };
++	dc->hwseq->funcs.build_cursor_pos_update_params(pipe_ctx, &pos, &param);
++
++	hwss_add_hubp_set_cursor_position(seq_state, pipe_ctx->plane_res.hubp, &pos, &param);
++	/* Same size the attribute steps program into HUBP, which may run earlier in this sequence */
++	hwss_add_dpp_set_cursor_position(seq_state, pipe_ctx->plane_res.dpp, &pos, &param,
++			pipe_ctx->stream->cursor_attributes.width,
++			pipe_ctx->stream->cursor_attributes.height);
++}
++
++void hwss_add_hubp_set_cursor_position(struct block_sequence_state *seq_state,
++		struct hubp *hubp,
++		const struct dc_cursor_position *pos,
++		const struct dc_cursor_mi_param *param)
++{
++	if (*seq_state->num_steps < MAX_HWSS_BLOCK_SEQUENCE_SIZE && hubp &&
++			hubp->funcs && hubp->funcs->set_cursor_position) {
++		struct hubp_set_cursor_position_params *p =
++			&seq_state->steps[*seq_state->num_steps].params.hubp_set_cursor_position_params;
++
++		seq_state->steps[*seq_state->num_steps].func = HUBP_SET_CURSOR_POSITION;
++		p->hubp = hubp;
++		p->pos = *pos;
++		p->param = *param;
++		(*seq_state->num_steps)++;
++	}
++}
  
+-		seq_state->steps[*seq_state->num_steps].func = SET_CURSOR_POSITION;
+-		seq_state->steps[*seq_state->num_steps].params.set_cursor_position_params.dc = dc;
+-		seq_state->steps[*seq_state->num_steps].params.set_cursor_position_params.hubp = pipe_ctx->plane_res.hubp;
+-		seq_state->steps[*seq_state->num_steps].params.set_cursor_position_params.dpp = pipe_ctx->plane_res.dpp;
+-		seq_state->steps[*seq_state->num_steps].params.set_cursor_position_params.pos = pos;
+-		seq_state->steps[*seq_state->num_steps].params.set_cursor_position_params.param = param;
++void hwss_add_dpp_set_cursor_position(struct block_sequence_state *seq_state,
++		struct dpp *dpp,
++		const struct dc_cursor_position *pos,
++		const struct dc_cursor_mi_param *param,
++		uint32_t width,
++		uint32_t height)
++{
++	if (*seq_state->num_steps < MAX_HWSS_BLOCK_SEQUENCE_SIZE && dpp &&
++			dpp->funcs && dpp->funcs->set_cursor_position) {
++		struct dpp_set_cursor_position_params *p =
++			&seq_state->steps[*seq_state->num_steps].params.dpp_set_cursor_position_params;
++
++		seq_state->steps[*seq_state->num_steps].func = DPP_SET_CURSOR_POSITION;
++		p->dpp = dpp;
++		p->pos = *pos;
++		p->param = *param;
++		p->width = width;
++		p->height = height;
+ 		(*seq_state->num_steps)++;
+ 	}
+ }
+diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn401/dcn401_hwseq.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn401/dcn401_hwseq.c
+index 88e96639c21b..346cb3b094d0 100644
+--- a/drivers/gpu/drm/amd/display/dc/hwss/dcn401/dcn401_hwseq.c
++++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn401/dcn401_hwseq.c
+@@ -3894,7 +3894,7 @@ void dcn401_update_dchubp_dpp_sequence(struct dc *dc,
+ 		hwss_add_cursor_attributes(seq_state, dc, pipe_ctx);
  
+ 		/* Step 15: Cursor position setup */
+-		hwss_add_set_cursor_position(seq_state, dc, pipe_ctx);
++		hwss_add_cursor_position(seq_state, dc, pipe_ctx);
+ 
+ 		/* Step 16: Cursor SDR white level */
+ 		hwss_add_set_cursor_sdr_white_level(seq_state, pipe_ctx);
+diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn50/dcn50_hwseq.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn50/dcn50_hwseq.c
+index 8a34dc12481e..90e718d992ea 100644
+--- a/drivers/gpu/drm/amd/display/dc/hwss/dcn50/dcn50_hwseq.c
++++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn50/dcn50_hwseq.c
+@@ -376,7 +376,7 @@ void dcn50_update_dchubp_dpp_sequence(struct dc *dc,
+ 		hwss_add_cursor_attributes(seq_state, dc, pipe_ctx);
+ 
+ 		/* Step 14: Cursor position setup */
+-		hwss_add_set_cursor_position(seq_state, dc, pipe_ctx);
++		hwss_add_cursor_position(seq_state, dc, pipe_ctx);
+ 
+ 		/* Step 15: Cursor SDR white level */
+ 		hwss_add_set_cursor_sdr_white_level(seq_state, pipe_ctx);
 diff --git a/drivers/gpu/drm/amd/display/dc/hwss/hw_sequencer.h b/drivers/gpu/drm/amd/display/dc/hwss/hw_sequencer.h
-index fee32c125496..922b3c7a0fa5 100644
+index 922b3c7a0fa5..485114af0449 100644
 --- a/drivers/gpu/drm/amd/display/dc/hwss/hw_sequencer.h
 +++ b/drivers/gpu/drm/amd/display/dc/hwss/hw_sequencer.h
-@@ -1787,6 +1787,10 @@ union block_sequence_params {
- 	struct pmfw_send_and_wait_params pmfw_send_and_wait_params;
+@@ -1312,12 +1312,18 @@ struct xfm_set_cursor_attributes_params {
+ 	struct dc_cursor_attributes attributes;
  };
  
-+/*
-+ * Append only: dc2_bls_execute() logs these values by number, so never
-+ * insert, reorder or remove an entry.
-+ */
- enum block_sequence_func {
- 	DMUB_SUBVP_PIPE_CONTROL_LOCK_FAST = 0, /* not used */
- 	TG_LOCK,
+-struct set_cursor_position_params {
+-	struct dc *dc;
++struct hubp_set_cursor_position_params {
+ 	struct hubp *hubp;
++	struct dc_cursor_position pos;
++	struct dc_cursor_mi_param param;
++};
++
++struct dpp_set_cursor_position_params {
+ 	struct dpp *dpp;
+ 	struct dc_cursor_position pos;
+ 	struct dc_cursor_mi_param param;
++	uint32_t width;
++	uint32_t height;
+ };
+ 
+ struct set_cursor_sdr_white_level_params {
+@@ -1663,7 +1669,8 @@ union block_sequence_params {
+ 	struct mi_set_cursor_attributes_params mi_set_cursor_attributes_params;
+ 	struct ipp_set_cursor_attributes_params ipp_set_cursor_attributes_params;
+ 	struct xfm_set_cursor_attributes_params xfm_set_cursor_attributes_params;
+-	struct set_cursor_position_params set_cursor_position_params;
++	struct hubp_set_cursor_position_params hubp_set_cursor_position_params;
++	struct dpp_set_cursor_position_params dpp_set_cursor_position_params;
+ 	struct set_cursor_sdr_white_level_params set_cursor_sdr_white_level_params;
+ 	struct hubp_set_blank_params hubp_set_blank_params;
+ 	struct phantom_hubp_post_enable_params phantom_hubp_post_enable_params;
+@@ -1911,7 +1918,7 @@ enum block_sequence_func {
+ 	DC_SEND_CURSOR_INFO_TO_DMU,
+ 	HUBP_SET_CURSOR_ATTRIBUTES,
+ 	DPP_SET_CURSOR_ATTRIBUTES,
+-	SET_CURSOR_POSITION,
++	HUBP_SET_CURSOR_POSITION,
+ 	SET_CURSOR_SDR_WHITE_LEVEL,
+ 	HUBP_SET_LEGACY_TILING_COMPAT_LEVEL,
+ 	HUBP_SET_BLANK,
+@@ -2049,6 +2056,7 @@ enum block_sequence_func {
+ 	DPP_SET_OUTPUT_CSC,
+ 	XFM_SET_OUTPUT_CSC,
+ 	DPP_SET_CSC_DEFAULT,
++	DPP_SET_CURSOR_POSITION,
+ 	/* This must be the last value in this enum, add new ones above */
+ 	HWSS_BLOCK_SEQUENCE_FUNC_COUNT
+ };
+@@ -2822,7 +2830,9 @@ void hwss_ipp_set_cursor_attributes(union block_sequence_params *params);
+ 
+ void hwss_xfm_set_cursor_attributes(union block_sequence_params *params);
+ 
+-void hwss_set_cursor_position(union block_sequence_params *params);
++void hwss_hubp_set_cursor_position(union block_sequence_params *params);
++
++void hwss_dpp_set_cursor_position(union block_sequence_params *params);
+ 
+ void hwss_program_cursor_position(struct dc *dc, struct pipe_ctx *pipe_ctx);
+ 
+@@ -3372,10 +3382,22 @@ void hwss_add_xfm_set_cursor_attributes(struct block_sequence_state *seq_state,
+ 		struct transform *xfm,
+ 		struct dc_cursor_attributes attributes);
+ 
+-void hwss_add_set_cursor_position(struct block_sequence_state *seq_state,
++void hwss_add_cursor_position(struct block_sequence_state *seq_state,
+ 		struct dc *dc,
+ 		struct pipe_ctx *pipe_ctx);
+ 
++void hwss_add_hubp_set_cursor_position(struct block_sequence_state *seq_state,
++		struct hubp *hubp,
++		const struct dc_cursor_position *pos,
++		const struct dc_cursor_mi_param *param);
++
++void hwss_add_dpp_set_cursor_position(struct block_sequence_state *seq_state,
++		struct dpp *dpp,
++		const struct dc_cursor_position *pos,
++		const struct dc_cursor_mi_param *param,
++		uint32_t width,
++		uint32_t height);
++
+ void hwss_add_set_cursor_sdr_white_level(struct block_sequence_state *seq_state,
+ 		struct pipe_ctx *pipe_ctx);
+ 
 -- 
 2.53.0
 
