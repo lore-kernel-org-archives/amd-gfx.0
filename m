@@ -2,61 +2,62 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07DF4606A320
-	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 09:39:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6C9D606A321
+	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 09:39:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OYI8gwNQ
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dYj7vxhk
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 123E211265B;
-	Wed, 16 Dec 2026 09:39:15 +0000 (UTC)
-Received: from mail-oo1-f71.google.com (mail-oo1-f71.google.com
- [209.85.161.71])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0518F11232B
- for <amd-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 21:54:24 +0000 (UTC)
-Received: by mail-oo1-f71.google.com with SMTP id
- 006d021491bc7-71f0c240aeeso249357eaf.2
- for <amd-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 13:54:23 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5CEC0112667;
+	Wed, 16 Dec 2026 09:39:29 +0000 (UTC)
+Received: from mail-oa1-f72.google.com (mail-oa1-f72.google.com
+ [209.85.160.72])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D761C11232F
+ for <amd-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 21:54:13 +0000 (UTC)
+Received: by mail-oa1-f72.google.com with SMTP id
+ 586e51a60fabf-4574f1cac98so1187548fac.3
+ for <amd-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 13:54:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797371663; x=1797976463;
+ d=google.com; s=20260707; t=1797371653; x=1797976453;
  darn=lists.freedesktop.org; 
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=oaJkEXB8Iuwc9RJF1X5HoLegsuqLA/Aq+MrYUmgZ0VQ=;
- b=OYI8gwNQCtoOE52VUGeestALVBg++FF1R0V7YKNcd4q5N4Lub8arlQFCIrnaE+jPvf
- Anv9I+LVZ5DiShYlhYnzVPKQHRlHywWm9FcX3hsa0mH/jmheW4qSbhE9jPoVSCoEI08p
- j0N6GZVqEh+YCkTUQ8YxW/7KWF9D9fWlj5gUft0QRmKbClQfvCwatmdAE+1/9GHoT7wp
- K3QGkgbxXHZtNwjNJZ+bcMVLJbjyZX1xHtovDg0kUXz3TTVxPo9kwZivOv9tOG6qlism
- OQ23sLPB5prxT7sxEqDj21+Ld7DDe0/uTaNVvd2s6UvzMS2iBR1H2fHbH4YhGJmHDFUH
- Atww==
+ :content-type; bh=3YBgAP+ZRAu+6ihCPkk9KpDiY5NgcqvUZlpXHYuwyj8=;
+ b=dYj7vxhkI6Fn0nAPDDmEZiHwMMYsw5nsPwX2u4T+1bWPKgLInFwOpsoTbLLUMJHVhG
+ ygrsJOCzgSF4YpNkCmSHUb8j9boxXcvBdZHSp5HbBhZLixIZh1EAcMpvYUUnQ81RcNua
+ uRVhiVCSHNbjsYxnEXkZg9YquHdCnGQ24Q1LCAMDDMarhrDJ9UTmy01/Fe4/Zdz1jYDl
+ W1V+03med+34sXhCI44waAZGUZ64RB12jnuTS/Xs3qS8qiPIDKyCySlbuogPGa6nhkEo
+ 2r38R4/sdByrQiM9qTATd7aBR6qk/QdmD3Asodzrqv7D9gV3489EuCZ5Y9De/5W6aI//
+ jCzg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797371663; x=1797976463;
+ d=1e100.net; s=20260707; t=1797371653; x=1797976453;
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=oaJkEXB8Iuwc9RJF1X5HoLegsuqLA/Aq+MrYUmgZ0VQ=;
- b=RqPYf818v7y97JJzc7z4ZfkR28bSsi2JYD+7Awla+plpJQK2xuBESPAOeUAP2hIi4G
- NovceIfj57YQlAUw1zBt5gzm95WqqJugy1YDUbt7Ry4vYlwCmOIGgaDMukXaUDlvgplZ
- 87tBtZJ7+2Q/5IhS+2i4ikpJ9O1nQJAJGxjHoLqsdYX0NvpsA2fRshcLWNhOxOyU5cSj
- 7+Xp1eptza+bz7rKILohANyyey0NgG8cTnGQnK7l524PsGH9KeR4cm0Izy/nM5kco5F+
- kI8zLC+6hfCVVziC51a1+4tVtOojK86wW1eSI6xMnFJQsnEOXPGMZSezxDeIBn1JVA8W
- 4sUg==
-X-Gm-Message-State: AB4q+uEw7tx2Qx6MlxOXG6UL5ElLEnHFvo0MIOCAvRYbflktYSjorPn3
- 2rjaqtA+B5ksgagWheY9GKdksSrkXdH/XQNZB8zwV2i7uNX73pvlgFvtH3ih4fvILQMOArNRFVa
- cndT5PDy0Ue73bPmkr7JDhr8GW+OU9nMWIEkmIJ0OqaYo3Xy8h99HvWg+H4zHE77XTSv0dSmDwR
- yGtEaZ72sgTdHxSKNZNH5nzCdk8OFr01yxJOpt9GwuTBpGB7f34RSCWRUR
-X-Received: from iovs22.prod.google.com ([2002:a05:6602:2bd6:b0:9e9:e318:2af9])
+ bh=3YBgAP+ZRAu+6ihCPkk9KpDiY5NgcqvUZlpXHYuwyj8=;
+ b=Ne3kFbPCa6r9RQrCmWNg6XeBaaDnWZ05Y/TQD9TEU/Njpcqwh8ISKBuW06hGCoVPlX
+ /GQXeolgm3WDy3PcxsB6XmVc0t8VrTEmHP3atFRQ+D3uxkhwlyzXXM15fRc2eZp9gHYq
+ TjLfdF2nrppkee2xIirr1tC6/ypKZueyTGv6Jc7P1wQV5+zUzF3JaQvUhS26wrIwY3wt
+ csi9/zJD4+7cxczNUoffE1tX+bVFShwSwu3RwQjezBvqTCLQZh4yvU5SvkMBS7DH2wVD
+ tXs5ajL+hOpoAmNJ6nx7EHONx992ACrp4BMccVn6P+C826mo1AXqM4iuHuyBmqYQm/iJ
+ +1Tw==
+X-Gm-Message-State: AB4q+uFTPRwDfeuTj8BIeIYaLNcepJMqt5K/R3gwOHXLkwMOwUyJbt3D
+ +lfN2vNnEjGptLGqC8FDSDrRJSLIyMIImDzvHNxidZDzJWZ7bqmn9BeWNqhOB7cV8dmzCt4Qr4I
+ Y40ndxKXzl5RC3v5oQ+6ioKnLj+WCIfFOMkwfRoaK7BG/9CmOoWEGBqOYo2HkrULKOxIIwBp+NT
+ HpxrwvDdUYEIc1NfXE/bZkDf4T1B2yoIm8rr5FvxwU3Sbb7QcM7vdx2W40
+X-Received: from ilax3.prod.google.com ([2002:a92:d303:0:b0:552:f0ad:7d64])
  (user=dmatlack job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:e18:b0:71a:fb85:d073 with SMTP id
- 006d021491bc7-71ff902cf91mr46795eaf.85.1797371662743; 
- Tue, 15 Dec 2026 13:54:22 -0800 (PST)
-Date: Tue, 15 Dec 2026 21:53:58 +0000
+ 2002:a05:6820:81c9:b0:71a:fb4b:a99b with SMTP id
+ 006d021491bc7-71ff0434898mr86984eaf.45.1797371652564; 
+ Tue, 15 Dec 2026 13:54:12 -0800 (PST)
+Date: Tue, 15 Dec 2026 21:53:49 +0000
 In-Reply-To: <20261215215406.985352-1-dmatlack@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261215215406.985352-1-dmatlack@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261215215406.985352-13-dmatlack@google.com>
-Subject: [PATCH v3 12/20] PCI/PTM: Save PTM state in the saved config store
+Message-ID: <20261215215406.985352-4-dmatlack@google.com>
+Subject: [PATCH v3 03/20] drm/amd/pm: Use pci_saved_config_get_dword() to
+ restore config space
 From: David Matlack <dmatlack@google.com>
 To: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
  linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
@@ -97,87 +98,42 @@ X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Save and restore the PTM Control register through the per-device saved
-config store instead of a private pci_cap_saved_state buffer.
+Read the configuration space header saved by the PCI core with
+pci_saved_config_get_dword() in smu_v13_0_6_restore_pci_config(),
+instead of reading pci_dev.saved_config_space[] directly.
 
-Reserve the register in pci_reserve_ptm_state(), called from
-pci_ptm_init(). pci_ptm_init() ignored allocation failure of the old
-buffer; a failure to allocate the store is now reported once during
-device setup.
+The PCI core is changing how it stores a device's saved configuration
+space, and saved_config_space[] is going away.
 
-No other functional change intended.
+No functional change intended.
 
 Signed-off-by: David Matlack <dmatlack@google.com>
 ---
- drivers/pci/pcie/ptm.c | 33 ++++++++++-----------------------
- 1 file changed, 10 insertions(+), 23 deletions(-)
+ drivers/gpu/drm/amd/pm/swsmu/smu13/smu_v13_0_6_ppt.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/pci/pcie/ptm.c b/drivers/pci/pcie/ptm.c
-index bd3bd39f6372..b932d0b40b04 100644
---- a/drivers/pci/pcie/ptm.c
-+++ b/drivers/pci/pcie/ptm.c
-@@ -34,6 +34,11 @@ static struct pci_dev *pci_upstream_ptm(struct pci_dev *dev)
- 	return NULL;
- }
+diff --git a/drivers/gpu/drm/amd/pm/swsmu/smu13/smu_v13_0_6_ppt.c b/drivers/gpu/drm/amd/pm/swsmu/smu13/smu_v13_0_6_ppt.c
+index 95e288327e45..db133cbde761 100644
+--- a/drivers/gpu/drm/amd/pm/swsmu/smu13/smu_v13_0_6_ppt.c
++++ b/drivers/gpu/drm/amd/pm/swsmu/smu13/smu_v13_0_6_ppt.c
+@@ -2947,13 +2947,13 @@ static ssize_t smu_v13_0_6_get_gpu_metrics(struct smu_context *smu, void **table
  
-+static void pci_reserve_ptm_state(struct pci_dev *dev)
-+{
-+	pci_saved_config_reserve(dev, dev->ptm_cap + PCI_PTM_CTRL, sizeof(u32));
-+}
-+
- /*
-  * Find the PTM Capability (if present) and extract the information we need
-  * to use it.
-@@ -53,7 +58,7 @@ void pci_ptm_init(struct pci_dev *dev)
- 
- 	dev->ptm_cap = ptm;
- 	atomic_set(&dev->ptm_enable_cnt, 0);
--	pci_add_ext_cap_save_buffer(dev, PCI_EXT_CAP_ID_PTM, sizeof(u32));
-+	pci_reserve_ptm_state(dev);
- 
- 	pci_read_config_dword(dev, ptm + PCI_PTM_CAP, &cap);
- 	dev->ptm_granularity = FIELD_GET(PCI_PTM_GRANULARITY_MASK, cap);
-@@ -90,36 +95,18 @@ void pci_ptm_init(struct pci_dev *dev)
- 
- void pci_save_ptm_state(struct pci_dev *dev)
+ static void smu_v13_0_6_restore_pci_config(struct smu_context *smu)
  {
--	u16 ptm = dev->ptm_cap;
--	struct pci_cap_saved_state *save_state;
--	u32 *cap;
--
--	if (!ptm)
-+	if (!dev->ptm_cap)
- 		return;
+-	struct amdgpu_device *adev = smu->adev;
++	struct pci_dev *pdev = smu->adev->pdev;
+ 	int i;
  
--	save_state = pci_find_saved_ext_cap(dev, PCI_EXT_CAP_ID_PTM);
--	if (!save_state)
--		return;
--
--	cap = (u32 *)&save_state->cap.data[0];
--	pci_read_config_dword(dev, ptm + PCI_PTM_CTRL, cap);
-+	pci_saved_config_save_dword(dev, dev->ptm_cap + PCI_PTM_CTRL);
+ 	for (i = 0; i < 16; i++)
+-		pci_write_config_dword(adev->pdev, i * 4,
+-				       adev->pdev->saved_config_space[i]);
+-	pci_restore_msi_state(adev->pdev);
++		pci_write_config_dword(pdev, i * 4,
++				       pci_saved_config_get_dword(pdev, i * 4));
++	pci_restore_msi_state(pdev);
  }
  
- void pci_restore_ptm_state(struct pci_dev *dev)
- {
--	u16 ptm = dev->ptm_cap;
--	struct pci_cap_saved_state *save_state;
--	u32 *cap;
--
--	if (!ptm)
--		return;
--
--	save_state = pci_find_saved_ext_cap(dev, PCI_EXT_CAP_ID_PTM);
--	if (!save_state)
-+	if (!dev->ptm_cap)
- 		return;
- 
--	cap = (u32 *)&save_state->cap.data[0];
--	pci_write_config_dword(dev, ptm + PCI_PTM_CTRL, *cap);
-+	pci_saved_config_restore_dword(dev, dev->ptm_cap + PCI_PTM_CTRL);
- }
- 
- /* Enable PTM in the Control register if possible */
+ static int smu_v13_0_6_mode2_reset(struct smu_context *smu)
 -- 
 2.98.0.rc1.299.g237ac43ce3-goog
 
