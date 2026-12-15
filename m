@@ -2,42 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30506606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5FA1606A31F
 	for <amd-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 21:22:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=0CTl0V3E
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=WKA+oKOn
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BD2971122D8;
-	Tue, 15 Dec 2026 21:21:54 +0000 (UTC)
-Received: from BL0PR03CU003.outbound.protection.outlook.com
- (mail-eastusazon11012002.outbound.protection.outlook.com [52.101.53.2])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1EA111122EB
- for <amd-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 21:21:42 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5F6381122F1;
+	Tue, 15 Dec 2026 21:21:55 +0000 (UTC)
+Received: from BN8PR05CU002.outbound.protection.outlook.com
+ (mail-eastus2azon11011052.outbound.protection.outlook.com [52.101.57.52])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9B73E112306
+ for <amd-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 21:21:48 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=BholUwnGnPa08ZMv6B6667wd6XoEeUimbT6APSyjZtH4XMX9QKKQxwCHZo35g2ISfeWWqgr8umZ8r4nXFSk+XHLEUmQCw+EmAwZts7++CR3UQ+It5eZIfFPeXndDNNCmC2oelZu1tZeS8LhV2yEKYDCVhH8c2hsBph3XW8WcDd8ZVw0FZaeev59qWRG2NzpGUGvrCPKTzg/nwkzXUhMDPGm6KwLGuMVHsYxa/mHbPYiwmHLZ6qZxJL3zeqJoyPZCYBs6LbgXuQ1/sVnZ/1DkI3+6cBgd9xmmFfNUTG/D5ntSSc0Arnc0hybKdvT1EC0LL1EO3to4+lhiiYQ7MOD74Q==
+ b=wwN8Z/v9QjyKkN3ajyJrYB9SSNHg1cUwwFtkBVZBJzZczqo1ZdObNM8NMtVMgITlgyG9Mg8n56akKI23xTHlJFIDedwGYPNQxJ6eA5pBiou+4orvx97pnlfssKzwxnAzw4TNJdsPAl63eZEEXVPHw3dO8AcMgjFnbjqiQR3CKfsY22ZzSQnk3UXrhxrGt+OSw5ihXsdtZW3SJV4G302G4cjplgFG/pd8ye1+40hsNAolaeDExWL/z4xIO/2QEksIFMNVLFzJnzRntB6RgjHhEuRU/CmH96qrGByBpfhXXY4AvZbj/EtK+N8OmcROrrpV9tyljZLe4sbg9uUwe07fvw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ScN2XGjHO1s8e1dja/zP2QVF0AyBvseSJolv5v85Z2o=;
- b=Zj00HBOJSkk7+NKCgpybh/btTRdI/VXqFCTBxEH3R27/eEVcx7LAV28S1pEas6ZzJ06FjduyNABOk2PEcKT15NiIqGsdKINwdrKoof0SeDwfMlmPlofmMg9LJdOtFNW86Y00kfvc0OorfnHSRG+O87Wwuwvn8qv3ivwrGFcjBieQyNjYrt+g+34QhQ87gDh2sZztJRqpq9oxt5U8QWFg2wdoxYSNdpOkMrudCWFjX0tmpgxuYZx6DQRSRgredL711F7EagdwxpCsOPESYoqFhOJd5r9UR4g2thqao9pp1fr4Qi6Z1ZI/yV6Of3Qq88yq3vMu/otO4L+ZlodfFVfDLw==
+ bh=Tagcd3g5agyeM5catzLHVh2HK3suTJTi0Pqut3aTQO4=;
+ b=PHOYZMDk+vk+qKvABw7OmNTY13Dvx3IEphxBdLZK8u9raFD0tVEZZTd2UyQKQPNsD5PtTECHQ5T6bEIC25Em6jo9bGQ/JXfmCb/TxGqJL0aaxDr3V+avFECMR2p43CzdXDpAEK/L+LfjBE5Af5z0UCOMFCYO5RcGEdsLPGCja8Bz7s34D1lQwksW+72AMj+pzyv5xq+xKKhkAQv2gBf4ikiKq1aoGFlgBnDbYDS5ftMbfl+76xhTJ17X93CrzCBty3w7cy3QHxP8CDR1RyAmScPJSzDqPfUM/4F5J47eMi5x1v510szoBoHbpF5rhu1Y7nica79IlEZRsV9KFrabIA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ScN2XGjHO1s8e1dja/zP2QVF0AyBvseSJolv5v85Z2o=;
- b=0CTl0V3EN5lNBltmnPvoyRPMMIRGlJPiAjBBX38gGPoAd+EQIOqDKHI9P+J0ntnmqXKrgnkICjiQsrhQSyz6ExIubZHuKKKGJ6Jg36ClwjKvvJ7RmXWqzQv9PkVXkx81Df+7rQUFJw16LDIE5f2PAg5mmpXy8LCuVyu71LBgFSE=
-Received: from BY3PR05CA0046.namprd05.prod.outlook.com (2603:10b6:a03:39b::21)
- by SJ0PR12MB7006.namprd12.prod.outlook.com (2603:10b6:a03:486::11)
+ bh=Tagcd3g5agyeM5catzLHVh2HK3suTJTi0Pqut3aTQO4=;
+ b=WKA+oKOn156w4fO1KhNoNCaL/dH1eMHbXJzF/wo0cRCdFI9C+7Vd/dpDTPPled4uyGIWo5nLfDh7TkIVEPJBrWxnQRjb9DJjJ22APUFhdsD5koPy4mjsj8M226U+H/Zyl2/mhM0k/oD18FHUtKJWlBbfDOhGa9NchOnZbGBBTfM=
+Received: from BY3PR05CA0053.namprd05.prod.outlook.com (2603:10b6:a03:39b::28)
+ by MW3PR12MB4443.namprd12.prod.outlook.com (2603:10b6:303:2d::15)
  with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.18; Tue, 15 Dec
- 2026 21:21:31 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Tue, 15 Dec
+ 2026 21:21:38 +0000
 Received: from MWH0EPF000DD30E.namprd05.prod.outlook.com
- (2603:10b6:a03:39b:cafe::9a) by BY3PR05CA0046.outlook.office365.com
- (2603:10b6:a03:39b::21) with Microsoft SMTP Server (version=TLS1_3,
+ (2603:10b6:a03:39b:cafe::26) by BY3PR05CA0053.outlook.office365.com
+ (2603:10b6:a03:39b::28) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.4 via Frontend Transport; Tue, 15
- Dec 2026 21:21:31 +0000
+ Dec 2026 21:21:37 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com;
  dkim=none (message not signed)
@@ -48,22 +48,27 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
 Received: from satlexmb09.amd.com (165.204.84.17) by
  MWH0EPF000DD30E.mail.protection.outlook.com (10.167.249.6) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Tue, 15 Dec 2026 21:21:30 +0000
-Received: from ruijing-dev0.amd.com (10.180.168.240) by satlexmb09.amd.com
+ 15.21.731.6 via Frontend Transport; Tue, 15 Dec 2026 21:21:37 +0000
+Received: from MKMAUYOUSOF02.amd.com (10.180.168.240) by satlexmb09.amd.com
  (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 15 Dec
- 2026 15:21:28 -0600
-From: Ruijing Dong <ruijing.dong@amd.com>
+ 2026 15:21:32 -0600
+From: Dmitry Artemenko <dmitry.artemenko@amd.com>
 To: <amd-gfx@lists.freedesktop.org>
-CC: <Christian.Koenig@amd.com>, <alexander.deucher@amd.com>,
- <leo.liu@amd.com>, <Boyuan.Zhang@amd.com>, <David.Wu3@amd.com>,
- <benjamin.cheng@amd.com>, <yinjie.yao@amd.com>, <ruijing.dong@amd.com>
-Subject: [PATCH v9 4/9] drm/amdgpu: add NVE common layer and firmware loading
-Date: Tue, 15 Dec 2026 16:20:50 -0500
-Message-ID: <20261215212055.2966004-5-ruijing.dong@amd.com>
-X-Mailer: git-send-email 2.55.0.193.g27ea71069a
-In-Reply-To: <20261215212055.2966004-1-ruijing.dong@amd.com>
-References: <20261215212055.2966004-1-ruijing.dong@amd.com>
+CC: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
+ Aurabindo Pillai <aurabindo.pillai@amd.com>, Roman Li <roman.li@amd.com>,
+ Wayne Lin <wayne.lin@amd.com>, Tom Chung <chiahsuan.chung@amd.com>, "Fangzhi
+ Zuo" <jerry.zuo@amd.com>, Dan Wheeler <daniel.wheeler@amd.com>, Ray Wu
+ <Ray.Wu@amd.com>, Ivan Lipski <ivan.lipski@amd.com>, Alex Hung
+ <alex.hung@amd.com>, James Lin <PingLei.Lin@amd.com>, Chenyu Chen
+ <Chen-Yu.Chen@amd.com>, Taimur Hassan <Syed.Hassan@amd.com>
+Subject: [PATCH 23/29] drm/amd/display: Read the cursor update status through
+ the hardware sequencer
+Date: Tue, 15 Dec 2026 16:15:16 -0500
+Message-ID: <3d8b1f022c2fa39cfb75cae931bd155264b554fa.1797368165.git.dmitry.artemenko@amd.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <cover.1797368165.git.dmitry.artemenko@amd.com>
+References: <cover.1797368165.git.dmitry.artemenko@amd.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -72,29 +77,29 @@ X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb09.amd.com
  (10.181.42.218)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MWH0EPF000DD30E:EE_|SJ0PR12MB7006:EE_
-X-MS-Office365-Filtering-Correlation-Id: dd510805-2ebc-4d06-6ea4-08df5af16366
+X-MS-TrafficTypeDiagnostic: MWH0EPF000DD30E:EE_|MW3PR12MB4443:EE_
+X-MS-Office365-Filtering-Correlation-Id: 584b95f8-d85c-4390-7984-08df5af16748
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|36860700016|1800799024|23010399003|376014|82310400026|22082099003|18002099003|10067099003|260925021911599003|260925021311599003|260925022911599003|56012099006|261102123227099003|261028144727099003|261026130827099003|261026135527099003|261022115727099003|261022113327099003|261026140227099003|261022075727099003|261026121527099003|261022105027099003|261021133027099003|261021123027099003|261021121427099003|261009223327099003|261021135927099003|261009220027099003|261021130227099003|261009221227099003|261009223027099003|261009221727099003|11063799006|5023799004|6133799003|3023799007;
-X-Microsoft-Antispam-Message-Info: NmxPWQ6oDe8RaABr8J1Sp+irZTwW4mQ6GRQj3RI50Kv2OtSIzwEIWFjFbyS9b6cglO4gALwmcBa4QX2g4aIFE0vD1B+X+b5bae4sTW/gBYsUBGHi8Sz4E70H1ZFpI3Cd89YSRBEqRGHF2FKdLTKBhI6bn4a8gjgolvV/ZIQxJCeZMh7Go+n8xSV4HodplYIfctxZwglqOBIEucomH0HcmrJzD/zpJqhe/2mEIBPO3i8DRQxK7JLiSV/+Rt36mAmZmR6LyeDT+sFeKhnQ8eU4wd5o/95QBziFwfBOxn1QDOQq2SG3u4/bfXLZ3ZfBcqPSgG3WczcvxYw7gjPRvqZwnouP5bdX4aopiNITbW33CzIONKlZalDO2dDXtYi5ZBASB4s0zv+1zWMEkCYtTclM492ro+ZK1D2xijdzZ+ZWXGiiubXdqLqONul0uHVWAJj8zPVRsfrtJIfauPOIwpe3ldE4KERMoFRX7/aGcRfg+KZGMX91NB9nA/PblyeffgU4lrs5tRq8DIdlBq50M44fYZal6c1335eEEpAWHpfYUeDh0Q9lehepJkfurxMQcveuImudcA3oYU57wpacohWdw3yvJKWmiYEv2GlG00UlaO1GMMDv7gECovJ/lzHk20ovcmnGJvTNko73AhSaR00lWAToSJkekcUtlbLfriIq40WffTrWwAs8M0Ixo4ruKyU5VzpeDUj6EPxD3uFtQGREiw==
+ ARA:13230040|82310400026|36860700016|23010399003|1800799024|376014|5023799004|11063799006|56012099006|6133799003|3023799007|22082099003|18002099003|261022105027099003|261102123227099003|261021121427099003|261009223027099003|261026140227099003|261021123027099003|261028144727099003|10067099003;
+X-Microsoft-Antispam-Message-Info: 1JP8Lme0srqljG/IyaAMlGn4vQcmhC7UsTH/Ad4bHFH+kRdRqkw7Qx9+lK83lYCsJ1kyrzpJtN6kWC5iHJMUk3Y3z5bBzTVY/yZ5/78lWsbJyW4acou8XGse1Gt5OnVZmcGcJrSXP2HTe8YIzsTv2k4dKe/1VmULobXXwrNMU97wny1DEcG1UMsFtEKPOSgVAbbcbQrGtx1sy/pBxIw+gcqr9GeiDqVf5skOocNTcn6Ynq2XKKyDJoF/q9kvidfMqouqqeZG5cWaYJHdjhA2mrQ9YWRxf7w8VGBvKNPlt+nCYc5RzgI6+FYz4qee/1Och7enqbJZXXT5zxqGVf29Vz3sMmj0Yr3xYVC8jTY6vm51Sk4wDZs4y4qaRwQuUK+isR7kFniL22nlqdHXtJbgKy0sv0N4rjZoahShpMChx8d14OQS++NWOmRtHakr+486Y+cDEdkGbMU1KenpGPjrks2SWzSR3pQT4/fmQjixA6EptynJViG+yZXoqHTH8m1TFuvWzaEENCTwC7VCv5cegGt3mBDgm4PeuM2pcQ7h8Ntlno4gvPTejmAvQXd8jCi535zpIATV4AJsiZlz2x/mJbxNFPdNmZ+Xv8R5/Bqbdq6r7B8IkMM41pjNlNgRiukllYvwUU4/7IQ4s0m7k1fVDq4xxfNM2X4rHwn3riyCQJz5z2eYORm0FELbX/H5k9JHsHJSmLWWjehEXffYWLlENg==
 X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:satlexmb09.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(36860700016)(1800799024)(23010399003)(376014)(82310400026)(22082099003)(18002099003)(10067099003)(260925021911599003)(260925021311599003)(260925022911599003)(56012099006)(261102123227099003)(261028144727099003)(261026130827099003)(261026135527099003)(261022115727099003)(261022113327099003)(261026140227099003)(261022075727099003)(261026121527099003)(261022105027099003)(261021133027099003)(261021123027099003)(261021121427099003)(261009223327099003)(261021135927099003)(261009220027099003)(261021130227099003)(261009221227099003)(261009223027099003)(261009221727099003)(11063799006)(5023799004)(6133799003)(3023799007);
+ SFS:(13230040)(82310400026)(36860700016)(23010399003)(1800799024)(376014)(5023799004)(11063799006)(56012099006)(6133799003)(3023799007)(22082099003)(18002099003)(261022105027099003)(261102123227099003)(261021121427099003)(261009223027099003)(261026140227099003)(261021123027099003)(261028144727099003)(10067099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: sdbp59peWb9letrQvaaf5UjDVHaZBgVdnusmIJov3RrM9ZPE1XFTzNGxweo9Tj2/WIVlHXBCVyroRqj6NeALDo7i2D7mNHZnK08WHuGkD/vS6IT98tunctvtEfmTMsmNZxcrgWWEBLt4TIhLCI62enPFkYA5AtzTlfS2kxpEkkwllpvAyfJ392eKD8X8ybDOMNHe7MUyMx6dQjXp8I5jiRuZTqV0EIOOHlzTN1+VDMs2pBdqNsxwYciO3hSNRVTYKtYIsdnTy1kq3GRLtegsGCbvySqUm1BKit5Dd1Ty27BvDO/ao0CJFmlhb5x6NXYvalrDjjJ+ljkMWbqmH/EgQEbmkBVYTw9Wf2M+1p1L/XF7Er3lwl84NI8oIYxcGzEpx0pIecRC2YteMAAuX3z+E8qazZO0NAHtKWHfhY6OoJgWhRj0xTEiQHsSuCOaeOUg
+X-MS-Exchange-AntiSpam-MessageData-0: FiNONzVMLnFegkTgOqYgevVclds7+lvlYDWxquXRihYOmN4Axic94Pw/dcDu5oVUOEu2Ss/V35ZccrDCJnumb3Q8ScXKETgWuyF5sn3knlvorX6/PzdfSQirMmbUG/Ljf8TFSADrXMmeattKsRBsOG8M6Z/UfIz0hfi6pt69JiFaScg/aG028KA9/8ZyY2Y+Ye7BJJ6SrmQZ1e7RqdWkIX5CHaJ4nxUezwKgDQfP3fS/QdfCmw1Q3ubCtqv5nXoIDWcBeXrDgCIyI8zYxpVVTVhvJoJYfIHJaoRa5+WVSplvPYDqGt4Gg5YeSlTvJbQRNEjePG690cAL8+7nttgVjJJHxEY/BkCOpK0jZoGS410vUYrQKsWaU8ldqYOVond5P9XJI6EjWepfrN+fGjAA7SpMa9K1K8id2tV3RhLN+hnyoU3KEb6+Kwdr+iuZYvx8
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 21:21:30.9760 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: dd510805-2ebc-4d06-6ea4-08df5af16366
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 21:21:37.4901 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 584b95f8-d85c-4390-7984-08df5af16748
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
  Helo=[satlexmb09.amd.com]
 X-MS-Exchange-CrossTenant-AuthSource: MWH0EPF000DD30E.namprd05.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR12MB7006
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW3PR12MB4443
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -112,1639 +117,454 @@ X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the device-wide NVE state, the NVE common helper layer, and the
-single-bundle firmware loading path. This introduces struct amdgpu_nve,
-the per-subsystem firmware bundle descriptor and header, the NVE ucode
-ids, the NVE_HWIP block, and the nvefw_log module parameter used for
-firmware log control.
+From: Taimur Hassan <Syed.Hassan@amd.com>
 
-Also add the NVE hardware IP and ring types, the queue type table, the
-interrupt handler, the firmware log debugfs nodes, and the ring reset
-entry point, which tries a queue reset before an instance reset.
+[Why]
+dc_stream_get_cursor_update_status() called the timing generator directly.
+Hardware access from DC core goes through the hardware sequencer.
 
-Signed-off-by: David (Ming Qiang) Wu <David.Wu3@amd.com>
-Signed-off-by: Ruijing Dong <ruijing.dong@amd.com>
+[How]
+- Add the hw_sequencer hook get_cursor_update_pending, implemented by
+  dcn10_get_cursor_update_pending. It fills the step parameters and calls
+  the block sequence executor directly, so the legacy hook and the
+  build/execute step share the read. Wire it into the hardware sequencer
+  tables of the ASICs whose OPTC implements the read.
+- Add the block sequence step TG_GET_CURSOR_UPDATE_PENDING with
+  hwss_add_tg_get_cursor_update_pending() and its executor, for the
+  build/execute path. Nothing builds it yet.
+- dc_stream_get_cursor_update_status() finds the stream's OTG master pipe,
+  exits IPS and reads through the hook. It returns false when the ASIC has
+  no hook.
+
+Signed-off-by: Taimur Hassan <Syed.Hassan@amd.com>
+Signed-off-by: Dmitry Artemenko <dmitry.artemenko@amd.com>
 ---
-v9:
-- memset_io(): cast the context BO address to __iomem (sparse)
-- init doorbell_lock and reset_mutex in sw_init, as VCN and JPEG do;
-  destroy them in sw_fini and on the sw_init error path
-v7:
-- doorbell_lock is a mutex: the doorbell register access can sleep on
-  an SR-IOV VF
-v6:
-- fwlog: drop the HDP invalidate and its barrier before the log reads;
-  the invalidate does nothing on the parts with NVE
-v5:
-- fwlog: take reset_domain->sem for read around the fetch, so the HDP
-  invalidate and the log reads do not run during a GPU reset
-v4:
-- idle work: re-arm before up_read() of the reset semaphore
-- idle work: read last_used after the submit count
-- fwlog: invalidate HDP before reading the log
-v3:
-- fwlog: return -EINVAL when the next entry does not fit, also after
-  empty entries
-- fwlog: use the fixed log size as the debugfs file size
-- drop the NVE case in the legacy ucode naming; the generic decode
-  gives the same name
-- fwlog: guard the read with drm_dev_enter() and copy with memcpy_fromio()
-v2:
-- fwlog: copy entries to a system-RAM buffer under a lock shared with the
-  context rebuild, copy to user space outside it; drop the VRAM copy buffer
-- fwlog: use the driver's layout copy, take a runtime PM ref, return
-  -EINVAL when the buffer is smaller than the next entry
-- idle work: take reset_domain->sem; no sync cancel during a reset;
-  sw_fini waits for it
-- memory ordering for ->gated and submit_cnt; one jiffies snapshot per queue
-- release the firmware on validation failure
-- resume: return -ENODEV when the device is gone
-- name NVE in devcoredump; drop the instance mask
+ .../drm/amd/display/dc/core/dc_hw_sequencer.c | 27 ++++++++++++-
+ .../gpu/drm/amd/display/dc/core/dc_stream.c   | 40 ++++++++++---------
+ drivers/gpu/drm/amd/display/dc/dc_stream.h    | 13 +++---
+ .../amd/display/dc/hwss/dcn10/dcn10_hwseq.c   | 14 +++++++
+ .../amd/display/dc/hwss/dcn10/dcn10_hwseq.h   |  1 +
+ .../amd/display/dc/hwss/dcn20/dcn20_init.c    |  1 +
+ .../amd/display/dc/hwss/dcn21/dcn21_init.c    |  1 +
+ .../amd/display/dc/hwss/dcn30/dcn30_init.c    |  1 +
+ .../amd/display/dc/hwss/dcn301/dcn301_init.c  |  1 +
+ .../amd/display/dc/hwss/dcn31/dcn31_init.c    |  1 +
+ .../amd/display/dc/hwss/dcn314/dcn314_init.c  |  1 +
+ .../amd/display/dc/hwss/dcn32/dcn32_init.c    |  1 +
+ .../amd/display/dc/hwss/dcn35/dcn35_init.c    |  1 +
+ .../amd/display/dc/hwss/dcn351/dcn351_init.c  |  1 +
+ .../amd/display/dc/hwss/dcn401/dcn401_init.c  |  1 +
+ .../amd/display/dc/hwss/dcn42/dcn42_init.c    |  1 +
+ .../amd/display/dc/hwss/dcn60/dcn60_init.c    |  1 +
+ .../drm/amd/display/dc/hwss/hw_sequencer.h    | 21 +++++++++-
+ 18 files changed, 101 insertions(+), 27 deletions(-)
 
- drivers/gpu/drm/amd/amdgpu/Makefile           |   3 +
- drivers/gpu/drm/amd/amdgpu/amdgpu.h           |   6 +
- drivers/gpu/drm/amd/amdgpu/amdgpu_debugfs.c   |   7 +
- .../gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c  |   1 +
- drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c       |   9 +
- drivers/gpu/drm/amd/amdgpu/amdgpu_ip.h        |   1 +
- drivers/gpu/drm/amd/amdgpu/amdgpu_nve.c       | 972 ++++++++++++++++++
- drivers/gpu/drm/amd/amdgpu/amdgpu_nve.h       | 336 ++++++
- drivers/gpu/drm/amd/amdgpu/amdgpu_psp.c       |   6 +
- drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h      |   7 +
- drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.c     |   7 +
- drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.h     |  20 +
- include/uapi/drm/amdgpu_drm.h                 |  10 +-
- 13 files changed, 1384 insertions(+), 1 deletion(-)
- create mode 100644 drivers/gpu/drm/amd/amdgpu/amdgpu_nve.c
- create mode 100644 drivers/gpu/drm/amd/amdgpu/amdgpu_nve.h
-
-diff --git a/drivers/gpu/drm/amd/amdgpu/Makefile b/drivers/gpu/drm/amd/amdgpu/Makefile
-index 6a5ce2b89378..cd191342098d 100644
---- a/drivers/gpu/drm/amd/amdgpu/Makefile
-+++ b/drivers/gpu/drm/amd/amdgpu/Makefile
-@@ -299,6 +299,9 @@ amdgpu-y += amdgpu_userq.o
- # add UALink manager support
- amdgpu-y += amdgpu_ualink.o ualink_v1_0.o
+diff --git a/drivers/gpu/drm/amd/display/dc/core/dc_hw_sequencer.c b/drivers/gpu/drm/amd/display/dc/core/dc_hw_sequencer.c
+index 5817b5e78a82..c2b889afd952 100644
+--- a/drivers/gpu/drm/amd/display/dc/core/dc_hw_sequencer.c
++++ b/drivers/gpu/drm/amd/display/dc/core/dc_hw_sequencer.c
+@@ -1708,7 +1708,7 @@ void hwss_build_fast_sequence(struct dc *dc,
+ }
  
-+# add NVE block
-+amdgpu-y += amdgpu_nve.o
-+
- ifneq ($(CONFIG_HSA_AMD),)
- AMDKFD_PATH := ../amdkfd
- include $(FULL_AMD_PATH)/amdkfd/Makefile
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu.h b/drivers/gpu/drm/amd/amdgpu/amdgpu.h
-index 9d7fa1aa63a0..0291973164a5 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu.h
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu.h
-@@ -73,6 +73,7 @@
- #include "amdgpu_acp.h"
- #include "amdgpu_uvd.h"
- #include "amdgpu_vce.h"
-+#include "amdgpu_nve.h"
- #include "amdgpu_vcn.h"
- #include "amdgpu_jpeg.h"
- #include "amdgpu_vpe.h"
-@@ -258,6 +259,7 @@ extern int amdgpu_sg_display;
- extern int amdgpu_umsch_mm;
- extern int amdgpu_seamless;
- extern int amdgpu_umsch_mm_fwlog;
-+extern int amdgpu_nvefw_log;
- 
- extern int amdgpu_user_partt_mode;
- extern int amdgpu_agp;
-@@ -789,6 +791,9 @@ struct amdgpu_device {
- 	/* jpeg */
- 	struct amdgpu_jpeg		jpeg;
- 
-+	/* nve */
-+	struct amdgpu_nve		nve;
-+
- 	/* vpe */
- 	struct amdgpu_vpe		vpe;
- 
-@@ -1297,6 +1302,7 @@ int amdgpu_info_ioctl(struct drm_device *dev, void *data,
- 		      struct drm_file *filp);
- int amdgpu_proc_options_ioctl(struct drm_device *dev, void *data,
- 			      struct drm_file *filp);
-+enum nve_queue_type amdgpu_nve_get_queue_type(enum amdgpu_ring_type ring_type);
- 
- /*
-  * functions used by amdgpu_encoder.c
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_debugfs.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_debugfs.c
-index 2d786639d081..49425bcfa870 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_debugfs.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_debugfs.c
-@@ -2533,6 +2533,13 @@ int amdgpu_debugfs_init(struct amdgpu_device *adev)
- 		amdgpu_debugfs_vcn_fwlog_init(adev, i, &adev->vcn.inst[i]);
- 	}
- 
-+	for (i = 0; i < adev->nve.num_inst; i++) {
-+		if (!(amdgpu_nvefw_log & 0xf))
+ void hwss_execute_sequence(struct dc *dc,
+-		struct block_sequence block_sequence[MAX_HWSS_BLOCK_SEQUENCE_SIZE],
++		struct block_sequence *block_sequence,
+ 		int num_steps)
+ {
+ 	int i;
+@@ -2254,6 +2254,9 @@ void hwss_execute_sequence(struct dc *dc,
+ 		case MPC_CURSOR_LOCK:
+ 			hwss_mpc_cursor_lock(params);
+ 			break;
++		case TG_GET_CURSOR_UPDATE_PENDING:
++			hwss_tg_get_cursor_update_pending(params);
 +			break;
+ 		case DMUB_HW_LOCK_MGR_CMD:
+ 			hwss_dmub_hw_lock_mgr_cmd(params);
+ 			break;
+@@ -4684,6 +4687,13 @@ void hwss_mpc_cursor_lock(union block_sequence_params *params)
+ 	p->mpc->funcs->cursor_lock(p->mpc, p->opp_inst, p->lock);
+ }
+ 
++void hwss_tg_get_cursor_update_pending(union block_sequence_params *params)
++{
++	struct tg_get_cursor_update_pending_params *p = &params->tg_get_cursor_update_pending_params;
 +
-+		amdgpu_debugfs_nve_fwlog_init(adev, i, &adev->nve.inst[i]);
++	*p->out_pending = p->tg->funcs->get_cursor_update_pending(p->tg);
++}
++
+ void hwss_dmub_hw_lock_mgr_cmd(union block_sequence_params *params)
+ {
+ 	struct dmub_hw_lock_mgr_cmd_params *p = &params->dmub_hw_lock_mgr_cmd_params;
+@@ -6742,6 +6752,21 @@ void hwss_add_mpc_cursor_lock(struct block_sequence_state *seq_state,
+ 	}
+ }
+ 
++void hwss_add_tg_get_cursor_update_pending(struct block_sequence_state *seq_state,
++		struct pipe_ctx *pipe_ctx,
++		bool *out_pending)
++{
++	if (*seq_state->num_steps < MAX_HWSS_BLOCK_SEQUENCE_SIZE) {
++		struct tg_get_cursor_update_pending_params *p =
++			&seq_state->steps[*seq_state->num_steps].params.tg_get_cursor_update_pending_params;
++
++		seq_state->steps[*seq_state->num_steps].func = TG_GET_CURSOR_UPDATE_PENDING;
++		p->tg = pipe_ctx->stream_res.tg;
++		p->out_pending = out_pending;
++		(*seq_state->num_steps)++;
 +	}
++}
 +
- 	if (amdgpu_umsch_mm & amdgpu_umsch_mm_fwlog)
- 		amdgpu_debugfs_umsch_fwlog_init(adev, &adev->umsch_mm);
- 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
-index 2d3fb87af00a..9b7088f57bc7 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
-@@ -78,6 +78,7 @@ const char *hw_ip_names[MAX_HWIP] = {
- 	[XGMI_HWIP]		= "XGMI",
- 	[DCI_HWIP]		= "DCI",
- 	[PCIE_HWIP]		= "PCIE",
-+	[NVE_HWIP]		= "NVE",
- };
- 
- static void amdgpu_devcoredump_fw_info(struct amdgpu_device *adev,
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
-index 60d1c194d8cf..4611bf986f52 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
-@@ -239,6 +239,7 @@ int amdgpu_num_kcq = -1;
- int amdgpu_smartshift_bias;
- int amdgpu_use_xgmi_p2p = 1;
- int amdgpu_vcnfw_log;
-+int amdgpu_nvefw_log;
- int amdgpu_sg_display = -1; /* auto */
- int amdgpu_user_partt_mode = AMDGPU_AUTO_COMPUTE_PARTITION_MODE;
- int amdgpu_umsch_mm;
-@@ -975,6 +976,14 @@ module_param_named(num_kcq, amdgpu_num_kcq, int, 0444);
- MODULE_PARM_DESC(vcnfw_log, "Enable vcnfw log(0 = disable (default value), 1 = enable)");
- module_param_named(vcnfw_log, amdgpu_vcnfw_log, int, 0444);
+ void hwss_add_dmub_hw_lock_mgr_cmd(struct block_sequence_state *seq_state,
+ 		const struct dmub_hw_lock_mgr_cmd_params *params)
+ {
+diff --git a/drivers/gpu/drm/amd/display/dc/core/dc_stream.c b/drivers/gpu/drm/amd/display/dc/core/dc_stream.c
+index 29e09109f5ec..653eb412c5a4 100644
+--- a/drivers/gpu/drm/amd/display/dc/core/dc_stream.c
++++ b/drivers/gpu/drm/amd/display/dc/core/dc_stream.c
+@@ -876,36 +876,40 @@ uint32_t dc_otg_get_vblank_counter(struct dc *dc, int otg_inst)
+ 	return tg->funcs->get_frame_count(tg);
+ }
  
 +/**
-+ * DOC: nvefw_log (int)
-+ * Enable nvefw log output for debugging, the default is disabled.
++ * dc_stream_get_cursor_update_status() - Read whether a cursor update is pending
++ * @stream: The stream whose OTG to read.
++ * @status: Filled with the cursor update state of the stream's OTG.
++ *
++ * Read only. Exits IPS for the register access, like
++ * dc_stream_get_vblank_counter(). The read goes through the
++ * get_cursor_update_pending hardware sequencer hook.
++ *
++ * Return: true if @status was filled, false if the stream has no OTG or the
++ * ASIC has no hook for it.
 + */
-+MODULE_PARM_DESC(nvefw_log,
-+		 "Enable nvefw log (0 = disable, default). Lower nibble selects subsystems 0-3 as a bitmask, upper nibble selects log level.");
-+module_param_named(nvefw_log, amdgpu_nvefw_log, int, 0444);
-+
- /**
-  * DOC: sg_display (int)
-  * Disable S/G (scatter/gather) display (i.e., display from system memory).
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ip.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_ip.h
-index 5dd6273982c4..e77976d0dda7 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ip.h
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ip.h
-@@ -69,6 +69,7 @@ enum amd_hw_ip_block_type {
- 	ATU_HWIP,
- 	AIGC_HWIP,
- 	UMSCH_HWIP,
-+	NVE_HWIP,
- 	MAX_HWIP
+ bool dc_stream_get_cursor_update_status(const struct dc_stream_state *stream,
+ 		struct dc_cursor_update_status *status)
+ {
+-	uint8_t i;
+ 	struct dc *dc;
+-	struct resource_context *res_ctx;
++	struct pipe_ctx *otg_master;
+ 
+ 	if (!stream || !stream->ctx || !status)
+ 		return false;
+ 
+ 	dc = stream->ctx->dc;
+-	res_ctx = &dc->current_state->res_ctx;
+-
+-	for (i = 0; i < MAX_PIPES; i++) {
+-		struct timing_generator *tg = res_ctx->pipe_ctx[i].stream_res.tg;
+-
+-		if (res_ctx->pipe_ctx[i].stream != stream || !tg)
+-			continue;
+-
+-		if (!tg->funcs->get_cursor_update_pending)
+-			return false;
++	if (!dc->hwss.get_cursor_update_pending)
++		return false;
+ 
+-		dc_exit_ips_for_hw_access(dc);
++	otg_master = resource_get_otg_master_for_stream(&dc->current_state->res_ctx, stream);
++	if (!otg_master || !otg_master->stream_res.tg)
++		return false;
+ 
+-		status->update_pending = tg->funcs->get_cursor_update_pending(tg);
+-		status->fw_offload = dc_dmub_srv_is_cursor_offload_enabled(dc);
+-		return true;
+-	}
++	dc_exit_ips_for_hw_access(dc);
+ 
+-	return false;
++	status->update_pending = dc->hwss.get_cursor_update_pending(dc, otg_master);
++	status->fw_offload = dc_dmub_srv_is_cursor_offload_enabled(dc);
++	return true;
+ }
+ 
+ bool dc_stream_send_dp_sdp(const struct dc_stream_state *stream,
+diff --git a/drivers/gpu/drm/amd/display/dc/dc_stream.h b/drivers/gpu/drm/amd/display/dc/dc_stream.h
+index 951091a549fb..692770511a0f 100644
+--- a/drivers/gpu/drm/amd/display/dc/dc_stream.h
++++ b/drivers/gpu/drm/amd/display/dc/dc_stream.h
+@@ -454,18 +454,17 @@ struct dc_stream_state *dc_get_stream_at_index(struct dc *dc, uint8_t i);
+ uint32_t dc_stream_get_vblank_counter(const struct dc_stream_state *stream);
+ uint32_t dc_otg_get_vblank_counter(struct dc *dc, int otg_inst);
+ 
++/**
++ * struct dc_cursor_update_status - Cursor update state of a stream's OTG
++ * @update_pending: A cursor update is programmed and waiting for VUPDATE.
++ * @fw_offload: DMUB firmware programs the cursor, so an update may not have
++ *              reached the hardware yet.
++ */
+ struct dc_cursor_update_status {
+-	/* a cursor write is waiting for VUPDATE */
+ 	bool update_pending;
+-	/* DMUB firmware programs the cursor, so a write may not have reached the hardware yet */
+ 	bool fw_offload;
  };
  
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_nve.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_nve.c
-new file mode 100644
-index 000000000000..6048f4006f52
---- /dev/null
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_nve.c
-@@ -0,0 +1,972 @@
-+/*
-+ * Copyright 2026 Advanced Micro Devices, Inc.
-+ * All Rights Reserved.
-+ *
-+ * Permission is hereby granted, free of charge, to any person obtaining a
-+ * copy of this software and associated documentation files (the "Software"),
-+ * to deal in the Software without restriction, including without limitation
-+ * the rights to use, copy, modify, merge, publish, distribute, sublicense,
-+ * and/or sell copies of the Software, and to permit persons to whom the
-+ * Software is furnished to do so, subject to the following conditions:
-+ *
-+ * The above copyright notice and this permission notice shall be included in
-+ * all copies or substantial portions of the Software.
-+ *
-+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
-+ * THE COPYRIGHT HOLDER(S) OR AUTHOR(S) BE LIABLE FOR ANY CLAIM, DAMAGES OR
-+ * OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
-+ * ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
-+ * OTHER DEALINGS IN THE SOFTWARE.
-+ *
-+ */
-+#include <linux/firmware.h>
-+#include <linux/module.h>
-+#include <linux/dmi.h>
-+#include <linux/pci.h>
-+#include <linux/pm_runtime.h>
-+#include <linux/debugfs.h>
-+#include <drm/drm_drv.h>
-+
-+#include "amdgpu.h"
-+#include "amdgpu_pm.h"
-+#include "amdgpu_nve.h"
-+#include "amdgpu_reset.h"
-+
-+#define FIRMWARE_NVE_0_5_0	"amdgpu/nve_0_5_0.bin"
-+#define FIRMWARE_NVE_0_5_1	"amdgpu/nve_0_5_1.bin"
-+
-+#define NVE_LOAD_SS_INFO(nve, hdr, field, idx)					\
-+	((nve)->subsys[(idx)].fw_version = le32_to_cpu((hdr)->field.fw_version))
-+
-+#define NVE_FW_VER_MAJOR(v)	(((v) >> 18) & 0xff)
-+#define NVE_FW_VER_MINOR(v)	(((v) >> 10) & 0xff)
-+#define NVE_FW_VER_REVISION(v)	((v) & 0x3ff)
-+
-+MODULE_FIRMWARE(FIRMWARE_NVE_0_5_0);
-+MODULE_FIRMWARE(FIRMWARE_NVE_0_5_1);
-+
-+const char *amdgpu_nve_get_subsys_name(enum nve_subsystem_type type)
-+{
-+	switch (type) {
-+	case NVE_SUB_SYSTEM__DSS:
-+		return "DSS";
-+	case NVE_SUB_SYSTEM__ESS:
-+		return "ESS";
-+	case NVE_SUB_SYSTEM__VPP:
-+		return "VPP";
-+	case NVE_SUB_SYSTEM__SSS:
-+		return "SSS";
-+	default:
-+		return "UNKNOWN";
-+	}
-+}
-+
-+int amdgpu_nve_early_init(struct amdgpu_device *adev, int i)
-+{
-+	static const enum nve_subsystem_type order[] = {
-+		NVE_SUB_SYSTEM__SSS, NVE_SUB_SYSTEM__DSS,
-+		NVE_SUB_SYSTEM__ESS, NVE_SUB_SYSTEM__VPP,
-+	};
-+	const struct common_firmware_header *fw_hdr;
-+	const struct nve_firmware_header_v1_0 *nve_hdr;
-+	char ucode_prefix[25];
-+	char banner[96];
-+	uint16_t version_major;
-+	int n = 0;
-+	int r;
-+
-+	adev->nve.inst[i].adev = adev;
-+	adev->nve.inst[i].inst = i;
-+
-+	/* NVE firmware is shared across instances; only inst[0] loads it. */
-+	if (i != 0)
-+		return 0;
-+
-+	amdgpu_ucode_ip_version_decode(adev, NVE_HWIP, ucode_prefix, sizeof(ucode_prefix));
-+
-+	r = amdgpu_ucode_request(adev, &adev->nve.fw,
-+				 AMDGPU_UCODE_REQUIRED,
-+				 "amdgpu/%s.bin", ucode_prefix);
-+	if (r) {
-+		dev_err(adev->dev, "Failed to load NVE firmware %s\n",
-+			ucode_prefix);
-+		amdgpu_ucode_release(&adev->nve.fw);
-+		return r;
-+	}
-+
-+	fw_hdr = (const struct common_firmware_header *) adev->nve.fw->data;
-+	version_major = le16_to_cpu(fw_hdr->header_version_major);
-+
-+	switch (version_major) {
-+	case 1:
-+		nve_hdr = (const struct nve_firmware_header_v1_0 *) adev->nve.fw->data;
-+
-+		NVE_LOAD_SS_INFO(&adev->nve, nve_hdr, sss, NVE_SUB_SYSTEM__SSS);
-+		NVE_LOAD_SS_INFO(&adev->nve, nve_hdr, dss, NVE_SUB_SYSTEM__DSS);
-+		NVE_LOAD_SS_INFO(&adev->nve, nve_hdr, ess, NVE_SUB_SYSTEM__ESS);
-+		NVE_LOAD_SS_INFO(&adev->nve, nve_hdr, vpp, NVE_SUB_SYSTEM__VPP);
-+
-+		adev->nve.fw_version = le32_to_cpu(fw_hdr->ucode_version);
-+
-+		for (int s = 0; s < ARRAY_SIZE(order); s++) {
-+			u32 v = adev->nve.subsys[order[s]].fw_version;
-+
-+			n += scnprintf(banner + n, sizeof(banner) - n,
-+				       " %s: %u.%u.%u",
-+				       amdgpu_nve_get_subsys_name(order[s]),
-+				       NVE_FW_VER_MAJOR(v), NVE_FW_VER_MINOR(v),
-+				       NVE_FW_VER_REVISION(v));
-+		}
-+		dev_info(adev->dev, "Found NVE firmware Version:%s\n", banner);
-+
-+		break;
-+	default:
-+		dev_err(adev->dev,
-+			"unsupported NVE firmware header version %u\n",
-+			version_major);
-+		amdgpu_ucode_release(&adev->nve.fw);
-+		return -EINVAL;
-+	}
-+
-+	return 0;
-+}
-+
-+void amdgpu_nve_pg_init(struct amdgpu_device *adev)
-+{
-+	mutex_init(&adev->nve.pg.lock);
-+}
-+
-+void amdgpu_nve_pg_fini(struct amdgpu_device *adev)
-+{
-+	mutex_destroy(&adev->nve.pg.lock);
-+}
-+
-+const struct nve_queue_info amdgpu_nve_queue_info[NVE_QUEUE_TYPE__MAX] = {
-+	[NVE_QUEUE_TYPE__DEC] = {
-+		.name = "dec", .subsys = NVE_SUB_SYSTEM__DSS,
-+		.slices = AMD_NVE_SLICE_BASE | AMD_NVE_SLICE_DEC,
-+		.ring_type = AMDGPU_RING_TYPE_NVE_DEC, .ih_type = 0,
-+		.reset_target = NVE_RESET_TARGET__DSS_DEC,
-+	},
-+	[NVE_QUEUE_TYPE__JPEG] = {
-+		.name = "jpeg", .subsys = NVE_SUB_SYSTEM__DSS,
-+		.slices = AMD_NVE_SLICE_BASE | AMD_NVE_SLICE_DEC,
-+		.ring_type = AMDGPU_RING_TYPE_NVE_JPEG, .ih_type = 6,
-+		.reset_target = NVE_RESET_TARGET__DSS_JPEG,
-+	},
-+	[NVE_QUEUE_TYPE__ENC] = {
-+		.name = "enc", .subsys = NVE_SUB_SYSTEM__ESS,
-+		.slices = AMD_NVE_SLICE_BASE | AMD_NVE_SLICE_ENC,
-+		.ring_type = AMDGPU_RING_TYPE_NVE_ENC, .ih_type = 1,
-+		.reset_target = NVE_RESET_TARGET__ESS_ENC,
-+	},
-+	[NVE_QUEUE_TYPE__VPP_VIDEO] = {
-+		.name = "vpp", .subsys = NVE_SUB_SYSTEM__VPP,
-+		.slices = AMD_NVE_SLICE_BASE | AMD_NVE_SLICE_ENC,
-+		.ring_type = AMDGPU_RING_TYPE_NVE_VPP, .ih_type = 4,
-+		.reset_target = NVE_RESET_TARGET__VPP_VIDEO,
-+	},
-+	[NVE_QUEUE_TYPE__VPP_ML] = {
-+		.name = "vpp_ml", .subsys = NVE_SUB_SYSTEM__VPP,
-+		.slices = AMD_NVE_SLICE_BASE | AMD_NVE_SLICE_ENC,
-+		.ring_type = AMDGPU_RING_TYPE_NVE_VPP_ML, .ih_type = 5,
-+		.reset_target = NVE_RESET_TARGET__VPP_ML,
-+	},
-+	[NVE_QUEUE_TYPE__AES_0] = {
-+		.name = "aes0", .subsys = NVE_SUB_SYSTEM__SSS,
-+		.slices = AMD_NVE_SLICE_BASE,
-+		.ring_type = AMDGPU_RING_TYPE_NVE_AES_0, .ih_type = 2,
-+		.reset_target = NVE_RESET_TARGET__NONE,
-+	},
-+	[NVE_QUEUE_TYPE__AES_1] = {
-+		.name = "aes1", .subsys = NVE_SUB_SYSTEM__SSS,
-+		.slices = AMD_NVE_SLICE_BASE,
-+		.ring_type = AMDGPU_RING_TYPE_NVE_AES_1, .ih_type = 3,
-+		.reset_target = NVE_RESET_TARGET__NONE,
-+	},
-+};
-+
-+enum nve_queue_type amdgpu_nve_get_queue_type(enum amdgpu_ring_type ring_type)
-+{
-+	for (int q = 0; q < NVE_QUEUE_TYPE__MAX; q++) {
-+		if (amdgpu_nve_queue_info[q].ring_type == ring_type)
-+			return q;
-+	}
-+
-+	return NVE_QUEUE_TYPE__MAX;
-+}
-+
-+enum nve_queue_type amdgpu_nve_ih_to_queue_type(uint32_t ih_type)
-+{
-+	for (int q = 0; q < NVE_QUEUE_TYPE__MAX; q++) {
-+		if (amdgpu_nve_queue_info[q].ih_type == ih_type)
-+			return q;
-+	}
-+
-+	return NVE_QUEUE_TYPE__MAX;
-+}
-+
-+static int amdgpu_nve_process_interrupt(struct amdgpu_device *adev,
-+					struct amdgpu_irq_src *source,
-+					struct amdgpu_iv_entry *entry)
-+{
-+	enum nve_queue_type qtype;
-+	int i;
-+
-+	if (adev->nve.ih_decode(adev, entry, &i, &qtype))
-+		return 0;
-+	if (WARN_ON_ONCE(i < 0 || i >= adev->nve.num_inst))
-+		return 0;
-+
-+	amdgpu_fence_process(&adev->nve.inst[i].ring[qtype]);
-+
-+	return 0;
-+}
-+
-+static const struct amdgpu_irq_src_funcs amdgpu_nve_irq_funcs = {
-+	.process = amdgpu_nve_process_interrupt,
-+};
-+
-+/* Register the NVE trap for each IH client the IP version uses. */
-+int amdgpu_nve_irq_init(struct amdgpu_device *adev, const unsigned int *clients,
-+			int num_clients, unsigned int src_id)
-+{
-+	int i, r;
-+
-+	adev->nve.irq.num_types = adev->nve.num_inst;
-+	adev->nve.irq.funcs = &amdgpu_nve_irq_funcs;
-+
-+	for (i = 0; i < num_clients; i++) {
-+		r = amdgpu_irq_add_id(adev, clients[i], src_id, &adev->nve.irq);
-+		if (r)
-+			return r;
-+	}
-+
-+	return 0;
-+}
-+
-+int amdgpu_nve_pg_power_switch_on(struct amdgpu_nve_inst *vinst, uint32_t slices)
-+{
-+	struct amdgpu_device *adev = vinst->adev;
-+	struct amdgpu_nve_pg *pg = &adev->nve.pg;
-+	uint32_t add;
-+	int r;
-+
-+	guard(mutex)(&pg->lock);
-+
-+	add = slices & ~pg->slices;
-+	if (!add)
-+		return 0;
-+
-+	r = adev->nve.set_power(adev, add, true);
-+	if (r) {
-+		adev->nve.set_power(adev, add, false);
-+		return r;
-+	}
-+	dev_dbg(adev->dev, "NVE pg: power-on slices 0x%x\n", add);
-+	WRITE_ONCE(pg->slices, pg->slices | add);
-+	return 0;
-+}
-+
-+int amdgpu_nve_pg_power_switch_off(struct amdgpu_nve_inst *vinst, uint32_t slices)
-+{
-+	struct amdgpu_device *adev = vinst->adev;
-+	struct amdgpu_nve_pg *pg = &adev->nve.pg;
-+	uint32_t release;
-+	int r = 0;
-+
-+	guard(mutex)(&pg->lock);
-+
-+	release = slices & pg->slices;
-+	if (!release)
-+		return 0;
-+
-+	WRITE_ONCE(pg->slices, pg->slices & ~release);
-+	r = adev->nve.set_power(adev, release, false);
-+	dev_dbg(adev->dev, "NVE pg: power-off slices 0x%x r=%d\n", release, r);
-+	if (r)
-+		WRITE_ONCE(pg->slices, pg->slices | release);
-+
-+	return r;
-+}
-+
-+static bool amdgpu_nve_queue_busy(struct amdgpu_nve_inst *vinst, enum nve_queue_type q)
-+{
-+	/* Pairs with the barrier in end_use. */
-+	return atomic_read_acquire(&vinst->submit_cnt[q]) ||
-+	       amdgpu_fence_count_emitted(&vinst->ring[q]);
-+}
-+
-+static bool amdgpu_nve_inst_busy(struct amdgpu_nve_inst *vinst)
-+{
-+	for (int q = 0; q < NVE_QUEUE_TYPE__MAX; q++) {
-+		if (amdgpu_nve_queue_busy(vinst, q))
-+			return true;
-+	}
-+
-+	return false;
-+}
-+
-+static int amdgpu_nve_pg_release(struct amdgpu_nve_inst *vinst, uint32_t keep)
-+{
-+	struct amdgpu_device *adev = vinst->adev;
-+	struct amdgpu_nve_pg *pg = &adev->nve.pg;
-+	uint32_t drop;
-+	int r;
-+
-+	guard(mutex)(&pg->lock);
-+
-+	drop = pg->slices & ~keep;
-+	if (!drop)
-+		return 0;
-+
-+	WRITE_ONCE(pg->slices, pg->slices & ~drop);
-+	/* Pairs with smp_mb__after_atomic() in begin_use. */
-+	smp_mb();
-+	for (int q = 0; q < NVE_QUEUE_TYPE__MAX; q++) {
-+		if ((nve_queue_to_slices(q) & drop) && amdgpu_nve_queue_busy(vinst, q)) {
-+			WRITE_ONCE(pg->slices, pg->slices | drop);
-+			return 0;
-+		}
-+	}
-+
-+	r = adev->nve.set_power(adev, drop, false);
-+	dev_dbg(adev->dev, "NVE pg: release slices 0x%x r=%d\n", drop, r);
-+	if (r)
-+		WRITE_ONCE(pg->slices, pg->slices | drop);	/* still on in the SMU */
-+
-+	return r;
-+}
-+
-+static unsigned long amdgpu_nve_idle_release(struct amdgpu_nve_inst *vinst)
-+{
-+	unsigned long delay = 0;
-+	uint32_t need = 0;
-+	int r;
-+
-+	lockdep_assert_held(&vinst->reset_mutex);
-+
-+	if (vinst->gated)
-+		return 0;
-+
-+	/* The core runs the IB tests from delayed_init_work: keep every slice on until it ended. */
-+	if (work_busy(&vinst->adev->delayed_init_work.work)) {
-+		vinst->ib_seen = true;
-+		return AMDGPU_NVE_IB_TEST_POLL;
-+	}
-+
-+	/* The tests ended: every queue type is idle from now, so they gate together. */
-+	if (vinst->ib_seen) {
-+		vinst->ib_seen = false;
-+		for (int q = 0; q < NVE_QUEUE_TYPE__MAX; q++)
-+			WRITE_ONCE(vinst->last_used[q], jiffies);
-+		return AMDGPU_NVE_GATE_DELAY;
-+	}
-+
-+	for (int q = 0; q < NVE_QUEUE_TYPE__MAX; q++) {
-+		unsigned long last, now, until, wait;
-+
-+		/* A fence that ends does not queue this work: look again later. */
-+		if (amdgpu_nve_queue_busy(vinst, q)) {
-+			wait = AMDGPU_NVE_GATE_DELAY;
-+		} else {
-+			/* After the acquire in queue_busy(): end_use wrote it first. */
-+			last = READ_ONCE(vinst->last_used[q]);
-+			now = jiffies;
-+			until = last + AMDGPU_NVE_GATE_DELAY;
-+			if (!time_in_range_open(now, last, until))
-+				continue;
-+			wait = until - now;
-+		}
-+
-+		need |= nve_queue_to_slices(q);
-+		if (!delay || wait < delay)
-+			delay = wait;
-+	}
-+
-+	if (need) {
-+		r = amdgpu_nve_pg_release(vinst, need);
-+		if (r)
-+			dev_err(vinst->adev->dev, "NVE[%d]: slice release failed (%d)\n",
-+				vinst->inst, r);
-+		return delay;
-+	}
-+
-+	WRITE_ONCE(vinst->gated, true);
-+	/* Pairs with smp_mb__after_atomic() in begin_use. */
-+	smp_mb();
-+	if (amdgpu_nve_inst_busy(vinst)) {
-+		WRITE_ONCE(vinst->gated, false);
-+		return AMDGPU_NVE_GATE_DELAY;
-+	}
-+
-+	r = vinst->set_pg_state(vinst, AMD_PG_STATE_GATE, 0);
-+	if (r)
-+		dev_err(vinst->adev->dev, "NVE[%d]: power off failed (%d)\n",
-+			vinst->inst, r);
-+
-+	return 0;
-+}
-+
-+static void amdgpu_nve_idle_work_handler(struct work_struct *work)
-+{
-+	struct amdgpu_nve_inst *vinst =
-+		container_of(work, struct amdgpu_nve_inst, idle_work.work);
-+	unsigned long delay;
-+
-+	down_read(&vinst->adev->reset_domain->sem);
-+	scoped_guard(mutex, &vinst->reset_mutex)
-+		delay = amdgpu_nve_idle_release(vinst);
-+	/* Re-arm before up_read(): the cancel in a reset must see it. */
-+	if (delay)
-+		schedule_delayed_work(&vinst->idle_work, delay);
-+	up_read(&vinst->adev->reset_domain->sem);
-+}
-+
-+/* Do not call with reset_mutex held. */
-+void amdgpu_nve_cancel_idle_work(struct amdgpu_nve_inst *vinst)
-+{
-+	/* The idle work blocks on the reset: do not wait for it. */
-+	if (amdgpu_in_reset(vinst->adev))
-+		cancel_delayed_work(&vinst->idle_work);
-+	else
-+		cancel_delayed_work_sync(&vinst->idle_work);
-+}
-+
-+/* Awake, and queue @q is added. */
-+static bool amdgpu_nve_queue_ready(struct amdgpu_nve_inst *vinst, enum nve_queue_type q)
-+{
-+	/* Pairs with smp_store_release() of ->gated. */
-+	return !smp_load_acquire(&vinst->gated) && (READ_ONCE(vinst->queues_up) & BIT(q));
-+}
-+
-+void amdgpu_nve_ring_begin_use(struct amdgpu_ring *ring)
-+{
-+	struct amdgpu_device *adev = ring->adev;
-+	struct amdgpu_nve_inst *vinst = &adev->nve.inst[ring->me];
-+	enum nve_queue_type q = ring - vinst->ring;
-+	uint32_t need = nve_queue_to_slices(q);
-+	int r;
-+
-+	atomic_inc(&vinst->submit_cnt[q]);
-+	/* Pairs with smp_mb() in the idle work. */
-+	smp_mb__after_atomic();
-+
-+	if (!amdgpu_nve_queue_ready(vinst, q)) {
-+		guard(mutex)(&vinst->reset_mutex);
-+
-+		if (!amdgpu_nve_queue_ready(vinst, q)) {
-+			/* On failure the job times out and the ring reset retries. */
-+			r = vinst->set_pg_state(vinst, AMD_PG_STATE_UNGATE, BIT(q));
-+			if (r) {
-+				dev_err(adev->dev, "NVE[%d]: power on failed (%d)\n",
-+					vinst->inst, r);
-+				return;
-+			}
-+			/* Pairs with smp_load_acquire() of ->gated. */
-+			smp_store_release(&vinst->gated, false);
-+		}
-+	}
-+
-+	if (need & ~READ_ONCE(adev->nve.pg.slices)) {
-+		/* On failure the job times out and the ring reset retries. */
-+		r = amdgpu_nve_pg_power_switch_on(vinst, need);
-+		if (r)
-+			dev_err(adev->dev, "NVE[%d]: slice on failed (%d)\n",
-+				vinst->inst, r);
-+	}
-+}
-+
-+int amdgpu_nve_ring_reset(struct amdgpu_ring *ring, unsigned int vmid,
-+			  struct amdgpu_fence *timedout_fence)
-+{
-+	struct amdgpu_nve_inst *vinst = &ring->adev->nve.inst[ring->me];
-+	enum nve_queue_type q = amdgpu_nve_get_queue_type(ring->funcs->type);
-+	int r;
-+
-+	if (q >= NVE_QUEUE_TYPE__MAX || !vinst->reset)
-+		return -EINVAL;
-+
-+	if (vinst->reset_queue &&
-+	    amdgpu_nve_queue_info[q].reset_target != NVE_RESET_TARGET__NONE) {
-+		r = vinst->reset_queue(vinst, q, timedout_fence);
-+		if (!r)
-+			return 0;
-+
-+		if (r != -ENODEV)
-+			dev_warn(ring->adev->dev, "%s queue reset failed (%d), resetting NVE[%d]\n",
-+				 ring->name, r, vinst->inst);
-+	}
-+
-+	return vinst->reset(vinst, timedout_fence);
-+}
-+
-+void amdgpu_nve_ring_end_use(struct amdgpu_ring *ring)
-+{
-+	struct amdgpu_device *adev = ring->adev;
-+	struct amdgpu_nve_inst *vinst = &adev->nve.inst[ring->me];
-+	enum nve_queue_type q = ring - vinst->ring;
-+
-+	WRITE_ONCE(vinst->last_used[q], jiffies);
-+	if (!atomic_dec_and_test(&vinst->submit_cnt[q]))
-+		return;
-+
-+	/* Do not postpone a pending run: it releases the slices of idle queue types. */
-+	queue_delayed_work(system_percpu_wq, &vinst->idle_work,
-+			   AMDGPU_NVE_GATE_DELAY);
-+}
-+
-+int amdgpu_nve_suspend(struct amdgpu_device *adev, int i)
-+{
-+	return 0;
-+}
-+
-+int amdgpu_nve_resume(struct amdgpu_device *adev, int i)
-+{
-+	struct amdgpu_nve_inst *inst = &adev->nve.inst[i];
-+	int idx;
-+
-+	if (!drm_dev_enter(adev_to_drm(adev), &idx)) {
-+		dev_warn(adev->dev, "NVE: device not accessible during resume\n");
-+		return -ENODEV;
-+	}
-+
-+	if (inst->context.vcpu_bo)
-+		memset_io((void __force __iomem *)inst->context.cpu_addr, 0,
-+			  amdgpu_bo_size(inst->context.vcpu_bo));
-+
-+	drm_dev_exit(idx);
-+
-+	return 0;
-+}
-+
-+void amdgpu_nve_setup_ucode(struct amdgpu_device *adev, int i)
-+{
-+	struct amdgpu_firmware_info *ucode;
-+	const struct common_firmware_header *hdr;
-+
-+	if (adev->firmware.load_type != AMDGPU_FW_LOAD_PSP)
-+		return;
-+	/* NVE firmware is shared across instances; register once for inst 0. */
-+	if (i != 0)
-+		return;
-+	if (!adev->nve.fw)
-+		return;
-+
-+	hdr = (const struct common_firmware_header *)adev->nve.fw->data;
-+	ucode = &adev->firmware.ucode[AMDGPU_UCODE_ID_NVE];
-+	ucode->ucode_id = AMDGPU_UCODE_ID_NVE;
-+	ucode->fw = adev->nve.fw;
-+	ucode->ucode_size = le32_to_cpu(hdr->ucode_size_bytes);
-+	adev->firmware.fw_size += ALIGN(ucode->ucode_size, PAGE_SIZE);
-+}
-+
-+/*
-+ * This doesn't count the buffer start alignment, it needs to have 256-byte
-+ * alignment for the control structure; both the depth and entry_size have
-+ * to be powers of 2.
-+ */
-+static unsigned long amdgpu_nve_bo_size(const struct amdgpu_nve_sched_cmd_layout *layout,
-+					unsigned int log_depth,
-+					unsigned int log_entry_size,
-+					struct amdgpu_nve_offsets *offsets)
-+{
-+	unsigned long total_size = 0;
-+
-+	memset(offsets, 0, sizeof(*offsets));
-+
-+	if (!is_power_of_2(layout->queue_size)) {
-+		pr_err("amdgpu: NVE cmd queue_size must be power of 2, queue_size: %u\n",
-+		       layout->queue_size);
-+		return 0;
-+	}
-+
-+	total_size = AMDGPU_NVE_ALIGN(total_size);
-+	offsets->cmd_ring_buf_off = total_size;
-+	total_size += layout->queue_size * layout->cmd_entry_size;
-+	total_size = AMDGPU_NVE_ALIGN(total_size);
-+	offsets->cmd_fence_buf_off = total_size;
-+	/* allocate amdgpu fence buffer */
-+	total_size += sizeof(uint64_t);
-+	/* queue context needs to be 256 aligned */
-+	for (int i = 0; i < NVE_QUEUE_TYPE__MAX; ++i) {
-+		total_size = AMDGPU_NVE_ALIGN(total_size);
-+		offsets->ring_ctx_buf_off[i] = total_size;
-+		total_size += layout->ring_ctx_size;
-+	}
-+#if defined(CONFIG_DEBUG_FS)
-+	if (amdgpu_nvefw_log && log_depth && log_entry_size) {
-+		unsigned int log_buf_size;
-+
-+		if (!is_power_of_2(log_depth) || !is_power_of_2(log_entry_size)) {
-+			pr_err("amdgpu: NVE log depth and entry_size must be powers of 2, depth: %u, entry_size: %u\n",
-+			       log_depth, log_entry_size);
-+			return 0;
-+		}
-+
-+		log_buf_size = sizeof(struct amdgpu_nve_fw_log) +
-+			       log_depth * log_entry_size +
-+			       log_depth * sizeof(unsigned short);
-+
-+		for (int i = 0; i < NVE_SUB_SYSTEM__MAX; ++i) {
-+			if (!((1 << i) & amdgpu_nvefw_log))
-+				continue;
-+			total_size = AMDGPU_NVE_ALIGN(total_size);
-+			offsets->subsys_log[i].log_buf_off = total_size;
-+			total_size += log_buf_size;
-+			offsets->subsys_log[i].data_buf_off_from_log_ctrl =
-+				sizeof(struct amdgpu_nve_fw_log);
-+			offsets->subsys_log[i].count_buf_off_from_log_ctrl =
-+				sizeof(struct amdgpu_nve_fw_log) + log_depth * log_entry_size;
-+		}
-+	}
-+#endif
-+	return total_size;
-+}
-+
-+static void amdgpu_nve_update_addr(struct amdgpu_nve_inst *nve_inst,
-+			    struct amdgpu_nve_cmd_ring *cmd_ring_ctrl,
-+			    struct amdgpu_nve_offsets *offsets)
-+{
-+	u64 base_gpu = nve_inst->context.gpu_addr;
-+	void *base_cpu = (void *)nve_inst->context.cpu_addr;
-+
-+	/* cmd ring buffer */
-+	cmd_ring_ctrl->buf_gpu_addr = base_gpu + offsets->cmd_ring_buf_off;
-+	cmd_ring_ctrl->buf_cpu_addr = base_cpu + offsets->cmd_ring_buf_off;
-+
-+	/* cmd fence buffer */
-+	cmd_ring_ctrl->fence_gpu_addr = base_gpu + offsets->cmd_fence_buf_off;
-+	cmd_ring_ctrl->fence_cpu_addr = base_cpu + offsets->cmd_fence_buf_off;
-+	WRITE_ONCE(*(u64 *)cmd_ring_ctrl->fence_cpu_addr, 0);
-+	cmd_ring_ctrl->fence_seq = 0;
-+
-+	/* ring context buffer */
-+	for (int i = 0; i < NVE_QUEUE_TYPE__MAX; ++i) {
-+		cmd_ring_ctrl->ring_ctx[i].gpu_addr = base_gpu + offsets->ring_ctx_buf_off[i];
-+		cmd_ring_ctrl->ring_ctx[i].cpu_addr = base_cpu + offsets->ring_ctx_buf_off[i];
-+	}
-+}
-+
-+static void amdgpu_nve_fwlog_fini(struct amdgpu_nve_inst *inst)
-+{
-+	for (int j = 0; j < NVE_SUB_SYSTEM__MAX; j++) {
-+		kvfree(inst->fw_log.subsys[j].bounce);
-+		inst->fw_log.subsys[j].bounce = NULL;
-+		mutex_destroy(&inst->fw_log.subsys[j].read_lock);
-+	}
-+}
-+
-+int amdgpu_nve_sw_init(struct amdgpu_device *adev, int i)
-+{
-+	struct amdgpu_nve_sched_cmd_layout *layout = &adev->nve.inst[i].cmd_layout;
-+	unsigned long bo_size;
-+	int idx;
-+	int r;
-+
-+	if (WARN_ON_ONCE(!layout->queue_size || !layout->cmd_entry_size ||
-+			 !layout->ring_ctx_size)) {
-+		dev_err(adev->dev, "NVE[%d]: cmd_layout not set by IP block\n", i);
-+		return -EINVAL;
-+	}
-+
-+	bo_size = amdgpu_nve_bo_size(layout,
-+				     AMDGPU_NVE_FW_LOG_DEPTH,
-+				     AMDGPU_NVE_FW_LOG_ENTRY_SIZE,
-+				     &adev->nve.inst[i].offsets);
-+	if (!bo_size) {
-+		dev_err(adev->dev, "failed to compute NVE SSS bo size\n");
-+		return -EINVAL;
-+	}
-+
-+	mutex_init(&adev->nve.inst[i].doorbell_lock);
-+	mutex_init(&adev->nve.inst[i].reset_mutex);
-+	mutex_init(&adev->nve.inst[i].fw_log.lock);
-+	for (int j = 0; j < NVE_SUB_SYSTEM__MAX; j++)
-+		mutex_init(&adev->nve.inst[i].fw_log.subsys[j].read_lock);
-+#if defined(CONFIG_DEBUG_FS)
-+	for (int j = 0; j < NVE_SUB_SYSTEM__MAX; j++) {
-+		if (!((1 << j) & amdgpu_nvefw_log))
-+			continue;
-+		adev->nve.inst[i].fw_log.subsys[j].bounce =
-+			kvmalloc(AMDGPU_NVE_FW_LOG_SIZE, GFP_KERNEL);
-+		if (!adev->nve.inst[i].fw_log.subsys[j].bounce) {
-+			r = -ENOMEM;
-+			goto err_free_log;
-+		}
-+	}
-+#endif
-+	for (int q = 0; q < NVE_QUEUE_TYPE__MAX; q++)
-+		atomic_set(&adev->nve.inst[i].submit_cnt[q], 0);
-+	INIT_DELAYED_WORK(&adev->nve.inst[i].idle_work,
-+			  amdgpu_nve_idle_work_handler);
-+
-+	r = amdgpu_bo_create_kernel(adev, bo_size, PAGE_SIZE,
-+				    AMDGPU_GEM_DOMAIN_VRAM |
-+				    AMDGPU_GEM_DOMAIN_GTT,
-+				    &adev->nve.inst[i].context.vcpu_bo,
-+				    &adev->nve.inst[i].context.gpu_addr,
-+				    &adev->nve.inst[i].context.cpu_addr);
-+	if (r) {
-+		dev_err(adev->dev, "(%d) failed to allocate NVE SSS bo\n", r);
-+		goto err_free_log;
-+	}
-+
-+	if (!drm_dev_enter(adev_to_drm(adev), &idx)) {
-+		dev_err(adev->dev, "NVE: device not accessible during sw_init\n");
-+		r = -ENODEV;
-+		goto err_free_bo;
-+	}
-+	memset_io((void __force __iomem *)adev->nve.inst[i].context.cpu_addr,
-+		  0, bo_size);
-+	drm_dev_exit(idx);
-+
-+	amdgpu_nve_update_addr(&adev->nve.inst[i],
-+			       &adev->nve.inst[i].cmd_ring_ctrl,
-+			       &adev->nve.inst[i].offsets);
-+
-+	if (adev->firmware.load_type == AMDGPU_FW_LOAD_PSP && i == 0) {
-+		r = amdgpu_bo_create_kernel(adev, PAGE_SIZE, PAGE_SIZE,
-+					    AMDGPU_GEM_DOMAIN_GTT,
-+					    &adev->nve.inst[i].post_load_mem.vcpu_bo,
-+					    &adev->nve.inst[i].post_load_mem.gpu_addr,
-+					    &adev->nve.inst[i].post_load_mem.cpu_addr);
-+		if (r) {
-+			dev_err(adev->dev, "(%d) failed to allocate NVE post-load bo\n", r);
-+			goto err_free_bo;
-+		}
-+	}
-+
-+	if (adev->nve.inst[i].context.vcpu_bo)
-+		dev_dbg(adev->dev,
-+			"NVE[%d]: context BO gpu_addr=0x%llx size=0x%lx\n",
-+			i, adev->nve.inst[i].context.gpu_addr,
-+			amdgpu_bo_size(adev->nve.inst[i].context.vcpu_bo));
-+
-+	return 0;
-+
-+err_free_bo:
-+	amdgpu_bo_free_kernel(&adev->nve.inst[i].post_load_mem.vcpu_bo,
-+			      &adev->nve.inst[i].post_load_mem.gpu_addr,
-+			      &adev->nve.inst[i].post_load_mem.cpu_addr);
-+	amdgpu_bo_free_kernel(&adev->nve.inst[i].context.vcpu_bo,
-+			      &adev->nve.inst[i].context.gpu_addr,
-+			      &adev->nve.inst[i].context.cpu_addr);
-+err_free_log:
-+	amdgpu_nve_fwlog_fini(&adev->nve.inst[i]);
-+	mutex_destroy(&adev->nve.inst[i].fw_log.lock);
-+	mutex_destroy(&adev->nve.inst[i].reset_mutex);
-+	mutex_destroy(&adev->nve.inst[i].doorbell_lock);
-+	return r;
-+}
-+
-+int amdgpu_nve_sw_fini(struct amdgpu_device *adev, int i)
-+{
-+	int j;
-+
-+	/* Never called in a reset. */
-+	cancel_delayed_work_sync(&adev->nve.inst[i].idle_work);
-+
-+	for (j = 0; j < adev->nve.inst[i].num_rings; ++j)
-+		amdgpu_ring_fini(&adev->nve.inst[i].ring[j]);
-+
-+	amdgpu_nve_fwlog_fini(&adev->nve.inst[i]);
-+	mutex_destroy(&adev->nve.inst[i].fw_log.lock);
-+	mutex_destroy(&adev->nve.inst[i].reset_mutex);
-+	mutex_destroy(&adev->nve.inst[i].doorbell_lock);
-+
-+	if (adev->nve.inst[i].context.vcpu_bo) {
-+		amdgpu_bo_free_kernel(
-+			&adev->nve.inst[i].context.vcpu_bo,
-+			&adev->nve.inst[i].context.gpu_addr,
-+			(void **)&adev->nve.inst[i].context.cpu_addr);
-+
-+		/* Drop everything that pointed into the context BO. */
-+		memset(&adev->nve.inst[i].cmd_ring_ctrl, 0,
-+		       sizeof(adev->nve.inst[i].cmd_ring_ctrl));
-+		for (j = 0; j < NVE_SUB_SYSTEM__MAX; ++j)
-+			adev->nve.inst[i].fw_log.subsys[j].hdr = NULL;
-+	}
-+
-+	if (adev->nve.inst[i].post_load_mem.vcpu_bo) {
-+		amdgpu_bo_free_kernel(&adev->nve.inst[i].post_load_mem.vcpu_bo,
-+				      &adev->nve.inst[i].post_load_mem.gpu_addr,
-+				      &adev->nve.inst[i].post_load_mem.cpu_addr);
-+	}
-+
-+	if (i == 0)
-+		amdgpu_ucode_release(&adev->nve.fw);
-+
-+	return 0;
-+}
-+
-+#if defined(CONFIG_DEBUG_FS)
-+/* fw_log.lock is also taken on the job path: no allocation or user access here. */
-+static ssize_t amdgpu_nve_fwlog_fetch(struct amdgpu_nve_inst *inst,
-+				      enum nve_subsystem_type type,
-+				      char *dst, size_t len)
-+{
-+	struct amdgpu_nve_fw_log_subsys *sub = &inst->fw_log.subsys[type];
-+	struct amdgpu_nve_fw_log *ctl;
-+	uint16_t *counts;
-+	void __iomem *msg_buf;
-+	unsigned int read_idx, write_idx;
-+	uint32_t depth, entry_size, count_off, data_off;
-+	size_t total = 0, max_total;
-+
-+	guard(mutex)(&inst->fw_log.lock);
-+
-+	ctl = sub->hdr;
-+	if (!ctl)
-+		return -ENODEV;
-+
-+	/* Page is shared with FW; snapshot and validate before use. */
-+	depth      = READ_ONCE(ctl->depth);
-+	entry_size = READ_ONCE(ctl->entry_size);
-+	count_off  = inst->offsets.subsys_log[type].count_buf_off_from_log_ctrl;
-+	data_off   = inst->offsets.subsys_log[type].data_buf_off_from_log_ctrl;
-+
-+	if (!is_power_of_2(depth) || !is_power_of_2(entry_size))
-+		return -EIO;
-+
-+	if (depth > AMDGPU_NVE_FW_LOG_DEPTH ||
-+	    entry_size > AMDGPU_NVE_FW_LOG_ENTRY_SIZE)
-+		return -EIO;
-+
-+	max_total = min_t(size_t, len, (size_t)depth * entry_size);
-+
-+	counts  = (uint16_t *)((char *)ctl + count_off);
-+	msg_buf = (void __force __iomem *)((char *)ctl + data_off);
-+
-+	write_idx = READ_ONCE(ctl->wptr);
-+	/* Pair with FW writes to slot data + counts before it advances wptr. */
-+	dma_rmb();
-+
-+	read_idx = sub->rptr;
-+	if (read_idx >= depth || write_idx >= depth)
-+		return -EIO;
-+	if (read_idx == write_idx)
-+		return 0;
-+
-+	while (read_idx != write_idx) {
-+		unsigned int n = READ_ONCE(counts[read_idx]);
-+
-+		if (n > entry_size)
-+			n = entry_size;
-+		if (total + n > max_total)
-+			break;
-+		memcpy_fromio(dst + total, msg_buf + (size_t)entry_size * read_idx, n);
-+		total += n;
-+		read_idx = (read_idx + 1) & (depth - 1);
-+	}
-+
-+	/* The next entry does not fit: do not report EOF. */
-+	if (!total && read_idx != write_idx)
-+		return -EINVAL;
-+
-+	sub->rptr = read_idx;
-+	return total;
-+}
-+
-+static ssize_t amdgpu_debugfs_nve_fwlog_read(struct file *f, char __user *buf,
-+					     size_t size, loff_t *pos)
-+{
-+	struct amdgpu_nve_fwlog_file *fwlog_file;
-+	struct amdgpu_nve_fw_log_subsys *sub;
-+	struct amdgpu_nve_inst *inst;
-+	ssize_t total;
-+	int idx, r;
-+
-+	fwlog_file = file_inode(f)->i_private;
-+	if (!fwlog_file || !fwlog_file->inst ||
-+	    fwlog_file->type >= NVE_SUB_SYSTEM__MAX)
-+		return -ENODEV;
-+
-+	if (!size)
-+		return 0;
-+
-+	inst = fwlog_file->inst;
-+	sub  = &inst->fw_log.subsys[fwlog_file->type];
-+	if (!sub->bounce)
-+		return -ENODEV;
-+
-+	PM_RUNTIME_ACQUIRE_IF_ENABLED_AUTOSUSPEND(inst->adev->dev, pm);
-+	r = PM_RUNTIME_ACQUIRE_ERR(&pm);
-+	if (r)
-+		return r;
-+
-+	guard(mutex)(&sub->read_lock);
-+
-+	if (!drm_dev_enter(adev_to_drm(inst->adev), &idx))
-+		return -ENODEV;
-+	/* A GPU reset holds it for write: no fetch runs during one. */
-+	r = down_read_killable(&inst->adev->reset_domain->sem);
-+	if (r) {
-+		drm_dev_exit(idx);
-+		return r;
-+	}
-+	total = amdgpu_nve_fwlog_fetch(inst, fwlog_file->type, sub->bounce,
-+				       min_t(size_t, size, AMDGPU_NVE_FW_LOG_SIZE));
-+	up_read(&inst->adev->reset_domain->sem);
-+	drm_dev_exit(idx);
-+	if (total <= 0)
-+		return total;
-+
-+	if (copy_to_user(buf, sub->bounce, total))
-+		return -EFAULT;
-+
-+	*pos += total;
-+	return total;
-+}
-+
-+static const struct file_operations amdgpu_debugfs_nve_fwlog_fops = {
-+	.owner  = THIS_MODULE,
-+	.read   = amdgpu_debugfs_nve_fwlog_read,
-+	.llseek = default_llseek,
-+};
-+#endif
-+
-+void amdgpu_debugfs_nve_fwlog_init(struct amdgpu_device *adev, int i,
-+				   struct amdgpu_nve_inst *nve)
-+{
-+#if defined(CONFIG_DEBUG_FS)
-+	struct amdgpu_nve_fwlog_file *fwlog_file;
-+	struct drm_minor *minor = adev_to_drm(adev)->primary;
-+	struct dentry *root = minor->debugfs_root;
-+	char name[32];
-+
-+	fwlog_file = &nve->fwlog_file[0];
-+
-+	for (int j = 0; j < NVE_SUB_SYSTEM__MAX; j++) {
-+		if (!(amdgpu_nvefw_log & (1 << j)))
-+			continue;
-+
-+		if (!nve->fw_log.subsys[j].hdr)
-+			continue;
-+
-+		(fwlog_file + j)->type = j;
-+		(fwlog_file + j)->inst = nve;
-+		switch (j) {
-+		case NVE_SUB_SYSTEM__DSS:
-+			snprintf(name, sizeof(name), "amdgpu_nve_fwlog_dss_%d", i);
-+			break;
-+		case NVE_SUB_SYSTEM__ESS:
-+			snprintf(name, sizeof(name), "amdgpu_nve_fwlog_ess_%d", i);
-+			break;
-+		case NVE_SUB_SYSTEM__VPP:
-+			snprintf(name, sizeof(name), "amdgpu_nve_fwlog_vpp_%d", i);
-+			break;
-+		case NVE_SUB_SYSTEM__SSS:
-+			snprintf(name, sizeof(name), "amdgpu_nve_fwlog_sss_%d", i);
-+			break;
-+		default:
-+			return;
-+		}
-+		debugfs_create_file_size(name, S_IFREG | 0444, root, fwlog_file + j,
-+					 &amdgpu_debugfs_nve_fwlog_fops,
-+					 AMDGPU_NVE_FW_LOG_SIZE);
-+	}
-+#endif
-+}
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_nve.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_nve.h
-new file mode 100644
-index 000000000000..35635b717d64
---- /dev/null
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_nve.h
-@@ -0,0 +1,336 @@
-+/*
-+ * Copyright 2026 Advanced Micro Devices, Inc.
-+ * All Rights Reserved.
-+ *
-+ * Permission is hereby granted, free of charge, to any person obtaining a
-+ * copy of this software and associated documentation files (the "Software"),
-+ * to deal in the Software without restriction, including without limitation
-+ * the rights to use, copy, modify, merge, publish, distribute, sublicense,
-+ * and/or sell copies of the Software, and to permit persons to whom the
-+ * Software is furnished to do so, subject to the following conditions:
-+ *
-+ * The above copyright notice and this permission notice shall be included in
-+ * all copies or substantial portions of the Software.
-+ *
-+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
-+ * THE COPYRIGHT HOLDER(S) OR AUTHOR(S) BE LIABLE FOR ANY CLAIM, DAMAGES OR
-+ * OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
-+ * ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
-+ * OTHER DEALINGS IN THE SOFTWARE.
-+ *
-+ */
-+#ifndef __AMDGPU_NVE_H__
-+#define __AMDGPU_NVE_H__
-+
-+#include <linux/atomic.h>
-+#include <linux/mutex.h>
-+#include <linux/types.h>
-+#include <linux/workqueue.h>
-+
-+#include "amd_shared.h"
-+#include "amdgpu_irq.h"
-+#include "amdgpu_ring.h"
-+
-+struct amdgpu_bo;
-+struct amdgpu_device;
-+struct firmware;
-+
-+#define AMDGPU_MAX_NVE_INSTANCES	1
-+
-+#define NVE_SUPPORTS_TS			0
-+
-+#define AMDGPU_NVE_GATE_DELAY		msecs_to_jiffies(1000)
-+#define AMDGPU_NVE_IB_TEST_POLL		msecs_to_jiffies(100)
-+
-+/* Firmware image layout. */
-+#define AMDGPU_NVE_ALIGNMENT_SIZE	256
-+#define AMDGPU_NVE_ALIGN(x)		ALIGN((x), AMDGPU_NVE_ALIGNMENT_SIZE)
-+
-+/* Firmware log buffer layout. */
-+#define AMDGPU_NVE_FW_LOG_DEPTH		512
-+#define AMDGPU_NVE_FW_LOG_ENTRY_SIZE	128
-+#define AMDGPU_NVE_FW_LOG_SIZE		(AMDGPU_NVE_FW_LOG_DEPTH * AMDGPU_NVE_FW_LOG_ENTRY_SIZE)
-+
-+/* Codec context buffer sizes. */
-+#define AMDGPU_NVE_DEC_CONTEXT_BUF_SIZE	(128 * 1024)
-+#define AMDGPU_NVE_ENC_CONTEXT_BUF_SIZE	(128 * 1024)
-+
-+enum nve_sched_cmd_type {
-+	NVE_SCHED_CMD__HW_INIT	= 0,
-+	NVE_SCHED_CMD__ENABLE_LOG,
-+	NVE_SCHED_CMD__DISABLE_LOG,
-+	NVE_SCHED_CMD__ADD_QUEUE,
-+	NVE_SCHED_CMD__REMOVE_QUEUE,
-+	NVE_SCHED_CMD__CHANGE_QUEUE_PRIORITY,
-+	NVE_SCHED_CMD__RESET_ENGINE,
-+};
-+
-+enum nve_sched_status {
-+	NVE_SCHED_STATUS__READY			= 1,
-+	NVE_SCHED_STATUS__ILLEGAL_CMD		= 2,
-+	NVE_SCHED_STATUS__VERSION_MISMATCH	= 4,
-+	NVE_SCHED_STATUS__EXECUTION_FAILED	= 8,
-+};
-+
-+enum nve_subsystem_type {
-+	NVE_SUB_SYSTEM__DSS	= 0,
-+	NVE_SUB_SYSTEM__ESS,
-+	NVE_SUB_SYSTEM__VPP,
-+	NVE_SUB_SYSTEM__SSS,	/* scheduler sub-system */
-+	NVE_SUB_SYSTEM__MAX,
-+};
-+
-+enum nve_reset_target {
-+	NVE_RESET_TARGET__ESS_ENC	= NVE_SUB_SYSTEM__ESS,
-+	NVE_RESET_TARGET__DSS_DEC	= 0x10,
-+	NVE_RESET_TARGET__DSS_JPEG	= 0x11,
-+	NVE_RESET_TARGET__VPP_VIDEO	= 0x12,
-+	NVE_RESET_TARGET__VPP_ML	= 0x13,
-+	NVE_RESET_TARGET__NONE		= 0xff,
-+};
-+
-+enum nve_queue_type {
-+	NVE_QUEUE_TYPE__DEC		= 0,
-+	NVE_QUEUE_TYPE__JPEG		= 1,
-+	NVE_QUEUE_TYPE__ENC		= 2,
-+	NVE_QUEUE_TYPE__VPP_VIDEO	= 3,
-+	NVE_QUEUE_TYPE__VPP_ML		= 4,
-+	NVE_QUEUE_TYPE__AES_0		= 5,
-+	NVE_QUEUE_TYPE__AES_1		= 6,
-+	NVE_QUEUE_TYPE__MAX		= 7,
-+};
-+
-+struct nve_queue_info {
-+	const char		*name;
-+	enum nve_subsystem_type	subsys;
-+	uint32_t		slices;
-+	enum amdgpu_ring_type	ring_type;
-+	uint32_t		ih_type;
-+	enum nve_reset_target	reset_target;
-+};
-+
-+extern const struct nve_queue_info amdgpu_nve_queue_info[NVE_QUEUE_TYPE__MAX];
-+
-+static inline enum nve_subsystem_type
-+nve_queue_to_subsystem(enum nve_queue_type qtype)
-+{
-+	if (qtype >= NVE_QUEUE_TYPE__MAX)
-+		return NVE_SUB_SYSTEM__MAX;
-+
-+	return amdgpu_nve_queue_info[qtype].subsys;
-+}
-+
-+static inline uint32_t nve_queue_to_slices(enum nve_queue_type qtype)
-+{
-+	if (qtype >= NVE_QUEUE_TYPE__MAX)
-+		return AMD_NVE_SLICE_ALL;
-+
-+	return amdgpu_nve_queue_info[qtype].slices;
-+}
-+
-+static inline uint32_t nve_subsys_queues(enum nve_subsystem_type subsys, uint32_t queues)
-+{
-+	uint32_t subset = 0;
-+
-+	for (int q = 0; q < NVE_QUEUE_TYPE__MAX; q++) {
-+		if ((queues & BIT(q)) && nve_queue_to_subsystem(q) == subsys)
-+			subset |= BIT(q);
-+	}
-+
-+	return subset;
-+}
-+
-+static inline uint32_t nve_queues_to_slices(uint32_t queues)
-+{
-+	uint32_t slices = 0;
-+
-+	for (int q = 0; q < NVE_QUEUE_TYPE__MAX; q++) {
-+		if (queues & BIT(q))
-+			slices |= nve_queue_to_slices(q);
-+	}
-+
-+	return slices;
-+}
-+
-+enum nve_fw_log_level {
-+	NVE_FW_LOG_LEVEL__DEBUG	= 1,
-+	NVE_FW_LOG_LEVEL__INFO	= 2,
-+	NVE_FW_LOG_LEVEL__WARN	= 3,
-+	NVE_FW_LOG_LEVEL__ERROR	= 4,
-+};
-+
-+struct amdgpu_nve_mem {
-+	struct amdgpu_bo	*vcpu_bo;
-+	void			*cpu_addr;
-+	uint64_t		gpu_addr;
-+};
-+
-+struct amdgpu_nve_reg {
-+	uint32_t	data0;
-+	uint32_t	data1;
-+	uint32_t	cmd;
-+};
-+
-+struct amdgpu_nve_subsys_fw {
-+	uint32_t	fw_version;	/* sub-system FW version */
-+};
-+
-+struct amdgpu_nve_subsys_log_offsets {
-+	uint32_t	log_buf_off;
-+	uint32_t	count_buf_off_from_log_ctrl;
-+	uint32_t	data_buf_off_from_log_ctrl;
-+};
-+
-+struct amdgpu_nve_offsets {
-+	uint32_t				cmd_ring_buf_off;
-+	uint32_t				cmd_fence_buf_off;
-+	uint32_t				ring_ctx_buf_off[NVE_QUEUE_TYPE__MAX];
-+	struct amdgpu_nve_subsys_log_offsets	subsys_log[NVE_SUB_SYSTEM__MAX];
-+};
-+
-+struct amdgpu_nve_fw_log {
-+	uint32_t	wptr;
-+	uint32_t	depth;
-+	uint32_t	entry_size;
-+	uint32_t	count_buf_off_from_log_ctrl;
-+	uint32_t	data_buf_off_from_log_ctrl;
-+	uint32_t	count_buf_addr;
-+	uint32_t	data_buf_addr;
-+	uint32_t	log_level;
-+};
-+
-+struct amdgpu_nve_fw_log_subsys {
-+	struct amdgpu_nve_fw_log	*hdr;
-+	uint64_t			ctl_gpu_addr;
-+	uint32_t			rptr;
-+	void				*bounce;
-+	struct mutex			read_lock;	/* readers, bounce */
-+};
-+
-+struct amdgpu_nve_fw_log_ctl {
-+	struct mutex			lock;	/* log area */
-+	struct amdgpu_nve_fw_log_subsys	subsys[NVE_SUB_SYSTEM__MAX];
-+};
-+
-+struct amdgpu_nve_fwlog_file {
-+	enum nve_subsystem_type	type;
-+	struct amdgpu_nve_inst	*inst;
-+};
-+
-+struct amdgpu_nve_sched_cmd_layout {
-+	uint32_t	queue_size;
-+	uint32_t	cmd_entry_size;
-+	uint32_t	ring_ctx_size;
-+};
-+
-+struct amdgpu_nve_ring_ctx_buf {
-+	uint64_t	gpu_addr;
-+	void		*cpu_addr;
-+};
-+
-+struct amdgpu_nve_cmd_ring {
-+	uint32_t	wptr;
-+	uint64_t	buf_gpu_addr;
-+	void		*buf_cpu_addr;
-+	uint64_t	fence_gpu_addr;
-+	void		*fence_cpu_addr;
-+	uint64_t	fence_seq;
-+	struct amdgpu_nve_ring_ctx_buf	ring_ctx[NVE_QUEUE_TYPE__MAX];
-+};
-+
-+struct amdgpu_nve_inst {
-+	struct amdgpu_device			*adev;
-+	int					inst;
-+	enum amd_powergating_state		cur_state;
-+	uint32_t				subsys_up;	/* reset_mutex */
-+	uint32_t				queues_up;	/* writes: reset_mutex */
-+	uint32_t				num_rings;
-+	atomic_t				sched_score;
-+	atomic_t				submit_cnt[NVE_QUEUE_TYPE__MAX];
-+	unsigned long				last_used[NVE_QUEUE_TYPE__MAX];
-+	bool					ib_seen;	/* reset_mutex */
-+
-+	struct mutex				reset_mutex;
-+	struct mutex				doorbell_lock;
-+	bool					gated;		/* next job powers on */
-+	struct delayed_work			idle_work;
-+
-+	struct amdgpu_ring			ring[NVE_QUEUE_TYPE__MAX];
-+
-+	struct amdgpu_nve_mem			context;
-+	struct amdgpu_nve_mem			post_load_mem;
-+	struct amdgpu_nve_offsets		offsets;
-+	struct amdgpu_nve_sched_cmd_layout	cmd_layout;
-+	struct amdgpu_nve_cmd_ring		cmd_ring_ctrl;
-+
-+	uint64_t				rb_frame_start_wptr[NVE_QUEUE_TYPE__MAX];
-+	struct amdgpu_nve_fw_log_ctl		fw_log;
-+	struct amdgpu_nve_fwlog_file		fwlog_file[NVE_SUB_SYSTEM__MAX];
-+
-+	struct amdgpu_nve_reg			internal;
-+
-+	int					(*set_pg_state)(struct amdgpu_nve_inst *vinst,
-+								enum amd_powergating_state state,
-+								uint32_t queues);
-+	int					(*reset_queue)(struct amdgpu_nve_inst *vinst,
-+							       enum nve_queue_type q,
-+							       struct amdgpu_fence *timedout_fence);
-+	int					(*reset)(struct amdgpu_nve_inst *vinst,
-+							 struct amdgpu_fence *timedout_fence);
-+};
-+
-+struct amdgpu_nve_pg {
-+	struct mutex		lock;
-+	uint32_t		slices;
-+};
-+
-+struct amdgpu_nve {
-+	uint8_t					num_inst;
-+	uint32_t				supported_reset;
-+
-+	struct amdgpu_nve_inst			inst[AMDGPU_MAX_NVE_INSTANCES];
-+
-+	const struct firmware			*fw;
-+	uint32_t				fw_version;
-+	struct amdgpu_nve_subsys_fw		subsys[NVE_SUB_SYSTEM__MAX];
-+
-+	struct amdgpu_nve_pg			pg;
-+	int					(*set_power)(struct amdgpu_device *adev,
-+							     uint32_t slices, bool on);
-+
-+	struct amdgpu_irq_src			irq;		/* type = instance */
-+	/* 0 if @entry is for an active ring */
-+	int					(*ih_decode)(struct amdgpu_device *adev,
-+							     struct amdgpu_iv_entry *entry,
-+							     int *inst, enum nve_queue_type *qtype);
-+};
-+
-+int amdgpu_nve_early_init(struct amdgpu_device *adev, int i);
-+int amdgpu_nve_sw_init(struct amdgpu_device *adev, int i);
-+int amdgpu_nve_sw_fini(struct amdgpu_device *adev, int i);
-+int amdgpu_nve_suspend(struct amdgpu_device *adev, int i);
-+int amdgpu_nve_resume(struct amdgpu_device *adev, int i);
-+void amdgpu_nve_ring_begin_use(struct amdgpu_ring *ring);
-+void amdgpu_nve_ring_end_use(struct amdgpu_ring *ring);
-+int amdgpu_nve_ring_reset(struct amdgpu_ring *ring, unsigned int vmid,
-+			  struct amdgpu_fence *timedout_fence);
-+void amdgpu_nve_cancel_idle_work(struct amdgpu_nve_inst *vinst);
-+
-+enum nve_queue_type amdgpu_nve_ih_to_queue_type(uint32_t ih_type);
-+int amdgpu_nve_irq_init(struct amdgpu_device *adev, const unsigned int *clients,
-+			int num_clients, unsigned int src_id);
-+
-+void amdgpu_nve_pg_init(struct amdgpu_device *adev);
-+void amdgpu_nve_pg_fini(struct amdgpu_device *adev);
-+int amdgpu_nve_pg_power_switch_on(struct amdgpu_nve_inst *vinst, uint32_t slices);
-+int amdgpu_nve_pg_power_switch_off(struct amdgpu_nve_inst *vinst, uint32_t slices);
-+
-+void amdgpu_nve_setup_ucode(struct amdgpu_device *adev, int i);
-+const char *amdgpu_nve_get_subsys_name(enum nve_subsystem_type type);
-+
-+void amdgpu_debugfs_nve_fwlog_init(struct amdgpu_device *adev, int i,
-+				   struct amdgpu_nve_inst *vinst);
-+
-+#endif /* __AMDGPU_NVE_H__ */
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_psp.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_psp.c
-index 2e97a69bb00e..91d80f38ec1f 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_psp.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_psp.c
-@@ -3869,6 +3869,12 @@ int amdgpu_psp_get_fw_type(struct amdgpu_firmware_info *ucode,
- 	case AMDGPU_UCODE_ID_MP5:
- 		*type = GFX_FW_TYPE_MP5;
- 		break;
-+	case AMDGPU_UCODE_ID_NVE:
-+		*type = GFX_FW_TYPE_NVE_UCODE;
-+		break;
-+	case AMDGPU_UCODE_ID_NVE_POST_LOAD:
-+		*type = GFX_FW_TYPE_NVE_POST_LOAD;
-+		break;
- 	case AMDGPU_UCODE_ID_MAXIMUM:
- 	default:
- 		return -EINVAL;
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h
-index 6224a9f94826..78fddae54f1d 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h
-@@ -79,6 +79,13 @@ enum amdgpu_ring_type {
- 	AMDGPU_RING_TYPE_VCN_ENC	= AMDGPU_HW_IP_VCN_ENC,
- 	AMDGPU_RING_TYPE_VCN_JPEG	= AMDGPU_HW_IP_VCN_JPEG,
- 	AMDGPU_RING_TYPE_VPE		= AMDGPU_HW_IP_VPE,
-+	AMDGPU_RING_TYPE_NVE_DEC	= AMDGPU_HW_IP_NVE_DEC,
-+	AMDGPU_RING_TYPE_NVE_JPEG	= AMDGPU_HW_IP_NVE_JPEG,
-+	AMDGPU_RING_TYPE_NVE_ENC	= AMDGPU_HW_IP_NVE_ENC,
-+	AMDGPU_RING_TYPE_NVE_VPP	= AMDGPU_HW_IP_NVE_VPP,
-+	AMDGPU_RING_TYPE_NVE_AES_0	= AMDGPU_HW_IP_NVE_AES_0,
-+	AMDGPU_RING_TYPE_NVE_AES_1	= AMDGPU_HW_IP_NVE_AES_1,
-+	AMDGPU_RING_TYPE_NVE_VPP_ML	= AMDGPU_HW_IP_NVE_VPP_ML,
- 	AMDGPU_RING_TYPE_KIQ,
- 	AMDGPU_RING_TYPE_MES,
- 	AMDGPU_RING_TYPE_UMSCH_MM,
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.c
-index 1632eda91acd..72ddcc7ebb09 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.c
-@@ -763,6 +763,10 @@ const char *amdgpu_ucode_name(enum AMDGPU_UCODE_ID ucode_id)
- 		return "ISP";
- 	case AMDGPU_UCODE_ID_MP5:
- 		return "MP5";
-+	case AMDGPU_UCODE_ID_NVE:
-+		return "NVE";
-+	case AMDGPU_UCODE_ID_NVE_POST_LOAD:
-+		return "NVE_POST_LOAD";
- 	default:
- 		return "UNKNOWN UCODE";
+-/*
+- * Read whether a cursor update of the stream's OTG is waiting for VUPDATE.
+- * Read only; exits IPS like dc_stream_get_vblank_counter. Returns false if the
+- * ASIC cannot report it or the stream has no OTG.
+- */
+ bool dc_stream_get_cursor_update_status(const struct dc_stream_state *stream,
+ 		struct dc_cursor_update_status *status);
+ 
+diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn10/dcn10_hwseq.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn10/dcn10_hwseq.c
+index cac132ab552a..b7e2fcfcdc76 100644
+--- a/drivers/gpu/drm/amd/display/dc/hwss/dcn10/dcn10_hwseq.c
++++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn10/dcn10_hwseq.c
+@@ -2311,6 +2311,20 @@ void dcn10_cursor_lock(struct dc *dc, struct pipe_ctx *pipe, bool lock)
  	}
-@@ -1509,6 +1513,9 @@ void amdgpu_ucode_ip_version_decode(struct amdgpu_device *adev, int block_type,
- 	case UVD_HWIP:
- 		ip_name = "vcn";
- 		break;
-+	case NVE_HWIP:
-+		ip_name = "nve";
-+		break;
- 	case VPE_HWIP:
- 		ip_name = "vpe";
- 		break;
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.h
-index 15e789718ded..809df39587b6 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.h
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.h
-@@ -437,6 +437,23 @@ struct imu_firmware_header_v1_0 {
-     uint32_t imu_dram_ucode_offset_bytes;
+ }
+ 
++bool dcn10_get_cursor_update_pending(struct dc *dc, struct pipe_ctx *pipe)
++{
++	union block_sequence_params params = { 0 };
++	bool pending = false;
++
++	(void)dc;
++
++	params.tg_get_cursor_update_pending_params.tg = pipe->stream_res.tg;
++	params.tg_get_cursor_update_pending_params.out_pending = &pending;
++	hwss_tg_get_cursor_update_pending(&params);
++
++	return pending;
++}
++
+ static bool wait_for_reset_trigger_to_occur(
+ 	struct dc_context *dc_ctx,
+ 	struct timing_generator *tg)
+diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn10/dcn10_hwseq.h b/drivers/gpu/drm/amd/display/dc/hwss/dcn10/dcn10_hwseq.h
+index 5f90b66994d3..2ce7f1454d3e 100644
+--- a/drivers/gpu/drm/amd/display/dc/hwss/dcn10/dcn10_hwseq.h
++++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn10/dcn10_hwseq.h
+@@ -61,6 +61,7 @@ void dcn10_tg_lock(struct tg_lock_params *params);
+ bool dcn10_build_cursor_lock_sequence(struct dc *dc, struct pipe_ctx *pipe, bool lock,
+ 		struct cursor_lock_sequence_params *params);
+ void dcn10_cursor_lock(struct dc *dc, struct pipe_ctx *pipe, bool lock);
++bool dcn10_get_cursor_update_pending(struct dc *dc, struct pipe_ctx *pipe);
+ void dcn10_blank_pixel_data(
+ 		struct dc *dc,
+ 		struct pipe_ctx *pipe_ctx,
+diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn20/dcn20_init.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn20/dcn20_init.c
+index 89f750a10539..37c6a737f6ca 100644
+--- a/drivers/gpu/drm/amd/display/dc/hwss/dcn20/dcn20_init.c
++++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn20/dcn20_init.c
+@@ -61,6 +61,7 @@ static const struct hw_sequencer_funcs dcn20_funcs = {
+ 	.tg_lock = dcn20_tg_lock,
+ 	.interdependent_update_lock = dcn10_lock_all_pipes,
+ 	.cursor_lock = dcn10_cursor_lock,
++	.get_cursor_update_pending = dcn10_get_cursor_update_pending,
+ 	.prepare_bandwidth = dcn20_prepare_bandwidth,
+ 	.optimize_bandwidth = dcn20_optimize_bandwidth,
+ 	.update_bandwidth = dcn20_update_bandwidth,
+diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn21/dcn21_init.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn21/dcn21_init.c
+index 30bc6b50511a..cf9bb59e017c 100644
+--- a/drivers/gpu/drm/amd/display/dc/hwss/dcn21/dcn21_init.c
++++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn21/dcn21_init.c
+@@ -61,6 +61,7 @@ static const struct hw_sequencer_funcs dcn21_funcs = {
+ 	.tg_lock = dcn20_tg_lock,
+ 	.interdependent_update_lock = dcn10_lock_all_pipes,
+ 	.cursor_lock = dcn10_cursor_lock,
++	.get_cursor_update_pending = dcn10_get_cursor_update_pending,
+ 	.prepare_bandwidth = dcn20_prepare_bandwidth,
+ 	.optimize_bandwidth = dcn20_optimize_bandwidth,
+ 	.update_bandwidth = dcn20_update_bandwidth,
+diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn30/dcn30_init.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn30/dcn30_init.c
+index 9b99bdc63407..4dd84fc3f799 100644
+--- a/drivers/gpu/drm/amd/display/dc/hwss/dcn30/dcn30_init.c
++++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn30/dcn30_init.c
+@@ -62,6 +62,7 @@ static const struct hw_sequencer_funcs dcn30_funcs = {
+ 	.tg_lock = dcn20_tg_lock,
+ 	.interdependent_update_lock = dcn10_lock_all_pipes,
+ 	.cursor_lock = dcn10_cursor_lock,
++	.get_cursor_update_pending = dcn10_get_cursor_update_pending,
+ 	.prepare_bandwidth = dcn30_prepare_bandwidth,
+ 	.optimize_bandwidth = dcn20_optimize_bandwidth,
+ 	.update_bandwidth = dcn20_update_bandwidth,
+diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn301/dcn301_init.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn301/dcn301_init.c
+index fb904b7821dc..afef2d9ee01b 100644
+--- a/drivers/gpu/drm/amd/display/dc/hwss/dcn301/dcn301_init.c
++++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn301/dcn301_init.c
+@@ -63,6 +63,7 @@ static const struct hw_sequencer_funcs dcn301_funcs = {
+ 	.tg_lock = dcn20_tg_lock,
+ 	.interdependent_update_lock = dcn10_lock_all_pipes,
+ 	.cursor_lock = dcn10_cursor_lock,
++	.get_cursor_update_pending = dcn10_get_cursor_update_pending,
+ 	.prepare_bandwidth = dcn20_prepare_bandwidth,
+ 	.optimize_bandwidth = dcn20_optimize_bandwidth,
+ 	.update_bandwidth = dcn20_update_bandwidth,
+diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn31/dcn31_init.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn31/dcn31_init.c
+index ff01f2aa8da1..b86f721b32a2 100644
+--- a/drivers/gpu/drm/amd/display/dc/hwss/dcn31/dcn31_init.c
++++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn31/dcn31_init.c
+@@ -65,6 +65,7 @@ static const struct hw_sequencer_funcs dcn31_funcs = {
+ 	.tg_lock = dcn20_tg_lock,
+ 	.interdependent_update_lock = dcn10_lock_all_pipes,
+ 	.cursor_lock = dcn10_cursor_lock,
++	.get_cursor_update_pending = dcn10_get_cursor_update_pending,
+ 	.prepare_bandwidth = dcn20_prepare_bandwidth,
+ 	.optimize_bandwidth = dcn20_optimize_bandwidth,
+ 	.update_bandwidth = dcn20_update_bandwidth,
+diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn314/dcn314_init.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn314/dcn314_init.c
+index a8a4a907a1c2..4ee31eaf3b3a 100644
+--- a/drivers/gpu/drm/amd/display/dc/hwss/dcn314/dcn314_init.c
++++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn314/dcn314_init.c
+@@ -67,6 +67,7 @@ static const struct hw_sequencer_funcs dcn314_funcs = {
+ 	.tg_lock = dcn20_tg_lock,
+ 	.interdependent_update_lock = dcn10_lock_all_pipes,
+ 	.cursor_lock = dcn10_cursor_lock,
++	.get_cursor_update_pending = dcn10_get_cursor_update_pending,
+ 	.prepare_bandwidth = dcn20_prepare_bandwidth,
+ 	.optimize_bandwidth = dcn20_optimize_bandwidth,
+ 	.update_bandwidth = dcn20_update_bandwidth,
+diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn32/dcn32_init.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn32/dcn32_init.c
+index 8053d3dd85bd..36104683ff50 100644
+--- a/drivers/gpu/drm/amd/display/dc/hwss/dcn32/dcn32_init.c
++++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn32/dcn32_init.c
+@@ -65,6 +65,7 @@ static const struct hw_sequencer_funcs dcn32_funcs = {
+ 	.tg_lock = dcn20_tg_lock,
+ 	.interdependent_update_lock = dcn32_interdependent_update_lock,
+ 	.cursor_lock = dcn10_cursor_lock,
++	.get_cursor_update_pending = dcn10_get_cursor_update_pending,
+ 	.prepare_bandwidth = dcn32_prepare_bandwidth,
+ 	.optimize_bandwidth = dcn20_optimize_bandwidth,
+ 	.update_bandwidth = dcn20_update_bandwidth,
+diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn35/dcn35_init.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn35/dcn35_init.c
+index 1fa868defe98..c5b0407e8df6 100644
+--- a/drivers/gpu/drm/amd/display/dc/hwss/dcn35/dcn35_init.c
++++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn35/dcn35_init.c
+@@ -69,6 +69,7 @@ static const struct hw_sequencer_funcs dcn35_funcs = {
+ 	.tg_lock = dcn20_tg_lock,
+ 	.interdependent_update_lock = dcn10_lock_all_pipes,
+ 	.cursor_lock = dcn10_cursor_lock,
++	.get_cursor_update_pending = dcn10_get_cursor_update_pending,
+ 	.prepare_bandwidth = dcn35_prepare_bandwidth,
+ 	.optimize_bandwidth = dcn35_optimize_bandwidth,
+ 	.update_bandwidth = dcn20_update_bandwidth,
+diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn351/dcn351_init.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn351/dcn351_init.c
+index 60e73ca22843..2fb3ef43157d 100644
+--- a/drivers/gpu/drm/amd/display/dc/hwss/dcn351/dcn351_init.c
++++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn351/dcn351_init.c
+@@ -68,6 +68,7 @@ static const struct hw_sequencer_funcs dcn351_funcs = {
+ 	.tg_lock = dcn20_tg_lock,
+ 	.interdependent_update_lock = dcn10_lock_all_pipes,
+ 	.cursor_lock = dcn10_cursor_lock,
++	.get_cursor_update_pending = dcn10_get_cursor_update_pending,
+ 	.prepare_bandwidth = dcn35_prepare_bandwidth,
+ 	.optimize_bandwidth = dcn35_optimize_bandwidth,
+ 	.update_bandwidth = dcn20_update_bandwidth,
+diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn401/dcn401_init.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn401/dcn401_init.c
+index 6f868d859258..af287faa697c 100644
+--- a/drivers/gpu/drm/amd/display/dc/hwss/dcn401/dcn401_init.c
++++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn401/dcn401_init.c
+@@ -45,6 +45,7 @@ static const struct hw_sequencer_funcs dcn401_funcs = {
+ 	.tg_lock = dcn20_tg_lock,
+ 	.interdependent_update_lock = dcn401_interdependent_update_lock,
+ 	.cursor_lock = dcn10_cursor_lock,
++	.get_cursor_update_pending = dcn10_get_cursor_update_pending,
+ 	.prepare_bandwidth = dcn401_prepare_bandwidth,
+ 	.prepare_bandwidth_sequence = dcn401_prepare_bandwidth_sequence,
+ 	.optimize_bandwidth = dcn401_optimize_bandwidth,
+diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn42/dcn42_init.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn42/dcn42_init.c
+index a38882bb309b..6784ad426f77 100644
+--- a/drivers/gpu/drm/amd/display/dc/hwss/dcn42/dcn42_init.c
++++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn42/dcn42_init.c
+@@ -47,6 +47,7 @@ static const struct hw_sequencer_funcs dcn42_funcs = {
+ 	.tg_lock = dcn20_tg_lock,
+ 	.interdependent_update_lock = dcn401_interdependent_update_lock,
+ 	.cursor_lock = dcn10_cursor_lock,
++	.get_cursor_update_pending = dcn10_get_cursor_update_pending,
+ 	.prepare_bandwidth = dcn42_prepare_bandwidth,
+ 	.optimize_bandwidth = dcn42_optimize_bandwidth,
+ 	.update_bandwidth = dcn401_update_bandwidth,
+diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn60/dcn60_init.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn60/dcn60_init.c
+index cdaa60b7ff03..2feb276e1ff0 100644
+--- a/drivers/gpu/drm/amd/display/dc/hwss/dcn60/dcn60_init.c
++++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn60/dcn60_init.c
+@@ -47,6 +47,7 @@ static const struct hw_sequencer_funcs dcn60_funcs = {
+ 	.tg_lock = dcn20_tg_lock,
+ 	.interdependent_update_lock = dcn401_interdependent_update_lock,
+ 	.cursor_lock = dcn10_cursor_lock,
++	.get_cursor_update_pending = dcn10_get_cursor_update_pending,
+ 	.prepare_bandwidth = dcn401_prepare_bandwidth,
+ 	.prepare_bandwidth_sequence = dcn401_prepare_bandwidth_sequence,
+ 	.optimize_bandwidth = dcn401_optimize_bandwidth,
+diff --git a/drivers/gpu/drm/amd/display/dc/hwss/hw_sequencer.h b/drivers/gpu/drm/amd/display/dc/hwss/hw_sequencer.h
+index 485114af0449..dab8f0e09b3a 100644
+--- a/drivers/gpu/drm/amd/display/dc/hwss/hw_sequencer.h
++++ b/drivers/gpu/drm/amd/display/dc/hwss/hw_sequencer.h
+@@ -1272,6 +1272,16 @@ struct cursor_lock_sequence_params {
+ 	struct mpc_cursor_lock_params mpc_lock;
  };
  
-+/* NVE per-subsystem firmware descriptor */
-+struct nve_fw_bin_desc {
-+	uint32_t fw_version;
-+	uint32_t offset_bytes;
-+	uint32_t size_bytes;
++/**
++ * struct tg_get_cursor_update_pending_params - Read whether a cursor update waits for VUPDATE
++ * @tg: Timing generator of the stream's OTG master pipe.
++ * @out_pending: Receives true if a cursor update is waiting for VUPDATE.
++ */
++struct tg_get_cursor_update_pending_params {
++	struct timing_generator *tg;
++	bool *out_pending;
 +};
 +
-+/* version_major=1, version_minor=0 */
-+struct nve_firmware_header_v1_0 {
-+	struct common_firmware_header header;
-+	uint32_t ucode_feature_version;
-+	struct nve_fw_bin_desc sss;
-+	struct nve_fw_bin_desc dss;
-+	struct nve_fw_bin_desc ess;
-+	struct nve_fw_bin_desc vpp;
-+};
+ struct setup_periodic_interrupt_params {
+ 	struct timing_generator *tg;
+ 	uint32_t start_line;
+@@ -1662,6 +1672,7 @@ union block_sequence_params {
+ 	struct tg_delay_cursor_until_vupdate_params tg_delay_cursor_until_vupdate_params;
+ 	struct mpc_cursor_lock_params mpc_cursor_lock_params;
+ 	struct dmub_hw_lock_mgr_cmd_params dmub_hw_lock_mgr_cmd_params;
++	struct tg_get_cursor_update_pending_params tg_get_cursor_update_pending_params;
+ 	struct setup_periodic_interrupt_params setup_periodic_interrupt_params;
+ 	struct send_cursor_info_to_dmu_params send_cursor_info_to_dmu_params;
+ 	struct hubp_set_cursor_attributes_params hubp_set_cursor_attributes_params;
+@@ -2057,6 +2068,7 @@ enum block_sequence_func {
+ 	XFM_SET_OUTPUT_CSC,
+ 	DPP_SET_CSC_DEFAULT,
+ 	DPP_SET_CURSOR_POSITION,
++	TG_GET_CURSOR_UPDATE_PENDING,
+ 	/* This must be the last value in this enum, add new ones above */
+ 	HWSS_BLOCK_SEQUENCE_FUNC_COUNT
+ };
+@@ -2136,6 +2148,7 @@ struct hw_sequencer_funcs {
+ 	void (*set_flip_control_gsl)(struct pipe_ctx *pipe_ctx,
+ 			bool flip_immediate);
+ 	void (*cursor_lock)(struct dc *dc, struct pipe_ctx *pipe, bool lock);
++	bool (*get_cursor_update_pending)(struct dc *dc, struct pipe_ctx *pipe);
+ 
+ 	/* Timing Related */
+ 	void (*get_position)(struct pipe_ctx **pipe_ctx, int num_pipes,
+@@ -2499,7 +2512,7 @@ void set_drr_and_clear_adjust_pending(
+ struct dpp_cursor_attributes calc_sdr_cursor_attributes(struct pipe_ctx *pipe_ctx);
+ 
+ void hwss_execute_sequence(struct dc *dc,
+-		struct block_sequence block_sequence[MAX_HWSS_BLOCK_SEQUENCE_SIZE],
++		struct block_sequence *block_sequence,
+ 		int num_steps);
+ 
+ void hwss_build_fast_sequence(struct dc *dc,
+@@ -2850,6 +2863,8 @@ void hwss_tg_delay_cursor_until_vupdate(union block_sequence_params *params);
+ 
+ void hwss_mpc_cursor_lock(union block_sequence_params *params);
+ 
++void hwss_tg_get_cursor_update_pending(union block_sequence_params *params);
 +
- /* header is fixed size */
- union amdgpu_firmware_header {
- 	struct common_firmware_header common;
-@@ -467,6 +484,7 @@ union amdgpu_firmware_header {
- 	struct dmcu_firmware_header_v1_0 dmcu;
- 	struct dmcub_firmware_header_v1_0 dmcub;
- 	struct imu_firmware_header_v1_0 imu;
-+	struct nve_firmware_header_v1_0 nve;
- 	uint8_t raw[0x100];
- };
+ void hwss_dmub_hw_lock_mgr_cmd(union block_sequence_params *params);
  
-@@ -554,6 +572,8 @@ enum AMDGPU_UCODE_ID {
- 	AMDGPU_UCODE_ID_P2S_TABLE,
- 	AMDGPU_UCODE_ID_JPEG_RAM,
- 	AMDGPU_UCODE_ID_ISP,
-+	AMDGPU_UCODE_ID_NVE,
-+	AMDGPU_UCODE_ID_NVE_POST_LOAD,
- 	AMDGPU_UCODE_ID_MAXIMUM,
- };
+ void hwss_begin_cursor_offload_update(struct dc *dc, union block_sequence_params *params);
+@@ -3446,6 +3461,10 @@ void hwss_add_tg_delay_cursor_until_vupdate(struct block_sequence_state *seq_sta
+ void hwss_add_mpc_cursor_lock(struct block_sequence_state *seq_state,
+ 		const struct mpc_cursor_lock_params *params);
  
-diff --git a/include/uapi/drm/amdgpu_drm.h b/include/uapi/drm/amdgpu_drm.h
-index 894fca0a79cc..002d85db0258 100644
---- a/include/uapi/drm/amdgpu_drm.h
-+++ b/include/uapi/drm/amdgpu_drm.h
-@@ -959,7 +959,15 @@ struct drm_amdgpu_gem_va {
- #define AMDGPU_HW_IP_VCN_ENC      7
- #define AMDGPU_HW_IP_VCN_JPEG     8
- #define AMDGPU_HW_IP_VPE          9
--#define AMDGPU_HW_IP_NUM          10
-+#define AMDGPU_HW_IP_NVE          10
-+#define AMDGPU_HW_IP_NVE_DEC      AMDGPU_HW_IP_NVE
-+#define AMDGPU_HW_IP_NVE_JPEG     11
-+#define AMDGPU_HW_IP_NVE_ENC      12
-+#define AMDGPU_HW_IP_NVE_VPP      13
-+#define AMDGPU_HW_IP_NVE_AES_0    14
-+#define AMDGPU_HW_IP_NVE_AES_1    15
-+#define AMDGPU_HW_IP_NVE_VPP_ML   16
-+#define AMDGPU_HW_IP_NUM          17
- 
- #define AMDGPU_HW_IP_INSTANCE_MAX_COUNT 1
++void hwss_add_tg_get_cursor_update_pending(struct block_sequence_state *seq_state,
++		struct pipe_ctx *pipe_ctx,
++		bool *out_pending);
++
+ void hwss_add_dmub_hw_lock_mgr_cmd(struct block_sequence_state *seq_state,
+ 		const struct dmub_hw_lock_mgr_cmd_params *params);
  
 -- 
-2.55.0.193.g27ea71069a
+2.53.0
 
