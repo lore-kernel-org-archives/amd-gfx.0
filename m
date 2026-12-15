@@ -2,57 +2,58 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 943C2606A31D
-	for <amd-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 21:20:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E41D9606A31D
+	for <amd-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 21:21:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Yc4zieWm
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=27TN9Jrx
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 37F0E1122CF;
-	Tue, 15 Dec 2026 21:20:36 +0000 (UTC)
-Received: from BL2PR02CU003.outbound.protection.outlook.com
- (mail-eastusazon11011066.outbound.protection.outlook.com [52.101.52.66])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 954441122D3
- for <amd-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 21:20:27 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 84F041122D5;
+	Tue, 15 Dec 2026 21:21:00 +0000 (UTC)
+Received: from CH5PR02CU005.outbound.protection.outlook.com
+ (mail-northcentralusazon11012060.outbound.protection.outlook.com
+ [40.107.200.60])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6F2671122D6
+ for <amd-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 21:20:54 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=CO5jYqSRNeWgbvEatUyJarF3WWstAHbnC/+rXedCxsIbq8H8pC28TY2nqCjHHJz/PVv2SKfI4fl/ae3yNNaV/JMI8mzakkbDsjWRO0ceDL6BoyZAO1ZDeR9pw8nuU83dEvoMG4s8t0/bbyS3TjmaaGBTLZYDHMg0Ml3/3XNNdscuwdVSjIGYk5ftHgWghLjCCCOwcneWscqlZyAoejnhTpaRphqgqt4Jy8fOm/jUYs2dpC+wBRZKNW1cxBYzSP/0SLwAKzRc4sNOEx9x8BEn72VT3+MfhUNc1hA0qpT510YNNWGqJ9yO5p/57ejihl9v1QpG3+FJN/vRPzYXC00alQ==
+ b=QnaHeU4o3sLFAN2DOND+BiPSSdTMhHPs7hGFmQ+FN+2VWKzE0Uhg06qSKNPkRx5ZvwzF0tg96l9ZNL+OEP4X2Dk3Hc8ncFl2hfqDHVCQ9usd5UmKj/Eca+o6j+5hoUQkHsMA2mXXrf7V/bn27+wlPFgN9j85yGDmHHTbprxlzxSDe1Infqg2AMJ/4fHXqX0jtgyinAnH/E5HDndLQbUR41Y8iUqornBis0cgQW5/kBO9KlvfbTBLpgHEZM2yJW+FXpey+MJ4J0r2pXvra2xw6cfnN4o4Vk1Tk8FH9Tuea78AcwuAGYcZgQlMR4H6iS81iFTm7HVAnMcbZ9RZT8UFjg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=3ewURQP35UA/HuyJ2rqqsi8Dim3J277jt8BsNauhrHg=;
- b=lSqpjaoka0ZVRnVI2TtfELb6f5NMa3xXxhiGLCcdB9yiv8sWo3aeUsZSk8AguiFpv2gYDMmoPzCvjKYMZrkSYUEp1pP/duqLSav0KD6jMAsIak+F+OLrHhltlYu7hD3nGvUaazoQ336F1jPuD+JXDRf/ZBvzIo8NQgl3H2gGHIS5uXB8u73E3MJVBzR4ND+ZOztj1eeIGua7kchsORpA47NAXkuPbdLdc11OwdlTDHFneMEi0cl+sU1jGb5uaBXi7m494VSNbLa5IPI3WNkOPYRAakxEPej2t8yVZkg4KW2QUL+HoZCHmbVHpMs3Z060CjLlRfCB7qanEsqahESZ+A==
+ bh=0yAGQwnkRoI1QE+3UjuH6gm1WAz1lYtW+jw8eVdLquM=;
+ b=ii8q7t/gSskMpVZzdUo0lVqIV6TLIsA2Rxw758GLBx89KalA91SSEIyNkE2KbcXEbcVOxGoxpWuJg/IQyC+jY9jh3zz6k9+djnd3VJTRX5Q+2u3aI5lL/1nvbX2khJIqDaKgF1yXonqEM2mRKmvNHo5gEaUyUS+q73wX/NWuqbklVktOSyfUSx/wI91TS2coEys4JLix3L8CyTXgvATocsKGhP9b3CL+ebIDX/h48rkkMy5HdNY+CkNJuA084vlxDktWfLhkl7fV/eM0ATpXOmvLHPrteVhGEG+UrOJXmwY1hTbBNBFtcuj9n5xyuHBe1JT1XjObShoD5isf4CSr7A==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=3ewURQP35UA/HuyJ2rqqsi8Dim3J277jt8BsNauhrHg=;
- b=Yc4zieWmOD/bwyD+Pge3ZWM177MjoaBdyjwGw7kTRiyI1fo0jvl1uINxcFLqJG8nLSVUYax/gjW/Qhbc6DKYR9FVf0DDbE4rz+0h94KtS9naDrWvKJZpcaBeUhAYl0qmk/z9T8x2ikE6yvW4VWgfhZHrOsiJ9KM3qAigANqyDjs=
-Received: from MW4P220CA0014.NAMP220.PROD.OUTLOOK.COM (2603:10b6:303:115::19)
- by SA3PR12MB196577.namprd12.prod.outlook.com (2603:10b6:806:533::23)
+ bh=0yAGQwnkRoI1QE+3UjuH6gm1WAz1lYtW+jw8eVdLquM=;
+ b=27TN9JrxqlFq+cD0+0/oxHNaxWnGL3bEnGm0+H+4mGfiiARBJk+N644Vn5HGOCTw5oPDPPa65fAUL/dWDK3BepxMpJeW/tUREZhSX6ZP4v7ofXGKMjaobtugKUUFkozWM8cwfoSlbBxpsjQjRWlrAR6dp1Cv6dq0qfGkY5m02F0=
+Received: from CY5PR15CA0169.namprd15.prod.outlook.com (2603:10b6:930:81::11)
+ by BL3PR12MB6452.namprd12.prod.outlook.com (2603:10b6:208:3bb::17)
  with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.19; Tue, 15 Dec
- 2026 21:20:24 +0000
-Received: from SJ1PEPF000037A1.namprd04.prod.outlook.com
- (2603:10b6:303:115:cafe::80) by MW4P220CA0014.outlook.office365.com
- (2603:10b6:303:115::19) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Tue, 15 Dec
+ 2026 21:20:47 +0000
+Received: from MWH0EPF000DD30F.namprd05.prod.outlook.com
+ (2603:10b6:930:81:cafe::83) by CY5PR15CA0169.outlook.office365.com
+ (2603:10b6:930:81::11) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Tue,
- 15 Dec 2026 21:20:23 +0000
+ 15 Dec 2026 21:20:47 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com;
  dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
 Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
-Received: from satlexmb10.amd.com (165.204.84.17) by
- SJ1PEPF000037A1.mail.protection.outlook.com (10.167.244.133) with Microsoft
+ client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
+Received: from satlexmb09.amd.com (165.204.84.17) by
+ MWH0EPF000DD30F.mail.protection.outlook.com (10.167.249.7) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Tue, 15 Dec 2026 21:20:23 +0000
-Received: from MKMAUYOUSOF02.amd.com (10.180.168.240) by satlexmb10.amd.com
- (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
+ 15.21.731.6 via Frontend Transport; Tue, 15 Dec 2026 21:20:47 +0000
+Received: from MKMAUYOUSOF02.amd.com (10.180.168.240) by satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 15 Dec
- 2026 15:20:22 -0600
+ 2026 15:20:46 -0600
 From: Dmitry Artemenko <dmitry.artemenko@amd.com>
 To: <amd-gfx@lists.freedesktop.org>
 CC: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
@@ -61,11 +62,11 @@ CC: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
  Zuo" <jerry.zuo@amd.com>, Dan Wheeler <daniel.wheeler@amd.com>, Ray Wu
  <Ray.Wu@amd.com>, Ivan Lipski <ivan.lipski@amd.com>, Alex Hung
  <alex.hung@amd.com>, James Lin <PingLei.Lin@amd.com>, Chenyu Chen
- <Chen-Yu.Chen@amd.com>, George Zhang <george.zhang@amd.com>
-Subject: [PATCH 19/29] drm/amd/display: Add KUnit tests for the replay reset
- paths
-Date: Tue, 15 Dec 2026 16:15:12 -0500
-Message-ID: <7e12eb76fbada0fec2d51507573ef351725e1b71.1797368165.git.dmitry.artemenko@amd.com>
+ <Chen-Yu.Chen@amd.com>, Dillon Varone <Dillon.Varone@amd.com>, Alvin Lee
+ <alvin.lee2@amd.com>
+Subject: [PATCH 20/29] drm/amd/display: Add runtime logs for BLS sequences
+Date: Tue, 15 Dec 2026 16:15:13 -0500
+Message-ID: <655100bc1add55bcc3c254c5c690c662f69f3479.1797368165.git.dmitry.artemenko@amd.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1797368165.git.dmitry.artemenko@amd.com>
 References: <cover.1797368165.git.dmitry.artemenko@amd.com>
@@ -73,33 +74,33 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb10.amd.com
- (10.181.42.219)
+X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb09.amd.com
+ (10.181.42.218)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ1PEPF000037A1:EE_|SA3PR12MB196577:EE_
-X-MS-Office365-Filtering-Correlation-Id: d049b24c-3e97-4f20-9682-08df5af13b42
+X-MS-TrafficTypeDiagnostic: MWH0EPF000DD30F:EE_|BL3PR12MB6452:EE_
+X-MS-Office365-Filtering-Correlation-Id: db030711-d812-4e14-c90a-08df5af14962
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|36860700016|1800799024|23010399003|376014|82310400026|18002099003|22082099003|10067099003|261102123227099003|261028144727099003|56012099006|261022105027099003|261026121527099003|261009223027099003|261021121427099003|11063799006|5023799004|261022075727099003|261026140227099003;
-X-Microsoft-Antispam-Message-Info: Tb83KzFNSlsBPs0t/qDAxJL9zyw1HP7RdAeVdLf/sf91rexvuWmkGbH/bMw6HcPRT5RyYOLQggqvxMrPjUvN+7ffzhcX0QnfZbv2DwpA/OdcHy0j6JO9aoJVyy7xHFvopHo4/D0h30jHAkFoMDszaEB6umw2AuiX0NZtjHmOr8sUBqmKmIo6fbIFrSH61QgUgtXM+7c9ZszQGfx/MFXk/ttWtzH6xW4/vdTa4OJYBLi6jxORVZsDkftJWYzFJKVigWNwruzdqR0Pnt8ITYKFqBenGKWZXoMm1WZGK2iRbrHsJTUlQga0HtlBRVq8zOCMZujSp5IbOxs4Kh73SLFK2g9kPy6JMmf3k5pYTjJF2hAHFmhIEduUX8ZPO2GUzFJ2b5sL2gFGJq7ljLE89PnBBtT2wVcJKiB84yhVoOZF1m4GX4gSbe8hgllXCFDM1PUs5D1Wpxozjk8+makqVoSNMAwtW/ErN3Fi/Sb/aag5oqhE9Q5CVEpNvDGAklGuATzVzB2DZeoYfrCe4JPxPdEg3kmGAEJtSpDvsLVOSeTd5Vlj7FPEeDBZ//SYirHg8/Z7gj9bgggq9Gm+7BHQgNTdWI+h3L71JbU/CH8k7e6+Pmwx1EwRv2wRXjrp7RDrN1Por7DBkRXz5I5X3wfMCfT55pCA6o1Zt7byckO6mjTTuPGQG2EMpcXxV1rOX7OuyM3vHyJz63ntBxFy06QNTNl3dw==
+ ARA:13230040|23010399003|36860700016|1800799024|376014|82310400026|22082099003|18002099003|10067099003|260925021911599003|260925022911599003|260925021311599003|261021121427099003|261026121527099003|261009221227099003|261009223327099003|261009220027099003|261009223027099003|261009221727099003|261102123227099003|261022105027099003|261026140227099003|261028144727099003|6133799003|11063799006|56012099006;
+X-Microsoft-Antispam-Message-Info: AsIszSUeVZw0HeO3cHBbOydEuWVMUyNfSUUwP0oNM9Kc8DvPtgf7vuxxlnHiAi3DX9anazo7xJY1kYRL0LwO57w1Qo+zDCoZ+aHldb/4Xz2tehKMKqIx9NQrufnIT5+5Xjs3QldS9bQBTvVbrKqJp2W79+jsFBHD76aGF4sAAdIFSLHuJf6ebD30JmuuXm0aPCTVh/H8Ica3n0QzlLaJRRI6aB/Y+4mj/icKhOTCw0Fn2Q6AV0Zwn5Q6o35sNHv0ZEHOv1PniQPM6UwJYVit3665RoQe5vZ65mPXzEHd55sVfhH08L9QW0U4ZUcbOv7SAQ1rsvMbpI5IJs6U5U5i8Gz99a1ab1eRffm7x2W3QrSVC13phG8zzMrJFmZjc877TFD73P6/aom7c+QOZMNxhRtTK2WJSZlGHBV7pS3ZLkwQvjIoew/rFD1e6nBEhDpHc2gbe+PR6XnUQlnCfCvOPDXHUwJi6QIWCbnzHAN88Ie9G8BNbDVdE2CUoVdnhDyY7HkAcC0bFTaM9o/1Y9jar9drtW4xN9Kt3PyneSjwRVYFM8mZqs268nZSVW9ffiFchWXMJ60ZcIt7LO4IV0xo3fu47EBEeWCKCzhf9xPQhw+Lox75uBqnKltgCX/5r0Puw48dBNJp5pUIlLmCZ7Ogw+ob//VQ/kYJPQmk+XgbRjPFKJJCphpl3ZhQNMG2Q2y54XRkz6BP/fxLciJFofxd3g==
 X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:satlexmb10.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(36860700016)(1800799024)(23010399003)(376014)(82310400026)(18002099003)(22082099003)(10067099003)(261102123227099003)(261028144727099003)(56012099006)(261022105027099003)(261026121527099003)(261009223027099003)(261021121427099003)(11063799006)(5023799004)(261022075727099003)(261026140227099003);
+ IPV:NLI; SFV:NSPM; H:satlexmb09.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
+ SFS:(13230040)(23010399003)(36860700016)(1800799024)(376014)(82310400026)(22082099003)(18002099003)(10067099003)(260925021911599003)(260925022911599003)(260925021311599003)(261021121427099003)(261026121527099003)(261009221227099003)(261009223327099003)(261009220027099003)(261009223027099003)(261009221727099003)(261102123227099003)(261022105027099003)(261026140227099003)(261028144727099003)(6133799003)(11063799006)(56012099006);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: QPCLTYZVmEJX88opmoZR2vIsfEDr5QbYV4siv5Z6wgwQEUrUAcuVLeZvRWK9DDgk5p7K0kbQHowbN9cxd7d56apg/HoySTPZbkiB2Im3ns3InX2bBqxK4Gdv0XD+cu6yifFXBNTDy1ZBpiR2U5flUPLNx8hzK/sg3JVvR1BTw0YfDUOGs45vXPhCucMsogEUu2x7yiaS6ReuI+FaJ0WuX3+QER78Qx+mUV952preVQiYsuyY+7xdc/ys+f77k/FITjF1GkzKhXTEBhX9PBPxVdwMU5t9xMUuA8DYVhh3tx80MEgVzgetgMMeB36o+pOd5mTqLM1mFMUt5ZwQpENyZ6a4UweuOYG5Y+CBwYKmaOJGjZlGUOibZwvOf7u7nnBszNrbcmtVf4pJHQgLTT3MtCKr7M3v6yFTZ2Bpk+81h1F37JPaB8PVny45XC8jt2CO
+X-MS-Exchange-AntiSpam-MessageData-0: pCeIWAu5tYGVOOE1+hUzGwdcWpqEX+00F2O2WEmdT9ppFPQLA43uY2J/6SLOse2OnQGCjynabvyBUBSoYkZDPi0CzRFPF5uukN2eP3V0PykQPqJ+hCLmNsIDphsbCqmGAvpcrERhMgNj6rl0mAApzNeShDgDuH6e0Y+ePuicCIcVn1SquRKs/t5vAFU/xOwyue/vqXKLG9nXKK40xGu9S/2DhCZNiyl3T3wdPzuy7qOChWsEwOidFAG1nkzlu2sOvqsWzpV/RSM5wcoLnXggRRBmK6qMvw2N7lMcfXk75mYpke6ljmn/QisXIbfIkaEKV40eGN+pCaENuku5twKewnigo32lxtO6s3qh/IFm5/yU4hrDCH3s4Lv4RKnffNn3Hydvj5tKnX4N5DkBMnJig8CVFHIGtIDX+62PzmvatFQio4hYXdMX7iv8sJJ5BjuR
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 21:20:23.6699 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: d049b24c-3e97-4f20-9682-08df5af13b42
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 21:20:47.3289 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: db030711-d812-4e14-c90a-08df5af14962
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
- Helo=[satlexmb10.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: SJ1PEPF000037A1.namprd04.prod.outlook.com
+ Helo=[satlexmb09.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: MWH0EPF000DD30F.namprd05.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA3PR12MB196577
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL3PR12MB6452
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -117,203 +118,116 @@ X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: George Zhang <george.zhang@amd.com>
+From: Dillon Varone <Dillon.Varone@amd.com>
 
-Add KUnit coverage for dm_gpureset_commit_state()'s per-stream
-replay/PSR reprogram sweep, including CRTC resolution by
-primary_otg_inst, and for amdgpu_dm_ism_begin/end_reset.
+[WHY&HOW]
+Adds logging support for BLS sequences, to improve diagnostics and
+debugability of BLS sequences at runtime.
 
-Cc: Leo Li <sunpeng.li@amd.com>
-Signed-off-by: George Zhang <george.zhang@amd.com>
+Cc: Alvin Lee <alvin.lee2@amd.com>
+Signed-off-by: Dillon Varone <Dillon.Varone@amd.com>
 Signed-off-by: Dmitry Artemenko <dmitry.artemenko@amd.com>
 ---
- .../amdgpu_dm/tests/amdgpu_dm_ism_test.c      | 64 +++++++++++++++
- .../display/amdgpu_dm/tests/amdgpu_dm_test.c  | 80 +++++++++++++++++++
- 2 files changed, 144 insertions(+)
+ .../display/dc/bls_executor/bls_executor.c    | 43 +++++++++++++++++++
+ drivers/gpu/drm/amd/display/dc/dc.h           |  1 +
+ .../drm/amd/display/dc/hwss/hw_sequencer.h    |  4 ++
+ 3 files changed, 48 insertions(+)
 
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_ism_test.c b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_ism_test.c
-index 9a6e7d436b65..b734d4d39b67 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_ism_test.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_ism_test.c
-@@ -1024,6 +1024,68 @@ static void dm_test_ism_force_full_power(struct kunit *test)
- 	amdgpu_dm_ism_flush(&acrtc->ism);
+diff --git a/drivers/gpu/drm/amd/display/dc/bls_executor/bls_executor.c b/drivers/gpu/drm/amd/display/dc/bls_executor/bls_executor.c
+index f5f1aea3ab82..fcf8e6ab5184 100644
+--- a/drivers/gpu/drm/amd/display/dc/bls_executor/bls_executor.c
++++ b/drivers/gpu/drm/amd/display/dc/bls_executor/bls_executor.c
+@@ -28,6 +28,10 @@
+ #include "bls_executor/bls_executor.h"
+ #include "dmub_messenger/dmub_messenger.h"
+ 
++#undef DC_LOGGER
++#define DC_LOGGER \
++	(dc2 && dc2->dc.ctx ? dc2->dc.ctx->logger : NULL)
++
+ static noinline_for_stack bool dc2_bls_step_supported(const struct dc2 *dc2,
+ 		const struct block_sequence *step)
+ {
+@@ -880,6 +884,42 @@ static noinline_for_stack void dc2_bls_program_surface_config(
+ 	p->hubp->power_gated = false;
  }
  
-+/**
-+ * dm_test_ism_begin_reset - begin_reset forces every CRTC's ISM into FULL_POWER_BUSY
-+ * @test: KUnit test context
-+ *
-+ * BEGIN_UPDATE from FULL_POWER_RUNNING transitions to FULL_POWER_BUSY, so ISM
-+ * can return to its previous state once end_reset runs after reset completes.
++#define DC2_BLS_TRACE_IDS_SIZE 768
++
++/*
++ * Logs "[DC2_BLS_TRACE] n=<steps> c=<func count> <func ids>", the ids in
++ * hex. Tools can rebuild the run from it, so the func values must never
++ * change. Ids that do not fit the line are dropped; n shows how many.
 + */
-+static void dm_test_ism_begin_reset(struct kunit *test)
++static noinline_for_stack void dc2_bls_trace(
++		struct dc2 *dc2,
++		const struct block_sequence *steps,
++		unsigned int num_steps)
 +{
-+	struct amdgpu_device *adev;
-+	struct amdgpu_crtc *acrtc = alloc_test_acrtc(test, &adev);
-+	struct dm_crtc_state *dm_state;
-+	struct amdgpu_dm_ism_config config = { 0 };
++	static const char hex[] = "0123456789abcdef";
++	char ids[DC2_BLS_TRACE_IDS_SIZE];
++	unsigned int i, len = 0, func;
++	int shift;
 +
-+	dm_state = kunit_kzalloc(test, sizeof(*dm_state), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, dm_state);
++	/* On Linux DC_LOG_DEBUG dereferences the logger. */
++	if (!dc2->dc.ctx || !dc2->dc.ctx->logger)
++		return;
 +
-+	amdgpu_dm_ism_init(&acrtc->ism, &config);
-+	acrtc->base.state = &dm_state->base;
-+	register_test_acrtc(adev, acrtc);
-+
-+	guard(mutex)(&adev->dm.dc_lock);
-+	amdgpu_dm_ism_begin_reset(&adev->dm);
-+
-+	KUNIT_EXPECT_EQ(test, (int)acrtc->ism.current_state,
-+			(int)DM_ISM_STATE_FULL_POWER_BUSY);
-+
-+	amdgpu_dm_ism_flush(&acrtc->ism);
++	/* An id is at most 8 digits plus a comma. */
++	for (i = 0; i < num_steps && len + 9 < sizeof(ids); i++) {
++		func = (unsigned int)steps[i].func;
++		if (len)
++			ids[len++] = ',';
++		for (shift = 28; shift > 0 && !(func >> shift); shift -= 4)
++			;
++		for (; shift >= 0; shift -= 4)
++			ids[len++] = hex[(func >> shift) & 0xf];
++	}
++	ids[len] = '\0';
++	DC_LOG_DEBUG("[DC2_BLS_TRACE] n=%u c=%u %s\n", num_steps,
++			(unsigned int)HWSS_BLOCK_SEQUENCE_FUNC_COUNT, ids);
 +}
 +
-+/**
-+ * dm_test_ism_end_reset - end_reset returns every CRTC's ISM to its pre-reset state
-+ * @test: KUnit test context
-+ *
-+ * END_UPDATE from FULL_POWER_BUSY transitions back to FULL_POWER_RUNNING.
-+ * begin_reset and end_reset must be paired under the same dc_lock, so this
-+ * test calls begin_reset first to reach FULL_POWER_BUSY, same as production.
+ enum dc2_bls_exec_result dc2_bls_execute(
+ 		struct dc2 *dc2,
+ 		struct block_sequence *steps,
+@@ -900,6 +940,9 @@ enum dc2_bls_exec_result dc2_bls_execute(
+ 	if (!steps || num_steps > MAX_HWSS_BLOCK_SEQUENCE_SIZE)
+ 		return DC2_BLS_EXEC_ERROR;
+ 
++	if (dc2 && dc2->dc.debug.enable_bls_trace)
++		dc2_bls_trace(dc2, steps, num_steps);
++
+ 	for (i = 0; i < num_steps; i++)
+ 		if (!dc2_bls_step_supported(dc2, &steps[i]))
+ 			return DC2_BLS_EXEC_ERROR;
+diff --git a/drivers/gpu/drm/amd/display/dc/dc.h b/drivers/gpu/drm/amd/display/dc/dc.h
+index 36eece3b57bd..e30dd1072f31 100644
+--- a/drivers/gpu/drm/amd/display/dc/dc.h
++++ b/drivers/gpu/drm/amd/display/dc/dc.h
+@@ -1360,6 +1360,7 @@ struct dc_debug_options {
+ 	uint8_t utm_client_qc_profiles[4];
+ 	/* keep HW viewport unchanged by shrinking only recout for visual confirm */
+ 	bool visual_confirm_full_viewport;
++	bool enable_bls_trace;
+ };
+ 
+ 
+diff --git a/drivers/gpu/drm/amd/display/dc/hwss/hw_sequencer.h b/drivers/gpu/drm/amd/display/dc/hwss/hw_sequencer.h
+index fee32c125496..922b3c7a0fa5 100644
+--- a/drivers/gpu/drm/amd/display/dc/hwss/hw_sequencer.h
++++ b/drivers/gpu/drm/amd/display/dc/hwss/hw_sequencer.h
+@@ -1787,6 +1787,10 @@ union block_sequence_params {
+ 	struct pmfw_send_and_wait_params pmfw_send_and_wait_params;
+ };
+ 
++/*
++ * Append only: dc2_bls_execute() logs these values by number, so never
++ * insert, reorder or remove an entry.
 + */
-+static void dm_test_ism_end_reset(struct kunit *test)
-+{
-+	struct amdgpu_device *adev;
-+	struct amdgpu_crtc *acrtc = alloc_test_acrtc(test, &adev);
-+	struct dm_crtc_state *dm_state;
-+	struct amdgpu_dm_ism_config config = { 0 };
-+
-+	dm_state = kunit_kzalloc(test, sizeof(*dm_state), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, dm_state);
-+
-+	amdgpu_dm_ism_init(&acrtc->ism, &config);
-+	acrtc->base.state = &dm_state->base;
-+	register_test_acrtc(adev, acrtc);
-+
-+	guard(mutex)(&adev->dm.dc_lock);
-+	amdgpu_dm_ism_begin_reset(&adev->dm);
-+	amdgpu_dm_ism_end_reset(&adev->dm);
-+
-+	KUNIT_EXPECT_EQ(test, (int)acrtc->ism.current_state,
-+			(int)DM_ISM_STATE_FULL_POWER_RUNNING);
-+
-+	amdgpu_dm_ism_flush(&acrtc->ism);
-+}
-+
- /* ===== Tests for amdgpu_dm_ism_disable / amdgpu_dm_ism_enable ===== */
- 
- /**
-@@ -1714,6 +1776,8 @@ static struct kunit_case dm_ism_test_cases[] = {
- 	KUNIT_CASE(dm_test_ism_commit_event_invalid_event),
- 	/* amdgpu_dm_ism_force_full_power */
- 	KUNIT_CASE(dm_test_ism_force_full_power),
-+	KUNIT_CASE(dm_test_ism_begin_reset),
-+	KUNIT_CASE(dm_test_ism_end_reset),
- 	/* amdgpu_dm_ism_disable / amdgpu_dm_ism_enable */
- 	KUNIT_CASE(dm_test_ism_disable_enable_cycle),
- 	/* dm_ism_dispatch_power_state (via commit_event) */
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_test.c b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_test.c
-index 7aa6dd537a79..af761beb5cce 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_test.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_test.c
-@@ -3626,9 +3626,88 @@ static void dm_test_gpureset_commit_state_no_streams(struct kunit *test)
- 
- 	KUNIT_ASSERT_NOT_NULL(test, context);
- 	adev->dm.ddev = &adev->ddev;
-+
-+	dm_gpureset_commit_state(context, &adev->dm);
-+}
-+
-+/**
-+ * dm_test_gpureset_commit_state_reprograms_streams - Test the post-reset stream sweep
-+ * @test: The KUnit test context
-+ *
-+ * Clearing a link during reset drops its replay/PSR state, so the sweep
-+ * reprograms every stream in the post-reset dc_state. The CRTC for each
-+ * stream is resolved via dc_stream_get_status()->primary_otg_inst, so each
-+ * stream needs ctx wired back to a dc whose current_state is the dc_state
-+ * under test, and a matching CRTC registered with that otg_inst. Two
-+ * streams confirm the whole dc_state->streams[] array is walked, not just
-+ * the first entry.
-+ *
-+ * A NULL power_module keeps mod_power_notify_mode_change() a safe early-false,
-+ * and bare links leave replay unsupported so link_setup_replay() returns
-+ * without touching coasting vtotals.
-+ *
-+ * The leading surface-update loop runs unconditionally for every stream in
-+ * dc_state, so the plane-update ops must be stubbed even though this test
-+ * has nothing to assert about them.
-+ *
-+ * A bare adev (not dm_kunit_alloc_adev()) keeps the fake CRTCs out of a
-+ * managed drm_device's teardown, which would call crtc->funcs->destroy() on
-+ * them.
-+ */
-+static void dm_test_gpureset_commit_state_reprograms_streams(struct kunit *test)
-+{
-+	static const int otg_inst_a = 2, otg_inst_b = 5;
-+	struct dc_state *context = dm_kunit_alloc_dc_state(test);
-+	struct dc_link *link_a = dm_kunit_alloc_link(test);
-+	struct dc_link *link_b = dm_kunit_alloc_link(test);
-+	struct dc_stream_state *stream_a, *stream_b;
-+	struct amdgpu_crtc *acrtc_a, *acrtc_b;
-+	struct amdgpu_device *adev;
-+
-+	adev = kunit_kzalloc(test, sizeof(*adev), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, adev);
-+	KUNIT_ASSERT_NOT_NULL(test, context);
-+	INIT_LIST_HEAD(&adev->ddev.mode_config.crtc_list);
-+	adev->dm.ddev = &adev->ddev;
- 	adev->dm.adev = adev;
-+	adev->dm.power_module = NULL;
-+	adev->dm.dc = dm_kunit_alloc_dc_with_ctx(test);
-+	adev->dm.dc->current_state = context;
-+
-+	dm_test_plane_update_ctx = (struct dm_test_plane_update_ops_ctx) {
-+		.update_ret = true,
-+	};
-+	dm_test_install_dm_ops(test, &dm_test_plane_update_ops);
-+
-+	stream_a = dm_kunit_alloc_stream(test, link_a);
-+	stream_b = dm_kunit_alloc_stream(test, link_b);
-+	stream_a->ctx = adev->dm.dc->ctx;
-+	stream_b->ctx = adev->dm.dc->ctx;
-+
-+	context->streams[0] = stream_a;
-+	context->streams[1] = stream_b;
-+	context->stream_count = 2;
-+	context->stream_status[0].primary_otg_inst = otg_inst_a;
-+	context->stream_status[1].primary_otg_inst = otg_inst_b;
-+
-+	acrtc_a = kunit_kzalloc(test, sizeof(*acrtc_a), GFP_KERNEL);
-+	acrtc_b = kunit_kzalloc(test, sizeof(*acrtc_b), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, acrtc_a);
-+	KUNIT_ASSERT_NOT_NULL(test, acrtc_b);
-+	acrtc_a->otg_inst = otg_inst_a;
-+	acrtc_b->otg_inst = otg_inst_b;
-+	INIT_LIST_HEAD(&acrtc_a->base.head);
-+	INIT_LIST_HEAD(&acrtc_b->base.head);
-+	list_add_tail(&acrtc_a->base.head, &adev->ddev.mode_config.crtc_list);
-+	list_add_tail(&acrtc_b->base.head, &adev->ddev.mode_config.crtc_list);
- 
- 	dm_gpureset_commit_state(context, &adev->dm);
-+
-+	/* Replay stayed unsupported on both links, so the sweep left them untouched. */
-+	KUNIT_EXPECT_FALSE(test, link_a->replay_settings.replay_feature_enabled);
-+	KUNIT_EXPECT_FALSE(test, link_a->replay_settings.config.replay_supported);
-+	KUNIT_EXPECT_FALSE(test, link_b->replay_settings.replay_feature_enabled);
-+	KUNIT_EXPECT_FALSE(test, link_b->replay_settings.config.replay_supported);
- }
- 
- /**
-@@ -5644,6 +5723,7 @@ static struct kunit_case amdgpu_dm_tests[] = {
- 	KUNIT_CASE(dm_test_resume_mst_no_primary),
- 	KUNIT_CASE(dm_test_s3_handle_mst_empty),
- 	KUNIT_CASE(dm_test_gpureset_commit_state_no_streams),
-+	KUNIT_CASE(dm_test_gpureset_commit_state_reprograms_streams),
- 	KUNIT_CASE(dm_test_emulated_link_detect_bad_signal),
- 	/* mmhub_read_system_context */
- 	KUNIT_CASE(dm_test_mmhub_agp_disabled),
+ enum block_sequence_func {
+ 	DMUB_SUBVP_PIPE_CONTROL_LOCK_FAST = 0, /* not used */
+ 	TG_LOCK,
 -- 
 2.53.0
 
