@@ -2,126 +2,94 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59E9D606A31D
-	for <amd-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 08:48:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BAB5606A31F
+	for <amd-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 09:32:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=kqYfDSIW
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nsbnw/dd
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EB59210E8D2;
-	Tue, 15 Dec 2026 08:48:03 +0000 (UTC)
-Received: from PH7PR06CU001.outbound.protection.outlook.com
- (mail-westus3azon11010060.outbound.protection.outlook.com [52.101.201.60])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B391710E8D2;
- Tue, 15 Dec 2026 08:47:57 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=DJ/8D5sxm481MxqVWNPf3wjmBPlqdjd6Khl7JVws/JBvLZ5FWUkpMXesO8kqIjLWzX31ztQEqOtEupfgpuZuBE801BBPpSlZzEYfZo5x+7HXmeP8nvtK3/ZsQUEJrgF/poRjPsFuc3jOkLk/v/06iCFDlLgtyd/o1uC3UMICsbu6DcslO2MIorbWl/UBo4QifBOEihx+FTJ09+AqC1eF/jeTbwcxhUl/aX6OrR5uS8hOjnu3Pcc3mdeZjHn2gO7ujrmXdhmkJXFMtG9LXwxbd2svuZCwJ+REMHizT7sN0UewW3osHdkcC3RefJr2vS5Sw5Kq6luc1cj4+ZAgESK/Qg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ShLzkTRvntZEFEsR+ZOfTwrqIRWZJjiWTz8VrDFJR58=;
- b=nuX6msvpbCVcY78Vo0erAsCu6G0HoXWRNOKlK+DyxCTPCiwMmIsOPtLoVjGQc8KqfaZtUylYML5CjyBSFNo1APdg//NMAJpXHhw+jmjg1r+/OPiHr8MYyb0x3KhWKDx/DggBysJ7WS30jf9nBXZxO/zFsM+KpZstSYG1P953Lq6ojf5LOWD1kpcpN87+lV+6zMowAd8UunHwBgyDcJAV/vo3rNhbSoBX45+ku/xf59q4vK2lmZwtRbjWXLCm4YCtKSd7G5x/gWNYq4zdyXeDiwfpU0nW3FDxxY67NhwvFbbLHkjAyyZ33Po6LJSLuT3wLrPvUvprS3u37JCLM9VD+Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ShLzkTRvntZEFEsR+ZOfTwrqIRWZJjiWTz8VrDFJR58=;
- b=kqYfDSIW/qCqZvDdcK23EK/5DdgSiTzpC0OxmEm62t8oQBgz3OndM5gRQE47XOFQcSJ+tA4rQoDCbdkQBrC3d2kJuakGLDIQFyhk7xdCpmiAdRtNSBRIFFS33fU7GkfTstd6sxW1NKv3ohsnJFp/QfvlE2bNdtrdBH2eTL0fQvA=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
- by SA1PR12MB8988.namprd12.prod.outlook.com (2603:10b6:806:38e::22)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Tue, 15 Dec
- 2026 08:47:52 +0000
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c%5]) with mapi id 15.21.0688.015; Tue, 15 Dec 2026
- 08:47:52 +0000
-Message-ID: <f64c8ed7-a697-41db-9643-99ee0511a647@amd.com>
-Date: Tue, 15 Dec 2026 09:47:47 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] drm/amdgpu/gfx6: bail out of TCC setup when all TCCs
- are disabled
-To: Danila Chernetsov <listdansp@mail.ru>,
- Alex Deucher <alexander.deucher@amd.com>
-Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- lvc-project@linuxtesting.org
-References: <sashiko-outbox-265653@kernel.org>
- <20261214231812.1581194-1-listdansp@mail.ru>
-Content-Language: en-US
-From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-In-Reply-To: <20261214231812.1581194-1-listdansp@mail.ru>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: FR4P281CA0073.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:ce::13) To PH7PR12MB5685.namprd12.prod.outlook.com
- (2603:10b6:510:13c::22)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A2F6910E079;
+	Tue, 15 Dec 2026 09:32:13 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 24FCF10E079;
+ Tue, 15 Dec 2026 09:32:07 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 2347460600;
+ Tue, 15 Dec 2026 09:32:06 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+ t=1797327125;
+ b=vNHRyhIavidJs7Cv/sgrg4So+W3JqRXixGw3A9lufU9KJYPq2oBkdhPiFfiESgAXckND
+ EY9o2HiTsBhs1GPT8YVSgg+Q4YbcJG6cd0INoAKZ31bbqbBdTd3R8bvWbniEiDaZjgxVd
+ nFhGeSyD7XX3eOU4WPnw93krdDbSiKIT0ddRx7uIVcQ/stXUlaKpTbzbSZr6VuQheexnn
+ R7I3XIfvmUCEr7717DxTG7NGZgJAphdeWswGBZjmUJQNrZXp4GvEk1Gi2AgIs+sLXPYAG
+ v69WEmqMn4EtekeWwH8glaj+lCgfCyo3jNVafcQ/duInY1lnsr1+cOhOaoFcKuQ2s2w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+ c=relaxed/relaxed; t=1797327125;
+ h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+ Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+ Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+ X-Original-From:Reply-To;
+ bh=snrQRxnnmIXpCkfnbbF0gwz3ftmLGXRMViP3JUpHhV4=;
+ b=CgA5gCK45/+aZgez0/IFOm/DafDb7SHGXHU1QbXv60ONViRkMoP/nLdIBnWOyhXOK+CZ
+ Tsk7DHPgkeXSPQMyjrCVjHBefQnN8mgfkXT5sEwWsPBZ85RZfN5sN+LkN5Dcfik1YsBiA
+ 49IVOUeT7XIXGvntgDs8ar8ZgNk1LD+a3JLnP47UaAUSoBkOFaQZSgcOvnXcVBHM8pvEd
+ ZQCm/4MAYdwvKtHgm05P5aSpPbxt1846gEH9f0B8bWr7mND3sfrF2v3+oFUvAVDobMHVp
+ sW4WYdqQhLh4FIcbQ1+gtpAE9DOTQg9EBY3oFJaHpuXO1dU2X/m0/qdHw4wnjNzx5gA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+ arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+ (No client certificate requested)
+ by smtp.kernel.org (Postfix) with ESMTPS id 2A5081F00936;
+ Tue, 15 Dec 2026 09:32:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797327125;
+ bh=snrQRxnnmIXpCkfnbbF0gwz3ftmLGXRMViP3JUpHhV4=;
+ h=From:Subject:Date:To:Cc:Reply-To;
+ b=Nsbnw/dd+EamxV5WoB+Y9j7AjVqUtjUdNdoWrJRYfR4PIiEwT5qxPGIgWeiimRqOr
+ vM7wyeVo71zdj85EGwUe0YacWyUzgtjKxVDFgOkHgR0AFoKagtK0vN/fclecHWFyuY
+ sinobumq5Bs1tC0hpXcPqjnshq82Yr8p7UoucI+LbOU6ZpclAHuAiG0cI/TrqpELcx
+ GY8u7sZAyKKwWyBfwADsbbUwjrHqB00u+F52zw+s7aQ8WduPoKWt0mL/THLA5Go904
+ a11YcboUnx8uhaQjF4eZdcP/FMtH2uwvZuktQ7Zxld3EPLQFaxhWfZJQvuDNHjDs+A
+ DA8+DKUrGP0Ww==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+ by lkml.kernel.org (Postfix) with ESMTP id 7D2B654080;
+ Tue, 15 Dec 2026 09:32:04 +0000 (UTC)
+From: Joshua Horne via B4 Relay <devnull+hornejd.etsu.edu@kernel.org>
+Subject: [PATCH v5 0/5] drm/amd/pm: overdrive support for smu8 (Carrizo/Stoney)
+Date: Tue, 15 Dec 2026 04:30:42 -0500
+Message-Id: <20261215-smu8-overdrive-v5-0-e67f37990220@etsu.edu>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|SA1PR12MB8988:EE_
-X-MS-Office365-Filtering-Correlation-Id: 81ac7d14-e3ed-4d44-3f13-08df5a881a92
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|23010399003|1800799024|376014|22082099003|18002099003|10067099003|261021121427099003|261021123027099003|261009223027099003|261102123227099003|261026140227099003|261026121527099003|261028144727099003|261022105027099003|261022075727099003|6133799003|11063799006|4143699003|56012099006;
-X-Microsoft-Antispam-Message-Info: eF8CnvXMBaPeUoGdeJGRcNBV1/kYZQMEnrcKnZenAcOW9aDzKIJO0SnjYic8orHXSQFtZePh0DxS6vdXC+ipVUYuHkvnSTOAhH90GVlJnHv9rjeC2bfR9pcpqxPxI+urawE8eIH8h+ZjDuf+SJRAvM39Cw6+MSGo4OBSltX9zH+rMFoU9OBxVP1zUS/x7KjXL3TvBdxwOR97NmAVMVU0Kd4tlpdfOckVW8Y2zkMt5KuMbx6/gfnOmS3AqXHeKyau49mhOPqmpzhS1pFiQxQk9KfyQMCOUBokPnIXzGMH4wleo//Zhtpmvmj/gDz4oR3/Wfo6+df1AXYdOmio8zJ7Kjar/XrBVDD4FYFvYvuzn+1L6H8te91bGSDjn+aRR1aVbLvmQ2eP4cwXrW0cdkPcKySDxzUeRenzaYh1Ele42yAVBkAPuvkRQw/2TcKMz1oafLQ1lERXk/yRDZAzzTecfw+tVMx5XCpjL/w/7nTrPWFCRH2F3kRovS63VRJvEmxi1lsbb3FgEnKrSntgYQmoA9FKp4uSZCDWdraVZOTZHQjlrxRttv9/XZrURUXbM5PZnwt0w97ZCAmoUSIiysqxNyLXq5AeL1hG5E4RHiFECscbxeWEGAbLVogqfOafIq6SIbwf4/4f3bVbSGdglGn41nDGEOlNhDurATrNINQ1imc=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:PH7PR12MB5685.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(22082099003)(18002099003)(10067099003)(261021121427099003)(261021123027099003)(261009223027099003)(261102123227099003)(261026140227099003)(261026121527099003)(261028144727099003)(261022105027099003)(261022075727099003)(6133799003)(11063799006)(4143699003)(56012099006);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?d0pPWVZDTXByL2FmaW84N1Fpckp5SWZ3SWdTRjFzMXhTVEcyYjh6S1BWeWIx?=
- =?utf-8?B?SkJ0dTM5SVJoZUx3c3ZkdU5yQndkL2xUVXJYejFTQzhoaFB5ekpGR1Y0dFJ0?=
- =?utf-8?B?RUMzbjdpajl1OE9MM1Q3VTYrdnl0c1hBcUp6UTVCTUtGdkFXdzFSZFFiTDBC?=
- =?utf-8?B?RjFmTFhGUEtuYTRDRW5Qazd6MFdQc3lHSHkwV0hOWXBxN2RQK09hWldjZFZP?=
- =?utf-8?B?T2MwUlo2akxxUHJPWTh5cnpHTStmR0g4MjFvNXh5YWVDMWVIL2gzU2ltY0RG?=
- =?utf-8?B?eWN0OUZ3eUtrcHJPeW9hM3FlZ21udHVjUlRmVUluMm01OUFqZS9ZYWE3eS9H?=
- =?utf-8?B?bFBNNlNkQ3FtVHBocGVleHRWVGdNRDRXUSs1ZTlaZDhRUnU5RzdNNXNqT213?=
- =?utf-8?B?Sis0WmY0bUJjTFp3OWc2QVhtUEdaL0NwTjUyUzQxdjk1Z0dTRE1HcTk2ZEpw?=
- =?utf-8?B?Vzl5S2xyRUhxdVhwVjY5VFpBcnR1QVF1WkJHNUxvSjVTRmgyRGtWNXV1Sy9j?=
- =?utf-8?B?VXB1NUp2bW9nUURUc0NIWUR3MXJYdU13UzVsaW5Rb0hwTEtZNGVtajJ3Uk9m?=
- =?utf-8?B?d0FKcHd4VWdKTXdtN2xmKzVsNG5acXhZU0VoU3d2MmNhWmREMld6Nk4xeFVD?=
- =?utf-8?B?N3RiMGZnMDBzZXdldHNZUWFFYUxGUUYzUEdqVXUzK0pPWmFyVkM0VTk1dmc3?=
- =?utf-8?B?cUcvekI1RndKMVRHczRxS0EwRGZYWVJuL2I1ckFFYzFacXFTeVJ6YVBaUHVw?=
- =?utf-8?B?ZWJ1MlRSTGR0SDNBRXpSL0pEejBQOVA5Q3Q1dlorQzROQTUrOUZsTE1ydXhp?=
- =?utf-8?B?STd3SjdGQmxjM1ZmaExWMjJScXo1NWlwY0FIU1VpL1d2V3BkWkRVczhpNVlu?=
- =?utf-8?B?d3hxZDA0bGFEblRDN2s3ZTJOWmZZR0E2R0ZMVkRPdU9oZXhESzhaUm1tUFlT?=
- =?utf-8?B?VlV6SWl6QkNEaU5RMmZKVk9GNUVTeCtOb0ZBVFdOd2JnSTFFdy9qK2FUajBq?=
- =?utf-8?B?WlArVVpLZlhvdzhkN3NmTWxLSFR0Um1MMU95YXF6OUZSbnRzbmt0L29DdmFM?=
- =?utf-8?B?YkREYlkvZVNNU0RvVkVydUQzQWN6NHNVcW9VVkdvWmFGUnBuVXRVUHdKaHU3?=
- =?utf-8?B?bG1RZ3BqMW9PaVpQRVRpTzdFSkZ6VUlScGdSS0tkUFd3ME5UcjErNHFGRzZQ?=
- =?utf-8?B?NlR1Ym0wMEYyZFlmalFkUE9kd21yekdVb1VZN1FNVGZUZ0FSRFhZOUI0RkV0?=
- =?utf-8?B?amhCNTFrYWh2ZE1KY0xrVU1udkdmZlRPQThBLzQzeFlrTUhnNEZxUGdCYzNx?=
- =?utf-8?B?cHJWbUlab0l4ZXNhQnhRcFRyL1pvQm02aFN5M1l1QVV5RVNUYzlHdkVvZmVK?=
- =?utf-8?B?Sk9ZUjRlVy82ekc3OXpqeFQ5QmFkZVRLMU5CcktLa0dXRU9XMDYxcDd0Wmkr?=
- =?utf-8?B?MkdRVlp2dmF3RXZUUEM3OWVjUmE0b2REN1FtTFkwL0dtQTVsMmtPNHNFOFVz?=
- =?utf-8?B?MEJNYlZNcHJvMW14UE05WWlZNnNUcEs5NXFQS3g0MFlmNHJjSzFUWTBBc0xB?=
- =?utf-8?B?UCs3V1ppbGxMdkQrVHk0M25OaE05c3RhQWRuMi9kSjFSSG5rMlRpZUtFSzR5?=
- =?utf-8?B?WC9jQTQrL2xKdjF3TzZCNkpCZ1NJZGN1cC9sU2djLzBTV1UxMnYwZldOM0hY?=
- =?utf-8?B?R1hxMVBaVm1OSjFMcmV6UzJBQ1F4eVNOWitpQjBEczJkcjVlZmUzc2tkbWNa?=
- =?utf-8?B?RXMwZU9vTitSQkNTaVNXVDRMRmRKWVVwY29VeGV2Ynkzczk3NFJSOFZsVmxF?=
- =?utf-8?B?YzJOR1NQanlTVE5sb0V6aDhPYmt2SkhFemc1NmJIM2JnaG5RZGhOcWpBYzNa?=
- =?utf-8?B?d3R1ODMzNGNQdmh0cmdNaVNBSFdqL0EvL0lDOEt3TUFBL01mbVlWb01ac1lY?=
- =?utf-8?B?dk5EMHVpWEI5Z2RCNkJNTGRoejVya0Rvb3EvL1liMGFYUGthSXZiM0VjSVRI?=
- =?utf-8?B?eHhxNkxNMjA0VU9PRndvUDhQbXllUU5oNmpVY3BCWWhpaXp1bnJnSXZiYmx6?=
- =?utf-8?B?L3RyS0Iyb0NCNVVRVEFGazl6bnhtcDlGeXFmWTM2cmlDNklod2dEVEt6Nnc4?=
- =?utf-8?B?eElUZ01ydTN5TEloQVdtb3QyT3ZiZng5bk9lYWVoWThwRkZZL25kQ1hTMGdJ?=
- =?utf-8?B?Tno1QW5qb1N2MEl6Rkd6T1hobkloSnl4QklWOHg4YVZ0b2srdHRpRUVzN0lN?=
- =?utf-8?B?U0M1L3M5YitOOEtuZHJndXl4R2JtS25ucGorY1FQUGxpQWFIMm1NRXhCbjhC?=
- =?utf-8?Q?YtRmDyoCgO/07MAwX4?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 81ac7d14-e3ed-4d44-3f13-08df5a881a92
-X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 08:47:52.0468 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: /BediBTbTOFN5DkkMvWU/E2Wr+QafNg47Af537EWElD8+8IpCvs0FMw5+y3qZN7M
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB8988
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WQW07DMBREtxL5GyPf+JkIIfaB+HDia2raNMVOL
+ FDVveMkEhQqPke659gzZ5IwBkykrc4kYg4pjMcS5F1F+p09viINrmRSs1oBAKdpmA0dM0YXQ0Y
+ qamYs11I5qUmBThF9+FiFzy9bTnP3hv20WJaLXUjTGD/XFzMsd//KM1BGteKe6c753jZPOKX5H
+ t1MFnfmP3TN5A3NCy2UaZi1AAr1H1pc0cBuaFHoWngNHqwDbq/oy1Ys4vtcBpu2tmTAlOw6WFs
+ 9/Nam/rCnh3Hczyda5qG5pkAFGuYk60tz9S1/XCbqbELaj8MQprZSAgw46Y3oJFjuDeu0Utpiq
+ WYacAjGSuya8q3LF+u/NjnPAQAA
+X-Change-ID: 20261113-smu8-overdrive-4208a3756d57
+To: Alex Deucher <alexander.deucher@amd.com>, 
+ Kenneth Feng <kenneth.feng@amd.com>
+Cc: =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ =?utf-8?q?Timur_Krist=C3=B3f?= <timur.kristof@gmail.com>, 
+ Lijo Lazar <lijo.lazar@amd.com>, Melissa Wen <mwen@igalia.com>, 
+ amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, Joshua Horne <hornejd@etsu.edu>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797327123; l=6136;
+ i=hornejd@etsu.edu; s=20261109; h=from:subject:message-id;
+ bh=dV6kxBLhquBEbYhPiJVIRqdwcMwWxODJIOYiaqcSCcw=;
+ b=1S1c5WwAkxSI35MY2uACg+pnJwwEeJi9ccDogo3P1kQf1B1XlTfar4cQzqaYXOtoxwyFn0PWb
+ uQ3dePB+KahBmKVaikZckUHYw9U7h0Ee9aHMvnBmp5iQ/U/qkfxjiRN
+X-Developer-Key: i=hornejd@etsu.edu; a=ed25519;
+ pk=HNOtiwerBbrJhfhzLHLxj3GDsUH9udRXflqnaI8sQmQ=
+X-Endpoint-Received: by B4 Relay for hornejd@etsu.edu/20261109 with
+ auth_id=1469
+X-Original-From: Joshua Horne <hornejd@etsu.edu>
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -131,105 +99,131 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: hornejd@etsu.edu
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/15/26 00:18, Danila Chernetsov wrote:
-> gfx_v6_0_setup_tcc() programs TCP_ADDR_CONFIG.NUM_TCC_BANKS with
-> num_active_tcc - 1, where num_active_tcc counts the TCCs left after
-> filtering the TCP_CHAN_STEER mapping with the disable mask read from
-> CGTS_TCC_DISABLE | CGTS_USER_TCC_DISABLE.
-> 
-> If that mask covers every TCC, num_active_tcc becomes zero and the
-> unsigned subtraction wraps around. REG_SET_FIELD() truncates the value
-> to the 4-bit field, so TCP_ADDR_CONFIG ends up programmed with
-> NUM_TCC_BANKS = 15 (16 banks) while TCP_CHAN_STEER is zeroed and every
-> TCP channel would be steered to TCC 0.
-> 
-> The preceding WARN_ON cannot catch this case: when every TCC is
-> disabled, num_max_active_tcc is zero as well, so the check compares
-> zero against zero and the misconfiguration is written silently.
-> CGTS_USER_TCC_DISABLE is writable and not under the driver's control,
-> so a fully covered mask cannot be ruled out; a failed MMIO read (all
-> ones) produces the same fully covered mask.
-> 
-> Bail out early when no usable TCC is left: warn and return as soon as
-> num_max_active_tcc is found to be zero, before reading TCP_CHAN_STEER,
-> and return after the existing WARN_ON when the steering mapping
-> references no enabled TCC at all. In both cases leave the TCP
-> registers untouched, as is already done when no TCC is disabled.
-> Record the disabled TCC mask before bailing out, as it is reported to
-> userspace through the AMDGPU_INFO_DEV_INFO query.
-> 
-> Found by code inspection; no affected hardware was available to test.
+This series implements pp_od_clk_voltage for the smu8 backend, so the
+graphics DPM levels of Carrizo and Stoney can be underclocked and
+undervolted, or overclocked where the VBIOS declares an overdrive
+limit. It uses the existing smu7 format, so no new interface is added,
+and stays behind PP_OVERDRIVE_MASK.
 
-Well that check is completely nonsense.
+smu8 uploads two voltages per graphics DPM level: GfxVid from
+vdd_gfx_dependency_on_sclk and GnbVid from vddc_dependency_on_sclk.
+The series only edits GfxVid. On the A10-8700P, editing it moves the
+VDDGFX voltage the SMU reports (SMUSVI_GFX_CURRENTVID); the BKDGs
+(50742, 55072, table 9) put VDDGFX on its own SVI2 port, separate from
+VDD and VDDNB. GnbVid keeps its VBIOS value. The allowed range is the
+GfxVid range of the enabled VBIOS levels, so nothing goes above the
+highest stock graphics voltage.
 
-When every TCC is disabled by the HW is simply unusable because a major HW block is broken.
+Of the other APU backends with overdrive, cyan_skillfish also edits the
+voltage (OD_VDDC); smu10 (Raven/Picasso), renoir, vangogh, yellow_carp,
+smu_v13_0_4, smu_v13_0_5, smu_v14_0_0 and smu_v15_0_0 allow clock edits
+only. I can send a clock-only version if that is preferred.
 
-If you write zero or all bits set into the routing config HW register is then irrelevant in the first place.
+The series applies on top of "drm/amd/pm: keep smu8 sclk level lookups
+within the table" [1], which is a fix on its own. Patch 1 fixes the
+existing clock table upload and does not depend on the rest. Patch 2
+keeps the level lookups within the levels the SMU enables, which
+matters once overdrive can lower those levels.
 
-Regards,
-Christian.
+Known limitation: DCE 11.0 reads the sclk levels only once, so after a
+large underclock its bandwidth calculations still assume the VBIOS
+clocks. smu7 and vega10 overdrive have the same issue on DCE 11.2/11.22
+(Polaris, VegaM) and DCE 12.0 (Vega10); the fix belongs in DC.
 
-> 
-> Fixes: fe2b84f9228e ("drm/amdgpu/gfx6: Support harvested SI chips with disabled TCCs (v2)")
-> Signed-off-by: Danila Chernetsov <listdansp@mail.ru>
-> ---
-> v2: also bail out with WARN_ON when num_max_active_tcc is zero, before
->     reading TCP_CHAN_STEER, so a fully covered mask is caught even when
->     the steering registers read back all ones; use a plain if after the
->     mismatch WARN_ON to avoid a duplicate warning; document the
->     failed-read case in the commit message; reword the fallback
->     description and tighten the wording.
-> ---
->  drivers/gpu/drm/amd/amdgpu/gfx_v6_0.c | 12 ++++++++++--
->  1 file changed, 10 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v6_0.c b/drivers/gpu/drm/amd/amdgpu/gfx_v6_0.c
-> index a5553d181d97..5fa73600b1f6 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/gfx_v6_0.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/gfx_v6_0.c
-> @@ -1621,6 +1621,12 @@ static void gfx_v6_0_setup_tcc(struct amdgpu_device *adev)
-> 
->         num_max_active_tcc = num_max_tcc - hweight32(dis_tcc_mask);
-> 
-> +       adev->gfx.config.tcc_disabled_mask = dis_tcc_mask;
-> +
-> +       /* No usable TCC: leave the TCP registers untouched. */
-> +       if (WARN_ON(!num_max_active_tcc))
-> +               return;
-> +
->         /* Each 4-bit nibble contains the index of a TCC used by all TCPs */
->         chan_steer = RREG32(mmTCP_CHAN_STEER_LO) | ((u64)RREG32(mmTCP_CHAN_STEER_HI) << 32ull);
-> 
-> @@ -1640,6 +1646,10 @@ static void gfx_v6_0_setup_tcc(struct amdgpu_device *adev)
-> 
->         WARN_ON(num_active_tcc != num_max_active_tcc);
-> 
-> +       /* The steering mapping referenced no enabled TCC. */
-> +       if (!num_active_tcc)
-> +               return;
-> +
->         /* Patch number of TCCs used by TCPs */
->         tcp_addr_config = REG_SET_FIELD(RREG32(mmTCP_ADDR_CONFIG),
->                                         TCP_ADDR_CONFIG, NUM_TCC_BANKS,
-> @@ -1648,8 +1658,6 @@ static void gfx_v6_0_setup_tcc(struct amdgpu_device *adev)
->         WREG32(mmTCP_ADDR_CONFIG, tcp_addr_config);
->         WREG32(mmTCP_CHAN_STEER_HI, upper_32_bits(patched_chan_steer));
->         WREG32(mmTCP_CHAN_STEER_LO, lower_32_bits(patched_chan_steer));
-> -
-> -       adev->gfx.config.tcc_disabled_mask = dis_tcc_mask;
->  }
-> 
->  static void gfx_v6_0_config_init(struct amdgpu_device *adev)
-> --
-> 2.25.1
-> 
+Tested on an A10-8700P (ASUS X555DA) with v2 of [1], on a kernel with
+KASAN, UBSAN and lockdep: underclocking, undervolting, invalid input, a
+commit racing another writer's edits, and S3, with the SMU enabling six
+and all eight of the VBIOS sclk levels; traced SMU messages never named
+a level the SMU had not enabled. This VBIOS has no overdrive limit;
+with firmware patched to set one, the top level ran at 847 MHz instead
+of 800 under a short GPU load. Stoney is untested;
+Tested-by from Stoney owners would be welcome, or the series can be
+limited to CHIP_CARRIZO.
+
+Changes in v5 (after the Sashiko review of v4):
+- New 1/5: check the PLL divider lookups of the clock table upload
+  (Sashiko)
+- New 2/5: search only the sclk levels the SMU enables, so a lookup
+  never selects a level the SMU does not enable (Sashiko)
+- 3/5: keep overdrive disabled if the SMU's sclk level count is invalid
+  (Sashiko)
+- 4/5: refuse an edit whose PLL lookup fails instead of keeping the
+  unrounded clock (Sashiko)
+- 4/5: check only the enabled levels on commit, so that the VBIOS clocks
+  of the other levels no longer block a commit, and refuse a changed
+  clock equal to one of them (Sashiko)
+- 4/5: never send a SoftMin level above the SoftMax level for the
+  bootup clock (Sashiko)
+- 4/5: keep a commit pending if the clock table upload fails
+- 5/5: say in the kernel-doc that there is no mclk range or "m" command
+- Based on [1]; the cover lists it as a prerequisite so that tools
+  apply it first
+
+Changes in v4 (after the reviews of v3 by Timur Kristóf and Sashiko):
+- Dropped v3 1/4, which moved smu8_populate_umdpstate_clocks(); 2/3
+  declares it instead (Timur)
+- 1/3: read the levels once, after the first clock table upload, so a
+  resume keeps the user's settings (Sashiko)
+- 2/3: upload the levels as checked by the commit, not later edits
+  (Sashiko)
+- 2/3: name the dependency on [1]; explain why two levels cannot share
+  a clock (Sashiko)
+- 2/3: drop the claims that a level switches to its new clock the next
+  time the GPU enters it and that no other backend forces a level
+  change (Timur)
+- 3/3: drop the same claim from the kernel-doc (Timur)
+- 3/3: say in the kernel-doc that a clock is rounded down
+- Cover: what GfxVid and GnbVid drive, which other APUs have overdrive
+  (Timur), and which DCE versions share the known limitation
+- 1/3, 2/3, 3/3: corrected and trimmed comments and commit messages
+
+Changes in v3:
+- Sent the lookup fix (v2 1/5) on its own [1]
+- 3/4: removed two redundant comments
+- Rebased onto amd-staging-drm-next
+
+Changes in v2 (only 4/5 was resent [2], after the Sashiko review):
+- 4/5: resend SclkHardMin after a commit
+- 4/5: keep the exact clock for a level's VBIOS clock and the OD_RANGE
+  limits
+
+I used an AI coding assistant (Claude Code) for this series. It wrote
+the code, the changelogs and a draft of this letter, and wrote and ran
+the test scripts on my hardware. I reviewed the series and the test
+results, and I am responsible for it.
+
+[1] https://lore.kernel.org/amd-gfx/20261210-smu8-sclk-lookup-fix-v2-1-4e80d50c1116@etsu.edu/
+[2] https://lore.kernel.org/amd-gfx/179481705669.12281.9149615824591242380@etsu.edu/
+v4: https://lore.kernel.org/amd-gfx/20261210-smu8-overdrive-v4-0-24f71f1ad13a@etsu.edu/
+v3: https://lore.kernel.org/amd-gfx/20261205-smu8-overdrive-v3-0-46890aa116e7@etsu.edu/
+v1: https://lore.kernel.org/amd-gfx/20261113-smu8-overdrive-v1-0-763f07bdfca9@etsu.edu/
+
+---
+Joshua Horne (5):
+      drm/amd/pm: check the smu8 clock divider lookups
+      drm/amd/pm: keep smu8 sclk level lookups within the enabled levels
+      drm/amd/pm: show the smu8 overdrive sclk table
+      drm/amd/pm: allow editing the smu8 overdrive sclk table
+      drm/amd/pm: stop disabling overdrive on Carrizo and Stoney
+
+ drivers/gpu/drm/amd/pm/amdgpu_pm.c                 |   7 +
+ drivers/gpu/drm/amd/pm/powerplay/hwmgr/hwmgr.c     |   1 -
+ .../gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c    | 411 +++++++++++++++++++--
+ .../gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.h    |   9 +
+ 4 files changed, 398 insertions(+), 30 deletions(-)
+---
+base-commit: 64181d5f84b51a3f80b7667ae468891de18a5eb9
+change-id: 20261113-smu8-overdrive-4208a3756d57
+prerequisite-message-id: <20261210-smu8-sclk-lookup-fix-v2-1-4e80d50c1116@etsu.edu>
+prerequisite-patch-id: 6f06b1cdf712885fd75b99d6ffaf17a42d9d7455
+
 
