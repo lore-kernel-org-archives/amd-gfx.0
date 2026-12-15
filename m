@@ -2,126 +2,125 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20A64606A31F
-	for <amd-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 08:39:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1944606A31D
+	for <amd-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 08:45:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=jLBYOpXn
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=FFLWQKa/
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id AFD1010E6E3;
-	Tue, 15 Dec 2026 08:39:38 +0000 (UTC)
-Received: from SN4PR0501CU005.outbound.protection.outlook.com
- (mail-southcentralusazon11011019.outbound.protection.outlook.com
- [40.93.194.19])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 75BA510E8D2
- for <amd-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 08:39:32 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 49D4110E80A;
+	Tue, 15 Dec 2026 08:45:10 +0000 (UTC)
+Received: from CH5PR02CU005.outbound.protection.outlook.com
+ (mail-northcentralusazon11012053.outbound.protection.outlook.com
+ [40.107.200.53])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D8FDE10E590
+ for <amd-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 08:45:03 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=zEtC0qI8M3NRN3sEqiai0tuEwzxviWchiN6eOrSjloDpQFC7lpU+1BlELnDSIWsZfa94kviKszLqYWWiVAhKVf1USka9Th0eo3irORNfkjzlUEpnQ24Xo+ZWBHo80bPY1wsXk9rCixat7Nbh21lxl6Aeljtj2PLIvKOIo7qPTItwDE7JQdEPCam4f1x5LwyZ3mexutifqSra0JejRh9ZwKEa+rqs8drYH44tXxjGFl3hl8keXYKlSbMhYTBNK02LcSScy6raQmSPPLcE2C+AqWrTrBPyqfRSpIFuqCzXLu+PrudNIH/UsBvTe/Bzpr9A8FLHKIXyJrD/LsTXAlO4WQ==
+ b=dnhHGWxkv/2ja1eRc3qaf5UmnesBPC/K9mBw70xo0MdbxKlJI8cko69r2EAUBG+QwRPqQmb85WDGb66MsRAlyv36Ne9h3hMS6/ZpSHs4sOZdMozFBJRLc3ZzMVn3V2FMfCZTpqQA/Y65RQiRutZ+w5EDGz0NqzeNj+GyQJ6Gg3YvfigBSWBiTXRmSp4qoo0cjy5InqvQVZ3/l7bUBw7gPX75CGMFRzAcccI4GPGN4u9hPC/eqmqi/JGvDMURSi+cxlDnWBZYjdVFu2F++lOlyZyzNIeGo/rxaQKLUalusEYUoh8GJw4XwPfeBhEvDl8HKgaPM591kK5LU+9XhoDZWA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ttLeWPE8zi9M1f2c6dmMu8qQcaIwITIUkS7d4rDXGq0=;
- b=eScaqLJlGS6bZqIOOG20YRaY5JRESKJbKFvLpC9xui45AKaF2GskjnPKRGKM/AhoZnOgoK6dh1m4O65XMcowatE1YmCcUJ6wPGxUCS6wsle42kSR3PN4rebk1OzRWWFljX45FTwSGsEHsF/m1AufN1XFG+fcZRrpBhryeV1M5Giucvj+HMbr5cJk0yYAY+H70aL84IvFlL6T9OKXfjOaLtzUW5ipRBAtSGqF1Xeu+iIxWx6ULZfxWVBb31HCp8WExNnHaicYXAzizvauV4ubvkplQBMDkMTDaAwmTf87zMePftME7FHHKWUbie/tnbErlvNmeNrwzwGrgr3DIMg1lg==
+ bh=9U8Vs7uZYJDVJYxbWrTSCEMASsE0cWXon5uIJsugHdM=;
+ b=la4hBGrFceXsNjXC8pkbXbnnutUG1x9aYda09zdB4Qc7FnUBnRUtEkGrhvMhZBHkeCQPL0BMXxcZY5areqALRxngB9IxdVEVo6p6RhA9OpUBRdEtJ0xjepJaagMj/2EAKSuYTQoRBY9KsUq6BwD+/0AmSLbPE3rFEPUurVNNq+Ir44cb5JKQVni3Ty1l2J+aGvLHyz7lmzDg+MIkS1zoD36CF+71ldGV6ezkOjZhHkylcAKn6+d247VN/YGgi9eJ/nELwwO4k9GdDTF2E6oBtPnn0NrDgvCNnEPml1Q4yN7NatZsHvuWPw7A8onO+H+uq3bb/OlOlS0+ZTgtggQqxg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
  header.d=amd.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ttLeWPE8zi9M1f2c6dmMu8qQcaIwITIUkS7d4rDXGq0=;
- b=jLBYOpXnG0wDMAZOFOsFC7n2gkLwofrZ884CVuSa1e45NN8K/D491dZsBqfnd8FdUe3FOGLZpQ9/en8NRcydi0gFipMN/1YFvNCDdeHcFyLkZ7YFP+hNf1KOS6LIUlsG/SRSiEhu+6FzLG6u8Err75luvqg0BKcleNvz77XOkBQ=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
- by DS4PR12MB189445.namprd12.prod.outlook.com (2603:10b6:8:53e::24)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Tue, 15 Dec
- 2026 08:39:29 +0000
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c%5]) with mapi id 15.21.0688.015; Tue, 15 Dec 2026
- 08:39:28 +0000
-Message-ID: <582d4625-a5a9-4c6a-bfbb-c1b48bd046c4@amd.com>
-Date: Tue, 15 Dec 2026 09:39:25 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/3] drm/amdkfd: add a secondary local memory pool on APUs
-To: Mario Limonciello <mario.limonciello@amd.com>,
- Satya Devineni <meghasri.devineni@gmail.com>, amd-gfx@lists.freedesktop.org
-Cc: Felix Kuehling <Felix.Kuehling@amd.com>,
- Alex Deucher <alexander.deucher@amd.com>
-References: <20261213194302.42173-1-meghasri.devineni@gmail.com>
- <ccefe090-27cd-418a-bdcd-5c721472f8c3@amd.com>
- <38b7dd5f-727e-45eb-af77-7a68c532ac2c@amd.com>
+ bh=9U8Vs7uZYJDVJYxbWrTSCEMASsE0cWXon5uIJsugHdM=;
+ b=FFLWQKa/IpN7U13+5EWmwRNtmOIIpQA720jwOdrOq8muDBfPa/ngcKSyQQZcJwTOPJDwLCmbS/cRGYsXblCi2acVL4hlFS1tJM85MEsx9lCrr/RTaKzYJeiMXCk3EjrQ4bNbi1MwAMOWLJjDZqx8zweDkkhcVBlwHV1LqamdLdM=
+Received: from PH0SPRMB0091.namprd12.prod.outlook.com (2603:10b6:510:2a3::9)
+ by SJ0PR12MB7459.namprd12.prod.outlook.com (2603:10b6:a03:48d::14) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Tue, 15 Dec
+ 2026 08:45:00 +0000
+Received: from PH0SPRMB0091.namprd12.prod.outlook.com
+ ([fe80::6a7e:1c1f:2fec:2f46]) by PH0SPRMB0091.namprd12.prod.outlook.com
+ ([fe80::6a7e:1c1f:2fec:2f46%6]) with mapi id 15.21.0688.013; Tue, 15 Dec 2026
+ 08:45:00 +0000
+From: "Zhang, Yifan" <Yifan1.Zhang@amd.com>
+To: "bhelgaas@google.com" <bhelgaas@google.com>, "Deucher, Alexander"
+ <Alexander.Deucher@amd.com>
+CC: "amd-gfx@lists.freedesktop.org" <amd-gfx@lists.freedesktop.org>,
+ "linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, "Deucher,
+ Alexander" <Alexander.Deucher@amd.com>
+Subject: RE: [PATCH v2] PCI: Avoid D3 in runtime PM for AMD gfx v12 PCIe
+ switch upstream port
+Thread-Topic: [PATCH v2] PCI: Avoid D3 in runtime PM for AMD gfx v12 PCIe
+ switch upstream port
+Thread-Index: AQHdhiUH3HPcPohr3U6qHZGnO1BNebdd1Fiw
+Date: Tue, 15 Dec 2026 08:45:00 +0000
+Message-ID: <PH0SPRMB00912111BB38EBB38B39F05EC15F2@PH0SPRMB0091.namprd12.prod.outlook.com>
+References: <20261207082844.3937459-1-yifan1.zhang@amd.com>
+In-Reply-To: <20261207082844.3937459-1-yifan1.zhang@amd.com>
+Accept-Language: en-US
 Content-Language: en-US
-From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-In-Reply-To: <38b7dd5f-727e-45eb-af77-7a68c532ac2c@amd.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: FR4P281CA0074.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:ce::11) To PH7PR12MB5685.namprd12.prod.outlook.com
- (2603:10b6:510:13c::22)
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+msip_labels: MSIP_Label_2d0b1989-8fc8-4a69-bcac-d46889461ba5_Enabled=True;
+ MSIP_Label_2d0b1989-8fc8-4a69-bcac-d46889461ba5_SiteId=3dd8961f-e488-4e60-8e11-a82d994e183d;
+ MSIP_Label_2d0b1989-8fc8-4a69-bcac-d46889461ba5_SetDate=2026-12-15T08:43:49.0000000Z;
+ MSIP_Label_2d0b1989-8fc8-4a69-bcac-d46889461ba5_Name=AMD Public
+ v26; MSIP_Label_2d0b1989-8fc8-4a69-bcac-d46889461ba5_ContentBits=3;
+ MSIP_Label_2d0b1989-8fc8-4a69-bcac-d46889461ba5_Method=Privileged
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: PH0SPRMB0091:EE_|SJ0PR12MB7459:EE_
+x-ms-office365-filtering-correlation-id: 2a423287-1de8-45bf-0dd3-08df5a87b474
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;
+ ARA:13230040|23010399003|376014|1800799024|366016|11063799006|56012099006|38070700021|22082099003|18002099003|261021121427099003|261102123227099003|261028144727099003|261009223027099003|261026121527099003|261022075727099003|261026140227099003|261022105027099003|10067099003;
+x-microsoft-antispam-message-info: FHwDPDBYpoV60w7BK+hzHASS2qpfMorzajHyma27t7TWrnES95Jzxh0wcAcEs9LJtr5ADgzyPhhapl9h0WFVtj9sdgubK5M0NC8P3JmQzGjTrawBRLwk0ToTelBXNJIQa1NQHsDy1y4jCVou+UZPA0HiyKVuzOpv8Mfm+cXLD1ToEzywh+HnNxffZvKKGu2f9pysUaK7IqdSalnTAJBtX0g30BtqBmeh9cMuwkgvsrNpgBArZfAedm9pWSsyC2vbHY0oDXMoxv6c32kVIdosnD1dGH5F9qfHbfAbI5h7m6TOGbxLt9OX0NUCl0bQfGQ5C1Q9l+bQkMrjMBLq/nxrjjDylUt/ieoPXrQ1KRITQhYIo/AABcJJ9p30HxjMQbbkMVeIl1SOoK1sFi/AQhV7t7kxjmPpLsW9J4TjwUoiRr0dwvk9JaeT/hEmcXX7udN+KlFHPV4ydvQZSYG35Wg0B1oCUD3UtCr03wLuEEbIDo3cZlXFB6E+rlx72eNdv6ccWcs24ZD/sBm2dhFYcfox3eNLvDGeBe7HtxvDpqkgbSVH25GoP+akOQfQXBh7a5rzeHHTJOYpt2DuQxK7wR9ObA+lsk0U3u42s5S106q6Ja4vBzByeFnybOUBlRxC7vMr+qKIwKao5PYO5DAI4iFFYtfmJJ3m2t3NK38VxsvuHR/pEt0/I/5rZLrH+kTlScF/r4HaJ+hmk3K25B3nwirEmA8ir4qL6Tb29fklwsE52Vk=
+x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:PH0SPRMB0091.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(23010399003)(376014)(1800799024)(366016)(11063799006)(56012099006)(38070700021)(22082099003)(18002099003)(261021121427099003)(261102123227099003)(261028144727099003)(261009223027099003)(261026121527099003)(261022075727099003)(261026140227099003)(261022105027099003)(10067099003);
+ DIR:OUT; SFP:1101; 
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?n8O0OQ8hn1Q6LpufedyOxtO6KslEtfx3mFuaqrxDwSTRAB533jd/nDHNrZHw?=
+ =?us-ascii?Q?8DFVzdIR4YBFOspxtURlg+fwJjcGw+ZHle7kF6e1M+zuQkLSxtD+RCbBy9/L?=
+ =?us-ascii?Q?PWIu/CoGTXCQLQKDV/4mvj6DMFUBt8IyAxAbH07MCQdalmh+c4gnWcF7p5wo?=
+ =?us-ascii?Q?tpuDGUc7vt42iuT5XxIZSWW5eCPmM04VjpTa0QW37YaEizYP1apfpMpu4SIN?=
+ =?us-ascii?Q?1wYP8VQsGoIHZHD0SBx+UbM8b74OfUJlQtGs3oLmeQhFkymimjdH22zcKvWW?=
+ =?us-ascii?Q?+1lfUqOpSeoPCJr5pahXjzsnf0fRufo8jClAF01XqrKOQr6MY2NTRXKFUejy?=
+ =?us-ascii?Q?XCYrcEvidt7+RtjCte9+r7NMx5b+S1gTbOvX+MsOopI44z5XYLyRPHc8AVPn?=
+ =?us-ascii?Q?5yu9o3xcqIXpV7au1Q3h4d5+ZdNb/Q/T9A680eAeZLRJad6D1apM8nj1hRx5?=
+ =?us-ascii?Q?NkovXcpAZn3Kn38c3nP5gJhMKo/1C64d0siar+0coL7MQV3TCzbrGjSvvFST?=
+ =?us-ascii?Q?206y3kGwrdPNaG0pZc2WrqiO5sQc/2mxOHaYpQuTHI8QThvv9VlEnVlk2Afc?=
+ =?us-ascii?Q?0OyL4fYWCoAKr+bnKmnz/8IV93mikNKgoLbknbcPH63OStxZWIquJguMRguS?=
+ =?us-ascii?Q?J28EHJXrJxqdRuXC07+G1uQvdPlxu9xIf4SiO7c0I1KnpBk/DmRXi2ztOHT2?=
+ =?us-ascii?Q?hj/etqBWWf1vu/CsmTEt3EE7uavROOIG1oH4k9rTDRukEq3NFnifkuKhTIsA?=
+ =?us-ascii?Q?ujTIfiA/BU4ip+GP6J25iemdNc6Ap6V7HxOTRGVjHCSPfjazB0IJ9P/55Syw?=
+ =?us-ascii?Q?EzhUAcyCP3mIpe91DN7f5iyJEDW8WRchl63tf0GwaG3cL+weG4u2KXT9Sukj?=
+ =?us-ascii?Q?ekauBXZ08gZOBeptEahVwr1TVc8N+U2uIG2ixLxLAQwug1hjIrwCv4KkUgIz?=
+ =?us-ascii?Q?G4WlUakZp/kX/vbvxlnFS3jYNGcx30rNlYo+4Ciu4wlNVZi/pUv+nrJEbrMe?=
+ =?us-ascii?Q?Mi11l/8FirRkqZYFGg/HE0KQD5eMlBp8/kINjAA11OijApt2JZk9I/0eN0xv?=
+ =?us-ascii?Q?OFrDQW0EktYPaL//oFTqsoDTcitWfZF0dFpLHjkuD3rbiue1tHcHdw/IEI8D?=
+ =?us-ascii?Q?Lq3gtHehBXC1iKp6BOvkFuEi87HhafVXpTlRqD0F+v/FfKo7S8GOVYTZ/VCN?=
+ =?us-ascii?Q?+xCrIqozCxfHbD3sZU03w2wMa8ZjiVsyso2lpTtR4XHJGSYJyUVyla18jM01?=
+ =?us-ascii?Q?jvYF7nBHO2ygzvKaYub4ujhxSVWjF0cyqTRCscz0G0Oyai2fYdlMpvquz1w9?=
+ =?us-ascii?Q?D4/LmgSvaqOHqF8dUPni+Sxzh4B+IWC3F9zQrOFcwWP6cRPSRlRdyCAmX2sg?=
+ =?us-ascii?Q?6n2Cqj9nE0YRz5xm8QbLzqyVs09ad4O+1SRtPZMQAkJxx3m4LCtlBStaTTOo?=
+ =?us-ascii?Q?6Gx8Jwz7+44bg+DU7p4DdPll49Kl3lJAY+4Rra32dBsvlHDEp7JGU9WcSOMq?=
+ =?us-ascii?Q?H4hvIiCJ7nU+hYLzdxxFwgyHuRY0Erq1/vQEcdyUeNZdxf8PAVo4mouPlXpz?=
+ =?us-ascii?Q?8uEBnSpgQjx0KLFhgn6Kj8V+mdFlKzHrLWysTrza16NdVbm8eLJjwGEKNGln?=
+ =?us-ascii?Q?BWR9eM5fEXRcnjOfEcMv52j5k7GBipzbJrllyj1SCNGgZ04UHhQTgWi6gyCV?=
+ =?us-ascii?Q?LvnMJws6fd8S830l8s7NN9ItdeOKB8Pe93Xfj0XhKumk5MkF?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|DS4PR12MB189445:EE_
-X-MS-Office365-Filtering-Correlation-Id: 6221117b-ce11-4971-f1f1-08df5a86ee99
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|1800799024|23010399003|376014|366016|18002099003|22082099003|10067099003|261026121527099003|261022113327099003|261021123027099003|261028144727099003|261022105027099003|261026140227099003|261022075727099003|261102123227099003|261021121427099003|261102130727099003|261009223027099003|6133799003|4143699003|11063799006|56012099006|3023799007;
-X-Microsoft-Antispam-Message-Info: 88xvuFAA6rMYm0mA0cpIXhvTH8FNMjeeCXnUGfcqP9TDKPwRl7DDtm4zr3+j1ShcBZEkYpfdqIag+m05GPqmU029cUAQg60QQg9r25vApk53dew0HR2JEpG3K5cDnnvInsTLjvSEToPNGMcqoxeOKjv9xmpED92FZfJgOXVk/QjpSfIS5kXMZW7LcK0QPjDnHjbB8vlDzShLyXOU7HutsI/VglckIJuXrpw+x1Z3J4J5/RlgdCTuB4THq82vokX5Zbb3mDYGmfFf10uo0BcXkpTRE12LByL0bH4mYYY7NHP0o42OE0uWdsURd8dzgW289Y/x5V/usmrDyLrt+leBrOB3yNXqMBoPYM5uFLpQL0vo+1ztlM71cEspxBlXOhOg3PFGb5f1gxGL0FgQPNjfFzIHChsfYvF9arW7P3jlI4CC1B57vAxRQ+h48CseibD8clz1nt1nnTtKkWP8dTvftkwKLVQdw1tVNlXIXg7KW6VqMbzTaslQhWXbWPBfVtpTodwxOLWfH5YxPvtR0vpa2V8qwb2WYfg3cJCBuhh9eNa4IaEjGIn5EWX7W/n7ErtPzlqIKxic7KqUmG3aC92lIV+lqhZEUY8grLOqQycmn0UbJoTyr/fWlW8iZEnhkKYlUNeU8/MEWxcPbmCK+qGDc/gU8sYV5woHA53e6UB3+x0=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:PH7PR12MB5685.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(1800799024)(23010399003)(376014)(366016)(18002099003)(22082099003)(10067099003)(261026121527099003)(261022113327099003)(261021123027099003)(261028144727099003)(261022105027099003)(261026140227099003)(261022075727099003)(261102123227099003)(261021121427099003)(261102130727099003)(261009223027099003)(6133799003)(4143699003)(11063799006)(56012099006)(3023799007);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?SVBPNGhycXltaXQ4eG43Yk9VS1F1MEFaUlpHbDBjY1VmN2hQbVhjakdreHZw?=
- =?utf-8?B?VXZXL0Q2TU1rUzhmdCtOUTVvR0c0dGV3SWR0Z2FuSlorU2RnbFFNcDdkdHZE?=
- =?utf-8?B?dVMxZTBlZFcrZll4VTM3WE1LTG9pSnR4WDduTzNHd0tTQXdSYStUTy8wOTdl?=
- =?utf-8?B?VHJJSXdsQlYwbVBkNFBmRkgxSEozclA3UEYzRnJnblRHRTJudFNNMnFwenNn?=
- =?utf-8?B?RlI5Szc4WlhWdllPLzRxd3lkN01kMGdwSjhCR1Y4UGRScFI2N2swZGxtOVRu?=
- =?utf-8?B?MnhsVzlhVVQrbUxrdmpHSFNkQ0YvTFFYRTNETzdFUHpvU2tDUnpYVkFSVHdK?=
- =?utf-8?B?ZHFXdHpybDM1MmE4UmQ2NGF1emJnNWIzaklsSWF2V2gvcnNwRmpKTmZCRCtU?=
- =?utf-8?B?M1BrUktiS3RNdDdOb0Y3cXpJdm01NjFJc1VpRGNLekNxRzVUQ293NjFNanBF?=
- =?utf-8?B?U2l0Nk9YVXBacTBJNDkrNkdHNnhOd0Q4UEd2TzhoUzFLcEdxNUY2ak4vK2Qv?=
- =?utf-8?B?b0pEWGRzWjF4TEhOQUtXSG56QkU5cHl4aUc1eVNlMk1LU01VVHZSNHdiWklu?=
- =?utf-8?B?TVBCb3VBWElBMCtrYmowZjI1R0pXZFpZRzZRM2FKVXl6MXNVREVoWGlsM2pY?=
- =?utf-8?B?blJMNkVFUnd6Q0Q4NHM2dHpuRW9xNDFiS1FuVlN4S3pqS3BMNFdtcW9hTUVz?=
- =?utf-8?B?T2FhcjBjSHZyQW9mcDhUQ2thYWl0am51eTJIUkxlWW1KaGZkSmVha01SVTJi?=
- =?utf-8?B?NENvbDErR1cwNkhkWHIxTWZwT3JrdEE4dzE4cHFrQ1V1WG14YmhwOUVhNnFq?=
- =?utf-8?B?MmhFOVE3V1BkVGNDcTFNSmxocXRmaUxvbi9ReW95c2pCZTlvRkFndW5kaWJT?=
- =?utf-8?B?eVhaMUpsaWg2MGhxZi90RWhmaXFFMFJWcFQ5RU5PamhLaVc0UTVXSkE5QkNo?=
- =?utf-8?B?THc5VUt3dFlxSmF3enZ3UXhDNW5iNFFjc1FQMHNOOWhMa0NEQ1dXQUxIUzZY?=
- =?utf-8?B?a0gzUkk3RzgrYU1GSjZrYnVoZlBnUVBDQnpNclJMZVdqdDllSmNHUEVWOWtY?=
- =?utf-8?B?WERhWjI0bEk0SmVwOWtvem4wQngzeXNnL3RuWmo5VzYwZVNFS0NkcGJkMnBy?=
- =?utf-8?B?VDhIVEIvc2tWY1ZLUWZHRm1RS1QzeU53em5BQnlpRUk4a3JLUGRFeVdxc050?=
- =?utf-8?B?bnBZRTg0c2pjK2gzRmtDQXlmZUZnNFU4aDYvc211TjRmQ0hhdUEzaXRrOW13?=
- =?utf-8?B?R2xodnRqR1dhV2d6SkNUcng2SXNwNUJrTzlCT1p4emtvditiNGEwR295cytH?=
- =?utf-8?B?Z2VTWFJlcEhtUVdCZzhBOEJnVlhFSFhRenFXRkxSZUlueEJZejVqYmd4RDZ3?=
- =?utf-8?B?R3lGdGZrejdoajRvZ1hMc2FlMmZUeFZMYkwyZXhxaGJyM1g4Z1licVFMSENq?=
- =?utf-8?B?UDlaM0NCaC9FNDlUOWJKL01uR0o1dXVxTUt0VmRBSU1jQ01KVmRGRm9mWitI?=
- =?utf-8?B?ajdKWjhQMUkxSk5Nd0orYTNDd0lpeHF3L1pGSXM4OXY0R0ZFNVhzaTR2VnhP?=
- =?utf-8?B?L0c1VGFqOHF0bzhOUzN3cHdVek9PTVhvMzQ2djc1d0p1MDU4bTN5QWh0NEVi?=
- =?utf-8?B?ZkRLRTNaMis0dUwxbjF1WitpNVZmN2tXUG4yYkR4cytjVlpSQ2RMUlBsUVB0?=
- =?utf-8?B?bkx2VjNoQm9HWkZiS3dSSGkxdm56UThkUUlVWUlIaXFUMXhjeVJpY2hjalFm?=
- =?utf-8?B?Q21XVTlFODNBdklpS0FYSlo3djBLN2wxZ0JlSFo3WTlkWmFkRGZSK05JN3hF?=
- =?utf-8?B?ZmU2VWZScjg5WDFJSW43MHAzR2ZZVUdtd1UvaENuMjI1MURVNFJNeG1mdUJH?=
- =?utf-8?B?SjJxazhUMjYyZkZYMDAzY3NhaDB5RUsrY3BRQU80MGhHekVHWVVlV1VqNWl2?=
- =?utf-8?B?MUZjWElMS3BKcG1nM04yNXdIU1VyK1c3c0xPZVNhc0I3STNYeGNwQkNwak9C?=
- =?utf-8?B?bFJGTzQ4YXJXMDdWRk9HZjVtd2VXWkZIYm5pbjdKKzhTeFNkRnU0VHRSSUZr?=
- =?utf-8?B?Qm1SUXUvZkxDWWwyU3hZaklYcEVSWUE5eitWRzdyQXpiZ3pzdno1QW9wWVRP?=
- =?utf-8?B?cXAyRGo2Mk5YTjE4d3l3RlMxTlpIcy85aERMbjlZUi9henZsYithSUh6aWwr?=
- =?utf-8?B?WXJ1KysyUEJlRW5iY3AvbTFxclJQWC8zdlg5UkdPKzdDdHdTMTkrdWd5MzBu?=
- =?utf-8?B?MVlKaTdCcll4bnNSbHZ6Z2hnRW5lSVJaSzFIVGF3TklyenRLSmhFR3NkMVlw?=
- =?utf-8?Q?dE4wNfgOSv5++etOJh?=
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6221117b-ce11-4971-f1f1-08df5a86ee99
-X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 08:39:28.6442 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: nV5/4XROYsDVcpuHRlICyPwaGqL+IqBWof7YClK/+Q4l62mVG803Y9eTCQljQ9Ga
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS4PR12MB189445
+X-MS-Exchange-CrossTenant-AuthSource: PH0SPRMB0091.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2a423287-1de8-45bf-0dd3-08df5a87b474
+X-MS-Exchange-CrossTenant-originalarrivaltime: 15 Dec 2026 08:45:00.4449 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: POpJ9WZDrobwcfrJncl+CMj6zSacNvzKlqQytA5GwxFoqGTZ0lxRuIZphHwyIwY2
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR12MB7459
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -132,132 +131,116 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/14/26 15:33, Mario Limonciello wrote:
-> On 12/14/26 05:13, Christian König wrote:
->> On 12/13/26 20:42, Satya Devineni wrote:
->>> On APUs, KFD local memory is either the VRAM carve-out or GTT, whichever
->>> is larger. A compute buffer cannot use the other one.
->>
->> Yes it can, over allocation of a pool is perfectly supported by the kernel but intentionally blocked for KFD.
->>
->>> Large language
->>> model weights often do not fit in either pool alone. Example: Strix Halo
->>> (gfx1151) with a 64 GiB carve-out and 31 GiB of GTT. llama.cpp's HIP
->>> backend puts the weights of Qwen3.5-122B (Q4_K_XL) in one 71 GiB
->>> allocation. It fits in neither pool, so layers go to the CPU. The same
->>> model loads fully on the GPU with Vulkan, and with HIP on Windows,
->>> because those use both pools.
->>>
->>> This series exposes the smaller pool as a secondary local memory pool.
->>> User mode selects it explicitly:
->>
->> Absolutely clear NAK to such hacks.
->>
->> If you don't want the over allocation be blocked on KFD then disable that instead.
->>
->> Regards,
->> Christian.
-> 
-> I don't think it's just about overallocation of the pool.  Userspace needs to know how much is really available.
+Public
 
-It does, we have well defined DRM render node interfaces for that.
+Ping
 
-So you can query things like the size and usage of the VRAM and GTT pools and on allocation time even specify VRAM|GTT as flags for the allocation and the kernel will do exactly what expected here.
+-----Original Message-----
+From: Zhang, Yifan <Yifan1.Zhang@amd.com>
+Sent: Monday, December 7, 2026 4:29 PM
+To: bhelgaas@google.com; Deucher, Alexander <Alexander.Deucher@amd.com>
+Cc: amd-gfx@lists.freedesktop.org; linux-pci@vger.kernel.org; linux-kernel@=
+vger.kernel.org; Zhang, Yifan <Yifan1.Zhang@amd.com>; Deucher, Alexander <A=
+lexander.Deucher@amd.com>
+Subject: [PATCH v2] PCI: Avoid D3 in runtime PM for AMD gfx v12 PCIe switch=
+ upstream port
 
-The problem is that KFD came up with their own interfaces and memory allocation model which roughly matches the model used on Windows instead of that used on Linux.
+The PHY of the PCIe switch on AMD gfx v12 graphics cards cannot lock fast e=
+nough when the link above the switch upstream port [1002:1478] exits L1.  T=
+he link enters L1 whenever that port is in D3hot and exits it for any traff=
+ic, so putting the port into D3hot can hang the system.
 
-But that memory management model on Windows is running into the exact those issues now and on Linux we are in the process to completely deprecate the KFD interfaces.
+Do not put the port into D3 at runtime.  It can still runtime suspend:
+the PCI core then saves its config space and sets up wakeup as usual, but l=
+eaves it in D0. System suspend is not affected due to different power seque=
+nce and still uses D3.
 
-So yes the kernel driver can perfectly do all of that already, it's just that ROCm doesn't make use of it.
+Signed-off-by: Yifan Zhang <yifan1.zhang@amd.com>
+Reviewed-by: Alex Deucher <alexander.deucher@amd.com>
+---
+ drivers/pci/quirks.c | 57 ++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 57 insertions(+)
 
-> If you have a 192GB system and configure carveout to 32GB then what will happen is that you get 160GB system memory.  This would mean that KFD advertises from the 160GB pool (we have a path that offers the bigger of GTT or carveout for APUs).
-> 
-> Userspace would think it needs to work from that pool, since KFD wouldn't spill over to the 32GB, so you'll be limited to what those models could load.
-> 
-> Satya and I did talk about this and it doesn't seem to be only a kernel change to offer the bigger pool.  ROCm userspace shouldn't be trying to make the bigger one shot allocation in the first place.  It should do smaller chunks like Vulkan does.
+diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c index b09f27f7846f=
+..b83f8c077544 100644
+--- a/drivers/pci/quirks.c
++++ b/drivers/pci/quirks.c
+@@ -2085,6 +2085,63 @@ DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_AMD, 0x15e0, q=
+uirk_ryzen_xhci_d3hot);  DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_AMD, 0x15e1,=
+ quirk_ryzen_xhci_d3hot);  DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_AMD, 0x163=
+9, quirk_ryzen_xhci_d3hot);
 
-Yes that is also a problem. The issue is simply that ROCm doesn't know which resources might be exporter to other drivers and therefore need to be backed by a single allocation.
-
-All of this is currently WIP and driven by Jenny kernel interface unification project.
-
-Regards,
-Christian.
-
-> 
->>
->>>
->>> - The topology reports it as a separate memory bank with a new heap
->>>    type, HSA_MEM_HEAP_TYPE_LOCAL_SECONDARY (8).
->>> - KFD_IOC_ALLOC_MEM_FLAGS_LOCAL_SECONDARY, together with
->>>    KFD_IOC_ALLOC_MEM_FLAGS_VRAM, places a BO in it.
->>> - AMDKFD_IOC_AVAILABLE_MEMORY reports its free memory when
->>>    KFD_IOC_AVAILABLE_MEMORY_LOCAL_SECONDARY is set in the former pad
->>>    field.
->>> - The KFD ioctl version becomes 1.26.
->>>
->>> Patches 1 and 2 prepare the accounting, with no functional change. A
->>> VRAM-flag BO is charged by the domain it is placed in, and that domain
->>> is recorded in the BO. Patch 3 adds the pool.
->>>
->>> Design choices:
->>>
->>> - The primary pool does not change. Old user mode sees the same bank
->>>    sizes, the same free memory and the same gpu_id as before. It ignores
->>>    the new bank.
->>> - There is no automatic fallback between pools. Allocations without the
->>>    new flag are placed as before.
->>> - One BO is still in one pool. User mode splits a large allocation into
->>>    several BOs and fills the primary pool first, then the secondary pool.
->>>
->>> User mode: libhsakmt.
->>> - Split large allocations: https://github.com/ROCm/rocm-systems/pull/18260
->>> - Use the secondary pool: https://github.com/ROCm/rocm-systems/pull/18301
->>>
->>> Tested on Strix Halo (gfx1151) with a 64 GiB carve-out (secondary pool
->>> = GTT) and with a 32 GiB carve-out (GTT is the primary pool, secondary
->>> pool = VRAM):
->>>
->>> - A standalone ioctl test covers topology, free memory, allocation in
->>>    each pool, invalid flag combinations and accounting after free.
->>> - kfdtest KFDMemoryTest.*: same results as without the series
->>>    (FlatScratchAccess fails on this system with or without it).
->>> - With the libhsakmt changes: single allocations up to 90 GiB (64 GiB
->>>    carve-out) and up to 74 GiB (32 GiB carve-out), with data checked.
->>>    HIP IPC of a BO in the secondary pool works. Several llama.cpp models
->>>    load at the same time, across both pools.
->>> - Stock ROCm 7.2.1 user mode on the patched kernel reports the same
->>>    memory as on an unpatched kernel.
->>>
->>> Mario Limonciello (2):
->>>    drm/amdkfd: charge VRAM allocations by the domain they are placed in
->>>    drm/amdkfd: factor out the BO create flags for VRAM allocations
->>>
->>> Satya Devineni (1):
->>>    drm/amdkfd: add a secondary local memory pool on APUs
->>>
->>>   drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.c    |  32 ++-
->>>   drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.h    |   5 +
->>>   .../gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c  | 242 ++++++++++++++----
->>>   drivers/gpu/drm/amd/amdkfd/kfd_chardev.c      |  24 +-
->>>   drivers/gpu/drm/amd/amdkfd/kfd_crat.c         |  19 ++
->>>   .../gpu/drm/amd/include/kgd_kfd_interface.h   |   1 +
->>>   include/uapi/linux/kfd_ioctl.h                |  12 +-
->>>   include/uapi/linux/kfd_sysfs.h                |   5 +
->>>   8 files changed, 281 insertions(+), 59 deletions(-)
->>>
->>>
->>> base-commit: 64181d5f84b51a3f80b7667ae468891de18a5eb9
->>> -- 
->>> 2.43.0
->>>
->>
-> 
++/*
++ * The PHY of the PCIe switch on AMD gfx v12 graphics cards cannot lock
++fast
++ * enough when the link above the switch upstream port [1002:1478] exits L=
+1.
++ * The link enters L1 whenever that port is in D3hot and exits it for
++any
++ * traffic, so putting the port into D3hot can hang the system.
++ *
++ * Do not put the port into D3 at runtime.  It can still runtime
++suspend: the
++ * PCI core then saves its config space and sets up wakeup as usual,
++but
++ * leaves it in D0.  System suspend is not affected and still uses D3.
++ *
++ * The switch has the same device ID on all Navi cards, so the affected
++ones
++ * are identified by the major and minor revision of the port, which
++are the
++ * upper and lower nibble of the PCI Revision ID.
++ */
++#define AMD_NAVI_SWUS_REV_MAJOR                GENMASK(7, 4)
++#define AMD_NAVI_SWUS_REV_MINOR                GENMASK(3, 0)
++
++static bool quirk_amd_gfx12_swus_match(struct pci_dev *pdev) {
++       u8 major =3D FIELD_GET(AMD_NAVI_SWUS_REV_MAJOR, pdev->revision);
++       u8 minor =3D FIELD_GET(AMD_NAVI_SWUS_REV_MINOR, pdev->revision);
++
++       /* gfx v12 sw.us revision id 2.4 - 2.5 */
++       return major =3D=3D 2 && minor >=3D 4 && minor <=3D 5; }
++
++/* Only log that the quirk applies, the suspend fixup below handles the
++flag */ static void quirk_amd_gfx12_swus_no_d3(struct pci_dev *pdev) {
++       if (!quirk_amd_gfx12_swus_match(pdev))
++               return;
++
++       pci_info(pdev,
++                "Switch upstream port (rev %lu.%lu), disabling runtime D3\=
+n",
++                FIELD_GET(AMD_NAVI_SWUS_REV_MAJOR, pdev->revision),
++                FIELD_GET(AMD_NAVI_SWUS_REV_MINOR, pdev->revision)); }
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_ATI, 0x1478,
++quirk_amd_gfx12_swus_no_d3);
++
++/*
++ * pci_fixup_suspend runs before the PCI core selects the power state,
++for
++ * runtime suspend as well as for system suspend.  Keep the port out of
++D3
++ * only for the former.
++ */
++static void quirk_amd_gfx12_swus_suspend(struct pci_dev *pdev) {
++       if (!quirk_amd_gfx12_swus_match(pdev))
++               return;
++
++       if (pm_suspend_in_progress())
++               pdev->dev_flags &=3D ~PCI_DEV_FLAGS_NO_D3;
++       else
++               pdev->dev_flags |=3D PCI_DEV_FLAGS_NO_D3; }
++DECLARE_PCI_FIXUP_SUSPEND(PCI_VENDOR_ID_ATI, 0x1478,
++                         quirk_amd_gfx12_swus_suspend);
++
+ #ifdef CONFIG_X86_IO_APIC
+ static int dmi_disable_ioapicreroute(const struct dmi_system_id *d)  {
+--
+2.53.0
 
