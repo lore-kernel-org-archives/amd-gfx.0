@@ -2,47 +2,83 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7ED6606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6E07606A326
 	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 09:39:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=extraqube.com header.i=@extraqube.com header.a=rsa-sha256 header.s=resend header.b=iRXQPdzU;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=mAmWT7U9
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Aaxv8lAv
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 50597112670;
-	Wed, 16 Dec 2026 09:39:30 +0000 (UTC)
-X-Greylist: delayed 451 seconds by postgrey-1.36 at gabe;
- Tue, 15 Dec 2026 15:15:01 UTC
-Received: from e234-51.smtp-out.ap-northeast-1.amazonses.com
- (e234-51.smtp-out.ap-northeast-1.amazonses.com [23.251.234.51])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A044610E2D0
- for <amd-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 15:15:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
- d=extraqube.com; t=1797347249;
- h=From:To:Cc:Reply-To:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
- bh=9WrActb3XLUSub668SjAIXQsLDQ87Y9KuexBY+oo4qA=;
- b=iRXQPdzUD+x0JoQnDLLq5M/IugOJGr7ce8PxqxzK32jfwN1ETY27Ln0pIQkXR4NK
- hS+8FalOnH4mVooVsEUKDdCOxjMbpMXWDqi7nVLQ7fx9HGPUKOFiKxXbRYQfhFfL8Zq
- X/kuwFLdrnc9x4VH9u9t+d8d8eLllA8vBqjDlUaA=
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
- s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1797347249;
- h=From:To:Cc:Reply-To:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
- bh=9WrActb3XLUSub668SjAIXQsLDQ87Y9KuexBY+oo4qA=;
- b=mAmWT7U9CF4LU7pfxpeRqmVDsOhB5gmwndPlN8ndELLlFdPxpG4wTBJfmNYeDapR
- M7PScnVjA9z+ZMmVypjQHX+HpiYBgy8QQBpXvbxju8EkxwUh4kRh4vrySgTFYEtF+Bd
- dLplNSBN1/5o5Jk3vWOdFlOcjaOiDb7vSWW1/8GI=
-From: ExtraQube <contact@extraqube.com>
-To: amd-gfx@lists.freedesktop.org
-Cc: alexander.deucher@amd.com, christian.koenig@amd.com
-Subject: drm/amdgpu: reset_method=5 (BACO) is rejected at load since
- AMD_RESET_METHOD_LINK was added
-Message-ID: <010601a27a3e8a1d-fe06305b-82fb-4091-8586-067891a3cc2b-000000@ap-northeast-1.amazonses.com>
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 15 Dec 2026 15:07:28 +0000
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1922C112678;
+	Wed, 16 Dec 2026 09:39:35 +0000 (UTC)
+Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com
+ [209.85.167.200])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id ABA5D10EDA7
+ for <amd-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 21:54:21 +0000 (UTC)
+Received: by mail-oi1-f200.google.com with SMTP id
+ 5614622812f47-5804343488cso1271071b6e.1
+ for <amd-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 13:54:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=google.com; s=20260707; t=1797371661; x=1797976461;
+ darn=lists.freedesktop.org; 
+ h=content-type:cc:to:from:subject:message-id:references:mime-version
+ :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=jasII1J0TS3jtG5Cr/pvSmJWGn5adGlVLRbrrWpKrhk=;
+ b=Aaxv8lAvdbWEjCPEuF7XzkTWK4y8dIVBndLtkde/5uDnSWzvwN3Q9npF8Lw8fJ9ylk
+ 0yUUKI9WJvsZsU/63zewRBa9X29cwVPhq8z0Z66SAGnS1SROcu17hwj7TyPG0wicfG8h
+ m/bQAXQn6OtnyEmi89sY/LtxYt7GkgmDxC73AcWJ16fbO/htocTauxVpsAI0IFv8VbtR
+ EjWnIJXWsTd239C2stQS9j4Zer2ZYmoGA3crbdyW9vJOGAOXen4rkBNpcb5Wu3ydfK/r
+ NsZ9GRlZ3lMuJ7I13eAllBbobU02EJWLP5CHLecF8ep7zEtMzffPab17UhHLLrS4aWxx
+ 7DJg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797371661; x=1797976461;
+ h=content-type:cc:to:from:subject:message-id:references:mime-version
+ :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=jasII1J0TS3jtG5Cr/pvSmJWGn5adGlVLRbrrWpKrhk=;
+ b=xgN4S+kn/aDuvT0TmC/EI0WuFSJEqHp+odkZ2yVBelZTo30R/mPaqPs+uNwUj8m0zK
+ fJt8NBgPlgdNgxHuSXKb80WPfPYLTMze7zgMn4Gx/zAxWwr30WJ0zZf582QMCq/TL0M6
+ FSNQ3jHb09bOzIUZ7MTvp9GM5TM2rOXEEblTS2kq41NLkbykDzP+0vnqpCiAI78w4kPP
+ qCD3mLCauDGOCTu4GbcM4ZqayutrJlxZbGXXKPASi9Ih15ABCvwAT43XPQs0Cn8RoC0S
+ EJtOcDyImifwnUlpP9s3hOiWm8Lbg69fduviMCni+SuJUG/SM10vF8nbmE2kXKGX+P4e
+ lz5A==
+X-Gm-Message-State: AB4q+uFBnAKzBdIeAlbuHzZDiJ+5vG8YVEhjiFDQ3YktL/WBnm/kS0U/
+ BaMxKljXIOmj3XeVDlP7TPbvlLpIVc1scoFsEUZKtR7Vzwe9kpsALtmBgBOVzMAI65mdXGkc555
+ DPV165n2zrbVvHYZDTIC02mOuBLoZTtxExaPl8zQHR5295nlvVqyWVTFPpb9+TJpGlhB8QCKwMw
+ KFSYKC0aKyC8CM4Whqqc7P+pWUgS2oqeQKMNulZTU1ipRrszJW5DMGqw3P
+X-Received: from jabci14.prod.google.com
+ ([2002:a05:6638:3d8e:b0:61c:f132:938b])
+ (user=dmatlack job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6820:4dc6:b0:71b:7b35:562e with SMTP id
+ 006d021491bc7-71fe3d50fc9mr105678eaf.8.1797371660507; 
+ Tue, 15 Dec 2026 13:54:20 -0800 (PST)
+Date: Tue, 15 Dec 2026 21:53:56 +0000
+In-Reply-To: <20261215215406.985352-1-dmatlack@google.com>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Feedback-ID: :1.ap-northeast-1.sKoJahzMsSo/h/ic7pdO9lEkhYFCbbX7rTtjv/dWxRZvOq+uNd0Byy4eDwJ4LSLHk1udYSuVpC/OiULxtS4LJZticT4yzMR9vN1r14I1rx4adjssx/f4xCN8n8nV1xz1lZtdrWkqtSlLtAj1gXdI6cZcOzWwUhf+46ZApGEQ9bl52SU7nwbxbleT/3wPdErX:1.ap-northeast-1.tL27A1JIpKR2Y51a8BkHZBekDcSR82jwOhKrSwgRw2U=:AmazonSES
-X-SES-Outgoing: 2026.12.15-23.251.234.51
+Mime-Version: 1.0
+References: <20261215215406.985352-1-dmatlack@google.com>
+X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
+Message-ID: <20261215215406.985352-11-dmatlack@google.com>
+Subject: [PATCH v3 10/20] PCI/ASPM: Save L1SS state in the saved config store
+From: David Matlack <dmatlack@google.com>
+To: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+ linux-pci@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
+ linux-scsi@vger.kernel.org, liveupdate@lists.linux.dev
+Cc: Alexander Graf <graf@amazon.com>, Alex Deucher <alexander.deucher@amd.com>,
+ Alex Williamson <alex@shazbot.org>, Bjorn Helgaas <bhelgaas@google.com>, 
+ "=?UTF-8?q?Christian=20K=C3=B6nig?=" <christian.koenig@amd.com>,
+ David Airlie <airlied@gmail.com>, David Matlack <dmatlack@google.com>, 
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+ Jason Gunthorpe <jgg@nvidia.com>, 
+ Jonathan Corbet <corbet@lwn.net>, Josh Hilke <jrhilke@google.com>,
+ Kenneth Feng <kenneth.feng@amd.com>, 
+ Lukas Wunner <lukas@wunner.de>, "Martin K. Petersen" <mkp@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, "Oliver O'Halloran" <oohall@gmail.com>,
+ Pasha Tatashin <pasha.tatashin@soleen.com>, 
+ Pasha Tatashin <tatashin@kernel.org>, Pratyush Yadav <pratyush@kernel.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, Samiullah Khawaja <skhawaja@google.com>, 
+ Shuah Khan <skhan@linuxfoundation.org>, Simona Vetter <simona@ffwll.ch>, 
+ Sourabh Jain <sourabhjain@linux.ibm.com>, Vipin Sharma <vipinsh@google.com>
+Content-Type: text/plain; charset="UTF-8"
 X-Mailman-Approved-At: Wed, 16 Dec 2026 09:39:08 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -53,76 +89,176 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: contact@extraqube.com
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello,
+Save and restore the L1 PM Substates control registers through the
+per-device saved config store instead of a private pci_cap_saved_state
+buffer.
 
-Since AMD_RESET_METHOD_LINK was added to enum amd_reset_method
-(amdgpu_reset.h), the values are LINK =3D 4, BACO =3D 5 and PCI =3D 6.
-Two places still use the older numbering, where BACO was 4:
+pci_restore_aspm_l1ss_state() needs both the Upstream and Downstream
+Port's saved L1SS configuration, and had to fetch two buffers and decode
+each by index. Read the saved values by configuration space offset
+instead, which names the register at every use. Skip the restore unless
+both devices' L1SS registers are reserved, as it was skipped before if
+either buffer was missing.
 
-1. amdgpu_device_check_arguments() still rejects
-   amdgpu_reset_method > 4=
- with "invalid option for reset method,
-   reverting to default". So amdgpu=
-.reset_method=3D5 (BACO) cannot be
-   set on the kernel command line or in =
-modprobe options. Writing 5
-   to /sys/module/amdgpu/parameters/reset_metho=
-d after the module has
-   loaded is accepted, and GPU recovery then uses =
-BACO as expected.
+Reserve PCI_L1SS_CTL1 and PCI_L1SS_CTL2 with a single request in
+pci_reserve_aspm_l1ss_state(), since they are adjacent DWORDs. Skip the
+reservation when the device has no L1SS capability, which
+pci_add_ext_cap_save_buffer() did implicitly.
 
-2. MODULE_PARM_DESC(reset_method, ...) in amdgpu_drv.c =
-still reads
-   "4 =3D baco/bamaco". A user who follows it selects LINK. On =
-our
-   Navi 22 card LINK is not supported, so the driver falls back to
-   mode1.
+pci_configure_aspm_l1ss() allocated the buffer, but it runs from
+pci_configure_device(), before pci_init_capabilities() initializes the
+saved config store. Keep finding the capability there, and reserve the
+registers from pci_allocate_cap_save_buffers() with the other
+capabilities.
 
-The upper bound of 4 looks like it dates from when BACO was the =
-last
-selectable method and PCI (then 5) was deliberately excluded. With
-LINK inserted, the equivalent bound is now AMD_RESET_METHOD_BACO.
+No functional change intended, other than dropping the per-capability
+error message.
 
-Seen on the 7.0.14 kernel shipped by Proxmox VE, and the same code is
-in mainline master as of 741be8d29b7e (2026-12-14). Hardware: Radeon
-RX 6700 XT (Navi 22, 1002:73df). Our use case is a card passed
-through to a KVM guest with vfio-pci: mode1 reset fails on this card
-there, so BACO is the only reset method that works for us. We
-currently set it through sysfs after load as a workaround.
+Signed-off-by: David Matlack <dmatlack@google.com>
+---
+ drivers/pci/pci.c       |  1 +
+ drivers/pci/pci.h       |  1 +
+ drivers/pci/pcie/aspm.c | 61 ++++++++++++++++++-----------------------
+ 3 files changed, 29 insertions(+), 34 deletions(-)
 
-A possible fix:
+diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
+index 555f6fb9ffb2..718a971dbfb3 100644
+--- a/drivers/pci/pci.c
++++ b/drivers/pci/pci.c
+@@ -3782,6 +3782,7 @@ void pci_allocate_cap_save_buffers(struct pci_dev *dev)
+ 	pci_reserve_pcie_state(dev);
+ 	pci_reserve_pcix_state(dev);
+ 	pci_reserve_ltr_state(dev);
++	pci_reserve_aspm_l1ss_state(dev);
+ 
+ 	pci_allocate_acs_save_buffer(dev);
+ 	pci_allocate_vc_save_buffers(dev);
+diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
+index df3ff5ea6e7d..579f32a86e98 100644
+--- a/drivers/pci/pci.h
++++ b/drivers/pci/pci.h
+@@ -1166,6 +1166,7 @@ void pci_save_ltr_state(struct pci_dev *dev);
+ void pci_reserve_ltr_state(struct pci_dev *dev);
+ void pci_restore_ltr_state(struct pci_dev *dev);
+ void pci_configure_aspm_l1ss(struct pci_dev *dev);
++void pci_reserve_aspm_l1ss_state(struct pci_dev *dev);
+ void pci_save_aspm_l1ss_state(struct pci_dev *dev);
+ void pci_restore_aspm_l1ss_state(struct pci_dev *dev);
+ 
+diff --git a/drivers/pci/pcie/aspm.c b/drivers/pci/pcie/aspm.c
+index 02185642b1fc..db59a537eb8b 100644
+--- a/drivers/pci/pcie/aspm.c
++++ b/drivers/pci/pcie/aspm.c
+@@ -67,22 +67,26 @@ void pci_restore_ltr_state(struct pci_dev *dev)
+ 
+ void pci_configure_aspm_l1ss(struct pci_dev *pdev)
+ {
+-	int rc;
+-
+ 	pdev->l1ss = pci_find_ext_capability(pdev, PCI_EXT_CAP_ID_L1SS);
++}
+ 
+-	rc = pci_add_ext_cap_save_buffer(pdev, PCI_EXT_CAP_ID_L1SS,
+-					 2 * sizeof(u32));
+-	if (rc)
+-		pci_err(pdev, "unable to allocate ASPM L1SS save buffer (%pe)\n",
+-			ERR_PTR(rc));
++/*
++ * Called from pci_init_capabilities(), not pci_configure_aspm_l1ss(), which
++ * runs before the saved config store is initialized.
++ */
++void pci_reserve_aspm_l1ss_state(struct pci_dev *pdev)
++{
++	if (!pdev->l1ss)
++		return;
++
++	/* PCI_L1SS_CTL1 and PCI_L1SS_CTL2 are adjacent DWORDs */
++	pci_saved_config_reserve(pdev, pdev->l1ss + PCI_L1SS_CTL1,
++				 2 * sizeof(u32));
+ }
+ 
+ void pci_save_aspm_l1ss_state(struct pci_dev *pdev)
+ {
+ 	struct pci_dev *parent = pdev->bus->self;
+-	struct pci_cap_saved_state *save_state;
+-	u32 *cap;
+ 
+ 	/*
+ 	 * If this is a Downstream Port, we never restore the L1SS state
+@@ -99,32 +103,21 @@ void pci_save_aspm_l1ss_state(struct pci_dev *pdev)
+ 	 * Save L1 substate configuration. The ASPM L0s/L1 configuration
+ 	 * in PCI_EXP_LNKCTL_ASPMC is saved by pci_save_pcie_state().
+ 	 */
+-	save_state = pci_find_saved_ext_cap(pdev, PCI_EXT_CAP_ID_L1SS);
+-	if (!save_state)
+-		return;
+-
+-	cap = &save_state->cap.data[0];
+-	pci_read_config_dword(pdev, pdev->l1ss + PCI_L1SS_CTL2, cap++);
+-	pci_read_config_dword(pdev, pdev->l1ss + PCI_L1SS_CTL1, cap++);
++	pci_saved_config_save_dword(pdev, pdev->l1ss + PCI_L1SS_CTL2);
++	pci_saved_config_save_dword(pdev, pdev->l1ss + PCI_L1SS_CTL1);
+ 
+ 	/*
+ 	 * Save parent's L1 substate configuration so we have it for
+ 	 * pci_restore_aspm_l1ss_state(pdev) to restore.
+ 	 */
+-	save_state = pci_find_saved_ext_cap(parent, PCI_EXT_CAP_ID_L1SS);
+-	if (!save_state)
+-		return;
+-
+-	cap = &save_state->cap.data[0];
+-	pci_read_config_dword(parent, parent->l1ss + PCI_L1SS_CTL2, cap++);
+-	pci_read_config_dword(parent, parent->l1ss + PCI_L1SS_CTL1, cap++);
++	pci_saved_config_save_dword(parent, parent->l1ss + PCI_L1SS_CTL2);
++	pci_saved_config_save_dword(parent, parent->l1ss + PCI_L1SS_CTL1);
+ }
+ 
+ void pci_restore_aspm_l1ss_state(struct pci_dev *pdev)
+ {
+-	struct pci_cap_saved_state *pl_save_state, *cl_save_state;
+ 	struct pci_dev *parent = pdev->bus->self;
+-	u32 *cap, pl_ctl1, pl_ctl2, pl_l1_2_enable;
++	u32 pl_ctl1, pl_ctl2, pl_l1_2_enable;
+ 	u32 cl_ctl1, cl_ctl2, cl_l1_2_enable;
+ 	u16 clnkctl, plnkctl;
+ 
+@@ -139,17 +132,17 @@ void pci_restore_aspm_l1ss_state(struct pci_dev *pdev)
+ 	if (!pdev->l1ss || !parent->l1ss)
+ 		return;
+ 
+-	cl_save_state = pci_find_saved_ext_cap(pdev, PCI_EXT_CAP_ID_L1SS);
+-	pl_save_state = pci_find_saved_ext_cap(parent, PCI_EXT_CAP_ID_L1SS);
+-	if (!cl_save_state || !pl_save_state)
++	/* CTL1 and CTL2 are reserved together */
++	if (!pci_saved_config_reserved(pdev, pdev->l1ss + PCI_L1SS_CTL1) ||
++	    !pci_saved_config_reserved(parent, parent->l1ss + PCI_L1SS_CTL1))
+ 		return;
+ 
+-	cap = &cl_save_state->cap.data[0];
+-	cl_ctl2 = *cap++;
+-	cl_ctl1 = *cap;
+-	cap = &pl_save_state->cap.data[0];
+-	pl_ctl2 = *cap++;
+-	pl_ctl1 = *cap;
++	cl_ctl1 = pci_saved_config_get_dword(pdev, pdev->l1ss + PCI_L1SS_CTL1);
++	cl_ctl2 = pci_saved_config_get_dword(pdev, pdev->l1ss + PCI_L1SS_CTL2);
++	pl_ctl1 = pci_saved_config_get_dword(parent,
++					     parent->l1ss + PCI_L1SS_CTL1);
++	pl_ctl2 = pci_saved_config_get_dword(parent,
++					     parent->l1ss + PCI_L1SS_CTL2);
+ 
+ 	/* Make sure L0s/L1 are disabled before updating L1SS config */
+ 	pcie_capability_read_word(pdev, PCI_EXP_LNKCTL, &clnkctl);
+-- 
+2.98.0.rc1.299.g237ac43ce3-goog
 
--	if (amdgpu_reset_method < -1 || amdgpu_reset_method > 4) {
-+	if (amdgpu_reset_method < -1 || amdgpu_reset_method > =
-AMD_RESET_METHOD_BACO) {
-
--MODULE_PARM_DESC(reset_method, "GPU reset method=
- (-1 =3D auto (default), 0 =3D legacy, 1 =3D mode0, 2 =3D mode1, 3 =3D =
-mode2, 4 =3D baco/bamaco)");
-+MODULE_PARM_DESC(reset_method, "GPU reset =
-method (-1 =3D auto (default), 0 =3D legacy, 1 =3D mode0, 2 =3D mode1, 3 =
-=3D mode2, 4 =3D link, 5 =3D baco/bamaco)");
-
-Whether LINK (4) should be =
-user selectable at all is your call. If it
-should not be, the check also =
-needs to reject 4.
-
-We are not sending this as a formal patch because we =
-cannot add a
-personal Signed-off-by here. Please feel free to take the =
-change as
-your own.
-
-Thanks,
-ExtraQube
-https://extraqube.com
