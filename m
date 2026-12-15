@@ -2,131 +2,97 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 947C3606A31D
-	for <amd-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 14:41:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36DF0606A322
+	for <amd-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 14:47:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=EyOm0z4O
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VSjyb1VD
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 267A310EBCB;
-	Tue, 15 Dec 2026 14:41:12 +0000 (UTC)
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com
- [209.85.128.50])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E667A10FD0A
- for <amd-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 09:56:21 +0000 (UTC)
-Received: by mail-wm1-f50.google.com with SMTP id
- 5b1f17b1804b1-4bc287e4799so5426745e9.3
- for <amd-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 01:56:21 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id C9A1B10E35A;
+	Tue, 15 Dec 2026 14:47:36 +0000 (UTC)
+Received: from mail-ot1-f51.google.com (mail-ot1-f51.google.com
+ [209.85.210.51])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9916410E35A
+ for <amd-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 14:47:30 +0000 (UTC)
+Received: by mail-ot1-f51.google.com with SMTP id
+ 46e09a7af769-86346e86670so131935a34.3
+ for <amd-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 06:47:30 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797346049; cv=none;
+ d=google.com; s=arc-20260327;
+ b=ZKPwmTfoglAEWugxh27lnwy8zCwS3/iKEeTZ0eEXLYoo3TljFzGjN0gLx4+4Bg9H3+
+ 1YJb/Jl8kWDjB9EHPBJJ3FuAv0aRnKzfyosYryolpjTl+oVLM3kQFpAig3B0QpCAgJuC
+ wCzS/2DKc/jQO1t++c1hNqQsO/sujVgCFJmiwaeSHt5yHlvYNaBIKknJvZyq1VOK+Ic6
+ 7U6gRisF0Mb1OR3kcBw5/VN1AqC4CARmkqK8ongJlKUp4hb1FMbmFyW9SBdXvCgmLkJ3
+ 7g0bvYoyOle7l2Cy8TX/PXpHNQmo6Q0zV+pIFX7LEprx6zO7fNf8LiS2KQcN4t2mS702
+ NgBw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=content-transfer-encoding:cc:to:subject:message-id:date:from
+ :in-reply-to:references:mime-version:dkim-signature;
+ bh=8VqH0YXX8bUi3JsQFL0vX3xPuMzQN5eYZL6KarUz/H0=;
+ fh=LKhlJKoJDYuLu/KZ7LmpF8HuOxD5YCKmt2AS21JngQg=;
+ b=kxzec2G2UBkgeZX1bLhlUoQ3F3DfJFahUF7Ud/cjLFjU9retZKhBZH8oWJOOTgzUzZ
+ G1yT428kUDlcFTNoQoPLC3ga7XPdhXUfsopEWTuJnherZIw8uf2KpRN+QAXldCWACiPV
+ gnSOzxeYb27241LXT7+fBYcroft/QM+vbsDdEgB7jJwEPRlVpi+6tn4LPf9e7D3kveuo
+ fAg7Nqra6/KQRPF8dZEqbEGvHaYIHWN5wjYTqKPpMucCyq3cJRhL/faby7OYsIkBeupp
+ Rwr6A+vw0ZB75/ZjMVIHCR1CwyRzZYXN2JWLc6uxeN9Bqg6gI/hoZUKB1IVCi5wvuqfR
+ 23Zw==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=baylibre.com; s=google; t=1797328580; x=1797933380;
- darn=lists.freedesktop.org; 
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+ d=gmail.com; s=20260707; t=1797346049; x=1797950849; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=cZtLRe86eY/AO55U+HUMNP/0wRxUkPhh8UL+SePyv/0=;
- b=EyOm0z4OCWDm+w3QJn5RVHGIgXtYqH5dbUm9iZaq47yMvVnUjxjlE6P5pRDitM8CyG
- zzkN0C78s04F2FnI06NrxhdD4WK8PcQSHn9sGE7rJ1Yj8aeg27BGa/0fD+UgUlrxgK+W
- TXS2IZxhoDs1QRZrV1VKoR3b7WvNK2wXUgyGFEt6JVjEi+CCJh5c7noJ6+6QUA+UCeKo
- kjUZWC+B5l9y0UVP8BR8K5867MswbmjKa/lx+6GQnCQkn6bpw65NyB4Qjo2akHz5Wn4g
- jrp+cFyQAols2Zhb2RZKofMIRBc0X2o7YtFq4yV/28Or7sKKRagenrka6UuTkMfujuro
- urbQ==
+ bh=8VqH0YXX8bUi3JsQFL0vX3xPuMzQN5eYZL6KarUz/H0=;
+ b=VSjyb1VDm347XnDItaAfrDYmtP0u6LtalTzU5UFRyf9b5NasDPqpSP/ZsCj1zWfA0L
+ +grvnf/Yy5hQDMdFphCYqQBYHx9eBI2KOs3bTz/z8m28E1Hgz7iXtcufj9eIBTpPqbRd
+ hwBNogUpu32863bMyZT3FPO2RnERGwgBYggx+JN/ktDfjGW2QGuVXlHJoik9Y4AE9hfn
+ rjJb9WcbxTbNfQ6sI6DYHgDk3lbAobSsc2CI0Vl90EzUiDGAiv+Pc78uzMyCvA5leNmk
+ ff1r/MAg08PBMl3LI0KR/PqGg9QsqJNsVoJeLcBmkA9EfFdX5qRBqUod9iVoH2Aaucct
+ 0LFQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797328580; x=1797933380;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:x-gm-gg
+ d=1e100.net; s=20260707; t=1797346049; x=1797950849;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=cZtLRe86eY/AO55U+HUMNP/0wRxUkPhh8UL+SePyv/0=;
- b=0VdGEqbzMlmhXft9o9mQXYG3wB1/ZZXSuSQK5K4K6LR2TgYuQXygf/PIwmNyjg2XeL
- 0EgCYoQRLIVL3NNRdq0BuG8Tlk2CTdB4MDXeXdAyphODDkOdbVe6ziYq6xKo+PYKo9Zk
- MZHnCwkU1HAa9QPTgmK7CjOmk3XZHeB7IuiX5GCrf3wg+RbCA34/AaqqA3KIdYAFPx5e
- fRilLahWBsQxZLfyX3E0z0xNLsWxHil1uw2EJml3PmuwvtIK5V4ACR7NSaZXN8n/IsBG
- 4Yv3phWGPHdE3DbI/3fSZuWb+fx10lS98RN3/IQ9OvbfP4/53W5i0LYiga2AJ+JH5/EP
- z9IQ==
+ bh=8VqH0YXX8bUi3JsQFL0vX3xPuMzQN5eYZL6KarUz/H0=;
+ b=CvyzH+GuT45PdmMVjjNOOlZqLhpUvyg+TzBZQXWn8Zw9WGayl9rk2AH+LsgT7UdeLA
+ NU4sqzeEGIlTDTNeKCyYLH75ErZbRErqFfAJ6uV1EdWDg0BcY/QfIT0aMA5fMlfgIDgd
+ eFwOinYAnLcuRGplgka1EJaX042iAPiEUJVCS1v4/tbVtQAP/6Rnoj1qqN8JFgMUwn7P
+ pmfK1If1oLLhgslKADOqg14WZE4up1n6lfFAM5DYYRIDk55MCApk0Ztvgdt8ozZoouYC
+ Ebr9OxI0iX6G2be1JJAjrYOrDK0U93jpInoMjeksa6Z0D9oQlbFAE57AaxOFDBNRJ9Kk
+ o5uA==
 X-Forwarded-Encrypted: i=1;
- AL+hErHXACl4a8ATdwmN7QacBqdmhDuXyNAE83RBfZ4xR0aqRrPdMHNOs906fCrPRttCBhDn35ej7/so@lists.freedesktop.org
-X-Gm-Message-State: APuU4Z+08ztopv3UtldeHzWezuECvxt8ZsHTL1c2xon4io/RLtzGhAMZ
- pBXEV9PgNFFC9rPw/HIaQwmSSfqWSXg1JeL4/kGt3TUrycqlneZb4c15uz1i+hOClw4=
-X-Gm-Gg: AZFdTZdsZ72V+uJY7pkB1BpiL5USvwB4s6F2CzoDBCtDgxr0hYmc8+h9VCeYPSDh6fV
- tbDP93RXhMaJJXKIQpp2HM/+OGBSGvDqer0u/9URvEoSJ16PzP1JIoEwWdo/9EUZbWTlPqc83o6
- E3wE+57SO4AQ4YxUfSQmAVeKr/Ilnr+ImdyppjKqRN1N832XIpRERrMH9pnkVGi+KFVcic2fhys
- AGU9na9HjTwQlz7tz6THuyqVpr4n5Dv1x5fHEa7edhXJv6aexXYl4/O4YwjN2+D7eydkebZKflw
- Kb2QhFDdLhVa2pkXGR0YL+WIn62SnaKNhduria76cpQzb8cdpyRPvsTnhdZlNiDtCF+RHd+REC2
- gwlea3FFBFMngSNutb2pjFTdZqgoQEyIjE2gPpEMBE15/AFiiJB/G5QvzSO6XiXOdq9AYzHmoz2
- SLOBsN4svMy1hv3ybSQXzwbXvEV5o6diLveDqL6Eg49vAGHZfmtyj81bJgTROYoqrIfPqytyT77
- Qc7IUODy+cDF9HjxKyg0p8z9t8CAjXA+PgZY+N4C5o42NWzpozwDvlfkXXx6FpowyGTF+mCT2zd
- 8MvyxISZDwwMbtgKxPVWHxzp046WSKtzbcVYalcISIAUZsNQXp5L7gPG7FUpWFwbIf9ycTwJ5Zr
- my/PjvVZS0eYG/LfNzFZ+sitr05lIiFYbCvBbnQ==
-X-Received: by 2002:a05:600c:4e08:b0:4bc:2d18:a4a with SMTP id
- 5b1f17b1804b1-4bc368921aamr162845455e9.18.1797328580188; 
- Tue, 15 Dec 2026 01:56:20 -0800 (PST)
-Received: from localhost
- (p200300f65f125a087f80a665a2553fee.dip0.t-ipconnect.de.
- [2003:f6:5f12:5a08:7f80:a665:a255:3fee])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bd897ce769sm91013855e9.15.2026.12.15.01.56.18
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 15 Dec 2026 01:56:19 -0800 (PST)
-Date: Tue, 15 Dec 2026 10:56:17 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: Alex Deucher <alexander.deucher@amd.com>, 
- Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
- Lijo Lazar <lijo.lazar@amd.com>, 
- Mario Limonciello <mario.limonciello@amd.com>,
- "Mario Limonciello (AMD)" <superm1@kernel.org>, 
- "Yo-Jung Leo Lin (AMD)" <Leo.Lin@amd.com>, Hugo Sales <hugo@hsal.es>,
- Wentao Liang <vulab@iscas.ac.cn>, Zhigang Luo <Zhigang.Luo@amd.com>,
- Srinivasan Shanmugam <srinivasan.shanmugam@amd.com>, 
- amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- Marcus Folkesson <marcus.folkesson@gmail.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- Neil Armstrong <neil.armstrong@linaro.org>,
- Jessica Zhang <jesszhan0024@gmail.com>, 
- David Lechner <david@lechnology.com>,
- Kamlesh Gurudasani <kamlesh.gurudasani@gmail.com>, 
- Alex Lanzano <lanzano.alex@gmail.com>, LiangCheng Wang <zaq14760@gmail.com>, 
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
- Dave Airlie <airlied@redhat.com>, 
- Jani Nikula <jani.nikula@intel.com>, Kees Cook <kees+treewide@kernel.org>, 
- Michael Walle <mwalle@kernel.org>,
- Dario Binacchi <dario.binacchi@amarulasolutions.com>, 
- Linus Walleij <linusw@kernel.org>, Jagan Teki <jagan@amarulasolutions.com>, 
- Iker Pedrosa <ikerpedrosam@gmail.com>, Lyude Paul <lyude@redhat.com>, 
- Danilo Krummrich <dakr@kernel.org>, nouveau@lists.freedesktop.org, 
- Dave Stevenson <dave.stevenson@raspberrypi.com>,
- =?utf-8?B?TWHDrXJh?= Canal <mcanal@igalia.com>, 
- Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>,
- Jocelyn Falempe <jfalempe@redhat.com>, 
- Yongbang Shi <shiyongbang@huawei.com>, Tian Tao <tiantao6@hisilicon.com>, 
- Xinwei Kong <kong.kongxinwei@hisilicon.com>,
- Sasha Finkelstein <k@chaosmail.tech>, 
- Andrzej Hajda <andrzej.hajda@intel.com>, Robert Foss <rfoss@kernel.org>,
- asahi@lists.linux.dev, 
- linux-aspeed@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org,
- imx@lists.linux.dev, 
- linux-riscv@lists.infradead.org, etnaviv@lists.freedesktop.org,
- linux-samsung-soc@vger.kernel.org, 
- intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
- imagination@lists.freedesktop.org, linux-mips@vger.kernel.org,
- lima@lists.freedesktop.org, 
- linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org,
- linux-amlogic@lists.infradead.org, 
- linux-arm-msm@vger.kernel.org, freedreno@lists.freedesktop.org,
- virtualization@lists.linux.dev, 
- spice-devel@lists.freedesktop.org, linux-renesas-soc@vger.kernel.org, 
- linux-rockchip@lists.infradead.org, linux-stm32@st-md-mailman.stormreply.com, 
- linux-sunxi@lists.linux.dev, linux-tegra@vger.kernel.org
-Subject: Re: [PATCH v1 0/9] drm: Improvements around device-id arrays
-Message-ID: <ayEMMoFKaPA4fFuW@monoceros>
-References: <cover.1795002467.git.ukleinek@kernel.org>
+ AL+hErFk9Q95D4uHgHOtlugH9QTjo1rss4wtnpNwQwT0q48uYiviq/b3iQIAJOjPTqzywEKODMZuzmoL@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uF4z09RFlgRIfSLNzKJ4U0xR+6nmXkoqumYg3zvTlsO5ZWdfvs4
+ lfRHdDMSxbv0aVyeWddHqkeo0hu4B6c3zr13rdev2JPvgfcREwMQjKXc037FFRl+LIZ17TXWL54
+ gqJ0nIz3PgAxF6iNVzo1+tSdK+6OvLN0=
+X-Gm-Gg: AZFdTZcd+CQqXyCFudFoO5MOHsClsDZhOHSUbXHZ872EG/uWysg1UJ9bjStMXJbxiyf
+ EmpBrfT4cf1COExDyE1v5aAUJiV9fvoqPR0TRgrvofymzgFJk0vuYzH3XFqzN6v31Zu/eiNK3tT
+ KUcrwCQB9YvTzHlxPI9liTS2XDEeQVmCi+qIL7LoN+VNdW67FVUzpcZh8yB68CHA90BAczgML/f
+ 1X3hoNQRv2pLXfOvJuzQ26FyeEsM0DkMrdnAVrrrDNntYwgQdzdV50H8yrGqbz5UyyvEb9ghMR5
+ 3eABBhCsKKe0YRit5QJ95uwWv4o0TrzAgjmjJq7q4LrktlQSaxNbxcxBokyVse1oaidu9OqsD2w
+ UzuXMbSmOr8spORloLiAgnvTWxyVeS6ook9gfP4yV3EBTg6AD73dtt37z6yib/NdRYFbgJzuAD0
+ kuRtYaqxYjuZmBIaG1/ki+dSmaEg1IOK8l9ijdsrZM3ZplRtOJF6jNInwr6aY=
+X-Received: by 2002:a05:6830:6404:b0:7e9:d593:896f with SMTP id
+ 46e09a7af769-8657412d25cmr3065012a34.1.1797346049375; Tue, 15 Dec 2026
+ 06:47:29 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
- protocol="application/pgp-signature"; boundary="6wmesjc76ke5t6xp"
-Content-Disposition: inline
-In-Reply-To: <cover.1795002467.git.ukleinek@kernel.org>
-X-Mailman-Approved-At: Tue, 15 Dec 2026 14:41:05 +0000
+References: <20261126093417.192538-1-Jesse.Zhang@amd.com>
+ <20261126093417.192538-2-Jesse.Zhang@amd.com>
+ <sashiko-outbox-235187@kernel.org>
+In-Reply-To: <sashiko-outbox-235187@kernel.org>
+From: Alex Deucher <alexdeucher@gmail.com>
+Date: Tue, 15 Dec 2026 09:47:18 -0500
+X-Gm-Features: Aa3M54qHwIxOQyZLAhyEf8KtKyLW3e9G2X7V4Cp-WuT_OxUeyMUIE7M4rARWHJU
+Message-ID: <CADnq5_PLjisR_34szOrmeg3fCQb-AZMwfLD0z0XaLZQrgUQw4w@mail.gmail.com>
+Subject: Re: [PATCH v5 02/15] drm/amdgpu/ring: During multi-queue reset, only
+ call begin helper if needed
+To: sashiko-reviews@lists.linux.dev
+Cc: Jesse Zhang <Jesse.Zhang@amd.com>, amd-gfx@lists.freedesktop.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -137,99 +103,123 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Thu, Nov 26, 2026 at 5:16=E2=80=AFAM <sashiko-bot@kernel.org> wrote:
+>
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [High] drm/amdgpu: ring->guilty_fence check in
+>   amdgpu_multi_ring_reset_helper_begin()
+> --
+>
+> commit 142729efa2e6db09ea45e10147ee07f2ee131c88
+> Author: Timur Krist=C3=B3f <timur.kristof@gmail.com>
+>
+> drm/amdgpu/ring: During multi-queue reset, only call begin helper if need=
+ed
+>
+> This commit skips calling amdgpu_ring_reset_helper_begin() in
+> amdgpu_multi_ring_reset_helper_begin() when ring =3D=3D guilty_ring and
+> ring->guilty_fence =3D=3D guilty_fence, to preserve the ring backup from =
+a
+> prior failed per-queue reset.
+>
+> > diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c b/drivers/gpu/drm=
+/amd/amdgpu/amdgpu_ring.c
+> > index edae764eb0c42..c71e1c3b6d7bb 100644
+> > --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
+> > +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
+> > @@ -1027,8 +1027,10 @@ void amdgpu_multi_ring_reset_helper_begin(struct=
+ amdgpu_device *adev,
+> >                * Backup current contents of the ring.
+> >                * The helper takes care to only reemit unsignalled fence=
+s
+> >                * so we don't have to worry about that here.
+> > +              * A failed ring reset of the same job already backed it =
+up.
+> >                */
+> > -             amdgpu_ring_reset_helper_begin(ring, ring_guilty_fence);
+> > +             if (ring !=3D guilty_ring || ring->guilty_fence !=3D guil=
+ty_fence)
+> > +                     amdgpu_ring_reset_helper_begin(ring, ring_guilty_=
+fence);
+> >       }
+> >  }
+>
+> [Severity: High]
+> Can checking ring->guilty_fence =3D=3D guilty_fence distinguish an uncons=
+umed
+> backup from a failed queue reset in the current timeout from a prior rese=
+t
+> of the same fence that already completed?
 
---6wmesjc76ke5t6xp
-Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v1 0/9] drm: Improvements around device-id arrays
-MIME-Version: 1.0
+@Zhang, Jesse(Jie) Can you double check this?  It looks like it could happe=
+n.
 
-Hello,
+Thanks,
 
-On Wed, Nov 18, 2026 at 01:08:07PM +0100, Uwe Kleine-K=F6nig wrote:
-> the motivation for this series is the wish to replace .driver_data in
-> various *_device_id structs by an anonymous union. See
-> https://lore.kernel.org/all/cover.1780048925.git.u.kleine-koenig@baylibre=
-=2Ecom/
-> for the idea behind that and the added benefit.
->=20
-> This bases on top of yesterday's next. (Note:
-> https://lore.kernel.org/all/cover.1794469153.git.u.kleine-koenig@baylibre=
-=2Ecom/
-> is also needed for my quest, but this is orthogonal to this series.)
->=20
-> I didn't split the patches per driver or maintainer team, and I hope I
-> don't need to because that is quite some effort for very little gain.
-> I'm happy to provide a stable branch for the unsplit series if desired.
-> For that I'd rebase on top of v7.4-rc1 in the hope that there aren't too
-> many changes that were introduced after that point that need adaption
-> here.
->=20
-> All but the last patch is necessary to progress with the quest pointed
-> out above. If you consider the last patch churn, that's fine for me,
-> just drop it then.
->=20
-> I didn't add everyone to Cc: who was emitted by get_maintainer.pl to not
-> trigger mail server limits. Even only keeping maintainers and lists was t=
-oo
-> much.
+Alex
 
-I got mostly positive feedback for this series, only some concerns about
-patch #9 that I don't care about much (the patch, not the concerns) and
-which also isn't needed for my quest described above. What is the
-maintainer opinion here? Should these go in all together? Or should I
-prod the respective submaintainer given that the patches #1 - #8 have no
-interdependencies? Would you prefer a pull-request?
-
-The series isn't applicable to next-20261214, due to commit
-86808ff9b455 ("drm/panel: ilitek-ili9881c: add Mingjun MJ070BI30IA2").
-The conflict is simple to resolve:
-
-diff --cc drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
-index 0854c4cf7ebd,bdbe1fe9c879..000000000000
---- a/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
-+++ b/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
-@@@ -3145,9 -2924,8 +3145,9 @@@ static const struct of_device_id ili988
-  	{ .compatible =3D "wanchanglong,w552946aba", .data =3D &w552946aba_desc =
-},
-  	{ .compatible =3D "waveshare,7.0-dsi-touch-a", .data =3D &waveshare_7inc=
-h_a_desc },
-  	{ .compatible =3D "ampire,am8001280g", .data =3D &am8001280g_desc },
- +	{ .compatible =3D "mingjun,mj070bi30ia2", .data =3D &mj070bi30ia2_desc },
-- 	{ .compatible =3D "raspberrypi,dsi-5inch", &rpi_5inch_desc },
-- 	{ .compatible =3D "raspberrypi,dsi-7inch", &rpi_7inch_desc },
-+ 	{ .compatible =3D "raspberrypi,dsi-5inch", .data =3D &rpi_5inch_desc },
-+ 	{ .compatible =3D "raspberrypi,dsi-7inch", .data =3D &rpi_7inch_desc },
-  	{ }
-  };
-  MODULE_DEVICE_TABLE(of, ili9881c_of_match);
-
-Should I resend?
-
-Best regards
-Uwe
-
---6wmesjc76ke5t6xp
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmshDr8ACgkQj4D7WH0S
-/k6dIQf/dqWzmDeji8JGZBvyjBa4oTxO1dVRYHJLIBq2+K71lQ11B3wfKHoSHWLU
-89Eop+UNFSjGDW1yJPWMBtPDFDvyrJEZCdGkEbc6ho5rs+LFQz/ouBzgUrhSoBzt
-n1fq9qNS6KoGD0M3Q4+9rWm7/io9jmhQM62qEZuBIOugDdoOPPN/GdYDX04VAYMp
-NqlV8tBh00aUGjn4++UFXPboedKuk/Lc21fYDBr96+URWiFQn0g4KoUeUU9Qhyfp
-m0Es/A21O36hxMxPjL4ihctWe2oiBP1szPl7BEuUhWmFlS441V0nvI/8poJs1auj
-Ct9cPMsWIsbZpnCWKv3TSrkkMQhM8g==
-=0HY4
------END PGP SIGNATURE-----
-
---6wmesjc76ke5t6xp--
+>
+> amdgpu_ring_set_fence_errors_and_reemit() leaves ring->guilty_fence and
+> ring->ring_backup_entries_to_copy unchanged after re-emitting a ring so
+> that amdgpu_ring_backup_unprocessed_commands() can detect a second timeou=
+t
+> of the same fence and stop replaying:
+>
+> drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c:amdgpu_ring_backup_unprocessed_=
+commands() {
+>         ...
+>         ring->ring_backup_entries_to_copy =3D 0;
+>
+>         if (guilty_fence && ring->guilty_fence =3D=3D guilty_fence) {
+>                 ring->guilty_fence =3D NULL;
+>                 return;
+>         }
+>         ring->guilty_fence =3D guilty_fence;
+>         ...
+> }
+>
+> When a soft reset succeeds and the re-emitted command stream times out
+> again before guilty_fence signals, ring->guilty_fence is still
+> guilty_fence. Skipping amdgpu_ring_reset_helper_begin() bypasses that che=
+ck
+> and leaves ring->ring_backup_entries_to_copy at its previous non-zero cou=
+nt,
+> so amdgpu_multi_ring_reset_helper_end() keeps re-emitting the stale backu=
+p
+> in an infinite soft-reset loop. If new jobs were submitted after
+> drm_sched_wqueue_start() at the end of the first reset, their fences
+> advance ring->fence_drv.sync_seq without being backed up;
+> amdgpu_ring_set_fence_errors_and_reemit() then allocates the smaller stal=
+e
+> ring_backup_entries_to_copy DWord count while re-emitting all unsignaled
+> fences up to sync_seq, underflowing ring->count_dw and re-emitting stale
+> commands from ring->ring_backup[0..] for the new jobs.
+>
+> Conversely, if a second timeout runs a per-queue reset first,
+> amdgpu_ring_backup_unprocessed_commands() sees ring->guilty_fence =3D=3D
+> guilty_fence and clears ring->guilty_fence to NULL; if that per-queue res=
+et
+> then fails and falls back to amdgpu_device_ip_soft_reset(), this conditio=
+n
+> sees ring->guilty_fence !=3D guilty_fence and backs up the ring again ins=
+tead
+> of terminating the replay loop. Also, if an engine-wide per-ring reset
+> callback (such as amdgpu_sdma_reset_queue_legacy() or
+> amdgpu_vcn_ring_reset()) fails after calling
+> amdgpu_ring_reset_helper_begin() on a collateral ring with a non-NULL
+> ring_guilty_fence, this condition still calls
+> amdgpu_ring_reset_helper_begin() for ring !=3D guilty_ring and clears tha=
+t
+> collateral ring's backup.
+>
+> --
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261126093417.19=
+2538-1-Jesse.Zhang@amd.com?part=3D2
