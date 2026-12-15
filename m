@@ -2,148 +2,130 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D363606A31D
-	for <amd-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 14:41:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 947C3606A31D
+	for <amd-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 14:41:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=l2qzIS1U
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=EyOm0z4O
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EE1E110FF50;
-	Tue, 15 Dec 2026 14:41:06 +0000 (UTC)
-Received: from BYAPR05CU005.outbound.protection.outlook.com
- (mail-westusazon11010054.outbound.protection.outlook.com [52.101.85.54])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8189B10FD88;
- Tue, 15 Dec 2026 10:52:55 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=LyJo4xQcSWBZUMd9sl5WRysbEKdB8OZBYy1cOJ5KmYJ5MEY9N1YtRS8ak6Kgb0CM/61KTBGIAqRtApEszYgQUB6PvanVw9njlz7C4C3XzGYMAjLcJjs91AOxj6g+ttB/jnXLk6YD3tbhY51eJTfa+qNDO5pT/cmVbKcLlciDIzlKC3GgG6QJsog5BioSvzwyV4pSNP5tWpU+kkPIrmpMWi99MrHVsWQLkfwKL8f2So9TJcUJ3C39CzYqE9MMFXgNKw0gQI/ma2JtdmsFQ9oUsYr3HPJXP2prIKdRdZP2V0WE8XYrFeV7O2LQCJIjdVrIzEoHMHHO4WJR2tnup6q4AA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=UK6I4QAbrQC1VBQuvaIr3xbzgoH06C3IsKUD+eNtblg=;
- b=Jbf4t6jiU0lnZ0kpYsSzqkh1FopekYFd5K591eCtZZ62MxRZZ/g69qzMYT6P0pdDEbw5oTMgI7mWqFeFQDWkGru2ie2Y/IRiAo/Zbsp+pH1d7iYG9sGypY6yL0ls3r3Hm2WV3DfqFhPkuM37giWR5COy5Gn+KB6NfczHL8AQuRXm6M8KzSJ0pUU1Fo8ktEpfotD2XZsIa05GmB7xLeBPjw1JMKH2yvHFz7rGMZurUCtn5UNhs0ko8iMoBNdiav9FUjTQgqyXxNF99XhsE7IpZ30/mF+n6vozdv0IqGM1RihS3x2Co8rBFvXSWeOFClUVzBgOY0bzGzkB2Swxe1rvmw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=UK6I4QAbrQC1VBQuvaIr3xbzgoH06C3IsKUD+eNtblg=;
- b=l2qzIS1UAcyrHa/7LbXj79g6rksz8Ofd4Kws5TIEM/VIY9LYU3Po3q0WHKLUQ8t87DXfBU4b+aMRI8PFKN/bXf8NOQGqMo+IUdH6XIVrrcdshra/c1PVaZu4WceoUfbu+NixeiD0TsdYTrvTdyXFY0u2b9CpSIVnJbFUubE6IziOT5aHhoA4U+I1rnXJdyFBmgSUSv+OIO5tJUYBRGwH/KhOqCCkpRmH2kAyJl0KKNe5e0g07GU4KAWKIAtQzL2SXzLcF5GlgdRNRXW8oJN17eDVam6MVM39eJZtLoS7HYm7bNO70cIgKmk5vHyMfl+bGD5fvPA7gDHsfi93kcq0HQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from SA3PR12MB598757.namprd12.prod.outlook.com
- (2603:10b6:806:52d::14) by SJ0PR12MB6735.namprd12.prod.outlook.com
- (2603:10b6:a03:479::8) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.17; Tue, 15 Dec
- 2026 10:52:50 +0000
-Received: from SA3PR12MB598757.namprd12.prod.outlook.com
- ([fe80::e206:100:5946:a777]) by SA3PR12MB598757.namprd12.prod.outlook.com
- ([fe80::e206:100:5946:a777%4]) with mapi id 15.21.0709.015; Tue, 15 Dec 2026
- 10:52:50 +0000
-Date: Tue, 15 Dec 2026 21:52:44 +1100
-From: Alistair Popple <apopple@nvidia.com>
-To: Jason Gunthorpe <jgg@ziepe.ca>
-Cc: Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>, 
- Matthew Brost <matthew.brost@intel.com>, Dave Airlie <airlied@gmail.com>, 
- Sumit Semwal <sumit.semwal@linaro.org>, 
- Thomas =?utf-8?Q?Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
- Simona Vetter <simona.vetter@ffwll.ch>, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>,
- Dongwon Kim <dongwon.kim@intel.com>, 
- Kevin Tian <kevin.tian@intel.com>, Xu Yilun <yilun.xu@linux.intel.com>, 
- Karl Mehltretter <kmehltretter@gmail.com>, Baolu Lu <baolu.lu@linux.intel.com>,
- Felix Kuehling <felix.kuehling@amd.com>,
- Alex Deucher <alexander.deucher@amd.com>, 
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
- intel-xe@lists.freedesktop.org, 
- amd-gfx@lists.freedesktop.org, linux-media@vger.kernel.org,
- linaro-mm-sig@lists.linaro.org, 
- linux-rdma@vger.kernel.org, iommu@lists.linux.dev,
- Keith Busch <kbusch@kernel.org>, 
- Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
- Sagi Grimberg <sagi@grimberg.me>, 
- linux-nvme@lists.infradead.org, "David S. Miller" <davem@davemloft.net>, 
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
- Mina Almasry <almasrymina@google.com>, netdev@vger.kernel.org,
- Alexey Kardashevskiy <aik@amd.com>, 
- zhipingz@meta.com, treding@nvidia.com, jhubbard@nvidia.com,
- chaitanyak@nvidia.com, 
- Leon Romanovsky <leon@kernel.org>, dkrummrich@nvidia.com
-Subject: Re: [PATCH v3 03/24] dma-buf: Add the SGT DMA mapping type
-Message-ID: <ayEbLxWQcij4iFzS@nvdebian.thelocal>
-References: <CAPM=9txYvRT=bdSk5D56W9Wu5+UnfcGz-8Msj+wOns-XNXw1Ww@mail.gmail.com>
- <20261202013043.GC351887@ziepe.ca>
- <CAPM=9tzBhoM0cdGVZ-d1T8Dgxtmh6K-zXGLqz9JcswXtQ66EDQ@mail.gmail.com>
- <aw-FM7FiJvl3R0El@nvdebian.thelocal>
- <20261202132810.GE351887@ziepe.ca>
- <bc502015-2ed3-4093-b52f-d16973cd53fa@amd.com>
- <axKDZhWtBYRzXJ1P@gsse-cloud1.jf.intel.com>
- <c9fbf0f7-bc4b-44ed-a1dd-093f43bf1f70@amd.com>
- <20261204130114.GI1074888@ziepe.ca>
- <axaQtmrJfVrVCQsJ@nvdebian.thelocal>
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <axaQtmrJfVrVCQsJ@nvdebian.thelocal>
-X-ClientProxiedBy: SY5P300CA0050.AUSP300.PROD.OUTLOOK.COM
- (2603:10c6:10:1fe::9) To SA3PR12MB598757.namprd12.prod.outlook.com
- (2603:10b6:806:52d::14)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 267A310EBCB;
+	Tue, 15 Dec 2026 14:41:12 +0000 (UTC)
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com
+ [209.85.128.50])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E667A10FD0A
+ for <amd-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 09:56:21 +0000 (UTC)
+Received: by mail-wm1-f50.google.com with SMTP id
+ 5b1f17b1804b1-4bc287e4799so5426745e9.3
+ for <amd-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 01:56:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=baylibre.com; s=google; t=1797328580; x=1797933380;
+ darn=lists.freedesktop.org; 
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=cZtLRe86eY/AO55U+HUMNP/0wRxUkPhh8UL+SePyv/0=;
+ b=EyOm0z4OCWDm+w3QJn5RVHGIgXtYqH5dbUm9iZaq47yMvVnUjxjlE6P5pRDitM8CyG
+ zzkN0C78s04F2FnI06NrxhdD4WK8PcQSHn9sGE7rJ1Yj8aeg27BGa/0fD+UgUlrxgK+W
+ TXS2IZxhoDs1QRZrV1VKoR3b7WvNK2wXUgyGFEt6JVjEi+CCJh5c7noJ6+6QUA+UCeKo
+ kjUZWC+B5l9y0UVP8BR8K5867MswbmjKa/lx+6GQnCQkn6bpw65NyB4Qjo2akHz5Wn4g
+ jrp+cFyQAols2Zhb2RZKofMIRBc0X2o7YtFq4yV/28Or7sKKRagenrka6UuTkMfujuro
+ urbQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797328580; x=1797933380;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=cZtLRe86eY/AO55U+HUMNP/0wRxUkPhh8UL+SePyv/0=;
+ b=0VdGEqbzMlmhXft9o9mQXYG3wB1/ZZXSuSQK5K4K6LR2TgYuQXygf/PIwmNyjg2XeL
+ 0EgCYoQRLIVL3NNRdq0BuG8Tlk2CTdB4MDXeXdAyphODDkOdbVe6ziYq6xKo+PYKo9Zk
+ MZHnCwkU1HAa9QPTgmK7CjOmk3XZHeB7IuiX5GCrf3wg+RbCA34/AaqqA3KIdYAFPx5e
+ fRilLahWBsQxZLfyX3E0z0xNLsWxHil1uw2EJml3PmuwvtIK5V4ACR7NSaZXN8n/IsBG
+ 4Yv3phWGPHdE3DbI/3fSZuWb+fx10lS98RN3/IQ9OvbfP4/53W5i0LYiga2AJ+JH5/EP
+ z9IQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErHXACl4a8ATdwmN7QacBqdmhDuXyNAE83RBfZ4xR0aqRrPdMHNOs906fCrPRttCBhDn35ej7/so@lists.freedesktop.org
+X-Gm-Message-State: APuU4Z+08ztopv3UtldeHzWezuECvxt8ZsHTL1c2xon4io/RLtzGhAMZ
+ pBXEV9PgNFFC9rPw/HIaQwmSSfqWSXg1JeL4/kGt3TUrycqlneZb4c15uz1i+hOClw4=
+X-Gm-Gg: AZFdTZdsZ72V+uJY7pkB1BpiL5USvwB4s6F2CzoDBCtDgxr0hYmc8+h9VCeYPSDh6fV
+ tbDP93RXhMaJJXKIQpp2HM/+OGBSGvDqer0u/9URvEoSJ16PzP1JIoEwWdo/9EUZbWTlPqc83o6
+ E3wE+57SO4AQ4YxUfSQmAVeKr/Ilnr+ImdyppjKqRN1N832XIpRERrMH9pnkVGi+KFVcic2fhys
+ AGU9na9HjTwQlz7tz6THuyqVpr4n5Dv1x5fHEa7edhXJv6aexXYl4/O4YwjN2+D7eydkebZKflw
+ Kb2QhFDdLhVa2pkXGR0YL+WIn62SnaKNhduria76cpQzb8cdpyRPvsTnhdZlNiDtCF+RHd+REC2
+ gwlea3FFBFMngSNutb2pjFTdZqgoQEyIjE2gPpEMBE15/AFiiJB/G5QvzSO6XiXOdq9AYzHmoz2
+ SLOBsN4svMy1hv3ybSQXzwbXvEV5o6diLveDqL6Eg49vAGHZfmtyj81bJgTROYoqrIfPqytyT77
+ Qc7IUODy+cDF9HjxKyg0p8z9t8CAjXA+PgZY+N4C5o42NWzpozwDvlfkXXx6FpowyGTF+mCT2zd
+ 8MvyxISZDwwMbtgKxPVWHxzp046WSKtzbcVYalcISIAUZsNQXp5L7gPG7FUpWFwbIf9ycTwJ5Zr
+ my/PjvVZS0eYG/LfNzFZ+sitr05lIiFYbCvBbnQ==
+X-Received: by 2002:a05:600c:4e08:b0:4bc:2d18:a4a with SMTP id
+ 5b1f17b1804b1-4bc368921aamr162845455e9.18.1797328580188; 
+ Tue, 15 Dec 2026 01:56:20 -0800 (PST)
+Received: from localhost
+ (p200300f65f125a087f80a665a2553fee.dip0.t-ipconnect.de.
+ [2003:f6:5f12:5a08:7f80:a665:a255:3fee])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bd897ce769sm91013855e9.15.2026.12.15.01.56.18
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 15 Dec 2026 01:56:19 -0800 (PST)
+Date: Tue, 15 Dec 2026 10:56:17 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: Alex Deucher <alexander.deucher@amd.com>, 
+ Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
+ Lijo Lazar <lijo.lazar@amd.com>, 
+ Mario Limonciello <mario.limonciello@amd.com>,
+ "Mario Limonciello (AMD)" <superm1@kernel.org>, 
+ "Yo-Jung Leo Lin (AMD)" <Leo.Lin@amd.com>, Hugo Sales <hugo@hsal.es>,
+ Wentao Liang <vulab@iscas.ac.cn>, Zhigang Luo <Zhigang.Luo@amd.com>,
+ Srinivasan Shanmugam <srinivasan.shanmugam@amd.com>, 
+ amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ Marcus Folkesson <marcus.folkesson@gmail.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Jessica Zhang <jesszhan0024@gmail.com>, 
+ David Lechner <david@lechnology.com>,
+ Kamlesh Gurudasani <kamlesh.gurudasani@gmail.com>, 
+ Alex Lanzano <lanzano.alex@gmail.com>, LiangCheng Wang <zaq14760@gmail.com>, 
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+ Dave Airlie <airlied@redhat.com>, 
+ Jani Nikula <jani.nikula@intel.com>, Kees Cook <kees+treewide@kernel.org>, 
+ Michael Walle <mwalle@kernel.org>,
+ Dario Binacchi <dario.binacchi@amarulasolutions.com>, 
+ Linus Walleij <linusw@kernel.org>, Jagan Teki <jagan@amarulasolutions.com>, 
+ Iker Pedrosa <ikerpedrosam@gmail.com>, Lyude Paul <lyude@redhat.com>, 
+ Danilo Krummrich <dakr@kernel.org>, nouveau@lists.freedesktop.org, 
+ Dave Stevenson <dave.stevenson@raspberrypi.com>,
+ =?utf-8?B?TWHDrXJh?= Canal <mcanal@igalia.com>, 
+ Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>,
+ Jocelyn Falempe <jfalempe@redhat.com>, 
+ Yongbang Shi <shiyongbang@huawei.com>, Tian Tao <tiantao6@hisilicon.com>, 
+ Xinwei Kong <kong.kongxinwei@hisilicon.com>,
+ Sasha Finkelstein <k@chaosmail.tech>, 
+ Andrzej Hajda <andrzej.hajda@intel.com>, Robert Foss <rfoss@kernel.org>,
+ asahi@lists.linux.dev, 
+ linux-aspeed@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org,
+ imx@lists.linux.dev, 
+ linux-riscv@lists.infradead.org, etnaviv@lists.freedesktop.org,
+ linux-samsung-soc@vger.kernel.org, 
+ intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
+ imagination@lists.freedesktop.org, linux-mips@vger.kernel.org,
+ lima@lists.freedesktop.org, 
+ linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org,
+ linux-amlogic@lists.infradead.org, 
+ linux-arm-msm@vger.kernel.org, freedreno@lists.freedesktop.org,
+ virtualization@lists.linux.dev, 
+ spice-devel@lists.freedesktop.org, linux-renesas-soc@vger.kernel.org, 
+ linux-rockchip@lists.infradead.org, linux-stm32@st-md-mailman.stormreply.com, 
+ linux-sunxi@lists.linux.dev, linux-tegra@vger.kernel.org
+Subject: Re: [PATCH v1 0/9] drm: Improvements around device-id arrays
+Message-ID: <ayEMMoFKaPA4fFuW@monoceros>
+References: <cover.1795002467.git.ukleinek@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA3PR12MB598757:EE_|SJ0PR12MB6735:EE_
-X-MS-Office365-Filtering-Correlation-Id: cbf9de5f-82c8-41d7-1b43-08df5a998fbf
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|366016|1800799024|376014|7416014|18002099003|22082099003|10067099003|261009223027099003|261021135927099003|261021121427099003|261102130727099003|261102123227099003|261026140227099003|261028144727099003|261026121527099003|261022105027099003|11063799006|4143699003|56012099006;
-X-Microsoft-Antispam-Message-Info: 7OmJD5aKzCiROMh8ZsNHYOc8O/UlSYI4YNXspSLXrU0k/9N+JCDwBqtXqvJ0ESYNZGc78GBpyoUQUcNilf9Fthz61eygvXtgzsdtY/v6rWGP/5h/EuiDdxpd1ISZ1mKbcsXtcelszgWqTVLWSVMYA+S8H3p6q5nsJairmS6RESrzoXdFpyoKrwAcm8x4JQplNZ/DkUhj9TOqXtLJQhs1a7zQi53uUU0jkf/rc5SnPKTxDmcUOLb7mGnAyloUvsCEKQAXJEXOIG6907bNsOym/uAdmROlNOIKaJa5bgYtd7pCHkl6eWXGa6Wcj1ZjpvchAXS48SDw0zHodDROuEQng4L+AkMipXlYxjSnEABX5F27Dz6zCUGlP/LlBzU3pqi0RXuy6Q+b7bcxPgDpM0iDU2qfVlapDs60K50uKhDBPQrK+e0Teo499MMH7/PGxcROjfr+ISaC42TxgfX/RZF1gb32fsrQpC0OGb0RnetdsHjMLyPLRdD6m1Vt5uRvu+pEeGYzbZ4AHPAe3eT8uV/omWhd4Jsl25t/5HrXsVC8unnZb91i6RWsII8ajV4iMAIrtVHhhPzVTv391dmlZSE5j/w2Vwj3CbYG6j31ee4RDknXOhBJt71GUtnZC8c6ArE9svgCPnaUHOMzMLDkJMXuPy6Bjqj721n/R80X8u5mwaI=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:SA3PR12MB598757.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(7416014)(18002099003)(22082099003)(10067099003)(261009223027099003)(261021135927099003)(261021121427099003)(261102130727099003)(261102123227099003)(261026140227099003)(261028144727099003)(261026121527099003)(261022105027099003)(11063799006)(4143699003)(56012099006);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?+jYM4s78VefKAuXRKEPryb0JRg8dzbNdpiEvL6c3+H10PQyM9hg1W4hUXt?=
- =?iso-8859-1?Q?oO/nTiDSHSeaG3S0gDvZlVEQZesbiDS8lvokk5pOaMY21RaZOqZ2tIiZ+t?=
- =?iso-8859-1?Q?XLj9528JubaI6MsK6gzyWQC1P8TxYuzyZ86LLSlWgMzNTWZ1YsiKYuU1e5?=
- =?iso-8859-1?Q?AyL1cW0iL2r76vtxKi1ge/tgD9WxGX0+aawRJ9qXC/x8ztxvk+eOYrqh81?=
- =?iso-8859-1?Q?wl6MOixM0eA/QFwbul5s2rJdkSHY/T6alAiDTS8LF2DrZa/tEH3AFlvXnW?=
- =?iso-8859-1?Q?rl8VI2ChpbP8MMH5TqUmghOdRTti9oE2g0HvBgsuHMZcf/pJzceijWS++4?=
- =?iso-8859-1?Q?/B0HKuiMBI7Y1OfgFe7cQFniKjZ8UV7ipy8vy3EPdZ1S7kOQ7D3f+F3p2z?=
- =?iso-8859-1?Q?Q9+iS/lukBzjD1sD8mysNno5oQSm1hcP3yP0zYlPA0bzWpnFFefbeRJ5zd?=
- =?iso-8859-1?Q?9C6MSLJRdBeJYLftOCopwAgUMpizu0SmQOGJJTAFLsTfOFhjAIaxypHeZi?=
- =?iso-8859-1?Q?PgRD5BRS5xEup4ICgXALip6aEoqK+HEV2ibD0hMAeZtbm0LqsVvmVpfUSl?=
- =?iso-8859-1?Q?a34yI3+N4Y/dztaWfFnN3Y5oBDbP8dGAXvJ7Qe8F73JBwf8tk4hPHoiuqy?=
- =?iso-8859-1?Q?v8Wt9WmASbz13i2Ul0VuDp2skGqqHKWBG38hIU8ChKR0mTGeemQBQDDqSb?=
- =?iso-8859-1?Q?jwtGIryNzo3e0viGyJeXxpMchbnnPKONL/qmI36KyzOT8B9CUNWc35G28E?=
- =?iso-8859-1?Q?b6DQcFKIX8aqiiJ2FCnyepNB8Kj9eWlRO+TN1WywfhcFhEiRcHQRsWWHv8?=
- =?iso-8859-1?Q?OyGZZtSl+N8xsbyANAy20uS63TKJj2UuqJK+7JcpN1uNxQ590/wnSxCJTd?=
- =?iso-8859-1?Q?97Kfx/HobQkEcaKzOGN7GuPzbNwbANgCSZyU9DAe5ZEyZIFQrgLhC+hC1/?=
- =?iso-8859-1?Q?RdwZXBdyJQ4orMCPiel0xVxjXAjEX/L90lSAIAGMg7PnN0rl+4m79cusw/?=
- =?iso-8859-1?Q?a9oRVzMc3KFOODdd/yNOWSBwQOM9jOd2VVXUFw0v5tbeois63m3JlZW2oj?=
- =?iso-8859-1?Q?gpcuB/uQ2HgyTn0zJxFKjQV/iuRtv8o/8kVIN/WPIPCjPR2ZPW4FxRjIKu?=
- =?iso-8859-1?Q?EEabQ0oy2PGTT/N07RjL2kvoas/NsMR6oYbt28eIIT+EzKUF842F5ifZXt?=
- =?iso-8859-1?Q?3rKUq00y6uzVNx4A5W1J5aVzd6x8P4Aupvx5ZukpOLH7lKSs/xcFPrpXhb?=
- =?iso-8859-1?Q?4ICOtOEe01Pp4d3Dc0X7x/AmoMyRGsVNGimvBhe+0pYS8JbBAZoT/pfQ5h?=
- =?iso-8859-1?Q?Kbu6PE59t+GJp+lh108opj7+ajHAkCX7P0D54uVeeMuB14t06p/a+InLZX?=
- =?iso-8859-1?Q?swNX5lwDTy4Z9PUdWgW5oC7KjaB/7tJM8UAjGrwt8s4KCfzWHuQky/cZqW?=
- =?iso-8859-1?Q?Xlr3Pe45KK0YX+HJAjsxqk05cHU0l62uRu7vsgBerQmBtRfV3yrajsEP3s?=
- =?iso-8859-1?Q?/JV6q125Bux0ZRFHwZPa454MCrEMo91nbzVGFwyIr7I5um4DJY/SSkFzrf?=
- =?iso-8859-1?Q?lwc7PvnNVY5qSVWqse7P2wuKmFk0ng1iAdXqV7UEZ+6pW56rP8NE2QAKNj?=
- =?iso-8859-1?Q?Yk7wNavP/QHV0BGd8onu0XOSegOPFi16+L8QQPE0HNlalHPHdG8TXD4DTJ?=
- =?iso-8859-1?Q?jJwit9/PDXersFkNHibtY9s2mkZuK1TDj9i2z2UyDymUkqeBgRkY8ji/7O?=
- =?iso-8859-1?Q?+UfMguChtCBuSpbLLj7LbUWAfLUjNVQGY0t9ZrgMzstEoQd2mLXpzXOhJQ?=
- =?iso-8859-1?Q?5R1FvRbwhA=3D=3D?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: cbf9de5f-82c8-41d7-1b43-08df5a998fbf
-X-MS-Exchange-CrossTenant-AuthSource: SA3PR12MB598757.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 10:52:50.0776 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: KGfdfJDoJvLgYi06LhM/f6btBDAqE98MApd5vQpCvV5eGiQFk9ZVOUS3AEdhzhLM9pV9Yd1O+aNEZs9GNLkNlg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR12MB6735
+Content-Type: multipart/signed; micalg=pgp-sha512;
+ protocol="application/pgp-signature"; boundary="6wmesjc76ke5t6xp"
+Content-Disposition: inline
+In-Reply-To: <cover.1795002467.git.ukleinek@kernel.org>
 X-Mailman-Approved-At: Tue, 15 Dec 2026 14:41:05 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -155,51 +137,99 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-12-07 at 22:15 +1100, Alistair Popple <apopple@nvidia.com> wrote...
-> On 2026-12-05 at 00:01 +1100, Jason Gunthorpe <jgg@ziepe.ca> wrote...
-> > On Fri, Dec 04, 2026 at 11:29:13AM +0100, Christian König wrote:
-> > 
-> > > In the meantime we had a call with a couple of people and that
-> > > helped quite a bit to exchange the different views.
-> > 
-> > Personally I hope we are close to a breakthrough, everyone has put in
-> > a lot of effort to understand each position in this last few weeks, so
-> > thanks to all for that
-> 
-> Appreciate the effort from everyone over the last few weeks. I think we figured
-> out a path forward. In the end I think most of the issues revolved around code
-> organisation and what bit of the stack does what.
-> 
-> Specifically Dave and Christian wanted to avoid any middle layers as this has
-> been problematic for DRM previously. So this will require helper libraries to
-> be called by exporters to decode an opaque importer context/type and map it.
-> Exporters will need to be updated to support each specific type, but this was
-> largely seen as a feature.
-> 
-> Things like physical addresses and IOMMU domains will be isolated from
-> importers/exporters by way of the helper libraries.
-> 
-> In terms of where the helpers live this wasn't fully settled, although Christian
-> indicated he'd be willing to consider putting them in drivers/dma-buf so long as the
-> appropriate experts for each type were listed in MAINTAINERS.
-> 
-> > Waiting to hear the readout from the call..
-> 
-> Hopefully I captured everything accurately, but Dave/Christian if I didn't or if
-> I missed something please don't hesitate to add corrections. The next steps are
-> for me to post a new revision of the series that implements what was discussed.
 
-I ended up changing the title because it was quite a bit different from what was
-posted here previously. In case anyone missed it here's the link:
+--6wmesjc76ke5t6xp
+Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v1 0/9] drm: Improvements around device-id arrays
+MIME-Version: 1.0
 
-https://lore.kernel.org/all/20261211-dmabuf_shared_buf-v1-0-7bb2331c1de5@nvidia.com/
+Hello,
 
-It's still a bit rough, but I think it implements most of what was discussed.
+On Wed, Nov 18, 2026 at 01:08:07PM +0100, Uwe Kleine-K=F6nig wrote:
+> the motivation for this series is the wish to replace .driver_data in
+> various *_device_id structs by an anonymous union. See
+> https://lore.kernel.org/all/cover.1780048925.git.u.kleine-koenig@baylibre=
+=2Ecom/
+> for the idea behind that and the added benefit.
+>=20
+> This bases on top of yesterday's next. (Note:
+> https://lore.kernel.org/all/cover.1794469153.git.u.kleine-koenig@baylibre=
+=2Ecom/
+> is also needed for my quest, but this is orthogonal to this series.)
+>=20
+> I didn't split the patches per driver or maintainer team, and I hope I
+> don't need to because that is quite some effort for very little gain.
+> I'm happy to provide a stable branch for the unsplit series if desired.
+> For that I'd rebase on top of v7.4-rc1 in the hope that there aren't too
+> many changes that were introduced after that point that need adaption
+> here.
+>=20
+> All but the last patch is necessary to progress with the quest pointed
+> out above. If you consider the last patch churn, that's fine for me,
+> just drop it then.
+>=20
+> I didn't add everyone to Cc: who was emitted by get_maintainer.pl to not
+> trigger mail server limits. Even only keeping maintainers and lists was t=
+oo
+> much.
 
- - Alistair
+I got mostly positive feedback for this series, only some concerns about
+patch #9 that I don't care about much (the patch, not the concerns) and
+which also isn't needed for my quest described above. What is the
+maintainer opinion here? Should these go in all together? Or should I
+prod the respective submaintainer given that the patches #1 - #8 have no
+interdependencies? Would you prefer a pull-request?
+
+The series isn't applicable to next-20261214, due to commit
+86808ff9b455 ("drm/panel: ilitek-ili9881c: add Mingjun MJ070BI30IA2").
+The conflict is simple to resolve:
+
+diff --cc drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
+index 0854c4cf7ebd,bdbe1fe9c879..000000000000
+--- a/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
++++ b/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
+@@@ -3145,9 -2924,8 +3145,9 @@@ static const struct of_device_id ili988
+  	{ .compatible =3D "wanchanglong,w552946aba", .data =3D &w552946aba_desc =
+},
+  	{ .compatible =3D "waveshare,7.0-dsi-touch-a", .data =3D &waveshare_7inc=
+h_a_desc },
+  	{ .compatible =3D "ampire,am8001280g", .data =3D &am8001280g_desc },
+ +	{ .compatible =3D "mingjun,mj070bi30ia2", .data =3D &mj070bi30ia2_desc },
+- 	{ .compatible =3D "raspberrypi,dsi-5inch", &rpi_5inch_desc },
+- 	{ .compatible =3D "raspberrypi,dsi-7inch", &rpi_7inch_desc },
++ 	{ .compatible =3D "raspberrypi,dsi-5inch", .data =3D &rpi_5inch_desc },
++ 	{ .compatible =3D "raspberrypi,dsi-7inch", .data =3D &rpi_7inch_desc },
+  	{ }
+  };
+  MODULE_DEVICE_TABLE(of, ili9881c_of_match);
+
+Should I resend?
+
+Best regards
+Uwe
+
+--6wmesjc76ke5t6xp
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmshDr8ACgkQj4D7WH0S
+/k6dIQf/dqWzmDeji8JGZBvyjBa4oTxO1dVRYHJLIBq2+K71lQ11B3wfKHoSHWLU
+89Eop+UNFSjGDW1yJPWMBtPDFDvyrJEZCdGkEbc6ho5rs+LFQz/ouBzgUrhSoBzt
+n1fq9qNS6KoGD0M3Q4+9rWm7/io9jmhQM62qEZuBIOugDdoOPPN/GdYDX04VAYMp
+NqlV8tBh00aUGjn4++UFXPboedKuk/Lc21fYDBr96+URWiFQn0g4KoUeUU9Qhyfp
+m0Es/A21O36hxMxPjL4ihctWe2oiBP1szPl7BEuUhWmFlS441V0nvI/8poJs1auj
+Ct9cPMsWIsbZpnCWKv3TSrkkMQhM8g==
+=0HY4
+-----END PGP SIGNATURE-----
+
+--6wmesjc76ke5t6xp--
