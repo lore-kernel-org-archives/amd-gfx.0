@@ -2,62 +2,62 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99B49606A31F
-	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 09:39:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48937606A31F
+	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 09:39:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=X7UOK/9W
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=b0UYcCAs
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0C02811266F;
+	by gabe.freedesktop.org (Postfix) with ESMTP id DBFF5112672;
 	Wed, 16 Dec 2026 09:39:30 +0000 (UTC)
 Received: from mail-oo1-f70.google.com (mail-oo1-f70.google.com
  [209.85.161.70])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 820D6112338
- for <amd-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 21:54:20 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 23CFE10EDA7
+ for <amd-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 21:54:16 +0000 (UTC)
 Received: by mail-oo1-f70.google.com with SMTP id
- 006d021491bc7-71be335b7dfso1524623eaf.2
- for <amd-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 13:54:20 -0800 (PST)
+ 006d021491bc7-71e03f31ff9so579021eaf.0
+ for <amd-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 13:54:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797371660; x=1797976460;
+ d=google.com; s=20260707; t=1797371655; x=1797976455;
  darn=lists.freedesktop.org; 
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=k2SgRDAlEJngUqG5GO8lGZjXdvd0VgL/0PWiXW3PX8Q=;
- b=X7UOK/9WDqq49WemLBIO34Nau6FTQl34OQNMSIaxxVkIM+/Rzmz9GyYF0l0O1LhI+e
- U66K3eU4GZD6E77MhW94kjXTh5FtdbDDgFY4A8Et1m9p1054GC6vUc+zdkVY6OzCpB81
- BHOOzYJs3qmfJXHB6KPzw2sef23SqGFU2MtB1v0sYULw9f+5oU1Z2aXPF9vNzKWBAnUB
- Td6naJyb0zAwAa9mnqPmIIQHBMdsy1Qsz0mN/qEJsXIpKdEqa4B/gsjSC+L3ISqvSjGI
- N3VVivkaJ7UAc1n0ufFFaha1YMF/Ss7qwkjc4+WjkFEoFxbTbboBnjtmXKLuwgcsLUY4
- 4guw==
+ :content-type; bh=lH7sBEhqukvQbkH3vyaRtfKbhAO/+/twS1jW69TTNyE=;
+ b=b0UYcCAsx4DYJUi0hSje+l2ow+E3wkmRap5RMZrGvV8w0wi1bBmJCLvjEAUeqJjjrs
+ zIhDoKgj/jxraWin8+HJaGcigD9zY0U887QkgLxa3lbZmi1mku1jYsAJOJQrimzCKZHS
+ qj38uzJ4zqGqJD2wxCnECCkRJjqvixZHIZniIqPAeJ8JhTNJnZAvK45bowcDb+PZX/Qx
+ v3f1V9MgwVtq+qNjugfTgIO8RUFcsFFI1oLq8Z2aWekQVxfQeAeqw9aJ52a2zJoXEuwt
+ I66lSZnAmNpleRF0SkeNycKQH5PT3CHyY5F6aFBQzYLEpW0lLZS9z86UFogvZmraVNsc
+ 52Ew==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797371660; x=1797976460;
+ d=1e100.net; s=20260707; t=1797371655; x=1797976455;
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=k2SgRDAlEJngUqG5GO8lGZjXdvd0VgL/0PWiXW3PX8Q=;
- b=EbdQbF/FBZgUL+vG495X30JFZ3RZlNTW7e39E3Mbf5LvQ0SgFsqbPSHz3GxvaAGRMS
- CE1QLLZBtRH4yI5qLuRvcptbSn5FehGlc+fVh7IAeR5PEq9vEqo9meDTORy/oV2WSBJz
- iqSZ7kpiReuze3H1AkYuJ+POAyimdR9KExjmds9cwXyhyvbmxJKM9dq/C4goYfuYgpnk
- 0ELHHtMbDgpNrGhGT8RMAu5ssj1fh1bqcYuY2ika4t/dpKk+ne7nfi/JgO/l+Xp0IbjW
- VFGSxmvBT/PiKjWWzowSqS7/PZztl2kODikrB3igt+T84fbw3uOBoegOnsvwmeI04wE2
- Ur5Q==
-X-Gm-Message-State: AB4q+uHcBJSa8F/Wkz29IdUikvNsVR8zkB71QIAux9KGQfTjwGlnpRtm
- x36FXeSmwZ/Ng1h7MM6GXQ+PG9p04tWa1QSBQ6pxFd0gEpJuoSSELtma3Rka4629hosysh+r9l4
- pmsQhbyexOwK8Uk9hPBRUA7+nwbWLG5Uovq1cTAM9VZtq8c/Q8un1yEJkCkvfz5LBekYnJ8rYVp
- GjQyGwj9WXOwr7q+o7FjqI2jW4ZjdBxyZ0oh+3XYBsNyT4RWXwKg1DcGHK
-X-Received: from iocou32-n2.prod.google.com
- ([2002:a05:6602:c320:20b0:9e0:f302:3530])
+ bh=lH7sBEhqukvQbkH3vyaRtfKbhAO/+/twS1jW69TTNyE=;
+ b=hl5OrKU8B8jQN6Lh7206J7PctNf4/ssfrxPDI75qcty5eChD7X9UAOohZiJhUCdAvs
+ btI+uT/bH9xJWZ6hUdWbzN3mapKJAbRZlxwtsgKbgBlKn9rUQuIAZ4NvxVMzNhyDVgkR
+ /ddMXYLw4VHCLLwZo/Ctx+E/gXL1kSIroddHQpj3RXCLr5qJJnYBj1dBXKvYnlidXzN6
+ Ut/43MwKvoapb5OxVILC5Mi5qb0TwozvbeSih1Sw2/UWxyWFnLQQTMLBdnZF7cTZ96WU
+ fe2fYK6PhKxV+YE+l3d3Bfqxn2jwpr7kjpEGogcyk/e9Tp7btHUz/DtQJEQE9EJmNE4y
+ M4Wg==
+X-Gm-Message-State: AB4q+uF3ZpK0wcIecw7ry0AilT4732rH0IQK4tInKk2VplR6GrWV0Q63
+ z1r7bXCb/lCClYFez4bhdDgehoooDIA7caOmelxG64q8kgoxA7M8Rc5loCoq9UaSJ5BfcLrI7Jo
+ JcL1UhrA19qN3AlJKjd3as1G/cx07Qu8tGB7ZTwyuW79oRNlgbDI8ocn0bh9byHLcSP+cbNwOLf
+ WiDirlYArYSlgdNdD0He0vhW5vuXin7f49VXfCQq9XuEA+CCE5pieILsxv
+X-Received: from iobfj5.prod.google.com ([2002:a05:6602:645:b0:9eb:59fa:ac28])
  (user=dmatlack job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:4207:b0:71b:2e57:16ee with SMTP id
- 006d021491bc7-71f6d180e11mr404002eaf.64.1797371659346; 
- Tue, 15 Dec 2026 13:54:19 -0800 (PST)
-Date: Tue, 15 Dec 2026 21:53:55 +0000
+ 2002:a4a:da45:0:b0:71b:16dd:fc29 with SMTP id
+ 006d021491bc7-71f6b7527e5mr347806eaf.68.1797371654879; 
+ Tue, 15 Dec 2026 13:54:14 -0800 (PST)
+Date: Tue, 15 Dec 2026 21:53:51 +0000
 In-Reply-To: <20261215215406.985352-1-dmatlack@google.com>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
 References: <20261215215406.985352-1-dmatlack@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261215215406.985352-10-dmatlack@google.com>
-Subject: [PATCH v3 09/20] PCI/ASPM: Save LTR state in the saved config store
+Message-ID: <20261215215406.985352-6-dmatlack@google.com>
+Subject: [PATCH v3 05/20] PCI: Add an offset-indexed saved config store for
+ capability registers
 From: David Matlack <dmatlack@google.com>
 To: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
  linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
@@ -98,114 +98,607 @@ X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Save and restore the LTR maximum latency registers through the per-device
-saved config store instead of a private pci_cap_saved_state buffer.
+Extend struct pci_saved_config so that it can hold capability registers
+as well as the configuration space header, indexed by the offset of each
+register in configuration space. Registers beyond the header are
+reserved during device setup, and their values are allocated in one
+piece once every capability has been initialized.
 
-Reserve the DWORD by its configuration space offset during device setup,
-in pci_reserve_ltr_state(), and keep accessing the registers a DWORD at
-a time because some devices only support DWORD access to them.
+Today each capability that has state to preserve across a reset owns a
+separate save buffer, allocated by pci_add_cap_save_buffer() and found
+by capability ID. The layout of each buffer is private to the code that
+saves and restores that capability: a dense array of whichever registers
+that code happens to save, in whichever order it saves them.
 
-No functional change intended, other than dropping the per-capability
-error messages.
+That has a few consequences:
+
+  - Each capability allocates its own buffer, at ten call sites (plus
+    one hand-built by a quirk) that can each fail independently. Four
+    of them (AER, DPC, PTM, TPH) ignore the failure, and the save paths for
+    those capabilities return quietly when the buffer is missing, so
+    nothing in the PCI core reports which capability was left unsaved.
+
+  - The layout is defined by the kernel rather than by the device, so it
+    changes whenever the core starts or stops saving a register.
+
+  - Nothing ties a saved value back to the register it came from, so
+    the buffers cannot be handed to a different kernel, e.g. across a
+    Live Update.
+
+Reserve registers by configuration space offset during device setup
+instead. Reserving a register sets a bit in a per-device bitmap with one
+bit per DWORD of configuration space, so a register's position in the
+store follows from its offset, and whether it is saved is recorded in
+the bitmap. The bits for the header are always set, so the bitmap
+describes everything that is saved for the device. The header itself
+stays embedded in struct pci_dev and is looked up without the bitmap, so
+it is saved and restored even if nothing else can be.
+
+Size the bitmap from pci_dev.cfg_size and allocate it at the start of
+pci_init_capabilities(): 8 bytes for a device with 256 bytes of
+configuration space, 128 bytes for one with 4096. cfg_size is final by
+then. pci_setup_device() sets it and runs the early fixups, and
+pci_device_add() runs the header fixups, before calling
+pci_init_capabilities(). Allocate the values for the reserved DWORDs at
+the end of pci_init_capabilities(), once their number is known. struct
+pci_dev grows by 24 bytes on x86_64 (2480 to 2504), not counting the
+bitmap and the values, which are allocated separately.
+
+Either allocation can fail. Report it once, with pci_err(), and leave the
+store unavailable: reservations then fail with -ENOMEM, nothing beyond
+the header is saved, and the header is still saved and restored. Add
+pci_saved_config_available() so that callers of the accessors for saved
+capability values, which WARN if the store is missing, can check for
+that once.
+
+Save registers a DWORD at a time, since configuration space reads have
+no side effects, but restore them at their own width: neighbouring
+registers within a DWORD may be RW1C or may not tolerate being written,
+e.g. PCI_EXP_DEVCTL and PCI_EXP_DEVSTA share a DWORD. Access saved
+values with READ_ONCE() and WRITE_ONCE(), so that a reader never sees a
+partially updated DWORD, but add no locking: callers serialize updates
+to a given register as they did before.
+
+Refuse a reservation that runs past cfg_size with a one-time pci_warn(),
+since the offset came from the device, and remember that the device's
+saved state is incomplete. WARN on other misuse, such as reserving a
+register before pci_saved_config_init() or accessing one that was never
+reserved, which indicates a kernel bug.
+
+No capability uses this yet. Subsequent patches convert them one at a
+time, after which the per-capability buffers are removed.
 
 Signed-off-by: David Matlack <dmatlack@google.com>
 ---
- drivers/pci/pci.c       |  8 +-------
- drivers/pci/pci.h       |  1 +
- drivers/pci/pcie/aspm.c | 28 +++++++++++++---------------
- 3 files changed, 15 insertions(+), 22 deletions(-)
+ drivers/pci/pci.h          |  16 ++
+ drivers/pci/probe.c        |   7 +
+ drivers/pci/saved-config.c | 381 +++++++++++++++++++++++++++++++++++--
+ include/linux/pci.h        |  23 ++-
+ 4 files changed, 408 insertions(+), 19 deletions(-)
 
-diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
-index c8884ce2d2f6..555f6fb9ffb2 100644
---- a/drivers/pci/pci.c
-+++ b/drivers/pci/pci.c
-@@ -3779,15 +3779,9 @@ int pci_add_ext_cap_save_buffer(struct pci_dev *dev, u16 cap, unsigned int size)
-  */
- void pci_allocate_cap_save_buffers(struct pci_dev *dev)
- {
--	int error;
--
- 	pci_reserve_pcie_state(dev);
- 	pci_reserve_pcix_state(dev);
--
--	error = pci_add_ext_cap_save_buffer(dev, PCI_EXT_CAP_ID_LTR,
--					    2 * sizeof(u16));
--	if (error)
--		pci_err(dev, "unable to allocate suspend buffer for LTR\n");
-+	pci_reserve_ltr_state(dev);
- 
- 	pci_allocate_acs_save_buffer(dev);
- 	pci_allocate_vc_save_buffers(dev);
 diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
-index ad0ae5fd0f14..df3ff5ea6e7d 100644
+index f703a00a3e41..b59464296827 100644
 --- a/drivers/pci/pci.h
 +++ b/drivers/pci/pci.h
-@@ -1163,6 +1163,7 @@ int pcie_retrain_link(struct pci_dev *pdev, bool use_lt);
+@@ -267,6 +267,22 @@ struct pci_cap_saved_state *pci_find_saved_cap(struct pci_dev *dev, char cap);
+ struct pci_cap_saved_state *pci_find_saved_ext_cap(struct pci_dev *dev,
+ 						   u16 cap);
  
- /* ASPM-related functionality we need even without CONFIG_PCIEASPM */
- void pci_save_ltr_state(struct pci_dev *dev);
-+void pci_reserve_ltr_state(struct pci_dev *dev);
- void pci_restore_ltr_state(struct pci_dev *dev);
- void pci_configure_aspm_l1ss(struct pci_dev *dev);
- void pci_save_aspm_l1ss_state(struct pci_dev *dev);
-diff --git a/drivers/pci/pcie/aspm.c b/drivers/pci/pcie/aspm.c
-index ba096fb4d5a6..02185642b1fc 100644
---- a/drivers/pci/pcie/aspm.c
-+++ b/drivers/pci/pcie/aspm.c
-@@ -30,8 +30,6 @@
- void pci_save_ltr_state(struct pci_dev *dev)
++/* DWORDs of the configuration space header, i.e. pci_saved_config.header[] */
++#define PCI_STD_HEADER_DWORDS	(PCI_STD_HEADER_SIZEOF / sizeof(u32))
++
++void pci_saved_config_init(struct pci_dev *dev);
++void pci_saved_config_finalize(struct pci_dev *dev);
++void pci_saved_config_release(struct pci_dev *dev);
++bool pci_saved_config_available(struct pci_dev *dev);
++int pci_saved_config_reserve(struct pci_dev *dev, unsigned int off,
++			     unsigned int len);
++bool pci_saved_config_reserved(struct pci_dev *dev, unsigned int off);
++void pci_saved_config_save_word(struct pci_dev *dev, unsigned int off);
++void pci_saved_config_save_dword(struct pci_dev *dev, unsigned int off);
++void pci_saved_config_restore_word(struct pci_dev *dev, unsigned int off);
++void pci_saved_config_restore_dword(struct pci_dev *dev, unsigned int off);
++u16 pci_saved_config_get_word(struct pci_dev *dev, unsigned int off);
++void pci_saved_config_set_word(struct pci_dev *dev, unsigned int off, u16 val);
+ void pci_saved_config_set_dword(struct pci_dev *dev, unsigned int off, u32 val);
+ 
+ #define PCI_PM_D2_DELAY         200	/* usec; see PCIe r4.0, sec 5.9.1 */
+diff --git a/drivers/pci/probe.c b/drivers/pci/probe.c
+index 2e84fc3d5df9..39e2e0ef75cc 100644
+--- a/drivers/pci/probe.c
++++ b/drivers/pci/probe.c
+@@ -2484,6 +2484,7 @@ static void pci_release_capabilities(struct pci_dev *dev)
+ 	pci_rcec_exit(dev);
+ 	pci_iov_release(dev);
+ 	pci_free_cap_save_buffers(dev);
++	pci_saved_config_release(dev);
+ }
+ 
+ /**
+@@ -2665,6 +2666,9 @@ static void pci_imm_ready_init(struct pci_dev *dev)
+ 
+ static void pci_init_capabilities(struct pci_dev *dev)
  {
- 	int ltr;
--	struct pci_cap_saved_state *save_state;
--	u32 *cap;
++	/* Before any capability reserves saved registers */
++	pci_saved_config_init(dev);
++
+ 	pci_ea_init(dev);		/* Enhanced Allocation */
+ 	pci_msi_init(dev);		/* Disable MSI */
+ 	pci_msix_init(dev);		/* Disable MSI-X */
+@@ -2693,6 +2697,9 @@ static void pci_init_capabilities(struct pci_dev *dev)
  
- 	if (!pci_is_pcie(dev))
- 		return;
-@@ -40,31 +38,31 @@ void pci_save_ltr_state(struct pci_dev *dev)
- 	if (!ltr)
- 		return;
+ 	pcie_report_downtraining(dev);
+ 	pci_init_reset_methods(dev);
++
++	/* No capability may reserve saved registers after this */
++	pci_saved_config_finalize(dev);
+ }
  
--	save_state = pci_find_saved_ext_cap(dev, PCI_EXT_CAP_ID_LTR);
--	if (!save_state) {
--		pci_err(dev, "no suspend buffer for LTR; ASPM issues possible after resume\n");
-+	/* Some broken devices only support dword access to LTR */
-+	pci_saved_config_save_dword(dev, ltr + PCI_LTR_MAX_SNOOP_LAT);
+ /*
+diff --git a/drivers/pci/saved-config.c b/drivers/pci/saved-config.c
+index 26ffba2c7980..0ee6f22f3d00 100644
+--- a/drivers/pci/saved-config.c
++++ b/drivers/pci/saved-config.c
+@@ -2,20 +2,255 @@
+ /*
+  * Saved configuration space.
+  *
+- * pci_save_state() saves a device's configuration space header, and
+- * pci_restore_state() writes it back. Code that needs to read or change the
+- * saved values in between uses the accessors below, so that it does not
+- * depend on how the PCI core stores them.
++ * The configuration space registers that the PCI core saves and restores
++ * across resets and power transitions are kept in struct pci_saved_config,
++ * indexed by the offset of each register in the device's configuration
++ * space. The layout of the saved state is therefore described by the device
++ * rather than by the kernel, and does not change when the PCI core starts or
++ * stops saving a given register.
++ *
++ * The configuration space header is always saved, in an array embedded in
++ * struct pci_dev so that saving it cannot fail. Any other register is saved
++ * only if it was reserved during device setup. All reservations must be made
++ * before the store is finalized, which lets their values be held in a single
++ * allocation.
++ *
++ * Registers are saved a DWORD at a time, since configuration space reads
++ * have no side effects. Restoring is done at the width of the register being
++ * restored, because neighbouring registers within the same DWORD may not
++ * tolerate being written.
++ *
++ * Saved values are read and written with READ_ONCE() and WRITE_ONCE(), but
++ * the store has no lock: callers serialize updates to a given register as
++ * they did before.
+  */
+ 
++#include <linux/bitmap.h>
+ #include <linux/pci.h>
++#include <linux/slab.h>
+ 
+ #include "pci.h"
+ 
+-static bool pci_saved_config_valid_off(unsigned int off)
++/* Number of bits in pci_saved_config.dword_map, one per DWORD */
++static unsigned int pci_saved_config_nbits(struct pci_dev *dev)
++{
++	return DIV_ROUND_UP(dev->cfg_size, sizeof(u32));
 +}
 +
-+void pci_reserve_ltr_state(struct pci_dev *dev)
++/* Bit offset of the register at @off within its containing DWORD */
++static unsigned int pci_saved_config_shift(unsigned int off)
 +{
-+	int ltr;
++	return 8 * (off & (sizeof(u32) - 1));
++}
 +
-+	ltr = pci_find_ext_capability(dev, PCI_EXT_CAP_ID_LTR);
-+	if (!ltr)
- 		return;
--	}
- 
--	/* Some broken devices only support dword access to LTR */
--	cap = &save_state->cap.data[0];
--	pci_read_config_dword(dev, ltr + PCI_LTR_MAX_SNOOP_LAT, cap);
-+	pci_saved_config_reserve(dev, ltr + PCI_LTR_MAX_SNOOP_LAT, sizeof(u32));
- }
- 
- void pci_restore_ltr_state(struct pci_dev *dev)
++/**
++ * pci_saved_config_available - test whether the store for registers beyond
++ *				the header was allocated
++ * @dev: the PCI device
++ *
++ * Room for the registers that are reserved beyond the configuration space
++ * header is allocated during device setup. If that allocation failed, only
++ * the header is saved.
++ *
++ * Return: true if the store has been allocated, false otherwise.
++ */
++bool pci_saved_config_available(struct pci_dev *dev)
++{
++	struct pci_saved_config *cfg = &dev->saved_config;
++
++	return cfg->dword_map && cfg->dword_val;
++}
++
++/**
++ * pci_saved_config_reserved - test whether a register is saved
++ * @dev: the PCI device
++ * @off: offset of the register in configuration space
++ *
++ * Return: true if the DWORD containing @off is saved, i.e. it is part of the
++ * configuration space header, or it was reserved and the store is available.
++ * False otherwise.
++ */
++bool pci_saved_config_reserved(struct pci_dev *dev, unsigned int off)
++{
++	struct pci_saved_config *cfg = &dev->saved_config;
++	unsigned int dword = off / sizeof(u32);
++
++	if (dword < PCI_STD_HEADER_DWORDS)
++		return true;
++
++	if (!pci_saved_config_available(dev) ||
++	    dword >= pci_saved_config_nbits(dev))
++		return false;
++
++	return test_bit(dword, cfg->dword_map);
++}
++
++/*
++ * Return a pointer to the saved DWORD that contains the register at off, or
++ * NULL if that DWORD is not saved. Header DWORDs are in cfg->header and are
++ * found without the bitmap, so that the header is saved and restored even if
++ * the store could not be allocated. Other DWORDs are packed into
++ * cfg->dword_val in bitmap order.
++ */
++static u32 *pci_saved_config_ptr(struct pci_dev *dev, unsigned int off)
++{
++	struct pci_saved_config *cfg = &dev->saved_config;
++	unsigned int dword = off / sizeof(u32);
++
++	if (dword < PCI_STD_HEADER_DWORDS)
++		return &cfg->header[dword];
++
++	if (!pci_saved_config_reserved(dev, off))
++		return NULL;
++
++	return &cfg->dword_val[bitmap_weight(cfg->dword_map, dword) -
++			       PCI_STD_HEADER_DWORDS];
++}
++
++/*
++ * Like pci_saved_config_ptr(), for callers that expect the register at @off
++ * to be saved.
++ *
++ * Reaching a register that was never reserved is a kernel bug, unless a
++ * reservation was refused because the device described a register beyond the
++ * end of its configuration space; that was reported when it happened.
++ *
++ * If the store is not available, WARN only if @need_store is set. Saving and
++ * restoring are best effort, and run on every device, so they quietly skip
++ * registers then. Callers that read or change a saved value check
++ * pci_saved_config_available() first.
++ */
++static u32 *pci_saved_config_lookup(struct pci_dev *dev, unsigned int off,
++				    bool need_store)
++{
++	struct pci_saved_config *cfg = &dev->saved_config;
++	u32 *ptr = pci_saved_config_ptr(dev, off);
++
++	if (ptr)
++		return ptr;
++
++	if (!pci_saved_config_available(dev))
++		WARN_ONCE(need_store,
++			  "%s: no saved config store for offset %#x\n",
++			  pci_name(dev), off);
++	else
++		WARN_ONCE(!cfg->incomplete,
++			  "%s: config space offset %#x was not reserved\n",
++			  pci_name(dev), off);
++
++	return NULL;
++}
++
++/**
++ * pci_saved_config_reserve - reserve room to save a register
++ * @dev: the PCI device
++ * @off: offset of the register in configuration space
++ * @len: size of the register in bytes
++ *
++ * Reserve room to save the register at @off, which may then be saved with
++ * pci_saved_config_save_word() and friends. Must be called during device
++ * setup, after pci_saved_config_init() and before the store is finalized.
++ * The configuration space header is always saved, and cannot be reserved.
++ *
++ * Return: 0 on success, -ENOMEM if the store could not be allocated, or
++ * another negative errno if the register cannot be saved.
++ */
++int pci_saved_config_reserve(struct pci_dev *dev, unsigned int off,
++			     unsigned int len)
++{
++	struct pci_saved_config *cfg = &dev->saved_config;
++	unsigned int first, last;
++
++	if (WARN_ON_ONCE(!cfg->initialized))
++		return -EINVAL;
++
++	if (WARN_ON(cfg->finalized))
++		return -EBUSY;
++
++	if (WARN_ON(!len || off < PCI_STD_HEADER_SIZEOF))
++		return -EINVAL;
++
++	/* pci_saved_config_init() reported the failure */
++	if (!cfg->dword_map)
++		return -ENOMEM;
++
++	/*
++	 * Capability sizes and table offsets can come from the device, so a
++	 * malformed or unresponsive device can describe a range that runs past
++	 * the end of its configuration space. That is not a kernel bug, so
++	 * warn about it once per device rather than WARN.
++	 */
++	if (off + len > dev->cfg_size) {
++		if (!cfg->incomplete)
++			pci_warn(dev, "not saving %u bytes at config space offset %#x, beyond config space size %#x\n",
++				 len, off, dev->cfg_size);
++		cfg->incomplete = true;
++		return -EINVAL;
++	}
++
++	first = off / sizeof(u32);
++	last = (off + len - 1) / sizeof(u32);
++
++	bitmap_set(cfg->dword_map, first, last - first + 1);
++
++	return 0;
++}
++
++/**
++ * pci_saved_config_save_dword - save a 32-bit register
++ * @dev: the PCI device
++ * @off: offset of the register in configuration space
++ */
++void pci_saved_config_save_dword(struct pci_dev *dev, unsigned int off)
  {
--	struct pci_cap_saved_state *save_state;
- 	int ltr;
--	u32 *cap;
- 
--	save_state = pci_find_saved_ext_cap(dev, PCI_EXT_CAP_ID_LTR);
- 	ltr = pci_find_ext_capability(dev, PCI_EXT_CAP_ID_LTR);
--	if (!save_state || !ltr)
-+	if (!ltr)
- 		return;
- 
- 	/* Some broken devices only support dword access to LTR */
--	cap = &save_state->cap.data[0];
--	pci_write_config_dword(dev, ltr + PCI_LTR_MAX_SNOOP_LAT, *cap);
-+	pci_saved_config_restore_dword(dev, ltr + PCI_LTR_MAX_SNOOP_LAT);
+-	return !WARN_ON_ONCE(off >= PCI_STD_HEADER_SIZEOF ||
+-			     !IS_ALIGNED(off, sizeof(u32)));
++	u32 *ptr = pci_saved_config_lookup(dev, off, false);
++	u32 val;
++
++	if (!ptr)
++		return;
++
++	pci_read_config_dword(dev, ALIGN_DOWN(off, sizeof(u32)), &val);
++	WRITE_ONCE(*ptr, val);
++}
++
++/**
++ * pci_saved_config_save_word - save a 16-bit register
++ * @dev: the PCI device
++ * @off: offset of the register in configuration space
++ */
++void pci_saved_config_save_word(struct pci_dev *dev, unsigned int off)
++{
++	pci_saved_config_save_dword(dev, ALIGN_DOWN(off, sizeof(u32)));
++}
++
++/**
++ * pci_saved_config_restore_dword - restore a 32-bit register
++ * @dev: the PCI device
++ * @off: offset of the register in configuration space
++ */
++void pci_saved_config_restore_dword(struct pci_dev *dev, unsigned int off)
++{
++	u32 *ptr = pci_saved_config_lookup(dev, off, false);
++
++	if (ptr)
++		pci_write_config_dword(dev, off, READ_ONCE(*ptr));
++}
++
++/**
++ * pci_saved_config_restore_word - restore a 16-bit register
++ * @dev: the PCI device
++ * @off: offset of the register in configuration space
++ */
++void pci_saved_config_restore_word(struct pci_dev *dev, unsigned int off)
++{
++	u32 *ptr = pci_saved_config_lookup(dev, off, false);
++	u32 val;
++
++	if (!ptr)
++		return;
++
++	val = READ_ONCE(*ptr);
++	pci_write_config_word(dev, off, val >> pci_saved_config_shift(off));
  }
  
- void pci_configure_aspm_l1ss(struct pci_dev *pdev)
+ /**
+@@ -23,34 +258,146 @@ static bool pci_saved_config_valid_off(unsigned int off)
+  * @dev: the PCI device
+  * @off: offset of the register in configuration space
+  *
+- * Only the configuration space header can be read with this, i.e. @off must
+- * be a DWORD-aligned offset below PCI_STD_HEADER_SIZEOF.
++ * The configuration space header can always be read. Any other register must
++ * have been reserved, and the store must be available.
+  *
+- * Return: the value of the register saved by pci_save_state(), or 0 if @off
+- * is not valid.
++ * Return: the saved value of the register, or 0 if it is not saved.
+  */
+ u32 pci_saved_config_get_dword(struct pci_dev *dev, unsigned int off)
+ {
+-	if (!pci_saved_config_valid_off(off))
++	u32 *ptr;
++
++	if (WARN_ON_ONCE(!IS_ALIGNED(off, sizeof(u32))))
+ 		return 0;
+ 
+-	return dev->saved_config.header[off / sizeof(u32)];
++	ptr = pci_saved_config_lookup(dev, off, true);
++
++	return ptr ? READ_ONCE(*ptr) : 0;
+ }
+ EXPORT_SYMBOL_GPL(pci_saved_config_get_dword);
+ 
++/**
++ * pci_saved_config_get_word - get the saved value of a 16-bit register
++ * @dev: the PCI device
++ * @off: offset of the register in configuration space
++ *
++ * Return: the saved value of the register, or 0 if it is not saved.
++ */
++u16 pci_saved_config_get_word(struct pci_dev *dev, unsigned int off)
++{
++	u32 dword;
++
++	dword = pci_saved_config_get_dword(dev, ALIGN_DOWN(off, sizeof(u32)));
++
++	return dword >> pci_saved_config_shift(off);
++}
++
+ /**
+  * pci_saved_config_set_dword - change the saved value of a 32-bit register
+  * @dev: the PCI device
+  * @off: offset of the register in configuration space
+  * @val: value to save
+  *
+- * Only the configuration space header can be changed with this, i.e. @off
+- * must be a DWORD-aligned offset below PCI_STD_HEADER_SIZEOF.
++ * The configuration space header can always be changed. Any other register
++ * must have been reserved, and the store must be available.
+  */
+ void pci_saved_config_set_dword(struct pci_dev *dev, unsigned int off, u32 val)
+ {
+-	if (!pci_saved_config_valid_off(off))
++	u32 *ptr;
++
++	if (WARN_ON_ONCE(!IS_ALIGNED(off, sizeof(u32))))
+ 		return;
+ 
+-	dev->saved_config.header[off / sizeof(u32)] = val;
++	ptr = pci_saved_config_lookup(dev, off, true);
++	if (ptr)
++		WRITE_ONCE(*ptr, val);
++}
++
++/**
++ * pci_saved_config_set_word - change the saved value of a 16-bit register
++ * @dev: the PCI device
++ * @off: offset of the register in configuration space
++ * @val: value to save
++ */
++void pci_saved_config_set_word(struct pci_dev *dev, unsigned int off, u16 val)
++{
++	unsigned int shift = pci_saved_config_shift(off);
++	u32 *ptr = pci_saved_config_lookup(dev, off, true);
++	u32 dword;
++
++	if (!ptr)
++		return;
++
++	dword = READ_ONCE(*ptr) & ~((u32)U16_MAX << shift);
++
++	/* A single store, so a concurrent reader never sees a partial update */
++	WRITE_ONCE(*ptr, dword | ((u32)val << shift));
++}
++
++/**
++ * pci_saved_config_init - prepare to reserve saved registers
++ * @dev: the PCI device
++ *
++ * Called during device setup, before any capability reserves registers. The
++ * size of the device's configuration space is final by then.
++ */
++void pci_saved_config_init(struct pci_dev *dev)
++{
++	struct pci_saved_config *cfg = &dev->saved_config;
++
++	cfg->initialized = true;
++
++	cfg->dword_map = bitmap_zalloc(pci_saved_config_nbits(dev), GFP_KERNEL);
++	if (!cfg->dword_map) {
++		pci_err(dev, "unable to allocate saved config bitmap\n");
++		return;
++	}
++
++	/* The header is always saved */
++	bitmap_set(cfg->dword_map, 0, PCI_STD_HEADER_DWORDS);
++}
++
++/**
++ * pci_saved_config_finalize - allocate room for a device's saved registers
++ * @dev: the PCI device
++ *
++ * Called once every capability that reserves registers has been initialized.
++ * No register may be reserved after this.
++ */
++void pci_saved_config_finalize(struct pci_dev *dev)
++{
++	struct pci_saved_config *cfg = &dev->saved_config;
++
++	cfg->finalized = true;
++
++	if (!cfg->dword_map)
++		return;
++
++	cfg->nr_dwords = bitmap_weight(cfg->dword_map,
++				       pci_saved_config_nbits(dev)) -
++			 PCI_STD_HEADER_DWORDS;
++
++	/*
++	 * Allocate even if nothing was reserved: the allocation then returns
++	 * ZERO_SIZE_PTR, which is enough to mark the store available.
++	 */
++	cfg->dword_val = kzalloc_objs(*cfg->dword_val, cfg->nr_dwords,
++				      GFP_KERNEL);
++	if (!cfg->dword_val)
++		pci_err(dev, "unable to allocate %u saved config registers\n",
++			cfg->nr_dwords);
++}
++
++/**
++ * pci_saved_config_release - free a device's saved registers
++ * @dev: the PCI device
++ */
++void pci_saved_config_release(struct pci_dev *dev)
++{
++	struct pci_saved_config *cfg = &dev->saved_config;
++
++	kfree(cfg->dword_val);
++	cfg->dword_val = NULL;
++	bitmap_free(cfg->dword_map);
++	cfg->dword_map = NULL;
+ }
+diff --git a/include/linux/pci.h b/include/linux/pci.h
+index 1385ac94845c..6140f52f19d9 100644
+--- a/include/linux/pci.h
++++ b/include/linux/pci.h
+@@ -336,14 +336,33 @@ struct pci_vpd {
+ 
+ /**
+  * struct pci_saved_config - a device's saved configuration space
+- * @header: the configuration space header
++ * @header: the configuration space header, which is always saved
++ * @nr_dwords: number of DWORDs reserved beyond the header, i.e. entries in
++ *	       @dword_val
++ * @initialized: set once pci_saved_config_init() has run, whether or not
++ *		 @dword_map could be allocated
++ * @finalized: set once pci_saved_config_finalize() has run, after which
++ *	       nothing may be reserved
++ * @incomplete: set if the device described a register beyond the end of its
++ *		configuration space, so a reservation was refused
++ * @dword_map: one bit per DWORD of configuration space, up to
++ *	       pci_dev.cfg_size, set if that DWORD is saved. The bits for the
++ *	       header are always set.
++ * @dword_val: saved values of the reserved DWORDs beyond the header, in
++ *	       ascending configuration space offset order
+  *
+  * Private to the PCI core, defined here only so that it can be embedded in
+  * struct pci_dev. The header is embedded so that saving it cannot fail. Use
+- * pci_saved_config_get_dword() to read a saved value.
++ * the pci_saved_config_*() accessors.
+  */
+ struct pci_saved_config {
+ 	u32		header[PCI_STD_HEADER_SIZEOF / sizeof(u32)];
++	u16		nr_dwords;
++	bool		initialized;
++	bool		finalized;
++	bool		incomplete;
++	unsigned long	*dword_map;
++	u32		*dword_val;
+ };
+ 
+ struct irq_affinity;
 -- 
 2.98.0.rc1.299.g237ac43ce3-goog
 
