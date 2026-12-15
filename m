@@ -2,44 +2,48 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 654FD606A31D
-	for <amd-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 16:06:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2712B606A31F
+	for <amd-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 16:18:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I3IV0IoY
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YtW2r9cU
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0266C1120B0;
-	Tue, 15 Dec 2026 16:06:39 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BB1B01120B0
- for <amd-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 16:06:32 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id B471510E076;
+	Tue, 15 Dec 2026 16:18:17 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9E12C10E076
+ for <amd-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 16:18:11 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id D823760F36;
- Tue, 15 Dec 2026 16:06:31 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7AF871F01564;
- Tue, 15 Dec 2026 16:06:31 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 55B2543D5A;
+ Tue, 15 Dec 2026 16:18:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4D981F00936;
+ Tue, 15 Dec 2026 16:18:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797350791;
- bh=NOjg06vx6bifNfgjkhz4Sr6NMTUai9r3ET46RRFXFO0=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=I3IV0IoYvC1M4W/fDZ33pdvY0qUgigb0LZgCC5iU0kgi+0hAxg4g/o+VXz4KMe6ps
- u+ZUbO2PzyaXIOJv3qfxAgQv2nefLP3VyIk0KVBa3JRYCqu6HN8C+90rNwbO8AvyW8
- XkpG4sMDK3Kdq0WkOnulwe++ayFH27rbnf3ym8p8PPpg1495ZnWJARVqiUU+eX6rYu
- ce4aRLWAZSUUDruJT6gVzt3TlkgXOeOabqV7ZEglZ3fPjVzCAQVcIAMgSkiSoLeuAq
- yTlJdUtcTPatuzXCegBjI4YlDtMzpUTTILhOJ0VyOalwRd8tGgBz5Cqy4G2NVabeRs
- ZMQEqCKmXa91g==
-Message-ID: <sashiko-outbox-271042@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3] drm/amdkfd: clear freed mappings before restarting
- KFD queues
-To: "Amir Shetaia" <amir.shetaia@amd.com>, amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261215154741.1597626-1-amir.shetaia@amd.com>
-References: <20261213223446.684391-1-amir.shetaia@amd.com>
- <20261215154741.1597626-1-amir.shetaia@amd.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+ s=k20260515; t=1797351491;
+ bh=J3lwtYCAYsdX1Jk0dk+Dl/4q1BZIvDB3q0QqeVfeUsc=;
+ h=Date:Subject:To:Cc:References:From:In-Reply-To;
+ b=YtW2r9cUtFET0gmzUDwZ2eAD8D9T+STZ2bVCZbuRmzbKbMSc4qzY6aycsDuM13uxt
+ bP0qq5oo3OD5Dq+3CU0Ky0GId4+/TF8m3LWQIIEIrt4bQtng5T5OR7oej6kgXfrKl+
+ qyEm23Mx9XDbxd4nSn39BUd3eCyobf9YtNpSvC+6gtQ++Zl/laF7F//BqWjg6lPpHG
+ tuigaPcNpkLqbtcQqWIsZJNpQjeEL7/OKCeUjmE4/oO9tfedTLNnkxewtadqYcflln
+ bGi23qs1lW/22hOz8tA0L+oBiuXHQGEedsr9WtSGe9p0KKiopRukJKrB3YhewrMCj+
+ hkRUhaJDVbRfw==
+Message-ID: <212568fa-3078-44bc-be43-9bf7c7d14d45@kernel.org>
+Date: Tue, 15 Dec 2026 10:18:09 -0600
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 16:06:31 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] Revert "drm/amd/display: Clean up FreeSync capability
+ detection"
+Content-Language: en-US
+To: Alex Hung <alex.hung@amd.com>, amd-gfx@lists.freedesktop.org,
+ alexander.deucher@amd.com, Haoming.Qi@amd.com, harry.wentland@amd.com,
+ sunpeng.li@amd.com
+Cc: Alex Huang <Alex.Huang2@amd.com>
+References: <20261214225148.554179-1-alex.hung@amd.com>
+From: Mario Limonciello <superm1@kernel.org>
+In-Reply-To: <20261214225148.554179-1-alex.hung@amd.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -49,99 +53,303 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Critical] drm/amdkfd: vm_clear_freed() skips vm->last_tlb_inv wait
-  when vm->freed empty
-- [Medium] drm/amdkfd: per-mapping flush_tlb in amdgpu_vm_clear_freed()
-  causes KIQ storm
---
+On 12/14/26 16:51, Alex Hung wrote:
+> This reverts commit ee28f3446dde3049c23ff647fcdab2f9c4944876.
+> 
+> Pulling get_amd_vsdb() and applying the AMD VSDB refresh range globally
+> in amdgpu_dm_update_freesync_caps() introduces several regressions:
+> 
+> - DP and eDP sinks report the AMD VSDB refresh range instead of the
+>    base EDID Display Range Limits, breaking
+>    igt@amdgpu/amd_vrr_range@freesync-parsing when the ranges differ.
+> - Sinks with an AMD VSDB where freesync_supported is false skip the
+>    monitor_range fallback, leaving min_vfreq/max_vfreq zero or stale.
+> - DP sinks without allow_invalid_MSA_timing_param still populate
+>    min_vfreq/max_vfreq.
+> - The PCON path applies the VSDB range even when amd_vsdb_version is 0.
+> 
+> Revert to per-signal AMD VSDB lookup and refresh rate range handling.
+> 
+> Fixes: ee28f3446dde ("drm/amd/display: Clean up FreeSync capability detection")
+> Cc: Alex Huang <Alex.Huang2@amd.com>
+> Cc: Mario Limonciello <superm1@kernel.org>
+> Signed-off-by: Alex Hung <alex.hung@amd.com>
+> ---
 
-commit 5a5dcbc7080f5ebed3fb3e8c0d29a97148f97f88
-Author: Amir Shetaia <amir.shetaia@amd.com>
+This is one of those cases that went through drm-misc-next because it 
+was part of a larger series.
 
-drm/amdkfd: clear freed mappings before restarting KFD queues
+Can we make sure that the failure happens on drm-next before reverting 
+in ASDN?  If it doesn't happen on ASDN we probably need to rebase ASDN 
+or bring more back from drm-next.
 
-This commit adds vm_clear_freed() to drain vm->freed and sync its TLB
-invalidation fence in KFD's VM validation and GPU mapping paths, and runs
-validate_invalid_user_pages() even when userptr_inval_list is empty.
-
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c b/drivers/g=
-pu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c
-> index b5e9647911827..5bd304ed9c50e 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c
-> @@ -1361,8 +1361,30 @@ static int map_bo_to_gpuvm(struct kgd_mem *mem,
->  	return ret;
->  }
-> =20
-> +/* DELAY_UPDATE unmaps leave valid PTEs on vm->freed and KFD has no CS t=
-o clear
-> + * them. If the VM can't be updated, fail so the queues stay stopped.
-> + */
-> +static int vm_clear_freed(struct amdgpu_vm *vm, struct amdgpu_sync *sync)
-> +{
-> +	int ret;
+>   .../display/amdgpu_dm/amdgpu_dm_connector.c   | 198 ++++++++++--------
+>   1 file changed, 109 insertions(+), 89 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
+> index 7385c146f1fb..afe84c6d0927 100644
+> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
+> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
+> @@ -3861,7 +3861,7 @@ static bool amdgpu_dm_apply_hdmi_vrr_override(struct drm_connector *connector,
+>   void amdgpu_dm_update_freesync_caps(struct drm_connector *connector,
+>   				    const struct drm_edid *drm_edid, bool do_mccs)
+>   {
+> -	bool has_vsdb = 0;
+> +	bool has_vsdb = false;
+>   	struct amdgpu_dm_connector *amdgpu_dm_connector =
+>   			to_amdgpu_dm_connector(connector);
+>   	struct dm_connector_state *dm_con_state = NULL;
+> @@ -3922,32 +3922,24 @@ void amdgpu_dm_update_freesync_caps(struct drm_connector *connector,
+>   	     connector->display_info.monitor_range.max_vfreq == 0))
+>   		parse_edid_displayid_vrr(connector, edid);
+>   
+> -	has_vsdb = get_amd_vsdb(amdgpu_dm_connector, &vsdb_info) != 0;
+> -	amdgpu_dm_connector->vsdb_info = vsdb_info;
+> -
+> -	if (has_vsdb) {
+> -		/* copy refresh rate info as long as VSDB advertises FreeSync */
+> -		if (vsdb_info.freesync_supported) {
+> -			amdgpu_dm_connector->min_vfreq = vsdb_info.min_refresh_rate_hz;
+> -			amdgpu_dm_connector->max_vfreq = vsdb_info.max_refresh_rate_hz;
+> -
+> -			connector->display_info.monitor_range.min_vfreq =
+> -				vsdb_info.min_refresh_rate_hz;
+> -			connector->display_info.monitor_range.max_vfreq =
+> -				vsdb_info.max_refresh_rate_hz;
+> -		}
+> -	} else {
+> -		/* fall back to the base EDID range when there is no VSDB */
+> -		amdgpu_dm_connector->min_vfreq = connector->display_info.monitor_range.min_vfreq;
+> -		amdgpu_dm_connector->max_vfreq = connector->display_info.monitor_range.max_vfreq;
+> -	}
+> -
+>   	if (edid && sink->sink_signal == SIGNAL_TYPE_DISPLAY_PORT_MST &&
+>   	    amdgpu_dm_connector->mst_output_port) {
+>   		struct drm_dp_aux *aux = &amdgpu_dm_connector->mst_output_port->aux;
+>   		u8 port_count = 0;
+>   		int msa_ret;
+>   
+> +		has_vsdb = get_amd_vsdb(amdgpu_dm_connector, &vsdb_info) != 0;
+> +		amdgpu_dm_connector->vsdb_info = vsdb_info;
+> +		if (has_vsdb && vsdb_info.freesync_supported) {
+> +			amdgpu_dm_connector->min_vfreq = vsdb_info.min_refresh_rate_hz;
+> +			amdgpu_dm_connector->max_vfreq = vsdb_info.max_refresh_rate_hz;
+> +		} else {
+> +			amdgpu_dm_connector->min_vfreq =
+> +				connector->display_info.monitor_range.min_vfreq;
+> +			amdgpu_dm_connector->max_vfreq =
+> +				connector->display_info.monitor_range.max_vfreq;
+> +		}
 > +
-> +	if (list_empty(&vm->freed))
-> +		return 0;
-> +	if (!amdgpu_vm_ready(vm))
-> +		return -EBUSY;
+>   		/* Read IGNORE_MSA from the downstream MST receiver. */
+>   		msa_ret = drm_dp_dpcd_readb(aux, DP_DOWN_STREAM_PORT_COUNT, &port_count);
+>   		mst_ignore_msa = msa_ret == 1 &&
+> @@ -3963,86 +3955,105 @@ void amdgpu_dm_update_freesync_caps(struct drm_connector *connector,
+>   			 msa_ret, mst_ignore_msa,
+>   			 amdgpu_dm_connector->min_vfreq, amdgpu_dm_connector->max_vfreq,
+>   			 freesync_capable);
+> -	} else if (sink->sink_signal == SIGNAL_TYPE_DISPLAY_PORT ||
+> -		   sink->sink_signal == SIGNAL_TYPE_EDP) {
+> +	} else if (edid && (sink->sink_signal == SIGNAL_TYPE_DISPLAY_PORT ||
+> +		     sink->sink_signal == SIGNAL_TYPE_EDP)) {
+>   		if (amdgpu_dm_connector->dc_link &&
+> -		    amdgpu_dm_connector->dc_link->dpcd_caps.allow_invalid_MSA_timing_param &&
+> -		    amdgpu_dm_connector->max_vfreq - amdgpu_dm_connector->min_vfreq > 10)
+> -			freesync_capable = true;
+> +		    amdgpu_dm_connector->dc_link->dpcd_caps.allow_invalid_MSA_timing_param) {
+> +			amdgpu_dm_connector->min_vfreq = connector->display_info.monitor_range.min_vfreq;
+> +			amdgpu_dm_connector->max_vfreq = connector->display_info.monitor_range.max_vfreq;
+> +			if (amdgpu_dm_connector->max_vfreq - amdgpu_dm_connector->min_vfreq > 10)
+> +				freesync_capable = true;
+> +		}
 > +
-> +	ret =3D amdgpu_vm_clear_freed(amdgpu_ttm_adev(vm->root.bo->tbo.bdev),
-> +				    vm, &vm->last_update);
-
-[Severity: Medium]
-Can calling amdgpu_vm_clear_freed() on a compute VM with many delayed unmaps
-cause a storm of KIQ TLB flushes?
-
-amdgpu_vm_clear_freed() passes flush_tlb =3D true to amdgpu_vm_update_range=
-()
-for every entry on vm->freed.  Since amdgpu_vm_make_compute() sets
-vm->need_tlb_fence =3D true, draining N delayed unmaps queues N separate
-amdgpu_tlb_fence_work items, each issuing an all-hub PASID TLB flush.
-
-Under memory pressure during eviction restore, amdgpu_vm_tlb_fence_create()
-falls back to inline dma_fence_wait() and TLB flushes per mapping while
-holding process_info->lock and all BO/PD locks.  Coalescing the TLB flush to
-the final cleared mapping would avoid this.
-
-> +	if (ret)
-> +		return ret;
+> +		get_amd_vsdb(amdgpu_dm_connector, &vsdb_info);
+>   
+>   		if (vsdb_info.replay_mode) {
+> +			amdgpu_dm_connector->vsdb_info.replay_mode = vsdb_info.replay_mode;
+> +			amdgpu_dm_connector->vsdb_info.amd_vsdb_version = vsdb_info.amd_vsdb_version;
+>   			amdgpu_dm_connector->as_type = ADAPTIVE_SYNC_TYPE_EDP;
+>   		}
+> -	} else if (has_vsdb && (sink->sink_signal == SIGNAL_TYPE_HDMI_TYPE_A ||
+> -				sink->sink_signal == SIGNAL_TYPE_HDMI_FRL)) {
 > +
-> +	/* Compute VMs invalidate the TLB asynchronously, wait for that too */
-> +	return amdgpu_sync_fence(sync, vm->last_tlb_inv, GFP_KERNEL);
-> +}
+> +	} else if (drm_edid &&
+> +		  (sink->sink_signal == SIGNAL_TYPE_HDMI_TYPE_A ||
+> +		   sink->sink_signal == SIGNAL_TYPE_HDMI_FRL)) {
+>   		if (amdgpu_dm_apply_hdmi_vrr_override(connector, sink, &force_hdmi_vrr))
+>   			goto update;
+> +
+>   		if (!force_hdmi_vrr) {
+> +			has_vsdb = get_amd_vsdb(amdgpu_dm_connector, &vsdb_info);
+>   			amdgpu_dm_connector->vsdb_info = vsdb_info;
+> -			sink->edid_caps.freesync_vcp_code = vsdb_info.freesync_mccs_vcp_code;
+> +			if (has_vsdb) {
+> +				sink->edid_caps.freesync_vcp_code =
+> +					vsdb_info.freesync_mccs_vcp_code;
+>   
+> -			if (vsdb_info.freesync_supported) {
+> -				amdgpu_dm_connector->min_vfreq = vsdb_info.min_refresh_rate_hz;
+> -				amdgpu_dm_connector->max_vfreq = vsdb_info.max_refresh_rate_hz;
+> -				if (amdgpu_dm_connector->max_vfreq - amdgpu_dm_connector->min_vfreq > 10)
+> -					freesync_capable = true;
+> -
+> -				connector->display_info.monitor_range.min_vfreq = vsdb_info.min_refresh_rate_hz;
+> -				connector->display_info.monitor_range.max_vfreq = vsdb_info.max_refresh_rate_hz;
+> +				if (vsdb_info.freesync_supported) {
+> +					amdgpu_dm_connector->min_vfreq =
+> +						vsdb_info.min_refresh_rate_hz;
+> +					amdgpu_dm_connector->max_vfreq =
+> +						vsdb_info.max_refresh_rate_hz;
+> +					if (amdgpu_dm_connector->max_vfreq -
+> +					    amdgpu_dm_connector->min_vfreq > 10)
+> +						freesync_capable = true;
+> +
+> +					connector->display_info.monitor_range.min_vfreq =
+> +						vsdb_info.min_refresh_rate_hz;
+> +					connector->display_info.monitor_range.max_vfreq =
+> +						vsdb_info.max_refresh_rate_hz;
+> +				}
+>   			}
+> +
+> +			drm_dbg_driver(adev_to_drm(adev),
+> +				       "VRR: FreeSync hdmi_freesync=%d min=%d max=%d freesync_capable=%d\n",
+> +				       vsdb_info.freesync_supported,
+> +				       vsdb_info.min_refresh_rate_hz,
+> +				       vsdb_info.max_refresh_rate_hz, freesync_capable);
+>   		}
+> -	}
+>   
+> -	drm_dbg_driver(adev_to_drm(adev),
+> -		       "VRR: amd_vsdb fs_sup=%d min=%d max=%d fs_capable=%d\n",
+> -		       vsdb_info.freesync_supported,
+> -		       vsdb_info.min_refresh_rate_hz,
+> -		       vsdb_info.max_refresh_rate_hz, freesync_capable);
+> +		/*
+> +		 * If AMD VSDB didn't provide a valid FreeSync range, fall back to
+> +		 * the HDMI 2.1 VRR capability parsed from the HF-VSDB.
+> +		 */
+> +		if (!freesync_capable && connector->display_info.hdmi.vrr_cap.supported) {
+> +			struct drm_hdmi_vrr_cap *vrr_cap =
+> +				&connector->display_info.hdmi.vrr_cap;
+>   
+> -	/*
+> -	 * If AMD VSDB didn't provide a valid FreeSync range, fall back to
+> -	 * the HDMI 2.1 VRR capability parsed from the HF-VSDB.
+> -	 */
+> -	if (!freesync_capable && connector->display_info.hdmi.vrr_cap.supported) {
+> -		struct drm_hdmi_vrr_cap *vrr_cap =
+> -			&connector->display_info.hdmi.vrr_cap;
+> +			drm_dbg_driver(adev_to_drm(adev),
+> +				       "VRR: HDMI_VRR hdmi_vrr=1 vrr_cap[sup=%d min=%d max=%d] mrange_max=%d\n",
+> +				       vrr_cap->supported, vrr_cap->vrr_min, vrr_cap->vrr_max,
+> +				       connector->display_info.monitor_range.max_vfreq);
+>   
+> -		drm_dbg_driver(adev_to_drm(adev),
+> -			       "VRR: HF-VSDB fallback: hdmi_vrr=1 vrr_cap[sup=%d min=%d max=%d] mrange_max=%d\n",
+> -			       vrr_cap->supported, vrr_cap->vrr_min, vrr_cap->vrr_max,
+> -			       connector->display_info.monitor_range.max_vfreq);
+> -
+> -		if (vrr_cap->supported && vrr_cap->vrr_min > 0) {
+> -			amdgpu_dm_connector->min_vfreq = vrr_cap->vrr_min;
+> -			amdgpu_dm_connector->max_vfreq = vrr_cap->vrr_max ?
+> -				vrr_cap->vrr_max :
+> -				connector->display_info.monitor_range.max_vfreq;
+> +			if (vrr_cap->supported && vrr_cap->vrr_min > 0) {
+> +				amdgpu_dm_connector->min_vfreq = vrr_cap->vrr_min;
+> +				amdgpu_dm_connector->max_vfreq = vrr_cap->vrr_max ?
+> +					vrr_cap->vrr_max :
+> +					connector->display_info.monitor_range.max_vfreq;
+>   
+> -			/*
+> -			 * VRRMAX = 0 in the HF-VSDB means "up to the Base
+> -			 * Refresh Rate". If the EDID also did not provide a
+> -			 * monitor range max, fall back to the Base Refresh
+> -			 * Rate (the highest refresh rate of the preferred
+> -			 * timing) so a valid VRR range is still reported to
+> -			 * userspace.
+> -			 */
+> -			if (!amdgpu_dm_connector->max_vfreq) {
+> -				struct drm_display_mode *brr_mode =
+> -					amdgpu_dm_get_highest_refresh_rate_mode(amdgpu_dm_connector, true);
+> +				/*
+> +				 * VRRMAX = 0 in the HF-VSDB means "up to the Base
+> +				 * Refresh Rate". If the EDID also did not provide a
+> +				 * monitor range max, fall back to the Base Refresh
+> +				 * Rate (the highest refresh rate of the preferred
+> +				 * timing) so a valid VRR range is still reported to
+> +				 * userspace.
+> +				 */
+> +				if (!amdgpu_dm_connector->max_vfreq) {
+> +					struct drm_display_mode *brr_mode =
+> +						amdgpu_dm_get_highest_refresh_rate_mode(amdgpu_dm_connector, true);
+>   
+> -				if (brr_mode)
+> -					amdgpu_dm_connector->max_vfreq =
+> -						drm_mode_vrefresh(brr_mode);
+> -			}
+> +					if (brr_mode)
+> +						amdgpu_dm_connector->max_vfreq =
+> +							drm_mode_vrefresh(brr_mode);
+> +				}
+>   
+> -			if (amdgpu_dm_connector->max_vfreq -
+> -			    amdgpu_dm_connector->min_vfreq > 10)
+> -				freesync_capable = true;
+> +				if (amdgpu_dm_connector->max_vfreq -
+> +				    amdgpu_dm_connector->min_vfreq > 10)
+> +					freesync_capable = true;
+>   
+> -			connector->display_info.monitor_range.min_vfreq =
+> -				amdgpu_dm_connector->min_vfreq;
+> -			connector->display_info.monitor_range.max_vfreq =
+> -				amdgpu_dm_connector->max_vfreq;
+> +				connector->display_info.monitor_range.min_vfreq =
+> +					amdgpu_dm_connector->min_vfreq;
+> +				connector->display_info.monitor_range.max_vfreq =
+> +					amdgpu_dm_connector->max_vfreq;
+> +			}
+>   		}
+>   	}
+>   
+> @@ -4050,15 +4061,24 @@ void amdgpu_dm_update_freesync_caps(struct drm_connector *connector,
+>   	    sink->sink_signal != SIGNAL_TYPE_DISPLAY_PORT_MST)
+>   		as_type = dm_get_adaptive_sync_support_type(amdgpu_dm_connector->dc_link);
+>   
+> -	if (has_vsdb && as_type == FREESYNC_TYPE_PCON_IN_WHITELIST) {
+> -		sink->edid_caps.freesync_vcp_code = vsdb_info.freesync_mccs_vcp_code;
+> +	if (as_type == FREESYNC_TYPE_PCON_IN_WHITELIST) {
+> +		has_vsdb = get_amd_vsdb(amdgpu_dm_connector, &vsdb_info);
+> +		if (has_vsdb) {
+> +			amdgpu_dm_connector->vsdb_info = vsdb_info;
+> +			sink->edid_caps.freesync_vcp_code = vsdb_info.freesync_mccs_vcp_code;
+>   
+> -		if (vsdb_info.freesync_supported && vsdb_info.amd_vsdb_version > 0) {
+> -			amdgpu_dm_connector->pack_sdp_v1_3 = true;
+> -			amdgpu_dm_connector->as_type = as_type;
+> +			if (vsdb_info.freesync_supported && vsdb_info.amd_vsdb_version > 0) {
+> +				amdgpu_dm_connector->pack_sdp_v1_3 = true;
+> +				amdgpu_dm_connector->as_type = as_type;
+>   
+> -			if (amdgpu_dm_connector->max_vfreq - amdgpu_dm_connector->min_vfreq > 10)
+> -				freesync_capable = true;
+> +				amdgpu_dm_connector->min_vfreq = vsdb_info.min_refresh_rate_hz;
+> +				amdgpu_dm_connector->max_vfreq = vsdb_info.max_refresh_rate_hz;
+> +				if (amdgpu_dm_connector->max_vfreq - amdgpu_dm_connector->min_vfreq > 10)
+> +					freesync_capable = true;
+> +
+> +				connector->display_info.monitor_range.min_vfreq = vsdb_info.min_refresh_rate_hz;
+> +				connector->display_info.monitor_range.max_vfreq = vsdb_info.max_refresh_rate_hz;
+> +			}
+>   		}
+>   	}
+>   
 
-[Severity: Critical]
-Can returning early on an empty vm->freed let KFD queues restart before an
-in-flight vm->last_tlb_inv completes?
-
-In amdgpu_amdkfd_gpuvm_restore_process_bos(), process_validate_vms() can
-drain vm->freed for one VM and then fail on a later VM or PTE update.  The
-validate_map_fail path frees sync_obj without waiting, so on the retry
-vm->freed is empty and vm_clear_freed() skips syncing vm->last_tlb_inv.
-
-Nothing else in the restore path waits for it: amdgpu_vm_tlb_flush() attach=
-es
-vm->last_tlb_inv with DMA_RESV_USAGE_BOOKKEEP, which amdgpu_sync_resv()
-skips, and restore_process_queues_cpsch() does not flush the TLB.  Queues c=
-an
-then resume with stale TLB entries pointing to freed physical pages.
-
-Always syncing vm->last_tlb_inv even when vm->freed is empty would close th=
-is
-gap, since it starts as a signaled stub fence in amdgpu_vm_init().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215154741.1597=
-626-1-amir.shetaia@amd.com?part=3D1
