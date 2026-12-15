@@ -2,42 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5FA1606A31F
-	for <amd-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 21:22:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6131606A31F
+	for <amd-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 21:22:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=WKA+oKOn
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=kXpURF8o
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5F6381122F1;
-	Tue, 15 Dec 2026 21:21:55 +0000 (UTC)
-Received: from BN8PR05CU002.outbound.protection.outlook.com
- (mail-eastus2azon11011052.outbound.protection.outlook.com [52.101.57.52])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9B73E112306
- for <amd-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 21:21:48 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 58F431122DF;
+	Tue, 15 Dec 2026 21:22:03 +0000 (UTC)
+Received: from SN4PR0501CU005.outbound.protection.outlook.com
+ (mail-southcentralusazon11011002.outbound.protection.outlook.com
+ [40.93.194.2])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4E5411122E9
+ for <amd-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 21:21:57 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=wwN8Z/v9QjyKkN3ajyJrYB9SSNHg1cUwwFtkBVZBJzZczqo1ZdObNM8NMtVMgITlgyG9Mg8n56akKI23xTHlJFIDedwGYPNQxJ6eA5pBiou+4orvx97pnlfssKzwxnAzw4TNJdsPAl63eZEEXVPHw3dO8AcMgjFnbjqiQR3CKfsY22ZzSQnk3UXrhxrGt+OSw5ihXsdtZW3SJV4G302G4cjplgFG/pd8ye1+40hsNAolaeDExWL/z4xIO/2QEksIFMNVLFzJnzRntB6RgjHhEuRU/CmH96qrGByBpfhXXY4AvZbj/EtK+N8OmcROrrpV9tyljZLe4sbg9uUwe07fvw==
+ b=fYvSvgMz91UKfdI8/kd7tUSE+EEf2VIrC/FxK+AXRICAaVvE1sESy+YHOiDkxEZdSJG2wR5n10BcYz48acXSdvi/L637qbId/PWDZ8mRGJjlA1OlG/KtzGAqOsDnaa36Larvv6pUEE9E9fQtmBQQZSqCT/g0c3JcNfFKIYeuu/hEa9FFB0pPsd0dqazNKmwlT1phqf+fx8kO4dh3OJYRyJj+POG+aNgZ707+ex64AMRmzflguVcqoEADl+AIV0m47POiL8ZHS873o2zAfyd21l9n0YRzVDqbAoZvqP7H+0niXqUiYon1fQ7BnXVbMhRMcR3ip7NrWmT7nhOrT6byfg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Tagcd3g5agyeM5catzLHVh2HK3suTJTi0Pqut3aTQO4=;
- b=PHOYZMDk+vk+qKvABw7OmNTY13Dvx3IEphxBdLZK8u9raFD0tVEZZTd2UyQKQPNsD5PtTECHQ5T6bEIC25Em6jo9bGQ/JXfmCb/TxGqJL0aaxDr3V+avFECMR2p43CzdXDpAEK/L+LfjBE5Af5z0UCOMFCYO5RcGEdsLPGCja8Bz7s34D1lQwksW+72AMj+pzyv5xq+xKKhkAQv2gBf4ikiKq1aoGFlgBnDbYDS5ftMbfl+76xhTJ17X93CrzCBty3w7cy3QHxP8CDR1RyAmScPJSzDqPfUM/4F5J47eMi5x1v510szoBoHbpF5rhu1Y7nica79IlEZRsV9KFrabIA==
+ bh=CkL4bf2GBcGmT4z3vC/cFEi8pipWfC/HtJ9ylXeq928=;
+ b=NTyUu5A33B5C7I6YXlY/V8zxepaMd1y+9PBRE+0kMqFCImMi29gsXzItv30XkDvvaBlrgMmi3RscMwco/GKvj6oQxFoxkfVwndCUrsQHlkonGGvcwv1/ZFAfYzxI2/V1rG9/r/SHuwXewAdJ1q1P+9Dzp5+zQgpqDeQ31a6/WmwJvPh+mjk5XeyPzmsf2NctTefsT3cu7cX/EEgohNgYWh5gl9TQlrpgI4qRsp/3yGNhHM9LNZFfKXAOoZNjXPSNqB8IKPt5gJFMBwUkbQxpqQH1/IMDSPeySPK0YUxfxuanW1t190QJyQIQMRNPhonELc6uukXWl4AXGrJdF2F6eQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Tagcd3g5agyeM5catzLHVh2HK3suTJTi0Pqut3aTQO4=;
- b=WKA+oKOn156w4fO1KhNoNCaL/dH1eMHbXJzF/wo0cRCdFI9C+7Vd/dpDTPPled4uyGIWo5nLfDh7TkIVEPJBrWxnQRjb9DJjJ22APUFhdsD5koPy4mjsj8M226U+H/Zyl2/mhM0k/oD18FHUtKJWlBbfDOhGa9NchOnZbGBBTfM=
-Received: from BY3PR05CA0053.namprd05.prod.outlook.com (2603:10b6:a03:39b::28)
- by MW3PR12MB4443.namprd12.prod.outlook.com (2603:10b6:303:2d::15)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Tue, 15 Dec
- 2026 21:21:38 +0000
-Received: from MWH0EPF000DD30E.namprd05.prod.outlook.com
- (2603:10b6:a03:39b:cafe::26) by BY3PR05CA0053.outlook.office365.com
- (2603:10b6:a03:39b::28) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.4 via Frontend Transport; Tue, 15
- Dec 2026 21:21:37 +0000
+ bh=CkL4bf2GBcGmT4z3vC/cFEi8pipWfC/HtJ9ylXeq928=;
+ b=kXpURF8o1DQxPrsxadM6+3YEjoClSyubqdWs4kVdRpj5FGwzpnucs3hy14S3OXrcxQs8XTG+qg31bUh7xGQ/IakUhktN+860SEdOAxE3yG/pjTEZDaib3lMdxfcIuh/47tRdcf2bO8JXoQt1vum/q5TwDWIIYST2y7g34ey3EiE=
+Received: from CY5PR15CA0173.namprd15.prod.outlook.com (2603:10b6:930:81::18)
+ by DS4PR12MB9609.namprd12.prod.outlook.com (2603:10b6:8:278::16) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 15 Dec
+ 2026 21:21:46 +0000
+Received: from MWH0EPF000DD30F.namprd05.prod.outlook.com
+ (2603:10b6:930:81:cafe::5c) by CY5PR15CA0173.outlook.office365.com
+ (2603:10b6:930:81::18) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Tue,
+ 15 Dec 2026 21:21:45 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com;
  dkim=none (message not signed)
@@ -46,13 +47,13 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
  client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
 Received: from satlexmb09.amd.com (165.204.84.17) by
- MWH0EPF000DD30E.mail.protection.outlook.com (10.167.249.6) with Microsoft
+ MWH0EPF000DD30F.mail.protection.outlook.com (10.167.249.7) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Tue, 15 Dec 2026 21:21:37 +0000
+ 15.21.731.6 via Frontend Transport; Tue, 15 Dec 2026 21:21:45 +0000
 Received: from MKMAUYOUSOF02.amd.com (10.180.168.240) by satlexmb09.amd.com
  (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 15 Dec
- 2026 15:21:32 -0600
+ 2026 15:21:43 -0600
 From: Dmitry Artemenko <dmitry.artemenko@amd.com>
 To: <amd-gfx@lists.freedesktop.org>
 CC: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
@@ -61,45 +62,45 @@ CC: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
  Zuo" <jerry.zuo@amd.com>, Dan Wheeler <daniel.wheeler@amd.com>, Ray Wu
  <Ray.Wu@amd.com>, Ivan Lipski <ivan.lipski@amd.com>, Alex Hung
  <alex.hung@amd.com>, James Lin <PingLei.Lin@amd.com>, Chenyu Chen
- <Chen-Yu.Chen@amd.com>, Taimur Hassan <Syed.Hassan@amd.com>
-Subject: [PATCH 23/29] drm/amd/display: Read the cursor update status through
- the hardware sequencer
-Date: Tue, 15 Dec 2026 16:15:16 -0500
-Message-ID: <3d8b1f022c2fa39cfb75cae931bd155264b554fa.1797368165.git.dmitry.artemenko@amd.com>
+ <Chen-Yu.Chen@amd.com>, Rafal Ostrowski <rafal.ostrowski@amd.com>, Alvin Lee
+ <alvin.lee2@amd.com>
+Subject: [PATCH 24/29] drm/amd/display: Refactor TG_LOCK HWSS opcode
+Date: Tue, 15 Dec 2026 16:15:17 -0500
+Message-ID: <0f01d3618842b92282ebc54fc9b6ee7506354a65.1797368165.git.dmitry.artemenko@amd.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1797368165.git.dmitry.artemenko@amd.com>
 References: <cover.1797368165.git.dmitry.artemenko@amd.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
 X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb09.amd.com
  (10.181.42.218)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MWH0EPF000DD30E:EE_|MW3PR12MB4443:EE_
-X-MS-Office365-Filtering-Correlation-Id: 584b95f8-d85c-4390-7984-08df5af16748
+X-MS-TrafficTypeDiagnostic: MWH0EPF000DD30F:EE_|DS4PR12MB9609:EE_
+X-MS-Office365-Filtering-Correlation-Id: b31d313c-bac7-441f-828b-08df5af16c05
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|82310400026|36860700016|23010399003|1800799024|376014|5023799004|11063799006|56012099006|6133799003|3023799007|22082099003|18002099003|261022105027099003|261102123227099003|261021121427099003|261009223027099003|261026140227099003|261021123027099003|261028144727099003|10067099003;
-X-Microsoft-Antispam-Message-Info: 1JP8Lme0srqljG/IyaAMlGn4vQcmhC7UsTH/Ad4bHFH+kRdRqkw7Qx9+lK83lYCsJ1kyrzpJtN6kWC5iHJMUk3Y3z5bBzTVY/yZ5/78lWsbJyW4acou8XGse1Gt5OnVZmcGcJrSXP2HTe8YIzsTv2k4dKe/1VmULobXXwrNMU97wny1DEcG1UMsFtEKPOSgVAbbcbQrGtx1sy/pBxIw+gcqr9GeiDqVf5skOocNTcn6Ynq2XKKyDJoF/q9kvidfMqouqqeZG5cWaYJHdjhA2mrQ9YWRxf7w8VGBvKNPlt+nCYc5RzgI6+FYz4qee/1Och7enqbJZXXT5zxqGVf29Vz3sMmj0Yr3xYVC8jTY6vm51Sk4wDZs4y4qaRwQuUK+isR7kFniL22nlqdHXtJbgKy0sv0N4rjZoahShpMChx8d14OQS++NWOmRtHakr+486Y+cDEdkGbMU1KenpGPjrks2SWzSR3pQT4/fmQjixA6EptynJViG+yZXoqHTH8m1TFuvWzaEENCTwC7VCv5cegGt3mBDgm4PeuM2pcQ7h8Ntlno4gvPTejmAvQXd8jCi535zpIATV4AJsiZlz2x/mJbxNFPdNmZ+Xv8R5/Bqbdq6r7B8IkMM41pjNlNgRiukllYvwUU4/7IQ4s0m7k1fVDq4xxfNM2X4rHwn3riyCQJz5z2eYORm0FELbX/H5k9JHsHJSmLWWjehEXffYWLlENg==
+ ARA:13230040|82310400026|36860700016|1800799024|23010399003|376014|18002099003|22082099003|261021121427099003|10067099003|261028144727099003|261021123027099003|261102123227099003|261022105027099003|261022075727099003|261026140227099003|261009223027099003|56012099006|11063799006|3023799007;
+X-Microsoft-Antispam-Message-Info: ENAIvkBtbZcV3QnmgNfYlZCkv3P0Dt4vRp6B5GmXAYXWtUsy339xikPw4ZL/d54Q8Xcw4xR9GvNAf1lmDc54MdXdfTnL/TntlFSJ/UHWYmmjjwYOcwmi1ZPonltriDjaiQRAYFsjj3xnhm5Amkn5mUzz9XuqXblV8V7WcakerL0IlwL2ZiMsy8UFgnOTA8Jp9E8irPPQ2z2bNEfc/emFIJuXQGC04FPyumvity6HdE0RvS9dhWriZjMlg8EOEKZoK0TIA0n8Y0FOAmj7iZMle/cLKLZ+gTb8CK7q8yl+Eq4tgwL+9Wibfrp8M4kmxyi6Zd8W9ydbV7WRAw7E7I2npU8badZwHl2GyAI0M1ngvqGXAAkx59FTz6eH9h2fYZMRu0XT8aK9uJQMlSqMLjmSnetQl19UIO7NYcNUHh/gMzsidIuhai0JSJA73hassy+OZwbw6CKB2/oa89YYjwP5YmMqDb96keHzjM99eTvNHJm7AK4dzDvwu3dDyIHRPeEpAPX3RrXZD0JdT5sYh18YDCQzO7aGdRf54rAq5vBc3AorxDHP3B7Xmf8EyM/Kwi15LkBWeUOGskrxLARS4fSfw+6S1Q16JCr0TS9ID/DA8fRVH//58rQK57gPP5A+0EJ6ZIVBf15E92Pepfw09m64QhweoCCNJk7QYuYcK73/CFEzz2Q98MFInhvvEGD5adSM+ecMGGmtD4GKIEXSCMkXrA==
 X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:satlexmb09.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(82310400026)(36860700016)(23010399003)(1800799024)(376014)(5023799004)(11063799006)(56012099006)(6133799003)(3023799007)(22082099003)(18002099003)(261022105027099003)(261102123227099003)(261021121427099003)(261009223027099003)(261026140227099003)(261021123027099003)(261028144727099003)(10067099003);
+ SFS:(13230040)(82310400026)(36860700016)(1800799024)(23010399003)(376014)(18002099003)(22082099003)(261021121427099003)(10067099003)(261028144727099003)(261021123027099003)(261102123227099003)(261022105027099003)(261022075727099003)(261026140227099003)(261009223027099003)(56012099006)(11063799006)(3023799007);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: FiNONzVMLnFegkTgOqYgevVclds7+lvlYDWxquXRihYOmN4Axic94Pw/dcDu5oVUOEu2Ss/V35ZccrDCJnumb3Q8ScXKETgWuyF5sn3knlvorX6/PzdfSQirMmbUG/Ljf8TFSADrXMmeattKsRBsOG8M6Z/UfIz0hfi6pt69JiFaScg/aG028KA9/8ZyY2Y+Ye7BJJ6SrmQZ1e7RqdWkIX5CHaJ4nxUezwKgDQfP3fS/QdfCmw1Q3ubCtqv5nXoIDWcBeXrDgCIyI8zYxpVVTVhvJoJYfIHJaoRa5+WVSplvPYDqGt4Gg5YeSlTvJbQRNEjePG690cAL8+7nttgVjJJHxEY/BkCOpK0jZoGS410vUYrQKsWaU8ldqYOVond5P9XJI6EjWepfrN+fGjAA7SpMa9K1K8id2tV3RhLN+hnyoU3KEb6+Kwdr+iuZYvx8
+X-MS-Exchange-AntiSpam-MessageData-0: /9SeMwywAhDZsL038TFUQmgfLHVtv3ti+dMh0kcPTeUk9DoQHqDVbsvbF9/hGEeoRCcuD6sSBWIvK93Ibvq4kOYH7f0S8GRwoskdKpGIAg34w5PwQP+XYa7/C8GJZIVa+pO59U8pyaocQDzW71/Tcq52Zv/gFnu1ZBfHgvpMkedAv+y4bW7qIpF1HiI4uJsMlrmipKnaZeeOFFhHYexLTCT7bbW7GhL9IWeThUf6BMCix5hFMMjiKbXS1kbU3LHGivxBB/6tuLC8lHtOWZLPv0tsh90pwTi9dJS+6XQusFIQXx/wtRHZ804A+ezHoUWuYpwTCU4vupA0AS2SweTKt8B1uSwVSM9IOCUsH28fTlZEkhTVlJGKwgkykXBdmh2c+Bs87i336bFxMhFHYDd11B0q6K4ukbncR6/mV2NPvX2kJEkCvCbTr/u8ubfv59wD
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 21:21:37.4901 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 584b95f8-d85c-4390-7984-08df5af16748
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 21:21:45.5048 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: b31d313c-bac7-441f-828b-08df5af16c05
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
  Helo=[satlexmb09.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: MWH0EPF000DD30E.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthSource: MWH0EPF000DD30F.namprd05.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW3PR12MB4443
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS4PR12MB9609
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -117,454 +118,532 @@ X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Taimur Hassan <Syed.Hassan@amd.com>
+From: Rafal Ostrowski <rafal.ostrowski@amd.com>
 
 [Why]
-dc_stream_get_cursor_update_status() called the timing generator directly.
-Hardware access from DC core goes through the hardware sequencer.
+TG_LOCK carried dc and a DMUB inbox1 policy flag, and its executor
+chose between a timing generator lock and a DMUB command.
 
 [How]
-- Add the hw_sequencer hook get_cursor_update_pending, implemented by
-  dcn10_get_cursor_update_pending. It fills the step parameters and calls
-  the block sequence executor directly, so the legacy hook and the
-  build/execute step share the read. Wire it into the hardware sequencer
-  tables of the ASICs whose OPTC implements the read.
-- Add the block sequence step TG_GET_CURSOR_UPDATE_PENDING with
-  hwss_add_tg_get_cursor_update_pending() and its executor, for the
-  build/execute path. Nothing builds it yet.
-- dc_stream_get_cursor_update_status() finds the stream's OTG master pipe,
-  exits IPS and reads through the hook. It returns false when the ASIC has
-  no hook.
+- Move the DMUB lock choice to the pipe control lock builder.
+- Pass the timing generator, hardware sequencer and lock flags in
+  TG_LOCK parameters instead of dc or pipe_ctx.
+- Resolve the HWSS lock hook from dc at execution time and pass the
+  TG_LOCK parameters without storing a callback in the BLS step.
+- Retain direct TG lock and unlock calls in DC2 and reject triple-buffer
+  locks during preflight.
+- Preserve the immediate-path HWSS hook and p-state sanity checks.
+- Add the 3DLUT workaround unlock adder and validate its dependencies
+  and those of the DMUB lock command adder.
+- Update the pipe control lock builders and HWSS lock hooks.
 
-Signed-off-by: Taimur Hassan <Syed.Hassan@amd.com>
+Cc: Alvin Lee <alvin.lee2@amd.com>
+Signed-off-by: Rafal Ostrowski <rafal.ostrowski@amd.com>
 Signed-off-by: Dmitry Artemenko <dmitry.artemenko@amd.com>
 ---
- .../drm/amd/display/dc/core/dc_hw_sequencer.c | 27 ++++++++++++-
- .../gpu/drm/amd/display/dc/core/dc_stream.c   | 40 ++++++++++---------
- drivers/gpu/drm/amd/display/dc/dc_stream.h    | 13 +++---
- .../amd/display/dc/hwss/dcn10/dcn10_hwseq.c   | 14 +++++++
- .../amd/display/dc/hwss/dcn10/dcn10_hwseq.h   |  1 +
- .../amd/display/dc/hwss/dcn20/dcn20_init.c    |  1 +
- .../amd/display/dc/hwss/dcn21/dcn21_init.c    |  1 +
- .../amd/display/dc/hwss/dcn30/dcn30_init.c    |  1 +
- .../amd/display/dc/hwss/dcn301/dcn301_init.c  |  1 +
- .../amd/display/dc/hwss/dcn31/dcn31_init.c    |  1 +
- .../amd/display/dc/hwss/dcn314/dcn314_init.c  |  1 +
- .../amd/display/dc/hwss/dcn32/dcn32_init.c    |  1 +
- .../amd/display/dc/hwss/dcn35/dcn35_init.c    |  1 +
- .../amd/display/dc/hwss/dcn351/dcn351_init.c  |  1 +
- .../amd/display/dc/hwss/dcn401/dcn401_init.c  |  1 +
- .../amd/display/dc/hwss/dcn42/dcn42_init.c    |  1 +
- .../amd/display/dc/hwss/dcn60/dcn60_init.c    |  1 +
- .../drm/amd/display/dc/hwss/hw_sequencer.h    | 21 +++++++++-
- 18 files changed, 101 insertions(+), 27 deletions(-)
+ .../dc/bls_builder/dcn401_builder_internal.c  |  2 +-
+ .../display/dc/bls_executor/bls_executor.c    |  5 +-
+ .../drm/amd/display/dc/core/dc_hw_sequencer.c | 81 +++++++++++++++----
+ .../drm/amd/display/dc/hwss/dce/dce_hwseq.c   | 15 ++--
+ .../drm/amd/display/dc/hwss/dce/dce_hwseq.h   |  4 +-
+ .../amd/display/dc/hwss/dcn10/dcn10_hwseq.c   | 12 +--
+ .../amd/display/dc/hwss/dcn10/dcn10_hwseq.h   |  2 +-
+ .../amd/display/dc/hwss/dcn10/dcn10_init.c    |  2 +-
+ .../amd/display/dc/hwss/dcn20/dcn20_hwseq.c   | 41 +++++-----
+ .../amd/display/dc/hwss/dcn20/dcn20_hwseq.h   |  2 +-
+ .../amd/display/dc/hwss/dcn201/dcn201_hwseq.c | 12 +--
+ .../amd/display/dc/hwss/dcn201/dcn201_hwseq.h |  2 +-
+ .../amd/display/dc/hwss/dcn201/dcn201_init.c  |  2 +-
+ .../drm/amd/display/dc/hwss/hw_sequencer.h    | 38 +++++----
+ 14 files changed, 141 insertions(+), 79 deletions(-)
 
+diff --git a/drivers/gpu/drm/amd/display/dc/bls_builder/dcn401_builder_internal.c b/drivers/gpu/drm/amd/display/dc/bls_builder/dcn401_builder_internal.c
+index c6016d0ea07a..74a4dfbc94a1 100644
+--- a/drivers/gpu/drm/amd/display/dc/bls_builder/dcn401_builder_internal.c
++++ b/drivers/gpu/drm/amd/display/dc/bls_builder/dcn401_builder_internal.c
+@@ -1005,8 +1005,8 @@ static void dcn401_add_step(struct block_sequence_state *sequence,
+ 				m->bios_set_scratch_critical_state.state;
+ 		break;
+ 	case TG_LOCK:
+-		p->tg_lock_params.dc = dc;
+ 		p->tg_lock_params.tg = pipe->stream_res.tg;
++		p->tg_lock_params.hwseq = dc->hwseq;
+ 		p->tg_lock_params.lock = m->tg_lock.lock;
+ 		break;
+ 	case TG_ENABLE_CRTC:
+diff --git a/drivers/gpu/drm/amd/display/dc/bls_executor/bls_executor.c b/drivers/gpu/drm/amd/display/dc/bls_executor/bls_executor.c
+index fcf8e6ab5184..7355db93f8a7 100644
+--- a/drivers/gpu/drm/amd/display/dc/bls_executor/bls_executor.c
++++ b/drivers/gpu/drm/amd/display/dc/bls_executor/bls_executor.c
+@@ -347,9 +347,8 @@ static noinline_for_stack bool dc2_bls_step_supported(const struct dc2 *dc2,
+ 	case TG_LOCK: {
+ 		const struct tg_lock_params *p = &step->params.tg_lock_params;
+ 
+-		/* DMUB inbox1 and triple-buffer locks are not leaf calls. */
+-		return p->tg && p->tg->funcs && !p->use_dmub_inbox1 &&
+-				!p->triplebuffer_flips &&
++		/* Triple-buffer locks are not leaf calls. */
++		return p->hwseq && p->tg && p->tg->funcs && !p->triplebuffer_flips &&
+ 				(p->lock ? p->tg->funcs->lock : p->tg->funcs->unlock);
+ 	}
+ 	case TG_ENABLE_CRTC:
 diff --git a/drivers/gpu/drm/amd/display/dc/core/dc_hw_sequencer.c b/drivers/gpu/drm/amd/display/dc/core/dc_hw_sequencer.c
-index 5817b5e78a82..c2b889afd952 100644
+index c2b889afd952..442d98ee3089 100644
 --- a/drivers/gpu/drm/amd/display/dc/core/dc_hw_sequencer.c
 +++ b/drivers/gpu/drm/amd/display/dc/core/dc_hw_sequencer.c
-@@ -1708,7 +1708,7 @@ void hwss_build_fast_sequence(struct dc *dc,
- }
+@@ -2291,20 +2291,21 @@ void hwss_add_optc_pipe_control_lock(struct block_sequence_state *seq_state,
+ 			params.gsl_source_select.group_idx, params.gsl_source_select.gsl_ready_signal);
+ 	}
  
- void hwss_execute_sequence(struct dc *dc,
--		struct block_sequence block_sequence[MAX_HWSS_BLOCK_SEQUENCE_SIZE],
-+		struct block_sequence *block_sequence,
- 		int num_steps)
- {
- 	int i;
-@@ -2254,6 +2254,9 @@ void hwss_execute_sequence(struct dc *dc,
- 		case MPC_CURSOR_LOCK:
- 			hwss_mpc_cursor_lock(params);
- 			break;
-+		case TG_GET_CURSOR_UPDATE_PENDING:
-+			hwss_tg_get_cursor_update_pending(params);
-+			break;
- 		case DMUB_HW_LOCK_MGR_CMD:
- 			hwss_dmub_hw_lock_mgr_cmd(params);
- 			break;
-@@ -4684,6 +4687,13 @@ void hwss_mpc_cursor_lock(union block_sequence_params *params)
- 	p->mpc->funcs->cursor_lock(p->mpc, p->opp_inst, p->lock);
- }
- 
-+void hwss_tg_get_cursor_update_pending(union block_sequence_params *params)
-+{
-+	struct tg_get_cursor_update_pending_params *p = &params->tg_get_cursor_update_pending_params;
-+
-+	*p->out_pending = p->tg->funcs->get_cursor_update_pending(p->tg);
+-	if (params.tg_3dlut_wa_unlock) {
+-		if (*seq_state->num_steps < MAX_HWSS_BLOCK_SEQUENCE_SIZE) {
+-			seq_state->steps[*seq_state->num_steps].params.tg_3dlut_wa_unlock_params =
+-					params.tg_3dlut_wa_unlock_params;
+-			seq_state->steps[*seq_state->num_steps].func = TG_3DLUT_WA_UNLOCK;
+-			(*seq_state->num_steps)++;
+-		}
+-	} else {
+-		if (*seq_state->num_steps < MAX_HWSS_BLOCK_SEQUENCE_SIZE) {
+-			seq_state->steps[*seq_state->num_steps].params.tg_lock_params = params.tg_lock;
+-			seq_state->steps[*seq_state->num_steps].func = TG_LOCK;
+-			(*seq_state->num_steps)++;
+-		}
+-	}
++	if (params.tg_3dlut_wa_unlock)
++		hwss_add_tg_3dlut_wa_unlock(seq_state, &params.tg_3dlut_wa_unlock_params);
++	else if (params.use_dmub_inbox1)
++		hwss_add_dmub_hw_lock_mgr_cmd(seq_state, &params.dmub_lock);
++	else
++		hwss_add_tg_lock(seq_state, &params.tg_lock);
 +}
 +
- void hwss_dmub_hw_lock_mgr_cmd(union block_sequence_params *params)
- {
- 	struct dmub_hw_lock_mgr_cmd_params *p = &params->dmub_hw_lock_mgr_cmd_params;
-@@ -6742,6 +6752,21 @@ void hwss_add_mpc_cursor_lock(struct block_sequence_state *seq_state,
++/* Older DCNs require dc for p-state sanity checks around the TG lock. */
++static void hwss_tg_lock(struct dc *dc, const struct tg_lock_params *params)
++{
++	if (dc->hwss.tg_lock)
++		dc->hwss.tg_lock(params);
++	else if (dc->hwss.tg_lock_dc)
++		dc->hwss.tg_lock_dc(dc, params);
+ }
+ 
+ void hwss_pipe_control_lock(struct dc *dc,
+@@ -2342,8 +2343,14 @@ void hwss_pipe_control_lock(struct dc *dc,
+ 		return;
+ 	}
+ 
+-	if (dc->hwss.tg_lock)
+-		dc->hwss.tg_lock(&params.tg_lock);
++	if (params.use_dmub_inbox1) {
++		dmub_hw_lock_mgr_cmd(params.dmub_lock.dmub_srv, params.dmub_lock.lock,
++				&params.dmub_lock.hw_locks,
++				&params.dmub_lock.inst_flags);
++		return;
++	}
++
++	hwss_tg_lock(dc, &params.tg_lock);
+ }
+ 
+ /*
+@@ -6767,9 +6774,51 @@ void hwss_add_tg_get_cursor_update_pending(struct block_sequence_state *seq_stat
  	}
  }
  
-+void hwss_add_tg_get_cursor_update_pending(struct block_sequence_state *seq_state,
-+		struct pipe_ctx *pipe_ctx,
-+		bool *out_pending)
++void hwss_add_tg_3dlut_wa_unlock(struct block_sequence_state *seq_state,
++		const struct tg_3dlut_wa_unlock_params *params)
 +{
-+	if (*seq_state->num_steps < MAX_HWSS_BLOCK_SEQUENCE_SIZE) {
-+		struct tg_get_cursor_update_pending_params *p =
-+			&seq_state->steps[*seq_state->num_steps].params.tg_get_cursor_update_pending_params;
++	if (!seq_state || !seq_state->steps || !seq_state->num_steps ||
++			!params || !params->tg || !params->tg->funcs ||
++			!params->tg->funcs->unlock ||
++			(params->hubp && !params->hubp->funcs)) {
++		ASSERT(false);
++		return;
++	}
 +
-+		seq_state->steps[*seq_state->num_steps].func = TG_GET_CURSOR_UPDATE_PENDING;
-+		p->tg = pipe_ctx->stream_res.tg;
-+		p->out_pending = out_pending;
++	if (*seq_state->num_steps < MAX_HWSS_BLOCK_SEQUENCE_SIZE) {
++		seq_state->steps[*seq_state->num_steps].params.tg_3dlut_wa_unlock_params = *params;
++		seq_state->steps[*seq_state->num_steps].func = TG_3DLUT_WA_UNLOCK;
 +		(*seq_state->num_steps)++;
 +	}
++}
++
++bool hwss_add_tg_lock(struct block_sequence_state *seq_state,
++		const struct tg_lock_params *params)
++{
++	if (!params->hwseq || !params->tg || !params->tg->funcs)
++		return false;
++
++	if (*seq_state->num_steps >= MAX_HWSS_BLOCK_SEQUENCE_SIZE)
++		return false;
++
++	seq_state->steps[*seq_state->num_steps].func = TG_LOCK;
++	seq_state->steps[*seq_state->num_steps].params.tg_lock_params = *params;
++	(*seq_state->num_steps)++;
++
++	return true;
 +}
 +
  void hwss_add_dmub_hw_lock_mgr_cmd(struct block_sequence_state *seq_state,
  		const struct dmub_hw_lock_mgr_cmd_params *params)
  {
-diff --git a/drivers/gpu/drm/amd/display/dc/core/dc_stream.c b/drivers/gpu/drm/amd/display/dc/core/dc_stream.c
-index 29e09109f5ec..653eb412c5a4 100644
---- a/drivers/gpu/drm/amd/display/dc/core/dc_stream.c
-+++ b/drivers/gpu/drm/amd/display/dc/core/dc_stream.c
-@@ -876,36 +876,40 @@ uint32_t dc_otg_get_vblank_counter(struct dc *dc, int otg_inst)
- 	return tg->funcs->get_frame_count(tg);
- }
- 
-+/**
-+ * dc_stream_get_cursor_update_status() - Read whether a cursor update is pending
-+ * @stream: The stream whose OTG to read.
-+ * @status: Filled with the cursor update state of the stream's OTG.
-+ *
-+ * Read only. Exits IPS for the register access, like
-+ * dc_stream_get_vblank_counter(). The read goes through the
-+ * get_cursor_update_pending hardware sequencer hook.
-+ *
-+ * Return: true if @status was filled, false if the stream has no OTG or the
-+ * ASIC has no hook for it.
-+ */
- bool dc_stream_get_cursor_update_status(const struct dc_stream_state *stream,
- 		struct dc_cursor_update_status *status)
- {
--	uint8_t i;
- 	struct dc *dc;
--	struct resource_context *res_ctx;
-+	struct pipe_ctx *otg_master;
- 
- 	if (!stream || !stream->ctx || !status)
++	if (!seq_state || !seq_state->steps || !seq_state->num_steps ||
++			!params || !params->dmub_srv || !params->dmub_srv->ctx ||
++			!params->dmub_srv->ctx->dmub_srv ||
++			!params->dmub_srv->ctx->dmub_srv->dmub) {
++		ASSERT(false);
++		return;
++	}
++
+ 	if (*seq_state->num_steps < MAX_HWSS_BLOCK_SEQUENCE_SIZE) {
+ 		seq_state->steps[*seq_state->num_steps].func = DMUB_HW_LOCK_MGR_CMD;
+ 		seq_state->steps[*seq_state->num_steps].params.dmub_hw_lock_mgr_cmd_params = *params;
+diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dce/dce_hwseq.c b/drivers/gpu/drm/amd/display/dc/hwss/dce/dce_hwseq.c
+index 9b8d4d1a2cbe..b6b25b2c0517 100644
+--- a/drivers/gpu/drm/amd/display/dc/hwss/dce/dce_hwseq.c
++++ b/drivers/gpu/drm/amd/display/dc/hwss/dce/dce_hwseq.c
+@@ -53,24 +53,25 @@ bool dce_build_pipe_control_lock_sequence(struct dc *dc,
  		return false;
  
- 	dc = stream->ctx->dc;
--	res_ctx = &dc->current_state->res_ctx;
--
--	for (i = 0; i < MAX_PIPES; i++) {
--		struct timing_generator *tg = res_ctx->pipe_ctx[i].stream_res.tg;
--
--		if (res_ctx->pipe_ctx[i].stream != stream || !tg)
--			continue;
--
--		if (!tg->funcs->get_cursor_update_pending)
--			return false;
-+	if (!dc->hwss.get_cursor_update_pending)
-+		return false;
- 
--		dc_exit_ips_for_hw_access(dc);
-+	otg_master = resource_get_otg_master_for_stream(&dc->current_state->res_ctx, stream);
-+	if (!otg_master || !otg_master->stream_res.tg)
-+		return false;
- 
--		status->update_pending = tg->funcs->get_cursor_update_pending(tg);
--		status->fw_offload = dc_dmub_srv_is_cursor_offload_enabled(dc);
--		return true;
--	}
-+	dc_exit_ips_for_hw_access(dc);
- 
--	return false;
-+	status->update_pending = dc->hwss.get_cursor_update_pending(dc, otg_master);
-+	status->fw_offload = dc_dmub_srv_is_cursor_offload_enabled(dc);
-+	return true;
+ 	params->lock = lock;
+-	params->tg_lock.dc = dc;
+ 	params->tg_lock.tg = pipe->stream_res.tg;
++	params->tg_lock.hwseq = dc->hwseq;
+ 	params->tg_lock.lock = lock;
+ 	params->tg_lock.triplebuffer_flips = pipe->plane_state &&
+ 			pipe->plane_state->triplebuffer_flips;
+ 	return true;
  }
  
- bool dc_stream_send_dp_sdp(const struct dc_stream_state *stream,
-diff --git a/drivers/gpu/drm/amd/display/dc/dc_stream.h b/drivers/gpu/drm/amd/display/dc/dc_stream.h
-index 951091a549fb..692770511a0f 100644
---- a/drivers/gpu/drm/amd/display/dc/dc_stream.h
-+++ b/drivers/gpu/drm/amd/display/dc/dc_stream.h
-@@ -454,18 +454,17 @@ struct dc_stream_state *dc_get_stream_at_index(struct dc *dc, uint8_t i);
- uint32_t dc_stream_get_vblank_counter(const struct dc_stream_state *stream);
- uint32_t dc_otg_get_vblank_counter(struct dc *dc, int otg_inst);
+-void dce_tg_lock(struct tg_lock_params *params)
++void dce_tg_lock(const struct tg_lock_params *params)
+ {
++	struct dce_hwseq *hws = params->hwseq;
++	struct timing_generator *tg = params->tg;
+ 	uint32_t lock_val = params->lock ? 1 : 0;
+ 	uint32_t dcp_grph, scl, blnd, update_lock_mode, val;
+-	struct dce_hwseq *hws = params->dc->hwseq;
+-	unsigned int tg_inst = params->tg->inst;
++	unsigned int tg_inst = tg->inst;
  
-+/**
-+ * struct dc_cursor_update_status - Cursor update state of a stream's OTG
-+ * @update_pending: A cursor update is programmed and waiting for VUPDATE.
-+ * @fw_offload: DMUB firmware programs the cursor, so an update may not have
-+ *              reached the hardware yet.
-+ */
- struct dc_cursor_update_status {
--	/* a cursor write is waiting for VUPDATE */
- 	bool update_pending;
--	/* DMUB firmware programs the cursor, so a write may not have reached the hardware yet */
- 	bool fw_offload;
- };
+ 	/* Not lock pipe when blank */
+-	if (params->lock && params->tg->funcs->is_blanked &&
+-			params->tg->funcs->is_blanked(params->tg))
++	if (params->lock && tg->funcs->is_blanked &&
++			tg->funcs->is_blanked(tg))
+ 		return;
  
--/*
-- * Read whether a cursor update of the stream's OTG is waiting for VUPDATE.
-- * Read only; exits IPS like dc_stream_get_vblank_counter. Returns false if the
-- * ASIC cannot report it or the stream has no OTG.
-- */
- bool dc_stream_get_cursor_update_status(const struct dc_stream_state *stream,
- 		struct dc_cursor_update_status *status);
+ 	val = REG_GET_4(BLND_V_UPDATE_LOCK[tg_inst],
+@@ -103,7 +104,7 @@ void dce_tg_lock(struct tg_lock_params *params)
+ }
  
+ #if defined(CONFIG_DRM_AMD_DC_SI)
+-void dce60_tg_lock(struct tg_lock_params *params)
++void dce60_tg_lock(const struct tg_lock_params *params)
+ {
+ 	(void)params;
+ 	/* DCE6 has no BLND_V_UPDATE_LOCK register */
+diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dce/dce_hwseq.h b/drivers/gpu/drm/amd/display/dc/hwss/dce/dce_hwseq.h
+index 0b9b41862611..e1c03563ca7a 100644
+--- a/drivers/gpu/drm/amd/display/dc/hwss/dce/dce_hwseq.h
++++ b/drivers/gpu/drm/amd/display/dc/hwss/dce/dce_hwseq.h
+@@ -1303,13 +1303,13 @@ void dce_enable_fe_clock(struct dce_hwseq *hwss,
+ bool dce_build_pipe_control_lock_sequence(struct dc *dc,
+ 		struct pipe_ctx *pipe, bool lock,
+ 		struct pipe_control_lock_params *params);
+-void dce_tg_lock(struct tg_lock_params *params);
++void dce_tg_lock(const struct tg_lock_params *params);
+ 
+ void dce_set_blender_mode(struct dce_hwseq *hws,
+ 	unsigned int blnd_inst, enum blnd_mode mode);
+ 
+ #if defined(CONFIG_DRM_AMD_DC_SI)
+-void dce60_tg_lock(struct tg_lock_params *params);
++void dce60_tg_lock(const struct tg_lock_params *params);
+ #endif
+ 
+ void dce_clock_gating_power_up(struct dce_hwseq *hws,
 diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn10/dcn10_hwseq.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn10/dcn10_hwseq.c
-index cac132ab552a..b7e2fcfcdc76 100644
+index b7e2fcfcdc76..ae8e9f17acd2 100644
 --- a/drivers/gpu/drm/amd/display/dc/hwss/dcn10/dcn10_hwseq.c
 +++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn10/dcn10_hwseq.c
-@@ -2311,6 +2311,20 @@ void dcn10_cursor_lock(struct dc *dc, struct pipe_ctx *pipe, bool lock)
- 	}
+@@ -2239,20 +2239,20 @@ bool dcn10_set_output_transfer_func(struct set_output_transfer_func_params *para
+ 	return true;
  }
  
-+bool dcn10_get_cursor_update_pending(struct dc *dc, struct pipe_ctx *pipe)
-+{
-+	union block_sequence_params params = { 0 };
-+	bool pending = false;
-+
-+	(void)dc;
-+
-+	params.tg_get_cursor_update_pending_params.tg = pipe->stream_res.tg;
-+	params.tg_get_cursor_update_pending_params.out_pending = &pending;
-+	hwss_tg_get_cursor_update_pending(&params);
-+
-+	return pending;
-+}
-+
- static bool wait_for_reset_trigger_to_occur(
- 	struct dc_context *dc_ctx,
- 	struct timing_generator *tg)
+-void dcn10_tg_lock(struct tg_lock_params *params)
++void dcn10_tg_lock(struct dc *dc, const struct tg_lock_params *params)
+ {
+-	struct dce_hwseq *hws = params->dc->hwseq;
++	struct dce_hwseq *hws = dc->hwseq;
+ 
+-	if (params->dc->debug.sanity_checks)
+-		hws->funcs.verify_allow_pstate_change_high(params->dc);
++	if (dc->debug.sanity_checks)
++		hws->funcs.verify_allow_pstate_change_high(dc);
+ 
+ 	if (params->lock)
+ 		params->tg->funcs->lock(params->tg);
+ 	else
+ 		params->tg->funcs->unlock(params->tg);
+ 
+-	if (params->dc->debug.sanity_checks)
+-		hws->funcs.verify_allow_pstate_change_high(params->dc);
++	if (dc->debug.sanity_checks)
++		hws->funcs.verify_allow_pstate_change_high(dc);
+ }
+ 
+ bool dcn10_build_cursor_lock_sequence(struct dc *dc, struct pipe_ctx *pipe, bool lock,
 diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn10/dcn10_hwseq.h b/drivers/gpu/drm/amd/display/dc/hwss/dcn10/dcn10_hwseq.h
-index 5f90b66994d3..2ce7f1454d3e 100644
+index 2ce7f1454d3e..9ab1076d5d56 100644
 --- a/drivers/gpu/drm/amd/display/dc/hwss/dcn10/dcn10_hwseq.h
 +++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn10/dcn10_hwseq.h
-@@ -61,6 +61,7 @@ void dcn10_tg_lock(struct tg_lock_params *params);
+@@ -57,7 +57,7 @@ void dcn10_wait_for_pipe_update_if_needed(
+ void dcn10_set_wait_for_update_needed_for_pipe(
+ 	struct dc *dc,
+ 	struct pipe_ctx *pipe_ctx);
+-void dcn10_tg_lock(struct tg_lock_params *params);
++void dcn10_tg_lock(struct dc *dc, const struct tg_lock_params *params);
  bool dcn10_build_cursor_lock_sequence(struct dc *dc, struct pipe_ctx *pipe, bool lock,
  		struct cursor_lock_sequence_params *params);
  void dcn10_cursor_lock(struct dc *dc, struct pipe_ctx *pipe, bool lock);
-+bool dcn10_get_cursor_update_pending(struct dc *dc, struct pipe_ctx *pipe);
- void dcn10_blank_pixel_data(
+diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn10/dcn10_init.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn10/dcn10_init.c
+index 3738a614d95e..5c9058c4d475 100644
+--- a/drivers/gpu/drm/amd/display/dc/hwss/dcn10/dcn10_init.c
++++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn10/dcn10_init.c
+@@ -57,7 +57,7 @@ static const struct hw_sequencer_funcs dcn10_funcs = {
+ 	.disable_plane = dcn10_disable_plane,
+ 	.build_pipe_control_lock_sequence = dce_build_pipe_control_lock_sequence,
+ 	.build_cursor_lock_sequence = dcn10_build_cursor_lock_sequence,
+-	.tg_lock = dcn10_tg_lock,
++	.tg_lock_dc = dcn10_tg_lock,
+ 	.cursor_lock = dcn10_cursor_lock,
+ 	.interdependent_update_lock = dcn10_lock_all_pipes,
+ 	.prepare_bandwidth = dcn10_prepare_bandwidth,
+diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn20/dcn20_hwseq.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn20/dcn20_hwseq.c
+index 28fea63bc9eb..7547b4ac5a6c 100644
+--- a/drivers/gpu/drm/amd/display/dc/hwss/dcn20/dcn20_hwseq.c
++++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn20/dcn20_hwseq.c
+@@ -1436,13 +1436,23 @@ bool dcn20_build_pipe_control_lock_sequence(
+ 		return false;
+ 
+ 	params->lock = lock;
+-	params->tg_lock.dc = dc;
+ 	params->tg_lock.lock = lock;
+ 	params->tg_lock.tg = pipe->stream_res.tg;
+-	params->tg_lock.use_dmub_inbox1 = pipe->stream &&
+-			should_use_dmub_inbox1_lock(dc, pipe->stream->link);
++	params->tg_lock.hwseq = dc->hwseq;
+ 	params->tg_lock.triplebuffer_flips = pipe->plane_state &&
+ 			pipe->plane_state->triplebuffer_flips;
++	params->use_dmub_inbox1 = pipe->stream &&
++			should_use_dmub_inbox1_lock(dc, pipe->stream->link);
++
++	if (params->use_dmub_inbox1) {
++		params->dmub_lock.dmub_srv = dc->ctx->dmub_srv;
++		params->dmub_lock.lock = lock;
++		params->dmub_lock.hw_locks.bits.lock_pipe = 1;
++		params->dmub_lock.hw_locks.bits.triple_buffer_lock =
++				params->tg_lock.triplebuffer_flips;
++		params->dmub_lock.inst_flags.otg_inst =
++				(uint8_t)params->tg_lock.tg->inst;
++	}
+ 
+ 	if (pipe->plane_state != NULL)
+ 		flip_immediate = pipe->plane_state->flip_immediate;
+@@ -1493,7 +1503,7 @@ bool dcn20_build_pipe_control_lock_sequence(
+ 				&params->gsl, &params->gsl_source_select);
+ 	}
+ 
+-	if (!lock && !params->tg_lock.use_dmub_inbox1 &&
++	if (!lock && !params->use_dmub_inbox1 &&
+ 			!params->tg_lock.triplebuffer_flips &&
+ 			dc->hwseq->funcs.perform_3dlut_wa_unlock) {
+ 		const struct pipe_ctx *otg_master_pipe = resource_get_otg_master(pipe);
+@@ -1513,27 +1523,20 @@ bool dcn20_build_pipe_control_lock_sequence(
+ 	return true;
+ }
+ 
+-void dcn20_tg_lock(struct tg_lock_params *params)
++void dcn20_tg_lock(const struct tg_lock_params *params)
+ {
+-	if (params->use_dmub_inbox1) {
+-		union dmub_hw_lock_flags hw_locks = { 0 };
+-		struct dmub_hw_lock_inst_flags inst_flags = { 0 };
+-
+-		hw_locks.bits.lock_pipe = 1;
+-		inst_flags.otg_inst = (uint8_t)params->tg->inst;
+-		hw_locks.bits.triple_buffer_lock = params->triplebuffer_flips;
+-		dmub_hw_lock_mgr_cmd(params->dc->ctx->dmub_srv, params->lock,
+-				&hw_locks, &inst_flags);
+-	} else if (params->triplebuffer_flips) {
++	struct timing_generator *tg = params->tg;
++
++	if (params->triplebuffer_flips) {
+ 		if (params->lock)
+-			params->tg->funcs->triplebuffer_lock(params->tg);
++			tg->funcs->triplebuffer_lock(tg);
+ 		else
+-			params->tg->funcs->triplebuffer_unlock(params->tg);
++			tg->funcs->triplebuffer_unlock(tg);
+ 	} else {
+ 		if (params->lock)
+-			params->tg->funcs->lock(params->tg);
++			tg->funcs->lock(tg);
+ 		else
+-			params->tg->funcs->unlock(params->tg);
++			tg->funcs->unlock(tg);
+ 	}
+ }
+ 
+diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn20/dcn20_hwseq.h b/drivers/gpu/drm/amd/display/dc/hwss/dcn20/dcn20_hwseq.h
+index 30ac1f009531..88d0b2032f5d 100644
+--- a/drivers/gpu/drm/amd/display/dc/hwss/dcn20/dcn20_hwseq.h
++++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn20/dcn20_hwseq.h
+@@ -73,7 +73,7 @@ void dcn20_build_gsl_group_as_lock(
+ 		bool enable,
+ 		struct tg_set_gsl_params *gsl_params,
+ 		struct tg_set_gsl_source_select_params *gsl_source_select_params);
+-void dcn20_tg_lock(struct tg_lock_params *params);
++void dcn20_tg_lock(const struct tg_lock_params *params);
+ void dcn20_prepare_bandwidth(
  		struct dc *dc,
- 		struct pipe_ctx *pipe_ctx,
-diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn20/dcn20_init.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn20/dcn20_init.c
-index 89f750a10539..37c6a737f6ca 100644
---- a/drivers/gpu/drm/amd/display/dc/hwss/dcn20/dcn20_init.c
-+++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn20/dcn20_init.c
-@@ -61,6 +61,7 @@ static const struct hw_sequencer_funcs dcn20_funcs = {
- 	.tg_lock = dcn20_tg_lock,
+ 		struct dc_state *context);
+diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn201/dcn201_hwseq.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn201/dcn201_hwseq.c
+index 878748d6adde..8fd4d82f369c 100644
+--- a/drivers/gpu/drm/amd/display/dc/hwss/dcn201/dcn201_hwseq.c
++++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn201/dcn201_hwseq.c
+@@ -543,12 +543,12 @@ void dcn201_update_mpcc(struct dc *dc, struct pipe_ctx *pipe_ctx)
+ 	hubp->mpcc_id = mpcc_id;
+ }
+ 
+-void dcn201_tg_lock(struct tg_lock_params *params)
++void dcn201_tg_lock(struct dc *dc, const struct tg_lock_params *params)
+ {
+-	struct dce_hwseq *hws = params->dc->hwseq;
++	struct dce_hwseq *hws = dc->hwseq;
+ 
+-	if (params->dc->debug.sanity_checks)
+-		hws->funcs.verify_allow_pstate_change_high(params->dc);
++	if (dc->debug.sanity_checks)
++		hws->funcs.verify_allow_pstate_change_high(dc);
+ 
+ 	if (params->triplebuffer_flips) {
+ 		if (params->lock)
+@@ -562,8 +562,8 @@ void dcn201_tg_lock(struct tg_lock_params *params)
+ 			params->tg->funcs->unlock(params->tg);
+ 	}
+ 
+-	if (params->dc->debug.sanity_checks)
+-		hws->funcs.verify_allow_pstate_change_high(params->dc);
++	if (dc->debug.sanity_checks)
++		hws->funcs.verify_allow_pstate_change_high(dc);
+ }
+ 
+ void dcn201_set_cursor_attribute(struct pipe_ctx *pipe_ctx)
+diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn201/dcn201_hwseq.h b/drivers/gpu/drm/amd/display/dc/hwss/dcn201/dcn201_hwseq.h
+index d19ef9fcba90..af311e6dfc76 100644
+--- a/drivers/gpu/drm/amd/display/dc/hwss/dcn201/dcn201_hwseq.h
++++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn201/dcn201_hwseq.h
+@@ -40,7 +40,7 @@ void dcn201_update_mpcc(struct dc *dc, struct pipe_ctx *pipe_ctx);
+ void dcn201_set_cursor_attribute(struct pipe_ctx *pipe_ctx);
+ void dcn201_prepare_cursor_attributes(const struct pipe_ctx *pipe_ctx,
+ 		struct dc_cursor_attributes *attributes);
+-void dcn201_tg_lock(struct tg_lock_params *params);
++void dcn201_tg_lock(struct dc *dc, const struct tg_lock_params *params);
+ void dcn201_init_blank(
+ 		struct dc *dc,
+ 		struct timing_generator *tg);
+diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn201/dcn201_init.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn201/dcn201_init.c
+index e4e827971bd9..dfefe395f026 100644
+--- a/drivers/gpu/drm/amd/display/dc/hwss/dcn201/dcn201_init.c
++++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn201/dcn201_init.c
+@@ -58,7 +58,7 @@ static const struct hw_sequencer_funcs dcn201_funcs = {
+ 	.disable_plane = dcn10_disable_plane,
+ 	.build_pipe_control_lock_sequence = dce_build_pipe_control_lock_sequence,
+ 	.build_cursor_lock_sequence = dcn10_build_cursor_lock_sequence,
+-	.tg_lock = dcn201_tg_lock,
++	.tg_lock_dc = dcn201_tg_lock,
  	.interdependent_update_lock = dcn10_lock_all_pipes,
  	.cursor_lock = dcn10_cursor_lock,
-+	.get_cursor_update_pending = dcn10_get_cursor_update_pending,
  	.prepare_bandwidth = dcn20_prepare_bandwidth,
- 	.optimize_bandwidth = dcn20_optimize_bandwidth,
- 	.update_bandwidth = dcn20_update_bandwidth,
-diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn21/dcn21_init.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn21/dcn21_init.c
-index 30bc6b50511a..cf9bb59e017c 100644
---- a/drivers/gpu/drm/amd/display/dc/hwss/dcn21/dcn21_init.c
-+++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn21/dcn21_init.c
-@@ -61,6 +61,7 @@ static const struct hw_sequencer_funcs dcn21_funcs = {
- 	.tg_lock = dcn20_tg_lock,
- 	.interdependent_update_lock = dcn10_lock_all_pipes,
- 	.cursor_lock = dcn10_cursor_lock,
-+	.get_cursor_update_pending = dcn10_get_cursor_update_pending,
- 	.prepare_bandwidth = dcn20_prepare_bandwidth,
- 	.optimize_bandwidth = dcn20_optimize_bandwidth,
- 	.update_bandwidth = dcn20_update_bandwidth,
-diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn30/dcn30_init.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn30/dcn30_init.c
-index 9b99bdc63407..4dd84fc3f799 100644
---- a/drivers/gpu/drm/amd/display/dc/hwss/dcn30/dcn30_init.c
-+++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn30/dcn30_init.c
-@@ -62,6 +62,7 @@ static const struct hw_sequencer_funcs dcn30_funcs = {
- 	.tg_lock = dcn20_tg_lock,
- 	.interdependent_update_lock = dcn10_lock_all_pipes,
- 	.cursor_lock = dcn10_cursor_lock,
-+	.get_cursor_update_pending = dcn10_get_cursor_update_pending,
- 	.prepare_bandwidth = dcn30_prepare_bandwidth,
- 	.optimize_bandwidth = dcn20_optimize_bandwidth,
- 	.update_bandwidth = dcn20_update_bandwidth,
-diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn301/dcn301_init.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn301/dcn301_init.c
-index fb904b7821dc..afef2d9ee01b 100644
---- a/drivers/gpu/drm/amd/display/dc/hwss/dcn301/dcn301_init.c
-+++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn301/dcn301_init.c
-@@ -63,6 +63,7 @@ static const struct hw_sequencer_funcs dcn301_funcs = {
- 	.tg_lock = dcn20_tg_lock,
- 	.interdependent_update_lock = dcn10_lock_all_pipes,
- 	.cursor_lock = dcn10_cursor_lock,
-+	.get_cursor_update_pending = dcn10_get_cursor_update_pending,
- 	.prepare_bandwidth = dcn20_prepare_bandwidth,
- 	.optimize_bandwidth = dcn20_optimize_bandwidth,
- 	.update_bandwidth = dcn20_update_bandwidth,
-diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn31/dcn31_init.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn31/dcn31_init.c
-index ff01f2aa8da1..b86f721b32a2 100644
---- a/drivers/gpu/drm/amd/display/dc/hwss/dcn31/dcn31_init.c
-+++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn31/dcn31_init.c
-@@ -65,6 +65,7 @@ static const struct hw_sequencer_funcs dcn31_funcs = {
- 	.tg_lock = dcn20_tg_lock,
- 	.interdependent_update_lock = dcn10_lock_all_pipes,
- 	.cursor_lock = dcn10_cursor_lock,
-+	.get_cursor_update_pending = dcn10_get_cursor_update_pending,
- 	.prepare_bandwidth = dcn20_prepare_bandwidth,
- 	.optimize_bandwidth = dcn20_optimize_bandwidth,
- 	.update_bandwidth = dcn20_update_bandwidth,
-diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn314/dcn314_init.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn314/dcn314_init.c
-index a8a4a907a1c2..4ee31eaf3b3a 100644
---- a/drivers/gpu/drm/amd/display/dc/hwss/dcn314/dcn314_init.c
-+++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn314/dcn314_init.c
-@@ -67,6 +67,7 @@ static const struct hw_sequencer_funcs dcn314_funcs = {
- 	.tg_lock = dcn20_tg_lock,
- 	.interdependent_update_lock = dcn10_lock_all_pipes,
- 	.cursor_lock = dcn10_cursor_lock,
-+	.get_cursor_update_pending = dcn10_get_cursor_update_pending,
- 	.prepare_bandwidth = dcn20_prepare_bandwidth,
- 	.optimize_bandwidth = dcn20_optimize_bandwidth,
- 	.update_bandwidth = dcn20_update_bandwidth,
-diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn32/dcn32_init.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn32/dcn32_init.c
-index 8053d3dd85bd..36104683ff50 100644
---- a/drivers/gpu/drm/amd/display/dc/hwss/dcn32/dcn32_init.c
-+++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn32/dcn32_init.c
-@@ -65,6 +65,7 @@ static const struct hw_sequencer_funcs dcn32_funcs = {
- 	.tg_lock = dcn20_tg_lock,
- 	.interdependent_update_lock = dcn32_interdependent_update_lock,
- 	.cursor_lock = dcn10_cursor_lock,
-+	.get_cursor_update_pending = dcn10_get_cursor_update_pending,
- 	.prepare_bandwidth = dcn32_prepare_bandwidth,
- 	.optimize_bandwidth = dcn20_optimize_bandwidth,
- 	.update_bandwidth = dcn20_update_bandwidth,
-diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn35/dcn35_init.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn35/dcn35_init.c
-index 1fa868defe98..c5b0407e8df6 100644
---- a/drivers/gpu/drm/amd/display/dc/hwss/dcn35/dcn35_init.c
-+++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn35/dcn35_init.c
-@@ -69,6 +69,7 @@ static const struct hw_sequencer_funcs dcn35_funcs = {
- 	.tg_lock = dcn20_tg_lock,
- 	.interdependent_update_lock = dcn10_lock_all_pipes,
- 	.cursor_lock = dcn10_cursor_lock,
-+	.get_cursor_update_pending = dcn10_get_cursor_update_pending,
- 	.prepare_bandwidth = dcn35_prepare_bandwidth,
- 	.optimize_bandwidth = dcn35_optimize_bandwidth,
- 	.update_bandwidth = dcn20_update_bandwidth,
-diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn351/dcn351_init.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn351/dcn351_init.c
-index 60e73ca22843..2fb3ef43157d 100644
---- a/drivers/gpu/drm/amd/display/dc/hwss/dcn351/dcn351_init.c
-+++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn351/dcn351_init.c
-@@ -68,6 +68,7 @@ static const struct hw_sequencer_funcs dcn351_funcs = {
- 	.tg_lock = dcn20_tg_lock,
- 	.interdependent_update_lock = dcn10_lock_all_pipes,
- 	.cursor_lock = dcn10_cursor_lock,
-+	.get_cursor_update_pending = dcn10_get_cursor_update_pending,
- 	.prepare_bandwidth = dcn35_prepare_bandwidth,
- 	.optimize_bandwidth = dcn35_optimize_bandwidth,
- 	.update_bandwidth = dcn20_update_bandwidth,
-diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn401/dcn401_init.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn401/dcn401_init.c
-index 6f868d859258..af287faa697c 100644
---- a/drivers/gpu/drm/amd/display/dc/hwss/dcn401/dcn401_init.c
-+++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn401/dcn401_init.c
-@@ -45,6 +45,7 @@ static const struct hw_sequencer_funcs dcn401_funcs = {
- 	.tg_lock = dcn20_tg_lock,
- 	.interdependent_update_lock = dcn401_interdependent_update_lock,
- 	.cursor_lock = dcn10_cursor_lock,
-+	.get_cursor_update_pending = dcn10_get_cursor_update_pending,
- 	.prepare_bandwidth = dcn401_prepare_bandwidth,
- 	.prepare_bandwidth_sequence = dcn401_prepare_bandwidth_sequence,
- 	.optimize_bandwidth = dcn401_optimize_bandwidth,
-diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn42/dcn42_init.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn42/dcn42_init.c
-index a38882bb309b..6784ad426f77 100644
---- a/drivers/gpu/drm/amd/display/dc/hwss/dcn42/dcn42_init.c
-+++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn42/dcn42_init.c
-@@ -47,6 +47,7 @@ static const struct hw_sequencer_funcs dcn42_funcs = {
- 	.tg_lock = dcn20_tg_lock,
- 	.interdependent_update_lock = dcn401_interdependent_update_lock,
- 	.cursor_lock = dcn10_cursor_lock,
-+	.get_cursor_update_pending = dcn10_get_cursor_update_pending,
- 	.prepare_bandwidth = dcn42_prepare_bandwidth,
- 	.optimize_bandwidth = dcn42_optimize_bandwidth,
- 	.update_bandwidth = dcn401_update_bandwidth,
-diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn60/dcn60_init.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn60/dcn60_init.c
-index cdaa60b7ff03..2feb276e1ff0 100644
---- a/drivers/gpu/drm/amd/display/dc/hwss/dcn60/dcn60_init.c
-+++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn60/dcn60_init.c
-@@ -47,6 +47,7 @@ static const struct hw_sequencer_funcs dcn60_funcs = {
- 	.tg_lock = dcn20_tg_lock,
- 	.interdependent_update_lock = dcn401_interdependent_update_lock,
- 	.cursor_lock = dcn10_cursor_lock,
-+	.get_cursor_update_pending = dcn10_get_cursor_update_pending,
- 	.prepare_bandwidth = dcn401_prepare_bandwidth,
- 	.prepare_bandwidth_sequence = dcn401_prepare_bandwidth_sequence,
- 	.optimize_bandwidth = dcn401_optimize_bandwidth,
 diff --git a/drivers/gpu/drm/amd/display/dc/hwss/hw_sequencer.h b/drivers/gpu/drm/amd/display/dc/hwss/hw_sequencer.h
-index 485114af0449..dab8f0e09b3a 100644
+index dab8f0e09b3a..a236268fd09b 100644
 --- a/drivers/gpu/drm/amd/display/dc/hwss/hw_sequencer.h
 +++ b/drivers/gpu/drm/amd/display/dc/hwss/hw_sequencer.h
-@@ -1272,6 +1272,16 @@ struct cursor_lock_sequence_params {
- 	struct mpc_cursor_lock_params mpc_lock;
+@@ -72,10 +72,9 @@ struct dmub_srv_hw_params;
+ struct audio_output;
+ 
+ struct tg_lock_params {
+-	struct dc *dc;
+ 	struct timing_generator *tg;
++	struct dce_hwseq *hwseq;
+ 	bool lock;
+-	bool use_dmub_inbox1;
+ 	bool triplebuffer_flips;
  };
  
-+/**
-+ * struct tg_get_cursor_update_pending_params - Read whether a cursor update waits for VUPDATE
-+ * @tg: Timing generator of the stream's OTG master pipe.
-+ * @out_pending: Receives true if a cursor update is waiting for VUPDATE.
-+ */
-+struct tg_get_cursor_update_pending_params {
-+	struct timing_generator *tg;
-+	bool *out_pending;
+@@ -802,17 +801,6 @@ struct tg_set_gsl_source_select_params {
+ 	uint32_t gsl_ready_signal;
+ };
+ 
+-struct pipe_control_lock_params {
+-	bool lock;
+-	struct hubp *hubps_to_wait_for_flip[MAX_PIPES];
+-	bool gsl_lock;
+-	struct tg_set_gsl_params gsl;
+-	struct tg_set_gsl_source_select_params gsl_source_select;
+-	struct tg_lock_params tg_lock;
+-	bool tg_3dlut_wa_unlock;
+-	struct tg_3dlut_wa_unlock_params tg_3dlut_wa_unlock_params;
+-};
+-
+ struct tg_setup_vertical_interrupt2_params {
+ 	struct timing_generator *tg;
+ 	int start_line;
+@@ -1264,6 +1252,20 @@ struct dmub_hw_lock_mgr_cmd_params {
+ 	struct dmub_hw_lock_inst_flags inst_flags;
+ };
+ 
++struct pipe_control_lock_params {
++	bool lock;
++	struct hubp *hubps_to_wait_for_flip[MAX_PIPES];
++	bool gsl_lock;
++	struct tg_set_gsl_params gsl;
++	struct tg_set_gsl_source_select_params gsl_source_select;
++	/* The pipe lock is a DMUB inbox1 command when set, else a TG lock. */
++	bool use_dmub_inbox1;
++	struct dmub_hw_lock_mgr_cmd_params dmub_lock;
++	struct tg_lock_params tg_lock;
++	bool tg_3dlut_wa_unlock;
++	struct tg_3dlut_wa_unlock_params tg_3dlut_wa_unlock_params;
 +};
 +
- struct setup_periodic_interrupt_params {
- 	struct timing_generator *tg;
- 	uint32_t start_line;
-@@ -1662,6 +1672,7 @@ union block_sequence_params {
- 	struct tg_delay_cursor_until_vupdate_params tg_delay_cursor_until_vupdate_params;
- 	struct mpc_cursor_lock_params mpc_cursor_lock_params;
- 	struct dmub_hw_lock_mgr_cmd_params dmub_hw_lock_mgr_cmd_params;
-+	struct tg_get_cursor_update_pending_params tg_get_cursor_update_pending_params;
- 	struct setup_periodic_interrupt_params setup_periodic_interrupt_params;
- 	struct send_cursor_info_to_dmu_params send_cursor_info_to_dmu_params;
- 	struct hubp_set_cursor_attributes_params hubp_set_cursor_attributes_params;
-@@ -2057,6 +2068,7 @@ enum block_sequence_func {
- 	XFM_SET_OUTPUT_CSC,
- 	DPP_SET_CSC_DEFAULT,
- 	DPP_SET_CURSOR_POSITION,
-+	TG_GET_CURSOR_UPDATE_PENDING,
- 	/* This must be the last value in this enum, add new ones above */
- 	HWSS_BLOCK_SEQUENCE_FUNC_COUNT
- };
-@@ -2136,6 +2148,7 @@ struct hw_sequencer_funcs {
+ struct cursor_lock_sequence_params {
+ 	bool delay_until_vupdate;
+ 	struct tg_delay_cursor_until_vupdate_params delay;
+@@ -2142,7 +2144,9 @@ struct hw_sequencer_funcs {
+ 	bool (*build_cursor_lock_sequence)(struct dc *dc,
+ 			struct pipe_ctx *pipe, bool lock,
+ 			struct cursor_lock_sequence_params *params);
+-	void (*tg_lock)(struct tg_lock_params *params);
++	void (*tg_lock)(const struct tg_lock_params *params);
++	/* Older DCNs require dc for p-state sanity checks around the TG lock. */
++	void (*tg_lock_dc)(struct dc *dc, const struct tg_lock_params *params);
+ 	void (*interdependent_update_lock)(struct dc *dc,
+ 			struct dc_state *context, bool lock);
  	void (*set_flip_control_gsl)(struct pipe_ctx *pipe_ctx,
- 			bool flip_immediate);
- 	void (*cursor_lock)(struct dc *dc, struct pipe_ctx *pipe, bool lock);
-+	bool (*get_cursor_update_pending)(struct dc *dc, struct pipe_ctx *pipe);
+@@ -3129,6 +3133,12 @@ void hwss_add_dwbc_enable(struct block_sequence_state *seq_state,
+ void hwss_add_dwbc_disable(struct block_sequence_state *seq_state,
+ 		struct dwbc *dwb);
  
- 	/* Timing Related */
- 	void (*get_position)(struct pipe_ctx **pipe_ctx, int num_pipes,
-@@ -2499,7 +2512,7 @@ void set_drr_and_clear_adjust_pending(
- struct dpp_cursor_attributes calc_sdr_cursor_attributes(struct pipe_ctx *pipe_ctx);
- 
- void hwss_execute_sequence(struct dc *dc,
--		struct block_sequence block_sequence[MAX_HWSS_BLOCK_SEQUENCE_SIZE],
-+		struct block_sequence *block_sequence,
- 		int num_steps);
- 
- void hwss_build_fast_sequence(struct dc *dc,
-@@ -2850,6 +2863,8 @@ void hwss_tg_delay_cursor_until_vupdate(union block_sequence_params *params);
- 
- void hwss_mpc_cursor_lock(union block_sequence_params *params);
- 
-+void hwss_tg_get_cursor_update_pending(union block_sequence_params *params);
++void hwss_add_tg_3dlut_wa_unlock(struct block_sequence_state *seq_state,
++		const struct tg_3dlut_wa_unlock_params *params);
 +
- void hwss_dmub_hw_lock_mgr_cmd(union block_sequence_params *params);
- 
- void hwss_begin_cursor_offload_update(struct dc *dc, union block_sequence_params *params);
-@@ -3446,6 +3461,10 @@ void hwss_add_tg_delay_cursor_until_vupdate(struct block_sequence_state *seq_sta
- void hwss_add_mpc_cursor_lock(struct block_sequence_state *seq_state,
- 		const struct mpc_cursor_lock_params *params);
- 
-+void hwss_add_tg_get_cursor_update_pending(struct block_sequence_state *seq_state,
-+		struct pipe_ctx *pipe_ctx,
-+		bool *out_pending);
++bool hwss_add_tg_lock(struct block_sequence_state *seq_state,
++		const struct tg_lock_params *params);
 +
- void hwss_add_dmub_hw_lock_mgr_cmd(struct block_sequence_state *seq_state,
- 		const struct dmub_hw_lock_mgr_cmd_params *params);
- 
+ void hwss_add_tg_set_gsl(struct block_sequence_state *seq_state,
+ 		struct timing_generator *tg,
+ 		struct gsl_params gsl);
 -- 
 2.53.0
 
