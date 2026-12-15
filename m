@@ -2,43 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BBB2606A31D
-	for <amd-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 21:21:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29A1C606A31D
+	for <amd-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 21:21:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=epclIwpi
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=F8tHQufc
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C510E1122D7;
-	Tue, 15 Dec 2026 21:21:20 +0000 (UTC)
-Received: from SN4PR0501CU005.outbound.protection.outlook.com
- (mail-southcentralusazon11011001.outbound.protection.outlook.com
- [40.93.194.1])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4B3961122D7
- for <amd-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 21:21:15 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id B97E81122D6;
+	Tue, 15 Dec 2026 21:21:33 +0000 (UTC)
+Received: from DM1PR04CU001.outbound.protection.outlook.com
+ (mail-centralusazon11010010.outbound.protection.outlook.com [52.101.61.10])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 319A41122E1
+ for <amd-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 21:21:27 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Q1irwKaCiCNWBoGOsR4kAB86Oxb2X0/BDxmeDbaAP/9Pppl14JegUf1d8W6eR6hLW4vp2VRj75Q/HJ3BlSG2xNM0VUBkHnXU9kYu36DMtK3u+6nWgE405h8UyASFV+i3KpomoVNGoJ6Oj0VVpopgJG8gQhtgzRM5ztbw/GkIeh1HrxAJf4oA/ge0CcL8iTvM06VJATkPG97eEKQyKv0CA9N2lgq47ojLA6rhzrshOBcfITAxZDTji9L2NZpbbd/Nfjc68atXfDElmh+7hPTVUdEt1wsYh89J+ARRjrUVkzgl7IIBK9+mlGan6UU9uoeY9r8vTXqoLpii+WCr2J/M0Q==
+ b=wxTbqnawj/JLLP5TSE3f+wnxNVhkX42jDJhxhbpnZeIf/ulLeu3o9lCHjBVgHxJ8Z42YaVxUOa+j7rL1Fw9IOmARuOy49vA9NTClQHP/CVnAouFhzPbB8WUaQ/Rv8PM5ZWCNOhjk7GkaUNsNEpJVv/HlXpMvJ09/a7RC8pvHtYA4WPNmjX82C5T66l4RPhX5cyrJpDLSLtBL3wLR5Y4QmsrXOuZxPD2sIRF7eS+btguff/PcI1vmX9RaBH7C5WdqAoCDK2xxnoRvuojMmtXdIUfuvnR4lrGkzimWe5S/6jS48IDM1LI0cyNh4gbwz7qIEMB04TvHknWyKiPcVsCZKA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Xm5KbYgxYLIzmqPRMkL0jTOj2K9OgJDWQ9ONoJxHCe0=;
- b=A+TagdGpV+YcEAoxurrfVX71rNHehJGAKedaH3v8qeFmpNqw807NlRz8PeTmoAJyxOx4t51NsnhwAOChB3Pq6M59FUXkDO1+ekPDCH+8VrDcbnZMPPyy5AJR+pjpb3t/UKsstg4+191UmOPAyq4VJbb1C7aAQlrx094bmpGNmaebJbnqjxxDwv0o352RkoSrvuTGhCdYbCACNA8yMbzYwyErkmch+h0I2V77DCUK1gJ98Ta9bNXb1hEbfV7/4VT6J+C/zK0W4HIWijSOGPITTXBXpMGEO9Q/0+py7HP+Vtl/cUa13UYpFfajJMF0/wNhLm5NeSjCf36JQnStuuf4qA==
+ bh=oe9gnZjCx8TwsHHi4c/bB/3XRslDkw4KwmZqA+M9eXs=;
+ b=YNPl1kcrT/HBpWFlOdHphHupl0IpRgwnuSxazqKITR/NRuuOxTd/TD1QtO9erwqPsHFkf8Atijd3vpKSJHASiXQLwuBCHAo+02qqL+7jbk7wwtJEQbG4pgS1gk/1U4OAs6yDDG0mGJ8uS1oFtoTPtQ8CQ9bqtgWCQMDiRtOtxfDtBJnDYbLLabQ1xe64o2P93VJUhOMC7tNHeNAhpFG0wj9y3lHCZkGfEjb7/zNdoM/CgSqNzJCn2HAjQK1B42zXPn24cpPc1m8z8NZbYhp5k4Iloz8vsv3WbqxAPynehQN5+ID15Nk6UEcdYSWVuvBU1KoWfeIxFXn+TfYD+ohgMg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Xm5KbYgxYLIzmqPRMkL0jTOj2K9OgJDWQ9ONoJxHCe0=;
- b=epclIwpi3wwvjWJkyGldcrbyygovzqFgxee6g3QP8xil+UuSGC6BbVCK0uyvaWvopUmFx2/FG9nITm9TcismVXeshDzD8zfou/MTurdtS50U3vNSAsM0/4swhFXaS+3HUCWD1y9JztJwpqSb3sYYSm7GjscwXX9ATl4rMVhZ1qg=
-Received: from CY5PR15CA0183.namprd15.prod.outlook.com (2603:10b6:930:81::29)
- by DS0PR12MB8197.namprd12.prod.outlook.com (2603:10b6:8:f1::16) with
+ bh=oe9gnZjCx8TwsHHi4c/bB/3XRslDkw4KwmZqA+M9eXs=;
+ b=F8tHQufc5utE9gQGNJ3WpkXRNyLjjfbNOpETadLandK7WN+oQBy7am48VXQP+8rL4FSeVi0nycjTvvTAMbnPXX7HjKni8DbHcS+nZf9sz+9TBX+RfUJeW9Lc0urApJe8j6jnPagofyL8UcDT1KPiRcmoJV1t3X72o0q6Ze7KDlM=
+Received: from MW4P222CA0004.NAMP222.PROD.OUTLOOK.COM (2603:10b6:303:114::9)
+ by SADPR12MB032656.namprd12.prod.outlook.com (2603:10b6:802:107::7) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 15 Dec
- 2026 21:20:59 +0000
-Received: from MWH0EPF000DD311.namprd05.prod.outlook.com
- (2603:10b6:930:81:cafe::3e) by CY5PR15CA0183.outlook.office365.com
- (2603:10b6:930:81::29) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Tue,
- 15 Dec 2026 21:20:59 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Tue, 15 Dec
+ 2026 21:21:23 +0000
+Received: from MWH0EPF000DD30A.namprd05.prod.outlook.com
+ (2603:10b6:303:114:cafe::93) by MW4P222CA0004.outlook.office365.com
+ (2603:10b6:303:114::9) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Tue,
+ 15 Dec 2026 21:21:23 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com;
  dkim=none (message not signed)
@@ -47,13 +46,13 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
  client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
 Received: from satlexmb09.amd.com (165.204.84.17) by
- MWH0EPF000DD311.mail.protection.outlook.com (10.167.249.9) with Microsoft
+ MWH0EPF000DD30A.mail.protection.outlook.com (10.167.249.10) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Tue, 15 Dec 2026 21:20:58 +0000
+ 15.21.731.6 via Frontend Transport; Tue, 15 Dec 2026 21:21:22 +0000
 Received: from MKMAUYOUSOF02.amd.com (10.180.168.240) by satlexmb09.amd.com
  (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 15 Dec
- 2026 15:20:57 -0600
+ 2026 15:21:21 -0600
 From: Dmitry Artemenko <dmitry.artemenko@amd.com>
 To: <amd-gfx@lists.freedesktop.org>
 CC: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
@@ -62,12 +61,11 @@ CC: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
  Zuo" <jerry.zuo@amd.com>, Dan Wheeler <daniel.wheeler@amd.com>, Ray Wu
  <Ray.Wu@amd.com>, Ivan Lipski <ivan.lipski@amd.com>, Alex Hung
  <alex.hung@amd.com>, James Lin <PingLei.Lin@amd.com>, Chenyu Chen
- <Chen-Yu.Chen@amd.com>, Piotr Maziarz <piotr.maziarz@amd.com>, Alvin Lee
- <alvin.lee2@amd.com>
-Subject: [PATCH 21/29] drm/amd/display: Split cursor position programming into
- BLS block steps
-Date: Tue, 15 Dec 2026 16:15:14 -0500
-Message-ID: <122a9c69ff95888bfa86294fc299e217584c47fa.1797368165.git.dmitry.artemenko@amd.com>
+ <Chen-Yu.Chen@amd.com>, Taimur Hassan <Syed.Hassan@amd.com>
+Subject: [PATCH 22/29] drm/amd/display: Report whether a cursor update is
+ waiting for VUPDATE
+Date: Tue, 15 Dec 2026 16:15:15 -0500
+Message-ID: <657c6ef4aaf2fbe6e52340e37ede5fcbbdaa96a1.1797368165.git.dmitry.artemenko@amd.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1797368165.git.dmitry.artemenko@amd.com>
 References: <cover.1797368165.git.dmitry.artemenko@amd.com>
@@ -79,29 +77,29 @@ X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb09.amd.com
  (10.181.42.218)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MWH0EPF000DD311:EE_|DS0PR12MB8197:EE_
-X-MS-Office365-Filtering-Correlation-Id: aa8de95e-d798-47e0-2c7c-08df5af15055
+X-MS-TrafficTypeDiagnostic: MWH0EPF000DD30A:EE_|SADPR12MB032656:EE_
+X-MS-Office365-Filtering-Correlation-Id: a6e71fde-8eeb-4de7-bd3e-08df5af15e83
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|82310400026|36860700016|23010399003|1800799024|376014|5023799004|11063799006|6133799003|261021123027099003|261009223027099003|261021121427099003|3023799007|22082099003|18002099003|56012099006|261102123227099003|10067099003;
-X-Microsoft-Antispam-Message-Info: E4QVS25nH0SmGPf4uFBA90CFMmmEZGUmUbXU7uLEAeSz2EzYf5iTIuRsXS/VPPkwDhqp5WUrHwcu0FeWolAPV3y/5tuaVnJJMZA8m2X+DvPrBWVlNFEWyV0YIzs5OAvu19nQRqGAh9YG5vlYkSmwiRZsU/Tg/2H+5+HOl5u9zSATn2FpIGtKDfXjrkINfyRflg82NEa8gb02r1YNZTPqPnJm7kM8iIS96SRV8dYhmCOFQ7EndCQ2JoHBYsIZQPn8IGOLSXox1XWEu4rZpn7RbviE0hnQvnm0NqfC0jja/rhO645pj7LYnHu02WybTrlKprZ59CRmvajShCgj7QOPt/e25q4/RAGQHcri6RygQXposl1tdeFcBBreJskXvObxSmRVv3O83sn3BNffqjD0yWq/Lg9twFKshYHG1TKSGuogaEvwjlUEJ3umDXOA56J2U0eudIi5kZ43UIQrdkK1ui60eg30toY49JvbXCMozC2ZjLvwWHRzNfHC/8U+dkh+JpHJoEDXHLoQAu/9/rJBkTRMou13OmwI9SwDgJLCdJrHZ36W8nXUVAqALqt2skmoJU3e9FH8BsgG6TSQX52TNMyHp2wj9xN5rkC7yb389iFpSP8MCbjd4vkVhZgJOKejjfEnkzW23HqVXD8+3BLFF5i3WdCIAhxYjYldRmuTjVxNQu3Xm/kMirGdC8z909fb
+ ARA:13230040|23010399003|1800799024|36860700016|376014|82310400026|18002099003|22082099003|10067099003|261009223027099003|261102123227099003|261022105027099003|261026140227099003|261026121527099003|261021121427099003|261028144727099003|6133799003|11063799006|56012099006;
+X-Microsoft-Antispam-Message-Info: W+h5+anYoOcWanRxQjpNzYFjvcjfZiMwchEKoQenvOxXrN+ASRZPvye5yyhAc1V8kKvvf/pV/fUHOHzlt6ucmulyUwl9VqZL0jGabTb+1UEXxcXrXrZthFkJyy+swkL6MFuScCc51KVFC4ubk4aUMDV2HPgkznHHj05VvLfs7k45q2nm3FF9EQqt4h2JPv7M/GLRaCpUXh+SDrFn+zm12qm8ZpjnO49iEKW9Wy0/hYRUaDOTrxRUJjvhV/pPAB+CxmPoTkeJ2YmecOsHBzXorThT13QtUK2yUAgU0rUODavQnvkNS0hz9xdfQeEmE71DRk2sOOPMRhrhr3jc+QM02m6Z6Y/HDJJDWPxL5iLmE6Yh8BEaj+9SY/7G3hidZrk5aVG23C0Gnsq2YuoAN2aTQliWm4ZCmEw4cpWozeTjcPcRBndAvhszFupphhwucabkirDPa8x8M6KHpku4iMdhq+6XN56zPq7B0T1HnBnuvtVzdimmPPawhnVwTROp1fbULI0j3W4VArwPVDO9nWz2kd9KjbwbsFLrsG66S3o5BUemFdVHkqtmJC1Awa0+SeePTNVn8OBUhk7DM1zPAaRe2J6uD3k/b8DvwwuLmMdKxKqEWjvp6XTkAXLlQjggH6QiqndanjmR2svPsJZy4Tp7Ffvn+FP0U/rMm04C/JSm/k10BePMuKxRF7HYN+ldBA5GFrGYTiQUs+w/c/v2/U0W4g==
 X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:satlexmb09.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(82310400026)(36860700016)(23010399003)(1800799024)(376014)(5023799004)(11063799006)(6133799003)(261021123027099003)(261009223027099003)(261021121427099003)(3023799007)(22082099003)(18002099003)(56012099006)(261102123227099003)(10067099003);
+ SFS:(13230040)(23010399003)(1800799024)(36860700016)(376014)(82310400026)(18002099003)(22082099003)(10067099003)(261009223027099003)(261102123227099003)(261022105027099003)(261026140227099003)(261026121527099003)(261021121427099003)(261028144727099003)(6133799003)(11063799006)(56012099006);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: FvbgJDvlpDD9TU6tTVbvYKR36JJjByf53CqhjC5nokWTom+VkJOtxmaOT7OjHFs7K7CdULZ9K0/vMFiIEOCXMCscPWT0QaHenV5qRDVx/MYDX5OhEwY+gxajD7WT9NoKbX+Jv5Xk0MyrVro/+7sEB771K1IomLu+3jJ6PzGWpmGpgQyjGvS9j/9Yz7lEZg1B4mGpMmqdoiX8LpOszu8CzGirERDeZEGh+6IrBxvOCFIN8VMf3LBkCS+JvhaH1Bx8pt3l1S/M7lVdGwWP/G3HmD2Q+aErjXjaum3qMkRIeTf/Sl2TdoIInwGNEiM507Tj5pGyoMcTubhktalC5bxAZSxbB3M2qi7YyGxJddh6EtZ0az07H1i4Jh5df15nkXBuHy7oAN57iCbD6MZDDEkmV4k7ZoSbGrknG948aQWbJp7rJVvSAp2uHHjYuhmFlwSI
+X-MS-Exchange-AntiSpam-MessageData-0: v8hqB/IShjbmlTFrwUmMQcB1SJqTQKiEAtAk5kbxF9gyJmmKsnFw8BFl2c7ZbXsSp3dqc2K8B9kg7S0yJdGVjzI3NdYFo5jEipEruFjE0LQyH3lKB28gUb7P4GuFDkasp88kGLzLrs7mv1/V15K6AobMnx9MtGpxThmYMSHziUg39R7GeGj02XdVya+QeV+AsyUv/PxPhRlDUyg2wb8EZ2i4tvjZ2NVrHA4ma6WeLz1m1Ek0B/5GTpJqiDKdagipkHo3NdkKGY9lXh6bvQmL3uHMv7aVoJgbJ0y0GyC4je3Aie5EP6SSZNVKSDrUJz1p6aDeK+ra7hLnYmn9ngWQayC889tEocrQZ+U6xzLVCn7LnPK1WpPK9D9GouOk+PMEnStMMziH0pztciWKyjWwS4YayWIEHZuxcfa+w1BHIyTQOlDHZA5PFwV/2hOl3AAv
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 21:20:58.9801 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: aa8de95e-d798-47e0-2c7c-08df5af15055
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 21:21:22.7763 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: a6e71fde-8eeb-4de7-bd3e-08df5af15e83
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
  Helo=[satlexmb09.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: MWH0EPF000DD311.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthSource: MWH0EPF000DD30A.namprd05.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB8197
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SADPR12MB032656
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -119,311 +117,291 @@ X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Piotr Maziarz <piotr.maziarz@amd.com>
+From: Taimur Hassan <Syed.Hassan@amd.com>
 
-why:
-SET_CURSOR_POSITION carried a dc pointer only to call
-hwss.set_cursor_position, which programs both HUBP and DPP. The DPP part
-read the cursor size from hubp->curs_attr while the sequence ran, so one
-step touched two blocks and read another block's SW state.
+[Why]
+Needs to tell whether a cursor update latched at the VUPDATE it was meant
+for. OTG reports this in OTG_PIPE_UPDATE_STATUS.OTG_CURSOR_UPDATE_PENDING;
+set by a cursor write, including a HUBP-only position write, stays set
+while the cursor lock holds the update back, and clears when the update
+latches.
 
-how:
-Replace SET_CURSOR_POSITION with HUBP_SET_CURSOR_POSITION and
-DPP_SET_CURSOR_POSITION, which carry the block instance and copies of the
-cursor position and MI parameters and call the block functions directly.
-The DPP step also carries the cursor width and height, taken from
-stream->cursor_attributes when the sequence is built, the same size the
-attribute steps program into HUBP. hwss_add_cursor_position replaces
-hwss_add_set_cursor_position and the inline steps in
-hwss_build_fast_sequence.
+[How]
+- Add the timing_generator hook get_cursor_update_pending, implemented by
+  optc2_get_cursor_update_pending, and wire it into the OTG function
+  tables.
+- Add OTG_PIPE_UPDATE_STATUS to the OPTC register list for ASICs that
+  need it.
+- Add dc_stream_get_cursor_update_status(), a read-only query of the
+  stream's OTG that also reports whether DMUB cursor offload is on. Like
+  dc_stream_get_vblank_counter it exits IPS before the read, and it
+  returns false when the ASIC cannot report the bit.
 
-Cc: Alvin Lee <alvin.lee2@amd.com>
-Signed-off-by: Piotr Maziarz <piotr.maziarz@amd.com>
+Signed-off-by: Taimur Hassan <Syed.Hassan@amd.com>
 Signed-off-by: Dmitry Artemenko <dmitry.artemenko@amd.com>
 ---
- drivers/gpu/drm/amd/display/dc/core/dc.c      |   2 +-
- .../drm/amd/display/dc/core/dc_hw_sequencer.c | 104 ++++++++++++------
- .../amd/display/dc/hwss/dcn401/dcn401_hwseq.c |   2 +-
- .../amd/display/dc/hwss/dcn50/dcn50_hwseq.c   |   2 +-
- .../drm/amd/display/dc/hwss/hw_sequencer.h    |  34 +++++-
- 5 files changed, 99 insertions(+), 45 deletions(-)
+ .../gpu/drm/amd/display/dc/core/dc_stream.c   | 32 +++++++++++++++++++
+ drivers/gpu/drm/amd/display/dc/dc_stream.h    | 15 +++++++++
+ .../amd/display/dc/inc/hw/timing_generator.h  |  1 +
+ .../amd/display/dc/optc/dcn20/dcn20_optc.c    | 14 ++++++++
+ .../amd/display/dc/optc/dcn20/dcn20_optc.h    |  1 +
+ .../amd/display/dc/optc/dcn30/dcn30_optc.c    |  1 +
+ .../amd/display/dc/optc/dcn301/dcn301_optc.c  |  1 +
+ .../amd/display/dc/optc/dcn31/dcn31_optc.c    |  1 +
+ .../amd/display/dc/optc/dcn314/dcn314_optc.c  |  1 +
+ .../amd/display/dc/optc/dcn32/dcn32_optc.c    |  1 +
+ .../amd/display/dc/optc/dcn35/dcn35_optc.c    |  1 +
+ .../amd/display/dc/optc/dcn401/dcn401_optc.c  |  1 +
+ .../amd/display/dc/optc/dcn42/dcn42_optc.c    |  1 +
+ .../amd/display/dc/optc/dcn60/dcn60_optc.c    |  1 +
+ .../dc/resource/dcn35/dcn35_resource.h        |  1 +
+ 15 files changed, 73 insertions(+)
 
-diff --git a/drivers/gpu/drm/amd/display/dc/core/dc.c b/drivers/gpu/drm/amd/display/dc/core/dc.c
-index 8b4c1052c1df..6d3956e24b01 100644
---- a/drivers/gpu/drm/amd/display/dc/core/dc.c
-+++ b/drivers/gpu/drm/amd/display/dc/core/dc.c
-@@ -4201,7 +4201,7 @@ static void program_cursor_position_sequence(
- 				hwss_add_cursor_lock(seq_state, dc, pipe_to_program, true);
- 		}
- 
--		hwss_add_set_cursor_position(seq_state, dc, tmp_pipe);
-+		hwss_add_cursor_position(seq_state, dc, tmp_pipe);
- 		if (enable_cursor_offload && dc->hwss.update_cursor_offload_pipe)
- 			hwss_add_update_cursor_offload_pipe(seq_state, dc, tmp_pipe);
- 
-diff --git a/drivers/gpu/drm/amd/display/dc/core/dc_hw_sequencer.c b/drivers/gpu/drm/amd/display/dc/core/dc_hw_sequencer.c
-index 8abe3e3a0056..5817b5e78a82 100644
---- a/drivers/gpu/drm/amd/display/dc/core/dc_hw_sequencer.c
-+++ b/drivers/gpu/drm/amd/display/dc/core/dc_hw_sequencer.c
-@@ -1469,9 +1469,6 @@ void hwss_build_fast_sequence(struct dc *dc,
- 		struct pipe_ctx *cursor_pipe_to_program = NULL;
- 
- 		for (i = 0; i < MAX_PIPES; i++) {
--			struct dc_cursor_position pos;
--			struct dc_cursor_mi_param param;
--
- 			current_pipe = &context->res_ctx.pipe_ctx[i];
- 
- 			if (current_pipe->stream != stream ||
-@@ -1491,15 +1488,7 @@ void hwss_build_fast_sequence(struct dc *dc,
- 				}
- 			}
- 
--			dc->hwseq->funcs.build_cursor_pos_update_params(current_pipe, &pos, &param);
--
--			block_sequence[*num_steps].params.set_cursor_position_params.dc = dc;
--			block_sequence[*num_steps].params.set_cursor_position_params.hubp = current_pipe->plane_res.hubp;
--			block_sequence[*num_steps].params.set_cursor_position_params.dpp = current_pipe->plane_res.dpp;
--			block_sequence[*num_steps].params.set_cursor_position_params.pos = pos;
--			block_sequence[*num_steps].params.set_cursor_position_params.param = param;
--			block_sequence[*num_steps].func = SET_CURSOR_POSITION;
--			(*num_steps)++;
-+			hwss_add_cursor_position(&seq_state, dc, current_pipe);
- 
- 			if (enable_cursor_offload && dc->hwss.update_cursor_offload_pipe) {
- 				hwss_add_update_cursor_offload_pipe(&seq_state, dc, current_pipe);
-@@ -2175,8 +2164,11 @@ void hwss_execute_sequence(struct dc *dc,
- 		case XFM_SET_CURSOR_ATTRIBUTES:
- 			hwss_xfm_set_cursor_attributes(params);
- 			break;
--		case SET_CURSOR_POSITION:
--			hwss_set_cursor_position(params);
-+		case HUBP_SET_CURSOR_POSITION:
-+			hwss_hubp_set_cursor_position(params);
-+			break;
-+		case DPP_SET_CURSOR_POSITION:
-+			hwss_dpp_set_cursor_position(params);
- 			break;
- 		case SET_CURSOR_SDR_WHITE_LEVEL:
- 			hwss_set_cursor_sdr_white_level(params);
-@@ -4799,17 +4791,20 @@ void hwss_xfm_set_cursor_attributes(union block_sequence_params *params)
- 		xfm->funcs->set_cursor_attributes(xfm, attributes);
+diff --git a/drivers/gpu/drm/amd/display/dc/core/dc_stream.c b/drivers/gpu/drm/amd/display/dc/core/dc_stream.c
+index 01b5ddd87289..29e09109f5ec 100644
+--- a/drivers/gpu/drm/amd/display/dc/core/dc_stream.c
++++ b/drivers/gpu/drm/amd/display/dc/core/dc_stream.c
+@@ -876,6 +876,38 @@ uint32_t dc_otg_get_vblank_counter(struct dc *dc, int otg_inst)
+ 	return tg->funcs->get_frame_count(tg);
  }
  
--void hwss_set_cursor_position(union block_sequence_params *params)
-+void hwss_hubp_set_cursor_position(union block_sequence_params *params)
++bool dc_stream_get_cursor_update_status(const struct dc_stream_state *stream,
++		struct dc_cursor_update_status *status)
 +{
-+	struct hubp_set_cursor_position_params *p = &params->hubp_set_cursor_position_params;
++	uint8_t i;
++	struct dc *dc;
++	struct resource_context *res_ctx;
 +
-+	if (p->hubp && p->hubp->funcs && p->hubp->funcs->set_cursor_position)
-+		p->hubp->funcs->set_cursor_position(p->hubp, &p->pos, &p->param);
-+}
++	if (!stream || !stream->ctx || !status)
++		return false;
 +
-+void hwss_dpp_set_cursor_position(union block_sequence_params *params)
- {
--	struct dc *dc = params->set_cursor_position_params.dc;
--	struct hubp *hubp = params->set_cursor_position_params.hubp;
--	struct dpp *dpp = params->set_cursor_position_params.dpp;
--	const struct dc_cursor_position *pos = &params->set_cursor_position_params.pos;
--	const struct dc_cursor_mi_param *param = &params->set_cursor_position_params.param;
-+	struct dpp_set_cursor_position_params *p = &params->dpp_set_cursor_position_params;
- 
--	/* DCN path: SW logic ran in the builder; just invoke the BLCs */
--	if (dc && dc->hwss.set_cursor_position)
--		dc->hwss.set_cursor_position(hubp, dpp, pos, param);
-+	if (p->dpp && p->dpp->funcs && p->dpp->funcs->set_cursor_position)
-+		p->dpp->funcs->set_cursor_position(p->dpp, &p->pos, &p->param, p->width, p->height);
- }
- 
- void hwss_program_cursor_position(struct dc *dc, struct pipe_ctx *pipe_ctx)
-@@ -6486,24 +6481,61 @@ void hwss_add_xfm_set_cursor_attributes(struct block_sequence_state *seq_state,
- 	}
- }
- 
--void hwss_add_set_cursor_position(struct block_sequence_state *seq_state,
-+void hwss_add_cursor_position(struct block_sequence_state *seq_state,
- 		struct dc *dc,
- 		struct pipe_ctx *pipe_ctx)
- {
--	if (*seq_state->num_steps < MAX_HWSS_BLOCK_SEQUENCE_SIZE &&
--			dc->hwseq && dc->hwseq->funcs.build_cursor_pos_update_params &&
--			dc->hwss.set_cursor_position) {
--		struct dc_cursor_position pos;
--		struct dc_cursor_mi_param param;
-+	struct dc_cursor_position pos;
-+	struct dc_cursor_mi_param param;
- 
--		dc->hwseq->funcs.build_cursor_pos_update_params(pipe_ctx, &pos, &param);
-+	if (!dc->hwseq || !dc->hwseq->funcs.build_cursor_pos_update_params)
-+		return;
++	dc = stream->ctx->dc;
++	res_ctx = &dc->current_state->res_ctx;
 +
-+	dc->hwseq->funcs.build_cursor_pos_update_params(pipe_ctx, &pos, &param);
++	for (i = 0; i < MAX_PIPES; i++) {
++		struct timing_generator *tg = res_ctx->pipe_ctx[i].stream_res.tg;
 +
-+	hwss_add_hubp_set_cursor_position(seq_state, pipe_ctx->plane_res.hubp, &pos, &param);
-+	/* Same size the attribute steps program into HUBP, which may run earlier in this sequence */
-+	hwss_add_dpp_set_cursor_position(seq_state, pipe_ctx->plane_res.dpp, &pos, &param,
-+			pipe_ctx->stream->cursor_attributes.width,
-+			pipe_ctx->stream->cursor_attributes.height);
-+}
++		if (res_ctx->pipe_ctx[i].stream != stream || !tg)
++			continue;
 +
-+void hwss_add_hubp_set_cursor_position(struct block_sequence_state *seq_state,
-+		struct hubp *hubp,
-+		const struct dc_cursor_position *pos,
-+		const struct dc_cursor_mi_param *param)
-+{
-+	if (*seq_state->num_steps < MAX_HWSS_BLOCK_SEQUENCE_SIZE && hubp &&
-+			hubp->funcs && hubp->funcs->set_cursor_position) {
-+		struct hubp_set_cursor_position_params *p =
-+			&seq_state->steps[*seq_state->num_steps].params.hubp_set_cursor_position_params;
++		if (!tg->funcs->get_cursor_update_pending)
++			return false;
 +
-+		seq_state->steps[*seq_state->num_steps].func = HUBP_SET_CURSOR_POSITION;
-+		p->hubp = hubp;
-+		p->pos = *pos;
-+		p->param = *param;
-+		(*seq_state->num_steps)++;
++		dc_exit_ips_for_hw_access(dc);
++
++		status->update_pending = tg->funcs->get_cursor_update_pending(tg);
++		status->fw_offload = dc_dmub_srv_is_cursor_offload_enabled(dc);
++		return true;
 +	}
-+}
- 
--		seq_state->steps[*seq_state->num_steps].func = SET_CURSOR_POSITION;
--		seq_state->steps[*seq_state->num_steps].params.set_cursor_position_params.dc = dc;
--		seq_state->steps[*seq_state->num_steps].params.set_cursor_position_params.hubp = pipe_ctx->plane_res.hubp;
--		seq_state->steps[*seq_state->num_steps].params.set_cursor_position_params.dpp = pipe_ctx->plane_res.dpp;
--		seq_state->steps[*seq_state->num_steps].params.set_cursor_position_params.pos = pos;
--		seq_state->steps[*seq_state->num_steps].params.set_cursor_position_params.param = param;
-+void hwss_add_dpp_set_cursor_position(struct block_sequence_state *seq_state,
-+		struct dpp *dpp,
-+		const struct dc_cursor_position *pos,
-+		const struct dc_cursor_mi_param *param,
-+		uint32_t width,
-+		uint32_t height)
-+{
-+	if (*seq_state->num_steps < MAX_HWSS_BLOCK_SEQUENCE_SIZE && dpp &&
-+			dpp->funcs && dpp->funcs->set_cursor_position) {
-+		struct dpp_set_cursor_position_params *p =
-+			&seq_state->steps[*seq_state->num_steps].params.dpp_set_cursor_position_params;
 +
-+		seq_state->steps[*seq_state->num_steps].func = DPP_SET_CURSOR_POSITION;
-+		p->dpp = dpp;
-+		p->pos = *pos;
-+		p->param = *param;
-+		p->width = width;
-+		p->height = height;
- 		(*seq_state->num_steps)++;
- 	}
- }
-diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn401/dcn401_hwseq.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn401/dcn401_hwseq.c
-index 88e96639c21b..346cb3b094d0 100644
---- a/drivers/gpu/drm/amd/display/dc/hwss/dcn401/dcn401_hwseq.c
-+++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn401/dcn401_hwseq.c
-@@ -3894,7 +3894,7 @@ void dcn401_update_dchubp_dpp_sequence(struct dc *dc,
- 		hwss_add_cursor_attributes(seq_state, dc, pipe_ctx);
++	return false;
++}
++
+ bool dc_stream_send_dp_sdp(const struct dc_stream_state *stream,
+ 		const uint8_t *custom_sdp_message,
+ 		unsigned int sdp_message_size)
+diff --git a/drivers/gpu/drm/amd/display/dc/dc_stream.h b/drivers/gpu/drm/amd/display/dc/dc_stream.h
+index e507d334d598..951091a549fb 100644
+--- a/drivers/gpu/drm/amd/display/dc/dc_stream.h
++++ b/drivers/gpu/drm/amd/display/dc/dc_stream.h
+@@ -454,6 +454,21 @@ struct dc_stream_state *dc_get_stream_at_index(struct dc *dc, uint8_t i);
+ uint32_t dc_stream_get_vblank_counter(const struct dc_stream_state *stream);
+ uint32_t dc_otg_get_vblank_counter(struct dc *dc, int otg_inst);
  
- 		/* Step 15: Cursor position setup */
--		hwss_add_set_cursor_position(seq_state, dc, pipe_ctx);
-+		hwss_add_cursor_position(seq_state, dc, pipe_ctx);
- 
- 		/* Step 16: Cursor SDR white level */
- 		hwss_add_set_cursor_sdr_white_level(seq_state, pipe_ctx);
-diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn50/dcn50_hwseq.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn50/dcn50_hwseq.c
-index 8a34dc12481e..90e718d992ea 100644
---- a/drivers/gpu/drm/amd/display/dc/hwss/dcn50/dcn50_hwseq.c
-+++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn50/dcn50_hwseq.c
-@@ -376,7 +376,7 @@ void dcn50_update_dchubp_dpp_sequence(struct dc *dc,
- 		hwss_add_cursor_attributes(seq_state, dc, pipe_ctx);
- 
- 		/* Step 14: Cursor position setup */
--		hwss_add_set_cursor_position(seq_state, dc, pipe_ctx);
-+		hwss_add_cursor_position(seq_state, dc, pipe_ctx);
- 
- 		/* Step 15: Cursor SDR white level */
- 		hwss_add_set_cursor_sdr_white_level(seq_state, pipe_ctx);
-diff --git a/drivers/gpu/drm/amd/display/dc/hwss/hw_sequencer.h b/drivers/gpu/drm/amd/display/dc/hwss/hw_sequencer.h
-index 922b3c7a0fa5..485114af0449 100644
---- a/drivers/gpu/drm/amd/display/dc/hwss/hw_sequencer.h
-+++ b/drivers/gpu/drm/amd/display/dc/hwss/hw_sequencer.h
-@@ -1312,12 +1312,18 @@ struct xfm_set_cursor_attributes_params {
- 	struct dc_cursor_attributes attributes;
- };
- 
--struct set_cursor_position_params {
--	struct dc *dc;
-+struct hubp_set_cursor_position_params {
- 	struct hubp *hubp;
-+	struct dc_cursor_position pos;
-+	struct dc_cursor_mi_param param;
++struct dc_cursor_update_status {
++	/* a cursor write is waiting for VUPDATE */
++	bool update_pending;
++	/* DMUB firmware programs the cursor, so a write may not have reached the hardware yet */
++	bool fw_offload;
 +};
 +
-+struct dpp_set_cursor_position_params {
- 	struct dpp *dpp;
- 	struct dc_cursor_position pos;
- 	struct dc_cursor_mi_param param;
-+	uint32_t width;
-+	uint32_t height;
++/*
++ * Read whether a cursor update of the stream's OTG is waiting for VUPDATE.
++ * Read only; exits IPS like dc_stream_get_vblank_counter. Returns false if the
++ * ASIC cannot report it or the stream has no OTG.
++ */
++bool dc_stream_get_cursor_update_status(const struct dc_stream_state *stream,
++		struct dc_cursor_update_status *status);
++
+ /*
+  * Send dp sdp message.
+  */
+diff --git a/drivers/gpu/drm/amd/display/dc/inc/hw/timing_generator.h b/drivers/gpu/drm/amd/display/dc/inc/hw/timing_generator.h
+index c538e89bfac4..799f729a635d 100644
+--- a/drivers/gpu/drm/amd/display/dc/inc/hw/timing_generator.h
++++ b/drivers/gpu/drm/amd/display/dc/inc/hw/timing_generator.h
+@@ -516,6 +516,7 @@ struct timing_generator_funcs {
+ 	bool (*get_optc_double_buffer_pending)(struct timing_generator *tg);
+ 	bool (*get_otg_double_buffer_pending)(struct timing_generator *tg);
+ 	bool (*get_pipe_update_pending)(struct timing_generator *tg);
++	bool (*get_cursor_update_pending)(struct timing_generator *tg);
+ 	void (*set_vupdate_keepout)(struct timing_generator *tg, bool enable);
+ 	bool (*wait_update_lock_status)(struct timing_generator *tg, bool locked);
+ 	void (*read_otg_state)(struct timing_generator *tg, struct dcn_otg_state *s);
+diff --git a/drivers/gpu/drm/amd/display/dc/optc/dcn20/dcn20_optc.c b/drivers/gpu/drm/amd/display/dc/optc/dcn20/dcn20_optc.c
+index 2cdfe3d7a0ea..211d4642d501 100644
+--- a/drivers/gpu/drm/amd/display/dc/optc/dcn20/dcn20_optc.c
++++ b/drivers/gpu/drm/amd/display/dc/optc/dcn20/dcn20_optc.c
+@@ -506,6 +506,19 @@ void optc2_get_last_used_drr_vtotal(struct timing_generator *optc, uint32_t *ref
+ 	REG_GET(OTG_DRR_CONTROL, OTG_V_TOTAL_LAST_USED_BY_DRR, refresh_rate);
+ }
+ 
++/* A cursor write of this OTG is waiting for VUPDATE: VUPDATE has not come yet, or the cursor lock
++ * held it back.
++ */
++bool optc2_get_cursor_update_pending(struct timing_generator *optc)
++{
++	struct optc *optc1 = DCN10TG_FROM_TG(optc);
++	uint32_t cursor_update_pending = 0;
++
++	REG_GET(OTG_PIPE_UPDATE_STATUS, OTG_CURSOR_UPDATE_PENDING, &cursor_update_pending);
++
++	return cursor_update_pending == 1;
++}
++
+ static const struct timing_generator_funcs dcn20_tg_funcs = {
+ 		.validate_timing = optc1_validate_timing,
+ 		.program_timing = optc1_program_timing,
+@@ -567,6 +580,7 @@ static const struct timing_generator_funcs dcn20_tg_funcs = {
+ 		.align_vblanks = optc2_align_vblanks,
+ 		.is_two_pixels_per_container = optc1_is_two_pixels_per_container,
+ 		.read_otg_state = optc1_read_otg_state,
++		.get_cursor_update_pending = optc2_get_cursor_update_pending,
  };
  
- struct set_cursor_sdr_white_level_params {
-@@ -1663,7 +1669,8 @@ union block_sequence_params {
- 	struct mi_set_cursor_attributes_params mi_set_cursor_attributes_params;
- 	struct ipp_set_cursor_attributes_params ipp_set_cursor_attributes_params;
- 	struct xfm_set_cursor_attributes_params xfm_set_cursor_attributes_params;
--	struct set_cursor_position_params set_cursor_position_params;
-+	struct hubp_set_cursor_position_params hubp_set_cursor_position_params;
-+	struct dpp_set_cursor_position_params dpp_set_cursor_position_params;
- 	struct set_cursor_sdr_white_level_params set_cursor_sdr_white_level_params;
- 	struct hubp_set_blank_params hubp_set_blank_params;
- 	struct phantom_hubp_post_enable_params phantom_hubp_post_enable_params;
-@@ -1911,7 +1918,7 @@ enum block_sequence_func {
- 	DC_SEND_CURSOR_INFO_TO_DMU,
- 	HUBP_SET_CURSOR_ATTRIBUTES,
- 	DPP_SET_CURSOR_ATTRIBUTES,
--	SET_CURSOR_POSITION,
-+	HUBP_SET_CURSOR_POSITION,
- 	SET_CURSOR_SDR_WHITE_LEVEL,
- 	HUBP_SET_LEGACY_TILING_COMPAT_LEVEL,
- 	HUBP_SET_BLANK,
-@@ -2049,6 +2056,7 @@ enum block_sequence_func {
- 	DPP_SET_OUTPUT_CSC,
- 	XFM_SET_OUTPUT_CSC,
- 	DPP_SET_CSC_DEFAULT,
-+	DPP_SET_CURSOR_POSITION,
- 	/* This must be the last value in this enum, add new ones above */
- 	HWSS_BLOCK_SEQUENCE_FUNC_COUNT
- };
-@@ -2822,7 +2830,9 @@ void hwss_ipp_set_cursor_attributes(union block_sequence_params *params);
- 
- void hwss_xfm_set_cursor_attributes(union block_sequence_params *params);
- 
--void hwss_set_cursor_position(union block_sequence_params *params);
-+void hwss_hubp_set_cursor_position(union block_sequence_params *params);
-+
-+void hwss_dpp_set_cursor_position(union block_sequence_params *params);
- 
- void hwss_program_cursor_position(struct dc *dc, struct pipe_ctx *pipe_ctx);
- 
-@@ -3372,10 +3382,22 @@ void hwss_add_xfm_set_cursor_attributes(struct block_sequence_state *seq_state,
- 		struct transform *xfm,
- 		struct dc_cursor_attributes attributes);
- 
--void hwss_add_set_cursor_position(struct block_sequence_state *seq_state,
-+void hwss_add_cursor_position(struct block_sequence_state *seq_state,
- 		struct dc *dc,
- 		struct pipe_ctx *pipe_ctx);
- 
-+void hwss_add_hubp_set_cursor_position(struct block_sequence_state *seq_state,
-+		struct hubp *hubp,
-+		const struct dc_cursor_position *pos,
-+		const struct dc_cursor_mi_param *param);
-+
-+void hwss_add_dpp_set_cursor_position(struct block_sequence_state *seq_state,
-+		struct dpp *dpp,
-+		const struct dc_cursor_position *pos,
-+		const struct dc_cursor_mi_param *param,
-+		uint32_t width,
-+		uint32_t height);
-+
- void hwss_add_set_cursor_sdr_white_level(struct block_sequence_state *seq_state,
- 		struct pipe_ctx *pipe_ctx);
- 
+ void dcn20_timing_generator_init(struct optc *optc1)
+diff --git a/drivers/gpu/drm/amd/display/dc/optc/dcn20/dcn20_optc.h b/drivers/gpu/drm/amd/display/dc/optc/dcn20/dcn20_optc.h
+index 928e110b95fb..7ca43f0c9e89 100644
+--- a/drivers/gpu/drm/amd/display/dc/optc/dcn20/dcn20_optc.h
++++ b/drivers/gpu/drm/amd/display/dc/optc/dcn20/dcn20_optc.h
+@@ -123,6 +123,7 @@ void optc2_lock_doublebuffer_disable(struct timing_generator *optc);
+ void optc2_lock_doublebuffer_enable(struct timing_generator *optc);
+ void optc2_setup_manual_trigger(struct timing_generator *optc);
+ void optc2_program_manual_trigger(struct timing_generator *optc);
++bool optc2_get_cursor_update_pending(struct timing_generator *optc);
+ bool optc2_configure_crc(struct timing_generator *optc,
+ 			  const struct crc_params *params);
+ #endif /* __DC_OPTC_DCN20_H__ */
+diff --git a/drivers/gpu/drm/amd/display/dc/optc/dcn30/dcn30_optc.c b/drivers/gpu/drm/amd/display/dc/optc/dcn30/dcn30_optc.c
+index 90ec4cb8a9dd..e7478de5a96f 100644
+--- a/drivers/gpu/drm/amd/display/dc/optc/dcn30/dcn30_optc.c
++++ b/drivers/gpu/drm/amd/display/dc/optc/dcn30/dcn30_optc.c
+@@ -377,6 +377,7 @@ static const struct timing_generator_funcs dcn30_tg_funcs = {
+ 		.is_counter_moving = optc1_is_counter_moving,
+ 		.get_position = optc1_get_position,
+ 		.get_frame_count = optc1_get_vblank_counter,
++		.get_cursor_update_pending = optc2_get_cursor_update_pending,
+ 		.get_scanoutpos = optc1_get_crtc_scanoutpos,
+ 		.get_otg_active_size = optc1_get_otg_active_size,
+ 		.set_early_control = optc1_set_early_control,
+diff --git a/drivers/gpu/drm/amd/display/dc/optc/dcn301/dcn301_optc.c b/drivers/gpu/drm/amd/display/dc/optc/dcn301/dcn301_optc.c
+index 38f85bc2681a..7c7072c75fef 100644
+--- a/drivers/gpu/drm/amd/display/dc/optc/dcn301/dcn301_optc.c
++++ b/drivers/gpu/drm/amd/display/dc/optc/dcn301/dcn301_optc.c
+@@ -122,6 +122,7 @@ static const struct timing_generator_funcs dcn30_tg_funcs = {
+ 		.is_counter_moving = optc1_is_counter_moving,
+ 		.get_position = optc1_get_position,
+ 		.get_frame_count = optc1_get_vblank_counter,
++		.get_cursor_update_pending = optc2_get_cursor_update_pending,
+ 		.get_scanoutpos = optc1_get_crtc_scanoutpos,
+ 		.get_otg_active_size = optc1_get_otg_active_size,
+ 		.set_early_control = optc1_set_early_control,
+diff --git a/drivers/gpu/drm/amd/display/dc/optc/dcn31/dcn31_optc.c b/drivers/gpu/drm/amd/display/dc/optc/dcn31/dcn31_optc.c
+index 7706f5f16a68..c009df9cbf59 100644
+--- a/drivers/gpu/drm/amd/display/dc/optc/dcn31/dcn31_optc.c
++++ b/drivers/gpu/drm/amd/display/dc/optc/dcn31/dcn31_optc.c
+@@ -470,6 +470,7 @@ static const struct timing_generator_funcs dcn31_tg_funcs = {
+ 		.is_counter_moving = optc1_is_counter_moving,
+ 		.get_position = optc1_get_position,
+ 		.get_frame_count = optc1_get_vblank_counter,
++		.get_cursor_update_pending = optc2_get_cursor_update_pending,
+ 		.get_scanoutpos = optc1_get_crtc_scanoutpos,
+ 		.get_otg_active_size = optc1_get_otg_active_size,
+ 		.set_early_control = optc1_set_early_control,
+diff --git a/drivers/gpu/drm/amd/display/dc/optc/dcn314/dcn314_optc.c b/drivers/gpu/drm/amd/display/dc/optc/dcn314/dcn314_optc.c
+index 5ec70e849cce..1ca4633340d8 100644
+--- a/drivers/gpu/drm/amd/display/dc/optc/dcn314/dcn314_optc.c
++++ b/drivers/gpu/drm/amd/display/dc/optc/dcn314/dcn314_optc.c
+@@ -207,6 +207,7 @@ static const struct timing_generator_funcs dcn314_tg_funcs = {
+ 		.is_counter_moving = optc1_is_counter_moving,
+ 		.get_position = optc1_get_position,
+ 		.get_frame_count = optc1_get_vblank_counter,
++		.get_cursor_update_pending = optc2_get_cursor_update_pending,
+ 		.get_scanoutpos = optc1_get_crtc_scanoutpos,
+ 		.get_otg_active_size = optc1_get_otg_active_size,
+ 		.set_early_control = optc1_set_early_control,
+diff --git a/drivers/gpu/drm/amd/display/dc/optc/dcn32/dcn32_optc.c b/drivers/gpu/drm/amd/display/dc/optc/dcn32/dcn32_optc.c
+index f9e05efcad98..60cc2b5543af 100644
+--- a/drivers/gpu/drm/amd/display/dc/optc/dcn32/dcn32_optc.c
++++ b/drivers/gpu/drm/amd/display/dc/optc/dcn32/dcn32_optc.c
+@@ -308,6 +308,7 @@ static const struct timing_generator_funcs dcn32_tg_funcs = {
+ 		.is_counter_moving = optc1_is_counter_moving,
+ 		.get_position = optc1_get_position,
+ 		.get_frame_count = optc1_get_vblank_counter,
++		.get_cursor_update_pending = optc2_get_cursor_update_pending,
+ 		.get_scanoutpos = optc1_get_crtc_scanoutpos,
+ 		.get_otg_active_size = optc1_get_otg_active_size,
+ 		.set_early_control = optc1_set_early_control,
+diff --git a/drivers/gpu/drm/amd/display/dc/optc/dcn35/dcn35_optc.c b/drivers/gpu/drm/amd/display/dc/optc/dcn35/dcn35_optc.c
+index b4b4792167dd..834d62749ba8 100644
+--- a/drivers/gpu/drm/amd/display/dc/optc/dcn35/dcn35_optc.c
++++ b/drivers/gpu/drm/amd/display/dc/optc/dcn35/dcn35_optc.c
+@@ -570,6 +570,7 @@ static const struct timing_generator_funcs dcn35_tg_funcs = {
+ 		.is_counter_moving = optc1_is_counter_moving,
+ 		.get_position = optc1_get_position,
+ 		.get_frame_count = optc1_get_vblank_counter,
++		.get_cursor_update_pending = optc2_get_cursor_update_pending,
+ 		.get_scanoutpos = optc1_get_crtc_scanoutpos,
+ 		.get_otg_active_size = optc1_get_otg_active_size,
+ 		.set_early_control = optc1_set_early_control,
+diff --git a/drivers/gpu/drm/amd/display/dc/optc/dcn401/dcn401_optc.c b/drivers/gpu/drm/amd/display/dc/optc/dcn401/dcn401_optc.c
+index 5fcdd74eb4a0..8be70e2ac5eb 100644
+--- a/drivers/gpu/drm/amd/display/dc/optc/dcn401/dcn401_optc.c
++++ b/drivers/gpu/drm/amd/display/dc/optc/dcn401/dcn401_optc.c
+@@ -476,6 +476,7 @@ static const struct timing_generator_funcs dcn401_tg_funcs = {
+ 		.is_counter_moving = optc1_is_counter_moving,
+ 		.get_position = optc1_get_position,
+ 		.get_frame_count = optc1_get_vblank_counter,
++		.get_cursor_update_pending = optc2_get_cursor_update_pending,
+ 		.get_scanoutpos = optc1_get_crtc_scanoutpos,
+ 		.get_otg_active_size = optc1_get_otg_active_size,
+ 		.set_early_control = optc1_set_early_control,
+diff --git a/drivers/gpu/drm/amd/display/dc/optc/dcn42/dcn42_optc.c b/drivers/gpu/drm/amd/display/dc/optc/dcn42/dcn42_optc.c
+index 1e4f2051d732..1905d8000c22 100644
+--- a/drivers/gpu/drm/amd/display/dc/optc/dcn42/dcn42_optc.c
++++ b/drivers/gpu/drm/amd/display/dc/optc/dcn42/dcn42_optc.c
+@@ -212,6 +212,7 @@ static struct timing_generator_funcs dcn42_tg_funcs = {
+ 		.is_counter_moving = optc1_is_counter_moving,
+ 		.get_position = optc1_get_position,
+ 		.get_frame_count = optc1_get_vblank_counter,
++		.get_cursor_update_pending = optc2_get_cursor_update_pending,
+ 		.get_scanoutpos = optc1_get_crtc_scanoutpos,
+ 		.get_otg_active_size = optc1_get_otg_active_size,
+ 		.set_early_control = optc1_set_early_control,
+diff --git a/drivers/gpu/drm/amd/display/dc/optc/dcn60/dcn60_optc.c b/drivers/gpu/drm/amd/display/dc/optc/dcn60/dcn60_optc.c
+index 1257a540bc59..6a59cbb5dd8c 100644
+--- a/drivers/gpu/drm/amd/display/dc/optc/dcn60/dcn60_optc.c
++++ b/drivers/gpu/drm/amd/display/dc/optc/dcn60/dcn60_optc.c
+@@ -119,6 +119,7 @@ static const struct timing_generator_funcs dcn60_tg_funcs = {
+ 		.is_counter_moving = optc1_is_counter_moving,
+ 		.get_position = optc1_get_position,
+ 		.get_frame_count = optc1_get_vblank_counter,
++		.get_cursor_update_pending = optc2_get_cursor_update_pending,
+ 		.get_scanoutpos = optc1_get_crtc_scanoutpos,
+ 		.get_otg_active_size = optc1_get_otg_active_size,
+ 		.set_early_control = optc1_set_early_control,
+diff --git a/drivers/gpu/drm/amd/display/dc/resource/dcn35/dcn35_resource.h b/drivers/gpu/drm/amd/display/dc/resource/dcn35/dcn35_resource.h
+index 6c2c61c711b9..001905344345 100644
+--- a/drivers/gpu/drm/amd/display/dc/resource/dcn35/dcn35_resource.h
++++ b/drivers/gpu/drm/amd/display/dc/resource/dcn35/dcn35_resource.h
+@@ -250,6 +250,7 @@ struct resource_pool *dcn35_create_resource_pool(
+ 	SRI_ARR(OTG_STATUS, OTG, inst),\
+ 	SRI_ARR(OTG_STATUS_POSITION, OTG, inst),\
+ 	SRI_ARR(OTG_NOM_VERT_POSITION, OTG, inst),\
++	SRI_ARR(OTG_PIPE_UPDATE_STATUS, OTG, inst),\
+ 	SRI_ARR(OTG_M_CONST_DTO0, OTG, inst),\
+ 	SRI_ARR(OTG_M_CONST_DTO1, OTG, inst),\
+ 	SRI_ARR(OTG_CLOCK_CONTROL, OTG, inst),\
 -- 
 2.53.0
 
