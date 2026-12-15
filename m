@@ -2,123 +2,86 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74D66606A31D
-	for <amd-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 12:31:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C460C606A680
+	for <amd-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 12:58:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=FAwv5qkN
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UUqgO0D1
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1BC0C10E86A;
-	Tue, 15 Dec 2026 12:31:41 +0000 (UTC)
-Received: from CH5PR02CU005.outbound.protection.outlook.com
- (mail-northcentralusazon11012034.outbound.protection.outlook.com
- [40.107.200.34])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4C39210E86A
- for <amd-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 12:31:35 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=dUimxbwKwHQzohf5AHjUmy58Wosp5K5Eh8RUEl0QoD6yIeOs2pEaNJ5920MEviVQrKa345TZO6ginA9WOIWBwjE7kHDxq0BqcQj2BDAzFi07nQLbS6HTu3AUUdgmywZMI19/Ds20/knLSI+mGMYuJ3C4USeR7jreijPQKPyXz5vdZMJXsrcsW9kIJJP87tuwN8INXjWBV1SWeznfvGGL45rbe2/wN2422Gm4xMZCKO8fN2L7fCrxzOth2q0aPSQeMF5Ls0WM4czY9ZA144d0RKqp3gS6fOZWEiUAo2QbSwxZ+D4ByGwONG/z/RpWuNLZRyctBvSIyN/xbfsydsRMjg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=USY2jAEpZz2HpJYGAA9n1Du2wd5yGcgRwXzQ822/lxU=;
- b=sKK7tH4eslpcTNqJpLG21nYl71om2V5FQEMW88PAsF0xYuvHRE6BOxRTFr7cuXnbYRzPvZwV7krDRefFmRsOzhOoJFppdTipqCEQD2Pba12ZrrakzLojz/7eIxy566MOTY+JuemRhd2efxkthJsfwQpgJD+4tey7M9HqSdUmZiBdDmFiti5+DS43s7qAC/2pTQucic63iZUPoqu6g7jkn1QwMCF7H/HFiJCr8gIqC642ZreeUCKvx+UkAp4/Kwh2VSdAHB50LErUMfhDKJN0wlagyCroZ36ZmaBf5oRMQ9KSClx/yekFdW9ZCN33QofwlG5yxGkxzhM4rJyR5ayp7Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=USY2jAEpZz2HpJYGAA9n1Du2wd5yGcgRwXzQ822/lxU=;
- b=FAwv5qkNzxkNf4P9ib9wydcIJKwS3iXqZ5MLxWAEGqwPVxq6M2HSfVf+nAxoLe2KzI/j3qU97knM72v0ZiF2Rjgu18EV7rwVUUukF9VIGxMII9hazqDd947O/k72Q9OPHKiJFRFDjgdSTBd6hQgCLCgskURKToSuSPMqQHv+Ryc=
-Received: from MW4SPRMB0025.namprd12.prod.outlook.com (2603:10b6:303:18f::13)
- by DS7PR12MB6190.namprd12.prod.outlook.com (2603:10b6:8:99::22) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Tue, 15 Dec
- 2026 12:31:29 +0000
-Received: from MW4SPRMB0025.namprd12.prod.outlook.com
- ([fe80::8743:fbd4:589c:9ed3]) by MW4SPRMB0025.namprd12.prod.outlook.com
- ([fe80::8743:fbd4:589c:9ed3%6]) with mapi id 15.21.0709.015; Tue, 15 Dec 2026
- 12:31:29 +0000
-From: "Liang, Prike" <Prike.Liang@amd.com>
-To: "amd-gfx@lists.freedesktop.org" <amd-gfx@lists.freedesktop.org>, "Deucher, 
- Alexander" <Alexander.Deucher@amd.com>
-CC: "Pelloux-Prayer, Pierre-Eric" <Pierre-eric.Pelloux-prayer@amd.com>,
- "Khatri, Sunil" <Sunil.Khatri@amd.com>
-Subject: RE: [PATCH 2/2] drm/amdgpu/userq: implement the queue status query
-Thread-Topic: [PATCH 2/2] drm/amdgpu/userq: implement the queue status query
-Thread-Index: AQHdi6hcpGqwLdq8EE2jXZB9e6iZ7LdeCFJg
-Date: Tue, 15 Dec 2026 12:31:29 +0000
-Message-ID: <MW4SPRMB0025C053A38E956FE8C09F2AFB5F2@MW4SPRMB0025.namprd12.prod.outlook.com>
-References: <20261214085122.1146437-1-Prike.Liang@amd.com>
- <20261214085122.1146437-2-Prike.Liang@amd.com>
-In-Reply-To: <20261214085122.1146437-2-Prike.Liang@amd.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-Mentions: Alexander.Deucher@amd.com
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-msip_labels: MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Enabled=True;
- MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_SiteId=3dd8961f-e488-4e60-8e11-a82d994e183d;
- MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_SetDate=2026-12-15T12:28:41.0000000Z;
- MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Name=AMD General
- v26; MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_ContentBits=3;
- MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Method=Standard
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: MW4SPRMB0025:EE_|DS7PR12MB6190:EE_
-x-ms-office365-filtering-correlation-id: b161b1be-21b8-471d-4540-08df5aa7584a
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;
- ARA:13230040|1800799024|23010399003|366016|376014|18002099003|22082099003|38070700021|10067099003|261026140227099003|261021121427099003|261026121527099003|261022105027099003|261028144727099003|261102123227099003|261009223027099003|56012099006|11063799006|4143699003;
-x-microsoft-antispam-message-info: v8eA3Sx17piNEP1lxJFq9RbrKPM7Q/JYagwTWmkAtW2Eu9fsRlzNXMmY4piYGHurfXtGLf0MhG7xOuvIzujgponVisaGLvDJV94sVkPGC15mGoHPAbcv51YYDAeNVbp1lvyk5Cvkh/J+j1MzEniU7Pg36rui9oR2nyFVhdgIFLRyeu80AEwoLdlbTms4oomAJcbzaGf+ZqJEcirfauCleGRAdk/MXW+UzyjtjayM89mo9P7H8bwi4PFbL8ckVU/Rqda6Jv/4CQPPh/JYzXpCu78zspm511uU/umYIot9LYKUfa3FM/wBeAQ5kRzj++wS16gacKcc/IjGmC4o8Cgqg05kCPXwxfOK0/pebPg28HCVw0wdIGotoWEoOXu2LbSNltqY1LyghYZjf1oYbWDWcjwvt3v0h0XcGKRbMGGtfZrZnm65LyA+a9Njt94zhmUHi3mi0WP7AgGPbKVnJsvZ+aItnh98gJBKzAStiVd/WIYB8NYEn0bSymlm/87/SjEr4ySbHD+EC/xafM9jlchWqMtIsNharSuuy2J6InAJ+IoeBNM7mhi/tJi/o8RgaFX8HEEdRDMGDW73eNSxNan2bE2Phm4w6IQ0mRKUm8MHpnNV1LdLdaW+fFuHPkU1MC3FkKsmvUAuMpxZV2hxaEnRAx1yB04pK3aszwtkxYM01o0=
-x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:MW4SPRMB0025.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(18002099003)(22082099003)(38070700021)(10067099003)(261026140227099003)(261021121427099003)(261026121527099003)(261022105027099003)(261028144727099003)(261102123227099003)(261009223027099003)(56012099006)(11063799006)(4143699003);
- DIR:OUT; SFP:1101; 
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?4Xsshu8I3TKPK+oNe4BOIk3Q5qvfmrwLeHVPI+VnvQFIK2z1aIDQFfP7ZIBj?=
- =?us-ascii?Q?mt4gkyOXHKEZ+japYLZG5dWnFoMSeJi8OtpSkMjNi4hgEkEsPPU/R6Lx4t3n?=
- =?us-ascii?Q?ogPmTopHA5HOaxeUqmBwd/yV/RazjfsTN4PCHL4IUGdpI/I9keqsb6hL2chG?=
- =?us-ascii?Q?zJBjzjRdnrWlUas0Ft9xoooep0x9Uz7mjg8A2K9AeYJS7zRE6KI93iNtHGls?=
- =?us-ascii?Q?pHlelM81WlERNRn1f9qgv/Nq5o3JCVZfN1rlsu82y4st95AznauCE6A3tW6X?=
- =?us-ascii?Q?MTpQHdyhOZy9J+6D//vClCZdAD2lDHH+rRzXHS/CKSBl5BEo1TStvaw8Ee0G?=
- =?us-ascii?Q?fdumK7Fvp+kgUrhLxUlC4hrjxIvGTTk/O+9thmriB0fKK0iDMvj9YtfrZMo0?=
- =?us-ascii?Q?JIYj7gumXep40rKi6vQtSShcO5HrSfF74+CLebA5cbKJMAVLi/xeKFyr6daR?=
- =?us-ascii?Q?ljHAfVowdFY4pl4dTzb1JCHnUQo86pc9uK3onT/LzfVbfEGl/zAa4Rk7nqiU?=
- =?us-ascii?Q?+a3CaAJ9hA+eCqgw0+KAFpHrCtxwJBZd2mklm8huVcPFaLUjcHvHFOSD7YfX?=
- =?us-ascii?Q?mdQ31x3dthGyqDK5ByNq+Vz+BRC1mPuvshInJ4uZgt+i0pZfnkPC2N3EdMVH?=
- =?us-ascii?Q?05J/9A46Mz6V/uTTw5VuHjY2s2zTyr4O6zt9KhIxUTqCwAWXhcJjakPdOGSM?=
- =?us-ascii?Q?FyFEE0IPwmD1FrVjaG2sdFzaOZnG0nm7C1eAAZiELJV6byUnJ2jYpeIVwKJ0?=
- =?us-ascii?Q?pLohftA2bB8iOVayMHjzkqCKGNXpWOzu7KcAdAfdgZrPRpJqmR5qlzouSS0V?=
- =?us-ascii?Q?cdN3eWP4PHZGMm70hLrJavBYIiD3V+OG/IQuaiv9UBvVESG0vWzDIk8RfKcl?=
- =?us-ascii?Q?mMcZwJoFGRCzNs3TOrclseNStS6FBx1QR5BwsdO+5Dgb3LOZ2jrpSSHAn5DI?=
- =?us-ascii?Q?z8qoPzdzvCzbZ1k3Sgls7J/Ii/prC4pelKZNfiu6lRKaAC5pXwLlaWTMKINw?=
- =?us-ascii?Q?g1UmSRUDCwIWjN8mOfE8sBESRiq89u1k+ZBuTCv7pL4h9YghoggSfzBcTRNi?=
- =?us-ascii?Q?JD19tWPvAEVhHVnG1oE895h1+61xknhOSpN+EOVE5WC01D4lFZvRJdSnzllh?=
- =?us-ascii?Q?/JOz4UB3wGXFfa/yCPP5AeGawjnc3YIWGDTTveBxwzg5RvFn1XnZIVQOtV0w?=
- =?us-ascii?Q?sEusaLqknfCAG6oIAzrq4sQ+RXovzrwyhUzWaUm2S18n/ptyRbC4T6oNIutU?=
- =?us-ascii?Q?vgIMXEypGH6mLZeccY9OveBgXfKbQZtUf6yp8IX1ecFL80YN/hxATQ1nWGKf?=
- =?us-ascii?Q?EfoToQCEj9kG43G7d01b7ySTnnD9nVGLZweppP4ul58lpwVMWZzGi1VHy6NS?=
- =?us-ascii?Q?JY0rJQl4dcD7x15N5Z7qByZQdK+/sphLMP6M3hYLLmxVBbo8TGulMVJv69Nu?=
- =?us-ascii?Q?OLgn5lOGCRjlPd4EcHuyap6BB9TTp+Y4hkvMY429D318q0GRtxXvGh+rTggM?=
- =?us-ascii?Q?+QD7bJAFzA75s6fn4CbDO1BZyrl0vVaI9mrG9OglOKkXoSTe3CJnaRG9KaAN?=
- =?us-ascii?Q?/6Gam1zZpX1d4OjTkISY7JIWjKZNABn/ANvFC3w8RiYpH4ym5UOSuFw/tIug?=
- =?us-ascii?Q?4pCq2k5pO37Cdy2QXZoHj9zDpz9DlYH9Ho1S6i1DjJyQij5bGNICnlz2X4Mu?=
- =?us-ascii?Q?Xug0p4RLLhAIFPMSNWSAC8RWFJrHSxTRP5uL0Co5HIK5xOK0?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 670BB10E2CA;
+	Tue, 15 Dec 2026 12:58:54 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E50F710E2CA;
+ Tue, 15 Dec 2026 12:58:48 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id C993F401A3;
+ Tue, 15 Dec 2026 12:58:48 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE5461F00936;
+ Tue, 15 Dec 2026 12:58:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797339528;
+ bh=p5Kru2A+4FCTpAVE/dnqsDu5WFjHqFDb73x+kEQamcE=;
+ h=From:Subject:Date:To:Cc;
+ b=UUqgO0D1//TgmWcuyWTIeEixX3aOWmEtXUKFwNos58IlFAxzfDZX8+EXIPO2NJXs0
+ QZwiUA9JwM0DjeXKL6fngILxGKqNKJ5SUWpEKtTmNwI4F4WC/zZr3SEu1I1itzBTal
+ +tHzebpfc61+Aiame9eeewZ20ZgTd3gtMsHc5/5JRaDhYi1zEDbDMdZ5PEFiq0tEjE
+ nEctzVNtJJSAVljgt1suARd7agX6lqsUE0CKrorfXq/ujTT49W+Rjtem56FYZjHYER
+ e/BngQwdEvuj3o2M4q5dHzXKbTegroooT47oEFpbCugo4Gh75AZ9YizPtskiRwAhXd
+ 4Sq70O73zWtmg==
+From: Maxime Ripard <mripard@kernel.org>
+Subject: [PATCH v14 00/10] drm: Add DRM_MODE_ATOMIC_RESET flag
+Date: Tue, 15 Dec 2026 13:58:35 +0100
+Message-Id: <20261215-drm-reset-state-flag-v14-0-40835a6ec943@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: MW4SPRMB0025.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b161b1be-21b8-471d-4540-08df5aa7584a
-X-MS-Exchange-CrossTenant-originalarrivaltime: 15 Dec 2026 12:31:29.6652 (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: L0/rchAQ9WV0sEpUUPeDQZs67jmZCiOUleyUsDlrNK+UV5M4AkxWN6xpVL9km6ce
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR12MB6190
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/4XTTW4bMQwF4KsMtDYLUr8jr3qPIgtpRDlCY7sdT
+ YwEge9eKAHqKQShWy0+kQ+PH6LyWriK4/QhVr6VWq4XcZxIHyaxPIfLiaEkcZyERGnR4QxpPcP
+ KlTeoW9gY8ks4gcxRRuOIsnfiMIlfK+fy9un+eDpM4rnU7bq+f35zo/b6H/BGgLAolxY/Gz2b9
+ P0nrxd++XZdT6KJN/lQZpIDRQICe7swKUUu9Yp6KH44iwIEj8Y4zGp2QXeK3ik0UjQgmJAIrXK
+ Y0XSK+asQkh0oBhBSSDJZHa1XsVPsTpGjXCwgZGWT1RgdO9spbqcoHCgOEDQbw4ED21l1yvxQC
+ EcbzS0XzAm1jQ5N7hS/U2g0i2+5pIgsrZI6YKcQ7plRMIStd5xDIE5obN8Yor0zWopaf5Wbo8o
+ uclayd+TOkaO1qDVYy2RVcppcXnrnUWGSqEZO63BEn8lnq9n+2+H718mu/Pu11LJ93a2IoTIs1
+ /O5bMepsedSF7jw2wbtNyAJJMXT/f4HQKQwA0YEAAA=
+X-Change-ID: 20260708-drm-reset-state-flag-2fb2b5711f97
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, Louis Chauvet <louis.chauvet@bootlin.com>, 
+ Haneen Mohammed <hamohammed.sa@gmail.com>, 
+ Melissa Wen <melissa.srw@gmail.com>
+Cc: Daniel Stone <daniels@collabora.com>, 
+ Harry Wentland <harry.wentland@amd.com>, 
+ Jocelyn Falempe <jfalempe@redhat.com>, 
+ =?utf-8?q?Jonas_=C3=85dahl?= <jadahl@redhat.com>, 
+ =?utf-8?q?Michel_D=C3=A4nzer?= <mdaenzer@redhat.com>, 
+ Pekka Paalanen <pekka.paalanen@collabora.com>, 
+ Sebastian Wick <sebastian.wick@redhat.com>, Simon Ser <contact@emersion.fr>, 
+ Victoria Brekenfeld <victoria@system76.com>, 
+ Xaver Hugl <xaver.hugl@kde.org>, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, Maxime Ripard <mripard@kernel.org>, 
+ Javier Martinez Canillas <javierm@redhat.com>, 
+ Daniel Stone <daniel@fooishbar.org>, Leo Li <sunpeng.li@amd.com>, 
+ Rodrigo Siqueira <siqueira@igalia.com>, 
+ Alex Deucher <alexander.deucher@amd.com>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ amd-gfx@lists.freedesktop.org, 
+ Dave Stevenson <dave.stevenson@raspberrypi.com>, 
+ =?utf-8?q?Ma=C3=ADra_Canal?= <mcanal@igalia.com>, 
+ Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>, 
+ Rob Clark <robin.clark@oss.qualcomm.com>, 
+ Dmitry Baryshkov <lumag@kernel.org>, 
+ Abhinav Kumar <abhinav.kumar@linux.dev>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, freedreno@lists.freedesktop.org, 
+ Oarora Etimis <oaroraetimis@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=7713; i=mripard@kernel.org;
+ h=from:subject:message-id; bh=Y6pdnPRj0wdijXjhdaor8MQ+Kf01u6DI0UJb2j7Zdco=;
+ b=owGbwMvMwCmsHn9OcpHtvjLG02pJDNmKlvVFHFn60vy8a44nHeEsY1Wr27lM9HZb0EyezqMWC
+ zf0HE7qmMrCIMzJICumyPJEJuz08vbFVQ72K3/AzGFlAhnCwMUpABNxCWJseOJ3Jehm8/UKs6iU
+ Iw6vNvBx3z3XceuU7uzabwmLbfqDyvl6jMuy1QWzyg0nzQxuj3vBWGe1eYGH8bb6D5ML1y9nYXd
+ 77LJzhbjyZGmRyLwDygfPSNVp3dWJF3Txj7p99ferVSe9IwE=
+X-Developer-Key: i=mripard@kernel.org; a=openpgp;
+ fpr=BE5675C37E818C8B5764241C254BCFC56BF6CE8D
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -129,156 +92,179 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-AMD General
+Hi,
 
-Hi @Deucher, Alexander,
+Userspace currently has no atomic way to bring a display pipeline back
+to a pristine state. A compositor that wants to start from a known
+baseline must explicitly set every property on every KMS object to its
+default value, which requires tracking which properties exist and what
+their defaults are. This is fragile and must be updated every time a
+new property is added to the kernel.
 
-Could we cherry-pick these patches into drm-misc-next to unblock the corres=
-ponding libdrm merge?
+This series introduces a new DRM_MODE_ATOMIC_RESET flag for the
+atomic ioctl. When set, the kernel fills the commit with default
+states for all KMS objects before applying the properties supplied in
+the request. Properties not explicitly included remain at their
+defaults. This allows userspace to describe the desired end state
+declaratively, without caring about the current state or the full set
+of properties.
 
-Regards,
-      Prike
+A driver-specific property is added to vkms planes for testing.
+Standard properties are impractical for this: compositors like Mutter
+enumerate all known properties, making it hard to isolate the reset
+behavior in a test.
 
-> -----Original Message-----
-> From: Liang, Prike <Prike.Liang@amd.com>
-> Sent: Monday, December 14, 2026 4:51 PM
-> To: amd-gfx@lists.freedesktop.org
-> Cc: Pelloux-Prayer, Pierre-Eric <Pierre-eric.Pelloux-prayer@amd.com>; Lia=
-ng, Prike
-> <Prike.Liang@amd.com>; Deucher, Alexander <Alexander.Deucher@amd.com>;
-> Khatri, Sunil <Sunil.Khatri@amd.com>
-> Subject: [PATCH 2/2] drm/amdgpu/userq: implement the queue status query
->
-> Save the VM generation at queue creation. Report BROKEN if the queue is h=
-ung,
-> has an invalid VA, or its saved generation differs from the current VM ge=
-neration. Set
-> RESET_IN_PROGRESS whenever the device is in reset, including when the que=
-ue
-> is still usable.
->
-> Validate the query inputs like a queue free and look up the queue by ID u=
-nder
-> userq_mutex. Drop the queue reference after unlocking because the final p=
-ut may
-> destroy the queue and acquire the same mutex.
->
-> Link: https://lists.freedesktop.org/archives/amd-gfx/2026-September/15342=
-2.html #
-> Mesa design discussion
-> Link: https://gitlab.freedesktop.org/mesa/libdrm/-/merge_requests/487
-> Link: https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/47411
-> Co-developed-by: Alex Deucher <alexander.deucher@amd.com>
-> Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-> Reviewed-by: Sunil Khatri <sunil.khatri@amd.com>
-> Reviewed-by: Alex Deucher <alexander.deucher@amd.com>
-> Signed-off-by: Prike Liang <Prike.Liang@amd.com>
-> ---
->  drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c | 39 +++++++++++++++++++++++
-> drivers/gpu/drm/amd/amdgpu/amdgpu_userq.h |  1 +
->  2 files changed, 40 insertions(+)
->
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
-> b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
-> index 902be400d2b7..783459f1c841 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
-> @@ -726,6 +726,7 @@ amdgpu_userq_create(struct drm_file *filp, union
-> drm_amdgpu_userq *args)
->       queue->queue_type =3D args->in.ip_type;
->       queue->vm =3D &fpriv->vm;
->       queue->priority =3D priority;
-> +     queue->generation =3D amdgpu_vm_generation(adev, &fpriv->vm);
->       queue->xcp_id =3D (fpriv->xcp_id !=3D AMDGPU_XCP_NO_PARTITION) ?
->                               fpriv->xcp_id : 0;
->       queue->userq_mgr =3D uq_mgr;
-> @@ -841,6 +842,37 @@ amdgpu_userq_create(struct drm_file *filp, union
-> drm_amdgpu_userq *args)
->       return r;
->  }
->
-> +static int
-> +amdgpu_userq_query_status(struct drm_file *filp, union drm_amdgpu_userq
-> +*args) {
-> +     struct amdgpu_fpriv *fpriv =3D filp->driver_priv;
-> +     struct amdgpu_userq_mgr *uq_mgr =3D &fpriv->userq_mgr;
-> +     struct amdgpu_device *adev =3D uq_mgr->adev;
-> +     struct amdgpu_usermode_queue *queue;
-> +     int queue_id =3D args->in.queue_id;
-> +
-> +     mutex_lock(&uq_mgr->userq_mutex);
-> +
-> +     queue =3D amdgpu_userq_get(uq_mgr, queue_id);
-> +     if (!queue) {
-> +             mutex_unlock(&uq_mgr->userq_mutex);
-> +             return -EINVAL;
-> +     }
-> +
-> +     args->out_qs.flags =3D 0;
-> +     if (queue->state =3D=3D AMDGPU_USERQ_STATE_HUNG ||
-> +         queue->state =3D=3D AMDGPU_USERQ_STATE_INVALID_VA ||
-> +         queue->generation !=3D amdgpu_vm_generation(adev, &fpriv->vm))
-> +             args->out_qs.flags |=3D
-> AMDGPU_USERQ_QUERY_STATUS_FLAGS_BROKEN;
-> +     if (amdgpu_in_reset(adev))
-> +             args->out_qs.flags |=3D
-> AMDGPU_USERQ_QUERY_STATUS_FLAGS_RESET_IN_PROGRESS;
-> +     mutex_unlock(&uq_mgr->userq_mutex);
-> +     /* The final put may destroy the queue and take userq_mutex. */
-> +     amdgpu_userq_put(queue);
-> +
-> +     return 0;
-> +}
-> +
->  static int amdgpu_userq_input_args_validate(struct drm_device *dev,
->                                       union drm_amdgpu_userq *args,
->                                       struct drm_file *filp)
-> @@ -898,6 +930,7 @@ static int amdgpu_userq_input_args_validate(struct
-> drm_device *dev,
->               }
->               break;
->       case AMDGPU_USERQ_OP_FREE:
-> +     case AMDGPU_USERQ_OP_QUERY_STATUS:
->               if (args->in.ip_type ||
->                   args->in.doorbell_handle ||
->                   args->in.doorbell_offset ||
-> @@ -962,6 +995,12 @@ int amdgpu_userq_ioctl(struct drm_device *dev, void
-> *data,
->               break;
->       }
->
-> +     case AMDGPU_USERQ_OP_QUERY_STATUS:
-> +             r =3D amdgpu_userq_query_status(filp, args);
-> +             if (r)
-> +                     drm_dbg_driver(dev, "Failed to query usermode queue
-> status\n");
-> +             break;
-> +
->       default:
->               drm_dbg_driver(dev, "Invalid user queue op specified: %d\n"=
-, args-
-> >in.op);
->               return -EINVAL;
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.h
-> b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.h
-> index 9878ee038500..bc763da006bd 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.h
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.h
-> @@ -82,6 +82,7 @@ struct amdgpu_usermode_queue {
->       struct dma_fence        *last_fence;
->       u32                     xcp_id;
->       int                     priority;
-> +     uint64_t                generation;
->       struct dentry           *debugfs_queue;
->
->       /**
-> --
-> 2.34.1
+Mutter has a working implementation using the new flag, with a
+vkms-based test exercising the reset behavior:
+https://gitlab.gnome.org/GNOME/mutter/-/merge_requests/5309
+
+And we have IGT tests as well:
+https://lore.kernel.org/r/20261112162147.766264-1-mripard@kernel.org/
+
+Let me know what you think,
+Maxime
+
+Signed-off-by: Maxime Ripard <mripard@kernel.org>
+---
+Changes in v14:
+- Fixed more sashiko stuff for amdgpu and msm
+- Fix documentation reference to drm_master.leases
+- Update drm_atomic_commit_fill_with_defaults doc with the new EACCES
+  error code, and mention EDEADLK
+- Add helper for kunit test to allocate an acquire context that won't
+  leak if an assertion fails.
+- Link to v13: https://lore.kernel.org/r/20261203-drm-reset-state-flag-v13-0-b09f19f64e64@kernel.org
+
+Changes in v13:
+- Return EACCES when accessing a resource we don't have a lease for,
+  instead of ENOENT
+- Use a scoped mutex for drm_lease_revoked()
+- Link to v12: https://lore.kernel.org/r/20261120-drm-reset-state-flag-v12-0-42d63d7417fc@kernel.org
+
+Changes in v12:
+- Re-add drm_lease flag to differentiate an empty from a revoked lease
+- Link to v11: https://lore.kernel.org/r/20261116-drm-reset-state-flag-v11-0-378b3f7bef32@kernel.org
+
+Changes in v11:
+- Reorder object state allocations to be more robust against lease revocation
+- Bring back lease revocation check
+- Link to v10: https://lore.kernel.org/r/20261112-drm-reset-state-flag-v10-0-cefaa1ed056d@kernel.org
+
+Changes in v10:
+- Stop trying to make partial lease work, they aren't meant to exist, so
+  we can simply error out when they happen
+- More tests for zpos and color management
+- Fix DPU1 issues reported by sashiko
+- Link to v9: https://lore.kernel.org/r/20261110-drm-reset-state-flag-v9-0-ddb0e26324a0@kernel.org
+
+Changes in v9:
+- Add a flag to know if leases have been revoked or are empty
+- Handle the situation where a leased plane or connector being reset
+  would disable an unleased CRTC
+- Add more kunit tests to cover the new issues reported by sashiko
+- Fix reset-related bugs in amdgpu, vc4 and msm DPU
+- Add a vc4 kunit test for its reset related bug
+- Link to v8: https://lore.kernel.org/r/20261106-drm-reset-state-flag-v8-0-50fd046b705f@kernel.org
+
+Changes in v8:
+- Fix more leases issues
+- Drop applied patches
+- Link to v7: https://lore.kernel.org/r/20261030-drm-reset-state-flag-v7-0-4e55eaeae683@kernel.org
+
+Changes in v7:
+- Fix a whole bunch of sashiko issues to deal with color_mgmt_changed,
+  leases, partially leased devices (like a plane leased but it's crtc
+  isn't) and the interaction with PAGE_FLIP_EVENT better
+- Fix crtc create_state implementation for ssd130x
+- Actually make it possible for a compositor to recreate the same whole
+  state without passing ALLOW_MODESET
+- Fix EDEADLK bugs with kunit tests
+- Don't report DRM_CAP_ATOMIC_RESET on !atomic drivers
+- Fix error handling in vkms for the new property
+- Add more kunit tests for the new corner cases
+- Link to v6: https://lore.kernel.org/r/20261022-drm-reset-state-flag-v6-0-f36d640b7e76@kernel.org
+
+Changes in v6:
+- If using a lease, only considered the leased objects
+- Fix amdgpu plane atomic_create_state implementation
+- Link to v5: https://lore.kernel.org/r/20261016-drm-reset-state-flag-v5-0-dad2d64b693b@kernel.org
+
+Changes in v5:
+- Fix bisection issue
+- Improve the documentation
+- Fix connector hotplugging issue
+- Added kunit tests for drm_atomic_commit_fill_with_defaults()
+- Link to v4: https://lore.kernel.org/r/20260918-drm-reset-state-flag-v4-0-5ad106370f05@kernel.org
+
+Changes in v4:
+- Improve the drm_atomic_get_private_obj_state and
+  drm_atomic_get_connector_state array reallocations
+- Return void on functions to insert an object state into a commit when
+  it cannot fail
+- Rename drm_atomic_can_create_state() into
+  drm_atomic_implements_create_state()
+- Move capability check from drm_atomic_commit_fill_with_defaults to its
+  caller 
+- Added IGT test
+- Link to v3: https://lore.kernel.org/r/20260908-drm-reset-state-flag-v3-0-905570f387a4@kernel.org
+
+Changes in v3:
+- Rebased on top of the latest atomic_create_state series
+- Sebastian Wick created and tested this work with mutter and vkms
+- Fix colorop locking
+- Link to v2: https://lore.kernel.org/r/20260812-drm-reset-state-flag-v2-0-e96ce13317dd@kernel.org
+
+Changes in v2:
+- Fix bisection
+- Add capability to let userspace know if it can reset the state
+- Link to v1: https://lore.kernel.org/r/20260708-drm-reset-state-flag-v1-0-c37dc985485d@kernel.org
+
+---
+Maxime Ripard (9):
+      drm/lease: Add a helper to tell whether a lease was revoked
+      drm/atomic: Add drm_atomic_implements_create_state() helper
+      drm/atomic: Allow filling a commit with pristine object states
+      drm/tests: kunit: Add a modeset acquire context helper
+      drm/tests: atomic: Add tests for drm_atomic_commit_fill_with_defaults()
+      drm/amd/display: Take over the current stream and dc_state
+      drm/vc4: Carry the HVS channel over to created CRTC states
+      drm/msm/dpu1: Carry the mixers over to created CRTC states
+      drm/vkms: Add driver-specific plane property for testing
+
+Sebastian Wick (1):
+      drm/atomic-uapi: Add DRM_MODE_ATOMIC_RESET flag
+
+ drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c |  80 ++++
+ drivers/gpu/drm/drm_atomic.c                      | 374 +++++++++++++++++++
+ drivers/gpu/drm/drm_atomic_uapi.c                 |  44 ++-
+ drivers/gpu/drm/drm_ioctl.c                       |   5 +
+ drivers/gpu/drm/drm_lease.c                       |  29 ++
+ drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c          |  57 +++
+ drivers/gpu/drm/tests/drm_atomic_test.c           | 429 +++++++++++++++++++++-
+ drivers/gpu/drm/tests/drm_kunit_helpers.c         |  47 +++
+ drivers/gpu/drm/vc4/tests/vc4_test_pv_muxing.c    | 103 ++++++
+ drivers/gpu/drm/vc4/vc4_kms.c                     |  16 +-
+ drivers/gpu/drm/vkms/vkms_drv.h                   |   3 +
+ drivers/gpu/drm/vkms/vkms_plane.c                 |  63 +++-
+ include/drm/drm_atomic.h                          |   4 +
+ include/drm/drm_auth.h                            |  11 +
+ include/drm/drm_kunit_helpers.h                   |   3 +
+ include/drm/drm_lease.h                           |   2 +
+ include/uapi/drm/drm.h                            |  10 +
+ include/uapi/drm/drm_mode.h                       |  22 +-
+ 18 files changed, 1292 insertions(+), 10 deletions(-)
+---
+base-commit: 4f445f7f4db101fc25cdb70c6a4add597b458195
+change-id: 20260708-drm-reset-state-flag-2fb2b5711f97
+
+Best regards,
+-- 
+Maxime Ripard <mripard@kernel.org>
 
