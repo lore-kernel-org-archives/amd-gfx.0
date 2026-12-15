@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76770606A33D
-	for <amd-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 16:50:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1053606A31D
+	for <amd-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 16:51:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lqt8gqNi
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FVw5Sbac
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0DF2E10FFEF;
-	Tue, 15 Dec 2026 16:50:15 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 13A8910ED3F;
+	Tue, 15 Dec 2026 16:51:43 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 010F910FFEF
- for <amd-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 16:50:08 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2997E10ED3F
+ for <amd-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 16:51:36 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id AF9A544D07;
- Tue, 15 Dec 2026 16:50:08 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 809831F00936;
- Tue, 15 Dec 2026 16:50:08 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id ED74B42242;
+ Tue, 15 Dec 2026 16:51:35 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD62E1F00936;
+ Tue, 15 Dec 2026 16:51:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797353408;
- bh=tdDiAdW5fhfo0oOB7BKjIhKKGTmyX1FJ4pJYzNQ25PI=;
+ s=k20260515; t=1797353495;
+ bh=kYMASMikvP780B8Q4+MFI1jiDGswvi/fwgS7tcz3ZqA=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=lqt8gqNi4K98tJbV9PICyFZXi4cVhB8D0DiZDV6aqa1+tVcTeP//s6HcJ7ROANaCb
- AqDD+bb5KUsBHPDOA5Jkp6DK9jnpZyRu0PKt5+sDrBiBiBlI1RfHhfC1bCDtLw2+c4
- OgzszXsfTc7X6qVR9DPZn/cODP5N9z62EHjFGSYhvtlsqPobSl5GbNX8c9Gx6XFyXM
- OhMibcJPW4Jav87+U3FkQC4VjQUiklQylCUIUAD1RotxCkctg8t1NftZEx9K6SaaSC
- epZfYCEz+BFCKwNolDGGrU6hs7GGZ7cyUBT0kKpcAGLr3lP5aBddsAzgYk/b+Tkq8f
- rsnwXRrVpwhZg==
-Message-ID: <sashiko-outbox-271111@kernel.org>
+ b=FVw5SbacSwJ1gyXTPC3R2epGYPESNH1JPUdpkCHb9Oo+bycxpVnUFwbSzUCsW86+R
+ 26WD4tF5FFj4vvDJCFlq6W0a12gMLQmN9U3bs7R5kTXrJKKq1qeRoJ8WQWW23o9aTB
+ lYs9yR0lQPIY/zMIo5664wh/BWQ3Wj+TU76lJgBQUjHzA/rZ/mMbkjwmR+cqaI3Qa2
+ Iu660YJgkQNEfRbJ3wmTVOnBUPXxep2PJ2us6DPNOieM7EfjnHFByYMJRKMWawcU8I
+ q6aDP5nIr9xrBROcEUzKSmZAaasY9EraIZf07wJMwFxtHorymSCxD3BHRpPwB82F4B
+ joT+37PNqCcoA==
+Message-ID: <sashiko-outbox-271113@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 7/9] drm/amdgpu: wire NVE into IP discovery
+Subject: Re: [PATCH v7 8/9] drm/amdgpu: add NVE queue types and context support
 To: "Ruijing Dong" <ruijing.dong@amd.com>, amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261215163457.2543856-8-ruijing.dong@amd.com>
+In-Reply-To: <20261215163457.2543856-9-ruijing.dong@amd.com>
 References: <20261215163457.2543856-1-ruijing.dong@amd.com>
- <20261215163457.2543856-8-ruijing.dong@amd.com>
+ <20261215163457.2543856-9-ruijing.dong@amd.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 16:50:08 +0000
+Date: Tue, 15 Dec 2026 16:51:35 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -57,96 +57,150 @@ X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] drm/amdgpu: NVE reset paths race with debugfs IB tests and
-  sched wqueue
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] drm/amdgpu: NVE cold wake in nve_v0_5_cold_init() races peer
+  ring submission
+- [Medium] drm/amdgpu: NVE reset races with direct IB tests and
+  scheduler restarts
 --
 
-commit 97b0c8662bf110151c7e119fa59a3add7f23080b
+commit ac02d9cf1560eaa74f88685c2c0fee12bb32fade
 Author: Ruijing Dong <ruijing.dong@amd.com>
 
-drm/amdgpu: wire NVE into IP discovery
+drm/amdgpu: add NVE queue types and context support
 
-This commit registers the NVE hardware ID in IP discovery, counts NVE
-instances, and adds the NVE v0.5.0 or v0.5.1 IP block when detected.
+This patch registers user-mode context entities, fdinfo engine names, IB
+limits, scheduler submission depth, and per-queue reset support for the
+seven NVE queue types.
 
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c b/drivers/gpu/=
-drm/amd/amdgpu/amdgpu_discovery.c
-> index fa734ace703b6..9972806aed852 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c b/drivers/gpu/drm/am=
+d/amdgpu/amdgpu_ctx.c
+> index 2f03492336956..6d0f9d0a1975e 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c
+> @@ -44,6 +44,13 @@ const unsigned int amdgpu_ctx_num_entities[AMDGPU_HW_I=
+P_NUM] =3D {
+>  	[AMDGPU_HW_IP_VCN_ENC]	=3D	1,
+>  	[AMDGPU_HW_IP_VCN_JPEG]	=3D	1,
+>  	[AMDGPU_HW_IP_VPE]	=3D	1,
+> +	[AMDGPU_HW_IP_NVE_DEC]	=3D	1,
+> +	[AMDGPU_HW_IP_NVE_JPEG]	=3D	1,
+> +	[AMDGPU_HW_IP_NVE_ENC]	=3D	1,
+> +	[AMDGPU_HW_IP_NVE_VPP]	=3D	1,
+> +	[AMDGPU_HW_IP_NVE_AES_0]	=3D	1,
+> +	[AMDGPU_HW_IP_NVE_AES_1]	=3D	1,
+> +	[AMDGPU_HW_IP_NVE_VPP_ML]	=3D	1,
+>  };
+
+[Severity: Medium]
+Can exposing concurrent user-mode submissions across peer NVE queues let
+nve_v0_5_cold_init() wipe an active ring's context and buffer mid-frame?
+
+When NVE is gated and vinst->set_pg_state() fails on queue A,
+amdgpu_nve_ring_begin_use() leaves vinst->cur_state gated and returns void,
+so amdgpu_ring_alloc() returns 0 and job A1 proceeds into
+amdgpu_ib_schedule() unlocked.  A peer queue B can then run
+nve_v0_5_cold_init() without stopping peer schedulers:
+
+CPU0 (queue A)                      CPU1 (queue B)
+amdgpu_ring_alloc()
+  amdgpu_nve_ring_begin_use()
+    set_pg_state() fails
+    /* cur_state stays GATE */
+amdgpu_ib_schedule() /* job A1 */
+                                    amdgpu_nve_ring_begin_use()
+                                      nve_v0_5_cold_init()
+                                        nve_v0_5_init_ring_ctx(qA)
+                                        /* wipes ring_ctx, wptr, ring */
+  nve_v0_5_close_frame()
+    <-- bogus total_dw, WARN_ON_ONCE
+  nve_v0_5_ring_set_wptr()
+    <-- non-zero ring_ctx->wptr
+                                      cur_state =3D AMD_PG_STATE_UNGATE
+amdgpu_ib_schedule() /* job A2 */
+  nve_v0_5_set_pg_state_full()
+    nve_add_queue(qA)
+      <-- hands corrupt ring_ctx to FW
+
+Wiping ring->wptr or rb_frame_start_wptr[qA] mid-frame trips
+WARN_ON_ONCE(total_dw > NVE_RB_ALIGN_DW) in nve_v0_5_close_frame() and
+leaves a non-zero ring_ctx->wptr.  Because amdgpu_ring_init() sets
+sched_hw_submission =3D 4, a second job A2 on queue A can dispatch before A1
+times out, take the ungated branch in nve_v0_5_set_pg_state_full(), and
+pass the corrupted ring_ctx directly to firmware via nve_add_queue(),
+wedging NVE.
+
+Even without a wake error, amdgpu_ring_alloc() reads ring->wptr and writes
+ring->wptr_old before begin_use() acquires vinst->reset_mutex, creating a
+data race with nve_v0_5_init_ring_ctx() zeroing those fields.
 
 [ ... ]
 
-> @@ -3486,6 +3500,30 @@ static int amdgpu_discovery_set_ualink_ip_blocks(s=
-truct amdgpu_device *adev)
->  	return 0;
->  }
-> =20
-> +static int amdgpu_discovery_set_nve_ip_blocks(struct amdgpu_device *adev)
-> +{
-> +	u32 ver =3D amdgpu_ip_version(adev, NVE_HWIP, 0);
-> +
-> +	switch (ver) {
-> +	case IP_VERSION(0, 5, 0):
-> +		amdgpu_device_ip_block_add(adev, &nve_v0_5_0_ip_block);
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c b/drivers/gpu/drm/a=
+md/amdgpu/amdgpu_ring.c
+> index ba09c8760bf83..349275e69200a 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
+
+[ ... ]
+
+> @@ -1144,6 +1160,16 @@ bool amdgpu_ring_is_reset_type_supported(struct am=
+dgpu_ring *ring,
+>  		if (ring->adev->jpeg.supported_reset & reset_type)
+>  			return true;
+>  		break;
+> +	case AMDGPU_RING_TYPE_NVE_DEC:
+> +	case AMDGPU_RING_TYPE_NVE_JPEG:
+> +	case AMDGPU_RING_TYPE_NVE_ENC:
+> +	case AMDGPU_RING_TYPE_NVE_VPP:
+> +	case AMDGPU_RING_TYPE_NVE_AES_0:
+> +	case AMDGPU_RING_TYPE_NVE_AES_1:
+> +	case AMDGPU_RING_TYPE_NVE_VPP_ML:
+> +		if (ring->adev->nve.supported_reset & reset_type)
+> +			return true;
 > +		break;
-> +	case IP_VERSION(0, 5, 1):
-> +		amdgpu_device_ip_block_add(adev, &nve_v0_5_1_ip_block);
-> +		break;
+>  	default:
+>  		break;
+>  	}
 
 [Severity: Medium]
-Can wiring the NVE v0.5 IP blocks expose races between NVE resets and
-concurrent debugfs IB tests in amdgpu_debugfs_test_ib_show()?
+Can enabling per-queue reset here race nve_v0_5_reset_instance() and
+nve_v0_5_reset_queue() against direct IB tests and scheduler restarts?
 
-amdgpu_debugfs_test_ib_show() holds adev->reset_domain->sem while parking
-schedulers and running amdgpu_ib_ring_tests().  amdgpu_job_timedout() ->
-amdgpu_nve_ring_reset() does not take adev->reset_domain->sem, and
-drm_sched_wqueue_stop() does not cancel work_tdr.
+Unlike amdgpu_nve_idle_release(), nve_v0_5_reset_instance() sets
+vinst->gated =3D true without smp_mb() or draining vinst->submit_cnt[] befo=
+re
+powering off slices, zeroing the context BO, and resetting ring buffers
+(and nve_v0_5_reset_queue() similarly clears BIT(q) in vinst->queues_up
+without smp_mb(), doorbell_lock, or draining submit_cnt[q]):
 
-In amdgpu_nve_ring_begin_use(), direct IBs bypass vinst->reset_mutex when
-!vinst->gated and BIT(q) is set in vinst->queues_up.  Unlike
-amdgpu_nve_idle_release(), nve_v0_5_reset_instance() sets vinst->gated with=
-out
-an smp_mb() or draining vinst->submit_cnt[] before nve_v0_5_cold_init():
+CPU0 (amdgpu_job_timedout)          CPU1 (amdgpu_debugfs_test_ib_show)
+                                    amdgpu_ib_ring_tests()
+                                      amdgpu_nve_ring_begin_use()
+                                        atomic_inc(&submit_cnt[q])
+                                        amdgpu_nve_queue_ready() =3D=3D true
+                                        /* skips reset_mutex */
+nve_v0_5_reset_instance()
+  mutex_lock(&vinst->reset_mutex)
+  vinst->gated =3D true
+  /* no smp_mb() or submit_cnt drain */
+  amdgpu_nve_pg_power_switch_off()
+  nve_v0_5_init_ring_ctx()            emit packets / update ring_ctx
+                                        <-- concurrent ring mutation
 
-CPU0 (amdgpu_test_ib)             CPU1 (work_tdr)
-amdgpu_debugfs_test_ib_show()     amdgpu_job_timedout()
-  down_write(&reset_domain->sem)    ... -> nve_v0_5_reset_instance()
-  drm_sched_wqueue_stop()             mutex_lock(&vinst->reset_mutex)
-  amdgpu_ib_ring_tests()
-    amdgpu_nve_ring_begin_use()
-      atomic_inc(&submit_cnt[q])
-      /* fast path: !gated */
-                                      WRITE_ONCE(vinst->gated, true)
-                                      /* no smp_mb() or submit_cnt drain */
-    write ring[] / ring_ctx->wptr     nve_v0_5_cold_init()  <-- data race
+In addition, nve_v0_5_reset_instance() clears vinst->gated (and
+nve_v0_5_reset_queue() restores BIT(q) in vinst->queues_up) before calling
+nve_v0_5_validate_queue(), allowing a direct submission to take the
+lockless fast path and mutate the same ring during validation.
 
-An in-flight direct IB test can corrupt ring->ring[], ring->wptr, and
-ring_ctx->wptr while nve_v0_5_cold_init() zeroes context.vcpu_bo and resets
-the ring state.
-
-nve_v0_5_reset_queue() has the same gap: it calls nve_reset_engine() before
-clearing BIT(q) in vinst->queues_up and never drains vinst->submit_cnt[q]
-before nve_v0_5_remove_queue() and nve_v0_5_init_ring_ctx().
-
-Both reset paths also reopen the fast path before
-amdgpu_fence_driver_force_completion() and nve_v0_5_validate_queue(), letti=
-ng
-concurrent direct IB tests collide with validation IBs or have newly emitted
-fences force-completed with -ECANCELED.
-
-Finally, because drm_sched_wqueue_stop()/start() toggle a non-refcounted
-pause_submit flag without reset_domain->sem serialization,
-amdgpu_debugfs_test_ib_show() can unpark NVE schedulers mid-reset or after a
-failed nve_v0_5_reset_instance() that intended to leave rings stopped.
-
-Serializing NVE resets with adev->reset_domain->sem, draining submit_cnt[]
-after closing the fast path, and reopening it only after force-completion a=
-nd
-queue validation would close these windows.
+Finally, amdgpu_debugfs_test_ib_show() serializes via
+adev->reset_domain->sem and calls drm_sched_wqueue_start() on all ready
+rings when finished, whereas amdgpu_job_timedout() -> amdgpu_ring_reset()
+does not hold reset_domain->sem, so the debugfs test can restart NVE
+scheduler workers mid-reset and cause ring corruption, WARN_ON_ONCE splats,
+or a GPU hang.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215163457.2543=
-856-1-ruijing.dong@amd.com?part=3D7
+856-1-ruijing.dong@amd.com?part=3D8
