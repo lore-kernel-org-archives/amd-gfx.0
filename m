@@ -2,122 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4752A606A31F
-	for <amd-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 08:17:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5853E606A31D
+	for <amd-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 08:27:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=kPtuaZdX
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DzQ35P76
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D902610E4D5;
-	Tue, 15 Dec 2026 08:17:25 +0000 (UTC)
-Received: from MW6PR02CU001.outbound.protection.outlook.com
- (mail-westus2azon11012035.outbound.protection.outlook.com [52.101.48.35])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8325510E4D5
- for <amd-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 08:17:19 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=y6/NDScpn71LXJRDIl+1cuR6Pba0cb3F1eHWeMCgtBZJ+v2YQnh8a1CfkZnRSWCkS2bxw/mC1ph21euQnWzzR+nYfXL321iHsGXavmnz3A6I09kec3/CETAWIkL00QLqPbKA6HGizztlFgWN3i1AMkTD7tVPKwAgTUTjMtaq4+V4MAM0d8wKxEiWJjPrfxrP4GYZmvu/5xcX9/OXiLZfCigRfdBJZ+bxwWLhyecaMgPHTKj9PkSflndGppsUgKtCqz/m0L+Xm9+alYMqRANuSwZoJL4TSxNxlhUN1dTIePFaN8MDzS2rSPpUBs64+ekez5YmP0wt/pA4etRaruLCsw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Fi3aPGNOuLA7Gvutm9CoeiE0HTUHV5N4WVY/wAc1OKw=;
- b=T6ZeUuh5VzyWShZY1EwtVU3FGJEmSGJQR/o9kKOD5MuKiwEF3sWsRgEAP0A9fnPgJJoJzHOGW9iqccvM5D9nMR/feXNSOcZVgFmD1PyDWsP7VVmsY2sgOWKsMrN+Dn2FfiBDT2YUB8q87WfH+SPqwETXb+iyJl8T3y+tpZQHts79LkYplJKxOB2Sgl2zEkEeEskwBvKUdbEo6E6wGTT4deglmEbCSGrCDpGA6NuJsWtqVA8xkEKy70ECrYQa8N6w3qBpotVOvs8rLWEgNP+eOPJesXYYDBWkC3vxz+1nsIB4yoIci3oQvmQfKi622kcXTdCcTIjak+2cm8fzCeOy8g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Fi3aPGNOuLA7Gvutm9CoeiE0HTUHV5N4WVY/wAc1OKw=;
- b=kPtuaZdX9Sjl/YTBwhS08Rxi6EaKXwLE/78cjY0cXSjxz9/RvZflV0/sgaUA/TTUwsDUopeTQPlqNKPwfuW5GazLhpafnS/B3gYAgTltIDjYn69YwuYz2KYdaES/iLNyG+DcX2AmFfDLTMZXcP0boXoowwnZ7T82NyCrqu1Hd6E=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
- by DS7PR12MB5720.namprd12.prod.outlook.com (2603:10b6:8:73::21) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 15 Dec
- 2026 08:17:16 +0000
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c%5]) with mapi id 15.21.0688.015; Tue, 15 Dec 2026
- 08:17:16 +0000
-Message-ID: <cc6ffdd4-d517-473d-b200-e26413e55b5f@amd.com>
-Date: Tue, 15 Dec 2026 09:17:13 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/amdgpu/userq: wait for cross-device fences in the
- kernel
-To: Prike Liang <Prike.Liang@amd.com>, amd-gfx@lists.freedesktop.org
-Cc: Alexander.Deucher@amd.com, Jesse.Zhang@amd.com, Sunil.Khatri@amd.com
-References: <20261215071241.1167346-1-Prike.Liang@amd.com>
-Content-Language: en-US
-From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-In-Reply-To: <20261215071241.1167346-1-Prike.Liang@amd.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: FR4P281CA0310.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:f6::15) To PH7PR12MB5685.namprd12.prod.outlook.com
- (2603:10b6:510:13c::22)
+	by gabe.freedesktop.org (Postfix) with ESMTP id EC73910E6AF;
+	Tue, 15 Dec 2026 08:26:57 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 706FB10E775;
+ Tue, 15 Dec 2026 08:26:52 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 1CF75413D1;
+ Tue, 15 Dec 2026 08:26:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A401C1F01565;
+ Tue, 15 Dec 2026 08:26:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797323212;
+ bh=5wVMILTpFfwy26Qk4fTBW08Qv8lLqYRJn/R9em8NHn8=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=DzQ35P76lTOcRFA07YlfhivOYIUfY4Jr9GQhGuKVWsy/M7JCzZ5TZlzmydSBFCI6b
+ DHvNTzzRMcqP6Ba3iLEI8ndTYPh0BFgQXASxJ+6kPRyb4dCnBiWVD27ysClDV7YU0A
+ mJSigkNA9qlv2or+Ohwv47CQ/hSphYw3Sr7V7XiKZtZmm8yk7T2RTlQgBMqrNKX/KV
+ l7xy9W1s5zvU/N76bhNRJ29FROUK5GnNMFm7Z36xyu4tZygK0TrHLeXGdw0VbRcSgo
+ hagUkA2AG7Cr0YP3rLK+tkqD+X2EkOyj+TrGw3kQiloVPGtayXtS/BBXJ33Yri++oS
+ JSol+W9T7EY8Q==
+Message-ID: <sashiko-outbox-270204@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] drm/amdgpu: fail the guilty context's queued jobs on
+ soft recovery
+To: "Craig Andrews" <candrews@integralblue.com>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
+In-Reply-To: <20261214212544.37708-1-candrews@integralblue.com>
+References: <ed850bcc-6bde-4849-b6c5-148f1ace2fbe@amd.com>
+ <20261214212544.37708-1-candrews@integralblue.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|DS7PR12MB5720:EE_
-X-MS-Office365-Filtering-Correlation-Id: e90cc895-53cc-4f28-c7a9-08df5a83d459
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|366016|23010399003|1800799024|56012099006|11063799006|261009223027099003|18002099003|22082099003|261102123227099003|261022105027099003|261021123027099003|261026140227099003|261022075727099003|261028144727099003|261021121427099003|10067099003;
-X-Microsoft-Antispam-Message-Info: nwfbjoCOrXKZgbVFDuBdVI3l7+iWTCqDLnH2zHXv8BQpT19liIJPiNFlW44t8TdEIKkkFf+10nDHasUVHRlUarA1e2wQZ7FbHqgbXtDp9f/dTvJ3xlBMpIQSQTDFAiYYNuDf+ize88cdhZgTROUt8Vf7l/HlHwKxCyC+VNONl7ogxl3TvDKCpYuJvfBrsVzqJDSaM6hrMLGXiepVhcrybbJJzZJ/P+86/SrPitkLz6cylIcA5zgdFmF7DIh2EDnDhZqP4KbZsBlZFCFAR2uRAPjF4UvW7BVJglnXymGst6DUs+2LpF8Uxq+9+vGxxE4e4X8uFYcVLSbhaz8e4ZvlpT86OZADUNydGyU8JzKIl5XvL7hitaUuO5STi0KNenu4BIR/tEg635lxYQXRjePzdjhRkaqUEvoT19uD7O+cQMrx/fy5sEbX15TH/dJtlTxCssttAmrc6pCMEJT0wPGu34qF1tQfD69SHdmlkYdxdCJxvBZkHX6IgrIPUeE/vYOOfRtvCZRvXCqywvRD20xFZCHJS9zGgvMjh+mkY4Daq9QA/v6NbKiTaR/AMvX/FG2zTB7i62E/BE5VcK+6bzy8E2AfYDuLLhsIv4y6e68QBXAlEkOn3VfZpRFLs2PiMtXbR4M7/U9e4hr75TFuilBfGM6u8UAerAHQ9gOjbMgd6Rg=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:PH7PR12MB5685.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(376014)(366016)(23010399003)(1800799024)(56012099006)(11063799006)(261009223027099003)(18002099003)(22082099003)(261102123227099003)(261022105027099003)(261021123027099003)(261026140227099003)(261022075727099003)(261028144727099003)(261021121427099003)(10067099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?OVFTeG5PQlF1OWtETEFSdnZXSytPMnpvVzJCUjZNNFBFSFlYSEt0VDZvNisr?=
- =?utf-8?B?Y2Rnb0pPa1VEMkZ5ejlWYWIvSWJrTmNkdWNXSCtqQTNGWXU1d0RkV2hLUStl?=
- =?utf-8?B?UUwwR2V0b0xOZ2tKQ0pIN3h3YSs1Nld6ZmtOVFlUeTVTKzZ4YmdwSHlQT25i?=
- =?utf-8?B?eEdnZ2h2Yk8vWDUybXoweTI3Z1licEU5QVJmZmIycUNQT0RsNFNjdFQ5Slhp?=
- =?utf-8?B?eFF5dWhybmNFNzRpRUJxdTV1WDc0bjNObm41L0VldzRCa1lPSzI4OUU5N2tv?=
- =?utf-8?B?NTNEUDFTdTJnV0VDUS9hODNyQnMyZ3VKOHRoL1NiaVkvMmsvS2J0aUVyWnla?=
- =?utf-8?B?ZTV6L2crVDJVT1UvSkRLejRpLzVtbHB4elZGWTkyV09iNm5yYXkvMTNJbWJl?=
- =?utf-8?B?amNVdjQ4cWc1ME9kMldnVDBwVkgza1BFbWxlL29XQ3h5V2hjdkt0R2pQYU84?=
- =?utf-8?B?R3Q4VTBHam44aTZiMnRaSGppQ1RsbDdqRGFrTEQ4S29GOEQ4TVVPeWRuc3Iw?=
- =?utf-8?B?bU8wMGpJQXp2ZW5WbVdmUWlrKzFuMGF5OFUrSmtZTk5TSVZiMnFpM3NFZkRi?=
- =?utf-8?B?emxSRmtZRVViZlBhV09UUGN5YytjOHFKQnQrTWJrak15VGhlTGd0aDhvRWhu?=
- =?utf-8?B?QzJtbmdaM3dXUE1RUmdac0V0eDhGZG9xWXRRWW9iNCtZODFhZXFXYjZDSE9n?=
- =?utf-8?B?Ykg3Vk8yZXBrb1RYUWc1K09nSUUwOWEzTklJRFZyWnJLYmpoSEljRktTYUwr?=
- =?utf-8?B?Wm95ZTUzbkVLOEZFZGFZZldoZ3I3WEVlSnFPVmV2N0JYdVBMRGROTnFsNUdp?=
- =?utf-8?B?NHZGK2RkaXB6UDFFMWozNUhkZ3BESzNJdXVYL1haZExZQ0pDNFo2eThNZGpj?=
- =?utf-8?B?NkxTOHcvQ2lmWE0zbjdXYlo5ZU1FVU00ZVhKL2ViYU5rL3lzRmNvOSs3dzJu?=
- =?utf-8?B?NGU1bkJteng3eXVVckt4Nm4vZDMzdEJSKzI0R1o0ZWlTN2ZGWnZQQmhvZFdT?=
- =?utf-8?B?bEVPTUxpVUozNkpYK0ZlaVdYNWZ4dGpwRnYvcXRPbGRySDdHdDRuajdYTHlw?=
- =?utf-8?B?ZGx4eURkaGQvOFlVdEwxZVZFUlpIYWExRTdOSUpqeVI4V2U5NU1yblFEU1Vs?=
- =?utf-8?B?Vlh2ZXh6cElmQWY2dmNkTE9yb2wrZjQzSVYyeDliZ2pHOHpyczFIdlFHZjhI?=
- =?utf-8?B?SUNyNmRDbFhTUGt5cGNSU3lxZThYV0pXZGkvbTFiaUQxWnZyNUJ6Ym9UMmE5?=
- =?utf-8?B?MWxIRWkyMWJiN1lCUnlkQ0liOGVvOEVRVGRkTVhMOW5OS0l1MTg4UTMza3Bn?=
- =?utf-8?B?ZXArVXBQRjFrY0R6M3lkSzMzR3RJNE8wNkltOVhRLzRpQkZ6SThydFVKLzIy?=
- =?utf-8?B?ZE5WeFhVVDBTdGkxZzdPZ1F0dCsrdnNKNDViMXVQNFFIbmpUVGlNTWJ4SzU4?=
- =?utf-8?B?Ky9STmtPQlh0RGhSNURlUnFTdU9TdmY1RWo0UW1RNHlYanhUSTdZa2tPMzNr?=
- =?utf-8?B?OVlKT21xK2lDdnE2Ui9KRmNjWjJrS2pDdStMaFdKTDkzdmNZS1k1STBPdU5T?=
- =?utf-8?B?eFEzeVk4YkFsNlloWlpxYmQ2dFZ2c3dUSlhZaW9xRUVKMVczVkllaUJCUEJE?=
- =?utf-8?B?Zmd5Vy9yRjFONVRrNmE0b2NJN2NyRURzK2RVcmVES3hQYlFYcWg2K2xlRHBP?=
- =?utf-8?B?em5hZTZxMnMwSk9rZndMaEVPdkhvVEtyN0F5aktobWhDdUpGZkNZaTNwTUtF?=
- =?utf-8?B?R0gzUi93YkI2VEdacEN1QmdaM2M4S2wyY2x5bmIwbFJSWGhBWmhQem8xbG5D?=
- =?utf-8?B?dVMyZlVtc3lzRkM0a3ZwTHhEK3NKZ2xhZDUxa3U3VGFRZGxkc05wRzRlTWFC?=
- =?utf-8?B?RzVIZFFtRTF6MHF1S3MvN0FndUFRNG9FVVVvQ3pMK3QyY29UUDFIbktLRDFx?=
- =?utf-8?B?VXZVMy91ZUlnVkZNb0dybGwxNWdzREZGa1Q3N3lJcDBHTk1OWjRFN3FLU3Ew?=
- =?utf-8?B?TUJFM1RJaVA4VmVGSnY1amh5NkRSdklEWk9HSXE5azdad25ZUCs5b3FhSTlS?=
- =?utf-8?B?R3pjaFdmTXZnQzBKUDFHTXpkOXhrUG9pakpHZnRGbGhhdGdjYi9MbG0vc3dY?=
- =?utf-8?B?K2xxSnJSemtvU2NEY21uVEVpYnlvL2lzUXhwdDVnR0FiNEU0STJTR3h6anh5?=
- =?utf-8?B?UEFZd2x0bDJ4WlJta0xwSGZobXVUZnZVR21manRkZStPQ29UZGxXZGdWQ3Z4?=
- =?utf-8?B?ZDFlbUdhOTNab3k3QkRJVitqN01yL3dkcURQQ0lTdW1NYjhZTXR6enFPQ0w1?=
- =?utf-8?Q?VqEhE+/l1+IgiFIPFb?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: e90cc895-53cc-4f28-c7a9-08df5a83d459
-X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 08:17:16.1606 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: txb5v7z/C4Ac1vHCfLKNuJ8ah70pzCJEvjFGztcdPYX+Q7yozVjvv94fOjWe0FKN
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR12MB5720
+Date: Tue, 15 Dec 2026 08:26:51 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -127,55 +50,257 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/15/26 08:12, Prike Liang wrote:
-> USERQ_WAIT can pick up a user queue fence from another GPU through a
-> shared BO or syncobj. The waiting queue's VM maps its own GPU's seq64
-> BO, so the producer's virtual address can refer to an unrelated slot.
-> A GPU wait on that slot can complete too early or never finish.
-> 
-> Use dma_fence_wait() for fences from other GPUs. Only return a seq64
-> address and value to userspace when the fence and the waiting queue
-> belong to the same device.
-> 
-> Fixes: a292fdecd728 ("drm/amdgpu: Implement userqueue signal/wait IOCTL")
-> Signed-off-by: Prike Liang <Prike.Liang@amd.com>
+Thank you for your contribution! Sashiko AI review found 7 potential
+issues to consider:
+- [Medium] drm/amdgpu: soft recovery misses timed-out and newly popped
+  context jobs
+- [Medium] drm/amdgpu: amdgpu_ring_soft_recovery() poisons context on
+  signaled fence
+- [Medium] drm/amdgpu: lock split in amdgpu_ring_soft_recovery() races
+  fence signaling
+- [Medium] drm/amdgpu: amdgpu_ring_set_context_error() races on
+  finished.error
+- [Medium] drm/amdgpu: amdgpu_ring_set_context_error() misses other
+  queues sharing VMID
+- [Medium] drm/amdgpu: wait, export, and dep ioctls fail early while
+  queued jobs run
+- [Low] drm/amdgpu: incorrect Fixes trailer citing 71eaac368dcc instead
+  of 829798c789f5
+--
 
-Reviewed-by: Christian König <christian.koenig@amd.com>
+commit a3fa47bdf2826c0f5e755f65b3955c533039346c
+Author: Craig Andrews <candrews@integralblue.com>
 
-Good catch, how was this found?
+> drm/amdgpu: fail the guilty context's queued jobs on soft recovery
+>
+> Soft recovery sets -ENODATA only on the fence of the timed out job. The
+> jobs of the same context that are already on the ring then run normally
+> and signal without an error.
+>
+> The error is meant to be passed on to later jobs of the context:
+> amdgpu_job_prepare_job() fails a job when the job popped before it
+> has an error, and the CS ioctl fails when the last scheduled job has
+> one. But the job after the timed out one is usually already on the
+> ring, and the job after that is popped as soon as the timed out job
+> signals, while the one before it still runs without an error. So the
+> error is lost, and userspace keeps using the incomplete results of the
+> killed job.
+>
+> Reproduced on Polaris10 with a Vulkan compute dispatch that runs longer
+> than lockup_timeout, with more submissions queued behind it:
+>
+>   amdgpu 0000:08:00.0: ring comp_1.1.0 timeout, but soft recovered
+>
+> About two thirds of the dispatch results are never written, but every
+> later vkQueueSubmit() returns VK_SUCCESS. Without the extra queued
+> submissions, the next vkQueueSubmit() returns VK_ERROR_DEVICE_LOST as
+> expected.
+>
+> Before the soft recovery, also set the error on the scheduler fences of
+> the unfinished jobs of the same context on this ring. Do it before the
+> recovery, so that none of them can signal without the error in between.
+> The next job then gets the error from amdgpu_job_prepare_job(), and so
+> does every job after it.
+>
+> Fixes: 71eaac368dcc ("drm/amdgpu: add entity error check in amdgpu_ctx_ge=
+t_entity")
+> Closes: https://gitlab.freedesktop.org/drm/amd/-/issues/6294
+> Signed-off-by: Craig Andrews <candrews@integralblue.com>
 
-Thanks,
-Christian.
+[Severity: Low]
+Should the Fixes: tag point to 829798c789f5 ("drm/amdgpu: Forward soft
+recovery errors to userspace") instead of 71eaac368dcc ("drm/amdgpu: add
+entity error check in amdgpu_ctx_get_entity")?
 
-> ---
->  drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c | 7 ++-----
->  1 file changed, 2 insertions(+), 5 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c
-> index dd976a50e053..0d8bee84f9cf 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c
-> @@ -890,11 +890,8 @@ amdgpu_userq_wait_return_fence_info(struct drm_device *dev, struct drm_file *fil
->  		u32 index;
->  
->  		userq_fence = to_amdgpu_userq_fence(fences[i]);
-> -		if (!userq_fence) {
-> -			/*
-> -			 * Just waiting on other driver fences should
-> -			 * be good for now
-> -			 */
-> +		/* The wait queue's VM maps only its own device's seq64 BO. */
-> +		if (!userq_fence || userq_fence->fence_drv->adev != userq_mgr->adev) {
->  			r = dma_fence_wait(fences[i], true);
->  			if (r)
->  				goto put_waitq;
+At 71eaac368dcc, amdgpu_job_prepare_job() still explicitly ignored
+-ENODATA from soft recovery.  Forwarding soft-recovery errors to later
+jobs and userspace was introduced by 829798c789f5, so citing 71eaac368dcc
+risks backporting this change to kernels where -ENODATA is ignored.
 
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c b/drivers/gpu/drm/a=
+md/amdgpu/amdgpu_ring.c
+> index 411c74802d20c..306fcb2793bc7 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
+> @@ -428,6 +428,33 @@ void amdgpu_ring_emit_reg_write_reg_wait_helper(stru=
+ct amdgpu_ring *ring,
+>  	amdgpu_ring_emit_reg_wait(ring, reg1, mask, mask);
+>  }
+> =20
+> +/*
+> + * Fail the jobs of the guilty context that are already on the ring, so =
+that
+> + * none of them signals without an error. Jobs not yet on the ring get t=
+he
+> + * error from amdgpu_job_prepare_job().
+> + */
+> +static void amdgpu_ring_set_context_error(struct amdgpu_ring *ring,
+> +					  struct dma_fence *guilty, int error)
+> +{
+> +	u64 context =3D container_of(guilty, struct amdgpu_fence, base)->contex=
+t;
+> +	struct drm_sched_job *s_job;
+> +	struct dma_fence *f;
+> +	unsigned long flags;
+> +
+> +	spin_lock(&ring->sched.job_list_lock);
+> +	list_for_each_entry(s_job, &ring->sched.pending_list, list) {
+> +		f =3D &s_job->s_fence->finished;
+> +		if (f->context !=3D context)
+> +			continue;
+
+[Severity: Medium]
+As reported by Christian K=C3=B6nig on v1 [1], does filtering by f->context=
+ on
+only the timed-out ring miss other jobs running under the same killed
+VMID?
+
+All four hardware soft_recovery callbacks issue SQ_CMD with CHECK_VMID=3D1
+and VM_ID=3Dvmid, which kills all active shader waves for that VMID across
+the shader array.  Since a VMID is owned per amdgpu_vm and shared across
+all contexts and GFX or compute entities of the same application, while
+each drm_sched_entity allocates its own fence context, sibling entities
+on this ring or other rings have their waves killed yet signal with
+error 0.
+
+[Severity: Medium]
+Can amdgpu_ring_set_context_error() still lose -ENODATA because
+ring->sched is not stopped while scanning pending_list?
+
+drm_sched_job_timedout() unlinks the timed-out job from pending_list
+before calling amdgpu_job_timedout(), and amdgpu_ring_soft_recovery()
+does not stop ring->sched or set -ENODATA on the timed-out job's
+s_fence->finished:
+
+CPU0 (work_tdr)                     CPU1 (submit_wq)
+drm_sched_job_timedout()
+  list_del_init(&job->list)
+amdgpu_job_timedout()
+  amdgpu_ring_soft_recovery()
+                                    drm_sched_run_job_work()
+                                      drm_sched_entity_pop_job()
+                                        entity->last_scheduled =3D &new_f
+    amdgpu_ring_set_context_error()
+      scan pending_list  <-- misses timed-out job and new job
+                                      drm_sched_job_begin()
+                                        list_add_tail(&new_job, ...)
+
+Because the timed-out job's finished.error stays 0 during the up-to-10 ms
+soft-recovery loop, a newly submitted or concurrently popped job passes
+drm_sched_entity_error(), overwrites entity->last_scheduled, and signals
+with error 0.  Walking pending_list while the scheduler is running also
+bypasses the contract checked by __drm_sched_pending_job_iter_begin().
+
+> +
+> +		dma_fence_lock_irqsave(f, flags);
+> +		if (!dma_fence_is_signaled_locked(f))
+> +			dma_fence_set_error(f, error);
+> +		dma_fence_unlock_irqrestore(f, flags);
+> +	}
+> +	spin_unlock(&ring->sched.job_list_lock);
+> +}
+
+[Severity: Medium]
+Does writing s_job->s_fence->finished.error here introduce a data race
+with live scheduler submission and completion?
+
+Because ring->sched is still running, amdgpu_job_run() and
+drm_sched_fence_finished() access finished->error without holding
+s_fence->lock:
+
+CPU0 (work_tdr)                     CPU1 (submit_wq / IRQ)
+                                    drm_sched_fence_finished(s_fence, err)
+                                      dma_fence_set_error(&finished, err)
+amdgpu_ring_set_context_error()
+  dma_fence_lock_irqsave(f)
+  dma_fence_set_error(f, -ENODATA)  <-- data race, overwrites err
+  dma_fence_unlock_irqrestore(f)
+                                      dma_fence_signal(&finished)
+
+amdgpu_job_run() similarly writes -ECANCELED and reads finished->error
+unlocked after drm_sched_job_begin() adds the job to pending_list, so
+this can trigger KCSAN warnings and overwrite another error code with
+-ENODATA.
+
+[Severity: Medium]
+Can setting -ENODATA on an unsignaled s_fence->finished cause wait,
+fence-export, and dependency ioctls to fail before the queued job
+finishes on the GPU?
+
+Soft recovery unblocks the timed-out job, but a follow-up job already on
+the ring still runs on hardware while its s_fence->finished is
+entity->last_scheduled.  Because drm_sched_entity_error() reads
+fence->error without checking whether the fence has signaled,
+amdgpu_ctx_get_entity() immediately returns -ENODATA.
+
+As a result, AMDGPU_WAIT_CS (amdgpu_cs_wait_ioctl()) and
+AMDGPU_WAIT_FENCES return -ENODATA without waiting for the active job to
+complete, breaking userspace buffer-reuse synchronization, and
+AMDGPU_FENCE_TO_HANDLE and amdgpu_cs_p2_dependencies() fail early as
+well.
+
+[ ... ]
+
+> @@ -453,6 +480,7 @@ bool amdgpu_ring_soft_recovery(struct amdgpu_ring *ri=
+ng, unsigned int vmid,
+>  	if (!dma_fence_is_signaled_locked(fence))
+>  		dma_fence_set_error(fence, -ENODATA);
+>  	dma_fence_unlock_irqrestore(fence, flags);
+> +	amdgpu_ring_set_context_error(ring, fence, -ENODATA);
+
+[Severity: Medium]
+Can this poison a healthy context with -ENODATA when the timed-out job
+has already finished?
+
+amdgpu_job_timedout() runs amdgpu_job_core_dump() before calling
+amdgpu_ring_soft_recovery(), leaving a window for a slow job to signal
+cleanly with error 0.  When dma_fence_is_signaled_locked(fence) is
+already true, soft recovery never runs, yet
+amdgpu_ring_set_context_error() still marks queued jobs of the context
+with -ENODATA.
+
+Because drm_sched_fence_finished() preserves finished.error when result
+is 0, the queued job signals with -ENODATA and causes all future
+submissions on that healthy entity to fail.  Guarding this call on the
+!dma_fence_is_signaled_locked(fence) check would avoid false poisoning.
+
+[Severity: Medium]
+Does releasing ring->fence_drv.lock before calling
+amdgpu_ring_set_context_error() leave a race window where queued jobs
+still signal with error 0?
+
+amdgpu_fence_process() runs in IRQ or timer context without
+job_list_lock, so it can signal both the timed-out fence and a short
+queued job behind it as soon as dma_fence_unlock_irqrestore() drops
+ring->fence_drv.lock:
+
+CPU0 (work_tdr)                     CPU1 (<hardirq>)
+amdgpu_ring_soft_recovery()
+  dma_fence_lock_irqsave(fence)
+  dma_fence_set_error(fence, -ENODATA)
+  dma_fence_unlock_irqrestore(fence)
+                                    amdgpu_fence_process()
+                                      dma_fence_signal(fence)
+                                      dma_fence_signal(next_hw_fence)
+                                        drm_sched_fence_finished(..., 0)
+  amdgpu_ring_set_context_error()
+    dma_fence_is_signaled_locked(f)  <-- already signaled with 0
+
+Because the queued job's s_fence->finished is already signaled when
+amdgpu_ring_set_context_error() locks it, -ENODATA is skipped and the
+context error is lost.
+
+[1] https://lore.kernel.org/r/ed850bcc-6bde-4849-b6c5-148f1ace2fbe@amd.com
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214212544.3770=
+8-1-candrews@integralblue.com?part=3D1
