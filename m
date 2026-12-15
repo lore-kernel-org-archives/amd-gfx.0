@@ -2,43 +2,125 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40C87606A32C
-	for <amd-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 16:53:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C676C606A31D
+	for <amd-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 16:55:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZjIyIDIv
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=zqPHNEy7
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D897111207C;
-	Tue, 15 Dec 2026 16:53:02 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D8B7311207C
- for <amd-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 16:52:56 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id A564A42223;
- Tue, 15 Dec 2026 16:52:56 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74DFD1F00936;
- Tue, 15 Dec 2026 16:52:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797353576;
- bh=mC2dbKL7YuxIMqPdcN7j01WsPvGsHTeD6P1JZ1+FfH4=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=ZjIyIDIv7s2Z8q2mNX7/9+QfaKZ2wN7ryYESVzNl4Bk80VwHgMel8YJbTXR7HH5KX
- 9uHkrqZeDzfciPx3di1FypCGeJtdvpOtWzH+SbgwkgMXggUL4naODCe+UNbeIUDGe/
- tbhxeZAWygI0cGBy+iVU/NJOsiLHMShC/Egph5/W1G73geXGkCKYDBOAUiGMpEiuMV
- l3Q+0NswGVuHjGlpjf3FF880Riw6SXOiu1a2n1I/Juqy9NN2SubK+mADw15Zvrp/xU
- USBxHzuSLrzDDtygpzsLkysuZN0uWOvcljdmvPJCc1tej4VepD9+amv93K2QBsdwUd
- Mz3k5B6ATrDqg==
-Message-ID: <sashiko-outbox-271114@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 1/9] drm/amd/pm: add NVE slice power control
-To: "Ruijing Dong" <ruijing.dong@amd.com>, amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261215163457.2543856-2-ruijing.dong@amd.com>
-References: <20261215163457.2543856-1-ruijing.dong@amd.com>
- <20261215163457.2543856-2-ruijing.dong@amd.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 632AB1120E3;
+	Tue, 15 Dec 2026 16:55:45 +0000 (UTC)
+Received: from BL2PR02CU003.outbound.protection.outlook.com
+ (mail-eastusazon11011027.outbound.protection.outlook.com [52.101.52.27])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 882481120D5
+ for <amd-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 16:55:38 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=LJwqYFBYc3Q3MYyQTwaZrNfPMiIKqPgXgxjyOc6LVHfJCBublmsRaHpDGgipOcADJpHlaMubOEmU85jG/TbaNZKed5sjmEFbXf81wCQZrU/p9YxOXRAL2eULBfvWJD7Khcj+zXCjtAkBFnL/pR8CzZ+xhENoTwTgWnGwym90KDaINfwLHRjSC8qSpAYqlPEIG7U7CxNhRlHAsnMGpTJaFtX1EaGTLM6E/iAn3C9xrtPIyN9bF+99I+7oyjCBDIIKriDjlxkqjA7h4w/odAfwqa8UR96wROdLGDTPjY8m3meM/W3nwlQVabBeiB+gp7f631xkLSuRX9rTZaiMat4v9Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=4JpQAo/fDmQJAFpBKgLVi22HQK1yIwQvAtBjkyekgUo=;
+ b=FV6tZ/JyA35HCFF+Ib6vxQ0X0+A79rB+NNSqYnIfdNPQH7eUuFwEr14xoZOydL4l+KSF3PEpYvv2f6l5eItCA1uJvK8IgkX3xx/pSyRSrQ6LgakcJu5fwivD+QNk85Rn9xivA7Xao1RpCGMnGoO5azp76oqy9UHtRIU3kloLkn8fW69LbjVXGpRexhx598a8MnkdHnrOKGYMsrDOYrRUw9iEOGKaRcNPIogbJ6ddoNH0fY6zDzGS7BofyWUG6JpXumzLLdo4l4pKEXoYVteu6WLwzKiu0HX1OXvehAeFUllhFmT3OdKsuCinuaNOT2HkFIWdyKlJxD9RzzpRy7EH/A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=4JpQAo/fDmQJAFpBKgLVi22HQK1yIwQvAtBjkyekgUo=;
+ b=zqPHNEy7taxIBI3jWI3ResQLVJdhAHp22auRtEYpCti8jO7WLFZOdLLsDZe9u/CiHzMhxas4qF4h+D+cfPsfeVXobMl6//Z509InLgtl7TkcWTz+uPqRosPZXwfd3c0gago0O+L/OEzc6tAuwsHLcjNrgIWyVQgWArDYXE5loz0=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from CH3PR12MB8709.namprd12.prod.outlook.com (2603:10b6:610:17c::20)
+ by CH1PPF8423FDA82.namprd12.prod.outlook.com
+ (2603:10b6:61f:fc00::617) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Tue, 15 Dec
+ 2026 16:55:30 +0000
+Received: from CH3PR12MB8709.namprd12.prod.outlook.com
+ ([fe80::cf6f:c170:e16:99c2]) by CH3PR12MB8709.namprd12.prod.outlook.com
+ ([fe80::cf6f:c170:e16:99c2%3]) with mapi id 15.21.0709.015; Tue, 15 Dec 2026
+ 16:55:30 +0000
+Message-ID: <634f4fad-c723-4f8c-909c-4c03fffc70be@amd.com>
+Date: Tue, 15 Dec 2026 10:55:26 -0600
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] Revert "drm/amd/display: Clean up FreeSync capability
+ detection"
+To: Mario Limonciello <superm1@kernel.org>, amd-gfx@lists.freedesktop.org,
+ alexander.deucher@amd.com, Haoming.Qi@amd.com, harry.wentland@amd.com,
+ sunpeng.li@amd.com
+Cc: Alex Huang <Alex.Huang2@amd.com>
+References: <20261214225148.554179-1-alex.hung@amd.com>
+ <212568fa-3078-44bc-be43-9bf7c7d14d45@kernel.org>
+Content-Language: en-US
+From: Alex Hung <alex.hung@amd.com>
+In-Reply-To: <212568fa-3078-44bc-be43-9bf7c7d14d45@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: QR2P297CA0009.MEXP297.PROD.OUTLOOK.COM
+ (2603:10b6:3d0:6a::12) To CH3PR12MB8709.namprd12.prod.outlook.com
+ (2603:10b6:610:17c::20)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 16:52:56 +0000
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH3PR12MB8709:EE_|CH1PPF8423FDA82:EE_
+X-MS-Office365-Filtering-Correlation-Id: 9f43866f-d173-4596-3295-08df5acc39c4
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|376014|366016|23010399003|1800799024|18002099003|22082099003|10067099003|261009223027099003|261022075727099003|261026121527099003|261028144727099003|261022105027099003|261026140227099003|11063799006|4143699003|56012099006;
+X-Microsoft-Antispam-Message-Info: PrYc+iyHn5Ez6fjhc11SDnxRnlXnERJD+Qrt8MFXf7Jc/qNHf1/r/xQFlaxm2schCuc+islLc10c/F3ZYvYSjTBFFCqEcfMCTaeafBTckVFnC2rm3CVc1AkVNqZWNn2UuaRzN4qKbCGMwSq07eQpHCmgm5t03ru2wj5uf21kkkMzfVYrb1UFxtDZ/TEECcIRosW38qfOlyUHv4yeLbTA1iKXCcsGs/+MTCNh7AR/BKRQiV/1Kp3834zg7EtTX3rcNi/2Nx7hNcvlMTGD9JZK2d+KLxzZaN2DIw/unwDZM6xG6ML4h5NFli0sUqcgJdITC0haCyO6xu4gGlLZhWKMrb2nD2drwBh4w9MGoJffTob4ZFF+74uGK6zxxdALruSXLLLdlE508v63TGiYj0OIcj3SmLe8KPY/0AQMKnBSGTP5wQzhKo2CAVS04SncO2DFLNj8AomTJOkifCND2E4uXJgXlzSVajR+pJc9uXvYxRzJg2tJCIXKjQ9q6NRTyRe9q/7nRWONBesH7VOg8yg1Hnd5q11IjihwaWSJxl/piPMpzSgQqpQJQU65qJjfPzNFk0sP5480ZGIbE96M9EdaP6OtKMe2zbCTP9hXnxvuAlU5WQhfkVGBnTlwtBoa406jIoydZ0zZSoL2/+OsQ3BY+tGAxk57VpXSwm5W9WO9O+U=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:CH3PR12MB8709.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(376014)(366016)(23010399003)(1800799024)(18002099003)(22082099003)(10067099003)(261009223027099003)(261022075727099003)(261026121527099003)(261028144727099003)(261022105027099003)(261026140227099003)(11063799006)(4143699003)(56012099006);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?TmpScUQ5ZWJHTG9kN2RyTEd4d1FwNWFMUHZ6U2JBbUQzaE03bXBHK212a3Rk?=
+ =?utf-8?B?Lzl6NzYrSW5uYjI1MDZFTWthVklwaGJndVVURy8vVUJSb0VZMzhMUmtKWExS?=
+ =?utf-8?B?dHhOVEZPdFpvQldTNURSZFVjcWRvOG5VSEx0MTZJbUxYTnlIQmVFRHY5cE5z?=
+ =?utf-8?B?UGhsbUlibVYxMm9mMW5nc3JFeElkNTVUMzdZdHpJbjBNcUtBcGNVT0FJbC93?=
+ =?utf-8?B?cjhybEZqaCtLUENRTUdiUjZqZFhxa3NZMlpWL1UwZVJXemJKcjBNd3dFby9P?=
+ =?utf-8?B?aUFZM1VyVzVabU5nU3EvWnNXWDk5ckMwNnZkaWVFWTRhaS9xRFJlUXNvUGFM?=
+ =?utf-8?B?V0pBSHloWk0xckZsbmM3cURDWjdLak9KR2hMblh1RmJ5Mmh6Yk8vc2VsV04r?=
+ =?utf-8?B?dEp6cHN2OUFwNmpabzAwbkV5SHNpbTlzNStlSjJobitVZGIxOFZZNWhKNkw1?=
+ =?utf-8?B?MkxHMFEvSUNDY2pha2daNytZb0lBZHpuQ0hzS0dtRzA5bGQ5Sk5HZFhySFhP?=
+ =?utf-8?B?LzhqbWR6TUM4Y09IclYxQlAzWXZ0NVFjV3RmQjlPdk9jRGVFeEQwWkVDQmFt?=
+ =?utf-8?B?YlRXeFNZK2tmaElaS2xaVmp4dVBBQVVQNVpyMmR3RTVsQkp1YkdsUTMyM0Nv?=
+ =?utf-8?B?TWZGU0F5WldOb2lMdHlKZXpWT0dCNFJqMjd6ZENET05Cd2w0WmxqYkZqcWN0?=
+ =?utf-8?B?c3F4bm1LS0R1R1VTMkxxdU9yUVJoTzUyNGY0cWJZNXpJS3pVMisrN05JWmc1?=
+ =?utf-8?B?SmVWbzBzbFR6aWRyL0NqYXhBVE1lMU9VRHc3SW5McWx6K3J4M25RQ0JsazYr?=
+ =?utf-8?B?UHkyVkNDcXFub2FyejdPN3p5SktrbDJyVzdEVlE4NGVEUWxxODNNbktLZnEx?=
+ =?utf-8?B?aWVYVDNLY25BbXFHODNoSkRhcG5PRnZ6SUhjTFo0L2M3cEZma0l5MlRLNnF4?=
+ =?utf-8?B?MHBtOWQyTEJvNGlBY1lBejV6OFZQb0xqS1Y1YmFNT1Q3TEFvUWNhdjh4YjZt?=
+ =?utf-8?B?azZVVkRyZnhxaE8zNHppK2VQSkx0aXU1aTFkdnpFUXA2eVVjQkc5REhTSW9Q?=
+ =?utf-8?B?WFpRMU5JWWxtUEY1TFlpODJEeXNRR0NJMyszQ05NQ041NlM3bWRLMGdYL3dl?=
+ =?utf-8?B?c0dmY1lqUzZyVEVCVi9YckxYSDUrZ0pPajgzV3ZwTHNsRFN6L0xPN0JuYVBT?=
+ =?utf-8?B?d2lSUW83NEduYW5jaDlJWGVHMUlXRWN5OU1qbURMVElvbnFTVXRCUXRKV01t?=
+ =?utf-8?B?RlprbDVkWGtTVEpacnlwWVRhS3paRXZ1UEd2bWFjVlhVWitwZVFXS0ZVdmVP?=
+ =?utf-8?B?QU5lRE5NOW13K0pHTEMvdDlQdi92MC81WFpIZUhJdjVjak1lZkFoNXllSVdq?=
+ =?utf-8?B?MlYvWEludFFwakZWK05HZkZlVnc0L3hUaklCRGtlNjdzeHVwckNnOXZNajZz?=
+ =?utf-8?B?U09VM21WOFZjTCtOOUk2MllVRGY4d0tqWGJBVy9qQnZoYTZWNzlTOTM3dDNk?=
+ =?utf-8?B?bjlRTTlXNUlZdVF5czdhTkhhTGxJZUR1UTNhbSt5VXpVcjFkN3g2SVd6UzlX?=
+ =?utf-8?B?MnBOSTU4YjhoWHhtaDRYd1hPV3cwR05aM0hOeEhYQ1R1OG53UDA2ZGE2MTB0?=
+ =?utf-8?B?ZW1XWDhsQzR2am81a3E1SDY5V3Bja0h2bFJCSkRYUk9CYjVjM0MzR25FMGh5?=
+ =?utf-8?B?RnZpTS9hdnF3VUZGVjQ4aWZ4SUpSelZuL0pYY2MxZlZya1RobEUvL3NqaUxx?=
+ =?utf-8?B?Q3BvaTNRbjNmK3JZblJyWEVuNlZNelVlRHJHYnA5SkZQZFRJWjhncmZENW5L?=
+ =?utf-8?B?clpueUZXV0FQTXpkTWVxNW5KMG1kY0M3RUZqd3VrQUZvbGJ4UGZlUDlpQ3E2?=
+ =?utf-8?B?djBkUUJsT0FSOEx3Y3orTzlLbk5XR1BzeHRiMld2eU1ibWJJaWRLQ0lqYzNn?=
+ =?utf-8?B?L1hWRHlqcmordk8yMVpmUENXc0NTRWxnT1B3SUdvTklkOWFhUXdmd1BRem5r?=
+ =?utf-8?B?VXNaZVk5SDBmZkxzbWlCMk5ZeTVNOTFLYXBzT1NZaEg5ZklQSEpIYkphS1d0?=
+ =?utf-8?B?MkI2clgwMy83b2dzdUxubHE2YzRLVWxWU3puUzJMS3FsQjJ3cnVJVlJiVzlq?=
+ =?utf-8?B?V2xJSnpVTDRVd2I4Y2d6eTlNVnB1OVdlMDBLb1NNTUZxQ3JmcGZUeUlGZCty?=
+ =?utf-8?B?eDNxRm1ZU1lTQ3lDcGUxVjlwTmtWY0UzWHQ2bFpiWmhGby8wak1ET1FjRE43?=
+ =?utf-8?B?dmVLWkZmNkNBRG1GSFp3QklRRlE0SHM0S0xyV0lUYVlYRFBvYTZyOHNKOUdY?=
+ =?utf-8?Q?X2RbDUrbR+CilKD00/?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9f43866f-d173-4596-3295-08df5acc39c4
+X-MS-Exchange-CrossTenant-AuthSource: CH3PR12MB8709.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 16:55:30.1093 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: NCni88nFGQ6SEpjq2kTGydIiEG3l/N6DIW9Vxm8pNvcBY2WQ27irjBz8LIFPke23uYaHugAKoZc2MKzwkwPCJw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH1PPF8423FDA82
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -48,300 +130,52 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [Medium] drm/amd/pm: unlocked smu->nve_slices accesses in SMU
-  lifecycle callbacks
-- [Low] drm/amd/pm: smu_nve_set_soft_freq() desyncs cached limits on
-  partial failure
-- [Low] drm/amd/pm: smu_reset_nve_clk_limits() silently ignores clock
-  reset errors
-- [Low] drm/amd/pm: smu_suspend() and smu_resume() desync NVE slice
-  power state
-- [Low] drm/amd/pm: smu_hw_fini() rolls back partial NVE slice turn-off
-- [Low] drm/amd/pm: smu_nve_force_clk_levels() skips DPM_NVE check when
-  slice is off
---
 
-commit 676c7830b8152b3a3285924ec6ed9e8f65257747
-Author: Ruijing Dong <ruijing.dong@amd.com>
 
-drm/amd/pm: add NVE slice power control
+On 12/15/26 10:18, Mario Limonciello wrote:
+> On 12/14/26 16:51, Alex Hung wrote:
+>> This reverts commit ee28f3446dde3049c23ff647fcdab2f9c4944876.
+>>
+>> Pulling get_amd_vsdb() and applying the AMD VSDB refresh range globally
+>> in amdgpu_dm_update_freesync_caps() introduces several regressions:
+>>
+>> - DP and eDP sinks report the AMD VSDB refresh range instead of the
+>>    base EDID Display Range Limits, breaking
+>>    igt@amdgpu/amd_vrr_range@freesync-parsing when the ranges differ.
+>> - Sinks with an AMD VSDB where freesync_supported is false skip the
+>>    monitor_range fallback, leaving min_vfreq/max_vfreq zero or stale.
+>> - DP sinks without allow_invalid_MSA_timing_param still populate
+>>    min_vfreq/max_vfreq.
+>> - The PCON path applies the VSDB range even when amd_vsdb_version is 0.
+>>
+>> Revert to per-signal AMD VSDB lookup and refresh rate range handling.
+>>
+>> Fixes: ee28f3446dde ("drm/amd/display: Clean up FreeSync capability 
+>> detection")
+>> Cc: Alex Huang <Alex.Huang2@amd.com>
+>> Cc: Mario Limonciello <superm1@kernel.org>
+>> Signed-off-by: Alex Hung <alex.hung@amd.com>
+>> ---
+> 
+> This is one of those cases that went through drm-misc-next because it 
+> was part of a larger series.
+> 
+> Can we make sure that the failure happens on drm-next before reverting 
+> in ASDN?  If it doesn't happen on ASDN we probably need to rebase ASDN 
+> or bring more back from drm-next.
 
-This commit adds amdgpu_dpm_set_nve_slices() to turn NVE clock slices
-(base, ENC, DEC) on and off, and exposes pp_dpm_nveclk1..3 sysfs files
-to select their DPM clock levels.
+Thanks for reminders. The issue can be (was) reproduced in a branch 
+contains all four patches in the series:
 
-> diff --git a/drivers/gpu/drm/amd/pm/swsmu/amdgpu_smu.c b/drivers/gpu/drm/=
-amd/pm/swsmu/amdgpu_smu.c
-> index e679b95a3bf37..22a38700df419 100644
-> --- a/drivers/gpu/drm/amd/pm/swsmu/amdgpu_smu.c
-> +++ b/drivers/gpu/drm/amd/pm/swsmu/amdgpu_smu.c
-
-[ ... ]
-
-> @@ -2245,6 +2248,12 @@ static int smu_hw_fini(struct amdgpu_ip_block *ip_=
-block)
->  	if (!smu->pm_enabled)
->  		return 0;
-> =20
-> +	if (smu->nve_slices.on) {
-> +		dev_warn(adev->dev, "NVE slices 0x%x on at hw_fini\n",
-> +			 smu->nve_slices.on);
-> +		smu_set_nve_slices(smu, smu->nve_slices.on, false);
-> +	}
-> +
->  	adev->pm.dpm_enabled =3D false;
-
-[Severity: Low]
-Can smu_hw_fini() power NVE slices back on during teardown?
-
-If a split turn-off backend powers off ENC/DEC, clears their bits in
-smu->nve_slices.on, and then fails to turn off AMD_NVE_SLICE_BASE,
-smu_set_nve_slices() runs its undo path and powers ENC/DEC back on (and
-reapplies soft clock limits) right before smu_smc_hw_cleanup() and
-smu_reset_mp1_state().  smu_hw_fini() also leaves smu->nve_slices.on
-non-zero on failure.  Should teardown do a best-effort turn-off without
-rolling back partial progress?
-
-[ ... ]
-
-> @@ -2304,6 +2313,10 @@ static int smu_suspend(struct amdgpu_ip_block *ip_=
-block)
->  	if (!smu->pm_enabled)
->  		return 0;
-> =20
-> +	if (smu->nve_slices.on)
-> +		dev_warn(adev->dev, "NVE slices 0x%x on at suspend\n",
-> +			 smu->nve_slices.on);
-> +
->  	adev->pm.dpm_enabled =3D false;
-> =20
->  	ret =3D smu_smc_hw_cleanup(smu);
-> @@ -2342,6 +2355,9 @@ static int smu_resume(struct amdgpu_ip_block *ip_bl=
-ock)
-> =20
->  	dev_info(adev->dev, "SMU is resuming...\n");
-> =20
-> +	if (!adev->in_s0ix)
-> +		smu->nve_slices.on =3D 0;
-> +
->  	ret =3D smu_start_smc_engine(smu);
-
-[Severity: Low]
-Can smu_suspend() and smu_resume() desync smu->nve_slices.on from the
-hardware state?
-
-Unlike smu_hw_fini(), smu_suspend() only warns when smu->nve_slices.on
-is non-zero instead of powering the remaining slices off before
-smu_smc_hw_cleanup().  If a non-S0ix suspend aborts after smu_suspend()
-(for instance when a later IP block fails in
-amdgpu_device_ip_suspend_phase2()), the unwind path runs smu_resume()
-without the hardware losing power and clears smu->nve_slices.on to 0.
-Later smu_set_nve_slices(..., false) calls then see nve->on =3D=3D 0 and
-return early as a no-op, leaving those slices stuck powered on.
-
-[ ... ]
-
-> @@ -2660,6 +2676,78 @@ static enum amd_dpm_forced_level smu_get_performan=
-ce_level(void *handle)
->  	return smu_dpm_ctx->dpm_level;
->  }
-> =20
-> +/* PMFW rejects a max below the current min. */
-> +static int smu_nve_set_soft_freq(struct smu_context *smu, int slice,
-> +				 uint32_t min_mhz, uint32_t max_mhz)
-> +{
-> +	const struct pptable_funcs *funcs =3D smu->ppt_funcs;
-> +	uint32_t lowest =3D smu->nve_slices.table[slice].dpm_levels[0].value;
-> +	int ret;
-> +
-> +	ret =3D funcs->set_nve_soft_min(smu, slice, lowest);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret =3D funcs->set_nve_soft_max(smu, slice, max_mhz);
-> +	if (ret || min_mhz =3D=3D lowest)
-> +		return ret;
-> +
-> +	return funcs->set_nve_soft_min(smu, slice, min_mhz);
-> +}
-
-[Severity: Low]
-Can a partial failure in smu_nve_set_soft_freq() leave PMFW limits out
-of sync with nve->soft_min_mhz[] and nve->soft_max_mhz[]?
-
-On an active slice with no prior limit (soft_max_mhz[slice] =3D=3D 0), if
-set_nve_soft_max(max_mhz) succeeds and the final
-set_nve_soft_min(min_mhz) fails, smu_nve_force_clk_levels() returns
-early without updating the cached limits.  PMFW remains clamped to
-max_mhz while soft_max_mhz[slice] stays 0, so
-smu_reset_nve_clk_limits() skips unclamping that slice when exiting
-manual DPM mode until the slice power-cycles.
-
-> +
-> +static int smu_nve_force_clk_levels(struct smu_context *smu,
-> +				    enum smu_clk_type clk_type, uint32_t mask)
-> +{
-> +	struct smu_nve_slices *nve =3D &smu->nve_slices;
-> +	int slice =3D smu_nve_clk_to_slice(nve, clk_type);
-> +	struct smu_dpm_table *dpm_table;
-> +	uint32_t min_level =3D mask ? (ffs(mask) - 1) : 0;
-> +	uint32_t max_level =3D mask ? (fls(mask) - 1) : 0;
-> +	uint32_t min_mhz, max_mhz;
-> +	int ret;
-> +
-> +	if (slice < 0)
-> +		return -EINVAL;
-> +	if (!smu->ppt_funcs || !smu->ppt_funcs->set_nve_soft_min ||
-> +	    !smu->ppt_funcs->set_nve_soft_max)
-> +		return -EOPNOTSUPP;
-> +	dpm_table =3D &nve->table[slice];
-> +	if (!dpm_table->count)
-> +		return -EOPNOTSUPP;
-> +	if (max_level >=3D dpm_table->count)
-> +		return -EINVAL;
-> +
-> +	min_mhz =3D dpm_table->dpm_levels[min_level].value;
-> +	max_mhz =3D dpm_table->dpm_levels[max_level].value;
-> +
-> +	if (nve->on & BIT(slice)) {
-> +		ret =3D smu_nve_set_soft_freq(smu, slice, min_mhz, max_mhz);
-> +		if (ret)
-> +			return ret;
-> +	}
-> +
-> +	nve->soft_min_mhz[slice] =3D min_mhz;
-> +	nve->soft_max_mhz[slice] =3D max_mhz;
-> +
-> +	return 0;
-> +}
-
-[Severity: Low]
-Should smu_nve_force_clk_levels() check whether
-SMU_FEATURE_DPM_NVE_BIT is enabled even when the slice is powered off?
-
-Right now SMU_FEATURE_DPM_NVE_BIT is only checked inside
-smu_v15_0_set_nve_soft_min() and smu_v15_0_set_nve_soft_max().  When
-DPM_NVE is disabled in PMFW, writing pp_dpm_nveclk1..3 while a slice is
-off succeeds and caches soft_min_mhz/soft_max_mhz, while the same write
-fails when the slice is on.  Every subsequent turn-on in
-smu_set_nve_slices() then retries smu_nve_set_soft_freq(), hits
--EOPNOTSUPP, and repeatedly logs a warning without clearing the cached
-limits.
-
-> +
-> +static void smu_reset_nve_clk_limits(struct smu_context *smu)
-> +{
-> +	struct smu_nve_slices *nve =3D &smu->nve_slices;
-> +	int i;
-> +
-> +	for (i =3D 0; i < SMU_NVE_NUM_SLICES; i++) {
-> +		if (!nve->soft_max_mhz[i])
-> +			continue;
-> +		if (nve->table[i].count)
-> +			smu_nve_force_clk_levels(smu, SMU_NVECLK1 + nve->slot[i],
-> +						 GENMASK(nve->table[i].count - 1, 0));
-> +		nve->soft_min_mhz[i] =3D 0;
-> +		nve->soft_max_mhz[i] =3D 0;
-> +	}
-> +}
-
-[Severity: Low]
-Should smu_reset_nve_clk_limits() check the return value of
-smu_nve_force_clk_levels() before clearing soft_min_mhz/soft_max_mhz?
-
-__smu_msg_v1_print_error() prints nothing for SMU_RESP_CMD_FAIL and
-smu_v15_0_set_nve_soft_{min,max}() only log at dev_dbg, so a failed
-unclamp when exiting manual DPM mode is completely silent (unlike the
-dev_warn() in smu_set_nve_slices()).  PMFW keeps the old manual clamp
-until the slice power-cycles, and zeroing soft_max_mhz[i] prevents
-later mode transitions from retrying.
-
-[ ... ]
-
-> diff --git a/drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0.c b/drivers/gpu=
-/drm/amd/pm/swsmu/smu15/smu_v15_0.c
-> index e7a74b7326397..8349145f1786c 100644
-> --- a/drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0.c
-> +++ b/drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0.c
-> @@ -1508,3 +1508,89 @@ int smu_v15_0_disable_thermal_alert(struct smu_con=
-text *smu)
-> =20
->  	return amdgpu_irq_put(smu->adev, &smu->irq_source, 0);
->  }
-> +
-> +/* @clk and @lvl are in PMFW clock order. */
-> +void smu_v15_0_init_nve_slices(struct smu_context *smu,
-> +			       const uint32_t * const clk[SMU_NVE_NUM_SLICES],
-> +			       const uint8_t lvl[SMU_NVE_NUM_SLICES],
-> +			       uint8_t max_lvl,
-> +			       const uint8_t slot[SMU_NVE_NUM_SLICES])
-> +{
-> +	struct smu_nve_slices *nve =3D &smu->nve_slices;
-> +	int i, j;
-> +
-> +	for (i =3D 0; i < SMU_NVE_NUM_SLICES; i++) {
-> +		struct smu_dpm_table *table =3D &nve->table[i];
-> +		uint8_t s =3D slot[i];
-> +
-> +		nve->slot[i] =3D s;
-> +		nve->start_mhz[i] =3D 0;
-> +		memset(table, 0, sizeof(*table));
-> +		if (!lvl[s] || lvl[s] > max_lvl || lvl[s] > SMU_MAX_DPM_LEVELS)
-> +			continue;
-> +
-> +		nve->start_mhz[i] =3D clk[s][lvl[s] - 1];
-> +		table->clk_type =3D SMU_NVECLK1 + s;
-> +		table->count =3D lvl[s];
-> +		for (j =3D 0; j < lvl[s]; j++) {
-> +			table->dpm_levels[j].value =3D clk[s][j];
-> +			table->dpm_levels[j].enabled =3D true;
-> +		}
-> +	}
-> +}
-
-[Severity: Medium]
-Can SMU lifecycle callbacks race on smu->nve_slices with sysfs or
-amdgpu_dpm_set_nve_slices() callers?
-
-struct smu_nve_slices is documented as protected by adev->pm.mutex, but
-smu_hw_fini(), smu_suspend(), smu_resume(), and smu_late_init() access
-it without holding that mutex.  Because amdgpu_pm_dev_state_check()
-checks amdgpu_in_reset() and adev->in_suspend unlocked, a sysfs thread
-on pp_dpm_nveclk1..3 can race with GPU reset recovery:
-
-CPU0 (GPU reset)                  CPU1 (sysfs write pp_dpm_nveclk1)
-                                  amdgpu_pm_dev_state_check()  /* passes */
-smu_resume()                      /* no adev->pm.mutex on CPU0 */
-  smu->nve_slices.on =3D 0
-  ...
-  smu_v15_0_init_nve_slices()
-    memset(table, 0, ...)
-    table->count =3D lvl[s]
-                                  amdgpu_dpm_force_clock_level()
-                                    mutex_lock(&adev->pm.mutex)
-                                    smu_nve_force_clk_levels()
-                                      reads dpm_levels[].value =3D=3D 0  <-=
-- race
-    dpm_levels[j].value =3D clk[s][j]
-
-A concurrent sysfs read can report 0 MHz levels, and a concurrent write
-can cache or send 0 MHz to PMFW or interleave smu_nve_set_soft_freq()
-with smu_late_init() -> smu_restore_dpm_user_profile().  Similarly,
-smu_hw_fini() reads smu->nve_slices.on and calls smu_set_nve_slices()
-without adev->pm.mutex, racing with asynchronous
-amdgpu_dpm_set_nve_slices() callers.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215163457.2543=
-856-1-ruijing.dong@amd.com?part=3D1
+drm/amd/display: Remove unused DMCU/DMUB EDID CEA parser
+drm/amd/display: Clean up FreeSync capability detection
+drm/amd/display: Use HDMI FreeSync range from common EDID parser
+drm/edid: Parse AMD VSDB for FreeSync refresh range
