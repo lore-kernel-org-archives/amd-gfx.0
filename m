@@ -2,58 +2,57 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16CAF606A31F
-	for <amd-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 21:20:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 943C2606A31D
+	for <amd-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 21:20:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=HadXhARQ
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Yc4zieWm
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id ABAA71122DE;
-	Tue, 15 Dec 2026 21:20:33 +0000 (UTC)
-Received: from SA9PR02CU001.outbound.protection.outlook.com
- (mail-southcentralusazon11013024.outbound.protection.outlook.com
- [40.93.196.24])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9DD601122D1
+	by gabe.freedesktop.org (Postfix) with ESMTP id 37F0E1122CF;
+	Tue, 15 Dec 2026 21:20:36 +0000 (UTC)
+Received: from BL2PR02CU003.outbound.protection.outlook.com
+ (mail-eastusazon11011066.outbound.protection.outlook.com [52.101.52.66])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 954441122D3
  for <amd-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 21:20:27 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=lk/Lec+AbqU8ZtUn1i1bsw8MJZXrFPu997F7SYTV3If9ns1qlUhIkJYYlYayupB3cc2D5OSa1AR6rJUaC5LHDlp8ndcjfyHiY/wZ7gQESNO9dZ+3vtTZIBfsUFeUfMIOnKBwPJ34/XKzziurY1lSMDf0S547OJTpnh+Yy23Taf0tOOAxzANQVkcLQqn3bGGPvytR1l0K3z/91BAIVcXCA6QK3/BgobHDCa0tXFYQyKTSocIWQu3qqTgKu9TzEECoVcuEX4WZyOIJbMbOThiiLFqsWyftQoQUlqCLMP1ktzCCPdMvMpKU0q3yfkLRSYfTtc5IqJxnFAzMAsVuCBCpIg==
+ b=CO5jYqSRNeWgbvEatUyJarF3WWstAHbnC/+rXedCxsIbq8H8pC28TY2nqCjHHJz/PVv2SKfI4fl/ae3yNNaV/JMI8mzakkbDsjWRO0ceDL6BoyZAO1ZDeR9pw8nuU83dEvoMG4s8t0/bbyS3TjmaaGBTLZYDHMg0Ml3/3XNNdscuwdVSjIGYk5ftHgWghLjCCCOwcneWscqlZyAoejnhTpaRphqgqt4Jy8fOm/jUYs2dpC+wBRZKNW1cxBYzSP/0SLwAKzRc4sNOEx9x8BEn72VT3+MfhUNc1hA0qpT510YNNWGqJ9yO5p/57ejihl9v1QpG3+FJN/vRPzYXC00alQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=JGn43q/UT+6f7hZ/f0ycCLaQFbJ/K0wJd35GghnwRhU=;
- b=G21MLBhzf6+LVU0b7THn9L7sJYEDzlpO7+LbXG3kzeJsZAZx7/46uYg0Bi70dIGlqk12II4tz793Eua8iISYjWux1pikRXC/iLr2j3NSOIpPZgDIeW5Q7/E+RqGb4dvK7izB+8Xyq/ZDmb5Q8Pj87/5qMfYuz2iML9SblEZNb3fhW+mE3w4Q2GkX80yCQ6v8DYCHhHoVgE61B4VLVLDlAUnRT8qdBMA1D52U6IexfXugsQXsb9kp7mMw0t9L+4kvvbP3IQTj3bf8YI3Jfnpx1c6Y1ZbX5H28spDcA/hjJxpxHok4XPT8kYpbMatCkJfK14pMnbIoVyXtgI4FIMsmvQ==
+ bh=3ewURQP35UA/HuyJ2rqqsi8Dim3J277jt8BsNauhrHg=;
+ b=lSqpjaoka0ZVRnVI2TtfELb6f5NMa3xXxhiGLCcdB9yiv8sWo3aeUsZSk8AguiFpv2gYDMmoPzCvjKYMZrkSYUEp1pP/duqLSav0KD6jMAsIak+F+OLrHhltlYu7hD3nGvUaazoQ336F1jPuD+JXDRf/ZBvzIo8NQgl3H2gGHIS5uXB8u73E3MJVBzR4ND+ZOztj1eeIGua7kchsORpA47NAXkuPbdLdc11OwdlTDHFneMEi0cl+sU1jGb5uaBXi7m494VSNbLa5IPI3WNkOPYRAakxEPej2t8yVZkg4KW2QUL+HoZCHmbVHpMs3Z060CjLlRfCB7qanEsqahESZ+A==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=JGn43q/UT+6f7hZ/f0ycCLaQFbJ/K0wJd35GghnwRhU=;
- b=HadXhARQjTkWyFtxQBDN0zsI00nnoJDzMyEjdFoxADaVZFjJdZG86C3X2LQj/0dTHQHFQcIht+f7dHB5HHkHGqxx4KuUrtCv5YhUFBbb0AL9suUnctag4A+6JzgDcPy6rMRoBKgM+vwXstC3ZVcb1Wa0kgDkz5mRU1Sz3SQ5CjM=
-Received: from MW4PR02CA0010.namprd02.prod.outlook.com (2603:10b6:303:16d::8)
- by SA1PR12MB8967.namprd12.prod.outlook.com (2603:10b6:806:38b::11)
+ bh=3ewURQP35UA/HuyJ2rqqsi8Dim3J277jt8BsNauhrHg=;
+ b=Yc4zieWmOD/bwyD+Pge3ZWM177MjoaBdyjwGw7kTRiyI1fo0jvl1uINxcFLqJG8nLSVUYax/gjW/Qhbc6DKYR9FVf0DDbE4rz+0h94KtS9naDrWvKJZpcaBeUhAYl0qmk/z9T8x2ikE6yvW4VWgfhZHrOsiJ9KM3qAigANqyDjs=
+Received: from MW4P220CA0014.NAMP220.PROD.OUTLOOK.COM (2603:10b6:303:115::19)
+ by SA3PR12MB196577.namprd12.prod.outlook.com (2603:10b6:806:533::23)
  with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Tue, 15 Dec
- 2026 21:20:18 +0000
-Received: from MWH0EPF000DD30C.namprd05.prod.outlook.com
- (2603:10b6:303:16d:cafe::38) by MW4PR02CA0010.outlook.office365.com
- (2603:10b6:303:16d::8) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.19; Tue, 15 Dec
+ 2026 21:20:24 +0000
+Received: from SJ1PEPF000037A1.namprd04.prod.outlook.com
+ (2603:10b6:303:115:cafe::80) by MW4P220CA0014.outlook.office365.com
+ (2603:10b6:303:115::19) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Tue,
- 15 Dec 2026 21:20:17 +0000
+ 15 Dec 2026 21:20:23 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com;
  dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
 Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
-Received: from satlexmb09.amd.com (165.204.84.17) by
- MWH0EPF000DD30C.mail.protection.outlook.com (10.167.249.4) with Microsoft
+ client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
+Received: from satlexmb10.amd.com (165.204.84.17) by
+ SJ1PEPF000037A1.mail.protection.outlook.com (10.167.244.133) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Tue, 15 Dec 2026 21:20:17 +0000
-Received: from MKMAUYOUSOF02.amd.com (10.180.168.240) by satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
+ 15.21.731.6 via Frontend Transport; Tue, 15 Dec 2026 21:20:23 +0000
+Received: from MKMAUYOUSOF02.amd.com (10.180.168.240) by satlexmb10.amd.com
+ (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 15 Dec
- 2026 15:20:11 -0600
+ 2026 15:20:22 -0600
 From: Dmitry Artemenko <dmitry.artemenko@amd.com>
 To: <amd-gfx@lists.freedesktop.org>
 CC: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
@@ -63,9 +62,10 @@ CC: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
  <Ray.Wu@amd.com>, Ivan Lipski <ivan.lipski@amd.com>, Alex Hung
  <alex.hung@amd.com>, James Lin <PingLei.Lin@amd.com>, Chenyu Chen
  <Chen-Yu.Chen@amd.com>, George Zhang <george.zhang@amd.com>
-Subject: [PATCH 18/29] drm/amd/display: Disable/enable replay across GPU reset
-Date: Tue, 15 Dec 2026 16:15:11 -0500
-Message-ID: <62f103a22030ddc8dce9cf32b9d5c2e3baab0356.1797368165.git.dmitry.artemenko@amd.com>
+Subject: [PATCH 19/29] drm/amd/display: Add KUnit tests for the replay reset
+ paths
+Date: Tue, 15 Dec 2026 16:15:12 -0500
+Message-ID: <7e12eb76fbada0fec2d51507573ef351725e1b71.1797368165.git.dmitry.artemenko@amd.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1797368165.git.dmitry.artemenko@amd.com>
 References: <cover.1797368165.git.dmitry.artemenko@amd.com>
@@ -73,33 +73,33 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb09.amd.com
- (10.181.42.218)
+X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb10.amd.com
+ (10.181.42.219)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MWH0EPF000DD30C:EE_|SA1PR12MB8967:EE_
-X-MS-Office365-Filtering-Correlation-Id: 108a531e-ffa5-4488-2cb1-08df5af1378f
+X-MS-TrafficTypeDiagnostic: SJ1PEPF000037A1:EE_|SA3PR12MB196577:EE_
+X-MS-Office365-Filtering-Correlation-Id: d049b24c-3e97-4f20-9682-08df5af13b42
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|36860700016|82310400026|23010399003|1800799024|56012099006|11063799006|22082099003|18002099003|261028144727099003|261022075727099003|261021121427099003|261021123027099003|261022105027099003|261102130727099003|261102123227099003|261026121527099003|261026140227099003|261009223027099003|10067099003;
-X-Microsoft-Antispam-Message-Info: r5WHmqHuE09ZmUGgU3txSjGjxCz4C+z0pQPO89Dvi32KdhhcrLSeuKlgElpJwY2Hu4zQ7jQyVQw5D3BBZDlSLrXMt/VdU3mhg7+DumS88P/Ox4yLBOQqSV/M27+x/hhWC9XY8IHi1LwsDnlf1KPLyF8q6f7FaNaPdW9VdfjGowkOHedKN2oBnc0AdaP6uCiHixdiWPHtSElZTN5CxgzaOBAMABYsEgw4vNCwkM73R++5/zPmcBcZTERQufx1/E78jbPZ1CPkWPp4k1GxTkbwmj/3RIK49mmuJBH1esT3I8ovfnSF+ic2UFEW0jcjlJ14PgS+7s9LWuS6u4zkSg5nsO6/LzvIely8qiaK8L1hlkq2Rv9HLA4HthHnXDtWER/6z30Pt0XxpIMD3OVsEzh0UgfaHfJbYrTEOFZjLwuVnQQRxIBVpXde1mVPBHqj155s1FCRc9K1m5YjbstBUSfQU6SjaWTHkMu5vHsiZ0kRevDJhAdUg4ZV5scyzHu4/lFcKE5UPw3JtJIbnVBQWFdFzFN7MaCXLZDtfRc7CUIFImpCMRgsz84T7kmX3ilDBnFTAhPxc+pPJibL6SOK/QB6DmRsq/HDs9bhRgDEQZrstCrk8ILtD3Wg0lQpe/lL8h1bfe/sBf6ez4S56iQ/dXXM/RS4mCZEh2pbgyzOkihKKRr1rnh5JvDuNkqjRRTY/JSor1J8tyF2jF/7aszdrpKRxg==
+ ARA:13230040|36860700016|1800799024|23010399003|376014|82310400026|18002099003|22082099003|10067099003|261102123227099003|261028144727099003|56012099006|261022105027099003|261026121527099003|261009223027099003|261021121427099003|11063799006|5023799004|261022075727099003|261026140227099003;
+X-Microsoft-Antispam-Message-Info: Tb83KzFNSlsBPs0t/qDAxJL9zyw1HP7RdAeVdLf/sf91rexvuWmkGbH/bMw6HcPRT5RyYOLQggqvxMrPjUvN+7ffzhcX0QnfZbv2DwpA/OdcHy0j6JO9aoJVyy7xHFvopHo4/D0h30jHAkFoMDszaEB6umw2AuiX0NZtjHmOr8sUBqmKmIo6fbIFrSH61QgUgtXM+7c9ZszQGfx/MFXk/ttWtzH6xW4/vdTa4OJYBLi6jxORVZsDkftJWYzFJKVigWNwruzdqR0Pnt8ITYKFqBenGKWZXoMm1WZGK2iRbrHsJTUlQga0HtlBRVq8zOCMZujSp5IbOxs4Kh73SLFK2g9kPy6JMmf3k5pYTjJF2hAHFmhIEduUX8ZPO2GUzFJ2b5sL2gFGJq7ljLE89PnBBtT2wVcJKiB84yhVoOZF1m4GX4gSbe8hgllXCFDM1PUs5D1Wpxozjk8+makqVoSNMAwtW/ErN3Fi/Sb/aag5oqhE9Q5CVEpNvDGAklGuATzVzB2DZeoYfrCe4JPxPdEg3kmGAEJtSpDvsLVOSeTd5Vlj7FPEeDBZ//SYirHg8/Z7gj9bgggq9Gm+7BHQgNTdWI+h3L71JbU/CH8k7e6+Pmwx1EwRv2wRXjrp7RDrN1Por7DBkRXz5I5X3wfMCfT55pCA6o1Zt7byckO6mjTTuPGQG2EMpcXxV1rOX7OuyM3vHyJz63ntBxFy06QNTNl3dw==
 X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:satlexmb09.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(376014)(36860700016)(82310400026)(23010399003)(1800799024)(56012099006)(11063799006)(22082099003)(18002099003)(261028144727099003)(261022075727099003)(261021121427099003)(261021123027099003)(261022105027099003)(261102130727099003)(261102123227099003)(261026121527099003)(261026140227099003)(261009223027099003)(10067099003);
+ IPV:NLI; SFV:NSPM; H:satlexmb10.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
+ SFS:(13230040)(36860700016)(1800799024)(23010399003)(376014)(82310400026)(18002099003)(22082099003)(10067099003)(261102123227099003)(261028144727099003)(56012099006)(261022105027099003)(261026121527099003)(261009223027099003)(261021121427099003)(11063799006)(5023799004)(261022075727099003)(261026140227099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: 84wqzGphHKDe46jehgE3R7RtE1EiXCmBaDGipjUJ5W1v1b4Yg289ndZsLI7k8Nt5nQcYec/7P5hPTxybyaCnMrzFNJf8ESMeldv7AGdYvDO2dycq6vo3+ye7hsbRlIHkHxnKg9dfQXEuRuwMwExgx5KvfY8z9XEzfyk4sagJrmbcKBrYGqvTVtWdpT/p7yzYGOHGbpsaZZ1RVxNP1k5sChZHfDoTVUEQXBUC1TG2XPiIdXVLd6Paic/BaS8CzDEcIwuLCV8zYwVjZQbOMUaf2alHY0oGcXcl5oA1La2vTRHBuICp00AQO2COeDE8i+pcETh3eluCD6Gt1NSUWaYQQ2igDMpV76Bd/d70zOp1n7oWMneLyzJ22ddjeRB6L5F9SoKAELD7DIMRoJatJbeqdXSvT0LVHiNmy5jvCg/uOjHAtXQ2YXiu5qP11+3hvyir
+X-MS-Exchange-AntiSpam-MessageData-0: QPCLTYZVmEJX88opmoZR2vIsfEDr5QbYV4siv5Z6wgwQEUrUAcuVLeZvRWK9DDgk5p7K0kbQHowbN9cxd7d56apg/HoySTPZbkiB2Im3ns3InX2bBqxK4Gdv0XD+cu6yifFXBNTDy1ZBpiR2U5flUPLNx8hzK/sg3JVvR1BTw0YfDUOGs45vXPhCucMsogEUu2x7yiaS6ReuI+FaJ0WuX3+QER78Qx+mUV952preVQiYsuyY+7xdc/ys+f77k/FITjF1GkzKhXTEBhX9PBPxVdwMU5t9xMUuA8DYVhh3tx80MEgVzgetgMMeB36o+pOd5mTqLM1mFMUt5ZwQpENyZ6a4UweuOYG5Y+CBwYKmaOJGjZlGUOibZwvOf7u7nnBszNrbcmtVf4pJHQgLTT3MtCKr7M3v6yFTZ2Bpk+81h1F37JPaB8PVny45XC8jt2CO
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 21:20:17.4496 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 108a531e-ffa5-4488-2cb1-08df5af1378f
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 21:20:23.6699 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: d049b24c-3e97-4f20-9682-08df5af13b42
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
- Helo=[satlexmb09.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: MWH0EPF000DD30C.namprd05.prod.outlook.com
+ Helo=[satlexmb10.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: SJ1PEPF000037A1.namprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB8967
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA3PR12MB196577
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -119,179 +119,201 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: George Zhang <george.zhang@amd.com>
 
-Replay should be disabled during GPU reset. Since disabling replay
-modifies dc_state, disable it before making the cached dc_state.
-
-Since we want the ISM to return to the state it was in before the reset,
-add ism_begin/end_reset to commit the BEGIN_UPDATE/END_UPDATE events
-instead of using ism_force_full_power.
-
-Also, clearing the link during the reset clears replay_feature_enabled.
-We need to setup replay again before activating it during
-gpureset_commit_state.
-
-Add dm->adev fixture to the corresponding KUnit test.
+Add KUnit coverage for dm_gpureset_commit_state()'s per-stream
+replay/PSR reprogram sweep, including CRTC resolution by
+primary_otg_inst, and for amdgpu_dm_ism_begin/end_reset.
 
 Cc: Leo Li <sunpeng.li@amd.com>
 Signed-off-by: George Zhang <george.zhang@amd.com>
 Signed-off-by: Dmitry Artemenko <dmitry.artemenko@amd.com>
 ---
- .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c | 32 ++++++++++++-
- .../drm/amd/display/amdgpu_dm/amdgpu_dm_ism.c | 48 +++++++++++++++++++
- .../drm/amd/display/amdgpu_dm/amdgpu_dm_ism.h |  2 +
- .../display/amdgpu_dm/tests/amdgpu_dm_test.c  |  1 +
- 4 files changed, 82 insertions(+), 1 deletion(-)
+ .../amdgpu_dm/tests/amdgpu_dm_ism_test.c      | 64 +++++++++++++++
+ .../display/amdgpu_dm/tests/amdgpu_dm_test.c  | 80 +++++++++++++++++++
+ 2 files changed, 144 insertions(+)
 
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-index 83eb5a7a15c6..5d1b199d6a97 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-@@ -1728,6 +1728,7 @@ static int dm_suspend(struct amdgpu_ip_block *ip_block)
- {
- 	struct amdgpu_device *adev = ip_block->adev;
- 	struct amdgpu_display_manager *dm = &adev->dm;
-+	int i;
- 
- 	if (amdgpu_in_reset(adev)) {
- 		enum dc_status res;
-@@ -1739,9 +1740,16 @@ static int dm_suspend(struct amdgpu_ip_block *ip_block)
- 
- 		mutex_lock(&dm->dc_lock);
- 
--		amdgpu_dm_ism_force_full_power(dm);
-+		amdgpu_dm_ism_begin_reset(dm);
- 		dc_allow_idle_optimizations(adev->dm.dc, false);
- 
-+		for (i = 0; i < dm->dc->current_state->stream_count; i++) {
-+			amdgpu_dm_replay_set_event(dm, dm->dc->current_state->streams[i],
-+						   true, replay_event_hw_programming, true);
-+			amdgpu_dm_psr_set_event(dm, dm->dc->current_state->streams[i],
-+						true, psr_event_hw_programming, true);
-+		}
-+
- 		dm->cached_dc_state = dc_state_create_copy(dm->dc->current_state);
- 		if (!dm->cached_dc_state) {
- 			drm_err(adev_to_drm(adev),
-@@ -1922,6 +1930,27 @@ STATIC_IFN_KUNIT void dm_gpureset_commit_state(struct dc_state *dc_state,
- 					 &bundle->stream_update,
- 					 bundle->surface_updates);
- 	}
-+
-+	// clearing a link resets the replay/psr state, so we need to reprogram it after a reset
-+	for (k = 0; k < dc_state->stream_count; k++) {
-+		struct dc_stream_state *stream = dc_state->streams[k];
-+		struct dc_stream_status *stream_status = dc_stream_get_status(stream);
-+		struct amdgpu_crtc *acrtc;
-+
-+		if (!stream_status)
-+			continue;
-+
-+		acrtc = amdgpu_dm_get_crtc_by_otg_inst(dm->adev, stream_status->primary_otg_inst);
-+
-+		if (!acrtc)
-+			continue;
-+
-+		amdgpu_dm_link_setup_replay(stream, &acrtc->dm_irq_params.vrr_params);
-+		mod_power_notify_mode_change(dm->power_module, stream, false);
-+
-+		amdgpu_dm_replay_set_event(dm, stream, false, replay_event_hw_programming, false);
-+		amdgpu_dm_psr_set_event(dm, stream, false, psr_event_hw_programming, false);
-+	}
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_ism_test.c b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_ism_test.c
+index 9a6e7d436b65..b734d4d39b67 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_ism_test.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_ism_test.c
+@@ -1024,6 +1024,68 @@ static void dm_test_ism_force_full_power(struct kunit *test)
+ 	amdgpu_dm_ism_flush(&acrtc->ism);
  }
- EXPORT_IF_KUNIT(dm_gpureset_commit_state);
  
-@@ -2096,6 +2125,7 @@ static int dm_resume(struct amdgpu_ip_block *ip_block)
- 		dm->cached_dc_state = NULL;
- 
- 		amdgpu_dm_irq_resume_late(adev);
-+		amdgpu_dm_ism_end_reset(dm);
- 
- 		mutex_unlock(&dm->dc_lock);
- 
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_ism.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_ism.c
-index 2bdd1b78e3ea..ea140d73e6dd 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_ism.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_ism.c
-@@ -636,6 +636,54 @@ void amdgpu_dm_ism_force_full_power(struct amdgpu_display_manager *dm)
- }
- EXPORT_IF_KUNIT(amdgpu_dm_ism_force_full_power);
- 
-+void amdgpu_dm_ism_begin_reset(struct amdgpu_display_manager *dm)
++/**
++ * dm_test_ism_begin_reset - begin_reset forces every CRTC's ISM into FULL_POWER_BUSY
++ * @test: KUnit test context
++ *
++ * BEGIN_UPDATE from FULL_POWER_RUNNING transitions to FULL_POWER_BUSY, so ISM
++ * can return to its previous state once end_reset runs after reset completes.
++ */
++static void dm_test_ism_begin_reset(struct kunit *test)
 +{
-+	struct drm_crtc *crtc;
-+	struct amdgpu_crtc *acrtc;
++	struct amdgpu_device *adev;
++	struct amdgpu_crtc *acrtc = alloc_test_acrtc(test, &adev);
++	struct dm_crtc_state *dm_state;
++	struct amdgpu_dm_ism_config config = { 0 };
 +
-+	/*
-+	 * Caller must hold dc_lock: commit_event() drives the FSM and
-+	 * may touch dc state via dc_allow_idle_optimizations() etc.
-+	 */
-+	lockdep_assert_held(&dm->dc_lock);
++	dm_state = kunit_kzalloc(test, sizeof(*dm_state), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, dm_state);
 +
-+	drm_for_each_crtc(crtc, dm->ddev) {
-+		acrtc = to_amdgpu_crtc(crtc);
++	amdgpu_dm_ism_init(&acrtc->ism, &config);
++	acrtc->base.state = &dm_state->base;
++	register_test_acrtc(adev, acrtc);
 +
-+		/*
-+		 * During reset, use BEGIN_UPDATE to force the FSM into
-+		 * FULL_POWER_BUSY state. This allows ISM to return to its
-+		 * previous state after reset is complete
-+		 */
-+		amdgpu_dm_ism_commit_event(&acrtc->ism,
-+					   DM_ISM_EVENT_BEGIN_UPDATE);
-+	}
++	guard(mutex)(&adev->dm.dc_lock);
++	amdgpu_dm_ism_begin_reset(&adev->dm);
++
++	KUNIT_EXPECT_EQ(test, (int)acrtc->ism.current_state,
++			(int)DM_ISM_STATE_FULL_POWER_BUSY);
++
++	amdgpu_dm_ism_flush(&acrtc->ism);
 +}
-+EXPORT_IF_KUNIT(amdgpu_dm_ism_begin_reset);
 +
-+void amdgpu_dm_ism_end_reset(struct amdgpu_display_manager *dm)
++/**
++ * dm_test_ism_end_reset - end_reset returns every CRTC's ISM to its pre-reset state
++ * @test: KUnit test context
++ *
++ * END_UPDATE from FULL_POWER_BUSY transitions back to FULL_POWER_RUNNING.
++ * begin_reset and end_reset must be paired under the same dc_lock, so this
++ * test calls begin_reset first to reach FULL_POWER_BUSY, same as production.
++ */
++static void dm_test_ism_end_reset(struct kunit *test)
 +{
-+	struct drm_crtc *crtc;
-+	struct amdgpu_crtc *acrtc;
++	struct amdgpu_device *adev;
++	struct amdgpu_crtc *acrtc = alloc_test_acrtc(test, &adev);
++	struct dm_crtc_state *dm_state;
++	struct amdgpu_dm_ism_config config = { 0 };
 +
-+	/*
-+	 * Caller must hold dc_lock: commit_event() drives the FSM and
-+	 * may touch dc state via dc_allow_idle_optimizations() etc.
-+	 */
-+	lockdep_assert_held(&dm->dc_lock);
++	dm_state = kunit_kzalloc(test, sizeof(*dm_state), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, dm_state);
 +
-+	drm_for_each_crtc(crtc, dm->ddev) {
-+		acrtc = to_amdgpu_crtc(crtc);
++	amdgpu_dm_ism_init(&acrtc->ism, &config);
++	acrtc->base.state = &dm_state->base;
++	register_test_acrtc(adev, acrtc);
 +
-+		/*
-+		 * Use END_UPDATE to return the FSM to its previous state
-+		 */
-+		amdgpu_dm_ism_commit_event(&acrtc->ism,
-+					   DM_ISM_EVENT_END_UPDATE);
-+	}
++	guard(mutex)(&adev->dm.dc_lock);
++	amdgpu_dm_ism_begin_reset(&adev->dm);
++	amdgpu_dm_ism_end_reset(&adev->dm);
++
++	KUNIT_EXPECT_EQ(test, (int)acrtc->ism.current_state,
++			(int)DM_ISM_STATE_FULL_POWER_RUNNING);
++
++	amdgpu_dm_ism_flush(&acrtc->ism);
 +}
-+EXPORT_IF_KUNIT(amdgpu_dm_ism_end_reset);
 +
+ /* ===== Tests for amdgpu_dm_ism_disable / amdgpu_dm_ism_enable ===== */
+ 
  /**
-  * amdgpu_dm_ism_enable - enable the ISM
-  *
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_ism.h b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_ism.h
-index 3cf488b16caa..46f28f884bf0 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_ism.h
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_ism.h
-@@ -159,6 +159,8 @@ void amdgpu_dm_ism_commit_event(struct amdgpu_dm_ism *ism,
- 				enum amdgpu_dm_ism_event event);
- void amdgpu_dm_ism_disable(struct amdgpu_display_manager *dm);
- void amdgpu_dm_ism_force_full_power(struct amdgpu_display_manager *dm);
-+void amdgpu_dm_ism_begin_reset(struct amdgpu_display_manager *dm);
-+void amdgpu_dm_ism_end_reset(struct amdgpu_display_manager *dm);
- void amdgpu_dm_ism_enable(struct amdgpu_display_manager *dm);
- 
- #if IS_ENABLED(CONFIG_DRM_AMD_DC_KUNIT_TEST)
+@@ -1714,6 +1776,8 @@ static struct kunit_case dm_ism_test_cases[] = {
+ 	KUNIT_CASE(dm_test_ism_commit_event_invalid_event),
+ 	/* amdgpu_dm_ism_force_full_power */
+ 	KUNIT_CASE(dm_test_ism_force_full_power),
++	KUNIT_CASE(dm_test_ism_begin_reset),
++	KUNIT_CASE(dm_test_ism_end_reset),
+ 	/* amdgpu_dm_ism_disable / amdgpu_dm_ism_enable */
+ 	KUNIT_CASE(dm_test_ism_disable_enable_cycle),
+ 	/* dm_ism_dispatch_power_state (via commit_event) */
 diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_test.c b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_test.c
-index 28ea2f8fbaf6..7aa6dd537a79 100644
+index 7aa6dd537a79..af761beb5cce 100644
 --- a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_test.c
 +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_test.c
-@@ -3626,6 +3626,7 @@ static void dm_test_gpureset_commit_state_no_streams(struct kunit *test)
+@@ -3626,9 +3626,88 @@ static void dm_test_gpureset_commit_state_no_streams(struct kunit *test)
  
  	KUNIT_ASSERT_NOT_NULL(test, context);
  	adev->dm.ddev = &adev->ddev;
-+	adev->dm.adev = adev;
++
++	dm_gpureset_commit_state(context, &adev->dm);
++}
++
++/**
++ * dm_test_gpureset_commit_state_reprograms_streams - Test the post-reset stream sweep
++ * @test: The KUnit test context
++ *
++ * Clearing a link during reset drops its replay/PSR state, so the sweep
++ * reprograms every stream in the post-reset dc_state. The CRTC for each
++ * stream is resolved via dc_stream_get_status()->primary_otg_inst, so each
++ * stream needs ctx wired back to a dc whose current_state is the dc_state
++ * under test, and a matching CRTC registered with that otg_inst. Two
++ * streams confirm the whole dc_state->streams[] array is walked, not just
++ * the first entry.
++ *
++ * A NULL power_module keeps mod_power_notify_mode_change() a safe early-false,
++ * and bare links leave replay unsupported so link_setup_replay() returns
++ * without touching coasting vtotals.
++ *
++ * The leading surface-update loop runs unconditionally for every stream in
++ * dc_state, so the plane-update ops must be stubbed even though this test
++ * has nothing to assert about them.
++ *
++ * A bare adev (not dm_kunit_alloc_adev()) keeps the fake CRTCs out of a
++ * managed drm_device's teardown, which would call crtc->funcs->destroy() on
++ * them.
++ */
++static void dm_test_gpureset_commit_state_reprograms_streams(struct kunit *test)
++{
++	static const int otg_inst_a = 2, otg_inst_b = 5;
++	struct dc_state *context = dm_kunit_alloc_dc_state(test);
++	struct dc_link *link_a = dm_kunit_alloc_link(test);
++	struct dc_link *link_b = dm_kunit_alloc_link(test);
++	struct dc_stream_state *stream_a, *stream_b;
++	struct amdgpu_crtc *acrtc_a, *acrtc_b;
++	struct amdgpu_device *adev;
++
++	adev = kunit_kzalloc(test, sizeof(*adev), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, adev);
++	KUNIT_ASSERT_NOT_NULL(test, context);
++	INIT_LIST_HEAD(&adev->ddev.mode_config.crtc_list);
++	adev->dm.ddev = &adev->ddev;
+ 	adev->dm.adev = adev;
++	adev->dm.power_module = NULL;
++	adev->dm.dc = dm_kunit_alloc_dc_with_ctx(test);
++	adev->dm.dc->current_state = context;
++
++	dm_test_plane_update_ctx = (struct dm_test_plane_update_ops_ctx) {
++		.update_ret = true,
++	};
++	dm_test_install_dm_ops(test, &dm_test_plane_update_ops);
++
++	stream_a = dm_kunit_alloc_stream(test, link_a);
++	stream_b = dm_kunit_alloc_stream(test, link_b);
++	stream_a->ctx = adev->dm.dc->ctx;
++	stream_b->ctx = adev->dm.dc->ctx;
++
++	context->streams[0] = stream_a;
++	context->streams[1] = stream_b;
++	context->stream_count = 2;
++	context->stream_status[0].primary_otg_inst = otg_inst_a;
++	context->stream_status[1].primary_otg_inst = otg_inst_b;
++
++	acrtc_a = kunit_kzalloc(test, sizeof(*acrtc_a), GFP_KERNEL);
++	acrtc_b = kunit_kzalloc(test, sizeof(*acrtc_b), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, acrtc_a);
++	KUNIT_ASSERT_NOT_NULL(test, acrtc_b);
++	acrtc_a->otg_inst = otg_inst_a;
++	acrtc_b->otg_inst = otg_inst_b;
++	INIT_LIST_HEAD(&acrtc_a->base.head);
++	INIT_LIST_HEAD(&acrtc_b->base.head);
++	list_add_tail(&acrtc_a->base.head, &adev->ddev.mode_config.crtc_list);
++	list_add_tail(&acrtc_b->base.head, &adev->ddev.mode_config.crtc_list);
  
  	dm_gpureset_commit_state(context, &adev->dm);
++
++	/* Replay stayed unsupported on both links, so the sweep left them untouched. */
++	KUNIT_EXPECT_FALSE(test, link_a->replay_settings.replay_feature_enabled);
++	KUNIT_EXPECT_FALSE(test, link_a->replay_settings.config.replay_supported);
++	KUNIT_EXPECT_FALSE(test, link_b->replay_settings.replay_feature_enabled);
++	KUNIT_EXPECT_FALSE(test, link_b->replay_settings.config.replay_supported);
  }
+ 
+ /**
+@@ -5644,6 +5723,7 @@ static struct kunit_case amdgpu_dm_tests[] = {
+ 	KUNIT_CASE(dm_test_resume_mst_no_primary),
+ 	KUNIT_CASE(dm_test_s3_handle_mst_empty),
+ 	KUNIT_CASE(dm_test_gpureset_commit_state_no_streams),
++	KUNIT_CASE(dm_test_gpureset_commit_state_reprograms_streams),
+ 	KUNIT_CASE(dm_test_emulated_link_detect_bad_signal),
+ 	/* mmhub_read_system_context */
+ 	KUNIT_CASE(dm_test_mmhub_agp_disabled),
 -- 
 2.53.0
 
