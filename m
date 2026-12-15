@@ -2,45 +2,82 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86200606A324
-	for <amd-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 21:58:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68E1E606A31D
+	for <amd-gfx@archiver.kernel.org>; Tue, 15 Dec 2026 22:13:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JfmbHbfa
+	dkim=pass (2048-bit key) header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=NffRuYh6
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 197C610EDDC;
-	Tue, 15 Dec 2026 21:58:49 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 70E5C10EDDC
- for <amd-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 21:58:42 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 89A9060E01;
- Tue, 15 Dec 2026 21:58:41 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25F061F00936;
- Tue, 15 Dec 2026 21:58:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797371921;
- bh=28m10iV7yAzye73kcHlIT2kYweBKVtV0GUExKXs7bqU=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=JfmbHbfa4MaEbT3hu9aZnTzJBbxrAWI+Eqe4eIPzEx4mv15lYew17sNqodl+4qljF
- ueeTpbc54Qm9pTC1QDfE3Nx80bKiApfL4BOYiPYjbF0ArZeMFe/fnFbfmwL+/MOE3o
- V33UR4mBaWM/AE4C3Ds2Br+qzdMyc109cEfHjFAx0AilnD6USCc4h4EEM+4whnjDAa
- XFN+zwUz+foRbWGISbXjPDeztM//SCz7ly8ncUEccMeeg6YEeUS0eENS7cgCqGJyz1
- hBBm78yR/chC+jL2cz1NxmaBAAMzg0WJN7GSXNczSpGCm9jsnmbL4MGsjU97t1Lv8O
- AHkdpPwIWh+hA==
-Message-ID: <sashiko-outbox-271499@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4] drm/amdgpu: force complete HW fences only after the
- engines are stopped
-To: "Dusica Milinkovic" <Dusica.Milinkovic@amd.com>
-Cc: amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261215213404.26293-1-Dusica.Milinkovic@amd.com>
-References: <20261214133415.34718-1-Dusica.Milinkovic@amd.com>
- <20261215213404.26293-1-Dusica.Milinkovic@amd.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id DB46210EDE1;
+	Tue, 15 Dec 2026 22:13:16 +0000 (UTC)
+Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com
+ [209.85.216.49])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 33CFA112358
+ for <amd-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 22:13:10 +0000 (UTC)
+Received: by mail-pj1-f49.google.com with SMTP id
+ 98e67ed59e1d1-3b5e015ce05so804361a91.0
+ for <amd-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 14:13:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=tle.id.au; s=google; t=1797372790; x=1797977590; darn=lists.freedesktop.org; 
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=5KBESQZbE5lOxbPxJVzYK5OKGEaS4+Srnnl6BUMeRHI=;
+ b=NffRuYh6xMX2BCy1Lh6UXtr0+MTauZ1HYCCuM2CmEgjo2Ec0YREMWeNQrQ5PzlmZ4d
+ yhGmtgTAXVFSmDLC6AsHZcG9XMwZTiRqc64+3GEWMjfa3Hp2H2kmZMV9vkAJvnAHBJFB
+ 6CiLjmrw1N66xaxZa79h46Ikb6l25/hPdLMdf2bkdHzaDrEuxIcg6q4cm1Sb9hX7hnqA
+ rT6Ko5zbDOxYd8vNJm7BsibopoSlM9Vj/WG3Dy8LSDy3XoOQ8fYwLZvGnS7ua9JtFhxl
+ mcszKS5+fAk2Cf8Bi38IPPxT1hRJ+zjtixlDTlPFXXdYg1HwX642cVtRAvYVCDDzGWoi
+ Jf7w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797372790; x=1797977590;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=5KBESQZbE5lOxbPxJVzYK5OKGEaS4+Srnnl6BUMeRHI=;
+ b=xtlGgp0ExsjczzMANNeRZHWXr4V2Mh6vfTPYf4aWiKgDKd0x7mTiSQuF55KGmr4QgQ
+ XCtDn/+BERuCU0AEIST5tc6ZiMaaSAN+KDZ1x7c30mlaLAaWVyEJjkbwYF9EP+oBqYJZ
+ eXOCs8ddZYuOVy1WO4srstGpB6tdFq/NCDCGdwdqfNUfoD1fPWQotk9BbnMbLY3JxOcb
+ ntnrQ45X1qOjGvbRJxJQLMNRyF2xLUEKC52EOLFkHPxF04yvL2EKsW7lTdbaD+f/0oXc
+ PbG4LwKBGnj+VQnunqZxuLVXtykpfXu/wegvEayLk0XxIpq7UB689TjqPKPjHpaUmu7y
+ gXhw==
+X-Gm-Message-State: AB4q+uEPbIaQqL7xrkzRdOizCSh3Q13WVTnv9IjqIIrutf7A2gKHMmGX
+ GZyvdL6gKT3fIuJkNcqg7PtOJK8ncB4vVdMeAAUGjxKDbNsSinbx2NLdhXB2QFWIzDEuScy4X9d
+ iTV0wE7MRnw==
+X-Gm-Gg: AZFdTZeDwB2XZrnEYQQPTJJii8YylubaOxQ/CWYX1RVQEKaQfevD9CC+VHZjsGg/Zy5
+ J7I/q/I9005QrLHb5XnXHcMvxB2fmE33WmR+kSJh8pMrTxio1jJTM8PgHO72LouQ2PJZIJqayH6
+ mQXchI38gt0O9/JW9CA7JF1Od/YkT4uMO3G/lbj15one6wnMfd/frJchOc/zchB/NQKsc2fYzBs
+ SkDZ14iJ55zQvRagtR8t8SvTW5miuKSwKbupAQ+sY7Se4UUblijTJzYiYVBcIuKyYtUTEhjXa4O
+ suazrINUPsfpeQ0emolstmDNfZ9LllcS/vpZhrrwhACNLCmT8U2cC8jC4NOftBKZg7udHcWuOWa
+ /Bo5kAPVGMqnyav1MdPrbJ2k3nK+59gmpIfQX0N3WWEQZXDOEVZKAigTegPF/y6YA6l/ndorhZN
+ 6P7FucCqe/LMKFQl5NP1Wd1RszEaekNjA39vlr6VAWiK8HI+/wkO/5i1Gei8MlKWAFB7ShnyOKB
+ j5C5Rc+Ilupgdr2wup3skKlYoEv0nG8dsIuVA27UfaCoowfDsKzw5rRfIloDh845B6a0OJAIPPZ
+ Upn0QXJe92C6bZ72iZ340bUUQt1XinNykFOtEG/5TBnnp1v5B0/jVIfWGHJK4ZBmYMCjm9KlCaX
+ D9KA2nGUgcXa4MwwuD/pvhW0pmxK+69iIBUjzcAdcftPHDBylyWW8eDVIXRy8hXS5nfFnBpbZ81
+ wqsym4DymzjScNwbpO
+X-Received: by 2002:a17:90b:1d51:b0:3b4:d22:8600 with SMTP id
+ 98e67ed59e1d1-3b94c902f00mr37680a91.18.1797372789568; 
+ Tue, 15 Dec 2026 14:13:09 -0800 (PST)
+Received: from MacBookPro.lan
+ (2403-4800-34cf-9200-90fa-ce94-a96a-7eec.sta.dodo.net.au.
+ [2403:4800:34cf:9200:90fa:ce94:a96a:7eec])
+ by smtp.gmail.com with ESMTPSA id
+ 98e67ed59e1d1-3b94aefd74asm276465a91.4.2026.12.15.14.13.06
+ (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+ Tue, 15 Dec 2026 14:13:09 -0800 (PST)
+From: =?UTF-8?q?Trung=20L=C3=AA?= <8@tle.id.au>
+To: amd-gfx@lists.freedesktop.org
+Cc: =?UTF-8?q?Trung=20L=C3=AA?= <8@tle.id.au>,
+ Alex Deucher <alexander.deucher@amd.com>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+ dri-devel@lists.freedesktop.org, linuxppc-dev@lists.ozlabs.org,
+ linux-kernel@vger.kernel.org
+Subject: [PATCH] drm/amdgpu: don't unload MP1 at shutdown on PowerNV (OPAL)
+Date: Wed, 16 Dec 2026 09:13:00 +1100
+Message-ID: <20261215221300.49296-1-8@tle.id.au>
+X-Mailer: git-send-email 2.50.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 21:58:40 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,332 +87,138 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 8 potential
-issues to consider:
-- [High] drm/amdgpu: armed UVD fallback_timer reads unposted VRAM during
-  reset
-- [High] drm/amdgpu: amdgpu_reset_perform_reset() signals running
-  VCN/JPEG fences
-- [High] drm/amdgpu: moving-target livelock in
-  amdgpu_dpm_compute_clocks()
-- [Medium] drm/amdgpu: XGMI flush_work() break races with
-  force_complete_fences()
-- [Medium] drm/amdgpu: fallback_timer re-arm race in
-  force_completion_sw()
-- [Medium] drm/amdgpu: UAF and pm_runtime underflow in
-  amdgpu_fence_process_seq()
-- [Medium] drm/amdgpu: amdgpu_dpm_compute_clocks() runs clock update
-  after reset abort
-- [Low] drm/amdgpu: missing Fixes trailer referencing commit
-  2200edac745a
---
+Background, for those who have not met these machines: OpenPOWER systems
+(IBM POWER8 and POWER9 servers, and the Raptor Talos II and Blackbird
+desktop boards) run Linux on bare metal as the "powernv" platform. Their
+firmware is OPAL, not a BIOS or UEFI. Two things about it matter here:
 
-commit 0901313e543bb1689d0a55ba618ac77a927b57fb
-Author: Dusica Milinkovic <Dusica.Milinkovic@amd.com>
+ - It does not run a video option ROM. The GPU is posted by amdgpu.
+ - When the machine is restarted, a card in a PCIe slot is neither power
+   cycled nor reset. It reaches the next kernel in the state the previous
+   one left it in.
 
-> drm/amdgpu: force complete HW fences only after the engines are stopped
->
-> [why]
-> amdgpu_device_pre_asic_reset() force completes all HW fences while the
-> engines which were not hung are still running. The memory of those jobs
-> can then be freed or reused while the GPU still uses it, and the running
-> engines can write an older seq over the force completed one. The first
-> submission after the reset then waits for a seq which never arrives and
-> the IB test times out. Seen on SR-IOV when a compute ring hangs while
-> gfx is busy.
->
-> [how]
-> Move the force completion into amdgpu_device_force_complete_fences() and
-> call it once the engines are stopped:
-> - reset handler: between perform_reset and restore_hwcontext
-> - default bare metal reset: after the ASIC reset
-> - SR-IOV: right after the FLR
-> - failed reset: still, so that the waiters are released
->
-> Select the rings by fence_drv.initialized, which also covers KIQ and MES.
->
-> The UVD fence is in VRAM, which isn't accessible after a full reset
-> until the ASIC is posted again, so signal those fences in software only
-> with the new amdgpu_fence_driver_force_completion_sw().
->
-> amdgpu_dpm_compute_clocks() must not block the reset by waiting for the
-> fences of a hung ring, so stop waiting there once a reset starts.
->
-> v2: force complete after the ASIC reset, not after the suspend
-> v3: handle the UVD fence in VRAM and the amdgpu_dpm_compute_clocks() wait
-> v4: signal the UVD fences in software, stop the DPM wait once a reset
->     starts (Christian)
->
-> Signed-off-by: Dusica Milinkovic <Dusica.Milinkovic@amd.com>
+The result is that on these machines a Radeon card works after a cold
+boot, but gives no picture after any restart ("reboot"), until power has
+been removed. The machine itself boots normally. amdgpu fails to probe:
+on a Navi 23 (RX 6600 XT), the MODE1 reset it does on init is refused by
+the SMU.
 
-[Severity: Low]
-This fixes the premature force completion introduced by commit 2200edac745a
-("drm/amdgpu: force completion for gpu reset").  Should this include:
+  amdgpu 0000:03:00.0: enabling device (0544 -> 0546)
+  amdgpu 0000:03:00.0: MODE1 reset
+  amdgpu 0000:03:00.0: GPU mode1 reset
+  amdgpu 0000:03:00.0: SMU: valid command, bad prerequisites msg_reg: 2 resp_reg: fd
+  amdgpu 0000:03:00.0: GPU psp mode1 reset
+  amdgpu 0000:03:00.0: psp reg (0x16080) wait timed out, mask: 8000ffff, read: 70000 exp: 80000000
+  amdgpu 0000:03:00.0: PSP firmware loading failed
+  amdgpu 0000:03:00.0: hw_init of IP block <psp> failed -22
+  amdgpu 0000:03:00.0: Fatal error during GPU init
 
-  Fixes: 2200edac745a ("drm/amdgpu: force completion for gpu reset")
+The first line shows that the card was not reset: its PCI command
+register still has bus mastering enabled (0544). After a cold boot it
+reads 0140.
 
-[ ... ]
+The cause is in the shutdown path. amdgpu_pci_shutdown() sets mp1_state
+to PP_MP1_STATE_UNLOAD, so the SMU is sent PrepareMp1ForUnload on every
+shutdown and restart. That leaves the SMU waiting for the platform to
+reset the GPU. PC firmware does that on a restart, so the next kernel
+finds a fresh card. OPAL does not, so the next kernel finds the SMU still
+unloaded, and the SMU refuses the reset.
 
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c b/drivers/gpu/drm=
-/amd/amdgpu/amdgpu_device.c
-> index b12da3d50be9d..3d213e24e9968 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
+If the driver is unbound before the restart instead, which does not send
+PrepareMp1ForUnload, the same reset on the next boot succeeds:
 
-[ ... ]
+  amdgpu 0000:03:00.0: enabling device (0140 -> 0142)
+  amdgpu 0000:03:00.0: MODE1 reset
+  amdgpu 0000:03:00.0: GPU mode1 reset
+  amdgpu 0000:03:00.0: GPU smu mode1 reset
+  amdgpu 0000:03:00.0: GPU posting now...
+  amdgpu 0000:03:00.0: SMU is initialized successfully!
 
-> @@ -5432,6 +5431,10 @@ int amdgpu_do_asic_reset(struct list_head *device_=
-list_handle,
->  		}
->  	}
-> =20
-> +	list_for_each_entry(tmp_adev, device_list_handle, reset_list)
-> +		amdgpu_device_force_complete_fences(tmp_adev, reset_context,
-> +						    !need_full_reset);
-> +
->  	if (!r && amdgpu_ras_intr_triggered()) {
->  		list_for_each_entry(tmp_adev, device_list_handle, reset_list) {
->  			amdgpu_ras_reset_error_count(tmp_adev,
+The unload is already skipped for a GPU that is passed through to a
+virtual machine, where restarting the guest does not reset the GPU
+either. A restart under OPAL is the same situation on bare metal, so skip
+the unload there as well.
 
-[Severity: High]
-Can an armed UVD fallback_timer fire during amdgpu_asic_reset() and read
-unposted VRAM before timer_delete_sync() runs here?
+Resetting the slot afterwards is not an alternative. With the GPU in the
+failed state, an EEH recovery of its slot completes, but the reset on
+init then fails with the SMU not responding at all.
 
-Previously, amdgpu_device_pre_asic_reset() deleted fallback_timer before
-the ASIC reset.  Now fallback_timer stays armed throughout full reset (and
-SR-IOV FLR), where paths like psp_v3_1_mode1_reset() sleep 500 ms (matching
-AMDGPU_FENCE_JIFFIES_TIMEOUT) while BAR0 VRAM is unposted:
+Tested on a Raptor Blackbird (POWER9, OPAL) with a PowerColor RX 6600 XT,
+on 7.3.8: with this change, the GPU probes after a plain reboot, with the
+command register still reading 0544.
 
-CPU0 (reset)                      softirq
-amdgpu_asic_reset()
-  psp_v3_1_mode1_reset()
-    msleep(500)  /* VRAM unposted */
-                                  amdgpu_fence_fallback()
-                                    amdgpu_fence_process()
-                                      amdgpu_fence_read()
-                                        *drv->cpu_addr  <-- unposted VRAM
-amdgpu_device_force_complete_fences()
-  timer_delete_sync()
+Closes: https://gitlab.freedesktop.org/drm/amd/-/issues/5056
+Signed-off-by: Trung Lê <8@tle.id.au>
+---
+Notes for reviewers (not for the commit message):
 
-Reading unposted BAR0 VRAM risks PCIe bus errors or returns 0xffffffff,
-which corrupts drv->last_seq, prematurely signals pending UVD fences with
-error 0 instead of -ETIME/-ECANCELED, and re-arms fallback_timer.
+ - kexec looks like the same situation on any platform: the next kernel
+   takes over without a platform reset. I have not tested it, so this patch
+   leaves it alone. If it is wanted, the helper could also return
+   kexec_in_progress.
 
-[ ... ]
+ - I have only tested a card with SMU v11. I would appreciate advice on
+   whether skipping the unload is right for other generations, and whether
+   a firmware property would be a better test than FW_FEATURE_OPAL.
 
-> @@ -5717,12 +5722,22 @@ static int amdgpu_device_asic_reset(struct amdgpu=
-_device *adev,
->  			amdgpu_virt_release_full_gpu(adev, true);
->  			goto retry;
->  		}
-> -		if (r)
-> +		if (r) {
-> +			/* the FLR may have never happened, still release the waiters */
-> +			amdgpu_device_force_complete_fences(adev, reset_context, false);
->  			adev->asic_reset_res =3D r;
-> +		}
->  	} else {
->  		r =3D amdgpu_do_asic_reset(device_list, reset_context);
->  		if (r && r =3D=3D -EAGAIN)
->  			goto retry;
-> +		if (r) {
-> +			/* the ASIC may have never been reset, still release the waiters */
-> +			list_for_each_entry(tmp_adev, device_list, reset_list)
-> +				amdgpu_device_force_complete_fences(tmp_adev,
-> +								    reset_context,
-> +								    false);
-> +		}
->  	}
+ - On warm boots there is also a delay of about 40 seconds between "register
+   mmio size" and "detected ip block". It is not affected by this patch.
 
-[Severity: Medium]
-Does amdgpu_device_force_complete_fences() race with still-running XGMI
-peer reset works when a non-last hive node fails reset?
+ drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c | 21 ++++++++++++++++++++-
+ 1 file changed, 20 insertions(+), 1 deletion(-)
 
-Both amdgpu_do_asic_reset() and aldebaran_mode2_perform_reset() break out
-of their flush_work() loop on the first failed node (and
-amdgpu_do_asic_reset() also jumps to out if queue_work() fails), leaving
-the remaining peers' reset works executing concurrently while
-amdgpu_device_force_complete_fences() toggles IRQs and signals their
-fences.  While flushing all works on BACO failure can hang in
-task_barrier_exit(), aldebaran_mode2_perform_reset() and non-BACO XGMI
-resets do not have that barrier hazard.
-
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c b/drivers/gpu/drm/=
-amd/amdgpu/amdgpu_fence.c
-> index 66ff53ad52f83..df234b48c5bc8 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c
-
-[ ... ]
-
-> @@ -212,7 +205,7 @@ bool amdgpu_fence_process(struct amdgpu_ring *ring)
-> =20
->  	do {
->  		last_seq =3D atomic_read(&ring->fence_drv.last_seq);
-> -		seq =3D amdgpu_fence_read(ring);
-> +		seq =3D read_mem ? amdgpu_fence_read(ring) : drv->sync_seq;
-> =20
->  	} while (atomic_cmpxchg(&drv->last_seq, last_seq, seq) !=3D last_seq);
-
-[Severity: Medium]
-Can mixing read_mem=3Dfalse with concurrent read_mem=3Dtrue callers move
-drv->last_seq backwards and cause a use-after-free and runtime PM refcount
-underflow?
-
-amdgpu_fence_driver_force_completion_sw() advances drv->last_seq to
-drv->sync_seq without updating *drv->cpu_addr, while
-amdgpu_debugfs_fence_info_show() calls amdgpu_fence_process() without
-holding reset_domain->sem or being blocked by
-amdgpu_fence_driver_isr_toggle():
-
-CPU0 (reset)                    CPU1 (debugfs)
-amdgpu_fence_process_seq(..., false)
-  cmpxchg(last_seq, 2, 5)
-  /* walks slots 3..5 */        amdgpu_debugfs_fence_info_show()
-                                  amdgpu_fence_process()
-                                    amdgpu_fence_read() -> 4 (stale)
-                                    cmpxchg(last_seq, 5, 4)
-                                    /* walks slots 6..mask, 0..4 */
-  fence =3D *ptr (slot 3)         fence =3D *ptr (slot 3)
-  dma_fence_put(fence)          dma_fence_put(fence)  <-- double put / UAF
-
-Because amdgpu_fence_process_seq() loads and clears *ptr non-atomically,
-both threads can fetch the same fence pointer and both call
-dma_fence_put() and pm_runtime_put_autosuspend().
-
-[ ... ]
-
-> +void amdgpu_fence_driver_force_completion_sw(struct amdgpu_ring *ring,
-> +					     struct dma_fence *timedout_fence)
-> +{
-> +	/* the fallback timer reads the fence memory */
-> +	timer_delete_sync(&ring->fence_drv.fallback_timer);
-> +
-> +	amdgpu_fence_driver_set_reset_errors(ring, timedout_fence);
-> +	amdgpu_fence_process_seq(ring, false);
-> +}
-
-[Severity: Medium]
-Can a concurrent waiter re-arm fallback_timer between timer_delete_sync()
-and dma_fence_signal() inside amdgpu_fence_process_seq()?
-
-CPU0 (reset)                      CPU1 (waiter)
-force_completion_sw()
-  timer_delete_sync()
-  amdgpu_fence_process_seq()
-    timer_delete()
-                                  dma_fence_enable_signaling()
-                                    amdgpu_fence_schedule_fallback()
-    dma_fence_signal(fence)
-/* returns with timer armed */    /* 500 ms later: reads unposted VRAM */
-
-If a waiter enables signaling on a UVD fence before
-DMA_FENCE_FLAG_SIGNALED_BIT is set, fallback_timer stays armed and later
-reads inaccessible or uninitialized UVD VRAM, corrupting drv->last_seq.
-Deleting the timer again after amdgpu_fence_process_seq(ring, false)
-closes this window once all fences are signaled.
-
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_reset.c b/drivers/gpu/drm/=
-amd/amdgpu/amdgpu_reset.c
-> index c8016fa55a92f..ae8423a41f85b 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_reset.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_reset.c
-
-[ ... ]
-
-> @@ -263,6 +264,15 @@ int amdgpu_reset_perform_reset(struct amdgpu_device =
-*adev,
->  	if (ret)
->  		return ret;
-> =20
-> +	/* prepare_hwcontext doesn't stop all engines, only the reset does */
-> +	if (reset_context->method !=3D AMD_RESET_METHOD_ON_INIT &&
-> +	    reset_context->reset_device_list) {
-> +		list_for_each_entry(tmp_adev, reset_context->reset_device_list,
-> +				    reset_list)
-> +			amdgpu_device_force_complete_fences(tmp_adev, reset_context,
-> +							    true);
-> +	}
-> +
->  	return reset_handler->restore_hwcontext(adev->reset_cntl,
->  						reset_context);
->  }
-
-[Severity: High]
-Does Mode-2 reset actually stop VCN and JPEG before
-amdgpu_device_force_complete_fences() signals all initialized rings?
-
-All four Mode-2 handlers (aldebaran, sienna_cichlid, smu_v13_0_10, and
-soc_v1_0) only suspend and restore GFX, SDMA, and optionally IH or MES,
-leaving VCN and JPEG running (smu_v13_0_10 and soc_v1_0 never clear PCI
-bus mastering, and aldebaran/sienna_cichlid re-enable it before
-perform_reset() returns).  Signaling VCN and JPEG fences while those
-engines are still active allows GTT buffers to be unmapped and freed
-mid-DMA (use-after-free or IOMMU faults), and lets the running engines
-overwrite the force-completed sequence number in adev->wb.wb so
-amdgpu_ib_ring_tests() in restore_hwcontext() times out.
-
-> diff --git a/drivers/gpu/drm/amd/pm/amdgpu_dpm.c b/drivers/gpu/drm/amd/pm=
-/amdgpu_dpm.c
-> index 081335f626994..d411e9113ebcd 100644
-> --- a/drivers/gpu/drm/amd/pm/amdgpu_dpm.c
-> +++ b/drivers/gpu/drm/amd/pm/amdgpu_dpm.c
-> @@ -578,8 +578,17 @@ void amdgpu_dpm_compute_clocks(struct amdgpu_device =
-*adev)
-> =20
->  	for (i =3D 0; i < AMDGPU_MAX_RINGS; i++) {
->  		struct amdgpu_ring *ring =3D adev->rings[i];
-> -		if (ring && ring->sched.ready)
-> -			amdgpu_fence_wait_empty(ring);
-> +
-> +		if (!ring || !ring->sched.ready)
-> +			continue;
-> +
-> +		/*
-> +		 * Don't block a reset, the fences of a hung ring are only force
-> +		 * completed after the ASIC reset.
-> +		 */
-> +		while (!amdgpu_in_reset(adev) &&
-> +		       !amdgpu_fence_wait_empty_timeout(ring, msecs_to_jiffies(10)))
-> +			;
-
-[Severity: High]
-Can this loop livelock under sustained GPU load?
-
-amdgpu_fence_wait_empty_timeout() re-reads ring->fence_drv.sync_seq on
-every call, so whenever ring completion latency exceeds 10 ms (such as 60
-FPS rendering or pipelined compute), each timeout discards the previous
-fence and starts waiting on newly submitted fences instead.  This can
-indefinitely stall callers such as dm_pp_apply_display_requirements()
-(holding dm->dc_lock) or SI UVD/VCE submission until GPU work stops or a
-reset occurs.  Capturing the target dma_fence once per ring outside the
-loop and calling dma_fence_wait_timeout() on that fixed fence avoids
-chasing newer submissions.
-
->  	}
-> =20
->  	mutex_lock(&adev->pm.mutex);
-
-[Severity: Medium]
-When the wait loop breaks out because amdgpu_in_reset(adev) became true,
-should amdgpu_dpm_compute_clocks() return instead of falling through to
-pp_funcs->pm_compute_clocks()?
-
-Non-reset callers such as dm_pp_apply_display_requirements() and DPM sysfs
-handlers do not hold adev->reset_domain->sem, so falling through issues
-SMU/MMIO register accesses concurrently with GPU reset while engines may
-still be running, and triggers lockdep_assert_held(&adev->reset_domain->sem)
-in amdgpu_device_skip_hw_access().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215213404.2629=
-3-1-Dusica.Milinkovic@amd.com?part=3D1
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
+index d671471..c20b094 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
+@@ -40,6 +40,10 @@
+ #include <linux/suspend.h>
+ #include <linux/vga_switcheroo.h>
+ 
++#ifdef CONFIG_PPC_POWERNV
++#include <asm/firmware.h>
++#endif
++
+ #include "amdgpu.h"
+ #include "amdgpu_amdkfd.h"
+ #include "amdgpu_dma_buf.h"
+@@ -2603,6 +2607,21 @@ amdgpu_pci_remove(struct pci_dev *pdev)
+ 	pci_wait_for_pending_transaction(pdev);
+ }
+ 
++/*
++ * PrepareMp1ForUnload leaves the SMU waiting for the platform to reset the
++ * GPU. Where the firmware does not reset PCI devices when the machine is
++ * restarted, the SMU is still in that state when the next kernel probes the
++ * GPU, and it refuses the reset that the driver then needs.
++ */
++static bool amdgpu_no_platform_reset_on_restart(void)
++{
++#ifdef CONFIG_PPC_POWERNV
++	return firmware_has_feature(FW_FEATURE_OPAL);
++#else
++	return false;
++#endif
++}
++
+ static void
+ amdgpu_pci_shutdown(struct pci_dev *pdev)
+ {
+@@ -2621,7 +2640,7 @@ amdgpu_pci_shutdown(struct pci_dev *pdev)
+ 	 * unfortunately we can't detect certain
+ 	 * hypervisors so just do this all the time.
+ 	 */
+-	if (!amdgpu_passthrough(adev))
++	if (!amdgpu_passthrough(adev) && !amdgpu_no_platform_reset_on_restart())
+ 		adev->mp1_state = PP_MP1_STATE_UNLOAD;
+ 	amdgpu_device_prepare(dev);
+ 	amdgpu_device_suspend(dev, true);
