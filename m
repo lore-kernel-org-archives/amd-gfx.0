@@ -2,46 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE65E606A33F
-	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 20:42:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0FF8606A32F
+	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 20:43:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hR3mNiFP
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TkK44E39
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6953E10E9FB;
-	Wed, 16 Dec 2026 20:42:21 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 990C310E9FB;
- Wed, 16 Dec 2026 20:42:15 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3386B112BF9;
+	Wed, 16 Dec 2026 20:43:44 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D7F27112C0A;
+ Wed, 16 Dec 2026 20:43:38 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id CC40961DED;
- Wed, 16 Dec 2026 20:42:14 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 593561F01562;
- Wed, 16 Dec 2026 20:42:14 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 99121453A4;
+ Wed, 16 Dec 2026 20:43:38 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 541181F01562;
+ Wed, 16 Dec 2026 20:43:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797453734;
- bh=pEFhtPcwL1fcEn/uku3KClg/6subq98kj3jGyV55Tbw=;
+ s=k20260515; t=1797453818;
+ bh=581ofTu3FI38DnSzzuuOwskiUy8IeD3jqAVu0wwUHlw=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=hR3mNiFPY4WEjT/myzVUuiQMXmaBvu7lxPqu3ZjNsZLN8TrcnhqwHe7wu86ObP9DT
- sy9cL8l/5ublavZK3dViFbICs4QK9dFQqe8CoXboqRuRhG1Y4z9PIbZpxLw5Rc72E5
- Ifia1ki+a6Lm36FkQSopeC7fNy8Rlqko8XQqe+BVb4MDsa7jGMX31z/Z0ZcwS0dUG7
- M75l3ljbr9VpucpSFvxLGexXw6YDPdwZ4jWeBXrxqCF08jzjsQF2OzDBCjQwbKs5Zh
- giPdSaKDZSO2SAqdehFjqv1EW5NNZ7OvtkyRWWffRBGpz2nH2aje2SB76AXuqKK4Gq
- b94aj+SXcwOBg==
-Message-ID: <sashiko-outbox-273844@kernel.org>
+ b=TkK44E39s7VC8b2H9/Uz0vvKiTzh798ladnaGSFCmzX4S/TBeSXSgRc/YMudkfgxH
+ XPdYLdO7qWZsE+iKGf57NxNlZZhioBrio57Pu7A4qogQ1SUzC50h0/BPRSzLXkDeU8
+ Kh3BpJiXhLbh82wVxL1CGFj/HUpM+flbQwi0bcJJznSKuxc88vfokZF6LzhjFtntjQ
+ NJcRsS84IAgskWgT+QlD/0YOOeuUlmTS0sZvlsK4yl7QnDtiFMQ5nckA2oX41tjKRj
+ Xh71iFdaAd2/ijAVnOIfWEIHwk1+prloFNvvZj08jfPiqBK0XPgrY3cP/QQ7+9Bu/Z
+ Sw0Dal9X1pPRQ==
+Message-ID: <sashiko-outbox-273849@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 4/8] drm/amdgpu: don't read VRAM of a powered down
- device for the devcoredump
+Subject: Re: [PATCH v7 5/8] drm/amdgpu: queue the devcoredump worker once
+ the recovery is done
 To: "Matt Turner" <mattst88@gmail.com>
 Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
  media-ci@linuxtv.org
-In-Reply-To: <20261216-amdgpu-devcoredump-fixes-v7-4-e74b556769ce@gmail.com>
+In-Reply-To: <20261216-amdgpu-devcoredump-fixes-v7-5-e74b556769ce@gmail.com>
 References: <20261216-amdgpu-devcoredump-fixes-v7-0-e74b556769ce@gmail.com>
- <20261216-amdgpu-devcoredump-fixes-v7-4-e74b556769ce@gmail.com>
+ <20261216-amdgpu-devcoredump-fixes-v7-5-e74b556769ce@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 20:42:13 +0000
+Date: Wed, 16 Dec 2026 20:43:37 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -62,157 +62,90 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] drm/amdgpu: TOCTOU and missing loop recheck on no_hw_access
-  in devcoredump
-- [Low] drm/amdgpu: unannotated concurrent writes to adev->in_suspend
+- [Medium] drm/amdgpu: VRAM reads on disconnected PCIe device in
+  devcoredump
+- [Medium] drm/amdgpu: per-device RAS check misses XGMI hive RAS
+  recovery
 --
 
-commit 1f0767b7fc5cc48c7a764bcdcf9b4de1fe323987
+commit 97bac8452e801562ce05554415d5fecf27a8a8bb
 Author: Matt Turner <mattst88@gmail.com>
 
-drm/amdgpu: don't read VRAM of a powered down device for the devcoredump
+drm/amdgpu: queue the devcoredump worker once the recovery is done
 
-This commit prevents the devcoredump worker from reading VRAM when
-no_hw_access is set, holds a runtime PM reference during VRAM reads, and
-adds coredump_vram_lock to synchronize with system suspend.
+This commit defers queueing the devcoredump formatting worker until
+after GPU recovery finishes, records reset failures under the reset
+domain lock, and skips VRAM reads if the last reset failed or a RAS
+error is pending.
 
 > diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c b/drivers/g=
 pu/drm/amd/amdgpu/amdgpu_dev_coredump.c
-> index 539607a51ad67..5dbc20985a006 100644
+> index 5dbc20985a006..caa327d048912 100644
 > --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
 > +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
 
 [ ... ]
 
-> @@ -338,12 +342,40 @@ amdgpu_devcoredump_print_ibs(struct drm_printer *p,
->  			struct amdgpu_device *bo_adev =3D
->  				amdgpu_ttm_adev(abo->tbo.bdev);
->  			struct amdgpu_res_cursor cursor;
-> -			int idx;
-> +			bool aborted =3D false;
-> +			int idx, pm;
+> @@ -242,6 +245,13 @@ static void amdgpu_devcoredump_read_vram(struct amdg=
+pu_device *adev,
+>  		le32_to_cpus(&buf[i]);
+>  }
 > =20
->  			/* The aperture path doesn't check for unplug itself. */
->  			if (!drm_dev_enter(adev_to_drm(bo_adev), &idx))
->  				break;
-> =20
-> +			/*
-> +			 * A failed resume sets no_hw_access without
-> +			 * unplugging the device.
-> +			 */
-> +			if (bo_adev->no_hw_access) {
-> +				drm_dev_exit(idx);
-> +				break;
-> +			}
+> +/* Not if the last reset failed, or RAS recovery has yet to reset the GP=
+U. */
+> +static bool amdgpu_devcoredump_can_read_vram(struct amdgpu_device *adev)
+> +{
+> +	return !atomic_read(&adev->reset_domain->reset_res) &&
+> +	       !amdgpu_ras_is_err_state(adev, AMDGPU_RAS_BLOCK__ANY);
+> +}
 > +
-> +			/*
-> +			 * Without CONFIG_PM this always returns -EINVAL. With
-> +			 * it, -EINVAL means system suspend has disabled runtime
-> +			 * PM.
-> +			 */
-> +			pm =3D pm_runtime_get_if_active(bo_adev->dev);
-> +			if (!pm || (pm < 0 && IS_ENABLED(CONFIG_PM))) {
-> +				drm_dev_exit(idx);
-> +				break;
-> +			}
-> +
-> +			/*
-> +			 * The PM reference doesn't cover system suspend, which
-> +			 * disables runtime PM only after the IPs are suspended.
-> +			 * amdgpu_coredump_suspend() waits for the reads
-> +			 * instead.
-> +			 */
-> +			mutex_lock(&bo_adev->coredump_vram_lock);
->  			off =3D 0;
->  			amdgpu_res_first(abo->tbo.resource, offset, size,
->  					 &cursor);
-> @@ -355,15 +387,23 @@ amdgpu_devcoredump_print_ibs(struct drm_printer *p,
->  				 */
->  				u64 len =3D min_t(u64, cursor.size, SZ_4K);
-> =20
-> +				if (READ_ONCE(bo_adev->in_suspend)) {
-> +					aborted =3D true;
-> +					break;
-> +				}
-> +
->  				amdgpu_devcoredump_read_vram(bo_adev, cursor.start,
->  							     &ib_content[off], len);
->  				off +=3D len / 4;
->  				amdgpu_res_next(&cursor, len);
->  				cond_resched();
->  			}
+>  static void
+>  amdgpu_devcoredump_print_ibs(struct drm_printer *p,
+>  			     struct amdgpu_coredump_info *coredump,
 
 [Severity: Medium]
-Can bo_adev->no_hw_access become true after the single check above, letting
-amdgpu_devcoredump_read_vram() read from an absent or PCIe-frozen device?
+Should amdgpu_devcoredump_can_read_vram() also check
+pci_channel_offline(adev->pdev)?
 
-bo_adev->no_hw_access is checked once before taking the runtime PM reference
-and coredump_vram_lock, and is never rechecked inside the 4 KiB read loop:
+On pci_channel_io_perm_failure, amdgpu_pci_error_detected() returns
+PCI_ERS_RESULT_DISCONNECT without reaching amdgpu_pci_slot_reset() or
+setting reset_domain->reset_res, and report_perm_failure_detected() does
+not unplug the DRM device.
 
-CPU0 (kworker)                        CPU1 (suspend/resume)
-amdgpu_devcoredump_print_ibs()
-  if (bo_adev->no_hw_access) /*false*/
-  <preempted>
-                                      amdgpu_device_suspend()
-                                      ...
-                                      amdgpu_pmops_resume()
-                                        if (!pci_device_is_present(...))
-                                          adev->no_hw_access =3D true
-                                        amdgpu_device_resume()
-                                          adev->in_suspend =3D false
-  pm_runtime_get_if_active(...)
-  mutex_lock(&bo_adev->coredump_vram_lock)
-  amdgpu_devcoredump_read_vram(...)   <-- reads absent device VRAM
-
-Mid-loop transitions have the same gap: amdgpu_pci_error_detected() sets
-no_hw_access =3D true on a PCIe DPC/AER frozen channel without setting
-in_suspend or taking coredump_vram_lock.
-
-Because amdgpu_device_aper_access() does not check no_hw_access, issuing
-HDP invalidations and BAR0 memcpy_fromio() reads against an absent or
-frozen device can fill the coredump with 0xffffffff garbage, trigger PCIe
-completer aborts, or cause platform-dependent machine checks.
-
-The plain unlocked read of bo_adev->no_hw_access also races with concurrent
-plain writes under KCSAN.  Checking READ_ONCE(bo_adev->no_hw_access) inside
-the per-chunk loop (or in amdgpu_device_aper_access()) would close both
-windows.
+A queued coredump worker then passes this check and issues VRAM aperture
+and MMIO reads against the disconnected PCIe device, risking PCIe
+completion timeouts or secondary AER errors.
 
 [ ... ]
 
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c b/drivers/gpu/drm=
-/amd/amdgpu/amdgpu_device.c
-> index ba41776184dde..1a004d50cede4 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-> @@ -4671,6 +4671,7 @@ int amdgpu_device_suspend(struct drm_device *dev, b=
-ool notify_clients)
->  	amdgpu_vm_flush_entities(adev);
+> @@ -345,6 +355,9 @@ amdgpu_devcoredump_print_ibs(struct drm_printer *p,
+>  			bool aborted =3D false;
+>  			int idx, pm;
 > =20
->  	adev->in_suspend =3D true;
-> +	amdgpu_coredump_suspend(adev);
-> =20
->  	if (amdgpu_sriov_vf(adev)) {
->  		if (!adev->in_runpm)
+> +			if (!amdgpu_devcoredump_can_read_vram(bo_adev))
+> +				break;
+> +
+>  			/* The aperture path doesn't check for unplug itself. */
+>  			if (!drm_dev_enter(adev_to_drm(bo_adev), &idx))
+>  				break;
 
-[Severity: Low]
-Should writes to adev->in_suspend use WRITE_ONCE() and release-acquire
-ordering now that amdgpu_devcoredump_print_ibs() reads it concurrently with
-READ_ONCE()?
+[Severity: Medium]
+Can this still read VRAM on a peer XGMI GPU while the hive is awaiting
+RAS recovery?
 
-amdgpu_device_suspend() sets adev->in_suspend =3D true with a plain store
-before acquiring coredump_vram_lock in amdgpu_coredump_suspend(), while the
-worker polls READ_ONCE(bo_adev->in_suspend) under that lock.  That
-concurrent plain store against READ_ONCE() is a KCSAN data race.
+In an XGMI hive, an IB for a job on GPU0 can live in peer GPU1's VRAM,
+so bo_adev is GPU1.  When a RAS error hits GPU0, ras_err_state is set
+only on GPU0, amdgpu_device_gpu_recover() yields to RAS recovery, and
+amdgpu_job_timedout() queues the coredump worker.
 
-The clearing paths in amdgpu_device_resume() (after device_resume_early()
-re-enables runtime PM) and in amdgpu_device_suspend() error unwind also use
-plain stores without coredump_vram_lock.
+Before amdgpu_ras_do_recovery() finishes its 500 ms wait and starts the
+hive reset, the worker checks only bo_adev (GPU1), where ras_err_state
+is still 0.  It then issues VRAM aperture and MMIO reads against the
+hive before reset, risking bus hangs or MCA faults.
 
-Without smp_store_release() paired with smp_load_acquire() (or taking
-coredump_vram_lock), prior resume or unwind writes are not ordered before
-the worker observes in_suspend as false on weakly ordered architectures.
+Checking coredump->adev or hive-wide RAS state as well would cover
+cross-GPU IBs.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-amdgpu-dev=
-coredump-fixes-v7-0-e74b556769ce@gmail.com?part=3D4
+coredump-fixes-v7-0-e74b556769ce@gmail.com?part=3D5
