@@ -2,45 +2,126 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68751606A31D
-	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 15:15:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FB50606A332
+	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 15:24:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E6J1qD4Z
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=LypwTnvm
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 06DD6112A1A;
-	Wed, 16 Dec 2026 15:15:32 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9F565112A26;
- Wed, 16 Dec 2026 15:15:25 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 22E1C628CE;
- Wed, 16 Dec 2026 15:15:25 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B1B4F1F01565;
- Wed, 16 Dec 2026 15:15:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797434124;
- bh=Hy5K4JeqlmlDA/dwQf+fl+RdMg+OhevuB1YJvyZ1NpQ=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=E6J1qD4ZvWRTFKfdf26Eha5EkHveVDvPfM5S2f2+FlKQo9SAQjpHdMSKgwskzGiSK
- 93/FubwzIPXyGUrcSSudRP4iqcsKK2ojRisjVSFIyiiLps4FfVVMqvKpu3acjt7LR0
- WySyPXd5q4jIOkqF+3wPX02c2IarMNURGW7dwPeQo0qaCFQxTRc6QIWHa1YY9T6pqN
- xqD39ueWPdWiduOfJ19pcZOfY9JsG8h1AtQlz4ifNneXiMviWbpgAjzF8JOrBYky9k
- 71H2i4I4yI2jp7BIMCz/vkUN6461BGWadGrnzi8d2+cQN6Jv9nBZR5Y9lfqbcfSpnn
- mDQs/T7F+1raQ==
-Message-ID: <sashiko-outbox-273281@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] drm/amd/display: Stop disable_timeout from
- cancelling the SMU retry count
-To: "Ali Burak Sert" <lckt0@protonmail.com>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261216-dmub-bound-waits-v1-2-535d96192bb2@protonmail.com>
-References: <20261216-dmub-bound-waits-v1-0-535d96192bb2@protonmail.com>
- <20261216-dmub-bound-waits-v1-2-535d96192bb2@protonmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id C1084112A1D;
+	Wed, 16 Dec 2026 15:23:58 +0000 (UTC)
+Received: from SA9PR02CU001.outbound.protection.outlook.com
+ (mail-southcentralusazon11013014.outbound.protection.outlook.com
+ [40.93.196.14])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9F6E0112A29;
+ Wed, 16 Dec 2026 15:23:52 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=uZlLcmNCcd1A9RQEtOBsUXDhKBaPol892bGjUoWh+Yh9htsmbIIwkFH7ZWd925MZ2UJMFUhb9J/NqME9/ogoVtKujEJPAzsK8Z2j7xBt4HBoKklXDYi+XenCx3L0mO8zdiEw2NycFI3X79FYioOeQJwLzdOO0mvbR+cOd+icR0i1a+8neFfu3QzTATjvcpklxI/TnBW761ncM1zlNuaAimcKLXceeXb3/VbWZgs9inkiPPvbkjdQ5qj1RD6fhPO9VUEpOHxgXzm1W8QwUoTMcrl1lEOhsS5jS+wsmPbBUMOUutKva/tU9OgR02f4GbOFK+J7KJblYsdpsZbsv3zzRw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=k0gay2lCKL7Qz7pH1w2r/oZMFzgJqB93KHamJld88y4=;
+ b=ss+TsH96qPcspkC30ceCJSWGBPwM037B9Zu80z4/MlDHWiVEowV22KFWyYBV5dNT+I1JwVPE3oV/GZGTRcbf3PeN8e1kowN9O43v6kIkOb3K1KGnBd7WH7WGtnY8K6U2kWgsDoHS8SSwOXig6nMw4kRj4/ItJkanQu9Wa9xZ/Rkqz9anxkvzjoJvf7fCUAyBQcnOtoBR9iUYX9EiyL7wV6j26vTRWOV7E19/iUVV4S0umh41JBsFu5yMLrNo9npDSz/5vUycqTg+ErInaN7hllUKDinWWFS7/MqcXiWL1qoTE8spf9Pf++w+FN8BwCrk8HOkxjw9pHTXzSm0hGbKdw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=k0gay2lCKL7Qz7pH1w2r/oZMFzgJqB93KHamJld88y4=;
+ b=LypwTnvmTHsS70aAFw7a5Wtobt0gZrshEdBaB5VJAZJ+vzAq+27NsJi0IvBXJTB6zGKNGmFo/D74Yu95axZLvQT6HF5eS/0OGueAi+WGtebpnMJFThFgOGv78ZUUDB/Nb0jnqjdtil5/XwJCs3g3CALFghKroDz0B5G6fyVYt+w=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from SJ0PR12MB5673.namprd12.prod.outlook.com (2603:10b6:a03:42b::13)
+ by LY0PR12MB331121.namprd12.prod.outlook.com (2603:10b6:404:226::23)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Wed, 16 Dec
+ 2026 15:23:49 +0000
+Received: from SJ0PR12MB5673.namprd12.prod.outlook.com
+ ([fe80::c3e5:48f8:beb6:ea68]) by SJ0PR12MB5673.namprd12.prod.outlook.com
+ ([fe80::c3e5:48f8:beb6:ea68%4]) with mapi id 15.21.0731.005; Wed, 16 Dec 2026
+ 15:23:49 +0000
+Message-ID: <36cf1f42-9ef0-4e69-9579-0994f257fa3c@amd.com>
+Date: Wed, 16 Dec 2026 16:23:43 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] drm/amdgpu: remove unused doorbell_ida
+To: Sang-Heon Jeon <ekffu200098@gmail.com>,
+ Alex Deucher <alexander.deucher@amd.com>, David Airlie <airlied@gmail.com>,
+ Felix Kuehling <Felix.Kuehling@amd.com>, Simona Vetter <simona@ffwll.ch>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
+References: <20261216151801.418652-1-ekffu200098@gmail.com>
+ <20261216151801.418652-2-ekffu200098@gmail.com>
+Content-Language: en-US
+From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+In-Reply-To: <20261216151801.418652-2-ekffu200098@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: BL1P221CA0031.NAMP221.PROD.OUTLOOK.COM
+ (2603:10b6:208:5b5::10) To SJ0PR12MB5673.namprd12.prod.outlook.com
+ (2603:10b6:a03:42b::13)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 15:15:24 +0000
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SJ0PR12MB5673:EE_|LY0PR12MB331121:EE_
+X-MS-Office365-Filtering-Correlation-Id: 7271363f-6792-457d-545e-08df5b88955a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|366016|23010399003|1800799024|376014|56012099006|11063799006|5023799004|4143699003|22082099003|18002099003|261022105027099003|261028144727099003|261026140227099003|261021123027099003|261021121427099003|261102123227099003|261009223027099003|261026121527099003|10067099003;
+X-Microsoft-Antispam-Message-Info: cguLsKr8XoCxnwktRY3PYt5p3liZqCN+k8tW3qaxlmIx0d/N2G+Dqw6OIzTPvx01Tm8I3Mo3oX1Pej9uA6UFJbT8b28PIsR8qoWvv+5DtP8zpF3zkD6b4IdYzmGhuWzfpywIVKYWxYTcx/wSZZU2URMlSOTkBRyI2xj0TM4cDBp98dEaILp75vVq5cSc5oz4h+2rrJqG+qWjjMjKN/cCUrHrYxhqJuYUK1Qz1ut136AK5Ohx8nyPh02F0CDtc4O8nlcnViUt12ZbLkor+zkp1jFbIO5yeFRxU4EXS2n/m4e9coyVEXPb+KyDJv/KMJeaIZvEca174KouDkwbHMlFAWw5kfraERHCuOe0S+j2PhlMln3aMYO7Vlh4URc7EtQZ6Yf//+v4VyOuh+riK6pfNjPCZyKvZvTUaOSo6nIaEeDRdBZxJWVsBch6D42BT24OO8VsTpQD6I/qWhULXEUvjhFUR26kBqsP7H8bS0tzGejv/UIRyaQadrMKehXVoJ3ojbvqgfVQmOB6xSaFFLkZKuVA6umcDXTcSYxjB3sXUy5uucvuLVDs/8yvPByHc6yGygtmy9D+MvRJmMi9aNaWf9hs4MekYob5iqHsyM+rfpqOKbfcQnJlWPSYdm6Er/0CNRpLp4q3BtSPDYryfpitgsrt7h4BnYIVHhMMfCLEjRA=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:SJ0PR12MB5673.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(56012099006)(11063799006)(5023799004)(4143699003)(22082099003)(18002099003)(261022105027099003)(261028144727099003)(261026140227099003)(261021123027099003)(261021121427099003)(261102123227099003)(261009223027099003)(261026121527099003)(10067099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?aFlmRi9hWjRhbEhFemtlOW1MaHpjUXJWK2RLb3NIdTFQemx4RWtDdXdDRzJs?=
+ =?utf-8?B?dlAxQ09aT1ZjclBFWjJxQ0NaMFNaSnFMY3Jnb2J5UHhETFJXL2ZZOXQxVlN5?=
+ =?utf-8?B?M042Mmx1T1ZrMUQ0YTBKUVlmdEl6dFhucGtlMVkwYXo1RVNRSGFRdHpQMk1y?=
+ =?utf-8?B?eVhqbFpnemppSnBJamk3Q3VCMWxpZWRWeld4Um9UT09zd0R2aHBZa2QyK3k2?=
+ =?utf-8?B?UnpicU9QR3BYQUc0QnlFcU1WUlo2Y2xTZDY2WW9DQTI2MjErSkxWL3lsQzJ0?=
+ =?utf-8?B?ZCtUazlRd3g5a01iRXRCOVcrd3Q0bnJ6dlQwcjVZNzU3QUdmMkxQeTNQSW5p?=
+ =?utf-8?B?TkNZUXIxOHpSQVZTQ1RMdkdndUdjbVpDc25NQit3MkxQZUdGM25iWFVtN2J1?=
+ =?utf-8?B?RzhNRTRrMWYvMGZGaEhYUFRVSFFJWUJpMGV6TWMyVGFVbFVvOGZwZlp3QkFz?=
+ =?utf-8?B?VXR5N0ZrektkMlR3RVpkK3kwd0ptV0szZStrOHBXN2NBcVhNSDUxblBSYWYr?=
+ =?utf-8?B?UldNMGpKMGdOemxQQksyTkZXME8yMUNMWWpSWk05TytPdmxUS2hMUmFJV05z?=
+ =?utf-8?B?elBOeFZGMVRHRUdSTTRDanFNSzd6bXA4V2JQY202WVZ5RVVSYmVSVy9KVml3?=
+ =?utf-8?B?WWxPWFY1NU5zODhGdGdYSFZockV4dFNUalRKZlY4Skc4aE1ydFliczFUSWNK?=
+ =?utf-8?B?V1M3VmFscXp3aG5HYWlQbURrSjA3MkNQMDQyWXlmTWxtL1U5U1ZlN1lTOU5N?=
+ =?utf-8?B?UVVNa0RQaXVZeDdsZkxaWFFXS0VvQVl4YVVacGpPZjNNMFd4Q2RFUis2RFFx?=
+ =?utf-8?B?MjVRTGZOcFBCbnFmV0llajFYTGF6Ti94YUsyZkZHWmdhdzZKQmhNYjhibVpB?=
+ =?utf-8?B?Vk5TeksxTTJwOGtEcDRjUS9FZFg0RjVqdzA5S1kyYldiN1pBZ2dveVlKcHZR?=
+ =?utf-8?B?TVRmZVRmSUxTbm51ZEgrWXRKcHlzZUNSZWl3RzZWVGxjRURoVGFiNU5NcWpW?=
+ =?utf-8?B?a2l5UXRaMURlZUZITU5vdFFTNFNJeHZLbHFXSmlEYjdueTJDTTBTUGNjcWxo?=
+ =?utf-8?B?ZFVlOXpxVkV3SGs5TkRWYzdtNC9FUlFFWHBwR3A1TWtQb2VlS3ZZTWxxbGFS?=
+ =?utf-8?B?VGVMZ0R0RkE1T09VNEZGRWdWZnhmcCtmdUpvbzgwVHFxcEYxdFp6cXc5TDVO?=
+ =?utf-8?B?MDE0WkVyZmZtVHlGdFJXMGt0anBTTWcvS2FGdUdURWsvUStmYTlYM2c3VWIv?=
+ =?utf-8?B?cGZPbTczRzh1dWsyeTZ5N2JGblB5MlY0OVY1UlpxditVQXREVzJNdWNmb3Qx?=
+ =?utf-8?B?dUhQRGhTNk8wb0FYZDRqMXRYa01qdWhZTWM1SnA0aDVSanA4V2JHSDdTOXFa?=
+ =?utf-8?B?MWVmUjlMN1FOcHk3VzBxR2xtOHhvY2p4TTNobmozemx3QVlkdjBoNmRtc2o0?=
+ =?utf-8?B?QkhRVlFyK1cxVVNwTGs0TERJUlQ4Ym1LRTZWRVBNVEZmQWhnK0tHaDVqdFF2?=
+ =?utf-8?B?UHhzckNmaXoxbXhnTS8rL1IxcTNmekhVR2NCQ2t6SWhlTTNxQjRLZklmeXE0?=
+ =?utf-8?B?WHBoeklMRGpZaEF1eDRXRTd3QldQOXdjemtLbHlhNUtwazA2MUpHcFIzR2tx?=
+ =?utf-8?B?WUdRbFoweEpTUUYvMWtjbm4xenpKL3lNZFNvMVE1SWU2VHhNZmFMSnhDeDdj?=
+ =?utf-8?B?ajdLbzI3UDRLckF1ZWxrUzc4bHFER2hVVnh0L2xrWHJpNUtEMnFubUhkSExJ?=
+ =?utf-8?B?Y2lOU3E1L1FqeFVRSDVCSG9rUzF1WkVGZ3dadElRMUIrN0xjc2RQR0tETEl0?=
+ =?utf-8?B?eWtkRm8vY1lkRGliNlo5aHZuMWk0WmlJKzM1Z0lCamlTOTVzaHhqaTdQU3ly?=
+ =?utf-8?B?Vk1JbW5ndDRtYlkxQkNjdkVERXJLYURjbCtVVmNSS2ExK3pUcXA2TW90OUZz?=
+ =?utf-8?B?bGVENlBnYjJQaFBORytrZ3R6dytrZjBndWZzbm1hR01WMGdkZ3BjcjFDcjBs?=
+ =?utf-8?B?NWpDUFVxWXdKa0F4YmZEaFZtQmFDbExuMk93YUNoRUdwcm5OTjVva3JVMks0?=
+ =?utf-8?B?d1lUSFpCaHp3V3pNczdtZkN0QjRSaWt6emhVbllCaEJMRFRKSGpCR0pVVWlM?=
+ =?utf-8?B?bXFYc2x4azd4cHkxME9DbVMzcUQ5ck5BNW1BR0ZuV0dpNGVFUmZGM0ZMUGJw?=
+ =?utf-8?B?dk9YNGNpUC8xY0tIcFFCNkpLaVpkWCtTZjZHY3hBVHUrR1BqRk1jWE9YL1Zx?=
+ =?utf-8?B?WXVDVHBCTFFPNnNSWUI4K1NSWWhQSFh1blVnTi90ZUQzYU8yTWoxN3RiT1R5?=
+ =?utf-8?Q?wvadFtPXVpmTPtPQdS?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7271363f-6792-457d-545e-08df5b88955a
+X-MS-Exchange-CrossTenant-AuthSource: SJ0PR12MB5673.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 15:23:49.1101 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: qQeCv7o3ZZ/qXONNgSf9EZ47Ea1VMSb1VUEeH8xfVyUGMtVFgcJv1w4xXweo1Dmk
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LY0PR12MB331121
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,149 +131,117 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] drm/amd/display: 20s-40s SMU udelay spin and wrong retry
-  bound claim
-- [Medium] drm/amd/display: IS_SMU_TIMEOUT() 0x0 vs 0xFC mismatch in
-  dcn42_smu.c
-- [Medium] drm/amd/display: SMU post-send timeout returns stale arg and
-  leaves busy
-- [Low] drm/amd/display: missing Fixes trailer for dcn42_smu.c
---
+On 12/16/26 16:17, Sang-Heon Jeon wrote:
+> Since commit 664c3b03f9ca ("drm/amdgpu: cleanup MES process level
+> doorbells") and commit 2105a15a2046 ("drm/amdgpu: use doorbell mgr for kfd
+> process doorbells"), doorbell_ida and max_doorbell_slices in struct
+> amdgpu_mes and struct kfd_dev are unused.
+> 
+> So remove them.
+> 
+> No functional change.
+> 
+> Signed-off-by: Sang-Heon Jeon <ekffu200098@gmail.com>
 
-commit 1928840f5dcef74adb9f79d14697a54a1d844669
-Author: Ali Burak Sert <lckt0@protonmail.com>
+Reviewed-by: Christian König <christian.koenig@amd.com> for both patches.
 
-> drm/amd/display: Stop disable_timeout from cancelling the SMU retry count
->
-> [Why]
-> dcn35_smu_wait_for_response() and dcn42_smu_wait_for_response() poll the
-> SMU response register up to max_retries times. When disable_timeout is
-> set, each iteration also does:
->
->         if (clk_mgr->base.ctx->dc->debug.disable_timeout)
->                 max_retries++;
->         } while (max_retries--);
->
-> The increment cancels the decrement, so the loop only exits when the SMU
-> answers. If the SMU never answers, the calling thread spins forever
-> inside udelay(), and the IS_SMU_TIMEOUT() handling in the send_msg
-> functions can never run.
->
-> disable_timeout is set by default on DCN 3.5, 3.6, 4.2 and 4.2b, so this
-> is the behaviour on production systems, not only on debug builds.
->
-> [How]
-> Remove the increment. The loop is then bounded by the max_retries value
-> that the callers already pass (2000000 polls of 10 us). This is the same
-> bound that every other DCN SMU wait (dcn31, dcn314, dcn315, dcn316 and
-> others) already uses. A slow SMU is still waited for. An SMU that does
-> not respond is reported through the existing paths instead of hanging
-> the system.
->
-> Fixes: cc6201b773f1 ("drm/amd/display: Add disable timeout option")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ali Burak Sert <lckt0@protonmail.com>
-
-[Severity: Low]
-This patch also fixes dcn42_smu.c, which was introduced separately from
-cc6201b773f1 ("drm/amd/display: Add disable timeout option").  Should this
-also include:
-
-  Fixes: bd096a56da7c ("drm/amd/display: Add dcn42 DC resources")
-
-> diff --git a/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn35/dcn35_smu.c b/d=
-rivers/gpu/drm/amd/display/dc/clk_mgr/dcn35/dcn35_smu.c
-> index 9d8f81c3d3f05..4c9357e006730 100644
-> --- a/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn35/dcn35_smu.c
-> +++ b/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn35/dcn35_smu.c
-> @@ -125,9 +125,6 @@ static uint32_t dcn35_smu_wait_for_response(struct cl=
-k_mgr_internal *clk_mgr, un
->  			msleep(delay_us/1000);
->  		else if (delay_us > 0)
->  			udelay(delay_us);
+> ---
+>  drivers/gpu/drm/amd/amdgpu/amdgpu_mes.c | 3 ---
+>  drivers/gpu/drm/amd/amdgpu/amdgpu_mes.h | 3 ---
+>  drivers/gpu/drm/amd/amdkfd/kfd_device.c | 2 --
+>  drivers/gpu/drm/amd/amdkfd/kfd_priv.h   | 3 ---
+>  4 files changed, 11 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.c
+> index 9ff3c1dd4842..f9379029d9a1 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.c
+> @@ -144,7 +144,6 @@ int amdgpu_mes_init(struct amdgpu_device *adev)
+>  
+>  	adev->mes.adev = adev;
+>  
+> -	ida_init(&adev->mes.doorbell_ida);
+>  	spin_lock_init(&adev->mes.queue_id_lock);
+>  	mutex_init(&adev->mes.mutex_hidden);
+>  	mutex_init(&adev->mes.dbgext_lock);
+> @@ -302,7 +301,6 @@ int amdgpu_mes_init(struct amdgpu_device *adev)
+>  				      &adev->mes.hung_queue_db_array_gpu_addr,
+>  				      &adev->mes.hung_queue_db_array_cpu_addr);
+>  
+> -	ida_destroy(&adev->mes.doorbell_ida);
+>  	mutex_destroy(&adev->mes.mutex_hidden);
+>  	return r;
+>  }
+> @@ -338,7 +336,6 @@ void amdgpu_mes_fini(struct amdgpu_device *adev)
+>  	if (adev->mes.use_rs64mem)
+>  		amdgpu_mes_rs64mem_fini(&adev->mes);
+>  
+> -	ida_destroy(&adev->mes.doorbell_ida);
+>  	mutex_destroy(&adev->mes.mutex_hidden);
+>  	mutex_destroy(&adev->mes.dbgext_lock);
+>  	mutex_destroy(&adev->mes.dbgext_drain_lock);
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.h
+> index b29633ede051..d87315f6a153 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.h
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.h
+> @@ -79,8 +79,6 @@ struct amdgpu_mes {
+>  
+>  	struct mutex                    mutex_hidden;
+>  
+> -	struct ida                      doorbell_ida;
 > -
-> -		if (clk_mgr->base.ctx->dc->debug.disable_timeout)
-> -			max_retries++;
->  	} while (max_retries--);
-> =20
->  	return res_val;
-
-[Severity: Medium]
-Does removing max_retries++ still leave 20 to 40+ seconds of uninterrupted
-udelay(10) busy-waiting on an SMU timeout?
-
-dcn35_smu_send_msg_with_param() and dcn42_smu_send_msg_with_param() pass
-2000000 retries of 10 us (~20 s), and dcn35_smu_send_msg_with_param() runs a
-second 2000000-retry wait inside IS_SMU_TIMEOUT().  Because delay_us is 10,
-the loop never sleeps or yields.
-
-On DCN 3.5 this is reachable with IRQs disabled under event_lock via
-amdgpu_dm_commit_planes() -> dc_stream_adjust_vmin_vmax() ->
-dc_exit_ips_for_hw_access() -> dc_dmub_srv_exit_low_power_state(), exceeding
-the 10-second NMI hardlockup watchdog.
-
-The commit message also states that 2000000 polls of 10 us is the same bound
-other DCN SMU waits (dcn31, dcn314, dcn315, dcn316) use, whereas those
-drivers pass 200000 (2 seconds) and do not repeat the wait inside
-IS_SMU_TIMEOUT().
-
-[Severity: Medium]
-When dcn35_smu_send_msg_with_param() or dcn42_smu_send_msg_with_param() tim=
-es
-out after sending a message, does it fall through and return the stale
-argument register as a successful result?
-
-Neither function returns -1 on a post-send timeout and both leave the
-response register stuck busy, so callers get their own input param back from
-MP1_SMN_C2PMSG_83 or DAL_ARG_REG.  dcn42_smu_set_df_cstate_disable() checks
-retv !=3D -1 and falsely treats that stale value as PMFW acknowledgement.
-
-Because the response register stays busy, later SMU calls time out in their
-pre-send wait and return -1, which callers mishandle:
-dcn35_clk_mgr_construct() treats -1 as a valid smu_ver (setting
-smu_present =3D true), and dcn35_smu_get_dprefclk() returns -1000 kHz.
-
-> diff --git a/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn42/dcn42_smu.c b/d=
-rivers/gpu/drm/amd/display/dc/clk_mgr/dcn42/dcn42_smu.c
-> index 5e8d979f25f08..8ba849de16e10 100644
-> --- a/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn42/dcn42_smu.c
-> +++ b/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn42/dcn42_smu.c
-> @@ -117,9 +117,6 @@ static uint32_t dcn42_smu_wait_for_response(struct cl=
-k_mgr_internal *clk_mgr,
->  			msleep(delay_us/1000);
->  		else if (delay_us > 0)
->  			udelay(delay_us);
+>  	spinlock_t                      queue_id_lock;
+>  
+>  	uint32_t			sched_version;
+> @@ -89,7 +87,6 @@ struct amdgpu_mes {
+>  	bool                            enable_legacy_queue_map;
+>  
+>  	uint32_t                        total_max_queue;
+> -	uint32_t                        max_doorbell_slices;
+>  
+>  	/* GFX11 usermode queue oversubscription notify timer */
+>  	atomic_t                        userq_hw_queue_count;
+> diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_device.c b/drivers/gpu/drm/amd/amdkfd/kfd_device.c
+> index 2200f5c7c38d..b418c2f3c65c 100644
+> --- a/drivers/gpu/drm/amd/amdkfd/kfd_device.c
+> +++ b/drivers/gpu/drm/amd/amdkfd/kfd_device.c
+> @@ -515,7 +515,6 @@ struct kfd_dev *kgd2kfd_probe(struct amdgpu_device *adev, bool vf)
+>  
+>  	mutex_init(&kfd->doorbell_mutex);
+>  
+> -	ida_init(&kfd->doorbell_ida);
+>  	atomic_set(&kfd->kfd_processes_count, 0);
+>  
+>  	return kfd;
+> @@ -1008,7 +1007,6 @@ void kgd2kfd_device_fini(struct kfd_dev *kfd)
+>  		kfd_cleanup_nodes(kfd, kfd->num_nodes);
+>  		/* Cleanup common/shared resources */
+>  		kfd_doorbell_fini(kfd);
+> -		ida_destroy(&kfd->doorbell_ida);
+>  		kfd_gtt_sa_fini(kfd);
+>  		amdgpu_amdkfd_free_kernel_mem(kfd->adev, &kfd->gtt_mem);
+>  		mutex_destroy(&kfd->profiler_lock);
+> diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_priv.h b/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
+> index 4950a8b9d162..59a67a35870f 100644
+> --- a/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
+> +++ b/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
+> @@ -371,9 +371,6 @@ struct kfd_dev {
+>  	/* Compute Profile ref. count */
+>  	atomic_t compute_profile;
+>  
+> -	struct ida doorbell_ida;
+> -	unsigned int max_doorbell_slices;
 > -
-> -		if (clk_mgr->base.ctx->dc->debug.disable_timeout)
-> -			max_retries++;
->  	} while (max_retries--);
-> =20
->  	return res_val;
+>  	int noretry;
+>  
+>  	struct kfd_node *nodes[MAX_KFD_NODES];
 
-[Severity: Medium]
-Can IS_SMU_TIMEOUT(result) in dcn42_smu_send_msg_with_param() ever match a
-timeout?
-
-dcn42_smu_send_msg_with_param() initializes DAL_RESP_REG to
-DALSMC_Result_CmdRejectedBusy (0xFC) and dcn42_smu_wait_for_response() polls
-against 0xFC, so a timeout returns 0xFC.  However, IS_SMU_TIMEOUT(result) in
-drivers/gpu/drm/amd/display/dc/dm_helpers.h checks result =3D=3D 0x0.
-
-On DCN 4.2 and 4.2b, post-send timeouts therefore skip ASSERT(0) and
-DC_LOG_WARNING() and silently return stale DAL_ARG_REG, contrary to the
-commit message claim that IS_SMU_TIMEOUT() runs in both send_msg functions.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-dmub-bound=
--waits-v1-0-535d96192bb2@protonmail.com?part=3D2
