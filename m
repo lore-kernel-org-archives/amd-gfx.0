@@ -2,148 +2,79 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3F4D606A31D
-	for <amd-gfx@archiver.kernel.org>; Thu, 17 Dec 2026 08:06:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11394606A329
+	for <amd-gfx@archiver.kernel.org>; Thu, 17 Dec 2026 08:06:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=WMLDQcOS
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=toxlg9J/
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 89180112D8F;
+	by gabe.freedesktop.org (Postfix) with ESMTP id B6122112D9D;
 	Thu, 17 Dec 2026 08:06:05 +0000 (UTC)
-Received: from PH0PR06CU001.outbound.protection.outlook.com
- (mail-westus3azon11011041.outbound.protection.outlook.com [40.107.208.41])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6E4DA112C3A;
- Wed, 16 Dec 2026 20:03:58 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=MBGsZ3VvtwUvjfCzy9WdzQ+EXv6qr5pMS2lXzbwL+KC3QWcRXIoq7bOYhO2QtRta7SNAcUqVLlyZHg9wjUo8jpdbQOWG4TFkv9DF1TmYQZbvkYNb4wAD94q4Zbg0GpKYbZ/LRl7coiQ0+mpAHtBPih7+Oug0Nfim0by15JHufSZF613yx73ce8bqB2SvlPLDH7FBAZB8+XXfxDzxUZ6B0r5l79TRJpcg59wllV07ELTLZ+tc8+oYTKzBrkNXOli9lPxV+EZpMZ06j3Xm4SX/5I1pSXQuCxxfT2O5cGisK43mDtIXXv3erRHMV8xZil2F2eHmceL54QMuQ2pwpRXBVw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=yfvG4mqtUzghZT3a5cxIBkuEXYduo3hf6Q8O7DtNT7U=;
- b=A1mg+94XtQ1+4pmHUtKnrS4SMfh7BKJE/yGfpnMhhBicXq7zKhR5H+0hUEkAmeEz72JDh2tu1i30/KvUETYZrhysdMIHVfhP1BpBcMvPnlFsl1Q1w67CB5QyrlJuLEnjpfGjOr2M3/7PNRjkBytSd9pNdj8CFSg6YNza3g4cIF9Y2sbXoFh4kcfw2s4x6n4nUPVMySn+mnU6x+HN9ACQCJ0MTzx2TwHS4YD/+1UpWlSkj7R0OoszRppqEQAZvAmOXAtBpxYY8RrRvA7he4Hyq+gpP2oO2F5lKDDXidKHpJMTMxS+oTvCo8mw9YHQ5laxDF515UCwNr77XtSbK2vqpQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=yfvG4mqtUzghZT3a5cxIBkuEXYduo3hf6Q8O7DtNT7U=;
- b=WMLDQcOSaCyjHke1YVOdgwgBVKBCm4URiHKMsqXoUOWolmWAlzEhIGNxxGxNYRiy5aouJ8gcN+0fhN1lf+HdOCndbGdF/BjkTF6T3EVApsj5fSfSgyDiokEcW4tf7kQn6Zf0pX9U208qYsHZZOkS6yj1BUVliti/iMwU/CMpCmw/Cvcmeg0KayR99AtxcPxk3eGvZKELk/6C6eoTJgV7a5eXYJYhBCbqVmSusrtenl37TeG2n1GwzfylCmHPcBwtTS2BG/gLvw1xRd761se3bkEl15FAyE6+GMklY/F3B+Hlh5cHD1fMk74AL+WyemOs3CsurG4yIAKDxhDum/drOA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from DS7PR12MB8371.namprd12.prod.outlook.com (2603:10b6:8:e9::18) by
- PH7PR12MB6859.namprd12.prod.outlook.com (2603:10b6:510:1b5::12) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Wed, 16 Dec
- 2026 20:03:29 +0000
-Received: from DS7PR12MB8371.namprd12.prod.outlook.com
- ([fe80::23d7:9e07:1de8:d80a]) by DS7PR12MB8371.namprd12.prod.outlook.com
- ([fe80::23d7:9e07:1de8:d80a%6]) with mapi id 15.21.0709.015; Wed, 16 Dec 2026
- 20:03:29 +0000
-From: Zi Yan <ziy@nvidia.com>
-Date: Wed, 16 Dec 2026 15:03:04 -0500
-Subject: [PATCH for 7.6 13/26] mm: add PG_folio for rmappable folios except
- hugetlb
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-add_pg_folio-v1-13-ee31b3b253a3@nvidia.com>
-References: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
-In-Reply-To: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
- Michal Hocko <mhocko@suse.com>, Johannes Weiner <hannes@cmpxchg.org>, 
- "Matthew Wilcox (Oracle)" <willy@infradead.org>, 
- Hugh Dickins <hughd@google.com>, Muchun Song <muchun.song@linux.dev>, 
- Oscar Salvador <osalvador@suse.de>, Alistair Popple <apopple@nvidia.com>, 
- Balbir Singh <balbirs@nvidia.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, Barry Song <baohua@kernel.org>, 
- Brendan Jackman <brendan.jackman@linux.dev>, 
- Byungchul Park <byungchul@sk.com>, Dev Jain <dev.jain@arm.com>, 
- Gregory Price <gourry@gourry.net>, Harry Yoo <harry@kernel.org>, 
- Jann Horn <jannh@google.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
- Kiryl Shutsemau <kas@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
- Matthew Brost <matthew.brost@intel.com>, Nico Pache <nico.pache@linux.dev>, 
- Pedro Falcato <pfalcato@suse.de>, Rakie Kim <rakie.kim@sk.com>, 
- Rik van Riel <riel@surriel.com>, Ryan Roberts <ryan.roberts@arm.com>, 
- Usama Arif <usama.arif@linux.dev>, 
- Ying Huang <ying.huang@linux.alibaba.com>, linux-mm@kvack.org, 
- linux-kernel@vger.kernel.org, kexec@lists.infradead.org, 
- dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org, 
- linux-btrfs@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
- kvm@vger.kernel.org, amd-gfx@lists.freedesktop.org, 
- linux-cxl@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
- nvdimm@lists.linux.dev, linux-mips@vger.kernel.org, 
- linux-sh@vger.kernel.org, linux-doc@vger.kernel.org, 
- Zi Yan <ziy@nvidia.com>
-X-Mailer: b4 0.16.0
-X-ClientProxiedBy: YQBPR01CA0161.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:c01:7e::17) To DS7PR12MB8371.namprd12.prod.outlook.com
- (2603:10b6:8:e9::18)
+Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com
+ [209.85.215.181])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A315610E40E
+ for <amd-gfx@lists.freedesktop.org>; Wed, 16 Dec 2026 15:18:12 +0000 (UTC)
+Received: by mail-pg1-f181.google.com with SMTP id
+ 41be03b00d2f7-ce1a6b24b52so1142418a12.3
+ for <amd-gfx@lists.freedesktop.org>; Wed, 16 Dec 2026 07:18:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797434292; x=1798039092; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=J3RxVLj4QkOpwvNrj+sntnGmOLlSyDZoxHltaUpkWGM=;
+ b=toxlg9J/YrqQibH3VO9wlRHDF2LoO+y+fgOe+oz+aq7wT7CRSrg96KZFJrhmQZTDOJ
+ f5h4Dq52bHYsyxe7IxDAUQ8XlB4WZRrnzqVCvkknVaqYhL5D+eiT8t0N51xBnohAfGP8
+ 2n/9241ZJiJtMHi4EzRwQxWu2aj5MUMu0J9rERoRULVYMZ5cOlstAGURiboy5E+Ssvkt
+ p9fxfIiNS0fD3oAiF8sFGkpGDv5+rDW6zFl4gjpEfa9OzHWEBqQnTnlulkGl/BIsWA9H
+ dHjPe4VotnZucVcd+u7OfPZhsbL500w3OiexYsnaXV27i1Mx73CxLr+ul8jOr+lxw2jU
+ gbtQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797434292; x=1798039092;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=J3RxVLj4QkOpwvNrj+sntnGmOLlSyDZoxHltaUpkWGM=;
+ b=2Dd0N6IsskupZ6X18B7ZgKXyj7jTSYejua01BmVxc+u/tpnladjz4Coeo7WFd66n7L
+ AXMEdyMpbV5ugXBSQYTpLvMvB1UoUUN0xzNRAkxqUS45Z/YwrHzJxMYgWphZX4l3Mbwc
+ Wm1fg18OfX+IeUPSMPfqyR33lOaS//piqteSBsONOODWeV7dFFsjRXB1eBK3zD4wxJ73
+ QCWj6/EyD8S4/SL56GlKP96354NZEuvGBXJbhKd64gpIMCrpJvvS5ZBxo6/eHl40fGqR
+ QzCchOrJMtHZ06dTH3urtrpxFZvzmXKuRz7AeymCTQ/ewNnvDKAb8jbHQUiRB58maOnp
+ +zvQ==
+X-Gm-Message-State: AB4q+uHzX+An6/ZKHQjrHuG03ysaI9MCFQEv9Fjr/W3uGcRlBpUMECbt
+ PxdX7TaUDRplbx2mQnEX92UQInfw05MhRZCdCfR/Bu+7THFH5HZMjlA/
+X-Gm-Gg: AZFdTZdGj9ogLqO7K2FtJ9RkhMpRTS6N0PrLsfk302IZoYSkGm/qCqrUg979jVUAmOf
+ SyxYgKszk8UTqTr6w2QX4xpkIGHpVYN+cgs00d3z6rE2bcB1LzqVHtLlQEE8FokZrhpR++pxgtQ
+ Wzl2Ss2WkWHrH3vNFrsUyPDhLh+OIyYTDnHSy4JFQUZ3O8uMeulx3sQJ/xY7HkezpuluK/NSHH+
+ IKuRpdsodHhJQsPyX4xUyz9PVQzFtm6Sk1i1NgL/eKFsjodi2e776HtBNmYEIHHuoR1qSsRUE2I
+ 2nN1GL4J8BxRjyAbPwit3T6l7x2WFP7DADni8UfudYjBHwoSz2EJ03KxKm0bj01btYJWQmFfA0s
+ OI+7cRsVU1FzH33QSrEScdLC6FGGGv/pefzfZrHxnGJOGm7u5kcGBQzj2SQTRNtWpDHZCHCwHwf
+ i34GynvnXKzbCM5FeikasHyYOmzk6uwHgdBTGfCza1fhODKfClco61O+EB0t67Z/ViEzjLCErGq
+ RsLDokoUTY1AH4PpzoKW64OYrUhMbYkCUcQH8UMFVkkh4xVRT7sID6aNmzm8PdWuFWXVSSz7Up4
+ XaEipo3qkwg2kqXeHHkyZVW6KPcg56cwxhkHxdlb5xecM8v7SwZTXWfp/qCe7rZjLUt7y1igpxk
+ N2jlobeJXTJqi6DQO8gGwLboQgjq9D09gUZg=
+X-Received: by 2002:a05:6a20:a10c:b0:425:32e2:3572 with SMTP id
+ adf61e73a8af0-4282fb04ac3mr3403969637.21.1797434291971; 
+ Wed, 16 Dec 2026 07:18:11 -0800 (PST)
+Received: from ubuntu ([110.9.142.4]) by smtp.gmail.com with ESMTPSA id
+ 41be03b00d2f7-ce3e6d66eabsm1609663a12.15.2026.12.16.07.18.10
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 16 Dec 2026 07:18:11 -0800 (PST)
+From: Sang-Heon Jeon <ekffu200098@gmail.com>
+To: Alex Deucher <alexander.deucher@amd.com>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+ David Airlie <airlied@gmail.com>, Felix Kuehling <Felix.Kuehling@amd.com>,
+ Simona Vetter <simona@ffwll.ch>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
+Subject: [PATCH 1/2] drm/amdgpu: remove unused doorbell_ida
+Date: Thu, 17 Dec 2026 00:17:57 +0900
+Message-ID: <20261216151801.418652-2-ekffu200098@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261216151801.418652-1-ekffu200098@gmail.com>
+References: <20261216151801.418652-1-ekffu200098@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS7PR12MB8371:EE_|PH7PR12MB6859:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5ce97f09-791d-4630-032f-08df5bafa711
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|23010399003|1800799024|7416014|376014|11063799006|56012099006|6133799003|261009223027099003|22082099003|18002099003|261021121427099003|261026121527099003|261022105027099003|261021123027099003|261026140227099003|261028144727099003|261021135927099003|261102123227099003|10067099003;
-X-Microsoft-Antispam-Message-Info: ywi6XzleH6U8NhaTRRC6uITnveas4zUl4WziZUDaDZsntwpqXtiohUpbupFuAXvDm5M9s6LR+NwOOg+pt14quw29OGUZ9eoOIOBqNbot6vAyd01UXKyEmFSPICtLJKN9NQIMX3hKazgs6h8uDq9B5Ci6xq4slzLTF1o4gDgdghUhQ97eivdXWRcfxUosJN72vb+o53cnQxdxMXyzNjug6zwl73OSFQ0GBndJAAfsKsmxxId9UO4nF3EPc4wq1lHkM34bZFwckffQBEQCX44dH8ZSg+evdhp6X5vaP4LpNimmDd0trL8086h0gIlJPo/sWMAx7TmWhPMuERB01JBw5SLMuIvDQaDnPZX9oVjRT2hQ99ZNm9uxN6jnNsiM9PK98154BP+nKpPczpQlWaXGh1FbSzPyL27/8bQz13PQZBNRLyCl50ffsDYm42g6H/9sVdH6YSwQT9VG2rAttwZbXqLAR5MCnvxVUUVHPjHquZ/xiGl8nlCfSe4YegdS1OWIjfV2vyzQQcmyYCTOxTcpkNh0nZRkrWDOSthudYckot6hYea0oquwhylm7HOLBYWXLwvdAJQ6A1N/WfJR3M2rRq9ZZOAj6Cd8xzk3xnxb2xmn6yyMba5ELNE9m3OzttqWcERx7DGc7buIKwTmW4EMpErInxMa6i17HPlrkvLIJUo=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:DS7PR12MB8371.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(11063799006)(56012099006)(6133799003)(261009223027099003)(22082099003)(18002099003)(261021121427099003)(261026121527099003)(261022105027099003)(261021123027099003)(261026140227099003)(261028144727099003)(261021135927099003)(261102123227099003)(10067099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?enFVdkpXZlYxNCtVS2RKdW5rMDBjTm5RTUhoSkR1c3B4ellzYVhockdRS0gy?=
- =?utf-8?B?YzVmQk84UDdoZVBoWGlGem5WZC9TZkNWbDd2dVdSNWw5QktCbEhKY1hhdWt4?=
- =?utf-8?B?dFhMd2tLb0JZdmxCKzFtMkNiTElqR1ZESDR3bTN3UW5QRW9UUHdjRGRmdU9Q?=
- =?utf-8?B?TzA1UGduMlgwZXh1ekxpWm82YmZUMTZlZG9Dc09IYTNybk1lYUZCVU1pb1cv?=
- =?utf-8?B?alVOcFpaZnpvMmFKM2Y0WTVXVEdsK0gxbjFTbVZSM0dnZXN3L3ZVVHFyOFRR?=
- =?utf-8?B?T0pWS3h2K3JQSElrZlVITUV3UGtxYzI2eHdwWGpCa1JhbHlBZ29xUElQMlNp?=
- =?utf-8?B?KzkwVnV0cm9LejZkL2tpd0wzdUhXUThORGVuSnFZNkk2U0VmZVFDUW0wQ2Rj?=
- =?utf-8?B?WlhGMlNVc0lUVDk3ekloN3UwTTZqa2hBdzAyK0xvYlI1YWtDZmNPcmJONTBp?=
- =?utf-8?B?emsxYXpob3kxbDFGOEJiWWlMalBYYktsMHRkM3o5MmFNa1FQKzdWbHR0VmVO?=
- =?utf-8?B?K3A0WDZ1cGJpYW9JNkJ1V0h1ZERPaEtFT3F3Z2p4QnEyYm10RTNvWkdmYVor?=
- =?utf-8?B?a2NTcGRPUUlRRzBOcW5CMldUMjcweE9wb0JsSVRoV1VPV0l6N1B2NGcrUEYv?=
- =?utf-8?B?NktRbjF0L29iRkZ5WExsc3NvRURkczJFVUpJM0YrOFUybU5sWkdmeUhNaGZR?=
- =?utf-8?B?TW9JeW05ajVVaVFJRFpGaDlMcTIybUhmU0ljTm0xNWVORURjTlUyejYreSt1?=
- =?utf-8?B?WnlkUGtoVGdGOVJvSWhya2NTQ1o1N1p6emtScmJPOVliSGNSMkhHQW1UcCth?=
- =?utf-8?B?S3dualFSTDdHVVd4ZmNvNUQ1RlNXOTRGZ3BzTlRzZ2xCYmd1Y0RqVXhiajcr?=
- =?utf-8?B?Vm1lTENVbmIrai9rSmdXSURWdWRpY3hjWVhQUHU1Vmw5YTEyczdnNWJlRFZt?=
- =?utf-8?B?MTNaR1E3eTFPZWZ5SUZNY2poc1FxKzVqVElITm1TRjBaOHZialJvcGlSb01W?=
- =?utf-8?B?Y0tMTlJtVFRRcGVUSXk3U3RmbFRkLytienM4M1ZNcWZCYUFnd01obmtGUmNy?=
- =?utf-8?B?NC85U2tHZlh4dUhIWHZqeWgxaE10cEtQb2VKNk5md0I4YVpoRXE2TU13dC9q?=
- =?utf-8?B?OVlkOE01L3FnWFNjOFM3c0lmZkVpS0Fkd2JDbzJLZFBGYTBENWErbm1IdmI0?=
- =?utf-8?B?YUttSDJsRkZtR21oQUZEeXUzQXdHUm5XTitxeG9VeHU0NlMvZndoNUd6dUdl?=
- =?utf-8?B?NWYzZVNPMmpWN09XWVMxZ1BTaDV2aUlaZ3hpb3NncTM2SDk5cktZZ21pWGFh?=
- =?utf-8?B?Z1cvV0tCT280RTFHVEVTanRBcGY4N1BxNmIySU95MzZLKy90OUNLNGxOdi9a?=
- =?utf-8?B?ME9NNUQ4NzlWT1krSUNWKzE2b1hOb0pYcHFjRVVOcDhsb3lhRkZHZ05VeEMw?=
- =?utf-8?B?TjZXRDdnQlpYVmFqK2Npd3lSMGRXTHY5SjdKZFo0MzNDS1VIQ0ZzRzdhWUZu?=
- =?utf-8?B?Vk5naTE1N1Z1eU1iOEFMTHZTaTkwa3dUaFhPcmtrTm5WaXZtRHRvckpXazdO?=
- =?utf-8?B?WWRpTHZwdGpMRzhkckZqaG9LQ0RHS2t1dUJWYmI0OGQ1ZFFweVVsWVEyZ1N1?=
- =?utf-8?B?K0swWTh5cHpUcGxRT3AvaUpBakdmbWttaUFjNisxK0d6SWRZeVY3ZFpZdlRE?=
- =?utf-8?B?RDlRQXY3K1dQVUFqVU4raUlXZnNRT1ZxdytFSFE5aXhzMjQrN2JTODBRc1F0?=
- =?utf-8?B?UTE2WVpLYUNEK29tRHRYYTRzamVUTlVYZ256L2ZNSGdDY3F4NlZaZnQ0V2tF?=
- =?utf-8?B?V0Y1dUt6dXo4blRDMDgvUzZiNkFnNEpoWjFqd3orVUs5NEE0a3B3R2VzYmJh?=
- =?utf-8?B?THMyRk1rY2pHN05sc0JXbEN6aDlPaXBFY1pGbHgwWnZTMVhnZHZQeTVtejJP?=
- =?utf-8?B?YWZSVUk4NWtlNnovdGtNK2VSR2xZMXIwWFR5Y21SdENFeCt0NzBtRzUxL2I2?=
- =?utf-8?B?M0hwT2JuM3l4WG5zb2VGNWMwY3o5dlViMG5xM1FhNk1zUTZnRXQ3WkpTSktV?=
- =?utf-8?B?bnl5SFNEbFZhUmtaU3VGSkJjeFBOZDZBWExINmV3YVJQV2EzUjNDaGQxQTFM?=
- =?utf-8?B?SWdmRFlqM21Ua2t2cEJYWDBlbkFrVEFINnVzbkJXWEd2YXhVNlhRUCsrSnFi?=
- =?utf-8?B?b1UxdTFQc1RkKzVqeFBZQm1Mb1FFYVZCbXV4YzlhclhDaXZmdGZsdlVZU3U2?=
- =?utf-8?B?UU81N0tSWkNtclNseTNPNlZxY3BLVlF1akV6bDNBcjJhVzBJSnAyaHN4SHcr?=
- =?utf-8?Q?oZLsvp9MRe2i4oclXI?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5ce97f09-791d-4630-032f-08df5bafa711
-X-MS-Exchange-CrossTenant-AuthSource: DS7PR12MB8371.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 20:03:29.2370 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 6fNY/7Gdc0C+ctK17oSrX7E0m//3/BdAqvYt2GgaNOovwUJLJIpLAcQKasVlT9fQ
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB6859
+Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Thu, 17 Dec 2026 08:05:59 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -155,124 +86,114 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-PG_folio is used to mark every page of a rmappable folio, except hugetlb
-folios. hugetlb folios have their own rmap handling code, so PG_folio is
-not set to keep the code separate from normal rmap code.
+Since commit 664c3b03f9ca ("drm/amdgpu: cleanup MES process level
+doorbells") and commit 2105a15a2046 ("drm/amdgpu: use doorbell mgr for kfd
+process doorbells"), doorbell_ida and max_doorbell_slices in struct
+amdgpu_mes and struct kfd_dev are unused.
 
-For PG_folio accessors, only PageFolio() and __SetPageFolio() are added,
-since PG_folio is only set at folio allocation/initialization time and
-cleared via ->flags.f directly when the folio is freed to buddy. For folio,
-folio_test_rmappable() is added instead of folio_test_folio() to avoid
-confusion.
+So remove them.
 
-Signed-off-by: Zi Yan <ziy@nvidia.com>
-To: David Hildenbrand <david@kernel.org>
-To: Zi Yan <ziy@nvidia.com>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: "Liam R. Howlett" <liam@infradead.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
-Cc: Nico Pache <nico.pache@linux.dev>
-Cc: Ryan Roberts <ryan.roberts@arm.com>
-Cc: Dev Jain <dev.jain@arm.com>
-Cc: Barry Song <baohua@kernel.org>
-Cc: Lance Yang <lance.yang@linux.dev>
-Cc: Usama Arif <usama.arif@linux.dev>
-Cc: Kiryl Shutsemau <kas@kernel.org>
-Cc: linux-mm@kvack.org
-Cc: linux-kernel@vger.kernel.org
+No functional change.
+
+Signed-off-by: Sang-Heon Jeon <ekffu200098@gmail.com>
 ---
- include/linux/page-flags.h | 22 +++++++++++++++++++++-
- mm/huge_memory.c           |  1 +
- mm/internal.h              | 11 +++++++++--
- 3 files changed, 31 insertions(+), 3 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_mes.c | 3 ---
+ drivers/gpu/drm/amd/amdgpu/amdgpu_mes.h | 3 ---
+ drivers/gpu/drm/amd/amdkfd/kfd_device.c | 2 --
+ drivers/gpu/drm/amd/amdkfd/kfd_priv.h   | 3 ---
+ 4 files changed, 11 deletions(-)
 
-diff --git a/include/linux/page-flags.h b/include/linux/page-flags.h
-index 0da1f1ec2e230..0abc933fdb45b 100644
---- a/include/linux/page-flags.h
-+++ b/include/linux/page-flags.h
-@@ -101,7 +101,7 @@ enum pageflags {
- 	PG_owner_2,		/* Owner use. If pagecache, fs may use */
- 	PG_arch_1,
- 	PG_reserved,
--	PG_folio,		/* Do not use: reserved for folio identification */
-+	PG_folio,		/* Page belongs to an rmappable folio */
- 	PG_private_2,		/* If pagecache, has fs aux data */
- 	PG_reclaim,		/* To be reclaimed asap */
- 	PG_swapbacked,		/* Page is backed by RAM/swap */
-@@ -571,6 +571,26 @@ FOLIO_FLAG(swapbacked, FOLIO_HEAD_PAGE)
- 	__FOLIO_CLEAR_FLAG(swapbacked, FOLIO_HEAD_PAGE)
- 	__FOLIO_SET_FLAG(swapbacked, FOLIO_HEAD_PAGE)
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.c
+index 9ff3c1dd4842..f9379029d9a1 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.c
+@@ -144,7 +144,6 @@ int amdgpu_mes_init(struct amdgpu_device *adev)
  
-+/*
-+ * PG_folio is set on every page of a non-hugetlb rmappable folio at folio
-+ * allocation/initialization and cleared when freed to buddy allocator.
-+ * hugetlb folios and zero folios (order-0 or huge) do not have it.
-+ */
-+static __always_inline bool PageFolio(const struct page *page)
-+{
-+	return test_bit(PG_folio, &PF_ANY(page, 0)->flags.f);
-+}
-+
-+static __always_inline void __SetPageFolio(struct page *page)
-+{
-+	__set_bit(PG_folio, &PF_ANY(page, 1)->flags.f);
-+}
-+
-+static __always_inline bool folio_test_rmappable(const struct folio *folio)
-+{
-+	return test_bit(PG_folio, const_folio_flags(folio, FOLIO_HEAD_PAGE));
-+}
-+
- /*
-  * Private page markings that may be used by the filesystem that owns the page
-  * for its own purposes.
-diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-index 9bb4b7bb37ef8..dfa0ad8f524be 100644
---- a/mm/huge_memory.c
-+++ b/mm/huge_memory.c
-@@ -3861,6 +3861,7 @@ static void __split_folio_to_order(struct folio *folio, int old_order,
- 		 */
- 		new_flags.f |= data_race(folio->flags.f) &
- 				((1L << PG_referenced) |
-+				 (1L << PG_folio) |
- 				 (1L << PG_swapbacked) |
- 				 (1L << PG_swapcache) |
- 				 (1L << PG_mlocked) |
-diff --git a/mm/internal.h b/mm/internal.h
-index 23c6b6d19b6af..eba5cff203763 100644
---- a/mm/internal.h
-+++ b/mm/internal.h
-@@ -822,8 +822,15 @@ static inline struct folio *page_rmappable_folio(struct page *page)
- {
- 	struct folio *folio = (struct folio *)page;
+ 	adev->mes.adev = adev;
  
--	if (folio && folio_test_large(folio))
--		folio_set_large_rmappable(folio);
-+	if (folio) {
-+		int i;
-+
-+		for (i = 0; i < folio_nr_pages(folio); i++)
-+			__SetPageFolio(folio_page(folio, i));
-+
-+		if (folio_test_large(folio))
-+			folio_set_large_rmappable(folio);
-+	}
- 	return folio;
+-	ida_init(&adev->mes.doorbell_ida);
+ 	spin_lock_init(&adev->mes.queue_id_lock);
+ 	mutex_init(&adev->mes.mutex_hidden);
+ 	mutex_init(&adev->mes.dbgext_lock);
+@@ -302,7 +301,6 @@ int amdgpu_mes_init(struct amdgpu_device *adev)
+ 				      &adev->mes.hung_queue_db_array_gpu_addr,
+ 				      &adev->mes.hung_queue_db_array_cpu_addr);
+ 
+-	ida_destroy(&adev->mes.doorbell_ida);
+ 	mutex_destroy(&adev->mes.mutex_hidden);
+ 	return r;
  }
+@@ -338,7 +336,6 @@ void amdgpu_mes_fini(struct amdgpu_device *adev)
+ 	if (adev->mes.use_rs64mem)
+ 		amdgpu_mes_rs64mem_fini(&adev->mes);
  
-
+-	ida_destroy(&adev->mes.doorbell_ida);
+ 	mutex_destroy(&adev->mes.mutex_hidden);
+ 	mutex_destroy(&adev->mes.dbgext_lock);
+ 	mutex_destroy(&adev->mes.dbgext_drain_lock);
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.h
+index b29633ede051..d87315f6a153 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.h
+@@ -79,8 +79,6 @@ struct amdgpu_mes {
+ 
+ 	struct mutex                    mutex_hidden;
+ 
+-	struct ida                      doorbell_ida;
+-
+ 	spinlock_t                      queue_id_lock;
+ 
+ 	uint32_t			sched_version;
+@@ -89,7 +87,6 @@ struct amdgpu_mes {
+ 	bool                            enable_legacy_queue_map;
+ 
+ 	uint32_t                        total_max_queue;
+-	uint32_t                        max_doorbell_slices;
+ 
+ 	/* GFX11 usermode queue oversubscription notify timer */
+ 	atomic_t                        userq_hw_queue_count;
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_device.c b/drivers/gpu/drm/amd/amdkfd/kfd_device.c
+index 2200f5c7c38d..b418c2f3c65c 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_device.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_device.c
+@@ -515,7 +515,6 @@ struct kfd_dev *kgd2kfd_probe(struct amdgpu_device *adev, bool vf)
+ 
+ 	mutex_init(&kfd->doorbell_mutex);
+ 
+-	ida_init(&kfd->doorbell_ida);
+ 	atomic_set(&kfd->kfd_processes_count, 0);
+ 
+ 	return kfd;
+@@ -1008,7 +1007,6 @@ void kgd2kfd_device_fini(struct kfd_dev *kfd)
+ 		kfd_cleanup_nodes(kfd, kfd->num_nodes);
+ 		/* Cleanup common/shared resources */
+ 		kfd_doorbell_fini(kfd);
+-		ida_destroy(&kfd->doorbell_ida);
+ 		kfd_gtt_sa_fini(kfd);
+ 		amdgpu_amdkfd_free_kernel_mem(kfd->adev, &kfd->gtt_mem);
+ 		mutex_destroy(&kfd->profiler_lock);
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_priv.h b/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
+index 4950a8b9d162..59a67a35870f 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
+@@ -371,9 +371,6 @@ struct kfd_dev {
+ 	/* Compute Profile ref. count */
+ 	atomic_t compute_profile;
+ 
+-	struct ida doorbell_ida;
+-	unsigned int max_doorbell_slices;
+-
+ 	int noretry;
+ 
+ 	struct kfd_node *nodes[MAX_KFD_NODES];
 -- 
 2.53.0
 
