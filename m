@@ -2,43 +2,94 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3AD4606A326
-	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 03:21:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 995CD606A324
+	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 03:52:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kn77jp5V
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FleJfBGo
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3AB6010EDF8;
-	Wed, 16 Dec 2026 03:21:16 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id AD35710EDF8
- for <amd-gfx@lists.freedesktop.org>; Wed, 16 Dec 2026 03:21:09 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 184EC10E2B7;
+	Wed, 16 Dec 2026 03:52:53 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DF03E10E2D9;
+ Wed, 16 Dec 2026 03:52:46 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 7605A62095;
- Wed, 16 Dec 2026 03:21:08 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 170FF1F00936;
- Wed, 16 Dec 2026 03:21:08 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id C776344D14;
+ Wed, 16 Dec 2026 03:52:46 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+ t=1797393166;
+ b=BLaJIwjnbcw4UbJsZwEFf2zgkGAwOdLZyvDGAI95qXPiPp+R+0sL7pZ1IjDeLVjbH6GC
+ PXsvBcgdOTuZcY6cZKwpIY8PHMVbkcfwzIR95G72XwTt4biXkkAbicKxSTyyqhp7MQ24P
+ HRf7LNKqzXVRvyNRtMtq+axteg43RBwnC4n0GYhh09+mwbdIMhtgE1Vro9tR9inHPZgAl
+ 8n/m1TLcSWUj0mg7EqlpLObWcsRuIa9xn1X9NYW+EbV4vBMxpZ1ez6k8cOKfYjfdE11/L
+ tyFtdCIlYOXgGEfzTGaYvZfkWg7prqI1E1ZJxQTboRmPDjsMZoz3z477NkWvjVeKerw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+ c=relaxed/relaxed; t=1797393166;
+ h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+ Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+ Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+ X-Original-From:Reply-To;
+ bh=4sz4LC3+sKM17xBrgKPGWynatFmxI8Qu4DM6mb/0tLU=;
+ b=TPuzFv7L/TKrjvtvOKd80sNVAABDIImHa8Y/tkP2uTx06JlXu+a9KKKxX7y3RQjG34Ua
+ Q/cbJz4DEhPFH3yg1BgPrnm6dwzfTBpAOs3o1dBKK5ZcBiIM8vdpntCrRuRX5yY2t79yS
+ UNj3ptVTlIAvZNRO06SS5rP2noTw3kvJj7jtjNaM5mWHdsi8XZFKOE6w1QcGmSEtJK0Bt
+ wmy9gDAfLqIbYopf4E9KU40weZxG2usKFR5RUWWRk3Y0RxvOpJ9KaUCg304iwe4mu6Pj/
+ baF2xJCt7NQXbBxTtiSsdB8KMErz3JsqQRuT55LNmzd8AP9VNqzadWQJmGwjWunGluA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+ arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+ (No client certificate requested)
+ by smtp.kernel.org (Postfix) with ESMTPS id D43531F00936;
+ Wed, 16 Dec 2026 03:52:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797391268;
- bh=3A327bYMCJXdPtNxX9kvpXMtCHuapLSUeBqZoTdvsp4=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=Kn77jp5VPN4BpATvK2Vf0/hLpjVv2Igw5P9hlzshZ+BlKdsQcx5G8qiK/ZHZEwAHi
- A47fE3B9jl5BpH1rzItm34tksPd9IEcla3YMTUK1Cfm9M9AA/nE/VWDW599KPr2rAX
- ySLgh+IDN3SINiMh88bjlO1ZqZsmvJHefA8uBMzHeHe4S4HiwT6zb7n9vk60paQblO
- KE9Mns1YtJdHXCnQufOci3mnr5ZnPmm6+ykaHYJb7uhtzau63/5oH4WMca9nqhVtPp
- f+sBlBDHNx/RpZMyHra8rysxoQAiSgKLtJgSRywmQnoX1UKSox2fsvLNAznQQJXxCz
- UYtYFp2JhrATg==
-Message-ID: <sashiko-outbox-271949@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] drm/amdkfd: only format the runlist dump when debug
- output is enabled
-To: "Perry Yuan" <perry.yuan@amd.com>, amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261216031529.1186457-1-perry.yuan@amd.com>
-References: <20261216031529.1186457-1-perry.yuan@amd.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+ s=k20260515; t=1797393166;
+ bh=4sz4LC3+sKM17xBrgKPGWynatFmxI8Qu4DM6mb/0tLU=;
+ h=From:Subject:Date:To:Cc:Reply-To;
+ b=FleJfBGoso2rq1ZRciZTf9LtUHj21J8j4L4ePjZ1Jmd5CZp0h3Z2JwJBHIXLO7aW6
+ nWWW/rHf08VxERc3CuIS08t7UDxJ6quzXzGfeYEFyIzFycCVmhd83yjnsxTycgavn+
+ gaWMUyhr4yeAYZL33R05sgxnJS9B5vqUwkoGLf3dRXPuwplSXR5sHM7m/Fh07nrGJW
+ 8OD5e54TSdeAEBz2Xy4LLMTNGbtAJ8Mtb9EtQyrm3/1bou+e1Gw3bvWMazscvJIxEO
+ wu+yPtr+Mf2cZEgy6feNYlAGv9PDJasgABPDMvl3s8iZ7Pl1F9bamI/4WNawjMmKzo
+ ubaHTw2g3/RwA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+ by lkml.kernel.org (Postfix) with ESMTP id 39488544CA;
+ Wed, 16 Dec 2026 03:52:45 +0000 (UTC)
+From: Joshua Horne via B4 Relay <devnull+hornejd.etsu.edu@kernel.org>
+Subject: [PATCH v6 0/5] drm/amd/pm: overdrive support for smu8 (Carrizo/Stoney)
+Date: Tue, 15 Dec 2026 22:50:08 -0500
+Message-Id: <20261215-smu8-overdrive-v6-0-0182380f79f6@etsu.edu>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 03:21:07 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WRy07DMBBFf6XyGiOP36kqxH8gFk48pqZNU+zEA
+ lX9d5xUgtKK5ZXm3BmdOZGMKWIm69WJJCwxx+FQg35YkW7rDm9Io6+ZcMY1AAia+8nSoWDyKRa
+ kkjPrhFHaK0MqdEwY4udS+PJ6yXlq37Eb55Z5YhvzOKSvZWOBee7f8gKUUaNFYKb1oXPNM455e
+ kQ/kbm7iF+aM3VHi0pLbRvmHIBGc0PLKxrYHS0rzWUwEMB5EO6GVtf0/W5VadQmCNM0jHN2RZ8
+ vWhJ+TFX3eHFFeszZLbrXq83fo3K339H9MOymI61yaeEUqETLvGJd9aZ/yp9mwa3LSLuh7+NYH
+ ynBglfBylaBE8Gy1mhtHFYxtgGPYJ3Ctqlnnb8BwyovcA0CAAA=
+X-Change-ID: 20261113-smu8-overdrive-4208a3756d57
+To: Alex Deucher <alexander.deucher@amd.com>, 
+ Kenneth Feng <kenneth.feng@amd.com>
+Cc: =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ =?utf-8?q?Timur_Krist=C3=B3f?= <timur.kristof@gmail.com>, 
+ Lijo Lazar <lijo.lazar@amd.com>, Melissa Wen <mwen@igalia.com>, 
+ amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, Joshua Horne <hornejd@etsu.edu>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797393164; l=7087;
+ i=hornejd@etsu.edu; s=20261109; h=from:subject:message-id;
+ bh=pqxAfac+B/4HcfYUHWlhggzCIlROdfyBGTImUU6B1R0=;
+ b=q2zmiHWiToXmbs1GnTOIGfBjETaNz6XY+yVnf4ByGyOo4VW+mWPLp5GvfTYRML01xH93HdDSD
+ njGWr+MX7m8BEeeTLXGChvyegjHOxLAtjYWPIvIb+GbvcBVydZfywk9
+X-Developer-Key: i=hornejd@etsu.edu; a=ed25519;
+ pk=HNOtiwerBbrJhfhzLHLxj3GDsUH9udRXflqnaI8sQmQ=
+X-Endpoint-Received: by B4 Relay for hornejd@etsu.edu/20261109 with
+ auth_id=1469
+X-Original-From: Joshua Horne <hornejd@etsu.edu>
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -48,42 +99,149 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
+Reply-To: hornejd@etsu.edu
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] drm/amdkfd: missing Fixes trailer for commit c53d678cad30
---
+This series implements pp_od_clk_voltage for the smu8 backend, so the
+graphics DPM levels of Carrizo and Stoney can be underclocked and
+undervolted, or overclocked where the VBIOS declares an overdrive
+limit. It uses the existing smu7 format, so no new interface is added,
+and stays behind PP_OVERDRIVE_MASK.
 
-commit 8f4628299c92af9970d0ce65ce871c21dc702afc
-Author: Perry Yuan <perry.yuan@amd.com>
+smu8 uploads two voltages per graphics DPM level: GfxVid from
+vdd_gfx_dependency_on_sclk and GnbVid from vddc_dependency_on_sclk.
+The series only edits GfxVid. On the A10-8700P, editing it moves the
+VDDGFX voltage the SMU reports (SMUSVI_GFX_CURRENTVID); the BKDGs
+(50742, 55072, table 9) put VDDGFX on its own SVI2 port, separate from
+VDD and VDDNB. GnbVid keeps its VBIOS value. The allowed range is the
+GfxVid range of the enabled VBIOS levels, so nothing goes above the
+highest stock graphics voltage.
 
-> drm/amdkfd: only format the runlist dump when debug output is enabled
->
-> Since commit c53d678cad30 ("drm/amdkfd: Clean up debug runlist printing")
-> the runlist dump is formatted with scnprintf() on every runlist
-> submission, even when the debug message is disabled.
->
-> Use print_hex_dump_debug(), which only does the work if the message is
-> enabled. The output keeps 8 dwords per line, but the line prefix changes
-> from a dword index to a byte offset.
->
-> Signed-off-by: Perry Yuan <perry.yuan@amd.com>
+Of the other APU backends with overdrive, cyan_skillfish also edits the
+voltage (OD_VDDC); smu10 (Raven/Picasso), renoir, vangogh, yellow_carp,
+smu_v13_0_4, smu_v13_0_5, smu_v14_0_0 and smu_v15_0_0 allow clock edits
+only. I can send a clock-only version if that is preferred.
 
-[Severity: Low]
-This fixes the unconditional scnprintf() formatting regression introduced
-by commit c53d678cad30 ("drm/amdkfd: Clean up debug runlist printing"),
-which is already mentioned in the commit message.  Should this include:
+The series applies on top of "drm/amd/pm: keep smu8 sclk level lookups
+within the table" [1], which is a fix on its own. Patch 1 fixes the
+existing clock table upload and does not depend on the rest. Patch 2
+keeps the level lookups within the levels the SMU enables, which
+matters once overdrive can lower those levels.
 
-  Fixes: c53d678cad30 ("drm/amdkfd: Clean up debug runlist printing")
+Known limitation: DCE 11.0 reads the sclk levels only once, so after a
+large underclock its bandwidth calculations still assume the VBIOS
+clocks. smu7 and vega10 overdrive have the same issue on DCE 11.2/11.22
+(Polaris, VegaM) and DCE 12.0 (Vega10); the fix belongs in DC.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216031529.1186=
-457-1-perry.yuan@amd.com?part=3D1
+If the clock table upload after a commit fails, the driver keeps the
+table the SMU has and the commit stays pending until a later power
+state readjustment uploads it. "c" still reports success then, as with
+smu7 and vega10 overdrive: power_state_management() ignores the result
+of phm_set_power_state().
+
+Tested on an A10-8700P (ASUS X555DA) with the stock firmware and v2 of
+[1], on a kernel with KASAN, UBSAN and lockdep: underclocking,
+undervolting, invalid input, a commit racing another writer's edits, a
+failed upload (injected), and S3; the SMU enables six of the eight VBIOS
+sclk levels, and traced SMU messages never named a level it had not
+enabled. This VBIOS sets no overdrive limit; with firmware patched to
+set one and to enable all eight levels, the top level ran at 847 MHz
+instead of 800 under a short GPU load. Stoney is untested; Tested-by
+from Stoney owners would be welcome, or the series can be limited to
+CHIP_CARRIZO.
+
+Changes in v6 (after the Sashiko review of v5):
+- 4/5: if the clock table upload fails, restore the dependency tables,
+  leave the power states as they are, and still finish the power state
+  readjustment (Sashiko)
+- 4/5: cache U32_MAX instead of 0, so that SclkHardMin is always sent
+  again after an upload; no visible effect with current callers
+  (Sashiko)
+- 3/5, 4/5: drop comments that repeat the code
+- Cover: describe a failed upload and name the tested firmware
+
+Changes in v5 (after the Sashiko review of v4):
+- New 1/5: check the PLL divider lookups of the clock table upload
+  (Sashiko)
+- New 2/5: search only the sclk levels the SMU enables, so a lookup
+  never selects a level the SMU does not enable (Sashiko)
+- 3/5: keep overdrive disabled if the SMU's sclk level count is invalid
+  (Sashiko)
+- 4/5: refuse an edit whose PLL lookup fails instead of keeping the
+  unrounded clock (Sashiko)
+- 4/5: check only the enabled levels on commit, so that the VBIOS clocks
+  of the other levels no longer block a commit, and refuse a changed
+  clock equal to one of them (Sashiko)
+- 4/5: never send a SoftMin level above the SoftMax level for the
+  bootup clock (Sashiko)
+- 4/5: keep a commit pending if the clock table upload fails
+- 5/5: say in the kernel-doc that there is no mclk range or "m" command
+- Based on [1]; the cover lists it as a prerequisite so that tools
+  apply it first
+
+Changes in v4 (after the reviews of v3 by Timur Kristóf and Sashiko):
+- Dropped v3 1/4, which moved smu8_populate_umdpstate_clocks(); 2/3
+  declares it instead (Timur)
+- 1/3: read the levels once, after the first clock table upload, so a
+  resume keeps the user's settings (Sashiko)
+- 2/3: upload the levels as checked by the commit, not later edits
+  (Sashiko)
+- 2/3: name the dependency on [1]; explain why two levels cannot share
+  a clock (Sashiko)
+- 2/3: drop the claims that a level switches to its new clock the next
+  time the GPU enters it and that no other backend forces a level
+  change (Timur)
+- 3/3: drop the same claim from the kernel-doc (Timur)
+- 3/3: say in the kernel-doc that a clock is rounded down
+- Cover: what GfxVid and GnbVid drive, which other APUs have overdrive
+  (Timur), and which DCE versions share the known limitation
+- 1/3, 2/3, 3/3: corrected and trimmed comments and commit messages
+
+Changes in v3:
+- Sent the lookup fix (v2 1/5) on its own [1]
+- 3/4: removed two redundant comments
+- Rebased onto amd-staging-drm-next
+
+Changes in v2 (only 4/5 was resent [2], after the Sashiko review):
+- 4/5: resend SclkHardMin after a commit
+- 4/5: keep the exact clock for a level's VBIOS clock and the OD_RANGE
+  limits
+
+I used an AI coding assistant (Claude Code) for this series. It wrote
+the code, the changelogs and a draft of this letter, and wrote and ran
+the test scripts on my hardware. I reviewed the series and the test
+results, and I am responsible for it.
+
+[1] https://lore.kernel.org/amd-gfx/20261210-smu8-sclk-lookup-fix-v2-1-4e80d50c1116@etsu.edu/
+[2] https://lore.kernel.org/amd-gfx/179481705669.12281.9149615824591242380@etsu.edu/
+v5: https://lore.kernel.org/amd-gfx/20261215-smu8-overdrive-v5-0-e67f37990220@etsu.edu/
+v4: https://lore.kernel.org/amd-gfx/20261210-smu8-overdrive-v4-0-24f71f1ad13a@etsu.edu/
+v3: https://lore.kernel.org/amd-gfx/20261205-smu8-overdrive-v3-0-46890aa116e7@etsu.edu/
+v1: https://lore.kernel.org/amd-gfx/20261113-smu8-overdrive-v1-0-763f07bdfca9@etsu.edu/
+
+---
+Joshua Horne (5):
+      drm/amd/pm: check the smu8 clock divider lookups
+      drm/amd/pm: keep smu8 sclk level lookups within the enabled levels
+      drm/amd/pm: show the smu8 overdrive sclk table
+      drm/amd/pm: allow editing the smu8 overdrive sclk table
+      drm/amd/pm: stop disabling overdrive on Carrizo and Stoney
+
+ drivers/gpu/drm/amd/pm/amdgpu_pm.c                 |   7 +
+ drivers/gpu/drm/amd/pm/powerplay/hwmgr/hwmgr.c     |   1 -
+ .../gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c    | 418 +++++++++++++++++++--
+ .../gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.h    |   9 +
+ 4 files changed, 403 insertions(+), 32 deletions(-)
+---
+base-commit: 64181d5f84b51a3f80b7667ae468891de18a5eb9
+change-id: 20261113-smu8-overdrive-4208a3756d57
+prerequisite-message-id: <20261210-smu8-sclk-lookup-fix-v2-1-4e80d50c1116@etsu.edu>
+prerequisite-patch-id: 6f06b1cdf712885fd75b99d6ffaf17a42d9d7455
+
+
