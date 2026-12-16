@@ -2,43 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90239606A31D
-	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 00:43:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87A57606A31D
+	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 00:45:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lscRw4cY
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EtfhJxwB
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2CBCC10E0D2;
-	Wed, 16 Dec 2026 00:43:27 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3077210E295;
+	Wed, 16 Dec 2026 00:45:05 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 200F810E760
- for <amd-gfx@lists.freedesktop.org>; Wed, 16 Dec 2026 00:43:21 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C7E0F10E295
+ for <amd-gfx@lists.freedesktop.org>; Wed, 16 Dec 2026 00:44:58 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 52404609F8;
- Wed, 16 Dec 2026 00:43:20 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E818D1F00936;
- Wed, 16 Dec 2026 00:43:19 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 12BDF609F8;
+ Wed, 16 Dec 2026 00:44:58 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC73C1F01562;
+ Wed, 16 Dec 2026 00:44:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797381800;
- bh=FRrF/WHChdVKS+gWafGJeayVfqbNsqgUWN+4vA0saps=;
+ s=k20260515; t=1797381897;
+ bh=XZvoDcaQh2GaJJ/lHEet9UZezV0ciAr0Sjfu3swzxpQ=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=lscRw4cYzl9lWTlvFMZMagnf0JiSNDTq0chYL6ykAz3LIKaAqzAXRn3yOSINlYs+c
- eMY3g3mxbUbvd7wOUBJco15vOKwyW7iNUbSz7m41dSI4KxLkSUPIS3U5qpTEzlIJF7
- p4bk1oftefYuEdtLjlRZWrCoysFFv+YwIXyy25lvpkXaFpEQEREDkEFIqikCfr+VDy
- UT4gHsc42BHyblobVCiKxQhr7iCMBAkZKZKwK/TCF1WqIfH8+Cffw00pXo3AlkfL4p
- 1AaZc27L1YWreHp95LeWajAWl157sg1cnGXe+uel0tomYVs5uYn7EZwUD2hCK6ARXJ
- gitOOsucjxs9A==
-Message-ID: <sashiko-outbox-271727@kernel.org>
+ b=EtfhJxwBTgpqtzJNZhBxJjWRQue4UYTrPGKL56qjotwLO1Ftmn2j9ffMfZauL3egn
+ XLRnhth1+OWnsGb7kj6xaVQfjzu6stvgQ8vvJ0o7GTP+E6Q37Jlm3tqycp2wo/sxr/
+ OlmbMO4YPMBCmMS0zds+kvs89E6tV1ELMoXLkUsEdmTUHtWpEWtjqpTtJ6nln8frSf
+ VhFeOVqKgSyGIhNhoth81O5TGoK6NJMJ2vIlX6/7MJVyPMAY5HSsWti9DpHh/STpeu
+ NSqQezIwWFT32aNqE3HKOKvx4TTdmJP23jYHtd8GOm1x8OGLufFYp/cZc08YVtAuej
+ ThIeKbrf673+g==
+Message-ID: <sashiko-outbox-271729@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 1/9] drm/amd/pm: add NVE slice power control
+Subject: Re: [PATCH v10 4/9] drm/amdgpu: add NVE common layer and firmware
+ loading
 To: "Ruijing Dong" <ruijing.dong@amd.com>, amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261216002138.3243686-2-ruijing.dong@amd.com>
+In-Reply-To: <20261216002138.3243686-5-ruijing.dong@amd.com>
 References: <20261216002138.3243686-1-ruijing.dong@amd.com>
- <20261216002138.3243686-2-ruijing.dong@amd.com>
+ <20261216002138.3243686-5-ruijing.dong@amd.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 00:43:19 +0000
+Date: Wed, 16 Dec 2026 00:44:57 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -57,223 +58,176 @@ X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [Medium] drm/amd/pm: unlocked nve_slices update in smu_resume() races
-  with sysfs
-- [Low] drm/amd/pm: smu_nve_force_clk_levels() skips DPM_NVE check when
-  slice is off
-- [Low] drm/amd/pm: smu_hw_fini() runs NVE slice power-on rollback
-  during teardown
-- [Low] drm/amd/pm: smu_reset_nve_clk_limits() ignores unclamp errors
-  and clears state
-- [Low] drm/amd/pm: NVE soft clock limits desync on partial failure or
-  reset error
-- [Low] drm/amd/pm: smu_suspend() and smu_resume() desync NVE slice
-  state
+- [Medium] drm/amdgpu: missing NVE firmware header and payload bounds
+  checks
+- [Medium] drm/amdgpu: AMDGPU_HW_IP_NUM bump makes xcp_mgr kzalloc
+  order-6
+- [Medium] drm/amdgpu: AMDGPU_HW_IP_NUM doubles amdgpu_ctx slab and fini
+  atomic RMWs
+- [Low] drm/amdgpu: raw host-endian VRAM accesses in NVE fwlog and
+  update_addr
+- [Low] drm/amdgpu: amdgpu_debugfs_nve_fwlog_read() drops log entries on
+  -EFAULT
 --
 
-commit e116d98f19458de8314967c729f1e9ceb085ce58
+commit 69af80c74398f38644d187287fa0cc22f5b22977
 Author: Ruijing Dong <ruijing.dong@amd.com>
 
-drm/amd/pm: add NVE slice power control
+drm/amdgpu: add NVE common layer and firmware loading
 
-This commit adds amdgpu_dpm_set_nve_slices() to turn the NVE clock slices
-(base, ENC, DEC) on and off, along with pp_dpm_nveclk1..3 sysfs attributes
-to select their clock levels and SMU v15.0 helpers to map logical slices to
-PMFW clocks.
+This commit adds the device-wide NVE state, common helper layer, single-bun=
+dle
+firmware loading, powergating, interrupt handling, debugfs firmware log
+support, and the NVE hardware IP and ring types.
 
-> diff --git a/drivers/gpu/drm/amd/pm/swsmu/amdgpu_smu.c b/drivers/gpu/drm/=
-amd/pm/swsmu/amdgpu_smu.c
-> index e679b95a3bf37..22a38700df419 100644
-> --- a/drivers/gpu/drm/amd/pm/swsmu/amdgpu_smu.c
-> +++ b/drivers/gpu/drm/amd/pm/swsmu/amdgpu_smu.c
-
-[ ... ]
-
-> @@ -2245,6 +2248,12 @@ static int smu_hw_fini(struct amdgpu_ip_block *ip_=
-block)
->  	if (!smu->pm_enabled)
->  		return 0;
-> =20
-> +	if (smu->nve_slices.on) {
-> +		dev_warn(adev->dev, "NVE slices 0x%x on at hw_fini\n",
-> +			 smu->nve_slices.on);
-> +		smu_set_nve_slices(smu, smu->nve_slices.on, false);
-> +	}
-> +
->  	adev->pm.dpm_enabled =3D false;
-
-[Severity: Low]
-Should smu_hw_fini() suppress the power-on rollback in smu_set_nve_slices()
-during teardown?
-
-If a split turn-off powers off ENC/DEC, clears them from nve_slices.on, and
-then fails on AMD_NVE_SLICE_BASE, smu_set_nve_slices() turns the already
-disabled slices back on and reapplies cached soft clock limits right before
-smu_smc_hw_cleanup() and smu_reset_mp1_state().  Since smu_hw_fini() ignores
-the return value, teardown proceeds with ENC and DEC newly powered back on
-instead of leaving as many slices off as possible.
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_nve.c b/drivers/gpu/drm/am=
+d/amdgpu/amdgpu_nve.c
+> new file mode 100644
+> index 0000000000000..6048f4006f525
+> --- /dev/null
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_nve.c
+> @@ -0,0 +1,972 @@
 
 [ ... ]
 
-> @@ -2304,6 +2313,10 @@ static int smu_suspend(struct amdgpu_ip_block *ip_=
-block)
->  	if (!smu->pm_enabled)
->  		return 0;
-> =20
-> +	if (smu->nve_slices.on)
-> +		dev_warn(adev->dev, "NVE slices 0x%x on at suspend\n",
-> +			 smu->nve_slices.on);
+> +	fw_hdr =3D (const struct common_firmware_header *) adev->nve.fw->data;
+> +	version_major =3D le16_to_cpu(fw_hdr->header_version_major);
 > +
->  	adev->pm.dpm_enabled =3D false;
-
-[Severity: Low]
-Can smu_suspend() and smu_resume() desynchronize smu->nve_slices.on from
-hardware when suspend unwinds or thaws without powering down the ASIC?
-
-Unlike smu_hw_fini(), smu_suspend() only warns when smu->nve_slices.on is
-non-zero instead of turning the slices off.  If a non-S0ix suspend aborts
-and unwinds through amdgpu_device_ip_suspend_phase2(), smu_resume() clears
-smu->nve_slices.on to 0 even though the ASIC never powered down.
-
-If resume then stops before the NVE block turns slices back on, hardware
-slices remain on while smu->nve_slices.on is 0, so later turn-off calls in
-smu_set_nve_slices() compute send =3D=3D 0 and return 0 without messaging P=
-MFW.
-
-[ ... ]
-
-> @@ -2342,6 +2355,9 @@ static int smu_resume(struct amdgpu_ip_block *ip_bl=
-ock)
-> =20
->  	dev_info(adev->dev, "SMU is resuming...\n");
-> =20
-> +	if (!adev->in_s0ix)
-> +		smu->nve_slices.on =3D 0;
+> +	switch (version_major) {
+> +	case 1:
+> +		nve_hdr =3D (const struct nve_firmware_header_v1_0 *) adev->nve.fw->da=
+ta;
 > +
->  	ret =3D smu_start_smc_engine(smu);
+> +		NVE_LOAD_SS_INFO(&adev->nve, nve_hdr, sss, NVE_SUB_SYSTEM__SSS);
+> +		NVE_LOAD_SS_INFO(&adev->nve, nve_hdr, dss, NVE_SUB_SYSTEM__DSS);
+> +		NVE_LOAD_SS_INFO(&adev->nve, nve_hdr, ess, NVE_SUB_SYSTEM__ESS);
+> +		NVE_LOAD_SS_INFO(&adev->nve, nve_hdr, vpp, NVE_SUB_SYSTEM__VPP);
 
 [Severity: Medium]
-Can smu_resume() race with pp_dpm_nveclk1..3 sysfs accesses on
-smu->nve_slices during GPU reset?
+Can this read past the end of adev->nve.fw->data on a truncated firmware
+image?
 
-struct smu_nve_slices is documented as protected by adev->pm.mutex, which
-sysfs callers hold, but amdgpu_pm_dev_state_check() only checks
-amdgpu_in_reset() locklessly without adev->reset_domain->sem.  During GPU
-reset, smu_suspend() and smu_resume() run without adev->pm.mutex:
+amdgpu_ucode_validate() only checks fw->size =3D=3D le32_to_cpu(hdr->size_b=
+ytes)
+and does not enforce a minimum length for struct common_firmware_header or
+the 84-byte struct nve_firmware_header_v1_0.  A short binary whose leading
+size_bytes matches its file size passes validation and triggers out-of-boun=
+ds
+reads here.
 
-CPU0 (sysfs write)                   CPU1 (GPU reset)
-amdgpu_pm_dev_state_check()
-  amdgpu_in_reset() =3D=3D 0
-mutex_lock(&adev->pm.mutex)
-                                     smu_suspend()
-                                     smu_resume()
-                                       smu->nve_slices.on =3D 0
-                                       smu_smc_hw_setup()
-                                         ... -> smu_v15_0_init_nve_slices()
-                                           memset(table, 0, ...)
-                                           table->count =3D lvl[s]
-smu_nve_force_clk_levels()
-  min_mhz =3D dpm_levels[min].value
-  <-- reads 0 MHz before loop fills values
-                                           dpm_levels[j].value =3D clk[s][j]
-
-This data race can expose 0 MHz levels to sysfs reads or cause
-smu_nve_force_clk_levels() to cache a 0 MHz soft_min_mhz, which
-smu_set_nve_slices() then sends via SetSoftMinNve on every later turn-on.
-Taking adev->pm.mutex around the smu->nve_slices updates in smu_suspend()
-and smu_resume() avoids the race while preserving reset_domain->sem ->
-adev->pm.mutex lock order.
+Similarly, amdgpu_nve_setup_ucode() registers hdr->ucode_size_bytes without
+verifying that ucode_array_offset_bytes + ucode_size_bytes does not overflow
+and fits within adev->nve.fw->size, so amdgpu_ucode_init_single_fw() later
+passes those unchecked values directly to memcpy().
 
 [ ... ]
 
-> @@ -2660,6 +2676,78 @@ static enum amd_dpm_forced_level smu_get_performan=
-ce_level(void *handle)
->  	return smu_dpm_ctx->dpm_level;
->  }
-> =20
-> +/* PMFW rejects a max below the current min. */
-> +static int smu_nve_set_soft_freq(struct smu_context *smu, int slice,
-> +				 uint32_t min_mhz, uint32_t max_mhz)
-> +{
-> +	const struct pptable_funcs *funcs =3D smu->ppt_funcs;
-> +	uint32_t lowest =3D smu->nve_slices.table[slice].dpm_levels[0].value;
-> +	int ret;
-> +
-> +	ret =3D funcs->set_nve_soft_min(smu, slice, lowest);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret =3D funcs->set_nve_soft_max(smu, slice, max_mhz);
-> +	if (ret || min_mhz =3D=3D lowest)
-> +		return ret;
-> +
-> +	return funcs->set_nve_soft_min(smu, slice, min_mhz);
-> +}
+> +	/* Page is shared with FW; snapshot and validate before use. */
+> +	depth      =3D READ_ONCE(ctl->depth);
+> +	entry_size =3D READ_ONCE(ctl->entry_size);
 
-[Severity: Low]
-Can a partial failure in smu_nve_set_soft_freq() leave PMFW limits out of
-sync with soft_min_mhz and soft_max_mhz?
-
-If set_nve_soft_min(lowest) and set_nve_soft_max(max_mhz) succeed on an
-active slice with no prior limit, and the final set_nve_soft_min(min_mhz)
-fails, smu_nve_force_clk_levels() returns early without rolling back PMFW or
-updating soft_max_mhz[slice].  PMFW stays clamped to max_mhz while
-soft_max_mhz[slice] remains 0, so smu_reset_nve_clk_limits() later skips
-unclamping that slice when leaving manual mode.
-
-> +static int smu_nve_force_clk_levels(struct smu_context *smu,
-> +				    enum smu_clk_type clk_type, uint32_t mask)
-> +{
 [ ... ]
-> +	if (nve->on & BIT(slice)) {
-> +		ret =3D smu_nve_set_soft_freq(smu, slice, min_mhz, max_mhz);
-> +		if (ret)
-> +			return ret;
-> +	}
+
+> +	counts  =3D (uint16_t *)((char *)ctl + count_off);
+> +	msg_buf =3D (void __force __iomem *)((char *)ctl + data_off);
 > +
-> +	nve->soft_min_mhz[slice] =3D min_mhz;
-> +	nve->soft_max_mhz[slice] =3D max_mhz;
-> +
-> +	return 0;
-> +}
+> +	write_idx =3D READ_ONCE(ctl->wptr);
+> +	/* Pair with FW writes to slot data + counts before it advances wptr. */
+> +	dma_rmb();
+
+[ ... ]
+
+> +	while (read_idx !=3D write_idx) {
+> +		unsigned int n =3D READ_ONCE(counts[read_idx]);
 
 [Severity: Low]
-Does smu_nve_force_clk_levels() skip the SMU_FEATURE_DPM_NVE_BIT check when
-the slice is powered off?
+Should these firmware-shared fields in the VRAM-backed context BO use
+little-endian I/O accessors instead of raw host-endian READ_ONCE()?
 
-SMU_FEATURE_DPM_NVE_BIT is only checked inside smu_v15_0_set_nve_soft_min()
-and smu_v15_0_set_nve_soft_max().  When DPM_NVE is disabled in PMFW and the
-slice is off, a write to pp_dpm_nveclk1..3 succeeds and caches soft_min_mhz
-and soft_max_mhz instead of failing, causing smu_set_nve_slices() to retry
-and log a dev_warn() on every later slice turn-on without clearing them.
+msg_buf in the same BO is read via memcpy_fromio(), whereas ctl->depth,
+ctl->entry_size, ctl->wptr, and counts[read_idx] use plain READ_ONCE() (and
+struct amdgpu_nve_fw_log declares host-endian uint32_t fields instead of
+__le32).  On big-endian hosts, byte-swapped firmware metadata either fails
+validation with -EIO or causes small counts[read_idx] values to clamp to
+entry_size and copy trailing VRAM bytes to userspace.
 
-> +static void smu_reset_nve_clk_limits(struct smu_context *smu)
-> +{
-> +	struct smu_nve_slices *nve =3D &smu->nve_slices;
-> +	int i;
+In addition, amdgpu_nve_update_addr() performs a redundant raw 64-bit
+WRITE_ONCE() to cmd_ring_ctrl->fence_cpu_addr outside
+drm_dev_enter()/drm_dev_exit(), right after memset_io() already zeroed the
+context BO in amdgpu_nve_sw_init().
+
+[ ... ]
+
+> +	total =3D amdgpu_nve_fwlog_fetch(inst, fwlog_file->type, sub->bounce,
+> +				       min_t(size_t, size, AMDGPU_NVE_FW_LOG_SIZE));
+> +	up_read(&inst->adev->reset_domain->sem);
+> +	drm_dev_exit(idx);
+> +	if (total <=3D 0)
+> +		return total;
 > +
-> +	for (i =3D 0; i < SMU_NVE_NUM_SLICES; i++) {
-> +		if (!nve->soft_max_mhz[i])
-> +			continue;
-> +		if (nve->table[i].count)
-> +			smu_nve_force_clk_levels(smu, SMU_NVECLK1 + nve->slot[i],
-> +						 GENMASK(nve->table[i].count - 1, 0));
-> +		nve->soft_min_mhz[i] =3D 0;
-> +		nve->soft_max_mhz[i] =3D 0;
-> +	}
-> +}
+> +	if (copy_to_user(buf, sub->bounce, total))
+> +		return -EFAULT;
 
 [Severity: Low]
-Should smu_reset_nve_clk_limits() handle errors from
-smu_nve_force_clk_levels() before clearing soft_min_mhz and soft_max_mhz?
+Does this permanently discard the fetched log entries if copy_to_user()
+fails?  amdgpu_nve_fwlog_fetch() already advances sub->rptr before returnin=
+g,
+so a faulting userspace buffer loses those entries instead of leaving them
+readable on retry.
 
-When leaving manual mode while a slice is active, a failed unclamp is
-discarded without a warning (and SMU_RESP_CMD_FAIL logs nothing in smu_cmn),
-leaving PMFW clamped to the old manual limits while zeroing soft_max_mhz[i]
-prevents later performance-level transitions from retrying.
+[ ... ]
+
+> diff --git a/include/uapi/drm/amdgpu_drm.h b/include/uapi/drm/amdgpu_drm.h
+> index 894fca0a79cc9..002d85db0258a 100644
+> --- a/include/uapi/drm/amdgpu_drm.h
+> +++ b/include/uapi/drm/amdgpu_drm.h
+> @@ -959,7 +959,15 @@ struct drm_amdgpu_gem_va {
+>  #define AMDGPU_HW_IP_VCN_ENC      7
+>  #define AMDGPU_HW_IP_VCN_JPEG     8
+>  #define AMDGPU_HW_IP_VPE          9
+> -#define AMDGPU_HW_IP_NUM          10
+> +#define AMDGPU_HW_IP_NVE          10
+> +#define AMDGPU_HW_IP_NVE_DEC      AMDGPU_HW_IP_NVE
+> +#define AMDGPU_HW_IP_NVE_JPEG     11
+> +#define AMDGPU_HW_IP_NVE_ENC      12
+> +#define AMDGPU_HW_IP_NVE_VPP      13
+> +#define AMDGPU_HW_IP_NVE_AES_0    14
+> +#define AMDGPU_HW_IP_NVE_AES_1    15
+> +#define AMDGPU_HW_IP_NVE_VPP_ML   16
+> +#define AMDGPU_HW_IP_NUM          17
+
+[Severity: Medium]
+Does raising AMDGPU_HW_IP_NUM from 10 to 17 push the contiguous xcp_mgr
+allocation in amdgpu_xcp_mgr_init() into order-6?
+
+struct amdgpu_xcp embeds gpu_sched[AMDGPU_HW_IP_NUM][AMDGPU_RING_PRIO_MAX] =
+by
+value, and struct amdgpu_xcp_mgr embeds MAX_XCP (8) of them.  Adding 7 HW IP
+types adds 87,360 bytes, growing struct amdgpu_xcp_mgr from ~127 KiB (order=
+-5)
+to ~215 KiB (order-6, 256 KiB).  Under memory fragmentation during probe or
+hotplug on XCP-capable GPUs, kzalloc_obj(*xcp_mgr) is more likely to stall =
+or
+fail with -ENOMEM.  Since xcp_mgr is host-only metadata, switching
+amdgpu_xcp_mgr_init() and amdgpu_device_fini_sw() to kvzalloc_obj()/kvfree()
+avoids the order-6 contiguous allocation.
+
+[Severity: Medium]
+Does raising AMDGPU_HW_IP_NUM to 17 also double the slab footprint of struct
+amdgpu_ctx and add 28 unnecessary atomic RMWs per context teardown?
+
+On 64-bit kernels, expanding entities[AMDGPU_HW_IP_NUM][AMDGPU_MAX_ENTITY_N=
+UM]
+grows struct amdgpu_ctx from 384 bytes (kmalloc-512) to 608 bytes (kmalloc-=
+1k)
+in amdgpu_ctx_alloc() for every DRM context on all AMD GPUs.  In addition,
+amdgpu_ctx_fini() executes 68 unconditional atomic64_add() calls on
+mgr->time_spend[] (up from 40) even when ctx->entities[i][j] is NULL and
+spend is 0; skipping NULL entities or zero spend would avoid those extra
+locked RMWs.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216002138.3243=
-686-1-ruijing.dong@amd.com?part=3D1
+686-1-ruijing.dong@amd.com?part=3D4
