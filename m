@@ -2,123 +2,100 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 253D1606A324
-	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 15:29:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 379DF606A321
+	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 15:29:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=nSKCPQeE
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=xeWfD61f
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id ABCF810E991;
-	Wed, 16 Dec 2026 15:29:11 +0000 (UTC)
-Received: from BN1PR04CU002.outbound.protection.outlook.com
- (mail-eastus2azon11010009.outbound.protection.outlook.com [52.101.56.9])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4A5FD10E991
- for <amd-gfx@lists.freedesktop.org>; Wed, 16 Dec 2026 15:29:05 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id C25F0112A05;
+	Wed, 16 Dec 2026 15:29:20 +0000 (UTC)
+Received: from CH5PR02CU005.outbound.protection.outlook.com
+ (mail-northcentralusazon11012050.outbound.protection.outlook.com
+ [40.107.200.50])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4C9E1112A0E
+ for <amd-gfx@lists.freedesktop.org>; Wed, 16 Dec 2026 15:29:14 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=MYWjFhybO9un1r1PQkhXJ2XmelIkIp+FzslzdS6zyoZBmrvvO1PKI0p70VPoKux2WwSeNjZnZV+8P1hqXczm4QfYAxBz+IzmT1+1KRTS818xfsr/yA9sCOgNMLZajIwbeUN+mkp3uwXTeMC6ptplb65LGREdLlbssG5Uc87XRoryEm4K4OuqNcXv9z9AFSmw5oVm59c7TXXCAD3j66uavCrwRueKyQYO2axkT3aL2441aGEucFS+NBttMdFZWDJYE1nl8ViF9MaIz+hrZVpnYAVrhBTNr+jGLRSLHW/toAuxsmh7YcixlvmXcubQMh2znw+NV97rlvcDOtuFnnAkVw==
+ b=sEsVhPQijywWiiIADn8wzNAHYEiWuv/3KClZBW4+EJ/wGqnFWma5IbouRj3N9gPb3zmakq3MwqSNglAgfDFByjbIziyKy89l0Sh3cyYMjXtfH8ntzi0IDNwhQ5YtbmBpdn2mmG4LkXkU2deStgbHwWrwj+duzNK/+Qea0WwaR7jzm5WaoUojbyJjqzX//DNs/6CsS8Xxwev+C2TfvAe30Yt+FoaEHyeDgkubvrDxF/B2ZJpS+s7+sUlwJTltTNaxbiCz5IAUCi0SCWUL4rHfwxBQdyIjhrTV8x1zx+IYKr8Yu3i1NJ3XwpbmqCLcWZH0hIz/NVRXoQzoezM0EDF5+A==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Sr9miloffmk8BB2U7I/QWIN3FMTTp+TzPkXFlZ1t974=;
- b=WTVGijbgf+hoYpNTZW/hCIuAvz7FYy8mca2u0dkExPPMb9YaoOeh3P33l3h21Koab527/qQt+F/VGypY538bFnM9xWABJn4iv3u8JIxT1Z+77KL4ust7uJpDTljwv1DDjjLwcBpYZG9JTkWMwWt7vSPba9fgrTk7ze7iVZzUib3Mu8ZUmu3nPHXLUzb8B9ONgXYwOCUE9cNM0igAjDncfnVcmNaATLxVDqykA7Jm9AL9K8eDCAP0nhZNyft5N1OZSw3fVgboiw7DngN6BmZUyvJUDm7o7kxcQR2DRNEzHbftTjCYGx1UQVnpH9w67Rh8bT7SBia+WzEQwnHrK3DKHw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
+ bh=8WNGGDnpOMhF8UpALQz2c/wIPQ0RWc1rOUKWa11RhzM=;
+ b=RKW861lLy/BN5Ig6UcEUTRQCJ80Q42niR/ONgOE6mabkI34+ifkykkU1Pv+yuUK532M9Syyc9wUIBXv6I/xY8brvdqVmVBTPtRZgBIeuc9wNp9rjZtUKzz1L3XxWL1N9rgK+IjdElke/8jS5tNkLsUyWNDf9o2XadXpmxlEGA/sGZflWDaXHGqB3rfG2JwaB244idlygnPM0MN0Jw+lBdS+ZgXbjvmqofx77kAtZw3H3hfSIjqTqr9xyGRKWyw8KJOK7vftbeleMTbM4kVX7kQ8qunZTLrTYNAsOEwZr4SRVtJGP3n+u4Hbvk+Wib9wdHcpqseSK78vQQBvw2dBjmw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Sr9miloffmk8BB2U7I/QWIN3FMTTp+TzPkXFlZ1t974=;
- b=nSKCPQeEcVG8D7LB2Vlm9J7LmCHyf3hjePloTq5DAtc63ekbizYXjZQXZZsh3mTjLFg/C2PJbyQkPyHnkpGmVM2fea5fdJB4MiUodRQ0eywgmuhDJsxk/FjI940O3kMxlWIc2Wruv7wfREG67UaENn030DMq9jkab6ooJ8uZAPc=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from LV8SPRMB0063.namprd12.prod.outlook.com (2603:10b6:408:242::10)
- by MW6PR12MB8836.namprd12.prod.outlook.com (2603:10b6:303:241::11)
+ bh=8WNGGDnpOMhF8UpALQz2c/wIPQ0RWc1rOUKWa11RhzM=;
+ b=xeWfD61fc3CCn6DOBGWPJmVCQhCzbXr+OVVh+xOUoT4laY3F6fN4WsqAT/DxYm5C5oBdrmWdPs79IzXgfMDAjPsvJVCv5QHmBrTEI1hzblHhOORx2OZb5csfXBDRMedhGD3uVYm06ti/Kwo31pITOxaN4JtRUNr27rW5aCpvZPI=
+Received: from CH2PR11CA0024.namprd11.prod.outlook.com (2603:10b6:610:54::34)
+ by CH3PR12MB9283.namprd12.prod.outlook.com (2603:10b6:610:1cd::22)
  with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Wed, 16 Dec
- 2026 15:29:01 +0000
-Received: from LV8SPRMB0063.namprd12.prod.outlook.com
- ([fe80::6cb:fff:7dc4:2fc0]) by LV8SPRMB0063.namprd12.prod.outlook.com
- ([fe80::6cb:fff:7dc4:2fc0%4]) with mapi id 15.21.0688.009; Wed, 16 Dec 2026
- 15:29:00 +0000
-Message-ID: <2df360f4-91f3-433c-90b9-6fbacba00efa@amd.com>
-Date: Wed, 16 Dec 2026 10:28:56 -0500
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] drm/amdkfd: take a process reference for the duration
- of an ioctl or mmap
-To: James Zhu <James.Zhu@amd.com>, amd-gfx@lists.freedesktop.org
-Cc: Alexander.Deucher@amd.com, christian.koenig@amd.com, philip.yang@amd.com, 
- Harish.Kasiviswanathan@amd.com, jamesz@amd.com
-References: <20261214135633.964946-1-James.Zhu@amd.com>
-Content-Language: en-US
-From: "Kuehling, Felix" <felix.kuehling@amd.com>
-In-Reply-To: <20261214135633.964946-1-James.Zhu@amd.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: FR2P281CA0181.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:9f::17) To LV8SPRMB0063.namprd12.prod.outlook.com
- (2603:10b6:408:242::10)
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Wed, 16 Dec
+ 2026 15:29:08 +0000
+Received: from BN7PEPF000000AB.namprd05.prod.outlook.com
+ (2603:10b6:610:54:cafe::8f) by CH2PR11CA0024.outlook.office365.com
+ (2603:10b6:610:54::34) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Wed,
+ 16 Dec 2026 15:29:08 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com;
+ dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
+Received: from satlexmb10.amd.com (165.204.84.17) by
+ BN7PEPF000000AB.mail.protection.outlook.com (10.167.245.235) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Wed, 16 Dec 2026 15:29:08 +0000
+Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb10.amd.com
+ (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 16 Dec
+ 2026 09:29:07 -0600
+Received: from jz-tester2.amd.com (10.180.168.240) by Satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Wed, 16 Dec 2026 09:29:06 -0600
+From: James Zhu <James.Zhu@amd.com>
+To: <amd-gfx@lists.freedesktop.org>
+CC: <alexander.deucher@amd.com>, <philip.yang@amd.com>,
+ <Harish.Kasiviswanathan@amd.com>, <vladimir.indic@amd.com>,
+ <Heng.Zhou@amd.com>, <Felix.Kuehling@amd.com>, <jamesz@amd.com>
+Subject: [PATCH v6 0/3] drm/amdkfd: keep the CWSR TBA/TMA buffer in VRAM
+ across suspend
+Date: Wed, 16 Dec 2026 10:29:03 -0500
+Message-ID: <20261216152906.417388-1-James.Zhu@amd.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV8SPRMB0063:EE_|MW6PR12MB8836:EE_
-X-MS-Office365-Filtering-Correlation-Id: 87363f8e-bc88-44d2-776e-08df5b894f17
+X-MS-TrafficTypeDiagnostic: BN7PEPF000000AB:EE_|CH3PR12MB9283:EE_
+X-MS-Office365-Filtering-Correlation-Id: f47ab43b-b33e-4c51-0f2d-08df5b8953bc
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|1800799024|366016|376014|11063799006|56012099006|6133799003|18002099003|261009223027099003|22082099003|261102123227099003|261026121527099003|261022075727099003|261022105027099003|261021121427099003|261028144727099003|261021123027099003|261026140227099003|10067099003;
-X-Microsoft-Antispam-Message-Info: BvorUsOI8nm9WdIF9PYcU/ccBxs6ua1M6b5wn5daVtHIBmWL3wZr9BejAwtT551Nz6u5UnDe02UWQx2OsmbXZWWE03Az3SYrhcYQcxEXR3c4sWJ8cjv0mAIpu+2k/icMSQ6CpeDdITjk3PXQ0WT+k7Nj9FwCll3SrxAWFfRxeTvMKVAbY0dGsYZRDCFcmmCbHu3z1P8OroEKoEQBnNPUCurjGCmHKcmRhpTqq2SYS064z7XTjl7F41u/Uky/fezWR3wIhWb/0MmSG2AkICBJyRXaNO9dEfsU/mhU7/ufH7wGUqTqba4pPxzmZtfhGapaJJ4y2ZQek347MVk5BXc5gfBRG6pHuNOHKw2HvpwZm73SU27HZ5guazZ90q5RL7zH3TbPLQEfPfd+fckCETdm09umoasZyoGyjUXuo53wVTO2qy0cugmTTLAdQ7XuVvCdgRS0cYaxXKV0JVbZsVJmheJD4bvUYoqiDQWy0zTu5lnAlgs0688/Sb8E3DC/fqgWA2U3r0F8mCujkSyxUjq9WM+86wGJXmlcvsR7ejgFaLjCyRl4y8YD5SVnnL8jOiAhtyBZY4/QfgltzG7I3s6c19dno+IAkK1vAcES4/qoIlUoroqrs/QPgw2R69TrdqiHJsUMVkhsbF89ebv8sEFdVP2TOesXdVglO9ho/y6RsV0=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:LV8SPRMB0063.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(11063799006)(56012099006)(6133799003)(18002099003)(261009223027099003)(22082099003)(261102123227099003)(261026121527099003)(261022075727099003)(261022105027099003)(261021121427099003)(261028144727099003)(261021123027099003)(261026140227099003)(10067099003);
+ ARA:13230040|1800799024|36860700016|82310400026|23010399003|376014|11063799006|5023799004|261009223027099003|13003099007|18002099003|56012099006|261022105027099003|261028144727099003|261026140227099003|261026121527099003|261102123227099003|261021121427099003|261021123027099003|10067099003;
+X-Microsoft-Antispam-Message-Info: 8NdU1Nztp6It9pvEff954lkli+2hhWgrmxi/2u1HyupcxWX0BGeJDWyWCYZZk/l0RQ3jwBIdnNt4YAk/oBDxcccI9566+nSJkf7j4e7VWYLO4ZNBgL8inJ5G717U29HZYy6XhIrXRDvyFXZYTcTVkT0ysByT41aTBBrUlneZ2hUffI+ZLic/9uU2A+VV3L4l6eb6mVnWIn+vPdoH/kfsdJLS9MMPylqiGKVEcmyAynOfbMwpLoucVLO0NNFZWmt5EW6MRbM6QxOXqhSq+PpIrv2pCUpi14vkFh++ReMHu5ifV7n9qRsaLo7SJOznmXkG+SvjyOzZ5WNzCCSftLrOxkHkrvkw8F9HqLqJw6TzVJ87BkX3EbFdJKrUpw311CFcjaWCHRvWgzpLajlIiob4QAAYUHijBXbpGKqnv+d43pKW0F4lvYUhNoC3qIdWX311EXKw77KwPl3Ti0fUgHHyxN3J0Ldor3ZhKlXqspjUjkwv2KsqZbQXyHnM+xY0iRLJr5kt4OJb5CWZeSs5ojc5WJ/7dW2GHW8gIR8fu0sDCrhD4h6gCHSt6RWQwswDMaT1srY8KYsKMBXXfYHX3gsqxXY+14Jthp6QAk5ri9t6E+l3W0MxKfGVuqm6S0r3LZoUP6RSRXG1p6H7HnWHd6bKsQ==
+X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:satlexmb10.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
+ SFS:(13230040)(1800799024)(36860700016)(82310400026)(23010399003)(376014)(11063799006)(5023799004)(261009223027099003)(13003099007)(18002099003)(56012099006)(261022105027099003)(261028144727099003)(261026140227099003)(261026121527099003)(261102123227099003)(261021121427099003)(261021123027099003)(10067099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?aVdySkpQMGFzdTltaTZ3bE80STVyOFNNQkl0OXNGMTd4UjJqN0xaN3BLQUN0?=
- =?utf-8?B?ODlvY1RBK2dLRkRtUGFoamh4SWVPT1BMK3E3TFRmdlhFcEM4NHZra25JaitF?=
- =?utf-8?B?OFF0MEFkTXN1bkUyOWlhUGpyVHZnb3NMdkxSb0FXaGo2aWdOYW5YTDg2c0FO?=
- =?utf-8?B?SEV4emk3QlZKeVBFUENrWHVYQk1nSjdqTjQxVEFidWZDTWc4TkJzRmFJcGpv?=
- =?utf-8?B?NFlQODJ4eVN6djRXRkhLUTlLUjg5bmdMS25pM0hyN0o4M0N0aFgvTHFMS3Jp?=
- =?utf-8?B?cFlkMzBDRHNxejltRFUzbWRLVGFXSFBpcWQwTHFDZ1l1Z0ZCQWoxclYzODhD?=
- =?utf-8?B?b2hFNWVuMWNKKzJXcmlyZm4zak9VSGUwNit4cjNFWEpjTmtkZXN3dzg1TVB4?=
- =?utf-8?B?a255Y3I5S0JMZi9sVmZ0dEgwS3Mra1RwYmRnZjRBSjRySGdoK21YWWt3bnhs?=
- =?utf-8?B?d0EwcjNhbVZzSCthWEpZc000eDZGRlIrSHArMHZnT1BpZ2hwVnEwR0VXOUNH?=
- =?utf-8?B?dEViZVNSMTZybm02cURIOFltM3BXTVExK2c5K2VaalBwWEJITW1TV2tvUUtp?=
- =?utf-8?B?b0Vza0ExZlg1L2pxQnlYaEJMMXQ1Ymd3THU0TlB0TkR1Vy9jcEJ2UkRUWG5C?=
- =?utf-8?B?RjF4aHRFOXg1SDJwQyszemkwTTdURGZlTEtVMFlLZ05vOTZLM1pCYnEyY1dw?=
- =?utf-8?B?dStmSCtHVEtaNU9obHVjakRheWVac3BzZjB5d1FLcDYvTTBIMzhLSEkyWHpw?=
- =?utf-8?B?SWRSZklISVlTcHpiWFVBT1VoejU5Q3dXVFlSUTJ6TCtMVXBWVmV0MDNiM3lk?=
- =?utf-8?B?ZVA1aDZQMmcwN2RMSlpVTHZHRDdRaW9Od0Zpc3hwRmE1ZldpYkMzRlJXckVE?=
- =?utf-8?B?dS8xRzZXMjlRT0lpd3Z1TnhvTzRxU2RPSEVjQVlrSTJOTDRmdWM0NzVLQm9u?=
- =?utf-8?B?OWdrRGlRcTlMaUdWaE9OdWNUQ0xsTk82TzN1Yy9rYXozMW84NStuSGMrS0Fo?=
- =?utf-8?B?MDVtZmQ0RFBBK2wyMEZhS0NvVW1la0RHS2k1YVo1cHV2d0lZT2s1dUEwY0hL?=
- =?utf-8?B?Rkk1STE5a1RYL2JTUHhuRFJvZHBtVk1SeGZYaVV5Y2ZHa2N4dXBaTUtjMVdF?=
- =?utf-8?B?WCtlbjlUM3VORDlDNmp0bHpsQkhLR1h1VE9jMTJ1QUU1RXdIMlVHMk9SVWhJ?=
- =?utf-8?B?TWh3MEp6Zy9iR2c5b0VkN2hSQTFwWE1uanp5WVY2a2s3UjZ0WC9ZODFzbVVX?=
- =?utf-8?B?c0t6MDdZK1FPdVpFWU91ZWNOTGJqZHQzcnMxZVl5alRoNkxNWm5aNUZ2T21x?=
- =?utf-8?B?T3FNWmU4RlNYa0RScml0eFpkRHZKWnNjUjRucnNhNDJuQ0U3aitZVm5ZTHlm?=
- =?utf-8?B?bTNTaXlHR2FWZzcyUjNpdGVlRVJBVE1Zd0hPWllmeFRlMUhQT0c2a25BclJm?=
- =?utf-8?B?Z0FSQlQ2ZFpnUkVzSXN0WGM3b1ZRWHd1SWF3ZzFxYitvb2pWNk9ZRDRFWU1p?=
- =?utf-8?B?b3NiOTE1dVNSWUVUeXROWGRCZUVOb1BLVjVNWG55WmVxeTJOOXhXbU9KUGdz?=
- =?utf-8?B?SmtjazJ4MFJWNUF2L1YyaERaYmxYNXJ1T1ZsSFp2NTlkUjR5U2tEcW93ajhq?=
- =?utf-8?B?dGtkVnUzd1J6dHNsdlNZQUZiMXJqa2tkajhvbDhjZFpYcnZPWVB5S0V2UExP?=
- =?utf-8?B?VngrMy9KVGh2TldPdWVBdHhuWkgwcDJZZFROWnhnOWh3RnVadXNZcWptNWl5?=
- =?utf-8?B?Qlg4TjJPQmcrNXNqV3Rodm04MDdPeUNibEZGVnM2VXBVU1ZoNXlCOHhrOTc5?=
- =?utf-8?B?WjFLSklKcWc0c1VwekpwTlhPbUpzUUR1K0hMcGh3bzZDSU14bW5OT3pYZzZG?=
- =?utf-8?B?Z1ZjMkZIMlQyd25rNjFDT2J1bEw1U0w2eHdPMEkyS0dsNjdmbkZEVDhpaWJa?=
- =?utf-8?B?cE9ndlRUaWhNUFFFZEtxT1hCSjRxS0tXVHVneDJQQXlDa3FBWGp0TWdLUldM?=
- =?utf-8?B?bDJkL2o4OU9OM1dncHFoaXNsb0NDL1p6TXhGenRRa2pSSUJOTlZYblRBQkM2?=
- =?utf-8?B?b0ZQUS9sTXZ4bDV5M1pRby84SVFCWFVOQ0U3QUU0WTVUQlE5T1N4Q2N0Nkpi?=
- =?utf-8?B?V05yUnRiQmhpN1NSZ2ZycDBKTy9vK1dHSGpXU2c1cms3T1pkQlJ3b01VbjN2?=
- =?utf-8?B?LzBVdFlrZVFnOG1RVTRzWG5VTTZjVmZ1RnpKVndOQXk3cXlYck9XMldKZktQ?=
- =?utf-8?B?ZWhWazdqYnlEMjlCYncvSjYzWHhFZHFWdlZuUkFrU0VpVE5CMHZGZ29Rc1J1?=
- =?utf-8?Q?gngVlmb7tDawPDvzx7?=
+X-MS-Exchange-AntiSpam-MessageData-0: 1i55BnxIQCHIv4afGoPjprFcxrnm/O/ru6lLpyZOVL9b2M1yny/TVwVs0fbhdvDCB6pjQp9wyF4NZacV7ZwhcxMMhOCgLJNimXBrMjLcd5rx7+/wJ1R9Mu8BXkDkLGp64/ecrR+0OuikRPz7hNnHnHsoXx1BOMfCSEkY2k70EDeeos2kRybAt6ON48Gb5vAc5swV+zo34qdt7p/5CjhRYwVa/yWmjDEfWb2335usXrXv5R3IjMS5al5w9UBnRfxusM8lJUg/TdecICaSq71PWFQXx3/VFohn35tSBXaV6HDMrJvxT4SFeoLQvKvbwxdz1feckljcuI0VPUElQ0DXi4Ot5ex8LrlKixpT6bSH2v5kUT0xJi4d+GQe6tW624038wTjxj/zDSbNJ7xpEfsv5uSUXjkk2cwxZ5hX1tAQXyL2uTcTzw3vB/3at+6NGjQs
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 87363f8e-bc88-44d2-776e-08df5b894f17
-X-MS-Exchange-CrossTenant-AuthSource: LV8SPRMB0063.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 15:29:00.6707 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 15:29:08.2312 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: f47ab43b-b33e-4c51-0f2d-08df5b8953bc
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: GyY+XwxXSEi/IsVwQjeCokYKutwj8Vg0GYZflZQL6JT0z+CFtyuMonbGw/ORnE4M3PPJJRjrSDAww9UJ8XkdYA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW6PR12MB8836
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
+ Helo=[satlexmb10.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: BN7PEPF000000AB.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB9283
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -129,208 +106,101 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-12-14 08:56, James Zhu wrote:
-> kfd_ioctl() and kfd_mmap() use the kfd_process stored in
-> filep->private_data without taking a reference of their own. They rely
-> on the reference that the file holds.
->
-> AMDKFD_IOC_CREATE_PROCESS replaces filep->private_data with a new
-> kfd_process and drops the reference of the file on the replaced one. A
-> thread that read the old pointer before the replacement can be left
-> with a kfd_process that has been freed.
->
-> Take a reference on the kfd_process in kfd_ioctl() and kfd_mmap() and
-> hold it until they are done with it. The kfd_process read from
-> filep->private_data can lose its last reference before the caller got
-> its own, so read the pointer and test the reference counter under
-> rcu_read_lock(): kfd_process_wq_release() already waits for an RCU
-> grace period before it frees the structure. A reference counter that
-> dropped to zero means that the pointer has been replaced, so read it
-> again.
->
-> kfd_ioctl_create_process() read filep->private_data outside of
-> kfd_processes_mutex to check it for NULL. It is never NULL for an open
-> file, and the read would race with the store of another thread now.
-> Drop it, the check under the mutex is the one that matters.
->
-> Fixes: cc6b66d661fd ("amdkfd: introduce new ioctl AMDKFD_IOC_CREATE_PROCESS")
-> Signed-off-by: James Zhu <James.Zhu@amd.com>
+fe5966d4fdcb ("drm/amdkfd: move TBA/TMA from system to device memory")
+moved the CWSR TBA/TMA buffer to VRAM for performance. The buffer is
+pinned, so it is not evicted on suspend, and its contents are lost when
+the GPU loses power. After resume the first context switch runs a
+garbage trap handler and the GPU hangs [1]. c62502667469 ("drm/amdkfd:
+move TBA/TMA back to system memory") worked around that by moving the
+buffer back to system memory on most parts.
 
-Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
+This series fixes the loss and then reverts the workaround:
 
+  1. Rebuild the buffer on resume, system and runtime, before the queue
+     manager is started. Only the kernel writes the buffer, so it is
+     rebuilt from the trap handler and three saved TMA values instead of
+     being saved and restored, which needs no backup memory.
+  2. Allocate the buffer in contiguous CPU visible VRAM, so that pinning
+     it for the kernel mapping does not move it, and the kernel mapping,
+     which is linear, covers the whole buffer.
+  3. Revert the workaround.
 
-> ---
-> v2:
-> - Trim the commit message.
-> - Drop the second patch, it is not needed after commit 235add45a049.
->
->   drivers/gpu/drm/amd/amdkfd/kfd_chardev.c | 72 ++++++++++++++++++++----
->   drivers/gpu/drm/amd/amdkfd/kfd_process.c |  5 ++
->   2 files changed, 66 insertions(+), 11 deletions(-)
->
-> diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c b/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
-> index e1c79277e57b..734621d19594 100644
-> --- a/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
-> +++ b/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
-> @@ -223,6 +223,34 @@ static int kfd_open(struct inode *inode, struct file *filep)
->   	return 0;
->   }
->   
-> +/*
-> + * Get the kfd_process of an open file, with a reference on it that the
-> + * caller has to drop with kfd_unref_process().
-> + *
-> + * The reference of the file is not enough to use the kfd_process:
-> + * AMDKFD_IOC_CREATE_PROCESS replaces filep->private_data and drops the
-> + * reference of the file on the replaced kfd_process, while other threads
-> + * can be in an ioctl or mmap on the same file.
-> + *
-> + * The replaced kfd_process can lose its last reference right after the
-> + * pointer was read here. kfd_process_wq_release() waits for an RCU grace
-> + * period before it frees the structure, so the reference counter can be
-> + * tested under rcu_read_lock(). When it already dropped to zero,
-> + * filep->private_data has been replaced: read it again.
-> + */
-> +static struct kfd_process *kfd_file_get_process(struct file *filep)
-> +{
-> +	struct kfd_process *process;
-> +
-> +	rcu_read_lock();
-> +	do {
-> +		process = READ_ONCE(filep->private_data);
-> +	} while (process && !kref_get_unless_zero(&process->ref));
-> +	rcu_read_unlock();
-> +
-> +	return process;
-> +}
-> +
->   static int kfd_release(struct inode *inode, struct file *filep)
->   {
->   	struct kfd_process *process = filep->private_data;
-> @@ -3351,7 +3379,7 @@ static int kfd_ioctl_create_process(struct file *filep, struct kfd_process *p, v
->   	struct kfd_process *process;
->   	int ret;
->   
-> -	if (!filep->private_data || !p)
-> +	if (!p)
->   		return -EINVAL;
->   
->   	/* Each FD owns only one kfd_process */
-> @@ -3370,7 +3398,8 @@ static int kfd_ioctl_create_process(struct file *filep, struct kfd_process *p, v
->   		return PTR_ERR(process);
->   	}
->   
-> -	filep->private_data = process;
-> +	/* Pairs with READ_ONCE() in kfd_file_get_process() */
-> +	smp_store_release(&filep->private_data, process);
->   	ret = kfd_debugfs_add_process(process);
->   	if (ret)
->   		pr_warn("Failed to create debugfs entry for the kfd_process, ret = %d\n",
-> @@ -3383,7 +3412,9 @@ static int kfd_ioctl_create_process(struct file *filep, struct kfd_process *p, v
->   		pr_warn("Failed to create sysfs entry for the kfd_process");
->   
->   	/* Each open() increases kref of the primary kfd_process,
-> -	 * so we need to reduce it here when we create a new secondary process replacing it
-> +	 * so we need to reduce it here when we create a new secondary process replacing it.
-> +	 * Threads that are in an ioctl or mmap on this file hold a reference of their own,
-> +	 * see kfd_file_get_process().
->   	 */
->   	kfd_unref_process(p);
->   
-> @@ -3692,7 +3723,7 @@ static const struct amdkfd_ioctl_desc amdkfd_ioctls[] = {
->   
->   static long kfd_ioctl(struct file *filep, unsigned int cmd, unsigned long arg)
->   {
-> -	struct kfd_process *process;
-> +	struct kfd_process *process = NULL;
->   	amdkfd_ioctl_t *func;
->   	const struct amdkfd_ioctl_desc *ioctl = NULL;
->   	unsigned int nr = _IOC_NR(cmd);
-> @@ -3729,7 +3760,11 @@ static long kfd_ioctl(struct file *filep, unsigned int cmd, unsigned long arg)
->   	 * that opened /dev/kfd can use the file descriptor. Child
->   	 * processes need to create their own KFD device context.
->   	 */
-> -	process = filep->private_data;
-> +	process = kfd_file_get_process(filep);
-> +	if (!process) {
-> +		retcode = -ESRCH;
-> +		goto err_i1;
-> +	}
->   
->   	rcu_read_lock();
->   	if ((ioctl->flags & KFD_IOC_FLAG_CHECKPOINT_RESTORE) &&
-> @@ -3816,6 +3851,9 @@ static long kfd_ioctl(struct file *filep, unsigned int cmd, unsigned long arg)
->   	if (kdata != stack_kdata)
->   		kfree(kdata);
->   
-> +	if (process)
-> +		kfd_unref_process(process);
-> +
->   	if (retcode)
->   		dev_dbg(kfd_device, "ioctl cmd (#0x%x), arg 0x%lx, ret = %d\n",
->   				nr, arg, retcode);
-> @@ -3856,18 +3894,14 @@ static int kfd_mmio_mmap(struct kfd_node *dev, struct kfd_process *process,
->   				vma->vm_page_prot);
->   }
->   
-> -static int kfd_mmap(struct file *filep, struct vm_area_struct *vma)
-> +static int kfd_process_mmap(struct kfd_process *process,
-> +			    struct vm_area_struct *vma)
->   {
-> -	struct kfd_process *process;
->   	struct kfd_process_device *pdd;
->   	struct kfd_node *dev = NULL;
->   	unsigned long mmap_offset;
->   	unsigned int gpu_id;
->   
-> -	process = filep->private_data;
-> -	if (!process)
-> -		return -ESRCH;
-> -
->   	/* Same check as kfd_ioctl(): refuse a fd inherited across execve() */
->   	if (process->lead_thread != current->group_leader ||
->   	    process->mm != current->mm)
-> @@ -3901,3 +3935,19 @@ static int kfd_mmap(struct file *filep, struct vm_area_struct *vma)
->   
->   	return -EFAULT;
->   }
-> +
-> +static int kfd_mmap(struct file *filep, struct vm_area_struct *vma)
-> +{
-> +	struct kfd_process *process;
-> +	int ret;
-> +
-> +	process = kfd_file_get_process(filep);
-> +	if (!process)
-> +		return -ESRCH;
-> +
-> +	ret = kfd_process_mmap(process, vma);
-> +
-> +	kfd_unref_process(process);
-> +
-> +	return ret;
-> +}
-> diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_process.c b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
-> index 7fc09674a3bd..6bf9d93ab512 100644
-> --- a/drivers/gpu/drm/amd/amdkfd/kfd_process.c
-> +++ b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
-> @@ -1380,6 +1380,11 @@ static void kfd_process_wq_release(struct work_struct *work)
->   	/* Signal the eviction fence after user mode queues are
->   	 * destroyed. This allows any BOs to be freed without
->   	 * triggering pointless evictions or waiting for fences.
-> +	 *
-> +	 * The grace period is also what lets kfd_file_get_process() test the
-> +	 * reference counter of a kfd_process that was replaced on its file:
-> +	 * it must start after the last kfd_unref_process(), which queued this
-> +	 * work, and end before the kfree() below.
->   	 */
->   	synchronize_rcu();
->   	ef = rcu_access_pointer(p->ef);
+Patch 1 takes the same approach as Heng Zhou's fix for hibernation [2]
+and extends it to every resume. [2] would not be needed on top of this
+series.
+
+Only the CWSR TBA/TMA buffer is covered. A general save and restore of
+pinned VRAM BOs, as Felix suggested in [2], is out of scope here and
+could leave this buffer out.
+
+v6, from the review of v5 [7] by Philip Yang [8][10] and sashiko-bot [9]:
+  - patch 1: rebuild on runtime resume as well, and do not take a runtime
+    PM reference, the process takes one when it binds to the device
+  - patch 2: squash the patch that asks for a contiguous buffer into it,
+    and drop the fallback to system memory. The Reviewed-by is dropped as
+    the patch changed
+  - patch 3: was patch 4, no change
+
+The rebuild on runtime resume runs with user space not frozen, and
+nothing serializes it with the ioctls that write the buffer, except that
+the ones that bind the process first wait for the resume. Philip, is
+that acceptable, or should I add a lock for the rebuild?
+
+v5, on top of v4 [6]:
+  - patch 3: ask for a contiguous buffer instead of checking it after
+    the pin and always using system memory
+
+v4, from the review of v3 [5] by Philip Yang [3] and sashiko-bot [4]:
+  - drop the first patch of v3, which restores the state a failed
+    runtime suspend leaves behind, it is independent of this series
+  - patch 1: remove cwsr_lock, user space is frozen on system resume;
+    rename tba2_addr and tma2_addr to user_tba_addr and user_tma_addr
+  - patch 3: new, use system memory if the buffer is fragmented
+  - patch 4: refer to the mainline commit of the workaround
+  - patches 2 and 4: add Reviewed-by from Philip Yang
+  - rebased onto amd-staging-drm-next
+
+sashiko-bot also noted that on a small BAR every context pins 8 KB of
+CPU visible VRAM, and that a user can create many contexts. It is the
+pin for the kernel mapping that needs CPU visible VRAM, patch 2 only
+avoids moving the buffer there afterwards. I did not add a limit.
+
+Earlier versions, patch numbers as in v3:
+  v3: patch 2: skip the HDP flush while a GPU reset is running, walk the
+      process table with hash_for_each() under kfd_processes_mutex
+  v2: patch 1: also restore switch_power_state on PX, retitled
+      patch 2: flush HDP after the writes at allocation and from the set
+      trap handler and debug trap ioctls as well
+      patch 3: new
+
+[1] https://gitlab.freedesktop.org/drm/amd/-/work_items/6116
+[2] https://lists.freedesktop.org/archives/amd-gfx/2026-November/158396.html
+[3] https://lore.kernel.org/amd-gfx/bb3935e5-7f87-479e-b087-63f1f4e3d3c2@amd.com/
+[4] https://lore.kernel.org/amd-gfx/sashiko-outbox-255021@kernel.org/
+[5] https://lore.kernel.org/amd-gfx/20261207181319.4089368-1-James.Zhu@amd.com/
+[6] https://lore.kernel.org/amd-gfx/20261214170515.383611-1-James.Zhu@amd.com/
+[7] https://lore.kernel.org/amd-gfx/20261214185027.390012-1-James.Zhu@amd.com/
+[8] https://lore.kernel.org/amd-gfx/bb4ee8de-0bb8-4821-915c-19f842b54105@amd.com/
+[9] https://lore.kernel.org/amd-gfx/sashiko-outbox-269323@kernel.org/
+[10] https://lore.kernel.org/amd-gfx/0300442e-70ca-49fe-af33-6e1dcaf63d20@amd.com/
+
+James Zhu (3):
+  drm/amdkfd: rebuild CWSR TBA/TMA in VRAM after resume
+  drm/amdkfd: allocate the CWSR buffer in contiguous CPU visible VRAM
+  Revert "drm/amdkfd: move TBA/TMA back to system memory"
+
+ drivers/gpu/drm/amd/amdkfd/kfd_device.c  |   9 ++
+ drivers/gpu/drm/amd/amdkfd/kfd_priv.h    |   8 ++
+ drivers/gpu/drm/amd/amdkfd/kfd_process.c | 103 ++++++++++++++++++++---
+ 3 files changed, 108 insertions(+), 12 deletions(-)
+
+-- 
+2.56.1
+
