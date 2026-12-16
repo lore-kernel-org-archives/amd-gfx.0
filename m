@@ -2,42 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F203F606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24D66606A33A
 	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 21:51:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=MV7kh2kL
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=2Hh8SarG
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8223B10EF04;
-	Wed, 16 Dec 2026 21:50:59 +0000 (UTC)
-Received: from BL2PR02CU003.outbound.protection.outlook.com
- (mail-eastusazon11011005.outbound.protection.outlook.com [52.101.52.5])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 470DD10E9DE
- for <amd-gfx@lists.freedesktop.org>; Wed, 16 Dec 2026 21:50:53 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id AD41010E9DE;
+	Wed, 16 Dec 2026 21:50:58 +0000 (UTC)
+Received: from CY7PR03CU001.outbound.protection.outlook.com
+ (mail-westcentralusazon11010009.outbound.protection.outlook.com
+ [40.93.198.9])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7421710EF04
+ for <amd-gfx@lists.freedesktop.org>; Wed, 16 Dec 2026 21:50:52 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=RN09uVPvoBpL2LUGJzAl3Fu05//PRytAZB3isiktcLBYj9AMxtIdUk8zmHZ3lNE7Mus1YoRi0VhVY7s+Ri4cV0ZtfTwSn/1wFm/QnACgXq5J8Kfqe24cQlGv3mczIvBBF+NnyOBv+ptU5IoleTWO+MRFnDXJ9ZvuEStb4HDaks+N78yqkFTE1FyRJzuSUfKLrGS6Zr6pRusL40xdIJjlF/aCAP1bXf2veT5sZGjBuGxgp8pG5dTOfYaC8Pqx1Yi/s/Ya1TNt68mwKWrA8djHiroM0z8OmH0B+NFzsJxx76grw3TOOkFXUPxIHM4B4CyX/YvVzBabnQ6+0CunJw0bUA==
+ b=NdbAkYl7mZo/A1v38pQ/tz04krxG4LmIrFY6VQG8wMAPGk7U1yrqAQYG5psyBajBbIF6LzTmafN5uQTTzrZbsTUeJCgAjsjyUjR59zq3tk72fTXgNtehOTHh5eBwrGz42efhek765HtdgyrYvNW1nbXlsVTzUpAEkf/6wTdxbfJnzZAtPeu/33SwLpIf3nStrenu10sG8fGY8lKDTrtQjrqhPl+iz74Z/TAJXmeGEzueg3cm4WGSzKedZWbwhRtxHmT5HUPzFvEnMcbEi6ERUA7mjxy/pPVUD1oWNCoyQk7N/FRKLxpmaIzpjogN8Talj/aMLZaLXmW8R9biLst2CA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Bq+2JyEuTs33yWxPug+AdTWAkIossZ1jN2e2EVjkffY=;
- b=J7dHxwEccqDAiqLX6vZIUa9SVS2+jtSVHi7ph2F8Zp68r7Qtr7JtzXagL/m3IveBHD7B6nvtos5/qCrLKiIhVfOn2lnH2YJupGXnZNXsb20Z3FTgitKCYsWLFtrN9whCnIr4CCuOKogEfXeHgOz9m/B0xRYmxPGZKz3I5Sw7sz3hNu2ugDaqxPwhga3YlbPEPUcEwjW6mzlDM7jRZIsQP0yTyq8pp3/t5sLkmfF2Cq6V2X7pLKhXpSK9f2d/bwTuSd28UcAxzCZYvGqgLxpaz6B9BVTjQuJfo+3oNnrc4grJl/9XtP0vSGCySnhnIhyuqlA/1oA4uoWna5nGTM+TKA==
+ bh=dLHWIMhP7T59k2qm29kK+mwzeWTpASNYUdtSVvd/B7A=;
+ b=g3KDhRkJYg5s7Du6Fr+97BK/YG5FyIjrA3P0TgJsSJbUCOvd+bZetqKejw5uWukgTozpaualqn/ob3yJk15I512LlGpTfKvttI4aiIB2xOc02p83WFg7amOBzeMgVZp9a3epJJeQARQLPQQOKdGjmyHAgfSn3mUicxveALC8SR0QTEXP5nWfxIioV+zTzVcZGl7y6bRyHvCjVjeaV4JEoZ2elZBVWIevUu4W9/fdjpfX5CKDyoD26V6/SgdUErEG7xRaq8oRVI3bjkToiscsSscn8wwRyYMPNtDcVaPI/mlNk1dhTuchPO93zkp4K8ZFPa5WP4k+Fd9pQJpglstCnQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Bq+2JyEuTs33yWxPug+AdTWAkIossZ1jN2e2EVjkffY=;
- b=MV7kh2kLfmNFkPr0hcVdSYG+lZ16B/1G0b0AMOwePLFHygE21EXDKXx26f5pv0E0NFQqvQMVpuWmzZC/ZbD7VvL29H7F6hXwQ1ttismWpwKukVaNY5Qox4WaseTjEVVh2x1fimyv8Q9qCkW4HlcZKVXU05QHdX1lCQE+GbyTURM=
-Received: from DS7P220CA0081.NAMP220.PROD.OUTLOOK.COM (2603:10b6:8:259::6) by
- DS0PR12MB999289.namprd12.prod.outlook.com (2603:10b6:8:424::17) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Wed, 16 Dec
- 2026 21:50:46 +0000
+ bh=dLHWIMhP7T59k2qm29kK+mwzeWTpASNYUdtSVvd/B7A=;
+ b=2Hh8SarG5G2zCoysoYFESSTuVK9d3KFJGDA3BaYX9BHbTxEfbl2Bg+arV3WwBSxQwqOUPJEhjLj5edU8csEjcjkSEKtYGpnP6igtTYtZe2SyS5YFcrawR9CsBuhtOYVsoyyYxpdPciTtKiH3VXiZiU78jVm2Oa7ltUWulR+FidA=
+Received: from DS7P220CA0073.NAMP220.PROD.OUTLOOK.COM (2603:10b6:8:259::7) by
+ MW4PR12MB7383.namprd12.prod.outlook.com (2603:10b6:303:219::7) with
+ Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.16; Wed, 16 Dec 2026 21:50:45 +0000
 Received: from DSM2EPF0000000B.namprd02.prod.outlook.com
- (2603:10b6:8:259:cafe::49) by DS7P220CA0081.outlook.office365.com
- (2603:10b6:8:259::6) with Microsoft SMTP Server (version=TLS1_3,
+ (2603:10b6:8:259:cafe::30) by DS7P220CA0073.outlook.office365.com
+ (2603:10b6:8:259::7) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Wed,
- 16 Dec 2026 21:50:46 +0000
+ 16 Dec 2026 21:50:44 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com;
  dkim=none (message not signed)
@@ -48,19 +49,18 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
 Received: from satlexmb09.amd.com (165.204.84.17) by
  DSM2EPF0000000B.mail.protection.outlook.com (10.167.23.5) with Microsoft SMTP
  Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Wed, 16 Dec 2026 21:50:46 +0000
+ 15.21.731.6 via Frontend Transport; Wed, 16 Dec 2026 21:50:44 +0000
 Received: from eric-hp-elitebook-845-g7.amd.com (10.180.168.240) by
  satlexmb09.amd.com (10.181.42.218) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 16 Dec 2026 15:50:44 -0600
+ 15.2.2562.57; Wed, 16 Dec 2026 15:50:42 -0600
 From: Eric Huang <jinhuieric.huang@amd.com>
 To: <amd-gfx@lists.freedesktop.org>
-CC: Eric Huang <jinhuieric.huang@amd.com>, Claude Sonnet 5
- <noreply@anthropic.com>
-Subject: [PATCH 4/4] drm/amdkfd: preserve eviction mark across SVM range
- clone/split
-Date: Wed, 16 Dec 2026 16:50:24 -0500
-Message-ID: <20261216215024.63356-4-jinhuieric.huang@amd.com>
+CC: Eric Huang <jinhuieric.huang@amd.com>
+Subject: [PATCH 3/4] drm/amdkfd: don't let a failed queue eviction leave
+ queues live on GPU
+Date: Wed, 16 Dec 2026 16:50:23 -0500
+Message-ID: <20261216215024.63356-3-jinhuieric.huang@amd.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261216215024.63356-1-jinhuieric.huang@amd.com>
 References: <20261216215024.63356-1-jinhuieric.huang@amd.com>
@@ -72,29 +72,29 @@ X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb09.amd.com
  (10.181.42.218)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DSM2EPF0000000B:EE_|DS0PR12MB999289:EE_
-X-MS-Office365-Filtering-Correlation-Id: 8414dea0-107f-4166-66e6-08df5bbea3fb
+X-MS-TrafficTypeDiagnostic: DSM2EPF0000000B:EE_|MW4PR12MB7383:EE_
+X-MS-Office365-Filtering-Correlation-Id: 66828ea5-7259-463a-ba51-08df5bbea300
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|36860700016|376014|1800799024|23010399003|82310400026|22082099003|18002099003|10067099003|261026140227099003|261021121427099003|261009223027099003|261102123227099003|261022105027099003|261028144727099003|56012099006|11063799006|6123799006;
-X-Microsoft-Antispam-Message-Info: kOzQ8VCGm1z86rdkthC5OhR2ZldTUy+xD2c7BQSvEWSxf/P4K450QgeRfSTggumhtvmiOLGugtmtX0ObkymZQrUwAMP6GRNxuBIgbpTMXkOWB+l6JUhl1bzXQuJfT2E9Z1evpd7GAQ9lrzDmmF5xQ11b3Z6wc5y7oCkMZzPEpPYfTMYAbi0ZOQx7ejXqY4v+aUZmYQ/s14rjxEAfyzhhTGdIwNHGoJ83GQjZ3JJ7hFQPZAz4wbMSZ3+b4Pq6VJG/Uo6O83ukEGnu1GHgDFlvOgUppZJRPlGm0qsARN+Fiy0TAdNIDrStJS5k+Ze2CuFwHhFexGUoPU0Ch9ud+3Pj5z7GIS4qPLAP/ueO95xu9gVibC1MhxYaVot+gb7KXSz7swmtLZqj75Fqz6YEN2ZnyTbKzzg2pudmup5a/KV+5vlUVmgSUysvNzhSZ2mqYnKr0853lqt9pCF3f8UJIs4bjQ3vulkV9ofNhInsMmHzCK0R1AV+kij4JR4+RZG9LGZtNY40RHAUFhBpu3O2bLmYHyAKw+mJcZYjnW25O7MRHboREd/XfBoEwHzW/UzJ+2V5B1lMUIV7XTMhogfx0t1BGNUgJlRIPU/qJIblCMnQOZjj/00UJZ0bEjoumM6puiu64q/Ryo0/eqs0DOhjYxduY0q6A+g9HpdTeOqNvdszLi3TQUEHTECSPkTIAGCPeTjx6mPKOQnOgHABXplwd/SRSA==
+ ARA:13230040|376014|36860700016|23010399003|1800799024|82310400026|56012099006|5023799004|11063799006|261009223027099003|6133799003|22082099003|18002099003|261102123227099003|261026121527099003|261022105027099003|261022075727099003|261021123027099003|261026140227099003|261021121427099003|261028144727099003|10067099003;
+X-Microsoft-Antispam-Message-Info: 0dPkNTETYJp7+W/h4VOeMbVZcTYzKIwp0Uf945XQ48QwHMJxmf72Blbeeh1+1PBmskzbe/OA660UTVx3RtJUTS0mk5IjvlVS+89qFMR0o51U/TFjiG5v1TdklbeNl4rSEpRPV1F228ZgRrh1wtWBNxzqdDxzXSpll4pJlk1+KWkuy8p70rtTPROcR1RbecUdO8ZzRNPIa0WPhMD+NFcyyroF8GAuhYiZsXyLbfLYfOYM4meK/t7xz+evsIZ7k7H6/tVpKmtCUG5nZSgj15yKRzF3TJK1spnAGOjwcxiS+582Bqk8XSYurX3nD4zjbyVeUvyjCnOzT99n0skx5Db5c2uyVvix3plJkLhH+4nH8mlT2Wms0nGvdLQhlOYICTdzMmsuC+rfkiDoUZ1Oa1w0bxMox1rfcgreNzEn5kccUM26A8zGUAas0doxpxNbjKHpeq127n5hzadhIo7mS9a651c0cCSePzUa+ngJjWOBbj6Jo2zaRlHIb/gF/7zOdWH1kznik8wCCo77mxiks1Ke2F13GNo7WlCv7TT/e3Tb5F/0izjJlwKtF5ehOfD3eHatXqcKAuJTs/KkTVIqUI72eHIgQt6Rkd932E7QyTbFPCwDe3kpLde3VDKaFsmkwIlCY+xfKvJXjNSrjicx6/vU7xCURX719OHvniNB65A7+RIvIYeJC28ntrFd6K7rboOZKorhLEHCCprnCyfHi/ASmw==
 X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:satlexmb09.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(36860700016)(376014)(1800799024)(23010399003)(82310400026)(22082099003)(18002099003)(10067099003)(261026140227099003)(261021121427099003)(261009223027099003)(261102123227099003)(261022105027099003)(261028144727099003)(56012099006)(11063799006)(6123799006);
+ SFS:(13230040)(376014)(36860700016)(23010399003)(1800799024)(82310400026)(56012099006)(5023799004)(11063799006)(261009223027099003)(6133799003)(22082099003)(18002099003)(261102123227099003)(261026121527099003)(261022105027099003)(261022075727099003)(261021123027099003)(261026140227099003)(261021121427099003)(261028144727099003)(10067099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: 5Qd3K4+2MIXtMW/zBoPGxetVL5ITbWn8AYdZoFtD07i9lF1PC+fnI/bLVA8imFr0ilnKk3Ie0JU3wYyj96VsamKtKOUsyc+rRPyf9l2DdFhDqiLaLfaX2RxBxlCJFxEIR0jCuSYbK+SobpAJipOKmaDEXehmrtNS0OToXBEnQLqkcGMgzdzw++dFxblooVDhETDrwhvI2gSK9xLlNIrJFnkSvWLXA8IeKN/RSbUWDb3tuyoZxViUNUh0Oid+af8T05GaI2UkGnIzYH0bY1F+jd9SxXcyelkK5ja//l6lpTIgrbaY9NYUBdifdyhMyFdFQ92MwZ3g/WmCl9aXvzROdVBwWoH4fs5sE6lqZFTo2NiMHQYSiC9J2wrFFgQJOX1HUk2LA6K1B+cSOaGWxpnCsrxuWPCOVOJbhmtmEfmk7JLd3Chdt1JVupv+Iwu1uLON
+X-MS-Exchange-AntiSpam-MessageData-0: qgTseRLjH/fEzMnFhf5adW45e8HTPOndLxC3TMDjkDTGJiHxL6In1h041uLfNEL3d5sOPfQOgBjVdL5jLVk/LHNhCOefyk5U760+wz7xundYMvR5+r4dJmCM+5AU1Z+R8+jePchATeC0s6u+F47wX2OVZHW0qOHkelUV/r3ps06PeohfIcoZS2UjxN1vcHf4Q6t2/jdSGT7rJx+WQqpR68q0PmaY2qsivP9VNkhYRpv74bdfJ5h9dR4nYghZgOMr2FupxXTt2FW8JTAA2/32TKcM/S55RENtwqAj1v/UlY5UMG4N5A1a2uK2hmwgWAzIRFjacxogDjVojRJDYurkR/onSaVrF1OUKiLYqE8rc4nM91J8iaT6yXAZCBdTCAm2hQGsaNhm7LrlRCkcb/ioGuClMvOqyfGzGK+wxflRcFJ3xlgvSo8sgBDi54Qq5Ulp
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 21:50:46.2154 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8414dea0-107f-4166-66e6-08df5bbea3fb
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 21:50:44.5742 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 66828ea5-7259-463a-ba51-08df5bbea300
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
  Helo=[satlexmb09.amd.com]
 X-MS-Exchange-CrossTenant-AuthSource: DSM2EPF0000000B.namprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB999289
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR12MB7383
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -112,50 +112,188 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-svm_range_clone() and svm_range_split_adjust() copy flags, bitmaps
-and queue_refcount to the new range but not prange->invalid, even
-though svm_range_set_attr() uses both via svm_range_add() to reshape
-a range and free the old object. If svm_range_evict() marked that
-range invalid and queued restore_work to remap it and resume queues,
-a prefetch running svm_range_set_attr() first replaces it with
-clone/split fragments reading invalid == 0, so restore_work skips
-remapping them and queues can resume on stale GPU mappings. Copy
-prange->invalid across both the clone and the split so every
-fragment keeps the mark until restore_work actually remaps it.
+Before invalidating userptr/SVM pages, amdkfd must stop a process's
+GPU queues first. Three spots let that step fail silently while the
+memory operation proceeded anyway:
+
+- amdgpu_hmm_invalidate_hsa() and svm_range_cpu_invalidate_pagetables()
+  ignored eviction failures and always returned true; now they return
+  false so the mm core retries instead of continuing.
+- evict_process_queues_cpsch() bailed out on the first MES queue
+  removal failure, leaving later queues un-evicted; it now keeps
+  evicting the rest and reports the first error.
+- kfd_process_evict_queues() rolled back already-evicted queues on
+  any failure; USERPTR/SVM/SUSPEND triggers now skip that unsafe or
+  redundant rollback, while TTM keeps it since it's the only path
+  that ever restores queues after a failure.
 
 Signed-off-by: Eric Huang <jinhuieric.huang@amd.com>
-Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
 ---
- drivers/gpu/drm/amd/amdkfd/kfd_svm.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_hmm.c       | 10 +++++--
+ .../drm/amd/amdkfd/kfd_device_queue_manager.c | 22 ++++++++++----
+ drivers/gpu/drm/amd/amdkfd/kfd_process.c      | 30 +++++++++++++++++--
+ drivers/gpu/drm/amd/amdkfd/kfd_svm.c          | 12 ++++++--
+ 4 files changed, 62 insertions(+), 12 deletions(-)
 
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_hmm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_hmm.c
+index a7d13e337d846..9b3ef0684ceae 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_hmm.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_hmm.c
+@@ -105,13 +105,19 @@ static bool amdgpu_hmm_invalidate_hsa(struct mmu_interval_notifier *mni,
+ 				      unsigned long cur_seq)
+ {
+ 	struct amdgpu_bo *bo = container_of(mni, struct amdgpu_bo, notifier);
++	int r;
+ 
+ 	if (!mmu_notifier_range_blockable(range))
+ 		return false;
+ 
+-	amdgpu_amdkfd_evict_userptr(mni, cur_seq, bo->kfd_bo);
++	r = amdgpu_amdkfd_evict_userptr(mni, cur_seq, bo->kfd_bo);
+ 
+-	return true;
++	/*
++	 * If queue eviction failed, the GPU may still be able to access
++	 * these pages. Ask the core mm to retry rather than letting the
++	 * invalidation proceed while queues could still be live.
++	 */
++	return r == 0;
+ }
+ 
+ static const struct mmu_interval_notifier_ops amdgpu_hmm_hsa_ops = {
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c b/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c
+index b1c1a806deac9..06b6f9cb8f8c1 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c
+@@ -1556,7 +1556,7 @@ static int evict_process_queues_cpsch(struct device_queue_manager *dqm,
+ 	struct kfd_process_device *pdd;
+ 	bool remove_all;
+ 	bool runlist_changed = false;
+-	int retval = 0;
++	int retval = 0, r;
+ 
+ 	dqm_lock(dqm);
+ 	if (qpd->evicted++ > 0) /* already evicted, do nothing */
+@@ -1601,11 +1601,22 @@ static int evict_process_queues_cpsch(struct device_queue_manager *dqm,
+ 		runlist_changed = true;
+ 
+ 		if (dqm->dev->kfd->shared_resources.enable_mes && !remove_all) {
+-			retval = remove_queue_mes(dqm, q, qpd);
+-			if (retval) {
++			r = remove_queue_mes(dqm, q, qpd);
++			if (r) {
+ 				dev_err(dev, "Failed to evict queue %d\n",
+ 					q->properties.queue_id);
+-				goto out;
++				/*
++				 * Keep evicting the remaining queues instead of
++				 * bailing out here. Leaving queues behind this
++				 * one still marked active/not-evicted would let
++				 * them keep accessing memory the eviction was
++				 * meant to protect. Remember the first failure
++				 * and report it once all queues have been
++				 * processed.
++				 */
++				if (!retval)
++					retval = r;
++				continue;
+ 			}
+ 		}
+ 
+@@ -1615,7 +1626,8 @@ static int evict_process_queues_cpsch(struct device_queue_manager *dqm,
+ 	/*
+ 	 * Heavy-weight TLB flush after MES removes queues to ensure
+ 	 * in-flight memory accesses complete before memory is freed/migrated.
+-	 * HWS does this automatically, MES does not.
++	 * HWS does this automatically, MES does not. Flush even if some
++	 * queues above failed to evict, to catch up whatever we could.
+ 	 */
+ 	if (dqm->dev->kfd->shared_resources.enable_mes)
+ 		kfd_flush_tlb(pdd);
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_process.c b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
+index 7c60dc20a10f1..b1173bfa13582 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_process.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
+@@ -2246,9 +2246,35 @@ int kfd_process_evict_queues(struct kfd_process *p, uint32_t trigger)
+ 	return r;
+ 
+ fail:
+-	/* To keep state consistent, roll back partial eviction by
+-	 * restoring queues
++	/*
++	 * Eviction triggered by a userptr or SVM MMU notifier means host
++	 * pages this process's queues were accessing are being unmapped or
++	 * moved. Queues already evicted on other devices must stay evicted
++	 * here: restoring them would put them back on the GPU while those
++	 * pages are in flux, which is unsafe regardless of whether this
++	 * device's eviction succeeded. They get restored normally later by
++	 * restore_userptr_work / svms->restore_work once the pages are
++	 * revalidated.
++	 *
++	 * kfd_suspend_all_processes() signals the eviction fence and later
++	 * kfd_resume_all_processes() unconditionally restores every pdd of
++	 * every process regardless of whether suspend's eviction succeeded.
++	 * Rolling back here too would leave those pdds already restored
++	 * (qpd->evicted == 0), so the unconditional resume-time restore
++	 * would hit restore_process_queues_cpsch()'s
++	 * WARN_ON_ONCE(!qpd->evicted). So this trigger must not roll back
++	 * either, purely to avoid double-restoring, not for a page-lifetime
++	 * reason like userptr/SVM.
++	 *
++	 * TTM eviction (evict_process_worker()) has no such unconditional
++	 * restore on failure, so it still needs the rollback below to avoid
++	 * leaving queues evicted forever.
+ 	 */
++	if (trigger == KFD_QUEUE_EVICTION_TRIGGER_USERPTR ||
++	    trigger == KFD_QUEUE_EVICTION_TRIGGER_SVM ||
++	    trigger == KFD_QUEUE_EVICTION_TRIGGER_SUSPEND)
++		return r;
++
+ 	for (i = 0; i < p->n_pdds; i++) {
+ 		struct kfd_process_device *pdd = p->pdds[i];
+ 
 diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_svm.c b/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
-index ce1b12a2160b5..10baf97ae8065 100644
+index b23ec4f1da5bd..ce1b12a2160b5 100644
 --- a/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
 +++ b/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
-@@ -1180,6 +1180,10 @@ svm_range_split_adjust(struct svm_range *new, struct svm_range *old,
- 	bitmap_copy(new->bitmap_aip, old->bitmap_aip, MAX_GPU_INSTANCE);
- 	bitmap_copy(new->bitmap_mapped, old->bitmap_mapped, MAX_GPU_INSTANCE);
- 	atomic_set(&new->queue_refcount, atomic_read(&old->queue_refcount));
-+	/* Same reasoning as svm_range_clone(): preserve a pending eviction
-+	 * mark across the split so restore_work still remaps this piece.
-+	 */
-+	atomic_set(&new->invalid, atomic_read(&old->invalid));
+@@ -2838,6 +2838,7 @@ svm_range_cpu_invalidate_pagetables(struct mmu_interval_notifier *mni,
+ 	struct svm_range *prange;
+ 	unsigned long start;
+ 	unsigned long last;
++	int r;
  
- 	return 0;
- }
-@@ -2288,6 +2292,11 @@ static struct svm_range *svm_range_clone(struct svm_range *old)
- 	bitmap_copy(new->bitmap_aip, old->bitmap_aip, MAX_GPU_INSTANCE);
- 	bitmap_copy(new->bitmap_mapped, old->bitmap_mapped, MAX_GPU_INSTANCE);
- 	atomic_set(&new->queue_refcount, atomic_read(&old->queue_refcount));
-+	/* Carry over a pending eviction mark so a concurrent clone (e.g. from
-+	 * svm_range_add() reshaping this range) can't make restore_work skip
-+	 * remapping it once migration finishes.
-+	 */
-+	atomic_set(&new->invalid, atomic_read(&old->invalid));
+ 	if (range->event == MMU_NOTIFY_RELEASE)
+ 		return true;
+@@ -2859,7 +2860,7 @@ svm_range_cpu_invalidate_pagetables(struct mmu_interval_notifier *mni,
  
- 	return new;
+ 	switch (range->event) {
+ 	case MMU_NOTIFY_UNMAP: {
+-		int r = svm_range_unmap_from_cpu(mni->mm, prange, start, last);
++		r = svm_range_unmap_from_cpu(mni->mm, prange, start, last);
+ 
+ 		/* -ESRCH means the process is already gone, e.g. normal
+ 		 * exit_mmap() teardown removes it from kfd_processes_table
+@@ -2873,13 +2874,18 @@ svm_range_cpu_invalidate_pagetables(struct mmu_interval_notifier *mni,
+ 		break;
+ 	}
+ 	default:
+-		svm_range_evict(prange, mni->mm, start, last, range->event);
++		r = svm_range_evict(prange, mni->mm, start, last, range->event);
+ 		break;
+ 	}
+ 
+ 	svm_range_unlock(prange);
+ 
+-	return true;
++	/*
++	 * If queue eviction failed, the GPU may still be accessing the
++	 * range this notifier is about to invalidate. Ask the core mm to
++	 * retry instead of letting the invalidation proceed regardless.
++	 */
++	return r == 0;
  }
+ 
+ /**
 -- 
 2.43.0
 
