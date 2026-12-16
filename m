@@ -2,34 +2,35 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9139F606A334
-	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 21:57:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEA83606A682
+	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 21:57:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l1Diw7C1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fi7Sr+vS
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 29A3510EA61;
-	Wed, 16 Dec 2026 21:56:59 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D744210EA63;
+	Wed, 16 Dec 2026 21:56:57 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C37FA10EA61;
- Wed, 16 Dec 2026 21:56:53 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id AA46141FBA;
- Wed, 16 Dec 2026 21:56:53 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C61B1F01562;
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 399E710EA47;
  Wed, 16 Dec 2026 21:56:51 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 0087745D78;
+ Wed, 16 Dec 2026 21:56:51 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D7A51F00936;
+ Wed, 16 Dec 2026 21:56:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797458213;
- bh=1hK0UiyIEkEjUOMiFxNtTF0h45muBVCFQNUuwSIoux0=;
+ s=k20260515; t=1797458210;
+ bh=7oMMfEzAuuj4hZKtdK9w4wwtHqJJWHkCXLSBpCo5YUc=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=l1Diw7C1fdqfI9dTzRb/Hj8ZDpZpm+feLyYuoUcj3tMFFscnoDUzkWC2QQvBw+qVX
- ZfWk1ITKRrw/hX6CwmTS86yb/jH49BdG/lwQcvVp2tW6m7JStNx12johz2TqkW230A
- PTN4583BTbe3Z1iHBfokdnZyvDgr1mirxAUZtBaXErNzRhabmYNgT/nJZ2hKSkWZMF
- mbQ+jCzZfHCS9rIPsdKrRA4IRNZrgaSHlcHVG5HBCnTaQ/muZ9k6ryVCsZX6L2qH7h
- 1VMaiZScRTNZ5y+QXvorAF0+/LC08BHRbzfhMYINdFm70qVcFtVm0g8wGOg/Z6q+ss
- 67muie8XTk0LA==
-Message-ID: <sashiko-outbox-274052@kernel.org>
+ b=fi7Sr+vSgumxzaTuxsXU5BwJ+3b6MGujhdq4t7dx6nL+dVw5ETnkXM+I1zmHpf+XX
+ 1h9/Ix0uFFJwaofCeiHPjzZIOxA+lr8UvkLAzz4uqQNahzBGAgG3N8/130Yc1HHV+g
+ 4aD4B2g0EoqnHhamMTySTs52RSaMeE6jUUnNwIZXA2kD5Kt2OBbhkm8Azdt5N8qZbl
+ csm1mc7CC/Jb0BLQJkSav2zISa3WgYzAQwry8wz/CMwqRqnEghQCKKK6+aP2+XUyzv
+ uFPExvjHtuvh9WY23g/nubkBSFfYQE8g95BZnH/gYnF6pt00fR+xG7uPC2KvTJ0yKx
+ 4UJN2Dh8QXD4Q==
+Message-ID: <sashiko-outbox-274046@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 08/20] PCI: Save PCI-X state in the saved config store
+Subject: Re: [PATCH v3 02/20] PCI: Add accessors for the saved configuration
+ space header
 To: "David Matlack" <dmatlack@google.com>, amd-gfx@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org, linux-mm@kvack.org, linux-pci@vger.kernel.org,
  linux-scsi@vger.kernel.org
@@ -52,14 +53,14 @@ Cc: "Alexander Graf" <graf@amazon.com>,
  "Simona
  Vetter" <simona@ffwll.ch>, "Sourabh Jain" <sourabhjain@linux.ibm.com>, "Vipin
  Sharma" <vipinsh@google.com>
-In-Reply-To: <20261215215406.985352-9-dmatlack@google.com>
+In-Reply-To: <20261215215406.985352-3-dmatlack@google.com>
 References: <20261215215406.985352-1-dmatlack@google.com>
- <20261215215406.985352-9-dmatlack@google.com>
+ <20261215215406.985352-3-dmatlack@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 21:56:51 +0000
+Date: Wed, 16 Dec 2026 21:56:49 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -73,105 +74,50 @@ Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] pci: PCI-X save/restore re-queries unreserved capability
-  offset
+- [Low] pci: missing linux/export.h include in saved-config.c for
+  EXPORT_SYMBOL_GPL()
 --
 
-commit 6a1ba3d9dda2d0ff6e87af77d0c0796fc6de5d3a
+commit 06f631f52428fc77f9a56f43748b3b9b39974494
 Author: David Matlack <dmatlack@google.com>
 
-PCI: Save PCI-X state in the saved config store
+PCI: Add accessors for the saved configuration space header
 
-This commit converts PCI-X Command register save/restore to use the
-per-device saved config store instead of a private pci_cap_saved_state
-buffer.
+This commit adds pci_saved_config_get_dword() and pci_saved_config_set_dwor=
+d()
+in drivers/pci/saved-config.c and converts pci_std_update_resource() to use
+the setter instead of indexing saved_config_space[] directly.
 
-> diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
-> index 1b4028de81c10..c8884ce2d2f61 100644
-> --- a/drivers/pci/pci.c
-> +++ b/drivers/pci/pci.c
-> @@ -1945,40 +1945,37 @@ static void pcie_update_saved_devctl(struct pci_d=
-ev *dev, u16 clear, u16 set)
->  	pci_saved_config_set_word(dev, pos, (devctl & ~clear) | set);
->  }
-> =20
-> -static int pci_save_pcix_state(struct pci_dev *dev)
-> +static void pci_save_pcix_state(struct pci_dev *dev)
->  {
->  	int pos;
-> -	struct pci_cap_saved_state *save_state;
-> =20
->  	pos =3D pci_find_capability(dev, PCI_CAP_ID_PCIX);
->  	if (!pos)
-> -		return 0;
-> +		return;
-> =20
-> -	save_state =3D pci_find_saved_cap(dev, PCI_CAP_ID_PCIX);
-> -	if (!save_state) {
-> -		pci_err(dev, "buffer not found in %s\n", __func__);
-> -		return -ENOMEM;
-> -	}
-> +	pci_saved_config_save_word(dev, pos + PCI_X_CMD);
-> +}
-> =20
-> -	pci_read_config_word(dev, pos + PCI_X_CMD,
-> -			     (u16 *)save_state->cap.data);
-> +static void pci_reserve_pcix_state(struct pci_dev *dev)
-> +{
-> +	int pos;
-> =20
-> -	return 0;
-> +	pos =3D pci_find_capability(dev, PCI_CAP_ID_PCIX);
-> +	if (!pos)
-> +		return;
+> diff --git a/drivers/pci/saved-config.c b/drivers/pci/saved-config.c
+> new file mode 100644
+> index 0000000000000..8c0addc496c4f
+> --- /dev/null
+> +++ b/drivers/pci/saved-config.c
+> @@ -0,0 +1,56 @@
+> +// SPDX-License-Identifier: GPL-2.0
+
+[ ... ]
+
+> +#include <linux/pci.h>
 > +
-> +	pci_saved_config_reserve(dev, pos + PCI_X_CMD, sizeof(u16));
->  }
-> =20
->  static void pci_restore_pcix_state(struct pci_dev *dev)
->  {
-> -	int i =3D 0, pos;
-> -	struct pci_cap_saved_state *save_state;
-> -	u16 *cap;
-> +	int pos;
-> =20
-> -	save_state =3D pci_find_saved_cap(dev, PCI_CAP_ID_PCIX);
->  	pos =3D pci_find_capability(dev, PCI_CAP_ID_PCIX);
-> -	if (!save_state || !pos)
-> +	if (!pos)
->  		return;
-> -	cap =3D (u16 *)&save_state->cap.data[0];
-> =20
-> -	pci_write_config_word(dev, pos + PCI_X_CMD, cap[i++]);
-> +	pci_saved_config_restore_word(dev, pos + PCI_X_CMD);
->  }
+> +#include "pci.h"
 
-[Severity: Medium]
-Can re-querying PCI_CAP_ID_PCIX in pci_save_pcix_state() and
-pci_restore_pcix_state() pass an unreserved offset to
-pci_saved_config_lookup()?
+[ ... ]
 
-If a device's PCI-X capability was absent at probe time and later appears
-or moves (for example on an FPGA device assigned via vfio-pci),
-pci_reserve_pcix_state() never reserved that offset and
-pci_saved_config_lookup() hits WARN_ONCE(!cfg->incomplete, ...).
+> +EXPORT_SYMBOL_GPL(pci_saved_config_get_dword);
 
-If the new offset lands in a dword reserved for another capability,
-pci_saved_config_restore_word() instead writes that capability's saved
-data into PCI_X_CMD.
-
-Commit "PCI: Save reserved capability registers in a single pass" later
-removes pci_save_pcix_state(), but pci_restore_pcix_state() still
-re-queries live config space.  Caching the probe-time offset or checking
-pci_saved_config_reserved(dev, pos + PCI_X_CMD) would avoid this.
+[Severity: Low]
+Should this file include <linux/export.h> for EXPORT_SYMBOL_GPL()?
+W=3D2 builds run scripts/misc-check, which warns when a file uses
+EXPORT_SYMBOL*() without a direct #include <linux/export.h>.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215215406.9853=
-52-1-dmatlack@google.com?part=3D8
+52-1-dmatlack@google.com?part=3D2
