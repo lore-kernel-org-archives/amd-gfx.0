@@ -2,76 +2,79 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3741606A31D
-	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 14:26:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D5B5606A31D
+	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 14:26:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DOp43TPk
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ieclD+Lb
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 762D8112996;
-	Wed, 16 Dec 2026 14:26:37 +0000 (UTC)
-Received: from mail-qt1-f177.google.com (mail-qt1-f177.google.com
- [209.85.160.177])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 57B52112940
- for <amd-gfx@lists.freedesktop.org>; Wed, 16 Dec 2026 13:59:45 +0000 (UTC)
-Received: by mail-qt1-f177.google.com with SMTP id
- d75a77b69052e-55f19d45cf4so20819271cf.0
- for <amd-gfx@lists.freedesktop.org>; Wed, 16 Dec 2026 05:59:45 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 94ECB112999;
+	Wed, 16 Dec 2026 14:26:42 +0000 (UTC)
+Received: from mail-qt1-f174.google.com (mail-qt1-f174.google.com
+ [209.85.160.174])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A314A112948
+ for <amd-gfx@lists.freedesktop.org>; Wed, 16 Dec 2026 13:59:48 +0000 (UTC)
+Received: by mail-qt1-f174.google.com with SMTP id
+ d75a77b69052e-55eba406428so20440841cf.0
+ for <amd-gfx@lists.freedesktop.org>; Wed, 16 Dec 2026 05:59:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797429584; x=1798034384; darn=lists.freedesktop.org;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=TghU+B0yTi7HnvIbdNfIhE6cGV2vvIR9K9hpwttxNTo=;
- b=DOp43TPkmTIUg7PTA/UA8JE3EGD1NZiZc64hwCvL+qsw7tdF2hqPX0vhZe3b++OyG5
- 9h+USxPbuIkCT47kYw4KpYdboQqbVv/IZGLNEW3Ir3daEOjJlL++IxzgE4JFVE6HOc0X
- Icdq0+9REHOejRzOGM0I9EoDeQX6Pj7pGxt6Yyv5JCfQFk1TSzRKSqL9Ayrv5we1BWzp
- xBxPnv5hFuYhyPs8Zo49gxY+y5Vn9vhcCeBq1z0dhD/ljb611u0rzQWeyBs7ixxVzBA5
- x5F7jhISYkaDMo0hBegVvfeYDxnFrsbBOOc39VdGgBD1MioPmWj8MYl1b68ghqQS6PWm
- zD+A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797429584; x=1798034384;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ d=gmail.com; s=20260707; t=1797429588; x=1798034388; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=TghU+B0yTi7HnvIbdNfIhE6cGV2vvIR9K9hpwttxNTo=;
- b=hcQ8SrGIwDtMSfGAeot+L5svcaHJwL4k6JuwOufmE3GbdZwREdy1uMlUzB2vmuinVW
- 8kqoMb9/hgKxCKG8cufpLDYqLIc2Hi1iJfiF6LGD6vnGNLY+qjRtjKST0TewPQnwmDTS
- cjP2YRQnlhl6ySCQMQjOAkJjOZpdPwMxNZVLfKu9mjAjNRdOKvk24cfJcKYeY9j8zHbj
- tSYdbaOMbJNb9qR1jBUNvz/E/iHbmquF7oqTuhfX8mgdEu42meV1VKLSBBBez7R3DM5R
- GfGd2WWodVfTDHeifTF1QeokVBHsYFKR6YfUSMbkwk5UHzGKP6wRkph9GpWE8KRSWTN5
- o6uw==
+ bh=3eJ6srQgNL47tARGJQ36E2LpGXSgehyXLpCQaBcNTbA=;
+ b=ieclD+Lb9kRhXc2O2djVEMh2w/X4Jy0gXlv2gtnvfXF0ThGdnXEWH/rCjQXrMqpNjf
+ rBaGuCQCKjI5an7SwGhh6RMQU9337lV2JlHMBTBm7VC7YslDUwhFBU9lh0gBhmYMFMp0
+ aj49sdIgy8hPan1r0BWnenOrY8FCyGituc50QbP6bEubwazeQrDyuB0X83oIS5UJeQdk
+ cRPNZzGVREzouMPvyVYBIZs3VSl0gX8nHuRlX7dFO9uz2CWUegq0QcFFek9t1W4+KvE7
+ OXDvDSb8bPnE90HbCPGub1ILaj162EAMXaELLF/yIcxxpP1gOBFtPXZGsO5HaEUIz5LC
+ F7GA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797429588; x=1798034388;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=3eJ6srQgNL47tARGJQ36E2LpGXSgehyXLpCQaBcNTbA=;
+ b=duv708RwwLqxPxOofcruIHCh988DPBbt2RfLC1RUFA1LmWQKJrF6L8GnNMMI+B+3Cx
+ gVQKgHYfOYk0hxrN3sFoGrcXPETDGZM2d023U3nj4V4KpkzIiGJAukMn5QVn5aHjA/C4
+ XzmatngOQU8fx9zMi8WlWupx6GaKXr0mR90TiGcZyJf6hzn3ED9pSYDcNQ+rBNwsioAx
+ rTHuzJ80t/2FXyV3jE9KA7JpX3k1ECJ+SoPqSWwFOsQiOlFwqwzhy/arbZISLTnUlOxc
+ zAldg2j+LWW+IL9U3/TA2MDhk5WsFpLo7sh12DP7bBrEmwzg5nC+jUtfE1ZHfy7V72op
+ 1uTg==
 X-Forwarded-Encrypted: i=1;
- AL+hErFd9y7tOKbdJjmX6Rcq/LwkdOLyU+Bo1YUmDJGxH9OTc+k7uhGsrps60q3YmXNJKBWWDGYg9Uxq@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uFAck8lSbwqVrAQ9RQ7Nkyap2XXk3SVhjehxBPfQD8hhBziVwyp
- 1R27s8k430iSvxIEeRlae8I7FqByCMF4eb7hKaDWdkDwjU7Cf31AyGq/
-X-Gm-Gg: AZFdTZe/eOVopV/mWLXG1xQU2DZ7TwolrWFYPJ/crYknTTaQe6ZEjLtSyN1OFKQkK3c
- hcK1glAU7Erw+M9EQZik9GuMiy7S/4E2sQ19Z0lGYfRnuZSoAot5kGOCOTsoeRfeYf3ifmsSjsH
- Bd8SO+M1NETSyA46BZrSWQJrmVtntNrAKzlghIyo0uISd5MAWMz+w/gxhUSYGlXypjWtBd+oiCq
- bcY4M7XyBT/zg3BnUSntTuy2LSKnVVblgfarag4yt5r+eGwfYI+/ftFsMIAUII3HAXzyA9ifimK
- fyjyOZYKxRdgM36Kd7MtMxOv5ULpex8Ql3OQOYj3oC1zgowUNTdvULxhULnQowiJdEYqhtuHxUo
- hGirs++Cpmv/WxsbBfjUy6TjNHONJ9XCblqgUiqRlmtV1M8SnznZEvHBXMzpsQMpEv8sZN8NWEf
- iibLke4NOSBcODnglOgPdE5cY6ebRJzAkW1QksgtjBEOSDXX23Rl5WR55B1Jsdt9dz+on52KkWF
- vAWlJC0c4kbeUbRlwbTTXzQQ0yoyz7gBoGKY23GAnWlhYKCgnE6KGjSwgr3iMgwmmuLHPtDDL+z
- xNuLO4cZ1aRrFQo1z4RVmDqQhjQfLV3ACU33JFAZnl85iJ+5WM8Yu7z0OpdJkBD0er72wVFUBfU
- fttkjjxn47a7QmO5fG/welWd3fkDASzoJvHxKp0rJKP80iRbJL+T/G6CCWlxegN+Kj3igog==
-X-Received: by 2002:a05:622a:d0a:b0:560:36bf:2189 with SMTP id
- d75a77b69052e-5603dd3aa60mr36076051cf.55.1797429584112; 
- Wed, 16 Dec 2026 05:59:44 -0800 (PST)
+ AL+hErHxwljfsPKytsIZBxg/hnMnHOmA4DX0sNHLthBj9acOjyLjrSmWML0258yi7BwEw73PYzcFGXMU@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uH57qflo6+QjEROpVVng5QspXoP0colpqpz/Vm8bDtEbZZJS2sm
+ 4StCOK546z/VZaTeRj4+btwUwWdK9YXD/X9NRZ7ecVZK70eI50cScFypnJAPOppjH0EGBQ==
+X-Gm-Gg: AZFdTZfDhzqk2VRu0OwJUB9NhJPDgxmCfpvj94sD8XQhEj+1mwP0bJiFLPQzPQIrDUe
+ klAQXy0apobGYRMCu3n6RA8Dup+6Ya8KnCm2maylxOelVNpYUcbToFp9GQ/cZHh5JKSgn483Z2I
+ qQhIepvMX75kGbXHw9+wZoBjCwBTJMPUU63UDKJTN2X0D6b+Cs09zFzGdzRndQDWrwqCKzSVif5
+ GSOgJH7xZaUkCCPjplryuqR09N1yLFMrpO9JqNAniPPf239NSIXH6+FdsmuKY4EksPyszEK7m+T
+ NMqsywEO0o3tb/L9IHEn37eYVPIDV8Qwe6edkyZrk4ysvhZtnfbCKx8gToJ7E10XGtvS0A6Xvcv
+ fayS1huCtW/sNpYy43YZ9AkTI7wgyTychsMS3lu5rc+o4pSwtcuYV89zPE6UQX2SrvVNDPhRYGC
+ cgR0TedfjdWf9YRFEcyNdRhpNDaTN5bnMQivkxnoLJYwwzPQH6xp3BBFs0PrjbgtGLB1aU/z3Pv
+ RnW4SHQw5ikzz+y5nBrveXnmU9OQjoTppx0QQwvqokcqlzOYh8lHCOLU3Sp3Ty+oWo6UaWtobju
+ 85jqPNMMbU4ha+RkbrXT+ULI6sjLMMYeDBXf8/fPJX7z54wPma/5tfL0qPl9eVo4BpeJUSwP5+C
+ aGg3junWBZWQ9Nf+sapaQRz2fmx+/bQPDmp4ud/VIreOpX1wnxYIFABWxRr9TkVAX+kTNnA==
+X-Received: by 2002:a05:622a:1791:b0:555:e775:5d84 with SMTP id
+ d75a77b69052e-5603ff879c6mr36125611cf.44.1797429587498; 
+ Wed, 16 Dec 2026 05:59:47 -0800 (PST)
 Received: from server01.dyck.services
  (hlfxns016cw-156-57-141-101.dhcp-dynamic.fibreop.ns.bellaliant.net.
  [156.57.141.101]) by smtp.gmail.com with ESMTPSA id
- d75a77b69052e-5603e08703asm19696581cf.5.2026.12.16.05.59.43
+ d75a77b69052e-5603e08703asm19696581cf.5.2026.12.16.05.59.46
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 16 Dec 2026 05:59:43 -0800 (PST)
+ Wed, 16 Dec 2026 05:59:47 -0800 (PST)
 From: Aaron Dyck <aaron.p.dyck@gmail.com>
 To: alexander.deucher@amd.com, christian.koenig@amd.com,
  amd-gfx@lists.freedesktop.org
 Cc: harry.wentland@amd.com, sunpeng.li@amd.com, siqueira@igalia.com,
  dri-devel@lists.freedesktop.org, Aaron Dyck <aaron.p.dyck@gmail.com>
-Subject: [RFC PATCH 0/3] drm/amdgpu: fix the state left behind by a failed GPU
- recovery
-Date: Wed, 16 Dec 2026 09:59:38 -0400
-Message-ID: <20261216135941.1116114-1-aaron.p.dyck@gmail.com>
+Subject: [RFC PATCH 2/3] drm/amdgpu: release the display lock when a GPU
+ recovery fails
+Date: Wed, 16 Dec 2026 09:59:40 -0400
+Message-ID: <20261216135941.1116114-3-aaron.p.dyck@gmail.com>
 X-Mailer: git-send-email 2.52.1
+In-Reply-To: <20261216135941.1116114-1-aaron.p.dyck@gmail.com>
+References: <20261216135941.1116114-1-aaron.p.dyck@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -86,139 +89,218 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series changes what amdgpu does after a GPU recovery fails. A failed
-recovery leaves the following state in place:
+During a GPU recovery, amdgpu_device_ip_suspend_phase1() calls
+dm_suspend(), which takes dm->dc_lock. dm_resume() releases the lock.
+dm_resume() runs from amdgpu_device_ip_resume_phase3(), which
+amdgpu_device_reinit_after_reset() calls after phase 2.
 
- - dc_lock, taken by dm_suspend(), stays held when dm_resume() does not
-   run. The next recovery and display commits on the device block on it.
- - asic_reset_res keeps the error of the failed reset, and a later
-   recovery reports it.
- - The schedulers stay stopped, and the jobs that drm_sched_stop()
-   detached never complete. Processes waiting on their fences do not
-   return.
+If the recovery fails earlier, dm_resume() does not run and dc_lock
+stays held. For example, if an IP block fails to resume in
+amdgpu_device_ip_resume_phase2(), the recovery goes to its out label and
+then to reset_unlock. dm_resume() also returns before the unlock when
+DMUB initialization fails, and dm_suspend() returns with the lock held
+when the zero-stream commit fails.
 
-Patches 1 to 3 fix the failure path. The patches are meant to be
-applied in order.
+In a test with a real failed MODE2 reset and without this change, the
+next recovery of the device blocked in dm_suspend() on the leaked lock,
+and the hung-task detector panicked. Display commits on the device also
+take dc_lock and wait for it.
 
- 1. Clear asic_reset_res when the ASIC reset fails.
- 2. Release dc_lock when a GPU recovery fails.
- 3. Complete the jobs of a failed recovery with -ENODEV, and clear
-    reset_res before a successful recovery restarts the schedulers.
+On a failed recovery, release dc_lock without accessing the hardware.
+dm_suspend() sets a new flag, dm->dc_lock_held_for_reset, after it takes
+dc_lock for a reset. dm_resume() clears the flag before it unlocks. The
+release helper tests the flag, not cached_dc_state, because
+dc_state_create_copy() can return NULL while the lock is held. The
+helper releases cached_dc_state if it is set, clears the flag and
+unlocks.
 
-Test evidence:
+A successful recovery is not changed. dm_resume() has already cleared
+the flag and unlocked, so the helper returns at once.
 
-Hardware: Ryzen 5 7600X (Raphael iGPU, VCN 3.1.2) on a B650M board, with
-an RX 5700 XT dGPU in the same machine. Kernel: a RHEL 9 backport of
-this series (5.14.0-741.29.1.el9_9), not mainline.
+After the release, display commits and hotplug handling on the failed
+device run against hardware that was not resumed, with display
+interrupts disabled. They are expected to time out instead of blocking.
+The display of the failed device stays off until a later successful reset
+resumes it.
 
-Failure trigger: a test-only patch, not part of this series, skips the
-per-ring reset, so a full MODE2 reset runs. That reset then fails on the
-hardware ("ring vcn_dec_0 test failed (-110)", "GPU Recovery Failed:
--110"). The failure is real; the trigger is forced. The natural failure
-in drm/amd issue 6292 logs the same sequence for the first failed
-recovery. There, the second recovery blocked in drm_sched_stop() on an
-encode ring. Under the test trigger it blocks in dm_suspend() instead.
+With the lock released, a later recovery of the failed device reaches
+amdgpu_device_ip_suspend_phase2(). The hw_fini callbacks of GFX and GMC
+then call amdgpu_irq_put() for interrupt references that
+amdgpu_device_ip_late_init() did not take again, because the failed
+recovery did not reach late_init. amdgpu_irq_put() warns and returns
+-EINVAL without changing the count. This imbalance is not new. Before
+this change, the recovery blocked in dm_suspend() before it reached
+this point.
 
-Results (hung_task_panic=1 in all runs):
+The PCI error recovery path can leave dc_lock held in the same way:
+amdgpu_pci_slot_reset() puts the reset lock on failure without calling
+dm_resume(). This change does not modify that path.
 
- - Patches 1 to 3 (4 runs) and patches 2 and 3 only (4 runs): the
-   display lock was released, 67 jobs were completed with -ENODEV, no
-   second ring reset ran, a manual recovery through debugfs returned
-   -110 at once, and a reboot from the failed state completed cleanly.
- - Without patch 2 (patch 3 alone and patches 1 and 3, 4 runs each):
-   the next recovery blocked in dm_suspend() on the leaked dc_lock in
-   8 of 8 runs, and the hung-task detector panicked.
- - Without patch 3 (patch 1, patch 2, patches 1 and 2, 4 runs each): the
-   timeout re-armed and a second ring reset ran against the dead VCN.
-   8 of 12 runs panicked after a soft lockup in the reset worker; the
-   other 4 left kworkers in D state, with no job skipped.
- - Patch 1: after a real failed recovery, the machine was suspended to
-   RAM and resumed, which power-cycles the VCN, and a recovery was then
-   started through debugfs. Without patch 1, that reset worked but the
-   recovery logged "GPU reset(2) failed with error -110" and returned
-   -110 (3 of 3 runs). With patch 1 it returned 0 (3 of 3). S3 is only
-   the means of making the later reset succeed.
- - The reset_res clearing in amdgpu_device_sched_resume() (patch 3) was
-   tested only with an injected failure status on healthy hardware and
-   a test window widened to 3000 ms: with it, no job was skipped;
-   without it, 47 jobs were skipped.
+Testing: RHEL 9 backport of this series (5.14.0-741.29.1.el9_9), not
+mainline, on a Ryzen 5 7600X (Raphael iGPU, VCN 3.1.2) with an RX 5700
+XT dGPU. A test-only patch skipped the per-ring reset, so a full MODE2
+reset ran and failed on the hardware (vcn_dec_0 ring test, -110).
+With patches 2 and 3 (8 runs, 4 of them with patch 1), the lock was
+released once, a manual recovery through debugfs returned -110 at once,
+and a reboot from the failed state completed cleanly. Without this
+patch (patch 3 alone or with patch 1, 8 runs), the next recovery
+blocked in dm_suspend() on the leaked lock in 8 of 8 runs, and the
+hung-task detector panicked. On v7.0 the change compiles with
+DRM_AMD_DC on and off; it was not run there.
 
-The builds without patch 1 or patch 2 used patches 2 and 3 with their
-context adjusted so that they apply. On v7.0, the touched objects
-compile without warnings with DRM_AMD_DC on and off (x86_64, gcc
-11.5.0), in a build that also held a since-dropped fourth patch. The
-kernel was not linked or run.
+Fixes: cdaae8371aa9 ("drm/amd/display: Handle GPU reset for DC block")
+Link: https://gitlab.freedesktop.org/drm/amd/-/issues/6292
+Signed-off-by: Aaron Dyck <aaron.p.dyck@gmail.com>
+---
+ drivers/gpu/drm/amd/amdgpu/amdgpu_device.c    | 21 ++++++++-
+ .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c | 45 +++++++++++++++++++
+ .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h |  8 ++++
+ 3 files changed, 73 insertions(+), 1 deletion(-)
 
-Not tested:
-
- - The reset_res = -ENODEV assignment before the restart (patch 3).
- - The branch that skips the clear when another device in the hive failed
-   (patch 3).
- - The flag clear in dm_resume() (patch 2).
- - The DC-disabled and NULL cached_dc_state paths (patch 2).
- - PCI error recovery.
-
-Known limits:
-
- - All runs used the RHEL 9 5.14 backport on one machine. There was no
-   mainline run.
- - The failure trigger is forced (see Test evidence). The natural block
-   in drm_sched_stop() was not reproduced on hardware. That patch 3
-   prevents it is based on reading the code: it restarts the stopped
-   schedulers on the failure path.
- - Jobs completed with -ENODEV by patch 3 look successful to userspace
-   that waits through syncobjs, because syncobj waits do not report
-   fence errors. Only DRM_AMDGPU_WAIT_CS returns the error. Only one
-   ffmpeg client was tested. Rejecting new submissions on a failed reset
-   domain is not in this series. Sending drm_dev_wedged_event() on the
-   failure path is not in this series.
- - The PCI error recovery path (amdgpu_pci_slot_reset()) can leave dc_lock
-   held when it fails. Patch 2 does not change that path.
- - amdgpu_device_gpu_resume() is still skipped on a failed recovery, as
-   before this series.
- - The emergency restart path (amdgpu_device_gpu_recover() with r == 0) is
-   not changed.
- - drm_sched_is_stopped() also reports a scheduler that is paused only by
-   drm_sched_wqueue_stop(). Patch 3 would restart such a scheduler with
-   drm_sched_start(). A ring that is disabled through debugfs can reach
-   this case. A per-ring flag would avoid it. Not changed here.
- - Patch 3: jobs skipped after a failed reset, including kernel jobs
-   (buffer moves, page-table updates), complete with -ENODEV without
-   running.
- - After a failed recovery, the next recovery prints a WARNING from
-   amdgpu_irq_put() for each interrupt reference taken in late_init
-   (four on GFX 10.3 with GMC 10). late_init does not run after a
-   failed recovery, so hw_fini puts references that are not held.
-   The put returns -EINVAL and the count is unchanged. This is
-   existing behavior that was not reachable before patch 2 because
-   the recovery blocked in dm_suspend(). Not changed here.
-
-The Link: tags point to drm/amd issue 6292, which describes the observed
-failure.
-
-This RFC asks for review of the approach before a v2.
-
-Aaron Dyck (3):
-  drm/amdgpu: clear asic_reset_res when a GPU reset fails
-  drm/amdgpu: release the display lock when a GPU recovery fails
-  drm/amdgpu: signal the jobs of a failed GPU recovery
-
- drivers/gpu/drm/amd/amdgpu/amdgpu_device.c    | 90 +++++++++++++++++++
- drivers/gpu/drm/amd/amdgpu/amdgpu_job.c       |  8 ++
- .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c | 45 ++++++++++
- .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h |  8 ++
- 4 files changed, 151 insertions(+)
-
-
-base-commit: 028ef9c96e96197026887c0f092424679298aae8
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
+index 01096b69a..6ee158d9c 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
+@@ -6465,6 +6465,23 @@ static void amdgpu_device_clear_asic_reset_res(struct list_head *device_list)
+ 		tmp_adev->asic_reset_res = 0;
+ }
+ 
++/*
++ * A failed recovery can return before dm_resume() runs. The dc_lock taken by
++ * dm_suspend() then stays held, and the next recovery and every display commit
++ * on the device block on it. Release it here.
++ */
++static void amdgpu_device_display_reset_failed(struct list_head *device_list)
++{
++#if defined(CONFIG_DRM_AMD_DC)
++	struct amdgpu_device *tmp_adev = NULL;
++
++	list_for_each_entry(tmp_adev, device_list, reset_list) {
++		if (tmp_adev->dc_enabled)
++			amdgpu_dm_reset_failed(tmp_adev);
++	}
++#endif
++}
++
+ static void amdgpu_device_gpu_resume(struct amdgpu_device *adev,
+ 			      struct list_head *device_list,
+ 			      bool   need_emergency_restart)
+@@ -6600,8 +6617,10 @@ int amdgpu_device_gpu_recover(struct amdgpu_device *adev,
+ skip_sched_resume:
+ 	amdgpu_device_gpu_resume(adev, &device_list, need_emergency_restart);
+ reset_unlock:
+-	if (r)
++	if (r) {
+ 		amdgpu_device_clear_asic_reset_res(&device_list);
++		amdgpu_device_display_reset_failed(&device_list);
++	}
+ 	amdgpu_device_recovery_put_reset_lock(adev, &device_list);
+ 	amdgpu_ras_post_reset(adev, &device_list);
+ end_reset:
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
+index 2328c1aa0..3da9bbaa1 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
+@@ -3201,6 +3201,7 @@ static int dm_suspend(struct amdgpu_ip_block *ip_block)
+ 		enum dc_status res;
+ 
+ 		mutex_lock(&dm->dc_lock);
++		dm->dc_lock_held_for_reset = true;
+ 
+ 		dc_allow_idle_optimizations(adev->dm.dc, false);
+ 
+@@ -3247,6 +3248,49 @@ static int dm_suspend(struct amdgpu_ip_block *ip_block)
+ 	return 0;
+ }
+ 
++/**
++ * amdgpu_dm_reset_failed - release dc_lock after a failed GPU reset
++ *
++ * @adev: amdgpu_device pointer
++ *
++ * dm_suspend() takes dc_lock and caches the DC state for a GPU reset.
++ * dm_resume() restores the state and releases dc_lock. If the reset fails
++ * before dm_resume() runs, or dm_resume() returns early, dc_lock stays held.
++ * The next GPU reset then blocks in dm_suspend(), and so does every display
++ * commit on the device.
++ *
++ * Drop the cached state and release dc_lock. The hardware is not accessed.
++ * The display stays off until a later successful reset resumes it.
++ *
++ * Called from amdgpu_device_gpu_recover() on the failure path, with the reset
++ * domain still locked.
++ */
++void amdgpu_dm_reset_failed(struct amdgpu_device *adev)
++{
++	struct amdgpu_display_manager *dm = &adev->dm;
++
++	/*
++	 * dc_lock is held exactly while dm_suspend() has set this flag and
++	 * dm_resume() has not yet cleared it. Keying on cached_dc_state would
++	 * skip the unlock when dc_state_create_copy() returned NULL.
++	 */
++	if (!dm->dc_lock_held_for_reset)
++		return;
++
++	lockdep_assert_held(&dm->dc_lock);
++
++	drm_warn(adev_to_drm(adev),
++		 "GPU reset failed before the display was resumed, releasing the display lock\n");
++
++	if (dm->cached_dc_state) {
++		dc_state_release(dm->cached_dc_state);
++		dm->cached_dc_state = NULL;
++	}
++
++	dm->dc_lock_held_for_reset = false;
++	mutex_unlock(&dm->dc_lock);
++}
++
+ struct drm_connector *
+ amdgpu_dm_find_first_crtc_matching_connector(struct drm_atomic_state *state,
+ 					     struct drm_crtc *crtc)
+@@ -3554,6 +3598,7 @@ static int dm_resume(struct amdgpu_ip_block *ip_block)
+ 
+ 		amdgpu_dm_irq_resume_late(adev);
+ 
++		dm->dc_lock_held_for_reset = false;
+ 		mutex_unlock(&dm->dc_lock);
+ 
+ 		/* set the backlight after a reset */
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
+index d15812d51..6c78a35d6 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
+@@ -586,6 +586,12 @@ struct amdgpu_display_manager {
+ 
+ 	struct drm_atomic_state *cached_state;
+ 	struct dc_state *cached_dc_state;
++	/*
++	 * Set by dm_suspend() when it takes dc_lock for a GPU reset, cleared
++	 * by dm_resume() before it unlocks. cached_dc_state cannot serve as
++	 * this marker: it may be NULL while dc_lock is held.
++	 */
++	bool dc_lock_held_for_reset;
+ 
+ 	struct dm_compressor_info compressor;
+ 
+@@ -1063,6 +1069,8 @@ void amdgpu_dm_update_freesync_caps(struct drm_connector *connector,
+ 
+ void amdgpu_dm_trigger_timing_sync(struct drm_device *dev);
+ 
++void amdgpu_dm_reset_failed(struct amdgpu_device *adev);
++
+ /* 3D LUT max size is 17x17x17 (4913 entries) */
+ #define MAX_COLOR_3DLUT_SIZE 17
+ #define MAX_COLOR_3DLUT_BITDEPTH 12
 -- 
 2.52.0
 
