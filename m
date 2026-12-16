@@ -2,95 +2,94 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3B6E606A33B
-	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 16:04:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C570606A324
+	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 16:09:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=z+NMukL0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cS9/JkIP
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3531710E9CA;
-	Wed, 16 Dec 2026 16:04:01 +0000 (UTC)
-Received: from BL0PR03CU003.outbound.protection.outlook.com
- (mail-eastusazon11012032.outbound.protection.outlook.com [52.101.53.32])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E2BC9112A76
- for <amd-gfx@lists.freedesktop.org>; Wed, 16 Dec 2026 16:03:54 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=blwCiTq+o6IDPDwjRJHoHcZfRZk1wwuVq1cA2CxBMqjtfHaucQ1wG9YqWGX4dIQOhu343TQYbp+0I1RC42ba34udQmkvnsAm5/kn13EUVk+iuHTINSVSKA372Hfl2pCGqHDywxmY2uWv2tBBzwZQliyIcPXGRUX3kgD336DrOknneuUjWIaHo6yP+VcuXS1rQNY7k/r4zBMdoB9N3kbyFg/w2gIMY1gO76XS5W6upeIARTCH93yd1nYYWv8BnHAypbPrwH7hRs6Mp1qOVZyM3yR8WW/DARPywGqG+Kuz14yo+dQfQgGkWJNhXrCQht52Jha+cAD/py4QbAqUkbinXA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=fPXZmBp2oaadZIIbZTi44LK8FWcNxIVHSkpk9RP1Y9U=;
- b=nj+pZeJOZiKxUDBte0gptXXHnsVXvScpatU/sXqw1oV2BsmtMrmcuiXjYnLbCDoJQDGi9oEHSz/Wn/LthQrvmxNlHMKuGIqqfBnpC97N3+rEi5yP+v/wPvfoQjCO2s1pcV2oH6bYM/3+ZQDw/6dbktY015gOzuwHor7rRVTD689EfHIgcmd3tsExBvJRznS5LyNyBxRP1DbhaR3x5FjwoVQyTRTTaGKqP4Fex2o7kv2FkuGLvF4NXV62in9oos1JowwaHaQFB+VpzAh4bs6IaMLu3USmQgLkH5b0VKzGO+1ihyfk+oVUb+TX27q5CABBdxPqcfzp6jqJLxj+xjdlGw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
- dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
- header.from=amd.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=fPXZmBp2oaadZIIbZTi44LK8FWcNxIVHSkpk9RP1Y9U=;
- b=z+NMukL03DjZqR0r16zFQxaID0FaAlo3TflO8GPh+5EeI12NSHfYqZP4uSNuyUC2O71kqjjUFvlx+BtNYxbRXiVL31J1Noxi2/uTTC3IcRJFb6U+A/RrgNw4E91vqmz34OY7vwhcJrlCHS5HxYBPArWVd6t968wIzqosaL9xLtk=
-Received: from DSSP220CA0008.NAMP220.PROD.OUTLOOK.COM (2603:10b6:8:3d3::19) by
- CY1PR12MB9604.namprd12.prod.outlook.com (2603:10b6:930:108::10) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.17; Wed, 16 Dec
- 2026 16:03:47 +0000
-Received: from DM3PEPF000265BB.namprd04.prod.outlook.com
- (2603:10b6:8:3d3:cafe::43) by DSSP220CA0008.outlook.office365.com
- (2603:10b6:8:3d3::19) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Wed,
- 16 Dec 2026 16:03:47 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com;
- dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
-Received: from satlexmb10.amd.com (165.204.84.17) by
- DM3PEPF000265BB.mail.protection.outlook.com (10.167.23.248) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Wed, 16 Dec 2026 16:03:46 +0000
-Received: from 0yonsun-linux-dev.amd.com (10.180.168.240) by
- satlexmb10.amd.com (10.181.42.219) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 16 Dec 2026 10:03:46 -0600
-From: Yongqiang Sun <Yongqiang.Sun@amd.com>
-To: <amd-gfx@lists.freedesktop.org>
-CC: Yongqiang Sun <Yongqiang.Sun@amd.com>
-Subject: [PATCH] drm/amdgpu: Print mes_dbgext at firmware level
-Date: Wed, 16 Dec 2026 11:03:09 -0500
-Message-ID: <20261216160309.443768-1-Yongqiang.Sun@amd.com>
-X-Mailer: git-send-email 2.43.0
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9629110EA22;
+	Wed, 16 Dec 2026 16:09:26 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E627910EA22;
+ Wed, 16 Dec 2026 16:09:20 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 222AA62C89;
+ Wed, 16 Dec 2026 16:09:20 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+ t=1797437359;
+ b=BqMB/Ef9AEl6ISWsXXfG7/eh7CJtqp1viWJI2lN2Bkk7DpSiNiBtVPb/M0cj4+oq/Qy2
+ m0gGqlp2jA4KL/KKuRTlyLIYfsRHFrWDZnY/J1swn0rHKwoyIiZUSXb9qIUH31ztwhpZl
+ BP59ARtcPkDrCOCQ2T8x4ZYJuYOvyO4mJQipOy3Me+QJ2xuVMKi3fwGtxksAMjfI63F2n
+ /A5SxelL8KtHl2h/K93wuy8NTv9Lsi5tzNHgNJmdfgkaufibbdzvMwS2NdJ7pYpQdXgHE
+ mn0GDaLMszAIlZ5DwudmBoWWQ0gXZcurYzP0l6SDj3aW+8McliU3crWEDI08l6jKvEA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+ c=relaxed/relaxed; t=1797437359;
+ h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+ Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+ X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+ X-Original-From:Reply-To:Content-Transfer-Encoding;
+ bh=86s4eyqAAtdqvPOUhofveE24/uughzGes4HiF+ihzNk=;
+ b=I17zorUrc7PfCnYC0m140hppkFxYHoudlemeAnWSrIFQLrJc0+4Sixv4ywm7CA9J78M/
+ jYDQGcu//vQG96Y6LtOSDUjyalmXr4cNDxrVaoO97GzPgwDQngykNpdkUIJX0kwe8dkNy
+ +ta2dJg5gKOzvo2jv+sp7+ETHaXN+1gm5SGPEX8vOY3A+YlSX/cLTUZX4QGG7wLDARNhf
+ GWOEx1i2zlQcT9krN8SAVLkw6a8ROmWwDBNurhQSxdJMU3Ql2Srg3+Phbkc5SbOmH+Gab
+ CqdACod0rX5faUGVV06gPWBv0gTIhpvWJNmfU16MDS9HHs0RTZDFRWu9FvJSVsINCQw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+ arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+ (No client certificate requested)
+ by smtp.kernel.org (Postfix) with ESMTPS id D97ED1F0156C;
+ Wed, 16 Dec 2026 16:09:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797437359;
+ bh=86s4eyqAAtdqvPOUhofveE24/uughzGes4HiF+ihzNk=;
+ h=From:Date:Subject:To:Cc:Reply-To;
+ b=cS9/JkIP+fyJf/fqQIlBniF6WVgJfTqLVuK3fvzkpMqwEBMrxNu7JibBZM4JT6ChQ
+ 7c2jshwpex0Hc4fofgn/Bt3qstI2Mprp/3FhImRTZgRwTdLyOK1ZToIOkIvohIXpj7
+ fCjAo2Z0aAHdY4UIpaGC+2QA950572D/64DYkeDZMcTSP7Pz+x1BngAqKGsyonHCpD
+ dhuqVItBrIiPjYBCSbppieymiKEWONNHROgyxZRphCBLN7Ow7qCVD/stZE6MTIP4b3
+ e8jxDp2Ac7Yg3dpM9Okb9oHySHiWjuL62MXGBZ4YxMzhereT4YIIEqdlaFYg8Pd7/5
+ QAwwAb4aS6SRw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+ by lkml.kernel.org (Postfix) with ESMTP id 6D94C547E4;
+ Wed, 16 Dec 2026 16:09:18 +0000 (UTC)
+From: =?utf-8?q?Eren_=C3=96zen_via_B4_Relay?=
+ <devnull+erenozen.protonmail.com@kernel.org>
+Date: Wed, 16 Dec 2026 19:09:17 +0300
+Subject: [PATCH] drm/amd/display: Route DDC over AUX on links without a DDC pin
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261216-ddc-aux-no-pin-v1-1-e2738facee38@protonmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MTQqAIBAG0KsM37qBFPrBq0QL07FmY6EUQXT3o
+ HeA96BKUalw9KDIpVX3DEemIYTN51VYIxzBtrY31vQcY2B/3px3PjSz7QY/+iWlEBIawlEk6f2
+ H0/y+H1EX4ZRgAAAA
+X-Change-ID: 20261216-ddc-aux-no-pin-257a8abffccf
+To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>, 
+ Rodrigo Siqueira <siqueira@igalia.com>, 
+ Alex Deucher <alexander.deucher@amd.com>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, Mario Limonciello <superm1@kernel.org>, 
+ James Lin <PingLei.Lin@amd.com>, Chenyu Chen <chen-yu.chen@amd.com>, 
+ ChiaHsuan Chung <chiahsuan.chung@amd.com>, Wayne Lin <Wayne.Lin@amd.com>, 
+ =?utf-8?q?Eren_=C3=96zen?= <erenozen@protonmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797437357; l=11842;
+ i=erenozen@protonmail.com; s=20261110; h=from:subject:message-id;
+ bh=b6pwqGfyypzO4GE+i8chFGzw5zSyrDvzQijY5wztoWg=;
+ b=Il+6cICJuxtco5FI7OIuHGTCR15KQpq5wMJC3n5hgCA/yW60dnF48ORw7SKoyr8UE45dEYk4b
+ pddQJtlH9zXBseOK+qqUWyE0WdI9YuK0vxvEONhAXgzLgRKhVy8N2ct
+X-Developer-Key: i=erenozen@protonmail.com; a=ed25519;
+ pk=tPAwfVmIbYF3QziJ3LcoTIZDU12BsjVK+EkAB9nN1gA=
+X-Endpoint-Received: by B4 Relay for erenozen@protonmail.com/20261110 with
+ auth_id=1479
+X-Original-From: =?utf-8?q?Eren_=C3=96zen?= <erenozen@protonmail.com>
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb10.amd.com
- (10.181.42.219)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DM3PEPF000265BB:EE_|CY1PR12MB9604:EE_
-X-MS-Office365-Filtering-Correlation-Id: 9507d605-0f09-495f-06ba-08df5b8e2a92
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|82310400026|23010399003|36860700016|1800799024|376014|18002099003|261021123027099003|10067099003|261026140227099003|261026121527099003|261022075727099003|261022105027099003|261022115727099003|261102123227099003|261021121427099003|261028144727099003|261009223027099003|6133799003|56012099006|5023799004|11063799006|3023799007;
-X-Microsoft-Antispam-Message-Info: G48AwNG5AaHAeKITeH1OlcZITLRVBVy3RIiKtZl/E6fXh4l0RyU/aRiApTpZduGi2SIFs/pY/ML7r0kbdtO8P8FbTflset0NXY9djDDyT0XvmK978b71duol/lvz/oYmPEo8P/fjTpjSQ4wcMhndh5Kfcq/sq1Io7QBCZnqs8gIqCWomoRyx83LlUp+lEw8UGq3ohJi2HabcyA1/vQpJ/t/Myyk46SDxpveb7DEBJwFeo/yYXMVO7eb7+BpO49EnTJWKVjYtYQcXcKtCNPbHzqKlOK6oThEKvxWbXmgH39yOuUGrqYSJjnwwccws0wig61jFQUcZi+kptlK8PwCPCYlUTYNqQAJlW8ZUx+T1GvzWOvxYXDqL5QzLR5sJKUNmurzjxJzNF00VkgnpNdqYm4YkaYkFB45v9hOZONh3dNuRgqAH9NoXG3z3/YiVOmQcmzJy17IKtHZHWXQyYYMmE7JrxbxXUjaMeaKuEv4Gf26XCpNqOp3G3kkqSa/g6W/EZTAnNXl1y7yliQnqctKe0BEIChkKUrbygAvd+KtPO1UkQnvdBA2GlM/CKvzSwHL1ryirzwaVEMZhTHq6NOmLEA+d/29xIYkKClcvds7xH+LXPkDZ6tYK5lbWyZynTQkzOrXCcm+Ft+/OHbKcbZOUPZw7iPwWx2HT8TqnQyb4UbfwHLxt7kQQuSSY5NTLdR905DdT4+Qh2UVq3EyWBhZ67g==
-X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:satlexmb10.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(82310400026)(23010399003)(36860700016)(1800799024)(376014)(18002099003)(261021123027099003)(10067099003)(261026140227099003)(261026121527099003)(261022075727099003)(261022105027099003)(261022115727099003)(261102123227099003)(261021121427099003)(261028144727099003)(261009223027099003)(6133799003)(56012099006)(5023799004)(11063799006)(3023799007);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: EaGPsTWlbvzCeNT8xVVg2DlpUGdhKokmZkJ3MC8jooivhF6t71J0NUYMIWwk9I8rwoJRyU6+Ojex6tf+MfmhVA9fjTnirWtufPOqAuCw47gKuqvkpXc3fL6WZrK7pF+nJxu9v+2ljENYW4nTsBjcVXcgWDM9QCM/Bm0loTSYDYFOr9J+agsB0II5bXKQwnZDRlyaKM+e2SyliYtMfYKIKpA4WDpK4qrgbvK6Td+SHXuAHcQWD0Hn2wAAWo54+GnziSeo0TgDxf54pKz9OKeIpa50Yspj0KvQyKtBQFkENNyWO/62hpaOnASggMclZE0fZ2vN4y+b/rX1UxuxmMJcV/LbrywvR0DNnlmQ0D90ky7oGAjC7DGCDmPM+XxCGKcUhI92l4rupOhJsy6w9FS8HGSscWAIkFr1E/i/BbcEbe6Esm6I6NjDUYwqPb+KaofU
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 16:03:46.7024 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9507d605-0f09-495f-06ba-08df5b8e2a92
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
- Helo=[satlexmb10.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: DM3PEPF000265BB.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY1PR12MB9604
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -100,6 +99,7 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: erenozen@protonmail.com
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
@@ -108,319 +108,300 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The MES firmware debug extension now sends a severity with each text
-message. The driver printed every item at info, so firmware errors and
-warnings looked the same as routine trace.
+From: Eren Özen <erenozen@protonmail.com>
 
-Byte 7 of the 8-byte log item header holds 0x80 | LOGLEVEL_* (0 emerg
-through 7 debug). The driver passes that level to dev_printk_emit().
+Commit 04df54016a88 ("drm/amd/display: Guard connector I2C transfer
+without DDC pin") moved the ddc_pin check to the top of
+amdgpu_dm_i2c_xfer(), in front of the routing of DDC to native DP
+sinks over the AUX channel. That avoids the NULL dereference of
+ddc_service->link in the dm_test_i2c_xfer_no_ddc_pin() KUnit test, but
+it also stops the AUX routing on links that have no DDC pin.
 
-Add a driver-side threshold, amdgpu_mes_dbgext_loglevel, which defaults
-to LOGLEVEL_ERR. Lines less severe than the threshold are dropped before
-they reach dev_printk_emit(), so the default shows emerg through err.
-The threshold is read and written through the debugfs file
-amdgpu_mes_dbgext_loglevel. It accepts 0-7 or the names emerg, alert,
-crit, err, warn (or warning), notice, info and debug. It resets to err
-when the driver is reloaded. The firmware still writes every level into
-the buffer, so raising the threshold shows lines that were already
-logged.
+The AUX path does not use the DDC pin. dm_dp_aux_transfer() goes
+through link_aux_transfer_raw(), which sends AUX through DMUB or the
+link's AUX instance on links without one. Userspace can already reach
+that path through the connector's "AMDGPU DM aux hw bus N" adapter.
 
-Items from firmware that predates byte 7 leave it clear. For those,
-the driver falls back to the record type: ASSERT is printed as err, HALT
-as crit, and other text as info. With the default threshold those info
-lines are hidden until the threshold is raised. Byte 7 is not covered
-by the item signature, so item validation is unchanged.
+ddc_service_construct() leaves ddc_pin NULL on USB4 DPIA links, on
+force_to_use_aux links and when the VBIOS has no i2c record for the
+connector. On those links the connector's "ddc" bus returns -EIO
+again, so DDC/CI through it stops working. fwupd uses that bus for
+DDC/CI, which is why the AUX routing was added.
 
-Update the item layout comment to describe byte 7 and what the signature
-covers. No new module parameter is added.
+Move the ddc_pin check back below the AUX routing, in front of the
+hardware i2c path only. Links with a DDC pin behave as before, and
+non-DP sinks on links without one still get -EIO. Every non-OEM
+adapter has a link, so give the fake ddc_service in
+dm_test_i2c_xfer_no_ddc_pin() a zeroed one.
 
-Requires the matching mes_aux firmware change that sets byte 7. Without
-it, the fallback above applies to all items.
+Add KUnit tests: a DP sink is served over AUX with and without a DDC
+pin. Without a DDC pin, an HDMI sink, a missing sink and an AUX bus
+that is not set up get -EIO.
 
-Signed-off-by: Yongqiang Sun <Yongqiang.Sun@amd.com>
+Fixes: 04df54016a88 ("drm/amd/display: Guard connector I2C transfer without DDC pin")
+Link: https://lore.kernel.org/all/20261125065631.3889665-16-chen-yu.chen@amd.com/
+Link: https://lore.kernel.org/all/20261118-superm1-amdgpu-ddc-v4-1-539eaeb4edd7@kernel.org/
+Cc: Mario Limonciello <superm1@kernel.org>
+Cc: James Lin <PingLei.Lin@amd.com>
+Cc: Chenyu Chen <chen-yu.chen@amd.com>
+Cc: ChiaHsuan Chung <chiahsuan.chung@amd.com>
+Cc: Wayne Lin <Wayne.Lin@amd.com>
+Signed-off-by: Eren Özen <erenozen@protonmail.com>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_mes.c | 173 +++++++++++++++++++++---
- drivers/gpu/drm/amd/amdgpu/amdgpu_mes.h |   7 +
- 2 files changed, 160 insertions(+), 20 deletions(-)
+Mario, if you would rather fold this into a v5, that is fine with me.
+I raised the lost routing in my reply to [PATCH 15/27]
+"drm/amd/display: Guard connector I2C transfer without DDC pin" and in
+the DDC v4 thread (see the Link: tags).
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.c
-index 504cfa0229464..96dfdf41b664e 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.c
-@@ -22,6 +22,7 @@
-  */
+In amd-staging-drm-next the fixed commit is 1773bd25a4b2.
+
+I ran the amdgpu_dm KUnit suite (UML): 1972/1972 pass. Without the
+amdgpu_dm_connector.c hunk, the new no-pin DP test fails with -EIO.
+I don't have USB4 DPIA or force_to_use_aux hardware, so I could not
+test it on a real link.
+
+AI note: prepared with help from Claude (claude-opus-5-5); reviewed
+and tested by me.
+---
+ .../amd/display/amdgpu_dm/amdgpu_dm_connector.c    |   8 +-
+ .../amdgpu_dm/tests/amdgpu_dm_connector_test.c     | 170 +++++++++++++++++++++
+ 2 files changed, 175 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
+index 362a3c6ce7e3..3d490d79f663 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
+@@ -3515,9 +3515,6 @@ STATIC_IFN_KUNIT int amdgpu_dm_i2c_xfer(struct i2c_adapter *i2c_adap,
+ 	int i;
+ 	int result = -EIO;
  
- #include <linux/firmware.h>
-+#include <linux/kern_levels.h>
- #include <linux/kthread.h>
- #include <linux/pm_runtime.h>
- #include <linux/delay.h>
-@@ -110,7 +111,6 @@ static inline u32 amdgpu_mes_get_hqd_mask(u32 num_pipe,
- 
- static void amdgpu_mes_userq_notify_unmap_work_handler(struct work_struct *work);
- static void amdgpu_mes_dbgext_work_fn(struct work_struct *work);
+-	if (!ddc_service->ddc_pin)
+-		return result;
 -
- static int get_num_queues_per_xcp(struct amdgpu_device *adev, int num_xcps)
- {
- 	int i, num_xcc = adev->gfx.xcc_mask ? NUM_XCC(adev->gfx.xcc_mask) : 1;
-@@ -152,6 +152,7 @@ int amdgpu_mes_init(struct amdgpu_device *adev)
- 	spin_lock_init(&adev->mes.dbgext_notify_lock);
- 	/* stopping the debug extension cancels it, even if it never started */
- 	INIT_WORK(&adev->mes.dbgext_work, amdgpu_mes_dbgext_work_fn);
-+	adev->mes.dbgext_loglevel = LOGLEVEL_ERR;
+ 	if (!i2c->oem) {
+ 		struct dc_link *link = ddc_service->link;
+ 		struct amdgpu_dm_connector *aconnector = link->priv;
+@@ -3527,6 +3524,8 @@ STATIC_IFN_KUNIT int amdgpu_dm_i2c_xfer(struct i2c_adapter *i2c_adap,
+ 		 * channel; the physical i2c pins only reach DVI/HDMI sinks
+ 		 * (e.g. DP++ with a passive adapter).  Route accordingly so
+ 		 * the connector's single "ddc" bus works for either sink.
++		 * This must come before the ddc_pin check: USB4 DPIA and
++		 * force_to_use_aux links have no DDC pin, only AUX.
+ 		 */
+ 		if (aconnector && link->local_sink &&
+ 		    dc_is_dp_signal(link->local_sink->sink_signal) &&
+@@ -3534,6 +3533,9 @@ STATIC_IFN_KUNIT int amdgpu_dm_i2c_xfer(struct i2c_adapter *i2c_adap,
+ 			return i2c_transfer(&aconnector->dm_dp_aux.aux.ddc, msgs, num);
+ 	}
  
- 	for (i = 0; i < AMDGPU_MAX_MES_PIPES * num_xcc; i++)
- 		spin_lock_init(&adev->mes.ring_lock[i]);
-@@ -1390,8 +1391,13 @@ void amdgpu_mes_userq_queue_unmapped(struct amdgpu_device *adev)
-  * relative to the zone start and wrap from buffer_size back to header_size.
-  * Every log item begins with an 8-byte header: type, xor-signature, a 24-bit
-  * big-endian length (total item size including the header, in bytes[2..4]),
-- * then level, seq and a reserved byte.  Zone 0 carries human-readable text
-- * (printed to dmesg); other zones carry binary event/interrupt/api records
-+ * then call-stack depth, sequence, and a kernel log-level byte.  Byte 7 is
-+ * 0x80 | LOGLEVEL_* (0 emerg ... 7 debug), the same value Linux dmesg uses.
-+ * The driver prints the line at that level if it is at or above the
-+ * dbgext_loglevel threshold (default err).  Older firmware leaves byte 7
-+ * clear; those lines fall back to the record type.  The signature covers
-+ * bytes 0 and 2..6 only, so byte 7 does not affect it.  Zone 0 carries
-+ * human-readable text; other zones carry binary event/interrupt/api records
-  * (types 0x93..0x95) that are not text and are skipped.
-  *
-  * The driver seeds only the total buffer size in the first dword; the firmware
-@@ -1399,6 +1405,8 @@ void amdgpu_mes_userq_queue_unmapped(struct amdgpu_device *adev)
-  */
- #define MES_DBGEXT_ITEM_HDR_SIZE	8
- #define MES_DBGEXT_MAX_ZONES		8
-+/* Byte 7: 0x80 | LOGLEVEL_*.  Bits 2:0 are the dmesg level, untranslated. */
-+#define MES_DBGEXT_KLOG_VALID		0x80
++	if (!ddc_service->ddc_pin)
++		return result;
++
+ 	cmd.payloads = kzalloc_objs(struct i2c_payload, num);
  
- /*
-  * mes_aux option word (struct MesExtConfig) layout, which differs from the
-@@ -1441,12 +1449,51 @@ static const char *mes_dbgext_pipe_name(u32 pipe)
- 	return pipe == AMDGPU_MES_SCHED_PIPE ? "0" : "1";
+ 	if (!cmd.payloads)
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_connector_test.c b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_connector_test.c
+index 5b0f41d0d5e3..9437490f2466 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_connector_test.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_connector_test.c
+@@ -6489,6 +6489,8 @@ static void dm_test_i2c_xfer_no_ddc_pin(struct kunit *test)
+ 	KUNIT_ASSERT_NOT_NULL(test, i2c);
+ 	ddc = kunit_kzalloc(test, sizeof(*ddc), GFP_KERNEL);
+ 	KUNIT_ASSERT_NOT_NULL(test, ddc);
++	ddc->link = kunit_kzalloc(test, sizeof(*ddc->link), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, ddc->link);
+ 
+ 	i2c->ddc_service = ddc;
+ 	i2c_set_adapdata(&i2c->base, i2c);
+@@ -6632,6 +6634,170 @@ static void dm_test_i2c_xfer_rejects_addr_above_7bit(struct kunit *test)
+ 	KUNIT_EXPECT_EQ(test, amdgpu_dm_i2c_xfer(&ctx->i2c->base, msgs, 2), -EINVAL);
  }
  
++/* Fake DP AUX i2c bus that records the transfers routed to it. */
++static int dm_test_i2c_aux_xfers;
++static struct i2c_msg *dm_test_i2c_aux_msgs;
++static int dm_test_i2c_aux_num;
++
++static int dm_test_i2c_aux_xfer(struct i2c_adapter *adap,
++				struct i2c_msg *msgs, int num)
++{
++	dm_test_i2c_aux_xfers++;
++	dm_test_i2c_aux_msgs = msgs;
++	dm_test_i2c_aux_num = num;
++	return num;
++}
++
++static const struct i2c_algorithm dm_test_i2c_aux_algo = {
++	.master_xfer = dm_test_i2c_aux_xfer,
++};
++
++static void dm_test_i2c_aux_lock_bus(struct i2c_adapter *adap, unsigned int flags) {}
++
++static void dm_test_i2c_aux_unlock_bus(struct i2c_adapter *adap, unsigned int flags) {}
++
++static const struct i2c_lock_operations dm_test_i2c_aux_lock_ops = {
++	.lock_bus = dm_test_i2c_aux_lock_bus,
++	.unlock_bus = dm_test_i2c_aux_unlock_bus,
++};
++
 +/*
-+ * Byte 7 is 0x80 | LOGLEVEL_*.  The low bits are the dmesg level and are
-+ * printed as-is.  Images that predate that byte leave it clear; fall back
-+ * to the record type so those lines stay visible.
++ * Build the adapter of a link whose connector has the fake DP AUX i2c bus
++ * above and a sink with @signal attached. Without @has_pin the ddc_service has
++ * no ddc_pin, as on USB4 DPIA and force_to_use_aux links.
 + */
-+static int mes_dbgext_kern_level(u32 type, u8 level_byte)
++static struct amdgpu_i2c_adapter *
++dm_test_i2c_aux_setup(struct kunit *test, enum signal_type signal, bool has_pin)
 +{
-+	if (level_byte & MES_DBGEXT_KLOG_VALID)
-+		return level_byte & LOGLEVEL_DEBUG;
++	struct amdgpu_dm_connector *aconnector;
++	struct amdgpu_i2c_adapter *i2c;
++	struct ddc_service *ddc;
++	struct dc_link *link;
++	struct dc_sink *sink;
 +
-+	switch (type) {
-+	case MES_DBGEXT_MSG_ASSERT:
-+		return LOGLEVEL_ERR;
-+	case MES_DBGEXT_MSG_HALT:
-+		return LOGLEVEL_CRIT;
-+	default:
-+		return LOGLEVEL_INFO;
++	i2c = kunit_kzalloc(test, sizeof(*i2c), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, i2c);
++	ddc = kunit_kzalloc(test, sizeof(*ddc), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, ddc);
++	link = kunit_kzalloc(test, sizeof(*link), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, link);
++	sink = kunit_kzalloc(test, sizeof(*sink), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, sink);
++	aconnector = kunit_kzalloc(test, sizeof(*aconnector), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, aconnector);
++	if (has_pin) {
++		ddc->ddc_pin = kunit_kzalloc(test, sizeof(*ddc->ddc_pin), GFP_KERNEL);
++		KUNIT_ASSERT_NOT_NULL(test, ddc->ddc_pin);
 +	}
++
++	aconnector->dm_dp_aux.aux.ddc.algo = &dm_test_i2c_aux_algo;
++	aconnector->dm_dp_aux.aux.ddc.lock_ops = &dm_test_i2c_aux_lock_ops;
++	sink->sink_signal = signal;
++	link->local_sink = sink;
++	link->priv = aconnector;
++	ddc->link = link;
++	i2c->ddc_service = ddc;
++	i2c_set_adapdata(&i2c->base, i2c);
++
++	dm_test_i2c_aux_xfers = 0;
++	dm_test_i2c_aux_msgs = NULL;
++	dm_test_i2c_aux_num = 0;
++
++	return i2c;
 +}
 +
-+/* KERN_* string for each LOGLEVEL_*, indexed by level (0 emerg ... 7 debug). */
-+static const char * const mes_dbgext_kern_levels[] = {
-+	[LOGLEVEL_EMERG]   = KERN_EMERG,
-+	[LOGLEVEL_ALERT]   = KERN_ALERT,
-+	[LOGLEVEL_CRIT]    = KERN_CRIT,
-+	[LOGLEVEL_ERR]     = KERN_ERR,
-+	[LOGLEVEL_WARNING] = KERN_WARNING,
-+	[LOGLEVEL_NOTICE]  = KERN_NOTICE,
-+	[LOGLEVEL_INFO]    = KERN_INFO,
-+	[LOGLEVEL_DEBUG]   = KERN_DEBUG,
-+};
-+
- static void mes_dbgext_print_item(struct amdgpu_device *adev, int xcc,
--				  int pipe, u32 type, char *text)
-+				  int pipe, u32 type, u8 level_byte, char *text)
- {
--	size_t n = strlen(text);
-+	size_t n;
-+	int level = mes_dbgext_kern_level(type, level_byte);
- 	char pfx[12] = "";
- 
-+	/* Drop lines less severe than the runtime threshold (default err). */
-+	if (level > READ_ONCE(adev->mes.dbgext_loglevel))
-+		return;
-+
-+	n = strlen(text);
-+
- 	/* Normalize to exactly one trailing newline: the gfx11 firmware appends
- 	 * one to the text, the gfx12/mes_aux firmware does not.
- 	 */
-@@ -1457,22 +1504,15 @@ static void mes_dbgext_print_item(struct amdgpu_device *adev, int xcc,
- 	 * one region is being logged, so single-region output is unchanged.
- 	 */
- 	if (adev->mes.dbgext_num_pipes > 1)
--		snprintf(pfx, sizeof(pfx), "(%d,%s)", xcc,
-+		snprintf(pfx, sizeof(pfx), "(%d,%s) ", xcc,
- 			 mes_dbgext_pipe_name(pipe));
- 	else if (adev->mes.dbgext_num_xcc > 1)
--		snprintf(pfx, sizeof(pfx), "(%d)", xcc);
-+		snprintf(pfx, sizeof(pfx), "(%d) ", xcc);
- 
--	switch (type) {
--	case MES_DBGEXT_MSG_ASSERT:
--		dev_err(adev->dev, "[mes_dbgext] %s ASSERT %s\n", pfx, text);
--		break;
--	case MES_DBGEXT_MSG:
--		dev_info(adev->dev, "[mes_dbgext] %s %s\n", pfx, text);
--		break;
--	default:
--		dev_warn(adev->dev, "[mes_dbgext] %s %s\n", pfx, text);
--		break;
--	}
-+	/* Unlike dev_printk_emit(), dev_printk() adds the "amdgpu <bdf>:" prefix. */
-+	dev_printk(mes_dbgext_kern_levels[level], adev->dev,
-+		   "[mes_dbgext] %s%s%s\n", pfx,
-+		   type == MES_DBGEXT_MSG_ASSERT ? "ASSERT " : "", text);
- }
- 
- /*
-@@ -1517,7 +1557,7 @@ static void mes_dbgext_process_zone(struct amdgpu_device *adev, u8 *zbase,
- 		type = hb[0];
- 		len = ((u32)hb[2] << 16) | ((u32)hb[3] << 8) | hb[4];
- 
--		/* sign = xor of all header bytes except the sign byte itself. */
-+		/* sign = type ^ len ^ depth ^ seq.  Byte 7 (kernel log level) is not covered. */
- 		if ((u8)(hb[0] ^ hb[2] ^ hb[3] ^ hb[4] ^ hb[5] ^ hb[6]) != hb[1] ||
- 		    len <= MES_DBGEXT_ITEM_HDR_SIZE ||
- 		    len > MES_DBGEXT_MAX_ITEM_SIZE ||
-@@ -1543,7 +1583,7 @@ static void mes_dbgext_process_zone(struct amdgpu_device *adev, u8 *zbase,
- 			mes_dbgext_buf_read(zbase, buffer_size, hdr_size, rptr,
- 					    item, len);
- 			item[len] = '\0';
--			mes_dbgext_print_item(adev, xcc, pipe, type,
-+			mes_dbgext_print_item(adev, xcc, pipe, type, hb[7],
- 				(char *)item + MES_DBGEXT_ITEM_HDR_SIZE);
- 		}
- 
-@@ -2278,6 +2318,97 @@ static const struct file_operations amdgpu_debugfs_mes_dbgext_fops = {
- 	.release = single_release,
- };
- 
-+/*
-+ * Runtime print threshold for mes_dbgext text.
++/**
++ * dm_test_i2c_xfer_no_ddc_pin_dp_sink_uses_aux - Test AUX routing without a DDC pin
++ * @test: The KUnit test context
 + *
-+ *   cat  <debugfs>/amdgpu_mes_dbgext_loglevel      -> current level
-+ *   echo err   > <debugfs>/amdgpu_mes_dbgext_loglevel
-+ *   echo 7     > <debugfs>/amdgpu_mes_dbgext_loglevel
-+ *
-+ * Only lines at this level or more severe are printed.  The default is err (3),
-+ * so emerg, alert, crit and err are shown.  Accepts 0-7 or one of the names
-+ * below.  This filters the driver's output only; the firmware still logs
-+ * every level.  A new value applies to lines drained after the write.  Lines
-+ * already drained below the old threshold were dropped and are not replayed,
-+ * including any logged before debugfs exists when mes_dbgext starts at boot.
++ * USB4 DPIA and force_to_use_aux links have no DDC pin. DDC to a native DP
++ * sink on such a link must still go over the connector's DP AUX i2c bus
++ * instead of failing with -EIO.
 + */
-+static const char * const mes_dbgext_loglevel_names[] = {
-+	[LOGLEVEL_EMERG]   = "emerg",
-+	[LOGLEVEL_ALERT]   = "alert",
-+	[LOGLEVEL_CRIT]    = "crit",
-+	[LOGLEVEL_ERR]     = "err",
-+	[LOGLEVEL_WARNING] = "warn",
-+	[LOGLEVEL_NOTICE]  = "notice",
-+	[LOGLEVEL_INFO]    = "info",
-+	[LOGLEVEL_DEBUG]   = "debug",
-+};
-+
-+static int amdgpu_debugfs_mes_dbgext_loglevel_show(struct seq_file *m,
-+						   void *unused)
++static void dm_test_i2c_xfer_no_ddc_pin_dp_sink_uses_aux(struct kunit *test)
 +{
-+	struct amdgpu_device *adev = m->private;
-+	u32 level = READ_ONCE(adev->mes.dbgext_loglevel);
++	struct amdgpu_i2c_adapter *i2c =
++		dm_test_i2c_aux_setup(test, SIGNAL_TYPE_DISPLAY_PORT, false);
++	u8 buf = 0;
++	struct i2c_msg msg = {
++		.addr = 0x37, .flags = I2C_M_RD, .len = 1, .buf = &buf,
++	};
 +
-+	seq_printf(m, "%u (%s)\n", level, mes_dbgext_loglevel_names[level]);
-+
-+	return 0;
++	KUNIT_EXPECT_EQ(test, amdgpu_dm_i2c_xfer(&i2c->base, &msg, 1), 1);
++	KUNIT_EXPECT_EQ(test, dm_test_i2c_aux_xfers, 1);
++	KUNIT_EXPECT_PTR_EQ(test, dm_test_i2c_aux_msgs, &msg);
++	KUNIT_EXPECT_EQ(test, dm_test_i2c_aux_num, 1);
 +}
 +
-+static int amdgpu_debugfs_mes_dbgext_loglevel_open(struct inode *inode,
-+						   struct file *file)
++/**
++ * dm_test_i2c_xfer_ddc_pin_dp_sink_uses_aux - Test AUX routing with a DDC pin
++ * @test: The KUnit test context
++ *
++ * A link with a DDC pin still sends DDC to a native DP sink over AUX.
++ */
++static void dm_test_i2c_xfer_ddc_pin_dp_sink_uses_aux(struct kunit *test)
 +{
-+	return single_open(file, amdgpu_debugfs_mes_dbgext_loglevel_show,
-+			   inode->i_private);
++	struct amdgpu_i2c_adapter *i2c =
++		dm_test_i2c_aux_setup(test, SIGNAL_TYPE_DISPLAY_PORT, true);
++	u8 buf = 0;
++	struct i2c_msg msg = {
++		.addr = 0x37, .flags = I2C_M_RD, .len = 1, .buf = &buf,
++	};
++
++	KUNIT_EXPECT_EQ(test, amdgpu_dm_i2c_xfer(&i2c->base, &msg, 1), 1);
++	KUNIT_EXPECT_EQ(test, dm_test_i2c_aux_xfers, 1);
++	KUNIT_EXPECT_PTR_EQ(test, dm_test_i2c_aux_msgs, &msg);
++	KUNIT_EXPECT_EQ(test, dm_test_i2c_aux_num, 1);
 +}
 +
-+static ssize_t amdgpu_debugfs_mes_dbgext_loglevel_write(struct file *file,
-+							const char __user *ubuf,
-+							size_t count,
-+							loff_t *ppos)
++/**
++ * dm_test_i2c_xfer_no_ddc_pin_hdmi_sink_fails - Test a non-DP sink without a DDC pin
++ * @test: The KUnit test context
++ *
++ * A non-DP sink needs the physical DDC pins. Without a DDC pin the transfer
++ * must fail with -EIO and must not be sent over AUX.
++ */
++static void dm_test_i2c_xfer_no_ddc_pin_hdmi_sink_fails(struct kunit *test)
 +{
-+	struct amdgpu_device *adev =
-+		((struct seq_file *)file->private_data)->private;
-+	char buf[16];
-+	char *s;
-+	u32 level;
-+	int r;
++	struct amdgpu_i2c_adapter *i2c =
++		dm_test_i2c_aux_setup(test, SIGNAL_TYPE_HDMI_TYPE_A, false);
++	u8 buf = 0;
++	struct i2c_msg msg = {
++		.addr = 0x37, .flags = I2C_M_RD, .len = 1, .buf = &buf,
++	};
 +
-+	if (!count || count >= sizeof(buf))
-+		return -EINVAL;
-+	if (copy_from_user(buf, ubuf, count))
-+		return -EFAULT;
-+	buf[count] = '\0';
-+
-+	/* strim() returns the string past any leading whitespace. */
-+	s = strim(buf);
-+
-+	r = kstrtouint(s, 0, &level);
-+	if (r) {
-+		/* dmesg spells the level "warn"; accept the kernel name too. */
-+		if (!strcmp(s, "warning"))
-+			s = "warn";
-+		r = sysfs_match_string(mes_dbgext_loglevel_names, s);
-+		if (r < 0)
-+			return -EINVAL;
-+		level = r;
-+	}
-+	if (level > LOGLEVEL_DEBUG)
-+		return -EINVAL;
-+
-+	WRITE_ONCE(adev->mes.dbgext_loglevel, level);
-+
-+	return count;
++	KUNIT_EXPECT_EQ(test, amdgpu_dm_i2c_xfer(&i2c->base, &msg, 1), -EIO);
++	KUNIT_EXPECT_EQ(test, dm_test_i2c_aux_xfers, 0);
 +}
 +
-+static const struct file_operations amdgpu_debugfs_mes_dbgext_loglevel_fops = {
-+	.owner = THIS_MODULE,
-+	.open = amdgpu_debugfs_mes_dbgext_loglevel_open,
-+	.read = seq_read,
-+	.write = amdgpu_debugfs_mes_dbgext_loglevel_write,
-+	.llseek = seq_lseek,
-+	.release = single_release,
-+};
++/**
++ * dm_test_i2c_xfer_no_ddc_pin_no_aux_fails - Test no AUX route without a DDC pin
++ * @test: The KUnit test context
++ *
++ * Without a DDC pin, a DP link whose AUX i2c bus is not set up yet or that
++ * has no sink (e.g. an MST root) cannot send DDC: the transfer fails with
++ * -EIO.
++ */
++static void dm_test_i2c_xfer_no_ddc_pin_no_aux_fails(struct kunit *test)
++{
++	struct amdgpu_i2c_adapter *i2c =
++		dm_test_i2c_aux_setup(test, SIGNAL_TYPE_DISPLAY_PORT, false);
++	struct dc_link *link = i2c->ddc_service->link;
++	struct amdgpu_dm_connector *aconnector = link->priv;
++	u8 buf = 0;
++	struct i2c_msg msg = {
++		.addr = 0x37, .flags = I2C_M_RD, .len = 1, .buf = &buf,
++	};
 +
- #endif
- 
- void amdgpu_debugfs_mes_init(struct amdgpu_device *adev)
-@@ -2295,5 +2426,7 @@ void amdgpu_debugfs_mes_init(struct amdgpu_device *adev)
- 
- 	debugfs_create_file("amdgpu_mes_dbgext", 0644, root,
- 			    adev, &amdgpu_debugfs_mes_dbgext_fops);
-+	debugfs_create_file("amdgpu_mes_dbgext_loglevel", 0644, root,
-+			    adev, &amdgpu_debugfs_mes_dbgext_loglevel_fops);
- #endif
- }
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.h
-index b29633ede051b..fccb305f12999 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.h
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.h
-@@ -192,6 +192,13 @@ struct amdgpu_mes {
- 	/* runtime-requested size (KB); 0 = follow module param */
- 	uint32_t			dbgext_runtime_kb;
- 
-+	/*
-+	 * Highest LOGLEVEL_* (numerically) that mes_dbgext text is printed
-+	 * at.  Lines less severe than this are dropped.  Defaults to
-+	 * LOGLEVEL_ERR; set through debugfs amdgpu_mes_dbgext_loglevel.
-+	 */
-+	uint32_t			dbgext_loglevel;
++	aconnector->dm_dp_aux.aux.ddc.algo = NULL;
++	KUNIT_EXPECT_EQ(test, amdgpu_dm_i2c_xfer(&i2c->base, &msg, 1), -EIO);
 +
- 	/* ip specific functions */
- 	const struct amdgpu_mes_funcs   *funcs;
- 
++	aconnector->dm_dp_aux.aux.ddc.algo = &dm_test_i2c_aux_algo;
++	link->local_sink = NULL;
++	KUNIT_EXPECT_EQ(test, amdgpu_dm_i2c_xfer(&i2c->base, &msg, 1), -EIO);
++	KUNIT_EXPECT_EQ(test, dm_test_i2c_aux_xfers, 0);
++}
++
+ /* Fake ddc_service chain for amdgpu_dm_create_i2c() tests. */
+ struct dm_test_create_i2c_ctx {
+ 	struct ddc_service *ddc;
+@@ -11228,6 +11394,10 @@ static struct kunit_case amdgpu_dm_connector_tests[] = {
+ 	KUNIT_CASE(dm_test_i2c_xfer_oem_no_device),
+ 	KUNIT_CASE(dm_test_i2c_xfer_rejects_ten_bit_addr),
+ 	KUNIT_CASE(dm_test_i2c_xfer_rejects_addr_above_7bit),
++	KUNIT_CASE(dm_test_i2c_xfer_no_ddc_pin_dp_sink_uses_aux),
++	KUNIT_CASE(dm_test_i2c_xfer_ddc_pin_dp_sink_uses_aux),
++	KUNIT_CASE(dm_test_i2c_xfer_no_ddc_pin_hdmi_sink_fails),
++	KUNIT_CASE(dm_test_i2c_xfer_no_ddc_pin_no_aux_fails),
+ 	/* amdgpu_dm_create_i2c */
+ 	KUNIT_CASE(dm_test_create_i2c_oem),
+ 	KUNIT_CASE(dm_test_create_i2c_hw_bus),
+
+---
+base-commit: e7b61e848adbfe70a19a9505852d853cd9c8ffde
+change-id: 20261216-ddc-aux-no-pin-257a8abffccf
+
+Best regards,
 -- 
-2.43.0
+Eren Özen <erenozen@protonmail.com>
+
 
