@@ -2,45 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19949606A33F
-	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 07:35:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B58A3606A31F
+	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 07:48:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KuIOBnRM
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mcM/lm4f
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B0508112475;
-	Wed, 16 Dec 2026 07:35:44 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BDF5C11247A;
- Wed, 16 Dec 2026 07:35:38 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5361410E0A5;
+	Wed, 16 Dec 2026 07:48:26 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9557D10E0A5
+ for <amd-gfx@lists.freedesktop.org>; Wed, 16 Dec 2026 07:48:20 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 33BEA61F4F;
- Wed, 16 Dec 2026 07:35:38 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C08E81F00936;
- Wed, 16 Dec 2026 07:35:37 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 5EFA644521;
+ Wed, 16 Dec 2026 07:48:20 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 304441F01565;
+ Wed, 16 Dec 2026 07:48:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797406537;
- bh=SUWSP7mnjP3QOo3T5flfsoglISlb8QtOfficNV0XaxA=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=KuIOBnRMVFr7h54+cM72OVWet0IaKqWhdDnajx4ch4Baf82Da1nohQNviDhDB5JoQ
- 0RE6D+V8CAOUN5oIxuxtyyzlzkKLLHrhfQ/Ff77cPc4ImHgnNlB3uXwl63lTogilcH
- /Y/EfhttHWc2dFyYI+rQvP7wpDzvr7Sez716+D0e+0IpsJa47ET8qSqqym/MMS07y0
- Yzj/j5++T7xOS4jFeRLmMGSeNWJ4iAY9NZnm1MWLevxVvnzjUTdh0+gdUHaL0Q56eO
- D2FREDBCfErymUwg4HGTJ1P7gxB4hKhz21dULR2tS1C1S63nttJUko/W31KoMfUUvh
- N7m64SEZ6NK8A==
-Message-ID: <sashiko-outbox-272389@kernel.org>
+ s=k20260515; t=1797407300;
+ bh=Bgflvcc5C1QlnwU/UXTzMsBKyXoYLCkWh26xHiLoCL0=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=mcM/lm4fMENblDYE91x3ts6mPS3WfR+/TScrrr6IY2ekC5AFBdJ5KMzu+j/Q3ybLj
+ Ipy1i+EbnHtcgCHEBB1r+j8k2HDbvOWQzi1l9/aLPeFeTzWIwDCqqd6+3y1HcvatW5
+ U5x7nI7SKXxZgJ4+FhfPtr1JZU2Vc8Tjd0V9ceGCN9LojOc796luE+U36XOXDeUzMY
+ 1Fe9Ji/Ms/EbBz7KNVGu0lmVxdB5qpU7f0+x1vJ2NlUJmaGMBM/FilqdS/AerDdXpd
+ LEgSyf0LHBBaawKKF6/z+Tjwus8ScaFrthE9mDeULOvf9Syv1RazDiNeVVPq8cTS9Q
+ jy+mv9eaSA7dA==
+Message-ID: <sashiko-outbox-272404@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 3/3] drm/amd/display: Test connector init with FRL
- status polling pending
-To: =?utf-8?b?RXJlbiDDlnplbg==?= <erenozen@protonmail.com>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261216-frl-polling-wq-teardown-v3-3-b874cd1bc668@protonmail.com>
-References: <20261216-frl-polling-wq-teardown-v3-0-b874cd1bc668@protonmail.com>
- <20261216-frl-polling-wq-teardown-v3-3-b874cd1bc668@protonmail.com>
+Subject: Re: [PATCH] drm/amdkfd: restore SVM ranges on an unbound high
+ priority workqueue
+To: "Perry Yuan" <perry.yuan@amd.com>, amd-gfx@lists.freedesktop.org
+In-Reply-To: <20261216073319.1228024-1-perry.yuan@amd.com>
+References: <20261216073319.1228024-1-perry.yuan@amd.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 07:35:37 +0000
+Date: Wed, 16 Dec 2026 07:48:18 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -59,95 +57,138 @@ X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] drm/amd/display: KUnit FRL poll test can leave dangling
-  timer_list
-- [Low] drm/amd/display: KUnit queues FRL work with uninitialized dm
-  state
+- [High] drm/amdkfd: unbound WQ_HIGHPRI kfd_svm_restore_wq causes CPU
+  starvation
+- [Medium] drm/amdkfd: kfd_svm_restore_wq UAF and NULL deref in
+  kfd_process_destroy_wq()
+- [Low] drm/amdkfd: WQ_SYSFS exposes permanent sysfs ABI for testing
+  convenience
+- [Low] drm/amdkfd: kfd_svm_restore_wq allocated when CONFIG_HSA_AMD_SVM
+  is off
 --
 
-commit 04892ad6e654ab124e86a4cb54a358ade44a7abb
-Author: Eren =C3=96zen <erenozen@protonmail.com>
+commit b23648bb6728a9dcb58b9a86d6ff3cad38bd227d
+Author: Perry Yuan <perry.yuan@amd.com>
 
-drm/amd/display: Test connector init with FRL status polling pending
+drm/amdkfd: restore SVM ranges on an unbound high priority workqueue
 
-This commit adds a KUnit test verifying that
-amdgpu_dm_connector_init_helper() leaves a pending FRL status polling
-delayed work and its polling delay untouched when initializing a
-DisplayPort MST connector.
+This commit adds a dedicated unbound, high-priority, freezable workqueue
+(kfd_svm_restore_wq) exposed in sysfs and switches svm_range_evict() and
+svm_range_restore_work() to schedule svms->restore_work on it instead of
+system_freezable_wq.
 
-> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_connec=
-tor_test.c b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_connecto=
-r_test.c
-> index 5b0f41d0d5e3d..ac589186b6530 100644
-> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_connector_tes=
-t.c
-> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_connector_tes=
-t.c
-> @@ -9849,6 +9849,39 @@ static void dm_test_init_helper_hpd_debounce_disab=
-led(struct kunit *test)
+> diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_process.c b/drivers/gpu/drm/a=
+md/amdkfd/kfd_process.c
+> index a5ec822077b61..a04bf5e592e04 100644
+> --- a/drivers/gpu/drm/amd/amdkfd/kfd_process.c
+> +++ b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
+
 [ ... ]
-> +static void dm_test_init_helper_keeps_pending_frl_poll(struct kunit *tes=
-t)
-> +{
-> +	struct dm_test_init_helper_ctx *ctx =3D
-> +		dm_test_init_helper_ctx_alloc(test, DRM_MODE_CONNECTOR_DisplayPort);
-> +	struct delayed_work *dwork =3D &ctx->dm->hdmi_frl_status_polling_work;
+
+> @@ -713,7 +719,12 @@ int kfd_process_create_wq(void)
+>  		kfd_restore_wq =3D alloc_ordered_workqueue("kfd_restore_wq",
+>  							 WQ_FREEZABLE);
+> =20
+> -	if (!kfd_process_wq || !kfd_restore_wq) {
+> +	if (!kfd_svm_restore_wq)
+> +		kfd_svm_restore_wq =3D alloc_workqueue("kfd_svm_restore_wq",
+> +						     WQ_UNBOUND | WQ_HIGHPRI |
+> +						     WQ_FREEZABLE | WQ_SYSFS, 0);
 > +
-> +	INIT_DELAYED_WORK(dwork, hdmi_frl_status_polling_work);
-> +	ctx->dm->hdmi_frl_status_polling_delay_ms =3D 100000;
-> +	ctx->aconnector->mst_root =3D ctx->aconnector;
-> +
-> +	/* Long delay: the work must stay pending and never run in this test. */
-> +	KUNIT_ASSERT_TRUE(test, queue_delayed_work(system_percpu_wq, dwork,
-> +						   msecs_to_jiffies(100000)));
+> +	if (!kfd_process_wq || !kfd_restore_wq || !kfd_svm_restore_wq) {
+>  		kfd_process_destroy_wq();
+>  		return -ENOMEM;
+>  	}
+
+[Severity: High]
+Can running svm_range_restore_work() on an unbound WQ_HIGHPRI workqueue with
+max_active 0 allow unprivileged users to starve CPUs?
+
+WQ_HIGHPRI runs workers at nice -20 in the root cgroup, and WQ_UNBOUND
+disables per-CPU concurrency throttling, allowing up to WQ_DFL_ACTIVE
+workers.  Any unprivileged local /dev/kfd user can register GPU-always-mapp=
+ed
+SVM ranges via AMDKFD_IOC_SVM and trigger repeated invalidations.
+
+Each restore runs per-page DMA mappings in svm_range_dma_map_dev() and GPU
+VM updates for tens to hundreds of milliseconds.  At nice -20, this starves
+normal-priority tasks and system_wq (which svm_range_restore_work() flushes)
+while bypassing RLIMIT_NICE and cgroup CPU limits.
+
+Using WQ_UNBOUND without WQ_HIGHPRI would still move restore work off the
+MMU-notifier CPU without elevating long user-triggered work to nice -20.
 
 [Severity: Low]
-Can queuing the real hdmi_frl_status_polling_work callback crash a kworker
-if the test is stalled long enough for the timer to fire?
+Should WQ_SYSFS be set here if it is only intended for tuning while testing?
 
-dm_test_init_helper_ctx_alloc() leaves dm->dc_lock uninitialized and
-dm->dc NULL.  If a VM pause or scheduling stall delays cancellation past
-100 seconds, hdmi_frl_status_polling_work() locks the uninitialized mutex
-and hits a NULL pointer dereference on dm->dc.
+Passing WQ_SYSFS permanently exposes
+/sys/bus/workqueue/devices/kfd_svm_restore_wq as userspace ABI.  Once
+userspace relies on those attributes, renaming or removing the workqueue
+later becomes difficult.
 
-Using a local no-op callback avoids touching uninitialized dm state.
+[Severity: Low]
+Is kfd_svm_restore_wq needed when CONFIG_HSA_AMD_SVM is disabled?
 
-> +
-> +	amdgpu_dm_connector_init_helper(ctx->dm, ctx->aconnector,
-> +					DRM_MODE_CONNECTOR_DisplayPort, ctx->link, 0);
-> +
-> +	KUNIT_EXPECT_TRUE(test, delayed_work_pending(dwork));
-> +	KUNIT_EXPECT_TRUE(test, timer_pending(&dwork->timer));
-> +	KUNIT_EXPECT_EQ(test, ctx->dm->hdmi_frl_status_polling_delay_ms, 100000=
-);
-> +
-> +	KUNIT_EXPECT_TRUE(test, cancel_delayed_work_sync(dwork));
-> +}
+When CONFIG_HSA_AMD_SVM=3Dn, kfd_svm.c is compiled out, yet this still
+allocates kfd_svm_restore_wq, registers an unused sysfs directory, and fails
+KFD init with -ENOMEM if allocation fails.  Guarding it with
+IS_ENABLED(CONFIG_HSA_AMD_SVM) would avoid allocating it when SVM is off.
+
+> @@ -731,6 +742,10 @@ void kfd_process_destroy_wq(void)
+>  		destroy_workqueue(kfd_restore_wq);
+>  		kfd_restore_wq =3D NULL;
+>  	}
+> +	if (kfd_svm_restore_wq) {
+> +		destroy_workqueue(kfd_svm_restore_wq);
+> +		kfd_svm_restore_wq =3D NULL;
+> +	}
+>  }
 
 [Severity: Medium]
-Can this leave a dangling timer_list in the live timer wheel when the
-regression under test actually occurs?
+Can kfd_process_destroy_wq() trigger a use-after-free on kfd_svm_restore_wq
+or a NULL pointer dereference on kfd_process_wq during module unload?
 
-dwork lives inside KUnit-managed ctx->adev.  With
-CONFIG_DEBUG_OBJECTS_TIMERS disabled, a re-initialization via
-INIT_DELAYED_WORK() clears timer->entry.pprev in do_init_timer() without
-detaching the timer from timer_base.
+Unlike p->restore_work, p->svms.restore_work is not canceled in
+kfd_process_notifier_release_internal(); it is only canceled later in
+svm_range_list_fini().  If an extra p->ref delays release past
+kfd_cleanup_processes(), kfd_process_destroy_wq() races with SVM restore:
 
-cancel_delayed_work_sync() -> try_to_grab_pending() -> timer_delete() then
-sees timer_pending() is false and skips detaching it, so KUnit frees
-ctx->adev while timer_base still points to dwork->timer, causing
-timer-wheel corruption and a softirq use-after-free.
+CPU0                              CPU1
+kfd_exit()
+  kfd_cleanup_processes()
+  kfd_process_destroy_wq()
+    destroy_workqueue(
+      kfd_process_wq)
+    kfd_process_wq =3D NULL
+                                  svm_range_restore_work()
+                                    queue_delayed_work(
+                                      kfd_svm_restore_wq, ...)
+    destroy_workqueue(
+      kfd_svm_restore_wq)
+                                  <timer>
+                                    delayed_work_timer_fn()
+                                      __queue_work(kfd_svm_restore_wq)
+                                        <-- use-after-free
 
-The same leak happens if amdgpu_dm_connector_init_helper() aborts before
-the inline cancel_delayed_work_sync(), since cancellation is not
-registered with kunit_add_action_or_reset().
+Because AMDGPU_SVM_RANGE_RESTORE_DELAY_MS is non-zero, queue_delayed_work()
+arms a timer that destroy_workqueue() does not wait for, so the timer can
+fire and pass the freed kfd_svm_restore_wq to __queue_work().
 
-Checking that a sentinel callback in dwork->work.func and
-hdmi_frl_status_polling_delay_ms remain unchanged without arming a live
-timer avoids risking timer-wheel corruption on failure.
+With prange->notifier still registered on a live mm, svm_range_evict() can
+also ignore -ESRCH from kgd2kfd_quiesce_mm() and queue onto a freed or NULL
+kfd_svm_restore_wq.
+
+In addition, kfd_process_wq is destroyed and cleared before
+kfd_svm_restore_wq is drained, so a running svm_range_restore_work() that
+drops the last p->ref via kfd_unref_process() will queue p->release_work
+onto a NULL kfd_process_wq.
+
+Canceling p->svms.restore_work in kfd_process_notifier_release_internal(),
+stopping svm_range_evict() from queueing on teardown, and destroying
+kfd_svm_restore_wq before kfd_process_wq would close these races.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-frl-pollin=
-g-wq-teardown-v3-0-b874cd1bc668@protonmail.com?part=3D3
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216073319.1228=
+024-1-perry.yuan@amd.com?part=3D1
