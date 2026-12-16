@@ -2,45 +2,95 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A0F2606A321
-	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 16:01:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3B6E606A33B
+	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 16:04:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q5vMiG6X
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=z+NMukL0
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 945EA112A74;
-	Wed, 16 Dec 2026 16:00:58 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 29181112A79;
- Wed, 16 Dec 2026 16:00:52 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 1237744E9E;
- Wed, 16 Dec 2026 16:00:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 845521F00936;
- Wed, 16 Dec 2026 16:00:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797436851;
- bh=6tUhbH4tRx/NSOFZVmzQMEmoce3D40bW6KKhjNcyyNQ=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=Q5vMiG6XFMwABjAene0D1Pt3O3m3FdPhZOa4Kl6m3HJRoqwqjtD+SeXhHErRisbJT
- gm+GHAkw9TyfV+jPdaD/RNW8wcQYS9UJyicUjwpwBBm4EV8xm4Crw6xqxCstYSx3q6
- JNmXF+y044xq9C9/FBzk2Sztzr8U2Nrrw68vzKOksFrWFrC7qIEsi5dLTeOBYebJ57
- C3wvxjmAo1vkqmKFWVK4oioExRJugLdiH9e1P9trjcfkH8f/QXa1wvCNpNIRVEH6Ao
- sUzUOGwc2XwtC08WsVexbpXNBTDn/9Tz04EzX/VsoKU0giSQugQAq3wIRgiS9Hke68
- 2NA1feJBsGavQ==
-Message-ID: <sashiko-outbox-273397@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 3/3] drm/amd/display: Bound the DCN 3.5 and 4.2 SMU
- response waits
-To: "Ali Burak Sert" <lckt0@protonmail.com>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261216-dmub-bound-waits-v2-3-2dbea3e09f00@protonmail.com>
-References: <20261216-dmub-bound-waits-v2-0-2dbea3e09f00@protonmail.com>
- <20261216-dmub-bound-waits-v2-3-2dbea3e09f00@protonmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3531710E9CA;
+	Wed, 16 Dec 2026 16:04:01 +0000 (UTC)
+Received: from BL0PR03CU003.outbound.protection.outlook.com
+ (mail-eastusazon11012032.outbound.protection.outlook.com [52.101.53.32])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E2BC9112A76
+ for <amd-gfx@lists.freedesktop.org>; Wed, 16 Dec 2026 16:03:54 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=blwCiTq+o6IDPDwjRJHoHcZfRZk1wwuVq1cA2CxBMqjtfHaucQ1wG9YqWGX4dIQOhu343TQYbp+0I1RC42ba34udQmkvnsAm5/kn13EUVk+iuHTINSVSKA372Hfl2pCGqHDywxmY2uWv2tBBzwZQliyIcPXGRUX3kgD336DrOknneuUjWIaHo6yP+VcuXS1rQNY7k/r4zBMdoB9N3kbyFg/w2gIMY1gO76XS5W6upeIARTCH93yd1nYYWv8BnHAypbPrwH7hRs6Mp1qOVZyM3yR8WW/DARPywGqG+Kuz14yo+dQfQgGkWJNhXrCQht52Jha+cAD/py4QbAqUkbinXA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=fPXZmBp2oaadZIIbZTi44LK8FWcNxIVHSkpk9RP1Y9U=;
+ b=nj+pZeJOZiKxUDBte0gptXXHnsVXvScpatU/sXqw1oV2BsmtMrmcuiXjYnLbCDoJQDGi9oEHSz/Wn/LthQrvmxNlHMKuGIqqfBnpC97N3+rEi5yP+v/wPvfoQjCO2s1pcV2oH6bYM/3+ZQDw/6dbktY015gOzuwHor7rRVTD689EfHIgcmd3tsExBvJRznS5LyNyBxRP1DbhaR3x5FjwoVQyTRTTaGKqP4Fex2o7kv2FkuGLvF4NXV62in9oos1JowwaHaQFB+VpzAh4bs6IaMLu3USmQgLkH5b0VKzGO+1ihyfk+oVUb+TX27q5CABBdxPqcfzp6jqJLxj+xjdlGw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=fPXZmBp2oaadZIIbZTi44LK8FWcNxIVHSkpk9RP1Y9U=;
+ b=z+NMukL03DjZqR0r16zFQxaID0FaAlo3TflO8GPh+5EeI12NSHfYqZP4uSNuyUC2O71kqjjUFvlx+BtNYxbRXiVL31J1Noxi2/uTTC3IcRJFb6U+A/RrgNw4E91vqmz34OY7vwhcJrlCHS5HxYBPArWVd6t968wIzqosaL9xLtk=
+Received: from DSSP220CA0008.NAMP220.PROD.OUTLOOK.COM (2603:10b6:8:3d3::19) by
+ CY1PR12MB9604.namprd12.prod.outlook.com (2603:10b6:930:108::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.17; Wed, 16 Dec
+ 2026 16:03:47 +0000
+Received: from DM3PEPF000265BB.namprd04.prod.outlook.com
+ (2603:10b6:8:3d3:cafe::43) by DSSP220CA0008.outlook.office365.com
+ (2603:10b6:8:3d3::19) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Wed,
+ 16 Dec 2026 16:03:47 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com;
+ dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
+Received: from satlexmb10.amd.com (165.204.84.17) by
+ DM3PEPF000265BB.mail.protection.outlook.com (10.167.23.248) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Wed, 16 Dec 2026 16:03:46 +0000
+Received: from 0yonsun-linux-dev.amd.com (10.180.168.240) by
+ satlexmb10.amd.com (10.181.42.219) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Wed, 16 Dec 2026 10:03:46 -0600
+From: Yongqiang Sun <Yongqiang.Sun@amd.com>
+To: <amd-gfx@lists.freedesktop.org>
+CC: Yongqiang Sun <Yongqiang.Sun@amd.com>
+Subject: [PATCH] drm/amdgpu: Print mes_dbgext at firmware level
+Date: Wed, 16 Dec 2026 11:03:09 -0500
+Message-ID: <20261216160309.443768-1-Yongqiang.Sun@amd.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 16:00:51 +0000
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb10.amd.com
+ (10.181.42.219)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DM3PEPF000265BB:EE_|CY1PR12MB9604:EE_
+X-MS-Office365-Filtering-Correlation-Id: 9507d605-0f09-495f-06ba-08df5b8e2a92
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|82310400026|23010399003|36860700016|1800799024|376014|18002099003|261021123027099003|10067099003|261026140227099003|261026121527099003|261022075727099003|261022105027099003|261022115727099003|261102123227099003|261021121427099003|261028144727099003|261009223027099003|6133799003|56012099006|5023799004|11063799006|3023799007;
+X-Microsoft-Antispam-Message-Info: G48AwNG5AaHAeKITeH1OlcZITLRVBVy3RIiKtZl/E6fXh4l0RyU/aRiApTpZduGi2SIFs/pY/ML7r0kbdtO8P8FbTflset0NXY9djDDyT0XvmK978b71duol/lvz/oYmPEo8P/fjTpjSQ4wcMhndh5Kfcq/sq1Io7QBCZnqs8gIqCWomoRyx83LlUp+lEw8UGq3ohJi2HabcyA1/vQpJ/t/Myyk46SDxpveb7DEBJwFeo/yYXMVO7eb7+BpO49EnTJWKVjYtYQcXcKtCNPbHzqKlOK6oThEKvxWbXmgH39yOuUGrqYSJjnwwccws0wig61jFQUcZi+kptlK8PwCPCYlUTYNqQAJlW8ZUx+T1GvzWOvxYXDqL5QzLR5sJKUNmurzjxJzNF00VkgnpNdqYm4YkaYkFB45v9hOZONh3dNuRgqAH9NoXG3z3/YiVOmQcmzJy17IKtHZHWXQyYYMmE7JrxbxXUjaMeaKuEv4Gf26XCpNqOp3G3kkqSa/g6W/EZTAnNXl1y7yliQnqctKe0BEIChkKUrbygAvd+KtPO1UkQnvdBA2GlM/CKvzSwHL1ryirzwaVEMZhTHq6NOmLEA+d/29xIYkKClcvds7xH+LXPkDZ6tYK5lbWyZynTQkzOrXCcm+Ft+/OHbKcbZOUPZw7iPwWx2HT8TqnQyb4UbfwHLxt7kQQuSSY5NTLdR905DdT4+Qh2UVq3EyWBhZ67g==
+X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:satlexmb10.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
+ SFS:(13230040)(82310400026)(23010399003)(36860700016)(1800799024)(376014)(18002099003)(261021123027099003)(10067099003)(261026140227099003)(261026121527099003)(261022075727099003)(261022105027099003)(261022115727099003)(261102123227099003)(261021121427099003)(261028144727099003)(261009223027099003)(6133799003)(56012099006)(5023799004)(11063799006)(3023799007);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: EaGPsTWlbvzCeNT8xVVg2DlpUGdhKokmZkJ3MC8jooivhF6t71J0NUYMIWwk9I8rwoJRyU6+Ojex6tf+MfmhVA9fjTnirWtufPOqAuCw47gKuqvkpXc3fL6WZrK7pF+nJxu9v+2ljENYW4nTsBjcVXcgWDM9QCM/Bm0loTSYDYFOr9J+agsB0II5bXKQwnZDRlyaKM+e2SyliYtMfYKIKpA4WDpK4qrgbvK6Td+SHXuAHcQWD0Hn2wAAWo54+GnziSeo0TgDxf54pKz9OKeIpa50Yspj0KvQyKtBQFkENNyWO/62hpaOnASggMclZE0fZ2vN4y+b/rX1UxuxmMJcV/LbrywvR0DNnlmQ0D90ky7oGAjC7DGCDmPM+XxCGKcUhI92l4rupOhJsy6w9FS8HGSscWAIkFr1E/i/BbcEbe6Esm6I6NjDUYwqPb+KaofU
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 16:03:46.7024 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9507d605-0f09-495f-06ba-08df5b8e2a92
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
+ Helo=[satlexmb10.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: DM3PEPF000265BB.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY1PR12MB9604
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,174 +100,327 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] drm/amd/display: IS_SMU_TIMEOUT() 0x0 vs 0xFC mismatch in
-  dcn42_smu.c
-- [Medium] drm/amd/display: SMU post-send timeout returns stale arg and
-  leaves busy
-- [Medium] drm/amd/display: GART BO freed after timed-out SMU DRAM table
-  transfer
-- [Low] drm/amd/display: missing Fixes tag for 8774029f76b9 and
-  inaccurate changelog
---
+The MES firmware debug extension now sends a severity with each text
+message. The driver printed every item at info, so firmware errors and
+warnings looked the same as routine trace.
 
-commit 745e966c89042d731636db4b634be8bcc351d250
-Author: Ali Burak Sert <lckt0@protonmail.com>
+Byte 7 of the 8-byte log item header holds 0x80 | LOGLEVEL_* (0 emerg
+through 7 debug). The driver passes that level to dev_printk_emit().
 
-> drm/amd/display: Bound the DCN 3.5 and 4.2 SMU response waits
->
-> [Why]
-> dcn35_smu_wait_for_response() and dcn42_smu_wait_for_response() poll the
-> SMU response register up to max_retries times. When disable_timeout is
-> set, each iteration also does:
->
->         if (clk_mgr->base.ctx->dc->debug.disable_timeout)
->                 max_retries++;
->         } while (max_retries--);
->
-> The increment cancels the decrement, so the loop only exits when the SMU
-> answers. If it never answers, the caller busy-waits in udelay(10)
-> forever. disable_timeout is set by default on DCN 3.5, 3.6, 4.2 and 4.2b,
-> so this affects production systems, not only debug builds.
->
-> Removing the increment alone is not enough. The callers pass 2000000
-> retries of 10 us, which is about 20 seconds per wait, and
-> dcn35_smu_send_msg_with_param() waits a second time on timeout. This
-> value has been in dcn35_smu.c since DCN 3.5 support was added, but it
-> never had an effect because the flag cancelled it. It is above the
-> 10 second hard lockup threshold, and these messages can be sent with
-> interrupts disabled. The other DCN SMU helpers (dcn31, dcn314, dcn315
-> and dcn316) pass 200000, about 2 seconds.
->
-> [How]
-> Remove the increment and use the same 200000-retry bound as the other
-> DCN SMU helpers. A slow SMU is still waited for. An SMU that does not
-> respond now ends the wait, and the send_msg functions take their
-> existing timeout paths.
->
-> The worst case for one dcn35_smu_send_msg_with_param() call becomes
-> about 6 seconds: the wait before sending, the wait after sending, and
-> the second wait on timeout.
->
-> Fixes: cc6201b773f1 ("drm/amd/display: Add disable timeout option")
-> Fixes: bd096a56da7c ("drm/amd/display: Add dcn42 DC resources")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ali Burak Sert <lckt0@protonmail.com>
+Add a driver-side threshold, amdgpu_mes_dbgext_loglevel, which defaults
+to LOGLEVEL_ERR. Lines less severe than the threshold are dropped before
+they reach dev_printk_emit(), so the default shows emerg through err.
+The threshold is read and written through the debugfs file
+amdgpu_mes_dbgext_loglevel. It accepts 0-7 or the names emerg, alert,
+crit, err, warn (or warning), notice, info and debug. It resets to err
+when the driver is reloaded. The firmware still writes every level into
+the buffer, so raising the threshold shows lines that were already
+logged.
 
-[Severity: Low]
-The 2000000-retry waits in dcn35_smu.c were introduced by commit
-8774029f76b9 ("drm/amd/display: Add DCN35 CLK_MGR"), so this should also
-carry:
+Items from firmware that predates byte 7 leave it clear. For those,
+the driver falls back to the record type: ASSERT is printed as err, HALT
+as crit, and other text as info. With the default threshold those info
+lines are hidden until the threshold is raised. Byte 7 is not covered
+by the item signature, so item validation is unchanged.
 
-  Fixes: 8774029f76b9 ("drm/amd/display: Add DCN35 CLK_MGR")
+Update the item layout comment to describe byte 7 and what the signature
+covers. No new module parameter is added.
 
-Also, the changelog states that 2000000 never had an effect because
-disable_timeout cancelled it, but commit 7c70e60fbf4b ("drm/amd/display:
-Disable DMCUB timeout for DCN35") did not enable disable_timeout on DCN 3.5
-until nine months later, and dcn351_resource.c does not set it at all.
+Requires the matching mes_aux firmware change that sets byte 7. Without
+it, the fallback above applies to all items.
 
-> diff --git a/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn35/dcn35_smu.c b/d=
-rivers/gpu/drm/amd/display/dc/clk_mgr/dcn35/dcn35_smu.c
-> index 9d8f81c3d3f05..66bb48c127ab4 100644
-> --- a/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn35/dcn35_smu.c
-> +++ b/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn35/dcn35_smu.c
+Signed-off-by: Yongqiang Sun <Yongqiang.Sun@amd.com>
+---
+ drivers/gpu/drm/amd/amdgpu/amdgpu_mes.c | 173 +++++++++++++++++++++---
+ drivers/gpu/drm/amd/amdgpu/amdgpu_mes.h |   7 +
+ 2 files changed, 160 insertions(+), 20 deletions(-)
 
-[ ... ]
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.c
+index 504cfa0229464..96dfdf41b664e 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.c
+@@ -22,6 +22,7 @@
+  */
+ 
+ #include <linux/firmware.h>
++#include <linux/kern_levels.h>
+ #include <linux/kthread.h>
+ #include <linux/pm_runtime.h>
+ #include <linux/delay.h>
+@@ -110,7 +111,6 @@ static inline u32 amdgpu_mes_get_hqd_mask(u32 num_pipe,
+ 
+ static void amdgpu_mes_userq_notify_unmap_work_handler(struct work_struct *work);
+ static void amdgpu_mes_dbgext_work_fn(struct work_struct *work);
+-
+ static int get_num_queues_per_xcp(struct amdgpu_device *adev, int num_xcps)
+ {
+ 	int i, num_xcc = adev->gfx.xcc_mask ? NUM_XCC(adev->gfx.xcc_mask) : 1;
+@@ -152,6 +152,7 @@ int amdgpu_mes_init(struct amdgpu_device *adev)
+ 	spin_lock_init(&adev->mes.dbgext_notify_lock);
+ 	/* stopping the debug extension cancels it, even if it never started */
+ 	INIT_WORK(&adev->mes.dbgext_work, amdgpu_mes_dbgext_work_fn);
++	adev->mes.dbgext_loglevel = LOGLEVEL_ERR;
+ 
+ 	for (i = 0; i < AMDGPU_MAX_MES_PIPES * num_xcc; i++)
+ 		spin_lock_init(&adev->mes.ring_lock[i]);
+@@ -1390,8 +1391,13 @@ void amdgpu_mes_userq_queue_unmapped(struct amdgpu_device *adev)
+  * relative to the zone start and wrap from buffer_size back to header_size.
+  * Every log item begins with an 8-byte header: type, xor-signature, a 24-bit
+  * big-endian length (total item size including the header, in bytes[2..4]),
+- * then level, seq and a reserved byte.  Zone 0 carries human-readable text
+- * (printed to dmesg); other zones carry binary event/interrupt/api records
++ * then call-stack depth, sequence, and a kernel log-level byte.  Byte 7 is
++ * 0x80 | LOGLEVEL_* (0 emerg ... 7 debug), the same value Linux dmesg uses.
++ * The driver prints the line at that level if it is at or above the
++ * dbgext_loglevel threshold (default err).  Older firmware leaves byte 7
++ * clear; those lines fall back to the record type.  The signature covers
++ * bytes 0 and 2..6 only, so byte 7 does not affect it.  Zone 0 carries
++ * human-readable text; other zones carry binary event/interrupt/api records
+  * (types 0x93..0x95) that are not text and are skipped.
+  *
+  * The driver seeds only the total buffer size in the first dword; the firmware
+@@ -1399,6 +1405,8 @@ void amdgpu_mes_userq_queue_unmapped(struct amdgpu_device *adev)
+  */
+ #define MES_DBGEXT_ITEM_HDR_SIZE	8
+ #define MES_DBGEXT_MAX_ZONES		8
++/* Byte 7: 0x80 | LOGLEVEL_*.  Bits 2:0 are the dmesg level, untranslated. */
++#define MES_DBGEXT_KLOG_VALID		0x80
+ 
+ /*
+  * mes_aux option word (struct MesExtConfig) layout, which differs from the
+@@ -1441,12 +1449,51 @@ static const char *mes_dbgext_pipe_name(u32 pipe)
+ 	return pipe == AMDGPU_MES_SCHED_PIPE ? "0" : "1";
+ }
+ 
++/*
++ * Byte 7 is 0x80 | LOGLEVEL_*.  The low bits are the dmesg level and are
++ * printed as-is.  Images that predate that byte leave it clear; fall back
++ * to the record type so those lines stay visible.
++ */
++static int mes_dbgext_kern_level(u32 type, u8 level_byte)
++{
++	if (level_byte & MES_DBGEXT_KLOG_VALID)
++		return level_byte & LOGLEVEL_DEBUG;
++
++	switch (type) {
++	case MES_DBGEXT_MSG_ASSERT:
++		return LOGLEVEL_ERR;
++	case MES_DBGEXT_MSG_HALT:
++		return LOGLEVEL_CRIT;
++	default:
++		return LOGLEVEL_INFO;
++	}
++}
++
++/* KERN_* string for each LOGLEVEL_*, indexed by level (0 emerg ... 7 debug). */
++static const char * const mes_dbgext_kern_levels[] = {
++	[LOGLEVEL_EMERG]   = KERN_EMERG,
++	[LOGLEVEL_ALERT]   = KERN_ALERT,
++	[LOGLEVEL_CRIT]    = KERN_CRIT,
++	[LOGLEVEL_ERR]     = KERN_ERR,
++	[LOGLEVEL_WARNING] = KERN_WARNING,
++	[LOGLEVEL_NOTICE]  = KERN_NOTICE,
++	[LOGLEVEL_INFO]    = KERN_INFO,
++	[LOGLEVEL_DEBUG]   = KERN_DEBUG,
++};
++
+ static void mes_dbgext_print_item(struct amdgpu_device *adev, int xcc,
+-				  int pipe, u32 type, char *text)
++				  int pipe, u32 type, u8 level_byte, char *text)
+ {
+-	size_t n = strlen(text);
++	size_t n;
++	int level = mes_dbgext_kern_level(type, level_byte);
+ 	char pfx[12] = "";
+ 
++	/* Drop lines less severe than the runtime threshold (default err). */
++	if (level > READ_ONCE(adev->mes.dbgext_loglevel))
++		return;
++
++	n = strlen(text);
++
+ 	/* Normalize to exactly one trailing newline: the gfx11 firmware appends
+ 	 * one to the text, the gfx12/mes_aux firmware does not.
+ 	 */
+@@ -1457,22 +1504,15 @@ static void mes_dbgext_print_item(struct amdgpu_device *adev, int xcc,
+ 	 * one region is being logged, so single-region output is unchanged.
+ 	 */
+ 	if (adev->mes.dbgext_num_pipes > 1)
+-		snprintf(pfx, sizeof(pfx), "(%d,%s)", xcc,
++		snprintf(pfx, sizeof(pfx), "(%d,%s) ", xcc,
+ 			 mes_dbgext_pipe_name(pipe));
+ 	else if (adev->mes.dbgext_num_xcc > 1)
+-		snprintf(pfx, sizeof(pfx), "(%d)", xcc);
++		snprintf(pfx, sizeof(pfx), "(%d) ", xcc);
+ 
+-	switch (type) {
+-	case MES_DBGEXT_MSG_ASSERT:
+-		dev_err(adev->dev, "[mes_dbgext] %s ASSERT %s\n", pfx, text);
+-		break;
+-	case MES_DBGEXT_MSG:
+-		dev_info(adev->dev, "[mes_dbgext] %s %s\n", pfx, text);
+-		break;
+-	default:
+-		dev_warn(adev->dev, "[mes_dbgext] %s %s\n", pfx, text);
+-		break;
+-	}
++	/* Unlike dev_printk_emit(), dev_printk() adds the "amdgpu <bdf>:" prefix. */
++	dev_printk(mes_dbgext_kern_levels[level], adev->dev,
++		   "[mes_dbgext] %s%s%s\n", pfx,
++		   type == MES_DBGEXT_MSG_ASSERT ? "ASSERT " : "", text);
+ }
+ 
+ /*
+@@ -1517,7 +1557,7 @@ static void mes_dbgext_process_zone(struct amdgpu_device *adev, u8 *zbase,
+ 		type = hb[0];
+ 		len = ((u32)hb[2] << 16) | ((u32)hb[3] << 8) | hb[4];
+ 
+-		/* sign = xor of all header bytes except the sign byte itself. */
++		/* sign = type ^ len ^ depth ^ seq.  Byte 7 (kernel log level) is not covered. */
+ 		if ((u8)(hb[0] ^ hb[2] ^ hb[3] ^ hb[4] ^ hb[5] ^ hb[6]) != hb[1] ||
+ 		    len <= MES_DBGEXT_ITEM_HDR_SIZE ||
+ 		    len > MES_DBGEXT_MAX_ITEM_SIZE ||
+@@ -1543,7 +1583,7 @@ static void mes_dbgext_process_zone(struct amdgpu_device *adev, u8 *zbase,
+ 			mes_dbgext_buf_read(zbase, buffer_size, hdr_size, rptr,
+ 					    item, len);
+ 			item[len] = '\0';
+-			mes_dbgext_print_item(adev, xcc, pipe, type,
++			mes_dbgext_print_item(adev, xcc, pipe, type, hb[7],
+ 				(char *)item + MES_DBGEXT_ITEM_HDR_SIZE);
+ 		}
+ 
+@@ -2278,6 +2318,97 @@ static const struct file_operations amdgpu_debugfs_mes_dbgext_fops = {
+ 	.release = single_release,
+ };
+ 
++/*
++ * Runtime print threshold for mes_dbgext text.
++ *
++ *   cat  <debugfs>/amdgpu_mes_dbgext_loglevel      -> current level
++ *   echo err   > <debugfs>/amdgpu_mes_dbgext_loglevel
++ *   echo 7     > <debugfs>/amdgpu_mes_dbgext_loglevel
++ *
++ * Only lines at this level or more severe are printed.  The default is err (3),
++ * so emerg, alert, crit and err are shown.  Accepts 0-7 or one of the names
++ * below.  This filters the driver's output only; the firmware still logs
++ * every level.  A new value applies to lines drained after the write.  Lines
++ * already drained below the old threshold were dropped and are not replayed,
++ * including any logged before debugfs exists when mes_dbgext starts at boot.
++ */
++static const char * const mes_dbgext_loglevel_names[] = {
++	[LOGLEVEL_EMERG]   = "emerg",
++	[LOGLEVEL_ALERT]   = "alert",
++	[LOGLEVEL_CRIT]    = "crit",
++	[LOGLEVEL_ERR]     = "err",
++	[LOGLEVEL_WARNING] = "warn",
++	[LOGLEVEL_NOTICE]  = "notice",
++	[LOGLEVEL_INFO]    = "info",
++	[LOGLEVEL_DEBUG]   = "debug",
++};
++
++static int amdgpu_debugfs_mes_dbgext_loglevel_show(struct seq_file *m,
++						   void *unused)
++{
++	struct amdgpu_device *adev = m->private;
++	u32 level = READ_ONCE(adev->mes.dbgext_loglevel);
++
++	seq_printf(m, "%u (%s)\n", level, mes_dbgext_loglevel_names[level]);
++
++	return 0;
++}
++
++static int amdgpu_debugfs_mes_dbgext_loglevel_open(struct inode *inode,
++						   struct file *file)
++{
++	return single_open(file, amdgpu_debugfs_mes_dbgext_loglevel_show,
++			   inode->i_private);
++}
++
++static ssize_t amdgpu_debugfs_mes_dbgext_loglevel_write(struct file *file,
++							const char __user *ubuf,
++							size_t count,
++							loff_t *ppos)
++{
++	struct amdgpu_device *adev =
++		((struct seq_file *)file->private_data)->private;
++	char buf[16];
++	char *s;
++	u32 level;
++	int r;
++
++	if (!count || count >= sizeof(buf))
++		return -EINVAL;
++	if (copy_from_user(buf, ubuf, count))
++		return -EFAULT;
++	buf[count] = '\0';
++
++	/* strim() returns the string past any leading whitespace. */
++	s = strim(buf);
++
++	r = kstrtouint(s, 0, &level);
++	if (r) {
++		/* dmesg spells the level "warn"; accept the kernel name too. */
++		if (!strcmp(s, "warning"))
++			s = "warn";
++		r = sysfs_match_string(mes_dbgext_loglevel_names, s);
++		if (r < 0)
++			return -EINVAL;
++		level = r;
++	}
++	if (level > LOGLEVEL_DEBUG)
++		return -EINVAL;
++
++	WRITE_ONCE(adev->mes.dbgext_loglevel, level);
++
++	return count;
++}
++
++static const struct file_operations amdgpu_debugfs_mes_dbgext_loglevel_fops = {
++	.owner = THIS_MODULE,
++	.open = amdgpu_debugfs_mes_dbgext_loglevel_open,
++	.read = seq_read,
++	.write = amdgpu_debugfs_mes_dbgext_loglevel_write,
++	.llseek = seq_lseek,
++	.release = single_release,
++};
++
+ #endif
+ 
+ void amdgpu_debugfs_mes_init(struct amdgpu_device *adev)
+@@ -2295,5 +2426,7 @@ void amdgpu_debugfs_mes_init(struct amdgpu_device *adev)
+ 
+ 	debugfs_create_file("amdgpu_mes_dbgext", 0644, root,
+ 			    adev, &amdgpu_debugfs_mes_dbgext_fops);
++	debugfs_create_file("amdgpu_mes_dbgext_loglevel", 0644, root,
++			    adev, &amdgpu_debugfs_mes_dbgext_loglevel_fops);
+ #endif
+ }
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.h
+index b29633ede051b..fccb305f12999 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.h
+@@ -192,6 +192,13 @@ struct amdgpu_mes {
+ 	/* runtime-requested size (KB); 0 = follow module param */
+ 	uint32_t			dbgext_runtime_kb;
+ 
++	/*
++	 * Highest LOGLEVEL_* (numerically) that mes_dbgext text is printed
++	 * at.  Lines less severe than this are dropped.  Defaults to
++	 * LOGLEVEL_ERR; set through debugfs amdgpu_mes_dbgext_loglevel.
++	 */
++	uint32_t			dbgext_loglevel;
++
+ 	/* ip specific functions */
+ 	const struct amdgpu_mes_funcs   *funcs;
+ 
+-- 
+2.43.0
 
-> @@ -158,7 +155,7 @@ static int dcn35_smu_send_msg_with_param(struct clk_m=
-gr_internal *clk_mgr,
->  	/* Trigger the message transaction by writing the message ID */
->  	REG_WRITE(MP1_SMN_C2PMSG_67, msg_id);
-> =20
-> -	result =3D dcn35_smu_wait_for_response(clk_mgr, 10, 2000000);
-> +	result =3D dcn35_smu_wait_for_response(clk_mgr, 10, 200000);
-> =20
->  	if (result =3D=3D VBIOSSMC_Result_Failed) {
->  		if (msg_id =3D=3D VBIOSSMC_MSG_TransferTableDram2Smu &&
-
-[Severity: Medium]
-Can bounding this wait cause a DMA use-after-free on the GART buffer passed
-to TransferTableSmu2Dram?
-
-dcn35_smu_transfer_dpm_table_smu_2_dram() and
-dcn42_smu_transfer_dpm_table_smu_2_dram() return void and discard timeouts.
-Their callers (dcn35_clk_mgr_construct(), dcn42_get_smu_clocks(), and
-dcn42b_get_smu_clocks()) then unconditionally call dm_helpers_free_gpu_mem(=
-).
-
-With disable_timeout previously enabled by default on DCN 3.5, 3.6, 4.2,
-and 4.2b, the wait never returned before PMFW finished.  Now that the wait
-can expire while the mailbox command is still pending, a slow PMFW can
-DMA-write to the unmapped or reused GART address.
-
-> @@ -173,7 +170,7 @@ static int dcn35_smu_send_msg_with_param(struct clk_m=
-gr_internal *clk_mgr,
-> =20
->  	if (IS_SMU_TIMEOUT(result)) {
->  		ASSERT(0);
-> -		result =3D dcn35_smu_wait_for_response(clk_mgr, 10, 2000000);
-> +		result =3D dcn35_smu_wait_for_response(clk_mgr, 10, 200000);
->  		//dm_helpers_smu_timeout(CTX, msg_id, param, 10 * 200000);
->  		DC_LOG_WARNING("SMU response after wait: %d, msg id =3D %d\n", result,=
- msg_id);
->  	}
-
-[Severity: Medium]
-When the post-send wait still times out here, does falling through to
-REG_READ(MP1_SMN_C2PMSG_83) return the caller's own input parameter instead
-of an error?
-
-Both dcn35_smu_send_msg_with_param() and dcn42_smu_send_msg_with_param()
-fall through without returning -1 or resetting the response register.  In
-dcn42_smu_set_df_cstate_disable(), checking retv !=3D -1 treats the echoed 0
-or 1 as success, causing dcn42_notify_cstate_disable() to skip retries.
-
-Leaving the response register busy also causes later SMU calls to fail their
-pre-send wait and return -1, which dcn35_clk_mgr_construct() treats as a
-valid smu_ver and dcn35_smu_get_dprefclk() scales to -1000 kHz.
-
-> diff --git a/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn42/dcn42_smu.c b/d=
-rivers/gpu/drm/amd/display/dc/clk_mgr/dcn42/dcn42_smu.c
-> index 5e8d979f25f08..7f994a3f547ad 100644
-> --- a/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn42/dcn42_smu.c
-> +++ b/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn42/dcn42_smu.c
-
-[ ... ]
-
-> @@ -162,7 +159,7 @@ static int dcn42_smu_send_msg_with_param(struct clk_m=
-gr_internal *clk_mgr,
-> =20
->  	if (IS_SMU_TIMEOUT(result)) {
->  		ASSERT(0);
-> -		result =3D dcn42_smu_wait_for_response(clk_mgr, 10, 2000000);
-> +		result =3D dcn42_smu_wait_for_response(clk_mgr, 10, 200000);
->  		//dm_helpers_smu_timeout(CTX, msg_id, param, 10 * 200000);
->  		DC_LOG_WARNING("SMU response after wait: %d, msg id =3D %d\n", result,=
- msg_id);
->  	}
-
-[Severity: Medium]
-Will this IS_SMU_TIMEOUT(result) branch ever be entered on DCN 4.2?
-
-dcn42_smu_send_msg_with_param() initializes DAL_RESP_REG to
-DALSMC_Result_CmdRejectedBusy (0xFC) and dcn42_smu_wait_for_response() polls
-while it equals 0xFC, so a timeout returns 0xFC.  However, IS_SMU_TIMEOUT()
-in dm_helpers.h checks result =3D=3D 0x0.
-
-As a result, a DCN 4.2 post-send timeout bypasses ASSERT(0), this second
-wait, and DC_LOG_WARNING(), silently falling through to return DAL_ARG_REG
-instead of taking the timeout path described in the commit message.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-dmub-bound=
--waits-v2-0-2dbea3e09f00@protonmail.com?part=3D3
