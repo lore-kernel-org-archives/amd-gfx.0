@@ -2,148 +2,53 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CB36606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D479606A31D
 	for <amd-gfx@archiver.kernel.org>; Thu, 17 Dec 2026 08:06:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=sRzrb28w
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=rBNocsM7
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 27A93112D8D;
-	Thu, 17 Dec 2026 08:06:00 +0000 (UTC)
-Received: from SJ2PR03CU001.outbound.protection.outlook.com
- (mail-westusazon11012004.outbound.protection.outlook.com [52.101.43.4])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 98FA710EEF7;
- Wed, 16 Dec 2026 20:03:39 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=qZooQutCrguDMYISmkQvQfh7k1S1rQ4UbrdpxfO87DpRMDvWE1ofdmWWADWOs7Huu9a1zMpc5tGP9RZ0B2P6VJNFuj4TnHUXTCV3R3ME1XL7nRILWAsj0FfEkM2ovnLvzsk6d5mnyKkP7t3207uw4pGbDYP7tJjpBoC5ankkBStZcEvw2qyFy+jbE3OgKpkGIzIJu7BPTi3C/6h5EDl1p0nG9PlMKy8+Od+R8NB7Vd7cPL55omHxQO9Q2LoC+/zpbDIE7qc17Khq73J+cwFKXWA3USSEOBf7YeYAE+Q0ni9Gwst3assO5wIgMyNfu6YhXraNbk662kQGZZHvwSxzFA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=aEvp80mJ34oyvBRUhJwe17M66cGIqAQo9HOsqXE6mYc=;
- b=tnqNi4cjRg4C+pG7Et/dSidJ2ZTj6dkt549ySQLxzV3ZMAVnI5KplnfiBMwVwUGVMS2Rqfqsj7FN05aWRtVGbZwlzd/3wK03qQuY47oG0vKFCsWaaM5DxPpEU+ASELOLT6dQmAZSeC78IyPdwLR4VkKyvMzzg/0IOw885Jcn4BhAe+yx0NZikloOj8RdMAAn/pawyZvl+CGN73mHsRYBomYCWfH3MB8LXJT5EC8S4Z3wi5K31KL6c008TUkrOPUVWFPaumPV2MBa0MXmUrwZdlRVId0otilt+5QOspaqPYLNm/YaTa/4tuhG4MMAmE2/XvpKLy/wwPuG45WCQ7vnBg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=aEvp80mJ34oyvBRUhJwe17M66cGIqAQo9HOsqXE6mYc=;
- b=sRzrb28wUPIpub6l0rh60iVqMjH7CccXFHfcf8HayNbV1uJzE5E4gfopjigkrn4qBXojE3WlRxwWpiCozR5+0MytiR1mAil4Rj+k6Tw2R1ON3yZ1SPxITr9OkgkV91IM8Qt/f44y9ldln6tXsTQapCDb2sr2Gt9BxSVN8vOKQ68jMUW6DM/g4OVK5e/XtbSpdgl4gLaKzKsM21D28zDttlGKiICG7HjTKL04+BBW8rJ49rh3LTWxw/lVS2JLS/KOpK9e/lwCv63v0R3a0Vuo3GkVI3KAWqC85aygTvX0XeY278tkY6fAwVHlchBkPoTfiR5xsgmFKXOpOk4ocjpz8g==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from DS7PR12MB8371.namprd12.prod.outlook.com (2603:10b6:8:e9::18) by
- DS7PR12MB5982.namprd12.prod.outlook.com (2603:10b6:8:7d::12) with
- Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.9; Wed, 16 Dec 2026 20:03:11 +0000
-Received: from DS7PR12MB8371.namprd12.prod.outlook.com
- ([fe80::23d7:9e07:1de8:d80a]) by DS7PR12MB8371.namprd12.prod.outlook.com
- ([fe80::23d7:9e07:1de8:d80a%6]) with mapi id 15.21.0709.015; Wed, 16 Dec 2026
- 20:03:11 +0000
-From: Zi Yan <ziy@nvidia.com>
-Date: Wed, 16 Dec 2026 15:02:55 -0500
-Subject: [PATCH for 7.6 04/26] squashfs: use folio_alloc() in
- squashfs_bio_read()
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-add_pg_folio-v1-4-ee31b3b253a3@nvidia.com>
-References: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
-In-Reply-To: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
- Michal Hocko <mhocko@suse.com>, Johannes Weiner <hannes@cmpxchg.org>, 
- "Matthew Wilcox (Oracle)" <willy@infradead.org>, 
- Hugh Dickins <hughd@google.com>, Muchun Song <muchun.song@linux.dev>, 
- Oscar Salvador <osalvador@suse.de>, Alistair Popple <apopple@nvidia.com>, 
- Balbir Singh <balbirs@nvidia.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, Barry Song <baohua@kernel.org>, 
- Brendan Jackman <brendan.jackman@linux.dev>, 
- Byungchul Park <byungchul@sk.com>, Dev Jain <dev.jain@arm.com>, 
- Gregory Price <gourry@gourry.net>, Harry Yoo <harry@kernel.org>, 
- Jann Horn <jannh@google.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
- Kiryl Shutsemau <kas@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
- Matthew Brost <matthew.brost@intel.com>, Nico Pache <nico.pache@linux.dev>, 
- Pedro Falcato <pfalcato@suse.de>, Rakie Kim <rakie.kim@sk.com>, 
- Rik van Riel <riel@surriel.com>, Ryan Roberts <ryan.roberts@arm.com>, 
- Usama Arif <usama.arif@linux.dev>, 
- Ying Huang <ying.huang@linux.alibaba.com>, linux-mm@kvack.org, 
- linux-kernel@vger.kernel.org, kexec@lists.infradead.org, 
- dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org, 
- linux-btrfs@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
- kvm@vger.kernel.org, amd-gfx@lists.freedesktop.org, 
- linux-cxl@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
- nvdimm@lists.linux.dev, linux-mips@vger.kernel.org, 
- linux-sh@vger.kernel.org, linux-doc@vger.kernel.org, 
- Zi Yan <ziy@nvidia.com>, Phillip Lougher <phillip@squashfs.org.uk>
-X-Mailer: b4 0.16.0
-X-ClientProxiedBy: YQBPR0101CA0260.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:c01:68::34) To DS7PR12MB8371.namprd12.prod.outlook.com
- (2603:10b6:8:e9::18)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 00997112D85;
+	Thu, 17 Dec 2026 08:06:01 +0000 (UTC)
+Received: from mail-05.mail-europe.com (mail-05.mail-europe.com [85.9.206.169])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BEFEE10E373
+ for <amd-gfx@lists.freedesktop.org>; Wed, 16 Dec 2026 15:39:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+ s=protonmail3; t=1797435586; x=1797694786;
+ bh=w42wsqaoPXJK56bcaPhvcoStL3tJ8ZZ/zGFyvAs8D+8=;
+ h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+ Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+ Message-ID:BIMI-Selector;
+ b=rBNocsM7njFaQ6kkrxMXNhrH+ZJfh3jytWU8uRjOGStG/UAXZ4tCzdT51z3TiTvTc
+ GrKjT44WqFq41Ay0BrEjzeRFaIejaaJpsXmkgkybqjUJ6QNQXpkmT3QU3TC1qmmqsi
+ Tvr6/iVLeZfdQLPcTZf10L1veryv3x9tjlZRviomo7ExQqO6KGMuDG07bmh5tr8T13
+ BW2bekIonN4yJVIC5Zy7EkKLyh4cC9fKNdE7//0hBmMtV9+wdpIf4WSNMWPy4bPlwW
+ TGELL+wuKEVan6EPh2dNHVkQnNU4oMWGUvD2+3B+7Owq9dlGVsBCdbWgJ+h2GssR4n
+ QadbyUYnkJSdA==
+Date: Wed, 16 Dec 2026 15:39:43 +0000
+To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
+ Rodrigo Siqueira <siqueira@igalia.com>,
+ Alex Deucher <alexander.deucher@amd.com>,
+ =?utf-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Zaeem Mohamed <zaeem.mohamed@amd.com>, Ovidiu Bunea <ovidiu.bunea@amd.com>,
+ Nicholas Kazlauskas <nicholas.kazlauskas@amd.com>,
+ Duncan Ma <duncan.ma@amd.com>, Alex Hung <alex.hung@amd.com>,
+ Charlene Liu <charlene.liu@amd.com>, Roman Li <Roman.Li@amd.com>
+From: Ali Burak Sert <lckt0@protonmail.com>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, Ali Burak Sert <lckt0@protonmail.com>,
+ stable@vger.kernel.org
+Subject: [PATCH v2 3/3] drm/amd/display: Bound the DCN 3.5 and 4.2 SMU
+ response waits
+Message-ID: <20261216-dmub-bound-waits-v2-3-2dbea3e09f00@protonmail.com>
+In-Reply-To: <20261216-dmub-bound-waits-v2-0-2dbea3e09f00@protonmail.com>
+References: <20261216-dmub-bound-waits-v2-0-2dbea3e09f00@protonmail.com>
+Feedback-ID: 43716506:user:proton
+X-Pm-Message-ID: 6e17d3d964f1aef10977741f7367886cba54a0a9
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS7PR12MB8371:EE_|DS7PR12MB5982:EE_
-X-MS-Office365-Filtering-Correlation-Id: 2fb90616-98ca-4ace-e872-08df5baf9c6b
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|7416014|1800799024|366016|23010399003|18002099003|22082099003|10067099003|261021123027099003|261102123227099003|261021121427099003|56012099006|11063799006|3023799007;
-X-Microsoft-Antispam-Message-Info: LRL2aHKiVAOLocq1fX3N6HCJ6oHyoW7DOEfsGccz1lBZCsjk8oQ/BCVU+RcVgRMcqlDwKHJImoxETG7atwlMa01QXuhN9OQCOTnftV3YuGS6k3oNrVV+i4zk6jDzGsiJ4vdB/cjYESESOp/Mh7T6zh8oRYiB8x1kAnYWh142r4c7RIqeaRHPs/5LwnNrA1SecuotcCLJp/lJUAso5XKd8g1AQHbL8NEdhAImxi7a7wbHubnp0VyU7BWPsogLUy8ZnO5KqZiTtC8o/MEgduPThrubIsqLZc5HhCD3raLkyo+vy+WHvrBtgnnZ53FZQ0KahoZw2BaMj3nBGRf7KBOeGz0R70bJI5PHeuxfeuXmgHO/xd0nwGLvGSiQQdhLu/sRnd5+m/rPDZc7jWbIjehZXkVLyhavKuAu9oRtKx8idruyPwncnh717xcdz+kgeDj3WbtmwkGGo1SQt/Q4JGIj+a9uV044o4T4lIsgPVkB0mnqrouvpEV+Og83WK4RhEp8ZNcFhIpJGvsnpv5IEmBT6917RYJ+Gyf/eqM1AIR/eZboe9vsrJaRKql22HCGSUgjCO24u2SZihzYz3gUfZ6/EdHvAUZozGrlJpK9Qs810lR7R8qEPGavSw/xdjML2FCRBS+wyUPI6kEj+JK4UJmMfvLjtsGS3KH6tUARAW/emvs=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:DS7PR12MB8371.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(376014)(7416014)(1800799024)(366016)(23010399003)(18002099003)(22082099003)(10067099003)(261021123027099003)(261102123227099003)(261021121427099003)(56012099006)(11063799006)(3023799007);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?Y2FGL3FvYzBFblpldVdscEJsUFVML044QndKRzBXcy9PZTM5K3VTN2dNT3hj?=
- =?utf-8?B?c200UE5PRjdOQWxCdG9nMXo1bGRaRmR2cVQ0M3FOMSt0THlFb3AydDZNSzNa?=
- =?utf-8?B?NExCZHhhK2xMMm5KRDdDQ0I5RXplZ0QzaENCQVFrMFgxWTBWTmpyTTAxbWhw?=
- =?utf-8?B?MTRpY1p0NWlvakFiYlVaM1prR0ltc0E2MUU5Rnpoc2hKQklISy96Mm5NM2NF?=
- =?utf-8?B?Y0lJaHBYaXk5L25SSnNPU2h3cEYrSzVKaEVBT2RkNlM2eHB2cDhLaGR2ajdO?=
- =?utf-8?B?bHI4SWRPN1J2RThqQ1BwYllUemxsTUxTNW84QkVYNzRoL3NaRUYzQTdYc29E?=
- =?utf-8?B?ZWgrb1NKTTluY1dSYzdCTWNQaVl0WU82TzQvenBpdHc4M0NIZzh2T2NRWnhT?=
- =?utf-8?B?STd3NGtSSDVzR2xFMkowNWhyNzd4cXdVUXQ4T2RONWE0Z1ozUUl2NEw5Y1BR?=
- =?utf-8?B?V0NYTjFHZXNCZ050eU1IbElDeExMVVc2YVdjWi8wN0VTQWI2aStwbkE4OTZI?=
- =?utf-8?B?RU0rT1V5MDdONWtwTVpmWWJBVFFUV2J6aS94cGh0dEhLMDhGQkdTNDZPUTk2?=
- =?utf-8?B?Rm82SzdNT1JqaldBcHkvVStoeE5TWFV1VFhFVmxVR21vdUtKYkF6cjQvSUtk?=
- =?utf-8?B?TS9EUVZhZ1BRWEZqeTV5UndjajlZZS9lWksxT2MrWmRTekpxNjBFMUVmRCt2?=
- =?utf-8?B?UEw2d0lVdFkzeW81STJoamtoNENkYnhrcEhwOHlnakR6bjJGUkthRnVwVzRT?=
- =?utf-8?B?dzdDWjJDOENERUI1M0lkZFNkdGVCKzlNZG44eVJjbmZCTndpWWRiSm13ZjRB?=
- =?utf-8?B?YjJBa0pOVTRSTVhYNHNoZUw1TTJvZTVNSThsbXNrallIbEo4eUhaWnlxbEsx?=
- =?utf-8?B?N1gvVlBEc1ZaeTNDTGhnMFRWRXE1SHUwNzV2cnBEMHE0WEFGV1JFTXdyMXZn?=
- =?utf-8?B?WTBqakpWdjk5RTNhSzA0S1M4ZVpLSERWalkwS3QxcldyQ01BbSs1czdWOS8y?=
- =?utf-8?B?ZGRiTW5EaXp5U2IrdHNHYUg5UGxreVRnNVpvQ3R6UEZXNVJxbjBJUjRtdGxn?=
- =?utf-8?B?ZVJZWVhNMTVvd0Y0ekkyRnpYQmtyUHNYWWtaVUN1Y3NCaFlVMDFHQnVMTVdh?=
- =?utf-8?B?VCtMRkFCTjQ4M3JUQmduQ0FDZHE1LzVXWTVGYkZXSVFHZUR6blVGQW1tZWxO?=
- =?utf-8?B?MWtmM3NzRlE0MHpGaU1vOGdsNVFZcG9ldFlKdHJrNE9LSVJKMmdtKzNHQjlH?=
- =?utf-8?B?NkVsT1gvSU1uOTFRRit6VXdUT3h4a2x4bXZIak1Ca0Z5SEU0VzFkd0F1WWJn?=
- =?utf-8?B?OHdTSmtQTThJdnRwenU5TDlaSU03UGt6YUNSZTRnWHlybG9Wb1R6eGhYUWxS?=
- =?utf-8?B?QUo2TkhiUHY2aUdybjEzd2VMUWN4ZTVXN0svR1NzK3ZNd0RvLzNFS0tTem5v?=
- =?utf-8?B?K0RmUE9NWWw5MWtYWDlZeGRoWCtiL3d0S3BqOWlmRE1WVXAzV05kSTQ3OWUr?=
- =?utf-8?B?Y0M1dGs3cktpTnlvQmZQdVZPbUFyR2lzdlVFRGRwcFBYU2p5R0ExRkVxK3Qx?=
- =?utf-8?B?WTB1QXdPTkpVRGp3Q3pKeEIzang1eG9wUUJndC9oZVZ4T3RLMXluQmU5ajg2?=
- =?utf-8?B?ZHVXUlRwTjJSN2hZdlRveXptdGlNWkVXTUNtWjBrWk5VdXE4bTlIbm1COHls?=
- =?utf-8?B?WlJ5OFNlbmo3NHphbmpqQVJQSVhWSkYxcVQvLzdpZjY0SWJRUi9oRDdOUVMy?=
- =?utf-8?B?azRkRzhsMHQ3aHQwck5ETENvUENCYzJkcXpSSmIrRlBJWDNFTzkyekRkc0o3?=
- =?utf-8?B?aWFXWnhLUG51VlNFdkdVYm96VklyM3d5cER5dVNUdk1mSHJ5eWVJZ21zdVRW?=
- =?utf-8?B?YittZUdsRUdwMGJBM0hhcnJHek4ycnd2V1VUTmJ6azZ0cVdCUGxqVkJHb1Y5?=
- =?utf-8?B?cWFhSWcxTTFTWEJ5UUs2UDkrN3pyNVVocVF5clFMY1FzanVmaFdDWENPa3Jr?=
- =?utf-8?B?V0R1Z3VUZFVmK0VjVlA5dHhXcXB0VEE5VnlwYktJaG1zb2lBdnRqTFRnM2ZU?=
- =?utf-8?B?c1NjbDFaNUg0RW5tL2JxZWNGZ2s0OUtRMS9vaXRkTkJQYkFHR3lmMzBoVC8v?=
- =?utf-8?B?THFFUHA1MlVndDlTc0VycllnRkEzM25HQ2MzVDh2L2dubG9ramU4cG54SmI1?=
- =?utf-8?B?a202dXhibWtSL0U2YkZhTmFzNXR6QUFyVE1QN2ZiUkhLNFV0b3hlT05pbTFQ?=
- =?utf-8?B?Qi8yYWJ6WVpTZWFmWE9qL08zM0Jkbm1OQW8xY2pIMDRXQWQ1U1k0NFk1cVZj?=
- =?utf-8?Q?rpCeHa+B8qxFvK9aFX?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2fb90616-98ca-4ace-e872-08df5baf9c6b
-X-MS-Exchange-CrossTenant-AuthSource: DS7PR12MB8371.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 20:03:11.3691 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: E7o8Trs318x0xZjOpom+YIXd9yNG+wFKGr+Y3EvsuiUaqODWDoOImwMxM0qOHcZ7
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR12MB5982
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailman-Approved-At: Thu, 17 Dec 2026 08:05:58 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -155,45 +60,154 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Pages allocated by squashfs_bio_read() may subsequently be inserted
-into cache_mapping as rmappable folios. Use folio_alloc() instead of
-alloc_page().
+[Why]
+dcn35_smu_wait_for_response() and dcn42_smu_wait_for_response() poll the
+SMU response register up to max_retries times. When disable_timeout is
+set, each iteration also does:
 
-Signed-off-by: Zi Yan <ziy@nvidia.com>
-To: Phillip Lougher <phillip@squashfs.org.uk>
-Cc: linux-kernel@vger.kernel.org
+=09if (clk_mgr->base.ctx->dc->debug.disable_timeout)
+=09=09max_retries++;
+=09} while (max_retries--);
+
+The increment cancels the decrement, so the loop only exits when the SMU
+answers. If it never answers, the caller busy-waits in udelay(10)
+forever. disable_timeout is set by default on DCN 3.5, 3.6, 4.2 and 4.2b,
+so this affects production systems, not only debug builds.
+
+Removing the increment alone is not enough. The callers pass 2000000
+retries of 10 us, which is about 20 seconds per wait, and
+dcn35_smu_send_msg_with_param() waits a second time on timeout. This
+value has been in dcn35_smu.c since DCN 3.5 support was added, but it
+never had an effect because the flag cancelled it. It is above the
+10 second hard lockup threshold, and these messages can be sent with
+interrupts disabled. The other DCN SMU helpers (dcn31, dcn314, dcn315
+and dcn316) pass 200000, about 2 seconds.
+
+[How]
+Remove the increment and use the same 200000-retry bound as the other
+DCN SMU helpers. A slow SMU is still waited for. An SMU that does not
+respond now ends the wait, and the send_msg functions take their
+existing timeout paths.
+
+The worst case for one dcn35_smu_send_msg_with_param() call becomes
+about 6 seconds: the wait before sending, the wait after sending, and
+the second wait on timeout.
+
+Fixes: cc6201b773f1 ("drm/amd/display: Add disable timeout option")
+Fixes: bd096a56da7c ("drm/amd/display: Add dcn42 DC resources")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ali Burak Sert <lckt0@protonmail.com>
 ---
- fs/squashfs/block.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/amd/display/dc/clk_mgr/dcn35/dcn35_smu.c | 9 +++------
+ drivers/gpu/drm/amd/display/dc/clk_mgr/dcn42/dcn42_smu.c | 9 +++------
+ 2 files changed, 6 insertions(+), 12 deletions(-)
 
-diff --git a/fs/squashfs/block.c b/fs/squashfs/block.c
-index 2d58501680269..b206b98f4c086 100644
---- a/fs/squashfs/block.c
-+++ b/fs/squashfs/block.c
-@@ -241,8 +241,12 @@ static int squashfs_bio_read(struct super_block *sb, u64 index, int length,
- 		struct page *page;
- 
- 		page = squashfs_get_cache_page(cache_mapping, index);
--		if (!page)
--			page = alloc_page(GFP_NOIO);
-+		if (!page) {
-+			struct folio *folio = folio_alloc(GFP_NOIO, 0);
-+
-+			if (folio)
-+				page = &folio->page;
-+		}
- 
- 		if (!page) {
- 			error = -ENOMEM;
+diff --git a/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn35/dcn35_smu.c b/dri=
+vers/gpu/drm/amd/display/dc/clk_mgr/dcn35/dcn35_smu.c
+index 9d8f81c3d..66bb48c12 100644
+--- a/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn35/dcn35_smu.c
++++ b/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn35/dcn35_smu.c
+@@ -125,9 +125,6 @@ static uint32_t dcn35_smu_wait_for_response(struct clk_=
+mgr_internal *clk_mgr, un
+ =09=09=09msleep(delay_us/1000);
+ =09=09else if (delay_us > 0)
+ =09=09=09udelay(delay_us);
+-
+-=09=09if (clk_mgr->base.ctx->dc->debug.disable_timeout)
+-=09=09=09max_retries++;
+ =09} while (max_retries--);
+=20
+ =09return res_val;
+@@ -139,7 +136,7 @@ static int dcn35_smu_send_msg_with_param(struct clk_mgr=
+_internal *clk_mgr,
+ {
+ =09uint32_t result;
+=20
+-=09result =3D dcn35_smu_wait_for_response(clk_mgr, 10, 2000000);
++=09result =3D dcn35_smu_wait_for_response(clk_mgr, 10, 200000);
+ =09ASSERT(result =3D=3D VBIOSSMC_Result_OK);
+=20
+ =09if (result !=3D VBIOSSMC_Result_OK) {
+@@ -158,7 +155,7 @@ static int dcn35_smu_send_msg_with_param(struct clk_mgr=
+_internal *clk_mgr,
+ =09/* Trigger the message transaction by writing the message ID */
+ =09REG_WRITE(MP1_SMN_C2PMSG_67, msg_id);
+=20
+-=09result =3D dcn35_smu_wait_for_response(clk_mgr, 10, 2000000);
++=09result =3D dcn35_smu_wait_for_response(clk_mgr, 10, 200000);
+=20
+ =09if (result =3D=3D VBIOSSMC_Result_Failed) {
+ =09=09if (msg_id =3D=3D VBIOSSMC_MSG_TransferTableDram2Smu &&
+@@ -173,7 +170,7 @@ static int dcn35_smu_send_msg_with_param(struct clk_mgr=
+_internal *clk_mgr,
+=20
+ =09if (IS_SMU_TIMEOUT(result)) {
+ =09=09ASSERT(0);
+-=09=09result =3D dcn35_smu_wait_for_response(clk_mgr, 10, 2000000);
++=09=09result =3D dcn35_smu_wait_for_response(clk_mgr, 10, 200000);
+ =09=09//dm_helpers_smu_timeout(CTX, msg_id, param, 10 * 200000);
+ =09=09DC_LOG_WARNING("SMU response after wait: %d, msg id =3D %d\n", resul=
+t, msg_id);
+ =09}
+diff --git a/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn42/dcn42_smu.c b/dri=
+vers/gpu/drm/amd/display/dc/clk_mgr/dcn42/dcn42_smu.c
+index 5e8d979f2..7f994a3f5 100644
+--- a/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn42/dcn42_smu.c
++++ b/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn42/dcn42_smu.c
+@@ -117,9 +117,6 @@ static uint32_t dcn42_smu_wait_for_response(struct clk_=
+mgr_internal *clk_mgr,
+ =09=09=09msleep(delay_us/1000);
+ =09=09else if (delay_us > 0)
+ =09=09=09udelay(delay_us);
+-
+-=09=09if (clk_mgr->base.ctx->dc->debug.disable_timeout)
+-=09=09=09max_retries++;
+ =09} while (max_retries--);
+=20
+ =09return res_val;
+@@ -131,7 +128,7 @@ static int dcn42_smu_send_msg_with_param(struct clk_mgr=
+_internal *clk_mgr,
+ {
+ =09uint32_t result;
+=20
+-=09result =3D dcn42_smu_wait_for_response(clk_mgr, 10, 2000000);
++=09result =3D dcn42_smu_wait_for_response(clk_mgr, 10, 200000);
+=20
+ =09if (result !=3D DALSMC_Result_OK) {
+ =09=09DC_LOG_WARNING("SMU response after wait: %d, msg id =3D %d\n", resul=
+t, msg_id);
+@@ -149,7 +146,7 @@ static int dcn42_smu_send_msg_with_param(struct clk_mgr=
+_internal *clk_mgr,
+ =09/* Trigger the message transaction by writing the message ID */
+ =09REG_WRITE(DAL_MSG_REG, msg_id);
+=20
+-=09result =3D dcn42_smu_wait_for_response(clk_mgr, 10, 2000000);
++=09result =3D dcn42_smu_wait_for_response(clk_mgr, 10, 200000);
+=20
+ =09if (result =3D=3D DALSMC_Result_Failed) {
+ =09=09if (msg_id =3D=3D DALSMC_MSG_TransferTableDram2Smu &&
+@@ -162,7 +159,7 @@ static int dcn42_smu_send_msg_with_param(struct clk_mgr=
+_internal *clk_mgr,
+=20
+ =09if (IS_SMU_TIMEOUT(result)) {
+ =09=09ASSERT(0);
+-=09=09result =3D dcn42_smu_wait_for_response(clk_mgr, 10, 2000000);
++=09=09result =3D dcn42_smu_wait_for_response(clk_mgr, 10, 200000);
+ =09=09//dm_helpers_smu_timeout(CTX, msg_id, param, 10 * 200000);
+ =09=09DC_LOG_WARNING("SMU response after wait: %d, msg id =3D %d\n", resul=
+t, msg_id);
+ =09}
 
--- 
-2.53.0
+--=20
+2.56.1
+
+
 
