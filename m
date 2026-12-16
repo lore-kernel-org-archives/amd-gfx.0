@@ -2,82 +2,49 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3592606A326
-	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 09:39:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43C44606A32F
+	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 09:39:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gJt0EJdI
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=FEl+K8ZE
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A13BF112654;
+	by gabe.freedesktop.org (Postfix) with ESMTP id B39B6112658;
 	Wed, 16 Dec 2026 09:39:09 +0000 (UTC)
-Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com
- [209.85.167.198])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 24F5610EDA7
- for <amd-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 21:54:27 +0000 (UTC)
-Received: by mail-oi1-f198.google.com with SMTP id
- 5614622812f47-57ea02bd004so1211129b6e.0
- for <amd-gfx@lists.freedesktop.org>; Tue, 15 Dec 2026 13:54:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797371666; x=1797976466;
- darn=lists.freedesktop.org; 
- h=content-type:cc:to:from:subject:message-id:references:mime-version
- :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=odQUz1mKRGScPpzyaq20nB63JF4cRIEzSWlvF78dM4k=;
- b=gJt0EJdItme8c8AxnOELnfbZN3iHuthj2q7ZmCEVlOmPlfeGKjAPcD/PuKrZ9aVzPJ
- +04C1NzdgGcAUwnbVBQgze6Jzn/kLCSMQlFk6Om9MSoJStANuMYMqh21VTD1xFvJjFqJ
- ZtvEWH2VbGqBtkWYURTW0r7ouCwPjKXaCj4CXpsDGzjrkYUd9I+j7/r7aEh40Tknsim4
- oX84lLRomByiZYT/sTWnMJoFLpTpcVEifrVAuPJOviA5r7E9YqNKVzHDPj9m3hTmphHM
- Gl1nW7+YYhAWB4mMYVcN1LSjGL9CgZ7v7SGIAHSq4Xhc/D3F+wbhSGg1BNIGftfWgY9j
- GAcQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797371666; x=1797976466;
- h=content-type:cc:to:from:subject:message-id:references:mime-version
- :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=odQUz1mKRGScPpzyaq20nB63JF4cRIEzSWlvF78dM4k=;
- b=MbIKBjHrFJSYO4z3iY4lRLlc9bc+eQPhpH/mRf7PP3EKatOmpsrd/gyYreEkU84h2q
- XnMSSgAL/9TfHzRUDHyCPxCLFDmbCgNyOr8NjK5CONc4oKwCE7Tkq3xKhKin6T9/ybII
- 4c5ALJvbQxjgMpApmGoF7+m4evtR0+fhJ/hWL6MvyI9PuHF9awNQzE0JGu7g+UVq+kSy
- GW8VvJirR+5pOGGgh6bbnWpNV2vmIs4U7N61DOiM6d3wtbDwPXiVjRNo6JU32yFrie6o
- VRf5XmCXdahabE2GOKSYZem3jPPnPUv2bPYMhBqQn1AeYMJ1UK4BniKqfofihhbvJZMR
- jF5Q==
-X-Gm-Message-State: AB4q+uFM4G5SCIVrwpzkllqjmMb/2E93wS0hePKS8OwcD0z9JHUW5xxC
- 0I3/HHAtWAPR1OgJTk3bs7O9ve3aDZhl1VQnjXLcBCtsWoBtERMb5WUNH+0wiznyU+hlmH7k8f+
- 8k8co51zqA2BIsHKnJKzPvFn5ETUa1u+yoTG+N8xQuevoJ5JsXu878soWy3Ohy9Mq6pQAMnSJtG
- 7xwQxFijccgl46GQKRP9XDu1/W6kanmXb9ctEHojNcjROCVbqjS2+FDY4B
-X-Received: from jabeh26.prod.google.com ([2002:a05:6638:299a:b0:61f:f104:408])
- (user=dmatlack job=prod-delivery.src-stubby-dispatcher) by
- 2002:a4a:d84e:0:b0:6e5:5dc5:14e8 with SMTP id
- 006d021491bc7-71ff80b15bdmr46666eaf.86.1797371666034; 
- Tue, 15 Dec 2026 13:54:26 -0800 (PST)
-Date: Tue, 15 Dec 2026 21:54:01 +0000
-In-Reply-To: <20261215215406.985352-1-dmatlack@google.com>
+X-Greylist: delayed 104649 seconds by postgrey-1.36 at gabe;
+ Wed, 16 Dec 2026 08:12:24 UTC
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3D3A81124E8;
+ Wed, 16 Dec 2026 08:12:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+ s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=dE
+ dU6nIRLVbGx8g9wSir9oc5EIeQBNMQI7EDNibLCng=; b=FEl+K8ZEhORFNc8G62
+ OSHSVYJ5ISCFWQLYHNyBse/r0jgCw8uc5eh40a57x6MF1pLav95hNEBA4MEIjddW
+ QsZFwfLwzP/gw7sw66lhOjX4x6rid84WLT3iGVAT//vF4UHXh7VgDDYYZ37pHt8F
+ RuAlG7GuXplpihhwrXu9V4C44=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+ by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id
+ _____wD33x3RRyJriTJhPA--.61231S2; 
+ Wed, 16 Dec 2026 16:12:02 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: Alex Deucher <alexander.deucher@amd.com>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: Emily Deng <Emily.Deng@amd.com>, amd-gfx@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Subject: [PATCH v3 1/2] drm/amdgpu: bound SR-IOV mailbox ACK clear poll on
+ disconnect
+Date: Wed, 16 Dec 2026 16:11:58 +0800
+Message-ID: <20261216081159.412983-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-References: <20261215215406.985352-1-dmatlack@google.com>
-X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261215215406.985352-16-dmatlack@google.com>
-Subject: [PATCH v3 15/20] PCI: Save ACS state in the saved config store
-From: David Matlack <dmatlack@google.com>
-To: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
- linux-pci@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
- linux-scsi@vger.kernel.org, liveupdate@lists.linux.dev
-Cc: Alexander Graf <graf@amazon.com>, Alex Deucher <alexander.deucher@amd.com>,
- Alex Williamson <alex@shazbot.org>, Bjorn Helgaas <bhelgaas@google.com>, 
- "=?UTF-8?q?Christian=20K=C3=B6nig?=" <christian.koenig@amd.com>,
- David Airlie <airlied@gmail.com>, David Matlack <dmatlack@google.com>, 
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
- Jason Gunthorpe <jgg@nvidia.com>, 
- Jonathan Corbet <corbet@lwn.net>, Josh Hilke <jrhilke@google.com>,
- Kenneth Feng <kenneth.feng@amd.com>, 
- Lukas Wunner <lukas@wunner.de>, "Martin K. Petersen" <mkp@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, "Oliver O'Halloran" <oohall@gmail.com>,
- Pasha Tatashin <pasha.tatashin@soleen.com>, 
- Pasha Tatashin <tatashin@kernel.org>, Pratyush Yadav <pratyush@kernel.org>, 
- Randy Dunlap <rdunlap@infradead.org>, Samiullah Khawaja <skhawaja@google.com>, 
- Shuah Khan <skhan@linuxfoundation.org>, Simona Vetter <simona@ffwll.ch>, 
- Sourabh Jain <sourabhjain@linux.ibm.com>, Vipin Sharma <vipinsh@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID: _____wD33x3RRyJriTJhPA--.61231S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxtFWxXw1UGFy7GFyDWF4xtFb_yoW3ZrW7pF
+ W8Wa98tFWDZF17W3WFq3WDZr1ay3yxX3yxtw1akryDWa45Zr9Ivr95Jw10vF97WrZ7CF4x
+ AFZrWa95ua1qvaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+ 9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jbtxhUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7hRqumsiR9TdUQAA38
 X-Mailman-Approved-At: Wed, 16 Dec 2026 09:39:08 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -89,304 +56,235 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-26.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Save and restore the ACS Control register and the ACS Egress Control
-Vector through the per-device saved config store instead of a private
-pci_cap_saved_state buffer.
+Both xgpu_ai_mailbox_trans_msg() and xgpu_nv_mailbox_trans_msg() clear
+TRN_MSG_VALID and spin in an unbounded while (trn) loop until
+TRN_MSG_ACK deasserts. When the PCIe device is hot-unplugged, register
+reads return 0xff so trn stays asserted, hanging teardown callers such
+as amdgpu_virt_request_full_gpu(adev, false) and any bad-page work
+synchronously canceled during device removal. xgpu_ai_mailbox_trans_msg()
+has no early exit on disconnect or timeout at all, and
+xgpu_nv_mailbox_trans_msg() only exits on 0xFFFFFFFF in RCV_DW0 or
+IDH_RAS_ERROR_DETECTED, which fails if the PF leaves TRN_MSG_ACK
+asserted while the device is still responsive or if RCV_DW0 differs.
 
-Rename pci_allocate_acs_save_buffer() to pci_reserve_acs_state(), to
-match pci_save_acs_state() and pci_restore_acs_state().
+Split the pre-send ACK-clear wait into
+xgpu_{ai,nv}_mailbox_wait_ack_clear() and the transmit/poll_ack() step
+into xgpu_{ai,nv}_mailbox_send_msg() while keeping
+xgpu_{ai,nv}_mailbox_trans_msg() invoking both for .trans_msg and
+ready_to_reset(). In wait_ack_clear(), exit immediately with -ENODEV when
+pci_dev_is_disconnected(adev->pdev) is true and bound the ACK-clear wait
+with AI/NV_MAILBOX_POLL_ACK_TIMEDOUT returning -ETIME (matching other
+mailbox timeouts and avoiding AMDGPU_RETRY_SRIOV_RESET() retries). Abort
+xgpu_{ai,nv}_send_access_requests*() early on -ENODEV or -ETIME from
+wait_ack_clear() while preserving the existing post-send poll_ack()
+"continue" fallback.
 
-Factor the test for whether a device has saved ACS state into
-pci_acs_has_saved_state(), shared by pci_save_acs_state() and
-pci_restore_acs_state(). pci_restore_acs_state() still configures ACS
-from scratch with pci_enable_acs() when there is no saved state. Treat
-the state as saved only if ACS Control was reserved: the reservation is
-refused if the capability runs past the end of configuration space, not
-only if the store could not be allocated.
+Found by LLM-assisted static analysis.
+Compile-tested only on x86_64; not tested on real hardware.
 
-Reserve the Egress Control Vector using the size the device reports in
-its HwInit ACS Capability register during setup, as the save buffer was
-sized before, and reserve it together with ACS Control, which it
-directly follows, so that either both are saved or neither is. When
-saving or restoring the vector, take its size from the saved copy of the
-ACS Capability register, which shares a DWORD with ACS Control and so is
-saved along with it, rather than from the save buffer's size. Limit that
-size to the DWORDs that were reserved, since a device that was
-surprise-removed reads as all ones when it is saved.
-
-pci_liveupdate_adopt_acs() checked for the ACS save buffer to make sure
-adopted controls would survive a later reset. Check that ACS Control is
-reserved instead, and say "save state" rather than "save buffer" in its
-panic message.
-
-The message for a failure to allocate the ACS save buffer goes away. A
-failure to allocate the store is reported once during device setup
-instead.
-
-No other functional change intended.
-
-Signed-off-by: David Matlack <dmatlack@google.com>
+Fixes: 48527e5296ed ("drm/amdgpu: refactoring mailbox to fix TDR handshake bugs(v2)")
+Fixes: 3636169cc0e1 ("drm/amdgpu: Add SRIOV mailbox backend for Navi1x")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
 ---
- drivers/pci/liveupdate.c |  17 +++---
- drivers/pci/pci.c        | 128 +++++++++++++++++++++------------------
- 2 files changed, 77 insertions(+), 68 deletions(-)
+v2 -> v3:
+- Return -ETIME instead of -ETIMEDOUT on TRN_MSG_ACK clear timeout,
+  matching all other mailbox timeouts and avoiding
+  AMDGPU_RETRY_SRIOV_RESET() retries (Emily Deng).
+- Split xgpu_{ai,nv}_mailbox_wait_ack_clear() and
+  xgpu_{ai,nv}_mailbox_send_msg() so xgpu_{ai,nv}_send_access_requests*()
+  aborts early on pre-send -ENODEV or -ETIME without altering the
+  existing post-send poll_ack() "continue" fallback (Emily Deng).
 
-diff --git a/drivers/pci/liveupdate.c b/drivers/pci/liveupdate.c
-index d99d2eb4e2ad..38b717d9da47 100644
---- a/drivers/pci/liveupdate.c
-+++ b/drivers/pci/liveupdate.c
-@@ -879,8 +879,9 @@ EXPORT_SYMBOL_GPL(pci_liveupdate_finish);
-  * pci_bus_add_device(), so they are reapplied by pci_restore_state() if the
-  * device is subsequently reset.
-  *
-- * Panics if the device has an ACS capability but no ACS save buffer, since the
-- * adopted controls would be lost on the first reset.
-+ * Panics if the device has an ACS capability but its ACS Control register is
-+ * not saved, e.g. because its saved config store could not be allocated, since
-+ * the adopted controls would be lost on the first reset.
-  *
-  * Return: 0 if the ACS controls were adopted, or -EINVAL if the device was not
-  * preserved.
-@@ -907,14 +908,10 @@ int pci_liveupdate_adopt_acs(struct pci_dev *dev)
- 	if (pci_need_dev_specific_enable_acs(dev))
- 		pci_warn(dev, "Ignoring device-specific ACS quirk, adopting ACS controls from previous kernel\n");
- 
--	/*
--	 * The adopted controls must be captured in the ACS save buffer so that
--	 * they are reapplied if the device is later reset. Without it, e.g.
--	 * because it could not be allocated, the first reset would silently
--	 * drop them.
--	 */
--	if (dev->acs_cap && !pci_find_saved_ext_cap(dev, PCI_EXT_CAP_ID_ACS))
--		panic("%s: No ACS save buffer for preserved device\n",
-+	/* Without saved ACS state, a reset would drop the adopted controls */
-+	if (dev->acs_cap &&
-+	    !pci_saved_config_reserved(dev, dev->acs_cap + PCI_ACS_CTRL))
-+		panic("%s: No ACS save state for preserved device\n",
- 		      pci_name(dev));
- 
- 	return 0;
-diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
-index 718a971dbfb3..f1f204e04aac 100644
---- a/drivers/pci/pci.c
-+++ b/drivers/pci/pci.c
-@@ -1024,51 +1024,75 @@ static void pci_std_enable_acs(struct pci_dev *dev, struct pci_acs *caps)
+v2: https://lore.kernel.org/r/20261215030755.276310-1-zihengw03@163.com
+v1: https://lore.kernel.org/r/20261214132647.227888-1-zihengw03@163.com
+ drivers/gpu/drm/amd/amdgpu/mxgpu_ai.c | 47 +++++++++++++++++++++++----
+ drivers/gpu/drm/amd/amdgpu/mxgpu_nv.c | 43 +++++++++++++++++++++---
+ 2 files changed, 78 insertions(+), 12 deletions(-)
+
+diff --git a/drivers/gpu/drm/amd/amdgpu/mxgpu_ai.c b/drivers/gpu/drm/amd/amdgpu/mxgpu_ai.c
+index e9e3bf792..fe36e1f52 100644
+--- a/drivers/gpu/drm/amd/amdgpu/mxgpu_ai.c
++++ b/drivers/gpu/drm/amd/amdgpu/mxgpu_ai.c
+@@ -126,27 +126,44 @@ static int xgpu_ai_poll_msg(struct amdgpu_device *adev, enum idh_event event)
+ 	return -ETIME;
  }
  
- /*
-- * Layout of the ACS save buffer. @ecv holds the ACS Egress Control Vector, if
-- * implemented, and is sized by pci_allocate_acs_save_buffer().
-+ * Return the number of DWORDs in the ACS Egress Control Vector described by
-+ * the ACS Capability register @cap, or 0 if the device does not implement P2P
-+ * Egress Control. The Egress Control Vector Size (PCI_ACS_EGRESS_BITS) is the
-+ * upper byte of the ACS Capability register.
-  */
--struct pci_acs_saved_state {
--	u16 ctrl;
--	u32 ecv[];
--};
--
--/*
-- * Return the number of DWORDs in the ACS Egress Control Vector, or 0 if the
-- * device does not implement P2P Egress Control. The Egress Control Vector
-- * Size is HwInit, so it is read directly from the ACS Capability register.
-- */
--static unsigned int pci_acs_ecv_dwords(struct pci_dev *dev, int pos)
-+static unsigned int pci_acs_ecv_dwords(u16 cap)
+-static int xgpu_ai_mailbox_trans_msg (struct amdgpu_device *adev,
+-	      enum idh_request req, u32 data1, u32 data2, u32 data3)
++static int xgpu_ai_mailbox_wait_ack_clear(struct amdgpu_device *adev)
  {
- 	unsigned int bits;
--	u16 cap;
--	u8 size;
+-	u32 reg;
+-	int r;
++	unsigned long end = jiffies + msecs_to_jiffies(AI_MAILBOX_POLL_ACK_TIMEDOUT);
+ 	uint8_t trn;
  
--	pci_read_config_word(dev, pos + PCI_ACS_CAP, &cap);
- 	if (!(cap & PCI_ACS_EC))
- 		return 0;
- 
- 	/* An Egress Control Vector Size of 0 means 256 bits */
--	pci_read_config_byte(dev, pos + PCI_ACS_EGRESS_BITS, &size);
--	bits = size ?: 256;
-+	bits = (cap >> 8) ?: 256;
- 
- 	return DIV_ROUND_UP(bits, 32);
- }
- 
- /*
-- * Return the number of Egress Control Vector DWORDs held in @save_state, as
-- * sized by pci_allocate_acs_save_buffer().
-+ * Return the number of DWORDs in the saved ACS Egress Control Vector. The ACS
-+ * Capability register shares a DWORD with the ACS Control register, so it is
-+ * saved along with it.
-+ *
-+ * The saved ACS Capability register can describe a larger vector than was
-+ * reserved, e.g. if the device was surprise-removed and read as all ones when
-+ * it was saved, so stop at the first DWORD that is not reserved.
-  */
--static unsigned int
--pci_acs_saved_ecv_dwords(struct pci_cap_saved_state *save_state)
-+static unsigned int pci_acs_saved_ecv_dwords(struct pci_dev *dev)
- {
--	return (save_state->cap.size -
--		offsetof(struct pci_acs_saved_state, ecv)) / sizeof(u32);
-+	u16 cap = pci_saved_config_get_word(dev, dev->acs_cap + PCI_ACS_CAP);
-+	unsigned int pos = dev->acs_cap + PCI_ACS_EGRESS_CTL_V;
-+	unsigned int dwords = pci_acs_ecv_dwords(cap);
-+	unsigned int i;
+ 	/* IMPORTANT:
+ 	 * clear TRN_MSG_VALID valid to clear host's RCV_MSG_ACK
+ 	 * and with host's RCV_MSG_ACK cleared hw automatically clear host's RCV_MSG_ACK
+ 	 * which lead to VF's TRN_MSG_ACK cleared, otherwise below xgpu_ai_poll_ack()
+-	 * will return immediatly
++	 * will return immediately
+ 	 */
+ 	do {
++		if (pci_dev_is_disconnected(adev->pdev))
++			return -ENODEV;
 +
-+	for (i = 0; i < dwords; i++) {
-+		if (!pci_saved_config_reserved(dev, pos + i * sizeof(u32)))
-+			break;
-+	}
+ 		xgpu_ai_mailbox_set_valid(adev, false);
+ 		trn = xgpu_ai_peek_ack(adev);
+ 		if (trn) {
++			if (time_after(jiffies, end)) {
++				dev_err(adev->dev,
++					"TRN_MSG_ACK did not clear in %d msec\n",
++					AI_MAILBOX_POLL_ACK_TIMEDOUT);
++				return -ETIME;
++			}
+ 			dev_err_ratelimited(adev->dev, "trn=%x ACK should not assert! wait again !\n", trn);
+ 			msleep(1);
+ 		}
+-	} while(trn);
++	} while (trn);
 +
-+	return i;
- }
- 
--static void pci_allocate_acs_save_buffer(struct pci_dev *dev)
-+/*
-+ * Return true if the ACS Control register and Egress Control Vector are saved
-+ * and restored, false if ACS has to be configured from scratch on restore.
-+ */
-+static bool pci_acs_has_saved_state(struct pci_dev *dev)
- {
--	size_t size;
-+	if (!dev->acs_cap)
-+		return false;
-+
-+	/* See pci_reserve_acs_state() */
-+	if (pci_need_dev_specific_enable_acs(dev) &&
-+	    !pci_liveupdate_was_incoming(dev))
-+		return false;
-+
-+	/*
-+	 * The reservation fails if the store could not be allocated, or if the
-+	 * capability runs past the end of configuration space. Configure ACS
-+	 * from scratch then, rather than leave it disabled.
-+	 */
-+	return pci_saved_config_reserved(dev, dev->acs_cap + PCI_ACS_CTRL);
++	return 0;
 +}
 +
-+static void pci_reserve_acs_state(struct pci_dev *dev)
++static int xgpu_ai_mailbox_send_msg(struct amdgpu_device *adev,
++				    enum idh_request req, u32 data1,
++				    u32 data2, u32 data3)
 +{
-+	unsigned int dwords;
- 	int pos;
-+	u16 cap;
++	u32 reg;
++	int r;
  
- 	/*
- 	 * Devices that rely on device-specific quirks to enable an ACS
-@@ -1091,10 +1115,16 @@ static void pci_allocate_acs_save_buffer(struct pci_dev *dev)
- 	if (!pos)
- 		return;
+ 	reg = RREG32_NO_KIQ(SOC15_REG_OFFSET(NBIO, 0,
+ 					     mmBIF_BX_PF0_MAILBOX_MSGBUF_TRN_DW0));
+@@ -173,12 +190,28 @@ static int xgpu_ai_mailbox_trans_msg (struct amdgpu_device *adev,
+ 	return r;
+ }
  
--	size = struct_size_t(struct pci_acs_saved_state, ecv,
--			     pci_acs_ecv_dwords(dev, pos));
--	if (pci_add_ext_cap_save_buffer(dev, PCI_EXT_CAP_ID_ACS, size))
--		pci_err(dev, "unable to allocate suspend buffer for ACS\n");
-+	pci_read_config_word(dev, pos + PCI_ACS_CAP, &cap);
-+	dwords = pci_acs_ecv_dwords(cap);
++static int xgpu_ai_mailbox_trans_msg(struct amdgpu_device *adev,
++				     enum idh_request req, u32 data1,
++				     u32 data2, u32 data3)
++{
++	int r = xgpu_ai_mailbox_wait_ack_clear(adev);
 +
-+	/*
-+	 * The Egress Control Vector directly follows ACS Control. Reserve both
-+	 * at once, so that either both are saved or neither is, and
-+	 * pci_acs_has_saved_state() need only check ACS Control.
-+	 */
-+	pci_saved_config_reserve(dev, pos + PCI_ACS_CTRL,
-+				 sizeof(u16) + dwords * sizeof(u32));
++	if (r)
++		return r;
++
++	return xgpu_ai_mailbox_send_msg(adev, req, data1, data2, data3);
++}
++
+ static int xgpu_ai_send_access_requests(struct amdgpu_device *adev,
+ 					enum idh_request req)
+ {
+ 	int r;
+ 
+-	xgpu_ai_mailbox_trans_msg(adev, req, 0, 0, 0);
++	r = xgpu_ai_mailbox_wait_ack_clear(adev);
++	if (r == -ENODEV || r == -ETIME)
++		return r;
++
++	xgpu_ai_mailbox_send_msg(adev, req, 0, 0, 0);
+ 
+ 	/* start to check msg if request is idh_req_gpu_init_access */
+ 	if (req == IDH_REQ_GPU_INIT_ACCESS ||
+diff --git a/drivers/gpu/drm/amd/amdgpu/mxgpu_nv.c b/drivers/gpu/drm/amd/amdgpu/mxgpu_nv.c
+index f6e99b07c..cd0d71737 100644
+--- a/drivers/gpu/drm/amd/amdgpu/mxgpu_nv.c
++++ b/drivers/gpu/drm/amd/amdgpu/mxgpu_nv.c
+@@ -151,30 +151,47 @@ static int xgpu_nv_poll_msg(struct amdgpu_device *adev, enum idh_event event)
+ 	return -ETIME;
  }
  
- /**
-@@ -1106,27 +1136,18 @@ static void pci_allocate_acs_save_buffer(struct pci_dev *dev)
-  */
- static void pci_save_acs_state(struct pci_dev *dev)
+-static int xgpu_nv_mailbox_trans_msg(struct amdgpu_device *adev,
+-	      enum idh_request req, u32 data1, u32 data2, u32 data3)
++static int xgpu_nv_mailbox_wait_ack_clear(struct amdgpu_device *adev)
  {
--	struct pci_cap_saved_state *save_state;
--	struct pci_acs_saved_state *acs;
- 	unsigned int i, dwords;
- 	int ecv_pos;
+-	int r;
++	unsigned long end = jiffies + msecs_to_jiffies(NV_MAILBOX_POLL_ACK_TIMEDOUT);
+ 	uint8_t trn;
  
--	if (!dev->acs_cap)
--		return;
--
--	save_state = pci_find_saved_ext_cap(dev, PCI_EXT_CAP_ID_ACS);
--	if (!save_state)
-+	if (!pci_acs_has_saved_state(dev))
- 		return;
- 
--	acs = (struct pci_acs_saved_state *)save_state->cap.data;
--
--	pci_read_config_word(dev, dev->acs_cap + PCI_ACS_CTRL, &acs->ctrl);
-+	pci_saved_config_save_word(dev, dev->acs_cap + PCI_ACS_CTRL);
- 
- 	ecv_pos = dev->acs_cap + PCI_ACS_EGRESS_CTL_V;
--	dwords = pci_acs_saved_ecv_dwords(save_state);
-+	dwords = pci_acs_saved_ecv_dwords(dev);
- 	for (i = 0; i < dwords; i++)
--		pci_read_config_dword(dev, ecv_pos + i * sizeof(u32),
--				      &acs->ecv[i]);
-+		pci_saved_config_save_dword(dev, ecv_pos + i * sizeof(u32));
- }
- 
- /**
-@@ -1136,38 +1157,30 @@ static void pci_save_acs_state(struct pci_dev *dev)
-  */
- static void pci_restore_acs_state(struct pci_dev *dev)
- {
--	struct pci_cap_saved_state *save_state = NULL;
--	struct pci_acs_saved_state *acs;
- 	unsigned int i, dwords;
- 	int ecv_pos;
- 
--	if (dev->acs_cap)
--		save_state = pci_find_saved_ext_cap(dev, PCI_EXT_CAP_ID_ACS);
--
- 	/*
- 	 * Configure ACS from scratch for devices that have no saved ACS state,
- 	 * e.g. devices that rely on device-specific quirks to enable an ACS
--	 * equivalent (see pci_allocate_acs_save_buffer()).
-+	 * equivalent (see pci_reserve_acs_state()).
+ 	/* IMPORTANT:
+ 	 * clear TRN_MSG_VALID valid to clear host's RCV_MSG_ACK
+ 	 * and with host's RCV_MSG_ACK cleared hw automatically clear host's RCV_MSG_ACK
+ 	 * which lead to VF's TRN_MSG_ACK cleared, otherwise below xgpu_nv_poll_ack()
+-	 * will return immediatly
++	 * will return immediately
  	 */
--	if (!save_state) {
-+	if (!pci_acs_has_saved_state(dev)) {
- 		pci_enable_acs(dev);
- 		return;
+ 	do {
++		if (pci_dev_is_disconnected(adev->pdev))
++			return -ENODEV;
++
+ 		if (xgpu_nv_rcvd_ras_intr(adev))
+ 			return -EBUSY;
+ 
+ 		xgpu_nv_mailbox_set_valid(adev, false);
+ 		trn = xgpu_nv_peek_ack(adev);
+ 		if (trn) {
++			if (time_after(jiffies, end)) {
++				dev_err(adev->dev,
++					"TRN_MSG_ACK did not clear in %d msec\n",
++					NV_MAILBOX_POLL_ACK_TIMEDOUT);
++				return -ETIME;
++			}
+ 			dev_err_ratelimited(adev->dev, "trn=%x ACK should not assert! wait again !\n", trn);
+ 			msleep(1);
+ 		}
+ 	} while (trn);
+ 
++	return 0;
++}
++
++static int xgpu_nv_mailbox_send_msg(struct amdgpu_device *adev,
++				    enum idh_request req, u32 data1,
++				    u32 data2, u32 data3)
++{
++	int r;
++
+ 	dev_dbg(adev->dev, "trans_msg req = 0x%x, data1 = 0x%x\n", req, data1);
+ 	WREG32_NO_KIQ(mmMAILBOX_MSGBUF_TRN_DW0, req);
+ 	WREG32_NO_KIQ(mmMAILBOX_MSGBUF_TRN_DW1, data1);
+@@ -192,6 +209,18 @@ static int xgpu_nv_mailbox_trans_msg(struct amdgpu_device *adev,
+ 	return r;
+ }
+ 
++static int xgpu_nv_mailbox_trans_msg(struct amdgpu_device *adev,
++				     enum idh_request req, u32 data1,
++				     u32 data2, u32 data3)
++{
++	int r = xgpu_nv_mailbox_wait_ack_clear(adev);
++
++	if (r)
++		return r;
++
++	return xgpu_nv_mailbox_send_msg(adev, req, data1, data2, data3);
++}
++
+ static int xgpu_nv_send_access_requests_with_param(struct amdgpu_device *adev,
+ 			enum idh_request req, u32 data1, u32 data2, u32 data3)
+ {
+@@ -207,7 +236,11 @@ static int xgpu_nv_send_access_requests_with_param(struct amdgpu_device *adev,
+ 		goto out;
  	}
  
--	acs = (struct pci_acs_saved_state *)save_state->cap.data;
--
- 	/*
- 	 * Restore the Egress Control Vector before the ACS Control register.
- 	 * The vector resets to zero, so enabling P2P Egress Control first
- 	 * would briefly apply the reset vector instead of the saved one.
- 	 */
- 	ecv_pos = dev->acs_cap + PCI_ACS_EGRESS_CTL_V;
--	dwords = pci_acs_saved_ecv_dwords(save_state);
-+	dwords = pci_acs_saved_ecv_dwords(dev);
- 	for (i = 0; i < dwords; i++)
--		pci_write_config_dword(dev, ecv_pos + i * sizeof(u32),
--				       acs->ecv[i]);
-+		pci_saved_config_restore_dword(dev, ecv_pos + i * sizeof(u32));
- 
--	pci_write_config_word(dev, dev->acs_cap + PCI_ACS_CTRL, acs->ctrl);
-+	pci_saved_config_restore_word(dev, dev->acs_cap + PCI_ACS_CTRL);
- }
- 
- /**
-@@ -3783,8 +3796,7 @@ void pci_allocate_cap_save_buffers(struct pci_dev *dev)
- 	pci_reserve_pcix_state(dev);
- 	pci_reserve_ltr_state(dev);
- 	pci_reserve_aspm_l1ss_state(dev);
--
--	pci_allocate_acs_save_buffer(dev);
-+	pci_reserve_acs_state(dev);
- 	pci_allocate_vc_save_buffers(dev);
- }
- 
+-	r = xgpu_nv_mailbox_trans_msg(adev, req, data1, data2, data3);
++	r = xgpu_nv_mailbox_wait_ack_clear(adev);
++	if (r == -ENODEV || r == -ETIME)
++		goto out;
++	if (!r)
++		r = xgpu_nv_mailbox_send_msg(adev, req, data1, data2, data3);
+ 	if (r == -EBUSY) {
+ 		dev_warn(adev->dev, "Ras interrupt detected, dropping request 0x%x\n", req);
+ 		goto out;
+
+base-commit: 64181d5f84b51a3f80b7667ae468891de18a5eb9
 -- 
-2.98.0.rc1.299.g237ac43ce3-goog
+2.43.0
 
