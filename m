@@ -2,69 +2,69 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1986606A322
-	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 07:27:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1D49606A31F
+	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 07:27:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k3gQJ71D
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qv1Z4+GG
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 60CB311245E;
-	Wed, 16 Dec 2026 07:27:47 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0492A112468;
+	Wed, 16 Dec 2026 07:27:50 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2965D11245D;
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 73F08112465;
  Wed, 16 Dec 2026 07:27:41 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id ED56F44F9F;
- Wed, 16 Dec 2026 07:27:40 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 55C86429FF;
+ Wed, 16 Dec 2026 07:27:41 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1797406060;
- b=FX02me6WqL+UyBIr1pWXgoKmSXha89+VaJFAeKptW40P/vV7zJCYcjVYOQ9K93g+quzo
- Sn6Rm4iMXbsWrcxqiLBiMSdAz0ies/lQD3ejQx4T55zSjX3Fs8XuvJxfVlan1ZQE6Md4I
- V9PARRHxqTtflzG6yskDxd7Abse+K0ziZ5kXUlDg7M4yysXIXzLT1OsKv4Kv0/cpUb4kS
- JFtf/i2rrQBDp5qzwxFGGtgtn0IMXOV1VA6IWBOv/lb1fJSfsczYNwX39dT4hznd2HMTL
- slAV/bVIuXBBrUX/ry4b2PMR//QnXztqLlcjCsioFIdj7pKdPG26nUg8H4XR302d11Q==
+ t=1797406061;
+ b=EcplQ/4gHUyikDn3U00WwcbMhwROY1XC1y1f5Jljcetp0+e4Ec66XLzdhgr3to5x5Ias
+ NSLNgDfboFMSL0KXQDvhjnEeicbvSg77ANxNXynzvSNl5/feYGjY2fVdCbMNg8IY4mS7B
+ MPdyxXKzgNO8ud+AgPpBTx+nDc1LU2r4WDz/DFwdXknEOm316tgp0/Mf/UnCZSlTRV401
+ WeVo3Xltoc5a+f289jNOpHAA9uzgqHdPTCCnhkyNB12/PHfj+7T+wvnImASi7N5Ppri+K
+ q/k+thqiTu1eskhRddD+9JAI2ba9XMrLK9QNYL9LioWSD7gG3hqZXxKOMyXutlZNy+A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1797406060;
+ c=relaxed/relaxed; t=1797406061;
  h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
  Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
  X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
  X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=0TLRSpnotRlfayi/3zNiAuU6mBXVtMmKx+GkHrpuzkc=;
- b=151VYFTyQBu8Mf37+ukv5R5vChFJi/2PJltAwPElrjwsFRhkgSiN4HoGvV62hPq6/W5m
- s+21oA6qqZ1Fdux3hd4P8gcUlV82EQkxX02XyMb7EQIPuxJmoBxhZICWP7m/LeUaYI90Z
- B8URasNo3QH1Axra55zTqQ0d9CXm4gc0jaiy2p0Iwc3Js6o+6MwaUy9rWTv5P3BxwHz06
- KuJaqyr7KKCDt6JtfEoJI/uEFdUXQ7G+vdK6d9Bml23GvqE4La1Yh3wqFovGxOpNXUsqb
- IziESxDGzeuhWzdT9AThvWfRC1vRXaNYz6mMmQhCXWHfEwbpNKZprcPcb0Rh/R9VJcg==
+ bh=z/XAcLle0ljvqEfG/28gc9Z3znq3ghHRbGMJpVJvU38=;
+ b=VMnYIKc+d5nrHZ2rxpF1jOUv3cIBgdRks4HAZnA+kzjarzn2SIT/GE9arWgafw4c0PH0
+ mW2rjlIY+yLig7P5rWdgsfxtaOTjMXC48pX4pfjoGvi4uPl0M14Kc1Id3eNSUIeL3OKlv
+ +MSIzdSYVIausLSvXmI2qO8vnVwIGbLh5IX+tigvkj+DfDVbUZXQpaQKviaGBN9GpakWe
+ zczqynb6kuWcE0R/HI0YQ4vRqqg0E8d3//jWp8p+kQpGKZpy8hZE+NqD2W7iaS2F548Zy
+ EQQhUBr6A0WO28qLT9CCkUMo6d0+YHfXZ/Jcs4CvZ0DIZwt1sNH6/u+x/QUdkzOjCCw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
  arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 30D521F01565;
+ by smtp.kernel.org (Postfix) with ESMTPS id 9948A1F0156A;
  Wed, 16 Dec 2026 07:27:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797406060;
- bh=0TLRSpnotRlfayi/3zNiAuU6mBXVtMmKx+GkHrpuzkc=;
+ s=k20260515; t=1797406061;
+ bh=z/XAcLle0ljvqEfG/28gc9Z3znq3ghHRbGMJpVJvU38=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=k3gQJ71DsgclN6YCTyAqQYDASDzDryZsmb4/HZu/ufkAgqgpbmSbb18H1C/Q/nO1A
- rZ+lQyPUetXiPJvRRdG4GEXT/gBOtFuxep7TeW+r+NNtgOdUcht5NiAloS0rtBdOu8
- 7A8WgxJ5x/H5MkY8aDxqlBScC/a07xw63TvQ4R3EnVCOCk6iMNnT5tmwNm1ltbneGd
- MYy+KlFHBXFcR4L5uu2yWS+bnvDUMCORYxoZk0PUM/Kl5U9qLfleOD77/X/I/EmBfg
- VMiKz7/C+Em1m0HWwhFozuHlb1VYHh85roy3cbsFOe5eWD3LInK4jVp1/ljH7FgcRN
- U5PG5YLPxxL2A==
+ b=Qv1Z4+GGmtZyu3IUUPalGVe1Oo4XLMVm/N+yPDsNvW999MH7cIxDrcKvq9uUFeV4i
+ BHYsPSjnr5f275POvB0ZCnxZkWlNkMeL+O70Mx6B/HZYR7HNZHaJczVPcm842ZwlB+
+ e64lYh79S7/7LjtY8X9TPO225ux9rD9udGRm22C3Ps2tyFBmbbIT568hdzX/U3CGt1
+ f4Fucx9lIkE6k2a1twMnbl/A83ppqFGh6f36FM8K2dfbTl3l2YJ5t/xz0z0F250iom
+ mMToe2GZjTB+1DMZuZ3vDIrG3rcBI6aputQQoQV3hFmNvlC1XBhDX7xmV3cD3jXLWI
+ lnK1LA+mhp/2A==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id B644054542;
- Wed, 16 Dec 2026 07:27:39 +0000 (UTC)
+ by lkml.kernel.org (Postfix) with ESMTP id 2AB4A5454F;
+ Wed, 16 Dec 2026 07:27:40 +0000 (UTC)
 From: =?utf-8?q?Eren_=C3=96zen_via_B4_Relay?=
  <devnull+erenozen.protonmail.com@kernel.org>
-Date: Wed, 16 Dec 2026 10:26:52 +0300
-Subject: [PATCH v3 1/3] drm/amd/display: Initialize FRL status polling work
- once at DM init
+Date: Wed, 16 Dec 2026 10:26:54 +0300
+Subject: [PATCH v3 3/3] drm/amd/display: Test connector init with FRL
+ status polling pending
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261216-frl-polling-wq-teardown-v3-1-b874cd1bc668@protonmail.com>
+Message-Id: <20261216-frl-polling-wq-teardown-v3-3-b874cd1bc668@protonmail.com>
 References: <20261216-frl-polling-wq-teardown-v3-0-b874cd1bc668@protonmail.com>
 In-Reply-To: <20261216-frl-polling-wq-teardown-v3-0-b874cd1bc668@protonmail.com>
 To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>, 
@@ -81,11 +81,11 @@ Cc: Wayne Lin <Wayne.Lin@amd.com>,
  linux-kernel@vger.kernel.org, 
  =?utf-8?q?Eren_=C3=96zen?= <erenozen@protonmail.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797406057; l=3221;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797406057; l=3445;
  i=erenozen@protonmail.com; s=20261110; h=from:subject:message-id;
- bh=ZDuJDCaaiYanGH5EbO8K8dMIErBpmVHk331FUERieRs=;
- b=GlVtKlEevsh8KsaO61uQGVtIJCqccfw2jGttm2d113GdvlPirflQmCVVNkgXvmxyofK43wwvw
- AQvZ7zNsyrbBEJ7YKb2lgT8G+OBdifPLj0bkQktTO2ppq9DQKMIWlpa
+ bh=0HlNBuhkkdRYrqLwwsBvDpTvW/JCEvHgETdYzdI/gdw=;
+ b=8ZUrNK8o1gwvOWSoxhKPvQTZ+hP28xGCdGP1IWrMnKkJ5ec6Q8q6DtYdhSyuVvDt+CmNkwXZb
+ plYWa7AK7g4Dh4nOT+IU/4vaYsXFIt7Rn3XeMQNlEGm5lIRjc5BDBpl
 X-Developer-Key: i=erenozen@protonmail.com; a=ed25519;
  pk=tPAwfVmIbYF3QziJ3LcoTIZDU12BsjVK+EkAB9nN1gA=
 X-Endpoint-Received: by B4 Relay for erenozen@protonmail.com/20261110 with
@@ -112,66 +112,78 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Eren Özen <erenozen@protonmail.com>
 
-hdmi_frl_status_polling_work is a single delayed work item shared by the
-whole display manager, but it is initialized from
-amdgpu_dm_connector_init_helper(), which runs once for every connector.
-That helper is also called at runtime from dm_dp_add_mst_connector()
-when a DisplayPort MST branch device is plugged in. If an HDMI FRL
-stream is active at that moment, the polling work is queued and
-re-arming itself every 200ms, and INIT_DELAYED_WORK() on it
-reinitializes the timer and work entry of a pending item, which can
-corrupt the timer and workqueue state.
+Add a KUnit test for the problem fixed by "drm/amd/display: Initialize
+FRL status polling work once at DM init". When an MST branch device is
+plugged in, amdgpu_dm_connector_init_helper() runs for each new
+connector while the display manager's FRL status polling work may be
+pending, and it must not re-initialize that work.
 
-The work item belongs to the display manager, not to a connector, so
-initialize it, along with its polling delay, once in amdgpu_dm_init()
-next to the workqueue it runs on.
+The test queues the work with a long delay, runs the helper for a
+DisplayPort connector below an MST root, and checks that the work and
+its timer are still pending and that the polling delay is unchanged.
 
-This also keeps the work valid on the amdgpu_dm_init() error path.
-Commit 8bcad6d7acbb ("drm/amd/display: Stop HDMI FRL status polling on
-fini") cancels the work in amdgpu_dm_fini() whenever the workqueue
-exists. The workqueue is created before
-amdgpu_dm_initialize_drm_device(), but the work was only initialized
-when the first connector was set up. If amdgpu_dm_init() failed in
-between, for example when amdgpu_dm_initialize_drm_device() failed to
-allocate the first connector, the cancel ran on a work item that was
-never initialized and hit WARN_ON(!work->func) in __flush_work(). With
-the work initialized first, it is valid whenever the workqueue exists.
+Without that fix the test fails: the helper re-initializes the work,
+which drops its pending bit and its timer while the timer is still
+queued, and with CONFIG_DEBUG_OBJECTS_TIMERS the kernel reports
+"ODEBUG: init active ... object type: timer_list".
 
-Fixes: 0e967e086e75 ("drm/amd/display: Extract connector and encoder code to amdgpu_dm_connector")
 Signed-off-by: Eren Özen <erenozen@protonmail.com>
 ---
- drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c           | 4 ++++
- drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c | 2 --
- 2 files changed, 4 insertions(+), 2 deletions(-)
+ .../amdgpu_dm/tests/amdgpu_dm_connector_test.c     | 34 ++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
 
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-index 83eb5a7a15c6..0d74bcc32029 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-@@ -870,6 +870,10 @@ static int amdgpu_dm_init(struct amdgpu_device *adev)
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_connector_test.c b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_connector_test.c
+index 5b0f41d0d5e3..ac589186b653 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_connector_test.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_connector_test.c
+@@ -9849,6 +9849,39 @@ static void dm_test_init_helper_hpd_debounce_disabled(struct kunit *test)
+ 	KUNIT_EXPECT_EQ(test, ctx->aconnector->hdmi_hpd_debounce_delay_ms, 0);
+ }
  
- 		dc_init_callbacks(adev->dm.dc, &init_params);
- 	}
++/**
++ * dm_test_init_helper_keeps_pending_frl_poll - Test a new connector leaves FRL polling alone
++ * @test: The KUnit test context
++ *
++ * The FRL status polling work belongs to the display manager and may be
++ * pending when an MST branch device is plugged in and a new connector is set
++ * up at runtime. Setting up that connector must not re-initialize the pending
++ * work or change its polling delay.
++ */
++static void dm_test_init_helper_keeps_pending_frl_poll(struct kunit *test)
++{
++	struct dm_test_init_helper_ctx *ctx =
++		dm_test_init_helper_ctx_alloc(test, DRM_MODE_CONNECTOR_DisplayPort);
++	struct delayed_work *dwork = &ctx->dm->hdmi_frl_status_polling_work;
 +
-+	adev->dm.hdmi_frl_status_polling_delay_ms = 200;
-+	INIT_DELAYED_WORK(&adev->dm.hdmi_frl_status_polling_work,
-+			  hdmi_frl_status_polling_work);
- 	if (adev->dm.dc->caps.max_links > 0) {
- 		adev->dm.hdmi_frl_status_polling_wq =
- 			create_singlethread_workqueue("hdmi_frl_status_polling_wq");
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-index 362a3c6ce7e3..d69fcc684094 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-@@ -3404,8 +3404,6 @@ void amdgpu_dm_connector_init_helper(struct amdgpu_display_manager *dm,
- 		aconnector->hdmi_hpd_debounce_delay_ms = 0;
- 	}
++	INIT_DELAYED_WORK(dwork, hdmi_frl_status_polling_work);
++	ctx->dm->hdmi_frl_status_polling_delay_ms = 100000;
++	ctx->aconnector->mst_root = ctx->aconnector;
++
++	/* Long delay: the work must stay pending and never run in this test. */
++	KUNIT_ASSERT_TRUE(test, queue_delayed_work(system_percpu_wq, dwork,
++						   msecs_to_jiffies(100000)));
++
++	amdgpu_dm_connector_init_helper(ctx->dm, ctx->aconnector,
++					DRM_MODE_CONNECTOR_DisplayPort, ctx->link, 0);
++
++	KUNIT_EXPECT_TRUE(test, delayed_work_pending(dwork));
++	KUNIT_EXPECT_TRUE(test, timer_pending(&dwork->timer));
++	KUNIT_EXPECT_EQ(test, ctx->dm->hdmi_frl_status_polling_delay_ms, 100000);
++
++	KUNIT_EXPECT_TRUE(test, cancel_delayed_work_sync(dwork));
++}
++
+ /* Tests for amdgpu_dm_initialize_hdmi_connector() */
  
--	dm->hdmi_frl_status_polling_delay_ms = 200;
--	INIT_DELAYED_WORK(&dm->hdmi_frl_status_polling_work, hdmi_frl_status_polling_work);
- 	/*
- 	 * configure support HPD hot plug connector_>polled default value is 0
- 	 * which means HPD hot plug not supported
+ /**
+@@ -11309,6 +11342,7 @@ static struct kunit_case amdgpu_dm_connector_tests[] = {
+ 	KUNIT_CASE(dm_test_init_helper_edp),
+ 	KUNIT_CASE(dm_test_init_helper_hdcp_property),
+ 	KUNIT_CASE(dm_test_init_helper_hpd_debounce_disabled),
++	KUNIT_CASE(dm_test_init_helper_keeps_pending_frl_poll),
+ 	/* amdgpu_dm_initialize_hdmi_connector */
+ 	KUNIT_CASE(dm_test_initialize_hdmi_cec_registers),
+ 	/* amdgpu_dm_update_freesync_caps */
 
 -- 
 2.56.1
