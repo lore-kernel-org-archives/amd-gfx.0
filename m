@@ -2,121 +2,123 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A745606A31D
-	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 12:19:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DA46606A31D
+	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 12:22:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Jyh2oTI+
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=th0YgEfE
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 18C9D10E987;
-	Wed, 16 Dec 2026 12:19:44 +0000 (UTC)
-Received: from PH8PR06CU001.outbound.protection.outlook.com
- (mail-westus3azon11012067.outbound.protection.outlook.com [40.107.209.67])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DB52411281E
- for <amd-gfx@lists.freedesktop.org>; Wed, 16 Dec 2026 12:19:37 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A178E112838;
+	Wed, 16 Dec 2026 12:22:44 +0000 (UTC)
+Received: from CO1PR03CU002.outbound.protection.outlook.com
+ (mail-westus2azon11010026.outbound.protection.outlook.com [52.101.46.26])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id F419C112828
+ for <amd-gfx@lists.freedesktop.org>; Wed, 16 Dec 2026 12:22:37 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=dB0bEt7+7IMak5E8r9xWkWrI8G383ZAFt/BAnZcYgHFJFNY1YyEnbMx9wzOnyc1uMr42+709rad27qeWrJsF3wDbydkBiqVpkXh0ditdx/U2o2tNr2aRk56QdcWh5IkxyQ4eFKym4jB3YiJYy/Dmw2kIS4QtnpSO4Vzv6XZAtUH8gu7rQCiKJjwNrZtsJ9sv5tvkc6ffzmfJtUAbyNxJbw7IrAoe04HBWz75qWvu3Gpyi1O/jVMzNTFIrAQp4KwqTuZXNABE9sd188aNo+mkqUZ8jW3IHgQU+hRxz8nDRXFemHUuX4zQUJYMnSy9YgTpjMHj+RhYb7K0LukR02hdIA==
+ b=Y9HJ1Qi+ko1kOnR1rOfKSGOjOWqUm2gopMhqElsejb91r6j5gT2XGncSEMx3hUO5f1ElZ/I74zrHxfyJQoEwMYi1zjqM8weohxCXU6pAkQW+F1i73/4IKbxIPn5jFWkUgRpq302/qZ1mLlC17zFhDYi7l2G/yZLNJN+zWDDDQjIe+GTWNfU12BzpNCYWd5pWwGDjMwZNXWs/WQbhfGPRjcbmEuiLxbANmsXHS+EEQDph6Oq8W6M+Wf5/wisS2oarGjuKlMnN5eb7cQb0vB+Kicp8DTE1e1oMNkZkMjlHDw+1/GFpYV+0ZWZzyLGMlUgJ78iEg8GuViA3JImutirZQg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=DFLJlx7FK6ZD75aDNry9S73STcJmkqiL1v/mo9Z4akA=;
- b=skw9sLcsCd4YxXJx7XZx9Sq/Gz/Pua8EqToXK43i8VwxqBP6bFG0VwcBhJImULSH5saHG1jP0sfWxFd4ddt3CNzju0k/T42hmw7ZKVrABnUp4K20X4zjCpHDzLZcxmphPqPKl8fuDvN78S/QsVHut4aPfW3NURBltcsHE5Sut4FiIrcAM2bVN76x3wZ2AYSQ/ujOtrBQWL7ZPFtYDMbXJ5roZQuefcNBQy84xcNWYikSUG2wnpVz+bbO7z+J9Z3wOjsQK30XvSwddafWmjhKRz5ScGmTjhWtcCpqkQ24+kiLhnuRwwGN7oPfsuUAhc+EQ9GtXEXQvhDqSvWkyPBilQ==
+ bh=rdCEUU0hAft0qGy0cVMJA1h9SWqj2tpC/2cE5rn+Q40=;
+ b=qSd1z54r0tXdxvIpE/+sOSrbuNIacZc8HL+D0623mDJ0KlIQgiVpw8FX3OxEcumdIZO2Sv0EVQ+OuD6/ApS9Kx1lRmZLodF0cWOjjxnO8PUQL4U709Sr4nE9SpbKKzQWyK8mZCA0ts3OxJRSdK7tN5D6ylQ6ZpL4oLg70doIiwe2NUUBaCxF3oJEsK32aW9LqQmoWg7G8c3g8qrwXtVBvrGJ5VG1eG4+oZNokXuACsM+LPDyqj4uQANCaUr9ZjEg6Uxu5jEeIwP+q+ifqjsCC8FzsKoehjh++XrbhgtXIObc9wIbuI6c+waCeN5Oip0FYEoZEoz4242fEV/hsys4kw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
  header.d=amd.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=DFLJlx7FK6ZD75aDNry9S73STcJmkqiL1v/mo9Z4akA=;
- b=Jyh2oTI+patj8LCuD7t7ZEF1tdxTk8DcC5w0r3/JAvbF7gfHnF2W5FnuvgZpxRZPXPvMpyXOrIyfYydMYE3GhzFZhtpMHcjZq4xRyxOqcnTIKGM0CbTCqDwbpCnCItMZgVHaoVMqT5JWOnoumESKnVs6th3B4ThTBSYRo/hWq1M=
+ bh=rdCEUU0hAft0qGy0cVMJA1h9SWqj2tpC/2cE5rn+Q40=;
+ b=th0YgEfE4rigXG1/e1/UBtMEGsoWTXQhFW2kiVmhySm/APXI6kMifOtaeK0KFV6dAwbEi44cLQ2oTV+MEudulOOFPaCrnNuJrbitAYpG4X9RaUpvY0QLPnpDEg2efFDeQh6g0iAs6o7Mab71CYBzwyRixeViI56dtKvGrZQigUM=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=amd.com;
 Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
  by DS0PR12MB9446.namprd12.prod.outlook.com (2603:10b6:8:192::16) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Wed, 16 Dec
- 2026 12:19:33 +0000
+ 2026 12:22:33 +0000
 Received: from PH7PR12MB5685.namprd12.prod.outlook.com
  ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
  ([fe80::ce69:cfae:774d:a65c%5]) with mapi id 15.21.0688.015; Wed, 16 Dec 2026
- 12:19:31 +0000
-Message-ID: <fa3c600d-2b2e-44d4-9e2e-3f311669c81e@amd.com>
-Date: Wed, 16 Dec 2026 13:19:27 +0100
+ 12:22:32 +0000
+Message-ID: <b3b322fc-e753-412a-b576-99894e3412fb@amd.com>
+Date: Wed, 16 Dec 2026 13:22:29 +0100
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/amdkfd: restore SVM ranges on an unbound high
- priority workqueue
-To: Perry Yuan <perry.yuan@amd.com>, Alexander.Deucher@amd.com,
- Yifan1.Zhang@amd.com, amd-gfx@lists.freedesktop.org
-References: <20261216073319.1228024-1-perry.yuan@amd.com>
+Subject: Re: [PATCH v6 07/14] drm/amdgpu/userq: add a helper to signal the
+ fences of a queue up to a point
+To: Jesse Zhang <Jesse.Zhang@amd.com>, amd-gfx@lists.freedesktop.org
+Cc: Alexander.Deucher@amd.com, timur.kristof@gmail.com, lijo.lazar@amd.com,
+ mnovales@amd.com
+References: <20261216081405.1981029-1-Jesse.Zhang@amd.com>
+ <20261216081405.1981029-7-Jesse.Zhang@amd.com>
 Content-Language: en-US
 From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-In-Reply-To: <20261216073319.1228024-1-perry.yuan@amd.com>
+In-Reply-To: <20261216081405.1981029-7-Jesse.Zhang@amd.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: MN2PR05CA0043.namprd05.prod.outlook.com
- (2603:10b6:208:236::12) To PH7PR12MB5685.namprd12.prod.outlook.com
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: BL1PR13CA0374.namprd13.prod.outlook.com
+ (2603:10b6:208:2c0::19) To PH7PR12MB5685.namprd12.prod.outlook.com
  (2603:10b6:510:13c::22)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|DS0PR12MB9446:EE_
-X-MS-Office365-Filtering-Correlation-Id: 4b0887d2-d665-4b8d-fab3-08df5b6ed64f
+X-MS-Office365-Filtering-Correlation-Id: c3484f7a-ccdc-4e44-48c5-08df5b6f425e
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|376014|1800799024|23010399003|18002099003|22082099003|10067099003|261021123027099003|261022105027099003|261022075727099003|261021135927099003|261021121427099003|261009223027099003|261026121527099003|261026140227099003|261102123227099003|261028144727099003|11063799006|56012099006;
-X-Microsoft-Antispam-Message-Info: 0UXQGaaw0mxhEY2vaGhApg5F8gJsAxrU49IgszvVQV6XnnOcQKii01zc5ZRpPmetVj+YnvzALx1mikZ6LTqLWQDcJM3EcV9UIfA/0nGgC86rq8ITaLYeAIrufCtfzGdjcfQ0nio3/m3NS0BWdFtZlzTjXZjbDlGSIOLylCWl80MMOnRKqcfADkNQ8btGPSTpxQiavDPPP4JobtGX+TBjWqqQrJPkrnVbYB+ss8+Lq3jNWBQ52qSJiZ9xQtoQSeVvtH49Z06gnbW5Z4Dmo4VINC+xSLb2PvWyYYlQ8CaAsZWwNTimF+yAckJEtS64Q6d4hLsy7spPwRQ+b2k0JoAVf+uKq+Gn7UbL8Anv+ilF90Kqhb8qX5pivcUVc7NzXbvCMcQBwHQke3+ZKQZoA7Zfe6SNx9sY31MQfbK1/3nA8KUKBz3TPLqWCsHhhK/+bEjNbDB4RIMA0yFXWDjrc8dgw1q7bYmvirwwRS9ShEzf3/5upZV+XWEuQNsRN8zdkxHr4g2QPkMVsa9aVxbKcoO3C9UYu6zY2eZTDRFEmBnZVB4uxsGAZtECHkC89SyI+1wDFEmrw8KhTsKB7oAVqsI3aC40WiCIkAqnKG4nYqug0CFEuxPz3EZMDhYmxyqZRRdsZHKKV29X1MsEqqRr8TKP/L064RV2SDrkWnh4MKhsRTw=
+ ARA:13230040|366016|376014|1800799024|23010399003|18002099003|22082099003|10067099003|261022105027099003|261021121427099003|261009223027099003|261026140227099003|261102123227099003|261028144727099003|11063799006|56012099006|4143699003;
+X-Microsoft-Antispam-Message-Info: Xo0Lmh1Ev0PEKuiQYyV/iFxk/6OQ5xR9qCjvY8PPW/JUu4wfTH7WQRE+u8tVlLQaq0Z38ncaAEc2GrqWfDHYroTMtjHfljAepUHQ9Zbx0O6MpXkPn196OAzYqsk+YVNQ6/MuJV2knPR0KMGvDx0Q+aF6cSBVlktvpRatpL+jziCG21WoTCEnDTGozt73IVvLqzyg0A9vIAltSLALZWjCa4Cul5Ho5G5xyNMBjU2Eey7uInltjocWoDQY5+7GsNYNWoiZb6oesaxV1aQxxZvUmJpigZWfOfH1EoDBRdmUvivCRPFk9e+O54byW1K3hZYyFYQWwJNK9WOoROZwjCkSJD/xEcEN5wsNuEorzWAjGzpQtIeLJy8+GKoCTiq4PNzbLN/SmJli1Ir6bV+hGRS9j4QQFX5ktzu8m9f9Hwi2ieuT3Qf2baSy1plKxuH9iyTjlRk+tNebS17U4QpC9MTxHNXTCJbdqpcY4iYIqVb6/gPSgof0J35TfkLO+LpV6qXRdFWCB3ejNcTlQ6D7rByCazyR+eNYKkd/0FHlif4JrPnIfHX4a18yAQUTEqdFRF5bYV4q4E8GKfILtpel72KE1lGaKAm3t+EVZoZXhCk7KKY0DP6UUi52STrldOgZ9MEcg+f+CJY/swClVxUQInRdLpYp+kIo0QVN4iNPWMOzq+M=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:PH7PR12MB5685.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(376014)(1800799024)(23010399003)(18002099003)(22082099003)(10067099003)(261021123027099003)(261022105027099003)(261022075727099003)(261021135927099003)(261021121427099003)(261009223027099003)(261026121527099003)(261026140227099003)(261102123227099003)(261028144727099003)(11063799006)(56012099006);
+ SFS:(13230040)(366016)(376014)(1800799024)(23010399003)(18002099003)(22082099003)(10067099003)(261022105027099003)(261021121427099003)(261009223027099003)(261026140227099003)(261102123227099003)(261028144727099003)(11063799006)(56012099006)(4143699003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?TC9XUkExV1VhbVUyem5hUnNuTTJNdk5JbjFtT3BEc2g5cmlJRXpuSWxEMmYx?=
- =?utf-8?B?QkEwLzBzajZqYytTak11blpyRHZxdThiWFJtdjBWS255YVd1bm5vNDFYMXAy?=
- =?utf-8?B?RS9jZHVxek9jTktPeVMreHRKRU14SHlPRjZ4Y00wZ09hYklRd2JKbUFqT1VE?=
- =?utf-8?B?c1VNczRwbVg1RUFGVTI5WXQ2dGVJSHN4OTNMbkIwOHBUUW81MlVRWW1zc0VC?=
- =?utf-8?B?WHhBa00xQ2wrZFdvWVdtNm9jQi9wYjZTdFI5Zjd4UG5wQ09LQUNKSGsxTHA5?=
- =?utf-8?B?R2NKYVVnRTA1bklsOHNzZlhrVE1wUzYvQjZWRWNhSS9GS1o2dnJVVHpiT24z?=
- =?utf-8?B?aWRVczZ5Vkl6ZEZqN3duV1lhMFVaYVhNSENmdlpCZlpIakYyd3pzb0cwelY1?=
- =?utf-8?B?WVF6bk9UL2RncW5ubHdha0JmUXhGRGtvc214NlQwWUF2TFZSYmgySllLb1pH?=
- =?utf-8?B?Y3p0NlVWdFpTOVVvSGgraEhrZUsvUzJOS2YzWm1pZXorZG9qME1sUXY5Zytm?=
- =?utf-8?B?NklSY2gxSWdDTFVJdEQycDhyRVBWU2JYb3ZwN29IYkFDTXFwTDFjdkw1bS9T?=
- =?utf-8?B?RWZ4dTBxUE9pMzMwVFVVZUVmVmM2elloZzB3UWNIZFZLZTl2Uzg4QXNsaVR5?=
- =?utf-8?B?dmJUSkFMRnZmNHB3cVFLYjc2b1JzRVFzUEg3RExkaXg5NTR1cVBJNHJIY2h0?=
- =?utf-8?B?NHdsTkVtVDhRYk9NQjVEdjBlcHhUN3VHSmZyenYxWWRPRDRsTFFZUnQ0d1JV?=
- =?utf-8?B?S0FqOWhaM0ZoaE9TME9oVHhIKzlnbWZoMUh6ekJvMExsSTlTYlliL2d4TzVx?=
- =?utf-8?B?NU1FcGlmaUxNM1d1WjlnTS92TVZwbXJCa00wbWtqMHAxT0x5anl0ZjMycTFq?=
- =?utf-8?B?ME4yZnRPMkxYN3FoaTNlcXRsZnpZM2dvUlcvT3N4MTBEVk45MmJ0RzhZMmZJ?=
- =?utf-8?B?b0lCUWE0aUdYYnhPTk1aMy9FMXVzL1RMTXVkQUtUY2luNm85bG1sTFkzem0r?=
- =?utf-8?B?SytnRjdnSlhYaWMvMHRWYkszdjJVMFBnSnVHYmR5b0RTb0VFMTRGSnVldWpz?=
- =?utf-8?B?YWRrRWtuOFBxNk1MaEJpRCt3VW5aakxHb0pyWEdoQjVvNUwvZnlSRHZ1OHdr?=
- =?utf-8?B?SXZOaWVBM2VXS1JUYUVzWGZ0UENvalRtWWFEUExNZ2VjTWdKc0V1RGN2MXFt?=
- =?utf-8?B?SEd4d2JrbUZVdjM5YlBpSk5QaWRuQWZ2U0dQT1lBMHljNVpuNVlldlozZDJq?=
- =?utf-8?B?dng5eTN5TFMzNkpZQzhKNFBoUmRWQ2ZzVzJpV014cGEyWlc3dlVMMFJuTWcy?=
- =?utf-8?B?NHhwZS9nYU05Z1NFODZLZjc3MUJUb1hJRXZQYmIvanFZQnM1UUh4Z3ZWWmM2?=
- =?utf-8?B?RFQ0ekxDZFA2Z3JoV3BtOFFTZjJjZVVicS9BTjJCMXVpK2lqbExDVHo3NlJU?=
- =?utf-8?B?WnA2RGNoUVQ4R1daR2NQcFQ4S2xhQ2lXN29PYkFHc3doZ2V0bVpSOUZkRkEz?=
- =?utf-8?B?V3pCY3hwTXE0MmtWWHcxcUFYbmpJYUdlUmdzQXZzS3Q3ODdVUzBEeU5YOXFI?=
- =?utf-8?B?VHVpMlIxU2locVVMZDJjd1ByajZHaGJkMDJYNjFqZGlQZDFQZjlKNTU1blIw?=
- =?utf-8?B?OStPOXdhczI5N3F4U0JhUkhrZjlmaGRDNXNCRnVBM2hxdFA0Ym4zUFc2dlVO?=
- =?utf-8?B?cDdYMzRpMGJJMURJemVQRDJYVUgwK1lEd0gzcEtWS0pVZ0VrTFY3Sm1tOHo4?=
- =?utf-8?B?Q05McC9WdHBEM09PYll6OHlsb2J5YmRCUHEvTjhQcU01QWJJRkZvbm56TEEw?=
- =?utf-8?B?b2xlZnJyV091S3IwUXpmSEFmdTlXbzZHbG9tN2tXYlhJcWY1Smg5YnZTOURZ?=
- =?utf-8?B?Ry9aTE5PU0VKanNpYUFrTm5nbk91UkJMVUFoOGtVMGhzTU9xTURmblpiY3NY?=
- =?utf-8?B?TURoY1JYSTFuMUNjOEVJMlZhQ01jNjFxREp5ek5vMmZJbk83R3U5MW5VdHIy?=
- =?utf-8?B?WDg0WjNwZTBUNDNQTE4rV1JVL3NJZEQyUTVUY1J3U1MzWEdBOUhPNjZBcTVD?=
- =?utf-8?B?TlIwclo5WForVERVRVd4TmY2T3BKMmxxSFY2YVVsY0t1aDB6aU9KeHNKeWNy?=
- =?utf-8?B?ZDVDRGJONHh2eXZZTDNQQ3dsTFNiaEQwUm1laGc2Q1UrWTRIV2EycFBMVlhj?=
- =?utf-8?B?OWNuVmpnMytoVUJzeWYrSUpJSFFvSkJvbm1GY0R1cTZyTUFTOVdtdk8yNkxE?=
- =?utf-8?B?T3BlNytOK2Q5RUlKMm5peTlzWUZvYzMrcDBzL01zM1VWeGNHKzJHQWJTc2xC?=
- =?utf-8?Q?643H5WoFtUj1hTmNXy?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?cDc0cUhGaWVYL0Y4MlZLRjVBRnhncmpiM1ZjU2xXQkI1Rk9EbWlaY3NiNGQv?=
+ =?utf-8?B?VU9tZ1RtaVpKTE8xN0FISFpjczBPZUdCWWMva2lKcEhubTBnWUhPemV6S2Ew?=
+ =?utf-8?B?eC9QcVVCakh5aTRsWEhiOXhBa1JSUGNkRGVNVlAzWXJZeGp2S0JFSjRwcEl5?=
+ =?utf-8?B?cWtGQnc2QS9OOHNBWDJKaU5PVFVLVXZlVEdIeG9XQzByQWM5N3VCTmRCdDE4?=
+ =?utf-8?B?bjc2Z3M1NlplNElUSHgrTk1jVTM4MFJScEZJRVdkTUZMS01oSDFvOHh3cHlh?=
+ =?utf-8?B?eFhnMEpMVGtMaGNKWWhmVk1zdFpaYlhRdXhpVHRDZzlOOTJyek4zZGwvcWRN?=
+ =?utf-8?B?M0JvZnBQZmtmVkg0aDhRTklxcHBGRm9VTzZ2czdyQ3JBbzcrMm50bDU1K0xp?=
+ =?utf-8?B?cEVRTW9IZCs1dlpVQitBVENWSlFKdHRIUlVheE4ySDBmNGQ4dS9kSUFLWExZ?=
+ =?utf-8?B?b3FFWHIvekhwOS81blNnUC9jYk5BaFNQcFFNdEFaTjdpYVYwZjRPeFFwN1h0?=
+ =?utf-8?B?dGJ3SmhWZktzU1p4YzZGK3YzQ1FJTFFQR25Uc21Ca3l2RGVNVDFxSEhkMW50?=
+ =?utf-8?B?THN5MGgvaFpNQUxZMGtCbWFnNE5VM1p5V3RCeVpLRUdYaDdtWTYzMHhIcGsr?=
+ =?utf-8?B?MHp2bTVja3NJWlRWOWVDOUx4NXFQbnR1VHYzbFFpbDd0T2RKanlNM0VxcHpR?=
+ =?utf-8?B?WlFSOFYxQmUzMEpOVGhMOWpvM0h1UmZHY09CQ0lnZFBrVGNlcy8rOUpKTmJv?=
+ =?utf-8?B?ZUY0cTFDc2tEdzd4VzF1a2hTbjVDeCs0Nk1rVjlKWCthaVlWbEIvUlpaZU5B?=
+ =?utf-8?B?aDJQWU5oMndBcXIxMTFVQk40Z2ZxVlppZ3c4WnRPZnN2cGNHcFBRWXk0ZmIy?=
+ =?utf-8?B?dmVJUEt5cDZYRGNMOWtvREpTN3ZEa2hHRjBDMEtsWTV6MzlpY0NOUFVxd3F2?=
+ =?utf-8?B?cDkzNm9XQ3k2N2lqSU5QcWhSeDIxUGpNT3dlUUwwamw0S3k5OGhxeExEdlZy?=
+ =?utf-8?B?bXRoczRrbExPcXk5T1kzWEZJOUZpUDVFUHJaQWcwaXFVeHA1cnpnOWptUXRI?=
+ =?utf-8?B?dmpOWk1rVk9KZUphcGtyUGZnS2hRODM1K3d0dW5yelBXN1lIaFVBaGNkVkov?=
+ =?utf-8?B?ZUltUUdyZXJ5d0E5eGxjdUZrOGVVeGhsdG5MMi9oUklQVFV5L1RQNVFJQkNx?=
+ =?utf-8?B?b3Q0RXJ4U3BJK1VtWFZBTjJMaVFyQUlvalFPUjNnQ2lhZEJ2UkVuUnNCNUVn?=
+ =?utf-8?B?SEZoZGJHUXdMYXViY0JDLzZ5YnNicTdBUVhLWWtYbkFEZnlVazM0eFJqTTds?=
+ =?utf-8?B?TEpPeXRUMVExT25kWHZpSjBFWmtzUzMvUG9uREdySWRaRGY5aHptVlZRQ2VP?=
+ =?utf-8?B?OFRwQ3Q2R1NIWTZYMW9iZ3B0SGk0bkpMVS93clJ4ZnFoOHRlR1lWZFJrOFk3?=
+ =?utf-8?B?Y2ZoZzNPejBBaG4vais2WkpwanhJVGZ2NUo3RDhpcDhMZFJzZzM0NFYxVWhW?=
+ =?utf-8?B?c3U2TW5LUVNFZFMyOU5vZ01HL3ZTYy9JRGZRbXhaSGRrWVV0elcwNmVDeSt4?=
+ =?utf-8?B?V3haWm94YTdmRmU3UWRBNWplME5ZNDJ4b0NJV3F5TVRhZWRIakdqeFpPMGpJ?=
+ =?utf-8?B?Q1dEWk92Y1VhRlRNdGRkdVltOExhMzJEakdheGJGcW5qY2NkV0Q0VlhrM3lx?=
+ =?utf-8?B?RHFCSnBxbXN0Q05QNFI3LzlFYXF6cXhKREFRVFM2dnZRREo0NWhIanVlZWxq?=
+ =?utf-8?B?c1pRdTgzbTdRZFNDOVl4blNxL3RnbHhtOFc3VWdqNVRtNTFsQStnWnpuYm1n?=
+ =?utf-8?B?RElHUUxXNHVpSjdmRHFrWi9hQmM4NmZvWGxTSUozVGYwM1UvWmxUM3hLTC9y?=
+ =?utf-8?B?QkJIYU91ekNSTURnTlYvZGhueFlGdHdnOXNNMWFCNnlJbC90SnBPcS9MaTRr?=
+ =?utf-8?B?S1lBVzdUR0lxYVBNdy8xM2R6c3lUUG0zNnN3M0h3U09OWWI0eGg5ZGVnSzV0?=
+ =?utf-8?B?eG5XZURpNGVaOFhQNUxkbGYrcWtTb21MTFl1UU5JV0FRV0VEUVVOc25ONTlC?=
+ =?utf-8?B?dmNCa25wQlo2RDVJZlVDbWRnS0tRT0R3NW9RWm96R1cyc3dkYjd4Nm9tN0lZ?=
+ =?utf-8?B?b0dhUVI2d1p2T21zRzhrZExya1pTem1LNkkwcVQrK3dxYlpCOU5ETUdGM0Vi?=
+ =?utf-8?B?K25aSWZuUVF2K1ZocUlzRUZoQUs1VGczdlpWNklHZWV3ZFE2d3VYbVQ2eTUw?=
+ =?utf-8?B?THhHdXhNQW1HY0xmN09RMlVSUEVPcklSandSVnAzYlJiRmx2UHRpeHA0d0li?=
+ =?utf-8?Q?RcikkTQxkvP+GFvegd?=
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4b0887d2-d665-4b8d-fab3-08df5b6ed64f
+X-MS-Exchange-CrossTenant-Network-Message-Id: c3484f7a-ccdc-4e44-48c5-08df5b6f425e
 X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 12:19:31.1853 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 12:22:32.7179 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: tzBP4fLNFkGzy1IZslx3YgrFUI3tc54IVGJy5QxrwP4ATc1I64L9/O9povl1fF8H
+X-MS-Exchange-CrossTenant-UserPrincipalName: +fW/lB8klWIza6Kp4bTxo6/Mzn5AjfIQI5PrgHvnLmGLI+EnKMpRl6F32AsXgFJ6
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB9446
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -136,169 +138,87 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/16/26 08:33, Perry Yuan wrote:
-> With XNACK off, an MMU notifier that invalidates a mapped SVM range
-> evicts the queues of the process and schedules svm_range_restore_work()
-> to map the ranges again and restore the queues.
+On 12/16/26 09:13, Jesse Zhang wrote:
+> The fence value of a user queue is the write pointer of the queue when
+> the work was submitted. amdgpu_userq_fence_driver_force_completion()
+> signals all the fences of a queue, as after a reset that dropped all its
+> work.
 > 
-> The work is queued on system_freezable_wq, which is a per-CPU workqueue.
-> It runs with normal priority on the CPU where its timer expires, which
-> is normally the CPU on which the MMU notifier ran, and competes with the
-> tasks running there while the queues of the process stay stopped.
-> 
-> Queue it on a dedicated workqueue that is unbound and high priority. The
-> workqueue is still freezable. It is visible in sysfs, so that its nice
-> value, CPU mask and affinity scope can be changed while testing.
-> 
-> Tested on one AMD Instinct MI308X with XNACK disabled, using
-> 
-> The benchmark repeatedly migrates GPU-mapped SVM ranges between
-> two NUMA nodes using move_pages(), while a GPU kernel reads one
-> DWORD per 4 KiB page.
-> 
-> The migration thread and GPU submission thread are pinned to
-> CPU 16 and CPU 18, respectively. Gap is the sleep interval after
-> each migration. Busy indicates an additional CPU-bound thread
-> running on the migration CPU.
+> Add amdgpu_userq_fence_driver_force_completion_with_seqno(), which only
+> signals the fences of the work up to a write pointer, with an error, for
+> a reset that drops only part of the work of a queue: the work submitted
+> after that write pointer still runs.
 
-We already found that restoring the GPU context in workqueues is a bad idea to begin with, giving it elogated priority is even worse.
+No work on an userqueue should ever run after a reset has canceled previous work.
 
-The thread which restores the GPU context needs to be part of the application using it and have the same priority of that.
+If userspace wants to keep using an userqueue it needs to create a new one.
 
-Absolutely clear NAK to that. The whole approach here is rejected.
+So clear NAK to that patch here.
 
 Regards,
 Christian.
 
 > 
-> Before: system_freezable_wq
-> After:  WQ_UNBOUND | WQ_HIGHPRI | WQ_FREEZABLE | WQ_SYSFS
-> 
-> GPU kernel completion rate (kernels/s, higher is better)
->      Size    Gap  Busy      Before       After       Gain
->    16 MiB   5 ms    no    20266.74    17977.35    -11.30%
->    64 MiB   5 ms    no      779.33     1819.86   +133.51%
->    64 MiB   5 ms   yes      349.53     2993.98   +756.57%
->   256 MiB   5 ms    no       33.10      254.45   +668.70%
->    64 MiB  20 ms    no     4223.57     5254.64    +24.41%
->    64 MiB    off    no    16420.78    16474.99     +0.33%
-> 
-> NUMA page migration throughput (GiB/s, higher is better)
->      Size    Gap  Busy      Before       After       Gain
->    16 MiB   5 ms    no       0.967       1.172    +21.25%
->    64 MiB   5 ms    no       1.144       1.379    +20.60%
->    64 MiB   5 ms   yes       0.682       0.796    +16.83%
->   256 MiB   5 ms    no       0.758       1.007    +32.93%
->    64 MiB  20 ms    no       1.007       1.051     +4.31%
-> 
-> Queue suspension time (us, lower is better)
->      Size    Gap  Busy      Before       After      Saved
->    16 MiB   5 ms    no        6647        7907    -18.96%
->    64 MiB   5 ms    no       35945       35626     +0.89%
->    64 MiB   5 ms   yes       95103       60806    +36.06%
->   256 MiB   5 ms    no      388929      229322    +41.04%
->    64 MiB  20 ms    no       35975       35684     +0.81%
-> 
-> Dispatch latency is measured from the first workqueue enqueue
-> to svm_range_restore_work() entry, excluding the delayed-work
-> timer.
-> 
-> Queue suspension time is measured from kgd2kfd_quiesce_mm()
-> entry to kgd2kfd_resume_mm() return, including scheduling delays,
-> mapping validation and retries.
-> 
-> Throughput values are medians of four untraced runs. Latencies
-> are medians collected from separate ftrace runs.
-> 
-> The dedicated workqueue reduces median restore worker dispatch
-> latency from 5-9 ms to 4 us. Queue suspension time decreases by
-> 36.06% under CPU contention at 64 MiB and by 41.04% at 256 MiB.
-> 
-> The 16 MiB workload shows an 11.30% reduction in GPU kernel
-> completion rate. Earlier worker execution also increases restore
-> retries during ongoing page migration.
-> 
-> Signed-off-by: Perry Yuan <perry.yuan@amd.com>
+> Reviewed-by: Timur Kristóf <timur.kristof@gmail.com>
+> Signed-off-by: Jesse Zhang <Jesse.Zhang@amd.com>
 > ---
->  drivers/gpu/drm/amd/amdkfd/kfd_priv.h    |  1 +
->  drivers/gpu/drm/amd/amdkfd/kfd_process.c | 17 ++++++++++++++++-
->  drivers/gpu/drm/amd/amdkfd/kfd_svm.c     |  4 ++--
->  3 files changed, 19 insertions(+), 3 deletions(-)
+>  .../gpu/drm/amd/amdgpu/amdgpu_userq_fence.c   | 31 +++++++++++++++++++
+>  .../gpu/drm/amd/amdgpu/amdgpu_userq_fence.h   |  2 ++
+>  2 files changed, 33 insertions(+)
 > 
-> diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_priv.h b/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
-> index 10bb14b08824..38d4ab17a10d 100644
-> --- a/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
-> +++ b/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
-> @@ -1114,6 +1114,7 @@ struct amdkfd_ioctl_desc {
->  bool kfd_dev_is_large_bar(struct kfd_node *dev);
->  
->  struct kfd_process *create_process(const struct task_struct *thread, bool primary);
-> +extern struct workqueue_struct *kfd_svm_restore_wq;
->  int kfd_process_create_wq(void);
->  void kfd_process_destroy_wq(void);
->  void kfd_cleanup_processes(void);
-> diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_process.c b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
-> index 7fc09674a3bd..c71f5fc360e0 100644
-> --- a/drivers/gpu/drm/amd/amdkfd/kfd_process.c
-> +++ b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
-> @@ -66,6 +66,12 @@ static struct workqueue_struct *kfd_process_wq;
->   */
->  static struct workqueue_struct *kfd_restore_wq;
->  
-> +/* Restoring evicted SVM ranges takes CPU time while the queues of the
-> + * process are stopped. Unbound and high priority, so that it does not
-> + * compete for the CPU on which the MMU notifier ran.
-> + */
-> +struct workqueue_struct *kfd_svm_restore_wq;
-> +
->  static struct kfd_process *find_process(const struct task_struct *thread,
->  					bool ref);
->  static void kfd_process_ref_release(struct kref *ref);
-> @@ -713,7 +719,12 @@ int kfd_process_create_wq(void)
->  		kfd_restore_wq = alloc_ordered_workqueue("kfd_restore_wq",
->  							 WQ_FREEZABLE);
->  
-> -	if (!kfd_process_wq || !kfd_restore_wq) {
-> +	if (!kfd_svm_restore_wq)
-> +		kfd_svm_restore_wq = alloc_workqueue("kfd_svm_restore_wq",
-> +						     WQ_UNBOUND | WQ_HIGHPRI |
-> +						     WQ_FREEZABLE | WQ_SYSFS, 0);
-> +
-> +	if (!kfd_process_wq || !kfd_restore_wq || !kfd_svm_restore_wq) {
->  		kfd_process_destroy_wq();
->  		return -ENOMEM;
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c
+> index dd976a50e053..d20dce32168b 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c
+> @@ -460,6 +460,37 @@ amdgpu_userq_fence_driver_force_completion(struct amdgpu_usermode_queue *userq)
 >  	}
-> @@ -731,6 +742,10 @@ void kfd_process_destroy_wq(void)
->  		destroy_workqueue(kfd_restore_wq);
->  		kfd_restore_wq = NULL;
->  	}
-> +	if (kfd_svm_restore_wq) {
-> +		destroy_workqueue(kfd_svm_restore_wq);
-> +		kfd_svm_restore_wq = NULL;
-> +	}
 >  }
 >  
->  static void kfd_process_free_gpuvm(struct kgd_mem *mem,
-> diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_svm.c b/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
-> index e76a60e2ecaa..21d1f73bf5b7 100644
-> --- a/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
-> +++ b/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
-> @@ -2167,7 +2167,7 @@ static void svm_range_restore_work(struct work_struct *work)
->  	 */
->  	if (evicted_ranges && r != -ENODEV) {
->  		pr_debug("reschedule to restore svm range\n");
-> -		queue_delayed_work(system_freezable_wq, &svms->restore_work,
-> +		queue_delayed_work(kfd_svm_restore_wq, &svms->restore_work,
->  			msecs_to_jiffies(AMDGPU_SVM_RANGE_RESTORE_DELAY_MS));
->  
->  		kfd_smi_event_queue_restore_rescheduled(mm);
-> @@ -2250,7 +2250,7 @@ svm_range_evict(struct svm_range *prange, struct mm_struct *mm,
->  				pr_debug("failed to quiesce KFD\n");
->  
->  			pr_debug("schedule to restore svm %p ranges\n", svms);
-> -			queue_delayed_work(system_freezable_wq, &svms->restore_work,
-> +			queue_delayed_work(kfd_svm_restore_wq, &svms->restore_work,
->  					   msecs_to_jiffies(AMDGPU_SVM_RANGE_RESTORE_DELAY_MS));
->  		}
->  		mutex_unlock(&svms->evict_lock);
+> +/*
+> + * Signal the fences of @userq with a seqno up to @seqno with -ECANCELED, eg.
+> + * when a reset dropped the work that would have signaled them.
+> + */
+> +void
+> +amdgpu_userq_fence_driver_force_completion_with_seqno(struct amdgpu_usermode_queue *userq,
+> +						      u64 seqno)
+> +{
+> +	struct amdgpu_userq_fence_driver *fence_drv = userq->fence_drv;
+> +	struct amdgpu_userq_fence *fence;
+> +	unsigned long flags;
+> +
+> +	if (!fence_drv)
+> +		return;
+> +
+> +	spin_lock_irqsave(&fence_drv->fence_list_lock, flags);
+> +	list_for_each_entry(fence, &fence_drv->fences, link) {
+> +		if (fence->base.seqno > seqno)
+> +			break;
+> +		spin_lock(dma_fence_spinlock(&fence->base));
+> +		if (!dma_fence_is_signaled_locked(&fence->base))
+> +			dma_fence_set_error(&fence->base, -ECANCELED);
+> +		spin_unlock(dma_fence_spinlock(&fence->base));
+> +	}
+> +	if (amdgpu_userq_fence_read(fence_drv) < seqno)
+> +		amdgpu_userq_fence_write(fence_drv, seqno);
+> +	spin_unlock_irqrestore(&fence_drv->fence_list_lock, flags);
+> +
+> +	amdgpu_userq_fence_driver_process(fence_drv);
+> +}
+> +
+>  int amdgpu_userq_signal_ioctl(struct drm_device *dev, void *data,
+>  			      struct drm_file *filp)
+>  {
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.h
+> index 0bd51616cef1..0407c8c2575f 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.h
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.h
+> @@ -65,6 +65,8 @@ int amdgpu_userq_fence_driver_alloc(struct amdgpu_device *adev,
+>  void amdgpu_userq_fence_driver_free(struct amdgpu_usermode_queue *userq);
+>  int amdgpu_userq_fence_driver_process(struct amdgpu_userq_fence_driver *fence_drv);
+>  void amdgpu_userq_fence_driver_force_completion(struct amdgpu_usermode_queue *userq);
+> +void amdgpu_userq_fence_driver_force_completion_with_seqno(struct amdgpu_usermode_queue *userq,
+> +							   u64 seqno);
+>  void amdgpu_userq_fence_driver_destroy(struct kref *ref);
+>  int amdgpu_userq_signal_ioctl(struct drm_device *dev, void *data,
+>  			      struct drm_file *filp);
 
