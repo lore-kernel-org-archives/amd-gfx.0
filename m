@@ -2,41 +2,41 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE66D606A333
-	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 11:41:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C66EE606A320
+	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 11:41:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=ZZhVtpMy
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=C2oE+PEC
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 07E321127C4;
-	Wed, 16 Dec 2026 11:41:44 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2BD8F1127CC;
+	Wed, 16 Dec 2026 11:41:50 +0000 (UTC)
 Received: from SA9PR02CU001.outbound.protection.outlook.com
  (mail-southcentralusazon11013011.outbound.protection.outlook.com
  [40.93.196.11])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 77BDA1127BF;
- Wed, 16 Dec 2026 11:41:37 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B54951127BF;
+ Wed, 16 Dec 2026 11:41:42 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=wU1dhsMF25bAgELI8bVJLrgD2U7dFQYxDpKsxEaKvAWttxmkdao2W2c6alOcuMjeKWvZB0Xzu5SKCbQxNGglHAx3NF3V7+ETLUlZZBbRSF8+J+6N4ALSjyY05kjnlJxuKvQEKKuAvGPC0Qr/1hOvvU/RY7HtPJOshtVn7vnf3PLF7GL90tvclJLVOVgu43RD5pQwG2Qrfc7gLTNmGcjZa9VVKWLH97CVd7VYNwykobY1+KWm8/DxUCs5UrOzGqt0/kjNOOkVH6qRrwXBKDi4idw8ttNbGaVzeGQIDafjsAg7A2dVposdm9qv+VL/favYSwNLV2cQ1K/wO6dnyl/3KQ==
+ b=VHogxaZE7Y6uPmbNo0X0yrA7cozR0Qp2c0xr2OsnjqpiE1hDtgZ1BYMMLwG/dELvid0NKOJY/wb0g1emzRWh53A1GSPC0S6+NeOpQRuQlZQ23h1MS3IvIWCKQD/q35M28QA8HsvSNXDkpPEM4kCAyJ2sTl/m/W5nffLu9nDfPIqZwBoCmY4erbi9hm+10syHWb+22lABFB/It7c2KZahiLwsDRt/S4DDRpOpF+CHeQoLFi4s7/XW3n6CBSIErlQaNvAkPAJqZjBd+ZqPhQYqMMJl26aL/M4vfAo6SGcw6Zg0nnpLFjPCRdZcD/VeYoVgZMhNJj7oGXnn2yqEE0IKxw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=FewZhNkCPNAHkznJRKKg+i2sGQTwcCBrXQnvcGW2hvU=;
- b=Nci+6AhyRhrOcPzYCehpkxJ32Zayah3JGLW81r6VKRvPKzOHDk5pBXXAaty5YdPQut4bFXaKdjAEXPzxTg5+jlF/DWYcs9/yffcTVkT5gE7+v6OnDQgvKMmc2BO0v8DbVnh2Zg2KUs51TUbSAS8EE8Nmi0oJ+vCGhZ59N7/Cy+IYiKni+vfYZnGzX6dY7Xw7QEk1/1pMgYqnoTo9qVIYzi6qLcIvmCzFI9lfuPUEIvQTK2CJIq7Gqi+ZkWG/9ornVV4lbHPmf6TJcfcv7bTrZGyEdiNDbt3a/n1BkvIwUyd8IzIOGaMtU8r3OW897Gn7Q6ivTrZ52mho7Rax7gXyJg==
+ bh=YAypx9V0drf3sFdV2uSSE2DfSp1PruHMd8vq7Q20q+4=;
+ b=gmDqwwRxmRGOeMeaWxrk4Nu9KLWuyK4CA8NVlI45dgSOky5gjgc23STQwD4lC2jGySa5AaN/VsLsKmI88aJfMBcrqeXs3POHZT+ssLcD3rxx9kax3C8/ZPFYtTLWhlevl2b781AyJuQte+M0fAWrWZe5QEfkdLh6Z5eoaB6IaFKd2TX6s9rzFgTTHbYGUktSe+OuB12wa5jX5O0pHnkWQ1ZOJe4LdrfIVsKBYI7Tx6Tk8myzcWRz+jL9DO7oZKx/oG+A3E5aomduk9p/V97hCqyknmXIQYsSkFH7RQEFtOInPjnU5Ei1aTB8Bb26adUVrfkSKJnP77bVpaERSoojeA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
  header.d=amd.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=FewZhNkCPNAHkznJRKKg+i2sGQTwcCBrXQnvcGW2hvU=;
- b=ZZhVtpMyi3eIKAGBhZoCfXsZS+wnofhXkcklsyolqezs9BIRylqAIFg9Oykv0qwrLnIz8Pul3YOSIEnO1goykyXsref8nLKM9wlftQlZXtvlX7rdbZTxgkDJR42hd2WWzqziUJGnROa0zTWxIvuEoHOXmaNle0bLNRbelUzCfUo=
+ bh=YAypx9V0drf3sFdV2uSSE2DfSp1PruHMd8vq7Q20q+4=;
+ b=C2oE+PECDWt7ACr76V05u7gYyJsrB/sEgglZOE8O2/KgsIv6WEGOVr9kS/9Hj782OxGDW8rqgdCPodpIpxExVMWfKIeLoIPYvDreHPEMo5a2RAIRHoTzbnLE50ZRTwjajR5RnF5MCATYssxG5gCzGGLrPMNgSZqLTIn6yOeuhTM=
 Received: from BL1PR12MB5302.namprd12.prod.outlook.com (2603:10b6:208:31d::13)
  by PH0PR12MB7079.namprd12.prod.outlook.com (2603:10b6:510:21d::8)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Wed, 16 Dec
- 2026 11:41:33 +0000
+ 2026 11:41:40 +0000
 Received: from BL1PR12MB5302.namprd12.prod.outlook.com
  ([fe80::8c78:e3cc:4ac2:d029]) by BL1PR12MB5302.namprd12.prod.outlook.com
  ([fe80::8c78:e3cc:4ac2:d029%5]) with mapi id 15.21.0709.015; Wed, 16 Dec 2026
- 11:41:33 +0000
+ 11:41:39 +0000
 From: "Deng, Emily" <Emily.Deng@amd.com>
 To: Ziheng Wei <zihengw03@163.com>, "Deucher, Alexander"
  <Alexander.Deucher@amd.com>, "Koenig, Christian" <Christian.Koenig@amd.com>,
@@ -45,23 +45,22 @@ CC: "amd-gfx@lists.freedesktop.org" <amd-gfx@lists.freedesktop.org>,
  "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
  "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
  "stable@vger.kernel.org" <stable@vger.kernel.org>
-Subject: RE: [PATCH v3 2/2] drm/amdgpu: cancel SR-IOV bad-page works in
- fini_hw before teardown
-Thread-Topic: [PATCH v3 2/2] drm/amdgpu: cancel SR-IOV bad-page works in
- fini_hw before teardown
-Thread-Index: AQHdjTUpG8zHVIFecUOP2ph1krDyGLdfilwg
-Date: Wed, 16 Dec 2026 11:41:33 +0000
-Message-ID: <BL1PR12MB53027E3956574DEDC07D4A888F5E2@BL1PR12MB5302.namprd12.prod.outlook.com>
+Subject: RE: [PATCH v3 1/2] drm/amdgpu: bound SR-IOV mailbox ACK clear poll on
+ disconnect
+Thread-Topic: [PATCH v3 1/2] drm/amdgpu: bound SR-IOV mailbox ACK clear poll
+ on disconnect
+Thread-Index: AQHdjTUnV2mpJVRIIUmdoLvJg+pY9rdfimWA
+Date: Wed, 16 Dec 2026 11:41:39 +0000
+Message-ID: <BL1PR12MB5302A33254D66B388E2808388F5E2@BL1PR12MB5302.namprd12.prod.outlook.com>
 References: <20261216081159.412983-1-zihengw03@163.com>
- <20261216081159.412983-2-zihengw03@163.com>
-In-Reply-To: <20261216081159.412983-2-zihengw03@163.com>
+In-Reply-To: <20261216081159.412983-1-zihengw03@163.com>
 Accept-Language: en-US
 Content-Language: en-US
 X-MS-Has-Attach: 
 X-MS-TNEF-Correlator: 
 msip_labels: MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Enabled=True;
  MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_SiteId=3dd8961f-e488-4e60-8e11-a82d994e183d;
- MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_SetDate=2026-12-16T11:41:28.0000000Z;
+ MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_SetDate=2026-12-16T11:41:36.0000000Z;
  MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Name=AMD General
  v26; MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_ContentBits=3;
  MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Method=Standard
@@ -69,46 +68,46 @@ authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=amd.com;
 x-ms-publictraffictype: Email
 x-ms-traffictypediagnostic: BL1PR12MB5302:EE_|PH0PR12MB7079:EE_
-x-ms-office365-filtering-correlation-id: b346f8dd-d7ca-4650-ebaf-08df5b6988e2
+x-ms-office365-filtering-correlation-id: f2d28f38-30b4-4906-8269-08df5b698ca0
 x-ms-exchange-senderadcheck: 1
 x-ms-exchange-antispam-relay: 0
 x-microsoft-antispam: BCL:0;
- ARA:13230040|23010399003|1800799024|366016|376014|18002099003|22082099003|38070700021|10067099003|261021121427099003|261021123027099003|261022105027099003|261028144727099003|261022075727099003|261026140227099003|261026121527099003|261102123227099003|261009220027099003|261009221227099003|261009223327099003|261009223027099003|261009221727099003|6133799003|11063799006|4143699003|56012099006;
-x-microsoft-antispam-message-info: xDIQdCu2sVzNkNMoJ6nqBFxHh2YQbVJzpY5yiATshoQIdZ8YEE3v18hLo0AVch5y5/kG5ZnfZOvKwJmVvIah8/EzWSv+tP/82dWDit9OfW0wKsIcYcc1azlB7KeR6ASVX2o2NqnCqzyjUhhU/aYpE2jDFYdsDfLVpL/edx3hVTVDz24sqrrXHHHQ4kyjFvBJt3uFKubpfbmVq5k0GIdJ7ASoES8kq4LjCj7l+qarm4nnyK4klY4Pao+VwXg27lQuwYaX9hNyFLZamszivwY7fvZvcLuHarV16mTbeHkiCMkM2zKsPNBEFcKaa0ZkY0P/XrSbeCYNVntZDOpLyyQu4NJOfySvQuhsmnXFAf4AMi8IkDSG8odPARvH8rNwlu1ZGT7Y0ECy/VX45BRz0a/X8HTgTeDej5M9MTqMbgjbst6SDspX1L/QBhOJ6ymPHEgubd+cr1XmQZSFrf54EtJlt+FXa+WJSz9aURoiU+43MQUlKeFb5DS2QWDtpe6k8O1xTRQvyldtpt5GfHUdqIHe1KwpQk2CczzXmVspBUXMjw8WoYMk4qVvc3Jd2nY6Hj9gDcwZKMIbe5LsOjkpidi/LghvJU4XEhj3bvMinzyt9pOTJnlc/OOZg7kJVkPCr5Bgv7D7Bd3qbKaoHc8T8jNKsZhc6LWp5AlDZbZwOUqNZ5Y=
+ ARA:13230040|23010399003|1800799024|366016|376014|18002099003|22082099003|38070700021|10067099003|261021121427099003|261021123027099003|261022113327099003|261022105027099003|261028144727099003|261022075727099003|261026140227099003|261026121527099003|261102123227099003|261009223027099003|11063799006|56012099006;
+x-microsoft-antispam-message-info: D6QiG+NAeyXCUqTsc94AqJQry2/3MyuLZM9jUT/a0yYLtf5YgPPMFr57AK7jLB5kNDmfi37LdOxetY00bVFMBNSlBwmlgss3COszATwsxReb1VwOvPFkRmMUQK+T8VWNRJFD3SFvGL9QcNklqCINl2XeeBQS/KNoChljxYGOF8BQ+Jj73pfOL/ZaFbrbkLCm2dlesJeB7/NhAEOOL2E+uP1BJWMDGwU0c178KXtH5mL9bQN4wvPi0CNGQQCtfSoXSDKxudH1fxwpvWmybLWAnY36z7vrIT6BzO31KfE3D4Kks9GQISy2VlsXk8lralVb2kNiTv9WYw5IrDHJEFDyrudCHqNV81VDQ6hHqlAczYIGcFONpe6qzqM7KQaU/7YlQ+Xe04nDsnYlFbrDKvTWWG+vK2vpdqY48eZZNj6TAkSHYJaF20tOTrCho6lg/cMQxtsoDMtPbfTEBle2B/OtQICcu4wWCirI/CZY4RsVWG2y7chZHMDijQFr0QHlJVq1PjeW5VHY4WW68484HCcKJqs7PBhZET0MKrOZgVgs/mYxuufh2db7BnbtbormDD0nAWKe6Yx1Q1oDgaguZ6FAFpyGHDJHgyYlVb+eMU1NND8qOEwkwBKPLqaow6MrIqdQcN96OSqu7cDKvItykXZP0KQYWYbS1N9sm+mARsmxxhI=
 x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:BL1PR12MB5302.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(18002099003)(22082099003)(38070700021)(10067099003)(261021121427099003)(261021123027099003)(261022105027099003)(261028144727099003)(261022075727099003)(261026140227099003)(261026121527099003)(261102123227099003)(261009220027099003)(261009221227099003)(261009223327099003)(261009223027099003)(261009221727099003)(6133799003)(11063799006)(4143699003)(56012099006);
+ SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(18002099003)(22082099003)(38070700021)(10067099003)(261021121427099003)(261021123027099003)(261022113327099003)(261022105027099003)(261028144727099003)(261022075727099003)(261026140227099003)(261026121527099003)(261102123227099003)(261009223027099003)(11063799006)(56012099006);
  DIR:OUT; SFP:1101; 
 x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?O+CyFi5Z24GnvlcAmpepNL3kjLX95VbrgL8BWP/KUUH0uIm3d8nYj+0sbWoZ?=
- =?us-ascii?Q?17IB26WGkjR7TdZ4gyZlv0jQgyDcPdh/aLabE9W3OlzOz3dablbQbN1y1cNg?=
- =?us-ascii?Q?tb/mbrPhQ07L7t8dQdyrsAnC7lYo+mJFbGCveJwx/0i0yabmdLsokpqqWCnZ?=
- =?us-ascii?Q?inQt9MXlXMadCszrzQjml8hI+/+E88YaGqe4nYPIuN567vj7zFOPu3PQj4hB?=
- =?us-ascii?Q?I6KVUuvXPj0dPcfXF4lFE4FjkwvGBeqiPL0hG/rz9p4hBVqIQF6cTHOD0j6b?=
- =?us-ascii?Q?wva7tv3gvUMttRH6txp4VZbmSETu25C0hOkDKHBoVSYdJCq7AO4rf2oriWwS?=
- =?us-ascii?Q?erEconJlU3rosUj09b4Ze3Jpiic1g+Hfye6xsBFaZF8E5LLbFV8K6v+0c755?=
- =?us-ascii?Q?4rrfSKFZ+kqCxgshkBVUeJ1DSu0MGxMGG0pWkTmJsIU4ztkpD46haN1xejLq?=
- =?us-ascii?Q?5Lxy9WSFD1UPFh7ueMBzzSIRibEOntIvvu2SbqTl8jkggkwEAYEbf+JQg3im?=
- =?us-ascii?Q?zkHkLEWsw9Hg663HxYJLLmOoA6QDzZjof/NBt9pQQPnWbG3EioJWTs/p1ILr?=
- =?us-ascii?Q?0uNsKfjYvUGTVASmeAFIHoHiZQxxxVkisrdeZ53oPK15MUdjNkvaEnG4gMvh?=
- =?us-ascii?Q?u2nSoNvj5MuPECm2VjEo20VpO6QCYydM2Zr6j9tDm00odeR3SrWAhJYRWMhc?=
- =?us-ascii?Q?p/h/mCRnMsKCU1XVelUnZR/bU60kgf26/AdPH41c2NRMtIbck70a0fISZULP?=
- =?us-ascii?Q?nRLbRFnvxxBjF5g2lXdEFzB1S/nXlagW++PdfbF/qY515ldC2J6uze/r867G?=
- =?us-ascii?Q?0H4bOUFqiXF67HFE1DehKSW26tfdYnrkn3cmTTfSH55aZ1h0EzULggKrG9Es?=
- =?us-ascii?Q?3Dvr1jGFnxp42n8aOHZuyi+vj5akDX6wvcp1YDiSJxtEOTO4b6xmn0/55LoD?=
- =?us-ascii?Q?QkmsYZt5GCUfgQZeSTmbIQCgZClOhqusjAM3SuvzK/3kn/ikli10AADow94k?=
- =?us-ascii?Q?g8sf9jDKsJb2Ee9KFn/Wgvs9k9IGGNo90QXTGnjSdu+0Y9NPXHjUnS9AzbrR?=
- =?us-ascii?Q?hDsntmS7ow4npJNTv826oM4YfIL+pcY/5GYvid/cAr+3G+zC8ioDLnAh+AqJ?=
- =?us-ascii?Q?hLkhdAlf9AjomFwd8dje2EiR0oRPO5EVZJhifZvMrH0UgQtdQXJ61iyFoGll?=
- =?us-ascii?Q?ysV5gxwthhnwsJeBbSbhI/OjVXJoEy6FnmH3LU7ahvxdM+HsDfctcfngAqAz?=
- =?us-ascii?Q?8Wv93qKyqdwrj3SZsualhhZOMSfWs3tIZvekWFVF6+CK0xunH2ZOnKbz3Vt5?=
- =?us-ascii?Q?wSFrZ9FMZhuUaV02wG71J7rVe6N2KID0AluVFGGxxaXU1+t6Vd90r3jCDXAV?=
- =?us-ascii?Q?atxG37N0P6AVqOQKC/Nhzu9ajm3U6IaV/fGJhov8BUsVir3NTCRItxdRo2j6?=
- =?us-ascii?Q?HRQrrTBryYLCoutzn60VXITgrLxwXGExIyB18yZzAaKlRCGcqwuJqePOnDDW?=
- =?us-ascii?Q?q/NNDDPGaTFqC64lwMiq7joqFSADV0heDQGRUuWN1LbqljelT22OadAQf4jc?=
- =?us-ascii?Q?RNZab6rElEy26BxXQLiK2ozkXGMT89fKuDIYyWckOQDF1Br0VzDKbsbk3ojx?=
- =?us-ascii?Q?+MDY0C6oes41W52kT7fiqgHPoVt7cOiVxBJfwyhmgrgUFBzWhASw0Iikjp8E?=
- =?us-ascii?Q?rUO6S1PmJM1K1mdEW4WlZI+3pVObGtp6/xg6n9vBEbUYqBHh?=
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?DFmMO77A4x1gmSpv6SryxSPqc8rawcBog/mBokAV8VPV1spVf1WqZ/cCgg/j?=
+ =?us-ascii?Q?pcoAOgND+IEeYOx2qR8GETRXnQa38gO/adocevbYkDEMNtBhtpDHffRYg1/3?=
+ =?us-ascii?Q?n4UUaMNeaYESsmFqpFVzvL1ee2Q/EKRbg7rrvNhvWVZLLjmpR8A1xOo51xS0?=
+ =?us-ascii?Q?EhIKnAYLZz8pnIWHI3hkzBnYhnhmNEMGoe1khXIgb/Q+1PW7WXxB9RkJnMHq?=
+ =?us-ascii?Q?KQlF/ELkbGRL5UtYlo/xTAiolpa/D27P4rjAgP+PoPXq9ViWmiFwQ1gXADX9?=
+ =?us-ascii?Q?6l4A+9mXA6obg5qizG1zW7XUfZdyP2sXO6VXlr+fLrYnlaJYWy4OkiAESYzf?=
+ =?us-ascii?Q?/lbIKHnMkcuFq6Qug1ejRAuYUFkGAOnV9duIrF2SgaOlmaeW4S3P3e4e1twI?=
+ =?us-ascii?Q?rfLazTc11jWEuCo4aW1ck10dCBMi7cdwEfiSX7IQ7m5Q7hI0R7vTIG7JP4uJ?=
+ =?us-ascii?Q?mByswZbixMjkKh1ZaZ6fPolmRyt2BGnBM5uRcFVva0l/5qixUu5sPO4M2wwi?=
+ =?us-ascii?Q?6I2UBY8veYw8FQJfg1LkgkLbBfWrfnrWrtfHOidfAQAB7ghH/LJ1YooTEX54?=
+ =?us-ascii?Q?FfZwfzKxNdWXHVr+y6+4Wr46ErJrCpNFndM/b4ZweSYysk0yj9h17TW8emhb?=
+ =?us-ascii?Q?YBFZNmJYUf0tlRU6Eh4R/xp4posS+Kf81jhxHl3jg56GiU5PEIXanMC0g9RA?=
+ =?us-ascii?Q?CY1vKOm+9ymYWSB4XJlicesoMMYMNPDgpUUqQyV21xHMpW2B8hoefGNnmfK7?=
+ =?us-ascii?Q?6JJleisW8tUrjjObmg+jcdUcInLGylwrIaLVl6brWON0Zm2Tz0vCfCMwSLEb?=
+ =?us-ascii?Q?3wTX7kf2epohKSzBQO9Y5k2AhHafsqi4h0O7QnEf30v7v2JRzXATH5V3Kp2Z?=
+ =?us-ascii?Q?/kOKScIaWiJTsTZ8Iv+MREdVmFmcUW17VzLe6WsD42yD/V+ZzJtqEq0HhMZ4?=
+ =?us-ascii?Q?sHTHde7JpsE0n2DO5HkylJ8bXMkSzRnu+R5DhFPKKpvAsTqI43qrA2AYEhy6?=
+ =?us-ascii?Q?hz9ac8j1ZcVyZLviEbRLGY45ULqgEvhjojWmvqI1sKjIxHcvD+jARWKhSZBd?=
+ =?us-ascii?Q?deZRZ8D9HUFG3sNESTeWFYQju3jsk4ovl5nCnSz2FyAhtpilwuZ+NgTs2FYJ?=
+ =?us-ascii?Q?AjoSXQ4MsNEO2LH0cJ/pkc08gqW+4TK935EspZu44jeLG9j+6RjwjWkLUgoW?=
+ =?us-ascii?Q?CdTc8tboumbvYGrs6fGN8pu9qiWlL2j8+STBpzJ8BHyI1bKLAMkuLUBX9fXf?=
+ =?us-ascii?Q?4PlT/DinbLOKCpsfxD2PciDTDVM7jmhMFku6fdj842KFFK98M4L0jwvIwAmG?=
+ =?us-ascii?Q?Poro0KNhfBy6rIlvClK1l0sNi3CGFMY2ypKuaS6ULdsE+iH4xDIk23Ks2x5s?=
+ =?us-ascii?Q?OKQb+Pxotqdsxoxsh6eAffly5on4cORKD6NF53Tk7BTPqHWAL7lqcmSh5h50?=
+ =?us-ascii?Q?lLGherUO7x8+slmEII9+7dPvig3vx0qgJ9LSNpmkqyj/l7W9wvyCQtLHuURM?=
+ =?us-ascii?Q?MdsgtaRs0UM0KgqWHZsgjt54Ejcm1oUi7fZkuEwaTtUet9ejudX7m/pBeU1X?=
+ =?us-ascii?Q?j0QK6V1jf4kPqkz056SM91XzGD5mHf7QEjFk7eA9bVxEMbkcPGVtDb9T+Rk7?=
+ =?us-ascii?Q?+tvD9uDkO/P5QAB+scf06CQBKc8df2vFfp1Y0bxvvDEYJTrfKGjiUzdRgL/u?=
+ =?us-ascii?Q?OqW/ks+hIb1mVvICF5DcXtJIoe8lj5ZL5l0RfQbD21xqEPqR?=
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
@@ -116,12 +115,12 @@ MIME-Version: 1.0
 X-OriginatorOrg: amd.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
 X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5302.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b346f8dd-d7ca-4650-ebaf-08df5b6988e2
-X-MS-Exchange-CrossTenant-originalarrivaltime: 16 Dec 2026 11:41:33.5828 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: f2d28f38-30b4-4906-8269-08df5b698ca0
+X-MS-Exchange-CrossTenant-originalarrivaltime: 16 Dec 2026 11:41:39.8371 (UTC)
 X-MS-Exchange-CrossTenant-fromentityheader: Hosted
 X-MS-Exchange-CrossTenant-id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: /62Cu4z5EDsQ/2LcOYDC7SmYNgslX9stE2ofSK69hDKrhjQqGunGUNByDDMxYwxR
+X-MS-Exchange-CrossTenant-userprincipalname: F5W/oj4wopNaApHSx1RkObJXn/o5jyFVWLQx5d6UJEN2L0ipVLIHwTe1BBNTIf2c
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR12MB7079
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -157,405 +156,266 @@ r
 >Cc: Deng, Emily <Emily.Deng@amd.com>; amd-gfx@lists.freedesktop.org; dri-
 >devel@lists.freedesktop.org; linux-kernel@vger.kernel.org; stable@vger.ker=
 nel.org
->Subject: [PATCH v3 2/2] drm/amdgpu: cancel SR-IOV bad-page works in fini_h=
-w
->before teardown
+>Subject: [PATCH v3 1/2] drm/amdgpu: bound SR-IOV mailbox ACK clear poll on
+>disconnect
 >
->On SR-IOV VFs, mailbox interrupt handlers schedule
->virt->req_bad_pages_work and virt->handle_bad_pages_work onto the global
->system workqueue. Those workers stop vf2pf_work, access mailbox MMIO, read
->PF2VF exchange tables, update virt->virt_eh_data, reserve retired VRAM via=
- TTM,
->and re-arm virt->vf2pf_work through amdgpu_virt_xchg_start_work(). Neither=
- bad-
->page work item is canceled during amdgpu_device_fini_hw(), so either worke=
-r can
->run concurrently with the FINI mailbox handshake or survive into
->amdgpu_ras_pre_fini(), amdgpu_device_ip_fini_early(),
->ttm_device_clear_dma_mappings(), amdgpu_device_unmap_mmio(), or
->amdgpu_virt_release_ras_err_handler_data(),
->causing use-after-free, unmapped MMIO access, or re-arming of vf2pf_work a=
-fter
->teardown.
+>Both xgpu_ai_mailbox_trans_msg() and xgpu_nv_mailbox_trans_msg() clear
+>TRN_MSG_VALID and spin in an unbounded while (trn) loop until TRN_MSG_ACK
+>deasserts. When the PCIe device is hot-unplugged, register reads return 0x=
+ff so trn
+>stays asserted, hanging teardown callers such as
+>amdgpu_virt_request_full_gpu(adev, false) and any bad-page work synchronou=
+sly
+>canceled during device removal. xgpu_ai_mailbox_trans_msg() has no early e=
+xit on
+>disconnect or timeout at all, and
+>xgpu_nv_mailbox_trans_msg() only exits on 0xFFFFFFFF in RCV_DW0 or
+>IDH_RAS_ERROR_DETECTED, which fails if the PF leaves TRN_MSG_ACK
+>asserted while the device is still responsive or if RCV_DW0 differs.
 >
->Consolidate both identical work handlers into amdgpu_virt.c and initialize=
- vf2pf_work,
->req_bad_pages_work, and handle_bad_pages_work once in amdgpu_virt_init() w=
-hen
->a VF is detected, rather than re-initializing them in mailbox IRQ setup. G=
-uard mailbox
->IRQ scheduling with READ_ONCE(adev->shutdown), guard the bad-page workers
->with
->READ_ONCE(adev->shutdown) and pci_dev_is_disconnected(adev->pdev), make
->amdgpu_virt_xchg_stop_work() unconditionally cancel vf2pf_work on VFs, and=
- drain
->both bad-page works along with vf2pf_work before
->amdgpu_virt_request_full_gpu(adev, false) and again after
->amdgpu_irq_fini_hw() in amdgpu_device_fini_hw().
+>Split the pre-send ACK-clear wait into
+>xgpu_{ai,nv}_mailbox_wait_ack_clear() and the transmit/poll_ack() step int=
+o
+>xgpu_{ai,nv}_mailbox_send_msg() while keeping
+>xgpu_{ai,nv}_mailbox_trans_msg() invoking both for .trans_msg and ready_to=
+_reset().
+>In wait_ack_clear(), exit immediately with -ENODEV when
+>pci_dev_is_disconnected(adev->pdev) is true and bound the ACK-clear wait w=
+ith
+>AI/NV_MAILBOX_POLL_ACK_TIMEDOUT returning -ETIME (matching other mailbox
+>timeouts and avoiding AMDGPU_RETRY_SRIOV_RESET() retries). Abort
+>xgpu_{ai,nv}_send_access_requests*() early on -ENODEV or -ETIME from
+>wait_ack_clear() while preserving the existing post-send poll_ack() "conti=
+nue"
+>fallback.
 >
 >Found by LLM-assisted static analysis.
 >Compile-tested only on x86_64; not tested on real hardware.
 >
->Fixes: 5da3d8820dd3 ("drm/amdgpu: Implement Runtime Bad Page query for VFs=
-")
+>Fixes: 48527e5296ed ("drm/amdgpu: refactoring mailbox to fix TDR handshake
+>bugs(v2)")
+>Fixes: 3636169cc0e1 ("drm/amdgpu: Add SRIOV mailbox backend for Navi1x")
 >Cc: stable@vger.kernel.org
 >Signed-off-by: Ziheng Wei <zihengw03@163.com>
 >---
 >v2 -> v3:
->- Restrict this fix strictly to amdgpu_device_fini_hw() teardown; drop
->  the suspend/resume defer-and-replay pending flags and xchg(bool) so no
->  interleaved-handshake race or cross-arch xchg() build failure is
->  introduced (Emily Deng).
+>- Return -ETIME instead of -ETIMEDOUT on TRN_MSG_ACK clear timeout,
+>  matching all other mailbox timeouts and avoiding
+>  AMDGPU_RETRY_SRIOV_RESET() retries (Emily Deng).
+>- Split xgpu_{ai,nv}_mailbox_wait_ack_clear() and
+>  xgpu_{ai,nv}_mailbox_send_msg() so xgpu_{ai,nv}_send_access_requests*()
+>  aborts early on pre-send -ENODEV or -ETIME without altering the
+>  existing post-send poll_ack() "continue" fallback (Emily Deng).
 >
->v2: https://lore.kernel.org/r/20261215030755.276310-2-zihengw03@163.com
+>v2: https://lore.kernel.org/r/20261215030755.276310-1-zihengw03@163.com
 >v1: https://lore.kernel.org/r/20261214132647.227888-1-zihengw03@163.com
-> drivers/gpu/drm/amd/amdgpu/amdgpu_device.c    | 12 +++-
-> drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c      | 56 ++++++++++++++++---
-> drivers/gpu/drm/amd/amdgpu/amdgpu_virt_xchg.c | 17 ++++--
-> drivers/gpu/drm/amd/amdgpu/mxgpu_ai.c         | 37 +-----------
-> drivers/gpu/drm/amd/amdgpu/mxgpu_nv.c         | 37 +-----------
-> 5 files changed, 75 insertions(+), 84 deletions(-)
+> drivers/gpu/drm/amd/amdgpu/mxgpu_ai.c | 47 +++++++++++++++++++++++----
+>drivers/gpu/drm/amd/amdgpu/mxgpu_nv.c | 43 +++++++++++++++++++++---
+> 2 files changed, 78 insertions(+), 12 deletions(-)
 >
->diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
->b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
->index 557292ea2..5dcd5e140 100644
->--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
->+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
->@@ -4367,7 +4367,7 @@ void amdgpu_device_fini_hw(struct amdgpu_device
->*adev)
->       if (adev->mman.initialized)
->               drain_workqueue(adev->mman.bdev.wq);
->
->-      adev->shutdown =3D true;
->+      WRITE_ONCE(adev->shutdown, true);
->
->       unregister_pm_notifier(&adev->pm_nb);
->
->@@ -4375,8 +4375,10 @@ void amdgpu_device_fini_hw(struct amdgpu_device
->*adev)
->        * to avoid preemption on IB test
->        */
->       if (amdgpu_sriov_vf(adev)) {
->-              amdgpu_virt_request_full_gpu(adev, false);
->+              cancel_work_sync(&adev->virt.req_bad_pages_work);
->+              cancel_work_sync(&adev->virt.handle_bad_pages_work);
->               amdgpu_virt_xchg_stop_work(adev);
->+              amdgpu_virt_request_full_gpu(adev, false);
->       }
->
->       amdgpu_device_set_pg_state(adev, AMD_PG_STATE_UNGATE); @@ -
->4415,6 +4417,12 @@ void amdgpu_device_fini_hw(struct amdgpu_device *adev)
->
->       amdgpu_irq_fini_hw(adev);
->
->+      if (amdgpu_sriov_vf(adev)) {
->+              cancel_work_sync(&adev->virt.req_bad_pages_work);
->+              cancel_work_sync(&adev->virt.handle_bad_pages_work);
->+              amdgpu_virt_xchg_stop_work(adev);
->+      }
->+
->       if (adev->mman.initialized)
->               ttm_device_clear_dma_mappings(&adev->mman.bdev);
->
->diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c
->b/drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c
->index 0af34b036..49dbb01db 100644
->--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c
->+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c
->@@ -602,24 +602,64 @@ static void amdgpu_virt_init_ras(struct amdgpu_devic=
-e
->*adev)
->       adev->virt.ras.cper_rptr =3D 0;
-> }
->
->+static void amdgpu_virt_req_bad_pages_work(struct work_struct *work) {
->+      struct amdgpu_virt *virt =3D container_of(work, struct amdgpu_virt,
->+                                              req_bad_pages_work);
->+      struct amdgpu_device *adev =3D container_of(virt, struct amdgpu_dev=
-ice,
->+                                                virt);
->+
->+      if (down_read_trylock(&adev->reset_domain->sem)) {
->+              if (!READ_ONCE(adev->shutdown) &&
->+                  !pci_dev_is_disconnected(adev->pdev)) {
->+                      amdgpu_virt_xchg_stop_work(adev);
->+                      amdgpu_virt_request_bad_pages(adev);
->+              }
->+              up_read(&adev->reset_domain->sem);
->+      }
->+}
->+
->+static void amdgpu_virt_handle_bad_pages_work(struct work_struct *work)
->+{
->+      struct amdgpu_virt *virt =3D container_of(work, struct amdgpu_virt,
->+                                              handle_bad_pages_work);
->+      struct amdgpu_device *adev =3D container_of(virt, struct amdgpu_dev=
-ice,
->+                                                virt);
->+
->+      if (down_read_trylock(&adev->reset_domain->sem)) {
->+              if (!READ_ONCE(adev->shutdown) &&
->+                  !pci_dev_is_disconnected(adev->pdev)) {
->+                      amdgpu_virt_xchg_stop_work(adev);
->+                      amdgpu_virt_xchg_start_work(adev);
->+              }
->+              up_read(&adev->reset_domain->sem);
->+      }
->+}
->+
-> void amdgpu_virt_init(struct amdgpu_device *adev)  {
->       bool is_sriov =3D false;
->       uint32_t reg =3D amdgpu_virt_init_detect_asic(adev);
->
->+      /*
->+       * Initialize SR-IOV exchange and bad-page work items once when a V=
-F is
->+       * detected, before early init or IRQ setup, so teardown can safely
->+       * cancel them on any failure or unload path.
->+       */
->+      if (amdgpu_sriov_vf(adev)) {
->+              INIT_DELAYED_WORK(&adev->virt.vf2pf_work,
->+                                amdgpu_virt_update_vf2pf_work_item);
->+              INIT_WORK(&adev->virt.req_bad_pages_work,
->+                        amdgpu_virt_req_bad_pages_work);
->+              INIT_WORK(&adev->virt.handle_bad_pages_work,
->+                        amdgpu_virt_handle_bad_pages_work);
->+      }
->+
->       is_sriov =3D amdgpu_virt_init_req_data(adev, reg);
->
->       if (is_sriov) {
->               amdgpu_virt_xchg_notify_region(adev);
->               amdgpu_virt_init_ras(adev);
->-
->-              /*
->-               * Initialize the vf2pf work here, before early init writes
->-               * vf2pf_update_interval_ms, so a teardown after a failed i=
-nit
->-               * can cancel the work safely.
->-               */
->-              INIT_DELAYED_WORK(&adev->virt.vf2pf_work,
->-                                amdgpu_virt_update_vf2pf_work_item);
->       }
-> }
->
->diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_virt_xchg.c
->b/drivers/gpu/drm/amd/amdgpu/amdgpu_virt_xchg.c
->index 26e6b1597..1f353ecd4 100644
->--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_virt_xchg.c
->+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_virt_xchg.c
->@@ -273,6 +273,9 @@ void amdgpu_virt_update_vf2pf_work_item(struct work_st=
-ruct
->*work)
->       struct amdgpu_device *adev =3D container_of(work, struct amdgpu_dev=
-ice,
->virt.vf2pf_work.work);
->       int ret;
->
->+      if (READ_ONCE(adev->shutdown) || pci_dev_is_disconnected(adev->pdev=
-))
->+              return;
->+
->       ret =3D amdgpu_virt_read_pf2vf_data(adev);
->       if (ret) {
->               adev->virt.vf2pf_update_retry_cnt++;
->@@ -382,11 +385,14 @@ void amdgpu_virt_read_pf2vf_data_early(struct
->amdgpu_device *adev)
->
-> void amdgpu_virt_xchg_stop_work(struct amdgpu_device *adev)  {
->-      if (adev->virt.vf2pf_update_interval_ms !=3D 0) {
->+      if (!amdgpu_sriov_vf(adev))
->+              return;
->+
->+      if (adev->virt.vf2pf_update_interval_ms !=3D 0)
->               dev_info(adev->dev, "clean up the vf2pf work item\n");
->-              cancel_delayed_work_sync(&adev->virt.vf2pf_work);
->-              adev->virt.vf2pf_update_interval_ms =3D 0;
->-      }
->+
->+      cancel_delayed_work_sync(&adev->virt.vf2pf_work);
->+      adev->virt.vf2pf_update_interval_ms =3D 0;
-> }
->
-> static int amdgpu_virt_xchg_set_data_table_va(struct amdgpu_device *adev)=
- @@ -
->468,6 +474,9 @@ int amdgpu_virt_xchg_start_work(struct amdgpu_device *adev=
-)  {
->       int r;
->
->+      if (READ_ONCE(adev->shutdown) || pci_dev_is_disconnected(adev->pdev=
-))
->+              return 0;
->+
->       r =3D amdgpu_virt_exchange_data(adev);
->       if (r)
->               return r;
 >diff --git a/drivers/gpu/drm/amd/amdgpu/mxgpu_ai.c
 >b/drivers/gpu/drm/amd/amdgpu/mxgpu_ai.c
->index fe36e1f52..de41ff79f 100644
+>index e9e3bf792..fe36e1f52 100644
 >--- a/drivers/gpu/drm/amd/amdgpu/mxgpu_ai.c
 >+++ b/drivers/gpu/drm/amd/amdgpu/mxgpu_ai.c
->@@ -337,37 +337,6 @@ static void xgpu_ai_mailbox_flr_work(struct work_stru=
-ct
->*work)
->       }
+>@@ -126,27 +126,44 @@ static int xgpu_ai_poll_msg(struct amdgpu_device *ad=
+ev,
+>enum idh_event event)
+>       return -ETIME;
 > }
 >
->-static void xgpu_ai_mailbox_req_bad_pages_work(struct work_struct *work) =
--{
->-      struct amdgpu_virt *virt =3D container_of(work, struct amdgpu_virt,
->req_bad_pages_work);
->-      struct amdgpu_device *adev =3D container_of(virt, struct amdgpu_dev=
-ice, virt);
->-
->-      if (down_read_trylock(&adev->reset_domain->sem)) {
->-              amdgpu_virt_xchg_stop_work(adev);
->-              amdgpu_virt_request_bad_pages(adev);
->-              up_read(&adev->reset_domain->sem);
->-      }
->-}
->-
->-/**
->- * xgpu_ai_mailbox_handle_bad_pages_work - Reinitialize the data exchange
->region to get fresh bad page information
->- * @work: pointer to the work_struct
->- *
->- * This work handler is triggered when bad pages are ready, and it reinit=
-ializes
->- * the data exchange region to retrieve updated bad page information from=
- the host.
->- */
->-static void xgpu_ai_mailbox_handle_bad_pages_work(struct work_struct *wor=
-k) -{
->-      struct amdgpu_virt *virt =3D container_of(work, struct amdgpu_virt,
->handle_bad_pages_work);
->-      struct amdgpu_device *adev =3D container_of(virt, struct amdgpu_dev=
-ice, virt);
->-
->-      if (down_read_trylock(&adev->reset_domain->sem)) {
->-              amdgpu_virt_xchg_stop_work(adev);
->-              amdgpu_virt_xchg_start_work(adev);
->-              up_read(&adev->reset_domain->sem);
->-      }
->-}
->-
-> static int xgpu_ai_set_mailbox_rcv_irq(struct amdgpu_device *adev,
->                                      struct amdgpu_irq_src *src,
->                                      unsigned type,
->@@ -391,12 +360,12 @@ static int xgpu_ai_mailbox_rcv_irq(struct amdgpu_dev=
-ice
->*adev,
->       switch (event) {
->       case IDH_RAS_BAD_PAGES_READY:
->               xgpu_ai_mailbox_send_ack(adev);
->-              if (amdgpu_sriov_runtime(adev))
->+              if (amdgpu_sriov_runtime(adev) && !READ_ONCE(adev->shutdown=
-))
->                       schedule_work(&adev->virt.handle_bad_pages_work);
->               break;
->       case IDH_RAS_BAD_PAGES_NOTIFICATION:
->               xgpu_ai_mailbox_send_ack(adev);
->-              if (amdgpu_sriov_runtime(adev))
->+              if (amdgpu_sriov_runtime(adev) && !READ_ONCE(adev->shutdown=
-))
->                       schedule_work(&adev->virt.req_bad_pages_work);
->               break;
->       case IDH_UNRECOV_ERR_NOTIFICATION:
->@@ -482,8 +451,6 @@ int xgpu_ai_mailbox_get_irq(struct amdgpu_device *adev=
-)
->       }
+>-static int xgpu_ai_mailbox_trans_msg (struct amdgpu_device *adev,
+>-            enum idh_request req, u32 data1, u32 data2, u32 data3)
+>+static int xgpu_ai_mailbox_wait_ack_clear(struct amdgpu_device *adev)
+> {
+>-      u32 reg;
+>-      int r;
+>+      unsigned long end =3D jiffies +
+>+msecs_to_jiffies(AI_MAILBOX_POLL_ACK_TIMEDOUT);
+>       uint8_t trn;
 >
->       INIT_WORK(&adev->virt.flr_work, xgpu_ai_mailbox_flr_work);
->-      INIT_WORK(&adev->virt.req_bad_pages_work,
->xgpu_ai_mailbox_req_bad_pages_work);
->-      INIT_WORK(&adev->virt.handle_bad_pages_work,
->xgpu_ai_mailbox_handle_bad_pages_work);
+>       /* IMPORTANT:
+>        * clear TRN_MSG_VALID valid to clear host's RCV_MSG_ACK
+>        * and with host's RCV_MSG_ACK cleared hw automatically clear host'=
+s
+>RCV_MSG_ACK
+>        * which lead to VF's TRN_MSG_ACK cleared, otherwise below
+>xgpu_ai_poll_ack()
+>-       * will return immediatly
+>+       * will return immediately
+>        */
+>       do {
+>+              if (pci_dev_is_disconnected(adev->pdev))
+>+                      return -ENODEV;
+>+
+>               xgpu_ai_mailbox_set_valid(adev, false);
+>               trn =3D xgpu_ai_peek_ack(adev);
+>               if (trn) {
+>+                      if (time_after(jiffies, end)) {
+>+                              dev_err(adev->dev,
+>+                                      "TRN_MSG_ACK did not clear in %d ms=
+ec\n",
+>+                                      AI_MAILBOX_POLL_ACK_TIMEDOUT);
+>+                              return -ETIME;
+>+                      }
+>                       dev_err_ratelimited(adev->dev, "trn=3D%x ACK should=
+ not assert!
+>wait again !\n", trn);
+>                       msleep(1);
+>               }
+>-      } while(trn);
+>+      } while (trn);
+>+
+>+      return 0;
+>+}
+>+
+>+static int xgpu_ai_mailbox_send_msg(struct amdgpu_device *adev,
+>+                                  enum idh_request req, u32 data1,
+>+                                  u32 data2, u32 data3)
+>+{
+>+      u32 reg;
+>+      int r;
 >
->       return 0;
+>       reg =3D RREG32_NO_KIQ(SOC15_REG_OFFSET(NBIO, 0,
+>
+>mmBIF_BX_PF0_MAILBOX_MSGBUF_TRN_DW0));
+>@@ -173,12 +190,28 @@ static int xgpu_ai_mailbox_trans_msg (struct
+>amdgpu_device *adev,
+>       return r;
 > }
+>
+>+static int xgpu_ai_mailbox_trans_msg(struct amdgpu_device *adev,
+>+                                   enum idh_request req, u32 data1,
+>+                                   u32 data2, u32 data3)
+>+{
+>+      int r =3D xgpu_ai_mailbox_wait_ack_clear(adev);
+>+
+>+      if (r)
+>+              return r;
+>+
+>+      return xgpu_ai_mailbox_send_msg(adev, req, data1, data2, data3); }
+>+
+> static int xgpu_ai_send_access_requests(struct amdgpu_device *adev,
+>                                       enum idh_request req)
+> {
+>       int r;
+>
+>-      xgpu_ai_mailbox_trans_msg(adev, req, 0, 0, 0);
+>+      r =3D xgpu_ai_mailbox_wait_ack_clear(adev);
+>+      if (r =3D=3D -ENODEV || r =3D=3D -ETIME)
+>+              return r;
+>+
+>+      xgpu_ai_mailbox_send_msg(adev, req, 0, 0, 0);
+>
+>       /* start to check msg if request is idh_req_gpu_init_access */
+>       if (req =3D=3D IDH_REQ_GPU_INIT_ACCESS ||
 >diff --git a/drivers/gpu/drm/amd/amdgpu/mxgpu_nv.c
 >b/drivers/gpu/drm/amd/amdgpu/mxgpu_nv.c
->index cd0d71737..9d89e4425 100644
+>index f6e99b07c..cd0d71737 100644
 >--- a/drivers/gpu/drm/amd/amdgpu/mxgpu_nv.c
 >+++ b/drivers/gpu/drm/amd/amdgpu/mxgpu_nv.c
->@@ -483,37 +483,6 @@ static void xgpu_nv_mailbox_flr_work(struct work_stru=
-ct
->*work)
->       }
+>@@ -151,30 +151,47 @@ static int xgpu_nv_poll_msg(struct amdgpu_device *ad=
+ev,
+>enum idh_event event)
+>       return -ETIME;
 > }
 >
->-static void xgpu_nv_mailbox_req_bad_pages_work(struct work_struct *work) =
--{
->-      struct amdgpu_virt *virt =3D container_of(work, struct amdgpu_virt,
->req_bad_pages_work);
->-      struct amdgpu_device *adev =3D container_of(virt, struct amdgpu_dev=
-ice, virt);
->-
->-      if (down_read_trylock(&adev->reset_domain->sem)) {
->-              amdgpu_virt_xchg_stop_work(adev);
->-              amdgpu_virt_request_bad_pages(adev);
->-              up_read(&adev->reset_domain->sem);
->-      }
->-}
->-
->-/**
->- * xgpu_nv_mailbox_handle_bad_pages_work - Reinitialize the data exchange
->region to get fresh bad page information
->- * @work: pointer to the work_struct
->- *
->- * This work handler is triggered when bad pages are ready, and it reinit=
-ializes
->- * the data exchange region to retrieve updated bad page information from=
- the host.
->- */
->-static void xgpu_nv_mailbox_handle_bad_pages_work(struct work_struct *wor=
-k) -{
->-      struct amdgpu_virt *virt =3D container_of(work, struct amdgpu_virt,
->handle_bad_pages_work);
->-      struct amdgpu_device *adev =3D container_of(virt, struct amdgpu_dev=
-ice, virt);
->-
->-      if (down_read_trylock(&adev->reset_domain->sem)) {
->-              amdgpu_virt_xchg_stop_work(adev);
->-              amdgpu_virt_xchg_start_work(adev);
->-              up_read(&adev->reset_domain->sem);
->-      }
->-}
->-
-> static int xgpu_nv_set_mailbox_rcv_irq(struct amdgpu_device *adev,
->                                      struct amdgpu_irq_src *src,
->                                      unsigned type,
->@@ -540,12 +509,12 @@ static int xgpu_nv_mailbox_rcv_irq(struct amdgpu_dev=
-ice
->*adev,
->       switch (event) {
->       case IDH_RAS_BAD_PAGES_READY:
->               xgpu_nv_mailbox_send_ack(adev);
->-              if (amdgpu_sriov_runtime(adev))
->+              if (amdgpu_sriov_runtime(adev) && !READ_ONCE(adev->shutdown=
-))
->                       schedule_work(&adev->virt.handle_bad_pages_work);
->               break;
->       case IDH_RAS_BAD_PAGES_NOTIFICATION:
->               xgpu_nv_mailbox_send_ack(adev);
->-              if (amdgpu_sriov_runtime(adev))
->+              if (amdgpu_sriov_runtime(adev) && !READ_ONCE(adev->shutdown=
-))
->                       schedule_work(&adev->virt.req_bad_pages_work);
->               break;
->       case IDH_UNRECOV_ERR_NOTIFICATION:
->@@ -628,8 +597,6 @@ int xgpu_nv_mailbox_get_irq(struct amdgpu_device *adev=
-)
+>-static int xgpu_nv_mailbox_trans_msg(struct amdgpu_device *adev,
+>-            enum idh_request req, u32 data1, u32 data2, u32 data3)
+>+static int xgpu_nv_mailbox_wait_ack_clear(struct amdgpu_device *adev)
+> {
+>-      int r;
+>+      unsigned long end =3D jiffies +
+>+msecs_to_jiffies(NV_MAILBOX_POLL_ACK_TIMEDOUT);
+>       uint8_t trn;
+>
+>       /* IMPORTANT:
+>        * clear TRN_MSG_VALID valid to clear host's RCV_MSG_ACK
+>        * and with host's RCV_MSG_ACK cleared hw automatically clear host'=
+s
+>RCV_MSG_ACK
+>        * which lead to VF's TRN_MSG_ACK cleared, otherwise below
+>xgpu_nv_poll_ack()
+>-       * will return immediatly
+>+       * will return immediately
+>        */
+>       do {
+>+              if (pci_dev_is_disconnected(adev->pdev))
+>+                      return -ENODEV;
+>+
+>               if (xgpu_nv_rcvd_ras_intr(adev))
+>                       return -EBUSY;
+>
+>               xgpu_nv_mailbox_set_valid(adev, false);
+>               trn =3D xgpu_nv_peek_ack(adev);
+>               if (trn) {
+>+                      if (time_after(jiffies, end)) {
+>+                              dev_err(adev->dev,
+>+                                      "TRN_MSG_ACK did not clear in %d ms=
+ec\n",
+>+                                      NV_MAILBOX_POLL_ACK_TIMEDOUT);
+>+                              return -ETIME;
+>+                      }
+>                       dev_err_ratelimited(adev->dev, "trn=3D%x ACK should=
+ not assert!
+>wait again !\n", trn);
+>                       msleep(1);
+>               }
+>       } while (trn);
+>
+>+      return 0;
+>+}
+>+
+>+static int xgpu_nv_mailbox_send_msg(struct amdgpu_device *adev,
+>+                                  enum idh_request req, u32 data1,
+>+                                  u32 data2, u32 data3)
+>+{
+>+      int r;
+>+
+>       dev_dbg(adev->dev, "trans_msg req =3D 0x%x, data1 =3D 0x%x\n", req,=
+ data1);
+>       WREG32_NO_KIQ(mmMAILBOX_MSGBUF_TRN_DW0, req);
+>       WREG32_NO_KIQ(mmMAILBOX_MSGBUF_TRN_DW1, data1); @@ -192,6
+>+209,18 @@ static int xgpu_nv_mailbox_trans_msg(struct amdgpu_device *adev=
+,
+>       return r;
+> }
+>
+>+static int xgpu_nv_mailbox_trans_msg(struct amdgpu_device *adev,
+>+                                   enum idh_request req, u32 data1,
+>+                                   u32 data2, u32 data3)
+>+{
+>+      int r =3D xgpu_nv_mailbox_wait_ack_clear(adev);
+>+
+>+      if (r)
+>+              return r;
+>+
+>+      return xgpu_nv_mailbox_send_msg(adev, req, data1, data2, data3); }
+>+
+> static int xgpu_nv_send_access_requests_with_param(struct amdgpu_device *=
+adev,
+>                       enum idh_request req, u32 data1, u32 data2, u32 dat=
+a3)  { @@
+>-207,7 +236,11 @@ static int xgpu_nv_send_access_requests_with_param(struc=
+t
+>amdgpu_device *adev,
+>               goto out;
 >       }
 >
->       INIT_WORK(&adev->virt.flr_work, xgpu_nv_mailbox_flr_work);
->-      INIT_WORK(&adev->virt.req_bad_pages_work,
->xgpu_nv_mailbox_req_bad_pages_work);
->-      INIT_WORK(&adev->virt.handle_bad_pages_work,
->xgpu_nv_mailbox_handle_bad_pages_work);
+>-      r =3D xgpu_nv_mailbox_trans_msg(adev, req, data1, data2, data3);
+>+      r =3D xgpu_nv_mailbox_wait_ack_clear(adev);
+>+      if (r =3D=3D -ENODEV || r =3D=3D -ETIME)
+>+              goto out;
+>+      if (!r)
+>+              r =3D xgpu_nv_mailbox_send_msg(adev, req, data1, data2, dat=
+a3);
+>       if (r =3D=3D -EBUSY) {
+>               dev_warn(adev->dev, "Ras interrupt detected, dropping reque=
+st
+>0x%x\n", req);
+>               goto out;
 >
->       return 0;
-> }
+>base-commit: 64181d5f84b51a3f80b7667ae468891de18a5eb9
 >--
 >2.43.0
 
