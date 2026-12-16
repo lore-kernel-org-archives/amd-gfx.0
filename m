@@ -2,34 +2,35 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B26D8606A339
-	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 21:57:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5D54606A327
+	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 21:57:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nmtSPnme
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YbQJo0O+
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 33AC610EF15;
-	Wed, 16 Dec 2026 21:57:08 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6119410EF1B;
+	Wed, 16 Dec 2026 21:57:15 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D19D610EF1B;
- Wed, 16 Dec 2026 21:57:01 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1B37C10EA47;
+ Wed, 16 Dec 2026 21:56:57 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id B3AFD4466C;
- Wed, 16 Dec 2026 21:57:01 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6EE171F0156B;
- Wed, 16 Dec 2026 21:57:00 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 0391946B3A;
+ Wed, 16 Dec 2026 21:56:57 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B30D81F00936;
+ Wed, 16 Dec 2026 21:56:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797458221;
- bh=LHYJzFVZp/QDrsf7ViiKSO1z6Q2TPmfMlwZL+o+Q5Ag=;
+ s=k20260515; t=1797458216;
+ bh=TUAoKBq3wZlODDP0SkC7G1+iaQgZWPLXIJZ7d+kFN7I=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=nmtSPnmeOXkRRiynUJNKik5bJ5oZ/9gCaxN56aeZDJP4vtLK5/FD5FjhRCLtWcCHV
- 92RdQNtEaIXCgBMvNRGPxCmu5MI5vLnhD0Fk07xAfnqppoDLt/eQWcJUGSx+v0nVpl
- aBP9IKHWSkrMgrGp5UiPUwcXZs3+dShvwymxpoJjPpEnLuIYdvpZnLTyM4CYQSvzYA
- 9HO0Ios2VNkp0VUhlVaLP9i4LFo2ymuaQKZAAARH38+2pdjnaE8T0i5LxdiTBcdbYR
- EN3Xz6J1T7DvZSnVLqAKxKPyAkl4SlHX1FMHLdISqR1u4TmqsD6NlqXVMcXtuODPjR
- P9i3jnjiWwzLQ==
-Message-ID: <sashiko-outbox-274061@kernel.org>
+ b=YbQJo0O+lyD/1p1+IORhdkc0bx/e0oUzlDbJQIrdMHwHp79r31N23shs5+lSGURob
+ pzG4VtkwSZUL7ToZf+eMNIJ2bwVh/3vRIpscy9NQAIWstEfDjUmC/eK2HX1RGcOnCG
+ b7rkxgV3mUOXEMjt4StyHLk//Fde6TQma6IOcd17H1suBbiImnnfaxUdOyHrG+sTiR
+ N7fn4L60WLmmk6S+aXMB7AC2mKxJEVX02z6aTbJto3TGQUCqyWfl8z894Jz94lEktd
+ 2nP9qv2hSH06rBiUpDhygPE1X4sMqMaGcWoea4HRu99W304kBFkte6erxI+vKrISQD
+ NQpCBDfq3Eksg==
+Message-ID: <sashiko-outbox-274054@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 17/20] PCI/VC: Save VC state in the saved config store
+Subject: Re: [PATCH v3 10/20] PCI/ASPM: Save L1SS state in the saved config
+ store
 To: "David Matlack" <dmatlack@google.com>, amd-gfx@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org, linux-mm@kvack.org, linux-pci@vger.kernel.org,
  linux-scsi@vger.kernel.org
@@ -52,14 +53,14 @@ Cc: "Alexander Graf" <graf@amazon.com>,
  "Simona
  Vetter" <simona@ffwll.ch>, "Sourabh Jain" <sourabhjain@linux.ibm.com>, "Vipin
  Sharma" <vipinsh@google.com>
-In-Reply-To: <20261215215406.985352-18-dmatlack@google.com>
+In-Reply-To: <20261215215406.985352-11-dmatlack@google.com>
 References: <20261215215406.985352-1-dmatlack@google.com>
- <20261215215406.985352-18-dmatlack@google.com>
+ <20261215215406.985352-11-dmatlack@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 21:57:00 +0000
+Date: Wed, 16 Dec 2026 21:56:55 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -73,137 +74,75 @@ Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] PCI/VC: partial VC state on early return in
-  pci_vc_do_saved_config()
-- [Medium] PCI/VC: restore loop walks past VC cap via
-  pci_vc_restore_res_ctrl()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] PCI/ASPM: pci_restore_aspm_l1ss_state() fails to check CTL2
+  reservation
 --
 
-commit 3c50edd3ac414657f04562f4043b506f4f8e3056
+commit a87efd30acffec6aa993d9284eab4fe2787b64d8
 Author: David Matlack <dmatlack@google.com>
 
-PCI/VC: Save VC state in the saved config store
+PCI/ASPM: Save L1SS state in the saved config store
 
-This commit migrates Virtual Channel save/restore from a private
-pci_cap_saved_state buffer to the per-device saved config store.  It
-replaces pci_vc_do_save_buffer() with pci_vc_do_saved_config() and drops
-the per-capability save buffer allocation and error reporting from
-pci_save_vc_state().
+This commit converts ASPM L1 PM Substates save and restore from a private
+pci_cap_saved_state buffer to the per-device saved config store, reserving
+PCI_L1SS_CTL1 and PCI_L1SS_CTL2 in pci_allocate_cap_save_buffers().
 
-> diff --git a/drivers/pci/vc.c b/drivers/pci/vc.c
-> index 5b507207d56d1..2f671ac285f9f 100644
-> --- a/drivers/pci/vc.c
-> +++ b/drivers/pci/vc.c
+> diff --git a/drivers/pci/pcie/aspm.c b/drivers/pci/pcie/aspm.c
+> index 02185642b1fc7..db59a537eb8bb 100644
+> --- a/drivers/pci/pcie/aspm.c
+> +++ b/drivers/pci/pcie/aspm.c
 
 [ ... ]
 
-> @@ -200,34 +253,23 @@ static void pci_vc_restore_res_ctrl(struct pci_dev =
-*dev, int pos, int res,
-> -static int pci_vc_do_save_buffer(struct pci_dev *dev, int pos,
-> -				 struct pci_cap_saved_state *save_state,
-> -				 bool save)
-> +static int pci_vc_do_saved_config(struct pci_dev *dev, int pos,
-> +				  enum pci_vc_op op)
->  {
->  	u32 cap1;
->  	char evcc, lpevcc, parb_size;
-> -	int i, len =3D 0;
-> -	u8 *buf =3D save_state ? (u8 *)save_state->cap.data : NULL;
-> -
-> -	/* Sanity check buffer size for save/restore */
-> -	if (buf && save_state->cap.size !=3D
-> -	    pci_vc_do_save_buffer(dev, pos, NULL, save)) {
-> -		pci_err(dev, "VC save buffer size does not match @0x%x\n", pos);
-> -		return -ENOMEM;
-> -	}
-> +	int i, ret;
+> @@ -139,17 +132,17 @@ void pci_restore_aspm_l1ss_state(struct pci_dev *pd=
+ev)
+>  	if (!pdev->l1ss || !parent->l1ss)
+>  		return;
+> =20
+> -	cl_save_state =3D pci_find_saved_ext_cap(pdev, PCI_EXT_CAP_ID_L1SS);
+> -	pl_save_state =3D pci_find_saved_ext_cap(parent, PCI_EXT_CAP_ID_L1SS);
+> -	if (!cl_save_state || !pl_save_state)
+> +	/* CTL1 and CTL2 are reserved together */
+> +	if (!pci_saved_config_reserved(pdev, pdev->l1ss + PCI_L1SS_CTL1) ||
+> +	    !pci_saved_config_reserved(parent, parent->l1ss + PCI_L1SS_CTL1))
+>  		return;
+> =20
+> -	cap =3D &cl_save_state->cap.data[0];
+> -	cl_ctl2 =3D *cap++;
+> -	cl_ctl1 =3D *cap;
+> -	cap =3D &pl_save_state->cap.data[0];
+> -	pl_ctl2 =3D *cap++;
+> -	pl_ctl1 =3D *cap;
+> +	cl_ctl1 =3D pci_saved_config_get_dword(pdev, pdev->l1ss + PCI_L1SS_CTL1=
+);
+> +	cl_ctl2 =3D pci_saved_config_get_dword(pdev, pdev->l1ss + PCI_L1SS_CTL2=
+);
+> +	pl_ctl1 =3D pci_saved_config_get_dword(parent,
+> +					     parent->l1ss + PCI_L1SS_CTL1);
+> +	pl_ctl2 =3D pci_saved_config_get_dword(parent,
+> +					     parent->l1ss + PCI_L1SS_CTL2);
 
-[ ... ]
+[Severity: Low]
+Can this guard pass even when pci_reserve_aspm_l1ss_state() failed to
+reserve PCI_L1SS_CTL2?
 
-> @@ -243,16 +285,9 @@ static int pci_vc_do_save_buffer(struct pci_dev *dev=
-, int pos,
-> +	ret =3D pci_vc_do_word(dev, pos + PCI_VC_PORT_CTRL, op);
-> +	if (ret)
-> +		return ret;
+Because dword_map is shared across capabilities, a malformed device with
+L1SS at dev->cfg_size - 0x0c and an overlapping capability (such as LTR)
+at PCI_L1SS_CTL1 leaves the CTL1 bit set even after
+pci_saved_config_reserve() rejects the 8-byte L1SS range past cfg_size.
 
-[ ... ]
-
-> @@ -278,21 +313,20 @@ static int pci_vc_do_save_buffer(struct pci_dev *de=
-v, int pos,
-> +			if (size) {
-> +				int off =3D pos + vcarb_offset;
-> +
-> +				ret =3D pci_vc_do_dwords(dev, off, size / 4, op);
-> +				if (ret)
-> +					return ret;
-
-[Severity: Medium]
-Can an early return from pci_vc_do_saved_config() leave VC state only
-partially restored or reserved?
-
-Previously, pci_vc_do_save_buffer() checked the total layout size up front
-and aborted before touching any register if the device-reported layout
-changed.  Now PCI_VC_PORT_CTRL (and on later iterations, earlier VCs) is
-written before checking whether subsequent arbitration tables were reserved.
-If a device reports a changed table offset or size on PCI_VC_RESTORE and
-pci_vc_do_dwords() returns -ENOENT, returning early leaves PCI_VC_PORT_CTRL
-written without reloading the VC arbitration table or restoring the
-remaining VC Resource Control registers.
-
-Similarly, if a table exceeds dev->cfg_size during PCI_VC_RESERVE and
-pci_saved_config_reserve() returns -EINVAL, PCI_VC_PORT_CTRL remains
-reserved in cfg->dword_map while the VC Resource Control registers are not,
-guaranteeing a partial restore on later resets.
-
-[ ... ]
-
-> @@ -325,122 +359,96 @@ static int pci_vc_do_save_buffer(struct pci_dev *d=
-ev, int pos,
->  		/* VC Resource Control Register */
-> -		if (buf) {
-> +		if (op =3D=3D PCI_VC_RESTORE) {
-> +			pci_vc_restore_res_ctrl(dev, pos, i);
-> +		} else {
->  			int ctrl_pos =3D pos + PCI_VC_RES_CTRL +
-> -						(i * PCI_CAP_VC_PER_VC_SIZEOF);
-> -			if (save)
-> -				pci_read_config_dword(dev, ctrl_pos,
-> -						      (u32 *)buf);
-> -			else
-> -				pci_vc_restore_res_ctrl(dev, pos, i,
-> -							*(u32 *)buf);
-> -			buf +=3D 4;
-> +				       (i * PCI_CAP_VC_PER_VC_SIZEOF);
-> +
-> +			ret =3D pci_vc_do_dwords(dev, ctrl_pos, 1, op);
-> +			if (ret)
-> +				return ret;
->  		}
-
-[Severity: Medium]
-Can continuing the evcc loop after pci_vc_restore_res_ctrl() skips an
-unreserved VC walk into an adjacent extended capability?
-
-pci_vc_restore_res_ctrl() returns void when pci_saved_config_reserved() is
-false, so the loop keeps advancing instead of stopping.  If evcc reads
-larger on restore than during setup, later iterations step past the VC
-capability where the shared saved_config.dword_map can match a DWORD
-reserved by a neighboring capability such as LTR or L1SS (already restored
-earlier in pci_restore_state()).  pci_vc_restore_res_ctrl() would then
-overwrite that foreign register with a bit-31-masked value and could trigger
-pci_vc_load_port_arb_table() or pci_vc_enable().
-
-Having pci_vc_restore_res_ctrl() return -ENOENT when ctrl_pos is not
-reserved and returning from pci_vc_do_saved_config() would stop the walk at
-the first unreserved VC.
+pci_restore_aspm_l1ss_state() then reads 0 for the unreserved CTL2 and
+writes 0 past dev->cfg_size (wrapping to offset 0 via PCIE_ECAM_REG_MASK
+on generic ECAM), while modifying the overlapping register.  Checking
+pci_saved_config_reserved() for both CTL1 and CTL2 avoids this.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215215406.9853=
-52-1-dmatlack@google.com?part=3D17
+52-1-dmatlack@google.com?part=3D10
