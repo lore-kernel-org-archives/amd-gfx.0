@@ -2,97 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A17E606A31D
-	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 16:27:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F1E9606A31D
+	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 16:43:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=vvZxG6x7
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JoOjqiwR
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 29BD510E9BB;
-	Wed, 16 Dec 2026 16:27:01 +0000 (UTC)
-Received: from BN8PR05CU002.outbound.protection.outlook.com
- (mail-eastus2azon11011060.outbound.protection.outlook.com [52.101.57.60])
- by gabe.freedesktop.org (Postfix) with ESMTPS id EB62E10EDE2
- for <amd-gfx@lists.freedesktop.org>; Wed, 16 Dec 2026 16:26:54 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=hSbFvWTwCCXA+QX2A8bY1P5Gs0M1l3124FhSI5/LF9WhX+ck0yAh4jCBqmZsKoYvYtH74ok+NMht/1ArhpaGh+BpaUzxKeGtUJ5flibl3jdKh0zbYCseQV6pE3HULJUFU7VyMFaOBry3iDKHyHR0FEBEVipNyNXacgJWkZupMP+CEiNDULKJ4BTBzSeS1aFdboR9oH8SYE7awjXUSPSbfd5KZo68LQRdng8MhPHzbv79+u2VmCF1m+zKakloCt4ONHOYlKhDQAM4Bv38o9qR4JRRHIOSjmnIJr9jalLppE4n5DO2ahF+L00pKvFcOG0T0rPDPCY+kZbfJfx8t7Ej8g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=NPGSRvlra+gwhP4qdZ9iQC7bZJUbpIGqgyIumxQcTEs=;
- b=gHzppsYJMj02s7tt5dayuoLuovsV/6bRf6fLbcSIXNKZeQCVyIEg3gE35ojqFJOefwV4lT8sBkd/gVxLLVLOdoYIOQUsVQW8DyrIm9ZL1QXiFPtsoWfcBOyKoCLwc3w40tAH/v9mR4VqvzBBtDFvuXXSiyQrWHgP4VGzEuzzOsriDFWMF2wm1Yin83YbYbJE2LQbDkG7sfKCBNTSjbnVs3o6fvy4T1gDd2gI6hzuUcXqv5AMD+EDxeZ6Kyg2RRE6Spz7wu+x74yfO+KzD6SxZrHP4FNrK3lLKbXUd7cOmsi3Fz8H3FkdbJaVz9AVoYyc2CTcotP+V35Phguk9O628Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
- dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
- header.from=amd.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=NPGSRvlra+gwhP4qdZ9iQC7bZJUbpIGqgyIumxQcTEs=;
- b=vvZxG6x72z7ns0j1PHibeFZk13IWxJdiYMOOrZcG4Xzs4cUj07hIZtckOxEPKdp+BxhBMkk58RbJERnn3ncO55gNXFAWjugbplW/GalALzG7ij5/II4UZdvoJY26pLFKNKmoRlUDcIMj+Uc/128pShMvz59uAaS5boKF0wE/7KU=
-Received: from CH5P223CA0010.NAMP223.PROD.OUTLOOK.COM (2603:10b6:610:1f3::11)
- by DM4PR12MB6110.namprd12.prod.outlook.com (2603:10b6:8:ad::7) with
- Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.18; Wed, 16 Dec 2026 16:26:48 +0000
-Received: from BN7PEPF00000092.namprd03.prod.outlook.com
- (2603:10b6:610:1f3:cafe::b) by CH5P223CA0010.outlook.office365.com
- (2603:10b6:610:1f3::11) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Wed,
- 16 Dec 2026 16:26:48 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com;
- dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
-Received: from satlexmb10.amd.com (165.204.84.17) by
- BN7PEPF00000092.mail.protection.outlook.com (10.167.245.70) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Wed, 16 Dec 2026 16:26:48 +0000
-Received: from devkfd.amd.com (10.180.168.240) by satlexmb10.amd.com
- (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 16 Dec
- 2026 10:26:46 -0600
-From: Gang Ba <gang.ba@amd.com>
-To: <amd-gfx@lists.freedesktop.org>
-CC: <Alexander.Deucher@amd.com>, <Kent.Russell@amd.com>, Gang Ba
- <Gang.Ba@amd.com>
-Subject: [PATCH] drm/amdkfd: Fix bad queue not removed from MES when reset
- fails
-Date: Wed, 16 Dec 2026 11:26:41 -0500
-Message-ID: <20261216162641.306170-1-gang.ba@amd.com>
-X-Mailer: git-send-email 2.56.1
+	by gabe.freedesktop.org (Postfix) with ESMTP id A5C5B10E9AD;
+	Wed, 16 Dec 2026 16:43:15 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C827810E9AD
+ for <amd-gfx@lists.freedesktop.org>; Wed, 16 Dec 2026 16:43:08 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id C593662D30;
+ Wed, 16 Dec 2026 16:43:07 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 697871F00936;
+ Wed, 16 Dec 2026 16:43:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797439387;
+ bh=L3R2i/SQSmzEmJY6sb+n7pF+nJtkYdy8vOC9R+Z8qwQ=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=JoOjqiwRRsi2G+S4ApTdm9WM7HPKIGKLMxcmZqn2kw/NDX2Ps+II3MpICrkEMI4Vv
+ 3npMnDA2+HW9AxoQ7b3s8sre5zXTc/cGuJ9Q/aHLNsCEEbprpPjDi0HbwHFegqgspY
+ zKYmmqkfxaBCg0fXtbrkQHahFqPdouMYPEX0T8tRwhe3V78bTCXTIu68x4sIu0P/13
+ Cvrh69i00cey06pDrV6MTLDwSQC3Sqx7URntgzg0IyQsmmonl/sDtEITe+lVyiy78F
+ 653Dt2QrBneUyrNaiuj0w9KWR96+3Yu6RdOQZukC19lL5JsMeRQGnoAFo81xsgKTyl
+ 9iZP3ARe6NLyw==
+Message-ID: <sashiko-outbox-273505@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] drm/amdkfd: Fix bad queue not removed from MES when
+ reset fails
+To: "Gang Ba" <gang.ba@amd.com>, amd-gfx@lists.freedesktop.org
+In-Reply-To: <20261216162641.306170-1-gang.ba@amd.com>
+References: <20261216162641.306170-1-gang.ba@amd.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb10.amd.com
- (10.181.42.219)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN7PEPF00000092:EE_|DM4PR12MB6110:EE_
-X-MS-Office365-Filtering-Correlation-Id: e282efaf-318e-4950-5b35-08df5b916232
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|1800799024|82310400026|36860700016|23010399003|376014|56012099006|11063799006|18002099003|261022105027099003|261022075727099003|261026121527099003|261026140227099003|261028144727099003|261021121427099003|261021123027099003|261102123227099003|261009223027099003|10067099003;
-X-Microsoft-Antispam-Message-Info: n7JP1J3ZeziwgBX1UaF+RzlOHet1d8aZtUuDBP9eC4tWj+1EOln3whsESrFtgRAHFx6oGcbUa9ZoOcvxGJjuEaKoD+XmFArxlEWNf+OhlO+qpnHaVIAZuRLlfflKSln8jGciHydC39E/UXSRvMZHoWF62Mcd+a4hZYYOaM0Wss/CWgVnOOt7RjDilGanLDFJupBqqzTJg+vFG/2CYs5dTZnNH1sn9TbHLFAocckbwvxeXFZzObGglt/CA/mzE+odTW2S5VGei4WKzIrM7Gag3l5zx9bcH95lhOMJve96qAaG6jFoVNtPRLp4qnctxV6v+/2rTpwQdLh1bUq9tDJpKGkeN4fvfP18BpR8N5Utrbj5mPgGQA4GshmfV3ckQUMxdOpH8na1JUaYA8L5KXyOljHqonfqLlrYDzr+CXtMT9HAcAEwDy8EKPaBJ1ZlCQF05U5fPW1zjm6wekZSLF6bPtFY/T8hudyI2LQ5giMYEUJ5PBcXRjk2L0cS+D4UFA2uxdTSJXFPcqtnJP7ITJMMrbc6TQbAPz7CRyUnOK1ZPaegxuYgSJXRWNdNY5ScqpON0K/cb9L5BNs0cbywVhtenRaVA8obK/1adhtdMyIIadhHbkLIL6K2UaW0CJfr+y88yF+Wtu7BuFVpyT6090t5D1FChPiqwpxOcXrKQS0k18mVfYUbcNgyieVbuZM07gCnP5JbCrI1CuUtmHlAhb4xCw==
-X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:satlexmb10.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(1800799024)(82310400026)(36860700016)(23010399003)(376014)(56012099006)(11063799006)(18002099003)(261022105027099003)(261022075727099003)(261026121527099003)(261026140227099003)(261028144727099003)(261021121427099003)(261021123027099003)(261102123227099003)(261009223027099003)(10067099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: izw7Fdn5gIfsOf9lDVmxGbCG2D6dy3UvVAEKKApk7KaK8ZKxFaZb8IQBg0U2FWa1ljuLSukteinrJxqFFjOUn5Rlu0YMXoKrcG7HK1L0MwjtXzX/fGZDRYKcFFy+WBk9A/KT1J31LksvZqsT8PFmggdwvllpa2z1K6O819yvxTvgDoduBnOsw9b5Su5+SQhj7wGX9BRn/KwA8UNtJro+1IejN6yfk7why/o+0QVDcw1bwlpca4p8PDSPVx7XmKzDXaPNnrMiSP3oI/krlTMNfokZjic9ehVKaKI6pdn1tmVYT1U8asyfBiz4GmVnCkBs4DJDc/B8ZwUDTkDpFZvkcFpirk+zFVBLWr9S5zOYc0qxJV/t2tv2V9t9JUFbLTBU2Gvhqx3nVhg/4N2qSYsdgpr29Kuj26mEuxEOZR1/9bcjQbTN9uXAAsF20JzJY8Py
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 16:26:48.5310 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: e282efaf-318e-4950-5b35-08df5b916232
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
- Helo=[satlexmb10.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: BN7PEPF00000092.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR12MB6110
+Date: Wed, 16 Dec 2026 16:43:07 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -102,61 +48,143 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When a packet error occurs, kfd_dqm_suspend_bad_queue_mes() calls
-reset_queues_mes() but ignores its return value. If reset fails
-(e.g., gpu_recovery=0 or MES reset not supported), the queue is
-marked inactive in driver bookkeeping but never removed from MES
-firmware, causing:
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] drm/amdkfd: bad-queue fallback suppresses GPU recovery and
+  suspend/resume_all
+- [Medium] drm/amdkfd: unconditional fallback causes redundant MES
+  busy-wait on ih_wq
+- [Low] drm/amdkfd: missing Fixes trailer for bad queue removal fix
+- [Low] drm/amdkfd: commit message omits double decrement_queue_count()
+  fix
+--
 
-1. MQD freed while firmware still has queue scheduled
-2. Next process gets queues mapped under VMID 0 (kernel space)
-3. Page faults requiring reboot to recover
+commit 6a67476657869fec0b7ce67780ce791bb1479932
+Author: Gang Ba <gang.ba@amd.com>
 
-Fix by checking reset_queues_mes() return value and falling back to
-remove_queue_mes_on_reset_option() when reset fails. Only mark the
-queue inactive after successful removal from firmware.
+> drm/amdkfd: Fix bad queue not removed from MES when reset fails
+>
+> When a packet error occurs, kfd_dqm_suspend_bad_queue_mes() calls
+> reset_queues_mes() but ignores its return value. If reset fails
+> (e.g., gpu_recovery=3D0 or MES reset not supported), the queue is
+> marked inactive in driver bookkeeping but never removed from MES
+> firmware, causing:
+>
+> 1. MQD freed while firmware still has queue scheduled
+> 2. Next process gets queues mapped under VMID 0 (kernel space)
+> 3. Page faults requiring reboot to recover
+>
+> Fix by checking reset_queues_mes() return value and falling back to
+> remove_queue_mes_on_reset_option() when reset fails. Only mark the
+> queue inactive after successful removal from firmware.
+>
+> Signed-off-by: Gang Ba <Gang.Ba@amd.com>
+> Assisted-by: Claude:Sonnet-4-5
 
-Signed-off-by: Gang Ba <Gang.Ba@amd.com>
-Assisted-by: Claude:Sonnet-4-5
----
- .../gpu/drm/amd/amdkfd/kfd_device_queue_manager.c | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+[Severity: Low]
+This fixes a regression introduced when remove_queue_mes() was removed from
+kfd_dqm_suspend_bad_queue_mes().  Should this include:
 
-diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c b/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c
-index b1c1a806deac..6458b19cd2a8 100644
---- a/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c
-@@ -3856,12 +3856,17 @@ int kfd_dqm_suspend_bad_queue_mes(struct kfd_node *knode, u32 pasid, u32 doorbel
- 					convert_to_amdgpu_ring_type(q->properties.type);
- 				queue_input.xcc_id = ffs(dqm->dev->xcc_mask) - 1;
- 
--				if (reset_queues_mes(dqm, pdd, &queue_input, NULL))
--					dev_dbg(knode->adev->dev,
--					"Fail to remove bad queue. doorbell_id 0x%x\n", q->doorbell_id);
-+				ret = reset_queues_mes(dqm, pdd, &queue_input, NULL);
-+				if (ret)
-+					ret = remove_queue_mes_on_reset_option(dqm, q,
-+							qpd, true, false);
-+				if (ret)
-+					break;
- 				q->properties.is_evicted = true;
--				q->properties.is_active = false;
--				decrement_queue_count(dqm, qpd, q);
-+				if (q->properties.is_active) {
-+					q->properties.is_active = false;
-+					decrement_queue_count(dqm, qpd, q);
-+				}
- 				break;
- 			}
- 		}
--- 
-2.43.0
+  Fixes: a665d09b10af ("drm/amdkfd: Pass known bad queue info to reset")
 
+> diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c b/driv=
+ers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c
+> index b0f2baf138d7e..3c49e38c28ecc 100644
+> --- a/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c
+> +++ b/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c
+> @@ -3837,12 +3837,17 @@ int kfd_dqm_suspend_bad_queue_mes(struct kfd_node=
+ *knode, u32 pasid, u32 doorbel
+>  					convert_to_amdgpu_ring_type(q->properties.type);
+>  				queue_input.xcc_id =3D ffs(dqm->dev->xcc_mask) - 1;
+> =20
+> -				if (reset_queues_mes(dqm, pdd, &queue_input, NULL))
+> -					dev_dbg(knode->adev->dev,
+> -					"Fail to remove bad queue. doorbell_id 0x%x\n", q->doorbell_id);
+> +				ret =3D reset_queues_mes(dqm, pdd, &queue_input, NULL);
+> +				if (ret)
+> +					ret =3D remove_queue_mes_on_reset_option(dqm, q,
+> +							qpd, true, false);
+> +				if (ret)
+> +					break;
+
+[Severity: High]
+Does passing is_for_reset =3D true here suppress GPU reset recovery when
+fallback queue removal fails?
+
+In remove_queue_mes_on_reset_option(), is_for_reset returns early before the
+dev_err() log and kfd_hws_hang(dqm) call.  Because event_interrupt_wq_v11()
+and event_interrupt_wq_v12_1() ignore the return value of
+kfd_dqm_suspend_bad_queue_mes() and this break leaves q->properties.is_acti=
+ve
+set, a failing bad queue never triggers recovery and subsequent CP_BAD_OPCO=
+DE
+interrupts repeatedly re-enter this failing MES path on ih_wq.
+
+On older GFX11/GFX12 firmware and GFX13 where
+amdgpu_mes_queue_reset_by_mes_supported() is false, reset_queues_mes() retu=
+rns
+-ENOTRECOVERABLE without suspending queues, so this fallback also issues a
+bare remove_hw_queue() without the suspend_all/resume_all sequence expected=
+ by
+MEC firmware (see eb067d65c33e ("drm/amdkfd: Update BadOpcode Interrupt
+handling with MES")).
+
+Calling remove_queue_mes_on_reset_option() directly instead of
+remove_queue_mes() also skips cancelling dqm->notify_unmap_work on GFX11 wh=
+en
+active_cp_queue_count drops to or below get_cp_queues_num(dqm).
+
+[Severity: Medium]
+Can falling back on any non-zero reset_queues_mes() return stall ih_wq with=
+ a
+redundant MES busy-wait?
+
+When amdgpu_mes_queue_reset_by_mes_supported() is true and
+amdgpu_gfx_reset_mes_compute() fails after already calling remove_hw_queue()
+(for instance with amdgpu_gpu_recovery =3D=3D 0) or timing out on an unresp=
+onsive
+MES, remove_queue_mes_on_reset_option() immediately issues another
+remove_hw_queue() RPC.  MES completion polling busy-waits in
+amdgpu_fence_wait_polling() for 2.1s on bare metal or 9.0s on SR-IOV VF whi=
+le
+holding dqm_lock(dqm) and adev->mes lock on the high-priority ih_wq worker,
+blocking other KFD interrupts and MES operations.
+
+Restricting the fallback to ret =3D=3D -ENOTRECOVERABLE would avoid the dup=
+licate
+timeout when amdgpu_gfx_reset_mes_compute() already attempted removal.
+
+>  				q->properties.is_evicted =3D true;
+> -				q->properties.is_active =3D false;
+> -				decrement_queue_count(dqm, qpd, q);
+> +				if (q->properties.is_active) {
+> +					q->properties.is_active =3D false;
+> +					decrement_queue_count(dqm, qpd, q);
+> +				}
+
+[Severity: Low]
+Should the commit message mention this q->properties.is_active guard?
+
+The outer loop already checks q->properties.is_active under dqm_lock(dqm), =
+so
+re-checking it here is a separate fix on the reset_queues_mes() success pat=
+h:
+when a hung queue is reset via reset_queue_mes() -> set_queue_as_reset(),
+set_queue_as_reset() already clears is_active and calls
+decrement_queue_count().  Without this guard, dqm->active_queue_count could
+underflow, which is distinct from the fallback removal described in the com=
+mit
+message.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216162641.3061=
+70-1-gang.ba@amd.com?part=3D1
