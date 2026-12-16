@@ -2,45 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53320606A31D
-	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 15:53:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CAC0606A320
+	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 15:53:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JJwAbows
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SdWTVezv
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E1984112A5A;
-	Wed, 16 Dec 2026 15:53:10 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A3F69112A67;
+	Wed, 16 Dec 2026 15:53:13 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8C958112A59;
- Wed, 16 Dec 2026 15:53:04 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B05FF112A47
+ for <amd-gfx@lists.freedesktop.org>; Wed, 16 Dec 2026 15:52:06 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id A2D576296C;
- Wed, 16 Dec 2026 15:53:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E39F1F00936;
- Wed, 16 Dec 2026 15:53:03 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 93E5A6259F;
+ Wed, 16 Dec 2026 15:52:05 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 38EC11F00936;
+ Wed, 16 Dec 2026 15:52:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797436383;
- bh=1NpHuvgpmT9i7462D7J/WFp/SRDRvU4KVu1toRFAdcQ=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=JJwAbowsTIfp+EOps8nEZij2QPa4zxNUhyQR6OhTKsYsKv+tB9V/V4tSzlOzTyYD9
- /FCAIqHkTO5ZzCf5UqdHUeNrVXPA4LIra8ThYcVSmuedMjaYKqxHSrSr+z6lcgtIRc
- tnpGK/DXyR1royrjxU350rRmIS/dMkJQI+dBwhg6e+8nS8YfWek4IVRxpwUgOV34lk
- pAYWguxfNd0WWbSpesh8gQMj81DuEFKmZSktpd1qi1JtrIeBdmjDEqbc5s2N1enWQf
- MRGNLrMKIj4WXhvTLy8nN366FPV9+OMgSMN98AdviWlK67bPM9jTWcatoYLV9rdfzp
- VegCi7dyomHYA==
-Message-ID: <sashiko-outbox-273372@kernel.org>
+ s=k20260515; t=1797436325;
+ bh=NHXoFicWain9FX7ZciQzee6ojj0YTKo+z9JjUll2LXU=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=SdWTVezvAjjTJqs1/6CerYhnbYnnqx9vNqP0gCGNVxIVhto3HB//WFU1GLAZVo01D
+ kwJZ7V/1cFVgohPJFeUDr8/vrlkNLWe8Ismr9G8eP5JdzP6ktv3PS8IsPdY865OpZP
+ lJlpw/tgPdPHQMnd/CdxKlsCohz4K0nFDLc2/vMrivpalFTsTJy/eogAdiMNObVrgY
+ x2MLwnNeJz5Pw8BSRY1BRc1vJBnaxi951RXMYp7A442ML3/w/bT6ODsr7dEVuxZm8E
+ 12ZTtVjFsUZw0Y0cQ6R13QnBla8lp51TGzVjE1s/QS3XO4CbRHW9OpupU6urP/HUIg
+ ijgBKZQGdWUbg==
+Message-ID: <sashiko-outbox-273369@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/3] drm/amd/display: Don't treat a failed IPS exit
- as complete
-To: "Ali Burak Sert" <lckt0@protonmail.com>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261216-dmub-bound-waits-v2-1-2dbea3e09f00@protonmail.com>
-References: <20261216-dmub-bound-waits-v2-0-2dbea3e09f00@protonmail.com>
- <20261216-dmub-bound-waits-v2-1-2dbea3e09f00@protonmail.com>
+Subject: Re: [PATCH v6 1/3] drm/amdkfd: rebuild CWSR TBA/TMA in VRAM after
+ resume
+To: "James Zhu" <James.Zhu@amd.com>, amd-gfx@lists.freedesktop.org
+In-Reply-To: <20261216152906.417388-2-James.Zhu@amd.com>
+References: <20261216152906.417388-1-James.Zhu@amd.com>
+ <20261216152906.417388-2-James.Zhu@amd.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 15:53:02 +0000
+Date: Wed, 16 Dec 2026 15:52:04 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -52,216 +51,293 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 7 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [High] drm/amd/display: recursive dmub_lock deadlock after failed IPS
-  exit
-- [High] drm/amd/display: repeated IPS exit busy-wait amplification in
-  GPINT loops
-- [High] drm/amd/display: DMUB wake helpers deadlock and access HW on
-  failed IPS exit
-- [Medium] drm/amd/display: idle_optimizations_allowed desyncs on failed
-  IPS exit
-- [Medium] drm/amd/display: missing early return on first hw_pwr_up
-  failure
-- [Medium] drm/amd/display: allow_idle=3Dtrue no-ops after failed IPS exit
-  clears signals
-- [Low] drm/amd/display: missing Fixes trailer for unconditional
-  idle_allowed clear
+- [High] drm/amdkfd: AB-BA deadlock from kfd_processes_mutex on runtime
+  resume
+- [High] drm/amdkfd: use-after-unmap and NULL deref in
+  kfd_process_restore_cwsr()
+- [High] drm/amdkfd: VRAM CWSR writes and HDP flush without runtime PM
+  ref
+- [Medium] drm/amdkfd: data race in kfd_process_restore_cwsr() clobbers
+  TMA/CWSR
+- [Medium] drm/amdkfd: kfd_process_flush_cwsr() skips HDP flush under
+  reset_domain->sem
 --
 
-commit 16959bc89c8deef428138b93c32b15d0d19676ac
-Author: Ali Burak Sert <lckt0@protonmail.com>
+commit 8a9f187d2775f05f7f28544d113eacbec9971a11
+Author: James Zhu <James.Zhu@amd.com>
 
-> drm/amd/display: Don't treat a failed IPS exit as complete
->
-> [Why]
-> dc_dmub_srv_exit_low_power_state() waits twice for DMCUB to report the
-> hardware as powered up, through dc_dmub_srv_is_hw_pwr_up(dc_dmub_srv,
-> true). If that fails it only hits ASSERT(0), and
-> dc_dmub_srv_apply_idle_power_optimizations() then clears idle_allowed as
-> if the exit had succeeded. Later hardware accesses skip the exit
-> sequence and touch DCN while it may still be powered down.
->
-> On ASICs that set debug.disable_timeout (DCN 3.5, 3.6, 4.2 and 4.2b)
-> the wait cannot fail today, because it retries until DMCUB answers. The
-> next patch bounds that wait, which makes this failure path reachable.
->
-> [How]
-> Return whether the hardware was reported as powered up. If it was not,
-> leave idle_allowed set so that the next hardware access runs the exit
-> sequence again. The existing comment already notes that the sequence is
-> safe to run more than once.
->
-> Nothing changes when DMCUB powers up normally.
->
-> Signed-off-by: Ali Burak Sert <lckt0@protonmail.com>
+drm/amdkfd: rebuild CWSR TBA/TMA in VRAM after resume
 
-[Severity: Low]
-This fixes a bug already reachable on DCN 3.5.1, where IPS is enabled
-without setting debug.disable_timeout.  Should this include:
+This commit saves the first-level TMA fields and rebuilds pinned VRAM CWSR
+buffers in kgd2kfd_resume() on system and runtime resume, and flushes HDP
+after CPU writes to VRAM-resident CWSR buffers.
 
-  Fixes: 8e57c06bf4b0 ("drm/amd/display: Refactor DMCUB enter/exit idle int=
-erface")
+> diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_device.c b/drivers/gpu/drm/am=
+d/amdkfd/kfd_device.c
+> index 2200f5c7c38d6..282b2ae0afb4b 100644
+> --- a/drivers/gpu/drm/amd/amdkfd/kfd_device.c
+> +++ b/drivers/gpu/drm/amd/amdkfd/kfd_device.c
+> @@ -1134,6 +1134,15 @@ int kgd2kfd_resume(struct kfd_dev *kfd, bool resum=
+e_proc)
+>  	if (!kfd->init_complete)
+>  		return 0;
+> =20
+> +	/*
+> +	 * A CWSR buffer pinned in VRAM is not saved across suspend, so rewrite
+> +	 * it before any queue can be mapped. This runs on system and runtime
+> +	 * resume, and in the unwind of a failed suspend, where it is merely
+> +	 * redundant.
+> +	 */
+> +	if (kfd->adev->in_suspend)
+> +		kfd_process_restore_cwsr(kfd);
+> +
 
-> diff --git a/drivers/gpu/drm/amd/display/dc/dc_dmub_srv.c b/drivers/gpu/d=
-rm/amd/display/dc/dc_dmub_srv.c
-> index 220e3fc34f3fe..6ce01b1c67017 100644
-> --- a/drivers/gpu/drm/amd/display/dc/dc_dmub_srv.c
-> +++ b/drivers/gpu/drm/amd/display/dc/dc_dmub_srv.c
+[Severity: High]
+Can calling kfd_process_restore_cwsr() on runtime resume cause an ABBA
+deadlock on kfd_processes_mutex?
+
+Before this patch, amdgpu_device_resume() passed resume_proc =3D false on
+runtime resume (adev->in_runpm), so kgd2kfd_resume() never acquired
+kfd_processes_mutex.  Because adev->in_suspend is still true during
+runtime resume, pm_runtime_get_sync() now takes kfd_processes_mutex while
+callers such as svm_range_set_attr() hold process_info->lock and VM/BO
+dma_resv locks:
+
+CPU0                              CPU1
+----                              ----
+lock(&process_info->lock)
+                                  lock(&kfd_processes_mutex)
+lock(&kfd_processes_mutex)
+                                  lock(&process_info->lock)
+
+ *** DEADLOCK ***
+
+CPU0: svm_range_set_attr() -> svm_range_map_to_gpus() ->
+      kfd_bind_process_to_device() -> pm_runtime_get_sync() ->
+      kgd2kfd_resume() -> kfd_process_restore_cwsr()
+CPU1: kgd2kfd_resume_process() -> kfd_resume_all_processes() ->
+      amdgpu_amdkfd_gpuvm_restore_process_bos()
+
+This also inverts kfd_processes_mutex against mm->mmap_lock, because
+kfd_create_process() holds kfd_processes_mutex across mmu_notifier_get()
+(mmap_write_lock), whereas svm_range_set_attr() and
+svm_range_restore_pages() hold mm->mmap_lock across pm_runtime_get_sync().
 
 [ ... ]
 
-> @@ -1600,8 +1605,10 @@ static void dc_dmub_srv_exit_low_power_state(const=
- struct dc *dc)
->  					ips_fw->signals.bits.ips1_commit,
->  					ips_fw->signals.bits.ips2_commit);
+> diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_process.c b/drivers/gpu/drm/a=
+md/amdkfd/kfd_process.c
+> index a5ec822077b61..485b24b30526f 100644
+> --- a/drivers/gpu/drm/amd/amdkfd/kfd_process.c
+> +++ b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
+> @@ -1582,6 +1582,74 @@ void kfd_cleanup_processes(void)
+>  	mmu_notifier_synchronize();
+>  }
 > =20
-> -				if (!dc_dmub_srv_is_hw_pwr_up(dc->ctx->dmub_srv, true))
-> +				if (!dc_dmub_srv_is_hw_pwr_up(dc->ctx->dmub_srv, true)) {
->  					ASSERT(0);
-> +					powered_up =3D false;
-> +				}
-> =20
->  				DC_LOG_IPS(
->  					"resync inbox1 (ips1_commit=3D%u ips2_commit=3D%u)",
+> +/*
+> + * Make the GPU see CPU writes to a CWSR buffer in VRAM. A GPU reset flu=
+shes
+> + * HDP anyway, so skip the flush while one is running.
+> + */
+> +static void kfd_process_flush_cwsr(struct amdgpu_device *adev)
+> +{
+> +	if (!down_read_trylock(&adev->reset_domain->sem))
+> +		return;
+> +
+> +	amdgpu_device_flush_hdp(adev, NULL);
+> +	up_read(&adev->reset_domain->sem);
+> +}
 
 [Severity: Medium]
-Should dc_dmub_srv_exit_low_power_state() return false right away when
-this first dc_dmub_srv_is_hw_pwr_up() check fails?
+Can kfd_process_flush_cwsr() silently drop the HDP flush when no later GPU
+reset or HDP flush will run?
 
-Falling through runs dmub_srv_sync_inboxes() on unpowered hardware (which
-can overwrite software inbox1 pointers with 0 or drop
-DMUB_STATUS_HW_FAILURE), submits a synchronous dc_dmub_srv_notify_idle()
-command under spinlock_irqsave(&adev->dm.dmub_lock) that busy-waits 500 ms
-with IRQs off, enters the unbounded ips1_commit poll, and repeats the
-500 ms power-up poll at the end of the function.
+amdgpu_device_gpu_recover() keeps reset_domain->sem write-locked across
+amdgpu_device_gpu_resume() (and amdgpu_device_reset_sriov() on SR-IOV)
+after amdgpu_amdkfd_post_reset() restarts KFD, and also skips the hardware
+reset when the guilty job has already signaled.  A KFD process writing
+CWSR/TMA in VRAM during that window skips the HDP flush, leaving writes
+unseen by the GPU and risking a hang or missed trap on context switch.
 
-Conversely, if DMCUB finishes powering up before the final check succeeds,
-powered_up stays latched to false and the function reports failure even
-though hardware is up.
+amdgpu_debugfs_test_ib_show() also write-locks reset_domain->sem while KFD
+queues remain active and unlocks without resetting the GPU or flushing HDP.
+
+> +
+> +/*
+> + * Write the CWSR trap handler and the TMA fields. Only the kernel write=
+s this
+> + * buffer, so this also rebuilds it after VRAM lost its contents. For a =
+buffer
+> + * in VRAM the caller flushes HDP.
+> + */
+> +static void kfd_process_device_fill_cwsr(struct kfd_process_device *pdd)
+> +{
+> +	struct qcm_process_device *qpd =3D &pdd->qpd;
+> +	struct kfd_dev *kfd =3D pdd->dev->kfd;
+> +
+> +	iosys_map_memset(&qpd->cwsr_map, 0, 0, KFD_CWSR_TBA_TMA_SIZE);
+> +	iosys_map_memcpy_to(&qpd->cwsr_map, 0, kfd->cwsr_isa,
+> +			    kfd->cwsr_isa_size);
+> +	iosys_map_wr(&qpd->cwsr_map, KFD_CWSR_TMA_OFFSET,
+> +		     uint64_t, qpd->user_tba_addr);
+> +	iosys_map_wr(&qpd->cwsr_map, KFD_CWSR_TMA_OFFSET + sizeof(uint64_t),
+> +		     uint64_t, qpd->user_tma_addr);
+> +	iosys_map_wr(&qpd->cwsr_map, KFD_CWSR_TMA_OFFSET + 2 * sizeof(uint64_t),
+> +		     uint64_t, qpd->trap_debug_flag);
+> +}
+
+[Severity: Medium]
+Can kfd_process_device_fill_cwsr() race with
+kfd_process_set_trap_debug_flag() and clobber the TMA debug flag in VRAM?
+
+kfd_process_restore_cwsr() holds only kfd_processes_mutex, while
+kfd_dbg_trap_activate() holds only target->mutex and takes no runtime PM
+reference on unbound pdds.  Because kfd_ioctl_acquire_vm() leaves
+pdd->runtime_inuse false, runtime resume can overlap the debug trap
+update (and debugger teardown via mmput_async() ->
+kfd_process_notifier_release_internal() can even overlap system resume):
+
+CPU0                              CPU1
+kfd_process_restore_cwsr()        kfd_dbg_trap_activate()
+  lock(&kfd_processes_mutex)        lock(&target->mutex)
+  kfd_process_device_fill_cwsr()
+    read trap_debug_flag (false)
+                                    kfd_process_set_trap_debug_flag()
+                                      qpd->trap_debug_flag =3D true
+                                      iosys_map_wr(..., true)
+                                      kfd_process_flush_cwsr()
+    iosys_map_wr(..., false)  <-- clobbers TMA debug flag
+    kfd_process_flush_cwsr()
+
+In addition, kfd_process_device_init_cwsr_dgpu() publishes qpd->cwsr_map
+before setting qpd->trap_debug_flag and calling
+kfd_process_device_fill_cwsr(), so a concurrent restore can interleave its
+iosys_map_memset(0) with the initial ISA copy and leave a partially zeroed
+trap handler in VRAM.
+
+> +
+> +/*
+> + * Rebuild the CWSR buffers that the nodes of this kfd_dev keep pinned in
+> + * VRAM. kfd_processes_mutex keeps the processes in the table from being=
+ torn
+> + * down. Nothing serializes this with the ioctls that write the buffers,=
+ user
+> + * space is not frozen on runtime resume.
+> + */
+> +void kfd_process_restore_cwsr(struct kfd_dev *kfd)
+> +{
+> +	struct kfd_process *p;
+> +	bool rebuilt =3D false;
+> +	unsigned int temp;
+> +	int i;
+> +
+> +	mutex_lock(&kfd_processes_mutex);
+> +	hash_for_each(kfd_processes_table, temp, p, kfd_processes) {
+> +		for (i =3D 0; i < p->n_pdds; i++) {
+> +			struct kfd_process_device *pdd =3D p->pdds[i];
+> +
+> +			if (pdd->dev->kfd !=3D kfd)
+> +				continue;
+> +
+> +			if (pdd->qpd.cwsr_map.is_iomem) {
+> +				kfd_process_device_fill_cwsr(pdd);
+> +				rebuilt =3D true;
+> +			}
+> +		}
+> +	}
+> +	mutex_unlock(&kfd_processes_mutex);
+> +
+> +	/* The GPU must see the CPU writes to VRAM before queues are mapped */
+> +	if (rebuilt)
+> +		kfd_process_flush_cwsr(kfd->adev);
+> +}
+
+[Severity: High]
+Can kfd_process_restore_cwsr() write through an unmapped or freed
+qpd->cwsr_map, or dereference a NULL vaddr_iomem?
+
+kfd_ioctl_acquire_vm() holds only p->mutex without kfd_processes_mutex or
+a runtime PM reference.  Because amdgpu_driver_open_kms() leaves
+vm.pasid =3D 0 when PASID allocation is exhausted, kfd_process_device_init_=
+vm()
+can hit err_get_pasid and tear down cwsr_map while p is live in
+kfd_processes_table.  kfd_process_free_gpuvm_map() unmaps and unpins the
+BO before clearing cwsr_map:
+
+CPU0                              CPU1
+kfd_ioctl_acquire_vm()            kgd2kfd_resume()
+  lock(&p->mutex)                   kfd_process_restore_cwsr()
+  kfd_process_device_init_vm()        lock(&kfd_processes_mutex)
+    ...init_cwsr_dgpu()
+      cwsr_map.is_iomem =3D true
+    !avm->pasid -> err_get_pasid      if (pdd->qpd.cwsr_map.is_iomem)
+    kfd_process_free_gpuvm_map()
+      unmap_bo_from_kernel(mem)
+      iosys_map_clear(map)
+      free BO
+                                        kfd_process_device_fill_cwsr()
+                                          iosys_map_memset()
+                                            <-- use-after-free
+
+The 8 KiB write either faults on an unmapped ioremap or corrupts
+reallocated VRAM pages through the persistent adev->mman.aper_base_kaddr
+mapping.  In addition, iosys_map_set_vaddr_iomem() stores vaddr_iomem and
+is_iomem without ordering or a shared lock, so kfd_process_restore_cwsr()
+can observe is_iomem =3D=3D true with vaddr_iomem =3D=3D NULL and panic in
+memset_io().
+
+Because ioctls hold p->mutex across pm_runtime_get_sync(),
+kfd_process_restore_cwsr() cannot take p->mutex; a leaf lock nested below
+both locks is needed to serialize cwsr_map setup, teardown, and writes.
 
 [ ... ]
 
-> @@ -1737,17 +1748,21 @@ void dc_dmub_srv_apply_idle_power_optimizations(c=
-onst struct dc *dc, bool allow_
->  	if (!allow_idle) {
->  		dc_dmub_srv->idle_exit_counter +=3D 1;
+> @@ -1619,14 +1687,13 @@ static int kfd_process_device_init_cwsr_dgpu(stru=
+ct kfd_process_device *pdd)
+>  	else
+>  		iosys_map_set_vaddr(&qpd->cwsr_map, kaddr);
 > =20
-> -		dc_dmub_srv_exit_low_power_state(dc);
->  		/*
->  		 * Idle is considered fully exited only after the sequence above
->  		 * fully completes. If we have a race of two threads exiting
->  		 * at the same time then it's safe to perform the sequence
->  		 * twice as long as we're not re-entering.
->  		 *
-> +		 * If DMCUB did not report the hardware as powered up, idle is
-> +		 * left allowed so that the next hardware access runs the exit
-> +		 * sequence again instead of assuming it succeeded.
-> +		 *
->  		 * Infinite command submission is avoided by using the
->  		 * dm_execute_dmub_cmd submission instead of the "wake" helpers.
->  		 */
-> -		dc_dmub_srv->idle_allowed =3D false;
-> +		if (dc_dmub_srv_exit_low_power_state(dc))
-> +			dc_dmub_srv->idle_allowed =3D false;
+> -	qpd->tba_addr =3D qpd->cwsr_base;
+> +	qpd->trap_debug_flag =3D pdd->process->debug_trap_enabled;
+> +	kfd_process_device_fill_cwsr(pdd);
 > =20
->  		dc_dmub_srv->idle_exit_counter -=3D 1;
->  		if (dc_dmub_srv->idle_exit_counter < 0) {
+> -	/* Copy CWSR ISA to buffer using appropriate accessor */
+> -	iosys_map_memcpy_to(&qpd->cwsr_map, 0, dev->kfd->cwsr_isa,
+> -			    dev->kfd->cwsr_isa_size);
+> +	if (qpd->cwsr_map.is_iomem)
+> +		kfd_process_flush_cwsr(dev->adev);
+> =20
+> -	kfd_process_set_trap_debug_flag(&pdd->qpd,
+> -					pdd->process->debug_trap_enabled);
+> +	qpd->tba_addr =3D qpd->cwsr_base;
 
 [Severity: High]
-Can leaving idle_allowed set after a failed exit cause a self-deadlock on
-adev->dm.dmub_lock?
+Can kfd_process_device_init_cwsr_dgpu() and
+kfd_process_set_trap_debug_flag() write to VRAM and flush HDP while the
+GPU is runtime-suspended?
 
-When dc_wake_and_execute_dmub_cmd_list() is called while IPS is active
-(for example from dc_process_dmub_aux_transfer_async()), it calls
-dc_dmub_srv_apply_idle_power_optimizations(ctx->dc, false) directly
-without clearing dc->idle_optimizations_allowed.  If the exit fails,
-idle_allowed stays true while idle_exit_counter drops back to 0:
+Neither kfd_ioctl_acquire_vm() nor criu_restore_devices() (which calls
+kfd_process_device_init_vm() before kfd_bind_process_to_device()) holds a
+runtime PM reference, and amdgpu_driver_open_kms() drops its reference
+before returning.  If the GPU has autosuspended,
+kfd_process_device_fill_cwsr() writes to the VRAM BAR and
+kfd_process_flush_cwsr() issues an HDP flush against a powered-down
+device, which can trigger PCIe bus timeouts, AER errors, or dropped writes.
 
-dc_wake_and_execute_dmub_cmd_list()
-  dc_dmub_srv_apply_idle_power_optimizations(dc, false)
-    dc_dmub_srv_exit_low_power_state() -> false (idle_allowed stays true)
-    idle_exit_counter -> 0
-  dm_execute_dmub_cmd()
-    lock(&adev->dm.dmub_lock)
-    ... -> dmub_dcn35_set_inbox1_wptr() -> dm_write_reg_func()
-      amdgpu_dm_exit_ips_for_hw_access()
-        dc_exit_ips_for_hw_access()
-          dc_dmub_srv_apply_idle_power_optimizations(dc, false)
-            dc_dmub_srv_exit_low_power_state()
-              dc_dmub_srv_notify_idle(dc, false)
-                dm_execute_dmub_cmd()
-                  lock(&adev->dm.dmub_lock)  <-- self-deadlock
-
-Previously, idle_allowed was cleared before dm_execute_dmub_cmd() ran, so
-the re-entrant call returned early.  With idle_allowed left true, the same
-CPU tries to re-acquire adev->dm.dmub_lock with IRQs disabled and hangs.
-
-[Severity: High]
-Should the DMUB wake helpers bail out instead of touching hardware when
-dc_dmub_srv_apply_idle_power_optimizations() leaves idle_allowed set?
-
-Because dc_dmub_srv_apply_idle_power_optimizations() returns void,
-dc_wake_and_execute_dmub_cmd_list() proceeds into dm_execute_dmub_cmd()
-(hitting the dmub_lock self-deadlock), dc_wake_and_execute_gpint() still
-sends GPINT MMIO commands via dc_dmub_execute_gpint(), and
-dc_dmub_srv_should_detect() still reads DMCUB_SCRATCH0 via
-dmub_srv_should_detect() even though DMCUB did not report hardware up.
-
-Returning whether the exit succeeded or checking dc_dmub_srv->idle_allowed
-in those wake helpers would avoid both the deadlock and unguarded MMIO on
-powered-down hardware.
-
-[Severity: High]
-Can leaving idle_allowed set without a retry cap turn GPINT polling loops
-into multi-minute CPU lockups?
-
-Previously, a failed IPS exit cleared idle_allowed, so the 1001 retries in
-dmub_psr_get_state() only spent 30 us per dc_wake_and_execute_gpint()
-attempt (~30 ms total).  Now every retry re-enters
-dc_dmub_srv_exit_low_power_state(), spending up to 500 ms in udelay(1)
-under spinlock_irqsave(&adev->dm.dmub_lock) inside
-dc_dmub_srv_notify_idle(dc, false) plus another 500 ms in udelay(100)
-inside dmub_srv_wait_for_hw_pwr_up().
-
-That stretches dmub_psr_get_state() to ~16.7 minutes of non-yielding
-busy-waits, and callers like dmub_psr_enable() wrap it in a 1001-iteration
-outer loop while holding dm->dc_lock, triggering softlockups and
-hardlockups.
-
-[Severity: Medium]
-Does dc->idle_optimizations_allowed still get cleared when IPS exit fails,
-bypassing the retry on later DC hardware accesses?
-
-dcn35_apply_idle_power_optimizations() calls
-dc_dmub_srv_apply_idle_power_optimizations() and unconditionally returns
-true.  dc_allow_idle_optimizations_internal() then sets
-dc->idle_optimizations_allowed =3D false, so subsequent
-dc_exit_ips_for_hw_access() and dc_allow_idle_optimizations(dc, false)
-calls (such as from amdgpu_dm_backlight_set_level()) return early at
-if (allow =3D=3D dc->idle_optimizations_allowed) without retrying the exit.
-
-[Severity: Medium]
-Does leaving idle_allowed set after clearing ips_driver->signals prevent
-future IPS re-entry?
-
-Before checking dc_dmub_srv_is_hw_pwr_up(),
-dc_dmub_srv_exit_low_power_state() zeroes ips_driver->signals.all and
-sends dc_dmub_srv_notify_idle(dc, false).  When the exit returns false and
-idle_allowed stays true, a later
-dc_dmub_srv_apply_idle_power_optimizations(dc, true) returns early at
-if (dc_dmub_srv->idle_allowed =3D=3D allow_idle), so ips_driver->signals is
-never repopulated and firmware cannot re-enter IPS until a later exit
-succeeds.
+Even when the GPU is awake during acquire, pdd->runtime_inuse remains
+false until bind, so kfd_dbg_trap_activate() and kfd_dbg_trap_deactivate()
+can later call kfd_process_set_trap_debug_flag() and flush HDP on a
+runtime-suspended GPU.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-dmub-bound=
--waits-v2-0-2dbea3e09f00@protonmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216152906.4173=
+88-1-James.Zhu@amd.com?part=3D1
