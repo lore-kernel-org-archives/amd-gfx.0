@@ -2,45 +2,124 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 982EE606A320
-	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 14:43:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2461606A322
+	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 14:55:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gXaiE5pz
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=hO9SOznY
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 311A61129C1;
-	Wed, 16 Dec 2026 14:43:25 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0C8FB112933;
- Wed, 16 Dec 2026 14:43:19 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id C263C40F4B;
- Wed, 16 Dec 2026 14:43:18 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D4501F00936;
- Wed, 16 Dec 2026 14:43:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797432198;
- bh=sIYPfYtgYP9pPVE1J+WamrXMbSTYHjiKG3xGm2fZlqs=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=gXaiE5pzuyVgz5TkhA5Jniu7SlnKyb2nhBTQQg94ibfsd3czxazHrjuFJAQv446hR
- UDgbyNkrji0TEn1wbYQRF4nxqpKS2l2xYztHdSjwZuf2sw4Yhfq64/eG2vPmbv4rb0
- 40euo+FQR4N3W6yHvnGXqIT3BS64N/SUB9a7alx1Q2/9f/NdUG9jDYWpqyLZJV2Bvz
- q8tjbmSQ21OfwyHQaeZLBNfRKNcagJX3VtmvXneKockajijRU+oSbcy0zesQmlmvgv
- DInEZMoav2LAVF/LdXFc0yvrpEo6VlqwQ0N9kGA9tROHIsCC6Wb7iyS0NMco7J1Can
- IB+GZnWkSaWSQ==
-Message-ID: <sashiko-outbox-273242@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 3/3] drm/amdgpu: signal the jobs of a failed GPU
- recovery
-To: "Aaron Dyck" <aaron.p.dyck@gmail.com>, amd-gfx@lists.freedesktop.org
-Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261216135941.1116114-4-aaron.p.dyck@gmail.com>
-References: <20261216135941.1116114-1-aaron.p.dyck@gmail.com>
- <20261216135941.1116114-4-aaron.p.dyck@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8FEA010E346;
+	Wed, 16 Dec 2026 14:55:11 +0000 (UTC)
+Received: from BYAPR05CU005.outbound.protection.outlook.com
+ (mail-westusazon11010035.outbound.protection.outlook.com [52.101.85.35])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BDD7210E171
+ for <amd-gfx@lists.freedesktop.org>; Wed, 16 Dec 2026 14:55:04 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=YIUctmIv0/pLZuppnnYBfV8p7fZa/CORpzq2hS2ZNYXF6pURETnSYo6MAzzlS7wxjMgAh4MjhyFbiUaN6P8xYlUDdQaZcIj5Yp/zxXrLH1vENS/4ehgsz5rSggcW2ql8WS35cf0Awp/vgLVDt2cLxotN7Snx6HlSFPCIOMeKN1M22HOwf9mcr6Kyo6uA9kyDI9caaymxrU8fHttymcwbb3PVZax7Myh7FZpzONibVHqjOD8z+FjzqelX/u13dtwLD9cRh4+TAr/YQ7a0Co/3YifJWvoYvfNFh8qRIiucAZm3hjwj72CINqf+BgCfmdDS+eGhmGoekkaS91VJ/dGZ9w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=XqoYwmEoS8/drD0cXV6CL+HVj1BS4yr3n+8lMEyw12A=;
+ b=k+0dqayOYy02wXvjRcmZwmBls200apKB0Q0IRZ5P2ypIxLm6jfK87mUsXzzNJ5zndmYrmgJxkf8TUt/PGvz4KrEAi/y0o99EZPYPImFkHtklR9mMv4+khKqKRDIeyMdXDPdDWhfhuRXvoSsRfeHjTuumnzxGGlGoOJC72AElyljWKvsiXym0hNvXv8DKzcmT07IdSOwf0c3/KCzMKPFyP5TWBo0yob6TxWUX6fan4sh7t/2UimP9bIBDzb0MA5EmDAZdkqYNZ154Iv78eSWuN/5X9jinvYFRO3qjhtjywYF7+xGetXXOAYBXjmlsz9Z7lrmH/s9wg/KSSIX22rGR1g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=XqoYwmEoS8/drD0cXV6CL+HVj1BS4yr3n+8lMEyw12A=;
+ b=hO9SOznYqQunP7cyaomD54LdVXMxk/JnOvC4R4FviAAcEX9Q+yj8d6VPK4rH/zN6wV2Qe8OgH4SeBpt6msOeuZ3XVpTN/cRRs70ASZAyoVZ9IMZzJbpcoDZOMFDMODD0a+la2X5jz0hoVSz8j4ZAGzbCFehYhkgWRO41EKR5R74=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from DM4PR12MB8558.namprd12.prod.outlook.com (2603:10b6:8:187::22)
+ by SA3PR12MB7859.namprd12.prod.outlook.com (2603:10b6:806:305::7) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Wed, 16 Dec
+ 2026 14:55:01 +0000
+Received: from DM4PR12MB8558.namprd12.prod.outlook.com
+ ([fe80::1b2b:b6fc:16eb:2422]) by DM4PR12MB8558.namprd12.prod.outlook.com
+ ([fe80::1b2b:b6fc:16eb:2422%6]) with mapi id 15.21.0731.005; Wed, 16 Dec 2026
+ 14:55:00 +0000
+Message-ID: <9d2fe414-a196-42f6-b872-60a1eaa6d775@amd.com>
+Date: Wed, 16 Dec 2026 09:54:58 -0500
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] drm/amdkfd: take a process reference for the duration
+ of an ioctl or mmap
+To: James Zhu <James.Zhu@amd.com>, amd-gfx@lists.freedesktop.org
+Cc: Alexander.Deucher@amd.com, Felix.kuehling@amd.com,
+ christian.koenig@amd.com, philip.yang@amd.com, Harish.Kasiviswanathan@amd.com
+References: <20261214135633.964946-1-James.Zhu@amd.com>
+Content-Language: en-US
+From: James Zhu <jamesz@amd.com>
+Organization: AMD RTG
+In-Reply-To: <20261214135633.964946-1-James.Zhu@amd.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: YT4PR01CA0101.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:d7::17) To DM4PR12MB8558.namprd12.prod.outlook.com
+ (2603:10b6:8:187::22)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 14:43:18 +0000
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DM4PR12MB8558:EE_|SA3PR12MB7859:EE_
+X-MS-Office365-Filtering-Correlation-Id: ed5860c0-7a43-4192-6354-08df5b848ed1
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|23010399003|376014|366016|1800799024|22082099003|18002099003|10067099003|261028144727099003|261021121427099003|261021123027099003|261102123227099003|261026140227099003|261022105027099003|261022075727099003|261026121527099003|261009223027099003|6133799003|56012099006|11063799006;
+X-Microsoft-Antispam-Message-Info: VK08lTPb4/R5IYnf9k870OHB1/tzDaSttRzH77e1I90/lvHBooqa1pfUK0s9BCLYWSzpAkAqi8v7Ylawc2uhVmF4MDRzfm1WwPNP8JGjZ57NdkARs0nHLqz2Uq1kxILCiTmOzKex9a8nn02yX2ytnKAhU/oH+K7aw8434Wq7TUZAt1D/lVbkXl65ow2b83xMMBWEQihVJnV2DSysVL1ZmE89BF0fI3piywf8APxVJoptrIC8KaxW+mrXh/QuuzT/xd1qwUtxHtGzT3t27xSRCBoDPrf9+eXy9ldAIu48DnoEpN3ht9FMI+OHUfS1rP0PZnZCq4EJ9mETWkSgTVFbQOC1QF+JMRH/3O/awIosJeYLgsz/NEVoZ6qUTAQg8vIVzSO/aMB9RWZZNyrBYYVoRVfb4hsUBoMTj5XkEe2HGtv9oKHfEcGL/ZZeZPv+frzcapvWNb1rbsYfrjaH7N6i9W4ak69EKRcp6t7BSS3zt1prgXv6RICztfg2hjK/uz1CUdSnDDBl7+bA4DLkUbPedyqTXhsQaDQDE3wEME+LEK40ZJ+GY4ltV1/urseFjbVS4SDR/QS9qycfNrR8IwS/+DR0gfo6uGoHj/ffRW5HPdvphsb53vRf71gOsVt73YBUrVa/1xP+ltz+3f917NTkDxsfa0nBlBgLdnlOvgxL3bk=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:DM4PR12MB8558.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(23010399003)(376014)(366016)(1800799024)(22082099003)(18002099003)(10067099003)(261028144727099003)(261021121427099003)(261021123027099003)(261102123227099003)(261026140227099003)(261022105027099003)(261022075727099003)(261026121527099003)(261009223027099003)(6133799003)(56012099006)(11063799006);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?eGVjd1FQZnNycVZ5VGtLYm9pTFR1NGFGaFN4a2ZsRXFGNGdXQ3hUYVIraEVL?=
+ =?utf-8?B?NEVzWEdZTFp2Rmk4YmRUb3hJeVF2YnZCVVJiKzBYL2tqa3c5S1YyUzhSMTBp?=
+ =?utf-8?B?QksrMmN5NjRnVTdVU2RSOHZqN0c3WStJYjdSK0FlL2M5azBaZlhHZzFqbE40?=
+ =?utf-8?B?eXJqazNrd3Z4dUJ6TnlwZFJwK3BoZGcxbTc4ZTI5TTMwcWI0SWVnNXZwTEE4?=
+ =?utf-8?B?QWZLY09jUS9QOG5FU1ROU1ltZ1dxa0xNSEtGalJkTndQcHV6L2pkcVVIM2JO?=
+ =?utf-8?B?TjQyOXdrWGp2bUNFUnNyaGREajFXZ25RcFVIenBCelpHdkNtQ1VLYU1ZUDdX?=
+ =?utf-8?B?ZXlrWGtCT3FmR0VWTGFEdFlaUXVBd0xSZzZ1NUNIREhHT3FGdmNQUmJYMTY0?=
+ =?utf-8?B?dmVMVVJxenNsaU9nNmE2Lys2YncvN3N1eno5L2I4eXFTZ2VWNFJLQ0UrOHl3?=
+ =?utf-8?B?RzZRSFg4NWVBYlVHMHh1cVlsT283dnNtNkM3bVhqYmtYTFNMN0J0QlBmZWZl?=
+ =?utf-8?B?cmc2Y2tESEQzVXV1YnZBWUhOMlgwSUdmNWg4VUhzdEM0VWFVQ0xIVXdrWloz?=
+ =?utf-8?B?RG85TE9VRytRRXdwS2JwZmxNWWVCTkpxTFBpVktGZEpTSzZ5VVhpa2VVeEt0?=
+ =?utf-8?B?dytsTVRrU3orYjJrSkVITXlsdXgyY2M3alA5Rk01WUVleEZUOWFkNzM5NVp2?=
+ =?utf-8?B?VXZ2Mm1KdTBrNkNRSkNQWU5CRUdRR3lIZGpVbld4NktpWU1pbXkrSHVTejZ0?=
+ =?utf-8?B?M2VJQ0VoNnUwMjA1alN5NHQzeCtBcktpcFRzaWlNZy9PYTdzeVd3bW5Ra2d3?=
+ =?utf-8?B?SlUwVFEvaEZERldHU0VFRUN0V1BMRkIyL3ZzVndKdlR3VlloUUs3SnZzdjJp?=
+ =?utf-8?B?cWd1MW1WWGhNM3k5OEVaNnV5SE9kUUdJeWJvYm5aelBuS0NKcm1OOEROQ2dl?=
+ =?utf-8?B?Q1l6NDB6YmFiUWJPYUlLU3diVU5TY3RVMzZIZXBuL0hCWkZ0K0p6UzRWNlc3?=
+ =?utf-8?B?Z1JnYk1yL1ZyT25sUk5VWEhWTXJ4M2NCcmZaOTFBUXNLdnFXamhiMEFmWUpJ?=
+ =?utf-8?B?Y3NTeGl3eGZXMjRkWXY1T2VjZ2hYdlQrNi9rbWtjcFpsWFVJaHhkeWJUK1Va?=
+ =?utf-8?B?WGtzYmZ2eW1Rem9sWWE5YUE4ZER4Y3NHb3NZM2RXYU5nNTZURnFoRHpxVnNG?=
+ =?utf-8?B?WEtqditBK01jQTd0dU5lK2pXWFduak5yWUNwOGV4MTJTUU9iazl6WUVIMHdq?=
+ =?utf-8?B?aVZCcGRHVlpNc3huQmUvQjJ6aWw2bDA0a3lodnlDNnNSVVdKSlZzYytjSWZl?=
+ =?utf-8?B?VmNiMDVKNFdVeGpoU0RZVHZ0VTBrR2VyeU5HUFNaOWNtTk14cFJsVWlDT2Vi?=
+ =?utf-8?B?V25OSXdhcysxS0V1cExmU2U2L1ErMnpPREhLRFAxRVVIK3U5aW5Hc0pJNHNZ?=
+ =?utf-8?B?Q3FkRW1tTnl1MnM5S3c2b3ZvVVlNNDlteUlIZkluRDFLa2k1YXdmSUdPbDVG?=
+ =?utf-8?B?RS9scE9uUU1tVkJsOTlSc1E0YzZoZjFRK0lLc2kzZGxHRVBvbWt4eU1OR2Vx?=
+ =?utf-8?B?amh6NkxWK09kU2xpN1lXYkRjTDRhZ1I2aHZYaTVua002dnpyVGhVaEMxM2w4?=
+ =?utf-8?B?WDIyc3ZBQ2dsM1ZrMk5RUjgrUHo0clBYV0VJUURKWXB2dnN0T2M2ekFDcTJp?=
+ =?utf-8?B?Z2tmSmlPNEw3eUE5RGE2UzVmSmFpWFc3b2IxQ0wxb1V2M3RGNEp3VGFYcEJH?=
+ =?utf-8?B?dGJuRjlhWWFVQm9VMHJ6djhEZlVaU1JPR2oveWFSQitSc2hoODAwblc1WHhX?=
+ =?utf-8?B?Y3FwMUdpMUxnck1OQ3Q0U3YxVld0ZXdYWkdSVndrRU8reGdpeS9OVVh4djZB?=
+ =?utf-8?B?UHZub0pFNzJrSXFuOXo5b2QyWjAyUDUyeEhadEhSZjJ0b2p3NVo1bENKeEEy?=
+ =?utf-8?B?Vi9ZWU5Zc1RmTklWNnRSWlNpWFpSR2ZLVzA2UDNLVWZYbmRUYmprYjRGNVJm?=
+ =?utf-8?B?SitsYWc2RGR5OXRha1JFNWNMV3FwakFJTldBSGEyQ1dJSlVxOU9mLzR4aEs0?=
+ =?utf-8?B?c2xGOFVnMHFBTjc3cW5VYkNpaFBDMXpuZStFV1JRQ2hrQVFOakUwWjZNRVpw?=
+ =?utf-8?B?YjY5MjdTYjMxRFdzdm9nZWlUcWszZ0FmdktNOCtXWDcvdzBuQ1M1UWpqMFlK?=
+ =?utf-8?B?YWw5WEQwYkVodUpsbzJXSzR0emdWbTQyeFBpNXRjTFZHNUVZdXdtWWttSnVv?=
+ =?utf-8?B?ekkyUEVoU0x2WGM5RkRtcFIwTUJKU2s2WEhlSGEwWC9kcXByZ1lhMzZjT3V5?=
+ =?utf-8?Q?8om3bt8TL5cFK5LjIV?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: ed5860c0-7a43-4192-6354-08df5b848ed1
+X-MS-Exchange-CrossTenant-AuthSource: DM4PR12MB8558.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 14:55:00.4370 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: noAcPq3dlYQm/uKBHrU9y5izDD8jNesABqx8tQ7XkpSDctAcAeERzgmHieoLjc9V
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA3PR12MB7859
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,366 +129,207 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 10 potential
-issues to consider:
-- [High] drm/amdgpu: restarting unready rings breaks subsequent recovery
-  stop/start
-- [High] drm/amdgpu: skipping SDMA move jobs commits uncopied BO memory
-  in TTM
-- [High] drm/amdgpu: skipping SDMA VRAM clear/wipe leaks VRAM and
-  poisons buddy state
-- [High] drm/amdgpu: skipping SDMA VM unmap jobs leaves stale GPU PTEs
-  on freed pages
-- [High] drm/amdgpu: amdgpu_device_resume() leaves reset_res set,
-  blocking all jobs
-- [Medium] drm/amdgpu: amdgpu_device_sched_resume() restarts rings when
-  reset_failed
-- [Medium] drm/amdgpu: drm_sched_start() called on rings stopped only by
-  wqueue_stop
-- [Medium] drm/amdgpu: unlocked reset_res write races with PCI error
-  recovery
-- [Low] drm/amdgpu: missing Fixes trailer for commit 11bb33766f66
-- [Low] drm/amdgpu: missing barrier between reset_res store and
-  drm_sched_start()
---
+Ping
 
-commit 3069a8a3101ddcfb0a93a80e46c6c8218ff0a1a3
-Author: Aaron Dyck <aaron.p.dyck@gmail.com>
-
-> drm/amdgpu: signal the jobs of a failed GPU recovery
+On 2026-12-14 08:56, James Zhu wrote:
+> kfd_ioctl() and kfd_mmap() use the kfd_process stored in
+> filep->private_data without taking a reference of their own. They rely
+> on the reference that the file holds.
 >
-> When a GPU recovery fails after drm_sched_stop() and before the matching
-> drm_sched_start(), the jobs that drm_sched_stop() detached from their
-> hardware fences stay on pending_list with unsignaled finished fences.
-> Nothing signals them, so processes waiting on those fences do not return.
-> For example, amdgpu_vm_fini() waits without a timeout on vm->last_unlocked
-> and vm->last_tlb_flush, which can be such fences.
+> AMDKFD_IOC_CREATE_PROCESS replaces filep->private_data with a new
+> kfd_process and drops the reference of the file on the replaced one. A
+> thread that read the old pointer before the replacement can be left
+> with a kfd_process that has been freed.
 >
-> On the failure path, set reset_res to -ENODEV for every device of the
-> reset domain, then restart each scheduler that is still stopped with
-> -ENODEV. drm_sched_start() then completes the detached jobs with that
-> error through the normal path. The restart runs only on the failure path
-> (the "if (r)" at reset_unlock), and only for schedulers that
-> drm_sched_stop() left stopped. A scheduler that drm_sched_start() has
-> already restarted is not started again.
+> Take a reference on the kfd_process in kfd_ioctl() and kfd_mmap() and
+> hold it until they are done with it. The kfd_process read from
+> filep->private_data can lose its last reference before the caller got
+> its own, so read the pointer and test the reference counter under
+> rcu_read_lock(): kfd_process_wq_release() already waits for an RCU
+> grace period before it frees the structure. A reference counter that
+> dropped to zero means that the pointer has been replaced, so read it
+> again.
 >
-> drm_sched_start() also resumes submission on those schedulers.
-> amdgpu_job_run() checks reset_res and completes a job submitted after the
-> failed recovery with -ENODEV, so the job is not run on the failed
-> hardware. Jobs skipped after a failed reset, including kernel jobs such as
-> buffer moves and page table updates, complete with -ENODEV without runnin=
-g.
-> The buffer contents and page tables those jobs would have written are not
-> updated.
+> kfd_ioctl_create_process() read filep->private_data outside of
+> kfd_processes_mutex to check it for NULL. It is never NULL for an open
+> file, and the read would race with the store of another thread now.
+> Drop it, the check under the mutex is the one that matters.
 >
-> Syncobj waits do not report fence errors, so userspace that waits through
-> syncobjs sees these jobs as completed. Only DRM_AMDGPU_WAIT_CS returns the
-> error.
+> Fixes: cc6b66d661fd ("amdkfd: introduce new ioctl AMDKFD_IOC_CREATE_PROCESS")
+> Signed-off-by: James Zhu <James.Zhu@amd.com>
+> ---
+> v2:
+> - Trim the commit message.
+> - Drop the second patch, it is not needed after commit 235add45a049.
 >
-> Before the schedulers restart on a successful recovery,
-> amdgpu_device_sched_resume() clears reset_res. Without this, a job that
-> runs between the restart and the end of that recovery fails with -ENODEV.
-> The PCI error recovery path calls amdgpu_device_sched_resume() but does
-> not write reset_res at its end, so without the clearing, every job would
-> fail after a failed recovery followed by a successful PCI error recovery.
+>   drivers/gpu/drm/amd/amdkfd/kfd_chardev.c | 72 ++++++++++++++++++++----
+>   drivers/gpu/drm/amd/amdkfd/kfd_process.c |  5 ++
+>   2 files changed, 66 insertions(+), 11 deletions(-)
 >
-> Testing: RHEL 9 backport of this series (5.14.0-741.29.1.el9_9), not
-> mainline, on a Ryzen 5 7600X (Raphael iGPU, VCN 3.1.2) with an RX 5700
-> XT dGPU. A test-only patch skipped the per-ring reset, so a full MODE2
-> reset ran and failed on the hardware (vcn_dec_0 ring test, -110).
-> With patches 2 and 3 (8 runs, 4 of them with patch 1), 67 jobs were
-> completed with -ENODEV, no second ring reset ran, and a manual
-> recovery through debugfs returned -110 at once. Without this patch
-> (patch 1, patch 2, or both; 12 runs), the timeout re-armed and a second
-> ring reset ran against the dead VCN. 8 of the 12 runs panicked after a
-> soft lockup in the reset worker; the other 4 left kworkers in D state,
-> with no job skipped. With all three patches, after a suspend to RAM and
-> a later successful recovery (see patch 1), a VA-API encode completed
-> normally (3 of 3).
->
-> The reset_res clearing in amdgpu_device_sched_resume() was tested only
-> with an injected failure status on healthy hardware: in a test window,
-> widened to 3000 ms, after the schedulers restarted in a successful
-> recovery that followed a failed one, 50 fences were emitted on sdma0
-> and no job was skipped. Without the clearing, reset_res was still -110
-> and 47 jobs were skipped. In an earlier run with the skip in
-> amdgpu_job_run() switched off, a job reached the dead encode ring after
-> a real failed reset, vcn_enc_0.0 timed out, and a second recovery also
-> failed (-110).
->
-> On v7.0 the change compiles with DRM_AMD_DC on and off; it was not run
-> there.
->
-> Link: https://gitlab.freedesktop.org/drm/amd/-/issues/6292
-> Signed-off-by: Aaron Dyck <aaron.p.dyck@gmail.com>
-
-[Severity: Low]
-This fixes failed GPU recoveries skipping the scheduler restart after
-commit 11bb33766f66 ("drm/amdgpu: refactor amdgpu_device_gpu_recover")
-added an early exit when ASIC reset fails.  Should this include:
-
-  Fixes: 11bb33766f66 ("drm/amdgpu: refactor amdgpu_device_gpu_recover")
-
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c b/drivers/gpu/drm=
-/amd/amdgpu/amdgpu_device.c
-> index 6ee158d9c94c1..f76dcf1eaf53f 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-> @@ -6403,8 +6403,22 @@ static int amdgpu_device_sched_resume(struct list_=
-head *device_list,
->  			      bool   job_signaled)
->  {
->  	struct amdgpu_device *tmp_adev =3D NULL;
-> +	bool reset_failed =3D false;
->  	int i, r =3D 0;
-> =20
-> +	list_for_each_entry(tmp_adev, device_list, reset_list)
-> +		if (tmp_adev->asic_reset_res)
-> +			reset_failed =3D true;
-> +
-> +	/*
-> +	 * Clear reset_res before the schedulers restart. amdgpu_job_run() fails
-> +	 * new jobs while reset_res is set, so a successful recovery must clear
-> +	 * the error of an earlier failed one first.
-> +	 */
-> +	if (!reset_failed)
-> +		list_for_each_entry(tmp_adev, device_list, reset_list)
-> +			atomic_set(&tmp_adev->reset_domain->reset_res, 0);
-> +
->  	/* Post ASIC reset for all devs .*/
->  	list_for_each_entry(tmp_adev, device_list, reset_list) {
-
-[Severity: Medium]
-When reset_failed is true here, shouldn't amdgpu_device_sched_resume()
-avoid calling drm_sched_start(&ring->sched, 0) on the failed devices?
-
-In an XGMI hive, amdgpu_device_reinit_after_reset() records a failure in
-tmp_adev->asic_reset_res and continues the loop, overwriting r with 0 if a
-later device succeeds.  amdgpu_device_sched_resume() is then entered with
-reset_failed true while reset_domain->reset_res is still 0 on a first
-failure.
-
-Falling through to drm_sched_start(&ring->sched, 0) restarts submission
-with reset_res =3D=3D 0, dispatching IBs to failed hardware and completing
-detached jobs with -ECANCELED instead of -ENODEV.  Because pause_submit is
-now cleared, amdgpu_device_sched_reset_failed() later skips those rings.
-
-[ ... ]
-
-> +static void amdgpu_device_sched_reset_failed(struct list_head *device_li=
-st)
+> diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c b/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
+> index e1c79277e57b..734621d19594 100644
+> --- a/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
+> +++ b/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
+> @@ -223,6 +223,34 @@ static int kfd_open(struct inode *inode, struct file *filep)
+>   	return 0;
+>   }
+>   
+> +/*
+> + * Get the kfd_process of an open file, with a reference on it that the
+> + * caller has to drop with kfd_unref_process().
+> + *
+> + * The reference of the file is not enough to use the kfd_process:
+> + * AMDKFD_IOC_CREATE_PROCESS replaces filep->private_data and drops the
+> + * reference of the file on the replaced kfd_process, while other threads
+> + * can be in an ioctl or mmap on the same file.
+> + *
+> + * The replaced kfd_process can lose its last reference right after the
+> + * pointer was read here. kfd_process_wq_release() waits for an RCU grace
+> + * period before it frees the structure, so the reference counter can be
+> + * tested under rcu_read_lock(). When it already dropped to zero,
+> + * filep->private_data has been replaced: read it again.
+> + */
+> +static struct kfd_process *kfd_file_get_process(struct file *filep)
 > +{
-> +	struct amdgpu_device *tmp_adev =3D NULL;
-> +	int i;
+> +	struct kfd_process *process;
 > +
-> +	/*
-> +	 * Mark the reset domain as failed before any scheduler is restarted:
-> +	 * amdgpu_job_run() then fails the jobs submitted from now on with
-> +	 * -ENODEV instead of running them on the failed device. The final
-> +	 * atomic_set() in amdgpu_device_gpu_recover() stores the real error.
-> +	 */
-> +	list_for_each_entry(tmp_adev, device_list, reset_list)
-> +		atomic_set(&tmp_adev->reset_domain->reset_res, -ENODEV);
-
-[Severity: Low]
-Is a write barrier needed between atomic_set(&...->reset_res, ...) and
-drm_sched_start() here and in amdgpu_device_sched_resume()?
-
-When pending_list is empty, drm_sched_start() only takes and releases
-sched->job_list_lock before WRITE_ONCE(sched->pause_submit, false).  On
-weakly ordered architectures (ARM64, PowerPC, RISC-V), a store before
-spin_lock() and a store after spin_unlock() are not ordered:
-
-CPU0 (recovery)                CPU1 (submit)           CPU2 (worker)
-atomic_set(&...->reset_res, -ENODEV)
-drm_sched_start()
-  WRITE_ONCE(pause_submit, false)
-                               !drm_sched_is_stopped()
-                               queue_work(work_run_job)
-                                                       amdgpu_job_run()
-                                                         atomic_read(...)
-                                                         -> 0 <-- runs IB
-
-In amdgpu_device_sched_resume(), the same reordering can spuriously fail a
-valid job with -ENODEV.  Adding smp_wmb() before the drm_sched_start()
-loop orders reset_res before pause_submit becomes false.
-
-> +	list_for_each_entry(tmp_adev, device_list, reset_list) {
-> +		for (i =3D 0; i < AMDGPU_MAX_RINGS; ++i) {
-> +			struct amdgpu_ring *ring =3D tmp_adev->rings[i];
+> +	rcu_read_lock();
+> +	do {
+> +		process = READ_ONCE(filep->private_data);
+> +	} while (process && !kref_get_unless_zero(&process->ref));
+> +	rcu_read_unlock();
 > +
-> +			if (!ring || !drm_sched_is_stopped(&ring->sched))
-> +				continue;
-> +
-> +			drm_sched_start(&ring->sched, -ENODEV);
-> +		}
-> +	}
+> +	return process;
 > +}
-
-[Severity: High]
-Can calling drm_sched_start() on a ring with sched.ready =3D=3D false corru=
-pt
-sched->pending_list on the next GPU recovery?
-
-If a ring test fails during the first recovery, amdgpu_ring_test_helper()
-sets ring->sched.ready =3D false.  amdgpu_device_sched_reset_failed() then
-calls drm_sched_start(&ring->sched, -ENODEV) anyway, clearing pause_submit
-and restarting work_run_job and work_free_job while sched.ready stays
-false.
-
-On the next recovery, amdgpu_device_halt_activities() checks
-amdgpu_ring_sched_ready(ring) and skips drm_sched_stop(), leaving those
-workers active.  When that recovery succeeds, amdgpu_ring_test_helper()
-sets sched.ready =3D true, amdgpu_device_sched_resume() clears reset_res so
-work_run_job begins submitting jobs, and then calls drm_sched_start() on
-the already-running scheduler.
-
-drm_sched_start() walks sched->pending_list without sched->job_list_lock,
-which racing with active work_run_job and work_free_job causes list
-corruption, use-after-free of freed jobs, double-counted credits, and
-duplicate dma_fence_add_callback() calls.
-
-[Severity: Medium]
-Can drm_sched_is_stopped() also match rings that were only paused via
-drm_sched_wqueue_stop() rather than drm_sched_stop()?
-
-On VCN 4.0.3 (vcn_v4_0_3_reset_jpeg_pre_helper()) and VCN 5.0.1, per-ring
-reset pauses JPEG rings with drm_sched_wqueue_stop(), force-completes
-their fences, and on ring-test failure leaves sched.ready =3D false and
-pause_submit =3D true.  The already-completed jobs stay on pending_list with
-non-NULL parent fences.
-
-Fallback full recovery skips drm_sched_stop() on that ring because
-sched.ready is false, and if full recovery fails,
-amdgpu_device_sched_reset_failed() calls drm_sched_start() on it.
-drm_sched_start() then invokes drm_sched_job_done() a second time on each
-already-completed job, underflowing sched->score and hitting WARN_ON in
-dma_fence_set_error() on the already-signaled finished fence.
-
-[ ... ]
-
-> @@ -6620,6 +6675,7 @@ int amdgpu_device_gpu_recover(struct amdgpu_device =
-*adev,
->  	if (r) {
->  		amdgpu_device_clear_asic_reset_res(&device_list);
->  		amdgpu_device_display_reset_failed(&device_list);
-> +		amdgpu_device_sched_reset_failed(&device_list);
->  	}
->  	amdgpu_device_recovery_put_reset_lock(adev, &device_list);
->  	amdgpu_ras_post_reset(adev, &device_list);
-
-[Severity: Medium]
-Now that amdgpu_job_run() gates every job on reset_domain->reset_res, can
-the unlocked atomic_set(&adev->reset_domain->reset_res, r) at the end of
-amdgpu_device_gpu_recover() clobber a concurrent PCI error recovery?
-
-CPU0 (gpu_recover)                       CPU1 (PCI recovery)
-amdgpu_device_sched_reset_failed()
-  atomic_set(&...->reset_res, -ENODEV)
-amdgpu_device_recovery_put_reset_lock()
-mutex_unlock(&hive->hive_lock)
-                                         amdgpu_pci_resume()
-                                           amdgpu_device_sched_resume()
-                                             atomic_set(&...->reset_res, 0)
-atomic_set(&...->reset_res, r)           <-- clobbers 0 with stale error
-
-The same unlocked write also happens if amdgpu_device_health_check() fails
-during a PCIe link freeze and jumps to end_reset without taking
-reset_domain->sem.  Once overwritten, amdgpu_job_run() permanently rejects
-all jobs on the recovered GPU with -ENODEV until another recovery runs.
-
-Storing the final error r directly while holding reset_domain->sem avoids
-both races.
-
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_job.c b/drivers/gpu/drm/am=
-d/amdgpu/amdgpu_job.c
-> index d7c1ffbf7626c..9c099f63bc63e 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_job.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_job.c
-> @@ -442,6 +442,14 @@ static struct dma_fence *amdgpu_job_run(struct drm_s=
-ched_job *sched_job)
->  	    (job->job_run_counter && job->gang_submit))
->  		dma_fence_set_error(finished, -ECANCELED);
-> =20
-> +	/*
-> +	 * The last GPU recovery of this reset domain failed: do not run the
-> +	 * job on the failed device. The error makes the skip below complete
-> +	 * the job at once.
-> +	 */
-> +	if (atomic_read(&adev->reset_domain->reset_res))
-> +		dma_fence_set_error(finished, -ENODEV);
 > +
->  	if (finished->error < 0) {
->  		dev_dbg(adev->dev, "Skip scheduling IBs in ring(%s)",
->  			ring->name);
-
-[Severity: High]
-Does skipping SDMA buffer moves here cause TTM to commit uncopied memory
-and free the source VRAM?
-
-amdgpu_ttm_set_buffer_funcs_status() returns early while
-amdgpu_in_reset(adev) is true, so adev->mman.buffer_funcs_enabled stays
-true after a failed recovery.  Subsequent TTM moves or evictions (such as
-suspend eviction) take amdgpu_bo_move() -> amdgpu_move_blit(), which
-returns 0 synchronously and hands the fence to
-ttm_bo_move_accel_cleanup().
-
-When amdgpu_job_run() skips the copy and signals the fence with -ENODEV,
-TTM ignores fence->error, commits new_mem, and frees old_mem instead of
-falling back to ttm_bo_move_memcpy() or failing the move, silently losing
-buffer data.
-
-[Severity: High]
-Does skipping SDMA VRAM clear and wipe jobs leak prior users' VRAM to
-unprivileged userspace and poison the drm_buddy cleared pool?
-
-amdgpu_bo_create() queues an SDMA clear job for
-AMDGPU_GEM_CREATE_VRAM_CLEARED allocations (set on every userspace VRAM
-BO).  When amdgpu_job_run() skips it and signals the fence with -ENODEV,
-ttm_bo_vm_fault_idle() only checks whether the fence is signaled, ignores
-fence->error, and maps uncleared VRAM into userspace on page fault.
-
-Likewise, amdgpu_bo_release_notify() marks
-AMDGPU_GEM_CREATE_VRAM_WIPE_ON_RELEASE blocks DRM_BUDDY_CLEARED on
-submission.  When the wipe job is skipped, unwiped blocks return to
-drm_buddy as cleared and stay poisoned even after a later successful GPU
-recovery, because amdgpu_vram_mgr_clear_reset_blocks() only runs in
-amdgpu_device_resume().
-
-[Severity: High]
-Does skipping SDMA page-table unmap jobs leave valid GPU PTEs pointing at
-freed VRAM or system RAM pages?
-
-When a BO is unmapped or closed after a failed recovery,
-amdgpu_vm_clear_freed() submits an SDMA PTE-clear job and immediately
-frees the software mapping.  amdgpu_job_run() skips the job and signals
-its fence with -ENODEV, and ttm_bo_delayed_delete() frees the backing
-pages without checking fence->error, leaving the hardware PTEs intact.
-
-After a later recovery that preserves VRAM (keeping vm->generation valid
-while amdgpu_device_sched_resume() clears reset_res), or via userqueues
-resumed by amdgpu_userq_post_reset() before a later reset failure,
-unprivileged userspace can DMA read or write those freed pages.
-
-[Severity: High]
-Does amdgpu_device_resume() leave adev->reset_domain->reset_res set after
-suspend/resume reinitializes the GPU?
-
-During S3, S4, runtime PM, or vga_switcheroo resume, amdgpu_device_resume()
-re-POSTs the ASIC, resumes all IPs, and flushes IB tests, restoring
-working hardware without clearing reset_res.  Unlike before this patch,
-amdgpu_job_run() then keeps failing every job with -ENODEV after a clean
-suspend/resume until another GPU recovery is manually triggered.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216135941.1116=
-114-1-aaron.p.dyck@gmail.com?part=3D3
+>   static int kfd_release(struct inode *inode, struct file *filep)
+>   {
+>   	struct kfd_process *process = filep->private_data;
+> @@ -3351,7 +3379,7 @@ static int kfd_ioctl_create_process(struct file *filep, struct kfd_process *p, v
+>   	struct kfd_process *process;
+>   	int ret;
+>   
+> -	if (!filep->private_data || !p)
+> +	if (!p)
+>   		return -EINVAL;
+>   
+>   	/* Each FD owns only one kfd_process */
+> @@ -3370,7 +3398,8 @@ static int kfd_ioctl_create_process(struct file *filep, struct kfd_process *p, v
+>   		return PTR_ERR(process);
+>   	}
+>   
+> -	filep->private_data = process;
+> +	/* Pairs with READ_ONCE() in kfd_file_get_process() */
+> +	smp_store_release(&filep->private_data, process);
+>   	ret = kfd_debugfs_add_process(process);
+>   	if (ret)
+>   		pr_warn("Failed to create debugfs entry for the kfd_process, ret = %d\n",
+> @@ -3383,7 +3412,9 @@ static int kfd_ioctl_create_process(struct file *filep, struct kfd_process *p, v
+>   		pr_warn("Failed to create sysfs entry for the kfd_process");
+>   
+>   	/* Each open() increases kref of the primary kfd_process,
+> -	 * so we need to reduce it here when we create a new secondary process replacing it
+> +	 * so we need to reduce it here when we create a new secondary process replacing it.
+> +	 * Threads that are in an ioctl or mmap on this file hold a reference of their own,
+> +	 * see kfd_file_get_process().
+>   	 */
+>   	kfd_unref_process(p);
+>   
+> @@ -3692,7 +3723,7 @@ static const struct amdkfd_ioctl_desc amdkfd_ioctls[] = {
+>   
+>   static long kfd_ioctl(struct file *filep, unsigned int cmd, unsigned long arg)
+>   {
+> -	struct kfd_process *process;
+> +	struct kfd_process *process = NULL;
+>   	amdkfd_ioctl_t *func;
+>   	const struct amdkfd_ioctl_desc *ioctl = NULL;
+>   	unsigned int nr = _IOC_NR(cmd);
+> @@ -3729,7 +3760,11 @@ static long kfd_ioctl(struct file *filep, unsigned int cmd, unsigned long arg)
+>   	 * that opened /dev/kfd can use the file descriptor. Child
+>   	 * processes need to create their own KFD device context.
+>   	 */
+> -	process = filep->private_data;
+> +	process = kfd_file_get_process(filep);
+> +	if (!process) {
+> +		retcode = -ESRCH;
+> +		goto err_i1;
+> +	}
+>   
+>   	rcu_read_lock();
+>   	if ((ioctl->flags & KFD_IOC_FLAG_CHECKPOINT_RESTORE) &&
+> @@ -3816,6 +3851,9 @@ static long kfd_ioctl(struct file *filep, unsigned int cmd, unsigned long arg)
+>   	if (kdata != stack_kdata)
+>   		kfree(kdata);
+>   
+> +	if (process)
+> +		kfd_unref_process(process);
+> +
+>   	if (retcode)
+>   		dev_dbg(kfd_device, "ioctl cmd (#0x%x), arg 0x%lx, ret = %d\n",
+>   				nr, arg, retcode);
+> @@ -3856,18 +3894,14 @@ static int kfd_mmio_mmap(struct kfd_node *dev, struct kfd_process *process,
+>   				vma->vm_page_prot);
+>   }
+>   
+> -static int kfd_mmap(struct file *filep, struct vm_area_struct *vma)
+> +static int kfd_process_mmap(struct kfd_process *process,
+> +			    struct vm_area_struct *vma)
+>   {
+> -	struct kfd_process *process;
+>   	struct kfd_process_device *pdd;
+>   	struct kfd_node *dev = NULL;
+>   	unsigned long mmap_offset;
+>   	unsigned int gpu_id;
+>   
+> -	process = filep->private_data;
+> -	if (!process)
+> -		return -ESRCH;
+> -
+>   	/* Same check as kfd_ioctl(): refuse a fd inherited across execve() */
+>   	if (process->lead_thread != current->group_leader ||
+>   	    process->mm != current->mm)
+> @@ -3901,3 +3935,19 @@ static int kfd_mmap(struct file *filep, struct vm_area_struct *vma)
+>   
+>   	return -EFAULT;
+>   }
+> +
+> +static int kfd_mmap(struct file *filep, struct vm_area_struct *vma)
+> +{
+> +	struct kfd_process *process;
+> +	int ret;
+> +
+> +	process = kfd_file_get_process(filep);
+> +	if (!process)
+> +		return -ESRCH;
+> +
+> +	ret = kfd_process_mmap(process, vma);
+> +
+> +	kfd_unref_process(process);
+> +
+> +	return ret;
+> +}
+> diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_process.c b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
+> index 7fc09674a3bd..6bf9d93ab512 100644
+> --- a/drivers/gpu/drm/amd/amdkfd/kfd_process.c
+> +++ b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
+> @@ -1380,6 +1380,11 @@ static void kfd_process_wq_release(struct work_struct *work)
+>   	/* Signal the eviction fence after user mode queues are
+>   	 * destroyed. This allows any BOs to be freed without
+>   	 * triggering pointless evictions or waiting for fences.
+> +	 *
+> +	 * The grace period is also what lets kfd_file_get_process() test the
+> +	 * reference counter of a kfd_process that was replaced on its file:
+> +	 * it must start after the last kfd_unref_process(), which queued this
+> +	 * work, and end before the kfree() below.
+>   	 */
+>   	synchronize_rcu();
+>   	ef = rcu_access_pointer(p->ef);
