@@ -2,35 +2,34 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EAAA606A333
-	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 21:57:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B26D8606A339
+	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 21:57:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hnwDgd4C
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nmtSPnme
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1DB4210EAE4;
-	Wed, 16 Dec 2026 21:57:01 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 33AC610EF15;
+	Wed, 16 Dec 2026 21:57:08 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 779C610EAE4;
- Wed, 16 Dec 2026 21:56:55 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D19D610EF1B;
+ Wed, 16 Dec 2026 21:57:01 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 5EF0D44890;
- Wed, 16 Dec 2026 21:56:55 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 135E61F00936;
- Wed, 16 Dec 2026 21:56:54 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id B3AFD4466C;
+ Wed, 16 Dec 2026 21:57:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6EE171F0156B;
+ Wed, 16 Dec 2026 21:57:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797458215;
- bh=lSv2kNvuCn/CmOHdytvLYkzkVAP7lsfJOcONt5cl5ek=;
+ s=k20260515; t=1797458221;
+ bh=LHYJzFVZp/QDrsf7ViiKSO1z6Q2TPmfMlwZL+o+Q5Ag=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=hnwDgd4CM/40j8X+WrrNY4xxsZ120+iOOjrPo4wx9bQF/OZzm0Ysr0BECQONw9TdO
- KDGjuPh3CdwnZ2J5acWV8GAiK5L5nb+Tv97qTzdVMkxef3rnoRIKpuINGcrubk7rws
- 21G59qJWjeGAldJXo/n5fCzA6JhK1jBYmI2PgVS9MgK4z12NixDQlb8R/iBvcntAmk
- dj3c4TfFqzvyT+gWAkXJMqpVFqHOWNvDBlpU7dhTtpiPHfmflrecYRMKbMYkOj2PNA
- p1CVAPwGZtZXkhEcuqr/N1JSMv7Irv+nfSF78cmnvGdlsg8aLnIg3Ntqcgjw0aEzEg
- qm2OP5GWnFW8w==
-Message-ID: <sashiko-outbox-274053@kernel.org>
+ b=nmtSPnmeOXkRRiynUJNKik5bJ5oZ/9gCaxN56aeZDJP4vtLK5/FD5FjhRCLtWcCHV
+ 92RdQNtEaIXCgBMvNRGPxCmu5MI5vLnhD0Fk07xAfnqppoDLt/eQWcJUGSx+v0nVpl
+ aBP9IKHWSkrMgrGp5UiPUwcXZs3+dShvwymxpoJjPpEnLuIYdvpZnLTyM4CYQSvzYA
+ 9HO0Ios2VNkp0VUhlVaLP9i4LFo2ymuaQKZAAARH38+2pdjnaE8T0i5LxdiTBcdbYR
+ EN3Xz6J1T7DvZSnVLqAKxKPyAkl4SlHX1FMHLdISqR1u4TmqsD6NlqXVMcXtuODPjR
+ P9i3jnjiWwzLQ==
+Message-ID: <sashiko-outbox-274061@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 09/20] PCI/ASPM: Save LTR state in the saved config
- store
+Subject: Re: [PATCH v3 17/20] PCI/VC: Save VC state in the saved config store
 To: "David Matlack" <dmatlack@google.com>, amd-gfx@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org, linux-mm@kvack.org, linux-pci@vger.kernel.org,
  linux-scsi@vger.kernel.org
@@ -53,14 +52,14 @@ Cc: "Alexander Graf" <graf@amazon.com>,
  "Simona
  Vetter" <simona@ffwll.ch>, "Sourabh Jain" <sourabhjain@linux.ibm.com>, "Vipin
  Sharma" <vipinsh@google.com>
-In-Reply-To: <20261215215406.985352-10-dmatlack@google.com>
+In-Reply-To: <20261215215406.985352-18-dmatlack@google.com>
 References: <20261215215406.985352-1-dmatlack@google.com>
- <20261215215406.985352-10-dmatlack@google.com>
+ <20261215215406.985352-18-dmatlack@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 21:56:53 +0000
+Date: Wed, 16 Dec 2026 21:57:00 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -79,90 +78,132 @@ X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] PCI/ASPM: unguarded device-supplied LTR offset in
-  pci_restore_ltr_state() can WARN
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] PCI/VC: partial VC state on early return in
+  pci_vc_do_saved_config()
+- [Medium] PCI/VC: restore loop walks past VC cap via
+  pci_vc_restore_res_ctrl()
 --
 
-commit c1868b9b9c98fa6ed372828c4c0bb019a207d4be
+commit 3c50edd3ac414657f04562f4043b506f4f8e3056
 Author: David Matlack <dmatlack@google.com>
 
-PCI/ASPM: Save LTR state in the saved config store
+PCI/VC: Save VC state in the saved config store
 
-This commit migrates LTR capability state saving and restoring from a priva=
-te
-pci_cap_saved_state buffer to the per-device saved config store, reserving =
-the
-latency registers by config space offset during device setup.
+This commit migrates Virtual Channel save/restore from a private
+pci_cap_saved_state buffer to the per-device saved config store.  It
+replaces pci_vc_do_save_buffer() with pci_vc_do_saved_config() and drops
+the per-capability save buffer allocation and error reporting from
+pci_save_vc_state().
 
-> diff --git a/drivers/pci/pcie/aspm.c b/drivers/pci/pcie/aspm.c
-> index ba096fb4d5a63..02185642b1fc7 100644
-> --- a/drivers/pci/pcie/aspm.c
-> +++ b/drivers/pci/pcie/aspm.c
+> diff --git a/drivers/pci/vc.c b/drivers/pci/vc.c
+> index 5b507207d56d1..2f671ac285f9f 100644
+> --- a/drivers/pci/vc.c
+> +++ b/drivers/pci/vc.c
 
 [ ... ]
 
-> @@ -40,31 +38,31 @@ void pci_save_ltr_state(struct pci_dev *dev)
->  	if (!ltr)
->  		return;
-> =20
-> -	save_state =3D pci_find_saved_ext_cap(dev, PCI_EXT_CAP_ID_LTR);
-> -	if (!save_state) {
-> -		pci_err(dev, "no suspend buffer for LTR; ASPM issues possible after re=
-sume\n");
-> +	/* Some broken devices only support dword access to LTR */
-> +	pci_saved_config_save_dword(dev, ltr + PCI_LTR_MAX_SNOOP_LAT);
-> +}
-> +
-> +void pci_reserve_ltr_state(struct pci_dev *dev)
-> +{
-> +	int ltr;
-> +
-> +	ltr =3D pci_find_ext_capability(dev, PCI_EXT_CAP_ID_LTR);
-> +	if (!ltr)
->  		return;
-> -	}
-> =20
-> -	/* Some broken devices only support dword access to LTR */
-> -	cap =3D &save_state->cap.data[0];
-> -	pci_read_config_dword(dev, ltr + PCI_LTR_MAX_SNOOP_LAT, cap);
-> +	pci_saved_config_reserve(dev, ltr + PCI_LTR_MAX_SNOOP_LAT, sizeof(u32));
->  }
-> =20
->  void pci_restore_ltr_state(struct pci_dev *dev)
+> @@ -200,34 +253,23 @@ static void pci_vc_restore_res_ctrl(struct pci_dev =
+*dev, int pos, int res,
+> -static int pci_vc_do_save_buffer(struct pci_dev *dev, int pos,
+> -				 struct pci_cap_saved_state *save_state,
+> -				 bool save)
+> +static int pci_vc_do_saved_config(struct pci_dev *dev, int pos,
+> +				  enum pci_vc_op op)
 >  {
-> -	struct pci_cap_saved_state *save_state;
->  	int ltr;
-> -	u32 *cap;
-> =20
-> -	save_state =3D pci_find_saved_ext_cap(dev, PCI_EXT_CAP_ID_LTR);
->  	ltr =3D pci_find_ext_capability(dev, PCI_EXT_CAP_ID_LTR);
-> -	if (!save_state || !ltr)
-> +	if (!ltr)
->  		return;
-> =20
->  	/* Some broken devices only support dword access to LTR */
-> -	cap =3D &save_state->cap.data[0];
-> -	pci_write_config_dword(dev, ltr + PCI_LTR_MAX_SNOOP_LAT, *cap);
-> +	pci_saved_config_restore_dword(dev, ltr + PCI_LTR_MAX_SNOOP_LAT);
->  }
+>  	u32 cap1;
+>  	char evcc, lpevcc, parb_size;
+> -	int i, len =3D 0;
+> -	u8 *buf =3D save_state ? (u8 *)save_state->cap.data : NULL;
+> -
+> -	/* Sanity check buffer size for save/restore */
+> -	if (buf && save_state->cap.size !=3D
+> -	    pci_vc_do_save_buffer(dev, pos, NULL, save)) {
+> -		pci_err(dev, "VC save buffer size does not match @0x%x\n", pos);
+> -		return -ENOMEM;
+> -	}
+> +	int i, ret;
 
-[Severity: Low]
-Can passing a freshly read LTR capability offset to
-pci_saved_config_save_dword() or pci_saved_config_restore_dword() trigger a
-WARN_ONCE()?
+[ ... ]
 
-If PCI_EXT_CAP_ID_LTR was absent at probe time (for example, before a
-firmware reload exposes it), pci_saved_config_lookup() sees an unreserved
-offset with cfg->incomplete false and emits a WARN_ONCE() splat, whereas
-pci_restore_ltr_state() previously returned silently.
+> @@ -243,16 +285,9 @@ static int pci_vc_do_save_buffer(struct pci_dev *dev=
+, int pos,
+> +	ret =3D pci_vc_do_word(dev, pos + PCI_VC_PORT_CTRL, op);
+> +	if (ret)
+> +		return ret;
 
-Caching the probe-time LTR offset or checking pci_saved_config_reserved()
-avoids the warning.  Commit "PCI: Save reserved capability registers in a
-single pass" later in this series removes the pci_save_ltr_state() call
-site, while pci_restore_ltr_state() remains unguarded.
+[ ... ]
+
+> @@ -278,21 +313,20 @@ static int pci_vc_do_save_buffer(struct pci_dev *de=
+v, int pos,
+> +			if (size) {
+> +				int off =3D pos + vcarb_offset;
+> +
+> +				ret =3D pci_vc_do_dwords(dev, off, size / 4, op);
+> +				if (ret)
+> +					return ret;
+
+[Severity: Medium]
+Can an early return from pci_vc_do_saved_config() leave VC state only
+partially restored or reserved?
+
+Previously, pci_vc_do_save_buffer() checked the total layout size up front
+and aborted before touching any register if the device-reported layout
+changed.  Now PCI_VC_PORT_CTRL (and on later iterations, earlier VCs) is
+written before checking whether subsequent arbitration tables were reserved.
+If a device reports a changed table offset or size on PCI_VC_RESTORE and
+pci_vc_do_dwords() returns -ENOENT, returning early leaves PCI_VC_PORT_CTRL
+written without reloading the VC arbitration table or restoring the
+remaining VC Resource Control registers.
+
+Similarly, if a table exceeds dev->cfg_size during PCI_VC_RESERVE and
+pci_saved_config_reserve() returns -EINVAL, PCI_VC_PORT_CTRL remains
+reserved in cfg->dword_map while the VC Resource Control registers are not,
+guaranteeing a partial restore on later resets.
+
+[ ... ]
+
+> @@ -325,122 +359,96 @@ static int pci_vc_do_save_buffer(struct pci_dev *d=
+ev, int pos,
+>  		/* VC Resource Control Register */
+> -		if (buf) {
+> +		if (op =3D=3D PCI_VC_RESTORE) {
+> +			pci_vc_restore_res_ctrl(dev, pos, i);
+> +		} else {
+>  			int ctrl_pos =3D pos + PCI_VC_RES_CTRL +
+> -						(i * PCI_CAP_VC_PER_VC_SIZEOF);
+> -			if (save)
+> -				pci_read_config_dword(dev, ctrl_pos,
+> -						      (u32 *)buf);
+> -			else
+> -				pci_vc_restore_res_ctrl(dev, pos, i,
+> -							*(u32 *)buf);
+> -			buf +=3D 4;
+> +				       (i * PCI_CAP_VC_PER_VC_SIZEOF);
+> +
+> +			ret =3D pci_vc_do_dwords(dev, ctrl_pos, 1, op);
+> +			if (ret)
+> +				return ret;
+>  		}
+
+[Severity: Medium]
+Can continuing the evcc loop after pci_vc_restore_res_ctrl() skips an
+unreserved VC walk into an adjacent extended capability?
+
+pci_vc_restore_res_ctrl() returns void when pci_saved_config_reserved() is
+false, so the loop keeps advancing instead of stopping.  If evcc reads
+larger on restore than during setup, later iterations step past the VC
+capability where the shared saved_config.dword_map can match a DWORD
+reserved by a neighboring capability such as LTR or L1SS (already restored
+earlier in pci_restore_state()).  pci_vc_restore_res_ctrl() would then
+overwrite that foreign register with a bit-31-masked value and could trigger
+pci_vc_load_port_arb_table() or pci_vc_enable().
+
+Having pci_vc_restore_res_ctrl() return -ENOENT when ctrl_pos is not
+reserved and returning from pci_vc_do_saved_config() would stop the walk at
+the first unreserved VC.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215215406.9853=
-52-1-dmatlack@google.com?part=3D9
+52-1-dmatlack@google.com?part=3D17
