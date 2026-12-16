@@ -2,99 +2,82 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57C4F606A31F
-	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 10:42:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2078F606A31D
+	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 11:26:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=VAIxl3UM
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GbaC6BL+
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E03BD10EC08;
-	Wed, 16 Dec 2026 10:42:03 +0000 (UTC)
-Received: from CO1PR03CU002.outbound.protection.outlook.com
- (mail-westus2azon11010014.outbound.protection.outlook.com [52.101.46.14])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7BDD110EC08
- for <amd-gfx@lists.freedesktop.org>; Wed, 16 Dec 2026 10:41:57 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=IL9NVvbquaLg27ws7cqcVjmw8b2OEBOaeQsnLRiZLh6ubiOvTDerktKRfjIYoO0Il5q5qvYZFGFnhnC5TwCzA06U1wRefEabpbmfAqNoL84qv2fQOJr2w2KDdyc/tBJEk6tJa0A+nBc2MDxgL9FuvdJzIlGv9kBRBuqYL8gvhmb6K5jvw98lJuEc/7p2tEXUNoED0P5sglItw/3YTqk6mj7147gBxVSoa8LyXhwy6r6XXk8q9o3myfoLiDqhQK9o1nQzd/vNsV2IyEzZ2qtcE9ovloYEBnmq3K0uPKwztaTvjZdTjYSfzt1h7zXf1aq3g7z0uG5uHzPIZ15ZmptVcg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=8GsDX0KFX6CjS6bZVF//S9rr1k20As2DpPosiCVvzj0=;
- b=cOo7VE0IzG1tFwiKndtxBMFHbCmCPNCcVXxei6ntJX+CyfVxzCj68JXmZzqHhCAidOldWovC+CX0PKTXJpn+1shuG9skEW+oP2fVmBNm2fHatNpbL0Kue0wnUFvqiT/9jAGDOaDhb2Rp9VqMaJDSI01vK+SkT3jfFjHizCgauMjbUrFOWpv/ecT/hkrMMAuFUqv9l2LarbSCaMGmGcZrhf1WdXZ8ldQGRxXoVrVdKyN4ojk4K078FNZqlWuJRfdsfozfZVM5QcP7vVFhRrWf59KmpSnSXA7ne+3bcy33Y6cbWxAh5jLryF32DsMOw9oSXYpJRHw8v/1fjJNx7n4+pQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
- dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
- header.from=amd.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=8GsDX0KFX6CjS6bZVF//S9rr1k20As2DpPosiCVvzj0=;
- b=VAIxl3UMZxcGlK+u+WVpAeM8hwSYnEJfP3AqtZBrGsOS3qhfnFc21XUS8XkoXNUXqgulADhMYEgwb3eGtXtf/JdVtonpt+nOPwFeCljk1va15sOZYazkO4LP2BAGho4d/wfQbe/m/CsF8oobvVFGcqG4RkyKkk2K/9cetO/JBjU=
-Received: from BL1PR13CA0399.namprd13.prod.outlook.com (2603:10b6:208:2c2::14)
- by DSWPR12MB999178.namprd12.prod.outlook.com (2603:10b6:8:36f::13)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.18; Wed, 16 Dec
- 2026 10:41:53 +0000
-Received: from BN7PEPF000000A3.namprd04.prod.outlook.com
- (2603:10b6:208:2c2:cafe::56) by BL1PR13CA0399.outlook.office365.com
- (2603:10b6:208:2c2::14) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.8 via Frontend Transport; Wed, 16
- Dec 2026 10:41:53 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com;
- dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
-Received: from satlexmb10.amd.com (165.204.84.17) by
- BN7PEPF000000A3.mail.protection.outlook.com (10.167.248.155) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Wed, 16 Dec 2026 10:41:53 +0000
-Received: from mao-Super-Server.amd.com (10.180.168.240) by satlexmb10.amd.com
- (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 16 Dec
- 2026 04:41:51 -0600
-From: YuanShang <YuanShang.Mao@amd.com>
-To: <christian.koenig@amd.com>
-CC: <felix.kuehling@amd.com>, <Milan.Milicevic@amd.com>,
- <Nikola.Prica@amd.com>, <alexander.deucher@amd.com>,
- <amd-gfx@lists.freedesktop.org>, <yuansmao@amd.com>
-Subject: Re: [PATCH] drm/amdgpu: add a reschedule point to the HMM range walk
-Date: Wed, 16 Dec 2026 18:41:43 +0800
-Message-ID: <20261216104143.1230458-1-YuanShang.Mao@amd.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <db8855d3-7eb6-4a14-90f9-9a9b4861fd22@amd.com>
-References: <db8855d3-7eb6-4a14-90f9-9a9b4861fd22@amd.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id ADCAB10E16A;
+	Wed, 16 Dec 2026 11:25:56 +0000 (UTC)
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com
+ [209.85.128.48])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 15A5A10E1D7
+ for <amd-gfx@lists.freedesktop.org>; Wed, 16 Dec 2026 11:25:51 +0000 (UTC)
+Received: by mail-wm1-f48.google.com with SMTP id
+ 5b1f17b1804b1-4bd8159a322so15636435e9.1
+ for <amd-gfx@lists.freedesktop.org>; Wed, 16 Dec 2026 03:25:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797420349; x=1798025149; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:to:subject:user-agent:mime-version:date
+ :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=dBPGev4B9gpqhUvZNmPv0NPCvbA3OEPqjRnQF3Uu7kc=;
+ b=GbaC6BL+dCzTOW+cjAC17nfgEVv+/PAvJ2Kn95MPoi7gRdP5f8SdklC2c6LANcK4Kg
+ VxovWfiZ6J+HwH7m0FDYdOOKxEH8fgNSEcyO5c7beoynaLxOfReExi5a/egUX9xM0N6H
+ EbYFo4ak8z5uKUOlEiSXM46zuk/9fyi75J/uhQxEb3DhSjHRRcexOt0h8/qM2Sebycm0
+ tvCvjF6xq7PVao55p3n+gUqwNMj9P+RYR6Qf4IxsgM+IWxkKGI9r5yt7uCM8KVvr9g6G
+ wswVUs0vSo76zYIP0ueEB6wR6GIc7kPKtTvVdrEvLjjnlxtKlLyipLSYMR07yfx2kKtp
+ nivA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797420349; x=1798025149;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:to:subject:user-agent:mime-version:date
+ :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=dBPGev4B9gpqhUvZNmPv0NPCvbA3OEPqjRnQF3Uu7kc=;
+ b=dG0w+0lXZTn0K8XdrbCwyuw9XrClwzM8ELifxotE/0D9i/wxbFBUK0tvKj7dswGHnx
+ SklyjpZwwXJ1VqNCyG7F+d0rEyp9mS1wkdEOemm8lU2WiynZ5zjxCXhm7l3LgQcbPN4+
+ zVZ5tMqXzxKwGIxyyjb+fUaVzAso0OALfXRpnsRYJkZJpCE+bE1cYTxjtONY0ekJGRus
+ pmnDp3L2CsdwDAXYZ1enOoRI8EL8EnCyGIzNyN/p9Zz2TP9O2XxK4/2Nc28jswWgqWCi
+ Ewp0sm2NBu/M5L9GHEMxl4paNOaTCU30r4FxH/ez4nBi1436Dq4f4Mo922Uk0z5zIVoT
+ w8Cg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFTy/R9MzZ1zqf5FFbt0tyT4mgKBtY998fh3Yri7HTPP3keNTmz0c9lrLbXVjY5SO6Ya+Th2NSD@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uECqhRMD6mdVvo96JTFHlYhGiD0D/d62GW8zN4bqcXXgZZ1Ck3Q
+ zKylR/fCS+6pnQaJ+vM4z1uXd+qJO1ikCjIhVsQoBjC6dWemRGQo5qm/pSpxdg==
+X-Gm-Gg: AZFdTZcPqwpPxnwB7oCOJ/42usB6nlvxs5L81fAqb4Xsk2jXEPG5gMqSiM/MJg6MNI4
+ bcfktxNimAKGI3xNZPiJmK57UqvSIH0PJXVkqMsj4TUyadoSRNvHgVrNYzuWItiAh8NtfiKUTmU
+ EczNQMzX7K6T9wfw5k+1a22/RYF6+XIgWtIY+lRuRw5beQ8pPd0GQZXOPZtCwkRPDK7XcLec1Vz
+ 7Is65hXeHxDG8FKU8HX1DyfEvK5VcSWbC2dnL/GB/RwOCGvd4p67jXhpkssQa4iQJABgULmFKI7
+ jyCXdrgKt8IfyGw9YT19NP4sQ43cHEwArziVIHXeu9BmeC+HM2FhgHnkAHCI8ZuAnR4FMOFlLDS
+ sQ2bttBs1lh1Sjz34JgZt3+AY0mWz63xCESrZ99yvndj4DQEQpTxrbJjkEza1kB3T6XkiPfvqeK
+ nEplmyIlqT69NWOooM065iaC/Z/kCx0kkKkkcj2HZ3UDwGERLmbOC8JBqbEwDuKd+XebgZ32STP
+ TsV9ztoPDnErAcSH80th9QKG1XjYcLpq6iVDTlhuiS9DD7a3EtNw9ITephZcsMuwtYs7UDNl1a0
+ 7oV5raIdOJ+Tge9iDlqnEnWWXL2hOgtWfvQKNe9QAJa5ZrH5p+54QuLA8o+MsnkoN7f/bugmuH1
+ TtNKk6g==
+X-Received: by 2002:a05:600c:37c4:b0:4bc:3a74:5cda with SMTP id
+ 5b1f17b1804b1-4bd936bf338mr35165575e9.10.1797420349175; 
+ Wed, 16 Dec 2026 03:25:49 -0800 (PST)
+Received: from [192.168.2.123] (95C81074.dsl.pool.telekom.hu. [149.200.16.116])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bd92876c72sm50442985e9.2.2026.12.16.03.25.48
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Wed, 16 Dec 2026 03:25:48 -0800 (PST)
+Message-ID: <5c8ef2d5-33dd-4200-a2ee-f2f210d13ae9@gmail.com>
+Date: Wed, 16 Dec 2026 12:25:46 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/3] drm/amd/display: Preserve link state across same-sink
+ HDMI HPD debounce
+To: sashiko-reviews@lists.linux.dev, amd-gfx@lists.freedesktop.org
+References: <20261214150703.1702299-1-zboszor@gmail.com>
+ <sashiko-outbox-268876@kernel.org>
+Content-Language: en-US
+From: =?UTF-8?B?QsO2c3rDtnJtw6lueWkgWm9sdMOhbg==?= <zboszor@gmail.com>
+In-Reply-To: <sashiko-outbox-268876@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb10.amd.com
- (10.181.42.219)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN7PEPF000000A3:EE_|DSWPR12MB999178:EE_
-X-MS-Office365-Filtering-Correlation-Id: 401cf5c7-8c8d-44ca-40f9-08df5b6132f2
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|82310400026|36860700016|23010399003|1800799024|376014|18002099003|22082099003|261028144727099003|10067099003|261021121427099003|261026121527099003|261022105027099003|261026140227099003|261009223027099003|261022075727099003|261102123227099003|56012099006|11063799006|13003099007;
-X-Microsoft-Antispam-Message-Info: UKLIl1k+EnUNzVTLSRXmNObHtgrjELArbZ+duUWBEyv4H5nbR7w12f7oBF6e6dM+o1V+KujqfSeAWd+D2SWHtOQ6KqulRPsLawKeZEYaLzLXHO6gBCW5ufqws5aDbWsGvNpIWWuSVrSUcTohzryGfZVtw4wrE9FnAicaZS5QoJhtfYmkHqudgM8Gr0ek1AuqTDC3CAcoiPpGse9zkfmuG07rXY7nEGrLqotCOCchPNbAsuh57XM2nddc294HBuW/s6aTDBYsfiBlu1g9Td8080EVY4S43QAWH5rcBjGjfD7CTVtvu4+yu+awtdoSPkr7x10uHTOirrBkVCtdCApepMmZt4L0wpIwxDBBFGaKpGWe9yiwZMzHpNlE3UGpIxC52npIkGmLGrVcjHTrYjRTP2EFpTn2RiB4IBVsmaxFMW6BbsV6cNtWH1wqQHtzduDsjQleoH1RM2Zw9AZRDGoH48GDqUEdUwzF50Ont7YUg3y4q+FsqgjsKj/JloFxQZ+KC/w6huYR0oSrNwE6H1nD9CNJRPfmJalibO46fC13yCGujszbdBd4A5gY5ixzSbzuJVddLLvY5wFs/JRzClPVqUjcLbgJPbnk78OfGtGSfK8XzAC5/WvV4Xyoii2p5EsFwCVW5vn6itn1aOsmrhEiwA==
-X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:satlexmb10.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(82310400026)(36860700016)(23010399003)(1800799024)(376014)(18002099003)(22082099003)(261028144727099003)(10067099003)(261021121427099003)(261026121527099003)(261022105027099003)(261026140227099003)(261009223027099003)(261022075727099003)(261102123227099003)(56012099006)(11063799006)(13003099007);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: NXXVA9CmMrfcnLFIK8NcKMZ7OQTALRwtZTP9FY1imurGpT2Ak39Sat7GfvdvWHNyrEuWqjXujjFquR56PBvIcBB9L1+fuk6eA34HQDJuFhJ1r3kjAOc4YgRWCS7Ku0k6CL3WSd0zSTTWiKEanQ/iultXwyLjchlotwG2f28B7rf219HcHUSiT9FtPXogHwc/EQAfJjj1JolfA8WfkVJ877z+Upefl1hE/mxiu1MOlfN34G/NP5PDdh0h/n0VemJXNVzjRcpbMC1cNAwDk7rU5AFTMymt8DcLGL2CJtxe38NtDAlgAJAVQ/hI6SYwMkpvA7pY0UzQZlgLCq7XtHX9rINDM3Ndq3SvqgQvGJkEq+KwJaBDtMeqciyOJ3QSyYGvMEoOr87Jq96VGivdRPTcXHT1Bt21erH9jVxZ7sIQVKxCyhEg71faG/udlclE5uDf
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 10:41:53.4099 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 401cf5c7-8c8d-44ca-40f9-08df5b6132f2
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
- Helo=[satlexmb10.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: BN7PEPF000000A3.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DSWPR12MB999178
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -105,43 +88,187 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> Again clear NAK, I have rejected that multiple times now!
+2026. 12. 14. 16:31 keltezéssel, sashiko-bot@kernel.org írta:
+> Thank you for your contribution! Sashiko AI review found 5 potential
+> issues to consider:
+> - [High] drm/amd/display: GPU reset deadlock on dc_lock in
+>    handle_hpd_irq_helper()
+> - [High] drm/amd/display: restoring link_state_valid breaks HDMI FRL
+>    verification
+> - [Medium] drm/amd/display: stale hdmi_prev_link_state_valid TOCTOU
+>    across debounce
+> - [Medium] drm/amd/display: link_state_valid restore skips HDMI 2.0 SCDC
+>    re-enable
+> - [Low] drm/amd/display: missing Fixes trailer for HDMI HPD filter
+>    commit
+> --
 >
-> KFD needs an upper limit on the userptr size, working around the issues
-> like this here is illegal and can crash badly.
+> commit 194d03b4835dd67c4f4a45f080812173f98924f3
+> Author: Zoltán Böszörményi <zboszor@gmail.com>
 >
-> Who is pushing for this change now?
+>> drm/amd/display: Preserve link state across same-sink HDMI HPD debounce
+>>
+>> dc_link_detect() clears link_state_valid when a sink reconnects, even if
+>> the same sink comes back with an identical EDID. After the HDMI HPD
+>> debounce worker recognised an unchanged sink it only suppressed the
+>> hotplug event, so the next commit still saw an invalid link and fully
+>> restarted the stream, interrupting TMDS on sinks that briefly pulse HPD.
+>>
+>> Cache link_state_valid when the disconnect is deferred and restore it
+>> after re-detection if the sink is unchanged.
+>>
+>> Add a KUnit case for the restore helper.
+>>
+>> Signed-off-by: Zoltán Böszörményi <zboszor@gmail.com>
+>> Link: https://gitlab.freedesktop.org/drm/amd/-/work_items/6018
+>> Co-authored-by: Copilot
+> [Severity: Low]
+> This fixes a bug in the HDMI HPD debounce filter where same-sink reconnects
+> still restarted the stream.  Should this include:
+>
+>    Fixes: c918e75e1ed9 ("drm/amd/display: Add an HPD filter for HDMI")
+>
+> [ ... ]
+>
+>> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c
+>> index 58470dd5a074b..30db276ec78b4 100644
+>> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c
+>> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c
+>> @@ -1292,6 +1292,18 @@ STATIC_IFN_KUNIT bool are_sinks_equal(const struct dc_sink *sink1, const struct
+>>   }
+>>   EXPORT_IF_KUNIT(are_sinks_equal);
+>>   
+>> +STATIC_IFN_KUNIT bool amdgpu_dm_restore_link_state_if_sink_unchanged(
+>> +	struct dc_link *link, const struct dc_sink *prev_sink,
+>> +	bool prev_link_state_valid)
+>> +{
+>> +	if (!are_sinks_equal(link->local_sink, prev_sink))
+>> +		return false;
+>> +
+>> +	link->link_state_valid = prev_link_state_valid;
+>> +	return true;
+>> +}
+>> +EXPORT_IF_KUNIT(amdgpu_dm_restore_link_state_if_sink_unchanged);
+> [Severity: High]
+> Can restoring link_state_valid leave HDMI 2.1 FRL-capable displays dark
+> after a same-sink HPD debounce?
 
-Nobody is pushing it - I hit this call trace while testing and posted
-straight to the list, unaware of the history.
+Disregard this series.
 
-This rejection is the only one I had seen. I have since found the 2023
-thread on James Zhu's "make an improvement on amdgpu_hmm_range_get_pages",
-where v1 proposed exactly this (schedule() -> cond_resched()):
+>
+> For an HDMI FRL-capable connector and sink, dc_link_detect() runs
+> verify_link_capability_destructive(), which blanks active streams via
+> link_set_all_streams_dpms_off_for_link() and calls hdmi_frl_verify_link_cap()
+> to disable link output and power down the PHY clock source.  In addition,
+> when the EDID matches, detect_link_and_local_sink() remaps link->local_sink
+> to the same dc_sink pointer cached in hdmi_prev_sink; if FRL verification
+> downgrades local_sink->sink_signal in place to SIGNAL_TYPE_HDMI_TYPE_A,
+> prev_sink->sink_signal changes too, so are_sinks_equal() still returns true.
+>
+> Forcing link_state_valid back to true without checking whether the link is
+> still active or its signal type changed causes subsequent dc_commit_streams()
+> calls to treat the stream as unchanged in streams_changed() and
+> apply_ctx_to_hw(), skipping re-enablement of the torn-down hardware link.
+>
+> [Severity: Medium]
+> Does restoring link_state_valid to true skip HDMI 2.0 SCDC re-enablement
+> when a sink resets its scrambler state across the HPD drop?
+>
+> For HDMI 2.0 modes above 340 MHz (or LTE_340MCSC_SCRAMBLE), write_scdc_data()
+> only runs from link enable paths such as enable_link_hdmi().  During
+> dc_link_detect(), read_scdc_caps() reads only the SCDC OUI and Device ID and
+> never checks TMDS_CONFIG or scrambler status.
+>
+> If the sink clears SCDC TMDS_Config during a debounced HPD pulse or brief
+> replug, restoring link_state_valid to true skips enable_link_hdmi(), leaving
+> the GPU transmitting scrambled 1/40 TMDS while the sink expects unscrambled
+> 1/10 TMDS and stays dark.
+>
+> [ ... ]
+>
+>> @@ -1330,19 +1342,17 @@ void amdgpu_dm_hdmi_hpd_debounce_work(struct work_struct *work)
+>>   			reallow_idle = true;
+>>   		}
+>>   		ret = dc_link_detect(aconnector->dc_link, DETECT_REASON_HPD);
+>> +		if (ret)
+>> +			fake_reconnect = amdgpu_dm_restore_link_state_if_sink_unchanged(
+>> +				aconnector->dc_link, aconnector->hdmi_prev_sink,
+>> +				aconnector->hdmi_prev_link_state_valid);
+>>   	}
+> [Severity: Medium]
+> Can hdmi_prev_link_state_valid go stale during the debounce delay and
+> clobber link->link_state_valid?
+>
+> CPU0 (HPD / debounce)             CPU1 (FRL poll)
+> handle_hpd_irq_helper()
+>    lock(&dm->dc_lock)
+>    hdmi_prev_link_state_valid = true
+>    unlock(&dm->dc_lock)
+>    mod_delayed_work(...)
+>                                    hdmi_frl_status_polling_work()
+>                                      lock(&dm->dc_lock)
+>                                      dc_link_detect(..., RETRAIN)
+>                                        link_state_valid = false
+>                                      unlock(&dm->dc_lock)
+> amdgpu_dm_hdmi_hpd_debounce_work()
+>    lock(&dm->dc_lock)
+>    dc_link_detect(..., HPD)
+>    link_state_valid = true  <-- overwrites false
+>    unlock(&dm->dc_lock)
+>
+> handle_hpd_irq_helper() snapshots link_state_valid and drops both dc_lock
+> and hpd_lock up to 5000 ms before the debounce worker runs.  During that
+> window, hdmi_frl_status_polling_work() (or an atomic commit enabling the
+> stream) can update link_state_valid under dc_lock alone, and the worker
+> later overwrites it with the stale snapshot.
+>
+> Sampling aconnector->dc_link->link_state_valid locally inside
+> amdgpu_dm_hdmi_hpd_debounce_work() under its existing dc_lock guard right
+> before dc_link_detect() makes the read-detect-restore atomic and removes
+> the need for hdmi_prev_link_state_valid.
+>
+> [ ... ]
+>
+>> @@ -1435,6 +1446,10 @@ STATIC_IFN_KUNIT void handle_hpd_irq_helper(struct amdgpu_dm_connector *aconnect
+>>   		aconnector->hdmi_prev_sink = aconnector->dc_link->local_sink;
+>>   		if (aconnector->hdmi_prev_sink)
+>>   			dc_sink_retain(aconnector->hdmi_prev_sink);
+>> +		scoped_guard(mutex, &adev->dm.dc_lock) {
+>> +			aconnector->hdmi_prev_link_state_valid =
+>> +				aconnector->dc_link->link_state_valid;
+>> +		}
+>>   
+>>   		/* Schedule delayed detection. */
+>>   		if (mod_delayed_work(system_percpu_wq,
+> [Severity: High]
+> Can acquiring adev->dm.dc_lock here without checking amdgpu_in_reset(adev)
+> deadlock GPU reset?
+>
+> CPU0 (GPU reset)                  CPU1 (HPD work)
+> dm_suspend()
+>    lock(&dm->dc_lock)
+>    amdgpu_dm_irq_suspend()
+>      flush_work(&handler->work)
+>                                    handle_hpd_irq_helper()
+>                                      lock(&dm->dc_lock)  <-- blocks
+>
+>   *** DEADLOCK ***
+>
+> During GPU reset, dm_suspend() holds dm->dc_lock across
+> amdgpu_dm_irq_suspend(), which flushes all HPD work items.  Unlike the
+> sibling else branch in handle_hpd_irq_helper() that guards dc_lock with
+> !amdgpu_in_reset(adev), this scoped_guard() acquires dc_lock unconditionally,
+> hanging GPU reset recovery until reboot.
+>
+> Sampling link_state_valid inside amdgpu_dm_hdmi_hpd_debounce_work() under
+> its existing dc_lock scope removes the dc_lock acquisition here altogether.
+>
 
-  https://www.mail-archive.com/amd-gfx@lists.freedesktop.org/msg100776.html
-  https://www.mail-archive.com/amd-gfx@lists.freedesktop.org/msg100857.html
-
-Your objection there was that cond_resched() is usually a no-op. Felix
-pointed at docs.kernel.org/RCU/stallwarn.html, which still recommends it
-for this today. We observed the call trace on Azure Linux 3.0, which runs
-with PREEMPT_DYNAMIC set to none - there cond_resched() is enabled, not a
-no-op.
-
-Even with an upper limit in KFD - say 1GiB, matching what GEM_USERPTR got
-in 988145d55c9c - the walk still takes a while: we observed a 2 GiB chunk
-taking ~0.97s, so 1 GiB would be ~0.45s with no reschedule point. No
-watchdog warning at that size, but still a long time to hold a CPU.
-
-So after reading the history I still don't understand why a reschedule
-point can't be added here.
-
-Regards,
-YuanShang
