@@ -2,105 +2,97 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D537360A6F62
-	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 17:12:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04D62606A31D
+	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 18:48:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=g2eTZoSx
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=KHk+xezh
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7984610E9E5;
-	Wed, 16 Dec 2026 17:12:40 +0000 (UTC)
-Received: from mail-oa1-f99.google.com (mail-oa1-f99.google.com
- [209.85.160.99])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 870A910E9E5
- for <amd-gfx@lists.freedesktop.org>; Wed, 16 Dec 2026 17:12:34 +0000 (UTC)
-Received: by mail-oa1-f99.google.com with SMTP id
- 586e51a60fabf-49429181ce9so1344706fac.0
- for <amd-gfx@lists.freedesktop.org>; Wed, 16 Dec 2026 09:12:34 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797441153; x=1798045953;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:dkim-signature:x-gm-gg:x-gm-message-state
- :from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=dRYNe3T1md7V81ea/nAMSe1uy1LUuxQj5cM2BmLE2Ow=;
- b=VEW+kvtWTof8520N4eCNWOAJW/y3DhPv6Uml/XV8jfaA2Ox6vllNl5Ctr9Hx+sTfFN
- e7n/0/+z+Xi0mnkPfVqM3h+mY+ZM2jvrfZ30CND2g87foiefbHelp7IQ8C5aov1gqkYo
- Wjff2GFJCQs0l7IGs9UBmN5riqMVNE2JyGyYuzRZWahsJH+qE0EhH6evomyvb7zA0ZMB
- 5jWhyKcTfUhIjtP6/j3BhapjlyIXItWFHXBNg03/aCjpSxGbwowweT/HsW/F4yVohqwM
- 385wF8dNM0lUSt+S0Pz6kQDjjS586fklNHMh2iSxBDqeC18O7ZUWnPdbV0Cf5tKgs3TC
- Mv3g==
-X-Forwarded-Encrypted: i=1;
- AL+hErHYreCixTPn5Fn1TkEFzIvk6e0XL7j+ebs5/dfVXe0IXOkhsXpnrVyUDFSS7ytwiP0bzQ8RWRlV@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uGVSoLRj2nPddyVjB1kr05k+eHS5tkvq6rUBOScYNtDwp/RShyP
- 14hAN8vv18/yISZnF4wNYfiHFOo8qwZpXuTA9jZ6oqkMfdWDvlpHQLPyks4RWgAK8SNsx3gozR2
- WAclgz6CGa5un0uGIs3JHKBgAxkkUWzTjI2biXxXSoLSfuW/GQe7MLG05ZBuvak8h02Zy1CuF+G
- THmCLuswSxt0RPAMku3s1n9VE1PxZuUc1NKhyaBAun0GQxmJo/zwZbvHVimBhF3dU+tlCSjxSUz
- 50YWgH93V0nA3kpsw==
-X-Gm-Gg: AZFdTZd1jBh9t2NO2EOsibpLyFV95ydSxwMg56fc2ZFkxTpbDOVKPPgIesLPSJby4CP
- L8nIpUAdpdNoELC9uAGFGMDjSI7RTUANn37/gE12OflxX63K5Bzog1kUsS+DeI4U+rV3ewmZ00V
- MRzcpECSRcZET/dNnXpyJJsXJNir4YdPnAcuHY2bDS29s1IXvT/VWdGT25wljXcY+dmJ8vcwjfC
- BnuVJX5OEwiJwDTgx3xNzWuaPgy6euyK20FQJiU9qD7fTUFWplxqSQ7XvSxIdxFWpBT2Lk4xtum
- 6WsYLfbFlJkX8Ux0jfAKVgIWOcNDdJgVwS2FbENNyCwbKAcb6ljZkekrQSccOdF8IDvXcEy22Bb
- 6h9w3XAvRmbkurtioOoBQBqR5s8aiS3JO/RiBvEtsSkgX6/uxEXbAzA7Yfi4TZdlHtsw=
-X-Received: by 2002:a05:6820:1345:b0:71a:fa06:4dc8 with SMTP id
- 006d021491bc7-71f6a6ef4a1mr2669075eaf.56.1797441153498; 
- Wed, 16 Dec 2026 09:12:33 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com
- ([144.49.247.127]) by smtp-relay.gmail.com with ESMTPS id
- 586e51a60fabf-50b08b8952asm16297fac.9.2026.12.16.09.12.33
- for <amd-gfx@lists.freedesktop.org>
- (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
- Wed, 16 Dec 2026 09:12:33 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-wr1-f69.google.com with SMTP id
- ffacd0b85a97d-4915ba023d4so1628355f8f.0
- for <amd-gfx@lists.freedesktop.org>; Wed, 16 Dec 2026 09:12:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=broadcom.com; s=google; t=1797441152; x=1798045952;
- darn=lists.freedesktop.org; 
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=dRYNe3T1md7V81ea/nAMSe1uy1LUuxQj5cM2BmLE2Ow=;
- b=g2eTZoSxkCega4fdLRg0i4thvT8O7NFZlJ5MHvEcw218xgFUNC2Fy5S397A2yslOY9
- RuUCuRgMtWqsfYcDX/5gDJJEVBskwWFoFmPxG2pDP0FA/LuAtmAS0W8qLwL1bFMVNkPl
- AvUkC4BvvPL5IcCd0u6onbaVJ6lXgF8ZDbJo0=
-X-Forwarded-Encrypted: i=1;
- AL+hErGWOi+3y8a1I4rduX9J7Sxma+XLqlnMmm8iZ2vk6UPGA8Fy45mJeYIrZtdOu5eUQNFDgBzBJT6k@lists.freedesktop.org
-X-Received: by 2002:a05:6000:4301:b0:4a6:b87:d77f with SMTP id
- ffacd0b85a97d-4ea5b993d20mr6426207f8f.12.1797441151343; 
- Wed, 16 Dec 2026 09:12:31 -0800 (PST)
-X-Received: by 2002:a05:6000:4301:b0:4a6:b87:d77f with SMTP id
- ffacd0b85a97d-4ea5b993d20mr6426121f8f.12.1797441150826; Wed, 16 Dec 2026
- 09:12:30 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 92FA410E9F0;
+	Wed, 16 Dec 2026 18:48:15 +0000 (UTC)
+Received: from PH8PR06CU001.outbound.protection.outlook.com
+ (mail-westus3azon11012023.outbound.protection.outlook.com [40.107.209.23])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8722710E171
+ for <amd-gfx@lists.freedesktop.org>; Wed, 16 Dec 2026 18:48:08 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=u0RvHvuc4YSTLQd5ctf7TMk/ASzV1WdmJyUfqbDdRV/C9qOoc556wfnKLPA1912mnJ5+aEUnNqW4ukGt8RLOcVlkGHh0FUK5NvKmnwwWQMTHgqj9cfehr0lj0+8RSbWkhKaYuCYvsNppZYPnDtV5C8XgfwjStFCiInY2LqwSOFYLGNW7lLWFAw/ZCN6iSeYLfa7LKKSuzK1aGeWBZyc2ct0gW3sQ1XUetlfFKP71sdJvdM8QhBukcuuxbk2OvSQ/EVIAxv0i6U7yKsz9aMlw9zIozN8h8tZ9c9fA2gQMViqkU6WjWQY3ftZTrcftaPaNVOPFJUcmEB5Lny8qOoXBVg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=14jE0g3hXnNx63dxpFW0jnFQCUkyZt/4KSq4uiNpLrs=;
+ b=uDiojuqkKZL/5A5XxyDANhaljjtzn+auS41jGjjQ/C3IoLztqC50rrbIteLR/Jcw2Z8WmgAIPbtQwY31aN5s82txeZ3qgS1NY8M3B5OV2npiZlxnwJpsMqNnb/kJQQX9dI1E0ZViuNITS23u+pZjixraA+3APL8lvLUyS8NPy4oDlo5nB2EANanOu5bN7s+5PVLx8vuqD3kxJ8oqZUqJTepeWelYhB1vg3X2q//XdZ/Wzyym3xf7WHcDQBEtVnaqM/apgkQNOUxSBMuXDV4qIabsXWu2vap/goYwm+plkCcmsCQtYDTDv43AW5AQGPoqjXmJ2VGYM570RLMkOVLHzQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=14jE0g3hXnNx63dxpFW0jnFQCUkyZt/4KSq4uiNpLrs=;
+ b=KHk+xezhujCGDUCvowCAF7+NQFrEXHinnVs7VveUWM7DcSZF1Wvp+kQOV20w2xCLF06NQ8Sxczemr+Ek96y5hY5W2Fkv11hN3oZBLlfbhSFl49BOm1x0Bts3mATLOMSkz1sRvu/5NTE3brDLYAGgfr+oPctjmwJGpZty/twvFqA=
+Received: from PH8P221CA0003.NAMP221.PROD.OUTLOOK.COM (2603:10b6:510:2d8::31)
+ by CYYPR12MB8961.namprd12.prod.outlook.com (2603:10b6:930:bf::7) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Wed, 16 Dec
+ 2026 18:48:02 +0000
+Received: from CY7PEPF000000EE.namprd04.prod.outlook.com
+ (2603:10b6:510:2d8:cafe::1b) by PH8P221CA0003.outlook.office365.com
+ (2603:10b6:510:2d8::31) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Wed,
+ 16 Dec 2026 18:48:02 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com;
+ dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
+Received: from satlexmb09.amd.com (165.204.84.17) by
+ CY7PEPF000000EE.mail.protection.outlook.com (10.167.247.170) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Wed, 16 Dec 2026 18:48:01 +0000
+Received: from ruijing-dev0.amd.com (10.180.168.240) by satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 16 Dec
+ 2026 12:48:00 -0600
+From: Ruijing Dong <ruijing.dong@amd.com>
+To: <amd-gfx@lists.freedesktop.org>
+CC: <Christian.Koenig@amd.com>, <alexander.deucher@amd.com>,
+ <leo.liu@amd.com>, <Boyuan.Zhang@amd.com>, <David.Wu3@amd.com>,
+ <benjamin.cheng@amd.com>, <yinjie.yao@amd.com>, <ruijing.dong@amd.com>
+Subject: [PATCH v11 0/9] drm/amdgpu: add NVE v0.5 video engine support
+Date: Wed, 16 Dec 2026 13:46:34 -0500
+Message-ID: <20261216184643.262366-1-ruijing.dong@amd.com>
+X-Mailer: git-send-email 2.55.0.193.g27ea71069a
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261209-amd-staging-drm-next-v2-0-8d301401c16b@amd.com>
- <20261209-amd-staging-drm-next-v2-1-8d301401c16b@amd.com>
-In-Reply-To: <20261209-amd-staging-drm-next-v2-1-8d301401c16b@amd.com>
-From: Ian Forbes <ian.forbes@broadcom.com>
-Date: Wed, 16 Dec 2026 11:12:18 -0600
-X-Gm-Features: Aa3M54rY2RGNnRE_BYFFp_tT9ZsNftYpDAh6d5l_aperJZGEDE17rjii3vZO-2g
-Message-ID: <CAO6MGtgcS8aNEevqG-uVv8r7zjDkEDV=T-5fTA0bPtKhu=Hu0w@mail.gmail.com>
-Subject: Re: [PATCH v2 1/6] drm/sysfs: add a gpu_type attribute
-To: Mario Limonciello <mario.limonciello@amd.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, 
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Alex Deucher <alexander.deucher@amd.com>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Jani Nikula <jani.nikula@linux.intel.com>, 
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>, 
- Tvrtko Ursulin <tursulin@ursulin.net>, Matthew Brost <matthew.brost@intel.com>,
- =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
- Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>,
- amd-gfx@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
- nouveau@lists.freedesktop.org
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
-Content-Type: multipart/signed; protocol="application/pkcs7-signature";
- micalg=sha-256; boundary="0000000000005f82e10662c36161"
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb09.amd.com
+ (10.181.42.218)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CY7PEPF000000EE:EE_|CYYPR12MB8961:EE_
+X-MS-Office365-Filtering-Correlation-Id: edff174d-2fa6-443e-ecdc-08df5ba51caf
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|82310400026|36860700016|23010399003|1800799024|376014|5023799004|11063799006|56012099006|7136999003|6133799003|3023799007|13003099007|11062099010|18002099003|261026140227099003|261022075727099003|261026121527099003|261021123027099003|261028144727099003|261021121427099003|261102123227099003|261009223027099003|261022105027099003|10067099003;
+X-Microsoft-Antispam-Message-Info: 7u02CYTn8KlHL6m9GPv7rft7XnpZI/wDRXy/PRhHrDDNKzcHl/sjgGyQwMM7FccP3DDVmYy0gmo+CIieeQ8SryA3oVvuf8duq3cch3hPW5s4klOmYNc78sljhQS3RWgSDNZ+zMRNhcA9Cx95kjpfWlwwim9iBNwRPyjPXL3uCFMChqeyDehSvFrgIGKoPw4rN9SDGnlwp0w/529emPPEjTBZmkTWObcTMSy8ta0vVQTOM3Se4N1iViD6qJFbLKcfiQVaVDfY5Q8Nkni8c2prfdez2HmsI4b47EG5ZhBTZnE5JZ03REOSuJ1G3wV64U7+8v9DsvhfYZHrT8F46HXKelbtQvCydHmM6e5xD0eiV1LpgXzMcOJFLkv9bTgXJBrYZ1n3+ObwgjuIFpzPnQu0IyBQRekmXykyh7kJWQf+eKbqTeUCGiXg/VcJuxXdBiycE8Dvm7Wlnik0aTGT2YFsV+bnE0NMsfY3QrKm6baIOhIaehsFbYfV9xjLjkuCTYjt73IqRfCKo9fL4e/C+U+F4Vh2naJ5nL6qVuMy896X53/DTMWqs6qpqNVxpxMc3NBP26b4rLbncJeLjAxOX2bIQyrzXLrzIJW4nKMQi8KTKVSply38afTmW2H0xonB28kOZePrfSGKCTnup3+UV34jBg==
+X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:satlexmb09.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
+ SFS:(13230040)(82310400026)(36860700016)(23010399003)(1800799024)(376014)(5023799004)(11063799006)(56012099006)(7136999003)(6133799003)(3023799007)(13003099007)(11062099010)(18002099003)(261026140227099003)(261022075727099003)(261026121527099003)(261021123027099003)(261028144727099003)(261021121427099003)(261102123227099003)(261009223027099003)(261022105027099003)(10067099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: /Wey2GbyjCGIadE5uz7ylGWopZHhArwgyTpGx66vC98z0qXR0InrBseK4HB6AeFfbKj9vZ/hgEjl/0bB7OkS1TrnK3dQ38p7vQPbiQMrFWPpzr5V53ETdnRgn+H7EOyW1IML8QsvlYJErBzZkGea7gM4J6V89BgVsPF71n6503hpmY8xtw8+Abaf73Unkm9gO1NyJbaC9ehAiFYzWYt1DGIG6w498TaZnwNDoKfpFxSisr1TbPnxaNtHt6c016+RSeFGxZD92X9nn2f/NJQHUnOlV3jy85LS/2RsSPbfWNXMpDI8G+qn0iHvDcJX80XHB5UQgyAyAKaT3EW6qM7za4dRdADMu7+aa7cb6OtinyPFohxwk9T3zrKaHKL6OmurvBBnUO87pmSkWQw/Cn62NElgnEQqkjNGnIH/Dnuj10dnSGj+utLeGsD0HiEB2nz8
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 18:48:01.8032 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: edff174d-2fa6-443e-ecdc-08df5ba51caf
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
+ Helo=[satlexmb09.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: CY7PEPF000000EE.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CYYPR12MB8961
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -111,138 +103,212 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---0000000000005f82e10662c36161
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+This series adds driver support for the NVE v0.5 multimedia engine. It
+covers IP discovery, the IP block with its decode, encode, JPEG and VPP
+rings, firmware loading through PSP, the slice power and clock control
+through SMU 15.0.5, and the INFO ioctl additions that report the NVE
+firmware and hardware information to user mode.
 
-On Wed, Dec 9, 2026 at 2:46=E2=80=AFPM Mario Limonciello
-<mario.limonciello@amd.com> wrote:
+The scheduler firmware runs on its own core. The driver sends commands
+to it through a command queue, and the firmware picks up work from one
+ring buffer per queue type. It signals completion with an interrupt that
+carries the queue type. A hung queue is reset on its own first, and the
+whole instance is reset if that fails.
 
-> +/**
-> + * enum drm_gpu_type - kind of GPU a &drm_device drives
-> + */
-> +enum drm_gpu_type {
-> +       /** @DRM_GPU_UNKNOWN: The driver does not report the GPU type. */
-> +       DRM_GPU_UNKNOWN =3D 0,
-> +       /**
-> +        * @DRM_GPU_INTEGRATED: An integrated GPU, for example an APU or =
-SoC
-> +        * GPU sharing system memory.
-> +        */
-> +       DRM_GPU_INTEGRATED,
-> +       /** @DRM_GPU_DISCRETE: A discrete GPU. */
-> +       DRM_GPU_DISCRETE,
-> +};
+The driver supports NVE 0.5.0 and 0.5.1. They differ in the firmware
+file and in idle handling: 0.5.0 gates the clocks only, and 0.5.1 turns
+the slices off through the SMU. This series adds the SMU support for
+0.5.1 (SMU 15.0.5).
 
-Please add a VIRTUAL type.
+Patches:
+  1-2  NVE slice power control and clock levels, SMU 15.0.5
+  3    register headers, IH source IDs and PSP firmware types
+  4    common layer, single-bundle firmware loading, HW IP and ring types
+  5    ring ib_begin()/ib_end() callbacks
+  6    NVE v0.5 IP block: start/stop, rings, IB tests, reset
+  7    IP discovery
+  8    queue types and context support
+  9    firmware version, hardware info and video caps (INFO ioctl)
 
---0000000000005f82e10662c36161
-Content-Type: application/pkcs7-signature; name="smime.p7s"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="smime.p7s"
-Content-Description: S/MIME Cryptographic Signature
+The Mesa userspace support will be posted after this kernel series.
 
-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
-z9qD+M/gv501voVOIxK6HaEYo9dCABF+gUEPKF1Gja+YG5bi2jJPrAnf/rFQvxUATGThRhPP89SQ
-3K9hxA/hT3rl+RKCYMBG6+AiQOnoTPax1XfuQ7hi0eor9SK9N8NsrAVnxMFAmPKwrlin5iCk5PUF
-5o5rWrBUQ3Avrp3sukBN0MZC7jtZCVc/fXCKKA9H5cLMt8GdzA9I5dCWGN+gHQgc0SQbwiBmghfg
-ZHC5AU+WJyXT+//xHh3WQg8bW089P0ECAwEAAaOCAdswggHXMA4GA1UdDwEB/wQEAwIFoDAMBgNV
-HRMBAf8EAjAAMIGTBggrBgEFBQcBAQSBhjCBgzBGBggrBgEFBQcwAoY6aHR0cDovL3NlY3VyZS5n
-bG9iYWxzaWduLmNvbS9jYWNlcnQvZ3NnY2NyNnNtaW1lY2EyMDIzLmNydDA5BggrBgEFBQcwAYYt
-aHR0cDovL29jc3AuZ2xvYmFsc2lnbi5jb20vZ3NnY2NyNnNtaW1lY2EyMDIzMGUGA1UdIAReMFww
-CQYHZ4EMAQUDAzALBgkrBgEEAaAyASgwQgYKKwYBBAGgMgoDAjA0MDIGCCsGAQUFBwIBFiZodHRw
-czovL3d3dy5nbG9iYWxzaWduLmNvbS9yZXBvc2l0b3J5LzBBBgNVHR8EOjA4MDagNKAyhjBodHRw
-Oi8vY3JsLmdsb2JhbHNpZ24uY29tL2dzZ2NjcjZzbWltZWNhMjAyMy5jcmwwIgYDVR0RBBswGYEX
-aWFuLmZvcmJlc0Bicm9hZGNvbS5jb20wEwYDVR0lBAwwCgYIKwYBBQUHAwQwHwYDVR0jBBgwFoAU
-ACk2nlx6ug+vLVAt26AjhRiwoJIwHQYDVR0OBBYEFH5y7QAO/OZBgPYFjPopkSxR2gZRMA0GCSqG
-SIb3DQEBCwUAA4ICAQBTw/KmOQ/2VmNvavL6nwXI9Gv2IfJz9qpkYC1UU7e+RGl17b5LQSTBJtk6
-QzOTFeywdk321lYnbqFSpPVlJC0bSeP+7kEgzQ51u607VSHVDZxOQDg9FlspgnMZ4zofmkhvYtra
-wj0aWXky6Pici6HotIScFryAW3juTqiTeF/WQLb83lrXHJgVwuQpPsGydeWAMg7HF77IGhPGeXCe
-vN5+FkaNa5p9swxfIpgkmNA6xuqeNreQEhPe6XerDVEVsib7HYfF4WAHJbhwRe80cpVCcUZF3ucx
-TaAFPWhoDq7O82yGkxzKmDPYYO3gjRhQ/2Zxvdgkw+p4eM9pfsS7P3GEwj9t2iIM4YDc/vWhp/bQ
-ObsmleizfNYET812PkzpQVgt9HAUrG8lGAkTEzPS4Wm0rXMrg4RtEDuACNRyoJZS2VboUQ4KYbR5
-2Oxepjnpu6r3dqO+PJstVzNabpJGvEG+xl9TxP2CVvtejo9dG5nHeNZrIfFJ67+sUSRUMOg3zEas
-D7FWsI36eJ8LkZkXqkIjdEEw0+1/e9NUup8hh9j/XpSY9sOEL6fm18OsOADZDreGAYIBGNbwUuC6
-BVwlmuGr+YFVHTHgRcFitfPlbZBaFAEZpJACgLMby7iTo7/sTguR6w9/pZ0IZfRHvom39Uo0HoPh
-W87VZcIXkwF/UXk+DjGCAlcwggJTAgEBMGIwUjELMAkGA1UEBhMCQkUxGTAXBgNVBAoTEEdsb2Jh
-bFNpZ24gbnYtc2ExKDAmBgNVBAMTH0dsb2JhbFNpZ24gR0NDIFI2IFNNSU1FIENBIDIwMjMCDH6b
-z/2LSc7vm8OCcjANBglghkgBZQMEAgEFAKCBxzAvBgkqhkiG9w0BCQQxIgQgY7mRm+I5RVyVJcCc
-I0Q8XqS6cIZCMIWEAxOQwQ6f4BEwGAYJKoZIhvcNAQkDMQsGCSqGSIb3DQEHATAcBgkqhkiG9w0B
-CQUxDxcNMjYxMjE2MTcxMjMyWjBcBgkqhkiG9w0BCQ8xTzBNMAsGCWCGSAFlAwQBKjALBglghkgB
-ZQMEARYwCwYJYIZIAWUDBAECMAoGCCqGSIb3DQMHMAsGCSqGSIb3DQEBBzALBglghkgBZQMEAgEw
-DQYJKoZIhvcNAQEBBQAEggEAJED8BnCbGht5kvRBS2Zpa/zt/ScF6wCUOW5GQWlpQH6r9Wh677+x
-e6gFA5OYgCZkBU+PUB4oD0dQFc1L8JNejjxXHq/rCK8YIJGhnK9QbcDjQTD7eznXHv0iV5TVAMHR
-QH1UB2s84RgT+S3rvNu1ASnS7Tjy888wsIwkjVdvSThQbDe9Z8H4eWvJgNMQSfK49IvinfaDSbtf
-8eWtpP+DVbjV2RvlJAmh3Wxn6ZdUahpiUmEnTivtiCFJXQ5LRrQbe070UYT8YlWXloe+aTmzj5g2
-g45MElg+NvRftUaTBd4jaIAKzzViZMl7tw5Yv9vEZ29SaL4p2SZHV4VvEy+EOg==
---0000000000005f82e10662c36161--
+Changes in v11 (from the Sashiko review of v10):
+- patch 1: the NVE slice state has its own mutex, so a GPU reset does
+  not race the pp_dpm_nveclk files; hw_fini and suspend turn off the
+  slices that are still on, with no undo; a failed clock write
+  restores the old limits, and a limit that fails at turn-on is
+  dropped with one warning; no clock levels when NVE DPM is off
+- patch 6: pg.lock is set up in sw_init and released on the sw_init
+  error path and in sw_fini, as the other locks; the clock-only
+  ungate starts the requested queues that are not up; the DSS IB
+  test builds the DESTROY message and its job before CREATE, so no
+  allocation can fail after CREATE
+
+Changes in v10 (from the Sashiko review of v9):
+- patch 4: add the NVE firmware types to psp_v15_0_3_get_fw_type();
+  without them, PSP 15.0.3 fails the probe when the NVE 0.5.0
+  firmware file is present
+- patch 6: the full gate marks NVE gated under doorbell_lock before
+  the power-off, and also turns the slices off when the queues are
+  already down, so suspend and hw_fini retry a failed idle
+  power-off; hw_init and resume take reset_mutex around the start
+  and the cold init, as the reset, wake and idle paths do; the start
+  returns the error of the SSS logging wait
+
+Changes in v9 (from the Sashiko review of v8):
+- patch 4: cast the context BO address to __iomem for memset_io();
+  init doorbell_lock and reset_mutex in sw_init, as VCN and JPEG do,
+  and destroy them in sw_fini and on the sw_init error path
+
+Changes in v8:
+- patch 6, from Ben's review of v6 patch 6: drop the command header
+  field masks; nve_submit_cmd() returns void; the command timeout
+  message moves into nve_wait_cmd_completion();
+  nve_v0_5_start_subsystem() sets the failure string of a queue add.
+  The IB limit needs no change: patch 8 already makes
+  amdgpu_ring_max_ibs() return 1 for the NVE rings
+- patch 6, from Ben's review of v6 patch 7: move the firmware
+  interface definitions to nve_v0_5_fw_if.h, which only nve_v0_5.c
+  includes; nve_v0_5.h only declares the IP blocks
+- patch 6, from the Sashiko review of v7: nve_v0_5_early_fini()
+  cancels the idle work synchronously, as VCN and JPEG do
+- patches 7 and 9: add Ben's Reviewed-by
+
+Changes in v7 (from the Sashiko review of v6):
+- patches 4 and 6: doorbell_lock is a mutex; the doorbell register
+  access can sleep on an SR-IOV VF
+- patch 6: the start stops at the first failing sub-system and at a
+  command timeout; the stop skips the log disable of a sub-system
+  whose slices are off; the doorbell checks the power state under
+  doorbell_lock, and the instance reset marks NVE gated under that
+  lock before the power-off
+
+Changes in v6:
+- patches 4 and 6: drop the HDP invalidate and its barrier before the
+  CPU reads of firmware data; amdgpu_device_invalidate_hdp() does
+  nothing on the parts with NVE
+
+Changes in v5 (from the Sashiko review of v4):
+- patch 4: the fwlog read takes reset_domain->sem around the fetch
+- patch 6: keep sched.ready over suspend, so HW_IP_INFO still reports
+  the NVE rings; cpu_to_le32() in the encode and VPP IB tests; no
+  extra page for the IB test context buffers
+
+Changes in v4 (from the Sashiko review of v3):
+- patch 2: clear the SMU feature mask before it is filled
+- patch 4: idle work re-arm and last_used ordering; HDP invalidate
+  before the fwlog read
+- patch 6: HDP flush/invalidate for the CPU accesses to the context BO;
+  clear the slice mask on a non-S0ix resume; no ring stop under
+  reset_mutex in the instance reset; undo sw_init on failure and
+  release the firmware in early_fini; clear sched.ready in hw_fini;
+  fail MMIO waits on all-ones reads
+
+Changes in v3:
+- patch 1: turn the slices back on when a split turn-off fails halfway
+- patch 4: fwlog fixes (-EINVAL after empty entries, fixed file size, read
+  guarded against unplug); drop a redundant ucode name case
+- patch 9: define the AMDGPU_INFO_FW_NVE index values in the uapi header
+
+Changes in v2:
+- fixes from the Sashiko review of v1 and from internal review;
+  details below "---" in patches 4, 6, 7, 8 and 9
+
+v10: https://lore.kernel.org/r/20261216002138.3243686-1-ruijing.dong@amd.com
+v9: https://lore.kernel.org/r/20261215212055.2966004-1-ruijing.dong@amd.com
+v8: https://lore.kernel.org/r/20261215184936.2742365-1-ruijing.dong@amd.com
+v7: https://lore.kernel.org/r/20261215163457.2543856-1-ruijing.dong@amd.com
+v6: https://lore.kernel.org/r/20261214162845.961970-1-ruijing.dong@amd.com
+v5: https://lore.kernel.org/r/20261213202243.2872267-1-ruijing.dong@amd.com
+v4: https://lore.kernel.org/r/20261211183129.3936196-1-ruijing.dong@amd.com
+v3: https://lore.kernel.org/r/20261210192156.2354487-1-ruijing.dong@amd.com
+v2: https://lore.kernel.org/r/20261210042743.1253273-1-ruijing.dong@amd.com
+v1: https://lore.kernel.org/r/20261209210007.564033-1-ruijing.dong@amd.com
+
+AI disclosure: parts of this series were prepared with the help of
+Anthropic Claude models (Opus and Sonnet), used through Claude Code.
+
+Ruijing Dong (9):
+  drm/amd/pm: add NVE slice power control
+  drm/amd/pm: add NVE slice power control for SMU 15.0.5
+  drm/amdgpu: add NVE v0.5 register headers, IH source IDs and PSP
+    firmware types
+  drm/amdgpu: add NVE common layer and firmware loading
+  drm/amdgpu: add ring ib_begin/ib_end callbacks
+  drm/amdgpu: add NVE v0.5 IP block
+  drm/amdgpu: wire NVE into IP discovery
+  drm/amdgpu: add NVE queue types and context support
+  drm/amdgpu: expose NVE firmware version and hardware info
+
+ drivers/gpu/drm/amd/amdgpu/Makefile           |    5 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu.h           |    6 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c       |    7 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu_debugfs.c   |    7 +
+ .../gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c  |    1 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu_device.c    |    2 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c |   43 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c       |    9 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu_fdinfo.c    |    7 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ib.c        |    8 +-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ip.c        |    1 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ip.h        |    1 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu_job.h       |    1 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu_kms.c       |   95 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu_nve.c       |  972 ++++++++
+ drivers/gpu/drm/amd/amdgpu/amdgpu_nve.h       |  336 +++
+ drivers/gpu/drm/amd/amdgpu/amdgpu_psp.c       |    6 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c      |   34 +-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h      |   12 +-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.c     |    7 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.h     |   20 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c        |    2 +-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_xcp.h       |    1 +
+ drivers/gpu/drm/amd/amdgpu/nve_v0_5.c         | 2085 +++++++++++++++++
+ drivers/gpu/drm/amd/amdgpu/nve_v0_5.h         |   31 +
+ drivers/gpu/drm/amd/amdgpu/nve_v0_5_fw_if.h   |  219 ++
+ drivers/gpu/drm/amd/amdgpu/psp_gfx_if.h       |    3 +
+ drivers/gpu/drm/amd/amdgpu/psp_v15_0_3.c      |    6 +
+ drivers/gpu/drm/amd/amdgpu/soc21.c            |   36 +
+ drivers/gpu/drm/amd/include/amd_shared.h      |    2 +
+ .../include/asic_reg/nve/nve_0_5_0_offset.h   |  236 ++
+ .../include/asic_reg/nve/nve_0_5_0_sh_mask.h  |  242 ++
+ .../amd/include/ivsrcid/nve/irqsrcs_nve_0_5.h |   30 +
+ .../gpu/drm/amd/include/kgd_pp_interface.h    |    3 +
+ drivers/gpu/drm/amd/include/soc15_hw_ip.h     |    1 +
+ .../gpu/drm/amd/include/soc15_ih_clientid.h   |    1 +
+ drivers/gpu/drm/amd/pm/amdgpu_dpm.c           |   15 +
+ drivers/gpu/drm/amd/pm/amdgpu_pm.c            |   58 +
+ drivers/gpu/drm/amd/pm/inc/amdgpu_dpm.h       |   12 +
+ drivers/gpu/drm/amd/pm/inc/amdgpu_pm.h        |    3 +
+ drivers/gpu/drm/amd/pm/swsmu/amdgpu_smu.c     |  240 +-
+ drivers/gpu/drm/amd/pm/swsmu/inc/amdgpu_smu.h |   54 +
+ .../inc/pmfw_if/smu15_driver_if_v15_0_0.h     |   13 +-
+ .../pm/swsmu/inc/pmfw_if/smu_v15_0_0_pmfw.h   |    3 +
+ .../pm/swsmu/inc/pmfw_if/smu_v15_0_0_ppsmc.h  |    6 +-
+ drivers/gpu/drm/amd/pm/swsmu/inc/smu_types.h  |   12 +-
+ drivers/gpu/drm/amd/pm/swsmu/inc/smu_v15_0.h  |   12 +
+ .../gpu/drm/amd/pm/swsmu/smu15/smu_v15_0.c    |   90 +
+ .../drm/amd/pm/swsmu/smu15/smu_v15_0_0_ppt.c  |   95 +-
+ include/uapi/drm/amdgpu_drm.h                 |   17 +-
+ 50 files changed, 5080 insertions(+), 28 deletions(-)
+ create mode 100644 drivers/gpu/drm/amd/amdgpu/amdgpu_nve.c
+ create mode 100644 drivers/gpu/drm/amd/amdgpu/amdgpu_nve.h
+ create mode 100644 drivers/gpu/drm/amd/amdgpu/nve_v0_5.c
+ create mode 100644 drivers/gpu/drm/amd/amdgpu/nve_v0_5.h
+ create mode 100644 drivers/gpu/drm/amd/amdgpu/nve_v0_5_fw_if.h
+ create mode 100644 drivers/gpu/drm/amd/include/asic_reg/nve/nve_0_5_0_offset.h
+ create mode 100644 drivers/gpu/drm/amd/include/asic_reg/nve/nve_0_5_0_sh_mask.h
+ create mode 100644 drivers/gpu/drm/amd/include/ivsrcid/nve/irqsrcs_nve_0_5.h
+
+
+base-commit: de66a86b98d3d913eac5962ba4d6a55182dc906d
+-- 
+2.55.0.193.g27ea71069a
+
