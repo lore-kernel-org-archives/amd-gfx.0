@@ -2,134 +2,125 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34745606A33A
-	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 09:13:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2E61606A320
+	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 09:17:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=KKgIOw0t
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=QjzGgDtO
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B88DF10E610;
-	Wed, 16 Dec 2026 09:13:45 +0000 (UTC)
-Received: from SN4PR0501CU005.outbound.protection.outlook.com
- (mail-southcentralusazon11011006.outbound.protection.outlook.com
- [40.93.194.6])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CE08310E610;
- Wed, 16 Dec 2026 09:13:39 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5D05710E0DD;
+	Wed, 16 Dec 2026 09:17:41 +0000 (UTC)
+Received: from CH4PR04CU002.outbound.protection.outlook.com
+ (mail-northcentralusazon11013054.outbound.protection.outlook.com
+ [40.107.201.54])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id F3BE91125F9
+ for <amd-gfx@lists.freedesktop.org>; Wed, 16 Dec 2026 09:17:34 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=uwa9k6nySHz1bIrRA4bZ7tswxyXWsSPanXjS5RF2k7QRImj5PoKrjgML5ivS6Xpmv8ifqIcUaDPjfs7warUI117ZnhM1JFSdI0QiQbj3fmDDjgCbs54wQRo3I9EajFMljrEckLLOiltRAueq5c4DTKw0FY6WL1a3fmJ5ZxeWmrLXppv0p+wyz17xTTxKUC2ZX0Lh7JedA6FXiHHBnbDRKVKbnIZ+MMhN6uixsLWca3nnaC6b2ShWx8MdyEnQkb10xs+OzBUxoc50hgzHGY75Kk508HZc+MQWmcZMQf4XRi3aA5ftJk3GNgX5snAsod6kRIPbC4md6wAhrWu4JP/urA==
+ b=iVlVLvGArarMuTg3SPR5QijzgNvaoX5NxFRMiSmWYvDQoFsMOHmwmQ8k/3Jiwj69jgh9CqtB+UO0Lm4flaxWKYsRXRgDpU9MUwQlBqM9slGU80RdjeumEWSOm0dzAh0OB75yfgb9zs1AubBxGYoDAQsmBpU3zV7dNU1s4vfdWQAwvDLUzq7RT6AaYNGR/Zgcc3sJsiKAADorygy5wbCOSipAUIK1gB7d+km7NDlDjajk1dejTyeKq+p4ddCiBt97LAvG7C9mTUOOAMH999Ojps3gJjgS2v7yU8h76c6rsOL/i8am9ErYkg0bGYCHYDVfutK0aK16cd5KBoJzOMPECw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=7WmKXt/66t3mlQVIsV298p1ew6C6KWHDA0xqsUyVsMw=;
- b=VMMkN9bRbjJurWui/5xvG4DlAZ/p9MtlaLhBMB7t4wE8x1zVyxVc827nlk2ico6uO0WIgVaVRMSRBdaZoKawuLzPF48nR7CvmIEw6mJL06Oj6TqFKVkZYIRyh3RwhpqwTdsZv6/IinJEXecLfvLY255t9oHs4tyo6RiOxny0Phr6uz4xVEWle/J07rEa8ZI35yzPT8YMN4FL/PiPaa8XfgMqYyuGk0t65+hPccZrgYFfS9P/+dgyGcw7CBhz+C2b5/HOPy4QXfBv9IcDKInOZLrRezPUklJcAQW+fVF/pNwrf/Xhrgu+L5UBhY9ZLvO+XguVT3So7aN0SXdgYu81tA==
+ bh=4MBf172JMmmlV1qvIQDbI8YrFmVVL8L1b3f7e8iGwpo=;
+ b=i0xipwHcIKDveUZKURc8H5YoqCYfAsrKm4IfvObLKALH1qy6edsv5bmcg2v0W41bQfFfs0ZqHmP9oVaEtIVaq2FheeaqKJVULYnLvOwPseTxg6U/MqrnRfV/0sBS5lSBKJkiaLKqOSjtg/UYYOG5I5l3g6awLmp8JUkMczXUSZMp+9+xeVrFj+rGgnzcswvjz03zh/F95gfwdxKJzpXkm3XRZo4Bcywac+woMn9mpW1FrdYg0OrvjPHgJ1fioYhU+neA3gs0FwoaW5QLJgvqGm/s3mWkAfLLSjuESumPjZccaFAABRMJCPUKA+JeVTDTE+Eu9LuvH7GVpSHp9CAoLg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
  header.d=amd.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=7WmKXt/66t3mlQVIsV298p1ew6C6KWHDA0xqsUyVsMw=;
- b=KKgIOw0tVF4u64OpiaPUiWIn0hDaM0gpbFBp8PDXwgx7YwVnKQu3tUhjjldOYaCF0IN8IITUyl8CPNiCW8D5YjeZWAPWRn7FSTb+PrF9ngIAV0ujkfVbB3K10+I25Rf14Qhn6gQ7uAqlswwv0Ku75e1HChexZ6a+EFQD3clnpNY=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
- by DM6PR12MB4330.namprd12.prod.outlook.com (2603:10b6:5:21d::20) with
+ bh=4MBf172JMmmlV1qvIQDbI8YrFmVVL8L1b3f7e8iGwpo=;
+ b=QjzGgDtOmB284hVOV1qB/KvtSS/GcG1YGXXDhktwKt73pn2Gb7iW0KHGSdvfEm1XDJwMIv4VVJjD3y03YyB/dQgihj58tTfHOfHy2AMAuerS1QVimnchcE1bd80p66HAOyCqZd2JymiGGSBsUzT/iNofVO1w/3Qc0G3W0bJmUEU=
+Received: from DM4PR12MB5152.namprd12.prod.outlook.com (2603:10b6:5:393::16)
+ by IA1PR12MB6187.namprd12.prod.outlook.com (2603:10b6:208:3e5::12) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Wed, 16 Dec
- 2026 09:13:37 +0000
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c%5]) with mapi id 15.21.0688.015; Wed, 16 Dec 2026
- 09:13:37 +0000
-Message-ID: <8033f8d5-6c97-46c8-8a58-e831ffb2b5a1@amd.com>
-Date: Wed, 16 Dec 2026 10:13:31 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 2/3] drm/amdgpu: don't read VRAM for the devcoredump
- during a reset
-To: Matt Turner <mattst88@gmail.com>
-Cc: Alex Deucher <alexander.deucher@amd.com>, David Airlie
- <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Pierre-Eric Pelloux-Prayer <pierre-eric.pelloux-prayer@amd.com>,
- Le Ma <le.ma@amd.com>, Lijo Lazar <lijo.lazar@amd.com>,
- Hawking Zhang <Hawking.Zhang@amd.com>, Jack Xiao <Jack.Xiao@amd.com>,
- amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org
-References: <20261214-amdgpu-devcoredump-fixes-v4-0-e9f6e2f55a06@gmail.com>
- <20261214-amdgpu-devcoredump-fixes-v4-2-e9f6e2f55a06@gmail.com>
- <c29076b6-0375-4c03-a361-45d4d4078956@amd.com>
- <CAEdQ38FZ_67DXCL5PwchAru3_OgJtxZQO9UPuA4giY2z5T4iWw@mail.gmail.com>
- <a38323a3-dfcd-4e12-b482-a777bc325cd2@amd.com>
- <CAEdQ38FwrHdLCi27JVqgi=owg0uu6Ldg2bY613xyaCTRf_sHjA@mail.gmail.com>
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.16; Wed, 16 Dec
+ 2026 09:17:30 +0000
+Received: from DM4PR12MB5152.namprd12.prod.outlook.com
+ ([fe80::8874:ea43:ba4a:e73d]) by DM4PR12MB5152.namprd12.prod.outlook.com
+ ([fe80::8874:ea43:ba4a:e73d%3]) with mapi id 15.21.0688.018; Wed, 16 Dec 2026
+ 09:17:30 +0000
+From: "Zhang, Jesse(Jie)" <Jesse.Zhang@amd.com>
+To: "Zhu, James" <James.Zhu@amd.com>, "amd-gfx@lists.freedesktop.org"
+ <amd-gfx@lists.freedesktop.org>
+CC: "Deucher, Alexander" <Alexander.Deucher@amd.com>, "Koenig, Christian"
+ <Christian.Koenig@amd.com>, "Indic, Vladimir" <Vladimir.Indic@amd.com>, "Zhu, 
+ James" <James.Zhu@amd.com>
+Subject: RE: [PATCH 28/28] drm/amdgpu/uapi: bump the profiler version for PC
+ sampling
+Thread-Topic: [PATCH 28/28] drm/amdgpu/uapi: bump the profiler version for PC
+ sampling
+Thread-Index: AQHdgM84b/OUyjh6d0iFSoQCV/VG+bdfehVA
+Date: Wed, 16 Dec 2026 09:17:30 +0000
+Message-ID: <DM4PR12MB515294B90C8CC1537519CD52E35E2@DM4PR12MB5152.namprd12.prod.outlook.com>
+References: <20261130133117.3281156-1-James.Zhu@amd.com>
+ <20261130133117.3281156-29-James.Zhu@amd.com>
+In-Reply-To: <20261130133117.3281156-29-James.Zhu@amd.com>
+Accept-Language: en-US
 Content-Language: en-US
-From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-In-Reply-To: <CAEdQ38FwrHdLCi27JVqgi=owg0uu6Ldg2bY613xyaCTRf_sHjA@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: BL1PR13CA0264.namprd13.prod.outlook.com
- (2603:10b6:208:2ba::29) To PH7PR12MB5685.namprd12.prod.outlook.com
- (2603:10b6:510:13c::22)
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+msip_labels: MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Enabled=True;
+ MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_SiteId=3dd8961f-e488-4e60-8e11-a82d994e183d;
+ MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_SetDate=2026-12-16T09:14:28.0000000Z;
+ MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Name=AMD General
+ v26; MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_ContentBits=3;
+ MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Method=Standard
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: DM4PR12MB5152:EE_|IA1PR12MB6187:EE_
+x-ms-office365-filtering-correlation-id: 20a13dd1-0547-418d-0cf6-08df5b55693a
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;
+ ARA:13230040|376014|1800799024|366016|23010399003|18002099003|22082099003|38070700021|10067099003|56012099006|261102123227099003|261028144727099003|261026140227099003|261021121427099003|261021123027099003|261022105027099003|261009223027099003|4143699003|11063799006;
+x-microsoft-antispam-message-info: ChvsVRFoIeKz6IEaVj6s0KZFXrh23Vr7POnQe7rxVuPRYXfsKggqjM+e5n3zq+9WK16C7AqOeEhH1FAx62IONGU5VEmhJIe9CqlkWARpj2MJaz9HLgljCh/kU28MavHJxzwajFq6sVfTgHZZ39MAFfnkim0J32pCJ5g4IkOqQXTtHRqaYzOY/Ux/zzLKff9TR4HDF6z2IHHFKVXWMccDWmZgwK1ZA14tsEgxusIgmRl+rcK4Pn4tU9S3bQIYNZ0kYfl6PMP8llXyh71ME+7u6zjh/af4GjpaNtpUV/AdiQBQTwtrtflQsy8x2k5YF4RdTeOsjzEuJkVZC4DgZAfoOogJa1zSF0BuBBYar1j5rYGNXiBJzJIyfZZs4sw+IcHnXMNUf1sA2QyGVKlaH2bSCOCMSXu6ocFkbBannfaIuUYidKJm5ueagp2jrFS9JnFD6Rd8tTKa8QKyz+AziczcPuTSJiJQHAJz1HTiy+fTv0ctdKExNbB3IPGJgHRAtZhvSbyAk5nEwplGNEAy1SylCk845qb9YqJPPMgcJ6Nll2Th8vUtYIn4x5V551hXtlPLmRi2FedIw5s3mCq0421aS5ty7fnPSRZUra1vNfX9M9rsrA4X6jwUPLltSofGlnwtj3df/a8AvZALqrMjv9EYyRzKrSpY6Ff8crgcE9EuQbn+YQCoFj4bqhopIHakC4i12sw7K0TiBE5Ih9QocPZW+NlCvfc1Cy2XZgtBq8V0sEM=
+x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:DM4PR12MB5152.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(18002099003)(22082099003)(38070700021)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261026140227099003)(261021121427099003)(261021123027099003)(261022105027099003)(261009223027099003)(4143699003)(11063799006);
+ DIR:OUT; SFP:1101; 
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?aIYjmTBfSz3RcLs+8plPU0j80XhoPiTaVce9md4VbreqvDIPs8bcZbtguGG1?=
+ =?us-ascii?Q?ie1Gu5QE83kkKYeqJMLgHQOaM/nQZA3qdW9mK8puMqHRbIb08wZRJvdJBsP8?=
+ =?us-ascii?Q?2je0QiGO/W5H0HyrZyQn1PSgdQd27hPg6W1798ckz2ciT98jLECN44K2xtpo?=
+ =?us-ascii?Q?Tmzrn3OyIKUCC89YeRLvWWVRWBuPkIGAI5Oss1wTnETYu63a+OdJuDWRa/aU?=
+ =?us-ascii?Q?mWf/KPH5hTKBGUILrJ9k0z9Bvru6UmQTmnoVasVgdsGRwuJrLzatuaEAMW68?=
+ =?us-ascii?Q?vKGTNSn6/GvZvs1WHHF2gIVZOtBw18klbWCyvC15iwBysWG9H6XiaQezFReu?=
+ =?us-ascii?Q?jzCtdhRw3noiUucqzziC/2nMIZrMbe6IBT+pEsFqeMmNJMeDO1MwsGuzYt95?=
+ =?us-ascii?Q?fjQ2WeU7ZoVDRBL/TiTwyfsLEWeoIlS9/uwbK3u/1vmaeXOzB1nbZzxYYjHe?=
+ =?us-ascii?Q?dTMpsogo1BYOQJXWwylgYd/gtx+2eExtps0XIWl/5FRLpA+UIkv5u1cHaW2R?=
+ =?us-ascii?Q?WP17WmaupJpbB0oSgJXcvC9MOreK634qrP/2TOwYfGnS8yDJAPNoGqR5CQeB?=
+ =?us-ascii?Q?ITEIyKlHupr0iz6Ij+XVrm89fbQxZKmVKui1aiplfClUpfHFnMny3LScE5zb?=
+ =?us-ascii?Q?ZcKozX3UiQxqwLzMqSDdRM1aFnu58nrYCsJYjVPEviWSSjDw7LevJWzCyOkU?=
+ =?us-ascii?Q?tUyRPpN+ME2XvqHp9ENtu8akXiQtQAUnkeW2xMtMobJ9epnBPdfjZNsq7I/e?=
+ =?us-ascii?Q?Gh3kuLPyi0fIXJoVf8v2L8SDboXw0/00o6V9acpOYcupkoL85LHlhf/fuDjS?=
+ =?us-ascii?Q?BxnGBvsBg0et9EAYFoevtRTUn8+wLyO+IcSDngc+wkGHNB8lvvVlDJ+z0UT6?=
+ =?us-ascii?Q?XRxCYjNibq6wtOmaGqE1rh49xld1L/Ovhagb5OpeksvgUnn8b39a/UPzn2fZ?=
+ =?us-ascii?Q?Ozuyf/E4HhOPuMMw2tjPPXlk9669r/HvMK5YZV7B+nDsDOm+MfxEiZeF1HC8?=
+ =?us-ascii?Q?WWguhZq9FgdsAMfZGFl6Cq4NkoDe96PR+Y7oN2LpwpAZQFY+3BqR+Y6GAVpQ?=
+ =?us-ascii?Q?ANjGZJrA8yHtBZ3wJBcSbmc8Maz7i1nQcU0caO/r+gLS+2nZiwHAZSHBn5dz?=
+ =?us-ascii?Q?IGiV6SrVQba6H7dOYk/1w1TtF1gGL78hKoa56Bvjt0yFtCuQefzSorCR6oiT?=
+ =?us-ascii?Q?fGwtMuD4D3hHX3KfdSp9wHKf67hxrvn/NDyfl7XufBmf9Y9YC3GFnz0EjDwu?=
+ =?us-ascii?Q?kLOnmUB0o2IghzXfoiwH8rtIoNQsmTQ4/y/b8O1xdTG5uegJ8u2REoxoPYa5?=
+ =?us-ascii?Q?fjPSMpZrViS2A60yyptEGGfvgu/QMGCyN8QLSV7D3UP+XdkVjrtJSQ4Oh21O?=
+ =?us-ascii?Q?cfsl/et3yhNoi+QX74wLULvDLgC57MgaSpCsrxw/yUiA/NZ8Z/TGkvOY7jAu?=
+ =?us-ascii?Q?sQYsUxvuIfUXTWRexo+m0mEC93J9BLOjbmcwIpco2o/YNWPkw/Yd5wZjX+Pj?=
+ =?us-ascii?Q?nSSGU89da4oUa3rFlICLQ70xd6cGFpRaLoX4V3XNd/9187iA0GQM302KF2+r?=
+ =?us-ascii?Q?pCbNk2CxqL2DE5H8fDbHTwtIEqNiCp0QsKijL/pHuhCn14UFA62E5oUJM8Hh?=
+ =?us-ascii?Q?YRiEAHn34XRejMDNNplXNi0zc5dwj88ITMqjKT8iOrbG/BtmuDuPEJ3SjnHl?=
+ =?us-ascii?Q?BphcyuAjrfI4A7k4QkE74vj0NSoItFNY+Zp9QbeeC8DIOUeL?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|DM6PR12MB4330:EE_
-X-MS-Office365-Filtering-Correlation-Id: 9f606ec6-6c4e-4e45-4a75-08df5b54ddc0
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|376014|1800799024|366016|11063799006|4143699003|56012099006|6133799003|22082099003|18002099003|261022075727099003|261021123027099003|261028144727099003|261021121427099003|261102123227099003|261022105027099003|261009223027099003|261026140227099003|261026121527099003|10067099003;
-X-Microsoft-Antispam-Message-Info: 8Fh6zQ13G8KFeMli1bys15rYln8zZ08J0ZjDtEtavuch8wiRg/6Ce49m8bndHu3YukWkDGt+Nqaa2t5f06IJPsW2XTYuGlv0ncDyzU3wIRonQxjoVDOiSjY53uwxQw5pTxlHWGKNu5eP8nztg5iRPzDC5Vrny04BXbJveX8qg/ky5KXbdqxj25QAicgWj+AsbIM9vlhh2HKZwJOm2L6KWemllevjxxyhF+ZEjlPkMC2uZGYAsrXFbxGvwVWYrqdhJZPpXelsogV6Nb17QgUAhw9xGsqR24P2Uulmus/h7cAhxgP8noV0o5/F01lZM5Xpp7mEYdnGR25VYu/xsEP/NWTPAdSFnmpojT9lEKejw+BXLVbefB/a8FQrTDw69hlgeJz7Rykw0HCeFjNVkHPSnL/BXbu2zKjAXsph9/3n5Pri4i8Rc6L3hroM0Q9nztCS7H9m4j+hxeAhb1GS2wIhmVPYQfA3nq5JM1Z6BTY1xnvhoiBY4fOjutZAXdTKjDHCCjxczcrH3f/mYcYjm+g7+qk4zHTK+pE320L39/MxqI5alrrKWgCsCuzPDOP0LFPr/YP/2E8AcWHgZVGjEatT6KcLynzkWPU6fjKu26+cZw5DTxz4RRQ+/clm6ixeBw8efZgjNs4K5usjtDEoDM4Zxl+qB/m5mhdMAkg3GqO51G4=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:PH7PR12MB5685.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(376014)(1800799024)(366016)(11063799006)(4143699003)(56012099006)(6133799003)(22082099003)(18002099003)(261022075727099003)(261021123027099003)(261028144727099003)(261021121427099003)(261102123227099003)(261022105027099003)(261009223027099003)(261026140227099003)(261026121527099003)(10067099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?eTQ0bzdIekRtWUgyUW5NcWwrVDBHYWh6SlhnSmZXcU5zR3ZVZkE1cy9XcGd3?=
- =?utf-8?B?WFBQbnlqYmdicldqUHdQK1VqZXFYRVcwUW1FeW1EZnFHR3VDYld1d3V0aysx?=
- =?utf-8?B?dHlVRkdCb093MXBxSjU2NllEazFJWjBiMVYybmZwb2lKZ2tiUTVXSGJRWDU5?=
- =?utf-8?B?cEs2RzI3QlJkSEZYMVhOYnFadWlrcmZ6bWUyZldwSWlkVEVOb0dCeU1TYUUy?=
- =?utf-8?B?Y3hzQS90MHhVWElNTFhtZnNjRSt1bU0zd2NSNE9vbjh1c1NScmx1TitRb1Ev?=
- =?utf-8?B?Qy9wc3o3NzBhbHRwbXhkMUlQcWt4cmdva01GMUNrSEZ6WDJMUnVvV2QwMlBE?=
- =?utf-8?B?MkhRSkZJVHBkKzliZ2dGUTAvRFNxWmlzSFQ3OUNVeTRaeTBBMUZJMHFvWTht?=
- =?utf-8?B?SXlFVmJ5MTFjK2lBOThiL1prTmtSeElnenRGRTFpbm1jZlJGOU9qZ1g2d0Jx?=
- =?utf-8?B?Y1NhNVFEakRsZEpHbk9HbDVnS3Vaek04Yko3ZlNMSnd5Ulk5OEtsWUtkZzJI?=
- =?utf-8?B?dGgrVmR6VC9IVXBoL2Y2U3pjS3A1VlNwSDdxYzIvUkRRWk54SW90MFVSNllG?=
- =?utf-8?B?MEltYzJKb1JWZ2lOK0NTOVpENk5PbFd4c1BWbEh3R284cGlTYkhheXo1bUdF?=
- =?utf-8?B?SEQ0a2R6OWJZWS9oRjJrT210VE0xdDFhU0drM2xrR0JZTERkU25TelIyaSsr?=
- =?utf-8?B?WWFPU0I5bjVKRHdDdHhVMjc4MmYwOXRiNFQ2a0Fzc21FZ2Jpby9XT3pqTzUv?=
- =?utf-8?B?RG8xSDNET2hNUkJ0N2xZR3hKS1F3TEpMRkV2Q2xpT3BLYjcxVUFwZi9LQzF2?=
- =?utf-8?B?b2pTR08xNWg4dEh6M0VQL2syaUtVbUNNQTlFMVdieGJtREs2dmxidEJuVjR0?=
- =?utf-8?B?Qjlld242c05rRFY0V25pbS9IV09ubXVDY1VEWFV4UXdtUURSSzlaNDBVR1ZP?=
- =?utf-8?B?MVNnd1hNTG9hakF2YS90Z254WnUzcmJYMTFxTEhIOVlaOUdaRi9mRkNrbXVu?=
- =?utf-8?B?TkR1SHByNG82WjBBWW9xeEw0RVd4YjRtSzRkK0FMTUNZMGVRRHNTWVFoNDVY?=
- =?utf-8?B?NFZnRFVlQS90bHNJOWlaaGNXMGtkRmhsM3FOOG9jTlhBamJRNnNldjI4d3RL?=
- =?utf-8?B?engzRkQxZFlrZml2Tk5RODBpNnUzV2drczE4Q251L3pCNWF5Y2RYcHY1UjNW?=
- =?utf-8?B?eVFtN3cxNS9SOFhqQld2QkpKYkFZbURmR0s5bTdsdGU0VFBHaEQ2czM2Skp6?=
- =?utf-8?B?Nm53cTJVRmdaTVY5SFAwRHZPWU0xS25rbmxrRWp1OUt0NUU5b3dMT2hhWVVF?=
- =?utf-8?B?TnI5bWNGaHNDT2R0bXM2UUpiRDlUZ1hQMDRDYXJzY29SaTFydW5Wek55cWR2?=
- =?utf-8?B?UHJFcHhvMU1sNlJZSW9UNVNhT0Y4Rzd4SDJONGp1RXdrM1RNUDhHRkRLM0J3?=
- =?utf-8?B?T0E1VDNZRUFGYTd3azg0Z0FZdVQrMU1haXkyZWY2YWJ5bUxWRnIxd3gyK01W?=
- =?utf-8?B?RFc1MFhXQVI2VUZaNVVTQ282S1FSa0p6UzZ2WDA5YkV4VXNPbmJ6Ulk1ZnJT?=
- =?utf-8?B?N25LUWV1Y01DVjFTbEhsVUNCbUJHR0Q4UUhZbTZVMzdIVzM5eHFRdG50Tm9o?=
- =?utf-8?B?MVh2SURGMFJLamZ6SlNEbEhlNzN3NUo2ejBTYVdlMWh4a1JjQWtIRlo2emtR?=
- =?utf-8?B?aWFHdW1oc0xTUVJ4bllYTThvUHdlZVZtcjd5TjQwUnV6aWRzWVNoL1V5dk53?=
- =?utf-8?B?U3l2Ri9BaFVQU2tyQWJVRnJ1NjgvWEZ1OVZaZDNic0JDVjFwUThhQnNpMGZl?=
- =?utf-8?B?RzBET3I2bWZRamRyTHJZRk1IWjh2R05UUWhRQmc2aEZmcXBwOGQwKzBiZW9D?=
- =?utf-8?B?WDZxdGRqWWVQVG9kWDF0ZVFReUloemswUW5QTTdoWUVqWUNENVJCZVo4Tk4v?=
- =?utf-8?B?SFhtTGdYYUVvSUNHUlo1TEhwR0JKWjVJeGVPTDhGVDM4V2czNXM2YWZXODM1?=
- =?utf-8?B?RzlKZ2l2NmY1bENVMVFKQnVFSFpKTXo0L2NxeE0zck9DVUEyT2s0bTM1elU3?=
- =?utf-8?B?SWhOTS92a253dVdXM1BUcmM1dXRMOWtYck5rQ1A1bjhCcFp3eFlPM3REUk1U?=
- =?utf-8?B?VG5obmh6dk81ZkJ4OUlpT2NWWGJYRkxNanUzTGI4NGFqc2dRSi9wbnJXbmg4?=
- =?utf-8?B?djZlRUN2OXo0UXN1T25VV01YZUZ6YVpGY3lEdEp1aysrSy9NRjhDYmxhN1pC?=
- =?utf-8?B?a2ZSdGtpWTFvdi9pQ2VManloSjRZeDR1S0wwdHBGZ3FtZlNnaGhYWFltVllW?=
- =?utf-8?Q?7zOfVTfxt4w4NR+B5Z?=
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9f606ec6-6c4e-4e45-4a75-08df5b54ddc0
-X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 09:13:36.8194 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: pBqMDM+pgNo5LdNy4Te8mYGOlg1/ybq1hXcmDMCW4m9dPdQ5+jA3ApNXDlCtIVqn
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM6PR12MB4330
+X-MS-Exchange-CrossTenant-AuthSource: DM4PR12MB5152.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 20a13dd1-0547-418d-0cf6-08df5b55693a
+X-MS-Exchange-CrossTenant-originalarrivaltime: 16 Dec 2026 09:17:30.5567 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: n6HMDj0KpoHdMDSUUNDvEP/ASbBssvqrJIwI7OZhsrkjatgqptscZmOy+1y5z8fotqH+YGpHeQRlA886OR8dvQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB6187
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -140,50 +131,57 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/15/26 19:07, Matt Turner wrote:
-> On Tue, Dec 15, 2026 at 4:54 AM Christian König
-> <christian.koenig@amd.com> wrote:
->> We can't wait for a worker which holds resource locks with the device
->> lock held even when you convert the down_read() into a trylock.
->>
->> That is just fundamental broken as far as I can see.
->>
->> Is amdgpu_pci_remove() already called with the device lock held?
-> 
-> Yes. device_release_driver_internal() takes it before calling
-> ->remove().
-> 
-> And the trylock didn't fix anything, because the worker still waited
-> for the root PD and IB BO reservations in drm_exec.
-> amdgpu_userq_vm_validate_and_restore_queue() holds the root PD while it
-> takes the reset domain lock, so a PCI reset holding that lock for write
-> and waiting for the device lock completes the cycle. That has been
-> possible since 7b15fc2d1f1a ("drm/amdgpu: dump job ibs in the
-> devcoredump").
-> 
-> v6 has a new patch that makes the worker trylock the root PD and each
-> IB's BO, along with the reset domain lock it already trylocked. If any
-> of them is busy, that IB's contents are left out of the dump. The
-> worker then never waits for a reservation or the reset domain lock, so
-> amdgpu_pci_remove() can flush it safely.
+AMD General
 
-Grabbing the VM and BO lock with a trylock is not going to work reliable either. Those locks are contended by command submission and applications cleaning up after they are terminated by a GPU reset.
+The PMC series looks good to me. I created IGT tests to verify PMC enable a=
+nd disable on existing and newly created compute queues, including queues o=
+wned by another DRM client. Both compute-queues and multi-client-queues pas=
+sed on Navi31/navi48 with the local fixes applied. Feel free to add my tags=
+ for the series.
+Tested-by: Jesse Zhang Jesse.Zhang@amd.com
+Reviewed-by: Jesse Zhang Jesse.Zhang@amd.com
 
-Instead I think we need to stop waiting for the devcoredump in amdgpu_pci_remove() and make sure that the core dump is wrapped in drm_dev_enter() and drm_dev_exit() so that the underlying device structure can't be freed up before it is finished.
-
-Regards,
-Christian.
-
-> 
-> Cancelling the worker instead of flushing it wouldn't help, since
-> cancel_work_sync() also waits for a worker that is already running.
-> 
-> Matt
+> -----Original Message-----
+> From: amd-gfx <amd-gfx-bounces@lists.freedesktop.org> On Behalf Of James
+> Zhu
+> Sent: Monday, November 30, 2026 9:31 PM
+> To: amd-gfx@lists.freedesktop.org
+> Cc: Deucher, Alexander <Alexander.Deucher@amd.com>; Koenig, Christian
+> <Christian.Koenig@amd.com>; Indic, Vladimir <Vladimir.Indic@amd.com>;
+> Zhu, James <James.Zhu@amd.com>
+> Subject: [PATCH 28/28] drm/amdgpu/uapi: bump the profiler version for PC
+> sampling
+>
+> All the PC sampling ops are implemented now. Bump
+> AMDGPU_PROFILER_VERSION_NUM to 2 so that userspace can tell that
+> AMDGPU_PROFILER_OP_PCS exists.
+>
+> Signed-off-by: James Zhu <James.Zhu@amd.com>
+> Assisted-by: Claude:claude-fable-5-2 checkpatch
+> ---
+>  include/uapi/drm/amdgpu_drm.h | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>
+> diff --git a/include/uapi/drm/amdgpu_drm.h
+> b/include/uapi/drm/amdgpu_drm.h index 9425be8612d2..95aa20a52bab
+> 100644
+> --- a/include/uapi/drm/amdgpu_drm.h
+> +++ b/include/uapi/drm/amdgpu_drm.h
+> @@ -2047,7 +2047,7 @@ union drm_amdgpu_ualink_handle {
+>       union drm_amdgpu_ualink_handle_out out;  };
+>
+> -#define AMDGPU_PROFILER_VERSION_NUM  1
+> +#define AMDGPU_PROFILER_VERSION_NUM  2
+>
+>  enum amdgpu_profiler_ops {
+>       AMDGPU_PROFILER_OP_VERSION =3D 1,
+> --
+> 2.56.1
 
