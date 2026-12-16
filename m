@@ -2,62 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE461606A31D
-	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 14:26:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4ECE9606A31D
+	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 14:40:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=maqm9vKS
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W9mmPbVI
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 014601129A9;
-	Wed, 16 Dec 2026 14:26:48 +0000 (UTC)
-Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [80.241.56.171])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E1597112950;
- Wed, 16 Dec 2026 14:05:58 +0000 (UTC)
-Received: from smtp102.mailbox.org (smtp102.mailbox.org
- [IPv6:2001:67c:2050:b231:465::102])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest
- SHA256) (No client certificate requested)
- by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jqG0g3zdvzMlyQ;
- Wed, 16 Dec 2026 15:05:55 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org;
- s=mail20150812; 
- t=1797429955; h=from:from:reply-to:reply-to:subject:subject:date:date:
- message-id:message-id:to:to:cc:cc:mime-version:mime-version:
- content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=LRtmmWejRcWyLVHLCJbMfM1lyadZUD81ONDuXTZMaQo=;
- b=maqm9vKS9UX1DAYQiPwCXz7Y/CsYERnLEMOIxV00sNuf+PqJTbmXlWrdJPhAcfFbk60OSH
- utYRJnhxRBGuSERDvx8Ti94ZcdUV8J+LuCT5ZmMpXNSSVKA+8kb/K1Sgbhud0yRU6k9xg6
- 1V96GH8BvpPhHOKRkMt5V1ihGhsk1eNIN5SevO9Yht+B8c6VNxMgNFPQobxVUGx3GxI5Df
- k9QBG5EMiOcl30fAA3kTMMaw3S3LF4S/PaoFput1WNyG7mrSNMQjhH466jnw85PYAm0lzy
- 95Fj7j1Ux8WP2ilxfcCvNV6bGNXpLg5k3rbnefdTJ3tj4F5RSWwDAlItB1QyNA==
-Message-ID: <b3cf8d688602e29a889d4fecd0dd152a7403b75a.camel@mailbox.org>
-Subject: Re: [PATCH 6/7] drm/sched: Replace the SPSC queue with a list and a
- spinlock
-From: Philipp Stanner <phasta@mailbox.org>
-To: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>, phasta@kernel.org, 
- amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-Cc: kernel-dev@igalia.com, Christian =?ISO-8859-1?Q?K=F6nig?=	
- <christian.koenig@amd.com>, Danilo Krummrich <dakr@kernel.org>, Matthew
- Brost	 <matthew.brost@intel.com>
-Date: Wed, 16 Dec 2026 15:05:53 +0100
-In-Reply-To: <9198c9b7-0e57-4bef-b50b-70dcd5ab7c7a@igalia.com>
-References: <20261106145702.61640-1-tvrtko.ursulin@igalia.com>
- <20261106145702.61640-7-tvrtko.ursulin@igalia.com>
- <c3e0decc799da64c09689b85c3db49b0b0a437b4.camel@mailbox.org>
- <f5e91cef-a9af-4839-b7b7-45351d59d881@igalia.com>
- <019c8094079a02f582804e735fd73058d5189225.camel@mailbox.org>
- <6d89e4a9-ce29-4c8f-80c8-75b713b3ac61@igalia.com>
- <9198c9b7-0e57-4bef-b50b-70dcd5ab7c7a@igalia.com>
-Content-Type: text/plain; charset="UTF-8"
+	by gabe.freedesktop.org (Postfix) with ESMTP id E275F11292F;
+	Wed, 16 Dec 2026 14:40:01 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0AE0311292F;
+ Wed, 16 Dec 2026 14:39:56 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 08E24627E2;
+ Wed, 16 Dec 2026 14:39:55 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9214D1F00936;
+ Wed, 16 Dec 2026 14:39:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797431994;
+ bh=VF2xsGBEs6d68/iZ4bUvWFvvxtoSskfnfpYJlm0wSK8=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=W9mmPbVII42wx5OWcioOVykG+hKY/3ajc2xng5vr8M6hmZ74kSUcHzNOIZrgi0nDS
+ iAMhgkXXGkXD/lpCMM/zNdk0h70aYhgMHjBiUIgpUuxUgauEFt+3kb6GzKtMNmLNdi
+ Yw4YOp0T93vQsY2sw0VclT9sDoJjm21iFDlPmDoG0hK+m8wp2S4t2IRusMbPfRfeg7
+ U9syFCFa2iRNFxKAybc8aXzzKkt5qlwmRrJo3MjOrYI//dZYYZrAS2Mka7KZDFcR+A
+ qXo7lN0SO6mvxNVotYEz4i57N3oqBy8iUeATDtKJrqt+/hA1p6qq3TCXIt07L70Bhq
+ FOO1gX7da0mwQ==
+Message-ID: <sashiko-outbox-273236@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH 1/3] drm/amdgpu: clear asic_reset_res when a GPU
+ reset fails
+To: "Aaron Dyck" <aaron.p.dyck@gmail.com>, amd-gfx@lists.freedesktop.org
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261216135941.1116114-2-aaron.p.dyck@gmail.com>
+References: <20261216135941.1116114-1-aaron.p.dyck@gmail.com>
+ <20261216135941.1116114-2-aaron.p.dyck@gmail.com>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MBO-RS-META: wzot9rmw4pq817m3unicuwqw556cjg5e
-X-MBO-RS-ID: 0d5f185a251c5123c4b
-X-Mailman-Approved-At: Wed, 16 Dec 2026 14:26:36 +0000
+Date: Wed, 16 Dec 2026 14:39:54 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -67,33 +50,63 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: phasta@kernel.org
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 2026-12-07 at 11:30 +0000, Tvrtko Ursulin wrote:
-> Gentle ping on this one.
->=20
-> I could respin without RCU, replacing it with double lock-unlock cycle=
-=20
-> in drm_sched_entity_pop_job, as much as needlessly wasteful that would=
-=20
-> be, if that can help unblock this?
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] drm/amdgpu: missing Fixes trailer for 11bb33766f66 in commit
+  message
+--
 
-Sry, was traveling.
+commit f6f1d79b6c171a5d6183db3c93e28a104686c8d8
+Author: Aaron Dyck <aaron.p.dyck@gmail.com>
 
-I think we should at least try this. I took a closer look a few weeks
-ago and concluded that it *might* fly.
+> drm/amdgpu: clear asic_reset_res when a GPU reset fails
+>
+> amdgpu_device_asic_reset() and amdgpu_device_reinit_after_reset() store
+> the error of a failed reset in adev->asic_reset_res for each device. The
+> field is cleared only in amdgpu_device_sched_resume(). When the ASIC reset
+> fails, amdgpu_device_gpu_recover() goes to reset_unlock without calling
+> amdgpu_device_sched_resume(), so the field keeps the error.
+>
+> The next recovery of the device then reaches amdgpu_device_sched_resume()
+> with the stale value. The function logs "GPU reset(...) failed", returns
+> the old error, and sets reset_res to it, even when that recovery's reset
+> succeeded.
+>
+> Clear asic_reset_res for each device of the reset domain on the failure
+> path, before the reset lock is released.
+>
+> Testing: RHEL 9 backport of this series (5.14.0-741.29.1.el9_9), not
+> mainline, on a Ryzen 5 7600X (Raphael iGPU, VCN 3.1.2) with an RX 5700
+> XT dGPU. A test-only patch skipped the per-ring reset, so a full MODE2
+> reset ran and failed on the hardware (vcn_dec_0 ring test, -110).
+> The machine was then suspended to RAM and resumed, which power-cycles
+> the VCN, and a recovery was started through debugfs. Without this patch
+> (patches 2 and 3 only), that reset worked but the recovery logged
+> "GPU reset(2) failed with error -110" and returned -110 (3 of 3 runs).
+> With this patch the recovery logged "GPU reset(2) succeeded!" and
+> returned 0 (3 of 3). S3 is only the means of making the later reset
+> succeed. On v7.0 the series compiles with DRM_AMD_DC on and off; it was
+> not run there.
+>
+> Signed-off-by: Aaron Dyck <aaron.p.dyck@gmail.com>
 
-You are effectively the expert here when it comes to scheduling
-performance, so I'd be optimistic that you'd detect whether the lock-
-cycle is significant or not.
+[Severity: Low]
+Commit 11bb33766f66 ("drm/amdgpu: refactor amdgpu_device_gpu_recover")
+split amdgpu_device_gpu_recover() and added the early jump on
+amdgpu_device_asic_reset() failure that skips amdgpu_device_sched_resume(),
+leaving asic_reset_res set.  Should this include:
 
+  Fixes: 11bb33766f66 ("drm/amdgpu: refactor amdgpu_device_gpu_recover")
 
-Greetings,
-Philipp
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216135941.1116=
+114-1-aaron.p.dyck@gmail.com?part=3D1
