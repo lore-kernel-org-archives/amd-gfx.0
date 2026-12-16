@@ -2,149 +2,54 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BCE0606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 719F7606A31D
 	for <amd-gfx@archiver.kernel.org>; Thu, 17 Dec 2026 08:06:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=fgrj1VKk
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=garrettmesmer.com header.i=@garrettmesmer.com header.a=rsa-sha256 header.s=s755781 header.b=CPpw+ZuE
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D6200112D9F;
-	Thu, 17 Dec 2026 08:06:05 +0000 (UTC)
-Received: from CH5PR02CU005.outbound.protection.outlook.com
- (mail-northcentralusazon11012022.outbound.protection.outlook.com
- [40.107.200.22])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E8974112C2B;
- Wed, 16 Dec 2026 20:04:14 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=JTB6crEaX3SwYJVPT7hncesMJzjBz70b3HbRv5oJedD/0Qu4v6cLMUgbzGPkiWSp30L8wfxls3YbVtS71MzNbwCeFuk45h3qPcCcbhrlS0AmchP1eRjEdtZHUfVd3kwLiCcSMS8YhNh0M7lzpGHfxCbFNCZysgihUnkS9hmTup498nLvgZ4oYonDUb7sRzrnOH2EzCbpcgj9Z+Q7vLcwKkKEr0x71EpTIZU/AK3te7lbF94VMHGDFW9ahK5/Xj0Nur06yS2tmht3BA1fFUkVeWhNie80fPIg9I8zr/pAerY06qrI0QMAFkYu1ULJsR6bQvSXEBKfcrctj4+ll/hbUg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=UHKaVyqZEBO/elV2G8kAxlzsuG3FOjHpHx7qYlpyQ8s=;
- b=Kl1O/pi5Mru9FdScYZnU4H/eIbwqhBV9q/X5FdUn7HdJ5x8olK2Ck0aAmj4CEXXVztR+BacqeCGGy1fxvlF7FZAIs2y2LqZg/RNNmS8A1jT+sWZd6btu2voiz7GiI23AYrqWutLB2vk0Da5C4hHy3c0EDHFdJLk9c2G/JCOhb9crPfqAybG9v4fXEegB/Tg7xCVr4G0tpya7HcnFhws7zICw7jzq03ea60sdg2cXZRT64StocgK+cY4fiu1Yhlc+d+YgMs8AC0ywYuRQpubFqoYyFWEQFcGkdtwxj4eZ1Y3g/iZRG3uylOCQVGM4UEZgeYudYJuk/w6KoYqAgwBlYg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=UHKaVyqZEBO/elV2G8kAxlzsuG3FOjHpHx7qYlpyQ8s=;
- b=fgrj1VKkf1D6dXDU2xLx+dgTfpWgvtO/H2HPhPhx8BxqtKFYbp4qCDwld7ApjQizIJrmC+i1g0RCf3h91EKdL7pp+QQa33qVs3uTQB/EoOTsM9gd0I26zUJFE/96mCeHZLQfTpQnjSe7LN7Vfm/qZMcGBU+yS0YQ39ab4UvBYGpx3xGG/qpwzlIL/FodFqdEu0eSrD4s3QFJXYI09Jah3SfcDYH7PMdAQBh/4p8blrjz1sGEgiNbAxJfTt9RM8tpxp+J2+OVCgyfIck52UJ6tkAFlrQ4HDu5NrI2daWYcI05zvJubQNbYb/S9AljGFJI2YYHGUIqs3wzEYaBlNix3w==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from DS7PR12MB8371.namprd12.prod.outlook.com (2603:10b6:8:e9::18) by
- DS7PR12MB5982.namprd12.prod.outlook.com (2603:10b6:8:7d::12) with
- Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.9; Wed, 16 Dec 2026 20:03:52 +0000
-Received: from DS7PR12MB8371.namprd12.prod.outlook.com
- ([fe80::23d7:9e07:1de8:d80a]) by DS7PR12MB8371.namprd12.prod.outlook.com
- ([fe80::23d7:9e07:1de8:d80a%6]) with mapi id 15.21.0709.015; Wed, 16 Dec 2026
- 20:03:52 +0000
-From: Zi Yan <ziy@nvidia.com>
-Date: Wed, 16 Dec 2026 15:03:17 -0500
-Subject: [PATCH for 7.6 26/26] mm/shmem: shmem_add_to_page_cache() only
- gets rmappable folios
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-add_pg_folio-v1-26-ee31b3b253a3@nvidia.com>
-References: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
-In-Reply-To: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
- Michal Hocko <mhocko@suse.com>, Johannes Weiner <hannes@cmpxchg.org>, 
- "Matthew Wilcox (Oracle)" <willy@infradead.org>, 
- Hugh Dickins <hughd@google.com>, Muchun Song <muchun.song@linux.dev>, 
- Oscar Salvador <osalvador@suse.de>, Alistair Popple <apopple@nvidia.com>, 
- Balbir Singh <balbirs@nvidia.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, Barry Song <baohua@kernel.org>, 
- Brendan Jackman <brendan.jackman@linux.dev>, 
- Byungchul Park <byungchul@sk.com>, Dev Jain <dev.jain@arm.com>, 
- Gregory Price <gourry@gourry.net>, Harry Yoo <harry@kernel.org>, 
- Jann Horn <jannh@google.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
- Kiryl Shutsemau <kas@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
- Matthew Brost <matthew.brost@intel.com>, Nico Pache <nico.pache@linux.dev>, 
- Pedro Falcato <pfalcato@suse.de>, Rakie Kim <rakie.kim@sk.com>, 
- Rik van Riel <riel@surriel.com>, Ryan Roberts <ryan.roberts@arm.com>, 
- Usama Arif <usama.arif@linux.dev>, 
- Ying Huang <ying.huang@linux.alibaba.com>, linux-mm@kvack.org, 
- linux-kernel@vger.kernel.org, kexec@lists.infradead.org, 
- dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org, 
- linux-btrfs@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
- kvm@vger.kernel.org, amd-gfx@lists.freedesktop.org, 
- linux-cxl@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
- nvdimm@lists.linux.dev, linux-mips@vger.kernel.org, 
- linux-sh@vger.kernel.org, linux-doc@vger.kernel.org, 
- Zi Yan <ziy@nvidia.com>
-X-Mailer: b4 0.16.0
-X-ClientProxiedBy: YQZPR01CA0093.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:c01:84::23) To DS7PR12MB8371.namprd12.prod.outlook.com
- (2603:10b6:8:e9::18)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 77D6C112DA0;
+	Thu, 17 Dec 2026 08:06:06 +0000 (UTC)
+X-Greylist: delayed 86420 seconds by postgrey-1.36 at gabe;
+ Thu, 17 Dec 2026 03:11:04 UTC
+Received: from a3i379.smtp2go.com (a3i379.smtp2go.com [203.31.37.123])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E55BD10E2A1
+ for <amd-gfx@lists.freedesktop.org>; Thu, 17 Dec 2026 03:11:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=garrettmesmer.com; i=@garrettmesmer.com; q=dns/txt; s=s755781;
+ t=1797390656; h=from : subject : to : message-id : date :
+ list-unsubscribe : list-unsubscribe-post;
+ bh=4SooZn0ohbGQBDF0/RvHLF9MB+RIiDYe9Aydy3xNols=;
+ b=CPpw+ZuEf11ZEjQqwUGSfHW48LMYyUL/oZIF4qu2i6PIPfjE1sj9KuiYbBMsO0z8BHNDE
+ IP2wvga7DGcBPBgUCrWjp0Pdqr+HrlDJsbIpEK4abvq9my170d7RpWcPUeV0taLywSMSCyo
+ dw3aocHJHfEkttGcN7yL/FkHQACvCjUiSpONTRN+x676j3VlbvaNun+C7qbPT9cUwPRTvVU
+ hIfYxabYKwM4RRj2rr7Lc9MWCQWOeNigmh8hrXgiAcygcg0N+Ao7AEd04q6jRlTW50jg/rQ
+ 9nKFoSvMjEEgmB7abfXbS5ZzHaE98iDSpfodEYMnWyFHXTk4pJmuArbk/RDA==
+Received: from [10.215.242.251] (helo=garrett-desktop..)
+ by smtpcorp.com with esmtpsa
+ (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256:X25519)
+ (Exim 4.100.3) (envelope-from <dev@garrettmesmer.com>)
+ id 1xdfPc-AIkwcC8uxGB-mj8J; Wed, 16 Dec 2026 03:10:40 +0000
+From: Garrett Mesmer <dev@garrettmesmer.com>
+To: richardlanedev@gmail.com,
+	alexander.deucher@amd.com
+Cc: airlied@gmail.com, amd-gfx@lists.freedesktop.org, christian.koenig@amd.com,
+ dri-devel@lists.freedesktop.org, harry.wentland@amd.com,
+ linux-kernel@vger.kernel.org, mario.limonciello@amd.com, simona@ffwll.ch,
+ siqueira@igalia.com, sunpeng.li@amd.com
+Subject: Re: [PATCH v5 0/3] drm/amd: Enable 2x1 tiled display support on Apple
+ Intel Retina iMacs (S3 resume leaves the secondary tile unlatched)
+Date: Tue, 15 Dec 2026 22:10:21 -0500
+Message-ID: <20261216031021.444381-1-dev@garrettmesmer.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261214001317.461407-1-dev@garrettmesmer.com>
+References: <20261214001317.461407-1-dev@garrettmesmer.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS7PR12MB8371:EE_|DS7PR12MB5982:EE_
-X-MS-Office365-Filtering-Correlation-Id: 8d723442-dd3f-4595-9499-08df5bafb4b7
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|7416014|1800799024|366016|23010399003|18002099003|22082099003|261026121527099003|10067099003|261102123227099003|261021121427099003|56012099006|11063799006;
-X-Microsoft-Antispam-Message-Info: Q6SH/hGEfy4kpaD5qc9TgiN8Boo+OeK59UmiBWhQIghoDMbvnyA2nTONx1NbhoofTKS1UGC0ImtBDcouygZya0mEvoE8hekx9vinLLYYKN7SNW9qiwWY43lO29ZZyCvOVwc9tQm/QGqD/N99Wyrcdp3PmN3Gt7AjJra/CYBtXPQnH7Z3IQifH2ZzoH6VrwmjXt11OUkenQUCPGYJHn4+OHKezCUlxpm3J0fyuRQyEun04csmTmIPZvkZGlUKGjPpBO7sqNuBJa50nrmzdM4SB3mhS64+/fvsO9kI1qujbOzjZxjSdrWVNrsebUFK1zrzdQMa7WVj0JTrqrraiw5DAQiHhAYNuJ6Zi31ytYJV2oX872ZobZRcOMA7DxjDZwGpCkXpgWYaWJssAUl0tlgC65xyaLgfzkVMNaxa3Fq+qBh6xGql+X/Vewuwrmj94JUIuC0J2A6j7xWoRW+/GPl0hY+w44Ln5yvR9NvmA67esRwbd75hOC6dOnA0OFmXS5PfOMeEBgjTphsD/ztW3Esx5bQBoGnJKb9Ju1hbnxIhAp5rGx9AU92F3p4jMIYwRdfoDVi2FGs7CbExi7c1Wn7exPQLG5yjSrQQuri47FrPBhMeBmcTHdm2I8FKCzjEp8esSUwZ2Fn3D49ggG0gwe26zJxJ7/CSj9q2XSCVURdL/bo=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:DS7PR12MB8371.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(376014)(7416014)(1800799024)(366016)(23010399003)(18002099003)(22082099003)(261026121527099003)(10067099003)(261102123227099003)(261021121427099003)(56012099006)(11063799006);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?TmhzQlNtdGN0MXVxQmNYbW5CNUlQNHBqMFExc1FsamEwRjVGZ2xIOUhvZ01n?=
- =?utf-8?B?ZlZkUG84enNwNTkzVFVMWE03dTRZRW03cnVxSFZDWFU0dytNMG5MOHJ3anlq?=
- =?utf-8?B?cVJnTkZIUFd4cmJVS1h1NVBadENQMFhZZTROWG1OUXh5T2dvSks3aXE0MEtD?=
- =?utf-8?B?RVVoeEFabCtoUFpMVXdHR0RYYUJVcXViQ0dCRGtlU3BwNTBKQlNHSFU0a0Zp?=
- =?utf-8?B?OXROQWQwdXowWktJcm1SdXYrN3JlOW1PNVV2MEV1azE5a2hZNlBzeVFqNUtL?=
- =?utf-8?B?aTZ3RExmMFd2bUZ4b3JBcFpOUTBHL0VtSkV3b0hhdk03K3lzTU5Ua3loeFBT?=
- =?utf-8?B?VGZ6S2gxYlhlZE9OcFY3ZGZKWlpYUU1obExWaHBiOXZrK1F2UitMMENmZThz?=
- =?utf-8?B?Y2x5aGYrY21JcHB5em54MDF2ek5EK0N6Wm9NV2xidkwvTmNuS3BQQWtvQUxK?=
- =?utf-8?B?YTJnN2pRUFcybnRUVFhlSkU1MmVYWjE4Y1dVTG13THpPNzBaVkEyRUtKbmho?=
- =?utf-8?B?UXNIeC9QU3gxM21NYnVmdGZrQzU2UTF6YjhOcEQyR2tESnVrYklSUCs3L2FG?=
- =?utf-8?B?eURLaklhWGtxVTZqVllxYVZKSUpWdWw1dDdmQXVjcGhIdTJzWEIrU3YzaE1p?=
- =?utf-8?B?VHZjVlZKL0VYUk5UOHd1aDd6emJYUUErS1V0T0J5WlhZWkZrdmQxbURBSTEv?=
- =?utf-8?B?OUt2WFhmQjVLcEVJSytEUTVQOU5jSXV5OTBIMVJTdVI5aUhKSjZFdE1aVnoy?=
- =?utf-8?B?ZWZkcjZDazdjZUo4UklSV3dYWHBRWGFRNGdDUXAremhEU3hWemVtRjVDV3Rj?=
- =?utf-8?B?cXlYL25Wc0g3WG12clFJbldIU0Rza21KSHFMMXB3MUxLUkRydUE2bHhLZnV3?=
- =?utf-8?B?Z0xrMlpkbCtxa2RvMzFYemo0VHAxZ3dJSWFPMVlhZE9ldFE2OE91R21MdVFW?=
- =?utf-8?B?UytNa0RCRk1jcUFVRGpOamhVUUxkOEQ2N3VtdXlEa3BMMnVPYUluSzVvWHkw?=
- =?utf-8?B?WXhwMzZ0U29PekkzUENJRDVvWXlsT2lEdEJ4d0ErQWtnKzhJTlRkU2U1bGtP?=
- =?utf-8?B?emM1MGVsSTR6N0lKaTdRZ3R6aDFmdnZzSU1TQzNOdE10V0svNHhBSy93T2FC?=
- =?utf-8?B?ZGsvTTkrc2pkUEdTc1FEcUVEMnhOZ21yZ3ZKbG9Zd3kxeXdPVkVkNTNnS292?=
- =?utf-8?B?UFJHa0Ivd283Qm91YWxvRE1TQ1NjY1JkRTJtT0lrRlQwdDU4TXp2c1N0bW1L?=
- =?utf-8?B?Wml4YW9HSHNJMHFWYzhSMWxKRG1temVKYVFpWFB5MXFQOGhWYU16OWt1Z1dJ?=
- =?utf-8?B?V2R4T2ovYjM1bW83TTNwMGJKd201ZmFKVEF6UnNIZm52bDdxMlNwSS9sTUd5?=
- =?utf-8?B?aW1FakQwNXNKYjJOWE9iTStvUzVWblFCcjVhWDlXNHpvekJHN09PZ0J0SjNW?=
- =?utf-8?B?R1pSeUJRQVJLRzFpWGtySUNrZnN1S2xFT1NPdGhhYVdwanowNGlFQWt1Y2JN?=
- =?utf-8?B?NjV2ZDVOdURGblhiaGtuZE9JSnhwZy9tbjQ2dlBxbWN2RVJESXhYQ0xqNVJM?=
- =?utf-8?B?R2JQa2c2SitFRFhnZEhacW9qVzV5SHlVbHZPa1VqZDY3WWswV0NjTTF0TGlL?=
- =?utf-8?B?Z3BKSkppN2E1TjhNL3NBN25YajMrckI4MXYzVWhoZ3ZQUDlaTmR4eHRYTFQv?=
- =?utf-8?B?SjlZbCtaSmx4ZXRFcU43a0h1MXJhcGhGbG54RXVsbzVlaXFmT0g4eUtickFq?=
- =?utf-8?B?aGJRMFEzeGFWWXRMeW5QalAyNWsyUU8vOWJtbkpld3YrSFczVi9Jb3FNQlBB?=
- =?utf-8?B?SldwYTJPTGt5TlFpanZkbmo5UFdwWUhsVGFLYUlkaVZLaEMxcmFQbFJRc0lV?=
- =?utf-8?B?L0JwTVUzcEd0U214MTdZZmhoVFlmZ0p1Yi9kaTcxUkE5YU5HQUxaNkxxRTlR?=
- =?utf-8?B?MTZudkVuYXVpandBK2RLNWN6VjAvOVJSaXBXbWhLbE9Wbktua2tUMTcxNzV0?=
- =?utf-8?B?aWEvVWRkSWwzSWdNbE1udHlQUFVkYjhra0FNNjFZcUlDeStjeWZoZC8waDN2?=
- =?utf-8?B?Q3pVaFFLMFVpSlhHb3ppOG1BUFdFb1dHNmhZMkZMY3NOeURta0R1d09GMUNm?=
- =?utf-8?B?QlZ2ZG1JUW5WUlBsRWNEUFRLUEpzQXoxeDhhM055TWFFcEphMVp2RWpKSmhR?=
- =?utf-8?B?blhuekJhZFllbVQ2RVVBc0RMRjZxakFvRVY3RWdCdUdUY2dVdDduem1NVFFo?=
- =?utf-8?B?dWhpTmNSVlJYaWVCS2huenVCbnl4eVFJZnNOSEFJQXNkMzR2aUtKYzVwRXpk?=
- =?utf-8?Q?xQWQCBqBl7hnjBxS8B?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8d723442-dd3f-4595-9499-08df5bafb4b7
-X-MS-Exchange-CrossTenant-AuthSource: DS7PR12MB8371.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 20:03:52.1110 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: T35+dvbIZ/KglzLJmRCVufpJKg1brHrhs9Vhe1YJZQX2ch4Kr/wLtAd6faSCeHBb
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR12MB5982
+Content-Transfer-Encoding: 8bit
+X-Report-Abuse: Please forward a copy of this message, including all headers,
+ to <abuse-report@smtp2go.com>
+Feedback-ID: 755781m:755781aEzQDjJ:755781spEQWyBtaj
+X-smtpcorp-track: 3JwKDeNmXGo6.OmxCx0HKoifa.liTPvwqCvzy
 X-Mailman-Approved-At: Thu, 17 Dec 2026 08:05:58 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -156,40 +61,28 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add a check at the beginning of the function.
+Hi Richard and Alex,
 
-Signed-off-by: Zi Yan <ziy@nvidia.com>
-To: Hugh Dickins <hughd@google.com>
-To: David Hildenbrand <david@kernel.org>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
-Cc: linux-mm@kvack.org
-Cc: linux-kernel@vger.kernel.org
----
- mm/shmem.c | 1 +
- 1 file changed, 1 insertion(+)
+Following up on my report, I have now tested on mainline. The S3 resume
+problem reproduces on mainline without my change, and goes away with it.
 
-diff --git a/mm/shmem.c b/mm/shmem.c
-index e7dad364bc410..b464f6fa4c5d1 100644
---- a/mm/shmem.c
-+++ b/mm/shmem.c
-@@ -1149,6 +1149,7 @@ int shmem_add_to_page_cache(struct folio *folio,
- 	VM_BUG_ON_FOLIO(index != round_down(index, nr), folio);
- 	VM_BUG_ON_FOLIO(!folio_test_locked(folio), folio);
- 	VM_BUG_ON_FOLIO(!folio_test_swapbacked(folio), folio);
-+	VM_WARN_ON_FOLIO(!folio_test_rmappable(folio), folio);
- 
- 	folio_ref_add(folio, nr);
- 	folio->mapping = mapping;
+I built on the latest mainline commit at the time of writing (0c96cc29d540
+(7.4.0-rc7)) plus v5 1/3-3/3, which applied without conflicts. Kernel
+config taken from Ubuntu 26.04's.
 
--- 
-2.53.0
+Without my change, the first S3 resume left the panel stretched. 0x4F1
+reads 0 on the root link and the secondary's AUX does not answer. 12x
+"dpcd_set_link_settings ... failed" plus "enabling link 1 failed: 15". This
+matches what I saw on 7.0.0-48.
 
+With the change from my previous mail, the issue is resolved.
+
+Thanks,
+Garrett
