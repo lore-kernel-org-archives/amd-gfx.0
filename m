@@ -2,100 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FB89606A31D
-	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 22:30:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7141606A31D
+	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 22:44:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=haI1IVmF
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dhpltJFi
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id F0A4A10EF09;
-	Wed, 16 Dec 2026 22:30:40 +0000 (UTC)
-Received: from SN4PR0501CU005.outbound.protection.outlook.com
- (mail-southcentralusazon11011057.outbound.protection.outlook.com
- [40.93.194.57])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 435BE10EF0A
- for <amd-gfx@lists.freedesktop.org>; Wed, 16 Dec 2026 22:30:28 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=wwbDbrKIJ03fN/2LQlG6slRkcMCl1sUvj3zrBv/fHz/U4NQ3w30vswe5zTpWXZ1YjehYnxDtYoXtYV36yyznzbQXKxvDWGuDRxrfxAhHNIlYV9hQOAGgCFueGci+msVMFCat8f0DHjeQfOYmumqG2aeS7o4a4u7ILFe+tI2DP8xTIlRh7mHEpei44+XBCioJHcrHPntMBU0I8hDhfYsk3MnSSpPLwxk06c6QBmxzDfZ9CMW3xtIw3OoY1gGNaprABvEMVRKeVu3AfP355dhG8U7JpOtbubRD6IZSblDJeUv/sRBlCOrYrnJHmreAZ1NCfopyOF7HhSxaMMWNWJ+oPg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=DeewqHIYYOJZnzE8LkLr4I6QJ35Ij0FdMeciYkZIzmA=;
- b=i0kwg06ccHO0p8NmNn1zCZLeajEPr25W7MHtF9rQYVV0llkvUrystZ6PMXssNT6KVNHpIzGTLW6Mo1rrbbmp//x5bMBw/B745g5+NWY0878rDEB5erUPsoyIGkC9clm+DLnYk3WrRR4MXiwVnTJzLLI4Vf+tOPk3dOcWWfpx8Q0RHH60Xra3w7k62mWDpMSSBUJTmQnIj6vLlpFXe0Ai28e+IjiNlXAWWOsAjUyLDfxVYDb3Raw/L/1qpliph8HGn90KdcEkhWFwZNMOFgVz3oN8zrxzUQGgPtI2TFZugR6fQAyJ4/5JsTDy/gM3wuurFGkJEDbNcogtJ/qhDe07Hw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
- dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
- header.from=amd.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=DeewqHIYYOJZnzE8LkLr4I6QJ35Ij0FdMeciYkZIzmA=;
- b=haI1IVmFOZDfrkGGqLqn150s4tygFIABzN49/wZQkJNzUEoHtiRWXwzoz8WmTPSd0ci78eIQDvge8fov4pCjMU/BrFHJ13givxM8wXf1SYbPIjZayxNL+krE8mO8HvSzoJLM6Ziu6j7G/p/jj/GtEXPo38bqGj7y0xvR4E9mTXs=
-Received: from PH7PR10CA0001.namprd10.prod.outlook.com (2603:10b6:510:23d::23)
- by SA5PPFB1A5CE29A.namprd12.prod.outlook.com
- (2603:10b6:80f:fc04::8dc) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Wed, 16 Dec
- 2026 22:30:14 +0000
-Received: from PH5PEPF0000002F.namprd04.prod.outlook.com
- (2603:10b6:510:23d:cafe::84) by PH7PR10CA0001.outlook.office365.com
- (2603:10b6:510:23d::23) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Wed,
- 16 Dec 2026 22:30:14 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com;
- dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
-Received: from satlexmb09.amd.com (165.204.84.17) by
- PH5PEPF0000002F.mail.protection.outlook.com (10.167.243.9) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Wed, 16 Dec 2026 22:30:14 +0000
-Received: from ruijing-dev0.amd.com (10.180.168.240) by satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 16 Dec
- 2026 16:30:11 -0600
-From: Ruijing Dong <ruijing.dong@amd.com>
-To: <amd-gfx@lists.freedesktop.org>
-CC: <Christian.Koenig@amd.com>, <alexander.deucher@amd.com>,
- <leo.liu@amd.com>, <Boyuan.Zhang@amd.com>, <David.Wu3@amd.com>,
- <benjamin.cheng@amd.com>, <yinjie.yao@amd.com>, <ruijing.dong@amd.com>
-Subject: [PATCH v12 7/9] drm/amdgpu: wire NVE into IP discovery
-Date: Wed, 16 Dec 2026 17:29:47 -0500
-Message-ID: <20261216222949.615093-8-ruijing.dong@amd.com>
-X-Mailer: git-send-email 2.55.0.193.g27ea71069a
-In-Reply-To: <20261216222949.615093-1-ruijing.dong@amd.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 478A510EEEB;
+	Wed, 16 Dec 2026 22:44:36 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B752510EEEB
+ for <amd-gfx@lists.freedesktop.org>; Wed, 16 Dec 2026 22:44:29 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id DDD096151E;
+ Wed, 16 Dec 2026 22:44:28 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 819EF1F00936;
+ Wed, 16 Dec 2026 22:44:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797461068;
+ bh=VHL3kBfvNaD+xPyUg4wjPEn1+el/3PtosuBApjF1E9g=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=dhpltJFiy2IlJiRaA2JeEeHSRyidyjBie1hhC2F21ttBOKPMGQApIGgSIb4Viait7
+ yWfbmPCP0LpvOn2//NmUYHbPiwdRp3ba2b0VvTUx2EdB6/vYLIM2kK2sTOXjhuR9EP
+ UI8GlQXxVxE3HTGjFRM0gZjU7JEUvoZ2ABXUnoOKVh5mem9lLJdI1ZdGvnA9cmr7bL
+ iQDOmdpLybFEFucqS8pD9994nUw25/xIVL5FffmhaI1Od2Sgp4/5fpcsLPpXN7AP7f
+ n8tSsxiStnqOXk5H63cDS6gB55zAryQ2IDN5zEaNCUULXEFVkJ+anHomAB9s5Zx3xE
+ pL8sVR1qya47Q==
+Message-ID: <sashiko-outbox-274130@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v12 7/9] drm/amdgpu: wire NVE into IP discovery
+To: "Ruijing Dong" <ruijing.dong@amd.com>, amd-gfx@lists.freedesktop.org
+In-Reply-To: <20261216222949.615093-8-ruijing.dong@amd.com>
 References: <20261216222949.615093-1-ruijing.dong@amd.com>
+ <20261216222949.615093-8-ruijing.dong@amd.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb09.amd.com
- (10.181.42.218)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH5PEPF0000002F:EE_|SA5PPFB1A5CE29A:EE_
-X-MS-Office365-Filtering-Correlation-Id: c9548f0f-4ef5-4116-5375-08df5bc427a0
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|82310400026|36860700016|1800799024|23010399003|376014|56012099006|11063799006|18002099003|22082099003|261009223027099003|261022105027099003|261022075727099003|261026121527099003|261021121427099003|261026140227099003|261028144727099003|261102123227099003|10067099003;
-X-Microsoft-Antispam-Message-Info: 7kfU5D3Df7GmVe2AataUC7p24oiZar3VmzIaMbaLVxRgiJ4Ca+8mwe9alYKlsjRSqGQH9HYeZttJHCDK3sRVUh7iqk98M/4tuJam238L95LjNIeazj2Frhp6HBlu3oOBhV2RDrKs4WzkLIK8s2R2gyrs5yMhHnU0fnJqkMrwXEto7haVmsIAuZIF4jlUFnJw4vr4MLbFdSXgQ/s/Sqx/s0RIwnqTvx4LtG8yont6Ite7WfMH9N8MBbdQvJDgzUH4mdXIsY7dWel4eza8HlwUFAiuAf7TcGBNYZGRpjiGjz0ynw1i2b2awHD3dud734v7vyVoHR1Bo6wDB8YTq1AnOvhUPqVMRcQjPmfwecGc4wEinCp1vw273/tPP5Zr3zAUCg/b5jwzFNEmzwm7vUSexuccN5OOJXAUjhfnbGyuMBvVCv5VF4Vspa8J1ptRBqoebc8GwTsMyMKqBG5UtORjQL9saMKx0JjmCM77d/uxR91GbOPYDB2DHV1uA95Ghp5lfaajuJpTkzpMRA2FqtTNOkSNkjmJ4FIR4Yr6yjudlB+la7cVz5lWCZGoMILZPtQ+
-X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:satlexmb09.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(82310400026)(36860700016)(1800799024)(23010399003)(376014)(56012099006)(11063799006)(18002099003)(22082099003)(261009223027099003)(261022105027099003)(261022075727099003)(261026121527099003)(261021121427099003)(261026140227099003)(261028144727099003)(261102123227099003)(10067099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: eFic6RzimLw0zgTkfPX2YK9Njs8VZGggp38ACE9NZOmzV0jXIiDyDjYWgSTGJ/L2ruRA8U+YJRtPBB9QlHcYLn99S1ByS6KMG+yHqvkjLlpIxFJK5JGQPhtdKBYENYlPDWx7LYpxtYax5JapyQI+8OA0CJsSAhlnGF4uIxc+ip2FiatZZszCYwXbIz9RcWTiQz6noTj+PnXdhCgDCddxhCB/jQOxOFt9cv59zYZUgJQHAC5vJWYdx+1MEYK/ZlOHzcKT3rI7nxIod7LeEMpEkyj4OUS14dwnmKIqD9AR/LCc8nYKirG0e/K9WpoLXCHjs4uEYlwDpKWZ7U+KyQhjkLHL8xBhVLujfdAtZ2m0164dBR7aJD1mKH/kRYFN4nVX2DVl9Ied9GZtYolXqKla1IwCLDcGv+NH9M5ShUWGA0v6byILB4VrLqwSklU5baKe
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 22:30:14.5294 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: c9548f0f-4ef5-4116-5375-08df5bc427a0
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
- Helo=[satlexmb09.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: PH5PEPF0000002F.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA5PPFB1A5CE29A
+Date: Wed, 16 Dec 2026 22:44:28 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -105,120 +48,97 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Detect the NVE hardware id during IP discovery, count NVE instances,
-and add the NVE v0.5 IP block for the detected IP version.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] drm/amdgpu: NVE resets race with debugfs IB tests and sched
+  wqueue
+--
 
-Reviewed-by: Benjamin Cheng <benjamin.cheng@amd.com>
-Signed-off-by: David (Ming Qiang) Wu <David.Wu3@amd.com>
-Signed-off-by: Ruijing Dong <ruijing.dong@amd.com>
----
-v8:
-- add Reviewed-by
-- nve_v0_5.h now only declares the IP blocks: patch 6 moves the
-  firmware interface definitions to nve_v0_5_fw_if.h (Ben)
-v2:
-- drop the instance mask; no instance on an unknown version
+commit 2741bb7a41be64ea2cbcdb47dac2ac7c84b98af3
+Author: Ruijing Dong <ruijing.dong@amd.com>
 
- drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c | 43 +++++++++++++++++++
- 1 file changed, 43 insertions(+)
+drm/amdgpu: wire NVE into IP discovery
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c
-index fa734ace703b..9972806aed85 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c
-@@ -132,6 +132,7 @@
- #include "jpeg_v5_0_1.h"
- #include "jpeg_v5_0_2.h"
- #include "jpeg_v5_3_0.h"
-+#include "nve_v0_5.h"
- 
- #include "amdgpu_ras_mgr.h"
- 
-@@ -264,6 +265,7 @@ static const char *hw_id_names[HW_ID_MAX] = {
- 	[UMSCH_HWID]		= "UMSCH",
- 	[ATU_HWID]		= "ATU",
- 	[AIGC_HWID]		= "AIGC",
-+	[NVE_HWID]		= "NVE",
- };
- 
- static int hw_id_map[MAX_HWIP] = {
-@@ -297,6 +299,7 @@ static int hw_id_map[MAX_HWIP] = {
- 	[UMSCH_HWIP]	= UMSCH_HWID,
- 	[ISP_HWIP]	= ISP_HWID,
- 	[ATU_HWIP]	= ATU_HWID,
-+	[NVE_HWIP]	= NVE_HWID,
- };
- 
- static u32 amdgpu_discovery_get_config_memsize(struct amdgpu_device *adev)
-@@ -1958,6 +1961,17 @@ static int amdgpu_discovery_reg_base_init(struct amdgpu_device *adev)
- 						AMDGPU_MAX_LSDMA_INSTANCES);
- 			}
- 
-+			if (le16_to_cpu(ip->hw_id) == NVE_HWID) {
-+				if (adev->nve.num_inst <
-+				    AMDGPU_MAX_NVE_INSTANCES) {
-+					adev->nve.num_inst++;
-+				} else {
-+					dev_err(adev->dev, "Too many NVE instances: %d vs %d\n",
-+						adev->nve.num_inst + 1,
-+						AMDGPU_MAX_NVE_INSTANCES);
-+				}
-+			}
-+
- 			if (le16_to_cpu(ip->hw_id) == SDMA0_HWID ||
- 			    le16_to_cpu(ip->hw_id) == SDMA1_HWID ||
- 			    le16_to_cpu(ip->hw_id) == SDMA2_HWID ||
-@@ -3486,6 +3500,30 @@ static int amdgpu_discovery_set_ualink_ip_blocks(struct amdgpu_device *adev)
- 	return 0;
- }
- 
-+static int amdgpu_discovery_set_nve_ip_blocks(struct amdgpu_device *adev)
-+{
-+	u32 ver = amdgpu_ip_version(adev, NVE_HWIP, 0);
-+
-+	switch (ver) {
-+	case IP_VERSION(0, 5, 0):
-+		amdgpu_device_ip_block_add(adev, &nve_v0_5_0_ip_block);
-+		break;
-+	case IP_VERSION(0, 5, 1):
-+		amdgpu_device_ip_block_add(adev, &nve_v0_5_1_ip_block);
-+		break;
-+	case 0:
-+		/* NVE not present on this ASIC */
-+		break;
-+	default:
-+		dev_warn(adev->dev,
-+			 "unknown nve ip version 0x%x, skipping\n", ver);
-+		adev->nve.num_inst = 0;
-+		break;
-+	}
-+
-+	return 0;
-+}
-+
- int amdgpu_discovery_set_ip_blocks(struct amdgpu_device *adev)
- {
- 	int r;
-@@ -4162,6 +4200,11 @@ int amdgpu_discovery_set_ip_blocks(struct amdgpu_device *adev)
- 	r = amdgpu_discovery_set_ualink_ip_blocks(adev);
- 	if (r)
- 		return r;
-+
-+	r = amdgpu_discovery_set_nve_ip_blocks(adev);
-+	if (r)
-+		return r;
-+
- 	return 0;
- }
- 
--- 
-2.55.0.193.g27ea71069a
+This commit registers the NVE hardware ID in IP discovery, counts NVE
+instances, and adds the NVE v0.5.0 and v0.5.1 IP blocks.
 
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c b/drivers/gpu/=
+drm/amd/amdgpu/amdgpu_discovery.c
+> index fa734ace703b6..9972806aed852 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c
+
+[ ... ]
+
+> @@ -3486,6 +3500,30 @@ static int amdgpu_discovery_set_ualink_ip_blocks(s=
+truct amdgpu_device *adev)
+>  	return 0;
+>  }
+> =20
+> +static int amdgpu_discovery_set_nve_ip_blocks(struct amdgpu_device *adev)
+> +{
+> +	u32 ver =3D amdgpu_ip_version(adev, NVE_HWIP, 0);
+> +
+> +	switch (ver) {
+> +	case IP_VERSION(0, 5, 0):
+> +		amdgpu_device_ip_block_add(adev, &nve_v0_5_0_ip_block);
+> +		break;
+> +	case IP_VERSION(0, 5, 1):
+> +		amdgpu_device_ip_block_add(adev, &nve_v0_5_1_ip_block);
+> +		break;
+
+[Severity: Medium]
+Can NVE ring resets race with debugfs IB tests once these IP blocks are
+wired in?
+
+amdgpu_debugfs_test_ib_show() holds adev->reset_domain->sem for writing
+and calls drm_sched_wqueue_stop(), which does not cancel work_tdr.  Since
+neither amdgpu_job_timedout() nor amdgpu_nve_ring_reset() takes
+reset_domain->sem, an NVE timeout reset can race with a direct IB test:
+
+CPU0                                    CPU1
+amdgpu_debugfs_test_ib_show()           amdgpu_job_timedout()
+  down_write(&reset_domain->sem)          amdgpu_nve_ring_reset()
+  drm_sched_wqueue_stop()                   nve_v0_5_reset_queue()
+  amdgpu_ib_ring_tests()
+    amdgpu_nve_ring_begin_use()
+      atomic_inc(&submit_cnt[q])
+      /* queues_up & BIT(q): fast path */
+                                              queues_up &=3D ~BIT(q)
+                                              /* no smp_mb/drain */
+                                              nve_reset_engine()
+    amdgpu_ib_schedule()                      nve_v0_5_init_ring_ctx()
+      /* writes ring & doorbell */              <-- concurrent corruption
+
+Neither nve_v0_5_reset_queue() nor nve_v0_5_reset_instance() issues
+smp_mb() or drains vinst->submit_cnt[] (unlike amdgpu_nve_idle_release())
+before resetting hardware and reinitializing the ring context, so an
+in-flight direct IB test can corrupt ring state and ring the doorbell.
+
+Both reset paths also reopen the lockless fast path (vinst->gated and
+vinst->queues_up) before nve_v0_5_validate_queue(), allowing a concurrent
+IB test to run amdgpu_ib_schedule() on the same ring and potentially fail
+the test, permanently clearing ring->sched.ready.
+
+Because drm_sched_wqueue_stop() and drm_sched_wqueue_start() toggle a
+non-refcounted pause_submit flag, the IB test and NVE reset can also
+unpark each other's stopped schedulers mid-reset or after a failed
+nve_v0_5_reset_instance().
+
+Finally, MMIO accesses during NVE reset while amdgpu_debugfs_test_ib_show()
+holds reset_domain->sem for writing hit
+lockdep_assert_held(&adev->reset_domain->sem) in
+amdgpu_device_skip_hw_access().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216222949.6150=
+93-1-ruijing.dong@amd.com?part=3D7
