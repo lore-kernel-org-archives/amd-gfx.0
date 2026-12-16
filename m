@@ -2,175 +2,51 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F640606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68883606A32D
 	for <amd-gfx@archiver.kernel.org>; Thu, 17 Dec 2026 08:06:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=iMdgTZsI
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=e05yEJ/j
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0D958112D8A;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6885C112D91;
 	Thu, 17 Dec 2026 08:06:00 +0000 (UTC)
-Received: from PH8PR06CU001.outbound.protection.outlook.com
- (mail-westus3azon11012036.outbound.protection.outlook.com [40.107.209.36])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8124F10EE8D;
- Wed, 16 Dec 2026 20:03:30 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=UXB3zNwbq0oCZ31mXYO0S70oR3GpKmjtaA1kqA9bUIxsw0wpBx0lUddcYRgwkrbRhhXjwBFmPAbVcuS/0FQSXXtvSLZU03KlRU5qp7ozMigr3MKiRPEWPaQrPhyIPk0BAWlLZbDTL66uY/8qFbSxqIqplNwh6ihj44ghay0fdgBvQ475ZAqOgfyopTcN0FKap37pVuyqK7CAZ9DadpDSsCx12rt0VWTn+UsKbYLfh6ZVOPkkD5J+G0b5+32TFqqZszu2otSSihYCNo24w+4DPfTKYblxDC7WFJdNSPzARiCaJEyAEOaa91786r06XF3i8MET+FjjB9yPutPtz3BRAA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=/guRu9+Yt8CHKxa3oPiJIwvLE6IiyiYUSFInG3sXwmc=;
- b=gFwyzEdtl39dEDSqmZX+yGVA1bZZeUDizPR58cW9TEuOsd+wiffa7wGIKTRsH3sZunH5Ol+BDVZadBB0RLT/exAu3853lX4ywG05WneLqGy8OrSZgxeFtreXFnjp5G/phoOE449bkvj1Wb/GsFjmRw4EZlTyi9U3SlplQ/HHGWuFscCcHb5G5wQC5u/MhepdLeZDGzPl6x6yRBObxXvczm9sYsvOp26G8yKd+eg1vVmHx/A4iE3t28lZdHXeMlvq07hdj3Jl1JZkY3RbcZfvUihlz4UMKjCD/SN8MHnxobg3pzSNoa5NJkD8ftJ1mFXqRe3K/oW/98J+jtznMkOUQg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=/guRu9+Yt8CHKxa3oPiJIwvLE6IiyiYUSFInG3sXwmc=;
- b=iMdgTZsIv9YKq61AILsZXWZkIgl++tOJzkK/IfVQjQUb35yFdBofL9iq/ayc2xrqi+UYOrpKVY1E/dScquuRPNd2mwduWkUmWpBSMte0QB3eeZ7XFVC5REZHyo48MNxz1z2rXKPnmPjFP62XqA0bGmk24LDMs46MULrE7iyBzt+NNvwifgdyg0iTky0W4eiGGCHbKByiwA7lV2l4bI7cb94lqKZU+s4pd7F0iVxZPSvlgygRpn6rRS4rt/kooqY2pcasFLdO9wNepjUpkoQXbrhW9AYDGmjh5kPAnh0FlVZg07IfcPJ1imVFjQ+8xpp/YoCFxIqqPR5EInHKJI52pA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from DS7PR12MB8371.namprd12.prod.outlook.com (2603:10b6:8:e9::18) by
- DS7PR12MB5982.namprd12.prod.outlook.com (2603:10b6:8:7d::12) with
- Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.9; Wed, 16 Dec 2026 20:03:05 +0000
-Received: from DS7PR12MB8371.namprd12.prod.outlook.com
- ([fe80::23d7:9e07:1de8:d80a]) by DS7PR12MB8371.namprd12.prod.outlook.com
- ([fe80::23d7:9e07:1de8:d80a%6]) with mapi id 15.21.0709.015; Wed, 16 Dec 2026
- 20:03:04 +0000
-From: Zi Yan <ziy@nvidia.com>
-Subject: [PATCH for 7.6 00/26] Use PG_folio to identify rmappable folios
- and their pages
-Date: Wed, 16 Dec 2026 15:02:51 -0500
-Message-Id: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/y2NUQ6CMBBEr9LstzXdRorhKoYQpFtcQyhuwZgQ7
- m4RPyfz5s0KiYQpQaVWEHpz4jjmgCcF3aMde9LscwZrrEODqFvvm6lvQhw4als4T+FqLqVByJN
- JKPDnp7tBiKLKs4P6KNJyf1I377I/KvRa8uF88PW2fQGRr1gijgAAAA==
-X-Change-ID: 20261011-add_pg_folio-256def804701
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
- Michal Hocko <mhocko@suse.com>, Johannes Weiner <hannes@cmpxchg.org>, 
- "Matthew Wilcox (Oracle)" <willy@infradead.org>, 
- Hugh Dickins <hughd@google.com>, Muchun Song <muchun.song@linux.dev>, 
- Oscar Salvador <osalvador@suse.de>, Alistair Popple <apopple@nvidia.com>, 
- Balbir Singh <balbirs@nvidia.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, Barry Song <baohua@kernel.org>, 
- Brendan Jackman <brendan.jackman@linux.dev>, 
- Byungchul Park <byungchul@sk.com>, Dev Jain <dev.jain@arm.com>, 
- Gregory Price <gourry@gourry.net>, Harry Yoo <harry@kernel.org>, 
- Jann Horn <jannh@google.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
- Kiryl Shutsemau <kas@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
- Matthew Brost <matthew.brost@intel.com>, Nico Pache <nico.pache@linux.dev>, 
- Pedro Falcato <pfalcato@suse.de>, Rakie Kim <rakie.kim@sk.com>, 
- Rik van Riel <riel@surriel.com>, Ryan Roberts <ryan.roberts@arm.com>, 
- Usama Arif <usama.arif@linux.dev>, 
- Ying Huang <ying.huang@linux.alibaba.com>, linux-mm@kvack.org, 
- linux-kernel@vger.kernel.org, kexec@lists.infradead.org, 
- dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org, 
- linux-btrfs@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
- kvm@vger.kernel.org, amd-gfx@lists.freedesktop.org, 
- linux-cxl@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
- nvdimm@lists.linux.dev, linux-mips@vger.kernel.org, 
- linux-sh@vger.kernel.org, linux-doc@vger.kernel.org, 
- Zi Yan <ziy@nvidia.com>, Phillip Lougher <phillip@squashfs.org.uk>, 
- Pratyush Yadav <pratyush@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>, 
- David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>, 
- Madhavan Srinivasan <maddy@linux.ibm.com>, 
- Felix Kuehling <Felix.Kuehling@amd.com>, 
- Alex Deucher <alexander.deucher@amd.com>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Nicholas Piggin <npiggin@gmail.com>, Michael Ellerman <mpe@ellerman.id.au>, 
- "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, 
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
- Shrikanth Hegde <sshegde@linux.ibm.com>, Dan Williams <djbw@kernel.org>, 
- Alexander Viro <viro@zeniv.linux.org.uk>, 
- Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, 
- Vishal Verma <vishal.l.verma@intel.com>, Dave Jiang <dave.jiang@intel.com>, 
- Alison Schofield <alison.schofield@intel.com>, 
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
- Yoshinori Sato <ysato@users.sourceforge.jp>, Rich Felker <dalias@libc.org>, 
- John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, Pasha Tatashin <tatashin@kernel.org>, 
- Lyude Paul <lyude.paul@maintainer.cc>
-X-Mailer: b4 0.16.0
-X-ClientProxiedBy: YQZPR01CA0080.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:c01:84::20) To DS7PR12MB8371.namprd12.prod.outlook.com
- (2603:10b6:8:e9::18)
+Received: from mail-106109.protonmail.ch (mail-106109.protonmail.ch
+ [79.135.106.109])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B4A2910E982
+ for <amd-gfx@lists.freedesktop.org>; Wed, 16 Dec 2026 15:02:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+ s=protonmail3; t=1797433317; x=1797692517;
+ bh=P34mBN21DZ5j2EkpKVMBMtNZXu3ltx8C/8tcMsxuawI=;
+ h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+ Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+ Message-ID:BIMI-Selector;
+ b=e05yEJ/jUs0Px5L2ez4SQxYO/Fu6/Enj3lPGUrHHZgoYaOc4WRMLSQPVe7gfTAswE
+ rc91neCUOKd7fvPV4fUej1w7BxW0jAJNL+ueIgvfZFSusiyAh0VSecgTCut1pndn6l
+ ubXYyjt4obYqP1WJG8Iw7aQSRClG2jrmeGR9JAKjZXh5+PjnSn4NUkD/mah4H2I/HS
+ o0S5OcT2T9JvEqoTl1iR4mb9GFVrdni34aFCsenaY8zVrHCZJM3SGyHSVE14oqihh9
+ kxT93ObLNincP3IIhWUXRyVTlZtxQZlxDNzusdp1GDKWGmmAZOPv2Bn07UNC2aTnUn
+ Yfp3em9MZhQ6A==
+Date: Wed, 16 Dec 2026 15:01:48 +0000
+To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
+ Rodrigo Siqueira <siqueira@igalia.com>,
+ Alex Deucher <alexander.deucher@amd.com>,
+ =?utf-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+From: Ali Burak Sert <lckt0@protonmail.com>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, Ali Burak Sert <lckt0@protonmail.com>,
+ stable@vger.kernel.org, Nicholas Kazlauskas <nicholas.kazlauskas@amd.com>
+Subject: [PATCH 1/2] drm/amd/display: Bound DMUB waits when disable_timeout is
+ set
+Message-ID: <20261216-dmub-bound-waits-v1-1-535d96192bb2@protonmail.com>
+In-Reply-To: <20261216-dmub-bound-waits-v1-0-535d96192bb2@protonmail.com>
+References: <20261216-dmub-bound-waits-v1-0-535d96192bb2@protonmail.com>
+Feedback-ID: 43716506:user:proton
+X-Pm-Message-ID: 0e0fd11835882b3a971c3996963f692c184bcdc5
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS7PR12MB8371:EE_|DS7PR12MB5982:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5b338def-fb7c-48bb-4c80-08df5baf9846
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|7416014|1800799024|366016|23010399003|18002099003|261026121527099003|10067099003|261021123027099003|261102123227099003|261021121427099003|261022105027099003|261009221727099003|261009223027099003|261009221227099003|261009223327099003|261009220027099003|261026140227099003|261022075727099003|261028144727099003|261022115727099003|261022113327099003|6133799003|56012099006|11063799006;
-X-Microsoft-Antispam-Message-Info: 0l1SopjJOg2J0ZjetoQ1Yd3wkdZ4uRK90Ok6sKnVlocgF378CjHn6k/VphfxcxIU2mvwa56D41X3QV724PTQEmFoAY7TPv272/WBWqMpQ9za2a6tiC1XWDMduHe7ik5j+eROehdGPle9E6uLH0xZhCyZpTTbzSye5sqMzaCD7tSKN/QxNyN7dNr+sO91dJSoz0/cXu3OC4BAbr/EhmFeBnQWGYsRone5enIOzvfj/BldQPVXQVBXBr7A8ad8CQ0iiCCoUk3+ElNI/YqOXsRO3oEjzKvidNEy9ffw4jFtMQnG83f/S5yc4wZPhR5sBvRccOfZwMK0nGe279833L4NYCLo8StcuujktIfgdvUrLhxnDFaoiX1TakhHA/CdSIbA/wKRZQbofqNHVGJoJUHTgAJes1NX1mNy/z2zCtKYHxbAD9Nw0ykN+TqMM725JgSZAze5Wg3P96QFdKpNrInL2MOrjeS5dRk80uKYvJvtke9VDuy+cBxEJcp6k+sGqCdnUwKPx863pCp0Bv1fyqWyGIuYb6vgQbxKnKBkxItW4xhvrkbl24RjwD7TQ9cLptFLQizkGbi8VDJMedYD+6T3l+Pm7n2pGm/Zxr5s9gUzrvIAxMvEWAcB3tp40Yiw3WZV+q0V+dHkqXAGYeXwfs/31rEtqHnwcL1w73ufJ285vBM=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:DS7PR12MB8371.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(376014)(7416014)(1800799024)(366016)(23010399003)(18002099003)(261026121527099003)(10067099003)(261021123027099003)(261102123227099003)(261021121427099003)(261022105027099003)(261009221727099003)(261009223027099003)(261009221227099003)(261009223327099003)(261009220027099003)(261026140227099003)(261022075727099003)(261028144727099003)(261022115727099003)(261022113327099003)(6133799003)(56012099006)(11063799006);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?K2c0YmpwVmVqencxK2kwQ09mUDRkMEkwUWJuQmZteS9JUHBBUW0vbFVIcm5U?=
- =?utf-8?B?cng4eXM2ZnZyYnNSclBidjI5cVNmcFVqTnJpMWxmM1N6N1pjRHpUREJNWTRZ?=
- =?utf-8?B?WDJXTlNaRFJKNE5pSDFCS0VhQWk5WVVKZEkvZUZzZ0dZa3dCL1hkMUNYMmY2?=
- =?utf-8?B?aWE1eGRFNDFndlZBOWtHNFRhMi8wdjNQNnNRSjRHMzZWL3FZTlc5aWJrRTlE?=
- =?utf-8?B?bXF0c2tPOXVlbGJpZWdzN0M1WDdpb203QlRUVGZLdXRpbGtSZGlOdmx1VzJO?=
- =?utf-8?B?M1BqYUdWazArYy9JWUZIS2I2cW5WaWNkVlBmK2oySEhOYnNESFZEZzl0cnV5?=
- =?utf-8?B?akV6NjkyaVN3OUVYWG14cjNBb1JjMXpuT3FVVm9udDVJSm50SnBHTnlveW9J?=
- =?utf-8?B?UzVmcEdLOU1KT2NhS2liakd5ZXlMOEF4VDBsTzNqeWVReEo0cjRnbTVlODhK?=
- =?utf-8?B?dG90SXFCMEZJTGljc2h0bWRtd0dzTHNOUXpidEdKaU9DOEVIb2pqSWNGZk95?=
- =?utf-8?B?RnJIWk00R0VnRkdzRnE2WGlTYWVCckVsZEVqSnJZSWlUQUhwTnk0Sk1HcHhI?=
- =?utf-8?B?bUxpM2tYYjZSNmFkRCt3R09HbDBZbXphcmtEd2V1NWtubktkZDJhdnFOeDN4?=
- =?utf-8?B?YitCQWJnMzJ6YmhxS0RKeU9YcnBMeEM0UW5Lb1dsYThMRTdGN3VXNjg4aTNt?=
- =?utf-8?B?dXlBaGpoWUd6MkwvUEdERm5NRDFVM3ZjVE1vVFNVRUZKdnNlU1I5R3BVZWdT?=
- =?utf-8?B?REZESWJYV1QxV1RON0ZzcThJUmMxdGFLYTdURFZGZjVzTzlPc2F1RmJZWUw2?=
- =?utf-8?B?TUl5TnRNNWpLdmxtbmNIZnovTUNsYjJ2MURJY3FMeVR0Vm1BSjBmL1BTa214?=
- =?utf-8?B?TGszVlJydGJzY0F3NDM5QzAxa0h0VXVBQWY2ZHhERUhOYWh4RG5pcFRaNjBV?=
- =?utf-8?B?bnBNK2E2U3FISVpVNjZjdHRUSzlBa3VtQkxSVnNITmM2WERCa0VoelVIdkwr?=
- =?utf-8?B?YlVBeE5GVWpvbzVPNGpraEMvWW4yQ1luV0cvSFZpTTNKSnpzNVUwTmNLSkY4?=
- =?utf-8?B?dFFpN3BvbzFlRXE2TXRaUDNINllXVDFQZ3F3Zjlwb3Mwb0RUd3UwN2pyVVQr?=
- =?utf-8?B?ZjZtOTM5VzdoSEtVVHQ3cjQ1WkY3eE9ZWDNFOUtxWitJYXZRQTNibzR5ei9w?=
- =?utf-8?B?YWFTYWRhL0dhUzdLZzhkNlJtN1FLRXhyVTJ6OXJ2cVpKamJ6MmlwbzVQYjI4?=
- =?utf-8?B?SWprVUpteC8xdzB0WnMwYnVEeWZTQzJoTW9QSklkOUVUOEcxN1l3U1J3dFBn?=
- =?utf-8?B?bmVIUmkyV2lmOU5vdUVZN2dZNEpqRmp2TCtmTWk0VzZLYTY4dWo5TnV5MC9C?=
- =?utf-8?B?dGNtT0hCaEdkMm5lQ3UzNzQwNklRTCtIRDdKZS9DR3FqMEQwU0MrNjZjM0oy?=
- =?utf-8?B?clZyTmZ5ZEVyYUhqUngwbllGMTA5VVVhV2NuZUgzZEZ2TjAvcURYYit4dHBM?=
- =?utf-8?B?ZXM2d3NOYWk2Wm9QWE1SZUlGUkVDTkp2MVBiamFDS2dxR1I4SC9veUlYZVJ4?=
- =?utf-8?B?bjRRSUpWakMwWXNOeTczSUp3V1MvS1Joa3NzVG5JUi9OZ1BCOWsvU1UrZmlk?=
- =?utf-8?B?SHNZVUxYWlppMlRBejVpRDhhUlNpSndBNGxyMGsrN08rRmhLZGt6bmtCL1d6?=
- =?utf-8?B?M2dVRDhJRTdTNGI0RzV3dXE4azNTSi9rUzF4c0U1K3ZGMFN1MW1aZlFBemF4?=
- =?utf-8?B?SUlGTlp5bzVic0dEZllWQjNZZFMvWGl5UXJ3VmZTczBxMlVkREx4VDY1dUxi?=
- =?utf-8?B?OFFnTXNpT2Y1S2V3REV6Vkt2V0c3eVhlNUY1UjF6eE9HV05Tc1F0R3ZCeDdO?=
- =?utf-8?B?c0pHQnFjWXZMNGtxRmhRVXZZeGFhT3FneVRjRmRhYmxWUm5tL2hQL1lUcklB?=
- =?utf-8?B?QStPWW1kVmdKcWtIYXZaQmh0dmZNdHJob2ZxSUNDOUp0Qm5hQVJPaFBMejM0?=
- =?utf-8?B?RldQRE00enh5WnVvQ0ZEZlJ6NnhvQ0pTa0dyMVljTEFKNG4zcmViU1Q2WGk5?=
- =?utf-8?B?YWtBUHJ2c0E4NXp2MEZYVFhOT2JEblJnNm1JZmdhRG1WSTJRYTN1U1JyN1pm?=
- =?utf-8?B?TEJzU1hDS3lYRTlLK3d2YnI0MW0zdGg5T1lZelJXeVlYcllaMnV2VGhkME9k?=
- =?utf-8?B?eHFPcTRBVnFxNTJwV3pxVFRBOUxLMk9JVFI2SjZBbGROYTJXMHlCcC9IY3JS?=
- =?utf-8?B?VFZ1QldrZ21RTFNMTER3VW1DNFRzNzJHRFhwQzZBYzZYM21ldWhqR0lXNThn?=
- =?utf-8?Q?wLqBGqpCh/FcrSqY+q?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5b338def-fb7c-48bb-4c80-08df5baf9846
-X-MS-Exchange-CrossTenant-AuthSource: DS7PR12MB8371.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 20:03:04.6814 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 0SgfKfKRLQWdsEMAl9gjAp+SCpRQTH9inBCto9BJeQTRevkCr1fVpxdRJOOtJ78B
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR12MB5982
-X-Mailman-Approved-At: Thu, 17 Dec 2026 08:05:58 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Mailman-Approved-At: Thu, 17 Dec 2026 08:05:59 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -181,276 +57,261 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series uses the PG_folio page flag (reserved by commit b26c65bedbff4
-"mm/page-flags: remove PG_private") to identify pages belonging to
-non-hugetlb rmappable folios, and stops calling into rmap for user-mapped
-non-folio pages (e.g., driver buffers mapped via vm_insert*(),
-remap_vmalloc_range*(), or driver ->fault(), and vDSO).
+[Why]
+Commit 7c70e60fbf4b ("drm/amd/display: Disable DMCUB timeout for DCN35")
+made the DMUB waits in dc_dmub_srv.c retry until DMCUB answers, because
+continuing after a timeout could race with IPS and touch DCN while it is
+not accessible. The flag is now set for DCN 3.5, 3.6, 4.2 and 4.2b.
 
-It is on top of mm-next-2026-12-16.
+The retries have no upper bound. If DMCUB stops responding instead of
+merely being slow, the loop never exits: the per-call timeout is never
+honoured and the error handling below each loop (DC_ERROR(),
+dc_dmub_srv_log_timeouts(), dc_dmub_srv_handle_failure()) is never
+reached. The waits affected are the ones in
+dc_dmub_srv_wait_for_pending(), dc_dmub_srv_reg_cmd_list_queue_execute(),
+dc_dmub_srv_fb_cmd_list_queue_execute(), dc_dmub_srv_wait_for_idle() and
+dc_dmub_srv_is_hw_pwr_up().
 
-It is almost the end of the year, but I would like to push this out, so
-that people are aware of the fundamental changes in MM.
+The original commit assumed the waits only run at low interrupt levels.
+That is no longer true. On an ASUS ROG Zephyrus G14 (GA403, Ryzen AI 9
+465, Radeon 880M, DCN 3.5) running 7.1 and 7.2 kernels, the full system
+froze four times in ten days:
 
-Happy New Year! :)
+ - dc_dmub_srv_wait_for_idle(), reached from dcn20_pipe_control_lock() ->
+   dmub_hw_lock_mgr_cmd(), spun for at least 1228 seconds in state R
+   while holding the DC lock. The hung task detector reported a
+   backlight writer blocked behind that lock four times, always on the
+   same kworker. No DMUB error was logged, because the loop never exited.
 
-Background and design
-=====================
+ - The same wait, reached from amdgpu_dm_crtc_vblank_control_worker() ->
+   dmub_psr_enable() with interrupts disabled, triggered the NMI hard
+   lockup detector. The stuck CPU stopped acknowledging TLB shootdown
+   IPIs. Within 37 seconds, 27 soft lockups were reported across 15 CPUs
+   and the machine had to be power cycled.
 
-User-mapped driver/kernel pages have no anon_vma or page-cache mapping for
-reverse-mapping walks; calling into rmap only maintains mapcount,
-NR_FILE_MAPPED, and per-folio mlock state while preventing enforcing
-rmappable-folio invariants in rmap (see the TODO in
-__folio_rmap_sanity_checks() in the base tree).
+Waiting forever does not avoid the hang the original commit was
+preventing. It replaces a possible display hang with a certain hang of
+the whole machine, and it hides the problem because nothing is logged.
 
-For ordinary buddy-allocated folios, PG_folio is set at allocation time in
-page_rmappable_folio() on every page of a non-hugetlb rmappable folio
-before the folio is unfrozen, and cleared in __free_pages_prepare() before
-returning the pages to the buddy allocator. Restored memfd-LUO folios and
-ZONE_DEVICE folios (device-private/coherent, fsdax, devdax) set PG_folio
-in their respective initialization paths. Hugetlb folios keep their own
-rmap paths and do not set PG_folio.
+[How]
+Keep retrying while DMCUB is busy, but stop after a fixed time budget of
+2 seconds. After that, return through the existing failure path.
 
-Setting PG_folio per page aligns with the per-page memdesc direction,
-where each page will carry its own type.
+The budget is measured in time, not in retries, because the call sites
+pass different per-call timeouts (100 ms by default, 500 ms for the
+hardware power-up wait, and caller-provided values through
+dc_dmub_srv_cmd_list_queue_execute_timeout()). 2 seconds is 20 times the
+default timeout, so the slow responses that the original commit was
+written for are still waited out. It is also well below the 10 second
+hard lockup threshold for the waits that run with interrupts disabled.
 
-Overview
-========
+dc_dmub_srv_is_hw_pwr_up() had a separate unbounded branch. It now uses
+the same bounded retry, and a failure is reported through its existing
+DC_ERROR() and false return value.
 
-1. Preparation (patches 1-12):
-   - Mark folios rmappable before unfreezing them in the folio allocators.
-   - Allocate or initialize folios directly in:
-       a) NOMMU ramfs (via alloc_folio_pages_exact()),
-       b) SquashFS bio reads,
-       c) KHO/memfd-LUO restored folios (standalone fix),
-       d) nouveau and test_hmm migration destinations,
-       e) Btrfs extent buffers, and
-       f) device-private order-0 callers (folding zone_device_page_init()
-          into zone_device_folio_init()).
-   - Allocate the huge zero folio and movable_ops migration destinations
-     without marking them rmappable.
+When disable_timeout is not set, behaviour does not change. When DMCUB
+responds normally, behaviour does not change either: each loop exits on
+its first iteration.
 
-2. Mark rmappable folios and remove PG_large_rmappable (patches 13-18):
-   - Add PG_folio helpers and set PG_folio per-page in
-     page_rmappable_folio() and folio splitting.
-   - Set PG_folio on device-private/coherent, fsdax, and devdax pages,
-     introducing PGMAP_FOLIO-keyed shared vmemmap tail templates so
-     unmarked compound MEMORY_DEVICE_GENERIC users (e.g., mshv_vtl) keep
-     PG_folio clear on shared tails.
-   - Remove PG_large_rmappable, switching readers to
-     folio_test_rmappable().
+This patch does not fix whatever causes DMCUB to stop responding. It
+makes that condition visible and recoverable instead of fatal.
 
-3. Skip rmap for non-rmappable user-mapped pages and update docs
-   (patches 19-23):
-   - Add folio_maybe_mapped() and convert MIPS and SH aliasing D-cache
-     helpers (flushing the kernel alias in MIPS copy_user_highpage() on
-     aliasing caches when PG_dcache_dirty is clear for untracked non-zero
-     sources).
-   - Gate rmap add, dup, and remove on folio_test_rmappable() while
-     preserving refcounts, RSS, and dirty-PTE *force_flush; skip per-folio
-     mlock/munlock on non-rmappable pages; return false for
-     PM_MMAP_EXCLUSIVE; and fall back to PTEs in do_set_pmd().
-   - Document the procfs and pagemap behavior.
-
-4. Add debug assertions (patches 24-26):
-   - Replace the __folio_rmap_sanity_checks() TODO with head and
-     first/last subpage PG_folio checks, and assert PG_folio (or hugetlb
-     where applicable) in folio_add_new_anon_rmap(),
-     folio_move_anon_rmap(), rmap_walk(), and rmap_walk_locked().
-   - Assert rmappability in __filemap_add_folio() (allowing hugetlb) and
-     shmem_add_to_page_cache().
-
-User-visible changes
-====================
-
-Non-rmappable user-mapped pages keep refcounts, RSS (RssFile/RssShmem),
-and VMA-level mlock accounting (VM_LOCKED / mm->locked_vm), but no longer
-participate in rmap mapcount, NR_FILE_MAPPED, or per-folio mlock/munlock:
-
-- /proc/meminfo (Mapped), /proc/vmstat (nr_mapped), and memcg
-  file_mapped/mapped_file no longer include them.
-- /proc/PID/smaps and smaps_rollup: Rss is unchanged; shared non-rmappable
-  pages (such as [vdso]) are accounted as Private_* and contribute their
-  full (undivided) size to Pss.
-- /proc/kpagecount reports 0, /proc/kpageflags clears KPF_MMAP,
-  /proc/PID/pagemap clears bit 56 (PM_MMAP_EXCLUSIVE), and
-  /proc/PID/numa_maps omits them from mapmax=.
-- With CONFIG_TRANSPARENT_HUGEPAGE=y, removing PG_large_rmappable causes
-  hwpoison-inject debugfs (hwpoison_filter()) to treat compound
-  fsdax/devdax folios as KPF_THP (/proc/kpageflags still skips
-  ZONE_DEVICE).
-- For some multiply-mapped driver pages, losing mapcount-based sharing
-  information can change move_pages() per-page status from -EACCES to
-  -EBUSY, cause mbind(MPOL_MF_STRICT | MPOL_MF_MOVE) to report -EIO when
-  migration is attempted and fails, and stop NUMA hinting from setting
-  TNF_SHARED where sharing depends on mapcount.
-
-THP allocation overhead
-=======================
-
-Non-atomic __SetPageFolio() marks every page of a folio at allocation
-time. The measurement ran in a VM (AMD Threadripper 3960X CPU, identical
-non-debug kernels without DEBUG_VM/KASAN/PAGE_OWNER/PAGE_TABLE_CHECK/
-LOCKDEP, pinned to CPU 0, median of 3 runs) comparing patch 1 (before
-PG_folio) against the full series:
-
-  Benchmark                         Base      Series       Delta
-  -------------------------------------------------------------------------
-  folio_alloc(o0)+put (500k)       71 ns       74 ns     +3 ns   (+4.2%)
-  folio_alloc(o4)+put (200k)      129 ns      171 ns    +42 ns  (+32.6%)
-  folio_alloc(o9)+put (100k)     1374 ns     2023 ns   +649 ns  (+47.2%)
-  batch128 o9 alloc (no zero)     467 ns     1120 ns   +653 ns (+139.8%)
-  batch128 o9 free  (no zero)    1108 ns     1104 ns     -4 ns   (-0.4%)
-  folio_alloc(o9|ZERO) hot       31.7 us     32.6 us   +0.9 us   (+2.8%)
-  batch128 o9 alloc (ZERO)      147.5 us    148.5 us   +1.0 us   (+0.7%)
-  userspace 2M THP fault        154.3 us    154.2 us   -0.1 us  (-0.06%)
-
-The 512-page __SetPageFolio() loop adds ~650 ns (~1.27 ns/page) per 2 MiB
-THP allocation (+47.2% for unzeroed alloc+free, +139.8% for isolated
-unzeroed batch alloc), with no measurable increase in free time since
-__free_pages_prepare() already touches every subpage. Against batched
-2 MiB zeroing the increase is +0.7%, and userspace 2 MiB anonymous THP
-faults (512 MiB, 20 rounds) were essentially unchanged. Folding the
-marking into compound tail preparation (prep_compound_tail()) can be
-explored later if unzeroed large-folio allocation overhead becomes a
-concern.
-
-Testing
-=======
-
-Runtime testing in a VM with CONFIG_DEBUG_VM=y, CONFIG_DEBUG_VM_PGFLAGS=y,
-CONFIG_PAGE_TABLE_CHECK=y, page_table_check=on, and emulated devdax/fsdax
-NVDIMMs (0 dmesg warnings, BUGs, bad_page, print_bad_pte, or
-page_table_check errors):
-
-- mm selftests (0 failures): cow (770 pass, 8 xfail), gup_longterm (50
-  pass, GUP_TEST=y), hmm-tests (38 pass, 40 device-coherent skipped with
-  test_hmm.ko), migration (6 pass), split_huge_page_test (19 pass, 43
-  skip), khugepaged (76 pass, 1 skip), uffd-unit-tests (111 pass, 11
-  skip), rmap (5 pass), mlock2-tests (15 pass), pagemap_ioctl (119 pass),
-  ksm_functional_tests (11 pass, PROC_MEM_ALWAYS_FORCE=y), and hugetlb
-  selftests (hugetlb-mmap, hugetlb-mremap, hugetlb-madvise,
-  hugetlb_fault_after_madv, hugetlb-shm, hugetlb_madv_vs_map: 10 pass).
-- Non-rmappable user mappings and net: compound PACKET_RX_RING (order-4)
-  fork covering both 1-page and batched copy/zap paths, io_uring SQ/SQE
-  mmap + fork, fork + ptrace write (CoW) into vDSO, and KVM vCPU mmap +
-  mlock + fork (PM_MMAP_EXCLUSIVE == 0 verified on all four original
-  non-rmappable mappings before CoW); psock_tpacket (V1/V2/V3 RX/TX),
-  tcp_mmap -z -i (1 GiB zerocopy loopback), and uprobes.
-- Filesystems and DAX: Btrfs remount metadata readback (256 MiB, 400
-  files, drop_caches + sha256sum), XFS fsdax (-o dax=always) mmap + fork +
-  ftruncate, devdax 1 GiB PUD-aligned mmap + fork, and a test module
-  verifying distinct shared vmemmap tail templates (PageFolio set vs.
-  clear) on the same ZONE_DEVICE node in both cold creation orders (order
-  9 marked->unmarked and order 7 unmarked->marked).
-
-Build testing:
-- x86-64: full bzImage with THP=n + DEBUG_VM + HUGETLB + PAGE_TABLE_CHECK,
-  NUMA=n (patch 1 and HEAD), and
-  DEBUG_VM/PAGE_MAPCOUNT/THP/HUGETLB/ZONE_DEVICE combinations.
-- Cross builds: riscv64 NOMMU (nommu_virt_defconfig + ramfs), MIPS32/64
-  Malta, PowerPC64 LE (radix/hash 4K/64K), arm64 (4K/64K), and x86-32.
-
-LLM use
-=======
-
-LLMs were used to plan, review, and test the patchset.
-
-Note
-===
-The pages/folios restored via kho_restore_folio() in
-memfd_luo_retrieve_folio() are already refcounted and can be seen by PFN
-walkers, a separate fix is needed to prevent that by restoring pages/folios
-in frozen state.
-
-Signed-off-by: Zi Yan <ziy@nvidia.com>
+Fixes: 7c70e60fbf4b ("drm/amd/display: Disable DMCUB timeout for DCN35")
+Cc: stable@vger.kernel.org
+Cc: Nicholas Kazlauskas <nicholas.kazlauskas@amd.com>
+Signed-off-by: Ali Burak Sert <lckt0@protonmail.com>
 ---
-Zi Yan (26):
-      mm: mark folios rmappable before unfreezing them
-      mm/page_alloc: add alloc_folio_pages_exact() for NOMMU
-      ramfs: use alloc_folio_pages_exact() in ramfs_nommu_expand_for_mapping()
-      squashfs: use folio_alloc() in squashfs_bio_read()
-      mm/memfd_luo: mark restored memfd folio rmappable
-      drm/nouveau: allocate folio instead of page when order is 0
-      lib/test_hmm: allocate folio instead of page when order is 0
-      btrfs: use btrfs_alloc_folio_array() for folio allocation
-      mm/zone_device: use zone_device_folio_init() for device private folios
-      mm/zone_device: convert zone_device_page_init() to zone_device_folio_init()
-      mm: stop allocating zero_folio with folio_alloc()
-      mm/compaction,migrate: do not mark movable_ops destination pages rmappable
-      mm: add PG_folio for rmappable folios except hugetlb
-      mm/zone_device: set PG_folio in zone_device_folio_init()
-      fs/dax: set PG_folio on a fsdax folio at its initialization
-      mm/vmemmap-optimization: support PG_folio on shared tail pages
-      mm/memremap, dax: set PG_folio on devdax pages
-      mm: remove PG_large_rmappable and its users
-      mm: add folio_maybe_mapped() helper
-      mips/mm: use folio_maybe_mapped() in aliasing D-cache helpers
-      sh/mm: use folio_maybe_mapped() in aliasing D-cache helpers
-      mm: skip rmap operations for non-rmappable folios/pages
-      docs/mm: document procfs and pagemap behavior for non-rmappable pages
-      mm/rmap: make sure only rmappable and hugetlb folios can enter rmap code
-      mm/filemap: __filemap_add_folio() only gets rmappable folios and hugetlb
-      mm/shmem: shmem_add_to_page_cache() only gets rmappable folios
+ drivers/gpu/drm/amd/display/dc/dc_dmub_srv.c | 59 +++++++++++++++++++++---=
+----
+ 1 file changed, 45 insertions(+), 14 deletions(-)
 
- Documentation/admin-guide/mm/pagemap.rst  | 12 ++++++--
- Documentation/filesystems/proc.rst        | 13 ++++++--
- Documentation/mm/vmemmap-optimization.rst |  9 +++---
- arch/mips/mm/c-r4k.c                      |  2 +-
- arch/mips/mm/cache.c                      |  3 +-
- arch/mips/mm/init.c                       | 16 ++++++++--
- arch/powerpc/kvm/book3s_hv_uvmem.c        |  2 +-
- arch/sh/mm/cache-sh4.c                    |  2 +-
- arch/sh/mm/cache.c                        |  9 +++---
- drivers/dax/device.c                      | 16 ++++++++++
- drivers/gpu/drm/amd/amdkfd/kfd_migrate.c  |  2 +-
- drivers/gpu/drm/nouveau/nouveau_dmem.c    |  2 +-
- fs/btrfs/extent_io.c                      |  6 ++--
- fs/dax.c                                  | 16 +++++++++-
- fs/proc/page.c                            |  4 +--
- fs/proc/task_mmu.c                        |  3 ++
- fs/ramfs/file-nommu.c                     | 15 ++-------
- fs/squashfs/block.c                       |  8 +++--
- include/linux/gfp.h                       |  6 ++++
- include/linux/memremap.h                  | 25 +++++++++------
- include/linux/mm.h                        | 40 ++++++++++++++++++++----
- include/linux/page-flags.h                | 27 +++++++++++++---
- include/linux/rmap.h                      | 16 +++-------
- include/linux/vmemmap-optimization.h      |  5 +--
- lib/test_hmm.c                            |  3 +-
- mm/compaction.c                           |  9 ++++--
- mm/filemap.c                              |  2 ++
- mm/huge_memory.c                          | 22 ++++++-------
- mm/hugetlb.c                              |  2 +-
- mm/internal.h                             | 33 ++++++++++++++++++--
- mm/memfd_luo.c                            |  1 +
- mm/memory.c                               | 24 ++++++++++-----
- mm/mempolicy.c                            |  9 +++---
- mm/memremap.c                             | 22 ++++++++-----
- mm/migrate.c                              |  9 +++++-
- mm/migrate_device.c                       |  1 -
- mm/mlock.c                                |  3 +-
- mm/mm_init.c                              | 11 +++++--
- mm/mm_init.h                              |  2 +-
- mm/page_alloc.c                           | 51 +++++++++++++++++++++++++++++--
- mm/rmap.c                                 | 10 ++++++
- mm/shmem.c                                |  1 +
- mm/sparse-vmemmap.c                       | 15 +++++++--
- mm/vmemmap-optimization.c                 | 24 ++++++++++-----
- 44 files changed, 379 insertions(+), 134 deletions(-)
----
-base-commit: f9da99da569df51c36eaadb488334009533e9858
-change-id: 20261011-add_pg_folio-256def804701
+diff --git a/drivers/gpu/drm/amd/display/dc/dc_dmub_srv.c b/drivers/gpu/drm=
+/amd/display/dc/dc_dmub_srv.c
+index 220e3fc34..254d105c7 100644
+--- a/drivers/gpu/drm/amd/display/dc/dc_dmub_srv.c
++++ b/drivers/gpu/drm/amd/display/dc/dc_dmub_srv.c
+@@ -41,6 +41,30 @@
+ #define DC_LOGGER CTX->logger
+ #define GPINT_RETRY_NUM 20
+=20
++/*
++ * When disable_timeout is set, a DMUB wait that times out is retried inst=
+ead
++ * of failing, because DMCUB can legitimately take longer than the per-cal=
+l
++ * timeout and proceeding while it is still busy races with IPS. The retri=
+es
++ * are bounded so that a DMCUB that has stopped responding is reported thr=
+ough
++ * the existing error paths instead of spinning forever. The bound is far
++ * above any observed legitimate latency and well below the hard lockup
++ * threshold, since some of these waits run with interrupts disabled.
++ */
++#define DC_DMUB_RETRY_BUDGET_NS 2000000000ULL
++
++static bool dc_dmub_srv_should_retry(const struct dc_dmub_srv *dc_dmub_srv=
+,
++=09=09=09=09     enum dmub_status status,
++=09=09=09=09     unsigned long long start_ns)
++{
++=09struct dc_context *ctx =3D dc_dmub_srv->ctx;
++
++=09if (!dc_dmub_srv->disable_timeout || status =3D=3D DMUB_STATUS_OK)
++=09=09return false;
++
++=09return dm_get_elapse_time_in_ns(ctx, dm_get_timestamp(ctx), start_ns) <
++=09       DC_DMUB_RETRY_BUDGET_NS;
++}
++
+ static void dc_dmub_srv_construct(struct dc_dmub_srv *dc_srv, struct dc *d=
+c,
+ =09=09=09=09  struct dmub_srv *dmub)
+ {
+@@ -85,6 +109,7 @@ bool dc_dmub_srv_wait_for_pending(struct dc_dmub_srv *dc=
+_dmub_srv)
+ =09struct dmub_srv *dmub;
+ =09struct dc_context *dc_ctx;
+ =09enum dmub_status status;
++=09unsigned long long start_ns;
+=20
+ =09if (!dc_dmub_srv || !dc_dmub_srv->dmub)
+ =09=09return false;
+@@ -92,9 +117,10 @@ bool dc_dmub_srv_wait_for_pending(struct dc_dmub_srv *d=
+c_dmub_srv)
+ =09dc_ctx =3D dc_dmub_srv->ctx;
+ =09dmub =3D dc_dmub_srv->dmub;
+=20
++=09start_ns =3D dm_get_timestamp(dc_ctx);
+ =09do {
+ =09=09status =3D dmub_srv_wait_for_pending(dmub, DMUB_CMD_DEFAULT_MAX_WAIT=
+_US);
+-=09} while (dc_dmub_srv->disable_timeout && status !=3D DMUB_STATUS_OK);
++=09} while (dc_dmub_srv_should_retry(dc_dmub_srv, status, start_ns));
+=20
+ =09if (status !=3D DMUB_STATUS_OK) {
+ =09=09DC_ERROR("Error waiting for DMUB idle: status=3D%d\n", status);
+@@ -152,6 +178,7 @@ static bool dc_dmub_srv_reg_cmd_list_queue_execute(stru=
+ct dc_dmub_srv *dc_dmub_s
+ =09struct dc_context *dc_ctx;
+ =09struct dmub_srv *dmub;
+ =09enum dmub_status status =3D DMUB_STATUS_OK;
++=09unsigned long long start_ns;
+ =09unsigned int i;
+=20
+ =09if (!dc_dmub_srv || !dc_dmub_srv->dmub)
+@@ -162,9 +189,10 @@ static bool dc_dmub_srv_reg_cmd_list_queue_execute(str=
+uct dc_dmub_srv *dc_dmub_s
+=20
+ =09for (i =3D 0 ; i < count; i++) {
+ =09=09/* confirm no messages pending */
++=09=09start_ns =3D dm_get_timestamp(dc_ctx);
+ =09=09do {
+ =09=09=09status =3D dmub_srv_wait_for_idle(dmub, timeout_us);
+-=09=09} while (dc_dmub_srv->disable_timeout && status !=3D DMUB_STATUS_OK)=
+;
++=09=09} while (dc_dmub_srv_should_retry(dc_dmub_srv, status, start_ns));
+=20
+ =09=09/* queue command */
+ =09=09if (status =3D=3D DMUB_STATUS_OK)
+@@ -195,6 +223,7 @@ static bool dc_dmub_srv_fb_cmd_list_queue_execute(struc=
+t dc_dmub_srv *dc_dmub_sr
+ =09struct dc_context *dc_ctx;
+ =09struct dmub_srv *dmub;
+ =09enum dmub_status status;
++=09unsigned long long start_ns;
+ =09unsigned int i;
+=20
+ =09if (!dc_dmub_srv || !dc_dmub_srv->dmub)
+@@ -218,9 +247,10 @@ static bool dc_dmub_srv_fb_cmd_list_queue_execute(stru=
+ct dc_dmub_srv *dc_dmub_sr
+ =09=09=09if (status =3D=3D DMUB_STATUS_POWER_STATE_D3)
+ =09=09=09=09return false;
+=20
++=09=09=09start_ns =3D dm_get_timestamp(dc_ctx);
+ =09=09=09do {
+-=09=09=09=09=09status =3D dmub_srv_wait_for_inbox_free(dmub, timeout_us, c=
+ount - i);
+-=09=09=09} while (dc_dmub_srv->disable_timeout && status !=3D DMUB_STATUS_=
+OK);
++=09=09=09=09status =3D dmub_srv_wait_for_inbox_free(dmub, timeout_us, coun=
+t - i);
++=09=09=09} while (dc_dmub_srv_should_retry(dc_dmub_srv, status, start_ns))=
+;
+=20
+ =09=09=09/* Requeue the command. */
+ =09=09=09status =3D dmub_srv_fb_cmd_queue(dmub, &cmd_list[i]);
+@@ -325,6 +355,7 @@ bool dc_dmub_srv_wait_for_idle(struct dc_dmub_srv *dc_d=
+mub_srv,
+ {
+ =09struct dmub_srv *dmub;
+ =09enum dmub_status status;
++=09unsigned long long start_ns;
+=20
+ =09if (!dc_dmub_srv || !dc_dmub_srv->dmub)
+ =09=09return false;
+@@ -333,9 +364,10 @@ bool dc_dmub_srv_wait_for_idle(struct dc_dmub_srv *dc_=
+dmub_srv,
+=20
+ =09// Wait for DMUB to process command
+ =09if (wait_type !=3D DM_DMUB_WAIT_TYPE_NO_WAIT) {
++=09=09start_ns =3D dm_get_timestamp(dc_dmub_srv->ctx);
+ =09=09do {
+ =09=09=09status =3D dmub_srv_wait_for_idle(dmub, timeout_us);
+-=09=09} while (dc_dmub_srv->disable_timeout && status !=3D DMUB_STATUS_OK)=
+;
++=09=09} while (dc_dmub_srv_should_retry(dc_dmub_srv, status, start_ns));
+=20
+ =09=09if (status !=3D DMUB_STATUS_OK) {
+ =09=09=09DC_LOG_DEBUG("No reply for DMUB command: status=3D%d\n", status);
+@@ -1351,6 +1383,7 @@ bool dc_dmub_srv_is_hw_pwr_up(struct dc_dmub_srv *dc_=
+dmub_srv, bool wait)
+ {
+ =09struct dc_context *dc_ctx;
+ =09enum dmub_status status;
++=09unsigned long long start_ns;
+=20
+ =09if (!dc_dmub_srv || !dc_dmub_srv->dmub)
+ =09=09return true;
+@@ -1358,16 +1391,14 @@ bool dc_dmub_srv_is_hw_pwr_up(struct dc_dmub_srv *d=
+c_dmub_srv, bool wait)
+ =09dc_ctx =3D dc_dmub_srv->ctx;
+=20
+ =09if (wait) {
+-=09=09if (dc_dmub_srv->disable_timeout) {
+-=09=09=09do {
+-=09=09=09=09status =3D dmub_srv_wait_for_hw_pwr_up(dc_dmub_srv->dmub, 5000=
+00);
+-=09=09=09} while (status !=3D DMUB_STATUS_OK);
+-=09=09} else {
++=09=09start_ns =3D dm_get_timestamp(dc_ctx);
++=09=09do {
+ =09=09=09status =3D dmub_srv_wait_for_hw_pwr_up(dc_dmub_srv->dmub, 500000)=
+;
+-=09=09=09if (status !=3D DMUB_STATUS_OK) {
+-=09=09=09=09DC_ERROR("Error querying DMUB hw power up status: error=3D%d\n=
+", status);
+-=09=09=09=09return false;
+-=09=09=09}
++=09=09} while (dc_dmub_srv_should_retry(dc_dmub_srv, status, start_ns));
++
++=09=09if (status !=3D DMUB_STATUS_OK) {
++=09=09=09DC_ERROR("Error querying DMUB hw power up status: error=3D%d\n", =
+status);
++=09=09=09return false;
+ =09=09}
+ =09} else
+ =09=09return dmub_srv_is_hw_pwr_up(dc_dmub_srv->dmub);
 
-Best regards,
---  
-Yan, Zi
+--=20
+2.56.1
+
+
 
