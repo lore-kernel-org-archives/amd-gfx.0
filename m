@@ -2,82 +2,124 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D881B606A32D
-	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 12:29:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3397606A31D
+	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 12:59:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uUWI/8yg
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=5PCIecJA
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 78DED112832;
-	Wed, 16 Dec 2026 12:29:32 +0000 (UTC)
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com
- [209.85.128.48])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 840EB112816
- for <amd-gfx@lists.freedesktop.org>; Wed, 16 Dec 2026 12:29:26 +0000 (UTC)
-Received: by mail-wm1-f48.google.com with SMTP id
- 5b1f17b1804b1-4bcb9d0f8c0so19538975e9.0
- for <amd-gfx@lists.freedesktop.org>; Wed, 16 Dec 2026 04:29:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797424165; x=1798028965; darn=lists.freedesktop.org;
- h=mime-version:user-agent:content-transfer-encoding:content-type
- :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
- :cc:subject:date:message-id:reply-to:content-type;
- bh=WA78ZOee5fcgnMkkVK/NiNDtThFc/C1RH2wrRpP/O/w=;
- b=uUWI/8yg4ymHhC+3Icw6194VndrHMTj7tmYnsFEU1eejHQzWfF72u6q9+ZPr/S4wNX
- 95RHVB8QFyaud3FvJ8RwEkJpHzJxAjlZXXiKKUi97wRXwzxT08lE2XXsiHnHzt7Se/TG
- T6JHsolTtMpRzbcpg3rsSfyoLXe3nIyFaSrTenNcB1qAzH1UUBIwBFCjKRON6hT2KwPv
- iXG7u8fPd0pgVsziDroFa8uDgMke2V5v5b5CVeJyUpbKojMBD2HvdweuEYnjuu1rbtEG
- UWiwASn1jiOqcpDa0LEh8mPNvh6sjd5GWyy36oFVTVoF/evzRiQHzs796pshLJ4M5SY7
- g3zg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797424165; x=1798028965;
- h=mime-version:user-agent:content-transfer-encoding:content-type
- :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=WA78ZOee5fcgnMkkVK/NiNDtThFc/C1RH2wrRpP/O/w=;
- b=gBg+F6LRtTgmkgjHd5cCh3HBwM7LlWEATV3SoYJJXTQl4FKfXWpiycxeRs/W0tEqWR
- tXQ9o+gHVakB0aIza6pxywwoFxgS1RBKXioapVq1R9YklmLwwjqBldp3VjQhsOU9bi3S
- ciKb5oegAj+OPGkdeAaXDf4ZO0oRwdyotQIkXuQGCu+pcaGNORPslQDfVBCzPoXszuvf
- IVy8rC/wM3qq07Y3DEjmOll7RNdKfr5WcknHPZpu/qeaTmMnxd4sxO08/mTlT/7s53DP
- 8NctgA2gxHl7xPpmpz8Ej7wm7BovMNdf5gHrlZn6YTWxlOE8/oKKmQ3yuWR6e+v/Z+MS
- IE2w==
-X-Forwarded-Encrypted: i=1;
- AL+hErHvT369+DppzJOramuHOTdPM6nNrOEQOAxyityKe/3VTy5/kVLdCFP7x6l8HMoSJzBmo02gYjiB@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHzVAaCx6gbGd0SWmrCkXaamoCy/YwcLm4gOWeXwSewuRSZjq38
- cOedbxzJJvBvZowb2u0D7J/X2RzA36AdL/XpBY+jcaoXOfd4lR8liTq4
-X-Gm-Gg: AZFdTZf7/iF8cmbpxYThikIl7yVdVECc66uKf3js2ijm3zGwT468NckB/AY+6oAT91I
- 1FdzkMkClTqPuBKwcI5bXgCwC7nQuiOxNrDsD60tmfrJiFGoT5lYbuedmzxFCu68jjEHN3undlq
- eqsUHu3KK7ZBA6YBTs/Qc1gPfoh6mbXAvTnyfnxVyW3LzjfrgJ7Brupf+8LZisvltxPyuSP56tI
- Sj/xw75y0AmXMSFmhHvWNuyFSAbFvawZzZWBGSO35CB9cqaH2zz2c3T9MjAWpBWKisJilNqiXA1
- 6vlgJnsCpVxgI0z5EOOvE6kTkkxeY+KW4UReBKEDtHWqVXhiFSm/uPFBVcznkG7y98mMxRB237b
- VhfROgEHDP/VeOgV2/fdjgkVZFW/URof7PaLRirdg1caRPIc5EtH0fGIC+KFMSCfxFktlxvQtoK
- eY7oXpli3rsgrwK028vKGwJs1gvJqUJBc+MLketqjeTenZWhBPyvf2fUwGC5tM2CgbSGlGO6liW
- 1WdXgy3jLCHBXTs8i3/Q6pDT+FMrorAK7ghNkskYGLLuQh3q8aMacmcfcOzfxbFAEAXw518c1gW
- x/jQrFB5XeFFDgdz8LTns7vjybOlHfftbEiDp3RoPTzFC+lA8MXh6o4x+Zi20mRalvFrFhKtWCZ
- rOC7gEQ1YYHSNmMbuoOzLhhh6gg==
-X-Received: by 2002:a05:600c:8b2b:b0:4bd:7fd6:e23d with SMTP id
- 5b1f17b1804b1-4bd93a094d9mr45191005e9.4.1797424164685; 
- Wed, 16 Dec 2026 04:29:24 -0800 (PST)
-Received: from [192.168.1.43] (115.red-2-136-224.staticip.rima-tde.net.
- [2.136.224.115]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ea5be5c6f2sm5278400f8f.27.2026.12.16.04.29.23
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 16 Dec 2026 04:29:24 -0800 (PST)
-Message-ID: <695074eb3ffebdb1634451041e15ccd1719e16dc.camel@gmail.com>
-Subject: Re: [PATCH] drm/amd/display: Disable unsupported signal scrambling
- on old DCE versions (v3)
-From: Timur =?ISO-8859-1?Q?Krist=F3f?= <timur.kristof@gmail.com>
-To: =?ISO-8859-1?Q?Zolt=E1n_B=F6sz=F6rm=E9nyi?= <zboszor@gmail.com>, 
- amd-gfx@lists.freedesktop.org
-Cc: Alex Deucher <alexander.deucher@amd.com>
-Date: Wed, 16 Dec 2026 13:29:23 +0100
-In-Reply-To: <20261216122332.860712-1-zboszor@gmail.com>
-References: <20261216122332.860712-1-zboszor@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5E2D110E3AD;
+	Wed, 16 Dec 2026 12:59:00 +0000 (UTC)
+Received: from CH5PR02CU005.outbound.protection.outlook.com
+ (mail-northcentralusazon11012010.outbound.protection.outlook.com
+ [40.107.200.10])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 33AEE10E3AD
+ for <amd-gfx@lists.freedesktop.org>; Wed, 16 Dec 2026 12:58:54 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=WbisyBJgZGfEqEaYeP9DG0Ed34FeCevxD89rWXVc3CAfYbfp9m2wDt2sTxoG0mLqrDG6b0rjR5jAO18qSWphp6XmK2yiDH1Wb8lqrx4jp836lu2Kk+aS5uIU422kyWnjGpfsGb8ZbGQN856P+d9XAA23EYanxSFAuylXGLdgq5xS5BG2sdPsUPprHFi4qdz6vddxbGnIDgCVBsUhO5mjLwqwoRE3XhEv8H2xTWEjxw5E3Z8c4klUa7TM9/i+BjbqFYFpCAA+25PIt69lK15/Z6eI66T9ho874d3b2VH60CCrDhzmkqcu4WrYU8zEZn9W4vznIqAkXEqFazuBItkYjg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=RuoxWDJ79wWadBIJXPijjPZHz9OVCkLI6HxZv+yoJeA=;
+ b=k+KIBPozIqmFPOcz4/r8K2TL8LijIJdFrCbYqFxzVuFv4eCioBm9doM5VhbFZ+qNw++qyMPjUeKYTkvK2AmVgONTq9+kbPqTnelXUmXVS/YTfiMuOuRflpzIk1yZ6QyxGhWh4qQwxCspULh8F+SlcJ5c4/pVkNXkpn+SNcGHutj6MXjzDTe+PIjA/bqqIy6aGmsLhmtiWJ/B19EuVKWrOrnqT6OoYSS+W/u5QRdSnTF/Jnsci/8qMRCcxrJA6emUlKXMXQ6d1rRbBBPSAll2btNyJA/1pd6gWwBiPdW/QuRweKsSbHjCZqcGJ+kchWg/Q5dI6UNB6vFtyyXhRRnBDw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=RuoxWDJ79wWadBIJXPijjPZHz9OVCkLI6HxZv+yoJeA=;
+ b=5PCIecJAAchR+UEpFHdzzr5S5ife6FzHxm+jU3emoJFnRLA0HVLSS7/UZ68gLFLFXGZ81fFUBzv1AmF74cyxFaxwieL69fnU3U2SsKMMHOQakP57tGWzUOYQZlgoj112dJrCE64lRiVHk4Q+/6LV3ioplw9D82Fy0mzWYCgJhk0=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
+ by SJ0PR12MB7082.namprd12.prod.outlook.com (2603:10b6:a03:4ae::12)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Wed, 16 Dec
+ 2026 12:58:47 +0000
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c%5]) with mapi id 15.21.0688.015; Wed, 16 Dec 2026
+ 12:58:47 +0000
+Message-ID: <feaaee00-65b2-41ee-b821-a7d85009fb62@amd.com>
+Date: Wed, 16 Dec 2026 13:58:43 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] drm/amdgpu: add a reschedule point to the HMM range walk
+To: YuanShang <YuanShang.Mao@amd.com>
+Cc: felix.kuehling@amd.com, Milan.Milicevic@amd.com, Nikola.Prica@amd.com,
+ alexander.deucher@amd.com, amd-gfx@lists.freedesktop.org, yuansmao@amd.com
+References: <db8855d3-7eb6-4a14-90f9-9a9b4861fd22@amd.com>
+ <20261216104143.1230458-1-YuanShang.Mao@amd.com>
+Content-Language: en-US
+From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+In-Reply-To: <20261216104143.1230458-1-YuanShang.Mao@amd.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: MN2PR12CA0019.namprd12.prod.outlook.com
+ (2603:10b6:208:a8::24) To PH7PR12MB5685.namprd12.prod.outlook.com
+ (2603:10b6:510:13c::22)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|SJ0PR12MB7082:EE_
+X-MS-Office365-Filtering-Correlation-Id: ee42164f-bea5-4356-4492-08df5b7452b2
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|366016|23010399003|1800799024|376014|11063799006|56012099006|4143699003|18002099003|22082099003|261102123227099003|261028144727099003|261009223027099003|261022105027099003|261021121427099003|261022075727099003|261026140227099003|261026121527099003|10067099003;
+X-Microsoft-Antispam-Message-Info: WbuIUU2n/DfF5tfKihZXtuRbp2W2+iHYePs1e0rbTdRAcmASaj/0XU0lNKYsLhvhNuk2cC0RafV7KmU8rZJ+09A9NjunzsZ234DL2XGqH8v71NXV8I9QXLEl7C0BqzLYAkEcEbslap1m0rRowDsz3ZcKuR/0QpiXykHNTdu3uvo7OQ/0iYSZTUY5eWM7SilGEMLS29L2CFLSN/yTAOMOSKKAYJsg3sk3+y98rOG9YCN+Jaro4PnJFqFqQ1OO4fpG39OUhrCVn3ziVvw9QdkleFUH72uYdMdHMjmWYEVYiryGAc4cs5bVpPW+iUkCx1iLGVe1B/AkQtyKO+Zr5KaDQ/vmM07G2C0VDFYK4fmWw2Q3AO2CfC2hEyVPyoY6Qy3yd51xKrgDJs1z/ySdjDmGCLl8AvwIwOoKbFDhEtbM8ZhmJUSUbWCS3Npq1y/Xsx+2/9js/KAQeizmw60JlktQ/hmbdBuOEJXuDvsmQwFMuZcGT2ERkBjPBtaQMCBAt/F1dTti4b33r1WcAredWQaGi86fOZc7U9V5pyMR2UBFFvx0XtghDcPk5IDxUwegrJkvqaf/Pi/cCuTTePwOg5Bpg/WVONrDudTWrV7PqznXW21EBf+jUVjF4apAErT8VUlg
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:PH7PR12MB5685.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(11063799006)(56012099006)(4143699003)(18002099003)(22082099003)(261102123227099003)(261028144727099003)(261009223027099003)(261022105027099003)(261021121427099003)(261022075727099003)(261026140227099003)(261026121527099003)(10067099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?MTRYMnNaTVU0Mmd4d2VJME42SlRSa2tkbjFjZnV4ajFrYWtib05zbTR1Ris3?=
+ =?utf-8?B?bm10L1RIaEtJUWRUWTdoeU5iS3E5V3k5d2MzQXdIcUlTbTgxYkRxb29GMi9a?=
+ =?utf-8?B?b0hwaW1iYXBWZlZnSUdaUEpsUmx5RHhZVjhoZFdkbkRiZkNwYnVGRDZGV0Ft?=
+ =?utf-8?B?RXh6TVJYektOakpMU2YzZkY3eTloYlhNK0pnMmxaR29RSkh6RHFDNzNYb01N?=
+ =?utf-8?B?Zms2OVM0eW1DNG5LaHJxak1UTzVtb25KUDhyeHU3Q09RMlJXVTFVdnJTRXZV?=
+ =?utf-8?B?ZDR5SHd6OVViYjk1bWZPRWo5TWdUUmQwbE9DZzR1a2JYOC94SFJSOERTcmJG?=
+ =?utf-8?B?MS9hSzZ5Q1hwSHhCZm80WXRYaDhEMzNWVjNjbXA3Q2VtYnEwYUxXaVZQcDJr?=
+ =?utf-8?B?WUxmaDBldG12YVkzVCt6UHZUeWZHVEpEMGs1Um1rSFF6OTNLelkwMmo4Rjlz?=
+ =?utf-8?B?ZE95akduaTZvR2cxdkloMHlCQVhRc213OExmRWRNYzZsZTRxZGhLM3hIdUYy?=
+ =?utf-8?B?R0FpL3ZnaUUrY2VMZXkrU0psaDluL203WVVKZXUxTXRpZWpTRmxGRFY0ZzQr?=
+ =?utf-8?B?bDg0eHZvaU11RENvSkxxUEFwNnZaT0RYL1lHMFMwSityc3ZiRERrQW9MQmRJ?=
+ =?utf-8?B?dHpJdkZITzJtS2pCeGdDK1llSGFoUHM4aHRiZTFqcnora2RUZHdvV29EVDU0?=
+ =?utf-8?B?ZWNSM3kwNjQ1eUM2T2xjZ01EdEl2MmYyVFI0cDdLQm9mcDBOdjdMSTRBTzZh?=
+ =?utf-8?B?RkEvMmhXNVQwdWt0SUhIK3poSkRXMnA0WG1KSk1YUkIzNHQ1bUhPTVBvYk9M?=
+ =?utf-8?B?eDRVNkh3d2lhYTJXZ2ZDb05USlhqbUcwNzZXU2lONC9nbWRkaEJMUDkydFdO?=
+ =?utf-8?B?RWdVdC9UQWwreHdOVjJKeVAyVHJ2WTdKMnBSUUdXb0tMbjlVM3RwKzZUREJX?=
+ =?utf-8?B?dzB6Y0Y1cExWTktvZE1nZHZCY3U3eGUyaHYrZjFjemFpbWhwcnRMUWl1VnJz?=
+ =?utf-8?B?MHNBL1BPMmEveWRNc1k0UTBISTdiZVdydVE1bjlYQ1RscTVVSWFIZnZ6ZEp1?=
+ =?utf-8?B?RlFzd054WUd4enNmZC9oR3k5ZkR1WEYyU05kbFMvdGZmZlJKcFIzeFQ3UCt3?=
+ =?utf-8?B?c1JwV2Y3TSsxRFM3Vm9VSlArL1lqNEJBRnB0eWhZbkJxMVVPcS9IWm0wd1FW?=
+ =?utf-8?B?cUtvOGpaeXdWQTJTU2pCMUN0S20xUDRZZndjR1pGeUJQbFVIUXJLRm1PSU9C?=
+ =?utf-8?B?emY0NnZMUmttL25zZmdBcjVKbHVZSHgwa1JBQzdBbkVVV1FIUElYUzRYOVhB?=
+ =?utf-8?B?MUxSenlMdjl6UkVpN0trdm8wcTVlbmVCZ3pKMC9BaTloMFRjbURjR1ZWVDNZ?=
+ =?utf-8?B?aStSTm5ncmxyRjEzamJ3aEovK3NNRks3aURpZW10VVZsUkpNQW1BNzhScXFS?=
+ =?utf-8?B?UnFHVHdlc1l0NG9DRkdhd2Qxd1JOQ3BPRmtJZEMzcUtsSTVPTXJIbWs0RUVB?=
+ =?utf-8?B?dy9yWHdiMnRjUXlqZDRzNzVUWVdpekZyeEVWYVpwWXdOMEJCb2RaTVVPTHJV?=
+ =?utf-8?B?TzdqYXVSVUpiY2hQck53bWJuNTVMRkZ3S0l6NEtkZXNuaUMydlp5WWs1SG1m?=
+ =?utf-8?B?VDd1b3F3eG8wZ2xnUEM1b3ZuWlpiOU0yK3BxUXlTMGN5UGN3NWM4S1MyRVNv?=
+ =?utf-8?B?ZGNvei9lSWRIYVdDT25RdDRZQ3M1VHBsUDc0KzVCMnNuYzJVUGFJdjE1YU95?=
+ =?utf-8?B?S1czNmo1UWpVY3RQSnNJbmduOEU5Z0UxRDg4eEN5WlVieDVRRVpLbnhoWUZD?=
+ =?utf-8?B?ZU1HK3orYjlGdEFydHh0ZjllWE5FenlnL1ZONjArM3RJOXhJNERoUHhRcDJI?=
+ =?utf-8?B?N0x1YllEa1JORFdLVmxIOXZMbWY3WG9ONUFrYUlSZC8xcHptUXVCR09TTTFD?=
+ =?utf-8?B?NGZJemJwRVJZOERmaFVtN0VqMWRwU1lIUkgxM25UZkd4d0wwaGpzbVYvWlNT?=
+ =?utf-8?B?ZnRVZHJBNEhhdEtuWTVSVEhwMlRzM1AxVWZZS2QvY1ViemxPdVhDaE1OOUNH?=
+ =?utf-8?B?bXdESGpzNGdaakxoaStiUjVRMVpReHZzR3h5WW5oalo1eXgyckswRG04ZFkz?=
+ =?utf-8?B?UE90SG5BN0s1TDJGRlVhVkJ6RTVlQ0NzTjg1T1MxRWI4Q0ZQeG11NndzT241?=
+ =?utf-8?B?eWxYWHk5aTJJd3BreVpLYjN6cVBSV1lzSXRhMVhFSEprMUQ4U2RuV1JjTGd2?=
+ =?utf-8?B?YTBCd1ZBYlJMZjhCZFF3dlVib2c4OGUrL01ObWlFRkRPV2NpRVJyUzY2QkRO?=
+ =?utf-8?Q?RcecwVJF8qkqJq88Sw?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: ee42164f-bea5-4356-4492-08df5b7452b2
+X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 12:58:47.3022 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: GRxgqzfKFZ6gDY/Z0MC2dGESpPZPca0ptha5MRo7yOGf3bU507hP1RTW3i0GtvnB
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR12MB7082
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -88,90 +130,65 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 2026-12-16 at 13:23 +0100, Zolt=C3=A1n B=C3=B6sz=C3=B6rm=C3=A9nyi w=
-rote:
-> When connected to a TV with this capability:
->=20
-> =C2=A0 Vendor-Specific Data Block (HDMI Forum), OUI C4-5D-D8:
-> =C2=A0=C2=A0=C2=A0 ...
-> =C2=A0=C2=A0=C2=A0 Supports scrambling for <=3D 340 Mcsc
-> =C2=A0=C2=A0=C2=A0 ...
->=20
-> DC only took the TV's capabilities for programming
-> LTE_340MCSC_SCRAMBLE =3D 1.
->=20
-> However, with an AMD Kabini based miniPC from ~2013 (Zotac ZBOX
-> NANO AQ01), such TV cannot show a stable picture, even when
-> using a low-ish resolution.
->=20
-> In my case, a 2026 model Samsung UE43M74H pulled the HPD signal
-> low after ~7.5 seconds, then pulled it up after ~1.3 seconds,
-> resulting in the AMDGPU driver to tear down and re-program the
-> HDMI signal, which in turn resulted in constant loss of signal,
-> with the TV finally announcing "no signal".
->=20
-> On the other hand, with kernel 7.3.x and using amdgpu.dc=3D0,
-> the picture was stable at the TV's highest resolution, in this
-> case, 4096x2160.
->=20
-> The same TV in another mode (depending on its "Input Signal Plus"
-> setting being on or off) does not announce the vendor-specific
-> data block, and the highest resolution in this case is 3840x2160.
-> Both DC and and amdgpu.dc=3D0 generated stable picture when this
-> "Input Signal Plus" setting was off.
->=20
-> As pointed out by Timur Krist=C3=B3f, a TODO comment in
-> dce_stream_encoder.c
-> says that LTE_340MCSC_SCRAMBLE is a new feature for DCE 11+ but
-> it was programmed unconditionally for every DCE generation.
-> On the other hand, dc=3D0 never programmed it.
->=20
-> Change LTE_340MCSC_SCRAMBLE programming to do it only for
-> DCE 11.0 or newer.
->=20
-> v1: Narrowed down testing on DCE 8.3.
-> v2: Cover DCE 6/8/10.
-> v3: Use the Fixes: commit suggested by sashiko
->=20
-> Signed-off-by: Zolt=C3=A1n B=C3=B6sz=C3=B6rm=C3=A9nyi <zboszor@gmail.com>
-> Assisted-by: LLM
-> Fixes: 4a36fcbaec4e ("drm/amd/display: correct stream
-> LTE_340MCSC_SCRAMBLE value")
-> Link: https://gitlab.freedesktop.org/drm/amd/-/work_items/6018
+On 12/16/26 11:41, YuanShang wrote:
+>> Again clear NAK, I have rejected that multiple times now!
+>>
+>> KFD needs an upper limit on the userptr size, working around the issues
+>> like this here is illegal and can crash badly.
+>>
+>> Who is pushing for this change now?
+> 
+> Nobody is pushing it - I hit this call trace while testing and posted
+> straight to the list, unaware of the history.
 
-Thanks for your patience hunting down this bug. Nice work!
+Good, at least not another customer who is abusing that function :)
 
-Reviewed-by: Timur Krist=C3=B3f <timur.kristof@gmail.com>
+AMD has an internal ticket where that is tracked and we had a few meetings/calls on that topic.
 
-> ---
-> =C2=A0drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c | 3 ++-
-> =C2=A01 file changed, 2 insertions(+), 1 deletion(-)
->=20
-> diff --git
-> a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-> b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-> index 362a3c6ce7e3..2d4c2c0c98ba 100644
-> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-> @@ -1617,7 +1617,8 @@ create_stream_for_sink(struct drm_connector
-> *connector,
-> =C2=A0	stream->dm_stream_context =3D aconnector;
-> =C2=A0
-> =C2=A0	stream->timing.flags.LTE_340MCSC_SCRAMBLE =3D
-> -		connector-
-> >display_info.hdmi.scdc.scrambling.low_rates;
-> +		connector-
-> >display_info.hdmi.scdc.scrambling.low_rates &&
-> +		sink->ctx->dce_version >=3D DCE_VERSION_11_0;
-> =C2=A0
-> =C2=A0	list_for_each_entry(connector_mode, &connector->modes, head)
-> {
-> =C2=A0		/* Search for preferred mode */
+So far we didn't discussed any of that on the public lists.
+
+> This rejection is the only one I had seen. I have since found the 2023
+> thread on James Zhu's "make an improvement on amdgpu_hmm_range_get_pages",
+> where v1 proposed exactly this (schedule() -> cond_resched()):
+> 
+>   https://www.mail-archive.com/amd-gfx@lists.freedesktop.org/msg100776.html
+>   https://www.mail-archive.com/amd-gfx@lists.freedesktop.org/msg100857.html
+> 
+> Your objection there was that cond_resched() is usually a no-op. Felix
+> pointed at docs.kernel.org/RCU/stallwarn.html, which still recommends it
+> for this today. We observed the call trace on Azure Linux 3.0, which runs
+> with PREEMPT_DYNAMIC set to none - there cond_resched() is enabled, not a
+> no-op.
+> 
+> Even with an upper limit in KFD - say 1GiB, matching what GEM_USERPTR got
+> in 988145d55c9c - the walk still takes a while: we observed a 2 GiB chunk
+> taking ~0.97s, so 1 GiB would be ~0.45s with no reschedule point. No
+> watchdog warning at that size, but still a long time to hold a CPU.
+> 
+> So after reading the history I still don't understand why a reschedule
+> point can't be added here.
+
+A HMM range fault is an opportunistically approach to gather pages from the CPU page tables and convert them into DMA addresses for the GPU to use.
+
+You basically have a sequence number which tells you if the DMA addresses are still valid or not until you are able to grab a lock preventing CPU page table modifications and if that fails you restart the process from the beginning.
+
+Adding a schedule(), cond_resched() or similar makes the approach even less likely to succeed than it already is.
+
+So what you try to do here is very counter productive. Instead we actually wanted to use preempt_disable() so that the kernel doesn't scheduled your process away in between acquiring the DMA addresses and using them.
+
+We definitely need to add some kind of sane limit to the userptr size and/or even limit the amount of userptr mappings you can have for the whole process.
+
+Regards,
+Christian.
+
+> 
+> Regards,
+> YuanShang
+
