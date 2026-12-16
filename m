@@ -2,84 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF683606A320
-	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 15:11:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84965606A31D
+	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 15:15:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V2JcZEV3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EXVHloEf
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5AB601129F7;
-	Wed, 16 Dec 2026 15:11:30 +0000 (UTC)
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com
- [209.85.221.41])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E1B391129F7
- for <amd-gfx@lists.freedesktop.org>; Wed, 16 Dec 2026 15:11:23 +0000 (UTC)
-Received: by mail-wr1-f41.google.com with SMTP id
- ffacd0b85a97d-4a358881793so1306631f8f.0
- for <amd-gfx@lists.freedesktop.org>; Wed, 16 Dec 2026 07:11:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797433882; x=1798038682; darn=lists.freedesktop.org;
- h=mime-version:user-agent:content-transfer-encoding:content-type
- :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
- :cc:subject:date:message-id:reply-to:content-type;
- bh=WWlQ2DLITMNsqIPTmqgVrG/sAiqJLXWXrHl79yVekHc=;
- b=V2JcZEV3j+BqkOKEhMDRKmvaWl6MlYjvIJxkMPjb+WOH4MTyQle0cvKVKoGdXAqafq
- mCMz+AC2iPa5hrYRPcDiciwailTjgMjm1Mz3dCXHvg6S6f9gBRLAbLe8bJn34EkOeMHu
- 8cHt/2ZRQI6oP10CVoneaL7S/0OzNWawzj6G2Vi8YoiOpsHM+8zEY6EK6xIMVSGL9JIt
- 936fQiZsRr66684fm/hxPs6nIAZWF0DgbOmIzY3vio2U+mmVEmCz1uihFZO1dMn/BqU0
- kJSQ5FP2MJH5JLilIXk8oTfiUbeQiAaw6DuDgg88it05V54kMGjFRbpWZk2cF0AXMveu
- AGzg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797433882; x=1798038682;
- h=mime-version:user-agent:content-transfer-encoding:content-type
- :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=WWlQ2DLITMNsqIPTmqgVrG/sAiqJLXWXrHl79yVekHc=;
- b=RL75n2t9Q6aZ33thV1y5RVhmkGkrC+LqGLKsVc3A1Yg5LG9qolPvEAoUaVI6NK5T3R
- /HFqStNdpMrPhUkaebLCcl5xPEc3iWG0QyDHmtYwz6vzEOr1TFCO/s47xvOGbRTEViHF
- 0/wkqWfAJanelLjYkp3G65Sj1hAKAZ35/eMLirQfTB5EzNS2XCGEUv8K9E8WSQ7s40Nv
- UsO9DbvpDMLDeXG1N8j63elcrU02R43qalcSWJJ6AM/kMgf/5tnFu0DM1LJrTdFVi1pu
- 7sVgOpOH/KhRje0HfgFw6en+Z3kjSgdDP5pGzYXNjCVr/7yz1Iai0pEt2vq2RCeqYmjV
- Sizg==
-X-Forwarded-Encrypted: i=1;
- AL+hErEFGOlSRHzps86an6opIdCXTiPtQWepzXH+TDXOcw+ACdgmeik5vgQIq9/wPXBdILClUWMM2jY8@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uF7VmWdA4hDWCpFvPod4cMgamKo0Ib8aFQtQB7PZev0jPTNPVxT
- timeetQRoTOZ6EuY5Br8rqWtCgfCSvNrLj9hXesp36LyccEdbNOaj84B00gA4duM
-X-Gm-Gg: AZFdTZdO+bxh+JQ+p7Nnuihf0q29W8PnshLQP2GX16VB6hdkh7F+i0X1y4JJTmFB/Yz
- WveTiUmCE2JEo9dJMn8U3bTuGgKYxAUeQJ/IqhlUbT5+hWmqKhoKOANklamhoCYV1iFTHabMyDo
- QrdqAOlq+G16SbvrY05ye9kRxQWtnq5JilMV3+00R5etGc66LVM9cGCKY/p9YiYsfOvl3shlwXY
- azvOpSTC/oAjEbCgDdB/7jaOURDMZDig0cKKrH16UCcW6Vf5UY7ZLAvnsVr+pB0fwiL4NLDfxLj
- umck8kR5bZNY+vhAx+qqPRt5+9c82Djn3gyc18+u3AZawSOPMUqq6EQQDJ9tr9BE3dd+4pAQH1X
- 9HiGda2GUhj88TC+bOomv6L6SgE/zlAI4GukyEUamC8zh3+ViHzDkmR8qhICaGuvJuqBNRTrtxo
- QEcEfMl8S9X6Twulac2A1aGjiKjLv8gnnHOiv2QCLPenafEoIIBc9IBlQbRR7aRLCd4PjaM+Mox
- w8TG3K68aI/ESb9U6Wmt5CIMaCrWlA7gZwLmHXRkTQJcKjn0I8NVddHfiWhrb6TU092pgqEIR0s
- ptHJ2QTJXWoyXU//oGOE6NN0JTyi/pNZlH8XM+DSf6mXMr7woAMROo0Wh54TAlYalcwZaLaaXYh
- y42FjOsSHNROYFooZcZmu3X25xg==
-X-Received: by 2002:adf:e002:0:10b0:4d8:d2c2:eef9 with SMTP id
- ffacd0b85a97d-4ea596e8d6dmr4750390f8f.5.1797433882035; 
- Wed, 16 Dec 2026 07:11:22 -0800 (PST)
-Received: from [192.168.1.43] (115.red-2-136-224.staticip.rima-tde.net.
- [2.136.224.115]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ea5c41d11dsm7513354f8f.44.2026.12.16.07.11.20
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 16 Dec 2026 07:11:21 -0800 (PST)
-Message-ID: <cd69210ff64feb214ef1e0eeac4a61f60418da57.camel@gmail.com>
-Subject: Re: [PATCH] drm/amd/display: Disable unsupported signal scrambling
- on old DCE versions (v3)
-From: Timur =?ISO-8859-1?Q?Krist=F3f?= <timur.kristof@gmail.com>
-To: =?ISO-8859-1?Q?B=F6sz=F6rm=E9nyi_Zolt=E1n?= <zboszor@gmail.com>, 
- amd-gfx@lists.freedesktop.org
-Cc: Alex Deucher <alexander.deucher@amd.com>
-Date: Wed, 16 Dec 2026 16:11:20 +0100
-In-Reply-To: <cb91a680-3e3e-4200-8985-ccf99cb02434@gmail.com>
-References: <20261216122332.860712-1-zboszor@gmail.com>
- <695074eb3ffebdb1634451041e15ccd1719e16dc.camel@gmail.com>
- <cb91a680-3e3e-4200-8985-ccf99cb02434@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
+	by gabe.freedesktop.org (Postfix) with ESMTP id F3BA4112A18;
+	Wed, 16 Dec 2026 15:15:14 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0D762112A14;
+ Wed, 16 Dec 2026 15:15:04 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 1BED66288F;
+ Wed, 16 Dec 2026 15:15:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA5AE1F00936;
+ Wed, 16 Dec 2026 15:15:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797434102;
+ bh=NkslqbQioFiQp/SUrsTxFfxtH5LcD8wMl8HDqOtbvxc=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=EXVHloEfWEbw6kGXV1kUzgAsWQX/o54mC8g/IbDcxaO7qwjKYKs0x+QrzblhiPpnX
+ B02j1n34kRCMnJCNidgEoe210SOv4veV/MF15JS8gxABCMBLdv7dDlNIrfbYT4F/S9
+ 3ppgEUHrMkvVZIBkEUPCjMM3Q4ci5rXEhbbgGja3jTUdbl0OxMKGXRPd1u/FnRAabQ
+ QXtR7MYIonFv214u9iWoZU4PEgHcu37o7nn7uqnuXYPEyPFJynqJE6nAk8fNpuHNEt
+ 5VkVMnRF4PeVPbTAhYeAwjyVKpOfih03r1yE9QZKCatZCxFM8XwfSlh2060mp/hwv+
+ 65cotvyY6421Q==
+Message-ID: <sashiko-outbox-273279@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/2] drm/amd/display: Bound DMUB waits when
+ disable_timeout is set
+To: "Ali Burak Sert" <lckt0@protonmail.com>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
+In-Reply-To: <20261216-dmub-bound-waits-v1-1-535d96192bb2@protonmail.com>
+References: <20261216-dmub-bound-waits-v1-0-535d96192bb2@protonmail.com>
+ <20261216-dmub-bound-waits-v1-1-535d96192bb2@protonmail.com>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Date: Wed, 16 Dec 2026 15:15:02 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -89,104 +50,153 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 2026-12-16 at 16:08 +0100, B=C3=B6sz=C3=B6rm=C3=A9nyi Zolt=C3=A1n w=
-rote:
-> 2026. 12. 16. 13:29 keltez=C3=A9ssel, Timur Krist=C3=B3f =C3=ADrta:
-> > On Wed, 2026-12-16 at 13:23 +0100, Zolt=C3=A1n B=C3=B6sz=C3=B6rm=C3=A9n=
-yi wrote:
-> > > When connected to a TV with this capability:
-> > >=20
-> > > =C2=A0=C2=A0 Vendor-Specific Data Block (HDMI Forum), OUI C4-5D-D8:
-> > > =C2=A0=C2=A0=C2=A0=C2=A0 ...
-> > > =C2=A0=C2=A0=C2=A0=C2=A0 Supports scrambling for <=3D 340 Mcsc
-> > > =C2=A0=C2=A0=C2=A0=C2=A0 ...
-> > >=20
-> > > DC only took the TV's capabilities for programming
-> > > LTE_340MCSC_SCRAMBLE =3D 1.
-> > >=20
-> > > However, with an AMD Kabini based miniPC from ~2013 (Zotac ZBOX
-> > > NANO AQ01), such TV cannot show a stable picture, even when
-> > > using a low-ish resolution.
-> > >=20
-> > > In my case, a 2026 model Samsung UE43M74H pulled the HPD signal
-> > > low after ~7.5 seconds, then pulled it up after ~1.3 seconds,
-> > > resulting in the AMDGPU driver to tear down and re-program the
-> > > HDMI signal, which in turn resulted in constant loss of signal,
-> > > with the TV finally announcing "no signal".
-> > >=20
-> > > On the other hand, with kernel 7.3.x and using amdgpu.dc=3D0,
-> > > the picture was stable at the TV's highest resolution, in this
-> > > case, 4096x2160.
-> > >=20
-> > > The same TV in another mode (depending on its "Input Signal Plus"
-> > > setting being on or off) does not announce the vendor-specific
-> > > data block, and the highest resolution in this case is 3840x2160.
-> > > Both DC and and amdgpu.dc=3D0 generated stable picture when this
-> > > "Input Signal Plus" setting was off.
-> > >=20
-> > > As pointed out by Timur Krist=C3=B3f, a TODO comment in
-> > > dce_stream_encoder.c
-> > > says that LTE_340MCSC_SCRAMBLE is a new feature for DCE 11+ but
-> > > it was programmed unconditionally for every DCE generation.
-> > > On the other hand, dc=3D0 never programmed it.
-> > >=20
-> > > Change LTE_340MCSC_SCRAMBLE programming to do it only for
-> > > DCE 11.0 or newer.
-> > >=20
-> > > v1: Narrowed down testing on DCE 8.3.
-> > > v2: Cover DCE 6/8/10.
-> > > v3: Use the Fixes: commit suggested by sashiko
-> > >=20
-> > > Signed-off-by: Zolt=C3=A1n B=C3=B6sz=C3=B6rm=C3=A9nyi <zboszor@gmail.=
-com>
-> > > Assisted-by: LLM
-> > > Fixes: 4a36fcbaec4e ("drm/amd/display: correct stream
-> > > LTE_340MCSC_SCRAMBLE value")
-> > > Link: https://gitlab.freedesktop.org/drm/amd/-/work_items/6018
-> > Thanks for your patience hunting down this bug. Nice work!
-> >=20
-> > Reviewed-by: Timur Krist=C3=B3f <timur.kristof@gmail.com>
->=20
-> Should I re-send a v4 with your RB added?
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] drm/amd/display: DMUB retry budget overshoots and multiplies
+  under dmub_lock
+- [Medium] drm/amd/display: IPS exit ignores dc_dmub_srv_is_hw_pwr_up()
+  failure
+- [Low] drm/amd/display: commit message misstates default DMUB timeout
+  as 100 ms
+--
 
-I think the maintainers can add it when they pick up the patch.
-They will let you know if a new version is needed.
+commit a6b2fe3a18b04693dcb77963d0b9a862cc4050ba
+Author: Ali Burak Sert <lckt0@protonmail.com>
 
->=20
-> >=20
-> > > ---
-> > > =C2=A0=C2=A0drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector=
-.c | 3
-> > > ++-
-> > > =C2=A0=C2=A01 file changed, 2 insertions(+), 1 deletion(-)
-> > >=20
-> > > diff --git
-> > > a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-> > > b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-> > > index 362a3c6ce7e3..2d4c2c0c98ba 100644
-> > > --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-> > > +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-> > > @@ -1617,7 +1617,8 @@ create_stream_for_sink(struct drm_connector
-> > > *connector,
-> > > =C2=A0=C2=A0	stream->dm_stream_context =3D aconnector;
-> > > =C2=A0=20
-> > > =C2=A0=C2=A0	stream->timing.flags.LTE_340MCSC_SCRAMBLE =3D
-> > > -		connector-
-> > > > display_info.hdmi.scdc.scrambling.low_rates;
-> > > +		connector-
-> > > > display_info.hdmi.scdc.scrambling.low_rates &&
-> > > +		sink->ctx->dce_version >=3D DCE_VERSION_11_0;
-> > > =C2=A0=20
-> > > =C2=A0=C2=A0	list_for_each_entry(connector_mode, &connector->modes,
-> > > head)
-> > > {
-> > > =C2=A0=C2=A0		/* Search for preferred mode */
+drm/amd/display: Bound DMUB waits when disable_timeout is set
+
+This commit adds a 2-second retry budget to the DMUB wait loops in
+dc_dmub_srv.c when disable_timeout is set, so unresponsive DMCUB firmware
+exits through the existing error paths instead of spinning indefinitely.
+
+> The budget is measured in time, not in retries, because the call sites
+> pass different per-call timeouts (100 ms by default, 500 ms for the
+> hardware power-up wait, and caller-provided values through
+> dc_dmub_srv_cmd_list_queue_execute_timeout()). 2 seconds is 20 times the
+> default timeout, so the slow responses that the original commit was
+> written for are still waited out.
+
+[Severity: Low]
+Does this commit message state the right default timeout?
+DMUB_CMD_DEFAULT_MAX_WAIT_US in dc_dmub_srv.h is 500000 (500 ms), not
+100 ms, so 2 seconds is 4 times the default timeout rather than 20 times.
+
+> diff --git a/drivers/gpu/drm/amd/display/dc/dc_dmub_srv.c b/drivers/gpu/d=
+rm/amd/display/dc/dc_dmub_srv.c
+> index 220e3fc34f3fe..254d105c7b9da 100644
+> --- a/drivers/gpu/drm/amd/display/dc/dc_dmub_srv.c
+> +++ b/drivers/gpu/drm/amd/display/dc/dc_dmub_srv.c
+> @@ -41,6 +41,30 @@
+>  #define DC_LOGGER CTX->logger
+>  #define GPINT_RETRY_NUM 20
+> =20
+> +/*
+> + * When disable_timeout is set, a DMUB wait that times out is retried in=
+stead
+> + * of failing, because DMCUB can legitimately take longer than the per-c=
+all
+> + * timeout and proceeding while it is still busy races with IPS. The ret=
+ries
+> + * are bounded so that a DMCUB that has stopped responding is reported t=
+hrough
+> + * the existing error paths instead of spinning forever. The bound is far
+> + * above any observed legitimate latency and well below the hard lockup
+> + * threshold, since some of these waits run with interrupts disabled.
+> + */
+> +#define DC_DMUB_RETRY_BUDGET_NS 2000000000ULL
+> +
+> +static bool dc_dmub_srv_should_retry(const struct dc_dmub_srv *dc_dmub_s=
+rv,
+> +				     enum dmub_status status,
+> +				     unsigned long long start_ns)
+> +{
+> +	struct dc_context *ctx =3D dc_dmub_srv->ctx;
+> +
+> +	if (!dc_dmub_srv->disable_timeout || status =3D=3D DMUB_STATUS_OK)
+> +		return false;
+> +
+> +	return dm_get_elapse_time_in_ns(ctx, dm_get_timestamp(ctx), start_ns) <
+> +	       DC_DMUB_RETRY_BUDGET_NS;
+> +}
+
+[Severity: Medium]
+Can this still hold adev->dm.dmub_lock with interrupts disabled long enough
+to trigger the 10-second NMI hard lockup detector?
+
+dc_dmub_srv_should_retry() only checks elapsed time after each full wait
+call returns without clamping the next call's timeout_us to the remaining
+budget.  Because dmub_srv_wait_for_idle() runs 500,000 iterations of MMIO
+reads plus udelay(1) per default call, each call takes more than 500 ms
+wall-clock, so a wait finishing just under 2 s launches another full call
+and overshoots to 2.5-3.5+ s.
+
+On top of that, dm_execute_dmub_cmd_list() holds spinlock_irqsave on
+dmub_lock across dc_dmub_srv_cmd_run_list(), which chains
+dc_dmub_srv_cmd_list_queue_execute() and dc_dmub_srv_wait_for_idle() with
+separate start_ns budgets, and both queue-execute helpers reset start_ns on
+each command in the list.  A second CPU entering dm_execute_dmub_cmd_list()
+from a path without dc_lock disables local IRQs before spinning on
+dmub_lock for the first CPU's entire hold time and then runs its own fresh
+budget, stacking IRQ-disabled time past the hard lockup threshold.
+
+Sharing a single deadline across the dmub_lock critical section and
+clamping each wait's timeout_us to the remaining budget would keep the
+IRQ-disabled hold time bounded.
+
+[ ... ]
+
+> @@ -1358,16 +1391,14 @@ bool dc_dmub_srv_is_hw_pwr_up(struct dc_dmub_srv =
+*dc_dmub_srv, bool wait)
+>  	dc_ctx =3D dc_dmub_srv->ctx;
+> =20
+>  	if (wait) {
+> -		if (dc_dmub_srv->disable_timeout) {
+> -			do {
+> -				status =3D dmub_srv_wait_for_hw_pwr_up(dc_dmub_srv->dmub, 500000);
+> -			} while (status !=3D DMUB_STATUS_OK);
+> -		} else {
+> +		start_ns =3D dm_get_timestamp(dc_ctx);
+> +		do {
+>  			status =3D dmub_srv_wait_for_hw_pwr_up(dc_dmub_srv->dmub, 500000);
+> -			if (status !=3D DMUB_STATUS_OK) {
+> -				DC_ERROR("Error querying DMUB hw power up status: error=3D%d\n", sta=
+tus);
+> -				return false;
+> -			}
+> +		} while (dc_dmub_srv_should_retry(dc_dmub_srv, status, start_ns));
+> +
+> +		if (status !=3D DMUB_STATUS_OK) {
+> +			DC_ERROR("Error querying DMUB hw power up status: error=3D%d\n", stat=
+us);
+> +			return false;
+>  		}
+>  	} else
+>  		return dmub_srv_is_hw_pwr_up(dc_dmub_srv->dmub);
+
+[Severity: Medium]
+Does returning false here leave callers accessing powered-down hardware?
+
+Previously, disable_timeout was unconditionally true on all four ASICs
+implementing is_hw_powered_up (DCN 3.5, 3.6, 4.2 and 4.2b), so
+dc_dmub_srv_is_hw_pwr_up(..., true) never returned false.  Its only callers
+in dc_dmub_srv_exit_low_power_state() only execute ASSERT(0) on a false
+return and fall through to dmub_srv_sync_inboxes(),
+dc_dmub_srv_notify_idle(), and a second dc_dmub_srv_is_hw_pwr_up() wait.
+
+Because dc_dmub_srv_exit_low_power_state() returns void,
+dc_dmub_srv_apply_idle_power_optimizations() then unconditionally clears
+dc_dmub_srv->idle_allowed =3D false, allowing subsequent DCN MMIO and DMUB
+accesses to run against powered-down hardware without retrying IPS wake.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-dmub-bound=
+-waits-v1-0-535d96192bb2@protonmail.com?part=3D1
