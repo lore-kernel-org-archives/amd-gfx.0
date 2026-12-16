@@ -2,43 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 155DE606A31F
-	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 00:22:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED423606A31D
+	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 00:22:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=g7jwZWA9
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=R8ONlcgm
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 875B310EE06;
-	Wed, 16 Dec 2026 00:22:34 +0000 (UTC)
-Received: from SA9PR02CU001.outbound.protection.outlook.com
- (mail-southcentralusazon11013021.outbound.protection.outlook.com
- [40.93.196.21])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3FEEF10E293
- for <amd-gfx@lists.freedesktop.org>; Wed, 16 Dec 2026 00:22:28 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 847D810E070;
+	Wed, 16 Dec 2026 00:22:37 +0000 (UTC)
+Received: from BL0PR03CU003.outbound.protection.outlook.com
+ (mail-eastusazon11012061.outbound.protection.outlook.com [52.101.53.61])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A0EED10E070
+ for <amd-gfx@lists.freedesktop.org>; Wed, 16 Dec 2026 00:22:30 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=gLcI64N0AajjOMjGxy7PyWzkSuciKl3g4GLCUi8rlIoOsVjM9pSpL7toiqYQwDCQk7rWsyx/t8TZdKXp0aR5WxOGmOGG9lqM2oTqt0PiS01q3uE9u69OgMiZnichVfB+YeP5H8jTKAIKkEDiVfTemPMz4ti3zTlrCSP5KmMdrLMb2gpxB7iq1VRIDjAXL+MG9wtTuGrSB4KFSVKLkXHQXMMa3AGKqJNEQWOTkU3J49s8fuNlaGRIxUv9YbyOg5gb7Y45KRH39igyjizvws2sI6sCr6MCt1/Gyh1J6hlXcVa+2b0BluPNitI2VUpHS4PMfhP35vIiQiE68IjXUtZzAA==
+ b=gkVX4HPog2ZF4MxM1prK08kfmyNZ+u3aV/V0bgyh4eSB0UWD1bQpVy/Gej4cT+naUWtvnBn69C7b+bqVz2/qSGDmLDA+pJgD9nCWN5mgwuh8WydKoch4zPdpaP6Xb29uEOjlO81z8ZlkcVO7A8PHrPOXCHrL96BTitYF+IXVd0hr+/wcgBq6MZdACNtfpvPLwXQLRx+6Ve6dnAEngidl+/qonhkw4NjNDauAIZ2g4ewVWRxLSO/Je3WktYphQCbw4byjmMdpB3goOMoazkqzRL71XSLbwkMyPwl3NSmiGXiW9JxyQEqxqIacIgSOsIpnWeBtqQXZDkrpNyHZMtaaTA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=/z2YQMpoYbnc4vGnkYVxqPHjfSQUWcNigLiw1V+lzl8=;
- b=McWRRb37UCjZexA7e7JBtp+n2fANo0OdGvVcDK5kI07Hiet1adIGbr7GjPNZ2hfVFoqRhJSXM75kFIY7TL+9Lc3wgS8SNKHbcys9IohERMF107qPe3pwclsSQLsDHl1cTrv+8E8mIB8D6J7NFYL7UE6bjzfz718oL+WenTa7ea9LUxYfSTDzdj2VMLmU+G8TZFF4cVA8bDQvCVPLN2OrQB+zj1EUdrZU62GEGCgO2vHd57eYN42hB32W1h4hP2s2v3IfDcI8sgXxCqPuEK477bMxBGT/NVjZGuQrPwU6JJAtIhvbk7zzE26GDX+VjxsE0Z3GRLSuluthzvbkHNRmOw==
+ bh=GMHJU1x8gVVOSVZSLLkR1L7DQsnklcZGSpflOEjZkp4=;
+ b=pMhajCbnJ3vuesd1wnjRzBrWy3q+X9BPY/yeqaUE4GlwPDzrlVFId//VnxISmno2l4of3e0075Nc1/h6av4aUOyeAQA7HF/vHZ5HflkMDTxVRdQTEvfDSHNcR41G0YsnmfuOw6IubY2ThB12y0dt7Lqyypv2FE6kV/t7pED5/MZhRWojpMfpbD5gLrOkOqVfP9nJyOSWjzJgxDpCAUWT8p96znXXOdtf9UDX8ZAVAaLnwlx7oqm20q7CRV0BQyy354D3SDqbYQ6QGRo4KiM3l1vcQR092qMnqZ+W00v8MGdUti8/FiQAq2jY/JMFD5p74rFawrLpBO6p+jIW/Prf3A==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=/z2YQMpoYbnc4vGnkYVxqPHjfSQUWcNigLiw1V+lzl8=;
- b=g7jwZWA9fSHrOtuqVm3PAoG6p8VGtRI3pwc0Nqmo5G5LrbOeAIqSL8itnR9T/oMm3fOHHnbpp8/ps654OlI3NDWT0FJMrTDgjTeb5rTm8UAJZ1iwnjUteJ2TwFeMDCOr1PWIips+EsggIkaLCs0XAmU96VDgGRaViPBmDhJAAyA=
-Received: from CYXP220CA0001.NAMP220.PROD.OUTLOOK.COM (2603:10b6:930:ee::8) by
- CY8PR12MB8268.namprd12.prod.outlook.com (2603:10b6:930:6c::16) with
- Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.16; Wed, 16 Dec 2026 00:22:21 +0000
+ bh=GMHJU1x8gVVOSVZSLLkR1L7DQsnklcZGSpflOEjZkp4=;
+ b=R8ONlcgmbYTRpNkw+OPAhHxVS4vmCrUNZ8EWnKhMH2u8sYMBwIfBeR9IpX4ByIT0sab56sAOuCn0VFKXScan/AFgKw1xXBbW9vwo90+CXQXeTphc4LWdpLUaTEx1fCSOdo4s/oV5TQAsBYS17/oYo1QVOpbW6L9QT8YMsy5UMFg=
+Received: from CYXP220CA0002.NAMP220.PROD.OUTLOOK.COM (2603:10b6:930:ee::12)
+ by BN7PPFD91879A44.namprd12.prod.outlook.com (2603:10b6:40f:fc02::6e5) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Wed, 16 Dec
+ 2026 00:22:24 +0000
 Received: from PH3PEPF00059617.namprd05.prod.outlook.com
- (2603:10b6:930:ee:cafe::a4) by CYXP220CA0001.outlook.office365.com
- (2603:10b6:930:ee::8) with Microsoft SMTP Server (version=TLS1_3,
+ (2603:10b6:930:ee:cafe::32) by CYXP220CA0002.outlook.office365.com
+ (2603:10b6:930:ee::12) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Wed,
- 16 Dec 2026 00:22:21 +0000
+ 16 Dec 2026 00:22:23 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com;
  dkim=none (message not signed)
@@ -49,20 +48,20 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
 Received: from satlexmb09.amd.com (165.204.84.17) by
  PH3PEPF00059617.mail.protection.outlook.com (10.167.243.21) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Wed, 16 Dec 2026 00:22:21 +0000
+ 15.21.731.6 via Frontend Transport; Wed, 16 Dec 2026 00:22:23 +0000
 Received: from ruijing-dev0.amd.com (10.180.168.240) by satlexmb09.amd.com
  (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 15 Dec
- 2026 18:22:20 -0600
+ 2026 18:22:21 -0600
 From: Ruijing Dong <ruijing.dong@amd.com>
 To: <amd-gfx@lists.freedesktop.org>
 CC: <Christian.Koenig@amd.com>, <alexander.deucher@amd.com>,
  <leo.liu@amd.com>, <Boyuan.Zhang@amd.com>, <David.Wu3@amd.com>,
- <benjamin.cheng@amd.com>, <yinjie.yao@amd.com>, <ruijing.dong@amd.com>,
- Suresh Guttula <suresh.guttula@amd.com>
-Subject: [PATCH v10 1/9] drm/amd/pm: add NVE slice power control
-Date: Tue, 15 Dec 2026 19:21:30 -0500
-Message-ID: <20261216002138.3243686-2-ruijing.dong@amd.com>
+ <benjamin.cheng@amd.com>, <yinjie.yao@amd.com>, <ruijing.dong@amd.com>
+Subject: [PATCH v10 3/9] drm/amdgpu: add NVE v0.5 register headers,
+ IH source IDs and PSP firmware types
+Date: Tue, 15 Dec 2026 19:21:32 -0500
+Message-ID: <20261216002138.3243686-4-ruijing.dong@amd.com>
 X-Mailer: git-send-email 2.55.0.193.g27ea71069a
 In-Reply-To: <20261216002138.3243686-1-ruijing.dong@amd.com>
 References: <20261216002138.3243686-1-ruijing.dong@amd.com>
@@ -74,29 +73,29 @@ X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb09.amd.com
  (10.181.42.218)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH3PEPF00059617:EE_|CY8PR12MB8268:EE_
-X-MS-Office365-Filtering-Correlation-Id: c4c44b58-5501-4439-3645-08df5b0aa6bf
+X-MS-TrafficTypeDiagnostic: PH3PEPF00059617:EE_|BN7PPFD91879A44:EE_
+X-MS-Office365-Filtering-Correlation-Id: edfedde9-cc0d-4fb8-b0a7-08df5b0aa81b
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|1800799024|36860700016|82310400026|23010399003|22082099003|18002099003|261021123027099003|10067099003|261022105027099003|261026121527099003|261028144727099003|261102123227099003|261022075727099003|261021121427099003|261026140227099003|261009221227099003|261009223027099003|6133799003|56012099006|11063799006;
-X-Microsoft-Antispam-Message-Info: IxhLHrYeE/hekfj9zvpvilykObuxoLk4NUVHPDXIf/bUmUsT01am8v7aQPIWMLIqivAFHAg+jtkOt+orsZHFB5mwSV9GBQPxShg7nxS9DKLWj5T5vVA6GjB1JWgweHEp3MYEdpsTqIBdFq+wCF/AMLm7dwsnM/NMD+E9D90MDxaB+yktGISON3UOUP+RonPbc35XQ7WHrWHpZPtWiEWYBTrIHnU6hAEDzfkeuAvbkR+dwPGgkdwhcGDqVAK30LDX4DyK4DTjMb9QFhqeibNuHb+YxXvibHKoPttttB0DGjq4Edp0qYkOMFNsMavvEYP+PR2+cU5F81hlTTvQ0kXStIC81WVlhES56JRxfID9JupHZ+aXh3PUVun5YkU+w7nV7rMExjCImHS1GvVQhBH1Y5XlRnoF585QgoIJj5SmBeUfZYGeWLekmfPOqvnJOFARhl35dq8bR0PwtUmXAkDbmRVIO21KHuBEgN5sgQjBfUwDCuTapa7TnMTBthHbW7B9lOXKRg/pY+uRqBKIxhI+p68yp2LBjM99RGXERCOmNtbhQepxUtCSf4NMWjBcodLtnevaTdScGCYEVE6tKOtAsD1b/vh36b2c0i7G+Y+sqlS9Dn0qTaW6f4RfS21/tGnzHav3do168O0dzho2sdBVA7yaa3Ry5Xc3deaWyGPLNSegALI7akq31mQIivNE4ETigioxDr0i1V7vKmGCnyFkGg==
+ ARA:13230040|23010399003|1800799024|36860700016|376014|82310400026|18002099003|22082099003|261102123227099003|10067099003|261028144727099003|261022115727099003|261022105027099003|261022113327099003|261026121527099003|261026140227099003|261021121427099003|261022075727099003|261009223027099003|11063799006|56012099006|3023799007;
+X-Microsoft-Antispam-Message-Info: HCSn90YMjg0NlDJaNv1hGe+4tY0lTL//sa/r07kf+21vO5vbcEC/XRD9hpbA+rxHgo3tJDU9u7ICs9K0yRzbM3z9IWiR/Z1tOGSHJgtmnt2sGd4nElfN88Z1+RapXlmkaBaCg9idHwh6hw4vhfFFueYrnD2Hxtqp5EgR7OKt5U1j+nxFzHcFih7JPRD4IoPjoLF/RMHdOQr02yqaJNmmWe8sKTLvULS8WoXodgMF13iqbXRQMqxfEpyd5HCUF+qy1HhLFjuHC0lOofOXIFwnPgu9LIaJtbSWXpovQcvd/BFsU8uLpd7HICzWjrlHegDB+Y2aiMr6hxxO827NgqYdTWT9w+9jrkzRNH9N0X72+QCFK2aMt8cf9Z0VGCLHbybWsq8Le+W6KC0SppG4waN38kjgYwhr9Sorcwq7fz67GzdLy5q23LeMphuaF1JRu1FxB+gDYOi/fLw+8hrwR0lBaji1PC+5iVg/jLgGyJ4hqlLzEVbej4ONpnXlq+CoBwxEd/nL6ZIR3byMjMBY6+LFWlvgfm1xedJX5soin0AHneiawfLwf+zcYkm22xWsCiYQYwGSEGGWMbC6s714OxwUy4xAhd0Md3M7oQjtXHXwUZ+O8YAQ39vGqbO0M06qf+AVMzwJqfeo+brj0zDqEyuVsN7U6No3+MR9dMe/ibz1wNIkqhV758IWH3Qj3NbhUOyeiugG9Qk5uxUzOK8XiOQbCw==
 X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:satlexmb09.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(376014)(1800799024)(36860700016)(82310400026)(23010399003)(22082099003)(18002099003)(261021123027099003)(10067099003)(261022105027099003)(261026121527099003)(261028144727099003)(261102123227099003)(261022075727099003)(261021121427099003)(261026140227099003)(261009221227099003)(261009223027099003)(6133799003)(56012099006)(11063799006);
+ SFS:(13230040)(23010399003)(1800799024)(36860700016)(376014)(82310400026)(18002099003)(22082099003)(261102123227099003)(10067099003)(261028144727099003)(261022115727099003)(261022105027099003)(261022113327099003)(261026121527099003)(261026140227099003)(261021121427099003)(261022075727099003)(261009223027099003)(11063799006)(56012099006)(3023799007);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: wbuDnuag0N3JvzwCXoUvsnGw4DMVxd/hubgZf04+GysZTCFntmZUATJn/N7/e6HJAGvT4kkuVZfSvwTNiprlpD3vgiGyAue6CszH5DfeTZUGemXBgoC/tFcYz7c2oLqucQ75lIVa2fp1EC3wBk+LQdG9rauyHHjTO+l3ZncGnBmYxLGTq6yc6J6ozxuW2qQDnt+nS3KYxyONRO7A/MGVUIa0kw3Nux4+Uvy44SRbhL4rBCec7yc8Hj69Xw/AR5GXaQ9ziNxKIkgRFsH5b+lTM5wP8oCnErRYYdN/XrMaokEoKlRqnEaVHnzrn0c2VdceOJti0PYe7QlG7bc8Z+io1O9xjrq5PzvbAyaXHbCxvm8PxRSjj+qMe1jnupj6a989rZFfVouOgLMjEg5Sc7IX7ga7UcuxH67fGl8T4DIozcOH0oydT5RJcc/TSuIGThcr
+X-MS-Exchange-AntiSpam-MessageData-0: VhxE0JNdnDUdSTif3V2RmiYyzhtMs16sq1fgRX20msFpF6+CCJJagxdm7g7EJcyrA8KgMrPAq9DvNb+OsaP8/ATeymto/0niTOP6fXoSx6nIDThYG55BdyAdXKTHEz1ZcC34IAlrQnG8oJBiqpK68jQU7P+9m6OQjk9O6XmFRgbAYMvSabK7M2Uy0DfE01i7/GNX/ATkPjnHvt7DMUwqHz1Q83FX3nOL9qK3VXUKs919QFQVUbNq0+qMHuT3iCSWkZlA8KMPUkB02CXEAT0YQOANRlk0V2C3oyrQIT1GMJlP9CDExlXRoB4b8tHCZBDsXn4xGyuMFd2idJKYhDJwJAnOrEO+3V66E2TA2Y4y29FAqBshOwSw5Ff+cLcAVOm4HrdIFiN2WVKBFhgRRJ+xfNOgHtTLAKhYF5romHQqexJazWA2dB1e0haPeaRa8cmv
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 00:22:21.4181 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: c4c44b58-5501-4439-3645-08df5b0aa6bf
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 00:22:23.6999 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: edfedde9-cc0d-4fb8-b0a7-08df5b0aa81b
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
  Helo=[satlexmb09.amd.com]
 X-MS-Exchange-CrossTenant-AuthSource: PH3PEPF00059617.namprd05.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR12MB8268
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BN7PPFD91879A44
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -114,692 +113,575 @@ X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add amdgpu_dpm_set_nve_slices() to turn the NVE clock slices (base,
-ENC, DEC) on and off, and pp_dpm_nveclk1..3 to select their clock levels.
-Each SMU maps the logical slices to its own PMFW clocks.
+Add the NVE v0.5 register offset and shift/mask headers, the NVE
+interrupt source IDs, the NVE hardware ID used by IP discovery and
+PSP GFX firmware type entries for NVE ucode/data/post-load.
 
-Signed-off-by: Suresh Guttula <suresh.guttula@amd.com>
+Reviewed-by: Boyuan Zhang <Boyuan.Zhang@amd.com>
 Signed-off-by: Ruijing Dong <ruijing.dong@amd.com>
 ---
-v3:
-- turn the slices back on when a split turn-off fails halfway
+ drivers/gpu/drm/amd/amdgpu/psp_gfx_if.h       |   3 +
+ .../include/asic_reg/nve/nve_0_5_0_offset.h   | 236 +++++++++++++++++
+ .../include/asic_reg/nve/nve_0_5_0_sh_mask.h  | 242 ++++++++++++++++++
+ .../amd/include/ivsrcid/nve/irqsrcs_nve_0_5.h |  30 +++
+ drivers/gpu/drm/amd/include/soc15_hw_ip.h     |   1 +
+ 5 files changed, 512 insertions(+)
+ create mode 100644 drivers/gpu/drm/amd/include/asic_reg/nve/nve_0_5_0_offset.h
+ create mode 100644 drivers/gpu/drm/amd/include/asic_reg/nve/nve_0_5_0_sh_mask.h
+ create mode 100644 drivers/gpu/drm/amd/include/ivsrcid/nve/irqsrcs_nve_0_5.h
 
- .../gpu/drm/amd/include/kgd_pp_interface.h    |   3 +
- drivers/gpu/drm/amd/pm/amdgpu_dpm.c           |  15 ++
- drivers/gpu/drm/amd/pm/amdgpu_pm.c            |  58 ++++++
- drivers/gpu/drm/amd/pm/inc/amdgpu_dpm.h       |  12 ++
- drivers/gpu/drm/amd/pm/inc/amdgpu_pm.h        |   3 +
- drivers/gpu/drm/amd/pm/swsmu/amdgpu_smu.c     | 172 +++++++++++++++++-
- drivers/gpu/drm/amd/pm/swsmu/inc/amdgpu_smu.h |  54 ++++++
- drivers/gpu/drm/amd/pm/swsmu/inc/smu_types.h  |  12 +-
- drivers/gpu/drm/amd/pm/swsmu/inc/smu_v15_0.h  |  12 ++
- .../gpu/drm/amd/pm/swsmu/smu15/smu_v15_0.c    |  86 +++++++++
- 10 files changed, 420 insertions(+), 7 deletions(-)
-
-diff --git a/drivers/gpu/drm/amd/include/kgd_pp_interface.h b/drivers/gpu/drm/amd/include/kgd_pp_interface.h
-index 75b2b52e21b4..df130c37166d 100644
---- a/drivers/gpu/drm/amd/include/kgd_pp_interface.h
-+++ b/drivers/gpu/drm/amd/include/kgd_pp_interface.h
-@@ -119,6 +119,9 @@ enum pp_clock_type {
- 	PP_DCLK1,
- 	PP_ISPICLK,
- 	PP_ISPXCLK,
-+	PP_NVECLK1,
-+	PP_NVECLK2,
-+	PP_NVECLK3,
- 	OD_SCLK,
- 	OD_MCLK,
- 	OD_FCLK,
-diff --git a/drivers/gpu/drm/amd/pm/amdgpu_dpm.c b/drivers/gpu/drm/amd/pm/amdgpu_dpm.c
-index 081335f62699..2fe4bf57cc72 100644
---- a/drivers/gpu/drm/amd/pm/amdgpu_dpm.c
-+++ b/drivers/gpu/drm/amd/pm/amdgpu_dpm.c
-@@ -817,6 +817,21 @@ bool amdgpu_dpm_reset_vcn_is_supported(struct amdgpu_device *adev)
- 	return ret;
- }
- 
-+int amdgpu_dpm_set_nve_slices(struct amdgpu_device *adev, uint32_t mask, bool on)
-+{
-+	struct smu_context *smu = adev->powerplay.pp_handle;
-+	int ret;
-+
-+	if (!is_support_sw_smu(adev))
-+		return -EOPNOTSUPP;
-+
-+	mutex_lock(&adev->pm.mutex);
-+	ret = smu_set_nve_slices(smu, mask, on);
-+	mutex_unlock(&adev->pm.mutex);
-+
-+	return ret;
-+}
-+
- int amdgpu_dpm_get_dpm_freq_range(struct amdgpu_device *adev,
- 				  enum pp_clock_type type,
- 				  uint32_t *min,
-diff --git a/drivers/gpu/drm/amd/pm/amdgpu_pm.c b/drivers/gpu/drm/amd/pm/amdgpu_pm.c
-index 48c52ac0fc77..4efabe7669a1 100644
---- a/drivers/gpu/drm/amd/pm/amdgpu_pm.c
-+++ b/drivers/gpu/drm/amd/pm/amdgpu_pm.c
-@@ -981,6 +981,7 @@ static ssize_t amdgpu_get_pp_features(struct device *dev,
-  * pp_dpm_socclk and pp_dpm_dcefclk interfaces are only available for
-  * Vega10 and later ASICs.
-  * pp_dpm_fclk interface is only available for Vega20 and later ASICs.
-+ * pp_dpm_nveclk1..3 are only available for ASICs with NVE DPM support.
-  *
-  * Reading back the files will show you the available power levels within
-  * the power state and the clock information for those levels. If deep sleep is
-@@ -1224,6 +1225,51 @@ static ssize_t amdgpu_set_pp_dpm_dclk1(struct device *dev,
- 	return amdgpu_set_pp_dpm_clock(dev, PP_DCLK1, buf, count);
- }
- 
-+static ssize_t amdgpu_get_pp_dpm_nveclk1(struct device *dev,
-+		struct device_attribute *attr,
-+		char *buf)
-+{
-+	return amdgpu_get_pp_dpm_clock(dev, PP_NVECLK1, buf);
-+}
-+
-+static ssize_t amdgpu_set_pp_dpm_nveclk1(struct device *dev,
-+		struct device_attribute *attr,
-+		const char *buf,
-+		size_t count)
-+{
-+	return amdgpu_set_pp_dpm_clock(dev, PP_NVECLK1, buf, count);
-+}
-+
-+static ssize_t amdgpu_get_pp_dpm_nveclk2(struct device *dev,
-+		struct device_attribute *attr,
-+		char *buf)
-+{
-+	return amdgpu_get_pp_dpm_clock(dev, PP_NVECLK2, buf);
-+}
-+
-+static ssize_t amdgpu_set_pp_dpm_nveclk2(struct device *dev,
-+		struct device_attribute *attr,
-+		const char *buf,
-+		size_t count)
-+{
-+	return amdgpu_set_pp_dpm_clock(dev, PP_NVECLK2, buf, count);
-+}
-+
-+static ssize_t amdgpu_get_pp_dpm_nveclk3(struct device *dev,
-+		struct device_attribute *attr,
-+		char *buf)
-+{
-+	return amdgpu_get_pp_dpm_clock(dev, PP_NVECLK3, buf);
-+}
-+
-+static ssize_t amdgpu_set_pp_dpm_nveclk3(struct device *dev,
-+		struct device_attribute *attr,
-+		const char *buf,
-+		size_t count)
-+{
-+	return amdgpu_set_pp_dpm_clock(dev, PP_NVECLK3, buf, count);
-+}
-+
- static ssize_t amdgpu_get_pp_dpm_dcefclk(struct device *dev,
- 		struct device_attribute *attr,
- 		char *buf)
-@@ -2058,6 +2104,12 @@ static int pp_dpm_clk_default_attr_update(struct amdgpu_device *adev, struct amd
- 		       gc_ver == IP_VERSION(11, 0, 3) ||
- 		       gc_ver == IP_VERSION(11, 5, 1)) && adev->vcn.num_vcn_inst >= 2))
- 			*states = ATTR_STATE_UNSUPPORTED;
-+	} else if (DEVICE_ATTR_IS(pp_dpm_nveclk1) ||
-+		   DEVICE_ATTR_IS(pp_dpm_nveclk2) ||
-+		   DEVICE_ATTR_IS(pp_dpm_nveclk3)) {
-+		if (mp1_ver != IP_VERSION(15, 0, 3) &&
-+		    mp1_ver != IP_VERSION(15, 0, 5))
-+			*states = ATTR_STATE_UNSUPPORTED;
- 	} else if (DEVICE_ATTR_IS(pp_dpm_pcie)) {
- 		if (amdgpu_is_multi_aid(adev))
- 			*states = ATTR_STATE_UNSUPPORTED;
-@@ -2625,6 +2677,12 @@ static struct amdgpu_device_attr amdgpu_device_attrs[] = {
- 			      .attr_update = pp_dpm_clk_default_attr_update),
- 	AMDGPU_DEVICE_ATTR_RW(pp_dpm_dclk1,				ATTR_FLAG_BASIC|ATTR_FLAG_ONEVF,
- 			      .attr_update = pp_dpm_clk_default_attr_update),
-+	AMDGPU_DEVICE_ATTR_RW(pp_dpm_nveclk1,			ATTR_FLAG_BASIC|ATTR_FLAG_ONEVF,
-+			      .attr_update = pp_dpm_clk_default_attr_update),
-+	AMDGPU_DEVICE_ATTR_RW(pp_dpm_nveclk2,			ATTR_FLAG_BASIC|ATTR_FLAG_ONEVF,
-+			      .attr_update = pp_dpm_clk_default_attr_update),
-+	AMDGPU_DEVICE_ATTR_RW(pp_dpm_nveclk3,			ATTR_FLAG_BASIC|ATTR_FLAG_ONEVF,
-+			      .attr_update = pp_dpm_clk_default_attr_update),
- 	AMDGPU_DEVICE_ATTR_RW(pp_dpm_dcefclk,				ATTR_FLAG_BASIC|ATTR_FLAG_ONEVF,
- 			      .attr_update = pp_dpm_dcefclk_attr_update),
- 	AMDGPU_DEVICE_ATTR_RW(pp_dpm_pcie,				ATTR_FLAG_BASIC|ATTR_FLAG_ONEVF,
-diff --git a/drivers/gpu/drm/amd/pm/inc/amdgpu_dpm.h b/drivers/gpu/drm/amd/pm/inc/amdgpu_dpm.h
-index 8ae3fcc016f8..145b57bbe909 100644
---- a/drivers/gpu/drm/amd/pm/inc/amdgpu_dpm.h
-+++ b/drivers/gpu/drm/amd/pm/inc/amdgpu_dpm.h
-@@ -294,6 +294,17 @@ enum ip_power_state {
- #define SMU_DEBUG_HALT_ON_ERROR		BIT(0)
- #define SMU_DEBUG_POOL_USE_VRAM		BIT(1)
- 
-+/* Logical NVE slices; each ASIC maps them to PMFW clocks in smu_nve_slices.slot[]. */
-+enum amd_nve_slice {
-+	AMD_NVE_SLICE_IDX_BASE,
-+	AMD_NVE_SLICE_IDX_ENC,
-+	AMD_NVE_SLICE_IDX_DEC,
-+};
-+#define AMD_NVE_SLICE_BASE		BIT(AMD_NVE_SLICE_IDX_BASE)
-+#define AMD_NVE_SLICE_ENC		BIT(AMD_NVE_SLICE_IDX_ENC)
-+#define AMD_NVE_SLICE_DEC		BIT(AMD_NVE_SLICE_IDX_DEC)
-+#define AMD_NVE_SLICE_ALL		GENMASK(2, 0)
-+
- #define MAX_SMU_I2C_BUSES       2
- 
- struct amdgpu_smu_i2c_bus {
-@@ -615,6 +626,7 @@ int amdgpu_dpm_reset_sdma(struct amdgpu_device *adev, uint32_t inst_mask);
- bool amdgpu_dpm_reset_sdma_is_supported(struct amdgpu_device *adev);
- int amdgpu_dpm_reset_vcn(struct amdgpu_device *adev, uint32_t inst_mask);
- bool amdgpu_dpm_reset_vcn_is_supported(struct amdgpu_device *adev);
-+int amdgpu_dpm_set_nve_slices(struct amdgpu_device *adev, uint32_t mask, bool on);
- bool amdgpu_dpm_is_temp_metrics_supported(struct amdgpu_device *adev,
- 					  enum smu_temp_metric_type type);
- u64 amdgpu_dpm_get_npm_cap(struct amdgpu_device *adev);
-diff --git a/drivers/gpu/drm/amd/pm/inc/amdgpu_pm.h b/drivers/gpu/drm/amd/pm/inc/amdgpu_pm.h
-index c12ced32f780..1fdb60ac91b1 100644
---- a/drivers/gpu/drm/amd/pm/inc/amdgpu_pm.h
-+++ b/drivers/gpu/drm/amd/pm/inc/amdgpu_pm.h
-@@ -59,6 +59,9 @@ enum amdgpu_device_attr_id {
- 	device_attr_id__pp_dpm_vclk1,
- 	device_attr_id__pp_dpm_dclk,
- 	device_attr_id__pp_dpm_dclk1,
-+	device_attr_id__pp_dpm_nveclk1,
-+	device_attr_id__pp_dpm_nveclk2,
-+	device_attr_id__pp_dpm_nveclk3,
- 	device_attr_id__pp_dpm_dcefclk,
- 	device_attr_id__pp_dpm_pcie,
- 	device_attr_id__pp_sclk_od,
-diff --git a/drivers/gpu/drm/amd/pm/swsmu/amdgpu_smu.c b/drivers/gpu/drm/amd/pm/swsmu/amdgpu_smu.c
-index e679b95a3bf3..22a38700df41 100644
---- a/drivers/gpu/drm/amd/pm/swsmu/amdgpu_smu.c
-+++ b/drivers/gpu/drm/amd/pm/swsmu/amdgpu_smu.c
-@@ -1462,6 +1462,7 @@ static int smu_sw_init(struct amdgpu_ip_block *ip_block)
- 	atomic_set(&smu->smu_power.power_gate.vpe_gated, 1);
- 	atomic_set(&smu->smu_power.power_gate.isp_gated, 1);
- 	atomic_set(&smu->smu_power.power_gate.umsch_mm_gated, 1);
-+	memset(&smu->nve_slices, 0, sizeof(smu->nve_slices));
- 
- 	smu_init_power_profile(smu);
- 	smu->display_config = &adev->pm.pm_display_cfg;
-@@ -2008,6 +2009,8 @@ static int smu_hw_init(struct amdgpu_ip_block *ip_block)
- 		return 0;
- 	}
- 
-+	smu->nve_slices.on = 0;
-+
- 	ret = smu_start_smc_engine(smu);
- 	if (ret) {
- 		dev_err(adev->dev, "SMC engine is not correctly up!\n");
-@@ -2245,6 +2248,12 @@ static int smu_hw_fini(struct amdgpu_ip_block *ip_block)
- 	if (!smu->pm_enabled)
- 		return 0;
- 
-+	if (smu->nve_slices.on) {
-+		dev_warn(adev->dev, "NVE slices 0x%x on at hw_fini\n",
-+			 smu->nve_slices.on);
-+		smu_set_nve_slices(smu, smu->nve_slices.on, false);
-+	}
-+
- 	adev->pm.dpm_enabled = false;
- 
- 	ret = smu_smc_hw_cleanup(smu);
-@@ -2304,6 +2313,10 @@ static int smu_suspend(struct amdgpu_ip_block *ip_block)
- 	if (!smu->pm_enabled)
- 		return 0;
- 
-+	if (smu->nve_slices.on)
-+		dev_warn(adev->dev, "NVE slices 0x%x on at suspend\n",
-+			 smu->nve_slices.on);
-+
- 	adev->pm.dpm_enabled = false;
- 
- 	ret = smu_smc_hw_cleanup(smu);
-@@ -2342,6 +2355,9 @@ static int smu_resume(struct amdgpu_ip_block *ip_block)
- 
- 	dev_info(adev->dev, "SMU is resuming...\n");
- 
-+	if (!adev->in_s0ix)
-+		smu->nve_slices.on = 0;
-+
- 	ret = smu_start_smc_engine(smu);
- 	if (ret) {
- 		dev_err(adev->dev, "SMC engine is not correctly up!\n");
-@@ -2660,6 +2676,78 @@ static enum amd_dpm_forced_level smu_get_performance_level(void *handle)
- 	return smu_dpm_ctx->dpm_level;
- }
- 
-+/* PMFW rejects a max below the current min. */
-+static int smu_nve_set_soft_freq(struct smu_context *smu, int slice,
-+				 uint32_t min_mhz, uint32_t max_mhz)
-+{
-+	const struct pptable_funcs *funcs = smu->ppt_funcs;
-+	uint32_t lowest = smu->nve_slices.table[slice].dpm_levels[0].value;
-+	int ret;
-+
-+	ret = funcs->set_nve_soft_min(smu, slice, lowest);
-+	if (ret)
-+		return ret;
-+
-+	ret = funcs->set_nve_soft_max(smu, slice, max_mhz);
-+	if (ret || min_mhz == lowest)
-+		return ret;
-+
-+	return funcs->set_nve_soft_min(smu, slice, min_mhz);
-+}
-+
-+static int smu_nve_force_clk_levels(struct smu_context *smu,
-+				    enum smu_clk_type clk_type, uint32_t mask)
-+{
-+	struct smu_nve_slices *nve = &smu->nve_slices;
-+	int slice = smu_nve_clk_to_slice(nve, clk_type);
-+	struct smu_dpm_table *dpm_table;
-+	uint32_t min_level = mask ? (ffs(mask) - 1) : 0;
-+	uint32_t max_level = mask ? (fls(mask) - 1) : 0;
-+	uint32_t min_mhz, max_mhz;
-+	int ret;
-+
-+	if (slice < 0)
-+		return -EINVAL;
-+	if (!smu->ppt_funcs || !smu->ppt_funcs->set_nve_soft_min ||
-+	    !smu->ppt_funcs->set_nve_soft_max)
-+		return -EOPNOTSUPP;
-+	dpm_table = &nve->table[slice];
-+	if (!dpm_table->count)
-+		return -EOPNOTSUPP;
-+	if (max_level >= dpm_table->count)
-+		return -EINVAL;
-+
-+	min_mhz = dpm_table->dpm_levels[min_level].value;
-+	max_mhz = dpm_table->dpm_levels[max_level].value;
-+
-+	if (nve->on & BIT(slice)) {
-+		ret = smu_nve_set_soft_freq(smu, slice, min_mhz, max_mhz);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	nve->soft_min_mhz[slice] = min_mhz;
-+	nve->soft_max_mhz[slice] = max_mhz;
-+
-+	return 0;
-+}
-+
-+static void smu_reset_nve_clk_limits(struct smu_context *smu)
-+{
-+	struct smu_nve_slices *nve = &smu->nve_slices;
-+	int i;
-+
-+	for (i = 0; i < SMU_NVE_NUM_SLICES; i++) {
-+		if (!nve->soft_max_mhz[i])
-+			continue;
-+		if (nve->table[i].count)
-+			smu_nve_force_clk_levels(smu, SMU_NVECLK1 + nve->slot[i],
-+						 GENMASK(nve->table[i].count - 1, 0));
-+		nve->soft_min_mhz[i] = 0;
-+		nve->soft_max_mhz[i] = 0;
-+	}
-+}
-+
- static int smu_force_performance_level(void *handle,
- 				       enum amd_dpm_forced_level level)
- {
-@@ -2684,6 +2772,7 @@ static int smu_force_performance_level(void *handle,
- 	if (!ret && smu_dpm_ctx->dpm_level != AMD_DPM_FORCED_LEVEL_MANUAL) {
- 		memset(smu->user_dpm_profile.clk_mask, 0, sizeof(smu->user_dpm_profile.clk_mask));
- 		smu->user_dpm_profile.clk_dependency = 0;
-+		smu_reset_nve_clk_limits(smu);
- 	}
- 
- 	return ret;
-@@ -2744,12 +2833,16 @@ static int smu_force_smuclk_levels(struct smu_context *smu,
- 		return -EINVAL;
- 	}
- 
--	if (smu->ppt_funcs && smu->ppt_funcs->force_clk_levels) {
-+	if (clk_type >= SMU_NVECLK1 && clk_type <= SMU_NVECLK3)
-+		ret = smu_nve_force_clk_levels(smu, clk_type, mask);
-+	else if (smu->ppt_funcs && smu->ppt_funcs->force_clk_levels)
- 		ret = smu->ppt_funcs->force_clk_levels(smu, clk_type, mask);
--		if (!ret && !(smu->user_dpm_profile.flags & SMU_DPM_USER_PROFILE_RESTORE)) {
--			smu->user_dpm_profile.clk_mask[clk_type] = mask;
--			smu_set_user_clk_dependencies(smu, clk_type);
--		}
-+	else
-+		return 0;
-+
-+	if (!ret && !(smu->user_dpm_profile.flags & SMU_DPM_USER_PROFILE_RESTORE)) {
-+		smu->user_dpm_profile.clk_mask[clk_type] = mask;
-+		smu_set_user_clk_dependencies(smu, clk_type);
- 	}
- 
- 	return ret;
-@@ -2783,6 +2876,12 @@ static int smu_force_ppclk_levels(void *handle,
- 		clk_type = SMU_DCLK; break;
- 	case PP_DCLK1:
- 		clk_type = SMU_DCLK1; break;
-+	case PP_NVECLK1:
-+		clk_type = SMU_NVECLK1; break;
-+	case PP_NVECLK2:
-+		clk_type = SMU_NVECLK2; break;
-+	case PP_NVECLK3:
-+		clk_type = SMU_NVECLK3; break;
- 	case OD_SCLK:
- 		clk_type = SMU_OD_SCLK; break;
- 	case OD_MCLK:
-@@ -3187,6 +3286,15 @@ static enum smu_clk_type smu_convert_to_smuclk(enum pp_clock_type type)
- 	case PP_ISPXCLK:
- 		clk_type = SMU_ISPXCLK;
- 		break;
-+	case PP_NVECLK1:
-+		clk_type = SMU_NVECLK1;
-+		break;
-+	case PP_NVECLK2:
-+		clk_type = SMU_NVECLK2;
-+		break;
-+	case PP_NVECLK3:
-+		clk_type = SMU_NVECLK3;
-+		break;
- 	case OD_SCLK:
- 		clk_type = SMU_OD_SCLK; break;
- 	case OD_MCLK:
-@@ -4356,3 +4464,57 @@ int smu_reset_vcn(struct smu_context *smu, uint32_t inst_mask)
- 
- 	return 0;
- }
-+
-+int smu_set_nve_slices(struct smu_context *smu, uint32_t mask, bool on)
-+{
-+	struct smu_nve_slices *nve = &smu->nve_slices;
-+	uint32_t mhz[SMU_NVE_NUM_SLICES] = {};
-+	uint32_t send, next;
-+	int i, ret;
-+
-+	if (!smu->pm_enabled || !smu->adev->pm.dpm_enabled ||
-+	    !smu->ppt_funcs || !smu->ppt_funcs->dpm_set_nve_slices ||
-+	    !memchr_inv(nve->start_mhz, 0, sizeof(nve->start_mhz)))
-+		return -EOPNOTSUPP;
-+	if (!mask || (mask & ~AMD_NVE_SLICE_ALL))
-+		return -EINVAL;
-+
-+	send = on ? mask & ~nve->on : mask & nve->on;
-+	if (!send)
-+		return 0;
-+
-+	for (i = 0; on && i < SMU_NVE_NUM_SLICES; i++) {
-+		if (!(send & BIT(i)))
-+			continue;
-+		if (!nve->start_mhz[i])
-+			return -EINVAL;
-+		mhz[i] = nve->start_mhz[i];
-+	}
-+
-+	ret = smu->ppt_funcs->dpm_set_nve_slices(smu, send, on, mhz);
-+	if (ret) {
-+		dev_err(smu->adev->dev, "NVE slices %s 0x%x failed\n",
-+			on ? "on" : "off", send);
-+		/* Undo a partial split turn-off. */
-+		if (!on && (send & ~nve->on))
-+			smu_set_nve_slices(smu, send & ~nve->on, true);
-+		return ret;
-+	}
-+
-+	next = on ? nve->on | send : nve->on & ~send;
-+	dev_dbg(smu->adev->dev, "NVE slices %s req 0x%x sent 0x%x: 0x%x -> 0x%x\n",
-+		on ? "on" : "off", mask, send, nve->on, next);
-+	nve->on = next;
-+
-+	/* PMFW resets the slice clocks at turn-on. */
-+	for (i = 0; on && i < SMU_NVE_NUM_SLICES; i++) {
-+		if (!(send & BIT(i)) || !nve->soft_max_mhz[i])
-+			continue;
-+		if (smu_nve_set_soft_freq(smu, i, nve->soft_min_mhz[i],
-+					  nve->soft_max_mhz[i]))
-+			dev_warn(smu->adev->dev,
-+				 "NVE slice %d: user clock limit not set\n", i);
-+	}
-+
-+	return 0;
-+}
-diff --git a/drivers/gpu/drm/amd/pm/swsmu/inc/amdgpu_smu.h b/drivers/gpu/drm/amd/pm/swsmu/inc/amdgpu_smu.h
-index 4e6dc9d41256..ec2c57da32ec 100644
---- a/drivers/gpu/drm/amd/pm/swsmu/inc/amdgpu_smu.h
-+++ b/drivers/gpu/drm/amd/pm/swsmu/inc/amdgpu_smu.h
-@@ -489,6 +489,41 @@ struct smu_power_gate {
- 	atomic_t umsch_mm_gated;
+diff --git a/drivers/gpu/drm/amd/amdgpu/psp_gfx_if.h b/drivers/gpu/drm/amd/amdgpu/psp_gfx_if.h
+index f42dd8ab5350..c1b707ca5543 100644
+--- a/drivers/gpu/drm/amd/amdgpu/psp_gfx_if.h
++++ b/drivers/gpu/drm/amd/amdgpu/psp_gfx_if.h
+@@ -331,6 +331,9 @@ enum psp_gfx_fw_type {
+ 	GFX_FW_TYPE_RS64_MEC_P6_STACK               = 135,  /* RS64 MEC stack P6                */
+ 	GFX_FW_TYPE_RS64_MEC_P7_STACK               = 136,  /* RS64 MEC stack P7                */
+ 	GFX_FW_TYPE_MP5                             = 158,  /* MP5 ucode    */
++	GFX_FW_TYPE_NVE_UCODE                       = 159,  /* NVE ucode */
++	GFX_FW_TYPE_NVE_DATA                        = 160,  /* NVE data */
++	GFX_FW_TYPE_NVE_POST_LOAD                   = 161,  /* NVE post-load cmd */
+ 	GFX_FW_TYPE_MAX
  };
  
-+#define SMU_NVE_NUM_SLICES	3
+diff --git a/drivers/gpu/drm/amd/include/asic_reg/nve/nve_0_5_0_offset.h b/drivers/gpu/drm/amd/include/asic_reg/nve/nve_0_5_0_offset.h
+new file mode 100644
+index 000000000000..c1e9c7d484cc
+--- /dev/null
++++ b/drivers/gpu/drm/amd/include/asic_reg/nve/nve_0_5_0_offset.h
+@@ -0,0 +1,236 @@
++/*
++ * Copyright 2026 Advanced Micro Devices, Inc.
++ * All Rights Reserved.
++ *
++ * Permission is hereby granted, free of charge, to any person obtaining a
++ * copy of this software and associated documentation files (the "Software"),
++ * to deal in the Software without restriction, including without limitation
++ * the rights to use, copy, modify, merge, publish, distribute, sublicense,
++ * and/or sell copies of the Software, and to permit persons to whom the
++ * Software is furnished to do so, subject to the following conditions:
++ *
++ * The above copyright notice and this permission notice shall be included in
++ * all copies or substantial portions of the Software.
++ *
++ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
++ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
++ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
++ * THE COPYRIGHT HOLDER(S) OR AUTHOR(S) BE LIABLE FOR ANY CLAIM, DAMAGES OR
++ * OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
++ * ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
++ * OTHER DEALINGS IN THE SOFTWARE.
++ *
++ */
 +
-+/* Protected by adev->pm.mutex. */
-+struct smu_nve_slices {
-+	uint32_t on;
-+	uint8_t slot[SMU_NVE_NUM_SLICES];	/* logical slice -> PMFW clock index */
-+	uint32_t start_mhz[SMU_NVE_NUM_SLICES];
-+	struct smu_dpm_table table[SMU_NVE_NUM_SLICES];
-+	uint32_t soft_min_mhz[SMU_NVE_NUM_SLICES];	/* 0 = no limit */
-+	uint32_t soft_max_mhz[SMU_NVE_NUM_SLICES];	/* 0 = no limit */
-+};
++#ifndef _nve_0_5_0_OFFSET_HEADER
++#define _nve_0_5_0_OFFSET_HEADER
 +
-+static inline int smu_nve_clk_to_slice(const struct smu_nve_slices *nve,
-+				       enum smu_clk_type clk_type)
-+{
-+	int i;
++#define regsch0_misc_ver                                0x0000
++#define regsch0_misc_ver_BASE_IDX                       0
++#define regsch0_misc_bcp_regs_errinfo0                  0x0009
++#define regsch0_misc_bcp_regs_errinfo0_BASE_IDX         0
++#define regsch0_misc_bcp_regs_errinfo1                  0x000a
++#define regsch0_misc_bcp_regs_errinfo1_BASE_IDX         0
 +
-+	if (clk_type < SMU_NVECLK1 || clk_type >= SMU_NVECLK1 + SMU_NVE_NUM_SLICES)
-+		return -EINVAL;
++#define regsch0_misc_mb_regs_0_sw0                      0x02fe
++#define regsch0_misc_mb_regs_0_sw0_BASE_IDX             0
++#define regsch0_misc_mb_regs_0_sw1                      0x02ff
++#define regsch0_misc_mb_regs_0_sw1_BASE_IDX             0
++#define regsch0_misc_mb_regs_0_sw2                      0x0300
++#define regsch0_misc_mb_regs_0_sw2_BASE_IDX             0
++#define regsch0_misc_mb_regs_0_sw3                      0x0301
++#define regsch0_misc_mb_regs_0_sw3_BASE_IDX             0
++#define regsch0_misc_mb_regs_0_sw4                      0x0302
++#define regsch0_misc_mb_regs_0_sw4_BASE_IDX             0
++#define regsch0_misc_mb_regs_0_sw5                      0x0303
++#define regsch0_misc_mb_regs_0_sw5_BASE_IDX             0
++#define regsch0_misc_mb_regs_0_sw6                      0x0304
++#define regsch0_misc_mb_regs_0_sw6_BASE_IDX             0
++#define regsch0_misc_mb_regs_0_sw7                      0x0305
++#define regsch0_misc_mb_regs_0_sw7_BASE_IDX             0
++#define regsch0_misc_mb_regs_0_sw8                      0x0306
++#define regsch0_misc_mb_regs_0_sw8_BASE_IDX             0
++#define regsch0_misc_mb_regs_0_sw9                      0x0307
++#define regsch0_misc_mb_regs_0_sw9_BASE_IDX             0
++#define regsch0_misc_mb_regs_1_sw0                      0x0308
++#define regsch0_misc_mb_regs_1_sw0_BASE_IDX             0
++#define regsch0_misc_mb_regs_1_sw1                      0x0309
++#define regsch0_misc_mb_regs_1_sw1_BASE_IDX             0
++#define regsch0_misc_mb_regs_1_sw2                      0x030a
++#define regsch0_misc_mb_regs_1_sw2_BASE_IDX             0
++#define regsch0_misc_mb_regs_1_sw3                      0x030b
++#define regsch0_misc_mb_regs_1_sw3_BASE_IDX             0
++#define regsch0_misc_mb_regs_1_sw4                      0x030c
++#define regsch0_misc_mb_regs_1_sw4_BASE_IDX             0
++#define regsch0_misc_mb_regs_1_sw5                      0x030d
++#define regsch0_misc_mb_regs_1_sw5_BASE_IDX             0
++#define regsch0_misc_mb_regs_1_sw6                      0x030e
++#define regsch0_misc_mb_regs_1_sw6_BASE_IDX             0
++#define regsch0_misc_mb_regs_1_sw7                      0x030f
++#define regsch0_misc_mb_regs_1_sw7_BASE_IDX             0
++#define regsch0_misc_mb_regs_1_sw8                      0x0310
++#define regsch0_misc_mb_regs_1_sw8_BASE_IDX             0
++#define regsch0_misc_mb_regs_1_sw9                      0x0311
++#define regsch0_misc_mb_regs_1_sw9_BASE_IDX             0
++#define regsch0_misc_mb_regs_2_sw0                      0x0312
++#define regsch0_misc_mb_regs_2_sw0_BASE_IDX             0
++#define regsch0_misc_mb_regs_2_sw1                      0x0313
++#define regsch0_misc_mb_regs_2_sw1_BASE_IDX             0
++#define regsch0_misc_mb_regs_2_sw2                      0x0314
++#define regsch0_misc_mb_regs_2_sw2_BASE_IDX             0
++#define regsch0_misc_mb_regs_2_sw3                      0x0315
++#define regsch0_misc_mb_regs_2_sw3_BASE_IDX             0
++#define regsch0_misc_mb_regs_2_sw4                      0x0316
++#define regsch0_misc_mb_regs_2_sw4_BASE_IDX             0
++#define regsch0_misc_mb_regs_2_sw5                      0x0317
++#define regsch0_misc_mb_regs_2_sw5_BASE_IDX             0
++#define regsch0_misc_mb_regs_2_sw6                      0x0318
++#define regsch0_misc_mb_regs_2_sw6_BASE_IDX             0
++#define regsch0_misc_mb_regs_2_sw7                      0x0319
++#define regsch0_misc_mb_regs_2_sw7_BASE_IDX             0
++#define regsch0_misc_mb_regs_2_sw8                      0x031a
++#define regsch0_misc_mb_regs_2_sw8_BASE_IDX             0
++#define regsch0_misc_mb_regs_2_sw9                      0x031b
++#define regsch0_misc_mb_regs_2_sw9_BASE_IDX             0
++#define regsch0_misc_mb_regs_3_sw0                      0x031c
++#define regsch0_misc_mb_regs_3_sw0_BASE_IDX             0
++#define regsch0_misc_mb_regs_3_sw1                      0x031d
++#define regsch0_misc_mb_regs_3_sw1_BASE_IDX             0
++#define regsch0_misc_mb_regs_3_sw2                      0x031e
++#define regsch0_misc_mb_regs_3_sw2_BASE_IDX             0
++#define regsch0_misc_mb_regs_3_sw3                      0x031f
++#define regsch0_misc_mb_regs_3_sw3_BASE_IDX             0
++#define regsch0_misc_mb_regs_3_sw4                      0x0320
++#define regsch0_misc_mb_regs_3_sw4_BASE_IDX             0
++#define regsch0_misc_mb_regs_3_sw5                      0x0321
++#define regsch0_misc_mb_regs_3_sw5_BASE_IDX             0
++#define regsch0_misc_mb_regs_3_sw6                      0x0322
++#define regsch0_misc_mb_regs_3_sw6_BASE_IDX             0
++#define regsch0_misc_mb_regs_3_sw7                      0x0323
++#define regsch0_misc_mb_regs_3_sw7_BASE_IDX             0
++#define regsch0_misc_mb_regs_3_sw8                      0x0324
++#define regsch0_misc_mb_regs_3_sw8_BASE_IDX             0
++#define regsch0_misc_mb_regs_3_sw9                      0x0325
++#define regsch0_misc_mb_regs_3_sw9_BASE_IDX             0
++#define regsch0_misc_mb_regs_4_sw0                      0x0326
++#define regsch0_misc_mb_regs_4_sw0_BASE_IDX             0
++#define regsch0_misc_mb_regs_4_sw1                      0x0327
++#define regsch0_misc_mb_regs_4_sw1_BASE_IDX             0
++#define regsch0_misc_mb_regs_4_sw2                      0x0328
++#define regsch0_misc_mb_regs_4_sw2_BASE_IDX             0
++#define regsch0_misc_mb_regs_4_sw3                      0x0329
++#define regsch0_misc_mb_regs_4_sw3_BASE_IDX             0
++#define regsch0_misc_mb_regs_4_sw4                      0x032a
++#define regsch0_misc_mb_regs_4_sw4_BASE_IDX             0
++#define regsch0_misc_mb_regs_4_sw5                      0x032b
++#define regsch0_misc_mb_regs_4_sw5_BASE_IDX             0
++#define regsch0_misc_mb_regs_4_sw6                      0x032c
++#define regsch0_misc_mb_regs_4_sw6_BASE_IDX             0
++#define regsch0_misc_mb_regs_4_sw7                      0x032d
++#define regsch0_misc_mb_regs_4_sw7_BASE_IDX             0
++#define regsch0_misc_mb_regs_4_sw8                      0x032e
++#define regsch0_misc_mb_regs_4_sw8_BASE_IDX             0
++#define regsch0_misc_mb_regs_4_sw9                      0x032f
++#define regsch0_misc_mb_regs_4_sw9_BASE_IDX             0
++#define regsch0_misc_mb_regs_5_sw0                      0x0330
++#define regsch0_misc_mb_regs_5_sw0_BASE_IDX             0
++#define regsch0_misc_mb_regs_5_sw1                      0x0331
++#define regsch0_misc_mb_regs_5_sw1_BASE_IDX             0
++#define regsch0_misc_mb_regs_5_sw2                      0x0332
++#define regsch0_misc_mb_regs_5_sw2_BASE_IDX             0
++#define regsch0_misc_mb_regs_5_sw3                      0x0333
++#define regsch0_misc_mb_regs_5_sw3_BASE_IDX             0
++#define regsch0_misc_mb_regs_5_sw4                      0x0334
++#define regsch0_misc_mb_regs_5_sw4_BASE_IDX             0
++#define regsch0_misc_mb_regs_5_sw5                      0x0335
++#define regsch0_misc_mb_regs_5_sw5_BASE_IDX             0
++#define regsch0_misc_mb_regs_5_sw6                      0x0336
++#define regsch0_misc_mb_regs_5_sw6_BASE_IDX             0
++#define regsch0_misc_mb_regs_5_sw7                      0x0337
++#define regsch0_misc_mb_regs_5_sw7_BASE_IDX             0
++#define regsch0_misc_mb_regs_5_sw8                      0x0338
++#define regsch0_misc_mb_regs_5_sw8_BASE_IDX             0
++#define regsch0_misc_mb_regs_5_sw9                      0x0339
++#define regsch0_misc_mb_regs_5_sw9_BASE_IDX             0
++#define regsch0_misc_mb_regs_6_sw0                      0x033a
++#define regsch0_misc_mb_regs_6_sw0_BASE_IDX             0
++#define regsch0_misc_mb_regs_6_sw1                      0x033b
++#define regsch0_misc_mb_regs_6_sw1_BASE_IDX             0
++#define regsch0_misc_mb_regs_6_sw2                      0x033c
++#define regsch0_misc_mb_regs_6_sw2_BASE_IDX             0
++#define regsch0_misc_mb_regs_6_sw3                      0x033d
++#define regsch0_misc_mb_regs_6_sw3_BASE_IDX             0
++#define regsch0_misc_mb_regs_6_sw4                      0x033e
++#define regsch0_misc_mb_regs_6_sw4_BASE_IDX             0
++#define regsch0_misc_mb_regs_6_sw5                      0x033f
++#define regsch0_misc_mb_regs_6_sw5_BASE_IDX             0
++#define regsch0_misc_mb_regs_6_sw6                      0x0340
++#define regsch0_misc_mb_regs_6_sw6_BASE_IDX             0
++#define regsch0_misc_mb_regs_6_sw7                      0x0341
++#define regsch0_misc_mb_regs_6_sw7_BASE_IDX             0
++#define regsch0_misc_mb_regs_6_sw8                      0x0342
++#define regsch0_misc_mb_regs_6_sw8_BASE_IDX             0
++#define regsch0_misc_mb_regs_6_sw9                      0x0343
++#define regsch0_misc_mb_regs_6_sw9_BASE_IDX             0
++#define regsch0_misc_mb_regs_7_sw0                      0x0344
++#define regsch0_misc_mb_regs_7_sw0_BASE_IDX             0
++#define regsch0_misc_mb_regs_7_sw1                      0x0345
++#define regsch0_misc_mb_regs_7_sw1_BASE_IDX             0
++#define regsch0_misc_mb_regs_7_sw2                      0x0346
++#define regsch0_misc_mb_regs_7_sw2_BASE_IDX             0
++#define regsch0_misc_mb_regs_7_sw3                      0x0347
++#define regsch0_misc_mb_regs_7_sw3_BASE_IDX             0
++#define regsch0_misc_mb_regs_7_sw4                      0x0348
++#define regsch0_misc_mb_regs_7_sw4_BASE_IDX             0
++#define regsch0_misc_mb_regs_7_sw5                      0x0349
++#define regsch0_misc_mb_regs_7_sw5_BASE_IDX             0
++#define regsch0_misc_mb_regs_7_sw6                      0x034a
++#define regsch0_misc_mb_regs_7_sw6_BASE_IDX             0
++#define regsch0_misc_mb_regs_7_sw7                      0x034b
++#define regsch0_misc_mb_regs_7_sw7_BASE_IDX             0
++#define regsch0_misc_mb_regs_7_sw8                      0x034c
++#define regsch0_misc_mb_regs_7_sw8_BASE_IDX             0
++#define regsch0_misc_mb_regs_7_sw9                      0x034d
++#define regsch0_misc_mb_regs_7_sw9_BASE_IDX             0
++#define regsch0_misc_mb_regs_8_sw0                      0x034e
++#define regsch0_misc_mb_regs_8_sw0_BASE_IDX             0
++#define regsch0_misc_mb_regs_8_sw1                      0x034f
++#define regsch0_misc_mb_regs_8_sw1_BASE_IDX             0
++#define regsch0_misc_mb_regs_8_sw2                      0x0350
++#define regsch0_misc_mb_regs_8_sw2_BASE_IDX             0
++#define regsch0_misc_mb_regs_8_sw3                      0x0351
++#define regsch0_misc_mb_regs_8_sw3_BASE_IDX             0
++#define regsch0_misc_mb_regs_8_sw4                      0x0352
++#define regsch0_misc_mb_regs_8_sw4_BASE_IDX             0
++#define regsch0_misc_mb_regs_8_sw5                      0x0353
++#define regsch0_misc_mb_regs_8_sw5_BASE_IDX             0
++#define regsch0_misc_mb_regs_8_sw6                      0x0354
++#define regsch0_misc_mb_regs_8_sw6_BASE_IDX             0
++#define regsch0_misc_mb_regs_8_sw7                      0x0355
++#define regsch0_misc_mb_regs_8_sw7_BASE_IDX             0
++#define regsch0_misc_mb_regs_8_sw8                      0x0356
++#define regsch0_misc_mb_regs_8_sw8_BASE_IDX             0
++#define regsch0_misc_mb_regs_8_sw9                      0x0357
++#define regsch0_misc_mb_regs_8_sw9_BASE_IDX             0
++#define regsch0_misc_mb_regs_9_sw0                      0x0358
++#define regsch0_misc_mb_regs_9_sw0_BASE_IDX             0
++#define regsch0_misc_mb_regs_9_sw1                      0x0359
++#define regsch0_misc_mb_regs_9_sw1_BASE_IDX             0
++#define regsch0_misc_mb_regs_9_sw2                      0x035a
++#define regsch0_misc_mb_regs_9_sw2_BASE_IDX             0
++#define regsch0_misc_mb_regs_9_sw3                      0x035b
++#define regsch0_misc_mb_regs_9_sw3_BASE_IDX             0
++#define regsch0_misc_mb_regs_9_sw4                      0x035c
++#define regsch0_misc_mb_regs_9_sw4_BASE_IDX             0
++#define regsch0_misc_mb_regs_9_sw5                      0x035d
++#define regsch0_misc_mb_regs_9_sw5_BASE_IDX             0
++#define regsch0_misc_mb_regs_9_sw6                      0x035e
++#define regsch0_misc_mb_regs_9_sw6_BASE_IDX             0
++#define regsch0_misc_mb_regs_9_sw7                      0x035f
++#define regsch0_misc_mb_regs_9_sw7_BASE_IDX             0
++#define regsch0_misc_mb_regs_9_sw8                      0x0360
++#define regsch0_misc_mb_regs_9_sw8_BASE_IDX             0
++#define regsch0_misc_mb_regs_9_sw9                      0x0361
++#define regsch0_misc_mb_regs_9_sw9_BASE_IDX             0
 +
-+	for (i = 0; i < SMU_NVE_NUM_SLICES; i++)
-+		if (nve->slot[i] == clk_type - SMU_NVECLK1)
-+			return i;
++#endif
+diff --git a/drivers/gpu/drm/amd/include/asic_reg/nve/nve_0_5_0_sh_mask.h b/drivers/gpu/drm/amd/include/asic_reg/nve/nve_0_5_0_sh_mask.h
+new file mode 100644
+index 000000000000..aa11fea205ef
+--- /dev/null
++++ b/drivers/gpu/drm/amd/include/asic_reg/nve/nve_0_5_0_sh_mask.h
+@@ -0,0 +1,242 @@
++/*
++ * Copyright 2026 Advanced Micro Devices, Inc.
++ * All Rights Reserved.
++ *
++ * Permission is hereby granted, free of charge, to any person obtaining a
++ * copy of this software and associated documentation files (the "Software"),
++ * to deal in the Software without restriction, including without limitation
++ * the rights to use, copy, modify, merge, publish, distribute, sublicense,
++ * and/or sell copies of the Software, and to permit persons to whom the
++ * Software is furnished to do so, subject to the following conditions:
++ *
++ * The above copyright notice and this permission notice shall be included in
++ * all copies or substantial portions of the Software.
++ *
++ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
++ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
++ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
++ * THE COPYRIGHT HOLDER(S) OR AUTHOR(S) BE LIABLE FOR ANY CLAIM, DAMAGES OR
++ * OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
++ * ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
++ * OTHER DEALINGS IN THE SOFTWARE.
++ *
++ */
 +
-+	return -EINVAL;
-+}
++#ifndef _nve_0_5_0_SH_MASK_HEADER
++#define _nve_0_5_0_SH_MASK_HEADER
 +
-+static inline struct smu_dpm_table *smu_nve_clk_table(struct smu_nve_slices *nve,
-+						      enum smu_clk_type clk_type)
-+{
-+	int slice = smu_nve_clk_to_slice(nve, clk_type);
++#define sch0_misc_ver__minor_version__SHIFT                         0x0
++#define sch0_misc_ver__major_version__SHIFT                         0xc
++#define sch0_misc_ver__module_id__SHIFT                             0x14
++#define sch0_misc_ver__instance_id__SHIFT                           0x1a
++#define sch0_misc_ver__minor_version_MASK                           0x00000FFFL
++#define sch0_misc_ver__major_version_MASK                           0x000FF000L
++#define sch0_misc_ver__module_id_MASK                               0x03F00000L
++#define sch0_misc_ver__instance_id_MASK                             0xFC000000L
++#define sch0_misc_bcp_regs_errinfo0__err_info__SHIFT                0x0
++#define sch0_misc_bcp_regs_errinfo0__err_info_MASK                  0xFFFFFFFFL
++#define sch0_misc_bcp_regs_errinfo1__err_info__SHIFT                0x0
++#define sch0_misc_bcp_regs_errinfo1__err_info_MASK                  0xFFFFFFFFL
 +
-+	return slice < 0 ? NULL : &nve->table[slice];
-+}
++#define sch0_misc_mb_regs_0_sw0__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_0_sw0__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_0_sw1__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_0_sw1__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_0_sw2__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_0_sw2__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_0_sw3__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_0_sw3__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_0_sw4__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_0_sw4__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_0_sw5__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_0_sw5__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_0_sw6__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_0_sw6__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_0_sw7__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_0_sw7__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_0_sw8__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_0_sw8__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_0_sw9__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_0_sw9__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_1_sw0__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_1_sw0__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_1_sw1__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_1_sw1__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_1_sw2__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_1_sw2__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_1_sw3__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_1_sw3__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_1_sw4__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_1_sw4__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_1_sw5__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_1_sw5__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_1_sw6__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_1_sw6__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_1_sw7__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_1_sw7__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_1_sw8__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_1_sw8__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_1_sw9__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_1_sw9__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_2_sw0__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_2_sw0__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_2_sw1__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_2_sw1__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_2_sw2__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_2_sw2__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_2_sw3__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_2_sw3__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_2_sw4__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_2_sw4__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_2_sw5__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_2_sw5__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_2_sw6__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_2_sw6__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_2_sw7__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_2_sw7__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_2_sw8__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_2_sw8__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_2_sw9__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_2_sw9__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_3_sw0__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_3_sw0__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_3_sw1__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_3_sw1__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_3_sw2__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_3_sw2__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_3_sw3__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_3_sw3__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_3_sw4__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_3_sw4__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_3_sw5__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_3_sw5__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_3_sw6__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_3_sw6__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_3_sw7__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_3_sw7__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_3_sw8__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_3_sw8__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_3_sw9__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_3_sw9__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_4_sw0__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_4_sw0__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_4_sw1__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_4_sw1__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_4_sw2__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_4_sw2__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_4_sw3__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_4_sw3__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_4_sw4__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_4_sw4__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_4_sw5__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_4_sw5__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_4_sw6__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_4_sw6__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_4_sw7__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_4_sw7__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_4_sw8__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_4_sw8__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_4_sw9__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_4_sw9__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_5_sw0__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_5_sw0__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_5_sw1__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_5_sw1__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_5_sw2__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_5_sw2__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_5_sw3__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_5_sw3__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_5_sw4__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_5_sw4__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_5_sw5__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_5_sw5__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_5_sw6__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_5_sw6__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_5_sw7__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_5_sw7__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_5_sw8__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_5_sw8__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_5_sw9__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_5_sw9__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_6_sw0__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_6_sw0__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_6_sw1__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_6_sw1__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_6_sw2__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_6_sw2__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_6_sw3__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_6_sw3__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_6_sw4__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_6_sw4__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_6_sw5__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_6_sw5__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_6_sw6__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_6_sw6__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_6_sw7__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_6_sw7__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_6_sw8__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_6_sw8__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_6_sw9__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_6_sw9__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_7_sw0__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_7_sw0__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_7_sw1__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_7_sw1__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_7_sw2__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_7_sw2__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_7_sw3__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_7_sw3__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_7_sw4__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_7_sw4__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_7_sw5__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_7_sw5__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_7_sw6__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_7_sw6__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_7_sw7__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_7_sw7__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_7_sw8__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_7_sw8__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_7_sw9__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_7_sw9__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_8_sw0__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_8_sw0__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_8_sw1__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_8_sw1__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_8_sw2__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_8_sw2__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_8_sw3__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_8_sw3__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_8_sw4__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_8_sw4__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_8_sw5__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_8_sw5__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_8_sw6__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_8_sw6__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_8_sw7__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_8_sw7__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_8_sw8__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_8_sw8__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_8_sw9__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_8_sw9__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_9_sw0__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_9_sw0__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_9_sw1__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_9_sw1__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_9_sw2__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_9_sw2__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_9_sw3__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_9_sw3__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_9_sw4__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_9_sw4__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_9_sw5__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_9_sw5__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_9_sw6__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_9_sw6__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_9_sw7__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_9_sw7__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_9_sw8__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_9_sw8__val_MASK                           0xFFFFFFFFL
++#define sch0_misc_mb_regs_9_sw9__val__SHIFT                         0x0
++#define sch0_misc_mb_regs_9_sw9__val_MASK                           0xFFFFFFFFL
 +
- struct smu_power_context {
- 	void *power_context;
- 	struct smu_power_gate power_gate;
-@@ -728,6 +763,7 @@ struct smu_context {
- 	struct smu_table_context	smu_table;
- 	struct smu_dpm_context		smu_dpm;
- 	struct smu_power_context	smu_power;
-+	struct smu_nve_slices		nve_slices;
- 	struct smu_temp_context		smu_temp;
- 	struct smu_feature		smu_feature;
- 	struct amd_pp_display_configuration  *display_config;
-@@ -1593,6 +1629,23 @@ struct pptable_funcs {
- 	 */
- 	int (*dpm_set_umsch_mm_enable)(struct smu_context *smu, bool enable);
- 
-+	/**
-+	 * @dpm_set_nve_slices: Turn NVE slices on/off. A split turn-off must
-+	 *                      clear nve_slices.on for each part it turned off.
-+	 */
-+	int (*dpm_set_nve_slices)(struct smu_context *smu, uint32_t mask, bool on,
-+				  const uint32_t *mhz);
++#endif
+diff --git a/drivers/gpu/drm/amd/include/ivsrcid/nve/irqsrcs_nve_0_5.h b/drivers/gpu/drm/amd/include/ivsrcid/nve/irqsrcs_nve_0_5.h
+new file mode 100644
+index 000000000000..6b3f38b60a35
+--- /dev/null
++++ b/drivers/gpu/drm/amd/include/ivsrcid/nve/irqsrcs_nve_0_5.h
+@@ -0,0 +1,30 @@
++/* SPDX-License-Identifier: MIT */
++/*
++ * Copyright 2026 Advanced Micro Devices, Inc.
++ * All Rights Reserved.
++ *
++ * Permission is hereby granted, free of charge, to any person obtaining a
++ * copy of this software and associated documentation files (the "Software"),
++ * to deal in the Software without restriction, including without limitation
++ * the rights to use, copy, modify, merge, publish, distribute, sublicense,
++ * and/or sell copies of the Software, and to permit persons to whom the
++ * Software is furnished to do so, subject to the following conditions:
++ *
++ * The above copyright notice and this permission notice shall be included in
++ * all copies or substantial portions of the Software.
++ *
++ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
++ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
++ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
++ * THE COPYRIGHT HOLDER(S) OR AUTHOR(S) BE LIABLE FOR ANY CLAIM, DAMAGES OR
++ * OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
++ * ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
++ * OTHER DEALINGS IN THE SOFTWARE.
++ */
 +
-+	/**
-+	 * @set_nve_soft_min: Set the soft min clock of an NVE slice.
-+	 */
-+	int (*set_nve_soft_min)(struct smu_context *smu, int slice, uint32_t mhz);
++#ifndef __IRQSRCS_NVE_0_5_H__
++#define __IRQSRCS_NVE_0_5_H__
 +
-+	/**
-+	 * @set_nve_soft_max: Set the soft max clock of an NVE slice.
-+	 */
-+	int (*set_nve_soft_max)(struct smu_context *smu, int slice, uint32_t mhz);
++#define NVE_0_5__SRCID__TRAP				114
 +
- 	/**
- 	 * @set_mall_enable: Init MALL power gating control.
- 	 */
-@@ -2008,6 +2061,7 @@ int smu_reset_sdma(struct smu_context *smu, uint32_t inst_mask);
- bool smu_reset_sdma_is_supported(struct smu_context *smu);
- int smu_reset_vcn(struct smu_context *smu, uint32_t inst_mask);
- bool smu_reset_vcn_is_supported(struct smu_context *smu);
-+int smu_set_nve_slices(struct smu_context *smu, uint32_t mask, bool on);
- int smu_set_pm_policy(struct smu_context *smu, enum pp_pm_policy p_type,
- 		      int level);
- ssize_t smu_get_pm_policy_info(struct smu_context *smu,
-diff --git a/drivers/gpu/drm/amd/pm/swsmu/inc/smu_types.h b/drivers/gpu/drm/amd/pm/swsmu/inc/smu_types.h
-index 31b4ef025351..9e3edd8c5862 100644
---- a/drivers/gpu/drm/amd/pm/swsmu/inc/smu_types.h
-+++ b/drivers/gpu/drm/amd/pm/swsmu/inc/smu_types.h
-@@ -307,7 +307,11 @@
- 	__SMU_DUMMY_MAP(SetSoftMinGl2clk), \
- 	__SMU_DUMMY_MAP(GetSystemMetricsVersion), \
- 	__SMU_DUMMY_MAP(SetNpmLimit), \
--	__SMU_DUMMY_MAP(PrepareNodeForUnload),
-+	__SMU_DUMMY_MAP(PrepareNodeForUnload), \
-+	__SMU_DUMMY_MAP(TurnOnNve), \
-+	__SMU_DUMMY_MAP(TurnOffNve), \
-+	__SMU_DUMMY_MAP(SetSoftMinNve), \
-+	__SMU_DUMMY_MAP(SetSoftMaxNve),
- 
- #undef __SMU_DUMMY_MAP
- #define __SMU_DUMMY_MAP(type)	SMU_MSG_##type
-@@ -336,6 +340,9 @@ enum smu_clk_type {
- 	SMU_LCLK,
- 	SMU_ISPICLK,
- 	SMU_ISPXCLK,
-+	SMU_NVECLK1,
-+	SMU_NVECLK2,
-+	SMU_NVECLK3,
- 	SMU_OD_CCLK,
- 	SMU_OD_SCLK,
- 	SMU_OD_MCLK,
-@@ -497,7 +504,8 @@ enum smu_clk_type {
-        __SMU_DUMMY_MAP(DS_DXIOCLK),				\
-        __SMU_DUMMY_MAP(DS_GL2CLK),				\
-        __SMU_DUMMY_MAP(DPM_GL2CLK),				\
--       __SMU_DUMMY_MAP(HROM_EN),
-+       __SMU_DUMMY_MAP(HROM_EN),				\
-+       __SMU_DUMMY_MAP(DPM_NVE),
- 
- #undef __SMU_DUMMY_MAP
- #define __SMU_DUMMY_MAP(feature)	SMU_FEATURE_##feature##_BIT
-diff --git a/drivers/gpu/drm/amd/pm/swsmu/inc/smu_v15_0.h b/drivers/gpu/drm/amd/pm/swsmu/inc/smu_v15_0.h
-index f443000ba657..6711aec50f76 100644
---- a/drivers/gpu/drm/amd/pm/swsmu/inc/smu_v15_0.h
-+++ b/drivers/gpu/drm/amd/pm/swsmu/inc/smu_v15_0.h
-@@ -216,5 +216,17 @@ int smu_v15_0_enable_thermal_alert(struct smu_context *smu);
- 
- int smu_v15_0_disable_thermal_alert(struct smu_context *smu);
- 
-+void smu_v15_0_init_nve_slices(struct smu_context *smu,
-+			       const uint32_t * const clk[SMU_NVE_NUM_SLICES],
-+			       const uint8_t lvl[SMU_NVE_NUM_SLICES],
-+			       uint8_t max_lvl,
-+			       const uint8_t slot[SMU_NVE_NUM_SLICES]);
-+
-+int smu_v15_0_set_nve_slices(struct smu_context *smu, uint32_t mask, bool on,
-+			     const uint32_t *mhz);
-+
-+int smu_v15_0_set_nve_soft_min(struct smu_context *smu, int slice, uint32_t mhz);
-+int smu_v15_0_set_nve_soft_max(struct smu_context *smu, int slice, uint32_t mhz);
-+
- #endif
- #endif
-diff --git a/drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0.c b/drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0.c
-index e7a74b732639..8349145f1786 100644
---- a/drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0.c
-+++ b/drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0.c
-@@ -1508,3 +1508,89 @@ int smu_v15_0_disable_thermal_alert(struct smu_context *smu)
- 
- 	return amdgpu_irq_put(smu->adev, &smu->irq_source, 0);
- }
-+
-+/* @clk and @lvl are in PMFW clock order. */
-+void smu_v15_0_init_nve_slices(struct smu_context *smu,
-+			       const uint32_t * const clk[SMU_NVE_NUM_SLICES],
-+			       const uint8_t lvl[SMU_NVE_NUM_SLICES],
-+			       uint8_t max_lvl,
-+			       const uint8_t slot[SMU_NVE_NUM_SLICES])
-+{
-+	struct smu_nve_slices *nve = &smu->nve_slices;
-+	int i, j;
-+
-+	for (i = 0; i < SMU_NVE_NUM_SLICES; i++) {
-+		struct smu_dpm_table *table = &nve->table[i];
-+		uint8_t s = slot[i];
-+
-+		nve->slot[i] = s;
-+		nve->start_mhz[i] = 0;
-+		memset(table, 0, sizeof(*table));
-+		if (!lvl[s] || lvl[s] > max_lvl || lvl[s] > SMU_MAX_DPM_LEVELS)
-+			continue;
-+
-+		nve->start_mhz[i] = clk[s][lvl[s] - 1];
-+		table->clk_type = SMU_NVECLK1 + s;
-+		table->count = lvl[s];
-+		for (j = 0; j < lvl[s]; j++) {
-+			table->dpm_levels[j].value = clk[s][j];
-+			table->dpm_levels[j].enabled = true;
-+		}
-+	}
-+}
-+
-+int smu_v15_0_set_nve_soft_min(struct smu_context *smu, int slice, uint32_t mhz)
-+{
-+	uint32_t clk = smu->nve_slices.slot[slice];
-+	int ret;
-+
-+	if (!smu_cmn_feature_is_enabled(smu, SMU_FEATURE_DPM_NVE_BIT))
-+		return -EOPNOTSUPP;
-+
-+	ret = smu_cmn_send_smc_msg_with_param(smu, SMU_MSG_SetSoftMinNve,
-+					      (clk << 16) | (mhz & 0xffff), NULL);
-+	dev_dbg(smu->adev->dev, "NVE slice %d soft min %u MHz: %d\n", slice, mhz, ret);
-+
-+	return ret;
-+}
-+
-+int smu_v15_0_set_nve_soft_max(struct smu_context *smu, int slice, uint32_t mhz)
-+{
-+	uint32_t clk = smu->nve_slices.slot[slice];
-+	int ret;
-+
-+	if (!smu_cmn_feature_is_enabled(smu, SMU_FEATURE_DPM_NVE_BIT))
-+		return -EOPNOTSUPP;
-+
-+	ret = smu_cmn_send_smc_msg_with_param(smu, SMU_MSG_SetSoftMaxNve,
-+					      (clk << 16) | (mhz & 0xffff), NULL);
-+	dev_dbg(smu->adev->dev, "NVE slice %d soft max %u MHz: %d\n", slice, mhz, ret);
-+
-+	return ret;
-+}
-+
-+int smu_v15_0_set_nve_slices(struct smu_context *smu, uint32_t mask, bool on,
-+			     const uint32_t *mhz)
-+{
-+	struct smu_nve_slices *nve = &smu->nve_slices;
-+	uint32_t pmfw_mask = 0, arg[SMU_NVE_NUM_SLICES] = {};
-+	int i;
-+
-+	for (i = 0; i < SMU_NVE_NUM_SLICES; i++) {
-+		if (mask & BIT(i))
-+			pmfw_mask |= BIT(nve->slot[i]);
-+		arg[nve->slot[i]] = mhz[i];
-+	}
-+
-+	if (!on) {
-+		dev_dbg(smu->adev->dev, "TurnOffNve slices 0x%x PMFW mask 0x%x\n",
-+			mask, pmfw_mask);
-+		return smu_cmn_send_smc_msg_with_param(smu, SMU_MSG_TurnOffNve,
-+						       pmfw_mask, NULL);
-+	}
-+
-+	dev_dbg(smu->adev->dev, "TurnOnNve slices 0x%x PMFW clocks %u/%u/%u MHz\n",
-+		mask, arg[0], arg[1], arg[2]);
-+	return smu_cmn_send_smc_msg_with_params(smu, SMU_MSG_TurnOnNve, arg,
-+						SMU_NVE_NUM_SLICES, NULL, 0);
-+}
++#endif /* __IRQSRCS_NVE_0_5_H__ */
+diff --git a/drivers/gpu/drm/amd/include/soc15_hw_ip.h b/drivers/gpu/drm/amd/include/soc15_hw_ip.h
+index 60f588dd0130..d376aaca8e1b 100644
+--- a/drivers/gpu/drm/amd/include/soc15_hw_ip.h
++++ b/drivers/gpu/drm/amd/include/soc15_hw_ip.h
+@@ -86,6 +86,7 @@
+ #define SDMA3_HWID                                        69
+ #define PCIE_HWID                                         70
+ #define PCS_HWID                                          80
++#define NVE_HWID                                          85
+ #define DDCL_HWID                                         89
+ #define SST_HWID                                          90
+ #define LSDMA_HWID                                        91
 -- 
 2.55.0.193.g27ea71069a
 
