@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84965606A31D
-	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 15:15:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68751606A31D
+	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 15:15:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EXVHloEf
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E6J1qD4Z
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id F3BA4112A18;
-	Wed, 16 Dec 2026 15:15:14 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 06DD6112A1A;
+	Wed, 16 Dec 2026 15:15:32 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0D762112A14;
- Wed, 16 Dec 2026 15:15:04 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9F565112A26;
+ Wed, 16 Dec 2026 15:15:25 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 1BED66288F;
- Wed, 16 Dec 2026 15:15:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA5AE1F00936;
- Wed, 16 Dec 2026 15:15:02 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 22E1C628CE;
+ Wed, 16 Dec 2026 15:15:25 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B1B4F1F01565;
+ Wed, 16 Dec 2026 15:15:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797434102;
- bh=NkslqbQioFiQp/SUrsTxFfxtH5LcD8wMl8HDqOtbvxc=;
+ s=k20260515; t=1797434124;
+ bh=Hy5K4JeqlmlDA/dwQf+fl+RdMg+OhevuB1YJvyZ1NpQ=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=EXVHloEfWEbw6kGXV1kUzgAsWQX/o54mC8g/IbDcxaO7qwjKYKs0x+QrzblhiPpnX
- B02j1n34kRCMnJCNidgEoe210SOv4veV/MF15JS8gxABCMBLdv7dDlNIrfbYT4F/S9
- 3ppgEUHrMkvVZIBkEUPCjMM3Q4ci5rXEhbbgGja3jTUdbl0OxMKGXRPd1u/FnRAabQ
- QXtR7MYIonFv214u9iWoZU4PEgHcu37o7nn7uqnuXYPEyPFJynqJE6nAk8fNpuHNEt
- 5VkVMnRF4PeVPbTAhYeAwjyVKpOfih03r1yE9QZKCatZCxFM8XwfSlh2060mp/hwv+
- 65cotvyY6421Q==
-Message-ID: <sashiko-outbox-273279@kernel.org>
+ b=E6J1qD4ZvWRTFKfdf26Eha5EkHveVDvPfM5S2f2+FlKQo9SAQjpHdMSKgwskzGiSK
+ 93/FubwzIPXyGUrcSSudRP4iqcsKK2ojRisjVSFIyiiLps4FfVVMqvKpu3acjt7LR0
+ WySyPXd5q4jIOkqF+3wPX02c2IarMNURGW7dwPeQo0qaCFQxTRc6QIWHa1YY9T6pqN
+ xqD39ueWPdWiduOfJ19pcZOfY9JsG8h1AtQlz4ifNneXiMviWbpgAjzF8JOrBYky9k
+ 71H2i4I4yI2jp7BIMCz/vkUN6461BGWadGrnzi8d2+cQN6Jv9nBZR5Y9lfqbcfSpnn
+ mDQs/T7F+1raQ==
+Message-ID: <sashiko-outbox-273281@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] drm/amd/display: Bound DMUB waits when
- disable_timeout is set
+Subject: Re: [PATCH 2/2] drm/amd/display: Stop disable_timeout from
+ cancelling the SMU retry count
 To: "Ali Burak Sert" <lckt0@protonmail.com>
 Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261216-dmub-bound-waits-v1-1-535d96192bb2@protonmail.com>
+In-Reply-To: <20261216-dmub-bound-waits-v1-2-535d96192bb2@protonmail.com>
 References: <20261216-dmub-bound-waits-v1-0-535d96192bb2@protonmail.com>
- <20261216-dmub-bound-waits-v1-1-535d96192bb2@protonmail.com>
+ <20261216-dmub-bound-waits-v1-2-535d96192bb2@protonmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 15:15:02 +0000
+Date: Wed, 16 Dec 2026 15:15:24 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -52,151 +52,147 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] drm/amd/display: DMUB retry budget overshoots and multiplies
-  under dmub_lock
-- [Medium] drm/amd/display: IPS exit ignores dc_dmub_srv_is_hw_pwr_up()
-  failure
-- [Low] drm/amd/display: commit message misstates default DMUB timeout
-  as 100 ms
+- [Medium] drm/amd/display: 20s-40s SMU udelay spin and wrong retry
+  bound claim
+- [Medium] drm/amd/display: IS_SMU_TIMEOUT() 0x0 vs 0xFC mismatch in
+  dcn42_smu.c
+- [Medium] drm/amd/display: SMU post-send timeout returns stale arg and
+  leaves busy
+- [Low] drm/amd/display: missing Fixes trailer for dcn42_smu.c
 --
 
-commit a6b2fe3a18b04693dcb77963d0b9a862cc4050ba
+commit 1928840f5dcef74adb9f79d14697a54a1d844669
 Author: Ali Burak Sert <lckt0@protonmail.com>
 
-drm/amd/display: Bound DMUB waits when disable_timeout is set
-
-This commit adds a 2-second retry budget to the DMUB wait loops in
-dc_dmub_srv.c when disable_timeout is set, so unresponsive DMCUB firmware
-exits through the existing error paths instead of spinning indefinitely.
-
-> The budget is measured in time, not in retries, because the call sites
-> pass different per-call timeouts (100 ms by default, 500 ms for the
-> hardware power-up wait, and caller-provided values through
-> dc_dmub_srv_cmd_list_queue_execute_timeout()). 2 seconds is 20 times the
-> default timeout, so the slow responses that the original commit was
-> written for are still waited out.
+> drm/amd/display: Stop disable_timeout from cancelling the SMU retry count
+>
+> [Why]
+> dcn35_smu_wait_for_response() and dcn42_smu_wait_for_response() poll the
+> SMU response register up to max_retries times. When disable_timeout is
+> set, each iteration also does:
+>
+>         if (clk_mgr->base.ctx->dc->debug.disable_timeout)
+>                 max_retries++;
+>         } while (max_retries--);
+>
+> The increment cancels the decrement, so the loop only exits when the SMU
+> answers. If the SMU never answers, the calling thread spins forever
+> inside udelay(), and the IS_SMU_TIMEOUT() handling in the send_msg
+> functions can never run.
+>
+> disable_timeout is set by default on DCN 3.5, 3.6, 4.2 and 4.2b, so this
+> is the behaviour on production systems, not only on debug builds.
+>
+> [How]
+> Remove the increment. The loop is then bounded by the max_retries value
+> that the callers already pass (2000000 polls of 10 us). This is the same
+> bound that every other DCN SMU wait (dcn31, dcn314, dcn315, dcn316 and
+> others) already uses. A slow SMU is still waited for. An SMU that does
+> not respond is reported through the existing paths instead of hanging
+> the system.
+>
+> Fixes: cc6201b773f1 ("drm/amd/display: Add disable timeout option")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ali Burak Sert <lckt0@protonmail.com>
 
 [Severity: Low]
-Does this commit message state the right default timeout?
-DMUB_CMD_DEFAULT_MAX_WAIT_US in dc_dmub_srv.h is 500000 (500 ms), not
-100 ms, so 2 seconds is 4 times the default timeout rather than 20 times.
+This patch also fixes dcn42_smu.c, which was introduced separately from
+cc6201b773f1 ("drm/amd/display: Add disable timeout option").  Should this
+also include:
 
-> diff --git a/drivers/gpu/drm/amd/display/dc/dc_dmub_srv.c b/drivers/gpu/d=
-rm/amd/display/dc/dc_dmub_srv.c
-> index 220e3fc34f3fe..254d105c7b9da 100644
-> --- a/drivers/gpu/drm/amd/display/dc/dc_dmub_srv.c
-> +++ b/drivers/gpu/drm/amd/display/dc/dc_dmub_srv.c
-> @@ -41,6 +41,30 @@
->  #define DC_LOGGER CTX->logger
->  #define GPINT_RETRY_NUM 20
+  Fixes: bd096a56da7c ("drm/amd/display: Add dcn42 DC resources")
+
+> diff --git a/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn35/dcn35_smu.c b/d=
+rivers/gpu/drm/amd/display/dc/clk_mgr/dcn35/dcn35_smu.c
+> index 9d8f81c3d3f05..4c9357e006730 100644
+> --- a/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn35/dcn35_smu.c
+> +++ b/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn35/dcn35_smu.c
+> @@ -125,9 +125,6 @@ static uint32_t dcn35_smu_wait_for_response(struct cl=
+k_mgr_internal *clk_mgr, un
+>  			msleep(delay_us/1000);
+>  		else if (delay_us > 0)
+>  			udelay(delay_us);
+> -
+> -		if (clk_mgr->base.ctx->dc->debug.disable_timeout)
+> -			max_retries++;
+>  	} while (max_retries--);
 > =20
-> +/*
-> + * When disable_timeout is set, a DMUB wait that times out is retried in=
-stead
-> + * of failing, because DMCUB can legitimately take longer than the per-c=
-all
-> + * timeout and proceeding while it is still busy races with IPS. The ret=
-ries
-> + * are bounded so that a DMCUB that has stopped responding is reported t=
-hrough
-> + * the existing error paths instead of spinning forever. The bound is far
-> + * above any observed legitimate latency and well below the hard lockup
-> + * threshold, since some of these waits run with interrupts disabled.
-> + */
-> +#define DC_DMUB_RETRY_BUDGET_NS 2000000000ULL
-> +
-> +static bool dc_dmub_srv_should_retry(const struct dc_dmub_srv *dc_dmub_s=
-rv,
-> +				     enum dmub_status status,
-> +				     unsigned long long start_ns)
-> +{
-> +	struct dc_context *ctx =3D dc_dmub_srv->ctx;
-> +
-> +	if (!dc_dmub_srv->disable_timeout || status =3D=3D DMUB_STATUS_OK)
-> +		return false;
-> +
-> +	return dm_get_elapse_time_in_ns(ctx, dm_get_timestamp(ctx), start_ns) <
-> +	       DC_DMUB_RETRY_BUDGET_NS;
-> +}
+>  	return res_val;
 
 [Severity: Medium]
-Can this still hold adev->dm.dmub_lock with interrupts disabled long enough
-to trigger the 10-second NMI hard lockup detector?
+Does removing max_retries++ still leave 20 to 40+ seconds of uninterrupted
+udelay(10) busy-waiting on an SMU timeout?
 
-dc_dmub_srv_should_retry() only checks elapsed time after each full wait
-call returns without clamping the next call's timeout_us to the remaining
-budget.  Because dmub_srv_wait_for_idle() runs 500,000 iterations of MMIO
-reads plus udelay(1) per default call, each call takes more than 500 ms
-wall-clock, so a wait finishing just under 2 s launches another full call
-and overshoots to 2.5-3.5+ s.
+dcn35_smu_send_msg_with_param() and dcn42_smu_send_msg_with_param() pass
+2000000 retries of 10 us (~20 s), and dcn35_smu_send_msg_with_param() runs a
+second 2000000-retry wait inside IS_SMU_TIMEOUT().  Because delay_us is 10,
+the loop never sleeps or yields.
 
-On top of that, dm_execute_dmub_cmd_list() holds spinlock_irqsave on
-dmub_lock across dc_dmub_srv_cmd_run_list(), which chains
-dc_dmub_srv_cmd_list_queue_execute() and dc_dmub_srv_wait_for_idle() with
-separate start_ns budgets, and both queue-execute helpers reset start_ns on
-each command in the list.  A second CPU entering dm_execute_dmub_cmd_list()
-from a path without dc_lock disables local IRQs before spinning on
-dmub_lock for the first CPU's entire hold time and then runs its own fresh
-budget, stacking IRQ-disabled time past the hard lockup threshold.
+On DCN 3.5 this is reachable with IRQs disabled under event_lock via
+amdgpu_dm_commit_planes() -> dc_stream_adjust_vmin_vmax() ->
+dc_exit_ips_for_hw_access() -> dc_dmub_srv_exit_low_power_state(), exceeding
+the 10-second NMI hardlockup watchdog.
 
-Sharing a single deadline across the dmub_lock critical section and
-clamping each wait's timeout_us to the remaining budget would keep the
-IRQ-disabled hold time bounded.
-
-[ ... ]
-
-> @@ -1358,16 +1391,14 @@ bool dc_dmub_srv_is_hw_pwr_up(struct dc_dmub_srv =
-*dc_dmub_srv, bool wait)
->  	dc_ctx =3D dc_dmub_srv->ctx;
-> =20
->  	if (wait) {
-> -		if (dc_dmub_srv->disable_timeout) {
-> -			do {
-> -				status =3D dmub_srv_wait_for_hw_pwr_up(dc_dmub_srv->dmub, 500000);
-> -			} while (status !=3D DMUB_STATUS_OK);
-> -		} else {
-> +		start_ns =3D dm_get_timestamp(dc_ctx);
-> +		do {
->  			status =3D dmub_srv_wait_for_hw_pwr_up(dc_dmub_srv->dmub, 500000);
-> -			if (status !=3D DMUB_STATUS_OK) {
-> -				DC_ERROR("Error querying DMUB hw power up status: error=3D%d\n", sta=
-tus);
-> -				return false;
-> -			}
-> +		} while (dc_dmub_srv_should_retry(dc_dmub_srv, status, start_ns));
-> +
-> +		if (status !=3D DMUB_STATUS_OK) {
-> +			DC_ERROR("Error querying DMUB hw power up status: error=3D%d\n", stat=
-us);
-> +			return false;
->  		}
->  	} else
->  		return dmub_srv_is_hw_pwr_up(dc_dmub_srv->dmub);
+The commit message also states that 2000000 polls of 10 us is the same bound
+other DCN SMU waits (dcn31, dcn314, dcn315, dcn316) use, whereas those
+drivers pass 200000 (2 seconds) and do not repeat the wait inside
+IS_SMU_TIMEOUT().
 
 [Severity: Medium]
-Does returning false here leave callers accessing powered-down hardware?
+When dcn35_smu_send_msg_with_param() or dcn42_smu_send_msg_with_param() tim=
+es
+out after sending a message, does it fall through and return the stale
+argument register as a successful result?
 
-Previously, disable_timeout was unconditionally true on all four ASICs
-implementing is_hw_powered_up (DCN 3.5, 3.6, 4.2 and 4.2b), so
-dc_dmub_srv_is_hw_pwr_up(..., true) never returned false.  Its only callers
-in dc_dmub_srv_exit_low_power_state() only execute ASSERT(0) on a false
-return and fall through to dmub_srv_sync_inboxes(),
-dc_dmub_srv_notify_idle(), and a second dc_dmub_srv_is_hw_pwr_up() wait.
+Neither function returns -1 on a post-send timeout and both leave the
+response register stuck busy, so callers get their own input param back from
+MP1_SMN_C2PMSG_83 or DAL_ARG_REG.  dcn42_smu_set_df_cstate_disable() checks
+retv !=3D -1 and falsely treats that stale value as PMFW acknowledgement.
 
-Because dc_dmub_srv_exit_low_power_state() returns void,
-dc_dmub_srv_apply_idle_power_optimizations() then unconditionally clears
-dc_dmub_srv->idle_allowed =3D false, allowing subsequent DCN MMIO and DMUB
-accesses to run against powered-down hardware without retrying IPS wake.
+Because the response register stays busy, later SMU calls time out in their
+pre-send wait and return -1, which callers mishandle:
+dcn35_clk_mgr_construct() treats -1 as a valid smu_ver (setting
+smu_present =3D true), and dcn35_smu_get_dprefclk() returns -1000 kHz.
+
+> diff --git a/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn42/dcn42_smu.c b/d=
+rivers/gpu/drm/amd/display/dc/clk_mgr/dcn42/dcn42_smu.c
+> index 5e8d979f25f08..8ba849de16e10 100644
+> --- a/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn42/dcn42_smu.c
+> +++ b/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn42/dcn42_smu.c
+> @@ -117,9 +117,6 @@ static uint32_t dcn42_smu_wait_for_response(struct cl=
+k_mgr_internal *clk_mgr,
+>  			msleep(delay_us/1000);
+>  		else if (delay_us > 0)
+>  			udelay(delay_us);
+> -
+> -		if (clk_mgr->base.ctx->dc->debug.disable_timeout)
+> -			max_retries++;
+>  	} while (max_retries--);
+> =20
+>  	return res_val;
+
+[Severity: Medium]
+Can IS_SMU_TIMEOUT(result) in dcn42_smu_send_msg_with_param() ever match a
+timeout?
+
+dcn42_smu_send_msg_with_param() initializes DAL_RESP_REG to
+DALSMC_Result_CmdRejectedBusy (0xFC) and dcn42_smu_wait_for_response() polls
+against 0xFC, so a timeout returns 0xFC.  However, IS_SMU_TIMEOUT(result) in
+drivers/gpu/drm/amd/display/dc/dm_helpers.h checks result =3D=3D 0x0.
+
+On DCN 4.2 and 4.2b, post-send timeouts therefore skip ASSERT(0) and
+DC_LOG_WARNING() and silently return stale DAL_ARG_REG, contrary to the
+commit message claim that IS_SMU_TIMEOUT() runs in both send_msg functions.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-dmub-bound=
--waits-v1-0-535d96192bb2@protonmail.com?part=3D1
+-waits-v1-0-535d96192bb2@protonmail.com?part=3D2
