@@ -2,124 +2,76 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DA46606A31D
-	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 12:22:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCA3B606A31D
+	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 12:23:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=th0YgEfE
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TCHJ5DV5
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A178E112838;
-	Wed, 16 Dec 2026 12:22:44 +0000 (UTC)
-Received: from CO1PR03CU002.outbound.protection.outlook.com
- (mail-westus2azon11010026.outbound.protection.outlook.com [52.101.46.26])
- by gabe.freedesktop.org (Postfix) with ESMTPS id F419C112828
- for <amd-gfx@lists.freedesktop.org>; Wed, 16 Dec 2026 12:22:37 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Y9HJ1Qi+ko1kOnR1rOfKSGOjOWqUm2gopMhqElsejb91r6j5gT2XGncSEMx3hUO5f1ElZ/I74zrHxfyJQoEwMYi1zjqM8weohxCXU6pAkQW+F1i73/4IKbxIPn5jFWkUgRpq302/qZ1mLlC17zFhDYi7l2G/yZLNJN+zWDDDQjIe+GTWNfU12BzpNCYWd5pWwGDjMwZNXWs/WQbhfGPRjcbmEuiLxbANmsXHS+EEQDph6Oq8W6M+Wf5/wisS2oarGjuKlMnN5eb7cQb0vB+Kicp8DTE1e1oMNkZkMjlHDw+1/GFpYV+0ZWZzyLGMlUgJ78iEg8GuViA3JImutirZQg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=rdCEUU0hAft0qGy0cVMJA1h9SWqj2tpC/2cE5rn+Q40=;
- b=qSd1z54r0tXdxvIpE/+sOSrbuNIacZc8HL+D0623mDJ0KlIQgiVpw8FX3OxEcumdIZO2Sv0EVQ+OuD6/ApS9Kx1lRmZLodF0cWOjjxnO8PUQL4U709Sr4nE9SpbKKzQWyK8mZCA0ts3OxJRSdK7tN5D6ylQ6ZpL4oLg70doIiwe2NUUBaCxF3oJEsK32aW9LqQmoWg7G8c3g8qrwXtVBvrGJ5VG1eG4+oZNokXuACsM+LPDyqj4uQANCaUr9ZjEg6Uxu5jEeIwP+q+ifqjsCC8FzsKoehjh++XrbhgtXIObc9wIbuI6c+waCeN5Oip0FYEoZEoz4242fEV/hsys4kw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=rdCEUU0hAft0qGy0cVMJA1h9SWqj2tpC/2cE5rn+Q40=;
- b=th0YgEfE4rigXG1/e1/UBtMEGsoWTXQhFW2kiVmhySm/APXI6kMifOtaeK0KFV6dAwbEi44cLQ2oTV+MEudulOOFPaCrnNuJrbitAYpG4X9RaUpvY0QLPnpDEg2efFDeQh6g0iAs6o7Mab71CYBzwyRixeViI56dtKvGrZQigUM=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
- by DS0PR12MB9446.namprd12.prod.outlook.com (2603:10b6:8:192::16) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Wed, 16 Dec
- 2026 12:22:33 +0000
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c%5]) with mapi id 15.21.0688.015; Wed, 16 Dec 2026
- 12:22:32 +0000
-Message-ID: <b3b322fc-e753-412a-b576-99894e3412fb@amd.com>
-Date: Wed, 16 Dec 2026 13:22:29 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 07/14] drm/amdgpu/userq: add a helper to signal the
- fences of a queue up to a point
-To: Jesse Zhang <Jesse.Zhang@amd.com>, amd-gfx@lists.freedesktop.org
-Cc: Alexander.Deucher@amd.com, timur.kristof@gmail.com, lijo.lazar@amd.com,
- mnovales@amd.com
-References: <20261216081405.1981029-1-Jesse.Zhang@amd.com>
- <20261216081405.1981029-7-Jesse.Zhang@amd.com>
-Content-Language: en-US
-From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-In-Reply-To: <20261216081405.1981029-7-Jesse.Zhang@amd.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: BL1PR13CA0374.namprd13.prod.outlook.com
- (2603:10b6:208:2c0::19) To PH7PR12MB5685.namprd12.prod.outlook.com
- (2603:10b6:510:13c::22)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 78919112823;
+	Wed, 16 Dec 2026 12:23:43 +0000 (UTC)
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com
+ [209.85.128.51])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id F342A112827
+ for <amd-gfx@lists.freedesktop.org>; Wed, 16 Dec 2026 12:23:37 +0000 (UTC)
+Received: by mail-wm1-f51.google.com with SMTP id
+ 5b1f17b1804b1-4bd92ae9808so6501735e9.0
+ for <amd-gfx@lists.freedesktop.org>; Wed, 16 Dec 2026 04:23:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797423816; x=1798028616; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=ZkAHMGO3oXd6plx5In0pFSbSUtJH7Xc34ze8x+YQtBs=;
+ b=TCHJ5DV5QnbBsZWsVOIcjnrP4CMjEX1ZWJTgqaUWbqNfjXQ9KTBRMcZkJciZmnVQtE
+ XOp/gUVVVvO6F2jUeoewPmyWRI4TDcOF6bKF0FagUp4YtSbmD3zXDHODG90FCai+SNmq
+ f/L3QAhEu81cMM/0JbKZnxYSxlK+O8OsXaOWMAbhf1pqV73t46JTxGkbXdPPV9n2f4HY
+ 4rJIHL96ys/YnxsBqTbt4nJ++6PT42FF9wLEFfokKOD1WGfAyOjhVbjcNFy7EvbUFeeN
+ 4N5mg/pgUiSVAEZXgMVD3i3eutFSBfqVo76E2rVHkQ9g8HjREHDy+sxbwCVyPKYQW0Ar
+ 67GA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797423816; x=1798028616;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=ZkAHMGO3oXd6plx5In0pFSbSUtJH7Xc34ze8x+YQtBs=;
+ b=vumT8lRZkrxWLJdBxOgOrZTYIcmhQsVPQk6yROLebp511Z3VTDSE3reS6uBgQSg60y
+ xotN/ZRWxXKQIw6r+m01QRYDHuPumrtG9NL2WIDCC9T80vAYt3pBvAjPADekTMeu2otk
+ 98ad/pGkjF69Tgpk9zmpKOz26E2HobDPAsJeFDYCJS7GmQcVwt7kKahUFNhjf9KU6BzD
+ SvEBbxoIfOTxtWDLNW/8Ubugp0bwqzcZr7+JCrY7MAStxKvGb9dZJCJTk2zB8eJY8aLw
+ gBD0yMg+xdtr78yRpKS1A4cNCP5AJkM3KB3ZqnuFB8BJQwUgPL9o37S2q7MI0wKk18qQ
+ LHKA==
+X-Gm-Message-State: AB4q+uFANm6+AB52Utug/lAIzS0YZ9TycTFSmiIW2BwQ/1S0SGIfYiT8
+ Pg8Gkd1IbVaGKjes+OaGlKc9T8oJNqQpfThVdf2Ibh8DyxeiPXM9i15VIDi9NA==
+X-Gm-Gg: AZFdTZcSB1b6zxYKAICvUgMGfy8RC7xoYyDDwjryq+rbDkHoExWNIw95LVsQPOcxxTK
+ O9lIVpJMgT/2/U4Vhi85jlIVTDKpvB6UFq/SEmdzYE4bhi67JZb2Z7XzCQHlLIkYhX/IZnogOG2
+ 4MVTw4W4Z9G9KsivO2AiGpB0Ly2F1W5JR26hi01WOk40HjpNzaXu5njh2mcidnLTrnEKsniSCLp
+ yEb/byeujuKRr7V99iQYuF3/1lQbQo52KkWOGZmq7ava/EM+APIfrPTgASorsCHRLohA+8YbwE3
+ p0mJ4N6LMHreuV3YBK7NWKrF/UWOtEke8fcw3/+jZ0UyPrJNki0uACwiuOf0CDq5rj8p8HgEXIX
+ A0/vHXPPzYHImMm2xCQNguJr3+C9TfNdNhIX+4gA6WWpTKeKc27MMCEbf7BtQuDps8Goizi4dsu
+ uoj2Y9aEfFiciZd2CPrZdPkRaaDlgWW5OssWQOUXc1nhtoDQ889z6dh50JCtBEKEcjF41FatmNu
+ r6cKZ2d4vW61yf3CSIwe8fSvWH7FvuxPyzwiAmhEPBELXlQdOFCpMlek3zeIiwXFNtE4fvtOlOA
+ Wh+9ax58lU4i8o+ZznF/3NQ68YQUMm67HIkl6GVv
+X-Received: by 2002:a05:600c:64c7:b0:4bb:76d9:f81a with SMTP id
+ 5b1f17b1804b1-4bd92e5213fmr49497805e9.34.1797423816345; 
+ Wed, 16 Dec 2026 04:23:36 -0800 (PST)
+Received: from term011.lan (95C81074.dsl.pool.telekom.hu. [149.200.16.116])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bd897b5d08sm139282255e9.14.2026.12.16.04.23.35
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 16 Dec 2026 04:23:35 -0800 (PST)
+From: =?UTF-8?q?Zolt=C3=A1n=20B=C3=B6sz=C3=B6rm=C3=A9nyi?= <zboszor@gmail.com>
+To: amd-gfx@lists.freedesktop.org
+Cc: =?UTF-8?q?Timur=20Krist=C3=B3f?= <timur.kristof@gmail.com>,
+ Alex Deucher <alexander.deucher@amd.com>,
+ =?UTF-8?q?Zolt=C3=A1n=20B=C3=B6sz=C3=B6rm=C3=A9nyi?= <zboszor@gmail.com>
+Subject: [PATCH] drm/amd/display: Disable unsupported signal scrambling on old
+ DCE versions (v3)
+Date: Wed, 16 Dec 2026 13:23:32 +0100
+Message-ID: <20261216122332.860712-1-zboszor@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|DS0PR12MB9446:EE_
-X-MS-Office365-Filtering-Correlation-Id: c3484f7a-ccdc-4e44-48c5-08df5b6f425e
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|376014|1800799024|23010399003|18002099003|22082099003|10067099003|261022105027099003|261021121427099003|261009223027099003|261026140227099003|261102123227099003|261028144727099003|11063799006|56012099006|4143699003;
-X-Microsoft-Antispam-Message-Info: Xo0Lmh1Ev0PEKuiQYyV/iFxk/6OQ5xR9qCjvY8PPW/JUu4wfTH7WQRE+u8tVlLQaq0Z38ncaAEc2GrqWfDHYroTMtjHfljAepUHQ9Zbx0O6MpXkPn196OAzYqsk+YVNQ6/MuJV2knPR0KMGvDx0Q+aF6cSBVlktvpRatpL+jziCG21WoTCEnDTGozt73IVvLqzyg0A9vIAltSLALZWjCa4Cul5Ho5G5xyNMBjU2Eey7uInltjocWoDQY5+7GsNYNWoiZb6oesaxV1aQxxZvUmJpigZWfOfH1EoDBRdmUvivCRPFk9e+O54byW1K3hZYyFYQWwJNK9WOoROZwjCkSJD/xEcEN5wsNuEorzWAjGzpQtIeLJy8+GKoCTiq4PNzbLN/SmJli1Ir6bV+hGRS9j4QQFX5ktzu8m9f9Hwi2ieuT3Qf2baSy1plKxuH9iyTjlRk+tNebS17U4QpC9MTxHNXTCJbdqpcY4iYIqVb6/gPSgof0J35TfkLO+LpV6qXRdFWCB3ejNcTlQ6D7rByCazyR+eNYKkd/0FHlif4JrPnIfHX4a18yAQUTEqdFRF5bYV4q4E8GKfILtpel72KE1lGaKAm3t+EVZoZXhCk7KKY0DP6UUi52STrldOgZ9MEcg+f+CJY/swClVxUQInRdLpYp+kIo0QVN4iNPWMOzq+M=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:PH7PR12MB5685.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(376014)(1800799024)(23010399003)(18002099003)(22082099003)(10067099003)(261022105027099003)(261021121427099003)(261009223027099003)(261026140227099003)(261102123227099003)(261028144727099003)(11063799006)(56012099006)(4143699003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?cDc0cUhGaWVYL0Y4MlZLRjVBRnhncmpiM1ZjU2xXQkI1Rk9EbWlaY3NiNGQv?=
- =?utf-8?B?VU9tZ1RtaVpKTE8xN0FISFpjczBPZUdCWWMva2lKcEhubTBnWUhPemV6S2Ew?=
- =?utf-8?B?eC9QcVVCakh5aTRsWEhiOXhBa1JSUGNkRGVNVlAzWXJZeGp2S0JFSjRwcEl5?=
- =?utf-8?B?cWtGQnc2QS9OOHNBWDJKaU5PVFVLVXZlVEdIeG9XQzByQWM5N3VCTmRCdDE4?=
- =?utf-8?B?bjc2Z3M1NlplNElUSHgrTk1jVTM4MFJScEZJRVdkTUZMS01oSDFvOHh3cHlh?=
- =?utf-8?B?eFhnMEpMVGtMaGNKWWhmVk1zdFpaYlhRdXhpVHRDZzlOOTJyek4zZGwvcWRN?=
- =?utf-8?B?M0JvZnBQZmtmVkg0aDhRTklxcHBGRm9VTzZ2czdyQ3JBbzcrMm50bDU1K0xp?=
- =?utf-8?B?cEVRTW9IZCs1dlpVQitBVENWSlFKdHRIUlVheE4ySDBmNGQ4dS9kSUFLWExZ?=
- =?utf-8?B?b3FFWHIvekhwOS81blNnUC9jYk5BaFNQcFFNdEFaTjdpYVYwZjRPeFFwN1h0?=
- =?utf-8?B?dGJ3SmhWZktzU1p4YzZGK3YzQ1FJTFFQR25Uc21Ca3l2RGVNVDFxSEhkMW50?=
- =?utf-8?B?THN5MGgvaFpNQUxZMGtCbWFnNE5VM1p5V3RCeVpLRUdYaDdtWTYzMHhIcGsr?=
- =?utf-8?B?MHp2bTVja3NJWlRWOWVDOUx4NXFQbnR1VHYzbFFpbDd0T2RKanlNM0VxcHpR?=
- =?utf-8?B?WlFSOFYxQmUzMEpOVGhMOWpvM0h1UmZHY09CQ0lnZFBrVGNlcy8rOUpKTmJv?=
- =?utf-8?B?ZUY0cTFDc2tEdzd4VzF1a2hTbjVDeCs0Nk1rVjlKWCthaVlWbEIvUlpaZU5B?=
- =?utf-8?B?aDJQWU5oMndBcXIxMTFVQk40Z2ZxVlppZ3c4WnRPZnN2cGNHcFBRWXk0ZmIy?=
- =?utf-8?B?dmVJUEt5cDZYRGNMOWtvREpTN3ZEa2hHRjBDMEtsWTV6MzlpY0NOUFVxd3F2?=
- =?utf-8?B?cDkzNm9XQ3k2N2lqSU5QcWhSeDIxUGpNT3dlUUwwamw0S3k5OGhxeExEdlZy?=
- =?utf-8?B?bXRoczRrbExPcXk5T1kzWEZJOUZpUDVFUHJaQWcwaXFVeHA1cnpnOWptUXRI?=
- =?utf-8?B?dmpOWk1rVk9KZUphcGtyUGZnS2hRODM1K3d0dW5yelBXN1lIaFVBaGNkVkov?=
- =?utf-8?B?ZUltUUdyZXJ5d0E5eGxjdUZrOGVVeGhsdG5MMi9oUklQVFV5L1RQNVFJQkNx?=
- =?utf-8?B?b3Q0RXJ4U3BJK1VtWFZBTjJMaVFyQUlvalFPUjNnQ2lhZEJ2UkVuUnNCNUVn?=
- =?utf-8?B?SEZoZGJHUXdMYXViY0JDLzZ5YnNicTdBUVhLWWtYbkFEZnlVazM0eFJqTTds?=
- =?utf-8?B?TEpPeXRUMVExT25kWHZpSjBFWmtzUzMvUG9uREdySWRaRGY5aHptVlZRQ2VP?=
- =?utf-8?B?OFRwQ3Q2R1NIWTZYMW9iZ3B0SGk0bkpMVS93clJ4ZnFoOHRlR1lWZFJrOFk3?=
- =?utf-8?B?Y2ZoZzNPejBBaG4vais2WkpwanhJVGZ2NUo3RDhpcDhMZFJzZzM0NFYxVWhW?=
- =?utf-8?B?c3U2TW5LUVNFZFMyOU5vZ01HL3ZTYy9JRGZRbXhaSGRrWVV0elcwNmVDeSt4?=
- =?utf-8?B?V3haWm94YTdmRmU3UWRBNWplME5ZNDJ4b0NJV3F5TVRhZWRIakdqeFpPMGpJ?=
- =?utf-8?B?Q1dEWk92Y1VhRlRNdGRkdVltOExhMzJEakdheGJGcW5qY2NkV0Q0VlhrM3lx?=
- =?utf-8?B?RHFCSnBxbXN0Q05QNFI3LzlFYXF6cXhKREFRVFM2dnZRREo0NWhIanVlZWxq?=
- =?utf-8?B?c1pRdTgzbTdRZFNDOVl4blNxL3RnbHhtOFc3VWdqNVRtNTFsQStnWnpuYm1n?=
- =?utf-8?B?RElHUUxXNHVpSjdmRHFrWi9hQmM4NmZvWGxTSUozVGYwM1UvWmxUM3hLTC9y?=
- =?utf-8?B?QkJIYU91ekNSTURnTlYvZGhueFlGdHdnOXNNMWFCNnlJbC90SnBPcS9MaTRr?=
- =?utf-8?B?S1lBVzdUR0lxYVBNdy8xM2R6c3lUUG0zNnN3M0h3U09OWWI0eGg5ZGVnSzV0?=
- =?utf-8?B?eG5XZURpNGVaOFhQNUxkbGYrcWtTb21MTFl1UU5JV0FRV0VEUVVOc25ONTlC?=
- =?utf-8?B?dmNCa25wQlo2RDVJZlVDbWRnS0tRT0R3NW9RWm96R1cyc3dkYjd4Nm9tN0lZ?=
- =?utf-8?B?b0dhUVI2d1p2T21zRzhrZExya1pTem1LNkkwcVQrK3dxYlpCOU5ETUdGM0Vi?=
- =?utf-8?B?K25aSWZuUVF2K1ZocUlzRUZoQUs1VGczdlpWNklHZWV3ZFE2d3VYbVQ2eTUw?=
- =?utf-8?B?THhHdXhNQW1HY0xmN09RMlVSUEVPcklSandSVnAzYlJiRmx2UHRpeHA0d0li?=
- =?utf-8?Q?RcikkTQxkvP+GFvegd?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: c3484f7a-ccdc-4e44-48c5-08df5b6f425e
-X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 12:22:32.7179 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: +fW/lB8klWIza6Kp4bTxo6/Mzn5AjfIQI5PrgHvnLmGLI+EnKMpRl6F32AsXgFJ6
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB9446
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -130,95 +82,78 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/16/26 09:13, Jesse Zhang wrote:
-> The fence value of a user queue is the write pointer of the queue when
-> the work was submitted. amdgpu_userq_fence_driver_force_completion()
-> signals all the fences of a queue, as after a reset that dropped all its
-> work.
-> 
-> Add amdgpu_userq_fence_driver_force_completion_with_seqno(), which only
-> signals the fences of the work up to a write pointer, with an error, for
-> a reset that drops only part of the work of a queue: the work submitted
-> after that write pointer still runs.
+When connected to a TV with this capability:
 
-No work on an userqueue should ever run after a reset has canceled previous work.
+  Vendor-Specific Data Block (HDMI Forum), OUI C4-5D-D8:
+    ...
+    Supports scrambling for <= 340 Mcsc
+    ...
 
-If userspace wants to keep using an userqueue it needs to create a new one.
+DC only took the TV's capabilities for programming
+LTE_340MCSC_SCRAMBLE = 1.
 
-So clear NAK to that patch here.
+However, with an AMD Kabini based miniPC from ~2013 (Zotac ZBOX
+NANO AQ01), such TV cannot show a stable picture, even when
+using a low-ish resolution.
 
-Regards,
-Christian.
+In my case, a 2026 model Samsung UE43M74H pulled the HPD signal
+low after ~7.5 seconds, then pulled it up after ~1.3 seconds,
+resulting in the AMDGPU driver to tear down and re-program the
+HDMI signal, which in turn resulted in constant loss of signal,
+with the TV finally announcing "no signal".
 
-> 
-> Reviewed-by: Timur Kristóf <timur.kristof@gmail.com>
-> Signed-off-by: Jesse Zhang <Jesse.Zhang@amd.com>
-> ---
->  .../gpu/drm/amd/amdgpu/amdgpu_userq_fence.c   | 31 +++++++++++++++++++
->  .../gpu/drm/amd/amdgpu/amdgpu_userq_fence.h   |  2 ++
->  2 files changed, 33 insertions(+)
-> 
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c
-> index dd976a50e053..d20dce32168b 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c
-> @@ -460,6 +460,37 @@ amdgpu_userq_fence_driver_force_completion(struct amdgpu_usermode_queue *userq)
->  	}
->  }
->  
-> +/*
-> + * Signal the fences of @userq with a seqno up to @seqno with -ECANCELED, eg.
-> + * when a reset dropped the work that would have signaled them.
-> + */
-> +void
-> +amdgpu_userq_fence_driver_force_completion_with_seqno(struct amdgpu_usermode_queue *userq,
-> +						      u64 seqno)
-> +{
-> +	struct amdgpu_userq_fence_driver *fence_drv = userq->fence_drv;
-> +	struct amdgpu_userq_fence *fence;
-> +	unsigned long flags;
-> +
-> +	if (!fence_drv)
-> +		return;
-> +
-> +	spin_lock_irqsave(&fence_drv->fence_list_lock, flags);
-> +	list_for_each_entry(fence, &fence_drv->fences, link) {
-> +		if (fence->base.seqno > seqno)
-> +			break;
-> +		spin_lock(dma_fence_spinlock(&fence->base));
-> +		if (!dma_fence_is_signaled_locked(&fence->base))
-> +			dma_fence_set_error(&fence->base, -ECANCELED);
-> +		spin_unlock(dma_fence_spinlock(&fence->base));
-> +	}
-> +	if (amdgpu_userq_fence_read(fence_drv) < seqno)
-> +		amdgpu_userq_fence_write(fence_drv, seqno);
-> +	spin_unlock_irqrestore(&fence_drv->fence_list_lock, flags);
-> +
-> +	amdgpu_userq_fence_driver_process(fence_drv);
-> +}
-> +
->  int amdgpu_userq_signal_ioctl(struct drm_device *dev, void *data,
->  			      struct drm_file *filp)
->  {
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.h
-> index 0bd51616cef1..0407c8c2575f 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.h
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.h
-> @@ -65,6 +65,8 @@ int amdgpu_userq_fence_driver_alloc(struct amdgpu_device *adev,
->  void amdgpu_userq_fence_driver_free(struct amdgpu_usermode_queue *userq);
->  int amdgpu_userq_fence_driver_process(struct amdgpu_userq_fence_driver *fence_drv);
->  void amdgpu_userq_fence_driver_force_completion(struct amdgpu_usermode_queue *userq);
-> +void amdgpu_userq_fence_driver_force_completion_with_seqno(struct amdgpu_usermode_queue *userq,
-> +							   u64 seqno);
->  void amdgpu_userq_fence_driver_destroy(struct kref *ref);
->  int amdgpu_userq_signal_ioctl(struct drm_device *dev, void *data,
->  			      struct drm_file *filp);
+On the other hand, with kernel 7.3.x and using amdgpu.dc=0,
+the picture was stable at the TV's highest resolution, in this
+case, 4096x2160.
+
+The same TV in another mode (depending on its "Input Signal Plus"
+setting being on or off) does not announce the vendor-specific
+data block, and the highest resolution in this case is 3840x2160.
+Both DC and and amdgpu.dc=0 generated stable picture when this
+"Input Signal Plus" setting was off.
+
+As pointed out by Timur Kristóf, a TODO comment in dce_stream_encoder.c
+says that LTE_340MCSC_SCRAMBLE is a new feature for DCE 11+ but
+it was programmed unconditionally for every DCE generation.
+On the other hand, dc=0 never programmed it.
+
+Change LTE_340MCSC_SCRAMBLE programming to do it only for
+DCE 11.0 or newer.
+
+v1: Narrowed down testing on DCE 8.3.
+v2: Cover DCE 6/8/10.
+v3: Use the Fixes: commit suggested by sashiko
+
+Signed-off-by: Zoltán Böszörményi <zboszor@gmail.com>
+Assisted-by: LLM
+Fixes: 4a36fcbaec4e ("drm/amd/display: correct stream LTE_340MCSC_SCRAMBLE value")
+Link: https://gitlab.freedesktop.org/drm/amd/-/work_items/6018
+---
+ drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
+index 362a3c6ce7e3..2d4c2c0c98ba 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
+@@ -1617,7 +1617,8 @@ create_stream_for_sink(struct drm_connector *connector,
+ 	stream->dm_stream_context = aconnector;
+ 
+ 	stream->timing.flags.LTE_340MCSC_SCRAMBLE =
+-		connector->display_info.hdmi.scdc.scrambling.low_rates;
++		connector->display_info.hdmi.scdc.scrambling.low_rates &&
++		sink->ctx->dce_version >= DCE_VERSION_11_0;
+ 
+ 	list_for_each_entry(connector_mode, &connector->modes, head) {
+ 		/* Search for preferred mode */
+-- 
+2.56.1
 
