@@ -2,148 +2,86 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C74B606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C2B8606A329
 	for <amd-gfx@archiver.kernel.org>; Thu, 17 Dec 2026 08:06:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=mIaS8ETu
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AoCaMTI6
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 66C41112DAD;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5F90D112DAC;
 	Thu, 17 Dec 2026 08:06:12 +0000 (UTC)
-Received: from PH0PR06CU001.outbound.protection.outlook.com
- (mail-westus3azon11011041.outbound.protection.outlook.com [40.107.208.41])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1E142112C2F;
- Wed, 16 Dec 2026 20:03:53 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=mW+myEhO/a0dnTeGioOrVdhnRArfYh7Qq/TFV6XujvsLJDKQ2eY6422HF+qdXihNmympAOTHI6rFxu6UMVywxfguIN92eCh8UeVsL7624R6NkR79r5ZMqF1ffd+QAMRkbtdYirTNuThKXZp5gX82I6KKs4oMdIUvJ1ZIuFLIc26z0yDS1nK4cmfZhNE6eIDrvnum09m7Zuke9KgRrBEVoVddQvXWx7MzAn269CzWPxD+ghG5UjeLxaJ+OkOpKicWzJqjMFYFQ/m6oDH+Bhdi5nEw0zVvPNqpcKTZ3I6qebgualt+hdW0CePJ5wGreZMolYxpseLhIwwXPc9Y/gOrNw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=aUjzEizqCibW70t2pHfFT5M6jUa8e/TG4+IhfTndfnw=;
- b=rvhiJsqjj06M3O2MPJ0WPe0MYEHILop6NVy17eMl190fExJrP8PJw6a4xZgfcdCOM2dtff78QGsrYXehag1K4txMObXe7KjIgn140gk+ghcEWq7AYiOK+NYGpgapEzrpVr8LwdXMfuuEctCc4r5JMx3VHsTueUca7WNf0O3RoDsgoiKw5MeyWftsA62E3Sqis+jhkwjZxW9/noMU8UcS4fIzxVl2wV/ArQqTctuiGIPWSVzq/KnnDoj9uUZriW4p2UcNXJ9fDFTd6+RxoCYyUSnuE8/ge+qnRwpDPN2PVM/HPDX23IutkGp8P960ikEMU1dh8iX3Y549ve58KKcG3A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=aUjzEizqCibW70t2pHfFT5M6jUa8e/TG4+IhfTndfnw=;
- b=mIaS8ETumuNuFYVCYVFyBEbyChwlvM6WeJ/Nca0l8GUYMk5IgfFprFIZrl+wtTmxdq58CW8bcL1rbx6ecFBCxETjVLqqdf7afUJZngS3G6qRVlFEywWGl8sHquZQqHLjkYX9o3sB07lNquvT+MaMxkqQiA6et9OF42vIncQx7V+Tq2fzVZiASpFoKCmJ8ux7IwJmpT9GrndzJjCSsGloBr5W+Wc2NxxCfDuuKAm8hdF8HryhZ3967FxtAVmtA/eY7hCZN9rYsHFIyPX9fIz5Q0nLZOBpnsoCyYOOggynUP4zpxztaoNtQjnO2pVHf5mNcOZnAkosL1O6zOLWYvgvsw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from DS7PR12MB8371.namprd12.prod.outlook.com (2603:10b6:8:e9::18) by
- PH7PR12MB6859.namprd12.prod.outlook.com (2603:10b6:510:1b5::12) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Wed, 16 Dec
- 2026 20:03:28 +0000
-Received: from DS7PR12MB8371.namprd12.prod.outlook.com
- ([fe80::23d7:9e07:1de8:d80a]) by DS7PR12MB8371.namprd12.prod.outlook.com
- ([fe80::23d7:9e07:1de8:d80a%6]) with mapi id 15.21.0709.015; Wed, 16 Dec 2026
- 20:03:28 +0000
-From: Zi Yan <ziy@nvidia.com>
-Date: Wed, 16 Dec 2026 15:03:03 -0500
-Subject: [PATCH for 7.6 12/26] mm/compaction,migrate: do not mark
- movable_ops destination pages rmappable
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-add_pg_folio-v1-12-ee31b3b253a3@nvidia.com>
-References: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
-In-Reply-To: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
- Michal Hocko <mhocko@suse.com>, Johannes Weiner <hannes@cmpxchg.org>, 
- "Matthew Wilcox (Oracle)" <willy@infradead.org>, 
- Hugh Dickins <hughd@google.com>, Muchun Song <muchun.song@linux.dev>, 
- Oscar Salvador <osalvador@suse.de>, Alistair Popple <apopple@nvidia.com>, 
- Balbir Singh <balbirs@nvidia.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, Barry Song <baohua@kernel.org>, 
- Brendan Jackman <brendan.jackman@linux.dev>, 
- Byungchul Park <byungchul@sk.com>, Dev Jain <dev.jain@arm.com>, 
- Gregory Price <gourry@gourry.net>, Harry Yoo <harry@kernel.org>, 
- Jann Horn <jannh@google.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
- Kiryl Shutsemau <kas@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
- Matthew Brost <matthew.brost@intel.com>, Nico Pache <nico.pache@linux.dev>, 
- Pedro Falcato <pfalcato@suse.de>, Rakie Kim <rakie.kim@sk.com>, 
- Rik van Riel <riel@surriel.com>, Ryan Roberts <ryan.roberts@arm.com>, 
- Usama Arif <usama.arif@linux.dev>, 
- Ying Huang <ying.huang@linux.alibaba.com>, linux-mm@kvack.org, 
- linux-kernel@vger.kernel.org, kexec@lists.infradead.org, 
- dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org, 
- linux-btrfs@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
- kvm@vger.kernel.org, amd-gfx@lists.freedesktop.org, 
- linux-cxl@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
- nvdimm@lists.linux.dev, linux-mips@vger.kernel.org, 
- linux-sh@vger.kernel.org, linux-doc@vger.kernel.org, 
- Zi Yan <ziy@nvidia.com>
-X-Mailer: b4 0.16.0
-X-ClientProxiedBy: YQ1P288CA0019.CANP288.PROD.OUTLOOK.COM
- (2603:10b6:c01:9e::24) To DS7PR12MB8371.namprd12.prod.outlook.com
- (2603:10b6:8:e9::18)
+Received: from mail-qv1-f54.google.com (mail-qv1-f54.google.com
+ [209.85.219.54])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 00B3D10E871
+ for <amd-gfx@lists.freedesktop.org>; Wed, 16 Dec 2026 21:24:39 +0000 (UTC)
+Received: by mail-qv1-f54.google.com with SMTP id
+ 6a1803df08f44-920fed989b2so21837616d6.2
+ for <amd-gfx@lists.freedesktop.org>; Wed, 16 Dec 2026 13:24:39 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797456279; cv=none;
+ d=google.com; s=arc-20260327;
+ b=ePGYeZ7Za9WWDzauWlrTtC2qFT9h12YhT1E1ciZVxlXmlo0pGyzSbciifvD7BaY1c7
+ fi7JzcXqGbQB7Xushj1QIxH/Tkib8cM5aNMuMlHB2UrlQZJBx4E3dAb3hhhXMrOaWIF8
+ lUSTcSMNncgw1TeidfWFQjCWMoKkUbgeD/HnYLrf3k30KUD89M/cxsjRrAyw/LEoC4uU
+ dej7H1pFPt5Nfje2DcTm1GqvaSxz2cxMHfTU/M8U7vU4GPMVCpGornLYxkkiYa6x6kDc
+ iqcJIZ0u10MeEQOsFs7xiJowOgLhuozikrgnvI/U1VsAksncRi/CguKmBkREIvycEWna
+ qcIQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=to:subject:message-id:date:from:mime-version:dkim-signature;
+ bh=Qnn6fnzjbQi5nJKnpL4ckkvUixr8pjuy8n3vyYOr1Ns=;
+ fh=hs9oynQb3YjZT40omR8IZyt+l0QN8nu4Bye5abBVWug=;
+ b=G1u3oPqkSQhUtMPkESO/5UakHeT3E4+K/a7aK8nFOvW0t/6bn1JKj5LxdfUEFFn86d
+ /JF/DpO7Atz1prdbi2lsUw1sWHwNkOwP8blpCahnAR0PWy4Wetr8rl+6MOVJmd4bH2KJ
+ xLorGdvNTAjDZaUcWpUez0ZpCRdpKNcVSVjxv83EKFxrqY2qoMg6L5iwzZTqfSgyT+t/
+ QQQOmdHmk8v+mVxTyj/lzGZ9WUBjlgN5HqDcVDisknxr0je2jWHuavwklNXK+cT8QI6Z
+ RLeDgrZQX3o5TRgRfFfoT6Az1cuusDqCNyuuIWIOGYYXyTo/hTYj5WUVpGnwDvyQSXTk
+ Kluw==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797456279; x=1798061079; darn=lists.freedesktop.org;
+ h=content-type:to:subject:message-id:date:from:mime-version:from:to
+ :cc:subject:date:message-id:reply-to:content-type;
+ bh=Qnn6fnzjbQi5nJKnpL4ckkvUixr8pjuy8n3vyYOr1Ns=;
+ b=AoCaMTI6giRbsMmVEcQw+6VBvZmbTfxKrry6e6HiS9ruxeKRfCJHts6MJNRGpjLqq+
+ Nc9ReoMWBAJhBGezazYKMpdFQPfiU6OpH9WMVyBB2Wv7W3nxUTBRdHE3KEeuUzmpnkff
+ YJmP76M7n12sUvQ2YGRPifJstc2zZVRpPqjItVTU9FMSq5YqLSmAnJ/VWGjQLyHMAuZ5
+ mjFgraLgXbe1cWDBLlThiToFPcXip688JKQgrX+xwsp9XYIgRTPxH0p3vNdmLxBmFL5o
+ rU7LsZskziREQplzxIXD9Xif+dA/xr3NnAEpfEtS3dANOCeATnlqN7EcUDn7EUkeebq6
+ GjfQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797456279; x=1798061079;
+ h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=Qnn6fnzjbQi5nJKnpL4ckkvUixr8pjuy8n3vyYOr1Ns=;
+ b=I5V06ItLHFmUsH1vURRZQY7CDmFR51pA4kMBiBz7Wg8AcL2/JZ8UM59FJeWA0IE/lg
+ V7c2S4xDiHet5oHYCfsoDimeXFO/3abqepUibtitDEhlxcrdkckTdjYJSo5APV7U4RlW
+ IozndcpO42dOf0CrL4XxP9GtKpEgX+ShiG32wznxmYSUfp35OVDigBw/DywGWPcX7Gma
+ EJnmsoyl2zA82XV//Rj7zRRQjSTDQfT2tHkpzebFDLTjRJYMvmEtcRz43H7Pu/tiFd1K
+ Q1LPTFxYoLDol0CE/EF348eKsFxi0tAZjnZtPKbNm0AXSO6s4WhfA8tRPs7etaxEW1JQ
+ AMDw==
+X-Gm-Message-State: AB4q+uHyi+WUlWxEFxe+NBeqGdLEgbKDBvHYeRcAIa556WhjZZDJ1l3C
+ Omk0oez2Z3Tm5QBvcLHy80Cm5JiajI9Oh7vR6s+wL6Gs6Pmc+P7sH6uL7GZjXjM2sKw9iTZa6Q9
+ 0OtsZtVKpVSt6ipva/RXmObBXFY0u+CEFSm0z0tU6+Q==
+X-Gm-Gg: AZFdTZfQLWy2AqwJmFKF1ws155IJw90vA+5y51hS+qoPh/aR17Orl5vUKE+XjqRAfSp
+ WyA2Ad6/jNZxxdHtFpqt0ZdPe1xrnjPuhQ62vqbLe7BKlVAAsdcf6OTtCA2Vgn5nCzQddbOduGw
+ M9KKIv+B4O3QX50qsObLHKX8IsTMTM00A6AZcBCb7rgyGI/A4BNtvhNe0lH44HSjOo7Kmz2tlJK
+ ELbBxKA1uWs+CPiYvDiUcXKSmJy6Wv6rX62eCh0tq2cs6HbakbeFQTEN4PLkmoo/HLnhy0UyKJ+
+ h2R80J9osRzxiCxtwC3rVetbsSi1s2cdB+XOas2nON5VMuV/av9ETs8Id+30vSdN7RrfvSHNTxR
+ IRVbQkn39FFYSwW8z5YsoCpqbovZW0H18GpE6jWdaF39zgBbHc7/HXNsD6BDcqQ7Q0ntlL/vA5O
+ R3qo4BsG/fNLEQplxe+nE3/injq14=
+X-Received: by 2002:a05:6214:5287:b0:924:3318:107f with SMTP id
+ 6a1803df08f44-92451cc2e93mr2624936d6.24.1797456278522; Wed, 16 Dec 2026
+ 13:24:38 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS7PR12MB8371:EE_|PH7PR12MB6859:EE_
-X-MS-Office365-Filtering-Correlation-Id: 63ad0833-43f7-4d20-2750-08df5bafa606
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|23010399003|1800799024|7416014|376014|11063799006|56012099006|6133799003|261009223027099003|22082099003|18002099003|261021121427099003|261022105027099003|261026140227099003|261028144727099003|261022075727099003|261102123227099003|10067099003;
-X-Microsoft-Antispam-Message-Info: ag9mSISpZuWO7xQH585fRlXy9eAIt8+AnO0ZLlHR2jtsA1GzuI2YE+8wpEWkSQ7P6whFtYODxeueBOg7EByy4Eufn30oHjcu/g+gfP2lu6Ozs2Yktx3suwsQmpw0xzv4ij0nYl6q1d8rI/0/1oVjvATduWF2leQJStxSY4llcsgWKBDHshtbbx/9fpd+YgnTTRtnPOnZU3FYjLtunA2ybIkPAZwA9ZaJtQR4nxZwWWQkH4Exb3eAvhZahADDvfBIKoXYkhdoMTFjM0Nn7Rz39j+hcvP3YcCgcB4UAoH/6Zk6dhflk0GATgMfX2cGR3KnKpl4DhcK4n1ZDAzqb820gjUHx9+MMNLGgTqR6Hf7lC05xIozy/SY53rAc6YIgONdEUBl9lMT5tLU2UmfyEn8skeM8Pbe/pu2E8MyxWg8BbouQvBHPbwt2SFsly11Ml65Y9+DaPYixoJ+Q1G+dUHOV64o4QaCJqphlHEVf3lxhtnj385t0lttQVbAnrWILBJoegGvuAa0exqaKsrt3gxKWvAuWEEsbrulJmomR+Fm/0Mj0QoQfAhdzQa+v2ZBcsfVXLWfUTQeJgxvoVGueMnRn3Iuw43yK31gXY18NgJUQbAP/OI0U0i8U3b0LsB4zNRgcw4nbNOK4ctLA0Fn3k8HodCjnoeRbit084ZpBONSeEA=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:DS7PR12MB8371.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(11063799006)(56012099006)(6133799003)(261009223027099003)(22082099003)(18002099003)(261021121427099003)(261022105027099003)(261026140227099003)(261028144727099003)(261022075727099003)(261102123227099003)(10067099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?aHViL3EwaFpNc0VQVFFSbG5oMHh2aytKUWtXZ1dVbUdTa0hVQk9rTkhweGFl?=
- =?utf-8?B?cFZxQ2xVZ3NTeTQ1UTR2THdla1VBa2pxNDI5U0dUTm9rdUx6TC9qSlhzdTZQ?=
- =?utf-8?B?UUFobTFKK1hpZ1RJNzZtRjA1b0pGS2dnU0gwNVBnaDY4NmtCK25DTUhXTUpN?=
- =?utf-8?B?OHhjUHFrc3paalpwMnhpUm43V0NMOTFqa0RpM25vb1FHdmU4a2h3bUFmNnZ3?=
- =?utf-8?B?bUovRGJPMkpUWm4vRnMvQytId2N2WTlsNFMreWFreVNVcEkyM3laNHhtSWpx?=
- =?utf-8?B?NU1ic1lLazBXWW5vZmpTbktuL2hMa240cFYvVEhLdnM0djY0U2Ivc3lkTTMz?=
- =?utf-8?B?ZnNpeXFlVTlpVUx5VGhxT1lISkdPNGpjZ25PanVYbGpoR0k3SmZ1cTg0SnBR?=
- =?utf-8?B?aFQ5Z0U5ZTRTMHpmSVExSFh4eDA4QmxORkxkeHFuZXRBbEVwcStRcnNnK3Fy?=
- =?utf-8?B?dDVqMHVnYU95ckFzbVRwRFJMR0RSczFNUFhSYU9tNHpPaHBWb0xaTWFBTHBZ?=
- =?utf-8?B?K2ZiMm8xU0VMcml6VW5zYkJGVGJ5c2VqTU96bS8vVTIrM1I5K2xvdzJIZWNU?=
- =?utf-8?B?cnpaVzhrbHp2SEpkVkg2Y2l4dC8yQUgybGVPN2VDS1BSblR1YzZVS0RISEdq?=
- =?utf-8?B?YUxXVG55RE9tc3hhUGgvUUQveld3TVBRNnlXNDVyNGxGZmJDaUZUQ3lDR3po?=
- =?utf-8?B?NnN1b3IwRVh5S0FXdmR2b0xBZEJhN2RPQjIrYlExcWc0b1d5ZmtoVVVyTkkw?=
- =?utf-8?B?TTJidEJkb0xzcktUd0xyRGovZ1l2SHJKVFlrKzRHcENMb1FnVUQ0UUVER2ZH?=
- =?utf-8?B?Nzhwc0owZUhrNWFjZ3hGbmh3L0VYc2h2N1VzSTFGVnBkNHY4cEtZSGNpSDRO?=
- =?utf-8?B?V0RUYSszNWc3d21iZThvRjZYZFdScWJuNTFtWDJyWlhPdjhrcDV0OHU5ZW5U?=
- =?utf-8?B?aFdtRVR5cys5UW11eXRIdy93ZHo4QUp2dGtKamR6M1F2RnJrQUh2RFZlc1JI?=
- =?utf-8?B?MzRTM0dFc0ZWdXpiU2FXRDNjYnRlRWdUMm1PQUZUd0xIWERHRDVzZit6Q1VX?=
- =?utf-8?B?cmMreUQxbTlBM0Q5V01mQXpIdUI0T3NkcUpoV0RNSFpUeWlhZnhCMENzNG1V?=
- =?utf-8?B?cG5NTVltNjdkVnVZWDZzZGVLTnNnUWtmNnd3a1gzMDVxdHUrekFwRVBsRnVC?=
- =?utf-8?B?VnFiTWN3V0hySVdxakQ3eFgrMXpTVkQ3cVJFbG9iS2l5R2liTUZXQ3h1YmRx?=
- =?utf-8?B?cWIrVEZjMVRVWXJsSWUwbmwvRWloMmNEV2h2Y0NScnZJdzN6M2dzNTlSTjR4?=
- =?utf-8?B?MTRDbThQV0JhRlZHTTI5dVdoOENJMU40QUVSU3pkc2lha1R4d2poQWdMYnR0?=
- =?utf-8?B?UEZxU1NScktvN0t5ZHRUY3NWaTZpdStYL3d6bFhCUzNHQ0JCMFBhRHVtdkdL?=
- =?utf-8?B?cC9aZWRmVkhTVm9wZGVjaEI4WEFydGNYT29nUGlWVkZpNEZ6aTJvbjQxN3Zp?=
- =?utf-8?B?L2JROHZySzNuQlprYnBiVjdVbHNBWEY4S0l2UjIzOWNrWHlYc2EvSGx0UXg3?=
- =?utf-8?B?U3paZE5aVGZqQTArZktjeGQvY1NHZ1ErR0ptUGNWWktmaGFEZUg3TDdvUkxv?=
- =?utf-8?B?ckRPamJUNFVIRHlQZlNlWmJUMDVma056cVRXYTJqVXRFaXJ2N1drMXNIdW13?=
- =?utf-8?B?U0kweXUySXZvWXpwNEhCREdWenlWckxaUzFYYVFtVmZ1UnpxS2tNZUZKdzdh?=
- =?utf-8?B?L0dLUmluY1pQL1ZqZ2hJdnJFNFdYRVpHV3VkZXRGZWo5aXZvUzJpanV4d2pG?=
- =?utf-8?B?M3lVNWE5WTk1WHo0L1IxNmU5N1JZS2FwaXkzdFFhUkpkcE95dlNuOWN0N2th?=
- =?utf-8?B?WFkxakdWUUxHeThOczBEV2FzL1YrUFlzVVdDNFYyVlhOWnNLOEkvUG4rVlJ0?=
- =?utf-8?B?K2xjTk1remt2TnhGZFQ3Mzc1dTFjSXdCWDhITHpwK0Z5dEx6cU45bTZyb1Vu?=
- =?utf-8?B?dGUxS1VEUHBEU2l5Y05nY2NINTlyYml2VmFXSmJPUlA5eUhGOFMwY3ZIbnZ1?=
- =?utf-8?B?K25wdDh3SWNHQVZtczNRZ3p5anBBVWtzRnpWMDZmMmoyYWgwSmRsT0JOK1R4?=
- =?utf-8?B?RmpZVXlXK0ZpREhDdTJycXdQaXlkSFFLaU1ZN2NhRU5rZ21QL21vaG9NSFlw?=
- =?utf-8?B?T1p5SjNPUFowVm0yWUNJS2RQNi9EMjA1ZWh6TUtmMkd5KzV4bVp3UnhyK1dX?=
- =?utf-8?B?dUhjK21WZUF2d1BlYWhaeHJydHZBc01nbmc5bDFjelkxU2cyN2kzbFZCOFlG?=
- =?utf-8?Q?FQYukyZQTzt60V4Sku?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 63ad0833-43f7-4d20-2750-08df5bafa606
-X-MS-Exchange-CrossTenant-AuthSource: DS7PR12MB8371.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 20:03:27.4611 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: hECleZx6/N2LyNzPwlAS6Kt9Ir8M/etGvFh5egAxEeXNlJ9m+X91UqYpM7UINb0d
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB6859
+From: Alexey Kuznetsov <kuznetsov.alexey@gmail.com>
+Date: Wed, 16 Dec 2026 21:24:02 +0000
+X-Gm-Features: Aa3M54owPOibmiC-QOoLC3p9Cp50xmW9G5KKSk8r112JW8QMPITTCjYWlqtn3aU
+Message-ID: <CAO1Zr+oOeeCQN+aArAh8N5PU=OBzPa9RJYiwMtCA-MOdh16czg@mail.gmail.com>
+Subject: [Bug] drm/amdgpu: NULL deref in sg_alloc_table_from_pages_segment on
+ KFD userptr restore retry
+To: amd-gfx@lists.freedesktop.org
+Content-Type: text/plain; charset="UTF-8"
 X-Mailman-Approved-At: Thu, 17 Dec 2026 08:05:59 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -155,78 +93,205 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-During migration, destination pages for movable_ops pages are allocated
-using folio allocation functions, which mark them rmappable even though
-movable_ops pages are not rmappable folios. Fix it by checking the source
-page and using the page allocation helper (converting to struct folio *
-via page_folio() without marking it rmappable).
+Summary
+-------
+`amdgpu_ttm_tt_pin_userptr()` frees and NULLs `ttm->sg` when it fails.
+If `dma_map_sgtable()` fails (for example due to an allocation failure
+under memory pressure), `amdgpu_ttm_backend_bind()` returns the error,
+but the KFD restore worker retries shortly afterwards without repopulating
+the BO. The retry enters `amdgpu_ttm_tt_pin_userptr()` with `ttm->sg == NULL`,
+and `sg_alloc_table_from_pages_segment()` dereferences it.
 
-Signed-off-by: Zi Yan <ziy@nvidia.com>
-To: Vlastimil Babka <vbabka@kernel.org>
-To: Johannes Weiner <hannes@cmpxchg.org>
-To: Andrew Morton <akpm@linux-foundation.org>
-To: David Hildenbrand <david@kernel.org>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: Brendan Jackman <brendan.jackman@linux.dev>
-Cc: Zi Yan <ziy@nvidia.com>
-Cc: Matthew Brost <matthew.brost@intel.com>
-Cc: Joshua Hahn <joshua.hahnjy@gmail.com>
-Cc: Byungchul Park <byungchul@sk.com>
-Cc: Gregory Price <gourry@gourry.net>
-Cc: Ying Huang <ying.huang@linux.alibaba.com>
-Cc: Alistair Popple <apopple@nvidia.com>
-Cc: linux-mm@kvack.org
-Cc: linux-kernel@vger.kernel.org
----
- mm/compaction.c | 6 ++++++
- mm/migrate.c    | 7 +++++++
- 2 files changed, 13 insertions(+)
+The Oops kills the restore kworker while it is holding
+`process_info->lock`, so the KFD process is never torn down and its VRAM
+allocation (~7.83 GiB in this case) remains stuck until reboot.
 
-diff --git a/mm/compaction.c b/mm/compaction.c
-index a1dad032fdb36..571ab64177ba3 100644
---- a/mm/compaction.c
-+++ b/mm/compaction.c
-@@ -1892,6 +1892,12 @@ static struct folio *compaction_alloc_noprof(struct folio *src, unsigned long da
- 		prep_compound_page(&dst->page, order);
- 	cc->nr_freepages -= 1 << order;
- 	cc->nr_migratepages -= 1 << order;
-+
-+	if (page_has_movable_ops(&src->page)) {
-+		set_page_refcounted(&dst->page);
-+		return page_folio(&dst->page);
-+	}
-+
- 	return page_rmappable_folio_unfreeze(&dst->page);
- }
- 
-diff --git a/mm/migrate.c b/mm/migrate.c
-index da41c092b19ae..db25810094004 100644
---- a/mm/migrate.c
-+++ b/mm/migrate.c
-@@ -2342,6 +2342,13 @@ struct folio *alloc_migration_target(struct folio *src, unsigned long private)
- 	if (is_highmem_idx(zidx) || zidx == ZONE_MOVABLE)
- 		gfp_mask |= __GFP_HIGHMEM;
- 
-+	if (page_has_movable_ops(folio_page(src, 0))) {
-+		struct page *page = __alloc_pages(gfp_mask, order, nid,
-+						  mtc->nmask, ALLOC_DEFAULT);
-+
-+		return page ? page_folio(page) : NULL;
-+	}
-+
- 	return __folio_alloc(gfp_mask, order, nid, mtc->nmask);
- }
- 
+Environment
+-----------
+Kernel:  7.3.4+deb13-amd64 #1 SMP PREEMPT(lazy) Debian 7.3.4-1~bpo13+1
+         (Debian package linux 7.3.4-1~bpo13+1)
+GPU:     0000:03:00.0, PCI ID 1002:73ff (DIMGREY_CAVEFISH, gfx1030),
+         RDNA2 / RX 6800, 8 GiB VRAM (mem_info_vram_total=8573157376)
+System:  MSI MS-7E44/PRO H610M-S DDR4, BIOS 2.80 05/08/2026,
+         32 GiB RAM (~49 GiB swap)
+Cmdline: amdgpu.ppfeaturemask=0xffffffff mitigations=off
+amdgpu.lockup_timeout=60000
+Taint:   OOT module nct6687 loaded; stack is core amdgpu/ttm.
 
--- 
-2.53.0
+Workload:
+  Strata HIP inference engine in a ROCm 7.0.2 container, using
+  `--mmap-experts` to read mmap'ed expert data with HIP/KFD. The failure
+  happened during host memory pressure (free RAM was only ~38 MiB; the
+  later kswapd0 trace also showed allocation failure).
 
+Relevant kernel log
+-------------------
+[2026-12-16T20:44:58,217299+00:00] kworker/0:3: page allocation
+failure: order:0, mode:0x40920(GFP_ATOMIC|__GFP_ZERO|__GFP_COMP),
+nodemask=(null),cpuset=/,mems_allowed=0
+[2026-12-16T20:44:58,217316+00:00] Workqueue: events_freezable
+amdgpu_amdkfd_restore_userptr_worker [amdgpu]
+[2026-12-16T20:44:58,217625+00:00] Call Trace:
+...
+[2026-12-16T20:44:58,217644+00:00]  iommu_alloc_pages_node_sz+0x74/0x120
+[2026-12-16T20:44:58,217647+00:00]  __map_range+0x21a/0x3d0
+[2026-12-16T20:44:58,217653+00:00]  vtdss_map_range+0x2c9/0x590
+[2026-12-16T20:44:58,217656+00:00]  iommu_map_nosync+0xac/0x310
+[2026-12-16T20:44:58,217660+00:00]  iommu_map_sg+0xcb/0x180
+[2026-12-16T20:44:58,217662+00:00]  iommu_dma_map_sg+0x24c/0x5e0
+[2026-12-16T20:44:58,217663+00:00]  __dma_map_sg_attrs+0x142/0x1b0
+[2026-12-16T20:44:58,217665+00:00]  dma_map_sgtable+0x1d/0x30
+[2026-12-16T20:44:58,217666+00:00]  amdgpu_bo_move+0x2dc/0x850 [amdgpu]
+[2026-12-16T20:44:58,217820+00:00]  ttm_bo_handle_move_mem+0xcf/0x1a0 [ttm]
+[2026-12-16T20:44:58,217826+00:00]  ttm_bo_validate+0xe2/0x190 [ttm]
+[2026-12-16T20:44:58,217831+00:00]
+validate_invalid_user_pages+0x1d3/0x2b0 [amdgpu]
+[2026-12-16T20:44:58,218064+00:00]
+amdgpu_amdkfd_restore_userptr_worker+0x423/0x5e0 [amdgpu]
+
+[2026-12-16T20:44:58,218807+00:00] amdgpu 0000:03:00.0: failed to pin userptr
+[2026-12-16T20:44:58,218811+00:00] amdgpu:
+validate_invalid_user_pages: failed to validate BO
+
+[2026-12-16T20:44:58,231252+00:00] BUG: kernel NULL pointer
+dereference, address: 0000000000000000
+[2026-12-16T20:44:58,231257+00:00] #PF: supervisor write access in kernel mode
+[2026-12-16T20:44:58,231259+00:00] #PF: error_code(0x0002) - not-present page
+[2026-12-16T20:44:58,231263+00:00] Oops: Oops: 0002 [#1] SMP NOPTI
+[2026-12-16T20:44:58,231265+00:00] CPU: 0 UID: 0 PID: 870 Comm:
+kworker/0:3 Tainted: G S         OE       7.3.4+deb13-amd64 #1
+PREEMPT(lazy)  Debian 7.3.4-1~bpo13+1
+[2026-12-16T20:44:58,231271+00:00] Workqueue: events_freezable
+amdgpu_amdkfd_restore_userptr_worker [amdgpu]
+[2026-12-16T20:44:58,231576+00:00] RIP:
+0010:sg_alloc_table_from_pages_segment+0x6e/0x110
+[2026-12-16T20:44:58,231581+00:00] Code: 00 00 48 c7 45 c0 00 00 00 00
+48 c7 45 c8 00 00 00 00 50 6a 00 e8 52 e9 ff ff 8b 5d c8 5a 41 89 c5
+59 85 c0 75 42 48 8b 45 b0 <49> 89 04 24 48 8b 45 b8 48 89 c1 49 89 44
+24 08 48 c1 e9 20 39 d9
+[2026-12-16T20:44:58,231584+00:00] RAX: ffff8e48601b0000 RBX:
+000000000000a1c5 RCX: 0000000000000cc0
+[2026-12-16T20:44:58,231586+00:00] RDX: 0000000000000000 RSI:
+fffff21589b9ea40 RDI: 0000000000010000
+[2026-12-16T20:44:58,231587+00:00] RBP: ffffcf2d41eb7b20 R08:
+ffff8e505fc39100 R09: ffff8e490007a400
+[2026-12-16T20:44:58,231588+00:00] R10: ffff8e490007a540 R11:
+0000000000000000 R12: 0000000000000000
+[2026-12-16T20:44:58,231588+00:00] R13: 0000000000000000 R14:
+ffff8e4a08d80000 R15: ffff8e49055c4d80
+[2026-12-16T20:44:58,231593+00:00] Call Trace:
+[2026-12-16T20:44:58,231594+00:00]  <TASK>
+[2026-12-16T20:44:58,231596+00:00]  ? amdgpu_bo_move+0x2b6/0x850 [amdgpu]
+[2026-12-16T20:44:58,231748+00:00]  amdgpu_bo_move+0x2b6/0x850 [amdgpu]
+[2026-12-16T20:44:58,231900+00:00]  ttm_bo_handle_move_mem+0xcf/0x1a0 [ttm]
+[2026-12-16T20:44:58,231908+00:00]  ttm_bo_validate+0xe2/0x190 [ttm]
+[2026-12-16T20:44:58,231912+00:00]
+validate_invalid_user_pages+0x1d3/0x2b0 [amdgpu]
+[2026-12-16T20:44:58,232157+00:00]
+amdgpu_amdkfd_restore_userptr_worker+0x423/0x5e0 [amdgpu]
+[2026-12-16T20:44:58,232397+00:00]  process_one_work+0x1cd/0x3c0
+[2026-12-16T20:44:58,232400+00:00]  worker_thread+0x1af/0x320
+[2026-12-16T20:44:58,232404+00:00]  kthread+0xe5/0x120
+[2026-12-16T20:44:58,232408+00:00]  ret_from_fork+0x2bc/0x350
+[2026-12-16T20:44:58,232411+00:00]  ret_from_fork_asm+0x1a/0x30
+[2026-12-16T20:44:58,232415+00:00]  </TASK>
+...
+[2026-12-16T20:44:58,299631+00:00] note: kworker/0:3[870] exited with
+irqs disabled
+
+Analysis
+--------
+The NULL dereference is in `sg_alloc_table_from_pages_segment()`'s
+inlined write through `sgt->sgl` (`mov %rax,(%r12)` with R12=0),
+called from `amdgpu_bo_move()`/`amdgpu_ttm_tt_pin_userptr()`.
+
+Upstream source:
+
+  drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
+
+  static int amdgpu_ttm_tt_pin_userptr(struct ttm_device *bdev,
+                                       struct ttm_tt *ttm)
+  {
+          ...
+          r = sg_alloc_table_from_pages(ttm->sg, ttm->pages, ttm->num_pages, 0,
+                                        (u64)ttm->num_pages << PAGE_SHIFT,
+                                        GFP_KERNEL);
+          if (r)
+                  goto release_sg;
+
+          r = dma_map_sgtable(adev->dev, ttm->sg, direction, 0);
+          if (r)
+                  goto release_sg_table;
+          ...
+  release_sg_table:
+          sg_free_table(ttm->sg);
+  release_sg:
+          kfree(ttm->sg);
+          ttm->sg = NULL;
+          return r;
+  }
+
+`amdgpu_ttm_tt_populate()` allocates `ttm->sg` once for userptr BOs, but
+the failed validation does not repopulate the BO. On the next restore
+retry, `amdgpu_ttm_backend_bind()` calls `amdgpu_ttm_tt_pin_userptr()`
+again with `ttm->sg == NULL`.
+
+`amdgpu_amdkfd_restore_userptr_worker()` retries every
+`AMDGPU_USERPTR_RESTORE_DELAY_MS` (1 ms) while `evicted_bos` is nonzero,
+which causes the retry and immediate NULL dereference.
+
+The worker dies while holding `process_info->lock`, leaving the KFD
+process stuck. The stale KFD entry remains visible:
+  /sys/class/kfd/kfd/proc/5950/vram_19523 = 7832117248
+and the VRAM used remains ~7.83 GiB until reboot.
+
+Proposed fix
+------------
+Make `amdgpu_ttm_tt_pin_userptr()` allocate `ttm->sg` if it is missing,
+so the failure path is safe to retry:
+
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
+@@ -833,6 +833,12 @@ static int amdgpu_ttm_tt_pin_userptr(struct
+ttm_device *bdev,
+  enum dma_data_direction direction = write ?
+  DMA_BIDIRECTIONAL : DMA_TO_DEVICE;
+  int r;
+
++ if (!ttm->sg) {
++ ttm->sg = kzalloc_obj(struct sg_table);
++ if (!ttm->sg)
++ return -ENOMEM;
++ }
++
+  /* Allocate an SG array and squash pages into it */
+  r = sg_alloc_table_from_pages(ttm->sg, ttm->pages, ttm->num_pages, 0,
+       (u64)ttm->num_pages << PAGE_SHIFT,
+       GFP_KERNEL);
+
+An alternative is to keep the `struct sg_table` allocation in place on
+failure and only free its scatterlist (`sg_free_table()`), so retries can
+reuse it. The `!ttm->sg` allocation above is the smaller change and
+preserves the existing teardown path.
+
+Also worth considering: the restore worker currently reschedules itself
+every 1 ms indefinitely on validation failure, including persistent
+`-ENOMEM`. It may be desirable to back off or stop retrying on allocation
+failure, but the immediate NULL dereference is fixed by ensuring
+`ttm->sg` exists on retry.
+
+Expected behavior
+-----------------
+A failed `dma_map_sgtable()` should leave the BO in a retryable state with
+no kernel Oops. The restore worker should either succeed on a later retry
+or leave the process/BO state intact for normal teardown, rather than
+killing the kworker and leaking VRAM until reboot.
+
+Please let me know if you need the full dmesg or the exact test setup.
