@@ -2,43 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3599E606A31D
-	for <amd-gfx@archiver.kernel.org>; Thu, 17 Dec 2026 06:34:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44B0B606A31D
+	for <amd-gfx@archiver.kernel.org>; Thu, 17 Dec 2026 06:34:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=2//BF2VS
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=UsP3vNuw
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BFDA010E815;
-	Thu, 17 Dec 2026 06:34:24 +0000 (UTC)
-Received: from CH5PR02CU005.outbound.protection.outlook.com
- (mail-northcentralusazon11012010.outbound.protection.outlook.com
- [40.107.200.10])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 64EF410E815
- for <amd-gfx@lists.freedesktop.org>; Thu, 17 Dec 2026 06:34:18 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id CCFC810E941;
+	Thu, 17 Dec 2026 06:34:29 +0000 (UTC)
+Received: from BYAPR05CU005.outbound.protection.outlook.com
+ (mail-westusazon11010015.outbound.protection.outlook.com [52.101.85.15])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2C2CE1122B0
+ for <amd-gfx@lists.freedesktop.org>; Thu, 17 Dec 2026 06:34:21 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=E4/Rt7KZrZxiNjGZ22HzZJ6gVBCoSK+4V8y4mAf2Vk0c5Jv9CijBjKLLlf63zlIsE0XrTWdnJDxecopdM7agJot6vUxTckVRMK4SpufkRLodAdvRaR0Okir5FYg1Q+bQwrbS//U7E63Hx7HkvDKYW4ePXpFeqGsnKb602pEiQJoB07DUUb37FOBodK24dZJEXDBFdN9SMKXwYMsJwJbidU7+iKekxav5kx6N/6itMCPozSEdd6Me+L0ITshdBdjdvZ1uWdJYO9QETv9MnvsSQZTBPo7HqbHgDRKzNX4EMA+8l6l/wgRpOMvJiJ0j3Ou0IGREy9Cf7GYkirMSXfw8Cw==
+ b=P1EE4vyxgcENrHznJ1p7cq+L1ABO6Y/APdYaRAoQPMAKXysejqCqSLsvBzB8oG5DBTLHippswzBmBqY6aFYFf3jkNA6zXKQSRe3F38VOlimmAl9CCcMvIpOlwT/DCEqExJw7+JF8AcTVENU5lPyQuEixBqfeKLGgOJgeUXVaNqbzCOTSeOyA697V5YF/TMqRJHhSbTkAuo9Dh+uiYO6iXHRHiDhmDdDK9xSS8edkLqDz6Ai3ktA9qZQOf1ss4v0l1KTgJEBF9hDlFLoG2k39FlAkRmNR2NC1J/cczEhEJWpIedeYsFY3CxisWdFJfKdsrL0TjLvkOWoNkQQZ47UKOw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Hoi3Ev8AXDV/HlDkWb/q9rdsZ2zrJkCVljEXq5YNw0I=;
- b=R6YOc83L5/6Zq2lTCCPQ6KBrl+JBf19/1//5yzRLvYdFsWKbGryD+zTPtmyu+98M4RLoSBKQP/1Qu/k90t1i9wldjKXg9rWtkhc2N+3WGKA3IDYS4idXz0sJzUelgRk07Gz6hwYShEKsUrGKIjYg1vmuq1itr97z/HAlGHCP5AmScPqGUtNb4idDeqo+e69tp4qw8XxZur80NZuI7cMJpI6pSvgWhXrcg8z6b0AtDW9mBTzQBbmmYiAfqd9kFZBfgRZ18KvwWAlOC3Obj2uRTCBLPxzzGmBmE/VKu6fcHiOq+1+Osi1ab++NPaWpfQUcGNljrGHBHpXCHCnZ6hqN6Q==
+ bh=p2Z/OAh2EJP23C5uMcvi4ADTjiZrhmQhklfdDB2CNZM=;
+ b=I4lUQpVVxV/RWv5YNL/SKNxs8DOVdK0NimcWnI60YEljJwkR/+lmzYzHP2NvXoeuzzvZ+Er/oKSyUV+nvDLtpNI5Q654qCTDvc/9ILl9JzUWXZfq6U5DZqQZVDD8nCwLiBgKkyupAOwYucP2dM4TMcn6LpVjW8N9aV4VZcbYJ1ikmngFTi89GHP40QKUsjxa1SpzpTXtJUJPYIQW8HX/tiYEakPrS4WGbeeeJ8iDzSPWqcizIjGVmrBRdzqIldh3v6XPaeNMHkpGhUCOBeKmmXeR5hnFJCElG+Q1NumMMoa1SzLTbiJyK0PtRYWHzAWV0TnusKQxMflxsV51L7A27A==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Hoi3Ev8AXDV/HlDkWb/q9rdsZ2zrJkCVljEXq5YNw0I=;
- b=2//BF2VSc+slyGgtB1jz7ARi+AicaZu2SMs+B4hVeWgMNWrjOHBjPHYTVYICjE+btQqWw8MKZAKD+r3eaJKluKmjJLEzoAarjyqItp+9H+ygkyXGQ5Cqf5IHUS5drX6bwu1GtKKgkLtrgrK03hin/ZPLxp4358tvWYUksu/pi9g=
-Received: from CH3P221CA0014.NAMP221.PROD.OUTLOOK.COM (2603:10b6:610:1e7::34)
- by LV1PR12MB999330.namprd12.prod.outlook.com (2603:10b6:408:3f8::22)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Thu, 17 Dec
- 2026 06:34:14 +0000
-Received: from CH01EPF000BE943.namprd02.prod.outlook.com
- (2603:10b6:610:1e7:cafe::8f) by CH3P221CA0014.outlook.office365.com
- (2603:10b6:610:1e7::34) with Microsoft SMTP Server (version=TLS1_3,
+ bh=p2Z/OAh2EJP23C5uMcvi4ADTjiZrhmQhklfdDB2CNZM=;
+ b=UsP3vNuwkzTgZTzzb6TVwKW4F4k8db8PFNKGJ8Zq4CpU1FbDBD/b97/kyTf/m/vgf+X+nTy0F6VaqgUTKcMC+IfXIkDYINyFoTV+siPqRRXRRzaznH7ntb8XQW8q2hxMBKQXt4FL78mm546qh/lYSqvqKclsix9fhjPp54hn6qo=
+Received: from CH0P223CA0030.NAMP223.PROD.OUTLOOK.COM (2603:10b6:610:116::6)
+ by IA1PR12MB7496.namprd12.prod.outlook.com (2603:10b6:208:418::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Thu, 17 Dec
+ 2026 06:34:17 +0000
+Received: from CH01EPF000BE946.namprd02.prod.outlook.com
+ (2603:10b6:610:116:cafe::56) by CH0P223CA0030.outlook.office365.com
+ (2603:10b6:610:116::6) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Thu,
- 17 Dec 2026 06:34:14 +0000
+ 17 Dec 2026 06:34:16 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com;
  dkim=none (message not signed)
@@ -47,25 +46,25 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
  client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
 Received: from satlexmb09.amd.com (165.204.84.17) by
- CH01EPF000BE943.mail.protection.outlook.com (10.167.244.135) with Microsoft
+ CH01EPF000BE946.mail.protection.outlook.com (10.167.244.138) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Thu, 17 Dec 2026 06:34:14 +0000
+ 15.21.731.6 via Frontend Transport; Thu, 17 Dec 2026 06:34:16 +0000
 Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb09.amd.com
  (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 17 Dec
- 2026 00:34:13 -0600
+ 2026 00:34:15 -0600
 Received: from JesseDEV.amd.com (10.180.168.240) by Satlexmb09.amd.com
  (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Thu, 17 Dec 2026 00:34:12 -0600
+ Transport; Thu, 17 Dec 2026 00:34:14 -0600
 From: Jesse Zhang <Jesse.Zhang@amd.com>
 To: <amd-gfx@lists.freedesktop.org>
 CC: <Alexander.Deucher@amd.com>, Christian Koenig <christian.koenig@amd.com>, 
  <timur.kristof@gmail.com>, <lijo.lazar@amd.com>, <mnovales@amd.com>, "Jesse
  Zhang" <Jesse.Zhang@amd.com>
-Subject: [PATCH v7 03/14] drm/amdgpu: add an engine scope to the IP block soft
- reset
-Date: Thu, 17 Dec 2026 14:32:53 +0800
-Message-ID: <20261217063402.2388301-3-Jesse.Zhang@amd.com>
+Subject: [PATCH v7 04/14] drm/amdgpu/gfx: add callbacks to save and restore a
+ gfx HQD
+Date: Thu, 17 Dec 2026 14:32:54 +0800
+Message-ID: <20261217063402.2388301-4-Jesse.Zhang@amd.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261217063402.2388301-1-Jesse.Zhang@amd.com>
 References: <20261217063402.2388301-1-Jesse.Zhang@amd.com>
@@ -75,29 +74,29 @@ Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH01EPF000BE943:EE_|LV1PR12MB999330:EE_
-X-MS-Office365-Filtering-Correlation-Id: ec9b7c7b-e985-424d-9902-08df5c07c482
+X-MS-TrafficTypeDiagnostic: CH01EPF000BE946:EE_|IA1PR12MB7496:EE_
+X-MS-Office365-Filtering-Correlation-Id: 0152a0a7-8aaa-4827-ec9d-08df5c07c5df
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|82310400026|36860700016|23010399003|1800799024|376014|56012099006|11063799006|6133799003|22082099003|18002099003|261022075727099003|261022115727099003|261022105027099003|261026121527099003|261026140227099003|261028144727099003|261021123027099003|261021121427099003|261102123227099003|261009223027099003|10067099003;
-X-Microsoft-Antispam-Message-Info: FuSvZGbFdEgJKOcJD8irTNLAR1MYx70MIShnKtAtXXYP+LDulEoIzxdd02OAwrXWLnt7yQJfD02Z/ODg/ybF0RZSSXLyCpasspghJeB5D9ML5Jz1RieUbXoNAkYJKO/uunOGgPh6QrBtVHRjeJ9Qe/XYBceOBnU9n0Z7yqHHAzDBr/xqPjZquf5R+GxZCnxpGyXsk1pp/qonApiexO31UI/oycrbhOpsIp8H8qLaeOnQ5IrL3VIvdl3b6+3Z5yFebwAyVzyaD1hHT7GppV3iivJrIl6O0tg2JKWsvoY8fcinuYUiyM+hC17eLZMH78MmhMX4Lekv5XmBmr4MeFXCSyvIn/jXzgK39qRYGKQI2Qu9FZSX1hd7iDWAtcQpy52GuLpC2GT17ERMEKOPnIw+X5db75OBw1Du2j4sNrcxCMrsxIg9uP3FIYB9bRYisqx+fbrB1HIU2z5tLNJGMjWYh7lkoMsT0lX6r+EvnXupr/wxmqbWTETOh8i6jymRA6QcggpPLlyukGV3Mu0JH3U2qYjtMTq/TulNUnqIA828q7U3TnNO8nH16LkcbNpGsbVxDa+HnzM4DahL5jhMZCA5VOev9hQ+8xCRIbG5xlTqpP4H6IuapgNg9e1JIRw+acGXZRUrwl0+IPoojgCf1d4UrKBDNpBAMGBm56uYcidYJ+cVH34/Xa22gHmzj0ZkHtPMNjN6TzKejMk4oBLJxeyfMw==
+ ARA:13230040|1800799024|82310400026|36860700016|23010399003|376014|56012099006|11063799006|6133799003|22082099003|18002099003|261026121527099003|261021121427099003|261022105027099003|261026140227099003|261028144727099003|261009223027099003|261102123227099003|10067099003;
+X-Microsoft-Antispam-Message-Info: yTiUyvGsQDKHiIDPZ/WZvFHYM7NhQN1CjRHNKyBnXB9EHdrPzue/Tf85LflSqQRReYV8ebVYQxe83nekDOm8x8h+PMzNY8s0BCMr1qH4OrZYPxDgDYD0bnzdSP4w2VpwMLWYomW2KR+3al3YdXPZwwjC93E0F0DCsIQBQipipi8/qv6sReZPah6sQR2i/NpOARH9NYpbJtTCdKlPahZRUagQSNf/AVYezUQRnbJhPrECGtO5EsB+a1RtbY2X2u3KstzkUWYdHeoj2Mdi1gXi4frCNPkLzB3iZvEdVQn02pWECry4F27hGqKM+MIHj1j2GVlqmUiOstgvpbXKrXN5mrJrFfXUG1zzhUgIqyDHPH9rUtEGYx8uf2V/uRtOGqx4teV2ddbjbn2c1zSNWpXwLNUNZrS1xI91mojtd04f2+fTj+dGf0Man+BHZG2L+eKOnmZKdBJzvx6L5jg4H4lcWGRb3zOiELr1CV7j7hcevkkreuJldmowhBRXQE2QlLG17IRoNgsJpY81eOHf4KoTaZZqTFsUwRDrT+WPfy3lKMdhmkNex0dj0t5x2fGjuJyp8QtP2Fegn0OVHD0yUhuxKmWjikZsMrqGdib0Dw8WQMZiprtanM8K7rTChhyuSHIOy2KJ55hdG1V+Kkck1wY+1vCGgSByQWQXVl9z84hKg8SrKFHjhVEi3BR+LYFm+ANONDddMrcgmcTzFLO37WUodw==
 X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:satlexmb09.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(82310400026)(36860700016)(23010399003)(1800799024)(376014)(56012099006)(11063799006)(6133799003)(22082099003)(18002099003)(261022075727099003)(261022115727099003)(261022105027099003)(261026121527099003)(261026140227099003)(261028144727099003)(261021123027099003)(261021121427099003)(261102123227099003)(261009223027099003)(10067099003);
+ SFS:(13230040)(1800799024)(82310400026)(36860700016)(23010399003)(376014)(56012099006)(11063799006)(6133799003)(22082099003)(18002099003)(261026121527099003)(261021121427099003)(261022105027099003)(261026140227099003)(261028144727099003)(261009223027099003)(261102123227099003)(10067099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: gYErp9o5/HV4IG0AbLjUvSCXLanNA8CuAlRuXHm7eqiivHBU01GqWGomrcc+5G/TTxf/nyZvRXGli8UrIfWEDdB9htN4wKVDcXP8EJXKNgpVEySKqx/+32g86KJF5vzZBWb4EMDFcjAf0bHl3AMK5s7NKHDYw6oJ9Gk2QuzlXDzdnr46TE8VWhTIF9hgkRaIYAml40jIOy+7wz6/T3lO4zWE8grWOvUDRG/z3U4xZKR3PdZg1EJqFVrQh28vzfsVubRPp4BC8sp4TuJcxf9TpPSA7BSaLWG2rvdnUzcP7jwDXSm4RKHafPhJc6pBfyhzvfSmHI2V5NCA4ghfNy4VEzqjw2OJeGWdSA1z37pQoNCkbRtHfEZczP/XEl4MF0+CBhRJ68QXRCA6DHQpWoPny3H5B43gzBrraWFETkARkE2XFwy/85fapSxSKkpUqzk9
+X-MS-Exchange-AntiSpam-MessageData-0: 5WiLlEgmAt136XJsAW18uMTMMWykd9ImNFvKIDParHgGShe3Zl2gF76s4lA+RnQRTT85p+ye/ABexU5LwOeuxmPFx4igEai2phzrdrzMxJBLNKgqJ1cNzANMGJvmCazQFsTfe7Su4IqLm6KB92PLxLmMDwFyhs7lpWRud8IIuX3drNwwrUqhQ1dpy7g/Hl4VnVcjYPY0Z+8bf1V2FEOP0qVKX3FE3J4K2/J3gTMF7TSyNVDjse2l5Js3W7TW0j8vbk4iRCbctrc6NJM6xAfXmkdAIGYCYVDvbK9WGDeJ0FrQrZ7jtg76ZQ3nqtP/tDpfngwsQ7S89Suz8aOtcNO0IfirsOIZkIKIIaXoh9+HdapX1pGQJk93SjSoXrylvgM1+h4CEdbBxYkGd70z6L0N5kLvDqw2BxwUXZUmYUuCxtxR5rWCK9qQMgB97jxGCu/s
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 06:34:14.1011 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: ec9b7c7b-e985-424d-9902-08df5c07c482
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 06:34:16.3651 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0152a0a7-8aaa-4827-ec9d-08df5c07c5df
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
  Helo=[satlexmb09.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: CH01EPF000BE943.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthSource: CH01EPF000BE946.namprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV1PR12MB999330
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB7496
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -115,209 +114,61 @@ X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Some IP blocks have engines the hardware can reset on their own, eg.
-the graphics and compute engines of the GFX IP. Add an optional
-soft_reset_engine() callback, which resets the engine of a ring type and
-recovers its user queues. amdgpu_device_ip_soft_reset() uses it instead
-of soft_reset(), and then only stops and replays the rings of that type,
-holding the reset domain for read: KFD can still add and remove queues
-on the other engines.
+A gfx engine reset clears the HQD registers of the gfx queues, including
+the only copy of the ring position of the queues MES didn't preempt.
+MES doesn't save them in the MQD either when the engine hangs.
 
-Derive the device and engine type from the timed-out kernel ring. Pass
-the XCC for gfx and compute rings, or ring->me for other ring types.
+Add struct amdgpu_gfx_saved_hqd for that state, and gfx callbacks for
+the gfx IP, which knows its registers and the layout of its MQD:
+- save_hqd() saves the state of the gfx HQD of a doorbell;
+- restore_hqd() writes it into the MQD after the reset, for MES to load
+  it into the HQD when it maps the queue again.
 
-v3: New patch, replaces the separate engine reset type and helper
+v4: Rename to save_hqd()/restore_hqd() and struct amdgpu_gfx_saved_hqd
     (Timur).
-v4: Fold the engine reset into amdgpu_device_ip_soft_reset(), and take
-    the ring type instead of a new engine enum (Timur).
-    Pass the instance of the engine, needed for the user queues (Lijo).
+v7: Drop the ring size and return value from restore_hqd().
 
-Suggested-by: Timur Kristóf <timur.kristof@gmail.com>
 Reviewed-by: Timur Kristóf <timur.kristof@gmail.com>
 Signed-off-by: Jesse Zhang <Jesse.Zhang@amd.com>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_ip.c   | 50 ++++++++++++++++--------
- drivers/gpu/drm/amd/amdgpu/amdgpu_ip.h   |  2 +-
- drivers/gpu/drm/amd/amdgpu/amdgpu_job.c  | 15 ++++++-
- drivers/gpu/drm/amd/include/amd_shared.h |  5 +++
- 4 files changed, 53 insertions(+), 19 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.h | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ip.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ip.c
-index d0b0d3eaffc5..b92fda439d56 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ip.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ip.c
-@@ -422,7 +422,8 @@ static u32 amdgpu_ring_mask_from_ip(const enum amd_ip_block_type ip_type)
-  * amdgpu_device_ip_soft_reset() - Perform a graceful soft reset on an IP block.
-  *
-  * @guilty_ring: The ring which is guilty of causing a reset.
-- * @guilty_fence: The fence which didn't signal.
-+ * @guilty_fence: The fence which didn't signal on @guilty_ring.
-+ * @inst: The instance of the engine that hung, eg. the XCC or SDMA instance.
-  *
-  * IP block soft reset is used when attempting to recover
-  * from a GPU hang in a situation where a more fine grained
-@@ -430,55 +431,70 @@ static u32 amdgpu_ring_mask_from_ip(const enum amd_ip_block_type ip_type)
-  * resets all rings that belong to the same device IP block
-  * and re-initializes the device IP block.
-  *
-+ * IP blocks implementing soft_reset_engine() only reset the engine of
-+ * the guilty ring on instance @inst and its rings, and recover its user queues.
-+ *
-  * The reset is handled gracefully, meaning that we try to
-  * minimize collateral damage (ie. avoid rejecting non-guilty jobs)
-  * as well as back up and restore the contents of all rings
-  * so that the system can move on from the hang.
-  */
- int amdgpu_device_ip_soft_reset(struct amdgpu_ring *guilty_ring,
--				struct amdgpu_fence *guilty_fence)
-+				struct amdgpu_fence *guilty_fence, u32 inst)
- {
- 	struct amdgpu_device *adev = guilty_ring->adev;
-+	enum amdgpu_ring_type ring_type = guilty_ring->funcs->type;
-+	const struct amd_ip_funcs *funcs;
- 	struct amdgpu_ip_block *ip_block;
- 	enum amd_ip_block_type ip_type;
- 	u32 ring_type_mask;
-+	bool engine;
- 	int r;
- 
--	ip_type = amdgpu_ip_from_ring(guilty_ring->funcs->type);
-+	ip_type = amdgpu_ip_from_ring(ring_type);
- 	ip_block = amdgpu_device_ip_get_ip_block(adev, ip_type);
- 
- 	if (unlikely(!ip_block)) {
--		dev_warn(adev->dev, "IP block not found for ring %s\n",
--			 guilty_ring->name);
-+		dev_warn(adev->dev, "IP block not found for ring type %d\n",
-+			 ring_type);
- 		return -EOPNOTSUPP;
- 	}
- 
--	if (!ip_block->version->funcs->soft_reset) {
-+	funcs = ip_block->version->funcs;
-+	engine = funcs->soft_reset_engine;
-+	if (!engine && !funcs->soft_reset) {
- 		dev_warn(adev->dev, "IP block soft reset not supported on %s\n",
--			 ip_block->version->funcs->name);
-+			 funcs->name);
- 		return -EOPNOTSUPP;
- 	}
- 
--	dev_err(adev->dev, "Starting %s IP block soft reset\n",
--		ip_block->version->funcs->name);
--
--	ring_type_mask = amdgpu_ring_mask_from_ip(ip_type);
-+	dev_err(adev->dev, "Starting %s IP block soft reset\n", funcs->name);
- 
--	amdgpu_device_lock_reset_domain(adev->reset_domain);
-+	/* An engine reset leaves the others running: let KFD add/remove queues. */
-+	if (engine) {
-+		ring_type_mask = BIT(ring_type);
-+		down_read(&adev->reset_domain->sem);
-+	} else {
-+		ring_type_mask = amdgpu_ring_mask_from_ip(ip_type);
-+		amdgpu_device_lock_reset_domain(adev->reset_domain);
-+	}
- 	amdgpu_multi_ring_reset_helper_begin(adev, ring_type_mask, guilty_ring, guilty_fence);
- 
--	r = ip_block->version->funcs->soft_reset(ip_block);
-+	r = engine ? funcs->soft_reset_engine(ip_block, ring_type, inst) :
-+		     funcs->soft_reset(ip_block);
- 
- 	r = amdgpu_multi_ring_reset_helper_end(adev, ring_type_mask, guilty_ring, r);
--	amdgpu_device_unlock_reset_domain(adev->reset_domain);
-+	if (engine)
-+		up_read(&adev->reset_domain->sem);
-+	else
-+		amdgpu_device_unlock_reset_domain(adev->reset_domain);
- 
- 	if (r) {
- 		dev_err(adev->dev, "Failed %s IP block soft reset: %d\n",
--			ip_block->version->funcs->name, r);
-+			funcs->name, r);
- 		return r;
- 	}
- 
--	dev_err(adev->dev, "Successful %s IP block soft reset\n",
--		ip_block->version->funcs->name);
-+	dev_err(adev->dev, "Successful %s IP block soft reset\n", funcs->name);
- 	return 0;
- }
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ip.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_ip.h
-index 5dd6273982c4..cccdc304d1aa 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ip.h
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ip.h
-@@ -159,6 +159,6 @@ int amdgpu_device_ip_wait_for_idle(struct amdgpu_device *adev,
- bool amdgpu_device_ip_is_valid(struct amdgpu_device *adev,
- 			       enum amd_ip_block_type block_type);
- int amdgpu_device_ip_soft_reset(struct amdgpu_ring *guilty_ring,
--				struct amdgpu_fence *guilty_fence);
-+				struct amdgpu_fence *guilty_fence, u32 inst);
- 
- #endif /* __AMDGPU_IP_H__ */
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_job.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_job.c
-index 8689a3c933b2..1e4be2d5bc82 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_job.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_job.c
-@@ -85,6 +85,18 @@ static void amdgpu_job_core_dump(struct amdgpu_device *adev,
- 	}
- }
- 
-+/* The instance of the IP block engine the ring runs on. */
-+static u32 amdgpu_job_ring_inst(struct amdgpu_ring *ring)
-+{
-+	switch (ring->funcs->type) {
-+	case AMDGPU_RING_TYPE_GFX:
-+	case AMDGPU_RING_TYPE_COMPUTE:
-+		return ring->xcc_id;
-+	default:
-+		return ring->me;
-+	}
-+}
-+
- static enum drm_gpu_sched_stat amdgpu_job_timedout(struct drm_sched_job *s_job)
- {
- 	struct amdgpu_ring *ring = to_amdgpu_ring(s_job->sched);
-@@ -154,7 +166,8 @@ static enum drm_gpu_sched_stat amdgpu_job_timedout(struct drm_sched_job *s_job)
- 	/* Attempt an IP block soft reset, if supported. */
- 	if (amdgpu_gpu_recovery &&
- 	    amdgpu_ring_is_reset_type_supported(ring, AMDGPU_RESET_TYPE_IP_BLOCK_SOFT_RESET)) {
--		r = amdgpu_device_ip_soft_reset(ring, job->hw_fence);
-+		r = amdgpu_device_ip_soft_reset(ring, job->hw_fence,
-+						amdgpu_job_ring_inst(ring));
- 		if (!r) {
- 			atomic_inc(&ring->adev->gpu_reset_counter);
- 			drm_dev_wedged_event(adev_to_drm(adev), DRM_WEDGE_RECOVERY_NONE, info);
-diff --git a/drivers/gpu/drm/amd/include/amd_shared.h b/drivers/gpu/drm/amd/include/amd_shared.h
-index db24bacb8e0e..4afcf17f4610 100644
---- a/drivers/gpu/drm/amd/include/amd_shared.h
-+++ b/drivers/gpu/drm/amd/include/amd_shared.h
-@@ -421,6 +421,7 @@ enum DC_DEBUG_MASK {
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.h
+index 99739b00c35f..c54dfde66704 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.h
+@@ -340,6 +340,17 @@ struct amdgpu_gfx_shadow_info {
+ 	u32 eop_alignment;
  };
  
- enum amd_dpm_forced_level;
-+enum amdgpu_ring_type;
++/* State of a gfx HQD that a gfx engine reset clears. */
++struct amdgpu_gfx_saved_hqd {
++	u32	doorbell_index;
++	u64	mqd_addr;	/* the MQD loaded in the HQD */
++	bool	on_hqd;
++	u64	wptr;
++	u32	offset;
++	u32	csmd_rptr;
++	bool	connected;	/* the queue the pipe executes */
++};
++
+ struct amdgpu_gfx_funcs {
+ 	/* get the gpu clock counter */
+ 	uint64_t (*get_gpu_clock_counter)(struct amdgpu_device *adev);
+@@ -374,6 +385,12 @@ struct amdgpu_gfx_funcs {
+ 	/* find the gfx HQD slot (me/pipe/queue) for a doorbell */
+ 	bool (*detect_hung_queue)(struct amdgpu_device *adev, u32 doorbell_index,
+ 				  u32 *me, u32 *pipe, u32 *queue);
++	/* save the state of the gfx HQD of a doorbell, if it has one */
++	bool (*save_hqd)(struct amdgpu_device *adev, u32 doorbell_index,
++			 struct amdgpu_gfx_saved_hqd *hqd);
++	/* Restore a switched-out GFX queue's saved HQD pointers to its MQD. */
++	void (*restore_hqd)(struct amdgpu_device *adev, void *mqd,
++			    const struct amdgpu_gfx_saved_hqd *hqd);
+ };
  
- /**
-  * struct amd_ip_funcs - general hooks for managing amdgpu IP Blocks
-@@ -441,6 +442,8 @@ enum amd_dpm_forced_level;
-  * @complete: handles IP specific changes after resume
-  * @wait_for_idle: poll for idle
-  * @soft_reset: soft reset the IP block
-+ * @soft_reset_engine: soft reset one instance of the engine of a ring type and
-+ *                     its user queues
-  * @set_clockgating_state: enable/disable cg for the IP block
-  * @set_powergating_state: enable/disable pg for the IP block
-  * @get_clockgating_state: get current clockgating status
-@@ -472,6 +475,8 @@ struct amd_ip_funcs {
- 	void (*complete)(struct amdgpu_ip_block *ip_block);
- 	int (*wait_for_idle)(struct amdgpu_ip_block *ip_block);
- 	int (*soft_reset)(struct amdgpu_ip_block *ip_block);
-+	int (*soft_reset_engine)(struct amdgpu_ip_block *ip_block,
-+				 enum amdgpu_ring_type ring_type, u32 inst);
- 	int (*set_clockgating_state)(struct amdgpu_ip_block *ip_block,
- 				     enum amd_clockgating_state state);
- 	int (*set_powergating_state)(struct amdgpu_ip_block *ip_block,
+ struct sq_work {
 -- 
 2.50.1
 
