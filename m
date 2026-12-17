@@ -2,95 +2,122 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6307606A68F
-	for <amd-gfx@archiver.kernel.org>; Thu, 17 Dec 2026 15:49:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF135606A32E
+	for <amd-gfx@archiver.kernel.org>; Thu, 17 Dec 2026 15:49:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=q4XxsSAX
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=ESHzQ7LE
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 56D3A10E9C8;
-	Thu, 17 Dec 2026 15:49:20 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6FFA41131D7;
+	Thu, 17 Dec 2026 15:49:29 +0000 (UTC)
 Received: from PH8PR06CU001.outbound.protection.outlook.com
- (mail-westus3azon11012028.outbound.protection.outlook.com [40.107.209.28])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 27D7210E9C8
- for <amd-gfx@lists.freedesktop.org>; Thu, 17 Dec 2026 15:49:14 +0000 (UTC)
+ (mail-westus3azon11012033.outbound.protection.outlook.com [40.107.209.33])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D36C21131D7;
+ Thu, 17 Dec 2026 15:49:22 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=EZNQejA7KXUxeBWD4s9b48TAoEIjcbyFTyUndvNfnsKazf9hYcodM0OWR+HzyPIzcyWJam8oOP2lTOXmsmEbI8tGN3c5o5POgmHkXu6UzO1F2GAGwJgQg8Z9Neb7N7BUHVTvMbMKupPaRUAuD1w5d3ZmC/RiDW5IwSAwMJNmOUjPPRQo7r4kRc66v+SEZVG939XDZ+Rf72o++OrYAGUDnujgQvHpIKhFd1cTE5T0jhhH1LYwz33zxATvhf2cqCbHuiDBX0OYYwhpnPbGeE4SmenJCLYpH/FPd9wVCZimDxyzgZwfvm9CgUYTjAr/xaXPRDsTCa3xkEwpxCEwpQ30jQ==
+ b=s3AwfbD/JoPUO7iw6uYztOCr5BBQvPog9GxN1D7eZumlrB8eJKVDPcGRvXXz1nymV2fnyrS7NI/uMxpdKo94ODCAliK/VwEmm94toJv7FFEEbbTlrXMsgZ54DgRtOU10V2msilSIE96/5pL1MK0zh9FtCvM+TRYkkphLV62REElJ/nn82OUcSJSgQsSUg+Qtqim1tHhH8I+mRmVHDI87SLaOVQjJ0LVPxwtrSKBpZq77tUTMGQ2IsGxCpjWtO4n5ZtwFutj1nVbZmoP3RjPfdBMnPVe19n7Vw05chWIfaC91BcT6VtXIXW0JPnlBCl4zCE4/6G2hYu2SKun7obXaZw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=LeShIDPTtkt2WXNM6i0JdZXrkRVAMiOPDVYw69RgP/A=;
- b=PlWy5xKoWSZYl3MdtMohCNKMDW+PrM8tHGMe9fH/NTlR6Qv3adFoRvnbjN9c5LW25todAJaFSe1JoZjpu02ZG1aQYBbPfuXIJcnssaY6a1OCEgrzdDSWg8dmsPmu3kv+u86e6t+GaUi4hfJmhwFZ/N+NJ2OENCCO6v87Y/oFSK8XOhdkIprsCWIubjVbGZ+y3eqOWq3AOeWZajg5IhZNj25bICJOsgMok+a+nr8d3q7KV3xOzdHXbelEf8fRq/WcLS7RI27QddwQ7FKJaiS7AmtH6yM7bUc1bZ+qjNqQdXgak1lqztZrZNRFrdTVLDBp5c8NWRwQDis5HotnjuuCyg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
- dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
- header.from=amd.com; dkim=none (message not signed); arc=none (0)
+ bh=r3JzpQhuQaM0iCJBoA91CvgyTSV+hoCjdaO1F95UFTI=;
+ b=niIAuWD9poSLnRvWc9rURI1PVY33S437vi7HBRNruXJUizghmfE40TiwPBlIAY9d0tFzNQ0BtFnAEYjsoxhvKxw5mmBS65zoLfGPPcDysbCxV5+zfQpxBhlwZCxwxS0DUlanqpvwenXJ/W3UjPAuIwI/n3gmVnhQgdxwhK5iR+SbideebU3eOxtsdTkRJcVOeHp+EW4kXdgoJhdskami3QQIFQNLNnuGlam5QhHZfoVLi2gaK/WZtayBQ/Aw852cXhPCRw+Xp3SGNPY0DJMTY58AaXMDfmE8bKBJLE5ZOSnaIeyXavUnqlHpEhSNMj0y+00wDgFBLgIuDnT8+7DbBw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=LeShIDPTtkt2WXNM6i0JdZXrkRVAMiOPDVYw69RgP/A=;
- b=q4XxsSAXK7oiBb75422HgJhj2KiuyVXu1xoTmVvFew6CX1U7kKpfbEkixuvrnTQ4xpNvhPmW3wd7vjKJfNGyfC8J/ewYYnbCcvB12NKigU5msA2rIYuRwO018lu/soTiyPxqvLlhsr+s8skgztKJru1VEeOc/9lVEZOtR0gQpw0=
-Received: from DM5PR07CA0028.namprd07.prod.outlook.com (2603:10b6:4:ad::26) by
- IA1PR12MB7592.namprd12.prod.outlook.com (2603:10b6:208:428::6) with
- Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.17; Thu, 17 Dec 2026 15:49:08 +0000
-Received: from DS8PEPF000000E4.namprd05.prod.outlook.com
- (2603:10b6:4:ad:cafe::6a) by DM5PR07CA0028.outlook.office365.com
- (2603:10b6:4:ad::26) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Thu,
- 17 Dec 2026 15:49:08 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com;
- dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
-Received: from satlexmb10.amd.com (165.204.84.17) by
- DS8PEPF000000E4.mail.protection.outlook.com (10.167.23.202) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Thu, 17 Dec 2026 15:49:07 +0000
-Received: from 0yonsun-linux-dev.amd.com (10.180.168.240) by
- satlexmb10.amd.com (10.181.42.219) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Thu, 17 Dec 2026 09:49:03 -0600
-From: Yongqiang Sun <Yongqiang.Sun@amd.com>
-To: <amd-gfx@lists.freedesktop.org>
-CC: <shaoyun.liu@amd.com>, Yongqiang Sun <Yongqiang.Sun@amd.com>
-Subject: [PATCH] drm/amdgpu: Print mes_dbgext at log level
-Date: Thu, 17 Dec 2026 10:48:12 -0500
-Message-ID: <20261217154812.905884-1-Yongqiang.Sun@amd.com>
-X-Mailer: git-send-email 2.43.0
+ bh=r3JzpQhuQaM0iCJBoA91CvgyTSV+hoCjdaO1F95UFTI=;
+ b=ESHzQ7LE3mbCeM6ho/hsQKld4Uqv+aO3SJ8lFF4faZy7/L0hOWUe5WZiCofgVWp3zY5U/YyECXzUUZYzdY1G9Qt63nR1uAP8Cs/oQQRJhl0uEZ1nw+8Bt/m+hRQjPeMAu4agEEg+tkW5KXUunNLpCIoehtDbSfoDBJ4S8qG7/AE=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
+ by DS0PR12MB7802.namprd12.prod.outlook.com (2603:10b6:8:145::5) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Thu, 17 Dec
+ 2026 15:49:16 +0000
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c%5]) with mapi id 15.21.0688.015; Thu, 17 Dec 2026
+ 15:49:12 +0000
+Message-ID: <be5bdac2-93c8-4e79-b54b-251928361ad4@amd.com>
+Date: Thu, 17 Dec 2026 16:49:07 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] drm/amdgpu: fix list walk race in
+ amdgpu_vm_lock_individual()
+To: Li Sheng <wirsbf@gmail.com>, Alex Deucher <alexander.deucher@amd.com>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
+References: <20261217152935.901203-1-wirsbf@gmail.com>
+Content-Language: en-US
+From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+In-Reply-To: <20261217152935.901203-1-wirsbf@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: FR0P281CA0103.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:a9::16) To PH7PR12MB5685.namprd12.prod.outlook.com
+ (2603:10b6:510:13c::22)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb10.amd.com
- (10.181.42.219)
-X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS8PEPF000000E4:EE_|IA1PR12MB7592:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5241e548-61b1-433a-51d2-08df5c55491c
+X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|DS0PR12MB7802:EE_
+X-MS-Office365-Filtering-Correlation-Id: fd44c4dc-f088-4477-3fdf-08df5c554bb2
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|82310400026|36860700016|1800799024|23010399003|376014|56012099006|11063799006|6133799003|3023799007|18002099003|261021121427099003|261026121527099003|261026140227099003|261022115727099003|261022105027099003|261009223027099003|261022075727099003|261021123027099003|261028144727099003|261102123227099003|10067099003;
-X-Microsoft-Antispam-Message-Info: 1HVh01mGkI/DekmAsXMlTvbqt38MnKOulu0AF8NDxeUK5naYMYodYnJNNhfXJ/gT9hi8SV/dnk0EQ7+2wTbshv7026kNe3HCuR/y3cJypTgOe+7jsUDTl2ajsF8GFf/hKsSLT0uUk9EDfGTmVQa/hFc+NCazKGcjFSSySMSurU7ZbfoKFcNoP7kFMsq9pQKlrRBn2XvZhTBc1EgUmSMhorGn2LRHvl2sGBs1+VFTess22Y+szuStBudnwWHcAH1QvRRo21ww8NRHckITe5dA5jST1T/tlbqIlkxMgmiBPtXZhlM0ojKhzbu+jj1usAi1p5TyZcSqiWqieWGWnjGNYpKTIxki2OZlfXqtZR7qvcq/lR1es+PYhURzQ8Af9DGN8y0k+WLbd9o94g7oo5juAtlEs71ZPNkvGO/+4VS53/uiAJRMnN58YQnJvz3aZdRVIieI1qwX4725WKyDN88F49dzDcPRPxZzrxD0xRwcSeg3TdCfFewf2EBHxllJ1ld/wJE7lsGExL9sww7eEbWEXrfPXk7qiobvImNgzGSnOQins07yxipdxrV5rfofai1xHvK2WFQmcG1bt5ilMl7x0J/m2Tq+kUeyKOzvKRnDT4UWsdWlz5ft0re2XxkwoWi1CDAnvphIFQqqJSZyMBCJTnQEtROkuBICmx5L7wz0zT5E1wK4ew91VFLjKzx3bFENw44E+8CKW246CZJFYGyG1g==
-X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:satlexmb10.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(82310400026)(36860700016)(1800799024)(23010399003)(376014)(56012099006)(11063799006)(6133799003)(3023799007)(18002099003)(261021121427099003)(261026121527099003)(261026140227099003)(261022115727099003)(261022105027099003)(261009223027099003)(261022075727099003)(261021123027099003)(261028144727099003)(261102123227099003)(10067099003);
+ ARA:13230040|23010399003|366016|1800799024|376014|22082099003|18002099003|10067099003|261021121427099003|261021123027099003|261028144727099003|261102123227099003|261026140227099003|261009223027099003|261022105027099003|261022075727099003|11063799006|56012099006;
+X-Microsoft-Antispam-Message-Info: i3uM1pFa4RRkoSqJj2mcFiOkdOrfl/uGxNfnS/Xn4kQ+jssIvPhAy3G/DjGHqkeb0e2I3B7mTdetPnUjl8cwo9xO4FfzN/MYB0X7553Wb8JZl7czvEU8wF/6y6n2RjWw0Q4xF3qp3uVB/R5QjSbn8Zpce2XEgGBfI7pf0L89ohNWK8FVblij7odtN9kfdSYjZ6rG+4je189lLeHyxMHZVfPcIZMMvWBqjULnn8AuTf7yQZYMQeRUnQQv6R+WpAVNdn0ejPyHI19ZXBRiSsLvjeWTKlu1fb7qd0BvDtmuC2P9P+OhWVl5UUlwn5gLm9zIDf3WGmxfG4Mwob7SMD0aWjl7LYbxSR/mhyoxZcBm6akoe1Rr0OT1cmAM2oo2zjeHaNIm0Ek6QkpjjCWmToHeILvX3A8sMz96nff6X6GzC/alixQlvk29tySvNPlDIASK1NWPq5aq76d5HEFRcvIeleN/BMjrhixuaHidzAbB8B5IDOTNxuI4b1XIrYSlBj0lFJ+hNYTUhfc9y3K83uUNgUd/tvu7XZviJjeePpl38ZEy8CbhW7brkGVyIGv1YLp7yTmdUUkdpBzx74WBMzsI4cG9inxqE+LM0zdgIJqWa0h2PieTATe/npRWbOsI5T7d81wdJMZ647BowHOn9cXq7ceApN4tdDoWEY/nEoWbDYM=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:PH7PR12MB5685.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(22082099003)(18002099003)(10067099003)(261021121427099003)(261021123027099003)(261028144727099003)(261102123227099003)(261026140227099003)(261009223027099003)(261022105027099003)(261022075727099003)(11063799006)(56012099006);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: dLeWMj5eNnjAw8T4IPSQexzWQkU50UV75geiqku1je2u3qq8tA3Scdz57yFJse4mg6PYOM3h4ZSZbI3KwwsyfmYHSV5MbBjeibz2imHccZaw2mKVIVVLz76jV6e/GaWrbJkDMNbTJ/E41zQyZWfgMoTL8srsEjf7+T+yF7wzeFOS3o0kiIg2QkG+3kaYek56IICP0EYKMbSgRzjqFHotHflXr9Zny+wy4cI15WlBWyEObamY0gUESbXVX53JFRj/JKyYWKUYefW86RCJEEvMvvbG0f63zKhvUB89Q8jan5LyHKiVKNb6XOsPUD5EK4hkrNBGNvRfJC9n0fmsRayOGv2J6j8nWcGEaENdiH/IYZRMW8rHFQjRnPmUR+6BC/qWKrqpX7oak6Yys5Wd3AfUN18rSiQElV4J4LAwd4PfaMpzomfUlJxC1JhZm4fG/kWc
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?Snh2QVdmQ3Z0S3piNzZ0YU9jMmZkV1NCazZJVXZ4bUdRcENJOUxZV3R0M3cy?=
+ =?utf-8?B?bUNlM0tjVUZvOU9EUk1yYUk1OFdadlk4bXN6NzNuR3RUQWUrNzU4UlV1YkUr?=
+ =?utf-8?B?TVVDT2VXTXBPMjhSdXpudkcwd1k5ZlRaaURRUFEvODk5T0d2dVc5ZXpCNnd5?=
+ =?utf-8?B?UzNGVnlDYVNyLy9OMDEvbm1jYWpJVGcwdXBSenZyUVlNdFJRN3g3YU5DVXBW?=
+ =?utf-8?B?WW1hajlON1VwU3JyZ1F5K2JyWHVMNE5Eanh2YXBEM1lMZXNwRWY3MkJmL3Jw?=
+ =?utf-8?B?RDhHR0ZkTzFYbGxxV01jbHN6Z0o0SEx6ZXJHL3NVRmN4QXJ6cTJ6NkNReXF1?=
+ =?utf-8?B?Yk5Hb3NtekhjTkxzZjZtZUt6L2YzbVpJZjhCd1U0ckVUNjZCL3VldlNsd212?=
+ =?utf-8?B?WUpwejlUVjBLWVYwWkpwY0dlM0ExeFZNUzlLSk1kUnR0TmpmQk95eExUTVgx?=
+ =?utf-8?B?b0lnV2h4RnM0dG4rc3NleVpVRHdpdUFKaFgvNzJGbmFURXJCbnlMczljZmhi?=
+ =?utf-8?B?UWVTN3drQXZJRmJ0UUY2WXdJYjhtRllNRGhuR0F1L1I0SVg2YnZOSGVIeTVy?=
+ =?utf-8?B?NG95d0U3bHFiR1JTeEVDYy9YblUvMldKWkdzTkJoOGtHWk5XTExNZEVJT3pZ?=
+ =?utf-8?B?TGl1U0ZUQkpxL2NZa3lzRDRDMUhpMXBGVVlrRHA4UDJCdzRSY1dqUEZCci9Y?=
+ =?utf-8?B?NDg3YjJjcEllZEV5OTVJWXI4OWVCeWE3ZGRxV0hUTzlWbXJWV2x0akhpOHk5?=
+ =?utf-8?B?eWJMNnJ1VkN3OC9IdU8wcjlRYmI5TUtxbHhOZzZvR0tFYmxjaHlqN08zNzNM?=
+ =?utf-8?B?Y25Qek14SmNtaUFtb1FwL2pJa25ZT3BHU2NHZmVpZ2JPMVVkMVhaS2t2dU1z?=
+ =?utf-8?B?Smd6eTR3VmJvUGUyK0IwNTRJaWJvUGttYWhZSDl4SDNjVDFtVVp0WllqamQ2?=
+ =?utf-8?B?SnF5N0Q3TlNseHFQaGhkbE5ra2FxczBVa3hlZXB5alZhTVR4SDZLSldSU2JY?=
+ =?utf-8?B?eXZLSFRIandxTHlZYm5ubE1YMG4vS0JSSHFGKzJsand1bHlHWEZ5TTgvYjgz?=
+ =?utf-8?B?ZGVZSjlzRERJNVJ3aU90UmhDWnJGaEppOHdzRmRYUWVnZmQxTW43Q2dNelNS?=
+ =?utf-8?B?TldzUWNJbThXenZVT01NN2FEVVhDeGNYcldOc3ovcmZCVXB4L3JFVk9rbjBW?=
+ =?utf-8?B?WHNzSWMrMDZYSzBMTzZUdjc4MVM5amFVcHBxK0dzbkp6NitOalQ1OURRdkVm?=
+ =?utf-8?B?U3AvNm9HcmtadjN6ZWZEWVNTbXFLZU13ZFhUZ0pZb2paWGtnYVVadHpKSjZ4?=
+ =?utf-8?B?YlFNeHo0WGgxaGpiWUM4c2w0Tk0wM2UvR1ZFcFdCYUkwaDRVREJuY1ZOOHA2?=
+ =?utf-8?B?UTJ5UWwydTZXVU1ZamhQMXNvRFVWS0lhckJCZlZNKzMxSW5Oc1RaSE1WdnBW?=
+ =?utf-8?B?bytKYTcxQmJWUGFJREh0aHg2RG41YWhUN043S1UySlZnR3NhQmZGckNROHBs?=
+ =?utf-8?B?UmcyS09OcFBlRnR0Yk4rVE40dnZrN0ZmUmY2ellGZzdJTVFjV3YxYWliYXh1?=
+ =?utf-8?B?K2oreXo5ckhLMHlrdkRFQTJkeWFUYXZnZ0JheFVZM1RSOFVvN0lJRjVSdy80?=
+ =?utf-8?B?ekJYUFljRm1pTUF6Mm9iRnNxRkZaQTNUdXhTZ0RIZE1WTjJXWDZMNEo3YmtL?=
+ =?utf-8?B?djJmcjU4bHdhSk9tcHJDME9zZkpyQjdra1lTWEQ0Y3JVVXZTZjMrWmdRNG1I?=
+ =?utf-8?B?SUZTamFkVG94V3NCN1RzV2NxRWoyYnBzSXFTNXh5OGZrdUlXUDRYcVlvU1VB?=
+ =?utf-8?B?SEkzc3ZvbnZTK1Q2MHZVbUREY3pJLzhFVlU0ZEtxc3dtRk41ZUtoYUhFTHJo?=
+ =?utf-8?B?WHFOdVgxSVFhUXdKSmlOZFRNYVZOZXREMkQ3dk1yVEk4L2FGUGx5Qk5OMC9o?=
+ =?utf-8?B?K05LLzh1SFdXeXh4dklYa3dCSWVxaVVBbU95a2hWeXZkdGtUSnNxeWo3WFZx?=
+ =?utf-8?B?UGVUMjBWUTY4RGY4MEtOemY4RTFFcnBjemcydVZLZm9vSm1RaHlIUmlGV2x0?=
+ =?utf-8?B?dVp0dU9MNXpoaDZjMkticmF5U3FEK0YyVWcrUENvQVFzVzRZYUQzZ3MzMm0y?=
+ =?utf-8?B?UHE0Q2VXNzFlRnFIY2VxQnFZQTZxdUIzTVdhV0JyeVl1bnByRnVndi9Yd0U2?=
+ =?utf-8?B?QlhydEdDQW1rUmJRRW90NTBiNk5GeEs1ZHcvcWJZTE0yY2dFVjNkZU1jUjBi?=
+ =?utf-8?B?ZEtlc1NJNWpUYUtmNkFFM2tlUjI0WG1kQWFpR1plcUZ5Y3VNTEEvaDVKSUwz?=
+ =?utf-8?Q?IQnU4ds9H5riLqeAYv?=
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 15:49:07.7532 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5241e548-61b1-433a-51d2-08df5c55491c
+X-MS-Exchange-CrossTenant-Network-Message-Id: fd44c4dc-f088-4477-3fdf-08df5c554bb2
+X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 15:49:12.5755 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
- Helo=[satlexmb10.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: DS8PEPF000000E4.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB7592
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: suMuSINQI8IUg9D4tX9X5DkFinAEXbcvcqwrpmIgF37Ixyr3hBNCQbvxE3OHoPMB
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB7802
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -101,191 +128,46 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The MES firmware debug extension now sends a severity with each text
-message. The driver printed every item at info, so firmware errors and
-warnings looked the same as routine trace.
+On 12/17/26 16:29, Li Sheng wrote:
+> While vm->individual_lock is dropped to lock a BO, the BO can be moved
+> from the individual idle list to the needs_update list. Advancing prev
+> unconditionally then skips the next BO and leaves prev pointing to a BO
+> which is not locked.
+> 
+> Only advance prev if the BO is still the next entry on the list.
+> 
+> Fixes: 4cdbba5a16aa ("drm/amdgpu: restructure VM state machine v4")
+> Signed-off-by: Li Sheng <wirsbf@gmail.com>
 
-Byte 7 of the 8-byte log item header holds 0x80 | LOGLEVEL_* (0 emerg
-through 7 debug). The driver prints each text item with dev_printk() at
-that level, so dmesg shows the firmware severity.
+Reviewed-by: Christian König <christian.koenig@amd.com>
 
-Items whose level is at or above console_loglevel are dropped before
-they are printed, so they never enter the kernel log buffer. This is the
-same cutoff the console uses. With the default console_loglevel of 4,
-only emerg through err are logged. Because the drop happens in the
-driver, raising console_loglevel later does not bring back lines that
-were already drained and dropped.
-
-Items from firmware that predates byte 7 leave it clear. For those,
-the driver falls back to the record type: ASSERT is printed as err, HALT
-as crit, and other text as info. With the default console_loglevel,
-those info lines are dropped.
-
-Byte 7 is not covered by the item signature, so item validation is
-unchanged. Update the item layout comment to describe byte 7 and what
-the signature covers.
-
-Requires the matching mes_aux firmware change that sets byte 7. Without
-it, the fallback above applies to all items.
-
-Signed-off-by: Yongqiang Sun <Yongqiang.Sun@amd.com>
----
- drivers/gpu/drm/amd/amdgpu/amdgpu_mes.c | 79 ++++++++++++++++++-------
- 1 file changed, 59 insertions(+), 20 deletions(-)
-
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.c
-index 504cfa0229464..85030afde9ba8 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.c
-@@ -22,6 +22,7 @@
-  */
- 
- #include <linux/firmware.h>
-+#include <linux/kern_levels.h>
- #include <linux/kthread.h>
- #include <linux/pm_runtime.h>
- #include <linux/delay.h>
-@@ -110,7 +111,6 @@ static inline u32 amdgpu_mes_get_hqd_mask(u32 num_pipe,
- 
- static void amdgpu_mes_userq_notify_unmap_work_handler(struct work_struct *work);
- static void amdgpu_mes_dbgext_work_fn(struct work_struct *work);
--
- static int get_num_queues_per_xcp(struct amdgpu_device *adev, int num_xcps)
- {
- 	int i, num_xcc = adev->gfx.xcc_mask ? NUM_XCC(adev->gfx.xcc_mask) : 1;
-@@ -1390,8 +1390,13 @@ void amdgpu_mes_userq_queue_unmapped(struct amdgpu_device *adev)
-  * relative to the zone start and wrap from buffer_size back to header_size.
-  * Every log item begins with an 8-byte header: type, xor-signature, a 24-bit
-  * big-endian length (total item size including the header, in bytes[2..4]),
-- * then level, seq and a reserved byte.  Zone 0 carries human-readable text
-- * (printed to dmesg); other zones carry binary event/interrupt/api records
-+ * then call-stack depth, sequence, and a kernel log-level byte.  Byte 7 is
-+ * 0x80 | LOGLEVEL_* (0 emerg ... 7 debug), the same value Linux dmesg uses.
-+ * The driver prints the line at that level if it is more severe than
-+ * console_loglevel (level < console_loglevel).  Older firmware leaves byte 7
-+ * clear; those lines fall back to the record type.  The signature covers
-+ * bytes 0 and 2..6 only, so byte 7 does not affect it.  Zone 0 carries
-+ * human-readable text; other zones carry binary event/interrupt/api records
-  * (types 0x93..0x95) that are not text and are skipped.
-  *
-  * The driver seeds only the total buffer size in the first dword; the firmware
-@@ -1399,6 +1404,8 @@ void amdgpu_mes_userq_queue_unmapped(struct amdgpu_device *adev)
-  */
- #define MES_DBGEXT_ITEM_HDR_SIZE	8
- #define MES_DBGEXT_MAX_ZONES		8
-+/* Byte 7: 0x80 | LOGLEVEL_*.  Bits 2:0 are the dmesg level, untranslated. */
-+#define MES_DBGEXT_KLOG_VALID		0x80
- 
- /*
-  * mes_aux option word (struct MesExtConfig) layout, which differs from the
-@@ -1441,12 +1448,51 @@ static const char *mes_dbgext_pipe_name(u32 pipe)
- 	return pipe == AMDGPU_MES_SCHED_PIPE ? "0" : "1";
- }
- 
-+/*
-+ * Byte 7 is 0x80 | LOGLEVEL_*.  The low bits are the dmesg level and are
-+ * printed as-is.  Images that predate that byte leave it clear; fall back
-+ * to the record type so those lines stay visible.
-+ */
-+static int mes_dbgext_kern_level(u32 type, u8 level_byte)
-+{
-+	if (level_byte & MES_DBGEXT_KLOG_VALID)
-+		return level_byte & LOGLEVEL_DEBUG;
-+
-+	switch (type) {
-+	case MES_DBGEXT_MSG_ASSERT:
-+		return LOGLEVEL_ERR;
-+	case MES_DBGEXT_MSG_HALT:
-+		return LOGLEVEL_CRIT;
-+	default:
-+		return LOGLEVEL_INFO;
-+	}
-+}
-+
-+/* KERN_* string for each LOGLEVEL_*, indexed by level (0 emerg ... 7 debug). */
-+static const char * const mes_dbgext_kern_levels[] = {
-+	[LOGLEVEL_EMERG]   = KERN_EMERG,
-+	[LOGLEVEL_ALERT]   = KERN_ALERT,
-+	[LOGLEVEL_CRIT]    = KERN_CRIT,
-+	[LOGLEVEL_ERR]     = KERN_ERR,
-+	[LOGLEVEL_WARNING] = KERN_WARNING,
-+	[LOGLEVEL_NOTICE]  = KERN_NOTICE,
-+	[LOGLEVEL_INFO]    = KERN_INFO,
-+	[LOGLEVEL_DEBUG]   = KERN_DEBUG,
-+};
-+
- static void mes_dbgext_print_item(struct amdgpu_device *adev, int xcc,
--				  int pipe, u32 type, char *text)
-+				  int pipe, u32 type, u8 level_byte, char *text)
- {
--	size_t n = strlen(text);
-+	size_t n;
-+	int level = mes_dbgext_kern_level(type, level_byte);
- 	char pfx[12] = "";
- 
-+	/* Drop lines that would be suppressed at the current console_loglevel. */
-+	if (level >= READ_ONCE(console_loglevel))
-+		return;
-+
-+	n = strlen(text);
-+
- 	/* Normalize to exactly one trailing newline: the gfx11 firmware appends
- 	 * one to the text, the gfx12/mes_aux firmware does not.
- 	 */
-@@ -1457,22 +1503,15 @@ static void mes_dbgext_print_item(struct amdgpu_device *adev, int xcc,
- 	 * one region is being logged, so single-region output is unchanged.
- 	 */
- 	if (adev->mes.dbgext_num_pipes > 1)
--		snprintf(pfx, sizeof(pfx), "(%d,%s)", xcc,
-+		snprintf(pfx, sizeof(pfx), "(%d,%s) ", xcc,
- 			 mes_dbgext_pipe_name(pipe));
- 	else if (adev->mes.dbgext_num_xcc > 1)
--		snprintf(pfx, sizeof(pfx), "(%d)", xcc);
-+		snprintf(pfx, sizeof(pfx), "(%d) ", xcc);
- 
--	switch (type) {
--	case MES_DBGEXT_MSG_ASSERT:
--		dev_err(adev->dev, "[mes_dbgext] %s ASSERT %s\n", pfx, text);
--		break;
--	case MES_DBGEXT_MSG:
--		dev_info(adev->dev, "[mes_dbgext] %s %s\n", pfx, text);
--		break;
--	default:
--		dev_warn(adev->dev, "[mes_dbgext] %s %s\n", pfx, text);
--		break;
--	}
-+	/* Unlike dev_printk_emit(), dev_printk() adds the "amdgpu <bdf>:" prefix. */
-+	dev_printk(mes_dbgext_kern_levels[level], adev->dev,
-+		   "[mes_dbgext] %s%s%s\n", pfx,
-+		   type == MES_DBGEXT_MSG_ASSERT ? "ASSERT " : "", text);
- }
- 
- /*
-@@ -1517,7 +1556,7 @@ static void mes_dbgext_process_zone(struct amdgpu_device *adev, u8 *zbase,
- 		type = hb[0];
- 		len = ((u32)hb[2] << 16) | ((u32)hb[3] << 8) | hb[4];
- 
--		/* sign = xor of all header bytes except the sign byte itself. */
-+		/* sign = type ^ len ^ depth ^ seq.  Byte 7 (kernel log level) is not covered. */
- 		if ((u8)(hb[0] ^ hb[2] ^ hb[3] ^ hb[4] ^ hb[5] ^ hb[6]) != hb[1] ||
- 		    len <= MES_DBGEXT_ITEM_HDR_SIZE ||
- 		    len > MES_DBGEXT_MAX_ITEM_SIZE ||
-@@ -1543,7 +1582,7 @@ static void mes_dbgext_process_zone(struct amdgpu_device *adev, u8 *zbase,
- 			mes_dbgext_buf_read(zbase, buffer_size, hdr_size, rptr,
- 					    item, len);
- 			item[len] = '\0';
--			mes_dbgext_print_item(adev, xcc, pipe, type,
-+			mes_dbgext_print_item(adev, xcc, pipe, type, hb[7],
- 				(char *)item + MES_DBGEXT_ITEM_HDR_SIZE);
- 		}
- 
--- 
-2.43.0
+> ---
+> v2: keep the prev cursor and only advance it if the BO is still on the
+>     idle list (Christian)
+> 
+>  drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
+> index a99c2ef14..0a2c6aa47 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
+> @@ -500,7 +500,8 @@ int amdgpu_vm_lock_individual(struct amdgpu_vm *vm, struct drm_exec *exec,
+>  
+>  			spin_lock(&vm->individual_lock);
+>  		}
+> -		prev = prev->next;
+> +		if (prev->next == &bo_va->base.vm_status)
+> +			prev = prev->next;
+>  	}
+>  	spin_unlock(&vm->individual_lock);
+>  
 
