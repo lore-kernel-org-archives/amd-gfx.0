@@ -2,42 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D7C8606A31D
-	for <amd-gfx@archiver.kernel.org>; Thu, 17 Dec 2026 06:34:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6267606A31D
+	for <amd-gfx@archiver.kernel.org>; Thu, 17 Dec 2026 06:34:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Y94MZs9x
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=eh24B1f0
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E0855112C74;
-	Thu, 17 Dec 2026 06:34:41 +0000 (UTC)
-Received: from BL0PR03CU003.outbound.protection.outlook.com
- (mail-eastusazon11012011.outbound.protection.outlook.com [52.101.53.11])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 124441129DC
- for <amd-gfx@lists.freedesktop.org>; Thu, 17 Dec 2026 06:34:33 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 42E0A112D12;
+	Thu, 17 Dec 2026 06:34:44 +0000 (UTC)
+Received: from CY3PR05CU001.outbound.protection.outlook.com
+ (mail-westcentralusazon11013043.outbound.protection.outlook.com
+ [40.93.201.43])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id F02A9112A3A
+ for <amd-gfx@lists.freedesktop.org>; Thu, 17 Dec 2026 06:34:37 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=quEUtpiN4BRxrTggPNu3oU9X1DKh0ewC5nCqMGWWlW7ugb9jk1Y7qdHILIJQnM0QRk+NA1mMDUa0h1v8jPV3UK2CyFAkRoV37pxcuTgUZV2dGSvejMonzPO3ikjx+Uva/zf382td05VnxGFgN/0ngDIEZ6ymDlsthjV8ehiq4bxT32dpc4bi4gs9ZXLQpR5Bq+F4kZ6scbWxJULt+DNGtXMHwbymlw3pH9Wk5l50EclP7u0s4jtoxqua15S4aVxWPstoUkx7QTdUaDFrjOb8Zf1KXx62ljP+M+q8OtNY/hzM0J4HFpe78N4JbUFUhb6gVcjIDRIHRCskyjUX5L/W5w==
+ b=VaejlxiIiWU4Wvlx2F6rz9e72uj31XeiiGaq8JGSnMezZ7X+y4uiMjWonepeGXyhBrbIygz9Av1cp7hIZ1aJnd1sLM7qLWbCfDwExeLJAPxeyGc5CsPXvrrYSW5bY4GRiF9CQbI/JEpfTfXsOIbM6I9C0f7AI2DLcxBUPlvWXZMiZ8rUuLIC8fgx7AzuBWIfWCLUB1MZ8/0G+jc51EwbGeQRr0Npb/ZbbE/8FBDDVFtB4U+tJ9SfzVBV1UCepb2eD/O4D0N+WhzjNe9Ok7gVs1xUrhbgE2gj9XjZsnFKeleB1a6lhKH8n6z/X+uRkSLiHizUm0GM2knV6pbXSfzofA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=lir8oo61yJw563AWujDE4IJaPANY7rHQHgpWeiTCLec=;
- b=amOVkfhBeirZO6gWfTXHVCwNjwmp0mp2zl4YM8tpfrs233qYhT/gUQ8nPOvs/URqboh7ce0zXAQIipw5RMZhEDi2EbGZ8Ma1BcYCht4SrbLsFAuF4TbJSW87pa0SJ1UlSdAtcDHUHtlskpXokoHSER2kkNY6qd7TgRqUNX7yXnLIU7DuZDwxUPS4pokB54EHmXSamlZHSCZ9cjeJFXpkKAxrz3ae4wRLhSjaDMrp3LkaQBFTYfackXfInyGhMghi7CF9On51+SOVMkjfo4tHaZSwlgsOJtzzL/lXcaeO3is64hw1U1UHGVNRbenoZqPL5568zvGDERm9y++ca6xdoQ==
+ bh=kybg+wku9RflkNVdKRxYJ1qxijQ5GAc1yp0jNDUPtFc=;
+ b=M4as6vMaOh2GnfSDCFXrQkT8NhSVgeKwiLIdaput6ptC2sg3HOQlxh1KZshh52xw0w1UGzLiHj3YwOM/tCbcGTmw/MY002dT5UQLJExBE+QeB7yY6FwPqOzaP6e/oCxVhTnyzcGw+LGN6qNVxpK4NXoJqj0teb/vqj1KXYT9rNcFcfdRYaarPB3n8T+Lla/FhCF/BLeHt1fdE322/KTgx2suAbaeU9rO9ABWosTQCQWTIb81T6RyaN6wOIvbcujQ3AvFFr+R0Wdh9NMYzo26EAKNvOh/hsQ/jwzhY6HXHHyEGlKV65MGLl6rGyIzHEJnhm+QAYVOPMe2fSlgAUrRjg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=lir8oo61yJw563AWujDE4IJaPANY7rHQHgpWeiTCLec=;
- b=Y94MZs9xKS/IKIN7OXH9kEl7G+zp9Xl4NK/k+nzjxCXYPQqhjqM9ptnZkRreCrJ+jkjSK+8SN6O15Qm0sCMU13rbpJwM0drOdUpv69kpSc79L4TiMSFscld2M6uUd4bvZGHiYJIYcHqrntDV+xnWJCE6rcaa/ZqP+xF0bSlb2oc=
-Received: from DM6PR08CA0042.namprd08.prod.outlook.com (2603:10b6:5:1e0::16)
- by SN7PR12MB8171.namprd12.prod.outlook.com (2603:10b6:806:322::9) with
+ bh=kybg+wku9RflkNVdKRxYJ1qxijQ5GAc1yp0jNDUPtFc=;
+ b=eh24B1f0tGJqGM4SRcktVNm/pZVWx3J0ydBExTYxLRL2a/T/PlIwAMQTTsQovcDWPCnUs1gvyj2PwITf+P7LncTYgDfOPzMZd+JgOPmbrRz/n95xAoXm4aBxU7yd62Qf//raTQS72zUPVYM2CmUY94wHpmN8tUDUVxsnq/zIAvw=
+Received: from CH0PR03CA0092.namprd03.prod.outlook.com (2603:10b6:610:cd::7)
+ by IA1PR12MB6650.namprd12.prod.outlook.com (2603:10b6:208:3a1::18) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Thu, 17 Dec
- 2026 06:34:27 +0000
-Received: from DS2PEPF00006E22.namprd05.prod.outlook.com
- (2603:10b6:5:1e0:cafe::48) by DM6PR08CA0042.outlook.office365.com
- (2603:10b6:5:1e0::16) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 17 Dec
+ 2026 06:34:32 +0000
+Received: from DS2PEPF00006E25.namprd05.prod.outlook.com
+ (2603:10b6:610:cd:cafe::6f) by CH0PR03CA0092.outlook.office365.com
+ (2603:10b6:610:cd::7) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Thu,
- 17 Dec 2026 06:34:26 +0000
+ 17 Dec 2026 06:34:32 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com;
  dkim=none (message not signed)
@@ -46,61 +47,57 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
  client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
 Received: from satlexmb10.amd.com (165.204.84.17) by
- DS2PEPF00006E22.mail.protection.outlook.com (10.167.23.215) with Microsoft
+ DS2PEPF00006E25.mail.protection.outlook.com (10.167.23.218) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Thu, 17 Dec 2026 06:34:26 +0000
-Received: from SATLEXMB11.amd.com (10.181.35.170) by satlexmb10.amd.com
+ 15.21.731.6 via Frontend Transport; Thu, 17 Dec 2026 06:34:32 +0000
+Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb10.amd.com
  (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 17 Dec
- 2026 00:34:22 -0600
-Received: from Satlexmb09.amd.com (10.181.42.218) by SATLEXMB11.amd.com
- (10.181.35.170) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.17; Wed, 16 Dec
- 2026 22:34:22 -0800
+ 2026 00:34:28 -0600
 Received: from JesseDEV.amd.com (10.180.168.240) by Satlexmb09.amd.com
  (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Thu, 17 Dec 2026 00:34:20 -0600
+ Transport; Thu, 17 Dec 2026 00:34:27 -0600
 From: Jesse Zhang <Jesse.Zhang@amd.com>
 To: <amd-gfx@lists.freedesktop.org>
 CC: <Alexander.Deucher@amd.com>, Christian Koenig <christian.koenig@amd.com>, 
  <timur.kristof@gmail.com>, <lijo.lazar@amd.com>, <mnovales@amd.com>, "Jesse
  Zhang" <Jesse.Zhang@amd.com>
-Subject: [PATCH v7 07/14] drm/amdgpu/userq: add helpers to keep the user
- queues of one engine across a reset
-Date: Thu, 17 Dec 2026 14:32:57 +0800
-Message-ID: <20261217063402.2388301-7-Jesse.Zhang@amd.com>
+Subject: [PATCH v7 10/14] drm/amdgpu/gfx12: include SOFT_RESET_GFX in the gfx
+ engine soft reset
+Date: Thu, 17 Dec 2026 14:33:00 +0800
+Message-ID: <20261217063402.2388301-10-Jesse.Zhang@amd.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261217063402.2388301-1-Jesse.Zhang@amd.com>
 References: <20261217063402.2388301-1-Jesse.Zhang@amd.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS2PEPF00006E22:EE_|SN7PR12MB8171:EE_
-X-MS-Office365-Filtering-Correlation-Id: 3ae9e463-72d2-45d6-029b-08df5c07cbd9
+X-MS-TrafficTypeDiagnostic: DS2PEPF00006E25:EE_|IA1PR12MB6650:EE_
+X-MS-Office365-Filtering-Correlation-Id: ac568ae0-ee99-4c56-5c19-08df5c07cf47
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|36860700016|82310400026|376014|23010399003|1800799024|18002099003|22082099003|10067099003|261028144727099003|261022105027099003|261021121427099003|261021123027099003|261009223027099003|261102123227099003|261026121527099003|261026140227099003|11063799006|56012099006|13003099007;
-X-Microsoft-Antispam-Message-Info: W/E3Bzltev8c8gD7tHU/5JiltIFSg0yvxOQerJw2n1kOBuR3VzhPfdsTmfKytP/pslBg0SAZXmsH4ujy6w9aDJeJ3qaz1DRCxKOxMSZNHsOnpDVXxq/BwbO6VyUnw29G1nzj0arolKth41C7RcfDDyLmc5LHfG5GFI1Ukw1jAdt9+i0HCWg9f8Ax2rdU23sRNZ2Ayy825YHWfhKV31GyBsbDoJ8GL9/3Bo1DjGuOWKT00lzDaLhG3e0xwvYE+OoB/xPOuFxWKd2d7CK41xoQdx+hLmDpNmDP6uBZBnWy+yyMNNQXr7+z4ua+BBK4Avm0fpx/fl1/z9/1JV5w51SZ9hrL1cJlEm3BdXqNqftWeHHciIwVIXbEL+urrEZYZCTsNNdstfy3VgDQ8KZJYqyJ91vSMxYYZnUAnuXoahFj8pcjitopVECfV5uFPRYpsogErEjijdyq4RyarKDhtf9aryECaYCoZzI7i5psROPPgVl9Pxs36RKpSprWyuQWDXK4evYv087ui315QaLAjBBIR+1JadW3y1JVIOymj+wcNFyD4z3sMgP27fjsEpvKBFKKDR80S7qUBfdJFwE4tIwHX4ZqD5Gto+ZRwP1lCSFVBtMpeZ411IJcD/SQsCKBlppytVnl98TQQ5NlzPCrAgritQ==
+ ARA:13230040|36860700016|23010399003|1800799024|376014|82310400026|18002099003|22082099003|10067099003|261021123027099003|261026140227099003|261022075727099003|261022105027099003|261028144727099003|261021121427099003|261102123227099003|261026121527099003|56012099006|11063799006|261009223027099003|3023799007;
+X-Microsoft-Antispam-Message-Info: EIk2BKtbtrxXJQWjJX0n68GWrEtBBNvwKbPpb6A4LTSBWEBfnIMHLGIzLHOEgIKZns894uAEJDEyYJVH4CiteWYQqJt7UIfwoS5ffEASLM1p4QU4uBvxjNjc7nShLYPQy7Lqw5lMl4coCnBTkZwLK5Zl9YgQ5gkOrscbvjIc+sSkkpKCBbCtJzPo6ZfQlv3OUCrqDz6HK2JkXh/joSSgb8F1S4Hj+a7aKNB/0twsQs20VVjWzr0CpMnpidvelArR6JxrRJLf5gd8eTcxI3/M/WBjWOaQ8+NYCL7SZ9aZXJsnkYPOKag2sqloZhyq2Lpwz/33Hk6F2FrfCB+otpHFeWqe9AFb5DwfxujBiub5JM5atMUXm3BsaPtpaLd4LtN1GYcmgFFznens8Ga8piU/huy+JLg+8VUB4T8mUTAbuf0Gmu5Mj1hUm4qtS3xeZG9x1gxxW3yuq6cNDOOmPLP34965E/y3kOuwyd3p2okha2gaqI1Pz0g+5C1QP77tTyjInKYRMxd1aXy1WJ0R8218iU/jUOOyucnXYnLKDgiWB+dvGMXPOK+0+YIRI0Cmb+qHQdH7J54yUriRsW/taf9xOcvXori8v9AGbv4wM7KpZHESKf78zLJBMLMmx16CVbRWi+SMFTQN0oZrhWhs3egsjBUJtTtCrVzPieqzOtNN972PnC/GQRIELy0HETp9/WrBRD/4ZeJIjP06CJiVbkRDbg==
 X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:satlexmb10.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(36860700016)(82310400026)(376014)(23010399003)(1800799024)(18002099003)(22082099003)(10067099003)(261028144727099003)(261022105027099003)(261021121427099003)(261021123027099003)(261009223027099003)(261102123227099003)(261026121527099003)(261026140227099003)(11063799006)(56012099006)(13003099007);
+ SFS:(13230040)(36860700016)(23010399003)(1800799024)(376014)(82310400026)(18002099003)(22082099003)(10067099003)(261021123027099003)(261026140227099003)(261022075727099003)(261022105027099003)(261028144727099003)(261021121427099003)(261102123227099003)(261026121527099003)(56012099006)(11063799006)(261009223027099003)(3023799007);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: F92Ilo95XNPdUOXZVHWL05FIWPbELsPGiGYFi8ycUzvXb3/pCXP31ds6cz4lyujlumf6Gl3GYOkXE6bNRy70snE6IqkcFqG5KbI99cStfHdv2hejVW7u+XVrPi5UQ9lfhLkFCQ1ILa62+IDIB898LvfGItsP6JCJY1gn7uZNvAzELV64JAl6Lkv8lq64Lj0AAiOR/DOwq5cjK72nVcsBxyhdtmMUVIpbEOM9OEszZjaQ1+wBNNwAy0wh/W0BRh2NFwaUh2x3j+xvXxQ3nNXFfctrtD3+IuDXt2PGEQKT47dfKpycgYC8qyzoolBz7YW84ZvkYUPjL7pRVbzwtR44O+kCSoLBooZBCqiNN94cb0gtCXs73yiNA2M0Ew1YltlcYa0eDN9vQKSJRGfZHtcfoZX1wu1Hkx7jz0ApFcbcPz48hjKxQUcyOGbg+UwCia5x
+X-MS-Exchange-AntiSpam-MessageData-0: wUviebLXjTuBuU0spILaPlEOUN2uEzBIOtgPvO3ge74jDJK/9spnaLlBC3rMDsVQGjuvi7OvxNSMdlTq+/GLHCepfNj2/FljEgFrFVqG2Mb9dHRWPVodfRksglHVihSFHrpxeCi0CGqIeiwk91n0D71UVwursYTQxhrIwjdKVDH30BTxDzDEo3UydO5WXJmloV7NfxxdfafveFZcrxSHziJzfLulB23uXIjSi89p673s6eqnBs+jjJArlW7TbQOOdyvRgNLD3blqraYmhKpRTw/FVmj0wTuQJZEP0Bp+kl+/fzpPuBekw7F2y/cHUbBKfZGOVeJ10XiOS89z0h8H69PjtIsXrY9Gi4LdwF3bl3Dd0EyjVCyG9xdcdJgf67jNTDTMdWmOIdDCclFgktxZ8r855lp5g7OgqGn13brKuznR0DZydF+uY0QaDFoj6r97
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 06:34:26.3661 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3ae9e463-72d2-45d6-029b-08df5c07cbd9
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 06:34:32.1231 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: ac568ae0-ee99-4c56-5c19-08df5c07cf47
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
  Helo=[satlexmb10.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: DS2PEPF00006E22.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthSource: DS2PEPF00006E25.namprd05.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB8171
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB6650
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -118,213 +115,158 @@ X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A GFX engine reset clears its resident HQDs. After suspending MES,
-save the ring pointers and record which queues are still connected to
-a pipe. A suspended gang can still have a queue on an HQD.
+The gfx engine reset only pulses CPF/CPG, which leaves hangs of the
+fixed-function pipeline to a full reset. Pulse SOFT_RESET_GFX too.
 
-Before resuming MES, unmap each saved queue. Restore the MQD pointers
-and remap a switched-out queue. A connected queue lost its PFP state,
-so leave it unmapped, force fence completion and mark it hung. Discard
-the saved HQDs if engine recovery fails.
+SOFT_RESET_GFX drops the memory requests in flight through the blocks it
+resets, and their clients then wait for them forever: pulsed while RLC
+writes its DRAM log, which it still does in safe mode, RLC stays MC_BUSY
+and the next TLB invalidation of MES never completes; pulsed while MES
+fetches instructions, which it still does with its queues suspended, its
+next queue operation times out. Halt MES and RLC F32 across the reset and
+wait for the GC memory interfaces to drain before the pulse. A halted MES
+or F32 can stay busy, as long as it has no memory request in flight. If
+the GC doesn't drain, skip the pulse and fail the reset, so a full reset
+follows.
 
-Keep the saved HQDs in saved_gfx_hqds[]. Check the hardware MQD address
-when taking the snapshot. At restore, look up the saved doorbell and
-check the fence context in case a new queue has reused the doorbell.
-
-v2: Drop the user queue reset lock and the walk over the queues of one
-    type (Christian).
-v4: Rename the helpers and the saved HQD array (Timur).
-v6: Save queue identity under the XArray lock. Match the fence context
-    and trylock userq_mutex on restore. Erase the doorbell before
-    unlocking on initial map failure.
-v7: If the reset cancels pending work on a user queue, leave it unmapped,
-    signal its outstanding fences and mark it hung (Christian).
-
-Link: https://sashiko.dev/#/patchset/20261126093417.192538-1-Jesse.Zhang@amd.com?part=8
-Reviewed-by: Timur Kristóf <timur.kristof@gmail.com>
 Signed-off-by: Jesse Zhang <Jesse.Zhang@amd.com>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.h   |   4 +
- drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c | 117 +++++++++++++++++++++-
- drivers/gpu/drm/amd/amdgpu/amdgpu_userq.h |   3 +
- 3 files changed, 121 insertions(+), 3 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/gfx_v12_0.c | 100 +++++++++++++++++++++----
+ 1 file changed, 87 insertions(+), 13 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.h
-index c54dfde66704..354f64f93332 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.h
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.h
-@@ -342,6 +342,7 @@ struct amdgpu_gfx_shadow_info {
+diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v12_0.c b/drivers/gpu/drm/amd/amdgpu/gfx_v12_0.c
+index 3fafb1ed8f7b..697b05ba4db8 100644
+--- a/drivers/gpu/drm/amd/amdgpu/gfx_v12_0.c
++++ b/drivers/gpu/drm/amd/amdgpu/gfx_v12_0.c
+@@ -3888,16 +3888,78 @@ static int gfx_v12_0_wait_for_idle(struct amdgpu_ip_block *ip_block)
+ 				 CP_STAT__RCIU_BUSY_MASK | \
+ 				 CP_STAT__UTCL2IU_BUSY_MASK)
  
- /* State of a gfx HQD that a gfx engine reset clears. */
- struct amdgpu_gfx_saved_hqd {
-+	u64	fence_context;
- 	u32	doorbell_index;
- 	u64	mqd_addr;	/* the MQD loaded in the HQD */
- 	bool	on_hqd;
-@@ -508,6 +509,9 @@ struct amdgpu_gfx {
+-/* Reset CPF/CPG, PFP/ME and the gfx HQDs, then boot PFP/ME again. */
++/*
++ * SOFT_RESET_GFX drops the memory requests in flight through the blocks it
++ * resets, and their clients then wait for them forever: MES still fetches
++ * instructions with its queues suspended, and RLC still writes its DRAM log
++ * in safe mode. The reset halts both, then waits for these busy bits of the
++ * GC memory interfaces to clear.
++ */
++#define GFX12_GC_MEM_BUSY	(GRBM_STATUS2__EA_BUSY_MASK | \
++				 GRBM_STATUS2__EA_LINK_BUSY_MASK | \
++				 GRBM_STATUS2__UTCL2_BUSY_MASK | \
++				 GRBM_STATUS2__UTCL2_RQ_PENDING_MASK | \
++				 GRBM_STATUS2__TCP_BUSY_MASK | \
++				 GRBM_STATUS2__CPC_BUSY_MASK | \
++				 GRBM_STATUS2__RLC_BUSY_MASK | \
++				 GRBM_STATUS2__RLC_RQ_PENDING_MASK | \
++				 GRBM_STATUS2__SDMA_BUSY_MASK | \
++				 GRBM_STATUS2__SDMA_SCH_RQ_PENDING_MASK | \
++				 GRBM_STATUS2__SDMA0_RQ_PENDING_MASK | \
++				 GRBM_STATUS2__SDMA1_RQ_PENDING_MASK)
++
++/* The RLC busy bits of its memory requests */
++#define GFX12_RLC_MEM_BUSY	(RLC_STAT__MC_BUSY_MASK | \
++				 RLC_STAT__RLC_SRM_BUSY_MASK | \
++				 RLC_STAT__RLC_SPM_BUSY_MASK)
++
++/* Wait for the requests in flight in the GC, with MES and RLC F32 halted. */
++static int gfx_v12_0_wait_gc_idle(struct amdgpu_device *adev)
++{
++	u32 busy, cpc, rlc;
++	int i;
++
++	for (i = 0; i < adev->usec_timeout; i++) {
++		busy = RREG32_SOC15(GC, 0, regGRBM_STATUS2) & GFX12_GC_MEM_BUSY;
++		cpc = RREG32_SOC15(GC, 0, regCP_CPC_STATUS);
++		rlc = RREG32_SOC15(GC, 0, regRLC_STAT);
++
++		/* The halted MES and F32 can stay busy, not their memory requests. */
++		if (!(cpc & GENMASK(21, 0) & ~CP_CPC_STATUS__MES_BUSY_MASK))
++			busy &= ~GRBM_STATUS2__CPC_BUSY_MASK;
++		if (!(rlc & GFX12_RLC_MEM_BUSY))
++			busy &= ~GRBM_STATUS2__RLC_BUSY_MASK;
++
++		if (!busy && !(RREG32_SOC15(GC, 0, regGCVM_L2_STATUS) &
++			       GCVM_L2_STATUS__L2_BUSY_MASK))
++			return 0;
++		udelay(1);
++	}
++
++	dev_err(adev->dev, "GC still busy, GRBM_STATUS2 0x%08x CPC 0x%08x RLC 0x%08x\n",
++		RREG32_SOC15(GC, 0, regGRBM_STATUS2), cpc, rlc);
++	return -ETIMEDOUT;
++}
++
++/*
++ * Reset CPF/CPG, PFP/ME, the gfx HQDs and the fixed-function pipeline,
++ * then boot PFP/ME again.
++ */
+ static int gfx_v12_0_soft_reset_gfx_cp(struct amdgpu_device *adev)
+ {
+-	u32 tmp, cntl, me_cntl;
+-	int i;
++	u32 tmp, cntl, me_cntl, mes_cntl, rlc_cntl;
++	int i, r = 0;
  
- 	/* reset mask */
- 	uint32_t 			gfx_supported_reset;
-+	/* HQDs of the gfx user queues, saved by an engine reset */
-+	struct amdgpu_gfx_saved_hqd	saved_gfx_hqds[AMDGPU_MAX_GFX_QUEUES];
-+	u32				num_saved_gfx_hqds;
- 	uint32_t 			compute_supported_reset;
+ 	amdgpu_gfx_rlc_enter_safe_mode(adev, 0);
+ 	/* MES fetches its queues through CPF: keep it out of the reset. */
+ 	amdgpu_mes_lock(&adev->mes);
  
- 	/* gfx off */
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
-index 902be400d2b7..34cffc0b7694 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
-@@ -796,8 +796,9 @@ amdgpu_userq_create(struct drm_file *filp, union drm_amdgpu_userq *args)
- 		if (r) {
- 			drm_file_err(uq_mgr->file, "Failed to map Queue\n");
- 			trace_amdgpu_userq_create_end(queue, r);
-+			xa_erase_irq(&adev->userq_doorbell_xa, index);
- 			mutex_unlock(&uq_mgr->userq_mutex);
--			goto erase_doorbell;
-+			goto clean_mqd;
- 		}
++	/* SOFT_RESET_GFX needs the GC quiet: halt MES and RLC F32. */
++	mes_cntl = RREG32_SOC15(GC, 0, regCP_MES_CNTL);
++	WREG32_SOC15(GC, 0, regCP_MES_CNTL, mes_cntl | CP_MES_CNTL__MES_HALT_MASK);
++	rlc_cntl = RREG32_SOC15(GC, 0, regRLC_CNTL);
++	adev->gfx.rlc.funcs->stop(adev);
++
+ 	me_cntl = RREG32_SOC15(GC, 0, regCP_ME_CNTL);
+ 
+ 	tmp = REG_SET_FIELD(me_cntl, CP_ME_CNTL, ME_HALT, 1);
+@@ -3921,16 +3983,21 @@ static int gfx_v12_0_soft_reset_gfx_cp(struct amdgpu_device *adev)
+ 	tmp = REG_SET_FIELD(tmp, CP_SOFT_RESET_CNTL, GFX_HQD_REG_RESET, 1);
+ 	WREG32_SOC15(GC, 0, regCP_SOFT_RESET_CNTL, tmp);
+ 
+-	tmp = RREG32_SOC15(GC, 0, regGRBM_SOFT_RESET);
+-	tmp = REG_SET_FIELD(tmp, GRBM_SOFT_RESET, SOFT_RESET_CPF, 1);
+-	tmp = REG_SET_FIELD(tmp, GRBM_SOFT_RESET, SOFT_RESET_CPG, 1);
+-	WREG32_SOC15(GC, 0, regGRBM_SOFT_RESET, tmp);
+-	tmp = RREG32_SOC15(GC, 0, regGRBM_SOFT_RESET);
+-	udelay(50);
+-	tmp = REG_SET_FIELD(tmp, GRBM_SOFT_RESET, SOFT_RESET_CPF, 0);
+-	tmp = REG_SET_FIELD(tmp, GRBM_SOFT_RESET, SOFT_RESET_CPG, 0);
+-	WREG32_SOC15(GC, 0, regGRBM_SOFT_RESET, tmp);
+-	tmp = RREG32_SOC15(GC, 0, regGRBM_SOFT_RESET);
++	r = gfx_v12_0_wait_gc_idle(adev);
++	if (!r) {
++		tmp = RREG32_SOC15(GC, 0, regGRBM_SOFT_RESET);
++		tmp = REG_SET_FIELD(tmp, GRBM_SOFT_RESET, SOFT_RESET_CPF, 1);
++		tmp = REG_SET_FIELD(tmp, GRBM_SOFT_RESET, SOFT_RESET_CPG, 1);
++		tmp = REG_SET_FIELD(tmp, GRBM_SOFT_RESET, SOFT_RESET_GFX, 1);
++		WREG32_SOC15(GC, 0, regGRBM_SOFT_RESET, tmp);
++		tmp = RREG32_SOC15(GC, 0, regGRBM_SOFT_RESET);
++		udelay(50);
++		tmp = REG_SET_FIELD(tmp, GRBM_SOFT_RESET, SOFT_RESET_CPF, 0);
++		tmp = REG_SET_FIELD(tmp, GRBM_SOFT_RESET, SOFT_RESET_CPG, 0);
++		tmp = REG_SET_FIELD(tmp, GRBM_SOFT_RESET, SOFT_RESET_GFX, 0);
++		WREG32_SOC15(GC, 0, regGRBM_SOFT_RESET, tmp);
++		tmp = RREG32_SOC15(GC, 0, regGRBM_SOFT_RESET);
++	}
+ 
+ 	WREG32_SOC15(GC, 0, regCP_SOFT_RESET_CNTL, cntl);
+ 
+@@ -3942,7 +4009,14 @@ static int gfx_v12_0_soft_reset_gfx_cp(struct amdgpu_device *adev)
  	}
- 
-@@ -822,8 +823,6 @@ amdgpu_userq_create(struct drm_file *filp, union drm_amdgpu_userq *args)
- 	args->out.queue_id = qid;
- 	return 0;
- 
--erase_doorbell:
--	xa_erase_irq(&adev->userq_doorbell_xa, index);
- clean_mqd:
- 	uq_funcs->mqd_destroy(queue);
- clean_doorbell_bo:
-@@ -1618,3 +1617,115 @@ int amdgpu_userq_post_reset(struct amdgpu_device *adev, bool vram_lost)
- 
- 	return ret;
- }
-+
-+/**
-+ * amdgpu_userq_save_hqds - save the HQDs of the user queues before an engine reset
-+ * @adev: amdgpu device
-+ * @queue_type: AMDGPU_HW_IP_* type of the queues on the reset engine
-+ */
-+void amdgpu_userq_save_hqds(struct amdgpu_device *adev, u32 queue_type)
-+{
-+	struct xarray *xa = &adev->userq_doorbell_xa;
-+	struct amdgpu_gfx_saved_hqd hqd;
-+	struct amdgpu_usermode_queue *queue;
-+	unsigned long doorbell, flags;
-+
-+	lockdep_assert_held(&adev->gfx.mec.reset_mutex);
-+	adev->gfx.num_saved_gfx_hqds = 0;
-+	if (!adev->gfx.funcs->save_hqd)
-+		return;
-+
-+	xa_lock_irqsave(xa, flags);
-+	xa_for_each(xa, doorbell, queue) {
-+		u64 context, mqd_addr;
-+
-+		if (adev->gfx.num_saved_gfx_hqds >= AMDGPU_MAX_GFX_QUEUES)
-+			break;
-+		if (queue->queue_type != queue_type)
-+			continue;
-+		context = queue->fence_drv->context;
-+		mqd_addr = queue->mqd.gpu_addr;
-+		xa_unlock_irqrestore(xa, flags);
-+
-+		if (adev->gfx.funcs->save_hqd(adev, doorbell, &hqd) &&
-+		    hqd.on_hqd && hqd.mqd_addr == mqd_addr) {
-+			hqd.fence_context = context;
-+			adev->gfx.saved_gfx_hqds[adev->gfx.num_saved_gfx_hqds++] = hqd;
-+		}
-+		xa_lock_irqsave(xa, flags);
+ 	/* A VMID reset the hung PFP didn't handle survives the reset. */
+ 	WREG32_SOC15(GC, 0, regCP_VMID_RESET, 0);
++	WREG32_SOC15(GC, 0, regRLC_CNTL, rlc_cntl);
++	WREG32_SOC15(GC, 0, regCP_MES_CNTL, mes_cntl);
+ 	amdgpu_mes_unlock(&adev->mes);
++	if (r) {
++		/* PFP/ME stay halted: a full reset follows. */
++		amdgpu_gfx_rlc_exit_safe_mode(adev, 0);
++		return r;
 +	}
-+	xa_unlock_irqrestore(xa, flags);
-+}
-+
-+/**
-+ * amdgpu_userq_restore_hqds - restore the user queues after an engine reset
-+ * @adev: amdgpu device
-+ * @queue_type: AMDGPU_HW_IP_* type of the queues on the reset engine
-+ *
-+ * MES doesn't map a queue whose HQD the reset cleared again on its own: unmap
-+ * it from MES and remap it if its preemption state survived in the MQD.
-+ */
-+int amdgpu_userq_restore_hqds(struct amdgpu_device *adev, u32 queue_type)
-+{
-+	const struct amdgpu_userq_funcs *userq_funcs = adev->userq_funcs[queue_type];
-+	struct xarray *xa = &adev->userq_doorbell_xa;
-+	u32 i;
-+
-+	for (i = 0; i < adev->gfx.num_saved_gfx_hqds; i++) {
-+		const struct amdgpu_gfx_saved_hqd *hqd = &adev->gfx.saved_gfx_hqds[i];
-+		struct amdgpu_usermode_queue *queue;
-+		struct amdgpu_userq_mgr *mgr;
-+		int r;
-+
-+		{
-+			guard(spinlock_irqsave)(&xa->xa_lock);
-+
-+			queue = xa_load(xa, hqd->doorbell_index);
-+			if (!queue || queue->fence_drv->context != hqd->fence_context)
-+				continue;
-+
-+			mgr = queue->userq_mgr;
-+			/* userq_mutex nests outside the reset-domain semaphore. */
-+			if (!mutex_trylock(&mgr->userq_mutex))
-+				return -EBUSY;
-+		}
-+
-+		if (queue->state != AMDGPU_USERQ_STATE_MAPPED) {
-+			mutex_unlock(&mgr->userq_mutex);
-+			continue;
-+		}
-+
-+		r = userq_funcs->unmap(queue);
-+		if (r) {
-+			mutex_unlock(&mgr->userq_mutex);
-+			return r;
-+		}
-+
-+		/* A connected queue lost its PFP state in the reset. */
-+		if (!hqd->connected) {
-+			adev->gfx.funcs->restore_hqd(adev, queue->mqd.cpu_ptr, hqd);
-+			r = userq_funcs->map(queue);
-+			if (r)
-+				dev_err(adev->dev, "Failed to remap user queue %llu: %d\n",
-+					queue->doorbell_index, r);
-+		}
-+		if (hqd->connected || r) {
-+			amdgpu_userq_fence_driver_force_completion(queue);
-+			trace_amdgpu_userq_state_changed(queue, AMDGPU_USERQ_STATE_HUNG);
-+			queue->state = AMDGPU_USERQ_STATE_HUNG;
-+		}
-+		mutex_unlock(&mgr->userq_mutex);
-+	}
-+	adev->gfx.num_saved_gfx_hqds = 0;
-+	return 0;
-+}
-+
-+/**
-+ * amdgpu_userq_clear_hqds - drop the saved HQDs after a failed engine reset
-+ * @adev: amdgpu device
-+ * @queue_type: AMDGPU_HW_IP_* type of the queues on the reset engine
-+ */
-+void amdgpu_userq_clear_hqds(struct amdgpu_device *adev, u32 queue_type)
-+{
-+	adev->gfx.num_saved_gfx_hqds = 0;
-+}
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.h
-index 9878ee038500..a4ee8422cfc4 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.h
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.h
-@@ -185,6 +185,9 @@ int amdgpu_userq_start_sched_for_enforce_isolation(struct amdgpu_device *adev,
- void amdgpu_userq_reset_work(struct work_struct *work);
- void amdgpu_userq_pre_reset(struct amdgpu_device *adev);
- int amdgpu_userq_post_reset(struct amdgpu_device *adev, bool vram_lost);
-+void amdgpu_userq_save_hqds(struct amdgpu_device *adev, u32 queue_type);
-+int amdgpu_userq_restore_hqds(struct amdgpu_device *adev, u32 queue_type);
-+void amdgpu_userq_clear_hqds(struct amdgpu_device *adev, u32 queue_type);
- void amdgpu_userq_start_hang_detect_work(struct amdgpu_usermode_queue *queue);
- void amdgpu_userq_process_fence_irq(struct amdgpu_device *adev, u32 doorbell);
  
+ 	gfx_v12_0_set_pfp_ucode_start_addr(adev);
+ 	gfx_v12_0_set_me_ucode_start_addr(adev);
 -- 
 2.50.1
 
