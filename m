@@ -2,73 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A0F4606A32D
-	for <amd-gfx@archiver.kernel.org>; Fri, 18 Dec 2026 09:09:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F787606A32D
+	for <amd-gfx@archiver.kernel.org>; Fri, 18 Dec 2026 09:09:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fM8nqp11
+	dkim=pass header.d=thundermail.com header.i=@thundermail.com header.a=ed25519-sha256 header.s=2025nov03e header.b=1j1O7yMD;
+	dkim=pass (2048-bit key, unprotected) header.d=thundermail.com header.i=@thundermail.com header.a=rsa-sha256 header.s=2025nov03r header.b=xUVOJX0Y
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B00481134EA;
-	Fri, 18 Dec 2026 09:09:28 +0000 (UTC)
-Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com
- [209.85.210.180])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E9D0F10E528
- for <amd-gfx@lists.freedesktop.org>; Thu, 17 Dec 2026 14:16:18 +0000 (UTC)
-Received: by mail-pf1-f180.google.com with SMTP id
- d2e1a72fcca58-8f0d314463aso26173b3a.3
- for <amd-gfx@lists.freedesktop.org>; Thu, 17 Dec 2026 06:16:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797516978; x=1798121778; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=Go06VdsOTvjDLHJ4A2eBhpMFjHG748XYIHk+eUhivuM=;
- b=fM8nqp11AAFugHUIVuF0drca6077iv9yMljplDtkoj4W6qSm5XaSB/uRzSJ9Ra175k
- 3HnhPEOTUI2hrrUNK0IlPCqUpQxQAUKAgSDD0PfHjGIKtStZ8SabfPu48P4xiIHjUTWb
- Y6a51rQbLJcqRkKCr/FgLmrTwqgqlOvFQ9BvV00tpgAgpqr9g5LS6tonT+C9kmEKo8gv
- juayhRoBD41xuxHUb3aAIHzdYKQWeUvbwjccuG2I8M9dFWgG+L0JxnCIdTrAcx3iawhM
- scEt14K3Pzkfcjt+x/CpHmd7Ja24a5wl5Q3D6D5p0eNr1buQhTuOkUZgU98bMjUXyMXe
- DD5w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797516978; x=1798121778;
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=Go06VdsOTvjDLHJ4A2eBhpMFjHG748XYIHk+eUhivuM=;
- b=AnJsaVaHkFyGgN4fS8wc4mB0Ql3Il7QqdKuKrAek1fmmiPOGX7YH0fNkGPxIhITCUJ
- LRDZg66NPDNYyMmEVugxENnh/TxWj3YAZJb4DAhoCMPpQyHRWWVNaB+C8svrVm39As8C
- xc/hi2m7YcsQom1jw3xWeIhMQBXVBnY67/X31gBifIXBIn7en1bWcB4NQTVVWMCXYWq/
- g2vTvUi3e/iuS1KU2xK/x8fnqPcdQ+zW7CU3IPcy5mi2m3EFIpc/BCU4hK8DAzYmBl6W
- YutfULURGcu+QbPFaceaJaYjyt1rAsdKBteoU9HNKKmUf8oDavxYrlwdKpbgrfSQNX1D
- cxKQ==
-X-Gm-Message-State: AB4q+uFZj6BgkHoHdYrjgyjAI/HxZ/3Cn1bEUEScJI11gYTXmJmrpPc/
- 88f4rE4j2yDJo3rqGWZcXLJ3Tflco4TWPVWydBFDbzH0wXi4I8QMSuTf
-X-Gm-Gg: AZFdTZdKiOqsKZs7v5QxnNUkBuCWVnOKIeRZQ7DW0qMHD8iBPbsGk9o4jNipQCYmeL4
- 6b8Pawv9DQ9SqTx+BShUzFasL5XBnwvZvLM3D0Zi3S4KnQwowQx3o9Zwyjq1RAaqLx3abLa2Rb0
- gaN1ss9zVqZUTvmm1axNFYGGX5/yu1wVRDp4Uq5jk9Zjw452eixZex7K3KVzTI7XmxvKW3rAoFT
- KNJ1eEXoH6IFmpJuVygCM9qobVj9hTUVtSKKNftfXZSKr4ByCaXRhIw4nxg4fFSUGQHhXH/IkFs
- 36d0y/LhA0fqexOJjB7dZSXcYGk+ghpZjaH5DK2XXoFSmDLtChQ/ZOHuMPYVgk+ln6SUMCj/+kl
- UhnoSNTwU0pw8IgUIbiC5XnqEEqOrmK845uJzFIP3zhCYdoUaNOmqymPoy1Q2VUIEt1+RWTnyoI
- UMf6gJoTxs/DsT/GgFgt+kDAEIok1EpJu1XX/0v+C3AhiNOaY6mDDSrz7fg2AC7VthnBw144+u6
- BY5bplobdAxb9vlz6hW6x5NPs2sP+4GJvdR7BfDWYJeAsGC2hJ3H9sxYUxO9zZkE9XkJ7CZMD32
- 03TTboQSniVNNQu/12jBhaX9nCvHP1EptZ7OQllY/AgwEZ8=
-X-Received: by 2002:aa7:8d8c:0:b0:8e0:75d3:12b5 with SMTP id
- d2e1a72fcca58-8f20dbe74famr2124666b3a.1.1797516978339; 
- Thu, 17 Dec 2026 06:16:18 -0800 (PST)
-Received: from WirsDesktop ([159.226.94.124]) by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8ef7a597247sm8356042b3a.45.2026.12.17.06.16.16
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 17 Dec 2026 06:16:18 -0800 (PST)
-From: Li Sheng <wirsbf@gmail.com>
-To: Alex Deucher <alexander.deucher@amd.com>,
- =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>
-Cc: amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org
-Subject: [PATCH] drm/amdgpu: fix RCU update in amdgpu_evf_mgr_rearm()
-Date: Thu, 17 Dec 2026 22:15:58 +0800
-Message-ID: <20261217141613.806602-1-wirsbf@gmail.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id EB8D7113505;
+	Fri, 18 Dec 2026 09:09:30 +0000 (UTC)
+Authentication-Results: gabe.freedesktop.org;
+	dkim=permerror (0-bit key) header.d=thundermail.com header.i=@thundermail.com header.b="1j1O7yMD";
+	dkim=temperror (0-bit key) header.d=thundermail.com header.i=@thundermail.com header.b="xUVOJX0Y";
+	dkim-atps=neutral
+Received: from mail.thundermail.com (smtp000.thundermail.com [5.60.96.8])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3D24310F09B
+ for <amd-gfx@lists.freedesktop.org>; Thu, 17 Dec 2026 21:54:15 +0000 (UTC)
+DKIM-Signature: v=1; a=ed25519-sha256; s=2025nov03e; d=thundermail.com;
+ c=relaxed/relaxed; r=y; 
+ h=Message-ID:Date:Subject:To:From; t=1797544453; bh=qtsKhJfNOiqC5+Y1c+886/I
+ L2zo/tmLuD4GiRY+spvo=; b=1j1O7yMDaFieYlcZBdvIVVmYbh8GlCiFPrPhXFtngyFWgJKqQo
+ rXgFzdnqSU/Z6zD2KXQ8vrfE6NIhbWU2C9AA==;
+DKIM-Signature: v=1; a=rsa-sha256; s=2025nov03r; d=thundermail.com;
+ c=relaxed/relaxed; r=y; 
+ h=Message-ID:Date:Subject:To:From; t=1797544453; bh=qtsKhJfNOiqC5+Y1c+886/I
+ L2zo/tmLuD4GiRY+spvo=; b=xUVOJX0YjwHmDiMnoa1QG+g0ziuILU+kzO9NxLgmv8N/WzXMgT
+ 66OBM733Nl4KX510LpzC7POVVDoJjCWhXHXhLNoglsHk2vtZ4ZRIQGmwlvNHdL1VPfFURJl3aoE
+ H09tiNp9mJOBZjKQ9vG5QOnFxjtergpschgs1ZGakvOjJG/An6yYF+WcPvIsrjt1WzL2O9PA1yR
+ kglBKLCYOgNWh1m2vIGpXTzALtzyo+ojsEp/hRMAIwTw5T8ylFi6MFZg4TJ3dO6CU5TrLjGZvaA
+ qM5i/aApeQSQYhZXS+WNUUze4X9eaWXtQtq5MA1CL0zHAcz0JrnKhsZeHcWKHsodp9w==;
+From: Gregory Pappas <gregorypappas@thundermail.com>
+To: amd-gfx@lists.freedesktop.org
+Cc: alexander.deucher@amd.com, christian.koenig@amd.com,
+ mario.limonciello@amd.com, kenneth.feng@amd.com,
+ Gregory Pappas <gregorypappas@thundermail.com>
+Subject: [PATCH v3] drm/amdgpu/gfx11: increase RLC_PG_DELAY_3 on GC 11.5/11.7
+Date: Thu, 17 Dec 2026 15:54:11 -0600
+Message-ID: <20261217215411.84438-1-gregorypappas@thundermail.com>
 X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Fri, 18 Dec 2026 09:08:53 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
@@ -81,59 +53,73 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-evf_mgr->ev_fence is an __rcu pointer read concurrently via
-dma_fence_get_rcu_safe() in amdgpu_evf_mgr_get_fence().
+GC 11.5/11.7 APUs currently reuse RLC_PG_DELAY_3_DEFAULT_GC_11_0_1
+(0x1388) in gfx_v11_cntl_power_gating(). On bursty GPU workloads, this
+causes gfxclk to drop by ~300-480 MHz and increases GPU execution time
+by ~15-40% (tested on GC 11.5.1 and GC 11.5.2).
 
-In amdgpu_evf_mgr_rearm(), dma_fence_put() is called on the old fence
-before evf_mgr->ev_fence is updated, and the pointer is assigned directly
-without rcu_assign_pointer(). Concurrent readers can therefore observe a
-zero-refcount fence still published in evf_mgr->ev_fence or observe the
-new fence pointer before its initialization is visible.
+Update RLC_PG_DELAY_3 to match the Windows driver settings:
+- 0xffffffff for GC 11.5.0, 11.5.1, 11.5.2, 11.5.3, and 11.5.6
+- 0x1c20 for GC 11.5.4, 11.7.0, 11.7.1, and 11.7.2
 
-Use rcu_replace_pointer() to publish the new eviction fence before
-dropping the reference to the old one.
+This eliminates the slowdown while keeping power gating active on longer
+idle periods and leaving idle and light-workload power unchanged.
 
-Fixes: 2cd7284ba54b ("drm/amdgpu: completely rework eviction fence handling v2")
-Signed-off-by: Li Sheng <wirsbf@gmail.com>
+Closes: https://gitlab.freedesktop.org/drm/amd/-/issues/6293
+Signed-off-by: Gregory Pappas <gregorypappas@thundermail.com>
 ---
-Notes:
-- Split out from the earlier userq v2 series as requested by Christian König.
-- Compile-tested drivers/gpu/drm/amd/amdgpu/amdgpu_eviction_fence.o (x86_64, W=1) with 0 warnings.
+Changes in v3:
+- Set GC 11.5.4, 11.7.0, 11.7.1, and 11.7.2 to 0x1c20 to match the Windows
+  driver settings provided by Kenneth Feng (Mario Limonciello)
+Changes in v2:
+- Keep GC 11.7 in the GC 11.5 case (Mario Limonciello)
 
- drivers/gpu/drm/amd/amdgpu/amdgpu_eviction_fence.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_eviction_fence.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_eviction_fence.c
-index f8652fd05..fd298fc22 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_eviction_fence.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_eviction_fence.c
-@@ -123,6 +123,7 @@ int amdgpu_evf_mgr_rearm(struct amdgpu_eviction_fence_mgr *evf_mgr,
- 			 struct drm_exec *exec)
- {
- 	struct amdgpu_eviction_fence *ev_fence;
-+	struct dma_fence *old;
- 	struct drm_gem_object *obj;
+diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c b/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c
+index da4e1cf9e..262f1c757 100644
+--- a/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c
++++ b/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c
+@@ -56,6 +56,8 @@
  
- 	/* Create and initialize a new eviction fence */
-@@ -138,8 +139,8 @@ int amdgpu_evf_mgr_rearm(struct amdgpu_eviction_fence_mgr *evf_mgr,
- 			 atomic_inc_return(&evf_mgr->ev_fence_seq));
+ #define RLCG_UCODE_LOADING_START_ADDRESS	0x00002000L
+ #define RLC_PG_DELAY_3_DEFAULT_GC_11_0_1	0x1388
++#define RLC_PG_DELAY_3_DEFAULT_GC_11_5_0	0xffffffff
++#define RLC_PG_DELAY_3_DEFAULT_GC_11_5_4	0x1c20
  
- 	/* Remember it for newly added BOs */
--	dma_fence_put(evf_mgr->ev_fence);
--	evf_mgr->ev_fence = &ev_fence->base;
-+	old = rcu_replace_pointer(evf_mgr->ev_fence, &ev_fence->base, true);
-+	dma_fence_put(old);
- 
- 	/* And add it to all existing BOs */
- 	drm_exec_for_each_locked_object(exec, obj) {
+ #define regCGTT_WD_CLK_CTRL		0x5086
+ #define regCGTT_WD_CLK_CTRL_BASE_IDX	1
+@@ -5826,15 +5828,20 @@ static void gfx_v11_cntl_power_gating(struct amdgpu_device *adev, bool enable)
+ 		switch (amdgpu_ip_version(adev, GC_HWIP, 0)) {
+ 		case IP_VERSION(11, 0, 1):
+ 		case IP_VERSION(11, 0, 4):
++			WREG32_SOC15(GC, 0, regRLC_PG_DELAY_3, RLC_PG_DELAY_3_DEFAULT_GC_11_0_1);
++			break;
+ 		case IP_VERSION(11, 5, 0):
+ 		case IP_VERSION(11, 5, 1):
+ 		case IP_VERSION(11, 5, 2):
+ 		case IP_VERSION(11, 5, 3):
+-	        case IP_VERSION(11, 5, 4):
+ 		case IP_VERSION(11, 5, 6):
++			WREG32_SOC15(GC, 0, regRLC_PG_DELAY_3, RLC_PG_DELAY_3_DEFAULT_GC_11_5_0);
++			break;
++		case IP_VERSION(11, 5, 4):
+ 		case IP_VERSION(11, 7, 0):
+ 		case IP_VERSION(11, 7, 1):
+-			WREG32_SOC15(GC, 0, regRLC_PG_DELAY_3, RLC_PG_DELAY_3_DEFAULT_GC_11_0_1);
++		case IP_VERSION(11, 7, 2):
++			WREG32_SOC15(GC, 0, regRLC_PG_DELAY_3, RLC_PG_DELAY_3_DEFAULT_GC_11_5_4);
+ 			break;
+ 		default:
+ 			break;
 -- 
 2.56.1
-
