@@ -2,98 +2,41 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22F6A606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98533606A32E
 	for <amd-gfx@archiver.kernel.org>; Fri, 18 Dec 2026 09:09:05 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oFjmU8ML
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BA0A61134D1;
-	Fri, 18 Dec 2026 09:08:56 +0000 (UTC)
-Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com
- [209.85.214.176])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6DE9E10F0D4
- for <amd-gfx@lists.freedesktop.org>; Fri, 18 Dec 2026 00:21:37 +0000 (UTC)
-Received: by mail-pl1-f176.google.com with SMTP id
- d9443c01a7336-2f146d5607aso36265ad.0
- for <amd-gfx@lists.freedesktop.org>; Thu, 17 Dec 2026 16:21:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797553297; x=1798158097;
- darn=lists.freedesktop.org; 
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=8PbdYpqzFT12jmfkHAZRqmxhjFatPuikHsCUngkati4=;
- b=oFjmU8MLZFqZGdOLhMQ0SHhLDCzM355+2waqRZ15bhVwpUfUC41wnVCn8lxShqQf9t
- reqcOupPTlSq9iy5PqK6jJt3Y2ytYd4/GjTFFB7XmPy06xrJ6f4aOy8iwtv1unyBLudl
- wYYOkv8Hrurq/62+pwFP2zmtvr4USFE1Igd5RY7ANa6hU0yajN+JF2vx5bBOo5iDlCtM
- KmJwY7leB0r6wIeHuYzmp+YQYK2Ks9uJcEHT2oqRslezDkz6numSRKRsXVlsuvZLNnMS
- zfjbajz2eZG4qtN85pHYK7XCrG+1Phvbi7SaEdtgjHVQpoTz8cBRvILU5nhBmFBQnYih
- +/8w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797553297; x=1798158097;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=8PbdYpqzFT12jmfkHAZRqmxhjFatPuikHsCUngkati4=;
- b=nwTsMcSFu9CIWS5QW25AbuhEZ9THwEG7OVppls7qipLbDHd7JDAecjR6iAB9HguMid
- Z607QA7Irb55D9AXh878m1OLtYidwQRB8LoBeQt9UfQ04D5HlwNtMHdVfHOmG59tn0cH
- +C4r5mJJyx5OP2nlMyqrrQWklGR7tfHYy5XbqhLmVbQhtdsxlbDHOeXHGMpx8p6ewei2
- W6HBrLdwW0MiZ6JZmzTNo8eD80lOScbb4NWXot3SWds2aElT7IGdoxyFFzs7WK5Pywz3
- beiov+qJxSuOGI2a+27vRTb6DPpmbkt5YB2bUYcWe9zLws0WaJAcVrZ8rlqGkm7VZwBs
- i6LA==
-X-Gm-Message-State: AB4q+uG7odwrzgrxqC8lbDSBzUZChBJOSBUnrQkahGA+jruihkZQKzDf
- foJVYH5LatIGgO9a1fpYTIuuKDK40awkRmOGImZJtFU6tE6rstRw3CI4kR7aMLVsfg==
-X-Gm-Gg: AZFdTZfiNvMwdHhkIMgIK55PULrIiBetRECpOqEPxXvz+AEOqRAIpgIPadUEaDvsJne
- yo6vwuByowTvE2H8+5B2kr+uPZUrNbhnJ+QyLfwKo4cJiKgp1TIg2H80jZMwstD0OFXqb8qyRf5
- Q+ZZ+jAzXphttYNSnVwEF1AVXV6QYV2m+Ni33g6TPpRUnCqny33tX/JUezsxgn4DHOWg+b1KKii
- MBz3FklUbnXgf/28iX1uAU6CyaNKE6JlT7yOE1VBgejORceI/eTeFYhfjtBvpUsApNT/2Xw9IRL
- up/wacM1upxYqRXRrzmkilzyFQ96WLvsgd6t5V0OJ/MGjjiiBEbngjcrfqn4Go6myFcdkYWpBwr
- SDIoZTfDn3+rRgKjEM+WQqOhC8q9NxcHnM2GI3eEOUQm/kI4a1kKamjqdgEJwq3cKVIXFzHRV0y
- BN1I2o0J76eVktuV/n5xexq925qQhyqLOxC64uO9cPHOQG6xLjDvRNw/y54e25Zp6ht/0SiJUM2
- ozsEwE7L2BaU333DTlvNDxaz9zoG+WuzoFnBuB/COPaLdb93yOjsFlW9Dkt+QTQlDYtVYeZqBxa
- CRoy/MMmdOlrVzh2lZsIHRtQ5O72lChQuAP/LowGlV9q1V04Uw+3sbpePBc8T4kVPWC5R95OjvA
- IpLDxUGyH58ny
-X-Received: by 2002:a17:903:38c5:b0:2f1:b890:506e with SMTP id
- d9443c01a7336-2f56cffab20mr249065ad.21.1797553296242; 
- Thu, 17 Dec 2026 16:21:36 -0800 (PST)
-Received: from google.com (176.13.105.34.bc.googleusercontent.com.
- [34.105.13.176]) by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b9893b2baasm853756a91.1.2026.12.17.16.21.35
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 17 Dec 2026 16:21:35 -0800 (PST)
-Date: Thu, 17 Dec 2026 16:21:30 -0800
-From: Vipin Sharma <vipinsh@google.com>
-To: David Matlack <dmatlack@google.com>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
- linux-pci@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
- linux-scsi@vger.kernel.org, 
- liveupdate@lists.linux.dev, Alexander Graf <graf@amazon.com>, 
- Alex Deucher <alexander.deucher@amd.com>, Alex Williamson <alex@shazbot.org>, 
- Bjorn Helgaas <bhelgaas@google.com>,
- Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>, 
- David Airlie <airlied@gmail.com>,
- "James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, 
- Jason Gunthorpe <jgg@nvidia.com>, Jonathan Corbet <corbet@lwn.net>, 
- Josh Hilke <jrhilke@google.com>, Kenneth Feng <kenneth.feng@amd.com>, 
- Lukas Wunner <lukas@wunner.de>, "Martin K. Petersen" <mkp@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Oliver O'Halloran <oohall@gmail.com>, 
- Pasha Tatashin <pasha.tatashin@soleen.com>,
- Pasha Tatashin <tatashin@kernel.org>, 
- Pratyush Yadav <pratyush@kernel.org>, Randy Dunlap <rdunlap@infradead.org>, 
- Samiullah Khawaja <skhawaja@google.com>, Shuah Khan <skhan@linuxfoundation.org>,
- Simona Vetter <simona@ffwll.ch>, Sourabh Jain <sourabhjain@linux.ibm.com>
-Subject: Re: [PATCH v3 01/20] scsi: stex: Don't use
- pci_dev.saved_config_space as a scratch buffer
-Message-ID: <20261218001952.GA3725165.vipinsh@google.com>
-References: <20261215215406.985352-1-dmatlack@google.com>
- <20261215215406.985352-2-dmatlack@google.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id E30581134D4;
+	Fri, 18 Dec 2026 09:08:58 +0000 (UTC)
+Received: from mail-43171.protonmail.ch (mail-43171.protonmail.ch
+ [185.70.43.171])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B2B2F10E33D
+ for <amd-gfx@lists.freedesktop.org>; Thu, 17 Dec 2026 20:27:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=verwilst.be;
+ s=protonmail3; t=1797539260; x=1797798460;
+ bh=qEEaDuQOShuXMYKoIt60wXkFXGBAyI9YNFc3ak+85yI=;
+ h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:From:To:
+ Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+ b=qkKjmwngjm0EGwSBy5PqZiXHbnOCrcOOO8ogQpN8nYpkiPVPolNL9xfpH7P39DN89
+ r3quS7ArNJsIVbepYjD19EEsOD7lfpn0IgN/Mf24GQ5kBa+9jU9zA7GVhPN0X+OjTG
+ Lv5hednxalVfyiVn5Zn9n+Df53XVB1JyIkd//LWS94NW+mDnfzseBcO+CdX+FGDWKJ
+ KgJywTZdYfkI6SF4pLOj1nO4LoFIKNubAknLMqqPWDCfPq0rP8sYtOpVKKA0ncxFfI
+ jrKtQquatdmnf1wQcii1v6U7uOChXxeDTjND5oABL0r0PuBwmmshsdvOj/pNKUqMAe
+ IZkq67sGx6GxA==
+X-Pm-Submission-Id: 4jr2Qd1x5bz2ScNj
+From: Bart Verwilst <bart@verwilst.be>
+To: amd-gfx@lists.freedesktop.org
+Cc: harry.wentland@amd.com, sunpeng.li@amd.com, siqueira@igalia.com,
+ alexander.deucher@amd.com, Wayne.Lin@amd.com
+Subject: [PATCH v4 1/2] drm/amd/display: don't release an MST payload that
+ holds no time slots
+Date: Thu, 17 Dec 2026 21:26:43 +0100
+Message-ID: <20261217202644.10361-2-bart@verwilst.be>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261217202644.10361-1-bart@verwilst.be>
+References: <20261217202644.10361-1-bart@verwilst.be>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215215406.985352-2-dmatlack@google.com>
+Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Fri, 18 Dec 2026 09:08:53 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -105,67 +48,81 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,FSL_HELO_FAKE,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_IN_DEF_DKIM_WL
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 15, 2026 at 09:53:47PM +0000, David Matlack wrote:
-> Save the configuration space header in a local buffer around the
-> secondary bus reset in stex_hard_reset(), instead of in
-> pci_dev.saved_config_space.
-> 
-> saved_config_space holds the header that the PCI core saved with
-> pci_save_state() and restores with pci_restore_state().
-> stex_hard_reset() only needs somewhere to keep the header while the bus
-> is reset, but borrowing saved_config_space overwrites the PCI core's
-> saved copy and ties the driver to a field that the PCI core is about to
-> replace.
-> 
-> The device sees the same configuration accesses as before.
-> 
-> Signed-off-by: David Matlack <dmatlack@google.com>
-> ---
->  drivers/scsi/stex.c | 11 +++++------
->  1 file changed, 5 insertions(+), 6 deletions(-)
-> 
-> diff --git a/drivers/scsi/stex.c b/drivers/scsi/stex.c
-> index d4899816f7dc..7f14eeab6d18 100644
-> --- a/drivers/scsi/stex.c
-> +++ b/drivers/scsi/stex.c
-> @@ -1306,14 +1306,14 @@ static int stex_abort(struct scsi_cmnd *cmd)
->  
->  static void stex_hard_reset(struct st_hba *hba)
->  {
-> +	u32 config[PCI_STD_HEADER_SIZEOF / sizeof(u32)];
->  	struct pci_bus *bus;
->  	int i;
->  	u16 pci_cmd;
->  	u8 pci_bctl;
->  
-> -	for (i = 0; i < 16; i++)
-> -		pci_read_config_dword(hba->pdev, i * 4,
-> -			&hba->pdev->saved_config_space[i]);
-> +	for (i = 0; i < ARRAY_SIZE(config); i++)
-> +		pci_read_config_dword(hba->pdev, i * 4, &config[i]);
->  
->  	/* Reset secondary bus. Our controller(MU/ATU) is the only device on
->  	   secondary bus. Consult Intel 80331/3 developer's manual for detail */
-> @@ -1338,9 +1338,8 @@ static void stex_hard_reset(struct st_hba *hba)
->  	}
->  
->  	ssleep(5);
-> -	for (i = 0; i < 16; i++)
-> -		pci_write_config_dword(hba->pdev, i * 4,
-> -			hba->pdev->saved_config_space[i]);
-> +	for (i = 0; i < ARRAY_SIZE(config); i++)
-> +		pci_write_config_dword(hba->pdev, i * 4, config[i]);
->  }
->  
->  static int stex_yos_reset(struct st_hba *hba)
+dm_helpers_dp_mst_update_mst_mgr_for_deallocation() calls
+drm_dp_remove_payload_part2() unconditionally. That function decrements
+payload_count and moves next_start_slot back by the payload's time
+slots. If the payload was never added with drm_dp_add_payload_part1(),
+or was already released, both counters underflow. Every payload
+allocated afterwards then starts at a bogus slot and ACT never
+completes.
 
-Reviewed-by: Vipin Sharma <vipinsh@google.com>
+This can happen when the same stream is disabled twice, e.g. first by
+link_set_all_streams_dpms_off_for_link() during a destructive link
+verification and then again when userspace disables its CRTC, or when
+the stream enable was aborted before its payload was allocated.
+
+drm_dp_add_payload_part1() sets vc_start_slot and
+drm_dp_remove_payload_part2() resets it to -1, so a negative
+vc_start_slot means there is nothing to release. Skip the time slot
+accounting in that case, but still drop the port reference of a deleted
+payload and mark it unallocated, as drm_dp_remove_payload_part2() would.
+
+Fixes: 83a79dd6f4fb ("drm/amd/display: adjust flow for deallocation mst payload")
+Signed-off-by: Bart Verwilst <bart@verwilst.be>
+---
+ .../amd/display/amdgpu_dm/amdgpu_dm_helpers.c | 31 +++++++++++++++++--
+ 1 file changed, 28 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_helpers.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_helpers.c
+index 2bab812..bbde75c 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_helpers.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_helpers.c
+@@ -562,10 +562,35 @@ void dm_helpers_dp_mst_update_mst_mgr_for_deallocation(
+ 	mst_mgr = &aconnector->mst_root->mst_mgr;
+ 	mst_state = to_drm_dp_mst_topology_state(mst_mgr->base.state);
+ 	new_payload = drm_atomic_get_mst_payload_state(mst_state, aconnector->mst_output_port);
+-	dm_helpers_construct_old_payload(mst_mgr, mst_state,
+-					 new_payload, &old_payload);
++	if (!new_payload)
++		return;
+ 
+-	drm_dp_remove_payload_part2(mst_mgr, mst_state, &old_payload, new_payload);
++	/*
++	 * Only a payload that went through drm_dp_add_payload_part1() holds
++	 * time slots in the manager (vc_start_slot >= 0). Releasing a payload
++	 * that was never added, or releasing one twice, would underflow
++	 * payload_count and next_start_slot.
++	 */
++	if (new_payload->vc_start_slot >= 0) {
++		dm_helpers_construct_old_payload(mst_mgr, mst_state,
++						 new_payload, &old_payload);
++		drm_dp_remove_payload_part2(mst_mgr, mst_state, &old_payload,
++					    new_payload);
++	} else {
++		drm_dbg_kms(mst_mgr->dev,
++			    "MST payload for VCPI %d holds no time slots, nothing to release\n",
++			    new_payload->vcpi);
++		/*
++		 * Still do what drm_dp_remove_payload_part2() does apart from
++		 * the time slot accounting: drop the port reference of a
++		 * deleted payload, which drm_dp_mst_destroy_state() skips, and
++		 * mark the payload as unallocated.
++		 */
++		if (new_payload->delete)
++			drm_dp_mst_put_port_malloc(new_payload->port);
++		new_payload->payload_allocation_status =
++			DRM_DP_MST_PAYLOAD_ALLOCATION_NONE;
++	}
+ 
+ 	amdgpu_dm_set_mst_status(&aconnector->mst_status, set_flag, true);
+ 	amdgpu_dm_set_mst_status(&aconnector->mst_status, clr_flag, false);
+-- 
+2.56.1
 
