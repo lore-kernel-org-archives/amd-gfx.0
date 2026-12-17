@@ -2,97 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00370606A31D
-	for <amd-gfx@archiver.kernel.org>; Thu, 17 Dec 2026 16:52:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A66AA606A692
+	for <amd-gfx@archiver.kernel.org>; Thu, 17 Dec 2026 17:09:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=5KTJ61Pe
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BceaK3it
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9276D10EA76;
-	Thu, 17 Dec 2026 16:52:39 +0000 (UTC)
-Received: from SN4PR2101CU001.outbound.protection.outlook.com
- (mail-southcentralusazon11012009.outbound.protection.outlook.com
- [40.93.195.9])
- by gabe.freedesktop.org (Postfix) with ESMTPS id EECFA10EA76
- for <amd-gfx@lists.freedesktop.org>; Thu, 17 Dec 2026 16:52:33 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=WZj1CRqIwzMj7/ZUaBBW4GdyjnoJOefdDBEiw036Z1UxY8KXTSGP/em6vWnP/Cl7Y7zJzYw2Tp9MkR9RAlQkOD1vMRIw4Ie+V/v1d1fP87hGma+pvTP17/WOWb2eSR1ohz3HOc9vssdGoNY302uN1D3iB7AcCDyeU7YS0rsJwuMexIGeVvsN6dIVOdyGA3QBpfu7qPzFdKeuTgJwJvEU7Zxeoxiq4puZ+O1HFpl7oRQMW47tl39ffv0oD+OcTk8GhplYDQh5DnkVC3H0alGe670I3bPgXFZuEwLo77dli4sDkQmM1flC9KUbKnrVzGc2hU776Fuis54DE1oTzjjj1g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=jC/GyW7mo7tb3Xw4ZIFMZdf//C5Up7zBpesKn8i08XQ=;
- b=MJ7lCU8neeHoMkVsOrYJGBGXnOmAc8lGZDPn+Bo3gDTT8+wSlD6nw5XiRT92enaoZ2vNYAwx6GFOMB+agZ2UCIBah3OdvCmzRXi1si7c4jYuJXMv7nc3uBhLv9CPgcUHM4CyXQF/0XtAw8OuvCW3YcpsSVLfyMvgNVRqTXaC2BO4/ca/+vRvogfIvE857p8TmwvMRx5Ykhx0vJFGjxC8eh5QeTxIwMaqQiUE41gD9cmqrHrCUTVPQ7sRDv3BJxPInBGoMzubXG8cv0/Pk36N0qFqNhOJy0nruFU3PpZD4yDSJk2urKJjAAm6b1g/R5I0d83NaV5mwWWpExtsgoGdMA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
- dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
- header.from=amd.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=jC/GyW7mo7tb3Xw4ZIFMZdf//C5Up7zBpesKn8i08XQ=;
- b=5KTJ61PevleLRq4e6BVfiWcepa6xO3PGiJfi7ecGXSSy65fWdDOjuBnnzb3gu2UC08H+WSPaFnVEYZ9AaCjU6MOOYu7KWV5oO68z0sjl27EuF+0noe5hJa4H6WPSywrCDn25Qwf/8PQMbLE6H0b/TsPDXSq5NQniZkn7x+9NkL4=
-Received: from BN9PR03CA0789.namprd03.prod.outlook.com (2603:10b6:408:13f::14)
- by SA3PR12MB7999.namprd12.prod.outlook.com (2603:10b6:806:312::19)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Thu, 17 Dec
- 2026 16:52:24 +0000
-Received: from BN1PEPF00018072.namprd04.prod.outlook.com
- (2603:10b6:408:13f:cafe::6b) by BN9PR03CA0789.outlook.office365.com
- (2603:10b6:408:13f::14) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Thu,
- 17 Dec 2026 16:52:23 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com;
- dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
-Received: from satlexmb10.amd.com (165.204.84.17) by
- BN1PEPF00018072.mail.protection.outlook.com (10.167.245.200) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Thu, 17 Dec 2026 16:52:23 +0000
-Received: from MKM-L1-THONTHA7.amd.com (10.180.168.240) by satlexmb10.amd.com
- (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 17 Dec
- 2026 10:52:23 -0600
-From: Thong Thai <thong.thai@amd.com>
-To: <amd-gfx@lists.freedesktop.org>
-CC: Thong Thai <thong.thai@amd.com>
-Subject: [PATCH] drm/amdgpu: give JPEG decode rings their own VM invalidation
- engine
-Date: Thu, 17 Dec 2026 11:52:03 -0500
-Message-ID: <20261217165209.1686-1-thong.thai@amd.com>
-X-Mailer: git-send-email 2.47.0.windows.2
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3B9DC10E909;
+	Thu, 17 Dec 2026 17:09:06 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9FE6C10E909
+ for <amd-gfx@lists.freedesktop.org>; Thu, 17 Dec 2026 17:08:59 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 5BAB6400E6;
+ Thu, 17 Dec 2026 17:08:59 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CFF01F000DB;
+ Thu, 17 Dec 2026 17:08:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797527339;
+ bh=0GuNqWbvZ5/g1xXKPDp159zSw/gDblPOwcFpm5RJxxE=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=BceaK3itpMUyDbNELtfdQOdsuMsB5wPjEfg40ZuPGbpNsl4PXq4TtAiBflK1hfAT5
+ XqHCobbjXxRkVv/sAxIbQaS4LaSFUAXU0QvOtSjVARdCWWpViM2VcCgYQzZ5Vp4piR
+ lRxoYpqCs/CdmtVcahSMc7GqM6EOoH9uglJJkTnKiLAKLQUJx8KIayY+n2u/4TNy3d
+ CwmyqhR4CSidqTuMlHxK4toxQqb9wQqZtDYOEYd//Rr/aQGHBXgtjDclV3dve+o9BL
+ mF9BKOAfQ9L12Qa5kXs4suaQJGC3mxgbFeKDG5B2aE2yvRpYOd/8cLssPsIVixResH
+ WcRTdN1/AvcqA==
+Message-ID: <sashiko-outbox-275736@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] drm/amdgpu: give JPEG decode rings their own VM
+ invalidation engine
+To: "Thong Thai" <thong.thai@amd.com>, amd-gfx@lists.freedesktop.org
+In-Reply-To: <20261217165209.1686-1-thong.thai@amd.com>
+References: <20261217165209.1686-1-thong.thai@amd.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb10.amd.com
- (10.181.42.219)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN1PEPF00018072:EE_|SA3PR12MB7999:EE_
-X-MS-Office365-Filtering-Correlation-Id: 3f9b2bf0-5a38-4889-2476-08df5c5e1fa2
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|36860700016|82310400026|23010399003|1800799024|376014|18002099003|261028144727099003|10067099003|261022105027099003|261026121527099003|261021123027099003|261021121427099003|261026140227099003|261102123227099003|261009223027099003|11063799006|56012099006;
-X-Microsoft-Antispam-Message-Info: rw7nthzRYOCo1CiILQigRTa+nw92suhkRDEZuUSS5NbzIfKeC2iQspvjV8I62txNGKMTus3ZnYJjYl7NQt57mo5g2T0M438HUDtNJyRvV/8ibxlVSoYXY9dFh5A5miAbyVxXSWiN5/4zrzYLdMJYMLtzpr7q4pXkHSBQmHXB8ipgfLZzAVsYU5cYMnV0fkKNwrBvkJPu1y2bF5KI8gvkHyL9nHwBnklgrA9VnYcfQVlforLWyOfS5Plm4FqoASz7L4iAzKuTwWXcyZohjHEpak6qzt96WBAbcF93EDmgKwYNzamwxGYNqXEQLbTFZbqdECDl70TNlKKomnnnTtB9rR30uYmv7mhUKdgVHu41lIgL1VAjlIGMux3YcEHuDYJdQXeGIAq1nat7OSFiwnoV9wa7qtUf6lFQlOqOjE+W5o/5fmHep9zLP2W7iELa297UVfzWgrGyKzOYPJtGkrbPJNPOSIDYAJ+rHM2Mdg2hgGwH/sBFZV7IK+spjVafOISDJDwn9rr6suC4yp7+sbQSE9k3tByvGwWgJQm/Rq2tAfWiD6kCWgxIcvBeW76HqufefD6KYxoq7VUAfMQTwcQ/Lwew6BU+pYgJbVuPqI67DdSNvsAKxqW6R+kLjgttCghT4e2iIkbT9dVXOzx3lymQ5qcqUvxKWluybWIuv5L4u51DifGw+Snsy8V+1qqFTWyL4SxnGxftF/g2I8Y7qjF1gA==
-X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:satlexmb10.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(36860700016)(82310400026)(23010399003)(1800799024)(376014)(18002099003)(261028144727099003)(10067099003)(261022105027099003)(261026121527099003)(261021123027099003)(261021121427099003)(261026140227099003)(261102123227099003)(261009223027099003)(11063799006)(56012099006);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: vetpXawkLyJ5NcNDok0Xv44mKB/1HZa4gZ7U/MJAzb5JY8DXzWILXfFDTq9Op4ZmNJ0xGDZPg6Tk9MZWq8RRQrwBI9gGfxb1m5IpWOxfUJYJ4N1vdGpVDR10FvUvrhKbK493/gKK4tbGXtbRQqPUsIK9D6CJKn5H1CmVTNQ2JoqVT4mxAfyPepoJRRIm52szNgWDVy2/3tGzGGKTx6DTXgsBnzBh6kYOj5gbUsFR9KS9dbiqTzyA0kWGzMw9EMf9HrIHQoAT/CNjTsrotgYbxufjpYtL9wG1sJSxm4DZH+SRlgPqd3RbUNLpO0UzVfEIPuH2zrjdg2Em9dF+j1gbYneMyvt1hLHSDo8GkFIso/Ug3zzgJjgMsQBr7Tttu05WIqre1fDVzCMX3jDI9IecYIUEIdY+oOV/OfhMWTb+JJm9ZYjEcgD1I+nej8Tu1nd1
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 16:52:23.6855 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3f9b2bf0-5a38-4889-2476-08df5c5e1fa2
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
- Helo=[satlexmb10.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: BN1PEPF00018072.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA3PR12MB7999
+Date: Thu, 17 Dec 2026 17:08:58 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -102,114 +48,93 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-JPEG decode rings in an instance share the VM invalidation engine
-assigned to the first ring. On hardware that does not serialize
-invalidation requests with the MMHUB semaphore, concurrent requests can
-overlap on the same REQ/ACK registers. A decoder may proceed after an
-ACK before its own invalidation has completed, then use stale VM
-translations. This can leave the decoder waiting indefinitely and the
-job unfinished.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] drm/amdgpu: JPEG VM inv eng guard misses JPEG 4.0.3 and SR-IOV
+  VF
+- [Low] drm/amdgpu: outdated kernel-doc on shared JPEG VM inv eng
+  helpers
+--
 
-After allocating engines to other rings, assign available engines to
-the remaining JPEG decode rings. Allocate them pipe-by-pipe across
-instances sharing a hub, rather than consuming them in ring-registration
-order. This distributes the spare engines more evenly. If none are left,
-the rings retain the existing sharing behavior.
+commit 2a41a36fdaf1ef063cedd09a14f6aa89888b6915
+Author: Thong Thai <thong.thai@amd.com>
 
-v2: Assign left over invalidation engines only to MI355X JPEG
-    Assign invalidation engines pipe-by-pipe
+drm/amdgpu: give JPEG decode rings their own VM invalidation engine
 
-Fixes: 5bdae605d039 ("drm/amdgpu: Jpeg uses shard VM invalidation engine")
-Assisted-by: Cursor
-Signed-off-by: Thong Thai <thong.thai@amd.com>
----
- drivers/gpu/drm/amd/amdgpu/amdgpu_gmc.c | 54 +++++++++++++++++++++++--
- 1 file changed, 51 insertions(+), 3 deletions(-)
+This commit adds a second pass in amdgpu_gmc_allocate_vm_inv_eng() to assign
+leftover VM invalidation engines pipe-by-pipe to secondary JPEG decode rings
+on multi-AID JPEG 5.0.1 devices.
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_gmc.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_gmc.c
-index 7c05545063346..e00400da39ec7 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_gmc.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_gmc.c
-@@ -639,6 +639,49 @@ int amdgpu_gmc_ras_sw_init(struct amdgpu_device *adev)
- 	 */
- #define AMDGPU_VMHUB_INV_ENG_BITMAP		0x1FFF3
- 
-+/**
-+ * amdgpu_gmc_alloc_jpeg_inv_eng - give JPEG decode rings an engine of their own
-+ * 
-+ * @adev: amdgpu device
-+ * @vm_inv_engs: per hub bitmap of the VM invalidation engines still free
-+ * 
-+ * Hand out the engines that are left once every other ring has one. A ring that
-+ * finds none keeps sharing the engine of the first ring of its instance.
-+ * Visit each pipe across instances before moving to the next pipe, so instances
-+ * sharing a hub get a more even share of the remaining engines.
-+ */
-+static void amdgpu_gmc_alloc_jpeg_inv_eng(struct amdgpu_device *adev,
-+					  unsigned int *vm_inv_engs)
-+{
-+	struct amdgpu_ring *ring;
-+	unsigned int i, pipe, vmhub, inv_eng;
-+
-+	for (pipe = 1; pipe < adev->jpeg.num_jpeg_rings; ++pipe) {
-+		for (i = 0; i < adev->num_rings; ++i) {
-+			ring = adev->rings[i];
-+			vmhub = ring->vm_hub;
-+
-+			if (ring->pipe != pipe ||
-+			    !amdgpu_jpeg_is_shared_inv_eng(adev, ring))
-+				continue;
-+
-+			inv_eng = ffs(vm_inv_engs[vmhub]);
-+			if (!inv_eng) {
-+				dev_info(adev->dev,
-+					"ring %s has no separate VM inv eng; sharing eng %u on hub %u\n",
-+					 ring->name, ring->vm_inv_eng, vmhub);
-+				continue;
-+			}
-+
-+			ring->vm_inv_eng = inv_eng - 1;
-+			vm_inv_engs[vmhub] &= ~(1 << ring->vm_inv_eng);
-+
-+			dev_info(adev->dev, "ring %s uses VM inv eng %u on hub %u\n",
-+				 ring->name, ring->vm_inv_eng, ring->vm_hub);
-+		}
-+	}
-+}
-+
- int amdgpu_gmc_allocate_vm_inv_eng(struct amdgpu_device *adev)
- {
- 	struct amdgpu_ring *ring;
-@@ -704,13 +747,18 @@ int amdgpu_gmc_allocate_vm_inv_eng(struct amdgpu_device *adev)
- 			continue;
- 		}
- 
--		/* All decode rings within one JPEG instance share one VM
--		 * invalidation engine (no-op unless ring is a JPEG instance's
--		 * first ring).
-+		/* Each JPEG instance's decode rings initially share the first
-+		 * ring's VM invalidation engine. amdgpu_gmc_alloc_jpeg_inv_eng()
-+		 * assigns separate engines when available.
- 		 */
- 		amdgpu_jpeg_set_shared_inv_eng(adev, ring);
- 	}
- 
-+	/* Give JPEG rings their own engine only where flushes are not serialized by the semaphore */
-+	if (amdgpu_ip_version(adev, JPEG_HWIP, 0) == IP_VERSION(5, 0, 1) &&
-+	    amdgpu_is_multi_aid(adev))
-+		amdgpu_gmc_alloc_jpeg_inv_eng(adev, vm_inv_engs);
-+
- 	return 0;
- }
- 
--- 
-2.47.0.windows.2
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_gmc.c b/drivers/gpu/drm/am=
+d/amdgpu/amdgpu_gmc.c
+> index c3732a61f1c90..b40333f7564fa 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_gmc.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_gmc.c
 
+[ ... ]
+
+> @@ -705,13 +748,18 @@ int amdgpu_gmc_allocate_vm_inv_eng(struct amdgpu_de=
+vice *adev)
+>  			continue;
+>  		}
+> =20
+> -		/* All decode rings within one JPEG instance share one VM
+> -		 * invalidation engine (no-op unless ring is a JPEG instance's
+> -		 * first ring).
+> +		/* Each JPEG instance's decode rings initially share the first
+> +		 * ring's VM invalidation engine. amdgpu_gmc_alloc_jpeg_inv_eng()
+> +		 * assigns separate engines when available.
+>  		 */
+>  		amdgpu_jpeg_set_shared_inv_eng(adev, ring);
+>  	}
+
+[Severity: Low]
+Should the kernel-doc on amdgpu_jpeg_is_shared_inv_eng() and
+amdgpu_jpeg_set_shared_inv_eng() in amdgpu_jpeg.c be updated to match?
+
+Those comments still state unconditionally that all decode rings in a JPEG
+instance share a single VM invalidation engine instead of consuming one per
+ring, which no longer holds once amdgpu_gmc_alloc_jpeg_inv_eng() reassigns
+secondary pipes.
+
+> =20
+> +	/* Give JPEG rings their own engine only where flushes are not serializ=
+ed by the semaphore */
+> +	if (amdgpu_ip_version(adev, JPEG_HWIP, 0) =3D=3D IP_VERSION(5, 0, 1) &&
+> +	    amdgpu_is_multi_aid(adev))
+> +		amdgpu_gmc_alloc_jpeg_inv_eng(adev, vm_inv_engs);
+
+[Severity: High]
+Does restricting this check to IP_VERSION(5, 0, 1) leave JPEG 4.0.3 and
+SR-IOV VF JPEG 5.0.2 sharing an unserialized VM invalidation engine?
+
+On multi-AID JPEG 4.0.3 (GC 9.4.3/9.4.4), gmc_v9_0_use_invalidate_semaphore=
+()
+returns false and mmhub_v1_8_init() does not set hub->vm_inv_eng0_sem.  Each
+AID MMHUB has 15 engines for 4 SDMA, 1 VCN, and 8 JPEG rings, yet pipes 1..7
+stay on pipe 0's unserialized engine while 10 spare engines sit unused.
+
+On JPEG 5.0.2 (GC 12.1.0), gmc_v12_1_use_invalidate_semaphore() also returns
+false under SR-IOV VF, leaving its 10 decode rings per instance unserialize=
+d.
+With MES and uni-MES reserving engines 5 and 6, only 13 engines remain per
+AID MMHUB for 2 VCN and 20 JPEG rings, so fallback sharing is unsafe there.
+
+Concurrent JPEG decode jobs can overlap on the same REQ/ACK registers, lett=
+ing
+a ring see another ring's ACK early and run with stale TLB entries or hang.
+Should engine sharing depend on whether the MMHUB uses the invalidation
+semaphore rather than hardcoding IP_VERSION(5, 0, 1)?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217165209.1686=
+-1-thong.thai@amd.com?part=3D1
