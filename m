@@ -2,41 +2,150 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98533606A32E
-	for <amd-gfx@archiver.kernel.org>; Fri, 18 Dec 2026 09:09:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6743A606A32E
+	for <amd-gfx@archiver.kernel.org>; Fri, 18 Dec 2026 09:09:07 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=PGgwASWE
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E30581134D4;
-	Fri, 18 Dec 2026 09:08:58 +0000 (UTC)
-Received: from mail-43171.protonmail.ch (mail-43171.protonmail.ch
- [185.70.43.171])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B2B2F10E33D
- for <amd-gfx@lists.freedesktop.org>; Thu, 17 Dec 2026 20:27:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=verwilst.be;
- s=protonmail3; t=1797539260; x=1797798460;
- bh=qEEaDuQOShuXMYKoIt60wXkFXGBAyI9YNFc3ak+85yI=;
- h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:From:To:
- Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
- b=qkKjmwngjm0EGwSBy5PqZiXHbnOCrcOOO8ogQpN8nYpkiPVPolNL9xfpH7P39DN89
- r3quS7ArNJsIVbepYjD19EEsOD7lfpn0IgN/Mf24GQ5kBa+9jU9zA7GVhPN0X+OjTG
- Lv5hednxalVfyiVn5Zn9n+Df53XVB1JyIkd//LWS94NW+mDnfzseBcO+CdX+FGDWKJ
- KgJywTZdYfkI6SF4pLOj1nO4LoFIKNubAknLMqqPWDCfPq0rP8sYtOpVKKA0ncxFfI
- jrKtQquatdmnf1wQcii1v6U7uOChXxeDTjND5oABL0r0PuBwmmshsdvOj/pNKUqMAe
- IZkq67sGx6GxA==
-X-Pm-Submission-Id: 4jr2Qd1x5bz2ScNj
-From: Bart Verwilst <bart@verwilst.be>
-To: amd-gfx@lists.freedesktop.org
-Cc: harry.wentland@amd.com, sunpeng.li@amd.com, siqueira@igalia.com,
- alexander.deucher@amd.com, Wayne.Lin@amd.com
-Subject: [PATCH v4 1/2] drm/amd/display: don't release an MST payload that
- holds no time slots
-Date: Thu, 17 Dec 2026 21:26:43 +0100
-Message-ID: <20261217202644.10361-2-bart@verwilst.be>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261217202644.10361-1-bart@verwilst.be>
-References: <20261217202644.10361-1-bart@verwilst.be>
+	by gabe.freedesktop.org (Postfix) with ESMTP id EB6DD1134D8;
+	Fri, 18 Dec 2026 09:09:01 +0000 (UTC)
+Received: from CY3PR05CU001.outbound.protection.outlook.com
+ (mail-westcentralusazon11013007.outbound.protection.outlook.com
+ [40.93.201.7])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DFED9113428;
+ Thu, 17 Dec 2026 22:06:12 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=uYep+hBGO0kxxieUQJeqiq2QB/9CfJ+zuPcbWA7NfAt9ocLOfzqJPP2P1lGGqliOyFhrKOxJuNLORZaB/G6e4/Zfv6Fbr4VcersjpzsI5pDHcmc2RTzJpRt0kS1TKpNuW0f5pZnEzszLkHTOlP3N5G0eNjMQGVJqJywwOra8w5n1wWzJQqMl1hneFFnGnJKU91qFx6KHtBRNYzZIyWMgJ03v1bFwi/ZcBF6yf0lU8+0jAZpKjgXR0Fzkj3mAaVjvzbktU16LqU2OgS5GvUgQsi8HzRII6loOYa52vJilNw6iyMD36U1e1pEphlMpPXI6P+Y8uJwICqHq5wOVzOz28w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=uZ1mENGF38jjcsHs1AtVjLJ5EsjxUpSn9ZX4LMDWAlc=;
+ b=T5vHlY8aTWBVfNj33wtaOtALJdKboXI7ZMgAush3EHwmKI70ksfkHJPRwRfoqGTvEKMFSN4Y2Iiljcz6dIXVKVyQQhIP6TqSxYhvf52LZeeKUFxJfXD2t/xpAoxZc9inKOt6K8JsMlm2PUIDdBx9i2OGZN4afFaq14KfoFxN/dX0vRrsJnlvPdnM+vyDVxy2d46cFaPB7hOiPQ5kg8ciz6iJOOLb/ulWBRQq3imhhJA8qtMN4oY/izMhnT5xDZgZY7pRRR9FOgnP3HmtQ7cMUWxiOdGrUeIb7ojaRZP0Wnlu+KF9/s8EDWH8lOVU7GS22OE8aonYnlxB0KOEDjcVaw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=uZ1mENGF38jjcsHs1AtVjLJ5EsjxUpSn9ZX4LMDWAlc=;
+ b=PGgwASWEtwpSYoX5Faiur6AutYyWoQuaIXW7UX6+ZcqTxhFjnwqLHbtCkA+KKrhK+5g1zLK1hG7KKCaDcPttxnBUs3YtyPUSxdXtiN7ZnM88vpBWO5xvXy+PqHrL4jYfezEBAP8jLRqNDy4NbqZN4/0Ha3qOS7yfrw8CYZB1/w+oZQCIdprJtayQNZ2Un/g5YPRMGIEFznJ+OdNTTUCKHWJiwZznh/wQWdXENO05D/5zC4S0PzRcARoB8D/V4Et3RmkGf0rKuVSAwpYAAAomKRSAkd9VCj+U/kQhpcwEFbbhOoW2WI33sfE+QyR9j946v7yVU3iQAlrjEvEISvC/BA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from IA0PR12MB8374.namprd12.prod.outlook.com (2603:10b6:208:40e::7)
+ by SN7PR12MB7156.namprd12.prod.outlook.com (2603:10b6:806:2a7::10)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Thu, 17 Dec
+ 2026 22:06:00 +0000
+Received: from IA0PR12MB8374.namprd12.prod.outlook.com
+ ([fe80::d85f:4c87:ae84:3f16]) by IA0PR12MB8374.namprd12.prod.outlook.com
+ ([fe80::d85f:4c87:ae84:3f16%4]) with mapi id 15.21.0731.005; Thu, 17 Dec 2026
+ 22:06:00 +0000
+From: Zi Yan <ziy@nvidia.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+ David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
+ Michal Hocko <mhocko@suse.com>, Johannes Weiner <hannes@cmpxchg.org>,
+ Matthew Wilcox <willy@infradead.org>, Hugh Dickins <hughd@google.com>,
+ Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ Alistair Popple <apopple@nvidia.com>, Balbir Singh <balbirs@nvidia.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>, Barry Song <baohua@kernel.org>,
+ Brendan Jackman <brendan.jackman@linux.dev>,
+ Byungchul Park <byungchul@sk.com>, Dev Jain <dev.jain@arm.com>,
+ Gregory Price <gourry@gourry.net>, Harry Yoo <harry@kernel.org>,
+ Jann Horn <jannh@google.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Kiryl Shutsemau <kas@kernel.org>, Lance Yang <lance.yang@linux.dev>,
+ Matthew Brost <matthew.brost@intel.com>, Nico Pache <nico.pache@linux.dev>,
+ Pedro Falcato <pfalcato@suse.de>, Rakie Kim <rakie.kim@sk.com>,
+ Rik van Riel <riel@surriel.com>, Ryan Roberts <ryan.roberts@arm.com>,
+ Usama Arif <usama.arif@linux.dev>, Ying Huang <ying.huang@linux.alibaba.com>, 
+ linux-mm@kvack.org, kexec@lists.infradead.org,
+ dri-devel@lists.freedesktop.org, kvm@vger.kernel.org,
+ amd-gfx@lists.freedesktop.org, linux-cxl@vger.kernel.org,
+ nvdimm@lists.linux.dev, Dan Williams <djbw@kernel.org>,
+ Alexander Viro <viro@zeniv.linux.org.uk>,
+ Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
+ dsterba@suse.cz
+Subject: Re: [PATCH for 7.6 15/26] fs/dax: set PG_folio on a fsdax folio at
+ its initialization
+Date: Thu, 17 Dec 2026 17:05:57 -0500
+X-Mailer: MailMate (3.0r7038)
+Message-ID: <4389E36D-139F-48EC-9CC1-0A9AC40259B7@nvidia.com>
+In-Reply-To: <sashiko-outbox-276127@kernel.org>
+References: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
+ <20261216-add_pg_folio-v1-15-ee31b3b253a3@nvidia.com>
+ <sashiko-outbox-276127@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-MS-Reactions: disallow
+X-ClientProxiedBy: MN2PR22CA0007.namprd22.prod.outlook.com
+ (2603:10b6:208:238::12) To IA0PR12MB8374.namprd12.prod.outlook.com
+ (2603:10b6:208:40e::7)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: IA0PR12MB8374:EE_|SN7PR12MB7156:EE_
+X-MS-Office365-Filtering-Correlation-Id: 079437e3-2c02-44da-f9b1-08df5c89eeff
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|7416014|1800799024|366016|23010399003|376014|18002099003|22082099003|10067099003|261022105027099003|261022075727099003|261028144727099003|261026140227099003|261021123027099003|261021121427099003|261102123227099003|261009223027099003|6133799003|11063799006|4143699003|56012099006;
+X-Microsoft-Antispam-Message-Info: m2clTv3rvQNVnwMkScC3ms1yHYhY5mKJIJt6/GtzASyJgH4y3/PzUuu5UH4I361A5VzU/vp82Ke6Oos0o9agZCrtXIN+X/ja3GOKAGH+mDErO7Irp59HqglIG2X6jEREuay2Dqmy0cdXPfBDmOXTJDCfShjefwMd7gq3MsHJJXzTXrLo5n6w+ZYfsd79IwCt6G9RudewkkSCGksDvWQ4tsJeoNus1evIhkxm0TStVE/Ouxi6i1xQxpWErh51FxxAjDzdch5BBmMltvfbncQK6gCLAMWv3F6SZSmZGOrcx9tdSeA7xY1UCzqE+pt5MhG5k4k9nbGXv0e8BJqkSWaDRLtUxa2M+uBZdG6M0O5Mi+2sTLXRNVIGfXed+sYHeURjr5smCPUOvvstble7EgzY4M2GBHL0C1sn1TraHGwHNnoQ9HsVG5sGjnQDXlvaMX026hzKXU5Cpk92eOlyi94cOxkTbIaodDZelLwYVJJzomlmbNTMLKOzCB1/J64QUDhRg+1yMad1Ex0tpuKg4kb/Tl6mu3WwNP5WEQAYTm1S5BtBnXfi9XACbWP2xHaKd2yogudxAg9WG5afEDZdMXA2RPJXyElecjDu+T+hljOvZYeD0Hcdk9pbTKwGdYJx6tZOHzFGAP78JxFNUqU4vETkvX4U5DgAHrono54CGM4b20k=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:IA0PR12MB8374.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(7416014)(1800799024)(366016)(23010399003)(376014)(18002099003)(22082099003)(10067099003)(261022105027099003)(261022075727099003)(261028144727099003)(261026140227099003)(261021123027099003)(261021121427099003)(261102123227099003)(261009223027099003)(6133799003)(11063799006)(4143699003)(56012099006);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?K0tsTkpIaDUzYXFDRFpNTUFId2ljK0M1dlkwMFZUTXBZWVJLbVVoQlY3WUxh?=
+ =?utf-8?B?WTlGalNTU2ZqQ3JVNjUxcENvZ1NnZlVsMWJzcHhFYVJkMHgva1puMkpiVE5M?=
+ =?utf-8?B?Zjc1TUFBeW9UYU00bktJdlZKdkV5M0lTNHljejR1NytBM2FQNnJ2THpzMVhY?=
+ =?utf-8?B?V3FDOERuSDFXWmRnTTNFWStPR09NdEJQYzhMYVpidktXbWZodEVEMklXTHRF?=
+ =?utf-8?B?MkMycWMrd0V0MWhvVmFIdEVZV2JIcWN0RnNURGo2NXIzUFZWVjZyd0hKUEVH?=
+ =?utf-8?B?ZDNHZTN6UjdvMlZWSnpkZ0lweGR1elJVaFErQzAzM29YZVZ3TkhVRGJ3cDNQ?=
+ =?utf-8?B?RCtuWng1MUhMbzduOS9IQktTOHNRZmFpT2VWdUJ2NDArRVdWckhaajRPaXJY?=
+ =?utf-8?B?N2FIK1Z2cUFaSFhGWDdpck85MXdoakhBTkk0Ti9ZNW96Ym9XRzdpNU5FQjA0?=
+ =?utf-8?B?MTR5TzB0ci9WdlpnekpoeGNHSjRlZkRUS1lUYkY3YnB1ZDkwcjdFd3FvV3R1?=
+ =?utf-8?B?ajhrdm43UllIRkJoUUcxN05NN1VmNDB2OVBRWGw4MWZnUGFVUjJMWkY3eFgy?=
+ =?utf-8?B?Ri9ucDZmUzExeDhzS210S2RoVjVxVVM0RTEzTm5Zd3pqOUdvZnNlaHh0QTRI?=
+ =?utf-8?B?Yk8vU2Jza0ZzUVRod3k2NlZNOVhxaDBSNHpOSWd5QnhDbUtZNWNPSXE4Uksw?=
+ =?utf-8?B?VmNxRzV6cWNONUVvUjhGekhKK09FeDROemYzUW1zd3Y0ZEZ0bW9Fc1VrWWVp?=
+ =?utf-8?B?RUpUMEZPaGZ2bmJuM2gwZlhYbXNZcEZkY0JOSWxwVzhiTWRCVGhwQnRlaDhB?=
+ =?utf-8?B?VFhPYkZmeHN3VlA2Wks3bTYwd0EzaDg5SGM3TEQ2NENpNXlML011VmRYeXI1?=
+ =?utf-8?B?TUpDYS8rTy9Gbmp1MmlTckVJSXNhM21hSkIzY1ZDdGRZOUdzVjR1ZnhWN04w?=
+ =?utf-8?B?ejNDSWtTMk11TjljeDQySFlwdVNmQlhEbWlGZCtJQWlRVHBEMXAwcy95VjZS?=
+ =?utf-8?B?NDFLQXRuQ0poUEFoVEtZODRLK3o3ZVo0c0lLL20wVkc0eUlvWjZzbDMxcTU0?=
+ =?utf-8?B?eXVYRGdnV0xsQkZ4OGRVVFA2TE1mYmUvMlpzN3lvTkhJTTBHUmVMUWxkYkMx?=
+ =?utf-8?B?M3VRVlJEMjQydSs1N1JGWEtXK1M0WFJvT2NIZlN4M3Vuc3lBcElLZGZQOXBk?=
+ =?utf-8?B?UENaVVBJdWUvQ2RwNTQzRkhLb2ZMYkxxTnJhS2dvQ3NNTkJ3WTYxZjQ2Y1RU?=
+ =?utf-8?B?cEpsOSt0NnFyekprd3hDY2k5QXBrZjFzYWdVcTZVdlZoTXg2alJKVWFMZWtt?=
+ =?utf-8?B?SkRYVHdCZjh0c0dqa3JSbVRFc25WSE1Sd084bnlqRkJqd2NBcGgrdEJsQ1Vn?=
+ =?utf-8?B?TG9EOWNmTHNXVXZZOTNzOTBBTHNpZVQrNmFBaklUNld5MHVoc1pEMmo2Q1c0?=
+ =?utf-8?B?U1IxbnFEb2hLMEtVWkJtRVlrTW9xdEN4WjNid2lJcDFXNzFnU3pNNEVQSWJi?=
+ =?utf-8?B?WWdYaCtEUVpEeWxOdmRoM0hZZTYxakErMXZ0TnRSbUNpTUpiengwUWw5QnB1?=
+ =?utf-8?B?MHduMFExV1pzZldKNVhvS01Qb2hjT3hkcFU2MEZITlZjYTVUSjNMQnhrSGdL?=
+ =?utf-8?B?c3ZxMXMvenhERTA0enNwd0JPYkw4SDZwQkE5TVcwODIvM0tXaXZuayt2aUty?=
+ =?utf-8?B?SGRjNmNzR3VkSndGNy9SQTZ0NFZSTVg0REVFcFpQSjVwQXZlQmluQ1lqMHhJ?=
+ =?utf-8?B?ajFwWEk3NlZNMWtkVFpWaXYrK3NzY29kSE5uOUFBWFpvVU1ybTlOckdNdzB1?=
+ =?utf-8?B?WnN5Yi9DTUoyc2lpaGRoUW9PeGxCWFdwS0NFNFZKU0hSamhucFdyRWVuR2tv?=
+ =?utf-8?B?ZGlNdnlreVk0R2NQUXg1M1NYTitDeDNNQVhmTEJtNGxLVld5aS9hUWFqL01P?=
+ =?utf-8?B?M2RyZm8wT0RxVkw3ZVhQdkppTytCcVZVNUhhQlphNGNybU1SNzJmaFdjV2ZJ?=
+ =?utf-8?B?Q0ovVERTakxXM2tVc0FRVFViUzUzSk9hUFIyeWNGQktQQmhBQXdwNnJWRkZp?=
+ =?utf-8?B?QnFBTGVGTnZJT3BHZ01USVBNYmVydmpmZythQ3JMNkVnMk1SU29UU3ZXQm5C?=
+ =?utf-8?B?MjRrcElMR2xaNUluM2FUekFxcU55N0dLSVFETUxmZlpPRkhUR2dudy84eEtj?=
+ =?utf-8?B?SE8wcmxBMEZPSW5DYVR1WkkzN0NrSTlOaHhDZStjeG5HYlZ0RlJpclNjaUhG?=
+ =?utf-8?B?bXFYL3ZaUFZKc09mdzFuZjVzUzRESUQvMEM0OXZub3VvdmdGQnBKcmh5aGhR?=
+ =?utf-8?Q?66W+mEwy9h4QG9OwEe?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 079437e3-2c02-44da-f9b1-08df5c89eeff
+X-MS-Exchange-CrossTenant-AuthSource: IA0PR12MB8374.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 22:06:00.3348 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: SI78lryTrzbbN6yEyRwvfp3Wa7cPXyCatPNucwM/ECRiGyqyyVGIE9BNjwH0YyU0
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB7156
 X-Mailman-Approved-At: Fri, 18 Dec 2026 09:08:53 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -48,81 +157,108 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-dm_helpers_dp_mst_update_mst_mgr_for_deallocation() calls
-drm_dp_remove_payload_part2() unconditionally. That function decrements
-payload_count and moves next_start_slot back by the payload's time
-slots. If the payload was never added with drm_dp_add_payload_part1(),
-or was already released, both counters underflow. Every payload
-allocated afterwards then starts at a bogus slot and ACT never
-completes.
+On 17 Dec 2026, at 15:07, sashiko-bot@kernel.org wrote:
 
-This can happen when the same stream is disabled twice, e.g. first by
-link_set_all_streams_dpms_off_for_link() during a destructive link
-verification and then again when userspace disables its CRTC, or when
-the stream enable was aborted before its payload was allocated.
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [High] fs/dax: non-atomic __SetPageFolio() race in dax_folio_init() on
+>   shared extents
+> - [Medium] fs/dax: redundant O(2^order) PG_folio loop in
+>   dax_folio_init() under IRQ lock
+> --
+>
+> commit 33c3963b31864ec30da1c75d951a73d4947c7b17
+> Author: Zi Yan <ziy@nvidia.com>
+>
+> fs/dax: set PG_folio on a fsdax folio at its initialization
+>
+> This commit sets PG_folio on every struct page of an fsdax folio in
+> dax_folio_init(), skipping pages that already have PG_folio set.
+>
+>> diff --git a/fs/dax.c b/fs/dax.c
+>> index 9d161d7ef3ef7..03cbd995773ff 100644
+>> --- a/fs/dax.c
+>> +++ b/fs/dax.c
+>
+> [ ... ]
+>
+>> @@ -471,6 +472,19 @@ static void dax_folio_init(void *entry)
+>>  		prep_compound_page(&folio->page, order);
+>>  		WARN_ON_ONCE(folio_ref_count(folio));
+>>  	}
+>> +
+>> +	for (i =3D 0; i < (1 << order); i++) {
+>> +		struct page *page =3D folio_page(folio, i);
+>
+> [Severity: Medium]
+> Can this loop be avoided by setting PG_folio once during zone-device memm=
+ap
+> initialization instead of on every fault?
+>
+> dax_folio_init() runs inside dax_insert_entry() under xas_lock_irq(),
+> right after prep_compound_page() has already swept all tail pages.  This
+> adds a second pass over 512 to 8192 struct pages on every PMD
+> re-association, even though PG_folio is never cleared.
+>
+> All MEMORY_DEVICE_FS_DAX providers initialize their struct pages from a
+> template in memmap_init_zone_device_pages() outside any spinlock.  Settin=
+g
+> PG_folio there would remove this per-fault sweep under xas_lock_irq() and
+> keep idle fsdax pages consistent before and after their first fault.
 
-drm_dp_add_payload_part1() sets vc_start_slot and
-drm_dp_remove_payload_part2() resets it to -1, so a negative
-vc_start_slot means there is nothing to release. Skip the time slot
-accounting in that case, but still drop the port reference of a deleted
-payload and mark it unallocated, as drm_dp_remove_payload_part2() would.
+This is a good suggestion and can solve the issue below as well. Will
+switch to this one in the next version. Thanks.
 
-Fixes: 83a79dd6f4fb ("drm/amd/display: adjust flow for deallocation mst payload")
-Signed-off-by: Bart Verwilst <bart@verwilst.be>
----
- .../amd/display/amdgpu_dm/amdgpu_dm_helpers.c | 31 +++++++++++++++++--
- 1 file changed, 28 insertions(+), 3 deletions(-)
+>
+>> +		/*
+>> +		 * PG_folio is set at the first association.
+>> +		 * A page with PG_folio can be mapped through a disassociated
+>> +		 * entry, so skip the non-atomic set to avoid losing concurrent
+>> +		 * changes to the page flags.
+>> +		 */
+>> +		if (!PageFolio(page))
+>> +			__SetPageFolio(page);
+>> +	}
+>
+> [Severity: High]
+> Can non-atomic __SetPageFolio() here race on page->flags.f when two
+> reflinked files concurrently fault a shared fsdax extent?
+>
+> On XFS with DAX and reflink, xfs_dax_read_fault() holds only the per-inod=
+e
+> XFS_MMAPLOCK_SHARED, and dax_insert_entry() locks only the faulting
+> mapping's xarray.  Two concurrent read faults on different inodes sharing
+> a block hold disjoint locks and can both enter dax_folio_init():
+>
+> CPU0 (inode A)                    CPU1 (inode B)
+> xfs_dax_read_fault()              xfs_dax_read_fault()
+>   xfs_ilock(ip_A, ...)              xfs_ilock(ip_B, ...)
+>   ...                               ...
+>   dax_insert_entry()                dax_insert_entry()
+>     xas_lock_irq(xas_A)               xas_lock_irq(xas_B)
+>     dax_associate_entry(...)          dax_associate_entry(...)
+>       /* mapping =3D=3D NULL */             /* mapping =3D=3D NULL */
+>       dax_folio_init()                  dax_folio_init()
+>         prep_compound_page()              if (!PageFolio(head))
+>           __SetPageHead(head)               __SetPageFolio(head) <-- race
+>
+> Both __SetPageHead() and __SetPageFolio() perform non-atomic RMW updates =
+on
+> page->flags.f, so either PG_head or PG_folio can be lost.  A delayed
+> __SetPageFolio() can also clobber concurrent atomic flag updates such as
+> PG_dirty or PG_hwpoison once the other CPU maps the folio.
+>
+> --=20
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-add_pg_f=
+olio-v1-0-ee31b3b253a3@nvidia.com?part=3D15
 
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_helpers.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_helpers.c
-index 2bab812..bbde75c 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_helpers.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_helpers.c
-@@ -562,10 +562,35 @@ void dm_helpers_dp_mst_update_mst_mgr_for_deallocation(
- 	mst_mgr = &aconnector->mst_root->mst_mgr;
- 	mst_state = to_drm_dp_mst_topology_state(mst_mgr->base.state);
- 	new_payload = drm_atomic_get_mst_payload_state(mst_state, aconnector->mst_output_port);
--	dm_helpers_construct_old_payload(mst_mgr, mst_state,
--					 new_payload, &old_payload);
-+	if (!new_payload)
-+		return;
- 
--	drm_dp_remove_payload_part2(mst_mgr, mst_state, &old_payload, new_payload);
-+	/*
-+	 * Only a payload that went through drm_dp_add_payload_part1() holds
-+	 * time slots in the manager (vc_start_slot >= 0). Releasing a payload
-+	 * that was never added, or releasing one twice, would underflow
-+	 * payload_count and next_start_slot.
-+	 */
-+	if (new_payload->vc_start_slot >= 0) {
-+		dm_helpers_construct_old_payload(mst_mgr, mst_state,
-+						 new_payload, &old_payload);
-+		drm_dp_remove_payload_part2(mst_mgr, mst_state, &old_payload,
-+					    new_payload);
-+	} else {
-+		drm_dbg_kms(mst_mgr->dev,
-+			    "MST payload for VCPI %d holds no time slots, nothing to release\n",
-+			    new_payload->vcpi);
-+		/*
-+		 * Still do what drm_dp_remove_payload_part2() does apart from
-+		 * the time slot accounting: drop the port reference of a
-+		 * deleted payload, which drm_dp_mst_destroy_state() skips, and
-+		 * mark the payload as unallocated.
-+		 */
-+		if (new_payload->delete)
-+			drm_dp_mst_put_port_malloc(new_payload->port);
-+		new_payload->payload_allocation_status =
-+			DRM_DP_MST_PAYLOAD_ALLOCATION_NONE;
-+	}
- 
- 	amdgpu_dm_set_mst_status(&aconnector->mst_status, set_flag, true);
- 	amdgpu_dm_set_mst_status(&aconnector->mst_status, clr_flag, false);
--- 
-2.56.1
 
+Best Regards,
+Yan, Zi
