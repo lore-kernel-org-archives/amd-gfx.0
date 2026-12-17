@@ -2,68 +2,97 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9057606A31D
-	for <amd-gfx@archiver.kernel.org>; Thu, 17 Dec 2026 20:07:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9335606A31D
+	for <amd-gfx@archiver.kernel.org>; Thu, 17 Dec 2026 21:46:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j/AlQgRk
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=nJJdTwAC
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6A9EF10F084;
-	Thu, 17 Dec 2026 20:07:52 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2D25B10F075;
- Thu, 17 Dec 2026 20:07:46 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id D646A45F22;
- Thu, 17 Dec 2026 20:07:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB7331F000DA;
- Thu, 17 Dec 2026 20:07:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797538065;
- bh=9IF8lLtGzFGrsmsff7fha9SCprLngZM1TOzcuK4JaWo=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=j/AlQgRkuXIRqQr2+uIpu8yFQPAPtrR/5yaUwbvkSWJaOqbUbmdGbnXZXUymdI+1t
- s4WQLc8IuiosndAuLtRi2ZqsVTazX//U/nGWCDLyOp1fJZPWYkjdezWApSN7p6W02o
- 2Gz+OpGSsAyM5bDOjzkE149ZpjFJiZKLv6O9+hXtsjB/QNjg0/rXK9oOlMQlv2K3vZ
- Lq4FZ47jdMP82l95gJWHuVHBur6LgvpKULdLCOvP30XD1U7+oigLJDxez8eOskTDY1
- gYPrUV1khPeoH2EJ1YybE9j0tN/u380CsyFLAQTFhYG9UPWpbZjIai140bzVp5Z199
- DjmKBYStj3xKw==
-Message-ID: <sashiko-outbox-276134@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH for 7.6 22/26] mm: skip rmap operations for
- non-rmappable folios/pages
-To: "Zi Yan" <ziy@nvidia.com>, "Andrew Morton" <akpm@linux-foundation.org>
-Cc: "David Hildenbrand" <david@kernel.org>, "Lorenzo Stoakes" <ljs@kernel.org>,
- "Liam
- R. Howlett" <liam@infradead.org>, "Vlastimil Babka" <vbabka@kernel.org>, "Mike
- Rapoport" <rppt@kernel.org>, "Suren Baghdasaryan" <surenb@google.com>, "Michal
- Hocko" <mhocko@suse.com>, "Johannes Weiner" <hannes@cmpxchg.org>,
- =?utf-8?b?TWF0dGhldyBXaWxjb3ggKE9yYWNsZSk=?= <willy@infradead.org>, "Hugh
- Dickins" <hughd@google.com>, "Muchun Song" <muchun.song@linux.dev>, "Oscar
- Salvador" <osalvador@suse.de>, "Alistair Popple" <apopple@nvidia.com>, "Balbir
- Singh" <balbirs@nvidia.com>, "Baolin Wang" <baolin.wang@linux.alibaba.com>,
- "Barry
- Song" <baohua@kernel.org>, "Brendan Jackman" <brendan.jackman@linux.dev>,
- "Byungchul Park" <byungchul@sk.com>, "Dev Jain" <dev.jain@arm.com>,
- "Gregory Price" <gourry@gourry.net>, "Harry
- Yoo" <harry@kernel.org>, "Jann Horn" <jannh@google.com>,
- "Joshua Hahn" <joshua.hahnjy@gmail.com>, "Kiryl
- Shutsemau" <kas@kernel.org>, "Lance Yang" <lance.yang@linux.dev>, "Matthew
- Brost" <matthew.brost@intel.com>, "Nico Pache" <nico.pache@linux.dev>, "Pedro
- Falcato" <pfalcato@suse.de>, "Rakie Kim" <rakie.kim@sk.com>,
- "Rik van Riel" <riel@surriel.com>, "Ryan
- Roberts" <ryan.roberts@arm.com>, "Usama Arif" <usama.arif@linux.dev>, "Ying
- Huang" <ying.huang@linux.alibaba.com>, linux-mm@kvack.org,
- kexec@lists.infradead.org, dri-devel@lists.freedesktop.org,
- kvm@vger.kernel.org, amd-gfx@lists.freedesktop.org, linux-cxl@vger.kernel.org,
- nvdimm@lists.linux.dev, dsterba@suse.cz
-In-Reply-To: <20261216-add_pg_folio-v1-22-ee31b3b253a3@nvidia.com>
-References: <20261216-add_pg_folio-v1-0-ee31b3b253a3@nvidia.com>
- <20261216-add_pg_folio-v1-22-ee31b3b253a3@nvidia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 53A7110EABE;
+	Thu, 17 Dec 2026 21:45:57 +0000 (UTC)
+Received: from PH0PR06CU001.outbound.protection.outlook.com
+ (mail-westus3azon11011004.outbound.protection.outlook.com [40.107.208.4])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D7C9510EABE
+ for <amd-gfx@lists.freedesktop.org>; Thu, 17 Dec 2026 21:45:50 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=R58ZURiH7kUgUklb66AbMu6d6Ae39+IiH/HkIVdnaHvtIC/x5fBxI1+Yk0txyufC9qE3v9oj2IpkVNkS++mPRhMt/G6vk6GD1RsyJmzBN++PRyNmrR+3IeYIL7EQbsms7BpEhOjKztV5m7xGBS5EgSI1kwjMFz+XldvgIQiNFzPiHA9BpXoeCn0ChSpx2N/ziMYop4HCzTiS16+OW11J0R3dj6Gcac7SrG9OBJSAcPNIHjaS1KQHaw/eRdKBM2Vd/mtS4z6XgtC9aU59OCGC8lg/kvn1iXKpJYqs361aJcpFavlObj3Muy5p9gEXwoLL1OH0YQxVRxQX5da5Z0sL7A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=qbaqKk4R7ZAmWMh5vK52Fndj44IKWBmib4fKphSiQg4=;
+ b=aWrGJBtWmYIbG4aVROhv+7E6VZL9w9BXzdYmQGNL5aumBmoufiolz6fLCYCkNI9q9CEc1Eok9YSgAdzdqrHLTJ0ukcIohPbWrTgfaZEI1fy92/lyaTpaVFOY+zZ7DkYY4FC37c7btToQ+lxU+oYbs/hrurdEgFML108BL9BxokTJSPNT5ZCWVQwaRaCEZA7U3xAffGP8purU8/DZwcM6eJEWjzu4EjwPLCAueTRO0WihHn+0qAERMvb+a+xepTk7jcrmh/ZdoN7MAJZghzkwzffW6pR23t6DeuJTAY4sd2gmelF6I9H5tu3iqONmhNQvgnnZobUFH/e/1R1cx+SMzg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=qbaqKk4R7ZAmWMh5vK52Fndj44IKWBmib4fKphSiQg4=;
+ b=nJJdTwACb7SpwIG05eRm+JWRadfiHjg6mHi3uCxfN0NTB8gFRXxUR4RuzAhvhAqyDnKUUPfSganTXTEKqOD2DP2qw9GDMgNtVhHWF+YVffHLcSOdZ7n5jBctHOpJ+OcPab0TQ4tgVclerDkw3qS7FsqiVExCw1MHyebpAainV3A=
+Received: from DS7P220CA0079.NAMP220.PROD.OUTLOOK.COM (2603:10b6:8:259::11) by
+ DM4PR12MB7599.namprd12.prod.outlook.com (2603:10b6:8:109::12) with
+ Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.16; Thu, 17 Dec 2026 21:45:46 +0000
+Received: from DS8PEPF000000DE.namprd05.prod.outlook.com
+ (2603:10b6:8:259:cafe::95) by DS7P220CA0079.outlook.office365.com
+ (2603:10b6:8:259::11) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Thu,
+ 17 Dec 2026 21:45:45 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com;
+ dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
+Received: from satlexmb10.amd.com (165.204.84.17) by
+ DS8PEPF000000DE.mail.protection.outlook.com (10.167.23.199) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Thu, 17 Dec 2026 21:45:45 +0000
+Received: from Philip-Dev.amd.com (10.180.168.240) by satlexmb10.amd.com
+ (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 17 Dec
+ 2026 15:45:44 -0600
+From: Philip Yang <Philip.Yang@amd.com>
+To: <amd-gfx@lists.freedesktop.org>, <Felix.Kuehling@amd.com>,
+ <Harish.Kasiviswanathan@amd.com>, <Mukul.Joshi@amd.com>
+CC: Philip Yang <Philip.Yang@amd.com>
+Subject: [PATCH] drm/amdgpu: Check UALink firmware status on remote command
+ timeout
+Date: Thu, 17 Dec 2026 16:45:33 -0500
+Message-ID: <20261217214533.3328659-1-Philip.Yang@amd.com>
+X-Mailer: git-send-email 2.50.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 20:07:43 +0000
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb10.amd.com
+ (10.181.42.219)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS8PEPF000000DE:EE_|DM4PR12MB7599:EE_
+X-MS-Office365-Filtering-Correlation-Id: 6cf700ac-932f-4c97-daf0-08df5c871b4b
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|23010399003|36860700016|1800799024|82310400026|376014|18002099003|10067099003|261022105027099003|261021121427099003|261021123027099003|261026140227099003|261028144727099003|261026121527099003|261102123227099003|261009223027099003|6133799003|11063799006|56012099006;
+X-Microsoft-Antispam-Message-Info: 1ircQ/FJR0y7vqbz4Sn9fDTWw0KutCK/JzIUleEXqThYyy0fl1guEQi95qpKZeU2vWMDOTYYrn9J7BWMBBvdi6u5JBOjFrjGByzhubPQEhMvfIq9P3Y9aU2E/QITbWFbchYynupRXnuiv0gJZmXp0r50zCF15r0GZhCREP+Q0gVgNudT7aTCk75rNL90AduVYCnrEQnFEFgIHv67ST6tcluzR1lL4U0u3jAiL83RhofE7vb2ZCZWjtMSb6e+Mu48fCSfPOUMp+Z8ZJCVYj1zkvN2F9TEsOgtZV/Lx+CCa9opzfhW1tcZBgVu0OTDiJRUTfbPBMU89E44ed6AHQLnH1QIP7OKC7DOlBFSZyQ33st0MxqGsS2RFQ8OUzpzIIzA9faCl7fSHFU4Zopyx1dU5pt5wSIG7om9mvlKteRYYCH9NcKGX02v8bWxah0jz4Pox2+1g7CazVeCJlJu956nXMXDNy4SITJthBqaBtkRFExFvMwcRO/U5vxyqY+HdIYEPBSQLAw3VTHTLt+NVeemF9iyPP5wuFslGeQWp1HAd55YwAZ7HV5ttqXJKSpPxAUVlzMMvdkMqsgydR50flL44ZCr0VzS7TsVEWWzbcc/85CXdeqexHCGYJwjM9f7rOF+ULeLUhF83LpbdLaSovTEJiP1SAkSSTZPEmvMGW+EKm1rCJT3+9wcB6FKrN5GbUXmZwimL5zSa8FOG2FP5/GRUA==
+X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:satlexmb10.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
+ SFS:(13230040)(23010399003)(36860700016)(1800799024)(82310400026)(376014)(18002099003)(10067099003)(261022105027099003)(261021121427099003)(261021123027099003)(261026140227099003)(261028144727099003)(261026121527099003)(261102123227099003)(261009223027099003)(6133799003)(11063799006)(56012099006);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: ATfxywfixlzTmZQDVdSIsxctzsLvdJEriCVYThbKkKZMEH/S2qbAUfP2x/JtFH3Zmq7xn/RL3VC9a+ZyB3ICp1sspN7x6rvsAviJtIIR5kbNbWm62m8D0Iw6TJUV0RAOHX0y+DNQ9tMUxyb7Ddgldg8lPTjksPDr+CYYUCPFHNRXnz8cz5YOvejZ8A3VMxa/suPls68r4ZAZ5Wc/htxmw9j6ztJpqZ6sqT/ssGxyGQed7pFmmNjCNEbyv/6O//TD9HP4SuBrZGBrhXJZP9Z3LNznE+afnJ5GqPasaLi09YTTvJBcxw8XdX1n+QM7pS9itAIXuhWYixMOvbbvEudD3r6xC3YtKKoZAFVLXACLNA5Yz6P3iwBgbkZoPDY3sdiibM+yqYiY9Fmi/KDnRLtA2RzcmP2zNb0Dnw/lguW4RhU1NVOiTWhkJeucWBx1Bapd
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 21:45:45.7314 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6cf700ac-932f-4c97-daf0-08df5c871b4b
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
+ Helo=[satlexmb10.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: DS8PEPF000000DE.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR12MB7599
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -73,189 +102,107 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] mm: zero mapcount breaks folio_maybe_mapped_shared() and
-  traps vDSO in NUMA
-- [Medium] mm: folio_maybe_mapped_shared() returns false for shared
-  non-rmappable folios
-- [Medium] mm: skipping rmap breaks folio_mapped() check in
-  unpoison_memory()
-- [Low] mm: madvise_cold_or_pageout_pte_range() fails to skip
-  non-rmappable folios
-- [Low] mm: zap_present_folio_ptes() sets *force_flush when delay_rmap
-  is false
---
+When the PMI command/interrupt FIFO overflows, nHT firmware writes the
+error code to the writeback status field. It cannot update the writeback
+data field because it cannot retrieve the command sequence number.
+The driver therefore times out waiting for the sequence number without
+checking the status field or reporting the overflow.
 
-commit 76053ca8cfb2151023bd5151984f2f6d6dc4872f
-Author: Zi Yan <ziy@nvidia.com>
+Check and report the firmware error status even when the remote
+command times out. Clear the writeback status before submitting each
+command to avoid reporting stale errors.
 
-mm: skip rmap operations for non-rmappable folios/pages
+Preserve the -ETIME return value on timeout so that the driver does
+not advance the ring write pointer.
 
-This commit gates rmap add, dup, and remove calls on folio_test_rmappable()
-so non-rmappable user-mapped folios no longer update mapcount, while keeping
-refcount and RSS accounting unchanged.  It also falls back to PTEs in
-do_set_pmd(), skips mlock/munlock for non-rmappable folios, returns false
-from __folio_page_mapped_exclusively(), and updates the mapcount
-documentation.
+Signed-off-by: Philip Yang <Philip.Yang@amd.com>
+---
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c | 33 +++++++++++++---------
+ 1 file changed, 20 insertions(+), 13 deletions(-)
 
-> diff --git a/include/linux/mm.h b/include/linux/mm.h
-> index 33712dfffd373..7149d263f5324 100644
-> --- a/include/linux/mm.h
-> +++ b/include/linux/mm.h
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c
+index 2e01f27a5c25e..fd25569962323 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ualink.c
+@@ -5492,43 +5492,47 @@ static void amdgpu_ualink_remote_error(struct amdgpu_device *adev, u32 status)
+  *         -ETIME on timeout
+  *         -ECOMM on firmware return error status
+  */
+-static long amdgpu_ualink_remote_wait_timeout(struct amdgpu_device *adev,
+-					      u32 remote_accel_id,
+-					      struct amdgpu_ualink_wb *wb_cpu,
+-					      u32 seq)
++static int amdgpu_ualink_remote_wait_timeout(struct amdgpu_device *adev,
++					     u32 remote_accel_id,
++					     struct amdgpu_ualink_wb *wb_cpu,
++					     u32 seq)
+ {
+ 	/* 2 seconds timeout, long enough for FW to reply */
+ 	ktime_t timeout = ktime_add_us(ktime_get(), 2 * USEC_PER_SEC);
+ 	u32 status, data;
+ 	u64 rptr;
++	int r = 0;
+ 
+ 	while (true) {
+ 		data = READ_ONCE(wb_cpu->data);
+-		if (data >= seq) {
+-			status = READ_ONCE(wb_cpu->status);
+-			rptr = READ_ONCE(wb_cpu->rptr);
++		if (data >= seq)
+ 			break;
+-		}
+ 
+ 		if (ktime_after(ktime_get(), timeout)) {
+ 			dev_dbg(adev->dev, "remote %d wait timeout\n", remote_accel_id);
+-			return -ETIME;
++			r = -ETIME;
++			break;
+ 		}
+ 
+ 		usleep_range(10, 50);
+ 	}
+ 
++	status = READ_ONCE(wb_cpu->status);
++	rptr = READ_ONCE(wb_cpu->rptr);
++
+ 	if (status) {
+ 		dev_dbg(adev->dev, "remote %u status 0x%x wb data 0x%x seq 0x%x rptr 0x%llx\n",
+ 			remote_accel_id, status, data, seq, rptr);
+ 
+ 		amdgpu_ualink_remote_error(adev, status);
+-		return -ECOMM;
++		if (!r)
++			r = -ECOMM;
++	} else if (!r) {
++		dev_dbg(adev->dev, "remote %u succeed seq 0x%x wb data 0x%x rptr 0x%llx\n",
++			remote_accel_id, seq, data, rptr);
+ 	}
+ 
+-	dev_dbg(adev->dev, "remote %u succeed seq 0x%x wb data 0x%x rptr 0x%llx\n",
+-		remote_accel_id, seq, data, rptr);
+-	return 0;
++	return r;
+ }
+ 
+ #define AMDGPU_UALINK_REMOTE_OP_TLB_INV		0x1
+@@ -5731,6 +5735,9 @@ static int amdgpu_ualink_send_command(struct amdgpu_device *adev,
+ 	/* remote command packet */
+ 	emit_func(&src_cpu, seq, dw0, dw1, dw2, dw3);
+ 
++	/* Clear any stale error status from the previous command. */
++	WRITE_ONCE(wb_cpu->status, 0);
++
+ 	/* wptr value */
+ 	*src_cpu++ = lower_32_bits(ring->wptr + 1);
+ 	*src_cpu++ = upper_32_bits(ring->wptr + 1);
+-- 
+2.50.1
 
-[ ... ]
-
-> @@ -2155,7 +2158,11 @@ static inline int folio_mapcount(const struct foli=
-o *folio)
->   * folio_mapped - Is this folio mapped into userspace?
->   * @folio: The folio.
->   *
-> - * Return: True if any page in this folio is referenced by user page tab=
-les.
-> + * User mappings of non-rmappable folios other than hugetlb folios are n=
-ot
-> + * tracked and this function returns false for them.
-> + *
-> + * Return: True if any page in this folio has a tracked mapping in user =
-page
-> + * tables.
->   */
->  static inline bool folio_mapped(const struct folio *folio)
->  {
-
-[Severity: Medium]
-Does returning false from folio_mapped() for non-rmappable folios break
-the guard in mm/memory-failure.c:unpoison_memory()?
-
-When tcp_zerocopy_receive() maps a non-rmappable RX page via
-vm_insert_pages() and frees the skb, the user PTE holds the sole
-remaining reference (folio_ref_count() =3D=3D 1).  If software-simulated
-memory_failure() sets PG_hwpoison and exits because the non-LRU page is
-not HWPoisonHandlable(), a later unpoison_memory() passes the
-folio_ref_count() > 1 check and now bypasses folio_mapped().
-
-unpoison_memory() then clears PG_hwpoison and drops the PTE's last
-reference, freeing the page to the buddy allocator while it is still
-mapped in user page tables.  That leads to a use-after-free and a
-double free when the VMA is unmapped.  Any replacement check in
-unpoison_memory() still needs to allow unpoisoning free buddy pages
-marked PageHWPoisonTakenOff(), which also lack PG_folio.
-
-[ ... ]
-
-> diff --git a/mm/memory.c b/mm/memory.c
-> index 225e0335685e0..e4ee75f6dd5d8 100644
-> --- a/mm/memory.c
-> +++ b/mm/memory.c
-
-[ ... ]
-
-> @@ -1761,7 +1763,7 @@ static __always_inline void zap_present_folio_ptes(=
-struct mmu_gather *tlb,
->  		if (pte_dirty(ptent)) {
->  			folio_mark_dirty(folio);
->  			if (tlb_can_delay_rmap()) {
-> -				delay_rmap =3D true;
-> +				delay_rmap =3D folio_test_rmappable(folio);
->  				*force_flush =3D true;
->  			}
->  		}
-
-[Severity: Low]
-Should *force_flush =3D true also be gated on folio_test_rmappable(folio)?
-
-Leaving *force_flush set when delay_rmap is false causes zap_pte_range()
-to run a synchronous tlb_flush_mmu_tlbonly() under ptl, call
-tlb_flush_rmaps() as a no-op, and flush mmu_gather at every PMD boundary
-for dirty non-rmappable mappings.  Checking
-tlb_can_delay_rmap() && folio_test_rmappable(folio) avoids breaking
-mmu_gather batching.
-
-[ ... ]
-
-> @@ -2548,7 +2550,8 @@ static int insert_page_into_pte_locked(struct vm_ar=
-ea_struct *vma, pte_t *pte,
->  			pteval =3D maybe_mkwrite(pte_mkdirty(pteval), vma);
->  		}
->  		inc_mm_counter(vma->vm_mm, mm_counter_file(folio));
-> -		folio_add_file_rmap_pte(folio, page, vma);
-> +		if (folio_test_rmappable(folio))
-> +			folio_add_file_rmap_pte(folio, page, vma);
->  	}
->  	set_pte_at(vma->vm_mm, addr, pte, pteval);
->  	return 0;
-
-[Severity: Medium]
-Does leaving folio_mapcount() at 0 cause folio_maybe_mapped_shared() to
-return false for shared non-rmappable folios, regressing NUMA migration
-syscalls?
-
-vma_migratable() allows mappings created by remap_vmalloc_range() and
-vm_insert_page(), so shared non-rmappable folios reach
-mm/mempolicy.c:migrate_folio_add().  Instead of skipping them as shared,
-migrate_folio_add() now calls folio_isolate_lru(), fails on the non-LRU
-page, and increments nr_failed, causing mbind(MPOL_MF_STRICT |
-MPOL_MF_MOVE) to fail with -EIO and migrate_pages() to report unmigrated
-pages.
-
-In mm/migrate.c:__add_folio_for_migration(), move_pages() without
-MPOL_MF_MOVE_ALL also falls through to folio_isolate_lru() and reports
--EBUSY instead of -EACCES for shared non-rmappable folios including
-[vdso].
-
-[Severity: Low]
-In mm/madvise.c:madvise_cold_or_pageout_pte_range(), does
-folio_maybe_mapped_shared() returning false now send shared
-non-rmappable compound folios into split_folio()?
-
-For a partial-range MADV_COLD or MADV_PAGEOUT on a shared VM_MIXEDMAP
-VMA backed by high-order __GFP_COMP pages (such as an af_packet ring
-buffer), madvise_cold_or_pageout_pte_range() drops ptl and calls
-split_folio() before checking folio_test_lru().  folio_check_splittable()
-rejects the folio with -EBUSY, which falsely increments
-THP_SPLIT_PAGE_FAILED and MTHP_STAT_SPLIT_FAILED in __folio_split().
-
-[ ... ]
-
-> @@ -5932,7 +5942,7 @@ void set_pte_range(struct vm_fault *vmf, struct fol=
-io *folio,
->  			flush_tlb_page(vma, addr);
->  		folio_add_new_anon_rmap(folio, vma, addr, RMAP_EXCLUSIVE);
->  		folio_add_lru_vma(folio, vma);
-> -	} else {
-> +	} else if (folio_test_rmappable(folio)) {
->  		folio_add_file_rmap_ptes(folio, page, nr, vma);
->  	}
->  	set_ptes(vma->vm_mm, addr, vmf->pte, entry, nr);
-
-[Severity: Medium]
-Can leaving folio_mapcount() at 0 cause automatic NUMA balancing to
-repeatedly trap [vdso] with PROT_NONE faults?
-
-[vdso] is a shared CoW special mapping whose pages from vdso_fault() are
-non-rmappable and pass the VMA filters in task_numa_work().
-mm/mempolicy.c:folio_can_map_prot_numa() previously skipped [vdso] via
-vma_is_cow_mapping(vma) && folio_maybe_mapped_shared(folio), which now
-evaluates to false.
-
-As a result, change_prot_numa() marks [vdso] PTEs PROT_NONE on
-multi-node systems whenever fewer than GUP_PIN_COUNTING_BIAS processes
-map it.  Hot vDSO calls such as clock_gettime() then trap into
-do_numa_page(), fail folio_isolate_lru(), record TNF_MIGRATE_FAIL, and
-keep the VMA marked accessed so subsequent scan cycles re-trap it.
-numa_migrate_check() also loses TNF_SHARED classification for VM_SHARED
-non-rmappable VMAs.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-add_pg_fol=
-io-v1-0-ee31b3b253a3@nvidia.com?part=3D22
