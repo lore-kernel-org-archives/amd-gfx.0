@@ -2,42 +2,73 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0610D606A32E
-	for <amd-gfx@archiver.kernel.org>; Fri, 18 Dec 2026 09:09:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A0F4606A32D
+	for <amd-gfx@archiver.kernel.org>; Fri, 18 Dec 2026 09:09:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=verwilst.be header.i=@verwilst.be header.a=rsa-sha256 header.s=protonmail3 header.b=J/QXMQkM
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fM8nqp11
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6BEF91134E8;
-	Fri, 18 Dec 2026 09:09:18 +0000 (UTC)
-Received: from mail-43170.protonmail.ch (mail-43170.protonmail.ch
- [185.70.43.170])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D94BE10E03D
- for <amd-gfx@lists.freedesktop.org>; Thu, 17 Dec 2026 20:27:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=verwilst.be;
- s=protonmail3; t=1797539263; x=1797798463;
- bh=wct7FE5QAKLqKQznsCWaXmCVjTGNcw6lGIqO3kCBGE4=;
- h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:From:To:
- Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
- b=J/QXMQkMNncLBZnRNHgKi7NH4yJkl3GPp/A2r5csw+/fx36hkYIySSI0g/kg9N1mL
- vzV5FtyOh586U3Laty7sfZ4Nv8EEfarMQ5ObhrovmF18iCQv3S3IfreviikZvmUlm3
- TAs0pBkvJG8a7OXB+88EyZ31V/C82bmNZDVDjXGxy4b5mMRcTtbWgL4dXzhPKY8YPO
- XUjiDwmZ0Oxx6SYWEmTWkYllhUsHynUlfCYxYrQt/oyGfYfBmQClPpLCkQjRn3Zdil
- N3qUBYpXt/mkJ4Rxvz4SLFYB7s8Gl51m4A2Kn+5srpj10yI6rX58yiJKOtAikmv9ax
- RfPvc74b6a4Ow==
-X-Pm-Submission-Id: 4jr2Qg64SSz2ScN8
-From: Bart Verwilst <bart@verwilst.be>
-To: amd-gfx@lists.freedesktop.org
-Cc: harry.wentland@amd.com, sunpeng.li@amd.com, siqueira@igalia.com,
- alexander.deucher@amd.com, Wayne.Lin@amd.com
-Subject: [PATCH v4 2/2] drm/amd/display: don't tear down a shared link for a
- stale SST/MST stream
-Date: Thu, 17 Dec 2026 21:26:44 +0100
-Message-ID: <20261217202644.10361-3-bart@verwilst.be>
+	by gabe.freedesktop.org (Postfix) with ESMTP id B00481134EA;
+	Fri, 18 Dec 2026 09:09:28 +0000 (UTC)
+Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com
+ [209.85.210.180])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E9D0F10E528
+ for <amd-gfx@lists.freedesktop.org>; Thu, 17 Dec 2026 14:16:18 +0000 (UTC)
+Received: by mail-pf1-f180.google.com with SMTP id
+ d2e1a72fcca58-8f0d314463aso26173b3a.3
+ for <amd-gfx@lists.freedesktop.org>; Thu, 17 Dec 2026 06:16:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797516978; x=1798121778; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=Go06VdsOTvjDLHJ4A2eBhpMFjHG748XYIHk+eUhivuM=;
+ b=fM8nqp11AAFugHUIVuF0drca6077iv9yMljplDtkoj4W6qSm5XaSB/uRzSJ9Ra175k
+ 3HnhPEOTUI2hrrUNK0IlPCqUpQxQAUKAgSDD0PfHjGIKtStZ8SabfPu48P4xiIHjUTWb
+ Y6a51rQbLJcqRkKCr/FgLmrTwqgqlOvFQ9BvV00tpgAgpqr9g5LS6tonT+C9kmEKo8gv
+ juayhRoBD41xuxHUb3aAIHzdYKQWeUvbwjccuG2I8M9dFWgG+L0JxnCIdTrAcx3iawhM
+ scEt14K3Pzkfcjt+x/CpHmd7Ja24a5wl5Q3D6D5p0eNr1buQhTuOkUZgU98bMjUXyMXe
+ DD5w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797516978; x=1798121778;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=Go06VdsOTvjDLHJ4A2eBhpMFjHG748XYIHk+eUhivuM=;
+ b=AnJsaVaHkFyGgN4fS8wc4mB0Ql3Il7QqdKuKrAek1fmmiPOGX7YH0fNkGPxIhITCUJ
+ LRDZg66NPDNYyMmEVugxENnh/TxWj3YAZJb4DAhoCMPpQyHRWWVNaB+C8svrVm39As8C
+ xc/hi2m7YcsQom1jw3xWeIhMQBXVBnY67/X31gBifIXBIn7en1bWcB4NQTVVWMCXYWq/
+ g2vTvUi3e/iuS1KU2xK/x8fnqPcdQ+zW7CU3IPcy5mi2m3EFIpc/BCU4hK8DAzYmBl6W
+ YutfULURGcu+QbPFaceaJaYjyt1rAsdKBteoU9HNKKmUf8oDavxYrlwdKpbgrfSQNX1D
+ cxKQ==
+X-Gm-Message-State: AB4q+uFZj6BgkHoHdYrjgyjAI/HxZ/3Cn1bEUEScJI11gYTXmJmrpPc/
+ 88f4rE4j2yDJo3rqGWZcXLJ3Tflco4TWPVWydBFDbzH0wXi4I8QMSuTf
+X-Gm-Gg: AZFdTZdKiOqsKZs7v5QxnNUkBuCWVnOKIeRZQ7DW0qMHD8iBPbsGk9o4jNipQCYmeL4
+ 6b8Pawv9DQ9SqTx+BShUzFasL5XBnwvZvLM3D0Zi3S4KnQwowQx3o9Zwyjq1RAaqLx3abLa2Rb0
+ gaN1ss9zVqZUTvmm1axNFYGGX5/yu1wVRDp4Uq5jk9Zjw452eixZex7K3KVzTI7XmxvKW3rAoFT
+ KNJ1eEXoH6IFmpJuVygCM9qobVj9hTUVtSKKNftfXZSKr4ByCaXRhIw4nxg4fFSUGQHhXH/IkFs
+ 36d0y/LhA0fqexOJjB7dZSXcYGk+ghpZjaH5DK2XXoFSmDLtChQ/ZOHuMPYVgk+ln6SUMCj/+kl
+ UhnoSNTwU0pw8IgUIbiC5XnqEEqOrmK845uJzFIP3zhCYdoUaNOmqymPoy1Q2VUIEt1+RWTnyoI
+ UMf6gJoTxs/DsT/GgFgt+kDAEIok1EpJu1XX/0v+C3AhiNOaY6mDDSrz7fg2AC7VthnBw144+u6
+ BY5bplobdAxb9vlz6hW6x5NPs2sP+4GJvdR7BfDWYJeAsGC2hJ3H9sxYUxO9zZkE9XkJ7CZMD32
+ 03TTboQSniVNNQu/12jBhaX9nCvHP1EptZ7OQllY/AgwEZ8=
+X-Received: by 2002:aa7:8d8c:0:b0:8e0:75d3:12b5 with SMTP id
+ d2e1a72fcca58-8f20dbe74famr2124666b3a.1.1797516978339; 
+ Thu, 17 Dec 2026 06:16:18 -0800 (PST)
+Received: from WirsDesktop ([159.226.94.124]) by smtp.gmail.com with ESMTPSA id
+ d2e1a72fcca58-8ef7a597247sm8356042b3a.45.2026.12.17.06.16.16
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 17 Dec 2026 06:16:18 -0800 (PST)
+From: Li Sheng <wirsbf@gmail.com>
+To: Alex Deucher <alexander.deucher@amd.com>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>
+Cc: amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org
+Subject: [PATCH] drm/amdgpu: fix RCU update in amdgpu_evf_mgr_rearm()
+Date: Thu, 17 Dec 2026 22:15:58 +0800
+Message-ID: <20261217141613.806602-1-wirsbf@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261217202644.10361-1-bart@verwilst.be>
-References: <20261217202644.10361-1-bart@verwilst.be>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Fri, 18 Dec 2026 09:08:53 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
@@ -50,197 +81,59 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A sink can switch between SST and MST on the same link. The Samsung
-Odyssey Neo G9 57" does that when Picture-by-Picture is toggled in its
-OSD: PbP is a 3840x2160 SST stream, fullscreen is a 7680x2160 MST stream
-with DSC, both over UHBR.
+evf_mgr->ev_fence is an __rcu pointer read concurrently via
+dma_fence_get_rcu_safe() in amdgpu_evf_mgr_get_fence().
 
-The stream of the previous mode stays in the dc state until userspace
-disables its CRTC. On PbP off, the MST stream is already up (UHBR13.5
-trained, payload allocated, ACT done) when the compositor disables the old
-SST CRTC on the same link. link_set_dpms_off_v1() treats that as a regular
-SST teardown:
+In amdgpu_evf_mgr_rearm(), dma_fence_put() is called on the old fence
+before evf_mgr->ev_fence is updated, and the pointer is assigned directly
+without rcu_assign_pointer(). Concurrent readers can therefore observe a
+zero-refcount fence still published in evf_mgr->ev_fence or observe the
+new fence pointer before its initialization is visible.
 
-  link_set_dpms_off ... signal=20 link=2 sink_count=1
-  DPCD 0x00600 AUX <- 02          (sink to D3)
+Use rcu_replace_pointer() to publish the new eviction fence before
+dropping the reference to the old one.
 
-update_sst_payload(false) rewrites the payload allocation of the shared
-128b/132b link encoder, and disable_link() powers the sink down and turns
-the PHY off while the MST stream is still running on it.
-disable_link_dp() only protects a link with active MST payloads when the
-stream being disabled is itself an MST stream. On Navi 48 (DCN 4.0.1) the
-GPU locks up about 2.5 s later and needs a hard reset. The mirrored case,
-a stale MST stream disabled on a link that is now SST, does the same
-through deallocate_mst_payload() and disable_link().
-
-When another enabled stream of the other mode (SST vs. MST) is present on
-the same link in the current state, only release the disabled stream's own
-resources: blank it, clear its own VC rate and hblank settings while the
-link runs 128b/132b, disable the stream and its DSC, and do the MST
-bookkeeping in software. Leave the sink power and DSC enable, the PHY,
-USB4 bandwidth and the link encoder's payload table to the stream of the
-new mode. Without such a stream, e.g. during link verification on
-detection, the teardown is unchanged.
-
-Closes: https://gitlab.freedesktop.org/drm/amd/-/work_items/5671
-Signed-off-by: Bart Verwilst <bart@verwilst.be>
+Fixes: 2cd7284ba54b ("drm/amdgpu: completely rework eviction fence handling v2")
+Signed-off-by: Li Sheng <wirsbf@gmail.com>
 ---
- .../drm/amd/display/dc/link/link_dpms_v1.c    | 96 +++++++++++++++++--
- 1 file changed, 90 insertions(+), 6 deletions(-)
+Notes:
+- Split out from the earlier userq v2 series as requested by Christian König.
+- Compile-tested drivers/gpu/drm/amd/amdgpu/amdgpu_eviction_fence.o (x86_64, W=1) with 0 warnings.
 
-diff --git a/drivers/gpu/drm/amd/display/dc/link/link_dpms_v1.c b/drivers/gpu/drm/amd/display/dc/link/link_dpms_v1.c
-index 09162d5..4a760db 100644
---- a/drivers/gpu/drm/amd/display/dc/link/link_dpms_v1.c
-+++ b/drivers/gpu/drm/amd/display/dc/link/link_dpms_v1.c
-@@ -2488,6 +2488,42 @@ struct vpg *link_dpms_impl_get_vpg(struct pipe_ctx *pipe_ctx)
- 	return get_vpg(pipe_ctx);
- }
- 
-+/*
-+ * A sink can switch between SST and MST on the same link, e.g. a monitor
-+ * toggling Picture-by-Picture. The stream of the previous mode stays in the
-+ * state until userspace disables its CRTC, which can happen after a stream of
-+ * the new mode is already lit on this link. Returns true if such a stream of
-+ * the other mode is enabled on the link, i.e. the link must stay up.
-+ */
-+static bool link_in_use_by_other_mode(const struct dc_link *link,
-+				      const struct dc_stream_state *stream)
-+{
-+	const struct dc *dc = link->dc;
-+	bool is_mst = stream->signal == SIGNAL_TYPE_DISPLAY_PORT_MST;
-+	int i;
-+
-+	if (!dc_is_dp_signal(stream->signal) || !dc->current_state)
-+		return false;
-+
-+	for (i = 0; i < dc->res_pool->pipe_count; i++) {
-+		const struct pipe_ctx *pipe =
-+				&dc->current_state->res_ctx.pipe_ctx[i];
-+		bool other_is_mst;
-+
-+		if (!pipe->stream || pipe->stream == stream ||
-+		    !is_master_pipe_for_link(link, pipe) ||
-+		    pipe->stream->dpms_off ||
-+		    !dc_is_dp_signal(pipe->stream->signal))
-+			continue;
-+
-+		other_is_mst = pipe->stream->signal == SIGNAL_TYPE_DISPLAY_PORT_MST;
-+		if (other_is_mst != is_mst)
-+			return true;
-+	}
-+
-+	return false;
-+}
-+
- enum dc_status link_set_dpms_off_v1(struct pipe_ctx *pipe_ctx)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_eviction_fence.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_eviction_fence.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_eviction_fence.c
+index f8652fd05..fd298fc22 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_eviction_fence.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_eviction_fence.c
+@@ -123,6 +123,7 @@ int amdgpu_evf_mgr_rearm(struct amdgpu_eviction_fence_mgr *evf_mgr,
+ 			 struct drm_exec *exec)
  {
- 	DC_LOGGER_INIT(pipe_ctx->stream->ctx->logger);
-@@ -2496,6 +2532,7 @@ enum dc_status link_set_dpms_off_v1(struct pipe_ctx *pipe_ctx)
- 	struct dc_link *link = stream->link;
- 	struct vpg *vpg = get_vpg(pipe_ctx);
- 	enum dp_panel_mode panel_mode_dp = dp_get_panel_mode(link);
-+	bool stale_on_link;
+ 	struct amdgpu_eviction_fence *ev_fence;
++	struct dma_fence *old;
+ 	struct drm_gem_object *obj;
  
- 	ASSERT(is_master_pipe_for_link(link, pipe_ctx));
+ 	/* Create and initialize a new eviction fence */
+@@ -138,8 +139,8 @@ int amdgpu_evf_mgr_rearm(struct amdgpu_eviction_fence_mgr *evf_mgr,
+ 			 atomic_inc_return(&evf_mgr->ev_fence_seq));
  
-@@ -2503,6 +2540,17 @@ enum dc_status link_set_dpms_off_v1(struct pipe_ctx *pipe_ctx)
- 		/* No real hardware to program for virtual signals. */
- 		return DC_DPMS_SKIPPED_HANDSHAKE;
+ 	/* Remember it for newly added BOs */
+-	dma_fence_put(evf_mgr->ev_fence);
+-	evf_mgr->ev_fence = &ev_fence->base;
++	old = rcu_replace_pointer(evf_mgr->ev_fence, &ev_fence->base, true);
++	dma_fence_put(old);
  
-+	/*
-+	 * Tearing down the stale stream of a previous SST/MST mode must not
-+	 * touch what the new mode's stream shares with it: sink power
-+	 * (DP_SET_POWER), sink DSC, the PHY, USB4 bandwidth, or the link
-+	 * encoder's payload allocation. Only release the stream's own resources.
-+	 */
-+	stale_on_link = link_in_use_by_other_mode(link, stream);
-+	if (stale_on_link)
-+		DC_LOG_WARNING("%s: stale signal %x on link %u, link in use, kept up\n",
-+			       __func__, stream->signal, link->link_index);
-+
- 	if (stream->sink) {
- 		if (stream->sink->sink_signal != SIGNAL_TYPE_VIRTUAL &&
- 			stream->sink->sink_signal != SIGNAL_TYPE_NONE) {
-@@ -2525,14 +2573,45 @@ enum dc_status link_set_dpms_off_v1(struct pipe_ctx *pipe_ctx)
- 	dc->hwss.blank_stream(pipe_ctx);
- 
- 	if (pipe_ctx->link_config.dp_tunnel_settings.should_use_dp_bw_allocation &&
--	    stream->sink)
-+	    stream->sink && !stale_on_link)
- 		deallocate_usb4_bandwidth(stream);
- 
--	if (stream->signal == SIGNAL_TYPE_DISPLAY_PORT_MST)
-+	if (stale_on_link) {
-+		const struct link_hwss *link_hwss =
-+				get_link_hwss(link, &pipe_ctx->link_res);
-+		const struct dc_link_settings empty_link_settings = {0};
-+
-+		/*
-+		 * Clear this stream encoder's own VC rate and hblank settings.
-+		 * Those registers are only clocked while the link runs
-+		 * 128b/132b.
-+		 */
-+		if (link_dp_get_encoding_format(&link->cur_link_settings) ==
-+				DP_128b_132b_ENCODING &&
-+		    dp_is_128b_132b_signal(pipe_ctx)) {
-+			if (link_hwss->ext.set_throttled_vcp_size)
-+				link_hwss->ext.set_throttled_vcp_size(pipe_ctx,
-+						dc_fixpt_from_int(0));
-+			if (link_hwss->ext.set_hblank_min_symbol_width)
-+				link_hwss->ext.set_hblank_min_symbol_width(pipe_ctx,
-+						&empty_link_settings,
-+						dc_fixpt_from_int(0));
-+		}
-+
-+		/* bookkeeping only, the link belongs to the new mode now */
-+		if (stream->signal == SIGNAL_TYPE_DISPLAY_PORT_MST) {
-+			remove_stream_from_alloc_table(link,
-+						       pipe_ctx->stream_res.stream_enc,
-+						       pipe_ctx->stream_res.hpo_dp_stream_enc);
-+			dm_helpers_dp_mst_update_mst_mgr_for_deallocation(stream->ctx,
-+									  stream);
-+		}
-+	} else if (stream->signal == SIGNAL_TYPE_DISPLAY_PORT_MST) {
- 		deallocate_mst_payload(pipe_ctx);
--	else if (dc_is_dp_sst_signal(stream->signal) &&
--			dp_is_128b_132b_signal(pipe_ctx))
-+	} else if (dc_is_dp_sst_signal(stream->signal) &&
-+			dp_is_128b_132b_signal(pipe_ctx)) {
- 		update_sst_payload(pipe_ctx, false);
-+	}
- 
- 	if (dc_is_hdmi_signal(stream->signal)) {
- 		struct ext_hdmi_settings settings = {0};
-@@ -2557,7 +2636,9 @@ enum dc_status link_set_dpms_off_v1(struct pipe_ctx *pipe_ctx)
- 		}
- 	}
- 
--	if (stream->signal == SIGNAL_TYPE_DISPLAY_PORT &&
-+	if (stale_on_link) {
-+		dc->hwss.disable_stream(pipe_ctx);
-+	} else if (stream->signal == SIGNAL_TYPE_DISPLAY_PORT &&
- 			!dp_is_128b_132b_signal(pipe_ctx)) {
- 
- 		/* In DP1.x SST mode, our encoder will go to TPS1
-@@ -2576,7 +2657,10 @@ enum dc_status link_set_dpms_off_v1(struct pipe_ctx *pipe_ctx)
- 	edp_set_panel_assr(link, pipe_ctx, &panel_mode_dp, false);
- 
- 	if (stream->timing.flags.DSC) {
--		if (dc_is_dp_signal(stream->signal))
-+		if (stale_on_link)
-+			/* release our DSC, leave the sink's DSC_ENABLE alone */
-+			link_set_dsc_on_stream(pipe_ctx, false);
-+		else if (dc_is_dp_signal(stream->signal))
- 			link_set_dsc_enable(pipe_ctx, false);
- 		else if (dc_is_hdmi_frl_signal(stream->signal))
- 			link_set_dsc_on_stream(pipe_ctx, false);
+ 	/* And add it to all existing BOs */
+ 	drm_exec_for_each_locked_object(exec, obj) {
 -- 
 2.56.1
 
