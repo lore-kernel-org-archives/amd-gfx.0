@@ -2,43 +2,96 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9020E606A320
-	for <amd-gfx@archiver.kernel.org>; Wed, 16 Dec 2026 22:55:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7522606A31D
+	for <amd-gfx@archiver.kernel.org>; Thu, 17 Dec 2026 01:05:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ETWMwYrk
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=4O8z65K8
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2DA08112CB3;
-	Wed, 16 Dec 2026 22:55:22 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8988F112CB0
- for <amd-gfx@lists.freedesktop.org>; Wed, 16 Dec 2026 22:55:15 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 65B8A45C67;
- Wed, 16 Dec 2026 22:55:15 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 350951F00936;
- Wed, 16 Dec 2026 22:55:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797461715;
- bh=74Cn6SpVLVK7Y2qD1RvBhRSmzJMbgUEbCtRBbNc3KFE=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=ETWMwYrkFaHXJIXeQRKjoOhUpB8+IyLAoVz9xXR45K0tMxiOlUpun8m6PaH8MlB41
- PKS405Jw4Ze5AQiBtnk9o0BRpzNgdFMoCQCiSqS6C0nw6DrXhs+L0+gWLkdaaC9Fz9
- C53FKxesl1IumQcJYvTmQJPULNWvkqPMw/6SeknhSortL2cTs6AND5IxkXa8GGXXvJ
- GMqBHiL1sAH9qiRyHYa8sJLLq7HLrp7bIITSEnkX2Ql9oDsk0FDD22C20pf7WP0AkT
- ohZeDzaJtqclK1JcWPqJN03sSbxwvBB45e+CqsbynoI0HoG7BCvlNsdQwODcmKY0zP
- UEYBLZ5CLKXlA==
-Message-ID: <sashiko-outbox-274142@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v12 6/9] drm/amdgpu: add NVE v0.5 IP block
-To: "Ruijing Dong" <ruijing.dong@amd.com>, amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261216222949.615093-7-ruijing.dong@amd.com>
-References: <20261216222949.615093-1-ruijing.dong@amd.com>
- <20261216222949.615093-7-ruijing.dong@amd.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 87C2C10EAAF;
+	Thu, 17 Dec 2026 01:05:44 +0000 (UTC)
+Received: from DM1PR04CU001.outbound.protection.outlook.com
+ (mail-centralusazon11010035.outbound.protection.outlook.com [52.101.61.35])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BC6BE10EF85
+ for <amd-gfx@lists.freedesktop.org>; Thu, 17 Dec 2026 01:05:38 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=tOIrFDUJL4uWfpasvUfLSWFT/Fu+cpmoXU5Q/RL5Wv12naGcN9Nq5qGjsu5xWlbuHZYgmTeQ4/wlDmyMPn4I/aqnayTa565eGfXon9JrbRv+6Rl48zJXOnIVRmyJLmPlM1WoJnlzoTEBKSR0GM2H1Zeh53GFpacqGEI0gOrIwt8KCADcGYYg1h6TsYltZGQQIm3WLi6yEryvIyXV73oNERzeE7zmr4Xj7QpWphulr9nV75Or/L+NxM7KOZkbcRg2S3AHct1HLXTdQAQsNs8XRGrADq0ugbp5c1/+OGguckY+23j275+NYenT8iGt3t4fqYK6V/rG7ICcX9gbfBHbkw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=lhImddnA9dbIzVR12x6QakpKF1duR0HZHxvM2/4FCMU=;
+ b=Gbb7IG10bIhJKRYR585WypX3kMAI+KKKDEkPdDo6/WJxrz/pRAKvuyTi1A8eRHqv2Ak7H5t4iIoSlAD9vJHRbbinHoSfnPLk1OENvVZs68F3eCCCO/a94q8jIHAV7jYDfcMYExDlzYNbwXHd3gAHHcwNx0LINZ0chQSTHHrRlaFqshnEcNxQpisJyfP/fGzpY9klHBiGdb4RRs35PUZYTZmZRFEf+N5PufCEuY9prvBoIX5oJbkgDiaTkBt7O7jglLrWE9j+JZAdtczMGFiwkRMADV3yDUM/Xo5wC7oZ18PhM0HxNcqLr2J5j9+eHlCdEWa/OIHJgquOXiWoYM8Hxg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=lhImddnA9dbIzVR12x6QakpKF1duR0HZHxvM2/4FCMU=;
+ b=4O8z65K8CMYWB409vE3fJwgXnCC4Z4m7/OVsNwuvoXvCUpiKfRTtKSKwSzve2dqRCH23hep7jxjq6hR70ZIIy0qU1PFlxOch4X1rpl66hD4f1h278a15llXFjU7f0ScMlHp6mTGxkg2hkgO3RU8B+8OAp5EJz6A8vdaLrWeGDfc=
+Received: from CH0P221CA0004.NAMP221.PROD.OUTLOOK.COM (2603:10b6:610:11c::14)
+ by DS4PR12MB9820.namprd12.prod.outlook.com (2603:10b6:8:2a7::15) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 17 Dec
+ 2026 01:05:35 +0000
+Received: from CH2PEPF000166BF.namprd04.prod.outlook.com
+ (2603:10b6:610:11c:cafe::61) by CH0P221CA0004.outlook.office365.com
+ (2603:10b6:610:11c::14) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Thu,
+ 17 Dec 2026 01:05:35 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com;
+ dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
+Received: from satlexmb10.amd.com (165.204.84.17) by
+ CH2PEPF000166BF.mail.protection.outlook.com (10.167.252.9) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Thu, 17 Dec 2026 01:05:34 +0000
+Received: from MKM-L1-THONTHA7.amd.com (10.180.168.240) by satlexmb10.amd.com
+ (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 16 Dec
+ 2026 19:05:34 -0600
+From: Thong Thai <thong.thai@amd.com>
+To: <amd-gfx@lists.freedesktop.org>
+CC: Thong Thai <thong.thai@amd.com>
+Subject: [PATCH] drm/amdgpu: give JPEG decode rings their own VM invalidation
+ engine
+Date: Wed, 16 Dec 2026 20:04:48 -0500
+Message-ID: <20261217010458.50-1-thong.thai@amd.com>
+X-Mailer: git-send-email 2.47.0.windows.2
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 22:55:14 +0000
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb10.amd.com
+ (10.181.42.219)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH2PEPF000166BF:EE_|DS4PR12MB9820:EE_
+X-MS-Office365-Filtering-Correlation-Id: f69f2c25-aeef-438f-2bed-08df5bd9dafa
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|1800799024|82310400026|36860700016|376014|23010399003|261021123027099003|18002099003|10067099003|56012099006|261028144727099003|261102123227099003|261009223027099003|261026121527099003|261026140227099003|11063799006|261022105027099003|261021121427099003;
+X-Microsoft-Antispam-Message-Info: xDW8JWkf01QU97lAgH04EwpCigFNCkjfC5Csz+ZN35AlJM8Q4Eu78ceH04BR+9LadeVFEzrpZfWZCe++dkuXngWojWl6VEx6RBIwCb/bAS3N+Mj4SX0jYNtdaNc0HeYhNjjKl0akUsmnOS9AiHB+sVoDVQ4/ACHiZGIoNAlV1m2bM9Q/c1AFH9IYiIBRX91fxI4LRm/x0bxQ4XqxH+bPyVzugWmKHReMEZeaxSKH8wKryJLVLR752BCWXYW+E+E0HhQ4LzeUyBZBdKSE0Ei0gWpwZJorZHEz7ejLH1SI5Kcky99CGNS+5uGsXYHQ6BGH7EBYHbA7LOLZf+UHWoN9xV5nTxGW2ndELsUBt4zkDpwqgzEN3zwz6R6/Q2nQ2xmb5pGHBiJ4PDNCUZvLsNIS+L0mcPXFRYVUJuQoUnssiUgUUafzT7bGFTp5+eaumrDuhtAlcacSH6lm+u/g0jmWtBa8EkUPxfRj+eOq49Ohz0J/VCipdTHj0w+/lNIyLv1SlxJKzpEknkEFYPtmp02ZrthzSiOYjimF3df1K4v3qDmtVRIdHtCYqQ3X2c0b+R4xxyuIHb3NWRt+kWeLo+fjy69xwk00a42TKMful3Ku3y8KlTyw6IQReEZCVutbNjq3x5iEnjSgMiJwTOsXpBiscHW6BWHQQIIPPojw00dnpj9oqK4+1lzAm2hmi1vc9OwXwCWfvT0ljNJnw/MgM69+4g==
+X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:satlexmb10.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
+ SFS:(13230040)(1800799024)(82310400026)(36860700016)(376014)(23010399003)(261021123027099003)(18002099003)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261009223027099003)(261026121527099003)(261026140227099003)(11063799006)(261022105027099003)(261021121427099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: 6cudpoRz/HvjDwItqj9sayM4ly7+I3SD0q67SfGeOG2ucvxccwJvUkqdqUH+Zx0UFPxavU3nB1gPebzzTeFDsQW5WJUERfelBx4NS0ph2x9JwzcCTIUzYwOegPfZzuEP7dcN4KUKk2P/fveDtR7LKFRUzON47nF7FfE0y9MMFffIfODH3AgOioItckfnb/Z4w4QgF51sU9vI+cdNKBDIjPjGHP1IyNvoZi6YCqpuPKpzOIk96ndbHKvYpV24y7yD5WnPVccQ9May1LWGlYzYtt89DVtEMfDW8JNYvNQSinq2vBrTCAV9U+IQv1sMfm+MQyTYE3L1wGdqXelOfnjo7BXDIXxml4UQTcg+kbjOL8OsXrfiDK8vmVakbnISYwpFHHrQIyU6k7wbv0tGuL2nOauLNzpUUiHaWlxpHYDYsNzfa3Z9OKU4egv/wKT6LJxm
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 01:05:34.9218 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: f69f2c25-aeef-438f-2bed-08df5bd9dafa
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
+ Helo=[satlexmb10.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: CH2PEPF000166BF.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS4PR12MB9820
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -48,310 +101,101 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] drm/amdgpu: nve_v0_5_set_pg_state_clk_only() races with peer
-  rings on wake
-- [Medium] drm/amdgpu: NVE ring/instance resets race with debugfs
-  test_ib and PCI AER
-- [Medium] drm/amdgpu: psp.mutex in nve_psp_post_load() risks dma_fence
-  AB-BA deadlock
-- [Medium] drm/amdgpu: NVE v0.5 lacks SR-IOV VF guard and reset/reinit
-  handling
-- [Low] drm/amdgpu: nve_v0_5_set_pg_state_clk_only() skips starting
-  missing queues
---
+JPEG decode rings in an instance share the VM invalidation engine
+assigned to the first ring. On hardware that does not serialize
+invalidation requests with the MMHUB semaphore, concurrent requests can
+overlap on the same REQ/ACK registers. A decoder may proceed after an
+ACK before its own invalidation has completed, then use stale VM
+translations. This can leave the decoder waiting indefinitely and the
+job unfinished.
 
-commit 14fa1f91a983508ac0497ac57313e2e3797a4549
-Author: Ruijing Dong <ruijing.dong@amd.com>
+After allocating engines to other rings, assign available engines to
+the remaining JPEG decode rings. If no engine is available, keep the
+existing sharing behavior.
 
-drm/amdgpu: add NVE v0.5 IP block
+Fixes: 07a70107fdcb ("drm/amdgpu: Jpeg uses shard VM invalidation engine")
+Assisted-by: Cursor
+Signed-off-by: Thong Thai <thong.thai@amd.com>
+---
+ drivers/gpu/drm/amd/amdgpu/amdgpu_gmc.c | 46 +++++++++++++++++++++++--
+ 1 file changed, 43 insertions(+), 3 deletions(-)
 
-This commit adds the NVE v0.5 IP block implementation, including power-gati=
-ng
-and reset sequencing, per-engine ring functions, scheduler command queue
-helpers, and decode, JPEG, encode, and VPP IB tests. It also registers
-AMD_IP_BLOCK_TYPE_NVE and wires NVE rings into the multimedia IB test
-timeout path.
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_gmc.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_gmc.c
+index 20b623c5aeabb..fde91642e544e 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_gmc.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_gmc.c
+@@ -640,6 +640,43 @@ int amdgpu_gmc_ras_sw_init(struct amdgpu_device *adev)
+ 	 */
+ #define AMDGPU_VMHUB_INV_ENG_BITMAP		0x1FFF3
+ 
++/**
++ * amdgpu_gmc_alloc_jpeg_inv_eng - give JPEG decode rings an engine of their own
++ * @adev: amdgpu device
++ * @vm_inv_engs: per hub bitmap of the VM invalidation engines still free
++
++ * Hand out the engines that are left once every other ring has one. A ring that
++ * finds none keeps sharing the engine of the first ring of its instance.
++ */
++static void amdgpu_gmc_alloc_jpeg_inv_eng(struct amdgpu_device *adev,
++					  unsigned int *vm_inv_engs)
++{
++	struct amdgpu_ring *ring;
++	unsigned int i, vmhub, inv_eng;
++
++	for (i = 0; i < adev->num_rings; ++i) {
++		ring = adev->rings[i];
++		vmhub = ring->vm_hub;
++
++		if (!amdgpu_jpeg_is_shared_inv_eng(adev, ring))
++			continue;
++
++		inv_eng = ffs(vm_inv_engs[vmhub]);
++		if (!inv_eng) {
++			dev_info(adev->dev,
++				"ring %s has no separate VM inv eng; sharing eng %u on hub %u\n",
++				 ring->name, ring->vm_inv_eng, vmhub);
++			continue;
++		}
++
++		ring->vm_inv_eng = inv_eng - 1;
++		vm_inv_engs[vmhub] &= ~(1 << ring->vm_inv_eng);
++
++		dev_info(adev->dev, "ring %s uses VM inv eng %u on hub %u\n",
++			 ring->name, ring->vm_inv_eng, ring->vm_hub);
++	}
++}
++
+ int amdgpu_gmc_allocate_vm_inv_eng(struct amdgpu_device *adev)
+ {
+ 	struct amdgpu_ring *ring;
+@@ -702,13 +739,16 @@ int amdgpu_gmc_allocate_vm_inv_eng(struct amdgpu_device *adev)
+ 			continue;
+ 		}
+ 
+-		/* All decode rings within one JPEG instance share one VM
+-		 * invalidation engine (no-op unless ring is a JPEG instance's
+-		 * first ring).
++		/* Each JPEG instance's decode rings initially share the first
++		 * ring's VM invalidation engine. amdgpu_gmc_alloc_jpeg_inv_eng()
++		 * assigns separate engines when available.
+ 		 */
+ 		amdgpu_jpeg_set_shared_inv_eng(adev, ring);
+ 	}
+ 
++	/* Hand the engines still available to the JPEG rings that are sharing one */
++	amdgpu_gmc_alloc_jpeg_inv_eng(adev, vm_inv_engs);
++
+ 	return 0;
+ }
+ 
+-- 
+2.34.1
 
-> diff --git a/drivers/gpu/drm/amd/amdgpu/nve_v0_5.c b/drivers/gpu/drm/amd/=
-amdgpu/nve_v0_5.c
-> new file mode 100644
-> index 0000000000000..d27c0429c8771
-> --- /dev/null
-> +++ b/drivers/gpu/drm/amd/amdgpu/nve_v0_5.c
-
-[ ... ]
-
-> +static int nve_v0_5_early_init(struct amdgpu_ip_block *ip_block)
-> +{
-> +	struct amdgpu_device *adev =3D ip_block->adev;
-> +	int i, r;
-> +
-> +	if (adev->firmware.load_type !=3D AMDGPU_FW_LOAD_PSP) {
-> +		dev_warn(adev->dev, "NVE needs PSP firmware loading, disabled\n");
-> +		adev->nve.num_inst =3D 0;
-> +		return -ENOENT;
-> +	}
-
-[Severity: Medium]
-Should NVE v0.5 be disabled on SR-IOV VFs until VF lifecycle and reset
-handling are wired up?
-
-On an SR-IOV VF with MP0 15.0.3, amdgpu_virt_fw_load_skip_check() skips
-loading AMDGPU_UCODE_ID_NVE, yet nve_v0_5_hw_init() still runs and submits
-AMDGPU_UCODE_ID_NVE_POST_LOAD via psp_execute_ip_fw_load(), which fails VF
-probe if the host has not loaded NVE firmware.
-
-Even if NVE initializes on a VF, amdgpu_device_ip_reinit_late_sriov() omits
-AMD_IP_BLOCK_TYPE_NVE from ip_order[], so a VF FLR skips re-initializing NVE
-and leaves amdgpu_ib_ring_tests() submitting to unbooted hardware (and even
-if added, nve_v0_5_hw_init() does not clear stale subsys_up or queues_up
-before calling nve_v0_5_start()).
-
-In addition, nve_v0_5_sw_init() sets AMDGPU_RESET_TYPE_PER_QUEUE without
-checking !amdgpu_sriov_vf(adev), attempting local queue resets instead of
-escalating to VF FLR. If SR-IOV VF support is out of scope here, returning
--ENOENT in nve_v0_5_early_init() when amdgpu_sriov_vf(adev) is true would
-avoid exposing an incomplete VF path.
-
-[ ... ]
-
-> +static int nve_psp_post_load(struct amdgpu_nve_inst *vinst)
-> +{
-> +	struct nve_cmd_buffer *cmd =3D vinst->post_load_mem.cpu_addr;
-> +
-> +	struct amdgpu_firmware_info ucode =3D {
-> +		.ucode_id   =3D AMDGPU_UCODE_ID_NVE_POST_LOAD,
-> +		.mc_addr    =3D vinst->post_load_mem.gpu_addr,
-> +		.ucode_size =3D sizeof(*cmd),
-> +	};
-> +
-> +	*cmd =3D (struct nve_cmd_buffer){
-> +		.cookie         =3D cpu_to_le32(NVE_CMD_BUFFER_COOKIE),
-> +		.stack_at_index =3D cpu_to_le32(NVE_AT_INDEX_STACK),
-> +		.code_at_index  =3D cpu_to_le32(NVE_AT_INDEX_CODE),
-> +		.data_at_index  =3D cpu_to_le32(NVE_AT_INDEX_DATA),
-> +	};
-> +
-> +	return psp_execute_ip_fw_load(&vinst->adev->psp, &ucode);
-> +}
-
-[Severity: Medium]
-Can acquiring adev->psp.mutex inside nve_psp_post_load() cause an ABBA
-deadlock on the dma_fence signaling path?
-
-When an NVE queue wakes from full power-gating inside
-drm_sched_run_job_work(), amdgpu_nve_ring_begin_use() calls
-nve_v0_5_set_pg_state_full() -> nve_v0_5_start() -> nve_psp_post_load() ->
-psp_execute_ip_fw_load() -> acquire_psp_cmd_buf(), taking adev->psp.mutex
-while the job's dma_fence is already published. Elsewhere in amdgpu_psp.c,
-amdgpu_psp_vbflash_write() and psp_read_spirom_debugfs_open() hold
-adev->psp.mutex across GFP_KERNEL allocations and TTM BO creation that can
-enter direct reclaim or eviction and wait on that NVE dma_fence:
-
-CPU0                              CPU1
-----                              ----
-lock(&adev->psp.mutex)
-                                  drm_sched_run_job_work()
-kvmalloc(..., GFP_KERNEL)
-  reclaim / TTM eviction
-  wait on NVE dma_fence
-                                  lock(&adev->psp.mutex)
-
- *** DEADLOCK ***
-
-CPU0: amdgpu_psp_vbflash_write() -> kvmalloc(..., GFP_KERNEL)
-CPU1: drm_sched_run_job_work() -> ... -> amdgpu_nve_ring_begin_use()
-      -> nve_v0_5_set_pg_state_full() -> ... -> nve_psp_post_load()
-      -> psp_execute_ip_fw_load() -> acquire_psp_cmd_buf()
-
-[ ... ]
-
-> +static int nve_v0_5_set_pg_state_clk_only(struct amdgpu_nve_inst *vinst,
-> +					  enum amd_powergating_state state,
-> +					  uint32_t queues)
-> +{
-> +	int r;
-> +
-> +	lockdep_assert_held(&vinst->reset_mutex);
-> +
-> +	if (state =3D=3D AMD_PG_STATE_GATE) {
-> +		if (vinst->cur_state =3D=3D AMD_PG_STATE_GATE)
-> +			return 0;
-> +
-> +		r =3D amdgpu_nve_pg_power_switch_off(vinst, AMD_NVE_SLICE_ALL);
-> +		WRITE_ONCE(vinst->cur_state, AMD_PG_STATE_GATE);
-> +
-> +		return r;
-> +	}
-> +
-> +	if (vinst->cur_state =3D=3D AMD_PG_STATE_UNGATE) {
-> +		if (!(queues & ~vinst->queues_up))
-> +			return 0;
-> +
-> +		return nve_v0_5_start(vinst, queues);
-> +	}
-> +
-> +	/* After a failed reset nothing is booted: add every queue again. */
-> +	if (!vinst->subsys_up)
-> +		return nve_v0_5_set_pg_state_full(vinst, state, NVE_V0_5_ACTIVE_QUEUES=
-);
-
-[Severity: Medium]
-Does passing NVE_V0_5_ACTIVE_QUEUES here race with concurrent submissions on
-peer NVE rings?
-
-Each active NVE queue runs on its own drm_gpu_scheduler workqueue without
-holding vinst->reset_mutex. When !vinst->subsys_up (for example after a
-failed instance reset), waking one queue calls nve_v0_5_add_queues() for
-every active queue, which runs nve_v0_5_init_ring_ctx() to zero ring->wptr,
-ring->wptr_old, rb_frame_start_wptr[q], and ring->ring[] while peer
-schedulers are still active.
-
-If a peer queue q1 previously failed to ungate in amdgpu_nve_ring_begin_use=
-()
-(which returns void and lets amdgpu_ib_schedule() continue), a concurrent
-wake on q2 wipes q1's ring mid-frame, tripping WARN_ON_ONCE(total_dw >
-NVE_RB_ALIGN_DW) in nve_v0_5_close_frame() and letting q1 ring the hardware
-doorbell on a torn frame:
-
-CPU0 (queue q1)                   CPU1 (queue q2)
-amdgpu_ring_alloc(ring[q1])
-  amdgpu_nve_ring_begin_use()
-    set_pg_state() fails
-    unlock(reset_mutex)
-  amdgpu_ib_schedule()
-    ring_ib_begin()
-                                  amdgpu_nve_ring_begin_use()
-                                    lock(reset_mutex)
-                                    nve_v0_5_set_pg_state_clk_only()
-                                      nve_v0_5_set_pg_state_full()
-                                        nve_v0_5_init_ring_ctx(q1)
-                                          ring->wptr =3D 0;
-                                          amdgpu_ring_clear_ring()
-                                        cur_state =3D AMD_PG_STATE_UNGATE
-    nve_v0_5_close_frame()        <-- torn frame / WARN_ON_ONCE
-    nve_v0_5_ring_set_wptr()      <-- rings live doorbell
-
-Even without a prior ungate failure, amdgpu_ring_alloc() reads ring->wptr
-and writes ring->wptr_old before calling begin_use(), causing a data race
-with nve_v0_5_init_ring_ctx() zeroing them on the peer ring. Passing queues
-instead of NVE_V0_5_ACTIVE_QUEUES would avoid reinitializing active peer
-rings.
-
-> +
-> +	r =3D amdgpu_nve_pg_power_switch_on(vinst, nve_queues_to_slices(queues)=
-);
-> +	if (r)
-> +		return r;
-> +
-> +	WRITE_ONCE(vinst->cur_state, AMD_PG_STATE_UNGATE);
-> +
-> +	return 0;
-> +}
-
-[Severity: Low]
-Can this ungate path return 0 without starting a queue missing from
-vinst->queues_up?
-
-When cur_state is AMD_PG_STATE_GATE with subsys_up non-zero, this path powe=
-rs
-the slices on and returns 0 without checking (queues & ~vinst->queues_up) or
-calling nve_v0_5_start(). If nve_v0_5_reset_queue() clears BIT(q) in
-vinst->queues_up and fails, and idle_work clock-gates the instance before
-nve_v0_5_reset_instance() acquires reset_mutex, a concurrent
-amdgpu_nve_ring_begin_use() on queue q receives 0 here, clears vinst->gated,
-and submits to an unregistered queue, causing the submission to time out.
-
-[ ... ]
-
-> +	mutex_lock(&vinst->reset_mutex);
-> +
-> +	/* Jobs that bypass the schedulers wait on reset_mutex until the queues=
- are back. */
-> +	WRITE_ONCE(vinst->gated, true);
-> +	scoped_guard(mutex, &vinst->doorbell_lock)
-> +		WRITE_ONCE(vinst->cur_state, AMD_PG_STATE_GATE);
-> +
-> +	r =3D amdgpu_nve_pg_power_switch_off(vinst, AMD_NVE_SLICE_ALL);
-
-[ ... ]
-
-> +	/* The queue tests below go through begin_use: take its fast path. */
-> +	WRITE_ONCE(vinst->cur_state, AMD_PG_STATE_UNGATE);
-> +	/* Pairs with smp_load_acquire() of ->gated. */
-> +	smp_store_release(&vinst->gated, false);
-> +
-> +	for (j =3D 0; j < NVE_QUEUE_TYPE__MAX; j++) {
-> +		/* Skip rings that failed their boot IB test. */
-> +		if (!nve_v0_5_queue_active(j) || !vinst->ring[j].sched.ready)
-> +			continue;
-> +		r =3D nve_v0_5_validate_queue(&vinst->ring[j]);
-> +		if (r) {
-> +			dev_err(adev->dev, "reset: queue %d validation failed (%d)\n",
-> +				j, r);
-> +			goto unlock;
-> +		}
-> +	}
-> +
-> +unlock:
-> +	if (!r) {
-> +		for (j =3D 0; j < NVE_QUEUE_TYPE__MAX; j++) {
-> +			if (nve_v0_5_queue_active(j))
-> +				drm_sched_wqueue_start(&vinst->ring[j].sched);
-> +		}
-> +	} else {
-
-[Severity: Medium]
-Can nve_v0_5_reset_instance() and nve_v0_5_reset_queue() race with debugfs
-amdgpu_test_ib and PCI AER because neither acquires adev->reset_domain->sem
-or drains in-flight direct submissions?
-
-amdgpu_job_timedout() invokes amdgpu_ring_reset() without holding
-adev->reset_domain->sem. Meanwhile, amdgpu_debugfs_test_ib_show() and
-amdgpu_pci_error_detected() run outside reset_domain->wq under
-down_write(&adev->reset_domain->sem), stop all schedulers (which does not
-cancel an already-running work_tdr), and in debugfs submit direct IBs onto
-NVE rings bypassing the schedulers:
-
-CPU0 (amdgpu_job_timedout)        CPU1 (amdgpu_debugfs_test_ib_show)
-                                  down_write(&reset_domain->sem)
-                                  drm_sched_wqueue_stop()
-                                  amdgpu_nve_ring_begin_use()
-                                    fast path: queue_ready() =3D=3D true
-nve_v0_5_reset_instance()
-  lock(reset_mutex)
-  vinst->gated =3D true
-  pg_power_switch_off()
-                                    pg_power_switch_on()  <-- re-powers
-                                      (outside reset_mutex)   mid-reset
-  nve_v0_5_cold_init()
-    zeroes context BO
-  nve_v0_5_init_ring_ctx()
-                                  amdgpu_ib_schedule()    <-- corrupts
-                                    writes ring/ring_ctx      ring state
-
-nve_v0_5_reset_instance() also reopens the lockless begin_use() fast path by
-clearing vinst->gated before nve_v0_5_validate_queue() finishes, and
-nve_v0_5_reset_queue() similarly skips draining submit_cnt[q] and restores
-BIT(q) in queues_up before validation, letting a concurrent direct IB mutate
-the ring alongside validation or abort.
-
-On success, nve_v0_5_reset_instance() also calls drm_sched_wqueue_start()
-unconditionally without holding adev->reset_domain->sem, prematurely
-unparking NVE schedulers while debugfs test_ib or PCI AER expects all
-schedulers to remain stopped.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216222949.6150=
-93-1-ruijing.dong@amd.com?part=3D6
