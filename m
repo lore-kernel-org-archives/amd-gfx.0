@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFBED606A329
-	for <amd-gfx@archiver.kernel.org>; Thu, 17 Dec 2026 06:56:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1610606A31D
+	for <amd-gfx@archiver.kernel.org>; Thu, 17 Dec 2026 06:58:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MbwFdxCJ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KLYSJ9Vo
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3322610E992;
-	Thu, 17 Dec 2026 06:56:38 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 50BE810E992
- for <amd-gfx@lists.freedesktop.org>; Thu, 17 Dec 2026 06:56:32 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 684C310E407;
+	Thu, 17 Dec 2026 06:58:39 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E4B9110E407
+ for <amd-gfx@lists.freedesktop.org>; Thu, 17 Dec 2026 06:58:32 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 8816E609F4;
- Thu, 17 Dec 2026 06:56:31 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C0DC1F01576;
- Thu, 17 Dec 2026 06:56:31 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id BE33944150;
+ Thu, 17 Dec 2026 06:58:32 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E55D1F00936;
+ Thu, 17 Dec 2026 06:58:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797490591;
- bh=8ae30kE/quhWG9aAhrJ/eyAy+W+/u8/Rlyof9Rz8g/4=;
+ s=k20260515; t=1797490712;
+ bh=aUoSD1V0aShdZ+iikAhZMlsyL99ABjAjjMwvZCmthPg=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=MbwFdxCJUc44p2jYILrLFAHzslHglTSevu1y8Hwqf5UgwuUWT+vPNEYdio7Xs2SR1
- j274g8jVzHVkB03Ur7lHBPPzyedbbG3n6vpAJV7R1M6C41GCvya2wP+Zkpwj7joncZ
- EmitHsBUFvuI7xbXTqhEYRIEdM+uep3aDNHGV/SfNZqgJ118eqq8e41dKmgisD0/vE
- 7a4Off8vQd8J5sFy0EoNz1ND2XeFYk/a3RjPlmFG+8Yo+MrFoYGZ+7K8+ZVz50ve4y
- 9u6dSW2k4nk1uoU9vYxFYhWM6BDlM+xUFnz7kM3ltmEKNOAzZCEmG8aEjlplXvTCOF
- xK4kEVz55QHJw==
-Message-ID: <sashiko-outbox-274638@kernel.org>
+ b=KLYSJ9VoW6xLn7uZwUbQS1KKhSviqVKAHh6zmTWllTHSHcMUEg0hqo8KtPlhGYHdC
+ o1zRtsjqV6bXdN1RCtGVQaChkgIAjdGLq0bjqJj80uHYZmMQv8AwnC/cKzY4bbXbOV
+ /uMCuzLp35A/tn7CHaDK5WLkopeGlcc7DJ1H9CV+ZaxOgjLdphHK8xjoB97E6r8gnC
+ FwJ2WKz7XMItMADKsUT6L0ZVo0UMakAo6STCag1FtAQfXozeZPPSUT7HvyGvoFepQ1
+ 8/0GDVv6tQOqqMSypwMGgokfZbZ+yEdVLXMdyMc8C3xfRDZQyTT3TcP+gO49asKKOC
+ wC0l7VJcuwz0w==
+Message-ID: <sashiko-outbox-274641@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 14/14] drm/amdgpu/doc: document GFX user queue
- recovery after an engine reset
+Subject: Re: [PATCH v7 02/14] drm/amdgpu/ring: preserve pending backups
+ across reset escalation
 To: "Jesse Zhang" <Jesse.Zhang@amd.com>, amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261217063402.2388301-14-Jesse.Zhang@amd.com>
+In-Reply-To: <20261217063402.2388301-2-Jesse.Zhang@amd.com>
 References: <20261217063402.2388301-1-Jesse.Zhang@amd.com>
- <20261217063402.2388301-14-Jesse.Zhang@amd.com>
+ <20261217063402.2388301-2-Jesse.Zhang@amd.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 06:56:30 +0000
+Date: Thu, 17 Dec 2026 06:58:32 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,57 +60,84 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] drm/amdgpu/doc: userq.rst references undefined
-  AMDGPU_USERQ_OP_QUERY_STATUS
+- [Medium] drm/amdgpu: stale ring_backup_pending after failed non-KCQ
+  compute reset
 --
 
-commit 85cbf556be417999c3eb693376014bc7c2ca749f
-Author: Jesse Zhang <Jesse.Zhang@amd.com>
+commit 2c3c77b6a98b3afb551d5aca00dd8f434b6907ab
+Author: Timur Krist=C3=B3f <timur.kristof@gmail.com>
 
-drm/amdgpu/doc: document GFX user queue recovery after an engine reset
+drm/amdgpu/ring: preserve pending backups across reset escalation
 
-This commit updates Documentation/gpu/amdgpu/userq.rst to describe how
-GFX user queues are handled after a GFX engine reset and notes the
-current USERQ ioctl behavior for status queries.
+This commit adds a per-ring ring_backup_pending flag to preserve the
+initial ring command backup across reset escalation until a ring test
+and replay succeed, fence completion is forced, or schedulers resume.
 
-> diff --git a/Documentation/gpu/amdgpu/userq.rst b/Documentation/gpu/amdgp=
-u/userq.rst
-> index 88f54393b2201..ed9813e4eb4fb 100644
-> --- a/Documentation/gpu/amdgpu/userq.rst
-> +++ b/Documentation/gpu/amdgpu/userq.rst
-> @@ -145,10 +145,13 @@ the queues are preempted, if the queue is hung, the=
- preemption will fail.
->  Driver will then look up the queues that failed to preempt and reset the=
-m and
->  record which queues are hung.
+Link: https://lists.freedesktop.org/archives/amd-gfx/2026-November/158705.h=
+tml
+Link: https://lists.freedesktop.org/archives/amd-gfx/2026-November/158714.h=
+tml
+
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c b/drivers/gpu/drm/a=
+md/amdgpu/amdgpu_ring.c
+> index be91143d9aed6..fb1edb1136847 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
+
+[ ... ]
+
+> @@ -905,8 +907,12 @@ bool amdgpu_ring_sched_ready(struct amdgpu_ring *rin=
+g)
+>  void amdgpu_ring_reset_helper_begin(struct amdgpu_ring *ring,
+>  				    struct amdgpu_fence *guilty_fence)
+>  {
+> -	/* back up the non-guilty commands */
+> -	amdgpu_ring_backup_unprocessed_commands(ring, guilty_fence);
+> +	/* Preserve the first backup across reset escalation, even if empty. */
+> +	if (!ring->ring_backup_pending)
+> +		amdgpu_ring_backup_unprocessed_commands(ring, guilty_fence);
+> +	else if (guilty_fence)
+> +		ring->guilty_fence =3D guilty_fence;
+> +	ring->ring_backup_pending =3D true;
+>  }
 > =20
-> -On the UMD side, we will add a USERQ QUERY_STATUS IOCTL to query the que=
-ue
-> -status.  UMD will provide the queue id in the IOCTL and the kernel driver
-> -will check if it has already recorded the queue as hung (e.g., due to fa=
-iled
-> -peemption) and report back the status.
-> +A GFX engine reset cancels any pending work on a user queue that is still
-> +connected to a pipe. The driver leaves the queue unmapped, marks it as h=
-ung
-> +and signals its outstanding fences. The same applies if the driver cannot
-> +remap a queue after the reset. The UMD must create a new queue to contin=
-ue.
-> +
-> +The USERQ ioctl currently returns ``-EINVAL`` for
-> +``AMDGPU_USERQ_OP_QUERY_STATUS``.
+>  int amdgpu_ring_reset_helper_end(struct amdgpu_ring *ring,
+> @@ -921,6 +927,7 @@ int amdgpu_ring_reset_helper_end(struct amdgpu_ring *=
+ring,
+> =20
+>  	/* set an error on all fences from the context and reemit */
+>  	amdgpu_ring_set_fence_errors_and_reemit(ring, guilty_fence);
+> +	ring->ring_backup_pending =3D false;
+> =20
+>  	return 0;
+>  }
 
-[Severity: Low]
-Should this reference AMDGPU_USERQ_OP_QUERY_STATUS when that macro is not
-defined in the UAPI headers?
+[Severity: Medium]
+Can ring->ring_backup_pending remain stale after a failed non-KCQ
+compute reset?
 
-include/uapi/drm/amdgpu_drm.h only defines AMDGPU_USERQ_OP_CREATE and
-AMDGPU_USERQ_OP_FREE, and amdgpu_userq_ioctl() rejects any other opcode
-with -EINVAL.  Naming a non-existent symbol in code formatting can
-mislead userspace authors into using a macro that fails to compile; it
-might be clearer to state that no queue-status query opcode is currently
-defined in the USERQ UAPI.
+In amdgpu_gfx_reset_mes_compute() with ring =3D=3D NULL (for example from
+amdgpu_userq_hang_detect_work()), resetting a hung KCQ sets
+ring_backup_pending in amdgpu_ring_reset_helper_begin().
+
+If amdgpu_ring_reset_helper_end() then fails in amdgpu_ring_test_ring(),
+ring_backup_pending stays true, yet amdgpu_gfx_reset_mes_compute()
+returns r (0) instead of ring_err, so full GPU recovery does not run.
+
+A later successful non-KCQ reset calls
+amdgpu_gfx_reset_start_compute_scheds(), restarting every compute
+scheduler without clearing ring_backup_pending (unlike
+amdgpu_device_sched_resume()).
+
+Once that KCQ accepts new jobs, the next reset skips backing them up and
+amdgpu_ring_set_fence_errors_and_reemit() replays stale packets from
+ring->ring_backup[0..] while under-allocating ring space, or
+force-cancels innocent pending jobs if ring_backup_entries_to_copy is 0.
+
+Clearing ring->ring_backup_pending in
+amdgpu_gfx_reset_start_compute_scheds() before restarting each scheduler
+would avoid reusing a stale backup.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217063402.2388=
-301-1-Jesse.Zhang@amd.com?part=3D14
+301-1-Jesse.Zhang@amd.com?part=3D2
