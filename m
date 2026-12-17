@@ -2,46 +2,71 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F787606A32D
-	for <amd-gfx@archiver.kernel.org>; Fri, 18 Dec 2026 09:09:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 842A7606A32D
+	for <amd-gfx@archiver.kernel.org>; Fri, 18 Dec 2026 09:09:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=thundermail.com header.i=@thundermail.com header.a=ed25519-sha256 header.s=2025nov03e header.b=1j1O7yMD;
-	dkim=pass (2048-bit key, unprotected) header.d=thundermail.com header.i=@thundermail.com header.a=rsa-sha256 header.s=2025nov03r header.b=xUVOJX0Y
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SdtyVJpM
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EB8D7113505;
-	Fri, 18 Dec 2026 09:09:30 +0000 (UTC)
-Authentication-Results: gabe.freedesktop.org;
-	dkim=permerror (0-bit key) header.d=thundermail.com header.i=@thundermail.com header.b="1j1O7yMD";
-	dkim=temperror (0-bit key) header.d=thundermail.com header.i=@thundermail.com header.b="xUVOJX0Y";
-	dkim-atps=neutral
-Received: from mail.thundermail.com (smtp000.thundermail.com [5.60.96.8])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3D24310F09B
- for <amd-gfx@lists.freedesktop.org>; Thu, 17 Dec 2026 21:54:15 +0000 (UTC)
-DKIM-Signature: v=1; a=ed25519-sha256; s=2025nov03e; d=thundermail.com;
- c=relaxed/relaxed; r=y; 
- h=Message-ID:Date:Subject:To:From; t=1797544453; bh=qtsKhJfNOiqC5+Y1c+886/I
- L2zo/tmLuD4GiRY+spvo=; b=1j1O7yMDaFieYlcZBdvIVVmYbh8GlCiFPrPhXFtngyFWgJKqQo
- rXgFzdnqSU/Z6zD2KXQ8vrfE6NIhbWU2C9AA==;
-DKIM-Signature: v=1; a=rsa-sha256; s=2025nov03r; d=thundermail.com;
- c=relaxed/relaxed; r=y; 
- h=Message-ID:Date:Subject:To:From; t=1797544453; bh=qtsKhJfNOiqC5+Y1c+886/I
- L2zo/tmLuD4GiRY+spvo=; b=xUVOJX0YjwHmDiMnoa1QG+g0ziuILU+kzO9NxLgmv8N/WzXMgT
- 66OBM733Nl4KX510LpzC7POVVDoJjCWhXHXhLNoglsHk2vtZ4ZRIQGmwlvNHdL1VPfFURJl3aoE
- H09tiNp9mJOBZjKQ9vG5QOnFxjtergpschgs1ZGakvOjJG/An6yYF+WcPvIsrjt1WzL2O9PA1yR
- kglBKLCYOgNWh1m2vIGpXTzALtzyo+ojsEp/hRMAIwTw5T8ylFi6MFZg4TJ3dO6CU5TrLjGZvaA
- qM5i/aApeQSQYhZXS+WNUUze4X9eaWXtQtq5MA1CL0zHAcz0JrnKhsZeHcWKHsodp9w==;
-From: Gregory Pappas <gregorypappas@thundermail.com>
-To: amd-gfx@lists.freedesktop.org
-Cc: alexander.deucher@amd.com, christian.koenig@amd.com,
- mario.limonciello@amd.com, kenneth.feng@amd.com,
- Gregory Pappas <gregorypappas@thundermail.com>
-Subject: [PATCH v3] drm/amdgpu/gfx11: increase RLC_PG_DELAY_3 on GC 11.5/11.7
-Date: Thu, 17 Dec 2026 15:54:11 -0600
-Message-ID: <20261217215411.84438-1-gregorypappas@thundermail.com>
-X-Mailer: git-send-email 2.56.1
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1F75E1134EB;
+	Fri, 18 Dec 2026 09:09:33 +0000 (UTC)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 119191131A8;
+ Thu, 17 Dec 2026 16:06:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1797523584; x=1829059584;
+ h=date:from:to:cc:subject:in-reply-to:message-id:
+ references:mime-version;
+ bh=smXshlyKjJ02PF1Ct76Wfcx4JyY87J+f+nloYqfuLy4=;
+ b=SdtyVJpMMPDni1uE7nKiTUVwkkCr4ICHaGSbBVDipdWUNqup3xmNzdr1
+ V0G5maoUY9lbAWARw6hEeHBTg/i2bh7nAaZ4or8E69pCA6HeXd704ZYqa
+ jhdQiCES4iZUfQI+KFW+zRHDcwb5xfhKzfpBEWmGalasnvJzI0vhmbtqL
+ TFQzkKc/6EVNo1DICYKD2ENvJl92TIUO1B1n2ISU/QM8EBwXIeXTPMFX0
+ hPfFfo8bKFYGK44+RNHKGMywTFsagmUd5sngZGcLk08rF6ctD0MObTDOK
+ IjYp0t0CT1TaRB1s3TtEjhKr4PuQ9Ds7i7L/7QXBY8Bkse5hcGYQlb358 w==;
+X-CSE-ConnectionGUID: 5N1jImyaSAqcfSOuWErQ7A==
+X-CSE-MsgGUID: Rr1UwVu/RbGP5pfqLdirfA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="172346"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="172346"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+ by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 17 Dec 2026 08:06:23 -0800
+X-CSE-ConnectionGUID: 1NLURH2mTJOSqnUctbG6gA==
+X-CSE-MsgGUID: E+Bd2q0WSpaN0kuVcFwI5g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="17889228"
+Received: from ettammin-mobl3.ger.corp.intel.com ([10.245.245.231])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 17 Dec 2026 08:06:17 -0800
+Date: Thu, 17 Dec 2026 18:03:31 +0200 (EET)
+From: Kai Vehmanen <kai.vehmanen@linux.intel.com>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, 
+ Thomas Zimmermann <tzimmermann@suse.de>, dri-devel@lists.freedesktop.org
+cc: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
+ Jani Nikula <jani.nikula@linux.intel.com>, 
+ =?ISO-8859-15?Q?Ville_Syrj=E4l=E4?= <ville.syrjala@linux.intel.com>, 
+ Rodrigo Vivi <rodrigo.vivi@intel.com>, 
+ Joonas Lahtinen <joonas.lahtinen@linux.intel.com>, 
+ Tvrtko Ursulin <tursulin@ursulin.net>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, Takashi Iwai <tiwai@suse.com>, 
+ Jaroslav Kysela <perex@perex.cz>, linux-sound@vger.kernel.org, 
+ Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>, 
+ Alex Deucher <alexander.deucher@amd.com>, amd-gfx@lists.freedesktop.org, 
+ Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>, 
+ =?ISO-8859-15?Q?Tom=E1=A8_Hnyk?= <tomashnyk@gmail.com>, 
+ Wim Taymans <wtaymans@redhat.com>, nouveau@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 0/2] drm: Populate ELD Port_ID to identify audio
+ endpoints
+In-Reply-To: <20261130142352.635531-1-kai.vehmanen@linux.intel.com>
+Message-ID: <289a66c1-af26-a8ba-b826-703da36c30ce@linux.intel.com>
+References: <20261130142352.635531-1-kai.vehmanen@linux.intel.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - Westendinkatu 7 02160 Espoo
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
 X-Mailman-Approved-At: Fri, 18 Dec 2026 09:08:53 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -53,73 +78,38 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+X-Spam-Status: No, score=-5.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-GC 11.5/11.7 APUs currently reuse RLC_PG_DELAY_3_DEFAULT_GC_11_0_1
-(0x1388) in gfx_v11_cntl_power_gating(). On bursty GPU workloads, this
-causes gfxclk to drop by ~300-480 MHz and increases GPU execution time
-by ~15-40% (tested on GC 11.5.1 and GC 11.5.2).
+Hey,
 
-Update RLC_PG_DELAY_3 to match the Windows driver settings:
-- 0xffffffff for GC 11.5.0, 11.5.1, 11.5.2, 11.5.3, and 11.5.6
-- 0x1c20 for GC 11.5.4, 11.7.0, 11.7.1, and 11.7.2
+On Mon, 30 Nov 2026, Kai Vehmanen wrote:
 
-This eliminates the slowdown while keeping power gating active on longer
-idle periods and leaving idle and light-workload power unchanged.
+> The ELD Port_ID field (bytes 8..15 of the baseline block) is typically
+> zero on Linux today: drm_edid_to_eld() leaves it empty and no in-tree driver
+> fills it in. amdgpu, radeon and nouveau pass the raw connector->eld to
+> the audio component. On the amdgpu DC Azalia register path the value
+> is a hardcoded constant, the same for every port.
+> Only closed display drivers fill the value.
+[...]
+> so every driver gets it without changes. I went with an opt-in helper
+> to avoid changing the ELD contents seen by all drivers and existing
+> userspace at once.
+[...]
+> Pipewire added support for "Port_ID" in merge request:
+> https://gitlab.freedesktop.org/pipewire/pipewire/-/merge_requests/3025
 
-Closes: https://gitlab.freedesktop.org/drm/amd/-/issues/6293
-Signed-off-by: Gregory Pappas <gregorypappas@thundermail.com>
----
-Changes in v3:
-- Set GC 11.5.4, 11.7.0, 11.7.1, and 11.7.2 to 0x1c20 to match the Windows
-  driver settings provided by Kenneth Feng (Mario Limonciello)
-Changes in v2:
-- Keep GC 11.7 in the GC 11.5 case (Mario Limonciello)
+a friendly ping on this series. Patches 1-2 have reviews from 
+sound and xe/i915 maintainers. No comments from other GPU drivers.
 
- drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+Is the common bit ok for drm-misc?
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c b/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c
-index da4e1cf9e..262f1c757 100644
---- a/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c
-@@ -56,6 +56,8 @@
- 
- #define RLCG_UCODE_LOADING_START_ADDRESS	0x00002000L
- #define RLC_PG_DELAY_3_DEFAULT_GC_11_0_1	0x1388
-+#define RLC_PG_DELAY_3_DEFAULT_GC_11_5_0	0xffffffff
-+#define RLC_PG_DELAY_3_DEFAULT_GC_11_5_4	0x1c20
- 
- #define regCGTT_WD_CLK_CTRL		0x5086
- #define regCGTT_WD_CLK_CTRL_BASE_IDX	1
-@@ -5826,15 +5828,20 @@ static void gfx_v11_cntl_power_gating(struct amdgpu_device *adev, bool enable)
- 		switch (amdgpu_ip_version(adev, GC_HWIP, 0)) {
- 		case IP_VERSION(11, 0, 1):
- 		case IP_VERSION(11, 0, 4):
-+			WREG32_SOC15(GC, 0, regRLC_PG_DELAY_3, RLC_PG_DELAY_3_DEFAULT_GC_11_0_1);
-+			break;
- 		case IP_VERSION(11, 5, 0):
- 		case IP_VERSION(11, 5, 1):
- 		case IP_VERSION(11, 5, 2):
- 		case IP_VERSION(11, 5, 3):
--	        case IP_VERSION(11, 5, 4):
- 		case IP_VERSION(11, 5, 6):
-+			WREG32_SOC15(GC, 0, regRLC_PG_DELAY_3, RLC_PG_DELAY_3_DEFAULT_GC_11_5_0);
-+			break;
-+		case IP_VERSION(11, 5, 4):
- 		case IP_VERSION(11, 7, 0):
- 		case IP_VERSION(11, 7, 1):
--			WREG32_SOC15(GC, 0, regRLC_PG_DELAY_3, RLC_PG_DELAY_3_DEFAULT_GC_11_0_1);
-+		case IP_VERSION(11, 7, 2):
-+			WREG32_SOC15(GC, 0, regRLC_PG_DELAY_3, RLC_PG_DELAY_3_DEFAULT_GC_11_5_4);
- 			break;
- 		default:
- 			break;
--- 
-2.56.1
+To clarify the merge path: would drm-misc maintainers be okay with acking 
+patch 1 so the whole series can go through drm-intel-next (or should I 
+split patch 1 out for drm-misc-next)?
+
+Br, Kai
