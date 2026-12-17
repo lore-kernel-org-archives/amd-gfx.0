@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92A8C606A31D
-	for <amd-gfx@archiver.kernel.org>; Thu, 17 Dec 2026 06:55:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4F1E606A31D
+	for <amd-gfx@archiver.kernel.org>; Thu, 17 Dec 2026 06:55:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=abgZmmlk
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BXGgbS4o
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2B76E10E220;
-	Thu, 17 Dec 2026 06:54:55 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E406D10E220
- for <amd-gfx@lists.freedesktop.org>; Thu, 17 Dec 2026 06:54:48 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4880710E8EC;
+	Thu, 17 Dec 2026 06:55:06 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E325810E60E
+ for <amd-gfx@lists.freedesktop.org>; Thu, 17 Dec 2026 06:54:59 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 5A241609CE;
- Thu, 17 Dec 2026 06:54:48 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E89251F00936;
- Thu, 17 Dec 2026 06:54:47 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 968F343446;
+ Thu, 17 Dec 2026 06:54:59 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65AFB1F00936;
+ Thu, 17 Dec 2026 06:54:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797490488;
- bh=txus7siuqy45h2R4rg4iQ/Eit7ZdFWNmx+4hnOFWSFE=;
+ s=k20260515; t=1797490499;
+ bh=sDm8pCAlib7U0I1sAFM1H17dXpdwd+1Ny8V3QgDgC1s=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=abgZmmlkWa/Fy/WsYTpuE84S1TKK7w71mXvZa5P8qT4E0iV1tBdkBPrUx+szRuYFr
- aXwDJmWVsGF08ZRmCj9XVFwwqUM46JViH6kdcyTBOyN3yyFadi0l8AZK0R5i2C1wIG
- SGsqcy31SDwh/z6bgQSCSBgLqruHQpwmjT/EDDzoMsoen3rwy8GARKJte7Bc8zDjnn
- 6Yov5iW5Y+BQOnQil85Suf/j/l4zaqKXXxzHVjuWCl/e70qmdM8df8BbTHj6JhsYtV
- B+81fG7Ze5IlPtdg5FQCsGI0LDk2HGb7GUpjkT8zBW8d0v94U0momkao98H2fcMrsB
- zeL/vCAmwyMLg==
-Message-ID: <sashiko-outbox-274633@kernel.org>
+ b=BXGgbS4oZzCQOvecDCAWvtosD7VzYkRtePfZSAbxK9p2LlBBWd9vxQpL5L58ALUSR
+ StL2B/VH0mUKCw09BrMTNrY0iC6DW0NTBMms9Z+UGInrQXhywhsQphiQ7xzRGv/+6Z
+ 8PXl1gPvBD/FUmUOGSgxIBk+QHDMA/0uvoo4T0jPMnZkbhPRl5danv+AlNmN1MJHEv
+ OwwdSlP/BVnX7J1HF1wSBA7m3JZG+dLCuWmuVgJast3/uHs8s/UUlMO3AE9U6m+dbG
+ AsMSndyb+ka6kE2FcvMMjdh2xJHQXT03Dx2aH2iAA4FcXe2aUr//kSF7EraBEUnTdJ
+ Aw9RoaEw4jzrw==
+Message-ID: <sashiko-outbox-274634@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 10/14] drm/amdgpu/gfx12: include SOFT_RESET_GFX in
- the gfx engine soft reset
+Subject: Re: [PATCH v7 03/14] drm/amdgpu: add an engine scope to the IP
+ block soft reset
 To: "Jesse Zhang" <Jesse.Zhang@amd.com>, amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261217063402.2388301-10-Jesse.Zhang@amd.com>
+In-Reply-To: <20261217063402.2388301-3-Jesse.Zhang@amd.com>
 References: <20261217063402.2388301-1-Jesse.Zhang@amd.com>
- <20261217063402.2388301-10-Jesse.Zhang@amd.com>
+ <20261217063402.2388301-3-Jesse.Zhang@amd.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 06:54:47 +0000
+Date: Thu, 17 Dec 2026 06:54:58 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -58,257 +58,177 @@ X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 7 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [High] drm/amdgpu/gfx12: SOFT_RESET_GFX lacks SDMA and compute
-  quiescing
-- [High] drm/amdgpu/gfx12: MES halt and SOFT_RESET_GFX race with PASID
-  TLB flush
-- [Medium] drm/amdgpu/gfx12: SOFT_RESET_GFX loses hw_init golden and
-  per-VMID state
-- [Medium] drm/amdgpu/gfx12: wait_gc_idle() timeout leaves PFP and ME
-  halted
-- [Medium] drm/amdgpu/gfx12: RLC stop/restore in soft reset races with
-  safe-mode callers
-- [Medium] drm/amdgpu: gfx_v12_0_soft_reset_gfx_cp() leaves PFP/ME
-  halted on timeout
-- [Low] drm/amdgpu/gfx12: post-reset CP_STAT wait runs even when reset
-  is skipped
+- [High] drm/amdgpu: down_read reset_domain->sem breaks engine soft
+  reset exclusion
+- [High] drm/amdgpu: lock-order inversion in
+  amdgpu_device_ip_soft_reset() begin_use
+- [Medium] drm/amdgpu: amdgpu_device_ip_soft_reset() ignores engine inst
+  in ring helpers
+- [Medium] drm/amdgpu: regSCRATCH_REG0 and MES race after
+  soft_reset_engine()
 --
 
-commit 0bc87fdbff06de6750affea48991a049b4a73199
+commit 80bb111e3349682c52a0836f5a77e7718326066f
 Author: Jesse Zhang <Jesse.Zhang@amd.com>
 
-drm/amdgpu/gfx12: include SOFT_RESET_GFX in the gfx engine soft reset
+drm/amdgpu: add an engine scope to the IP block soft reset
 
-This commit adds GRBM_SOFT_RESET.SOFT_RESET_GFX to the GFX12 engine soft
-reset in gfx_v12_0_soft_reset_gfx_cp().  Before pulsing the reset, it halts
-MES and RLC F32 and polls GC memory interfaces to drain via a new
-gfx_v12_0_wait_gc_idle() helper, skipping the pulse and returning an error
-on timeout.
+This patch adds an optional soft_reset_engine() callback to struct
+amd_ip_funcs and updates amdgpu_device_ip_soft_reset() to use it with a
+ring-type mask, an engine instance, and a read lock on reset_domain->sem.
 
-> diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v12_0.c b/drivers/gpu/drm/amd=
-/amdgpu/gfx_v12_0.c
-> index 7b1aa93ed3f51..e9eebefda80cf 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/gfx_v12_0.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/gfx_v12_0.c
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ip.c b/drivers/gpu/drm/amd=
+/amdgpu/amdgpu_ip.c
+> index d0b0d3eaffc56..b92fda439d564 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ip.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ip.c
+> @@ -430,55 +431,70 @@ static u32 amdgpu_ring_mask_from_ip(const enum amd_=
+ip_block_type ip_type)
+>   * resets all rings that belong to the same device IP block
+>   * and re-initializes the device IP block.
+>   *
+> + * IP blocks implementing soft_reset_engine() only reset the engine of
+> + * the guilty ring on instance @inst and its rings, and recover its user=
+ queues.
+> + *
+
+[Severity: Medium]
+Does amdgpu_device_ip_soft_reset() actually restrict the ring reset helpers
+to instance @inst?
+
+Only soft_reset_engine() receives inst; amdgpu_multi_ring_reset_helper_begi=
+n()
+and amdgpu_multi_ring_reset_helper_end() take only ring_type_mask and filter
+adev->rings[] by ring type alone.
+
+On a multi-instance IP implementing soft_reset_engine(), healthy rings on
+other instances get stopped, blamed, backed up, and re-emitted even though
+hardware never reset them.  Because a front-end ring test can pass while EOP
+fences are still in flight, amdgpu_ring_set_fence_errors_and_reemit() can t=
+ag
+innocent fences with -ETIME/-ECANCELED and duplicate commands on a live rin=
+g.
+
+Passing inst to the multi-ring reset helpers would keep them scoped to the
+resetting engine instance.
 
 [ ... ]
 
-> @@ -3888,16 +3888,78 @@ static int gfx_v12_0_wait_for_idle(struct amdgpu_=
-ip_block *ip_block)
-
-[ ... ]
-
->  static int gfx_v12_0_soft_reset_gfx_cp(struct amdgpu_device *adev)
->  {
-> -	u32 tmp, cntl, me_cntl;
-> -	int i;
-> +	u32 tmp, cntl, me_cntl, mes_cntl, rlc_cntl;
-> +	int i, r =3D 0;
-> =20
->  	amdgpu_gfx_rlc_enter_safe_mode(adev, 0);
->  	/* MES fetches its queues through CPF: keep it out of the reset. */
->  	amdgpu_mes_lock(&adev->mes);
-> =20
-> +	/* SOFT_RESET_GFX needs the GC quiet: halt MES and RLC F32. */
-> +	mes_cntl =3D RREG32_SOC15(GC, 0, regCP_MES_CNTL);
-> +	WREG32_SOC15(GC, 0, regCP_MES_CNTL, mes_cntl | CP_MES_CNTL__MES_HALT_MA=
-SK);
+> -	amdgpu_device_lock_reset_domain(adev->reset_domain);
+> +	/* An engine reset leaves the others running: let KFD add/remove queues=
+. */
+> +	if (engine) {
+> +		ring_type_mask =3D BIT(ring_type);
+> +		down_read(&adev->reset_domain->sem);
+> +	} else {
+> +		ring_type_mask =3D amdgpu_ring_mask_from_ip(ip_type);
+> +		amdgpu_device_lock_reset_domain(adev->reset_domain);
+> +	}
 
 [Severity: High]
-Can halting MES here race with concurrent PASID TLB invalidations on
-AMDGPU_MES_KIQ_PIPE?
+Can taking down_read(&adev->reset_domain->sem) without setting in_gpu_reset
+break mutual exclusion with concurrent callers on the resetting engine?
 
-amdgpu_device_ip_soft_reset() only holds down_read(&adev->reset_domain->sem=
-),
-so amdgpu_gmc_flush_gpu_tlb_pasid_xccs() can run concurrently via
-down_read_trylock().  On GC 12.0, flush_pasid_uses_kiq is false, so it calls
-gmc_v12_0_flush_gpu_tlb_pasid(), which invokes
-adev->mes.funcs->invalidate_tlbs_pasid() without amdgpu_mes_lock(&adev->mes)
-and discards any error return:
+Across amdgpu, callers such as amdgpu_userq_map_helper(),
+amdgpu_userq_unmap_helper(), and amdgpu_userq_detach_doorbell() take
+down_read(&adev->reset_domain->sem) relying on resets to hold down_write
+while MES is suspended and HQDs are wiped.  Under down_read, a concurrent
+AMDGPU_USERQ_OP_CREATE or FREE ioctl can run on GFX11/GFX12 during
+soft_reset_engine():
 
-CPU0                              CPU1
+CPU0                                   CPU1
 amdgpu_device_ip_soft_reset()
   down_read(&reset_domain->sem)
-  ...
-  gfx_v12_0_soft_reset_gfx_cp()
-    amdgpu_mes_lock(&adev->mes)
-                                  amdgpu_gmc_flush_gpu_tlb_pasid_xccs()
-                                    down_read_trylock(&reset_domain->sem)
-                                    gmc_v12_0_flush_gpu_tlb_pasid()
-                                      invalidate_tlbs_pasid()
-                                        submit MES_SCH_API_INV_TLBS on KIQ
-    WREG32(regCP_MES_CNTL, ... | MES_HALT)
-    ...
-    pulse SOFT_RESET_GFX          <-- drops in-flight TLB flush request
+  soft_reset_engine()
+    amdgpu_mes_suspend()
+    amdgpu_userq_save_hqds()
+                                       amdgpu_userq_map_helper()
+                                         down_read(&reset_domain->sem)
+                                         maps new GFX user queue
+    gfx_v*_soft_reset_gfx_cp()         <-- wipes new HQD unsaved
 
-Because CP_MES_CNTL__MES_HALT_MASK halts both MES pipes, an in-flight
-MES_SCH_API_INV_TLBS request can be dropped by SOFT_RESET_GFX or time out
-silently, leaving stale GPU TLB entries after unmap or HMM invalidation.
-When enable_uni_mes is off, gmc_v12_0_flush_gpu_tlb_pasid() similarly issues
-unsynchronized MMIO GFXHUB/GCVM_L2 flushes across the reset.
+The newly mapped user queue is left wedged, and concurrent unmaps against
+suspended MES can fail and escalate to a full GPU reset.
 
-> +	rlc_cntl =3D RREG32_SOC15(GC, 0, regRLC_CNTL);
-> +	adev->gfx.rlc.funcs->stop(adev);
+Separately, amdgpu_debugfs_ib_preempt() takes down_read_killable() on
+reset_domain->sem and unconditionally calls drm_sched_wqueue_start(), so it
+can mutate fences and unpark a stopped GFX ring scheduler mid-reset.
 
-[Severity: Medium]
-Does stopping RLC F32 and toggling RLC safe mode here race with concurrent
-safe-mode callers?
+AMDGPU_INFO_READ_MMR_REG and amdgpu_gmc_flush_gpu_tlb() can also access GC
+registers or flush TLBs while GRBM_SOFT_RESET is pulsed, and the
+soft_reset_engine kernel-doc in amd_shared.h does not document this
+non-exclusive locking contract.
 
-gfx_v12_0_soft_reset_gfx_cp() holds down_read(&adev->reset_domain->sem) and
-mec.reset_mutex, but not adev->gfx.perfmon_clk_mutex or adev->pm.mutex.
-Userspace paths such as kfd_ioctl_profiler() ->
-amdgpu_gfx_perfmon_clk_override() and AMDGPU_CTX_OP_SET_STABLE_PSTATE ->
-soc24_update_umd_stable_pstate() call amdgpu_gfx_rlc_enter_safe_mode() and
-amdgpu_gfx_rlc_exit_safe_mode() under perfmon_clk_mutex:
-
-CPU0                              CPU1
-gfx_v12_0_soft_reset_gfx_cp()     soc24_update_umd_stable_pstate()
-  ...                               mutex_lock(&perfmon_clk_mutex)
-                                    amdgpu_gfx_rlc_enter_safe_mode()
-                                      is_rlc_enabled() -> true
-  rlc.funcs->stop(adev)
-                                      set_safe_mode()
-                                        poll RLC_SAFE_MODE.CMD <-- times out
-
-Likewise, a concurrent amdgpu_gfx_rlc_exit_safe_mode() can observe
-is_rlc_enabled() =3D=3D false and silently skip leaving safe mode, or clear=
- the
-unprotected in_safe_mode[0] boolean and write GC/RLC registers such as
-regRLC_CGTT_MGCG_OVERRIDE while SOFT_RESET_GFX is in progress.
-
-[ ... ]
-
-> @@ -3921,16 +3983,21 @@ static int gfx_v12_0_soft_reset_gfx_cp(struct amd=
-gpu_device *adev)
->  	tmp =3D REG_SET_FIELD(tmp, CP_SOFT_RESET_CNTL, GFX_HQD_REG_RESET, 1);
->  	WREG32_SOC15(GC, 0, regCP_SOFT_RESET_CNTL, tmp);
+>  	amdgpu_multi_ring_reset_helper_begin(adev, ring_type_mask, guilty_ring,=
+ guilty_fence);
 > =20
-> -	tmp =3D RREG32_SOC15(GC, 0, regGRBM_SOFT_RESET);
-> -	tmp =3D REG_SET_FIELD(tmp, GRBM_SOFT_RESET, SOFT_RESET_CPF, 1);
-> -	tmp =3D REG_SET_FIELD(tmp, GRBM_SOFT_RESET, SOFT_RESET_CPG, 1);
-> -	WREG32_SOC15(GC, 0, regGRBM_SOFT_RESET, tmp);
-> -	tmp =3D RREG32_SOC15(GC, 0, regGRBM_SOFT_RESET);
-> -	udelay(50);
-> -	tmp =3D REG_SET_FIELD(tmp, GRBM_SOFT_RESET, SOFT_RESET_CPF, 0);
-> -	tmp =3D REG_SET_FIELD(tmp, GRBM_SOFT_RESET, SOFT_RESET_CPG, 0);
-> -	WREG32_SOC15(GC, 0, regGRBM_SOFT_RESET, tmp);
-> -	tmp =3D RREG32_SOC15(GC, 0, regGRBM_SOFT_RESET);
-> +	r =3D gfx_v12_0_wait_gc_idle(adev);
-> +	if (!r) {
-> +		tmp =3D RREG32_SOC15(GC, 0, regGRBM_SOFT_RESET);
-> +		tmp =3D REG_SET_FIELD(tmp, GRBM_SOFT_RESET, SOFT_RESET_CPF, 1);
-> +		tmp =3D REG_SET_FIELD(tmp, GRBM_SOFT_RESET, SOFT_RESET_CPG, 1);
-> +		tmp =3D REG_SET_FIELD(tmp, GRBM_SOFT_RESET, SOFT_RESET_GFX, 1);
-> +		WREG32_SOC15(GC, 0, regGRBM_SOFT_RESET, tmp);
-> +		tmp =3D RREG32_SOC15(GC, 0, regGRBM_SOFT_RESET);
-> +		udelay(50);
-> +		tmp =3D REG_SET_FIELD(tmp, GRBM_SOFT_RESET, SOFT_RESET_CPF, 0);
-> +		tmp =3D REG_SET_FIELD(tmp, GRBM_SOFT_RESET, SOFT_RESET_CPG, 0);
-> +		tmp =3D REG_SET_FIELD(tmp, GRBM_SOFT_RESET, SOFT_RESET_GFX, 0);
-> +		WREG32_SOC15(GC, 0, regGRBM_SOFT_RESET, tmp);
-> +		tmp =3D RREG32_SOC15(GC, 0, regGRBM_SOFT_RESET);
-> +	}
+> -	r =3D ip_block->version->funcs->soft_reset(ip_block);
+> +	r =3D engine ? funcs->soft_reset_engine(ip_block, ring_type, inst) :
+> +		     funcs->soft_reset(ip_block);
+> =20
+>  	r =3D amdgpu_multi_ring_reset_helper_end(adev, ring_type_mask, guilty_r=
+ing, r);
 
 [Severity: High]
-Are SDMA and compute/MEC clients actually quiesced before waiting for GC
-idle and pulsing SOFT_RESET_GFX?
+Can calling amdgpu_multi_ring_reset_helper_end() while holding
+reset_domain->sem invert the userq lock order and deadlock?
 
-amdgpu_device_ip_soft_reset() stops only AMDGPU_RING_TYPE_GFX rings under
-down_read(&adev->reset_domain->sem), leaving kernel SDMA and compute rings
-active.  In addition, amdgpu_mes_suspend() only sets suspend_all_sdma_gangs
-on IP_VERSION(12, 1, 0) (and mes_v12_0_suspend_gang() does not pass it), and
-gfx_v12_0_soft_reset_engine() ignores amdgpu_mes_suspend() errors and drops
-amdgpu_mes_lock across amdgpu_userq_save_hqds(), leaving SDMA and compute
-queues running.
+amdgpu_lockdep_init() and the user-queue ioctls nest userq_sch_mutex and
+uqm->userq_mutex outside reset_domain->sem.  On GFX11/GFX12 with
+enforce_isolation enabled, amdgpu_multi_ring_reset_helper_end() runs
+amdgpu_ring_alloc() -> ring->funcs->begin_use() -> amdgpu_gfx_kfd_sch_ctrl(=
+),
+which takes userq_sch_mutex and uqm->userq_mutex while reset_domain->sem is
+held for read:
 
-Because gfx_v12_0_soft_reset_gfx_cp() only halts MES, RLC F32, and PFP/ME,
-an unquiesced SDMA or compute client can issue a GC memory request right
-after gfx_v12_0_wait_gc_idle() returns 0 and have it dropped during the 50 =
-us
-SOFT_RESET_GFX pulse, permanently wedging that engine.  Under active SDMA
-traffic, GFX12_GC_MEM_BUSY and GCVM_L2_STATUS also stay busy until
-gfx_v12_0_wait_gc_idle() times out, escalating an isolated GFX reset to a
-full GPU reset.
+CPU0                     CPU1                     CPU2
+----                     ----                     ----
+down_read(reset->sem)
+                                                  mutex_lock(userq_mutex)
+                         down_write(reset->sem)
+mutex_lock(userq_mutex)
+                                                  down_read(reset->sem)
 
-[Severity: Medium]
-Does pulsing SOFT_RESET_GFX wipe non-default registers programmed only
-during gfx_v12_0_hw_init()?
+ *** DEADLOCK ***
 
-After gfx_v12_0_soft_reset_gfx_cp(), gfx_v12_0_soft_reset_engine() only
-re-enables KGQ and calls gfx_v12_0_cp_gfx_start(), while GFXOFF is held
-disabled across the reset so RLC does not restore boot values.  As a result,
-golden errata registers from gfx_v12_0_init_golden_registers()
-(regDB_MEM_CONFIG, regCB_HW_CONTROL_1, regGL2C_CTRL5) and per-VMID state
-from gfx_v12_0_constants_init() and gfx_v12_0_init_compute_vmid()
-(regSH_MEM_CONFIG, regSH_MEM_BASES, regSPI_GDBG_PER_VMID_CNTL.TRAP_EN) are
-never re-applied, risking rendering corruption, shader aperture faults, or
-broken KFD trap handling until a full reset or suspend/resume.
+CPU0: amdgpu_device_ip_soft_reset() -> amdgpu_multi_ring_reset_helper_end()
+      -> amdgpu_ring_alloc() -> amdgpu_gfx_kfd_sch_ctrl()
+      -> amdgpu_userq_stop_sched_for_enforce_isolation()
+CPU1: suspend / full reset / amdgpu_debugfs_test_ib_show()
+CPU2: amdgpu_userq_create() -> amdgpu_userq_map_helper()
 
-[ ... ]
-
-> @@ -3942,7 +4009,14 @@ static int gfx_v12_0_soft_reset_gfx_cp(struct amdg=
-pu_device *adev)
->  	}
->  	/* A VMID reset the hung PFP didn't handle survives the reset. */
->  	WREG32_SOC15(GC, 0, regCP_VMID_RESET, 0);
-
-[Severity: Low]
-Should the post-reset regCP_STAT busy-wait loop be skipped when
-gfx_v12_0_wait_gc_idle() fails and GRBM_SOFT_RESET is not pulsed?
-
-When r is non-zero, the pre-reset regCP_STAT wait has already run and no
-reset pulse occurred, so polling GFX12_CP_STAT_MEM_BUSY again adds another
-full adev->usec_timeout stall while MES and RLC F32 remain halted and
-amdgpu_mes_lock is held.  gfx_v12_0_soft_reset_engine() also then logs "gfx
-CP still busy after reset" even though the reset pulse was skipped and
-PFP/ME were intentionally left halted.
-
-> +	WREG32_SOC15(GC, 0, regRLC_CNTL, rlc_cntl);
-> +	WREG32_SOC15(GC, 0, regCP_MES_CNTL, mes_cntl);
->  	amdgpu_mes_unlock(&adev->mes);
-> +	if (r) {
-> +		/* PFP/ME stay halted: a full reset follows. */
-> +		amdgpu_gfx_rlc_exit_safe_mode(adev, 0);
-> +		return r;
-> +	}
+Because rwsem writer fairness blocks CPU2 behind CPU1, this permanently
+hangs GPU recovery and user-queue operations and triggers a lockdep splat.
+Leaving in_gpu_reset at 0 also risks a similar deadlock with VCN or JPEG
+idle-work cancellation if those IPs ever implement soft_reset_engine().
 
 [Severity: Medium]
-Is it safe to return with ME_HALT and PFP_HALT still set on a
-gfx_v12_0_wait_gc_idle() timeout?
+Can amdgpu_multi_ring_reset_helper_end() race on regSCRATCH_REG0 and MES
+with a concurrent KFD compute queue reset once soft_reset_engine() returns?
 
-The caller gfx_v12_0_soft_reset_engine() jumps to its fail path and
-immediately calls amdgpu_mes_resume(adev, 0) while PFP and ME are still
-halted, risking a MES resume timeout.  In addition,
-amdgpu_device_gpu_recover() is not guaranteed to execute a full ASIC reset
-(for instance, if it yields to RAS recovery or takes the already-signaled
-job fast path), which leaves PFP and ME halted.
+With only down_read on reset_domain->sem, KFD's
+remove_queue_mes_on_reset_option() can pass down_read_trylock() and, on a
+remove_hw_queue() failure, enter amdgpu_gfx_reset_mes_compute() outside
+reset_domain->wq once soft_reset_engine() drops adev->gfx.mec.reset_mutex:
 
-[Severity: Medium]
-If the timed-out GFX job finishes and signals job->hw_fence before
-regCP_ME_CNTL halts PFP and ME, and gfx_v12_0_wait_gc_idle() then times out
-(for example due to concurrent SDMA traffic), can PFP and ME be left
-permanently halted?
+CPU0                                  CPU1
+amdgpu_device_ip_soft_reset()
+  soft_reset_engine() returns
+                                      amdgpu_gfx_reset_mes_compute()
+                                        lock(&adev->gfx.mec.reset_mutex)
+                                        amdgpu_mes_suspend()
+  amdgpu_multi_ring_reset_helper_end()
+    amdgpu_ring_test_ring(gfx)          amdgpu_ring_test_ring(kcq)
+      WREG32(regSCRATCH_REG0, ...)        WREG32(regSCRATCH_REG0, ...)
+                                          <-- unsynchronized scratch race
 
-When amdgpu_job_timedout() falls back to amdgpu_device_gpu_recover(), the
-job_signaled fast path skips amdgpu_device_asic_reset() and restarts all
-ring schedulers without unhalting PFP/ME:
-
-drivers/gpu/drm/amd/amdgpu/amdgpu_device.c:amdgpu_device_gpu_recover() {
-    ...
-	if (job && (dma_fence_get_status(&job->hw_fence->base) > 0)) {
-		job_signaled =3D true;
-		dev_info(adev->dev, "Guilty job already signaled, skipping HW reset");
-		goto post_resume;
-	}
-    ...
-}
-
-Subsequent GFX submissions then stall until another scheduler timeout
-falsely faults an unrelated context.  Restoring regCP_ME_CNTL when the reset
-pulse is skipped would avoid leaving the CP halted.
+Both gfx_v11_0_ring_test_ring() and gfx_v12_0_ring_test_ring() write
+0xCAFEDEAD and poll for 0xDEADBEEF on the same regSCRATCH_REG0 register.
+This can cause spurious -ETIMEDOUT failures that escalate to a full GPU
+reset, or let a broken ring pass its test falsely while MES is suspended.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217063402.2388=
-301-1-Jesse.Zhang@amd.com?part=3D10
+301-1-Jesse.Zhang@amd.com?part=3D3
