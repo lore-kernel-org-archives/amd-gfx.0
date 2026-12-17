@@ -2,39 +2,39 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CEDD606A321
-	for <amd-gfx@archiver.kernel.org>; Thu, 17 Dec 2026 05:54:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC9A5606A31D
+	for <amd-gfx@archiver.kernel.org>; Thu, 17 Dec 2026 05:54:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i0c3eort
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IWF6TrgV
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id F0734112CF9;
-	Thu, 17 Dec 2026 05:53:56 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 35610112A63;
+	Thu, 17 Dec 2026 05:53:59 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 641FE112C74;
- Thu, 17 Dec 2026 05:53:48 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D6C461126C1;
+ Thu, 17 Dec 2026 05:53:52 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id D892D61FF2;
+ by tor.source.kernel.org (Postfix) with ESMTP id 59F3F62051;
+ Thu, 17 Dec 2026 05:53:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C93591F01568;
  Thu, 17 Dec 2026 05:53:47 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41C451F01566;
- Thu, 17 Dec 2026 05:53:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797486827;
- bh=X8zSsKaTbWQD39cfL+l+b61DqyUTAeHI1RKxqHYXgJo=;
+ s=k20260515; t=1797486832;
+ bh=AeC3Acm/tKwJbHvrTpiSaOd/uBQiMcEfMjFT7AAwrkc=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc;
- b=i0c3eortrno868YjZ7Gv7m9YfOjgiLhGsbRi3pkQoLuTo3OzP6JBxFUfsq7kWPWBx
- LOZ39Z2OoQJcFhsRBTRqV7UKELqqoXTPZi76UlM1vWnyCtaaN1KhlO4Os8wwiVlO52
- RGWG8ZjdT0KZziCopVWZfqdKNrV46KTlA41yz9AOepUfOLQDixGGwKFEV9IDllFB7q
- 1qStWznVPAiNNt9gev5AVuL/CsBZqT7ezTU9JUZOnkdgNLxKIGrP+HpjnL1A6OR0Xq
- 7QYrjDWlSKyY85246NvmINZS5L/ticMFkWjRRmfhEDB/i9BXAH7H9XEQTCgqWQ7h5t
- 2k0JOLZ1UU7ng==
+ b=IWF6TrgV/l3rYI4QNPcYj93L3Z7m1Z9CvLq4Gqfr7V+a+LdeE9tgoUI+dynxW90Zq
+ UR19goH5nmP04C5KyEMfVOkOdQOGTACPHxTZy+DD9VWimKgyVL0NierDyD0u25Nsyz
+ 27Tl/j8dPzCjeJL+3WG4oW30G7hjjih/DPu1ZX2ACL+5RSP7ixzshoPt+zW1WtbwRM
+ 28WT7vub52oL2GsZwvz6ryEOvKPTku/c1veoxHdmqBDsTzeBIeuFUs43lqe2quQjGN
+ Qp+FIAhGaOuumORnqYKcx16y2DM5R/4WNIZKMD+QI5CLCWlp0RxprE4pm8TE/2cHjg
+ khaS25Spr0A5w==
 From: Mario Limonciello <superm1@kernel.org>
-Date: Wed, 16 Dec 2026 23:52:52 -0600
-Subject: [PATCH v3 09/14] drm/qxl: report the device type
+Date: Wed, 16 Dec 2026 23:52:53 -0600
+Subject: [PATCH v3 10/14] drm/vkms: report the device type
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-amd-staging-drm-next-v3-9-d86f404866f2@kernel.org>
+Message-Id: <20261216-amd-staging-drm-next-v3-10-d86f404866f2@kernel.org>
 References: <20261216-amd-staging-drm-next-v3-0-d86f404866f2@kernel.org>
 In-Reply-To: <20261216-amd-staging-drm-next-v3-0-d86f404866f2@kernel.org>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -98,22 +98,22 @@ dev_type sysfs attribute reports the device as virtual.
 
 Signed-off-by: Mario Limonciello <superm1@kernel.org>
 ---
- drivers/gpu/drm/qxl/qxl_drv.c | 2 ++
+ drivers/gpu/drm/vkms/vkms_drv.c | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/drivers/gpu/drm/qxl/qxl_drv.c b/drivers/gpu/drm/qxl/qxl_drv.c
-index 97df9d3d69573..1efabe9896a14 100644
---- a/drivers/gpu/drm/qxl/qxl_drv.c
-+++ b/drivers/gpu/drm/qxl/qxl_drv.c
-@@ -120,6 +120,8 @@ qxl_pci_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+diff --git a/drivers/gpu/drm/vkms/vkms_drv.c b/drivers/gpu/drm/vkms/vkms_drv.c
+index f851cef4ffa68..56984725a4e5f 100644
+--- a/drivers/gpu/drm/vkms/vkms_drv.c
++++ b/drivers/gpu/drm/vkms/vkms_drv.c
+@@ -201,6 +201,8 @@ int vkms_create(struct vkms_config *config)
  
- 	drm_kms_helper_poll_init(&qdev->ddev);
+ 	vkms_config_register_debugfs(vkms_device);
  
-+	drm_dev_set_type(&qdev->ddev, DRM_DEV_TYPE_VIRTUAL);
++	drm_dev_set_type(&vkms_device->drm, DRM_DEV_TYPE_VIRTUAL);
 +
- 	/* Complete initialization. */
- 	ret = drm_dev_register(&qdev->ddev, ent->driver_data);
+ 	ret = drm_dev_register(&vkms_device->drm, 0);
  	if (ret)
+ 		goto out_devres;
 
 -- 
 2.53.0
