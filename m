@@ -2,43 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B37F1606A31D
-	for <amd-gfx@archiver.kernel.org>; Thu, 17 Dec 2026 04:12:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10079606A322
+	for <amd-gfx@archiver.kernel.org>; Thu, 17 Dec 2026 04:14:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jXXk5J96
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S5NSCNLj
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5224D10E432;
-	Thu, 17 Dec 2026 04:12:13 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id ABB8C10E547
- for <amd-gfx@lists.freedesktop.org>; Thu, 17 Dec 2026 04:12:06 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A454F10E547;
+	Thu, 17 Dec 2026 04:14:27 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2576B10E547
+ for <amd-gfx@lists.freedesktop.org>; Thu, 17 Dec 2026 04:14:21 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 8E0D860220;
- Thu, 17 Dec 2026 04:12:05 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 326211F00936;
- Thu, 17 Dec 2026 04:12:05 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id C26ED44DC6;
+ Thu, 17 Dec 2026 04:14:20 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 931291F00936;
+ Thu, 17 Dec 2026 04:14:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797480725;
- bh=1vwERWBJn1UysQe2vQ80wAxfUkBzwT4XhdD1XYR9rgA=;
+ s=k20260515; t=1797480860;
+ bh=gzld2oVz+AOWLS/RdeCkNnnyXZdxm5VQzsop4yiA0b8=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=jXXk5J96bMf12iMh/qLbB31tQo4zYXEUNVWp/kk2ZywzrnHSjnqNi1qjsLaazjrKm
- xoHQ7zsnUISxk5hbXsopEzywcuJVEAJggvmLjpACCw+bJlZ7e9irbi0Tgp0GHMacjQ
- CrIxcBXkmBNiVyK5vBa6fWqYnRbh2wcG+9FDrutz8jdwUsptKFtKDpFaK47O0Fgb94
- kPFzXeYO6JYrS4BWvmPi0OHVf3EP/iQ7fjKS47oxJHQT3soiNB+SuuA8GAYxwNZupX
- X5AwcSagIL6Zk7DvHifd6ULsSb9iMo06Hzmi09HkAp7fb2omIifX52qBgNauAF+h69
- Z2UrFwox28JrA==
-Message-ID: <sashiko-outbox-274455@kernel.org>
+ b=S5NSCNLj548A0lU+QyOvN6+12USROmfvjyfZnqsqbBLjmng4nV/Siw+9N4x/bpib+
+ 5zD77198K8BYJHVnMScdjYHhLHKNDJW8T872jOJw4dn9mEoFdZNuLjNOIxW5RG81HW
+ kuv3CyWCTpJzyO6DAhg77XoT8v4+rD5KwxL6p6hU4oYTic74j7vsx3R+NtUoxA7Oby
+ qLtdcId0p5WVzJr00s2r7R5AlLhCEbCKbd/mCoOMS+yBnmQ8MXi5s4iF2+dsNckMjk
+ fQA1C5uI7Pns4XOupxc/5BeRhy+aAd+e3jWVHzJt38goxXaiAqAnNhg+XaanBgeMOz
+ Wp0B/edx4ZI+w==
+Message-ID: <sashiko-outbox-274456@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v13 02/10] drm/amd/pm: add NVE slice power control
+Subject: Re: [PATCH v13 05/10] drm/amdgpu: add NVE common layer and firmware
+ loading
 To: "Ruijing Dong" <ruijing.dong@amd.com>, amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261217035138.1031171-3-ruijing.dong@amd.com>
+In-Reply-To: <20261217035138.1031171-6-ruijing.dong@amd.com>
 References: <20261217035138.1031171-1-ruijing.dong@amd.com>
- <20261217035138.1031171-3-ruijing.dong@amd.com>
+ <20261217035138.1031171-6-ruijing.dong@amd.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 04:12:04 +0000
+Date: Thu, 17 Dec 2026 04:14:20 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -59,61 +60,55 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] drm/amd/pm: smu_nve_force_clk_levels() accepts zero mask and
-  desyncs state
+- [Medium] drm/amdgpu: AMDGPU_HW_IP_NUM bump makes xcp_mgr kzalloc
+  order-6
 --
 
-commit a8ef007c40a4607a16abcd781ce7bec57d7ff93b
+commit f6adec48cf563573144903c044e09b42a80abb31
 Author: Ruijing Dong <ruijing.dong@amd.com>
 
-drm/amd/pm: add NVE slice power control
+drm/amdgpu: add NVE common layer and firmware loading
 
-This commit adds NVE clock slice power control via
-amdgpu_dpm_set_nve_slices() and exposes pp_dpm_nveclk1..3 sysfs attributes
-for selecting NVE slice clock levels.
+This commit adds the common NVE helper layer, device-wide NVE state,
+firmware bundle loading, debugfs firmware log handling, and the NVE
+hardware IP and ring types.
 
-> diff --git a/drivers/gpu/drm/amd/pm/swsmu/amdgpu_smu.c b/drivers/gpu/drm/=
-amd/pm/swsmu/amdgpu_smu.c
-> index e679b95a3bf37..7a3c6cc5315c9 100644
-> --- a/drivers/gpu/drm/amd/pm/swsmu/amdgpu_smu.c
-> +++ b/drivers/gpu/drm/amd/pm/swsmu/amdgpu_smu.c
+> diff --git a/include/uapi/drm/amdgpu_drm.h b/include/uapi/drm/amdgpu_drm.h
+> index 894fca0a79cc9..002d85db0258a 100644
+> --- a/include/uapi/drm/amdgpu_drm.h
+> +++ b/include/uapi/drm/amdgpu_drm.h
+> @@ -959,7 +959,15 @@ struct drm_amdgpu_gem_va {
+>  #define AMDGPU_HW_IP_VCN_ENC      7
+>  #define AMDGPU_HW_IP_VCN_JPEG     8
+>  #define AMDGPU_HW_IP_VPE          9
+> -#define AMDGPU_HW_IP_NUM          10
+> +#define AMDGPU_HW_IP_NVE          10
+> +#define AMDGPU_HW_IP_NVE_DEC      AMDGPU_HW_IP_NVE
+> +#define AMDGPU_HW_IP_NVE_JPEG     11
+> +#define AMDGPU_HW_IP_NVE_ENC      12
+> +#define AMDGPU_HW_IP_NVE_VPP      13
+> +#define AMDGPU_HW_IP_NVE_AES_0    14
+> +#define AMDGPU_HW_IP_NVE_AES_1    15
+> +#define AMDGPU_HW_IP_NVE_VPP_ML   16
+> +#define AMDGPU_HW_IP_NUM          17
 
-[ ... ]
+[Severity: Medium]
+Does raising AMDGPU_HW_IP_NUM from 10 to 17 push the kzalloc_obj() for
+struct amdgpu_xcp_mgr in amdgpu_xcp_mgr_init() to an order-6 allocation?
 
-> @@ -2660,6 +2694,108 @@ static enum amd_dpm_forced_level smu_get_performa=
-nce_level(void *handle)
->  	return smu_dpm_ctx->dpm_level;
->  }
-> =20
+struct amdgpu_xcp embeds gpu_sched[AMDGPU_HW_IP_NUM][AMDGPU_RING_PRIO_MAX],
+and struct amdgpu_xcp_mgr embeds MAX_XCP (8) of them by value.  Adding 7 IP
+types grows struct amdgpu_xcp_mgr by 87,360 bytes (from ~127 KiB to ~215
+KiB), pushing it from order-5 to an order-6 (256 KiB) contiguous allocation.
 
-[ ... ]
+That is three orders above PAGE_ALLOC_COSTLY_ORDER, doubling buddy page
+usage per XCP-capable GPU and risking -ENOMEM probe failures under memory
+fragmentation (for example during PCI hotplug or module reload).
 
-> +static int smu_nve_force_clk_levels(struct smu_context *smu,
-> +				    enum smu_clk_type clk_type, uint32_t mask)
-> +{
-> +	struct smu_nve_slices *nve =3D &smu->nve_slices;
-> +	struct smu_dpm_table *dpm_table;
-> +	uint32_t min_level =3D mask ? (ffs(mask) - 1) : 0;
-> +	uint32_t max_level =3D mask ? (fls(mask) - 1) : 0;
-> +	uint32_t min_mhz, max_mhz;
-> +	int slice, ret;
-
-[Severity: Low]
-Should smu_nve_force_clk_levels() reject a zero mask with -EINVAL instead of
-mapping it to level 0?
-
-A space-prefixed write to pp_dpm_nveclk1..3 (such as " 1\n") passes
-amdgpu_read_mask() with *mask =3D=3D 0, because sysfs_streq() does not strip
-spaces and strsep() breaks immediately on the empty leading token.
-
-Accepting mask =3D=3D 0 stores a level-0 clamp in nve->soft_min_mhz and
-nve->soft_max_mhz while smu_force_smuclk_levels() records
-user_dpm_profile.clk_mask[clk_type] =3D 0.
-
-That desynchronizes the two: smu_restore_dpm_user_profile() skips restoring
-the clock on resume, while later smu_set_nve_slices_internal() turn-on calls
-keep re-applying the level-0 clamp.
+Since struct amdgpu_xcp_mgr does not need physically contiguous memory,
+switching amdgpu_xcp_mgr_init() to kvzalloc_obj() and
+amdgpu_device_fini_sw() to kvfree() would avoid the order-6 allocation.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217035138.1031=
-171-1-ruijing.dong@amd.com?part=3D2
+171-1-ruijing.dong@amd.com?part=3D5
