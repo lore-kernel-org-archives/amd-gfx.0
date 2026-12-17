@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F9CE606A31D
-	for <amd-gfx@archiver.kernel.org>; Thu, 17 Dec 2026 06:54:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92A8C606A31D
+	for <amd-gfx@archiver.kernel.org>; Thu, 17 Dec 2026 06:55:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kcRZSZbk
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=abgZmmlk
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EA82210E02C;
-	Thu, 17 Dec 2026 06:54:31 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2B76E10E220;
+	Thu, 17 Dec 2026 06:54:55 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3015C10E02C
- for <amd-gfx@lists.freedesktop.org>; Thu, 17 Dec 2026 06:54:25 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E406D10E220
+ for <amd-gfx@lists.freedesktop.org>; Thu, 17 Dec 2026 06:54:48 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 39C8F609CE;
- Thu, 17 Dec 2026 06:54:24 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D34AD1F00936;
- Thu, 17 Dec 2026 06:54:23 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 5A241609CE;
+ Thu, 17 Dec 2026 06:54:48 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E89251F00936;
+ Thu, 17 Dec 2026 06:54:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797490463;
- bh=hSEMCmWAWEBX0uCElwFA/676ltXeNlzXSDb5Z4vmtFM=;
+ s=k20260515; t=1797490488;
+ bh=txus7siuqy45h2R4rg4iQ/Eit7ZdFWNmx+4hnOFWSFE=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=kcRZSZbkn01vVvA0/9SNcgyHFKP+yv7UJl/FiRcaay98kRmpteBd2bPsa6yjwjs3K
- FVB1gO07VJ41xC6j8C0Xwr/ERiPd7UiJXn+VbqyKogK6tHp17IsaV2ZsezO/MfeOE/
- +hCFCITiMNvI+HZ3APZv5hsl4zU7DrE+it86iExWRypFApbMM6tbi+pVtGw3eBTamM
- Gc/8BZkbUqSyLm2jtEksPCO2VyFKzkekhO0BecoZcu9Ux2buvZHsNi3ui5gEmJSXrO
- PI6Y1KD4LBAwlgk7qU8luD+XmG719QO9uKHwpw4Oq8LByWfx6R8PthsXvnQPfQUIM9
- Hzx/RPgqHsbbA==
-Message-ID: <sashiko-outbox-274632@kernel.org>
+ b=abgZmmlkWa/Fy/WsYTpuE84S1TKK7w71mXvZa5P8qT4E0iV1tBdkBPrUx+szRuYFr
+ aXwDJmWVsGF08ZRmCj9XVFwwqUM46JViH6kdcyTBOyN3yyFadi0l8AZK0R5i2C1wIG
+ SGsqcy31SDwh/z6bgQSCSBgLqruHQpwmjT/EDDzoMsoen3rwy8GARKJte7Bc8zDjnn
+ 6Yov5iW5Y+BQOnQil85Suf/j/l4zaqKXXxzHVjuWCl/e70qmdM8df8BbTHj6JhsYtV
+ B+81fG7Ze5IlPtdg5FQCsGI0LDk2HGb7GUpjkT8zBW8d0v94U0momkao98H2fcMrsB
+ zeL/vCAmwyMLg==
+Message-ID: <sashiko-outbox-274633@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 07/14] drm/amdgpu/userq: add helpers to keep the user
- queues of one engine across a reset
+Subject: Re: [PATCH v7 10/14] drm/amdgpu/gfx12: include SOFT_RESET_GFX in
+ the gfx engine soft reset
 To: "Jesse Zhang" <Jesse.Zhang@amd.com>, amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261217063402.2388301-7-Jesse.Zhang@amd.com>
+In-Reply-To: <20261217063402.2388301-10-Jesse.Zhang@amd.com>
 References: <20261217063402.2388301-1-Jesse.Zhang@amd.com>
- <20261217063402.2388301-7-Jesse.Zhang@amd.com>
+ <20261217063402.2388301-10-Jesse.Zhang@amd.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 06:54:23 +0000
+Date: Thu, 17 Dec 2026 06:54:47 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -58,310 +58,257 @@ X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 9 potential
+Thank you for your contribution! Sashiko AI review found 7 potential
 issues to consider:
-- [Medium] drm/amdgpu/userq: userq state transitions race with engine
-  reset HQD recovery
-- [Medium] drm/amdgpu/userq: amdgpu_userq_restore_hqds() does not cancel
-  hang_detect_work
-- [Medium] drm/amdgpu: amdgpu_userq_restore_hqds() keeps MAPPED state on
-  failed unmap
-- [Medium] drm/amdgpu/userq: amdgpu_userq_restore_hqds() skips PREEMPTED
-  queues on HQDs
-- [Medium] drm/amdgpu/userq: userq_mutex trylock inversion aborts HQD
-  restoration
-- [Medium] drm/amdgpu/gfx: unmasked CP_GFX_MQD_BASE_ADDR_HI breaks
-  mqd_addr match
-- [Medium] drm/amdgpu/userq: missing remove_queue_after_reset in
-  restore_hqds()
-- [Low] drm/amdgpu/userq: missing reset_mutex lockdep asserts and API
-  locking docs
-- [Low] drm/amdgpu/userq: O(N_userq * N_hqd) MMIO sweeps in
-  amdgpu_userq_save_hqds()
+- [High] drm/amdgpu/gfx12: SOFT_RESET_GFX lacks SDMA and compute
+  quiescing
+- [High] drm/amdgpu/gfx12: MES halt and SOFT_RESET_GFX race with PASID
+  TLB flush
+- [Medium] drm/amdgpu/gfx12: SOFT_RESET_GFX loses hw_init golden and
+  per-VMID state
+- [Medium] drm/amdgpu/gfx12: wait_gc_idle() timeout leaves PFP and ME
+  halted
+- [Medium] drm/amdgpu/gfx12: RLC stop/restore in soft reset races with
+  safe-mode callers
+- [Medium] drm/amdgpu: gfx_v12_0_soft_reset_gfx_cp() leaves PFP/ME
+  halted on timeout
+- [Low] drm/amdgpu/gfx12: post-reset CP_STAT wait runs even when reset
+  is skipped
 --
 
-commit 71f6ab5dbc4293596b996a8f668e178c65997943
+commit 0bc87fdbff06de6750affea48991a049b4a73199
 Author: Jesse Zhang <Jesse.Zhang@amd.com>
 
-drm/amdgpu/userq: add helpers to keep the user queues of one engine across =
-a reset
+drm/amdgpu/gfx12: include SOFT_RESET_GFX in the gfx engine soft reset
 
-This commit adds amdgpu_userq_save_hqds(), amdgpu_userq_restore_hqds(),
-and amdgpu_userq_clear_hqds() to snapshot resident GFX user queue HQDs
-before an engine reset and either restore and remap switched-out queues
-or mark connected queues hung afterward.  It also moves the doorbell
-XArray erasure before unlocking userq_mutex on initial map failure in
-amdgpu_userq_create().
+This commit adds GRBM_SOFT_RESET.SOFT_RESET_GFX to the GFX12 engine soft
+reset in gfx_v12_0_soft_reset_gfx_cp().  Before pulsing the reset, it halts
+MES and RLC F32 and polls GC memory interfaces to drain via a new
+gfx_v12_0_wait_gc_idle() helper, skipping the pulse and returning an error
+on timeout.
 
-Link: https://sashiko.dev/#/patchset/20261126093417.192538-1-Jesse.Zhang@am=
-d.com?part=3D8
-
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c b/drivers/gpu/drm/=
-amd/amdgpu/amdgpu_userq.c
-> index 902be400d2b7e..34cffc0b7694f 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
+> diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v12_0.c b/drivers/gpu/drm/amd=
+/amdgpu/gfx_v12_0.c
+> index 7b1aa93ed3f51..e9eebefda80cf 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/gfx_v12_0.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/gfx_v12_0.c
 
 [ ... ]
 
-> @@ -1618,3 +1617,115 @@ int amdgpu_userq_post_reset(struct amdgpu_device =
-*adev, bool vram_lost)
+> @@ -3888,16 +3888,78 @@ static int gfx_v12_0_wait_for_idle(struct amdgpu_=
+ip_block *ip_block)
+
+[ ... ]
+
+>  static int gfx_v12_0_soft_reset_gfx_cp(struct amdgpu_device *adev)
+>  {
+> -	u32 tmp, cntl, me_cntl;
+> -	int i;
+> +	u32 tmp, cntl, me_cntl, mes_cntl, rlc_cntl;
+> +	int i, r =3D 0;
 > =20
->  	return ret;
->  }
-> +
-> +/**
-> + * amdgpu_userq_save_hqds - save the HQDs of the user queues before an e=
-ngine reset
-> + * @adev: amdgpu device
-> + * @queue_type: AMDGPU_HW_IP_* type of the queues on the reset engine
-> + */
-> +void amdgpu_userq_save_hqds(struct amdgpu_device *adev, u32 queue_type)
-> +{
-> +	struct xarray *xa =3D &adev->userq_doorbell_xa;
-> +	struct amdgpu_gfx_saved_hqd hqd;
-> +	struct amdgpu_usermode_queue *queue;
-> +	unsigned long doorbell, flags;
-> +
-> +	lockdep_assert_held(&adev->gfx.mec.reset_mutex);
-> +	adev->gfx.num_saved_gfx_hqds =3D 0;
-> +	if (!adev->gfx.funcs->save_hqd)
-> +		return;
-> +
-> +	xa_lock_irqsave(xa, flags);
-> +	xa_for_each(xa, doorbell, queue) {
-> +		u64 context, mqd_addr;
-> +
-> +		if (adev->gfx.num_saved_gfx_hqds >=3D AMDGPU_MAX_GFX_QUEUES)
-> +			break;
-> +		if (queue->queue_type !=3D queue_type)
-> +			continue;
-> +		context =3D queue->fence_drv->context;
-> +		mqd_addr =3D queue->mqd.gpu_addr;
-> +		xa_unlock_irqrestore(xa, flags);
-> +
-> +		if (adev->gfx.funcs->save_hqd(adev, doorbell, &hqd) &&
+>  	amdgpu_gfx_rlc_enter_safe_mode(adev, 0);
+>  	/* MES fetches its queues through CPF: keep it out of the reset. */
+>  	amdgpu_mes_lock(&adev->mes);
+> =20
+> +	/* SOFT_RESET_GFX needs the GC quiet: halt MES and RLC F32. */
+> +	mes_cntl =3D RREG32_SOC15(GC, 0, regCP_MES_CNTL);
+> +	WREG32_SOC15(GC, 0, regCP_MES_CNTL, mes_cntl | CP_MES_CNTL__MES_HALT_MA=
+SK);
+
+[Severity: High]
+Can halting MES here race with concurrent PASID TLB invalidations on
+AMDGPU_MES_KIQ_PIPE?
+
+amdgpu_device_ip_soft_reset() only holds down_read(&adev->reset_domain->sem=
+),
+so amdgpu_gmc_flush_gpu_tlb_pasid_xccs() can run concurrently via
+down_read_trylock().  On GC 12.0, flush_pasid_uses_kiq is false, so it calls
+gmc_v12_0_flush_gpu_tlb_pasid(), which invokes
+adev->mes.funcs->invalidate_tlbs_pasid() without amdgpu_mes_lock(&adev->mes)
+and discards any error return:
+
+CPU0                              CPU1
+amdgpu_device_ip_soft_reset()
+  down_read(&reset_domain->sem)
+  ...
+  gfx_v12_0_soft_reset_gfx_cp()
+    amdgpu_mes_lock(&adev->mes)
+                                  amdgpu_gmc_flush_gpu_tlb_pasid_xccs()
+                                    down_read_trylock(&reset_domain->sem)
+                                    gmc_v12_0_flush_gpu_tlb_pasid()
+                                      invalidate_tlbs_pasid()
+                                        submit MES_SCH_API_INV_TLBS on KIQ
+    WREG32(regCP_MES_CNTL, ... | MES_HALT)
+    ...
+    pulse SOFT_RESET_GFX          <-- drops in-flight TLB flush request
+
+Because CP_MES_CNTL__MES_HALT_MASK halts both MES pipes, an in-flight
+MES_SCH_API_INV_TLBS request can be dropped by SOFT_RESET_GFX or time out
+silently, leaving stale GPU TLB entries after unmap or HMM invalidation.
+When enable_uni_mes is off, gmc_v12_0_flush_gpu_tlb_pasid() similarly issues
+unsynchronized MMIO GFXHUB/GCVM_L2 flushes across the reset.
+
+> +	rlc_cntl =3D RREG32_SOC15(GC, 0, regRLC_CNTL);
+> +	adev->gfx.rlc.funcs->stop(adev);
+
+[Severity: Medium]
+Does stopping RLC F32 and toggling RLC safe mode here race with concurrent
+safe-mode callers?
+
+gfx_v12_0_soft_reset_gfx_cp() holds down_read(&adev->reset_domain->sem) and
+mec.reset_mutex, but not adev->gfx.perfmon_clk_mutex or adev->pm.mutex.
+Userspace paths such as kfd_ioctl_profiler() ->
+amdgpu_gfx_perfmon_clk_override() and AMDGPU_CTX_OP_SET_STABLE_PSTATE ->
+soc24_update_umd_stable_pstate() call amdgpu_gfx_rlc_enter_safe_mode() and
+amdgpu_gfx_rlc_exit_safe_mode() under perfmon_clk_mutex:
+
+CPU0                              CPU1
+gfx_v12_0_soft_reset_gfx_cp()     soc24_update_umd_stable_pstate()
+  ...                               mutex_lock(&perfmon_clk_mutex)
+                                    amdgpu_gfx_rlc_enter_safe_mode()
+                                      is_rlc_enabled() -> true
+  rlc.funcs->stop(adev)
+                                      set_safe_mode()
+                                        poll RLC_SAFE_MODE.CMD <-- times out
+
+Likewise, a concurrent amdgpu_gfx_rlc_exit_safe_mode() can observe
+is_rlc_enabled() =3D=3D false and silently skip leaving safe mode, or clear=
+ the
+unprotected in_safe_mode[0] boolean and write GC/RLC registers such as
+regRLC_CGTT_MGCG_OVERRIDE while SOFT_RESET_GFX is in progress.
+
+[ ... ]
+
+> @@ -3921,16 +3983,21 @@ static int gfx_v12_0_soft_reset_gfx_cp(struct amd=
+gpu_device *adev)
+>  	tmp =3D REG_SET_FIELD(tmp, CP_SOFT_RESET_CNTL, GFX_HQD_REG_RESET, 1);
+>  	WREG32_SOC15(GC, 0, regCP_SOFT_RESET_CNTL, tmp);
+> =20
+> -	tmp =3D RREG32_SOC15(GC, 0, regGRBM_SOFT_RESET);
+> -	tmp =3D REG_SET_FIELD(tmp, GRBM_SOFT_RESET, SOFT_RESET_CPF, 1);
+> -	tmp =3D REG_SET_FIELD(tmp, GRBM_SOFT_RESET, SOFT_RESET_CPG, 1);
+> -	WREG32_SOC15(GC, 0, regGRBM_SOFT_RESET, tmp);
+> -	tmp =3D RREG32_SOC15(GC, 0, regGRBM_SOFT_RESET);
+> -	udelay(50);
+> -	tmp =3D REG_SET_FIELD(tmp, GRBM_SOFT_RESET, SOFT_RESET_CPF, 0);
+> -	tmp =3D REG_SET_FIELD(tmp, GRBM_SOFT_RESET, SOFT_RESET_CPG, 0);
+> -	WREG32_SOC15(GC, 0, regGRBM_SOFT_RESET, tmp);
+> -	tmp =3D RREG32_SOC15(GC, 0, regGRBM_SOFT_RESET);
+> +	r =3D gfx_v12_0_wait_gc_idle(adev);
+> +	if (!r) {
+> +		tmp =3D RREG32_SOC15(GC, 0, regGRBM_SOFT_RESET);
+> +		tmp =3D REG_SET_FIELD(tmp, GRBM_SOFT_RESET, SOFT_RESET_CPF, 1);
+> +		tmp =3D REG_SET_FIELD(tmp, GRBM_SOFT_RESET, SOFT_RESET_CPG, 1);
+> +		tmp =3D REG_SET_FIELD(tmp, GRBM_SOFT_RESET, SOFT_RESET_GFX, 1);
+> +		WREG32_SOC15(GC, 0, regGRBM_SOFT_RESET, tmp);
+> +		tmp =3D RREG32_SOC15(GC, 0, regGRBM_SOFT_RESET);
+> +		udelay(50);
+> +		tmp =3D REG_SET_FIELD(tmp, GRBM_SOFT_RESET, SOFT_RESET_CPF, 0);
+> +		tmp =3D REG_SET_FIELD(tmp, GRBM_SOFT_RESET, SOFT_RESET_CPG, 0);
+> +		tmp =3D REG_SET_FIELD(tmp, GRBM_SOFT_RESET, SOFT_RESET_GFX, 0);
+> +		WREG32_SOC15(GC, 0, regGRBM_SOFT_RESET, tmp);
+> +		tmp =3D RREG32_SOC15(GC, 0, regGRBM_SOFT_RESET);
+> +	}
+
+[Severity: High]
+Are SDMA and compute/MEC clients actually quiesced before waiting for GC
+idle and pulsing SOFT_RESET_GFX?
+
+amdgpu_device_ip_soft_reset() stops only AMDGPU_RING_TYPE_GFX rings under
+down_read(&adev->reset_domain->sem), leaving kernel SDMA and compute rings
+active.  In addition, amdgpu_mes_suspend() only sets suspend_all_sdma_gangs
+on IP_VERSION(12, 1, 0) (and mes_v12_0_suspend_gang() does not pass it), and
+gfx_v12_0_soft_reset_engine() ignores amdgpu_mes_suspend() errors and drops
+amdgpu_mes_lock across amdgpu_userq_save_hqds(), leaving SDMA and compute
+queues running.
+
+Because gfx_v12_0_soft_reset_gfx_cp() only halts MES, RLC F32, and PFP/ME,
+an unquiesced SDMA or compute client can issue a GC memory request right
+after gfx_v12_0_wait_gc_idle() returns 0 and have it dropped during the 50 =
+us
+SOFT_RESET_GFX pulse, permanently wedging that engine.  Under active SDMA
+traffic, GFX12_GC_MEM_BUSY and GCVM_L2_STATUS also stay busy until
+gfx_v12_0_wait_gc_idle() times out, escalating an isolated GFX reset to a
+full GPU reset.
+
+[Severity: Medium]
+Does pulsing SOFT_RESET_GFX wipe non-default registers programmed only
+during gfx_v12_0_hw_init()?
+
+After gfx_v12_0_soft_reset_gfx_cp(), gfx_v12_0_soft_reset_engine() only
+re-enables KGQ and calls gfx_v12_0_cp_gfx_start(), while GFXOFF is held
+disabled across the reset so RLC does not restore boot values.  As a result,
+golden errata registers from gfx_v12_0_init_golden_registers()
+(regDB_MEM_CONFIG, regCB_HW_CONTROL_1, regGL2C_CTRL5) and per-VMID state
+from gfx_v12_0_constants_init() and gfx_v12_0_init_compute_vmid()
+(regSH_MEM_CONFIG, regSH_MEM_BASES, regSPI_GDBG_PER_VMID_CNTL.TRAP_EN) are
+never re-applied, risking rendering corruption, shader aperture faults, or
+broken KFD trap handling until a full reset or suspend/resume.
+
+[ ... ]
+
+> @@ -3942,7 +4009,14 @@ static int gfx_v12_0_soft_reset_gfx_cp(struct amdg=
+pu_device *adev)
+>  	}
+>  	/* A VMID reset the hung PFP didn't handle survives the reset. */
+>  	WREG32_SOC15(GC, 0, regCP_VMID_RESET, 0);
 
 [Severity: Low]
-Can this walk the hardware GFX HQD slots once instead of scanning all
-HQDs for every entry in userq_doorbell_xa?
+Should the post-reset regCP_STAT busy-wait loop be skipped when
+gfx_v12_0_wait_gc_idle() fails and GRBM_SOFT_RESET is not pulsed?
 
-Each save_hqd() call invokes detect_hung_queue(), which takes srbm_mutex
-and sweeps every ME/pipe/queue slot via MMIO while cycling the
-IRQ-disabling xa_lock (contending with amdgpu_userq_process_fence_irq()
-on running compute and SDMA queues).  With many GFX user queues
-registered across processes, this turns the snapshot into
-O(N_userq * N_hqd) MMIO sweeps while MES is suspended.  Scanning the
-2-8 hardware HQDs once under srbm_mutex and looking up active doorbells
-with xa_load() would make this O(N_hqd).
+When r is non-zero, the pre-reset regCP_STAT wait has already run and no
+reset pulse occurred, so polling GFX12_CP_STAT_MEM_BUSY again adds another
+full adev->usec_timeout stall while MES and RLC F32 remain halted and
+amdgpu_mes_lock is held.  gfx_v12_0_soft_reset_engine() also then logs "gfx
+CP still busy after reset" even though the reset pulse was skipped and
+PFP/ME were intentionally left halted.
 
-> +		    hqd.on_hqd && hqd.mqd_addr =3D=3D mqd_addr) {
-> +			hqd.fence_context =3D context;
-> +			adev->gfx.saved_gfx_hqds[adev->gfx.num_saved_gfx_hqds++] =3D hqd;
-> +		}
-> +		xa_lock_irqsave(xa, flags);
+> +	WREG32_SOC15(GC, 0, regRLC_CNTL, rlc_cntl);
+> +	WREG32_SOC15(GC, 0, regCP_MES_CNTL, mes_cntl);
+>  	amdgpu_mes_unlock(&adev->mes);
+> +	if (r) {
+> +		/* PFP/ME stay halted: a full reset follows. */
+> +		amdgpu_gfx_rlc_exit_safe_mode(adev, 0);
+> +		return r;
 > +	}
-> +	xa_unlock_irqrestore(xa, flags);
-> +}
 
 [Severity: Medium]
-Can hqd.mqd_addr fail to match queue->mqd.gpu_addr when upper bits of
-regCP_GFX_MQD_BASE_ADDR_HI are non-zero?
+Is it safe to return with ME_HALT and PFP_HALT still set on a
+gfx_v12_0_wait_gc_idle() timeout?
 
-Both gfx_v11_0_save_hqd() and gfx_v12_0_save_hqd() assemble
-hqd->mqd_addr from raw regCP_GFX_MQD_BASE_ADDR and
-regCP_GFX_MQD_BASE_ADDR_HI reads without masking BASE_ADDR_MASK or
-BASE_ADDR_HI_MASK, even though regCP_GFX_MQD_BASE_ADDR_HI also holds
-APP_VMID in bits 31:28.  If firmware populates APP_VMID or any
-non-address bit, the exact 64-bit comparison against the 48-bit GTT
-address mqd_addr fails and the resident queue is silently skipped,
-leaving MES out of sync with the reset-cleared HQD.  Masking both
-register reads with BASE_ADDR_MASK and BASE_ADDR_HI_MASK in save_hqd()
-would avoid this.
-
-[ ... ]
-
-> +int amdgpu_userq_restore_hqds(struct amdgpu_device *adev, u32 queue_type)
-> +{
-> +	const struct amdgpu_userq_funcs *userq_funcs =3D adev->userq_funcs[queu=
-e_type];
-> +	struct xarray *xa =3D &adev->userq_doorbell_xa;
-> +	u32 i;
-> +
-> +	for (i =3D 0; i < adev->gfx.num_saved_gfx_hqds; i++) {
-> +		const struct amdgpu_gfx_saved_hqd *hqd =3D &adev->gfx.saved_gfx_hqds[i=
-];
-> +		struct amdgpu_usermode_queue *queue;
-> +		struct amdgpu_userq_mgr *mgr;
-> +		int r;
-> +
-> +		{
-> +			guard(spinlock_irqsave)(&xa->xa_lock);
-> +
-> +			queue =3D xa_load(xa, hqd->doorbell_index);
-> +			if (!queue || queue->fence_drv->context !=3D hqd->fence_context)
-> +				continue;
-> +
-> +			mgr =3D queue->userq_mgr;
-> +			/* userq_mutex nests outside the reset-domain semaphore. */
-> +			if (!mutex_trylock(&mgr->userq_mutex))
-> +				return -EBUSY;
-> +		}
+The caller gfx_v12_0_soft_reset_engine() jumps to its fail path and
+immediately calls amdgpu_mes_resume(adev, 0) while PFP and ME are still
+halted, risking a MES resume timeout.  In addition,
+amdgpu_device_gpu_recover() is not guaranteed to execute a full ASIC reset
+(for instance, if it yields to RAS recovery or takes the already-signaled
+job fast path), which leaves PFP and ME halted.
 
 [Severity: Medium]
-Does mutex_trylock() here abort HQD restoration whenever a queue is
-being destroyed or evicted during the engine reset?
+If the timed-out GFX job finishes and signals job->hw_fence before
+regCP_ME_CNTL halts PFP and ME, and gfx_v12_0_wait_gc_idle() then times out
+(for example due to concurrent SDMA traffic), can PFP and ME be left
+permanently halted?
 
-Both amdgpu_userq_destroy() and amdgpu_eviction_fence_suspend_worker()
-hold uq_mgr->userq_mutex across an uninterruptible wait on
-queue->last_fence while the queue is still in userq_doorbell_xa:
+When amdgpu_job_timedout() falls back to amdgpu_device_gpu_recover(), the
+job_signaled fast path skips amdgpu_device_asic_reset() and restarts all
+ring schedulers without unhalting PFP/ME:
 
-CPU0 (engine reset)               CPU1 (userq destroy / eviction)
-soft_reset_gfx_cp()
-  /* wipes resident GFX HQDs */
-                                  mutex_lock(&uq_mgr->userq_mutex)
-                                  amdgpu_userq_wait_for_last_fence()
-                                    /* waits for last_fence */
-amdgpu_userq_restore_hqds()
-  mutex_trylock(&mgr->userq_mutex)  <-- returns -EBUSY
-
-Once the reset wipes the HQD, queue->last_fence cannot signal until
-amdgpu_userq_restore_hqds() remaps or force-completes the queue, so the
-trylock is guaranteed to fail, abandoning all remaining saved HQDs and
-forcing escalation to a full GPU reset.
-
-> +
-> +		if (queue->state !=3D AMDGPU_USERQ_STATE_MAPPED) {
-> +			mutex_unlock(&mgr->userq_mutex);
-> +			continue;
-> +		}
-
-[Severity: Medium]
-Can concurrent user queue state transitions race with the
-save/reset/restore window and drop saved HQD state?
-
-amdgpu_device_ip_soft_reset() holds adev->reset_domain->sem only for
-reading, and amdgpu_userq_unmap_helper() and amdgpu_userq_map_helper()
-also take only a read lock (while amdgpu_userq_preempt_helper() takes
-none):
-
-CPU0 (engine reset)               CPU1 (eviction worker)
-down_read(&reset_domain->sem)
-amdgpu_userq_save_hqds()
-soft_reset_gfx_cp()
-  /* wipes resident GFX HQDs */
-                                  amdgpu_userq_evict()
-                                    amdgpu_userq_unmap_helper()
-                                      down_read(&reset_domain->sem)
-                                      queue->state =3D ..._UNMAPPED
-amdgpu_userq_restore_hqds()
-  queue->state !=3D ..._MAPPED      <-- skips queue, clears snapshot
-
-When amdgpu_userq_restore_all() later remaps that queue, it either uses
-stale MQD ring pointers (skipping restore_hqd()) or remaps a connected
-queue whose PFP state was destroyed without marking it hung.  A queue
-newly mapped between save_hqds() and soft_reset_gfx_cp() can also have
-its HQD wiped without being in saved_gfx_hqds[].
-
-[Severity: Medium]
-Should this also handle queues in AMDGPU_USERQ_STATE_PREEMPTED?
-
-When enforce_isolation suspends GFX user queues for kernel GFX work,
-amdgpu_userq_stop_sched_for_enforce_isolation() calls
-amdgpu_userq_preempt_helper(), which suspends the gang and sets
-queue->state to AMDGPU_USERQ_STATE_PREEMPTED while the queue stays
-mapped in MES and can still sit on a GFX HQD.  If a kernel GFX job then
-triggers an engine soft reset, amdgpu_userq_save_hqds() snapshots the
-preempted queue, the reset clears its HQD, and this check skips it and
-clears num_saved_gfx_hqds.  When isolation ends and resume_gang() runs,
-MES does not reload a queue whose HQD was cleared, leaving the queue
-wedged.
-
-> +
-> +		r =3D userq_funcs->unmap(queue);
-> +		if (r) {
-> +			mutex_unlock(&mgr->userq_mutex);
-> +			return r;
-> +		}
-
-[Severity: Medium]
-Does unmapping a reset-cleared queue via userq_funcs->unmap() need
-remove_queue_after_reset set?
-
-mes_userq_unmap() zero-initializes mes_remove_queue_input, leaving
-remove_queue_after_reset false.  When MES gangs are suspended and the
-HQD was already cleared by the engine reset, other post-reset unmap
-paths such as mes_v12_0_unmap_legacy_queue() set
-remove_queue_after_reset =3D 1 so MES drops its internal state directly;
-without it, MES asks CP to unmap the already-reset queue, which can
-time out and force a full GPU reset or overwrite the saved MQD state.
-
-[Severity: Medium]
-Does returning here without setting queue->state to
-AMDGPU_USERQ_STATE_HUNG lead to a double free of gang_ctx_array_index?
-
-When mes->use_rs64mem is set, mes_userq_unmap() frees
-queue->gang_ctx_array_index from mes->gang_ctx_bitmap before checking
-the return code:
-
-drivers/gpu/drm/amd/amdgpu/mes_userqueue.c:mes_userq_unmap() {
-	...
-	if (mes->use_rs64mem)
-		amdgpu_mes_free_gang_ctx_index(mes, queue->gang_ctx_array_index);
-	if (r) {
-		DRM_ERROR("Failed to unmap queue in HW, err (%d)\n", r);
-		return r;
+drivers/gpu/drm/amd/amdgpu/amdgpu_device.c:amdgpu_device_gpu_recover() {
+    ...
+	if (job && (dma_fence_get_status(&job->hw_fence->base) > 0)) {
+		job_signaled =3D true;
+		dev_info(adev->dev, "Guilty job already signaled, skipping HW reset");
+		goto post_resume;
 	}
-	...
+    ...
 }
 
-Leaving queue->state as AMDGPU_USERQ_STATE_MAPPED lets a later
-amdgpu_userq_pre_reset() during full GPU reset escalation (or
-amdgpu_userq_destroy()) call userq_funcs->unmap() a second time and
-clear the same gang_ctx_bitmap bit again, which can alias a slot
-allocated to another queue.
-
-[ ... ]
-
-> +		if (hqd->connected || r) {
-> +			amdgpu_userq_fence_driver_force_completion(queue);
-> +			trace_amdgpu_userq_state_changed(queue, AMDGPU_USERQ_STATE_HUNG);
-> +			queue->state =3D AMDGPU_USERQ_STATE_HUNG;
-> +		}
-
-[Severity: Medium]
-Should this cancel queue->hang_detect_work when force-completing the
-queue and marking it hung?
-
-Neither amdgpu_userq_fence_driver_force_completion() nor the engine
-soft reset path cancels queue->hang_detect_work, and no fence IRQ will
-arrive after the queue is unmapped.  If userspace keeps the queue open
-past gfx_timeout, amdgpu_userq_hang_detect_work() fires and either
-triggers a full GPU reset (when AMDGPU_RESET_TYPE_PER_QUEUE is not
-supported) or spuriously increments adev->gpu_reset_counter and emits a
-drm_dev_wedged_event().
-
-[ ... ]
-
-> +/**
-> + * amdgpu_userq_clear_hqds - drop the saved HQDs after a failed engine r=
-eset
-> + * @adev: amdgpu device
-> + * @queue_type: AMDGPU_HW_IP_* type of the queues on the reset engine
-> + */
-> +void amdgpu_userq_clear_hqds(struct amdgpu_device *adev, u32 queue_type)
-> +{
-> +	adev->gfx.num_saved_gfx_hqds =3D 0;
-> +}
-
-[Severity: Low]
-amdgpu_userq_save_hqds() asserts
-lockdep_assert_held(&adev->gfx.mec.reset_mutex), but
-amdgpu_userq_restore_hqds() and amdgpu_userq_clear_hqds() access the
-same saved_gfx_hqds[] and num_saved_gfx_hqds fields without that
-assertion.  None of the three kernel-doc comments document their
-locking requirements either.
+Subsequent GFX submissions then stall until another scheduler timeout
+falsely faults an unrelated context.  Restoring regCP_ME_CNTL when the reset
+pulse is skipped would avoid leaving the CP halted.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217063402.2388=
-301-1-Jesse.Zhang@amd.com?part=3D7
+301-1-Jesse.Zhang@amd.com?part=3D10
