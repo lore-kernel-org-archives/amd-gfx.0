@@ -2,100 +2,127 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9E7F606A329
-	for <amd-gfx@archiver.kernel.org>; Thu, 17 Dec 2026 22:35:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF322606A31D
+	for <amd-gfx@archiver.kernel.org>; Thu, 17 Dec 2026 22:35:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=kGDGGQ9X
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=SvY/waSp
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 20202113449;
-	Thu, 17 Dec 2026 22:35:24 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 66D8110F0F4;
+	Thu, 17 Dec 2026 22:35:29 +0000 (UTC)
 Received: from SN4PR0501CU005.outbound.protection.outlook.com
- (mail-southcentralusazon11011070.outbound.protection.outlook.com
- [40.93.194.70])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C2E3B113189
- for <amd-gfx@lists.freedesktop.org>; Thu, 17 Dec 2026 22:35:13 +0000 (UTC)
+ (mail-southcentralusazon11011039.outbound.protection.outlook.com
+ [40.93.194.39])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E37B110F0F4
+ for <amd-gfx@lists.freedesktop.org>; Thu, 17 Dec 2026 22:35:23 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=en4eJ5jfpoq6yMoWguz0ny1DicV0tfw/MlKZ0CrwddL3mtVxtlaIRwjYTGVmPRLcKIntytHZ6a13pR3knuiMIowVfHinsl/oBBid7N7fDR9kJyBGzuNC6C/yiRwDW/Ob9gQ7HBMIOGtPwollvy0rmnl1Nf8t0GfbNMAdyW/OiJcj57K/Swlb4hAUA6ldkpwNQJpVaw3KJLTl8ieFmjGAZUSsfPQAq6NVxDNAAwDMgIoNVBvJvUK2knGlNq0DzrwRc0XBD+DM1MKNUuZ3N/zxnEku7Pw+jjvBecKbW0ta1VvLvZDBrvCmi1ka1INto7DEap/aspZ+3t1I8E0WRKVOQg==
+ b=D6UtxrlfAo/ZXL1Rp+NbLNygrpwEinUUVxgkDVvhoU6SSeLvCfI+AemybHmm1MRFMFNex4FBKYmRp+zULBn8cYX9IrU+jwEFYstdDdkHzsiVX4bOnlgeAB5gGhTIarr0MTFzznEFJ+WRd9Otd22NbjRJEG7COAwyQGKGOFDO9KIR5yTkksMKp1etPqkSYLhd3Nt2vc/CiQAbCGuqTtmzjBQaCtWrdDHbPQbILFU2nmJZEw8BNrrAtiTTcu8aKby3Yh79BgpBt9Kzw2DZX/jU5NyR0EhUBayGfFaTZaGhSXjEZZm5A1YV4tWUEt5mlSdXb+cp8bjusecynuQ5g1YU/A==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=/7tOsrbOHzqaOWXRCCmh56Op3xvXn2VVqS4xK0Bz4B8=;
- b=FhDYa5ciihJst5Xo9E3qynpHMVpG/FxafLB2KcPFvAtx6Dl1wizPVmm2ofNlIenR+6PsSAzuXS3Olg+2ka9AyGAUTPCZyKxjg1rh9C8uXVidoJC4aVnaAFIxeyOEqnsG1ajAo03T3pn6/YJpAzeOX5P3n8S07e/74jK+3DC3PbDNRrv8O6TTz5A+q+cSdeYp9+7ZEIFc/A7Os6V2BgphZlu5oindFmbLCnQjz+bbOUBCOyk2vfZe3UjKFq0917Ifwc6X3xXNEmMUKWrknDgtTKaFy7CpHq2fR2RBkMZO7+34cxxM5yFrwqnJ9bauM+wKMRtVaWOWKHRqCgFsGbahOA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
- dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
- header.from=amd.com; dkim=none (message not signed); arc=none (0)
+ bh=WIYVWzQwWlkHgAF/N2rNcJjdSR9Lnz0VZqIJbdZu0EQ=;
+ b=Ybc/Ig9/EjNHAL58tVQPHz4gXh2vyIoTj+IjGRJ0BgE2wjEc8UdxIE7BU1EFHfrwEB+cuQyuthRqBnHarqapNAL4hAszNRs2WyJHI/3R3CdxHFGu7xwp67UtbjXXTAfzPqnaoeeqNC9lO74LrpOZEZEh13+Ufb8qp7KlBTetNfAd5cXV9gbGd25U4dWnDFXQFBaA4nsoBq7HA8Knr74zBgxm39Q/zWRn3W5y7hYCJfaWS3Vk5bGfdOirZeu7MmRqhCK5YAKNLsJEGLlo50XNseyAM5QopuwcskCFnZw9kTxDpth7B1JsUiLModL2/YbbcyR0rGXmrGqE3pytm4nP/w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=/7tOsrbOHzqaOWXRCCmh56Op3xvXn2VVqS4xK0Bz4B8=;
- b=kGDGGQ9XetwF5eWfvKf7AY36ond8lpCP29AKAfHniwmM4a4mmzd2ibzwF8s4h9oQx1b+xNc7LoWrvBIvpPtpUM+L3rsfOCaWWiDZnydbarapZrcArImxvRGT7TKjmIhIeHKdRCchLxcYJfHqleDD9aBw4+JMxglyqvwdhqymtSg=
-Received: from DS1P223CA0022.NAMP223.PROD.OUTLOOK.COM (2603:10b6:8:44e::8) by
- IA1PR12MB7760.namprd12.prod.outlook.com (2603:10b6:208:418::20) with
+ bh=WIYVWzQwWlkHgAF/N2rNcJjdSR9Lnz0VZqIJbdZu0EQ=;
+ b=SvY/waSp/DEINK6Ssmimz4zkCplDlZzaNoTUvXvxaAgdfsgFIlZ/qWOj2elKLWX2E9vpG+U/azWhV8pwmBpc5J9DmVG5GpdM3TtVaAJAwdG3ONDuhuIqXOJhGp8aR8OB2lU6NVB/Trmp+IAOk4uLvoeol3/drK7WsoVe5tX6ck4=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from DM4PR12MB8558.namprd12.prod.outlook.com (2603:10b6:8:187::22)
+ by DM6PR12MB4235.namprd12.prod.outlook.com (2603:10b6:5:220::12) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 17 Dec
- 2026 22:35:09 +0000
-Received: from DM3PEPF000265B8.namprd04.prod.outlook.com
- (2603:10b6:8:44e:cafe::57) by DS1P223CA0022.outlook.office365.com
- (2603:10b6:8:44e::8) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Thu,
- 17 Dec 2026 22:35:09 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com;
- dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
-Received: from satlexmb09.amd.com (165.204.84.17) by
- DM3PEPF000265B8.mail.protection.outlook.com (10.167.23.245) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Thu, 17 Dec 2026 22:35:09 +0000
-Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 17 Dec
- 2026 16:35:06 -0600
-Received: from jz-tester2.amd.com (10.180.168.240) by Satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Thu, 17 Dec 2026 16:35:06 -0600
-From: James Zhu <James.Zhu@amd.com>
-To: <amd-gfx@lists.freedesktop.org>
-CC: <alexander.deucher@amd.com>, <philip.yang@amd.com>,
- <Harish.Kasiviswanathan@amd.com>, <vladimir.indic@amd.com>,
- <Heng.Zhou@amd.com>, <Felix.Kuehling@amd.com>, <jamesz@amd.com>
-Subject: [PATCH v7 0/3] drm/amdkfd: keep the CWSR TBA/TMA buffer in VRAM
- across suspend
-Date: Thu, 17 Dec 2026 17:35:03 -0500
-Message-ID: <20261217223506.462594-1-James.Zhu@amd.com>
-X-Mailer: git-send-email 2.56.1
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.17; Thu, 17 Dec
+ 2026 22:35:21 +0000
+Received: from DM4PR12MB8558.namprd12.prod.outlook.com
+ ([fe80::1b2b:b6fc:16eb:2422]) by DM4PR12MB8558.namprd12.prod.outlook.com
+ ([fe80::1b2b:b6fc:16eb:2422%6]) with mapi id 15.21.0731.005; Thu, 17 Dec 2026
+ 22:35:21 +0000
+Message-ID: <b9164f10-64aa-494e-8bb8-0aa50012d693@amd.com>
+Date: Thu, 17 Dec 2026 17:35:19 -0500
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 1/3] drm/amdkfd: rebuild CWSR TBA/TMA in VRAM after
+ resume
+To: Philip Yang <yangp@amd.com>, sashiko-reviews@lists.linux.dev,
+ James Zhu <James.Zhu@amd.com>, amd-gfx@lists.freedesktop.org
+References: <20261216152906.417388-1-James.Zhu@amd.com>
+ <20261216152906.417388-2-James.Zhu@amd.com>
+ <sashiko-outbox-273369@kernel.org>
+ <ea6f6186-5b7b-4c5f-92bb-fd826278b130@amd.com>
+Content-Language: en-US
+From: James Zhu <jamesz@amd.com>
+Organization: AMD RTG
+In-Reply-To: <ea6f6186-5b7b-4c5f-92bb-fd826278b130@amd.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: YT4PR01CA0243.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:10f::28) To DM4PR12MB8558.namprd12.prod.outlook.com
+ (2603:10b6:8:187::22)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DM3PEPF000265B8:EE_|IA1PR12MB7760:EE_
-X-MS-Office365-Filtering-Correlation-Id: 41d9eea2-6d6c-4d96-0992-08df5c8e0192
+X-MS-TrafficTypeDiagnostic: DM4PR12MB8558:EE_|DM6PR12MB4235:EE_
+X-MS-Office365-Filtering-Correlation-Id: 59fdbaa6-76f0-48b1-7e09-08df5c8e0882
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|82310400026|36860700016|1800799024|23010399003|376014|10067099003|18002099003|261028144727099003|261102123227099003|261026121527099003|261022105027099003|261021123027099003|261026140227099003|261021121427099003|261009223027099003|56012099006|11063799006|13003099007;
-X-Microsoft-Antispam-Message-Info: v5HcjPmkqngZPq9a36GfgFUjGWc3IGTDUimM2GV/0/XJuj+tFr+EaFaFsgk/DDH9bkxoMNG1tRlcDAyDazF7N+kMcj4m+jFi0pAckRDzlXRe5fm9wN5Q9gd9cKEzynWiK9jl3Lc7oAi1Z+kpBJQS6oAwdveod5JyxMiNmWqgJS5jaDpcLcWcPlXFYs4VGXkF0CU97x8IN3TVNnRjHnGdy7hzv0rsC43Vk10xYPd2tPez/3DNyVoIT6ktC/IC/7/B0a5GuwNOyWdxnIh3UUpHmcJ/4E69MnHtbcPCsw1B4agt/dDJ5KNsubi05Q85UB7IZJiZ+dz/UTfLbJLhIO9F+Wfm9B20ugZ5PRXo58kckF0Im6IKCIUgmzc36Fq3jd8K4Jane2FkclSQeDxaHzuM/S1WP2vBR7Tw90VUbDSnHNgVQ52msVzA3Gba69SMDejeIZ6LZsGTLzWPWbutWKbaSZL3++PH3Dg7NW4sX3ZEPqfKVJFS3wu4GA40ZJ5AX7oQLJ0hljbA3bJdiIsn6dmFpeU1RhNOwBekuYd2PFXH54yD8kxWmm4+GPb8hrrkixh6aNt4Rr1Rnvqtu2jmwJzlTM5SPuf9ZdpHBTtZfrOzmoq5n3hzXuOrbUB7qTnxHG98gb2b+7O9QIYknlvr3Y4nrA==
-X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:satlexmb09.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(82310400026)(36860700016)(1800799024)(23010399003)(376014)(10067099003)(18002099003)(261028144727099003)(261102123227099003)(261026121527099003)(261022105027099003)(261021123027099003)(261026140227099003)(261021121427099003)(261009223027099003)(56012099006)(11063799006)(13003099007);
+ ARA:13230040|366016|1800799024|376014|23010399003|56012099006|4143699003|11063799006|5023799004|6133799003|18002099003|22082099003|261026130827099003|261028144727099003|261009223027099003|261021135927099003|261022115727099003|261026121527099003|261022075727099003|261021123027099003|261022113327099003|261026140227099003|261022105027099003|261021121427099003|261021133027099003|261021130227099003|261102123227099003|261026135527099003|10067099003;
+X-Microsoft-Antispam-Message-Info: 7CAW/hS4oLp5QJiazJZ6/abaPbw4+qRNfMa3PzvbnGLZOE+nOAd4qHf7D+BuLeccpK2nuYyRShQjGIZCCfoBILxAfvK+gh38nP1/q2LYrmdwQ5XJvBFQXC+3URMNCsUkJSoZz0zvmhIyYXd4HzAWLTQgKWMgUlL/2ivrj6Qld0/fJ63r7HeBx9UlurVxmveH3vGIx6oE5/x64PNnZFZuzEPd646kvMJAvenbkcIU2p8ahwCrzN8+fmVpMVk8IX8mpmO1WtumXfuz4VBGaEpZvwckqHljJg/DuG/oq6cPzhSBHQhTA41BRj/75/1rzZHXLFkezSc5gu6uIb3Qt5nWW3fc7TGKlnRjcROW5/YER5Z84me86Grj8LVgOhcQKc/hYPfBmvJkQlAtRP5fGlhhSkzVPsjskneAXcK8GF2QQovrNBoAt/vqySCQIc6lo/JcI/m1U+zTo8E2O8ucoCOHy9JhIhdMrM7eL79ylLgTLYOhKhmX3w9DUyTebJ3fY+HAZ+X6hCpKucqvapi7+xBqGa5tXX67CcUS8+J+Mgu6vrm5j4pOLiQcuV1nih5s9aHcsnM+7IOperTvmj5Mrjfw4lqCDo3ain1qnNRIm69+/SN1yYGU5SCjaYEkFCudDUENIEFCh1MPZKPOFNC3DiR+E/ZD4hBn3onPpdk30lkGYh0=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:DM4PR12MB8558.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(366016)(1800799024)(376014)(23010399003)(56012099006)(4143699003)(11063799006)(5023799004)(6133799003)(18002099003)(22082099003)(261026130827099003)(261028144727099003)(261009223027099003)(261021135927099003)(261022115727099003)(261026121527099003)(261022075727099003)(261021123027099003)(261022113327099003)(261026140227099003)(261022105027099003)(261021121427099003)(261021133027099003)(261021130227099003)(261102123227099003)(261026135527099003)(10067099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: nWL6bDmqKdS7rX3HRt7D6H/2EI20/fb+Ls//0xNTBdN1YL+cXFcnDJaK4nDKYISYLUKy3xGEN/W5zkbGWGHPv7q9b34wg12ee/WOYH2EBJhChHgc8VHNld6pf8r4m57+KRc4BQbZLlrRL5+yiQmwIUPcYTvjbxVHFjfdQq/E6bBQ1QNSN4SdS9qNytP2zOtsD0rfteWOMSyiCbYl3Ma6b6kAYXSIoT2zmTo16JKm+d41PxzNNPbIc6F0wJGftwJYhgxCD7sc+HcV+VFHlYGVAbictSoyJCxz4F9WlXm9UVdDApc3ff+3GR/2sLafu46fVxST/h0aYp0z7CyxwjFnxXfFjpfExXH4O3IlH4e19I6GMyOrx+EAlKC60kSWGG0ePc6DVZ3gXNdpMOg/H3shG3T4kziKSoiIJHqlZc4vfIyOYjrdTQYfMagsKryFrVLA
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?SXg4SDhLb3E4bkJiMXE0ckN4OU1BMEdDWGhsSXhuMUNZZ1crTFA3bTUzL1pL?=
+ =?utf-8?B?VHNKa2lXbmhPYStOUnYvRUZscXFkdXNmK2d6a2dCK3JCWS80Unc0L294QUhn?=
+ =?utf-8?B?a0ZjaFhPRHEvaGIrYWltckFVa3p4YWRXSWg3blY1VlIwWHFVMmhOUXpVNzRK?=
+ =?utf-8?B?MlB6NkVDNzB6RE1sTW1yK2x4c3NPa2dCQmZaSDk2U3pRQnc3blAwUnZKWTlG?=
+ =?utf-8?B?NHZUMU5tRTJKczc0cjJ6dDhDbS8zS3kvTXQrL29wN0swYUs2WlpVSHM4OWQ5?=
+ =?utf-8?B?bk01RFZlWWhBUXZ3Nm9TNXhFL2dlRmxKK1NNTHROSC9qMnhpWjl5YjI2a0xP?=
+ =?utf-8?B?Y1RaeThYYkdBZ3hLSlIybWxzV25aQVh2RVhxS28xclM4R0V5aEZncVpPNlFm?=
+ =?utf-8?B?UDNJT2o2bE5sT05pd3NXWUZkNE1TWnNmdW15UzQ4TkN1ZXFzaXFEWVVoc1pO?=
+ =?utf-8?B?Tnl3aWdmZ0xweUxkYzlBY2F2cGpPbUozNi9VMXJsR0VDdFVtaDZETlJXWEpN?=
+ =?utf-8?B?TEVqQVJRSEJNdmwxK2pqaTdDWXdzV0pKLzFCVlZ5Z0RzM3djMUlRK2ovbDJh?=
+ =?utf-8?B?bnJDZFhlNzBMZ0JDZXhOcW9Xc000RG9BaE9zMEJjdUsvV0cvWU9EazZENmsz?=
+ =?utf-8?B?MU16RG9xNW5lR1h2d0hzam9LUnUvaWNsV3hleG0wMU9CUmpyMWNyZGQ5YWFL?=
+ =?utf-8?B?cVVrNWN5WEpWMWk4bFhsMG1ha3oyeTZBc3VwaXNiVkxMeWhXbWVJZndaWkpM?=
+ =?utf-8?B?MWxoU0s4NGp2TGlGaytEVDJFeGgxUjZJa282bDFQNmVxTncwQlZwelN6blhO?=
+ =?utf-8?B?N3R6d0NpYmZ6ZTFYR2c0K1RJa0ZXSFl2dm1qMnBMTXVlRXdZaDNOV1FmV1JI?=
+ =?utf-8?B?VXJTYzFFbTVHalNMKzJ3UENTYmxEeVhuNWlENVQ1RFUrOXBnUVhCUWtnQ1BD?=
+ =?utf-8?B?Mzk0bXl3UUdQYSsvN1Z1Wm5KSWRpWmluaWRSK21hNEJoWm54VGJUM1g3VEJS?=
+ =?utf-8?B?N0FaQ05VbjFQZldSWnFUbjNHdFhmbjBpU2NDNWN6azk2V3F5VzBZR25jZ3Ar?=
+ =?utf-8?B?T2xPZ0wrTHB4QjFqS0NaSU5IYVlFQXJNalJ4bVdLajdhdUhtdUZPa3ZueXE0?=
+ =?utf-8?B?NDVkMUEyREx5M2NaZm9NUnQzcjNrK0dyc0FOekN1WERreGIwRytXelVIbExn?=
+ =?utf-8?B?UGNCZEh0K0FqdnovR2FoNFBjTC8zcTZmWk5MbmlHL25aVHdnZjRGczM1YWwr?=
+ =?utf-8?B?ZVBRWEc1S1FvZ3lCSjJNWkhSWFZTQXEwY0NML3NBR2ZNeU1YZ3pRMi96UlhP?=
+ =?utf-8?B?RjFYOFdXWVdSb3IyY1VuUTZ0L1g4Nml5UllDUmdEYVlYVmNyVktLZFRKSUcr?=
+ =?utf-8?B?NHYvb1NRRXltc2xBNENjSXVQZ29CRWN0eWhjSTYvQWVTUXdzWlNaY05HLzVY?=
+ =?utf-8?B?VVdqR1VtNnN5c1YvcnZ0OFNvZVRaVEI4UlBuVTBPR0R2SkFwbDhjOC81Mnlu?=
+ =?utf-8?B?YkdUL3FRenExWGRNWFFKQ0xLaHMxaFhPV2t0N016UmVWbmJtYlQxbFRPRGtM?=
+ =?utf-8?B?ZEhjazNIeEhKb28xNmJRcXAzVXlsd0l1YVlNQU02VXpjNDFhK2wxVkp4ZXhs?=
+ =?utf-8?B?OEtieUNXd3Byc3puOEhkZnhOTHBNQ2psbTFQOTcrTzdnSUxIckJTTjN6OGx1?=
+ =?utf-8?B?azVSZXpqVDhsZkM4amxkbmNNNi9DaXVMRGFncDVKdEZqVmlJNHJRMVpaR2ts?=
+ =?utf-8?B?a3F5K1doaDVUdGdVYTM3YTNWT0dVNnVmeGRIZXlkbm5lbUZoZkdnMEJsNWwx?=
+ =?utf-8?B?N0lWeVIyaHZkTjIxWHBiaHNSZnRBTUJTeVBQRTE4OVMzQmFuclZxcExZM0NF?=
+ =?utf-8?B?VDBycWFuLzhtcElDRGQ3M3BqbFlpL3FUcGhpK0tTOENKTXQ5M3BvTEhmYzdl?=
+ =?utf-8?B?NmpWMXZRaE5veHNHRnYzZ25MaVdXTTJDTDV3UktSTXhMY3BBYU9GWXp4U3RE?=
+ =?utf-8?B?aEVVUS9uS0dhOWxiaHJNUGVNRFRRSEVScm5GRlV6NUhJaUlvbllFQy9VQUVk?=
+ =?utf-8?B?YVNZaVNraFpQM3FrZ1VMT1MwVDNiZmFKRnlzRFZiRFJqanZVZ251SkNoQUhL?=
+ =?utf-8?B?N1JjSGlTYmtjL3hvZXhldVhBWGtkOVJ5QVM1Uklpbklacnp5NE9mTHgrM09B?=
+ =?utf-8?B?NkthVW9CaUJHOUlFMVo5WFQrcXUzWGFsK3lxMmJUaDZrUmlsUnhFdzJTZEc0?=
+ =?utf-8?B?TGhScWl4YlFHUWFNNWFrQkJvRmEyTFh0dDBQc1hEY2hkbG93Q01xZHlJUHVV?=
+ =?utf-8?Q?DP+yBNeMZqgd0P5a6L?=
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 22:35:09.0590 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 41d9eea2-6d6c-4d96-0992-08df5c8e0192
+X-MS-Exchange-CrossTenant-Network-Message-Id: 59fdbaa6-76f0-48b1-7e09-08df5c8e0882
+X-MS-Exchange-CrossTenant-AuthSource: DM4PR12MB8558.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 22:35:20.9680 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
- Helo=[satlexmb09.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: DM3PEPF000265B8.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB7760
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: vt5tk87RF6+BIPqvWyFAmHUxQNMBmB2qPYBPBNKrk3uJ7HO2b3Q6gxu2WzGRqWzK
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM6PR12MB4235
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -106,109 +133,300 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-fe5966d4fdcb ("drm/amdkfd: move TBA/TMA from system to device memory")
-moved the CWSR TBA/TMA buffer to VRAM for performance. The buffer is
-pinned, so it is not evicted on suspend, and its contents are lost when
-the GPU loses power. After resume the first context switch runs a
-garbage trap handler and the GPU hangs [1]. c62502667469 ("drm/amdkfd:
-move TBA/TMA back to system memory") worked around that by moving the
-buffer back to system memory on most parts.
+Thanks!
 
-This series fixes the loss and then reverts the workaround:
+James
 
-  1. Rebuild the buffer on system resume, before the queue manager is
-     started. Only the kernel writes the buffer, so it is rebuilt from
-     the trap handler and three saved TMA values instead of being saved
-     and restored, which needs no backup memory.
-  2. Allocate the buffer in contiguous CPU visible VRAM, so that pinning
-     it for the kernel mapping does not move it, and the kernel mapping,
-     which is linear, covers the whole buffer.
-  3. Revert the workaround.
-
-Patch 1 takes the same approach as Heng Zhou's fix for hibernation [2]
-and extends it to every system resume. [2] would not be needed on top of
-this series.
-
-Only the CWSR TBA/TMA buffer is covered. A general save and restore of
-pinned VRAM BOs, as Felix suggested in [2], is out of scope here and
-could leave this buffer out.
-
-v7, from the review of v6 [11] by Philip Yang [12][13]:
-  - patch 1: rebuild on system resume only again, not on runtime resume,
-    where VRAM is assumed to keep its contents. This also avoids taking
-    kfd_processes_mutex on runtime resume
-  - patch 2: set the VRAM, PUBLIC and CONTIGUOUS flags together in the
-    existing VRAM branch
-  - patches 1 and 2: add Reviewed-by from Philip Yang
-  - rebased onto amd-staging-drm-next
-
-v6, from the review of v5 [7] by Philip Yang [8][10] and sashiko-bot [9]:
-  - patch 1: rebuild on runtime resume as well, dropped again in v7, and
-    do not take a runtime PM reference, the process takes one when it
-    binds to the device
-  - patch 2: squash the patch that asks for a contiguous buffer into it,
-    and drop the fallback to system memory. The Reviewed-by is dropped as
-    the patch changed
-  - patch 3: was patch 4, no change
-
-v5, on top of v4 [6]:
-  - patch 3: ask for a contiguous buffer instead of checking it after
-    the pin and always using system memory
-
-v4, from the review of v3 [5] by Philip Yang [3] and sashiko-bot [4]:
-  - drop the first patch of v3, which restores the state a failed
-    runtime suspend leaves behind, it is independent of this series
-  - patch 1: remove cwsr_lock, user space is frozen on system resume;
-    rename tba2_addr and tma2_addr to user_tba_addr and user_tma_addr
-  - patch 3: new, use system memory if the buffer is fragmented
-  - patch 4: refer to the mainline commit of the workaround
-  - patches 2 and 4: add Reviewed-by from Philip Yang
-  - rebased onto amd-staging-drm-next
-
-sashiko-bot also noted that on a small BAR every context pins 8 KB of
-CPU visible VRAM, and that a user can create many contexts. It is the
-pin for the kernel mapping that needs CPU visible VRAM, patch 2 only
-avoids moving the buffer there afterwards. I did not add a limit.
-
-Earlier versions, patch numbers as in v3:
-  v3: patch 2: skip the HDP flush while a GPU reset is running, walk the
-      process table with hash_for_each() under kfd_processes_mutex
-  v2: patch 1: also restore switch_power_state on PX, retitled
-      patch 2: flush HDP after the writes at allocation and from the set
-      trap handler and debug trap ioctls as well
-      patch 3: new
-
-[1] https://gitlab.freedesktop.org/drm/amd/-/work_items/6116
-[2] https://lists.freedesktop.org/archives/amd-gfx/2026-November/158396.html
-[3] https://lore.kernel.org/amd-gfx/bb3935e5-7f87-479e-b087-63f1f4e3d3c2@amd.com/
-[4] https://lore.kernel.org/amd-gfx/sashiko-outbox-255021@kernel.org/
-[5] https://lore.kernel.org/amd-gfx/20261207181319.4089368-1-James.Zhu@amd.com/
-[6] https://lore.kernel.org/amd-gfx/20261214170515.383611-1-James.Zhu@amd.com/
-[7] https://lore.kernel.org/amd-gfx/20261214185027.390012-1-James.Zhu@amd.com/
-[8] https://lore.kernel.org/amd-gfx/bb4ee8de-0bb8-4821-915c-19f842b54105@amd.com/
-[9] https://lore.kernel.org/amd-gfx/sashiko-outbox-269323@kernel.org/
-[10] https://lore.kernel.org/amd-gfx/0300442e-70ca-49fe-af33-6e1dcaf63d20@amd.com/
-[11] https://lore.kernel.org/amd-gfx/20261216152906.417388-1-James.Zhu@amd.com/
-[12] https://lore.kernel.org/amd-gfx/ea6f6186-5b7b-4c5f-92bb-fd826278b130@amd.com/
-[13] https://lore.kernel.org/amd-gfx/8e3905f4-bae0-454d-a52e-45db148d0caa@amd.com/
-
-James Zhu (3):
-  drm/amdkfd: rebuild CWSR TBA/TMA in VRAM after system resume
-  drm/amdkfd: allocate the CWSR buffer in contiguous CPU visible VRAM
-  Revert "drm/amdkfd: move TBA/TMA back to system memory"
-
- drivers/gpu/drm/amd/amdkfd/kfd_device.c  |   9 ++
- drivers/gpu/drm/amd/amdkfd/kfd_priv.h    |   8 ++
- drivers/gpu/drm/amd/amdkfd/kfd_process.c | 108 +++++++++++++++++++----
- 3 files changed, 107 insertions(+), 18 deletions(-)
-
--- 
-2.56.1
-
+On 2026-12-17 11:43, Philip Yang wrote:
+>
+>
+> On 2026-12-16 10:52, sashiko-bot@kernel.org wrote:
+>> Thank you for your contribution! Sashiko AI review found 5 potential
+>> issues to consider:
+>> - [High] drm/amdkfd: AB-BA deadlock from kfd_processes_mutex on runtime
+>>    resume
+>> - [High] drm/amdkfd: use-after-unmap and NULL deref in
+>>    kfd_process_restore_cwsr()
+>> - [High] drm/amdkfd: VRAM CWSR writes and HDP flush without runtime PM
+>>    ref
+>> - [Medium] drm/amdkfd: data race in kfd_process_restore_cwsr() clobbers
+>>    TMA/CWSR
+>> - [Medium] drm/amdkfd: kfd_process_flush_cwsr() skips HDP flush under
+>>    reset_domain->sem
+>> --
+>>
+>> commit 8a9f187d2775f05f7f28544d113eacbec9971a11
+>> Author: James Zhu<James.Zhu@amd.com>
+>>
+>> drm/amdkfd: rebuild CWSR TBA/TMA in VRAM after resume
+>>
+>> This commit saves the first-level TMA fields and rebuilds pinned VRAM CWSR
+>> buffers in kgd2kfd_resume() on system and runtime resume, and flushes HDP
+>> after CPU writes to VRAM-resident CWSR buffers.
+>>
+>>> diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_device.c b/drivers/gpu/drm/amd/amdkfd/kfd_device.c
+>>> index 2200f5c7c38d6..282b2ae0afb4b 100644
+>>> --- a/drivers/gpu/drm/amd/amdkfd/kfd_device.c
+>>> +++ b/drivers/gpu/drm/amd/amdkfd/kfd_device.c
+>>> @@ -1134,6 +1134,15 @@ int kgd2kfd_resume(struct kfd_dev *kfd, bool resume_proc)
+>>>   	if (!kfd->init_complete)
+>>>   		return 0;
+>>>   
+>>> +	/*
+>>> +	 * A CWSR buffer pinned in VRAM is not saved across suspend, so rewrite
+>>> +	 * it before any queue can be mapped. This runs on system and runtime
+>>> +	 * resume, and in the unwind of a failed suspend, where it is merely
+>>> +	 * redundant.
+>>> +	 */if
+>>> +	 (kfd->adev->in_suspend)
+>>> +		kfd_process_restore_cwsr(kfd);
+>>> +
+> We could limit CWSR restoration to system resume and avoid rebuilding 
+> it during runtime resume, assuming VRAM contents are preserved across 
+> runtime suspend.
+>
+> This would avoid acquiring kfd_processes_mutex during runtime resume 
+> and address several of the locking and concurrency concerns raised by 
+> Sashiko.
+>
+> if (kfd->adev->in_suspend && !kfd->adev->in_runpm)
+>     kfd_process_restore_cwsr(kfd);
+>
+> With this change, this patch is
+>
+> Reviewed-by: Philip Yang <philip.yang@amd.com>
+>
+>> [Severity: High]
+>> Can calling kfd_process_restore_cwsr() on runtime resume cause an ABBA
+>> deadlock on kfd_processes_mutex?
+>>
+>> Before this patch, amdgpu_device_resume() passed resume_proc = false on
+>> runtime resume (adev->in_runpm), so kgd2kfd_resume() never acquired
+>> kfd_processes_mutex.  Because adev->in_suspend is still true during
+>> runtime resume, pm_runtime_get_sync() now takes kfd_processes_mutex while
+>> callers such as svm_range_set_attr() hold process_info->lock and VM/BO
+>> dma_resv locks:
+>>
+>> CPU0                              CPU1
+>> ----                              ----
+>> lock(&process_info->lock)
+>>                                    lock(&kfd_processes_mutex)
+>> lock(&kfd_processes_mutex)
+>>                                    lock(&process_info->lock)
+>>
+>>   *** DEADLOCK ***
+>>
+>> CPU0: svm_range_set_attr() -> svm_range_map_to_gpus() ->
+>>        kfd_bind_process_to_device() -> pm_runtime_get_sync() ->
+>>        kgd2kfd_resume() -> kfd_process_restore_cwsr()
+>> CPU1: kgd2kfd_resume_process() -> kfd_resume_all_processes() ->
+>>        amdgpu_amdkfd_gpuvm_restore_process_bos()
+>>
+>> This also inverts kfd_processes_mutex against mm->mmap_lock, because
+>> kfd_create_process() holds kfd_processes_mutex across mmu_notifier_get()
+>> (mmap_write_lock), whereas svm_range_set_attr() and
+>> svm_range_restore_pages() hold mm->mmap_lock across pm_runtime_get_sync().
+>>
+>> [ ... ]
+>>
+>>> diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_process.c b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
+>>> index a5ec822077b61..485b24b30526f 100644
+>>> --- a/drivers/gpu/drm/amd/amdkfd/kfd_process.c
+>>> +++ b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
+>>> @@ -1582,6 +1582,74 @@ void kfd_cleanup_processes(void)
+>>>   	mmu_notifier_synchronize();
+>>>   }
+>>>   
+>>> +/*
+>>> + * Make the GPU see CPU writes to a CWSR buffer in VRAM. A GPU reset flushes
+>>> + * HDP anyway, so skip the flush while one is running.
+>>> + */
+>>> +static void kfd_process_flush_cwsr(struct amdgpu_device *adev)
+>>> +{
+>>> +	if (!down_read_trylock(&adev->reset_domain->sem))
+>>> +		return;
+>>> +
+>>> +	amdgpu_device_flush_hdp(adev, NULL);
+>>> +	up_read(&adev->reset_domain->sem);
+>>> +}
+>> [Severity: Medium]
+>> Can kfd_process_flush_cwsr() silently drop the HDP flush when no later GPU
+>> reset or HDP flush will run?
+>>
+>> amdgpu_device_gpu_recover() keeps reset_domain->sem write-locked across
+>> amdgpu_device_gpu_resume() (and amdgpu_device_reset_sriov() on SR-IOV)
+>> after amdgpu_amdkfd_post_reset() restarts KFD, and also skips the hardware
+>> reset when the guilty job has already signaled.  A KFD process writing
+>> CWSR/TMA in VRAM during that window skips the HDP flush, leaving writes
+>> unseen by the GPU and risking a hang or missed trap on context switch.
+>>
+>> amdgpu_debugfs_test_ib_show() also write-locks reset_domain->sem while KFD
+>> queues remain active and unlocks without resetting the GPU or flushing HDP.
+>>
+>>> +
+>>> +/*
+>>> + * Write the CWSR trap handler and the TMA fields. Only the kernel writes this
+>>> + * buffer, so this also rebuilds it after VRAM lost its contents. For a buffer
+>>> + * in VRAM the caller flushes HDP.
+>>> + */
+>>> +static void kfd_process_device_fill_cwsr(struct kfd_process_device *pdd)
+>>> +{
+>>> +	struct qcm_process_device *qpd = &pdd->qpd;
+>>> +	struct kfd_dev *kfd = pdd->dev->kfd;
+>>> +
+>>> +	iosys_map_memset(&qpd->cwsr_map, 0, 0, KFD_CWSR_TBA_TMA_SIZE);
+>>> +	iosys_map_memcpy_to(&qpd->cwsr_map, 0, kfd->cwsr_isa,
+>>> +			    kfd->cwsr_isa_size);
+>>> +	iosys_map_wr(&qpd->cwsr_map, KFD_CWSR_TMA_OFFSET,
+>>> +		     uint64_t, qpd->user_tba_addr);
+>>> +	iosys_map_wr(&qpd->cwsr_map, KFD_CWSR_TMA_OFFSET + sizeof(uint64_t),
+>>> +		     uint64_t, qpd->user_tma_addr);
+>>> +	iosys_map_wr(&qpd->cwsr_map, KFD_CWSR_TMA_OFFSET + 2 * sizeof(uint64_t),
+>>> +		     uint64_t, qpd->trap_debug_flag);
+>>> +}
+>> [Severity: Medium]
+>> Can kfd_process_device_fill_cwsr() race with
+>> kfd_process_set_trap_debug_flag() and clobber the TMA debug flag in VRAM?
+>>
+>> kfd_process_restore_cwsr() holds only kfd_processes_mutex, while
+>> kfd_dbg_trap_activate() holds only target->mutex and takes no runtime PM
+>> reference on unbound pdds.  Because kfd_ioctl_acquire_vm() leaves
+>> pdd->runtime_inuse false, runtime resume can overlap the debug trap
+>> update (and debugger teardown via mmput_async() ->
+>> kfd_process_notifier_release_internal() can even overlap system resume):
+>>
+>> CPU0                              CPU1
+>> kfd_process_restore_cwsr()        kfd_dbg_trap_activate()
+>>    lock(&kfd_processes_mutex)        lock(&target->mutex)
+>>    kfd_process_device_fill_cwsr()
+>>      read trap_debug_flag (false)
+>>                                      kfd_process_set_trap_debug_flag()
+>>                                        qpd->trap_debug_flag = true
+>>                                        iosys_map_wr(..., true)
+>>                                        kfd_process_flush_cwsr()
+>>      iosys_map_wr(..., false)  <-- clobbers TMA debug flag
+>>      kfd_process_flush_cwsr()
+>>
+>> In addition, kfd_process_device_init_cwsr_dgpu() publishes qpd->cwsr_map
+>> before setting qpd->trap_debug_flag and calling
+>> kfd_process_device_fill_cwsr(), so a concurrent restore can interleave its
+>> iosys_map_memset(0) with the initial ISA copy and leave a partially zeroed
+>> trap handler in VRAM.
+>>
+>>> +
+>>> +/*
+>>> + * Rebuild the CWSR buffers that the nodes of this kfd_dev keep pinned in
+>>> + * VRAM. kfd_processes_mutex keeps the processes in the table from being torn
+>>> + * down. Nothing serializes this with the ioctls that write the buffers, user
+>>> + * space is not frozen on runtime resume.
+>>> + */
+>>> +void kfd_process_restore_cwsr(struct kfd_dev *kfd)
+>>> +{
+>>> +	struct kfd_process *p;
+>>> +	bool rebuilt = false;
+>>> +	unsigned int temp;
+>>> +	int i;
+>>> +
+>>> +	mutex_lock(&kfd_processes_mutex);
+>>> +	hash_for_each(kfd_processes_table, temp, p, kfd_processes) {
+>>> +		for (i = 0; i < p->n_pdds; i++) {
+>>> +			struct kfd_process_device *pdd = p->pdds[i];
+>>> +
+>>> +			if (pdd->dev->kfd != kfd)
+>>> +				continue;
+>>> +
+>>> +			if (pdd->qpd.cwsr_map.is_iomem) {
+>>> +				kfd_process_device_fill_cwsr(pdd);
+>>> +				rebuilt = true;
+>>> +			}
+>>> +		}
+>>> +	}
+>>> +	mutex_unlock(&kfd_processes_mutex);
+>>> +
+>>> +	/* The GPU must see the CPU writes to VRAM before queues are mapped */
+>>> +	if (rebuilt)
+>>> +		kfd_process_flush_cwsr(kfd->adev);
+>>> +}
+>> [Severity: High]
+>> Can kfd_process_restore_cwsr() write through an unmapped or freed
+>> qpd->cwsr_map, or dereference a NULL vaddr_iomem?
+>>
+>> kfd_ioctl_acquire_vm() holds only p->mutex without kfd_processes_mutex or
+>> a runtime PM reference.  Because amdgpu_driver_open_kms() leaves
+>> vm.pasid = 0 when PASID allocation is exhausted, kfd_process_device_init_vm()
+>> can hit err_get_pasid and tear down cwsr_map while p is live in
+>> kfd_processes_table.  kfd_process_free_gpuvm_map() unmaps and unpins the
+>> BO before clearing cwsr_map:
+>>
+>> CPU0                              CPU1
+>> kfd_ioctl_acquire_vm()            kgd2kfd_resume()
+>>    lock(&p->mutex)                   kfd_process_restore_cwsr()
+>>    kfd_process_device_init_vm()        lock(&kfd_processes_mutex)
+>>      ...init_cwsr_dgpu()
+>>        cwsr_map.is_iomem = true
+>>      !avm->pasid -> err_get_pasid      if (pdd->qpd.cwsr_map.is_iomem)
+>>      kfd_process_free_gpuvm_map()
+>>        unmap_bo_from_kernel(mem)
+>>        iosys_map_clear(map)
+>>        free BO
+>>                                          kfd_process_device_fill_cwsr()
+>>                                            iosys_map_memset()
+>>                                              <-- use-after-free
+>>
+>> The 8 KiB write either faults on an unmapped ioremap or corrupts
+>> reallocated VRAM pages through the persistent adev->mman.aper_base_kaddr
+>> mapping.  In addition, iosys_map_set_vaddr_iomem() stores vaddr_iomem and
+>> is_iomem without ordering or a shared lock, so kfd_process_restore_cwsr()
+>> can observe is_iomem == true with vaddr_iomem == NULL and panic in
+>> memset_io().
+>>
+>> Because ioctls hold p->mutex across pm_runtime_get_sync(),
+>> kfd_process_restore_cwsr() cannot take p->mutex; a leaf lock nested below
+>> both locks is needed to serialize cwsr_map setup, teardown, and writes.
+>>
+>> [ ... ]
+>>
+>>> @@ -1619,14 +1687,13 @@ static int kfd_process_device_init_cwsr_dgpu(struct kfd_process_device *pdd)
+>>>   	else
+>>>   		iosys_map_set_vaddr(&qpd->cwsr_map, kaddr);
+>>>   
+>>> -	qpd->tba_addr = qpd->cwsr_base;
+>>> +	qpd->trap_debug_flag = pdd->process->debug_trap_enabled;
+>>> +	kfd_process_device_fill_cwsr(pdd);
+>>>   
+>>> -	/* Copy CWSR ISA to buffer using appropriate accessor */
+>>> -	iosys_map_memcpy_to(&qpd->cwsr_map, 0, dev->kfd->cwsr_isa,
+>>> -			    dev->kfd->cwsr_isa_size);
+>>> +	if (qpd->cwsr_map.is_iomem)
+>>> +		kfd_process_flush_cwsr(dev->adev);
+>>>   
+>>> -	kfd_process_set_trap_debug_flag(&pdd->qpd,
+>>> -					pdd->process->debug_trap_enabled);
+>>> +	qpd->tba_addr = qpd->cwsr_base;
+>> [Severity: High]
+>> Can kfd_process_device_init_cwsr_dgpu() and
+>> kfd_process_set_trap_debug_flag() write to VRAM and flush HDP while the
+>> GPU is runtime-suspended?
+>>
+>> Neither kfd_ioctl_acquire_vm() nor criu_restore_devices() (which calls
+>> kfd_process_device_init_vm() before kfd_bind_process_to_device()) holds a
+>> runtime PM reference, and amdgpu_driver_open_kms() drops its reference
+>> before returning.  If the GPU has autosuspended,
+>> kfd_process_device_fill_cwsr() writes to the VRAM BAR and
+>> kfd_process_flush_cwsr() issues an HDP flush against a powered-down
+>> device, which can trigger PCIe bus timeouts, AER errors, or dropped writes.
+>>
+>> Even when the GPU is awake during acquire, pdd->runtime_inuse remains
+>> false until bind, so kfd_dbg_trap_activate() and kfd_dbg_trap_deactivate()
+>> can later call kfd_process_set_trap_debug_flag() and flush HDP on a
+>> runtime-suspended GPU.
+>>
+>
