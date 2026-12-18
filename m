@@ -2,42 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A1AE606A332
-	for <amd-gfx@archiver.kernel.org>; Fri, 18 Dec 2026 09:15:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A6D2606A32D
+	for <amd-gfx@archiver.kernel.org>; Fri, 18 Dec 2026 09:20:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nbz4TXJD
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l0Pp0AcJ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id AECB010E385;
-	Fri, 18 Dec 2026 09:15:10 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5FD4610E385
- for <amd-gfx@lists.freedesktop.org>; Fri, 18 Dec 2026 09:15:04 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id B325311351F;
+	Fri, 18 Dec 2026 09:20:12 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A402411351F
+ for <amd-gfx@lists.freedesktop.org>; Fri, 18 Dec 2026 09:20:06 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 6BD3A62350;
- Fri, 18 Dec 2026 09:15:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 115971F000D9;
- Fri, 18 Dec 2026 09:15:03 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 6E77C40920;
+ Fri, 18 Dec 2026 09:20:06 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E1331F000DA;
+ Fri, 18 Dec 2026 09:20:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797585303;
- bh=JHSpcSYd8twY/AS58Chj+KTQLzNtQD09zVTHldB8luI=;
+ s=k20260515; t=1797585606;
+ bh=ooLT/WIwK3eK/AJmjLbBBR+NeBMCAy81wehm+FNsSdc=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=nbz4TXJDyqhwadX4YhOLhOeb/LPLf2zTuWKc8lHozDEWVdwD4XGQU+eLdzsBiUVd+
- moq2NCGA5M+bOHQotvDvK05Mo0N3ljYQlXI/linqlklcZ7hXx0TRK7NqoPTUWM60hQ
- P+POFOhAsTrKyIeGd3ajDtozrygtTyk+FcIuD9WhFp1P1E0cnyX8cm8cpgkffRqVIh
- G8lxSRfLzX5nDEEpGq7x9Dsfa+zOQ5p6hp8sUFix0MQLIQqLwTTC2lBWHYTwDWUng1
- WtGRONT0cUKN+7Rx894142JRa51kmorITsxTk50nOidGk5MKwacAnrZSDQdH/rPRD1
- +dIYG507Hng5w==
-Message-ID: <sashiko-outbox-277126@kernel.org>
+ b=l0Pp0AcJcmcuIAAusNem9i1FhZybzOts+bgKfMLH3jN/PYnKIvQJbdN8M9QQe/Lnd
+ fdYFwheJH03fbhdBnlM/qpkdOTg5aJ9AKdu6dc5uIpjuwY1SD7WOeEFqI8U0qVVtTY
+ 7Pv44s2bvG7FFV7LRfKHWa7EY7UItdUmYOMjI291+l4iB8+3tU6Wh1fMMgUVd56iY0
+ bLlrDtUJMGQDz6JEzUVmueOqdrqmubTi0rJVR2EbZMjHLkko0Zsj0d600eNvXvFHwz
+ hbmXOImBqtKm3ZOA3JIbzo9as6mR4erLJCV/FDOmKTNBo5al+PNA/b0GWrQL5FVwDb
+ n0vb31gJqvyaQ==
+Message-ID: <sashiko-outbox-277145@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] cpufreq/amd-pstate: Add EPP tuning value for 0x1a/0xdc
-To: "Vishal Badole" <Vishal.Badole@amd.com>, amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261218090023.496632-1-Vishal.Badole@amd.com>
-References: <20261218090023.496632-1-Vishal.Badole@amd.com>
+Subject: Re: [PATCH v3] drm/amdgpu/gfx11: increase RLC_PG_DELAY_3 on GC
+ 11.5/11.7
+To: "Gregory Pappas" <gregorypappas@thundermail.com>,
+ amd-gfx@lists.freedesktop.org
+In-Reply-To: <20261217215411.84438-1-gregorypappas@thundermail.com>
+References: <20261217215411.84438-1-gregorypappas@thundermail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 09:15:02 +0000
+Date: Fri, 18 Dec 2026 09:20:05 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -56,97 +58,67 @@ X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] cpufreq/amd-pstate: epp_soc_zen6_dc zeroes performance_core
-  EPP defaults
-- [Medium] cpufreq/amd-pstate: aliased 0x1a/0xdc EPP bypasses
-  performance policy guard
-- [Low] cpufreq/amd-pstate: aliased 0x1a/0xdc EPP misreports dynamic
-  profile names
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] drm/amdgpu: unreachable GC 11.7.2 case in
+  gfx_v11_cntl_power_gating()
 --
 
-commit 1eab3ca69b58ded69f47873d98b49d83946e43dc
-Author: Vishal Badole <Vishal.Badole@amd.com>
+commit 2e60eb2edeb376826981e2001e413eeb8530a7b9
+Author: Gregory Pappas <gregorypappas@thundermail.com>
 
-cpufreq/amd-pstate: Add EPP tuning value for 0x1a/0xdc
+drm/amdgpu/gfx11: increase RLC_PG_DELAY_3 on GC 11.5/11.7
 
-This commit adds an EPP tuning table (epp_soc_zen6_dc) for AMD Family 0x1A
-Model 0xDC SoCs and registers it in amd_pstate_epp_soc_ids[].
+This commit updates RLC_PG_DELAY_3 programming in
+gfx_v11_cntl_power_gating() to use 0xffffffff for GC 11.5.0-11.5.3 and
+11.5.6, and 0x1c20 for GC 11.5.4 and GC 11.7.0-11.7.2.
 
-> diff --git a/drivers/cpufreq/amd-pstate.c b/drivers/cpufreq/amd-pstate.c
-> index aafafddc68f44..c729e38b19235 100644
-> --- a/drivers/cpufreq/amd-pstate.c
-> +++ b/drivers/cpufreq/amd-pstate.c
-> @@ -186,11 +186,27 @@ static const struct amd_pstate_epp_soc epp_soc_zen6=
-_client __initconst =3D {
->  	},
->  };
-> =20
-> +static const struct amd_pstate_epp_soc epp_soc_zen6_dc __initconst =3D {
-> +	.efficiency_core  =3D {
-> +				.performance =3D 64,
-> +				.balance_performance =3D 64,
-> +				.balance_power =3D 64,
-> +				.power =3D 115
-> +	},
-> +	.low_power_core  =3D {
-> +				.performance =3D 64,
-> +				.balance_performance =3D 64,
-> +				.balance_power =3D 115,
-> +				.power =3D 115,
-> +	},
-> +};
+> diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c b/drivers/gpu/drm/amd=
+/amdgpu/gfx_v11_0.c
+> index 8a63c68e445ae..72c26095e29a7 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c
 
-[Severity: Medium]
-Does omitting .performance_core zero out the EPP defaults for
-TOPO_CPU_TYPE_PERFORMANCE cores on 0x1a/0xdc?
+[ ... ]
 
-amd_pstate_init_epp_values() unconditionally copies soc->performance_core
-over epp_values[TOPO_CPU_TYPE_PERFORMANCE], clobbering the legacy defaults
-with zeros.  On any 0x1a/0xdc SKU exposing performance cores, every named
-preference then programs hardware EPP 0, disabling EPP power saving.
-
-Either populate .performance_core explicitly or preserve the legacy
-defaults in amd_pstate_init_epp_values() for omitted core types.
-
-[Severity: Medium]
-Can setting .performance equal to .balance_performance (64) bypass the
-performance policy guard in store_energy_performance_preference()?
-
-drivers/cpufreq/amd-pstate.c:store_energy_performance_preference() {
-	...
-	if (epp > 0 && epp !=3D values[EPP_INDEX_PERFORMANCE] &&
-	    cpudata->policy =3D=3D CPUFREQ_POLICY_PERFORMANCE) {
-		pr_debug("EPP cannot be set under performance policy\n");
-		return -EBUSY;
-	}
-	...
-}
-
-Under CPUFREQ_POLICY_PERFORMANCE, only performance is advertised and
-amd_pstate_epp_update_limit() forces hardware EPP to 0.  Writing
-balance_performance resolves to 64, bypassing -EBUSY, programming EPP 64
-to hardware, and caching a non-performance cpudata->epp_index.
-
-Writing default also leaves cpudata->epp_index at EPP_INDEX_MAX with epp
-equal to 64, so show_energy_performance_preference() matches
-values[EPP_INDEX_PERFORMANCE] first and reports performance instead of
-balance_performance.
+> @@ -5708,15 +5710,20 @@ static void gfx_v11_cntl_power_gating(struct amdg=
+pu_device *adev, bool enable)
+>  		switch (amdgpu_ip_version(adev, GC_HWIP, 0)) {
+>  		case IP_VERSION(11, 0, 1):
+>  		case IP_VERSION(11, 0, 4):
+> +			WREG32_SOC15(GC, 0, regRLC_PG_DELAY_3, RLC_PG_DELAY_3_DEFAULT_GC_11_0=
+_1);
+> +			break;
+>  		case IP_VERSION(11, 5, 0):
+>  		case IP_VERSION(11, 5, 1):
+>  		case IP_VERSION(11, 5, 2):
+>  		case IP_VERSION(11, 5, 3):
+> -	        case IP_VERSION(11, 5, 4):
+>  		case IP_VERSION(11, 5, 6):
+> +			WREG32_SOC15(GC, 0, regRLC_PG_DELAY_3, RLC_PG_DELAY_3_DEFAULT_GC_11_5=
+_0);
+> +			break;
+> +		case IP_VERSION(11, 5, 4):
+>  		case IP_VERSION(11, 7, 0):
+>  		case IP_VERSION(11, 7, 1):
+> -			WREG32_SOC15(GC, 0, regRLC_PG_DELAY_3, RLC_PG_DELAY_3_DEFAULT_GC_11_0=
+_1);
+> +		case IP_VERSION(11, 7, 2):
+> +			WREG32_SOC15(GC, 0, regRLC_PG_DELAY_3, RLC_PG_DELAY_3_DEFAULT_GC_11_5=
+_4);
+>  			break;
 
 [Severity: Low]
-Will the aliased EPP values cause show_energy_performance_preference() to
-misreport dynamic EPP profile names?
+Can the IP_VERSION(11, 7, 2) case ever be reached?
 
-With cpudata->dynamic_epp set, show_energy_performance_preference() scans
-values[] from EPP_INDEX_PERFORMANCE upward and prints the first match.
-On DC power in PLATFORM_PROFILE_BALANCED, 64 matches performance first
-and reports dynamic(profile:performance) instead of balance_performance.
+This is the only occurrence of IP_VERSION(11, 7, 2) in drivers/gpu/drm/amd/.
+gfx_v11_0_set_powergating_state() stops at IP_VERSION(11, 7, 1), and
+amdgpu_discovery_set_common_ip_blocks() does not recognize GC 11.7.2.
 
-Similarly, on low_power_core, PLATFORM_PROFILE_LOW_POWER (115) matches
-balance_power first and reports dynamic(profile:balance_power) instead of
-dynamic(profile:power).
+As a result, this branch is dead code and the commit message inaccurately
+claims GC 11.7.2 is configured.  Should IP_VERSION(11, 7, 2) be dropped
+here and from the commit message until GC 11.7.2 support is added?
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218090023.4966=
-32-1-Vishal.Badole@amd.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217215411.8443=
+8-1-gregorypappas@thundermail.com?part=3D1
