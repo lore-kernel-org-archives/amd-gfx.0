@@ -2,44 +2,98 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BF7E606A32D
-	for <amd-gfx@archiver.kernel.org>; Fri, 18 Dec 2026 17:06:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C776C606A32F
+	for <amd-gfx@archiver.kernel.org>; Fri, 18 Dec 2026 17:47:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IcKlgEzJ
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=4m/YmB//
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 315F5113906;
-	Fri, 18 Dec 2026 17:06:39 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1EE66113906
- for <amd-gfx@lists.freedesktop.org>; Fri, 18 Dec 2026 17:06:33 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 024B7452E1;
- Fri, 18 Dec 2026 17:06:33 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBFD01F000DB;
- Fri, 18 Dec 2026 17:06:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797613592;
- bh=Bizo6+K8xBhHZHeZqEOJdQXTbCyaDceftKs3kCV98rQ=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=IcKlgEzJV+XjDQ4ysO3Sx36sXpvcPx/pPM+Py1+JgB8cEbu3n19hxq4pDnDNdP9aF
- 6Kc9HxG1DNMvrsepGYFgS6oSZ0v54heQ+RzQWEtJaRBZAfx4p9lTy5xv37NmHrwJ3k
- 8OFavbL/nRut8k5S37WmAiu2HIrU2GREtx1tz/eK6t5wp11TWT8plGroNRsYsNbb6u
- 6oyyvK7GQpoiLFP8mpungUe/gvlY9Jk3OSr6HyWR4gH/1vNLiFl721kBl4XXzCyTym
- ZyYJMVKbw64HkvGrNbTxQ7d9zcLlAax5xc/3FeFuLeMUo9+1ACnvzn+Mjb7re+m7r5
- 7USXxHZA4eBPA==
-Message-ID: <sashiko-outbox-278263@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 3/3] drm/amdkfd: Enable HMM device-private THP
- migration in wqKFD SVM driver
-To: Xiaogang.Chen <xiaogang.chen@amd.com>, amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261218164255.234115-4-xiaogang.chen@amd.com>
-References: <20261218164255.234115-1-xiaogang.chen@amd.com>
- <20261218164255.234115-4-xiaogang.chen@amd.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6E7B310E717;
+	Fri, 18 Dec 2026 17:47:10 +0000 (UTC)
+Received: from PH0PR06CU001.outbound.protection.outlook.com
+ (mail-westus3azon11011022.outbound.protection.outlook.com [40.107.208.22])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DB8F510E717
+ for <amd-gfx@lists.freedesktop.org>; Fri, 18 Dec 2026 17:47:03 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=zDsY+TnJMiT8sgdJcO2A9DOrRrsaasqIq2yvu25Hsdy9aFZeDbsvqzQdcsDi70YnKWlMCLLYu6OOGSBiPcaePPcf1DfYAnuWlDoThMDeLT3was4H760tGX3zR5QShOjYe4M90lL9mXhB9EfBNpUaYp80+X0NyezO0OIJLrMpwvx3fwsmNblTiQoyH/HQNqBpNbwyUIQ25bOsQ5V6hdSv72F7139FEPjGgj1Ll7uxEn3LeepC4/ChV6uh09nPjU7suY0EhZYxEw1SPOopChGZEXSuT5hTTwJQYQpYmsbVNQShg4mv3Oy6MaB2Qnc/E1OI0giYFkcnG8AhagFlMMuBvw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=W65oDT4WewAKC/T0AhNSEoxul3w79QIgDN5UMSzGcPk=;
+ b=i/h6PZ28XGwT9vQWAt2G2+ZdoLRTdGxHKsC7DmTKA2V5xVZO1v17YEbdazN3ZGivZxDV0HV9jl/BhQq931WX3S2VOCgoQbByOQ+KhHQJdErsJjdzRj/yR0zFLC3AGG7S0JcjZAdq3bsXk7z4LltQ+z+BBF0TqM+ZQo5BpV20dEfCaN36AbKW+3IV7jqP/0c6ND8vCxdOXVMaBOR32MU8KKmg8qrA6mzwlY+byxz9dvElP4t0YG8XTwptV8OsPeYUZ5AVpgdQ5EQGKpmxSAdfMWH2tD0PP4EctzMwUBsHEQNwQDNWLFwyZiJxTBBKTWS7Ujqe21Pcot9tqLLRR3qAfA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=163.com smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=W65oDT4WewAKC/T0AhNSEoxul3w79QIgDN5UMSzGcPk=;
+ b=4m/YmB//2a0RucPcs2eLbTYxLwaRj0HOVDgGpwTGtN+nSRzZJoik6xSe1XIBQgYaDTDq82kjlffGt9eGXmBq7dB2s3nuNCm9FUWG4XjwfSVxzdiU7aj3OTTt1wbIBgnTdpDr76a1+EKrXRDhmk+HSZ0Fzz1kR46vhDvEQ3DN9HQ=
+Received: from BY1P220CA0009.NAMP220.PROD.OUTLOOK.COM (2603:10b6:a03:59d::7)
+ by PH7PR12MB6835.namprd12.prod.outlook.com (2603:10b6:510:1b5::14) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Fri, 18 Dec
+ 2026 17:46:54 +0000
+Received: from CO1PEPF00018863.namprd03.prod.outlook.com
+ (2603:10b6:a03:59d:cafe::4a) by BY1P220CA0009.outlook.office365.com
+ (2603:10b6:a03:59d::7) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Fri,
+ 18 Dec 2026 17:46:53 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com;
+ dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
+Received: from satlexmb09.amd.com (165.204.84.17) by
+ CO1PEPF00018863.mail.protection.outlook.com (10.167.249.148) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Fri, 18 Dec 2026 17:46:53 +0000
+Received: from MKMAUYOUSOF02.amd.com (10.180.168.240) by satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 18 Dec
+ 2026 11:46:52 -0600
+From: Dmitry Artemenko <dmitry.artemenko@amd.com>
+To: Ziheng Wei <zihengw03@163.com>
+CC: <amd-gfx@lists.freedesktop.org>
+Subject: Re: [PATCH] drm/amd/display: use kvfree() to free kvcalloc() DTN log
+ buffer
+Date: Fri, 18 Dec 2026 12:46:08 -0500
+Message-ID: <20261218174608.33108-1-dmitry.artemenko@amd.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261206080318.94419-1-zihengw03@163.com>
+References: <20261206080318.94419-1-zihengw03@163.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 17:06:32 +0000
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb09.amd.com
+ (10.181.42.218)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CO1PEPF00018863:EE_|PH7PR12MB6835:EE_
+X-MS-Office365-Filtering-Correlation-Id: 7bbb8a92-52e5-478a-b552-08df5d2ee737
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|376014|36860700016|23010399003|1800799024|82310400026|22082099003|18002099003|10067099003|11063799006|56012099006;
+X-Microsoft-Antispam-Message-Info: f06I8aMCNteQVC8XvzF9z0NXYznwkFH7u+E8VV+TBDCcdM4NHTykV3vWumJy1jo53LU8BQkxu1iezVvgl/t1GubCpPni3Jh4gaxLMcvYpZS7mSm9awq2TvTVi33EM8xq8076YutmKMX+80Mg14W29I5eQ//2CGC8Ghyjd1rG7lIyU7EHuQmbh3momAabzU1IA8/YMPqJvsU+u8PcfBTBgyQGW45ipGWTjRT7CVUZBkO3BhRXxAxecfWBcKV/ysnORcLKTFiW2eAe/gBb5A8fHT3AximxkLhHjymJOiv/zEzRQ2HcmKpmSGW6bJ/f8vtnagEd57f7nNfejS0UMT/JnuehSWEkwLX+iJ4zw8hy/0qlkIAgyF7y5yRd4Hr/kzyMprQw7rzQnXVAZbjQb6OOtRNUY7BWTwzwxGwaEjBEz0AcwQUGrnwvtL/NGHPmnfvp7YV6k+1LYlXtQ5PkfdjpBIytF65UKJhuWQ1tFB0W4JEijxQm2qv6atwD82DzYLJuNqkIWDt701J5OR6FSAP0Z4nfGKP96BOvr1elOHHlJAQthwmcihxh60ETV6COfd7y8f3zj6Ie3PtUdzqU7X7D1p1PF6/MvfjHRamLSHFhZylVeqpcVZlTrfzWnizlI77oucUdoFDP3cH0+jVFk53GaF8hhtidW0fRIsk2hAwIDrRC3H+M0pt86dLZD2Ehau0riURuqQ3prSCRbksa8i+GjA==
+X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:satlexmb09.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
+ SFS:(13230040)(376014)(36860700016)(23010399003)(1800799024)(82310400026)(22082099003)(18002099003)(10067099003)(11063799006)(56012099006);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: AvMElx3EWxjY50o/IEIiYyFIDqozJTPuaT2ZxpqusjxZI/Ow7JNgcjWzXqXRbOE3gIRVevZb7Nn787G6iJxgyULnKMqWGB8WDCKEb2lM/ahURsqY51K1A9sPHjDXWkU0yQwaFltYQ3nJNZRn3eqMueH/aZv2fN5ojBRM2OBMUUG1rUDIVQm6fngvCxGPTvICLH2Xzx4fHAzXfZI6O4PaX7FZcK42bmQFXTWqaKIs/mPGZshCKm4HPICmVrWwb5RrQhPyVr2fQmMPmbOSwqvAQHuEauFXU7RBMR5gxzTEVOaBVDyqhsU912bgfKzMoZ4p5iZ3Lslsn/rWFBTRaPah69PdpX7t7jI5YDgmJeMWq5GYqTstIQGr1doOx3zEbrXStD1undaR/3afNSSC0IOvl0QZIJngINKhNNvSoz8oTEFnW3V61Sxg5sCemp4RfkXt
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 17:46:53.6570 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7bbb8a92-52e5-478a-b552-08df5d2ee737
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
+ Helo=[satlexmb09.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: CO1PEPF00018863.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB6835
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -49,316 +103,12 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 10 potential
-issues to consider:
-- [High] drm/amdkfd: svm_migrate_vram_busy() follows stale THP tail
-  pointers
-- [High] drm/amdkfd: svm_migrate_vram_busy() races with
-  folio_ref_freeze()
-- [High] drm/amdkfd: svm_migrate_vram_busy() races with
-  free_zone_device_folio()
-- [High] drm/amdkfd: PMD-sized dma_map_page() fails under SWIOTLB
-  without fallback
-- [Medium] drm/amdkfd: RAM-to-VRAM THP migration ignores
-  vma_thp_disabled()
-- [Medium] drm/amdkfd: SELECT_COMPOUND lacks vma_is_anonymous() guard
-- [Medium] drm/amdkfd: CPU THP fault 4K fallback always fails
-  folio_split_unmapped()
-- [Medium] drm/amdkfd: SVM_PMD_NR batching halves SDMA/GART transfer
-  chunks
-- [Medium] drm/amdkfd: unaligned prange->start defeats VRAM THP
-  alignment
-- [Low] drm/amdkfd: DEBUG_FORCE_MIXED_DOMAINS breaks compound hole dst
-  slots
---
-
-commit a39d0e4cdade1ca8f9d88082cdf6f6e8802e0708
-Author: Xiaogang Chen <xiaogang.chen@amd.com>
-
-drm/amdkfd: Enable HMM device-private THP migration in wqKFD SVM driver
-
-This patch enables MIGRATE_VMA_SELECT_COMPOUND for device-private SVM
-migrations of at least SVM_PMD_NR pages and updates the RAM-to-VRAM and
-VRAM-to-RAM copy paths to handle compound folios and THP DMA mappings.
-
-> diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_migrate.c b/drivers/gpu/drm/a=
-md/amdkfd/kfd_migrate.c
-> index 84beb06f329e6..1df8e0672a103 100644
-> --- a/drivers/gpu/drm/amd/amdkfd/kfd_migrate.c
-> +++ b/drivers/gpu/drm/amd/amdkfd/kfd_migrate.c
-
-[ ... ]
-
-> @@ -321,6 +310,117 @@ static unsigned long svm_migrate_successful_pages(s=
-truct migrate_vma *migrate)
-
-[ ... ]
-
-> +static int
-> +svm_migrate_dma_map(struct device *dev, struct page *page, dma_addr_t *a=
-ddr,
-> +		    u64 nr)
-> +{
-> +	u64 l;
-> +	int r;
-> +
-> +	addr[0] =3D dma_map_page(dev, page, 0, nr << PAGE_SHIFT, DMA_BIDIRECTIO=
-NAL);
-> +	r =3D dma_mapping_error(dev, addr[0]);
-> +	if (r) {
-> +		dev_err(dev, "%s: fail %d dma_map_page\n", __func__, r);
-> +		addr[0] =3D 0;
-> +		return r;
-> +	}
-
-[Severity: High]
-Can this PMD-sized dma_map_page() call fail unconditionally when swiotlb
-bounce buffering is active for the GPU?
-
-Under SEV/TDX, dma_addressing_limited(), or untrusted external PCIe GPUs,
-swiotlb_max_mapping_size() caps a single DMA mapping at 256 KiB, which is
-smaller than PMD_SIZE.  In svm_migrate_copy_to_vram(), dma_map_page() with
-nr =3D SVM_PMD_NR then returns DMA_MAPPING_ERROR and aborts the migration
-with -ENOMEM without falling back to per-page mappings.  On the VRAM-to-RAM
-path, svm_migrate_copy_to_ram() also wastes a PMD-order folio allocation
-and logs dev_err() on every compound folio before falling back to 4K.
-Gating MIGRATE_VMA_SELECT_COMPOUND on dma_max_mapping_size(adev->dev) >=3D
-PMD_SIZE would avoid this regression.
-
-[ ... ]
-
-> +static bool
-> +svm_migrate_vram_busy(struct amdgpu_device *adev, const u64 *vram, u64 n=
-r)
-> +{
-> +	u64 l;
-> +
-> +	for (l =3D 0; l < nr; l++) {
-> +		struct page *page;
-> +
-> +		page =3D pfn_to_page(svm_migrate_addr_to_pfn(adev, vram[l]));
-> +		if (folio_ref_count(page_folio(page)))
-> +			return true;
-> +	}
-> +
-> +	return false;
-> +}
-
-[Severity: High]
-As reported by Philip Yang on v5 [1], can page_folio(page) follow stale
-tail pointers left behind by a previously freed device-private THP?
-
-free_zone_device_folio() does not clear compound_info on tail pages
-H+1..H+511.  When that VRAM block is later reused for 4K pages,
-zone_device_page_init(H, pgmap, 0) clears PG_head and sets refcount to 1 on
-page H alone.  Because _compound_head() checks only bit 0 of compound_info,
-svm_migrate_vram_busy() on H+1..H+511 follows the stale tail pointer back
-to H, sees refcount 1, and skips migrating all 511 remaining 4K pages in
-the block.
-
-[Severity: High]
-Can this unlocked folio_ref_count() check race with a concurrent folio
-split freezing the refcount to zero?
-
-When a live device-private THP on a reused svm_bo is split (for example,
-via svm_range_evict_svm_bo() evicting a sibling split prange without
-holding the other prange's migrate_mutex), __folio_freeze_split_anon()
-temporarily zeroes folio->_refcount across __split_frozen_folio() and
-folio_ref_unfreeze():
-
-CPU0 (split)                       CPU1 (RAM-to-VRAM migration)
-__folio_freeze_split_anon()
-  folio_ref_freeze(folio, ...)
-    /* folio->_refcount =3D=3D 0 */
-                                   svm_migrate_copy_to_vram()
-                                     svm_migrate_vram_busy()
-                                       folio_ref_count() =3D=3D 0
-                                     svm_migrate_get_vram_page()
-                                       zone_device_folio_init()
-                                         /* clobbers folio, refcount =3D 1 =
-*/
-  folio_ref_unfreeze()
-    page_ref_unfreeze()            <-- VM_BUG_ON_PAGE(page_count !=3D 0)
-
-Reinitializing the frozen folio clobbers its metadata and triggers
-VM_BUG_ON_PAGE(page_count(page) !=3D 0, page) in page_ref_unfreeze(), or
-silently corrupts refcounts and pgmap->ref when CONFIG_DEBUG_VM is off.
-
-[Severity: High]
-Can svm_migrate_vram_busy() see refcount zero and reinitialize the folio
-while another CPU is still running free_zone_device_folio()?
-
-In do_huge_pmd_device_private() and do_swap_page(), folio_put(folio) runs
-after svm_migrate_to_ram() has dropped prange->migrate_mutex and
-svms->lock.  folio_put_testzero() drops _refcount to 0 before
-free_zone_device_folio() reads folio_nr_pages() and releases pgmap->ref:
-
-CPU0 (CPU fault teardown)          CPU1 (RAM-to-VRAM migration)
-do_huge_pmd_device_private()
-  folio_put(folio)
-    folio_put_testzero() =3D=3D true
-    /* _refcount =3D=3D 0 */
-                                   svm_migrate_copy_to_vram()
-                                     svm_migrate_vram_busy() =3D=3D false
-                                     svm_migrate_get_vram_page(..., order)
-                                       zone_device_folio_init()
-                                         /* overwrites order, _nr_pages */
-    free_zone_device_folio()
-      nr =3D folio_nr_pages(folio)   <-- reads new order's page count
-      percpu_ref_put_many(..., nr) <-- pgmap->ref underflow or leak
-
-With mixed order-0 and PMD_ORDER folios, reinitializing an order-0 folio as
-PMD_ORDER lets CPU0 read nr =3D 512 and underflow pgmap->ref by 511, while
-the reverse leaks 511 references and hangs memunmap_pages() on teardown,
-in addition to clearing folio->mapping on the newly live folio.
-
-[ ... ]
-
-> @@ -329,117 +429,137 @@ svm_migrate_copy_to_vram(struct kfd_node *node, s=
-truct svm_range *prange,
-
-[ ... ]
-
-> +		thp_dst =3D nr > 1 &&
-> +			  cursor.size >=3D PMD_SIZE &&
-> +			  IS_ALIGNED(pfn, SVM_PMD_NR);
-
-[Severity: Medium]
-Should thp_dst (or MIGRATE_VMA_SELECT_COMPOUND in svm_migrate_vma_to_vram())
-check vma_thp_disabled()?
-
-While svm_migrate_get_sys_page() honours MADV_NOHUGEPAGE and
-prctl(PR_SET_THP_DISABLE), migrate_vma_collect_hole() collects any
-PMD-aligned anonymous hole as MIGRATE_PFN_COMPOUND, and
-migrate_vma_insert_huge_pmd_page() checks only VMA bounds and alignment via
-thp_vma_suitable_order().  First GPU touch then populates 2 MiB
-device-private huge PMDs in THP-disabled VMAs, violating userspace policy
-and forcing subsequent CPU faults to expand and split back to 4K pages.
-
-[Severity: Medium]
-Does IS_ALIGNED(pfn, SVM_PMD_NR) fail for every interior 2 MiB THP whenever
-prange->start is not PMD-aligned?
-
-svm_range_vram_node_new() aligns BO offset 0 to PMD_SIZE with
-prange->offset =3D 0 regardless of prange->start % SVM_PMD_NR, and
-svm_migrate_ram_to_vram() computes ttm_res_offset relative to
-prange->start.  For common 4K-aligned allocations such as malloc() buffers,
-every PMD-aligned virtual address inside the range lands at a misaligned
-VRAM offset, forcing all interior THPs onto the 4K fallback and splitting
-every source THP.
-
-[ ... ]
-
-> +		/* Copy 4K pages in batches, and a THP right away */
-> +		if (i + nr - copied >=3D SVM_PMD_NR) {
-> +			r =3D svm_migrate_copy_pages(adev, src, dst, copied, i + nr,
-> +						   FROM_RAM_TO_VRAM, mfence);
-
-[Severity: Medium]
-Does flushing whenever i + nr - copied >=3D SVM_PMD_NR halve the SDMA/GART
-transfer chunk size on large contiguous migrations?
-
-Previously, svm_migrate_copy_to_vram() and svm_migrate_copy_to_ram()
-accumulated entire contiguous blocks or runs and let
-svm_migrate_copy_memory_gart() transfer in GTT_MAX_PAGES (4 MiB) chunks
-under a single entity->lock.  Flushing every SVM_PMD_NR (2 MiB on 4K
-systems) in both copy functions doubles move_entities[0].lock acquisitions,
-GART-map and copy IBs, vm_needs_flush TLB flushes, and fence churn on all
-large migrations, including non-THP coherent migrations.  Because copied is
-not advanced on continue paths, a skipped gap of SVM_PMD_NR or more slots
-also flushes the next valid 4K page as a single-page transfer.
-
-[ ... ]
-
->  #ifdef DEBUG_FORCE_MIXED_DOMAINS
-> -	for (i =3D 0, j =3D 0; i < npages; i +=3D 4, j++) {
-> -		if (j & 1)
-> -			continue;
-> -		svm_migrate_put_vram_page(adev, dst[i]);
-> -		migrate->dst[i] =3D 0;
-> -		svm_migrate_put_vram_page(adev, dst[i + 1]);
-> -		migrate->dst[i + 1] =3D 0;
-> -		svm_migrate_put_vram_page(adev, dst[i + 2]);
-> -		migrate->dst[i + 2] =3D 0;
-> -		svm_migrate_put_vram_page(adev, dst[i + 3]);
-> -		migrate->dst[i + 3] =3D 0;
-> -	}
-> +	for (i =3D 0; i < npages; i +=3D 8)
-> +		svm_migrate_put_dst_pages(migrate, i, min(i + 4, npages));
->  #endif
-
-[Severity: Low]
-Can this debug loop trigger a NULL pointer dereference in
-migrate_vma_insert_page() on a 4K-fallback compound hole?
-
-If a PMD-aligned anonymous hole begins at an unaligned slot index such as
-i =3D 4 and falls back to 4K destination pages, this loop leaves
-migrate->dst[4..7] populated while zeroing migrate->dst[8..11].
-__migrate_device_pages() then iterates over all HPAGE_PMD_NR slots without
-checking for zero tail entries, passing *dst =3D=3D 0 to
-migrate_vma_insert_page(), which dereferences NULL in page_folio(page).
-
-[ ... ]
-
-> @@ -508,11 +629,18 @@ svm_migrate_vma_to_vram(struct kfd_node *node, stru=
-ct svm_range *prange,
-
-[ ... ]
-
-> +	if (thp_migration_supported() && is_private_device &&
-> +	    ((end - start) >> PAGE_SHIFT) >=3D SVM_PMD_NR)
-> +		migrate.flags =3D migrate.flags | MIGRATE_VMA_SELECT_COMPOUND;
-
-[Severity: Medium]
-Should MIGRATE_VMA_SELECT_COMPOUND be gated on vma_is_anonymous(vma)?
-
-svm_range_is_valid() and migrate_vma_setup() accept shmem/tmpfs and
-file-backed VMAs, and migrate_vma_collect_huge_pmd() collects non-anonymous
-PMD folios with MIGRATE_PFN_COMPOUND.  When svm_migrate_copy_to_vram()
-falls back to 4K destination pages, __migrate_device_pages() calls
-migrate_vma_split_unmapped_folio() -> folio_split_unmapped() before its
-!folio_test_anon(folio) check, hitting
-VM_WARN_ON_ONCE_FOLIO(!folio_test_anon(folio), folio) in
-folio_split_unmapped().
-
-[ ... ]
-
-> @@ -852,6 +1004,10 @@ svm_migrate_vma_to_ram(struct kfd_node *node, struc=
-t svm_range *prange,
->  	else
->  		migrate.flags =3D MIGRATE_VMA_SELECT_DEVICE_PRIVATE;
-> =20
-> +	if (thp_migration_supported() && is_private_device &&
-> +	    ((end - start) >> PAGE_SHIFT) >=3D SVM_PMD_NR)
-> +		migrate.flags =3D migrate.flags | MIGRATE_VMA_SELECT_COMPOUND;
-
-[Severity: Medium]
-When a CPU huge-PMD fault falls back to 4K system pages, can
-migrate_vma_pages() ever succeed in splitting the device-private folio?
-
-do_huge_pmd_device_private() holds an extra folio_get(folio) across
-migrate_to_ram(), keeping folio_ref_count at 2 during migrate_vma_pages().
-When svm_migrate_copy_to_ram() falls back to 4K pages (because
-vma_thp_disabled() is true or order-9 allocation fails), it allocates,
-DMA-maps, and SDMA-copies 512 4K pages, only for
-migrate_vma_split_unmapped_folio() -> __folio_freeze_split_anon() to return
--EAGAIN because folio_ref_freeze() requires refcount 1.  The completed
-2 MiB copy is discarded and a second fault is needed at PTE granularity.
-Skipping MIGRATE_VMA_SELECT_COMPOUND when fault_page is set and
-vma_thp_disabled() is true would avoid the guaranteed wasted copy for
-THP-disabled VMAs.
-
-[1] https://lore.kernel.org/r/86c43618-773e-4715-9afb-8e6603867294@amd.com
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218164255.2341=
-15-1-xiaogang.chen@amd.com?part=3D3
+Reviewed-by: Dmitry Artemenko <dmitry.artemenko@amd.com>
