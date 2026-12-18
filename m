@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6239606A332
-	for <amd-gfx@archiver.kernel.org>; Fri, 18 Dec 2026 01:58:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75563606A6AC
+	for <amd-gfx@archiver.kernel.org>; Fri, 18 Dec 2026 02:02:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gTf/RcdN
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QDAoUwtu
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 853E510E099;
-	Fri, 18 Dec 2026 01:58:06 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1806710E676;
+	Fri, 18 Dec 2026 02:02:17 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 539D710E099
- for <amd-gfx@lists.freedesktop.org>; Fri, 18 Dec 2026 01:58:01 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 92EE910E676
+ for <amd-gfx@lists.freedesktop.org>; Fri, 18 Dec 2026 02:02:10 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 0F7904186B;
- Fri, 18 Dec 2026 01:58:01 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D436E1F000D9;
- Fri, 18 Dec 2026 01:58:00 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 4DA9740125;
+ Fri, 18 Dec 2026 02:02:10 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F8CE1F000D9;
+ Fri, 18 Dec 2026 02:02:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797559080;
- bh=DMKRBjM1kldIqWwNml1CbQ0AbHW7WIDB6IIeUvxT2hY=;
+ s=k20260515; t=1797559330;
+ bh=GlczADa34FqXw0x8KYM9juo2V3QNKq/sXpzU87QHzdY=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=gTf/RcdNdN38RKEQM42/Mbz1evAHIxbo2nDCK5Yvckf90h84lnIUe3i4w4saDRVYb
- 5BDmOpElafAWgXea2L9CZhNV/okQSE0dGxbT4dgdeFfKrcfH6MPr1mVKfGbxDshgwk
- hbfOo9njj+2INSNRUHQIZfiqUFRSgjWBEdLIiD3hDrSuZRiG7Epom+8MqwTs3R7xZ4
- xioSw6WduwTWps5v3kW4DwhuHyX/0UDpWSRyAJQQwCSK1EaoyPJBC4aXUpo1h1sK/g
- V5SUpoXq60imbFazWoCZam9hwCei02qvMebgTET+PqZ4yOynd2a/sXEyTGSVyR2qc3
- sqxRkE/EFS+Ug==
-Message-ID: <sashiko-outbox-276538@kernel.org>
+ b=QDAoUwtuOVy1FZBbx74DtU6s+dF+jY1PyPhMvdADCArvpRmL4P30VsmBJp/f6MZSo
+ sIAw1OlOLvybIfOa5MPKHZdIEsOq2oKfsp4kwmgWbXeCnR52tmnl9lLC1CUIWNENg0
+ ibEE1N+IrnfOX1K2Pxm96AnqZzvi9mKfA9E4gk7ED/7E7yHovdZnZGbG0V3z56T8IF
+ R/2dGgkWRamU14oavJxJXfXzuFUP75UwG2cG5uysGi6t2bBNwO/xfXURXdthRuoMh8
+ Mu0jj0QEo3uYedRw2Hv5RhAwyn+V7mdhBMGKV2CEPYzK0wdrbCuBavrEZgqqayD+Y9
+ lkdwnbbDgk2iw==
+Message-ID: <sashiko-outbox-276543@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v14 02/10] drm/amd/pm: add NVE slice power control
+Subject: Re: [PATCH v14 07/10] drm/amdgpu: add NVE v0.5 IP block
 To: "Ruijing Dong" <ruijing.dong@amd.com>, amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261218012158.2695472-3-ruijing.dong@amd.com>
+In-Reply-To: <20261218012158.2695472-8-ruijing.dong@amd.com>
 References: <20261218012158.2695472-1-ruijing.dong@amd.com>
- <20261218012158.2695472-3-ruijing.dong@amd.com>
+ <20261218012158.2695472-8-ruijing.dong@amd.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 01:58:00 +0000
+Date: Fri, 18 Dec 2026 02:02:09 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -57,254 +57,263 @@ X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [Medium] drm/amd/pm: TOCTOU race clearing dpm_enabled outside
-  nve_slices.lock
-- [Medium] drm/amd/pm: unlocked pp_dpm_nveclk1..3 reads race with
-  smu_v15_0_init_nve_slices()
-- [Low] drm/amd/pm: smu_nve_force_clk_levels() accepts zero mask and
-  desyncs clk_mask
-- [Low] drm/amd/pm: undocumented nve_slices.lock contract on new NVE
-  APIs
+- [High] drm/amdgpu: nve_v0_5_drop_pending() leaves wiped last_flush
+  fence on VMID
+- [Medium] drm/amdgpu: stale scheduler mailbox registers not cleared on
+  warm SSS restart
+- [Medium] drm/amdgpu: psp.mutex in nve_psp_post_load() risks dma_fence
+  AB-BA deadlock
+- [Low] drm/amdgpu: nve_add_cmd_header() leaves stale union bytes in
+  reused slots
+- [Low] drm/amdgpu: coarse 1-2 ms polling sleeps in NVE v0.5 firmware
+  waits
 --
 
-commit 4a1925387f019c5e9c65804033041442389faa33
+commit e1e15a457176b13f9c8c3349f9d9a615d4e0ac05
 Author: Ruijing Dong <ruijing.dong@amd.com>
 
-drm/amd/pm: add NVE slice power control
+drm/amdgpu: add NVE v0.5 IP block
 
-This commit adds amdgpu_dpm_set_nve_slices() to turn the NVE base, ENC,
-and DEC slices on and off, and exposes pp_dpm_nveclk1..3 sysfs attributes
-to select their clock levels.
+This commit adds the NVE v0.5 IP block driver, including power-on/off
+and reset sequencing, ring buffer and firmware command queue helpers,
+and per-engine IB tests.
 
+> diff --git a/drivers/gpu/drm/amd/amdgpu/nve_v0_5.c b/drivers/gpu/drm/amd/=
+amdgpu/nve_v0_5.c
+> new file mode 100644
+> index 0000000000000..92689c825c2ae
+> --- /dev/null
+> +++ b/drivers/gpu/drm/amd/amdgpu/nve_v0_5.c
+> @@ -0,0 +1,2156 @@
 [ ... ]
-
-> diff --git a/drivers/gpu/drm/amd/pm/swsmu/amdgpu_smu.c b/drivers/gpu/drm/=
-amd/pm/swsmu/amdgpu_smu.c
-> index e679b95a3bf37..1c91bfabf161d 100644
-> --- a/drivers/gpu/drm/amd/pm/swsmu/amdgpu_smu.c
-> +++ b/drivers/gpu/drm/amd/pm/swsmu/amdgpu_smu.c
-
-[ ... ]
-
-> @@ -2245,6 +2253,14 @@ static int smu_hw_fini(struct amdgpu_ip_block *ip_=
-block)
->  	if (!smu->pm_enabled)
->  		return 0;
-> =20
-> +	scoped_guard(mutex, &nve->lock) {
-> +		if (nve->on) {
-> +			dev_warn(adev->dev, "NVE slices 0x%x on at hw_fini\n",
-> +				 nve->on);
-> +			smu_set_nve_slices_internal(smu, nve->on, false, false);
-> +		}
-> +	}
-> +
->  	adev->pm.dpm_enabled =3D false;
-> =20
->  	ret =3D smu_smc_hw_cleanup(smu);
-
-[ ... ]
-
-> @@ -2304,6 +2321,17 @@ static int smu_suspend(struct amdgpu_ip_block *ip_=
-block)
->  	if (!smu->pm_enabled)
->  		return 0;
-> =20
-> +	scoped_guard(mutex, &nve->lock) {
-> +		if (nve->on) {
-> +			dev_warn(adev->dev, "NVE slices 0x%x on at suspend\n",
-> +				 nve->on);
-> +			/* Not on S0ix: the NVE block keeps its slice mask over S0ix. */
-> +			if (!adev->in_s0ix)
-> +				smu_set_nve_slices_internal(smu, nve->on,
-> +							    false, false);
-> +		}
-> +	}
-> +
->  	adev->pm.dpm_enabled =3D false;
-> =20
->  	ret =3D smu_smc_hw_cleanup(smu);
-
-[Severity: Medium]
-Can a concurrent NVE clock write race with smu_suspend() or smu_hw_fini()
-and send mailbox commands during SMU teardown?
-
-smu_suspend() and smu_hw_fini() release nve->lock before clearing
-adev->pm.dpm_enabled, and neither smu_nve_force_clk_levels() nor
-smu_reset_nve_clk_limits() rechecks dpm_enabled under nve->lock.  During
-S0ix suspend (where nve->on stays non-zero) or GPU reset, smu_suspend()
-runs without adev->pm.mutex:
-
-CPU0                              CPU1
-smu_suspend()                     smu_force_smuclk_levels()
-  guard(&nve->lock)                 if (!adev->pm.dpm_enabled) // false
-    // S0ix: nve->on stays set      smu_nve_force_clk_levels()
-  unlock(&nve->lock)                  guard(&nve->lock)
-  adev->pm.dpm_enabled =3D false          if (nve->on & BIT(slice))
-  smu_smc_hw_cleanup()                    smu_nve_set_soft_freq()
-                                            <-- mailbox msg during cleanup
-
-This lets SetSoftMinNve/SetSoftMaxNve run concurrently with
-smu_smc_hw_cleanup(), causing SMU mailbox errors or timeouts.  Releasing
-nve->lock before clearing dpm_enabled also lets a concurrent
-smu_set_nve_slices(..., true) see dpm_enabled still true before teardown.
-
-Clearing adev->pm.dpm_enabled under nve->lock and rechecking it in
-smu_nve_force_clk_levels() and smu_reset_nve_clk_limits() would close
-this window.
-
-[ ... ]
-
-> +static int smu_nve_force_clk_levels(struct smu_context *smu,
-> +				    enum smu_clk_type clk_type, uint32_t mask)
+> +/* Dropped commands can hold VM flushes: flush those VMIDs on next use. =
+*/
+> +static void nve_v0_5_drop_pending(struct amdgpu_nve_inst *vinst,
+> +				  enum nve_queue_type q)
 > +{
-> +	struct smu_nve_slices *nve =3D &smu->nve_slices;
-> +	struct smu_dpm_table *dpm_table;
-> +	uint32_t min_level =3D mask ? (ffs(mask) - 1) : 0;
-> +	uint32_t max_level =3D mask ? (fls(mask) - 1) : 0;
+> +	struct amdgpu_ring *ring =3D &vinst->ring[q];
+> +	struct amdgpu_device *adev =3D vinst->adev;
+> +	struct amdgpu_vmid *ids =3D adev->vm_manager.id_mgr[ring->vm_hub].ids;
+> +	uint32_t prev_count =3D atomic_read(&adev->gpu_reset_counter) - 1;
+> +	unsigned int i;
+> +
+> +	lockdep_assert_held(&vinst->reset_mutex);
+> +
+> +	if (amdgpu_fence_count_emitted(ring)) {
+> +		guard(mutex)(&adev->vm_manager.id_mgr[ring->vm_hub].lock);
+> +		for_each_set_bit(i, &vinst->vm_flush_vmids[q], AMDGPU_NUM_VMID)
+> +			ids[i].current_gpu_reset_count =3D prev_count;
+> +	}
+> +	amdgpu_fence_driver_set_error(ring, -ECANCELED);
+> +}
+
+[Severity: High]
+Can leaving ids[i].last_flush intact here let a concurrent MMHUB0 ring
+skip VM_INVALIDATE and execute against a stale VMID?
+
+After nve_v0_5_drop_pending(), amdgpu_fence_driver_force_completion() in
+nve_v0_5_reset_queue() or nve_v0_5_reset_instance() force-signals the
+wiped ring's hw_vm_fence while ids[i].last_flush still points to it.
+Because amdgpu_vmid_grab_used() only checks that last_flush is non-NULL
+and signaled (ignoring fence->error and current_gpu_reset_count), two
+concurrent jobs for the same VM on different MMHUB0 rings both get
+job->vm_needs_flush =3D false:
+
+CPU0 (nve_enc_0)                      CPU1 (nve_vpp_0)
+amdgpu_vmid_grab()                    amdgpu_vmid_grab()
+  last_flush !=3D NULL && signaled        last_flush !=3D NULL && signaled
+  job->vm_needs_flush =3D false           job->vm_needs_flush =3D false
+amdgpu_vm_flush()
+  had_gpu_reset =3D=3D true
+  emit VM_INVALIDATE (not yet run)
+  id->current_gpu_reset_count =3D cur
+                                      amdgpu_vm_flush()
+                                        vm_needs_flush =3D=3D false
+                                        had_gpu_reset =3D=3D false
+                                        skip VM_INVALIDATE  <-- stale VMID
+
+CPU1 can then commit and run on MMHUB0 VMID i before hardware executes
+CPU0's VM_INVALIDATE, causing GPU VM faults or execution against stale
+page tables.  Putting and clearing ids[i].last_flush under id_mgr->lock
+alongside updating current_gpu_reset_count ensures every concurrent
+MMHUB0 job gets job->vm_needs_flush =3D true until a real flush completes.
+
+[ ... ]
+
+> +static struct nve_sched_cmd *
+> +nve_add_cmd_header(struct amdgpu_nve_inst *vinst, uint32_t command)
+> +{
+> +	struct amdgpu_nve_cmd_ring *ctrl =3D &vinst->cmd_ring_ctrl;
+> +	struct nve_sched_cmd *pcmd =3D (struct nve_sched_cmd *)ctrl->buf_cpu_ad=
+dr +
+> +				     ctrl->wptr;
+> +
+> +	pcmd->header =3D cpu_to_le32((command << NVE_CMD_HDR_TYPE__SHIFT) |
+> +				   (NVE_FIRMWARE_VERSION_MAJOR << NVE_CMD_HDR_MAJOR__SHIFT) |
+> +				   (NVE_FIRMWARE_VERSION_MINOR << NVE_CMD_HDR_MINOR__SHIFT));
+> +
+> +	return pcmd;
+> +}
 
 [Severity: Low]
-Should smu_nve_force_clk_levels() reject mask =3D=3D 0 with -EINVAL instead=
- of
-mapping it to level 0?
+Should nve_add_cmd_header() zero *pcmd before writing pcmd->header?
 
-amdgpu_read_mask() checks sysfs_streq(buf, ""), which only strips a
-trailing newline, so a leading-space write such as " " or " 1\n" to
-pp_dpm_nveclk1..3 returns 0 with *mask =3D=3D 0.  smu_nve_force_clk_levels()
-then pins the slice to dpm_levels[0] and caches non-zero
-soft_min_mhz/soft_max_mhz, while smu_force_smuclk_levels() records
-clk_mask[clk_type] =3D 0, leaving the two state stores out of sync across
-suspend/resume and later slice turn-ons.
+The 8-entry scheduler command ring is only zeroed in amdgpu_nve_sw_init()
+and nve_v0_5_cold_init(), and callers only write their own union member
+(from 1 byte for HW_INIT or RESET_ENGINE up to 10 bytes for ADD_QUEUE or
+ENABLE_LOG in a 12-byte union).  Once ctrl->wptr wraps, recycled slots
+retain stale GPU addresses and padding bytes from earlier commands.
 
 [ ... ]
 
-> diff --git a/drivers/gpu/drm/amd/pm/swsmu/inc/amdgpu_smu.h b/drivers/gpu/=
-drm/amd/pm/swsmu/inc/amdgpu_smu.h
-> index 4e6dc9d412562..f2cdedcbf9255 100644
-> --- a/drivers/gpu/drm/amd/pm/swsmu/inc/amdgpu_smu.h
-> +++ b/drivers/gpu/drm/amd/pm/swsmu/inc/amdgpu_smu.h
-
-[ ... ]
-
-> @@ -1593,6 +1629,23 @@ struct pptable_funcs {
->  	 */
->  	int (*dpm_set_umsch_mm_enable)(struct smu_context *smu, bool enable);
-> =20
-> +	/**
-> +	 * @dpm_set_nve_slices: Turn NVE slices on/off. A split turn-off must
-> +	 *                      clear nve_slices.on for each part it turned off.
-> +	 */
-> +	int (*dpm_set_nve_slices)(struct smu_context *smu, uint32_t mask, bool =
-on,
-> +				  const uint32_t *mhz);
+> +static int nve_wait_cmd_completion(struct amdgpu_nve_inst *vinst)
+> +{
+> +	struct amdgpu_device *adev =3D vinst->adev;
+> +	struct amdgpu_nve_cmd_ring *ctrl =3D &vinst->cmd_ring_ctrl;
+> +	__le64 *fence_addr =3D ctrl->fence_cpu_addr;
+> +	uint64_t fence_value =3D ctrl->fence_seq;
+> +	unsigned long deadline =3D jiffies + msecs_to_jiffies(NVE_WAIT_COMPLETI=
+ON);
+> +	ktime_t t_start =3D ktime_get();
+> +	int r;
 > +
-> +	/**
-> +	 * @set_nve_soft_min: Set the soft min clock of an NVE slice.
-> +	 */
-> +	int (*set_nve_soft_min)(struct smu_context *smu, int slice, uint32_t mh=
-z);
+> +	while (le64_to_cpu(READ_ONCE(*fence_addr)) < fence_value) {
+> +		r =3D nve_check_cmdq_errors(vinst);
+> +		if (r)
+> +			return r;
 > +
-> +	/**
-> +	 * @set_nve_soft_max: Set the soft max clock of an NVE slice.
-> +	 */
-> +	int (*set_nve_soft_max)(struct smu_context *smu, int slice, uint32_t mh=
-z);
+> +		if (time_after(jiffies, deadline)) {
+> +			dev_err(adev->dev,
+> +				"NVE cmd timeout after %lld us: fence got 0x%llx, expected 0x%llx, S=
+TATUS1=3D0x%x STATUS2=3D0x%x\n",
+> +				ktime_us_delta(ktime_get(), t_start),
+> +				le64_to_cpu(READ_ONCE(*fence_addr)), fence_value,
+> +				RREG32_SOC15(NVE, vinst->inst, mmNVE_SCHED_CMDQ_STATUS1),
+> +				RREG32_SOC15(NVE, vinst->inst, mmNVE_SCHED_CMDQ_STATUS2));
+> +			return -ETIMEDOUT;
+> +		}
+> +
+> +		usleep_range(1000, 2000);
+> +	}
+> +
+> +	return nve_check_cmdq_errors(vinst);
+> +}
 
 [Severity: Low]
-Should these callbacks document that the caller already holds
-smu->nve_slices.lock?
+Can these firmware polling loops use a shorter initial sleep instead of
+an unconditional usleep_range(1000, 2000)?
 
-struct smu_nve_slices states that lock protects on and the other members,
-and @dpm_set_nve_slices instructs backends to clear nve_slices.on during a
-split turn-off.  Without noting that smu_set_nve_slices_internal() already
-holds nve_slices.lock, a new backend following the struct comment would
-self-deadlock.
-
-Similarly, smu_nve_clk_to_slice(), smu_nve_clk_table(), and the
-smu_v15_0_set_nve_*() helpers in smu_v15_0.c access nve_slices.slot[] or
-return &nve->table[slice] without documenting or asserting the
-nve_slices.lock requirement.
+Because nve_wait_cmd_completion() polls immediately after writing
+mmNVE_SCHED_CMDQ_WPTR, the first check misses and every command pays a
+1-2 ms floor; nve_init_cmd_queue(), nve_wait_sss_log_status(), and
+nve_wait_sss_boot() do the same.  On NVE v0.5.1+, waking a queue after
+the 1-second idle gate in amdgpu_nve_ring_begin_use() chains 4-5 of these
+waits while holding vinst->reset_mutex across all four NVE rings, adding
+several milliseconds of latency per wake or gate.
 
 [ ... ]
 
-> diff --git a/drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0.c b/drivers/gpu=
-/drm/amd/pm/swsmu/smu15/smu_v15_0.c
-> index e7a74b7326397..6b1bff539f113 100644
-> --- a/drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0.c
-> +++ b/drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0.c
-> @@ -1508,3 +1508,98 @@ int smu_v15_0_disable_thermal_alert(struct smu_con=
-text *smu)
-> =20
->  	return amdgpu_irq_put(smu->adev, &smu->irq_source, 0);
->  }
-> +
-> +/* @clk and @lvl are in PMFW clock order. */
-> +void smu_v15_0_init_nve_slices(struct smu_context *smu,
-> +			       const uint32_t * const clk[SMU_NVE_NUM_SLICES],
-> +			       const uint8_t lvl[SMU_NVE_NUM_SLICES],
-> +			       uint8_t max_lvl,
-> +			       const uint8_t slot[SMU_NVE_NUM_SLICES])
+> +static int nve_psp_post_load(struct amdgpu_nve_inst *vinst)
 > +{
-> +	struct smu_nve_slices *nve =3D &smu->nve_slices;
-> +	bool nve_dpm =3D smu_cmn_feature_is_enabled(smu, SMU_FEATURE_DPM_NVE_BI=
-T);
-> +	int i, j;
+> +	struct nve_cmd_buffer *cmd =3D vinst->post_load_mem.cpu_addr;
 > +
-> +	guard(mutex)(&nve->lock);
-> +	for (i =3D 0; i < SMU_NVE_NUM_SLICES; i++) {
-> +		struct smu_dpm_table *table =3D &nve->table[i];
-> +		uint8_t s =3D slot[i];
+> +	struct amdgpu_firmware_info ucode =3D {
+> +		.ucode_id   =3D AMDGPU_UCODE_ID_NVE_POST_LOAD,
+> +		.mc_addr    =3D vinst->post_load_mem.gpu_addr,
+> +		.ucode_size =3D sizeof(*cmd),
+> +	};
 > +
-> +		nve->slot[i] =3D s;
-> +		nve->start_mhz[i] =3D 0;
-> +		memset(table, 0, sizeof(*table));
-> +		if (!lvl[s] || lvl[s] > max_lvl || lvl[s] > SMU_MAX_DPM_LEVELS)
-> +			continue;
+> +	*cmd =3D (struct nve_cmd_buffer){
+> +		.cookie         =3D cpu_to_le32(NVE_CMD_BUFFER_COOKIE),
+> +		.stack_at_index =3D cpu_to_le32(NVE_AT_INDEX_STACK),
+> +		.code_at_index  =3D cpu_to_le32(NVE_AT_INDEX_CODE),
+> +		.data_at_index  =3D cpu_to_le32(NVE_AT_INDEX_DATA),
+> +	};
 > +
-> +		nve->start_mhz[i] =3D clk[s][lvl[s] - 1];
-> +		if (!nve_dpm)
-> +			continue;
-> +		table->clk_type =3D SMU_NVECLK1 + s;
-> +		table->count =3D lvl[s];
-> +		for (j =3D 0; j < lvl[s]; j++) {
-> +			/* A 0 MHz level would reach PMFW as a soft limit. */
-> +			if (!clk[s][j]) {
-> +				memset(table, 0, sizeof(*table));
-> +				break;
-> +			}
-> +			table->dpm_levels[j].value =3D clk[s][j];
-> +			table->dpm_levels[j].enabled =3D true;
-> +		}
-> +	}
+> +	return psp_execute_ip_fw_load(&vinst->adev->psp, &ucode);
 > +}
 
 [Severity: Medium]
-Can sysfs reads of pp_dpm_nveclk1..3 race with smu_v15_0_init_nve_slices()
-during GPU reset?
+Can taking adev->psp.mutex here from the runtime ungate path cause an
+ABBA deadlock with dma_fence signaling?
 
-During GPU recovery, smu_resume() calls smu_set_default_dpm_table()
-without holding adev->pm.mutex, while smu_v15_0_init_nve_slices() zeroes
-nve->table[i] in place and sets table->count before filling dpm_levels[].
-A concurrent sysfs read only checks amdgpu_in_reset() locklessly in
-amdgpu_pm_dev_state_check(), holds only adev->pm.mutex, and enters
-emit_clk_levels() without smu->nve_slices.lock:
+nve_v0_5_set_pg_state_full() reaches nve_psp_post_load() from
+amdgpu_nve_ring_begin_use() inside the drm_sched run_job worker, which
+runs on the dma_fence signaling path.  Meanwhile,
+amdgpu_psp_vbflash_write() and psp_read_spirom_debugfs_open() hold
+adev->psp.mutex across GFP_KERNEL allocations and
+amdgpu_bo_create_kernel(), which can enter reclaim or TTM eviction and
+wait on an NVE dma_fence:
 
 CPU0                              CPU1
-amdgpu_device_gpu_recover()       amdgpu_get_pp_dpm_nveclk1()
-  smu_resume()                      amdgpu_pm_dev_state_check() // passes
-    smu_set_default_dpm_table()     amdgpu_dpm_emit_clock_levels()
-      smu_v15_0_init_nve_slices()     mutex_lock(&adev->pm.mutex)
-        guard(&nve->lock)             smu_emit_ppclk_levels()
-        memset(table, 0, ...)           emit_clk_levels()
-        table->count =3D lvl[s]             // reads table->dpm_levels[]
-                                          <-- data race / torn 0Mhz
-        table->dpm_levels[j].value =3D ...
+----                              ----
+dma_fence_begin_signalling()
+                                  lock(&adev->psp.mutex)
+                                  kvmalloc(..., GFP_KERNEL)
+                                    wait on NVE dma_fence
+lock(&adev->psp.mutex)
 
-This causes a data race on slot[], table->count, and dpm_levels[].value,
-which can emit torn 0Mhz entries to userspace or fail with -ENOENT.
+ *** DEADLOCK ***
+
+CPU0: drm_sched_run_job_work() -> amdgpu_job_run() ->
+      amdgpu_nve_ring_begin_use() -> nve_v0_5_set_pg_state_full() ->
+      nve_psp_post_load() -> psp_execute_ip_fw_load() ->
+      acquire_psp_cmd_buf()
+CPU1: amdgpu_psp_vbflash_write() / psp_read_spirom_debugfs_open()
+
+[ ... ]
+
+> +static int nve_v0_5_start_sss(struct amdgpu_nve_inst *vinst)
+> +{
+> +	struct amdgpu_device *adev =3D vinst->adev;
+> +	int r;
+> +
+> +	if (vinst->subsys_up & BIT(NVE_SUB_SYSTEM__SSS))
+> +		return 0;
+> +
+> +	WREG32_SOC15(NVE, vinst->inst, mmNVE_SCHED_SYS_STATUS1, 0);
+> +	WREG32_SOC15(NVE, vinst->inst, mmNVE_SCHED_SYS_STATUS2, 0);
+> +	nve_enable_logging(vinst, NVE_SUB_SYSTEM__SSS);
+> +	r =3D nve_psp_post_load(vinst);
+> +	if (r) {
+> +		dev_err(adev->dev,
+> +			"PSP post-load failed (%d); aborting NVE start\n", r);
+> +		return r;
+> +	}
+> +
+> +	/* PSP boots the scheduler core; the driver only waits for it. */
+> +	r =3D nve_wait_sss_boot(vinst);
+> +	if (r)
+> +		return r;
+> +	r =3D nve_wait_sss_logging(vinst);
+> +	if (r)
+> +		return r;
+> +	r =3D nve_init_cmd_queue(vinst);
+> +	if (r) {
+> +		dev_err(adev->dev, "command queue init failed (%d)\n", r);
+> +		return r;
+> +	}
+> +	vinst->subsys_up |=3D BIT(NVE_SUB_SYSTEM__SSS);
+> +
+> +	return 0;
+> +}
+
+[Severity: Medium]
+Should nve_v0_5_start_sss() also clear mmNVE_SCHED_CMDQ_ENABLE,
+mmNVE_SCHED_CMDQ_STATUS1, and mmNVE_SCHED_LOG_CONFIG_STATUS before
+booting SSS?
+
+On warm restarts where the NVE power rail stays up (such as S0ix resume,
+instance reset, or SMU 15.0.5 slice power-gating in
+smu_v15_0_5_set_nve_slices()), the scheduler mailbox registers keep their
+previous values.  Because mmNVE_SCHED_CMDQ_ENABLE is never cleared to 0,
+booting SSS after nve_v0_5_cold_init() zeroes the context BO exposes an
+already-enabled command queue with stale WPTR/RPTR while
+nve_init_cmd_queue() reprograms it, and stale READY/DONE bits in
+CMDQ_STATUS1 or LOG_CONFIG_STATUS can let the status polls return early.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218012158.2695=
-472-1-ruijing.dong@amd.com?part=3D2
+472-1-ruijing.dong@amd.com?part=3D7
