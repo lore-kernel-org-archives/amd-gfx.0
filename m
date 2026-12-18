@@ -2,46 +2,81 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81D44606A331
-	for <amd-gfx@archiver.kernel.org>; Fri, 18 Dec 2026 10:56:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 310B2606A32D
+	for <amd-gfx@archiver.kernel.org>; Fri, 18 Dec 2026 11:21:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VP/iT5+c
+	dkim=pass (2048-bit key) header.d=ursulin.net header.i=@ursulin.net header.a=rsa-sha256 header.s=google header.b=Q4ehk4D0
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1D5C91135B6;
-	Fri, 18 Dec 2026 10:56:13 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A25F41135B2;
- Fri, 18 Dec 2026 10:56:07 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 278896023C;
- Fri, 18 Dec 2026 10:56:07 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2C491F000DA;
- Fri, 18 Dec 2026 10:56:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797591366;
- bh=ysPo7gZEbSM2scjZc13x4yGLs19LdQpAwuE2KyI8i5w=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=VP/iT5+cOp6YisZl6CjdD13CHTwU2Y9Y8FeNiAbEQWwUzikwjtJkqvtd1Iclvmt6N
- HwpB27TMhbn+tenQCFdy231yNT27S2B+T3/dyylSugAxirXrpZ18ZJx8VIO4lUeJyi
- RZEisuBaMMze6fPDGCM1Eegcc8mIVrXc6lZ1vWKEFfaaNehyNeuxN+0vGMwn6PtaEs
- G1vWRi4fG7JVy7cTlfQjnb+D/trhim0yzgO7EPSr+928oBIDgXWFXHl1FeX4udXwQp
- sdIqgq8x1eK9RqdE8tfmDU1/48lH/N9ODGtISp71PJkM/S2kdIezbTAASGLyOFIKrT
- IwOtOB+Eik7EA==
-Message-ID: <sashiko-outbox-277375@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 2/2] drm/amdgpu: clear only the dirty ranges of
- partially clear blocks
-To: "Arunpravin Paneer Selvam" <Arunpravin.PaneerSelvam@amd.com>,
- dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- intel-gfx@lists.freedesktop.org, amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261218104101.2322000-2-Arunpravin.PaneerSelvam@amd.com>
-References: <20261218104101.2322000-1-Arunpravin.PaneerSelvam@amd.com>
- <20261218104101.2322000-2-Arunpravin.PaneerSelvam@amd.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id C12181135F5;
+	Fri, 18 Dec 2026 11:21:14 +0000 (UTC)
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com
+ [209.85.128.45])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C6DA610E41A
+ for <amd-gfx@lists.freedesktop.org>; Fri, 18 Dec 2026 11:21:08 +0000 (UTC)
+Received: by mail-wm1-f45.google.com with SMTP id
+ 5b1f17b1804b1-4bbd2c5931bso11975085e9.2
+ for <amd-gfx@lists.freedesktop.org>; Fri, 18 Dec 2026 03:21:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=ursulin.net; s=google; t=1797592867; x=1798197667; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=HCTVj98BMt6nQFP3E56DqD1hvyY4Dp3YF89XOAIPv+E=;
+ b=Q4ehk4D0SccLKV+bsdUZVNXTiekeWYvwKbBbUwaYxeDWRXo4kDHNdyaO5Wt6EE4pMg
+ uC1EeJa5aBFvsgucAaw42kAPguMvDUa/fGTPu4dvKRfN7ZYPsHt2pRQkkZyeCh+Ggx6p
+ ZYf7nSBDewrtQPXLju9R1lBqdkyVN2IEI1z24tLrDB/5U5fdoOp5lVNyjtg86xbnTLRQ
+ xzxMz/ipRmlLEr/j7V+0jNd4qdZAxbfU4kL3qcMe+5dhtokYBMIak+/pSphnmDSDFhtC
+ vC40ktuJCoevXmMDWudLnmcDAwSO2nMXKQLA1R2zd0a5/IA2KycShCw8jjj24BZh9Unf
+ wR8A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797592867; x=1798197667;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=HCTVj98BMt6nQFP3E56DqD1hvyY4Dp3YF89XOAIPv+E=;
+ b=WQxlMe0jlq0BXveacDVuTzF8qtYivsS6quHryk4x5+qzeoHuxELfKxHmbWAqIThzwK
+ tJebj3YFVrFce7A2luLUoXT3a3B/p1nuAJ6h0WSUFk8R3OBNezlNWfl62h9XkvEejGbz
+ s6MgW06rKPQi1fkvXxkF2NkqSSDWzRWjX5/WRDHXLg4FStFTa6kf4v3YhLvFDvcehyhf
+ FIZvUSbDc2pU7r/Z7mOeTpLgU6fzZz01T8+oaD8PsRVaERtDk9qDGMt886dpt1UKqxwI
+ Ke+ea0kRd2/VLtPbqY1uVdBm1gyC+kW5gI0SIBvRUtEmTtB+4Bip1kPBJiQL1IYH3xQQ
+ atqg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErG7zYyXvs2GIPSVzICxevVeLchB+K5sUzIsaw/2oqz3t49kE8P7SFjwdUTm588g2ZL4seq2cwRI@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uFiBmEYSyZMV6dIqOK7MPvtaYXykVYeXKViNCIKMpmVUWzacVwc
+ GxEeIDns+ktpey/SZds9Pq8NKkML4QlSW55Euym5BX6U1L1v6u7CC4a1gh/bg0WkiwlEgwzZXBj
+ Rg2WO
+X-Gm-Gg: AZFdTZf/YByoAA+yXhnTHxc09/5FPRqnNEaRnnCOH7eoF+R1cFFwqaqWCA5G6I/duvM
+ Kk6LSgbCno4w9qS7lztOZpztuEsLr+hKYp8OIRD4BNMzGT7/6ShT+kjpdvvOEEL/52zQlaO4Ogd
+ eSP/pLjt/a6ZM+bLk4lGCmv3mH8lJqvSWqVJCQ5DxtJjOK4thnQk3P1/lMVE52jGIc5TX0na2C2
+ qvfVaZndkDAbb5uZljAh3Osc6kAA7UyLrUc6bHXtL8GwXesKdsRL60NLuMnY3tFcovJuMQo7KZL
+ uyBdjCkyPGdP8sVTEq+ttzuHKUCIPKy2raPjN5ko36DYRfqVk8FeglkMl6/4v1jOV8oIMUK31gj
+ +by/5OFeNW+zWwSC2YDN5/Vi9E8OEUMsC+wE5GyO70eQz1wWynclur6lpVsyIX9hrLFhTJxbG+e
+ nbQD1NGCQ3CkX+2PmsJPMuWcKkU2DzsghAcy7dz3/nDsLqHVhI4mjVNyl2irh7KfNnNBVhFowBg
+ I4TQ+ylz8NkK21ZDj4PHrZY+pSC8pMSepJhTb5GvpMydxrNbcb80Ywr9G942Nb6qWGCrrV3EKXM
+ Xa7X7f5QGHq9xtWK+2VNGovebowMtyxfq6LihJoYFrnVHnm2tKcC8ip5ZZIjUSdrNRM=
+X-Received: by 2002:a05:600c:3b93:b0:4bd:92a2:7456 with SMTP id
+ 5b1f17b1804b1-4bd9e1267c3mr69624835e9.32.1797592866601; 
+ Fri, 18 Dec 2026 03:21:06 -0800 (PST)
+Received: from [192.168.0.116] ([81.79.79.1]) by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bd8970ebdesm261646215e9.2.2026.12.18.03.21.06
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Fri, 18 Dec 2026 03:21:06 -0800 (PST)
+Message-ID: <f8ded19e-5f70-4ddb-aed3-78417592f55e@ursulin.net>
+Date: Fri, 18 Dec 2026 11:21:05 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 10:56:06 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] drm/amdgpu: clear ring backup pointer on init failure
+To: Yinjie Yao <yinjie.yao@amd.com>, amd-gfx@lists.freedesktop.org
+Cc: alexander.deucher@amd.com, christian.koenig@amd.com,
+ stable@vger.kernel.org, Ruijing Dong <ruijing.dong@amd.com>
+References: <20261214204101.3075607-1-yinjie.yao@amd.com>
+Content-Language: en-GB
+From: Tvrtko Ursulin <tursulin@ursulin.net>
+In-Reply-To: <20261214204101.3075607-1-yinjie.yao@amd.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,119 +86,54 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] drm/amdgpu: amdgpu_bo_move() skips freeing dirty ranges on
-  early return
-- [Medium] drm/amdgpu: freeing dirty extents with cond_resched() under
-  entity->lock
---
 
-commit 8c1d6c73cb8d193fd7d9f5696d44792412ec9c31
-Author: Arunpravin Paneer Selvam <Arunpravin.PaneerSelvam@amd.com>
+Hi,
 
-drm/amdgpu: clear only the dirty ranges of partially clear blocks
+On 14/12/2026 20:41, Yinjie Yao wrote:
+> amdgpu_ring_init() frees ring->ring_backup on error but leaves
+> the pointer set. Clear it so a subsequent amdgpu_ring_fini()
+> call during error cleanup cannot free the same allocation again.
+> 
+> Fixes: 77cc0da39c7c ("drm/amdgpu: track ring state associated with a fence")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yinjie Yao <yinjie.yao@amd.com>
+> Reviewed-by: Ruijing Dong <ruijing.dong@amd.com>
+> ---
+> v2: Add Cc: stable@vger.kernel.org
+> 
+>   drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c | 1 +
+>   1 file changed, 1 insertion(+)
+> 
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
+> index 411c74802d20..e5ecf0c0d538 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
+> @@ -356,6 +356,7 @@ int amdgpu_ring_init(struct amdgpu_device *adev, struct amdgpu_ring *ring,
+>   		if (r) {
+>   			dev_err(adev->dev, "(%d) ring create failed\n", r);
+>   			kvfree(ring->ring_backup);
+> +			ring->ring_backup = NULL;
+>   			return r;
+>   		}
+>   		amdgpu_ring_clear_ring(ring);
 
-This patch walks the dirty ranges of partially clear VRAM blocks in
-amdgpu_ttm_clear_buffer() to zero only the dirty portions, falling back to
-clearing a full 256MiB window when selective clearing needs too many fill
-packets. It also drops a resource's dirty ranges after a move into VRAM.
+Hah! I was trying to fix this and more problems in this path earlier in 
+the month. If you look for v4 of "drm/amdgpu: Cleanup on ring failure 
+properly" on the mailing list you will see it.
 
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c b/drivers/gpu/drm/am=
-d/amdgpu/amdgpu_ttm.c
-> index 30ec5cb9ddf5c..cc99ce257c77d 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
-> @@ -641,6 +641,10 @@ static int amdgpu_bo_move(struct ttm_buffer_object *=
-bo, bool evict,
->  			return r;
->  	}
-> =20
-> +	/* Moves overwrite new_mem without clearing, so drop any dirty ranges */
-> +	if (new_mem->mem_type =3D=3D TTM_PL_VRAM)
-> +		amdgpu_vram_mgr_free_dirty_ranges(new_mem);
-> +
->  	/* update statistics after the move */
->  	if (evict)
->  		atomic64_inc(&adev->num_evictions);
+I will rebase on top of your patch and hopefully re-send soon and would 
+appreciate a review if possible.
 
-[Severity: Medium]
-Does amdgpu_bo_move() miss freeing dirty ranges on its early null-move
-return path?
+Thanks,
 
-When a discardable userspace BO is evicted, ttm_bo_pipeline_gutting() frees
-bo->resource while leaving bo->ttm non-NULL. Re-validating it into VRAM
-still sets GPU_BUDDY_CLEAR_ALLOCATION in amdgpu_vram_mgr_new(), and
-amdgpu_bo_move() returns early on !old_mem without freeing dirty_extents.
+Tvrtko
 
-Because amdgpu_ttm_clear_buffer() does not run on re-validation, those
-gpu_dirty_extent entries stay pinned on the BO until it is evicted again or
-destroyed. Freeing dirty ranges on that early return when
-new_mem->mem_type =3D=3D TTM_PL_VRAM && (old_mem || bo->ttm) would avoid th=
-is.
-
-[ ... ]
-
-> @@ -2695,19 +2804,45 @@ int amdgpu_ttm_clear_buffer(struct amdgpu_ttm_buf=
-fer_entity *entity,
->  		/* Never fill more than 256MiB at once to avoid timeouts */
->  		cur_size =3D min(dst.size, 256ULL << 20);
-> =20
-> -		r =3D amdgpu_ttm_map_buffer(entity, &bo->tbo, bo->tbo.resource, &dst,
-> -					  0, false, &cur_size, &to, &vm_needs_flush, false);
-> -		if (r)
-> -			goto error;
-> +		/* Only clear the dirty parts of a partially clear block */
-> +		if (consider_clear_status && dst.mem_type =3D=3D TTM_PL_VRAM) {
-> +			/* Carry one dirty-range cursor across a block's windows */
-> +			if (dst.node !=3D dirty_block) {
-> +				dirty_block =3D dst.node;
-> +				gpu_buddy_dirty_range_first(mm, dirty_block,
-> +							    &dirty);
-> +			}
-> =20
-> -		r =3D amdgpu_ttm_fill_mem(adev, entity,
-> -					0, to, cur_size, resv,
-> -					&next, vm_needs_flush, k_job_id);
-> -		if (r)
-> -			goto error;
-> +			r =3D amdgpu_ttm_fill_dirty(adev, entity, &dirty,
-> +						  dst.start, cur_size, resv,
-> +						  &next, k_job_id);
-> +			if (r)
-> +				goto error;
-> =20
-> -		dma_fence_put(fence);
-> -		fence =3D next;
-> +			/* Dirty ranges are not needed once the block is cleared */
-> +			if (cur_size =3D=3D dst.size) {
-> +				gpu_buddy_block_free_dirty_ranges(dst.node);
-> +				dirty_block =3D NULL;
-> +			}
-
-[Severity: Medium]
-Can calling gpu_buddy_block_free_dirty_ranges() here stall concurrent
-clearers on entity->lock?
-
-gpu_buddy_block_free_dirty_ranges() -> gpu_dirty_extents_free() calls
-kmem_cache_free() and cond_resched() per detached extent. On a fragmented
-block, preempting under entity->lock stalls concurrent VRAM BO allocations
-sharing the small clear_entities pool (sized by num_buffer_funcs_scheds).
-
-Since block->dirty_extents is owned by the BO and does not require
-entity->lock, freeing them after mutex_unlock(&entity->lock) (for example
-via amdgpu_vram_mgr_free_dirty_ranges(bo->tbo.resource)) would avoid
-holding the shared lock across slab teardown.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218104101.2322=
-000-1-Arunpravin.PaneerSelvam@amd.com?part=3D2
