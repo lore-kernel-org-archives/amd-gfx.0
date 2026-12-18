@@ -2,77 +2,51 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B793B606A32D
-	for <amd-gfx@archiver.kernel.org>; Fri, 18 Dec 2026 15:36:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2737606A32D
+	for <amd-gfx@archiver.kernel.org>; Fri, 18 Dec 2026 15:44:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Mwa/P90n
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=AOTuG8I7
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4F2F31137FC;
-	Fri, 18 Dec 2026 15:36:32 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 694D81137FC;
- Fri, 18 Dec 2026 15:36:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1797608186; x=1829144186;
- h=date:from:to:cc:subject:message-id:references:
- mime-version:in-reply-to;
- bh=4aw6/gkyRno6ZyzG7ByAVv2rmFHNOuk9czfgaV35Y1U=;
- b=Mwa/P90nMuNjB2ME/m74J/fs/YAQeEDAJ56Mz/IUDLDoweF1ETJj1vp7
- B2LN2pSBaHd2dY1fvNahJFy0iQPYp+j5EZ3RIXLb2EXYJNPw6+mny9jIN
- E/KOKFBNUt33boJ9JutSK670ooBKJmKmauwoksgyJN9W5r6umteCzhhNp
- S/HEu9v0ELuBxnKBUOL+KJKFNJubNyDoGtza7GokdMHZEsRxqY5KSoN83
- fcfb0kMvttfdA1dTfDc/8dYfpsiK0n9SGBsVxfBsbsWc7+I+KGw+88JFk
- 34u81IHX/OvDXbOIX2gFcQmJJRXozFqcaOrJltVGipCneROTQQgRYL6RK w==;
-X-CSE-ConnectionGUID: 5xoZTih2SRaJNvS9YPvJdA==
-X-CSE-MsgGUID: 3a2fwa18S6GYrfo4sx/kCw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6654824"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6654824"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
- by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 18 Dec 2026 07:36:08 -0800
-X-CSE-ConnectionGUID: DF6tt19fSwKgMT41v22b1w==
-X-CSE-MsgGUID: c5DVpK+LQQ6KadPJZjOAfQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; d="scan'208";a="20002046"
-Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993)
- ([10.211.93.152])
- by fmviesa013.fm.intel.com with ESMTP; 18 Dec 2026 07:36:03 -0800
-Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
- (envelope-from <lkp@intel.com>) id 1xea00-000000004dt-1QHO;
- Fri, 18 Dec 2026 15:36:00 +0000
-Date: Fri, 18 Dec 2026 16:35:27 +0100
-From: kernel test robot <lkp@intel.com>
-To: David Matlack <dmatlack@google.com>, amd-gfx@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-mm@kvack.org,
- linux-pci@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
- linux-scsi@vger.kernel.org, liveupdate@lists.linux.dev
-Cc: oe-kbuild-all@lists.linux.dev, Alexander Graf <graf@amazon.com>,
- Alex Deucher <alexander.deucher@amd.com>,
- Alex Williamson <alex@shazbot.org>, Bjorn Helgaas <helgaas@kernel.org>,
- Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
- David Airlie <airlied@gmail.com>, David Matlack <dmatlack@google.com>,
- "James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>,
- Jason Gunthorpe <jgg@nvidia.com>, Jonathan Corbet <corbet@lwn.net>,
- Josh Hilke <jrhilke@google.com>,
- Kenneth Feng <kenneth.feng@amd.com>, Lukas Wunner <lukas@wunner.de>,
- "Martin K. Petersen" <mkp@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Oliver O'Halloran <oohall@gmail.com>,
- Pasha Tatashin <pasha.tatashin@soleen.com>,
- Pratyush Yadav <pratyush@kernel.org>, Randy Dunlap <rdunlap@infradead.org>,
- Samiullah Khawaja <skhawaja@google.com>,
- Shuah Khan <skhan@linuxfoundation.org>
-Subject: Re: [PATCH v3 20/20] PCI: liveupdate: Add helpers to preserve struct
- pci_saved_state
-Message-ID: <20261218163314.WGNCRBMm-lkp@intel.com>
-References: <20261215215406.985352-21-dmatlack@google.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 883EE113822;
+	Fri, 18 Dec 2026 15:44:24 +0000 (UTC)
+Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9CB5C1137F7
+ for <amd-gfx@lists.freedesktop.org>; Fri, 18 Dec 2026 15:44:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com; 
+ s=20170329;
+ h=Content-Transfer-Encoding:Content-Type:From:Cc:To:Subject:
+ MIME-Version:Date:Message-ID:From:Reply-To;
+ bh=l+go5bDyTG2Z25WX1fooEB+qftDWga0C/M/s8VggQeg=; t=1797608658; x=2112968658; 
+ b=AOTuG8I7wiaIqg5Zipdk17BL2wyQnmkGINIo4GMyZ0yW2FK2ZXW8dLl6bez8xR6sWZsbK75G6Dp
+ 69FyZKx6AQv3qjkVSGSXI0X7IAdz0aHDVf6dZTos+ZxE4o98ryVBLP6ytUYIL/U6bDfqd/JFf9Q3R
+ GyjW3yYq9pkv2WOxSpYj5YMwu0ygImS4RuY07w0OzxartQcuyuXdxIGt/b7KGYMciszTKOEjcqIbr
+ k0paQwv4gvHwcQtbJsCEJt4BAk3C9rb/moXt+NSREPGNjwtnspQhOmrDizBDUQr8F0Yv2dxWU/JI9
+ 2/nDD715FTx+O12onuNJdwz/0S76sGQrWWbA==;
+Received: from [81.79.79.1] (helo=[192.168.0.116])
+ by fanzine2.igalia.com with esmtpsa 
+ (Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128) (Exim)
+ (envelope-from <tvrtko.ursulin@igalia.com>)
+ id 1xea80-00000007pPZ-41qQ; Fri, 18 Dec 2026 16:44:17 +0100
+Message-ID: <9e2c3486-12ff-4d16-8d25-aadd8d96a644@igalia.com>
+Date: Fri, 18 Dec 2026 15:44:16 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215215406.985352-21-dmatlack@google.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/3] drm/amdgpu: Check for null ttm before some
+ ttm_to_amdgpu_ttm_tt
+To: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ amd-gfx@lists.freedesktop.org
+Cc: kernel-dev@igalia.com, Alex Deucher <alexander.deucher@amd.com>,
+ =?UTF-8?Q?Timur_Krist=C3=B3f?= <timur.kristof@gmail.com>,
+ Zakaria <zakaria.belkadi@inria.fr>
+References: <20261218142442.53824-1-tvrtko.ursulin@igalia.com>
+ <20261218142442.53824-3-tvrtko.ursulin@igalia.com>
+ <98d612a7-2137-4bed-826c-bbc4ad4b8b5f@amd.com>
+Content-Language: en-GB
+From: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+In-Reply-To: <98d612a7-2137-4bed-826c-bbc4ad4b8b5f@amd.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -83,47 +57,131 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,HK_RANDOM_FROM,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi David,
 
-kernel test robot noticed the following build warnings:
+On 18/12/2026 15:09, Christian König wrote:
+> On 12/18/26 15:24, Tvrtko Ursulin wrote:
+>> A few functions which use ttm_to_amdgpu_ttm_tt apparently support NULL
+>> input but only check it after calling ttm_to_amdgpu_ttm_tt to first
+>> convert to the amdgpu_ttm_tt object. This is fine, as it will currently
+>> not explode, because the member is the first element, but to make this
+>> safe against future changes lets check for NULL ttm first.
+>>
+>> Alternatively a static assert that it is the first element is another
+>> option but this seemed more obvious.
+> 
+> Yeah that is what I think we should do instead.
 
-[auto build test WARNING on 507b1167dcd868ab7ad0fdb92051a723aa4bb44d]
+That doesn't prevent seeing code such as:
 
-url:    https://github.com/intel-lab-lkp/linux/commits/David-Matlack/scsi-stex-Don-t-use-pci_dev-saved_config_space-as-a-scratch-buffer/20261215-215347
-base:   507b1167dcd868ab7ad0fdb92051a723aa4bb44d
-patch link:    https://lore.kernel.org/r/20261215215406.985352-21-dmatlack%40google.com
-patch subject: [PATCH v3 20/20] PCI: liveupdate: Add helpers to preserve struct pci_saved_state
-compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
-docutils: docutils (Docutils 0.23.1, Python 3.13.5, on linux)
-sphinx: sphinx-build 9.2.0
-reproduce: (https://download.01.org/0day-ci/archive/20261218/20261218163314.WGNCRBMm-lkp@intel.com/reproduce)
+some_function()
+{
+	struct amdgpu_ttm_tt *gtt = ttm_to_amdgpu_ttm_tt(ttm);
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261218163314.WGNCRBMm-lkp@intel.com/
+	if (gtt == NULL)
+		return NULL;
 
-All warnings (new ones prefixed by >>):
+Maybe it is just me but I find it more difficult to process since one 
+has to stop and think is this safe. Hence after this patch:
 
-   [WARNING] /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/os_mode is defined 2 times: ./Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:364; ./Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:234
-   [WARNING] /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/os_mode_index is defined 2 times: ./Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:373; ./Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:243
-   [WARNING] /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/touchpad/enabled is defined 2 times: ./Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:636; ./Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:252
-   [WARNING] /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/touchpad/enabled_index is defined 2 times: ./Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:645; ./Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:261
-   Using alabaster theme
->> Documentation/PCI/liveupdate:31: ./include/linux/kho/abi/pci.h:118: WARNING: Inline strong start-string without end-string. [docutils]
-   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/os_mode is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:364; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:234
-   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/os_mode_index is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:373; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:243
-   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/touchpad/enabled is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:636; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:252
-   WARNING: /sys/bus/usb/devices/<busnum>-<devnum>:<config num>.<interface num>/<hid-bus>:<vendor-id>:<product-id>.<num>/touchpad/enabled_index is defined 2 times: Documentation/ABI/testing/sysfs-driver-hid-lenovo-go:645; Documentation/ABI/testing/sysfs-driver-hid-lenovo-go-s:261
-   Documentation/ABI/testing/sysfs-class-power-rt9467:1: WARNING: Inline emphasis start-string without end-string. [docutils]
+some_function()
+{
+	struct amdgpu_ttm_tt *gtt;
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+	if (!ttm)
+		return NULL;
+
+Super clear. Anyway, my 2c, your choice.
+
+Tvrtko
+
+>> Signed-off-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+>> Cc: Alex Deucher <alexander.deucher@amd.com>
+>> Cc: Christian König <christian.koenig@amd.com>
+>> Cc: Timur Kristóf <timur.kristof@gmail.com>
+>> Cc: Zakaria <zakaria.belkadi@inria.fr>
+>> ---
+>>   drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c | 27 ++++++++++---------------
+>>   1 file changed, 11 insertions(+), 16 deletions(-)
+>>
+>> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
+>> index 5093317961d1..fe2c8a8aab9b 100644
+>> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
+>> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
+>> @@ -1374,15 +1374,13 @@ int amdgpu_ttm_tt_set_userptr(struct ttm_buffer_object *bo,
+>>    */
+>>   struct mm_struct *amdgpu_ttm_tt_get_usermm(struct ttm_tt *ttm)
+>>   {
+>> -	struct amdgpu_ttm_tt *gtt = ttm_to_amdgpu_ttm_tt(ttm);
+>> +	struct amdgpu_ttm_tt *gtt;
+>>   
+>> -	if (gtt == NULL)
+>> +	if (!ttm)
+>>   		return NULL;
+>>   
+>> -	if (gtt->usertask == NULL)
+>> -		return NULL;
+>> -
+>> -	return gtt->usertask->mm;
+>> +	gtt = ttm_to_amdgpu_ttm_tt(ttm);
+>> +	return gtt->usertask ? gtt->usertask->mm : NULL;
+>>   }
+>>   
+>>   /*
+>> @@ -1393,15 +1391,16 @@ struct mm_struct *amdgpu_ttm_tt_get_usermm(struct ttm_tt *ttm)
+>>   bool amdgpu_ttm_tt_affect_userptr(struct ttm_tt *ttm, unsigned long start,
+>>   				  unsigned long end, unsigned long *userptr)
+>>   {
+>> -	struct amdgpu_ttm_tt *gtt = ttm_to_amdgpu_ttm_tt(ttm);
+>> +	struct amdgpu_ttm_tt *gtt;
+>>   	unsigned long size;
+>>   
+>> -	if (gtt == NULL || !gtt->userptr)
+>> +	if (!amdgpu_ttm_tt_is_userptr(ttm))
+>>   		return false;
+>>   
+>>   	/* Return false if no part of the ttm_tt object lies within
+>>   	 * the range
+>>   	 */
+>> +	gtt = ttm_to_amdgpu_ttm_tt(ttm);
+>>   	size = (unsigned long)gtt->ttm.num_pages * PAGE_SIZE;
+>>   	if (gtt->userptr > end || gtt->userptr + size <= start)
+>>   		return false;
+>> @@ -1417,12 +1416,7 @@ bool amdgpu_ttm_tt_affect_userptr(struct ttm_tt *ttm, unsigned long start,
+>>    */
+>>   bool amdgpu_ttm_tt_is_userptr(struct ttm_tt *ttm)
+>>   {
+>> -	struct amdgpu_ttm_tt *gtt = ttm_to_amdgpu_ttm_tt(ttm);
+>> -
+>> -	if (gtt == NULL || !gtt->usertask)
+>> -		return false;
+>> -
+>> -	return true;
+>> +	return ttm && ttm_to_amdgpu_ttm_tt(ttm)->usertask;
+>>   }
+>>   #endif
+>>   
+>> @@ -1431,11 +1425,12 @@ bool amdgpu_ttm_tt_is_userptr(struct ttm_tt *ttm)
+>>    */
+>>   bool amdgpu_ttm_tt_is_readonly(struct ttm_tt *ttm)
+>>   {
+>> -	struct amdgpu_ttm_tt *gtt = ttm_to_amdgpu_ttm_tt(ttm);
+>> +	struct amdgpu_ttm_tt *gtt;
+>>   
+>> -	if (gtt == NULL)
+>> +	if (!ttm)
+>>   		return false;
+>>   
+>> +	gtt = ttm_to_amdgpu_ttm_tt(ttm);
+>>   	return !!(gtt->userflags & AMDGPU_GEM_USERPTR_READONLY);
+>>   }
+>>   
+> 
+
