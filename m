@@ -2,123 +2,100 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E14B6606A32D
-	for <amd-gfx@archiver.kernel.org>; Fri, 18 Dec 2026 21:35:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B52E606A337
+	for <amd-gfx@archiver.kernel.org>; Fri, 18 Dec 2026 23:23:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=eCzhfnhn
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=MDtR2ERu
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 79A2510E626;
-	Fri, 18 Dec 2026 21:35:20 +0000 (UTC)
-Received: from CY7PR03CU001.outbound.protection.outlook.com
- (mail-westcentralusazon11010058.outbound.protection.outlook.com
- [40.93.198.58])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 664C410E4D0
- for <amd-gfx@lists.freedesktop.org>; Fri, 18 Dec 2026 21:35:13 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id DA53110EB8C;
+	Fri, 18 Dec 2026 23:23:46 +0000 (UTC)
+Received: from BN8PR05CU002.outbound.protection.outlook.com
+ (mail-eastus2azon11011037.outbound.protection.outlook.com [52.101.57.37])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 34E5610F2E6
+ for <amd-gfx@lists.freedesktop.org>; Fri, 18 Dec 2026 23:23:41 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=iQ1rChUQN2Sxaf1xUgI9F+OOmi40fSkJKTF8l68ePIJc7xwFFkChXp7F756DZTHAQwPz4Sxu+LyZHqHb9GTuxQP/32ixY+5fa9/0Ah71UlxVG2BHpHP9TSEH4v3vB/LXozqdLW9ARXYbTOTPNRtYFt69po56gdsPkWG8SGoTvkgxLJsi1QaHAcl4jIwwc6lqa4NpKCElyb3fMHdU423g1isXnzJR8l1qBaHzDRULnFjkSxAX4zBYz8qo75OWHio815VSyYFW+V6O1p1gk0DluXvEGkIvEyWyGQdOTneBw5Y5YUUKR3oM8yushmJPfntB5/WgZEgdrHxJnMTfjgDpGw==
+ b=BT5gij1vdTA0VpiVYv4GFzuK0zXY3NznS7tB1PRK1kOyrjvk0BcEAoKd/G3aUYYKQGhoz77w1AFqSSE1+Roy5muyLTOnWXCVee+nkgn+S5yFT/UNKPSPLbUI7rHuDdLmxFsvidGUfXIUXcHjIiP7Jx+Ywxw9M3wFyNXi04ZibnJ5BI2mJ9Ns/W2gK5qZlFdXhYWuMP5mrpxcyRA1rJBukn54YMUsmLPXxxAo5AI7qkZ3tNOZQU24WaUbba+H2X0r9voZ/4HQTQEJj2rbx5BiHS09U6WRYW+YGNhdasPDrzE1zvjhyMTHVv7sFeh+/rQu04/za/Jeqr8q0KOp6/MM5Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=4GupCFf0+bQpuqlBSPma5RGxYt+assqtLyj6zBQE4+s=;
- b=Kc5L1vzE9hiBUKKgf9PpCRya2HOLpdYuKQ6m52pp3Ehwryzbsr1kqC+1Ehp2yzqKr6GBAofk2vxtCTSQBMUro50M1eeiXGHdc+0L82wQPZTfXTykSG7Y4RUV8GSp+7YYcn+mfjeGzfO4Q2647JNG8xxxk7liN09LO93SmdbwRqYZBHijIF1uSd2XaUxBDuNnUTfANLnv1b+dZzBa0+tHv2GD0wr0APVFBW/VMz2aBV8wRT17kRfpyQ8NXiTvSbs5KfHzS/CsBKDV2OuIpwU3RnOjJ+FBYMaaBNmVuyIR9aHIy31O3bvqpk/QU3Bfgj6eLvyU8BSkg/RZjdIjye2Y4w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
+ bh=cPC8EGOs3lnYcjNDo7BDcc8ZEbsjcSvS5a3ZdYptZ7o=;
+ b=sPeaQn9DGsuWxGfCKd698JmMq/laDZP0DmTqT2IVSizRtXUl9qLEl6QoRAq/1t+vMM22QJUOW9qpKw/Ndb14TMEx9fsQwKJA1cu4rmRsJZMSt9hKa0OEhHNA1gecICwA0yqkWGMqsglkvpTwwoVbu7ME71C7S2GHOi4lVhBsHeIR60sIleoDkD99tQa9kZoMl7rUcfYMcbHZcZbo3W2cDmJOjCAwfti8tjSjth2pePlEIX5qZzLzbmZje6VvKNxNxlNIzIJkNGy2ahHSs5PlDvJ8gKXK5o+IOCb3l2bnpac7hZYX8s4otQ80ncb2s+wT95EdawOWk1AwEDmfLRsCrA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=4GupCFf0+bQpuqlBSPma5RGxYt+assqtLyj6zBQE4+s=;
- b=eCzhfnhnrRvivuU4RS96FX+hjwhRVA9p5Z4+m0BrA5p9yIn5hTqqmqsp9zvE7tPgmXQy1ycQUQ3pLIJMKwQ3oJtDIL8RLxNfp7812/2nhkFc9TQb/ebFZ/S/nrki+xju4lAJ3tqEOk6ZruzpaysvzhmA6j+o3MBgJpECtWh+MXI=
-Received: from PHXPR12MB999256.namprd12.prod.outlook.com
- (2603:10b6:510:3ca::15) by LV2PR12MB5967.namprd12.prod.outlook.com
- (2603:10b6:408:170::14) with Microsoft SMTP Server (version=TLS1_2,
+ bh=cPC8EGOs3lnYcjNDo7BDcc8ZEbsjcSvS5a3ZdYptZ7o=;
+ b=MDtR2ERu+5eOt1V/DuaKg6VpHzvxwRRfGukYXg9G76r+EWQfrqyfq8X5WIzmxt3ES2I1mnrVzR2XlvnhoeSwCEgvrMx924X0C5drx+BT+s1mxR7YIjM6ny+bEfDzrPQuFliGBI/+00/GJFVg5r8SeSIoH5KwzEKA8ecH++rmrBg=
+Received: from CY8PR19CA0015.namprd19.prod.outlook.com (2603:10b6:930:44::25)
+ by DS0PR12MB329683.namprd12.prod.outlook.com (2603:10b6:8:4e9::15)
+ with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.11; Fri, 18 Dec
- 2026 21:35:03 +0000
-Received: from PHXPR12MB999256.namprd12.prod.outlook.com
- ([fe80::9cc3:e12c:d992:4ce4]) by PHXPR12MB999256.namprd12.prod.outlook.com
- ([fe80::9cc3:e12c:d992:4ce4%3]) with mapi id 15.21.0731.010; Fri, 18 Dec 2026
- 21:35:03 +0000
-From: "Joshi, Mukul" <Mukul.Joshi@amd.com>
-To: "Ba, Gang" <Gang.Ba@amd.com>, "amd-gfx@lists.freedesktop.org"
- <amd-gfx@lists.freedesktop.org>
-CC: "Deucher, Alexander" <Alexander.Deucher@amd.com>, "Russell, Kent"
- <Kent.Russell@amd.com>, Claude <noreply@anthropic.com>
-Subject: RE: [PATCH] drm/amdkfd: Fix bad queue not removed from MES when reset
- fails
-Thread-Topic: [PATCH] drm/amdkfd: Fix bad queue not removed from MES when
- reset fails
-Thread-Index: AQHdjy5HukgKtR8aEEGBQlSBbk0lzbdjUIPw
-Date: Fri, 18 Dec 2026 21:35:02 +0000
-Message-ID: <PHXPR12MB999256674CE54219193917A212EE5C2@PHXPR12MB999256.namprd12.prod.outlook.com>
-References: <20261218202719.339104-1-gang.ba@amd.com>
-In-Reply-To: <20261218202719.339104-1-gang.ba@amd.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-msip_labels: MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Enabled=True;
- MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_SiteId=3dd8961f-e488-4e60-8e11-a82d994e183d;
- MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_SetDate=2026-12-18T21:33:35.0000000Z;
- MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Name=AMD General
- v26; MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_ContentBits=3;
- MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Method=Standard
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: PHXPR12MB999256:EE_|LV2PR12MB5967:EE_
-x-ms-office365-filtering-correlation-id: 97850224-2bdb-4d2b-4b3b-08df5d4ec691
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;
- ARA:13230040|376014|1800799024|23010399003|366016|11063799006|56012099006|6123799006|38070700021|18002099003|22082099003|261026140227099003|261022105027099003|261022075727099003|261028144727099003|261026121527099003|261021123027099003|261021121427099003|261102123227099003|261009223027099003|10067099003;
-x-microsoft-antispam-message-info: J5es+C2He4ujSqG79KqjVPtiNsaNnPg8/30yn9kQEQCSlb0RVtoxrBIc2epC0QD/Jh6KXuuQ8H/vydT6OUz3+78lLC6sKsw1z5YKDxZMwo1arIQGMSAcLkpTBupS/0Hao4sYWKG7BnYoP1ge1DsQpgvwywprFeqZVOfuxfO0XYyHOQKgwS3St+ApcteLUkTDxQPN+Y3z8uZ6Sp+6DINs3Mseqs4roQdYv6ElTuDZaUzsPrck+P71tdAF8bYDkL+uxpYEmyZr51gnl7D4Q+QMowY86zoaqM7PA9bH7+D4a6kcYMBhoFI0yAHfrSHEdrqKFk/UOr8sMo/6evOPCDiE3xixxNrqSKIZ2k3LAb86Vs+HOPRdsVdhhBzb/8EaHJWly9dRQkvypBDTufttbbJ1D9ZpDeMNzNIWJtz3jKchQG4MjLk/PgymOYVb8TCUkguH8NTpANgTIekBJgaT3hufdt4IFjwCOANoZrLtOmPlwoSuXVNCU2JwqONmtwJFrEpYDyZFdi1cqCA2SYG5QLGyuDBv7BKkTOm68/3eAM5GuyL4B5rUbOGwAVHkr6FmUBhQ/lkPzsTU2EmxxcMgmeF64GjQdobOgyPpfCQBWsdn96XNdwSsYwrYDzqhiOU/WDiFEFNny54lJHLXl8sxCTb6a8FQqTpDLrJ8H6Vdvs1ndAvkO6ZtShzHArsCv20fIceGLwOe+lmz90MZBEwwthsV4wHSyj9ffTFRc9OBcTKf4kM=
-x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:PHXPR12MB999256.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(376014)(1800799024)(23010399003)(366016)(11063799006)(56012099006)(6123799006)(38070700021)(18002099003)(22082099003)(261026140227099003)(261022105027099003)(261022075727099003)(261028144727099003)(261026121527099003)(261021123027099003)(261021121427099003)(261102123227099003)(261009223027099003)(10067099003);
- DIR:OUT; SFP:1101; 
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?d0pBs95jwdxjo6m0QmtHCnyxoQp/9T8cba3TsVuSL8tuYkSkpoaiiZ91jiOV?=
- =?us-ascii?Q?6N2C66cYVlw/e2yRoE3mSekt7dlex/N7n1YVICX8KhHXGL3ITgjInlOrciHo?=
- =?us-ascii?Q?uCLoOMhh96cRwyCYjKJTK8+jlQkQjktwRbv6InNBfFYKZSMXP6HdMXvFbroV?=
- =?us-ascii?Q?q4y6hNFQGRzC9nqlq+AcoFn/mnNV2ns4R3BPpb8WpAC+/wyHHJVOiKqoLJAo?=
- =?us-ascii?Q?4xysP+/oh2vNQ9oGjR2QTocoaYtkxde4f/nuqy4rQXbhFoujnmWbwHj0pJXx?=
- =?us-ascii?Q?DFtXfrDWP5dCP2X/KiwvT0Pg9sJJmcCsW6TWJd8Y9OkBG3WO+BmzGisV29CC?=
- =?us-ascii?Q?+Ybv1niW1NEogQ+GqrMjkmXC7X38jGzJWt3ATuE2N44MrRh1Z9ozmtzTnKWj?=
- =?us-ascii?Q?+w/eE8+Jx7wtVVhQjxCkZFl/CTqFY/n9GNbqgJ4ksdSmcDQhVBJqK3iod0it?=
- =?us-ascii?Q?1o0X0C0V9ITPfg+3fazae4D5iQvuQPOFm27mca1/x417fKSbFyASsuUBSjy4?=
- =?us-ascii?Q?0teWOXEAacGh1BN/dV1R/mNj9jY6X/wF6YTMYXOkhdawO8jLjGrU6xzpZRec?=
- =?us-ascii?Q?PLSiJVMPhPmRuiqItrnmhf4Wzc1QxDHReu2kyNmydQmI0+a+IFF6jDFh6il6?=
- =?us-ascii?Q?Z1UWg//PWoxLWNJ8fjYjVQBwKx9Oyi89rfZxOna7Bx6LGZymlhv8BlhYrp//?=
- =?us-ascii?Q?D8I2LStJRA1823opBZ8vt7zyPFnaFDmaGx4XfEUUy9R9iOBso6NcliPtRg86?=
- =?us-ascii?Q?jXHbgltT8C77+tCHO8MdUYFRsabfv0Rv22vxMZq/4gf9pSqp3IlVv27/jDlr?=
- =?us-ascii?Q?OC/28S7iynNDmEifi9P5S4zyEjiTtlqstJbWhGwqB1N8H6EluuBVFyE6DxAt?=
- =?us-ascii?Q?ig687ysz5g0vb0aiGy3D7X15reYnVXKdfIzd0e9Wu6L1Ku842Mj49g5lzooA?=
- =?us-ascii?Q?4UFGElU9uf7qxif7H5cd+doagsfzAwwA7ee1TUHXmYNLvPca6jY4IvAYcgxd?=
- =?us-ascii?Q?404JnW7QEPazH9QQGEy6YeewcIFvtIKDBFQ6FKpzK6VHgLOkZs9Kh0czvY34?=
- =?us-ascii?Q?9ra3R7p4ElEQ0agReAXqiHSeZCE4hdb8OxFvZ57+ezOHr23ISajpIaGmuEKj?=
- =?us-ascii?Q?12pyZUfPz6ThWKH7zNDmQ+aI8atqDa6+zOorUPsr+ZFf4URgApiD+tMGFbgB?=
- =?us-ascii?Q?I6rFyp2eKJyaQdqI0exGpp1IyO62bxdnkh/QDfF+HYgW+CKyALsUdfTgF1BC?=
- =?us-ascii?Q?awtvyDF5BMXSiToO6YxA2RWTXES5WneSIxQb5Mfln7Iee1YjakOoCldflDCL?=
- =?us-ascii?Q?WxSX1V0Ut+6ke3BIzhxXBYyvISqsBbXVeJwou5zzcOj2+vbbAW3td2BCJSU1?=
- =?us-ascii?Q?WJR7kdrUhaFq9UR8mWayQMGJcxz1BQMSEyMB7eTVyLQTlMcTRFFoiPb7ennE?=
- =?us-ascii?Q?Lj+Srgrx+3KXB9JUXqzEG6MbhaZBG0IBDUESgMGAVlljdp5Ed1Suj1uHzu80?=
- =?us-ascii?Q?FvMenxC3Fj7tQYc/LN9bDKhQsxICUx1Rfx6Eni4TPAAb8askZN3EsCQVyhO7?=
- =?us-ascii?Q?o4NrAat1O8LYs70Ld2qwcMpvUHNaiLt/AeK0Xa80mLVPagsRoM6ZDpx+mBqH?=
- =?us-ascii?Q?J7cqxIiPeJlCfLWNO+WYecxZxSmCnwDpaB24A5FPiaZnUEIZU+jkk122NfzT?=
- =?us-ascii?Q?ChGfJfjPe3G8RuzID1+WMcuu2TFAPRZ1ZkQ08r/pRCwkvfXb?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+ 2026 23:23:38 +0000
+Received: from CY5PEPF00000E85.namprd05.prod.outlook.com
+ (2603:10b6:930:44:cafe::a6) by CY8PR19CA0015.outlook.office365.com
+ (2603:10b6:930:44::25) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Fri,
+ 18 Dec 2026 23:23:38 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com;
+ dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
+Received: from satlexmb09.amd.com (165.204.84.17) by
+ CY5PEPF00000E85.mail.protection.outlook.com (10.167.247.185) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Fri, 18 Dec 2026 23:23:38 +0000
+Received: from ruijing-dev0.amd.com (10.180.168.240) by satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 18 Dec
+ 2026 17:23:36 -0600
+From: Ruijing Dong <ruijing.dong@amd.com>
+To: <amd-gfx@lists.freedesktop.org>
+CC: <Christian.Koenig@amd.com>, <alexander.deucher@amd.com>,
+ <leo.liu@amd.com>, <Boyuan.Zhang@amd.com>, <David.Wu3@amd.com>,
+ <benjamin.cheng@amd.com>, <yinjie.yao@amd.com>, <Pratik.Vishwakarma@amd.com>, 
+ <Lijo.Lazar@amd.com>, Suresh Guttula <suresh.guttula@amd.com>
+Subject: [PATCH v16 03/11] drm/amd/pm: add pp_dpm_nveclk sysfs files
+Date: Fri, 18 Dec 2026 18:23:13 -0500
+Message-ID: <20261218232321.120056-4-ruijing.dong@amd.com>
+X-Mailer: git-send-email 2.55.0.193.g27ea71069a
+In-Reply-To: <20261218232321.120056-1-ruijing.dong@amd.com>
+References: <20261218232321.120056-1-ruijing.dong@amd.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb09.amd.com
+ (10.181.42.218)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CY5PEPF00000E85:EE_|DS0PR12MB329683:EE_
+X-MS-Office365-Filtering-Correlation-Id: 72217f64-5848-4138-105e-08df5d5df209
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|36860700016|23010399003|82310400026|376014|1800799024|11063799006|56012099006|18002099003|22082099003|261028144727099003|261026121527099003|261026140227099003|261022105027099003|261021121427099003|261009223027099003|261102123227099003|10067099003;
+X-Microsoft-Antispam-Message-Info: f0jIQx1PLFmlZ1VNhN5Vk7Gv/2lyFxlWxv+aO35fYGQVHHaFYomPIuuDFHPQ8wZFDRnoZqBpGouPVVu7EEl0KckodEpufzsGjtBRe+1GhcrRJgrRuTvcDEfxEDYnO6En018//pUyhAa5ah4YD9oHLJhysjXuCx9Kth2xdzA+VlaDkOpzrAwlmO0ZDMBNnTJnKMtCsv/be25XVS1TKrHOt1vLvvcaRjoQOaoHl4V6D57cUtt50ZaQy2joZ5f0Gqf8TsIKaHhgC7ScRlEGOY/BIsj+iBhb48w+XhnMTLXXZbrHtdCXZKlBmeKtkru63CEUlB6jf2iIdbJ0sghpeTfkwct8V2ZCjK2pFymPY1aAkek9LjUehLncextjlrhwV3AMwVQH7UWNCK1qSL7INQojt8NePY1dW8wWL3iYN27bOxARKlrCG7O0usqc1twCBcofTRYm80KLq3S9G2j+d3HKocEuRdgpCiHQE/jYI3EAHwtERKgKFFXgxEhytmx/ZGpvrlGBQ4QAtlaSDkRgmJKdYeCpdf+3p3BU2mE2vsskWyXnx44LNSK9JJdJjlpf0I2dDDap27/O5BwEJhJ5G0km7tY1LqDflrjfl32hvI47omlZ0406hJgt19jDvIPf2fuV+SGapzuj1gx3mu2ylDjV8DQDrZuKhiewV8qeILZgIE+e+d5aXNISo2Ta+PAbK8lxAVqwZTlPWubNUffh2W4elg==
+X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:satlexmb09.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
+ SFS:(13230040)(36860700016)(23010399003)(82310400026)(376014)(1800799024)(11063799006)(56012099006)(18002099003)(22082099003)(261028144727099003)(261026121527099003)(261026140227099003)(261022105027099003)(261021121427099003)(261009223027099003)(261102123227099003)(10067099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: TJUOMc7AnEb65BKXWWN8086mgo7j3JCEwN6WEA/IBbC9OLJcaQy6fmyh69xR5yZ9xbaCW5HtRkfGqGh1mYYNs20bJVsBQ28YqDczPhKo8bnm6vjc7BaVnBfFgkEx0uEi9Ezcwn+G/Yg9R/Tl7zDniOarZt/TXGxGd2tndrk94KqZ2XQ07j349ZJKOzLUYGlppoYCf+YVt//cR4FVd05P/1ApdE31TWvNbwR5QMer9z5+KwZ7aFtmIh9g9rv6r+KOiHqPNVUTBzKNicmFkw3xUgEaB3uu35U62b8CgLcp59WrXzHR8WQSv3OquDX2RrK2YJcinkZuzbt8bjQVaYpZgi8OjEwwEpiZQHHOd8Yb/COKZsGYdImrC6pvw8KaGs1GXCpI6bUM/dy3kItCUmo8j6GATuONoL56PFZoo5YxTO7AnztWgu3nipAWKAo+aWVC
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: PHXPR12MB999256.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 97850224-2bdb-4d2b-4b3b-08df5d4ec691
-X-MS-Exchange-CrossTenant-originalarrivaltime: 18 Dec 2026 21:35:02.9542 (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: R+W/RwUD7Bm+u6bzYwahBvDrsjuuNoNRey6q7kZaGsIRqLruslMl0U9dc4UVWeN6lZATUnxiL/Va5kmJq/tvew==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV2PR12MB5967
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 23:23:38.3023 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 72217f64-5848-4138-105e-08df5d5df209
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
+ Helo=[satlexmb09.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: CY5PEPF00000E85.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB329683
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -129,100 +106,183 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,UNWANTED_LANGUAGE_BODY,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-AMD General
+Add pp_dpm_nveclk1..3 to show and select the clock levels of the NVE
+clock slices. The files are available for SMU 15.0.3 and 15.0.5.
 
-> -----Original Message-----
-> From: amd-gfx <amd-gfx-bounces@lists.freedesktop.org> On Behalf Of Gang B=
-a
-> Sent: Friday, December 18, 2026 3:27 PM
-> To: amd-gfx@lists.freedesktop.org
-> Cc: Deucher, Alexander <Alexander.Deucher@amd.com>; Russell, Kent
-> <Kent.Russell@amd.com>; Claude <noreply@anthropic.com>
-> Subject: [PATCH] drm/amdkfd: Fix bad queue not removed from MES when rese=
-t
-> fails
->
-> When a packet error occurs, kfd_dqm_suspend_bad_queue_mes() calls
-> reset_queues_mes() but ignores its return value. If reset fails (e.g.,
-> gpu_recovery=3D0 or MES reset not supported), the queue is marked inactiv=
-e in
-> driver bookkeeping but never removed from MES firmware, causing:
->
-> 1. MQD freed while firmware still has queue scheduled 2. Next process get=
-s
-> queues mapped under VMID 0 (kernel space) 3. Page faults requiring reboot=
- to
-> recover
->
-> Fix by checking reset_queues_mes() return value and falling back to
-> remove_queue_mes() only when reset is not supported (-ENOTRECOVERABLE).
-> This avoids redundant MES busy-wait when reset was attempted but failed f=
-or
-> other reasons.
->
-> Also guard the is_active clear and decrement_queue_count() call, since
-> set_queue_as_reset() on the successful reset path already clears is_activ=
-e and
-> decrements the count - without this guard, the count could underflow.
->
-> Fixes: a665d09b10af ("drm/amdkfd: Pass known bad queue info to reset")
-> Signed-off-by: Gang Ba <gang.ba@amd.com>
-> Assisted-by: Claude:Sonnet-4-5
-> Co-authored-by: Claude <noreply@anthropic.com>
-> ---
->  .../gpu/drm/amd/amdkfd/kfd_device_queue_manager.c  | 14 +++++++++-----
->  1 file changed, 9 insertions(+), 5 deletions(-)
->
-> diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c
-> b/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c
-> index b1c1a806deac..ee320459f2cb 100644
-> --- a/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c
-> +++ b/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c
-> @@ -3856,12 +3856,16 @@ int kfd_dqm_suspend_bad_queue_mes(struct
-> kfd_node *knode, u32 pasid, u32 doorbel
->                                       convert_to_amdgpu_ring_type(q-
-> >properties.type);
->                               queue_input.xcc_id =3D ffs(dqm->dev->xcc_ma=
-sk)
-> - 1;
->
-> -                             if (reset_queues_mes(dqm, pdd, &queue_input=
-,
-> NULL))
-> -                                     dev_dbg(knode->adev->dev,
-> -                                     "Fail to remove bad queue. doorbell=
-_id
-> 0x%x\n", q->doorbell_id);
-> +                             ret =3D reset_queues_mes(dqm, pdd,
-> &queue_input, NULL);
-> +                             if (ret =3D=3D -ENOTRECOVERABLE)
-> +                                     ret =3D remove_queue_mes(dqm, q, qp=
-d);
-We call reset_queues_mes() when remove_queue_mes() fails.
-I don't understand how remove_queue_mes() can succeed the second time.
+Signed-off-by: Suresh Guttula <suresh.guttula@amd.com>
+Signed-off-by: Ruijing Dong <ruijing.dong@amd.com>
+---
+v16:
+- new patch: the pp_dpm_nveclk files of the v15 patch 1, from Lijo's
+  review
+v14:
+- positive check for the NVE clock files
 
-Regards,
-Mukul
+ .../gpu/drm/amd/include/kgd_pp_interface.h    |  3 +
+ drivers/gpu/drm/amd/pm/amdgpu_pm.c            | 58 +++++++++++++++++++
+ drivers/gpu/drm/amd/pm/inc/amdgpu_pm.h        |  3 +
+ drivers/gpu/drm/amd/pm/swsmu/amdgpu_smu.c     | 15 +++++
+ 4 files changed, 79 insertions(+)
 
-> +                             if (ret)
-> +                                     break;
->                               q->properties.is_evicted =3D true;
-> -                             q->properties.is_active =3D false;
-> -                             decrement_queue_count(dqm, qpd, q);
-> +                             if (q->properties.is_active) {
-> +                                     q->properties.is_active =3D false;
-> +                                     decrement_queue_count(dqm, qpd, q);
-> +                             }
->                               break;
->                       }
->               }
-> --
-> 2.43.0
+diff --git a/drivers/gpu/drm/amd/include/kgd_pp_interface.h b/drivers/gpu/drm/amd/include/kgd_pp_interface.h
+index 75b2b52e21b4..df130c37166d 100644
+--- a/drivers/gpu/drm/amd/include/kgd_pp_interface.h
++++ b/drivers/gpu/drm/amd/include/kgd_pp_interface.h
+@@ -119,6 +119,9 @@ enum pp_clock_type {
+ 	PP_DCLK1,
+ 	PP_ISPICLK,
+ 	PP_ISPXCLK,
++	PP_NVECLK1,
++	PP_NVECLK2,
++	PP_NVECLK3,
+ 	OD_SCLK,
+ 	OD_MCLK,
+ 	OD_FCLK,
+diff --git a/drivers/gpu/drm/amd/pm/amdgpu_pm.c b/drivers/gpu/drm/amd/pm/amdgpu_pm.c
+index 65be0ccc4bf1..4a574cfb846f 100644
+--- a/drivers/gpu/drm/amd/pm/amdgpu_pm.c
++++ b/drivers/gpu/drm/amd/pm/amdgpu_pm.c
+@@ -981,6 +981,7 @@ static ssize_t amdgpu_get_pp_features(struct device *dev,
+  * pp_dpm_socclk and pp_dpm_dcefclk interfaces are only available for
+  * Vega10 and later ASICs.
+  * pp_dpm_fclk interface is only available for Vega20 and later ASICs.
++ * pp_dpm_nveclk1..3 are only available for ASICs with NVE DPM support.
+  *
+  * Reading back the files will show you the available power levels within
+  * the power state and the clock information for those levels. If deep sleep is
+@@ -1224,6 +1225,51 @@ static ssize_t amdgpu_set_pp_dpm_dclk1(struct device *dev,
+ 	return amdgpu_set_pp_dpm_clock(dev, PP_DCLK1, buf, count);
+ }
+ 
++static ssize_t amdgpu_get_pp_dpm_nveclk1(struct device *dev,
++		struct device_attribute *attr,
++		char *buf)
++{
++	return amdgpu_get_pp_dpm_clock(dev, PP_NVECLK1, buf);
++}
++
++static ssize_t amdgpu_set_pp_dpm_nveclk1(struct device *dev,
++		struct device_attribute *attr,
++		const char *buf,
++		size_t count)
++{
++	return amdgpu_set_pp_dpm_clock(dev, PP_NVECLK1, buf, count);
++}
++
++static ssize_t amdgpu_get_pp_dpm_nveclk2(struct device *dev,
++		struct device_attribute *attr,
++		char *buf)
++{
++	return amdgpu_get_pp_dpm_clock(dev, PP_NVECLK2, buf);
++}
++
++static ssize_t amdgpu_set_pp_dpm_nveclk2(struct device *dev,
++		struct device_attribute *attr,
++		const char *buf,
++		size_t count)
++{
++	return amdgpu_set_pp_dpm_clock(dev, PP_NVECLK2, buf, count);
++}
++
++static ssize_t amdgpu_get_pp_dpm_nveclk3(struct device *dev,
++		struct device_attribute *attr,
++		char *buf)
++{
++	return amdgpu_get_pp_dpm_clock(dev, PP_NVECLK3, buf);
++}
++
++static ssize_t amdgpu_set_pp_dpm_nveclk3(struct device *dev,
++		struct device_attribute *attr,
++		const char *buf,
++		size_t count)
++{
++	return amdgpu_set_pp_dpm_clock(dev, PP_NVECLK3, buf, count);
++}
++
+ static ssize_t amdgpu_get_pp_dpm_dcefclk(struct device *dev,
+ 		struct device_attribute *attr,
+ 		char *buf)
+@@ -2058,6 +2104,12 @@ static int pp_dpm_clk_default_attr_update(struct amdgpu_device *adev, struct amd
+ 		       gc_ver == IP_VERSION(11, 0, 3) ||
+ 		       gc_ver == IP_VERSION(11, 5, 1)) && adev->vcn.num_vcn_inst >= 2))
+ 			*states = ATTR_STATE_UNSUPPORTED;
++	} else if (DEVICE_ATTR_IS(pp_dpm_nveclk1) ||
++		   DEVICE_ATTR_IS(pp_dpm_nveclk2) ||
++		   DEVICE_ATTR_IS(pp_dpm_nveclk3)) {
++		if (!(mp1_ver == IP_VERSION(15, 0, 3) ||
++		      mp1_ver == IP_VERSION(15, 0, 5)))
++			*states = ATTR_STATE_UNSUPPORTED;
+ 	} else if (DEVICE_ATTR_IS(pp_dpm_pcie)) {
+ 		if (amdgpu_is_multi_aid(adev))
+ 			*states = ATTR_STATE_UNSUPPORTED;
+@@ -2625,6 +2677,12 @@ static struct amdgpu_device_attr amdgpu_device_attrs[] = {
+ 			      .attr_update = pp_dpm_clk_default_attr_update),
+ 	AMDGPU_DEVICE_ATTR_RW(pp_dpm_dclk1,				ATTR_FLAG_BASIC|ATTR_FLAG_ONEVF,
+ 			      .attr_update = pp_dpm_clk_default_attr_update),
++	AMDGPU_DEVICE_ATTR_RW(pp_dpm_nveclk1,			ATTR_FLAG_BASIC|ATTR_FLAG_ONEVF,
++			      .attr_update = pp_dpm_clk_default_attr_update),
++	AMDGPU_DEVICE_ATTR_RW(pp_dpm_nveclk2,			ATTR_FLAG_BASIC|ATTR_FLAG_ONEVF,
++			      .attr_update = pp_dpm_clk_default_attr_update),
++	AMDGPU_DEVICE_ATTR_RW(pp_dpm_nveclk3,			ATTR_FLAG_BASIC|ATTR_FLAG_ONEVF,
++			      .attr_update = pp_dpm_clk_default_attr_update),
+ 	AMDGPU_DEVICE_ATTR_RW(pp_dpm_dcefclk,				ATTR_FLAG_BASIC|ATTR_FLAG_ONEVF,
+ 			      .attr_update = pp_dpm_dcefclk_attr_update),
+ 	AMDGPU_DEVICE_ATTR_RW(pp_dpm_pcie,				ATTR_FLAG_BASIC|ATTR_FLAG_ONEVF,
+diff --git a/drivers/gpu/drm/amd/pm/inc/amdgpu_pm.h b/drivers/gpu/drm/amd/pm/inc/amdgpu_pm.h
+index c12ced32f780..1fdb60ac91b1 100644
+--- a/drivers/gpu/drm/amd/pm/inc/amdgpu_pm.h
++++ b/drivers/gpu/drm/amd/pm/inc/amdgpu_pm.h
+@@ -59,6 +59,9 @@ enum amdgpu_device_attr_id {
+ 	device_attr_id__pp_dpm_vclk1,
+ 	device_attr_id__pp_dpm_dclk,
+ 	device_attr_id__pp_dpm_dclk1,
++	device_attr_id__pp_dpm_nveclk1,
++	device_attr_id__pp_dpm_nveclk2,
++	device_attr_id__pp_dpm_nveclk3,
+ 	device_attr_id__pp_dpm_dcefclk,
+ 	device_attr_id__pp_dpm_pcie,
+ 	device_attr_id__pp_sclk_od,
+diff --git a/drivers/gpu/drm/amd/pm/swsmu/amdgpu_smu.c b/drivers/gpu/drm/amd/pm/swsmu/amdgpu_smu.c
+index 84fa03e8e220..3846cc827260 100644
+--- a/drivers/gpu/drm/amd/pm/swsmu/amdgpu_smu.c
++++ b/drivers/gpu/drm/amd/pm/swsmu/amdgpu_smu.c
+@@ -2804,6 +2804,12 @@ static int smu_force_ppclk_levels(void *handle,
+ 		clk_type = SMU_DCLK; break;
+ 	case PP_DCLK1:
+ 		clk_type = SMU_DCLK1; break;
++	case PP_NVECLK1:
++		clk_type = SMU_NVECLK1; break;
++	case PP_NVECLK2:
++		clk_type = SMU_NVECLK2; break;
++	case PP_NVECLK3:
++		clk_type = SMU_NVECLK3; break;
+ 	case OD_SCLK:
+ 		clk_type = SMU_OD_SCLK; break;
+ 	case OD_MCLK:
+@@ -3208,6 +3214,15 @@ static enum smu_clk_type smu_convert_to_smuclk(enum pp_clock_type type)
+ 	case PP_ISPXCLK:
+ 		clk_type = SMU_ISPXCLK;
+ 		break;
++	case PP_NVECLK1:
++		clk_type = SMU_NVECLK1;
++		break;
++	case PP_NVECLK2:
++		clk_type = SMU_NVECLK2;
++		break;
++	case PP_NVECLK3:
++		clk_type = SMU_NVECLK3;
++		break;
+ 	case OD_SCLK:
+ 		clk_type = SMU_OD_SCLK; break;
+ 	case OD_MCLK:
+-- 
+2.55.0.193.g27ea71069a
 
