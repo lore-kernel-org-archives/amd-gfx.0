@@ -2,45 +2,103 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6E16606A6A3
-	for <amd-gfx@archiver.kernel.org>; Fri, 18 Dec 2026 01:10:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDE51606A690
+	for <amd-gfx@archiver.kernel.org>; Fri, 18 Dec 2026 01:10:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AqcuhebK
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=OcAaO1Pq
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8A1D510F16F;
-	Fri, 18 Dec 2026 01:10:38 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 026B510EAD5;
- Fri, 18 Dec 2026 01:10:30 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 6B71261445;
- Fri, 18 Dec 2026 01:10:29 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E2721F000DD;
- Fri, 18 Dec 2026 01:10:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797556229;
- bh=5eIG9Kke2N2m0bwfhCj5M40qMrYvcGdoUXAkDxcC2h4=;
- h=From:To:Cc:Subject:Date;
- b=AqcuhebKmZJM5Ilqsq8UwdgDE8n7sd0rvPuSMqOTPa4K7kcdAvH3vz0SWdhFEW2+K
- ZFHa1BtpGG0oBBb0BF1VZCBg8qCcbcAka3KWys5PcMorVRKoB07QRzNXp96n7pwYBc
- wn+LVs7MWtKmELiKWQhcq4m0tRsZdoxEZZx1tKgLRNTZo6TmQyyG2bGXLAdnDDryET
- qD0IJvcHC3OETb3wFkkGRuGNzKrrfDnyr4n421X+zSIQkJFLEIoaG665jhGcUpcUea
- eg8LPiQ3a3i1C1GvFTS+DPqwDdqY/LtDlJl7kvoTm7Q02ZVuZPQQO5HpubOwO9zaDd
- nn7hPisfv0pOw==
-From: Sasha Levin <sashal@kernel.org>
-To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
- Alex Deucher <alexander.deucher@amd.com>,
- =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>
-Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- Rodrigo Siqueira <siqueira@igalia.com>, Alan Liu <HaoPing.Liu@amd.com>
-Subject: [PATCH] drm/amd/display: Embed the DP test timing in the connector
-Date: Thu, 17 Dec 2026 20:10:27 -0500
-Message-ID: <20261218011027.1679037-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
+	by gabe.freedesktop.org (Postfix) with ESMTP id 778E610F16E;
+	Fri, 18 Dec 2026 01:10:52 +0000 (UTC)
+Received: from SN4PR2101CU001.outbound.protection.outlook.com
+ (mail-southcentralusazon11012018.outbound.protection.outlook.com
+ [40.93.195.18])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 816BC10EB0A
+ for <amd-gfx@lists.freedesktop.org>; Fri, 18 Dec 2026 01:10:46 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=flNTaKkgJLJpHVM71FrbDc989RnZPoyVbF1LfykfrrdST366YkohZWit1/lgEvh/7VDjvS3kJjFWkOjsYbEPG/THRPUGCIXxdhIjhhOudmduvWAV5cHONL99AiSGDZZMY03rUSbyvsadopLodD4FjQwnTwOhUybGREEXiUvFiZ6pgzDBI4uWRoJ5q2Fikoug4WB77y2ZeabAR1Mf2C2lx2m5fpY/Jd9y/mynsP1Lbz6ImmCAXGDENVV8rWUlzL+DfgwiBYsFQ8Se2LVAk7FNW/F9eybMM6VfuhRGUbWboZLegiFdvjVDf02l+XP6b3UycDzihd4wJX0RNX/KnrWiRw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=dmCiieORgE3MXHbYQ7pmBvEwrNM5HfLEHl07tiFDTMs=;
+ b=ZdvnrBSjAylS/GacBySYvXX4JSfkzZZuUggACnNsDwsBqrJWIHQXpWBjfxx09IDJPZCAgTQpUmarW7m5cEpYpDoIuAcO46SUG4BCVdiRrkPiPTM07BfTZQ3SNmO6ujKwdv47mFn7e7OaW5+BbZUD+IwSG0AKoH8nMCXsEtQ874R8czdtSdpfeIT2ETadS/2fkHqfajbYlQbzEhaN5XPzdCWPw6TYjiFr5ZMZbwd0IA2Q7LzXv0xk03EkbhY4HigXuQobrOKMovP3mhewAlF9Ow2cPjiZIc9BZQPeDt5SjTUlSr9iRHw4/vOHTuQO+yuYTv7e05Za0860H35aZv+0eQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=dmCiieORgE3MXHbYQ7pmBvEwrNM5HfLEHl07tiFDTMs=;
+ b=OcAaO1Pqk11XXWZ9lYGjWodSICQDF+gZ1scs40A+33PyFf6lUK9BFjcPgZhBDjmBcmGnun4wFNLqWF4C4X9TZq/raQoXgJBp3WokA5mWBfqdn4gVREVhyVuMoFe824ReXR+0IL2h2bgmFd4V1QuyT5wKqvhhvhlWkc900CXbrT4=
+Received: from MN2PR20CA0053.namprd20.prod.outlook.com (2603:10b6:208:235::22)
+ by PH0PR12MB7094.namprd12.prod.outlook.com (2603:10b6:510:21d::18)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Fri, 18 Dec
+ 2026 01:10:41 +0000
+Received: from BN7PEPF000000A0.namprd04.prod.outlook.com
+ (2603:10b6:208:235:cafe::7f) by MN2PR20CA0053.outlook.office365.com
+ (2603:10b6:208:235::22) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Fri,
+ 18 Dec 2026 01:10:40 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com;
+ dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
+Received: from satlexmb09.amd.com (165.204.84.17) by
+ BN7PEPF000000A0.mail.protection.outlook.com (10.167.248.152) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Fri, 18 Dec 2026 01:10:40 +0000
+Received: from ruijing-dev0.amd.com (10.180.168.240) by satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 17 Dec
+ 2026 19:10:40 -0600
+From: Ruijing Dong <ruijing.dong@amd.com>
+To: <Pratik.Vishwakarma@amd.com>
+CC: <amd-gfx@lists.freedesktop.org>, <Christian.Koenig@amd.com>,
+ <Alexander.Deucher@amd.com>, <Leo.Liu@amd.com>, <Boyuan.Zhang@amd.com>,
+ <David.Wu3@amd.com>, <Benjamin.Cheng@amd.com>, <Yinjie.Yao@amd.com>,
+ <Suresh.Guttula@amd.com>, <Lijo.Lazar@amd.com>
+Subject: Re: [PATCH v13 02/10] drm/amd/pm: add NVE slice power control
+Date: Thu, 17 Dec 2026 20:10:25 -0500
+Message-ID: <20261218011025.2653077-1-ruijing.dong@amd.com>
+X-Mailer: git-send-email 2.55.0.193.g27ea71069a
+In-Reply-To: <CYXPR12MB9443F8A494E8B118D5413889805D2@CYXPR12MB9443.namprd12.prod.outlook.com>
+References: <20261217035138.1031171-1-ruijing.dong@amd.com>
+ <20261217035138.1031171-3-ruijing.dong@amd.com>
+ <CYXPR12MB9443F8A494E8B118D5413889805D2@CYXPR12MB9443.namprd12.prod.outlook.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb09.amd.com
+ (10.181.42.218)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BN7PEPF000000A0:EE_|PH0PR12MB7094:EE_
+X-MS-Office365-Filtering-Correlation-Id: 4d955edf-5b1a-43c1-3a74-08df5ca3bbac
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|376014|82310400026|23010399003|36860700016|1800799024|11063799006|5023799004|4143699003|56012099006|261009223027099003|6133799003|22082099003|18002099003|261022105027099003|261021121427099003|261026140227099003|261026121527099003|261102123227099003|261028144727099003|261022075727099003|10067099003;
+X-Microsoft-Antispam-Message-Info: H8RJy+dsBluaLfCtWRql8yIa6PG082duKsT7LyncLKgVBE3rM1dnuAtmAQyVRgE+4tJHw97hlEFTyr5HkmrCEFlnVLdrSwLi047u2Z32jmkrQ5cdp/+m57Jlu984UO0vC7MJfO1sA+drxPCAZtHkzQIYjVxC49dgUZpzETZ/0onhS1nBRUNvyNYPCxm/dyCeVee/XQIUC7v6RfcVDu0vB3EjbRW7HokD43nzAyxYuXeM9bFV1N3INrOYu2PfmUu+xqvVDeGsZNLPpomQsu4stWLP97C4+CvMwT74VDLKCKkJ6qEXsEzQhLBCZ110frNFB1JV6LMJAPQUAlC/hxC3xkGmAdribQJ1L7sGUDTgAxNqVWHi3gS3wXHaUHgNMYeyhEHbbn+KRB0aUjZ6yjAfERyn/yr4CpxUmjkmuVzfF65QKHTIniNd9qPYu5Vsmzmt+jaKBAIPliR64xsNSRlM9ZHBJKbXumDivDsa+FYYB18Heq1Nrc4Qa4Gu7re3ouoQf4qbidWRpc/+Hi3qQQoWUnCWTWww0jtaki0xMkk0oXU1zc9ysVOGNeAaeR65cZ4nUTD1TVqmt4qQmv/cCRo467WdHJaEa+I+c9U1L5m/BxaKBj6SQyWH7+qNymEbk01psalVY2qGfuK1aIXKD46y0wZwu7ZH2ftvxpKIMab55fMgOHwhMwC445w0L4/CI+vH2ZAqIXPBTK8/rVvQGeSHMA==
+X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:satlexmb09.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
+ SFS:(13230040)(376014)(82310400026)(23010399003)(36860700016)(1800799024)(11063799006)(5023799004)(4143699003)(56012099006)(261009223027099003)(6133799003)(22082099003)(18002099003)(261022105027099003)(261021121427099003)(261026140227099003)(261026121527099003)(261102123227099003)(261028144727099003)(261022075727099003)(10067099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: Eefc6FKWcW+QI9Kt+4cmTpRpkxrhFK9k4tmu9iwzZ2bsQ78e02fwbY1VBLb7XwaoF+Ii6fCXpoq2hToLrfOYKhzqM0QmFiPa2VwtHPc/rpWMrI3eD2kFiIJ2Md3g2o2fwVUgHCjKgo2+DBIlHuXUlFCeTTnqkRHvBlBajTgswBenfF/QiW8WxFu9jToFOtVbMm65r/tENvQ49fiVbKeoicEwE9mgSkqJv4m6x8CdX3rXvTpHSckGEx5t6ztfJOs3FQbQLeG62XMbk9HQJuWmTdktsCEp7i8BK+uD41YtM2PMyJQY2xr7GqldMJ0OuHgWq3XFZ3YrE86UJIolkC0po10LV3EhMfOjg/GWAExt57fluA5svfdUwv+HVIxLCFnEItQii0Q/l5af5ytF2N/GTitzLnZxje1zEkVqoVnRAEb713ua2ABXSPGF+do+G2HL
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 01:10:40.7516 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4d955edf-5b1a-43c1-3a74-08df5ca3bbac
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
+ Helo=[satlexmb09.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: BN7PEPF000000A0.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR12MB7094
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,277 +109,177 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When a DP automated test request changes the colour depth or pixel
-encoding, dm_helpers_dp_handle_test_pattern_request() sets
-aconnector->timing_changed and copies the new timing to
-aconnector->timing_requested. While timing_changed is set,
-create_stream_for_sink() replaces the timing of every stream it builds
-for the connector with *timing_requested.
+Hi Pratik,
 
-timing_requested is allocated when the connector adopts a sink and freed
-in amdgpu_dm_update_connector_after_detect() when the sink goes away,
-but timing_changed is cleared only by the HPD long pulse handler,
-handle_hpd_irq_helper(). When the sink goes away another way, as in the
-HPD RX handler after a branch device reports that its downstream sink
-was unplugged, or through the trigger_hotplug debugfs file, the flag
-stays set over a NULL pointer. The next time a stream is built for the
-connector, for instance when user space sets a mode on it,
-create_stream_for_sink() dereferences that NULL pointer. If such a path
-detects a sink again before that, a zeroed buffer is allocated, and
-until the next long pulse or the next test request that changes the
-timing, every stream built for the new sink gets an all-zero timing in
-place of the timing of its mode. A failed allocation leads to the same
-NULL dereference, as the helper sets timing_changed whether or not the
-buffer exists.
+Thanks for the review. Answers inline.
 
-The buffer is written under dc_lock, but the HPD RX handler frees it
-after dropping dc_lock, so the offload work handling a test request can
-find the pointer set and then write to the buffer after it was freed.
-amdgpu_dm_connector_destroy() does not free the buffer either, so it
-leaks for every connector that still holds one when the driver is
-unbound.
+On 2026-12-17 09:22, Vishwakarma, Pratik wrote:
+> > +	} else if (DEVICE_ATTR_IS(pp_dpm_nveclk1) ||
+> > +		   DEVICE_ATTR_IS(pp_dpm_nveclk2) ||
+> > +		   DEVICE_ATTR_IS(pp_dpm_nveclk3)) {
+> > +		if (mp1_ver != IP_VERSION(15, 0, 3) &&
+> > +		    mp1_ver != IP_VERSION(15, 0, 5))
+> Positive checks with single inversion like above cases please
 
-Embed the timing in struct amdgpu_dm_connector, so that it needs no
-allocation and lives as long as the connector, and clear timing_changed
-where the timing used to be freed. Adapt the KUnit tests to the embedded
-timing and drop the one for a missing buffer, which can no longer occur.
+Will change in v14.
 
-Found while reviewing a fix for a report from slockdep.
+> > +	scoped_guard(mutex, &smu->nve_slices.lock)
+> > +		smu->nve_slices.on = 0;
+> nve_slices.on = 0 should already be handled by memset in sw_init. Are you seeing this differently in any case?
 
-Fixes: 028c4ccfb812 ("drm/amd/display: force connector state when bpc changes during compliance")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h |  2 +-
- .../display/amdgpu_dm/amdgpu_dm_connector.c   | 15 ++------
- .../amd/display/amdgpu_dm/amdgpu_dm_helpers.c |  6 +---
- .../tests/amdgpu_dm_connector_test.c          | 19 +++--------
- .../amdgpu_dm/tests/amdgpu_dm_helpers_test.c  | 34 ++-----------------
- 5 files changed, 11 insertions(+), 65 deletions(-)
+No. After probe, hw_init runs again without sw_init only in smu_reset()
+and in the SR-IOV VF reset. NVE is not used on a VF, and smu_reset() runs
+hw_fini first, which turns the slices off, so on is already 0. Will drop
+it in v14.
 
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
-index a86806abcfe6c..ec62aa5617333 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
-@@ -963,7 +963,7 @@ struct amdgpu_dm_connector {
- 
- 	/* Automated testing */
- 	bool timing_changed;
--	struct dc_crtc_timing *timing_requested;
-+	struct dc_crtc_timing timing_requested;
- 
- 	/* Adaptive Sync */
- 	bool pack_sdp_v1_3;
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-index 14de70c5b6a58..a77436c6029ef 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-@@ -669,14 +669,6 @@ void amdgpu_dm_update_connector_after_detect(
- 						  connector->display_info.source_physical_address);
- 		}
- 
--		if (!aconnector->timing_requested) {
--			aconnector->timing_requested =
--				kzalloc_obj(struct dc_crtc_timing);
--			if (!aconnector->timing_requested)
--				drm_err(dev,
--					"failed to create aconnector->requested_timing\n");
--		}
--
- 		amdgpu_dm_update_freesync_caps(connector, aconnector->drm_edid, true);
- 		amdgpu_dm_update_connector_ext_caps(aconnector);
- 		amdgpu_dm_set_panel_type(aconnector);
-@@ -695,8 +687,7 @@ void amdgpu_dm_update_connector_after_detect(
- 		aconnector->dc_sink = NULL;
- 		drm_edid_free(aconnector->drm_edid);
- 		aconnector->drm_edid = NULL;
--		kfree(aconnector->timing_requested);
--		aconnector->timing_requested = NULL;
-+		aconnector->timing_changed = false;
- 		/* Set CP to DESIRED if it was ENABLED, so we can re-enable it again on hotplug */
- 		if (connector->state->content_protection == DRM_MODE_CONTENT_PROTECTION_ENABLED)
- 			connector->state->content_protection = DRM_MODE_CONTENT_PROTECTION_DESIRED;
-@@ -1732,8 +1723,8 @@ create_stream_for_sink(struct drm_connector *connector,
- 		drm_dbg(aconnector->base.dev,
- 			"overriding timing for automated test, bpc %d, changing to %d\n",
- 			stream->timing.display_color_depth,
--			aconnector->timing_requested->display_color_depth);
--		stream->timing = *aconnector->timing_requested;
-+			aconnector->timing_requested.display_color_depth);
-+		stream->timing = aconnector->timing_requested;
- 	}
- 
- #if defined(CONFIG_DRM_AMD_DC_FP)
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_helpers.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_helpers.c
-index 2bab812dd0bc9..dabc42a3f40b9 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_helpers.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_helpers.c
-@@ -1701,11 +1701,7 @@ bool dm_helpers_dp_handle_test_pattern_request(
- 
- 		aconnector->timing_changed = true;
- 		/* store current timing */
--		if (aconnector->timing_requested)
--			*aconnector->timing_requested = pipe_ctx->stream->timing;
--		else
--			drm_err(dev, "timing storage failed\n");
--
-+		aconnector->timing_requested = pipe_ctx->stream->timing;
- 	}
- 
- 	pipe_ctx->stream->test_pattern.type = test_pattern;
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_connector_test.c b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_connector_test.c
-index 98a6940c0d32e..35b88e303670f 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_connector_test.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_connector_test.c
-@@ -4538,17 +4538,14 @@ static void dm_test_create_stream_scaled_keeps_refresh(struct kunit *test)
- static void dm_test_create_stream_timing_override(struct kunit *test)
- {
- 	struct dm_test_stream_ctx *ctx = dm_test_stream_ctx_alloc(test);
--	struct dc_crtc_timing *timing;
-+	struct dc_crtc_timing *timing = &ctx->aconnector->timing_requested;
- 	struct dc_stream_state *stream;
- 
--	timing = kunit_kzalloc(test, sizeof(*timing), GFP_KERNEL);
--	KUNIT_ASSERT_NOT_NULL(test, timing);
- 	timing->h_addressable = 1280;
- 	timing->v_addressable = 720;
- 	timing->display_color_depth = COLOR_DEPTH_101010;
- 
- 	ctx->aconnector->timing_changed = true;
--	ctx->aconnector->timing_requested = timing;
- 
- 	stream = create_stream_for_sink(&ctx->aconnector->base, ctx->mode,
- 					ctx->dm_state, NULL, 8,
-@@ -8280,7 +8277,7 @@ static void dm_test_update_after_detect_mst_sink(struct kunit *test)
-  * @test: The KUnit test context
-  *
-  * A freshly detected DisplayPort sink carrying EDID is adopted: the connector
-- * takes the sink, allocates a drm_edid and a requested-timing structure.
-+ * takes the sink and allocates a drm_edid.
-  */
- static void dm_test_update_after_detect_connect_edid(struct kunit *test)
- {
-@@ -8298,12 +8295,9 @@ static void dm_test_update_after_detect_connect_edid(struct kunit *test)
- 	amdgpu_dm_update_connector_after_detect(ctx->aconnector);
- 
- 	KUNIT_EXPECT_PTR_EQ(test, ctx->aconnector->dc_sink, sink);
--	KUNIT_EXPECT_NOT_NULL(test, ctx->aconnector->timing_requested);
- 
- 	drm_edid_free(ctx->aconnector->drm_edid);
- 	ctx->aconnector->drm_edid = NULL;
--	kfree(ctx->aconnector->timing_requested);
--	ctx->aconnector->timing_requested = NULL;
- }
- 
- /**
-@@ -8336,9 +8330,6 @@ static void dm_test_update_after_detect_replace_no_edid(struct kunit *test)
- 	KUNIT_EXPECT_PTR_EQ(test, ctx->aconnector->dc_sink, new_sink);
- 	KUNIT_EXPECT_EQ(test, (int)new_sink->sink_signal,
- 			(int)SIGNAL_TYPE_HDMI_FRL);
--
--	kfree(ctx->aconnector->timing_requested);
--	ctx->aconnector->timing_requested = NULL;
- }
- 
- /**
-@@ -8353,15 +8344,13 @@ static void dm_test_update_after_detect_disconnect(struct kunit *test)
- 	struct dm_test_uad_ctx *ctx =
- 		dm_test_uad_ctx_alloc(test, DRM_MODE_CONNECTOR_HDMIA);
- 	struct dc_sink *old_sink = dm_test_uad_owned_sink();
--	struct dc_crtc_timing *timing = kzalloc_obj(*timing);
- 	struct drm_connector_state *conn_state;
- 
- 	KUNIT_ASSERT_NOT_NULL(test, old_sink);
--	KUNIT_ASSERT_NOT_NULL(test, timing);
- 
- 	mutex_init(&ctx->adev->dm.audio_lock);
- 	ctx->aconnector->dc_sink = old_sink;
--	ctx->aconnector->timing_requested = timing;
-+	ctx->aconnector->timing_changed = true;
- 	ctx->aconnector->num_modes = 3;
- 	ctx->aconnector->audio_inst = 5;
- 	ctx->link->local_sink = NULL;
-@@ -8376,7 +8365,7 @@ static void dm_test_update_after_detect_disconnect(struct kunit *test)
- 	amdgpu_dm_update_connector_after_detect(ctx->aconnector);
- 
- 	KUNIT_EXPECT_NULL(test, ctx->aconnector->dc_sink);
--	KUNIT_EXPECT_NULL(test, ctx->aconnector->timing_requested);
-+	KUNIT_EXPECT_FALSE(test, ctx->aconnector->timing_changed);
- 	KUNIT_EXPECT_EQ(test, ctx->aconnector->num_modes, 0);
- 	KUNIT_EXPECT_EQ(test, ctx->aconnector->audio_inst, -1);
- 	KUNIT_EXPECT_EQ(test,
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_helpers_test.c b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_helpers_test.c
-index eb41a33a552ce..3f0d217c4e4bc 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_helpers_test.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_helpers_test.c
-@@ -4747,11 +4747,8 @@ static void dm_test_dp_handle_test_pattern_timing_change(struct kunit *test)
- 		{ 3, 2, COLOR_DEPTH_121212, PIXEL_ENCODING_YCBCR444 },
- 	};
- 	struct dm_test_pattern_fixture fixture = dm_test_setup_pattern(test);
--	struct dc_crtc_timing requested = {0};
- 	unsigned int i;
- 
--	fixture.aconnector->timing_requested = &requested;
--
- 	for (i = 0; i < ARRAY_SIZE(cases); i++) {
- 		union link_test_pattern test_pattern = {0};
- 		union test_misc test_params = {0};
-@@ -4771,38 +4768,12 @@ static void dm_test_dp_handle_test_pattern_timing_change(struct kunit *test)
- 				    (int)cases[i].encoding, "format %u", cases[i].clr_format);
- 		KUNIT_EXPECT_EQ(test, dm_test_pattern.dsc_config_calls, 1U);
- 		KUNIT_EXPECT_TRUE(test, fixture.aconnector->timing_changed);
--		KUNIT_EXPECT_EQ(test, (int)requested.display_color_depth,
-+		KUNIT_EXPECT_EQ(test,
-+				(int)fixture.aconnector->timing_requested.display_color_depth,
- 				(int)cases[i].depth);
- 	}
- }
- 
--/**
-- * dm_test_dp_handle_test_pattern_no_timing_storage - Test the missing storage path
-- * @test: The KUnit test context
-- *
-- * Without a timing_requested buffer the helper still reprograms the timing but
-- * reports that it could not store it.
-- */
--static void dm_test_dp_handle_test_pattern_no_timing_storage(struct kunit *test)
--{
--	struct dm_test_pattern_fixture fixture = dm_test_setup_pattern(test);
--	union link_test_pattern test_pattern = {0};
--	union test_misc test_params = {0};
--
--	fixture.aconnector->timing_requested = NULL;
--	fixture.stream->timing.display_color_depth = COLOR_DEPTH_888;
--
--	/* 6 bpc differs from the current 8 bpc timing */
--	test_params.bits.BPC = 0;
--
--	dm_helpers_dp_handle_test_pattern_request(fixture.ctx, fixture.link,
--						  test_pattern, test_params);
--
--	KUNIT_EXPECT_EQ(test, (int)fixture.stream->timing.display_color_depth,
--			(int)COLOR_DEPTH_666);
--	KUNIT_EXPECT_TRUE(test, fixture.aconnector->timing_changed);
--}
--
- /**
-  * dm_test_read_local_edid_i2c_no_response - Test the I2C DDC path with no sink
-  * @test: The KUnit test context
-@@ -5089,7 +5060,6 @@ static struct kunit_case amdgpu_dm_helpers_test_cases[] = {
- 	KUNIT_CASE(dm_test_dp_handle_test_pattern_patterns),
- 	KUNIT_CASE(dm_test_dp_handle_test_pattern_color_spaces),
- 	KUNIT_CASE(dm_test_dp_handle_test_pattern_timing_change),
--	KUNIT_CASE(dm_test_dp_handle_test_pattern_no_timing_storage),
- 	/* dm_helpers_submit_i2c_over_aux */
- 	KUNIT_CASE(dm_test_submit_i2c_over_aux_unimplemented),
- 	/* dm_helpers_allocate_gpu_mem / dm_helpers_free_gpu_mem */
--- 
-2.53.0
+> > +	scoped_guard(mutex, &nve->lock) {
+> > +		if (nve->on) {
+> > +			dev_warn(adev->dev, "NVE slices 0x%x on at hw_fini\n",
+> > +				 nve->on);
+> > +			smu_set_nve_slices_internal(smu, nve->on, false, false);
+> > +		}
+> > +		adev->pm.dpm_enabled = false;
+> Why should dpm_enabled depend on nve->lock? What happens for cases
+> without any NVE block?
 
+dpm_enabled does not depend on the lock: the block always runs, the mutex
+is initialized for every SMU in smu_sw_init(), and without NVE nve->on is
+0, so the block only clears dpm_enabled, as before.
+It was moved under the lock in v13 for a Sashiko report: a clock level
+write that starts just before a GPU reset waits for the lock, and then
+sends soft min/max messages while smu_suspend() cleans up. I agree that
+case is not practical: the write sends nothing for a slice that is off,
+so both slice turn-offs must also fail, first in the NVE block suspend
+and then in smu_suspend().
+Will move dpm_enabled back to its original place in v14, and drop the
+two dpm_enabled checks that v13 added under the lock.
+
+> > +			/* Not on S0ix: the NVE block keeps its slice mask over S0ix. */
+> > +			if (!adev->in_s0ix)
+> > +				smu_set_nve_slices_internal(smu, nve->on,
+> > +							    false, false);
+> > +		}
+> > +		adev->pm.dpm_enabled = false;
+> Same as above for dpm_enabled
+
+Same.
+
+> > +	if (!adev->in_s0ix) {
+> > +		scoped_guard(mutex, &smu->nve_slices.lock)
+> > +			smu->nve_slices.on = 0;
+> Just for my understanding, is the !s0ix check for covering reset path?
+> What should be the value for S4 state transition?
+
+It covers every resume except S0ix: S3, S4, runtime PM and GPU reset.
+The slices are off at that point, so the mask goes to 0, and the NVE
+block turns its slices on again in its own resume. For S4 the mask is 0
+after thaw and after restore. On S0ix smu_suspend() does not turn the
+slices off, so the mask stays.
+
+> > +{
+> > +	const struct pptable_funcs *funcs = smu->ppt_funcs;
+> > +	uint32_t lowest;
+> > +	int ret;
+> > +
+> > +	lockdep_assert_held(&smu->nve_slices.lock);
+> Capture this requirement in function declaration please
+
+Will do: the three helpers in amdgpu_smu.c that need the lock get
+"Caller holds nve_slices.lock." in their comments, and
+smu_nve_apply_soft_freq() also gets lockdep_assert_held().
+
+> > +		return smu_nve_set_soft_freq(smu, slice, nve->soft_min_mhz[slice],
+> > +					     nve->soft_max_mhz[slice]);
+> > +
+> > +	return smu_nve_set_soft_freq(smu, slice, table->dpm_levels[0].value,
+> > +				     table->dpm_levels[table->count - 1].value);
+> nve_slices.lock is not held here.Better to capture requirement in function declaration
+
+It is held: all three callers take it before they call this function
+(the clock level write, the limit reset and the slice turn-on). The
+comment and lockdep_assert_held() from above will make this visible.
+
+> > +
+> > +	if (!smu->ppt_funcs || !smu->ppt_funcs->set_nve_soft_min ||
+> > +	    !smu->ppt_funcs->set_nve_soft_max)
+> > +		return -EOPNOTSUPP;
+> > +
+> > +	guard(mutex)(&nve->lock);
+> Which values does nve->lock guard? Would it be better to take this lock
+> only in smu_v15_0.c nve calls?
+
+What it guards: all fields of struct smu_nve_slices (slice mask, clock
+table, start clocks and user limits). It also keeps each group of NVE
+messages together, for example soft min, max, min.
+
+Why it is needed: two kinds of code change this data. Sysfs writes and
+the NVE block hold pm.mutex. GPU reset, suspend and resume do not. For
+example, during a GPU reset smu_resume() rebuilds the NVE clock table.
+If a clock level write runs at the same time, it can read a half-built
+table and send 0 MHz to PMFW. The lock makes the write wait until the
+table is complete. Sashiko reported this in v9 and v10.
+
+Why not pm.mutex: pm.mutex is already held when smu_reset() calls
+hw_fini and hw_init, so taking it there again would deadlock.
+
+Why not in smu_v15_0.c: those functions send one message each. The lock
+must cover the whole step: check the slice, read the table, send the
+messages and update the cache.
+
+Reset and S4: the lock order is always pm.mutex, then this lock, then
+the SMU message lock, and nothing under this lock waits for a reset.
+So reset and S4 cannot deadlock on it.
+
+> > +	min_mhz = dpm_table->dpm_levels[min_level].value;
+> > +	max_mhz = dpm_table->dpm_levels[max_level].value;
+> > +
+> > +	if (nve->on & BIT(slice)) {
+> > +		ret = smu_nve_set_soft_freq(smu, slice, min_mhz, max_mhz);
+> you can send nve->soft_min_mhz[slice], nve->soft_max_mhz[slice] to
+> smu_nve_set_soft_freq and move the lock inside smu file
+
+The write keeps the old limits in the cache until PMFW accepts the new
+ones, so a failure can send the old limits again. The lock has to cover
+the slice check, the messages and the cache update together.
+
+> > +		if (!nve->soft_max_mhz[i])
+> > +			continue;
+> > +		nve->soft_min_mhz[i] = 0;
+> > +		nve->soft_max_mhz[i] = 0;
+> > +		if (smu->adev->pm.dpm_enabled && (nve->on & BIT(i)) &&
+> > +		    smu_nve_apply_soft_freq(smu, i))
+> Same here. You can take the lock inside smu_nve_apply_soft_freq. That
+> should simplify your locking and make it easier to scale for future IPs
+
+smu_nve_apply_soft_freq() also runs inside the slice turn-on, which holds
+the lock for the whole sequence, so it cannot take it again. A new SMU
+needs no new lock: it adds the three hooks, and fills its NVE table under
+nve_slices.lock, as smu_v15_0_init_nve_slices() does.
+
+> > +	if (clk_type >= SMU_NVECLK1 && clk_type <= SMU_NVECLK3) {
+> > +		guard(mutex)(&smu->nve_slices.lock);
+> > +		return smu->ppt_funcs->emit_clk_levels(smu, clk_type, buf, offset);
+> This is just a write to sysfs. Why is lock required here? Even if we
+> print some older values, it should be fine.
+
+Agreed. Will drop it in v14.
+
+> > +	dev_dbg(smu->adev->dev, "TurnOnNve slices 0x%x PMFW clocks %u/%u/%u MHz\n",
+> > +		mask, arg[0], arg[1], arg[2]);
+> > +	return smu_cmn_send_smc_msg_with_params(smu, SMU_MSG_TurnOnNve, arg,
+> /nit/SMU_MSG_TurnOnNve is just defined with __SMU_DUMMY_MAP(TurnOnNve),
+> it gets plumbed to PP layer in later patch. Suggest to re-order this
+> patch after it is plumbed to PPSMC layer
+
+Nothing sends these messages before the next patch sets the
+dpm_set_nve_slices hook, so each patch builds and works on its own.
+
+Thanks,
+Ruijing
