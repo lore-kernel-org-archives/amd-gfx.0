@@ -2,48 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5ED1606A32D
-	for <amd-gfx@archiver.kernel.org>; Fri, 18 Dec 2026 13:17:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B2F0606A32D
+	for <amd-gfx@archiver.kernel.org>; Fri, 18 Dec 2026 13:17:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Whzma1J4
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NkCf9Mdn
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 479C31136C1;
-	Fri, 18 Dec 2026 13:17:10 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E65C51136C1;
- Fri, 18 Dec 2026 13:17:04 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 91C881136BC;
+	Fri, 18 Dec 2026 13:17:15 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 267F310E700;
+ Fri, 18 Dec 2026 13:17:07 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 774F341901;
- Fri, 18 Dec 2026 13:17:04 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E0F41F000DB;
- Fri, 18 Dec 2026 13:17:03 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 755C760232;
+ Fri, 18 Dec 2026 13:17:06 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C0F431F000DE;
+ Fri, 18 Dec 2026 13:17:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797599824;
- bh=oeNBB4d6vsrR36ux4UES0dIVxb9km68xxrjprVSfXlo=;
+ s=k20260515; t=1797599826;
+ bh=zCw45li5VgZE1372UjxGfrxNPZOu8NXvezFAQgmKztY=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=Whzma1J4VbPPmipJRdrchUNl5q8sms+KqY698Vk6JYuCXWBbownFWrxmaltH5wcXg
- 1UXYnUpQMxl7ok3Pa34w9h0wynO0wzD1dCGWsz57+CxL266v+fgTECgiD4oLKdoxHE
- X4Y5iS+bIvWEIFnZKYZIKR681gr2Z787HcE8buGOI78HnwYGX7j+nbX5gepzP1Y2DS
- 9E/pQbwfU7IPgYZGA97MWlISwsI/BJODFfdneqteza1GRqySvlcumEwDOGOb8cbNZn
- 9i4M+Du1MBbRiW2+NxNow5Y4DoB1w5y10seLnXg+wI1mIajl/FnJ3jinUmtrNrBVtf
- S0H4Rv4MC82wQ==
+ b=NkCf9MdnvAtROkuqJgminxHkolWkux1/xFWiB6acCbfVdROqGsAwIp3wbmJ0aG1SG
+ wLQIHwtD0l2fzSoUmPfS3vPIEB4lZ5SjteeQ7jyu7tOzaa/7Y4DdM8HSNs8kaKL+8F
+ G1adyljGRgsEKGyvB0KiBKHrCwXh/Mvg1hTQLrGTD2N4Jk8wvQ6mxD5FUWOPWY/UXQ
+ k916rw6z4U2SqwfgsmRNViAsRwh4mW25tiAT8XG3GHFR/WBWitMU+UvPGfIb2+4qzB
+ 2iu48f4CaJ8LUtZQXGQENz+3UIVhCZAR1chRWOZSLdOye32yKLfY5OCjoj/xnbACSJ
+ WAtRaDpAHPHZg==
 From: Sasha Levin <sashal@kernel.org>
-To: =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-Cc: Alex Deucher <alexander.deucher@amd.com>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, amd-gfx@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org,
- Srinivasan Shanmugam <srinivasan.shanmugam@amd.com>
-Subject: Re: [PATCH] drm/amdgpu: release the isolation reference taken by
- begin_use
-Date: Fri, 18 Dec 2026 08:17:02 -0500
-Message-ID: <20261218131702.2915862-1-sashal@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org
+Subject: Re: [PATCH] drm/amdgpu: release the reset lock when PCI error
+ recovery fails
+Date: Fri, 18 Dec 2026 08:17:04 -0500
+Message-ID: <20261218131704.2915898-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <7e2ee444-5450-4f31-808b-710f974e37bc@amd.com>
-References: <20261218011024.1678754-1-sashal@kernel.org>
- <7e2ee444-5450-4f31-808b-710f974e37bc@amd.com>
+In-Reply-To: <sashiko-outbox-276512@kernel.org>
+References: <20261218011022.1678642-1-sashal@kernel.org>
+ <sashiko-outbox-276512@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -62,18 +59,24 @@ X-Spam-Status: No, score=-10.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 18, 2026 at 10:57:07AM +0100, Christian König wrote:
-> At least the last time I looked the enforce_isolation sysfs file made
-> sure that this couldn't happen by stopping the gfx and compute
-> schedulers for changing anything.
+On Fri, Dec 18, 2026 at 01:23:43AM +0000, sashiko-bot@kernel.org wrote:
+> Does this compile?  struct amdgpu_pcie_reset_ctx in
+> drivers/gpu/drm/amd/amdgpu/amdgpu.h has no reset_prepared member, and
+> these two lines are the only references to it in the tree.
 >
-> So all of that here shouldn't be necessary.
+> Even with the field added, the pci_channel_io_frozen branch never sets
+> reset_prepared, and neither the failure path in amdgpu_pci_slot_reset()
+> nor amdgpu_pci_resume() clears it.  If reset_prepared is set on frozen
+> without being cleared when slot_reset() fails and unlocks,
+> pcie_do_recovery() subsequently calls error_detected() with
+> pci_channel_io_perm_failure and would double-unlock
+> adev->reset_domain->sem.
 
-I don't see that in the current code. amdgpu_gfx_set_enforce_isolation()
-only updates the setting under the mutex and tells MES; it doesn't stop
-the gfx or compute schedulers, in mainline or in linux-next. So if the
-setting changes while a submission is between ring alloc and commit, the
-begin_use hook sees the old value and the end_use hook sees the new one.
+reset_prepared came in with b9d588a01e5d ("drm/amdgpu: skip PCI slot
+reset and resume if the device was not prepared"), which is in v7.4-rc7
+and has been in linux-next since next-20261210. The frozen case sets it
+after taking the lock, and the slot_reset() failure path and resume()
+both clear it when they drop the lock, so there's no double unlock.
 
 -- 
 Thanks,
