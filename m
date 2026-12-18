@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A33E8606A32D
-	for <amd-gfx@archiver.kernel.org>; Fri, 18 Dec 2026 18:42:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E03FA606A339
+	for <amd-gfx@archiver.kernel.org>; Fri, 18 Dec 2026 18:44:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i8r8ietK
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=el3wIfMt
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3BEEF10E758;
-	Fri, 18 Dec 2026 18:42:17 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6F4EC10E758
- for <amd-gfx@lists.freedesktop.org>; Fri, 18 Dec 2026 18:42:11 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7C03E1139E0;
+	Fri, 18 Dec 2026 18:44:13 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 05FB21139E0
+ for <amd-gfx@lists.freedesktop.org>; Fri, 18 Dec 2026 18:44:07 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 1689E40622;
- Fri, 18 Dec 2026 18:42:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB2131F000D9;
- Fri, 18 Dec 2026 18:42:10 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 3A21761F6C;
+ Fri, 18 Dec 2026 18:44:06 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CBE821F000DA;
+ Fri, 18 Dec 2026 18:44:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797619331;
- bh=Y0D/Zh/4yFFvkbBolAnj0jlkO5YxRTlZW+j0MkY2Gwo=;
+ s=k20260515; t=1797619445;
+ bh=O0/iNdIZCMdL8p3yWXmmknbaAPMc5JBMx1mg+lPwK/8=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=i8r8ietK5CYTxNJRPuBxspqD4sdboCcLbi8z17A+8CR7T6V4CXEvnfeRNVDIgXvrL
- eFmFWZWP6eb1sHrwsJx+7cfIe93iAmDucJDzGpOBTWYSo1VaVt8oZx0lZSBRyv04Nr
- j2YUG3CGdMb2QT98PUuVEg5x9kOIxJrOidzBowqw0Xw5DYPEc6AHIfQ2zlp+822599
- TP7io6Awra2U5D/3R6HnrV3wa31bB+mJKOhScaMY20OAOrHCOiXhxVB/YW12k+jfQY
- RGVz47kH/7QW3HaUP8eYYAksQcxRhnSb4FRgLbHguywVkFD1Kc0IW99WXPl/TmnRx1
- hDqFsdlGGDEBQ==
-Message-ID: <sashiko-outbox-278419@kernel.org>
+ b=el3wIfMtos5kXQ//pR0jcoZxTBR1iP24OOdNLG9ZubR7jaa5SedNxNFwno7jz2g3A
+ UJQMjyDtAhXvuFLjR1H8lFZJEM/J/PyGcAyRnZBTJRigOXosnK0CfuAT7jqmisK6J8
+ T2e7ZY2pKkFM3xC0sjf0uXtfOFJ6vH17aGSJrOCFACl3Ey1R0v4gFkRbIoBUARYqMQ
+ 4m5myfDlEWUnUIG4uMh5YkDfVGQeFkRcVJvav+bR+oYeqBpuytfFP1NTLGwtFDIhJF
+ UuEBZ2jgTO+lXgZH/XrEF6JRug5En2uxQPyhtkyymKsjkrbsH1m4PbOG7NzOlfqhMk
+ 06/ONJ1WQ7KrA==
+Message-ID: <sashiko-outbox-278423@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/4] drm/amd/ras: handle NBIF v7_10 ATHUB fatal errors
+Subject: Re: [PATCH 2/3] drm/amdgpu: add aspm support for nbif 7.10
 To: "Alex Deucher" <alexander.deucher@amd.com>, amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261218182615.1351840-3-alexander.deucher@amd.com>
-References: <20261218182615.1351840-1-alexander.deucher@amd.com>
- <20261218182615.1351840-3-alexander.deucher@amd.com>
+In-Reply-To: <20261218182849.1352355-2-alexander.deucher@amd.com>
+References: <20261218182849.1352355-1-alexander.deucher@amd.com>
+ <20261218182849.1352355-2-alexander.deucher@amd.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 18:42:10 +0000
+Date: Fri, 18 Dec 2026 18:44:05 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -57,173 +57,100 @@ X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] drm/amd/ras: nbif_v7_10 bypasses amdgpu_irq_get(), disabled
-  after reset
-- [Medium] drm/amd/ras: NBIF v7_10 ATHUB IRQ not disabled or restored on
-  suspend/resume
-- [Medium] drm/amd/ras: unsynchronized RMW race on NBIF v7_10
-  BIF_DOORBELL_INT_CNTL
-- [Medium] drm/amd/ras: lockless amdgpu_irq_add_id() in hw_init while
-  IRQ is live
-- [Low] drm/amd/ras: uncleaned IRQ funcs on amdgpu_irq_add_id() failure
+- [Medium] drm/amdgpu: use amdgpu_device_is_removable() in
+  nbif_v7_10_program_aspm()
+- [Medium] drm/amdgpu: nbif_v7_10_program_aspm() omits
+  LC_NBIF_ASPM_INPUT_EN setup
+- [Low] drm/amdgpu: nbif_v7_10_program_ltr() runs even when ltr_path is
+  false
 --
 
-commit ea9310dd001419010e6f50986f292aa45a652263
-Author: Candice Li <candice.li@amd.com>
+commit 76de5c604cc107c43af7bc48e62d6eaf318bf213
+Author: Kevin Wang <kevin.wang@amd.com>
 
-drm/amd/ras: handle NBIF v7_10 ATHUB fatal errors
+drm/amdgpu: add aspm support for nbif 7.10
 
-This commit adds NBIF v7_10 ATHUB fatal error interrupt registration,
-enable/disable control, and status clearing for UniRAS.
+This commit adds nbif_v7_10_program_aspm() and nbif_v7_10_program_ltr()
+to configure PCIe L1, VLINK timers, and LTR registers on NBIF 7.10, and
+wires it into soc_v2_0_common_hw_init() for non-VF devices.
 
-> diff --git a/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_nbif_v7_10.c b/dr=
-ivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_nbif_v7_10.c
-> new file mode 100644
-> index 0000000000000..1c55c77cfe3f6
-> --- /dev/null
-> +++ b/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_nbif_v7_10.c
-> @@ -0,0 +1,99 @@
-
-[ ... ]
-
-> +static int nbif_v7_10_set_ras_err_event_athub_irq_state(struct amdgpu_de=
-vice *adev,
-> +							struct amdgpu_irq_src *src,
-> +							unsigned int type,
-> +							enum amdgpu_interrupt_state state)
-> +{
-> +	uint32_t bif_doorbell_int_cntl;
-> +
-> +	bif_doorbell_int_cntl =3D RREG32_SOC15(NBIO, 0, regBIF_BX_PF0_BIF_DOORB=
-ELL_INT_CNTL);
-> +	bif_doorbell_int_cntl =3D REG_SET_FIELD(bif_doorbell_int_cntl,
-> +					      BIF_BX_PF0_BIF_DOORBELL_INT_CNTL,
-> +					      RAS_ATHUB_ERR_EVENT_INTERRUPT_DISABLE,
-> +					      (state =3D=3D AMDGPU_IRQ_STATE_ENABLE) ? 0 : 1);
-> +	WREG32_SOC15(NBIO, 0, regBIF_BX_PF0_BIF_DOORBELL_INT_CNTL, bif_doorbell=
-_int_cntl);
-> +
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Can this read-modify-write of regBIF_BX_PF0_BIF_DOORBELL_INT_CNTL race with
-nbif_v7_10_handle_ras_err_event_athub_intr_no_bifring()?
-
-During amdgpu_device_fini_hw(), amdgpu_irq_disable_all() and
-ras_nbio_hw_fini() both run before free_irq() in amdgpu_irq_fini_hw().
-Neither nbif_v7_10_handle_ras_err_event_athub_intr_no_bifring() in hardirq
-context nor nbif_v7_10_init_ras_err_event_athub_interrupt() acquires a
-shared lock:
-
-CPU0 (<hardirq>)                     CPU1
-nbif_v7_10_handle_ras_err_event_...()
-  RREG32(BIF_DOORBELL_INT_CNTL)
-    -> STATUS=3D1, DISABLE=3D0
-                                     amdgpu_irq_disable_all()
-                                       nbif_v7_10_set_..._irq_state()
-                                         RREG32(BIF_DOORBELL_INT_CNTL)
-                                         WREG32(..., DISABLE=3D1)
-  WREG32(..., CLEAR=3D1, DISABLE=3D0)    <-- clobbers DISABLE back to 0
-
-The hardirq writeback clears RAS_ATHUB_ERR_EVENT_INTERRUPT_DISABLE back to
-0, silently re-enabling the interrupt after it was disabled.
+> diff --git a/drivers/gpu/drm/amd/amdgpu/nbif_v7_10.c b/drivers/gpu/drm/am=
+d/amdgpu/nbif_v7_10.c
+> index 3cdbb79906470..e6c3457a71c57 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/nbif_v7_10.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/nbif_v7_10.c
+> @@ -311,6 +311,158 @@ static u32 nbif_v7_10_get_rom_offset(struct amdgpu_=
+device *adev)
 
 [ ... ]
 
-> +static int nbif_v7_10_init_ras_err_event_athub_interrupt(struct ras_core=
-_context *ras_core,
-> +							bool state)
+> +static void nbif_v7_10_program_aspm(struct amdgpu_device *adev)
 > +{
-> +	struct amdgpu_device *adev =3D (struct amdgpu_device *)ras_core->dev;
-> +	int r;
+> +#ifdef CONFIG_PCIEASPM
+> +	u32 def, data;
+> +	u16 ltr;
 > +
-> +	if (!state) {
-> +		if (adev->nbio.ras_err_event_athub_irq.funcs)
-> +			nbif_v7_10_set_ras_err_event_athub_irq_state(adev,
-> +				&adev->nbio.ras_err_event_athub_irq, 0,
-> +				AMDGPU_IRQ_STATE_DISABLE);
-> +		return 0;
-> +	}
+> +	/* Disable link and VLINK entry while programming ASPM and LTR. */
+> +	def =3D data =3D RREG32_SOC15(PCIE, 0, regBIFP0_PCIE_LC_CNTL);
+> +	data &=3D ~BIFP0_PCIE_LC_CNTL__LC_L1_INACTIVITY_MASK;
+> +	data &=3D ~BIFP0_PCIE_LC_CNTL__LC_L0S_INACTIVITY_MASK;
+> +	data |=3D BIFP0_PCIE_LC_CNTL__LC_PMI_TO_L1_DIS_MASK;
+> +	if (def !=3D data)
+> +		WREG32_SOC15(PCIE, 0, regBIFP0_PCIE_LC_CNTL, data);
 > +
-> +	if (!adev->nbio.ras_err_event_athub_irq.funcs) {
-> +		adev->nbio.ras_err_event_athub_irq.funcs =3D
-> +			&nbif_v7_10_ras_err_event_athub_irq_funcs;
-> +		adev->nbio.ras_err_event_athub_irq.num_types =3D 1;
-> +
-> +		/* nbif v7_10 uses the same irq source as nbif v7_4 */
-> +		r =3D amdgpu_irq_add_id(adev, SOC_V2_0_IH_CLIENTID_BIF,
-> +				      NBIF_7_4__SRCID__ERREVENT_ATHUB_INTERRUPT,
-> +				      &adev->nbio.ras_err_event_athub_irq);
+> +	def =3D data =3D RREG32_SOC15(PCIE, 0, regBIFP0_PCIE_LC_CNTL3);
+> +	data |=3D BIFP0_PCIE_LC_CNTL3__LC_DSC_DONT_ENTER_L23_AFTER_PME_ACK_MASK;
+> +	if (def !=3D data)
+> +		WREG32_SOC15(PCIE, 0, regBIFP0_PCIE_LC_CNTL3, data);
 
 [Severity: Medium]
-Is it safe to call amdgpu_irq_add_id() here during hw_init phase 2 while
-amdgpu_irq_handler() and IH dispatch are already active?
+Should nbif_v7_10_program_aspm() also set LC_NBIF_ASPM_INPUT_EN in
+regBIFP0_PCIE_LC_CNTL7 here?
 
-In amdgpu_device_ip_init(), ih_v8_0_sw_init() calls amdgpu_irq_init() and
-amdgpu_device_ip_hw_init_phase1() enables IH before amdgpu_ras_mgr_hw_init()
-runs in phase 2.  amdgpu_irq_add_id() allocates client[client_id].sources
-and stores sources[src_id] with plain writes and no lock or release barrier,
-while amdgpu_irq_dispatch() reads them locklessly in hardirq context.
+Every other NBIF/NBIO program_aspm() implementation (for example
+nbif_v6_3_1_program_aspm()) enables LC_NBIF_ASPM_INPUT_EN right after
+clearing the inactivity timers in PCIE_LC_CNTL, and the PCIe 6.1.3
+headers still define regBIFP0_PCIE_LC_CNTL7 and
+BIFP0_PCIE_LC_CNTL7__LC_NBIF_ASPM_INPUT_EN_MASK.  If this bit defaults
+to 0 and firmware does not preserve it across boot, resume, or reset,
+the link controller will ignore NBIF ASPM idle inputs and fail to enter
+L1.
 
-On weakly ordered architectures, a concurrent BIF interrupt vector can
-observe a partially initialized dispatch entry or src->funcs pointer and
-dereference NULL or uninitialized memory.  Registering the IRQ source during
-sw_init before amdgpu_irq_init() avoids mutating the table while live.
+[ ... ]
 
-> +		if (r)
-> +			return r;
-> +	}
+> +	nbif_v7_10_program_ltr(adev);
 
 [Severity: Low]
-Should this clear ras_err_event_athub_irq.funcs and num_types when
-amdgpu_irq_add_id() fails?
+Is this call missing an adev->pdev->ltr_path guard?
 
-Both the disable branch and subsequent retries use funcs as the registration
-guard, and ras_nbio_hw_init() ignores the return value.  Leaving funcs set
-after an allocation failure causes later retries to skip registration while
-enabling the hardware interrupt, and teardown to write MMIO for an
-unregistered source.
+Right now nbif_v7_10_program_ltr() only checks adev->pdev->ltr_path
+before setting PCI_EXP_DEVCTL2_LTR_EN, so it still programs the internal
+TX/PFC LTR control registers and NBIF LTR straps when an upstream switch
+or Root Complex lacks LTR support.  Other NBIF/NBIO drivers such as
+nbif_v6_3_1_program_aspm() gate the entire program_ltr() call on
+adev->pdev->ltr_path.
 
-> +
-> +	return nbif_v7_10_set_ras_err_event_athub_irq_state(adev,
-> +			&adev->nbio.ras_err_event_athub_irq, 0,
-> +			AMDGPU_IRQ_STATE_ENABLE);
-> +}
+[ ... ]
 
-[Severity: High]
-Why does this call nbif_v7_10_set_ras_err_event_athub_irq_state() directly
-instead of amdgpu_irq_get() and amdgpu_irq_put()?
-
-amdgpu_irq_add_id() allocates a zero-initialized enabled_types array, and
-soc_v2_0_common_late_init() skips amdgpu_irq_get() because adev->nbio.ras is
-NULL for NBIF v7_10.  Calling the .set callback directly enables the
-interrupt in hardware while leaving enabled_types[0] at 0.
-
-On any GPU reset, amdgpu_device_reinit_after_reset() calls
-amdgpu_irq_gpu_reset_resume_helper(), which runs amdgpu_irq_update() on
-every registered IRQ source.  Seeing enabled_types[0] =3D=3D 0, it calls
-.set(..., AMDGPU_IRQ_STATE_DISABLE) and permanently disables NBIF v7_10
-ATHUB fatal-error interrupts until driver reload.
+> +	/* Keep L0s disabled; use a longer L1 idle timer behind Thunderbolt. */
+> +	def =3D data =3D RREG32_SOC15(PCIE, 0, regBIFP0_PCIE_LC_CNTL);
+> +	data =3D REG_SET_FIELD(data, BIFP0_PCIE_LC_CNTL, LC_L1_INACTIVITY,
+> +			     pci_is_thunderbolt_attached(adev->pdev) ? 0xe : 0x9);
 
 [Severity: Medium]
-How is the ATHUB error-event interrupt disabled on suspend and restored on
-resume?
+Can this use amdgpu_device_is_removable(adev) instead of calling
+pci_is_thunderbolt_attached() directly?
 
-nbif_v7_10_init_ras_err_event_athub_interrupt() is only called from
-ras_nbio_hw_init() and ras_nbio_hw_fini().  amdgpu_ras_mgr_suspend() is a
-no-op, amdgpu_ras_mgr_resume() only reloads PSP firmware, and
-soc_v2_0_common_hw_fini()/soc_v2_0_common_late_init() skip
-ras_err_event_athub_irq because adev->nbio.ras is NULL.
-
-Because amdgpu_device_resume() does not call
-amdgpu_irq_gpu_reset_resume_helper(), a system or runtime suspend/resume
-cycle that powers down and re-POSTs the GPU leaves the interrupt enabled
-during suspend and fails to reprogram RAS_ATHUB_ERR_EVENT_INTERRUPT_DISABLE
-on resume.
+pci_is_thunderbolt_attached() only matches Intel Thunderbolt and returns
+false on non-Intel USB4 hosts that report external attachment through
+dev_is_removable(), leaving those eGPUs with the shorter 0x9 L1
+inactivity timer and risking ASPM L1 instability.  Commit b11c2bd60f0b
+("drm/amdgpu: add helper for determining removable devices (USB4, TB)")
+added amdgpu_device_is_removable() to cover both cases, as used in
+nbio_v2_3_program_aspm().
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218182615.1351=
-840-1-alexander.deucher@amd.com?part=3D3
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218182849.1352=
+355-1-alexander.deucher@amd.com?part=3D2
