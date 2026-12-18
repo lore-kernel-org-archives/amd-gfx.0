@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA073606A31D
-	for <amd-gfx@archiver.kernel.org>; Fri, 18 Dec 2026 05:38:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA958606A32C
+	for <amd-gfx@archiver.kernel.org>; Fri, 18 Dec 2026 05:41:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RxcisvVv
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZlquB6at
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 49CC310E48A;
-	Fri, 18 Dec 2026 05:38:18 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6AB9610F00C;
+	Fri, 18 Dec 2026 05:41:27 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 32FA510F00C
- for <amd-gfx@lists.freedesktop.org>; Fri, 18 Dec 2026 05:38:12 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6FEF810F00C
+ for <amd-gfx@lists.freedesktop.org>; Fri, 18 Dec 2026 05:41:21 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 08DC760D41;
- Fri, 18 Dec 2026 05:38:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3D021F000DE;
- Fri, 18 Dec 2026 05:38:10 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id D9B1F61400;
+ Fri, 18 Dec 2026 05:41:20 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8055C1F000D9;
+ Fri, 18 Dec 2026 05:41:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797572290;
- bh=nHmGiZgvQoGmuOd/LRd1DtP/nSfh2JBvLA2YQfM6KvI=;
+ s=k20260515; t=1797572480;
+ bh=PI4oVfC6bnI1hC84p2kZ26xCtKw7lFAG4afn6dt2W1o=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=RxcisvVvxB8OY2qXMa9HPGa2zDLmg2oG1vxeBUp/JXR/fyv/cRBViVCdpPVGbQmt6
- 7k9VMQbgOeV1IR2QKz+EgDdTE0s9+NoGNPEyzUEExc+RoGylKNK9eUTtzJmZgJDoVo
- bGl6AJt3xqFUL9Cowg8YxWGdxqnMTOxyrCsMnK1uQmQkiNr4Zuwj6wS66YhtyOM0R2
- y2aurYW/Gc9x7FzPI00JGy9zQ/y6yrdvKq5g4zld0OqdFDNd4cqkI7UszF64qCzx+t
- S3gvI1sgvPgrqIgDfx0YJdbFGXTPCw4fNtvVZhqIyCG2lKrl7idLwXpteWzG6OmtEB
- dhaBhlwHy/ggA==
-Message-ID: <sashiko-outbox-276772@kernel.org>
+ b=ZlquB6atMyBRa837Hp+K0OuFao+hgUNJk9X0yX4UtobaOQq8+4tbVzw0pJZXpZpEk
+ RxlUzcl+mNuLkQFTm1zDZ+Iqdd8Aa5rp541lLoFzHD2kW3CsUn5B6hTVrmyLrdqBUl
+ wCmN2sad+r/dBF6RJESZzViSYEyHeVJZWy6DDi7j5f4v0cu8GQ1FKLTeyVr/vC/mso
+ ewpmc1kWr+lUqod9sFiG3p/qUkUSku5QOj/f5ulQDnE9ZNnGDI/YMy/TzcF4mUTXSd
+ k/rI+50OAHrWRe5kUrv09QaxwzSCNmSkCEygFXTeqS5xVMm4uyFZ45DKERWpOip+Hi
+ EdTN6HZBjpRdQ==
+Message-ID: <sashiko-outbox-276774@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v15 4/9] drm/amdgpu: add NVE common layer and firmware
- loading
+Subject: Re: [PATCH v15 8/9] drm/amdgpu: add NVE queue types and context
+ support
 To: "Ruijing Dong" <ruijing.dong@amd.com>, amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261218051609.2976483-5-ruijing.dong@amd.com>
+In-Reply-To: <20261218051609.2976483-9-ruijing.dong@amd.com>
 References: <20261218051609.2976483-1-ruijing.dong@amd.com>
- <20261218051609.2976483-5-ruijing.dong@amd.com>
+ <20261218051609.2976483-9-ruijing.dong@amd.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 05:38:10 +0000
+Date: Fri, 18 Dec 2026 05:41:20 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -60,60 +60,60 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] drm/amdgpu: AMDGPU_HW_IP_NUM bump makes xcp_mgr kzalloc
-  order-6
+- [Medium] drm/amdgpu: NVE ring wipe and spurious fence signal after
+  wake failure
 --
 
-commit 81f5dd8b2ebf44832b0080a601c28fcf848f0eaf
+commit 1ee6e5a8dcc214bf322d1fea87fcef73d8d40dab
 Author: Ruijing Dong <ruijing.dong@amd.com>
 
-drm/amdgpu: add NVE common layer and firmware loading
+drm/amdgpu: add NVE queue types and context support
 
-This commit adds the device-wide NVE state, common helper layer, firmware
-loading path, and NVE hardware IP and ring types.
+This commit registers one context entity per NVE queue type, names the
+NVE engines in fdinfo, sets the ring IB limit and scheduler submission
+depth for NVE queues, and wires up NVE ring reset support checks.
 
-> diff --git a/include/uapi/drm/amdgpu_drm.h b/include/uapi/drm/amdgpu_drm.h
-> index 894fca0a79cc9..002d85db0258a 100644
-> --- a/include/uapi/drm/amdgpu_drm.h
-> +++ b/include/uapi/drm/amdgpu_drm.h
-> @@ -959,7 +959,15 @@ struct drm_amdgpu_gem_va {
->  #define AMDGPU_HW_IP_VCN_ENC      7
->  #define AMDGPU_HW_IP_VCN_JPEG     8
->  #define AMDGPU_HW_IP_VPE          9
-> -#define AMDGPU_HW_IP_NUM          10
-> +#define AMDGPU_HW_IP_NVE          10
-> +#define AMDGPU_HW_IP_NVE_DEC      AMDGPU_HW_IP_NVE
-> +#define AMDGPU_HW_IP_NVE_JPEG     11
-> +#define AMDGPU_HW_IP_NVE_ENC      12
-> +#define AMDGPU_HW_IP_NVE_VPP      13
-> +#define AMDGPU_HW_IP_NVE_AES_0    14
-> +#define AMDGPU_HW_IP_NVE_AES_1    15
-> +#define AMDGPU_HW_IP_NVE_VPP_ML   16
-> +#define AMDGPU_HW_IP_NUM          17
-> =20
->  #define AMDGPU_HW_IP_INSTANCE_MAX_COUNT 1
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c b/drivers/gpu/drm/a=
+md/amdgpu/amdgpu_ring.c
+> index ba09c8760bf83..349275e69200a 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
+
+[ ... ]
+
+> @@ -238,6 +246,14 @@ int amdgpu_ring_init(struct amdgpu_device *adev, str=
+uct amdgpu_ring *ring,
+>  		sched_hw_submission =3D 8;
+>  	else if (ring =3D=3D &adev->sdma.instance[0].page)
+>  		sched_hw_submission =3D 256;
+> +	if (ring->funcs->type =3D=3D AMDGPU_RING_TYPE_NVE_DEC ||
+> +	    ring->funcs->type =3D=3D AMDGPU_RING_TYPE_NVE_JPEG ||
+> +	    ring->funcs->type =3D=3D AMDGPU_RING_TYPE_NVE_ENC ||
+> +	    ring->funcs->type =3D=3D AMDGPU_RING_TYPE_NVE_VPP ||
+> +	    ring->funcs->type =3D=3D AMDGPU_RING_TYPE_NVE_AES_0 ||
+> +	    ring->funcs->type =3D=3D AMDGPU_RING_TYPE_NVE_AES_1 ||
+> +	    ring->funcs->type =3D=3D AMDGPU_RING_TYPE_NVE_VPP_ML)
+> +		sched_hw_submission =3D 4;
 
 [Severity: Medium]
-Does raising AMDGPU_HW_IP_NUM from 10 to 17 push the physically contiguous
-allocation of struct amdgpu_xcp_mgr in amdgpu_xcp_mgr_init() to order-6?
+Can setting sched_hw_submission =3D 4 allow a second job to wipe an
+unexecuted first job and its VM flush from the ring after a power-on
+failure?
 
-struct amdgpu_xcp_mgr embeds MAX_XCP (8) struct amdgpu_xcp entries, each
-containing gpu_sched[AMDGPU_HW_IP_NUM][AMDGPU_RING_PRIO_MAX].  Adding seven
-HW IP types grows struct amdgpu_xcp_mgr by 87,360 bytes from ~127 KiB
-(order-5) to ~215 KiB (order-6, 256 KiB).
+When vinst->set_pg_state() fails in amdgpu_nve_ring_begin_use(), it
+returns with BIT(q) still clear in vinst->queues_up.
+amdgpu_ib_schedule() still emits job 1's VM_INVALIDATE, IB, and fences
+and updates id->last_flush, while the doorbell write is a no-op.
 
-Because order-6 is above PAGE_ALLOC_COSTLY_ORDER, kzalloc_obj(*xcp_mgr) is
-more likely to stall in reclaim or fail with -ENOMEM under memory
-fragmentation during probe, and wastes ~41 KiB per GPU to buddy rounding.
+With sched_hw_submission =3D 4, job 2 can dispatch before job 1 times out
+with job->vm_needs_flush =3D false from the updated id->last_flush.  If
+job 2's set_pg_state() retry succeeds, nve_v0_5_add_queues() ->
+nve_v0_5_init_ring_ctx() zeros ring->wptr and clears the ring.
 
-Since struct amdgpu_xcp_mgr only holds host kernel metadata, switching
-amdgpu_xcp_mgr_init() and amdgpu_device_fini_sw() to kvzalloc_obj() and
-kvfree() would avoid the order-6 contiguous allocation.
-
-Separately, expanding entities[AMDGPU_HW_IP_NUM][AMDGPU_MAX_ENTITY_NUM] adds
-224 bytes to struct amdgpu_ctx, moving amdgpu_ctx_alloc() from kmalloc-512
-to kmalloc-1k across all AMDGPU devices.
+Job 2 then runs against stale page tables, and when it completes,
+amdgpu_fence_process() advances last_seq across job 1's sequence numbers
+and signals job 1's fences with error 0 instead of letting it time out.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218051609.2976=
-483-1-ruijing.dong@amd.com?part=3D4
+483-1-ruijing.dong@amd.com?part=3D8
