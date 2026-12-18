@@ -2,128 +2,97 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 216C4606A32D
-	for <amd-gfx@archiver.kernel.org>; Fri, 18 Dec 2026 14:46:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFD70606A32D
+	for <amd-gfx@archiver.kernel.org>; Fri, 18 Dec 2026 14:49:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=jyhyhXbt
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=c7R39NWr
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A1D40113763;
-	Fri, 18 Dec 2026 14:46:20 +0000 (UTC)
-Received: from SN4PR0501CU005.outbound.protection.outlook.com
- (mail-southcentralusazon11011053.outbound.protection.outlook.com
- [40.93.194.53])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A8516113752;
- Fri, 18 Dec 2026 14:46:13 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5C35B10E71D;
+	Fri, 18 Dec 2026 14:49:22 +0000 (UTC)
+Received: from SA9PR02CU001.outbound.protection.outlook.com
+ (mail-southcentralusazon11013061.outbound.protection.outlook.com
+ [40.93.196.61])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0CAB910E71D
+ for <amd-gfx@lists.freedesktop.org>; Fri, 18 Dec 2026 14:49:17 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=n0wJH8oceBCBHwPK5t9AfNELejfJqn4tC+ODT/f15vtUJfpY8i2Hnox5+BPN65HjK/8KJ2uepG/S8XmI8Qx/SaQ+avjp8wL7k83T5EaJUnSK5e3hjJi2KEeL7tBD9EjgW6dce8RRreLO8o/igqtX70uZIzvWAqpS6Mi1ggehYzq+9RKTguUICgKt0RjszxrvhSf6tdG+dNWlCFsZJMo5kC//s8YN58bfvJwlT2Ki9OLo00Bo3WeprMDusUoKVcDeG7xBmCxpNcFLQjvTBLMZIKOULWbDdLzStnHWOdZp+tWwyQvptWV6+Y6DlAmPdRkgrq7dmv+Rz7ywil8aq2K53Q==
+ b=DaKC209DTQpWp0I9EZTW0BXxlK4IBoaNXczP0IxfTlL1MorNvYlG6AVqgRGrpkFeWe/rh4oNuB9n5y4UEOF+FeGvHCzoyejiRq8OQ2i0fm3QoADUg8LrmxtrHAj1vVbECmwHc6OhXobWHHanDd0wrarBXXPthJV0vUkKLuhoZ9FxdVgIQ0dQimzxcP82Xueyk60vu024jLb2Av1KDT6Orzf4nBmAh3SX1WI/D8VrT7cddbZP8LNFoR7BX+WiwiKzvhONUy3PjczKw4t88e+OHaH4vS80+OdpmcaKmJq3GvT5Ub/dgGjb81mbHxwMneJaKfD5KRBX1PAQ1kcoGDbWjw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=6zsVmIgtfOq5gqqjaAmK3BaG9sKgz0zVZsq2eB780sg=;
- b=PtBm2WfLFjaN0315wt1TRxRK4ef0mkxMWPsPda1N3JZ7v/hEvOjUXmgkY0fhmsbHDHlXF2oBmlxxTavTed0uB9+ccSEvNeRxF1WVNI3JI3AF43u//EknYZ1cBkfwRwYneUYC+aT1d61ebRBu6U/gaTHDnNDKSangGhaN45Yc5OLOvHntOd/fltbqiNHh8qNvyr9lx61CJBQxoTiIG1ENBtMsdQO03pZuyrnKaupDP3pik2ylgOdD4UCEz+S2mp3+/2o5XjkdM12w1C1ugaSfHExLENROYZfiadtTwftW6UcIFOvAUhCukjLnsDyA/CWqSskZLJJb6qosuiM6yz0+rw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
+ bh=nejEba0zOJTfpr/m0KMeF1HwuGwD+g7vGEWdSbgPhzM=;
+ b=CMleGPfAaKPVFkdauBd5njEhXIq7OG0xHjPbdeA5yJyxXV8kOpuZA1wYeOGC9+8lBeBWevDQ7dHXtTLnU04W/Mgb2ll1KV0BFbhfwHxki2q2dGZpVsaIdKtoghyugwasCif1FgCAnw53LVOwjZC2wkH14Ag8GDxAi2ewQpLbhcMDf1ISm2V6tQ8Tfgw8RBtJvIuFvL24E0m35BcbDSfw+y3EbFIlzca2Qw/YmcNDGqbvPcRUvt4uR4gtth+vKNWQ/of7K6NiNiQYibSpGBpCf1nAIAPNn9na98fqe+8IppaLZZ1ILUBOKOCz9zTPohGmRH3cKtjfgIAff0/WnwX/3w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=6zsVmIgtfOq5gqqjaAmK3BaG9sKgz0zVZsq2eB780sg=;
- b=jyhyhXbt8/XnTpwUKJymyAVszdMy7DZHC8nwJs625kv4aOxLkU74CRtb2e+dCI3IUrpg5EQHsuAiGVRuLRO77rGqOKhMtT1dQhJ04ss9fslKhcYbUfrGnvG5X5EjMoEMsh7jiL3aeL3jecegMTGGJBeKFSaICuSxsraLPldvX/A=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
- by MN2PR12MB4176.namprd12.prod.outlook.com (2603:10b6:208:1d5::20)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Fri, 18 Dec
- 2026 14:46:10 +0000
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c%5]) with mapi id 15.21.0731.010; Fri, 18 Dec 2026
- 14:46:10 +0000
-Message-ID: <146efadf-61ea-46bd-ab07-18af0fae8bf1@amd.com>
-Date: Fri, 18 Dec 2026 15:46:06 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/amdgpu: release the isolation reference taken by
- begin_use
-To: Srinivasan Shanmugam <srinivasan.shanmugam@amd.com>
-Cc: Alex Deucher <alexander.deucher@amd.com>, David Airlie
- <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- Sasha Levin <sashal@kernel.org>
-References: <20261218011024.1678754-1-sashal@kernel.org>
- <7e2ee444-5450-4f31-808b-710f974e37bc@amd.com>
- <20261218131702.2915862-1-sashal@kernel.org>
-Content-Language: en-US
-From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-In-Reply-To: <20261218131702.2915862-1-sashal@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: FR4P281CA0256.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:e8::19) To PH7PR12MB5685.namprd12.prod.outlook.com
- (2603:10b6:510:13c::22)
+ bh=nejEba0zOJTfpr/m0KMeF1HwuGwD+g7vGEWdSbgPhzM=;
+ b=c7R39NWrKZqqcyorx6PtlP4SD8VUMKTk+/aeg6rVwgoyOyVSJZjmj1l3HNPGSMx0C+y/5axT6c1+EAmfdFGdxNL1bi5GQnh3JmWKtYUsK9oMuqb82eb6wKqHWvsjbJcH+KOW9rCd6A21h2yjxjV2MrW289RPXXcvVOIuUs/Amas=
+Received: from PH7PR02CA0027.namprd02.prod.outlook.com (2603:10b6:510:33d::16)
+ by DS0PR12MB7534.namprd12.prod.outlook.com (2603:10b6:8:139::6) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Fri, 18 Dec
+ 2026 14:49:07 +0000
+Received: from BY1PEPF000264B2.namprd02.prod.outlook.com
+ (2603:10b6:510:33d:cafe::a0) by PH7PR02CA0027.outlook.office365.com
+ (2603:10b6:510:33d::16) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Fri,
+ 18 Dec 2026 14:49:07 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com;
+ dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
+Received: from satlexmb10.amd.com (165.204.84.17) by
+ BY1PEPF000264B2.mail.protection.outlook.com (10.167.242.118) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Fri, 18 Dec 2026 14:49:06 +0000
+Received: from 0yonsun-linux-dev.amd.com (10.180.168.240) by
+ satlexmb10.amd.com (10.181.42.219) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Fri, 18 Dec 2026 08:49:05 -0600
+From: Yongqiang Sun <Yongqiang.Sun@amd.com>
+To: <amd-gfx@lists.freedesktop.org>
+CC: <Christian.Koenig@amd.com>, Yongqiang Sun <Yongqiang.Sun@amd.com>
+Subject: [PATCH] drm/amdgpu: clear userptr PTEs when KFD and gfx BOs are
+ invalidated
+Date: Fri, 18 Dec 2026 09:48:41 -0500
+Message-ID: <20261218144841.1514721-1-Yongqiang.Sun@amd.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb10.amd.com
+ (10.181.42.219)
+X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|MN2PR12MB4176:EE_
-X-MS-Office365-Filtering-Correlation-Id: 3ab93179-8dca-4805-c7e7-08df5d15a789
+X-MS-TrafficTypeDiagnostic: BY1PEPF000264B2:EE_|DS0PR12MB7534:EE_
+X-MS-Office365-Filtering-Correlation-Id: 3da481cf-4646-4ab8-c260-08df5d1610f8
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|1800799024|376014|23010399003|366016|18002099003|22082099003|261022105027099003|10067099003|261022075727099003|261026121527099003|261026140227099003|261028144727099003|56012099006|4143699003|11063799006|261009223027099003;
-X-Microsoft-Antispam-Message-Info: CkyxwZTBGLj9p90rPRv63XrAPpe/v59Cpu0kqSL3japwTwHujoTae8uj5mG1sav1JrEwvuiDvlUgrzMJCNS3x5QCCDqRnQrbfUdia3mhnvZCZpyUfwDJA44Gmf0OVSLWezbpAcZSJqIhV6DqzzvxhczTw2q9/ECE9k9P63SvbGv9W+z8VpkNPD6j2i3NFaPdgw/ZuSLHysEKQMfOGPkDbqitPxHHvTC+HpPzo85Zga55/jY7iYRITpttFbZm4vYlZ9uW6WolUi5C6xcHf3FOtyqQcm2VdcQKwHfZfupFVfUMvh4P0Nsb0xONe8MtrNbYYDOa5qMdukNGi3pXZqoLYfl0rjphSZPAJWaYNP1EIrLmznYGtEC/EjYZpohKraKek1UjHKEHDxNnQTUEGr7u3xqJEzKjyIUrL4NKJmDPyicVqMfZylXap8hVW3sqZa+UkapShKiqsVCLJaV8iyHDj/jgI9Om1hsRN8hx2O5oRMTYjpU7PMQ8D105bcMu3SiHEVURgQektzf/uKWvLPyU+bdlsjmvkHxM8H9Uyzry8qqOIIQAbgC2hqfshWv4k5bP+8us2CJLp2wF3g8npmHamLjRmj/8ikjzndq7lVo3CBdZ8/XixNFD/krHLUM4vwnLtB0DxMYxC/Txf2UmnTcCxIldaFKgeTHXN794KeL20L8=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:PH7PR12MB5685.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(1800799024)(376014)(23010399003)(366016)(18002099003)(22082099003)(261022105027099003)(10067099003)(261022075727099003)(261026121527099003)(261026140227099003)(261028144727099003)(56012099006)(4143699003)(11063799006)(261009223027099003);
+ ARA:13230040|36860700016|23010399003|1800799024|82310400026|376014|18002099003|10067099003|261021123027099003|261021121427099003|261009223027099003|261102123227099003|261026140227099003|261022075727099003|261022105027099003|261028144727099003|261026121527099003|6133799003|11063799006|56012099006;
+X-Microsoft-Antispam-Message-Info: i5481cZ04/zE1eAc16j21uwjTrrCA5iGjNWt9V5bEgSHTEYx0oU4SyvXq0LGeGXlb10gkL7O/Ygofjvz5i2MUKQR5OjgwURe6FZOIUUjQ0/wqMe5L5jcQf9Yjn1BCHsP9cMF17VFeVk4xGqY09/99Zg5Ty34X0t2TyNy1z6aRMB5BDXW4iDZGdayKMJPB3b/nmSmkvXe0iW4xnqx2n3333lXWvKeG2SlGruD/q4xQ6MG4PWzvuOPTQHxvN2kYzSjy2uq/EKHgBsWgHIFqXxarMiLzz8YGrsuwoKWiMuA7vyAIgkGI/NJK498JgC0/fM5D8/7EzwrAruLvjf7Rc385LA8nWPnoRAaFXp7hUr8buOAleNS4dbezKMtJXLGfFrBeJq+hhdY5OCSqnzpJ8U5MKziHk2vbz4qLqpkomyN2BNY0DJs3IsXDw4GalBy0gRjtyg6+/aBF3wm0jLkucr3Lboeuy9wQrlExsqj+mFH1Xa/H0WUYPzWfSZNtc8hQXvjFLRco3MKzmIJ+y1bbRku2PaQ4d2LovDl6/xzdZZUA8Yg2OM5ndBkS3Jxfn9ZZ/4WrdsyzcFdYHfXZ39PuaKSMIj0lDNcK5HrPAdis8MZtGcY7czrXhlM1tG4JltgrsilSCx1iG+L+ozJ4/uhWbKBfbnUmImwM3GWCopX8iUIcN28YsqGnH/IM8uwicKKyydO0vDIuibSpbe/rEq+b0UFug==
+X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:satlexmb10.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
+ SFS:(13230040)(36860700016)(23010399003)(1800799024)(82310400026)(376014)(18002099003)(10067099003)(261021123027099003)(261021121427099003)(261009223027099003)(261102123227099003)(261026140227099003)(261022075727099003)(261022105027099003)(261028144727099003)(261026121527099003)(6133799003)(11063799006)(56012099006);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?eGlzTTlLNmFqZ1dmcGZ0Q2hHTFE4QlkzeEp0bG1NdzU0ckNvbXJ3anVheVRF?=
- =?utf-8?B?cEJBN0ppYmsrN1RhbHFXT0V3SjNwa01Yb3IrSFhUZVorY0RSNlhPckVaUHNW?=
- =?utf-8?B?MDhOakRia3JSY1YwSkZyMENDd0N6cDUyNkpFR291WHR5NVdkTlV6MXFLNlNp?=
- =?utf-8?B?bVNMeVFhN0tMUWFLUHhjT0RwdFVIKzJDVVdOTHJkemowQ296amhlQVQ1bVBW?=
- =?utf-8?B?Tno5RzlhSkk4SmhUSWZRSzJKNjZ0Y0ZZaW9vK05lVWNhaDZrQ05ZQjlKdHY2?=
- =?utf-8?B?VGtvZWtDcmJlcnEwWk1zVWl0VVUraGxTMVhCbWZVVWNKdEZDcVNIMlRQZ0Zq?=
- =?utf-8?B?Z0FJeEpCVTU5M1EwQnlSY3RETUpMcjAzQThyUGhhSTBzUkRGY2NjWTMzT1Rl?=
- =?utf-8?B?MU9BOVJ5K0pranM2Q0JvSDlBZEp6OC9NN1poZjkzdDZvUnBuQXpNbVlBNmVw?=
- =?utf-8?B?MUZzc09meEh4VHRvMEx1YnVuamZZU0V5aUYwN3JtN0g3bGN3dHJFQUtDMHNy?=
- =?utf-8?B?NEhhZ3lDdllhM1NsN2dYSzFQbkszS2lWbkc4UDBLTGluelBHSXZQeG5rWlg3?=
- =?utf-8?B?VmI5QVFZV25nM0RRUGZqL0dYMWs1YjZBOHJoVGxiaUtjWDFCVTNib0xUdEha?=
- =?utf-8?B?WGIrR3F3b3M1UkduUmUxVWZpQjllWmUrMU03TWxubWFIdXkwY3NWdVlCdllL?=
- =?utf-8?B?SGZWRnVJaWhiUDNRa2xlM3FMVVdIclFZNSs2aGN4cGdHV1RwL0JMejR0NnFC?=
- =?utf-8?B?L0lHUjA4QzdSVzh6NmZOa0hmUXA3NFQvdVBLcDhnZXpsalMzMllFMmhzdmxQ?=
- =?utf-8?B?Mk1HemxQUElGTDNqZnMrOUZnT1BNQU9KY044NnNtYjBUdk9MZFh3dEExWWNr?=
- =?utf-8?B?c0c1UTF6VmZFT0xnRFo5MkdTTjVSak1RMW85Q1pGOGU5ZitOVjVVU01saGtB?=
- =?utf-8?B?QWx2R2pRV3U2REgwditpMW5IcWs4Q2V6YTZnUHNmMzE2MjRUQWQzci9NWUE2?=
- =?utf-8?B?aUY3eThnbm9UeFpLRDgxd0ZxNjh4ZC9tZUlVYngwS0tlU21PZk5DYWRFWEdW?=
- =?utf-8?B?RW9Lc0ZsbkxYakxhTFAxVHJVTWY2TnIyWlByRVdJNkRqenRSbHpnaHNjUUht?=
- =?utf-8?B?QkpBV2t6ZjVlQzNYQVpVTWN6NlNrcGtBUHE3RlpQL3hlZVgwU2RiTVlYZHJa?=
- =?utf-8?B?RERQNThLZWNhZHp0OGhjSDdHYTdmdW5mM2FLaFQ3bVN5dW9tL2VTYmhab0Ni?=
- =?utf-8?B?YVlEbDA1OTdZRThlNFIzNkQ3QlRtTE9wcXlCS3lRb2ZYdTNxWkE1YU14Ulkw?=
- =?utf-8?B?Z29pQnRTdnFrSGVWQThZNEQvZXd1eFFtSnhmQW5DRnZibThrc2Q5YzlNdFp6?=
- =?utf-8?B?cGlzRHRWbWVRdzZjaU52cXNEM1NGM2dhNEJ5MkFnMzlVYXozSG1TOUY2M0FV?=
- =?utf-8?B?eVJWVkRhejNnbk1kVDdkR2d0TjNYNTI2QTFKYlYrWW0ydTRoME5NeW9rMEhZ?=
- =?utf-8?B?cG16MEgyUmtaMTNnUmVsTVdRem4wSnNMYjdyUFpMVHd4TXhiakJzUzN5Q1pG?=
- =?utf-8?B?TXp3Ykl2NkdmN2NWZGx1am45VU9GVzlLUnVXeGhSclFEVlVrbFJuVkdmOGtK?=
- =?utf-8?B?Sis4Y29WeXpXdllySkcvTkcxa1V0LytFblEzT01hQVpQZVFDV2dpOVlFeDNl?=
- =?utf-8?B?dXpRSzBrN3MzYStOUzk5bVI0RlBDWllxelBUdmh0MUw1NmxhMGl3Y3pRYUFq?=
- =?utf-8?B?UjBpOW5aSHpOYVNldVZ6TUhydnpuNUkwMVVUU0pIQUxVYTh0SkVWZjg3M0dU?=
- =?utf-8?B?RktCY1EyWlVvWXNWOWJJZVY1ODduN1dxWGZ2RXRZdWRvY2N2ZjcyM2QrVko3?=
- =?utf-8?B?RjZPaFVKU3loQ21MOTlBRzU0UWFOUHZXdDN5eThVajN4M3BWbGk1cHErcEpN?=
- =?utf-8?B?RWRMcEh1eHFRdk5IVGMwUytuSjJUODB6cDdNVi9jNDVDVG1TaTI2akFFL1Vn?=
- =?utf-8?B?T21SYnpmYkRWdklSVXdjUGxQTytVandCbFVsdlpoRFZ4TE1yUnlNZzJuR0Z1?=
- =?utf-8?B?TlFYclB5T3VSRFZLWEVTQTZWV0RUN0FQMi94WUlBd0V6Mk9GbWovNlFyVjlY?=
- =?utf-8?B?enlUQ2p6SVVqbE1teCtFY0k5YitBQ2IzeVM5Mjkza0JUUVIwclBOZnRKT2Ez?=
- =?utf-8?B?YXplcjhDRTlQSUlsTjAyU1Bua0xyYkQyTzJkOVhhSkZUeVRyM0JpZFFrNEo0?=
- =?utf-8?B?VkdYK1k4ZXdUZjRoYTlFelU5U21CemM1eTAwRTNiQ0dNNGxsMnlycnZGbmNo?=
- =?utf-8?Q?hKbjLiQ/oFszg1uNpZ?=
+X-MS-Exchange-AntiSpam-MessageData-0: iMbuYfbxYYCA2muZj8vjS29MVmuUZa+5pollTmuxOR7zKqb8NUeMyPzZ+L0Nx6+U3whEDZLZxb21UBQoCxQPTJmw/Raj+F7d0DVMkso63ppnYZiOfHWmE9PrwhW5SHmPqKNuZkTDeMPoODAzBvGcaNMQCQ2350QkQsEqDBnQpZptl2ymvL0eWSF6MYcJar5LbjJ/fE308PenWhRIaO0sofIoT2G8gyTwCEFJaG8OiIZ1WMKb0Qo0InuBoVRrDWi9U8UMkXBSu/qhM1+RN7p63p7AhMPWk57p8EuwPn/hvm9GZjvQ+nWMw66HrUJBr3k1AwRx2QtaC57RzqePoT9mUqzA8lXDl1cCAAfq+MUkaYRfkr+9RbgHTPYPiQQV0epz4SH48Lj0JAsuWyWWJ4Oy5ihBylxP3SugdnheRav5lsN6uGbTJ7os/tvLGcwI1Z8Q
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3ab93179-8dca-4805-c7e7-08df5d15a789
-X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 14:46:09.9234 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 14:49:06.4016 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3da481cf-4646-4ab8-c260-08df5d1610f8
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: JouuhB77nNQvWX45NIVG7fz4+pfS1ppm/WAwIdUhrVAnqBE0bC2SCEd1lraSxbQU
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN2PR12MB4176
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
+ Helo=[satlexmb10.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: BY1PEPF000264B2.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB7534
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -134,28 +103,184 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-8.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/18/26 14:17, Sasha Levin wrote:
-> On Fri, Dec 18, 2026 at 10:57:07AM +0100, Christian König wrote:
->> At least the last time I looked the enforce_isolation sysfs file made
->> sure that this couldn't happen by stopping the gfx and compute
->> schedulers for changing anything.
->>
->> So all of that here shouldn't be necessary.
-> 
-> I don't see that in the current code. amdgpu_gfx_set_enforce_isolation()
-> only updates the setting under the mutex and tells MES; it doesn't stop
-> the gfx or compute schedulers, in mainline or in linux-next. So if the
-> setting changes while a submission is between ring alloc and commit, the
-> begin_use hook sees the old value and the end_use hook sees the new one.
+The gfx and KFD userptr MMU notifiers were separate callbacks. The KFD
+callback only evicted the process's queues and never marked the BO's
+mappings in the VM. The GPU PTEs for the old pages therefore stayed
+valid, so a later command submission on the same VM could still write
+through them after the pages were moved or freed.
 
-@Srini can you take a look at that?
+Merge the two callbacks into amdgpu_hmm_invalidate(). For a KFD BO it
+still evicts the queues. For every BO it marks the BO's mappings as
+moved with amdgpu_vm_bo_invalidate(), so the next command submission
+clears the PTEs in amdgpu_vm_handle_moved().
 
-Thanks,
-Christian.
+For a gfx BO, wait for the BOOKKEEP fences on the VM root reservation,
+skipping KFD eviction fences, so that jobs already in flight finish
+before the notifier returns. Waiting on a KFD eviction fence would evict
+the process's queues again.
+
+Signed-off-by: Yongqiang Sun <Yongqiang.Sun@amd.com>
+---
+ .../gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c  |  4 +-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_hmm.c       | 89 +++++++++----------
+ 2 files changed, 46 insertions(+), 47 deletions(-)
+
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c
+index d99b446aa6e59..22e6d7f67b870 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c
+@@ -1892,8 +1892,10 @@ int amdgpu_amdkfd_gpuvm_alloc_memory_of_gpu(
+ 	}
+ 	bo->kfd_bo = *mem;
+ 	(*mem)->bo = bo;
+-	if (user_addr)
++	if (user_addr) {
+ 		bo->flags |= AMDGPU_AMDKFD_CREATE_USERPTR_BO;
++		bo->parent = amdgpu_bo_ref(avm->root.bo);
++	}
+ 
+ 	(*mem)->va = va;
+ 	(*mem)->domain = domain;
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_hmm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_hmm.c
+index 4452e6705b9ae..8eb9369a0cb83 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_hmm.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_hmm.c
+@@ -52,70 +52,72 @@
+ #include "amdgpu_hmm.h"
+ 
+ /**
+- * amdgpu_hmm_invalidate_gfx - callback to notify about mm change
++ * amdgpu_hmm_wait_resv - wait for all users of a reservation object
+  *
+- * @mni: the range (mm) is about to update
+- * @range: details on the invalidation
+- * @cur_seq: Value to pass to mmu_interval_set_seq()
++ * @resv: reservation object
+  *
+- * Block for operations on BOs to finish and mark pages as accessed and
+- * potentially dirty.
++ * Wait for every fence on @resv except the KFD eviction fences. Waiting for
++ * those would trigger an eviction of the KFD queues.
+  */
+-static bool amdgpu_hmm_invalidate_gfx(struct mmu_interval_notifier *mni,
+-				      const struct mmu_notifier_range *range,
+-				      unsigned long cur_seq)
++static void amdgpu_hmm_wait_resv(struct dma_resv *resv)
+ {
+-	struct amdgpu_bo *bo = container_of(mni, struct amdgpu_bo, notifier);
+-	struct amdgpu_device *adev = amdgpu_ttm_adev(bo->tbo.bdev);
+-	long r;
++	struct dma_resv_iter cursor;
++	struct dma_fence *fence;
+ 
+-	if (!mmu_notifier_range_blockable(range))
+-		return false;
++	dma_resv_iter_begin(&cursor, resv, DMA_RESV_USAGE_BOOKKEEP);
+ 
+-	mutex_lock(&adev->notifier_lock);
+-
+-	mmu_interval_set_seq(mni, cur_seq);
++	dma_resv_for_each_fence_unlocked(&cursor, fence) {
++		/* Skip KFD eviction fences: waiting on one triggers an eviction
++		 * of the process's KFD queues, which must not happen here.
++		 */
++		if (to_amdgpu_amdkfd_fence(fence))
++			continue;
+ 
+-	amdgpu_vm_bo_invalidate(bo, false);
+-	r = dma_resv_wait_timeout(bo->parent->tbo.base.resv,
+-				  DMA_RESV_USAGE_BOOKKEEP, false,
+-				  MAX_SCHEDULE_TIMEOUT);
+-	mutex_unlock(&adev->notifier_lock);
+-	if (r <= 0)
+-		DRM_ERROR("(%ld) failed to wait for user bo\n", r);
+-	return true;
++		dma_fence_wait(fence, false);
++	}
++	dma_resv_iter_end(&cursor);
+ }
+ 
+-static const struct mmu_interval_notifier_ops amdgpu_hmm_gfx_ops = {
+-	.invalidate = amdgpu_hmm_invalidate_gfx,
+-};
+-
+ /**
+- * amdgpu_hmm_invalidate_hsa - callback to notify about mm change
++ * amdgpu_hmm_invalidate - callback to notify about mm change
+  *
+  * @mni: the range (mm) is about to update
+  * @range: details on the invalidation
+  * @cur_seq: Value to pass to mmu_interval_set_seq()
+  *
+- * We temporarily evict the BO attached to this range. This necessitates
+- * evicting all user-mode queues of the process.
++ * For a KFD BO we temporarily evict the BO attached to this range. This
++ * necessitates evicting all user-mode queues of the process.
++ *
++ * Block for operations on the BO to finish.
+  */
+-static bool amdgpu_hmm_invalidate_hsa(struct mmu_interval_notifier *mni,
+-				      const struct mmu_notifier_range *range,
+-				      unsigned long cur_seq)
++static bool amdgpu_hmm_invalidate(struct mmu_interval_notifier *mni,
++				  const struct mmu_notifier_range *range,
++				  unsigned long cur_seq)
+ {
+ 	struct amdgpu_bo *bo = container_of(mni, struct amdgpu_bo, notifier);
++	struct amdgpu_device *adev = amdgpu_ttm_adev(bo->tbo.bdev);
+ 
+ 	if (!mmu_notifier_range_blockable(range))
+ 		return false;
+ 
+-	amdgpu_amdkfd_evict_userptr(mni, cur_seq, bo->kfd_bo);
++	if (bo->kfd_bo)
++		amdgpu_amdkfd_evict_userptr(mni, cur_seq, bo->kfd_bo);
++
++	mutex_lock(&adev->notifier_lock);
++
++	mmu_interval_set_seq(mni, cur_seq);
++
++	amdgpu_vm_bo_invalidate(bo, false);
++
++	amdgpu_hmm_wait_resv(bo->parent->tbo.base.resv);
++
++	mutex_unlock(&adev->notifier_lock);
+ 
+ 	return true;
+ }
+ 
+-static const struct mmu_interval_notifier_ops amdgpu_hmm_hsa_ops = {
+-	.invalidate = amdgpu_hmm_invalidate_hsa,
++static const struct mmu_interval_notifier_ops amdgpu_hmm_ops = {
++	.invalidate = amdgpu_hmm_invalidate,
+ };
+ 
+ /**
+@@ -131,14 +133,9 @@ int amdgpu_hmm_register(struct amdgpu_bo *bo, unsigned long addr)
+ {
+ 	int r;
+ 
+-	if (bo->kfd_bo)
+-		r = mmu_interval_notifier_insert(&bo->notifier, current->mm,
+-						    addr, amdgpu_bo_size(bo),
+-						    &amdgpu_hmm_hsa_ops);
+-	else
+-		r = mmu_interval_notifier_insert(&bo->notifier, current->mm, addr,
+-							amdgpu_bo_size(bo),
+-							&amdgpu_hmm_gfx_ops);
++	r = mmu_interval_notifier_insert(&bo->notifier, current->mm,
++					 addr, amdgpu_bo_size(bo),
++					 &amdgpu_hmm_ops);
+ 	if (r)
+ 		/*
+ 		 * Make sure amdgpu_hmm_unregister() doesn't call
+-- 
+2.43.0
+
