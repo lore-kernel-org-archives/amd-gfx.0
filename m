@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D11F4606A32D
-	for <amd-gfx@archiver.kernel.org>; Fri, 18 Dec 2026 09:22:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBE9C606A32D
+	for <amd-gfx@archiver.kernel.org>; Fri, 18 Dec 2026 09:26:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m81KJ3G0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QeRg84qE
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6DF5511352E;
-	Fri, 18 Dec 2026 09:22:39 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2F371113535
- for <amd-gfx@lists.freedesktop.org>; Fri, 18 Dec 2026 09:22:33 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id B03AB113534;
+	Fri, 18 Dec 2026 09:26:09 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1F760113534
+ for <amd-gfx@lists.freedesktop.org>; Fri, 18 Dec 2026 09:26:03 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 14A1B433F1;
- Fri, 18 Dec 2026 09:22:33 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA00B1F000D9;
- Fri, 18 Dec 2026 09:22:32 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 974DA60F67;
+ Fri, 18 Dec 2026 09:26:02 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C9DB1F000D9;
+ Fri, 18 Dec 2026 09:26:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797585753;
- bh=bNEPLZ8PVd0IQ/ZSlNJn4ppcLYsYAzG/wHdOGrRdIeg=;
+ s=k20260515; t=1797585962;
+ bh=tP7FKr1TCxKSlnwq+EfWOYU3/Yd2U7dGfd53igGuFEM=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=m81KJ3G0tb0Bni6dxrMw5qgNA00IaEQ5g8D0eNtX31DT7a+Me7Svrru2UAXgZ+g3M
- 2aesnGQ0+ymSGUDxesAd0xifxTALtfSbUzqmI5MbD5CARJfiwmQ1DAucGiP73rYqDT
- mBW7tDEJh0JrY52zpOGAdLKaf7MbszC1s4q8te2mwSBp+Klmc6sqJglTXuan9PRJOJ
- AuNIBpC1RGv0FyrYF0BkmB4ixljv12KRYz2GhTEEfzXEY/RzDFFKyIHgI6EaTu++sl
- fobN1A/cwhla7TgDn/xA5rz5Ajr1kAAT6o8wpng7e+A54Z0VCpHynvP+NiEcYn4qDG
- p0nJSlHQSOy1g==
-Message-ID: <sashiko-outbox-277153@kernel.org>
+ b=QeRg84qEHJF+4/jTw6mP+wFAVVO/sSK0EBjt62IYJlETEiEwelqMpIgYlZd1vcwnr
+ GZQ3L/iFHK/frZ2AehISgLD4NnmIlBKHKPXkx5axiytS5uL4zKSIwaPQ9DV+Gk5IrR
+ LJ3g3/U0/GRQSreQeWfUmAYo7cEP/+da6BSvK/oHIDUiL5h2giPzCsveRlnlH9Nc2a
+ PSHljRQAxaUMl07CHI7xSd/L7+pcs17Yf1QZSg4Q57lteNJydU6a5RUyeLg6Oc2Mhp
+ hhfdx3pfhAmIN0Ke7W3X+L+Y2sCY0AOJgom58GX6eTe/aDHtTtvm4tVxqAq94lt4gB
+ Wk1E2FpyLjgrg==
+Message-ID: <sashiko-outbox-277167@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 1/2] drm/amd/display: don't release an MST payload
- that holds no time slots
+Subject: Re: [PATCH v4 2/2] drm/amd/display: don't tear down a shared link
+ for a stale SST/MST stream
 To: "Bart Verwilst" <bart@verwilst.be>, amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261217202644.10361-2-bart@verwilst.be>
+In-Reply-To: <20261217202644.10361-3-bart@verwilst.be>
 References: <20261217202644.10361-1-bart@verwilst.be>
- <20261217202644.10361-2-bart@verwilst.be>
+ <20261217202644.10361-3-bart@verwilst.be>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 09:22:32 +0000
+Date: Fri, 18 Dec 2026 09:26:01 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,132 +51,223 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [High] drm/amd/display: double drm_dp_mst_put_port_malloc() on
-  repeated MST dealloc
-- [Low] drm/amd/display: Fixes tag cites 83a79dd6f4fb instead of
-  5aa1dfcdf0a4
-- [Low] drm/amd/display: driver reaches into internal DRM MST payload
-  state fields
+- [High] drm/amd/display: link_in_use_by_other_mode() misclassifies live
+  streams
+- [High] drm/amd/display: simultaneous disable inverts teardown onto
+  stale stream
+- [Medium] drm/amd/display: NULL deref in link_set_dsc_on_stream() via
+  stale_on_link
+- [Medium] drm/amd/display: link_in_use_by_other_mode() suppresses
+  link-loss teardown
+- [Medium] drm/amd/display: stale_on_link skips link encoder disable and
+  clock gating
 --
 
-commit b5de550dc9bf7a7c4f5e588aa7f52672541f35d9
+commit 6d8186d0dc1b5518dee17fa0f95484537925affc
 Author: Bart Verwilst <bart@verwilst.be>
 
-> drm/amd/display: don't release an MST payload that holds no time slots
->
-> dm_helpers_dp_mst_update_mst_mgr_for_deallocation() calls
-> drm_dp_remove_payload_part2() unconditionally. That function decrements
-> payload_count and moves next_start_slot back by the payload's time
-> slots. If the payload was never added with drm_dp_add_payload_part1(),
-> or was already released, both counters underflow. Every payload
-> allocated afterwards then starts at a bogus slot and ACT never
-> completes.
->
-> This can happen when the same stream is disabled twice, e.g. first by
-> link_set_all_streams_dpms_off_for_link() during a destructive link
-> verification and then again when userspace disables its CRTC, or when
-> the stream enable was aborted before its payload was allocated.
->
-> drm_dp_add_payload_part1() sets vc_start_slot and
-> drm_dp_remove_payload_part2() resets it to -1, so a negative
-> vc_start_slot means there is nothing to release. Skip the time slot
-> accounting in that case, but still drop the port reference of a deleted
-> payload and mark it unallocated, as drm_dp_remove_payload_part2() would.
->
-> Fixes: 83a79dd6f4fb ("drm/amd/display: adjust flow for deallocation mst p=
-ayload")
-> Signed-off-by: Bart Verwilst <bart@verwilst.be>
+drm/amd/display: don't tear down a shared link for a stale SST/MST stream
 
-[Severity: Low]
-Should the Fixes tag point to 5aa1dfcdf0a4 ("drm/mst: Refactor the flow for
-payload allocation/removement") instead?
+This commit adds a helper to detect when a DP link is already in use by an
+active stream of the opposite SST/MST mode and skips shared link teardown
+when disabling the stale stream.
 
-Commit 83a79dd6f4fb ("drm/amd/display: adjust flow for deallocation mst
-payload") only moved the existing drm_dp_remove_payload_part2() call.  The
-earlier refactor was what dropped the vc_start_slot =3D=3D -1 guard when
-splitting payload removal into part1 and part2.
-
-> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_helpers.c b/=
-drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_helpers.c
-> index 0863628c9d67c..26b4d600c3b5f 100644
-> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_helpers.c
-> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_helpers.c
-> @@ -550,10 +550,35 @@ void dm_helpers_dp_mst_update_mst_mgr_for_deallocat=
-ion(
-[ ... ]
-> +	if (new_payload->vc_start_slot >=3D 0) {
-> +		dm_helpers_construct_old_payload(mst_mgr, mst_state,
-> +						 new_payload, &old_payload);
-> +		drm_dp_remove_payload_part2(mst_mgr, mst_state, &old_payload,
-> +					    new_payload);
-> +	} else {
-> +		drm_dbg_kms(mst_mgr->dev,
-> +			    "MST payload for VCPI %d holds no time slots, nothing to release\=
-n",
-> +			    new_payload->vcpi);
-> +		/*
-> +		 * Still do what drm_dp_remove_payload_part2() does apart from
-> +		 * the time slot accounting: drop the port reference of a
-> +		 * deleted payload, which drm_dp_mst_destroy_state() skips, and
-> +		 * mark the payload as unallocated.
-> +		 */
-> +		if (new_payload->delete)
-> +			drm_dp_mst_put_port_malloc(new_payload->port);
+> diff --git a/drivers/gpu/drm/amd/display/dc/link/link_dpms_v1.c b/drivers=
+/gpu/drm/amd/display/dc/link/link_dpms_v1.c
+> index 4677ad4a2cd01..26e355ab21fbe 100644
+> --- a/drivers/gpu/drm/amd/display/dc/link/link_dpms_v1.c
+> +++ b/drivers/gpu/drm/amd/display/dc/link/link_dpms_v1.c
+> @@ -2487,6 +2487,42 @@ struct vpg *link_dpms_impl_get_vpg(struct pipe_ctx=
+ *pipe_ctx)
+>  	return get_vpg(pipe_ctx);
+>  }
+> =20
+> +/*
+> + * A sink can switch between SST and MST on the same link, e.g. a monitor
+> + * toggling Picture-by-Picture. The stream of the previous mode stays in=
+ the
+> + * state until userspace disables its CRTC, which can happen after a str=
+eam of
+> + * the new mode is already lit on this link. Returns true if such a stre=
+am of
+> + * the other mode is enabled on the link, i.e. the link must stay up.
+> + */
+> +static bool link_in_use_by_other_mode(const struct dc_link *link,
+> +				      const struct dc_stream_state *stream)
+> +{
+> +	const struct dc *dc =3D link->dc;
+> +	bool is_mst =3D stream->signal =3D=3D SIGNAL_TYPE_DISPLAY_PORT_MST;
+> +	int i;
+> +
+> +	if (!dc_is_dp_signal(stream->signal) || !dc->current_state)
+> +		return false;
+> +
+> +	for (i =3D 0; i < dc->res_pool->pipe_count; i++) {
+> +		const struct pipe_ctx *pipe =3D
+> +				&dc->current_state->res_ctx.pipe_ctx[i];
+> +		bool other_is_mst;
+> +
+> +		if (!pipe->stream || pipe->stream =3D=3D stream ||
+> +		    !is_master_pipe_for_link(link, pipe) ||
+> +		    pipe->stream->dpms_off ||
+> +		    !dc_is_dp_signal(pipe->stream->signal))
+> +			continue;
+> +
+> +		other_is_mst =3D pipe->stream->signal =3D=3D SIGNAL_TYPE_DISPLAY_PORT_=
+MST;
+> +		if (other_is_mst !=3D is_mst)
+> +			return true;
+> +	}
+> +
+> +	return false;
+> +}
 
 [Severity: High]
-Can this double-put new_payload->port and trigger a use-after-free when a
-payload is deallocated twice against the same mst_state?
+Can link_in_use_by_other_mode() misclassify a live stream of the current
+mode as stale?
 
-Each payload owns one port->malloc_kref reference.  On the first release,
-drm_dp_remove_payload_part2() drops that reference and resets vc_start_slot
-to -1, but leaves new_payload->delete set because drm_dp_mst_destroy_state()
-checks !pos->delete to avoid a second put.
+The check is symmetric: while a stale previous-mode stream remains in
+dc->current_state with dpms_off =3D=3D false (for example during the SST/MST
+switch window, or on 8b/10b MST-capable links where
+should_verify_link_capability_destructively() skips destructive
+verification), this returns true for the live stream as well.
 
-CPU0 (atomic commit)            CPU1 (HPD worker)
-drm_atomic_helper_swap_state()
-  installs mst_state
-  (delete=3D1, vc_start_slot>=3D0)
-                                handle_hpd_irq_helper()
-                                  mutex_lock(&dm->dc_lock)
-                                  ... -> deallocate_mst_payload()
-                                    drm_dp_remove_payload_part2()
-                                      vc_start_slot =3D -1
-                                      drm_dp_mst_put_port_malloc()
-                                  mutex_unlock(&dm->dc_lock)
-amdgpu_dm_commit_streams()
-  mutex_lock(&dm->dc_lock)
-  dc_commit_streams()
-    ... -> deallocate_mst_payload()
-      vc_start_slot < 0, delete =3D=3D 1
-      drm_dp_mst_put_port_malloc()  <-- double put / use-after-free
+If userspace disables or modesets a live current-mode stream before
+disabling the stale CRTC, link_set_dpms_off_v1() skips
+deallocate_mst_payload() / update_sst_payload(), sink DSC disable, USB4
+bandwidth deallocation, and disable_link().  For MST, software bookkeeping
+still removes the stream from link->mst_stream_alloc_table and DRM's MST
+manager without updating the branch device or hardware allocation table,
+leaving software state out of sync with hardware and the PHY powered on.
 
-Underflowing port->malloc_kref frees struct drm_dp_mst_port while
-aconnector->mst_output_port still references it.  Tracking whether the port
-reference has already been dropped (or handling this state transition inside
-drm_dp_remove_payload_part2()) would avoid the double put.
+Checking link->type (such as dc_connection_mst_branch vs. SST) to confirm
+that stream belongs to the inactive mode would avoid this.
 
-> +		new_payload->payload_allocation_status =3D
-> +			DRM_DP_MST_PAYLOAD_ALLOCATION_NONE;
-> +	}
+[Severity: Medium]
+Does checking dc->current_state here suppress link teardown during
+link-loss recovery?
 
-[Severity: Low]
-Should this cleanup live in drm_dp_remove_payload_part2() instead of
-reaching into payload->delete and payload->payload_allocation_status here?
+dp_handle_link_loss() (and dp_retrain_link_dp_test()) gathers all active
+master pipes via link_get_master_pipes_with_dpms_on() and calls
+set_dpms_off(pipes[i]) in a loop without clearing pipes[i]->stream or
+setting pipes[i]->stream->dpms_off between iterations.
 
-No other DRM driver accesses those fields outside drm_dp_mst_topology.c.
-Duplicating the tail of drm_dp_remove_payload_part2() couples amdgpu_dm to
-drm_dp_mst_destroy_state()'s internal port refcounting convention; guarding
-vc_start_slot < 0 in the MST helper would keep that contract encapsulated.
+If a link-loss IRQ occurs while both a stale stream and a live
+opposite-mode stream have dpms_off =3D=3D false, every iteration sees the
+other pipe still active and takes stale_on_link =3D true.  Neither pipe runs
+disable_link() or hardware payload deallocation, leaving the PHY active
+and payload tables out of sync when set_dpms_on() retrains the link.
+
+[ ... ]
+
+> @@ -2502,6 +2539,17 @@ enum dc_status link_set_dpms_off_v1(struct pipe_ct=
+x *pipe_ctx)
+>  		/* No real hardware to program for virtual signals. */
+>  		return DC_DPMS_SKIPPED_HANDSHAKE;
+> =20
+> +	/*
+> +	 * Tearing down the stale stream of a previous SST/MST mode must not
+> +	 * touch what the new mode's stream shares with it: sink power
+> +	 * (DP_SET_POWER), sink DSC, the PHY, USB4 bandwidth, or the link
+> +	 * encoder's payload allocation. Only release the stream's own resource=
+s.
+> +	 */
+> +	stale_on_link =3D link_in_use_by_other_mode(link, stream);
+> +	if (stale_on_link)
+> +		DC_LOG_WARNING("%s: stale signal %x on link %u, link in use, kept up\n=
+",
+> +			       __func__, stream->signal, link->link_index);
+
+[Severity: High]
+When both the stale stream and the live stream are disabled in one commit
+(for example on unplug, suspend, or disabling both CRTCs), can this invert
+teardown so the stale stream drives disable_link()?
+
+dcn401_reset_hw_ctx_wrap() (and sibling dcn*_reset_hw_ctx_wrap() helpers)
+iterates pipes from pipe_count - 1 down to 0, calling
+reset_back_end_for_pipe() and clearing pipe_ctx_old->stream one pipe at a
+time (link_set_all_streams_dpms_off_for_link() has the same sequential
+behavior).  When the live stream is on a higher pipe index than the stale
+stream (e.g., stale SST on pipe 0 and live MST with DSC on pipe 1), pipe 1
+runs first, hits stale_on_link =3D true, and skips MST payload teardown,
+sink DSC disable, and disable_link().
+
+Pipe 0 then runs with pipe 1 already cleared, sees stale_on_link =3D false,
+and executes full link teardown using its own stale link_res, signal, and
+DSC flags.  That either dispatches disable_link() to the wrong DIO/HPO
+link_hwss (leaving hpo_dp_link_enc active) or runs
+update_sst_payload(false) against an MST sink while leaving sink DSC
+enabled.
+
+[ ... ]
+
+> @@ -2556,7 +2635,9 @@ enum dc_status link_set_dpms_off_v1(struct pipe_ctx=
+ *pipe_ctx)
+>  		}
+>  	}
+> =20
+> -	if (stream->signal =3D=3D SIGNAL_TYPE_DISPLAY_PORT &&
+> +	if (stale_on_link) {
+> +		dc->hwss.disable_stream(pipe_ctx);
+> +	} else if (stream->signal =3D=3D SIGNAL_TYPE_DISPLAY_PORT &&
+>  			!dp_is_128b_132b_signal(pipe_ctx)) {
+
+[Severity: Medium]
+Does skipping disable_link() here leak the stale stream's link encoder
+hardware and clock gating when the link switched encoding between
+128b/132b and 8b/10b?
+
+When a new 8b/10b stream replaces an active 128b/132b link, enable_link()
+calls disable_link(link, &pipe_ctx->link_res, ...) using the new stream's
+link_res (where hpo_dp_link_enc is NULL), so it dispatches to
+dio_link_hwss and never calls disable_hpo_dp_link_output().
+
+Skipping disable_link() when the stale 128b/132b stream is later disabled
+leaves hpo_dp_link_enc->funcs->link_disable() and
+set_symclk32_le_root_clock_gating(..., false) uncalled even after
+resource_remove_stream_from_ctx() returns hpo_dp_link_enc to the pool.
+Symmetrically, an 8b/10b-to-128b/132b transition never calls
+link_encoder_disable() on the DIO link encoder.
+
+[ ... ]
+
+> @@ -2575,7 +2656,10 @@ enum dc_status link_set_dpms_off_v1(struct pipe_ct=
+x *pipe_ctx)
+>  	edp_set_panel_assr(link, pipe_ctx, &panel_mode_dp, false);
+> =20
+>  	if (stream->timing.flags.DSC) {
+> -		if (dc_is_dp_signal(stream->signal))
+> +		if (stale_on_link)
+> +			/* release our DSC, leave the sink's DSC_ENABLE alone */
+> +			link_set_dsc_on_stream(pipe_ctx, false);
+> +		else if (dc_is_dp_signal(stream->signal))
+>  			link_set_dsc_enable(pipe_ctx, false);
+>  		else if (dc_is_hdmi_frl_signal(stream->signal))
+>  			link_set_dsc_on_stream(pipe_ctx, false);
+
+[Severity: Medium]
+Can calling link_set_dsc_on_stream() directly here trigger a NULL pointer
+dereference when pipe_ctx->stream_res.dsc is NULL?
+
+link_set_dsc_enable() checks if (!dsc) before calling
+link_set_dsc_on_stream(), whereas link_set_dsc_on_stream() unconditionally
+dereferences dsc->ctx->logger in DC_LOGGER_INIT() and
+odm_pipe->stream_res.dsc->funcs->dsc_disconnect().  On a non-DSC ASIC
+(such as DCN 1.0) where stream_res.dsc is NULL, stream->timing.flags.DSC
+can still be forced on via debugfs in apply_dsc_policy_for_stream().
+
+Guarding this call with pipe_ctx->stream_res.dsc (or checking dsc inside
+link_set_dsc_on_stream()) would avoid the oops.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217202644.1036=
-1-1-bart@verwilst.be?part=3D1
+1-1-bart@verwilst.be?part=3D2
