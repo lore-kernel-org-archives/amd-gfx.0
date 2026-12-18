@@ -2,125 +2,124 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF29A606A6BD
-	for <amd-gfx@archiver.kernel.org>; Fri, 18 Dec 2026 15:09:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 882AE606A688
+	for <amd-gfx@archiver.kernel.org>; Fri, 18 Dec 2026 15:11:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=ypHTkZYa
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=wz9Cpco8
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 74AC91137C1;
-	Fri, 18 Dec 2026 15:09:53 +0000 (UTC)
-Received: from BL2PR02CU003.outbound.protection.outlook.com
- (mail-eastusazon11011057.outbound.protection.outlook.com [52.101.52.57])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E5B601137AF
- for <amd-gfx@lists.freedesktop.org>; Fri, 18 Dec 2026 15:09:46 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1FBB51137CD;
+	Fri, 18 Dec 2026 15:11:28 +0000 (UTC)
+Received: from MW6PR02CU001.outbound.protection.outlook.com
+ (mail-westus2azon11012031.outbound.protection.outlook.com [52.101.48.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id EE1911137BC
+ for <amd-gfx@lists.freedesktop.org>; Fri, 18 Dec 2026 15:11:21 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=YQTOoQndW1Oz+TiIanXa33iFMRoBnEZcf50Z05NuV/NMdiOyGXA8RDMfE2nFh2zxR8hrTnRiWUjsOsql03t8B/dMmN4Qz0eFvBmXZFnZpYzsW8q6hSs8z6opSRfHL9YwnhR+GvtZBBgU8mgx606KoICDzkR6jHkQ1eF9gFkPi0zCQIRbnZAZp7eW+ohjQiJMNAimP0NgvQefc0KqFrkSKBAOb1joZLUwMkuQttMOrquNOoROwPgWUh0tEu+NC/ER2wSOVJVU6U1oDyIeChDM6258Cox0vA6SqleQ9hpPzaW6SeMGZBUKhvXEE4rMFshTwgHfvvvzWRW6SqffQLR4dQ==
+ b=jA/VkU86dey1d+LV4+5SF4wrUhnqpm9tPkPCE9c+B3iwzDzsdRcAe3/bVwvOiEcmUE8O5ufXih+Wa0W6Pm7P2DINJoQa644IT2mnVlSR8IICHSIUjmV4L48Wr+xQmCO0cRkIztJACZqrpswt2veAX7C7r8QSiLywMpWhckVi4Y/F1fu0O1FZ6de8hGJ3skQAYwXxAsEPXHwLmjITEdghbK242xuE1pz+MAgIf3LcdgLZ459yzxeVTI7YvN92e1sRPrZI6hXSG7kwWA96wGczQfhaw/zu7XDZRxWPgsh35CDVhrTLGtb2wVArMolnbPcqJQhexhj+NytdLAyKJR235A==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=LYGoROjrQYsODrbi1JiyzgRJ96MqHtDR5mb9uNBM4H4=;
- b=lisT3/M6GUG3YCT9+7S5ROv8xA7BP7wAZuCfm6CnaM3UgLHyhOZi+/f//Hlx+4BbDqWlPjPBxEKO68EHn8fnEbSHojOlYNTC7r9IR+RktaDJftYmgAS5BoIDzEZXS3ei2rkInTWBBoEiNJ1HUK64yQtOaZQf/64laRmyD1e+WtS3ylV1u8TnHcVjgFhex5AxLrdI4pON62YY5YAHmA1pd84O2DiaR8nER9qVYxio5K8uCli3WX6qWpHQlzQdpwDz671l0VaP9yXQ43Jbidj5aoKW9HMXHVEzNxUWYk81u9l5oFTDn3rJXMPujy5903LoopaqR5WQXUJlxGEKeNrfmA==
+ bh=rJKaRR5nW9rTf6X95XbRn3auHAR1Ujrgzt8rgb3dyCI=;
+ b=o99S99KKHKbe1G7+72WcswoTt7RktrF3jgRn9/HzWAUOPYVyVA66gHEmzApz3YL8YATXDtGZTY3siM1DfPsdHR5S8ihYHDjEe2byiS6KQlbvrqdP1aSIRDGT8wiuZJ1REI8c70iEqJRwCI42jDXWaWXasVXLx1vSiLsC1TbENb7fobGBq3U1Rw6kwASIXEOjQAE2XW0WVBh7zn3Vo6+nzB1x4EKAa140ILrz4PSeJe3Vss8V/7C2hJlgdpjY+eR29X/q2/c1Jfn04j08u/jLyecCJ7/2c4rbPNL6ywe/XVcR15GfvousVwujNL19KSsv0Xa0VbsX3BHAP47kiAkdgg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
  header.d=amd.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=LYGoROjrQYsODrbi1JiyzgRJ96MqHtDR5mb9uNBM4H4=;
- b=ypHTkZYah8xodh2PX0wg6HWJZlMlfWMB1nRYKUkNwIfA/x4w0mU5IghSUoFRjbYTP+8u67VIXaefg1Cm8bNoeRwWJeFgOoq4qh3SODv1CvTwkwo/+kj2m585mvi6jFH3013poA9JNiyJ1z4vYSnJswpABEj29rExz/K/rqvmwMI=
+ bh=rJKaRR5nW9rTf6X95XbRn3auHAR1Ujrgzt8rgb3dyCI=;
+ b=wz9Cpco85Q3n5BxDiBP+3mOyjzODjJB7mV5/qcLwy7NgWDf9bhWxa+qq20M6C49XRVDSM+mjPsMPHT74+VmA71BsoT+56HVzTVDnc0blKznYOILA4aZ6eFLG9YosMXgPXSKT4jztAFG96q+0YxKcqZHOZcTiP6WDFMBxlLoyUWU=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=amd.com;
 Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
- by SJ2PR12MB7918.namprd12.prod.outlook.com (2603:10b6:a03:4cc::20)
+ by MW6PR12MB8915.namprd12.prod.outlook.com (2603:10b6:303:23e::16)
  with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Fri, 18 Dec
- 2026 15:09:43 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.19; Fri, 18 Dec
+ 2026 15:11:18 +0000
 Received: from PH7PR12MB5685.namprd12.prod.outlook.com
  ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
  ([fe80::ce69:cfae:774d:a65c%5]) with mapi id 15.21.0731.010; Fri, 18 Dec 2026
- 15:09:43 +0000
-Message-ID: <98d612a7-2137-4bed-826c-bbc4ad4b8b5f@amd.com>
-Date: Fri, 18 Dec 2026 16:09:39 +0100
+ 15:11:17 +0000
+Message-ID: <f0a0d948-a12b-4f52-80ff-3ceba16d0415@amd.com>
+Date: Fri, 18 Dec 2026 16:11:12 +0100
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/3] drm/amdgpu: Check for null ttm before some
- ttm_to_amdgpu_ttm_tt
+Subject: Re: [PATCH 3/3] drm/amdgpu: Add immutable bo is userptr flag
 To: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>, amd-gfx@lists.freedesktop.org
 Cc: kernel-dev@igalia.com, Alex Deucher <alexander.deucher@amd.com>,
  =?UTF-8?Q?Timur_Krist=C3=B3f?= <timur.kristof@gmail.com>,
  Zakaria <zakaria.belkadi@inria.fr>
 References: <20261218142442.53824-1-tvrtko.ursulin@igalia.com>
- <20261218142442.53824-3-tvrtko.ursulin@igalia.com>
+ <20261218142442.53824-4-tvrtko.ursulin@igalia.com>
 Content-Language: en-US
 From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-In-Reply-To: <20261218142442.53824-3-tvrtko.ursulin@igalia.com>
+In-Reply-To: <20261218142442.53824-4-tvrtko.ursulin@igalia.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: FR4P281CA0424.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:d1::17) To PH7PR12MB5685.namprd12.prod.outlook.com
+X-ClientProxiedBy: FR4P281CA0432.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:d1::18) To PH7PR12MB5685.namprd12.prod.outlook.com
  (2603:10b6:510:13c::22)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|SJ2PR12MB7918:EE_
-X-MS-Office365-Filtering-Correlation-Id: bfce6a4d-5834-4cfa-f41b-08df5d18f1db
+X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|MW6PR12MB8915:EE_
+X-MS-Office365-Filtering-Correlation-Id: 215dc700-41d1-4532-825d-08df5d1929f1
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|23010399003|1800799024|366016|11063799006|56012099006|4143699003|6133799003|22082099003|18002099003|260925022911599003|260925021311599003|260925021911599003|261028144727099003|261022105027099003|261026140227099003|261021123027099003|261021121427099003|261102123227099003|261009223027099003|261026121527099003|10067099003;
-X-Microsoft-Antispam-Message-Info: /0i845YDdoC6UEDJD9hcYpv5sCSOsaiHhjEfB2Li2ktn1lWLFY3WBXiw7Z6JPP+WlizIszz0GbHOXVLGZyq7KNeVJCe+l9LhSr7QtE6pSdd+PkJTO3326fSeoS1IiCN1D/YoYhPxCip130EehCRylikxmEeAVFfuk2xvmzFBaIiKvvuBWEqNTLjN1r+glyQJn4eJUyLm1LD9LzNRYs5ZuXasZ5XhZRMZidEd7pEthYp0fNvHHwrZ522j5nOyQWRxeCpyAkf2jrFFavzYxJckI9DerLhdv3nTROBec4Z0YBDVX4sABxdO9SwPvC85n2aVZquDJz5y/7Wxe7gz9A9irLn+Pr21v2alrTdsLHg3cRUAKXmpWB+JLNPbJMUUM8H7jQycSHokeFaRyamdmXSuOxt/8hZwPfJsk8I6jg7O01OHiu7/VtM/VGuTQNBDZj+sA1mACraF5eIWmbKJRsBALPAETE54u52InHLL46aVKzJzZLtMX3a4oDERsZSBTFnO7oHo5ytBLRbxHuwQjGI82r0WfvBQro8ZMBB9kHK9N+1Rft1E2vVFObzfWtI1LYEzW91zDFJiuCRwGFarxVv+KKkUKFfM9g6vENWPjRk6mCgTsYwsLyvZEdI1eMb+/Brudjk9buyuK8PkHezMJMNhyzJheWF3T0QinOoMlwtGVac=
+ ARA:13230040|376014|1800799024|366016|23010399003|18002099003|22082099003|261102123227099003|10067099003|56012099006|261102130727099003|261009223027099003|261028144727099003|261009220027099003|261009221727099003|261009223327099003|261009221227099003|261026140227099003|261021121427099003|261021123027099003|261026121527099003|4143699003|11063799006|261022105027099003;
+X-Microsoft-Antispam-Message-Info: qvI17WbwMU8RLjp5yZjMdWRxhCbY4NTe7K7mCrcfJaCNnOQ3wQQ9/V/itE460zjRG2pVxvBN+XbOznXt/4GFleojYIm4yX7jZVRHuQPpJDp37kkG9+4L1FnGgAMLaAhf822YNLs4OHoPFc0tKmls6ipPzZ8GUt8DEdEg12bg1Chp1EfNqoD8pJcJjqZClVs0ws4JT41oWZSnTDkdc0Xc/aPjXgJcFGCaGHqtegYNrrLSxq9o78UwngJAeX24hVE/HmvRRWliDSY21eO8+nn6PlPFS5lM4vz/gR07goL6Vt1FECu7J6Kb0R82KEm1kmFnMbLLbb8OKc4xNXd8DyIWtLKwXS1Ewgry7wvfprR6EGHlJcsFStfv4RNytJQSKC/xFjPFVKFfVud3i8Q2xBcOFNVmAA/zdcCdyYpP+4A3PH3pRDQK+UZ7U84f6CaCznuymhkXJx/bEOKCBs1+vBier1Zxi+YcZwsRXZQw3eka9/++O4/EvFz6SpEMMqX1gG7uNsolzdo+CKxvxanzOWyxLYojjS51nCmeXxLag74yInKrhEFGGumB9ilu/jryu6XdrM8Z1mG961dtKl+8ti9cOXR5wgxsP/yjBYROC16JiK+PHvKIgZs9VVw2KL7kMFyVTme0uznky8FCQTqOUOirtv2j7/+18y6M8k0rzk4wb+w=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:PH7PR12MB5685.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(376014)(23010399003)(1800799024)(366016)(11063799006)(56012099006)(4143699003)(6133799003)(22082099003)(18002099003)(260925022911599003)(260925021311599003)(260925021911599003)(261028144727099003)(261022105027099003)(261026140227099003)(261021123027099003)(261021121427099003)(261102123227099003)(261009223027099003)(261026121527099003)(10067099003);
+ SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(18002099003)(22082099003)(261102123227099003)(10067099003)(56012099006)(261102130727099003)(261009223027099003)(261028144727099003)(261009220027099003)(261009221727099003)(261009223327099003)(261009221227099003)(261026140227099003)(261021121427099003)(261021123027099003)(261026121527099003)(4143699003)(11063799006)(261022105027099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?bWZqcDhQQkJjWm9uSUxLZXdrM2NCNE9CWHU4bVhSSG9YS1R2VHcrRFBlQ2hU?=
- =?utf-8?B?Nk5mTHdpa1ExMzdDRXE5L2ZBZ2JuN0JobHpIc29BUGRzbmg2R1Vha2NWT3Ev?=
- =?utf-8?B?Z3FnRFI2dGpFV1ZFdkxNdSs4TzhiTFhCZ3VpV0s1bDBpNlJhVHZZY1F4TGh3?=
- =?utf-8?B?Mi9hTGRnZzMwdEpkMjJXTkNydVZDMXZaelI2VWlRdVdZdmhkYi9LU2FqZy9P?=
- =?utf-8?B?am9VYTYwQUZaUVhuQU1OLzh0Zm5vYkpvRnpGNFIzUWJ5SHdRSFRyMTk2UEMz?=
- =?utf-8?B?VFdpdjNUcWxvVTN5L1FQQStkTEgyVDJlYTFWMXkwWldVZVdjcCtheGYyYTBC?=
- =?utf-8?B?YTRUdE5lMG9SMC9oN0J6UmlLZXBkb3IzMnVrajFES0p3dkcxVGJmWGJ6RFZV?=
- =?utf-8?B?engrNUx6TTVkNjFGUXNVK3ZtVGtYWmFtTDdlejZPWm04cFlhZDlUMExEaTlv?=
- =?utf-8?B?a3BOcXdsZ1RCZHZLdlZmaFFLdy9QdlJ0RTU0NnRaSWJlb29vNC9jOG0veGRs?=
- =?utf-8?B?b0N0cWlzQ1FsdE1YT1BDUlZEWk84YlUzUkYzR3BLTklBMXF0bnA1UWJ1cGNk?=
- =?utf-8?B?RSt1OFFLcnZoelpucHNyVlhsVU9KcVdHWTdvYXpFSmhyUFhYb2Jqc2VhOS9x?=
- =?utf-8?B?cGwxL0krZDJMUlp6REhmRUF1UGlIa3BXekpKeGExVHcrY1BCbDhQVUJpUll4?=
- =?utf-8?B?SGFBNmdSWG4yVTE4NElDSzMwUW9wSHoyN3BuMzdhK2VOQjNrQzN6dWdvTWJU?=
- =?utf-8?B?YXhjbE56bWtzSnhzVXdES2tFVHg0N2E2Zk04MytQb2ZpcUUrRVFpSGgwRWwx?=
- =?utf-8?B?UURjODkwNXdnK3VkbFpjMi9tNFlMZ3lyTGFWai9zRG9DRUNxSGVsOWVwMjd2?=
- =?utf-8?B?MHlOMlNJclRWSDRPT3RJekRHNmpYY285U2U3Mm5UMmFEZ3d2OUpkajJRSnlz?=
- =?utf-8?B?eDhtbUVtNm5KTUxwV2ZnZkFFaTRQc250Mnp5YUVlcnVFRm9GT2g1TTdLTWdp?=
- =?utf-8?B?eVEwZWhXVG5hM3U5REZmWmYxdEkxSld2azNOUHpBZGJ1YVF3VUdMTUJrbXRL?=
- =?utf-8?B?WmxwNnltZWc0QU5TcGdyUGJRNEhQU1VETkVMS2JmQTVYcnlDdW84SW5peUpw?=
- =?utf-8?B?WVBzbnErQlVucThNdzcxd091RUcyZ0lTKzUvdXpVNE05NDB5d1IxdGV4d2N4?=
- =?utf-8?B?YnAwUDlZSjBkOUMxejkyK29BVU1aNUh5NkpVTmJIaHRtMXFERU01Y2svSTVT?=
- =?utf-8?B?aEhpMGpvVWRPaEpmWXJRQnQzWjZST1I2M0VYWXhvU1BGdVljQjRqN3dhYkZU?=
- =?utf-8?B?c3hPb1RCb2pucXZxNHZtZmRZUi92QUZ0V2hnWlFpRFNXTFc0aDRUeWZnNjJ4?=
- =?utf-8?B?bHdFcUVuZUM2SERmS0U1ekQrcG5mRkJoV1hVR25jc0xUZm5tQTU1TUdPTEJl?=
- =?utf-8?B?OStWeGR3ckJWbUs0SjAyZnpvbjljZENsUmN5VDhYQlJlMHJJMmJ6cnZCcjNR?=
- =?utf-8?B?c25FSUxEdytyT2t2WkcvZ0w2TXY2L3liQUNHWi9NU3VLb3VhQlg2T3Z6cnBk?=
- =?utf-8?B?NHFEUkYrUWRQNkhFZWtIL01yUWxjUm93OWdqK1pDWEYxQjlRNmV4MTJOblFT?=
- =?utf-8?B?dGhLTHRqNUwrQjI2emwwK00zQnhWcmpydURjaThEY0xPdkFXRFEvUTEwSFIw?=
- =?utf-8?B?cmVaUXpScHJDZEhvMmliTWJCZ2hHdk5aR3htSXF3SVNKdnZjcEE4YXd5UUhl?=
- =?utf-8?B?NmVvL0I0TXA4T0NxOUsyek8xcE5RODAwb3VtUjN2ZGpPK0Nob0lkK1lvcldr?=
- =?utf-8?B?aDdnWHNqeHp2K0YvVXczb1NDMGd6aEt6eGRpU0hKd1NIcVluUW56R3ZidGdP?=
- =?utf-8?B?YXJyL1VPbWQwbW5oWjlqY2xZaHJNaWRkdzYxYUd0cVFyWlZ4MlBxNThESUJw?=
- =?utf-8?B?eGtmckp2NDhJSjQ2dVppVFRJWllGeTVka0FKam94VWl1cW1yeFYzVVVXc2lm?=
- =?utf-8?B?bkJaVlpPMU92QVlJWTdoV2RUMFp0bmlrVmUzdGlqT0psUE9Sd3FJSitxdFYz?=
- =?utf-8?B?T3EyeG1hK1VOa3p5NG9oTW5idVhXUjNNSGFOcy8wTzd2RnhNa1lEeHlaaW1T?=
- =?utf-8?B?a29qTFA2YmJCYnRlVkliUU5Wa1FRTXBmTWJ4WTF2MWhPb0RCVUEvSU1CNDRE?=
- =?utf-8?B?RlJ4UnJVRW4yWk5uaENHYS9DQW91dkk1QUkwMGhlMU9SMElMWVBrb0dIdll0?=
- =?utf-8?B?SGtDcWt2aVpwalZMR1RVeHJMRjZ6c2hTOENFWDhXTXBvTDBlSVVTZzhEMnBY?=
- =?utf-8?Q?3KldlbWRWarOi66Ewe?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?cUxTUU1XeG53Vmk5TEQ4dW96MjVZS29iVWJmWHlzWDdhVDRLRWlFbndkNm1a?=
+ =?utf-8?B?R3R6ZFRPWjRYOU9zZW5HTXJOa29xQjVDUStwbGZxWjdyQTh3VFgwVmJGYjdh?=
+ =?utf-8?B?YjlCWG5CQlNUdDkrNGhGQVEvYzJKUVZiYjRTL0p2MWI1WDMvWk0vMm5rdXFr?=
+ =?utf-8?B?Tm1vNFRha0tRRXppRG5RS1I5ZDFjVEtOckFZRUhZZWh3R0E3OHRXWG5wZExS?=
+ =?utf-8?B?VTExZ1dHQ2hBM0wrQ1lRTEIybDdCTW9JN0kxdlVvTTIrMGJiTWxVR2oxMXF3?=
+ =?utf-8?B?UFlkL3RUV2xkMy8zdE5xWnN1ODIyMlJ4UlJxSjNXQXhIdFVqSUpUQ281OThT?=
+ =?utf-8?B?YjZES04wWTZUOUQ0emhqZzhIaWZuYlZhMmxUN24xNmJ4TVNCVHdhcEZ3cHNM?=
+ =?utf-8?B?Z3p1LzU4dE9Gc3pvUllZMjYvQ1lYWDYrekF1ZUVjMEJYOWJFV0RUZjlud3Nj?=
+ =?utf-8?B?Um9JbEhvWmpqTU9lNjArMkRrZUlteWF2ejk4cUtmMWZMSGl4eXE5YlFHNlVi?=
+ =?utf-8?B?M2NkSkpONGJaSE0wUGhSYXVMaHZQbFpwV2FaTWhGZnFlWnFFenhoakhiRGNh?=
+ =?utf-8?B?ZEg5QUtkbXpMWkM1LzdVVE9zcnZJczNHd0sxb1lyZEN0YXU1a1l0U2VHcTRo?=
+ =?utf-8?B?ZUJnbHd1UWlNRU15SE5XZjcxdDZTS0pzNHJ6dk1GcCtDcVN1U2YxbmZUcGFz?=
+ =?utf-8?B?YjdqR0UxK0ExWDNBR2ZhWXE1NEVJNGRqcHpTYWlabzRrTFUvTzFVamZlNyty?=
+ =?utf-8?B?OW4wbng4bElxWCtVTS9NYU1RVUljMmtabTVtUHFCdDdLVzBKNS9VYUl6YWNB?=
+ =?utf-8?B?K0krbTM5aDFaaHllWGFTR2NYODU4MTlXelNFVW5obCtXNmorem1SVHF5N0dO?=
+ =?utf-8?B?N1o2RXRQcmdKS3JVSGM4OHRYdVg4TW11ei80dEQrbTA4ZEdpM0UyQnBKL0lG?=
+ =?utf-8?B?aDQ5Q2FiMEl3RlFrVHFmTTEydU9XYUhjM3h6b0JKL2M3ZGdyV0RiNmlma2Rr?=
+ =?utf-8?B?aXpYWXJrVnlNMUhTblNYT1prcnFxR2Q5T0VwMjBBaWpHeVQ0dVM1RjA1d3Vy?=
+ =?utf-8?B?LzU5ZUJqV0p3cVpycUl1bWJrZzJLd2JUVlVWSmpTaXZwMW85Z2RhU3MveDRa?=
+ =?utf-8?B?aDhabjhONjZOMVQxdWRMRGVsVVNodE5VQW0rOFVBQUVVTzNwYVNsemJQWkJW?=
+ =?utf-8?B?TVlHeVVUeDVranBJci9JL3o1WVZjc2dtd2l0VCtNb1lLUk5PSVFmUWpFMU9N?=
+ =?utf-8?B?bFQ2Y1d5ZnRWSHBwQTd4ZkkwN0xKbFRocVZzcFRBaG85M3kxcEx3NE1OdDlj?=
+ =?utf-8?B?dzNuVXZueStNZlkrVWUxdUdubkt6Zng4OVJlNlQ4VVVVS1RTZ3p5SU5Xa3h5?=
+ =?utf-8?B?WW5UL1lGWWphQzdocXlRUHhRN1dITmtIbEFyZEpTeThEeWxyanEyZS9TaXNs?=
+ =?utf-8?B?Zk95WENSYW1QM0dSeTc0ZlhUbktnQzVIeldwNGNiRThQZkVOTjRUVWZvTGcy?=
+ =?utf-8?B?K2VPdUVQVEhzT1FtaFN1M0hGNngycUxSZzhCQ2pRZVRwMkY2M09wOWsyWWta?=
+ =?utf-8?B?dkd1Y00vVUpDODJmNTB3bEtMN1hRU0dURnBMZ3ErSHoyQnlyMTZhNm5aY2FU?=
+ =?utf-8?B?QmxENU9ZU0ZyWTlpdFI0bU5FQkZVSklHdE1LV1VyK1FOdnBkM3FPT0xPTlkr?=
+ =?utf-8?B?dXZpVUEyQ3NGL3JKeGl6a3VkUTExcVNIQjJnbHNDN0tZSFc4czBjWHpYZWo1?=
+ =?utf-8?B?ZGNZUzRrbUhFcXFUcjZtWll1YzBQYmlWYWZjTTE1WFZoTXJiMVlEdExrQzIz?=
+ =?utf-8?B?aUNJdjhGSVRNS0t2RVc0UTBEWDFnNzZtZXVGOTEvRmhDVXhuRi9VbXJFSmJq?=
+ =?utf-8?B?YUxxck5vYlJGa3ZvSmY1Y0xBUlBxUThvbXNFVWJoMFBNYzVlUFBxbjlxaHp5?=
+ =?utf-8?B?Z01vbWkvR0dXTUM0NEt5YkUxU3Z3M0VDdmFtSFI4MEJRYmxJVnJ2SFI3Qlcz?=
+ =?utf-8?B?ZlJrc3VuaGdDSGpTWDdzenZWd0NxQ2svaXMxL0k2THF4NGcrbUJpK0FEWjc0?=
+ =?utf-8?B?eXJzcGhpZm9zYWUwMXkyRGwzMEZrRi9VRW1YcUlKdnI3YzlCRzBlb0JQc0lI?=
+ =?utf-8?B?T3djUW44ME82c3FlQ1BjU21qYi91Z2hVcXRRTTV2RGE2Q29GWThMM2YyajEy?=
+ =?utf-8?B?YWRUWkh1RzMrZms4OXdsU2lnbXA5MC9yUzFLN2hiZnBwdWdyS2VSd2tBSitF?=
+ =?utf-8?B?cW9jUVUxVG1wWHNUMERCdmRZVDF6cWxaY0R3Wmt5Rlp6VlpOeDVZRlhBQjdx?=
+ =?utf-8?Q?n0DaHLmuSAqoiMCaMh?=
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: bfce6a4d-5834-4cfa-f41b-08df5d18f1db
+X-MS-Exchange-CrossTenant-Network-Message-Id: 215dc700-41d1-4532-825d-08df5d1929f1
 X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 15:09:42.9595 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 15:11:17.0390 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: a+Uthlfu4/tZpTILw7JD6lAaaHUKPCmhZzVZpYqh24eY/vVSlNxdqSbxyY0566td
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ2PR12MB7918
+X-MS-Exchange-CrossTenant-UserPrincipalName: AJbGbCWq/N+zuYy6Gq2jGAFQmkaR6FnfSP7Yy2S472fYOLHyGEeWGQRTULS0rirI
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW6PR12MB8915
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -140,16 +139,14 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 12/18/26 15:24, Tvrtko Ursulin wrote:
-> A few functions which use ttm_to_amdgpu_ttm_tt apparently support NULL
-> input but only check it after calling ttm_to_amdgpu_ttm_tt to first
-> convert to the amdgpu_ttm_tt object. This is fine, as it will currently
-> not explode, because the member is the first element, but to make this
-> safe against future changes lets check for NULL ttm first.
-> 
-> Alternatively a static assert that it is the first element is another
-> option but this seemed more obvious.
+> Track whether a buffer object has been created as userptr in an immutable
+> flag set at object creation and convert many current checks to use the
+> newly added amdgpu_bo_is_userptr() helper. This is immutable and therefore
+> better than inferring the type from the TTM layer.
 
-Yeah that is what I think we should do instead.
+Yeah clear NAK, that is intentionally not done this way.
+
+If a BO is an userptr or not is a property of the tt object backing it and not the BO itself.
 
 Regards,
 Christian.
@@ -161,79 +158,219 @@ Christian.
 > Cc: Timur Kristóf <timur.kristof@gmail.com>
 > Cc: Zakaria <zakaria.belkadi@inria.fr>
 > ---
->  drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c | 27 ++++++++++---------------
->  1 file changed, 11 insertions(+), 16 deletions(-)
+>  .../gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c  | 13 ++++++------
+>  drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c        | 21 +++++++++----------
+>  drivers/gpu/drm/amd/amdgpu/amdgpu_dma_buf.c   |  2 +-
+>  drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c       |  9 ++++----
+>  drivers/gpu/drm/amd/amdgpu/amdgpu_object.c    |  2 +-
+>  drivers/gpu/drm/amd/amdgpu/amdgpu_object.h    | 17 +++++++++++++++
+>  6 files changed, 40 insertions(+), 24 deletions(-)
 > 
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
-> index 5093317961d1..fe2c8a8aab9b 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
-> @@ -1374,15 +1374,13 @@ int amdgpu_ttm_tt_set_userptr(struct ttm_buffer_object *bo,
->   */
->  struct mm_struct *amdgpu_ttm_tt_get_usermm(struct ttm_tt *ttm)
->  {
-> -	struct amdgpu_ttm_tt *gtt = ttm_to_amdgpu_ttm_tt(ttm);
-> +	struct amdgpu_ttm_tt *gtt;
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c
+> index 5555b44f8c20..4458c053b199 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c
+> @@ -440,8 +440,7 @@ static int amdgpu_amdkfd_bo_validate(struct amdgpu_bo *bo, uint32_t domain,
+>  	struct ttm_operation_ctx ctx = { false, false };
+>  	int ret;
 >  
-> -	if (gtt == NULL)
-> +	if (!ttm)
->  		return NULL;
+> -	if (WARN(amdgpu_ttm_tt_get_usermm(bo->tbo.ttm),
+> -		 "Called with userptr BO"))
+> +	if (WARN(amdgpu_bo_is_userptr(bo), "Called with userptr BO"))
+>  		return -EINVAL;
 >  
-> -	if (gtt->usertask == NULL)
-> -		return NULL;
-> -
-> -	return gtt->usertask->mm;
-> +	gtt = ttm_to_amdgpu_ttm_tt(ttm);
-> +	return gtt->usertask ? gtt->usertask->mm : NULL;
->  }
+>  	/* bo has been pinned, not need validate it */
+> @@ -935,7 +934,7 @@ static int kfd_mem_attach(struct amdgpu_device *adev, struct kgd_mem *mem,
+>  			 va + bo_size, vm);
 >  
->  /*
-> @@ -1393,15 +1391,16 @@ struct mm_struct *amdgpu_ttm_tt_get_usermm(struct ttm_tt *ttm)
->  bool amdgpu_ttm_tt_affect_userptr(struct ttm_tt *ttm, unsigned long start,
->  				  unsigned long end, unsigned long *userptr)
->  {
-> -	struct amdgpu_ttm_tt *gtt = ttm_to_amdgpu_ttm_tt(ttm);
-> +	struct amdgpu_ttm_tt *gtt;
->  	unsigned long size;
->  
-> -	if (gtt == NULL || !gtt->userptr)
-> +	if (!amdgpu_ttm_tt_is_userptr(ttm))
->  		return false;
->  
->  	/* Return false if no part of the ttm_tt object lies within
->  	 * the range
+>  		if ((adev == bo_adev && !(mem->alloc_flags & KFD_IOC_ALLOC_MEM_FLAGS_MMIO_REMAP)) ||
+> -		    (amdgpu_ttm_tt_get_usermm(mem->bo->tbo.ttm) && reuse_dmamap(adev, bo_adev)) ||
+> +		    (amdgpu_bo_is_userptr(mem->bo) && reuse_dmamap(adev, bo_adev)) ||
+>  		    (mem->domain == AMDGPU_GEM_DOMAIN_GTT && reuse_dmamap(adev, bo_adev)) ||
+>  		    same_hive) {
+>  			/* Mappings on the local GPU, or VRAM mappings in the
+> @@ -950,7 +949,7 @@ static int kfd_mem_attach(struct amdgpu_device *adev, struct kgd_mem *mem,
+>  			attachment[i]->type = KFD_MEM_ATT_SHARED;
+>  			bo[i] = bo[0];
+>  			drm_gem_object_get(&bo[i]->tbo.base);
+> -		} else if (amdgpu_ttm_tt_get_usermm(mem->bo->tbo.ttm)) {
+> +		} else if (amdgpu_bo_is_userptr(mem->bo)) {
+>  			/* Create an SG BO to DMA-map userptrs on other GPUs */
+>  			attachment[i]->type = KFD_MEM_ATT_USERPTR;
+>  			ret = create_dmamap_sg_bo(adev, mem, &bo[i]);
+> @@ -2100,7 +2099,7 @@ int amdgpu_amdkfd_gpuvm_map_memory_to_gpu(
+>  	 * sure that the MMU notifier is no longer running
+>  	 * concurrently and the queues are actually stopped
 >  	 */
-> +	gtt = ttm_to_amdgpu_ttm_tt(ttm);
->  	size = (unsigned long)gtt->ttm.num_pages * PAGE_SIZE;
->  	if (gtt->userptr > end || gtt->userptr + size <= start)
->  		return false;
-> @@ -1417,12 +1416,7 @@ bool amdgpu_ttm_tt_affect_userptr(struct ttm_tt *ttm, unsigned long start,
->   */
->  bool amdgpu_ttm_tt_is_userptr(struct ttm_tt *ttm)
+> -	if (amdgpu_ttm_tt_get_usermm(bo->tbo.ttm)) {
+> +	if (amdgpu_bo_is_userptr(bo)) {
+>  		mutex_lock(&mem->process_info->notifier_lock);
+>  		is_invalid_userptr = !!mem->invalid;
+>  		mutex_unlock(&mem->process_info->notifier_lock);
+> @@ -2131,7 +2130,7 @@ int amdgpu_amdkfd_gpuvm_map_memory_to_gpu(
+>  	 * the queues are still stopped and we can leave mapping for
+>  	 * the next restore worker
+>  	 */
+> -	if (amdgpu_ttm_tt_get_usermm(bo->tbo.ttm) &&
+> +	if (amdgpu_bo_is_userptr(bo) &&
+>  	    bo->tbo.resource->mem_type == TTM_PL_SYSTEM)
+>  		is_invalid_userptr = true;
+>  
+> @@ -2351,7 +2350,7 @@ int amdgpu_amdkfd_gpuvm_map_bo_to_kernel(struct kgd_mem *mem, void **kptr,
+>  	int ret;
+>  	struct amdgpu_bo *bo = mem->bo;
+>  
+> -	if (amdgpu_ttm_tt_get_usermm(bo->tbo.ttm)) {
+> +	if (amdgpu_bo_is_userptr(bo)) {
+>  		pr_err("userptr can't be mapped to kernel\n");
+>  		return -EINVAL;
+>  	}
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c
+> index 71e2b83faa12..f1c5565a062c 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c
+> @@ -967,24 +967,23 @@ static int amdgpu_cs_parser_bos(struct amdgpu_cs_parser *p,
+>  	amdgpu_bo_list_for_each_userptr_entry(e, list) {
+>  		struct mm_struct *usermm;
+>  
+> +		if (WARN_ON_ONCE(!amdgpu_bo_is_userptr(e->bo)))
+> +			continue;
+> +		else if (!e->user_invalidated)
+> +			continue;
+> +
+>  		usermm = amdgpu_ttm_tt_get_usermm(e->bo->tbo.ttm);
+>  		if (usermm && usermm != current->mm) {
+>  			r = -EPERM;
+>  			goto out_free_user_pages;
+>  		}
+>  
+> -		if (amdgpu_ttm_tt_is_userptr(e->bo->tbo.ttm) &&
+> -		    e->user_invalidated) {
+> -			amdgpu_bo_placement_from_domain(e->bo,
+> -							AMDGPU_GEM_DOMAIN_CPU);
+> -			r = ttm_bo_validate(&e->bo->tbo, &e->bo->placement,
+> -					    &ctx);
+> -			if (r)
+> -				goto out_free_user_pages;
+> +		amdgpu_bo_placement_from_domain(e->bo, AMDGPU_GEM_DOMAIN_CPU);
+> +		r = ttm_bo_validate(&e->bo->tbo, &e->bo->placement, &ctx);
+> +		if (r)
+> +			goto out_free_user_pages;
+>  
+> -			amdgpu_ttm_tt_set_user_pages(e->bo->tbo.ttm,
+> -						     e->range);
+> -		}
+> +		amdgpu_ttm_tt_set_user_pages(e->bo->tbo.ttm, e->range);
+>  	}
+>  
+>  	amdgpu_cs_get_threshold_for_moves(p->adev, &p->bytes_moved_threshold,
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_dma_buf.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_dma_buf.c
+> index 3c574c82bbbe..c63f2dd34f63 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_dma_buf.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_dma_buf.c
+> @@ -426,7 +426,7 @@ struct dma_buf *amdgpu_gem_prime_export(struct drm_gem_object *gobj,
+>  	};
+>  	int ret;
+>  
+> -	if (amdgpu_ttm_tt_is_userptr(bo->tbo.ttm) ||
+> +	if (amdgpu_bo_is_userptr(bo) ||
+>  	    bo->flags & AMDGPU_GEM_CREATE_VM_ALWAYS_VALID)
+>  		return ERR_PTR(-EPERM);
+>  
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c
+> index 0032ab6898ab..54b3ef59cc0d 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c
+> @@ -388,7 +388,7 @@ static int amdgpu_gem_object_mmap(struct drm_gem_object *obj, struct vm_area_str
 >  {
-> -	struct amdgpu_ttm_tt *gtt = ttm_to_amdgpu_ttm_tt(ttm);
-> -
-> -	if (gtt == NULL || !gtt->usertask)
-> -		return false;
-> -
-> -	return true;
-> +	return ttm && ttm_to_amdgpu_ttm_tt(ttm)->usertask;
+>  	struct amdgpu_bo *bo = gem_to_amdgpu_bo(obj);
+>  
+> -	if (amdgpu_ttm_tt_is_userptr(bo->tbo.ttm))
+> +	if (amdgpu_bo_is_userptr(bo))
+>  		return -EPERM;
+>  	if (bo->flags & AMDGPU_GEM_CREATE_NO_CPU_ACCESS)
+>  		return -EPERM;
+> @@ -609,6 +609,7 @@ int amdgpu_gem_userptr_ioctl(struct drm_device *dev, void *data,
+>  	bo->preferred_domains = AMDGPU_GEM_DOMAIN_GTT;
+>  	bo->allowed_domains = AMDGPU_GEM_DOMAIN_GTT;
+>  	bo->parent = amdgpu_bo_ref(fpriv->vm.root.bo);
+> +	bo->flags |= AMDGPU_BO_FLAG_USERPTR;
+>  	r = amdgpu_ttm_tt_set_userptr(&bo->tbo, args->addr, args->flags);
+>  	if (r)
+>  		goto release_object;
+> @@ -679,7 +680,7 @@ int amdgpu_gem_mmap_ioctl(struct drm_device *dev, void *data,
+>  		return -ENOENT;
+>  
+>  	robj = gem_to_amdgpu_bo(gobj);
+> -	if (amdgpu_ttm_tt_is_userptr(robj->tbo.ttm) ||
+> +	if (amdgpu_bo_is_userptr(robj) ||
+>  	    (robj->flags & AMDGPU_GEM_CREATE_NO_CPU_ACCESS)) {
+>  		drm_gem_object_put(gobj);
+>  		return -EPERM;
+> @@ -1129,7 +1130,7 @@ int amdgpu_gem_op_ioctl(struct drm_device *dev, void *data,
+>  		info.bo_size = robj->tbo.base.size;
+>  		info.alignment = robj->tbo.page_alignment << PAGE_SHIFT;
+>  		info.domains = robj->preferred_domains;
+> -		info.domain_flags = robj->flags;
+> +		info.domain_flags = robj->flags & ~AMDGPU_BO_INTERNAL_FLAGS;
+>  		drm_exec_fini(&exec);
+>  		if (copy_to_user(out, &info, sizeof(info)))
+>  			r = -EFAULT;
+> @@ -1141,7 +1142,7 @@ int amdgpu_gem_op_ioctl(struct drm_device *dev, void *data,
+>  			r = -EINVAL;
+>  			goto out_exec;
+>  		}
+> -		if (amdgpu_ttm_tt_is_userptr(robj->tbo.ttm)) {
+> +		if (amdgpu_bo_is_userptr(robj)) {
+>  			r = -EPERM;
+>  			goto out_exec;
+>  		}
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_object.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_object.c
+> index 1c728f2a73fd..278784f69abf 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_object.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_object.c
+> @@ -980,7 +980,7 @@ int amdgpu_bo_pin(struct amdgpu_bo *bo, u32 domain)
+>  	struct ttm_operation_ctx ctx = { false, false };
+>  	int r, i;
+>  
+> -	if (amdgpu_ttm_tt_is_userptr(bo->tbo.ttm))
+> +	if (amdgpu_bo_is_userptr(bo))
+>  		return -EPERM;
+>  
+>  	/* Check domain to be pinned to against preferred domains */
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_object.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_object.h
+> index 94c9d1f0f089..137cd4e12f6e 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_object.h
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_object.h
+> @@ -39,6 +39,12 @@
+>  #define AMDGPU_BO_INVALID_OFFSET	LONG_MAX
+>  #define AMDGPU_BO_MAX_PLACEMENTS	3
+>  
+> +/* Internal BO flag to indicate an amdgpu userptr BO. */
+> +#define AMDGPU_BO_FLAG_USERPTR		(1ULL << 63)
+> +
+> +/* Update when adding new flags above */
+> +#define AMDGPU_BO_INTERNAL_FLAGS AMDGPU_BO_FLAG_USERPTR
+> +
+>  #define to_amdgpu_bo_user(abo) container_of((abo), struct amdgpu_bo_user, bo)
+>  #define to_amdgpu_bo_vm(abo) container_of((abo), struct amdgpu_bo_vm, bo)
+>  
+> @@ -250,6 +256,17 @@ static inline bool amdgpu_bo_encrypted(struct amdgpu_bo *bo)
+>  	return bo->flags & AMDGPU_GEM_CREATE_ENCRYPTED;
 >  }
->  #endif
 >  
-> @@ -1431,11 +1425,12 @@ bool amdgpu_ttm_tt_is_userptr(struct ttm_tt *ttm)
->   */
->  bool amdgpu_ttm_tt_is_readonly(struct ttm_tt *ttm)
->  {
-> -	struct amdgpu_ttm_tt *gtt = ttm_to_amdgpu_ttm_tt(ttm);
-> +	struct amdgpu_ttm_tt *gtt;
->  
-> -	if (gtt == NULL)
-> +	if (!ttm)
->  		return false;
->  
-> +	gtt = ttm_to_amdgpu_ttm_tt(ttm);
->  	return !!(gtt->userflags & AMDGPU_GEM_USERPTR_READONLY);
->  }
->  
+> +/**
+> + * amdgpu_bo_is_userptr - test if the BO is userptr
+> + * @bo: pointer to a buffer object
+> + *
+> + * Return true if the buffer object is userptr, false otherwise.
+> + */
+> +static inline bool amdgpu_bo_is_userptr(struct amdgpu_bo *bo)
+> +{
+> +	return bo->flags & AMDGPU_BO_FLAG_USERPTR;
+> +}
+> +
+>  bool amdgpu_bo_is_amdgpu_bo(struct ttm_buffer_object *bo);
+>  bool amdgpu_bo_is_vm_bo(struct amdgpu_bo *bo);
+>  void amdgpu_bo_placement_from_domain(struct amdgpu_bo *abo, u32 domain);
 
