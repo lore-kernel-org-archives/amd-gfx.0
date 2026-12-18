@@ -2,43 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9679A606A32D
-	for <amd-gfx@archiver.kernel.org>; Fri, 18 Dec 2026 18:38:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9575B606A32D
+	for <amd-gfx@archiver.kernel.org>; Fri, 18 Dec 2026 18:40:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mjcM8Wre
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XRKm0ndj
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 30A291139DA;
-	Fri, 18 Dec 2026 18:38:12 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B89E910EAC0
- for <amd-gfx@lists.freedesktop.org>; Fri, 18 Dec 2026 18:38:05 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 36E261139DB;
+	Fri, 18 Dec 2026 18:40:22 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 265951139DB
+ for <amd-gfx@lists.freedesktop.org>; Fri, 18 Dec 2026 18:40:16 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 2D7C56117E;
- Fri, 18 Dec 2026 18:38:05 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6D0F1F000D9;
- Fri, 18 Dec 2026 18:38:04 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 0C2EF4533D;
+ Fri, 18 Dec 2026 18:40:16 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0FAF1F000D9;
+ Fri, 18 Dec 2026 18:40:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797619084;
- bh=NMiVM47i5jtJxTJziO8A5lRQjDIGyyjm+DsSHmvdWxQ=;
+ s=k20260515; t=1797619215;
+ bh=Cu9YxTHp/T/EeX3dTdUvEXGNysfDIdNSFpS2roDaLwE=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=mjcM8WreWl4Mu5RnFjBt8W8HEg1fz6SUARodqG2cLyEHNtF2JXqlpzsu9N/qi2m1m
- vA8EnitCJf3bDF36/0+dIz0ftyWU4bbErdm56JLspKR+7sb6/2nlvf6PDzSy5/+QUH
- TutIQXAXOIfRO7pBov3DOOaNkO0f4O1pUTGy3hKnR1YUfVTNSt7MknOCXdDDIOvtSf
- Gn5VxujttGHS3MH8F5x9fF8nDNTcONHeqHib0mCL8yYNLz6iZWyM012Mq2i+WaKG8K
- TxnPN3aiXNtoJ34VFJKRXSjAr+w0Z/sIYTT9Oo2kQ2jJLi5tNlYw76ZpnDnQOr1R/L
- UUs3HJS0IBpjQ==
-Message-ID: <sashiko-outbox-278406@kernel.org>
+ b=XRKm0ndj65T50SpVrgqiBYjb2bbN7CNTn2YMLVuC9ha2vKXk0YjDTOLbMKnKdIYRS
+ FhxU4QW0kXGmKqDpatu1rQvMmD5qkjFWehNM739+QIeMMdZJ5gsSI0hLI5i++UAyoQ
+ uxrFtisCVCs9m89bjcPpckTpFfZIJ6bcTAeMvZG//iHCEOlTJAJO/6UPotqk4atyPD
+ XMbTMon2QhWpg4Jo0ouyHukquVzOMSCZHvmNNn3N/sWdIeHAMpHphHv79FWHdjuaBE
+ 7i+qS8GKDVqwkgGBSeURNcMhhcSpEXQ79Fp70DycLD/UM48Bj+eV35ooRrbRhdZ/U1
+ DIosN9vihqK/A==
+Message-ID: <sashiko-outbox-278413@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/4] drm/amdgpu: Add wait_for_bootloader function to
- psp_v15_0_3_funcs
+Subject: Re: [PATCH 2/3] drm/amdgpu: gate per-queue reset behind debug mask
+ for sdma 8.0
 To: "Alex Deucher" <alexander.deucher@amd.com>, amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261218182615.1351840-1-alexander.deucher@amd.com>
-References: <20261218182615.1351840-1-alexander.deucher@amd.com>
+In-Reply-To: <20261218182805.1352177-2-alexander.deucher@amd.com>
+References: <20261218182805.1352177-1-alexander.deucher@amd.com>
+ <20261218182805.1352177-2-alexander.deucher@amd.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 18:38:04 +0000
+Date: Fri, 18 Dec 2026 18:40:15 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -59,56 +60,51 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] drm/amdgpu: psp_v15_0_3_wait_for_bootloader() mask causes
-  false ready passes
+- [Medium] drm/amdgpu: sdma_v8_0_sw_init() leaves per-queue reset
+  enabled by default
 --
 
-commit 6bf2ead9cc6474f3f7f12ee68893ef5188acc1fa
-Author: Frank Min <Frank.Min@amd.com>
+commit a9d4b006849502b55b5bdcc33b542f3796d0b5e1
+Author: Kevin Wang <kevin.wang@amd.com>
 
-drm/amdgpu: Add wait_for_bootloader function to psp_v15_0_3_funcs
+drm/amdgpu: gate per-queue reset behind debug mask for sdma 8.0
 
-This commit wires psp_v15_0_3_wait_for_bootloader() into
-psp_v15_0_3_funcs so amdgpu_psp_wait_for_bootloader() invokes it on PSP
-v15.0.3 devices.
+This commit guards setting AMDGPU_RESET_TYPE_PER_QUEUE in
+sdma_v8_0_sw_init() with !amdgpu_sriov_vf(adev) and
+!adev->debug_disable_gpu_ring_reset.
 
-> diff --git a/drivers/gpu/drm/amd/amdgpu/psp_v15_0_3.c b/drivers/gpu/drm/a=
-md/amdgpu/psp_v15_0_3.c
-> index 4d494eb5ac3f0..cfb05f1e65a03 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/psp_v15_0_3.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/psp_v15_0_3.c
-> @@ -838,6 +838,7 @@ static int psp_v15_0_3_get_fw_type(struct amdgpu_firm=
-ware_info *ucode,
->  static const struct psp_funcs psp_v15_0_3_funcs =3D {
->  	.init_microcode =3D psp_v15_0_3_init_microcode,
->  	.is_sos_alive =3D psp_v15_0_3_is_sos_alive,
-> +	.wait_for_bootloader =3D psp_v15_0_3_wait_for_bootloader,
->  	.bootloader_load_kdb =3D psp_v15_0_3_bootloader_load_kdb,
->  	.bootloader_load_spl =3D psp_v15_0_3_bootloader_load_spl,
->  	.bootloader_load_sysdrv =3D psp_v15_0_3_bootloader_load_sysdrv,
+> diff --git a/drivers/gpu/drm/amd/amdgpu/sdma_v8_0.c b/drivers/gpu/drm/amd=
+/amdgpu/sdma_v8_0.c
+> index 1beacce781c24..58d59cf76a220 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/sdma_v8_0.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/sdma_v8_0.c
+> @@ -1345,7 +1345,9 @@ static int sdma_v8_0_sw_init(struct amdgpu_ip_block=
+ *ip_block)
+>
+>  	adev->sdma.supported_reset =3D
+>  		amdgpu_get_soft_full_reset_mask(&adev->sdma.instance[0].ring);
+> -	adev->sdma.supported_reset |=3D AMDGPU_RESET_TYPE_PER_QUEUE;
+> +	if (!amdgpu_sriov_vf(adev) &&
+> +	    !adev->debug_disable_gpu_ring_reset)
+> +		adev->sdma.supported_reset |=3D AMDGPU_RESET_TYPE_PER_QUEUE;
+>
+>  	r =3D amdgpu_sdma_sysfs_reset_mask_init(adev);
+>  	if (r)
 
 [Severity: Medium]
-Can psp_v15_0_3_wait_for_bootloader() return early with a false ready
-status after reset?
+Does checking !adev->debug_disable_gpu_ring_reset leave
+AMDGPU_RESET_TYPE_PER_QUEUE enabled by default on bare metal?
 
-drivers/gpu/drm/amd/amdgpu/psp_v15_0_3.c:psp_v15_0_3_wait_for_bootloader() {
-	...
-	ret =3D psp_wait_for(psp, SOC15_REG_OFFSET(MP0, 0, regMPASP_PCRU0_MPASP_C2=
-PMSG_35),
-			   0x80000000, 0x80000000, PSP_WAITREG_NOVERBOSE);
-	...
-}
+The commit message states this disables SDMA 8.0 per-queue reset behind
+debug_mask, but amdgpu_debug_mask defaults to 0 and
+debug_disable_gpu_ring_reset is an opt-out flag.  Should this gate on
+adev->debug_exp_resets instead, or is opt-out behavior intended?
 
-amdgpu_device_mode1_reset() calls amdgpu_psp_wait_for_bootloader() while
-MMIO can still return 0xffffffff.  Since __psp_wait_for() only checks
-(val & mask) =3D=3D reg_val, 0xffffffff passes immediately, letting reset
-recovery proceed before the bootloader is ready and risking POST failure.
-
-Masking only bit 31 also ignores non-zero bootloader error bits in the
-lower bits of C2PMSG_35.  Should psp_v15_0_3_wait_for_bootloader() use a
-stricter mask such as 0xffffffff, like psp_v13_0_wait_for_bootloader() in
-161c908d6a44 ("drm/amdgpu: Match against exact bootloader status")?
+The !amdgpu_sriov_vf(adev) check is also unmentioned in the commit
+message, and omitting AMDGPU_RESET_TYPE_PER_QUEUE on SR-IOV VFs changes
+sysfs sdma_reset_mask and forces amdgpu_userq_hang_detect_work() to fall
+back to a full GPU reset for SDMA user queues.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218182615.1351=
-840-1-alexander.deucher@amd.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218182805.1352=
+177-1-alexander.deucher@amd.com?part=3D2
