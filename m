@@ -2,40 +2,40 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04641606A681
-	for <amd-gfx@archiver.kernel.org>; Fri, 18 Dec 2026 01:10:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BB8E606A68F
+	for <amd-gfx@archiver.kernel.org>; Fri, 18 Dec 2026 01:10:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FWJ5jCv9
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CuW2gafJ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7E9C410EAEC;
-	Fri, 18 Dec 2026 01:10:33 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id DA8C610F0D9;
+	Fri, 18 Dec 2026 01:10:30 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DFEC610F16D;
- Fri, 18 Dec 2026 01:10:26 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D34A910EAEC;
+ Fri, 18 Dec 2026 01:10:24 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id C776245B73;
- Fri, 18 Dec 2026 01:10:26 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E602A1F000D9;
- Fri, 18 Dec 2026 01:10:25 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 9B6E245A39;
+ Fri, 18 Dec 2026 01:10:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CBF591F000D9;
+ Fri, 18 Dec 2026 01:10:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797556226;
- bh=yZLe7i3jPhQNwgaO6BVDKV+BR1muatyKPCRbbC3uPm0=;
+ s=k20260515; t=1797556224;
+ bh=qho6a7QjSBwnsZNk2hUpQ4yGrNx4Mn9hVPF07CFgLCo=;
  h=From:To:Cc:Subject:Date;
- b=FWJ5jCv9y/joQ00umV4ZNSnUqCpKGdfh7W7JOn/zzVykx+VITqYJKjLKRBPnxjD1D
- qaEPY0/MQxKqYSf94YYE8n6gCV7eWq8vN51Q9FobCM7o4CdNeiaQPwm611uaS5Rbvi
- 7+2dDr7joQavz8xMUr9Of3MiSQTtCbY7SPDJUO1/g8IbzAtTzB21DkbHaFCo1KMgtw
- jOENg3tjxjNUcybS1uGE7wXHLTQfqgoXreHby6G3x446EoyrJg/xcirrNXCfqexESa
- TFmqX+pgoYDG4CRsL28E3bVgvrDRsoAZQBtvU3T3P9/N7r5SAl8fem7MQR8+S5L548
- KZLhIR7oMzdsQ==
+ b=CuW2gafJXtSqvGboy2Ka9W7hP3wSIvInWU28DiC+w++zKHwmVmO35qZvc1ZweDl7b
+ uOx/Q/jj0Pj6ZS7567kKU9CHBRObmY1C/6BeBmaeNU7LZcurSkFg0qxMZdCB3DOJIf
+ gmbh8qmAPySFCRJ5AIUEa6sYw9fEvQvVuhftCg905WyuOYW4FJhuoasW4Yt6IC5aHS
+ ZgNMobX2+fqLTAb0Hy62oePfEaRMOxfrXXrwoQjd9nMM4tsGnakKk7NEsT9+BcS4nc
+ 40MDE/r27dUD+pJ8xNmjSuykw9lhFTE2+jG1zNUjN1o9JEh2TbJ4Q3no9CVstMhaiv
+ 5r7uBuWgghuGQ==
 From: Sasha Levin <sashal@kernel.org>
 To: Alex Deucher <alexander.deucher@amd.com>,
  =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>
 Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- Srinivasan Shanmugam <srinivasan.shanmugam@amd.com>
-Subject: [PATCH] drm/amdgpu: release the isolation reference taken by begin_use
-Date: Thu, 17 Dec 2026 20:10:24 -0500
-Message-ID: <20261218011024.1678754-1-sashal@kernel.org>
+ amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
+Subject: [PATCH] drm/amdgpu: release the reset lock when PCI error recovery
+ fails
+Date: Thu, 17 Dec 2026 20:10:22 -0500
+Message-ID: <20261218011022.1678642-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
@@ -53,109 +53,67 @@ Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Writing to the enforce_isolation sysfs file while a gfx or compute
-submission is between amdgpu_ring_alloc() and amdgpu_ring_commit() can
-leave the KFD and user queue schedulers of that partition halted. On a
-GPU with the cleaner shader enabled, with the setting at 1 for the
-partition and KFD initialised, the ring begin_use hook takes a reference
-in userq_sch_req_count and halts the schedulers if they are running, and
-the end_use hook drops the reference; dropping the last one queues the
-work that restarts them. Each hook decides on its own, from the value of
-adev->enforce_isolation[] it reads at that moment, and the sysfs store
-can change that value in between.
+When amdgpu_pci_error_detected() votes PCI_ERS_RESULT_NEED_RESET for a
+frozen PCI channel, it has taken the reset domain lock for writing,
+which also sets in_gpu_reset, halted the device and set
+pcie_reset_ctx.reset_prepared. The lock is released by
+amdgpu_pci_slot_reset() when the reset fails and by amdgpu_pci_resume()
+after a successful recovery.
 
-If the setting changes from 1 (enabled) to another value during the
-submission, end_use does not drop the reference that begin_use took.
-userq_sch_req_count stays above zero, so the restart work is not queued
-again and the isolation code does not restart the KFD compute queues and
-the gfx and compute user queues of that partition. If it changes to 1
-during the submission, end_use releases a reference that begin_use never
-took. If no other submission holds one, the count is already zero and
-this hits the WARN_ON_ONCE() in amdgpu_gfx_kfd_sch_ctrl(). Otherwise the
-count reaches zero too early, the restart work can be queued while that
-other submission still holds its reference, and a later end_use can find
-the count at zero and hit the WARN_ON_ONCE().
+pcie_do_recovery() does not call resume() when the recovery fails, and
+it does not call slot_reset() either when the reset of the port fails
+or when another device below the port, other than a bridge, has no
+driver or no error_detected() callback, for example the HDMI audio
+function of the GPU, which is driven by snd_hda_intel. The PCI core then
+calls error_detected() with pci_channel_io_perm_failure, and amdgpu
+returns PCI_ERS_RESULT_DISCONNECT without releasing anything.
 
-Record in the ring which partition begin_use took a reference on, if
-any, and have end_use release exactly that reference, whatever the
-current setting and the current partition index of the ring are. The
-field is written only from amdgpu_ring_alloc() and from
-amdgpu_ring_commit() or amdgpu_ring_undo(), and relies on the same
-serialization of the ring's writer as ring->wptr_old.
+The reset domain then stays locked for writing and in_gpu_reset stays
+set. A later GPU recovery on that reset domain blocks in down_write()
+while the GPUs still respond on the bus, the next frozen PCI error of
+the device blocks in amdgpu_pci_error_detected() with the device lock
+held, and readers of the lock, such as the AMDGPU_INFO_READ_MMR_REG
+query, block in down_read(). The devices of an XGMI hive share one reset
+domain, so all GPUs of the hive are affected.
+
+In the pci_channel_io_perm_failure case, release the reset domain lock
+and clear reset_prepared when error_detected() prepared the device and
+the lock is still held, as amdgpu_pci_slot_reset() does when the reset
+fails. The device, and with it the other devices of its XGMI hive, stay
+halted, as after a failed slot_reset().
 
 Found while reviewing a fix for a report from slockdep.
 
-Fixes: afefd6f24502 ("drm/amdgpu: Implement Enforce Isolation Handler for KGD/KFD serialization")
+Fixes: c9a6b82f45e2 ("drm/amdgpu: Implement DPC recovery")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c  | 26 +++++-------------------
- drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h |  2 ++
- 2 files changed, 7 insertions(+), 21 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_device.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c
-index 0ae6e990c3102..bcf6a3262a05b 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c
-@@ -2848,6 +2848,7 @@ void amdgpu_gfx_enforce_isolation_ring_begin_use(struct amdgpu_ring *ring)
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
+index 487961995ae95..8b05b1df4ac73 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
+@@ -6303,6 +6303,14 @@ pci_ers_result_t amdgpu_pci_error_detected(struct pci_dev *pdev, pci_channel_sta
+ 	case pci_channel_io_perm_failure:
+ 		/* Permanent error, prepare for device removal */
+ 		dev_info(adev->dev, "pci_channel_io_perm_failure: state(%d)!!\n", state);
++		/*
++		 * Still set if the recovery failed and neither slot_reset() nor
++		 * resume() released the reset lock taken in the frozen case.
++		 */
++		if (adev->pcie_reset_ctx.reset_prepared) {
++			amdgpu_device_unlock_reset_domain(adev->reset_domain);
++			adev->pcie_reset_ctx.reset_prepared = false;
++		}
+ 		return PCI_ERS_RESULT_DISCONNECT;
  	}
- 	mutex_unlock(&adev->enforce_isolation_mutex);
  
-+	ring->enforce_isolation_ref = sched_work ? idx + 1 : 0;
- 	if (sched_work)
- 		amdgpu_gfx_kfd_sch_ctrl(adev, idx, false);
- }
-@@ -2863,30 +2864,13 @@ void amdgpu_gfx_enforce_isolation_ring_begin_use(struct amdgpu_ring *ring)
-  */
- void amdgpu_gfx_enforce_isolation_ring_end_use(struct amdgpu_ring *ring)
- {
--	struct amdgpu_device *adev = ring->adev;
--	u32 idx;
--	bool sched_work = false;
--
--	if (!adev->gfx.enable_cleaner_shader)
--		return;
--
--	if (ring->xcp_id == AMDGPU_XCP_NO_PARTITION)
--		idx = 0;
--	else
--		idx = ring->xcp_id;
-+	u8 ref = ring->enforce_isolation_ref;
- 
--	if (idx >= MAX_XCP)
-+	if (!ref)
- 		return;
- 
--	mutex_lock(&adev->enforce_isolation_mutex);
--	if (adev->enforce_isolation[idx] == AMDGPU_ENFORCE_ISOLATION_ENABLE) {
--		if (adev->kfd.init_complete)
--			sched_work = true;
--	}
--	mutex_unlock(&adev->enforce_isolation_mutex);
--
--	if (sched_work)
--		amdgpu_gfx_kfd_sch_ctrl(adev, idx, true);
-+	ring->enforce_isolation_ref = 0;
-+	amdgpu_gfx_kfd_sch_ctrl(ring->adev, ref - 1, true);
- }
- 
- void amdgpu_gfx_profile_idle_work_handler(struct work_struct *work)
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h
-index 6224a9f94826a..52a4c8f85b8fa 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h
-@@ -417,6 +417,8 @@ struct amdgpu_ring {
- 	bool			has_compute_vm_bug;
- 	bool			no_scheduler;
- 	bool			no_user_submission;
-+	/* xcp index + 1 of the reference begin_use took, 0 for none */
-+	u8			enforce_isolation_ref;
- 	int			hw_prio;
- 	unsigned 		num_hw_submission;
- 	atomic_t		*sched_score;
 -- 
 2.53.0
 
