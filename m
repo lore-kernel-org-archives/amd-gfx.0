@@ -2,43 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E267F606A32D
-	for <amd-gfx@archiver.kernel.org>; Sat, 19 Dec 2026 00:19:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12892606A680
+	for <amd-gfx@archiver.kernel.org>; Sat, 19 Dec 2026 00:33:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KOEP9qPM
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ogPTu118
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 83D4610E76E;
-	Sat, 19 Dec 2026 00:18:58 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CDBBA10E76E
- for <amd-gfx@lists.freedesktop.org>; Sat, 19 Dec 2026 00:18:52 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A741210EF33;
+	Sat, 19 Dec 2026 00:33:07 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id AC22810F302
+ for <amd-gfx@lists.freedesktop.org>; Sat, 19 Dec 2026 00:33:01 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 84A2241FDF;
- Sat, 19 Dec 2026 00:18:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53D421F000D9;
- Sat, 19 Dec 2026 00:18:52 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id C941860E0C;
+ Sat, 19 Dec 2026 00:33:00 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 713F21F000D9;
+ Sat, 19 Dec 2026 00:33:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797639532;
- bh=6NXRd7RL+1rkQgjxMaMyIFdmvmnzimt2FSMW4DDGGA8=;
+ s=k20260515; t=1797640380;
+ bh=/JGjWyxpxDH7GlAL3mBg2cd7rwiV/nM55YCIAMZOhhM=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=KOEP9qPMY+kJMl/VBC8PzOpbgQhbZcwPQMjv41RHZVWujesRLPdfU3bU4zVEaNr52
- Vz9sn0yqwl6MxqzPb5oDBUlJosE5KUlSbZ3k+o0PYxG5U2KTEYqeMcGEFA+zVsR3ck
- zoNOflfpx9zpQL7poDJt85640q6eOfWrb5XVszcfvUOW8qS6Xnj2IKQM3gcAhUWhXg
- z9ZSDXpafPXSBv2sKe+4DOtp+/f7wAredtt2Jie81JovG+jJOGTGB08GuH1W0kNs0b
- H5B6ztQPCA/afOqvuu7P0MueH/SMWjviDn1XCYAbNzVVGj57yr2KHSxmL/9iJHPNQQ
- pexiuoJXSuvfQ==
-Message-ID: <sashiko-outbox-278850@kernel.org>
+ b=ogPTu118/iWdnPAk5MPf1EQNVbTpErMO8r4EDyypvfh0Vuk7GxFJrgYD4tZDkUhe7
+ YBdXxQaFqLlbKqTveap0qb+/vKdxUl6MUXFGBc9o0HYNEFrlkZ6SH0nR1tzU/z2tY3
+ VTzg87FZ4pQL4ZU4HXsFIwQj2umCWUThHJW6Q8+eSVmVcg9B5b4hmtAUuZl5AooRq2
+ 9C8NIc/RupL/Qp+vV7aN1NZHmkzcrHKGxvtyXQtoTKg5BN8npvcoghGBh6R98E6FoZ
+ lTNJZ63LRzJh54ZhDSrhJ+cOByjxzGPixvR38rT1X156OW/GmmJ2pKggU6cQU1olLe
+ ymucevFCag9Fg==
+Message-ID: <sashiko-outbox-278856@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v16 03/11] drm/amd/pm: add pp_dpm_nveclk sysfs files
+Subject: Re: [PATCH v16 04/11] drm/amd/pm: add NVE slice power control for
+ SMU 15.0.5
 To: "Ruijing Dong" <ruijing.dong@amd.com>, amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261218232321.120056-4-ruijing.dong@amd.com>
+In-Reply-To: <20261218232321.120056-5-ruijing.dong@amd.com>
 References: <20261218232321.120056-1-ruijing.dong@amd.com>
- <20261218232321.120056-4-ruijing.dong@amd.com>
+ <20261218232321.120056-5-ruijing.dong@amd.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 00:18:51 +0000
+Date: Sat, 19 Dec 2026 00:33:00 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -59,90 +60,62 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] drm/amd/pm: unlocked smu->nve_slices reset updates race with
-  pp_dpm_nveclk
+- [Low] drm/amd/pm: contradictory 128-bit vs 96-bit SMU 15.0.5 feature
+  mask width
 --
 
-commit 143e671f9bbbc525cd0acf175e34d6af1c1bae32
+commit d9ee0df0b94370d4213b03a0b54d892cbb959dda
 Author: Ruijing Dong <ruijing.dong@amd.com>
 
-drm/amd/pm: add pp_dpm_nveclk sysfs files
+drm/amd/pm: add NVE slice power control for SMU 15.0.5
 
-This commit adds the pp_dpm_nveclk1..3 sysfs attributes for SMU 15.0.3
-and 15.0.5 to display and select NVE slice clock levels, along with the
-corresponding PP_NVECLK1..3 clock type mappings in swsmu.
+This commit adds NVE slice power and clock control for SMU 15.0.5,
+including the TurnOnNve, TurnOffNve, SetSoftMinNve, and SetSoftMaxNve
+messages and feature mask sizing for NVE DPM.
 
-> diff --git a/drivers/gpu/drm/amd/pm/amdgpu_pm.c b/drivers/gpu/drm/amd/pm/=
-amdgpu_pm.c
-> index 65be0ccc4bf19..4a574cfb846fc 100644
-> --- a/drivers/gpu/drm/amd/pm/amdgpu_pm.c
-> +++ b/drivers/gpu/drm/amd/pm/amdgpu_pm.c
+> diff --git a/drivers/gpu/drm/amd/pm/swsmu/inc/pmfw_if/smu_v15_0_0_pmfw.h =
+b/drivers/gpu/drm/amd/pm/swsmu/inc/pmfw_if/smu_v15_0_0_pmfw.h
+> index c3b67ffa1bfa5..501debb6ed95b 100644
+> --- a/drivers/gpu/drm/amd/pm/swsmu/inc/pmfw_if/smu_v15_0_0_pmfw.h
+> +++ b/drivers/gpu/drm/amd/pm/swsmu/inc/pmfw_if/smu_v15_0_0_pmfw.h
+> @@ -98,6 +98,9 @@
+>  #define FEATURE_MMHUB_PG_BIT                63
+>  #define NUM_FEATURES                        64
+> =20
+> +/* 15.0.5: feature mask is 128 bits. Bit 67 is NVE DPM. */
+> +#define FEATURE_NVE_DPM_BIT                 67
+> +
+>  // Firmware Header/Footer
+>  struct SMU_Firmware_Footer {
+>    uint32_t Signature;
 
 [ ... ]
 
-> @@ -1224,6 +1225,51 @@ static ssize_t amdgpu_set_pp_dpm_dclk1(struct devi=
-ce *dev,
->  	return amdgpu_set_pp_dpm_clock(dev, PP_DCLK1, buf, count);
->  }
+> diff --git a/drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0_0_ppt.c b/drive=
+rs/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0_0_ppt.c
+> index facb7ddf904cc..7709839dd1cae 100644
+> --- a/drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0_0_ppt.c
+> +++ b/drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0_0_ppt.c
+> @@ -65,6 +65,9 @@
+>  #define SMU_15_0_UMD_PSTATE_SOCCLK 678
+>  #define SMU_15_0_UMD_PSTATE_FCLK 1800
 > =20
-> +static ssize_t amdgpu_get_pp_dpm_nveclk1(struct device *dev,
-> +		struct device_attribute *attr,
-> +		char *buf)
-> +{
-> +	return amdgpu_get_pp_dpm_clock(dev, PP_NVECLK1, buf);
-> +}
+> +/* The feature mask has 96 bits; NVE DPM is bit 67. */
+> +#define SMU_15_0_5_FEATURE_NUM	96
 > +
-> +static ssize_t amdgpu_set_pp_dpm_nveclk1(struct device *dev,
-> +		struct device_attribute *attr,
-> +		const char *buf,
-> +		size_t count)
-> +{
-> +	return amdgpu_set_pp_dpm_clock(dev, PP_NVECLK1, buf, count);
-> +}
+> =20
+>  static const struct smu_feature_bits smu_v15_0_0_dpm_features =3D {
+>  	.bits =3D {
 
-[Severity: Medium]
-Can concurrent GPU reset race with these pp_dpm_nveclk1..3 handlers on
-smu->nve_slices and the per-slice NVE DPM tables?
+[Severity: Low]
+Is the SMU 15.0.5 feature mask 128 bits or 96 bits?  smu_v15_0_0_pmfw.h
+states 128 bits, while SMU_15_0_5_FEATURE_NUM here is 96.
 
-amdgpu_pm_dev_state_check() checks amdgpu_in_reset() locklessly without
-taking adev->reset_domain->sem, so the sysfs path only holds
-adev->pm.mutex when calling into the SMU 15.0.5 callbacks wired in commit
-"drm/amd/pm: add NVE slice power control for SMU 15.0.5".
-
-Meanwhile, amdgpu_device_gpu_recover() holds only adev->reset_domain->sem
-while smu_suspend() turns off active slices and smu_resume() reinitializes
-the tables in place via smu_v15_0_init_nve_slices():
-
-CPU0                                CPU1
-amdgpu_set_pp_dpm_nveclk1()
-  amdgpu_pm_get_access()
-  mutex_lock(&adev->pm.mutex)
-  smu_force_smuclk_levels()
-    /* adev->pm.dpm_enabled =3D=3D true */
-                                    amdgpu_device_gpu_recover()
-                                      down_write(&reset_domain->sem)
-                                      smu_suspend()
-                                        smu_set_nve_slices_internal(...)
-                                        adev->pm.dpm_enabled =3D false
-                                      smu_resume()
-                                        smu->nve_slices.on =3D 0
-                                        smu_v15_0_init_nve_slices()
-                                          memset(table, 0, ...)
-                                          table->count =3D lvl[s]
-  smu_v15_0_nve_force_clk_levels()
-    dpm_table->dpm_levels[i].value  <-- reads torn 0 MHz
-                                          table->dpm_levels[j].value =3D ...
-
-A racing write can cache 0 MHz soft_min_mhz/soft_max_mhz limits out of
-sync with user_dpm_profile.clk_mask (dropping the user's clock limit on
-the next slice turn-on) or send SetSoftMinNve/SetSoftMaxNve while
-smu_suspend() is powering slices off.  A racing read can similarly emit
-torn 0 MHz levels to userspace.
-
-Taking adev->pm.mutex around the smu->nve_slices and NVE table updates in
-smu_suspend() and smu_resume(), or serializing PM sysfs access with
-adev->reset_domain->sem, would close this race.
+smu_v15_0_0_get_enabled_mask() reads 3 dwords, matching the three argument
+registers in smu_v15_0_0_init_msg_ctl() (regMP1_SMN_C2PMSG_35 also exists).
+If PMFW exposes 128 bits, bits 96..127 would be truncated once mapped;
+otherwise the comment in smu_v15_0_0_pmfw.h should say 96 bits.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218232321.1200=
-56-1-ruijing.dong@amd.com?part=3D3
+56-1-ruijing.dong@amd.com?part=3D4
