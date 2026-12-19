@@ -2,62 +2,64 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32587606A332
-	for <amd-gfx@archiver.kernel.org>; Sat, 19 Dec 2026 17:56:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE684606A32F
+	for <amd-gfx@archiver.kernel.org>; Sat, 19 Dec 2026 17:56:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F6ExI49q
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=napSULW5
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C0ABD10EC15;
-	Sat, 19 Dec 2026 17:56:13 +0000 (UTC)
-Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com
- [209.85.208.43])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C829310F252
- for <amd-gfx@lists.freedesktop.org>; Sat, 19 Dec 2026 17:56:07 +0000 (UTC)
-Received: by mail-ed1-f43.google.com with SMTP id
- 4fb4d7f45d1cf-6b547d6c07bso3785965a12.1
- for <amd-gfx@lists.freedesktop.org>; Sat, 19 Dec 2026 09:56:07 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id C5FDE10F363;
+	Sat, 19 Dec 2026 17:56:14 +0000 (UTC)
+Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com
+ [209.85.218.52])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7A0BA10F363
+ for <amd-gfx@lists.freedesktop.org>; Sat, 19 Dec 2026 17:56:08 +0000 (UTC)
+Received: by mail-ej1-f52.google.com with SMTP id
+ a640c23a62f3a-c56ac34384bso423467066b.0
+ for <amd-gfx@lists.freedesktop.org>; Sat, 19 Dec 2026 09:56:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797702966; x=1798307766; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=M+aeIh3HnJzciwevou+FcUsaHcSJX729lht6S8SVzyQ=;
- b=F6ExI49qcSUD5Y731iRyPIl9l5UNP16rz8vLGiToafpc1GQ4FcC7zJyfwjgQZ96/G5
- xYTt3BRdkK7ut3XniJ+NNM7x5aX6zS9UlHN0H09OdoZC6gdH8VhahpzYKVTUnkGUISmZ
- IMgwoXDw0L8NFVXnxcr6ktFOtsgbFB0FazKTW23d+uIaeXnN5i44yMspqg4AWEn8+wSz
- /4LBrGisj7/gfR3AHeMmSYCyCnRMsxaka5l0hfA3MjFDuGzpB2Aw5Auh+5DS7p+N/rgL
- +g/P4UpbpBk/AGpfgaDv5uMtpTUlb0yKEcyaZ0oE78w6mlgO5kGtPIaX8FyvVyPK+3Il
- /Vtw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797702966; x=1798307766;
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ d=gmail.com; s=20260707; t=1797702967; x=1798307767; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=M+aeIh3HnJzciwevou+FcUsaHcSJX729lht6S8SVzyQ=;
- b=rR7ShgYRRO1sm1zNE16/CGF1rFqSjMXPmHAZ/uICfuSEReIZMDU6lmEQagwH4o05Ug
- pNQ4OUuT2E2kU0zBkOpeot6rJ75U4AoLVuA+f4H7xywoH94+mMwFOXWUAmVKdbfGzL6r
- LDegL6VSdcXCb0tf8XFQyXC4lvICMPkqbgsN16hcEHGHQiwEjnv4LmwnpTPfHEcZaYM9
- owko4s8KrprutWW6OyZI+NrUiXkFeuOFZBr+0kAQgYGVysRHXr6gbHruyPs0BqpR2yo5
- mMq884FRqqz9Qd+byPNM7NoWTm1vXJUgdi7NSJpMew3Pw5ZAsneJ/whTe5Za/peMS+/h
- GauA==
-X-Gm-Message-State: AB4q+uFCuGv2BpkraQtz6GGQplcp/4FKirFUjojtnCJEXRgel3h3nEgP
- od30P9Be5IUPRiKAb0L5SOmsXcA8S9OeniiEL0TnEI8QprtwJgyQ+5K1Gc/B8602Ubk=
-X-Gm-Gg: AZFdTZcgRiIeOotSenXQB/c4DaoQcDA+iORe0AvwLsiToRLA6b65PAZfpvNQNBweex/
- zLzL05UCgrY3ahXOIrEvEVlMPKRcJb7r+CsGnYeptVM4C33McDd4r8EScTZLxPyLbUEIxS9MTOJ
- jxgbf3zrwTz+E+QTkmynz9HwDbo2GH1QptqCvdeU6pIYRU//iqsqqWvGFDYD64VQkX2RdvWJQBK
- JrrojuWpyFhZ5Cx1I65osfTdPqRR8YbIC9HKqp0gvc1/8sLGSoo49CaGfnzFBWE1a8w/uRX/akC
- XTYctsoruxmsRWAyTyXs6oF+Cd+E6Km3sZ7gT+qe5XtzfAVbW4uOsOImXe5luFFLVLAtoN/0/4h
- ewZqACQlICko5GBR6vHPErMqC1i4O74PbaP3DLCbDOwT+t6aNj44nURt9ZmySjlZF4ApfXoXZkR
- 0vOn+LHQ6/l/IzHR5ExO8xLvgE4LFZy1guJ47db5o42whLPTRVh1FlwvYQObpTz81t5HAa2RUwl
- yhxqhYSZyjanJ5RZTuJqmlQXCviX7arRJRHcjMODx/K2mu5KypPk3tNV5nAFD2Rxh5Wuh67+r+x
- 04V2oV3L0nY6Kg7Cafjy5Z0u+yZj1wAWDLPs6knAipyIUkmwjv1ky6eVvhw0gP1e9lIPm3NQBY7
- JNJ//sFHX6S9g9ZufZWUNb558L60EEQ==
-X-Received: by 2002:a17:907:608a:b0:c55:6530:eff0 with SMTP id
- a640c23a62f3a-c599c736661mr131560266b.47.1797702965945; 
- Sat, 19 Dec 2026 09:56:05 -0800 (PST)
+ bh=WvJ7WtBWSQZ5tKTdrOlezv6FkcsSTgn7YmNVifV4TjE=;
+ b=napSULW5+9eZcah3FbTP2HPUN00yil7yslX6FZr/5XCQQbgr2M36uW0BVcP0QDclaJ
+ zT7dy1rfMTOzA+MdQYpJJVYuo8D55dBlzps2c+98KgqVKWlWny/lBCTJgqyc9JnXBqHe
+ gVp2C95q0OpWv3JYKLq5vwgeGYgZK9+ujft77YirXM2Ts05TagiAgpiOgOK8HOSyyUF7
+ 1lcm8UHOTuoBw57pzLR2yNOBo9V8KXU0c0eznArHuVu1f4739tuv5CWrq0FylICbFmyv
+ L7uGzBrtLJ4DLSp/Xsh5eIMUCm07tDz+oig/TFINJQFNL0c0U8cHMptVdufvM3oG2vLY
+ aVLA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797702967; x=1798307767;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=WvJ7WtBWSQZ5tKTdrOlezv6FkcsSTgn7YmNVifV4TjE=;
+ b=xEOS4Bre/5Gl5QuGsNc9dYqca+7XW36Wy1WdCpGbNra4Sce+h3Nn0VkGj3ML7JOCMZ
+ U8SeLe3wrGjNE3lsZgehe6jNUxbZCncu7Ko41xejpotOnWCo5ACsyF+go6Gjk04kqWA6
+ zLS/14T9wBPqpZFX2ausqP5yL4c5RAIvjimztHlbRNuTC6pLZYL8kzFmndM/yrf3KuIK
+ LF0l5uLB1mJW+GZZYbvYEvYayOgsSphgVKOHHW/dxKvtZwrj6KVlBgzZDDSvEy2/Bcdn
+ TYQVYMWF0rrtvqbCh/H1EEFW/ZlvITYI7qvAAjtj12GE4l/l0OnyRu2dJIe9u44L7LcF
+ 22ZQ==
+X-Gm-Message-State: AB4q+uHoJbt++v1xlkhjRIlVcU5EENEvSqZW+1tDDIjmMG8N9Up3I7N9
+ RSzWAOYdt/IdQrE6BAONjMUbco8F3+6TpsfsM8BI3uCFFRvmF0+MULQO1oamCS3UOY8=
+X-Gm-Gg: AZFdTZdMyfG8sGeygv/AQBxWaAN6i6dSKdIf+GGOFksySwDKgQ868ZWCBU7EKTdwOjr
+ GlPDbXrnjuLP7NsiJ0oizaKhpeHl1ETjeRF1mzIjkZnkns9aflS2CU24Bkz71KuQ31i4lvtSiOE
+ jcBoIxo38A4MnmlTY4KdK6eEZjZ3TzAfcaKEuBy92qJbXfH8cDdplPigvJ/j4X5m819VJSz8pR8
+ qmUhm6lQVa6FGBR8ntAlgeWF3Xr40ewO4dJc7iV1k0pb1KIUI7pCMmVFh5aeWeHmtDVq5pMlREE
+ CJ++D0b2/Mpee9yA8SuodnBZQFz6bP3qDqX2c2dDPV+PBIgjGqgaqs4sghNj2I1sN2sGvG78x4d
+ fp3fjR3ToWqFA+yaOb4dR4gqwALJOvuEN1hOvIrSa7elBXnuRec8vmJLx9pIWC191yyNHgkpvp0
+ J8QMvVIZmWxdvMoqJU0kA9lihphhIkw+eRhqlHH6YHUO6pFqCUm7Eh/YffhvBwvUje62yds8a7+
+ RaqmgZVoIGG/2nfnFneuAOR7kn7viJrYEKn3JGubsT9ImWam5a8c5O2i15um2VFM/ztABgNzszP
+ yVLcHuqf4ilUdtryS2bhw7sKo48GmmlKy+/4fBZjACRKxPDDDBwO1vtUFV8uf3bUgKuEjesoJ0D
+ QtBzNROs0xkS1b1sYRoHqdLh/Hus5ig==
+X-Received: by 2002:a17:907:a289:b0:c56:40cf:dbf0 with SMTP id
+ a640c23a62f3a-c599c20dddamr121833666b.7.1797702966929; 
+ Sat, 19 Dec 2026 09:56:06 -0800 (PST)
 Received: from desktop.home ([46.205.206.71]) by smtp.gmail.com with ESMTPSA id
- a640c23a62f3a-c599a773964sm53490266b.85.2026.12.19.09.56.05
+ a640c23a62f3a-c599a773964sm53490266b.85.2026.12.19.09.56.06
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 19 Dec 2026 09:56:05 -0800 (PST)
+ Sat, 19 Dec 2026 09:56:06 -0800 (PST)
 From: =?UTF-8?q?Andrzej=20Pi=C4=85tyszek?= <andrzej.piatyszek@gmail.com>
 To: amd-gfx@lists.freedesktop.org
 Cc: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
@@ -69,11 +71,13 @@ Cc: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
  Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org,
  linux-kernel@vger.kernel.org,
  =?UTF-8?q?Andrzej=20Pi=C4=85tyszek?= <andrzej.piatyszek@gmail.com>
-Subject: [PATCH v3 0/2] drm/amd/display: HDMI FRL training fixes for a Samsung
- TV
-Date: Sat, 19 Dec 2026 18:56:02 +0100
-Message-ID: <20261219175604.404346-1-andrzej.piatyszek@gmail.com>
+Subject: [PATCH v3 1/2] drm/amd/display: Apply requested TxFFE level right
+ away in FRL training
+Date: Sat, 19 Dec 2026 18:56:03 +0100
+Message-ID: <20261219175604.404346-2-andrzej.piatyszek@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261219175604.404346-1-andrzej.piatyszek@gmail.com>
+References: <20261219175604.404346-1-andrzej.piatyszek@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -88,89 +92,82 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-An RX 9070 XT mostly trains a Samsung QE65Q80T (2020) at 6 Gbps x 3,
-where 4K 120 Hz needs DSC. Windows on the same machine trains it at
-10 Gbps x 4.
+When the sink requests the next TxFFE level (LTP request 0xE) in LTS:3,
+hdmi_frl_perform_link_training() increments current_FFE, but the next
+poll programs a non-zero level only if FLT_update is set again by then.
+The driver has just cleared FLT_update, so the PHY mostly stays at
+level 0 while the sink keeps asking and current_FFE keeps advancing.
 
-Patch 1 makes LTS:3 program the TxFFE level that the sink requests, as
-hdmi_frl_poll_status_flag() already does.
+A Samsung QE65Q80T (2020) needs one TxFFE step at 10 Gbps x 4, so its
+link mostly ends up at 6 Gbps x 3.
 
-Patch 2 handles the TV's slow wake-up. The TV raises HPD, but it can
-stay silent in link training for several more seconds. Since
-c953b39f9487 every hotplug runs the destructive link verification,
-which lowers the rate after each timeout. For this TV, the hotplug
-handler now runs dc_link_detect() again after 1 s pauses with dc_lock
-released, until the link trains at the advertised rate or 15 s have
-passed (3 s at boot). Userspace hears about the TV only after the last
-check. Patch 2 doesn't wait while the TV leaves SCDC silent, as it does
-in standby. hdmi_hpd_debounce_delay_ms can't replace the wait: the TV
-answered up to 8.2 s after dropping HPD, past the option's 5000 ms
-maximum.
+Program the requested level as soon as the request is read, as
+hdmi_frl_poll_status_flag() already does, and drop the deferred
+programming.
 
-Other sinks may have the same problem (#5709, #5749, #5780 and #6161 on
-gitlab.freedesktop.org/drm/amd), but patch 2 limits the wait to the TV
-it was tested on. With a cable that can't carry the advertised rate,
-the first wake-up waits the full 15 s before it falls back, and later
-ones don't wait until the link reaches that rate again. I based the
-wait on the existing quirk for the Gigabyte GBT 0x3215, where the same
-handler sleeps 10 s each time it finds that monitor.
+Fixes: cbb8e2044b9e ("drm/amd/display: Add DC link support for FRL")
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Andrzej Piątyszek <andrzej.piatyszek@gmail.com>
+---
+ .../display/dc/link/protocols/link_hdmi_frl.c | 30 +++++++------------
+ 1 file changed, 10 insertions(+), 20 deletions(-)
 
-Tested on 7.3 with a backport of the same code, from 18 to 19 December:
-all 17 link-ups, after 2 boots and 15 TV wake-ups, reached 10 Gbps x 4.
-Eight wake-ups needed the wait, for 1.3 to 6.5 s, and the GPU stayed
-awake through each of them. The series builds with W=1 on
-amd-staging-drm-next, and the amdgpu_dm KUnit tests pass.
-
-Changes in v3:
-- Patch 2: the hotplug handler decides about the wait while it still
-  holds dc_lock, and the wait takes dc_lock only with mutex_trylock(),
-  so a GPU reset can't deadlock with it. The wait also stops at a
-  shutdown, looks for FRL streams on other links instead of their sinks,
-  doesn't start when the FRL rate is forced, and doesn't start a check
-  after its timeout.
-- Patch 2: after a hotplug wait runs out, the next hotplugs don't wait
-  until the link reaches the advertised rate.
-- Patch 2: the wait holds a runtime PM reference. In testing, the GPU
-  runtime suspended during a 6 s wait, because userspace still saw the
-  TV as disconnected, and DDC stayed silent until a reboot.
-- Patch 2: the KUnit tests no longer register their fake DDC adapter.
-- Patch 1: unchanged.
-
-Changes in v2:
-- Dropped v1 patch 2, which raised the LTS:3 timeout past the spec
-  limit.
-- Replaced v1 patch 3, which retried the same rate for every sink
-  inside link verification, with dc_lock held.
-- Patch 1: same code, reworded comment and commit message.
-
-v2: https://lore.kernel.org/r/20261217193842.1626986-1-andrzej.piatyszek@gmail.com
-v1: https://lore.kernel.org/r/20261110130956.160024-1-andrzej.piatyszek@gmail.com
-
-Andrzej Piątyszek (2):
-  drm/amd/display: Apply requested TxFFE level right away in FRL
-    training
-  drm/amd/display: Check the FRL link again while a Samsung TV wakes up
-
- .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c | 186 +++++++
- .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h |  12 +
- .../amd/display/amdgpu_dm/amdgpu_dm_helpers.c |  11 +
- .../drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c |   4 +
- .../amdgpu_dm/tests/amdgpu_dm_helpers_test.c  |  21 +
- .../display/amdgpu_dm/tests/amdgpu_dm_test.c  | 459 ++++++++++++++++++
- drivers/gpu/drm/amd/display/dc/dc_types.h     |   1 +
- .../display/dc/link/protocols/link_hdmi_frl.c |  30 +-
- 8 files changed, 704 insertions(+), 20 deletions(-)
-
-
-base-commit: e7b61e848adbfe70a19a9505852d853cd9c8ffde
+diff --git a/drivers/gpu/drm/amd/display/dc/link/protocols/link_hdmi_frl.c b/drivers/gpu/drm/amd/display/dc/link/protocols/link_hdmi_frl.c
+index 235588174..e9f002f51 100644
+--- a/drivers/gpu/drm/amd/display/dc/link/protocols/link_hdmi_frl.c
++++ b/drivers/gpu/drm/amd/display/dc/link/protocols/link_hdmi_frl.c
+@@ -640,26 +640,6 @@ static enum link_result hdmi_frl_perform_link_training(struct ddc_service *ddc_s
+ 				prev_flt_update = scdc_update.fields.FLT_UPDATE;
+ 			}
+ 
+-			/*Set TxFFE = TxFFE0*/
+-			/*Program FFE_Levels - scdc_config has this field at 0 */
+-			if (override_FFE) {
+-				if (current_FFE == 0)
+-					dio_link_enc->funcs->prog_eq_setting(dio_link_enc, current_FFE,
+-							test_req.fields.TXFFE_DEEMPHASIS,
+-							test_req.fields.TXFFE_PRESHOOT,
+-							test_req.fields.TXFFE_NOFFE,
+-							link_settings);
+-				else {
+-					if (scdc_update.fields.FLT_UPDATE)
+-						dio_link_enc->funcs->prog_eq_setting(dio_link_enc, current_FFE,
+-								test_req.fields.TXFFE_DEEMPHASIS,
+-								test_req.fields.TXFFE_PRESHOOT,
+-								test_req.fields.TXFFE_NOFFE,
+-								link_settings);
+-				}
+-				FRL_INFO("FRL LINK TRAINING:  TxFFE = %d.\n", current_FFE);
+-				override_FFE = false;
+-			}
+ 			if (scdc_update.fields.FLT_UPDATE) {
+ 				offset = HDMI_SCDC_LTP_REQ;
+ 				link_query_ddc_data(ddc_service, slave_address,
+@@ -749,6 +729,16 @@ static enum link_result hdmi_frl_perform_link_training(struct ddc_service *ddc_s
+ 					ln1_pattern = pre_ln1_pattern;
+ 					ln2_pattern = pre_ln2_pattern;
+ 					ln3_pattern = pre_ln3_pattern;
++
++					/* Program the requested level now */
++					dio_link_enc->funcs->prog_eq_setting(
++						dio_link_enc, current_FFE,
++						test_req.fields.TXFFE_DEEMPHASIS,
++						test_req.fields.TXFFE_PRESHOOT,
++						test_req.fields.TXFFE_NOFFE,
++						link_settings);
++					FRL_INFO("FRL LINK TRAINING:  TxFFE = %d.\n", current_FFE);
++					override_FFE = false;
+ 				}
+ 
+ 				FRL_INFO("FRL LINK TRAINING:  Setting Training Pattern [ln0,ln1,ln2,ln3] = [%d,%d,%d,%d].\n",
 -- 
 2.56.1
 
