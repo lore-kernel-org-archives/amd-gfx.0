@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12892606A680
-	for <amd-gfx@archiver.kernel.org>; Sat, 19 Dec 2026 00:33:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D0ED606A32E
+	for <amd-gfx@archiver.kernel.org>; Sat, 19 Dec 2026 00:53:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ogPTu118
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d8P9Ui+0
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A741210EF33;
-	Sat, 19 Dec 2026 00:33:07 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id DF20B10E0D6;
+	Sat, 19 Dec 2026 00:53:37 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id AC22810F302
- for <amd-gfx@lists.freedesktop.org>; Sat, 19 Dec 2026 00:33:01 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3EA0210E0D6
+ for <amd-gfx@lists.freedesktop.org>; Sat, 19 Dec 2026 00:53:32 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id C941860E0C;
- Sat, 19 Dec 2026 00:33:00 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 713F21F000D9;
- Sat, 19 Dec 2026 00:33:00 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 819FB600F2;
+ Sat, 19 Dec 2026 00:53:31 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 274011F000D9;
+ Sat, 19 Dec 2026 00:53:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797640380;
- bh=/JGjWyxpxDH7GlAL3mBg2cd7rwiV/nM55YCIAMZOhhM=;
+ s=k20260515; t=1797641611;
+ bh=MqzoJhHy01EFwJkN6zvb1lEGTsNjC+2dR8tPL/cb/zw=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=ogPTu118/iWdnPAk5MPf1EQNVbTpErMO8r4EDyypvfh0Vuk7GxFJrgYD4tZDkUhe7
- YBdXxQaFqLlbKqTveap0qb+/vKdxUl6MUXFGBc9o0HYNEFrlkZ6SH0nR1tzU/z2tY3
- VTzg87FZ4pQL4ZU4HXsFIwQj2umCWUThHJW6Q8+eSVmVcg9B5b4hmtAUuZl5AooRq2
- 9C8NIc/RupL/Qp+vV7aN1NZHmkzcrHKGxvtyXQtoTKg5BN8npvcoghGBh6R98E6FoZ
- lTNJZ63LRzJh54ZhDSrhJ+cOByjxzGPixvR38rT1X156OW/GmmJ2pKggU6cQU1olLe
- ymucevFCag9Fg==
-Message-ID: <sashiko-outbox-278856@kernel.org>
+ b=d8P9Ui+0gBnxtBgtK/dYye89jAth5/pNxkYESTt57/Xk46GyRlWVWzbciR4Vx/X2X
+ y+PjyfFfBgrHHH3Kf3T7WFtOqky4nCMN3oG6GFk39T2brICZAQxjqogKltKw80mRLe
+ GyglQtKpdehx10g9jlUAdSegvcEm0Au4l/DH5Mvv5y8Zcp+px+kmya/g8t9sL6rMWp
+ 9D/smjPQ58Ys25e136/FwZcXJgwBRyazuGq/43lX62ukfsg8Z6sZWtJ78GjRqV/PvV
+ VDDm8JvEuIgy9ANeASdHSjRIkbMpmtF4dolv5EylSh7VOMKkhv14K2sF0FFM+CFFK8
+ I6SOUBofcW9kw==
+Message-ID: <sashiko-outbox-278868@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v16 04/11] drm/amd/pm: add NVE slice power control for
- SMU 15.0.5
+Subject: Re: [PATCH v16 06/11] drm/amdgpu: add NVE common layer and firmware
+ loading
 To: "Ruijing Dong" <ruijing.dong@amd.com>, amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261218232321.120056-5-ruijing.dong@amd.com>
+In-Reply-To: <20261218232321.120056-7-ruijing.dong@amd.com>
 References: <20261218232321.120056-1-ruijing.dong@amd.com>
- <20261218232321.120056-5-ruijing.dong@amd.com>
+ <20261218232321.120056-7-ruijing.dong@amd.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 00:33:00 +0000
+Date: Sat, 19 Dec 2026 00:53:30 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -58,64 +58,145 @@ X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] drm/amd/pm: contradictory 128-bit vs 96-bit SMU 15.0.5 feature
-  mask width
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] drm/amdgpu: AMDGPU_HW_IP_NUM bump pushes xcp_mgr
+  kzalloc_obj() to order-6
+- [Medium] drm/amdgpu: AMDGPU_HW_IP_NUM bump doubles amdgpu_ctx slab and
+  fini RMWs
+- [Low] drm/amdgpu: missing load ordering between last_used and jiffies
+  in amdgpu_nve_idle_release()
 --
 
-commit d9ee0df0b94370d4213b03a0b54d892cbb959dda
+commit 80dfd39ceea6d76a59e5a8e84d2fd0d7706292a4
 Author: Ruijing Dong <ruijing.dong@amd.com>
 
-drm/amd/pm: add NVE slice power control for SMU 15.0.5
+drm/amdgpu: add NVE common layer and firmware loading
 
-This commit adds NVE slice power and clock control for SMU 15.0.5,
-including the TurnOnNve, TurnOffNve, SetSoftMinNve, and SetSoftMaxNve
-messages and feature mask sizing for NVE DPM.
+This commit adds the device-wide NVE state, common helper layer, single-bun=
+dle
+firmware loading, firmware log debugfs nodes, and ring reset entry point.  =
+It
+also adds the NVE hardware IP types, ring types, and ucode IDs.
 
-> diff --git a/drivers/gpu/drm/amd/pm/swsmu/inc/pmfw_if/smu_v15_0_0_pmfw.h =
-b/drivers/gpu/drm/amd/pm/swsmu/inc/pmfw_if/smu_v15_0_0_pmfw.h
-> index c3b67ffa1bfa5..501debb6ed95b 100644
-> --- a/drivers/gpu/drm/amd/pm/swsmu/inc/pmfw_if/smu_v15_0_0_pmfw.h
-> +++ b/drivers/gpu/drm/amd/pm/swsmu/inc/pmfw_if/smu_v15_0_0_pmfw.h
-> @@ -98,6 +98,9 @@
->  #define FEATURE_MMHUB_PG_BIT                63
->  #define NUM_FEATURES                        64
-> =20
-> +/* 15.0.5: feature mask is 128 bits. Bit 67 is NVE DPM. */
-> +#define FEATURE_NVE_DPM_BIT                 67
-> +
->  // Firmware Header/Footer
->  struct SMU_Firmware_Footer {
->    uint32_t Signature;
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_nve.c b/drivers/gpu/drm/am=
+d/amdgpu/amdgpu_nve.c
+> new file mode 100644
+> index 0000000000000..35cf7fc9da60c
+> --- /dev/null
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_nve.c
+> @@ -0,0 +1,1016 @@
 
 [ ... ]
 
-> diff --git a/drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0_0_ppt.c b/drive=
-rs/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0_0_ppt.c
-> index facb7ddf904cc..7709839dd1cae 100644
-> --- a/drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0_0_ppt.c
-> +++ b/drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0_0_ppt.c
-> @@ -65,6 +65,9 @@
->  #define SMU_15_0_UMD_PSTATE_SOCCLK 678
->  #define SMU_15_0_UMD_PSTATE_FCLK 1800
-> =20
-> +/* The feature mask has 96 bits; NVE DPM is bit 67. */
-> +#define SMU_15_0_5_FEATURE_NUM	96
+> +static unsigned long amdgpu_nve_idle_release(struct amdgpu_nve_inst *vin=
+st)
+> +{
+
+[ ... ]
+
+> +	for (int q =3D 0; q < NVE_QUEUE_TYPE__MAX; q++) {
+> +		unsigned long last, now, until, wait;
 > +
-> =20
->  static const struct smu_feature_bits smu_v15_0_0_dpm_features =3D {
->  	.bits =3D {
+> +		/* A fence that ends does not queue this work: look again later. */
+> +		if (amdgpu_nve_queue_busy(vinst, q)) {
+> +			wait =3D AMDGPU_NVE_GATE_DELAY;
+> +		} else {
+> +			/* After the acquire in queue_busy(): end_use wrote it first. */
+> +			last =3D READ_ONCE(vinst->last_used[q]);
+> +			now =3D jiffies;
+> +			until =3D last + AMDGPU_NVE_GATE_DELAY;
+> +			if (!time_in_range_open(now, last, until))
+> +				continue;
+> +			wait =3D until - now;
+> +		}
 
 [Severity: Low]
-Is the SMU 15.0.5 feature mask 128 bits or 96 bits?  smu_v15_0_0_pmfw.h
-states 128 bits, while SMU_15_0_5_FEATURE_NUM here is 96.
+Can the loads of last_used[q] and jiffies reorder here on weakly ordered
+architectures and cause a recently used queue to skip AMDGPU_NVE_GATE_DELAY?
 
-smu_v15_0_0_get_enabled_mask() reads 3 dwords, matching the three argument
-registers in smu_v15_0_0_init_msg_ctl() (regMP1_SMN_C2PMSG_35 also exists).
-If PMFW exposes 128 bits, bits 96..127 would be truncated once mapped;
-otherwise the comment in smu_v15_0_0_pmfw.h should say 96 bits.
+There is no load-load barrier or dependency between READ_ONCE(vinst->last_u=
+sed[q])
+and reading jiffies:
+
+CPU0                                CPU1
+amdgpu_nve_idle_release()           amdgpu_nve_ring_end_use()
+  now =3D jiffies  /* T, speculated */
+                                      /* jiffies ticks to T + 1 */
+                                      WRITE_ONCE(last_used[q], T + 1)
+  last =3D READ_ONCE(last_used[q])
+  time_in_range_open(T, T + 1, ...) <-- false, treated as expired
+
+Because time_in_range_open(now, last, until) requires time_after_eq(now, la=
+st),
+observing now < last treats the queue as expired and drops its power slice =
+or
+gates the instance without waiting out the 1-second hysteresis, causing an
+unnecessary power-down/power-up cycle.  Ordering the loads with smp_rmb() or
+treating time_before(now, last) as recently active avoids this race.
+
+[ ... ]
+
+> diff --git a/include/uapi/drm/amdgpu_drm.h b/include/uapi/drm/amdgpu_drm.h
+> index 1504c82a78b09..dd48a47a747f9 100644
+> --- a/include/uapi/drm/amdgpu_drm.h
+> +++ b/include/uapi/drm/amdgpu_drm.h
+> @@ -972,7 +972,15 @@ struct drm_amdgpu_gem_va {
+>  #define AMDGPU_HW_IP_VCN_ENC      7
+>  #define AMDGPU_HW_IP_VCN_JPEG     8
+>  #define AMDGPU_HW_IP_VPE          9
+> -#define AMDGPU_HW_IP_NUM          10
+> +#define AMDGPU_HW_IP_NVE          10
+> +#define AMDGPU_HW_IP_NVE_DEC      AMDGPU_HW_IP_NVE
+> +#define AMDGPU_HW_IP_NVE_JPEG     11
+> +#define AMDGPU_HW_IP_NVE_ENC      12
+> +#define AMDGPU_HW_IP_NVE_VPP      13
+> +#define AMDGPU_HW_IP_NVE_AES_0    14
+> +#define AMDGPU_HW_IP_NVE_AES_1    15
+> +#define AMDGPU_HW_IP_NVE_VPP_ML   16
+> +#define AMDGPU_HW_IP_NUM          17
+
+[Severity: Medium]
+Does bumping AMDGPU_HW_IP_NUM from 10 to 17 push the contiguous allocation =
+of
+struct amdgpu_xcp_mgr in amdgpu_xcp_mgr_init() to order-6 (256 KiB)?
+
+Each struct amdgpu_xcp embeds gpu_sched[AMDGPU_HW_IP_NUM][AMDGPU_RING_PRIO_=
+MAX],
+which grows by 10,920 bytes, so across the 8 embedded xcp[MAX_XCP] entries
+struct amdgpu_xcp_mgr grows by 87,360 bytes from ~127 KiB (order-5) to ~215=
+ KiB
+(order-6).  Because order-6 allocations do not retry indefinitely under
+fragmentation, kzalloc_obj(*xcp_mgr) risks -ENOMEM probe failures on
+XCP-capable GPUs during driver reload or PCI hotplug while wasting ~41 KiB =
+per
+GPU to buddy rounding.
+
+Since struct amdgpu_xcp_mgr is host-only metadata with no DMA contiguity
+requirement, switching amdgpu_xcp_mgr_init() and amdgpu_device_fini_sw() to
+kvzalloc_obj() and kvfree() would avoid this high-order allocation.
+
+[Severity: Medium]
+Does increasing AMDGPU_HW_IP_NUM from 10 to 17 double the slab allocation s=
+ize
+of struct amdgpu_ctx and add 28 unconditional atomic64_add() calls to
+amdgpu_ctx_fini()?
+
+Adding 7 HW IP types expands entities[AMDGPU_HW_IP_NUM][AMDGPU_MAX_ENTITY_N=
+UM]
+by 224 bytes on 64-bit, growing struct amdgpu_ctx from 384 bytes (kmalloc-5=
+12)
+to 608 bytes (kmalloc-1k) for every user GPU context on all AMD GPUs, even
+those without NVE.
+
+In addition, amdgpu_ctx_fini() loops over all AMDGPU_HW_IP_NUM *
+AMDGPU_MAX_ENTITY_NUM slots and unconditionally calls
+atomic64_add(ktime_to_ns(spend), &mgr->time_spend[i]) even when
+ctx->entities[i][j] is NULL and spend is 0, increasing locked atomic RMWs p=
+er
+context teardown from 40 to 68.  Guarding atomic64_add() on non-zero spend
+avoids those extra locked RMWs.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218232321.1200=
-56-1-ruijing.dong@amd.com?part=3D4
+56-1-ruijing.dong@amd.com?part=3D6
