@@ -2,39 +2,39 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E3EF606A333
-	for <amd-gfx@archiver.kernel.org>; Sun, 20 Dec 2026 17:20:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41E85606A33F
+	for <amd-gfx@archiver.kernel.org>; Sun, 20 Dec 2026 17:20:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UyeqLM2y
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bSPLi5EF
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C16D910ED24;
-	Sun, 20 Dec 2026 17:20:19 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 739E710ED0C;
- Sun, 20 Dec 2026 17:20:12 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id AE09210ECC3;
+	Sun, 20 Dec 2026 17:20:22 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C679C10ECC3;
+ Sun, 20 Dec 2026 17:20:16 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id E4CD261938;
+ by sea.source.kernel.org (Postfix) with ESMTP id A9930446C7;
+ Sun, 20 Dec 2026 17:20:16 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0218D1F000D9;
  Sun, 20 Dec 2026 17:20:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 724A91F000E4;
- Sun, 20 Dec 2026 17:20:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797787211;
- bh=PdVFSnvuBdZJMkYnLtZkCtHJmvGaw5okMiKn05hSgdg=;
+ s=k20260515; t=1797787216;
+ bh=HOG9MLVuW7p81v4pMJIZG+sFGT9THkrZMVu8sfRxNrU=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc;
- b=UyeqLM2yJ59IrMJZKLbgTIbANBxiJomOxK9e6yisbHi7ap8gMX6QN4cAcC4+HdYDN
- FE5h6jbcEzZTqbs64c4rcz/112KckEeUuVlL7RLAxNGuYnnDNp3vKSTtvSNtig8UY0
- Z3vZfYgIvll+Wn9KhRgrZCB+rQgeSPf2ok6+P5BYI0xW1JSM/3ULEoF+wPp7P4E+FX
- ckNZxeDgb2gaSqwPU+9GRyWiI1/w/QjeDy16ZE4A4lMUciAmumGzbqHG7lyMk4AZJt
- vkjyVFEG1h7dM4R480r2PMWpSzVB/FBTMtDywbuySyuNGCih8pDIeunMlXYa6hyx1/
- FE01j2PW48IUQ==
+ b=bSPLi5EFVAVPitfaZkRGI1+b63MrmfFvqEB6oV6kPfe3xSybXvi6erNEZhHoE0gr2
+ 201nwvxohQj9faABPyCuf2yq/S3/RFGmc/CzFx04U0cRoD9tiFDMWbObP4CpIMSC0B
+ 7LsfOQ3Zj33RE7jNbkJr4S1ivUGJKDsOJ4yk/SOzB4Pq9YuZSJFAYKPziddrJVj67w
+ u3EbgPMJRK+huCM2vA2y6MSkiYeHu9dnGKr5qVPcCdBVlGcrfQu7wdRXWW6FRJjW6f
+ MOXR0/h/z7ExbBB/VMM2fIaeXMvT4AXYJQ1AVwhqa93R4FQh5jfC8SrwOKN8xJZOS7
+ sqlZSEZKHQXVA==
 From: Mario Limonciello <superm1@kernel.org>
-Date: Sun, 20 Dec 2026 11:19:26 -0600
-Subject: [PATCH v4 10/14] drm/vkms: report the device type
+Date: Sun, 20 Dec 2026 11:19:27 -0600
+Subject: [PATCH v4 11/14] accel/amdxdna: report the device type
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261220-amd-staging-drm-next-v4-10-969a3be6e3e1@kernel.org>
+Message-Id: <20261220-amd-staging-drm-next-v4-11-969a3be6e3e1@kernel.org>
 References: <20261220-amd-staging-drm-next-v4-0-969a3be6e3e1@kernel.org>
 In-Reply-To: <20261220-amd-staging-drm-next-v4-0-969a3be6e3e1@kernel.org>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -88,34 +88,33 @@ Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 Set the DRM device type via drm_dev_set_type() so that the generic
-dev_type sysfs attribute reports the device as virtual.
+dev_type sysfs attribute on the accel node reports the NPU as
+integrated.
 
-Reviewed-by: Oarora Etimis <oaroraetimis@gmail.com>
-Reviewed-by: Louis Chauvet <louis.chauvet@bootlin.com>
+Reviewed-by: Lizhi Hou <lizhi.hou@amd.com>
 Signed-off-by: Mario Limonciello <superm1@kernel.org>
 ---
- drivers/gpu/drm/vkms/vkms_drv.c | 2 ++
+ drivers/accel/amdxdna/amdxdna_pci_drv.c | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/drivers/gpu/drm/vkms/vkms_drv.c b/drivers/gpu/drm/vkms/vkms_drv.c
-index f851cef4ffa68..56984725a4e5f 100644
---- a/drivers/gpu/drm/vkms/vkms_drv.c
-+++ b/drivers/gpu/drm/vkms/vkms_drv.c
-@@ -201,6 +201,8 @@ int vkms_create(struct vkms_config *config)
+diff --git a/drivers/accel/amdxdna/amdxdna_pci_drv.c b/drivers/accel/amdxdna/amdxdna_pci_drv.c
+index e4688d7c77e10..fed6e883ffa7a 100644
+--- a/drivers/accel/amdxdna/amdxdna_pci_drv.c
++++ b/drivers/accel/amdxdna/amdxdna_pci_drv.c
+@@ -459,6 +459,8 @@ static int amdxdna_probe(struct pci_dev *pdev, const struct pci_device_id *id)
+ 		goto failed_dev_fini;
+ 	}
  
- 	vkms_config_register_debugfs(vkms_device);
- 
-+	drm_dev_set_type(&vkms_device->drm, DRM_DEV_TYPE_VIRTUAL);
++	drm_dev_set_type(ddev, DRM_DEV_TYPE_INTEGRATED);
 +
- 	ret = drm_dev_register(&vkms_device->drm, 0);
- 	if (ret)
- 		goto out_devres;
+ 	ret = drm_dev_register(ddev, 0);
+ 	if (ret) {
+ 		XDNA_ERR(xdna, "DRM register failed, ret %d", ret);
 
 -- 
 2.53.0
