@@ -2,39 +2,39 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3938606A682
-	for <amd-gfx@archiver.kernel.org>; Sun, 20 Dec 2026 17:19:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31C12606A683
+	for <amd-gfx@archiver.kernel.org>; Sun, 20 Dec 2026 17:19:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kgBuRwAW
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y1dR3lJ6
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6EAFC10EC01;
-	Sun, 20 Dec 2026 17:19:44 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 42E3710EBF0;
- Sun, 20 Dec 2026 17:19:36 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 73CD410ECE5;
+	Sun, 20 Dec 2026 17:19:48 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 79B8510EC26;
+ Sun, 20 Dec 2026 17:19:40 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id B24356147E;
+ by sea.source.kernel.org (Postfix) with ESMTP id 19A0D40630;
+ Sun, 20 Dec 2026 17:19:40 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8D791F000D9;
  Sun, 20 Dec 2026 17:19:35 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26B9C1F000DB;
- Sun, 20 Dec 2026 17:19:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797787175;
- bh=FwoNRgNCqAjRlWMQpawFfrbgLMS/90TQTRjGlGfDiys=;
+ s=k20260515; t=1797787180;
+ bh=t+pOVzAotMdbHYWL21enAWDVUnUxDC+b7GcP7BZHWd0=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc;
- b=kgBuRwAWs65/c52C2LZv38SBdamhcikq8y94p6F8EnBnmmPEZOahfTtdgrZDYxv+p
- yHoMtfXF2u42ID+hd9uUOq1aYdlxz9tRH+slZGfWI3yzkRToiUl1RUo7ToPQO2sl7c
- 3O7CwIHcoAPczOXzon+MMQXPoUHNkxiqfrj70SmFHAmFnDUOfwAJi466wA4xQHKp6Q
- W1GalT1g7V1oBe7e8cyGc6iBTgDUjC0vCK+bQ8CGDn3+l3Ca3xM45m5kUN1bmX8dmp
- CdLNssyzrTORaNCRk4uTLnFK1qLxP3RauKSk/KMxvQpyI6z6g8QRxiOXTSDjiqg3ZK
- 3EkOMgrgunIzA==
+ b=Y1dR3lJ6DCuzT8ysjXDkXAlqdqVhJKUlTbDCEhNQHhVQd0wpJ+9W264h4rRqlbqsl
+ Q7hDJtHu0tw20rFGqkQg4Y9eA4NqoH7cpXqiZabDLITrIH5Xla7JxTfslTacd0nW1B
+ GsNY3jEGMYhdX77yDbR2ULOMh1mNZmRdApHWx3HKMRYEaKEKgpvrrxm9rI8ECqWqU3
+ COlqY94ozic0pdQ/wH/1szVMBij8KUsH4EbTHjifpFomui8q5Bj52FxXHaauzikcZB
+ WWvQgEhe/LDORz+eZFsTYRuaNE4gI+C1rZUsk6yeyfiBMymrIZW/xqPZhGRUCS+LSB
+ Hyk+icWp9GCyA==
 From: Mario Limonciello <superm1@kernel.org>
-Date: Sun, 20 Dec 2026 11:19:18 -0600
-Subject: [PATCH v4 02/14] drm/amdgpu: report the device type
+Date: Sun, 20 Dec 2026 11:19:19 -0600
+Subject: [PATCH v4 03/14] drm/i915: report the device type
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261220-amd-staging-drm-next-v4-2-969a3be6e3e1@kernel.org>
+Message-Id: <20261220-amd-staging-drm-next-v4-3-969a3be6e3e1@kernel.org>
 References: <20261220-amd-staging-drm-next-v4-0-969a3be6e3e1@kernel.org>
 In-Reply-To: <20261220-amd-staging-drm-next-v4-0-969a3be6e3e1@kernel.org>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -94,29 +94,34 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 Set the DRM device type via drm_dev_set_type() so that the generic
-dev_type sysfs attribute reports whether the device is an APU or a
-discrete GPU.  The type comes from the AMD_IS_APU flag.
+dev_type sysfs attribute reports whether the device is virtual, discrete,
+or integrated.  The type comes from intel_vgpu_active() for GVT-g guest
+vGPUs and IS_DGFX() otherwise.
 
-Reviewed-by: Christian König <christian.koenig@amd.com>
+Acked-by: Christian König <christian.koenig@amd.com>
 Signed-off-by: Mario Limonciello <superm1@kernel.org>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/gpu/drm/i915/i915_driver.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
-index 3e5634de077f1..a969193cfeada 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
-@@ -2498,6 +2498,9 @@ static int amdgpu_pci_probe(struct pci_dev *pdev,
- 	if (ret)
- 		goto err_pci;
+diff --git a/drivers/gpu/drm/i915/i915_driver.c b/drivers/gpu/drm/i915/i915_driver.c
+index aeb7b24c81c8b..4a898e0d58d6d 100644
+--- a/drivers/gpu/drm/i915/i915_driver.c
++++ b/drivers/gpu/drm/i915/i915_driver.c
+@@ -613,6 +613,13 @@ static int i915_driver_register(struct drm_i915_private *dev_priv)
  
-+	drm_dev_set_type(ddev, adev->flags & AMD_IS_APU ?
-+			 DRM_DEV_TYPE_INTEGRATED : DRM_DEV_TYPE_DISCRETE);
+ 	intel_vgpu_register(dev_priv);
+ 
++	if (intel_vgpu_active(dev_priv))
++		drm_dev_set_type(&dev_priv->drm, DRM_DEV_TYPE_VIRTUAL);
++	else if (IS_DGFX(dev_priv))
++		drm_dev_set_type(&dev_priv->drm, DRM_DEV_TYPE_DISCRETE);
++	else
++		drm_dev_set_type(&dev_priv->drm, DRM_DEV_TYPE_INTEGRATED);
 +
- retry_init:
- 	ret = drm_dev_register(ddev, flags);
- 	if (ret == -EAGAIN && ++retry <= 3) {
+ 	/* Reveal our presence to userspace */
+ 	ret = drm_dev_register(&dev_priv->drm, 0);
+ 	if (ret) {
 
 -- 
 2.53.0
