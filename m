@@ -2,39 +2,39 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2754A606A33E
-	for <amd-gfx@archiver.kernel.org>; Sun, 20 Dec 2026 17:20:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C40B8606A31A
+	for <amd-gfx@archiver.kernel.org>; Sun, 20 Dec 2026 17:20:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NRacwpbc
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=om2ryDne
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A9B7710ECEC;
-	Sun, 20 Dec 2026 17:20:09 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0B88310ECE3;
+	Sun, 20 Dec 2026 17:20:15 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id F0C7410ED07;
- Sun, 20 Dec 2026 17:20:02 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 785CC10ECFE;
+ Sun, 20 Dec 2026 17:20:07 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id C906640138;
+ by sea.source.kernel.org (Postfix) with ESMTP id 51F2740813;
+ Sun, 20 Dec 2026 17:20:07 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E98B51F000DC;
  Sun, 20 Dec 2026 17:20:02 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B0521F000D9;
- Sun, 20 Dec 2026 17:19:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797787202;
- bh=7w5eTI/FBD4d0sApcBmR5ZUeuI91xud7GjgeDQSdAgQ=;
+ s=k20260515; t=1797787207;
+ bh=X8zSsKaTbWQD39cfL+l+b61DqyUTAeHI1RKxqHYXgJo=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc;
- b=NRacwpbctNEfpDSOqyRCrabEijLeQZFvmN67nPYp2Y5sHOhb6DVec95rNF1Vy/eaU
- saHQarY/vv+X3Js+5yxW4hsfa7nsoG2lRE7TwrhuOtYXt+rCCyMRUmzkwX91yyxGvf
- BfOOaKU4WdfsljN5Mt+Ql8JGw5RJJ0EwDWFWY4CnMvEzS8NunONYVFNqhxEHqQstI/
- cqOXKdyFoPdalSeWgGvQUUHD4NgJWEauFw4cBhKgOfd2ZGTMFJijOaMkMYrh2NI2fu
- DVhtOCJX8LBYyFzCFopVT5FPM527sn0lmAQKqtatCG4Z/2WwP4Bg42Jq6jTDkYzMBm
- rr7SmjWyI5rvg==
+ b=om2ryDne9RFDWLH0EK2WbCIejKqLTXiiExWkYUmECS/RNJ2NXrjWd3zr3xDhX853s
+ 8cHaDGj06jPR06W13i9Gt49dQD1ana4QEy5bJNh8gz+xtHcBv7mBXsHIzbXW/YsNBx
+ 1jJObIpmGef97rZR+5LhdFNTdhYv1xrCyLnTqFk/63nXzYj4v+1Jj3paGWy6Wyyufc
+ WlT9bHOtYTBCWW2YjGuhRbOwa+L2c4bkjGwHDWZFADYuV4OM3LP2rghn5AQe49AnRF
+ Er/iA080BdL207Z/89GwUZQ8+V6Ilw51BHjyMtm8R9q/vNlqPjfy/J21gtC6N2O/B8
+ D0XbRGgAPggSw==
 From: Mario Limonciello <superm1@kernel.org>
-Date: Sun, 20 Dec 2026 11:19:24 -0600
-Subject: [PATCH v4 08/14] drm/virtio: report the device type
+Date: Sun, 20 Dec 2026 11:19:25 -0600
+Subject: [PATCH v4 09/14] drm/qxl: report the device type
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261220-amd-staging-drm-next-v4-8-969a3be6e3e1@kernel.org>
+Message-Id: <20261220-amd-staging-drm-next-v4-9-969a3be6e3e1@kernel.org>
 References: <20261220-amd-staging-drm-next-v4-0-969a3be6e3e1@kernel.org>
 In-Reply-To: <20261220-amd-staging-drm-next-v4-0-969a3be6e3e1@kernel.org>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -98,22 +98,22 @@ dev_type sysfs attribute reports the device as virtual.
 
 Signed-off-by: Mario Limonciello <superm1@kernel.org>
 ---
- drivers/gpu/drm/virtio/virtgpu_drv.c | 2 ++
+ drivers/gpu/drm/qxl/qxl_drv.c | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/drivers/gpu/drm/virtio/virtgpu_drv.c b/drivers/gpu/drm/virtio/virtgpu_drv.c
-index 52c174f9bff7f..f30ed47b95f47 100644
---- a/drivers/gpu/drm/virtio/virtgpu_drv.c
-+++ b/drivers/gpu/drm/virtio/virtgpu_drv.c
-@@ -104,6 +104,8 @@ static int virtio_gpu_probe(struct virtio_device *vdev)
- 	if (ret)
- 		goto err_free;
+diff --git a/drivers/gpu/drm/qxl/qxl_drv.c b/drivers/gpu/drm/qxl/qxl_drv.c
+index 97df9d3d69573..1efabe9896a14 100644
+--- a/drivers/gpu/drm/qxl/qxl_drv.c
++++ b/drivers/gpu/drm/qxl/qxl_drv.c
+@@ -120,6 +120,8 @@ qxl_pci_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
  
-+	drm_dev_set_type(dev, DRM_DEV_TYPE_VIRTUAL);
+ 	drm_kms_helper_poll_init(&qdev->ddev);
+ 
++	drm_dev_set_type(&qdev->ddev, DRM_DEV_TYPE_VIRTUAL);
 +
- 	ret = drm_dev_register(dev, 0);
+ 	/* Complete initialization. */
+ 	ret = drm_dev_register(&qdev->ddev, ent->driver_data);
  	if (ret)
- 		goto err_deinit;
 
 -- 
 2.53.0
