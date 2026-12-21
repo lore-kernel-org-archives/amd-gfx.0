@@ -2,44 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D9A860777AE
-	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:29:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD63C60EB27E
+	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:29:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ByHI6T3h
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JAHoUMDA
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B11B710F88C;
-	Mon, 21 Dec 2026 17:28:55 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id AE35210F88B;
- Mon, 21 Dec 2026 17:28:45 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6085E10F890;
+	Mon, 21 Dec 2026 17:29:03 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DEBC810F890;
+ Mon, 21 Dec 2026 17:28:57 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 166366241B;
- Mon, 21 Dec 2026 17:28:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66B1B1F000E8;
- Mon, 21 Dec 2026 17:28:43 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id C596B4548F;
+ Mon, 21 Dec 2026 17:28:57 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E685C1F000DB;
+ Mon, 21 Dec 2026 17:28:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797874124;
- bh=KifoKo9unq7BT0NBVYXoRmpc9epSzzrPD6cMF6LDvhg=;
+ s=k20260515; t=1797874137;
+ bh=YWucGjdL2e1Jw5jBP1LZ2dZcGgUC+ehQsqtVwbv/CCg=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=ByHI6T3hy3MgDSx57w+FjXl3naJXXsWd8bM9IJWob0N59VfK+uu8LI1p20wbmdsfP
- G+MwDbh9TstmstdSINxpA49OqBASYq/lkac+i5oAZg85PNsMxs55ous/4eFN5HECbv
- IsZr6INC5eYDAT9ie3I3IbRhzYIKnzcsXHauT2Vvh/yXMhsnm+0Q29O0J9iO6ZmLH6
- YIMB8S45p+Bcw2zPJ6xJaIPt2YLXontBVw5Aj5yZRMwVq6kMTGp52dkFNEyvkbZioS
- tG0MRaQYfg6hLMNpQ39gxnPZdWPUgzhvbp3qcz/xMuQnbLigekSdmdaB12I8wx3yJO
- 393qxdJWE+OLQ==
+ b=JAHoUMDAal4o3kM0pqn3J+wSWGasmaS8kYYOnscMWy5hr/idWmTssiQm/elMDRiAf
+ nOVhPbgDJ7+yjCk8CykWAYtnA5Zdg/q2iiAuPUKPtTrvr2q7kw4LTCxNEOED9wl5p6
+ 7UI5Du9gN/t3TgjDfkZ0+jotSK64tIjsIE6psOHGvPqihWs/VildGgjdICz7LzFa7g
+ d7eBujG4dagkM6meI/BeSVMDPWU22YInxpxZA6LOPkPw2DfOU1/naMx8IIAb2xJv5A
+ S6KYrp/fzDQ6wVqqTboWHX3AKPqpV4tgejLahv37Dff8ZIOC7Pzk5+Nw7WRntnmYxl
+ hIiWsidVUdW8A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Harish Kasiviswanathan <Harish.Kasiviswanathan@amd.com>,
- Felix Kuehling <Felix.Kuehling@amd.com>,
+Cc: Ilya Bakoulin <Ilya.Bakoulin@amd.com>, Alvin Lee <alvin.lee2@amd.com>,
+ Ray Wu <ray.wu@amd.com>, Dan Wheeler <daniel.wheeler@amd.com>,
  Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
+ harry.wentland@amd.com, sunpeng.li@amd.com, Rodrigo.Siqueira@amd.com,
  christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
  daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] drm/amdkfd: Don't use DEVICE_COHERENT on
- GFX12.1
-Date: Mon, 21 Dec 2026 11:56:48 -0500
-Message-ID: <20261221171316.1184659-493-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Fix missing APG regs for DCN60
+ HDMI
+Date: Mon, 21 Dec 2026 11:56:53 -0500
+Message-ID: <20261221171316.1184659-498-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -63,344 +64,318 @@ Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Harish Kasiviswanathan <Harish.Kasiviswanathan@amd.com>
+From: Ilya Bakoulin <Ilya.Bakoulin@amd.com>
 
-[ Upstream commit da352ff193187e6e09a9bd98b61307486fc20a88 ]
+[ Upstream commit 1bb5d7034166c5324ba8f045f6dc110d6c727583 ]
 
-NICs attached to remote GPUs are unable to access VRAM coherently.
-Hence, use DEVICE_PRIVATE for GFX12.1
+[Why & How]
+Add missing APG instance for HDMI stream encoder.
 
-v2: Squash in Fix migrate_vma DEVICE_COHERENT setting
-
-Signed-off-by: Harish Kasiviswanathan <Harish.Kasiviswanathan@amd.com>
-Reviewed-by: Felix Kuehling <Felix.Kuehling@amd.com>
+Reviewed-by: Alvin Lee <alvin.lee2@amd.com>
+Signed-off-by: Ilya Bakoulin <Ilya.Bakoulin@amd.com>
+Signed-off-by: Ray Wu <ray.wu@amd.com>
+Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The checkout is v7.3.6, and this GFX12.1 change is a small hardware
-workaround that belongs in it. VRAM on that GPU is registered as
-coherent memory even though NICs on remote GPUs cannot access it
-coherently, so those transfers see the wrong data.
+**Backport `1bb5d7034166c` to the checked-out `v7.3.6` tree.** Its DCN60
+HDMI Fixed Rate Link (FRL) encoder requests audio packet generator (APG)
+instance 4, but the driver allocates register descriptors only for
+instances 0–3. HDMI audio setup then reads past the table to obtain
+register addresses. The patch adds and initializes the missing
+descriptor. Both hunks apply cleanly, and the patched source file
+compiled against this checkout. [Local table](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c:289)
+· [HDMI instance selection](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c:1455)
+· [APG register access](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/dcn31/dcn31_apg.c:88)
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1.** Record: [drm/amdkfd] [Don't use] [DEVICE_COHERENT on
-GFX12.1]. The subject is a hardware restriction, not a feature.
+- **1.1 Record:** Subsystem `drm/amd/display`, action `Fix`. The subject
+  identifies missing APG registers for DCN60 HDMI.
+- **1.2 Record:** The five trailers, in commit order, are `Reviewed-by:
+  Alvin Lee <alvin.lee2@amd.com>`, `Signed-off-by: Ilya Bakoulin
+  <Ilya.Bakoulin@amd.com>`, `Signed-off-by: Ray Wu <ray.wu@amd.com>`,
+  `Tested-by: Dan Wheeler <daniel.wheeler@amd.com>`, and `Signed-off-by:
+  Alex Deucher <alexander.deucher@amd.com>`. There is no `Fixes`,
+  `Reported-by`, `Acked-by`, `Link`, or stable `Cc` trailer.
+- **1.3 Record:** The body identifies a missing HDMI encoder APG
+  instance. It gives no affected kernel version, observed audio symptom,
+  crash trace, or reproducer.
+- **1.4 Record:** This is an explicit bug fix. The detail established by
+  the code is that the missing instance leads to an out-of-bounds
+  descriptor read.
 
-**Step 1.2.** Tags present:
-- Signed-off-by: Harish Kasiviswanathan (author)
-- Reviewed-by: Felix Kuehling (amdkfd maintainer)
-- Signed-off-by: Alex Deucher (amdgpu maintainer)
-- No Fixes:, Reported-by:, Tested-by:, Link:, or Cc: stable. That
-  absence is expected for this review.
-- Changelog line: `v2: Squash in Fix migrate_vma DEVICE_COHERENT
-  setting`. The migration-flag change was found necessary and folded
-  into the same commit.
+### Phase 2 — Diff
 
-**Step 1.3.** Record: On GFX12.1, NICs attached to remote GPUs cannot
-access VRAM coherently. The driver still classifies that VRAM as
-`MEMORY_DEVICE_COHERENT` whenever `xgmi.connected_to_cpu` is set, so
-those NIC accesses are wrong. The fix registers GFX12.1 VRAM as
-`MEMORY_DEVICE_PRIVATE` and makes VRAM-to-RAM migration select pages by
-the type that was actually registered. No kernel version, stack trace,
-or reproducer is in the message.
+- **2.1 Record:** One file,
+  `drivers/gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c`, with
+  **3 insertions and 2 deletions**. The two hunks change a static array
+  declaration and `dcn60_apg_create()`.
+- **2.2 Record:** The first hunk grows `apg_regs` from four entries to
+  five. The second initializes index 4 alongside indices 0–3 before
+  passing `&apg_regs[inst]` to `apg31_construct()`. Both changes concern
+  normal resource initialization.
+- **2.3 Record:** The constructor stores the pointer. For instance 4,
+  forming that one-past-the-end pointer is legal. The invalid access
+  occurs later, when an audio callback reads a register offset through
+  it. The patch supplies both the storage and the values that those
+  callbacks require. [Constructor](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/dcn31/dcn31_apg.c:105) · [HDMI
+  audio setup](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/hpo/
+  dcn60/dcn60_hpo_frl_stream_encoder.c:291)
+- **2.4 Record:** Regression risk is low. The existing initialization
+  macro fills all four fields of the descriptor, and the local DCN60
+  hardware header defines each APG4 offset and base index. The change is
+  confined to private driver data. [Initializer](/home/sasha/linux-cve/d
+  rivers/gpu/drm/amd/display/dc/resource/dcn32/dcn32_resource.h:259) ·
+  [APG4 register definitions](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/include/asic_reg/dcn/dcn_6_0_0_offset.h:13614)
 
-**Step 1.4.** Record: This is a bug fix stated as a restriction. The v2
-line is the matching migration-flag fix; without it, migration would
-look for coherent pages after the zone was registered as private.
+### Phase 3 — Git history
 
-## Phase 2: Diff analysis
+- **3.1 Record:** `git blame` attributes both the four-entry table and
+  the HDMI assignment `apg_inst = 4` to `7f7d7ea1fa515`,
+  *drm/amd/display: Add new sources for DCN6*. Ancestry checks place its
+  first mainline release in **v7.3**. It is an ancestor of `v7.3-rc1`
+  and local `HEAD`, and is absent from `v7.2`.
+- **3.2 Record:** There is no `Fixes` target to follow. Inspecting the
+  introducing commit and its surviving lines independently established
+  the origin.
+- **3.3 Record:** The local file history has four commits. Subsequent
+  changes cover FFE defaults, color management, and allocation helpers.
+  Upstream `41eca7350d8a2`, *Fix audio test errors*, changes DisplayPort
+  encoder shift and mask tables. It supplies no dependency for APG4.
+- **3.4 Record:** Ilya Bakoulin is a recurring AMD display contributor.
+  His path-limited history includes DP link-training and display power-
+  management fixes. The local `MAINTAINERS` lists Harry Wentland and Leo
+  Li for AMD Display Core and final signer Alex Deucher for AMDGPU.
+  [Display Core maintainers](/home/sasha/linux-cve/MAINTAINERS:1112) ·
+  [AMDGPU maintainers](/home/sasha/linux-cve/MAINTAINERS:22684)
+- **3.5 Record:** The candidate references no prerequisite. The local
+  initializer, constructor, register definitions, and HDMI caller are
+  all present. The isolated object build confirmed that the patch stands
+  alone here.
 
-**Step 2.1.** Record: One file,
-`drivers/gpu/drm/amd/amdkfd/kfd_migrate.c`. The posted diff is 3
-insertions and 2 deletions. Functions: `svm_migrate_vma_to_ram` and
-`kgd2kfd_init_zone_device`. Scope: single-file, surgical.
+### Phase 4 — Mailing list
 
-**Step 2.2.**
-- `kgd2kfd_init_zone_device`: before, any `connected_to_cpu` GPU maps
-  the real HBM aperture and sets `pgmap->type = MEMORY_DEVICE_COHERENT`.
-  After, that path is taken only when the GC IP is not `IP_VERSION(12,
-  1, 0)`. GFX12.1 falls through to `devm_request_free_mem_region()` and
-  `MEMORY_DEVICE_PRIVATE`, which is the existing discrete-GPU path. This
-  runs at device init.
-- `svm_migrate_vma_to_ram`: before, `MIGRATE_VMA_SELECT_DEVICE_COHERENT`
-  vs `MIGRATE_VMA_SELECT_DEVICE_PRIVATE` follows `connected_to_cpu`.
-  After, it follows `adev->kfd.pgmap.type == MEMORY_DEVICE_COHERENT`.
-  This is the runtime migration path.
+- **4.1 Record:** `b4 dig`, `-a`, and `-w` returned archive errors. The
+  AMD-GFX archive mirror yielded Ray Wu’s September 2 submission,
+  **patch 19/40**. Its Git patch ID matches the candidate exactly. The
+  exact-subject search found one revision, and the thread showed no
+  patch-specific objection or stable nomination. [Original submission
+  and thread](https://lore-kernel.gnuweeb.org/amd-
+  gfx/20260902050411.3473916-20-ray.wu@amd.com/)
+- **4.2 Record:** The original message went to `amd-gfx`, with both
+  Display Core maintainers, reviewer Alvin Lee, and tester Dan Wheeler
+  copied. Wheeler reported testing the series on two APUs and two
+  discrete GPUs, including audio/video playback. His report does not
+  identify a direct DCN60 FRL audio test. [Original
+  recipients](https://lore-kernel.gnuweeb.org/amd-
+  gfx/20260902050411.3473916-20-ray.wu@amd.com/) · [Test
+  report](https://www.mail-archive.com/amd-
+  gfx@lists.freedesktop.org/msg151054.html)
+- **4.3 Record:** The commit and submission link no bug report. The
+  archive search established neither a field failure nor an affected-
+  user count.
+- **4.4 Record:** The submission was part of a 40-patch display series.
+  A later, separate patch assigns DisplayPort HPO to APG instances 5–8.
+  Its diff starts with the five-entry table produced by this HDMI fix.
+  It is downstream of this correction, with no prerequisite role here.
+  [Series cover letter](https://www.mail-archive.com/amd-
+  gfx@lists.freedesktop.org/msg150486.html) · [Later DisplayPort
+  patch](https://www.mail-archive.com/amd-
+  gfx@lists.freedesktop.org/msg155459.html)
+- **4.5 Record:** Exact-subject and `DCN60 APG HDMI` searches of the
+  stable-list mirror returned no results. I found no stable-specific
+  technical objection.
 
-**Step 2.3.** Record: Hardware workaround plus a logic fix.
-`mm/migrate_device.c` skips a zone-device page unless the migrate flag
-matches its pgmap type (`MIGRATE_VMA_SELECT_DEVICE_PRIVATE` around the
-private-page check, `MIGRATE_VMA_SELECT_DEVICE_COHERENT` around the
-coherent-page check). Registering GFX12.1 as private while still
-selecting coherent pages would collect nothing. For every other ASIC,
-`pgmap.type` is still set from `connected_to_cpu`, so the flag change
-does not change their behavior.
+### Phase 5 — Code semantics
 
-**Step 2.4.** Record: The fix is small and matches the types it
-registers. `adev->kfd.pgmap` is `struct dev_pagemap` (`struct
-amdgpu_kfd_dev` in `amdgpu_amdkfd.h`), and `type` is `enum memory_type`.
-Regression surface is GFX12.1 with `connected_to_cpu` set: CPU access to
-that VRAM goes through HMM migration instead of a coherent mapping of
-the HBM aperture. That is the intended workaround. If
-`devm_request_free_mem_region()` fails, zone init returns an error and
-SVM stays off (`pgmap.type` remains 0). The caller in `amdgpu_device.c`
-already ignores that return.
+- **5.1 Record:** `dcn60_apg_create()` is the only modified function.
+- **5.2 Record:** It has three direct callers, all encoder constructors.
+  The local resource pool creates four DIO encoders and four HPO
+  DisplayPort encoders, whose current mappings use indices 0–3. Its one
+  HPO FRL encoder passes **4** for `ENGINE_ID_HPO_0`. [Resource
+  counts](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/resource/
+  dcn60/dcn60_resource.c:571) · [Constructor
+  dispatch](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/core/dc_resource.c:519)
+- **5.3 Record:** `dcn60_apg_create()` allocates the APG object, fills
+  the register table, and calls `apg31_construct()`. The resulting APG
+  operations read the stored descriptor for audio setup, enable, and
+  disable. [APG operations](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/dcn31/dcn31_apg.c:52)
+- **5.4 Record:** An AMDGPU atomic modeset can reach
+  `dc_commit_streams()` and DCN60 hardware programming. With an audio
+  resource on an FRL stream, `dcn60_apply_single_controller_ctx_to_hw()`
+  calls the FRL audio setup callback. That reaches
+  `hpo_enc60_hdmi_audio_setup()` and `apg31_se_audio_setup()`, which
+  reads the descriptor for register updates. [Atomic
+  commit](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:5056) · [DCN60
+  audio dispatch](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/hwss/dcn60/dcn60_hwseq.c:194) ·
+  [FRL callback](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/link/hwss/link_hwss_hpo_frl.c:67)
+- **5.5 Record:** The sibling DCN42 and DCN42B constructors also
+  explicitly initialize APG table entry 4. [DCN42](/home/sasha/linux-cve
+  /drivers/gpu/drm/amd/display/dc/resource/dcn42/dcn42_resource.c:1243)
+  · [DCN42B](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/resour
+  ce/dcn42b/dcn42b_resource.c:1312)
 
-## Phase 3: Git history
+### Phase 6 — Local applicability
 
-**Step 3.1.** Record: `git blame` attributes both sites to
-`c83dee9b639469` ("drm/amdkfd: add SPM support for SVM", Alex Sierra,
-2022-07-17). That commit registers xGMI-to-CPU VRAM as
-`MEMORY_DEVICE_COHERENT` and selects the coherent migrate flag. It is an
-ancestor of HEAD. GFX12.1 support arrived later, in `ad5f1ee0a9b03`
-("drm/amdgpu: Add initial support for gfx v12_1", 2025-12-08), also an
-ancestor. GFX12.1 inherited the 2022 heuristic.
+- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, at
+  `1a0388846138`. The checked-in source contains the four-entry table,
+  initializers 0–3, and the HDMI caller selecting 4.
+- **6.2 Record:** `git apply --check --verbose` accepted both hunks with
+  line offsets of −3 and −7. No backport edits were needed. A temporary
+  copy of the patched translation unit compiled with AMD display support
+  enabled. `nm -S` showed `apg_regs` occupies `0x50` bytes, exactly five
+  16-byte descriptors.
+- **6.3 Record:** The candidate is not an ancestor of local `HEAD`.
+  Inspection of the table and its consumer confirms there is no
+  equivalent local correction.
 
-**Step 3.2.** Record: No Fixes: tag. The introducing commit is
-`c83dee9b639469`, and it is in this tree. The bug becomes reachable once
-GFX12.1 sets `connected_to_cpu`, which `gmc_v12_0_early_init` does via
-`smuio.funcs->is_host_gpu_xgmi_supported`. SMUIO 15.0.8, used with this
-generation, implements that callback.
+### Phase 7 — Subsystem
 
-**Step 3.3.** Record: Recent `kfd_migrate.c` history is unrelated SVM,
-GART, and TTM work. Nothing in this tree already special-cases GFX12.1
-in these two functions. The only `MEMORY_DEVICE_COHERENT` /
-`MIGRATE_VMA_SELECT_DEVICE_COHERENT` sites under amdgpu/amdkfd are these
-two.
+- **7.1 Record:** **IMPORTANT**, with driver-specific scope. The
+  affected code is AMD Display Core’s DCN60 HDMI resource and audio
+  programming. Its resource-pool dispatch is gated by
+  `CONFIG_DRM_AMD_DC_FP`. [DCN60 dispatch](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/core/dc_resource.c:394)
+- **7.2 Record:** AMD display is active. The 20 most recent local
+  display commits include DCN6, HDMI, clock, and trace fixes. The
+  affected resource file itself has only four commits in local history.
 
-**Step 3.4.** Record: Harish Kasiviswanathan has a run of GFX12.1 fixes
-already in this tree (MTYPE, XNACK limits, DMA mask, SDMA debugfs).
-Felix Kuehling reviewed the patch. Alex Deucher sent it.
+### Phase 8 — Impact and risk
 
-**Step 3.5.** Record: No prerequisite commit. `amdgpu_ip_version()`,
-`IP_VERSION(12, 1, 0)`, `adev->kfd.pgmap.type`, and both memory-type
-enums already exist here. The patch stands alone.
+- **8.1 Record:** The affected population is users of DCN60 hardware
+  running the AMD display driver and using HDMI FRL audio. The
+  workspace’s saved `.config` disables AMDGPU. The verdict concerns
+  builds supported by this source tree.
+- **8.2 Record:** Resource construction deterministically selects index
+  4. The out-of-bounds read occurs when the FRL audio callbacks use that
+  descriptor. A display client with modesetting authority can reach this
+  path. The atomic modeset ioctl requires `DRM_MASTER`. Field frequency
+  is unknown. [Ioctl authorization](/home/sasha/linux-
+  cve/drivers/gpu/drm/drm_ioctl.c:623) · [Atomic ioctl
+  registration](/home/sasha/linux-cve/drivers/gpu/drm/drm_ioctl.c:714)
+- **8.3 Record:** **HIGH for the affected path.** The driver reads
+  outside a kernel array and uses the resulting values as register
+  addresses during audio programming. The precise hardware symptom is
+  unverified. The decision requires no assumption of a panic,
+  corruption, or security exploit.
+- **8.4 Record:** Benefit is high for the affected configuration.
+  Regression risk is low because the change supplies one verified
+  hardware mapping using the existing initializer.
 
-## Phase 4: Mailing list
+### Phase 9 — Stable decision
 
-**Step 4.1.** Record: The commit is not in this checkout, so `b4 dig -c
-<sha>` had no hash to resolve. Lore search found the submission:
-https://lore.kernel.org/amd-
-gfx/20260821160541.752029-3-alexander.deucher@amd.com/ (21 Aug 2026),
-subject `[PATCH 3/7] drm/amdkfd: Don't use DEVICE_COHERENT on GFX12.1`.
-The mailed diff is the v2 text, including both hunks. The thread
-contains the seven patches and no review replies, NAKs, or stable
-nomination. It was pulled for 7.4 in https://lore.kernel.org/amd-
-gfx/20260910213040.826425-1-alexander.deucher@amd.com/ (10 Sep 2026),
-listed under Harish Kasiviswanathan.
+- **9.1 Record:** Evidence for backporting includes a reachable bounds
+  error in this tree, matching hardware definitions, independent review,
+  series testing, a clean apply, and a successful object build. The
+  limits are the hardware-specific scope and lack of a direct DCN60
+  runtime result. No dependency or conflicting local fix was found.
+- **9.2 Record:** The six requested criteria assess as follows. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:10)
 
-**Step 4.2.** Record: To: amd-gfx. Cc: Harish Kasiviswanathan, Felix
-Kuehling, Alex Deucher. Felix's Reviewed-by is on the patch.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Exact caller-to-table mismatch,
+APG4 definitions, tester sign-off, series testing, local object build |
+| Fixes a real bug affecting users | PASS | FRL audio setup consumes a
+descriptor past the end of the local table |
+| Important issue | PASS | Out-of-bounds read supplies hardware register
+addresses |
+| Small and contained | PASS | One private driver file, +3/−2 |
+| No new feature or API | PASS | Corrects the mapping for an encoder the
+driver already constructs |
+| Applies to the local tree | PASS | Both hunks apply cleanly and the
+patched file compiles |
 
-**Step 4.3.** Record: No Reported-by, bugzilla, or syzbot link. The
-failure mode is the author's hardware statement, corroborated by the
-code path below. No separate user report was found.
+- **9.3 Record:** No exception is needed. This qualifies under the
+  ordinary driver correctness criteria.
+- **9.4 Record:** Backport the candidate on its own to `v7.3.6`.
 
-**Step 4.4.** Record: Numbered 3/7, but the siblings are independent
-GFX12.1 partition / XCC / XGMI fixes (`GFX_IMU_PARTITION_SWITCH`,
-compute-partition validation, shadow register, skip xgmi ops,
-`master_xcc_ids[]`). They do not touch `kfd_migrate.c` and are not
-required for this diff.
+### Verification
 
-**Step 4.5.** Record: No stable-list discussion found. Lore's stable
-archive query returned 404.
-
-## Phase 5: Code semantic analysis
-
-**Step 5.1.** Record: `kgd2kfd_init_zone_device`,
-`svm_migrate_vma_to_ram`.
-
-**Step 5.2.** Record:
-- `kgd2kfd_init_zone_device` is called from `amdgpu_device_init`
-  (`amdgpu_device.c`) during probe, and from `amdgpu_reset.c` after
-  reset. Then `kfd_update_svm_support_properties` publishes
-  `HSA_CAP_SVMAPI_SUPPORTED` only if `kfd.pgmap.type != 0`.
-- `svm_migrate_vma_to_ram` is called only from
-  `svm_migrate_vram_to_ram`. Callers of that are the CPU-fault callback
-  `svm_migrate_to_ram` (`svm_migrate_pgmap_ops.migrate_to_ram`), GPU-
-  fault handling in `kfd_svm.c`, and `svm_migrate_vram_to_vram`.
-
-**Step 5.3.** Record: Init calls `devm_memremap_pages` on either the
-real aperture (coherent) or a `DEVICE_PRIVATE` hole. Migration calls
-`migrate_vma_setup`, which filters by the select flag, then
-`svm_migrate_copy_to_ram`.
-
-**Step 5.4.** Record: Reachable from KFD SVM users (ROCm page faults,
-prefetch, GPU-to-GPU migration) and from CPU faults on those VMAs.
-`MEMORY_DEVICE_COHERENT` pages sit at the real HBM physical addresses
-(`aper_base`/`aper_size`, which `gmc_v12_0_mc_init` sets from the
-framebuffer offset when `connected_to_cpu` is set). A remote NIC that
-DMAs to that aperture does not get coherent data on GFX12.1.
-`MEMORY_DEVICE_PRIVATE` pages are not CPU-addressable; access migrates
-them to system RAM first. GUP already refuses to long-term pin coherent
-device folios and migrates them (`mm/gup.c`,
-`migrate_device_coherent_folio`).
-
-**Step 5.5.** Record: No second copy of this check in the AMD driver.
-`include/linux/memremap.h` documents `MEMORY_DEVICE_COHERENT` as cache-
-coherent from both CPU and device. Using it on hardware that is not
-coherent for remote NICs is the bug.
-
-## Phase 6: This tree
-
-**Step 6.1.** Record: `git describe HEAD` is `v7.3.6`; `make
-kernelversion` is `7.3.6`. Both buggy sites are present and match the
-pre-patch code (`kfd_migrate.c` lines 732–735 and 1066–1069). GFX12.1
-support is in this tree. The fix itself is not (`git log --grep` on this
-file finds only the 2022 introduction).
-
-**Step 6.2.** Record: Clean apply. The surrounding lines,
-`adev->kfd.pgmap`, `amdgpu_ip_version()`, and `IP_VERSION(12, 1, 0)` all
-match what the patch edits. No backport edit is required.
-
-**Step 6.3.** Record: No other fix for this condition is in the file.
-
-## Phase 7: Subsystem
-
-**Step 7.1.** Record: `drivers/gpu/drm/amd/amdkfd`, AMD KFD SVM/HMM
-migration. Criticality: IMPORTANT for users of that GPU and ROCm SVM,
-peripheral for everyone else.
-
-**Step 7.2.** Record: The file and the GFX12.1 driver are actively
-changing in this tree. The bad heuristic is old (2022); the hardware it
-mis-handles has been supported here since December 2025.
-
-## Phase 8: Impact and risk
-
-**Step 8.1.** Record: Driver-specific and config-specific. Affected
-machines are GFX12.1 GPUs with host xGMI (`connected_to_cpu`) using KFD
-SVM, particularly when a NIC on a remote GPU DMAs to that VRAM. Other
-GPUs keep the previous type and migrate flag.
-
-**Step 8.2.** Record: Trigger is using VRAM that was registered
-coherent, then accessing it from a NIC on a remote GPU. KFD device
-access is required. It is not a timing race.
-
-**Step 8.3.** Record: Incoherent NIC reads/writes of VRAM: wrong data on
-the wire. Severity HIGH (data corruption on that path). Leaving the
-migrate flag tied to `connected_to_cpu` after the type change would also
-make VRAM-to-RAM migration collect zero pages, so CPU faults and SVM
-migration would not move the data.
-
-**Step 8.4.** Record: Benefit is high for GFX12.1 xGMI systems this tree
-already drives. Risk is low: five lines, one file, IP-gated, reviewed by
-the KFD maintainer. The behavior change on that ASIC (migration instead
-of a coherent HBM mapping) is the workaround.
-
-## Phase 9: Synthesis
-
-**Step 9.1.** For: real coherence bug on hardware this tree supports;
-data corruption for remote-NIC access; migration flag kept consistent
-with the registered type; tiny diff; clean apply; maintainer review; no
-dependency on the rest of the 7-patch posting. Against: no public bug
-report beyond the commit text; the population is one ASIC with xGMI-to-
-CPU; GFX12.1 SVM init can fail the private-memory reservation the same
-way discrete GPUs already can, which disables SVM rather than crashing.
-Unresolved: no stable-list thread, and no separate test report beyond
-Felix's Reviewed-by.
-
-**Step 9.2.**
-1. Obviously correct and tested? PASS. The type check and the migrate
-   flag describe the same condition; Felix Kuehling reviewed it; it
-   shipped toward 7.4.
-2. Fixes a real bug that affects users? PASS. GFX12.1 with
-   `connected_to_cpu` is mis-labeled coherent, and this tree exposes
-   that path.
-3. Important? PASS. Incoherent NIC access to VRAM is data corruption,
-   and the flag mismatch would break migration.
-4. Small and contained? PASS. One file, about five lines, two functions.
-5. No new features or APIs? PASS. It selects an existing zone-device
-   type.
-6. Applies to this tree? PASS. Pre-image matches v7.3.6.
-
-**Step 9.3.** Record: Hardware workaround for GFX12.1. It also corrects
-the migrate-flag logic so it follows the type that was registered.
-
-**Step 9.4.** Backport it. v7.3.6 has the GFX12.1 driver and the wrong
-`connected_to_cpu` → `DEVICE_COHERENT` path. The patch stops advertising
-coherent VRAM on hardware whose remote NICs cannot use it that way, and
-it keeps page migration selecting the type that was actually registered.
-
-Verification:
-- [Phase 1] Parsed subject and tags from the supplied message: Harish
-  author, Felix Reviewed-by, Alex Deucher SOB, v2 squash note; no
-  Fixes/Reported-by/Cc stable.
-- [Phase 2] Diff is two hunks in `kfd_migrate.c`: IP check in
-  `kgd2kfd_init_zone_device`, `pgmap.type` check in
-  `svm_migrate_vma_to_ram`.
-- [Phase 2] `mm/migrate_device.c` skips private pages unless
-  `MIGRATE_VMA_SELECT_DEVICE_PRIVATE`, and coherent pages unless
-  `MIGRATE_VMA_SELECT_DEVICE_COHERENT`.
-- [Phase 2] `struct amdgpu_kfd_dev` contains `struct dev_pagemap pgmap`;
-  `MEMORY_DEVICE_COHERENT` is in `include/linux/memremap.h`.
-- [Phase 3] `git blame`: both sites from `c83dee9b639469` (2022-07-17).
-  `git merge-base --is-ancestor` of that commit and of `ad5f1ee0a9b03`
-  against HEAD both succeeded.
-- [Phase 3] `git log --oneline -30 --
-  drivers/gpu/drm/amd/amdkfd/kfd_migrate.c`: this subject is not
-  present. `git log --grep=DEVICE_COHERENT --` that file shows only the
-  2022 commit.
-- [Phase 3] `git log --author=Harish` shows prior GFX12.1 fixes in this
-  tree.
-- [Phase 4] Lore: patch 3/7 at https://lore.kernel.org/amd-
-  gfx/20260821160541.752029-3-alexander.deucher@amd.com/ ; thread is
-  seven independent patches, no replies. Listed in the 7.4 pull
-  https://lore.kernel.org/amd-
-  gfx/20260910213040.826425-1-alexander.deucher@amd.com/.
-- [Phase 4] `b4 dig -c` not run against this commit: it is not in the
-  checkout and no SHA was available. Stable-list query returned 404.
-- [Phase 5] Callers: `amdgpu_device.c:4178`, `amdgpu_reset.c`,
-  `svm_migrate_vram_to_ram`, `kfd_svm.c` GPU-fault path,
-  `svm_migrate_to_ram`.
-- [Phase 5] `gmc_v12_0_early_init` sets `connected_to_cpu` from
-  `is_host_gpu_xgmi_supported`; `smuio_v15_0_8` provides that and is
-  selected for SMUIO 15.0.8.
-- [Phase 6] `git describe HEAD` = v7.3.6; `make kernelversion` = 7.3.6.
-  Current lines 732–735 and 1066–1069 match the pre-patch text.
-- [Phase 8] Failure mode taken from the commit text plus the coherent-
-  vs-private pgmap placement in `kgd2kfd_init_zone_device` and the GUP
-  coherent-folio migration in `mm/gup.c`. No separate user report was
-  found.
-- UNVERIFIED: No independent test log or bugzilla beyond the maintainer
-  Reviewed-by.
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the exact subject on `origin/master`. Read the Git commit
+object and checked its body, identities, and all five trailers against
+the supplied message. |
+| 2 | Inspected `git show --stat --patch`, the descriptor type,
+initializer expansion, and all four APG4 offsets and base indices.
+Confirmed two hunks in one file. |
+| 3 | Ran range-limited blame, path-limited file and author histories,
+`git show` on the introducing and nearby audio commits, and ancestry
+checks against `HEAD` and release tags. Checked roles in `MAINTAINERS`.
+|
+| 4 | Tried the three `b4 dig` modes and retried the lookup. Canonical
+Lore returned access errors. Retrieved the original headers, diff,
+thread, test reply, and later DP patch from mirrors. Both the archived
+patch and commit produced patch ID
+`19505038e2da10e39ac74c0ab0e1cb14a74d063a`. Checked AMD-GFX revisions
+and stable-list results. |
+| 5 | Semcode was unavailable. Searched the local source for every APG
+constructor caller, traced modeset and audio callbacks, checked the
+Makefile selects the FRL implementation under `link/hwss/`, and compared
+sibling drivers. Searches that included nonexistent optional paths were
+resolved against the actual files. |
+| 6 | Checked the HEAD tag, Makefile version, ancestry, file history,
+and clean target-file status. Dry-applied the patch. The first isolated
+build lacked a DML include path. Repeating it with the driver’s DML
+include flags compiled the object successfully. Verified the symbol size
+with `nm -S`. |
+| 7 | Read display Kconfig, resource-pool dispatch, `MAINTAINERS`, and
+the 20-entry display history. |
+| 8 | Checked FRL resource assignment, audio callback guards, register
+accesses, DRM ioctl permissions, and the saved `.config`. Direct
+hardware behavior and incidence remain unverified. |
+| 9 | Compared the verified findings with the local stable rules. The
+conclusion rests on the bounds error, hardware mapping, and clean
+applicability. |
 
 **YES**
 
- drivers/gpu/drm/amd/amdkfd/kfd_migrate.c | 5 +++--
+ .../gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c   | 5 +++--
  1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_migrate.c b/drivers/gpu/drm/amd/amdkfd/kfd_migrate.c
-index 44c5ab87bc243..090ca315fd137 100644
---- a/drivers/gpu/drm/amd/amdkfd/kfd_migrate.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_migrate.c
-@@ -749,7 +749,7 @@ svm_migrate_vma_to_ram(struct kfd_node *node, struct svm_range *prange,
- 	migrate.start = start;
- 	migrate.end = end;
- 	migrate.pgmap_owner = SVM_ADEV_PGMAP_OWNER(adev);
--	if (adev->gmc.xgmi.connected_to_cpu)
-+	if (adev->kfd.pgmap.type == MEMORY_DEVICE_COHERENT)
- 		migrate.flags = MIGRATE_VMA_SELECT_DEVICE_COHERENT;
- 	else
- 		migrate.flags = MIGRATE_VMA_SELECT_DEVICE_PRIVATE;
-@@ -1084,7 +1084,8 @@ int kgd2kfd_init_zone_device(struct amdgpu_device *adev)
- 	 * should remove reserved size
- 	 */
- 	size = ALIGN(adev->gmc.real_vram_size, 2ULL << 20);
--	if (adev->gmc.xgmi.connected_to_cpu) {
-+	if (adev->gmc.xgmi.connected_to_cpu &&
-+	    amdgpu_ip_version(adev, GC_HWIP, 0) != IP_VERSION(12, 1, 0)) {
- 		pgmap->range.start = adev->gmc.aper_base;
- 		pgmap->range.end = adev->gmc.aper_base + adev->gmc.aper_size - 1;
- 		pgmap->type = MEMORY_DEVICE_COHERENT;
+diff --git a/drivers/gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c b/drivers/gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c
+index e22a6b638a9da..0a34f5d9d9e07 100644
+--- a/drivers/gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c
++++ b/drivers/gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c
+@@ -286,7 +286,7 @@ static const struct dcn31_vpg_mask vpg_mask = {
+ #define apg_regs_init(id)\
+ 	APG_DCN31_REG_LIST_RI(id)
+ 
+-static struct dcn31_apg_registers apg_regs[4];
++static struct dcn31_apg_registers apg_regs[5];
+ 
+ static const struct dcn31_apg_shift apg_shift = {
+ 	DCN31_APG_MASK_SH_LIST(__SHIFT)
+@@ -1386,7 +1386,8 @@ static struct apg *dcn60_apg_create(
+ 	apg_regs_init(0),
+ 	apg_regs_init(1),
+ 	apg_regs_init(2),
+-	apg_regs_init(3);
++	apg_regs_init(3),
++	apg_regs_init(4);
+ 
+ 	apg31_construct(apg60, ctx, inst,
+ 			&apg_regs[inst],
 -- 
 2.53.0
 
