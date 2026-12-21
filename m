@@ -2,53 +2,54 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82FCA607BA95
-	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:32:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14488611216C
+	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:33:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ClHi2uAs
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lgGg3AfQ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id F15EE10F8AC;
-	Mon, 21 Dec 2026 17:32:31 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 28C3910F8B8;
- Mon, 21 Dec 2026 17:32:20 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id AF7C610F8B4;
+	Mon, 21 Dec 2026 17:33:07 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id AA28610F8B5;
+ Mon, 21 Dec 2026 17:33:00 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 4E59A6235F;
- Mon, 21 Dec 2026 17:32:19 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79EF91F000DE;
- Mon, 21 Dec 2026 17:32:17 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 7906740264;
+ Mon, 21 Dec 2026 17:33:00 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 856191F000DA;
+ Mon, 21 Dec 2026 17:32:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797874339;
- bh=Ws6XRo7gJKsbuBbm+JmsoaNNqQdWFy5UXDWjtPVVnHA=;
+ s=k20260515; t=1797874380;
+ bh=PcKjupKeXF4Z9cyMmvCfeMfJHmGAg4hXmqbdY2RLCXU=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=ClHi2uAsWpRPomXgLHZAVo6z9tfIQDZT0wVz0NmKpcmoJOrtItwbNJ+XCqbUrQqe8
- 9w5BrOMHXLSvYQXznoDGL+XaOUIYMuaonxcyBVAVaG/OL42hddi+mTRkVcXB1Ejjd1
- 6sA8xrC6H+ZCr/rC3zRv0qHTif65n4Iu/kNcK1aLlioTwux8JFcxFMIdItFx7lzqXE
- qJfk8Bv8AEIVTEviBLBl9q6/HEoLO6Ld27k2q1/wPs8NdGuCaluFLLHQLj2MPFqxup
- JmeXgWj8utXDmnNb5ewJSMy1XFRL3nvboGR/E2xqSC2oqR6SN+Uy8utNmsxFYhFBFL
- 4Fn5JRLKYiM0Q==
+ b=lgGg3AfQAIezWa9zfIgZgobTEoCQQm7+IoBIP5nnlnBJOUU4QF4rEtvRxFO1TMTWp
+ IJraW7Wutf8kzjwkkR+VdvB/kRGQn73Yd/kJR1fY21u3mURVUzptJtGoRZNGZLKs1w
+ cwmElRhY4WmPR7oupAkJezHm5e0D/pdXz+HaJZqFJDUVsxRGHTD/wjb+9WINNwCTVd
+ NUY5NP2LPhwDLKI8NoK9wAb6SJd0duY5YOev8Qtb+rmsoAdwJ2UTikceXn5jrw1GWp
+ axqL4vmyfGBg0We4fafv6MGgW4hyDQxBFBgiOXpRO0zDCDF+6Rs8sS+03I8dF1e3VJ
+ umL74qWGZGEfw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Hawking Zhang <Hawking.Zhang@amd.com>,
+Cc: Alex Hung <alex.hung@amd.com>,
+ Bhawanpreet Lakha <bhawanpreet.lakha@amd.com>,
+ George Zhang <george.zhang@amd.com>, Dan Wheeler <daniel.wheeler@amd.com>,
  Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
  harry.wentland@amd.com, sunpeng.li@amd.com, Rodrigo.Siqueira@amd.com,
  christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
  daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amd/display: use GNU make rwildcard instead
- of find
-Date: Mon, 21 Dec 2026 11:58:42 -0500
-Message-ID: <20261221171316.1184659-607-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Select KUnit helpers
+Date: Mon, 21 Dec 2026 11:59:05 -0500
+Message-ID: <20261221171316.1184659-630-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -63,342 +64,329 @@ Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Hawking Zhang <Hawking.Zhang@amd.com>
+From: Alex Hung <alex.hung@amd.com>
 
-[ Upstream commit 7b2007715830ff42717bbfe9e45fb70a499a646a ]
+[ Upstream commit 7c23fe74a152ea0fa0791e134d27c4a13cd8636c ]
 
-Replace external find calls with GNU Make’s $(rwildcard …)
-to collect files. Depending on ‘find’ can fail if it’s
-unavailable or returns no matches, which left CFLAGS_*
-unset. In that case, floating-point code was built
-with -mno-sse, leading to build failures.
+[WHAT]
+DRM_KUNIT_TEST_HELPERS has no prompt, so it can only be turned on by a
+select.  DRM_AMD_DC_KUNIT_TEST merely depended on it, which forced the
+amdgpu_dm KUnit config to enable CONFIG_DRM_KUNIT_TEST as well and drag
+in the entire core DRM test suite.
 
-Signed-off-by: Hawking Zhang <Hawking.Zhang@amd.com>
+[HOW]
+Select DRM_KUNIT_TEST_HELPERS from DRM_AMD_DC_KUNIT_TEST, matching what
+DRM_KUNIT_TEST and DRM_TTM_KUNIT_TEST already do, and drop
+CONFIG_DRM_KUNIT_TEST from the amdgpu_dm kunitconfig.  The amdgpu_dm
+tests now build standalone and a run executes only the amdgpu_dm suites.
+
+Assisted-by: Copilot:Claude-Opus-5
+Reviewed-by: Bhawanpreet Lakha <bhawanpreet.lakha@amd.com>
+Signed-off-by: Alex Hung <alex.hung@amd.com>
+Signed-off-by: George Zhang <george.zhang@amd.com>
+Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The checkout is Linux 7.3.6. This patch should be backported: it is a
-two-line build fix for AMD display, the buggy `find` logic is still in
-this tree, and a missing `find` leaves DML2 floating-point objects
-without FPU flags so `amdgpu` fails to build.
+I recommend backporting `7c23fe74a152` to the checked-out **v7.3.6**
+tree. I reproduced a configuration regression: when the core DRM tests
+are disabled, KUnit rejects the requested AMD display test
+configuration. With the patch, the same configuration passes, and both
+the DRM helper and an AMD test that uses it compile. The benefit is
+specific to developers and CI building these tests.
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1:** Record: [drm/amd/display] [use / replace] [collect DML2
-sources with GNU make `rwildcard` instead of an external `find`].
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `drm/amd/display`, verb `Select`. The AMD display tests
+should enable their required DRM KUnit helpers directly. |
+| 1.2 Tags | `Assisted-by: Copilot:Claude-Opus-5` · `Reviewed-by:
+Bhawanpreet Lakha <bhawanpreet.lakha@amd.com>` · `Signed-off-by: Alex
+Hung <alex.hung@amd.com>` · `Signed-off-by: George Zhang
+<george.zhang@amd.com>` · `Tested-by: Dan Wheeler
+<daniel.wheeler@amd.com>` · `Signed-off-by: Alex Deucher
+<alexander.deucher@amd.com>`. No `Fixes`, `Reported-by`, `Acked-by`,
+`Link`, or stable `Cc` trailer. |
+| 1.3 Body | The helper has no Kconfig prompt. The AMD tests depend on
+it, so the shipped fragment enables the core DRM tests to select it. The
+author reports that the change permits an AMD-only test run. The message
+names no affected release and describes no crash or compiler diagnostic.
+|
+| 1.4 Hidden fix | This corrects a build-configuration bug. Removing
+just the core-test setting on v7.3.6 makes KUnit report that the
+requested AMD tests and helpers are missing. |
 
-**Step 1.2:** Record: Tags present are only `Signed-off-by: Hawking
-Zhang <Hawking.Zhang@amd.com>` and `Signed-off-by: Alex Deucher
-<alexander.deucher@amd.com>`. There is no `Fixes:`, `Reported-by:`,
-`Tested-by:`, `Reviewed-by:`, `Link:`, or `Cc: stable` on the committed
-text. That absence is expected for a candidate and is not treated as a
-negative signal. Alex Deucher is the amdgpu maintainer.
+### Phase 2 — Diff
 
-**Step 1.3:** Record: If `find` is missing or returns no names,
-`DML2_C_FILES` is empty, the `CFLAGS_*` / `CFLAGS_REMOVE_*` loop never
-runs, and DML2 objects keep the kernel’s no-FPU flags (`-mno-sse` on
-x86, soft-float / general-regs-only elsewhere). Floating-point display
-code then fails to build. No stack trace and no version range are given
-in the message.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | AMD display `Kconfig` changes by +2/−1 and
+`amdgpu_dm/tests/.kunitconfig` by +0/−1. Total +2/−2. No C function
+changes. |
+| 2.2 Hunk behavior | The first hunk moves `DRM_KUNIT_TEST_HELPERS` from
+`depends on` to `select`. The AMD test still requires DC, KUnit and
+debugfs. The second hunk removes `CONFIG_DRM_KUNIT_TEST=y` from the
+fragment and retains the helper request. |
+| 2.3 Mechanism | A fragment cannot turn on this promptless helper
+merely by assigning it `y`. The new `select` supplies the missing
+relationship. The helper's own dependencies are satisfied: the enclosing
+menu requires DRM, and the AMD test requires KUnit. |
+| 2.4 Quality and risk | The change is confined to test configuration,
+follows the existing core DRM and TTM pattern, and changes no driver
+function or userspace API. Regression risk is low. [AMD test
+option](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/Kconfig:68) ·
+[DRM helper and test options](/home/sasha/linux-
+cve/drivers/gpu/drm/Kconfig.debug:53) |
 
-**Step 1.4:** Record: This is a build fix stated as such, not a cleanup
-disguise. The failure mode is a hard build error of `amdgpu` when
-`CONFIG_DRM_AMD_DC_FP` is on.
+### Phase 3 — Git history
 
-## Phase 2: Diff analysis
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `d28859a47058e` introduced the AMD test option.
+`2da6b0b28f87c` later added the colorop tests, the helper dependency,
+and the core-test workaround. The latter commit first appears in the
+v7.2 release cycle and is an ancestor of this checkout. |
+| 3.2 Introducing commit | There is no `Fixes` trailer. Inspecting the
+blame result independently confirmed that the colorop test needed a mock
+DRM device and introduced both lines involved in the regression. |
+| 3.3 File history | Subsequent changes to these files enabled warnings
+as errors, adjusted the stack-frame warning limit, and added DCE
+configuration. The helper dependency and workaround persisted through
+HEAD. |
+| 3.4 Author | Alex Hung authored the introducing change and multiple
+AMD display KUnit changes, including colorop and connector tests. The
+local `MAINTAINERS` entry names Harry Wentland and Leo Li as AMD Display
+Core maintainers. |
+| 3.5 Prerequisites | The suite, helper, and Kbuild rules all exist
+locally. Although submitted in a series, this patch applies and resolves
+the configuration independently. |
 
-**Step 2.1:** Record: One file,
-`drivers/gpu/drm/amd/display/dc/dml2_0/Makefile`. Net change is one
-added helper and one replaced assignment (`+2/-1` in the submitted
-diff). No C sources, no API, no behavior change at runtime. Scope:
-single-file build-system fix.
+### Phase 4 — Mailing lists
 
-**Step 2.2:** Record: Before, `DML2_C_FILES` comes from `$(shell find
-$(DML2_ABS_PATH) -name '*.c')`. After, a recursive `rwildcard` built
-from GNU make `wildcard`/`foreach`/`filter` lists the same `*.c` files,
-and the existing `foreach` still assigns `CFLAGS_$(AMDDALPATH)/…` and
-`CFLAGS_REMOVE_$(AMDDALPATH)/…`. The path anchor (`abspath` of this
-makefile) is unchanged. Affected path: makefile parse time for every
-DML2 object, not a runtime error path.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | George Zhang posted the matching diff
+on September 16 as patch 11/64. The AMD archive subject search found one
+posting. The thread shows zero direct replies to patch 11 and no patch-
+specific objection or stable nomination. [Original
+submission](https://lore.kernel.org/amd-
+gfx/20260916175301.368306-12-george.zhang@amd.com/) · [Archived
+thread](https://lore-kernel.gnuweeb.org/amd-
+gfx/20260916175301.368306-64-george.zhang@amd.com/T/) |
+| 4.2 Review and testing | The post went to `amd-gfx` and copied both
+listed DC maintainers, reviewer Bhawanpreet Lakha, and tester Dan
+Wheeler. Wheeler reported testing the series on two APU and two
+discrete-GPU systems. That report documents series-level display
+testing. [Series test report](https://www.mail-archive.com/amd-
+gfx%40lists.freedesktop.org/msg151754.html) |
+| 4.3 Bug report | The commit provides no separate report or reporter.
+The posting describes the configuration problem. The number of affected
+users is unknown. |
+| 4.4 Series context | The batch included display fixes and test
+changes. Patch 10 changes `dmub_replay`, and patch 12 consolidates
+blending tests. Neither is required for the configuration fix tested
+here. [Series cover letter](https://mail-archive.com/amd-
+gfx%40lists.freedesktop.org/msg151503.html) |
+| 4.5 Stable discussion | A stable-archive subject search from September
+1 through November 27 returned zero matches. Discussion under another
+subject remains unverified and does not affect the verdict. |
 
-**Step 2.3:** Record: Build-correctness fix. Empty discovery skips FPU
-flags. On x86, `KBUILD_CFLAGS` includes `-mno-sse -mno-sse2`;
-`CC_FLAGS_FPU` is `-msse -msse2`. On arm64, `CC_FLAGS_NO_FPU` is
-`-mgeneral-regs-only`. Without the per-file override, DML2 float code is
-compiled as a non-FPU unit.
+### Phase 5 — Code semantics
 
-**Step 2.4:** Record: The helper is the usual GNU make recursive
-wildcard. On this tree it returns the same 56 `.c` files as `find`, with
-an empty diff. No symlinks under `dml2_0/`, so there is no symlink-loop
-risk. `rwildcard` is not used anywhere else in the tree. Regression risk
-is low: when `find` works, the file list is unchanged; when `find` is
-absent, flags are applied instead of silently skipped.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | No functions are added or modified. The affected entry
+points are the Kconfig option and the KUnit fragment. |
+| 5.2 Consumers | The AMD display Makefiles use
+`CONFIG_DRM_AMD_DC_KUNIT_TEST` to include the tests. The DRM tests
+Makefile gates `drm_kunit_helpers.o` and the core DRM test objects
+separately. [AMD test objects](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/amdgpu_dm/tests/Makefile:14) · [DRM test
+objects](/home/sasha/linux-cve/drivers/gpu/drm/tests/Makefile:3) |
+| 5.3 Helper use | The AMD colorop test calls
+`drm_kunit_helper_alloc_device()`,
+`__drm_kunit_helper_alloc_drm_device()`, and
+`drm_kunit_helper_create_primary_plane()`. This verifies why the AMD
+tests need the helper object. [Colorop test](/home/sasha/linux-cve/drive
+rs/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_colorop_test.c:186) |
+| 5.4 Reachability | A developer or CI job supplies the fragment to
+`kunit.py`, which runs `olddefconfig` and checks that the generated
+configuration satisfies the request. The failure occurs during that
+check, before kernel compilation, device probe, or a userspace graphics
+operation. [KUnit configuration validation](/home/sasha/linux-
+cve/tools/testing/kunit/kunit_kernel.py:281) |
+| 5.5 Similar patterns | Core DRM and TTM KUnit already select this same
+helper. VC4 and Xe also have helper selectors, so the core DRM suite is
+specifically the shipped AMD fragment’s workaround. |
 
-## Phase 3: Git history
+### Phase 6 — Local applicability
 
-**Step 3.1:** Record: `git blame` shows the `find` line came from
-`18bcc49d879c8` (Prike Liang, 2026-07-23), “Fix DML file discovery for
-out-of-tree builds”, which is an ancestor of `HEAD`. The discovery loop
-itself was added by `4bb2f0721ed8a2` (Rafal Ostrowski, 2026-02-18),
-“Move FPU Guards From DML To DC - Part 2”, also an ancestor of `HEAD`.
-Both are in 7.3.6.
+| Step | Record: |
+|---|---|
+| 6.1 Bug present | `git describe HEAD` identifies `v7.3.6` at
+`1a0388846138`. Both the dependency and its workaround are present. |
+| 6.2 Backport difficulty | Clean apply. Both local file blobs match the
+candidate’s parent exactly, and `git apply --check` passes for both
+hunks. |
+| 6.3 Equivalent fix | The local source still uses `depends on`. Path-
+limited history showed no replacement fix, and local KUnit configuration
+reproduced the failure. |
 
-**Step 3.2:** Record: No `Fixes:` tag. The bug was introduced by
-switching FPU flags from an explicit object list to a generated file
-list in `4bb2f0721ed8a2`. Not applicable as a tag lookup.
+The three UML configuration runs gave these results. `n` means the
+option was disabled in the generated configuration.
 
-**Step 3.3:** Record: Recent history of this makefile is frame-size
-limit tweaks (`fbc988f236a60`, `15814c01ac576`, `0fd5e9ddf362b`,
-`d03d1ac2b0089`) plus `18bcc49d879c8`. None of them replace `find`. The
-candidate is not “patch X/Y”. It sits on top of the absolute-path anchor
-that is already in this tree, and the surrounding lines match, so it
-applies as written.
+| v7.3.6 configuration | AMD DC tests | DRM test helpers | Core DRM
+tests | `kunit.py config` |
+|---|---:|---:|---:|---|
+| Shipped fragment | `y` | `y` | `y` | Pass |
+| Focused fragment, original Kconfig | `n` | `n` | `n` | Fail |
+| Same focused fragment, patched Kconfig | `y` | `y` | `n` | Pass |
 
-**Step 3.4:** Record: Hawking Zhang is a long-time AMD display author
-(`drm/amd/display` and `drm/amd/dc` commits in this tree). Alex Deucher
-both signed off and sent the rebased patch. Recent Hawking commits in
-`dml2_0/` specifically were not found; his display commits elsewhere in
-the subsystem are present.
+### Phase 7 — Subsystem context
 
-**Step 3.5:** Record: Depends on the `DML2_C_FILES` loop from
-`4bb2f0721ed8a2` and the `THIS_MAKEFILE_PATH` anchor from
-`18bcc49d879c8`. Both are in this checkout. No new helper, config
-symbol, or header is required. GNU make 4.0 is already the documented
-minimum.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT** subsystem, AMD DRM Display Core. The
+affected operation is narrower than the driver: configuring its KUnit
+tests. |
+| 7.2 Activity | The latest 20 local display commits include tracing,
+display timing, writeback, and link-encoder changes. The subsystem is
+active. |
 
-## Phase 4: Mailing list
+### Phase 8 — Impact and risk
 
-**Step 4.1:** Record: `b4 dig` was not usable because the commit is not
-in this tree, so there is no local hash. Lore search found two
-submissions of the same subject:
+| Step | Record: |
+|---|---|
+| 8.1 Affected population | Developers and CI jobs building AMD display
+KUnit tests independently. |
+| 8.2 Trigger | Request the AMD tests with their normal prerequisites
+enabled and no other selector enabling the helper. This is
+deterministic. An unprivileged developer can encounter it while
+configuring a build. |
+| 8.3 Severity | **LOW** overall. The focused configuration fails
+validation, while the shipped workaround configures successfully and
+includes the core DRM suite. The investigation found no runtime display
+failure. |
+| 8.4 Risk versus benefit | The benefit is restoring an independently
+selectable test suite. Risk is low given the satisfied helper
+dependencies, two-file scope, successful configuration check, and
+targeted compilation. |
 
-- v1, Hawking Zhang, 2026-04-16: https://lore.kernel.org/all/20260416125
-  412.29552-1-Hawking.Zhang@amd.com/ — replaces `find` while the path
-  was still `$(FULL_AMD_DISPLAY_PATH)`.
-- Rebase, Alex Deucher, 2026-08-21: https://lore.kernel.org/all/20260821
-  160207.751241-1-alexander.deucher@amd.com/ — same two-line change on
-  top of the absolute-path makefile. This matches the diff under review
-  (`index 5388bf094fbcd`).
+### Phase 9 — Stable decision
 
-No NAK and no newer revision. The subject is in Dave Airlie’s drm pull
-for 7.4-rc1 (2026-10-22), which is after Linux 7.3 (2026-10-18). No
-follow-up reverting or fixing `rwildcard` showed up on lore.
+**9.1 Record:** The case for backporting is a reproduced configuration
+regression, an identified introducing commit in local history, an exact-
+context patch, and successful compilation of a helper and its consumer.
+The case against is the limited audience and a working, broader test
+configuration. A complete local kernel link and KUnit suite run remain
+unverified.
 
-**Step 4.2:** Record: v1 went to `amd-gfx`, Alex Deucher, and Harry
-Wentland. Carlos Llamas replied on 2026-05-19:
-https://lore.kernel.org/all/agx9uxrYxzXgcGuO@google.com/ with `Tested-
-by: Carlos Llamas <cmllamas@google.com>`. That tag is on the April
-patch, not copied onto the August rebase or the commit text you were
-given.
+**9.2 Record:** The stable criteria applied to this checkout are below.
+[Local stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:7)
 
-**Step 4.3:** Record: Carlos wrote that after `4bb2f0721ed8` his build
-failed at modpost with unresolved soft-float helpers in `amdgpu.ko`
-(`__eqdf2`, `__adddf3`, `__mulsf3`, `__extendsfdf2`, and others; further
-warnings suppressed). He said this patch fixes that. His report is dated
-before `18bcc49d879c8`, so part of what he hit was the out-of-tree path
-bug that this tree already contains a fix for. The August rebase was
-still sent after that path fix, specifically to drop the `find`
-dependency.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Helper prerequisites hold. The
+same focused fragment fails before and passes after. Two representative
+objects compile. |
+| Real bug affecting users | PASS | KUnit rejects the requested AMD-only
+configuration on v7.3.6. |
+| Important issue or qualifying exception | PASS | Reproducible build-
+configuration failure under the stated Kconfig dependency exception.
+Runtime severity is low. |
+| Small and contained | PASS | Two insertions and two deletions across
+two test-configuration files. |
+| No new features or APIs | PASS | The change connects an existing suite
+to its existing helper. |
+| Applies to this checkout | PASS | Both preimages match, and the apply
+check passes. |
 
-**Step 4.4:** Record: Standalone patch, not a series. The only related
-in-tree commit is the earlier path anchor, which this change keeps.
+**9.3 Record:** Build fix, specifically a Kconfig dependency correction.
 
-**Step 4.5:** Record: No stable-list thread for this subject. The lore
-stable query returned nothing useful.
+**9.4 Record:** Backport the candidate to v7.3.6. It restores the
+focused configuration with no prerequisite patches or backport
+adjustments.
 
-## Phase 5: Code semantic analysis
+### Verification
 
-**Step 5.1:** Record: No C function changes. The makefile symbols
-touched are `rwildcard`, `DML2_C_FILES`, and the existing `CFLAGS_*` /
-`CFLAGS_REMOVE_*` assignments driven by `DML2_RELATIVE_O_FILES`.
-
-**Step 5.2:** Record: `drivers/gpu/drm/amd/display/dc/Makefile` adds
-`dml2_0` to `DC_LIBS` only under `CONFIG_DRM_AMD_DC_FP`, then `include`s
-`dc/dml2_0/Makefile`. `drivers/gpu/drm/amd/display/Makefile` is included
-from `drivers/gpu/drm/amd/amdgpu/Makefile` when `CONFIG_DRM_AMD_DC` is
-set. The result is per-object `CFLAGS` on the `amdgpu` link.
-
-**Step 5.3:** Record: Callees are GNU make builtins (`wildcard`,
-`foreach`, `filter`, `patsubst`, `eval`). The external `find` process
-goes away.
-
-**Step 5.4:** Record: Reachable for any build with
-`CONFIG_DRM_AMD_DC_FP`. `DRM_AMD_DC` defaults to `y` and selects
-`DRM_AMD_DC_FP` when `ARCH_HAS_KERNEL_FPU_SUPPORT` is set (x86 selects
-that unconditionally). This is a normal distro amdgpu build, not an
-obscure option.
-
-**Step 5.5:** Record: `dc/dml/Makefile` still sets FPU flags with an
-explicit object list and does not call `find`. The only `$(shell find
-…)` in the display driver is this one line. Other in-tree `find` uses
-(`usr/include`, DT bindings, firmware) are not on the amdgpu compile
-path.
-
-## Phase 6: This tree
-
-**Step 6.1:** Record: `git describe HEAD` is `v7.3.6`. `Makefile` is
-`VERSION = 7`, `PATCHLEVEL = 3`, `SUBLEVEL = 6`. Line 65 is still
-`DML2_C_FILES := $(shell find $(DML2_ABS_PATH) -name '*.c')`. The bug is
-present. It dates from February 2026 (`4bb2f0721ed8a2`), well before 7.3
-(2026-10-18).
-
-**Step 6.2:** Record: Clean apply. The August patch context
-(`THIS_MAKEFILE_PATH`, the `find` line, and the following `CFLAGS_`
-overrides) matches the current file. Later edits in this file only
-changed the frame-size limit block above that section (`fbc988f236a60`,
-2026-10-01).
-
-**Step 6.3:** Record: `18bcc49d879c8` is already here and fixes the out-
-of-tree case where `FULL_AMD_DISPLAY_PATH` made `find` look in the wrong
-directory. It does not remove the `find` dependency. Including this
-makefile from another directory with `find` on `PATH` still lists 56
-files. With `find` removed from `PATH`, make prints `find: No such file
-or directory` and `DML2_C_FILES` is empty (`FINDN=0`) even though
-`DML2_ABS_PATH` is correct. That empty list is the bug this patch still
-fixes in 7.3.6.
-
-## Phase 7: Subsystem
-
-**Step 7.1:** Record: DRM amdgpu display core
-(`drivers/gpu/drm/amd/display`). Criticality: IMPORTANT. `amdgpu` is the
-in-tree driver for current AMD GPUs, and DC is default-on. Not core
-mm/sched, and not a staging driver.
-
-**Step 7.2:** Record: The makefile is actively changing through 2026
-(DCN6 sources, FPU-flag rework, frame-limit fixes). The bug is in that
-new discovery logic, not in long-stable code from years ago, but the
-logic is already in this release.
-
-## Phase 8: Impact and risk
-
-**Step 8.1:** Record: Anyone building `CONFIG_DRM_AMD_DC_FP` (default
-when amdgpu DC is enabled and the arch has kernel FPU support). Runtime
-users are unaffected; the bug is compile-time.
-
-**Step 8.2:** Record: Trigger is “`find` is not on `PATH` during
-makefile parse”, or `find` returns no names. `findutils` is not listed
-in `Documentation/process/changes.rst`. A normal distro has `find`, so
-this is not every build. Hermetic or minimal `PATH` builds hit it every
-time. It is not a userspace-triggerable runtime bug.
-
-**Step 8.3:** Record: Build failure of `amdgpu.ko`. On soft-float arches
-the mailing list shows modpost undefined references (`__eqdf2` and the
-rest). On x86 the same missing flags leave objects under `-mno-sse`.
-Severity for affected builders: the driver does not build. Not a runtime
-oops.
-
-**Step 8.4:** Record: Benefit is high for those builds and zero at
-runtime. Risk is very low: two makefile lines, file list verified
-identical to `find` on this tree (56 files, empty `diff`), no lock or
-API change. Benefit outweighs risk.
-
-## Phase 9: Synthesis
-
-**Step 9.1:** For: real build break of a default-on driver; mechanism
-reproduced on this makefile (`find` missing → 0 files → no `CFLAGS_*`);
-upstream maintainer sent it after the out-of-tree path fix and it landed
-in 7.4; Google `Tested-by` on the same approach with a concrete modpost
-failure; tiny and equivalent when `find` works; code and prerequisites
-are in 7.3.6; clean context match.
-
-Against: the May 2026 report predates `18bcc49d879c8`, so that
-particular out-of-tree miss is already fixed here; systems with `find`
-installed do not change behavior; no stable nomination and no second
-test of the August rebase. Those do not remove the remaining `find`-not-
-present failure.
-
-Unresolved: Carlos’s environment was not reproduced, so it is not proven
-that his May failure was “`find` missing” rather than the relative path.
-That does not weaken the failure mode reproduced here.
-
-**Step 9.2:**
-
-1. Obviously correct and tested? PASS. Same 56 files as `find` on this
-   tree. Carlos tested the April version; the August version is the same
-   discovery function on the path anchor this tree already has.
-2. Fixes a real bug that affects users? PASS. Empty discovery drops FPU
-   flags and the amdgpu build fails.
-3. Important issue? PASS as a build error (stable rules list build
-   errors explicitly). Not a runtime crash.
-4. Small and contained? PASS. One makefile, two lines of logic.
-5. No new features or APIs? PASS.
-6. Applies to this tree? PASS. The pre-change lines are present.
-
-**Step 9.3:** Record: Build fix. Not a device ID, quirk, DT update, or
-documentation change.
-
-**Step 9.4:** Backport it to this 7.3.6 tree. The out-of-tree path fix
-already here does not cover a missing `find`, and that case still strips
-FPU flags from every DML2 file.
-
-Verification:
-
-- [Phase 1] Commit text parsed: only two `Signed-off-by` lines; bug
-  described as unset `CFLAGS_*` and `-mno-sse` build failure.
-- [Phase 2] Diff is the `find` line in
-  `drivers/gpu/drm/amd/display/dc/dml2_0/Makefile` replaced by
-  `rwildcard`.
-- [Phase 2] Local `make` comparison: `find` and `rwildcard` both list 56
-  `.c` files, `diff` empty. No symlinks under `dml2_0/`.
-- [Phase 3] `git blame`: discovery loop from `4bb2f0721ed8a2`; absolute
-  path and current `find` line from `18bcc49d879c8`.
-- [Phase 3] `git merge-base --is-ancestor` for both commits against
-  `HEAD`: both are ancestors.
-- [Phase 4] Lore v1: https://lore.kernel.org/all/20260416125412.29552-1-
-  Hawking.Zhang@amd.com/
-- [Phase 4] Lore rebase matching this diff: https://lore.kernel.org/all/
-  20260821160207.751241-1-alexander.deucher@amd.com/
-- [Phase 4] Carlos Llamas `Tested-by` and modpost symbols:
-  https://lore.kernel.org/all/agx9uxrYxzXgcGuO@google.com/
-- [Phase 4] Subject appears in the drm 7.4-rc1 pull (2026-10-22). No
-  later lore fix for `rwildcard`. No stable-list hit.
-- [Phase 5] `dc/Makefile` includes `dml2_0` only under
-  `CONFIG_DRM_AMD_DC_FP`. `DRM_AMD_DC` defaults to `y` and selects
-  `DRM_AMD_DC_FP` when the arch has kernel FPU support
-  (`arch/x86/Kconfig` selects `ARCH_HAS_KERNEL_FPU_SUPPORT`).
-- [Phase 6] `git describe HEAD` → `v7.3.6`. Current makefile line 65 is
-  still `$(shell find ...)`.
-- [Phase 6] Including that makefile from another directory with `find`
-  on `PATH` yields `NFILES=56`. With `find` not on `PATH`: `make: find:
-  No such file or directory` and `FINDN=0` while `DML2_ABS_PATH` is
-  still the real source directory.
-- [Phase 6] `Documentation/process/changes.rst` does not list `find` as
-  a required tool. x86 `KBUILD_CFLAGS` adds `-mno-sse`; `CC_FLAGS_FPU`
-  is `-msse -msse2`.
-- [Phase 8] Failure mode is a build break, confirmed by the makefile
-  experiment and by the mailing-list modpost errors. A full `amdgpu`
-  rebuild with `find` removed was not run.
-- UNVERIFIED: Whether Carlos’s May 2026 failure was specifically a
-  missing `find` or the relative-path bug fixed later by
-  `18bcc49d879c8`.
+- **Phase 1:** Matched the supplied subject and diff to upstream commit
+  `7c23fe74a152`. Read the complete commit body and trailers with `git
+  show`.
+- **Phase 2:** Checked both hunks and `--numstat`. Located the helper
+  definitions and sibling selectors in `drivers/gpu/drm/Kconfig.debug`
+  after an initial lookup at `ttm/Kconfig` found no such file.
+- **Phase 3:** Ran line-limited blame on both files, inspected
+  `2da6b0b28f87c`, and checked ancestry at the v7.1 and v7.2-rc1
+  boundary and at HEAD. Reviewed path-limited file, subject, and author
+  history and the AMD Display Core maintainer entry.
+- **Phase 4:** `b4 dig`, including `-a` and `-w`, returned server
+  errors. Direct web access to lore also failed. Recovered the posting,
+  recipients, thread, and test report from the archived mail. After
+  temporary-storage, cache-access, and quoting issues, the corrected
+  `lei` queries completed with one matching AMD posting and zero stable-
+  list subjects in the stated interval.
+- **Phase 5:** Semcode was unavailable. Traced the configuration through
+  KUnit validation, AMD and DRM Makefiles, and the colorop test’s helper
+  calls using local source searches.
+- **Phase 6:** Checked the kernel version, HEAD, both preimage blobs,
+  clean application, and target-file status. Initial sandbox reads hit
+  temporary-storage exhaustion and were retried. The configured source
+  tree also blocked the first out-of-tree Kconfig run. All three
+  comparison runs completed in a clean temporary source view.
+- **Phase 7:** Read the subsystem entry in `MAINTAINERS` and the latest
+  20 path-limited display commits.
+- **Phase 8:** Compared generated `.config` files and KUnit exit
+  statuses. The failing run named exactly the AMD test and helper
+  options as missing. An initial direct AMD object target missed its
+  include path. The retry through the driver’s `amdgpu/../display`
+  Kbuild path compiled both `amdgpu_dm_colorop_test.o` and
+  `drm_kunit_helpers.o` with core DRM tests disabled.
+- **Phase 9:** Checked the local stable rules against the reproduced
+  failure, patch size, test results, and applicability. A full suite
+  run, affected-user count, and differently titled stable discussions
+  were not used as evidence.
 
 **YES**
 
- drivers/gpu/drm/amd/display/dc/dml2_0/Makefile | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/amd/display/Kconfig                      | 3 ++-
+ drivers/gpu/drm/amd/display/amdgpu_dm/tests/.kunitconfig | 1 -
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/display/dc/dml2_0/Makefile b/drivers/gpu/drm/amd/display/dc/dml2_0/Makefile
-index 289bac08c82c1..edacc15dfc2ee 100644
---- a/drivers/gpu/drm/amd/display/dc/dml2_0/Makefile
-+++ b/drivers/gpu/drm/amd/display/dc/dml2_0/Makefile
-@@ -62,7 +62,8 @@ subdir-ccflags-y += -I$(FULL_AMD_DISPLAY_PATH)/dc/dml2_0/dml21/src/dml2_cga/
- THIS_MAKEFILE_PATH := $(abspath $(lastword $(MAKEFILE_LIST)))
- DML2_ABS_PATH := $(patsubst %/,%,$(dir $(THIS_MAKEFILE_PATH)))
+diff --git a/drivers/gpu/drm/amd/display/Kconfig b/drivers/gpu/drm/amd/display/Kconfig
+index 617bc1932524a..a319680c329b1 100644
+--- a/drivers/gpu/drm/amd/display/Kconfig
++++ b/drivers/gpu/drm/amd/display/Kconfig
+@@ -67,7 +67,8 @@ config DRM_AMD_SECURE_DISPLAY
  
--DML2_C_FILES := $(shell find $(DML2_ABS_PATH) -name '*.c')
-+rwildcard = $(foreach d,$(wildcard $1*),$(call rwildcard,$d/,$(2)) $(filter $(subst *,%,$(2)),$d))
-+DML2_C_FILES := $(call rwildcard,$(DML2_ABS_PATH)/,*.c)
- 
- # FPU flags step 2: Convert to .o and make paths relative to $(AMDDALPATH)/dc/dml2_0/
- DML2_RELATIVE_O_FILES := $(patsubst $(DML2_ABS_PATH)/%,dc/dml2_0/%,$(patsubst %.c,%.o,$(DML2_C_FILES)))
+ config DRM_AMD_DC_KUNIT_TEST
+ 	tristate "KUnit tests for the AMD DC display driver" if !KUNIT_ALL_TESTS
+-	depends on DRM_AMD_DC && KUNIT && DEBUG_FS && DRM_KUNIT_TEST_HELPERS
++	depends on DRM_AMD_DC && KUNIT && DEBUG_FS
++	select DRM_KUNIT_TEST_HELPERS
+ 	default KUNIT_ALL_TESTS
+ 	help
+ 	  This option enables KUnit tests for the AMD Display Core driver.
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/.kunitconfig b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/.kunitconfig
+index c7c8527dbb106..0c26c510f7a52 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/.kunitconfig
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/.kunitconfig
+@@ -6,7 +6,6 @@ CONFIG_DRM_AMD_DC=y
+ CONFIG_DEBUG_FS=y
+ CONFIG_DRM_AMD_DC_KUNIT_TEST=y
+ CONFIG_FW_LOADER=y
+-CONFIG_DRM_KUNIT_TEST=y
+ CONFIG_DRM_KUNIT_TEST_HELPERS=y
+ CONFIG_DRM_KMS_HELPER=y
+ CONFIG_DRM_TTM=y
 -- 
 2.53.0
 
