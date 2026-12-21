@@ -2,46 +2,83 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 765BA606A31A
-	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 20:29:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A6CD606A31A
+	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 20:39:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QGUU9WOK
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AiKKlyhh
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BB08310EA5D;
-	Mon, 21 Dec 2026 20:29:10 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3438F10EA35;
- Mon, 21 Dec 2026 20:29:04 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id E2D324456F;
- Mon, 21 Dec 2026 20:29:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D2AC1F000D9;
- Mon, 21 Dec 2026 20:29:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797884943;
- bh=wcBr7ugpkl4hFPNoidhjaooH9Ywgid7pd0KPRpkuKok=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=QGUU9WOKa+k6egQa9HozPTsVOSM/HrPH2zjwI+8nWbFHhGQHC9loGDMEBsPLgYGkS
- nNM5SzwUUlftah4K+3AWtGRwEMNahTlOZgJ61z5yUQbo9wUrdaORpKCW5djtzRc/HH
- RK6V6dwYFmK9yUWaWL32GAOx/t8OG2Xzb77AifBXv1cZXYblS6JmeuvyYWvnm6Gi1p
- vxcKJceUNYtfV6XygCaS1u++w/uvHr+kPJVkD/lu3s2GfAToFs51VK1yiIIUCl1VJ4
- 6VNtiZz4OT1XeuwEZRYJ2hYoGvmXnvpSxj4gKBfK+mJvROFfEKXUIK8+wJWeP9toNh
- ETEDbnd9htOxg==
-Message-ID: <sashiko-outbox-283249@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 2/2] drm/amdgpu: Prune signaled TLB fences from a
- per-VM worker
-To: "Mikhail Gavrilov" <mikhail.v.gavrilov@gmail.com>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- media-ci@linuxtv.org
-In-Reply-To: <20261221193833.208416-3-mikhail.v.gavrilov@gmail.com>
-References: <20261221193833.208416-1-mikhail.v.gavrilov@gmail.com>
- <20261221193833.208416-3-mikhail.v.gavrilov@gmail.com>
-Content-Type: text/plain; charset=utf-8
+	by gabe.freedesktop.org (Postfix) with ESMTP id B797210EEB2;
+	Mon, 21 Dec 2026 20:39:35 +0000 (UTC)
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com
+ [209.85.128.52])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E97D910EEB2
+ for <amd-gfx@lists.freedesktop.org>; Mon, 21 Dec 2026 20:39:29 +0000 (UTC)
+Received: by mail-wm1-f52.google.com with SMTP id
+ 5b1f17b1804b1-4bdbc3dd062so1035515e9.0
+ for <amd-gfx@lists.freedesktop.org>; Mon, 21 Dec 2026 12:39:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797885568; x=1798490368; darn=lists.freedesktop.org;
+ h=mime-version:user-agent:content-transfer-encoding:content-type
+ :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+ :cc:subject:date:message-id:reply-to:content-type;
+ bh=Ov3lQc1LLKfbx5K8RxxxQaMBdQOfKc6Zjh+XNyV6WiQ=;
+ b=AiKKlyhhnV+/n8MBqWhR6ydHuo+6hJekr06FTGMt2wd6yWZPJlALKsea3EcJxmpcOk
+ E1DsokqocPOQzKWYZkTUgBxxFrfstJkawlOrSmNFhXWMFxv9DhtlEAHspR/SGU55dr41
+ 8s5jnzAkoCAUut0TjnCh381R5ltPr4SPQiZepqiJnRk+UOHQRzesUa5NQuE4U7JZEyJD
+ 3V7JNuRORt+ZqPgxoIp0fnzv5zeIx4YBY2Ynm+2KalMVNY9wBPG/SZx6vweI6A26sV87
+ SrQV9nQiv0u1JZ9tkwqdRDUPXDBAoDvRY8U3C35nD9wNT0vZ8InIF7h7KF8PjySFDdj5
+ Gqzg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797885568; x=1798490368;
+ h=mime-version:user-agent:content-transfer-encoding:content-type
+ :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=Ov3lQc1LLKfbx5K8RxxxQaMBdQOfKc6Zjh+XNyV6WiQ=;
+ b=R1Wuc2D8GqIj16QpT+JQpfczSrla6KCIfU2BADFyGZZhd3dsBH2HK9Yx50JZ0WMwGx
+ uS07np1rLuL5y99AdO/5HsefiKTtiFAkZ18XaA1+w0k2hBtDZWCcZmLDUtJeD/stDK6F
+ h/1mO4Uaw3g3xBszX5V6xbmKp5AzGvAI1WCLn/JgxmoA5KLyNHMyMoFsT+GQIzvA/2ca
+ /V9dOTYQG7DUijLuZiTt/v2u17o3KB+l7H4fldqxdcQj7CwS+Yk83Wv0ZGA8nAh4/HST
+ lbTiC7lYgxFXl4JyH9QlysCgjeSwJR8kxfXz0AvP12zEaDeLy1IquK2pwyY9VMTYUqSU
+ 1c3Q==
+X-Forwarded-Encrypted: i=1;
+ AL+hErGu0RxiR+iSmLzGxAOqcSWW0BZRq0m0n8uS86McrISbN61FS0LX69Xrf2VEb+yjSO/gwmaCESWH@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uHjNjnWPgFzYdND15LS0xBHKGZc05UTPbJf/wBBdZjsd1JphzBW
+ pq9Kpv6EMWzliJP2n+2urPtxISron//Q35oC2Cm7Zvkszkmwhb1CyFV2VytItQ==
+X-Gm-Gg: AZFdTZdHD/VCS392Xgop8HAn63Fy2sB5x0Xj21jtVJxkdciDMmPoSkpLh+sBhJkNZB1
+ OzirOUskjhzN55DQEgSA72UWoqrhHGlC2cTt8SU48NpdX/md8g60iF7AnDTj6yimdQLa0D7FOiG
+ n38q0csN/6Q5tKkbfjx90/mqnOORVDBPXKzjlBHpQXL8cKGPyGKOoQNkNL2jeFt38cNJqZ1jB/p
+ 6iAout542UbMGwn27L1hLeoqSecd5CUw33yBRDjK36vFPX8dlm7bo+u0EzZrdXeB9nVcgMYuBAM
+ Fn9Ldj/WfoxTeyQpOMf10wQDqYAmjJfIIsIC4Z2gm60qOXKQf5uUxurrsbwOZeG0VoNA5C+B/Lx
+ J1oMO7JCjJtIolBr/YfsDJCZI+g1rRovjiCz1JeoE3d3i8xULA/yEZ6NqWDLYbzlu/oYo8RN5HW
+ Qy+HKYx0Eg5ob7Lqs6D/6iI3SdyW7XxqxqH5zxtwK2Jx806gJRTWbMh5PzGMWmJJY4YJ9DEmAho
+ k3/uq9qlUwHmr95sblUiUs6WnBIeBtnM465L2lXWDgXiR+mozXEoNSdem1YDOlHyVNt4nnlWgQL
+ Dt1MxP5d/CvAvw7WHiHstuvr+EV5QQudIkNSvE2ZisvTgFoLiX0V9YX0JjOE8AgXxJXtxgalVkk
+ 2kYYol0wexytmHNUYmHRp2UtCXmkWrhsJD1N0
+X-Received: by 2002:a05:600c:3e05:b0:4bc:9068:fc5b with SMTP id
+ 5b1f17b1804b1-4bdb255768emr129440635e9.17.1797885568253; 
+ Mon, 21 Dec 2026 12:39:28 -0800 (PST)
+Received: from ?IPv6:2a0a:f640:1900:d5a8:4d06:2c3b:e4e7:56ff?
+ ([2a0a:f640:1900:d5a8:4d06:2c3b:e4e7:56ff])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bda46af74bsm187953855e9.2.2026.12.21.12.39.26
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 21 Dec 2026 12:39:27 -0800 (PST)
+Message-ID: <e3c8d3366309510c94ad801d2890ab29845ec52a.camel@gmail.com>
+Subject: Re: [PATCH 0/3] drm/amdgpu: limit the collateral damage of
+ multi-ring resets
+From: Timur =?ISO-8859-1?Q?Krist=F3f?= <timur.kristof@gmail.com>
+To: Craig Andrews <candrews@integralblue.com>, amd-gfx@lists.freedesktop.org
+Cc: Alex Deucher <alexander.deucher@amd.com>, Christian
+ =?ISO-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>
+Date: Mon, 21 Dec 2026 21:39:24 +0100
+In-Reply-To: <20261221060209.195066-1-candrews@integralblue.com>
+References: <20261221060209.195066-1-candrews@integralblue.com>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 20:29:03 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,141 +88,48 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] drm/amdgpu: amdgpu_vm_tlb_gc() abandons anchor when fence
-  latency exceeds 8 ms
-- [Low] drm/amdgpu: delayed_work_pending() check causes spurious
-  workqueue wakeups
---
+On Mon, 2026-12-21 at 01:02 -0500, Craig Andrews wrote:
+> On Polaris (gfx8), a compute job that runs longer than lockup_timeout
+> is recovered with a gfx_v8_0 IP block soft reset, which covers the
+> gfx
+> ring and all compute rings. Seen on an RX 580 with a Vulkan compute
+> workload (llama.cpp) and VA-API transcodes (Jellyfin) on the same
+> GPU,
+> innocent processes lose their context in that reset:
+>=20
+> - the multi-ring reset treats the running job of every busy ring as
+> =C2=A0 guilty (patch 2),
 
-commit 2e88c1f39e3ebad30af054f41152f7f5a5131b8f
-Author: Mikhail Gavrilov <mikhail.v.gavrilov@gmail.com>
+This is not an accurate description of what it does. First,
+amdgpu_job_timedout() calls soft recovery, which kills all shader waves
+from the timed out job. Afterwards, jobs from other queues get a chance
+to finish before the reset (and no new jobs are allowed to be started).
 
-drm/amdgpu: Prune signaled TLB fences from a per-VM worker
+I have plans to improve the mechanism further, but there is not much
+more we can do.
 
-This commit adds a per-VM delayed work item to prune signaled nodes from
-vm->last_seq_flush in the background, queued every 128th update in
-amdgpu_vm_tlb_flush().
+> - a job completed by one reset can trigger another reset (patch 1),
 
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c b/drivers/gpu/drm/amd=
-/amdgpu/amdgpu_vm.c
-> index 592a018598baa..44e662c44233f 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
+This is a valid point.
 
-[ ... ]
+> - a short job starved of CUs by a long dispatch on another ring can
+> =C2=A0 time out first and be blamed (patch 3).
 
-> @@ -1041,6 +1042,53 @@ uint64_t amdgpu_vm_tlb_seq(struct amdgpu_vm *vm)
->  	return tlb_seq;
->  }
-> =20
-> +/* Sample busy chains occasionally and give the older updates time to fi=
-nish. */
-> +#define AMDGPU_VM_TLB_GC_INTERVAL	128
-> +#define AMDGPU_VM_TLB_GC_BATCH		256
-> +#define AMDGPU_VM_TLB_GC_DELAY		msecs_to_jiffies(8)
-> +
-> +static void amdgpu_vm_tlb_gc(struct work_struct *work)
-> +{
-> +	struct amdgpu_vm *vm =3D container_of(to_delayed_work(work),
-> +					    struct amdgpu_vm, tlb_gc_work);
-> +	struct dma_fence *anchor =3D vm->tlb_gc_anchor;
-> +	struct dma_fence_chain *chain;
-> +	struct dma_fence *head;
-> +
-> +	/* Resume at the same node until we reach a busy link or the end. */
-> +	if (anchor && dma_fence_chain_prune(anchor, AMDGPU_VM_TLB_GC_BATCH)) {
-> +		queue_delayed_work(system_dfl_long_wq, &vm->tlb_gc_work, 0);
-> +		return;
-> +	}
-> +
-> +	/*
-> +	 * The latest predecessor may still be busy on every update. Keep a
-> +	 * reference to this head so the next pass can start behind new work.
-> +	 * Stop sampling if the head has not moved.
-> +	 */
-> +	rcu_read_lock();
-> +	head =3D dma_fence_get_rcu_safe(&vm->last_seq_flush);
-> +	rcu_read_unlock();
-> +
-> +	chain =3D to_dma_fence_chain(head);
-> +	if (head !=3D anchor && chain && rcu_access_pointer(chain->prev)) {
-> +		vm->tlb_gc_anchor =3D head;
-> +		/* Defer any concurrent kick from the submission path, too. */
-> +		mod_delayed_work(system_dfl_long_wq, &vm->tlb_gc_work,
-> +				 AMDGPU_VM_TLB_GC_DELAY);
-> +	} else {
-> +		vm->tlb_gc_anchor =3D NULL;
-> +		dma_fence_put(head);
-> +	}
-> +	dma_fence_put(anchor);
-> +}
+If you want to really solve that then I suggest to enable enforce
+isolation on your system. Without that option, it is actually
+impossible to identify which job is really guilty.
 
-[Severity: Medium]
-Can amdgpu_vm_tlb_gc() abandon vm->tlb_gc_anchor whenever unmap fence
-latency exceeds AMDGPU_VM_TLB_GC_DELAY (8 ms)?
+Alternatively, if your compute jobs are actually not buggy and don't
+need to be reset but just run for a longer time then I suggest to
+simply raise the timeout on your system.
 
-dma_fence_chain_prune() returns false both when the chain is drained and
-when it stops on an unsignaled predecessor.  On active 3D or compute VMs,
-unmap jobs in amdgpu_vm_bo_update() and amdgpu_vm_clear_freed() sync
-against active submissions via amdgpu_sync_resv(), so fence completion
-routinely takes longer than 8 ms.
-
-During a burst, each wakeup then prunes zero nodes, drops the aged anchor
-before its predecessor signals, and saves a fresh head.  Once the burst
-pauses, the next wakeup sees head =3D=3D anchor and stops while chain->prev
-is still non-NULL, leaving the full chain for the next foreground unmap.
-
-Checking whether anchor still has a non-NULL predecessor before replacing
-it would keep the worker on the aged node until it can actually prune.
-
-[ ... ]
-
-> @@ -1065,7 +1113,11 @@ amdgpu_vm_tlb_flush(struct amdgpu_vm_update_params=
- *params,
->  	rcu_assign_pointer(vm->last_seq_flush, dma_fence_get(&chain->base));
-> =20
->  	/* Unlink chain nodes which have already signaled and drop initial ref =
-*/
-> -	dma_fence_put(dma_fence_chain_walk(&chain->base));
-> +	prev =3D dma_fence_chain_walk(&chain->base);
-> +	if (prev && !(vm->tlb_seq % AMDGPU_VM_TLB_GC_INTERVAL) &&
-> +	    !delayed_work_pending(&vm->tlb_gc_work))
-> +		queue_delayed_work(system_dfl_long_wq, &vm->tlb_gc_work, 0);
-> +	dma_fence_put(prev);
-
-[Severity: Low]
-Will !delayed_work_pending(&vm->tlb_gc_work) still queue redundant
-delay-0 work while amdgpu_vm_tlb_gc() is actively running?
-
-The workqueue core clears WORK_STRUCT_PENDING_BIT as soon as the callback
-starts, so any 128th update during a pruning pass passes the check:
-
-kworker                           amdgpu_vm_tlb_flush()
-amdgpu_vm_tlb_gc()
-  /* pending bit cleared */
-  dma_fence_chain_prune()
-                                  !delayed_work_pending() -> true
-                                  queue_delayed_work(..., 0)
-                                    <-- wakes second kworker
-  mod_delayed_work(..., 8 ms)
-    <-- steals back queued work
-
-That wakes a second kworker on the unbound pool to collide in
-find_worker_executing_work() and forces mod_delayed_work() onto the
-try_to_grab_pending() slow path to reacquire pool->lock and cancel the
-queued item before arming the 8 ms timer.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221193833.2084=
-16-1-mikhail.v.gavrilov@gmail.com?part=3D2
+Hope this helps,
+Timur
