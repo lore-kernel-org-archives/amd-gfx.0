@@ -2,43 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6891608BA41
-	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:26:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D009160D1461
+	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:26:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hXMgc/tf
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZNRBsvfz
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 58DD510F868;
-	Mon, 21 Dec 2026 17:25:55 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5FD6110F86B;
+	Mon, 21 Dec 2026 17:26:01 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4A95A10F867;
- Mon, 21 Dec 2026 17:25:48 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4AAAB10F866;
+ Mon, 21 Dec 2026 17:25:54 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 1945F40ABE;
- Mon, 21 Dec 2026 17:25:48 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DE5F1F000DC;
- Mon, 21 Dec 2026 17:25:46 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 3183B4024D;
+ Mon, 21 Dec 2026 17:25:54 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4ABC81F000DB;
+ Mon, 21 Dec 2026 17:25:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797873948;
- bh=+sR1RzwpUSw5h+RwmjzWjjr2e4CG0vduTLWzw4QQH38=;
+ s=k20260515; t=1797873954;
+ bh=NFePdN0DfdLKtOR6YKBoKgP/cXPZS0bcEErufleZ1BU=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=hXMgc/tfkcbHJ3WV2HxlkAel9G5nUzT/KTDHkuouzPr7eIfF45HOj7wiSg0CmTny/
- nW3t/ohtcDp0WESVRiM3H2OVjQc152HB4XJG4gV5yWwQg4/yrIwTTaKtlXNS5wS4n0
- vf7wCCYqNtlwXREGQQzY+zYLE9vWezgk4E3adYZWCJ/Z8EZ+lSLE3E8gUMhhZ8zw7u
- teW4oLG/O8wcWY4X7ir/l3ZXva51yuWkFkh+tyqaUnoz7y+VgPGd9WvG6aK/WRY836
- qY1mQJUAzHAc7mi8CTEd+iJtt3/3r5qSSREVMAcIbeBHWWSEHdwizTzoYk9IXzoDCo
- NoA5b36lWSBzg==
+ b=ZNRBsvfzKuTEMfRIDwS365pN45z4DM7kLrjqA/T5AKguH21r6IJRzTxsDG7kNLkv8
+ G/lOTYbPBm9G4KpQU9N3ObHvHD7X6VXySvkj3E+HuSxhmwP99T+9n1uXD8galiOD6x
+ bwuOS3fJpEitopaRpmZ2NdiUcid39e6fIeYWIoMK59pl15aukonJos6M53deJPO+0I
+ +H1ZdXvG0uJGR5F4ytxdMz3C3LODZLX3jaNOVE1+NMvnoSU3H8vkoJGjsouOj+0gJ9
+ KUBz+P/So0od6pzcIZi8KsXl/Ts5DymCRcOxAkBY59Oqv7iOw6X3dUr7karHc7kAX/
+ pgJj7yS0I6c5g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: YuanShang <YuanShang.Mao@amd.com>,
+Cc: Alvin Lee <Alvin.Lee2@amd.com>, Wenjing Liu <wenjing.liu@amd.com>,
+ Chenyu Chen <chen-yu.chen@amd.com>,
+ Daniel Wheeler <daniel.wheeler@amd.com>,
  Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
- Felix.Kuehling@amd.com, christian.koenig@amd.com, Xinhui.Pan@amd.com,
- airlied@gmail.com, daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
+ harry.wentland@amd.com, sunpeng.li@amd.com, Rodrigo.Siqueira@amd.com,
+ christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
+ daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amdkfd: mark queues as reset after a full GPU
- reset
-Date: Mon, 21 Dec 2026 11:55:17 -0500
-Message-ID: <20261221171316.1184659-402-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Return success status from
+ check_mode_supported
+Date: Mon, 21 Dec 2026 11:55:20 -0500
+Message-ID: <20261221171316.1184659-405-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -67,357 +70,305 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: YuanShang <YuanShang.Mao@amd.com>
+From: Alvin Lee <Alvin.Lee2@amd.com>
 
-[ Upstream commit 7bea1821f93c8bac02ae95b951d30ad8b86ab3ca ]
+[ Upstream commit 636417afb038849157b2a5dc55d75e63d19557bd ]
 
-During a GPU reset, evict_process_queues_cpsch() calls remove_queue_mes()
-per queue, which fails with -EIO because the recovery path already holds
-the reset domain write lock. The loop aborts on the first queue, leaving
-the rest with is_active still set while the reset wipes the MES queue
-table.
+[Description]
+dml21_top_utm_check_mode_supported must return the success status from
+the mode support result otherwise the caller will believe that mode
+support always returns true. This can cause issues where mode support
+returns true, where mode programming returns false.
 
-When the process later exits, process_termination_cpsch() sends
-REMOVE_QUEUE for doorbells MES no longer knows about. MES rejects them,
-the driver reports it as a timeout and concludes MES is unrecoverable,
-so it requests another GPU reset.
-
-  Failed to evict queue 2
-  GPU reset(1) succeeded!
-  failed to remove queue from MES, doorbell=0x1002
-  MES might be in unrecoverable state, issue a GPU reset
-  GPU reset begin!. Source:  3
-
-Mark every queue as reset in kgd2kfd_post_reset(). This clears is_active,
-corrects the queue counts and sets is_reset so the queue is skipped later.
-
-Add a verbose argument to set_queue_as_reset() so the full reset path
-does not log a message for every queue.
-
-Signed-off-by: YuanShang <YuanShang.Mao@amd.com>
-Acked-by: Alex Deucher <alexander.deucher@amd.com>
+Reviewed-by: Wenjing Liu <wenjing.liu@amd.com>
+Signed-off-by: Alvin Lee <Alvin.Lee2@amd.com>
+Signed-off-by: Chenyu Chen <chen-yu.chen@amd.com>
+Tested-by: Daniel Wheeler <daniel.wheeler@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## drm/amdkfd: mark queues as reset after a full GPU reset (upstream
-7bea1821f93c8) for 7.3.6
+**Backport `636417afb0388` to the checked-out Linux v7.3.6 tree.** Its
+AMD DCN 6.0 display path can tell a compositor that a configuration
+passed validation even after the driver determined it was unsupported.
+The caller uses the Boolean return value, so the correct result already
+stored in `is_supported` never reaches it. The one-line patch applies
+cleanly and fixes that discrepancy. [UTM support
+check](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/dml2_0/dml21
+/src/dml2_top/dml2_top_utm.c:287) · [Caller](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/dml21_wrapper_fpu.c:221)
 
-The verdict is **YES** for this tree. On every MES-based AMD GPU (all
-GFX11 and GFX12 parts), a full GPU reset leaves KFD queues marked active
-even though the reset has erased them in the firmware. When the compute
-process exits, the driver tries to remove those queues, takes the
-rejection for a hang, and starts a second full GPU reset. The fix is 33
-added and 7 removed lines that only run on the reset path. It applies
-cleanly to 7.3.6, and the touched files compile.
+### Phase 1 — Commit message
 
-### Phase 1: Commit message
-- **1.1 Subject:** subsystem `drm/amdkfd`; verb "mark … as reset". It is
-  a state-correction fix: queues must be marked dead after a full reset.
-- **1.2 Tags:**
-  - Signed-off-by from YuanShang (AMD).
-  - Acked-by and Signed-off-by from Alex Deucher (amdgpu maintainer).
-  - No Fixes:, Reported-by:, Link: or Cc: stable tags.
-- **1.3 Body:** during a reset, `evict_process_queues_cpsch()` calls
-  `remove_queue_mes()`. That returns -EIO because the recovery path
-  holds the reset-domain write lock, so the loop stops at the first
-  queue and the rest keep `is_active=true`. Meanwhile the reset wipes
-  the firmware scheduler's (MES) queue table. At process exit,
-  `process_termination_cpsch()` sends REMOVE_QUEUE for doorbells MES no
-  longer knows. MES rejects them, and the driver treats that as
-  unrecoverable and asks for another GPU reset. The commit includes a
-  dmesg trace. v1 said it was seen on Navi32 SR-IOV, where the extra
-  reset resets the whole card and disturbs the other VFs.
-- **1.4 Hidden fix?** It is an explicit bug fix with a log signature.
-
-### Phase 2: Diff
-- **2.1 Scope:** three files, +33/−7.
-  - `kgd2kfd_post_reset()`: +3 lines.
-  - New `kfd_dqm_set_queues_as_reset()`: about 19 lines.
-  - `set_queue_as_reset()` gains a `verbose` argument; its three
-    existing callers pass `true`.
-  - One prototype added to the header.
-- **2.2 Flow:** post-reset now walks every process and every queue on
-  each node under `dqm_lock` and calls `set_queue_as_reset(…, false)`.
-  That sets `is_reset` and `has_reset_queue`, and if the queue is still
-  active it clears `is_active` and decrements the counts. This happens
-  before `kfd_resume()` restarts the queue manager. Existing callers
-  behave as before.
-- **2.3 Bug class:** a logic and state-consistency error that causes a
-  spurious second full GPU reset.
-- **2.4 Quality:** the change is small and reuses the existing helper.
-  `remove_queue_mes_on_reset_option()` already returns early on
-  `is_reset` (line 294). The termination and destroy paths only call
-  `remove_queue_mes()` for `is_active` queues (lines 3122 and 2874). The
-  lock order (reset sem, then `dqm_lock`) already exists in pre-reset
-  eviction, so no new ordering is introduced. Calling
-  `set_queue_as_reset()` twice on a queue is harmless.
-
-### Phase 3: Git history
-- **3.1 Blame:**
-  - The `is_reset` skip came from eed95012c71ad ("Reset queue/pipe in
-    MES"), first in v7.2-rc1, and is in this tree.
-  - The evict loop's `goto out` on failure came from 079ae5118e1f0 (6.18
-    fixes).
-  - The `down_read_trylock` returning -EIO came from 1802b042a343c
-    (6.11).
-  - All three are ancestors of HEAD.
-- **3.2 Fixes: tag:** none to follow.
-- **3.3 Related history:** v7.3..HEAD touched these files twice
-  (6a0eed6acab0b, b01c68b7f1ec7), and neither conflicts. Upstream has no
-  follow-up that references 7bea1821f93c8, and the upstream code still
-  uses the function unchanged. It is a standalone patch, not part of a
-  series.
-- **3.4 Author:** an AMD engineer with prior amdkfd/amdgpu fixes; the
-  patch was acked by the subsystem maintainer.
-- **3.5 Dependencies:** none beyond what is already in 7.3.
-
-### Phase 4: Mailing list
-- **4.1** `b4 dig -a` finds v1 (2026-08-20) and v2 (2026-08-28). The
-  committed version is v2.
-  - Alex Deucher asked of v1 "Why is this MES specific? Shouldn't this
-    be true for KIQ as well?"
-  - v2 dropped the `enable_mes` check and added the `verbose` flag. The
-    author explained that the older KIQ scheduler path does not hit the
-    bug, because its evict loop cannot fail, and that marking there only
-    keeps the state accurate.
-  - Alex acked v2. There were no NAKs and no stable nomination.
-- **4.2** The patch was posted to amd-gfx, and the maintainer reviewed
-  and acked it.
-- **4.3** No external bug report. The trace in the commit came from the
-  author's own testing.
-- **4.4** Single patch.
-- **4.5** A lei search of the stable list found no discussion of this
-  patch.
-
-### Phase 5: Code semantics
-- **5.1 Functions:** `kgd2kfd_post_reset`, `set_queue_as_reset`, the new
-  `kfd_dqm_set_queues_as_reset`, and the callers `reset_queue_mes`,
-  `reset_hung_queues` and `set_sdma_queue_as_reset`.
-- **5.2 Callers:** `kgd2kfd_post_reset` runs after every full GPU reset
-  (job timeout, RAS, or KFD's own `kfd_hws_hang`).
-- **5.3 Callees:** `kfd_hws_hang()` calls `amdgpu_amdkfd_gpu_reset()`,
-  which is the second reset.
-- **5.4 Reachability:**
-  - Any GPU hang that triggers a full reset while a ROCm/KFD process has
-    queues sets this up.
-  - The second reset then fires when that process exits.
-  - An unprivileged user with /dev/kfd access can create queues.
-- **5.5 Similar code:** `kfd_hws_hang()` already marks `has_reset_queue`
-  for every queue; the new code extends that to `is_reset` and
-  `is_active`.
-
-### Phase 6: This tree (v7.3.6)
-- **6.1** The buggy code is present. The evict loop (lines 1460–1478),
-  the termination path (3116–3134), the `is_reset` skip (294) and
-  `set_queue_as_reset()` (2412) match upstream's pre-patch context
-  exactly.
-- **6.2** `git apply --check` succeeds with only line offsets. In a
-  scratch worktree with W=1, `kfd_device.o` and
-  `kfd_device_queue_manager.o` compiled with no warnings or errors.
-- **6.3** No other fix for this problem is in the tree.
-
-### Phase 7: Subsystem
-- **7.1** amdgpu/amdkfd is an important driver. MES is enabled for GC
-  11.0.x, 11.5.x, 11.7.x, 12.0.x and 12.1.0, which covers RDNA3 and
-  RDNA4 discrete cards and the Phoenix and Strix APUs.
-- **7.2** The area is very active, and its reset handling is being fixed
-  continuously.
-
-### Phase 8: Impact and risk
-- **8.1 Who is affected:** users of GFX11/GFX12 hardware running KFD
-  compute (ROCm), on bare metal and SR-IOV.
-- **8.2 Trigger:** any full GPU reset while KFD queues exist, followed
-  by that process exiting. That is the normal sequence after a reset,
-  since KFD keeps such processes evicted until they terminate.
-- **8.3 Severity:** medium-high. One hang becomes two full GPU resets,
-  so every GPU context, including graphics and the desktop, is lost a
-  second time. On SR-IOV the whole card resets and the other VFs are
-  disturbed.
-- **8.4 Benefit vs. risk:** the benefit is moderate to high and the risk
-  is low.
-  - The new code runs only in post-reset, so normal operation is
-    untouched.
-  - Side effect: `has_reset_queue` now also gets set on non-MES GPUs.
-    That makes later queue-update calls from an already-dead process
-    return -EACCES, and it is otherwise only consulted on the per-queue
-    reset paths. Both effects only touch processes that cannot run on
-    the GPU again anyway.
-
-### Phase 9: Synthesis
-- **For:**
-  - Real, reproduced bug with a clear log signature.
-  - Small and contained, maintainer-acked, and the reviewed v2 is what
-    was merged.
-  - Prerequisites are present; it applies cleanly and compiles.
-  - Broad affected hardware.
-- **Against:** it adds a small internal helper and a new warning message
-  (not a user-facing API), and the non-MES state change described above.
-- **Unresolved:** I could not run it on hardware.
-
-**Stable rules checklist:**
-
-| Rule | Result |
+| Step | Record: |
 |---|---|
-| Obviously correct | PASS |
-| Fixes a real bug | PASS |
-| Important (repeated full GPU reset, multi-tenant disruption) | PASS |
-| Small and contained | PASS |
-| No new features or APIs | PASS |
-| Applies to this tree | PASS |
+| 1.1 Subject | Subsystem `drm/amd/display`, verb **Return**. The stated
+intent is to return the outcome of display-mode validation. |
+| 1.2 Tags | `Reviewed-by: Wenjing Liu
+<wenjing.liu@amd.com>`<br>`Signed-off-by: Alvin Lee
+<Alvin.Lee2@amd.com>`<br>`Signed-off-by: Chenyu Chen <chen-
+yu.chen@amd.com>`<br>`Tested-by: Daniel Wheeler
+<daniel.wheeler@amd.com>`<br>`Signed-off-by: Alex Deucher
+<alexander.deucher@amd.com>`<br>These are all the trailers. |
+| 1.3 Body | The author describes a support check that returns true even
+when mode programming rejects the configuration. The message gives no
+affected version, hardware configuration, crash trace, or reproduction
+steps. |
+| 1.4 Hidden fix | The subject describes the implementation. The body
+explicitly identifies the functional bug, and the local caller confirms
+it. |
 
-**Exception category:** none applies.
+### Phase 2 — Diff
+
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `drivers/gpu/drm/amd/display/dc/dml2_0/dml21
+/src/dml2_top/dml2_top_utm.c`. One hunk, one insertion, one deletion, in
+`dml2_top_utm_check_mode_supported()`. |
+| 2.2 Before and after | The function validates the worksheet and sets
+`in_out->is_supported = (status == DML2_STATUS_OK)`. The old return is
+always `true`. The new return uses the same comparison as the output
+field. Only non-OK results change. |
+| 2.3 Mechanism | Incorrect status propagation. The validator can report
+a concrete resource failure, including display-pipe demand exceeding the
+available pipe count. The old return discards that failure. |
+| 2.4 Quality | The patch reuses the result already computed by the
+driver. It adds no calculation, locking, allocation, or interface
+change. Full mode programming still performs additional checks that can
+independently fail. |
+
+### Phase 3 — Git history
+
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `git blame` attributes the unconditional return to
+`7f7d7ea1fa515`, **drm/amd/display: Add new sources for DCN6**. Ancestry
+checks place its first mainline release in v7.3. It was present by
+v7.3-rc1 and is an ancestor of this checkout. |
+| 3.2 Fixes target | No `Fixes:` trailer. Blame and the file-creation
+diff independently identify the introducing commit. |
+| 3.3 Related changes | The local file history contains only its
+introduction. The candidate’s upstream history also contains
+`489b83bbba5a3`, which corrected a spelling error in an assertion
+message elsewhere in the file. |
+| 3.4 Author | Alvin Lee is a recurring AMD display contributor. Local
+history includes `d434acd1ca8d8`, a DCN6 bandwidth change. `MAINTAINERS`
+lists Austin Zheng and Jun Lei for DML and final signer Alex Deucher for
+AMDGPU. |
+| 3.5 Dependencies | The status variable, enum constant, validator, and
+caller are present locally. The spelling change and other patches in the
+submission are unnecessary for this fix. |
+
+### Phase 4 — Mailing-list evidence
+
+| Step | Record: |
+|---|---|
+| 4.1 Original and revisions | `b4 dig` and `b4 dig -a` encountered
+archive server errors. A direct archive search found the September 8
+posting. Its patch ID matches the Git commit exactly. The subject search
+found one posting, and the archived thread shows zero direct replies to
+patch 59. I found no later revision, objection, or patch-specific stable
+nomination. [Original posting](https://lore-kernel.gnuweeb.org/amd-
+gfx/20260908113338.2433445-60-chen-yu.chen@amd.com/) |
+| 4.2 Review and testing | `b4 dig -w` encountered the same error. The
+raw email confirms it went to `amd-gfx` and copied Display Core
+maintainers Harry Wentland and Leo Li, reviewer Wenjing Liu, and tester
+Daniel Wheeler. Wheeler reported series testing on two APU and two
+discrete-GPU systems. The report does not identify a targeted DCN 6.0
+failure-case test. [Original recipients](https://lore-
+kernel.gnuweeb.org/amd-gfx/20260908113338.2433445-60-chen-
+yu.chen@amd.com/) · [Test report](https://www.mail-archive.com/amd-
+gfx@lists.freedesktop.org/msg151294.html) |
+| 4.3 Bug report | There is no `Reported-by:` or `Link:` trailer. The
+archive searches did not identify a separate incident report or
+affected-user count. |
+| 4.4 Series | This was patch **59/66** of the September 14 DC batch.
+Patch 58 concerned IRQ register updates and patch 60 concerned MALL
+calculations. The local apply and behavior checks establish that patch
+59 stands alone. [Series thread](https://lore-kernel.gnuweeb.org/amd-
+gfx/20260908113338.2433445-60-chen-yu.chen@amd.com/T/) |
+| 4.5 Stable discussion | The stable-list mirror search returned no
+exact-subject match. The canonical stable archive returned HTTP 403, so
+its coverage could not be verified. |
+
+### Phase 5 — Code semantics and reachability
+
+| Step | Record: |
+|---|---|
+| 5.1 Function | The only changed function is
+`dml2_top_utm_check_mode_supported()`. |
+| 5.2 Callers | `utm_funcs.check_mode_supported` points to it.
+`dml2_check_mode_supported()` forwards its return value.
+`dml21_check_mode_support()` tests that Boolean directly and never reads
+the output field. [Dispatch](/home/sasha/linux-cve/drivers/gpu/drm/amd/d
+isplay/dc/dml2_0/dml21/src/dml2_top/dml2_top_interfaces.c:35) ·
+[Consumer](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/dml21_wrapper_fpu.c:221)
+|
+| 5.3 Callees | `dml2_top_build_and_validate_unoptimized_worksheet()`
+propagates failures from initial validation and mandatory optimization
+stages. The DCN6 project uses a sanity check that explicitly returns a
+failure when pipe demand exceeds capacity. [Worksheet
+validator](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/dml2_0/d
+ml21/src/dml2_top/dml2_top_utm.c:140) · [Pipe-capacity
+failure](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/dml2_0/dml
+21/src/dml2_pmo/dml2_pmo_dcn5.c:378) |
+| 5.4 User reachability | A DRM atomic test can reach
+`amdgpu_dm_atomic_check()`, which requests `DC_VALIDATE_MODE_ONLY`.
+Global validation calls the DCN6 bandwidth callback, then
+`dml2_validate()`, `dml21_validate()`, and the support check above. A
+propagated failure becomes `DC_FAIL_BANDWIDTH_VALIDATE` and then
+`-EINVAL`. Connector mode probing also uses mode-only validation.
+[Atomic check](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:6548) · [Bandwidth
+result](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/resource/dc
+n401/dcn401_resource.c:1829) · [Connector validation](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c:2225) |
+| 5.5 Siblings | UTM mode programming already returns `status ==
+DML2_STATUS_OK`. The sibling SOC15 support check also incorporates
+support failure into its Boolean return. [UTM
+programming](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/dml2_0
+/dml21/src/dml2_top/dml2_top_utm.c:321) · [SOC15 support
+check](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/dml2_0/dml21
+/src/dml2_top/dml2_top_soc15.c:839) |
+
+### Phase 6 — Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 Affected tree | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138`. The Makefile agrees. Line 293 in the checkout still says
+`return true;`. |
+| 6.2 Backport difficulty | `git apply --check --verbose` accepted the
+exact upstream diff. No adjustment is required. |
+| 6.3 Equivalent fixes | The local file history and current caller show
+no equivalent correction. The output field remains correct while the
+caller receives the unconditional return. |
+
+### Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT**, driver-specific. This is AMD Display
+Core’s DML 2.1 validation path. The local hardware mapping selects the
+affected UTM implementation for DCN 6.0. [Hardware
+mapping](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/dml2_0/dml
+21/dml21_translation_helper.c:54) |
+| 7.2 Activity | The latest 20 local AMD display commits include fixes
+to DCN6 writeback, display timing, and tracing. The affected file itself
+has had no local churn since its introduction. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Affected users | Users of the DCN 6.0 path with AMD Display Core
+and its floating-point DML code enabled. The DCN6 driver defaults enable
+DML2 and DML2.1. The workspace’s `.config` has AMDGPU disabled, so the
+local behavioral test was isolated from hardware. |
+| 8.2 Trigger | A nonempty display configuration reaches mode-only
+validation, passes preceding checks, and fails worksheet validation. The
+false positive is deterministic under those conditions. A userspace
+modesetting client can reach it through the atomic ioctl, which requires
+DRM master access. Field frequency is unknown. |
+| 8.3 Severity | **MEDIUM.** A client can receive a successful
+validation for a configuration the driver subsequently rejects when
+building mode programming. That makes the modeset test unreliable. The
+evidence establishes a functional display bug. No crash, corruption, or
+security impact was verified. |
+| 8.4 Trade-off | **Clear benefit for affected users, very low
+regression risk.** Valid worksheets still return true. Rejected
+worksheets reach the caller’s existing failure path. |
+
+### Phase 9 — Stable decision
+
+**9.1 Record:** The evidence for backporting is the live local caller, a
+concrete validation failure it can lose, an exact clean apply,
+independent review, and testing. The limits are the hardware-specific
+scope and the absence of a documented end-user incident or targeted
+hardware reproduction.
+
+**9.2 Record:**
+
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | The return matches the
+validator. An isolated before-and-after test verified the change, and
+AMD reported series testing. |
+| Fixes a real user-facing bug | PASS | DRM mode-only validation can
+report success after DML rejects the configuration. |
+| Important issue | PASS | Reliable acceptance or rejection is part of
+the modesetting interface. A false acceptance can defer failure until
+programming. |
+| Small and contained | PASS | One return expression in one static
+function. |
+| No new feature or API | PASS | Existing signature, status, and
+rejection path. |
+| Applies to this tree | PASS | Exact upstream diff passed the local
+apply check. |
+
+**9.3 Record:** No exception category is needed. This qualifies as a
+driver correctness fix under the [local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9).
+
+**9.4 Record:** Recommend the upstream change as written for v7.3.6.
 
 ### Verification
-- [Phase 1] `git show 7bea1821f93c8`: tags are author SoB and Alex
-  Deucher's Acked-by/SoB only; it first appears in next-20261006 and is
-  an ancestor of v7.4-rc1.
-- [Phase 2] Read the diff and the local `set_queue_as_reset`,
-  `decrement_queue_count`, `destroy_queue_cpsch` and
-  `process_termination_cpsch`: REMOVE_QUEUE is gated on `is_active` and
-  skipped when `is_reset` is set.
-- [Phase 3] `git blame` plus `merge-base --is-ancestor`: eed95012c71ad,
-  079ae5118e1f0 and 1802b042a343c are all in HEAD; the `is_reset` skip
-  first appears in v7.2-rc1.
-- [Phase 3] `git log 7bea1821f93c8..origin/master` on the three files:
-  no follow-ups or Fixes: references.
-- [Phase 4] `b4 dig -a`: found v1 and v2. Read both threads with lei:
-  Alex's KIQ comment, the author's reply, Alex's ack on v2, no NAKs.
-- [Phase 4] lei search of stable.vger.kernel.org: no discussion of this
-  patch.
-- [Phase 5] Read `kfd_hws_hang()`: it calls `amdgpu_amdkfd_gpu_reset()`.
-  Read `kgd2kfd_pre_reset` → `kgd2kfd_suspend` →
-  `kfd_suspend_all_processes`, and confirmed post-reset does not restore
-  processes.
-- [Phase 5] `amdgpu_discovery.c`: `enable_mes` is set for GC 11.0.x,
-  11.5.x, 11.7.x, 12.0.x and 12.1.0.
-- [Phase 6] `git describe` gives v7.3.6. `git apply --check` succeeds
-  with offsets only. W=1 build of both touched objects is clean; the
-  scratch worktree and outputs were removed afterwards.
-- UNVERIFIED: not tested on real hardware; whether bare-metal MES
-  rejects the stale REMOVE_QUEUE exactly as in the SR-IOV report rests
-  on the author's description and the code path, not on a reproduction.
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the commit by exact subject in path-limited upstream
+history. `git show` verified the author, message, and five trailers. |
+| 2 | `git show --numstat --patch --full-index` verified the supplied
+blob IDs and the single `+1/−1` hunk. |
+| 3 | Line-limited blame, file and author history, `git show` of the
+introduction and spelling change, `MAINTAINERS`, and ancestry checks
+verified provenance, contributor roles, and the release boundary. |
+| 4 | Ran `b4 dig` in default, revision, and recipient modes. After
+server errors, fetched the original raw email and thread from a mirror.
+`git patch-id --stable` returned
+`0f1dcebbfa68ff5de0607f9f722cf6d00e6c7307` for both the email and
+commit. Checked the series test reply and searched for revisions,
+incident reports, and stable discussion. |
+| 5 | Traced the callback registration, wrapper, validator, resource
+callback, connector probe, DRM atomic dispatch, and programming path in
+local source. Read the pipe-limit check and both sibling return paths. |
+| 6 | Checked `HEAD`, Makefile version, file history, and the absence of
+working-tree changes under AMD display. Dry-ran the original patch
+successfully. |
+| 7 | Read the DCN revision mapping, DCN6 driver defaults, build rules,
+maintainer entries, and latest 20 path-limited subsystem commits. |
+| 8 | Compiled the local function before and after applying the patch to
+a temporary copy. A stub supplied each of the **29 declared status
+values**. Both versions accepted `OK`. The original accepted all **28
+non-OK** values, while the patched function accepted **zero**. The
+output field was correct in both runs. This tests status propagation in
+isolation. |
+| 9 | Compared the verified behavior and scope with the checked-out
+stable rules and confirmed upstream ancestry. **Unverified:** field
+incidence, a specific DCN 6.0 hardware reproduction, and exhaustive
+stable-list coverage. |
 
 **YES**
 
- drivers/gpu/drm/amd/amdkfd/kfd_device.c       |  3 ++
- .../drm/amd/amdkfd/kfd_device_queue_manager.c | 36 +++++++++++++++----
- .../drm/amd/amdkfd/kfd_device_queue_manager.h |  1 +
- 3 files changed, 33 insertions(+), 7 deletions(-)
+ .../drm/amd/display/dc/dml2_0/dml21/src/dml2_top/dml2_top_utm.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_device.c b/drivers/gpu/drm/amd/amdkfd/kfd_device.c
-index b30f72fda2ff9..7730435c9c258 100644
---- a/drivers/gpu/drm/amd/amdkfd/kfd_device.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_device.c
-@@ -1039,6 +1039,9 @@ int kgd2kfd_post_reset(struct kfd_dev *kfd)
- 	if (!kfd->init_complete)
- 		return 0;
+diff --git a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_top/dml2_top_utm.c b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_top/dml2_top_utm.c
+index ab9cadaf5a603..a23aaccf6b4ca 100644
+--- a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_top/dml2_top_utm.c
++++ b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_top/dml2_top_utm.c
+@@ -290,7 +290,7 @@ static bool dml2_top_utm_check_mode_supported(struct dml2_check_mode_supported_i
+ 	DML_LOG_INFO("%s exit with %s\n", __func__, dml2_status_str(status));
+ 	DML_LOG_TOP_IF_EXIT();
  
-+	for (i = 0; i < kfd->num_nodes; i++)
-+		kfd_dqm_set_queues_as_reset(kfd->nodes[i]->dqm);
-+
- 	for (i = 0; i < kfd->num_nodes; i++) {
- 		ret = kfd_resume(kfd->nodes[i]);
- 		if (ret)
-diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c b/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c
-index dd2c8ac7cb9c4..b86ba50161418 100644
---- a/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c
-@@ -75,7 +75,7 @@ static int reset_queues_on_hws_hang(struct device_queue_manager *dqm, bool is_sd
- static struct queue *find_queue_by_doorbell_offset(struct device_queue_manager *dqm,
- 						   u32 doorbell_offset);
- static void set_queue_as_reset(struct device_queue_manager *dqm, struct queue *q,
--			       struct qcm_process_device *qpd);
-+			       struct qcm_process_device *qpd, bool verbose);
- static int reset_queues_mes(struct device_queue_manager *dqm, struct queue *q);
- 
- static inline
-@@ -433,7 +433,7 @@ static int reset_queue_mes(struct device_queue_manager *dqm, struct queue *q,
- 		return r;
- 	/* Proceed remove_queue with reset=true */
- 	remove_queue_mes_on_reset_option(dqm, q, &pdd->qpd, true, true);
--	set_queue_as_reset(dqm, q, &pdd->qpd);
-+	set_queue_as_reset(dqm, q, &pdd->qpd, true);
- 	return 0;
+-	return true;
++	return status == DML2_STATUS_OK;
  }
  
-@@ -2410,12 +2410,14 @@ static int map_queues_cpsch(struct device_queue_manager *dqm)
- }
- 
- static void set_queue_as_reset(struct device_queue_manager *dqm, struct queue *q,
--			       struct qcm_process_device *qpd)
-+			       struct qcm_process_device *qpd, bool verbose)
- {
- 	struct kfd_process_device *pdd = qpd_to_pdd(qpd);
- 
--	dev_err(dqm->dev->adev->dev, "queue id 0x%0x at pasid %d is reset\n",
--		q->properties.queue_id, pdd->process->lead_thread->pid);
-+	if (verbose)
-+		dev_err(dqm->dev->adev->dev,
-+			"queue id 0x%0x at pasid %d is reset\n",
-+			q->properties.queue_id, pdd->process->lead_thread->pid);
- 
- 	pdd->has_reset_queue = true;
- 	q->properties.is_reset = true;
-@@ -2425,6 +2427,26 @@ static void set_queue_as_reset(struct device_queue_manager *dqm, struct queue *q
- 	}
- }
- 
-+void kfd_dqm_set_queues_as_reset(struct device_queue_manager *dqm)
-+{
-+	struct device_process_node *cur;
-+	struct qcm_process_device *qpd;
-+	struct queue *q;
-+
-+	dqm_lock(dqm);
-+	if (dqm->processes_count)
-+		dev_warn(dqm->dev->adev->dev,
-+			 "GPU reset: queues of %d process(es) are no longer usable\n",
-+			 dqm->processes_count);
-+
-+	list_for_each_entry(cur, &dqm->queues, list) {
-+		qpd = cur->qpd;
-+		list_for_each_entry(q, &qpd->queues_list, list)
-+			set_queue_as_reset(dqm, q, qpd, false);
-+	}
-+	dqm_unlock(dqm);
-+}
-+
- static int detect_queue_hang(struct device_queue_manager *dqm)
- {
- 	int i;
-@@ -2540,7 +2562,7 @@ static int reset_hung_queues(struct device_queue_manager *dqm)
- 			goto reset_fail;
- 		}
- 
--		set_queue_as_reset(dqm, q, &pdd->qpd);
-+		set_queue_as_reset(dqm, q, &pdd->qpd, true);
- 		reset_count++;
- 	}
- 
-@@ -2587,7 +2609,7 @@ static bool set_sdma_queue_as_reset(struct device_queue_manager *dqm,
- 			if ((q->properties.type == KFD_QUEUE_TYPE_SDMA ||
- 			     q->properties.type == KFD_QUEUE_TYPE_SDMA_XGMI) &&
- 			     q->properties.doorbell_off == doorbell_off) {
--				set_queue_as_reset(dqm, q, qpd);
-+				set_queue_as_reset(dqm, q, qpd, true);
- 				return true;
- 			}
- 		}
-diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.h b/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.h
-index c9f9f7a871117..8ddde9f75541b 100644
---- a/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.h
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.h
-@@ -333,6 +333,7 @@ int debug_refresh_runlist(struct device_queue_manager *dqm);
- bool kfd_dqm_is_queue_in_process(struct device_queue_manager *dqm,
- 				 struct qcm_process_device *qpd,
- 				 int doorbell_off, u32 *queue_format);
-+void kfd_dqm_set_queues_as_reset(struct device_queue_manager *dqm);
- int kfd_reset_queue_mes(struct device_queue_manager *dqm, int queue_type,
- 			int pipe, int queue, unsigned int db);
- size_t mqd_size_from_queue_type(struct device_queue_manager *dqm,
+ static bool dml2_top_utm_build_mode_programming(struct dml2_build_mode_programming_in_out *in_out)
 -- 
 2.53.0
 
