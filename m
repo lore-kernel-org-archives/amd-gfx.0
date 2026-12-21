@@ -2,45 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EF77618928D
-	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:46:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80E2D608BA46
+	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:46:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UokfQMZn
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NG9sLD/n
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 296A210F94B;
-	Mon, 21 Dec 2026 17:46:18 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9FBB610F947;
- Mon, 21 Dec 2026 17:46:11 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8965910F950;
+	Mon, 21 Dec 2026 17:46:45 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1713210F94E;
+ Mon, 21 Dec 2026 17:46:39 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 14B04611A2;
- Mon, 21 Dec 2026 17:46:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34C111F000D9;
- Mon, 21 Dec 2026 17:46:09 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id D95A4418F5;
+ Mon, 21 Dec 2026 17:46:38 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57F2C1F00AC4;
+ Mon, 21 Dec 2026 17:46:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797875170;
- bh=gc5BGuA1nm57GpxaGWsk2NNiz13A53d5/u7d4E19olo=;
+ s=k20260515; t=1797875198;
+ bh=5zIK9zlULapt9Po3asTxfEXF/GyZqnYbsf0FobyzudE=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=UokfQMZnGtPSplIclpk2l1eRbiNSURAbO5zejnnSZgWFBnayyScBmibOIYkR6vevQ
- kCY/lWHgNpIaINdwhc8tCtEtzCuxY8ARgCve1o37n6oM/h0pWxX1OanZaNKVF7FmYg
- rsPPZZstwUWJVWpLbOipvhy7lP9qKL1Wrye5DJGM1eciF/wCa1bjQSkG95xGoDegNy
- 597muwLd35CV1q38G1pEKBXGMnnHFCRDmjemTikyHT7nhWwkVk8886ry7n1d7C6cRo
- +q6FUuWu/Vk45j/3fZG1axCGvHYbQLss9sRfb2dlAMTx19Mo9yNrDEzi6Zolhb0jnN
- aH3VMNRdaNkhg==
+ b=NG9sLD/nZtRJQVHBgtbUW3icMOUCVCKo+3640+sNlnN0if7k0UA6cZCjv0G7IabRf
+ V7PJDWUlUDqKCQ348BDhdq8r/fKwAfEdA7/oaY8gNYcewr5Ll/7tbwF/j+eyGLNX+Q
+ exkoIhWSuAKzi38h8xK0X8OHQcRDn4rr1BcM2V9SS1Jvg+nxePBp4FpPIKzzJ6rrqo
+ v9i/YiYMBhEl04d9F3DzPgragvlwgdNil9lVwEdB1DQgyXB73ikjE46e6iCh64m1YV
+ WgsigJOY1VJ93IaYdyh8r/ahXGbIfjHoo2+SPC5oIruTf8TKWjadJaL9gQ2ZWG4xtV
+ KbwSzTIPhir/w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Fangzhi Zuo <jerry.zuo@amd.com>, Harry Wentland <harry.wentland@amd.com>,
- Dan Wheeler <daniel.wheeler@amd.com>,
- Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
- sunpeng.li@amd.com, Rodrigo.Siqueira@amd.com, christian.koenig@amd.com,
+Cc: YuBiao Wang <YuBiao.Wang@amd.com>, Jane Jian <Jane.Jian@amd.com>,
+ Lijo Lazar <lijo.lazar@amd.com>, Alex Deucher <alexander.deucher@amd.com>,
+ Sasha Levin <sashal@kernel.org>, christian.koenig@amd.com,
  Xinhui.Pan@amd.com, airlied@gmail.com, daniel@ffwll.ch,
  amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
  linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Serialize HDMI FRL status
- polling against link detect
-Date: Mon, 21 Dec 2026 12:06:35 -0500
-Message-ID: <20261221171316.1184659-1080-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amdgpu: skip MGCG programming on a VF for gfx
+ v12_1
+Date: Mon, 21 Dec 2026 12:06:50 -0500
+Message-ID: <20261221171316.1184659-1095-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -64,295 +63,272 @@ Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Fangzhi Zuo <jerry.zuo@amd.com>
+From: YuBiao Wang <YuBiao.Wang@amd.com>
 
-[ Upstream commit 3e6272b40c8f8bd7ac1dffeefa950787369d5ff9 ]
+[ Upstream commit 2d8a8ae673070edfcd79e6a9b92f0067c57cf7b8 ]
 
-[WHY]
-The HDMI FRL status polling work can run concurrently with link detect
-after an unplug/replug. Both paths access the same link through DDC and may
-perform FRL link training, while the polling path also reads link state
-without holding dc_lock.
+MGCG registers are PF-only. Skip programming them under SR-IOV.
 
-[HOW]
-Use mutex_trylock() to serialize the complete link walk, FRL status
-polling, and retraining sequence with dc_lock. If the lock is busy,
-defer the background poll to the next 200ms cycle instead of blocking
-an active detect, modeset, or flip.
-
-Signed-off-by: Fangzhi Zuo <jerry.zuo@amd.com>
-Reviewed-by: Harry Wentland <harry.wentland@amd.com>
-Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
+Signed-off-by: Jane Jian <Jane.Jian@amd.com>
+Signed-off-by: YuBiao Wang <YuBiao.Wang@amd.com>
+Reviewed-by: Lijo Lazar <lijo.lazar@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Recommendation: YES.** This should go into 7.3.y. The bug code is in
-this tree since v7.2, and the patch applies cleanly. A follow-up
-(c396c883a9a8e) depends on this one, so the two should travel together.
+# Should "drm/amdgpu: skip MGCG programming on a VF for gfx v12_1" go
+into 7.3.y?
 
-## Phase 1: Commit message
+**Recommendation: yes.** This is a fix for a regression that stable
+itself introduced in 7.3.6. In that release, upstream 67f7737a13de
+("drm/amdgpu: Add workaround to enable GCv12.1 MGCG") went into 7.3.y as
+733c0e0b755f4, a Stable-dep of 52a484f3ef5b. That workaround programs a
+register on every XCC each time the compute engine is brought up (driver
+init, resume and partition switch). It does this even on an SR-IOV VF,
+which does not own that register. This commit is the upstream fix
+(2d8a8ae67307, in v7.4-rc1). It is 7 lines, has no effect on bare metal
+or the host's own (PF) driver, and applies cleanly to v7.3.6.
 
-- **1.1 Subject.** `drm/amd/display:`, verb "Serialize". It adds locking
-  to a background worker that races with link detect.
-- **1.2 Tags.** SoB Fangzhi Zuo (AMD display developer), Reviewed-by
-  Harry Wentland (AMD DC maintainer), Tested-by Dan Wheeler (AMD display
-  QA), SoB Alex Deucher (amdgpu maintainer). There is no Reported-by,
-  Link, Fixes or Cc: stable.
-- **1.3 Body.** After an unplug/replug, the HDMI FRL status poll worker
-  runs at the same time as link detect. Both use DDC on the same link
-  and both may run FRL link training. The poll also reads link state
-  without `dc_lock`. The fix covers the whole link walk with
-  `mutex_trylock(&dm->dc_lock)`. If the lock is busy, the poll is
-  skipped until the next 200 ms cycle.
-- **1.4 Hidden fix?** It is an explicit race fix. Phase 2 shows it also
-  fixes a deadlock that the message does not mention.
+## Phase 1: commit message
+- **1.1 Subject:** drm/amdgpu (gfx_v12_1), verb "skip". It is a
+  correctness fix: stop touching PF-only registers from a VF.
+- **1.2 Tags:**
+  - Signed-off-by: Jane Jian, YuBiao Wang (author), Alex Deucher (amdgpu
+    maintainer).
+  - Reviewed-by: Lijo Lazar. He wrote the MGCG workaround this commit
+    corrects.
+  - No Reported-by, Tested-by, Link or Fixes tag.
+- **1.3 Body:** "MGCG registers are PF-only. Skip programming them under
+  SR-IOV." The bug is a VF reading and writing `RLC_CGTT_MGCG_OVERRIDE`,
+  a device-wide register that belongs to the PF. The message does not
+  describe a symptom.
+- **1.4 Hidden fix?** Yes. The message is short, but in effect it
+  corrects 67f7737a13de, which added `force=true` MGCG calls with no SR-
+  IOV guard.
 
-## Phase 2: Diff analysis
+## Phase 2: diff
+- **2.1 Scope:** one file, `gfx_v12_1.c`, +7/-4, in one function,
+  `gfx_v12_1_xcc_cp_resume()`. A surgical change.
+- **2.2 Before and after:** both calls to
+  `gfx_v12_1_xcc_update_medium_grain_clock_gating(..., force=true)`
+  (disable before CP init, enable after the ring tests) are now wrapped
+  in `if (!amdgpu_sriov_vf(adev))`.
+  - On bare metal and on the PF, behaviour is unchanged.
+  - On a VF, the calls are skipped.
+- **2.3 Bug category:** logic and hardware-ownership fix. With
+  `force=true`, the function ignores `cg_flags`. It does a read-modify-
+  write of `RLC_CGTT_MGCG_OVERRIDE` with no VF check. Every other clock-
+  gating path is already off on a VF:
+  `gfx_v12_1_set_clockgating_state()` returns 0 at once when
+  `amdgpu_sriov_vf()` is true (gfx_v12_1.c:3628). The fix brings the
+  forced path back in line with that.
+- **2.4 Quality:** obviously correct. Regression risk is minimal because
+  only the VF path changes, and it now matches what the VF already does
+  for clock gating everywhere else.
 
-- **2.1 Scope.** One file, `amdgpu_dm_connector.c`, +21/−14, all in
-  `hdmi_frl_status_polling_work()`. Most of the line count is re-
-  indentation.
-- **2.2 Before and after.**
-  - Before: for each HDMI link with a sink and an active FRL rate, the
-    worker calls `dc_link_frl_poll_status_flag()` with no lock. It takes
-    `dc_lock` only around `dc_link_detect(..., DETECT_REASON_RETRAIN)`.
-  - After: the whole loop, both the poll and the retrain, runs under
-    `dc_lock` taken with trylock. A failed retrain now prints
-    `DRM_ERROR`. The worker still requeues itself unconditionally.
-- **2.3 Bug mechanism.** This is a race, plus a deadlock I found in the
-  code.
-  - **What the unlocked poll does.** `hdmi_frl_poll_status_flag()`
-    (`dc/link/protocols/link_hdmi_frl.c:202`) is not read-only. It does
-    SCDC DDC reads and writes, including clearing the `FRL_START` and
-    `FLT_UPDATE` flags. It programs HPO training patterns through
-    `set_hdmi_training_pattern()` and PHY EQ through
-    `prog_eq_setting()`. It can also run
-    `hdmi_frl_perform_link_training_with_retries()` itself, at
-    `link_hdmi_frl.c:~299`. All of this ran with no lock, at the same
-    time as HPD detect, commits and flips, which all hold `dc_lock`.
-  - **Deadlock (my own finding, not in the message).** In this tree,
-    `amdgpu_dm_commit_streams()` takes `dc_lock` at `amdgpu_dm.c:4624`.
-    When no FRL stream remains, it calls
-    `cancel_delayed_work_sync(&dm->hdmi_frl_status_polling_work)` at
-    `amdgpu_dm.c:4644`, still holding the lock. The old worker blocks in
-    `mutex_lock(&dm->dc_lock)` when `link_update` is true. If the commit
-    holds the lock while the worker is waiting for it, the commit waits
-    for the worker and the worker waits for the lock. That is an AB-BA
-    deadlock. With trylock the worker never blocks, so it cannot happen.
-- **2.4 Quality.** The change is small and easy to check.
-  - **No new deadlock.** I checked `__cancel_work_sync()` in
-    `kernel/workqueue.c:4552-4571`. It disables the work during the
-    flush, so the worker's self-requeue after a failed trylock is
-    refused and the cancel finishes.
-  - **Lockdep.** Lockdep adds no dependency edges for trylock, so this
-    should not create a lockdep report.
-  - **Cost.** Commits and flips may now wait behind a poll or retrain.
-    The DDC reads are short, and the retrain was already done under
-    `dc_lock`.
+## Phase 3: git history
+- **3.1 Blame:** both changed call sites (lines 2820 and 2855) come from
+  733c0e0b755f4, the 7.3.y backport of 67f7737a13de.
+  - 67f7737a13de is not in v7.3, and neither is 733c0e0b755f4.
+  - 733c0e0b755f4 is in v7.3.6 but not in v7.3.5. The bug therefore
+    first shipped in 7.3.6.
+- **3.2 Fixes target:** there is no Fixes tag, but in substance the
+  target is 67f7737a13de. That commit added the forced calls to
+  cp_resume and the `force` parameter. Its 7.3.y copy is in this tree.
+- **3.3 File history:** v7.3..HEAD touched gfx_v12_1.c with
+  e5955de65bf1b, 733c0e0b755f4 and bb6638ff33836, all Stable-deps or
+  fixes. There is a sibling upstream fix, 11d96a7673f06 ("skip PF-only
+  programming on the VF"). It covers other registers, is not in this
+  tree and is not a prerequisite.
+- **3.4 Author:** YuBiao Wang (AMD) does regular SR-IOV/VFi work on gfx
+  12.1, for example 89749f1d9e077 and 2ff39b798b8c3.
+- **3.5 Dependencies:** none. The fix only uses `amdgpu_sriov_vf()` and
+  the 4-argument MGCG helper, and both exist in this tree.
 
-## Phase 3: Git history
+## Phase 4: mailing list
+- **4.1** `b4 dig` found a single revision, v1, posted 2026-09-24 as
+  <20260924070141.2150726-1-YuBiao.Wang@amd.com>. The applied version
+  matches it. The only reply is Lijo Lazar's Reviewed-by, on 2026-09-29.
+  There were no objections, NAKs or stable nominations.
+- **4.2** It went to amd-gfx, with Cc to Alex Deucher, Hawking Zhang,
+  Lijo Lazar and Jane Jian, which is the right set of maintainers.
+- **4.3** There is no bug report, Reported-by or Link.
+- **4.4** It is a standalone patch, not part of a series.
+- **4.5** A lore search shows the commit only in Dave Airlie's "drm for
+  7.4-rc1" pull. The 7.3.6 announcement and both 7.3.6 review postings
+  list the MGCG workaround, but none of them mentions this fix. No
+  stable discussion of it turned up.
 
-- **3.1 Origin.** The polling worker came with 5c9b8b27a8838 ("Tie FRL
-  support into amdgpu_dm", v7.2-rc1). The unlocked poll has been there
-  since then.
-- **3.2 Fixes tag.** None to follow. The bug comes from 5c9b8b27a8838,
-  which is in this tree.
-- **3.3 File history.**
-  - df94112ceebfb (frl_link_rate gate, v7.3-rc1) is in this tree, and
-    the patch context includes it.
-  - Mainline also has 11b7722b8ac69 (KUnit refactor that makes the
-    function non-static). It is not in this tree, but it only changes
-    the signature line, which is outside the patch context.
-  - The follow-up **c396c883a9a8e** ("Skip HDMI FRL status polling while
-    link is down", v7.4-rc1) fixes a DMCUB wedge on FRL hotplug. Its
-    message says "The check runs under dc_lock", so it is built on this
-    candidate.
-- **3.4 Author.** Fangzhi Zuo is the author of the FRL polling code and
-  its related fixes.
-- **3.5 Dependencies.** None. Upstream it is 3e6272b40c8f8, in v7.4-rc1.
-  `git apply --check` succeeds on v7.3.6.
+## Phase 5: semantic analysis
+- **5.1** The only function changed is `gfx_v12_1_xcc_cp_resume()`.
+- **5.2 Callers:**
+  - `gfx_v12_1_cp_resume()` (line 2899), called from hw_init and resume
+    (line 3136).
+  - The XCC instance resume path (line 4456), used when the compute
+    partition changes.
+  - So every VF driver load, resume and partition switch, on every XCC,
+    reaches the forced MGCG read-modify-write.
+- **5.3 Callees:** `RREG32_SOC15`/`WREG32_SOC15` call
+  `adev->gfx.rlc.reg_funcs`, which on a VF are the SR-IOV functions:
+  `amdgpu_sriov_rreg`/`amdgpu_sriov_wreg`. When indirect GC access is in
+  use, those go through `amdgpu_virt_rlcg_reg_rw()`, which for GC ≥ 12.1
+  calls `amdgpu_virt_rlcg_vfi_reg_rw()`.
+  - A rejected access there prints `dev_err` messages ("VFi invalid
+    address" or similar, plus a dump line).
+  - It can spin up to 100×10 µs per access.
+  - A failed read returns 0. The disable path then ORs in the override
+    masks, sees the value differ and issues a write, which also fails.
+- **5.4 Reachability:** any SR-IOV guest on GC 12.1 hits this during
+  normal init. No special trigger is needed.
+- **5.5 Similar patterns:** `set_clockgating_state` and the RLC resume
+  path already skip on a VF. Upstream fixed other PF-only accesses in
+  the sibling commit 11d96a7673f06.
 
-## Phase 4: Mailing list
+## Phase 6: this tree (v7.3.6)
+- **6.1** The buggy code is present, but only since 7.3.6.
+- **6.2** `git apply --check` is clean. `patch --dry-run` applies both
+  hunks at offsets of +384 and +396 lines. The surrounding KIQ code in
+  this tree differs from upstream, but the changed lines and their 3
+  lines of context are identical.
+- **6.3** No other fix for this is in the tree.
 
-- **4.1–4.5.** I could not find the thread.
-  - `b4 dig` failed: "Server returned an error" on every lookup.
-  - `lei q` subject searches on lore returned no matching message.
-  - So I found no review discussion, no stable nomination and no NAK.
-    The review and test tags are the only evidence of review.
+## Phase 7: subsystem
+- **7.1** AMDGPU GC 12.1 driver, under SR-IOV only. Peripheral in reach
+  (datacenter GPU virtualization), but these are production cloud
+  guests.
+- **7.2** Very active, with several gfx 12.1 Stable-deps already flowing
+  into 7.3.y.
 
-## Phase 5: Semantic analysis
+## Phase 8: impact and risk
+- **8.1 Who is affected:** SR-IOV guests on GC 12.1 parts running 7.3.6
+  or later.
+- **8.2 Trigger:** every driver load, resume and partition switch in the
+  guest. It is deterministic, not a race.
+- **8.3 Failure mode:** in a guest, these register accesses fail on
+  every bring-up.
+  - At minimum this means error lines in dmesg and polling delays.
+  - If the host's firewall does not block the write, a guest would be
+    changing a device-wide clock-gating setting that belongs to the host
+    driver. That is the ownership violation the commit message names.
+  - I did not confirm the exact hardware outcome. My severity estimate
+    is MEDIUM, and the decisive point is that this is a regression
+    introduced by stable.
+- **8.4 Risk and benefit:** the benefit is undoing a 7.3.6 regression
+  for VF users. The risk is very low: 7 lines, VF-only, matching the
+  existing VF policy.
 
-- **5.1 Function.** Only `hdmi_frl_status_polling_work()` changes.
-- **5.2 Scheduling.** `amdgpu_dm_commit_streams()` queues it every 200
-  ms while an FRL stream is active, and cancels it under `dc_lock`
-  (`amdgpu_dm.c:4639-4645`).
-- **5.3 Callees.** `dc_link_frl_poll_status_flag()` →
-  `hdmi_frl_poll_status_flag()` does DDC I/O, HW programming and link
-  training. `dc_link_detect()` does the retrain.
-- **5.4 Reachability.** Any system with an HDMI 2.1 FRL sink on
-  supported AMD hardware hits this. Plug, unplug and modeset are enough;
-  no special privilege is needed.
-- **5.5 Similar code.** The other `dc_lock` users in `amdgpu_dm.c` (boot
-  detect at line 2557, resume detect at line 2018, HPD) all hold the
-  lock around detect. The poll worker was the outlier.
+## Phase 9: synthesis
+**For:**
+- It fixes behaviour that stable itself introduced in 7.3.6, by
+  backporting 67f7737a13de as a Stable-dep. The fix is that commit's
+  upstream correction.
+- It is reviewed by the author of the workaround.
+- It is tiny, applies cleanly, has no dependencies, and leaves bare-
+  metal and PF behaviour alone.
 
-## Phase 6: Local tree
+**Against:**
+- There is no concrete crash report, and the message states no symptom.
 
-- **6.1 Code present?** Yes. The local function body
-  (`amdgpu_dm_connector.c:3164-3197`) matches the pre-image exactly.
-- **6.2 Apply.** It applies cleanly. The only difference is `static
-  void` versus `void`, and that line is outside the hunk. `DRM_ERROR` is
-  available here through `amdgpu.h` → `amdgpu_ring.h` → `drm_print.h`.
-- **6.3 Already fixed?** No. Neither this commit nor c396c883 is in
-  v7.3..HEAD.
+**Unresolved:**
+- Exactly how the hardware or host reacts when a VF accesses a PF-only
+  register.
 
-## Phase 7: Subsystem
+**Stable rules checklist:**
 
-- **7.1** amdgpu display (DRM driver). Importance: **IMPORTANT** (a
-  widely used GPU driver).
-- **7.2** Very active. FRL is new in 7.2 and 7.3 and is receiving a
-  stream of fixes.
+| # | Criterion | Result |
+|---|---|---|
+| 1 | Obviously correct and tested | PASS: trivial guard, reviewed
+upstream, in mainline since v7.4-rc1 |
+| 2 | Fixes a real bug | PASS: VF touches a PF-only register on every
+bring-up, introduced into 7.3.y by a Stable-dep |
+| 3 | Important issue | PASS, as a regression introduced by stable;
+standalone severity is moderate |
+| 4 | Small and contained | PASS: +7/-4 lines in one function |
+| 5 | No new features or APIs | PASS |
+| 6 | Applies to this tree | PASS: applies cleanly |
 
-## Phase 8: Impact and risk
-
-- **8.1 Who is affected.** AMD GPU users with an HDMI FRL (HDMI 2.1)
-  display.
-- **8.2 Trigger.** Hotplug or replug, or a modeset, while the poll is
-  running. It is timing-dependent but happens every 200 ms while FRL is
-  active.
-- **8.3 Severity.** Concurrent link training and PHY programming can
-  break FRL training, leaving a blank display after replug. The deadlock
-  would hang the atomic commit and the display stack. Severity is
-  **MEDIUM-HIGH**.
-- **8.4 Risk versus benefit.** Benefit is moderate to high. Risk is low:
-  one function, trylock with a skip-on-busy fallback, and it was tested
-  by AMD QA.
-
-## Phase 9: Synthesis
-
-- **For backporting:**
-  - It is a real race: unlocked HW programming and link training against
-    detect and modeset.
-  - The trylock also removes an AB-BA deadlock with
-    `cancel_delayed_work_sync()` under `dc_lock`.
-  - It is small, applies cleanly, and has the maintainer's review and QA
-    testing.
-  - It is the prerequisite for the follow-up DMCUB-wedge fix
-    c396c883a9a8e.
-- **Against:** no user report or lore thread was found, and the deadlock
-  is my own code analysis, not a reported failure.
-- **Stable rules:**
-
-| Rule | Result |
-|---|---|
-| 1. Obviously correct and tested | PASS (Tested-by, simple trylock
-pattern) |
-| 2. Fixes a real bug | PASS (unlocked training against detect) |
-| 3. Important issue | PASS (blank display, possible deadlock) |
-| 4. Small and contained | PASS (one function, +21/−14) |
-| 5. No new features or APIs | PASS |
-| 6. Applies to this tree | PASS (clean) |
-
-- **9.3 Exception category.** None applies.
-- **9.4 Decision:** YES. c396c883a9a8e should be queued together with
-  it.
+**Exception category:** none applies. It qualifies as an ordinary bug
+fix and as a fix for a regression that stable introduced.
 
 ## Verification
-
-- [Phase 1] I read the full message of upstream 3e6272b40c8f8 in linux-
-  next/master. The tags are as listed above.
-- [Phase 2] I read `hdmi_frl_poll_status_flag()`: it does DDC writes,
-  `set_hdmi_training_pattern`, `prog_eq_setting` and
-  `hdmi_frl_perform_link_training_with_retries()`, all with no lock.
-- [Phase 2] `amdgpu_dm.c:4624-4650` calls `cancel_delayed_work_sync()`
-  on the poll work while holding `dc_lock`. The old worker does
-  `mutex_lock(&dm->dc_lock)` (local lines 3187-3190).
-- [Phase 2] `kernel/workqueue.c:4552-4571`: `__cancel_work_sync` uses
-  `WORK_CANCEL_DISABLE` during the flush, so the self-requeue is
-  refused.
-- [Phase 3] `git describe --contains`: 5c9b8b27a8838 is in v7.2-rc1,
-  df94112ceebfb in v7.3-rc1, 3e6272b40c8f8 and c396c883a9a8e in
-  v7.4-rc1.
-- [Phase 3] `git log -L` on the function from v7.3 to the candidate
-  shows only 11b7722b8ac69 (KUnit refactor, signature only) and the
-  candidate.
-- [Phase 3] `git show c396c883a9a8e`: its message relies on the poll
-  running under `dc_lock`.
-- [Phase 4] `b4 dig` failed with "Server returned an error". `lei`
-  subject searches returned no matching message. UNVERIFIED: review
+- [Phase 1] Read the commit message of 2d8a8ae67307 in linux-
+  next/master. Tags: two SoBs plus the maintainer's SoB, and Lijo
+  Lazar's Reviewed-by. No Fixes, Reported-by or Link.
+- [Phase 2] Read the diff: two guarded calls in
+  `gfx_v12_1_xcc_cp_resume()`. Read the MGCG helper at gfx_v12_1.c:3496;
+  `force=true` bypasses the `cg_flags` check.
+- [Phase 2] Confirmed `gfx_v12_1_set_clockgating_state()` returns early
+  on a VF (gfx_v12_1.c:3628).
+- [Phase 3] `git describe HEAD` gives v7.3.6.
+- [Phase 3] `git blame` on lines 2820 and 2855 gives 733c0e0b755f4,
+  which carries "Upstream commit 67f7737a13de" and is a Stable-dep of
+  52a484f3ef5b.
+- [Phase 3] `git merge-base --is-ancestor`: 67f7737a13de is not in v7.3.
+  733c0e0b755f4 is not in v7.3.1 through v7.3.5, so it is new in 7.3.6.
+  2d8a8ae67307 is in v7.4-rc1.
+- [Phase 3] `git show 733c0e0b755f4`: it adds the forced calls in
+  cp_resume with no SR-IOV guard.
+- [Phase 3] Found 11d96a7673f06 (sibling VF fix). It is not in this tree
+  and not required.
+- [Phase 4] `b4 dig -a` found a single v1 patch. Read the `b4 dig -m`
+  thread: one reply, a Reviewed-by from Lijo Lazar, no stable
   discussion.
-- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check` of the
-  candidate succeeds.
-- [Phase 6] `DRM_ERROR` is reachable through `amdgpu.h` →
-  `amdgpu_ring.h` (`drm/drm_print.h`).
-- UNVERIFIED: no user or bug report; the deadlock is not observed in the
-  field. I did not build the patch; I only checked that it applies and
-  that its headers resolve.
+- [Phase 4] `lei` lore search: the fix appears only in the drm 7.4-rc1
+  pull. The 7.3.6 announcement and review postings list the MGCG
+  workaround.
+- [Phase 5] Callers: lines 2899/3136 (hw_init and resume) and 4456 (XCC
+  resume).
+- [Phase 5] Read `amdgpu_sriov_wreg`/`amdgpu_sriov_rreg` and
+  `amdgpu_virt_rlcg_vfi_reg_rw`: error logging on rejected access, a
+  100×10 µs poll, and 0 returned on a failed read.
+- [Phase 6] `git apply --check` is clean. `patch --dry-run` applies both
+  hunks with offsets only.
+- UNVERIFIED: the actual hardware or host response to a VF writing
+  `RLC_CGTT_MGCG_OVERRIDE` (silently dropped, VFi error, or a host-side
+  policy action), and whether this host uses indirect or direct GC
+  register access.
 
 **YES**
 
- .../display/amdgpu_dm/amdgpu_dm_connector.c   | 35 +++++++++++--------
- 1 file changed, 21 insertions(+), 14 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-index 646be46bae724..3782889d762aa 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-@@ -3183,26 +3183,33 @@ static void hdmi_frl_status_polling_work(struct work_struct *work)
- 	struct dc *dc = dm->dc;
- 	struct dc_link *dc_link;
- 	bool link_update = false;
-+	bool link_detected;
- 
--	for (int i = 0; i < MAX_LINKS; i++) {
--		dc_link = dc->links[i];
-+	/* Defer to the next cycle rather than block on a busy dc_lock. */
-+	if (mutex_trylock(&dm->dc_lock)) {
-+		for (int i = 0; i < MAX_LINKS; i++) {
-+			dc_link = dc->links[i];
- 
-+			if (!dc_link || !dc_link->local_sink)
-+				continue;
- 
--		if (!dc_link || !dc_link->local_sink)
--			continue;
--
--		if (!dc_is_hdmi_signal(dc_link->connector_signal))
--			continue;
-+			if (!dc_is_hdmi_signal(dc_link->connector_signal))
-+				continue;
- 
--		if (dc_link->frl_link_settings.frl_link_rate == 0)
--			continue;
-+			if (dc_link->frl_link_settings.frl_link_rate == 0)
-+				continue;
- 
--		link_update = dc_link_frl_poll_status_flag(dc_link);
--		if (link_update) {
--			mutex_lock(&dm->dc_lock);
--			dc_link_detect(dc_link, DETECT_REASON_RETRAIN);
--			mutex_unlock(&dm->dc_lock);
-+		link_update =
-+			dc_link_frl_poll_status_flag(dc_link);
-+			if (link_update) {
-+				link_detected =
-+					dc_link_detect(
-+						dc_link, DETECT_REASON_RETRAIN);
-+				if (!link_detected)
-+					DRM_ERROR("HDMI FRL retrain failed\n");
-+			}
+diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c b/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c
+index d10933d4de566..17b92a8316e66 100644
+--- a/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c
++++ b/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c
+@@ -2777,8 +2777,10 @@ static int gfx_v12_1_xcc_cp_resume(struct amdgpu_device *adev, uint16_t xcc_mask
+ 				return r;
  		}
-+		mutex_unlock(&dm->dc_lock);
+ 
+-		gfx_v12_1_xcc_update_medium_grain_clock_gating(adev, false,
+-							       xcc_id, true);
++		/* MGCG is device wide and owned by the PF */
++		if (!amdgpu_sriov_vf(adev))
++			gfx_v12_1_xcc_update_medium_grain_clock_gating(adev, false,
++								       xcc_id, true);
+ 		/* GFX CGCG and LS is disabled by rlc fw */
+ 		gfx_v12_1_xcc_enable_gui_idle_interrupt(adev, false, xcc_id);
+ 
+@@ -2812,8 +2814,9 @@ static int gfx_v12_1_xcc_cp_resume(struct amdgpu_device *adev, uint16_t xcc_mask
+ 			if (r)
+ 				return r;
+ 		}
+-		gfx_v12_1_xcc_update_medium_grain_clock_gating(adev, true,
+-							       xcc_id, true);
++		if (!amdgpu_sriov_vf(adev))
++			gfx_v12_1_xcc_update_medium_grain_clock_gating(adev, true,
++								       xcc_id, true);
  	}
  
- 	queue_delayed_work(dm->hdmi_frl_status_polling_wq,
+ 	return 0;
 -- 
 2.53.0
 
