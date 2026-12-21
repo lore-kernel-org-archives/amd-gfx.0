@@ -2,42 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10BD2611FDDA
-	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:34:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8E5A607F8C0
+	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:35:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i5fP9ThK
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GGKVkQI8
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A3C2310F8D1;
-	Mon, 21 Dec 2026 17:34:49 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A677310F8D1;
- Mon, 21 Dec 2026 17:34:43 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 62ED110F8D3;
+	Mon, 21 Dec 2026 17:35:20 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A550410F8D3;
+ Mon, 21 Dec 2026 17:35:14 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 73B8462507;
- Mon, 21 Dec 2026 17:34:42 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD3711F000D9;
- Mon, 21 Dec 2026 17:34:40 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 56DE041657;
+ Mon, 21 Dec 2026 17:35:14 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC2841F000DC;
+ Mon, 21 Dec 2026 17:35:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797874482;
- bh=6sRJAUQ/x9Pgxqd8fV41rVLEA8w+v+KrUdWXQGzAhLU=;
+ s=k20260515; t=1797874514;
+ bh=HPzonDbEgBxutrWw2VRTXibFKIWALsk6pEUUGtLMGH4=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=i5fP9ThK6UDilLm/uko5uleT3oMKkmRNk+1DXJPajZ4Z+OT/rsrMhX1FK4IQ/peQB
- spFy7vwco4tOPKIJBKwHSPJ/3QEb8qmtgtl+Kpht3p0FdFx8E35wjB8IZd5PPZyF8+
- n7nt140McYv0Xd5cuDZzhaCbJooV+RTs+OGdYKPJDhvyEzedV7MTpqRTyzzYGZvCkX
- 1upfPNOkg7cHmHkIMnwTC2v86v7n9p925oAunW9Wi+RQh9Tf+++1RGLgax3Xt/qiYs
- sddv6sQ1EexxBn/P9zPe86+Z2VKKDG1lN+nFTF/qV2TmFaCx9OoBrWoRUgowDhCxeB
- hNla+0dXLyzqw==
+ b=GGKVkQI8njAVYmEU1m/rQZ4YvtVipSwi4vO5ion8MQqRWQN4H690h0IKf1GAMIRFf
+ XRtpmP/DuuaO9EbeXGdN1jZ3slTtqvETqW1KB4FDYDuYf+Z0kQbfiUjYRR9MIhxk/r
+ PeaLoM2UHly2VHzdv4hEP5eip2dDYDRYn1D0+TL4XFsrcq055NWzsGe+MeQa3/51nn
+ HlSAIOZb61yDzOJj9i9v9XZSEIeOGw++YAYd29Wsfu8QFznvXwMvYBzq7QPgxaPxIi
+ 21uFR3jcbvzNXntfHmxKuOXNhnGBLsNa/6COK+u8WztwVe2QUJP/vM2LB3uSKDLBu4
+ 35iJ0j4FOxU2w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: David Belanger <david.belanger@amd.com>,
- Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
- Felix.Kuehling@amd.com, christian.koenig@amd.com, Xinhui.Pan@amd.com,
- airlied@gmail.com, daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
+Cc: Harry Wentland <harry.wentland@amd.com>, Alex Hung <alex.hung@amd.com>,
+ Sasha Levin <sashal@kernel.org>, sunpeng.li@amd.com,
+ Rodrigo.Siqueira@amd.com, alexander.deucher@amd.com,
+ christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
+ daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] drm/amdkfd: Disable gfxoff for CU occupancy
-Date: Mon, 21 Dec 2026 12:00:06 -0500
-Message-ID: <20261221171316.1184659-691-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amd/display: pull colorops into state when
+ recreating a plane
+Date: Mon, 21 Dec 2026 12:00:26 -0500
+Message-ID: <20261221171316.1184659-711-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -65,318 +67,460 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: David Belanger <david.belanger@amd.com>
+From: Harry Wentland <harry.wentland@amd.com>
 
-[ Upstream commit 2753320ced79623135c0cc37accbf68fc7cdad28 ]
+[ Upstream commit 20331505df9c7d8b29f2f9309231607a41a74120 ]
 
-Disable gfxoff while collecting CU occupancy data.
+[Why]
+When should_reset_plane() forces a plane's dc_plane_state to be
+recreated (e.g. on every ALLOW_MODESET commit on DCN < 3.2),
+fill_dc_plane_attributes() re-derives the plane's color pipeline from
+the DRM colorop states. The per-stage helpers look up each colorop
+with for_each_new_colorop_in_state(), which only iterates colorops
+attached to the current commit. If userspace didn't touch color in
+that commit the colorops are absent, so the fixed matrix (YUV->RGB),
+shaper, 3D LUT and regamma all silently fall back to bypass. This
+corrupts the plane's colors - e.g. an HDR P010 video losing its
+color-space conversion - until the pipeline happens to be re-committed.
 
-Reported-by: Alex Deucher <alexander.deucher@amd.com>
-Reviewed-by: Alex Deucher <alexander.deucher@amd.com>
-Signed-off-by: David Belanger <david.belanger@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+[How]
+When recreating a plane that has an active color_pipeline, call
+drm_atomic_add_affected_colorops() so the plane's colorops are pulled
+into the commit and the derivation sees the current pipeline instead
+of defaulting every stage to bypass. This mirrors what the core
+already does on a modeset via drm_atomic_add_affected_planes().
+
+Assisted-by: Copilot:claude-opus-4.8
+Signed-off-by: Harry Wentland <harry.wentland@amd.com>
+Reviewed-by: Alex Hung <alex.hung@amd.com>
+Link: https://patch.msgid.link/20260825153539.213495-1-harry.wentland@amd.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `2753320ced79` to the checked-out v7.3.6 tree.** Its KFD
-occupancy reader accesses live graphics registers without holding the
-graphics engine out of GFXOFF. A process can own a queue while the GPU
-has no waves in flight, so the existing queue-count check does not
-establish that the engine is awake. The AMDGPU maintainer identified
-this issue specifically for GFX11 and GFX12, both of which have
-occupancy callbacks in this checkout. The two-line fix applies and
-builds independently. [Local occupancy reader](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdkfd/kfd_process.c:281) · [Maintainer
-discussion](https://lore.kernel.org/amd-
-gfx/58a506b4-291d-4e69-9ddb-931e51ecb4ba@amd.com/)
+The plane-recreation path in this 7.3.6 tree drops an active AMD color
+pipeline whenever the commit does not already contain the colorops. The
+fix is a 13-line call to an existing helper and should be backported
+here.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-- **1.1 Record:** Subsystem `drm/amdkfd`. Action `Disable`. Hold the
-  graphics engine out of GFXOFF while collecting compute-unit occupancy.
-- **1.2 Record:** `Reported-by: Alex Deucher
-  <alexander.deucher@amd.com>`, `Reviewed-by: Alex Deucher
-  <alexander.deucher@amd.com>`, `Signed-off-by: David Belanger
-  <david.belanger@amd.com>`, `Signed-off-by: Alex Deucher
-  <alexander.deucher@amd.com>`. One person reported and reviewed the
-  issue. The commit has no `Fixes`, `Tested-by`, `Acked-by`, `Link`, or
-  `Cc` trailer.
-- **1.3 Record:** The body describes the power-management change in one
-  sentence. It gives no observed output, crash trace, reproducer,
-  affected version, or hardware test result. The earlier review supplies
-  the missing rationale about register access.
-- **1.4 Record:** This is a hardware-access correctness fix. The
-  existing sysfs operation needs a power-management request while it
-  samples the device. [Original submission and
-  review](https://lore.kernel.org/amd-
-  gfx/20260821142526.276153-2-david.belanger@amd.com/)
+**Step 1.1**
+Record: [drm/amd/display] [pull] When `should_reset_plane()` recreates a
+plane, pull that plane's colorops into the atomic commit so the color
+pipeline is reprogrammed from the current state.
 
-### Phase 2 — Diff
+**Step 1.2**
+Record: Tags present:
+- `Reviewed-by: Alex Hung <alex.hung@amd.com>`
+- `Signed-off-by: Harry Wentland <harry.wentland@amd.com>` (author; AMD
+  display color maintainer)
+- `Link: https://patch.msgid.link/20260825153539.213495-1-
+  harry.wentland@amd.com`
+- `Assisted-by: Copilot:claude-opus-4.8`
+- No `Fixes:`, no `Reported-by:`, no `Cc: stable@vger.kernel.org`, no
+  `Tested-by:`. Absence of `Fixes:` and `Cc: stable` is expected for
+  this review and is not a negative signal.
+- Single reviewer, the AMD color-pipeline developer. No syzbot report.
 
-- **2.1 Record:** One file, `drivers/gpu/drm/amd/amdkfd/kfd_process.c`,
-  with **2 additions and 0 deletions**. One hunk changes one function,
-  `kfd_get_cu_occupancy()`.
-- **2.2 Record:** Previously the function called `get_cu_occupancy`
-  directly. The patch calls `amdgpu_gfx_off_ctrl(adev, false)`
-  immediately before the callback and `amdgpu_gfx_off_ctrl(adev, true)`
-  immediately afterward. The missing-callback, zero-queue, and
-  allocation-failure exits all precede the pair. Queue matching and
-  arithmetic follow it.
-- **2.3 Record:** The bug is an unguarded hardware register transaction.
-  The callback selects queues and shader engines and reads live wave
-  counters. Its register-selection mutexes serialize access among
-  callers. The separate GFXOFF request controls whether firmware may
-  power down the engine during that access. [GFX11
-  callback](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gfx_v11.c:905) · [GFXOFF
-  documentation](/home/sasha/linux-
-  cve/Documentation/gpu/amdgpu/thermal.rst:115)
-- **2.4 Record:** The request and release are balanced, with no
-  intervening return. The helper checks `PP_GFXOFF_MASK`, protects its
-  request count with a mutex, and permits GFXOFF again only after the
-  last request is released. Its mutex is released before the occupancy
-  callback acquires the register locks. [Power-control
-  implementation](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c:926)
+**Step 1.3**
+Record: On a plane recreate, `fill_dc_plane_attributes()` rebuilds the
+DC color pipeline by looking up each colorop with
+`for_each_new_colorop_in_state()`. That iterator only sees colorops
+attached to the current commit. If userspace did not touch color, every
+stage is derived as bypass: the fixed YUV-to-RGB matrix, shaper, 3D LUT,
+and regamma. An HDR P010 plane loses its color-space conversion until
+some later commit happens to include the colorops. The stated trigger is
+`should_reset_plane()` returning true, including every `ALLOW_MODESET`
+commit on DCN older than 3.2. The fix calls
+`drm_atomic_add_affected_colorops()` so the derivation sees the current
+pipeline. No kernel version range is named. No stack trace.
 
-### Phase 3 — Git history
+**Step 1.4**
+Record: This is an explicit bug fix, not a disguised cleanup. The
+subject is "pull ... into state", and the body describes silent color
+corruption.
 
-- **3.1 Record:** `f2fa07b39faf` introduced the sysfs reader and its
-  unguarded callback. `43a4bc828c5b` supplied the GFX9 register
-  collector. The reader first appeared in the v5.10 development cycle.
-  Blame attributes the current call arguments to later occupancy
-  changes, `6ae9e1aba97e` and `e45b011d2c41`.
-- **3.2 Record:** There is no `Fixes:` target. Inspection of
-  `f2fa07b39faf` independently establishes the origin of the call, and
-  ancestry confirms it is in this checkout.
-- **3.3 Record:** Related changes updated occupancy calculations,
-  corrected GFX9.4.3 accounting, and moved the sample array to dynamic
-  allocation (`922f0e00017b`). The candidate was submitted as patch 2/2.
-  Patch 1 added GFX10/10.3 callbacks in separate files.
-- **3.4 Record:** David Belanger is a regular KFD contributor. His local
-  history includes the GFX12 KFD interface and queue-manager support.
-  `MAINTAINERS` lists Felix Kuehling for KFD and Alex Deucher as an
-  AMDGPU maintainer. [KFD entry](/home/sasha/linux-cve/MAINTAINERS:1217)
-  · [AMDGPU entry](/home/sasha/linux-cve/MAINTAINERS:22684)
-- **3.5 Record:** Patch 1, `940850827f70`, is absent from local `HEAD`.
-  Patch 2 uses only the existing common callback and an existing helper
-  already called elsewhere in `kfd_process.c`. Its standalone
-  application and build succeeded.
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing lists
+**Step 2.1**
+Record: One file, `drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c`,
++13/−0. One function modified: `dm_update_plane_state()`, in the
+enable/recreate branch, after `amdgpu_dm_plane_helper_check_state()` and
+before `dc_create_plane_state()`. Single-file surgical fix.
 
-- **4.1 Record:** `b4 dig` matched the exact patch ID. It found one
-  revision, v1. Alex Deucher reviewed the series. The three-message
-  submission thread contains no objection, requested revision, test
-  result, or stable nomination. [Submission
-  thread](https://lore.kernel.org/amd-
-  gfx/20260821142526.276153-2-david.belanger@amd.com/)
-- **4.2 Record:** The patch went to `amd-gfx@lists.freedesktop.org`,
-  with David Belanger and Alex Deucher copied. Deucher replied with his
-  review. Felix Kuehling was not individually listed among the original
-  recipients.
-- **4.3 Record:** In the earlier GFX11 review, Deucher identified the
-  need to disallow GFXOFF during MMIO and explicitly extended the
-  concern to GFX12. Belanger proposed protecting the common caller,
-  including GFX9. A GFX12 reviewer observed that active waves already
-  prevent GFXOFF. This was a code-review finding. I found no measured
-  bad sample, field failure, or count of affected users. [GFX11
-  discussion](https://lore.kernel.org/amd-
-  gfx/58a506b4-291d-4e69-9ddb-931e51ecb4ba@amd.com/) · [GFX12 reviewer
-  reply](https://lore.kernel.org/amd-gfx/MN6PR12MB859093D27307262B599885
-  93FBA62@MN6PR12MB8590.namprd12.prod.outlook.com/)
-- **4.4 Record:** Patch 1 ports occupancy support to GFX10/10.3. The
-  earlier discussion establishes a reason for patch 2 on the already-
-  supported backends, independently of that enablement. [Patch
-  1](https://lore.kernel.org/amd-
-  gfx/20260821142526.276153-1-david.belanger@amd.com/)
-- **4.5 Record:** Searches of the stable archive for occupancy and
-  GFXOFF returned no matching discussion. I found no stable-specific
-  objection or nomination.
+**Step 2.2**
+Record: Before, a plane that `should_reset_plane()` marked for
+recreation went straight to `dc_create_plane_state()` and
+`fill_dc_plane_attributes()` with whatever colorops userspace had put in
+that commit. After, if `new_plane_state->color_pipeline` is set, the
+driver first calls `drm_atomic_add_affected_colorops(state, plane)` and
+aborts the check on error. That is the normal atomic-check path for an
+already-enabled plane whose DC plane state is being rebuilt. Cursor
+planes never get a color pipeline (`dm_plane_init_colorops()` returns
+before creating one), so the new condition does not run for them.
 
-### Phase 5 — Code semantics
+**Step 2.3**
+Record: Logic/correctness fix. `drm_atomic_get_colorop_state()` (used by
+`drm_atomic_add_affected_colorops()`) duplicates the colorop's current
+state into the commit. The per-stage helpers in `amdgpu_dm_color.c` then
+find those states.
 
-- **5.1 Record:** `kfd_get_cu_occupancy()` is the only modified
-  function.
-- **5.2 Record:** Its sole direct caller is `kfd_procfs_stats_show()`,
-  the sysfs statistics read handler. The affected operation runs in the
-  reader’s process context. [Read dispatch](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/amdkfd/kfd_process.c:437)
-- **5.3 Record:** The helper allocates a sample array, invokes the
-  hardware callback, matches sampled doorbells to the process’s queues,
-  converts waves to occupied CUs, and frees the array. This tree
-  registers GFX9-family, GFX11, GFX12, and GFX12.1 implementations. They
-  select hardware registers and read `SPI_CSQ_WF_ACTIVE_STATUS` and per-
-  queue wave counts.
-- **5.4 Record:** Reading
-  `/sys/class/kfd/kfd/proc/<pid>/stats_<gpuid>/cu_occupancy` reaches the
-  callback when the device supplies it, the process has a queue, and
-  allocation succeeds. KFD creates the attribute with mode `0444`, so an
-  unprivileged reader with access to the sysfs path can invoke it.
-  [Attribute creation](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/amdkfd/kfd_process.c:577) · [File
-  mode](/home/sasha/linux-cve/drivers/gpu/drm/amd/amdkfd/kfd_priv.h:55)
-- **5.5 Record:** The local GFX11 register-dump path already uses the
-  same GFXOFF pair around compute-queue register accesses, including
-  `CP_HQD_PQ_DOORBELL_CONTROL`, which the occupancy backend also reads.
-  KFD uses the pair around address-watch programming as well. [GFX11
-  register dump](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c:6978) · [KFD address-watch
-  code](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/amdkfd/kfd_debug.c:448)
+Verified failure when the colorops are absent:
+- `__set_dm_plane_colorop_degamma()` returns `-EINVAL` when its colorop
+  is not in the commit, so `amdgpu_dm_plane_set_colorop_properties()`
+  returns before programming the matrix, multiplier, shaper, 3D LUT, or
+  blend.
+- `amdgpu_dm_update_plane_color_mgmt()` then falls through to
+  `amdgpu_dm_plane_set_color_properties()`. The public color-pipeline
+  build does not define `AMD_PRIVATE_COLOR` (no Makefile sets it), so
+  those legacy blobs stay empty and the stages stay bypassed. The atomic
+  check still returns success.
+- Earlier in the same function, a NULL plane CTM forces
+  `gamut_remap_matrix.enable_remap = false`.
+- `fill_plane_color_attributes()` returns immediately with
+  `COLOR_SPACE_SRGB` when the client has
+  `DRM_CLIENT_CAP_PLANE_COLOR_PIPELINE`, so the YUV encoding property is
+  not applied either.
+- The 3x4, multiplier, shaper, 3D LUT, and blend helpers themselves
+  treat a missing colorop state as bypass and return 0. Degamma fails
+  first, so they are not reached on a commit that contains no colorops.
+  The visible result is the same: the recreated plane is programmed
+  without the active pipeline.
 
-### Phase 6 — Local applicability
+The 3x4 matrix colorop is the YUV-to-RGB stage in
+`amdgpu_dm_build_default_pipeline()`.
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
-  `1a0388846138`. The Makefile agrees. The unguarded call is present at
-  [kfd_process.c:321](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/amdkfd/kfd_process.c:321).
-- **6.2 Record:** **Clean apply.** `git apply --check` passed against
-  the checkout. In a temporary checkout of the exact same `HEAD`, the
-  unchanged patch compiled to `kfd_process.o` with `CONFIG_DRM_AMDGPU=y`
-  and `CONFIG_HSA_AMD=y`.
-- **6.3 Record:** The local history includes GFX11 and GFX12 occupancy
-  support (`290e0be2abb7`, `fb1e65a80dd9`). Neither the common reader
-  nor those callbacks supplies an equivalent guard. There are device-
-  specific compute-idle workarounds, including one for older GFX11 MES
-  firmware, but they do not cover GFX12 or all GFX11 firmware. [Compute-
-  idle handling](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.c:751)
+**Step 2.4**
+Record: The fix is obviously correct and matches the existing core
+pattern. `drm_atomic_add_affected_planes()` already calls
+`drm_atomic_add_affected_colorops()` for a plane whose `color_pipeline`
+is set, and `drm_atomic_helper_check_modeset()` uses that on a real
+modeset. A second call is idempotent: `drm_atomic_get_colorop_state()`
+returns the state already in the commit. Errors are `-EDEADLK` or
+`-ENOMEM`; `amdgpu_dm_atomic_check()` returns them, and the DRM core
+restarts on `-EDEADLK`. The plane mutex is taken with the commit's
+acquire context, the same way the core helper does it. No new API, no
+data-structure change, no unrelated edits. Regression risk is low.
 
-### Phase 7 — Subsystem
+## Phase 3: Git history
 
-- **7.1 Record:** **IMPORTANT, driver-specific.** This affects the AMD
-  KFD compute driver and its userspace monitoring interface.
-  `CONFIG_HSA_AMD` depends on `DRM_AMDGPU`. [Kconfig](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/amdkfd/Kconfig:6)
-- **7.2 Record:** The subsystem is actively maintained. The latest 20
-  local AMDKFD commits include November fixes for queue handling,
-  process teardown, and GPU reset.
+**Step 3.1**
+Record: The recreate site (`fill_dc_plane_attributes()` after
+`needs_reset`) dates to 2018–2019 (`9e869063b002`, `f6ff2a08f49d`,
+`695af5f9a519`). The DCN &lt; 3.2 `allow_modeset` force-reset is from
+`70a1efac712c` (2019), retargeted to `IP_VERSION` in `ed342a2e78c4`
+(2023). The colorop programming that makes the bug reachable landed
+2025-11-26: `9ba25915efba` (colorop path in
+`amdgpu_dm_update_plane_color_mgmt()`) and `16e0f785b87fe` (3x4 matrix
+lookup via `for_each_new_colorop_in_state()`). Both are ancestors of
+this tree. The bug has been in the tree since the color pipeline was
+wired up, through v7.3.6 (2026-11-23).
 
-### Phase 8 — Impact and risk
+**Step 3.2**
+Record: No `Fixes:` tag. Not applicable. The introducing behavior is the
+combination of plane recreation (2018/2019) and colorop lookup that only
+sees colorops already in the commit (2025-11-26).
 
-- **8.1 Record:** The affected population is users reading per-process
-  occupancy on KFD devices with an occupancy callback and enabled
-  GFXOFF.
-- **8.2 Record:** The relevant condition is an existing queue and a
-  graphics engine eligible for power-down during sampling. KFD
-  increments `qpd->queue_count` when it adds a queue, independently of
-  the queue’s `is_active` flag. Thus the reader passes its early check
-  even for an idle queue. Trigger frequency is unmeasured. [Queue
-  accounting](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c:2307)
-- **8.3 Record:** **MEDIUM** for monitoring correctness. The verified
-  defect is that the reader samples live registers without establishing
-  the required power state. The resulting occupancy value cannot be
-  relied upon across that transition. The exact hardware response,
-  including any hang or reset, is unverified.
-- **8.4 Record:** **Moderate benefit, low regression risk.** The patch
-  covers every existing backend at one call site and respects other
-  callers’ power requests. The trade-off is that polling the statistic
-  can wake the graphics engine and delay its return to GFXOFF. The
-  ordinary re-enable delay in this tree is 100 ms. [Delay
-  definition](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c:42)
+**Step 3.3**
+Record: Recent `amdgpu_dm.c` history is unrelated display fixes (IPS,
+DVI EDID, runtime PM, self-refresh, backlight, lock leak). Related color
+commits already in this tree:
+- `6bf7969a145e` duplicates colorops only inside
+  `drm_atomic_helper_duplicate_state()` (suspend/resume). It does not
+  cover a normal atomic commit.
+- `6955d6bca053` adds colorops from `drm_atomic_add_affected_planes()`,
+  which the helper runs when the CRTC actually needs a modeset.
+- `88f8113ab118` (2026-09-03) restores `plane->color_mgmt_changed`
+  tracking so a colorop update itself is programmed. Its message says
+  gamescope night mode (shaper/3D LUT) was broken without that. It does
+  not pull untouched colorops in when the plane is recreated for another
+  reason.
 
-### Phase 9 — Synthesis
+`git log --grep='affected_colorops'` and `--grep='colorops'` on
+`amdgpu_dm.c` show no existing copy of this fix. Standalone patch: the
+message-id is `...-1-...` and the lore thread is a single patch, not
+`X/Y`.
 
-- **9.1 Record:** Evidence for backporting includes the maintainer’s
-  identification of the MMIO requirement, a reachable unguarded path in
-  this tree, an established local pattern for the same register, and
-  successful standalone application, compilation, and control-flow
-  testing. The costs are the power impact of polling and the absence of
-  hardware validation. Field incidence and the exact hardware symptom
-  remain unresolved.
-- **9.2 Record:** The six requested criteria are assessed below against
-  the [local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:7).
+**Step 3.4**
+Record: Harry Wentland is a long-standing AMD display contributor;
+recent commits in this tree include color and bounds fixes
+(`e4c3ab59021e`, `4f40873f8a41`, `1e453f7e776b`). Alex Hung, who
+reviewed, is the author of the colorop programming this fix depends on.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Balanced request, maintainer
-review, object build, and five mocked control-flow cases. Hardware
-behavior was not tested. |
-| Fixes a real user-facing bug | PASS | An existing readable sysfs
-statistic accesses live registers without the power guard identified in
-review. |
-| Important issue | PASS | Hardware-access correctness in a userspace
-monitoring interface, assessed at medium severity. |
-| Small and contained | PASS | Two added lines, one function, one file.
-|
-| No new feature or API | PASS | Uses an existing helper around an
-existing operation. |
-| Applies to the local tree | PASS | Exact upstream diff applies and
-compiles on v7.3.6. |
+**Step 3.5**
+Record: The only dependency is `drm_atomic_add_affected_colorops()`,
+exported from `drivers/gpu/drm/drm_atomic.c` and present in this tree.
+`new_plane_state->color_pipeline` exists on `struct drm_plane_state`. No
+earlier commit in a series is required. The patch applies at the
+existing `goto out` / `WARN_ON(dm_new_plane_state->dc_state)` site
+(local lines 5931–5935).
 
-- **9.3 Record:** No special exception is needed. This corrects power
-  sequencing for an existing hardware operation.
-- **9.4 Record:** Backport the two-line common-caller fix on its own.
-  The GFX10/10.3 enablement is unnecessary for this tree to benefit.
+## Phase 4: Mailing list
 
-### Verification
+**Step 4.1**
+Record: `b4 dig` needs a commit object, and this commit is not in the
+checkout. The message-id fetch of `https://lore.kernel.org/amd-
+gfx/20260825153539.213495-1-harry.wentland@amd.com/t.mbox.gz` is the
+original thread. Submitted 2026-08-25 as `[PATCH]` (one revision). Alex
+Hung replied 2026-08-26 with only `Reviewed-by: Alex Hung
+<alex.hung@amd.com>`. No NAK, no requested changes, no stable nomination
+in review. The posted diff matches the candidate exactly.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | A path-limited subject search located
-`2753320ced79623135c0cc37accbf68fc7cdad28`. `git show` confirmed its
-author, message, four trailers, and the supplied diff’s blob IDs. |
-| 2 | Examined the full hunk, its `--numstat`, the surrounding returns,
-and both sides of `amdgpu_gfx_do_off_ctrl()`. Confirmed one balanced
-pair around the hardware call. |
-| 3 | Ran line-limited blame, inspected the introducing commit, checked
-release ancestry, and inspected the GFX9 callback at v5.10-rc1. Path-
-limited file and author histories, the two series commits, and
-`MAINTAINERS` established provenance and roles. |
-| 4 | Ran `b4 dig` by commit, then with `-a`, `-w`, and `-m`. Read the
-three-message mbox and searched the earlier GFX11/GFX12 discussion.
-Direct archive page fetches failed, but the archive’s mbox interface
-returned the messages. Both the stable archive query and a stable-list-
-filtered search returned no matches. |
-| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source
-inspection for sysfs registration, permissions, callers, all four
-callback implementations, hardware register accesses, and sibling power
-guards. |
-| 6 | Checked `git describe`, Makefile version fields, ancestry, local
-file history, and the clean target file. `git apply --check` passed. The
-first isolated build lacked a SELinux host-tool header in the sparse
-checkout. After including the header, the build passed. `file`, `nm`,
-and `objdump` confirmed an x86-64 object with the disable and release
-calls surrounding the indirect callback. The original checkout’s target
-file has no diff. |
-| 7 | Read the KFD Kconfig dependencies and maintainer entries and
-inspected the latest 20 path-limited AMDKFD commits. |
-| 8 | Checked queue-count updates against `is_active`, the GFXOFF
-documentation, firmware-specific compute-idle handling, and the delay
-constant. A harness using the exact patched function passed five cases:
-absent callback, zero queues, allocation failure, a queued process with
-zero waves, and mixed waves with existing power requests. |
-| 9 | Compared the results with `Documentation/process/stable-kernel-
-rules.rst`. **Unverified:** hardware reproduction, actual erroneous
-values, field frequency, hangs, and resets. The decision rests on the
-verified register-access requirement. |
+**Step 4.2**
+Record: To/Cc on the submission is `amd-gfx@lists.freedesktop.org`. The
+reviewer is the AMD color-pipeline developer. No separate `b4 dig -w`
+result, because there is no local commit object.
+
+**Step 4.3**
+Record: No `Reported-by:` and no bugzilla/syzbot link. The failure mode
+is described by the author and matches the code. Real userspace is
+corroborated by `88f8113ab118` in this tree, which names gamescope
+shaper/3D LUT updates as a broken colorop path.
+
+**Step 4.4**
+Record: The thread contains only this patch. No companion patches.
+
+**Step 4.5**
+Record: A lore search of `stable` for "pull colorops into state" does
+not find this patch. Fuzzy hits are an older series, `drm/colorop: Keep
+colorop state consistent across atomic commits`, which is the
+suspend/resume duplication already in this tree as `6bf7969a145e`. No
+stable discussion says this fix was rejected.
+
+## Phase 5: Code semantic analysis
+
+**Step 5.1**
+Record: Modified function: `dm_update_plane_state()`. Callees that
+matter: `drm_atomic_add_affected_colorops()`,
+`fill_dc_plane_attributes()`, `amdgpu_dm_update_plane_color_mgmt()`,
+`amdgpu_dm_plane_set_colorop_properties()`, and the per-stage
+`__set_dm_plane_colorop_*()` helpers.
+
+**Step 5.2**
+Record: `dm_update_plane_state()` is static. Both call sites are in
+`amdgpu_dm_atomic_check()`: first with `enable=false` (remove), then
+`enable=true` (add). The new code is only in the enable branch.
+`amdgpu_dm_atomic_check()` is the amdgpu DM atomic-check hook, reached
+from `DRM_IOCTL_MODE_ATOMIC`.
+
+**Step 5.3**
+Record: `drm_atomic_add_affected_colorops()` walks every colorop owned
+by the plane and calls `drm_atomic_get_colorop_state()`, which
+duplicates `colorop->state` into the commit under the plane's modeset
+lock. `fill_dc_plane_attributes()` then calls
+`amdgpu_dm_update_plane_color_mgmt()`, which programs DC from those
+states.
+
+**Step 5.4**
+Record: Userspace atomic commits that recreate a plane with
+`color_pipeline` set reach this path. Color pipelines are created for
+non-cursor planes when `dce_version >= DCN_VERSION_3_0`
+(`dm_plane_init_colorops()`). `should_reset_plane()` returns true for
+every `state->allow_modeset` commit when `DCE_HWIP < IP_VERSION(3, 2,
+0)`, and also for modeset, scaling, rotation, format, zpos, blending,
+and adding or removing another plane on the CRTC. A true CRTC modeset
+already pulls colorops in via `drm_atomic_helper_check_modeset()` →
+`drm_atomic_add_affected_planes()`. The broken cases are the non-modeset
+recreates, including the DCN 3.0/3.1 `ALLOW_MODESET` hammer. Those ASICs
+are exactly the ones that both have a color pipeline and force a reset.
+DCN 3.2 and newer still hit it on scale, format, zpos, and overlay
+changes.
+
+**Step 5.5**
+Record: The same "add affected colorops when `color_pipeline` is set"
+pattern already exists in `drm_atomic_add_affected_planes()` and in
+`drm_atomic_helper_duplicate_state()`. No sibling driver bug was
+searched beyond amdgpu; Intel has its own color-pipeline code and this
+patch does not touch it.
+
+## Phase 6: This tree
+
+**Step 6.1**
+Record: `git describe HEAD` is `v7.3.6`; Makefile is `VERSION = 7`,
+`PATCHLEVEL = 3`, `SUBLEVEL = 6`. The buggy sequence is in
+`dm_update_plane_state()` at lines 5928–5950: `needs_reset` is required,
+then `fill_dc_plane_attributes()` runs with no
+`drm_atomic_add_affected_colorops()` call. The colorop helpers and
+`drm_atomic_add_affected_colorops()` are present. The bug was introduced
+when colorop programming landed (2025-11-26) on top of the older reset
+path.
+
+**Step 6.2**
+Record: Clean apply. The local lines around the insertion match the
+patch context (`amdgpu_dm_plane_helper_check_state()`, `goto out`,
+`WARN_ON(dm_new_plane_state->dc_state)`, `dc_create_plane_state()`).
+Only the line numbers differ (local ~5933 versus the submitted @@ 6337).
+
+**Step 6.3**
+Record: No commit in this tree adds `drm_atomic_add_affected_colorops()`
+inside `dm_update_plane_state()`. The suspend/resume and modeset paths
+do not cover this recreate path.
+
+## Phase 7: Subsystem
+
+**Step 7.1**
+Record: AMDGPU display (`drivers/gpu/drm/amd/display`). Criticality:
+IMPORTANT. It is a widely used GPU display driver, not core
+mm/scheduler, and the bug only fires when a color pipeline is selected.
+
+**Step 7.2**
+Record: Actively maintained. The last 20 commits on `amdgpu_dm.c` in
+this tree are 2026 fixes. The color-pipeline code itself is mature
+enough to be the default (not under `AMD_PRIVATE_COLOR`) and is used by
+gamescope.
+
+## Phase 8: Impact and risk
+
+**Step 8.1**
+Record: Driver-specific and config-specific. Affected users are AMD DCN
+3.0 and newer (RDNA2 and later, including Van Gogh / Steam Deck class
+parts, which are DCN 3.0.x and therefore both have a pipeline and take
+the `ALLOW_MODESET` reset) running userspace that set
+`DRM_CLIENT_CAP_PLANE_COLOR_PIPELINE` and selected a pipeline. Gamescope
+is a known user of these colorops in this kernel.
+
+**Step 8.2**
+Record: Trigger is a successful atomic commit that recreates the DC
+plane without including colorops. On DCN 3.0 and 3.1 that is every
+commit with `DRM_MODE_ATOMIC_ALLOW_MODESET`, which compositors set
+whenever a modeset is permitted. On all DCN 3.x it is also a scale,
+rotate, format, zpos, blend, or overlay change. An unprivileged local
+client that can issue atomic commits on the DRM device can trigger it.
+It is not a timing race.
+
+**Step 8.3**
+Record: Failure mode is silent wrong colors: HDR/P010 loses YUV-to-RGB,
+and shaper, 3D LUT, and regamma drop to bypass, while the ioctl
+succeeds. It stays wrong until a later commit includes the colorops.
+Severity: HIGH for color-managed scanout (persistent visual corruption),
+not a panic or a memory-safety bug.
+
+**Step 8.4**
+Record: Benefit is high for that population: the pipeline survives the
+plane recreates compositors already perform. Risk is low: 13 lines, one
+existing helper, error codes the atomic check already returns, no change
+when `color_pipeline` is NULL (DCN 2.x and cursors). Benefit outweighs
+risk.
+
+## Phase 9: Synthesis
+
+**Step 9.1**
+For: real, silent, persistent color corruption; reachable from normal
+atomic commits; gamescope already depends on this pipeline in 7.3; fix
+is tiny and matches core; reviewed by the color-pipeline author; helper
+and call site both exist here; clean context match; not already fixed.
+
+Against: no crash, CVE, or syzbot report; only clients that opted into
+the color pipeline; no `Tested-by`; no stable nomination on the list.
+Those do not outweigh a successful commit that programs bypass over an
+active HDR pipeline.
+
+Unresolved: no user bug report beyond the author's description and the
+gamescope note in `88f8113ab118`. The mechanism was confirmed in this
+tree's code, so that gap does not decide the verdict.
+
+**Step 9.2**
+1. Obviously correct and tested? PASS. The helper is the same one core
+   uses on modeset; Alex Hung reviewed; behavior follows directly from
+   `drm_atomic_get_colorop_state()` duplicating current state. No
+   separate `Tested-by`.
+2. Fixes a real bug that affects users? PASS. Recreate without colorops
+   programs bypass and returns success. Gamescope uses this pipeline.
+3. Important? PASS. Persistent wrong colors on HDR and color-managed
+   planes, including every `ALLOW_MODESET` commit on DCN 3.0/3.1. Not a
+   panic; it is user-visible display corruption on a path compositors
+   hit routinely.
+4. Small and contained? PASS. +13 lines, one function, one file.
+5. No new features or APIs? PASS. Calls an existing exported helper.
+6. Applies to this tree? PASS. Context matches v7.3.6; dependency is
+   already present.
+
+**Step 9.3**
+Record: No exception category. It is a correctness fix, not a device ID,
+quirk, DT update, build fix, or documentation change.
+
+**Step 9.4**
+Backport to this 7.3.6 tree. The bug is present, the fix is self-
+contained, and leaving it out keeps color-managed AMD planes wrong
+across ordinary atomic updates.
+
+## Verification
+
+- [Phase 1] Parsed subject and body from the candidate. Tags: Reviewed-
+  by Alex Hung, SOB Harry Wentland, Link to message-id
+  `20260825153539.213495-1`. No Fixes, Reported-by, or Cc stable.
+- [Phase 2] Diff is +13 in `dm_update_plane_state()`: call
+  `drm_atomic_add_affected_colorops()` when `color_pipeline` is set,
+  before `dc_create_plane_state()`.
+- [Phase 2] Read `amdgpu_dm_update_plane_color_mgmt()`,
+  `amdgpu_dm_plane_set_colorop_properties()`, and the per-stage helpers.
+  Missing degamma state returns `-EINVAL` and the legacy fallback leaves
+  CTM/shaper/3D LUT/blend bypassed. `fill_plane_color_attributes()`
+  forces `COLOR_SPACE_SRGB` when the plane color-pipeline cap is set.
+- [Phase 2] Read `drm_atomic_add_affected_colorops()` and
+  `drm_atomic_get_colorop_state()`: they duplicate the current colorop
+  state. `amdgpu_dm_atomic_check()` returns the error, including
+  `-EDEADLK`.
+- [Phase 3] `git blame` on the reset site, the DCN &lt; 3.2 check, the
+  3x4 lookup, and the colorop call in
+  `amdgpu_dm_update_plane_color_mgmt()`.
+- [Phase 3] `git log --oneline -20 -- amdgpu_dm.c` and `--grep` for
+  `affected_colorops` / `colorops`: this fix is not in the tree.
+  `6bf7969a145e` is suspend/resume only. `88f8113ab118` only tracks
+  colorop changes.
+- [Phase 3] `git show 6bf7969a145e`: colorop duplication is inside
+  `drm_atomic_helper_duplicate_state()` only.
+- [Phase 4] Fetched `https://lore.kernel.org/amd-
+  gfx/20260825153539.213495-1-harry.wentland@amd.com/t.mbox.gz`. Thread
+  is the patch plus Alex Hung's Reviewed-by on 2026-08-26. No NAK, no
+  v2, no Cc stable. `msgid.link` WebFetch returned 403; the lore mbox
+  succeeded. `b4 dig -c` was not run: the commit is not in this
+  checkout.
+- [Phase 4] Lore stable search for the subject does not list this patch.
+- [Phase 5] `dm_update_plane_state()` callers are the two sites in
+  `amdgpu_dm_atomic_check()` (lines 6312 and 6352). Color pipelines are
+  created for non-cursor planes on DCN &gt;= 3.0. `AMD_PRIVATE_COLOR` is
+  not set by any Makefile.
+- [Phase 6] `git describe HEAD` = `v7.3.6`. Insertion context at lines
+  5931–5935 matches the patch. `drm_atomic_add_affected_colorops` is
+  exported and is not called from `amdgpu_dm.c`.
+- [Phase 8] Failure mode verified in code: successful commit, color
+  stages left in bypass. Severity HIGH for color-managed scanout.
+- UNVERIFIED: No independent user report or `Tested-by` was found. The
+  gamescope connection is from the commit message of `88f8113ab118`,
+  which is in this tree, not from a runtime test here.
 
 **YES**
 
- drivers/gpu/drm/amd/amdkfd/kfd_process.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_process.c b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
-index 9ab990b0a91d1..7620ca3446c24 100644
---- a/drivers/gpu/drm/amd/amdkfd/kfd_process.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
-@@ -318,8 +318,10 @@ static int kfd_get_cu_occupancy(struct attribute *attr, char *buffer)
- 	 * XCCs in the partition.
- 	 * For PM4 queues, there is no cooperative dispatch so wave_cnt stay as it is.
- 	 */
-+	amdgpu_gfx_off_ctrl(dev->adev, false);
- 	dev->kfd2kgd->get_cu_occupancy(dev->adev, cu_occupancy,
- 			&max_waves_per_cu, ffs(dev->xcc_mask) - 1);
-+	amdgpu_gfx_off_ctrl(dev->adev, true);
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
+index 3ca3af44cd7f3..efd50296863e6 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
+@@ -6062,6 +6062,19 @@ static int dm_update_plane_state(struct dc *dc,
+ 		if (ret)
+ 			goto out;
  
- 	for (i = 0; i < AMDGPU_MAX_QUEUES; i++) {
- 		if (cu_occupancy[i].wave_cnt != 0 &&
++		/*
++		 * Recreating the plane re-derives its DC color pipeline from the
++		 * colorop states in this commit. Pull the plane's colorops in so
++		 * the derivation sees the current pipeline; otherwise every stage
++		 * silently defaults to bypass (dropping YUV->RGB, shaper, 3D LUT
++		 * and regamma) when userspace didn't touch color in this commit.
++		 */
++		if (new_plane_state->color_pipeline) {
++			ret = drm_atomic_add_affected_colorops(state, plane);
++			if (ret)
++				goto out;
++		}
++
+ 		WARN_ON(dm_new_plane_state->dc_state);
+ 
+ 		dc_new_plane_state = dc_create_plane_state(dc);
 -- 
 2.53.0
 
