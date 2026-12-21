@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EB3060D70EE
-	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:26:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 468B760D8ADF
+	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:27:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VgG9AKOp
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cjz8jYU2
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DF58610F871;
-	Mon, 21 Dec 2026 17:26:46 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D3A9910EE21;
+	Mon, 21 Dec 2026 17:26:58 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CA7A710F873;
- Mon, 21 Dec 2026 17:26:40 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 67D6110E9BE;
+ Mon, 21 Dec 2026 17:26:50 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 0775662251;
- Mon, 21 Dec 2026 17:26:40 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D2711F000DD;
- Mon, 21 Dec 2026 17:26:37 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id CD90062254;
+ Mon, 21 Dec 2026 17:26:49 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4FA31F000DC;
+ Mon, 21 Dec 2026 17:26:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797873999;
- bh=+oKZAfrXY+/pdyK1Rt0hKfNbEWqDfrwGyKvQFNKOTkM=;
+ s=k20260515; t=1797874009;
+ bh=aGb+8KatoC2+ix+6X36ToSsNbmYlX3vndJO2a0sH2zM=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=VgG9AKOpiPo9kQt8V/5QhvOI9IHu8Z5ODyhjRGJlgL1xqmCQ6jCEZRFuR3X5WzbQf
- KkZOT6m+LaYq6J36fSRUbbTvJ0b2D9MX1aox0xASevKK4N+UlD8loge9cBXJchrGLa
- bjIumtKSHkoIw8akJAzZ0OpRAn/GeggdUAq3tybnXNPHgLoBJPgfGE+CBdA5a12nay
- nKW8BqPDg4wqvQFNSAdA18Z7Pep7AEJrmxltfjNBFF5cbSEtq2C7vPWOElXdC1JNIq
- yxk7ECxAgcYY9H8XDzJJz9VYOP8wuZHMZ93o5LPPm7/606YY5XN3ZcYI2tZx4g6Hgm
- qGlunAUvXJl5A==
+ b=cjz8jYU2Uq3XL4Pynkl0yIT1OwolqJIqNXea+ldlsppeHW2VL9wW0hwoDtGv1ugqY
+ 5lN6fWSnEd4fgeDTSmjjaOSwmLPGFN2gOzFObPxRqbCMIjhbY0D2CyAsA153rxaiGV
+ zmmpSHdTbRqAC14QVtbhcHGRg7uZfZXRtDGKVIkpF/8681gaO1HdStg4PCcH6EDl2u
+ vtcdeoc151esm5p+toWuquDb1zteGoLP1mRAm5diLJ6Cu/J0vQP8QLV6XmnAjkbUsD
+ 4pnAX8B6BESzvcgHbAgjNOedkzM9L6MtCDnHFZuRC46IMqXeaB/UmBvaI0+iFGX3zr
+ mnwV+MuQrk5UQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Wayne Lin <Wayne.Lin@amd.com>, Tom Chung <chiahsuan.chung@amd.com>,
- Daniel Wheeler <daniel.wheeler@amd.com>,
+Cc: Charlene Liu <Charlene.Liu@amd.com>, Leo Chen <leo.chen@amd.com>,
+ Ray Wu <ray.wu@amd.com>, Dan Wheeler <daniel.wheeler@amd.com>,
  Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
  harry.wentland@amd.com, sunpeng.li@amd.com, Rodrigo.Siqueira@amd.com,
  christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
  daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Extend DMUB wait for DIG PHY
- programming commands
-Date: Mon, 21 Dec 2026 11:55:41 -0500
-Message-ID: <20261221171316.1184659-426-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Make sure streamclk gating is
+ off when enabling streamclk
+Date: Mon, 21 Dec 2026 11:55:45 -0500
+Message-ID: <20261221171316.1184659-430-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -64,348 +64,364 @@ Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Wayne Lin <Wayne.Lin@amd.com>
+From: Charlene Liu <Charlene.Liu@amd.com>
 
-[ Upstream commit e92d0314f31bd2bc3ab99138a8b5a3c4fef4c195 ]
+[ Upstream commit e9b1ca731a438edc3a2a474859a8d0631cdc9e37 ]
 
-[Why]
-DIG transmitter ENABLE and voltage/pre-emphasis VBIOS commands can
-take longer than the default inbox timeout after amdgpu reload, while
-DMCUB runs extended DPPHY polling before advancing INBOX1 RPTR.
+[Why & How]
+streamclk gating sequence update: disable streamclk gating when using
+streamclk
 
-[How]
-Extend the waiting time to 500ms
-
-Reviewed-by: Tom Chung <chiahsuan.chung@amd.com>
-Signed-off-by: Wayne Lin <Wayne.Lin@amd.com>
-Tested-by: Daniel Wheeler <daniel.wheeler@amd.com>
+Reviewed-by: Leo Chen <leo.chen@amd.com>
+Signed-off-by: Charlene Liu <Charlene.Liu@amd.com>
+Signed-off-by: Ray Wu <ray.wu@amd.com>
+Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The v7.3.6 tree still caps every DMUB inbox wait at 100 ms. After an
-amdgpu reload, DIG transmitter ENABLE and voltage/pre-emphasis commands
-can sit in that window while DMCUB finishes DPPHY polling and only then
-advances INBOX1 RPTR. The host gives up, and link programming continues
-before the PHY command has been consumed. Raising that ceiling to 500 ms
-is the fix that landed in 7.4.
+**Backport `e9b1ca731a43` to the checked-out v7.3.6 tree.** Its HDMI
+Fixed Rate Link (FRL) path enables the stream encoder without first
+ensuring that both HDMI stream-clock gates are disabled. DCN 4.2’s
+power-up callback handles only the root gate. The patch corrects both
+paths, applies unchanged, and both modified C files compile against this
+checkout. The evidence establishes a hardware programming error. A
+specific monitor failure or system hang remains unverified.
 
-## PHASE 1: COMMIT MESSAGE FORENSICS
+### Phase 1 — Commit message
 
-**Step 1.1:** Record: [drm/amd/display] [Extend] [DMUB wait for DIG PHY
-programming commands]. The verb is a timeout increase for a hardware
-sequence that overruns the current limit.
+| Step | Record |
+|---|---|
+| 1.1 | Record: The subsystem is `drm/amd/display`. The action is “Make
+sure,” meaning to enforce the clock-gating sequence when enabling the
+stream clock. |
+| 1.2 | Record: `Reviewed-by: Leo Chen <leo.chen@amd.com>`, `Signed-off-
+by: Charlene Liu <Charlene.Liu@amd.com>`, `Signed-off-by: Ray Wu
+<ray.wu@amd.com>`, `Tested-by: Dan Wheeler <daniel.wheeler@amd.com>`,
+`Signed-off-by: Alex Deucher <alexander.deucher@amd.com>`. These are all
+the trailers. |
+| 1.3 | Record: The author says gating must be disabled while using the
+stream clock. The message gives no affected version, observed symptom,
+trace, or reproducer. |
+| 1.4 | Record: This is a hardware sequencing fix despite the
+understated subject. The diff adds register writes on the active HDMI
+clock path. |
 
-**Step 1.2:** Record:
-- Reviewed-by: Tom Chung \<chiahsuan.chung@amd.com\> (AMD display)
-- Signed-off-by: Wayne Lin \<Wayne.Lin@amd.com\> (author)
-- Tested-by: Daniel Wheeler \<daniel.wheeler@amd.com\> (AMD display CI)
-- Signed-off-by: Alex Deucher \<alexander.deucher@amd.com\> (amdgpu
-  maintainer)
-- No Fixes:, Reported-by:, Cc: stable, or Link: tag. That absence is
-  expected for this review and is not a reason to reject the change.
+### Phase 2 — Diff
 
-**Step 1.3:** Record: After amdgpu reload, DIG transmitter ENABLE and
-voltage/pre-emphasis VBIOS commands outlast the default inbox timeout
-because DMCUB keeps polling DPPHY before it advances INBOX1 RPTR. The
-host wait expires while the firmware is still in that poll. The stated
-remedy is a 500 ms wait. No stack trace, oops, or kernel version range
-is given.
+| Step | Record |
+|---|---|
+| 2.1 | Record: `dcn35_dccg.c` +1/−0, `dcn42_dccg.c` +13/−1,
+`dcn42_dccg.h` +1/−1. Total +15/−2 across three files in the same driver
+component. |
+| 2.2 | Record: The shared `dccg35_set_hdmistreamclk()` previously
+selected the source immediately. It now calls
+`dccg35_set_hdmistreamclk_rcg(dccg, 0, false)` first. The DCN 4.2 hunk
+adds a callback and wires it into `dccg42_funcs`. The header declares
+it. `dccg42_init()` is only hunk context. |
+| 2.3 | Record: The polarity matters. Passing `false` to the shared
+helper writes **1** to both `HDMISTREAMCLK0_GATE_DISABLE` and
+`HDMISTREAMCLK0_ROOT_GATE_DISABLE`, forcing the clock on. In the new DCN
+4.2 callback, `clock_on=true` sets both bits. Power-down clears both
+when the existing optimization policy permits gating. The old callback
+wrote only the root bit. |
+| 2.4 | Record: The change uses existing register definitions and
+preserves the DCN 4.2 policy check. The main regression consideration is
+the unconditional call in the shared setter. It also forces both gates
+off when blanking selects `REFCLK`. The older DCN 3.5 callback still
+manages only the root bit, so the change warrants consideration for idle
+power on hardware sharing that setter. |
 
-**Step 1.4:** Record: This is a bug fix stated as a timeout extension.
-The failure is a real inbox timeout on a PHY programming command, not a
-cleanup.
+The helper, active setter, and old gating callback can be inspected
+together. [Gate-bit polarity](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/dccg/dcn35/dcn35_dccg.c:498) ·
+[Shared setter and old callback](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/dccg/dcn35/dcn35_dccg.c:1657)
 
-## PHASE 2: DIFF ANALYSIS
+### Phase 3 — Git history
 
-**Step 2.1:** Record: `drivers/gpu/drm/amd/display/dc/dc_dmub_srv.c`,
-one line changed (`MAX_WAIT_US` 100000 → 500000). No function body is
-edited. Scope is a single-file constant change. Every wait that uses the
-macro picks up the new ceiling: `dc_dmub_srv_wait_for_pending`,
-`dc_dmub_srv_wait_for_inbox0_ack`,
-`dc_dmub_srv_reg_cmd_list_queue_execute`,
-`dc_dmub_srv_fb_cmd_list_queue_execute`, and
-`dc_dmub_srv_wait_for_idle`.
+| Step | Record |
+|---|---|
+| 3.1 | Record: Blame traces the setter body and DCN 4.2’s root-only
+callback assignment to `d36771a03412`, which added FRL hardware
+programming and first appeared in v7.2. `5b7e4ad090f2` switched DCN 4.2
+to the shared DCN 3.5 setter in v7.3. |
+| 3.2 | Record: There is no `Fixes:` target. Ancestry checks
+independently place both commits in local `HEAD`. |
+| 3.3 | Record: `47c9c743ecc2` enabled HDMI stream root-clock
+optimization by default on DCN 4.2. `807d6345bc8e` ensured the upstream
+DTB clock was requested. Both are in this tree. Each addresses a
+different part of the sequence. |
+| 3.4 | Record: Charlene Liu authored the earlier source-selection and
+default-gating changes. Local `MAINTAINERS` lists Harry Wentland and Leo
+Li as AMD Display Core maintainers. |
+| 3.5 | Record: The helper, callback slot, register masks, and shared
+setter are present locally. File history and compilation identified no
+missing prerequisite or required companion patch. |
 
-**Step 2.2:** Record: Before, those waits poll at 1 µs steps and return
-`DMUB_STATUS_TIMEOUT` after 100 ms. After, the same loops return as soon
-as the inbox is idle, and they only declare timeout at 500 ms. The
-success path is unchanged. The slow-PHY path and the true-hang path wait
-longer.
+### Phase 4 — Mailing list
 
-**Step 2.3:** Record: Hardware timing workaround.
-`dmub_srv_wait_for_idle()` copies the hardware INBOX1 RPTR and treats
-the ring as idle only when it is empty. The commit says RPTR does not
-move until DPPHY polling finishes, so a 100 ms cap expires during a
-legitimate command. DIG ENABLE and
-`TRANSMITTER_CONTROL_SET_VOLTAGE_AND_PREEMPASIS` are submitted from
-`transmitter_control_dmcub()` and `transmitter_control_dmcub_v1_7()` in
-`command_table2.c` via `dc_wake_and_execute_dmub_cmd(...,
-DM_DMUB_WAIT_TYPE_WAIT)`.
+| Step | Record |
+|---|---|
+| 4.1 | Record: `b4 dig` encountered archive errors. I recovered the
+original message from a lore mirror and matched its Git patch ID to the
+commit. The AMD archive subject search returned one revision. The
+42-message thread contained no patch-specific objection or change
+request. [Original submission](https://www.mail-archive.com/amd-
+gfx@lists.freedesktop.org/msg150498.html) |
+| 4.2 | Record: The original headers show Ray Wu sent the patch to `amd-
+gfx` and copied both listed maintainers, reviewer Leo Chen, and tester
+Dan Wheeler. Wheeler reported testing the series on two APU and two
+discrete-GPU systems. His report includes HDMI configurations and FRL
+through adapters, without identifying a native DCN 4.2 reproduction.
+[Series test report](https://mail-archive.com/amd-
+gfx@lists.freedesktop.org/msg151054.html) |
+| 4.3 | Record: The commit and original submission contain no `Reported-
+by:` or bug-report link. I found no attributable user report, affected-
+user count, or reproduced symptom for this change. |
+| 4.4 | Record: This was patch 14 of 40 in an AMD Display Core batch.
+The adjacent submissions covered EDID tests and include cleanup. The
+local apply and compile checks establish that patch 14 stands alone
+here. [Series cover letter](https://mail-archive.com/amd-
+gfx@lists.freedesktop.org/msg150486.html) |
+| 4.5 | Record: The retrieved thread contains no stable nomination or
+objection. Direct stable-list searches returned access errors, and
+indexed searches found no separate stable discussion. The wider stable-
+list history remains unverified. |
 
-**Step 2.4:** Record: The change matches the stated cause and is the
-version AMD applied. It is not DIG-specific: the same ceiling covers
-every DMUB command. `dm_execute_dmub_cmd()` holds `adev->dm.dmub_lock`
-with `spinlock_irqsave` across `dc_dmub_srv_cmd_run()`, and the wait is
-a `udelay(1)` loop. A command that now runs 100–500 ms keeps that CPU’s
-interrupts off for the whole interval. That pattern already exists at
-100 ms. Commands that finish sooner still return immediately. A genuine
-hang is reported 400 ms later. `dc_dmub_srv_wait_for_idle()` logs at
-debug level and returns false; the DIG callers ignore that return and
-still return `BP_RESULT_OK`, so the driver continues either way. The
-difference is whether it continues before or after RPTR advances.
+### Phase 5 — Code semantics and reachability
 
-## PHASE 3: GIT HISTORY
+| Step | Record |
+|---|---|
+| 5.1 | Record: The modified function is `dccg35_set_hdmistreamclk()`.
+The added function is `dccg42_set_hdmistreamclk_root_clock_gating()`. |
+| 5.2 | Record: Four sites call the stream setter through the function
+table: `enable_link_hdmi_frl()`,
+`hdmi_frl_set_preferred_link_settings()`, `dcn401_program_pix_clk()`,
+and `dce110_blank_stream()`. DCN 4.2 reaches the gating callback through
+`dcn42_root_clock_control()` and `dcn35_hdmistream_root_clock_control()`
+during power transitions. |
+| 5.3 | Record: The setter programs the gate overrides, the `DTBCLK_P`
+source, then the HDMI stream enable/source register. The new callback
+writes the root and local overrides in `DCCG_GATE_DISABLE_CNTL6` and
+`DCCG_GATE_DISABLE_CNTL3`. |
+| 5.4 | Record: An authorized DRM atomic modeset can reach AMD’s commit
+tail, `dc_commit_streams()`, hardware context application, and
+`link_set_dpms_on()`. For an FRL stream, successful link training
+reaches the setter immediately before `hdmi_frl_enable()`. The APU
+pixel-clock path also explicitly requires this clock before VPG register
+access. [FRL enable sequence](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/link/link_dpms.c:2019) · [VPG clock
+requirement](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/dce/dce_clock_source.c:1117) |
+| 5.5 | Record: The alternate DCN 3.5 HDMI enable implementation already
+disables gating before selecting the source. Its DP stream-clock
+counterpart follows the same order. `dccg35_create()` selects the table
+containing the affected setter. [Sibling
+implementations](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/dccg/dcn35/dcn35_dccg.c:1188) ·
+[Active table selection](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/dccg/dcn35/dcn35_dccg.c:2802) |
 
-**Step 3.1:** Record: In this tree `MAX_WAIT_US` is still 100000,
-introduced as a macro by `443c30f243a3f` (“drm/amd/display: Add DMU
-crash recovery callback to DM”, author date 2026-01-08). That commit
-only renamed the existing literal `100000`. The 100 ms inbox wait dates
-from DMUB command support (`3a1627b07385a` and follow-ups), so the short
-timeout is already in v7.3.6.
+### Phase 6 — Local applicability
 
-**Step 3.2:** Record: No Fixes: tag. Not applicable.
+| Step | Record |
+|---|---|
+| 6.1 | Record: `git describe HEAD` returned `v7.3.6` at `1a0388846138`.
+This checkout contains the affected setter, the root-only DCN 4.2
+callback, and the enabled DCN 4.2 gating default. [DCN 4.2 callback
+table](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/dccg/dcn42/dcn42_dccg.c:313) ·
+[Driver default](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/resource/dcn42/dcn42_resource.c:770)
+|
+| 6.2 | Record: `git apply --check --verbose` passed for all three
+files. The only difference between the upstream parent and local `HEAD`
+in those files is an unrelated allocation expression in
+`dccg42_create()`. Both patched translation units compiled as x86-64
+kernel objects in a temporary directory. |
+| 6.3 | Record: The local source still omits both corrections. The
+previous DTB-clock request, source-order fix, and default-gating change
+do not program the missing local gate at stream enable. |
 
-**Step 3.3:** Record: Recent `dc_dmub_srv.c` history is unrelated
-display work (DMU recovery, LSDMA, compiler fixes). Nothing else in this
-file changes this timeout. The patch was sent as 21/34 in the weekly “DC
-Patches Aug 10 2026” series. The hunk does not depend on the other 33
-patches.
+### Phase 7 — Subsystem
 
-**Step 3.4:** Record: Wayne Lin is an AMD display developer and is on
-the series Cc list. `git log --author='Wayne Lin'` on this file in
-v7.3.6 shows no prior commits from him here. Tom Chung sent the series
-and is the Reviewed-by. Alex Deucher applied it.
+| Step | Record |
+|---|---|
+| 7.1 | Record: **IMPORTANT** — AMD Display Core clock generation. The
+shared setter serves the DCN 3.5, 3.5.1, 3.6, and 4.2 resource paths.
+The replacement gating callback is specific to DCN 4.2. |
+| 7.2 | Record: The subsystem is active. The 20 most recent local AMD
+display commits include DCN 4.2 bandwidth work, HDMI connector fixes,
+and display timing corrections. |
 
-**Step 3.5:** Record: No prerequisite commit. `MAX_WAIT_US`,
-`dmub_srv_wait_for_idle()`, and the DIG transmitter DMUB commands are
-all present. The patch applies on its own.
+### Phase 8 — Impact and risk
 
-## PHASE 4: MAILING LIST
+| Step | Record |
+|---|---|
+| 8.1 | Record: The affected population is users of AMD Display Core on
+the relevant hardware using HDMI FRL. The local build configuration
+disables `CONFIG_DRM_AMDGPU`, so object compilation was the extent of
+local testing. |
+| 8.2 | Record: The verified trigger is FRL stream setup or
+reconfiguration, including the successful-training path. Ordinary HDMI
+TMDS takes a separate branch. Userspace can reach the modeset path with
+DRM modesetting authority. The atomic ioctl enforces `DRM_MASTER`. Field
+frequency is unknown. [Signal dispatch](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/link/link_dpms.c:2266) · [Ioctl
+permission](/home/sasha/linux-cve/drivers/gpu/drm/drm_ioctl.c:714) |
+| 8.3 | Record: **MEDIUM** on verified evidence. The driver leaves
+gating permitted where the encoder and VPG programming sequence requires
+an available stream clock. Neither the submission nor the test report
+establishes a blank screen, hang, or crash. |
+| 8.4 | Record: The benefit outweighs the low, hardware-specific
+regression risk. The fix enforces the required clock state on a normal
+display path. The remaining uncertainty is idle-power behavior after
+`REFCLK` selection, particularly on generations retaining the root-only
+power-down callback. |
 
-**Step 4.1:** Record: Original submission is [PATCH 21/34] on amd-gfx,
-2026-08-05: https://lore.kernel.org/all/20260805063937.2145774-22-
-chiahsuan.chung@amd.com/ The cover letter calls it out as a fix (“Fixes
-on … DMUB DIG PHY wait”). The diff that was submitted is the same one-
-line change. No v2 and no NAK turned up. Dave Airlie’s “[git pull] drm
-for 7.4-rc1” (2026-10-22) lists this commit under Wayne Lin, so it is in
-mainline 7.4 and not in this 7.3.6 tree.
+### Phase 9 — Synthesis
 
-**Step 4.2:** Record: Sent to amd-gfx and Cc’d to Harry Wentland, Leo
-Li, Aurabindo Pillai, Roman Li, Wayne Lin, Tom Chung, Fangzhi Zuo,
-Daniel Wheeler, Ray Wu, Ivan Lipski, Alex Hung. Tom Chung reviewed it.
-Alex Deucher’s sign-off is on the applied commit.
+**9.1 Record:** Evidence for backporting includes the reachable
+register-sequencing error, DCN 4.2’s enabled gating default, an existing
+implementation with the same enable order, independent review, series
+testing, clean application, and successful object builds. The evidence
+against is limited to the shared setter’s wider power-management effect
+and the absence of an isolated hardware test. The exact field symptom,
+incidence, and power impact remain unknown.
 
-**Step 4.3:** Record: No bugzilla, syzbot, or user report is linked.
-Daniel Wheeler’s 2026-08-12 reply tested the whole 34-patch series on
-Ubuntu 26.04 / GNOME Wayland and added Tested-by for the series. That is
-series-level CI, not a published reproducer of this timeout.
+**9.2 Record:** The six requested criteria produce the following
+results. [Local stable-kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9)
 
-**Step 4.4:** Record: Bundled in a weekly DC patchbomb. The other
-patches are separate display fixes and features. This hunk stands alone.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Register polarity and sibling
+implementation agree. AMD tested the series, and both patched objects
+compile locally. |
+| Fixes a real bug affecting users | PASS | Normal FRL enable reaches
+the incomplete sequence before the stream encoder starts. |
+| Important issue | PASS | Supplying the required clock for active
+display hardware is a functional correctness requirement. Severity is
+medium on the available evidence. |
+| Small and contained | PASS | +15/−2 in two implementation files and
+one driver-private header. |
+| No new feature or public API | PASS | Uses existing registers and an
+existing callback slot. |
+| Applies to this tree | PASS | All three hunks apply unchanged to
+v7.3.6. |
 
-**Step 4.5:** Record: No stable-list discussion showed up in the lore
-search. Nobody nominated or rejected it for stable in the thread that
-was retrieved.
+**9.3 Record:** This qualifies as a hardware-specific clock-sequencing
+correction for supported hardware.
 
-## PHASE 5: CODE SEMANTIC ANALYSIS
+**9.4 Record:** The local driver requires the HDMI stream clock at the
+point where its active implementation leaves gating permitted.
+Correcting that sequence justifies the backport independently of any
+unverified failure report.
 
-**Step 5.1:** Record: The macro is used by
-`dc_dmub_srv_wait_for_pending`, `dc_dmub_srv_wait_for_inbox0_ack`,
-`dc_dmub_srv_reg_cmd_list_queue_execute`,
-`dc_dmub_srv_fb_cmd_list_queue_execute`, and
-`dc_dmub_srv_wait_for_idle`. The DIG path enters through
-`dc_dmub_srv_cmd_run` → `dc_dmub_srv_wait_for_idle`.
+### Verification
 
-**Step 5.2:** Record: `dc_wake_and_execute_dmub_cmd()` has on the order
-of a hundred call sites across link training, eDP, PSR/replay, ABM,
-clocks, and BIOS command tables. `command_table2.c` has six, including
-both DIG transmitter helpers. `dm_execute_dmub_cmd()` is the DM wrapper
-and takes `dmub_lock` with IRQs disabled for the whole submit-and-wait.
-This is process-context modeset and driver init, not a per-frame hot
-path. The long poll is described only after amdgpu reload.
-
-**Step 5.3:** Record: The wait calls `dmub_srv_update_inbox_status()`
-(reads hardware INBOX1 RPTR) and `udelay(1)` until `dmub_rb_empty()` or
-the timeout. On timeout, `dc_dmub_srv_handle_failure()` logs
-diagnostics. `enable_dmu_recovery` is never set in this tree, and
-`dm_helpers_dmu_timeout()` is an empty stub, so a timeout does not start
-GPU recovery here.
-
-**Step 5.4:** Record: Link encoder / BIOS transmitter control →
-`transmitter_control_v1_6` or `_v1_7` → `transmitter_control_dmcub*` →
-`dc_wake_and_execute_dmub_cmd` → `dm_execute_dmub_cmd` →
-`dc_dmub_srv_cmd_run_list` → `dc_dmub_srv_wait_for_idle` →
-`dmub_srv_wait_for_idle(MAX_WAIT_US)`. Reachable when the driver
-programs a DIG PHY, which happens on modeset and on driver load. The
-overrun itself is specified for the reload case. Reload is privileged.
-The resulting failure is a broken display, not a privilege boundary.
-
-**Step 5.5:** Record: DCN 3.5, 3.6, 4.2, and 4.2b set
-`debug.disable_timeout = true`, so those ASICs already spin until the
-inbox drains and do not depend on this ceiling. Every other DCN that
-leaves the flag false uses the 100 ms cap, including the parts that
-still ship the default.
-
-## PHASE 6: THIS TREE
-
-**Step 6.1:** Record: `git describe HEAD` is v7.3.6 (`VERSION = 7`,
-`PATCHLEVEL = 3`, `SUBLEVEL = 6`, tagged 2026-11-23). `MAX_WAIT_US` is
-100000 at `drivers/gpu/drm/amd/display/dc/dc_dmub_srv.c:44`. The DIG
-DMUB command path in `command_table2.c` is present. The bug is in this
-tree.
-
-**Step 6.2:** Record: The patch context (`DC_LOGGER`, `GPINT_RETRY_NUM
-20`, then the macro) matches this file. Expected to apply cleanly; the
-only skew is the line number (44 here versus 41 in the upstream diff).
-
-**Step 6.3:** Record: No other commit in this tree changes `MAX_WAIT_US`
-to 500000 or otherwise lengthens the DIG inbox wait. `git log -S
-MAX_WAIT_US` on this file only finds the macro introduction.
-
-## PHASE 7: SUBSYSTEM
-
-**Step 7.1:** Record: AMD DRM display (DC / DMUB). Criticality is
-IMPORTANT: it is the display path for AMD GPUs, not core mm/scheduler,
-and it affects every AMD GPU user whose DCN still uses the timeout.
-
-**Step 7.2:** Record: `dc_dmub_srv.c` is actively changing in this tree
-(DMU recovery, LSDMA, warning fixes). The 100 ms limit is older than
-that churn.
-
-## PHASE 8: IMPACT AND RISK
-
-**Step 8.1:** Record: Driver-specific. AMD GPUs whose DC debug struct
-does not set `disable_timeout`. DCN 3.5/3.6/4.2/4.2b already wait
-without this cap.
-
-**Step 8.2:** Record: Trigger is amdgpu reload, while DMCUB is in
-extended DPPHY polling. That is driver re-init, not a steady-state
-frame. An unprivileged user does not reload amdgpu. Once the driver is
-reloading, the bad wait runs inside ordinary PHY enable.
-
-**Step 8.3:** Record: The host stops waiting before INBOX1 RPTR moves,
-logs a debug “No reply for DMUB command”, and the transmitter helper
-still returns success. Later link programming runs while the PHY command
-is still outstanding. Failure mode is a display that does not come up
-cleanly after reload. Severity HIGH for that display path. It is not an
-oops, deadlock, or memory-safety bug in this tree, because recovery-on-
-timeout is a stub.
-
-**Step 8.4:** Record: Benefit is high for the reload case: the driver
-waits out the firmware poll (up to 500 ms) instead of racing it. Risk is
-low-to-medium. One constant, early return on success, but the worst-case
-IRQ-disabled hold of `dmub_lock` grows from 100 ms to 500 ms for every
-DMUB command that actually runs that long, including unrelated hangs.
-Fast commands are unaffected. The tradeoff is the one upstream accepted.
-
-## PHASE 9: SYNTHESIS
-
-**Step 9.1:** For: the short timeout is real and still in v7.3.6; the
-DIG command path uses it; RPTR is the hardware read pointer; the fix is
-one line and matches the lore patch; display CI tested the series; Tom
-Chung reviewed it; Alex Deucher applied it; it is in the 7.4-rc1 drm
-pull; it applies cleanly here. Against: no user report; the ceiling is
-global rather than DIG-only; the wait holds a spinlock with IRQs off;
-the DIG helper ignores the timeout return; some newer DCN ASICs already
-disable the timeout. Unresolved: no public reproducer beyond the commit
-text, and no measurement of how often the poll exceeds 100 ms.
-
-**Step 9.2:**
-1. Obviously correct and tested? PASS. One constant, same loop, series
-   Tested-by on Ubuntu 26.04. The IRQ-off stretch is the existing
-   mechanism with a longer bound.
-2. Fixes a real bug that affects users? PASS. Reload can time out a PHY
-   command before the firmware consumes it, and the driver proceeds.
-3. Important? PASS. Hardware timing failure on display bring-up.
-   Severity HIGH for the display, not a panic.
-4. Small and contained? PASS. 1 line, one file.
-5. No new features or APIs? PASS.
-6. Applies to this tree? PASS. The macro and call path are here; context
-   matches.
-
-**Step 9.3:** Record: Hardware timing workaround for DMCUB DPPHY
-programming. Same class as a device-specific delay fix.
-
-**Step 9.4:** Backport it to v7.3.6. The 100 ms cap is what this tree
-runs, the DIG inbox path is here, and 500 ms is the bound that lets the
-host see INBOX1 RPTR move before it continues. The extra wait happens
-only when the firmware is still busy or actually hung.
-
-Verification:
-- [Phase 1] Parsed subject and tags from the supplied commit message:
-  Reviewed-by Tom Chung, Tested-by Daniel Wheeler, SOB Wayne Lin and
-  Alex Deucher. No Fixes, Reported-by, or Cc stable.
-- [Phase 2] Diff is one line: `MAX_WAIT_US` 100000 → 500000 in
-  `dc_dmub_srv.c`. Confirmed the five call sites in that file.
-- [Phase 2] `dmub_srv_wait_for_idle()` polls until the inbox ring is
-  empty or `timeout_us` elapses (`dmub_srv.c` around 1157–1180). RPTR is
-  the hardware pointer via `get_inbox1_rptr` in
-  `dmub_srv_update_inbox_status()`.
-- [Phase 2] DIG ENABLE and voltage/pre-emphasis go through
-  `transmitter_control_dmcub` / `transmitter_control_dmcub_v1_7`
-  (`command_table2.c`) with `DM_DMUB_WAIT_TYPE_WAIT`. Both ignore the
-  bool return and the v1.6/v1.7 callers return `BP_RESULT_OK`.
-- [Phase 2] `dm_execute_dmub_cmd()` holds
-  `spinlock_irqsave(&adev->dm.dmub_lock)` around the wait
-  (`amdgpu_dm_dmub.c`).
-- [Phase 3] `git blame` line 44: macro added by `443c30f243a3f`. `git
-  show` of that commit shows it replaced literal `100000` with
-  `MAX_WAIT_US`.
-- [Phase 3] `git log --author='Wayne Lin'` on the touched files in this
-  tree returned no commits.
-- [Phase 4] `b4 dig` was not used: the commit object is not in this
-  checkout, so there is no local SHA. Lore raw fetch found the patch at
-  https://lore.kernel.org/all/20260805063937.2145774-22-
-  chiahsuan.chung@amd.com/ and the same diff.
-- [Phase 4] Cover letter https://lore.kernel.org/all/20260805063937.2145
-  774-1-chiahsuan.chung@amd.com/ lists it as a DIG PHY wait fix inside a
-  34-patch series.
-- [Phase 4] Daniel Wheeler Tested-by reply, 2026-08-12, covers the whole
-  series on Ubuntu 26.04 GNOME Wayland.
-- [Phase 4] Dave Airlie’s 7.4-rc1 pull lists “drm/amd/display: Extend
-  DMUB wait for DIG PHY programming commands”. No NAK and no stable
-  discussion found.
-- [Phase 5] `dc_wake_and_execute_dmub_cmd(` appears across link, BIOS,
-  PSR, ABM, and clock callers. `enable_dmu_recovery` has no assignment
-  in this tree. `dm_helpers_dmu_timeout()` is a stub.
-- [Phase 5] `disable_timeout = true` only in `dcn35`, `dcn36`, `dcn42`,
-  and `dcn42b` resource files.
-- [Phase 6] `git describe HEAD` → v7.3.6. Makefile
-  `VERSION/PATCHLEVEL/SUBLEVEL` = 7.3.6. Local `MAX_WAIT_US` is 100000.
-  No later timeout fix in `git log -S MAX_WAIT_US --
-  drivers/gpu/drm/amd/display/dc/dc_dmub_srv.c`.
-- [Phase 8] Failure mode taken from the wait/return path above: debug
-  timeout, then the driver continues before RPTR advances. Not a panic
-  in this tree.
-- UNVERIFIED: No public bug report or measurement of how often the DPPHY
-  poll exceeds 100 ms. Not verified that GPU reset, rather than module
-  reload, takes the same extended-poll path.
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the exact upstream commit by path-limited subject search.
+Read the full Git message and trailers. |
+| 2 | Inspected `git show --patch`, `--numstat`, both callback bodies,
+and the register-field definitions. Confirmed polarity, ordering, file
+counts, and unconditional `REFCLK` behavior. |
+| 3 | Ran line-range blame, path-limited file and author histories,
+related-subject searches, and `merge-base --is-ancestor` against release
+tags and `HEAD`. Read the introducing and intermediate commits. |
+| 4 | Ran `b4 dig -c`, `-a`, and `-w`. After archive errors, retrieved
+the original raw email and full thread from a mirror. `git patch-id
+--stable` matched `a2ac7508bac0` for the email and commit. Checked
+recipients, revision search, all thread replies, and Wheeler’s test
+report. Stable-specific archive searches remained inconclusive. |
+| 5 | Used Git and source searches because semcode was unavailable.
+Traced function tables, direct callers, modeset dispatch, FRL training,
+blanking, power control, and sibling enable implementations. |
+| 6 | Checked the version, Makefile, ancestry, file contents, and
+upstream-parent diff. Dry-applied the original Git diff, compiled
+temporary patched copies with Kbuild, and confirmed the new callback
+symbol with `nm`. The checkout’s driver files were unchanged. |
+| 7 | Checked `MAINTAINERS`, resource constructors, active function
+tables, and the 20-entry subsystem history. |
+| 8 | Checked FRL capability and signal dispatch, ioctl permissions,
+local configuration, and the `REFCLK` caller. User-visible failure,
+incidence, native DCN 4.2 test coverage, and measured idle power remain
+**unverified**. |
+| 9 | Compared the verified code, applicability, and testing evidence
+with the checkout’s stable-kernel rules. |
 
 **YES**
 
- drivers/gpu/drm/amd/display/dc/dc_dmub_srv.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../gpu/drm/amd/display/dc/dccg/dcn35/dcn35_dccg.c |  1 +
+ .../gpu/drm/amd/display/dc/dccg/dcn42/dcn42_dccg.c | 14 +++++++++++++-
+ .../gpu/drm/amd/display/dc/dccg/dcn42/dcn42_dccg.h |  2 +-
+ 3 files changed, 15 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/display/dc/dc_dmub_srv.c b/drivers/gpu/drm/amd/display/dc/dc_dmub_srv.c
-index 47fa3d4265e08..c65513867be75 100644
---- a/drivers/gpu/drm/amd/display/dc/dc_dmub_srv.c
-+++ b/drivers/gpu/drm/amd/display/dc/dc_dmub_srv.c
-@@ -41,7 +41,7 @@
- #define DC_LOGGER CTX->logger
- #define GPINT_RETRY_NUM 20
+diff --git a/drivers/gpu/drm/amd/display/dc/dccg/dcn35/dcn35_dccg.c b/drivers/gpu/drm/amd/display/dc/dccg/dcn35/dcn35_dccg.c
+index 71903a6c63a0d..4fbd40b518cd6 100644
+--- a/drivers/gpu/drm/amd/display/dc/dccg/dcn35/dcn35_dccg.c
++++ b/drivers/gpu/drm/amd/display/dc/dccg/dcn35/dcn35_dccg.c
+@@ -1661,6 +1661,7 @@ void dccg35_set_hdmistreamclk(
+ {
+ 	struct dcn_dccg *dccg_dcn = TO_DCN_DCCG(dccg);
  
--#define MAX_WAIT_US 100000
-+#define MAX_WAIT_US 500000
++	dccg35_set_hdmistreamclk_rcg(dccg, 0, false);
+ 	/* set the dtbclk_p source */
+ 	dccg35_set_dtbclk_p_src(dccg, src, otg_inst);
  
- static void dc_dmub_srv_construct(struct dc_dmub_srv *dc_srv, struct dc *dc,
- 				  struct dmub_srv *dmub)
+diff --git a/drivers/gpu/drm/amd/display/dc/dccg/dcn42/dcn42_dccg.c b/drivers/gpu/drm/amd/display/dc/dccg/dcn42/dcn42_dccg.c
+index c2fa7fd56acf7..2f498daf8f2b6 100644
+--- a/drivers/gpu/drm/amd/display/dc/dccg/dcn42/dcn42_dccg.c
++++ b/drivers/gpu/drm/amd/display/dc/dccg/dcn42/dcn42_dccg.c
+@@ -308,13 +308,25 @@ static void dccg42_init(struct dccg *dccg)
+ 		}
+ 	}
+ }
++void dccg42_set_hdmistreamclk_root_clock_gating(struct dccg *dccg, bool enable)
++{
++	struct dcn_dccg *dccg_dcn = TO_DCN_DCCG(dccg);
++
++	if (!dccg->ctx->dc->debug.root_clock_optimization.bits.hdmistream && !enable) {
++		DC_LOG_DEBUG("%s: HDMISTREAMCLK0_ROOT_GATE DISABLE = 0 bypassed", __func__);
++		return;
++	}
++	REG_UPDATE(DCCG_GATE_DISABLE_CNTL6, HDMISTREAMCLK0_ROOT_GATE_DISABLE, enable ? 1 : 0);
++	REG_UPDATE(DCCG_GATE_DISABLE_CNTL3, HDMISTREAMCLK0_GATE_DISABLE, enable ? 1 : 0);
+ 
++	DC_LOG_DEBUG("%s: HDMISTREAMCLK0_ROOT_GATE_DISABLE = %d\n", __func__, enable ? 1 : 0);
++}
+ 
+ static const struct dccg_funcs dccg42_funcs = {
+ 	.enable_hdmicharclk = dccg401_enable_hdmicharclk,
+ 	.disable_hdmicharclk = dccg42_disable_hdmicharclk,
+ 	.set_hdmistreamclk = dccg35_set_hdmistreamclk,
+-	.set_hdmistreamclk_root_clock_gating = dccg35_set_hdmistreamclk_root_clock_gating,
++	.set_hdmistreamclk_root_clock_gating = dccg42_set_hdmistreamclk_root_clock_gating,
+ 	.update_dpp_dto = dccg35_update_dpp_dto,
+ 	.dpp_root_clock_control = dccg35_dpp_root_clock_control,
+ 	.get_dccg_ref_freq = dccg401_get_dccg_ref_freq,
+diff --git a/drivers/gpu/drm/amd/display/dc/dccg/dcn42/dcn42_dccg.h b/drivers/gpu/drm/amd/display/dc/dccg/dcn42/dcn42_dccg.h
+index ebd3cec1a9779..198dc7a6c71eb 100644
+--- a/drivers/gpu/drm/amd/display/dc/dccg/dcn42/dcn42_dccg.h
++++ b/drivers/gpu/drm/amd/display/dc/dccg/dcn42/dcn42_dccg.h
+@@ -262,7 +262,7 @@ void dccg42_set_pixel_rate_div(
+ 		enum pixel_rate_div unused);
+ 
+ void dccg42_trigger_dio_fifo_resync(struct dccg *dccg);
+-
++void dccg42_set_hdmistreamclk_root_clock_gating(struct dccg *dccg, bool enable);
+ struct dccg *dccg42_create(
+ 	struct dc_context *ctx,
+ 	const struct dccg_registers *regs,
 -- 
 2.53.0
 
