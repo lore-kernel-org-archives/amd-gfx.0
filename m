@@ -2,43 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B57426188325
-	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:46:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EF77618928D
+	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:46:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G+4hVdVb
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UokfQMZn
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4E2AD10F949;
-	Mon, 21 Dec 2026 17:46:14 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 296A210F94B;
+	Mon, 21 Dec 2026 17:46:18 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0B8F310F949;
- Mon, 21 Dec 2026 17:46:08 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9FBB610F947;
+ Mon, 21 Dec 2026 17:46:11 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 7385B6228C;
- Mon, 21 Dec 2026 17:46:07 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 031DC1F008B5;
- Mon, 21 Dec 2026 17:46:05 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 14B04611A2;
+ Mon, 21 Dec 2026 17:46:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34C111F000D9;
+ Mon, 21 Dec 2026 17:46:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797875167;
- bh=dgUL5vFJarkF3CYg4r5ypZKHvmw/i1iBNVfUT4DgjsE=;
+ s=k20260515; t=1797875170;
+ bh=gc5BGuA1nm57GpxaGWsk2NNiz13A53d5/u7d4E19olo=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=G+4hVdVbDVvS1CWTQtl08FIwanAHArtGcBvIUtRk+VKFPMIngUHcHfVIsnOaH8zJj
- E6NBP9XJdMm7q9oquXG5fDdT6/vRoJigONyqIyI2X9E0cQOM3xMDB+lrHxntqn644X
- XjfRb8oMPGETsQAj3qCFugzo3LkUkyROX+fHTzSuc4M53lsujAIyjlhZ33YZ4xXVDl
- hlCes0G34La6SkILna9uByiAZ56jH/o3LHkfkqgGZzMmWpBTnifMLs448cM0+pWFEF
- mZJbAt588aP9XYaZJeKfCxjuAqKopizn0k7O7DsSsfBW0RovKPtIq+8tNsoYSudACc
- MwrSIMFx4ym0Q==
+ b=UokfQMZnGtPSplIclpk2l1eRbiNSURAbO5zejnnSZgWFBnayyScBmibOIYkR6vevQ
+ kCY/lWHgNpIaINdwhc8tCtEtzCuxY8ARgCve1o37n6oM/h0pWxX1OanZaNKVF7FmYg
+ rsPPZZstwUWJVWpLbOipvhy7lP9qKL1Wrye5DJGM1eciF/wCa1bjQSkG95xGoDegNy
+ 597muwLd35CV1q38G1pEKBXGMnnHFCRDmjemTikyHT7nhWwkVk8886ry7n1d7C6cRo
+ +q6FUuWu/Vk45j/3fZG1axCGvHYbQLss9sRfb2dlAMTx19Mo9yNrDEzi6Zolhb0jnN
+ aH3VMNRdaNkhg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Mario Limonciello <mario.limonciello@amd.com>,
+Cc: Fangzhi Zuo <jerry.zuo@amd.com>, Harry Wentland <harry.wentland@amd.com>,
+ Dan Wheeler <daniel.wheeler@amd.com>,
  Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
- christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
- daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] drm/radeon: restore eDP panel power sequencer
- on Apple DCE3.2 iMacs
-Date: Mon, 21 Dec 2026 12:06:33 -0500
-Message-ID: <20261221171316.1184659-1078-sashal@kernel.org>
+ sunpeng.li@amd.com, Rodrigo.Siqueira@amd.com, christian.koenig@amd.com,
+ Xinhui.Pan@amd.com, airlied@gmail.com, daniel@ffwll.ch,
+ amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Serialize HDMI FRL status
+ polling against link detect
+Date: Mon, 21 Dec 2026 12:06:35 -0500
+Message-ID: <20261221171316.1184659-1080-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -66,408 +68,291 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Mario Limonciello <mario.limonciello@amd.com>
+From: Fangzhi Zuo <jerry.zuo@amd.com>
 
-[ Upstream commit 1b7f848c1d9ddf639e7f2c7163fae594909fc04f ]
+[ Upstream commit 3e6272b40c8f8bd7ac1dffeefa950787369d5ff9 ]
 
-The Apple iMac10,1 and iMac11,2 (RV730/DCE3.2) drive their internal eDP
-panel through an LVTMA power sequencer whose enable bit (PWRSEQ_EN in
-LVTMA_PWRSEQ_CNTL) is programmed exactly once, by EFI at cold boot.
-Apple's minimal ATOM tables never touch it afterwards, so any GPU
-re-initialisation - S3 resume or a GPU-lockup reset - clears PWRSEQ_EN
-and the panel comes back dark while the rest of the GPU resumes fine.
+[WHY]
+The HDMI FRL status polling work can run concurrently with link detect
+after an unplug/replug. Both paths access the same link through DDC and may
+perform FRL link training, while the polling path also reads link state
+without holding dc_lock.
 
-The driver never programs this register itself; on every other radeon
-board the platform firmware maintains it across a re-POST, which is why
-this only bites the Apple machines. Re-assert PWRSEQ_EN in the eDP
-DPMS-on path when it is found cleared; the hardware then runs the
-DIGON->DE->VARY_BL->BLON power-on sequence on its own. Both failure
-paths pass through here, as radeon_gpu_reset() restores the modeset
-state via radeon_resume_kms(), so a single site covers resume and reset.
+[HOW]
+Use mutex_trylock() to serialize the complete link walk, FRL status
+polling, and retraining sequence with dc_lock. If the lock is busy,
+defer the background poll to the next 200ms cycle instead of blocking
+an active detect, modeset, or flip.
 
-The write is gated to Apple parts and to exactly DCE3.2 (ASIC_IS_DCE32
-is >= RV730, so DCE4+ must be excluded - Apple also shipped DCE5, e.g.
-the 2011 MacBook Pro, where the register lives at a different offset).
-It is skipped when the sequencer is already enabled, so lit panels,
-DCE4+ boards and non-Apple boards are untouched. DCE3.2 places the
-register 0x18 above the documented R600 offset.
-
-Only iMac11,2 is verified on hardware; iMac10,1 shares the same RV730
-design and Apple EFI behaviour.
-
-Closes: https://gitlab.freedesktop.org/drm/amd/-/issues/5719
-Acked-by: Alex Deucher <alexander.deucher@amd.com>
-Link: https://patch.msgid.link/20260914022002.2005150-1-mario.limonciello@amd.com
-Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
+Signed-off-by: Fangzhi Zuo <jerry.zuo@amd.com>
+Reviewed-by: Harry Wentland <harry.wentland@amd.com>
+Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `1b7f848c1d9d` to the checked-out v7.3.6 tree.** An iMac11,2
-owner isolated the dark display after resume to one register. A second
-owner confirmed that the exact patch worked on another RV730-equipped
-iMac. The affected source file in v7.3.6 is byte-for-byte identical to
-the patch’s preimage, and the patched file compiles against this
-checkout. [Hardware
-report](https://gitlab.freedesktop.org/drm/amd/-/issues/5719) ·
-[Independent patch test](https://gitlab.freedesktop.org/drm/amd/-
-/work_items/5719#note_3659697)
+**Recommendation: YES.** This should go into 7.3.y. The bug code is in
+this tree since v7.2, and the patch applies cleanly. A follow-up
+(c396c883a9a8e) depends on this one, so the two should travel together.
 
-## Phase 1 — Commit message
+## Phase 1: Commit message
 
-- **1.1 Record:** Subsystem `drm/radeon`, action `restore`. The intent
-  is to power the built-in display back on after GPU reinitialization
-  clears the Apple-programmed panel sequencer.
-- **1.2 Record:** The complete trailers are `Closes:
-  https://gitlab.freedesktop.org/drm/amd/-/issues/5719`, `Acked-by: Alex
-  Deucher <alexander.deucher@amd.com>`, `Link: https://patch.msgid.link/
-  20260914022002.2005150-1-mario.limonciello@amd.com`, `Signed-off-by:
-  Mario Limonciello <mario.limonciello@amd.com>`, and `Signed-off-by:
-  Alex Deucher <alexander.deucher@amd.com>`. There are no `Fixes`,
-  `Reported-by`, `Tested-by`, `Reviewed-by`, or `Cc` trailers. The
-  hardware test is documented in the issue.
-- **1.3 Record:** The author attributes the failure to Apple EFI
-  initializing the sequencer at cold boot and the ATOM firmware leaving
-  it disabled after S3 resume or GPU reset. The user sees a dark
-  internal panel even though the machine resumes. The message names
-  iMac10,1 and iMac11,2, identifies only iMac11,2 as hardware-verified,
-  and gives no first affected kernel release. It contains no crash
-  trace. [Original submission](https://patch.msgid.link/20260914022002.2
-  005150-1-mario.limonciello@amd.com)
-- **1.4 Record:** This is an explicit hardware bug fix. It restores a
-  display users could use before suspend.
+- **1.1 Subject.** `drm/amd/display:`, verb "Serialize". It adds locking
+  to a background worker that races with link detect.
+- **1.2 Tags.** SoB Fangzhi Zuo (AMD display developer), Reviewed-by
+  Harry Wentland (AMD DC maintainer), Tested-by Dan Wheeler (AMD display
+  QA), SoB Alex Deucher (amdgpu maintainer). There is no Reported-by,
+  Link, Fixes or Cc: stable.
+- **1.3 Body.** After an unplug/replug, the HDMI FRL status poll worker
+  runs at the same time as link detect. Both use DDC on the same link
+  and both may run FRL link training. The poll also reads link state
+  without `dc_lock`. The fix covers the whole link walk with
+  `mutex_trylock(&dm->dc_lock)`. If the lock is busy, the poll is
+  skipped until the next 200 ms cycle.
+- **1.4 Hidden fix?** It is an explicit race fix. Phase 2 shows it also
+  fixes a deadlock that the message does not mention.
 
-## Phase 2 — Diff
+## Phase 2: Diff analysis
 
-- **2.1 Record:** One file,
-  `drivers/gpu/drm/radeon/atombios_encoders.c`, changes by **+36/−0**
-  across two hunks. The patch adds
-  `radeon_atom_apple_edp_pwrseq_restore()` and calls it from
-  `radeon_atom_encoder_dpms_dig()`. The first hunk’s context names
-  `radeon_atom_encoder_dpms_avivo()` because the new helper follows it.
-  The AVIVO function body is unchanged. [Patch](https://www.mail-
-  archive.com/amd-gfx@lists.freedesktop.org/msg151228.html)
-- **2.2 Record:** Hunk 1 adds the Apple subsystem-vendor and display-
-  generation checks, reads `0x7b0c`, and writes `0x00010201` if
-  `PWRSEQ_EN` is clear. Hunk 2 places that operation in digital-encoder
-  DPMS-on, after any DP link training and immediately before the
-  existing LCD backlight operation. Previously the driver went straight
-  to the backlight operation. [Local power-on path](/home/sasha/linux-
-  cve/drivers/gpu/drm/radeon/atombios_encoders.c:1698)
-- **2.3 Record:** The bug is missing hardware-state restoration. The
-  existing eDP power helper exits before programming hardware on pre-
-  DCE4 chips. The new value combines `PWRSEQ_EN`, `SYNCEN_OVRD`, and
-  `DIGON`, matching the value measured on the lit iMac11,2. [Existing
-  eDP helper](/home/sasha/linux-
-  cve/drivers/gpu/drm/radeon/atombios_encoders.c:1383) · [Register
-  definitions](/home/sasha/linux-
-  cve/drivers/gpu/drm/radeon/r500_reg.h:708)
-- **2.4 Record:** Two details bound the regression risk. First, the read
-  tests the enable bit, but the write supplies a **complete register
-  value**. Other writable settings could be cleared on a board with
-  different firmware defaults. Second, the call tests the encoder’s LCD
-  capability. It has no current-connector eDP check or iMac model check.
-  The Apple and ASIC guards execute before any register access, and an
-  enabled sequencer receives no write. [ASIC
-  predicates](/home/sasha/linux-
-  cve/drivers/gpu/drm/radeon/radeon.h:2628) · [LCD capability
-  mask](/home/sasha/linux-cve/drivers/gpu/drm/radeon/atombios.h:3109)
+- **2.1 Scope.** One file, `amdgpu_dm_connector.c`, +21/−14, all in
+  `hdmi_frl_status_polling_work()`. Most of the line count is re-
+  indentation.
+- **2.2 Before and after.**
+  - Before: for each HDMI link with a sink and an active FRL rate, the
+    worker calls `dc_link_frl_poll_status_flag()` with no lock. It takes
+    `dc_lock` only around `dc_link_detect(..., DETECT_REASON_RETRAIN)`.
+  - After: the whole loop, both the poll and the retrain, runs under
+    `dc_lock` taken with trylock. A failed retrain now prints
+    `DRM_ERROR`. The worker still requeues itself unconditionally.
+- **2.3 Bug mechanism.** This is a race, plus a deadlock I found in the
+  code.
+  - **What the unlocked poll does.** `hdmi_frl_poll_status_flag()`
+    (`dc/link/protocols/link_hdmi_frl.c:202`) is not read-only. It does
+    SCDC DDC reads and writes, including clearing the `FRL_START` and
+    `FLT_UPDATE` flags. It programs HPO training patterns through
+    `set_hdmi_training_pattern()` and PHY EQ through
+    `prog_eq_setting()`. It can also run
+    `hdmi_frl_perform_link_training_with_retries()` itself, at
+    `link_hdmi_frl.c:~299`. All of this ran with no lock, at the same
+    time as HPD detect, commits and flips, which all hold `dc_lock`.
+  - **Deadlock (my own finding, not in the message).** In this tree,
+    `amdgpu_dm_commit_streams()` takes `dc_lock` at `amdgpu_dm.c:4624`.
+    When no FRL stream remains, it calls
+    `cancel_delayed_work_sync(&dm->hdmi_frl_status_polling_work)` at
+    `amdgpu_dm.c:4644`, still holding the lock. The old worker blocks in
+    `mutex_lock(&dm->dc_lock)` when `link_update` is true. If the commit
+    holds the lock while the worker is waiting for it, the commit waits
+    for the worker and the worker waits for the lock. That is an AB-BA
+    deadlock. With trylock the worker never blocks, so it cannot happen.
+- **2.4 Quality.** The change is small and easy to check.
+  - **No new deadlock.** I checked `__cancel_work_sync()` in
+    `kernel/workqueue.c:4552-4571`. It disables the work during the
+    flush, so the worker's self-requeue after a failed trylock is
+    refused and the cancel finishes.
+  - **Lockdep.** Lockdep adds no dependency edges for trylock, so this
+    should not create a lockdep report.
+  - **Cost.** Commits and flips may now wait behind a poll or retrain.
+    The DDC reads are short, and the retrain was already done under
+    `dc_lock`.
 
-## Phase 3 — Git history
+## Phase 3: Git history
 
-- **3.1 Record:** Blame attributes the existing eDP block to
-  `3f03ced88087`, a file move present by v3.2. The current LCD/backlight
-  branch comes from `ae93580ee59c`, first present in v4.3. Those commits
-  date the code around the omission. Neither establishes the first
-  release affected by the firmware behavior.
-- **3.2 Record:** There is no `Fixes:` target to investigate.
-- **3.3 Record:** `564d8a2cf3ab` and `05eacc198c68` address encoder
-  routing for single-display iMac10,1 and iMac11,2 systems.
-  `275c3332585b` handles the neighboring DCE3.1 iMac11,1 case. Those
-  changes explain nearby Apple-specific code and address different
-  hardware operations. [Local encoder-routing quirk](/home/sasha/linux-
-  cve/drivers/gpu/drm/radeon/atombios_encoders.c:2126)
-- **3.4 Record:** Mario Limonciello has prior Radeon fixes in local
-  history, including VFCT handling and a Radeon HD 5430 fix. Alex
-  Deucher, who acknowledged this patch, is listed as a Radeon DRM
-  maintainer. [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:22684)
-- **3.5 Record:** The function-name history search also found
-  `4281f46ef839`, an earlier backlight-level restore. The candidate uses
-  existing register definitions, MMIO accessors, and ASIC predicates. I
-  found no prerequisite patch or follow-up correction to this file
-  through the upstream revision inspected.
+- **3.1 Origin.** The polling worker came with 5c9b8b27a8838 ("Tie FRL
+  support into amdgpu_dm", v7.2-rc1). The unlocked poll has been there
+  since then.
+- **3.2 Fixes tag.** None to follow. The bug comes from 5c9b8b27a8838,
+  which is in this tree.
+- **3.3 File history.**
+  - df94112ceebfb (frl_link_rate gate, v7.3-rc1) is in this tree, and
+    the patch context includes it.
+  - Mainline also has 11b7722b8ac69 (KUnit refactor that makes the
+    function non-static). It is not in this tree, but it only changes
+    the signature line, which is outside the patch context.
+  - The follow-up **c396c883a9a8e** ("Skip HDMI FRL status polling while
+    link is down", v7.4-rc1) fixes a DMCUB wedge on FRL hotplug. Its
+    message says "The check runs under dc_lock", so it is built on this
+    candidate.
+- **3.4 Author.** Fangzhi Zuo is the author of the FRL polling code and
+  its related fixes.
+- **3.5 Dependencies.** None. Upstream it is 3e6272b40c8f8, in v7.4-rc1.
+  `git apply --check` succeeds on v7.3.6.
 
-## Phase 4 — Mailing list and hardware evidence
+## Phase 4: Mailing list
 
-- **4.1 Record:** `b4 dig` matched the submission by patch ID. Its
-  revision search found one standalone v1. The saved thread contains the
-  submission and Alex Deucher’s acknowledgment. It contains no
-  objection, change request, or stable nomination. [Submission](https://
-  patch.msgid.link/20260914022002.2005150-1-mario.limonciello@amd.com) ·
-  [Maintainer reply](https://lore.kernel.org/amd-
-  gfx/CADnq5_MTPUWZ9n0iEnUT_07bfO2wpNHskvMLRY-
-  cQDZWboP8og@mail.gmail.com/)
-- **4.2 Record:** `b4 dig -w` and the mail headers identify `amd-
-  gfx@lists.freedesktop.org` as the original recipient and Mario as
-  copied. Alex’s reply establishes his participation directly.
-- **4.3 Record:** Kevin Pierce reported the failure on iMac11,2 with
-  Ubuntu kernel `7.0.0-30-generic`. His attached dumps show `0x7b0c =
-  0x00010201` at cold boot, before suspend, and even during ordinary
-  DPMS-off. After failed S3 resume it reads `0x00100200`. He isolated
-  that register experimentally and reported recovery after restoring the
-  cold-boot value. The reset log independently records successful GPU
-  reset followed by DP link-training errors. Graham Allott then tested
-  the proposed patch successfully on a 2011 27-inch iMac fitted with an
-  RV730, running Gentoo 7.2.3. The tested attachment and candidate have
-  identical patch IDs. [Issue and register
-  dumps](https://gitlab.freedesktop.org/drm/amd/-/issues/5719) · [Patch
-  test](https://gitlab.freedesktop.org/drm/amd/-
-  /work_items/5719#note_3659697)
-- **4.4 Record:** The author/subject archive search returned the
-  standalone patch. A 2017 iMac10,1 report documents a similar black
-  screen after suspend on kernel 4.8. It establishes the symptom on that
-  model. The register cause and this patch’s effectiveness there remain
-  unverified. [2017 amd-gfx discussion](https://mail-archive.com/amd-
-  gfx%40lists.freedesktop.org/msg08927.html)
-- **4.5 Record:** The stable archive returned no match for the patch
-  subject. A broader model/register search returned release replies and
-  yielded no relevant technical objection or nomination.
+- **4.1–4.5.** I could not find the thread.
+  - `b4 dig` failed: "Server returned an error" on every lookup.
+  - `lei q` subject searches on lore returned no matching message.
+  - So I found no review discussion, no stable nomination and no NAK.
+    The review and test tags are the only evidence of review.
 
-## Phase 5 — Code semantics and reachability
+## Phase 5: Semantic analysis
 
-- **5.1 Record:** The two relevant functions are the new register-
-  restore helper and the existing digital-encoder DPMS function.
-- **5.2 Record:** The new helper has one caller.
-  `radeon_atom_encoder_dpms()` dispatches to the digital function for
-  the UNIPHY and KLDSCP LVTMA encoders, and conditionally for KLDSCP
-  DVO1. The encoder commit callback explicitly requests DPMS-on. These
-  are display modeset and power-management paths. [Encoder
-  dispatch](/home/sasha/linux-
-  cve/drivers/gpu/drm/radeon/atombios_encoders.c:1791) · [Encoder
-  commit](/home/sasha/linux-
-  cve/drivers/gpu/drm/radeon/atombios_encoders.c:2477)
-- **5.3 Record:** The helper adds one `RREG32` and at most one `WREG32`,
-  with no allocation, lock, or delay. The surrounding code performs
-  transmitter setup, DP link training where applicable, and backlight
-  programming. [MMIO accessors](/home/sasha/linux-
-  cve/drivers/gpu/drm/radeon/radeon.h:2505)
-- **5.4 Record:** The commit message misstates one call edge. System
-  resume calls `radeon_resume_kms()`, while `radeon_gpu_reset()` calls
-  `drm_helper_resume_force_mode()` **directly**. Both routes converge at
-  that DRM helper. For an enabled CRTC, a successful modeset invokes the
-  encoder commit callback and reaches the new DPMS-on call. Userspace
-  can also reach the modeset path through `DRM_IOCTL_MODE_SETCRTC`,
-  which requires DRM master. [System resume](/home/sasha/linux-
-  cve/drivers/gpu/drm/radeon/radeon_device.c:1727) · [GPU
-  reset](/home/sasha/linux-
-  cve/drivers/gpu/drm/radeon/radeon_device.c:1839) · [DRM mode
-  restoration](/home/sasha/linux-
-  cve/drivers/gpu/drm/drm_crtc_helper.c:992) · [Ioctl
-  permissions](/home/sasha/linux-cve/drivers/gpu/drm/drm_ioctl.c:687)
-- **5.5 Record:** A Radeon source search found the LVTMA register
-  definitions and the neighboring Apple encoder-routing quirks. It found
-  no existing write restoring this DCE3.2 register.
+- **5.1 Function.** Only `hdmi_frl_status_polling_work()` changes.
+- **5.2 Scheduling.** `amdgpu_dm_commit_streams()` queues it every 200
+  ms while an FRL stream is active, and cancels it under `dc_lock`
+  (`amdgpu_dm.c:4639-4645`).
+- **5.3 Callees.** `dc_link_frl_poll_status_flag()` →
+  `hdmi_frl_poll_status_flag()` does DDC I/O, HW programming and link
+  training. `dc_link_detect()` does the retrain.
+- **5.4 Reachability.** Any system with an HDMI 2.1 FRL sink on
+  supported AMD hardware hits this. Plug, unplug and modeset are enough;
+  no special privilege is needed.
+- **5.5 Similar code.** The other `dc_lock` users in `amdgpu_dm.c` (boot
+  detect at line 2557, resume detect at line 2018, HPD) all hold the
+  lock around detect. The poll worker was the outlier.
 
-## Phase 6 — Applicability to the local tree
+## Phase 6: Local tree
 
-- **6.1 Record:** `git describe HEAD` reports **v7.3.6**, commit
-  `1a0388846138`. The Makefile agrees. The checkout contains the
-  affected digital LCD power-on path and lacks the sequencer restore.
-  [Kernel version](/home/sasha/linux-cve/Makefile:2) · [Local insertion
-  site](/home/sasha/linux-
-  cve/drivers/gpu/drm/radeon/atombios_encoders.c:1713)
-- **6.2 Record:** **Clean apply.** The local encoder file and the
-  candidate’s parent both have blob ID
-  `8b3f8303a967e86f8e44cc2c2f687870977cc3f5`. `git apply --check`
-  passed. The patched translation unit also compiled as an x86-64 object
-  against this checkout’s prepared headers. The local `.config` disables
-  Radeon, so this was a focused object build. I did not run a complete
-  Radeon-enabled kernel on hardware.
-- **6.3 Record:** The file history and register search found no
-  equivalent local fix. The existing iMac quirks select encoder routing,
-  issue a video-on command on iMac11,1, or handle backlight behavior.
-  None restores `0x7b0c` on this path.
+- **6.1 Code present?** Yes. The local function body
+  (`amdgpu_dm_connector.c:3164-3197`) matches the pre-image exactly.
+- **6.2 Apply.** It applies cleanly. The only difference is `static
+  void` versus `void`, and that line is outside the hunk. `DRM_ERROR` is
+  available here through `amdgpu.h` → `amdgpu_ring.h` → `drm_print.h`.
+- **6.3 Already fixed?** No. Neither this commit nor c396c883 is in
+  v7.3..HEAD.
 
-## Phase 7 — Subsystem context
+## Phase 7: Subsystem
 
-- **7.1 Record:** **PERIPHERAL** in kernel-wide reach. This is the
-  Radeon KMS display driver, with the new register access gated to Apple
-  subsystem hardware in the DCE3.2 family range. The local enum and
-  predicates include RV730, RV710, and RV740. [Family
-  ordering](/home/sasha/linux-
-  cve/drivers/gpu/drm/radeon/radeon_family.h:75)
-- **7.2 Record:** The last 20 local Radeon changes show ongoing
-  maintenance, including 2026 display, autosuspend, fence, and VBIOS
-  fixes. The particular LCD power-on branch is longstanding.
+- **7.1** amdgpu display (DRM driver). Importance: **IMPORTANT** (a
+  widely used GPU driver).
+- **7.2** Very active. FRL is new in 7.2 and 7.3 and is receiving a
+  stream of fixes.
 
-## Phase 8 — Impact and risk
+## Phase 8: Impact and risk
 
-- **8.1 Record:** The verified affected population is users of the
-  matching Apple/RV730 hardware running Radeon KMS. `CONFIG_DRM_RADEON`
-  controls whether that driver is built. The independent test also shows
-  why the PCI/ASIC match can help an iMac fitted with a replacement
-  graphics card. [Driver configuration](/home/sasha/linux-
-  cve/drivers/gpu/drm/radeon/Kconfig:3) · [Replacement-card test](https:
-  //gitlab.freedesktop.org/drm/amd/-/work_items/5719#note_3659697)
-- **8.2 Record:** S3 resume and GPU reset are both documented triggers.
-  The reporter distinguished them from ordinary display blanking, which
-  preserved the register value. A desktop user can experience the
-  failure during normal suspend/resume. Arbitrary unprivileged control
-  of GPU reset was not established.
-- **8.3 Record:** **HIGH functional impact.** The built-in display stays
-  dark on an otherwise responsive computer. The reporter found that
-  ordinary display and brightness operations failed to recover it. The
-  demonstrated harm is loss of the local display. [Hardware
-  report](https://gitlab.freedesktop.org/drm/amd/-/issues/5719)
-- **8.4 Record:** **High benefit for affected users, low overall
-  regression risk.** The cold-boot value is measured, the same diff has
-  an independent hardware success, and the guard skips writes when the
-  sequencer is already enabled. Residual uncertainty concerns other
-  matching LCD encoders with different control-register settings and
-  reset recovery when link training has already failed. The independent
-  tester did not specify which recovery paths were exercised.
+- **8.1 Who is affected.** AMD GPU users with an HDMI FRL (HDMI 2.1)
+  display.
+- **8.2 Trigger.** Hotplug or replug, or a modeset, while the poll is
+  running. It is timing-dependent but happens every 200 ms while FRL is
+  active.
+- **8.3 Severity.** Concurrent link training and PHY programming can
+  break FRL training, leaving a blank display after replug. The deadlock
+  would hang the atomic commit and the display stack. Severity is
+  **MEDIUM-HIGH**.
+- **8.4 Risk versus benefit.** Benefit is moderate to high. Risk is low:
+  one function, trylock with a skip-on-busy fallback, and it was tested
+  by AMD QA.
 
-## Phase 9 — Stable decision
+## Phase 9: Synthesis
 
-- **9.1 Record:** Evidence for backporting includes measured register
-  loss, a repeatable display failure, an independent test of the exact
-  patch, maintainer acknowledgment, identical local source context, and
-  successful compilation. The main reservations are the full-register
-  write, the broader capability-based match, and limited hardware
-  coverage. The first affected release and a patched iMac10,1 test
-  remain unknown.
-- **9.2 Record:** The six requested criteria are assessed against the
-  [local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9).
+- **For backporting:**
+  - It is a real race: unlocked HW programming and link training against
+    detect and modeset.
+  - The trylock also removes an AB-BA deadlock with
+    `cancel_delayed_work_sync()` under `dc_lock`.
+  - It is small, applies cleanly, and has the maintainer's review and QA
+    testing.
+  - It is the prerequisite for the follow-up DMCUB-wedge fix
+    c396c883a9a8e.
+- **Against:** no user report or lore thread was found, and the deadlock
+  is my own code analysis, not a reported failure.
+- **Stable rules:**
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Restores the measured working
-value. An independent owner tested the same diff. |
-| Fixes a real user bug | PASS | Register dumps and a user report
-document the dark panel after resume. |
-| Important issue | PASS | The machine loses its built-in display during
-normal use. |
-| Small and contained | PASS | Two hunks, one driver file, 36 added
-lines. |
-| No new features or APIs | PASS | Adds a private hardware-state restore
-to an existing power-on path. |
-| Applies to this tree | PASS | Identical preimage, clean apply check,
-successful object compilation. |
+| Rule | Result |
+|---|---|
+| 1. Obviously correct and tested | PASS (Tested-by, simple trylock
+pattern) |
+| 2. Fixes a real bug | PASS (unlocked training against detect) |
+| 3. Important issue | PASS (blank display, possible deadlock) |
+| 4. Small and contained | PASS (one function, +21/−14) |
+| 5. No new features or APIs | PASS |
+| 6. Applies to this tree | PASS (clean) |
 
-- **9.3 Record:** The applicable stable category is a **hardware quirk**
-  for a verified firmware-dependent display failure.
-- **9.4 Record:** The evidence supports taking the candidate as written
-  for v7.3.6. The verdict does not depend on assuming it fixes iMac10,1
-  or every GPU-reset case.
+- **9.3 Exception category.** None applies.
+- **9.4 Decision:** YES. c396c883a9a8e should be queued together with
+  it.
 
 ## Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Identified the checkout with `git describe HEAD`, `git rev-parse
-HEAD`, and the Makefile. Located the upstream commit by a path-limited
-subject search and read its full message and trailers. The matching
-project-memory directory had no memory index. |
-| 2 | Inspected `git show --numstat --patch`, both hunks, local LCD and
-ASIC definitions, family ordering, and MMIO definitions. Confirmed the
-counts, address, bit values, guard scope, and full-register write. |
-| 3 | Ran line-limited `git blame`, path-limited file and author
-history, function-name searches, `git show` on related commits, and
-targeted ancestry checks against release tags and `HEAD`. Read
-`MAINTAINERS`. These checks date the surrounding code and distinguish
-the prior display fixes. |
-| 4 | Ran `b4 dig -c`, then `-a`, `-w`, and `-m` separately after b4
-rejected combining the options. Read both saved messages. Direct archive
-HTML access failed, so I used the archive’s mailbox search and the
-mailing-list mirror. GitLab’s REST issue and public GraphQL notes
-supplied the report and test after the HTML page and REST notes endpoint
-failed. Retrieved the patch, four register dumps, PCI identification,
-and resume/reset logs from the project attachment URLs. `git patch-id
---stable` returned `89e2d9a579c19f5b690ac2ec610a9aad471fd0a8` for both
-the tested attachment and the candidate. |
-| 5 | Semcode was unavailable. Used `git grep`, `rg`, and function-body
-inspection to trace PM resume, GPU reset, DRM mode restoration, encoder
-callbacks, userspace modesetting, and neighboring quirks. Verified the
-direct reset-to-DRM call. |
-| 6 | Compared Git blob IDs, checked relevant working-tree diffs,
-searched local history for equivalent fixes, and ran `git apply --check`
-and `git diff --check`. Compiled the patched file in a temporary
-directory. `file` and `nm` confirmed an x86-64 object containing the
-digital DPMS function. |
-| 7 | Read the Radeon Kconfig and Makefiles, inspected `.config`, and
-reviewed the last 20 path-limited Radeon commits. |
-| 8 | Cross-checked the reported hardware against `lspci`, the register
-values against the raw dumps, and reset/link-training behavior against
-the attached kernel log. Checked DRM master enforcement in the local
-ioctl implementation. |
-| 9 | Compared the verified impact, test evidence, patch scope, and
-applicability with `Documentation/process/stable-kernel-rules.rst`.
-**Unverified:** first affected release, patched iMac10,1 behavior,
-recovery from each trigger on the independent tester’s machine, and
-hardware runtime behavior on this exact v7.3.6 build. |
+- [Phase 1] I read the full message of upstream 3e6272b40c8f8 in linux-
+  next/master. The tags are as listed above.
+- [Phase 2] I read `hdmi_frl_poll_status_flag()`: it does DDC writes,
+  `set_hdmi_training_pattern`, `prog_eq_setting` and
+  `hdmi_frl_perform_link_training_with_retries()`, all with no lock.
+- [Phase 2] `amdgpu_dm.c:4624-4650` calls `cancel_delayed_work_sync()`
+  on the poll work while holding `dc_lock`. The old worker does
+  `mutex_lock(&dm->dc_lock)` (local lines 3187-3190).
+- [Phase 2] `kernel/workqueue.c:4552-4571`: `__cancel_work_sync` uses
+  `WORK_CANCEL_DISABLE` during the flush, so the self-requeue is
+  refused.
+- [Phase 3] `git describe --contains`: 5c9b8b27a8838 is in v7.2-rc1,
+  df94112ceebfb in v7.3-rc1, 3e6272b40c8f8 and c396c883a9a8e in
+  v7.4-rc1.
+- [Phase 3] `git log -L` on the function from v7.3 to the candidate
+  shows only 11b7722b8ac69 (KUnit refactor, signature only) and the
+  candidate.
+- [Phase 3] `git show c396c883a9a8e`: its message relies on the poll
+  running under `dc_lock`.
+- [Phase 4] `b4 dig` failed with "Server returned an error". `lei`
+  subject searches returned no matching message. UNVERIFIED: review
+  discussion.
+- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check` of the
+  candidate succeeds.
+- [Phase 6] `DRM_ERROR` is reachable through `amdgpu.h` →
+  `amdgpu_ring.h` (`drm/drm_print.h`).
+- UNVERIFIED: no user or bug report; the deadlock is not observed in the
+  field. I did not build the patch; I only checked that it applies and
+  that its headers resolve.
 
 **YES**
 
- drivers/gpu/drm/radeon/atombios_encoders.c | 36 ++++++++++++++++++++++
- 1 file changed, 36 insertions(+)
+ .../display/amdgpu_dm/amdgpu_dm_connector.c   | 35 +++++++++++--------
+ 1 file changed, 21 insertions(+), 14 deletions(-)
 
-diff --git a/drivers/gpu/drm/radeon/atombios_encoders.c b/drivers/gpu/drm/radeon/atombios_encoders.c
-index 8b3f8303a967e..5b9c72bf40994 100644
---- a/drivers/gpu/drm/radeon/atombios_encoders.c
-+++ b/drivers/gpu/drm/radeon/atombios_encoders.c
-@@ -1646,6 +1646,38 @@ radeon_atom_encoder_dpms_avivo(struct drm_encoder *encoder, int mode)
- 	}
- }
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
+index 646be46bae724..3782889d762aa 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
+@@ -3183,26 +3183,33 @@ static void hdmi_frl_status_polling_work(struct work_struct *work)
+ 	struct dc *dc = dm->dc;
+ 	struct dc_link *dc_link;
+ 	bool link_update = false;
++	bool link_detected;
  
-+/*
-+ * Apple's EFI enables the internal eDP panel power sequencer
-+ * (LVTMA_PWRSEQ_CNTL) exactly once, at cold boot, and its minimal ATOM tables
-+ * never touch it afterwards.  Any GPU re-initialisation - S3 resume or a GPU
-+ * reset - clears PWRSEQ_EN, so the panel comes back dark on the DCE3.2 iMacs
-+ * (iMac10,1 / iMac11,2, RV730).  Re-assert PWRSEQ_EN when we find it cleared;
-+ * the hardware then runs the DIGON->DE->VARY_BL->BLON power-on sequence itself.
-+ * DCE3.2 places the register 0x18 above the R600 offset.
-+ *
-+ * This is restricted to Apple DCE3.2 parts: the register lives at a different
-+ * offset on DCE4+ (which Apple also shipped, e.g. the 2011 MacBook Pro), and
-+ * non-Apple boards program the sequencer from their own firmware.  The
-+ * read-modify-write only fires when the sequencer is actually disabled, so a
-+ * lit panel is never disturbed.
-+ *
-+ * https://gitlab.freedesktop.org/drm/amd/-/issues/5719
-+ */
-+static void radeon_atom_apple_edp_pwrseq_restore(struct radeon_device *rdev)
-+{
-+	u32 pwrseq_cntl = R600_LVTMA_PWRSEQ_CNTL + 0x18;
-+
-+	if (rdev->pdev->subsystem_vendor != PCI_VENDOR_ID_APPLE)
-+		return;
-+	if (!ASIC_IS_DCE32(rdev) || ASIC_IS_DCE4(rdev))
-+		return;
-+
-+	if (!(RREG32(pwrseq_cntl) & AVIVO_LVTMA_PWRSEQ_EN))
-+		WREG32(pwrseq_cntl, AVIVO_LVTMA_PWRSEQ_EN |
-+				    AVIVO_LVTMA_SYNCEN_OVRD |
-+				    AVIVO_LVTMA_DIGON);
-+}
-+
- static void
- radeon_atom_encoder_dpms_dig(struct drm_encoder *encoder, int mode)
- {
-@@ -1711,6 +1743,10 @@ radeon_atom_encoder_dpms_dig(struct drm_encoder *encoder, int mode)
- 				atombios_dig_encoder_setup(encoder, ATOM_ENCODER_CMD_DP_VIDEO_ON, 0);
+-	for (int i = 0; i < MAX_LINKS; i++) {
+-		dc_link = dc->links[i];
++	/* Defer to the next cycle rather than block on a busy dc_lock. */
++	if (mutex_trylock(&dm->dc_lock)) {
++		for (int i = 0; i < MAX_LINKS; i++) {
++			dc_link = dc->links[i];
+ 
++			if (!dc_link || !dc_link->local_sink)
++				continue;
+ 
+-		if (!dc_link || !dc_link->local_sink)
+-			continue;
+-
+-		if (!dc_is_hdmi_signal(dc_link->connector_signal))
+-			continue;
++			if (!dc_is_hdmi_signal(dc_link->connector_signal))
++				continue;
+ 
+-		if (dc_link->frl_link_settings.frl_link_rate == 0)
+-			continue;
++			if (dc_link->frl_link_settings.frl_link_rate == 0)
++				continue;
+ 
+-		link_update = dc_link_frl_poll_status_flag(dc_link);
+-		if (link_update) {
+-			mutex_lock(&dm->dc_lock);
+-			dc_link_detect(dc_link, DETECT_REASON_RETRAIN);
+-			mutex_unlock(&dm->dc_lock);
++		link_update =
++			dc_link_frl_poll_status_flag(dc_link);
++			if (link_update) {
++				link_detected =
++					dc_link_detect(
++						dc_link, DETECT_REASON_RETRAIN);
++				if (!link_detected)
++					DRM_ERROR("HDMI FRL retrain failed\n");
++			}
  		}
- 		if (radeon_encoder->devices & (ATOM_DEVICE_LCD_SUPPORT)) {
-+			/* restore the panel power sequencer on Apple eDP iMacs
-+			 * that lose it across resume/reset (see helper above)
-+			 */
-+			radeon_atom_apple_edp_pwrseq_restore(rdev);
- 			if (rdev->mode_info.bl_encoder)
- 				atombios_set_backlight_level(radeon_encoder, dig->backlight_level);
- 			else
++		mutex_unlock(&dm->dc_lock);
+ 	}
+ 
+ 	queue_delayed_work(dm->hdmi_frl_status_polling_wq,
 -- 
 2.53.0
 
