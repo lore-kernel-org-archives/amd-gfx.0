@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72C34606DA7B
-	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 18:00:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 925D2606A663
+	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 18:04:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iAfQ8lYG
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WezIxvuv
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1097910EE34;
-	Mon, 21 Dec 2026 18:00:40 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3141310F96F;
+	Mon, 21 Dec 2026 18:04:18 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2611810EE34;
- Mon, 21 Dec 2026 18:00:34 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A06CE10EE36;
+ Mon, 21 Dec 2026 18:04:11 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id E1D4C401C2;
- Mon, 21 Dec 2026 18:00:33 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9A091F000DD;
- Mon, 21 Dec 2026 18:00:33 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 7119C43E1F;
+ Mon, 21 Dec 2026 18:04:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36BAB1F000D9;
+ Mon, 21 Dec 2026 18:04:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797876033;
- bh=K9Q6UEytWdoxbecEiv3R6WNT+QQXsU8cH6ylcHGzzOo=;
+ s=k20260515; t=1797876251;
+ bh=ldcJ5KhEHTxuVllHMlg/Oi2x4icr3RB24wEKxPgXg34=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=iAfQ8lYGC3rupP/4ASXG/uZd1tfSv8RFtfFf3Mu1Ohj/WAGuuAK95ho/Cd7TvQi/P
- VQNY7xQLhJc49zNPR80CgqsnCRKl2sPUh5S6deQyuAwg1Q2oevZlOU+vjAF1U+h2M8
- vrtHgcxp3JOs0tH3ErILDATsj1iO0HCScO3+W/uwJREtdmLXFUVBSEfH9rIgXhoMzY
- k5JUmT7mT4GzNEh6cS1ohnT7O8GcDHoIzVcBUY0/fI5bq3Nf4gR7ONnejigb/dOFij
- Yfj6sohho5wxd2AybGlNnwU8+TrVE9KD5ShzRSct5tVeRdJEI/8g5NX1zMMYhsRrCJ
- OKgPY/gqj4X2w==
-Message-ID: <sashiko-outbox-282233@kernel.org>
+ b=WezIxvuvwXP39lM6gTBOipuiZKO4S5e6iy3SEAcwj3HSu9EowtPEZ11auuANm3Sdw
+ oNz6VtnQEQYlxYw8hwY+glWZ7lULNWsnJE3gYi0ThdfiBB7Hp2prHfHy2xzwwQAkM/
+ 47NmZ+1oUrnp98g3vsR0rn7Oai95JMJeOzZypPA8jQPQveH8cm8y08njRPBg5fdMP/
+ lQhhGIqUtFwoHMaEBbw+j3DWEElwDzuBEv1R6js7ezACAJdwU4oNzwBmoCsCWrOKoz
+ Z/gYeXhdW72iYKe1kbudJXSpTTe9iFaW7QgznWsVgS18mbiAeeHUA7uLkepaL3XoUy
+ CM2foHsc6M19A==
+Message-ID: <sashiko-outbox-282254@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH AUTOSEL 7.3] drm/amdkfd: set CP_HQD_PQ_CONTROL.SCOPE to
- SYSTEM for GFX 12.1
+Subject: Re: [PATCH AUTOSEL 7.3] drm/amdgpu/vm: Use init PTE flags in
+ amdgpu_vm_handle_fault()
 To: "Sasha Levin" <sashal@kernel.org>
 Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261221171316.1184659-230-sashal@kernel.org>
+In-Reply-To: <20261221171316.1184659-225-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
- <20261221171316.1184659-230-sashal@kernel.org>
+ <20261221171316.1184659-225-sashal@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 18:00:33 +0000
+Date: Mon, 21 Dec 2026 18:04:10 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,48 +61,51 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] drm/amdkfd: redundant SCOPE bit in update_mqd() from
-  out-of-order backport
+- [Medium] drm/amdgpu: missing GFX12.0 init_pte_flags prerequisite in
+  stable backport
 --
 
-commit 3dc106482a475f8f0c494b27d155afad50adf106
-Author: Mukul Joshi <mukul.joshi@amd.com>
+commit 79a2f83f72630aa58e62b65bc7b3147d6b3da6c7
+Author: Timur Krist=C3=B3f <timur.kristof@gmail.com>
 
-drm/amdkfd: set CP_HQD_PQ_CONTROL.SCOPE to SYSTEM for GFX 12.1
+drm/amdgpu/vm: Use init PTE flags in amdgpu_vm_handle_fault()
 
-This commit sets CP_HQD_PQ_CONTROL.SCOPE to 3 (system scope) in
-mes_v12_1_mqd_init() and in the AQL branch of update_mqd() on GFX 12.1
-so queue fetches pick up the latest packets from non-coherently cached
-ring buffers.
+This commit ORs adev->gmc.init_pte_flags into the PTE flags in
+amdgpu_vm_handle_fault() so that GFX12 leaf PTEs include AMDGPU_PTE_IS_PTE
+during retry fault handling.
 
-> diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v12_1.c b/drivers=
-/gpu/drm/amd/amdkfd/kfd_mqd_manager_v12_1.c
-> index 864d9963d31c1..4845dce757958 100644
-> --- a/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v12_1.c
-> +++ b/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v12_1.c
-> @@ -310,6 +310,7 @@ static void update_mqd(struct mqd_manager *mm, void *=
-mqd,
->  		/* GC 10 removed WPP_CLAMP from PQ Control */
->  		m->cp_hqd_pq_control |=3D CP_HQD_PQ_CONTROL__NO_UPDATE_RPTR_MASK |
->  				2 << CP_HQD_PQ_CONTROL__SLOT_BASED_WPTR__SHIFT |
-> +				3 << CP_HQD_PQ_CONTROL__SCOPE__SHIFT |
->  				1 << CP_HQD_PQ_CONTROL__QUEUE_FULL_EN__SHIFT;
->  		m->cp_hqd_pq_doorbell_control |=3D
->  			1 << CP_HQD_PQ_DOORBELL_CONTROL__DOORBELL_BIF_DROP__SHIFT;
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c b/drivers/gpu/drm/amd=
+/amdgpu/amdgpu_vm.c
+> index ce3fe16d4224d..0ce18161baa9e 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
+> @@ -3082,7 +3082,8 @@ bool amdgpu_vm_handle_fault(struct amdgpu_device *a=
+dev, u32 pasid,
+>  	}
+> =20
+>  	addr /=3D AMDGPU_GPU_PAGE_SIZE;
+> -	flags =3D AMDGPU_PTE_VALID | AMDGPU_PTE_SNOOPED |
+> +	flags =3D adev->gmc.init_pte_flags |
+> +		AMDGPU_PTE_VALID | AMDGPU_PTE_SNOOPED |
+>  		AMDGPU_PTE_SYSTEM;
 
-[Severity: Low]
-Should this kfd_mqd_manager_v12_1.c hunk be dropped from the backport?
+[Severity: Medium]
+Is this backport missing the companion commit that sets
+adev->gmc.init_pte_flags on GFX12.0?
 
-Commit abcba4db31be ("drm/amd: set CP_HQD_PQ_CONTROL.SCOPE for PM4 and
-KCQs on GFX 12.1") is already in this tree and unconditionally sets
-3 << CP_HQD_PQ_CONTROL__SCOPE__SHIFT earlier in update_mqd() for all
-queue formats.
+In this tree, gmc_v12_0_early_init() only sets adev->gmc.init_pte_flags for
+IP_VERSION(12, 1, 0), leaving it 0 on GFX12.0.  With amdgpu.noretry=3D0 on
+GFX12.0, non-compute fault PTEs still omit AMDGPU_PTE_IS_PTE, leaving retry
+faults unresolved and causing stuck GPU clients or fault storms.
 
-ORing the same bits again here has no runtime effect, but leaves
-redundant code that diverges from upstream and can cause context
-conflicts for future stable backports touching update_mqd().  Only the
-mes_v12_1.c hunk is needed in this tree.
+Meanwhile, on GFX12.1 (the only ASIC with non-zero init_pte_flags in this
+tree), commit 83a6cd7017cd ("drm/amdgpu: Disable XNACK retry on GFX12.1")
+already forces gmc->noretry =3D 1.
+
+Backporting the companion upstream commit that initializes
+adev->gmc.init_pte_flags for GFX12.0 in gmc_v12_0_early_init() alongside
+this patch would make the fix take effect on GFX12.0.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221171316.1184=
-659-230-sashal@kernel.org?part=3D1
+659-225-sashal@kernel.org?part=3D1
