@@ -2,43 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 899E160C854E
-	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:24:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28F1A60CD545
+	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:25:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=di82CDJT
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VNN9IAek
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 29E7310F851;
-	Mon, 21 Dec 2026 17:24:45 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id B342510F857;
+	Mon, 21 Dec 2026 17:25:18 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 474B510F851;
- Mon, 21 Dec 2026 17:24:39 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2856D10F857;
+ Mon, 21 Dec 2026 17:25:13 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 2D976453AE;
- Mon, 21 Dec 2026 17:24:39 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B91E81F000DB;
- Mon, 21 Dec 2026 17:24:37 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 0F4A740309;
+ Mon, 21 Dec 2026 17:25:13 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F3251F000D9;
+ Mon, 21 Dec 2026 17:25:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797873879;
- bh=6Zce5a9Gnt/QyyRdzdd1V8TFo9nhbviJVhVqExQ4P+s=;
+ s=k20260515; t=1797873912;
+ bh=E4FB2HSxIhvWHyp4hwqrYBVd5nf5rKz2/LVKDCz2mKc=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=di82CDJTRQR7oR4R6mPOm+neg/2OAh8RotT1Ll6joZQ753YJLNkIlrf8HdsVCLRFW
- 2QHzDNxX0/liXedJVnFKAakr8tJb1gNVK4xbAoSKotru23CtZ+EsLIuPUffioBFz+c
- ibFAsED3BewPLSWq5fIWSb/XBlt3kPLKOJh0HQ1IZLmJWZrdjhWeWmyz5VnIkxZWML
- OJJQFUWV38ddC3Ct+iPbX0J09A36pDjwlXiJZHUjvhqb7OYY3ut7OKrTYcCYSiu58p
- T5IZn/FcwOKI98EW0HGHbwVQVKmPTCzfV7020ezLDBeO/emejREmfAs7OUke1ASqcf
- P3NwmToiEdfmg==
+ b=VNN9IAekkMvpbmHlsBgT7r+O1/Tf2fNPTxMIgOizWtreQwC1G8vS/3hY+eamjHn/J
+ GSYKbv+2ntAO6aWwMhR8HwuBO9Uq0mALi3BE4s8w51/cJpqxdKz01rZBdwdbkn91yK
+ 6G0UYzmHYbT8rfILkPGf12o538RcWlmlyVvmaZQcUttUmOFMsocC2FKNouc4sZZEB7
+ 7yVqsb2fnCFnfLRNIWU/RG23gJv5BkraDujtaFv1WgFNZ07I4zClsIJCYM1o2Q7mla
+ tp/zfKlffTRGbVnE1WR/OAOAn9/HnupXzwHQgbGVXbmPF1M47duXZEiyQ+gaECM/dP
+ HT19/nFfc+gbA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Le Ma <le.ma@amd.com>, Hawking Zhang <Hawking.Zhang@amd.com>,
+Cc: Amber Lin <amber.lin@amd.com>, Jesse Zhang <Jesse.Zhang@amd.com>,
  Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
  christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
  daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amdgpu: add get_rom_offset callback for NBIO
- 6.3.2
-Date: Mon, 21 Dec 2026 11:54:45 -0500
-Message-ID: <20261221171316.1184659-370-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amdgpu: Fix reset_hw_queue on MES 12.1
+Date: Mon, 21 Dec 2026 11:55:01 -0500
+Message-ID: <20261221171316.1184659-386-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -66,320 +65,432 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Le Ma <le.ma@amd.com>
+From: Amber Lin <amber.lin@amd.com>
 
-[ Upstream commit 73a2a3b1722dbafacff714d99eb2af73bf973916 ]
+[ Upstream commit 7744b653e3f4ec941763c8a0e9dc57bb377e1719 ]
 
-Add the get_rom_offset callback to retrieve the VBIOS ROM offset
-from REGS_ROM_OFFSET_CTRL for vbios imaging fetching from spirom.
+Different from detect_and_reset, reset_hw_queue performs per queue
+reset. Per queue reset setting requires reset_queue_only=1 and hung
+queue's doorbell_offset in RESET packet. This packet must be sent to MES
+pipe 0(SCHED_PIPE).
 
-Signed-off-by: Le Ma <le.ma@amd.com>
-Reviewed-by: Hawking Zhang <Hawking.Zhang@amd.com>
+We also need to set enable_compute_pipe_reset=1 in SET_HW_RESOURCES so
+when queue reset fails, MES will proceed pipe reset.
+
+This patch also fixes a bug in mes_v12_1_reset_hw_queue function. Instead
+of using MESAPI__RESET offset for api_status, the existing code uses
+MESAPI__REMOVE_QUEUE.
+
+Signed-off-by: Amber Lin <amber.lin@amd.com>
+Reviewed-by: Jesse Zhang <Jesse.Zhang@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The local tree is Linux 7.3.6. Commit `73a2a3b1722d` is in mainline as
-of v7.4-rc1 and is not in this tree. It should be backported: NBIO 6.3.2
-is already supported here, and without this callback SPI ROM VBIOS reads
-use offset 0, so the image is missed and probe can fail.
+This commit should be backported to the checked-out tree, Linux 7.3.6.
+Per-queue reset on MES 12.1 is wired into hang recovery and is broken in
+this tree: the driver programs the completion fence at the wrong packet
+offset, leaves `reset_queue_only` clear, and, with the default
+`amdgpu_uni_mes=1`, submits the packet on the KIQ pipe.
 
-## PHASE 1: COMMIT MESSAGE FORENSICS
+## Phase 1: Commit message forensics
 
-**Step 1.1:** Record: [drm/amdgpu] [add] [get_rom_offset callback for
-NBIO 6.3.2, to read the VBIOS ROM offset from REGS_ROM_OFFSET_CTRL].
+**Step 1.1**
+Record: [drm/amdgpu] [Fix] Per-queue hardware reset on the MES 12.1
+scheduler does not program the RESET packet the firmware requires.
 
-**Step 1.2:** Record: Signed-off-by: Le Ma <le.ma@amd.com>; Reviewed-by:
-Hawking Zhang <Hawking.Zhang@amd.com>; Signed-off-by: Alex Deucher
-<alexander.deucher@amd.com>. No Fixes:, Reported-by:, Tested-by:, Link:,
-or Cc: stable. Absence of Fixes:/Cc: stable is expected for this review
-and is not a negative signal. Deucher is the amdgpu maintainer; Zhang
-added the original `get_rom_offset` callback (`fb1d68351373`).
+**Step 1.2**
+Record: Reviewed-by: Jesse Zhang. Signed-off-by: Amber Lin (author),
+Alex Deucher (amdgpu maintainer). No Fixes:, Reported-by:, Tested-by:,
+Link:, or Cc: stable. Absence of those tags is expected for this review.
 
-**Step 1.3:** Record: [Bug: NBIO 6.3.2 has no ROM-offset callback, so
-SPI ROM VBIOS fetch cannot use REGS_ROM_OFFSET_CTRL.] [Symptom: VBIOS
-image is not taken from the real SPI offset; the in-code comment says
-the register returns 1 while the image starts at offset 2.] [No kernel
-version named.] [Root cause, from the added comment: silicon reports the
-wrong offset, and the callback was never installed.]
+**Step 1.3**
+Record: `reset_hw_queue` is the per-queue reset path, distinct from
+`detect_and_reset`. Firmware requires `reset_queue_only=1`, the hung
+queue’s `doorbell_offset`, and delivery on MES pipe 0
+(`AMDGPU_MES_SCHED_PIPE`). `SET_HW_RESOURCES` must set
+`enable_compute_pipe_reset=1` so a failed queue reset falls through to a
+pipe reset. A second bug uses `offsetof(MESAPI__REMOVE_QUEUE,
+api_status)` while filling a `MESAPI__RESET` packet. Symptom is a failed
+queue reset, not a new feature. No kernel version range is named.
 
-**Step 1.4:** Record: Yes, this is a bug fix written as an addition. The
-new function is the same hook other NBIO versions already provide, plus
-an explicit off-by-one workaround (`rom_offset += 1`).
+**Step 1.4**
+Record: This is an explicit bug fix. The status-offset mistake is the
+same class already corrected for MES 11 and MES 12.0.
 
-## PHASE 2: DIFF ANALYSIS
+## Phase 2: Diff analysis
 
-**Step 2.1:** Record: [drivers/gpu/drm/amd/amdgpu/nbio_v6_3_2.c, +16/−0]
-[added `nbio_v6_3_2_get_rom_offset()`; assigned `.get_rom_offset` in
-`nbio_v6_3_2_funcs`] [single-file surgical change]. Upstream commit
-`73a2a3b1722dbafacff714d99eb2af73bf973916`.
+**Step 2.1**
+Record: One file, `drivers/gpu/drm/amd/amdgpu/mes_v12_1.c`. Two hunks.
+Functions: `mes_v12_1_reset_hw_queue` and `mes_v12_1_set_hw_resources`.
+Scope is a single-file surgical fix. `git apply --check` of the supplied
+diff against this tree succeeded.
 
-**Step 2.2:** Record: Hunk 1 inserts a reader that does
-`RREG32_SOC15(..., regREGS_ROM_OFFSET_CTRL)`, extracts `ROM_OFFSET`,
-then adds 1. Hunk 2 publishes that function on the NBIO 6.3.2 ops table.
-Before, the pointer stayed NULL. After,
-`amdgpu_soc15_read_bios_from_rom()` uses `(field + 1) << 17` as the SPI
-index instead of 0. This is the normal VBIOS-from-ROM probe path, not an
-error-only path.
+**Step 2.2**
+Record:
 
-**Step 2.3:** Record: [Hardware quirk / missing callback] [Mechanism:
-`amdgpu_soc15_read_bios_from_rom()` only calls
-`nbio.funcs->get_rom_offset` when non-NULL; otherwise `rom_offset = 0`.
-NBIO 6.3.2 never set the pointer. Sibling implementations in
-`nbio_v4_3.c` and `nbif_v6_3_1.c` return the register field with no +1.
-The +1 is specific to 6.3.2.]
+- `mes_v12_1_reset_hw_queue`: before, `reset_queue_only` is commented
+  out, the packet goes to `AMDGPU_MES_KIQ_PIPE` when `enable_uni_mes` is
+  set and to `AMDGPU_MES_SCHED_PIPE` otherwise, and the completion fence
+  is written at the REMOVE_QUEUE `api_status` offset. After,
+  `reset_queue_only = 1`, the packet always goes to
+  `AMDGPU_MES_SCHED_PIPE`, and the fence is written at the RESET
+  `api_status` offset.
+- `mes_v12_1_set_hw_resources`: before, the compute-pipe-reset bit is
+  left 0. After, `enable_compute_pipe_reset = 1` is set at MES init so
+  firmware may escalate a failed queue reset to a pipe reset.
 
-**Step 2.4:** Record: [Quality: obviously matches the existing hook; 16
-lines; no API or struct-layout change.] [Regression risk is limited to
-IP version 6.3.2, the only user of `nbio_v6_3_2_funcs`. A wrong +1 fails
-the `0x55 0xAA` / `" 761295520"` signature check and falls through,
-which is the same result as today’s offset 0. The “Temp W/A” comment is
-the only soft spot; mainline has not corrected it since v7.4-rc1.]
+**Step 2.3**
+Record: Logic / correctness bug in the MES RESET packet, plus a firmware
+recovery flag.
 
-## PHASE 3: GIT HISTORY
+`mes_v12_1_submit_pkt_and_poll_completion()` writes
+`api_completion_fence_addr` and `api_completion_fence_value` at the
+caller-supplied offset, then waits until the lower 32 bits of that
+writeback are non-zero (`drivers/gpu/drm/amd/amdgpu/mes_v12_1.c` around
+lines 204–206 and 237–255). On failure it returns `-ETIMEDOUT` and logs
+“MES failed to respond”.
 
-**Step 3.1:** Record: [Buggy omission came with `44101a4a415ab`
-(“drm/amdgpu: Add nbio v6_3_2 support”, 2026-04-24), which is in this
-tree. Headers with `regREGS_ROM_OFFSET_CTRL` arrived in `12ae518fd4f2b`
-the same day and are in this tree. The callback slot itself is
-`fb1d68351373` (2022-04-28).]
+Compiled against `drivers/gpu/drm/amd/include/mes_v12_api_def.h`
+(`#pragma pack(push, 8)`):
 
-**Step 3.2:** Record: No Fixes: tag. Not applicable. The introducing
-support commit is in this tree; the fix is not.
+| Field | Offset |
+|---|---|
+| `MESAPI__REMOVE_QUEUE.api_status` | 24 |
+| `MESAPI__RESET.doorbell_offset_addr` | 24 |
+| `MESAPI__RESET.api_status` | 112 |
 
-**Step 3.3:** Record: File history in this tree is only `44101a4a415ab`
-and `9e09187b6b6aa` (doorbell ranges). On `origin/master`,
-`2a3a5b5b147a2` changes VCN doorbell `RANGE_SIZE` from 8 to 11 in
-`nbio_v6_3_2_vcn_doorbell_range()` and is not in 7.3.6. It does not
-overlap this diff. Not a numbered series. Standalone.
+The driver therefore stores the fence in `doorbell_offset_addr` and
+leaves the real `api_status` zero. The header comment says
+`doorbell_offset` is valid only when `reset_queue_only` is true, and
+that flag is commented out, so firmware is not asked to reset that
+queue. `AMDGPU_MES_SCHED_PIPE` is pipe 0 and `AMDGPU_MES_KIQ_PIPE` is
+pipe 1 (`amdgpu_mes.h`). `amdgpu_uni_mes` defaults to 1
+(`amdgpu_drv.c`), and GC 12.1 sets `enable_uni_mes` from that
+(`amdgpu_discovery.c`), so the default path submits the RESET packet on
+the KIQ pipe.
 
-**Step 3.4:** Record: Le Ma is an active amdgpu author on this tree (GC
-12.1 / soc v1.0 work). Hawking Zhang reviewed. Alex Deucher committed it
-on 2026-08-25. Author date 2026-07-30.
+**Step 2.4**
+Record: The status-offset and `reset_queue_only` changes match
+`mes_v11_0_reset_hw_queue` and `mes_v12_0_reset_hw_queue`, and match
+`mes_v12_1_detect_and_reset_hung_queues`, which already uses
+`offsetof(union MESAPI__RESET, api_status)` and `AMDGPU_MES_SCHED_PIPE`.
+`enable_compute_pipe_reset` already exists in the v12 API bitfield. The
+change does not add a userspace API. Regression risk is low: a failed
+queue reset may escalate to a compute pipe reset, which is the recovery
+behavior the commit describes.
 
-**Step 3.5:** Record: No prerequisite commit. `get_rom_offset`,
-`REG_GET_FIELD`, `RREG32_SOC15`, and `REGS_ROM_OFFSET_CTRL` /
-`ROM_OFFSET` (mask `0x7F`) already exist here. The patch applies onto
-the current function table, which matches the pre-patch tail through
-`.init_registers`.
+## Phase 3: Git history
 
-## PHASE 4: MAILING LIST AND EXTERNAL RESEARCH
+**Step 3.1**
+Record: `git blame` of lines 377–401 and 741–745 attributes the whole
+function to `e220edf2d6fd6` (“drm/amdgpu/mes_v12_1: initial support for
+mes_v12_1”, Jack Xiao, committed 2025-12-08). `git merge-base --is-
+ancestor e220edf2d6fd6 HEAD` succeeds. The bug has been in this file
+since MES 12.1 was added.
 
-**Step 4.1:** Record: `b4 dig -c 73a2a3b1722d` failed (lore returned a
-server error; direct lore fetch hit an Anubis challenge). Patchwork
-search did not return this patch. No lore URL. UNVERIFIED: review
-thread, series revisions, NAKs.
+**Step 3.2**
+Record: No Fixes: tag. The same mistake was fixed for the older MES
+backends by `ad7c088e31f02` (“drm/amdgpu: Fix API status offset for MES
+queue reset”), which touches only `mes_v11_0.c` and `mes_v12_0.c`. MES
+12.1 was copied afterward with the old offset still in place.
 
-**Step 4.2:** Record: From the commit trailers only: reviewer Hawking
-Zhang, committer Alex Deucher. Original To/Cc list unverified because
-`b4 dig -w` could not reach lore.
+**Step 3.3**
+Record: Recent history of `mes_v12_1.c` includes hang-detect support
+(`65f8a3676d12a`) and does not change `reset_hw_queue`. `git log -S`
+shows `reset_queue_only = 1` only as the commented line from the initial
+commit, and `enable_compute_pipe_reset` is not set anywhere in this `.c`
+file. This commit is standalone. The later series mate “drm/amdgpu: Set
+queue reset method for GC 12.1” is not in this tree. “drm/amdgpu: Update
+queue reset support version” (`b428f83c7c254`) is already here and
+raises the GC 12.1 MES requirement from `0x73` to `0x7b` because the
+implementation switched to per-queue reset. The version gate landed
+without the packet fix.
 
-**Step 4.3:** Record: No Reported-by and no Link. No bugzilla or syzbot
-report. Severity is from the code path, not a user report.
+**Step 3.4**
+Record: Amber Lin has a run of MES queue-reset commits already in this
+tree (`c847c557bba84`, `eed95012c71ad`, `65f8a3676d12a`,
+`b428f83c7c254`). Alex Deucher signed off. Jesse Zhang reviewed; he
+authored the earlier v11/v12.0 status-offset fix.
 
-**Step 4.4:** Record: Subject has no “N/M”. Only this commit on that
-file by Le Ma. Standalone relative to `2a3a5b5b147a2`.
+**Step 3.5**
+Record: No prerequisite commit. `enable_compute_pipe_reset`,
+`MESAPI__RESET`, and `AMDGPU_MES_SCHED_PIPE` all exist here. The patch
+applies cleanly.
 
-**Step 4.5:** Record: Stable-list search not completed (lore blocked).
-No stable discussion verified. The commit is in mainline: `git name-rev`
-reports `tags/v7.4-rc1~113^2~17^2~319`; v7.4-rc1 is 2026-11-01. `linux-
-next/master` and `origin/master` have no later change to this callback.
+## Phase 4: Mailing list
 
-## PHASE 5: CODE SEMANTIC ANALYSIS
+**Step 4.1**
+Record: The fix is not in this git history, so `b4 dig` has no local SHA
+to match. Lore search returned 403. The v1 submission is at
+https://www.mail-archive.com/amd-
+gfx@lists.freedesktop.org/msg148746.html (“[PATCH 1/2] drm/amdgpu: Fix
+per queue reset on MES 12.1”, Amber Lin, 2026-08-11). That v1 sets
+`reset_queue_only`, fixes the `api_status` offset, and sets
+`enable_compute_pipe_reset`, and still selects the KIQ pipe under
+unified MES. The commit under review also forces
+`AMDGPU_MES_SCHED_PIPE`. It was pulled for drm-next-7.4
+(https://lists.freedesktop.org/archives/amd-
+gfx/2026-September/152797.html) next to “Set queue reset method for GC
+12.1” and “Update queue reset support version”. No NAK was visible in
+the fetched v1 page.
 
-**Step 5.1:** Record: Added `nbio_v6_3_2_get_rom_offset`. Modified
-initializer `nbio_v6_3_2_funcs`.
+**Step 4.2**
+Record: `b4 dig -w` could not be run without the upstream SHA. The
+committed tags show Jesse Zhang reviewed and Alex Deucher applied it. v1
+went to amd-gfx.
 
-**Step 5.2:** Record: The new function is reached only through
-`adev->nbio.funcs->get_rom_offset` in
-`amdgpu_soc15_read_bios_from_rom()` (`amdgpu_bios.c`). Callers of that
-helper are the `read_bios_from_rom` ops in `soc_v1_0.c`, `soc15.c`,
-`soc21.c`, `soc24.c`, and `nv.c`. For this IP, discovery assigns
-`nbio_v6_3_2_funcs` only for `IP_VERSION(6, 3, 2)`, and GC 12.1.0 uses
-`soc_v1_0_asic_funcs`, which sets `.read_bios_from_rom =
-amdgpu_soc15_read_bios_from_rom`. Probe context: after the common IP
-block’s `early_init`, `amdgpu_get_bios()` → `amdgpu_get_bios_dgpu()` →
-`amdgpu_read_bios_from_rom()`.
+**Step 4.3**
+Record: No Reported-by, syzbot, or bugzilla link. The failure mode is
+derived from the code, not from a public crash report.
 
-**Step 5.3:** Record: Callees are `RREG32_SOC15` and `REG_GET_FIELD`.
-The consumer shifts the result by 17 and writes it to the SMUIO ROM
-index register. SMUIO 14.0.2 and 15.0.8 in this tree both provide
-`get_rom_index_offset` / `get_rom_data_offset`. The function returns
-false immediately for `AMD_IS_APU`, so the callback is a dGPU path.
+**Step 4.4**
+Record: v1 was 1/2. The functional fix in `mes_v12_1.c` does not depend
+on patch 2. The version-gate commit from that work is already in this
+tree.
 
-**Step 5.4:** Record: Reachable on device probe for a non-APU with NBIO
-6.3.2, after ATRM, VFCT, VRAM BAR, platform ROM, and PCI ROM BAR have
-failed. Not a direct unprivileged syscall. If every source fails,
-`amdgpu_get_bios()` returns false and init returns `-EINVAL` unless
-`AMDGPU_VBIOS_OPTIONAL` is set. `amdgpu_device_get_vbios_flags()` sets
-skip/optional only when `aid_mask` is non-zero and the device is an APU
-or in passthrough. A normal dGPU requires a VBIOS image.
+**Step 4.5**
+Record: No stable-list discussion was retrieved. Lore queries failed
+with 403.
 
-**Step 5.5:** Record: Same register read exists in
-`nbio_v4_3_get_rom_offset` and `nbif_v6_3_1_get_rom_offset`, without the
-+1. No other NBIO 6.3.2 copy of this bug.
+## Phase 5: Call chain
 
-## PHASE 6: THIS TREE
+**Step 5.1**
+Record: `mes_v12_1_reset_hw_queue`, `mes_v12_1_set_hw_resources`. The
+ops table sets `.reset_hw_queue = mes_v12_1_reset_hw_queue` (line 983).
 
-**Step 6.1:** Record: Yes. `drivers/gpu/drm/amd/amdgpu/nbio_v6_3_2.c` is
-present. `nbio_v6_3_2_funcs` has no `.get_rom_offset`.
-`amdgpu_discovery.c` selects that table for `IP_VERSION(6, 3, 2)`. The
-bug has been in-tree since the April 2026 enablement, which is inside
-7.3 (released 2026-10-18). `git merge-base --is-ancestor 73a2a3b1722d
-HEAD` is false. `git describe HEAD` is `v7.3.6`.
+**Step 5.2**
+Record: `reset_hw_queue` is reached from:
 
-**Step 6.2:** Record: Clean apply. Both hunk contexts match the current
-file. The missing doorbell-size commit touches a different function.
+- `amdgpu_mes_reset_legacy_queue`, `amdgpu_mes_reset_queue_mmio`, and
+  `amdgpu_mes_reset_user_queue` in `amdgpu_mes.c`
+- `mes_userq_reset` in `mes_userqueue.c`
+- `sdma_v7_1_reset_queue` (`sdma_v7_1.c` line 792), and SDMA 7.1 enables
+  `AMDGPU_RESET_TYPE_PER_QUEUE` and sets `.reset =
+  sdma_v7_1_reset_queue`. The SDMA 7.1 trap source id is
+  `GFX_12_1_0__SRCID__SDMA_TRAP`.
+- KFD: `remove_queue_mes_on_reset_option` calls `reset_queues_mes` when
+  remove fails (`kfd_device_queue_manager.c` line 320).
+  `reset_queues_mes` calls `amdgpu_gfx_reset_mes_compute` when
+  `amdgpu_mes_queue_reset_by_mes_supported()` is true. That helper
+  returns true for GC 12.1 when `mes.sched_version >= 0x7b`.
+  `amdgpu_gfx_reset_mes_compute` then calls
+  `amdgpu_gfx_mes_reset_queue_start` (legacy queue), `mes_userq_reset`,
+  and `amdgpu_amdkfd_reset_mes_queue`. GFX 12.1 does not set
+  `use_mmio_for_reset`, so the KFD path uses the packet reset.
+- GFX 12.1 interrupt processing calls `kfd_dqm_suspend_bad_queue_mes` on
+  `SOC15_INTSRC_CP_BAD_OPCODE` (`kfd_int_process_v12_1.c` line 351), and
+  that calls `reset_queues_mes`.
 
-**Step 6.3:** Record: `git log --grep` / `-S` on this file in HEAD found
-no earlier `get_rom_offset` fix.
+`set_hw_resources` runs during MES init for every pipe.
 
-## PHASE 7: SUBSYSTEM
+**Step 5.3**
+Record: `reset_hw_queue` only fills a `MESAPI__RESET` packet and calls
+`mes_v12_1_submit_pkt_and_poll_completion`. That allocates a writeback
+slot, writes the fence into the packet, rings the MES pipe, and polls up
+to 2100 ms (longer under SR-IOV).
 
-**Step 7.1:** Record: [DRM amdgpu, NBIO for a specific ASIC] [IMPORTANT
-for owners of that GPU; peripheral for everyone else].
+**Step 5.4**
+Record: Reachable from userspace. A hung KFD/compute queue or a bad-
+opcode interrupt on GC 12.1, and an SDMA 7.1 queue timeout, enter this
+function. It is not an init-only or debug-only path.
+`detect_and_reset_hung_queues` is called with `detect_only=true` from
+`amdgpu_gfx_reset_mes_compute`, so the actual reset is `reset_hw_queue`.
 
-**Step 7.2:** Record: soc v1.0 / GC 12.1 and NBIO 6.3.2 are actively
-landing (support from Dec 2025, NBIO block April 2026, this fix in the
-7.4 merge window). The hole is in support this tree already ships.
+**Step 5.5**
+Record: MES 11 and MES 12.0 already set `reset_queue_only` and use
+`offsetof(union MESAPI__RESET, api_status)`. MES 12.1’s detect-and-reset
+helper already uses the RESET offset and scheduler pipe. Only
+`mes_v12_1_reset_hw_queue` still has the REMOVE_QUEUE offset.
 
-## PHASE 8: IMPACT AND RISK
+## Phase 6: This tree
 
-**Step 8.1:** Record: Driver-specific. Only `IP_VERSION(6, 3, 2)`
-discrete GPUs. Other ASICs keep their own NBIO ops.
+**Step 6.1**
+Record: `git describe HEAD` is `v7.3.6` (`VERSION=7`, `PATCHLEVEL=3`,
+`SUBLEVEL=6`). `mes_v12_1_reset_hw_queue` at lines 377–401 still has the
+commented `reset_queue_only`, the unified-MES KIQ pipe choice, and
+`offsetof(union MESAPI__REMOVE_QUEUE, api_status)`.
+`mes_v12_1_set_hw_resources` does not set `enable_compute_pipe_reset`.
+GC 12.1 installs `mes_v12_1_ip_block` (`amdgpu_discovery.c`
+`IP_VERSION(12, 1, 0)`). The bug is in this tree.
 
-**Step 8.2:** Record: Trigger is probe when VBIOS must come from SPI
-ROM. Earlier sources can hide it. An unprivileged user does not invoke
-it directly; loading the driver on that hardware does. Timing-
-independent.
+**Step 6.2**
+Record: `git apply --check` returned 0. Clean apply.
 
-**Step 8.3:** Record: [Failure: SPI read at index 0 fails the ATOM
-signature, that source is skipped, and if nothing else supplies a VBIOS
-the device init fails with `-EINVAL`.] [Severity: HIGH for that GPU
-(does not initialize). Not a panic, data corruption, or security bug.]
+**Step 6.3**
+Record: No other fix of this function is in the file history.
+`ad7c088e31f02` fixed only v11 and v12.0.
 
-**Step 8.4:** Record: [Benefit: high for NBIO 6.3.2 dGPUs that need SPI
-VBIOS; none for other hardware.] [Risk: very low, 16 lines, one ops
-table, signature check limits a bad offset.] [Favorable.]
+## Phase 7: Subsystem
 
-## PHASE 9: SYNTHESIS
+**Step 7.1**
+Record: DRM amdgpu, MES firmware scheduler for GC 12.1. Criticality is
+IMPORTANT for owners of that GPU (compute and SDMA recovery), peripheral
+for everyone else.
 
-**Step 9.1:** For: real init failure on hardware this tree already
-claims to support; hardware off-by-one workaround; same pattern as older
-NBIO blocks; maintainer-committed; in mainline since v7.4-rc1 with no
-fixup; registers, callback slot, and caller already here; clean apply;
-no new API. Against: no user report; SPI ROM is a late fallback; comment
-says “Temp W/A”; new ASIC rather than a regression in old code; mailing-
-list thread not retrieved. Unresolved: lore discussion; which SMUIO
-version the shipping NBIO 6.3.2 board reports (14.0.2 and 15.0.8 in this
-tree do implement the ROM index/data accessors the caller requires).
+**Step 7.2**
+Record: `mes_v12_1.c` is actively changed (queue reset, suspend/resume,
+multi-XCC). The bug dates from the initial import, not from a later
+refactor.
 
-**Step 9.2:**
-1. Obviously correct and tested? PASS — same hook as v4.3 / nbif 6.3.1,
-   reviewed and committed by the amdgpu maintainers, unchanged through
-   v7.4-rc1. No separate Tested-by.
-2. Fixes a real bug that affects users? PASS — wrong SPI index, VBIOS
-   signature miss, probe can return `-EINVAL`.
-3. Important? PASS — hardware quirk and failed device init. Severity
-   HIGH for that GPU, not universal.
-4. Small and contained? PASS — +16 lines, one file.
-5. No new features or APIs? PASS — fills an existing function pointer.
-   The +1 is a silicon workaround, which stable rules allow.
-6. Applies to this tree? PASS — code and symbols are present; contexts
-   match.
+## Phase 8: Impact and risk
 
-**Step 9.3:** Record: Hardware quirk/workaround for NBIO 6.3.2 ROM
-offset, on a driver block already in this tree. Not a new driver, device
-ID, DT change, or build fix.
+**Step 8.1**
+Record: Driver-specific and platform-specific. GC 12.1 with MES,
+including SDMA 7.1 per-queue reset and KFD queue reset when MES firmware
+is at least `0x7b`. That version gate is already in this tree.
 
-**Step 9.4:** Backport it. Users of 7.3.6 with NBIO 6.3.2 already run
-this driver. SPI ROM fetch is wired through `soc_v1_0` and currently
-forces offset 0, so the image the register is meant to locate is never
-read. The fix is the existing callback plus the documented +1, does not
-touch other ASICs, and does not need the unrelated doorbell-size commit.
+**Step 8.2**
+Record: Triggered when the driver tries to reset one hung queue: KFD
+remove failure, CP bad-opcode interrupt, or SDMA ring timeout. Not every
+boot. An unprivileged process that can submit GPU work can hit a hang
+and then this path. With the default `amdgpu_uni_mes=1`, the packet goes
+to the KIQ pipe.
+
+**Step 8.3**
+Record: The completion fence is never written where MES looks, so the
+poll fails with `-ETIMEDOUT` after about 2.1 seconds and logs “MES
+failed to respond”. `reset_queue_only` is clear, so the doorbell is not
+a per-queue reset target. KFD then reports that MES may be unrecoverable
+and calls `kfd_hws_hang`, which escalates to a GPU reset. Severity is
+HIGH: queue-level recovery does not work, and the machine pays a full
+GPU reset or a stuck compute process.
+
+**Step 8.4**
+Record: Benefit is high for GC 12.1 hang recovery. Risk is low: a few
+lines, the same pattern as the MES 11/12.0 fix, and a clean apply. The
+pipe-reset bit only changes firmware fallback after a queue reset fails.
+
+## Phase 9: Synthesis
+
+**Step 9.1**
+For: wrong `api_status` offset (24 vs 112) makes the fence wait fail;
+`reset_queue_only` is disabled so the doorbell is ignored; default
+unified MES sends the packet to pipe 1; the same bug was already fixed
+for older MES; KFD and SDMA 7.1 call this on real hangs; the version
+gate for the new method is already in 7.3.6; the patch is small,
+reviewed, and applies cleanly.
+
+Against: no public crash report; `enable_compute_pipe_reset` widens a
+failed queue reset into a pipe reset; the first mailing-list version did
+not force the scheduler pipe. Neither outweighs a broken recovery path.
+
+Unresolved: full review thread after v1 (lore returned 403). Whether
+every MES 12.1 firmware build treats `enable_compute_pipe_reset` as
+reserved was not verified; the bit is already in this tree’s v12 API
+header, and the author states current firmware needs it.
+
+**Step 9.2**
+
+1. Obviously correct and tested? PASS. Offset mismatch was measured. The
+   pattern matches the in-tree v11/v12.0 fix. Maintainer signed off.
+2. Fixes a real bug that affects users? PASS. GC 12.1 queue reset is
+   live and fails.
+3. Important issue? PASS. Hang recovery times out and escalates to an
+   HWS hang / GPU reset. Severity HIGH.
+4. Small and contained? PASS. One function’s packet setup plus one
+   firmware bit.
+5. No new features or APIs? PASS. It makes the existing `reset_hw_queue`
+   op match the firmware ABI.
+6. Can apply to the local tree? PASS. `git apply --check` succeeded on
+   v7.3.6.
+
+**Step 9.3**
+Record: Not a device-id, quirk, DT, build, or documentation exception.
+It qualifies as a normal bug fix.
+
+**Step 9.4**
+On this 7.3.6 tree the MES 12.1 per-queue reset path is present, called
+from KFD and SDMA hang handling, and cannot complete successfully. The
+patch is the same class of fix already taken for MES 11 and MES 12.0,
+and it applies as-is.
 
 Verification:
-- [Phase 1] `git show 73a2a3b1722d`: subject, body, SOB Le Ma, Reviewed-
-  by Hawking Zhang, SOB Alex Deucher; no Fixes/Reported-by/Link/Cc
-  stable
-- [Phase 2] Diff is +16 in `nbio_v6_3_2.c`: new
-  `nbio_v6_3_2_get_rom_offset()` reads `regREGS_ROM_OFFSET_CTRL`, adds
-  1, and is stored in `nbio_v6_3_2_funcs`
-- [Phase 2] `amdgpu_bios.c` 624–630: NULL callback forces `rom_offset =
-  0`; non-NULL value is shifted by 17
-- [Phase 2] Signature gate is `0x55 0xAA` plus `" 761295520"` at offset
-  0x30 (`amdgpu_bios.c`)
-- [Phase 3] `44101a4a415ab` and `9e09187b6b6aa` are the only commits to
-  this file on HEAD; both are ancestors of HEAD
-- [Phase 3] `fb1d68351373` added the `get_rom_offset` member
-  (2022-04-28)
-- [Phase 3] `2a3a5b5b147a2` is not an ancestor of HEAD and only changes
-  VCN doorbell size 8→11
-- [Phase 3] `git merge-base --is-ancestor 73a2a3b1722d HEAD` exit 1;
-  ancestor of `origin/master` exit 0
-- [Phase 4] `b4 dig -c 73a2a3b1722d` failed: lore server error.
-  UNVERIFIED: mailing-list thread
-- [Phase 4] `git name-rev`: `tags/v7.4-rc1~113^2~17^2~319`; v7.4-rc1
-  dated 2026-11-01; no follow-up on the file in `origin/master` or
-  `linux-next/master`
-- [Phase 5] Grep: only caller is `amdgpu_soc15_read_bios_from_rom`; APU
-  returns false before the callback; dGPU order ends at SPI ROM then
-  disabled ROM BAR
-- [Phase 5] `soc_v1_0_asic_funcs.read_bios_from_rom` is set; discovery
-  uses `nbio_v6_3_2_funcs` only for IP 6.3.2
-- [Phase 5] `amdgpu_device.c`: failed `amdgpu_get_bios()` returns
-  `-EINVAL` unless VBIOS is optional
-- [Phase 6] `git describe HEAD` = v7.3.6; Makefile
-  VERSION/PATCHLEVEL/SUBLEVEL = 7.3.6; `get_rom_offset` absent from
-  `nbio_v6_3_2_funcs`; `regREGS_ROM_OFFSET_CTRL` is `0xcc23` and
-  `ROM_OFFSET` mask is `0x7F` in the 6.3.2 headers
-- [Phase 6] Current funcs-table tail matches the patch context through
-  `.init_registers`
-- [Phase 8] Failure mode verified in code as signature failure then
-  `-EINVAL`, not a panic
-- UNVERIFIED: lore discussion and the exact SMUIO IP version paired with
-  NBIO 6.3.2 on hardware; 14.0.2 and 15.0.8 in this tree do provide the
-  ROM index/data ops
+- [Phase 1] Parsed the supplied message: Reviewed-by Jesse Zhang; SOB
+  Amber Lin and Alex Deucher; no Fixes/Reported-by/Link
+- [Phase 2] Read `mes_v12_1_reset_hw_queue` (lines 377–401) and
+  `mes_v12_1_set_hw_resources` (lines 741–745); fence write and
+  `-ETIMEDOUT` path at lines 204–255
+- [Phase 2] Compiled `offsetof` against `mes_v12_api_def.h`: REMOVE
+  `api_status` 24, RESET `api_status` 112, RESET `doorbell_offset_addr`
+  24
+- [Phase 2] `AMDGPU_MES_SCHED_PIPE` is pipe 0, `AMDGPU_MES_KIQ_PIPE` is
+  pipe 1; `amdgpu_uni_mes` default is 1; GC 12.1 copies it into
+  `enable_uni_mes`
+- [Phase 2] `git apply --check` of the supplied diff: exit 0
+- [Phase 3] `git blame` and `git merge-base --is-ancestor e220edf2d6fd6
+  HEAD`: bug introduced with initial MES 12.1 support, present in HEAD
+- [Phase 3] `ad7c088e31f02` fixed the same offset in `mes_v11_0.c` and
+  `mes_v12_0.c` only
+- [Phase 3] `b428f83c7c254` is in this tree and requires MES 12.1 sched
+  `>= 0x7b` for per-queue reset; subject search found no “Set queue
+  reset method for GC 12.1” and no “Fix reset_hw_queue on MES 12.1”
+- [Phase 4] Fetched v1 at https://www.mail-archive.com/amd-
+  gfx@lists.freedesktop.org/msg148746.html and the drm-next-7.4 pull
+  listing this commit
+- [Phase 4] `b4 dig` was not usable: the fix SHA is not in this repo;
+  lore search returned 403
+- [Phase 5] Callers: `amdgpu_mes.c` reset helpers, `mes_userq_reset`,
+  `sdma_v7_1_reset_queue`, `reset_queues_mes` →
+  `amdgpu_gfx_reset_mes_compute`, and `kfd_int_process_v12_1.c` bad-
+  opcode path → `kfd_dqm_suspend_bad_queue_mes`
+- [Phase 6] `git describe HEAD` = `v7.3.6`; buggy lines still present;
+  no prior fix in `mes_v12_1.c`
+- [Phase 8] Failure mode: status poll fails with `-ETIMEDOUT`; KFD logs
+  an unrecoverable MES state and calls `kfd_hws_hang`
+- UNVERIFIED: later-than-v1 review comments on forcing
+  `AMDGPU_MES_SCHED_PIPE`, and runtime behavior of
+  `enable_compute_pipe_reset` on firmware older than 0x7b
 
 **YES**
 
- drivers/gpu/drm/amd/amdgpu/nbio_v6_3_2.c | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ drivers/gpu/drm/amd/amdgpu/mes_v12_1.c | 14 +++++---------
+ 1 file changed, 5 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/nbio_v6_3_2.c b/drivers/gpu/drm/amd/amdgpu/nbio_v6_3_2.c
-index 5e8f466f23ad3..61682df53fef4 100644
---- a/drivers/gpu/drm/amd/amdgpu/nbio_v6_3_2.c
-+++ b/drivers/gpu/drm/amd/amdgpu/nbio_v6_3_2.c
-@@ -83,6 +83,21 @@ static u32 nbio_v6_3_2_get_memsize(struct amdgpu_device *adev)
- 	return RREG32_SOC15(NBIO, 0, regRCC_DEV0_EPF0_RCC_CONFIG_MEMSIZE);
+diff --git a/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c b/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c
+index f1098118d5c05..8ecd9cc85cd9e 100644
+--- a/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c
++++ b/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c
+@@ -378,7 +378,6 @@ static int mes_v12_1_reset_hw_queue(struct amdgpu_mes *mes,
+ 				    struct mes_reset_queue_input *input)
+ {
+ 	union MESAPI__RESET mes_reset_queue_pkt;
+-	int pipe;
+ 
+ 	memset(&mes_reset_queue_pkt, 0, sizeof(mes_reset_queue_pkt));
+ 
+@@ -388,17 +387,12 @@ static int mes_v12_1_reset_hw_queue(struct amdgpu_mes *mes,
+ 
+ 	mes_reset_queue_pkt.doorbell_offset = input->doorbell_offset;
+ 	/* mes_reset_queue_pkt.gang_context_addr = input->gang_context_addr; */
+-	/*mes_reset_queue_pkt.reset_queue_only = 1;*/
+-
+-	if (mes->adev->enable_uni_mes)
+-		pipe = AMDGPU_MES_KIQ_PIPE;
+-	else
+-		pipe = AMDGPU_MES_SCHED_PIPE;
++	mes_reset_queue_pkt.reset_queue_only = 1;
+ 
+ 	return mes_v12_1_submit_pkt_and_poll_completion(mes,
+-			input->xcc_id, pipe,
++			input->xcc_id, AMDGPU_MES_SCHED_PIPE,
+ 			&mes_reset_queue_pkt, sizeof(mes_reset_queue_pkt),
+-			offsetof(union MESAPI__REMOVE_QUEUE, api_status));
++			offsetof(union MESAPI__RESET, api_status));
  }
  
-+static u32 nbio_v6_3_2_get_rom_offset(struct amdgpu_device *adev)
-+{
-+	u32 data, rom_offset;
-+
-+	data = RREG32_SOC15(NBIO, 0, regREGS_ROM_OFFSET_CTRL);
-+	rom_offset = REG_GET_FIELD(data, REGS_ROM_OFFSET_CTRL, ROM_OFFSET);
-+
-+	/* Temp W/A for nbio v6.3.2. Retrieving rom_offset as 1 but vbios
-+	 * image is actually located from offset 2
-+	 */
-+	rom_offset += 1;
-+
-+	return rom_offset;
-+}
-+
- static void nbio_v6_3_2_enable_doorbell_aperture(struct amdgpu_device *adev,
- 						 bool enable)
- {
-@@ -366,4 +381,5 @@ const struct amdgpu_nbio_funcs nbio_v6_3_2_funcs = {
- 	.sdma_doorbell_range = nbio_v6_3_2_sdma_doorbell_range,
- 	.vcn_doorbell_range = nbio_v6_3_2_vcn_doorbell_range,
- 	.init_registers = nbio_v6_3_2_init_registers,
-+	.get_rom_offset = nbio_v6_3_2_get_rom_offset,
- };
+ static int mes_v12_1_map_legacy_queue(struct amdgpu_mes *mes,
+@@ -743,6 +737,8 @@ static int mes_v12_1_set_hw_resources(struct amdgpu_mes *mes,
+ 	mes_set_hw_res_pkt.use_different_vmid_compute = 1;
+ 	mes_set_hw_res_pkt.enable_reg_active_poll = 1;
+ 	mes_set_hw_res_pkt.enable_level_process_quantum_check = 1;
++	/* proceeds pipe reset if queue reset fails */
++	mes_set_hw_res_pkt.enable_compute_pipe_reset = 1;
+ 
+ 	/*
+ 	 * Keep oversubscribe timer for sdma . When we have unmapped doorbell
 -- 
 2.53.0
 
