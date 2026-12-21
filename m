@@ -2,123 +2,122 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A975E606A332
-	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 12:24:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01115606A31A
+	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 12:25:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Z9uDsIms
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=0TrQMEEN
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 47CF410E093;
-	Mon, 21 Dec 2026 12:24:43 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7CE3610E93C;
+	Mon, 21 Dec 2026 12:25:08 +0000 (UTC)
 Received: from BN1PR04CU002.outbound.protection.outlook.com
- (mail-eastus2azon11010012.outbound.protection.outlook.com [52.101.56.12])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8417310E093
- for <amd-gfx@lists.freedesktop.org>; Mon, 21 Dec 2026 12:24:37 +0000 (UTC)
+ (mail-eastus2azon11010005.outbound.protection.outlook.com [52.101.56.5])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C7FC510E8F4
+ for <amd-gfx@lists.freedesktop.org>; Mon, 21 Dec 2026 12:25:01 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=mA8wsbVhpOr1twx5tIJ6x1MXRBRVw+Syekz7u7AXu9EDyc/O3GZ3dE7ZIO2Y0VsfaaxBHzMVFHEEjV1vW4/0Q92ZfQXgIwtpFGs8+oLV2p65BB+TUZ83jyD8ommEzE3PIj3Xk6mcZAkYDMeVSRhLaCUMi22H3cYeplMSfyKZicbHTJ4egCXHrmsqCc0+rWAIrBjGyVhLg0L0J6yd2BrBbA7d+wCfDjP86czdHh8yBtdhYXSv3yXGyLg5Uapov58duHkMCrZnnPMojxsCB7K+uWf2azNiXX8/daCdqaMF0SSOpITEBst6ylbtuSA2WLl5WhH7TffGJKBdUKMzDCAD4Q==
+ b=RHOv1edWsN6qk9P9q5uDqssXu1pmFxak5losxwn5Y4IN58hroRQEaEY8FyJbg91ylZaUIbWsmxnVsuUroiraGLuNrGI9PbON4pzXrLyLiB3qhfND1Q1yTBokCpQ9VQoSsDfckL9zitM/Y2movCKlIk55Eey2sokQ+aVXuENo3ajm+0RWBI5tJc/JsAaXDHIdjlaBX190JczDc1v++oz0TJ+bddyWyTEgWCCqGSYgduxGoQtIk6SrGvOFuF282P9m6+TuN2BoV9yg9wTRHbNJgrmpXc8Q0sABBd+uLrQOE955L/GHDqknqpe9x1t2NkCfwdIKt0ux8MD8uHY5/9Yf4w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=gJPK5zwaVOnuVJI4TuOVCk43sP1G3jLzK2lwE2Fjfwg=;
- b=izvTrjicl+1Agr7MPWKQbun0Kw7rqG92+eiCklOJB1wAiTsJlHYVpYyBdSmuKTh4NY5IR4GkJl5R7tLuWVQxIDjUXvpPrk7TfvN5DhvwY+LbJrjN6IM5ebR3JY4k2qxYV5F9oWeeKN4P7sAGnZDnTiBiJA0F58fi7RimpgfPF19s7cieHpBFCSKSut/Nf6UQ466wTzbtY3RJltVNUi90U2xY6f3SJrHSqbfEM65d7jETG35q2oKkrwzRH3xfytCSOrR408MPeyF+VlbtaepfjBTiQt/yi1W+t//c208VaAk4y9aDUFYS8kGMm7XTHIyYf1BYKoP0mNVVGqYzWqFTnw==
+ bh=eLe8cFGazForO7ykrcNrB+u/fzceMyOp7S3W+5687cc=;
+ b=Z5JRHl1jry0ZW1eVjpJiMwRIvS+BeOvq4qeJ45UxpPnXajSRX5FkYljlw66leaFIOnzfLDsaF6C3djI0daZzeXqS+IerwfK7hEyw2QmimaYME0+3Zj6mSMH5YySm69q58np+4mW0nzeggPtHUaPIFxdMMDvzntFIph0PW0QZzlPfUR5b8w8Y/jYpGlIGnY9KbpKB5fuvxkvtm36JEd6wDqWqV9fkuEHyLAzidSiniZJj9B1M4+0fNqg4JdGPFZWWVX46xJanH0tFB6QGKkOBHUsYUgHinQm0NEZeeqpnTgHgloKE7j7Z2eC1vPOOe5CxRkCMxOXuXFQ+GjfVdbO98g==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
  header.d=amd.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=gJPK5zwaVOnuVJI4TuOVCk43sP1G3jLzK2lwE2Fjfwg=;
- b=Z9uDsImsr1bn4ktCGaLGHa2f99ZGSKoKcNyAUVBHFcHyElv+tF4AGRhsYsGQdv5TvVpV+tRH0vsaSzFcBxUUQ1ZbvPPfDkNS7UifOhesqlRTlpTPPY38cP13Aq7lM4psEJQQE/dhwnDH3OdstNzm807jwip5+IO/kw+24Uef/mQ=
+ bh=eLe8cFGazForO7ykrcNrB+u/fzceMyOp7S3W+5687cc=;
+ b=0TrQMEEN+UlwhUerTeJbIeXp/lhTmMl/Qc0rAqzN2NJnq/fbXBKwzzGWOItCs49iizqCSY7V93HheFOUvYwApkkNxK6vPCKaU8VrpiD8OYTwmz/qk4TDWGJkpNcRTFpxG6nP7f9+naFf5Cmdos+TtBmJter1ECf3KU+jVVScHyo=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=amd.com;
 Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
  by CH0PR12MB8530.namprd12.prod.outlook.com (2603:10b6:610:188::10)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
- 2026 12:24:34 +0000
+ 2026 12:24:59 +0000
 Received: from PH7PR12MB5685.namprd12.prod.outlook.com
  ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
  ([fe80::ce69:cfae:774d:a65c%5]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
- 12:24:34 +0000
-Message-ID: <728cfaf4-e93c-4d3a-9446-2d1694478d25@amd.com>
-Date: Mon, 21 Dec 2026 13:24:30 +0100
+ 12:24:58 +0000
+Message-ID: <a7446dd2-b237-41cc-9269-4a0f9a732214@amd.com>
+Date: Mon, 21 Dec 2026 13:24:55 +0100
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/3] drm/amdgpu: re-run the jobs of collateral rings in a
- multi-ring reset
+Subject: Re: [PATCH 3/3] drm/amdgpu: give running jobs a second chance when
+ blame is unclear
 To: Craig Andrews <candrews@integralblue.com>, amd-gfx@lists.freedesktop.org
-Cc: Alex Deucher <alexander.deucher@amd.com>,
- =?UTF-8?Q?Timur_Krist=C3=B3f?= <timur.kristof@gmail.com>
+Cc: Alex Deucher <alexander.deucher@amd.com>
 References: <20261221060209.195066-1-candrews@integralblue.com>
- <20261221060209.195066-3-candrews@integralblue.com>
+ <20261221060209.195066-4-candrews@integralblue.com>
 Content-Language: en-US
 From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-In-Reply-To: <20261221060209.195066-3-candrews@integralblue.com>
+In-Reply-To: <20261221060209.195066-4-candrews@integralblue.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: FR4P281CA0422.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:d1::16) To PH7PR12MB5685.namprd12.prod.outlook.com
+X-ClientProxiedBy: FR4P281CA0074.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:ce::11) To PH7PR12MB5685.namprd12.prod.outlook.com
  (2603:10b6:510:13c::22)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|CH0PR12MB8530:EE_
-X-MS-Office365-Filtering-Correlation-Id: f082b3cd-7add-49b9-5f8c-08df5f5d5edd
+X-MS-Office365-Filtering-Correlation-Id: 91e0aab8-daa5-4ae1-e4e4-08df5f5d6db2
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|1800799024|366016|23010399003|376014|22082099003|18002099003|10067099003|261022105027099003|261009223327099003|261009221227099003|261009223027099003|261009221727099003|261009220027099003|261102123227099003|261021123027099003|261026140227099003|261022075727099003|261028144727099003|261021121427099003|6133799003|56012099006|11063799006|4143699003|3023799007;
-X-Microsoft-Antispam-Message-Info: OJYN8y7CKp42boDXviBEPh1uVFu1t9dtGbKzkhW6z/6EcGYks2fO879z9qjF1/+4NSuFd702CcmO9CQXsWhxCbihB5r9s/DAXXa5EZCcaVHZYsghPgxFkWXYIZ3XknmR1+4cEs40Lk4L9CkigIFmaIlZjnGUEg6Eyip3tUAdV1sROKtDMuHgtgkZvucCGIs2jOrDx/UJwLoh/Aice763/xDGqdN1ZRF0ebQBltco4TWGqDQQtdby6M3/omHs5vpxCJjkytS2RAmlj3uqJVq4I3incI+0eXf3pokDHkj3pr7fV9RPquPdXdyrZGNGdVd0DUNbU9JP4VTqICJqdTrjhVgKF5Qb/ysl67YUVvHLEl1nGpyMQitnpcof4abT4vlyFihJX9R3KRfUuT1A5vv2WEyPJKHVUFnq7VmFCP6OP7cdnFgy+DMDrm/n7coJcNvuya9Z3ISO+YctMnWJfj1MavI59S27bIy0xRJh50sEd4BzJ11ipYg41ViI2YcMG66nczQKBZYSRDhFeRuuSCvZR1vn1PT8MMezqUTbCH66k+fWfW/srbmjX6Kg9syCLruEzrjQiN648y4W4AwopAQDRLiLE+UQgdfula5UstHNiASZVJy78yiJLXtDynovN6YRUaVsdiqxJmS2UqFfGYb7tEPh1QCMJK3XeFKKGFkdxuA=
+ ARA:13230040|1800799024|366016|23010399003|376014|22082099003|18002099003|10067099003|261022105027099003|261009223027099003|261102123227099003|261021123027099003|261026140227099003|261022075727099003|261026121527099003|261028144727099003|261021121427099003|6133799003|56012099006|11063799006|5023799004|4143699003;
+X-Microsoft-Antispam-Message-Info: 8iWgIFQ6NGasf/CIZUMS7mN660w9FkeHNsKUIBiUpuU2zST6klki2UfbyHVtv7PN7cEPnhGU0C6BDTANAYLXRVCpHR8J2dvrSAIn4DdJ1AX3ClVosmt8nEsPx5UiRbvl8gQApYR4BYMNWSduXaN0TO3RXz+DRsPoDARUbw1Am/HtgKAX4dVOB3DW+znMlw5Za+qISki4WdLI6Csw9s1FBWrxGibavJR28JdN1I2nByu0uJNoenVGew6TjJ+JZYBgqMkrQya4L0RJRLEj4vbpZDF/Raj35CCuQ3RC/w5yDySkt/iqanF8m/4nvOMgqS3qJ3RkSc4o5uKcLRzDSR8sfm+vYcEw4JnU69ulMd4D11Pt3DdZ5BWybTnU8KDD5IEcUAjopKRMoJad8tUiWLmuUoZqzC/k9InsZL8xKtQaJhuBmi2XIoX624HbvMXC89rV3qjQgurrIRRj0zedUFoaAhTrEUpyf0aOnfwSbzAUcTYtPAEBuCkvwTjoMZS96UugneWUM3ro0bvQXUTb8spLhIAhJKv19VC1q5deO/p8uHnLfbcK3J5hBbVMkHSBxZPO5TdB/wxRncOerbSFEZ0MEYbBiK9n14DeWmVegyYjxxq/w29HvUZrQq01nthihww5MLQQeRtLFa3jR9C3vdaTpizCsoRVVvzCMG7W8/QAL+c=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:PH7PR12MB5685.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(22082099003)(18002099003)(10067099003)(261022105027099003)(261009223327099003)(261009221227099003)(261009223027099003)(261009221727099003)(261009220027099003)(261102123227099003)(261021123027099003)(261026140227099003)(261022075727099003)(261028144727099003)(261021121427099003)(6133799003)(56012099006)(11063799006)(4143699003)(3023799007);
+ SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(22082099003)(18002099003)(10067099003)(261022105027099003)(261009223027099003)(261102123227099003)(261021123027099003)(261026140227099003)(261022075727099003)(261026121527099003)(261028144727099003)(261021121427099003)(6133799003)(56012099006)(11063799006)(5023799004)(4143699003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?b3g5MDNDemJMMFJjWnd3MlV5NEs3VTdYMzBWWTJ4OWhVSmZWK3V1dFJkbS8y?=
- =?utf-8?B?Z0RveDJNYWoyblQ0a3VxWFBMWFY2bDZBdVNUZ1NvQ2RoMDNnbm9DNjU1ZURO?=
- =?utf-8?B?allJVWozYlRCQ21GV0ZuSUNhUkxqZGg1UzEzbGJGY0NQeEJwUit0NFpmVVRp?=
- =?utf-8?B?TzhHTVZvY2prZ0k3ZmlIenZwN2tOSFJzKzhuT3VDYld2d25yTDNlS0tuQm43?=
- =?utf-8?B?Sk5KZ1BpS2FsbnorRncxbDlPN2ZUTzIzam04RlREcEExeS9uNjB1dXRWeFhn?=
- =?utf-8?B?LzNBejEwa1lXZDc2V1dLVVhubFJtQUNZN2wveWJ4QVNad1BqcmpOYUYxdW9l?=
- =?utf-8?B?cW53ZWxoSk9qOWxRZnVhU0Z5aVpyNjlmRFF1bXBHbWU0YndaZWNpaW1iRWlZ?=
- =?utf-8?B?aTAvYUI1U1lZUG9TSnJQcVVRQVlWL2xtMDZUbHFscnhVWCtKOE1MWlNFeFZE?=
- =?utf-8?B?SFB6dnRlc1NGQm9ZR1VGcEFYVkc4QW9NY0JtMmpCb0RVaDllY3ZFMmxnZFdW?=
- =?utf-8?B?N1E5dExFWkJhZXVpOWd6UFFhb1g1K1ordm4wYUk0bUVYM05lR0lCNzlMK2hs?=
- =?utf-8?B?NTU1UWorL3o4ZU43dnpTOFBlSUMwVE1yMncrbGcwWjg1WUIvRi9ZbkhkczN0?=
- =?utf-8?B?T3ExVmpXZFZPWllTMUppdDh4eUc3Y3Z4cStMYWhWZ1owaGMxMTVUNzljclJG?=
- =?utf-8?B?a0dFbGQxUTJhTDJ4VGRKb2RTYkNsVFVocU41UjhPQzVXakhPQThCVjUxSExv?=
- =?utf-8?B?Q240cERiUHZvK21RM0paOE55NVlDNWRTb1RKWVB1Z0lCVHNMM2VKaWdvNXRq?=
- =?utf-8?B?UHEyYmZEdFFmQnowRjVRQysyTlBXdTk1Z0ZUd1hrUWxIdDJCVzkwTmtqcldW?=
- =?utf-8?B?REdYZG5sSEhXd2w2MVQ0Ujd5YUthTWJWbWI4TkcxdTIwdmtPajIvd25hTTNT?=
- =?utf-8?B?VUVpcnNpTGRLOXRFems5K1RuM1ZvamxUam4zY0dXMEcvSlhUbjUvVHJyUGk1?=
- =?utf-8?B?VCtxNUlVRGRobDdDdy9CU1Brc3FUbTVqVGVxTjhwSktOekdkOHhzUWZRcVoy?=
- =?utf-8?B?ZDc1YnJiV29PZVczNkhBQ2xubzRaeGNJTm91WFJMdVdmL0kxVXlSbWNOcTJm?=
- =?utf-8?B?T2tOaWlGa2ZTRlZrLzhJQ1E0UHJqR09RT2Y3cktWTjhUcEdNNE5hZ3pZYnF2?=
- =?utf-8?B?aWNCWVdNUlY4K1E3MUxndlJ6emF4eEtMSTdNK2N3R1lVZ0pxQU1yWHRBMlBk?=
- =?utf-8?B?ZUowcGlpejdOczAxRFhVNUVKVjRHSmhWdVhKUzVzd29WUGNBVmhMS2V5RXZF?=
- =?utf-8?B?ZFBnbXdreXdBRWF0NFZoWHp6K0tUSXgxRzZDUVJrK2Q1bEM1K0hDaWdyL3k3?=
- =?utf-8?B?SUorc213dU1wdEl0MW5lR3VZNHUyZ004bnZkY2hCcTRCMWRvVDdzVnRnWHRa?=
- =?utf-8?B?Z1MzbUxnYmZ1R1h3NkRIeWtsbHBHVENMSmlDaHFoUmFOZ24xM3RMMmlJUW00?=
- =?utf-8?B?aXZGbTU1SS9veG5rcElhQWVHMm0xaXVZOHNncnRBbnR4Tmo1bU9FR0ZpeDdz?=
- =?utf-8?B?QUtCRlpvNHUyQnNsK24zVE9ERnZtekJtQjIzbENNN3NuTzZtWXF5ZXVEZU1t?=
- =?utf-8?B?NWVxNjExN2t4empjb3duWDFXb1JYd0JzbmlEaUJxN1dvK3VEVnlEOG1IUmxl?=
- =?utf-8?B?YUtLWUR4NkJlRHhhMHAwdjhtdG5nb1laSHR1WG5lNUJibHlRd3VxYzF1L0t6?=
- =?utf-8?B?WE5wOHVUT2RwbGJjT3gzNVdNdGh5VFhUSWdJb1VDaUhvQ243YjNQbG1tR1VY?=
- =?utf-8?B?MDBMeko2OUpwU0ZOcmVRekVxZUNWaE0xbjllcVNjYWkxMHMyaFR1eG9oT3Fh?=
- =?utf-8?B?UHE1SG5xQ25XNnp3QkdIUE9wTWE0N0wvZmFxTFV6UEpMc3FzT1BTckVGUVR4?=
- =?utf-8?B?WUI1M2VoUEV6UXV5SEhlbnQ2UVROdXlleU9saE9WMis0VlUvSEdZcVN1dUx5?=
- =?utf-8?B?MktYQnBuUWdXQ3lvajhBSUhyRVNzeVQvMXNub21GalRFckhYQzU3UTU0Z1V4?=
- =?utf-8?B?eXY0bGhRSHJpWktTbTVmYlpMVFN5eGpZSmQ4d21yOWRMbXZzZ1BnQTdvYThV?=
- =?utf-8?B?NFErdmtMWGplZU1VYXFKK2w2SFAxNjMyT0p0U3FDQnpFcnhkSUFwZlI3MkJX?=
- =?utf-8?B?U1hMdEc0bkdINHBDY2dwYVhFeWhoYmE4WXlRWWZSY0hNYmZFcWRDSEZaSXZQ?=
- =?utf-8?B?MzZHZXZpbk9rS1NqYTNKYzJ0SVdSYkFrRlExeFZ0SU5VRTUrRDExbnZRc3ZC?=
- =?utf-8?Q?Wu9FBXTA8s4kxGouuQ?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?a0FueHpDKzFvelk4T2FUc05TRzN5UnBYUDVlVVZaVkszVFlCcjFla2pzbXZG?=
+ =?utf-8?B?OUUxUzJuclBCOWNCdEV4enZ3L3IwTFhRbnZhUXNjUUViN0pwUm1BUmJCdVpZ?=
+ =?utf-8?B?dE1GcEhWZEhZUmkzNkNVUEk5cFRhVVJwY1lCaCtkaXVqazNIa2lWZ1lOK1dH?=
+ =?utf-8?B?dzVJTUlvUlBCaWtwUStYL0toMThrb2g4TTlscy9ibFdjTGZrSmluY29zYlo5?=
+ =?utf-8?B?cXJBUnVORWNtUitTdmViR2dvemdlNkpiOFVEQnluQXNUajRlQlFYVUJQZFRy?=
+ =?utf-8?B?UFVBS3FDZHhmZW15TVZ1em5mSGF2S243bnJnY1h5QStZdVQ0bUxWQTFNUVo2?=
+ =?utf-8?B?STJCY3ZvYnR3S3lTQ2VOVjBwb295clhndEdoQXpWc3JqQzNXaUMyVE5sU3Zk?=
+ =?utf-8?B?V1RvSHBiR2NNOXB3UndBUjJzNmV0aWcyNDJRbmVRNTJIc2lQQ0FEZFd5TjNV?=
+ =?utf-8?B?dUxiMjhqS3YzY0FlTy9nSHVZT29lVTdMbklESnNnUU83SXorLzRzZlhjUHhY?=
+ =?utf-8?B?anQxYXdkSXRYWTdJOE5WdlFINUJEWlpWRWxLQkdFaWlWckozMEJyblltSkN4?=
+ =?utf-8?B?YVNlb1dWSVpwbW5lSHRBMm5BeGQ3bllnbXp6UTBKK3pTU2pSbUUybmN1Y2FZ?=
+ =?utf-8?B?QWN1Mk5QSEhMRHl4aWg2Y0JXZEoyZGJFSXBBZG1sUy95QzY1TUVXcEZLdGNL?=
+ =?utf-8?B?R2lnMkRQUStCUFhuYzJUaFdqT0ZiUlZvU01PMnl2c3BqS2VEdEZSUlkramJ0?=
+ =?utf-8?B?RXpTbUhpM2lTQWpEaXBSMkZHRXBNMjFoTGNLUmROemprZkgzR2xWdktsbXMv?=
+ =?utf-8?B?aDBreEwwRER3Q0JoOWZXWlhKTlpkcEIvUnI3TFhZb0sveXF6L1V3SE9XSElD?=
+ =?utf-8?B?T2h1eXd0WUM1WFVtTE5CVmlSeGJNK1BrdENxVVRwaENKTUE5Um9hbGxBK0E3?=
+ =?utf-8?B?eWp1ZDVVbXp6RHM3ZG9uR1lqYkFoZU1XTGRicjY3RHczYmVUay9BdWZ3M2xM?=
+ =?utf-8?B?OGtDUnJESE95clVKY0ZhaWhrNWducXEvSFVwcFNRbzdhUFd6L2NkSTVRdmth?=
+ =?utf-8?B?RGxuVmM4L2xYK2NFTzZzcGpJdWdSK0FLazhaQW9nY0RwUlBpbExmekt2eFhW?=
+ =?utf-8?B?UmQySkd2MzY0cXE5ckpLbGJZTys3OHdReFV6c2lsNFBKUHFpV1Z4bXNHWFV2?=
+ =?utf-8?B?eWo5SHJqbW04V1p3NHlUQ2xBRW10Q2Y4eklTek1ORUlpc2dUcG1rbmtWQnRk?=
+ =?utf-8?B?SDdmK2U0UGNjWm04SHhxem9sUGtBR0JqZGFabDZvWTQ2Slp5TWVNV3JnSHUv?=
+ =?utf-8?B?Q3NpOEdsUTN3dXpsU1RyNVFqQ2w4QllYV1FhVHZIYmZybGdZenF5d0l3UW5z?=
+ =?utf-8?B?N1RnY2tncVpTdFg2cWRxa2JrMVNKakhHZmRETUlLUFBMdkkyNUYyOTRxUjNp?=
+ =?utf-8?B?bDNQK1ZCUW9FK3pCQzBMN1V2MjFUbUpKZ1NtMFloeFlpeE9KWlh1eUY2RzJw?=
+ =?utf-8?B?REkxSDZpL0FidURTRmNta0hrTVdwUHBxZzNQU3k3WFR4WEZKTVo4cjB4VjBs?=
+ =?utf-8?B?Wi9WajhpbEhhUkpRMFdKaWhhNDhZNlJ3dFpPU2Z6RDVQeXdEazYzeHJ3Mng0?=
+ =?utf-8?B?TDd1SUNIUXpSWVA4YVp6cy9XODJHWlhQZm1OYUFGQXpjaHUxWXpNbUZkZGxj?=
+ =?utf-8?B?TS9zdGEwUi9EL3c4TUlWM280RGh6N2Zad3VsTUZEQXFWbWVEaElIOWg2c2Fo?=
+ =?utf-8?B?RFVKeFdLUHNaZ08rL1hjS1BXZ0lweldCMjc4M3lSY2xoQ1h4VGZHaTlEQTV3?=
+ =?utf-8?B?T3pGMTFKQnB4dld5WjUzU2Z4ckxTREV1cFZQb1FGNVR3YXZ0ajh1U2FDUTN3?=
+ =?utf-8?B?WUllMjdxaFJKYldRYktvRFFpZE5QR1ZseEtDMTh6eHlXRkorUW5RT0hlUndL?=
+ =?utf-8?B?N0VQbWVab1dMMDN1NWpzZWVmS3BzakpuMWQ2ZURWUlh1bkkvSG9OZ1NoSGVT?=
+ =?utf-8?B?OUhiUFZ5MWp5WDZVWHlBWldRbnN5TGQ0SFZHck9KL2dUajlPTDJ6WmRWSkQz?=
+ =?utf-8?B?M0pBcTF0ZEZrTUZDUlZIUEtYb1ROT3BGK0dRQkk1MXVxRnVOTGkxb21CYmtY?=
+ =?utf-8?B?cTEzRzYwYWxTeEUyQWJxYnh2dmp4WjlsQzhVQVBmZmtxWTV3NnhKUFJDYU1h?=
+ =?utf-8?B?WVlZL080MzNlbEVBekJ1Q3pDdHg5bzJqNkpMeFYxb0tQWTh6U2taZFlHMFor?=
+ =?utf-8?B?OWJlZDJnNVRxQXBZSXFuS2tFYXVDSFcraUdmY3pIdTJaTDB5NjRDOTZobFdV?=
+ =?utf-8?Q?sxP+2N+aNfn3W34j/Q?=
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: f082b3cd-7add-49b9-5f8c-08df5f5d5edd
+X-MS-Exchange-CrossTenant-Network-Message-Id: 91e0aab8-daa5-4ae1-e4e4-08df5f5d6db2
 X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 12:24:33.9946 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 12:24:58.8120 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 7x2aHOD4zk/OBigOCeAP/yuOp0PSnmhzn4x4+O5BrvQTGwh8THMsdIPboNKSS0j0
+X-MS-Exchange-CrossTenant-UserPrincipalName: GKjCTxgWFnO8wdGVEPHkkw463wStqo+x/IG1RRvkMhf2RbNQMX0bERpTjoaccD1w
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH0PR12MB8530
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -139,91 +138,195 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 12/21/26 07:02, Craig Andrews wrote:
-> amdgpu_multi_ring_reset_helper_begin() treats the first unsignaled job
-> of every affected ring as guilty, not only the job that timed out.
+> Jobs on different rings of the same IP block share the shader engines.
+> A compute dispatch that runs longer than lockup_timeout can keep a short
+> job on another ring from finishing. If the short job's timeout fires
+> first, the multi-ring reset fails its context although it did nothing
+> wrong. Seen on Polaris (gfx8) with a long Vulkan compute dispatch and a
+> VA-API transcode (radeonsi uses a compute ring): the transcode times out
+> first and is killed with
+> 
+>   amdgpu: The CS has cancelled because the context is lost. This context is guilty of a hard recovery.
+> 
+> and the ring of the long dispatch times out right after it:
+> 
+>   ring comp_1.3.0 timeout, signaled seq=14067, emitted seq=14069
+>   Process ffmpeg pid 12196 thread ffmpeg:cs0 pid 12198
+>   Starting gfx_v8_0 IP block soft reset
+>   Successful gfx_v8_0 IP block soft reset
+>   ring comp_1.2.0 timeout, signaled seq=14215, emitted seq=14216
+>   Process vkload pid 12299 thread vkload pid 12299
+> 
+> amdgpu_multi_ring_reset_helper_begin() already waits up to usec_timeout
+> for the other rings to finish their work. When they are still busy
+> after that, it is not known which job is responsible. In that case give
+> every running job one more chance, as a full GPU reset does when it
+> resubmits the jobs of innocent contexts: re-emit the timed out job too,
+> without an error, and mark it and the job that runs on each busy ring as
+> spared. All of them start over with a full timeout. A short job that was
+> starved completes when it runs again; a job that hangs times out again,
+> and a spared job that times out is guilty as before.
+> 
+> Only jobs that were running are marked. A job that has not started yet
+> keeps its own second chance.
+> 
+> A job that got its second chance in an earlier reset keeps its timeout
+> when a later reset, caused by another job, re-emits its ring. Otherwise a
+> hung job that starves new jobs on other rings would get a full timeout
+> again at each of their resets. This way it times out at most one timeout
+> after it was spared, however many other jobs time out in between.
 
-Yeah and that is completely intentional because that is a must have from the HW design.
-
-So absolutely clear NAK to any of such hacks of running collateral jobs, this is a pretty big NO-GO.
+Absolutely clear NAK to that!
 
 Regards,
 Christian.
 
-> After
-> the reset, that job gets -ETIME, the other jobs of its context get
-> -ECANCELED and their IBs are skipped. The next submission of each of
-> those contexts fails, and userspace sees a lost context.
-> 
-> On gfx8 the IP block soft reset covers the gfx ring and all compute
-> rings. When one process runs a compute dispatch longer than
-> lockup_timeout, every other process that has work on any GFX or compute
-> ring at that moment loses its context. Reproduced on an RX 580 with a
-> VA-API transcode (radeonsi uses a compute ring for it) and a long Vulkan
-> compute dispatch from another process: the transcode is killed with
-> 
->   amdgpu: The CS has cancelled because the context is lost. This context is innocent.
-> 
-> The helpers already support a collateral ring: with a NULL guilty fence,
-> amdgpu_ring_backup_unprocessed_commands() backs up all unsignaled jobs
-> and amdgpu_ring_set_fence_errors_and_reemit() re-emits them without an
-> error. Use that for every ring except the one that timed out. This
-> matches a full GPU reset, which resubmits the innocent jobs. A job that
-> was running is restarted from its beginning; if it was the real cause of
-> the hang, it times out again and is then the guilty job.
-> 
-> Because the job that was running on a collateral ring now runs again
-> instead of being skipped, its ring's timeout must start over too.
-> Before, the skipped job signaled at once and the scheduler re-armed the
-> timeout for the next job. Now the re-emitted job would be judged by the
-> time it spent before the reset, and its timeout could fire right after
-> it. Give the other rings a full timeout when their scheduler is started
-> again; the scheduler re-arms the timeout of the guilty ring itself.
 > 
 > Signed-off-by: Craig Andrews <candrews@integralblue.com>
 > ---
->  drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c | 23 ++++++++++++++++-------
->  1 file changed, 16 insertions(+), 7 deletions(-)
+>  drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c | 70 +++++++++++++++++++++++-
+>  drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h |  5 ++
+>  2 files changed, 73 insertions(+), 2 deletions(-)
 > 
 > diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
-> index e5ecf0c0d538..538c6a7f4159 100644
+> index 538c6a7f4159..130b30d5bb6b 100644
 > --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
 > +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
-> @@ -1023,14 +1023,13 @@ void amdgpu_multi_ring_reset_helper_begin(const u32 ring_type_mask,
->  			continue;
+> @@ -926,6 +926,41 @@ int amdgpu_ring_reset_helper_end(struct amdgpu_ring *ring,
+>  	return 0;
+>  }
 >  
->  		/*
-> -		 * Find guilty fences, ie. the fences that didn't signal
-> -		 * on each ring. At this point there is no way to know
-> -		 * which one is really responsible for the hang, and no
-> -		 * way to save any of them, so we treat all of them as guilty.
-> +		 * Only the job that timed out is guilty. The other rings
-> +		 * are collateral: their unfinished jobs are backed up and
-> +		 * re-emitted from the start, like a full GPU reset
-> +		 * resubmits innocent jobs. If one of them was the real
-> +		 * cause, it hangs again and is caught by its own timeout.
->  		 */
-> -		ring_guilty_fence =
-> -			ring == guilty_ring ? guilty_fence :
-> -			amdgpu_ring_find_guilty_fence(ring);
-> +		ring_guilty_fence = ring == guilty_ring ? guilty_fence : NULL;
->  
->  		/*
->  		 * Backup current contents of the ring.
-> @@ -1109,6 +1108,16 @@ int amdgpu_multi_ring_reset_helper_end(const u32 ring_type_mask,
->  			continue;
->  
->  		drm_sched_wqueue_start(&ring->sched);
+> +/* Value stored in amdgpu_fence.spared_reset by the reset in progress */
+> +static unsigned int amdgpu_ring_spare_mark(struct amdgpu_device *adev)
+> +{
+> +	return atomic_read(&adev->gpu_reset_counter) + 1;
+> +}
 > +
-> +		/*
-> +		 * The jobs of the other rings were re-emitted and start over,
-> +		 * so give them a full timeout. Otherwise a job that was running
-> +		 * before the reset is judged by the time it already spent, and
-> +		 * its timeout can fire right after this reset. The scheduler
-> +		 * re-arms the timeout of the guilty ring itself.
-> +		 */
-> +		if (ring != guilty_ring)
-> +			drm_sched_resume_timeout(&ring->sched, ring->sched.timeout);
+> +/*
+> + * Give the running job of the ring, its oldest unfinished job, its second
+> + * chance, unless it already had it. Returns the mark of the reset that spared
+> + * it, 0 if the ring has no job.
+> + */
+> +static unsigned int amdgpu_ring_spare_running_job(struct amdgpu_ring *ring,
+> +						  unsigned int mark)
+> +{
+> +	struct drm_sched_job *s_job;
+> +	struct amdgpu_fence *af;
+> +	unsigned int spared = 0;
+> +
+> +	if (!amdgpu_ring_sched_ready(ring))
+> +		return 0;
+> +
+> +	spin_lock(&ring->sched.job_list_lock);
+> +	s_job = list_first_entry_or_null(&ring->sched.pending_list,
+> +					 struct drm_sched_job, list);
+> +	if (s_job) {
+> +		af = to_amdgpu_job(s_job)->hw_fence;
+> +		if (mark && !af->spared_reset)
+> +			af->spared_reset = mark;
+> +		spared = af->spared_reset;
+> +	}
+> +	spin_unlock(&ring->sched.job_list_lock);
+> +
+> +	return spared;
+> +}
+> +
+>  /**
+>   * amdgpu_multi_ring_reset_helper_begin() - Prepare multiple rings for a reset.
+>   *
+> @@ -955,7 +990,7 @@ void amdgpu_multi_ring_reset_helper_begin(const u32 ring_type_mask,
+>  	struct amdgpu_device *adev = guilty_ring->adev;
+>  	struct amdgpu_fence *ring_guilty_fence;
+>  	struct amdgpu_ring *ring;
+> -	bool rings_busy;
+> +	bool rings_busy, unclear;
+>  	int i;
+>  	u32 t;
+>  
+> @@ -1016,6 +1051,24 @@ void amdgpu_multi_ring_reset_helper_begin(const u32 ring_type_mask,
+>  		mdelay(10);
 >  	}
 >  
->  	return 0;
+> +	/*
+> +	 * If other rings are still busy, the timed out job may only be
+> +	 * starved by one of their jobs, for example by a long compute
+> +	 * dispatch that holds all CUs. Then give every running job one more
+> +	 * chance: re-emit the timed out job too, without an error, and mark
+> +	 * it and the running job of each busy ring as spared. A spared job
+> +	 * that times out again is guilty, as a short job that was starved
+> +	 * completes when it runs again.
+> +	 */
+> +	unclear = rings_busy && guilty_fence && !guilty_fence->spared_reset;
+> +	if (unclear) {
+> +		dev_warn(adev->dev,
+> +			 "ring %s timeout while other rings are busy, re-running the running jobs once\n",
+> +			 guilty_ring->name);
+> +		guilty_fence->spared_reset = amdgpu_ring_spare_mark(adev);
+> +		guilty_fence = NULL;
+> +	}
+> +
+>  	for (i = 0; i < adev->num_rings; ++i) {
+>  		ring = adev->rings[i];
+>  
+> @@ -1031,6 +1084,10 @@ void amdgpu_multi_ring_reset_helper_begin(const u32 ring_type_mask,
+>  		 */
+>  		ring_guilty_fence = ring == guilty_ring ? guilty_fence : NULL;
+>  
+> +		if (unclear && ring != guilty_ring)
+> +			amdgpu_ring_spare_running_job(ring,
+> +						      amdgpu_ring_spare_mark(adev));
+> +
+>  		/*
+>  		 * Backup current contents of the ring.
+>  		 * The helper takes care to only reemit unsignalled fences
+> @@ -1059,7 +1116,9 @@ int amdgpu_multi_ring_reset_helper_end(const u32 ring_type_mask,
+>  				       struct amdgpu_ring *guilty_ring, int ret)
+>  {
+>  	struct amdgpu_device *adev = guilty_ring->adev;
+> +	unsigned int mark = amdgpu_ring_spare_mark(adev);
+>  	struct amdgpu_ring *ring;
+> +	unsigned int spared;
+>  	int i, r;
+>  
+>  	/* Set preempt condition, rings are now allowed to execute submissions */
+> @@ -1107,6 +1166,9 @@ int amdgpu_multi_ring_reset_helper_end(const u32 ring_type_mask,
+>  		if (!amdgpu_ring_sched_ready(ring))
+>  			continue;
+>  
+> +		/* The scheduler is still stopped, so the job cannot be freed. */
+> +		spared = amdgpu_ring_spare_running_job(ring, 0);
+> +
+>  		drm_sched_wqueue_start(&ring->sched);
+>  
+>  		/*
+> @@ -1115,8 +1177,12 @@ int amdgpu_multi_ring_reset_helper_end(const u32 ring_type_mask,
+>  		 * before the reset is judged by the time it already spent, and
+>  		 * its timeout can fire right after this reset. The scheduler
+>  		 * re-arms the timeout of the guilty ring itself.
+> +		 *
+> +		 * A running job that got its second chance in an earlier reset
+> +		 * keeps its timeout, so that resets caused by other jobs cannot
+> +		 * keep extending it.
+>  		 */
+> -		if (ring != guilty_ring)
+> +		if (ring != guilty_ring && (!spared || spared == mark))
+>  			drm_sched_resume_timeout(&ring->sched, ring->sched.timeout);
+>  	}
+>  
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h
+> index 6224a9f94826..6dd2d21fc558 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h
+> @@ -152,6 +152,11 @@ struct amdgpu_fence {
+>  	u64				context;
+>  	/* idx for ring backups */
+>  	unsigned int			backup_idx;
+> +	/*
+> +	 * gpu_reset_counter + 1 at the multi-ring reset that gave the job its
+> +	 * second chance, 0 if it did not get one yet
+> +	 */
+> +	unsigned int			spared_reset;
+>  };
+>  
+>  extern const struct drm_sched_backend_ops amdgpu_sched_ops;
 
