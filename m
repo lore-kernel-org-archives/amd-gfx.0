@@ -2,46 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D009160D1461
-	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:26:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD74560D51C7
+	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:26:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZNRBsvfz
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UJdfCYv9
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5FD6110F86B;
-	Mon, 21 Dec 2026 17:26:01 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 74B2710F86F;
+	Mon, 21 Dec 2026 17:26:27 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4AAAB10F866;
- Mon, 21 Dec 2026 17:25:54 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 46D9810F86F;
+ Mon, 21 Dec 2026 17:26:21 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 3183B4024D;
- Mon, 21 Dec 2026 17:25:54 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4ABC81F000DB;
- Mon, 21 Dec 2026 17:25:52 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 2D65141AE9;
+ Mon, 21 Dec 2026 17:26:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B33E1F000E7;
+ Mon, 21 Dec 2026 17:26:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797873954;
- bh=NFePdN0DfdLKtOR6YKBoKgP/cXPZS0bcEErufleZ1BU=;
+ s=k20260515; t=1797873981;
+ bh=Iy2BtRMlcnoTi7f/MqkXW+DyvIcaZcEzzGYKjHaE/9A=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=ZNRBsvfzKuTEMfRIDwS365pN45z4DM7kLrjqA/T5AKguH21r6IJRzTxsDG7kNLkv8
- G/lOTYbPBm9G4KpQU9N3ObHvHD7X6VXySvkj3E+HuSxhmwP99T+9n1uXD8galiOD6x
- bwuOS3fJpEitopaRpmZ2NdiUcid39e6fIeYWIoMK59pl15aukonJos6M53deJPO+0I
- +H1ZdXvG0uJGR5F4ytxdMz3C3LODZLX3jaNOVE1+NMvnoSU3H8vkoJGjsouOj+0gJ9
- KUBz+P/So0od6pzcIZi8KsXl/Ts5DymCRcOxAkBY59Oqv7iOw6X3dUr7karHc7kAX/
- pgJj7yS0I6c5g==
+ b=UJdfCYv9azvRhqyRs07CHTn1zKw6tuCFzCD9Gx50R74W2JUjPTVb2iBlyVlKZP/s0
+ ZIGdjuZISWgkIkMTvBSlC9TO/w6VlANDCkjvB5AflgEuNl/8Xs5MbiAwCBasfR4d6b
+ nTkkAnLGElraAHb6CQt6ZQ7stGnQQ6F5A4VKN3vggr536CGyQkycLko1ZmA37zi5j0
+ C5nt0ItcmZBChQSPuwuYVamcGYLARvfJT+Fz/1+4aEl+WYC724QdGmqAjLyA4DhcI5
+ dBMjXU4pBPOoGFGBjXnf2dKKuacSG2aOJHsCh02uJWlXFpvo8MyyTtX8tG4r0YY9nD
+ ppThzUcL+nA6A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Alvin Lee <Alvin.Lee2@amd.com>, Wenjing Liu <wenjing.liu@amd.com>,
- Chenyu Chen <chen-yu.chen@amd.com>,
- Daniel Wheeler <daniel.wheeler@amd.com>,
+Cc: Alex Sierra <alex.sierra@amd.com>, Felix Kuehling <felix.kuehling@amd.com>,
  Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
- harry.wentland@amd.com, sunpeng.li@amd.com, Rodrigo.Siqueira@amd.com,
- christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
- daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
+ Felix.Kuehling@amd.com, christian.koenig@amd.com, Xinhui.Pan@amd.com,
+ airlied@gmail.com, daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Return success status from
- check_mode_supported
-Date: Mon, 21 Dec 2026 11:55:20 -0500
-Message-ID: <20261221171316.1184659-405-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amdkfd: Use dedicated kernel memory for
+ compute MQDs on GFX12.1
+Date: Mon, 21 Dec 2026 11:55:32 -0500
+Message-ID: <20261221171316.1184659-417-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -62,313 +59,376 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-25.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Alvin Lee <Alvin.Lee2@amd.com>
+From: Alex Sierra <alex.sierra@amd.com>
 
-[ Upstream commit 636417afb038849157b2a5dc55d75e63d19557bd ]
+[ Upstream commit b4e7f41c4b9f6b3f59933d58a8bfd1d74384786c ]
 
-[Description]
-dml21_top_utm_check_mode_supported must return the success status from
-the mode support result otherwise the caller will believe that mode
-support always returns true. This can cause issues where mode support
-returns true, where mode programming returns false.
+To avoid allocation failures in high-density queue scenarios, move user
+mode compute MQD allocations for GFX12.1 from GTT sub-allocator to
+dedicated kernel memory via amdgpu_amdkfd_alloc_kernel_mem.
+This ensures that compute queue creation is not bottlenecked by the
+fixed size of the sub-allocator pool.
 
-Reviewed-by: Wenjing Liu <wenjing.liu@amd.com>
-Signed-off-by: Alvin Lee <Alvin.Lee2@amd.com>
-Signed-off-by: Chenyu Chen <chen-yu.chen@amd.com>
-Tested-by: Daniel Wheeler <daniel.wheeler@amd.com>
+Signed-off-by: Alex Sierra <alex.sierra@amd.com>
+Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `636417afb0388` to the checked-out Linux v7.3.6 tree.** Its
-AMD DCN 6.0 display path can tell a compositor that a configuration
-passed validation even after the driver determined it was unsupported.
-The caller uses the Boolean return value, so the correct result already
-stored in `is_supported` never reaches it. The one-line patch applies
-cleanly and fixes that discrepancy. [UTM support
-check](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/dml2_0/dml21
-/src/dml2_top/dml2_top_utm.c:287) · [Caller](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/dml21_wrapper_fpu.c:221)
+The GFX12.1 compute MQD path in v7.3.6 fails queue creation once the
+fixed GTT sub-allocator is exhausted. This commit switches those
+allocations to dedicated kernel BOs, and the existing free path already
+handles that.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `drm/amd/display`, verb **Return**. The stated
-intent is to return the outcome of display-mode validation. |
-| 1.2 Tags | `Reviewed-by: Wenjing Liu
-<wenjing.liu@amd.com>`<br>`Signed-off-by: Alvin Lee
-<Alvin.Lee2@amd.com>`<br>`Signed-off-by: Chenyu Chen <chen-
-yu.chen@amd.com>`<br>`Tested-by: Daniel Wheeler
-<daniel.wheeler@amd.com>`<br>`Signed-off-by: Alex Deucher
-<alexander.deucher@amd.com>`<br>These are all the trailers. |
-| 1.3 Body | The author describes a support check that returns true even
-when mode programming rejects the configuration. The message gives no
-affected version, hardware configuration, crash trace, or reproduction
-steps. |
-| 1.4 Hidden fix | The subject describes the implementation. The body
-explicitly identifies the functional bug, and the local caller confirms
-it. |
+**Step 1.1:** Record: [drm/amdkfd] [Use] Move GFX12.1 user-mode compute
+MQDs off the GTT sub-allocator onto dedicated kernel memory.
 
-### Phase 2 — Diff
+**Step 1.2:** Record: Tags present: `Signed-off-by: Alex Sierra
+<alex.sierra@amd.com>`, `Reviewed-by: Felix Kuehling
+<felix.kuehling@amd.com>` (KFD maintainer), `Signed-off-by: Alex Deucher
+<alexander.deucher@amd.com>` (amdgpu maintainer). No `Fixes:`,
+`Reported-by:`, `Tested-by:`, `Link:`, or `Cc: stable`. Absence of those
+tags is expected for this review and is not a negative signal.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `drivers/gpu/drm/amd/display/dc/dml2_0/dml21
-/src/dml2_top/dml2_top_utm.c`. One hunk, one insertion, one deletion, in
-`dml2_top_utm_check_mode_supported()`. |
-| 2.2 Before and after | The function validates the worksheet and sets
-`in_out->is_supported = (status == DML2_STATUS_OK)`. The old return is
-always `true`. The new return uses the same comparison as the output
-field. Only non-OK results change. |
-| 2.3 Mechanism | Incorrect status propagation. The validator can report
-a concrete resource failure, including display-pipe demand exceeding the
-available pipe count. The old return discards that failure. |
-| 2.4 Quality | The patch reuses the result already computed by the
-driver. It adds no calculation, locking, allocation, or interface
-change. Full mode programming still performs additional checks that can
-independently fail. |
+**Step 1.3:** Record: Bug: compute queue creation fails when the fixed-
+size GTT sub-allocator runs out. Symptom: allocation failure in high-
+density queue scenarios, so queue creation is capped by the pool instead
+of the driver’s queue limit. No version range, stack trace, or
+reproducer in the message. Root cause given by the author: user-mode
+compute MQDs for GFX12.1 are taken from that fixed pool.
 
-### Phase 3 — Git history
+**Step 1.4:** Record: This is a functional fix written as a capacity
+change. “Use” is not the word “fix”, but the body describes allocation
+failures, which is a real error return, not a speedup.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `git blame` attributes the unconditional return to
-`7f7d7ea1fa515`, **drm/amd/display: Add new sources for DCN6**. Ancestry
-checks place its first mainline release in v7.3. It was present by
-v7.3-rc1 and is an ancestor of this checkout. |
-| 3.2 Fixes target | No `Fixes:` trailer. Blame and the file-creation
-diff independently identify the introducing commit. |
-| 3.3 Related changes | The local file history contains only its
-introduction. The candidate’s upstream history also contains
-`489b83bbba5a3`, which corrected a spelling error in an assertion
-message elsewhere in the file. |
-| 3.4 Author | Alvin Lee is a recurring AMD display contributor. Local
-history includes `d434acd1ca8d8`, a DCN6 bandwidth change. `MAINTAINERS`
-lists Austin Zheng and Jun Lei for DML and final signer Alex Deucher for
-AMDGPU. |
-| 3.5 Dependencies | The status variable, enum constant, validator, and
-caller are present locally. The spelling change and other patches in the
-submission are unnecessary for this fix. |
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing-list evidence
+**Step 2.1:** Record: One file,
+`drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v12_1.c`. About +21/−2 in
+`allocate_mqd()` only. Single-function, single-file change.
 
-| Step | Record: |
-|---|---|
-| 4.1 Original and revisions | `b4 dig` and `b4 dig -a` encountered
-archive server errors. A direct archive search found the September 8
-posting. Its patch ID matches the Git commit exactly. The subject search
-found one posting, and the archived thread shows zero direct replies to
-patch 59. I found no later revision, objection, or patch-specific stable
-nomination. [Original posting](https://lore-kernel.gnuweeb.org/amd-
-gfx/20260908113338.2433445-60-chen-yu.chen@amd.com/) |
-| 4.2 Review and testing | `b4 dig -w` encountered the same error. The
-raw email confirms it went to `amd-gfx` and copied Display Core
-maintainers Harry Wentland and Leo Li, reviewer Wenjing Liu, and tester
-Daniel Wheeler. Wheeler reported series testing on two APU and two
-discrete-GPU systems. The report does not identify a targeted DCN 6.0
-failure-case test. [Original recipients](https://lore-
-kernel.gnuweeb.org/amd-gfx/20260908113338.2433445-60-chen-
-yu.chen@amd.com/) · [Test report](https://www.mail-archive.com/amd-
-gfx@lists.freedesktop.org/msg151294.html) |
-| 4.3 Bug report | There is no `Reported-by:` or `Link:` trailer. The
-archive searches did not identify a separate incident report or
-affected-user count. |
-| 4.4 Series | This was patch **59/66** of the September 14 DC batch.
-Patch 58 concerned IRQ register updates and patch 60 concerned MALL
-calculations. The local apply and behavior checks establish that patch
-59 stands alone. [Series thread](https://lore-kernel.gnuweeb.org/amd-
-gfx/20260908113338.2433445-60-chen-yu.chen@amd.com/T/) |
-| 4.5 Stable discussion | The stable-list mirror search returned no
-exact-subject match. The canonical stable archive returned HTTP 403, so
-its coverage could not be verified. |
+**Step 2.2:** Record: Before, every MQD (compute, DIQ, SDMA) came from
+`kfd_gtt_sa_allocate()`. After, when `cwsr_enabled` is set and the queue
+is `KFD_QUEUE_TYPE_COMPUTE`, the driver allocates a zeroed `kfd_mem_obj`
+and a GTT kernel BO via `amdgpu_amdkfd_alloc_kernel_mem(..., false)`.
+Any other queue, and compute queues with CWSR off, still use the sub-
+allocator. Failure of either allocator returns NULL and frees the
+wrapper object if one was allocated. `init_mqd()` is not changed.
 
-### Phase 5 — Code semantics and reachability
+**Step 2.3:** Record: Resource-limit / allocation-path bug. GFX12.1
+compute MQDs are far larger than the 768-byte slot the pool was sized
+for, so the pool runs out while the driver still claims it can create
+more queues. The fix uses the same GTT domain and the existing “`mem`
+set means kernel BO” convention. It is not a lock, refcount, UAF, or
+bounds change.
 
-| Step | Record: |
-|---|---|
-| 5.1 Function | The only changed function is
-`dml2_top_utm_check_mode_supported()`. |
-| 5.2 Callers | `utm_funcs.check_mode_supported` points to it.
-`dml2_check_mode_supported()` forwards its return value.
-`dml21_check_mode_support()` tests that Boolean directly and never reads
-the output field. [Dispatch](/home/sasha/linux-cve/drivers/gpu/drm/amd/d
-isplay/dc/dml2_0/dml21/src/dml2_top/dml2_top_interfaces.c:35) ·
-[Consumer](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/dml21_wrapper_fpu.c:221)
-|
-| 5.3 Callees | `dml2_top_build_and_validate_unoptimized_worksheet()`
-propagates failures from initial validation and mandatory optimization
-stages. The DCN6 project uses a sanity check that explicitly returns a
-failure when pipe demand exceeds capacity. [Worksheet
-validator](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/dml2_0/d
-ml21/src/dml2_top/dml2_top_utm.c:140) · [Pipe-capacity
-failure](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/dml2_0/dml
-21/src/dml2_pmo/dml2_pmo_dcn5.c:378) |
-| 5.4 User reachability | A DRM atomic test can reach
-`amdgpu_dm_atomic_check()`, which requests `DC_VALIDATE_MODE_ONLY`.
-Global validation calls the DCN6 bandwidth callback, then
-`dml2_validate()`, `dml21_validate()`, and the support check above. A
-propagated failure becomes `DC_FAIL_BANDWIDTH_VALIDATE` and then
-`-EINVAL`. Connector mode probing also uses mode-only validation.
-[Atomic check](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:6548) · [Bandwidth
-result](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/resource/dc
-n401/dcn401_resource.c:1829) · [Connector validation](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c:2225) |
-| 5.5 Siblings | UTM mode programming already returns `status ==
-DML2_STATUS_OK`. The sibling SOC15 support check also incorporates
-support failure into its Boolean return. [UTM
-programming](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/dml2_0
-/dml21/src/dml2_top/dml2_top_utm.c:321) · [SOC15 support
-check](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/dml2_0/dml21
-/src/dml2_top/dml2_top_soc15.c:839) |
+**Step 2.4:** Record: The change matches the GFX9 CWSR pattern already
+in `kfd_mqd_manager_v9.c`, except it passes `false` so
+`AMDGPU_GEM_CREATE_CP_MQD_GFX9` is not set. `kfd_free_mqd_cp()` already
+frees `mqd_mem_obj->mem` with `amdgpu_amdkfd_free_kernel_mem()` and
+otherwise calls `kfd_gtt_sa_free()`. Error paths free the wrapper.
+Regression risk is low: each compute queue becomes its own pinned GTT BO
+instead of a slice of the preallocated pool, so memory use grows with
+queue count, and queue creation still returns NULL on allocation
+failure. No new userspace ABI.
 
-### Phase 6 — Local applicability
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 6.1 Affected tree | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. The Makefile agrees. Line 293 in the checkout still says
-`return true;`. |
-| 6.2 Backport difficulty | `git apply --check --verbose` accepted the
-exact upstream diff. No adjustment is required. |
-| 6.3 Equivalent fixes | The local file history and current caller show
-no equivalent correction. The output field remains correct while the
-caller receives the unconditional return. |
+**Step 3.1:** Record: `allocate_mqd()` has used the GTT sub-allocator
+since the file was added in `01bbc4a4b9478` (“drm/amdkfd: Add MQD
+manager for GFX 12.1.0”, author date 2025-02-26, committed 2025-12-08).
+That original code already requested `2 * PAGE_SIZE` per compute MQD,
+times `NUM_XCC`. `2bddc36c12191` (2026-01-29) replaced that with
+`AMDGPU_MQD_SIZE_ALIGN()`, which is still two GPU pages for this struct.
+Both commits are ancestors of HEAD.
 
-### Phase 7 — Subsystem context
+**Step 3.2:** Record: No `Fixes:` tag. Not applicable.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT**, driver-specific. This is AMD Display
-Core’s DML 2.1 validation path. The local hardware mapping selects the
-affected UTM implementation for DCN 6.0. [Hardware
-mapping](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/dml2_0/dml
-21/dml21_translation_helper.c:54) |
-| 7.2 Activity | The latest 20 local AMD display commits include fixes
-to DCN6 writeback, display timing, and tracing. The affected file itself
-has had no local churn since its introduction. |
+**Step 3.3:** Record: Recent history of this file is GFX12.1 MQD
+correctness work (restore callbacks, EOP size, CU mask, MQD size
+alignment). None of those commits switch the allocator. The mailed patch
+was numbered 08/15 in an August 2026 GFX12.1 series, but the diff does
+not depend on the neighboring firmware, clockgating, or GC-info patches.
+Standalone.
 
-### Phase 8 — Impact and risk
+**Step 3.4:** Record: Author Alex Sierra; review by Felix Kuehling;
+maintained through Alex Deucher. `git log --author` over the whole tree
+was not run (it would walk history without a useful path bound beyond
+what the file log already shows). The maintainer sign-offs are in the
+commit message and were confirmed on the mailing list.
 
-| Step | Record: |
-|---|---|
-| 8.1 Affected users | Users of the DCN 6.0 path with AMD Display Core
-and its floating-point DML code enabled. The DCN6 driver defaults enable
-DML2 and DML2.1. The workspace’s `.config` has AMDGPU disabled, so the
-local behavioral test was isolated from hardware. |
-| 8.2 Trigger | A nonempty display configuration reaches mode-only
-validation, passes preceding checks, and fails worksheet validation. The
-false positive is deterministic under those conditions. A userspace
-modesetting client can reach it through the atomic ioctl, which requires
-DRM master access. Field frequency is unknown. |
-| 8.3 Severity | **MEDIUM.** A client can receive a successful
-validation for a configuration the driver subsequently rejects when
-building mode programming. That makes the modeset test unreliable. The
-evidence establishes a functional display bug. No crash, corruption, or
-security impact was verified. |
-| 8.4 Trade-off | **Clear benefit for affected users, very low
-regression risk.** Valid worksheets still return true. Rejected
-worksheets reach the caller’s existing failure path. |
+**Step 3.5:** Record: `amdgpu_amdkfd_alloc_kernel_mem()` /
+`amdgpu_amdkfd_free_kernel_mem()` and `kfd_free_mqd_cp()` are already in
+this tree, with the same signature the patch calls (`bool` last
+argument). `kzalloc()` is still valid; this tree also has
+`kzalloc_obj()`, which the patch does not need. No prerequisite commit
+is missing.
 
-### Phase 9 — Stable decision
+## Phase 4: Mailing list
 
-**9.1 Record:** The evidence for backporting is the live local caller, a
-concrete validation failure it can lose, an exact clean apply,
-independent review, and testing. The limits are the hardware-specific
-scope and the absence of a documented end-user incident or targeted
-hardware reproduction.
+**Step 4.1:** Record: lore.kernel.org and git.kernel.org are behind
+Anubis and could not be fetched. `b4 dig` was not usable because this
+commit is not in the checkout, so there is no local SHA. The original
+posting was found on mail-archive: [PATCH 08/15] on amd-gfx, 21 Aug
+2026, sent by Alex Deucher, From Alex Sierra, https://www.mail-
+archive.com/amd-gfx@lists.freedesktop.org/msg149454.html. The diff
+matches the candidate. No replies on that message. No NAK, no stable
+nomination, no revision trail beyond this posting. The same subject
+appears in the “drm-next-7.4” pull (10–15 Sep 2026), which is after this
+tree (v7.3.6).
 
-**9.2 Record:**
+**Step 4.2:** Record: `b4 dig -w` could not be run without a local
+commit. The posted headers show the KFD maintainer had already reviewed
+it before it was sent to amd-gfx.
 
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | The return matches the
-validator. An isolated before-and-after test verified the change, and
-AMD reported series testing. |
-| Fixes a real user-facing bug | PASS | DRM mode-only validation can
-report success after DML rejects the configuration. |
-| Important issue | PASS | Reliable acceptance or rejection is part of
-the modesetting interface. A false acceptance can defer failure until
-programming. |
-| Small and contained | PASS | One return expression in one static
-function. |
-| No new feature or API | PASS | Existing signature, status, and
-rejection path. |
-| Applies to this tree | PASS | Exact upstream diff passed the local
-apply check. |
+**Step 4.3:** Record: No bugzilla, syzbot, or `Reported-by` link. The
+failure mode is described only in the commit text.
 
-**9.3 Record:** No exception category is needed. This qualifies as a
-driver correctness fix under the [local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:9).
+**Step 4.4:** Record: The other patches in 01/15–15/15 are separate
+GFX12.1 bring-up (firmware, clockgating, GC info, KIQ unmap). This hunk
+does not touch those areas.
 
-**9.4 Record:** Recommend the upstream change as written for v7.3.6.
+**Step 4.5:** Record: No stable-list discussion was found. lore/stable
+could not be fetched (Anubis). Mail-archive search did not show a stable
+nomination.
 
-### Verification
+## Phase 5: Code semantics
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the commit by exact subject in path-limited upstream
-history. `git show` verified the author, message, and five trailers. |
-| 2 | `git show --numstat --patch --full-index` verified the supplied
-blob IDs and the single `+1/−1` hunk. |
-| 3 | Line-limited blame, file and author history, `git show` of the
-introduction and spelling change, `MAINTAINERS`, and ancestry checks
-verified provenance, contributor roles, and the release boundary. |
-| 4 | Ran `b4 dig` in default, revision, and recipient modes. After
-server errors, fetched the original raw email and thread from a mirror.
-`git patch-id --stable` returned
-`0f1dcebbfa68ff5de0607f9f722cf6d00e6c7307` for both the email and
-commit. Checked the series test reply and searched for revisions,
-incident reports, and stable discussion. |
-| 5 | Traced the callback registration, wrapper, validator, resource
-callback, connector probe, DRM atomic dispatch, and programming path in
-local source. Read the pipe-limit check and both sibling return paths. |
-| 6 | Checked `HEAD`, Makefile version, file history, and the absence of
-working-tree changes under AMD display. Dry-ran the original patch
-successfully. |
-| 7 | Read the DCN revision mapping, DCN6 driver defaults, build rules,
-maintainer entries, and latest 20 path-limited subsystem commits. |
-| 8 | Compiled the local function before and after applying the patch to
-a temporary copy. A stub supplied each of the **29 declared status
-values**. Both versions accepted `OK`. The original accepted all **28
-non-OK** values, while the patched function accepted **zero**. The
-output field was correct in both runs. This tests status propagation in
-isolation. |
-| 9 | Compared the verified behavior and scope with the checked-out
-stable rules and confirmed upstream ancestry. **Unverified:** field
-incidence, a specific DCN 6.0 hardware reproduction, and exhaustive
-stable-list coverage. |
+**Step 5.1:** Record: Only `allocate_mqd()` in `kfd_mqd_manager_v12_1.c`
+is modified. It is installed as `mqd->allocate_mqd` for CP, DIQ, and
+SDMA. The new branch runs only for compute queues with CWSR on, so DIQ
+and SDMA stay on the sub-allocator.
+
+**Step 5.2:** Record: Callers of `allocate_mqd`:
+- `create_queue_nocpsch()` drops `dqm` lock, then calls it
+  (`kfd_device_queue_manager.c`).
+- `create_queue_cpsch()` calls it before taking `dqm` lock. That is the
+  HWS path (`dqm->ops.create_queue = create_queue_cpsch`).
+- `kfd_kernel_queue_init()` calls the manager’s `allocate_mqd`. HIQ uses
+  `allocate_hiq_mqd`, not this function. A kernel queue only hits the
+  new branch if its type is compute and CWSR is on.
+
+Both user-queue callers already expect a sleeping allocator
+(`kfd_gtt_sa_allocate()` takes a mutex).
+`amdgpu_amdkfd_alloc_kernel_mem()` sleeps (BO create, pin, kmap) and is
+called outside the dqm lock.
+
+**Step 5.3:** Record: New callees are `kzalloc()`,
+`amdgpu_amdkfd_alloc_kernel_mem()` (GTT, `mqd_gfx9 == false`), and
+`kfree()` on failure. The old callee `kfd_gtt_sa_allocate()` remains for
+the other branch.
+
+**Step 5.4:** Record: Userspace path is `kfd_ioctl_create_queue()` →
+`pqm_create_queue()` → `dev->dqm->ops.create_queue()` →
+`allocate_mqd()`. A process that can open the KFD device and create
+compute queues can hit this. CWSR is on by default (`cwsr_enable = 1`,
+and `kfd_cwsr_init()` sets `kfd->cwsr_enabled` for this GPU).
+
+**Step 5.5:** Record: GFX9 already allocates CWSR compute MQDs with
+`amdgpu_amdkfd_alloc_kernel_mem()` for a hardware-layout reason.
+GFX10/11/12 still use the sub-allocator. GFX12.1 is the one that
+multiplies a 2-page MQD by `NUM_XCC` while the pool is still sized at
+768 bytes per queue. `get_xcc_mqd()` only builds a temporary per-XCC
+view; the queue keeps the original object, whose `mem` pointer is what
+`kfd_free_mqd_cp()` uses.
+
+## Phase 6: This tree
+
+**Step 6.1:** Record: `git describe HEAD` is `v7.3.6`. Makefile is
+`VERSION=7`, `PATCHLEVEL=3`, `SUBLEVEL=6`. The file and the buggy
+`allocate_mqd()` are present. The candidate commit is not in this tree
+(`git log --grep` on `drivers/gpu/drm/amd/amdkfd/` found no match). The
+bug has been here since GFX12.1 MQD support was added.
+
+**Step 6.2:** Record: The pre-change function body matches the patch
+context (`AMDGPU_MQD_SIZE_ALIGN`, `NUM_XCC` multiply, then
+`kfd_gtt_sa_allocate()`). Expected to apply with at most a line-offset
+adjustment. `kzalloc()` does not need to be rewritten for correctness.
+
+**Step 6.3:** Record: No other commit in this file replaces the sub-
+allocator for compute MQDs. No earlier version of this fix is present.
+
+Verified size mismatch in this tree:
+- Pool MQD budget is `max_num_of_queues_per_device * mqd_size_aligned`.
+  Default queue cap is 4096
+  (`KFD_MAX_NUM_OF_QUEUES_PER_DEVICE_DEFAULT`). `MQD_SIZE_ALIGNED` is
+  768. That is 3,145,728 bytes for MQDs. Extra bytes are added for
+  runlist packets, HIQ/DIQ, and 512KB, and those consumers share the
+  same bitmap.
+- `struct v12_1_compute_mqd` ends at dword offset 1023, so it is 4096
+  bytes. `AMDGPU_MQD_SIZE_ALIGN(x)` is `AMDGPU_GPU_PAGE_ALIGN((x) + 32)`
+  with a 4096-byte GPU page, so one compute MQD is 8192 bytes when
+  `NUM_XCC` is 1, and larger when discovery reports more XCCs.
+- 8192 bytes times the per-process cap of 1024 queues is 8,388,608
+  bytes, which is already larger than the 3,145,728-byte MQD budget.
+  About 384 one-XCC compute MQDs consume that budget. Past that, further
+  MQDs steal the runlist reserve and then `kfd_gtt_sa_allocate()`
+  returns `-ENOMEM`, which queue creation turns into a failed ioctl.
+
+## Phase 7: Subsystem
+
+**Step 7.1:** Record: AMD KFD (compute queue driver under DRM).
+Important for users of GFX12.1 compute, not core kernel.
+
+**Step 7.2:** Record: The file is actively maintained inside this
+release (MQD size, EOP, restore, CU mask). The allocator bug is original
+to the GFX12.1 manager, not a regression from last week.
+
+## Phase 8: Impact and risk
+
+**Step 8.1:** Record: Driver-specific and hardware-specific. Only
+GFX12.1 KFD compute queues with CWSR enabled, which is the default.
+
+**Step 8.2:** Record: Trigger is creating on the order of a few hundred
+compute queues (fewer if `NUM_XCC` > 1). That is a normal ROCm/KFD
+workload, not an error-injection path. Reachable from the create-queue
+ioctl by anyone who can use `/dev/kfd`. Not a timing race.
+
+**Step 8.3:** Record: Failure mode is `-ENOMEM` from queue creation. The
+machine does not oops, deadlock, or corrupt data. Severity HIGH for
+affected compute jobs (they cannot use the queue count the driver
+advertises), not CRITICAL in the crash/corruption sense.
+
+**Step 8.4:** Record: Benefit is high for GFX12.1 compute users on this
+stable tree: queue creation is no longer capped by a pool that was sized
+for 768-byte MQDs. Risk is low: one function, same GTT domain, free path
+already present, same failure return if the BO allocation itself fails.
+Benefit outweighs risk.
+
+## Phase 9: Synthesis
+
+**Step 9.1:** For: real ioctl failure below the documented queue limit;
+code is in v7.3.6; fix is small; free path and allocator API already
+match; reviewed by the KFD maintainer; same pattern already used for
+GFX9. Against: not a crash, leak, or security bug; no external bug
+report; per-queue BOs use more memory than pool slices; it was posted
+inside a 15-patch GFX12.1 series. That series context does not create a
+dependency. Unresolved: exact XCC count of shipping GFX12.1 SKUs (the
+bug exists at 1 XCC; more XCCs make it worse). lore review comments
+beyond the mail-archive copy could not be read.
+
+**Step 9.2:**
+1. Obviously correct and tested? PASS. Straight if/else, maintainer
+   review, free path already distinguishes kernel BOs. No separate
+   `Tested-by`.
+2. Fixes a real bug that affects users? PASS. Compute queue creation
+   returns failure once the undersized pool is full.
+3. Important issue? PASS as a serious functional failure of the compute
+   driver. It is not a panic, corruption, or deadlock.
+4. Small and contained? PASS. One function, about 23 lines.
+5. No new features or APIs? PASS. Allocation strategy only. The ioctl is
+   unchanged.
+6. Can apply to this tree? PASS. The buggy function and the helpers it
+   calls are in v7.3.6.
+
+**Step 9.3:** Record: Not a device ID, quirk, DT, build, or
+documentation exception.
+
+**Step 9.4:** Backport it to this tree. GFX12.1 support and the
+undersized sub-allocator are both in v7.3.6. Dedicated kernel BOs are
+what let compute queue creation reach the limit the driver already
+exposes, and the cleanup path for those BOs is already in the tree.
+
+Verification:
+- [Phase 1] Parsed subject and body from the candidate message. Tags:
+  Alex Sierra SOB, Felix Kuehling Reviewed-by, Alex Deucher SOB. No
+  Fixes, Reported-by, Link, or Cc stable.
+- [Phase 2] Diff is only `allocate_mqd()` in `kfd_mqd_manager_v12_1.c`:
+  CWSR compute queues call `amdgpu_amdkfd_alloc_kernel_mem()`; other
+  queues stay on `kfd_gtt_sa_allocate()`.
+- [Phase 2] `kfd_free_mqd_cp()` (`kfd_mqd_manager.c`) frees
+  `mqd_mem_obj->mem` via `amdgpu_amdkfd_free_kernel_mem()` and otherwise
+  uses `kfd_gtt_sa_free()`.
+- [Phase 2] `amdgpu_amdkfd_alloc_kernel_mem()` signature matches the
+  call, including the trailing `bool`; `false` skips
+  `AMDGPU_GEM_CREATE_CP_MQD_GFX9`.
+- [Phase 3] `git blame` on `allocate_mqd()`: sub-allocator path from
+  `01bbc4a4b9478`; size math from `2bddc36c12191`. Both are ancestors of
+  HEAD.
+- [Phase 3] `git show 2bddc36c12191`: previous size was `MQD_SIZE` (`2 *
+  PAGE_SIZE`) times `NUM_XCC`, so the oversized request predates the
+  align change.
+- [Phase 3] `git log --grep='dedicated kernel memory'` on
+  `drivers/gpu/drm/amd/amdkfd/` returned nothing. The fix is not in this
+  tree.
+- [Phase 4] lore and git.kernel.org returned Anubis challenge pages. `b4
+  dig` not run: no local SHA.
+- [Phase 4] mail-archive msg149454: patch 08/15, 21 Aug 2026, same diff,
+  Reviewed-by Felix Kuehling, no thread replies. Also listed in the drm-
+  next-7.4 pull.
+- [Phase 5] Callers: `create_queue_nocpsch`, `create_queue_cpsch`,
+  `kfd_kernel_queue_init`. Ioctl path: `kfd_ioctl_create_queue` →
+  `pqm_create_queue` → `dqm->ops.create_queue`.
+- [Phase 5] CWSR default: `cwsr_enable = 1` in `amdgpu_drv.c`;
+  `kfd_cwsr_init()` sets `cwsr_enabled` for GC 12.1.
+- [Phase 6] `git describe HEAD` = `v7.3.6`. Makefile `7.3.6`. Current
+  `allocate_mqd()` still calls `kfd_gtt_sa_allocate()` only.
+- [Phase 6] Pool budget: 4096 * 768 = 3,145,728 (`kfd_device.c`,
+  `MQD_SIZE_ALIGNED`, `KFD_MAX_NUM_OF_QUEUES_PER_DEVICE_DEFAULT`). MQD
+  object is 8192 bytes after `AMDGPU_MQD_SIZE_ALIGN` (`v12_structs.h`
+  offset 1023, `amdgpu_mes.h`, `amdgpu_gart.h`).
+- [Phase 8] Failure is `-ENOMEM` from `kfd_gtt_sa_allocate()` when the
+  bitmap is exhausted, propagated as a failed create-queue ioctl. No
+  oops path in this change.
+- UNVERIFIED: Shipping GFX12.1 XCC count. UNVERIFIED: any lore replies
+  that mail-archive did not index. UNVERIFIED: a named user report
+  beyond the commit text.
 
 **YES**
 
- .../drm/amd/display/dc/dml2_0/dml21/src/dml2_top/dml2_top_utm.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../drm/amd/amdkfd/kfd_mqd_manager_v12_1.c    | 23 +++++++++++++++++--
+ 1 file changed, 21 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_top/dml2_top_utm.c b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_top/dml2_top_utm.c
-index ab9cadaf5a603..a23aaccf6b4ca 100644
---- a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_top/dml2_top_utm.c
-+++ b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_top/dml2_top_utm.c
-@@ -290,7 +290,7 @@ static bool dml2_top_utm_check_mode_supported(struct dml2_check_mode_supported_i
- 	DML_LOG_INFO("%s exit with %s\n", __func__, dml2_status_str(status));
- 	DML_LOG_TOP_IF_EXIT();
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v12_1.c b/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v12_1.c
+index 864d9963d31c1..b1fd988cbcfc9 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v12_1.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v12_1.c
+@@ -143,12 +143,31 @@ static struct kfd_mem_obj *allocate_mqd(struct mqd_manager *mm,
+ 	u32 mqd_size = AMDGPU_MQD_SIZE_ALIGN(mm->mqd_size);
+ 	struct kfd_node *node = mm->dev;
+ 	struct kfd_mem_obj *mqd_mem_obj;
++	int retval;
  
--	return true;
-+	return status == DML2_STATUS_OK;
+ 	if (q->type == KFD_QUEUE_TYPE_COMPUTE)
+ 		mqd_size *= NUM_XCC(node->xcc_mask);
+ 
+-	if (kfd_gtt_sa_allocate(node, mqd_size, &mqd_mem_obj))
+-		return NULL;
++	if (node->kfd->cwsr_enabled && (q->type == KFD_QUEUE_TYPE_COMPUTE)) {
++		mqd_mem_obj = kzalloc(sizeof(struct kfd_mem_obj), GFP_KERNEL);
++		if (!mqd_mem_obj)
++			return NULL;
++		retval = amdgpu_amdkfd_alloc_kernel_mem(node->adev,
++			mqd_size,
++			AMDGPU_GEM_DOMAIN_GTT,
++			&(mqd_mem_obj->mem),
++			&(mqd_mem_obj->gpu_addr),
++			(void *)&(mqd_mem_obj->cpu_ptr), false);
++
++		if (retval) {
++			kfree(mqd_mem_obj);
++			return NULL;
++		}
++	} else {
++		retval = kfd_gtt_sa_allocate(node, mqd_size, &mqd_mem_obj);
++		if (retval)
++			return NULL;
++	}
+ 
+ 	return mqd_mem_obj;
  }
- 
- static bool dml2_top_utm_build_mode_programming(struct dml2_build_mode_programming_in_out *in_out)
 -- 
 2.53.0
 
