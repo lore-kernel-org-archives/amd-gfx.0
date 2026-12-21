@@ -2,47 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28ECA606B9BF
-	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:39:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34FFE6072549
+	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:40:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jloWQNvV
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CqZhphSR
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BE25910F901;
-	Mon, 21 Dec 2026 17:39:21 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 91BDB10F8EE;
- Mon, 21 Dec 2026 17:39:15 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id B524310F8EF;
+	Mon, 21 Dec 2026 17:39:57 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B11E210F8EF;
+ Mon, 21 Dec 2026 17:39:51 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 7870B45701;
- Mon, 21 Dec 2026 17:39:15 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B9A01F000E7;
- Mon, 21 Dec 2026 17:39:13 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id ED34662622;
+ Mon, 21 Dec 2026 17:39:50 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D61A31F000D9;
+ Mon, 21 Dec 2026 17:39:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797874755;
- bh=T1X+Pfd4i8gD5Oh83++IiyodPwnQXRmSCbJoCBqjrRs=;
+ s=k20260515; t=1797874790;
+ bh=h3PEpyZrmC2OtLzjTZ/0piu2qffYqQWZRIFm74gemJw=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=jloWQNvVr1qzOMzZirpl3v/JwSrjRy0SnY7L7KPPqmVgOBt0d0YqnMle+C8YMyNnb
- 5ZeEMHrAmLT5pNhnMpBJLixL7WQxZXwJq8dYtHGV4bdTmWJZ0UQAluxoWipoiRtDoO
- 4XrddcaDOlQFjQfVG72Gjca7RCyeIcUbvumn9YPMPhPYdR98wOo+VZhmw0fNxvUlap
- jARPYh9Yuzx+lubgTRyxVV33wedjcLcBbndVgTvPPGdEYK91SQVp1I6nu6sXetf5V3
- 9Mu8ILuRiCzy/jB5Lcq2v0hm0G4c/zFwbMmEH9cWhw/EOEsj8pJlXdjyYEhxyKbBSo
- jNtdzsqirQSFw==
+ b=CqZhphSRieLf940O9FtrddB15ZA1Ca+s7OKPOhUn4xDQsU+rHfFmyEJmiLP3JrHBW
+ 86YFUWiE+g8FMBbc5F5V8R1njS/M4GVRqWIJWQcJcX+qj2mRV3XJRzXEv8OvLya/Az
+ I6Vi032FarpAHIKi8sRZTGcpnkwhjtYvS9mgxhRtFEvZNOkvzY1Tq0KyYcO5wCQHid
+ hF9MS59PNVCpCF5rC7kgAzwJBOuNwQ8oMVXYaG7HDuolpSFZ8UicspGb2UJBWBz2GC
+ 7oopJw6BO6QlJVcKnc5zHOqzvPEcorWtDYApN11gLXYVPteLqLGZAdLS/JAjns+hpn
+ RlRebM3+AUkxA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Nevenko Stupar <Nevenko.Stupar@amd.com>,
- Sridevi Arvindekar <sridevi.arvindekar@amd.com>,
- Dillon Varone <dillon.varone@amd.com>, Ray Wu <ray.wu@amd.com>,
- Dan Wheeler <daniel.wheeler@amd.com>,
+Cc: Ovidiu Bunea <ovidiu.bunea@amd.com>, Leo Chen <leo.chen@amd.com>,
+ Chenyu Chen <chen-yu.chen@amd.com>,
+ Daniel Wheeler <daniel.wheeler@amd.com>,
  Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
  harry.wentland@amd.com, sunpeng.li@amd.com, Rodrigo.Siqueira@amd.com,
  christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
  daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] drm/amd/display: Fix DC Hub reference
- frequency assert range
-Date: Mon, 21 Dec 2026 12:02:37 -0500
-Message-ID: <20261221171316.1184659-842-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Remove SDPIF_PORT_CONTROL
+ programming for DCN31/35/42
+Date: Mon, 21 Dec 2026 12:02:57 -0500
+Message-ID: <20261221171316.1184659-862-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,331 +69,384 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Nevenko Stupar <Nevenko.Stupar@amd.com>
+From: Ovidiu Bunea <ovidiu.bunea@amd.com>
 
-[ Upstream commit ab796810df23c4c0b68db0b462b6609977b024fe ]
+[ Upstream commit ad4ac1b342562d8cbbe90abcc2a7abe5583077c2 ]
 
-[Why & How]
-The DC Hub reference frequency valid range was asserted incorrectly.
-Correct the range to 20 to 50 MHz and update the comment accordingly.
+[why & how]
+DCN IP team recommends SDPIF_PORT_CONTROL=0 as POR value for APUs.
 
-Reviewed-by: Sridevi Arvindekar <sridevi.arvindekar@amd.com>
-Reviewed-by: Dillon Varone <dillon.varone@amd.com>
-Signed-off-by: Nevenko Stupar <Nevenko.Stupar@amd.com>
-Signed-off-by: Ray Wu <ray.wu@amd.com>
-Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
+The new POR value ensures that DCHUBBUB will not disconnect the SDP port to DF unless it explicitly
+receives the pre_cstate_req signal. SDPIF_PORT_CONTROL=1 will only be used for IPS entry sequences,
+where it will be restored to 0 upon IPS exit.
+
+Reviewed-by: Leo Chen <leo.chen@amd.com>
+Signed-off-by: Ovidiu Bunea <ovidiu.bunea@amd.com>
+Signed-off-by: Chenyu Chen <chen-yu.chen@amd.com>
+Tested-by: Daniel Wheeler <daniel.wheeler@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `ab796810df23` to the checked-out v7.3.6 tree.** The AMD
-display driver can issue a kernel warning during hardware initialization
-or resume for a valid DC Hub reference frequency from 20 MHz up to, but
-excluding, 40 MHz. It also misses invalid frequencies above 50 MHz
-through 60 MHz. The patch corrects both comparisons, applies cleanly,
-and matches the limits already used by two sibling implementations. I
-verified the warning path and tested the boundaries with simulated
-register values. I found no field report attributable specifically to
-this range check.
+**Backport `ad4ac1b34256` to the checked-out v7.3.6 tree.** On DCN35,
+normal display initialization forces `SDPIF_PORT_CONTROL=1`. On DCN42,
+the normal watermark sequence writes it back to `1`. Both override AMD’s
+specified APU behavior, under which the display hub waits for the Data
+Fabric’s `pre_cstate_req` signal before disconnecting the port. The
+patch removes those overrides, applies cleanly, and has hardware test
+coverage. A particular crash, hang, or display failure attributable to
+this register setting remains unverified. [Original AMD
+submission](https://www.mail-archive.com/amd-
+gfx%40lists.freedesktop.org/msg150891.html) · [AMD test
+report](https://www.mail-archive.com/amd-
+gfx%40lists.freedesktop.org/msg151294.html)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** `drm/amd/display` is the subsystem, `Fix` is the
-  action, and the stated intent is to correct the DC Hub reference-
-  frequency assertion.
-- **1.2 Record:** The commit has six trailers, in order.
-
-  | Trailer | Value |
-  |---|---|
-  | `Reviewed-by` | Sridevi Arvindekar `<sridevi.arvindekar@amd.com>` |
-  | `Reviewed-by` | Dillon Varone `<dillon.varone@amd.com>` |
-  | `Signed-off-by` | Nevenko Stupar `<Nevenko.Stupar@amd.com>` |
-  | `Signed-off-by` | Ray Wu `<ray.wu@amd.com>` |
-  | `Tested-by` | Dan Wheeler `<daniel.wheeler@amd.com>` |
-  | `Signed-off-by` | Alex Deucher `<alexander.deucher@amd.com>` |
-
-  There is no `Fixes`, `Reported-by`, `Acked-by`, `Link`, or `Cc`
-  trailer.
-- **1.3 Record:** The author identifies the incorrect limits and gives
-  the valid range as 20–50 MHz. The message supplies no affected board,
-  kernel version, trace, or reproduction procedure. The warning behavior
-  is established by the local code. [Original
-  submission](https://www.mail-archive.com/amd-
-  gfx%40lists.freedesktop.org/msg150505.html)
-- **1.4 Record:** This is an explicit logic fix. The comment edit
-  accompanies a change to the condition that invokes
-  `ASSERT_CRITICAL(false)`.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `drm/amd/display` · `Remove` · Stop programming SDP port
+control during APU display initialization and watermark updates. |
+| 1.2 Tags | `Reviewed-by: Leo Chen <leo.chen@amd.com>` · `Signed-off-
+by: Ovidiu Bunea <ovidiu.bunea@amd.com>` · `Signed-off-by: Chenyu Chen
+<chen-yu.chen@amd.com>` · `Tested-by: Daniel Wheeler
+<daniel.wheeler@amd.com>` · `Signed-off-by: Alex Deucher
+<alexander.deucher@amd.com>`. These are all five trailers. There is no
+`Fixes`, `Reported-by`, `Acked-by`, `Link`, or stable `Cc` trailer. |
+| 1.3 Body | AMD’s DCN IP team specifies `0` for normal APU operation
+and reserves `1` for IPS entry, with restoration to `0` on exit. The
+stated failure mechanism is that the hub can disconnect the SDP port
+without an explicit Data Fabric request. The message gives no affected
+kernel version, end-user symptom, or reproducer. |
+| 1.4 Hidden fix | The subject sounds like cleanup, but the deleted
+statements write a hardware register. Removing them corrects which
+component controls port disconnection during normal operation. |
 
 ### Phase 2 — Diff
 
-- **2.1 Record:** One file, one function, one hunk, **+2/−3**. The only
-  modified function is `hubbub2_get_dchub_ref_freq()`. [Local
-  function](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/dc/hubbub/dcn20/dcn20_hubbub.c:560)
-- **2.2 Record:** With the global timer enabled, the function computes
-  the hub frequency from the DCCG reference and halves it when `ref_div
-  == 2`. It then checks the computed value. The hunk changes the
-  accepted interval from **40,000–60,000 kHz** to **20,000–50,000 kHz**,
-  inclusive. Both versions return the same computed frequency. The
-  timer-disabled branch has its own assertion.
-- **2.3 Record:** The bug is incorrect range validation. For example,
-  the old check warns at 24,000 kHz and accepts 55,000 kHz. The
-  corrected check accepts 24,000 kHz and warns at 55,000 kHz. Both
-  accept exactly 50,000 kHz.
-- **2.4 Record:** The patch changes two constants and their comment. It
-  adds no register write, locking, allocation, or interface change. The
-  material regression consideration is the newly emitted warning for
-  values above 50 MHz through 60 MHz. AMD’s stated upper limit and the
-  local sibling implementations support that behavior.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `dcn31_hubbub.c` +0/−5, `dcn35_hubbub.c` +1/−6,
+`dcn42_hubbub.c` +1/−12. Total **+2/−23** across three implementations
+of one hardware block. The two additions are a blank line and a revised
+comment. |
+| 2.2 Before and after | `hubbub31_init()` and `hubbub35_init()` each
+lose an unconditional write of `1`. DCN42 loses
+`hubbub42_set_sdp_control()` and both calls from
+`hubbub42_program_watermarks()`. With `disable_stutter_for_wm_program`
+enabled, the old code wrote `0` when `safe_to_lower` was false and `1`
+when it was true. The patched watermark path leaves the field alone. |
+| 2.3 Mechanism | Hardware-programming correctness. The DCN35 source
+explicitly says that `1` ignores `df_pre_cstate_req`. The DCN42 optimize
+phase re-established that setting outside IPS entry. |
+| 2.4 Quality and risk | The change is limited to the port-control
+field. DCN35 still programs request limits, and DCN42 still controls
+self-refresh and programs watermarks. The important qualification is
+that removing a write preserves the incoming register value. The patch
+itself never writes `0` or implements IPS-exit restoration. |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame traces the old comparison and its comment to
-  `bbeb64d0eb78` (“drm/amd/display: Add DCN2 HUBP and HUBBUB”). Ancestry
-  checks place its first mainline release at **v5.3** and confirm it is
-  in the local `HEAD`.
-- **3.2 Record:** There is no `Fixes` trailer to follow. I inspected the
-  blame-identified introducing commit directly and confirmed that it
-  contained the 40,000–60,000 comparison.
-- **3.3 Record:** The current-path history includes the HUBBUB directory
-  move `f9c7818c9d653`, VA page-table work `4002a6c55e990`, return
-  validation `673f816b9e1e9`, and narrowing-warning work
-  `f4cdbb5d54057`. The original comparison survived these changes. The
-  candidate was submitted in a batch and applies independently.
-- **3.4 Record:** Nevenko Stupar is a recurring AMD Display Core
-  contributor. The path-limited author log includes DML work
-  `6a45e909c65a8` and a DCN401 fix `5dd63a0bfce52`. The local
-  `MAINTAINERS` file lists Harry Wentland and Leo Li for AMD Display
-  Core and Alex Deucher among the AMDGPU maintainers. [Display Core
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:1112) · [AMDGPU
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:22684)
-- **3.5 Record:** No prerequisite was identified. The candidate is in
-  the local Torvalds `origin/master` history, and the entire target file
-  at v7.3.6 is byte-identical to the candidate’s parent version.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | The DCN31 write came from `dbc2309cac2a` in **v6.3**, the
+DCN35 write from `4435fc424000` in **v6.7**, and the DCN42 helper and
+calls from `bd096a56da7c` in **v7.1**. All three introducing commits are
+ancestors of local `HEAD`. These versions date the code’s introduction.
+|
+| 3.2 Fixes target | No `Fixes` target was supplied. Line blame and
+release ancestry independently identify the origins above. |
+| 3.3 Related history | `c446748aa3f2` updated DCN42 HUBBUB callbacks,
+and `cb50faeb0d75` split out arbiter programming. The targeted port
+writes survive both changes. The candidate was part of AMD’s DC 3.2.398
+batch. |
+| 3.4 Author | Ovidiu Bunea is a recurring AMD Display contributor. His
+local history includes IPS-exit work in `f44c09444966`. `MAINTAINERS`
+lists Harry Wentland and Leo Li for AMD Display Core and Alex Deucher
+for the broader AMDGPU driver. |
+| 3.5 Dependencies | No code prerequisite identified. The related
+`322a0695ac2c` addresses the **DCHVM–rIOMMU** port through a DMU
+command. Its documented IOMMU hang concerns that separate connection.
+The later `162fac7a8eed` explicitly initializes port control on
+**DCN60**. Neither supplies code used by this patch. |
 
-### Phase 4 — Mailing list
+### Phase 4 — Mailing-list investigation
 
-- **4.1 Record:** The default `b4 dig` lookups encountered server
-  errors. I recovered the original message from a public-inbox mirror
-  and verified that its Git patch ID matches the commit. The subject
-  search returned one revision. The 42-message series thread contains no
-  direct reply to patch 24, no objection to it, and no stable nomination
-  for it. [Original message and thread](https://lore-
-  kernel.gnuweeb.org/amd-gfx/20260902050411.3473916-25-ray.wu@amd.com/)
-- **4.2 Record:** The raw message was addressed to `amd-gfx` and copied
-  both Display Core maintainers, both named reviewers, and Dan Wheeler.
-  Wheeler reported testing the series on **two discrete-GPU and two APU
-  systems**, including suspend/resume and IGT. The report gives no
-  measured hub clock or boundary-specific hardware result. [Original
-  recipients](https://lore-kernel.gnuweeb.org/amd-
-  gfx/20260902050411.3473916-25-ray.wu@amd.com/raw) · [Test
-  report](https://mail-archive.com/amd-
-  gfx%40lists.freedesktop.org/msg151054.html)
-- **4.3 Record:** A published resume report names this function, but its
-  trace points to **line 587**. I checked the reporter’s kernel tag.
-  Line 587 is the **timer-disabled assertion**. The range assertion is
-  at line 580. The report therefore supplies no evidence of a display
-  failure caused by these limits. The number of users who have
-  encountered the range warning is unknown. [Resume
-  report](https://lkml.iu.edu/hypermail/linux/kernel/2602.3/08323.html)
-- **4.4 Record:** This was patch **24/40** in the September 7 Display
-  Core batch. Patches 23 and 25 concern DCN6 firmware locality and
-  clock-register dumping. The exact preimage match and standalone apply
-  check establish that neither is required. [Series cover
-  letter](https://www.mail-archive.com/amd-
-  gfx%40lists.freedesktop.org/msg150486.html)
-- **4.5 Record:** Searches of the mirrored stable archive for the
-  frequency-range wording and function name returned no results. I found
-  no stable-specific nomination, objection, or technical reason to
-  withhold the fix.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` encountered server errors. I
+recovered the September 8 submission from the archive and independently
+matched its Git patch ID to the commit. The AMD-GFX subject search found
+one revision. The archived thread contains no direct reply to patch 04,
+NAK, or requested change for it. [Original
+message](https://lore.kernel.org/amd-gfx/20260908113338.2433445-5-chen-
+yu.chen@amd.com/) · [Readable archive copy](https://www.mail-
+archive.com/amd-gfx%40lists.freedesktop.org/msg150891.html) |
+| 4.2 Recipients and testing | The raw message went to `amd-gfx`, with
+both listed Display Core maintainers, reviewer Leo Chen, and tester
+Daniel Wheeler copied. Wheeler reported series testing on **two APUs and
+two discrete GPUs**, including display reconfiguration, suspend/resume,
+and IGT. The report does not identify the tested DCN revisions or give
+register readbacks. [Test report](https://www.mail-archive.com/amd-
+gfx%40lists.freedesktop.org/msg151294.html) |
+| 4.3 Bug reports | The commit links no report. Searches for the
+register and handshake found the submission but no independent report
+tying this change to a crash, flicker, black screen, or hang. The number
+of affected users is unknown. |
+| 4.4 Series | This was **patch 04/66**. The adjacent patches refactor
+RMCM and add a sink-stream test. The diff uses no interface from either,
+and the standalone application check passed. [Series cover
+letter](https://www.mail-archive.com/amd-
+gfx%40lists.freedesktop.org/msg150888.html) |
+| 4.5 Stable discussion | Stable-archive searches for
+`SDPIF_PORT_CONTROL` and `pre_cstate_req` returned no matches. I found
+no candidate-specific nomination or objection. |
 
 ### Phase 5 — Code semantics and reachability
 
-- **5.1 Record:** `hubbub2_get_dchub_ref_freq()` is the sole changed
-  function. Semcode was unavailable, so I traced definitions, callback
-  tables, and call sites in the checked-out source.
-- **5.2 Record:** Eight HUBBUB tables select this implementation:
-  `dcn20`, `dcn201`, `dcn21`, `dcn30`, `dcn301`, `dcn32`, `dcn401`, and
-  `dcn60`. The `get_dchub_ref_freq` callback is invoked by the hardware-
-  init routines in `dcn10`, `dcn201`, `dcn30`, `dcn31`, `dcn32`,
-  `dcn35`, `dcn401`, `dcn42`, `dcn50`, and `dcn60`. The installed HUBBUB
-  table determines which implementation runs. [DCN32 callback
-  table](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/dc/hubbub/dcn32/dcn32_hubbub.c:1025)
-- **5.3 Record:** `REG_GET_2` calls `generic_reg_get2()`, which reads
-  one register and extracts the divider and enable fields.
-  `ASSERT_CRITICAL(false)` invokes `WARN_ON`. `CONFIG_DEBUG_KERNEL_DC`
-  controls the additional KGDB breakpoint. The warning itself is outside
-  that configuration guard. [Register helper](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/dc/dc_helper.c:136) · [Assertion
-  definition](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/dc/os_types.h:75)
-- **5.4 Record:** On DCN32, I traced `dm_hw_init()` → `amdgpu_dm_init()`
-  → `dc_hardware_init()` → `dcn32_init_hw()` → HUBBUB callback. Resume
-  also reaches hardware initialization through `dm_resume()` →
-  `dc_set_power_state(D0)`. With valid firmware clock information and a
-  HUBBUB instance, DCN32 passes the derived DCCG frequency to this
-  helper. I found no direct unprivileged interface for supplying this
-  frequency. [Driver initialization](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:692) · [D0
-  transition](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/dc/core/dc.c:6506) · [DCN32
-  dispatch](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/dc/hwss/dcn32/dcn32_hwseq.c:826)
-- **5.5 Record:** The DCN31 and DCN35 helpers both document a 20–50 MHz
-  range and enforce the exact proposed comparisons. Each uses a 24,000
-  kHz reference internally. That corroborates the range while leaving
-  the actual clock on a particular board using the shared helper
-  unverified. [DCN31 check](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/dc/hubbub/dcn31/dcn31_hubbub.c:950) ·
-  [DCN35 check](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/dc/hubbub/dcn35/dcn35_hubbub.c:266)
+| Step | Record: |
+|---|---|
+| 5.1 Functions | Modified `hubbub31_init()`, `hubbub35_init()`, and
+`hubbub42_program_watermarks()`. Deleted `hubbub42_set_sdp_control()`. |
+| 5.2 Callers | **DCN31:** the initializer has a declaration and
+definition, but no in-tree caller or callback assignment. **DCN35:**
+`dcn35_init_hw()` calls `.dchubbub_init`, bound to `hubbub35_init()`.
+**DCN42:** `.program_watermarks` points to
+`hubbub42_program_watermarks()`, the sole caller of the deleted helper.
+[DCN31 callback table](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/hubbub/dcn31/dcn31_hubbub.c:1057) ·
+[DCN35 initialization](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/hwss/dcn35/dcn35_hwseq.c:219) ·
+[DCN42 callback table](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/hubbub/dcn42/dcn42_hubbub.c:541) |
+| 5.3 Callees | The deleted DCN42 helper performs one `REG_UPDATE`. The
+enclosing function separately handles urgent, stutter, pstate, USR, and
+Z8 watermarks. DCN31 and DCN35 use a separate register for clock gating.
+|
+| 5.4 Reachability | DCN35 reaches the write through AMD display
+hardware initialization and the D0 resume path. On DCN42, a DRM atomic
+modeset can reach `amdgpu_dm_atomic_commit_tail()` →
+`amdgpu_dm_commit_streams()` → `dc_commit_streams()` →
+`dc_commit_state_no_check()`. The prepare/optimize bandwidth callbacks
+reach the watermark function with `safe_to_lower` false/true
+respectively. The port-control branch is enabled in the DCN42 and DCN42B
+production defaults. [Mode-commit dispatch](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:5058) · [DCN42
+production setting](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/resource/dcn42/dcn42_resource.c:804)
+|
+| 5.5 Similar code | DCN32 also writes this field and uses explicit
+ASIC-revision checks around its watermark toggles. The candidate leaves
+that implementation intact. [DCN32 watermark path](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/hubbub/dcn32/dcn32_hubbub.c:769) |
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `HEAD` is exactly **v7.3.6**, commit `1a0388846138`.
-  The checked-out file contains the original comparison at line 579.
-  [Local comparison](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/dc/hubbub/dcn20/dcn20_hubbub.c:579)
-- **6.2 Record:** **Clean apply.** `git apply --check --index --verbose`
-  succeeded against the local index and working tree. No adaptation is
-  needed.
-- **6.3 Record:** The local tree also contains `8783a18409b48`, which
-  removed an extra clock query during resource-pool creation. Its diff
-  addresses a separate call site. The hardware-init call and the old
-  limits are both present in v7.3.6.
+| Step | Record: |
+|---|---|
+| 6.1 Local code | `git describe HEAD` returned **v7.3.6**, commit
+`1a0388846138`. The old writes are present at DCN31 line 1055, DCN35
+line 538, and in the DCN42 helper called at lines 454 and 482. The
+verified runtime benefit comes from DCN35 and DCN42 paths. |
+| 6.2 Application | `git apply --check --index --verbose` passed for all
+three files. The DCN35 hunk moved by one line. No adjustment is
+required. |
+| 6.3 Equivalent fix | Inspection of the local functions and their
+callers confirms the old behavior is still active. The path-limited
+local history search found no equivalent correction. |
 
 ### Phase 7 — Subsystem
 
-- **7.1 Record:** **IMPORTANT**, driver-specific. This is AMDGPU Display
-  Core hardware initialization shared across multiple DCN
-  implementations.
-- **7.2 Record:** The local 20-commit display log shows active
-  maintenance, including watermark, writeback, display-link, and tracing
-  fixes. The narrower file history and blame show that this particular
-  comparison dates to the original DCN2 implementation.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT.** AMD Display Core’s HUBBUB controls
+the display hardware’s connection to the Data Fabric. Exposure is
+specific to supported AMD display hardware. |
+| 7.2 Activity | The latest 20 local AMD Display commits include DCN42
+bandwidth and pstate changes and an IPS resume fix. The subsystem is
+active. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is AMDGPU Display Core users
-  whose hardware selects the shared helper and whose derived frequency
-  falls in one of the changed intervals. [Display Core
-  configuration](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/Kconfig:7)
-- **8.2 Record:** Initialization or D0 resume reaches the check. The
-  timer must be enabled, and the computed frequency determines the
-  outcome. The trigger is deterministic. Its prevalence on deployed
-  boards is unverified.
-- **8.3 Record:** **MEDIUM** for a false kernel warning under the
-  default warning policy. With `panic_on_warn=1`, the warning path calls
-  `panic()`, making the consequence **CRITICAL** on a system meeting the
-  trigger conditions. This is a verified policy consequence. I found no
-  report of an actual panic, corruption, or display loss caused by the
-  range check. [Kernel warning policy](/home/sasha/linux-
-  cve/Documentation/admin-guide/sysctl/kernel.rst:893)
-- **8.4 Record:** **Moderate benefit, low regression risk.** The fix
-  removes a false warning on valid clocks and restores the warning for
-  invalid high clocks. The tighter upper bound can expose a previously
-  silent hardware configuration, including on panic-on-warning systems.
-  The matching sibling checks, AMD review, and four-system series test
-  support the new limit.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Affected systems use AMD Display Core with the
+relevant DCN resource pool. The DCN35 implementation is shared by
+DCN3.5, 3.5.1, and 3.6. DCN4.2 and 4.2B share the affected watermark
+implementation. These resource pools are under `CONFIG_DRM_AMD_DC_FP`. |
+| 8.2 Trigger | The driver programs the field during ordinary hardware
+initialization, D0 resume, or qualifying display commits. No timing race
+is required. The atomic modesetting ioctl requires DRM master access. I
+found no unrestricted userspace trigger. The frequency of actual
+unwanted disconnections is unknown. |
+| 8.3 Severity | **MEDIUM** for the verified hardware-handshake error.
+The driver enables autonomous disconnection during normal operation. A
+user-visible outage, data loss, or security impact attributable to this
+setting has not been established. |
+| 8.4 Trade-off | **Moderate benefit, low regression risk.** The change
+removes a known override in reachable paths and follows the hardware
+team’s guidance. The remaining uncertainty is the field value supplied
+by hardware or firmware across reset and IPS exit on individual
+platforms. |
 
-### Phase 9 — Stable criteria and decision
+### Phase 9 — Stable rules and decision
 
-- **9.1 Record:** Evidence for backporting includes the reachable
-  incorrect warning, two corroborating sibling checks, independent
-  review and testing, and an exact clean apply. The counterweight is
-  that field incidence is unknown and the new upper limit intentionally
-  enables additional warnings. No prerequisite or conflicting local fix
-  surfaced.
-- **9.2 Record:**
+**9.1 Record:** The evidence for backporting is a specific hardware
+handshake, conflicting writes on live paths in v7.3.6, a small
+standalone correction, and AMD hardware testing. The limitations are the
+unused DCN31 initializer, series-level test coverage, and the absence of
+a measured register trace or independently reported end-user symptom.
 
-  | Stable criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Matches both sibling checks.
-  AMD tested the series. Local boundary tests passed. |
-  | Fixes a real bug affecting users | PASS | A valid clock can enter
-  `WARN_ON` during display hardware initialization. |
-  | Important issue | PASS | False kernel warning by default, with a
-  verified conditional panic under `panic_on_warn=1`. |
-  | Small and contained | PASS | One comparison and its comment, +2/−3
-  in one function. |
-  | No new feature or API | PASS | The existing diagnostic uses
-  corrected limits. |
-  | Applies to the local tree | PASS | Exact preimage match and
-  successful indexed apply check. |
+**9.2 Record:**
 
-- **9.3 Record:** No exception is needed. This qualifies as a runtime
-  correctness fix.
-- **9.4 Record:** The verified diagnostic benefit and limited change
-  justify backporting this commit to v7.3.6.
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | **PASS** | Removes the two reachable
+overrides identified by the hardware guidance. AMD supplied review and
+hardware testing. |
+| Fixes a real bug affecting users’ hardware | **PASS** | Production
+initialization and modesetting select a port-control mode AMD reserves
+for IPS entry. |
+| Important issue | **PASS** | Hardware-quirk correction with a
+specified failure mechanism. Evidence supports medium severity. |
+| Small and contained | **PASS** | Three related files, +2/−23, with 56
+hunk lines including ordinary diff context. |
+| No new features or APIs | **PASS** | The only added lines are a
+comment and whitespace. |
+| Applies to the local tree | **PASS** | The exact commit diff passed
+the indexed application check. |
+
+**9.3 Record:** The applicable exception is a hardware-specific
+programming correction. The local stable rules explicitly include
+hardware quirks. [Stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:15)
+
+**9.4 Record:** Backport the commit as written to v7.3.6. The verified
+DCN35 and DCN42 behavior is sufficient to justify it.
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked the repository root, Makefile version, `HEAD` tag, and
-matching project-memory location. No project memory index existed. A
-path-limited search on local `master` missed the candidate. A targeted
-ref search found `ab796810df23`, and `git show` confirmed its author,
-body, and trailers. |
-| 2 | Inspected the full diff, numstat, local function, and assertion
-macro. Confirmed one hunk, +2/−3, the two inclusive intervals, and the
-separate disabled-timer branch. |
-| 3 | Ran line-limited blame, inspected the introducing source, checked
-ancestry against v5.2, v5.3-rc1, v5.3, and `HEAD`, and searched path-
-limited file, function, and author histories. Checked `MAINTAINERS` and
-verified candidate ancestry in Torvalds `origin/master`. |
-| 4 | Ran `b4 dig` in normal, revision, and recipient modes. Direct lore
-returned errors, and a mirror-configured `b4` retry encountered a
-response-format error. Read the mirrored raw message and full thread
-directly. The mailed and committed patches share patch ID
-`4704f83574b20d2fb9c2a4ea7e24c863a4b25746`. Checked recipients, revision
-search, test reply, stable archive, related warning reports, and the
-reporter’s tagged source line. |
-| 5 | Searched callback assignments and call sites, traced a complete
-DCN32 init and resume path, read the register and warning helpers, and
-compared the DCN31 and DCN35 checks. |
-| 6 | Compared the entire local file with the candidate’s parent, ran
-the indexed apply check, and examined `8783a18409b48`. The preimages
-match, the patch applies, and the earlier fix removed a different call.
-|
-| 7 | Read the local Display Core Kconfig, maintainer entries, and the
-last 20 path-limited display commits. |
-| 8 | Compiled the actual function from `HEAD` and from the candidate
-with a stubbed register read and warning counter. **All 120 cases per
-version passed**, covering frequency boundaries, four divider encodings,
-and both timer states. Checked the kernel warning policy in
-documentation and `kernel/panic.c`. |
-| 9 | Compared the findings with the [local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:8). **Unverified:** board-level incidence, direct hardware
-coverage of the changed intervals, and any field panic due to this
-comparison. I did not boot a patched kernel locally. |
+- **Phase 1:** Located the commit by exact subject in path-limited
+  upstream history. Read the complete commit object and compared its
+  rationale and five trailers with the supplied message.
+- **Phase 2:** Used `git show --numstat --patch` and inspected each hunk
+  against the local function bodies. Confirmed the per-file counts, the
+  two added non-executable lines, and the scope of the MMIO changes.
+- **Phase 3:** Ran targeted `git blame`, inspected the introducing and
+  related commits, and checked release boundaries and local ancestry
+  with `git merge-base --is-ancestor`. Reviewed path-limited file,
+  symbol, and author histories and the local `MAINTAINERS` entries.
+- **Phase 4:** Tried `b4 dig -c`, `-a`, and `-w`. The default endpoint
+  returned server errors, as did a mirror retry with `b4`. Direct
+  archive retrieval recovered the raw submission and full thread. The
+  posted diff and Git diff independently produced patch ID
+  `afe58eb3fba24c4ee1d5de4abe18d008b2bf69a3`. Checked recipients,
+  replies, the cover letter, test report, alternate revisions, bug
+  keywords, and stable-archive results. [Submission](https://www.mail-
+  archive.com/amd-gfx%40lists.freedesktop.org/msg150891.html) ·
+  [Testing](https://www.mail-archive.com/amd-
+  gfx%40lists.freedesktop.org/msg151294.html)
+- **Phase 5:** Semcode was unavailable. Used `git grep`, `rg`, and
+  direct source inspection to trace callback assignments, resource
+  constructors, initialization, resume, DRM atomic dispatch, watermark
+  arguments, production flags, and sibling register writers.
+- **Phase 6:** Verified the tag, SHA, and Makefile version. Checked the
+  exact diff against the index and working tree. All hunks passed, and
+  the three reviewed files had no staged or unstaged changes.
+- **Phase 7:** Read subsystem ownership and the latest 20 path-limited
+  AMD Display commits.
+- **Phase 8:** Checked Kconfig and resource-pool guards, the DRM master
+  permission check, the register writers, and AMD’s description of
+  disconnection. **Unverified:** actual disconnect frequency, a
+  resulting user-visible failure, exact APU revisions in the test
+  report, and register values across reset or IPS exit. No local build
+  or hardware test was run.
+- **Phase 9:** Compared the evidence with the checked-out stable rules,
+  confirmed upstream ancestry, and counted the patch with standard
+  context. All investigation commands completed before the verdict.
 
 **YES**
 
- drivers/gpu/drm/amd/display/dc/hubbub/dcn20/dcn20_hubbub.c | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ .../drm/amd/display/dc/hubbub/dcn31/dcn31_hubbub.c  |  5 -----
+ .../drm/amd/display/dc/hubbub/dcn35/dcn35_hubbub.c  |  7 +------
+ .../drm/amd/display/dc/hubbub/dcn42/dcn42_hubbub.c  | 13 +------------
+ 3 files changed, 2 insertions(+), 23 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/display/dc/hubbub/dcn20/dcn20_hubbub.c b/drivers/gpu/drm/amd/display/dc/hubbub/dcn20/dcn20_hubbub.c
-index 032ab274cd781..e4b5fbc35df63 100644
---- a/drivers/gpu/drm/amd/display/dc/hubbub/dcn20/dcn20_hubbub.c
-+++ b/drivers/gpu/drm/amd/display/dc/hubbub/dcn20/dcn20_hubbub.c
-@@ -575,9 +575,8 @@ void hubbub2_get_dchub_ref_freq(struct hubbub *hubbub,
- 		else
- 			*dchub_ref_freq_inKhz = dccg_ref_freq_inKhz;
+diff --git a/drivers/gpu/drm/amd/display/dc/hubbub/dcn31/dcn31_hubbub.c b/drivers/gpu/drm/amd/display/dc/hubbub/dcn31/dcn31_hubbub.c
+index cbcd227890139..35c94ca8335a0 100644
+--- a/drivers/gpu/drm/amd/display/dc/hubbub/dcn31/dcn31_hubbub.c
++++ b/drivers/gpu/drm/amd/display/dc/hubbub/dcn31/dcn31_hubbub.c
+@@ -1048,11 +1048,6 @@ void hubbub31_init(struct hubbub *hubbub)
+ 				DISPCLK_R_DCHUBBUB_GATE_DIS, 1,
+ 				DCFCLK_R_DCHUBBUB_GATE_DIS, 1);
+ 	}
+-
+-	/*
+-	only the DCN will determine when to connect the SDP port
+-	*/
+-	REG_UPDATE(DCHUBBUB_SDPIF_CFG0,	SDPIF_PORT_CONTROL, 1);
+ }
+ static const struct hubbub_funcs hubbub31_funcs = {
+ 	.update_dchub = hubbub2_update_dchub,
+diff --git a/drivers/gpu/drm/amd/display/dc/hubbub/dcn35/dcn35_hubbub.c b/drivers/gpu/drm/amd/display/dc/hubbub/dcn35/dcn35_hubbub.c
+index 5e5a7a74346d6..43028d8f7a3d1 100644
+--- a/drivers/gpu/drm/amd/display/dc/hubbub/dcn35/dcn35_hubbub.c
++++ b/drivers/gpu/drm/amd/display/dc/hubbub/dcn35/dcn35_hubbub.c
+@@ -530,12 +530,7 @@ void hubbub35_init(struct hubbub *hubbub)
+ 	hubbub35_set_fgcg(hubbub2,
+ 			  hubbub->ctx->dc->debug.enable_fine_grain_clock_gating
+ 				  .bits.dchubbub);
+-	/*
+-	ignore the "df_pre_cstate_req" from the SDP port control.
+-	only the DCN will determine when to connect the SDP port
+-	*/
+-	REG_UPDATE(DCHUBBUB_SDPIF_CFG0,
+-			SDPIF_PORT_CONTROL, 1);
++
+ 	/*Set SDP's max outstanding request
+ 	When set to 1: Max outstanding is 512
+ 	When set to 0: Max outstanding is 256
+diff --git a/drivers/gpu/drm/amd/display/dc/hubbub/dcn42/dcn42_hubbub.c b/drivers/gpu/drm/amd/display/dc/hubbub/dcn42/dcn42_hubbub.c
+index ddfc60e845a49..71bc926c70354 100644
+--- a/drivers/gpu/drm/amd/display/dc/hubbub/dcn42/dcn42_hubbub.c
++++ b/drivers/gpu/drm/amd/display/dc/hubbub/dcn42/dcn42_hubbub.c
+@@ -431,13 +431,6 @@ static void hubbub42_allow_self_refresh_control(struct hubbub *hubbub, bool allo
+ 			DCHUBBUB_ARB_ALLOW_SELF_REFRESH_FORCE_VALUE, 0,
+ 			DCHUBBUB_ARB_ALLOW_SELF_REFRESH_FORCE_ENABLE, !allow);
+ }
+-static void hubbub42_set_sdp_control(struct hubbub *hubbub, bool dc_control)
+-{
+-	struct dcn20_hubbub *hubbub2 = TO_DCN20_HUBBUB(hubbub);
+-
+-	REG_UPDATE(DCHUBBUB_SDPIF_CFG0,
+-			SDPIF_PORT_CONTROL, dc_control);
+-}
  
--		// DC hub reference frequency must be around 50Mhz, otherwise there may be
--		// overflow/underflow issues when doing HUBBUB programming
--		if (*dchub_ref_freq_inKhz < 40000 || *dchub_ref_freq_inKhz > 60000)
-+		// DC Hub reference frequency valid range is 20 to 50 MHz
-+		if (*dchub_ref_freq_inKhz < 20000 || *dchub_ref_freq_inKhz > 50000)
- 			ASSERT_CRITICAL(false);
+ static bool hubbub42_program_watermarks(
+ 		struct hubbub *hubbub,
+@@ -449,9 +442,8 @@ static bool hubbub42_program_watermarks(
+ 	struct dcn20_hubbub *hubbub2 = TO_DCN20_HUBBUB(hubbub);
  
- 		return;
+ 	if (!safe_to_lower && hubbub->ctx->dc->debug.disable_stutter_for_wm_program) {
+-		/* before raising watermarks, SDP control give to DF, stutter must be disabled */
++		/* before raising watermarks, stutter must be disabled */
+ 		wm_pending = true;
+-		hubbub42_set_sdp_control(hubbub, false);
+ 		hubbub42_allow_self_refresh_control(hubbub, false);
+ 	}
+ 	if (hubbub42_program_urgent_watermarks(hubbub, watermarks, safe_to_lower))
+@@ -478,9 +470,6 @@ static bool hubbub42_program_watermarks(
+ 
+ 	if (safe_to_lower || hubbub->ctx->dc->debug.disable_stutter)
+ 		hubbub42_allow_self_refresh_control(hubbub, !hubbub->ctx->dc->debug.disable_stutter);
+-	if (safe_to_lower && hubbub->ctx->dc->debug.disable_stutter_for_wm_program) {
+-		hubbub42_set_sdp_control(hubbub, true);
+-	}
+ 	hubbub32_force_usr_retraining_allow(hubbub, hubbub->ctx->dc->debug.force_usr_allow);
+ 
+ 	return wm_pending;
 -- 
 2.53.0
 
