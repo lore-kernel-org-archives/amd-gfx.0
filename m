@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 925D2606A663
-	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 18:04:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 405CD606A645
+	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 18:07:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WezIxvuv
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QRGtcWfS
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3141310F96F;
-	Mon, 21 Dec 2026 18:04:18 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A06CE10EE36;
- Mon, 21 Dec 2026 18:04:11 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4D38F10F973;
+	Mon, 21 Dec 2026 18:07:04 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 232E010F970;
+ Mon, 21 Dec 2026 18:06:58 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 7119C43E1F;
- Mon, 21 Dec 2026 18:04:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36BAB1F000D9;
- Mon, 21 Dec 2026 18:04:11 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 214536241B;
+ Mon, 21 Dec 2026 18:06:57 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC0C61F000D9;
+ Mon, 21 Dec 2026 18:06:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797876251;
- bh=ldcJ5KhEHTxuVllHMlg/Oi2x4icr3RB24wEKxPgXg34=;
+ s=k20260515; t=1797876416;
+ bh=FdUzgjh0vEyuGal4iE0nq9nEUdIqUDZ1vV6k1Rj+EnY=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=WezIxvuvwXP39lM6gTBOipuiZKO4S5e6iy3SEAcwj3HSu9EowtPEZ11auuANm3Sdw
- oNz6VtnQEQYlxYw8hwY+glWZ7lULNWsnJE3gYi0ThdfiBB7Hp2prHfHy2xzwwQAkM/
- 47NmZ+1oUrnp98g3vsR0rn7Oai95JMJeOzZypPA8jQPQveH8cm8y08njRPBg5fdMP/
- lQhhGIqUtFwoHMaEBbw+j3DWEElwDzuBEv1R6js7ezACAJdwU4oNzwBmoCsCWrOKoz
- Z/gYeXhdW72iYKe1kbudJXSpTTe9iFaW7QgznWsVgS18mbiAeeHUA7uLkepaL3XoUy
- CM2foHsc6M19A==
-Message-ID: <sashiko-outbox-282254@kernel.org>
+ b=QRGtcWfSkXSn8oWWxzksAIMxzl3BwXvEl68Yw3qLlUEz1ehOPQ1lb6olrTarIPwTY
+ MRPgpYQ8kHNX5/LpslaUYzDUZGBhmybEklbElwL0C5AKoR6c3gqF8aaSaurqjxUDfw
+ Q9sNAqmLq6Ee6H5dNf8fOzJG0076sle+EyX0vsqEWJ3T/Gvj4eqxPFKoy/lZp5gZ4J
+ WtC2XbeEYmYp1sRHn789qF1sBIn5KI9fBYjlhpNSM0j5NgDjxjHs8Z4AHR17Uzy60z
+ XhyUz2KAn+df1uA4jKjoF2EwMAOV0le5ywyMQLIzRbfutYnEffGD4ROgmB066banAk
+ W+dXyFEK2S/dw==
+Message-ID: <sashiko-outbox-282274@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH AUTOSEL 7.3] drm/amdgpu/vm: Use init PTE flags in
- amdgpu_vm_handle_fault()
+Subject: Re: [PATCH AUTOSEL 7.3] drm/amd/ras: skip poison banks read through
+ the UE channel
 To: "Sasha Levin" <sashal@kernel.org>
 Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261221171316.1184659-225-sashal@kernel.org>
+In-Reply-To: <20261221171316.1184659-238-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
- <20261221171316.1184659-225-sashal@kernel.org>
+ <20261221171316.1184659-238-sashal@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 18:04:10 +0000
+Date: Mon, 21 Dec 2026 18:06:56 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -54,58 +54,66 @@ Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] drm/amdgpu: missing GFX12.0 init_pte_flags prerequisite in
-  stable backport
+- [Medium] drm/amd/ras: aca_banks_update() creates empty batch IDs on UE
+  poison skip
 --
 
-commit 79a2f83f72630aa58e62b65bc7b3147d6b3da6c7
-Author: Timur Krist=C3=B3f <timur.kristof@gmail.com>
+commit 5d37a6db7e2d29ac981afc3e2b7cdfc4bfea8956
+Author: Xiang Liu <xiang.liu@amd.com>
 
-drm/amdgpu/vm: Use init PTE flags in amdgpu_vm_handle_fault()
+drm/amd/ras: skip poison banks read through the UE channel
 
-This commit ORs adev->gmc.init_pte_flags into the PTE flags in
-amdgpu_vm_handle_fault() so that GFX12 leaf PTEs include AMDGPU_PTE_IS_PTE
-during retry fault handling.
+This backport skips non-UMC ACA banks with the poison bit set when
+processing uncorrectable error queries in aca_banks_update().
 
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c b/drivers/gpu/drm/amd=
-/amdgpu/amdgpu_vm.c
-> index ce3fe16d4224d..0ce18161baa9e 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
-> @@ -3082,7 +3082,8 @@ bool amdgpu_vm_handle_fault(struct amdgpu_device *a=
-dev, u32 pasid,
->  	}
+> diff --git a/drivers/gpu/drm/amd/ras/core/aca.c b/drivers/gpu/drm/amd/ras=
+/core/aca.c
+> index fa7cb32775786..51da5310b0058 100644
+> --- a/drivers/gpu/drm/amd/ras/core/aca.c
+> +++ b/drivers/gpu/drm/amd/ras/core/aca.c
+> @@ -390,6 +390,13 @@ static int aca_banks_update(struct ras_core_context =
+*ras_core,
 > =20
->  	addr /=3D AMDGPU_GPU_PAGE_SIZE;
-> -	flags =3D AMDGPU_PTE_VALID | AMDGPU_PTE_SNOOPED |
-> +	flags =3D adev->gmc.init_pte_flags |
-> +		AMDGPU_PTE_VALID | AMDGPU_PTE_SNOOPED |
->  		AMDGPU_PTE_SYSTEM;
+>  		memset(&bank_ecc, 0, sizeof(bank_ecc));
+>  		aca_blk =3D aca_get_bank_aca_block(ras_core, &bank);
+> +
+> +		/* Outside of UMC a poison bank is a consumption, not a new error. */
+> +		if (ecc_type =3D=3D RAS_ERR_TYPE__UE &&
+> +		    ACA_REG_STATUS_POISON(bank.regs[ACA_REG_IDX__STATUS]) &&
+> +		    (!aca_blk || aca_blk->blk_info->ras_block_id !=3D RAS_BLOCK_ID__UM=
+C))
+> +			continue;
 
 [Severity: Medium]
-Is this backport missing the companion commit that sets
-adev->gmc.init_pte_flags on GFX12.0?
+Can this leave an empty batch ID in log_ring->mono_upward_batch_id when a
+UE query returns only non-UMC poison banks?
 
-In this tree, gmc_v12_0_early_init() only sets adev->gmc.init_pte_flags for
-IP_VERSION(12, 1, 0), leaving it 0 on GFX12.0.  With amdgpu.noretry=3D0 on
-GFX12.0, non-compute fault PTEs still omit AMDGPU_PTE_IS_PTE, leaving retry
-faults unresolved and causing stuck GPU clients or fault storms.
+Unlike upstream commit 004ffd7af49e ("drm/amd/ras: skip poison banks read
+through the UE channel"), aca_banks_update() in this tree calls
+ras_log_ring_create_batch_tag() before the loop for UE queries, advancing
+mono_upward_batch_id without reclaiming it on destroy.
 
-Meanwhile, on GFX12.1 (the only ASIC with non-zero init_pte_flags in this
-tree), commit 83a6cd7017cd ("drm/amdgpu: Disable XNACK retry on GFX12.1")
-already forces gmc->noretry =3D 1.
+If every bank hits continue before aca_log_bank_data(), the empty batch ID
+is still counted by ras_log_ring_get_batch_overview().  In
+ras_cmd_get_cper_records(), rsp->real_cper_num still increments for that
+batch even though no CPER data is emitted.
 
-Backporting the companion upstream commit that initializes
-adev->gmc.init_pte_flags for GFX12.0 in gmc_v12_0_early_init() alongside
-this patch would make the fix take effect on GFX12.0.
+Because logged_ecc_count is never incremented for these empty batches, they
+can accumulate without triggering eviction and later force
+ras_log_ring_delete_data() and ras_log_ring_clear_log_tree() to scan 32
+radix-tree slots per empty batch under spin_lock_irqsave().
+
+Creating batch_tag lazily inside the loop after the poison-bank check
+(before aca_log_bank_data() when !batch_tag) would avoid allocating empty
+batch IDs.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221171316.1184=
-659-225-sashal@kernel.org?part=3D1
+659-238-sashal@kernel.org?part=3D1
