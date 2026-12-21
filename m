@@ -2,54 +2,53 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F1EE6075424
-	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:49:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BA0E61AC69C
+	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:50:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j9Dm7S6q
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EgS+D0BH
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 080FA10F95B;
-	Mon, 21 Dec 2026 17:49:51 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 962D110F959;
- Mon, 21 Dec 2026 17:49:44 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9597E10F95C;
+	Mon, 21 Dec 2026 17:50:26 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7F32110F95C;
+ Mon, 21 Dec 2026 17:50:20 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id C874762812;
- Mon, 21 Dec 2026 17:49:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DE7A1F000DC;
- Mon, 21 Dec 2026 17:49:41 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 3084945A28;
+ Mon, 21 Dec 2026 17:50:20 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC2A51F000D9;
+ Mon, 21 Dec 2026 17:50:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797875383;
- bh=3RbR+an1xS8cs11WHMe57LmWCuTv+5FEZIGEsWkXyvU=;
+ s=k20260515; t=1797875420;
+ bh=TJGPfdZSQl3zxEWZVJOl6w7sm035TJFctzMa1H0ZpZA=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=j9Dm7S6qZRme6ivxQn94Cv867P15Cw4zTXz2CxbhqyazmLylfaFN0b+TrZYDaG7aQ
- S6h3ybtzA9iVOI/zCe9N17rbFYhoTk+pV/SBITnGzG2V3XaUSWJGA7p6HPcX0XX+8W
- M+erIIptkx5i8uZ+y2ioHVGjHp74iva8JxhAVbR7MHWxFHExFt/rWevyc7qsQJ8pEq
- xiUxSqGdW5JD1QRiFB/G99zkQv/crsr7Nc9xSvhup+LVZdyMPSqTYkRiFO9l138EOA
- dCQOqVBzgpjvZupRRgMNV5SWjnJzPAJg9NFok13O4ypVwwmLZ2Vl0i0khBJcK7FkPa
- PVNhpARMkyMkw==
+ b=EgS+D0BHLpYm/CvSe8ZVqNehTOlnVuxqWpkSLC3joMJ/x4Z2ZgkADNAxhNr/zNzms
+ jBseY1DHrFRrlArOJDVRVKRRsev1577k2Oy2/jFovKcZFUmDiheaW2+0xOmH6O/TaR
+ pZKIxtmPRLegYC4R7CGgsATJFc0M+wwuQKxLKrww8gkdKaauNsB0P1DTutI/1JVI59
+ UCDTzqxS1valGKfENhmsJbUa3l8NivZGnsmuKeu1W2VWNVV60JlSHjddGYx6ODr5NP
+ /Wh4sK8NizfJC8nMFRmz7/uRXXRcU0rlpRYDUcSvZ0G/I4LoB8PAPmxrF50lcnYNyN
+ zdo4NWMHl93WQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Martin Tsai <Martin.Tsai@amd.com>, Anthony Koo <anthony.koo@amd.com>,
- Roman Li <roman.li@amd.com>, Dan Wheeler <daniel.wheeler@amd.com>,
+Cc: Prike Liang <Prike.Liang@amd.com>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
  Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
- harry.wentland@amd.com, sunpeng.li@amd.com, Rodrigo.Siqueira@amd.com,
- christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
- daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] drm/amd/display: allow skipping link
- bandwidth clear
-Date: Mon, 21 Dec 2026 12:08:25 -0500
-Message-ID: <20261221171316.1184659-1190-sashal@kernel.org>
+ Xinhui.Pan@amd.com, airlied@gmail.com, daniel@ffwll.ch,
+ amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.1] drm/amdgpu/uvd: don't allocate or lock BOs in
+ the direct IB test
+Date: Mon, 21 Dec 2026 12:08:45 -0500
+Message-ID: <20261221171316.1184659-1210-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -64,438 +63,341 @@ Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Martin Tsai <Martin.Tsai@amd.com>
+From: Prike Liang <Prike.Liang@amd.com>
 
-[ Upstream commit f65cda7eacab466bf50965179918e1af9c33b84b ]
+[ Upstream commit f5a0b3130f43c82a12399110044ab3afbc36fcdd ]
 
-[why]
-To set link bandwidth with zero could hit error protection
-from Sink panel to fail link training and cause screen
-corruption.
+The IB tests run inside GPU recovery, which must not allocate memory with
+reclaim, take BO reservation locks or depend on eviction. The direct IB
+pool and the job allocation use GFP_ATOMIC for this reason.
 
-[how]
-To skip link bw cleaning in two conditions:
-1. eDP v1.5 or latter, because the last write will take effect.
-2. Sink requires not to clear it.
+amdgpu_uvd_send_msg() still passes the UVD scheduler entity for direct
+submissions, so drm_sched_job_init() allocates a scheduler fence with
+GFP_KERNEL that the direct submission never uses. It also reserves the
+message BO and adds the fence to it, which takes the reservation lock,
+can allocate a fence slot with GFP_KERNEL and falls back to a blocking
+dma_fence_wait().
 
-Reviewed-by: Anthony Koo <anthony.koo@amd.com>
-Signed-off-by: Martin Tsai <Martin.Tsai@amd.com>
-Signed-off-by: Roman Li <roman.li@amd.com>
-Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
+Only pass the entity for scheduled submissions. The direct message BO is
+only used by the IB test, which waits for each fence itself, so only fence
+the BO for scheduled submissions.
+
+Signed-off-by: Prike Liang <Prike.Liang@amd.com>
+Reviewed-by: Christian König <christian.koenig@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit 1473ee6ae24d5b61c3165c444167a9d2069e1ab9)
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport the eDP revision check to the checked-out Linux v7.3.6 tree**
-(`1a0388846138`). This tree writes zero to `DP_LINK_BW_SET` immediately
-before selecting an indexed link rate. AMD reports that some panels
-react to that write by failing link training and displaying a corrupted
-image. On eDP 1.5 and later, writing `DP_LINK_RATE_SET` selects the rate
-on its own. [Local training code](/home/sasha/linux-cve/drivers/gpu/drm/
-amd/display/dc/link/protocols/link_dp_training.c:1130) · [AMD
-submission](https://lore.kernel.org/amd-
-gfx/20261002193240.3441018-9-Roman.Li@amd.com/)
-
-The full upstream commit, `f65cda7eacab`, applies and compiles here. I
-recommend the **one-file backport** that guards the zero write by eDP
-revision. The commit also adds a per-sink setter, but no in-tree caller
-enables it. I compiled both forms and verified that they emit the same
-register sequence for the settings this checkout supplies.
+**Backport `1473ee6ae24d` to the checked-out `v7.3.6` tree.** Its UVD
+recovery test can enter memory reclaim, take a buffer-object reservation
+lock, and fall back to an uninterruptible fence wait before it reaches
+its own timeout. The patch removes those operations from direct
+submission. The test already has the hardware fence it needs to order
+its two messages. The patch applies cleanly, the patched object builds,
+and seven focused call-flow tests passed. Hardware recovery testing
+remains unverified.
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `drm/amd/display`, verb `allow`. The stated
-  intent is to let link training skip clearing the bandwidth register.
-- **1.2 Record:** `Reviewed-by: Anthony Koo <anthony.koo@amd.com>`,
-  `Signed-off-by: Martin Tsai <Martin.Tsai@amd.com>`, `Signed-off-by:
-  Roman Li <roman.li@amd.com>`, `Tested-by: Dan Wheeler
-  <daniel.wheeler@amd.com>`, `Signed-off-by: Alex Deucher
-  <alexander.deucher@amd.com>`. There are no `Fixes`, `Reported-by`,
-  `Acked-by`, `Link`, or `Cc` trailers.
-- **1.3 Record:** The author identifies the zero write as the trigger
-  for sink error protection, failed training, and visible corruption.
-  The body identifies eDP 1.5 or later and sinks requiring an override.
-  It gives no kernel release, failing panel model, trace, or
-  reproduction procedure.
-- **1.4 Record:** Despite the enabling language in the subject, the
-  revision check changes normal training immediately. Only the separate
-  per-sink override needs a caller. [Original
-  patch](https://lore.kernel.org/amd-
-  gfx/20261002193240.3441018-9-Roman.Li@amd.com/)
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `drm/amdgpu/uvd`. Action “don't allocate or
+lock.” The intent is to keep the direct indirect-buffer (IB) test safe
+during GPU recovery. |
+| 1.2 Tags | `Signed-off-by: Prike Liang <Prike.Liang@amd.com>` ·
+`Reviewed-by: Christian König <christian.koenig@amd.com>` · `Signed-off-
+by: Alex Deucher <alexander.deucher@amd.com>`. These are the complete
+trailers. There is no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`,
+`Link`, or stable `Cc` trailer. |
+| 1.3 Body | The author identifies two causes. Passing the scheduler
+entity allocates an unused scheduler fence with `GFP_KERNEL`. Attaching
+the hardware fence to the message BO requires a reservation lock and can
+lead to another `GFP_KERNEL` allocation or a blocking wait. The message
+supplies no affected version, field report, or crash trace. |
+| 1.4 Hidden fix | This is an explicit recovery correctness fix. The
+failure mode follows from the allocation flags, locking, and wait
+behavior in the local code. |
 
 ### Phase 2 — Diff
 
-- **2.1 Record:** Five files, **25 insertions and 5 deletions**, all in
-  AMD Display Core. `dc/core/dc_link_exports.c` adds 5 lines, `dc/dc.h`
-  adds 3, `dc/dc_dp_types.h` adds 1,
-  `dc/link/protocols/link_dp_training.c` adds 15 and removes 5, and
-  `include/link_service_types.h` adds 1.
-- **2.2 Record:** The export and header hunks define and declare
-  `dc_link_set_skip_link_bw_clear()`. Two structure hunks add a Boolean
-  to the persistent overrides and the per-attempt settings.
-  `override_training_settings()` copies it. In
-  `dpcd_set_link_settings()`, the patch moves zero initialization to the
-  declaration and guards the write to `0x100`. The eDP MUX read still
-  precedes rate selection, the indexed rate still goes to `0x115`, and
-  the direct-rate branch still writes its calculated rate to `0x100`.
-- **2.3 Record:** This is a hardware protocol sequencing fix. The outer
-  branch already requires DPCD revision 1.3 or later and
-  `use_link_rate_set`. Within it, the candidate clears `0x100` only when
-  the override is false and the eDP revision is 1.4b or earlier.
-- **2.4 Record:** The revision gate is narrow and independently
-  supported by the local i915 implementation, which also documents last-
-  write selection for eDP 1.5. One compatibility detail deserves
-  recording. AMD’s detection code interprets a nonzero readback from
-  `0x100` as a direct rate. Whether any affected panel retains a stale
-  nonzero value after selection through `0x115` is unverified. [i915
-  training code](/home/sasha/linux-
-  cve/drivers/gpu/drm/i915/display/intel_dp_link_training.c:1169) · [AMD
-  readback code](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/dc/link/link_detection.c:587)
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `drivers/gpu/drm/amd/amdgpu/amdgpu_uvd.c`,
+with 6 insertions and 5 deletions in `amdgpu_uvd_send_msg()`. |
+| 2.2 Both hunks | The first hunk passes `NULL` as the entity for direct
+jobs and `&adev->uvd.entity` for scheduled jobs. The second moves
+reserve, fence attachment, and unreserve into the scheduled branch. Both
+branches still return a fence reference to callers that request one. |
+| 2.3 Mechanism | The direct job can bypass scheduler initialization and
+still emit a hardware fence. Removing direct BO fence attachment also
+removes its reservation lock, conditional fence-list allocation, and
+allocation-failure wait. |
+| 2.4 Quality | The change is confined to the submission mode that
+already manages completion explicitly. Scheduled handle destruction
+still collects dependencies and fences its separately allocated BO. The
+IB commands, error cleanup, and fence-return interface are preserved. |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame initially identifies `630168a97314`, which moved
-  the training code. Following it into the predecessor file identifies
-  `8628d02f60d4` as the commit that explicitly wrote zero in the
-  indexed-rate branch. Ancestry checks place that change first in v5.2
-  and confirm it is in this checkout.
-- **3.2 Record:** The candidate has no `Fixes` target. Inspection of the
-  introducing diff independently established the origin. Later commit
-  `8edb94562a15` added the MUX reread, and `64266f0a45c8` extended the
-  indexed-rate condition to DPCD 1.3. Both behaviors are visible
-  locally.
-- **3.3 Record:** Recent local changes include `b1cb2fc14002` for
-  training-failure logging and `5e08102d1d33` for initial eDP ASSR
-  failure. Neither removes the zero write. The candidate was submitted
-  in a batch, but the training fix applies independently.
-- **3.4 Record:** Martin Tsai is a recurring AMD display contributor.
-  His local history includes `068312559d33`, another link-training
-  change. The listed Display Core maintainers are Harry Wentland and Leo
-  Li. Alex Deucher, the committer, is a listed Radeon/AMDGPU maintainer.
-  [Display Core maintainers](/home/sasha/linux-cve/MAINTAINERS:1112) ·
-  [AMDGPU maintainers](/home/sasha/linux-cve/MAINTAINERS:22684)
-- **3.5 Record:** No prerequisite commit was identified. The local tree
-  already reads the eDP revision, defines `DP_EDP_14b`, and supports
-  indexed link rates. The new setter has no caller in the candidate
-  tree, and the automatic revision check has no dependency on it.
+| Step | Record: |
+|---|---|
+| 3.1 Blame and origin | `4ab91cfbb0f4` introduced the common
+`amdgpu_bo_fence()` call in the v4.17 development cycle. `68331d7cf3a9`
+introduced the preallocated test BO and explicit post-submit reserve in
+the v5.16 cycle. `f7d66fb2ea43` began passing the entity at allocation
+time for both modes in the v6.2 cycle. All three are ancestors of local
+`HEAD`. |
+| 3.2 Fixes target | There is no `Fixes:` target. The introducing diffs
+and release-tag ancestry establish the history independently. |
+| 3.3 Related changes | `0a2267809fc9` made the UVD test wait explicitly
+for the create fence before submitting destroy. `c1aafd6399a3` later
+removed an older pre-submit reservation wait. Both are in this tree. The
+latter left the post-submit fencing path intact. |
+| 3.4 Author | Prike Liang is a recurring AMDGPU recovery contributor.
+Local examples include `eb0953398da6` on stopping schedulers before
+reset preparation and `d89288af0fd3` on finishing recovery callbacks
+before restarting schedulers. `MAINTAINERS` lists reviewer Christian
+König and signatory Alex Deucher as AMDGPU maintainers. |
+| 3.5 Prerequisites | This tree has the persistent BO, both explicit
+waits, the allocator’s null-entity path, and direct hardware-fence
+submission. The UVD change can stand alone. |
 
-### Phase 4 — Mailing list and testing
+### Phase 4 — Mailing-list research
 
-- **4.1 Record:** `b4 dig`, `-a`, and `-w` encountered archive server
-  errors. I recovered the original email through a lore mirror and
-  verified its patch ID against the Git diff. The subject search
-  returned one submission, **08/17 on October 2, 2026**. The thread
-  shows no reply to patch 08, objection, later revision, or reviewer
-  request for stable. [Patch](https://lore.kernel.org/amd-
-  gfx/20261002193240.3441018-9-Roman.Li@amd.com/) · [Thread
-  overview](https://lore-kernel.gnuweeb.org/amd-
-  gfx/20261002193240.3441018-1-Roman.Li@amd.com/)
-- **4.2 Record:** Roman Li sent the patch to `amd-gfx`. Both listed
-  Display Core maintainers were copied, along with Anthony Koo and Dan
-  Wheeler. Koo supplied the review. Wheeler reported testing the series
-  on two APU and two discrete-GPU systems, including three eDP panel
-  configurations. His report does not identify which panel, if any,
-  reproduced this specific fault. [Series test report](https://www.mail-
-  archive.com/amd-gfx@lists.freedesktop.org/msg152664.html)
-- **4.3 Record:** The AMD submission links no separate bug report, and a
-  symptom search found the patch itself. The affected AMD user count is
-  unknown. There is independent precedent for this register-write
-  problem in i915 commit `23b392b94acb`, which closed a report of a
-  laptop’s internal 4K OLED display producing no output. That report
-  concerns Intel hardware. [Intel issue
-  9081](https://gitlab.freedesktop.org/drm/intel/-/issues/9081)
-- **4.4 Record:** The 17-patch batch also covered HDMI, DSC, cursor
-  handling, and other display changes. No sibling supplies a caller
-  required by the revision check. Applying and compiling patch 08 alone
-  verified its independence. [Series cover letter](https://lore-
-  kernel.gnuweeb.org/amd-gfx/20261002193240.3441018-1-Roman.Li@amd.com/)
-- **4.5 Record:** Exact-subject and `skip_link_bw_clear` searches of the
-  stable archive mirror returned no matches. A broader symptom query
-  encountered an anti-bot page, so discussion under unrelated wording
-  remains unverified.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | The October 19 combined UVD/VCE patch
+was 5/10. König asked Liang to split it by engine. UVD appeared
+separately as 4/9 on October 22 and 3/8 on October 23. The October 23
+UVD hunks match the committed edits. König gave his `Reviewed-by` on
+October 26. The UVD reply contains no NAK or stable nomination. These
+are the revisions I could verify. [Original discussion](https://lore-
+kernel.gnuweeb.org/amd-
+gfx/20261019064838.2577746-1-Prike.Liang%40amd.com/T/) · [October 22
+series](https://lore-kernel.gnuweeb.org/amd-
+gfx/20261022083331.3019779-8-Prike.Liang%40amd.com/T/) · [October 23
+series and review](https://lore-kernel.gnuweeb.org/amd-
+gfx/20261023083422.3049246-6-Prike.Liang%40amd.com/T/) |
+| 4.2 Recipients | The submission went to `amd-gfx`. It copied Alex
+Deucher, Christian König, Lijo Lazar, Vitaly Prosyak, and Prike Liang.
+König reviewed the split UVD patch. [Archived submission and
+reply](https://lore-kernel.gnuweeb.org/amd-
+gfx/20261023083422.3049246-6-Prike.Liang%40amd.com/T/) |
+| 4.3 Bug report | Neither the commit nor the identified UVD discussion
+provides a separate incident report, reproducer, or affected-user count.
+|
+| 4.4 Series dependencies | The adjacent 4/8 addresses VCE’s scheduler-
+fence allocation. It changes a different file. The UVD patch builds and
+its direct and scheduled paths work in the isolated call-flow tests
+without that sibling. [Series discussion](https://lore-
+kernel.gnuweeb.org/amd-
+gfx/20261023083422.3049246-6-Prike.Liang%40amd.com/T/) |
+| 4.5 Stable discussion | I could not verify a separate technical
+nomination or objection on the stable list. The direct archive queries
+failed, and fallback searches yielded no independent stable discussion
+that could inform the verdict. |
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 — Code semantics
 
-- **5.1 Record:** The affected functions are the new
-  `dc_link_set_skip_link_bw_clear()` and the existing
-  `override_training_settings()` and `dpcd_set_link_settings()`.
-- **5.2 Record:** The new setter has zero in-tree callers. Normal
-  training and AUX-less training both call
-  `override_training_settings()`. `dpcd_set_link_settings()` has six
-  direct call sites covering normal 8b/10b training, early-TPS2 retimer
-  training, 128b/132b training, fixed-VS/PE retimer training, DPIA
-  configuration, and a compliance test-pattern path.
-- **5.3 Record:** The setter makes one assignment. The override helper
-  copies the preference into the current attempt. The hardware-facing
-  function uses `core_link_read_dpcd()` and `core_link_write_dpcd()`.
-  Link construction zeroes the preferences, so older panels retain the
-  clear by default. [Link initialization](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/dc/link/link_factory.c:543)
-- **5.4 Record:** A modeset that enables an eDP stream reaches
-  `enable_link_edp()` → `enable_link_dp()` →
-  `perform_link_training_with_retries()` → `dp_perform_link_training()`
-  → the encoding-specific trainer → `dpcd_set_link_settings()`. Local
-  eDP rate selection sets `use_link_rate_set` when it chooses from the
-  supported-rate table. This establishes a normal display path
-  independent of debugfs or the new setter. [eDP
-  enable](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/dc/link/link_dpms.c:2161) · [Indexed-
-  rate selection](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/l
-  ink/protocols/link_dp_capability.c:795)
-- **5.5 Record:** The i915 indexed-rate path writes the lane count and
-  selected rate without first clearing the bandwidth register. AMD’s MUX
-  workaround rereads the *supported-rate table*, a separate operation
-  that both backport forms preserve. [i915 sequence](/home/sasha/linux-
-  cve/drivers/gpu/drm/i915/display/intel_dp_link_training.c:1170)
+| Step | Record: |
+|---|---|
+| 5.1 Modified function | `amdgpu_uvd_send_msg()` is the sole modified
+function. |
+| 5.2 Callers | `amdgpu_uvd_get_create_msg()` always requests direct
+submission. `amdgpu_uvd_get_destroy_msg()` requests direct submission
+for the IB test and scheduled submission for DRM file-close cleanup
+through `amdgpu_uvd_free_handles()`. |
+| 5.3 Callees and lifetime | `amdgpu_job_alloc()` skips
+`drm_sched_job_init()` for a null entity. `amdgpu_job_submit_direct()`
+reaches `amdgpu_ib_schedule()`, which emits and returns the hardware
+fence. UVD software initialization allocates and pins the test BO, and
+teardown frees it after ring finalization. The decode test waits after
+create and after destroy. If create times out, it returns before writing
+destroy into the same BO. |
+| 5.4 Reachability | A scheduler job timeout can enter
+`amdgpu_device_gpu_recover()`. The ASIC reset path reaches
+`amdgpu_device_reinit_after_reset()` → `amdgpu_ib_ring_tests()` → the
+UVD `test_ib` callback. This runs while recovery holds the reset-domain
+lock. Delayed initialization and the owner-readable `amdgpu_test_ib`
+debugfs entry also invoke the ring tests. |
+| 5.5 Comparable code | Local JPEG and VCN direct tests already submit
+with a null entity. Local VCE has the analogous scheduler-fence issue.
+UVD 6.0 and 7.0 encode tests also reference `uvd.ib_bo` through separate
+helpers. The common ring-test loop invokes its callbacks sequentially. |
 
-### Phase 6 — Local applicability
+### Phase 6 — Local-tree applicability
 
-- **6.1 Record:** Both `git describe HEAD` and the Makefile identify
-  **v7.3.6**. The checkout contains the unconditional zero write at line
-  1143 and the indexed-rate write at line 1147. [Local write
-  sequence](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/link/pr
-  otocols/link_dp_training.c:1143)
-- **6.2 Record:** The full patch applies cleanly, including with the
-  supplied 20 lines of context. The only displacement is 21 lines in
-  `dc.h`. Both changed C translation units compiled on x86-64 with
-  `CONFIG_DRM_AMDGPU=m` and `CONFIG_DRM_AMD_DC=y`. The revision-only
-  form also compiled.
-- **6.3 Record:** Local source inspection and path-limited history
-  searches found no equivalent guard. The existing ASSR and training-
-  logging fixes address different operations.
+| Step | Record: |
+|---|---|
+| 6.1 Target | `git describe HEAD` returned `v7.3.6` at `1a0388846138`.
+The Makefile independently reports `7.3.6`. Both affected operations are
+present in the [local submission helper](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdgpu/amdgpu_uvd.c:1107). |
+| 6.2 Application | `git apply --check --verbose` succeeded. The local
+file and the candidate’s parent have the identical blob `cd35ff7ca864`.
+No context adjustment or prerequisite patch is needed. |
+| 6.3 Equivalent fix | Local history contains the earlier timeout and
+wait changes. Inspection of `HEAD` confirms that it still passes the
+entity and still reserves and fences the BO after a direct submission. |
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-- **7.1 Record:** **IMPORTANT.** The affected code is AMD Display Core’s
-  DisplayPort link training. The practical impact is specific to users
-  whose AMD-driven panel takes the affected training path. [Display
-  configuration](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/Kconfig:7)
-- **7.2 Record:** The subsystem is active. The 20 most recent local AMD
-  display commits include fixes to connector detection, clocks, register
-  programming, and tracing. The zero-write sequence itself is
-  longstanding.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT**, driver-specific. The affected
+callback is registered by the AMDGPU UVD 3.1, 4.2, 5.0, 6.0, and 7.0
+implementations. |
+| 7.2 Activity | The last 20 local AMDGPU commits include fixes for
+eviction fencing, reset handling, and multimedia initialization. UVD-
+specific history also shows recent teardown and ring-initialization
+fixes. Blame dates the two operations under review much earlier. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The automatic fix benefits AMD systems using indexed
-  link rates on susceptible eDP 1.5-or-later panels. No older panel
-  gains a sink-specific exception in this checkout because nothing
-  enables the override.
-- **8.2 Record:** The write occurs whenever training reaches that
-  branch. How often a particular panel rejects it is unknown. Userspace
-  can initiate the modeset through a DRM master. The atomic modeset
-  ioctl enforces that permission. [DRM ioctl
-  permissions](/home/sasha/linux-cve/drivers/gpu/drm/drm_ioctl.c:714)
-- **8.3 Record:** **HIGH functional severity for an affected panel.**
-  AMD identifies failed link training and visible screen corruption. The
-  evidence concerns display output and does not establish memory
-  corruption, data loss, or a system crash.
-- **8.4 Record:** **High benefit on affected hardware, low backport
-  risk.** The stable change can be limited to one conditional around one
-  AUX write. The mock-I/O checks preserved the MUX read, indexed-rate
-  write, and direct-rate sequence across the tested cases. Physical-
-  panel behavior remains outside those tests.
+| Step | Record: |
+|---|---|
+| 8.1 Affected users | Systems running `CONFIG_DRM_AMDGPU` with a ready
+UVD ring that uses this callback. A reset can run the test independently
+of whether the workload that timed out was decoding video. |
+| 8.2 Trigger | Each direct test message enters the scheduler-fence
+allocator and BO reservation path on success. Memory reclaim depends on
+allocation pressure. The uninterruptible wait requires fence-slot
+reservation to fail. A direct unprivileged way to force those conditions
+and their field frequency are unverified. |
+| 8.3 Severity | **HIGH** for GPU availability. On fence-slot allocation
+failure, `amdgpu_bo_fence()` calls `dma_fence_wait(f, false)` with
+`MAX_SCHEDULE_TIMEOUT`. If the test command fails to complete, recovery
+can stall there before the caller reaches `dma_fence_wait_timeout()`.
+The DMA-fence locking rules also expressly prohibit reservation locking
+and `GFP_KERNEL` allocation in paths needed for fence completion. [BO
+fencing](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdgpu/amdgpu_object.c:1443) · [Fence
+wait](/home/sasha/linux-cve/include/linux/dma-fence.h:742) · [DMA-fence
+locking rules](/home/sasha/linux-cve/drivers/dma-buf/dma-fence.c:93) |
+| 8.4 Trade-off | **High benefit on affected systems, low regression
+risk.** The fix removes a wait that can defeat recovery’s timeout. The
+hardware fence, pinned test buffer, and scheduled BO fencing account for
+the synchronization and lifetime requirements on both paths. |
 
-### Phase 9 — Stable decision
+### Phase 9 — Synthesis
 
-- **9.1 Record:** The local write sequence, AMD’s failure description,
-  the independent i915 precedent, the series testing, and the clean
-  local builds favor backporting. The full candidate also introduces an
-  unused DC interface. The failing AMD panel model, incident frequency,
-  and physical validation on v7.3.6 remain unknown.
-- **9.2 Record:** The six requested criteria are assessed below against
-  the [local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:10).
+**9.1 Record:** The evidence for backporting is the reachable recovery
+path, the explicit DMA-fence locking rules, the unbounded fallback ahead
+of a bounded test, the existing per-message waits, maintainer review,
+and a clean local build. The main limitation is validation on physical
+UVD hardware. Field incidence and exhaustive mailing-list history remain
+unknown.
 
-| Criterion | Result | Evidence |
+**9.2 Record:**
+
+| Stable criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | The revision rule agrees with
-i915. AMD reported eDP series testing. Local builds and mocked register-
-sequence tests passed. |
-| Fixes a real user-visible bug | PASS | AMD identifies sink protection,
-failed training, and corrupted display output. The triggering write is
-present locally. |
-| Important issue | PASS | A failed link can compromise the built-in
-display. |
-| Small and contained | PASS | The full patch is +25/−5 within one
-driver. The revision-only form tested here is +5/−3 in one file. |
-| No new features or APIs | FAIL for the full diff; PASS for the
-recommended backport | The full diff declares a new DC-facing setter
-with zero in-tree callers. The revision-only backport adds no interface.
-|
-| Applies to this tree | PASS | The complete patch applied cleanly. Both
-forms compiled against v7.3.6. |
+| Obviously correct and tested | **PASS** | Maintainer review,
+successful patched-object build, and seven focused tests of direct and
+scheduled control flow. Hardware reset behavior was not exercised. |
+| Fixes a real bug affecting users | **PASS** | The local recovery
+callback executes the reclaim-capable allocator and reservation path. |
+| Fixes an important issue | **PASS** | The allocation-failure fallback
+can stall GPU recovery before its timeout. |
+| Small and contained | **PASS** | One function, one file, 6 additions
+and 5 deletions. |
+| No new feature or API | **PASS** | The changes are internal to an
+existing submission helper. |
+| Applies to the local tree | **PASS** | Exact preimage, successful
+apply check, and successful compilation. |
 
-- **9.3 Record:** The revision gate qualifies as a **hardware
-  interoperability workaround**. It directly removes the transaction AMD
-  identifies as the trigger.
-- **9.4 Record:** Backport the revision-gated fix to this tree. Keeping
-  the existing zero initialization and guarding the `DP_LINK_BW_SET`
-  write with `edp_rev <= DP_EDP_14b` delivers the locally reachable fix
-  in one file.
+**9.3 Record:** No exception is needed. This qualifies as a runtime
+recovery fix.
+
+**9.4 Record:** The verified recovery hazard and the existing
+synchronization justify taking the UVD patch on its own for `v7.3.6`.
 
 ### Verification
 
-| Phase | Actions and results |
+| Phase | Verification action and result |
 |---|---|
-| 1 | Matched the supplied subject and trailers with `git show` on
-`f65cda7eacab`. Checked the checkout identity and project-memory
-location. There was no matching memory index. |
-| 2 | Read every hunk, checked per-file `--numstat`, and compared
-register addresses and revision values with `drm_dp.h`. The standard
-diff has eight hunks and 78 changed-or-context lines. |
-| 3 | Ran line-limited blame across all five files, followed the
-training-code move, inspected the introducing diff and predecessor, and
-checked release ancestry. Reviewed path-limited file, function, and
-author history. |
-| 4 | Ran `b4 dig -c`, `-a`, and `-w`. After server errors, fetched the
-original email from the mirror. Its patch ID and the Git patch ID both
-equal `58119c73d4abd8d6c69ac17a04de6a59fd685731`. Checked recipients,
-the series thread, Wheeler’s test report, stable archive searches, and
-the separate Intel issue. |
-| 5 | Semcode was unavailable. Used `git grep`, `rg`, and function
-bodies to trace callers, callees, modeset dispatch, settings
-initialization, rate selection, readback, and the i915 comparison. |
-| 6 | Ran `git apply --check --verbose` with standard and supplied
-context. Applied the candidate in an isolated copy and built both
-objects. An initial scratch copy exhausted `/tmp` inodes before
-compilation. The retry on the workspace filesystem completed, and `nm`
-confirmed the expected functions. |
-| 7 | Checked `MAINTAINERS`, AMD display Kconfig and Makefiles, and the
-20 most recent path-limited subsystem commits. |
-| 8 | Ran the extracted register-programming function with mocked DPCD
-I/O across 32 input combinations each for the original, full candidate,
-and revision-only forms. All expected sequences passed. Checked the DRM
-master requirement in the ioctl table. |
-| 9 | Built the revision-only form, checked its one-file diff, removed
-the scratch copies, and confirmed the tracked AMD display tree matches
-`HEAD`. Hardware reproduction, the exact failing AMD panel, and
-exhaustive stable-list discussion remain **unverified**. |
+| 1 | Read the supplied message and `git show -s --format=fuller
+1473ee6ae24d`. Confirmed authorship, intent, and all three trailers. |
+| 2 | Inspected `git show --numstat` and both diff hunks against the
+local function. Confirmed the 6/5 count, branch placement, and common
+fence-return code. |
+| 3 | Ran line-range `git blame`, inspected the introducing and follow-
+up diffs, and checked ancestry with `git merge-base --is-ancestor`
+against release tags and `HEAD`. Checked path-limited file and author
+histories and the AMDGPU entry in `MAINTAINERS`. |
+| 4 | Ran `b4 dig -c`, retried the lookup, and ran its `-a` and `-w`
+modes. Lore returned server errors. Manual archive and mirror searches
+recovered the three postings, split request, recipients, and final
+review. Direct stable-list searches remained inconclusive. |
+| 5 | Used local symbol searches and read the UVD callers, BO allocation
+and teardown, job allocation and submission, fence implementations,
+reset dispatch, debugfs entry, ring tables, and sibling tests. Confirmed
+the [test’s two waits](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdgpu/amdgpu_uvd.c:1311) and [reset-time
+invocation](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c:5247). |
+| 6 | Checked `HEAD`, Makefile version, file history, blob IDs, and
+patch applicability. Built the exact patched `amdgpu_uvd.o` with Kbuild
+in a temporary x86-64 build with `CONFIG_DRM_AMDGPU=y`. Confirmed the
+expected symbols with `nm` and verified the checkout’s UVD source was
+untouched. |
+| 7 | Checked the AMDGPU Kconfig and Makefile, UVD callback
+registrations, maintainer list, and the last 20 subsystem commits. |
+| 8 | Traced both `GFP_KERNEL` allocations, the TTM reservation lock,
+fence-slot failure, `MAX_SCHEDULE_TIMEOUT`, and the caller’s error
+handling. Ran the original and patched functions with mocked kernel
+dependencies for seven cases each: direct success, create timeout,
+destroy timeout, job allocation failure, direct submission failure,
+scheduled success, and scheduled dependency failure. All checks passed.
+|
+| 9 | Compared the evidence with the [local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8). The environment exposed no `/dev/dri` device, so physical
+GPU recovery, hardware timing, and field incidence remain
+**unverified**. |
 
 **YES**
 
- .../drm/amd/display/dc/core/dc_link_exports.c |  5 +++++
- drivers/gpu/drm/amd/display/dc/dc.h           |  3 +++
- drivers/gpu/drm/amd/display/dc/dc_dp_types.h  |  1 +
- .../dc/link/protocols/link_dp_training.c      | 20 ++++++++++++++-----
- .../amd/display/include/link_service_types.h  |  1 +
- 5 files changed, 25 insertions(+), 5 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_uvd.c | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/display/dc/core/dc_link_exports.c b/drivers/gpu/drm/amd/display/dc/core/dc_link_exports.c
-index 4a316ddd36dcc..6602383122a2f 100644
---- a/drivers/gpu/drm/amd/display/dc/core/dc_link_exports.c
-+++ b/drivers/gpu/drm/amd/display/dc/core/dc_link_exports.c
-@@ -263,6 +263,11 @@ void dc_link_set_preferred_training_settings(struct dc *dc,
- 			lt_overrides, link, skip_immediate_retrain);
- }
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_uvd.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_uvd.c
+index cd35ff7ca8642..d88dde859615d 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_uvd.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_uvd.c
+@@ -1115,7 +1115,8 @@ static int amdgpu_uvd_send_msg(struct amdgpu_ring *ring, struct amdgpu_bo *bo,
+ 	uint64_t addr;
+ 	int i, r;
  
-+void dc_link_set_skip_link_bw_clear(struct dc_link *link, bool skip)
-+{
-+	link->preferred_training_settings.skip_link_bw_clear = skip;
-+}
-+
- bool dc_dp_trace_is_initialized(struct dc_link *link)
- {
- 	return link->dc->link_srv->dp_trace_is_initialized(link);
-diff --git a/drivers/gpu/drm/amd/display/dc/dc.h b/drivers/gpu/drm/amd/display/dc/dc.h
-index 871063f809dcf..b21c0058dd102 100644
---- a/drivers/gpu/drm/amd/display/dc/dc.h
-+++ b/drivers/gpu/drm/amd/display/dc/dc.h
-@@ -2890,6 +2890,9 @@ void dc_link_set_preferred_training_settings(struct dc *dc,
- 		struct dc_link *link,
- 		bool skip_immediate_retrain);
+-	r = amdgpu_job_alloc_with_ib(ring->adev, &adev->uvd.entity,
++	r = amdgpu_job_alloc_with_ib(ring->adev,
++				     direct ? NULL : &adev->uvd.entity,
+ 				     AMDGPU_FENCE_OWNER_UNDEFINED,
+ 				     64, direct ? AMDGPU_IB_POOL_DIRECT :
+ 				     AMDGPU_IB_POOL_DELAYED,
+@@ -1160,11 +1161,11 @@ static int amdgpu_uvd_send_msg(struct amdgpu_ring *ring, struct amdgpu_bo *bo,
+ 			goto err_free;
  
-+/* Configure the sink-specific policy for future DP link training. */
-+void dc_link_set_skip_link_bw_clear(struct dc_link *link, bool skip);
-+
- /* return - true if FEC is supported with connected DP RX, false otherwise */
- bool dc_link_is_fec_supported(const struct dc_link *link);
+ 		f = amdgpu_job_submit(job);
+-	}
  
-diff --git a/drivers/gpu/drm/amd/display/dc/dc_dp_types.h b/drivers/gpu/drm/amd/display/dc/dc_dp_types.h
-index d0ba9ad67a3e9..b0e91b321f432 100644
---- a/drivers/gpu/drm/amd/display/dc/dc_dp_types.h
-+++ b/drivers/gpu/drm/amd/display/dc/dc_dp_types.h
-@@ -203,6 +203,7 @@ struct dc_link_training_overrides {
- 	bool *enhanced_framing;
- 	bool *mst_enable;
- 	bool *fec_enable;
-+	bool skip_link_bw_clear;
- };
+-	amdgpu_bo_reserve(bo, true);
+-	amdgpu_bo_fence(bo, f, false);
+-	amdgpu_bo_unreserve(bo);
++		amdgpu_bo_reserve(bo, true);
++		amdgpu_bo_fence(bo, f, false);
++		amdgpu_bo_unreserve(bo);
++	}
  
- union payload_table_update_status {
-diff --git a/drivers/gpu/drm/amd/display/dc/link/protocols/link_dp_training.c b/drivers/gpu/drm/amd/display/dc/link/protocols/link_dp_training.c
-index 04eedec8a230c..3be36d1063ded 100644
---- a/drivers/gpu/drm/amd/display/dc/link/protocols/link_dp_training.c
-+++ b/drivers/gpu/drm/amd/display/dc/link/protocols/link_dp_training.c
-@@ -724,6 +724,8 @@ void override_training_settings(
- {
- 	uint32_t lane;
- 
-+	lt_settings->skip_link_bw_clear = overrides->skip_link_bw_clear;
-+
- 	/* Override link spread */
- 	if (!link->dp_ss_off && overrides->downspread != NULL)
- 		lt_settings->link_settings.link_spread = *overrides->downspread ?
-@@ -1095,7 +1097,7 @@ enum dc_status dpcd_set_link_settings(
- 	struct dc_link *link,
- 	const struct link_training_settings *lt_settings)
- {
--	uint8_t rate;
-+	uint8_t rate = 0;
- 	enum dc_status status;
- 
- 	union down_spread_ctrl downspread = {0};
-@@ -1129,7 +1131,7 @@ enum dc_status dpcd_set_link_settings(
- 
- 	if (link->dpcd_caps.dpcd_rev.raw >= DPCD_REV_13 &&
- 			lt_settings->link_settings.use_link_rate_set == true) {
--		rate = 0;
-+
- 		/* WA for some MUX chips that will power down with eDP and lose supported
- 		 * link rate set for eDP 1.4. Source reads DPCD 0x010 again to ensure
- 		 * MUX chip gets link rate set back before link training.
-@@ -1140,9 +1142,17 @@ enum dc_status dpcd_set_link_settings(
- 			core_link_read_dpcd(link, DP_SUPPORTED_LINK_RATES,
- 					supported_link_rates, sizeof(supported_link_rates));
- 		}
--		status = core_link_write_dpcd(link, DP_LINK_BW_SET, &rate, 1);
--		if (status != DC_OK)
--			DC_LOG_ERROR("%s:%d: core_link_write_dpcd (DP_LINK_BW_SET) failed\n", __func__, __LINE__);
-+
-+		/*
-+		 * It doesn't need to clear 0x100 in below two conditions:
-+		 * 1. eDP v1.5 or later, because the last write will take effect in Sink.
-+		 * 2. Sink requires not to clear 0x100.
-+		 */
-+		if (!lt_settings->skip_link_bw_clear && link->dpcd_caps.edp_rev <= DP_EDP_14b) {
-+			status = core_link_write_dpcd(link, DP_LINK_BW_SET, &rate, 1);
-+			if (status != DC_OK)
-+				DC_LOG_ERROR("%s:%d: core_link_write_dpcd (DP_LINK_BW_SET) failed\n", __func__, __LINE__);
-+		}
- 
- 		status = core_link_write_dpcd(link, DP_LINK_RATE_SET,
- 				&lt_settings->link_settings.link_rate_set, 1);
-diff --git a/drivers/gpu/drm/amd/display/include/link_service_types.h b/drivers/gpu/drm/amd/display/include/link_service_types.h
-index da74ed66c8f9d..798d832388284 100644
---- a/drivers/gpu/drm/amd/display/include/link_service_types.h
-+++ b/drivers/gpu/drm/amd/display/include/link_service_types.h
-@@ -73,6 +73,7 @@ struct link_training_settings {
- 	enum dc_pre_emphasis *pre_emphasis;
- 	enum dc_post_cursor2 *post_cursor2;
- 	bool should_set_fec_ready;
-+	bool skip_link_bw_clear;
- 	union dc_dp_ffe_preset *ffe_preset;
- 
- 	uint16_t cr_pattern_time;
+ 	if (fence)
+ 		*fence = dma_fence_get(f);
 -- 
 2.53.0
 
