@@ -2,54 +2,52 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A82E608A8C7
-	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:25:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6891608BA41
+	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:26:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TaBMqvW1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hXMgc/tf
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B5DCA10F860;
-	Mon, 21 Dec 2026 17:25:35 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 58DD510F868;
+	Mon, 21 Dec 2026 17:25:55 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id EDDED10F860;
- Mon, 21 Dec 2026 17:25:29 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4A95A10F867;
+ Mon, 21 Dec 2026 17:25:48 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id D310641282;
- Mon, 21 Dec 2026 17:25:29 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C59C1F000E4;
- Mon, 21 Dec 2026 17:25:28 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 1945F40ABE;
+ Mon, 21 Dec 2026 17:25:48 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DE5F1F000DC;
+ Mon, 21 Dec 2026 17:25:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797873929;
- bh=8zhRYxbKGGVMWGzXmmr+yGp0VLQS0LpQZbif+qi+87k=;
+ s=k20260515; t=1797873948;
+ bh=+sR1RzwpUSw5h+RwmjzWjjr2e4CG0vduTLWzw4QQH38=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=TaBMqvW1adbArwpwoYZ9YYB0JoRY9L4+8IGEpbWzMR1mW/whJWRLf0aUoicyPn33u
- Zz6ghbN8bGNHGRwpEBNQggd7kZO9tzx7zRiFcZ/vYClhLwME+Tp3gDbj4QS95pf/4u
- Br/UEY2p397si8JHFQCw+1k8UUReBYdRBJ0fhGnoAeH0SqsDncCoK2yIFvfXmD36aY
- eQjO7UhVlHYSoydMKvF4makOphQdIwWWtJjv0e746S8tysuSSk2cjMM0Ylc4D2INhU
- iP67XFkUB0g6ry79d2B0JTIXqpNvPfeWYCWn0+lWpF5xu5GAgNj2kWfVebQBgjHKGe
- a2hy0o8LZZVmw==
+ b=hXMgc/tfkcbHJ3WV2HxlkAel9G5nUzT/KTDHkuouzPr7eIfF45HOj7wiSg0CmTny/
+ nW3t/ohtcDp0WESVRiM3H2OVjQc152HB4XJG4gV5yWwQg4/yrIwTTaKtlXNS5wS4n0
+ vf7wCCYqNtlwXREGQQzY+zYLE9vWezgk4E3adYZWCJ/Z8EZ+lSLE3E8gUMhhZ8zw7u
+ teW4oLG/O8wcWY4X7ir/l3ZXva51yuWkFkh+tyqaUnoz7y+VgPGd9WvG6aK/WRY836
+ qY1mQJUAzHAc7mi8CTEd+iJtt3/3r5qSSREVMAcIbeBHWWSEHdwizTzoYk9IXzoDCo
+ NoA5b36lWSBzg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: =?UTF-8?q?Timur=20Krist=C3=B3f?= <timur.kristof@gmail.com>,
- Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
- =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+Cc: YuanShang <YuanShang.Mao@amd.com>,
  Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
- Xinhui.Pan@amd.com, airlied@gmail.com, daniel@ffwll.ch,
- amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amdgpu/ih7.0: Use IH_SW_RING_SIZE for soft IH
- ring instead of PAGE_SIZE
-Date: Mon, 21 Dec 2026 11:55:09 -0500
-Message-ID: <20261221171316.1184659-394-sashal@kernel.org>
+ Felix.Kuehling@amd.com, christian.koenig@amd.com, Xinhui.Pan@amd.com,
+ airlied@gmail.com, daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3] drm/amdkfd: mark queues as reset after a full GPU
+ reset
+Date: Mon, 21 Dec 2026 11:55:17 -0500
+Message-ID: <20261221171316.1184659-402-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -64,343 +62,362 @@ Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Timur Kristóf <timur.kristof@gmail.com>
+From: YuanShang <YuanShang.Mao@amd.com>
 
-[ Upstream commit 58d70e8bac526bf6367cd92961174d08f97c7d4f ]
+[ Upstream commit 7bea1821f93c8bac02ae95b951d30ad8b86ab3ca ]
 
-When there are a lot of retry faults happening, the soft IH ring
-can fill up really quickly and possibly overflow. PAGE_SIZE was
-too small, use IH_SW_RING_SIZE to match what other GPU generations
-are doing.
+During a GPU reset, evict_process_queues_cpsch() calls remove_queue_mes()
+per queue, which fails with -EIO because the recovery path already holds
+the reset domain write lock. The loop aborts on the first queue, leaving
+the rest with is_active still set while the reset wipes the MES queue
+table.
 
-Signed-off-by: Timur Kristóf <timur.kristof@gmail.com>
-Reviewed-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-Reviewed-by: Christian König <christian.koenig@amd.com>
+When the process later exits, process_termination_cpsch() sends
+REMOVE_QUEUE for doorbells MES no longer knows about. MES rejects them,
+the driver reports it as a timeout and concludes MES is unrecoverable,
+so it requests another GPU reset.
+
+  Failed to evict queue 2
+  GPU reset(1) succeeded!
+  failed to remove queue from MES, doorbell=0x1002
+  MES might be in unrecoverable state, issue a GPU reset
+  GPU reset begin!. Source:  3
+
+Mark every queue as reset in kgd2kfd_post_reset(). This clears is_active,
+corrects the queue counts and sets is_reset so the queue is skipped later.
+
+Add a verbose argument to set_queue_as_reset() so the full reset path
+does not log a message for every queue.
+
+Signed-off-by: YuanShang <YuanShang.Mao@amd.com>
+Acked-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The soft interrupt ring for IH 7.0 is still capped at `PAGE_SIZE` in
-this 7.3.6 tree. That drops recoverable GPU page faults once the ring
-fills, and the fix is a four-line size change that applies cleanly here.
+## drm/amdkfd: mark queues as reset after a full GPU reset (upstream
+7bea1821f93c8) for 7.3.6
 
-## Phase 1: Commit message forensics
+The verdict is **YES** for this tree. On every MES-based AMD GPU (all
+GFX11 and GFX12 parts), a full GPU reset leaves KFD queues marked active
+even though the reset has erased them in the firmware. When the compute
+process exits, the driver tries to remove those queues, takes the
+rejection for a hang, and starts a second full GPU reset. The fix is 33
+added and 7 removed lines that only run on the reset path. It applies
+cleanly to 7.3.6, and the touched files compile.
 
-**Step 1.1.** Record: [drm/amdgpu/ih7.0] [use] [size the IH 7.0 software
-interrupt ring with `IH_SW_RING_SIZE` instead of `PAGE_SIZE`]. The verb
-is not “fix”, but the body describes an overflow.
+### Phase 1: Commit message
+- **1.1 Subject:** subsystem `drm/amdkfd`; verb "mark … as reset". It is
+  a state-correction fix: queues must be marked dead after a full reset.
+- **1.2 Tags:**
+  - Signed-off-by from YuanShang (AMD).
+  - Acked-by and Signed-off-by from Alex Deucher (amdgpu maintainer).
+  - No Fixes:, Reported-by:, Link: or Cc: stable tags.
+- **1.3 Body:** during a reset, `evict_process_queues_cpsch()` calls
+  `remove_queue_mes()`. That returns -EIO because the recovery path
+  holds the reset-domain write lock, so the loop stops at the first
+  queue and the rest keep `is_active=true`. Meanwhile the reset wipes
+  the firmware scheduler's (MES) queue table. At process exit,
+  `process_termination_cpsch()` sends REMOVE_QUEUE for doorbells MES no
+  longer knows. MES rejects them, and the driver treats that as
+  unrecoverable and asks for another GPU reset. The commit includes a
+  dmesg trace. v1 said it was seen on Navi32 SR-IOV, where the extra
+  reset resets the whole card and disturbs the other VFs.
+- **1.4 Hidden fix?** It is an explicit bug fix with a log signature.
 
-**Step 1.2.** Tags on `58d70e8bac526`:
-- Signed-off-by: Timur Kristóf <timur.kristof@gmail.com>
-- Reviewed-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-- Reviewed-by: Christian König <christian.koenig@amd.com> (amdgpu
-  maintainer)
-- Signed-off-by: Alex Deucher <alexander.deucher@amd.com> (amdgpu
-  maintainer)
-- No `Fixes:`, no `Reported-by:`, no `Cc: stable`, no `Link:`. Absence
-  of `Fixes:` / `Cc: stable` is expected for this review and is not a
-  negative signal.
+### Phase 2: Diff
+- **2.1 Scope:** three files, +33/−7.
+  - `kgd2kfd_post_reset()`: +3 lines.
+  - New `kfd_dqm_set_queues_as_reset()`: about 19 lines.
+  - `set_queue_as_reset()` gains a `verbose` argument; its three
+    existing callers pass `true`.
+  - One prototype added to the header.
+- **2.2 Flow:** post-reset now walks every process and every queue on
+  each node under `dqm_lock` and calls `set_queue_as_reset(…, false)`.
+  That sets `is_reset` and `has_reset_queue`, and if the queue is still
+  active it clears `is_active` and decrements the counts. This happens
+  before `kfd_resume()` restarts the queue manager. Existing callers
+  behave as before.
+- **2.3 Bug class:** a logic and state-consistency error that causes a
+  spurious second full GPU reset.
+- **2.4 Quality:** the change is small and reuses the existing helper.
+  `remove_queue_mes_on_reset_option()` already returns early on
+  `is_reset` (line 294). The termination and destroy paths only call
+  `remove_queue_mes()` for `is_active` queues (lines 3122 and 2874). The
+  lock order (reset sem, then `dqm_lock`) already exists in pre-reset
+  eviction, so no new ordering is introduced. Calling
+  `set_queue_as_reset()` twice on a queue is harmless.
 
-**Step 1.3.** Record: Under a burst of retry faults the software IH ring
-fills and can overflow because `PAGE_SIZE` is too small. Other IH
-generations already use `IH_SW_RING_SIZE` (16 KiB, “enough for 512 CAM
-entries”). No stack trace, no version range, no reproduction steps in
-the message. Symptom is a full ring, which the writer code turns into a
-dropped interrupt vector.
+### Phase 3: Git history
+- **3.1 Blame:**
+  - The `is_reset` skip came from eed95012c71ad ("Reset queue/pipe in
+    MES"), first in v7.2-rc1, and is in this tree.
+  - The evict loop's `goto out` on failure came from 079ae5118e1f0 (6.18
+    fixes).
+  - The `down_read_trylock` returning -EIO came from 1802b042a343c
+    (6.11).
+  - All three are ancestors of HEAD.
+- **3.2 Fixes: tag:** none to follow.
+- **3.3 Related history:** v7.3..HEAD touched these files twice
+  (6a0eed6acab0b, b01c68b7f1ec7), and neither conflicts. Upstream has no
+  follow-up that references 7bea1821f93c8, and the upstream code still
+  uses the function unchanged. It is a standalone patch, not part of a
+  series.
+- **3.4 Author:** an AMD engineer with prior amdkfd/amdgpu fixes; the
+  patch was acked by the subsystem maintainer.
+- **3.5 Dependencies:** none beyond what is already in 7.3.
 
-**Step 1.4.** Record: This is a bug fix written as a size correction. It
-is patch 05/11 of “drm/amdgpu: Improve retry fault handling (v4)”. The
-cover letter says that with `amdgpu.noretry=0`, page faults on Navi 3
-and 4 hang the GPU and force a reset, and v2 reordered the series so bug
-fixes come first. The CAM enable is a later patch (11/11), not this one.
+### Phase 4: Mailing list
+- **4.1** `b4 dig -a` finds v1 (2026-08-20) and v2 (2026-08-28). The
+  committed version is v2.
+  - Alex Deucher asked of v1 "Why is this MES specific? Shouldn't this
+    be true for KIQ as well?"
+  - v2 dropped the `enable_mes` check and added the `verbose` flag. The
+    author explained that the older KIQ scheduler path does not hit the
+    bug, because its evict loop cannot fail, and that marking there only
+    keeps the state accurate.
+  - Alex acked v2. There were no NAKs and no stable nomination.
+- **4.2** The patch was posted to amd-gfx, and the maintainer reviewed
+  and acked it.
+- **4.3** No external bug report. The trace in the commit came from the
+  author's own testing.
+- **4.4** Single patch.
+- **4.5** A lei search of the stable list found no discussion of this
+  patch.
 
-## Phase 2: Diff analysis
+### Phase 5: Code semantics
+- **5.1 Functions:** `kgd2kfd_post_reset`, `set_queue_as_reset`, the new
+  `kfd_dqm_set_queues_as_reset`, and the callers `reset_queue_mes`,
+  `reset_hung_queues` and `set_sdma_queue_as_reset`.
+- **5.2 Callers:** `kgd2kfd_post_reset` runs after every full GPU reset
+  (job timeout, RAS, or KFD's own `kfd_hws_hang`).
+- **5.3 Callees:** `kfd_hws_hang()` calls `amdgpu_amdkfd_gpu_reset()`,
+  which is the second reset.
+- **5.4 Reachability:**
+  - Any GPU hang that triggers a full reset while a ROCm/KFD process has
+    queues sets this up.
+  - The second reset then fires when that process exits.
+  - An unprivileged user with /dev/kfd access can create queues.
+- **5.5 Similar code:** `kfd_hws_hang()` already marks `has_reset_queue`
+  for every queue; the new code extends that to `is_reset` and
+  `is_active`.
 
-**Step 2.1.** Record: `drivers/gpu/drm/amd/amdgpu/ih_v7_0.c`, +1/−4.
-Function: `ih_v7_0_sw_init`. Single-file surgical change.
+### Phase 6: This tree (v7.3.6)
+- **6.1** The buggy code is present. The evict loop (lines 1460–1478),
+  the termination path (3116–3134), the `is_reset` skip (294) and
+  `set_queue_as_reset()` (2412) match upstream's pre-patch context
+  exactly.
+- **6.2** `git apply --check` succeeds with only line offsets. In a
+  scratch worktree with W=1, `kfd_device.o` and
+  `kfd_device_queue_manager.o` compiled with no warnings or errors.
+- **6.3** No other fix for this problem is in the tree.
 
-**Step 2.2.** Record: Before, OSS 7.1.0 allocated `IH_SW_RING_SIZE` and
-every other IH 7.0 part (OSS 7.0.0) allocated `PAGE_SIZE`. After, every
-IH 7.0 soft ring uses `IH_SW_RING_SIZE`. This is the init path, not an
-error path. `IH_SW_RING_SIZE` is `(16 * 1024)` in `amdgpu_ih.h`. On 4
-KiB pages that is 127 in-flight 32-byte vectors versus 511.
-`amdgpu_ih_ring_init()` rounds to a power of two; both sizes already
-are.
+### Phase 7: Subsystem
+- **7.1** amdgpu/amdkfd is an important driver. MES is enabled for GC
+  11.0.x, 11.5.x, 11.7.x, 12.0.x and 12.1.0, which covers RDNA3 and
+  RDNA4 discrete cards and the Phoenix and Strix APUs.
+- **7.2** The area is very active, and its reset handling is being fixed
+  continuously.
 
-**Step 2.3.** Record: [logic / capacity bug]. `amdgpu_ih_ring_write()`
-writes the vector, then refuses to publish `wptr` when the new pointer
-would equal `rptr`. The vector is dropped. The warning is only printed
-when `retry_cam_enabled` is set, and this tree sets that only for OSS
-7.1.0, which already has the large ring. On the GPUs this commit
-changes, overflow is silent.
+### Phase 8: Impact and risk
+- **8.1 Who is affected:** users of GFX11/GFX12 hardware running KFD
+  compute (ROCm), on bare metal and SR-IOV.
+- **8.2 Trigger:** any full GPU reset while KFD queues exist, followed
+  by that process exiting. That is the normal sequence after a reset,
+  since KFD keeps such processes evicted until they terminate.
+- **8.3 Severity:** medium-high. One hang becomes two full GPU resets,
+  so every GPU context, including graphics and the desktop, is lost a
+  second time. On SR-IOV the whole card resets and the other VFs are
+  disturbed.
+- **8.4 Benefit vs. risk:** the benefit is moderate to high and the risk
+  is low.
+  - The new code runs only in post-reset, so normal operation is
+    untouched.
+  - Side effect: `has_reset_queue` now also gets set on non-MES GPUs.
+    That makes later queue-update calls from an already-dead process
+    return -EACCES, and it is otherwise only consulted on the per-queue
+    reset paths. Both effects only touch processes that cannot run on
+    the GPU again anyway.
 
-Retry faults reach that ring from `gmc_v12_0_process_interrupt()`
-through `amdgpu_gmc_handle_retry_fault()` and `amdgpu_irq_delegate()`.
-Each delegated vector is 8 dwords.
+### Phase 9: Synthesis
+- **For:**
+  - Real, reproduced bug with a clear log signature.
+  - Small and contained, maintainer-acked, and the reviewed v2 is what
+    was merged.
+  - Prerequisites are present; it applies cleanly and compiles.
+  - Broad affected hardware.
+- **Against:** it adds a small internal helper and a new warning message
+  (not a user-facing API), and the non-MES state change described above.
+- **Unresolved:** I could not run it on hardware.
 
-**Step 2.4.** Record: Obviously correct and minimal. It matches
-`ih_v6_0.c`, `vega10_ih.c`, `vega20_ih.c`, `navi10_ih.c`, and the
-others. No new API, no lock, no userspace-visible change. Extra cost is
-12 KiB of coherent DMA at init. On a 64 KiB `PAGE_SIZE` build the ring
-shrinks from 64 KiB to the same 16 KiB every other generation already
-uses; that is the size the header documents as enough for 512 CAM
-entries. Christian König reviewed it.
+**Stable rules checklist:**
 
-## Phase 3: Git history
+| Rule | Result |
+|---|---|
+| Obviously correct | PASS |
+| Fixes a real bug | PASS |
+| Important (repeated full GPU reset, multi-tenant disruption) | PASS |
+| Small and contained | PASS |
+| No new features or APIs | PASS |
+| Applies to this tree | PASS |
 
-**Step 3.1.** Record: The `PAGE_SIZE` versus `IH_SW_RING_SIZE` choice is
-from `e06d194201189` (“drm/amdgpu: Enable IH CAM on IH 7.1.0”, author
-date 2024-11-04, committer date 2025-12-08). Before that,
-`12443fc53e7d7` (Likun Gao, 2023-03-08) initialized every IH 7.0 soft
-ring with `PAGE_SIZE`. Both commits are in this tree. `git blame -L
-624,626` matches those lines.
+**Exception category:** none applies.
 
-**Step 3.2.** Record: No `Fixes:` tag. The undersized ring for non-7.1.0
-parts is the original IH 7.0 behavior, narrowed by `e06d194201189` so
-that only OSS 7.1.0 grew.
-
-**Step 3.3.** Record: Recent history of this file in this tree stops at
-`ba82f2b9c12a4` (node-id decoding). Upstream, after this commit, comes
-`f568cf5c2d45a` (“Enable retry CAM on Navi 4 dGPUs”), which is a
-separate feature and is not in this tree. This commit does not depend on
-it. Also not in this tree: `6006ff095465e` (“Don't perturb HW registers
-when accessing soft IH ring”). That one stops `ih_v7_0_set_rptr()` from
-writing a hardware register for the software ring (`use_doorbell` is
-never set on `ih_soft`, and `ih_soft.ih_regs` is never filled). That bug
-exists for both ring sizes; this patch does not rely on it and does not
-make it worse.
-
-**Step 3.4.** Record: Timur Kristóf is an amdgpu contributor. The same
-series also grows the IH 6.1 soft ring (`ih_v6_1.c` in this tree still
-uses `PAGE_SIZE`). That sibling is not a prerequisite. Maintainers
-Christian König and Alex Deucher reviewed and applied the series.
-
-**Step 3.5.** Record: Standalone. `IH_SW_RING_SIZE` and
-`amdgpu_ih_ring_init()` already exist here. `git apply --check` of
-`58d70e8bac526` succeeds (hunks at offset −10). Upstream context
-mentions `ih_psp` / `IH_PSP_RING_SIZE`, which this tree does not have;
-the default 3-line hunk does not include those lines, so they are not a
-dependency.
-
-## Phase 4: Mailing list
-
-**Step 4.1.** Record: `b4 dig -c 58d70e8bac526` matched patch-id
-`f0002cc49386ff2cf2b06f61235ce717f13b6283` and saved the thread. Lore
-URL:
-https://patch.msgid.link/20260828114113.13523-6-timur.kristof@gmail.com.
-Series: “[PATCH 00/11] drm/amdgpu: Improve retry fault handling (v4)”
-(2026-08-28), this change is 05/11. v2 reordered bug fixes first; v3
-folded in the Navi 4 fixes and addressed Tvrtko Ursulin; v4 followed
-Alex Deucher and Christian König on the retry-fault interrupt bit and
-Mukul Joshi on the CAM doorbell. The applied commit is this v4 text. The
-only reply in the saved mbox is Alex Deucher: “Applied the series.” No
-NAK.
-
-**Step 4.2.** Record: Reviewed-by Tvrtko Ursulin and Christian König are
-on the patch itself. Alex Deucher applied the series. Direct `b4 dig -w`
-output was a long lookup log and did not print a clean recipient list;
-the mbox and commit tags are the evidence used.
-
-**Step 4.3.** Record: No `Reported-by:` and no bugzilla/syzbot link. The
-failure mode is described by the author and is visible in
-`amdgpu_ih_ring_write()`.
-
-**Step 4.4.** Record: Self-contained member of the retry-fault series.
-The CAM-enable patch is the feature half and is not required for this
-size change. The IH 6.1 twin is a separate commit.
-
-**Step 4.5.** Record: No stable nomination in the saved thread. A web
-fetch of lore.kernel.org hit the Anubis challenge page, so a separate
-stable-list search was not readable. That does not change the technical
-result.
-
-## Phase 5: Call chain
-
-**Step 5.1.** Record: `ih_v7_0_sw_init` only.
-
-**Step 5.2.** Record: `ih_v7_0_sw_init` runs from the amdgpu IP block
-software init for OSS 7.0.0 and 7.1.0
-(`amdgpu_discovery_set_ih_ip_blocks`). The ring is consumed by
-`amdgpu_irq_delegate()`, called from `amdgpu_gmc_handle_retry_fault()`
-(`amdgpu_gmc.c`) and from `gmc_v12_1.c`. GFX12 page faults enter through
-`gmc_v12_0_process_interrupt()`.
-
-**Step 5.3.** Record: `amdgpu_ih_ring_init()` allocates the ring with
-`dma_alloc_coherent()` because the soft ring is created with
-`use_bus_addr = true`.
-
-**Step 5.4.** Record: Reachable from the GPU page-fault interrupt when
-the fault’s retry bit is set. `amdgpu_gmc_noretry_set()` defaults
-`noretry` on for `gc_ver >= 10.1.0`, so Navi 4 (GC 12.0) does not
-generate retry faults unless `amdgpu.noretry=0`. GFX12.1 B0 defaults
-retry on, but OSS 7.1.0 already uses `IH_SW_RING_SIZE`; this commit only
-changes OSS 7.0.0. The affected path is the supported `amdgpu.noretry=0`
-configuration, which is what the series says hangs and resets Navi 4.
-
-**Step 5.5.** Record: The same `PAGE_SIZE` soft ring remains in
-`ih_v6_1.c` in this tree. That is a different commit (series patch
-04/11), not a hole in this one.
-
-## Phase 6: This tree
-
-**Step 6.1.** Record: `git describe HEAD` is `v7.3.6`, `Makefile` is
-`VERSION=7 PATCHLEVEL=3 SUBLEVEL=6`, branch `stable/linux-7.3.y`. The
-buggy lines are present at `ih_v7_0.c:624-626`. `git merge-base --is-
-ancestor 58d70e8bac526 HEAD` is false.
-
-**Step 6.2.** Record: Clean apply. `git apply --check` reported both
-hunks succeeded at offset −10.
-
-**Step 6.3.** Record: No later change in this tree replaces the size
-choice. `git log --grep` on `ih_v7_0.c` does not contain this subject.
-
-## Phase 7: Subsystem
-
-**Step 7.1.** Record: [DRM amdgpu, IH 7.0] [IMPORTANT]. Navi 4 / GC 12.0
-uses this block (`IP_VERSION(7, 0, 0)` in
-`amdgpu_discovery_set_ih_ip_blocks`). OSS 7.1.0 is unchanged by the
-patch.
-
-**Step 7.2.** Record: The file is still being updated (register-offset
-and CAM work through 2026), but the soft-ring size for OSS 7.0.0 has
-been `PAGE_SIZE` since the block was added in 2023.
-
-## Phase 8: Impact and risk
-
-**Step 8.1.** Record: Driver-specific. Users of IH 7.0.0 GPUs (Navi 4
-class) with retry faults enabled.
-
-**Step 8.2.** Record: Trigger is a burst of distinct retry faults faster
-than `amdgpu_irq_handle_ih_soft()` drains the ring. Not every boot, and
-not the default `noretry=1` setting. An unprivileged process that can
-issue GPU work on such a device can cause the faults; it is not a
-privilege-escalation bug. The author states the ring fills quickly; the
-code agrees that anything past the last free slot is discarded.
-
-**Step 8.3.** Record: Dropped retry-fault vectors. The GPU keeps waiting
-on the fault. The series cover letter states the result on Navi 4 with
-`noretry=0` is a hang and a GPU reset. Severity HIGH for that
-configuration. It is not a kernel oops by itself.
-
-**Step 8.4.** Record: Benefit is high for that configuration (lost fault
-handling is what leads to the reset) and zero for everyone else beyond
-12 KiB of memory. Risk is very low: four lines, same constant the rest
-of the driver already uses, maintainer-reviewed, no locking or API
-change.
-
-## Phase 9: Synthesis
-
-Evidence for backporting:
-- Real drop of retry-fault interrupts when the 4 KiB software ring
-  fills; the writer refuses to advance `wptr`.
-- That path is live in this tree for OSS 7.0.0, and the series exists
-  because those faults hang Navi 4 and reset the GPU when
-  `amdgpu.noretry=0`.
-- Same 16 KiB size is already used by every other IH generation and by
-  IH 7.1.0 in this file.
-- Four lines, applies cleanly, reviewed by Christian König, applied by
-  Alex Deucher.
-- No dependency on the later CAM-enable commit or on the PSP IH ring,
-  neither of which is in 7.3.6.
-
-Evidence against:
-- `noretry=0` is not the default on GC 12.0, so most desktop users never
-  enter the path.
-- This patch alone does not implement the rest of the series (CAM,
-  `cam_index`, PTE flags, skipping MMIO on the software ring). Those
-  remaining bugs can still mishandle retry faults.
-- No external bug report in the commit.
-
-The counterpoints do not outweigh the fix. The change is safe on the
-default path, and it stops a silent loss of fault vectors on a supported
-configuration whose failure mode is a GPU hang and reset. Stable rules
-ask for that class of fix when the patch is small and obviously correct.
-
-Stable checklist:
-1. Obviously correct and tested? PASS. Matches existing IH blocks; two
-   reviewers plus the maintainer who applied it.
-2. Fixes a real bug that affects users? PASS. Overflow drops retry-fault
-   IVs on IH 7.0.0.
-3. Important? PASS. Unhandled retry faults hang the GPU and lead to
-   reset when `amdgpu.noretry=0`.
-4. Small and contained? PASS. +1/−4 in one function.
-5. No new features or APIs? PASS. Larger existing ring, same init call.
-6. Applies to this tree? PASS. `git apply --check` succeeded. Not an
-   exception category; it qualifies as a normal bug fix.
-
-## Verification
-
-- [Phase 1] Commit `58d70e8bac526`: subject, body, Reviewed-by König and
-  Ursulin, SOB Deucher. No Fixes/Reported-by/Cc stable.
-- [Phase 1] `b4` mbox cover letter: series prevents Navi 3/4 hangs and
-  GPU resets with `amdgpu.noretry=0`; this patch is 05/11, placed with
-  the bug fixes.
-- [Phase 2] Local `ih_v7_0.c:624-626` still selects `PAGE_SIZE` unless
-  OSS is 7.1.0. `IH_SW_RING_SIZE` is 16 KiB in `amdgpu_ih.h`.
-- [Phase 2] `amdgpu_ih_ring_write()` drops the vector when the ring
-  would become full; the warning is gated on `retry_cam_enabled`.
-- [Phase 2] `amdgpu_gmc_handle_retry_fault()` delegates 8-dword vectors
-  onto `ih_soft`. `gmc_v12_0_process_interrupt()` calls it for retry
-  faults.
-- [Phase 3] `git blame` attributes the conditional to `e06d194201189`,
-  which is in this tree. `git show` of that commit confirms it only grew
-  the ring for OSS 7.1.0.
-- [Phase 3] `git merge-base --is-ancestor` is false for `58d70e8bac526`,
-  `6006ff095465e`, and `f568cf5c2d45a`.
-- [Phase 3] `git apply --check` of `58d70e8bac526` succeeded at offset
-  −10.
-- [Phase 4] `b4 dig -c 58d70e8bac526 -m` saved the v4 thread; Alex
-  Deucher’s reply is “Applied the series.” No NAK in that mbox.
-- [Phase 4] lore.kernel.org web fetch returned an Anubis challenge, so a
-  separate stable-list page was not read.
-- [Phase 5] Callers of `amdgpu_irq_delegate` are the GMC retry-fault
-  paths listed above. IH block selection for OSS 7.0.0/7.1.0 is in
-  `amdgpu_discovery.c`.
-- [Phase 5] `amdgpu_gmc_noretry_set()` defaults noretry on for GC ≥
-  10.1.0, with an exception for GFX12.1 B0.
-- [Phase 6] `git describe HEAD` is `v7.3.6` on `stable/linux-7.3.y`. The
-  buggy lines are in this checkout.
-- [Phase 6] `ih_v7_0_init_register_offset()` programs registers only for
-  `ih` and `ih1`, not `ih_soft`. That is the separate “don’t perturb HW
-  registers” bug, not a dependency of this size change.
-- [Phase 8] Failure mode verified in code: full soft ring drops the IV.
-  The hang/reset outcome is the author’s description in the series cover
-  letter, not a trace reproduced here.
+### Verification
+- [Phase 1] `git show 7bea1821f93c8`: tags are author SoB and Alex
+  Deucher's Acked-by/SoB only; it first appears in next-20261006 and is
+  an ancestor of v7.4-rc1.
+- [Phase 2] Read the diff and the local `set_queue_as_reset`,
+  `decrement_queue_count`, `destroy_queue_cpsch` and
+  `process_termination_cpsch`: REMOVE_QUEUE is gated on `is_active` and
+  skipped when `is_reset` is set.
+- [Phase 3] `git blame` plus `merge-base --is-ancestor`: eed95012c71ad,
+  079ae5118e1f0 and 1802b042a343c are all in HEAD; the `is_reset` skip
+  first appears in v7.2-rc1.
+- [Phase 3] `git log 7bea1821f93c8..origin/master` on the three files:
+  no follow-ups or Fixes: references.
+- [Phase 4] `b4 dig -a`: found v1 and v2. Read both threads with lei:
+  Alex's KIQ comment, the author's reply, Alex's ack on v2, no NAKs.
+- [Phase 4] lei search of stable.vger.kernel.org: no discussion of this
+  patch.
+- [Phase 5] Read `kfd_hws_hang()`: it calls `amdgpu_amdkfd_gpu_reset()`.
+  Read `kgd2kfd_pre_reset` → `kgd2kfd_suspend` →
+  `kfd_suspend_all_processes`, and confirmed post-reset does not restore
+  processes.
+- [Phase 5] `amdgpu_discovery.c`: `enable_mes` is set for GC 11.0.x,
+  11.5.x, 11.7.x, 12.0.x and 12.1.0.
+- [Phase 6] `git describe` gives v7.3.6. `git apply --check` succeeds
+  with offsets only. W=1 build of both touched objects is clean; the
+  scratch worktree and outputs were removed afterwards.
+- UNVERIFIED: not tested on real hardware; whether bare-metal MES
+  rejects the stale REMOVE_QUEUE exactly as in the SR-IOV report rests
+  on the author's description and the code path, not on a reproduction.
 
 **YES**
 
- drivers/gpu/drm/amd/amdgpu/ih_v7_0.c | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ drivers/gpu/drm/amd/amdkfd/kfd_device.c       |  3 ++
+ .../drm/amd/amdkfd/kfd_device_queue_manager.c | 36 +++++++++++++++----
+ .../drm/amd/amdkfd/kfd_device_queue_manager.h |  1 +
+ 3 files changed, 33 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/ih_v7_0.c b/drivers/gpu/drm/amd/amdgpu/ih_v7_0.c
-index bd332e8cc5bf4..b15dc4d3d5d27 100644
---- a/drivers/gpu/drm/amd/amdgpu/ih_v7_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/ih_v7_0.c
-@@ -596,7 +596,6 @@ static int ih_v7_0_sw_init(struct amdgpu_ip_block *ip_block)
- 	int r;
- 	struct amdgpu_device *adev = ip_block->adev;
- 	bool use_bus_addr;
--	unsigned int sw_ring_size;
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_device.c b/drivers/gpu/drm/amd/amdkfd/kfd_device.c
+index b30f72fda2ff9..7730435c9c258 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_device.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_device.c
+@@ -1039,6 +1039,9 @@ int kgd2kfd_post_reset(struct kfd_dev *kfd)
+ 	if (!kfd->init_complete)
+ 		return 0;
  
- 	r = amdgpu_irq_add_id(adev, SOC21_IH_CLIENTID_IH, 0,
- 			      &adev->irq.self_irq);
-@@ -628,9 +627,7 @@ static int ih_v7_0_sw_init(struct amdgpu_ip_block *ip_block)
- 	/* initialize ih control register offset */
- 	ih_v7_0_init_register_offset(adev);
++	for (i = 0; i < kfd->num_nodes; i++)
++		kfd_dqm_set_queues_as_reset(kfd->nodes[i]->dqm);
++
+ 	for (i = 0; i < kfd->num_nodes; i++) {
+ 		ret = kfd_resume(kfd->nodes[i]);
+ 		if (ret)
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c b/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c
+index dd2c8ac7cb9c4..b86ba50161418 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c
+@@ -75,7 +75,7 @@ static int reset_queues_on_hws_hang(struct device_queue_manager *dqm, bool is_sd
+ static struct queue *find_queue_by_doorbell_offset(struct device_queue_manager *dqm,
+ 						   u32 doorbell_offset);
+ static void set_queue_as_reset(struct device_queue_manager *dqm, struct queue *q,
+-			       struct qcm_process_device *qpd);
++			       struct qcm_process_device *qpd, bool verbose);
+ static int reset_queues_mes(struct device_queue_manager *dqm, struct queue *q);
  
--	sw_ring_size = (amdgpu_ip_version(adev, OSSSYS_HWIP, 0) == IP_VERSION(7, 1, 0)) ?
--			IH_SW_RING_SIZE : PAGE_SIZE;
--	r = amdgpu_ih_ring_init(adev, &adev->irq.ih_soft, sw_ring_size, true);
-+	r = amdgpu_ih_ring_init(adev, &adev->irq.ih_soft, IH_SW_RING_SIZE, true);
- 	if (r)
+ static inline
+@@ -433,7 +433,7 @@ static int reset_queue_mes(struct device_queue_manager *dqm, struct queue *q,
  		return r;
+ 	/* Proceed remove_queue with reset=true */
+ 	remove_queue_mes_on_reset_option(dqm, q, &pdd->qpd, true, true);
+-	set_queue_as_reset(dqm, q, &pdd->qpd);
++	set_queue_as_reset(dqm, q, &pdd->qpd, true);
+ 	return 0;
+ }
  
+@@ -2410,12 +2410,14 @@ static int map_queues_cpsch(struct device_queue_manager *dqm)
+ }
+ 
+ static void set_queue_as_reset(struct device_queue_manager *dqm, struct queue *q,
+-			       struct qcm_process_device *qpd)
++			       struct qcm_process_device *qpd, bool verbose)
+ {
+ 	struct kfd_process_device *pdd = qpd_to_pdd(qpd);
+ 
+-	dev_err(dqm->dev->adev->dev, "queue id 0x%0x at pasid %d is reset\n",
+-		q->properties.queue_id, pdd->process->lead_thread->pid);
++	if (verbose)
++		dev_err(dqm->dev->adev->dev,
++			"queue id 0x%0x at pasid %d is reset\n",
++			q->properties.queue_id, pdd->process->lead_thread->pid);
+ 
+ 	pdd->has_reset_queue = true;
+ 	q->properties.is_reset = true;
+@@ -2425,6 +2427,26 @@ static void set_queue_as_reset(struct device_queue_manager *dqm, struct queue *q
+ 	}
+ }
+ 
++void kfd_dqm_set_queues_as_reset(struct device_queue_manager *dqm)
++{
++	struct device_process_node *cur;
++	struct qcm_process_device *qpd;
++	struct queue *q;
++
++	dqm_lock(dqm);
++	if (dqm->processes_count)
++		dev_warn(dqm->dev->adev->dev,
++			 "GPU reset: queues of %d process(es) are no longer usable\n",
++			 dqm->processes_count);
++
++	list_for_each_entry(cur, &dqm->queues, list) {
++		qpd = cur->qpd;
++		list_for_each_entry(q, &qpd->queues_list, list)
++			set_queue_as_reset(dqm, q, qpd, false);
++	}
++	dqm_unlock(dqm);
++}
++
+ static int detect_queue_hang(struct device_queue_manager *dqm)
+ {
+ 	int i;
+@@ -2540,7 +2562,7 @@ static int reset_hung_queues(struct device_queue_manager *dqm)
+ 			goto reset_fail;
+ 		}
+ 
+-		set_queue_as_reset(dqm, q, &pdd->qpd);
++		set_queue_as_reset(dqm, q, &pdd->qpd, true);
+ 		reset_count++;
+ 	}
+ 
+@@ -2587,7 +2609,7 @@ static bool set_sdma_queue_as_reset(struct device_queue_manager *dqm,
+ 			if ((q->properties.type == KFD_QUEUE_TYPE_SDMA ||
+ 			     q->properties.type == KFD_QUEUE_TYPE_SDMA_XGMI) &&
+ 			     q->properties.doorbell_off == doorbell_off) {
+-				set_queue_as_reset(dqm, q, qpd);
++				set_queue_as_reset(dqm, q, qpd, true);
+ 				return true;
+ 			}
+ 		}
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.h b/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.h
+index c9f9f7a871117..8ddde9f75541b 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.h
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.h
+@@ -333,6 +333,7 @@ int debug_refresh_runlist(struct device_queue_manager *dqm);
+ bool kfd_dqm_is_queue_in_process(struct device_queue_manager *dqm,
+ 				 struct qcm_process_device *qpd,
+ 				 int doorbell_off, u32 *queue_format);
++void kfd_dqm_set_queues_as_reset(struct device_queue_manager *dqm);
+ int kfd_reset_queue_mes(struct device_queue_manager *dqm, int queue_type,
+ 			int pipe, int queue, unsigned int db);
+ size_t mqd_size_from_queue_type(struct device_queue_manager *dqm,
 -- 
 2.53.0
 
