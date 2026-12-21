@@ -2,42 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4415C616EFBB
-	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:43:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C1DB60C8AAE
+	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:43:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kAgaF7rf
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oRI1xDM9
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BF31210F91C;
-	Mon, 21 Dec 2026 17:43:26 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9D84A10F91C;
- Mon, 21 Dec 2026 17:43:20 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id B048010F924;
+	Mon, 21 Dec 2026 17:43:50 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id EDA0310F924;
+ Mon, 21 Dec 2026 17:43:43 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 6C2B341692;
- Mon, 21 Dec 2026 17:43:20 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E57261F000DA;
- Mon, 21 Dec 2026 17:43:18 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id F04916269A;
+ Mon, 21 Dec 2026 17:43:42 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FE7D1F008B5;
+ Mon, 21 Dec 2026 17:43:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797875000;
- bh=s5yaf1mIc7oDpXJMgQd8qNpE6yN74Xte27k6s7/xPu0=;
+ s=k20260515; t=1797875022;
+ bh=5z/1M8svulRF8ZRTzvz54Y8/jnapzP0iopG/8t1CGLw=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=kAgaF7rfYZR0vTrj2PsazNMaAWEAHI9I9rGp3yEZu2u2SzfxxMXRf0X3T4JwUP2Q0
- 7z5gerbxvKBgdjvwtkEVss0aetZWJ/HdICG3YYKyZqh/csSo7SKKDn4Lneg0yiSKe2
- JQ9BJqlcWVegYe8tsg8kZRpaNsbMUhSNpvEey+GzafDVgyT20mmzDC60913UJcjEZt
- dtB64ljaM0kRu3iC04OtCZaOKSH08oE0760FbxPi0wW8KosFKemAx0FdcLNrJ5kPNw
- 3tiCyAvR5UeHy+71IY2KyLO+hKuzvTZzEBwhRU/GBiQ8jpTX4TBeFNKh7ppdnThfVd
- abMgLEd/JSw8w==
+ b=oRI1xDM93oD8NmD+l8Fypfs7yOfxuYg1iKuJv/yJDBkcAW8bRorTPbK9Qvd0kzbuC
+ 6xgMQkQcyqHXzWABbDP9z9fl1ei08BPjQyoXdWnzaAfLu9roJV5g77jJ0v62NCuiHB
+ jQflcMaINJQLPwEaB+vj6Woq85uWmFemrKmA0i4JBWSP4sDDfJYsmDVsJEPXyP07TI
+ FBzU7v13RqCEYg21NuVdK/qKndFHoQkQl6JRKK6GBnWnsPpj2uU7p8Kp9/4IfgXjtL
+ dl70amyDmXTm1Wp8pzdFrWVclI/XScfieVuY61BWPONpC0W9I+o4CQig5fJVt4cAqp
+ yM0G5dGwgiPSA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Mangesh Gadre <Mangesh.Gadre@amd.com>, Asad Kamal <asad.kamal@amd.com>,
+Cc: Tomasz Siemek <tomasz.siemek@amd.com>, Alvin Lee <alvin.lee2@amd.com>,
+ James Lin <pinglei.lin@amd.com>, Daniel Wheeler <daniel.wheeler@amd.com>,
  Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
+ harry.wentland@amd.com, sunpeng.li@amd.com, Rodrigo.Siqueira@amd.com,
  christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
  daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amdgpu: Updated compute partition validation
-Date: Mon, 21 Dec 2026 12:05:00 -0500
-Message-ID: <20261221171316.1184659-985-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Use mpcc_id instead of hubp
+ instance
+Date: Mon, 21 Dec 2026 12:05:12 -0500
+Message-ID: <20261221171316.1184659-997-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -61,308 +64,377 @@ Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Mangesh Gadre <Mangesh.Gadre@amd.com>
+From: Tomasz Siemek <tomasz.siemek@amd.com>
 
-[ Upstream commit ae6552ed047ddbbac335179e717e682b12e48695 ]
+[ Upstream commit 8e4670efd6dd231967bcf19e52efc31c5b7c7d4f ]
 
-DPX is only valid partition mode in NPS2.
-Updated check which was making CPX as
-available compute partition mode instead of DPX
+[why]
+Hubp pointer is not initialized for older asics.
 
-Signed-off-by: Mangesh Gadre <Mangesh.Gadre@amd.com>
-Reviewed-by: Asad Kamal <asad.kamal@amd.com>
+[how]
+Use mpcc_id field from plane resources instead of instance number
+by dereferencing hupb pointer.
+
+Reviewed-by: Alvin Lee <alvin.lee2@amd.com>
+Signed-off-by: Tomasz Siemek <tomasz.siemek@amd.com>
+Signed-off-by: James Lin <pinglei.lin@amd.com>
+Tested-by: Daniel Wheeler <daniel.wheeler@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The local tree is v7.3.6, and it still has the old `soc_v1_0` partition
-checks. This commit corrects them and should be backported here.
+The checked-out tree is **v7.3.6**. This commit stops a NULL dereference
+of `plane_res.hubp` when the MPCC id is filled in, which is the crash on
+DCE (Vega and older) introduced by refactors already in this tree. It
+should be backported here.
 
-## Phase 1: Commit message forensics
+## Phase 1: Commit message
 
-**Step 1.1:** Record: [drm/amdgpu] [Updated] [compute partition
-validation on soc v1.0]. The verb is not “fix,” but the body describes a
-wrong mode being accepted.
+**Record:** [drm/amd/display] [Use] Replace `hubp->inst` with
+`plane_res.mpcc_inst` because the HUBP pointer is not initialized on
+older ASICs.
 
-**Step 1.2:** Record: Signed-off-by: Mangesh Gadre
-<Mangesh.Gadre@amd.com>; Reviewed-by: Asad Kamal <asad.kamal@amd.com>;
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>. No Fixes:,
-Reported-by:, Tested-by:, Link:, or Cc: stable. Absence of those tags is
-expected for this review and is not a negative signal.
+Tags present: `Reviewed-by: Alvin Lee`, `Signed-off-by: Tomasz Siemek`,
+`Signed-off-by: James Lin`, `Tested-by: Daniel Wheeler`, `Signed-off-by:
+Alex Deucher`. No `Fixes:`, no `Reported-by:`, no `Cc: stable`, no
+`Link:`. Absence of those tags is expected for this review.
 
-**Step 1.3:** Record: In NPS2, DPX is the only valid compute partition
-mode. The old check treated CPX as valid and rejected some DPX
-configurations. Symptom is a wrong available-mode set and a successful
-switch into CPX. No stack trace, no version range, no crash text.
+The body says the HUBP pointer is not initialized on older ASICs, so
+reading `hubp->inst` is invalid. The fix reads `mpcc_inst` from plane
+resources instead. No stack trace is in the message itself.
 
-**Step 1.4:** Record: Yes, this is a hidden correctness fix. “Updated
-check which was making CPX available instead of DPX” is a predicate bug,
-not a feature.
+This is a bug fix written without the word “fix”: it removes a pointer
+dereference that faults when `hubp` is NULL.
 
-## Phase 2: Diff analysis
+## Phase 2: Diff
 
-**Step 2.1:** Record: `drivers/gpu/drm/amd/amdgpu/soc_v1_0.c` only,
-function `__soc_v1_0_is_valid_mode()`. Mailing-list copy is +5/−3.
-Single-file surgical change.
+**Record:** One file,
+`drivers/gpu/drm/amd/display/dc/core/dc_hw_sequencer.c`. Six assignments
+change, no other logic. Functions: `hwss_build_fast_sequence` (gamut
+remap and output transfer function), `hwss_add_dpp_program_gamut_remap`,
+`hwss_add_dpp_set_output_transfer_func`,
+`hwss_set_output_transfer_func`, `hwss_program_gamut_remap`. Surgical,
+single-file.
 
-**Step 2.2:**
-- DPX: `num_mem_partitions <= 2 && (num_xcc % 4) == 0` becomes `(num_xcc
-  % 2) == 0`. Even XCC counts pass; counts that are even but not a
-  multiple of 4 (2, 6) newly pass.
-- CPX: previously any `num_xcc > 1` evenly divisible by
-  `num_mem_partitions`. Now also requires `num_mem_partitions` of 1 or 4
-  (NPS1 or NPS4). NPS2 no longer passes.
+Before, those helpers set `mpcc_id` from `plane_res.hubp->inst`. After,
+they set it from `plane_res.mpcc_inst`. In this tree,
+`hwss_set_output_transfer_func` already has Timur Kristóf’s NULL check
+(`hubp ? hubp->inst : 0`); the patch replaces that with `mpcc_inst`. The
+visual-confirm and MPC memory-power lines in `hwss_build_fast_sequence`
+still dereference `hubp->inst` and are not part of this commit.
 
-**Step 2.3:** Record: Logic/correctness bug.
-`soc_v1_0_get_xcp_res_info()` already lists CPX as compatible only with
-NPS1 and NPS4. The validator did not. NPS2 therefore kept CPX in
-`avail_xcp_modes` and `soc_v1_0_switch_partition_mode()` accepted it.
-AUTO mode (`__soc_v1_0_get_auto_mode()`) already returns DPX when
-`num_mem_partitions == 2` and that count is not equal to the XCC count,
-but the `% 4` test rejected DPX when the XCC count was not a multiple of
-4.
+**Bug class:** NULL pointer dereference. `struct plane_resource` has
+both `struct hubp *hubp` and `uint8_t mpcc_inst`. DCE pipes never own a
+HUBP. The same file already uses `mpcc_inst` for the input transfer
+function and `dc_stream_set_gamut_remap`.
 
-**Step 2.4:** Record: The predicates match the existing NPS masks and
-the author’s rule. Scope is one static helper. CPX becomes stricter. DPX
-becomes looser only for even non-multiples of 4. For the XCC counts that
-already advertise DPX (4 and 8, in
-`amdgpu_xcp_update_supported_modes()`), `% 4` and `% 2` are the same, so
-DPX behavior does not change. Regression risk is low. The sysfs writer
-in `amdgpu_gfx_set_compute_partition()` still rejects DPX unless
-`num_xcc % 4 == 0`, so this does not open a new sysfs mode for 6 XCCs.
+**Fix quality:** The substitution matches the field the neighboring code
+already trusts. On DCN, pipe acquire stores `mpcc_inst` from
+`dpps[pipe]->inst`, and hubp/dpp objects for that slot are constructed
+with the same instance, so the value does not change when `hubp` is non-
+NULL. On DCE, `dc_state` is `kvzalloc`’d and DCE resource setup never
+writes `mpcc_inst`, so it stays 0. `dce110_set_output_transfer_func` and
+DCE `program_gamut_remap` do not read `mpcc_id`. Regression risk is low.
+The patch is not a new API or a feature.
 
 ## Phase 3: Git history
 
-**Step 3.1:** Record: `git blame -L 629,662` attributes the whole
-function to `a936896135633` (“drm/amdgpu: Add soc_v1_0_xcp_funcs”,
-Hawking Zhang, 2025-06-06). `git merge-base --is-ancestor` confirms that
-commit is in HEAD. The buggy predicates have not been touched since.
+**Record:** The bad reads were introduced in this tree by Tomasz Siemek:
 
-**Step 3.2:** Record: No Fixes: tag. Not applicable.
+- `d5622bd3a7f81` “Refactor DPP_PROGRAM_GAMUT_REMAP to drop pipe_ctx
+  param” (2026-07-07) — gamut helpers and `hwss_program_gamut_remap`
+- `6bfca938471b1` “Refactor DPP_SET_OUTPUT_TRANSFER_FUNC to drop
+  pipe_ctx” (2026-07-07) — output-TF helpers
+- `86507b581fb74` “Use current mpc pipe in set output transfer func”
+  (2026-07-15) — fast-sequence output TF
 
-**Step 3.3:** Record: Recent `soc_v1_0.c` history is GFX 12.1 bring-up
-(clockgating, VCN, reset, register accessors). `a101cfbd27711` already
-aborts probe when `num_mem_partitions` is 0, so the CPX modulo is not a
-new divide-by-zero fix. `fd25254f0bdd8` only changes where the current
-mode is read. This patch is standalone relative to those commits. It was
-mailed as patch 4/7 of `20260821160541`, mixed with unrelated GFX 12.1
-fixes. It does not depend on them.
+All three are ancestors of HEAD. There is no `Fixes:` tag to follow.
 
-**Step 3.4:** Record: Mangesh Gadre is an amdgpu contributor (PSP, RAS,
-NBIO, SMU). Asad Kamal reviewed it. Alex Deucher applied it. Not a
-drive-by patch.
+`6411a35690453` “Fix crash in hwss_set_output_transfer_func()” (Timur
+Kristóf, 2026-08-03) is also in this tree. It only NULL-checks that one
+function and documents the failure: `plane_res.hubp` is NULL on all DCE
+hardware, and the dereference oopses Vega and older GPUs. It names
+`6bfca938471b` as the commit that introduced it.
 
-**Step 3.5:** Record: The diff uses only fields and enums already in
-this tree (`num_mem_partitions`, `NUM_XCC`, `AMDGPU_*_PARTITION_MODE`).
-No missing helper. A later series the same day (`20260821161546`) adds
-DPX to the 6-XCC supported-mode mask and then skips that advertisement
-on GC 9.4.3/9.4.4/9.5.0. Those patches sit in `amdgpu_xcp.c`. This
-commit does not need them: `__soc_v1_0_is_valid_mode()` is soc v1.0 / GC
-12.1 only, and those GC versions are not this file.
+Recent history of this file is the block-sequence refactor by the same
+author. This commit is a standalone follow-up to that refactor, not
+patch N of a series that must be applied together. `mpcc_inst` already
+exists and is already written on DCN pipe acquire (`dc_resource.c`) and
+DCN hwseq init. No missing prerequisite.
+
+Tomasz Siemek authored the refactor that introduced the bug and this
+follow-up. Alvin Lee reviewed it. Alex Deucher is the amdgpu maintainer
+who committed it.
 
 ## Phase 4: Mailing list
 
-**Step 4.1:** Record: Posted 21 Aug 2026, Message-ID
-`20260821160541.752029-4-alexander.deucher@amd.com`, subject `[PATCH
-4/7] drm/amdgpu: Updated compute partition validation`. Body matches the
-commit. Reviewed-by was already on the submission. No later revision and
-no NAK in the July–October 2026 amd-gfx archives. It was pulled in `amd-
-drm-next-7.4-2026-09-10` (10 Sep 2026).
+**Record:** The commit is not in this checkout, so `b4 dig -c <sha>`
+cannot be run. Lore search returned HTTP 403.
 
-**Step 4.2:** Record: Sent by Alex Deucher. Reviewed-by Asad Kamal. No
-public thread replies beyond that.
+Web search places the subject in the September 2026 amdgpu `drm-
+next-7.4` pull, in a Tomasz Siemek display series. Surrounding refactors
+from that series (`HUBP_WAIT_FOR_DCC_META_PROP`,
+`DPP_SET_INPUT_TRANSFER_FUNC`) are already in v7.3.6; this one is not.
 
-**Step 4.3:** Record: No bugzilla, syzbot, or user report. The bug is
-described by the hardware owner.
+A related patch, “[PATCH] drm/amd/display: avoid NULL hubp deref when
+filling mpcc_id on DCE” (Honglei Huang, 2026-08-05, dri-devel), reports
+the same bug with a trace:
 
-**Step 4.4:** Record: Same-day follow-ups “add DPX mode for 6-XCC
-configuration” and “skip DPX mode for unsupported GC parts” build on the
-`% 2` check. They are not required for the NPS2/CPX rejection, and they
-do not change this function.
+- `BUG: kernel NULL pointer dereference, address: 0000000000000088`
+- RIP `hwss_set_output_transfer_func`
+- Call chain: `dce110_program_front_end_for_pipe` →
+  `dce110_apply_ctx_for_surface` → `commit_planes_for_stream` → atomic
+  commit, triggered by `plymouthd` on the first modeset of a Vega20
+  (DCE)
+- “HUBP only exists on DCN. On DCE, `pipe_ctx->plane_res.hubp` stays
+  NULL.”
+- “DCE never uses `mpcc_id`, so 0 is fine. On DCN the MPCC id matches
+  the HUBP instance.”
 
-**Step 4.5:** Record: No stable-list discussion. The 7.4 pull lists it
-under new amdgpu partitioning work, not as a stable nomination. `b4 dig`
-was not run: the commit is not an object in this checkout, so there is
-no local SHA to match.
+That patch NULL-checks every `mpcc_id` assignment, including visual
+confirm and MPC power-on, which this commit leaves alone. No NAK of the
+Tomasz change showed up in what could be fetched. Stable-list discussion
+was not found (lore 403). **UNVERIFIED:** the full review thread of the
+Tomasz submission itself.
 
-## Phase 5: Call chain
+## Phase 5: Call paths
 
-**Step 5.1:** Record: `__soc_v1_0_is_valid_mode()` only.
+**Record:** Modified functions are the six above. No new functions.
 
-**Step 5.2:** Record: Called from
-`__soc_v1_0_update_available_partition_mode()` (builds
-`avail_xcp_modes`, shown by `available_compute_partition`) and from
-`soc_v1_0_switch_partition_mode()` (rejects the request with `-EINVAL`).
-The switch runs from `amdgpu_gfx_set_compute_partition()` (root sysfs
-`current_compute_partition`) and from `gfx_v12_1_cp_resume()` when the
-queried mode is unknown, using `amdgpu_user_partt_mode` (default AUTO).
+Callers in this tree:
 
-**Step 5.3:** Record: On a passing check the switch locks KFD, calls
-`amdgpu_xcp_pre_partition_switch()` (which runs
-`amdgpu_amdkfd_device_fini_sw()`), then
-`imu_v12_1_switch_compute_partition()` → `psp_spatial_partition()`. The
-PSP return value is ignored. The driver then re-inits XCP and KFD in the
-requested geometry.
+- `hwss_set_output_transfer_func`: `dce110_hwseq.c` (front-end program,
+  the oops path), `dce60_hwseq.c`, `dcn10_hwseq.c`,
+  `dcn20_program_pipe`, `dcn401_hwseq.c`. Userspace modeset and plane
+  commits reach this through `amdgpu_dm_atomic_commit_tail`.
+- `hwss_program_gamut_remap`: `dcn10`, `dcn20`, and `dcn50` plane
+  programming only. Those functions already use `hubp` before the call,
+  so `hubp` is non-NULL there. DCE programs gamut through its own
+  callback and does not call this wrapper. The userspace gamut path in
+  `dc.c` (`dc_stream_set_gamut_remap`) already passes `mpcc_inst`.
+- `hwss_build_fast_sequence`: only `commit_planes_for_stream_fast`. That
+  runs only when `enable_legacy_fast_update` is false. Every `dce*`
+  resource file sets that flag true, so DCE does not enter it. DCN30 and
+  later do.
+- `hwss_add_dpp_program_gamut_remap`: only
+  `commit_planes_do_stream_update_sequence`, and only if
+  `dc->debug.enable_block_sequence_programming` is set. Nothing in the
+  tree sets that flag; `struct dc` is `kvzalloc`’d, so it stays false.
+- `hwss_add_dpp_set_output_transfer_func`: `dcn401` only.
 
-**Step 5.4:** Record: Reachable from root sysfs and from device init.
-Not an unprivileged syscall. Selecting CPX in NPS2 is not a harmless
-rejected ioctl: KFD is torn down and brought back in CPX while memory
-stays in NPS2.
+DCE `dce110_set_output_transfer_func` uses `xfm` and `stream` only.
+DCN30’s output TF and gamut remap do pass `mpcc_id` into the MPC. On DCN
+that id is the DPP instance either way.
 
-**Step 5.5:** Record: `aqua_vanjaram` (GC 9.4.x / 9.5.0) has its own
-validator and still uses `(num_xcc % 4) == 0` for DPX. This patch does
-not change that file. GC 9.5.0 CPX-in-NPS2 support that already went to
-stable stays untouched.
+No second copy of this bug pattern was searched outside this file beyond
+the sites the diff and Honglei’s patch already name. Visual confirm and
+MPC mem-power in `hwss_build_fast_sequence` still use `hubp->inst`.
 
 ## Phase 6: This tree
 
-**Step 6.1:** Record: `git describe HEAD` is `v7.3.6` (`VERSION=7`,
-`PATCHLEVEL=3`, `SUBLEVEL=6`). The old predicates are at `soc_v1_0.c`
-lines 639–656. The bug has been in this tree since the June 2025 xcp-
-callback commit.
+**Record:** `git describe HEAD` is `v7.3.6` (`VERSION=7`,
+`PATCHLEVEL=3`, `SUBLEVEL=6`). The pre-change lines are present and
+still read `hubp->inst`, including the ternary at
+`hwss_set_output_transfer_func`. The bug was introduced in the 7.3 cycle
+(July 2026 refactors). The fix landed in the 7.4 drm-next pull and is
+not in this checkout (`git log --grep` on this file is empty).
 
-**Step 6.2:** Record: Clean apply. The mailed diff’s removed lines match
-this file exactly. No conflicting edit to the function.
-
-**Step 6.3:** Record: `git log --grep='compute partition' --
-drivers/gpu/drm/amd/amdgpu/soc_v1_0.c` shows reporting and init fixes
-only. Nothing equivalent to this validator change is present.
+The minus side of the diff matches this file, including the ternary that
+`6411a35690453` added, so it should apply cleanly. No other fix of the
+remaining sites is in the file.
 
 ## Phase 7: Subsystem
 
-**Step 7.1:** Record: DRM amdgpu, soc v1.0 / GC 12.1 compute
-partitioning (Instinct-class multi-XCC). Criticality: IMPORTANT for
-users of that GPU, peripheral for everyone else.
-
-**Step 7.2:** Record: The file is actively developed in this tree
-(clockgating, VCN, reset, partition reporting). The validator itself has
-been unchanged since it was added.
+**Record:** AMD display core (`drivers/gpu/drm/amd/display`), inside
+amdgpu. Importance is driver-specific but high: it is the modeset path
+for every AMD GPU this driver supports, including Vega and older DCE
+parts. The file is under active refactor in this release; the bug is a
+product of that refactor, not of ancient code.
 
 ## Phase 8: Impact and risk
 
-**Step 8.1:** Record: Driver-specific. GC 12.1 / soc v1.0 only. Other
-AMD GPUs use `aqua_vanjaram.c`.
+**Record:** Affected users are AMD GPU owners, specifically DCE (Vega
+and older) for the NULL deref, and all DCN parts for the id source.
+Trigger for the reported oops is the first modeset (`plymouthd` / fbdev
+restore), which is every boot on those machines. An unprivileged user
+can also commit a modeset through DRM if they can open the device; the
+reported trigger is the boot-time client.
 
-**Step 8.2:** Record: Trigger is NPS2 (a normal memory mode on these
-parts) plus either an explicit CPX switch or AUTO/DPX when the XCC count
-is not a multiple of 4 and the current mode is unknown. Root or the
-module parameter can trigger the switch. Not unprivileged.
+Failure mode if `hubp` is dereferenced: kernel NULL-pointer oops in the
+display commit path. Severity CRITICAL. In v7.3.6 the one function in
+that oops trace is already guarded. The other assignments this commit
+changes are the same bug in helpers that DCE’s default fast-update and
+gamut paths do not call. DCN callers have a real HUBP, and `hubp->inst`
+equals `mpcc_inst` because both objects are created with the same pipe
+instance and acquire copies `dpp->inst` into `mpcc_inst`.
 
-**Step 8.3:** Record: Failure mode is a wrong spatial partition: KFD is
-reinitialized with CPX geometry against NPS2 memory, or, for a non-
-multiple-of-4 XCC count, AUTO→DPX returns `-EINVAL` from
-`gfx_v12_1_cp_resume()` and the device does not finish init. Severity
-HIGH for that GPU. No oops, hang, or memory-safety bug was demonstrated
-in the commit or the code.
+Benefit: closes the remaining unchecked `hubp->inst` reads from the
+refactor, and replaces the one-site “use 0” workaround with the field
+that is already 0 on DCE and already the MPCC id on DCN. Risk: very low.
+Six lines, one file, no locking, no API, no behavior change on the paths
+that run today. Benefit outweighs risk.
 
-**Step 8.4:** Record: Benefit is high for GC 12.1 NPS2 users (the
-validator stops programming an unsupported mode and allows the DPX mode
-AUTO already chooses). Risk is low: one predicate, stricter CPX, DPX
-unchanged for 4- and 8-XCC parts that already support it.
+## Phase 9: Decision
 
-## Phase 9: Synthesis
+For backporting: the NULL deref is real and oopses older AMD GPUs; the
+introducing commits are in v7.3.6; the fix is the upstream change,
+reviewed and tested at AMD; it is six lines and matches code already in
+this file; on DCE `mpcc_inst` is 0 and ignored, which is what the in-
+tree workaround already does; on DCN the two ids are the same instance.
 
-**Step 9.1:** For: real mode bug, matches the NPS mask already in
-`soc_v1_0_get_xcp_res_info()`, wrong mode is actually programmed through
-PSP and KFD, tiny and reviewed, code is in v7.3.6 and the patch applies
-cleanly, same class of fix AMD has sent to stable for older GC parts.
-Against: no crash report, root-only trigger, the `% 2` half is also what
-a later 7.4 patch uses to advertise 6-XCC DPX. That follow-up is not
-required here and does not make this commit unsafe on GC 12.1.
-Unresolved: no upstream SHA in this clone, so `b4 dig` was not run; no
-public confirmation that a 2-XCC NPS2 SKU exists (AUTO would return CPX,
-and this patch would reject it).
+Against: `6411a35690453` already stops the reported `plymouthd` oops in
+`hwss_set_output_transfer_func`. DCE does not call
+`hwss_build_fast_sequence` (`enable_legacy_fast_update` is true).
+`hwss_program_gamut_remap` is only called from DCN paths that already
+require `hubp`. Block-sequence helpers are behind a debug flag that
+stays false. Visual confirm and MPC power-on in the fast sequence still
+dereference `hubp`.
 
-**Step 9.2:**
-1. Obviously correct and tested? PASS. Predicate matches the in-file NPS
-   policy and was reviewed by Asad Kamal and applied by Alex Deucher. No
-   separate Tested-by.
-2. Fixes a real bug that affects users? PASS. NPS2 accepts CPX and can
-   reject DPX.
-3. Important? PASS. Unsupported partition reprogramming of a multi-XCC
-   GPU, and possible failure of device init. Not a security bug.
-4. Small and contained? PASS. One function, about eight lines.
-5. No new features or APIs? PASS. No new sysfs, ioctl, or mode value. It
-   changes which existing modes the validator accepts.
-6. Applies to this tree? PASS. Old lines are present and unchanged.
+That partial mitigation does not make the rest of the refactor safe, and
+it does not make this patch wrong. The patch is the small, tested
+correction for every site it touches, and it applies to this tree as
+written.
 
-**Step 9.3:** Record: Not a device ID, quirk, DT, build, or
-documentation exception. It qualifies as a normal bugfix.
+Stable rules:
 
-**Step 9.4:** Backport it. v7.3.6 contains the broken check, the fix is
-self-contained, and selecting the mode it currently allows tears down
-KFD and reprograms the GPU.
+1. Obviously correct and tested: PASS. Field swap to a value this file
+   already uses; AMD `Tested-by` and maintainer sign-off. On DCN, hubp
+   and dpp for a pipe index are constructed with the same `inst`.
+2. Fixes a real bug: PASS. NULL deref of `hubp` on DCE, with an oops
+   trace on modeset. Introducing commits are in this tree.
+3. Important: PASS. Kernel oops during display commit. CRITICAL for the
+   unguarded sites; the one reported site is already guarded, and this
+   commit is still the complete form of that fix.
+4. Small and contained: PASS. Six lines, one file.
+5. No new features or APIs: PASS.
+6. Applies to this tree: PASS. Current lines match the diff, including
+   the existing ternary.
 
-Verification:
-- [Phase 1] Parsed subject and tags from the supplied message: Reviewed-
-  by Asad Kamal, SOB Mangesh Gadre and Alex Deucher; no Fixes/Reported-
-  by/Cc stable
-- [Phase 2] Diff compared with `soc_v1_0.c:629-662`: DPX `% 4` → `% 2`;
-  CPX limited to 1 or 4 memory partitions
-- [Phase 2] `soc_v1_0_get_xcp_res_info()` CPX mask is NPS1|NPS4 only;
-  DPX mask is NPS1 only in this tree
-- [Phase 2] `amdgpu_xcp_update_supported_modes()`: DPX is in the mask
-  only for 4 and 8 XCCs; both are divisible by 4 and by 2
-- [Phase 3] `git blame -L 629,662`: introduced by `a936896135633`
-  (2025-06-06); `git merge-base --is-ancestor` true
-- [Phase 3] `git log --grep='compute partition' -- soc_v1_0.c`: no
-  equivalent validator fix; `a101cfbd27711` is a separate zero-divisor
-  guard
-- [Phase 4] August 2026 amd-gfx archive: Message-ID
-  `20260821160541.752029-4-alexander.deucher@amd.com`, patch 4/7, same
-  diff; no replies or NAKs in July–October archives
-- [Phase 4] Follow-ups in series `20260821161546`: 6-XCC DPX
-  advertisement and a GC 9.4.3/9.4.4/9.5.0 skip, both in `amdgpu_xcp.c`,
-  not required by this function
-- [Phase 4] Listed in the 10 Sep 2026 drm-next-7.4 pull; no stable
-  nomination found
-- [Phase 4] UNVERIFIED via `b4 dig`: commit object is not in this
-  checkout
-- [Phase 5] Callers: update of `avail_xcp_modes` and
-  `soc_v1_0_switch_partition_mode()`; sysfs in `amdgpu_gfx.c`; init in
-  `gfx_v12_1_cp_resume()`; PSP submit ignores its return after KFD fini
-- [Phase 6] `git describe HEAD` = v7.3.6; old checks still at lines 640
-  and 655–656; clean context match
-- [Phase 8] Failure mode verified as bad partition programming /
-  `-EINVAL` on init, not as an oops
+Not a device-id, quirk, DT, build, or documentation exception. It is a
+straight crash fix.
+
+## Verification
+
+- [Phase 1] Parsed subject and body: HUBP pointer uninitialized on older
+  ASICs; use `mpcc_inst`. Tags: Reviewed-by Alvin Lee, Tested-by Daniel
+  Wheeler, SOB Tomasz Siemek, James Lin, Alex Deucher. No
+  Fixes/Reported-by/Cc stable/Link.
+- [Phase 2] Diff vs tree: six `hubp->inst` → `mpcc_inst` assignments in
+  `dc_hw_sequencer.c`. Tree still has those reads at lines 1522, 1567,
+  2295, 2341, 2358–2359, 4331. `mpcc_inst` is `struct plane_resource` in
+  `core_types.h`. Input TF at line 1489 and `dc_stream_set_gamut_remap`
+  already use `mpcc_inst`.
+- [Phase 2] DCE consumers ignore `mpcc_id`:
+  `dce110_set_output_transfer_func` uses only `xfm` and `stream`; DCE
+  `program_gamut_remap` uses `xfm` and `stream`.
+- [Phase 3] `git blame`: gamut reads from `d5622bd3a7f81`, output-TF
+  reads from `6bfca938471b1` and `86507b581fb74`, ternary from
+  `6411a35690453`. `git merge-base --is-ancestor` confirms all four are
+  in HEAD.
+- [Phase 3] `git show 6411a35690453`: DCE `hubp` NULL, oops on Vega and
+  older, fixes `6bfca938471b`, one function only.
+- [Phase 3] `git log --grep='mpcc_id instead of hubp'` on this file:
+  empty. Author’s other commits on the file are the refactors, not this
+  fix.
+- [Phase 4] Web search: subject is in the Sept 2026 `drm-next-7.4`
+  amdgpu pull. Honglei Huang’s dri-devel patch (2026-08-05) has the
+  Vega20 NULL-deref oops at `hubp->inst` offset 0x88 during first
+  modeset. Lore fetch returned 403. `b4 dig` not run: commit is not in
+  this repo, so there is no local sha.
+- [Phase 5] Callers grepped: DCE calls `hwss_set_output_transfer_func`
+  from `dce110` and `dce60`. `hwss_program_gamut_remap` callers are
+  dcn10/20/50 only. `hwss_build_fast_sequence` only from
+  `commit_planes_for_stream_fast`, gated on
+  `!enable_legacy_fast_update`. All `dce*` resource files set
+  `enable_legacy_fast_update = true`.
+  `enable_block_sequence_programming` has no assignment in the tree.
+- [Phase 6] `git describe HEAD` → `v7.3.6`. Makefile
+  `VERSION/PATCHLEVEL/SUBLEVEL` = 7/3/6. Buggy lines present.
+  `dc_state_create` uses `kvzalloc_obj`, so untouched `mpcc_inst` is 0.
+  DCE110 underlay setup sets `mi`/`xfm` and never `hubp` or `mpcc_inst`.
+  DCN acquire sets `hubp = pool->hubps[pipe_idx]` and `mpcc_inst =
+  dpps[pipe_idx]->inst`. `dcn10_resource.c` creates `hubps[j]` and
+  `dpps[j]` with the same instance `i`.
+- [Phase 8] Failure mode from the in-tree commit message and the Honglei
+  trace: NULL deref → oops on modeset. Severity CRITICAL. Residual sites
+  this commit does not touch: visual confirm and MPC mem-power in
+  `hwss_build_fast_sequence` (lines 1577 and 1583).
+- UNVERIFIED: the Tomasz patch’s own lore thread and any stable-list
+  discussion (lore 403, no local sha for `b4 dig`). Not used for the
+  verdict. The code, the introducing commits, and the oops report were
+  verified locally or from the fetched dri-devel patch.
 
 **YES**
 
- drivers/gpu/drm/amd/amdgpu/soc_v1_0.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ .../gpu/drm/amd/display/dc/core/dc_hw_sequencer.c   | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/soc_v1_0.c b/drivers/gpu/drm/amd/amdgpu/soc_v1_0.c
-index 1918313d14960..7ae41592eba9c 100644
---- a/drivers/gpu/drm/amd/amdgpu/soc_v1_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/soc_v1_0.c
-@@ -637,7 +637,7 @@ static bool __soc_v1_0_is_valid_mode(struct amdgpu_xcp_mgr *xcp_mgr,
- 	case AMDGPU_SPX_PARTITION_MODE:
- 		return adev->gmc.num_mem_partitions == 1 && num_xcc > 0;
- 	case AMDGPU_DPX_PARTITION_MODE:
--		return adev->gmc.num_mem_partitions <= 2 && (num_xcc % 4) == 0;
-+		return adev->gmc.num_mem_partitions <= 2 && (num_xcc % 2) == 0;
- 	case AMDGPU_TPX_PARTITION_MODE:
- 		return (adev->gmc.num_mem_partitions == 1 ||
- 			adev->gmc.num_mem_partitions == 3) &&
-@@ -652,8 +652,10 @@ static bool __soc_v1_0_is_valid_mode(struct amdgpu_xcp_mgr *xcp_mgr,
- 		 * (num_xcc % adev->gmc.num_mem_partitions) == 0 because
- 		 * num_compute_partitions can't be less than num_mem_partitions
- 		 */
--		return ((num_xcc > 1) &&
--		       (num_xcc % adev->gmc.num_mem_partitions) == 0);
-+		return (adev->gmc.num_mem_partitions == 1 ||
-+			adev->gmc.num_mem_partitions == 4) &&
-+		       (num_xcc > 1) &&
-+		       (num_xcc % adev->gmc.num_mem_partitions) == 0;
- 	default:
- 		return false;
- 	}
+diff --git a/drivers/gpu/drm/amd/display/dc/core/dc_hw_sequencer.c b/drivers/gpu/drm/amd/display/dc/core/dc_hw_sequencer.c
+index c98055364b8ea..c567b393a3f0d 100644
+--- a/drivers/gpu/drm/amd/display/dc/core/dc_hw_sequencer.c
++++ b/drivers/gpu/drm/amd/display/dc/core/dc_hw_sequencer.c
+@@ -1519,7 +1519,7 @@ void hwss_build_fast_sequence(struct dc *dc,
+ 					params->dpp = current_mpc_pipe->plane_res.dpp;
+ 					params->mpc = dc->res_pool->mpc;
+ 					params->xfm = current_mpc_pipe->plane_res.xfm;
+-					params->mpcc_id = current_mpc_pipe->plane_res.hubp->inst;
++					params->mpcc_id = current_mpc_pipe->plane_res.mpcc_inst;
+ 					params->plane = current_mpc_pipe->plane_state;
+ 					params->stream = current_mpc_pipe->stream;
+ 					params->is_top_pipe = current_mpc_pipe->top_pipe == NULL;
+@@ -1564,7 +1564,7 @@ void hwss_build_fast_sequence(struct dc *dc,
+ 				otf_params->dpp = current_mpc_pipe->plane_res.dpp;
+ 				otf_params->xfm = current_mpc_pipe->plane_res.xfm;
+ 				otf_params->mpc = dc->res_pool->mpc;
+-				otf_params->mpcc_id = current_mpc_pipe->plane_res.hubp->inst;
++				otf_params->mpcc_id = current_mpc_pipe->plane_res.mpcc_inst;
+ 				otf_params->is_top_pipe = resource_is_pipe_type(current_mpc_pipe, OPP_HEAD);
+ 				otf_params->stream = current_mpc_pipe->stream;
+ 				block_sequence[*num_steps].func = DPP_SET_OUTPUT_TRANSFER_FUNC;
+@@ -2292,7 +2292,7 @@ void hwss_add_dpp_program_gamut_remap(struct block_sequence_state *seq_state,
+ 		params->xfm = pipe_ctx->plane_res.xfm;
+ 		params->dpp = pipe_ctx->plane_res.dpp;
+ 		params->mpc = pipe_ctx->stream->ctx->dc->res_pool->mpc;
+-		params->mpcc_id = pipe_ctx->plane_res.hubp->inst;
++		params->mpcc_id = pipe_ctx->plane_res.mpcc_inst;
+ 		params->plane = pipe_ctx->plane_state;
+ 		params->stream = pipe_ctx->stream;
+ 		params->is_top_pipe = pipe_ctx->top_pipe == NULL;
+@@ -2338,7 +2338,7 @@ void hwss_add_dpp_set_output_transfer_func(struct block_sequence_state *seq_stat
+ 			.xfm = pipe_ctx->plane_res.xfm,
+ 			.dpp = pipe_ctx->plane_res.dpp,
+ 			.mpc = dc->res_pool->mpc,
+-			.mpcc_id = pipe_ctx->plane_res.hubp->inst,
++			.mpcc_id = pipe_ctx->plane_res.mpcc_inst,
+ 			.is_top_pipe = resource_is_pipe_type(pipe_ctx, OPP_HEAD),
+ 			.stream = pipe_ctx->stream,
+ 		};
+@@ -2355,8 +2355,7 @@ void hwss_set_output_transfer_func(struct dc *dc, struct pipe_ctx *pipe_ctx)
+ 				.xfm = pipe_ctx->plane_res.xfm,
+ 				.dpp = pipe_ctx->plane_res.dpp,
+ 				.mpc = dc->res_pool->mpc,
+-				.mpcc_id = pipe_ctx->plane_res.hubp ?
+-						pipe_ctx->plane_res.hubp->inst : 0,
++				.mpcc_id = pipe_ctx->plane_res.mpcc_inst,
+ 				.is_top_pipe = resource_is_pipe_type(pipe_ctx, OPP_HEAD),
+ 				.stream = pipe_ctx->stream,
+ 			}
+@@ -4328,7 +4327,7 @@ void hwss_program_gamut_remap(struct pipe_ctx *pipe_ctx)
+ 			.xfm = pipe_ctx->plane_res.xfm,
+ 			.dpp = pipe_ctx->plane_res.dpp,
+ 			.mpc = dc->res_pool->mpc,
+-			.mpcc_id = pipe_ctx->plane_res.hubp->inst,
++			.mpcc_id = pipe_ctx->plane_res.mpcc_inst,
+ 			.stream = pipe_ctx->stream,
+ 			.plane = pipe_ctx->plane_state,
+ 			.is_top_pipe = pipe_ctx->top_pipe == NULL,
 -- 
 2.53.0
 
