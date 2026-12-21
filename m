@@ -2,123 +2,122 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7760A606A31A
-	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 14:47:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D8C5606A337
+	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 15:54:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=4PSXmeax
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=EUBxvHCC
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1B0C510F6C2;
-	Mon, 21 Dec 2026 14:47:53 +0000 (UTC)
-Received: from CH5PR02CU005.outbound.protection.outlook.com
- (mail-northcentralusazon11012000.outbound.protection.outlook.com
- [40.107.200.0])
- by gabe.freedesktop.org (Postfix) with ESMTPS id F07B710F6C2
- for <amd-gfx@lists.freedesktop.org>; Mon, 21 Dec 2026 14:47:46 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0859810E4A7;
+	Mon, 21 Dec 2026 15:54:49 +0000 (UTC)
+Received: from MW6PR02CU001.outbound.protection.outlook.com
+ (mail-westus2azon11012029.outbound.protection.outlook.com [52.101.48.29])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 8285410E4A7
+ for <amd-gfx@lists.freedesktop.org>; Mon, 21 Dec 2026 15:54:42 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=PjT45tXdnOwFxpA29aBJGKO6osxQmngTnnnylCuGRFLV30hxhAOMUz+D+MMdwhYpnUDPUw4hMs7P8Lp1z6dxNfa9bBDsfxp/2O0MmN0s3V0u4iuL4JUKWYfrDKD7AYS989BUQ43uj0aX7enP4/tuaDmoD5li+9HJMk8qMIISvboRCYX8oXVtqW4V+JVVRAq5OLj5su3bsbwOWC/c4Jqb4kZ6jhtmovRUlf5bJmuXohUkfzsUAQdcwrHZf8yM9105FLJglHjOaCvSErWES+zz5s8phGMWFdsb6P/MBBVkPbLawCWNtwhluq2ZMrOPEzn06lOi5sA37QxXVEBryB8E0w==
+ b=hb3HMHmER3BLagov4gBJ5jV7I0yEoFba3+mQzSB54xyynwG6g8w3KkR+jSlXoONlQlFXJDMQr7ATfK/YY7hCZYISAY8ulRNgGN28ORU4PckulcpehZMdmadeWhyDGl9TnrGl4Nccc+ufiwBIFohNieFd0BIhoUxcZw5gwirj3CfA30pnewz29WsaZjJx1x58B39WzJdsoeM0ELDcItVsgV67ktzvKXRpJ+1uRkZmwh16yGYDmGokveePbCoatueauxe1oaTFsGbZGHDL7+saOa9wfqczbdZxaV11bJiicRSXTDwWazXVXi5k6d4hOE292c9oKinFzBtJbVzwP2tsAA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=4TPG3HZqWOLrjMFdsKaRCJ0mH3MElF/tsNvNWovIewA=;
- b=OV796c6S4zL0RBZMs3Xl9cS+rpWoASm/+yBkWsPDRuKHJNTKBDYeLYk11Is6zPN1oDvMvWkUqJaTpc81sRSIi8cN15T74NkrtwR2xY2EUKLhgj2UlHZB6A7hmJxqDL2x8Se9lW9J5B6zehSfktSBxXxbSofSPBgXkhPCE+dY2Ivd4thja45UivlEzGFcavVH9F1NpvtozcqNB7+NF14Ie268zPlQZonWWRAqEm0PT+Iz1Eai7kNS+3btTCL8wPHzozfZF3NIrdrEn32u4rcewgMEw7FVH/sogmDVft5Q0lvwJXxw2iCFz/sH9wjA3b/YTIvfjMucXMtywPfIgqPmAw==
+ bh=MmVBf7oSOkEdM0Sn43sXIE+5O74QM+lER+iDltQwMpk=;
+ b=IcVUEC6+S0lnFTsmb9cbkD3ONjroVF0DxCxCd0Fcj+Y84mhBBTS5mg1bOVWlqt4IGOEBh50r54ZDMCjFMwvXYEQqfnDW84OGxwiIdiTPPcPyfTcIirgNYxGKlcwtlo6jWsBPFsE7wN8dQ4+o4PUZowQW4LYxz6I1nvFmfFBtEZ5LyaRShNgPOp6n1yNs3SagJjKjY//XqFXAXFGpa5LtnctduVGT4jEvlJ0Xf5vKv5x8HwvK68Ulcs1e2qtGs/Eex8mvxknpLwRBsUNgLriFoBmLjOd7lf1yb5dV+C+FhU8cVdY/ztP8tjZutjVpZIeOWnX7zm9fb0/bp6cOuKrFkQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
  header.d=amd.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=4TPG3HZqWOLrjMFdsKaRCJ0mH3MElF/tsNvNWovIewA=;
- b=4PSXmeaxgl/Un/BbJivaMIeaffIpnnGYY5nASXwpdrC1qVB0htgYHf3b4Rnn0iBQ7fDCMbq5j06jDXMyknjoaMVkHNJWEHqk9DJGKD0sOVSRmYY6IZfMZzYDJDAJxqsFzln3lzzbs+YxwquhIJnATTIbRds/Z1LQeQJSWvdjv/o=
+ bh=MmVBf7oSOkEdM0Sn43sXIE+5O74QM+lER+iDltQwMpk=;
+ b=EUBxvHCCcL+1VZ8yloooscVWCeHqrasdQ0SvN0XGswlFjg+uQtqp+H70V2xZp45ZxqCzf7GUNw3LYX0QgtPIuH3/DBbBcHE5s+rklvkiCzCbJD9Hp/tpIx0CbGMgLN3sTEHIYwH+Sl93FZJAlAk6HY80Ik71HYvj/IB9FEdnF2E=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=amd.com;
 Received: from DM4PR12MB5167.namprd12.prod.outlook.com (2603:10b6:5:396::10)
- by DS0PR12MB6437.namprd12.prod.outlook.com (2603:10b6:8:cb::21) with
+ by DS4PR12MB9681.namprd12.prod.outlook.com (2603:10b6:8:281::12) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.12; Mon, 21 Dec
- 2026 14:47:41 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Mon, 21 Dec
+ 2026 15:54:38 +0000
 Received: from DM4PR12MB5167.namprd12.prod.outlook.com
  ([fe80::4588:54c1:bc29:2c7c]) by DM4PR12MB5167.namprd12.prod.outlook.com
  ([fe80::4588:54c1:bc29:2c7c%7]) with mapi id 15.21.0709.015; Mon, 21 Dec 2026
- 14:47:41 +0000
+ 15:54:37 +0000
 Content-Type: multipart/alternative;
- boundary="------------578VNpTmfYrKbw0xWVHSTAKC"
-Message-ID: <418b55ba-cc19-492d-86b1-7085ba24916c@amd.com>
-Date: Mon, 21 Dec 2026 09:47:39 -0500
+ boundary="------------igQ9ajlUt00xtcyBKXlAG60x"
+Message-ID: <5d5791f9-3404-45ce-8a67-af20fad48ecd@amd.com>
+Date: Mon, 21 Dec 2026 10:54:36 -0500
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 3/3] drm/amdkfd: Enable HMM device-private THP
- migration in wqKFD SVM driver
+Subject: Re: [PATCH v7 1/3] drm/amdkfd: Add awareness of THP of device and
+ system RAM in kfd svm driver
 To: "Xiaogang.Chen" <xiaogang.chen@amd.com>, amd-gfx@lists.freedesktop.org
 References: <20261218164255.234115-1-xiaogang.chen@amd.com>
- <20261218164255.234115-4-xiaogang.chen@amd.com>
+ <20261218164255.234115-2-xiaogang.chen@amd.com>
 Content-Language: en-US
 From: Philip Yang <yangp@amd.com>
-In-Reply-To: <20261218164255.234115-4-xiaogang.chen@amd.com>
-X-ClientProxiedBy: YQ1P288CA0023.CANP288.PROD.OUTLOOK.COM
- (2603:10b6:c01:9e::10) To DM4PR12MB5167.namprd12.prod.outlook.com
+In-Reply-To: <20261218164255.234115-2-xiaogang.chen@amd.com>
+X-ClientProxiedBy: YT4PR01CA0227.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:eb::20) To DM4PR12MB5167.namprd12.prod.outlook.com
  (2603:10b6:5:396::10)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DM4PR12MB5167:EE_|DS0PR12MB6437:EE_
-X-MS-Office365-Filtering-Correlation-Id: ebd460a3-5c6c-4898-fa94-08df5f715d25
+X-MS-TrafficTypeDiagnostic: DM4PR12MB5167:EE_|DS4PR12MB9681:EE_
+X-MS-Office365-Filtering-Correlation-Id: bbd2af41-3aaa-4dce-d3ae-08df5f7ab733
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|1800799024|366016|23010399003|18002099003|22082099003|10067099003|261021123027099003|261009223027099003|261022105027099003|261022113327099003|261022075727099003|261021121427099003|261102123227099003|261026140227099003|261026121527099003|261028144727099003|56012099006|5023799004|4143699003|11063799006|8096899003;
-X-Microsoft-Antispam-Message-Info: /+dSfU3SaxNTvQThl2MbEfxV99rfk1k2p2U51ZloK86pcwM1lBwTS5Jp/C6e6Dggst99Kp7wY4KzDXwSqJvNZrvgueBh633a3sGHNCoDtfgXYWHe2I/AbxjJv4Wqilqs1xrPbqVWr6JxEaGB9lSqxIzNg+Ve34PIpa7/9JcKLUsIhZYIsRnfIuDnuK9pchqH2Pg/UodYK9A1dpd9dRC1jxi0KUn9p6AzHBvBJVGLZEuVvWCRHVrpENBojPQ5rq5un/FV2U2bw3fbTdCJ0y84P2BY8xWNbSK9mVl5OvE4r7eJy6wugD/0nrKlERh1VHtvyvTqOB/gdLrqpEVaJAWwHco330znRazVZHE1cewQVwpNmd5G828L6wr6bwd7fOvc6EkkS01fr0/yoG19FDn9K7+2H90xYlEoPsQ5ye+FjNisElOk0iQ4bR2M2O8pBGvA7TGs/23UakVqcUAyYYKD/xoEZ5klwaOyZsPVft1fIYMMhSINHnS10EA1GDbxrQ90ca9h25/Eo85YQFo/DEzmHKZc9BU+tKbOlEMSqJyx+AoJdVg2W3dAAUvfGmimgpQbzxMovaoulXZVVabBe/5xcdsc/yS07RKy+YbepatTklgDyhD3ktu/AzJtfJJJumSEyM25tyo+Sj4ttI1Shikh7onLPqzlrvhRi8BdY9LaKxo=
+ ARA:13230040|376014|1800799024|366016|23010399003|22082099003|18002099003|10067099003|261022113327099003|261021123027099003|261022075727099003|261021121427099003|261022105027099003|261009223027099003|261102130727099003|261102123227099003|261028144727099003|261026121527099003|261026140227099003|6133799003|56012099006|4143699003|11063799006|8096899003;
+X-Microsoft-Antispam-Message-Info: AV3uJ3s0H6apiw3azyBn3jDT1NxxIOZhUk5jng4lk61A62aquJUZx3X5q9Rn9Ku3BOQyHmQiJBtu2Fau9hYS4PENoMEPGT6aqyAWyXRf7jFQtK4gj1C/IC0Hma+Y+YXG4xfeOTVC957Ro1p+5faH+i9lvyrsAk3i98r1j46EoQeDeqW/obLKBkDNXGdVPg7We4DmVsduIXwZ+JJD95HOaM2dcP74KBsqERb6Lwd+ZoGnw0m/jRaV5i+TZvAi7FJR4AOwSsmBKr3EbtwvlgPi/gk9ar6leSwwFNsQHu89VoK0W27vFU/nmzapigJVN7xGA8C046fKzxjS956ZxE7WFL4brx0trzAwrdnBxMwCmU1M55UWc5Ofsmmo6ToxWtMDGkQ9LoMaq3TqvbkGzzQ/of/MPKd/A4Eh/zHm4IhI+gk+c+qKZV714oHN4vajSB0uIh4a+IvMv9RsngCDhoXJG2+eVvfs5+gS1Oi07gXifyBjq0iUL6ZuOg0SQLx6hWcIKNMy31R80U+VR/USWP9ZYm05468gm+UOyjXJHIa0R26J/92/nZH598NgLttl6m/W89EM43MBAAxgO/5BSWB15ZG+pDx2RhuFSLmYclNuPoCWa4uA3JxbTvrxveDROkaZ7/qNnr7hk5cnP2fjSpA/f6pW+l0BASv5QgRVmGmwv0M=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:DM4PR12MB5167.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(18002099003)(22082099003)(10067099003)(261021123027099003)(261009223027099003)(261022105027099003)(261022113327099003)(261022075727099003)(261021121427099003)(261102123227099003)(261026140227099003)(261026121527099003)(261028144727099003)(56012099006)(5023799004)(4143699003)(11063799006)(8096899003);
+ SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(22082099003)(18002099003)(10067099003)(261022113327099003)(261021123027099003)(261022075727099003)(261021121427099003)(261022105027099003)(261009223027099003)(261102130727099003)(261102123227099003)(261028144727099003)(261026121527099003)(261026140227099003)(6133799003)(56012099006)(4143699003)(11063799006)(8096899003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?TFhpSzh2MkRSN2l5bXowTHJhZ21jc2dheHBJd1FWOVVVTzlQVzlJbWsxc0oz?=
- =?utf-8?B?eGRQRHJKbDZrT1JEMTBwbUZTa3lTL2lxeElOL0ZPdlNmMFQ2MnZvNmFNZ0NG?=
- =?utf-8?B?R25YVDBoYUtTaWVENUdMS1BiQ2FOcEtMOHMzRWF3Q3JSY0RmdmhiMmVKTFFV?=
- =?utf-8?B?NWJkdmpmd3oyc3hmMWRpZEd4S2NRVXBBQlBKbFJqSDdwYmI4MUduVmtvNUtz?=
- =?utf-8?B?ekNWV1gzSnBLcm5nL1RoRmZOVFQrZEl1SUt6N1VIWldVYzBmdDRPbGlEam41?=
- =?utf-8?B?eU1GcW1ieGJDT2tabDJwQ3JPZnZZODA0T1ZKVDhYRnZOekNxS2J4MTBoSGs1?=
- =?utf-8?B?M0NSK1dUZk5FS1I3aUxyVVhNTjRBWVQ1QzhCdTE5eHd5Nmpic2hqSjBsN2dr?=
- =?utf-8?B?MXFkTFJaYkFtVFdFMEJISUZ3ZS9Ic3FSRkthL2tUZGRWaDg2YThERnN6d0FX?=
- =?utf-8?B?WDJqQU5KdDBNaFh2MEdZVzQ5Z0NXNUFaOVVDZVlPWTdUZFRXOVJRVDNLaGVH?=
- =?utf-8?B?R1FSU3hwQU8rZHdRaEkwdDFRZXNUeThRa250YngyZExEZUwwdjZRalM0di9K?=
- =?utf-8?B?SUtDRnNMWlNCV2dGS1VpK1p5cHB1WVI2Lys1OHRrTWY0UmNJUGhaRzRVNHQ3?=
- =?utf-8?B?ZzFGMEFZVFZ6SkFFUGtEVS8wWWxBbGRaR3ArdVQyR3NSUTVKN2JSa3V6NVlE?=
- =?utf-8?B?ZkNDdHdBMTZ2SlFsZVZkNkFtQW94aGp4SVlUTER4NzYxYVc3TUdxTmlRQk9i?=
- =?utf-8?B?UHI0RVhIMFQ1UXAzbUkrV0N1SkxmTExhMlh5ak03SzVBL3crUjU4alg3SjNW?=
- =?utf-8?B?eWdiM1ZGQWpadTVyd0psbjdqd3Yrc00wbXFlZ2diTXZSWkpUMytscFNCRTk2?=
- =?utf-8?B?OU5DbTYrd25qdEdyVlM5SzJmR1lzYkFZVElxN2JGaUcxOHk5ejdyUkZXV0dy?=
- =?utf-8?B?U1NTTDNRK3dhUjNJVWpRNi9iUXFuRnlXN21nMjYvaHRVa2dlcWhMZlRKTFZt?=
- =?utf-8?B?YThEblJ0MlB2cXJGcVhrMUgwNGI3eXptcnJBKzFrQmk3SmdMZEFpRHBxRDkx?=
- =?utf-8?B?cUdmVXl0L3kwUk5tNFJxcURIZW9qZnVML2xVNlBCcXF1V3k0UmJ0MlFGL1FQ?=
- =?utf-8?B?QmsvZE1rWkdrMEc5Sk8yRGxkM1FnQVZiKzUxT21MNGpZL21EWVJ2Z2hCYmJn?=
- =?utf-8?B?cUJIT2xrUG92ZnpSOVBzdUZPeTd5UUV1NXFodWRrRHNoa1JwVFY3ZmZuemEy?=
- =?utf-8?B?VEZWenlpNy80dTF4L3UyTUFUMHMxODNGLzcrN0s0YVZseEJEUHBHZDdoTTZR?=
- =?utf-8?B?K0VjWW12VCttNU01cnp6amtjTTZQN1JRUU4yQUVlaXAvTUxtVVJTM3VlbjBr?=
- =?utf-8?B?d2lsOFVrSDlpMTduTERWSWpuSVR5RE9xVTVpOU51aFVlUm1nTWR0RGtWdkV4?=
- =?utf-8?B?Yy92WFVIVjZvaUZ1L3lyWHhlVUFSSEp4SUN4M1ZFcDNRZUp2QTlPd1Flc0w0?=
- =?utf-8?B?eFJvOWZraXJvQVppMHJDTFZzOGtFL0RqL0s1bllyZUFzVTBLbkIxTDZ3cmVZ?=
- =?utf-8?B?Wk80cisremJjUVZ5M3VIWVJ4b0s4WHdvZVNRaHVPZnp5czhsSW9TeEhGdmEx?=
- =?utf-8?B?cHpnMlhuWmJTRTl5MzJDcU5yS0JZV0F0dmYzQ3ZFcjROZWxlcGJQLzhPSnIw?=
- =?utf-8?B?a2JMOFVKUmdLaDdpb1lrakVEL3ZudmVWd1ZkeXFPTHowQ2ZvckhyOVM3MW9q?=
- =?utf-8?B?NW9ZNllJS0NEcnRlSHA3dERwd2NMZmdsbE5NaDhPc0xrR1R1ejRiQ1ZoZ3hD?=
- =?utf-8?B?SDUra1FtYUwvK2hxM0dCeWhPNG5WeVFKUkczcTEwRkFPR0dLcVZJL2ZJV3Bo?=
- =?utf-8?B?dUIzWGp2MWpUbnB0NXRUU0I2RllhUEx1WElCKzZzcDZjNWZuY09ENW5YUVhX?=
- =?utf-8?B?WTBOeFNFc0lEb3c0QmkvWjJ1KzRtTUxoemZrTTFoUUFXWi9SNEF4d3F0Ympj?=
- =?utf-8?B?SGdVdklhYmx1ZUg4bW8wNVZoRjhzc1VPVERreVlVS1d0aEwxS0ZYZy8wZ0ho?=
- =?utf-8?B?bS9yb090cTQ3Z2xmY3NPb1NRcU1sNGpYTGVCWC84Q3N6SzlHRVhhZUZPNk1a?=
- =?utf-8?B?bzZNdElST2piSm9NbEsrMGtVUFRzSk9rNnUxTFZ6Nlpqd00zRXpWZXlSTmxy?=
- =?utf-8?B?Sm1sRkJjN1MvZ0JQZks1ZWZKTy9TTUVFdkJEbjBVZnZjSEFNOFh3N0tMUlJl?=
- =?utf-8?B?d05OcUFuQ2JNWk5KRzQzZmtxcmFyK0grRnFzeU1DWk40aEFPMkw5ZG50L2Zy?=
- =?utf-8?Q?5yNvNyQAJ9oT9zN1Ng?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?aEtaTTBBcWpEbXVpK2dyc2hlbVdrVk1UbE0vLzBSWUh4VHhGanYyajd5bFhh?=
+ =?utf-8?B?NW9EZHNYTUtITW9SREVEazd0Vk9uamN5THNMODlnc0d3SENPMTRRS2xCV2sv?=
+ =?utf-8?B?OUlmS3F5Ym1kUDJEaU80MmN3eGp5OWZIUnc5Kzh4Qm5sSmtVc0xyWDZhYlhN?=
+ =?utf-8?B?SGFBOC9WdnNUNHNNWmw1SjRaZkdYN1hPVmlBT2p4MHJYOWFKSnBRTnRUb3cr?=
+ =?utf-8?B?M0RvbnNQOGZIWjMvNEpYNVdPeWxMNkp1dHJGRmo2azF6WjhHMTE4cWVWZDlF?=
+ =?utf-8?B?a3I4aGpsM0t2THU2TGViNGdFZ0JOT3JmUXNtcnRtZ0poTTk5ZUtoYW1mZVA1?=
+ =?utf-8?B?cHRyQWxHYm1HUjY1a1JDSWxwSmZ2U2FFYzVIejFid1ZnL3FraG11WEpmZkRY?=
+ =?utf-8?B?djVYTWIyNmhqMjM4dDJIYzJtZzE0UWtUc1FteVc4SG1vOS9BZm5adHFJQ2RE?=
+ =?utf-8?B?QXBPMmJCVTNldnFycU1QWGV5alAxOEoyS1B0T2F3dStkeFhydEJmODQrci9M?=
+ =?utf-8?B?dnQ2K1Q2RDJKRVpNQXp6dVZGemdZV0loZUw4QjhReTZ5SHYwQXYyN0dZZXRP?=
+ =?utf-8?B?cHFYNHg3L283ZThXc01OQytFYWdIN3gyLzFNeWdZQk1tVWxQcGNhclZzWXl3?=
+ =?utf-8?B?VDRLWTZaakZ2M0xXMElsUEVQWW9VblpWcWhXU1F5MC9FbFNRZ3RucnVSUnNH?=
+ =?utf-8?B?Y29IZ1BEQnk1akIrOHgzbUltREhCOG83OXcxVWRERGNCYXlNNjZxNTZCRXFR?=
+ =?utf-8?B?TWxBY0t0WGI1SGgyS1kwSjRqVGFEeTJnSFprWW1Yb0V6aUNvRlFBWU5ONU5O?=
+ =?utf-8?B?SUkxMUhDWUhZcFJJUnFyQ3hrTkhWalRxTm5rMmNoeDJLQ0RPZGhzYnBSY0E4?=
+ =?utf-8?B?VkZxdVBNTFRkcVlPSThuNUFWWmxYVndZRGVPcWR3dnhtWGtGUWNWNWM5Y0Fs?=
+ =?utf-8?B?eG82ZVIxODNPeUhRYm1acTRVMXFEcElha3dwV25DbGtHdFVQaEJLQ3A1WEhJ?=
+ =?utf-8?B?QUw5Q3JFeWZxTmU2ZytGN0hsbk1WNEdMT3VkYUpyOTl3Yk5qK3NJTjdwSXVV?=
+ =?utf-8?B?Qmo1Zm1IWm1ZbGFwUnlWR1B3Y1BMMnZPSE5Ldk9qNGVjSmRhamsrdEdzVGpZ?=
+ =?utf-8?B?VWxlblJuV3U4TnloL3drb3EyeDVCYUxBcjhTVEJhZGJjem4yQS9lUUVteUJU?=
+ =?utf-8?B?MnY2amNjRnB3Y1ZHNWlpVElpdVFUQ3JzZ2hQaWJ4bndZaEtxNHF3cUxXRk9t?=
+ =?utf-8?B?d0pMZUwwQTFhTXRTdlk1WnFlaHVXellTRFIrSTZHNWtuTEE1VkF6emFBZS91?=
+ =?utf-8?B?UFpGSWxSVW45WGJBV0ZPZXA4U1ZlQi95cE4rSnZpWE1MaWZ6dGdsbU9DdDFu?=
+ =?utf-8?B?VVRBNWtzanBuNVdKazJnL090ZjJrOWQ2U0RGOEN4QUY4NnJkSGJ6ZE0ycmlr?=
+ =?utf-8?B?SVh5UEh5eXNBUXNhYS9iZnFKRVdlOEViVkpYTXYweDRwSlNSSTZLaGNwRVZB?=
+ =?utf-8?B?c0VZT29IaUhxck95SElaU01jRTRia1RyMlNoSWtoRVlpUzdjQU04NkxGTTJR?=
+ =?utf-8?B?UklqTXdyQytXZWtyT3ZqMUIveFk1aWRYdUk3S1JBOHdsWmVVVHBlWklENFAy?=
+ =?utf-8?B?dXlnaWhkVldKczAreEtDOUlDVk12aTR4eGZuWUZLdnZvRC9RczFYRXRNY055?=
+ =?utf-8?B?cGJvUVNtMFE5Y1ZVbjZ0NUI0TGdvdGNrYlBiQk1ydlFxWTAvVWRKZjBVcm50?=
+ =?utf-8?B?Mmlqa0NjMDhzZU5PMEZmNy9mTDQ0QnM2dmdkM0V6ZnZpZ3YvRXNiUS9WT0Uy?=
+ =?utf-8?B?VG05dThXN0MweXR6QkhvVXh0dXJiSTlHYUE3dEl5TDljRHh3U3JrR0xzaTkx?=
+ =?utf-8?B?N1FKTlllVG1Hc3JKZWxMcWp5aDgzS1lDQkFQeGlKVkd3QVl3YzkrMXg1dFcz?=
+ =?utf-8?B?S3dvL2dENktCSGdvR1RJMCsxTENVRlhWRGxSaVQycGs2OVUxL00vOVQ3K29C?=
+ =?utf-8?B?Qm5UNlFPbU5iOFNIaUtRbjRxNjJGVXRYbmdyUkY1RG9MUDkvekNyUHR4M09R?=
+ =?utf-8?B?Z1krOVI1L1AyVU5aeFRqVng1aDZWcGhoQTlranFUWU1IWWdxSjh5T0EvaVNp?=
+ =?utf-8?B?T3huOUtCa0tiN1lZbk1Nbk9rZ08xSFpnRzh2M0NheTdabGpKV0hDZGhYcWxr?=
+ =?utf-8?B?a2VFeEEzUUNEa3RXQ0ZRdTg5bVovK0Q3c3pNT3hLOEo4RjROS2F6T2FEQmdk?=
+ =?utf-8?B?OGNKWXpERWtEbVJGYzVVVnk5QnpXcnZ1c2trd3I3RC9kR2JVVGZ0REwxa3Jn?=
+ =?utf-8?Q?MQ1UWfDnjVxNxQmisw?=
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: ebd460a3-5c6c-4898-fa94-08df5f715d25
+X-MS-Exchange-CrossTenant-Network-Message-Id: bbd2af41-3aaa-4dce-d3ae-08df5f7ab733
 X-MS-Exchange-CrossTenant-AuthSource: DM4PR12MB5167.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 14:47:41.0502 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 15:54:37.6862 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: q7v1NoiOvXlvYgIdzuq3ryZwwGZ6YyeiBlbJ4+cu7xFEDYDe50UXpwTu1VY75aDy
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB6437
+X-MS-Exchange-CrossTenant-UserPrincipalName: 5H/6hpqNHZTdwD3Ir7M6JBhzJhlxWYQdyz27PF5wW7rjUZInlIyMoS/wbJsV/o3N
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS4PR12MB9681
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -137,7 +136,7 @@ X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---------------578VNpTmfYrKbw0xWVHSTAKC
+--------------igQ9ajlUt00xtcyBKXlAG60x
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
@@ -146,710 +145,368 @@ Content-Transfer-Encoding: 8bit
 On 2026-12-18 11:42, Xiaogang.Chen wrote:
 > From: Xiaogang Chen<xiaogang.chen@amd.com>
 >
-> HMM migrates a PMD-mapped THP as one compound folio when migrate_vma_setup()
-> is passed MIGRATE_VMA_SELECT_COMPOUND.
+> Extend kfd/svm functions to allocate HPAGE_PMD_SIZE based device memory by
+> buddy allocator, each drm_buddy_block is HPAGE_PMD_SIZE aligned; and to
+> allocate THP system ram by vma_alloc_folio.
 >
-> Without that flag at dst the collect path splits the source THP to 4K
-> pages. If split_folio() fails because of extra refs or pins, those pages
-> are skipped.
+> Introduce SVM_RANGE_DMA_THP flag that indicates dma map of THP. THP dma
+> addresss will use this flag.
 >
-> Set SELECT_COMPOUND for device-private ranges whose migrate window is
-> at least HPAGE_PMD_NR pages. RAM<->VRAM copy path follows
-> MIGRATE_PFN_COMPOUND in src[](HPAGE_PMD_ORDER folio, THP DMA) and use
-> regular page size path otherwise.
+> Add dev_pagemap_ops->folio_split callback that is called by folio_split when
+> core MM splits device memory folio.
 >
-> Coherent zone-device memory still uses regular page size during migration.
-This looks good to me overall. I have a few minor comments below, mostly 
-about naming and code simplification.
-
-The current implementation for handling both 2 MB and 4 KB pages looks 
-reasonable. As a follow-up, I think we could eliminate the additional 
-loop in svm_migrate_copy_pages() by tracking contiguous VRAM ranges 
-while preparing the migration entries in the callers. This could 
-simplify the copy path and reduce the overhead of walking the page 
-arrays multiple times.
-
-
+> Reset compound folio of device memory after it got released from core HMM.
+> So, TTM can reuse this VRAM as 4K pages on next range.
+Please remove this paragraph since the corresponding reset function has 
+been removed.
+>
+> These are preparations for following support for (THP) migration of zone
+> device-private memory, no function change.
 >
 > Signed-off-by: Xiaogang Chen<xiaogang.chen@amd.com>
 > ---
->   drivers/gpu/drm/amd/amdkfd/kfd_migrate.c | 502 +++++++++++++++--------
->   1 file changed, 329 insertions(+), 173 deletions(-)
+>   drivers/gpu/drm/amd/amdkfd/kfd_migrate.c | 90 +++++++++++++++++++++---
+>   drivers/gpu/drm/amd/amdkfd/kfd_svm.c     | 43 +++++++++--
+>   drivers/gpu/drm/amd/amdkfd/kfd_svm.h     |  5 ++
+>   3 files changed, 120 insertions(+), 18 deletions(-)
 >
 > diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_migrate.c b/drivers/gpu/drm/amd/amdkfd/kfd_migrate.c
-> index bc4c74651129..6b2ee46dc6e3 100644
+> index 18652ecc0eb9..09e5eba94ed2 100644
 > --- a/drivers/gpu/drm/amd/amdkfd/kfd_migrate.c
 > +++ b/drivers/gpu/drm/amd/amdkfd/kfd_migrate.c
-> @@ -235,17 +235,6 @@ svm_migrate_get_vram_page(struct svm_range *prange, unsigned long pfn,
->   	svm_range_bo_ref(prange->svm_bo);
+> @@ -219,16 +219,23 @@ svm_migrate_addr_to_pfn(struct amdgpu_device *adev, unsigned long addr)
 >   }
 >   
-> -
-> -static void
-> -svm_migrate_put_vram_page(struct amdgpu_device *adev, unsigned long addr)
-> -{
-> -	struct page *page;
-> -
-> -	page = pfn_to_page(svm_migrate_addr_to_pfn(adev, addr));
-> -	unlock_page(page);
-> -	put_page(page);
-> -}
-> -
->   static unsigned long
->   svm_migrate_addr(struct amdgpu_device *adev, struct page *page)
+>   static void
+> -svm_migrate_get_vram_page(struct svm_range *prange, unsigned long pfn)
+> +svm_migrate_get_vram_page(struct svm_range *prange, unsigned long pfn,
+> +			   int order, struct dev_pagemap *pgmap)
 >   {
-> @@ -320,6 +309,117 @@ static unsigned long svm_migrate_successful_pages(struct migrate_vma *migrate)
+> -	struct page *page;
+> +	struct page *page = pfn_to_page(pfn);
+>   
+> -	page = pfn_to_page(pfn);
+> -	svm_range_bo_ref(prange->svm_bo);
+> +	/* Init this pfn, not page_folio() — that follows
+> +	 * a leftover tail to the old head.
+> +	 */
+> +	zone_device_folio_init((struct folio *)page, pgmap, order);
+Please add a blank line after zone_device_folio_init() for readability.
+> +	/* folio_set_zone_device_data restricts to device private folio
+> +	 * set page->zone_device_data directly
+> +	 */
+>   	page->zone_device_data = prange->svm_bo;
+> -	zone_device_page_init(page, page_pgmap(page), 0);
+> +	svm_range_bo_ref(prange->svm_bo);
+>   }
+>   
+> +
+>   static void
+>   svm_migrate_put_vram_page(struct amdgpu_device *adev, unsigned long addr)
+>   {
+> @@ -249,11 +256,45 @@ svm_migrate_addr(struct amdgpu_device *adev, struct page *page)
+>   }
+>   
+>   static struct page *
+> -svm_migrate_get_sys_page(struct vm_area_struct *vma, unsigned long addr)
+> +svm_migrate_get_sys_page(struct vm_area_struct *vma, unsigned long addr,
+> +			  unsigned long order)
+>   {
+>   	struct page *page;
+>   
+> -	page = alloc_page_vma(GFP_HIGHUSER, vma, addr);
+> +	if (order) {
+> +#ifdef CONFIG_TRANSPARENT_HUGEPAGE
+A nonzero order is only passed when thp_migration_supported() returns 
+true, which already implies that CONFIG_TRANSPARENT_HUGEPAGE is enabled. 
+In kernel config:
+
+               select ARCH_ENABLE_THP_MIGRATION if X86_64 && 
+TRANSPARENT_HUGEPAGE
+
+so thp_migration_supported() means CONFIG_TRANSPARENT_HUGEPAGE is 
+enabled too, please remove it
+
+> +		struct folio *folio;
+> +		gfp_t gfp;
+> +
+> +		/*
+> +		 * Honour MADV_NOHUGEPAGE and prctl(PR_SET_THP_DISABLE). The
+> +		 * sysfs THP policy (thp_vma_allowable_orders()) and
+> +		 * vma_thp_gfp_mask() are not exported to modules.
+> +		 */
+> +		if (vma_thp_disabled(vma, vma->vm_flags, false))
+> +			return NULL;
+> +
+I haven't seen applications explicitly setting MADV_NOHUGEPAGE for SVM 
+allocations, but it makes sense to keep this check to respect the 
+application's THP policy. Guard vma_thp_disabled with macro to avoid 
+compile issue:
+
+#ifdef CONFIG_TRANSPARENT_HUGEPAGE
+     if (vma_thp_disabled(vma, vma->vm_flags, false))
+         return NULL;
+#endif
+> +		/*
+> +		 * Used by every VRAM to RAM migration (CPU/GPU fault,
+> +		 * prefetch, TTM eviction), and the caller falls back to 4K
+> +		 * pages on failure. Fail fast like the default "madvise"
+> +		 * defrag policy: no direct reclaim or compaction unless the
+> +		 * VMA asked for huge pages. Eviction in particular runs under
+> +		 * memory pressure, where compaction stalls are most costly.
+> +		 */
+> +		gfp = GFP_TRANSHUGE_LIGHT;
+> +		if (vma->vm_flags & VM_HUGEPAGE)
+> +			gfp |= __GFP_DIRECT_RECLAIM;
+> +
+I agree with using GFP_TRANSHUGE_LIGHT instead of GFP_HIGHUSER for 2 MB 
+page allocations. GFP_HIGHUSER does not include __GFP_NOWARN, so 
+high-order allocation failures may generate unnecessary kernel warning 
+backtraces. It also enables reclaim, which may introduce additional 
+allocation latency and page migration.
+
+However, I am concerned about adding __GFP_DIRECT_RECLAIM when 
+VM_HUGEPAGE is set.
+
+The Thunk already calls madvise(..., MADV_HUGEPAGE) for SVM allocations 
+of 2 MB or larger in relevant allocation paths, so this condition may be 
+true for most large SVM allocations.
+
+Under memory fragmentation, __GFP_DIRECT_RECLAIM can trigger direct 
+compaction, which may migrate other system pages belonging to GPU-mapped 
+SVM ranges. This can trigger MMU notifier invalidations and additional 
+KFD queue evictions, potentially impacting application performance.
+
+We have previously recommended disabling THP defrag through sysfs when 
+THP-related page migration causes performance regressions. Explicitly 
+enabling direct reclaim here would allow synchronous compaction 
+regardless of the system THP defrag policy.
+
+Since we already support falling back to 4 KB pages, would it be better 
+to use GFP_TRANSHUGE_LIGHT only and avoid direct reclaim and compaction 
+for high-order allocations?
+
+> +		folio = vma_alloc_folio(gfp, order, vma, addr);
+> +		page = folio ? folio_page(folio, 0) : NULL;
+> +#else
+> +		return NULL;
+> +#endif
+> +	} else {
+> +		page = alloc_page_vma(GFP_HIGHUSER, vma, addr);
+> +	}
+> +
+>   	if (page)
+>   		lock_page(page);
+>   
+> @@ -267,8 +308,14 @@ static unsigned long svm_migrate_successful_pages(struct migrate_vma *migrate)
+>   
+>   	for (i = 0; i < migrate->npages; i++) {
+>   		if (migrate->dst[i] & MIGRATE_PFN_VALID &&
+> -		    migrate->src[i] & MIGRATE_PFN_MIGRATE)
+> -			mpages++;
+> +		    migrate->src[i] & MIGRATE_PFN_MIGRATE) {
+> +
+> +			if (thp_migration_supported() &&
+> +			    migrate->dst[i] & MIGRATE_PFN_COMPOUND)
+> +				mpages += SVM_PMD_NR;
+> +			else
+> +				mpages++;
+> +		}
+>   	}
 >   	return mpages;
 >   }
->   
-> +/* Unlock and release the destination pages published in slots [start, end). */
-> +static void
-> +svm_migrate_put_dst_pages(struct migrate_vma *migrate, u64 start, u64 end)
-> +{
-> +	u64 i;
-> +
-> +	for (i = start; i < end; i++) {
-> +		struct page *page = migrate_pfn_to_page(migrate->dst[i]);
-> +
-> +		if (!page)
-> +			continue;
-> +
-> +		unlock_page(page);
-> +		put_page(page);
-> +		migrate->dst[i] = 0;
-> +	}
-> +}
-> +
-> +/*
-> + * DMA map @nr physically contiguous system pages starting at @page, and fill
-> + * one address per page in @addr as svm_migrate_copy_pages() needs. After the
-> + * copy of a THP, call svm_migrate_dma_mark_thp().
-> + */
-> +static int
-> +svm_migrate_dma_map(struct device *dev, struct page *page, dma_addr_t *addr,
-> +		    u64 nr)
-> +{
-> +	u64 l;
-u64 i;
-
-i and j are conventional indices for single and nested loops. Although 
-the kernel coding style does not explicitly prohibit lowercase l, it can 
-easily be confused with the digit 1. I would prefer using i here.
-
-> +	int r;
-> +
-> +	addr[0] = dma_map_page(dev, page, 0, nr << PAGE_SHIFT, DMA_BIDIRECTIONAL);
-> +	r = dma_mapping_error(dev, addr[0]);
-> +	if (r) {
-> +		dev_err(dev, "%s: fail %d dma_map_page\n", __func__, r);
-> +		addr[0] = 0;
-> +		return r;
-> +	}
-> +
-> +	for (l = 1; l < nr; l++)
-> +		addr[l] = addr[0] + (l << PAGE_SHIFT);
-> +
-> +	return 0;
-> +}
-> +
-> +/*
-> + * A THP has a single DMA mapping. Mark the head address and clear the tails,
-> + * so svm_range_dma_unmap_dev() unmaps it once with the right size.
-> + */
-> +static void svm_migrate_dma_mark_thp(dma_addr_t *addr)
-> +{
-> +	addr[0] |= SVM_RANGE_DMA_THP;
-> +	memset(addr + 1, 0, (SVM_PMD_NR - 1) * sizeof(*addr));
-> +}
-> +
-> +/*
-> + * Copy slots [start, end) between system pages @sys and VRAM pages @vram.
-> + * Slots without a system DMA address have nothing to copy. SDMA needs
-> + * contiguous VRAM, so each contiguous VRAM run is copied separately.
-> + */
-> +static int
-> +svm_migrate_copy_pages(struct amdgpu_device *adev, dma_addr_t *sys, u64 *vram,
-> +		       u64 start, u64 end, enum MIGRATION_COPY_DIR direction,
-> +		       struct dma_fence **mfence)
-> +{
-> +	u64 i, nr;
-> +	int r;
-> +
-> +	for (i = start; i < end; i += nr) {
-> +		nr = 1;
-> +		if (!sys[i])
-> +			continue;
-> +
-> +		while (i + nr < end && sys[i + nr] &&
-> +		       vram[i + nr] == vram[i + nr - 1] + PAGE_SIZE)
-> +			nr++;
-> +
-> +		r = svm_migrate_copy_memory_gart(adev, sys + i, vram + i, nr,
-> +						 direction, mfence);
-> +		if (r)
-> +			return r;
-> +	}
-> +
-> +	return 0;
-> +}
-> +
-> +/*
-> + * A reused svm_bo VRAM page may still be held by someone else, ex:
-> + * (do_swap_page -> svm_migrate_to_ram). Migrating to VRAM re-initializes
-> + * the page and resets its refcount, so the other's put_page() would
-> + * free it mid-migration. Report whether any of the @nr VRAM pages in @vram
-> + * is still referenced.
-> + *
-> + * Check the folio, not the page: a tail page of a live device THP always
-> + * has a zero refcount while its folio is held.
-> + */
-> +static bool
-> +svm_migrate_vram_busy(struct amdgpu_device *adev, const u64 *vram, u64 nr)
-> +{
-> +	u64 l;
-same here, use u64 i;
-> +
-> +	for (l = 0; l < nr; l++) {
-> +		struct page *page;
-> +
-> +		page = pfn_to_page(svm_migrate_addr_to_pfn(adev, vram[l]));
-> +		if (folio_ref_count(page_folio(page)))
-> +			return true;
-> +	}
-> +
-> +	return false;
-> +}
-> +
->   static int
->   svm_migrate_copy_to_vram(struct kfd_node *node, struct svm_range *prange,
->   			 struct migrate_vma *migrate, struct dma_fence **mfence,
-> @@ -328,117 +428,137 @@ svm_migrate_copy_to_vram(struct kfd_node *node, struct svm_range *prange,
+> @@ -280,6 +327,7 @@ svm_migrate_copy_to_vram(struct kfd_node *node, struct svm_range *prange,
+>   {
 >   	u64 npages = migrate->npages;
 >   	struct amdgpu_device *adev = node->adev;
->   	struct dev_pagemap *pgmap = &adev->kfd.pgmap;
-> -	struct device *dev = adev->dev;
+> +	struct dev_pagemap *pgmap = &adev->kfd.pgmap;
+>   	struct device *dev = adev->dev;
 >   	struct amdgpu_res_cursor cursor;
-> +	dma_addr_t *src = scratch;
-> +	u64 *dst = (u64 *)(scratch + npages);
 >   	u64 mpages = 0;
-> -	dma_addr_t *src;
-> -	u64 *dst;
-> -	u64 i, j;
-> +	u64 i, l, nr;
-Use u64 i, j, nr; here.
-> +	u64 copied = 0;		/* slots below this are already copied */
->   	int r = 0;
->   
->   	pr_debug("svms 0x%p [0x%lx 0x%lx 0x%llx]\n", prange->svms, prange->start,
->   		 prange->last, ttm_res_offset);
->   
-> -	src = scratch;
-> -	dst = (u64 *)(scratch + npages);
-> -
->   	amdgpu_res_first(prange->ttm_res, ttm_res_offset,
->   			 npages << PAGE_SHIFT, &cursor);
-> -	for (i = j = 0; (i < npages) && (mpages < migrate->cpages); i++) {
-> +
-> +	/* cpages counts a compound entry once, and so does mpages */
-> +	for (i = 0; i < npages && mpages < migrate->cpages; i += nr) {
->   		struct page *spage = migrate_pfn_to_page(migrate->src[i]);
-> +		unsigned long pfn = svm_migrate_addr_to_pfn(adev, cursor.start);
-> +		bool thp_dst;
-> +
-> +		/*
-> +		 * Each iteration handles one entry of nr pages. An entry with
-> +		 * MIGRATE_PFN_COMPOUND is a 2MB system THP, or an empty 2MB
-> +		 * aligned range (no source page), and covers
-> +		 * SVM_PMD_NR slots. Any other entry is one page.
-> +		 */
-> +		nr = (thp_migration_supported() &&
-> +		     (migrate->src[i] & MIGRATE_PFN_COMPOUND)) ?
-> +		     SVM_PMD_NR : 1;
-> +
-> +		/* HMM collects a compound entry only for a PMD inside the window */
-> +		if (WARN_ON_ONCE(i + nr > npages)) {
-> +			r = -EINVAL;
-> +			goto out;
-> +		}
-> +
-> +		/*
-> +		 * A device THP needs a PMD aligned pfn and SVM_PMD_NR
-> +		 * pages inside the current VRAM block. Otherwise the driver
-> +		 * fills every dst slot with a 4K page, and HMM splits the
-> +		 * compound source.
-> +		 */
-> +		thp_dst = nr > 1 &&
-> +			  cursor.size >= PMD_SIZE &&
-> +			  IS_ALIGNED(pfn, SVM_PMD_NR);
-> +
-> +		/*
-> +		 * Every slot gets its own VRAM page, even if it is not
-> +		 * migrated. amdgpu_res_next() moves to the next VRAM block
-> +		 * when needed, so nr pages may cross blocks without extra
-> +		 * checks.
-> +		 */
-> +		for (l = 0; l < nr; l++) {
-> +			dst[i + l] = cursor.start;
-> +			amdgpu_res_next(&cursor, PAGE_SIZE);
-> +		}
-> +
-> +		/*
-> +		 * Skip the entry, leaving migrate->dst[i] empty so that
-> +		 * migrate_vma_pages() leaves it where it is, if HMM cannot
-> +		 * migrate it (e.g. the page is pinned or already in device
-> +		 * memory) or if any of its VRAM pages is busy. A compound
-> +		 * entry is all or nothing, see below.
-> +		 */
-> +		if (!(migrate->src[i] & MIGRATE_PFN_MIGRATE) ||
-> +		    svm_migrate_vram_busy(adev, dst + i, nr))
-> +			continue;
->   
-> -		if (migrate->src[i] & MIGRATE_PFN_MIGRATE) {
-> -			dst[i] = cursor.start + (j << PAGE_SHIFT);
-> -			migrate->dst[i] = svm_migrate_addr_to_pfn(adev, dst[i]);
-> +		if (thp_dst) {
-> +			/* All SVM_PMD_NR pages are in the current VRAM block */
-> +			svm_migrate_get_vram_page(prange, pfn, PMD_ORDER, pgmap);
-> +			migrate->dst[i] = migrate_pfn(pfn) | MIGRATE_PFN_COMPOUND;
-> +		} else {
->   			/*
-> -			 * A reused svm_bo page may still be held by a CPU fault.
-> -			 * Reinitializing it would free it under this migration,
-> -			 * so leave this page in system memory.
-> +			 * No device THP: fall back to 4K pages. If the source
-> +			 * is compound, migrate_vma_pages() splits it and then
-> +			 * reads every tail dst slot without a NULL check, so
-> +			 * fill all of them.
->   			 */
-> -			if (page_ref_count(pfn_to_page(migrate->dst[i]))) {
-> -				dst[i] = 0;
-> -				migrate->dst[i] = 0;
-> -				spage = NULL;
-> -			} else {
-> -				svm_migrate_get_vram_page(prange, migrate->dst[i], 0, pgmap);
-> -				migrate->dst[i] = migrate_pfn(migrate->dst[i]);
-> -				mpages++;
-> +			for (l = 0; l < nr; l++) {
-> +				pfn = svm_migrate_addr_to_pfn(adev, dst[i + l]);
-> +				svm_migrate_get_vram_page(prange, pfn, 0, pgmap);
-> +				migrate->dst[i + l] = migrate_pfn(pfn);
+> @@ -312,7 +360,7 @@ svm_migrate_copy_to_vram(struct kfd_node *node, struct svm_range *prange,
+>   				migrate->dst[i] = 0;
+>   				spage = NULL;
+>   			} else {
+> -				svm_migrate_get_vram_page(prange, migrate->dst[i]);
+> +				svm_migrate_get_vram_page(prange, migrate->dst[i], 0, pgmap);
+>   				migrate->dst[i] = migrate_pfn(migrate->dst[i]);
+>   				mpages++;
 >   			}
->   		}
-> -		if (spage && !is_zone_device_page(spage)) {
-> -			src[i] = dma_map_page(dev, spage, 0, PAGE_SIZE,
-> -					      DMA_BIDIRECTIONAL);
-> -			r = dma_mapping_error(dev, src[i]);
-> -			if (r) {
-> -				src[i] = 0;
-> -				dev_err(dev, "%s: fail %d dma_map_page\n",
-> -					__func__, r);
-> -				goto out_free_vram_pages;
-> -			}
-> -		} else {
-> -			if (j) {
-> -				r = svm_migrate_copy_memory_gart(
-> -						adev, src + i - j,
-> -						dst + i - j, j,
-> -						FROM_RAM_TO_VRAM,
-> -						mfence);
-> -				if (r)
-> -					goto out_free_vram_pages;
-> -				amdgpu_res_next(&cursor, (j + 1) << PAGE_SHIFT);
-> -				j = 0;
-> -			} else {
-> -				amdgpu_res_next(&cursor, PAGE_SIZE);
-> -			}
-> +
-> +		/*
-> +		 * mpages counts entries, like cpages: a compound entry counts
-> +		 * once, whether it becomes a device THP or 4K pages.
-> +		 */
-> +		mpages++;
-> +
-> +		/*
-> +		 * A hole has no data to copy, but its VRAM page in
-> +		 * migrate->dst is still mapped by migrate_vma_pages().
-> +		 */
-> +		if (!spage)
->   			continue;
-> -		}
->   
-> -		pr_debug_ratelimited("dma mapping src to 0x%llx, pfn 0x%lx\n",
-> -				     src[i] >> PAGE_SHIFT, page_to_pfn(spage));
-> +		r = svm_migrate_dma_map(adev->dev, spage, src + i, nr);
-> +		if (r)
-> +			goto out;
-> +
-> +		pr_debug_ratelimited("dma mapping %lld pages, src to 0x%llx, pfn 0x%lx\n",
-> +				     nr, src[i] >> PAGE_SHIFT, page_to_pfn(spage));
->   
-> -		/* accumulated j + 1 pages reach end of current drm_buddy_block */
-> -		if (j + 1 >= (cursor.size >> PAGE_SHIFT)) {
-> -			r = svm_migrate_copy_memory_gart(adev, src + i - j,
-> -							 dst + i - j, j + 1,
-> -							 FROM_RAM_TO_VRAM,
-> -							 mfence);
-> +		/* Copy 4K pages in batches, and a THP right away */
-> +		if (i + nr - copied >= SVM_PMD_NR) {
-> +			r = svm_migrate_copy_pages(adev, src, dst, copied, i + nr,
-> +						   FROM_RAM_TO_VRAM, mfence);
-> +			if (thp_migration_supported() && nr > 1)
-> +				svm_migrate_dma_mark_thp(src + i);
->   			if (r)
-> -				goto out_free_vram_pages;
-> -			amdgpu_res_next(&cursor, (j + 1) * PAGE_SIZE);
-> -			j = 0;
-> -		} else {
-> -			j++;
-> +				goto out;
-> +			copied = i + nr;
->   		}
->   	}
->   
-> -	if (j > 0)
-> -		r = svm_migrate_copy_memory_gart(adev, src + i - j, dst + i - j, j,
-> -					 FROM_RAM_TO_VRAM, mfence);
-> +	/* Only 4K pages can be left here; a THP is copied in the loop */
-> +	r = svm_migrate_copy_pages(adev, src, dst, copied, i, FROM_RAM_TO_VRAM,
-> +				   mfence);
->   
-> -out_free_vram_pages:
-> +out:
->   	if (r) {
->   		pr_debug("failed %d to copy memory to vram\n", r);
-> -		for (i = 0; i < npages && mpages; i++) {
-> -			if (!dst[i])
-> -				continue;
-> -			svm_migrate_put_vram_page(adev, dst[i]);
-> -			migrate->dst[i] = 0;
-> -			mpages--;
-> -		}
-> +		svm_migrate_put_dst_pages(migrate, 0, npages);
->   	}
->   
->   #ifdef DEBUG_FORCE_MIXED_DOMAINS
-> -	for (i = 0, j = 0; i < npages; i += 4, j++) {
-> -		if (j & 1)
-> -			continue;
-> -		svm_migrate_put_vram_page(adev, dst[i]);
-> -		migrate->dst[i] = 0;
-> -		svm_migrate_put_vram_page(adev, dst[i + 1]);
-> -		migrate->dst[i + 1] = 0;
-> -		svm_migrate_put_vram_page(adev, dst[i + 2]);
-> -		migrate->dst[i + 2] = 0;
-> -		svm_migrate_put_vram_page(adev, dst[i + 3]);
-> -		migrate->dst[i + 3] = 0;
-> -	}
-> +	for (i = 0; i < npages; i += 8)
-> +		svm_migrate_put_dst_pages(migrate, i, min(i + 4, npages));
->   #endif
->   
->   	return r;
-> @@ -495,6 +615,7 @@ svm_migrate_vma_to_vram(struct kfd_node *node, struct svm_range *prange,
->   	struct kfd_process_device *pdd;
->   	struct dma_fence *mfence = NULL;
->   	struct migrate_vma migrate = { 0 };
-> +	bool is_private_device = false;
->   	unsigned long cpages = 0;
->   	unsigned long mpages = 0;
->   	dma_addr_t *scratch;
-> @@ -507,11 +628,18 @@ svm_migrate_vma_to_vram(struct kfd_node *node, struct svm_range *prange,
->   	if (svm_range_window_resident(node, prange, start, end))
->   		return 0;
->   
-> +	is_private_device = svm_is_private_zone(adev);
-> +
->   	memset(&migrate, 0, sizeof(migrate));
->   	migrate.vma = vma;
->   	migrate.start = start;
->   	migrate.end = end;
->   	migrate.flags = MIGRATE_VMA_SELECT_SYSTEM;
-> +
-> +	if (thp_migration_supported() && is_private_device &&
-> +	    ((end - start) >> PAGE_SHIFT) >= SVM_PMD_NR)
-> +		migrate.flags = migrate.flags | MIGRATE_VMA_SELECT_COMPOUND;
-> +
-
-How about introducing a common helper for the compound migration 
-eligibility checks? We can reuse it in both svm_migrate_vma_to_vram() 
-and svm_migrate_vma_to_ram().
-
-
-static bool svm_migrate_thp_supported(struct amdgpu_device *adev, u64 
-npages)
-{
-     return thp_migration_supported() &&
-            adev->kfd.pgmap.type == MEMORY_DEVICE_PRIVATE &&
-            npages >= SVM_PMD_NR;
-}
-
-Then simply use:
-
-     if (svm_migrate_thp_supported(adev, npages))
-         migrate.flags |= MIGRATE_VMA_SELECT_COMPOUND;
-
-With the GPU page table walk removed as suggested in my previous review, 
-we can also drop svm_is_private_zone() and its stub.
-
->   	migrate.pgmap_owner = SVM_ADEV_PGMAP_OWNER(adev);
->   
->   	buf = kvcalloc(npages,
-> @@ -685,95 +813,130 @@ static void svm_migrate_folio_free(struct folio *folio)
->   	}
+> @@ -625,6 +673,7 @@ svm_migrate_ram_to_vram(struct svm_range *prange, uint32_t best_loc,
+>   	return r < 0 ? r : 0;
 >   }
 >   
-> +/*
-> + * Allocate, DMA map and publish one system page of @order as the destination
-> + * of slot @idx. On error nothing is left behind for this slot.
-> + */
-> +static int
-> +svm_migrate_add_sys_page(struct device *dev, struct migrate_vma *migrate,
-> +			 dma_addr_t *dst, u64 idx, unsigned int order)
+> +/* folio can be compound folio or single page */
+>   static void svm_migrate_folio_free(struct folio *folio)
+>   {
+>   	struct page *page = &folio->page;
+> @@ -687,7 +736,7 @@ svm_migrate_copy_to_ram(struct amdgpu_device *adev, struct svm_range *prange,
+>   			j = 0;
+>   		}
+>   
+> -		dpage = svm_migrate_get_sys_page(migrate->vma, addr);
+> +		dpage = svm_migrate_get_sys_page(migrate->vma, addr, 0);
+>   		if (!dpage) {
+>   			pr_debug("failed get page svms 0x%p [0x%lx 0x%lx]\n",
+>   				 prange->svms, prange->start, prange->last);
+> @@ -1102,9 +1151,28 @@ static vm_fault_t svm_migrate_to_ram(struct vm_fault *vmf)
+>   	return r ? VM_FAULT_SIGBUS : 0;
+>   }
+>   
+> +static void svm_migrate_folio_split(struct folio *head, struct folio *tail)
 > +{
-> +	struct page *dpage;
-> +	int r;
+> +	struct svm_range_bo *svm_bo;
 > +
-> +	dpage = svm_migrate_get_sys_page(migrate->vma,
-> +					 migrate->start + (idx << PAGE_SHIFT),
-> +					 order);
-> +	if (!dpage)
-> +		return -ENOMEM;
+> +	if (tail == NULL)
+> +		return;
 > +
-> +	r = svm_migrate_dma_map(dev, dpage, dst + idx, 1ULL << order);
-> +	if (r) {
-> +		unlock_page(dpage);
-> +		put_page(dpage);
-> +		return r;
-> +	}
+> +	tail->pgmap = head->pgmap;
+> +	tail->mapping = head->mapping;
 > +
-> +	migrate->dst[idx] = migrate_pfn(page_to_pfn(dpage));
-> +	if (order)
-> +		migrate->dst[idx] |= MIGRATE_PFN_COMPOUND;
-> +
-> +	return 0;
+> +	/* folio_zone_device_data and folio_set_zone_device_data restrict
+> +	 * to device private folio, set values directly
+> +	 */
+> +	svm_bo = head->page.zone_device_data;
+> +	tail->page.zone_device_data = svm_bo;
+> +	svm_range_bo_ref(svm_bo);
 > +}
 > +
->   static int
->   svm_migrate_copy_to_ram(struct amdgpu_device *adev, struct svm_range *prange,
->   			struct migrate_vma *migrate, struct dma_fence **mfence,
->   			dma_addr_t *scratch, u64 npages)
->   {
+>   static const struct dev_pagemap_ops svm_migrate_pgmap_ops = {
+>   	.folio_free		= svm_migrate_folio_free,
+>   	.migrate_to_ram		= svm_migrate_to_ram,
+> +	.folio_split		= svm_migrate_folio_split,
+>   };
+>   
+>   /* Each VRAM page uses sizeof(struct page) on system memory */
+> diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_svm.c b/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
+> index fe4e33e06a6a..fc1ac33d6c4e 100644
+> --- a/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
+> +++ b/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
+> @@ -165,6 +165,7 @@ svm_range_dma_map_dev(struct amdgpu_device *adev, struct svm_range *prange,
+>   	dma_addr_t *addr = prange->dma_addr[gpuidx];
 >   	struct device *dev = adev->dev;
-> -	struct page *dpage = NULL;
-> -	dma_addr_t *dst;
-> -	u64 *src;
-> -
-> -	u64 i = 0, j;
-> -	u64 addr;
-> +	dma_addr_t *dst = scratch;
-> +	u64 *src = (u64 *)(scratch + npages);
-> +	u64 i, l, nr;
-u64 i, j, nr;
-> +	u64 copied = 0;		/* slots below this are already copied */
->   	int r = 0;
+>   	void *zone_device_data;
+> +	struct folio *folio;
+>   	struct page *page;
+>   	int i, r;
 >   
->   	pr_debug("svms 0x%p [0x%lx 0x%lx]\n", prange->svms, prange->start,
->   		 prange->last);
+> @@ -190,8 +191,9 @@ svm_range_dma_map_dev(struct amdgpu_device *adev, struct svm_range *prange,
+>   			dma_unmap_page(dev, addr[i], PAGE_SIZE, dir);
 >   
-> -	addr = migrate->start;
-> -
-> -	src = (u64 *)(scratch + npages);
-> -	dst = scratch;
-> +	for (i = 0; i < npages; i += nr) {
-> +		struct page *spage = migrate_pfn_to_page(migrate->src[i]);
-> +		bool thp_dst;
+>   		page = hmm_pfn_to_page(hmm_pfns[i]);
+> +		folio = page_folio(page);
+>   		if (zone_device_data && is_zone_device_page(page) &&
+> -		    page->zone_device_data == zone_device_data) {
+> +		    folio->page.zone_device_data == zone_device_data) {
+>   			struct amdgpu_device *bo_adev = prange->svm_bo->node->adev;
 >   
-> -	for (i = 0, j = 0; i < npages; i++, addr += PAGE_SIZE) {
-> -		struct page *spage;
-> +		/*
-> +		 * Each iteration handles one entry of nr pages. An entry with
-> +		 * MIGRATE_PFN_COMPOUND is a 2MB device THP, or an empty 2MB
-> +		 * aligned range (no source page), and covers
-> +		 * SVM_PMD_NR slots. Any other entry is one page.
-> +		 */
-> +		nr = (thp_migration_supported() &&
-> +		     (migrate->src[i] & MIGRATE_PFN_COMPOUND))
-> +		     ? SVM_PMD_NR : 1;
-> +
-> +		/* HMM collects a compound entry only for a PMD inside the window */
-> +		if (WARN_ON_ONCE(i + nr > npages)) {
-> +			r = -EINVAL;
-> +			goto out;
-> +		}
->   
-> -		spage = migrate_pfn_to_page(migrate->src[i]);
-> +		/*
-> +		 * No device page here (not collected by HMM, or a hole):
-> +		 * leave migrate->dst[i] empty so the address stays as it is.
-> +		 */
->   		if (!spage || !is_zone_device_page(spage)) {
->   			pr_debug("invalid page. Could be in CPU already svms 0x%p [0x%lx 0x%lx]\n",
->   				 prange->svms, prange->start, prange->last);
-> -			if (j) {
-> -				r = svm_migrate_copy_memory_gart(adev, dst + i - j,
-> -								 src + i - j, j,
-> -								 FROM_VRAM_TO_RAM,
-> -								 mfence);
-> -				if (r)
-> -					goto out_oom;
-> -				j = 0;
-> -			}
+>   			addr[i] = (hmm_pfns[i] << PAGE_SHIFT) +
+> @@ -267,7 +269,16 @@ void svm_range_dma_unmap_dev(struct device *dev, dma_addr_t *dma_addr,
+>   		if (!svm_is_valid_dma_mapping_addr(dev, dma_addr[i]))
 >   			continue;
->   		}
-> -		src[i] = svm_migrate_addr(adev, spage);
-> -		if (j > 0 && src[i] != src[i - 1] + PAGE_SIZE) {
-> -			r = svm_migrate_copy_memory_gart(adev, dst + i - j,
-> -							 src + i - j, j,
-> -							 FROM_VRAM_TO_RAM,
-> -							 mfence);
-> -			if (r)
-> -				goto out_oom;
-> -			j = 0;
-> -		}
-> -
-> -		dpage = svm_migrate_get_sys_page(migrate->vma, addr, 0);
-> -		if (!dpage) {
-> -			pr_debug("failed get page svms 0x%p [0x%lx 0x%lx]\n",
-> -				 prange->svms, prange->start, prange->last);
-> -			r = -ENOMEM;
-> -			goto out_oom;
-> -		}
->   
-> -		dst[i] = dma_map_page(dev, dpage, 0, PAGE_SIZE, DMA_BIDIRECTIONAL);
-> -		r = dma_mapping_error(dev, dst[i]);
-> -		if (r) {
-> -			dev_err(adev->dev, "%s: fail %d dma_map_page\n", __func__, r);
-> -			dst[i] = 0;
-> -			goto out_oom;
-> -		}
-> +		/*
-> +		 * A device folio is contiguous in VRAM: all SVM_PMD_NR
-> +		 * pages of a compound entry are in the same VRAM block.
-> +		 */
-> +		for (l = 0; l < nr; l++)
-> +			src[i + l] = svm_migrate_addr(adev, spage) + (l << PAGE_SHIFT);
->   
-> -		pr_debug_ratelimited("dma mapping dst to 0x%llx, pfn 0x%lx\n",
-> -				     dst[i] >> PAGE_SHIFT, page_to_pfn(dpage));
-> +		thp_dst = thp_migration_supported() && nr > 1 &&
-> +			  IS_ALIGNED(page_to_pfn(spage), SVM_PMD_NR) &&
-> +			  IS_ALIGNED(migrate->start + (i << PAGE_SHIFT),
-> +				     PMD_SIZE) &&
-> +			  !svm_migrate_add_sys_page(dev, migrate, dst, i,
-> +						    PMD_ORDER);
->   
-> -		migrate->dst[i] = migrate_pfn(page_to_pfn(dpage));
-> +		/*
-> +		 * Without a THP destination, use 4K pages. If the source is
-> +		 * compound, migrate_vma_pages() splits it and then reads every
-> +		 * tail dst slot without a NULL check, so fill all of them.
-> +		 */
-> +		for (l = 0; !thp_dst && l < nr; l++) {
-> +			r = svm_migrate_add_sys_page(dev, migrate, dst, i + l, 0);
-> +			if (r) {
-> +				pr_debug("failed %d get page svms 0x%p [0x%lx 0x%lx]\n",
-> +					 r, prange->svms, prange->start, prange->last);
-> +				goto out;
-> +			}
+>   		pr_debug_ratelimited("unmap 0x%llx\n", dma_addr[i] >> PAGE_SHIFT);
+> -		dma_unmap_page(dev, dma_addr[i], PAGE_SIZE, dir);
+> +
+> +		/* dma unmap of THP */
+> +		if (thp_migration_supported() && dma_addr[i] & SVM_RANGE_DMA_THP) {
+> +			dma_addr[i] &= ~SVM_RANGE_DMA_THP;
+> +			dma_unmap_page(dev, dma_addr[i], PAGE_SIZE*SVM_PMD_NR,
+> +				       DMA_BIDIRECTIONAL);
+Please use dir here for consistency with the regular page DMA unmap 
+path. Also, add spaces around the multiplication operator.
+
+dma_unmap_page(dev, dma_addr[i], PAGE_SIZE * SVM_PMD_NR, dir);
+
+> +		} else {
+> +			dma_unmap_page(dev, dma_addr[i], PAGE_SIZE, dir);
 > +		}
->   
-> -		dpage = NULL;
-> -		j++;
-> +		/* Copy 4K pages in batches, and a THP right away */
-> +		if (i + nr - copied >= SVM_PMD_NR) {
-> +			r = svm_migrate_copy_pages(adev, dst, src, copied, i + nr,
-> +						   FROM_VRAM_TO_RAM, mfence);
-> +			if (thp_dst)
-> +				svm_migrate_dma_mark_thp(dst + i);
-> +			if (r)
-> +				goto out;
-> +			copied = i + nr;
-> +		}
+> +
+>   		dma_addr[i] = 0;
+>   	}
+>   }
+> @@ -609,10 +620,20 @@ svm_range_vram_node_new(struct kfd_node *node, struct svm_range *prange,
 >   	}
 >   
-> -	if (j > 0)
-> -		r = svm_migrate_copy_memory_gart(adev, dst + i - j, src + i - j, j,
-> -						 FROM_VRAM_TO_RAM, mfence);
-> -out_oom:
-> +	/* Only 4K pages can be left here; a THP is copied in the loop */
-> +	r = svm_migrate_copy_pages(adev, dst, src, copied, npages,
-> +				   FROM_VRAM_TO_RAM, mfence);
-> +
-> +out:
+>   	memset(&bp, 0, sizeof(bp));
+> +	/*
+> +	 * Keep bp.size equal to the prange size so it matches the
+> +	 * amdgpu_amdkfd_reserve_mem_limit() reservation made by the caller.
+> +	 * A 2MB byte_align makes the VRAM manager allocate 2MB-aligned 2MB
+> +	 * buddy blocks and trim only the last one to the requested size, so
+> +	 * every full 2MB chunk can still back a device THP.
+> +	 */
+>   	bp.size = prange->npages * PAGE_SIZE;
+> +	if (thp_migration_supported() && prange->npages >= SVM_PMD_NR)
+> +		bp.byte_align = PMD_SIZE;
+> +	else
+> +		bp.byte_align = PAGE_SIZE;
+>   	bp.bo_ptr_size = sizeof(struct svm_range_bo);
+>   	bp.destroy = svm_range_bo_destroy;
+> -	bp.byte_align = PAGE_SIZE;
+>   	bp.domain = AMDGPU_GEM_DOMAIN_VRAM;
+>   	bp.flags = AMDGPU_GEM_CREATE_NO_CPU_ACCESS;
+>   	bp.flags |= clear ? AMDGPU_GEM_CREATE_VRAM_CLEARED : 0;
+> @@ -624,9 +645,16 @@ svm_range_vram_node_new(struct kfd_node *node, struct svm_range *prange,
+>   
+>   	r = amdgpu_bo_create(node->adev, &bp, &bo);
 >   	if (r) {
->   		pr_debug("failed %d copy to ram\n", r);
->   
-> -		/* first release current dpage when dma_map_page fail */
-> -		if (dpage) {
-> -			unlock_page(dpage);
-> -			put_page(dpage);
-> -		}
-> -
->   		/*
->   		 * Copies queued before the failure may still be writing into
->   		 * the destination pages. Wait for the last SDMA fence (copies
-> @@ -785,23 +948,9 @@ svm_migrate_copy_to_ram(struct amdgpu_device *adev, struct svm_range *prange,
->   			dma_fence_put(*mfence);
->   		}
->   
-> -		/* release previous allocated sys pages and unmap dma address */
-> -		while (i--) {
-> -
-> -			if (dst[i]) {
-> -				dma_unmap_page(dev, dst[i], PAGE_SIZE,
-> -					       DMA_BIDIRECTIONAL);
-> -				dst[i] = 0;
-> -			}
-> -
-> -			dpage = migrate_pfn_to_page(migrate->dst[i]);
-> -			if (!dpage)
-> -				continue;
-> -
-> -			unlock_page(dpage);
-> -			put_page(dpage);
-> -			migrate->dst[i] = 0;
-> -		}
-> +		/* unmap dma address and release the allocated sys pages */
-> +		svm_range_dma_unmap_dev(dev, dst, 0, npages);
-> +		svm_migrate_put_dst_pages(migrate, 0, npages);
+> -		pr_debug("failed %d to create bo\n", r);
+> -		mmput(mm);
+> -		goto create_bo_failed;
+> +		if (thp_migration_supported() && bp.byte_align == PMD_SIZE) {
+> +			/* fall back PAGE_SIZE granularity */
+> +			bp.byte_align = PAGE_SIZE;
+> +			r = amdgpu_bo_create(node->adev, &bp, &bo);
+> +		}
+> +		if (r) {
+> +			pr_debug("failed %d to create bo\n", r);
+> +			mmput(mm);
+> +			goto create_bo_failed;
+> +		}
 >   	}
 >   
->   	return r;
-> @@ -834,6 +983,7 @@ svm_migrate_vma_to_ram(struct kfd_node *node, struct svm_range *prange,
->   	unsigned long cpages = 0;
->   	unsigned long mpages = 0;
->   	struct amdgpu_device *adev = node->adev;
-> +	bool is_private_device = false;
->   	struct kfd_process_device *pdd;
->   	struct dma_fence *mfence = NULL;
->   	struct migrate_vma migrate = { 0 };
-> @@ -841,6 +991,8 @@ svm_migrate_vma_to_ram(struct kfd_node *node, struct svm_range *prange,
->   	void *buf;
->   	int r = -ENOMEM;
->   
-> +	is_private_device = svm_is_private_zone(adev);
+>   	svm_bo = to_svm_range_bo(bo);
+> @@ -994,6 +1022,7 @@ svm_range_copy_array(void *psrc, size_t size, uint64_t num_elements,
+>   	*vram_pages = 0;
+>   	for (i = 0; i < num_elements; i++) {
+>   		dma_addr_t *temp;
 > +
->   	memset(&migrate, 0, sizeof(migrate));
->   	migrate.vma = vma;
->   	migrate.start = start;
-> @@ -851,6 +1003,10 @@ svm_migrate_vma_to_ram(struct kfd_node *node, struct svm_range *prange,
->   	else
->   		migrate.flags = MIGRATE_VMA_SELECT_DEVICE_PRIVATE;
+>   		temp = (dma_addr_t *)dst + i;
+>   		*temp = *((dma_addr_t *)src + i);
+>   		if (*temp&SVM_RANGE_VRAM_DOMAIN)
+> @@ -1706,7 +1735,7 @@ static int svm_range_reserve_bos(struct svm_validate_context *ctx, bool intr)
+>   	uint32_t gpuidx;
+>   	int r;
 >   
-> +	if (thp_migration_supported() && is_private_device &&
-> +	    ((end - start) >> PAGE_SHIFT) >= SVM_PMD_NR)
-> +		migrate.flags = migrate.flags | MIGRATE_VMA_SELECT_COMPOUND;
-> +
-     if (svm_migrate_thp_supported(adev, npages))
-         migrate.flags |= MIGRATE_VMA_SELECT_COMPOUND;
+> -	drm_exec_init(&ctx->exec, intr ? DRM_EXEC_INTERRUPTIBLE_WAIT: 0, 0);
+> +	drm_exec_init(&ctx->exec, intr ? DRM_EXEC_INTERRUPTIBLE_WAIT : 0, 0);
+Please drop the unrelated whitespace changes to keep this patch focused 
+on THP support.
 
 Regards,
 Philip
->   	buf = kvcalloc(npages,
->   		       2 * sizeof(*migrate.src) + sizeof(u64) + sizeof(dma_addr_t),
->   		       GFP_KERNEL);
+>   	drm_exec_until_all_locked(&ctx->exec) {
+>   		for_each_set_bit(gpuidx, ctx->bitmap, MAX_GPU_INSTANCE) {
+>   			pdd = kfd_process_device_from_gpuidx(ctx->process, gpuidx);
+> diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_svm.h b/drivers/gpu/drm/amd/amdkfd/kfd_svm.h
+> index 38744e716f74..bc0edf1bb819 100644
+> --- a/drivers/gpu/drm/amd/amdkfd/kfd_svm.h
+> +++ b/drivers/gpu/drm/amd/amdkfd/kfd_svm.h
+> @@ -34,7 +34,12 @@
+>   #include "amdgpu.h"
+>   #include "kfd_priv.h"
+>   
+> +/* Pages in a PMD-mapped folio; valid with or without THP */
+> +#define SVM_PMD_NR      (1UL << PMD_ORDER)
+> +
+>   #define SVM_RANGE_VRAM_DOMAIN (1UL << 0)
+> +#define SVM_RANGE_DMA_THP (1UL << 1)
+> +
+>   #define SVM_ADEV_PGMAP_OWNER(adev)\
+>   			((adev)->hive ? (void *)(adev)->hive : (void *)(adev))
+>   
 
---------------578VNpTmfYrKbw0xWVHSTAKC
+--------------igQ9ajlUt00xtcyBKXlAG60x
 Content-Type: text/html; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
@@ -862,738 +519,396 @@ Content-Transfer-Encoding: 8bit
     <div class="moz-cite-prefix">On 2026-12-18 11:42, Xiaogang.Chen
       wrote:<br>
     </div>
-    <blockquote type="cite" cite="mid:20261218164255.234115-4-xiaogang.chen@amd.com">
+    <blockquote type="cite" cite="mid:20261218164255.234115-2-xiaogang.chen@amd.com">
       <pre wrap="" class="moz-quote-pre">From: Xiaogang Chen <a class="moz-txt-link-rfc2396E" href="mailto:xiaogang.chen@amd.com">&lt;xiaogang.chen@amd.com&gt;</a>
 
-HMM migrates a PMD-mapped THP as one compound folio when migrate_vma_setup()
-is passed MIGRATE_VMA_SELECT_COMPOUND.
+Extend kfd/svm functions to allocate HPAGE_PMD_SIZE based device memory by
+buddy allocator, each drm_buddy_block is HPAGE_PMD_SIZE aligned; and to
+allocate THP system ram by vma_alloc_folio.
 
-Without that flag at dst the collect path splits the source THP to 4K
-pages. If split_folio() fails because of extra refs or pins, those pages
-are skipped.
+Introduce SVM_RANGE_DMA_THP flag that indicates dma map of THP. THP dma
+addresss will use this flag.
 
-Set SELECT_COMPOUND for device-private ranges whose migrate window is
-at least HPAGE_PMD_NR pages. RAM&lt;-&gt;VRAM copy path follows
-MIGRATE_PFN_COMPOUND in src[](HPAGE_PMD_ORDER folio, THP DMA) and use
-regular page size path otherwise.
+Add dev_pagemap_ops-&gt;folio_split callback that is called by folio_split when
+core MM splits device memory folio.
 
-Coherent zone-device memory still uses regular page size during migration.</pre>
+Reset compound folio of device memory after it got released from core HMM.
+So, TTM can reuse this VRAM as 4K pages on next range.</pre>
     </blockquote>
-    This looks good to me overall. I have a few minor comments below,
-    mostly about naming and code simplification.<br>
-    <br>
-    The current implementation for handling both 2 MB and 4 KB pages
-    looks reasonable. As a follow-up, I think we could eliminate the
-    additional loop in svm_migrate_copy_pages() by tracking contiguous
-    VRAM ranges while preparing the migration entries in the callers.
-    This could simplify the copy path and reduce the overhead of walking
-    the page arrays multiple times.<br>
-    <br>
-    <br>
-    <blockquote type="cite" cite="mid:20261218164255.234115-4-xiaogang.chen@amd.com">
+    Please remove this paragraph since the corresponding reset function
+    has been removed.
+    <blockquote type="cite" cite="mid:20261218164255.234115-2-xiaogang.chen@amd.com">
       <pre wrap="" class="moz-quote-pre">
+
+These are preparations for following support for (THP) migration of zone
+device-private memory, no function change.
 
 Signed-off-by: Xiaogang Chen <a class="moz-txt-link-rfc2396E" href="mailto:xiaogang.chen@amd.com">&lt;xiaogang.chen@amd.com&gt;</a>
 ---
- drivers/gpu/drm/amd/amdkfd/kfd_migrate.c | 502 +++++++++++++++--------
- 1 file changed, 329 insertions(+), 173 deletions(-)
+ drivers/gpu/drm/amd/amdkfd/kfd_migrate.c | 90 +++++++++++++++++++++---
+ drivers/gpu/drm/amd/amdkfd/kfd_svm.c     | 43 +++++++++--
+ drivers/gpu/drm/amd/amdkfd/kfd_svm.h     |  5 ++
+ 3 files changed, 120 insertions(+), 18 deletions(-)
 
 diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_migrate.c b/drivers/gpu/drm/amd/amdkfd/kfd_migrate.c
-index bc4c74651129..6b2ee46dc6e3 100644
+index 18652ecc0eb9..09e5eba94ed2 100644
 --- a/drivers/gpu/drm/amd/amdkfd/kfd_migrate.c
 +++ b/drivers/gpu/drm/amd/amdkfd/kfd_migrate.c
-@@ -235,17 +235,6 @@ svm_migrate_get_vram_page(struct svm_range *prange, unsigned long pfn,
- 	svm_range_bo_ref(prange-&gt;svm_bo);
+@@ -219,16 +219,23 @@ svm_migrate_addr_to_pfn(struct amdgpu_device *adev, unsigned long addr)
  }
  
--
--static void
--svm_migrate_put_vram_page(struct amdgpu_device *adev, unsigned long addr)
--{
--	struct page *page;
--
--	page = pfn_to_page(svm_migrate_addr_to_pfn(adev, addr));
--	unlock_page(page);
--	put_page(page);
--}
--
- static unsigned long
- svm_migrate_addr(struct amdgpu_device *adev, struct page *page)
+ static void
+-svm_migrate_get_vram_page(struct svm_range *prange, unsigned long pfn)
++svm_migrate_get_vram_page(struct svm_range *prange, unsigned long pfn,
++			   int order, struct dev_pagemap *pgmap)
  {
-@@ -320,6 +309,117 @@ static unsigned long svm_migrate_successful_pages(struct migrate_vma *migrate)
+-	struct page *page;
++	struct page *page = pfn_to_page(pfn);
+ 
+-	page = pfn_to_page(pfn);
+-	svm_range_bo_ref(prange-&gt;svm_bo);
++	/* Init this pfn, not page_folio() — that follows
++	 * a leftover tail to the old head.
++	 */
++	zone_device_folio_init((struct folio *)page, pgmap, order);</pre>
+    </blockquote>
+    Please add a blank line after zone_device_folio_init() for
+    readability.
+    <blockquote type="cite" cite="mid:20261218164255.234115-2-xiaogang.chen@amd.com">
+      <pre wrap="" class="moz-quote-pre">
++	/* folio_set_zone_device_data restricts to device private folio
++	 * set page-&gt;zone_device_data directly
++	 */
+ 	page-&gt;zone_device_data = prange-&gt;svm_bo;
+-	zone_device_page_init(page, page_pgmap(page), 0);
++	svm_range_bo_ref(prange-&gt;svm_bo);
+ }
+ 
++
+ static void
+ svm_migrate_put_vram_page(struct amdgpu_device *adev, unsigned long addr)
+ {
+@@ -249,11 +256,45 @@ svm_migrate_addr(struct amdgpu_device *adev, struct page *page)
+ }
+ 
+ static struct page *
+-svm_migrate_get_sys_page(struct vm_area_struct *vma, unsigned long addr)
++svm_migrate_get_sys_page(struct vm_area_struct *vma, unsigned long addr,
++			  unsigned long order)
+ {
+ 	struct page *page;
+ 
+-	page = alloc_page_vma(GFP_HIGHUSER, vma, addr);
++	if (order) {
++#ifdef CONFIG_TRANSPARENT_HUGEPAGE</pre>
+    </blockquote>
+    A nonzero order is only passed when thp_migration_supported()
+    returns true, which already implies that CONFIG_TRANSPARENT_HUGEPAGE
+    is enabled. In kernel config:<br>
+    &nbsp; &nbsp; &nbsp;<br>
+    &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; select ARCH_ENABLE_THP_MIGRATION if X86_64 &amp;&amp;
+    TRANSPARENT_HUGEPAGE<br>
+    <br>
+    so thp_migration_supported() means CONFIG_TRANSPARENT_HUGEPAGE is
+    enabled too, please remove it<br>
+    <br>
+    <blockquote type="cite" cite="mid:20261218164255.234115-2-xiaogang.chen@amd.com">
+      <pre wrap="" class="moz-quote-pre">
++		struct folio *folio;
++		gfp_t gfp;
++
++		/*
++		 * Honour MADV_NOHUGEPAGE and prctl(PR_SET_THP_DISABLE). The
++		 * sysfs THP policy (thp_vma_allowable_orders()) and
++		 * vma_thp_gfp_mask() are not exported to modules.
++		 */
++		if (vma_thp_disabled(vma, vma-&gt;vm_flags, false))
++			return NULL;
++</pre>
+    </blockquote>
+    I haven't seen applications explicitly setting MADV_NOHUGEPAGE for
+    SVM allocations, but it makes sense to keep this check to respect
+    the application's THP policy. Guard vma_thp_disabled with macro to
+    avoid compile issue:<br>
+    <br>
+    #ifdef CONFIG_TRANSPARENT_HUGEPAGE<br>
+    &nbsp; &nbsp; if (vma_thp_disabled(vma, vma-&gt;vm_flags, false))<br>
+    &nbsp; &nbsp; &nbsp; &nbsp; return NULL;<br>
+    #endif
+    <blockquote type="cite" cite="mid:20261218164255.234115-2-xiaogang.chen@amd.com">
+      <pre wrap="" class="moz-quote-pre">
++		/*
++		 * Used by every VRAM to RAM migration (CPU/GPU fault,
++		 * prefetch, TTM eviction), and the caller falls back to 4K
++		 * pages on failure. Fail fast like the default &quot;madvise&quot;
++		 * defrag policy: no direct reclaim or compaction unless the
++		 * VMA asked for huge pages. Eviction in particular runs under
++		 * memory pressure, where compaction stalls are most costly.
++		 */
++		gfp = GFP_TRANSHUGE_LIGHT;
++		if (vma-&gt;vm_flags &amp; VM_HUGEPAGE)
++			gfp |= __GFP_DIRECT_RECLAIM;
++</pre>
+    </blockquote>
+    I agree with using GFP_TRANSHUGE_LIGHT instead of GFP_HIGHUSER for 2
+    MB page allocations. GFP_HIGHUSER does not include __GFP_NOWARN, so
+    high-order allocation failures may generate unnecessary kernel
+    warning backtraces. It also enables reclaim, which may introduce
+    additional allocation latency and page migration.<br>
+    <br>
+    However, I am concerned about adding __GFP_DIRECT_RECLAIM when
+    VM_HUGEPAGE is set.<br>
+    <br>
+    The Thunk already calls madvise(..., MADV_HUGEPAGE) for SVM
+    allocations of 2 MB or larger in relevant allocation paths, so this
+    condition may be true for most large SVM allocations.<br>
+    <br>
+    Under memory fragmentation, __GFP_DIRECT_RECLAIM can trigger direct
+    compaction, which may migrate other system pages belonging to
+    GPU-mapped SVM ranges. This can trigger MMU notifier invalidations
+    and additional KFD queue evictions, potentially impacting
+    application performance.<br>
+    <br>
+    We have previously recommended disabling THP defrag through sysfs
+    when THP-related page migration causes performance regressions.
+    Explicitly enabling direct reclaim here would allow synchronous
+    compaction regardless of the system THP defrag policy.<br>
+    <br>
+    Since we already support falling back to 4 KB pages, would it be
+    better to use GFP_TRANSHUGE_LIGHT only and avoid direct reclaim and
+    compaction for high-order allocations?<br>
+    <br>
+    <blockquote type="cite" cite="mid:20261218164255.234115-2-xiaogang.chen@amd.com">
+      <pre wrap="" class="moz-quote-pre">
++		folio = vma_alloc_folio(gfp, order, vma, addr);
++		page = folio ? folio_page(folio, 0) : NULL;
++#else
++		return NULL;
++#endif
++	} else {
++		page = alloc_page_vma(GFP_HIGHUSER, vma, addr);
++	}
++
+ 	if (page)
+ 		lock_page(page);
+ 
+@@ -267,8 +308,14 @@ static unsigned long svm_migrate_successful_pages(struct migrate_vma *migrate)
+ 
+ 	for (i = 0; i &lt; migrate-&gt;npages; i++) {
+ 		if (migrate-&gt;dst[i] &amp; MIGRATE_PFN_VALID &amp;&amp;
+-		    migrate-&gt;src[i] &amp; MIGRATE_PFN_MIGRATE)
+-			mpages++;
++		    migrate-&gt;src[i] &amp; MIGRATE_PFN_MIGRATE) {
++
++			if (thp_migration_supported() &amp;&amp;
++			    migrate-&gt;dst[i] &amp; MIGRATE_PFN_COMPOUND)
++				mpages += SVM_PMD_NR;
++			else
++				mpages++;
++		}
+ 	}
  	return mpages;
  }
- 
-+/* Unlock and release the destination pages published in slots [start, end). */
-+static void
-+svm_migrate_put_dst_pages(struct migrate_vma *migrate, u64 start, u64 end)
-+{
-+	u64 i;
-+
-+	for (i = start; i &lt; end; i++) {
-+		struct page *page = migrate_pfn_to_page(migrate-&gt;dst[i]);
-+
-+		if (!page)
-+			continue;
-+
-+		unlock_page(page);
-+		put_page(page);
-+		migrate-&gt;dst[i] = 0;
-+	}
-+}
-+
-+/*
-+ * DMA map @nr physically contiguous system pages starting at @page, and fill
-+ * one address per page in @addr as svm_migrate_copy_pages() needs. After the
-+ * copy of a THP, call svm_migrate_dma_mark_thp().
-+ */
-+static int
-+svm_migrate_dma_map(struct device *dev, struct page *page, dma_addr_t *addr,
-+		    u64 nr)
-+{
-+	u64 l;</pre>
-    </blockquote>
-    u64 i;<br>
-    <br>
-    i and j are conventional indices for single and nested loops.
-    Although the kernel coding style does not explicitly prohibit
-    lowercase l, it can easily be confused with the digit 1. I would
-    prefer using i here.<br>
-    <br>
-    <blockquote type="cite" cite="mid:20261218164255.234115-4-xiaogang.chen@amd.com">
-      <pre wrap="" class="moz-quote-pre">
-+	int r;
-+
-+	addr[0] = dma_map_page(dev, page, 0, nr &lt;&lt; PAGE_SHIFT, DMA_BIDIRECTIONAL);
-+	r = dma_mapping_error(dev, addr[0]);
-+	if (r) {
-+		dev_err(dev, &quot;%s: fail %d dma_map_page\n&quot;, __func__, r);
-+		addr[0] = 0;
-+		return r;
-+	}
-+
-+	for (l = 1; l &lt; nr; l++)
-+		addr[l] = addr[0] + (l &lt;&lt; PAGE_SHIFT);
-+
-+	return 0;
-+}
-+
-+/*
-+ * A THP has a single DMA mapping. Mark the head address and clear the tails,
-+ * so svm_range_dma_unmap_dev() unmaps it once with the right size.
-+ */
-+static void svm_migrate_dma_mark_thp(dma_addr_t *addr)
-+{
-+	addr[0] |= SVM_RANGE_DMA_THP;
-+	memset(addr + 1, 0, (SVM_PMD_NR - 1) * sizeof(*addr));
-+}
-+
-+/*
-+ * Copy slots [start, end) between system pages @sys and VRAM pages @vram.
-+ * Slots without a system DMA address have nothing to copy. SDMA needs
-+ * contiguous VRAM, so each contiguous VRAM run is copied separately.
-+ */
-+static int
-+svm_migrate_copy_pages(struct amdgpu_device *adev, dma_addr_t *sys, u64 *vram,
-+		       u64 start, u64 end, enum MIGRATION_COPY_DIR direction,
-+		       struct dma_fence **mfence)
-+{
-+	u64 i, nr;
-+	int r;
-+
-+	for (i = start; i &lt; end; i += nr) {
-+		nr = 1;
-+		if (!sys[i])
-+			continue;
-+
-+		while (i + nr &lt; end &amp;&amp; sys[i + nr] &amp;&amp;
-+		       vram[i + nr] == vram[i + nr - 1] + PAGE_SIZE)
-+			nr++;
-+
-+		r = svm_migrate_copy_memory_gart(adev, sys + i, vram + i, nr,
-+						 direction, mfence);
-+		if (r)
-+			return r;
-+	}
-+
-+	return 0;
-+}
-+
-+/*
-+ * A reused svm_bo VRAM page may still be held by someone else, ex:
-+ * (do_swap_page -&gt; svm_migrate_to_ram). Migrating to VRAM re-initializes
-+ * the page and resets its refcount, so the other's put_page() would
-+ * free it mid-migration. Report whether any of the @nr VRAM pages in @vram
-+ * is still referenced.
-+ *
-+ * Check the folio, not the page: a tail page of a live device THP always
-+ * has a zero refcount while its folio is held.
-+ */
-+static bool
-+svm_migrate_vram_busy(struct amdgpu_device *adev, const u64 *vram, u64 nr)
-+{
-+	u64 l;</pre>
-    </blockquote>
-    same here, use u64 i;
-    <blockquote type="cite" cite="mid:20261218164255.234115-4-xiaogang.chen@amd.com">
-      <pre wrap="" class="moz-quote-pre">
-+
-+	for (l = 0; l &lt; nr; l++) {
-+		struct page *page;
-+
-+		page = pfn_to_page(svm_migrate_addr_to_pfn(adev, vram[l]));
-+		if (folio_ref_count(page_folio(page)))
-+			return true;
-+	}
-+
-+	return false;
-+}
-+
- static int
- svm_migrate_copy_to_vram(struct kfd_node *node, struct svm_range *prange,
- 			 struct migrate_vma *migrate, struct dma_fence **mfence,
-@@ -328,117 +428,137 @@ svm_migrate_copy_to_vram(struct kfd_node *node, struct svm_range *prange,
+@@ -280,6 +327,7 @@ svm_migrate_copy_to_vram(struct kfd_node *node, struct svm_range *prange,
+ {
  	u64 npages = migrate-&gt;npages;
  	struct amdgpu_device *adev = node-&gt;adev;
- 	struct dev_pagemap *pgmap = &amp;adev-&gt;kfd.pgmap;
--	struct device *dev = adev-&gt;dev;
++	struct dev_pagemap *pgmap = &amp;adev-&gt;kfd.pgmap;
+ 	struct device *dev = adev-&gt;dev;
  	struct amdgpu_res_cursor cursor;
-+	dma_addr_t *src = scratch;
-+	u64 *dst = (u64 *)(scratch + npages);
  	u64 mpages = 0;
--	dma_addr_t *src;
--	u64 *dst;
--	u64 i, j;
-+	u64 i, l, nr;</pre>
-    </blockquote>
-    Use u64 i, j, nr; here.
-    <blockquote type="cite" cite="mid:20261218164255.234115-4-xiaogang.chen@amd.com">
-      <pre wrap="" class="moz-quote-pre">
-+	u64 copied = 0;		/* slots below this are already copied */
- 	int r = 0;
- 
- 	pr_debug(&quot;svms 0x%p [0x%lx 0x%lx 0x%llx]\n&quot;, prange-&gt;svms, prange-&gt;start,
- 		 prange-&gt;last, ttm_res_offset);
- 
--	src = scratch;
--	dst = (u64 *)(scratch + npages);
--
- 	amdgpu_res_first(prange-&gt;ttm_res, ttm_res_offset,
- 			 npages &lt;&lt; PAGE_SHIFT, &amp;cursor);
--	for (i = j = 0; (i &lt; npages) &amp;&amp; (mpages &lt; migrate-&gt;cpages); i++) {
-+
-+	/* cpages counts a compound entry once, and so does mpages */
-+	for (i = 0; i &lt; npages &amp;&amp; mpages &lt; migrate-&gt;cpages; i += nr) {
- 		struct page *spage = migrate_pfn_to_page(migrate-&gt;src[i]);
-+		unsigned long pfn = svm_migrate_addr_to_pfn(adev, cursor.start);
-+		bool thp_dst;
-+
-+		/*
-+		 * Each iteration handles one entry of nr pages. An entry with
-+		 * MIGRATE_PFN_COMPOUND is a 2MB system THP, or an empty 2MB
-+		 * aligned range (no source page), and covers
-+		 * SVM_PMD_NR slots. Any other entry is one page.
-+		 */
-+		nr = (thp_migration_supported() &amp;&amp;
-+		     (migrate-&gt;src[i] &amp; MIGRATE_PFN_COMPOUND)) ?
-+		     SVM_PMD_NR : 1;
-+
-+		/* HMM collects a compound entry only for a PMD inside the window */
-+		if (WARN_ON_ONCE(i + nr &gt; npages)) {
-+			r = -EINVAL;
-+			goto out;
-+		}
-+
-+		/*
-+		 * A device THP needs a PMD aligned pfn and SVM_PMD_NR
-+		 * pages inside the current VRAM block. Otherwise the driver
-+		 * fills every dst slot with a 4K page, and HMM splits the
-+		 * compound source.
-+		 */
-+		thp_dst = nr &gt; 1 &amp;&amp;
-+			  cursor.size &gt;= PMD_SIZE &amp;&amp;
-+			  IS_ALIGNED(pfn, SVM_PMD_NR);
-+
-+		/*
-+		 * Every slot gets its own VRAM page, even if it is not
-+		 * migrated. amdgpu_res_next() moves to the next VRAM block
-+		 * when needed, so nr pages may cross blocks without extra
-+		 * checks.
-+		 */
-+		for (l = 0; l &lt; nr; l++) {
-+			dst[i + l] = cursor.start;
-+			amdgpu_res_next(&amp;cursor, PAGE_SIZE);
-+		}
-+
-+		/*
-+		 * Skip the entry, leaving migrate-&gt;dst[i] empty so that
-+		 * migrate_vma_pages() leaves it where it is, if HMM cannot
-+		 * migrate it (e.g. the page is pinned or already in device
-+		 * memory) or if any of its VRAM pages is busy. A compound
-+		 * entry is all or nothing, see below.
-+		 */
-+		if (!(migrate-&gt;src[i] &amp; MIGRATE_PFN_MIGRATE) ||
-+		    svm_migrate_vram_busy(adev, dst + i, nr))
-+			continue;
- 
--		if (migrate-&gt;src[i] &amp; MIGRATE_PFN_MIGRATE) {
--			dst[i] = cursor.start + (j &lt;&lt; PAGE_SHIFT);
--			migrate-&gt;dst[i] = svm_migrate_addr_to_pfn(adev, dst[i]);
-+		if (thp_dst) {
-+			/* All SVM_PMD_NR pages are in the current VRAM block */
-+			svm_migrate_get_vram_page(prange, pfn, PMD_ORDER, pgmap);
-+			migrate-&gt;dst[i] = migrate_pfn(pfn) | MIGRATE_PFN_COMPOUND;
-+		} else {
- 			/*
--			 * A reused svm_bo page may still be held by a CPU fault.
--			 * Reinitializing it would free it under this migration,
--			 * so leave this page in system memory.
-+			 * No device THP: fall back to 4K pages. If the source
-+			 * is compound, migrate_vma_pages() splits it and then
-+			 * reads every tail dst slot without a NULL check, so
-+			 * fill all of them.
- 			 */
--			if (page_ref_count(pfn_to_page(migrate-&gt;dst[i]))) {
--				dst[i] = 0;
--				migrate-&gt;dst[i] = 0;
--				spage = NULL;
--			} else {
--				svm_migrate_get_vram_page(prange, migrate-&gt;dst[i], 0, pgmap);
--				migrate-&gt;dst[i] = migrate_pfn(migrate-&gt;dst[i]);
--				mpages++;
-+			for (l = 0; l &lt; nr; l++) {
-+				pfn = svm_migrate_addr_to_pfn(adev, dst[i + l]);
-+				svm_migrate_get_vram_page(prange, pfn, 0, pgmap);
-+				migrate-&gt;dst[i + l] = migrate_pfn(pfn);
+@@ -312,7 +360,7 @@ svm_migrate_copy_to_vram(struct kfd_node *node, struct svm_range *prange,
+ 				migrate-&gt;dst[i] = 0;
+ 				spage = NULL;
+ 			} else {
+-				svm_migrate_get_vram_page(prange, migrate-&gt;dst[i]);
++				svm_migrate_get_vram_page(prange, migrate-&gt;dst[i], 0, pgmap);
+ 				migrate-&gt;dst[i] = migrate_pfn(migrate-&gt;dst[i]);
+ 				mpages++;
  			}
- 		}
--		if (spage &amp;&amp; !is_zone_device_page(spage)) {
--			src[i] = dma_map_page(dev, spage, 0, PAGE_SIZE,
--					      DMA_BIDIRECTIONAL);
--			r = dma_mapping_error(dev, src[i]);
--			if (r) {
--				src[i] = 0;
--				dev_err(dev, &quot;%s: fail %d dma_map_page\n&quot;,
--					__func__, r);
--				goto out_free_vram_pages;
--			}
--		} else {
--			if (j) {
--				r = svm_migrate_copy_memory_gart(
--						adev, src + i - j,
--						dst + i - j, j,
--						FROM_RAM_TO_VRAM,
--						mfence);
--				if (r)
--					goto out_free_vram_pages;
--				amdgpu_res_next(&amp;cursor, (j + 1) &lt;&lt; PAGE_SHIFT);
--				j = 0;
--			} else {
--				amdgpu_res_next(&amp;cursor, PAGE_SIZE);
--			}
-+
-+		/*
-+		 * mpages counts entries, like cpages: a compound entry counts
-+		 * once, whether it becomes a device THP or 4K pages.
-+		 */
-+		mpages++;
-+
-+		/*
-+		 * A hole has no data to copy, but its VRAM page in
-+		 * migrate-&gt;dst is still mapped by migrate_vma_pages().
-+		 */
-+		if (!spage)
- 			continue;
--		}
- 
--		pr_debug_ratelimited(&quot;dma mapping src to 0x%llx, pfn 0x%lx\n&quot;,
--				     src[i] &gt;&gt; PAGE_SHIFT, page_to_pfn(spage));
-+		r = svm_migrate_dma_map(adev-&gt;dev, spage, src + i, nr);
-+		if (r)
-+			goto out;
-+
-+		pr_debug_ratelimited(&quot;dma mapping %lld pages, src to 0x%llx, pfn 0x%lx\n&quot;,
-+				     nr, src[i] &gt;&gt; PAGE_SHIFT, page_to_pfn(spage));
- 
--		/* accumulated j + 1 pages reach end of current drm_buddy_block */
--		if (j + 1 &gt;= (cursor.size &gt;&gt; PAGE_SHIFT)) {
--			r = svm_migrate_copy_memory_gart(adev, src + i - j,
--							 dst + i - j, j + 1,
--							 FROM_RAM_TO_VRAM,
--							 mfence);
-+		/* Copy 4K pages in batches, and a THP right away */
-+		if (i + nr - copied &gt;= SVM_PMD_NR) {
-+			r = svm_migrate_copy_pages(adev, src, dst, copied, i + nr,
-+						   FROM_RAM_TO_VRAM, mfence);
-+			if (thp_migration_supported() &amp;&amp; nr &gt; 1)
-+				svm_migrate_dma_mark_thp(src + i);
- 			if (r)
--				goto out_free_vram_pages;
--			amdgpu_res_next(&amp;cursor, (j + 1) * PAGE_SIZE);
--			j = 0;
--		} else {
--			j++;
-+				goto out;
-+			copied = i + nr;
- 		}
- 	}
- 
--	if (j &gt; 0)
--		r = svm_migrate_copy_memory_gart(adev, src + i - j, dst + i - j, j,
--					 FROM_RAM_TO_VRAM, mfence);
-+	/* Only 4K pages can be left here; a THP is copied in the loop */
-+	r = svm_migrate_copy_pages(adev, src, dst, copied, i, FROM_RAM_TO_VRAM,
-+				   mfence);
- 
--out_free_vram_pages:
-+out:
- 	if (r) {
- 		pr_debug(&quot;failed %d to copy memory to vram\n&quot;, r);
--		for (i = 0; i &lt; npages &amp;&amp; mpages; i++) {
--			if (!dst[i])
--				continue;
--			svm_migrate_put_vram_page(adev, dst[i]);
--			migrate-&gt;dst[i] = 0;
--			mpages--;
--		}
-+		svm_migrate_put_dst_pages(migrate, 0, npages);
- 	}
- 
- #ifdef DEBUG_FORCE_MIXED_DOMAINS
--	for (i = 0, j = 0; i &lt; npages; i += 4, j++) {
--		if (j &amp; 1)
--			continue;
--		svm_migrate_put_vram_page(adev, dst[i]);
--		migrate-&gt;dst[i] = 0;
--		svm_migrate_put_vram_page(adev, dst[i + 1]);
--		migrate-&gt;dst[i + 1] = 0;
--		svm_migrate_put_vram_page(adev, dst[i + 2]);
--		migrate-&gt;dst[i + 2] = 0;
--		svm_migrate_put_vram_page(adev, dst[i + 3]);
--		migrate-&gt;dst[i + 3] = 0;
--	}
-+	for (i = 0; i &lt; npages; i += 8)
-+		svm_migrate_put_dst_pages(migrate, i, min(i + 4, npages));
- #endif
- 
- 	return r;
-@@ -495,6 +615,7 @@ svm_migrate_vma_to_vram(struct kfd_node *node, struct svm_range *prange,
- 	struct kfd_process_device *pdd;
- 	struct dma_fence *mfence = NULL;
- 	struct migrate_vma migrate = { 0 };
-+	bool is_private_device = false;
- 	unsigned long cpages = 0;
- 	unsigned long mpages = 0;
- 	dma_addr_t *scratch;
-@@ -507,11 +628,18 @@ svm_migrate_vma_to_vram(struct kfd_node *node, struct svm_range *prange,
- 	if (svm_range_window_resident(node, prange, start, end))
- 		return 0;
- 
-+	is_private_device = svm_is_private_zone(adev);
-+
- 	memset(&amp;migrate, 0, sizeof(migrate));
- 	migrate.vma = vma;
- 	migrate.start = start;
- 	migrate.end = end;
- 	migrate.flags = MIGRATE_VMA_SELECT_SYSTEM;
-+
-+	if (thp_migration_supported() &amp;&amp; is_private_device &amp;&amp;
-+	    ((end - start) &gt;&gt; PAGE_SHIFT) &gt;= SVM_PMD_NR)
-+		migrate.flags = migrate.flags | MIGRATE_VMA_SELECT_COMPOUND;
-+</pre>
-    </blockquote>
-    <br>
-    How about introducing a common helper for the compound migration
-    eligibility checks? We can reuse it in both
-    svm_migrate_vma_to_vram() and svm_migrate_vma_to_ram().<br>
-    <br>
-    <br>
-    static bool svm_migrate_thp_supported(struct amdgpu_device *adev,
-    u64 npages)<br>
-    {<br>
-    &nbsp; &nbsp; return thp_migration_supported() &amp;&amp;<br>
-    &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;adev-&gt;kfd.pgmap.type == MEMORY_DEVICE_PRIVATE
-    &amp;&amp;<br>
-    &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;npages &gt;= SVM_PMD_NR;<br>
-    }<br>
-    <br>
-    Then simply use:<br>
-    <br>
-    &nbsp; &nbsp; if (svm_migrate_thp_supported(adev, npages))<br>
-    &nbsp; &nbsp; &nbsp; &nbsp; migrate.flags |= MIGRATE_VMA_SELECT_COMPOUND;<br>
-    <br>
-    With the GPU page table walk removed as suggested in my previous
-    review, we can also drop svm_is_private_zone() and its stub.<br>
-    <br>
-    <blockquote type="cite" cite="mid:20261218164255.234115-4-xiaogang.chen@amd.com">
-      <pre wrap="" class="moz-quote-pre">
- 	migrate.pgmap_owner = SVM_ADEV_PGMAP_OWNER(adev);
- 
- 	buf = kvcalloc(npages,
-@@ -685,95 +813,130 @@ static void svm_migrate_folio_free(struct folio *folio)
- 	}
+@@ -625,6 +673,7 @@ svm_migrate_ram_to_vram(struct svm_range *prange, uint32_t best_loc,
+ 	return r &lt; 0 ? r : 0;
  }
  
-+/*
-+ * Allocate, DMA map and publish one system page of @order as the destination
-+ * of slot @idx. On error nothing is left behind for this slot.
-+ */
-+static int
-+svm_migrate_add_sys_page(struct device *dev, struct migrate_vma *migrate,
-+			 dma_addr_t *dst, u64 idx, unsigned int order)
++/* folio can be compound folio or single page */
+ static void svm_migrate_folio_free(struct folio *folio)
+ {
+ 	struct page *page = &amp;folio-&gt;page;
+@@ -687,7 +736,7 @@ svm_migrate_copy_to_ram(struct amdgpu_device *adev, struct svm_range *prange,
+ 			j = 0;
+ 		}
+ 
+-		dpage = svm_migrate_get_sys_page(migrate-&gt;vma, addr);
++		dpage = svm_migrate_get_sys_page(migrate-&gt;vma, addr, 0);
+ 		if (!dpage) {
+ 			pr_debug(&quot;failed get page svms 0x%p [0x%lx 0x%lx]\n&quot;,
+ 				 prange-&gt;svms, prange-&gt;start, prange-&gt;last);
+@@ -1102,9 +1151,28 @@ static vm_fault_t svm_migrate_to_ram(struct vm_fault *vmf)
+ 	return r ? VM_FAULT_SIGBUS : 0;
+ }
+ 
++static void svm_migrate_folio_split(struct folio *head, struct folio *tail)
 +{
-+	struct page *dpage;
-+	int r;
++	struct svm_range_bo *svm_bo;
 +
-+	dpage = svm_migrate_get_sys_page(migrate-&gt;vma,
-+					 migrate-&gt;start + (idx &lt;&lt; PAGE_SHIFT),
-+					 order);
-+	if (!dpage)
-+		return -ENOMEM;
++	if (tail == NULL)
++		return;
 +
-+	r = svm_migrate_dma_map(dev, dpage, dst + idx, 1ULL &lt;&lt; order);
-+	if (r) {
-+		unlock_page(dpage);
-+		put_page(dpage);
-+		return r;
-+	}
++	tail-&gt;pgmap = head-&gt;pgmap;
++	tail-&gt;mapping = head-&gt;mapping;
 +
-+	migrate-&gt;dst[idx] = migrate_pfn(page_to_pfn(dpage));
-+	if (order)
-+		migrate-&gt;dst[idx] |= MIGRATE_PFN_COMPOUND;
-+
-+	return 0;
++	/* folio_zone_device_data and folio_set_zone_device_data restrict
++	 * to device private folio, set values directly
++	 */
++	svm_bo = head-&gt;page.zone_device_data;
++	tail-&gt;page.zone_device_data = svm_bo;
++	svm_range_bo_ref(svm_bo);
 +}
 +
- static int
- svm_migrate_copy_to_ram(struct amdgpu_device *adev, struct svm_range *prange,
- 			struct migrate_vma *migrate, struct dma_fence **mfence,
- 			dma_addr_t *scratch, u64 npages)
- {
+ static const struct dev_pagemap_ops svm_migrate_pgmap_ops = {
+ 	.folio_free		= svm_migrate_folio_free,
+ 	.migrate_to_ram		= svm_migrate_to_ram,
++	.folio_split		= svm_migrate_folio_split,
+ };
+ 
+ /* Each VRAM page uses sizeof(struct page) on system memory */
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_svm.c b/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
+index fe4e33e06a6a..fc1ac33d6c4e 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
+@@ -165,6 +165,7 @@ svm_range_dma_map_dev(struct amdgpu_device *adev, struct svm_range *prange,
+ 	dma_addr_t *addr = prange-&gt;dma_addr[gpuidx];
  	struct device *dev = adev-&gt;dev;
--	struct page *dpage = NULL;
--	dma_addr_t *dst;
--	u64 *src;
--
--	u64 i = 0, j;
--	u64 addr;
-+	dma_addr_t *dst = scratch;
-+	u64 *src = (u64 *)(scratch + npages);
-+	u64 i, l, nr;</pre>
-    </blockquote>
-    u64 i, j, nr;
-    <blockquote type="cite" cite="mid:20261218164255.234115-4-xiaogang.chen@amd.com">
-      <pre wrap="" class="moz-quote-pre">
-+	u64 copied = 0;		/* slots below this are already copied */
- 	int r = 0;
+ 	void *zone_device_data;
++	struct folio *folio;
+ 	struct page *page;
+ 	int i, r;
  
- 	pr_debug(&quot;svms 0x%p [0x%lx 0x%lx]\n&quot;, prange-&gt;svms, prange-&gt;start,
- 		 prange-&gt;last);
+@@ -190,8 +191,9 @@ svm_range_dma_map_dev(struct amdgpu_device *adev, struct svm_range *prange,
+ 			dma_unmap_page(dev, addr[i], PAGE_SIZE, dir);
  
--	addr = migrate-&gt;start;
--
--	src = (u64 *)(scratch + npages);
--	dst = scratch;
-+	for (i = 0; i &lt; npages; i += nr) {
-+		struct page *spage = migrate_pfn_to_page(migrate-&gt;src[i]);
-+		bool thp_dst;
+ 		page = hmm_pfn_to_page(hmm_pfns[i]);
++		folio = page_folio(page);
+ 		if (zone_device_data &amp;&amp; is_zone_device_page(page) &amp;&amp;
+-		    page-&gt;zone_device_data == zone_device_data) {
++		    folio-&gt;page.zone_device_data == zone_device_data) {
+ 			struct amdgpu_device *bo_adev = prange-&gt;svm_bo-&gt;node-&gt;adev;
  
--	for (i = 0, j = 0; i &lt; npages; i++, addr += PAGE_SIZE) {
--		struct page *spage;
-+		/*
-+		 * Each iteration handles one entry of nr pages. An entry with
-+		 * MIGRATE_PFN_COMPOUND is a 2MB device THP, or an empty 2MB
-+		 * aligned range (no source page), and covers
-+		 * SVM_PMD_NR slots. Any other entry is one page.
-+		 */
-+		nr = (thp_migration_supported() &amp;&amp;
-+		     (migrate-&gt;src[i] &amp; MIGRATE_PFN_COMPOUND))
-+		     ? SVM_PMD_NR : 1;
-+
-+		/* HMM collects a compound entry only for a PMD inside the window */
-+		if (WARN_ON_ONCE(i + nr &gt; npages)) {
-+			r = -EINVAL;
-+			goto out;
-+		}
- 
--		spage = migrate_pfn_to_page(migrate-&gt;src[i]);
-+		/*
-+		 * No device page here (not collected by HMM, or a hole):
-+		 * leave migrate-&gt;dst[i] empty so the address stays as it is.
-+		 */
- 		if (!spage || !is_zone_device_page(spage)) {
- 			pr_debug(&quot;invalid page. Could be in CPU already svms 0x%p [0x%lx 0x%lx]\n&quot;,
- 				 prange-&gt;svms, prange-&gt;start, prange-&gt;last);
--			if (j) {
--				r = svm_migrate_copy_memory_gart(adev, dst + i - j,
--								 src + i - j, j,
--								 FROM_VRAM_TO_RAM,
--								 mfence);
--				if (r)
--					goto out_oom;
--				j = 0;
--			}
+ 			addr[i] = (hmm_pfns[i] &lt;&lt; PAGE_SHIFT) +
+@@ -267,7 +269,16 @@ void svm_range_dma_unmap_dev(struct device *dev, dma_addr_t *dma_addr,
+ 		if (!svm_is_valid_dma_mapping_addr(dev, dma_addr[i]))
  			continue;
- 		}
--		src[i] = svm_migrate_addr(adev, spage);
--		if (j &gt; 0 &amp;&amp; src[i] != src[i - 1] + PAGE_SIZE) {
--			r = svm_migrate_copy_memory_gart(adev, dst + i - j,
--							 src + i - j, j,
--							 FROM_VRAM_TO_RAM,
--							 mfence);
--			if (r)
--				goto out_oom;
--			j = 0;
--		}
--
--		dpage = svm_migrate_get_sys_page(migrate-&gt;vma, addr, 0);
--		if (!dpage) {
--			pr_debug(&quot;failed get page svms 0x%p [0x%lx 0x%lx]\n&quot;,
--				 prange-&gt;svms, prange-&gt;start, prange-&gt;last);
--			r = -ENOMEM;
--			goto out_oom;
--		}
- 
--		dst[i] = dma_map_page(dev, dpage, 0, PAGE_SIZE, DMA_BIDIRECTIONAL);
--		r = dma_mapping_error(dev, dst[i]);
--		if (r) {
--			dev_err(adev-&gt;dev, &quot;%s: fail %d dma_map_page\n&quot;, __func__, r);
--			dst[i] = 0;
--			goto out_oom;
--		}
-+		/*
-+		 * A device folio is contiguous in VRAM: all SVM_PMD_NR
-+		 * pages of a compound entry are in the same VRAM block.
-+		 */
-+		for (l = 0; l &lt; nr; l++)
-+			src[i + l] = svm_migrate_addr(adev, spage) + (l &lt;&lt; PAGE_SHIFT);
- 
--		pr_debug_ratelimited(&quot;dma mapping dst to 0x%llx, pfn 0x%lx\n&quot;,
--				     dst[i] &gt;&gt; PAGE_SHIFT, page_to_pfn(dpage));
-+		thp_dst = thp_migration_supported() &amp;&amp; nr &gt; 1 &amp;&amp;
-+			  IS_ALIGNED(page_to_pfn(spage), SVM_PMD_NR) &amp;&amp;
-+			  IS_ALIGNED(migrate-&gt;start + (i &lt;&lt; PAGE_SHIFT),
-+				     PMD_SIZE) &amp;&amp;
-+			  !svm_migrate_add_sys_page(dev, migrate, dst, i,
-+						    PMD_ORDER);
- 
--		migrate-&gt;dst[i] = migrate_pfn(page_to_pfn(dpage));
-+		/*
-+		 * Without a THP destination, use 4K pages. If the source is
-+		 * compound, migrate_vma_pages() splits it and then reads every
-+		 * tail dst slot without a NULL check, so fill all of them.
-+		 */
-+		for (l = 0; !thp_dst &amp;&amp; l &lt; nr; l++) {
-+			r = svm_migrate_add_sys_page(dev, migrate, dst, i + l, 0);
-+			if (r) {
-+				pr_debug(&quot;failed %d get page svms 0x%p [0x%lx 0x%lx]\n&quot;,
-+					 r, prange-&gt;svms, prange-&gt;start, prange-&gt;last);
-+				goto out;
-+			}
-+		}
- 
--		dpage = NULL;
--		j++;
-+		/* Copy 4K pages in batches, and a THP right away */
-+		if (i + nr - copied &gt;= SVM_PMD_NR) {
-+			r = svm_migrate_copy_pages(adev, dst, src, copied, i + nr,
-+						   FROM_VRAM_TO_RAM, mfence);
-+			if (thp_dst)
-+				svm_migrate_dma_mark_thp(dst + i);
-+			if (r)
-+				goto out;
-+			copied = i + nr;
-+		}
- 	}
- 
--	if (j &gt; 0)
--		r = svm_migrate_copy_memory_gart(adev, dst + i - j, src + i - j, j,
--						 FROM_VRAM_TO_RAM, mfence);
--out_oom:
-+	/* Only 4K pages can be left here; a THP is copied in the loop */
-+	r = svm_migrate_copy_pages(adev, dst, src, copied, npages,
-+				   FROM_VRAM_TO_RAM, mfence);
+ 		pr_debug_ratelimited(&quot;unmap 0x%llx\n&quot;, dma_addr[i] &gt;&gt; PAGE_SHIFT);
+-		dma_unmap_page(dev, dma_addr[i], PAGE_SIZE, dir);
 +
-+out:
- 	if (r) {
- 		pr_debug(&quot;failed %d copy to ram\n&quot;, r);
- 
--		/* first release current dpage when dma_map_page fail */
--		if (dpage) {
--			unlock_page(dpage);
--			put_page(dpage);
--		}
--
- 		/*
- 		 * Copies queued before the failure may still be writing into
- 		 * the destination pages. Wait for the last SDMA fence (copies
-@@ -785,23 +948,9 @@ svm_migrate_copy_to_ram(struct amdgpu_device *adev, struct svm_range *prange,
- 			dma_fence_put(*mfence);
- 		}
- 
--		/* release previous allocated sys pages and unmap dma address */
--		while (i--) {
--
--			if (dst[i]) {
--				dma_unmap_page(dev, dst[i], PAGE_SIZE,
--					       DMA_BIDIRECTIONAL);
--				dst[i] = 0;
--			}
--
--			dpage = migrate_pfn_to_page(migrate-&gt;dst[i]);
--			if (!dpage)
--				continue;
--
--			unlock_page(dpage);
--			put_page(dpage);
--			migrate-&gt;dst[i] = 0;
--		}
-+		/* unmap dma address and release the allocated sys pages */
-+		svm_range_dma_unmap_dev(dev, dst, 0, npages);
-+		svm_migrate_put_dst_pages(migrate, 0, npages);
- 	}
- 
- 	return r;
-@@ -834,6 +983,7 @@ svm_migrate_vma_to_ram(struct kfd_node *node, struct svm_range *prange,
- 	unsigned long cpages = 0;
- 	unsigned long mpages = 0;
- 	struct amdgpu_device *adev = node-&gt;adev;
-+	bool is_private_device = false;
- 	struct kfd_process_device *pdd;
- 	struct dma_fence *mfence = NULL;
- 	struct migrate_vma migrate = { 0 };
-@@ -841,6 +991,8 @@ svm_migrate_vma_to_ram(struct kfd_node *node, struct svm_range *prange,
- 	void *buf;
- 	int r = -ENOMEM;
- 
-+	is_private_device = svm_is_private_zone(adev);
-+
- 	memset(&amp;migrate, 0, sizeof(migrate));
- 	migrate.vma = vma;
- 	migrate.start = start;
-@@ -851,6 +1003,10 @@ svm_migrate_vma_to_ram(struct kfd_node *node, struct svm_range *prange,
- 	else
- 		migrate.flags = MIGRATE_VMA_SELECT_DEVICE_PRIVATE;
- 
-+	if (thp_migration_supported() &amp;&amp; is_private_device &amp;&amp;
-+	    ((end - start) &gt;&gt; PAGE_SHIFT) &gt;= SVM_PMD_NR)
-+		migrate.flags = migrate.flags | MIGRATE_VMA_SELECT_COMPOUND;
-+</pre>
++		/* dma unmap of THP */
++		if (thp_migration_supported() &amp;&amp; dma_addr[i] &amp; SVM_RANGE_DMA_THP) {
++			dma_addr[i] &amp;= ~SVM_RANGE_DMA_THP;
++			dma_unmap_page(dev, dma_addr[i], PAGE_SIZE*SVM_PMD_NR,
++				       DMA_BIDIRECTIONAL);</pre>
     </blockquote>
-    &nbsp; &nbsp; if (svm_migrate_thp_supported(adev, npages))<br>
-    &nbsp; &nbsp; &nbsp; &nbsp; migrate.flags |= MIGRATE_VMA_SELECT_COMPOUND;<br>
+    Please use dir here for consistency with the regular page DMA unmap
+    path. Also, add spaces around the multiplication operator.<br>
+    <br>
+    dma_unmap_page(dev, dma_addr[i], PAGE_SIZE * SVM_PMD_NR, dir);<br>
+    <br>
+    <blockquote type="cite" cite="mid:20261218164255.234115-2-xiaogang.chen@amd.com">
+      <pre wrap="" class="moz-quote-pre">
++		} else {
++			dma_unmap_page(dev, dma_addr[i], PAGE_SIZE, dir);
++		}
++
+ 		dma_addr[i] = 0;
+ 	}
+ }
+@@ -609,10 +620,20 @@ svm_range_vram_node_new(struct kfd_node *node, struct svm_range *prange,
+ 	}
+ 
+ 	memset(&amp;bp, 0, sizeof(bp));
++	/*
++	 * Keep bp.size equal to the prange size so it matches the
++	 * amdgpu_amdkfd_reserve_mem_limit() reservation made by the caller.
++	 * A 2MB byte_align makes the VRAM manager allocate 2MB-aligned 2MB
++	 * buddy blocks and trim only the last one to the requested size, so
++	 * every full 2MB chunk can still back a device THP.
++	 */
+ 	bp.size = prange-&gt;npages * PAGE_SIZE;
++	if (thp_migration_supported() &amp;&amp; prange-&gt;npages &gt;= SVM_PMD_NR)
++		bp.byte_align = PMD_SIZE;
++	else
++		bp.byte_align = PAGE_SIZE;
+ 	bp.bo_ptr_size = sizeof(struct svm_range_bo);
+ 	bp.destroy = svm_range_bo_destroy;
+-	bp.byte_align = PAGE_SIZE;
+ 	bp.domain = AMDGPU_GEM_DOMAIN_VRAM;
+ 	bp.flags = AMDGPU_GEM_CREATE_NO_CPU_ACCESS;
+ 	bp.flags |= clear ? AMDGPU_GEM_CREATE_VRAM_CLEARED : 0;
+@@ -624,9 +645,16 @@ svm_range_vram_node_new(struct kfd_node *node, struct svm_range *prange,
+ 
+ 	r = amdgpu_bo_create(node-&gt;adev, &amp;bp, &amp;bo);
+ 	if (r) {
+-		pr_debug(&quot;failed %d to create bo\n&quot;, r);
+-		mmput(mm);
+-		goto create_bo_failed;
++		if (thp_migration_supported() &amp;&amp; bp.byte_align == PMD_SIZE) {
++			/* fall back PAGE_SIZE granularity */
++			bp.byte_align = PAGE_SIZE;
++			r = amdgpu_bo_create(node-&gt;adev, &amp;bp, &amp;bo);
++		}
++		if (r) {
++			pr_debug(&quot;failed %d to create bo\n&quot;, r);
++			mmput(mm);
++			goto create_bo_failed;
++		}
+ 	}
+ 
+ 	svm_bo = to_svm_range_bo(bo);
+@@ -994,6 +1022,7 @@ svm_range_copy_array(void *psrc, size_t size, uint64_t num_elements,
+ 	*vram_pages = 0;
+ 	for (i = 0; i &lt; num_elements; i++) {
+ 		dma_addr_t *temp;
++
+ 		temp = (dma_addr_t *)dst + i;
+ 		*temp = *((dma_addr_t *)src + i);
+ 		if (*temp&amp;SVM_RANGE_VRAM_DOMAIN)
+@@ -1706,7 +1735,7 @@ static int svm_range_reserve_bos(struct svm_validate_context *ctx, bool intr)
+ 	uint32_t gpuidx;
+ 	int r;
+ 
+-	drm_exec_init(&amp;ctx-&gt;exec, intr ? DRM_EXEC_INTERRUPTIBLE_WAIT: 0, 0);
++	drm_exec_init(&amp;ctx-&gt;exec, intr ? DRM_EXEC_INTERRUPTIBLE_WAIT : 0, 0);</pre>
+    </blockquote>
+    Please drop the unrelated whitespace changes to keep this patch
+    focused on THP support.<br>
     <br>
     Regards,<br>
     Philip
-    <blockquote type="cite" cite="mid:20261218164255.234115-4-xiaogang.chen@amd.com">
+    <blockquote type="cite" cite="mid:20261218164255.234115-2-xiaogang.chen@amd.com">
       <pre wrap="" class="moz-quote-pre">
- 	buf = kvcalloc(npages,
- 		       2 * sizeof(*migrate.src) + sizeof(u64) + sizeof(dma_addr_t),
- 		       GFP_KERNEL);
+ 	drm_exec_until_all_locked(&amp;ctx-&gt;exec) {
+ 		for_each_set_bit(gpuidx, ctx-&gt;bitmap, MAX_GPU_INSTANCE) {
+ 			pdd = kfd_process_device_from_gpuidx(ctx-&gt;process, gpuidx);
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_svm.h b/drivers/gpu/drm/amd/amdkfd/kfd_svm.h
+index 38744e716f74..bc0edf1bb819 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_svm.h
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_svm.h
+@@ -34,7 +34,12 @@
+ #include &quot;amdgpu.h&quot;
+ #include &quot;kfd_priv.h&quot;
+ 
++/* Pages in a PMD-mapped folio; valid with or without THP */
++#define SVM_PMD_NR      (1UL &lt;&lt; PMD_ORDER)
++
+ #define SVM_RANGE_VRAM_DOMAIN (1UL &lt;&lt; 0)
++#define SVM_RANGE_DMA_THP (1UL &lt;&lt; 1)
++
+ #define SVM_ADEV_PGMAP_OWNER(adev)\
+ 			((adev)-&gt;hive ? (void *)(adev)-&gt;hive : (void *)(adev))
+ 
 </pre>
     </blockquote>
     <br>
   </body>
 </html>
 
---------------578VNpTmfYrKbw0xWVHSTAKC--
+--------------igQ9ajlUt00xtcyBKXlAG60x--
