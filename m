@@ -2,43 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40FD56071072
-	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:37:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24FEA60B83F5
+	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:39:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f/8zPW6+
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S6Y2JNCB
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DADD310EE1C;
-	Mon, 21 Dec 2026 17:36:57 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8014010F8DC;
- Mon, 21 Dec 2026 17:36:49 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id BCF2F10F8E6;
+	Mon, 21 Dec 2026 17:38:56 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 329D110F8E6;
+ Mon, 21 Dec 2026 17:38:51 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 64D8842EA0;
- Mon, 21 Dec 2026 17:36:49 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA4691F000DB;
- Mon, 21 Dec 2026 17:36:47 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 84283625E2;
+ Mon, 21 Dec 2026 17:38:50 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFFFA1F000D9;
+ Mon, 21 Dec 2026 17:38:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797874609;
- bh=dsu3xtkEqWrpNoz0o6aXVG/de8bIQbf3BzLNY5OFzH4=;
+ s=k20260515; t=1797874730;
+ bh=2ivDgBVkQMySgbaPURBvbWjqQeXUczdCANOcl6dfTqg=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=f/8zPW6+uVW2eCbJZOMz6cRGZGevfojp1cDJpGaicAUwxwGYmHDKlHQd+B+NCBVQl
- 934yRdKg/Ah/wS77k7LymOIZ9L8Y5I3t/1oSlGAYeoJj2Lx+vVdCJtBWLZcZdi3x5M
- XJ/Pxw6f16Z0jDFmFe4vldPwZyUBfkuk06RIlcE3tnd8Qn6feSRmvTgB9jI9OiDwvJ
- V+t8lv+GLEYDqGtxclJlOSwPIwyQlU6gcxKSmrwImFSu643XhYVeeEVoxZdSkL0G6r
- 7UY4D+/jUXVG29jE3+0YzKFt19brES1gOHPYL0hkjgzntVt63JAz1/tMto7piBrh9+
- A6Kz7BmqmKPuA==
+ b=S6Y2JNCBAh4MavxAMMKpXRHJvHN51yKMSU7mr0KpaCYBYkuyp9CuHhgah7mkXoQDq
+ 6g+07L/zsaeHroaqD3j3JUoqNEue43DzrvEPEDe5uL3Xz+RhwXa8CKDk8UzOCQkCEi
+ h88fL4oQ1MQUM8JtNRzz5KtPT3ZUN2qqnzulSBdSSLy9H3Jri3F8ZBxTG4KAG1llEk
+ QAUZWZGvE+s3hJL0iEZbREIoUQKWLVvOh26w9amFxplfYARbQBkaMSXi9GxDIDyIJu
+ PocPLLTnqhyCp4aHUSnAgb6zU67VewmUzn3SKQv5Amh5/YmGMsa1jWPUaxxnnQzeUt
+ ZnaGvihPmbs6g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Philip Yang <Philip.Yang@amd.com>, Felix Kuehling <felix.kuehling@amd.com>,
+Cc: Horatio Zhang <hongkun.zhang@amd.com>,
+ Hawking Zhang <Hawking.Zhang@amd.com>,
  Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
- christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
- daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
+ Felix.Kuehling@amd.com, christian.koenig@amd.com, Xinhui.Pan@amd.com,
+ airlied@gmail.com, daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amdgpu: Fix GMC v12.1.0 MID1 page fault vmhub
- selection
-Date: Mon, 21 Dec 2026 12:01:17 -0500
-Message-ID: <20261221171316.1184659-762-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] drm/amdkfd: allow 255 queues per process on
+ GFX 12.1.0
+Date: Mon, 21 Dec 2026 12:02:23 -0500
+Message-ID: <20261221171316.1184659-828-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -62,418 +63,322 @@ Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Philip Yang <Philip.Yang@amd.com>
+From: Horatio Zhang <hongkun.zhang@amd.com>
 
-[ Upstream commit 71ad3f6d66e9d0ce85aa969788f4f8ac1e1d13ab ]
+[ Upstream commit cf8112f6714eb3b955cf663371ce44b70a1d220d ]
 
-For GMC v12.1.0, the IH cookie NodeID spacing is 8 (MID0=0x0, MID1=0x8),
-not 4. The wrong divisor caused NPA page faults (node_id=8) to select
-mmhub2 instead of the correct mmhub1.
+GFX 12.1.0 queues are managed by MES, not by the HWS runlist, so the
+127 queue limit does not apply.
 
-Fix the divisor from 4 to 8, and add a comment documenting the NodeID
-to DIE mapping for reference.
+The topology advertises 32 CP queues plus 16 SDMA engines with 6 queues
+each, so creating every queue needs 128 and the last one fails with
+-ENOSPC.
 
-Warn once if page fault from the vmhub but vmhub print fault status
-function not initialized because not all hubs are initialized.
-
-Signed-off-by: Philip Yang <Philip.Yang@amd.com>
-Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
+Signed-off-by: Horatio Zhang <hongkun.zhang@amd.com>
+Reviewed-by: Hawking Zhang <Hawking.Zhang@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The GMC v12.1.0 page-fault handler in this 7.3.6 tree still divides the
-interrupt NodeID by 4. On a second memory die that selects an
-uninitialized VM hub and can oops in the fault IRQ. The fix belongs in
-this tree.
+Backport `cf8112f6714e` to the checked-out **v7.3.6** tree. Its KFD
+driver supports GFX 12.1.0 and enables MES, but rejects a process’s
+128th queue before asking the device queue manager to allocate it. The
+original submission documents that failure in `KFDQMTest.AllQueues`. The
+patch applies cleanly, the patched kernel object builds, and a focused
+test confirms that queue 128 passes the corrected limit. [Local queue-
+count check](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c:341) ·
+[Original test report](https://lore.kernel.org/amd-
+gfx/20260907095011.1223820-1-hongkun.zhang@amd.com/)
 
-## Phase 1: Commit message forensics
+## Phase 1 — Commit message
 
-**Step 1.1:** Record: [drm/amdgpu] [Fix] GMC v12.1.0 MID1 page-fault VM-
-hub selection. The subject is an explicit bug fix in the AMD GPU memory
-controller.
+- **1.1 Record:** Subsystem `drm/amdkfd`, action `allow`. The patch
+  extends the existing 255-queue ceiling to GFX 12.1.0.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Horatio
+  Zhang <hongkun.zhang@amd.com>`, `Reviewed-by: Hawking Zhang
+  <Hawking.Zhang@amd.com>`, and `Signed-off-by: Alex Deucher
+  <alexander.deucher@amd.com>`. The commit has no `Fixes:`, `Reported-
+  by:`, `Tested-by:`, `Acked-by:`, `Link:`, or `Cc:` trailer.
+- **1.3 Record:** The author reports a topology with 32 command-
+  processor queues and 16 SDMA engines offering six queues each. That
+  totals 128. The last creation returns `-ENOSPC` because KFD applies a
+  limit inherited from the HWS runlist to a GPU that uses MES. The
+  message identifies the hardware IP version and gives no kernel
+  release.
+- **1.4 Record:** Despite the verb *allow*, this corrects an observable
+  mismatch between the capacity KFD advertises and the capacity one
+  process can use through the existing queue ioctl. The submission
+  identifies the failing SDMA creation call. [Patch
+  submission](https://lore.kernel.org/amd-
+  gfx/20260907095011.1223820-1-hongkun.zhang@amd.com/)
 
-**Step 1.2:** Record: Tags present:
-- Signed-off-by: Philip Yang \<Philip.Yang@amd.com\> (author)
-- Reviewed-by: Felix Kuehling \<felix.kuehling@amd.com\> (KFD
-  maintainer)
-- Signed-off-by: Alex Deucher \<alexander.deucher@amd.com\> (amdgpu
-  maintainer)
-- No Fixes:, Reported-by:, Tested-by:, Link:, or Cc: stable. Absence of
-  Fixes/Cc stable is expected for this review and is not a negative
-  signal.
-- No syzbot report.
+## Phase 2 — Diff
 
-**Step 1.3:** Record: For GMC v12.1.0 the IH cookie NodeID spacing is 8
-(MID0 = 0x0, MID1 = 0x8), not 4. Dividing by 4 makes a node_id 8 fault
-select mmhub2 instead of mmhub1. The patch changes the divisor to 8,
-documents the NodeID-to-die map, and warns once instead of calling a
-missing per-hub fault-status printer, because not every hub slot is
-initialized. No stack trace, version range, or reproducer steps are in
-the message. The author states the root cause as the wrong divisor.
+- **2.1 Record:** One file, `kfd_process_queue_manager.c`, changes by
+  **+4/−3**. A single hunk modifies `pqm_create_queue()`, including two
+  comment lines.
+- **2.2 Record:** Before the patch, GFX 12.1.0 takes the default
+  `max_queues = 127`. Afterward, its exact IP version selects `255`. The
+  comparison is `queue_count >= max_queues` and runs before queue-slot
+  allocation. With 127 queues already created, request 128 therefore
+  passes this check after the patch.
+- **2.3 Record:** This is a hardware-specific limit-selection bug. The
+  2017 commit introducing 127 explains that HWS uses bit 7 of the queue
+  count in its map-process packet. Local AMDGPU discovery enables MES on
+  GFX 12.1.0, and KFD submits active queues through the MES path. [MES
+  selection](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c:3038) · [Queue
+  submission](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c:2311)
+- **2.4 Record:** Regression risk is low. The exact IP comparison limits
+  the scope, the subsequent debug-process override still applies, and
+  SDMA allocation and device-wide resource checks still run. Raising the
+  ceiling to 255 lets allocation proceed without promising 255 physical
+  queues.
 
-**Step 1.4:** Record: This is not a hidden bug fix. The subject and body
-describe a wrong hardware index and a missing function pointer.
+## Phase 3 — Git history
 
-## Phase 2: Diff analysis
+- **3.1 Record:** Blame identifies `36c2d7eb5e99` as the source of the
+  127 limit and the `-ENOSPC` return, first released in v4.15. The
+  hardware-specific mismatch arose later. `1fca2832e02e` added GFX
+  12.1.0 to KFD, and `d6d64bf9754c` enabled its MES discovery path. Both
+  were present by v7.0-rc1. This dates the relevant code, not the first
+  observed failure.
+- **3.2 Record:** There is no `Fixes:` target. I inspected the original
+  limit and hardware-enablement commits directly and verified the
+  relevant code in this checkout.
+- **3.3 Record:** `3697b9bd7c69` established the 255-queue exception for
+  GFX 9.4.3. Recent changes to the same file include `a107f74c38ed` for
+  a queue-ID leak and `9cfce679d88f` for restore validation. Neither
+  changes the limit at issue.
+- **3.4 Record:** Path-limited author searches found this candidate
+  under Horatio Zhang’s name and email through the upstream commit, with
+  no other matching KFD commit in that history. `MAINTAINERS` names
+  Felix Kuehling for KFD and Alex Deucher as an AMDGPU maintainer.
+  Hawking Zhang supplied the review. [KFD
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:1217) · [AMDGPU
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:22684)
+- **3.5 Record:** The patch uses the existing `KFD_GC_VERSION()`,
+  `IP_VERSION()`, and 255 branch. The local tree has the required device
+  and scheduler support. A clean application and object build confirm
+  that it needs no prerequisite backport.
 
-**Step 2.1:** Record: One file,
-`drivers/gpu/drm/amd/amdgpu/gmc_v12_1.c`. About +23/−1. Functions
-touched: `gmc_v12_1_process_interrupt` only. Scope: single-file surgical
-fix. Most of the added lines are a comment.
+## Phase 4 — Mailing lists
 
-**Step 2.2:** Record:
-- Hunk 1: VMC (MMHUB) faults used `AMDGPU_MMHUB0(node_id / 4)`. After
-  the change they use `node_id / 8`. This is the normal page-fault IRQ
-  path, not an error path. GFX-hub faults are unchanged.
-- Hunk 2: After the fault-status register is read, cleared, and cached,
-  the code called `hub->vmhub_funcs->print_l2_protection_fault_status()`
-  unconditionally. It now returns after `dev_warn_once()` if
-  `vmhub_funcs` or the print callback is NULL.
+- **4.1 Record:** `b4 dig` matched the original submission by patch ID.
+  Its revision search found one standalone v1, dated September 7, 2026.
+  The retrieved thread contains the patch and Hawking Zhang’s review,
+  with no objection, revision request, or stable nomination in either
+  message. [Submission and review](https://lore.kernel.org/amd-
+  gfx/20260907095011.1223820-1-hongkun.zhang@amd.com/)
+- **4.2 Record:** `b4 dig -w` identified `amd-
+  gfx@lists.freedesktop.org`, Horatio Zhang, Hawking Zhang, and Jack
+  Xiao. Hawking replied with `Reviewed-by`. Alex Deucher’s sign-off is
+  in the commit.
+- **4.3 Record:** The submission includes a pre-fix
+  `KFDQMTest.AllQueues` failure at `KFDQMTest.cpp:365` while creating an
+  SDMA queue. The archive search found the report and its quoted review
+  reply. The number of affected users and a post-fix hardware test
+  result are unverified. [Author’s test
+  output](https://lore.kernel.org/amd-
+  gfx/20260907095011.1223820-1-hongkun.zhang@amd.com/)
+- **4.4 Record:** The revision listing, thread, and author/subject
+  search identified a single patch with no companion patch.
+- **4.5 Record:** The cross-list subject and failure-text searches
+  returned the two `amd-gfx` messages. Direct stable-archive requests
+  returned HTTP 403, including on retry, and stable-filtered archive
+  queries returned 404. An independent stable-list discussion remains
+  unverified and carries no weight in the verdict.
 
-**Step 2.3:** Record: Logic bug plus NULL-pointer dereference.
-`AMDGPU_MMHUB0(x)` is `8 + x` (`amdgpu_vm.h`). node_id 8 therefore
-becomes hub index 10 (`AMDGPU_MMHUB0(2)`, the third MMHUB0 instance)
-instead of index 9 (`AMDGPU_MMHUB0(1)`). GMC 12.1 only initializes
-`AMDGPU_MMHUB0(i)` for `i < hweight32(adev->aid_mask)`
-(`gmc_v12_0_sw_init`). `mmhub_v4_2_0_mid_init` sets `vmhub_funcs` only
-for those instances. `adev` comes from `devm_drm_dev_alloc`, so an
-unused slot stays zeroed: register offsets are 0 and `vmhub_funcs` is
-NULL. The handler then does `RREG32`/`WREG32_P` through those zero
-offsets and, if the read is non-zero, calls a NULL function pointer.
+## Phase 5 — Code semantics
 
-The existing IH v7.1 decoder in this tree already documents the real
-encoding: `node_id >> 3` is the MID index
-(`ih_v7_0_node_id_to_die_name`). That is a divide by 8. MID0 stays on
-hub 0 either way (`0/4 == 0/8`).
+- **5.1 Record:** `pqm_create_queue()` is the only modified function.
+  Semcode was unavailable, so I used the diff, `git grep`, and source
+  inspection.
+- **5.2 Record:** There are two direct callers in the driver,
+  `kfd_ioctl_create_queue()` for normal userspace requests and
+  `kfd_criu_restore_queue()` for checkpoint restore. Both run in process
+  context. [Normal creation](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c:446) ·
+  [Restore](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c:1096)
+- **5.3 Record:** The function looks up the process-device record,
+  checks its queue count, assigns a queue ID, initializes the queue, and
+  calls `dev->dqm->ops.create_queue()`. `create_queue_cpsch()` checks
+  device capacity, allocates an SDMA slot when appropriate, increments
+  the process-device count, and calls `add_queue_mes()` for active MES
+  queues. [Device queue creation](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c:2243)
+- **5.4 Record:** `AMDKFD_IOC_CREATE_QUEUE` dispatches to
+  `kfd_ioctl_create_queue()`, which calls the affected function and
+  propagates its error. A process with the required device access can
+  reach it without a privileged ioctl flag. The separate CRIU operation
+  has a capability check. [Ioctl registration](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c:3502)
+- **5.5 Record:** GFX 9.4.3, 9.4.4, and 9.5.0 already use 255 in this
+  function. KFD allocates a 1,024-entry process queue-ID bitmap, and the
+  process-device queue count is an `unsigned int`. Both accommodate the
+  proposed ceiling. [Queue-ID allocation](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c:180) · [KFD
+  limits](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdkfd/kfd_priv.h:98)
 
-**Step 2.4:** Record: The divisor change matches the NodeID map already
-implemented for this IH version. The NULL check only skips the printer;
-it does not change hub programming on an initialized hub. GFX-hub
-selection is untouched. Regression risk is low. Residual limitation: the
-new check is after the status-register read and the `WREG32_P` clear, so
-a still-uninitialized hub can still touch MMIO offset 0 before the warn.
-The node_id 8 case no longer selects that hub.
+## Phase 6 — Local applicability
 
-## Phase 3: Git history
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
+  `1a0388846138`. This checkout selects the GFX 12.1.0 KFD interface and
+  MES block, yet omits 12.1.0 from the 255 branch. The affected code is
+  present. [KFD device selection](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdkfd/kfd_device.c:472) · [Local
+  limit](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c:347)
+- **6.2 Record:** `git apply --check --index` succeeded with a two-line
+  offset. I applied the patch without edits to an isolated copy of this
+  HEAD and built `kfd_process_queue_manager.o` with AMDGPU and HSA
+  enabled. The original checkout’s `.config` disables AMDGPU.
+- **6.3 Record:** The targeted history search found earlier queue-limit
+  work. Reading the live condition and testing its original behavior
+  confirmed that this tree still rejects queue 128 on the target IP.
 
-**Step 3.1:** Record: `git blame` shows `vmhub = AMDGPU_MMHUB0(node_id /
-4)` and the unchecked print call introduced by `4c5f7d73883355`
-(“drm/amdgpu: Add interrupt handler for GFX 12.1.0”, Mukul Joshi,
-committed 2025-12-10). `git merge-base --is-ancestor 4c5f7d73883355
-HEAD` is true. The `/4` was copied from older GMC code
-(`gmc_v9_0_process_interrupt` still uses `node_id / 4`, which matches
-that generation’s spacing). GMC v12.1’s spacing is 8.
+## Phase 7 — Subsystem
 
-**Step 3.2:** Record: No Fixes: tag. Not applicable. The introducing
-commit is in this tree, as checked above.
+- **7.1 Record:** **IMPORTANT**, driver-specific. The affected subsystem
+  is AMD KFD compute queue management under
+  `drivers/gpu/drm/amd/amdkfd/`.
+- **7.2 Record:** The latest 20 local KFD commits show active
+  maintenance, including queue restore, doorbell allocation, GPU reset,
+  and GFX 12.1 SDMA fixes.
 
-**Step 3.3:** Record: Recent history of `gmc_v12_1.c` in this tree is
-TLB-flush and fault-address work (`e3e7fdece7069`, `5227c2c77c386`,
-`cda6ab11c1a25`, `8efa1a11e160d`). None of them change the divisor. `git
-log --grep="vmhub selection"` and `--grep="MID1"` on
-`drivers/gpu/drm/amd/amdgpu/` do not contain this fix. Standalone
-relative to this tree. A public cgit log of a newer tree dates this fix
-to 2026-08-25 and shows later GMC 12.1 commits (including
-`amdgpu_gmc_handle_retry_fault`) that are not in this checkout. The
-patch context matches the pre-refactor handler that is still here.
+## Phase 8 — Impact and risk
 
-**Step 3.4:** Record: Philip Yang already changed this function in-tree
-(`8efa1a11e160d`, 57-bit fault addresses). Felix Kuehling reviewed. Alex
-Deucher applied it. That is the normal amdgpu maintainer path.
+- **8.1 Record:** The affected population is processes using KFD on GFX
+  12.1.0 with enough available resources to reach the old ceiling.
+  `CONFIG_HSA_AMD` depends on AMDGPU. [KFD
+  configuration](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdkfd/Kconfig:6)
+- **8.2 Record:** The trigger is deterministic for ordinary queue
+  creation. One process has 127 queues on a device and requests another.
+  KFD publishes the CP count, SDMA engine counts, and available queues
+  per engine. The exact 32 CP and 16 × 6 SDMA combination comes from the
+  submitting hardware report. Workload prevalence is unverified.
+  [Topology calculation](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdkfd/kfd_topology.c:2128) · [Reported
+  topology](https://lore.kernel.org/amd-
+  gfx/20260907095011.1223820-1-hongkun.zhang@amd.com/)
+- **8.3 Record:** **MEDIUM** severity. A valid userspace queue request
+  fails, preventing the reported workload from using the full advertised
+  capacity. The documented symptom is a failed operation and test.
+- **8.4 Record:** The benefit is concrete for workloads reaching this
+  limit. The risk is low because the patch changes one device match and
+  preserves downstream resource checks. A compiled test of the original
+  and patched admission logic passed **6,168 comparisons**, covering
+  counts 0–256, six IP versions, and both debug states.
 
-**Step 3.5:** Record: The patch uses only symbols that exist here:
-`AMDGPU_MMHUB0`, `SOC_V1_0_IH_CLIENTID_VMC` (`soc_v1_0_ih_clientid.h`),
-`vmhub_funcs->print_l2_protection_fault_status` (set by `mmhub_v4_2_0`
-and `gfxhub_v12_1`), and `dev_warn_once`. No prerequisite commit. It can
-apply on its own.
+## Phase 9 — Synthesis
 
-## Phase 4: Mailing list and external research
+- **9.1 Record:** Evidence for backporting includes the reported
+  hardware test failure, the local MES and ioctl paths, the existing 255
+  precedent, the clean application, the object build, and the boundary
+  test. The main limitations are the narrow trigger and lack of a post-
+  fix run on matching hardware. No local prerequisite or conflict
+  surfaced.
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:8)
 
-**Step 4.1:** Record: The commit is not in this checkout, so `b4 dig -c
-<sha>` could not be run. `https://lore.kernel.org/amd-
-gfx/?q=Fix+GMC+v12.1.0+MID1+page+fault+vmhub` returned HTTP 403. The
-same patch text (blob index `5fe43f7eab29d..ecd17ee160194`, +23/−1)
-appears in an Alex Deucher amd-gfx batch dated 2026-08-21, with
-Reviewed-by Felix Kuehling and Signed-off-by Alex Deucher. It is listed
-in the amd-drm-next-7.4-2026-09-10 pull
-(https://lists.freedesktop.org/archives/amd-
-gfx/2026-September/152797.html). A yocto cgit log of `gmc_v12_1.c` dates
-the commit 2026-08-25. No v2/v3 and no NAK were found in the copies that
-were readable. A scoop index labeled the message “[PATCH 02/13]”; the
-other messages in that digest are unrelated (the first is a KFD CU-mask
-check). That label is not a functional dependency.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Reviewed exact-IP change,
+successful object build, and direct before/after boundary test. Hardware
+retest remains unverified. |
+| Fixes a real user-visible bug | PASS | The submitted test records an
+SDMA creation failure, and the local ioctl propagates the error. |
+| Fixes an important issue | PASS | A supported hardware configuration
+cannot allocate its advertised queues. Functional severity is medium. |
+| Small and contained | PASS | One hunk, one function, +4/−3 including
+comments. |
+| No new feature or API | PASS | The existing queue ioctl, queue types,
+and 255 ceiling are reused. |
+| Applies to this tree | PASS | The unmodified patch applies and the
+affected object compiles on v7.3.6. |
 
-**Step 4.2:** Record: Recipients from `b4 dig -w` are unverified (no
-local SHA, lore 403). The tags that are in the patch show review by
-Felix Kuehling and acceptance by Alex Deucher.
-
-**Step 4.3:** Record: No Reported-by, bugzilla, or syzbot link. The
-failure mode is described by the author: node_id 8 selects the wrong
-hub.
-
-**Step 4.4:** Record: The change does not depend on the UALink/NPA
-series that sits next to it in the 7.4 pull. Those NPA commits show up
-later (2026-09-02 on the cgit log) and are not required for this
-divisor. node_id 8 is MID1 in the IH map that this tree already has.
-
-**Step 4.5:** Record: No stable-list discussion was retrieved (lore
-403). Unverified whether anyone asked for or rejected a stable backport.
-Lack of a Cc: stable tag is not evidence against the fix.
-
-## Phase 5: Code semantic analysis
-
-**Step 5.1:** Record: Only `gmc_v12_1_process_interrupt` is modified. It
-is wired as `.process` of `gmc_v12_1_irq_funcs` and installed for GC
-12.1.0 by `gmc_v12_1_set_irq_funcs()` from `gmc_v12_0_early_init()`.
-
-**Step 5.2:** Record: Callers are the AMDGPU IRQ core via
-`adev->gmc.vm_fault.funcs->process`. GC 12.1 registers VMC fault, UTCL2
-fault, UTCL2 retry, and VMC retry on that source (`gmc_v12_0_sw_init`).
-Context: GPU interrupt handler, including the primary IH ring. Not
-module init.
-
-**Step 5.3:** Record: On the VMC path the function picks `hub =
-&adev->vmhub[vmhub]`, may call `amdgpu_vm_handle_fault` for retry faults
-(that path uses `node_id`, not `vmhub`), then
-`RREG32(hub->vm_l2_pro_fault_status)`,
-`WREG32_P(hub->vm_l2_pro_fault_cntl, ...)`,
-`amdgpu_vm_update_fault_cache(..., vmhub)`, and the print callback.
-`amdgpu_vm_handle_fault` returns true only when SVM restore succeeds;
-otherwise the handler falls through to the status-register path.
-`kgd2kfd_vmfault_fast_path` returns false on the primary IH ring, so the
-first fault continues into that path.
-
-**Step 5.4:** Record: Reachable from userspace. A GPU VM fault (unmapped
-address, SVM miss, no-retry fault) on the VMC client with node_id 8
-enters this function. IH decode stores `entry->node_id = (dw[3] >> 16) &
-0xff` (`amdgpu_ih_decode_iv_helper`). No-retry faults skip the retry
-block and, after the ratelimit check and the non-SR-IOV check, read the
-selected hub’s fault status and call the printer. That is a normal,
-user-triggerable GPU fault, not an init-only path.
-
-**Step 5.5:** Record: `gmc_v9_0` still uses `node_id / 4`, which matches
-that ASIC’s spacing and should not be changed by this patch. No other
-GMC v12.1 copy of this divisor exists. The IH v7.1 helper is the sibling
-that already uses `node_id >> 3`.
-
-## Phase 6: This tree
-
-**Step 6.1:** Record: `git describe HEAD` is `v7.3.6`. Makefile is
-`VERSION=7`, `PATCHLEVEL=3`, `SUBLEVEL=6`. The buggy line is present at
-`drivers/gpu/drm/amd/amdgpu/gmc_v12_1.c:131` (`node_id / 4`) and the
-unchecked call is at line 240. The bug was introduced with the GFX 12.1
-interrupt handler (2025-12-10) and is still unfixed here. IH v7.1, which
-is what GC 12.1 uses (`amdgpu_discovery_set_ih_ip_blocks` for OSSSYS
-7.1.0), already documents MID index as `node_id >> 3` (commit
-`ba82f2b9c12a4`, 2026-04-24, in this tree).
-
-**Step 6.2:** Record: Clean apply. The pre-change lines match this file,
-including the surrounding `SOC_V1_0_IH_CLIENTID_VMC` branch and the
-`amdgpu_vm_update_fault_cache` call immediately above the missing NULL
-check. No conflicting edit of those lines in this tree.
-
-**Step 6.3:** Record: No other fix for this divisor is in this tree
-(`git log --grep` on the amdgpu directory, and the current source still
-divides by 4).
-
-## Phase 7: Subsystem context
-
-**Step 7.1:** Record: DRM amdgpu, GMC/VM fault handling for GC/GMC
-12.1.0. Criticality: IMPORTANT for that GPU, not core kernel. Multi-die
-parts (more than one AID/MID) are the ones that hit node_id 8.
-`soc_v1_0_init_soc_config` builds `aid_mask` from the XCC mask, 4 XCCs
-per AID, and GMC init creates one MMHUB0 instance per set AID bit.
-
-**Step 7.2:** Record: The file is actively maintained in this tree
-through 2026-10-01 (`e3e7fdece7069`). The buggy handler itself has been
-stable since it was added.
-
-## Phase 8: Impact and risk
-
-**Step 8.1:** Record: Device-specific. Affected users are systems with a
-GMC v12.1.0 / GC 12.1.0 GPU that has a second MID (node_id 8). Single-
-MID parts keep the same hub index for node_id 0.
-
-**Step 8.2:** Record: Trigger is an MMHUB/VMC page fault whose IH cookie
-node_id is 8 (MID1). GPU page faults are ordinary (bad GPU address, SVM
-migration miss, no-retry fault) and can be caused by an unprivileged
-process that can submit GPU work. The logging path is ratelimited, but
-the first fault in the window still takes it. SR-IOV VFs return before
-the register read.
-
-**Step 8.3:** Record: Failure mode is a NULL dereference of
-`hub->vmhub_funcs` in the fault interrupt handler when the selected hub
-was never initialized, after a possible RMW of MMIO offset 0. That is a
-kernel oops. Even when the status read is zero and the oops is avoided,
-the real hub’s fault status is not read or cleared, and
-`amdgpu_vm_update_fault_cache` records the wrong vmhub for userspace.
-Severity: HIGH (oops on a user-triggerable GPU fault). Exact damage from
-an MMIO offset-0 RMW was not verified beyond “the offsets are zero on an
-uninitialized hub.”
-
-**Step 8.4:** Record: Benefit is high for these GPUs: stops a wrong-hub
-selection that oopses the fault handler and mis-reports the fault. Risk
-is very low: one arithmetic change that does not affect MID0, plus a
-NULL guard and a comment, confined to one interrupt callback. Benefit
-outweighs risk.
-
-## Phase 9: Synthesis
-
-**Step 9.1:** Record:
-
-For backporting:
-- Real wrong-hub bug, confirmed against the IH v7.1 NodeID layout
-  already in this tree.
-- Uninitialized hub slot leads to a NULL function-pointer call on a
-  userspace-reachable GPU fault path.
-- Small, obviously correct, no new API or feature.
-- Reviewed by Felix Kuehling and applied by Alex Deucher; in drm-next
-  for 7.4 (2026-08-25) and absent from this 7.3.6 tree.
-- Introducing commit is an ancestor of HEAD. Patch context matches this
-  file.
-
-Against:
-- Only multi-MID GMC 12.1 parts hit it.
-- The NULL check does not cover the earlier MMIO access on a still-wrong
-  hub.
-- No public user report or syzbot crash was found; the author’s
-  description is the evidence of the trigger.
-
-Unresolved:
-- Full lore thread and any stable-list discussion (lore returned 403;
-  commit SHA is not in this repo, so `b4 dig` was not run).
-- Whether an MMIO read of offset 0 is typically non-zero on this
-  hardware. The NULL call itself does not depend on that if status is
-  non-zero; if status is zero the oops is skipped and the remaining bug
-  is wrong fault reporting.
-
-**Step 9.2:** Stable rules:
-1. Obviously correct and tested? PASS. Divisor matches the in-tree IH
-   map; maintainer review and sign-off. No separate Tested-by tag.
-2. Fixes a real bug that affects users? PASS. MID1 faults select MMHUB0
-   instance 2, which this driver does not initialize on a 2-AID part.
-3. Important issue? PASS. NULL dereference in the VM-fault IRQ path
-   (HIGH). Also wrong fault-status hub and wrong userspace fault cache.
-4. Small and contained? PASS. One function, roughly 23 lines, mostly a
-   comment.
-5. No new features or APIs? PASS.
-6. Can apply to this tree? PASS. Buggy code and all callees are present;
-   context matches.
-
-**Step 9.3:** Record: No exception category. This is a normal bug fix,
-not a device ID, quirk, DT update, build fix, or documentation-only
-change.
-
-**Step 9.4:** This 7.3.6 tree contains the GFX 12.1 fault handler and
-the IH v7.1 NodeID encoding, and it still divides by 4. The fix is
-small, matches hardware this tree already describes, and prevents an
-oops on MID1 page faults. It should be backported here.
+- **9.3 Record:** This fits the hardware-specific workaround category.
+  It corrects a software limit on an already-supported GPU.
+- **9.4 Record:** The demonstrated allocation failure and narrow fix
+  justify backporting the commit as written to v7.3.6.
 
 ## Verification
 
-- [Phase 1] Parsed the supplied message: Fix subject; SOB Philip Yang;
-  Reviewed-by Felix Kuehling; SOB Alex Deucher; no Fixes, Reported-by,
-  Link, or Cc: stable.
-- [Phase 2] Diff is one file. `node_id / 4` becomes `node_id / 8`. NULL
-  check added before `print_l2_protection_fault_status`.
-- [Phase 2] `AMDGPU_MMHUB0(x)` is `8 + x`; `AMDGPU_MAX_VMHUBS` is 13
-  (`amdgpu_vm.h`). node_id 8 with `/4` is hub 10, in range but the third
-  MMHUB0 instance.
-- [Phase 2] `gmc_v12_0_sw_init` sets `AMDGPU_MMHUB0(i)` only for `i <
-  hweight32(aid_mask)`. `mmhub_v4_2_0_mid_init` assigns `vmhub_funcs`
-  only inside that mask. `devm_drm_dev_alloc` zeroes `adev`.
-- [Phase 2] `ih_v7_0_node_id_to_die_name` uses `mid_id = node_id >> 3`
-  for IH 7.1.0, with MID0 = 0 and MID1 = 8.
-- [Phase 3] `git blame`: divisor and print call from `4c5f7d73883355`
-  (2025-12-10). `git merge-base --is-ancestor` exit 0.
-- [Phase 3] `git log --grep="vmhub selection"` and `--grep="MID1"` on
-  `drivers/gpu/drm/amd/amdgpu/` did not find this fix. File tip in this
-  tree is `e3e7fdece7069` (2026-10-01).
-- [Phase 3] Philip Yang’s prior commit on this file: `8efa1a11e160d`.
-- [Phase 4] lore.kernel.org query returned 403. `b4 dig` not run: commit
-  is not in this repo. Patch body matched the 2026-08-21 amd-gfx copy
-  and the 2026-09-10 drm-next-7.4 pull. Yocto cgit lists the commit on
-  2026-08-25. No NAK seen. `ecd17ee160194` in the diff index line is a
-  blob id, not a commit SHA.
-- [Phase 5] `.process = gmc_v12_1_process_interrupt`; installed from
-  `gmc_v12_0_early_init` for `IP_VERSION(12, 1, 0)`. VMC/UTCL2 fault and
-  retry IRQs registered in `gmc_v12_0_sw_init`.
-- [Phase 5] `amdgpu_ih_decode_iv_helper` sets `node_id` from IH dword 3.
-  `amdgpu_vm_handle_fault` returns false except on successful SVM
-  restore, so the status path still runs. `kgd2kfd_vmfault_fast_path`
-  returns false on the primary ring.
-- [Phase 5] `SOC_V1_0_IH_CLIENTID_VMC` is 0x12. Discovery attaches
-  `ih_v7_0_ip_block` for OSSSYS 7.0.0 and 7.1.0.
-- [Phase 6] `git describe HEAD` = `v7.3.6`. Line 131 is still `node_id /
-  4`. Line 240 is still the unchecked call. Context matches the patch.
-- [Phase 8] Unprivileged GPU work can raise a VM fault. Oops severity is
-  from the NULL `vmhub_funcs` call on an uninitialized hub, verified in
-  source. Harm of an MMIO offset-0 RMW is UNVERIFIED beyond the zeroed
-  offsets.
-- UNVERIFIED: lore thread URL, full reviewer list from `b4 dig -w`,
-  stable-list discussion, and whether register 0 reads back non-zero on
-  this GPU.
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked the repository root, Makefile, `git describe HEAD`, and
+commit object. The scoped `master` search had no match. The
+`origin/master` search found `cf8112f6714e` with the supplied subject,
+body, and trailers. |
+| 2 | Compared the upstream parent and commit, counted the diff, and
+read the entire local function. Confirmed one changed hunk and the order
+of the debug override, count check, and allocation. |
+| 3 | Ran bounded blame, path-limited file and author histories, subject
+searches, commit inspection, and ancestry checks. Distinguished the
+v4.15 HWS limit from the GFX 12.1.0 support present by v7.0. Checked
+maintainer roles against `MAINTAINERS`. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read both retrieved
+messages. Cross-list archive queries recovered the test report and
+review. Direct web and stable-filtered queries had the access failures
+recorded in 4.5. |
+| 5 | Searched callers and read ioctl dispatch, CRIU restore, KFD/MES
+setup, queue-count accounting, queue-ID storage, and SDMA allocation.
+Confirmed both userspace paths and the continuing resource checks. |
+| 6 | Checked local source and related history, dry-ran the patch
+against the index, and applied it in isolation. Built the patched x86-64
+object and verified its `pqm_create_queue` symbol with `nm`. The
+reviewed source file in the original checkout matches HEAD. |
+| 7 | Read the KFD and AMDGPU maintainer entries and the latest 20 path-
+limited KFD commits. |
+| 8 | Compared the author’s topology with the driver’s CP geometry, SDMA
+accounting, and sysfs calculations. Compiled and ran the extracted
+original and patched limit checks. Queue 128 passes the patched check,
+queue 256 hits the new ceiling, and the debug override passes its
+boundary cases. |
+| 9 | Compared the findings with the checked-out stable rules.
+**Unverified:** the host exposes no `/dev/kfd` and its visible GPU has a
+different GFX target, so I could not rerun `KFDQMTest.AllQueues` on GFX
+12.1.0. User prevalence and independent stable-list discussion also
+remain unverified. |
 
- drivers/gpu/drm/amd/amdgpu/gmc_v12_1.c | 24 +++++++++++++++++++++++-
- 1 file changed, 23 insertions(+), 1 deletion(-)
+**YES**
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/gmc_v12_1.c b/drivers/gpu/drm/amd/amdgpu/gmc_v12_1.c
-index 5d0d316fa94e0..d1c279104d7eb 100644
---- a/drivers/gpu/drm/amd/amdgpu/gmc_v12_1.c
-+++ b/drivers/gpu/drm/amd/amdgpu/gmc_v12_1.c
-@@ -100,6 +100,23 @@ static int gmc_v12_1_vm_fault_interrupt_state(struct amdgpu_device *adev,
- 	return 0;
- }
+ drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c b/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c
+index e4cc31826b008..2b86d359c4065 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c
+@@ -341,12 +341,13 @@ int pqm_create_queue(struct process_queue_manager *pqm,
+ 	unsigned int max_queues = 127; /* HWS limit */
  
-+/*
-+ * NodeID definition in interrupt cookie for gmc v12.1.0
-+ *
-+ * DIE		IH Cookie NodeID
-+ * MID0		0x0
-+ * AID0		0x1
-+ * AID0.XCD0	0x2
-+ * AID0.XCD1	0x3
-+ * AID0.XCD2	0x4
-+ * AID0.XCD3	0x5
-+ * MID1		0x8
-+ * AID1		0x9
-+ * AID1.XCD0	0xA
-+ * AID1.XCD1	0xB
-+ * AID1.XCD2	0xC
-+ * AID1.XCD3	0xD
-+ */
- static int gmc_v12_1_process_interrupt(struct amdgpu_device *adev,
- 				       struct amdgpu_irq_src *source,
- 				       struct amdgpu_iv_entry *entry)
-@@ -128,7 +145,7 @@ static int gmc_v12_1_process_interrupt(struct amdgpu_device *adev,
+ 	/*
+-	 * On GFX 9.4.3/9.5.0, increase the number of queues that
+-	 * can be created to 255. No HWS limit on GFX 9.4.3/9.5.0.
++	 * On GFX 9.4.3/9.5.0/12.1.0, increase the number of queues that
++	 * can be created to 255. No HWS limit on GFX 9.4.3/9.5.0/12.1.0.
+ 	 */
+ 	if (KFD_GC_VERSION(dev) == IP_VERSION(9, 4, 3) ||
+ 	    KFD_GC_VERSION(dev) == IP_VERSION(9, 4, 4) ||
+-	    KFD_GC_VERSION(dev) == IP_VERSION(9, 5, 0))
++	    KFD_GC_VERSION(dev) == IP_VERSION(9, 5, 0) ||
++	    KFD_GC_VERSION(dev) == IP_VERSION(12, 1, 0))
+ 		max_queues = 255;
  
- 	if (entry->client_id == SOC_V1_0_IH_CLIENTID_VMC) {
- 		hub_name = "mmhub0";
--		vmhub = AMDGPU_MMHUB0(node_id / 4);
-+		vmhub = AMDGPU_MMHUB0(node_id / 8);
- 	} else {
- 		hub_name = "gfxhub0";
- 		if (adev->gfx.funcs->ih_node_to_logical_xcc) {
-@@ -237,6 +254,11 @@ static int gmc_v12_1_process_interrupt(struct amdgpu_device *adev,
- 
- 	amdgpu_vm_update_fault_cache(adev, entry->pasid, addr, status, vmhub);
- 
-+	if (!hub->vmhub_funcs || !hub->vmhub_funcs->print_l2_protection_fault_status) {
-+		dev_warn_once(adev->dev, "vmhub %d print fault status func not defined\n", vmhub);
-+		return 0;
-+	}
-+
- 	hub->vmhub_funcs->print_l2_protection_fault_status(adev, status);
- 
- 	return 0;
+ 	q = NULL;
 -- 
 2.53.0
 
