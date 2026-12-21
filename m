@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 232AC60C40CB
-	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:42:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E6B960C40CE
+	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:42:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DlaIAs5x
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ns9t0opT
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BB3F910F911;
-	Mon, 21 Dec 2026 17:42:28 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 437CD10F90F;
- Mon, 21 Dec 2026 17:42:22 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3704710F919;
+	Mon, 21 Dec 2026 17:42:43 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 725A110F91A;
+ Mon, 21 Dec 2026 17:42:37 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 2A69F457F3;
- Mon, 21 Dec 2026 17:42:22 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B33961F000DB;
- Mon, 21 Dec 2026 17:42:20 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id DAE666269A;
+ Mon, 21 Dec 2026 17:42:36 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36B9E1F000DE;
+ Mon, 21 Dec 2026 17:42:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797874942;
- bh=k/PrzpwYPWLqJEbbZBgXaIf7LMRaHun5sYjSN1A+V1I=;
+ s=k20260515; t=1797874956;
+ bh=ya9lCqbKJ0SEvh6NxygoCZTM35YHFslLHl6TNxCFnVs=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=DlaIAs5xzNDb9THTj+UA/vOE8LbdEZusF3HdWjoKTTQdT5WBkImXzvz+wMaoDLwj4
- 1cOb9lGGumON+zRzt66MwpVUGPW8BlK93XdUUGmAN0YwtGY52GBNYbcb6savytG83L
- bMICR8BNHgjVgvkroEiW+b2/0/A2WGGDxiLz1VHyZ94uwvQJbXtm5irzcg9xbctT37
- dZXrxjwzqjbgdxZKLgrXb09osYB84dFQwwhIVKnQ0wYJdmuoRmq8iRVCDlbzuVHPFR
- /jAoXQFObnBOGCy+VwLfQEs7oRGP3Cl9n6Q1yur6OHDY8jDBrNmdXG/3BfSU1dcMVB
- 5T1CMmx7iQing==
+ b=Ns9t0opTAr3AStz/9FsoumW9q3b4I8zV/UMS0IduawwU37iIlpgqOqqmECqISrUS7
+ Zf/SjgOh1k1kifKsu2Evi8SsGvWmhhrrwe55tUHg7e/dCizDhcMu0JhzHmBgwTBleg
+ of9Pt8+hT6DSXGXRAeD3qdesQs/1/mKBqXmsX6oYezDQYJboMMxPBgdf2ET6Pd7iNw
+ Irkvufun9jyYXH9ZBtXWgC+AEd+UbGavpjzYCfNdhrDGWRevtMXTOjqvCKRrmE0PHi
+ swPkjkDOXMOPsFcGKgmRjV1WWwJzi252weTZlEtKJV5xUW8dFGhrCxqoumhX6YYy7K
+ gqTA5cBiALP8g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Mukul Joshi <mukul.joshi@amd.com>, Philip Yang <philip.yang@amd.com>,
+Cc: Horatio Zhang <hongkun.zhang@amd.com>,
+ Hawking Zhang <Hawking.Zhang@amd.com>, Lijo Lazar <lijo.lazar@amd.com>,
  Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
  christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
  daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amdgpu: Drop BUG_ON in PDE address
- verification for GFX 12.1
-Date: Mon, 21 Dec 2026 12:04:25 -0500
-Message-ID: <20261221171316.1184659-950-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amdgpu: skip IMU microcode request for GC 12.1
+Date: Mon, 21 Dec 2026 12:04:34 -0500
+Message-ID: <20261221171316.1184659-959-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -66,395 +66,407 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Mukul Joshi <mukul.joshi@amd.com>
+From: Horatio Zhang <hongkun.zhang@amd.com>
 
-[ Upstream commit 2760bfb1fdd1b9eb336ec7e21f88fdf3a399a444 ]
+[ Upstream commit 90e6b21e737d9c00b5df97e1a75aa53694276aea ]
 
-Update the address mask to support 52-bits addresses when validating the
-PDE addresses for GFX 12.1. Currently the address mask was incorrect and
-only permitted 48-bits addresses. Additionally, drop the BUG_ON() and
-replace it with code to reset the invalid address and valid bit if the
-address verification fails. This should help generate a page fault instead
-of crashing the kernel.
+vBIOS has the support of IMU firmware. Requesting it now fails and
+aborts GPU init:
 
-Signed-off-by: Mukul Joshi <mukul.joshi@amd.com>
-Reviewed-by: Philip Yang <philip.yang@amd.com>
+  amdgpu 0001:01:00.0: early_init of IP block <gfx_v12_1> failed -19
+  amdgpu 0001:01:00.0: Fatal error during GPU init
+
+v2: drop the MODULE_FIRMWARE declaration.
+
+Signed-off-by: Horatio Zhang <hongkun.zhang@amd.com>
+Reviewed-by: Hawking Zhang <Hawking.Zhang@amd.com>
+Reviewed-by: Lijo Lazar <lijo.lazar@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The checked-out tree is Linux 7.3.6. `gmc_v12_1_get_vm_pde()` still
-panics on a 48-bit mask while this ASIC already programs a 52-bit
-physical address mask, so this commit should be backported here.
+The local tree is v7.3.6. This commit fixes a fatal amdgpu init failure
+on GC 12.1 hardware that this tree already supports, and the change
+applies cleanly here.
 
-## Phase 1: Commit message forensics
+## PHASE 1: COMMIT MESSAGE FORENSICS
 
-**Step 1.1:** Subject is `drm/amdgpu:` / Drop / remove the `BUG_ON` in
-GFX 12.1 PDE address verification and accept 52-bit PDE addresses.
+**Step 1.1**
+Record: [drm/amdgpu] [skip] [do not request a separate IMU microcode
+file for GC 12.1]. The verb is “skip”; the intent is to stop a firmware
+request that aborts GPU init.
 
-**Record:** [drm/amdgpu] [Drop] [BUG_ON in GFX 12.1 PDE address check;
-allow 52-bit addresses and fault instead of panicking]
-
-**Step 1.2:** Tags present:
-- Signed-off-by: Mukul Joshi \<mukul.joshi@amd.com\> (author)
-- Reviewed-by: Philip Yang \<philip.yang@amd.com\>
-- Signed-off-by: Alex Deucher \<alexander.deucher@amd.com\> (amdgpu
+**Step 1.2**
+Record: Tags present:
+- Signed-off-by: Horatio Zhang <hongkun.zhang@amd.com> (author)
+- Reviewed-by: Hawking Zhang <Hawking.Zhang@amd.com>
+- Reviewed-by: Lijo Lazar <lijo.lazar@amd.com>
+- Signed-off-by: Alex Deucher <alexander.deucher@amd.com> (amdgpu
   maintainer)
-
-No `Fixes:`, `Reported-by:`, `Tested-by:`, `Link:`, or `Cc: stable`.
-Absence of those tags is expected for this review.
-
-**Record:** Author SOB, VM reviewer Reviewed-by, maintainer SOB. No
-syzbot or stable tag.
-
-**Step 1.3:** The PDE check uses a mask that only allows 48-bit
-addresses. GFX 12.1 physical addresses are 52 bits. A failing check hits
-`BUG_ON()` and panics. The replacement clears the address and
-`AMDGPU_PTE_VALID` so the GPU page-faults.
-
-**Record:** [48-bit PDE check rejects legal 52-bit addresses] [kernel
-BUG / panic] [no version range named] [mask too narrow, and `BUG_ON` is
-the wrong failure mode]
-
-**Step 1.4:** This is an explicit crash fix, not a cleanup in disguise.
-
-**Record:** Direct bug fix. Not a hidden fix.
-
-## Phase 2: Diff analysis
-
-**Step 2.1:** One file, `drivers/gpu/drm/amd/amdgpu/gmc_v12_1.c`.
-Function `gmc_v12_1_get_vm_pde()`. About +6/−1 lines. Single-function
-surgical change.
-
-**Record:** [gmc_v12_1.c, +6/−1] [gmc_v12_1_get_vm_pde] [single-file
-surgical fix]
-
-**Step 2.2:** Before, after the VRAM MC adjustment, `BUG_ON(*addr &
-0xFFFF00000000003FULL)` panics if bits 63:48 or 5:0 are set (only bits
-47:6 allowed). After, `if (*addr & ~adev->gmc.pte_addr_mask)` logs the
-address, sets `*addr = 0`, and clears `AMDGPU_PTE_VALID`. The rest of
-the function (snoop bit, PDB fragment size) is unchanged. This runs on
-every non-leaf page-directory update.
-
-**Record:** [panic on bits outside 47:6 → log, zero the address, clear
-VALID, continue]
-
-**Step 2.3:** Logic / memory-safety fix. `0xFFFF00000000003FULL` is a
-48-bit check. For GC 12.1.0, `gmc_v12_0_sw_init()` already sets
-`adev->gmc.pte_addr_mask = 0x000FFFFFFFFFF000ULL` (bits 51:12, commented
-“52 bit PA”) and `dma_addr_bits = 52`. The writer path
-`amdgpu_gmc_set_pte_pde()` already keeps `addr & pte_addr_mask`. The
-`BUG_ON` is stricter than the mask the rest of this driver uses, so a
-legal 52-bit PDE panics before it is written. Clearing VALID turns a bad
-address into a GPU fault.
-
-Page tables are allocated at `AMDGPU_GPU_PAGE_SIZE` (4096), and
-`MMMC_VM_FB_OFFSET` is shifted by 24, so addresses this function builds
-are 4K-aligned. Bits 11:0 are already outside `pte_addr_mask`.
-
-**Record:** [Incorrect address check plus kernel BUG] [48-bit `BUG_ON`
-disagrees with the 52-bit `pte_addr_mask` already installed for GC
-12.1.0; failure now drops VALID instead of panicking]
-
-**Step 2.4:** The fix matches the mask the PTE writer already uses. It
-does not change locking, APIs, or structures. `pte_addr_mask` is stored
-before GART/VM init (`gmc_v12_0_sw_init()` assigns it, then calls
-`gmc_v12_0_gart_init()`). `gmc_v12_1_get_vm_pde` is installed only for
-`IP_VERSION(12, 1, 0)`, which is the same branch that sets the 52-bit
-mask. A zero mask would reject every address; that assignment is already
-in this tree.
-
-**Record:** [Obviously correct, minimal] [Regression risk is low: same
-mask the write path already applies]
-
-## Phase 3: Git history
-
-**Step 3.1:** `git blame` on lines 550–572: the `BUG_ON` comes from
-`5056b75fedc01` (“drm/amdgpu: Add gmc v12_1 gmc callbacks”, author date
-2025-02-24, committer date 2025-12-08, Hawking Zhang). `git merge-base
---is-ancestor` confirms that commit is in HEAD. The snoop-bit line next
-to it is `b8c27208b2876` (Mukul Joshi), also in this tree.
-
-**Record:** [5056b75fedc01] [present in 7.3.6; bug arrived with GFX 12.1
-GMC callbacks]
-
-**Step 3.2:** No `Fixes:` tag. The introducing commit is the one above,
-and it is in this tree.
-
-**Record:** [No Fixes: tag] [introducer 5056b75fedc01 is in this tree]
-[no intermediate replacement of this BUG_ON]
-
-**Step 3.3:** Recent history of `gmc_v12_1.c` is GFX 12.1 enablement and
-bugfix commits (TLB flush, MTYPE, ECC, snoop bit). Nothing in `git log
---grep='PDE address' -- drivers/gpu/drm/amd/amdgpu/gmc_v12_1.c` changes
-this check. The 52-bit mask landed in `2ea989885941` (“drm/amdgpu: Use
-asic specific pte_addr_mask”, 2026-06-03), which is an ancestor of HEAD.
-
-**Record:** [Mask prerequisite 2ea989885941 is already in this tree]
-[this patch is standalone]
-
-**Step 3.4:** Mukul Joshi has a run of GFX 12.1 GMC/PDE commits in this
-file, including `b8c27208b2876` (“Always set snoop bit in PDE on GFX
-12.1”). Philip Yang reviewed; Alex Deucher applied it.
-
-**Record:** [Author already maintains this GFX 12.1 PDE path] [related
-PDE work is already in-tree; this commit is not]
-
-**Step 3.5:** The diff uses `adev->gmc.pte_addr_mask`,
-`AMDGPU_PTE_VALID`, and `dev_err`. All exist. `pte_addr_mask` for GC
-12.1.0 is `0x000FFFFFFFFFF000ULL` at `gmc_v12_0.c:856` and is stored at
-line 916 before any page-table build.
-
-**Record:** [Depends only on code already in 7.3.6] [applies standalone]
-
-## Phase 4: Mailing list
-
-**Step 4.1:** The commit is not in this tree, so there is no local SHA
-for `b4 dig`. Mail-archive has the submission: “[PATCH 09/13]
-drm/amdgpu: Drop BUG_ON in PDE address verification for GFX 12.1”, Alex
-Deucher, 21 Aug 2026, from Mukul Joshi. The diff matches this review
-(same pre/post index `0d89cae582a8a..e8e35d1b22765`). It was merged via
-the amd-drm-next-7.4-2026-09-10 pull. Later November 2026 GFX 12.1
-patches (“set the A+A VF SYSTEM bit”) insert code above this exact
-`pte_addr_mask` check, so upstream kept the check as written.
-
-**Record:** [mail-archive patch 09/13, 2026-08-21; pulled in drm-
-next-7.4] [single submitted revision visible] [Reviewed-by already on
-the patch; no NAK in the search hits] [no stable nomination found]
-
-**Step 4.2:** `b4 dig -w` could not be run (no local SHA). The patch
-carries Philip Yang’s Reviewed-by and Alex Deucher’s Signed-off-by, and
-it went through the amd-gfx drm-next pull.
-
-**Record:** [Maintainer applied it; Philip Yang reviewed it. Full
-original Cc list not retrieved]
-
-**Step 4.3:** No `Reported-by:` or bugzilla/syzbot link. The bug is
-described by the author as a wrong mask on a path that `BUG_ON`s.
-
-**Record:** [No external bug tracker. Failure mode is a kernel BUG on a
-legal PDE address]
-
-**Step 4.4:** Numbered 09/13, but the hunk only replaces this `BUG_ON`
-and the preimage matches 7.3.6 exactly. Later A+A SYSTEM-bit patches are
-additional behavior and are not required for this fix.
-
-**Record:** [Standalone relative to this tree] [later patches build on
-it; they are not prerequisites]
-
-**Step 4.5:** No stable-list discussion found. The drm-next-7.4 pull is
-the only later mention.
-
-**Record:** [No stable-list debate found]
-
-## Phase 5: Code semantic analysis
-
-**Step 5.1:** Modified function: `gmc_v12_1_get_vm_pde`. Wired through
-`gmc_v12_1_gmc_funcs.get_vm_pde` and `amdgpu_gmc_get_vm_pde()`.
-
-**Record:** [gmc_v12_1_get_vm_pde]
-
-**Step 5.2:** Callers:
-- `amdgpu_vm_pte_update_flags()` in `amdgpu_vm_pt.c` for every level
-  other than `AMDGPU_VM_PTB` (page-directory updates)
-- `amdgpu_vm_pt_clear()` in the same file for non-PTB clears
-- `amdgpu_gmc_get_pde_for_bo()` → `amdgpu_gmc_pd_addr()`
-
-`amdgpu_vm_pte_update_flags()` is called from `amdgpu_vm_ptes_update()`,
-which `amdgpu_vm_update_range()` uses. That is the normal VM map/update
-path (`amdgpu_vm_bo_update()` and callers). It runs in process context
-for GPU virtual-memory updates, not in hardirq.
-
-**Record:** [VM map, clear, and PD-address paths. Reachable from
-ordinary GPU buffer mapping]
-
-**Step 5.3:** Callees in the touched block: `dev_err` on the new failure
-path. The function otherwise adjusts the VRAM address and sets
-`AMDGPU_PTE_SNOOPED` / `AMDGPU_PDE_BFS_GFX12`.
-
-**Record:** [dev_err; flag and address update only]
-
-**Step 5.4:** Userspace with the DRM/KFD node maps a buffer →
-`amdgpu_vm_update_range` → `amdgpu_vm_ptes_update` →
-`amdgpu_vm_pte_update_flags` → `gmc_v12_1_get_vm_pde`. On GC 12.1.0 that
-is the standard page-directory update. A PDE whose physical address has
-bits 51:48 set (allowed by the 52-bit DMA mask and `pte_addr_mask`) hits
-`BUG_ON` and panics the machine.
-
-**Record:** [Userspace GPU mapping reaches this on GFX 12.1] [yes,
-reachable from userspace that can use the GPU]
-
-**Step 5.5:** `gmc_v12_0_get_vm_pde` and older GMC versions still have
-the 48-bit `BUG_ON`. Those ASICs set a 48-bit (or smaller)
-`pte_addr_mask`. This commit only changes the GFX 12.1 helper, which is
-the one whose mask is already 52-bit. Leaving the others alone matches
-the per-ASIC masks.
-
-**Record:** [Same BUG_ON remains on older GMC, where the 48-bit mask
-matches the hardware]
-
-## Phase 6: Local tree
-
-**Step 6.1:** `git describe HEAD` is `v7.3.6`. Makefile is `VERSION 7 /
-PATCHLEVEL 3 / SUBLEVEL 6`. `gmc_v12_1.c` exists and line 556 is still
-`BUG_ON(*addr & 0xFFFF00000000003FULL)`. GC 12.1.0 support, including
-the 52-bit mask in `gmc_v12_0_sw_init()`, is in this tree.
-
-**Record:** [Buggy BUG_ON is in 7.3.6 at gmc_v12_1.c:556] [introduced
-with GMC 12.1 callbacks, which this tree contains]
-
-**Step 6.2:** The preimage matches the patch context (same adjustment,
-same `BUG_ON`, same snoop bit afterward). It should apply cleanly.
-
-**Record:** [Clean apply]
-
-**Step 6.3:** No “Invalid PDE address” string and no other replacement
-of this `BUG_ON` in this file.
-
-**Record:** [No existing fix for this bug in 7.3.6]
-
-## Phase 7: Subsystem
-
-**Step 7.1:** DRM amdgpu GMC (GPU memory controller / GPU VM). Driver-
-specific, but a panic during VM updates takes down the whole machine.
-Not staging.
-
-**Record:** [drivers/gpu/drm/amd/amdgpu] [IMPORTANT for GFX 12.1
-systems; peripheral relative to all kernels]
-
-**Step 7.2:** `gmc_v12_1.c` is actively changing in this tree (TLB,
-MTYPE, ECC, fault addresses). The bug has been present since the helper
-was added.
-
-**Record:** [Active GFX 12.1 development; this particular check was
-never updated after the 52-bit mask was added]
-
-## Phase 8: Impact and risk
-
-**Step 8.1:** Only GC 12.1.0 (`IP_VERSION(12, 1, 0)`), because only that
-IP installs `gmc_v12_1_gmc_funcs` and the 52-bit mask. Everyone else is
-unaffected.
-
-**Record:** [Driver-specific: GFX 12.1 GPUs]
-
-**Step 8.2:** Trigger is a PDE update whose address has bits set outside
-47:6. Bits 51:48 are legal for this ASIC (`dma_addr_bits = 52`,
-`pte_addr_mask` bits 51:12). That happens on the normal VM update path,
-including system-memory page tables under the 52-bit DMA mask and VRAM
-MC addresses whose FB offset uses those bits (`MMHUB 4.2` `FB_OFFSET` is
-28 bits shifted by 24, so it can occupy bits 51:24). A process that can
-submit GPU work can hit it. It is not a rare error-recovery path.
-
-**Record:** [Normal GPU VM page-directory updates on GFX 12.1 when the
-PDE PA uses bits 51:48, or any out-of-range PDE] [reachable by a GPU
-user]
-
-**Step 8.3:** `BUG_ON` is a kernel panic. The replacement is a GPU page
-fault plus one `dev_err`.
-
-**Record:** [Kernel panic] [CRITICAL]
-
-**Step 8.4:** Benefit is high on the hardware this tree already
-supports: stops a panic and lets 52-bit PDEs work the way
-`pte_addr_mask` already says they should. Risk is low: six lines, one
-function, mask already initialized for this IP, same mask the PTE writer
-uses.
-
-**Record:** [Benefit high for GFX 12.1] [Risk low] [Favor backport]
-
-## Phase 9: Synthesis
-
-**Step 9.1:** For: real kernel panic on a userspace-reachable GPU VM
-path; mask contradicts the 52-bit programming already in this tree; fix
-is tiny, reviewed, applied by the maintainer, and still the upstream
-check; preimage matches 7.3.6; prerequisite mask commit is already here.
-
-Against: only GFX 12.1; no `Fixes:` or syzbot report (expected, not a
-reason to reject); patch was numbered 09/13, but the hunk does not need
-the rest of that series.
-
-Unresolved: full lore reply thread and original Cc list (`b4 dig` needs
-a SHA this tree does not have). Mail-archive shows the patch and the
-drm-next-7.4 pull, and no NAK. That gap does not weaken the code-level
-evidence.
-
-**Step 9.2:**
-1. Obviously correct and tested? **PASS** — matches `pte_addr_mask`,
-   reviewed by Philip Yang, applied by Alex Deucher.
-2. Fixes a real bug that affects users? **PASS** — legal 52-bit PDE
-   addresses panic on GFX 12.1 VM updates.
-3. Important? **PASS** — kernel BUG / panic (CRITICAL).
-4. Small and contained? **PASS** — one function, about six lines.
-5. No new features or APIs? **PASS** — failure-mode and mask correction
-   only.
-6. Applies to this tree? **PASS** — buggy code and the 52-bit mask are
-   both in 7.3.6; context matches.
-
-**Step 9.3:** Not a device-ID, quirk, DT, build, or documentation
-exception. It qualifies as a normal crash fix.
-
-**Step 9.4:** Backport it to this 7.3.6 tree. GFX 12.1 support and the
-52-bit PDE mask are already here; the check that still panics is the
-piece that was left behind.
+- No Fixes:, Reported-by:, Tested-by:, Link:, or Cc: stable. Absence of
+  those tags is expected for this review and is not a negative signal.
+- Body note: “v2: drop the MODULE_FIRMWARE declaration.”
+
+**Step 1.3**
+Record: On a real device (`0001:01:00.0`), requesting IMU firmware fails
+and `gfx_v12_1` early init returns -19 (`-ENODEV`).
+`amdgpu_driver_load_kms()` then logs “Fatal error during GPU init”. The
+author states vBIOS already contains the IMU firmware, so the separate
+`amdgpu/gc_12_1_0_imu.bin` request is wrong on the production path. No
+kernel version range is named.
+
+**Step 1.4**
+Record: This is an explicit bug fix, not a disguised cleanup. v2 only
+removes a firmware-module declaration that advertised a file the driver
+should not request.
+
+## PHASE 2: DIFF ANALYSIS
+
+**Step 2.1**
+Record: Two files, +2/−3.
+- `drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c`: one condition in
+  `gfx_v12_1_init_microcode()`
+- `drivers/gpu/drm/amd/amdgpu/imu_v12_1.c`: delete
+  `MODULE_FIRMWARE("amdgpu/gc_12_1_0_imu.bin")`
+Scope: single-subsystem, surgical.
+
+The committed patch (90e6b21e737d) is:
+
+```diff
+        if (adev->gfx.imu.funcs) {
+- if (adev->gfx.imu.funcs->init_microcode) {
++               if (adev->gfx.imu.funcs->init_microcode &&
++                   adev->firmware.load_type != AMDGPU_FW_LOAD_PSP) {
+                        err = adev->gfx.imu.funcs->init_microcode(adev);
+```
+
+plus removal of the `MODULE_FIRMWARE` line.
+
+**Step 2.2**
+Record:
+- Hunk 1 (normal probe path inside `gfx_v12_1_init_microcode`): before,
+  any non-NULL `init_microcode` hook was called. After, that hook runs
+  only when firmware load type is not PSP. PSP is the default for this
+  ASIC class (`amdgpu_fw_load_type` defaults to -1, and
+  `amdgpu_ucode_get_load_type()` maps that to `AMDGPU_FW_LOAD_PSP`).
+- Hunk 2: the module no longer declares `amdgpu/gc_12_1_0_imu.bin` to
+  userspace/initramfs tooling. `imu_v12_1_init_microcode()` still calls
+  `amdgpu_ucode_request()` for the non-PSP paths (direct and RLC
+  backdoor), which are the paths that actually program IMU RAM from that
+  blob.
+
+**Step 2.3**
+Record: Logic/correctness fix. `imu_v12_1_init_microcode()` requests
+`amdgpu/%s_imu.bin` with `AMDGPU_UCODE_REQUIRED`.
+`amdgpu_ucode_request()` turns a missing file into `-ENODEV`. That error
+is returned from `gfx_v12_1_init_microcode()`, so
+`gfx_v12_1_early_init()` fails. In `amdgpu_device.c`, a non-`-ENOENT`
+early-init error sets `total = false` and the function returns
+`-ENODEV`, which `amdgpu_driver_load_kms()` reports as a fatal GPU init
+error.
+
+On the PSP path, `gfx_v12_1_hw_init()` does not call
+`imu.funcs->load_microcode`. That call exists only for
+`AMDGPU_FW_LOAD_DIRECT` and, via
+`gfx_v12_1_rlc_backdoor_autoload_enable()`, for
+`AMDGPU_FW_LOAD_RLC_BACKDOOR_AUTO`. Skipping `init_microcode` on PSP
+therefore leaves `adev->gfx.imu_fw` NULL on a path that never
+dereferences it. PSP’s `fw_load_skip_check()` skips ucode slots whose
+`fw` pointer is NULL, so IMU_I/IMU_D are not uploaded from a missing
+file. vBIOS supplies that firmware instead.
+
+**Step 2.4**
+Record: Obviously correct and minimal. Direct and backdoor loading still
+request and program the blob. The PSP path, which is what fails in the
+log, stops treating a vBIOS-resident image as a required linux-firmware
+file. Regression risk is low: no new lock, no API change, and the error
+path that currently kills init is the path being bypassed.
+
+## PHASE 3: GIT HISTORY
+
+**Step 3.1**
+Record: `git blame` on `gfx_v12_1.c` lines 567–580 and `imu_v12_1.c`
+lines 35–55 attributes the request to `a0f8297068cf5` (“drm/amdgpu: add
+imu support for gc 12_1”, Likun Gao, committed 2025-12-08). The
+surrounding gfx microcode init came from `ad5f1ee0a9b03` (“drm/amdgpu:
+Add initial support for gfx v12_1”, same day). Both are ancestors of
+HEAD.
+
+**Step 3.2**
+Record: No Fixes: tag. The introducing commit is `a0f8297068cf5`, and
+`git merge-base --is-ancestor` confirms it is in this tree. The fix
+itself, `90e6b21e737d9c00b5df97e1a75aa53694276aea` (Horatio Zhang,
+2026-08-31, committed by Alex Deucher 2026-09-02), is not an ancestor of
+HEAD.
+
+**Step 3.3**
+Record: Recent history of these files is other GC 12.1 work
+(clockgating, IP dump, partition switch). None of it changes the
+unconditional IMU request. Standalone patch, not “patch X/Y”.
+
+**Step 3.4**
+Record: Horatio Zhang has other amdgpu fixes in this tree (RAS poison
+IRQs, a NULL deref in VRAM recovery). This IMU change was reviewed by
+Hawking Zhang and Lijo Lazar and committed by Alex Deucher.
+
+**Step 3.5**
+Record: No prerequisite commit. `gfx_v12_1_imu_funcs.init_microcode`,
+`AMDGPU_FW_LOAD_PSP`, and the `MODULE_FIRMWARE` line all exist here. The
+fix stands alone.
+
+## PHASE 4: MAILING LIST
+
+**Step 4.1**
+Record: `b4 dig -c 90e6b21e737d` found the series.
+- v1:
+  https://patch.msgid.link/20260831090909.30544-1-hongkun.zhang@amd.com
+  (2026-08-31)
+- v2 (applied):
+  https://patch.msgid.link/20260831133144.65852-1-hongkun.zhang@amd.com
+  (2026-08-31)
+
+v2 is what landed. The only stated change from v1 is dropping
+`MODULE_FIRMWARE`. Lijo Lazar replied to v2 with `Reviewed-by` and no
+objections. Hawking Zhang’s Reviewed-by was already on the v2
+submission. No NAK. No stable nomination in the thread. The patch was
+included in Alex Deucher’s amd-drm-next-7.4 pull (2026-09-10).
+
+**Step 4.2**
+Record: v2 recipients were amd-gfx, Hawking Zhang, and Shiwu Zhang. Lijo
+Lazar reviewed it on-list. Alex Deucher applied it.
+
+**Step 4.3**
+Record: No separate bugzilla or syzbot report. The commit itself quotes
+the failure from device `0001:01:00.0`: early_init of `gfx_v12_1` failed
+-19, then fatal GPU init. That matches `amdgpu_ucode_request()`
+returning `-ENODEV` and `amdgpu_device.c` / `amdgpu_kms.c`.
+
+**Step 4.4**
+Record: Single-patch series. The other Horatio Zhang commits in the 7.4
+pull (soc rev_id, 255 KFD queues) are unrelated and are not required for
+this fix.
+
+**Step 4.5**
+Record: No stable-list discussion of this fix turned up. That is
+expected; it does not argue against backporting.
+
+## PHASE 5: CODE SEMANTIC ANALYSIS
+
+**Step 5.1**
+Record: Modified function: `gfx_v12_1_init_microcode()`. Declaration
+removed: `MODULE_FIRMWARE("amdgpu/gc_12_1_0_imu.bin")`. The callee that
+fails is `imu_v12_1_init_microcode()`.
+
+**Step 5.2**
+Record: `gfx_v12_1_init_microcode()` is called only from
+`gfx_v12_1_early_init()` (`gfx_v12_1.c:3290`). `gfx_v12_1_early_init` is
+the IP block’s `.early_init`, invoked from the IP early-init loop in
+`amdgpu_device.c` during `amdgpu_driver_load_kms()` →
+`amdgpu_device_init()`. That is device probe, every boot.
+`imu_v12_1_init_microcode` is reached through `gfx_v12_1_imu_funcs`,
+installed by `gfx_v12_1_set_imu_funcs()` for non-SR-IOV functions.
+
+**Step 5.3**
+Record: `imu_v12_1_init_microcode()` calls `amdgpu_ucode_request(...,
+AMDGPU_UCODE_REQUIRED, "amdgpu/%s_imu.bin")`. On success and PSP load it
+would also register `AMDGPU_UCODE_ID_IMU_I` and `AMDGPU_UCODE_ID_IMU_D`.
+On failure it logs and returns the error. `imu_v12_1_load_microcode()`
+returns `-EINVAL` if `imu_fw` is NULL, but `gfx_v12_1_hw_init()` calls
+it only for direct load, and the backdoor path calls it only for
+`AMDGPU_FW_LOAD_RLC_BACKDOOR_AUTO`.
+
+**Step 5.4**
+Record: Probe path: userspace opens the DRM device / the driver binds
+the PCI GPU → `amdgpu_driver_load_kms` → `amdgpu_device_init` →
+`gfx_v12_1_early_init` → `gfx_v12_1_init_microcode` →
+`imu_v12_1_init_microcode` → `request_firmware`. Default `fw_load_type`
+(-1) selects PSP, so every normal GC 12.1 boot hits the failing request.
+An unprivileged user does not invoke it through a syscall; the device
+simply fails to initialize.
+
+**Step 5.5**
+Record: GC 12.0 and GC 11 still request a real `*_imu.bin` and keep
+their `MODULE_FIRMWARE` lines. Those files are part of linux-firmware.
+GC 12.1 is the case where vBIOS owns the image. PSP already has a
+related skip for MP0 15.0.8 (“IMU ucode is part of IFWI”), which skips
+upload of an already-loaded blob; it does not stop the required
+`request_firmware` that fails here.
+
+## PHASE 6: THIS TREE
+
+**Step 6.1**
+Record: `git describe HEAD` is `v7.3.6` (`VERSION=7`, `PATCHLEVEL=3`,
+`SUBLEVEL=6`). Both files exist. The buggy condition is still at
+`gfx_v12_1.c:573-575`, and `MODULE_FIRMWARE("amdgpu/gc_12_1_0_imu.bin")`
+is still at `imu_v12_1.c:35`. IP discovery registers
+`gfx_v12_1_ip_block` for `IP_VERSION(12, 1, 0)`. The bug has been in the
+tree since the December 2025 IMU enablement, which is contained in
+7.3.y.
+
+**Step 6.2**
+Record: Clean apply. The v2 hunk context (`adev->gfx.mec2_fw = NULL`
+plus the `init_microcode` if) matches this tree exactly. Line numbers
+differ (upstream hunk at 582, local code at 574) because of unrelated
+earlier lines, not because the changed code diverged.
+
+**Step 6.3**
+Record: `git log --grep="IMU" -- gfx_v12_1.c imu_v12_1.c` shows only the
+original enablement and a partition-switch commit. No alternate fix is
+present. `git merge-base --is-ancestor 90e6b21e737d HEAD` fails.
+
+## PHASE 7: SUBSYSTEM
+
+**Step 7.1**
+Record: DRM amdgpu. Criticality IMPORTANT: a production GPU driver. The
+failure is limited to GC 12.1 devices, which this tree already binds.
+
+**Step 7.2**
+Record: The GC 12.1 files are actively maintained in this tree
+(clockgating, IP dump, partition switch, golden settings). The IMU
+request itself has been unchanged since it was added.
+
+## PHASE 8: IMPACT AND RISK
+
+**Step 8.1**
+Record: Driver-specific and hardware-specific. Users of AMD GPUs whose
+discovery IP is GC 12.1.0. SR-IOV VFs do not install `imu.funcs`, so
+they do not take this path. Bare-metal and PF loads do.
+
+**Step 8.2**
+Record: Trigger is every driver probe when `fw_load_type` is the default
+(-1 → PSP). That is the normal boot path, not an error-injection or
+debug path. Forcing direct (0) or RLC backdoor (3) still requests the
+file, which those paths need.
+
+**Step 8.3**
+Record: Failure mode is fatal GPU initialization: the device does not
+come up (`early_init ... failed -19`, then “Fatal error during GPU
+init”). Severity HIGH for owners of this GPU. It is a failed probe, not
+a kernel panic.
+
+**Step 8.4**
+Record: Benefit is high: supported hardware initializes instead of
+failing at probe. Risk is very low: two files, five lines, no new API,
+PSP path no longer depends on a file vBIOS already provides, and the
+paths that program IMU from a file are unchanged.
+
+## PHASE 9: SYNTHESIS
+
+**Step 9.1**
+For: real probe failure with a captured log; `-ENODEV` matches
+`amdgpu_ucode_request()`; default load type is PSP; PSP init does not
+use `imu_fw`; introducing commit is in v7.3.6; fix is three lines,
+reviewed by Hawking Zhang and Lijo Lazar, applied by Alex Deucher; v2 is
+the latest revision and applies cleanly.
+
+Against: none that hold. It does not add a driver, an API, or a feature.
+It does not depend on other 7.4 commits.
+
+Unresolved: the full v1 review mail was not saved; the commit message
+and v2 thread already state that v2’s change was dropping
+`MODULE_FIRMWARE`. No stable-list thread was found.
+
+**Step 9.2**
+1. Obviously correct and tested? PASS. Vendor log, two reviewers,
+   maintainer commit, and the PSP vs direct/backdoor split matches
+   `gfx_v12_1_hw_init()`.
+2. Fixes a real bug that affects users? PASS. GC 12.1 probe fails on the
+   default firmware path.
+3. Important issue? PASS. The GPU does not initialize.
+4. Small and contained? PASS. +2/−3 in two files, one function.
+5. No new features or APIs? PASS. Removes a bad required request and its
+   module firmware tag.
+6. Can apply to this tree? PASS. Context matches v7.3.6.
+
+**Step 9.3**
+Record: Not a device-ID, quirk-table, DT, build, or documentation
+exception. It qualifies as an ordinary bug fix.
+
+**Step 9.4**
+v7.3.6 already contains GC 12.1 IMU support and still requires
+`amdgpu/gc_12_1_0_imu.bin` during early init. On the default PSP load
+path that file is not how this GPU gets IMU firmware, the request
+returns `-ENODEV`, and the driver aborts with a fatal init error.
+Skipping the request only for PSP, and dropping the matching
+`MODULE_FIRMWARE` line, is the fix that landed upstream. Direct and
+backdoor loads still load the blob. The patch is small, reviewed, and
+applies to this tree.
 
 Verification:
-- [Phase 1] Parsed subject and body from the review request. Tags: Mukul
-  Joshi SOB, Philip Yang Reviewed-by, Alex Deucher SOB. No
-  Fixes/Reported-by/Cc stable.
-- [Phase 2] Diff is the `BUG_ON(*addr & 0xFFFF00000000003FULL)` in
-  `gmc_v12_1_get_vm_pde` replaced by `*addr & ~adev->gmc.pte_addr_mask`,
-  then `*addr = 0` and `*flags &= ~AMDGPU_PTE_VALID`.
-- [Phase 2] Local `gmc_v12_0.c:845-857` and `:916`: GC 12.1.0 sets
-  `pte_addr_mask = 0x000FFFFFFFFFF000ULL` and `dma_addr_bits = 52`
-  before `gmc_v12_0_gart_init()`.
-- [Phase 2] `amdgpu_gmc_set_pte_pde()` already writes `addr &
-  pte_addr_mask`. `AMDGPU_GPU_PAGE_SIZE` is 4096. `AMDGPU_PTE_VALID` is
-  bit 0.
-- [Phase 3] `git blame` line 556: `5056b75fedc01`. `git merge-base --is-
-  ancestor` of that commit and of `2ea989885941` both succeed. `git log
-  --grep='PDE address' -- gmc_v12_1.c` is empty.
-- [Phase 4] `b4 dig` not run: commit is not in this tree and no SHA was
-  available. Mail-archive has PATCH 09/13 (2026-08-21) with the same
-  diff index. drm-next-7.4 pull (2026-09-10) lists the subject. Later
-  A+A patches keep this check. No NAK found. Full reply thread
-  UNVERIFIED.
-- [Phase 5] Call chain: `amdgpu_vm_update_range` →
-  `amdgpu_vm_ptes_update` → `amdgpu_vm_pte_update_flags` (level != PTB)
-  → `amdgpu_gmc_get_vm_pde` → `gmc_v12_1_get_vm_pde`. Also
-  `amdgpu_vm_pt_clear` and `amdgpu_gmc_get_pde_for_bo`.
-- [Phase 6] `git describe HEAD` = `v7.3.6`. Makefile `7.3.6`. BUG_ON
-  still at `gmc_v12_1.c:556`. Function pointer installed only for
-  `IP_VERSION(12, 1, 0)` in `gmc_v12_0_early_init()`.
-- [Phase 8] Failure mode verified in source: `BUG_ON` on the VM PDE
-  update path. Severity CRITICAL. How often bits 51:48 are set on
-  shipping VBIOS is not measured here; the driver already contracts for
-  52-bit PAs, and that is what the panic rejects.
+- [Phase 1] Commit message: vBIOS has IMU firmware; log shows
+  `early_init of IP block <gfx_v12_1> failed -19` and `Fatal error
+  during GPU init`; v2 drops `MODULE_FIRMWARE`. Tags: SOB Horatio Zhang,
+  Reviewed-by Hawking Zhang and Lijo Lazar, SOB Alex Deucher.
+- [Phase 2] Upstream patch 90e6b21e737d is +2/−3. Condition added in
+  `gfx_v12_1_init_microcode`;
+  `MODULE_FIRMWARE("amdgpu/gc_12_1_0_imu.bin")` removed.
+- [Phase 2] `amdgpu_ucode_request()` returns `-ENODEV` when
+  `request_firmware` fails for `AMDGPU_UCODE_REQUIRED`
+  (`amdgpu_ucode.c`).
+- [Phase 2] `gfx_v12_1_hw_init()` calls `load_microcode` only for
+  `AMDGPU_FW_LOAD_DIRECT` and, through backdoor autoload,
+  `AMDGPU_FW_LOAD_RLC_BACKDOOR_AUTO`. PSP waits for RLC autoload and
+  does not call it.
+- [Phase 2] `fw_load_skip_check()` returns true when `!ucode->fw`.
+- [Phase 3] `git blame`: request introduced by `a0f8297068cf5`
+  (2025-12-08). `git merge-base --is-ancestor a0f8297068cf5 HEAD`
+  succeeded. Same check for `90e6b21e737d` failed.
+- [Phase 3] `git log --grep=IMU` on the two files: no later fix of this
+  request.
+- [Phase 4] `b4 dig -c 90e6b21e737d`: v1 and v2 on 2026-08-31; applied
+  version is v2. `b4 dig -w`: amd-gfx, Hawking Zhang, Shiwu Zhang. Saved
+  thread: Lijo Lazar replied `Reviewed-by` with no objections. Included
+  in the 2026-09-10 drm-next-7.4 pull.
+- [Phase 5] Only caller of `gfx_v12_1_init_microcode` is
+  `gfx_v12_1_early_init`. That is the IP `.early_init` used from
+  `amdgpu_device.c` during driver load. `gfx_v12_1_set_imu_funcs()`
+  installs the hooks when not an SR-IOV VF.
+- [Phase 6] `git describe HEAD` = `v7.3.6`. Local lines
+  `gfx_v12_1.c:571-577` and `imu_v12_1.c:35` match the v2 hunk.
+  Discovery adds `gfx_v12_1_ip_block` for `IP_VERSION(12, 1, 0)`.
+- [Phase 6] `amdgpu_fw_load_type` default is -1;
+  `amdgpu_ucode_get_load_type()` default branch returns
+  `AMDGPU_FW_LOAD_PSP` for that value.
+- [Phase 8] `amdgpu_device.c` returns `-ENODEV` when early_init fails;
+  `amdgpu_kms.c` prints “Fatal error during GPU init”.
+- UNVERIFIED: full text of the v1 review comments. v2’s stated delta
+  (drop `MODULE_FIRMWARE`) is in the commit and the saved v2 mail.
 
 **YES**
 
- drivers/gpu/drm/amd/amdgpu/gmc_v12_1.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c | 3 ++-
+ drivers/gpu/drm/amd/amdgpu/imu_v12_1.c | 2 --
+ 2 files changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/gmc_v12_1.c b/drivers/gpu/drm/amd/amdgpu/gmc_v12_1.c
-index d1c279104d7eb..4ce6a3b80aec6 100644
---- a/drivers/gpu/drm/amd/amdgpu/gmc_v12_1.c
-+++ b/drivers/gpu/drm/amd/amdgpu/gmc_v12_1.c
-@@ -575,7 +575,12 @@ static void gmc_v12_1_get_vm_pde(struct amdgpu_device *adev, int level,
- 	if (!(*flags & AMDGPU_PDE_PTE_GFX12) && !(*flags & AMDGPU_PTE_SYSTEM))
- 		*addr = adev->vm_manager.vram_base_offset + *addr -
- 			adev->gmc.vram_start;
--	BUG_ON(*addr & 0xFFFF00000000003FULL);
-+
-+	if (*addr & ~adev->gmc.pte_addr_mask) {
-+		dev_err(adev->dev, "Invalid PDE address: %llx\n", *addr);
-+		*addr = 0;
-+		*flags &= ~AMDGPU_PTE_VALID;
-+	}
+diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c b/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c
+index d7ce1f6a73cd4..d10933d4de566 100644
+--- a/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c
++++ b/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c
+@@ -574,7 +574,8 @@ static int gfx_v12_1_init_microcode(struct amdgpu_device *adev)
+ 	adev->gfx.mec2_fw = NULL;
  
- 	*flags |= AMDGPU_PTE_SNOOPED;
+ 	if (adev->gfx.imu.funcs) {
+-		if (adev->gfx.imu.funcs->init_microcode) {
++		if (adev->gfx.imu.funcs->init_microcode &&
++		    adev->firmware.load_type != AMDGPU_FW_LOAD_PSP) {
+ 			err = adev->gfx.imu.funcs->init_microcode(adev);
+ 			if (err)
+ 				dev_err(adev->dev, "Failed to load imu firmware!\n");
+diff --git a/drivers/gpu/drm/amd/amdgpu/imu_v12_1.c b/drivers/gpu/drm/amd/amdgpu/imu_v12_1.c
+index fe20cf2b94545..71765c6d2852c 100644
+--- a/drivers/gpu/drm/amd/amdgpu/imu_v12_1.c
++++ b/drivers/gpu/drm/amd/amdgpu/imu_v12_1.c
+@@ -32,8 +32,6 @@
+ #include "gc/gc_12_1_0_sh_mask.h"
+ #include "mmhub/mmhub_4_2_0_offset.h"
  
+-MODULE_FIRMWARE("amdgpu/gc_12_1_0_imu.bin");
+-
+ #define TRANSFER_RAM_MASK	0x001c0000
+ 
+ static int imu_v12_1_init_microcode(struct amdgpu_device *adev)
 -- 
 2.53.0
 
