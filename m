@@ -2,43 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3E8860D6C4C
-	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:48:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5188B6075AE1
+	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:49:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SIEJ45mK
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SvxjL95d
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5EB3C10F957;
-	Mon, 21 Dec 2026 17:48:43 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E15C110E9E1;
+	Mon, 21 Dec 2026 17:49:17 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C97E910F955;
- Mon, 21 Dec 2026 17:48:36 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CBC0C10E9E1;
+ Mon, 21 Dec 2026 17:49:11 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id A6112443DD;
- Mon, 21 Dec 2026 17:48:36 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E5D81F000DA;
- Mon, 21 Dec 2026 17:48:35 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id B196843EDC;
+ Mon, 21 Dec 2026 17:49:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C50FE1F000D9;
+ Mon, 21 Dec 2026 17:49:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797875316;
- bh=KRn7R1EUO/hG4R5WH0SU7tqw8Xlj9UXVYdHr+YfEH34=;
+ s=k20260515; t=1797875351;
+ bh=OMq33i8B51MgYuc4VtRWZV3fNabYeeFUBW4KyOp3HZ4=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=SIEJ45mKlqCNq7UH8b4IuZG6XOBu0MaAvmzZVrM9lPp5Uedk3VEaxB5/1XxWbNCkH
- HaEoI56FEIGlTsK2bF8I+EEVLPxJNMHL4rIRj58/Vbo1t04UEha7yaeKSvNtGZcUWy
- pHUtsU4FrmOs/SeT8sg3tuNgA0Ahp/aPsotP+elNOYjsoz35z5BsD1mix5ic2nOnFV
- c4WTq0S5RMNvugx2jfei8rf/q1kUnPIjs6B6CWS/4esbv0b49stemrxO2y61Mr7KsH
- uwdiTIvJ/erqvNvaiGYpI+3rVVSA7G1tThwWl2NPsg71Wep6yIzfSP9iSWw9JFTAML
- gSprsp4hQ+j1A==
+ b=SvxjL95dpyE0TBtdt51ihLoo8vGR+Bi/HIRL/AgrT0WERvRYa8fKrE8yHjvCdK63B
+ I+0OY4+PUXBpV1v9v5yLvoAd/XL/9tuHGSlGs4Kp2wrtT4Jopsn8l/4EhbNEp6Hz5w
+ 5M38cAazZJ82PaSWifPPyyZVUHHieWoXWuFrmkZsZaclG6p++WMHpqWDFnO81Q89wV
+ IAOUum2x8PukqQ0PXkFXO0gCZeiwfU0FQsJpah1g3ALTK9Hn3Knijzm5RxowVWQzQh
+ inPuPCMObsjoMdBpQWUrRyVfzQcY1cd6oMJbKyC9vX6GcQ0Sp9abkgMalHno/B4mI0
+ FnizH3iBGd+tw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Le Ma <le.ma@amd.com>, Hawking Zhang <Hawking.Zhang@amd.com>,
+Cc: Ovidiu Bunea <ovidiu.bunea@amd.com>,
+ Michael Strauss <michael.strauss@amd.com>, Ray Wu <ray.wu@amd.com>,
+ Dan Wheeler <daniel.wheeler@amd.com>,
  Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
+ harry.wentland@amd.com, sunpeng.li@amd.com, Rodrigo.Siqueira@amd.com,
  christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
  daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] drm/amdgpu: skip xgmi operations for non-xgmi
- multi-node configs
-Date: Mon, 21 Dec 2026 12:07:48 -0500
-Message-ID: <20261221171316.1184659-1153-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] drm/amd/display: Set mpc_tree_params->opp_id
+ during OPP resource construct
+Date: Mon, 21 Dec 2026 12:08:08 -0500
+Message-ID: <20261221171316.1184659-1173-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -62,387 +65,337 @@ Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Le Ma <le.ma@amd.com>
+From: Ovidiu Bunea <ovidiu.bunea@amd.com>
 
-[ Upstream commit 5e23e92af28e8e4f0ac6c916199fd14a89731fc3 ]
+[ Upstream commit 606dc2492b8ca657118b4c4b1443a20a2bfa9a7c ]
 
-On multi-node configurations without XGMI interconnect (e.g. A+A),
-num_physical_nodes can be greater than 1 even though XGMI is not supported.
+[Why & How]
+Currently, init_pipes() is the only interface responsible for
+initializing the OPP->MPCC resource for all pipes. However, during
+seamless boot transitions, init_pipes() is skipped and we transition
+directly to an ODM2:1 config where we end up programming the default SW
+struct state of mpc_tree_params, which is 0. This results in a config
+where both HUBP0 & HUBP1 are being fed into the same OPP inst, 0 in this
+case.
 
-Signed-off-by: Le Ma <le.ma@amd.com>
-Reviewed-by: Hawking Zhang <Hawking.Zhang@amd.com>
+This is purely a case of programming incorrect SW state initialization
+values into HW, so fix this by initializing mpc_tree_params with the
+correct instances during resource construct.
+
+Reviewed-by: Michael Strauss <michael.strauss@amd.com>
+Signed-off-by: Ovidiu Bunea <ovidiu.bunea@amd.com>
+Signed-off-by: Ray Wu <ray.wu@amd.com>
+Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-This commit should be backported to the checked-out v7.3.6 tree. On
-multi-node A+A systems the driver treats a non-XGMI GPU as an XGMI hive
-and aborts initialization with `-ENOENT`.
+**Backport `606dc2492b8ca` to the checked-out v7.3.6 tree.** During
+seamless boot, AMD Display Core can skip the initialization that assigns
+each output pixel processor (OPP) its own ID. If the driver then adds a
+second pipe for ODM 2:1, both pipes can be programmed for OPP0. The
+patch sets the ID when each OPP is created. It applies cleanly, and the
+patched object compiled against this checkout.
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1**
-Record: [drm/amdgpu] [skip] [do not run XGMI hive setup when
-`num_physical_nodes > 1` but XGMI is not supported]
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `drm/amd/display`. Action verb `Set`. The
+stated intent is to initialize the MPC tree’s OPP ID during resource
+construction. |
+| 1.2 Tags | `Reviewed-by: Michael Strauss <michael.strauss@amd.com>` ·
+`Signed-off-by: Ovidiu Bunea <ovidiu.bunea@amd.com>` · `Signed-off-by:
+Ray Wu <ray.wu@amd.com>` · `Tested-by: Dan Wheeler
+<daniel.wheeler@amd.com>` · `Signed-off-by: Alex Deucher
+<alexander.deucher@amd.com>`. No `Fixes`, `Reported-by`, `Acked-by`,
+`Link`, or stable `Cc` trailer. |
+| 1.3 Body | Bunea reports that a seamless-boot transition directly to
+ODM 2:1 programs both HUBP0 and HUBP1 for OPP0. The second OPP’s
+software tree retained its allocation-time zero. The report gives the
+incorrect hardware configuration, but no specific screen symptom, crash
+trace, or affected kernel version. |
+| 1.4 Hidden fix | The subject describes an assignment. The body
+identifies its concrete consequence for display routing, making this a
+functional initialization fix. |
 
-**Step 1.2**
-Record: Tags present:
-- Signed-off-by: Le Ma <le.ma@amd.com> (author)
-- Reviewed-by: Hawking Zhang <Hawking.Zhang@amd.com>
-- Signed-off-by: Alex Deucher <alexander.deucher@amd.com> (amdgpu
-  maintainer)
-- No Fixes:, Reported-by:, Tested-by:, Link:, or Cc: stable. That
-  absence is expected for this review.
+### Phase 2 — Diff
 
-**Step 1.3**
-Record: [On multi-node configs without an XGMI interconnect, for example
-A+A, `num_physical_nodes` can be greater than 1 while XGMI is
-unsupported.] [The message does not include a stack trace or an explicit
-symptom.] [No version range.] [Root cause stated by the author: the node
-count is not a sufficient test for XGMI.]
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, one function, one hunk, **+2/−0** in
+`dcn20_opp_construct()`. [Local constructor](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/opp/dcn20/dcn20_opp.c:448) |
+| 2.2 Before and after | The constructor already sets `base.inst =
+inst`. The patch also sets `base.mpc_tree_params.opp_id = inst` and
+`base.mpc_tree_params.opp_list = NULL`. Both assignments run during
+resource creation. |
+| 2.3 Mechanism | Zero is a valid ID for OPP0 and the wrong ID for a
+newly created OPP1. `mpc1_insert_plane()` writes `tree->opp_id` to the
+hardware `MPCC_OPP_ID` register and uses it to select the output mux.
+The missing assignment therefore changes hardware routing. [Register
+programming](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/mpc/dcn10/dcn10_mpc.c:219) |
+| 2.4 Quality | The field definition identifies `opp_id` as the owning
+OPP instance. The assignments match the existing pipe initializer. At
+construction the object is fresh and zero-allocated, so setting
+`opp_list` to `NULL` cannot discard a live connection. Regression risk
+is very low. [Field definition](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/inc/hw/mpc.h:305) · [Existing
+initialization](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/hwss/dcn10/dcn10_hwseq.c:1726) |
 
-**Step 1.4**
-Record: This is a real bug fix written as a guard. "Skip" means the
-existing `num_physical_nodes > 1` tests run XGMI hive setup on hardware
-that has no XGMI hive.
+### Phase 3 — Git history
 
-## Phase 2: Diff analysis
+| Step | Record: |
+|---|---|
+| 3.1 Blame | The constructor and its omission date to `eb7a74a36c247`
+(“Add DCN2 OPP”), first present in the v5.3 development cycle. That
+dates the omission. The first release exhibiting this exact boot
+transition remains unverified. |
+| 3.2 Introducing commit | No `Fixes` trailer to follow. Independent
+ancestry checks confirm that both the original constructor and
+`3e80a5b068a5f` (“Add ODM seamless boot support”) are in local `HEAD`. |
+| 3.3 File history | Recent changes covered 12-bpc output, warnings, and
+register-state logging. The posted fix was patch 16/40 in a broader
+display series. Its file preimage matches the local file byte for byte.
+|
+| 3.4 Author | Ovidiu Bunea is a recurring Display Core contributor.
+Local history includes `c9affedcb8ef8`, which changed the default policy
+for forcing ODM 2:1 on eDP. `MAINTAINERS` lists Harry Wentland and Leo
+Li for Display Core and final signatory Alex Deucher for AMDGPU. |
+| 3.5 Dependencies | The two assignments use fields and an instance
+argument already present locally. The exact patch applied and the
+resulting object compiled without another series patch. |
 
-**Step 2.1**
-Record: [drivers/gpu/drm/amd/amdgpu/amdgpu_device.c, +4/−3] [Functions:
-`amdgpu_device_ip_init`, `amdgpu_device_ip_late_init`,
-`amdgpu_device_ip_fini`] [Single-file surgical fix]
+### Phase 4 — Mailing-list evidence
 
-**Step 2.2**
-Record:
-- `amdgpu_device_ip_init`: before, `num_physical_nodes > 1` calls
-  `amdgpu_xgmi_add_device()` and, on success, replaces the device reset
-  domain with the hive domain. After, that block also requires
-  `adev->gmc.xgmi.supported`. Normal init path.
-- `amdgpu_device_ip_late_init`: before, the same node-count test locks
-  `mgpu_info.mutex` and calls `amdgpu_xgmi_set_pstate()` once
-  `mgpu_info.num_dgpu` matches the node count. After, it also requires
-  `xgmi.supported`. Late init path.
-- `amdgpu_device_ip_fini`: before, the node-count test calls
-  `amdgpu_xgmi_remove_device()`. After, it also requires
-  `xgmi.supported`. Teardown path.
+| Step | Record: |
+|---|---|
+| 4.1 Discussion and revisions | The default `b4 dig` lookup and its
+revision search returned server errors. The lore mirror yielded the
+original September 2 submission. Its patch ID exactly matches the
+commit. The subject search found one posting, and the 42-message thread
+contained no direct reply or objection to patch 16. [Original submission
+and thread](https://lore-kernel.gnuweeb.org/amd-
+gfx/20260902050411.3473916-17-ray.wu@amd.com/) |
+| 4.2 Review and testing | `b4 dig -w` also failed. The raw message
+headers confirm Ray Wu sent the patch to `amd-gfx` and copied Wentland,
+Li, Strauss, Wheeler, and Bunea, among others. Strauss supplied the
+review. Wheeler reported testing the series on two APU and two discrete-
+GPU systems across several display configurations. His report does not
+identify a dedicated test of this boot transition. [Original
+headers](https://lore-kernel.gnuweeb.org/amd-
+gfx/20260902050411.3473916-17-ray.wu@amd.com/raw) · [Test
+report](https://www.mail-archive.com/amd-
+gfx@lists.freedesktop.org/msg151054.html) |
+| 4.3 Bug report | The author’s submission documents the routing
+failure. A search for the HUBP0/HUBP1 seamless-boot symptom found no
+separate relevant report. The number of affected users is unknown.
+[Author’s report](https://www.mail-archive.com/amd-
+gfx@lists.freedesktop.org/msg150499.html) |
+| 4.4 Series | The cover letter lists this fix alongside unrelated
+changes to tests, clocks, and other display blocks. The local
+applicability and compile checks establish that patch 16 stands alone.
+[Series cover letter](https://mail-archive.com/amd-
+gfx%40lists.freedesktop.org/msg150486.html) |
+| 4.5 Stable discussion | Direct lore requests returned HTTP 403. On the
+mirror, the exact-subject stable search found no match. A broader search
+found older front-end initialization patches. I found no nomination,
+objection, or exclusion rationale specific to this fix. |
 
-**Step 2.3**
-Record: [Logic / correctness] [`amdgpu_xgmi_add_device()` returns 0
-immediately when `!xgmi.supported` and never sets `hive_id`. The caller
-treats 0 as success, then `amdgpu_get_xgmi_hive()` returns NULL because
-`hive_id` is 0, `WARN_ON(!hive)` fires, and init returns `-ENOENT`.
-`adev` is allocated with `kzalloc` inside `__devm_drm_dev_alloc()`, so
-`hive_id` starts at 0. The added `xgmi.supported` test keeps that block
-off the non-XGMI path.]
+### Phase 5 — Code semantics
 
-The other two sites match that gate. `amdgpu_xgmi_remove_device()`
-already returns `-EINVAL` when XGMI is unsupported, and
-`amdgpu_xgmi_set_pstate()` returns 0 when there is no hive. Those two
-changes keep add and remove paired; the probe failure is in
-`amdgpu_device_ip_init`.
+| Step | Record: |
+|---|---|
+| 5.1 Changed function | Only `dcn20_opp_construct()` changes. |
+| 5.2 Callers | Direct callers are OPP creation functions in `dcn20`,
+`dcn21`, `dcn30`, `dcn301`, `dcn302`, `dcn303`, `dcn31`, `dcn314`,
+`dcn315`, `dcn316`, `dcn32`, `dcn321`, `dcn401`, `dcn42`, and `dcn42b`,
+plus the `dcn35_opp_construct()` and `dcn60_opp_construct()` wrappers.
+These are resource-construction paths. [Example allocation and
+call](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/resource/dcn32/dcn32_resource.c:1046)
+|
+| 5.3 Callees | The constructor makes no function calls. It assigns
+software fields. Later, `dcn20_update_mpcc()` passes the selected OPP’s
+tree and the HUBP instance to `insert_plane()`. [MPC tree
+selection](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/hwss/dcn20/dcn20_hwseq.c:2951) ·
+[Plane insertion](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/hwss/dcn20/dcn20_hwseq.c:3021) |
+| 5.4 Reachability | AMDGPU display initialization creates the resource
+pool and its OPPs. On DCN32, `dcn32_init_hw()` skips the `init_pipes()`
+block when seamless eDP boot is requested and firmware is outside
+accelerated mode. An ODM expansion can then acquire a secondary pipe
+with its own OPP. The DRM atomic commit path reaches front-end
+programming, `dcn20_update_mpcc()`, and `mpc1_insert_plane()`. [Boot
+condition](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/hwss/dcn32/dcn32_hwseq.c:883) ·
+[Secondary OPP selection](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/resource/dcn32/dcn32_resource.c:3051)
+|
+| 5.5 Similar paths | The DCN10, DCN20, DCN201, DCN35, and DCN42B
+hardware-sequencing files contain the same instance-ID and empty-list
+assignments. Firmware-state recovery also restores IDs, but only for
+enumerated boot pipes with valid hardware readback. It cannot initialize
+an unused OPP acquired later. [Firmware readback](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/core/dc_resource.c:4074) |
 
-**Step 2.4**
-Record: [Obviously correct and minimal. Real XGMI still takes the old
-path because `gmc_v9_0_early_init()` sets `xgmi.supported` for the XGMI
-ASICs. The only behavior change is skipping hive setup that cannot
-succeed.] [Regression risk is low: the new condition is a subset of the
-old one, and `xgmi.supported = true` appears only in `gmc_v9_0.c`.]
+### Phase 6 — Local applicability
 
-## Phase 3: Git history
+| Step | Record: |
+|---|---|
+| 6.1 Local bug | `git describe HEAD` returned **v7.3.6**, commit
+`1a0388846138`. Its constructor lacks both assignments. The relevant
+working-tree sources match `HEAD`. |
+| 6.2 Backport difficulty | **Clean application.** The local file and
+upstream parent both have blob `881b8da656b27`. `git apply --check
+--index` passed. Applying the patch to a temporary copy produced the
+exact upstream result, blob `8486175a3b567`. |
+| 6.3 Equivalent fixes | File history and the local field-write search
+found no equivalent constructor initialization. The existing pipe
+initializer can be skipped, and firmware readback covers only the pipes
+it discovers. |
 
-**Step 3.1**
-Record: [The three conditions predate A+A. `amdgpu_device_ip_init` check
-from a4c63cafa58b4b (Andrey Grodzovsky, 2021); late-init pstate block
-from 60599a03638a61 (Evan Quan, 2019); fini from e9669fb7826270 (Andrey
-Grodzovsky, 2021).] [The false positive is newer: `be3f235bb61b71`
-(Hawking Zhang, committed 2026-03-17, in this tree) calls
-`mmhub.funcs->get_xgmi_info()` whenever `connected_to_cpu` is set,
-outside the `xgmi.supported` branch. `mmhub_v4_2_0_get_xgmi_info()` then
-sets `num_physical_nodes = max_region + 1` for A+A.
-`gmc_v12_0_early_init()` sets `connected_to_cpu` and does not set
-`xgmi.supported`.]
+### Phase 7 — Subsystem context
 
-**Step 3.2**
-Record: No Fixes: tag. The introducing change present in this tree is
-`be3f235bb61b71`, together with `20fe5d020fe5a` (mmhub v4.2
-`get_xgmi_info`) and `ae19135340f65` (gmc12 host-GPU interconnect
-query). All three are ancestors of HEAD.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT.** This is AMDGPU Display Core hardware
+programming for affected DCN devices. |
+| 7.2 Activity | The 20 most recent local Display Core commits include
+fixes to register programming, pipe selection, resume, and tracing. The
+constructor itself retains the assignments traced to its original
+introduction. |
 
-**Step 3.3**
-Record: [Recent `amdgpu_device.c` history is unrelated reset, PM, and
-SR-IOV work. Nothing in this tree already adds `xgmi.supported` to these
-three tests.] [Standalone. The mailing-list copy was numbered 6/7, and
-the other subjects are partition mode, KFD coherency, and XCC indexing,
-with no dependency on this diff.]
+### Phase 8 — Impact and risk
 
-**Step 3.4**
-Record: [Le Ma is a long-time amdgpu contributor (Aldebaran, Arcturus,
-gfx950 in this file). Hawking Zhang, who added the mmhub A+A query,
-reviewed it. Alex Deucher applied it.] [No related follow-up on this
-file in this tree.]
+| Step | Record: |
+|---|---|
+| 8.1 Population | Hardware- and configuration-specific. The affected
+object is built under `CONFIG_DRM_AMD_DC_FP`. In automatic mode, the
+local seamless-boot helper requires an APU, display IP 3.0 or later, and
+no retained stolen VGA memory. [Build guard](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/opp/Makefile:26) · [Boot
+eligibility](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c:1252) |
+| 8.2 Trigger | Seamless handoff skips full pipe initialization, then
+ODM 2:1 needs a nonzero OPP whose tree ID is still zero. This is
+configuration-dependent and requires no race. Normal display
+initialization and authorized modesetting reach the relevant code. The
+atomic modeset ioctl requires DRM master access. Field frequency is
+unknown. [DRM ioctl registration](/home/sasha/linux-
+cve/drivers/gpu/drm/drm_ioctl.c:714) |
+| 8.3 Severity | **MEDIUM.** The verified failure is functional: the
+driver selects the wrong physical output for one of the two display
+pipes. The evidence establishes neither a particular visible artifact
+nor a system crash. |
+| 8.4 Trade-off | The benefit is correct display routing on affected
+boots. Risk is very low because the change initializes two fields on a
+fresh object, follows the existing initialization rule, and adds no I/O,
+locking, or interface change. |
 
-**Step 3.5**
-Record: [No prerequisite commit. `xgmi.supported` and
-`num_physical_nodes` both exist here. `amdgpu_xgmi_add_device()`,
-`amdgpu_xgmi_remove_device()`, and `amdgpu_xgmi_set_pstate()` are
-unchanged by the patch. It applies on its own.]
+### Phase 9 — Synthesis
 
-## Phase 4: Mailing list
+**9.1 Record:** The author’s report, reachable register writes,
+documented meaning of `opp_id`, independent review, series testing,
+clean application, and successful object build support backporting. The
+limiting factors are the hardware-specific trigger and lack of a
+published test isolating it. The exact first affected release, field
+incidence, and visible symptom remain unverified.
 
-**Step 4.1**
-Record: [https://lists.freedesktop.org/archives/amd-
-gfx/2026-August/151113.html, sent by Alex Deucher on 2026-08-21 as
-`[PATCH 6/7]`, From: Le Ma. The body matches the commit under review.]
-[One revision on the list; the index shows no replies under that
-message. No NAK. Reviewed-by was already on the submission. It was
-included in the amd-drm-next-7.4 pull on 2026-09-10.] [No stable
-nomination in the thread.]
+**9.2 Record:** I applied the six requested criteria against the [local
+stable kernel rules](/home/sasha/linux-cve/Documentation/process/stable-
+kernel-rules.rst:8).
 
-`b4 dig` was not usable: the commit is not in this checkout, so there is
-no local SHA, and lore.kernel.org returned an Anubis challenge.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Matches field semantics and
+existing initialization. Reviewed by Strauss, series-tested by Wheeler,
+and compiled locally. |
+| Fixes a real user-affecting bug | PASS | The reported routing error
+follows directly from the local register writes. |
+| Important issue | PASS | Two intended display outputs collapse onto
+OPP0 during the reported transition. This is a functional hardware-
+programming error. |
+| Small and contained | PASS | Two added lines in one constructor. |
+| No new feature or API | PASS | Initializes existing internal fields
+using an existing argument. |
+| Applies to this tree | PASS | Exact preimage, successful applicability
+check, and successful patched-object compilation. |
 
-**Step 4.2**
-Record: [Sent to amd-gfx. Maintainer sign-off is Alex Deucher. Reviewer
-is Hawking Zhang, author of the A+A mmhub query.]
+**9.3 Record:** Ordinary driver correctness fix. No device-ID, quirk,
+device-tree, build, or documentation exception is needed.
 
-**Step 4.3**
-Record: [No bugzilla, syzbot, or Reported-by link. The failure mode is
-established from the code, not from an external report.]
+**9.4 Record:** The local tree contains both the omitted initialization
+and the path that consumes it. The two-line fix is independently
+applicable.
 
-**Step 4.4**
-Record: [The 7-patch batch is independent amdgpu fixes sharing a send.
-This patch's diff does not touch partition, KFD, or XCC code.]
+### Verification
 
-**Step 4.5**
-Record: [Stable-list search was not completed; lore is behind Anubis. No
-stable discussion was found on the amd-gfx thread. That is not used as a
-reason to reject.]
-
-## Phase 5: Code semantics
-
-**Step 5.1**
-Record: [`amdgpu_device_ip_init`, `amdgpu_device_ip_late_init`,
-`amdgpu_device_ip_fini`. Callees that matter: `amdgpu_xgmi_add_device`,
-`amdgpu_get_xgmi_hive`, `amdgpu_xgmi_set_pstate`,
-`amdgpu_xgmi_remove_device`.]
-
-**Step 5.2**
-Record: [`amdgpu_device_ip_init` is called from `amdgpu_device_init()`
-during PCI probe (`amdgpu_drv.c` uses `devm_drm_dev_alloc()`). Failure
-logs `amdgpu_device_ip_init failed` and jumps to `release_ras_con`, so
-the GPU never sets `accel_working`. `ip_late_init` runs only after that
-succeeds. `ip_fini` runs on teardown.]
-
-**Step 5.3**
-Record: [`amdgpu_xgmi_add_device()` returns 0 at the `!supported` check
-before any hive or PSP call. `amdgpu_get_xgmi_hive()` returns NULL when
-`hive_id` is 0. `amdgpu_xgmi_remove_device()` returns `-EINVAL` when
-unsupported. `amdgpu_xgmi_set_pstate()` returns 0 when `get_xgmi_hive()`
-fails.]
-
-**Step 5.4**
-Record: [PCI probe → `amdgpu_device_init` → early init (sets
-`connected_to_cpu` on gmc12, sets `supported` only on gmc9 XGMI) →
-`mmhub_v4_2_0_get_xgmi_info()` fills `num_physical_nodes` for A+A →
-`amdgpu_device_ip_init` hits the unguarded test. Reachable on every boot
-of that hardware. Not a userspace syscall trigger.]
-
-**Step 5.5**
-Record: [Other `num_physical_nodes > 1` tests remain in reset and PSP
-paths. PSP initialize/terminate already no-op or only log when the XGMI
-TA is absent. `amdgpu_device_recovery_prepare()` also requires a hive
-pointer, which stays NULL. The legacy full-reset fallback can still
-queue `xgmi_reset_work` from the node count alone; that work warns and
-returns if the hive is missing. That residual path is outside this
-patch. It does not change the probe fix.]
-
-## Phase 6: This tree
-
-**Step 6.1**
-Record: [Yes. `git describe HEAD` is `v7.3.6` (VERSION 7, PATCHLEVEL 3,
-SUBLEVEL 6). The three unguarded tests are at `amdgpu_device.c` lines
-2502, 2791, and 2954. `git grep` found no `num_physical_nodes > 1 &&` in
-this file. The A+A query that creates the false positive is already in
-HEAD.]
-
-**Step 6.2**
-Record: [Clean apply for the three changed conditions. The August patch
-context around those `if` statements matches this file. Expected
-difficulty: clean apply, or a trivial line-offset fuzz.]
-
-**Step 6.3**
-Record: [No earlier fix for this bug in this tree. `git log --grep='non-
-xgmi' -- drivers/gpu/drm/amd/amdgpu/` is empty.]
-
-## Phase 7: Subsystem
-
-**Step 7.1**
-Record: [DRM amdgpu, GPU driver] [IMPORTANT for users of that hardware;
-peripheral relative to the whole kernel]
-
-**Step 7.2**
-Record: [Actively developed. The A+A mmhub/gmc12 path landed in this
-tree in March 2026, and the fix went to drm-next for 7.4 in September
-2026.]
-
-## Phase 8: Impact and risk
-
-**Step 8.1**
-Record: [Driver-specific and platform-specific: multi-node AMD A+A where
-`connected_to_cpu` is true, `xgmi.supported` stays false, and the mmhub
-register reports `PF_MAX_REGION >= 1` so `num_physical_nodes > 1`.
-Single-node A+A (`max_region == 0` → `num_physical_nodes == 1`) does not
-enter the block. Real XGMI hives keep `supported == true`.]
-
-**Step 8.2**
-Record: [Every probe on that hardware. Not triggerable by an
-unprivileged user as a separate action; the machine fails to bring the
-GPU up during driver init.]
-
-**Step 8.3**
-Record: [`WARN_ON` plus `amdgpu_device_ip_init` returning `-ENOENT`, so
-the GPU does not initialize. Severity HIGH for those systems.]
-
-**Step 8.4**
-Record: [Benefit: those GPUs initialize instead of failing probe. Risk:
-very low, three boolean conjunctions, no API or behavior change on
-actual XGMI. Benefit outweighs risk.]
-
-## Phase 9: Synthesis
-
-**Step 9.1**
-For: probe failure with a concrete mechanism verified in this tree; the
-code that sets `num_physical_nodes` without `xgmi.supported` is already
-here; the fix is three lines; maintainer sign-off and review by the
-author of the A+A query; real XGMI behavior is unchanged.
-
-Against: platform-specific rather than universal; no public bug report;
-a few other `num_physical_nodes > 1` sites are left alone, including a
-legacy reset fallback.
-
-Unresolved: stable-list discussion (lore blocked). Whether
-`PF_MAX_REGION` is greater than 0 on every A+A board is taken from the
-author's description plus the mmhub code that copies that register; the
-failure if it is greater than 0 is verified.
-
-**Step 9.2**
-1. Obviously correct and tested? PASS. The early return in
-   `amdgpu_xgmi_add_device()` makes the old success check wrong;
-   reviewed by Hawking Zhang and applied by Alex Deucher. No separate
-   Tested-by.
-2. Fixes a real bug that affects users? PASS. A+A multi-node probe fails
-   in this tree.
-3. Important issue? PASS. Device init failure, severity HIGH for that
-   hardware.
-4. Small and contained? PASS. One file, three conditions.
-5. No new features or APIs? PASS.
-6. Can apply to the local tree? PASS. The buggy lines are present and
-   unchanged.
-
-**Step 9.3**
-Record: [Not a device-ID, quirk-table, DT, build, or documentation
-exception. It qualifies as a normal bug fix.]
-
-**Step 9.4**
-The v7.3.6 driver already queries mmhub for A+A node count without
-marking XGMI supported. Init then treats "add device returned 0" as a
-hive, warns, and fails the GPU. Guarding the three XGMI operations with
-`xgmi.supported` is the correct, contained fix and does not change
-Vega20, Arcturus, Aldebaran, or other gmc9 XGMI hives.
-
-## Verification
-
-- [Phase 1] Parsed the supplied message: subsystem drm/amdgpu, action
-  "skip", tags are Le Ma SOB, Hawking Zhang Reviewed-by, Alex Deucher
-  SOB. No Fixes, Reported-by, Link, or Cc: stable.
-- [Phase 2] Read `amdgpu_device_ip_init` (2502), `ip_late_init` (2791),
-  and `ip_fini` (2954). All three test only `num_physical_nodes > 1`.
-- [Phase 2] `amdgpu_xgmi_add_device()` returns 0 when `!xgmi.supported`
-  before setting `hive_id` (`amdgpu_xgmi.c` 934–935). `hive_id` is
-  assigned only later in that function (945 and 959).
-- [Phase 2] `amdgpu_get_xgmi_hive()` returns NULL when `!hive_id`
-  (629–635). The init caller then hits `WARN_ON(!hive)` and returns
-  `-ENOENT`.
-- [Phase 2] `__devm_drm_dev_alloc()` uses `kzalloc` (`drm_drv.c` 838).
-  Probe uses it (`amdgpu_drv.c` 2433), so `hive_id` starts at 0.
-- [Phase 2] `amdgpu_xgmi_remove_device()` returns `-EINVAL` when
-  unsupported (1079–1080). `amdgpu_xgmi_set_pstate()` returns 0 when the
-  hive lookup fails (735–737).
-- [Phase 2] `xgmi.supported = true` occurs only in `gmc_v9_0.c` (1573,
-  1576). `gmc_v12_0_early_init()` sets `connected_to_cpu` only.
-- [Phase 3] `git blame` on the three sites: introduced 2019–2021. `git
-  merge-base --is-ancestor` confirms `be3f235bb61b71`, `20fe5d020fe5a`,
-  and `ae19135340f65` are in HEAD.
-- [Phase 3] `git show be3f235bb61b71`: mmhub `get_xgmi_info()` runs on
-  `connected_to_cpu` even when `xgmi.supported` is false.
-  `mmhub_v4_2_0_get_xgmi_info()` sets `num_physical_nodes = max_region +
-  1` and is limited to A+A.
-- [Phase 3] `git log --grep='non-xgmi' -- drivers/gpu/drm/amd/amdgpu/`
-  returned nothing. `git grep 'num_physical_nodes > 1 &&'` in
-  `amdgpu_device.c` returned nothing.
-- [Phase 4] Fetched https://lists.freedesktop.org/archives/amd-
-  gfx/2026-August/151113.html. Patch 6/7, same diff, Reviewed-by already
-  present, no replies. Neighboring subjects are unrelated. drm-next-7.4
-  pull (2026-09-10) lists this commit under Le Ma.
-- [Phase 4] `b4 dig` not run: no local SHA. lore.kernel.org fetch hit
-  Anubis. Stable-list discussion: UNVERIFIED.
-- [Phase 5] `amdgpu_device_ip_init()` is called from
-  `amdgpu_device_init()` at line 4120; failure logs and goes to
-  `release_ras_con` before `accel_working` is set.
-- [Phase 6] `git describe HEAD` is `v7.3.6`. Makefile
-  VERSION/PATCHLEVEL/SUBLEVEL are 7/3/6. Buggy code is in this tree; the
-  fix is not.
-- [Phase 8] Failure mode verified as WARN plus `-ENOENT` during probe,
-  not inferred from the commit text alone.
-- UNVERIFIED: no public reproducer or user report beyond the maintainer
-  description that A+A sets `num_physical_nodes > 1`. The code path if
-  that register value is greater than 0 is verified.
+- **Phase 1.** Located the commit with a path-limited subject search.
+  `git show --format=fuller` verified its author, body, and all five
+  trailers.
+- **Phase 2.** Inspected the full diff, `struct mpc_tree`, the
+  constructor, ordinary pipe initialization, and the MPC register
+  writes. Confirmed one hunk and two insertions.
+- **Phase 3.** Ran line-limited blame, path-limited file and author
+  histories, function-name searches, and ancestry checks. Confirmed the
+  constructor’s v5.3 origin, later ODM seamless-boot work in `HEAD`, and
+  the candidate in upstream `v7.4-rc1`. Checked `MAINTAINERS` for the
+  named roles.
+- **Phase 4.** Ran `b4 dig` by commit, with `-a`, and with `-w`. Server
+  errors persisted on retry. Fetched the original headers and 42-message
+  thread from a lore mirror, read the cover letter and Wheeler’s test
+  reply, and searched the AMD, general, and stable archives.
+  Independently computed the same patch ID,
+  `8dabaa729999ff6307eb1b692f59e139062276fa`, from the email and Git
+  commit.
+- **Phase 5.** Used `git grep`, `rg`, and source inspection to trace
+  constructor callers, allocation, boot gating, secondary OPP selection,
+  DRM commit callbacks, MPC insertion, and register writes. Inspected
+  sibling initializers and the bounds and scope of firmware readback.
+- **Phase 6.** Checked `git describe HEAD`, the Makefile version,
+  relevant source cleanliness, blob IDs, local history, and `git apply
+  --check --index`. Kbuild compiled the exact patched translation unit
+  in a temporary directory against local generated headers with the
+  display configuration defines enabled. This was an object build only.
+- **Phase 7.** Read the Display Core and AMDGPU maintainer entries and
+  the 20 most recent path-limited subsystem commits.
+- **Phase 8.** Checked the OPP Makefile, display Kconfig, seamless-boot
+  eligibility helper, atomic ioctl permissions, and register consumer
+  for the population, reachability, and severity assessment.
+- **Phase 9.** Compared those results with the checkout’s stable rules.
+  **Unverified:** a local hardware reproduction, a targeted upstream
+  test of this exact transition, the first kernel to exhibit it, the
+  visible symptom, and the number of affected users. The decision rests
+  on the reported and code-verified routing error.
 
 **YES**
 
- drivers/gpu/drm/amd/amdgpu/amdgpu_device.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ drivers/gpu/drm/amd/display/dc/opp/dcn20/dcn20_opp.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-index 499597d01b6c7..0543941ce28ac 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-@@ -2515,7 +2515,8 @@ static int amdgpu_device_ip_init(struct amdgpu_device *adev)
- 	/**
- 	 * In case of XGMI grab extra reference for reset domain for this device
- 	 */
--	if (adev->gmc.xgmi.num_physical_nodes > 1) {
-+	if (adev->gmc.xgmi.num_physical_nodes > 1 &&
-+	    adev->gmc.xgmi.supported) {
- 		if (amdgpu_xgmi_add_device(adev) == 0) {
- 			if (!amdgpu_sriov_vf(adev)) {
- 				struct amdgpu_hive_info *hive = amdgpu_get_xgmi_hive(adev);
-@@ -2804,7 +2805,7 @@ static int amdgpu_device_ip_late_init(struct amdgpu_device *adev)
- 	     adev->asic_type == CHIP_ALDEBARAN))
- 		amdgpu_dpm_handle_passthrough_sbr(adev, true);
+diff --git a/drivers/gpu/drm/amd/display/dc/opp/dcn20/dcn20_opp.c b/drivers/gpu/drm/amd/display/dc/opp/dcn20/dcn20_opp.c
+index 881b8da656b27..8486175a3b567 100644
+--- a/drivers/gpu/drm/amd/display/dc/opp/dcn20/dcn20_opp.c
++++ b/drivers/gpu/drm/amd/display/dc/opp/dcn20/dcn20_opp.c
+@@ -455,6 +455,8 @@ void dcn20_opp_construct(struct dcn20_opp *oppn20,
+ 	oppn20->base.ctx = ctx;
+ 	oppn20->base.inst = inst;
+ 	oppn20->base.funcs = &dcn20_opp_funcs;
++	oppn20->base.mpc_tree_params.opp_id = inst;
++	oppn20->base.mpc_tree_params.opp_list = NULL;
  
--	if (adev->gmc.xgmi.num_physical_nodes > 1) {
-+	if (adev->gmc.xgmi.num_physical_nodes > 1 && adev->gmc.xgmi.supported) {
- 		mutex_lock(&mgpu_info.mutex);
- 
- 		/*
-@@ -2967,7 +2968,7 @@ static int amdgpu_device_ip_fini(struct amdgpu_device *adev)
- 	if (amdgpu_sriov_vf(adev) && adev->virt.ras_init_done)
- 		amdgpu_virt_release_ras_err_handler_data(adev);
- 
--	if (adev->gmc.xgmi.num_physical_nodes > 1)
-+	if (adev->gmc.xgmi.num_physical_nodes > 1 && adev->gmc.xgmi.supported)
- 		amdgpu_xgmi_remove_device(adev);
- 
- 	amdgpu_amdkfd_device_fini_sw(adev);
+ 	oppn20->regs = regs;
+ 	oppn20->opp_shift = opp_shift;
 -- 
 2.53.0
 
