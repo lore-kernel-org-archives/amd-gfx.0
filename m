@@ -2,123 +2,103 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01115606A31A
-	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 12:25:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE881606A31A
+	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 13:18:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=0TrQMEEN
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=SZc71BFZ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7CE3610E93C;
-	Mon, 21 Dec 2026 12:25:08 +0000 (UTC)
-Received: from BN1PR04CU002.outbound.protection.outlook.com
- (mail-eastus2azon11010005.outbound.protection.outlook.com [52.101.56.5])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C7FC510E8F4
- for <amd-gfx@lists.freedesktop.org>; Mon, 21 Dec 2026 12:25:01 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3B20310E994;
+	Mon, 21 Dec 2026 13:18:19 +0000 (UTC)
+Received: from SN4PR0501CU005.outbound.protection.outlook.com
+ (mail-southcentralusazon11011051.outbound.protection.outlook.com
+ [40.93.194.51])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 91FA410E3AD;
+ Mon, 21 Dec 2026 13:18:13 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=RHOv1edWsN6qk9P9q5uDqssXu1pmFxak5losxwn5Y4IN58hroRQEaEY8FyJbg91ylZaUIbWsmxnVsuUroiraGLuNrGI9PbON4pzXrLyLiB3qhfND1Q1yTBokCpQ9VQoSsDfckL9zitM/Y2movCKlIk55Eey2sokQ+aVXuENo3ajm+0RWBI5tJc/JsAaXDHIdjlaBX190JczDc1v++oz0TJ+bddyWyTEgWCCqGSYgduxGoQtIk6SrGvOFuF282P9m6+TuN2BoV9yg9wTRHbNJgrmpXc8Q0sABBd+uLrQOE955L/GHDqknqpe9x1t2NkCfwdIKt0ux8MD8uHY5/9Yf4w==
+ b=HKl+zfN0I4QoEucngaDY1aHVXLuHWuc6z9fjAxNjGa24QqPThrFzmIB7HW81Lx8z3dkDD294f7GLKFC5iIrbUDKEjjjxHkJ/8ysXczyLfCtfjxmpJple+Ut6lWDuq8HLy50u2yntiiA6FagB0rElhH4sGUO+6d0w7ZILD2Z0KTfQKISQt0mn/ABXenu6TFwnMyEJzrbMKScOSkLCyYqnQSP0fIPWbD9w7EJZQG05wABE7DqbZrr0/hW7kD7bjBhoi8ROxs1RfAgLGLPlfxQtvtAXgF/1ni6nIq/7RF8LiMuAfbEpEMBq/Df6cUb/8/28H/fXoxx8gTHtchsozKI3gw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=eLe8cFGazForO7ykrcNrB+u/fzceMyOp7S3W+5687cc=;
- b=Z5JRHl1jry0ZW1eVjpJiMwRIvS+BeOvq4qeJ45UxpPnXajSRX5FkYljlw66leaFIOnzfLDsaF6C3djI0daZzeXqS+IerwfK7hEyw2QmimaYME0+3Zj6mSMH5YySm69q58np+4mW0nzeggPtHUaPIFxdMMDvzntFIph0PW0QZzlPfUR5b8w8Y/jYpGlIGnY9KbpKB5fuvxkvtm36JEd6wDqWqV9fkuEHyLAzidSiniZJj9B1M4+0fNqg4JdGPFZWWVX46xJanH0tFB6QGKkOBHUsYUgHinQm0NEZeeqpnTgHgloKE7j7Z2eC1vPOOe5CxRkCMxOXuXFQ+GjfVdbO98g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
+ bh=Wx9nvNMqs65+/iAnHIoBHpPnEtkgmATbP5EjThL9DM4=;
+ b=AfVB3ZJi0F9PiJfH2X9zLp5J0xbF4wvNhjNsYVNxK22f9vmGbYz3oVEybba+6V7vdykhuS7ly2M4SsFH0fNUcgL2nVy8vX/r6Emc/KXv7FLoGBiG+ta/aeP3y50+movPI+0kdA+OFCwpIdx9RXI+B1WbpAG+iD7v8+EE5Qog7BjPsx1hyv468RuogT12a6TXnS5aMyIS9p8CP4LT2j+BpQKWoOH8rvSj9r1CuxYPqc5YY1a7ffXpIw4E/svB+WOsqg8hVpjLFU+ntWmny6MBBaCPv7Teb7L+Dd9FIHd1ySY8o5f7CxnJQczIQnYnCXv/kKpVawCVGITw0878p7moeA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=intel.com smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=eLe8cFGazForO7ykrcNrB+u/fzceMyOp7S3W+5687cc=;
- b=0TrQMEEN+UlwhUerTeJbIeXp/lhTmMl/Qc0rAqzN2NJnq/fbXBKwzzGWOItCs49iizqCSY7V93HheFOUvYwApkkNxK6vPCKaU8VrpiD8OYTwmz/qk4TDWGJkpNcRTFpxG6nP7f9+naFf5Cmdos+TtBmJter1ECf3KU+jVVScHyo=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
- by CH0PR12MB8530.namprd12.prod.outlook.com (2603:10b6:610:188::10)
+ bh=Wx9nvNMqs65+/iAnHIoBHpPnEtkgmATbP5EjThL9DM4=;
+ b=SZc71BFZaQgn/IRFeUmNxjAEkcIpiDrA0y6iZvao8sv+IdKhUq8tyIG2lrW2aT40waiU+BJo8onrAelSQK2bRe6aj0ihhMGlq8RQAVakaMZxN5ZUOBZpAGg//o5r23WcT7Av0XJgjcY+7hLyVFGjvzoPe0UJh3rqzMKuNRAzk7w=
+Received: from BY1P220CA0003.NAMP220.PROD.OUTLOOK.COM (2603:10b6:a03:59d::10)
+ by CH8PR12MB9791.namprd12.prod.outlook.com (2603:10b6:610:254::14)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
- 2026 12:24:59 +0000
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c%5]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
- 12:24:58 +0000
-Message-ID: <a7446dd2-b237-41cc-9269-4a0f9a732214@amd.com>
-Date: Mon, 21 Dec 2026 13:24:55 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/3] drm/amdgpu: give running jobs a second chance when
- blame is unclear
-To: Craig Andrews <candrews@integralblue.com>, amd-gfx@lists.freedesktop.org
-Cc: Alex Deucher <alexander.deucher@amd.com>
-References: <20261221060209.195066-1-candrews@integralblue.com>
- <20261221060209.195066-4-candrews@integralblue.com>
-Content-Language: en-US
-From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-In-Reply-To: <20261221060209.195066-4-candrews@integralblue.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: FR4P281CA0074.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:ce::11) To PH7PR12MB5685.namprd12.prod.outlook.com
- (2603:10b6:510:13c::22)
+ 2026 13:18:09 +0000
+Received: from PH7PEPF0000000D.namprd21.prod.outlook.com
+ (2603:10b6:a03:59d:cafe::1a) by BY1P220CA0003.outlook.office365.com
+ (2603:10b6:a03:59d::10) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend
+ Transport; Mon, 21 Dec 2026 13:18:08 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com;
+ dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
+Received: from satlexmb10.amd.com (165.204.84.17) by
+ PH7PEPF0000000D.mail.protection.outlook.com (10.167.243.101) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.779.0 via Frontend Transport; Mon, 21 Dec 2026 13:18:08 +0000
+Received: from arun-X570-AORUS-ELITE-WIFI.amd.com (10.180.168.240) by
+ satlexmb10.amd.com (10.181.42.219) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Mon, 21 Dec 2026 07:18:04 -0600
+From: Arunpravin Paneer Selvam <Arunpravin.PaneerSelvam@amd.com>
+To: <matthew.auld@intel.com>, <dri-devel@lists.freedesktop.org>,
+ <intel-xe@lists.freedesktop.org>, <intel-gfx@lists.freedesktop.org>,
+ <amd-gfx@lists.freedesktop.org>
+CC: <christian.koenig@amd.com>, <alexander.deucher@amd.com>,
+ <joelagnelf@nvidia.com>, <Pierre-eric.Pelloux-prayer@amd.com>, "Arunpravin
+ Paneer Selvam" <Arunpravin.PaneerSelvam@amd.com>
+Subject: [PATCH v5 2/2] drm/amdgpu: clear only the dirty ranges of partially
+ clear blocks
+Date: Mon, 21 Dec 2026 18:47:20 +0530
+Message-ID: <20261221131720.2519036-2-Arunpravin.PaneerSelvam@amd.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221131720.2519036-1-Arunpravin.PaneerSelvam@amd.com>
+References: <20261221131720.2519036-1-Arunpravin.PaneerSelvam@amd.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb10.amd.com
+ (10.181.42.219)
+X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|CH0PR12MB8530:EE_
-X-MS-Office365-Filtering-Correlation-Id: 91e0aab8-daa5-4ae1-e4e4-08df5f5d6db2
+X-MS-TrafficTypeDiagnostic: PH7PEPF0000000D:EE_|CH8PR12MB9791:EE_
+X-MS-Office365-Filtering-Correlation-Id: 06a5ead7-f458-4a83-6e8d-08df5f64daed
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|1800799024|366016|23010399003|376014|22082099003|18002099003|10067099003|261022105027099003|261009223027099003|261102123227099003|261021123027099003|261026140227099003|261022075727099003|261026121527099003|261028144727099003|261021121427099003|6133799003|56012099006|11063799006|5023799004|4143699003;
-X-Microsoft-Antispam-Message-Info: 8iWgIFQ6NGasf/CIZUMS7mN660w9FkeHNsKUIBiUpuU2zST6klki2UfbyHVtv7PN7cEPnhGU0C6BDTANAYLXRVCpHR8J2dvrSAIn4DdJ1AX3ClVosmt8nEsPx5UiRbvl8gQApYR4BYMNWSduXaN0TO3RXz+DRsPoDARUbw1Am/HtgKAX4dVOB3DW+znMlw5Za+qISki4WdLI6Csw9s1FBWrxGibavJR28JdN1I2nByu0uJNoenVGew6TjJ+JZYBgqMkrQya4L0RJRLEj4vbpZDF/Raj35CCuQ3RC/w5yDySkt/iqanF8m/4nvOMgqS3qJ3RkSc4o5uKcLRzDSR8sfm+vYcEw4JnU69ulMd4D11Pt3DdZ5BWybTnU8KDD5IEcUAjopKRMoJad8tUiWLmuUoZqzC/k9InsZL8xKtQaJhuBmi2XIoX624HbvMXC89rV3qjQgurrIRRj0zedUFoaAhTrEUpyf0aOnfwSbzAUcTYtPAEBuCkvwTjoMZS96UugneWUM3ro0bvQXUTb8spLhIAhJKv19VC1q5deO/p8uHnLfbcK3J5hBbVMkHSBxZPO5TdB/wxRncOerbSFEZ0MEYbBiK9n14DeWmVegyYjxxq/w29HvUZrQq01nthihww5MLQQeRtLFa3jR9C3vdaTpizCsoRVVvzCMG7W8/QAL+c=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:PH7PR12MB5685.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(22082099003)(18002099003)(10067099003)(261022105027099003)(261009223027099003)(261102123227099003)(261021123027099003)(261026140227099003)(261022075727099003)(261026121527099003)(261028144727099003)(261021121427099003)(6133799003)(56012099006)(11063799006)(5023799004)(4143699003);
+ ARA:13230040|376014|23010399003|1800799024|36860700016|82310400026|10067099003|6133799003|261021121427099003|261021123027099003|261026140227099003|261026121527099003|261028144727099003|261022105027099003|261009223027099003|261102123227099003|56012099006|5023799004|11063799006|22082099003|18002099003;
+X-Microsoft-Antispam-Message-Info: nRIEKEoS2Ay/1ySSOiwoIesrrARsIrHlbn52dBAFDPxJvoryWgzCKNcje0ZCruN/MiDgHi7Bb6C4AJ/Zyujc+s/VlWLqQ3KxKR1A//Ws+FlabGJw4afjtYWua0TQsCfqvdAk7vDTnc5UrAal1PQ6m+WU5Ku8CqT7lAvok4HtXrkXPIK0bT+nljEK3f9/P/WWIC7rYBnekBotcvecQCAObh/VFWdxkwsZAk8PGoVsGvSL9pjGg2bh4FnemSjJAEFw69e7Wn8VvWtMjieQEPiXx+dmGo+Lk5PeVN2nlgXh/++mp6uadhZ+TzHCNR7OYBByGDGl7LtBy1qMXy28UzzkS9bWAthPFrUbDRaTEWmj+hldF8l+FDu+Z8pzJrI57awMcKVqs5IQz6CXozVwSgMgM71/R4BcmBM35DtJhFz1MeIOAdP5lR4O29kTLnusOQ1+aA8Ylcy1HA0mud0bp3V4VKKx9QK/Yeftz6WIu/ItHIlj0G63uZc90+Gne122ob0C5oKbkb+K3T2cE6hp56FIE+SIXwWKfI932L63ctX7I0T0Caf8IhKfEhHXdQGJ8459ihCP/WIayiKyMtJJMRe2ZpxuH4VuXJ5ddOykAucgqgY4kVgiHzYozlGynERyss2LHh9Miw6zoQdJW/pfn5YLXu2qh50kfN6j8+CI6KSZUzFgjgz6zbbJoSQ6LxHxo3Wwi3BYc90QJgqz4J1gvEKGYA==
+X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:satlexmb10.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
+ SFS:(13230040)(376014)(23010399003)(1800799024)(36860700016)(82310400026)(10067099003)(6133799003)(261021121427099003)(261021123027099003)(261026140227099003)(261026121527099003)(261028144727099003)(261022105027099003)(261009223027099003)(261102123227099003)(56012099006)(5023799004)(11063799006)(22082099003)(18002099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?a0FueHpDKzFvelk4T2FUc05TRzN5UnBYUDVlVVZaVkszVFlCcjFla2pzbXZG?=
- =?utf-8?B?OUUxUzJuclBCOWNCdEV4enZ3L3IwTFhRbnZhUXNjUUViN0pwUm1BUmJCdVpZ?=
- =?utf-8?B?dE1GcEhWZEhZUmkzNkNVUEk5cFRhVVJwY1lCaCtkaXVqazNIa2lWZ1lOK1dH?=
- =?utf-8?B?dzVJTUlvUlBCaWtwUStYL0toMThrb2g4TTlscy9ibFdjTGZrSmluY29zYlo5?=
- =?utf-8?B?cXJBUnVORWNtUitTdmViR2dvemdlNkpiOFVEQnluQXNUajRlQlFYVUJQZFRy?=
- =?utf-8?B?UFVBS3FDZHhmZW15TVZ1em5mSGF2S243bnJnY1h5QStZdVQ0bUxWQTFNUVo2?=
- =?utf-8?B?STJCY3ZvYnR3S3lTQ2VOVjBwb295clhndEdoQXpWc3JqQzNXaUMyVE5sU3Zk?=
- =?utf-8?B?V1RvSHBiR2NNOXB3UndBUjJzNmV0aWcyNDJRbmVRNTJIc2lQQ0FEZFd5TjNV?=
- =?utf-8?B?dUxiMjhqS3YzY0FlTy9nSHVZT29lVTdMbklESnNnUU83SXorLzRzZlhjUHhY?=
- =?utf-8?B?anQxYXdkSXRYWTdJOE5WdlFINUJEWlpWRWxLQkdFaWlWckozMEJyblltSkN4?=
- =?utf-8?B?YVNlb1dWSVpwbW5lSHRBMm5BeGQ3bllnbXp6UTBKK3pTU2pSbUUybmN1Y2FZ?=
- =?utf-8?B?QWN1Mk5QSEhMRHl4aWg2Y0JXZEoyZGJFSXBBZG1sUy95QzY1TUVXcEZLdGNL?=
- =?utf-8?B?R2lnMkRQUStCUFhuYzJUaFdqT0ZiUlZvU01PMnl2c3BqS2VEdEZSUlkramJ0?=
- =?utf-8?B?RXpTbUhpM2lTQWpEaXBSMkZHRXBNMjFoTGNLUmROemprZkgzR2xWdktsbXMv?=
- =?utf-8?B?aDBreEwwRER3Q0JoOWZXWlhKTlpkcEIvUnI3TFhZb0sveXF6L1V3SE9XSElD?=
- =?utf-8?B?T2h1eXd0WUM1WFVtTE5CVmlSeGJNK1BrdENxVVRwaENKTUE5Um9hbGxBK0E3?=
- =?utf-8?B?eWp1ZDVVbXp6RHM3ZG9uR1lqYkFoZU1XTGRicjY3RHczYmVUay9BdWZ3M2xM?=
- =?utf-8?B?OGtDUnJESE95clVKY0ZhaWhrNWducXEvSFVwcFNRbzdhUFd6L2NkSTVRdmth?=
- =?utf-8?B?RGxuVmM4L2xYK2NFTzZzcGpJdWdSK0FLazhaQW9nY0RwUlBpbExmekt2eFhW?=
- =?utf-8?B?UmQySkd2MzY0cXE5ckpLbGJZTys3OHdReFV6c2lsNFBKUHFpV1Z4bXNHWFV2?=
- =?utf-8?B?eWo5SHJqbW04V1p3NHlUQ2xBRW10Q2Y4eklTek1ORUlpc2dUcG1rbmtWQnRk?=
- =?utf-8?B?SDdmK2U0UGNjWm04SHhxem9sUGtBR0JqZGFabDZvWTQ2Slp5TWVNV3JnSHUv?=
- =?utf-8?B?Q3NpOEdsUTN3dXpsU1RyNVFqQ2w4QllYV1FhVHZIYmZybGdZenF5d0l3UW5z?=
- =?utf-8?B?N1RnY2tncVpTdFg2cWRxa2JrMVNKakhHZmRETUlLUFBMdkkyNUYyOTRxUjNp?=
- =?utf-8?B?bDNQK1ZCUW9FK3pCQzBMN1V2MjFUbUpKZ1NtMFloeFlpeE9KWlh1eUY2RzJw?=
- =?utf-8?B?REkxSDZpL0FidURTRmNta0hrTVdwUHBxZzNQU3k3WFR4WEZKTVo4cjB4VjBs?=
- =?utf-8?B?Wi9WajhpbEhhUkpRMFdKaWhhNDhZNlJ3dFpPU2Z6RDVQeXdEazYzeHJ3Mng0?=
- =?utf-8?B?TDd1SUNIUXpSWVA4YVp6cy9XODJHWlhQZm1OYUFGQXpjaHUxWXpNbUZkZGxj?=
- =?utf-8?B?TS9zdGEwUi9EL3c4TUlWM280RGh6N2Zad3VsTUZEQXFWbWVEaElIOWg2c2Fo?=
- =?utf-8?B?RFVKeFdLUHNaZ08rL1hjS1BXZ0lweldCMjc4M3lSY2xoQ1h4VGZHaTlEQTV3?=
- =?utf-8?B?T3pGMTFKQnB4dld5WjUzU2Z4ckxTREV1cFZQb1FGNVR3YXZ0ajh1U2FDUTN3?=
- =?utf-8?B?WUllMjdxaFJKYldRYktvRFFpZE5QR1ZseEtDMTh6eHlXRkorUW5RT0hlUndL?=
- =?utf-8?B?N0VQbWVab1dMMDN1NWpzZWVmS3BzakpuMWQ2ZURWUlh1bkkvSG9OZ1NoSGVT?=
- =?utf-8?B?OUhiUFZ5MWp5WDZVWHlBWldRbnN5TGQ0SFZHck9KL2dUajlPTDJ6WmRWSkQz?=
- =?utf-8?B?M0pBcTF0ZEZrTUZDUlZIUEtYb1ROT3BGK0dRQkk1MXVxRnVOTGkxb21CYmtY?=
- =?utf-8?B?cTEzRzYwYWxTeEUyQWJxYnh2dmp4WjlsQzhVQVBmZmtxWTV3NnhKUFJDYU1h?=
- =?utf-8?B?WVlZL080MzNlbEVBekJ1Q3pDdHg5bzJqNkpMeFYxb0tQWTh6U2taZFlHMFor?=
- =?utf-8?B?OWJlZDJnNVRxQXBZSXFuS2tFYXVDSFcraUdmY3pIdTJaTDB5NjRDOTZobFdV?=
- =?utf-8?Q?sxP+2N+aNfn3W34j/Q?=
+X-MS-Exchange-AntiSpam-MessageData-0: PGTcarV3nZmXSNZiG0MUXAj/kked82gZiAIXeJ2cdF3IAUbFy8BYbWLAlwU7C8MWQRMJ7IEnPW3z618MLbQcti8sROXvMX4m163M48Ag3hEOXnWx3xE3kMfQ4pk9Z7sxOpwZ5tcZMcvaUVWZgD7v5gdrEPJnfzkeTUrHZTHh1tYb4WtU4zis4VnrAtv71XnFn9xFWYL5LuFdiQmqpufNNYlqNSueDv7QqDCxN62EQbGg4YFVJnFb+TfiWS1dz+l65Iwmd1f2dna5C/3h9hNFStopXGNZo1jESZ9EDxu/gilZgyThM3etDBpnjvdOO6JJadcQOqgBDSEMTGimmNO6hNA72gCQNNfLujfxIPuaLCdSnmGPMAViuxkmmOHw78AazjdbEfMffCWjJUA8zEbJsMIT7fhyDpic9Q6FlNUlxbiornVkqkMLlVSTtzxvAf08
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 91e0aab8-daa5-4ae1-e4e4-08df5f5d6db2
-X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 12:24:58.8120 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 13:18:08.2410 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 06a5ead7-f458-4a83-6e8d-08df5f64daed
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: GKjCTxgWFnO8wdGVEPHkkw463wStqo+x/IG1RRvkMhf2RbNQMX0bERpTjoaccD1w
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH0PR12MB8530
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
+ Helo=[satlexmb10.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: PH7PEPF0000000D.namprd21.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH8PR12MB9791
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -129,204 +109,280 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/21/26 07:02, Craig Andrews wrote:
-> Jobs on different rings of the same IP block share the shader engines.
-> A compute dispatch that runs longer than lockup_timeout can keep a short
-> job on another ring from finishing. If the short job's timeout fires
-> first, the multi-ring reset fails its context although it did nothing
-> wrong. Seen on Polaris (gfx8) with a long Vulkan compute dispatch and a
-> VA-API transcode (radeonsi uses a compute ring): the transcode times out
-> first and is killed with
-> 
->   amdgpu: The CS has cancelled because the context is lost. This context is guilty of a hard recovery.
-> 
-> and the ring of the long dispatch times out right after it:
-> 
->   ring comp_1.3.0 timeout, signaled seq=14067, emitted seq=14069
->   Process ffmpeg pid 12196 thread ffmpeg:cs0 pid 12198
->   Starting gfx_v8_0 IP block soft reset
->   Successful gfx_v8_0 IP block soft reset
->   ring comp_1.2.0 timeout, signaled seq=14215, emitted seq=14216
->   Process vkload pid 12299 thread vkload pid 12299
-> 
-> amdgpu_multi_ring_reset_helper_begin() already waits up to usec_timeout
-> for the other rings to finish their work. When they are still busy
-> after that, it is not known which job is responsible. In that case give
-> every running job one more chance, as a full GPU reset does when it
-> resubmits the jobs of innocent contexts: re-emit the timed out job too,
-> without an error, and mark it and the job that runs on each busy ring as
-> spared. All of them start over with a full timeout. A short job that was
-> starved completes when it runs again; a job that hangs times out again,
-> and a spared job that times out is guilty as before.
-> 
-> Only jobs that were running are marked. A job that has not started yet
-> keeps its own second chance.
-> 
-> A job that got its second chance in an earlier reset keeps its timeout
-> when a later reset, caused by another job, re-emits its ring. Otherwise a
-> hung job that starves new jobs on other rings would get a full timeout
-> again at each of their resets. This way it times out at most one timeout
-> after it was spared, however many other jobs time out in between.
+A partially clear VRAM block is cleared in full, even if only a small
+part of it is dirty.
 
-Absolutely clear NAK to that!
+Walk the dirty ranges with gpu_buddy_dirty_range_first() and _next()
+to clear only those, with one job per 256MiB window, carrying the range
+cursor from one window of a block to the next. If selective clearing
+would take more fill packets than both one 256 byte IB pool slot and
+filling the whole window, clear the whole window instead.
 
-Regards,
-Christian.
+A move into VRAM overwrites the new memory without clearing it, so
+free its dirty ranges once the move is done.
 
-> 
-> Signed-off-by: Craig Andrews <candrews@integralblue.com>
-> ---
->  drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c | 70 +++++++++++++++++++++++-
->  drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h |  5 ++
->  2 files changed, 73 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
-> index 538c6a7f4159..130b30d5bb6b 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
-> @@ -926,6 +926,41 @@ int amdgpu_ring_reset_helper_end(struct amdgpu_ring *ring,
->  	return 0;
->  }
->  
-> +/* Value stored in amdgpu_fence.spared_reset by the reset in progress */
-> +static unsigned int amdgpu_ring_spare_mark(struct amdgpu_device *adev)
-> +{
-> +	return atomic_read(&adev->gpu_reset_counter) + 1;
-> +}
-> +
-> +/*
-> + * Give the running job of the ring, its oldest unfinished job, its second
-> + * chance, unless it already had it. Returns the mark of the reset that spared
-> + * it, 0 if the ring has no job.
-> + */
-> +static unsigned int amdgpu_ring_spare_running_job(struct amdgpu_ring *ring,
-> +						  unsigned int mark)
-> +{
-> +	struct drm_sched_job *s_job;
-> +	struct amdgpu_fence *af;
-> +	unsigned int spared = 0;
-> +
-> +	if (!amdgpu_ring_sched_ready(ring))
-> +		return 0;
-> +
-> +	spin_lock(&ring->sched.job_list_lock);
-> +	s_job = list_first_entry_or_null(&ring->sched.pending_list,
-> +					 struct drm_sched_job, list);
-> +	if (s_job) {
-> +		af = to_amdgpu_job(s_job)->hw_fence;
-> +		if (mark && !af->spared_reset)
-> +			af->spared_reset = mark;
-> +		spared = af->spared_reset;
-> +	}
-> +	spin_unlock(&ring->sched.job_list_lock);
-> +
-> +	return spared;
-> +}
-> +
->  /**
->   * amdgpu_multi_ring_reset_helper_begin() - Prepare multiple rings for a reset.
->   *
-> @@ -955,7 +990,7 @@ void amdgpu_multi_ring_reset_helper_begin(const u32 ring_type_mask,
->  	struct amdgpu_device *adev = guilty_ring->adev;
->  	struct amdgpu_fence *ring_guilty_fence;
->  	struct amdgpu_ring *ring;
-> -	bool rings_busy;
-> +	bool rings_busy, unclear;
->  	int i;
->  	u32 t;
->  
-> @@ -1016,6 +1051,24 @@ void amdgpu_multi_ring_reset_helper_begin(const u32 ring_type_mask,
->  		mdelay(10);
->  	}
->  
-> +	/*
-> +	 * If other rings are still busy, the timed out job may only be
-> +	 * starved by one of their jobs, for example by a long compute
-> +	 * dispatch that holds all CUs. Then give every running job one more
-> +	 * chance: re-emit the timed out job too, without an error, and mark
-> +	 * it and the running job of each busy ring as spared. A spared job
-> +	 * that times out again is guilty, as a short job that was starved
-> +	 * completes when it runs again.
-> +	 */
-> +	unclear = rings_busy && guilty_fence && !guilty_fence->spared_reset;
-> +	if (unclear) {
-> +		dev_warn(adev->dev,
-> +			 "ring %s timeout while other rings are busy, re-running the running jobs once\n",
-> +			 guilty_ring->name);
-> +		guilty_fence->spared_reset = amdgpu_ring_spare_mark(adev);
-> +		guilty_fence = NULL;
-> +	}
-> +
->  	for (i = 0; i < adev->num_rings; ++i) {
->  		ring = adev->rings[i];
->  
-> @@ -1031,6 +1084,10 @@ void amdgpu_multi_ring_reset_helper_begin(const u32 ring_type_mask,
->  		 */
->  		ring_guilty_fence = ring == guilty_ring ? guilty_fence : NULL;
->  
-> +		if (unclear && ring != guilty_ring)
-> +			amdgpu_ring_spare_running_job(ring,
-> +						      amdgpu_ring_spare_mark(adev));
-> +
->  		/*
->  		 * Backup current contents of the ring.
->  		 * The helper takes care to only reemit unsignalled fences
-> @@ -1059,7 +1116,9 @@ int amdgpu_multi_ring_reset_helper_end(const u32 ring_type_mask,
->  				       struct amdgpu_ring *guilty_ring, int ret)
->  {
->  	struct amdgpu_device *adev = guilty_ring->adev;
-> +	unsigned int mark = amdgpu_ring_spare_mark(adev);
->  	struct amdgpu_ring *ring;
-> +	unsigned int spared;
->  	int i, r;
->  
->  	/* Set preempt condition, rings are now allowed to execute submissions */
-> @@ -1107,6 +1166,9 @@ int amdgpu_multi_ring_reset_helper_end(const u32 ring_type_mask,
->  		if (!amdgpu_ring_sched_ready(ring))
->  			continue;
->  
-> +		/* The scheduler is still stopped, so the job cannot be freed. */
-> +		spared = amdgpu_ring_spare_running_job(ring, 0);
-> +
->  		drm_sched_wqueue_start(&ring->sched);
->  
->  		/*
-> @@ -1115,8 +1177,12 @@ int amdgpu_multi_ring_reset_helper_end(const u32 ring_type_mask,
->  		 * before the reset is judged by the time it already spent, and
->  		 * its timeout can fire right after this reset. The scheduler
->  		 * re-arms the timeout of the guilty ring itself.
-> +		 *
-> +		 * A running job that got its second chance in an earlier reset
-> +		 * keeps its timeout, so that resets caused by other jobs cannot
-> +		 * keep extending it.
->  		 */
-> -		if (ring != guilty_ring)
-> +		if (ring != guilty_ring && (!spared || spared == mark))
->  			drm_sched_resume_timeout(&ring->sched, ring->sched.timeout);
->  	}
->  
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h
-> index 6224a9f94826..6dd2d21fc558 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h
-> @@ -152,6 +152,11 @@ struct amdgpu_fence {
->  	u64				context;
->  	/* idx for ring backups */
->  	unsigned int			backup_idx;
-> +	/*
-> +	 * gpu_reset_counter + 1 at the multi-ring reset that gave the job its
-> +	 * second chance, 0 if it did not get one yet
-> +	 */
-> +	unsigned int			spared_reset;
->  };
->  
->  extern const struct drm_sched_backend_ops amdgpu_sched_ops;
+v5:
+  - Free the dirty ranges on null moves into VRAM too (sashiko).
+  - Free the dirty ranges after dropping entity->lock (sashiko).
+v4:
+  - Free the dirty ranges after a move into VRAM (sashiko).
+v3:
+  - Floor max_packets at the whole-window packet count (sashiko).
+  - Carry a dirty-range cursor across a block's 256MiB windows (sashiko).
+  - Free the job if amdgpu_ttm_prepare_job() fails (sashiko).
+v2:
+  - Split out of the buddy patch.
+  - Use gpu_buddy_for_each_dirty_range().
+  - Fill the whole window if the packets do not fit in one IB slot.
+
+Signed-off-by: Arunpravin Paneer Selvam <Arunpravin.PaneerSelvam@amd.com>
+---
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c      | 162 +++++++++++++++++--
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vram_mgr.h |   9 ++
+ 2 files changed, 159 insertions(+), 12 deletions(-)
+
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
+index 30ec5cb9ddf5c4c..9d14faf99d3561e 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
+@@ -549,6 +549,9 @@ static int amdgpu_bo_move(struct ttm_buffer_object *bo, bool evict,
+ 
+ 	if (!old_mem || (old_mem->mem_type == TTM_PL_SYSTEM &&
+ 			 bo->ttm == NULL)) {
++		/* Only BO creation (no old_mem, no ttm) clears new_mem */
++		if (new_mem->mem_type == TTM_PL_VRAM && (old_mem || bo->ttm))
++			amdgpu_vram_mgr_free_dirty_ranges(new_mem);
+ 		amdgpu_bo_move_notify(bo, evict, new_mem);
+ 		ttm_bo_move_null(bo, new_mem);
+ 		return 0;
+@@ -641,6 +644,10 @@ static int amdgpu_bo_move(struct ttm_buffer_object *bo, bool evict,
+ 			return r;
+ 	}
+ 
++	/* Moves overwrite new_mem without clearing, so drop any dirty ranges */
++	if (new_mem->mem_type == TTM_PL_VRAM)
++		amdgpu_vram_mgr_free_dirty_ranges(new_mem);
++
+ 	/* update statistics after the move */
+ 	if (evict)
+ 		atomic64_inc(&adev->num_evictions);
+@@ -2652,6 +2659,108 @@ static int amdgpu_ttm_fill_mem(struct amdgpu_device *adev,
+ 	return 0;
+ }
+ 
++static void amdgpu_ttm_emit_fill(struct amdgpu_device *adev,
++				 struct amdgpu_ib *ib, u64 addr, u64 size,
++				 u32 max_bytes)
++{
++	while (size) {
++		u32 len = min_t(u64, size, max_bytes);
++
++		amdgpu_emit_fill_buffer(adev, ib, 0, addr, len);
++		addr += len;
++		size -= len;
++	}
++}
++
++/*
++ * Fill the dirty ranges from @cursor inside [start, start + size) with one
++ * job, advancing @cursor past the ranges that end before @start. If
++ * selective filling would take more packets than both one IB pool slot
++ * and filling the whole window, fill the whole window instead. @fence is
++ * set to NULL if nothing in the window is dirty.
++ */
++static int amdgpu_ttm_fill_dirty(struct amdgpu_device *adev,
++				 struct amdgpu_ttm_buffer_entity *entity,
++				 struct gpu_dirty_range *cursor,
++				 u64 start, u64 size,
++				 struct dma_resv *resv,
++				 struct dma_fence **fence,
++				 u64 k_job_id)
++{
++	const struct amdgpu_buffer_funcs *funcs = adev->mman.buffer_funcs;
++	unsigned int num_packets, window_packets, max_packets, num_dw;
++	u64 range_start, range_end, base, end;
++	struct gpu_dirty_range range;
++	struct amdgpu_job *job = NULL;
++	bool fill_window;
++	u32 max_bytes;
++	int r;
++
++	*fence = NULL;
++
++	base = amdgpu_ttm_domain_start(adev, TTM_PL_VRAM);
++	end = start + size;
++	max_bytes = ALIGN_DOWN(funcs->fill_max_bytes, SZ_256);
++	window_packets = DIV_ROUND_UP_ULL(size, max_bytes);
++	max_packets = max_t(unsigned int, SZ_256 / (funcs->fill_num_dw * 4),
++			    window_packets);
++
++	/* Skip the dirty ranges that end before this window */
++	while (cursor->start < cursor->end && cursor->end <= start)
++		gpu_buddy_dirty_range_next(cursor);
++
++	/* Count the fill packets, stop once they exceed max_packets */
++	num_packets = 0;
++	for (range = *cursor; range.start < range.end && range.start < end;
++	     gpu_buddy_dirty_range_next(&range)) {
++		range_start = max(range.start, start);
++		range_end = min(range.end, end);
++		num_packets += DIV_ROUND_UP_ULL(range_end - range_start,
++						max_bytes);
++		if (num_packets > max_packets)
++			break;
++	}
++
++	if (!num_packets)
++		return 0;
++
++	/* Too many packets, fill the whole window instead */
++	fill_window = num_packets > max_packets;
++	if (fill_window)
++		num_packets = window_packets;
++
++	num_dw = ALIGN(num_packets * funcs->fill_num_dw, 8);
++	r = amdgpu_ttm_prepare_job(adev, entity, num_dw, resv,
++				   false, &job, k_job_id);
++	if (r) {
++		/* job is NULL if allocating it failed */
++		if (job)
++			amdgpu_job_free(job);
++		return r;
++	}
++
++	if (fill_window) {
++		/* Fill the whole window */
++		amdgpu_ttm_emit_fill(adev, &job->ibs[0], base + start, size,
++				     max_bytes);
++	} else {
++		/* Fill only the dirty ranges inside the window */
++		for (range = *cursor;
++		     range.start < range.end && range.start < end;
++		     gpu_buddy_dirty_range_next(&range)) {
++			range_start = max(range.start, start);
++			range_end = min(range.end, end);
++			amdgpu_ttm_emit_fill(adev, &job->ibs[0],
++					     base + range_start,
++					     range_end - range_start,
++					     max_bytes);
++		}
++	}
++
++	*fence = amdgpu_ttm_job_submit(adev, entity, job, num_dw);
++	return 0;
++}
++
+ /**
+  * amdgpu_ttm_clear_buffer - fill a buffer with 0
+  * @entity: entity to use
+@@ -2672,6 +2781,9 @@ int amdgpu_ttm_clear_buffer(struct amdgpu_ttm_buffer_entity *entity,
+ 			    u64 k_job_id)
+ {
+ 	struct amdgpu_device *adev = amdgpu_ttm_adev(bo->tbo.bdev);
++	struct gpu_buddy *mm = &adev->mman.vram_mgr.mm;
++	struct gpu_buddy_block *dirty_block = NULL;
++	struct gpu_dirty_range dirty = {};
+ 	struct dma_fence *fence = NULL;
+ 	struct amdgpu_res_cursor dst;
+ 	bool vm_needs_flush = false;
+@@ -2685,7 +2797,7 @@ int amdgpu_ttm_clear_buffer(struct amdgpu_ttm_buffer_entity *entity,
+ 	mutex_lock(&entity->lock);
+ 	while (dst.remaining) {
+ 		struct dma_fence *next;
+-		uint64_t cur_size, to;
++		u64 cur_size, to;
+ 
+ 		if (consider_clear_status && amdgpu_res_cleared(&dst)) {
+ 			amdgpu_res_next(&dst, dst.size);
+@@ -2695,24 +2807,50 @@ int amdgpu_ttm_clear_buffer(struct amdgpu_ttm_buffer_entity *entity,
+ 		/* Never fill more than 256MiB at once to avoid timeouts */
+ 		cur_size = min(dst.size, 256ULL << 20);
+ 
+-		r = amdgpu_ttm_map_buffer(entity, &bo->tbo, bo->tbo.resource, &dst,
+-					  0, false, &cur_size, &to, &vm_needs_flush, false);
+-		if (r)
+-			goto error;
++		/* Only clear the dirty parts of a partially clear block */
++		if (consider_clear_status && dst.mem_type == TTM_PL_VRAM) {
++			/* Carry one dirty-range cursor across a block's windows */
++			if (dst.node != dirty_block) {
++				dirty_block = dst.node;
++				gpu_buddy_dirty_range_first(mm, dirty_block,
++							    &dirty);
++			}
+ 
+-		r = amdgpu_ttm_fill_mem(adev, entity,
+-					0, to, cur_size, resv,
+-					&next, vm_needs_flush, k_job_id);
+-		if (r)
+-			goto error;
++			r = amdgpu_ttm_fill_dirty(adev, entity, &dirty,
++						  dst.start, cur_size, resv,
++						  &next, k_job_id);
++			if (r)
++				goto error;
++		} else {
++			r = amdgpu_ttm_map_buffer(entity, &bo->tbo,
++						  bo->tbo.resource, &dst, 0,
++						  false, &cur_size, &to,
++						  &vm_needs_flush, false);
++			if (r)
++				goto error;
+ 
+-		dma_fence_put(fence);
+-		fence = next;
++			r = amdgpu_ttm_fill_mem(adev, entity,
++						0, to, cur_size, resv,
++						&next, vm_needs_flush, k_job_id);
++			if (r)
++				goto error;
++		}
++
++		if (next) {
++			dma_fence_put(fence);
++			fence = next;
++		}
+ 
+ 		amdgpu_res_next(&dst, cur_size);
+ 	}
+ error:
+ 	mutex_unlock(&entity->lock);
++
++	/* The BO owns its dirty ranges, free them outside entity->lock */
++	if (consider_clear_status &&
++	    bo->tbo.resource->mem_type == TTM_PL_VRAM)
++		amdgpu_vram_mgr_free_dirty_ranges(bo->tbo.resource);
++
+ 	*out_fence = fence;
+ 	return r;
+ }
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vram_mgr.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_vram_mgr.h
+index e581cbf52fcb971..72ca3c695be5fa7 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vram_mgr.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vram_mgr.h
+@@ -89,6 +89,15 @@ static inline void amdgpu_vram_mgr_set_cleared(struct ttm_resource *res)
+ 	ares->flags |= GPU_BUDDY_CLEARED;
+ }
+ 
++static inline void amdgpu_vram_mgr_free_dirty_ranges(struct ttm_resource *res)
++{
++	struct amdgpu_vram_mgr_resource *ares = to_amdgpu_vram_mgr_resource(res);
++	struct gpu_buddy_block *block;
++
++	list_for_each_entry(block, &ares->blocks, link)
++		gpu_buddy_block_free_dirty_ranges(block);
++}
++
+ int amdgpu_vram_mgr_query_address_block_info(struct amdgpu_vram_mgr *mgr,
+ 		uint64_t address, struct amdgpu_vram_block_info *info);
+ 
+-- 
+2.53.0
 
