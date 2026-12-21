@@ -2,44 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 840AF607D6D8
-	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:21:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E77E606F173
+	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:21:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NP/np9oj
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lEGq7XWw
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1955E10F839;
-	Mon, 21 Dec 2026 17:21:12 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0E54010F838;
- Mon, 21 Dec 2026 17:21:05 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id CF18210F83D;
+	Mon, 21 Dec 2026 17:21:22 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2C25310F83B;
+ Mon, 21 Dec 2026 17:21:17 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 777BD61CCF;
- Mon, 21 Dec 2026 17:21:04 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A2C11F000D9;
- Mon, 21 Dec 2026 17:21:02 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id DA89F42445;
+ Mon, 21 Dec 2026 17:21:16 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3C161F00AE8;
+ Mon, 21 Dec 2026 17:21:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797873664;
- bh=JMOjcso0c4Mssaq6mF6ciJ8sn6SlsQOlmPxNMzauEow=;
+ s=k20260515; t=1797873676;
+ bh=GI75t0A+4CUgjNw8dAlh6w0I28xAbpqm8Pv+hjyhQ5k=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=NP/np9ojWLKR29+BqQ84mhaDxXf5XP1SZgyRt+xeOSLuQMi+0rs2C2sIptw1BBan7
- Kg9aiWWZMTAYq2x6sBmTodTKO1m7mAFjIdlSuxgPVu6TPTsbuoGG8eKxLuZvo5cqIh
- p501cdY9/zk72jovxC72RGKqwcCMNc8bdgqe0XWTli46kb3M1NSBgVMimcuMn3OHTR
- 1S1MoX4RwCT/cdHOsIARpq61B7fqtyM6hbVlaOhdbZPjDtvH3+lMHEYMNrtRRZMvC1
- h77owjL2k8BPiYx3b+r6bLJCl8KRjz+3/cGtNxIQl+z6PZyq660Zy6RrQsQohI0CWP
- M6sUU0guHp0fQ==
+ b=lEGq7XWwYrM25P8tkfnee4rEjuFmfQDX2lttDQC0QYdaoxrolQw0/LMWvJZx/bKV1
+ iLTL72XYuK5nuIFjEwBEuq2Ro0ekSzgWptuW82F0PKK6ZM6M4YiP4pMLR6ZQ1GSIPx
+ y2VkZ6TG8HrhnCtXZU/R6XuHIcf3N/KQqiEBQVLkiPFVbtE8Lm8CWnpPmoGYgegZVj
+ VWlF7L7CA05Ov+bctAK2ia//eRYMqb575/Wbyh4tIigUFCBX5ZztW+J6vwosAammPG
+ RpCP+d20R7SZbck8INpiP6hx3dMKxL6biVx9Fa5ATgot9WK/UxvfkuGGxK2+VOFQ5s
+ voyJQ3d71fD0g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Austin Zheng <Austin.Zheng@amd.com>, Dillon Varone <dillon.varone@amd.com>,
- Ray Wu <ray.wu@amd.com>, Dan Wheeler <daniel.wheeler@amd.com>,
+Cc: Ivan Lipski <ivan.lipski@amd.com>, Jerry Zuo <jerry.zuo@amd.com>,
+ Leo Li <sunpeng.li@amd.com>, Chenyu Chen <chen-yu.chen@amd.com>,
+ Daniel Wheeler <daniel.wheeler@amd.com>,
  Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
- harry.wentland@amd.com, sunpeng.li@amd.com, Rodrigo.Siqueira@amd.com,
- christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
- daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Set DISPCLK per surface in DML
-Date: Mon, 21 Dec 2026 11:52:49 -0500
-Message-ID: <20261221171316.1184659-254-sashal@kernel.org>
+ harry.wentland@amd.com, Rodrigo.Siqueira@amd.com, christian.koenig@amd.com,
+ Xinhui.Pan@amd.com, airlied@gmail.com, daniel@ffwll.ch,
+ amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Honor forced RGB pixel encoding
+Date: Mon, 21 Dec 2026 11:52:55 -0500
+Message-ID: <20261221171316.1184659-260-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -60,305 +61,349 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-25.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Austin Zheng <Austin.Zheng@amd.com>
+From: Ivan Lipski <ivan.lipski@amd.com>
 
-[ Upstream commit cc1c906e862ce9a2f8ede537493858f8640c25e8 ]
+[ Upstream commit 5bfc935af5352b8db7a512c3cb97c9fe76ca0618 ]
 
-[Why & How]
-Always set DISPCLK per surface.
+[Why&How]
+Forcing RGB format via debugfs on a monitor supporting YUV444 is ignored.
 
-Reviewed-by: Dillon Varone <dillon.varone@amd.com>
-Signed-off-by: Austin Zheng <Austin.Zheng@amd.com>
-Signed-off-by: Ray Wu <ray.wu@amd.com>
-Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
+Similarly to YUV format forcing, only use RGB pixel encoding if it is
+specified in the force_yuv_pixel_formats debugfs.
+
+Reviewed-by: Jerry Zuo <jerry.zuo@amd.com>
+Reviewed-by: Leo Li <sunpeng.li@amd.com>
+Signed-off-by: Ivan Lipski <ivan.lipski@amd.com>
+Signed-off-by: Chenyu Chen <chen-yu.chen@amd.com>
+Tested-by: Daniel Wheeler <daniel.wheeler@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `cc1c906e862ce` to the checked-out Linux v7.3.6 tree.** When
-output data merger (ODM) validation rejects a display configuration, the
-local code replaces the surface’s calculated display clock with zero.
-DCN6 continues calculating timing before it acts on the rejection. In a
-single-plane configuration without writeback, that zero reaches a
-floating-point division **before** the prefetch code checks for zero.
-The patch preserves the calculated clock and the independent rejection
-flag. [Clock assignment](/home/sasha/linux-cve/drivers/gpu/drm/amd/displ
-ay/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn5_calcs_display_pipe.c:651
-) · [Clock aggregation](/home/sasha/linux-cve/drivers/gpu/drm/amd/displa
-y/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_funcs_mode_support.c:1124
-) · [Timing arithmetic](/home/sasha/linux-cve/drivers/gpu/drm/amd/displa
-y/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn5_calcs_dchub.c:2658)
+I recommend backporting `5bfc935af535` to the checked-out **v7.3.6**
+tree. This tree already tries RGB first, which fixes the reported
+symptom whenever RGB validates. The remaining bug is that an explicit
+RGB request still permits a successful YCbCr fallback. Someone testing
+whether a display mode works in RGB can therefore get a successful
+modeset in a different encoding. The candidate closes that path with one
+condition and applies cleanly. [Local encoding
+selection](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c:2353)
 
-### Phase 1 — Commit message
+## Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `drm/amd/display`. Action `Set`. The stated
-  intent is to return the required DISPCLK for every surface.
-- **1.2 Record:** `Reviewed-by: Dillon Varone <dillon.varone@amd.com>`,
-  `Signed-off-by: Austin Zheng <Austin.Zheng@amd.com>`, `Signed-off-by:
-  Ray Wu <ray.wu@amd.com>`, `Tested-by: Dan Wheeler
-  <daniel.wheeler@amd.com>`, `Signed-off-by: Alex Deucher
-  <alexander.deucher@amd.com>`. These are all five trailers.
-- **1.3 Record:** The body says only “Always set DISPCLK per surface.”
-  It identifies no symptom, reproducer, affected version, or root cause.
-- **1.4 Record:** This is a correctness fix. Its significance comes from
-  the caller continuing to use the numeric output after validation
-  fails.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `drm/amd/display`. Verb **Honor**. The stated
+intent is to make stream validation respect an explicit RGB request. |
+| 1.2 Tags | `Reviewed-by` Jerry Zuo `<jerry.zuo@amd.com>` and Leo Li
+`<sunpeng.li@amd.com>`. `Signed-off-by` Ivan Lipski
+`<ivan.lipski@amd.com>` and Chenyu Chen `<chen-yu.chen@amd.com>`.
+`Tested-by` Daniel Wheeler `<daniel.wheeler@amd.com>`. Final `Signed-
+off-by` Alex Deucher `<alexander.deucher@amd.com>`. These are all six
+trailers. |
+| 1.3 Body | The author reports that a monitor advertising YCbCr 4:4:4
+can ignore an RGB request made through debugfs. The body gives no
+affected version, monitor model, or crash trace. The actual debugfs
+filename is singular, `force_yuv_pixel_format`. [Local setter and
+getter](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_debugfs.c:3198) |
+| 1.4 Hidden fix | This is an explicit correctness fix. The existing
+setter accepts `1` for RGB, and the getter returns that stored value.
+The discrepancy arises when the driver chooses the stream encoding. |
 
-### Phase 2 — Diff
+## Phase 2 — Diff
 
-- **2.1 Record:** One file, `dml2_core_dcn5_calcs_display_pipe.c`, one
-  function, `dcn5_calculate_odm_mode()`, one insertion and one deletion.
-- **2.2 Record:** The sole hunk replaces `success ? DISPCLKRequired : 0`
-  with `DISPCLKRequired`. Successful candidates already received that
-  value. Failed candidates now receive it alongside a false support
-  flag.
-- **2.3 Record:** The bug is a logic error in an output parameter.
-  `dcn5_calculate_odm_constraints()` assigns a clock for every switch
-  branch, including the default. `dcn5_validate_odm_mode()`
-  independently checks clock, pipe, timing, compression, and mode
-  constraints. A failed check does not invalidate the calculated
-  requirement. [Constraint calculation and
-  validation](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/dml2_
-  0/dml21/src/dml2_core/dml2_core_dcn5_calcs_display_pipe.c:449)
-- **2.4 Record:** Regression risk is low. The change introduces no new
-  computation, alters no validation predicate, and preserves the chosen
-  ODM mode and pipe count. The isolated test below verified those
-  outputs for both acceptance and rejection.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `amdgpu_dm_connector.c`, **+5/−2**. Both
+hunks are in `amdgpu_dm_create_validate_stream_for_sink()`. |
+| 2.2 Hunk behavior | The first hunk documents the RGB override. The
+second extends the RGB-only branch: either a debugfs RGB request or the
+existing DRM `RGB444` request selects `BIT(PIXEL_ENCODING_RGB)`.
+Previously only the DRM property selected that branch. |
+| 2.3 Mechanism | A missing condition let the debugfs request reach the
+automatic fallback mask. The validator tries the encodings in that mask
+and returns the first stream that passes. [Validation
+loop](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c:2426) |
+| 2.4 Quality and risk | The code change is narrow. If the RGB-only
+branch is reached and every RGB depth fails, validation now fails as the
+override requires. The new comment overstates “always honoured”: an
+`AUTO` request on a 4:2:0-only mode, or a matching explicit DRM YCbCr
+request, can still take an earlier branch. I verified both precedence
+cases. |
 
-### Phase 3 — Git history
+## Phase 3 — Git history
 
-- **3.1 Record:** Blame attributes the conditional assignment to
-  `7f7d7ea1fa515`, “drm/amd/display: Add new sources for DCN6.” That
-  commit added the file and first appeared in the v7.3 development
-  cycle.
-- **3.2 Record:** There is no `Fixes:` trailer to follow. An ancestry
-  check independently confirmed that the introducing commit is in local
-  `HEAD`.
-- **3.3 Record:** The introducing commit is the only commit in the local
-  history of the changed file. The upstream file history through the
-  candidate contains the introduction and this one-line change.
-- **3.4 Record:** Austin Zheng is a listed AMD Display Core DML
-  maintainer. His local display history includes `2c5f15ee2c760`, “Fix
-  number of opp,” and `db2373ad05d41`, “Fix presentation of Z8
-  efficiency.” [DML maintainers](/home/sasha/linux-cve/MAINTAINERS:1121)
-- **3.5 Record:** No prerequisite was identified. The complete local
-  file is byte-identical to the candidate’s parent, and the patch refers
-  only to existing variables.
+| Step | Record: |
+|---|---|
+| 3.1 Blame and introduction | `0b0ff65d3ca1` introduced the encoding
+mask and DRM-property RGB branch. `664431d20317` then exposed RGB
+through the unified debugfs control and wired in the YCbCr choices while
+omitting RGB. The latter commit is present by `v7.3-rc1` and is an
+ancestor of local `HEAD`. |
+| 3.2 Fixes target | The candidate has no `Fixes:` trailer. I inspected
+the introducing commit identified from blame and its diff. Its setter
+explicitly documents `1=RGB`. |
+| 3.3 Related history | Local commit `106b4a2a78b2` moved RGB ahead of
+YCbCr 4:4:4. Its diff changes only the iteration order. Its commit
+message explicitly says the other encodings remain available when RGB
+fails. |
+| 3.4 Author | Ivan Lipski also authored both the mask refactor and the
+unified debugfs control. Leo Li, one of the candidate’s reviewers, is a
+listed AMD Display Core maintainer. [MAINTAINERS](/home/sasha/linux-
+cve/MAINTAINERS:1112) |
+| 3.5 Prerequisites | The connector field, RGB enum, DRM property, and
+mask branch all exist locally. The committed patch applies independently
+of its mailing-list batch. |
 
-### Phase 4 — Mailing list
+## Phase 4 — Mailing-list evidence
 
-- **4.1 Record:** The archived submission is `[PATCH 29/40]`, posted
-  September 2, 2026. Its patch ID matches the commit. The amd-gfx exact-
-  subject search returned one posting. The 42-message thread contains no
-  direct reply or objection to patch 29 and no request to revise it.
-  [Original posting](https://lore.kernel.org/amd-
-  gfx/20260902050411.3473916-30-ray.wu@amd.com/)
-- **4.2 Record:** Ray Wu sent it to `amd-gfx`, copying display
-  maintainers Harry Wentland and Leo Li, author Austin Zheng, reviewer
-  Dillon Varone, and tester Dan Wheeler, among others. Wheeler reported
-  series testing on four systems, two APUs and two discrete GPUs. His
-  report does not identify a test of this specific rejection path.
-  [Series test report](https://mail-archive.com/amd-
-  gfx@lists.freedesktop.org/msg151054.html)
-- **4.3 Record:** The commit has no `Reported-by:` or bug-report link.
-  The submission and thread yielded no incident report or affected-user
-  count.
-- **4.4 Record:** This was part of AMD’s 40-patch display series. The
-  posted diff and local applicability check establish that this change
-  can stand alone. [Series cover letter](https://mail-archive.com/amd-
-  gfx@lists.freedesktop.org/msg150486.html)
-- **4.5 Record:** Stable-archive searches for the subject and for the
-  helper/output names returned no matches. I found no stable-specific
-  rationale or objection.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` returned archive errors. The
+archived original is Chenyu Chen’s September 8 posting, patch **33/66**.
+It added a separate RGB branch; the committed version folds the check
+into the existing DRM RGB branch. The archived patch has zero direct
+replies. I found one posted revision and could not establish a complete
+revision history. [Original patch](https://mail-archive.com/amd-
+gfx@lists.freedesktop.org/msg150969.html) · [Thread and
+headers](https://lore-kernel.gnuweeb.org/amd-
+gfx/20260908113338.2433445-34-chen-yu.chen%40amd.com/T/) |
+| 4.2 Recipients and testing | The patch went to `amd-gfx`, with display
+maintainers Harry Wentland and Leo Li copied. Wheeler reported testing
+the series on two APU and two discrete-GPU systems. He described manual
+and automated testing without identifying a forced-RGB-specific test
+result. [Thread headers](https://lore-kernel.gnuweeb.org/amd-
+gfx/20260908113338.2433445-34-chen-yu.chen%40amd.com/T/) · [Test
+report](https://mail-archive.com/amd-
+gfx@lists.freedesktop.org/msg151294.html) |
+| 4.3 Bug report | The author’s posting is the direct symptom report.
+The number of affected users is unknown. A separate distribution report
+requested the unified control to compare RGB and YCbCr during HDMI
+diagnosis. That establishes a practical use for the control; the report
+does not identify this candidate as fixing its color problem. [Author’s
+report](https://mail-archive.com/amd-
+gfx@lists.freedesktop.org/msg150969.html) · [Distribution
+report](https://github.com/ublue-os/bazzite/issues/5756) |
+| 4.4 Series | Patches 32 and 34 concern an optional UCLK control and
+Replay residency. Neither supplies code this fix needs. [Series
+thread](https://lore-kernel.gnuweeb.org/amd-
+gfx/20260908113338.2433445-34-chen-yu.chen%40amd.com/T/) |
+| 4.5 Stable discussion | I found no candidate-specific stable
+nomination, objection, or exclusion rationale in the accessible results.
+Direct stable-archive searches failed, so this finding is incomplete and
+carries no weight in the verdict. |
 
-### Phase 5 — Code semantics
+## Phase 5 — Code semantics
 
-- **5.1 Record:** `dcn5_calculate_odm_mode()` is the only modified
-  function.
-- **5.2 Record:** There are three direct calls.
-  `dcn5_ms_calculate_odm_mode_per_plane()` calls it twice to evaluate
-  cases with and without display stream compression.
-  `dcn6_ms_calculate_odm_mode()` calls it once per plane and records ODM
-  failure separately. [DCN5 calls](/home/sasha/linux-cve/drivers/gpu/drm
-  /amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn5_funcs_mode_s
-  upport.c:649) · [DCN6 call](/home/sasha/linux-cve/drivers/gpu/drm/amd/
-  display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_funcs_mode_suppor
-  t.c:872)
-- **5.3 Record:** The helper computes clocks for the candidate combine
-  ratios, selects the ODM mode, calculates its constraints, and
-  validates it. Downstream, DCN6 takes the maximum of writeback and per-
-  surface requirements. A zero aggregate survives clock adjustment.
-  Prefetch then calls the timing helper, which evaluates `3 / Dispclk`
-  and passes the result into timing arithmetic that includes conversion
-  to an integer. The explicit zero-clock check occurs later. [Clock
-  adjustment](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/dml2_
-  0/dml21/src/dml2_cga/dml2_cga_dcn6.c:58) · [Timing
-  call](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/dml2_0/dml2
-  1/src/dml2_core/dml2_core_dcn5_calcs_dchub.c:2764) · [Later zero
-  check](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/dml2_0/dml
-  21/src/dml2_core/dml2_core_dcn5_calcs_dchub.c:2845)
-- **5.4 Record:** The verified userspace entry is DRM atomic
-  modesetting. AMD’s atomic check calls `dc_validate_global_state()`.
-  DCN6’s bandwidth callback enters DML2.1, whose DCN6 validator runs ODM
-  calculation and prefetch before the final ODM support check. The
-  atomic ioctl requires DRM master access. [Atomic
-  check](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:6548) · [DCN6
-  callback](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/resourc
-  e/dcn60/dcn60_resource.c:1920) · [ODM rejection](/home/sasha/linux-cve
-  /drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_d
-  cn6_funcs_mode_support.c:3334) · [Ioctl
-  permissions](/home/sasha/linux-cve/drivers/gpu/drm/drm_ioctl.c:714)
-- **5.5 Record:** The separate DCN4 implementation also conditionally
-  returns zero. This patch does not modify it. The recommendation rests
-  on the traced DCN6 path. [DCN4 assignment](/home/sasha/linux-cve/drive
-  rs/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn4_ca
-  lcs.c:4268)
+| Step | Record: |
+|---|---|
+| 5.1 Function | The sole modified function is
+`amdgpu_dm_create_validate_stream_for_sink()`. |
+| 5.2 Callers | Its three production callers are connector mode
+validation, `dm_update_crtc_state()` during atomic modesetting, and
+`pre_validate_dsc()` during MST display-stream-compression checks. The
+local KUnit caller exercises the null-state exit. [Mode
+validation](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c:2526) ·
+[Atomic modeset](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:5444) · [MST
+check](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c:1841) |
+| 5.3 Callees | `create_stream_for_sink()` passes the selected encoding
+into the stream timing. The loop calls `dc_validate_stream()`, checks
+the MST port when applicable, then checks the context and requested DRM
+color format. It releases rejected streams before trying the next
+candidate. [Timing assignment](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c:908) ·
+[Validation and release](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c:2443) |
+| 5.4 Reachability | A debugfs write stores the request. A subsequent
+DRM atomic modeset reaches the helper through `amdgpu_dm_atomic_check()`
+and `dm_update_crtc_state()`. With the DRM property at `AUTO`, the final
+color-format check accepts a validated YCbCr stream. [Atomic
+ioctl](/home/sasha/linux-cve/drivers/gpu/drm/drm_atomic_uapi.c:1766) ·
+[Color-format check](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c:2239) |
+| 5.5 Similar patterns | The adjacent 4:2:0, 4:2:2, and 4:4:4 branches
+already read `force_yuv_pixel_format` and can select a single encoding.
+RGB was the omitted case. |
 
-### Phase 6 — Local applicability
+## Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, commit
-  `1a0388846138e`. The Makefile confirms `7.3.6`. The conditional
-  assignment is present at line 651.
-- **6.2 Record:** Both worktree and index `git apply --check` passed. No
-  adjustment is needed.
-- **6.3 Record:** The local helper still returns zero on rejection, and
-  its DCN6 consumer still reaches the timing calculation. File history
-  and direct inspection found no equivalent fix.
+| Step | Record: |
+|---|---|
+| 6.1 Tree and bug | `git describe HEAD` returned **v7.3.6**, commit
+`1a0388846138`. The local RGB-only condition still checks just the DRM
+property. [Local condition](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c:2371) |
+| 6.2 Apply check | `git apply --check --verbose` passed. Both hunks
+matched at a 22-line offset. No backport edits are needed. |
+| 6.3 Equivalent fixes | The local RGB-first change handles the case
+where RGB succeeds. If RGB fails, the local mask still permits YCbCr. No
+equivalent fix was found in the connector history or current code. |
 
-### Phase 7 — Subsystem
+## Phase 7 — Subsystem
 
-- **7.1 Record:** **IMPORTANT, hardware-specific.** This is AMD display
-  mode validation. The local hardware mapping selects the affected DCN6
-  implementation for `DCN_VERSION_6_0`. [Project
-  mapping](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/dml2_0/d
-  ml21/dml21_translation_helper.c:45)
-- **7.2 Record:** The wider subsystem is active. The latest 20 local AMD
-  display commits include clock, writeback, and timing fixes. The
-  changed helper file itself has had no local edits since introduction.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT**, driver-specific. The code is in AMD
+Display Core’s DRM connector and modeset validation path. |
+| 7.2 Activity | The last 20 local display commits include connector,
+HDMI/DP, clock, and writeback fixes. Blame dates this particular
+omission to the introduction of the unified control. |
 
-### Phase 8 — Impact and risk
+## Phase 8 — Impact and risk
 
-- **8.1 Record:** The verified population is AMD DCN6.0 display users
-  with the floating-point Display Core code enabled. DCN6.0 enables DML2
-  and DML2.1 in its driver defaults. [Build
-  configuration](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/dc/Makefile:27) · [DCN6
-  defaults](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/resourc
-  e/dcn60/dcn60_resource.c:649)
-- **8.2 Record:** ODM validation must fail for a plane. The zero-divisor
-  case additionally requires that no other plane or writeback supply a
-  positive clock. A single-plane candidate without writeback satisfies
-  that second condition. Field frequency is unknown.
-- **8.3 Record:** **MEDIUM on verified evidence.** The old code supplies
-  a zero divisor to display timing arithmetic and can subsequently flag
-  a prefetch failure for the already-rejected candidate. A kernel crash,
-  blank screen, or security impact was not established. [Prefetch result
-  handling](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/dml2_0/
-  dml21/src/dml2_core/dml2_core_dcn6_funcs_mode_support.c:2846)
-- **8.4 Record:** **Moderate benefit, low risk.** The fix removes a
-  concrete arithmetic error from modeset validation. The independent ODM
-  failure flag continues to disqualify an unsupported candidate.
+| Step | Record: |
+|---|---|
+| 8.1 Population | AMD Display Core users who explicitly use the per-
+connector debugfs override. The driver builds the debugfs object under
+`CONFIG_DEBUG_FS`. [Build rules](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/amdgpu_dm/Makefile:58) |
+| 8.2 Trigger | A writer sets RGB, then a mode is validated for which
+RGB fails and an eligible YCbCr encoding passes. A constrained link can
+distinguish the encodings: the driver’s TMDS clock calculation halves
+the pixel clock for 4:2:0. The debugfs file is `0644` and the default
+debugfs root is `0700`, so an ordinary unprivileged user cannot set the
+override under default permissions. Trigger frequency is unknown. [Link
+calculation](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/link/link_validation.c:39) · [File
+permissions](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_debugfs.c:3878) ·
+[Mount default](/home/sasha/linux-cve/fs/debugfs/inode.c:33) |
+| 8.3 Severity | **MEDIUM for display diagnosis.** A successful modeset
+can give a false answer to “does this mode work in RGB?” The evidence
+establishes an encoding-selection error. It establishes no crash,
+security exposure, or data corruption. |
+| 8.4 Benefit and risk | Benefit is concrete for people diagnosing
+display links. Regression risk is low and confined to explicit RGB
+requests. In a compiled comparison of the local mask code before and
+after the patch, 224 of 3,600 synthetic input combinations changed.
+Every difference removed YCbCr alternatives from a forced-RGB request. |
 
-### Phase 9 — Stable decision
+## Phase 9 — Decision
 
-- **9.1 Record:** Evidence for backporting includes the reachable
-  arithmetic error, a one-line correction, a clean apply, independent
-  review, and testing. The limiting evidence is that the candidate is
-  already unsupported when the value changes and no hardware incident
-  was reported. The downstream calculation still executes, which makes
-  the correction worthwhile.
-- **9.2 Record:** The six requested criteria are assessed below. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:8)
+**9.1 Record:** The existing interface promises RGB forcing, the local
+tree still permits silent fallback, and the reviewed fix applies
+cleanly. The principal limitation is reach: RGB-first ordering already
+handles ordinary RGB-capable modes. The comment also overstates
+precedence. A targeted physical-display result for this checkout remains
+unverified.
+
+**9.2 Record:** I applied the six criteria against the checked-out
+tree’s rules. [Stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9)
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Clock assigned on every branch.
-Isolated before/after test and upstream series testing. |
-| Fixes a real bug affecting users | PASS | The modesetting validation
-path can consume a fabricated zero clock. |
-| Important enough for stable | PASS | Prevents division by zero and
-invalid timing arithmetic during validation. |
-| Small and contained | PASS | One assignment in one function. |
-| No new feature or API | PASS | Existing output parameter and support
-flag retain their roles. |
-| Applies to this tree | PASS | Exact parent blob and successful dry
-runs. |
+| Obviously correct and tested | **PASS** | One additional predicate,
+two reviewers, series hardware testing, and a local before/after mask
+test. |
+| Real user-facing bug | **PASS** | The control accepts and reports RGB
+while the validator can accept another encoding. |
+| Important issue | **PASS** | A false success defeats the purpose of an
+explicit display diagnostic. This meets the documented functional-bug
+criterion at moderate severity. |
+| Small and contained | **PASS** | One function, +5/−2, including the
+comment. |
+| No new feature or API | **PASS** | The file, accepted RGB value, and
+RGB-only validation path already exist. |
+| Applies locally | **PASS** | Both upstream hunks passed the local
+apply check. |
 
-- **9.3 Record:** No exception category applies. This qualifies as an
-  ordinary correctness fix.
-- **9.4 Record:** The verified arithmetic error and low regression risk
-  justify backporting to v7.3.6.
+**9.3 Record:** No exception category is needed. This is a functional
+correction to an existing driver control.
 
-### Verification
+**9.4 Record:** Backport the committed patch as written to v7.3.6. Its
+benefit is that a successful validation can no longer silently fall back
+from RGB on the affected branch.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Matched the subject and supplied patch to `cc1c906e862ce`. `git
-show --format=fuller` confirmed the body, author, committer, and five
-trailers. |
-| 2 | `git show --stat --patch` confirmed the single hunk. Read the
-constraint switch, validation returns, and all four output assignments.
-|
-| 3 | Line-limited blame, file-scoped history, author history,
-`MAINTAINERS`, and ancestry checks established the introduction and
-maintainer role. The introducing commit is in v7.3-rc1 and local `HEAD`,
-and predates neither the file nor the v7.3 development cycle. |
-| 4 | `b4 dig` and its separate `-a` and `-w` searches returned archive
-server errors. Direct Lore access also failed. Recovered the raw posting
-and 42-message thread from a public-inbox mirror. The posted and
-committed diffs have identical patch ID
-`dbd8d517cbd4c0d875a729f059f38dcf31aba2c1`. Checked recipients, replies,
-series testing, revisions, and the stable archive. |
-| 5 | No semcode tool was available. Source searches and function reads
-traced all three calls, DCN6 dispatch, aggregation, zero-preserving
-adjustment, prefetch timing, integer conversion, and final rejection.
-Checked DCN4 separately. |
-| 6 | `git describe`, Makefile inspection, blob comparison, scoped
-history, and dry runs verified v7.3.6 and clean applicability. The local
-preimage is `83098c1fa50b7`. |
-| 7 | Read hardware mapping, build configuration, DCN6 defaults, and the
-latest 20 commits under `drivers/gpu/drm/amd/display`. |
-| 8 | Compiled the extracted ODM helper and its calculation dependencies
-before and after the change. A supported 148.5 MHz case returned 148.5
-MHz in both builds. A rejected case returned 0 MHz before and 148.5 MHz
-after. Both builds agreed on support status, ODM mode, and pipe count.
-The first harness compile omitted the math header’s `isNaN` macro.
-Including the source definition resolved it, and both tests passed. |
-| 9 | Compared the findings with the checked-out stable rules.
-**Unverified:** hardware failure symptoms, field frequency, and whether
-upstream hardware testing exercised this exact branch. The local test
-covered the helper, not a full kernel build or hardware modeset. |
+## Verification
+
+- **Phase 1:** Matched the supplied subject and blob IDs to
+  `5bfc935af535`. `git show` confirmed the author, body, six trailers,
+  and committed diff. The local debugfs table confirmed the filename.
+- **Phase 2:** Compared the preimage and postimage blobs, counted the
+  changes, and read the full local function, including earlier branches
+  and the fallback loop.
+- **Phase 3:** Ran line-limited `git blame` on local `HEAD` and the
+  candidate parent. Inspected `0b0ff65d3ca1`, `664431d20317`, and
+  `106b4a2a78b2`, path-limited file and author histories, `MAINTAINERS`,
+  and release-tag ancestry. Confirmed the candidate is in mainline
+  history.
+- **Phase 4:** Ran `b4 dig -c`, retried it, and ran the `-a` and `-w`
+  variants. All returned archive errors. Direct Lore fetches also
+  failed. Read the mirrored submission, thread headers, cover letter,
+  and test reply. Searched for later revisions, stable discussion, and
+  independent reports. [Submission](https://mail-archive.com/amd-
+  gfx@lists.freedesktop.org/msg150969.html) · [Test reply](https://mail-
+  archive.com/amd-gfx@lists.freedesktop.org/msg151294.html)
+- **Phase 5:** Used `git grep` and source inspection to trace the
+  debugfs setter, getter, enum values, DRM ioctl dispatch, production
+  callers, KUnit caller, stream timing assignment, validation loop, and
+  link-bandwidth checks.
+- **Phase 6:** Checked `git describe HEAD`, `git rev-parse HEAD`, the
+  Makefile version, local ancestry and connector history. Dry-ran the
+  exact patch against the checkout and applied it to a temporary copy
+  for testing. The working-tree file remained clean.
+- **Phase 7:** Checked the AMD Display Core maintainer entry, driver
+  build rules, and the last 20 commits under
+  `drivers/gpu/drm/amd/display/`.
+- **Phase 8:** Checked debugfs registration and permissions. Compiled
+  the extracted before/after C mask logic using the tree’s enum
+  definitions and synthetic sink and mode inputs. In the HDMI `AUTO`,
+  forced-RGB, 4:2:0-also case, the mask changed from `0x1a` (RGB, 4:4:4,
+  4:2:0) to `0x02` (RGB alone). Also verified the earlier 4:2:0-only and
+  explicit 4:4:4 branches retain precedence.
+- **Phase 9:** Compared those findings with the local stable rules.
+  **Unverified:** physical RGB output on this checkout, field incidence,
+  and exhaustive mailing-list history. No local kernel or hardware test
+  was run; `/dev/dri` was unavailable. The local executable test covered
+  encoding-mask selection.
 
 **YES**
 
- .../dml21/src/dml2_core/dml2_core_dcn5_calcs_display_pipe.c     | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c    | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn5_calcs_display_pipe.c b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn5_calcs_display_pipe.c
-index 83098c1fa50b7..d5ceb5d803f35 100644
---- a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn5_calcs_display_pipe.c
-+++ b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn5_calcs_display_pipe.c
-@@ -648,7 +648,7 @@ void dcn5_calculate_odm_mode(
- 	*ODMMode = DecidedODMMode;
- 	*TotalAvailablePipesSupport = success;
- 	*NumberOfDPP = NumberOfDPPRequired;
--	*RequiredDISPCLKPerSurface = success ? DISPCLKRequired : 0;
-+	*RequiredDISPCLKPerSurface = DISPCLKRequired;
- #ifdef __DML_VBA_DEBUG__
- 	DML_LOG_VERBOSE("DML::%s: ODMMode = %d\n", __func__, *ODMMode);
- 	DML_LOG_VERBOSE("DML::%s: NumberOfDPP = %d\n", __func__, *NumberOfDPP);
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
+index e50c1bc0cad1c..a2dd197eee53a 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
+@@ -2353,7 +2353,9 @@ amdgpu_dm_create_validate_stream_for_sink(struct drm_connector *connector,
+ 	 *    (drm_mode_is_420_also() clear), as required for HDMI compliance
+ 	 *    testing; dc_validate_stream() still rejects anything the link
+ 	 *    genuinely cannot carry. The YCbCr422/YCbCr444 forces stay gated on
+-	 *    the sink's advertised caps.
++	 *    the sink's advertised caps. An RGB force pins to RGB alone and is
++	 *    always honoured, since RGB is the mandatory baseline every sink
++	 *    (DP or HDMI) supports.
+ 	 */
+ 	want_420 = (aconnector->force_yuv_pixel_format == PIXEL_ENCODING_YCBCR420) ||
+ 		(drm_state && drm_state->color_format == DRM_CONNECTOR_COLOR_FORMAT_YCBCR420);
+@@ -2373,7 +2375,8 @@ amdgpu_dm_create_validate_stream_for_sink(struct drm_connector *connector,
+ 		   (info->color_formats & BIT(DRM_OUTPUT_COLOR_FORMAT_YCBCR444)) &&
+ 		   is_dp_or_hdmi) {
+ 		encoding_mask = BIT(PIXEL_ENCODING_YCBCR444);
+-	} else if (drm_state && drm_state->color_format == DRM_CONNECTOR_COLOR_FORMAT_RGB444) {
++	} else if ((aconnector->force_yuv_pixel_format == PIXEL_ENCODING_RGB) ||
++		   (drm_state && drm_state->color_format == DRM_CONNECTOR_COLOR_FORMAT_RGB444)) {
+ 		encoding_mask = BIT(PIXEL_ENCODING_RGB);
+ 	} else {
+ 		encoding_mask = BIT(PIXEL_ENCODING_RGB);
 -- 
 2.53.0
 
