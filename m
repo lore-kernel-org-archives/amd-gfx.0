@@ -2,42 +2,47 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36D9A6072A32
-	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:24:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3231A6086CE1
+	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:24:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OXsacF3L
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ie8wdzR3
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C51FD10F84E;
-	Mon, 21 Dec 2026 17:23:58 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3E13B10F84E;
- Mon, 21 Dec 2026 17:23:52 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id C656710F855;
+	Mon, 21 Dec 2026 17:24:33 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3FEAC10F850;
+ Mon, 21 Dec 2026 17:24:28 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 83A3762392;
- Mon, 21 Dec 2026 17:23:51 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4E6A1F008B4;
- Mon, 21 Dec 2026 17:23:49 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 0CD6F4133A;
+ Mon, 21 Dec 2026 17:24:28 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 14D401F000D9;
+ Mon, 21 Dec 2026 17:24:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797873831;
- bh=XG216PvwYCyRbGlhTZb77GGcBtjlNzOj918/qSWxGIM=;
+ s=k20260515; t=1797873867;
+ bh=eKTy54hGAXlOMwU4Zp2u6hXpESnXP0QXy9ibsMQ4lso=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=OXsacF3Lq/oWZ6s0cNSPHWk5w52Foevu6Cq0XJc5P3upsOmSL+LP/kFiwaQDP4oe2
- 3cYEb6Ukf5C0K8W1Khr7JZ7egtokwilfhg0WkwwrF6cGTOcqsGUJw3OLneEIxwCyda
- 7ryG1qmbnEc3cW3hl7fELb2e9M2PH5pfqXrh16/i6tDed+r2OxKDqNuWDrV4fJMDaa
- ZBBJd7K7NUEbK+Igg6tZ5UjMtnKjmZV/LAwBezQJ7wuUEc4M4cUogwSmmrc4LRJCmI
- NG7l1Y8Q9vAnJuGZ57Qsj7+HFX6a91vrDcYaoZN7kimeqo4onu7ln0U0V8O9+YZYA1
- mmmnGa9nfxDiw==
+ b=ie8wdzR3Fd/jQbohxCpkNVMnihYax+rvI1LLk6coMATvCcqs3w9CErokBfMtkK+9z
+ wKVIBUv8wcs4P1TAXbaROxnvKuLPxbHF24A/kvVBdKpmdT3k28W9DDFEnJajVrZlVF
+ ivbHdEqewUw1YU0voj58r+YNJB2OBSxpZS683OVjcxibbl28RnsOZ8eTPaDQmZ0egR
+ 9xzGv4EPtnVJ8MjsUMH7oGmgRMzXNEZEY9NnipTfsnTKg+RuSSbxHIqaH1mtNnziAM
+ Qg5qb3lSKbJkM+Q2ubYDVYBLZK/rIslgbCC1I4WFTWKHlfQCk2uhE6NfRh7KqeCQv5
+ HbxktSebgXWSA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Tao Zhou <tao.zhou1@amd.com>, Hawking Zhang <Hawking.Zhang@amd.com>,
+Cc: Fudongwang <Fudong.Wang@amd.com>, Fangzhi Zuo <jerry.zuo@amd.com>,
+ Nicholas Kazlauskas <nicholas.kazlauskas@amd.com>,
+ Dillon Varone <dillon.varone@amd.com>,
+ Dan Wheeler <daniel.wheeler@amd.com>,
  Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
+ harry.wentland@amd.com, sunpeng.li@amd.com, Rodrigo.Siqueira@amd.com,
  christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
  daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amd/ras: set pa base and lfb size for uniras
-Date: Mon, 21 Dec 2026 11:54:20 -0500
-Message-ID: <20261221171316.1184659-345-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] drm/amd/display: Change default SR z8
+ exit/enter value
+Date: Mon, 21 Dec 2026 11:54:40 -0500
+Message-ID: <20261221171316.1184659-365-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -65,392 +70,237 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Tao Zhou <tao.zhou1@amd.com>
+From: Fudongwang <Fudong.Wang@amd.com>
 
-[ Upstream commit 9a94a53ba0706a5c7a0abcaa4a15a9d3944829fd ]
+[ Upstream commit 72870daa7420dd5dc3368de9127aad037a27ff35 ]
 
-Avoid hardcode, get the parameters from amdgpu(retire SOCKET_LFB_SIZE
-macro).
-For the algorithms of ras address conversion and get_die_id,
-not only pa, (pa + pa_base) is also needed.
+[WHY+HOW]
+According to HW, change default z8 enter/exist for dcn314.
+SR Z8 exit = 268, change to 390.
+SR Z8 enter = 393, change to 601.
 
-Signed-off-by: Tao Zhou <tao.zhou1@amd.com>
-Reviewed-by: Hawking Zhang <Hawking.Zhang@amd.com>
+Signed-off-by: Fudongwang <Fudong.Wang@amd.com>
+Signed-off-by: Fangzhi Zuo <jerry.zuo@amd.com>
+Reviewed-by: Nicholas Kazlauskas <nicholas.kazlauskas@amd.com>
+Reviewed-by: Dillon Varone <dillon.varone@amd.com>
+Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The UMC v12 RAS address conversion in this 7.3.6 tree still treats every
-socket as 192GB of HBM and ignores the node’s hive physical-address
-base. That mis-maps ECC bad pages on GPUs whose framebuffer is not
-192GB, and on multi-GPU XGMI nodes. The patch replaces those constants
-with the sizes the rest of amdgpu already uses, and it applies to the
-code that is in this tree.
+I traced the full history and the review thread. My verdict is YES, but
+it's a borderline case.
 
 ## Phase 1: Commit message
 
-**Record:** [drm/amd/ras] [set] Replace the hardcoded per-socket
-framebuffer size with the device’s PA base and local framebuffer size
-for unified RAS address conversion.
-
-Tags present:
-- Signed-off-by: Tao Zhou <tao.zhou1@amd.com> (author)
-- Reviewed-by: Hawking Zhang <Hawking.Zhang@amd.com>
-- Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-- No Fixes:, Reported-by:, Tested-by:, Cc: stable, or Link:. Absence of
-  those tags is expected for this review.
-
-The body says the 192GB `SOCKET_LFB_SIZE` macro must go, and that RAS
-address conversion and `get_die_id` need `(pa + pa_base)`, not `pa`
-alone. The failure mode is a wrong system physical address and a wrong
-die id when replaying legacy EEPROM bad-page records. No stack trace or
-version range is given.
-
-This is a bug fix written as “avoid the hardcode.” Wrong PA or die id
-retires the wrong HBM page.
+- **1.1 Subject:** drm/amd/display, "Change", "default SR z8 exit/enter
+  value". The intent is to update the DCN 3.1.4 (dcn314) Z8 self-refresh
+  latencies to the hardware team's numbers.
+- **1.2 Tags:** SoB Fudongwang (author), SoB Fangzhi Zuo (series
+  submitter), Reviewed-by Nicholas Kazlauskas and Dillon Varone (AMD DC
+  developers), Tested-by Dan Wheeler (AMD's DC promotion tester), SoB
+  Alex Deucher (amdgpu maintainer). There is no Fixes:, Reported-by:,
+  Link: or Cc: stable, which is expected for this review.
+- **1.3 Body:** "According to HW": Z8 exit goes from 268 to 390 µs, and
+  Z8 enter+exit from 393 to 601 µs. No symptom, report or trace is
+  given.
+- **1.4 Hidden fix?** Probably. In the DML these fields become the Z8
+  stutter watermarks that the hubbub programs. If a watermark is below
+  the real exit latency, the display buffer can underflow while the chip
+  leaves Z8. On this same ASIC, this kind of error has caused visible
+  flicker before (see 3.3).
 
 ## Phase 2: Diff
 
-**Record:** Six files, about +30/−13. Functions touched:
-`ras_umc_eeprom_rec2nps_addr_legacy`, `ras_umc_hw_init`,
-`umc_v12_0_ma2pa`, `umc_v12_0_get_die_id`,
-`amdgpu_ras_mgr_init_umc_config`. Internal structs `ras_umc_config`,
-`ras_umc`, and the `get_die_id` function pointer. Single-subsystem,
-surgical.
-
-Before, `umc_v12_0_ma2pa` adds and subtracts `socket_id * 0x3000000000`
-(192GB) around the channel hash, and NPS2/4/8 section offsets are
-fractions of that same constant. `umc_v12_0_get_die_id` XORs bits of the
-node-local PA only. After, both use `pa_base` (`physical_node_id *
-node_segment_size`) and the NPS offsets use `lfb_size` from
-`adev->gmc.xgmi.node_segment_size`. The function pointer gains a
-`ras_core` argument so `get_die_id` can see `pa_base`.
-
-**Record:** Logic/correctness fix. The channel-hash comment already says
-the hash is computed on the absolute address. The absolute offset was a
-fixed 192GB times `socket_id`. The die-id hash (bits 12, 13, 20, 27, 28,
-34, 41, 42) was missing that base. One implementation and one caller of
-`get_die_id` are both updated. No new userspace API. Regression risk is
-limited to NPS2/4/8 driver-side conversion if `node_segment_size` is
-still 0 (XGMI LFB not programmed); NPS1 and a zero `pa_base` match
-today’s socket-0 behavior. The value is the same one
-`amdgpu_xgmi_get_relative_phy_addr()` already uses for hive PAs.
+- **2.1** One file, 2 lines changed, both data values in the static
+  `dcn3_14_soc` bounding box. No functions change.
+- **2.2** Before: DML uses SRExitZ8Time=268 and
+  SREnterPlusExitZ8Time=393. After: 390 and 601. They are copied in at
+  `display_mode_vba.c:341-342` and used at
+  `display_mode_vba_314.c:6074-6075` as `Z8StutterExitWatermark =
+  SRExitZ8Time + ExtraLatency + 10/DCFCLKDeepSleep`, plus the same
+  formula for enter+exit.
+- **2.3** Category: hardware timing correction (watermark and latency
+  parameters). The Z8 watermarks rise so the hardware allows enough time
+  to exit Z8 before data runs out.
+- **2.4** The change is obviously what it says. It moves in the
+  conservative direction: higher watermarks mean less underflow risk,
+  and the possible cost is somewhat less Z8 residency (power). For
+  enter+exit, `dcn31_calculate_wm_and_dlg` (`dcn31_fpu.c:513-516`) still
+  raises the value to minimum_z8_residency_time (2100 µs on dcn314) when
+  the stutter period is short, so that path does not change. Mode-
+  support validation does not use these values; they only feed the
+  watermarks and the efficiency report.
 
 ## Phase 3: Git history
 
-**Record:** `SOCKET_LFB_SIZE` and the `ma2pa` offset were introduced by
-`8bd7fe95a4990` (“drm/amd/ras: Add umc v12_0 ras functions”, YiPeng
-Chai, 2025-03-17, committed 2025-10-13). `umc_v12_0_get_die_id` was
-added by `220b9c3ad727b` (Tao Zhou, 2026-07-27, committed 2026-08-06)
-and is an ancestor of HEAD. Both commits are in this tree. There is no
-Fixes: tag. Recent history on these files is the uniras UMC v12 series
-by the same author (`220b9c3ad727b`, `bbda86fdf2e4f`, `2844ade998974`).
-This patch is a follow-up to that series, not patch N of a set, and it
-does not need a later commit. Tao Zhou is the UMC v12 RAS author;
-Hawking Zhang reviewed it.
+- **3.1 Blame:** the current 268/393 values come from 9749a42db74c3,
+  "drm/amd/display: Change default Z8 watermark values" (v6.5,
+  2023-04-13).
+- **3.2** No Fixes: tag to follow.
+- **3.3** dcn314 Z8 value history:
+  - fa24e116f1ce3 (v6.2): first Z8 watermark update for DCN314.
+  - 9b0f51e8449f6 (v6.3): updated to the newly measured latencies at the
+    hardware team's request.
+  - 9749a42db74c3 (v6.5): carried **Cc: stable**, with the text
+    "Previous Z8 watermark values were causing flickering and OTC
+    underflow".
 
-`amdgpu_xgmi_get_relative_phy_addr()` and `gmc.xgmi.node_segment_size`
-already exist. `ras_umc_get_ip_func()` binds this code to UMC 12.0 and
-12.5 only. The patch stands alone on this tree.
+  Wrong values for this parameter on this ASIC have already caused a
+user-visible bug that went to stable. This commit is the next hardware-
+measured correction of the same parameter.
+- **3.4** The author is an AMD DC engineer. The patch came through the
+  weekly DC promotion series and was reviewed by the DC leads.
+- **3.5** No prerequisites. Since v7.3 nothing else in dcn314 dml,
+  resource or clk_mgr has touched this area. c3abe2366e5e9 ("Decide
+  zstate_support based off Z8 global support") is DML2.1/DCN4 only and
+  doesn't affect dcn314.
 
 ## Phase 4: Mailing list
 
-**Record:** Submitted to amd-gfx on 2026-08-10 by Tao Zhou. Hawking
-Zhang replied the same day with Reviewed-by and no comments or NAKs. It
-was a single patch (30 insertions, 13 deletions), not a multi-version
-series. Alex Deucher included it in the drm-next-7.4 pull on 2026-09-10,
-next to a separate EEPROM `hw_init` fix that is not a prerequisite.
-linux-yocto-dev records the commit on 2026-08-25, after the 7.3 RAS
-renames that are already in this tree. No stable nomination and no
-objection turned up. `b4 dig` could not be run because the commit is not
-in this checkout. lore.kernel.org returned 403; the thread content came
-from the amd-gfx archive mirror and the 7.4 pull message.
+- `b4 dig` failed because lore returned server errors. A lei body search
+  found the submission: `[PATCH 08/34] drm/amd/display: Change default
+  SR z8 exit/enter value`, Message-ID
+  `<20260924184824.596894-9-jerry.zuo@amd.com>`, sent to amd-gfx on
+  2026-09-24.
+- The 00/34 cover letter is a routine DC promotion and mentions
+  "improved self-refresh timing".
+- Patch 08 got no replies (the only replies in the thread are on 09/34).
+  There was no NAK and no stable nomination.
+- Lore has no messages citing the SHA, so I found no regression reports.
+  There is also no revert in origin/master.
+- The patch stands alone; nothing else in the series touches dcn314 Z8.
 
-## Phase 5: Call paths
+## Phase 5: Semantic analysis
 
-**Record:** Modified functions are `umc_v12_0_ma2pa`,
-`umc_v12_0_get_die_id`, `ras_umc_hw_init`,
-`ras_umc_eeprom_rec2nps_addr_legacy`, `amdgpu_ras_mgr_init_umc_config`.
+- Data flow: `dcn3_14_soc` → `display_mode_vba.c` (soc into vba) →
+  `CalculateWatermarksAndDRAMSpeedChangeSupport` in vba_314 →
+  `get_wm_z8_stutter_exit` / `get_wm_z8_stutter_enter_exit` in
+  `dcn31_calculate_wm_and_dlg` (wired into dcn314 at
+  `dcn314_resource.c:1928`) → `hubbub31_program_stutter_watermarks`
+  programs `cstate_exit_z8_ns` and `cstate_enter_plus_exit_z8_ns`.
+- This runs on every mode set or validation on DCN314 hardware and is
+  reached through normal display use (atomic commits).
+- Z8 is used when `decide_zstate_support` allows it, for example a
+  single eDP with a long stutter period. That is the normal laptop idle
+  desktop case.
 
-`umc_v12_0_ma2pa` is reached from `ras_umc_ma2pa()` only when the RAS
-trusted application does not support `QUERY_ADDRESS`
-(`ras_psp_check_supported_cmd()` is true only if the TA was preloaded).
-Callers are bank-to-EEPROM conversion during ECC retirement and EEPROM
-record replay. `get_die_id` runs for legacy EEPROM records (no saved
-NPS, no channel-index v2), which the in-tree comment limits to NPS1, 16
-UMCs, HBM. `amdgpu_ras_mgr_lookup_bad_pages_in_a_row()` is called from
-address-validity checks used by error injection. Uniras itself is
-enabled only for MP0 13.0.6, 13.0.12, and 13.0.14
-(`amdgpu_ras_mgr_sw_init`). No second `get_die_id` implementation
-exists. The only config writer is `amdgpu_ras_mgr_init_umc_config()`.
+## Phase 6: Local tree
 
-## Phase 6: This tree
-
-**Record:** HEAD is `v7.3.6` (`VERSION=7`, `PATCHLEVEL=3`,
-`SUBLEVEL=6`). `SOCKET_LFB_SIZE` is still `0x3000000000ULL` in
-`ras_umc_v12_0.h`, and `get_die_id` still takes only `(mca_addr, pa)`.
-The bug is present. The pre-change lines match this checkout, and the
-helpers the patch calls are already here, so it should apply cleanly.
-Nothing else in this tree replaces the hardcode (`git log -S
-SOCKET_LFB_SIZE` on the RAS and UMC v12 files finds only
-`8bd7fe95a4990`).
+- `git describe HEAD` gives v7.3.6. Lines 153-154 hold 268.0/393.0, the
+  exact pre-image.
+- `git apply --check` of 72870daa7420d passes cleanly.
+- Upstream it first appears in v7.4-rc1 (checked with `merge-base --is-
+  ancestor`). Mainline is at v7.4-rc4+ and there is no 7.4.y yet, so no
+  newer stable tree is missing it.
 
 ## Phase 7: Subsystem
 
-**Record:** `drivers/gpu/drm/amd/ras/` plus the amdgpu RAS manager.
-Important for users of AMD datacenter GPUs with UMC 12 and uniras,
-peripheral for everyone else. The subsystem is under active development
-in this release; the buggy hardcode has been there since the UMC v12 RAS
-code was added, and the missing `pa_base` in `get_die_id` landed in 7.3
-itself.
+The amdgpu display core is an important driver. DCN 3.1.4 is the display
+engine in AMD's mainstream mobile APUs, so many laptops use it (I didn't
+check exact SKUs in the tree). The area is under heavy active
+development.
 
 ## Phase 8: Impact and risk
 
-**Record:** Driver-specific. Trigger is an ECC event, bad-page
-retirement, or replay of a legacy bad-page EEPROM on an uniras UMC
-12.0/12.5 GPU, especially when HBM size is not 192GB or the GPU is not
-XGMI node 0. Not an unprivileged syscall attack. Hardware ECC and root-
-only injection reach it.
-
-Failure mode: the retired physical page and, for legacy records, the die
-id are wrong, so a bad HBM page stays in use or a good page is offlined.
-That is GPU memory data corruption, severity HIGH. It is not a kernel
-oops.
-
-Benefit is high for those GPUs and low for everyone else. Risk is low:
-small, internal, reviewed by the RAS maintainer. The residual risk is
-NPS2/4/8 driver-side math if `node_segment_size` was never filled in
-(`gfxhub_v1_2_get_xgmi_info()` sets it only when `PF_MAX_REGION != 0` or
-the GPU is connected to the CPU). In that case `pa_base` is 0, which
-matches a socket-0 hash, and NPS1 does not use `lfb_size`.
+- **Who is affected:** systems with DCN314 hardware.
+- **Trigger:** idle screen states where Z8 is allowed. That is frequent
+  on laptops, and no special privileges are needed.
+- **Failure mode if the old values are too low:** display underflow and
+  flicker on Z8 exit. That symptom is documented for this ASIC in
+  9749a42db74c3. Severity is MEDIUM; it's visible display corruption
+  with no crash or data loss.
+- **Risk:** very low. Two constants change, in the safe direction, and
+  only on DCN314. The worst case is slightly less time in Z8.
 
 ## Phase 9: Synthesis
 
-For backporting: the wrong constant is in this tree; `get_die_id`
-without `pa_base` was added in this tree; wrong retirement addresses
-corrupt GPU memory results; the change is small and internal; Hawking
-Zhang reviewed it and it shipped in 7.4; required helpers already exist.
+**For:**
+- It's a hardware-measured correction of latencies that were too low.
+- The same parameter on this same ASIC caused flicker and underflow
+  before, and that fix went to stable.
+- It's 2 lines of data, reviewed by two DC leads, tested by AMD, applies
+  cleanly, and has no dependencies.
+- No regressions or reverts have been reported since it was merged.
 
-Against: no crash report or syzbot hit; the message says “avoid
-hardcode”; a zero `node_segment_size` changes NPS2/4/8 offsets versus
-the old 192GB constant when the TA is not preloaded; only uniras
-MI300-class parts hit the path.
+**Against:**
+- The commit names no user-visible symptom and no bug report.
+- It came from a large promotion series and nobody nominated it for
+  stable.
 
-Stable checklist:
-1. Obviously correct and tested: PASS. Straight substitution of the
-   constant with the driver’s existing hive PA base and LFB size;
-   maintainer Reviewed-by.
-2. Fixes a real bug: PASS. Address conversion and die id use the wrong
-   base and size.
-3. Important: PASS. Wrong ECC page retirement on HBM (data integrity),
-   severity HIGH.
-4. Small and contained: PASS. About 30 lines, one driver, no UAPI.
-5. No new features or APIs: PASS. Internal struct fields and an internal
-   function-pointer argument.
-6. Applies to this tree: PASS. Pre-image matches v7.3.6.
+**Unresolved:** whether any user has actually seen flicker that this
+fixes on 7.3.
 
-Not a device-ID, quirk, DT, build, or documentation exception. It
-qualifies as a normal bug fix.
+**Stable rules:**
+1. Obviously correct and tested: PASS (Tested-by, two reviews).
+2. Real bug: PASS, but weakly. Watermarks set below the real hardware
+   latency are a known underflow mechanism on this ASIC, but this commit
+   has no specific report.
+3. Important: PASS, at MEDIUM (display underflow/flicker).
+4. Small: PASS (2 lines).
+5. No new features: PASS.
+6. Applies: PASS (clean).
 
-This should be backported to 7.3.6. It corrects ECC bad-page addresses
-for the UMC v12 uniras path that this tree already ships.
+**Exception category:** effectively a hardware timing fix, close to a
+quirk.
 
-Verification:
-- [Phase 1] Parsed subject and body; tags are author SOB, Hawking Zhang
-  Reviewed-by, Alex Deucher SOB; no Fixes/Reported-by/Cc stable
-- [Phase 2] Diff matches the six RAS files; `SOCKET_LFB_SIZE` is
-  `0x3000000000ULL`; `get_die_id` has one definition and one caller
-- [Phase 2] Channel hash uses PA bits 19–21, 26–28, 33–35, 40–42, 47
-  (`UMC_V12_0_CHANNEL_HASH_*`), so a non-192GB base changes the hash
-- [Phase 3] `git blame`: hardcode from `8bd7fe95a4990`; `get_die_id`
-  from `220b9c3ad727b`; both `git merge-base --is-ancestor` of HEAD
-  succeed
-- [Phase 3] `amdgpu_xgmi_get_relative_phy_addr()` returns `addr +
-  physical_node_id * node_segment_size` (amdgpu_xgmi.c)
-- [Phase 4] amd-gfx submission 2026-08-10, Reviewed-by Hawking Zhang the
-  same day, no NAK; included in drm-next-7.4 pull 2026-09-10
-- [Phase 4] lore.kernel.org fetch returned 403; `b4 dig` not run (commit
-  is not in this checkout)
-- [Phase 5] `ras_umc_ma2pa` uses driver `ma2pa` only when TA
-  `QUERY_ADDRESS` is unsupported; uniras gated on MP0 13.0.6/12/14; UMC
-  ops only for IP 12.0 and 12.5
-- [Phase 5] `gfxhub_v1_2_get_xgmi_info()` stores `node_segment_size`
-  only if `max_region` or `connected_to_cpu`
-- [Phase 6] `git describe HEAD` is v7.3.6; `SOCKET_LFB_SIZE` still
-  present; no later fix in this tree
-- [Phase 8] Failure mode is wrong HBM page retirement, not a kernel oops
-- UNVERIFIED: exact HBM size per MP0 13.0.12/13.0.14 SKU was not
-  confirmed from this tree; the 192GB comment is the only in-tree size
-  claim
+The bug isn't proven, but the change is tiny, carries almost no risk,
+and corrects values the hardware team says are too low. Values that were
+too low here have already caused visible problems on this ASIC. The
+benefit outweighs the risk.
+
+## Verification
+
+- [Phase 1] Read the full message of upstream 72870daa7420d. The tags
+  are as listed above; there is no Reported-by, Link or Fixes.
+- [Phase 2] Diff: 2 constant changes in `dcn3_14_soc`. Use traced at
+  `display_mode_vba.c:341-342` and `display_mode_vba_314.c:6074-6075`.
+- [Phase 2] `dcn31_fpu.c:513-531`: the Z8 watermarks are computed from
+  DML and raised to the minimum residency when the stutter period is
+  short. `dcn31_hubbub.c:406-435` programs them.
+- [Phase 3] `git log -G` on dcn314 found fa24e116f1ce3, 9b0f51e8449f6
+  and 9749a42db74c3. 9749a42db74c3 has Cc: stable and cites "flickering
+  and OTC underflow".
+- [Phase 3] stable/linux-6.1.y has all three. The first two came in only
+  as Stable-dep-of the flicker fix (v6.1.29).
+- [Phase 3] `git log v7.3..origin/master` on the dcn314 paths shows no
+  related z8 prerequisite. c3abe2366e5e9 only touches DML2.1 files.
+- [Phase 4] `b4 dig` failed (lore server error). `lei q` on the body
+  found the [PATCH 08/34] submission dated 2026-09-24. The thread fetch
+  shows no replies to 08/34, and I read the cover letter.
+- [Phase 4] `lei q '"72870daa7420"'` returned 0 matches (no regression
+  reports or revert threads). No revert in origin/master.
+- [Phase 5] `dcn314_resource.c:1928` uses `dcn31_calculate_wm_and_dlg`.
+  `decide_zstate_support` (`dcn20_fpu.c:1060`) gates Z8 for single-eDP.
+- [Phase 6] `git describe HEAD` = v7.3.6. Pre-image present at lines
+  153-154. `git apply --check` is clean. `merge-base` shows the commit
+  is in v7.4-rc1 and not in HEAD.
+- UNVERIFIED: that real users of 7.3.y see flicker or underflow with the
+  268/393 values. The commit gives no symptom.
+- UNVERIFIED: the size of any power cost from the higher Z8 watermarks.
 
 **YES**
 
- drivers/gpu/drm/amd/ras/core/ras.h            |  4 ++++
- drivers/gpu/drm/amd/ras/core/ras_umc.c        |  7 +++++--
- drivers/gpu/drm/amd/ras/core/ras_umc.h        |  7 ++++++-
- drivers/gpu/drm/amd/ras/core/ras_umc_v12_0.c  | 20 ++++++++++++-------
- drivers/gpu/drm/amd/ras/core/ras_umc_v12_0.h  |  3 ---
- .../gpu/drm/amd/ras/ras_mgr/amdgpu_ras_mgr.c  |  2 ++
- 6 files changed, 30 insertions(+), 13 deletions(-)
+ drivers/gpu/drm/amd/display/dc/dml/dcn314/dcn314_fpu.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/ras/core/ras.h b/drivers/gpu/drm/amd/ras/core/ras.h
-index b4e40d7cc0e05..ea01944b08904 100644
---- a/drivers/gpu/drm/amd/ras/core/ras.h
-+++ b/drivers/gpu/drm/amd/ras/core/ras.h
-@@ -280,6 +280,10 @@ struct ras_psp_config {
- struct ras_umc_config {
- 	uint32_t umc_vram_type;
- 	uint32_t num_umc;
-+	/* this node's base in the hive PA space: physical_node_id * lfb_size */
-+	uint64_t pa_base;
-+	/* local frame buffer size */
-+	uint64_t lfb_size;
- };
- 
- struct ras_eeprom_config {
-diff --git a/drivers/gpu/drm/amd/ras/core/ras_umc.c b/drivers/gpu/drm/amd/ras/core/ras_umc.c
-index 95a98b411fc79..2dc1c0b6ac496 100644
---- a/drivers/gpu/drm/amd/ras/core/ras_umc.c
-+++ b/drivers/gpu/drm/amd/ras/core/ras_umc.c
-@@ -411,8 +411,9 @@ static int ras_umc_eeprom_rec2nps_addr_legacy(struct ras_core_context *ras_core,
- 	 * only ever existed on NPS1 systems)
- 	 */
- 	if (ras_core->ras_umc.ip_func && ras_core->ras_umc.ip_func->get_die_id) {
--		die_id = ras_core->ras_umc.ip_func->get_die_id(record->address,
--			RAS_PFN_TO_ADDR(EEPROM_RECORD_UMC_ADDR_PFN(record)));
-+		die_id = ras_core->ras_umc.ip_func->get_die_id(ras_core,
-+				record->address,
-+				RAS_PFN_TO_ADDR(EEPROM_RECORD_UMC_ADDR_PFN(record)));
- 	} else {
- 		RAS_DEV_ERR(ras_core->dev, "get_die_id is not supported!\n");
- 		return -EOPNOTSUPP;
-@@ -855,6 +856,8 @@ int ras_umc_hw_init(struct ras_core_context *ras_core)
- 			ras_umc->umc_vram_type);
- 		return -ENODATA;
- 	}
-+	ras_umc->pa_base = ras_core->config->umc_cfg.pa_base;
-+	ras_umc->lfb_size = ras_core->config->umc_cfg.lfb_size;
- 
- 	ras_umc->umc_ip_version = ras_core->config->umc_ip_version;
- 	ras_umc->ip_func = ras_umc_get_ip_func(ras_core, ras_umc->umc_ip_version);
-diff --git a/drivers/gpu/drm/amd/ras/core/ras_umc.h b/drivers/gpu/drm/amd/ras/core/ras_umc.h
-index af76de70ddd1d..63b6c4210964a 100644
---- a/drivers/gpu/drm/amd/ras/core/ras_umc.h
-+++ b/drivers/gpu/drm/amd/ras/core/ras_umc.h
-@@ -139,7 +139,8 @@ struct ras_umc_ip_func {
- 		uint32_t nps);
- 	uint64_t (*nps_pa_to_row_pa)(struct ras_core_context *ras_core,
- 		uint64_t pa, enum umc_memory_partition_mode nps, bool zero_pfn_ok);
--	uint32_t (*get_die_id)(uint64_t mca_addr, uint64_t pa);
-+	uint32_t (*get_die_id)(struct ras_core_context *ras_core,
-+		uint64_t mca_addr, uint64_t pa);
- };
- 
- struct eeprom_store_record {
-@@ -168,6 +169,10 @@ struct ras_umc {
- 	u32 umc_ip_version;
- 	u32 umc_vram_type;
- 	u32 num_umc;
-+	/* this node's base in the hive PA space: physical_node_id * lfb_size */
-+	u64 pa_base;
-+	/* local frame buffer size */
-+	u64 lfb_size;
- 	const struct ras_umc_ip_func *ip_func;
- 	struct radix_tree_root root;
- 	struct mutex  tree_lock;
-diff --git a/drivers/gpu/drm/amd/ras/core/ras_umc_v12_0.c b/drivers/gpu/drm/amd/ras/core/ras_umc_v12_0.c
-index ccdbc5c4bab1a..4bf993325a3f6 100644
---- a/drivers/gpu/drm/amd/ras/core/ras_umc_v12_0.c
-+++ b/drivers/gpu/drm/amd/ras/core/ras_umc_v12_0.c
-@@ -243,6 +243,8 @@ static int umc_v12_0_ma2pa(struct ras_core_context *ras_core,
- 	uint32_t socket_id = addr_in->socket_id;
- 	uint32_t channel_index;
- 	uint64_t err_addr = addr_in->err_addr;
-+	uint64_t pa_base = ras_core->ras_umc.pa_base;
-+	uint64_t lfb_size = ras_core->ras_umc.lfb_size;
- 
- 	if (node_inst != UMC_INV_AID_NODE) {
- 		if (ch_inst >= UMC_V12_0_CHANNEL_INSTANCE_NUM ||
-@@ -318,11 +320,11 @@ static int umc_v12_0_ma2pa(struct ras_core_context *ras_core,
- 		OFFSET_IN_256B_BLOCK(na);
- 
- 	/* calc channel hash based on absolute address */
--	soc_pa += socket_id * SOCKET_LFB_SIZE;
-+	soc_pa += pa_base;
- 	/* the umc channel bits are not original values, they are hashed */
- 	UMC_V12_0_SET_CHANNEL_HASH(channel_index, soc_pa);
- 	/* restore pa */
--	soc_pa -= socket_id * SOCKET_LFB_SIZE;
-+	soc_pa -= pa_base;
- 
- 	/* get some channel bits from na_nps directly and
- 	 * add nps section offset
-@@ -330,16 +332,16 @@ static int umc_v12_0_ma2pa(struct ras_core_context *ras_core,
- 	if (nps == UMC_MEMORY_PARTITION_MODE_NPS2) {
- 		soc_pa &= ~(0x1ULL << UMC_V12_0_PA_CH5_BIT);
- 		soc_pa |= ((na_nps & 0x100) << 5);
--		soc_pa += (node_inst >> 1) * (SOCKET_LFB_SIZE >> 1);
-+		soc_pa += (node_inst >> 1) * (lfb_size >> 1);
- 	} else if (nps == UMC_MEMORY_PARTITION_MODE_NPS4) {
- 		soc_pa &= ~(0x3ULL << UMC_V12_0_PA_CH4_BIT);
- 		soc_pa |= ((na_nps & 0x300) << 4);
--		soc_pa += node_inst * (SOCKET_LFB_SIZE >> 2);
-+		soc_pa += node_inst * (lfb_size >> 2);
- 	} else if (nps == UMC_MEMORY_PARTITION_MODE_NPS8) {
- 		soc_pa &= ~(0x7ULL << UMC_V12_0_PA_CH4_BIT);
- 		soc_pa |= ((na_nps & 0x700) << 4);
--		soc_pa += node_inst * (SOCKET_LFB_SIZE >> 2) +
--			(channel_index >> 4) * (SOCKET_LFB_SIZE >> 3);
-+		soc_pa += node_inst * (lfb_size >> 2) +
-+			(channel_index >> 4) * (lfb_size >> 3);
- 	}
- 
- 	addr_out->pa = soc_pa;
-@@ -496,10 +498,14 @@ static void umc_v12_0_mca_ipid_parse(struct ras_core_context *ras_core, uint64_t
-  * umc number: 16
-  * hbm type: UMC_VRAM_TYPE_HBM
-  */
--static uint32_t umc_v12_0_get_die_id(uint64_t mca_addr, uint64_t pa)
-+static uint32_t umc_v12_0_get_die_id(struct ras_core_context *ras_core,
-+		uint64_t mca_addr, uint64_t pa)
- {
- 	uint32_t die = 0;
- 
-+	/* use absolute PA */
-+	pa += ras_core->ras_umc.pa_base;
-+
- 	/* we only calculate die id for nps1 mode(save_nps == ch_idx_v2 == 0) */
- 	die += (((pa >> 12) & 0x1ULL) ^
- 			((pa >> 20) & 0x1ULL) ^
-diff --git a/drivers/gpu/drm/amd/ras/core/ras_umc_v12_0.h b/drivers/gpu/drm/amd/ras/core/ras_umc_v12_0.h
-index 034da843a0086..6bddb8d94d43b 100644
---- a/drivers/gpu/drm/amd/ras/core/ras_umc_v12_0.h
-+++ b/drivers/gpu/drm/amd/ras/core/ras_umc_v12_0.h
-@@ -302,9 +302,6 @@
- #define UMC_V12_0_TOTAL_CHANNEL_NUM \
- 	(UMC_V12_0_AID_NUM_MAX * UMC_V12_0_UMC_INSTANCE_NUM * UMC_V12_0_CHANNEL_INSTANCE_NUM)
- 
--/* one device has 192GB HBM */
--#define SOCKET_LFB_SIZE   0x3000000000ULL
--
- extern const struct ras_umc_ip_func ras_umc_func_v12_0;
- 
- int ras_umc_get_badpage_count(struct ras_core_context *ras_core);
-diff --git a/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_mgr.c b/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_mgr.c
-index e039249b41afe..77daa4e5103db 100644
---- a/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_mgr.c
-+++ b/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_mgr.c
-@@ -285,6 +285,8 @@ static int amdgpu_ras_mgr_init_umc_config(struct amdgpu_device *adev,
- 
- 	umc_cfg->umc_vram_type = adev->gmc.vram_type;
- 	umc_cfg->num_umc = adev->gmc.num_umc;
-+	umc_cfg->lfb_size = adev->gmc.xgmi.node_segment_size;
-+	umc_cfg->pa_base = amdgpu_xgmi_get_relative_phy_addr(adev, 0x0ULL);
- 
- 	return 0;
- }
+diff --git a/drivers/gpu/drm/amd/display/dc/dml/dcn314/dcn314_fpu.c b/drivers/gpu/drm/amd/display/dc/dml/dcn314/dcn314_fpu.c
+index 2f9ae79da7311..1854137d5b9e8 100644
+--- a/drivers/gpu/drm/amd/display/dc/dml/dcn314/dcn314_fpu.c
++++ b/drivers/gpu/drm/amd/display/dc/dml/dcn314/dcn314_fpu.c
+@@ -150,8 +150,8 @@ static struct _vcs_dpi_soc_bounding_box_st dcn3_14_soc = {
+ 	.num_states = 5,
+ 	.sr_exit_time_us = 16.5,
+ 	.sr_enter_plus_exit_time_us = 18.5,
+-	.sr_exit_z8_time_us = 268.0,
+-	.sr_enter_plus_exit_z8_time_us = 393.0,
++	.sr_exit_z8_time_us = 390.0,
++	.sr_enter_plus_exit_z8_time_us = 601.0,
+ 	.writeback_latency_us = 12.0,
+ 	.dram_channel_width_bytes = 4,
+ 	.round_trip_ping_latency_dcfclk_cycles = 106,
 -- 
 2.53.0
 
