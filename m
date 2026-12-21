@@ -2,36 +2,35 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78DBF60C0466
-	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:41:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF46B60C047E
+	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:41:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gFSJ+Jw5
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bmCxBCrg
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 196A910F908;
-	Mon, 21 Dec 2026 17:41:31 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 46CD610E25E;
+	Mon, 21 Dec 2026 17:41:51 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7E8D810F908;
- Mon, 21 Dec 2026 17:41:25 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5F08410F90F;
+ Mon, 21 Dec 2026 17:41:44 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id E734B624C6;
- Mon, 21 Dec 2026 17:41:24 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C89EA1F000DA;
- Mon, 21 Dec 2026 17:41:22 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id C92916263F;
+ Mon, 21 Dec 2026 17:41:43 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA38C1F000D9;
+ Mon, 21 Dec 2026 17:41:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797874884;
- bh=n6qdzVZi+JP6NZYjCp1JvFiqQpnuPtg0NprdJpUoHW0=;
+ s=k20260515; t=1797874903;
+ bh=ydN4XXtn+SYdI1xbJILcW7Dzj0RnTokVTwL63YgmEsU=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=gFSJ+Jw5as8p8IhTtPFeWd1Gr8XPWbIrG29PF7IaNYTFOi6PtSaahf+Jmleih2n8+
- lbGP2ToQcfxLuskOnx5nhHfMjsRp0mgJ4O8xpHKDNCAZS4nNGT8im/UmJFeHt0tDbv
- 7HhTrvCPK5PufFyNcWOIgV8Zw5u+u2AqtoCHjzV82YHs2SwQtGANUYk41OJIBsjLZt
- qjqE9I1bXM6thGcFw9XGBTLNsNTW0LQGxb21mD+dm2YL4lSl0qPkAvuDxcVowyiRES
- aAmdJsVuD4mDIdHmhA8gn38IhIWEGv2Sa5+wGPpnfLMDEv0q5S6INn5L9UhnCf+6a8
- CGW1nG9RGGpCA==
+ b=bmCxBCrgA1xw6aOzEVOmwN94+1GKd0tjI/lehOWwDeRt+QecpwJ4d1v611B9Ygs1j
+ eLYTIC4K+5glaat4fBn/BTwn63zrinHK5Eb62Y9C1fxi3F513s7uF1zuqhcn5otaXf
+ zEFrjAR+od/faLHdDNsT7dveDep+o/L05XAiTuDJcu1q15n1EzZnW1+Se6vngrJUIO
+ HpncAKNqgRiBZ8A19ulwIa1/XoigzhK8c3/tjmo1J7l9I6pdjPLvidQ8US/UFMBKwS
+ Qm3iKY5IPgg5iIRCxyi9iclW8VuuMAEAXfe9DT3ErFBsQAXHsKD0sdyZPg4r1tmFvW
+ GLWZGfzZjG4Dg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Gabe Teeger <gabe.teeger@amd.com>,
- Matthew Stewart <matthew.stewart2@amd.com>,
+Cc: Ovidiu Bunea <ovidiu.bunea@amd.com>, Dillon Varone <dillon.varone@amd.com>,
  Chenyu Chen <chen-yu.chen@amd.com>,
  Daniel Wheeler <daniel.wheeler@amd.com>,
  Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
@@ -39,10 +38,10 @@ Cc: Gabe Teeger <gabe.teeger@amd.com>,
  christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
  daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Bound DSC power gating loop by
- num_dsc
-Date: Mon, 21 Dec 2026 12:03:52 -0500
-Message-ID: <20261221171316.1184659-917-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] drm/amd/display: Add condition to skip MALL
+ calculations if there is no MALL
+Date: Mon, 21 Dec 2026 12:04:03 -0500
+Message-ID: <20261221171316.1184659-928-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,15 +69,43 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Gabe Teeger <gabe.teeger@amd.com>
+From: Ovidiu Bunea <ovidiu.bunea@amd.com>
 
-[ Upstream commit ad726d863900eb0de0f03fae5b9cabd214263343 ]
+[ Upstream commit fd81d335f067cd8055710d08798c36557b5a6b91 ]
 
-pg_cntl42_dsc_pg_status(i) should be bounded by the number of dsc,
-which is different from the number of DPP on dcn42b.
+[Why & How]
+DCN42 has 0 bytes allocated for MALL, but this results in a 0 <= 0 comparison in
+CalculateMALLUseForStaticScreen(), which blindly returns true.
 
-Reviewed-by: Matthew Stewart <matthew.stewart2@amd.com>
-Signed-off-by: Gabe Teeger <gabe.teeger@amd.com>
+This causes DML to calculate with is_using_mall_for_ss[n] = true.
+Example:
+0 + 0 <= 0  ->  true
+        |
+        v
+   is_using_mall_for_ss[1] = true
+        |
+        v
+   use_one_row_for_frame[1] = true
+   PTE_BUFFER_MODE[1]       = true
+        |
+        v
+   dpte_row_height    :     128  ->       808
+   dpte_row_width_ub  : 196,608  -> 1,204,224
+        |
+        +--> DST_Y_PER_PTE_ROW_NOM_L = 808
+        |
+        +--> N_groups = ceil(1,204,224 / 65,536 / 2) = 10
+                 |
+                 v
+        REFCYC_PER_PTE_GROUP_NOM_L = 8416 (0x20E0)
+
+Currently, DML does not plumb out the programming for PTE_BUFFER_MODE and FORCE_ONE_ROW_FOR_FRAME,
+but even adding that programming does not enable the mode to work with these values.
+
+The simplest fix is to just block any opportunistic MALL calculations.
+
+Reviewed-by: Dillon Varone <dillon.varone@amd.com>
+Signed-off-by: Ovidiu Bunea <ovidiu.bunea@amd.com>
 Signed-off-by: Chenyu Chen <chen-yu.chen@amd.com>
 Tested-by: Daniel Wheeler <daniel.wheeler@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
@@ -87,290 +114,294 @@ Signed-off-by: Sasha Levin <sashal@kernel.org>
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `ad726d863900` to the checked-out v7.3.6 tree.** DCN42B has
-four display pipes and three Display Stream Compression (DSC) engines.
-During hardware initialization and D0 resume, the local driver queries
-DSC instance 3. Its register-table entry is zero, so the normal
-register-read path reads GPU register offset zero and records the result
-as the power state of a nonexistent engine. The four-line fix removes
-that access and applies cleanly. [DCN42B resource
-counts](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/resource/dc
-n42b/dcn42b_resource.c:745) · [Register table](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/pg/dcn42/dcn42_pg_cntl.h:41) · [DSC
-status reader](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/pg/dcn42/dcn42_pg_cntl.c:79)
+Backport `fd81d335f067c` to the checked-out **Linux v7.3.6** tree. Its
+DCN42 display code sets every plane’s calculated MALL size to zero when
+the hardware has no MALL allocation. The selector then treats an
+eligible plane as fitting because `0 + 0 <= 0`. I reproduced that
+incorrect selection with the local function and verified that the four-
+line patch corrects it. The patch applies cleanly. [Local
+selector](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/dml2_0/dm
+l21/src/dml2_core/dml2_core_dcn4_calcs.c:1976)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `drm/amd/display`. Action verb `Bound`. The
-  stated intent is to limit DSC power-status queries to the number of
-  DSC engines.
-- **1.2 Record:** All five trailers, in order, are `Reviewed-by: Matthew
-  Stewart <matthew.stewart2@amd.com>`, `Signed-off-by: Gabe Teeger
-  <gabe.teeger@amd.com>`, `Signed-off-by: Chenyu Chen <chen-
-  yu.chen@amd.com>`, `Tested-by: Daniel Wheeler
-  <daniel.wheeler@amd.com>`, and `Signed-off-by: Alex Deucher
-  <alexander.deucher@amd.com>`.
-- **1.3 Record:** The author identifies the root cause as the different
-  DSC and DPP counts on DCN42B. The message gives no kernel version,
-  user-visible symptom, crash trace, or reproducer.
-- **1.4 Record:** “Bound” describes a hardware-access correctness fix.
-  The local capability and register tables independently confirm the
-  error.
+- **1.1 Record:** Subsystem `drm/amd/display`. Action `Add`. The stated
+  intent is to skip automatic static-screen cache selection when the
+  display engine has no MALL allocation.
+- **1.2 Record:** `Reviewed-by: Dillon Varone <dillon.varone@amd.com>`,
+  `Signed-off-by: Ovidiu Bunea <ovidiu.bunea@amd.com>`, `Signed-off-by:
+  Chenyu Chen <chen-yu.chen@amd.com>`, `Tested-by: Daniel Wheeler
+  <daniel.wheeler@amd.com>`, `Signed-off-by: Alex Deucher
+  <alexander.deucher@amd.com>`. These are all the trailers. There is no
+  `Fixes`, `Reported-by`, `Acked-by`, `Link`, or stable `Cc` trailer.
+- **1.3 Record:** The author reports a DCN42 display mode that fails
+  with the calculated values. In the example, the false cache selection
+  changes the PTE row height from 128 to 808 and produces
+  `REFCYC_PER_PTE_GROUP_NOM_L = 8416`. The author reports that adding
+  programming for the two mode-control fields still did not make the
+  mode work. The report identifies the hardware generation but gives no
+  kernel version, crash trace, or complete display configuration.
+  [Original submission](https://www.mail-archive.com/amd-
+  gfx@lists.freedesktop.org/msg150923.html)
+- **1.4 Record:** Despite the subject verb `Add`, this is a correctness
+  fix. The condition prevents the model from using a hardware resource
+  whose capacity is zero.
 
 ### Phase 2 — Diff
 
-- **2.1 Record:** One file,
-  `drivers/gpu/drm/amd/display/dc/pg/dcn42/dcn42_pg_cntl.c`, with **4
-  additions and 0 deletions**. `pg_cntl42_init_pg_status()` is the only
-  function changed.
-- **2.2 Record:** The first hunk includes `resource.h`, which defines
-  `struct resource_caps`. The second ends the HUBP/DPP loop after its
-  per-pipe work and gives the DSC status read and cache update their own
-  `num_dsc` loop. This changes normal initialization.
-- **2.3 Record:** The fourth iteration selects the explicit `case 3` for
-  `DOMAIN19_PG_STATUS`. DCN42B omits that register from its static
-  table. Index 3 fits the six-element software array, so the
-  demonstrated fault is the wrong register read and the resulting state
-  recorded for DSC3. [Status switch](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/dc/pg/dcn42/dcn42_pg_cntl.c:83) ·
-  [Cache declaration](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/dc/inc/hw/pg_cntl.h:35)
-- **2.4 Record:** Regression risk is low. The new bound matches DSC
-  object construction. On plain DCN42, pipe fuses can reduce
-  `pipe_count` while the driver still constructs DSCs up to `num_dsc`.
-  The separate loop follows the resource model in that case too. [DCN42
-  pipe fuses](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/resou
-  rce/dcn42/dcn42_resource.c:1997) · [DSC
-  construction](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/res
-  ource/dcn42/dcn42_resource.c:2334)
+- **2.1 Record:** One file, `dml2_core_dcn4_calcs.c`, one hunk, four
+  insertions, zero deletions. The only modified function is
+  `CalculateMALLUseForStaticScreen()`.
+- **2.2 Record:** Previously, the function initialized every active
+  plane’s output from its explicit override, then always entered the
+  automatic selection loop. The patch returns between those operations
+  when `MALLAllocatedForDCN == 0`. This is the normal calculation path.
+- **2.3 Record:** The bug is a capacity-check logic error. With a zero
+  budget and zero calculated surface sizes, an automatic plane whose PTE
+  row fits the buffer can pass every eligibility check. The function
+  then writes `true` to `is_using_mall_for_ss[k]`. The function itself
+  returns `void`.
+- **2.4 Record:** The guard is in the correct place. Every active output
+  is initialized before returning, including explicitly force-enabled
+  planes. A positive budget still permits exact fits. Changing `<=` to
+  `<` would have broken that valid case. The patch adds no allocation,
+  lock, register write, or interface. [Selection
+  loop](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/dml2_0/dml2
+  1/src/dml2_core/dml2_core_dcn4_calcs.c:1991)
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame attributes the shared loop to `bd096a56da7c`,
-  first released in v7.1. `a3d3758b2ee1` introduced the four-pipe,
-  three-DSC resource table, and `0a5e0416e191` wired DCN42B into Display
-  Core. Both first appeared in v7.2 and are ancestors of local `HEAD`.
-- **3.2 Record:** The candidate has no `Fixes:` target. Blame and
-  release-tag ancestry establish the history above.
-- **3.3 Record:** Local file history includes changes to DSC clock
-  handling (`7874b9d6c59d`) and power-gating skip logic
-  (`19e01bbaa1e5`). The original initialization loop survives both. The
-  candidate was posted as patch 43 of 66.
-- **3.4 Record:** Gabe Teeger is a recurring AMD display contributor
-  whose local history includes DCN42B clock and power-management
-  changes. Reviewer Matthew Stewart authored the DCN42B resource-table
-  commit. Alex Deucher is listed as an AMDGPU maintainer.
-- **3.5 Record:** The immediately preceding upstream commit,
-  `b788a0cfb256`, enables power gating by default on DCN42B. It is
-  absent from local `HEAD` and **is not a prerequisite**. The local
-  `ignore_pg` setting guards power transitions. The hardware
-  initialization path calls `init_pg_status` whenever the controller and
-  callback exist. [Initialization call](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/dc/hwss/dcn42/dcn42_hwseq.c:300)
+- **3.1 Record:** Blame attributes both the comparison and the upstream
+  zeroing of surface sizes to `70839da63605`, “Add new DCN401 sources,”
+  first present in v6.11. DCN42 resource support came later in
+  `bd096a56da7c`, with resource-pool dispatch enabled by `6b2dd7d37bad`
+  in the v7.1 development cycle. Both the calculation and the DCN42 path
+  exist in this checkout.
+- **3.2 Record:** There is no `Fixes:` target. The introduction above
+  was established from blame and release ancestry.
+- **3.3 Record:** Local file history includes `29c0f7c655f4`, a zero-
+  viewport divide-by-zero fix, and `761f2c927c36`, a TD-LUT input fix.
+  The MALL selector still contains the original comparison. The
+  candidate was submitted in a display patch series.
+- **3.4 Record:** Ovidiu Bunea is a recurring AMD display contributor.
+  His local history includes `23dee18f6503` on DML2.1 mode programming
+  and `c2572d535be4` on DCN4x display programming. `MAINTAINERS` lists
+  Austin Zheng and Jun Lei for DML and identifies final signatory Alex
+  Deucher as an AMDGPU maintainer. [Maintainer
+  entries](/home/sasha/linux-cve/MAINTAINERS:1112)
+- **3.5 Record:** The fix uses an existing function argument and
+  introduces no dependency. The nearby DCN42B capability patches modify
+  that variant’s resource data. The DCN42 path already supplies zero in
+  this tree, independently of those patches.
 
-### Phase 4 — Mailing list
+### Phase 4 — Mailing-list evidence
 
-- **4.1 Record:** `b4 dig`, including `-a` and `-w`, returned server
-  errors. The archive mirror yielded the September 8 submission. Its raw
-  email and the Git commit have the same patch ID,
-  `81f2baa3d329e3ea9c5fcba306f02c430caa858c`. The exact-subject archive
-  search returned one posting, and the thread shows zero direct replies
-  to patch 43. I found no later revision, objection, or requested
-  change. [Original patch email](https://lore-kernel.gnuweeb.org/amd-
-  gfx/20260908113338.2433445-44-chen-yu.chen@amd.com/)
-- **4.2 Record:** The patch went to `amd-gfx`, with both listed Display
-  Core maintainers, Harry Wentland and Leo Li, copied. Matthew Stewart
-  supplied the review. Daniel Wheeler reported testing the series on two
-  APU and two discrete-GPU systems, including DSC display configurations
-  and suspend/resume. The report does not identify a DCN42B test
-  machine. [Patch recipients](https://lore-kernel.gnuweeb.org/amd-
-  gfx/20260908113338.2433445-44-chen-yu.chen@amd.com/) · [Test
-  report](https://mail-archive.com/amd-
-  gfx%40lists.freedesktop.org/msg151294.html)
-- **4.3 Record:** No `Reported-by:` or bug-report link appears in the
-  commit. I found no separate report establishing a visible display
-  failure or an affected-user count.
-- **4.4 Record:** Patch 42 changes power-gating defaults. Patch 43
-  corrects status enumeration. The local call path and clean-apply check
-  establish that patch 43 stands alone. [Series cover
-  letter](https://mail-archive.com/amd-
-  gfx%40lists.freedesktop.org/msg150888.html)
-- **4.5 Record:** Stable-archive searches for the subject and
-  `pg_cntl42_dsc_pg_status` returned no matches. I found no stable-
-  specific nomination or objection.
+- **4.1 Record:** `b4 dig`, `-a`, and `-w` returned server errors. I
+  recovered the original September 8, 2026 submission from the archive
+  and verified that its patch ID matches the commit. The subject search
+  found one revision. The 68-message thread contained no direct reply to
+  patch 60, NAK, or request to change it. [Archived patch and
+  thread](https://lore-kernel.gnuweeb.org/amd-
+  gfx/20260908113338.2433445-61-chen-yu.chen@amd.com/)
+- **4.2 Record:** Chenyu Chen sent the patch to `amd-gfx`, copying AMD
+  Display Core maintainers Harry Wentland and Leo Li, reviewer Dillon
+  Varone, and tester Daniel Wheeler. Wheeler reported testing the series
+  on two APU and two discrete-GPU systems across multiple display
+  configurations. His report does not identify a DCN42-specific retest.
+  [Test report](https://lore-kernel.gnuweeb.org/amd-gfx/DS0PR12MB6534A15
+  D702EE87054A12A6B9CBB2@DS0PR12MB6534.namprd12.prod.outlook.com/)
+- **4.3 Record:** The original patch is the bug report I could verify. A
+  search for the function and DCN42 returned that submission. The number
+  of affected users and the exact visible symptom beyond the nonworking
+  mode are unknown.
+- **4.4 Record:** This was patch **60/66**. Patches 56 and 57 removed
+  incorrectly advertised MALL capabilities from **DCN42B**. Their
+  respective diffs touch the DCN42B resource file and bounding box.
+  Neither supplies code required by patch 60 on DCN42. [Series cover
+  letter](https://www.mail-archive.com/amd-
+  gfx@lists.freedesktop.org/msg150888.html)
+- **4.5 Record:** The stable archive mirror returned no matches for the
+  patch phrase. Direct lore access returned HTTP 403, and a broader
+  stable search encountered an anti-bot page. I found no verified
+  stable-specific nomination or objection. [Stable archive
+  search](https://lore-
+  kernel.gnuweeb.org/stable/?q=%22skip+MALL+calculations%22)
 
-### Phase 5 — Code semantics
+### Phase 5 — Code semantics and reachability
 
-- **5.1 Record:** The changed function is `pg_cntl42_init_pg_status()`.
-  Its DSC status helper is unchanged.
-- **5.2 Record:** `pg_cntl42_create()` installs the initializer in the
-  controller function table. DCN42B inherits `dcn42_init_hw()`, which
-  invokes that callback. [DCN42B sequencer setup](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/dc/hwss/dcn42b/dcn42b_init.c:12)
-- **5.3 Record:** The initializer queries HPO, I/O clocks, DIO, memory,
-  HUBP/DPP, DSC, and plane/OTG status. The affected call goes through
-  `pg_cntl42_dsc_pg_status()` → `REG_GET` → `generic_reg_get()` →
-  `dm_read_reg_func()`. With the optional address-zero diagnostic
-  disabled by default, the read proceeds to `cgs_read_register()`.
-  [Register helper](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/dc/dc_helper.c:128) · [Register
-  accessor](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:6676)
-- **5.4 Record:** At bring-up, `dm_hw_init()` → `amdgpu_dm_init()` →
-  `dc_hardware_init()` reaches `dcn42_init_hw()`. On resume,
-  `dm_resume()` → `dc_set_power_state(D0)` reaches the same initializer.
-  Neither path requires an active DSC stream. [Bring-up
-  call](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:692) · [D0
-  call](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/dc/core/dc.c:6514)
-- **5.5 Record:** DCN42 DSC power-up and power-down loops already use
-  `num_dsc`, as does DCN42B DSC creation. DCN35 has a similar combined
-  initialization loop. I did not establish a count mismatch there.
-  [Power-down loop](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/dc/hwss/dcn42/dcn42_hwseq.c:887) ·
-  [DCN42B DSC creation](/home/sasha/linux-cve/drivers/gpu/drm/amd/displa
-  y/dc/resource/dcn42b/dcn42b_resource.c:2310)
+- **5.1 Record:** `CalculateMALLUseForStaticScreen()` is the sole
+  modified function.
+- **5.2 Record:** Its sole direct caller in this translation unit is
+  `CalculateVMRowAndSwath()`. Both `dml_core_mode_support()` and
+  `dml_core_mode_programming()` call it. Both explicitly zero each
+  active plane’s MALL size when the allocation is zero. That establishes
+  the two zero operands on the actual path. [Mode
+  support](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/dml2_0/d
+  ml21/src/dml2_core/dml2_core_dcn4_calcs.c:8993) · [Mode
+  programming](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/dml2
+  _0/dml21/src/dml2_core/dml2_core_dcn4_calcs.c:10818)
+- **5.3 Record:** The helper reads per-plane inputs, writes the
+  selection array, and calls only logging macros. Its caller uses that
+  array to select one-row geometry and, with GPU virtual memory enabled,
+  PTE buffer mode. The DCN42 hub later writes the derived row and PTE-
+  group timing registers. [Caller](/home/sasha/linux-cve/drivers/gpu/drm
+  /amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn4_calcs.c:3140
+  ) · [Register writes](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/hubp/dcn42/dcn42_hubp.c:190)
+- **5.4 Record:** A DRM atomic modeset requiring global validation
+  reaches `amdgpu_dm_atomic_check()`, `dc_validate_global_state()`,
+  `dcn42_validate_bandwidth()`, and DML2.1. The DCN42 factory selects
+  the DCN4 mode-support and programming functions traced above. This is
+  reachable through ordinary display management. The atomic ioctl
+  requires DRM master access. [Atomic check](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:6548) · [DCN42
+  dispatch](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/dml2_0/
+  dml21/src/dml2_core/dml2_core_factory.c:37) · [Ioctl
+  permission](/home/sasha/linux-cve/drivers/gpu/drm/drm_ioctl.c:714)
+- **5.5 Record:** The older `display_mode_core.c` has a similar capacity
+  comparison. Its presence is not needed to establish the DCN42 bug. The
+  DCN42 configuration examined here selects DML2.1. [Sibling
+  implementation](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/dml2_0/display_mode_core.c:5824)
 
 ### Phase 6 — Local applicability
 
 - **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
-  `1a0388846138`. The checked-out file contains the original
-  `pipe_count` loop, and the DCN42B constructor sets four pipes and
-  three DSCs.
-- **6.2 Record:** `HEAD` and the candidate’s parent have the identical
-  affected-file blob, `2c87e33e909ee`. `git apply --check --verbose`
-  passed. The patched translation unit also compiled against the local
-  headers in an isolated single-object check.
-- **6.3 Record:** The local file history and source show no equivalent
-  correction. The existing DCN42B register-table fixes leave the
-  erroneous fourth query reachable.
+  `1a0388846138`. The local DCN42 resource setup enables DML2.1. Its
+  display-core object is zero-initialized, DCN42 leaves
+  `mall_size_total` at zero, and the SoC translator passes that capacity
+  to DML in MiB. The unguarded selector is present. [DCN42 resource
+  settings](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/resourc
+  e/dcn42/dcn42_resource.c:787) · [Capacity
+  translation](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/soc_
+  and_ip_translator/dcn42/dcn42_soc_and_ip_translator.c:145)
+- **6.2 Record:** `git apply --check --verbose` succeeded with a two-
+  line offset and no edits required. Applying the patch to a temporary
+  copy of the local source produced a helper identical to the upstream
+  fixed function.
+- **6.3 Record:** The path-limited history search found no equivalent
+  fix. Testing the local helper confirmed that it still selects both
+  eligible automatic planes in a two-plane, zero-budget case.
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-- **7.1 Record:** **IMPORTANT, hardware-specific.** The affected code
-  belongs to AMDGPU Display Core. The DCN42 power-controller object is
-  built under `CONFIG_DRM_AMD_DC_FP`. [Build rule](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/dc/pg/Makefile:26)
-- **7.2 Record:** The local subsystem is active. Its most recent 20
-  commits include DCN42 bandwidth, register-access, resume, and display
-  sequencing fixes.
+- **7.1 Record:** **IMPORTANT**, AMD Display Core’s Display Mode
+  Library. The demonstrated impact is specific to display hardware and
+  configuration.
+- **7.2 Record:** The subsystem is active. The latest 20 local display
+  commits include DCN42 power-state work, display-register programming
+  fixes, and trace fixes. Blame shows the faulty comparison predates
+  that recent activity.
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The verified affected population is systems using the
-  DCN42B display path. The assessment applies to configurations that
-  build and use that driver.
-- **8.2 Record:** Hardware initialization or D0 resume suffices. The
-  fourth iteration follows deterministically from the local counts. No
-  timing race is required, and I verified no direct unprivileged syscall
-  trigger.
-- **8.3 Record:** **MEDIUM.** The concrete failure is a read at the
-  wrong GPU register offset and a cached power status for an absent
-  engine. A panic, hang, corruption, or visible display outage remains
-  unverified.
-- **8.4 Record:** The benefit outweighs the low regression risk. The fix
-  eliminates a repeatable invalid hardware query while preserving all
-  four HUBP/DPP queries. A callback test using both initializer bodies
-  confirmed the exact indices visited.
+- **8.1 Record:** The demonstrated population is users of DCN42 displays
+  with AMD Display Core enabled. The checked-out `.config` disables
+  AMDGPU, so local execution testing covered the extracted helper.
+- **8.2 Record:** The trigger is deterministic: zero MALL allocation, an
+  active plane eligible for automatic selection, and a PTE row that fits
+  the buffer. A display manager with modesetting access can enter this
+  path. Field frequency is unknown.
+- **8.3 Record:** **MEDIUM severity.** The author reports a nonworking
+  display mode and provides the erroneous values. Local code and testing
+  confirm the false selection and its effect on the calculation. A
+  system crash, data loss, or security impact was not reported.
+  [Original report](https://www.mail-archive.com/amd-
+  gfx@lists.freedesktop.org/msg150923.html)
+- **8.4 Record:** **High benefit for the affected mode, low regression
+  risk.** An isolated C test of the original and patched functions
+  passed **2,700 comparisons** across budgets, plane sizes, fit flags,
+  and overrides. The zero-budget case reproduced before the patch and
+  passed afterward. All tested positive-budget outputs agreed.
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable decision
 
-- **9.1 Record:** Evidence for backporting includes a reachable local
-  defect, the missing register entry, an exact preimage match, the
-  successful object build, focused callback testing, and upstream review
-  and series testing. The limits are the hardware-specific scope and the
-  lack of a documented end-user symptom or identified DCN42B hardware
-  test.
-- **9.2 Record:** The six stable criteria evaluate as follows.
+- **9.1 Record:** The evidence for backporting is the reported mode
+  failure, verified local call path, reproduced calculation error,
+  upstream review and testing, and clean application. The limits are the
+  unknown incidence and absence of a local hardware retest. Neither
+  changes the demonstrated zero-budget error.
+- **9.2 Record:** The six requested criteria, assessed against the
+  [local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:7), are:
 
   | Criterion | Result | Evidence |
   |---|---|---|
-  | Obviously correct and tested | PASS | The bound matches resource
-  construction. The callback test verifies coverage, and AMD tested the
-  series. |
-  | Fixes a real bug | PASS | The existing fourth iteration requests
-  status from an absent DSC register. |
-  | Important issue | PASS | A routine hardware-initialization path
-  reads the wrong GPU register. Severity is medium. |
-  | Small and contained | PASS | Four added lines, one file, one
-  function’s behavior. |
-  | No new feature or API | PASS | The change uses an existing
-  capability field and preserves the callback interface. |
-  | Applies to this tree | PASS | Identical preimage, successful apply
-  check, successful object compilation. |
+  | Obviously correct and tested | PASS | The guard follows output
+  initialization. The focused test passed, and upstream recorded
+  testing. |
+  | Fixes a real user-affecting bug | PASS | The author reported a
+  nonworking mode. Local execution reproduced the underlying false cache
+  selection. |
+  | Important issue | PASS | Incorrect display timing calculations
+  prevent the reported hardware mode from working. |
+  | Small and contained | PASS | Four inserted lines, one function, one
+  file. |
+  | No new feature or API | PASS | Uses the existing capacity argument
+  and output array. |
+  | Applies to this tree | PASS | The exact patch passed `git apply
+  --check` on v7.3.6. |
 
-- **9.3 Record:** This is a hardware-specific correctness fix in an
-  existing driver. It qualifies under the ordinary real-bug criterion
-  without an exception.
-- **9.4 Record:** Backport the candidate alone to v7.3.6.
+- **9.3 Record:** No exception is needed. This is a display-programming
+  correctness fix.
+- **9.4 Record:** Backport the candidate as written to the checked-out
+  tree.
 
 ### Verification
 
-- **Phase 1:** `git show --format=fuller` verified the subject, author,
-  body, and complete trailer list.
-- **Phase 2:** Git blob diff, `--numstat`, and source inspection
-  verified both hunks, the register switch, `MAX_PIPES`, both capability
-  tables, and DSC construction.
-- **Phase 3:** Line-limited `git blame`, path-limited file and author
-  logs, `git show`, release-tag ancestry checks, and `MAINTAINERS`
-  verified the origin, related commits, contributor roles, and
-  independent applicability.
-- **Phase 4:** Retried `b4` against lore and the mirror. Manual
-  retrieval recovered the raw patch, recipients, thread, and test reply.
-  `git patch-id --stable` matched email to commit. Subject, function,
-  and stable-list searches established the archive findings above.
-- **Phase 5:** `git grep`, `rg`, and source reads traced the
-  constructor, callback assignments, bring-up and resume callers,
-  register accessor, and sibling loops. Semcode was unavailable.
-- **Phase 6:** Checked the Makefile version, `git describe`, `rev-
-  parse`, file hashes, file history, `git diff --check`, and `git apply
-  --check`. The patched file compiled to an x86-64 object containing
-  `pg_cntl42_init_pg_status`. The checkout’s `.config` disables AMDGPU,
-  so the isolated compilation explicitly enabled the Display Core flags.
-- **Phase 7:** Inspected the display and power-controller Makefiles,
-  `MAINTAINERS`, and the last 20 path-limited display commits.
-- **Phase 8:** Compiled and ran the original and patched initializer
-  bodies with instrumented status callbacks. For four pipes and three
-  DSCs, DSC calls fell from four to three while HUBP/DPP calls stayed at
-  four. Four pipes and four DSCs produced four calls in both versions.
-  With three pipes and four DSCs, the patched version queried all four
-  DSCs. These were callback tests without physical hardware.
-- **Phase 9:** Checked the findings against the [local stable kernel
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:8). The decision rests on the verified invalid register
-  access. Hardware-specific test coverage, downstream symptoms, and
-  affected-user counts remain unverified.
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked the Makefile, `git describe HEAD`, and the HEAD commit.
+Located the candidate by path-limited subject search and read its
+author, body, and complete trailers with `git show`. |
+| 2 | Inspected `git show --numstat --patch`, ran `git show --check`,
+and read the entire selector and its output consumers. Confirmed one
+four-line insertion and the position of the return. |
+| 3 | Blamed the selector, both surface-zeroing branches, and DCN42
+setup. Checked introducing commits against release tags and HEAD with
+`git merge-base --is-ancestor`. Read path-limited file and author
+histories and the relevant `MAINTAINERS` entries. |
+| 4 | Tried all three `b4 dig` forms and direct lore access. Recovered
+the raw mail and 68-message thread from the mirror. The mail and commit
+both produced patch ID `9f47a48df3ecb8a7b3d6f5e726d2b3980a274559`.
+Checked recipients, revisions, replies, the test report, companion
+patches, and stable archive search results. |
+| 5 | With no semcode tool available, used scoped source searches and
+direct reads to trace the atomic ioctl, DCN42 dispatch, both DML
+callers, output consumers, register writes, and sibling selector. |
+| 6 | Checked capacity initialization, translation, local file history,
+and the exact patch against the checkout. Applied it to a temporary
+source copy and compared the resulting function with upstream. |
+| 7 | Read AMD display Kconfig, build rules, maintainer entries, and the
+latest 20 path-limited subsystem commits. |
+| 8 | Compiled the original and patched helper with the local display
+configuration type. Ran 2,700 two-plane comparisons. **Unverified on
+hardware:** the precise failing display configuration, the example
+register values on a live device, and field incidence. |
+| 9 | Read the checked-out stable rules and evaluated each requested
+criterion against the local source, test results, and archived
+submission. |
 
 **YES**
 
- drivers/gpu/drm/amd/display/dc/pg/dcn42/dcn42_pg_cntl.c | 4 ++++
+ .../dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn4_calcs.c      | 4 ++++
  1 file changed, 4 insertions(+)
 
-diff --git a/drivers/gpu/drm/amd/display/dc/pg/dcn42/dcn42_pg_cntl.c b/drivers/gpu/drm/amd/display/dc/pg/dcn42/dcn42_pg_cntl.c
-index 2c87e33e909ee..79f1b79eacc24 100644
---- a/drivers/gpu/drm/amd/display/dc/pg/dcn42/dcn42_pg_cntl.c
-+++ b/drivers/gpu/drm/amd/display/dc/pg/dcn42/dcn42_pg_cntl.c
-@@ -6,6 +6,7 @@
- #include "core_types.h"
- #include "dcn42_pg_cntl.h"
- #include "dccg.h"
-+#include "resource.h"
- 
- #define TO_DCN_PG_CNTL(pg_cntl)\
- 	container_of(pg_cntl, struct dcn_pg_cntl, base)
-@@ -582,7 +583,10 @@ void pg_cntl42_init_pg_status(struct pg_cntl *pg_cntl)
- 		block_enabled = pg_cntl42_hubp_dpp_pg_status(pg_cntl, i);
- 		pg_cntl->pg_pipe_res_enable[PG_HUBP][i] = block_enabled;
- 		pg_cntl->pg_pipe_res_enable[PG_DPP][i] = block_enabled;
-+	}
- 
-+	/* DSC count can be lower than pipe count (e.g. DCN42B has 4 pipes, 3 DSCs) */
-+	for (i = 0; i < (unsigned int)pg_cntl->ctx->dc->res_pool->res_cap->num_dsc; i++) {
- 		block_enabled = pg_cntl42_dsc_pg_status(pg_cntl, i);
- 		pg_cntl->pg_pipe_res_enable[PG_DSC][i] = block_enabled;
+diff --git a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn4_calcs.c b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn4_calcs.c
+index 25aeb2de9bf1e..52d54674fff26 100644
+--- a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn4_calcs.c
++++ b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn4_calcs.c
+@@ -1999,6 +1999,10 @@ static void CalculateMALLUseForStaticScreen(
+ #endif
  	}
+ 
++	/*  If no MALL is allocated for DCN, there is no need to calculate usage for static screen. */
++	if (MALLAllocatedForDCN == 0)
++		return;
++
+ 	SurfaceToAddToMALL = 0;
+ 	CanAddAnotherSurfaceToMALL = true;
+ 	while (CanAddAnotherSurfaceToMALL) {
 -- 
 2.53.0
 
