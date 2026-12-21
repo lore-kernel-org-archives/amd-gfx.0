@@ -2,44 +2,47 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24FEA60B83F5
-	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:39:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28ECA606B9BF
+	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:39:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S6Y2JNCB
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jloWQNvV
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BCF2F10F8E6;
-	Mon, 21 Dec 2026 17:38:56 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 329D110F8E6;
- Mon, 21 Dec 2026 17:38:51 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id BE25910F901;
+	Mon, 21 Dec 2026 17:39:21 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 91BDB10F8EE;
+ Mon, 21 Dec 2026 17:39:15 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 84283625E2;
- Mon, 21 Dec 2026 17:38:50 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFFFA1F000D9;
- Mon, 21 Dec 2026 17:38:48 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 7870B45701;
+ Mon, 21 Dec 2026 17:39:15 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B9A01F000E7;
+ Mon, 21 Dec 2026 17:39:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797874730;
- bh=2ivDgBVkQMySgbaPURBvbWjqQeXUczdCANOcl6dfTqg=;
+ s=k20260515; t=1797874755;
+ bh=T1X+Pfd4i8gD5Oh83++IiyodPwnQXRmSCbJoCBqjrRs=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=S6Y2JNCBAh4MavxAMMKpXRHJvHN51yKMSU7mr0KpaCYBYkuyp9CuHhgah7mkXoQDq
- 6g+07L/zsaeHroaqD3j3JUoqNEue43DzrvEPEDe5uL3Xz+RhwXa8CKDk8UzOCQkCEi
- h88fL4oQ1MQUM8JtNRzz5KtPT3ZUN2qqnzulSBdSSLy9H3Jri3F8ZBxTG4KAG1llEk
- QAUZWZGvE+s3hJL0iEZbREIoUQKWLVvOh26w9amFxplfYARbQBkaMSXi9GxDIDyIJu
- PocPLLTnqhyCp4aHUSnAgb6zU67VewmUzn3SKQv5Amh5/YmGMsa1jWPUaxxnnQzeUt
- ZnaGvihPmbs6g==
+ b=jloWQNvVr1qzOMzZirpl3v/JwSrjRy0SnY7L7KPPqmVgOBt0d0YqnMle+C8YMyNnb
+ 5ZeEMHrAmLT5pNhnMpBJLixL7WQxZXwJq8dYtHGV4bdTmWJZ0UQAluxoWipoiRtDoO
+ 4XrddcaDOlQFjQfVG72Gjca7RCyeIcUbvumn9YPMPhPYdR98wOo+VZhmw0fNxvUlap
+ jARPYh9Yuzx+lubgTRyxVV33wedjcLcBbndVgTvPPGdEYK91SQVp1I6nu6sXetf5V3
+ 9Mu8ILuRiCzy/jB5Lcq2v0hm0G4c/zFwbMmEH9cWhw/EOEsj8pJlXdjyYEhxyKbBSo
+ jNtdzsqirQSFw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Horatio Zhang <hongkun.zhang@amd.com>,
- Hawking Zhang <Hawking.Zhang@amd.com>,
+Cc: Nevenko Stupar <Nevenko.Stupar@amd.com>,
+ Sridevi Arvindekar <sridevi.arvindekar@amd.com>,
+ Dillon Varone <dillon.varone@amd.com>, Ray Wu <ray.wu@amd.com>,
+ Dan Wheeler <daniel.wheeler@amd.com>,
  Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
- Felix.Kuehling@amd.com, christian.koenig@amd.com, Xinhui.Pan@amd.com,
- airlied@gmail.com, daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
+ harry.wentland@amd.com, sunpeng.li@amd.com, Rodrigo.Siqueira@amd.com,
+ christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
+ daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] drm/amdkfd: allow 255 queues per process on
- GFX 12.1.0
-Date: Mon, 21 Dec 2026 12:02:23 -0500
-Message-ID: <20261221171316.1184659-828-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] drm/amd/display: Fix DC Hub reference
+ frequency assert range
+Date: Mon, 21 Dec 2026 12:02:37 -0500
+Message-ID: <20261221171316.1184659-842-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -67,318 +70,331 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Horatio Zhang <hongkun.zhang@amd.com>
+From: Nevenko Stupar <Nevenko.Stupar@amd.com>
 
-[ Upstream commit cf8112f6714eb3b955cf663371ce44b70a1d220d ]
+[ Upstream commit ab796810df23c4c0b68db0b462b6609977b024fe ]
 
-GFX 12.1.0 queues are managed by MES, not by the HWS runlist, so the
-127 queue limit does not apply.
+[Why & How]
+The DC Hub reference frequency valid range was asserted incorrectly.
+Correct the range to 20 to 50 MHz and update the comment accordingly.
 
-The topology advertises 32 CP queues plus 16 SDMA engines with 6 queues
-each, so creating every queue needs 128 and the last one fails with
--ENOSPC.
-
-Signed-off-by: Horatio Zhang <hongkun.zhang@amd.com>
-Reviewed-by: Hawking Zhang <Hawking.Zhang@amd.com>
+Reviewed-by: Sridevi Arvindekar <sridevi.arvindekar@amd.com>
+Reviewed-by: Dillon Varone <dillon.varone@amd.com>
+Signed-off-by: Nevenko Stupar <Nevenko.Stupar@amd.com>
+Signed-off-by: Ray Wu <ray.wu@amd.com>
+Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `cf8112f6714e` to the checked-out **v7.3.6** tree. Its KFD
-driver supports GFX 12.1.0 and enables MES, but rejects a process’s
-128th queue before asking the device queue manager to allocate it. The
-original submission documents that failure in `KFDQMTest.AllQueues`. The
-patch applies cleanly, the patched kernel object builds, and a focused
-test confirms that queue 128 passes the corrected limit. [Local queue-
-count check](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c:341) ·
-[Original test report](https://lore.kernel.org/amd-
-gfx/20260907095011.1223820-1-hongkun.zhang@amd.com/)
+**Backport `ab796810df23` to the checked-out v7.3.6 tree.** The AMD
+display driver can issue a kernel warning during hardware initialization
+or resume for a valid DC Hub reference frequency from 20 MHz up to, but
+excluding, 40 MHz. It also misses invalid frequencies above 50 MHz
+through 60 MHz. The patch corrects both comparisons, applies cleanly,
+and matches the limits already used by two sibling implementations. I
+verified the warning path and tested the boundaries with simulated
+register values. I found no field report attributable specifically to
+this range check.
 
-## Phase 1 — Commit message
+### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `drm/amdkfd`, action `allow`. The patch
-  extends the existing 255-queue ceiling to GFX 12.1.0.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Horatio
-  Zhang <hongkun.zhang@amd.com>`, `Reviewed-by: Hawking Zhang
-  <Hawking.Zhang@amd.com>`, and `Signed-off-by: Alex Deucher
-  <alexander.deucher@amd.com>`. The commit has no `Fixes:`, `Reported-
-  by:`, `Tested-by:`, `Acked-by:`, `Link:`, or `Cc:` trailer.
-- **1.3 Record:** The author reports a topology with 32 command-
-  processor queues and 16 SDMA engines offering six queues each. That
-  totals 128. The last creation returns `-ENOSPC` because KFD applies a
-  limit inherited from the HWS runlist to a GPU that uses MES. The
-  message identifies the hardware IP version and gives no kernel
-  release.
-- **1.4 Record:** Despite the verb *allow*, this corrects an observable
-  mismatch between the capacity KFD advertises and the capacity one
-  process can use through the existing queue ioctl. The submission
-  identifies the failing SDMA creation call. [Patch
-  submission](https://lore.kernel.org/amd-
-  gfx/20260907095011.1223820-1-hongkun.zhang@amd.com/)
+- **1.1 Record:** `drm/amd/display` is the subsystem, `Fix` is the
+  action, and the stated intent is to correct the DC Hub reference-
+  frequency assertion.
+- **1.2 Record:** The commit has six trailers, in order.
 
-## Phase 2 — Diff
+  | Trailer | Value |
+  |---|---|
+  | `Reviewed-by` | Sridevi Arvindekar `<sridevi.arvindekar@amd.com>` |
+  | `Reviewed-by` | Dillon Varone `<dillon.varone@amd.com>` |
+  | `Signed-off-by` | Nevenko Stupar `<Nevenko.Stupar@amd.com>` |
+  | `Signed-off-by` | Ray Wu `<ray.wu@amd.com>` |
+  | `Tested-by` | Dan Wheeler `<daniel.wheeler@amd.com>` |
+  | `Signed-off-by` | Alex Deucher `<alexander.deucher@amd.com>` |
 
-- **2.1 Record:** One file, `kfd_process_queue_manager.c`, changes by
-  **+4/−3**. A single hunk modifies `pqm_create_queue()`, including two
-  comment lines.
-- **2.2 Record:** Before the patch, GFX 12.1.0 takes the default
-  `max_queues = 127`. Afterward, its exact IP version selects `255`. The
-  comparison is `queue_count >= max_queues` and runs before queue-slot
-  allocation. With 127 queues already created, request 128 therefore
-  passes this check after the patch.
-- **2.3 Record:** This is a hardware-specific limit-selection bug. The
-  2017 commit introducing 127 explains that HWS uses bit 7 of the queue
-  count in its map-process packet. Local AMDGPU discovery enables MES on
-  GFX 12.1.0, and KFD submits active queues through the MES path. [MES
-  selection](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c:3038) · [Queue
-  submission](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c:2311)
-- **2.4 Record:** Regression risk is low. The exact IP comparison limits
-  the scope, the subsequent debug-process override still applies, and
-  SDMA allocation and device-wide resource checks still run. Raising the
-  ceiling to 255 lets allocation proceed without promising 255 physical
-  queues.
+  There is no `Fixes`, `Reported-by`, `Acked-by`, `Link`, or `Cc`
+  trailer.
+- **1.3 Record:** The author identifies the incorrect limits and gives
+  the valid range as 20–50 MHz. The message supplies no affected board,
+  kernel version, trace, or reproduction procedure. The warning behavior
+  is established by the local code. [Original
+  submission](https://www.mail-archive.com/amd-
+  gfx%40lists.freedesktop.org/msg150505.html)
+- **1.4 Record:** This is an explicit logic fix. The comment edit
+  accompanies a change to the condition that invokes
+  `ASSERT_CRITICAL(false)`.
 
-## Phase 3 — Git history
+### Phase 2 — Diff
 
-- **3.1 Record:** Blame identifies `36c2d7eb5e99` as the source of the
-  127 limit and the `-ENOSPC` return, first released in v4.15. The
-  hardware-specific mismatch arose later. `1fca2832e02e` added GFX
-  12.1.0 to KFD, and `d6d64bf9754c` enabled its MES discovery path. Both
-  were present by v7.0-rc1. This dates the relevant code, not the first
-  observed failure.
-- **3.2 Record:** There is no `Fixes:` target. I inspected the original
-  limit and hardware-enablement commits directly and verified the
-  relevant code in this checkout.
-- **3.3 Record:** `3697b9bd7c69` established the 255-queue exception for
-  GFX 9.4.3. Recent changes to the same file include `a107f74c38ed` for
-  a queue-ID leak and `9cfce679d88f` for restore validation. Neither
-  changes the limit at issue.
-- **3.4 Record:** Path-limited author searches found this candidate
-  under Horatio Zhang’s name and email through the upstream commit, with
-  no other matching KFD commit in that history. `MAINTAINERS` names
-  Felix Kuehling for KFD and Alex Deucher as an AMDGPU maintainer.
-  Hawking Zhang supplied the review. [KFD
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:1217) · [AMDGPU
+- **2.1 Record:** One file, one function, one hunk, **+2/−3**. The only
+  modified function is `hubbub2_get_dchub_ref_freq()`. [Local
+  function](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/hubbub/dcn20/dcn20_hubbub.c:560)
+- **2.2 Record:** With the global timer enabled, the function computes
+  the hub frequency from the DCCG reference and halves it when `ref_div
+  == 2`. It then checks the computed value. The hunk changes the
+  accepted interval from **40,000–60,000 kHz** to **20,000–50,000 kHz**,
+  inclusive. Both versions return the same computed frequency. The
+  timer-disabled branch has its own assertion.
+- **2.3 Record:** The bug is incorrect range validation. For example,
+  the old check warns at 24,000 kHz and accepts 55,000 kHz. The
+  corrected check accepts 24,000 kHz and warns at 55,000 kHz. Both
+  accept exactly 50,000 kHz.
+- **2.4 Record:** The patch changes two constants and their comment. It
+  adds no register write, locking, allocation, or interface change. The
+  material regression consideration is the newly emitted warning for
+  values above 50 MHz through 60 MHz. AMD’s stated upper limit and the
+  local sibling implementations support that behavior.
+
+### Phase 3 — Git history
+
+- **3.1 Record:** Blame traces the old comparison and its comment to
+  `bbeb64d0eb78` (“drm/amd/display: Add DCN2 HUBP and HUBBUB”). Ancestry
+  checks place its first mainline release at **v5.3** and confirm it is
+  in the local `HEAD`.
+- **3.2 Record:** There is no `Fixes` trailer to follow. I inspected the
+  blame-identified introducing commit directly and confirmed that it
+  contained the 40,000–60,000 comparison.
+- **3.3 Record:** The current-path history includes the HUBBUB directory
+  move `f9c7818c9d653`, VA page-table work `4002a6c55e990`, return
+  validation `673f816b9e1e9`, and narrowing-warning work
+  `f4cdbb5d54057`. The original comparison survived these changes. The
+  candidate was submitted in a batch and applies independently.
+- **3.4 Record:** Nevenko Stupar is a recurring AMD Display Core
+  contributor. The path-limited author log includes DML work
+  `6a45e909c65a8` and a DCN401 fix `5dd63a0bfce52`. The local
+  `MAINTAINERS` file lists Harry Wentland and Leo Li for AMD Display
+  Core and Alex Deucher among the AMDGPU maintainers. [Display Core
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:1112) · [AMDGPU
   maintainers](/home/sasha/linux-cve/MAINTAINERS:22684)
-- **3.5 Record:** The patch uses the existing `KFD_GC_VERSION()`,
-  `IP_VERSION()`, and 255 branch. The local tree has the required device
-  and scheduler support. A clean application and object build confirm
-  that it needs no prerequisite backport.
+- **3.5 Record:** No prerequisite was identified. The candidate is in
+  the local Torvalds `origin/master` history, and the entire target file
+  at v7.3.6 is byte-identical to the candidate’s parent version.
 
-## Phase 4 — Mailing lists
+### Phase 4 — Mailing list
 
-- **4.1 Record:** `b4 dig` matched the original submission by patch ID.
-  Its revision search found one standalone v1, dated September 7, 2026.
-  The retrieved thread contains the patch and Hawking Zhang’s review,
-  with no objection, revision request, or stable nomination in either
-  message. [Submission and review](https://lore.kernel.org/amd-
-  gfx/20260907095011.1223820-1-hongkun.zhang@amd.com/)
-- **4.2 Record:** `b4 dig -w` identified `amd-
-  gfx@lists.freedesktop.org`, Horatio Zhang, Hawking Zhang, and Jack
-  Xiao. Hawking replied with `Reviewed-by`. Alex Deucher’s sign-off is
-  in the commit.
-- **4.3 Record:** The submission includes a pre-fix
-  `KFDQMTest.AllQueues` failure at `KFDQMTest.cpp:365` while creating an
-  SDMA queue. The archive search found the report and its quoted review
-  reply. The number of affected users and a post-fix hardware test
-  result are unverified. [Author’s test
-  output](https://lore.kernel.org/amd-
-  gfx/20260907095011.1223820-1-hongkun.zhang@amd.com/)
-- **4.4 Record:** The revision listing, thread, and author/subject
-  search identified a single patch with no companion patch.
-- **4.5 Record:** The cross-list subject and failure-text searches
-  returned the two `amd-gfx` messages. Direct stable-archive requests
-  returned HTTP 403, including on retry, and stable-filtered archive
-  queries returned 404. An independent stable-list discussion remains
-  unverified and carries no weight in the verdict.
+- **4.1 Record:** The default `b4 dig` lookups encountered server
+  errors. I recovered the original message from a public-inbox mirror
+  and verified that its Git patch ID matches the commit. The subject
+  search returned one revision. The 42-message series thread contains no
+  direct reply to patch 24, no objection to it, and no stable nomination
+  for it. [Original message and thread](https://lore-
+  kernel.gnuweeb.org/amd-gfx/20260902050411.3473916-25-ray.wu@amd.com/)
+- **4.2 Record:** The raw message was addressed to `amd-gfx` and copied
+  both Display Core maintainers, both named reviewers, and Dan Wheeler.
+  Wheeler reported testing the series on **two discrete-GPU and two APU
+  systems**, including suspend/resume and IGT. The report gives no
+  measured hub clock or boundary-specific hardware result. [Original
+  recipients](https://lore-kernel.gnuweeb.org/amd-
+  gfx/20260902050411.3473916-25-ray.wu@amd.com/raw) · [Test
+  report](https://mail-archive.com/amd-
+  gfx%40lists.freedesktop.org/msg151054.html)
+- **4.3 Record:** A published resume report names this function, but its
+  trace points to **line 587**. I checked the reporter’s kernel tag.
+  Line 587 is the **timer-disabled assertion**. The range assertion is
+  at line 580. The report therefore supplies no evidence of a display
+  failure caused by these limits. The number of users who have
+  encountered the range warning is unknown. [Resume
+  report](https://lkml.iu.edu/hypermail/linux/kernel/2602.3/08323.html)
+- **4.4 Record:** This was patch **24/40** in the September 7 Display
+  Core batch. Patches 23 and 25 concern DCN6 firmware locality and
+  clock-register dumping. The exact preimage match and standalone apply
+  check establish that neither is required. [Series cover
+  letter](https://www.mail-archive.com/amd-
+  gfx%40lists.freedesktop.org/msg150486.html)
+- **4.5 Record:** Searches of the mirrored stable archive for the
+  frequency-range wording and function name returned no results. I found
+  no stable-specific nomination, objection, or technical reason to
+  withhold the fix.
 
-## Phase 5 — Code semantics
+### Phase 5 — Code semantics and reachability
 
-- **5.1 Record:** `pqm_create_queue()` is the only modified function.
-  Semcode was unavailable, so I used the diff, `git grep`, and source
-  inspection.
-- **5.2 Record:** There are two direct callers in the driver,
-  `kfd_ioctl_create_queue()` for normal userspace requests and
-  `kfd_criu_restore_queue()` for checkpoint restore. Both run in process
-  context. [Normal creation](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c:446) ·
-  [Restore](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c:1096)
-- **5.3 Record:** The function looks up the process-device record,
-  checks its queue count, assigns a queue ID, initializes the queue, and
-  calls `dev->dqm->ops.create_queue()`. `create_queue_cpsch()` checks
-  device capacity, allocates an SDMA slot when appropriate, increments
-  the process-device count, and calls `add_queue_mes()` for active MES
-  queues. [Device queue creation](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c:2243)
-- **5.4 Record:** `AMDKFD_IOC_CREATE_QUEUE` dispatches to
-  `kfd_ioctl_create_queue()`, which calls the affected function and
-  propagates its error. A process with the required device access can
-  reach it without a privileged ioctl flag. The separate CRIU operation
-  has a capability check. [Ioctl registration](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c:3502)
-- **5.5 Record:** GFX 9.4.3, 9.4.4, and 9.5.0 already use 255 in this
-  function. KFD allocates a 1,024-entry process queue-ID bitmap, and the
-  process-device queue count is an `unsigned int`. Both accommodate the
-  proposed ceiling. [Queue-ID allocation](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c:180) · [KFD
-  limits](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/amdkfd/kfd_priv.h:98)
+- **5.1 Record:** `hubbub2_get_dchub_ref_freq()` is the sole changed
+  function. Semcode was unavailable, so I traced definitions, callback
+  tables, and call sites in the checked-out source.
+- **5.2 Record:** Eight HUBBUB tables select this implementation:
+  `dcn20`, `dcn201`, `dcn21`, `dcn30`, `dcn301`, `dcn32`, `dcn401`, and
+  `dcn60`. The `get_dchub_ref_freq` callback is invoked by the hardware-
+  init routines in `dcn10`, `dcn201`, `dcn30`, `dcn31`, `dcn32`,
+  `dcn35`, `dcn401`, `dcn42`, `dcn50`, and `dcn60`. The installed HUBBUB
+  table determines which implementation runs. [DCN32 callback
+  table](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/hubbub/dcn32/dcn32_hubbub.c:1025)
+- **5.3 Record:** `REG_GET_2` calls `generic_reg_get2()`, which reads
+  one register and extracts the divider and enable fields.
+  `ASSERT_CRITICAL(false)` invokes `WARN_ON`. `CONFIG_DEBUG_KERNEL_DC`
+  controls the additional KGDB breakpoint. The warning itself is outside
+  that configuration guard. [Register helper](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/dc_helper.c:136) · [Assertion
+  definition](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/os_types.h:75)
+- **5.4 Record:** On DCN32, I traced `dm_hw_init()` → `amdgpu_dm_init()`
+  → `dc_hardware_init()` → `dcn32_init_hw()` → HUBBUB callback. Resume
+  also reaches hardware initialization through `dm_resume()` →
+  `dc_set_power_state(D0)`. With valid firmware clock information and a
+  HUBBUB instance, DCN32 passes the derived DCCG frequency to this
+  helper. I found no direct unprivileged interface for supplying this
+  frequency. [Driver initialization](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:692) · [D0
+  transition](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/core/dc.c:6506) · [DCN32
+  dispatch](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/hwss/dcn32/dcn32_hwseq.c:826)
+- **5.5 Record:** The DCN31 and DCN35 helpers both document a 20–50 MHz
+  range and enforce the exact proposed comparisons. Each uses a 24,000
+  kHz reference internally. That corroborates the range while leaving
+  the actual clock on a particular board using the shared helper
+  unverified. [DCN31 check](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/hubbub/dcn31/dcn31_hubbub.c:950) ·
+  [DCN35 check](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/hubbub/dcn35/dcn35_hubbub.c:266)
 
-## Phase 6 — Local applicability
+### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138`. This checkout selects the GFX 12.1.0 KFD interface and
-  MES block, yet omits 12.1.0 from the 255 branch. The affected code is
-  present. [KFD device selection](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/amdkfd/kfd_device.c:472) · [Local
-  limit](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c:347)
-- **6.2 Record:** `git apply --check --index` succeeded with a two-line
-  offset. I applied the patch without edits to an isolated copy of this
-  HEAD and built `kfd_process_queue_manager.o` with AMDGPU and HSA
-  enabled. The original checkout’s `.config` disables AMDGPU.
-- **6.3 Record:** The targeted history search found earlier queue-limit
-  work. Reading the live condition and testing its original behavior
-  confirmed that this tree still rejects queue 128 on the target IP.
+- **6.1 Record:** `HEAD` is exactly **v7.3.6**, commit `1a0388846138`.
+  The checked-out file contains the original comparison at line 579.
+  [Local comparison](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/hubbub/dcn20/dcn20_hubbub.c:579)
+- **6.2 Record:** **Clean apply.** `git apply --check --index --verbose`
+  succeeded against the local index and working tree. No adaptation is
+  needed.
+- **6.3 Record:** The local tree also contains `8783a18409b48`, which
+  removed an extra clock query during resource-pool creation. Its diff
+  addresses a separate call site. The hardware-init call and the old
+  limits are both present in v7.3.6.
 
-## Phase 7 — Subsystem
+### Phase 7 — Subsystem
 
-- **7.1 Record:** **IMPORTANT**, driver-specific. The affected subsystem
-  is AMD KFD compute queue management under
-  `drivers/gpu/drm/amd/amdkfd/`.
-- **7.2 Record:** The latest 20 local KFD commits show active
-  maintenance, including queue restore, doorbell allocation, GPU reset,
-  and GFX 12.1 SDMA fixes.
+- **7.1 Record:** **IMPORTANT**, driver-specific. This is AMDGPU Display
+  Core hardware initialization shared across multiple DCN
+  implementations.
+- **7.2 Record:** The local 20-commit display log shows active
+  maintenance, including watermark, writeback, display-link, and tracing
+  fixes. The narrower file history and blame show that this particular
+  comparison dates to the original DCN2 implementation.
 
-## Phase 8 — Impact and risk
+### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is processes using KFD on GFX
-  12.1.0 with enough available resources to reach the old ceiling.
-  `CONFIG_HSA_AMD` depends on AMDGPU. [KFD
+- **8.1 Record:** The affected population is AMDGPU Display Core users
+  whose hardware selects the shared helper and whose derived frequency
+  falls in one of the changed intervals. [Display Core
   configuration](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/amdkfd/Kconfig:6)
-- **8.2 Record:** The trigger is deterministic for ordinary queue
-  creation. One process has 127 queues on a device and requests another.
-  KFD publishes the CP count, SDMA engine counts, and available queues
-  per engine. The exact 32 CP and 16 × 6 SDMA combination comes from the
-  submitting hardware report. Workload prevalence is unverified.
-  [Topology calculation](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/amdkfd/kfd_topology.c:2128) · [Reported
-  topology](https://lore.kernel.org/amd-
-  gfx/20260907095011.1223820-1-hongkun.zhang@amd.com/)
-- **8.3 Record:** **MEDIUM** severity. A valid userspace queue request
-  fails, preventing the reported workload from using the full advertised
-  capacity. The documented symptom is a failed operation and test.
-- **8.4 Record:** The benefit is concrete for workloads reaching this
-  limit. The risk is low because the patch changes one device match and
-  preserves downstream resource checks. A compiled test of the original
-  and patched admission logic passed **6,168 comparisons**, covering
-  counts 0–256, six IP versions, and both debug states.
+  cve/drivers/gpu/drm/amd/display/Kconfig:7)
+- **8.2 Record:** Initialization or D0 resume reaches the check. The
+  timer must be enabled, and the computed frequency determines the
+  outcome. The trigger is deterministic. Its prevalence on deployed
+  boards is unverified.
+- **8.3 Record:** **MEDIUM** for a false kernel warning under the
+  default warning policy. With `panic_on_warn=1`, the warning path calls
+  `panic()`, making the consequence **CRITICAL** on a system meeting the
+  trigger conditions. This is a verified policy consequence. I found no
+  report of an actual panic, corruption, or display loss caused by the
+  range check. [Kernel warning policy](/home/sasha/linux-
+  cve/Documentation/admin-guide/sysctl/kernel.rst:893)
+- **8.4 Record:** **Moderate benefit, low regression risk.** The fix
+  removes a false warning on valid clocks and restores the warning for
+  invalid high clocks. The tighter upper bound can expose a previously
+  silent hardware configuration, including on panic-on-warning systems.
+  The matching sibling checks, AMD review, and four-system series test
+  support the new limit.
 
-## Phase 9 — Synthesis
+### Phase 9 — Stable criteria and decision
 
-- **9.1 Record:** Evidence for backporting includes the reported
-  hardware test failure, the local MES and ioctl paths, the existing 255
-  precedent, the clean application, the object build, and the boundary
-  test. The main limitations are the narrow trigger and lack of a post-
-  fix run on matching hardware. No local prerequisite or conflict
+- **9.1 Record:** Evidence for backporting includes the reachable
+  incorrect warning, two corroborating sibling checks, independent
+  review and testing, and an exact clean apply. The counterweight is
+  that field incidence is unknown and the new upper limit intentionally
+  enables additional warnings. No prerequisite or conflicting local fix
   surfaced.
-- **9.2 Record:** The six requested criteria evaluate as follows. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:8)
+- **9.2 Record:**
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Reviewed exact-IP change,
-successful object build, and direct before/after boundary test. Hardware
-retest remains unverified. |
-| Fixes a real user-visible bug | PASS | The submitted test records an
-SDMA creation failure, and the local ioctl propagates the error. |
-| Fixes an important issue | PASS | A supported hardware configuration
-cannot allocate its advertised queues. Functional severity is medium. |
-| Small and contained | PASS | One hunk, one function, +4/−3 including
-comments. |
-| No new feature or API | PASS | The existing queue ioctl, queue types,
-and 255 ceiling are reused. |
-| Applies to this tree | PASS | The unmodified patch applies and the
-affected object compiles on v7.3.6. |
+  | Stable criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Matches both sibling checks.
+  AMD tested the series. Local boundary tests passed. |
+  | Fixes a real bug affecting users | PASS | A valid clock can enter
+  `WARN_ON` during display hardware initialization. |
+  | Important issue | PASS | False kernel warning by default, with a
+  verified conditional panic under `panic_on_warn=1`. |
+  | Small and contained | PASS | One comparison and its comment, +2/−3
+  in one function. |
+  | No new feature or API | PASS | The existing diagnostic uses
+  corrected limits. |
+  | Applies to the local tree | PASS | Exact preimage match and
+  successful indexed apply check. |
 
-- **9.3 Record:** This fits the hardware-specific workaround category.
-  It corrects a software limit on an already-supported GPU.
-- **9.4 Record:** The demonstrated allocation failure and narrow fix
-  justify backporting the commit as written to v7.3.6.
+- **9.3 Record:** No exception is needed. This qualifies as a runtime
+  correctness fix.
+- **9.4 Record:** The verified diagnostic benefit and limited change
+  justify backporting this commit to v7.3.6.
 
-## Verification
+### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Checked the repository root, Makefile, `git describe HEAD`, and
-commit object. The scoped `master` search had no match. The
-`origin/master` search found `cf8112f6714e` with the supplied subject,
+| 1 | Checked the repository root, Makefile version, `HEAD` tag, and
+matching project-memory location. No project memory index existed. A
+path-limited search on local `master` missed the candidate. A targeted
+ref search found `ab796810df23`, and `git show` confirmed its author,
 body, and trailers. |
-| 2 | Compared the upstream parent and commit, counted the diff, and
-read the entire local function. Confirmed one changed hunk and the order
-of the debug override, count check, and allocation. |
-| 3 | Ran bounded blame, path-limited file and author histories, subject
-searches, commit inspection, and ancestry checks. Distinguished the
-v4.15 HWS limit from the GFX 12.1.0 support present by v7.0. Checked
-maintainer roles against `MAINTAINERS`. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read both retrieved
-messages. Cross-list archive queries recovered the test report and
-review. Direct web and stable-filtered queries had the access failures
-recorded in 4.5. |
-| 5 | Searched callers and read ioctl dispatch, CRIU restore, KFD/MES
-setup, queue-count accounting, queue-ID storage, and SDMA allocation.
-Confirmed both userspace paths and the continuing resource checks. |
-| 6 | Checked local source and related history, dry-ran the patch
-against the index, and applied it in isolation. Built the patched x86-64
-object and verified its `pqm_create_queue` symbol with `nm`. The
-reviewed source file in the original checkout matches HEAD. |
-| 7 | Read the KFD and AMDGPU maintainer entries and the latest 20 path-
-limited KFD commits. |
-| 8 | Compared the author’s topology with the driver’s CP geometry, SDMA
-accounting, and sysfs calculations. Compiled and ran the extracted
-original and patched limit checks. Queue 128 passes the patched check,
-queue 256 hits the new ceiling, and the debug override passes its
-boundary cases. |
-| 9 | Compared the findings with the checked-out stable rules.
-**Unverified:** the host exposes no `/dev/kfd` and its visible GPU has a
-different GFX target, so I could not rerun `KFDQMTest.AllQueues` on GFX
-12.1.0. User prevalence and independent stable-list discussion also
-remain unverified. |
+| 2 | Inspected the full diff, numstat, local function, and assertion
+macro. Confirmed one hunk, +2/−3, the two inclusive intervals, and the
+separate disabled-timer branch. |
+| 3 | Ran line-limited blame, inspected the introducing source, checked
+ancestry against v5.2, v5.3-rc1, v5.3, and `HEAD`, and searched path-
+limited file, function, and author histories. Checked `MAINTAINERS` and
+verified candidate ancestry in Torvalds `origin/master`. |
+| 4 | Ran `b4 dig` in normal, revision, and recipient modes. Direct lore
+returned errors, and a mirror-configured `b4` retry encountered a
+response-format error. Read the mirrored raw message and full thread
+directly. The mailed and committed patches share patch ID
+`4704f83574b20d2fb9c2a4ea7e24c863a4b25746`. Checked recipients, revision
+search, test reply, stable archive, related warning reports, and the
+reporter’s tagged source line. |
+| 5 | Searched callback assignments and call sites, traced a complete
+DCN32 init and resume path, read the register and warning helpers, and
+compared the DCN31 and DCN35 checks. |
+| 6 | Compared the entire local file with the candidate’s parent, ran
+the indexed apply check, and examined `8783a18409b48`. The preimages
+match, the patch applies, and the earlier fix removed a different call.
+|
+| 7 | Read the local Display Core Kconfig, maintainer entries, and the
+last 20 path-limited display commits. |
+| 8 | Compiled the actual function from `HEAD` and from the candidate
+with a stubbed register read and warning counter. **All 120 cases per
+version passed**, covering frequency boundaries, four divider encodings,
+and both timer states. Checked the kernel warning policy in
+documentation and `kernel/panic.c`. |
+| 9 | Compared the findings with the [local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8). **Unverified:** board-level incidence, direct hardware
+coverage of the changed intervals, and any field panic due to this
+comparison. I did not boot a patched kernel locally. |
 
 **YES**
 
- drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ drivers/gpu/drm/amd/display/dc/hubbub/dcn20/dcn20_hubbub.c | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c b/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c
-index e4cc31826b008..2b86d359c4065 100644
---- a/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c
-@@ -341,12 +341,13 @@ int pqm_create_queue(struct process_queue_manager *pqm,
- 	unsigned int max_queues = 127; /* HWS limit */
+diff --git a/drivers/gpu/drm/amd/display/dc/hubbub/dcn20/dcn20_hubbub.c b/drivers/gpu/drm/amd/display/dc/hubbub/dcn20/dcn20_hubbub.c
+index 032ab274cd781..e4b5fbc35df63 100644
+--- a/drivers/gpu/drm/amd/display/dc/hubbub/dcn20/dcn20_hubbub.c
++++ b/drivers/gpu/drm/amd/display/dc/hubbub/dcn20/dcn20_hubbub.c
+@@ -575,9 +575,8 @@ void hubbub2_get_dchub_ref_freq(struct hubbub *hubbub,
+ 		else
+ 			*dchub_ref_freq_inKhz = dccg_ref_freq_inKhz;
  
- 	/*
--	 * On GFX 9.4.3/9.5.0, increase the number of queues that
--	 * can be created to 255. No HWS limit on GFX 9.4.3/9.5.0.
-+	 * On GFX 9.4.3/9.5.0/12.1.0, increase the number of queues that
-+	 * can be created to 255. No HWS limit on GFX 9.4.3/9.5.0/12.1.0.
- 	 */
- 	if (KFD_GC_VERSION(dev) == IP_VERSION(9, 4, 3) ||
- 	    KFD_GC_VERSION(dev) == IP_VERSION(9, 4, 4) ||
--	    KFD_GC_VERSION(dev) == IP_VERSION(9, 5, 0))
-+	    KFD_GC_VERSION(dev) == IP_VERSION(9, 5, 0) ||
-+	    KFD_GC_VERSION(dev) == IP_VERSION(12, 1, 0))
- 		max_queues = 255;
+-		// DC hub reference frequency must be around 50Mhz, otherwise there may be
+-		// overflow/underflow issues when doing HUBBUB programming
+-		if (*dchub_ref_freq_inKhz < 40000 || *dchub_ref_freq_inKhz > 60000)
++		// DC Hub reference frequency valid range is 20 to 50 MHz
++		if (*dchub_ref_freq_inKhz < 20000 || *dchub_ref_freq_inKhz > 50000)
+ 			ASSERT_CRITICAL(false);
  
- 	q = NULL;
+ 		return;
 -- 
 2.53.0
 
