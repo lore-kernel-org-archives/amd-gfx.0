@@ -2,55 +2,53 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34FFE6072549
-	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:40:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C3A660BBC28
+	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:40:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CqZhphSR
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cHG3VORL
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B524310F8EF;
-	Mon, 21 Dec 2026 17:39:57 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B11E210F8EF;
- Mon, 21 Dec 2026 17:39:51 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id CCCB710F8F1;
+	Mon, 21 Dec 2026 17:40:02 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D84EC10F8F1;
+ Mon, 21 Dec 2026 17:39:56 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id ED34662622;
- Mon, 21 Dec 2026 17:39:50 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D61A31F000D9;
- Mon, 21 Dec 2026 17:39:48 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id BD972436BE;
+ Mon, 21 Dec 2026 17:39:56 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 721711F000D9;
+ Mon, 21 Dec 2026 17:39:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797874790;
- bh=h3PEpyZrmC2OtLzjTZ/0piu2qffYqQWZRIFm74gemJw=;
+ s=k20260515; t=1797874796;
+ bh=tkXUCQ0lDn9h8o0HbnrsIorU28v9T0H7UsUlNKX8PRI=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=CqZhphSRieLf940O9FtrddB15ZA1Ca+s7OKPOhUn4xDQsU+rHfFmyEJmiLP3JrHBW
- 86YFUWiE+g8FMBbc5F5V8R1njS/M4GVRqWIJWQcJcX+qj2mRV3XJRzXEv8OvLya/Az
- I6Vi032FarpAHIKi8sRZTGcpnkwhjtYvS9mgxhRtFEvZNOkvzY1Tq0KyYcO5wCQHid
- hF9MS59PNVCpCF5rC7kgAzwJBOuNwQ8oMVXYaG7HDuolpSFZ8UicspGb2UJBWBz2GC
- 7oopJw6BO6QlJVcKnc5zHOqzvPEcorWtDYApN11gLXYVPteLqLGZAdLS/JAjns+hpn
- RlRebM3+AUkxA==
+ b=cHG3VORLWnTuFTtAaUeBI5iuzpV35HW9PajSUbL0lbGZd+gB6baMYudLcIKqQERwO
+ x+/A/uYuEfcKrFpvEOITIyWpSiRcH5Yq141Y9v1fEIke3tgcrb6X4zfFd1OoOnT9pm
+ roJSYtv0byCeMidvY/ZufBGcv1Htm5vV0fW8H01ZtlGB03JzmuSc5vuZWrNFFES+2i
+ IwR8tNE1LwqIfc2Dbu9KT3Jad6wkw6X5m1Pblmu/THw9UujCr+VuQq8wQW5LDCQz7H
+ qnb9dzUkx5PRZLxfM2Ks99ZcS65C3i9W45t1ht2sqk5SFP+lwWWcjC9qLvmvsQQOXt
+ veR4p7z1DIDkw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ovidiu Bunea <ovidiu.bunea@amd.com>, Leo Chen <leo.chen@amd.com>,
- Chenyu Chen <chen-yu.chen@amd.com>,
- Daniel Wheeler <daniel.wheeler@amd.com>,
+Cc: =?UTF-8?q?Timur=20Krist=C3=B3f?= <timur.kristof@gmail.com>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
  Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
- harry.wentland@amd.com, sunpeng.li@amd.com, Rodrigo.Siqueira@amd.com,
- christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
- daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Remove SDPIF_PORT_CONTROL
- programming for DCN31/35/42
-Date: Mon, 21 Dec 2026 12:02:57 -0500
-Message-ID: <20261221171316.1184659-862-sashal@kernel.org>
+ Xinhui.Pan@amd.com, airlied@gmail.com, daniel@ffwll.ch,
+ amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3] drm/amdgpu: Respect noretry flag for retry faults
+ on GFX12.1
+Date: Mon, 21 Dec 2026 12:03:00 -0500
+Message-ID: <20261221171316.1184659-865-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -69,384 +67,337 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Ovidiu Bunea <ovidiu.bunea@amd.com>
+From: Timur Kristóf <timur.kristof@gmail.com>
 
-[ Upstream commit ad4ac1b342562d8cbbe90abcc2a7abe5583077c2 ]
+[ Upstream commit 169dfc920c282675c3f9a43f60bbff4d94a668d2 ]
 
-[why & how]
-DCN IP team recommends SDPIF_PORT_CONTROL=0 as POR value for APUs.
+When retry faults are disabled (amdgpu.noretry=1),
+we should program the RETRY_PERMISSION_OR_INVALID_PAGE_FAULT
+bit to zero.
 
-The new POR value ensures that DCHUBBUB will not disconnect the SDP port to DF unless it explicitly
-receives the pre_cstate_req signal. SDPIF_PORT_CONTROL=1 will only be used for IPS entry sequences,
-where it will be restored to 0 upon IPS exit.
+Note that retry faults are enabled by default on GFX12.1
+so this just fixes the case when they are explicitly disabled.
 
-Reviewed-by: Leo Chen <leo.chen@amd.com>
-Signed-off-by: Ovidiu Bunea <ovidiu.bunea@amd.com>
-Signed-off-by: Chenyu Chen <chen-yu.chen@amd.com>
-Tested-by: Daniel Wheeler <daniel.wheeler@amd.com>
+Signed-off-by: Timur Kristóf <timur.kristof@gmail.com>
+Reviewed-by: Christian König <christian.koenig@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `ad4ac1b34256` to the checked-out v7.3.6 tree.** On DCN35,
-normal display initialization forces `SDPIF_PORT_CONTROL=1`. On DCN42,
-the normal watermark sequence writes it back to `1`. Both override AMD’s
-specified APU behavior, under which the display hub waits for the Data
-Fabric’s `pre_cstate_req` signal before disconnecting the port. The
-patch removes those overrides, applies cleanly, and has hardware test
-coverage. A particular crash, hang, or display failure attributable to
-this register setting remains unverified. [Original AMD
-submission](https://www.mail-archive.com/amd-
-gfx%40lists.freedesktop.org/msg150891.html) · [AMD test
-report](https://www.mail-archive.com/amd-
-gfx%40lists.freedesktop.org/msg151294.html)
+The GFX12.1 hub programs retry faults on even when the driver has turned
+them off. That one-line correction belongs in this 7.3.6 tree.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `drm/amd/display` · `Remove` · Stop programming SDP port
-control during APU display initialization and watermark updates. |
-| 1.2 Tags | `Reviewed-by: Leo Chen <leo.chen@amd.com>` · `Signed-off-
-by: Ovidiu Bunea <ovidiu.bunea@amd.com>` · `Signed-off-by: Chenyu Chen
-<chen-yu.chen@amd.com>` · `Tested-by: Daniel Wheeler
-<daniel.wheeler@amd.com>` · `Signed-off-by: Alex Deucher
-<alexander.deucher@amd.com>`. These are all five trailers. There is no
-`Fixes`, `Reported-by`, `Acked-by`, `Link`, or stable `Cc` trailer. |
-| 1.3 Body | AMD’s DCN IP team specifies `0` for normal APU operation
-and reserves `1` for IPS entry, with restoration to `0` on exit. The
-stated failure mechanism is that the hub can disconnect the SDP port
-without an explicit Data Fabric request. The message gives no affected
-kernel version, end-user symptom, or reproducer. |
-| 1.4 Hidden fix | The subject sounds like cleanup, but the deleted
-statements write a hardware register. Removing them corrects which
-component controls port disconnection during normal operation. |
+**Step 1.1:** [drm/amdgpu] [Respect] one-line summary: honor
+`amdgpu.noretry` when programming GFX12.1 retry faults. The verb is not
+“fix,” but the body is a hardware-programming correction.
 
-### Phase 2 — Diff
+**Step 1.2:** Tags present:
+- Signed-off-by: Timur Kristóf <timur.kristof@gmail.com> (author)
+- Reviewed-by: Christian König <christian.koenig@amd.com> (amdgpu VM
+  maintainer)
+- Signed-off-by: Alex Deucher <alexander.deucher@amd.com> (amdgpu
+  maintainer)
+- No Fixes:, Reported-by:, Tested-by:, Link:, or Cc: stable. Absence of
+  Fixes/Cc stable is expected for this review and is not a negative
+  signal.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `dcn31_hubbub.c` +0/−5, `dcn35_hubbub.c` +1/−6,
-`dcn42_hubbub.c` +1/−12. Total **+2/−23** across three implementations
-of one hardware block. The two additions are a blank line and a revised
-comment. |
-| 2.2 Before and after | `hubbub31_init()` and `hubbub35_init()` each
-lose an unconditional write of `1`. DCN42 loses
-`hubbub42_set_sdp_control()` and both calls from
-`hubbub42_program_watermarks()`. With `disable_stutter_for_wm_program`
-enabled, the old code wrote `0` when `safe_to_lower` was false and `1`
-when it was true. The patched watermark path leaves the field alone. |
-| 2.3 Mechanism | Hardware-programming correctness. The DCN35 source
-explicitly says that `1` ignores `df_pre_cstate_req`. The DCN42 optimize
-phase re-established that setting outside IPS entry. |
-| 2.4 Quality and risk | The change is limited to the port-control
-field. DCN35 still programs request limits, and DCN42 still controls
-self-refresh and programs watermarks. The important qualification is
-that removing a write preserves the incoming register value. The patch
-itself never writes `0` or implements IPS-exit restoration. |
+**Step 1.3:** When `amdgpu.noretry=1`,
+`GCVM_CONTEXT1_CNTL.RETRY_PERMISSION_OR_INVALID_PAGE_FAULT` must be 0.
+The author says retry faults are on by default on GFX12.1, so the patch
+only changes the explicitly disabled case. No stack trace, crash log, or
+affected-version list. Root cause, as stated: the bit is hardcoded on
+and ignores the flag.
 
-### Phase 3 — Git history
+**Step 1.4:** This is a bug fix, not a hidden cleanup. It restores a
+policy the rest of amdgpu already applies.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | The DCN31 write came from `dbc2309cac2a` in **v6.3**, the
-DCN35 write from `4435fc424000` in **v6.7**, and the DCN42 helper and
-calls from `bd096a56da7c` in **v7.1**. All three introducing commits are
-ancestors of local `HEAD`. These versions date the code’s introduction.
-|
-| 3.2 Fixes target | No `Fixes` target was supplied. Line blame and
-release ancestry independently identify the origins above. |
-| 3.3 Related history | `c446748aa3f2` updated DCN42 HUBBUB callbacks,
-and `cb50faeb0d75` split out arbiter programming. The targeted port
-writes survive both changes. The candidate was part of AMD’s DC 3.2.398
-batch. |
-| 3.4 Author | Ovidiu Bunea is a recurring AMD Display contributor. His
-local history includes IPS-exit work in `f44c09444966`. `MAINTAINERS`
-lists Harry Wentland and Leo Li for AMD Display Core and Alex Deucher
-for the broader AMDGPU driver. |
-| 3.5 Dependencies | No code prerequisite identified. The related
-`322a0695ac2c` addresses the **DCHVM–rIOMMU** port through a DMU
-command. Its documented IOMMU hang concerns that separate connection.
-The later `162fac7a8eed` explicitly initializes port control on
-**DCN60**. Neither supplies code used by this patch. |
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing-list investigation
+**Step 2.1:** `drivers/gpu/drm/amd/amdgpu/gfxhub_v12_1.c`, +1/−1,
+function `gfxhub_v12_1_xcc_setup_vmid_config`. Single-file surgical
+change.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` encountered server errors. I
-recovered the September 8 submission from the archive and independently
-matched its Git patch ID to the commit. The AMD-GFX subject search found
-one revision. The archived thread contains no direct reply to patch 04,
-NAK, or requested change for it. [Original
-message](https://lore.kernel.org/amd-gfx/20260908113338.2433445-5-chen-
-yu.chen@amd.com/) · [Readable archive copy](https://www.mail-
-archive.com/amd-gfx%40lists.freedesktop.org/msg150891.html) |
-| 4.2 Recipients and testing | The raw message went to `amd-gfx`, with
-both listed Display Core maintainers, reviewer Leo Chen, and tester
-Daniel Wheeler copied. Wheeler reported series testing on **two APUs and
-two discrete GPUs**, including display reconfiguration, suspend/resume,
-and IGT. The report does not identify the tested DCN revisions or give
-register readbacks. [Test report](https://www.mail-archive.com/amd-
-gfx%40lists.freedesktop.org/msg151294.html) |
-| 4.3 Bug reports | The commit links no report. Searches for the
-register and handshake found the submission but no independent report
-tying this change to a crash, flicker, black screen, or hang. The number
-of affected users is unknown. |
-| 4.4 Series | This was **patch 04/66**. The adjacent patches refactor
-RMCM and add a sink-stream test. The diff uses no interface from either,
-and the standalone application check passed. [Series cover
-letter](https://www.mail-archive.com/amd-
-gfx%40lists.freedesktop.org/msg150888.html) |
-| 4.5 Stable discussion | Stable-archive searches for
-`SDPIF_PORT_CONTROL` and `pre_cstate_req` returned no matches. I found
-no candidate-specific nomination or objection. |
+**Step 2.2:** Before, every VMID 0–14 context wrote
+`RETRY_PERMISSION_OR_INVALID_PAGE_FAULT` as 1 during GFXHUB GART setup.
+After, the field is `!adev->gmc.noretry`. Default retry-on (`gmc.noretry
+== 0`) still writes 1. Retry-off writes 0. Init path only, not an error
+path.
 
-### Phase 5 — Code semantics and reachability
+**Step 2.3:** Logic/correctness fix for hardware programming. Same
+expression already used by `gfxhub_v12_0.c`, `mmhub_v4_1_0.c`,
+`mmhub_v4_2_0.c`, and the older hubs. The comment on the line says this
+field is how the driver sends a no-retry XNACK to suppress a VM fault
+storm.
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | Modified `hubbub31_init()`, `hubbub35_init()`, and
-`hubbub42_program_watermarks()`. Deleted `hubbub42_set_sdp_control()`. |
-| 5.2 Callers | **DCN31:** the initializer has a declaration and
-definition, but no in-tree caller or callback assignment. **DCN35:**
-`dcn35_init_hw()` calls `.dchubbub_init`, bound to `hubbub35_init()`.
-**DCN42:** `.program_watermarks` points to
-`hubbub42_program_watermarks()`, the sole caller of the deleted helper.
-[DCN31 callback table](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/hubbub/dcn31/dcn31_hubbub.c:1057) ·
-[DCN35 initialization](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/hwss/dcn35/dcn35_hwseq.c:219) ·
-[DCN42 callback table](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/hubbub/dcn42/dcn42_hubbub.c:541) |
-| 5.3 Callees | The deleted DCN42 helper performs one `REG_UPDATE`. The
-enclosing function separately handles urgent, stutter, pstate, USR, and
-Z8 watermarks. DCN31 and DCN35 use a separate register for clock gating.
-|
-| 5.4 Reachability | DCN35 reaches the write through AMD display
-hardware initialization and the D0 resume path. On DCN42, a DRM atomic
-modeset can reach `amdgpu_dm_atomic_commit_tail()` →
-`amdgpu_dm_commit_streams()` → `dc_commit_streams()` →
-`dc_commit_state_no_check()`. The prepare/optimize bandwidth callbacks
-reach the watermark function with `safe_to_lower` false/true
-respectively. The port-control branch is enabled in the DCN42 and DCN42B
-production defaults. [Mode-commit dispatch](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:5058) · [DCN42
-production setting](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/resource/dcn42/dcn42_resource.c:804)
-|
-| 5.5 Similar code | DCN32 also writes this field and uses explicit
-ASIC-revision checks around its watermark toggles. The candidate leaves
-that implementation intact. [DCN32 watermark path](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/hubbub/dcn32/dcn32_hubbub.c:769) |
+**Step 2.4:** Obviously correct and minimal. `gmc.noretry` is the
+resolved 0/1 policy, not the raw module parameter (which can be −1 for
+“auto”). No new API, no lock, no data-structure change. Behavior is
+unchanged whenever noretry is already 0.
 
-### Phase 6 — Local applicability
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 6.1 Local code | `git describe HEAD` returned **v7.3.6**, commit
-`1a0388846138`. The old writes are present at DCN31 line 1055, DCN35
-line 538, and in the DCN42 helper called at lines 454 and 482. The
-verified runtime benefit comes from DCN35 and DCN42 paths. |
-| 6.2 Application | `git apply --check --index --verbose` passed for all
-three files. The DCN35 hunk moved by one line. No adjustment is
-required. |
-| 6.3 Equivalent fix | Inspection of the local functions and their
-callers confirms the old behavior is still active. The path-limited
-local history search found no equivalent correction. |
+**Step 3.1:** `git blame` shows the hardcoded `1` comes from
+`6f894c92490be` (“drm/amdgpu: Enable retry faults for GFX 12.1”, Mukul
+Joshi, authored 2025-03-26, committed 2025-12-10). That commit replaced
+`!amdgpu_noretry` with `1`. The surrounding setup was added in
+`e87bfaf55e731` (“drm/amdgpu: Add gfxhub v12_1 support”, Hawking Zhang,
+2025-02-24). Both commits are in this tree.
 
-### Phase 7 — Subsystem
+**Step 3.2:** No Fixes: tag. The introducing change is `6f894c92490be`,
+and it is in this checkout. Using the raw module parameter was already
+wrong (`amdgpu_noretry` defaults to −1, and `!(-1)` is 0), which is why
+later hubs use `adev->gmc.noretry`. Hardcoding 1 fixed the default-on
+case and dropped the off case.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT.** AMD Display Core’s HUBBUB controls
-the display hardware’s connection to the Data Fabric. Exposure is
-specific to supported AMD display hardware. |
-| 7.2 Activity | The latest 20 local AMD Display commits include DCN42
-bandwidth and pstate changes and an IPS resume fix. The subsystem is
-active. |
+**Step 3.3:** Recent `gfxhub_v12_1.c` history is GFX12.1 bring-up
+(aperture, XCC id, PDE invalidation, crash-on-fault bits). Nothing else
+adjusts this field. `bfeb7b28e9f8c` (“Set default xnack mode for
+gfx_v12.1 A0/B0”) only changes the default in
+`amdgpu_gmc_noretry_set()`: A0 xnack off, B0 xnack on. It does not touch
+the hub register.
 
-### Phase 8 — Impact and risk
+**Step 3.4:** Timur Kristóf has many amdgpu fixes in this tree (mostly
+older GFX). Christian König reviewed this one; Alex Deucher applied it.
+Not a maintainer-authored patch, but maintainer-reviewed.
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Affected systems use AMD Display Core with the
-relevant DCN resource pool. The DCN35 implementation is shared by
-DCN3.5, 3.5.1, and 3.6. DCN4.2 and 4.2B share the affected watermark
-implementation. These resource pools are under `CONFIG_DRM_AMD_DC_FP`. |
-| 8.2 Trigger | The driver programs the field during ordinary hardware
-initialization, D0 resume, or qualifying display commits. No timing race
-is required. The atomic modesetting ioctl requires DRM master access. I
-found no unrestricted userspace trigger. The frequency of actual
-unwanted disconnections is unknown. |
-| 8.3 Severity | **MEDIUM** for the verified hardware-handshake error.
-The driver enables autonomous disconnection during normal operation. A
-user-visible outage, data loss, or security impact attributable to this
-setting has not been established. |
-| 8.4 Trade-off | **Moderate benefit, low regression risk.** The change
-removes a known override in reachable paths and follows the hardware
-team’s guidance. The remaining uncertainty is the field value supplied
-by hardware or firmware across reset and IPS exit on individual
-platforms. |
+**Step 3.5:** No prerequisite commit. `adev->gmc.noretry` already exists
+(`amdgpu_gmc.h`) and is set in `amdgpu_gmc_noretry_set()` at
+`amdgpu_device.c:3988`, before `amdgpu_device_ip_init()` at line 4120,
+which runs GFX `hw_init`. The patch stands alone.
 
-### Phase 9 — Stable rules and decision
+## Phase 4: Mailing list
 
-**9.1 Record:** The evidence for backporting is a specific hardware
-handshake, conflicting writes on live paths in v7.3.6, a small
-standalone correction, and AMD hardware testing. The limitations are the
-unused DCN31 initializer, series-level test coverage, and the absence of
-a measured register trace or independently reported end-user symptom.
+**Step 4.1:** The commit is not in this tree, so `b4 dig -c <sha>`
+cannot be run. List archive matches:
 
-**9.2 Record:**
+- May 2026 series “Improve retry fault handling (v2)”:
+  https://lists.freedesktop.org/archives/amd-gfx/2026-May/145213.html.
+  An earlier patch with this subject only changed
+  `ENABLE_RETRY_FAULT_INTERRUPT`.
+- June 2026: Tvrtko Ursulin pointed at `6f894c92490b` and asked whether
+  `RETRY_PERMISSION_OR_INVALID_PAGE_FAULT` should follow noretry too.
+  The author replied that they do not have a GFX12.1 GPU and did not
+  want to change that bit without being sure:
+  https://lists.freedesktop.org/archives/amd-gfx/2026-June/146805.html.
+- July 2026 [PATCH 01/14] changed both the interrupt enable and this
+  bit, in gfxhub and mmhub. Christian König replied Reviewed-by:
+  https://lists.freedesktop.org/archives/amd-gfx/2026-July/147890.html
+  and https://lists.freedesktop.org/archives/amd-
+  gfx/2026-July/147911.html.
+- The candidate diff is the later, narrower form (v4, 2026-08-28, patch
+  1/11 of “improve retry fault handling”). Same index (`15d2a8ec55a6` →
+  `7fa451b373fc`), same one-line change, same Reviewed-by. The v4 cover
+  says Alex and Christian asked that `ENABLE_RETRY_FAULT_INTERRUPT` stay
+  1, not follow noretry. This commit does only the context bit they
+  accepted.
 
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | **PASS** | Removes the two reachable
-overrides identified by the hardware guidance. AMD supplied review and
-hardware testing. |
-| Fixes a real bug affecting users’ hardware | **PASS** | Production
-initialization and modesetting select a port-control mode AMD reserves
-for IPS entry. |
-| Important issue | **PASS** | Hardware-quirk correction with a
-specified failure mechanism. Evidence supports medium severity. |
-| Small and contained | **PASS** | Three related files, +2/−23, with 56
-hunk lines including ordinary diff context. |
-| No new features or APIs | **PASS** | The only added lines are a
-comment and whitespace. |
-| Applies to the local tree | **PASS** | The exact commit diff passed
-the indexed application check. |
+No NAK on the committed one-line form. No stable nomination found.
 
-**9.3 Record:** The applicable exception is a hardware-specific
-programming correction. The local stable rules explicitly include
-hardware quirks. [Stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:15)
+**Step 4.2:** Reviewed by Christian König; applied by Alex Deucher.
+Tvrtko Ursulin raised the exact bit on the earlier revision.
 
-**9.4 Record:** Backport the commit as written to v7.3.6. The verified
-DCN35 and DCN42 behavior is sufficient to justify it.
+**Step 4.3:** No Reported-by, bugzilla, or syzbot report. The bug was
+found by reading `6f894c92490be` against the other hubs.
 
-### Verification
+**Step 4.4:** It was sent as patch 1/11. The rest of that series turns
+on retry-fault interrupts and the retry CAM so `noretry=0` does not hang
+Navi 3/4. Those patches are not required for this register write. In
+this tree, MMHUB context1 already uses `!adev->gmc.noretry`. Leaving
+`ENABLE_RETRY_FAULT_INTERRUPT` at 1 matches the v4 maintainer request.
 
-- **Phase 1:** Located the commit by exact subject in path-limited
-  upstream history. Read the complete commit object and compared its
-  rationale and five trailers with the supplied message.
-- **Phase 2:** Used `git show --numstat --patch` and inspected each hunk
-  against the local function bodies. Confirmed the per-file counts, the
-  two added non-executable lines, and the scope of the MMIO changes.
-- **Phase 3:** Ran targeted `git blame`, inspected the introducing and
-  related commits, and checked release boundaries and local ancestry
-  with `git merge-base --is-ancestor`. Reviewed path-limited file,
-  symbol, and author histories and the local `MAINTAINERS` entries.
-- **Phase 4:** Tried `b4 dig -c`, `-a`, and `-w`. The default endpoint
-  returned server errors, as did a mirror retry with `b4`. Direct
-  archive retrieval recovered the raw submission and full thread. The
-  posted diff and Git diff independently produced patch ID
-  `afe58eb3fba24c4ee1d5de4abe18d008b2bf69a3`. Checked recipients,
-  replies, the cover letter, test report, alternate revisions, bug
-  keywords, and stable-archive results. [Submission](https://www.mail-
-  archive.com/amd-gfx%40lists.freedesktop.org/msg150891.html) ·
-  [Testing](https://www.mail-archive.com/amd-
-  gfx%40lists.freedesktop.org/msg151294.html)
-- **Phase 5:** Semcode was unavailable. Used `git grep`, `rg`, and
-  direct source inspection to trace callback assignments, resource
-  constructors, initialization, resume, DRM atomic dispatch, watermark
-  arguments, production flags, and sibling register writers.
-- **Phase 6:** Verified the tag, SHA, and Makefile version. Checked the
-  exact diff against the index and working tree. All hunks passed, and
-  the three reviewed files had no staged or unstaged changes.
-- **Phase 7:** Read subsystem ownership and the latest 20 path-limited
-  AMD Display commits.
-- **Phase 8:** Checked Kconfig and resource-pool guards, the DRM master
-  permission check, the register writers, and AMD’s description of
-  disconnection. **Unverified:** actual disconnect frequency, a
-  resulting user-visible failure, exact APU revisions in the test
-  report, and register values across reset or IPS exit. No local build
-  or hardware test was run.
-- **Phase 9:** Compared the evidence with the checked-out stable rules,
-  confirmed upstream ancestry, and counted the patch with standard
-  context. All investigation commands completed before the verdict.
+**Step 4.5:** lore.kernel.org returned 403 for a direct search. No
+stable-list discussion was found in the amd-gfx threads above.
+
+## Phase 5: Code semantic analysis
+
+**Step 5.1:** Modified function: `gfxhub_v12_1_xcc_setup_vmid_config`.
+
+**Step 5.2:** Call chain, all in this tree:
+- `gfxhub_v12_1_xcc_setup_vmid_config` ← `gfxhub_v12_1_xcc_gart_enable`
+- that is called from `gfxhub_v12_1_gart_enable` (`.gart_enable` on
+  `gfxhub_v12_1_funcs`) and from `gfxhub_v12_1_xcp_resume` for non-VF
+  XCP resume
+- `gfx_v12_1_gfxhub_enable` calls `adev->gfxhub.funcs->gart_enable`
+- `gfx_v12_1_hw_init` calls `gfx_v12_1_gfxhub_enable`
+  (`gfx_v12_1.c:3115`)
+
+Reached on every GFX 12.1.0 init and on XCP resume. Not a syscall hot
+path. `gmc_v12_0_set_gfxhub_funcs` selects this hub only for
+`IP_VERSION(12, 1, 0)`.
+
+**Step 5.3:** The function RMWs `GCVM_CONTEXT1_CNTL` and writes page-
+table bounds. No allocation, no lock.
+
+**Step 5.4:** Reachable for every GFX12.1 device the driver binds. An
+unprivileged user does not toggle it at runtime; `amdgpu.noretry` is a
+load-time module parameter, and the per-ASIC default is applied in
+`amdgpu_gmc_noretry_set`. In this tree that default is retry off for
+every GC 12.1.0 except B0 (`rev_id & 0xf == 0x1`), where `bfeb7b28e9f8c`
+forces retry on. So on A0 and any non-B0 stepping the buggy value is the
+default, not only an explicit override. The commit message’s “explicitly
+disabled” note matches B0, which is the stepping that commit treats as
+xnack-on.
+
+**Step 5.5:** Every other gfxhub and mmhub in this tree already uses
+`!adev->gmc.noretry` for context1.
+`gfx_v12_1_xcc_xnack_set_chicken_bits` also honors `adev->gmc.noretry`
+for the SQ/TCP xnack chicken bit. MMHUB v4.1 and v4.2 context1 already
+do. Only GFXHUB v12.1 context1 is stuck at 1.
+`amdgpu_sriov_xnack_support` forces noretry only for a GFX 9.4.2 VF, so
+it does not change the GFX12.1 case.
+
+## Phase 6: This tree
+
+**Step 6.1:** Local tree is v7.3.6 (`VERSION=7`, `PATCHLEVEL=3`,
+`SUBLEVEL=6`, `git describe` → `v7.3.6`). The buggy assignment is still
+at `gfxhub_v12_1.c:448-450`. The hub, `gmc.noretry`, and the B0 default
+all exist here. The bug was introduced in this tree by `6f894c92490be`.
+
+**Step 6.2:** The hunk context matches the file exactly (page-table
+block size, the no-retry comment, then the field). Clean apply. No
+conflicting local edit.
+
+**Step 6.3:** `git log --grep='Respect noretry' --
+drivers/gpu/drm/amd/amdgpu/gfxhub_v12_1.c` is empty. No earlier fix for
+this bit is present.
+
+## Phase 7: Subsystem
+
+**Step 7.1:** DRM amdgpu, GFXHUB VM setup. Driver-specific, but it is
+the GPU memory subsystem for GFX12.1: page-fault and retry behavior.
+Criticality: IMPORTANT for users of that GPU, PERIPHERAL relative to the
+whole kernel.
+
+**Step 7.2:** `gfxhub_v12_1.c` is actively developed (bring-up commits
+through this tree). The bug has been present since the “enable retry
+faults” commit that is already in 7.3.6.
+
+## Phase 8: Impact and risk
+
+**Step 8.1:** GFX 12.1.0 GPUs only. Other ASICs already program this bit
+from `gmc.noretry`.
+
+**Step 8.2:** Programmed once per GFX init and on XCP resume. Trigger is
+`gmc.noretry == 1`: module parameter `amdgpu.noretry=1`, or the driver’s
+own default on any GFX12.1 revision other than B0. Not an unprivileged
+runtime trigger. On B0 with the default (retry on), the new value is
+still 1, so those users see no change.
+
+**Step 8.3:** With the bit stuck at 1, permission and invalid-page
+faults keep being retried while the SQ chicken bit has already turned
+xnack off. The driver comment describes the 0 setting as the way to
+suppress a VM fault storm. That class of mismatch is a GPU hang or a
+retry-interrupt storm, which is why `noretry` exists (`amdgpu_drv.c`:
+“Disable retry faults”). Severity HIGH on the affected configuration,
+not a default-B0 failure. No evidence in the message of a specific oops
+or CVE.
+
+**Step 8.4:** Benefit is high for the broken configuration and zero for
+the B0 default. Risk is very low: one field, same expression as every
+sibling hub, maintainer-reviewed, default B0 encoding unchanged.
+
+## Phase 9: Synthesis
+
+**For:** Real register-programming bug introduced in this tree;
+disagrees with MMHUB, with the SQ xnack chicken bit, and with the per-
+ASIC noretry default on non-B0; fault-storm/hang class failure; one
+line; clean apply; Reviewed-by Christian König; no dependency on the
+rest of the retry-CAM series.
+
+**Against:** No user report or syzbot crash; the author could not test
+GFX12.1 when the bit was first suggested; the B0 default path does not
+change; population is one GPU generation.
+
+**Unresolved:** Exact upstream SHA (commit is not in this checkout).
+Whether production GFX12.1 is only B0. That does not weaken the fix:
+non-B0 defaults are wrong today, and `amdgpu.noretry=1` is wrong on
+every stepping.
+
+**Stable rules:**
+1. Obviously correct and tested? PASS — same pattern as the other hubs,
+   VM maintainer Reviewed-by. Hardware test by the author was not shown.
+2. Fixes a real bug that affects users? PASS — noretry is ignored, so
+   the no-retry XNACK is never sent.
+3. Important? PASS — VM fault storms and GPU hangs are the failure this
+   bit is documented to prevent. Not a universal crash.
+4. Small and contained? PASS — one line, one function.
+5. No new features or APIs? PASS.
+6. Applies to this tree? PASS — context matches `gfxhub_v12_1.c` in
+   v7.3.6.
+
+**Exception category:** None of the automatic ones (not a device ID, DT,
+or build fix). It still qualifies as a small hardware-correctness fix.
+
+Default B0 behavior stays retry-on. Anywhere this tree asked for no-
+retry, the GFX hub now follows that, which is what stops the fault
+storm.
 
 **YES**
 
- .../drm/amd/display/dc/hubbub/dcn31/dcn31_hubbub.c  |  5 -----
- .../drm/amd/display/dc/hubbub/dcn35/dcn35_hubbub.c  |  7 +------
- .../drm/amd/display/dc/hubbub/dcn42/dcn42_hubbub.c  | 13 +------------
- 3 files changed, 2 insertions(+), 23 deletions(-)
+Verification:
+- [Phase 1] Parsed subject and body from the candidate; tags are Timur
+  Kristóf SOB, Christian König Reviewed-by, Alex Deucher SOB; no
+  Fixes/Reported-by/Cc stable
+- [Phase 2] Diff is one field in `gfxhub_v12_1_xcc_setup_vmid_config`:
+  `1` → `!adev->gmc.noretry`
+- [Phase 2] Sibling hubs (`gfxhub_v12_0.c:329`, `mmhub_v4_1_0.c:337`,
+  `mmhub_v4_2_0.c:522`) already use `!adev->gmc.noretry`; this file
+  still has `1` at line 450
+- [Phase 3] `git blame -L 440,455`: hardcoded `1` from `6f894c92490be`;
+  `git show` of that commit confirms it replaced `!amdgpu_noretry`
+- [Phase 3] `git show bfeb7b28e9f8c`: B0 (`rev_id & 0xf == 0x1`) sets
+  `noretry_default = false`; other GFX12.1 keep the `gc_ver >= 10.1.0`
+  default of noretry on
+- [Phase 3] `amdgpu_gmc_noretry_set` at `amdgpu_gmc.c:1000-1019` and
+  call site `amdgpu_device.c:3988`, before `amdgpu_device_ip_init` at
+  line 4120
+- [Phase 3] `git log --grep='Respect noretry'` on the amdgpu path: no
+  match in this tree
+- [Phase 4] Fetched May, June, and July amd-gfx threads; July 01/14 has
+  Christian König Reviewed-by; June thread has the author saying they
+  have no GFX12.1 board
+- [Phase 4] v4 (2026-08-28) patch text matches this diff, including
+  index `15d2a8ec55a6`→`7fa451b373fc`; v4 cover says interrupt-enable
+  stays 1 by maintainer request
+- [Phase 4] lore.kernel.org search URL returned 403; `b4 dig` not run
+  (no local SHA)
+- [Phase 5] Callers: `gfxhub_v12_1_xcc_gart_enable` ←
+  `gfx_v12_1_gfxhub_enable` ← `gfx_v12_1_hw_init:3115`; also
+  `gfxhub_v12_1_xcp_resume`
+- [Phase 5] Hub selected only for `IP_VERSION(12, 1, 0)` in
+  `gmc_v12_0_set_gfxhub_funcs`
+- [Phase 5] `gfx_v12_1_xcc_xnack_set_chicken_bits` honors
+  `adev->gmc.noretry`; `ENABLE_RETRY_FAULT_INTERRUPT` stays hardcoded
+  `0x1` in gfxhub v12.1 and mmhub v4.2
+- [Phase 5] `amdgpu_sriov_xnack_support` forces noretry off only for GFX
+  9.4.2 VFs
+- [Phase 6] `git describe HEAD` = v7.3.6; Makefile
+  `VERSION/PATCHLEVEL/SUBLEVEL` = 7.3.6; buggy lines present
+- [Phase 8] Failure mode is inferred from the in-tree comment (“suppress
+  VM fault storm”) and the SQ/hub mismatch, not from a captured oops
+- UNVERIFIED: upstream commit SHA; whether shipping GFX12.1 is B0-only;
+  no first-hand confirmation the author reproduced a hang on GFX12.1
 
-diff --git a/drivers/gpu/drm/amd/display/dc/hubbub/dcn31/dcn31_hubbub.c b/drivers/gpu/drm/amd/display/dc/hubbub/dcn31/dcn31_hubbub.c
-index cbcd227890139..35c94ca8335a0 100644
---- a/drivers/gpu/drm/amd/display/dc/hubbub/dcn31/dcn31_hubbub.c
-+++ b/drivers/gpu/drm/amd/display/dc/hubbub/dcn31/dcn31_hubbub.c
-@@ -1048,11 +1048,6 @@ void hubbub31_init(struct hubbub *hubbub)
- 				DISPCLK_R_DCHUBBUB_GATE_DIS, 1,
- 				DCFCLK_R_DCHUBBUB_GATE_DIS, 1);
- 	}
--
--	/*
--	only the DCN will determine when to connect the SDP port
--	*/
--	REG_UPDATE(DCHUBBUB_SDPIF_CFG0,	SDPIF_PORT_CONTROL, 1);
- }
- static const struct hubbub_funcs hubbub31_funcs = {
- 	.update_dchub = hubbub2_update_dchub,
-diff --git a/drivers/gpu/drm/amd/display/dc/hubbub/dcn35/dcn35_hubbub.c b/drivers/gpu/drm/amd/display/dc/hubbub/dcn35/dcn35_hubbub.c
-index 5e5a7a74346d6..43028d8f7a3d1 100644
---- a/drivers/gpu/drm/amd/display/dc/hubbub/dcn35/dcn35_hubbub.c
-+++ b/drivers/gpu/drm/amd/display/dc/hubbub/dcn35/dcn35_hubbub.c
-@@ -530,12 +530,7 @@ void hubbub35_init(struct hubbub *hubbub)
- 	hubbub35_set_fgcg(hubbub2,
- 			  hubbub->ctx->dc->debug.enable_fine_grain_clock_gating
- 				  .bits.dchubbub);
--	/*
--	ignore the "df_pre_cstate_req" from the SDP port control.
--	only the DCN will determine when to connect the SDP port
--	*/
--	REG_UPDATE(DCHUBBUB_SDPIF_CFG0,
--			SDPIF_PORT_CONTROL, 1);
-+
- 	/*Set SDP's max outstanding request
- 	When set to 1: Max outstanding is 512
- 	When set to 0: Max outstanding is 256
-diff --git a/drivers/gpu/drm/amd/display/dc/hubbub/dcn42/dcn42_hubbub.c b/drivers/gpu/drm/amd/display/dc/hubbub/dcn42/dcn42_hubbub.c
-index ddfc60e845a49..71bc926c70354 100644
---- a/drivers/gpu/drm/amd/display/dc/hubbub/dcn42/dcn42_hubbub.c
-+++ b/drivers/gpu/drm/amd/display/dc/hubbub/dcn42/dcn42_hubbub.c
-@@ -431,13 +431,6 @@ static void hubbub42_allow_self_refresh_control(struct hubbub *hubbub, bool allo
- 			DCHUBBUB_ARB_ALLOW_SELF_REFRESH_FORCE_VALUE, 0,
- 			DCHUBBUB_ARB_ALLOW_SELF_REFRESH_FORCE_ENABLE, !allow);
- }
--static void hubbub42_set_sdp_control(struct hubbub *hubbub, bool dc_control)
--{
--	struct dcn20_hubbub *hubbub2 = TO_DCN20_HUBBUB(hubbub);
--
--	REG_UPDATE(DCHUBBUB_SDPIF_CFG0,
--			SDPIF_PORT_CONTROL, dc_control);
--}
- 
- static bool hubbub42_program_watermarks(
- 		struct hubbub *hubbub,
-@@ -449,9 +442,8 @@ static bool hubbub42_program_watermarks(
- 	struct dcn20_hubbub *hubbub2 = TO_DCN20_HUBBUB(hubbub);
- 
- 	if (!safe_to_lower && hubbub->ctx->dc->debug.disable_stutter_for_wm_program) {
--		/* before raising watermarks, SDP control give to DF, stutter must be disabled */
-+		/* before raising watermarks, stutter must be disabled */
- 		wm_pending = true;
--		hubbub42_set_sdp_control(hubbub, false);
- 		hubbub42_allow_self_refresh_control(hubbub, false);
- 	}
- 	if (hubbub42_program_urgent_watermarks(hubbub, watermarks, safe_to_lower))
-@@ -478,9 +470,6 @@ static bool hubbub42_program_watermarks(
- 
- 	if (safe_to_lower || hubbub->ctx->dc->debug.disable_stutter)
- 		hubbub42_allow_self_refresh_control(hubbub, !hubbub->ctx->dc->debug.disable_stutter);
--	if (safe_to_lower && hubbub->ctx->dc->debug.disable_stutter_for_wm_program) {
--		hubbub42_set_sdp_control(hubbub, true);
--	}
- 	hubbub32_force_usr_retraining_allow(hubbub, hubbub->ctx->dc->debug.force_usr_allow);
- 
- 	return wm_pending;
+ drivers/gpu/drm/amd/amdgpu/gfxhub_v12_1.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/gpu/drm/amd/amdgpu/gfxhub_v12_1.c b/drivers/gpu/drm/amd/amdgpu/gfxhub_v12_1.c
+index acb1daf922457..7d959bf911919 100644
+--- a/drivers/gpu/drm/amd/amdgpu/gfxhub_v12_1.c
++++ b/drivers/gpu/drm/amd/amdgpu/gfxhub_v12_1.c
+@@ -450,7 +450,7 @@ static void gfxhub_v12_1_xcc_setup_vmid_config(struct amdgpu_device *adev,
+ 			/* Send no-retry XNACK on fault to suppress VM fault storm */
+ 			tmp = REG_SET_FIELD(tmp, GCVM_CONTEXT1_CNTL,
+ 					    RETRY_PERMISSION_OR_INVALID_PAGE_FAULT,
+-					    1);
++					    !adev->gmc.noretry);
+ 			WREG32_SOC15_OFFSET(GC, GET_INST(GC, j), regGCVM_CONTEXT1_CNTL,
+ 					    i * hub->ctx_distance, tmp);
+ 			WREG32_SOC15_OFFSET(GC, GET_INST(GC, j),
 -- 
 2.53.0
 
