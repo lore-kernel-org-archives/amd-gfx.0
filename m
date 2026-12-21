@@ -2,45 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 822686180666
-	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:45:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AF8E60CD9D3
+	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:45:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m34B9Eee
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ba4jUwP1
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1AEDD10F93C;
-	Mon, 21 Dec 2026 17:45:21 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id DD40510F93E;
+	Mon, 21 Dec 2026 17:45:24 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0E88A10F935;
- Mon, 21 Dec 2026 17:45:15 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CA4B510F936;
+ Mon, 21 Dec 2026 17:45:17 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id D8E51458DB;
- Mon, 21 Dec 2026 17:45:14 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 037091F000DB;
- Mon, 21 Dec 2026 17:45:12 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id B364A409E5;
+ Mon, 21 Dec 2026 17:45:17 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 526721F000DB;
+ Mon, 21 Dec 2026 17:45:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797875114;
- bh=FBYqGOxtYCs9pXO/PnxR0Ym3b1P5YIZ2DFl9aT1sgVo=;
+ s=k20260515; t=1797875117;
+ bh=lTWp/J8KwLH0o5zY0M06pVVFvfVdcQSFeEHBqBosjLk=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=m34B9EeezfNKO3MCeJNyaMxxLSFmvk1Ikds4RnkXW64CveFwLXPPV2ohdW8+Yc9sk
- 7lgShHQ6XPKRZQxA0DxGQq3KCGXp8vQLRt0ROWLQe8dCQEPqvDDZLkdLt3tjmRWRI9
- KKoBmpYWLhGJgyTdK3anXKPX8NorhT/S4XFlOP5ezJ2iouG3kPTwLv0tQGXjmfSFVm
- Om7Vfi5ytfrHJ24bvAQuqANcPcM7K/aOzNN4nd5I2Ar3hTzU+jVYwpjWbfv5Zt3LKh
- GoGolh8kO30qwdRjTZqshWd0mqz0lty6dy23diQpCniIFRrM6zVD6pqDEFf32yxgX0
- l5v2NOzwxzYAg==
+ b=Ba4jUwP1HFy81z4WDJayfP6txWLwx/Bmfv7i9he5mKHyOIfUj3RG4YQ1VXPdGO5Vu
+ eZxN0l9/DEUufaLZdLKHeK7E0T9xLJLPwGUfTIaVzPZcMHT5tGwguBoLmGeoksShp7
+ rCfYyQoFkwS+5gFRpDJRAeTWM6gRrtECTEXfVs47qmB7FzC2FvDWrOU9yCWd328g52
+ 3bZ0TmKi3zIysR0CpcClAHV9G2PNIRBr4e5/CIYxUYPzb6cf/kJTBhfsshwZbMoBL/
+ awmrkk0H0oGUNxvUmXUyz76XR8TM+4YZS+/elkJuk71ScR2sP2Qe633hwDtd0My1eU
+ TLBBU9mqCFnqg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Austin Zheng <Austin.Zheng@amd.com>, Dillon Varone <dillon.varone@amd.com>,
- Alex Hung <alex.hung@amd.com>, Dan Wheeler <daniel.wheeler@amd.com>,
+Cc: Lin Cao <lincao12@amd.com>, Frank Min <Frank.Min@amd.com>,
  Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
- harry.wentland@amd.com, sunpeng.li@amd.com, Rodrigo.Siqueira@amd.com,
  christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
  daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Fix Order Of Operation In
- Calculate Flip Schedule
-Date: Mon, 21 Dec 2026 12:06:04 -0500
-Message-ID: <20261221171316.1184659-1049-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] drm/amdgpu: skip vpe dpm enable if
+ dpm_enabled flag is false
+Date: Mon, 21 Dec 2026 12:06:06 -0500
+Message-ID: <20261221171316.1184659-1051-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -64,389 +62,213 @@ Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Austin Zheng <Austin.Zheng@amd.com>
+From: Lin Cao <lincao12@amd.com>
 
-[ Upstream commit fbb1f99de47c948c2b1df36cb240cfd9d69f3a30 ]
+[ Upstream commit c80aa8172d942fb1e2b4d72b54c6e3d3e32f6bc4 ]
 
-[WHY/HOW]
-Tno_bw_flip is a time so it should be a part of the denominator in
-the bandwidth calculation.
-Fix order of operation so Tno_bw_flip is properly accounted for
-when calculating the lower bandwidth bound.
+amdgpu_dpm_enable_vpe() should be skipped if dpm_enabled is false
 
-Reviewed-by: Dillon Varone <dillon.varone@amd.com>
-Signed-off-by: Austin Zheng <Austin.Zheng@amd.com>
-Signed-off-by: Alex Hung <alex.hung@amd.com>
-Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
+Signed-off-by: Lin Cao <lincao12@amd.com>
+Reviewed-by: Frank Min <Frank.Min@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The checkout is v7.3.6. The flip-schedule formula in that tree still
-subtracts a time from a bandwidth, and the correction belongs in this
-tree.
+**Analysis: c80aa8172d942 "drm/amdgpu: skip vpe dpm enable if
+dpm_enabled flag is false" for the local tree (v7.3.6)**
 
 ## Phase 1: Commit message forensics
-
-**Step 1.1**
-Record: [drm/amd/display] [Fix] order of operations in the DCN flip-
-schedule bandwidth floor so `Tno_bw_flip` is treated as a time.
-
-**Step 1.2**
-Record: Reviewed-by: Dillon Varone <dillon.varone@amd.com>. Signed-off-
-by: Austin Zheng, Alex Hung, Alex Deucher (Sasha Levin ignored). Tested-
-by: Dan Wheeler. No Fixes:, Reported-by:, Cc: stable, or Link: tag.
-Absence of Fixes/Cc stable is expected for this review and is not a
-negative signal.
-
-**Step 1.3**
-Record: `Tno_bw_flip` is a time and must sit in the denominator of the
-lower-bound bandwidth calculation. The message does not include a stack
-trace, a user report, or a kernel version. Root cause as stated by the
-author: operator grouping, so the time is subtracted from a bandwidth
-instead of from the time budget.
-
-**Step 1.4**
-Record: Not a hidden bug fix. The subject and body both describe a real
-arithmetic correction.
+- **1.1** Record: subsystem `drm/amdgpu` (VPE IP block). Verb "skip".
+  The intent is to stop calling `amdgpu_dpm_enable_vpe()` when
+  `adev->pm.dpm_enabled` is false.
+- **1.2** Record: tags are Signed-off-by Lin Cao (AMD), Reviewed-by
+  Frank Min (AMD) and Signed-off-by Alex Deucher (the amdgpu
+  maintainer). There is no Reported-by, Tested-by, Link, Fixes or Cc:
+  stable.
+- **1.3** Record: the body is one sentence and names no symptom. The
+  symptom is visible in the code (Phase 2): the SMU entry point issues a
+  `dev_WARN` and returns `-EOPNOTSUPP` when DPM is off.
+- **1.4** Record: this is a hidden fix. The old code already detected
+  `!dpm_enabled` and logged "Without PM, cannot support powergating",
+  but then called into the SMU anyway. The patch adds the missing early
+  return.
 
 ## Phase 2: Diff analysis
-
-**Step 2.1**
-Record: Two files, four changed lines of logic plus the matching debug
-prints.
-
-- `dml2_core_dcn5_calcs_dchub.c` in `dcn5_calculate_flip_schedule`
-- `dml2_core_dcn6_calcs_dchub.c` in `dcn6_calculate_flip_schedule`
-
-Scope: single-subsystem, surgical. No API or structure changes.
-
-**Step 2.2**
-Before, the VM register-limit candidate is:
-
-`hvm_scaled_vm_bytes / (31 * LineTime) - Tno_bw_flip`
-
-That is `(bytes / time) - time`. After, it is:
-
-`hvm_scaled_vm_bytes / ((31 * LineTime) - Tno_bw_flip)`
-
-That is `bytes / (time - time)`. The path is the immediate-flip lower
-bound inside mode validation (`use_lb_flip_bw` on DCN5, `GPUVMEnable &&
-flip_enable` on DCN6), not an error path.
-
-**Step 2.3**
-Record: Logic/correctness bug. `31 * LineTime` is the hardware line
-budget for the VM fetch (the same function rejects `dst_y_per_vm_flip >=
-32` on DCN6). The siblings in the same `math_max3` already subtract
-`Tno_bw_flip` from a time before dividing. The old expression
-underestimates that floor, and if `Tno_bw_flip` is larger than the
-bandwidth number the term goes negative and `math_max3` drops it. The
-corrected term is strictly larger whenever `0 < Tno_bw_flip < 31 *
-LineTime`.
-
-**Step 2.4**
-Record: Obviously correct and minimal. It matches the other terms in the
-same function. Regression risk is low: the floor can only go up, so a
-mode that was accepted on an underestimated budget can now fail QoS or
-request more bandwidth. That is the safe direction. No new lock, no
-public API. A non-positive denominator is the same class of assumption
-already made by `max_flip_time - Tno_bw_flip` a few lines above.
+- **2.1** Record: one file, `amdgpu_vpe.c`, +3/−1, all in
+  `vpe_set_powergating_state()`. It is a single-function surgical fix.
+- **2.2** Record:
+  - Before: when `!dpm_enabled`, it logged a `dev_err` and fell through
+    to `amdgpu_dpm_enable_vpe()`.
+  - After: it logs the `dev_err` and returns 0.
+  - Only the DPM-off path changes.
+- **2.3** Record: logic fix (missing early return). The broken path in
+  this tree is `amdgpu_dpm_enable_vpe()` →
+  `amdgpu_dpm_set_powergating_by_smu()` → `smu_dpm_set_power_gate()`
+  (amdgpu_smu.c:400). When `!smu->pm_enabled || !adev->pm.dpm_enabled`,
+  that function fires `dev_WARN("SMU uninitialized but power %s
+  requested...")` and returns `-EOPNOTSUPP`. The caller then logs "DPM
+  %s vpe failed". Because `ret != 0`, `pm.pwr_state` is never updated.
+  As a result the "already in target state" short-circuit never fires,
+  and every call produces a new WARN.
+- **2.4** Record: the fix is obviously correct. When DPM is off the SMU
+  call fails anyway, so skipping it changes no hardware state. One side
+  effect: on GATE, `vpe->context_started = false` is no longer set when
+  DPM is off. That flag only drives the context-indicator write in
+  `vpe_ring_begin_use()`, which exists so the VPE firmware can request
+  DPM levels from PMFW (the comment above `amdgpu_vpe_configure_dpm`).
+  Without DPM that write has no purpose. Regression risk is very low.
 
 ## Phase 3: Git history
+- **3.1** Record: blame shows the unguarded block came from
+  5f82a0c90ccaf0 "drm/amdgpu/vpe: enable vpe dpm" (v6.8 cycle). The
+  signature was later touched by 80d80511241cd3. The `dev_WARN` in the
+  SMU came from 85c1b9bd13b0b2 (v5.17 cycle). Both are present here.
+- **3.2** Record: there is no Fixes: tag. The effective origin is
+  5f82a0c90ccaf0, which is in this tree.
+- **3.3** Record: there are no later commits touching amdgpu_vpe.c after
+  c80aa8172d942 on master. Nothing in v7.3..HEAD touches the file, so
+  the fix is standalone.
+- **3.4** Record: the author's other commits are mostly SR-IOV fixes
+  (for example "fix ring timeout issue in gfx10 sr-iov environment" and
+  "fix failure mapping legacy queue when FLR"). That suggests an SR-IOV
+  trigger, but this is unverified. The patch was merged by Alex Deucher.
+- **3.5** Record: there are no dependencies. Only existing fields are
+  used.
 
-**Step 3.1**
-Record: `git blame` attributes both DCN5 and DCN6 sites to
-`7f7d7ea1fa5151` ("drm/amd/display: Add new sources for DCN6", Aurabindo
-Pillai, 2026-07-22). The same expression in DCN4 comes from
-`70839da6360500` (2024-04-19). Both are ancestors of HEAD (`git merge-
-base --is-ancestor` exit 0).
+## Phase 4: Mailing list
+- **4.1–4.5** Record: `b4 dig -c` and `-a` both failed with "Server
+  returned an error". `lei q` against lore returned unrelated results,
+  so lore search is not working right now. Review discussion, revisions
+  and any stable nomination are **UNVERIFIED**. Upstream, the commit
+  entered the tree via next-20261006.
 
-**Step 3.2**
-Record: No Fixes: tag. Not applicable.
+## Phase 5: Code semantics
+- **5.1** Record: the only function modified is
+  `vpe_set_powergating_state()`.
+- **5.2** Record: it is reached via
+  `amdgpu_device_ip_set_powergating_state(…VPE…)` from:
+  - `vpe_hw_init` (boot and resume, UNGATE)
+  - `vpe_hw_fini` (GATE)
+  - `vpe_idle_work_handler` (GATE)
+  - `vpe_ring_begin_use` (UNGATE on each new context, so on VPE job
+    submission from userspace)
+  - `vpe_ring_reset` (GATE and UNGATE)
+- **5.3** Record: the callee is `amdgpu_dpm_enable_vpe()` → SMU path, as
+  described in 2.3.
+- **5.4** Record: `dpm_enabled` stays false when:
+  - `amdgpu.dpm=0`: `smu->pm_enabled = !!amdgpu_dpm`, and `smu_hw_init`
+    returns before setting `dpm_enabled = true`.
+  - SR-IOV multi-VF mode: `smu_hw_init` returns early.
+  - SR-IOV FLR: `amdgpu_dpm_set_mp1_state` clears `dpm_enabled`.
+  - SMU setup failure.
 
-**Step 3.3**
-Record: DCN5 history in this tree is the DCN6 import plus a bytes-per-
-pixel fix. DCN6 history adds `84298acf1c8be` (redundant GPUVM checks)
-and `2c1b4d2e2aeb4` (writeback plane index). Neither changes this
-formula. The parenthesized form does not exist anywhere in the tree.
-Standalone: the hunk context matches the current files exactly. The
-later "Unify CalculateFlipSchedule" work is not in this tree and is not
-required.
-
-**Step 3.4**
-Record: Austin Zheng is a regular DML author in
-`drivers/gpu/drm/amd/display/dc/dml2_0/` (bandwidth, flip schedule,
-watermarks). Dillon Varone reviewed it. Alex Deucher signed off.
-
-**Step 3.5**
-Record: No prerequisite commit. `dcn5_calculate_flip_schedule` and
-`dcn6_calculate_flip_schedule` already exist. The patch applies on its
-own. The identical wrong expression remains in the prefetch paths
-(`dml2_core_dcn5_calcs_dchub.c` around lines 2969 and 3228, and the DCN4
-copy). This commit does not claim to fix those.
-
-## Phase 4: Mailing list and external research
-
-**Step 4.1**
-Record: The commit is not in this checkout, so `b4 dig -c <sha>` could
-not be run. lore.kernel.org returned 403. Patchwork amd-gfx search
-returned count 0. Web search places the change in linux-yocto-dev on
-2026-09-02 and in Alex Deucher's amd-drm-next-7.4 pull (10 Sep 2026,
-https://lists.freedesktop.org/archives/amd-
-gfx/2026-September/152797.html). That pull also reverts a different
-patch, "Fix CalculateFlipSchedule Calculation". It does not revert this
-order-of-operations change. Full v1/v2 review thread: UNVERIFIED.
-
-**Step 4.2**
-Record: Recipients from `b4 dig -w`: UNVERIFIED. Commit tags show
-display review (Dillon Varone) and maintainer sign-off (Alex Deucher).
-
-**Step 4.3**
-Record: No bugzilla, syzbot, or Reported-by. No separate user report
-found.
-
-**Step 4.4**
-Record: It sits in the 7.4 amdgpu display series next to other flip-
-schedule patches, including one that was reverted. This change does not
-depend on the reverted unify/fix commits; its pre-image is what v7.3.6
-still has.
-
-**Step 4.5**
-Record: No stable-list discussion retrieved (lore 403).
-
-## Phase 5: Code semantic analysis
-
-**Step 5.1**
-Record: `dcn5_calculate_flip_schedule`, `dcn6_calculate_flip_schedule`.
-
-**Step 5.2**
-Record:
-- DCN5: `dcn5_ms_calculate_flip_schedule` calls it with `use_lb_flip_bw
-  = 1` from `dcn5_ms_validate_prefetch`. `dml2_core_factory.c` selects
-  those funcs only for `dml2_project_dcn5x_utm`.
-  `dml21_dcn_revision_to_dml2_project_id` never returns that id. No
-  `DCN_VERSION_*` in this tree maps to DCN5. The DCN5 hunk is compiled
-  but not selected for any ASIC here.
-- DCN6: `dcn6_ms_calculate_flip_schedule` calls it from
-  `dcn6_ms_validate_prefetch`, which
-  `dml2_core_dcn6_funcs_validate_solution` uses. `DCN_VERSION_6_0`
-  (`AMDGPU_FAMILY_GC_13_0_1` in `dc_resource.c`) maps to
-  `dml2_project_dcn6x_soc_var_a`. That is a live mode-validation path.
-
-**Step 5.3**
-Record: The result is `*final_flip_bw`. On DCN6 it then drives
-`Tvm_flip`, `Tr0_flip`, `dst_y_per_vm_flip`, and
-`ImmediateFlipSupportedForPipe`, and is recomputed from those line
-counts. Callers fold it into urgent bandwidth and
-`bandwidth_upper_bound`, which `dcn6_ms_check_qos_bandwidth_support`
-tests against the SOP table.
-
-**Step 5.4**
-Record: Reachable from userspace mode sets. `dml21_translation_helper.c`
-sets `plane->immediate_flip = true` for every DAL plane. DCN6
-`init_sys_ctx` is `dcn31_init_sys_ctx`, and `dc_setup_system_context`
-sets `dc->dml2_options.gpuvm_enable = true`. The buggy block runs when
-GPUVM is on and flip is enabled, which is the normal DCN6 scanout
-validation path. DCN6 IP defaults are `max_flip_time_us = 80` and
-`max_flip_time_lines = 32` (`dml2_core_dcn6_funcs_initialize.c`).
-
-**Step 5.5**
-Record: The same wrong grouping remains in DCN4 flip schedule and in the
-DCN4/DCN5 prefetch bandwidth floors. This commit only corrects the two
-flip-schedule register-limit sites.
-
-The 31-line term changes `math_max3` only when it is the largest
-candidate. With the 80 µs flip cap, that is when `31 * LineTime` is the
-tighter VM window (short line time: high pixel clock / high refresh), or
-when the other denominators are larger than that window. On ordinary 60
-Hz timings, `31 * LineTime` is several times 80 µs, so the max-flip-time
-terms already dominate and this term does not move the result. When it
-does dominate, the old code keeps the floor too low. On DCN6 a too-small
-floor inflates `dst_y_per_vm_flip`; `>= 32` clears
-`ImmediateFlipSupportedForPipe`, and
-`dcn6_ms_check_immediate_flip_support` then fails the whole mode with
-`DML2_STATUS_VALIDATE_FAIL_MODE_SUPPORT_QOS_BANDWIDTH` because immediate
-flip is required. If the line count still passes, the urgent-bandwidth
-bound used for QoS is still too small, which is the underflow direction.
+  In those cases a WARN fires at boot (hw_init) and again on every VPE
+job submission after idle.
+- **5.5** Record: sibling VCN code already uses this guard, for example
+  vcn_v2_0.c:1014 `if (adev->pm.dpm_enabled)
+  amdgpu_dpm_enable_vcn(...)`. Within this file,
+  `amdgpu_vpe_configure_dpm` and `vpe_get_dpm_level` are already
+  guarded. The fix makes VPE consistent with them.
 
 ## Phase 6: Local tree
-
-**Step 6.1**
-Record: `git describe HEAD` is `v7.3.6` (`VERSION=7`, `PATCHLEVEL=3`,
-`SUBLEVEL=6`). Both files contain the unfixed expression (DCN5 lines
-4105 and 4108, DCN6 lines 615 and 618). The bug arrived with DCN6
-sources on 2026-07-22, which is in this tree. The 2026-09-02 fix is not.
-
-**Step 6.2**
-Record: Clean apply. The lines to replace are textually identical to the
-patch's pre-image. No surrounding refactor in this tree.
-
-**Step 6.3**
-Record: `git log --grep='flip schedule'` on these files shows only
-`84298acf1c8be`, which does not touch the formula. No earlier fix is
-present.
+- **6.1** Record: the tree is v7.3.6. The buggy code is present at
+  amdgpu_vpe.c:691-710.
+- **6.2** Record: `git apply --check` succeeds; the hunk applies at an
+  offset of −5 lines with no conflicts.
+- **6.3** Record: there is no other fix for this in the tree.
 
 ## Phase 7: Subsystem
-
-**Step 7.1**
-Record: AMD display DML, driver-specific. Criticality: IMPORTANT for DCN
-6.0 (GC 13.0.1) mode validation, peripheral relative to the whole
-kernel. DCN5 project code in this tree is not bound to a shipping ASIC.
-
-**Step 7.2**
-Record: Active. These files were added in July 2026 and have had follow-
-up fixes since.
+- **7.1** Record: amdgpu VPE, the video processing engine on recent AMD
+  APUs and dGPUs. Criticality is IMPORTANT/driver-specific.
+- **7.2** Record: the file is actively developed (new VPE IP versions,
+  ring reset support).
 
 ## Phase 8: Impact and risk
-
-**Step 8.1**
-Record: Driver-specific. DCN 6.0 mode validation. DCN4 users are not
-helped; DCN5 hardware is not selected by this tree's version map.
-
-**Step 8.2**
-Record: Every DCN6 mode validation with GPUVM and immediate flip
-evaluates the expression. The numeric result changes only when the
-31-line VM term is the binding lower bound (short line times, or a flip
-window longer than 31 lines). Not an unprivileged memory-safety trigger.
-It is a display timing/bandwidth calculation, timing-independent once
-the mode is chosen.
-
-**Step 8.3**
-Record: Wrong lower bound. Failure mode is a rejected mode
-(`VALIDATE_FAIL_MODE_SUPPORT_QOS_BANDWIDTH`) or an understated urgent
-bandwidth that QoS can accept. Severity HIGH for the modes where the
-term binds (failed mode set or display underflow). Not a panic, UAF, or
-disk corruption. For 60 Hz timings where the 80 µs cap already wins
-`math_max3`, the user-visible delta is zero.
-
-**Step 8.4**
-Record: Benefit is high on the DCN6 configs where the register limit is
-binding, and zero otherwise. Risk is very low: two parentheses, same
-pattern as the adjacent terms, tested in AMD's display pass (Dan
-Wheeler) and carried in drm-next-7.4 without being reverted. Benefit
-outweighs risk.
+- **8.1** Record: affects users of AMD hardware with VPE running with
+  DPM off: `amdgpu.dpm=0`, SR-IOV VFs, or SMU init or FLR failure paths.
+- **8.2** Record: in those configurations the trigger is deterministic.
+  It fires on boot and resume, and a local user submitting VPE work can
+  trigger it again.
+- **8.3** Record: repeated `dev_WARN` splats with stack traces, a
+  TAINT_WARN taint, error log spam, and a panic on `panic_on_warn`
+  systems. Severity is MEDIUM, or HIGH for `panic_on_warn` deployments.
+- **8.4** Record: the benefit is moderate and the risk is very low (3
+  lines, only the DPM-off path, the skipped call failed anyway). The
+  ratio favours backporting.
 
 ## Phase 9: Synthesis
+- **For:**
+  - It removes a real, reachable WARN storm.
+  - It is trivially correct and matches the existing VCN pattern.
+  - It was reviewed by AMD and merged by the maintainer.
+  - It applies cleanly and has no dependencies.
+  - The buggy code has been here since v6.8.
+- **Against:** the trigger needs a non-default or virtualised
+  configuration, and the commit message is terse.
+- **Unresolved:** the mailing-list discussion and the exact trigger the
+  author hit.
+- **Stable rules:**
+  1. Obviously correct: PASS.
+  2. Real bug: PASS (WARN plus failed SMU call on every powergate).
+  3. Important: PASS, marginally (WARN/panic_on_warn).
+  4. Small: PASS (+3/−1).
+  5. No new features: PASS.
+  6. Applies to this tree: PASS.
+- **Exception category:** none.
 
-**Step 9.1**
-For: unambiguous unit error; the fixed form matches the other
-denominators in the same function; the value feeds DCN6 immediate-flip
-admissibility and the QoS bandwidth bound; DCN6 is a real ASIC in this
-tree (`GC_13_0_1`); immediate flip is forced on in the DML21 translator;
-the patch is four lines and matches this tree; maintainer sign-off;
-included in drm-next for 7.4 and not reverted.
+The fix is a 3-line guard that stops `dev_WARN` splats from the SMU
+every time VPE is power-gated or ungated while DPM is disabled. It is
+obviously correct, carries almost no risk, and applies cleanly to 7.3.y.
 
-Against: no user report and no stated symptom; the `math_max3` often
-hides the bad term behind the 80 µs cap; the same grouping is still
-present on the prefetch path and on DCN4; the DCN5 half is not wired to
-hardware here.
-
-Unresolved: the original lore thread (403 / no patchwork hit / no local
-SHA for `b4 dig`).
-
-**Step 9.2**
-1. Obviously correct and tested? PASS. Parentheses match the surrounding
-   formulas; Tested-by Dan Wheeler; Reviewed-by Dillon Varone.
-2. Fixes a real bug that affects users? PASS. On DCN6 the bad floor is
-   an input to mode validation and urgent bandwidth.
-3. Important? PASS. Binding cases fail the mode or under-reserve flip
-   bandwidth (underflow). Not a crash, but it is a display-mode failure
-   on hardware this tree supports.
-4. Small and contained? PASS. Two functions, expression-only.
-5. No new features or APIs? PASS.
-6. Applies to this tree? PASS. Pre-image is present and unchanged.
-
-**Step 9.3**
-Record: No device-id, quirk, DT, build, or documentation exception. It
-qualifies as a normal bug fix.
-
-**Step 9.4**
-The bad expression is in v7.3.6 and is on the DCN6 validation path. The
-correction is the same grouping this function already uses for every
-other flip time budget. It should be backported here.
-
-Verification:
-- [Phase 1] Parsed subject and tags from the provided message: Reviewed-
-  by Dillon Varone, Tested-by Dan Wheeler, SOB Austin Zheng / Alex Hung
-  / Alex Deucher; no Fixes, Reported-by, or Cc stable
-- [Phase 2] Diff is the denominator change in
-  `dcn5_calculate_flip_schedule` and `dcn6_calculate_flip_schedule`;
-  confirmed the current tree still has `hvm_scaled_vm_bytes / (31 *
-  LineTime) - Tno_bw_flip` and that sibling terms already use
-  `(max_flip_time - Tno_bw_flip)`
-- [Phase 3] `git blame`: DCN5/DCN6 lines from `7f7d7ea1fa5151`
-  (2026-07-22); DCN4 copy from `70839da6360500` (2024-04-19); both
-  ancestors of HEAD
-- [Phase 3] No Fixes: tag to follow. `git log` on the two files shows no
-  later edit of this formula. Grep found no parenthesized `/( (31 *
-  LineTime) - Tno_bw_flip )` anywhere
-- [Phase 4] `b4 dig` not run: commit is not in this tree and no SHA was
-  available. lore 403; patchwork count 0. Web search: commit dated
-  2026-09-02 in linux-yocto-dev and listed in amd-drm-next-7.4
-  (lists.freedesktop.org, 10 Sep 2026). That pull reverts a different
-  flip-schedule patch, not this one
-- [Phase 5] Callers: DCN6 `dcn6_ms_calculate_flip_schedule` from
-  `dcn6_ms_validate_prefetch`; DCN5 caller exists but
-  `dml21_translation_helper.c` never selects `dml2_project_dcn5x_utm`.
-  `DCN_VERSION_6_0` is `AMDGPU_FAMILY_GC_13_0_1`. `immediate_flip`
-  forced true at `dml21_translation_helper.c:793`. `gpuvm_enable` set in
-  `dc_setup_system_context`. DCN6 `max_flip_time_us = 80`. Failed
-  immediate flip returns
-  `DML2_STATUS_VALIDATE_FAIL_MODE_SUPPORT_QOS_BANDWIDTH`
-- [Phase 6] `git describe HEAD` = v7.3.6. Buggy lines present. No
-  conflicting local fix
-- [Phase 8] Failure mode when the 31-line term binds: mode rejected or
-  urgent flip bandwidth understated. Often masked by `math_max3` when
-  the 80 µs cap is tighter
-- UNVERIFIED: full mailing-list review thread and any stable@ discussion
+## Verification
+- [Phase 1] Parsed tags: Reviewed-by Frank Min, maintainer SoB Alex
+  Deucher; no Reported-by, Link or Fixes.
+- [Phase 2] Diff: early return added in `vpe_set_powergating_state()`;
+  confirmed the SMU `dev_WARN` + `-EOPNOTSUPP` at amdgpu_smu.c:400-404
+  and the `pwr_state` not being updated on error at amdgpu_dpm.c:115.
+- [Phase 3] git blame: block from 5f82a0c90ccaf0 (amd-drm-next-6.8);
+  `dev_WARN` from 85c1b9bd13b0b2 (5.17 cycle); both in tree.
+- [Phase 3] `git log` after c80aa8172d942 on amdgpu_vpe.c: no follow-
+  ups; v7.3..HEAD: no changes.
+- [Phase 4] b4 dig (-c, -a) and lei: lore server errors or irrelevant
+  results. UNVERIFIED.
+- [Phase 5] grep: five call sites of VPE powergating confirmed (hw_init,
+  hw_fini, idle work, begin_use, ring_reset); confirmed `dpm_enabled`
+  stays false with `amdgpu.dpm=0` (smu_hw_init) and on SR-IOV FLR
+  (amdgpu_dpm.c:185).
+- [Phase 5] VCN sibling guard confirmed at vcn_v2_0.c:1014.
+- [Phase 6] `git describe`: v7.3.6; `git apply --check` succeeded at
+  offset −5.
+- UNVERIFIED: which configuration the author actually hit (the SR-IOV
+  guess is based on the author's commit history).
 
 **YES**
 
- .../dml2_0/dml21/src/dml2_core/dml2_core_dcn5_calcs_dchub.c   | 4 ++--
- .../dml2_0/dml21/src/dml2_core/dml2_core_dcn6_calcs_dchub.c   | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vpe.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn5_calcs_dchub.c b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn5_calcs_dchub.c
-index 3e074e1e8173b..12a8329f02d69 100644
---- a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn5_calcs_dchub.c
-+++ b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn5_calcs_dchub.c
-@@ -4102,10 +4102,10 @@ void dcn5_calculate_flip_schedule(
- 					DML_LOG_VERBOSE("DML::%s: Tvm_trips_flip_rounded + 2*Tr0_trips_flip_rounded = %f\n", __func__, (Tvm_trips_flip_rounded + 2 * Tr0_trips_flip_rounded));
- 				}
- 				l->lb_flip_bw = math_max3(l->lb_flip_bw,
--						l->hvm_scaled_vm_bytes / (31 * LineTime) - Tno_bw_flip,
-+						l->hvm_scaled_vm_bytes / ((31 * LineTime) - Tno_bw_flip),
- 						(l->dpte_row_bytes * HostVMInefficiencyFactor + meta_row_bytes) / (15 * LineTime));
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vpe.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vpe.c
+index 2b45010b7ebed..6eccae9271eb2 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vpe.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vpe.c
+@@ -694,8 +694,10 @@ static int vpe_set_powergating_state(struct amdgpu_ip_block *ip_block,
+ 	struct amdgpu_device *adev = ip_block->adev;
+ 	struct amdgpu_vpe *vpe = &adev->vpe;
  
--				DML_LOG_VERBOSE("DML::%s: lb_flip_bw for vm reg limit = %f\n", __func__, l->hvm_scaled_vm_bytes / (31 * LineTime) - Tno_bw_flip);
-+				DML_LOG_VERBOSE("DML::%s: lb_flip_bw for vm reg limit = %f\n", __func__, l->hvm_scaled_vm_bytes / ((31 * LineTime) - Tno_bw_flip));
- 				DML_LOG_VERBOSE("DML::%s: lb_flip_bw for row reg limit = %f\n", __func__, (l->dpte_row_bytes * HostVMInefficiencyFactor + meta_row_bytes) / (15 * LineTime));
- 			}
+-	if (!adev->pm.dpm_enabled)
++	if (!adev->pm.dpm_enabled) {
+ 		dev_err(adev->dev, "Without PM, cannot support powergating\n");
++		return 0;
++	}
  
-diff --git a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_calcs_dchub.c b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_calcs_dchub.c
-index 60e873edf13c3..6c444fcf7de2b 100644
---- a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_calcs_dchub.c
-+++ b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_calcs_dchub.c
-@@ -612,10 +612,10 @@ void dcn6_calculate_flip_schedule(
- 				DML_LOG_VERBOSE("DML::%s: Tvm_trips_flip_rounded + 2*Tr0_trips_flip_rounded = %f\n", __func__, (Tvm_trips_flip_rounded + 2 * Tr0_trips_flip_rounded));
- 			}
- 			l->lb_flip_bw = math_max3(l->lb_flip_bw,
--				l->hvm_scaled_vm_bytes / (31 * LineTime) - Tno_bw_flip,
-+				l->hvm_scaled_vm_bytes / ((31 * LineTime) - Tno_bw_flip),
- 				l->dpte_row_bytes * HostVMInefficiencyFactor / (15 * LineTime));
+ 	dev_dbg(adev->dev, "%s: %s!\n", __func__, (state == AMD_PG_STATE_GATE) ? "GATE":"UNGATE");
  
--			DML_LOG_VERBOSE("DML::%s: lb_flip_bw for vm reg limit = %f\n", __func__, l->hvm_scaled_vm_bytes / (31 * LineTime) - Tno_bw_flip);
-+			DML_LOG_VERBOSE("DML::%s: lb_flip_bw for vm reg limit = %f\n", __func__, l->hvm_scaled_vm_bytes / ((31 * LineTime) - Tno_bw_flip));
- 		}
- 
- 		*final_flip_bw = l->lb_flip_bw;
 -- 
 2.53.0
 
