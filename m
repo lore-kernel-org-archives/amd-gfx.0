@@ -2,47 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3231A6086CE1
-	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:24:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 899E160C854E
+	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:24:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ie8wdzR3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=di82CDJT
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C656710F855;
-	Mon, 21 Dec 2026 17:24:33 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 29E7310F851;
+	Mon, 21 Dec 2026 17:24:45 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3FEAC10F850;
- Mon, 21 Dec 2026 17:24:28 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 474B510F851;
+ Mon, 21 Dec 2026 17:24:39 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 0CD6F4133A;
- Mon, 21 Dec 2026 17:24:28 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 14D401F000D9;
- Mon, 21 Dec 2026 17:24:25 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 2D976453AE;
+ Mon, 21 Dec 2026 17:24:39 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B91E81F000DB;
+ Mon, 21 Dec 2026 17:24:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797873867;
- bh=eKTy54hGAXlOMwU4Zp2u6hXpESnXP0QXy9ibsMQ4lso=;
+ s=k20260515; t=1797873879;
+ bh=6Zce5a9Gnt/QyyRdzdd1V8TFo9nhbviJVhVqExQ4P+s=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=ie8wdzR3Fd/jQbohxCpkNVMnihYax+rvI1LLk6coMATvCcqs3w9CErokBfMtkK+9z
- wKVIBUv8wcs4P1TAXbaROxnvKuLPxbHF24A/kvVBdKpmdT3k28W9DDFEnJajVrZlVF
- ivbHdEqewUw1YU0voj58r+YNJB2OBSxpZS683OVjcxibbl28RnsOZ8eTPaDQmZ0egR
- 9xzGv4EPtnVJ8MjsUMH7oGmgRMzXNEZEY9NnipTfsnTKg+RuSSbxHIqaH1mtNnziAM
- Qg5qb3lSKbJkM+Q2ubYDVYBLZK/rIslgbCC1I4WFTWKHlfQCk2uhE6NfRh7KqeCQv5
- HbxktSebgXWSA==
+ b=di82CDJTRQR7oR4R6mPOm+neg/2OAh8RotT1Ll6joZQ753YJLNkIlrf8HdsVCLRFW
+ 2QHzDNxX0/liXedJVnFKAakr8tJb1gNVK4xbAoSKotru23CtZ+EsLIuPUffioBFz+c
+ ibFAsED3BewPLSWq5fIWSb/XBlt3kPLKOJh0HQ1IZLmJWZrdjhWeWmyz5VnIkxZWML
+ OJJQFUWV38ddC3Ct+iPbX0J09A36pDjwlXiJZHUjvhqb7OYY3ut7OKrTYcCYSiu58p
+ T5IZn/FcwOKI98EW0HGHbwVQVKmPTCzfV7020ezLDBeO/emejREmfAs7OUke1ASqcf
+ P3NwmToiEdfmg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Fudongwang <Fudong.Wang@amd.com>, Fangzhi Zuo <jerry.zuo@amd.com>,
- Nicholas Kazlauskas <nicholas.kazlauskas@amd.com>,
- Dillon Varone <dillon.varone@amd.com>,
- Dan Wheeler <daniel.wheeler@amd.com>,
+Cc: Le Ma <le.ma@amd.com>, Hawking Zhang <Hawking.Zhang@amd.com>,
  Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
- harry.wentland@amd.com, sunpeng.li@amd.com, Rodrigo.Siqueira@amd.com,
  christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
  daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] drm/amd/display: Change default SR z8
- exit/enter value
-Date: Mon, 21 Dec 2026 11:54:40 -0500
-Message-ID: <20261221171316.1184659-365-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amdgpu: add get_rom_offset callback for NBIO
+ 6.3.2
+Date: Mon, 21 Dec 2026 11:54:45 -0500
+Message-ID: <20261221171316.1184659-370-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,237 +66,320 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Fudongwang <Fudong.Wang@amd.com>
+From: Le Ma <le.ma@amd.com>
 
-[ Upstream commit 72870daa7420dd5dc3368de9127aad037a27ff35 ]
+[ Upstream commit 73a2a3b1722dbafacff714d99eb2af73bf973916 ]
 
-[WHY+HOW]
-According to HW, change default z8 enter/exist for dcn314.
-SR Z8 exit = 268, change to 390.
-SR Z8 enter = 393, change to 601.
+Add the get_rom_offset callback to retrieve the VBIOS ROM offset
+from REGS_ROM_OFFSET_CTRL for vbios imaging fetching from spirom.
 
-Signed-off-by: Fudongwang <Fudong.Wang@amd.com>
-Signed-off-by: Fangzhi Zuo <jerry.zuo@amd.com>
-Reviewed-by: Nicholas Kazlauskas <nicholas.kazlauskas@amd.com>
-Reviewed-by: Dillon Varone <dillon.varone@amd.com>
-Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
+Signed-off-by: Le Ma <le.ma@amd.com>
+Reviewed-by: Hawking Zhang <Hawking.Zhang@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I traced the full history and the review thread. My verdict is YES, but
-it's a borderline case.
+The local tree is Linux 7.3.6. Commit `73a2a3b1722d` is in mainline as
+of v7.4-rc1 and is not in this tree. It should be backported: NBIO 6.3.2
+is already supported here, and without this callback SPI ROM VBIOS reads
+use offset 0, so the image is missed and probe can fail.
 
-## Phase 1: Commit message
+## PHASE 1: COMMIT MESSAGE FORENSICS
 
-- **1.1 Subject:** drm/amd/display, "Change", "default SR z8 exit/enter
-  value". The intent is to update the DCN 3.1.4 (dcn314) Z8 self-refresh
-  latencies to the hardware team's numbers.
-- **1.2 Tags:** SoB Fudongwang (author), SoB Fangzhi Zuo (series
-  submitter), Reviewed-by Nicholas Kazlauskas and Dillon Varone (AMD DC
-  developers), Tested-by Dan Wheeler (AMD's DC promotion tester), SoB
-  Alex Deucher (amdgpu maintainer). There is no Fixes:, Reported-by:,
-  Link: or Cc: stable, which is expected for this review.
-- **1.3 Body:** "According to HW": Z8 exit goes from 268 to 390 µs, and
-  Z8 enter+exit from 393 to 601 µs. No symptom, report or trace is
-  given.
-- **1.4 Hidden fix?** Probably. In the DML these fields become the Z8
-  stutter watermarks that the hubbub programs. If a watermark is below
-  the real exit latency, the display buffer can underflow while the chip
-  leaves Z8. On this same ASIC, this kind of error has caused visible
-  flicker before (see 3.3).
+**Step 1.1:** Record: [drm/amdgpu] [add] [get_rom_offset callback for
+NBIO 6.3.2, to read the VBIOS ROM offset from REGS_ROM_OFFSET_CTRL].
 
-## Phase 2: Diff
+**Step 1.2:** Record: Signed-off-by: Le Ma <le.ma@amd.com>; Reviewed-by:
+Hawking Zhang <Hawking.Zhang@amd.com>; Signed-off-by: Alex Deucher
+<alexander.deucher@amd.com>. No Fixes:, Reported-by:, Tested-by:, Link:,
+or Cc: stable. Absence of Fixes:/Cc: stable is expected for this review
+and is not a negative signal. Deucher is the amdgpu maintainer; Zhang
+added the original `get_rom_offset` callback (`fb1d68351373`).
 
-- **2.1** One file, 2 lines changed, both data values in the static
-  `dcn3_14_soc` bounding box. No functions change.
-- **2.2** Before: DML uses SRExitZ8Time=268 and
-  SREnterPlusExitZ8Time=393. After: 390 and 601. They are copied in at
-  `display_mode_vba.c:341-342` and used at
-  `display_mode_vba_314.c:6074-6075` as `Z8StutterExitWatermark =
-  SRExitZ8Time + ExtraLatency + 10/DCFCLKDeepSleep`, plus the same
-  formula for enter+exit.
-- **2.3** Category: hardware timing correction (watermark and latency
-  parameters). The Z8 watermarks rise so the hardware allows enough time
-  to exit Z8 before data runs out.
-- **2.4** The change is obviously what it says. It moves in the
-  conservative direction: higher watermarks mean less underflow risk,
-  and the possible cost is somewhat less Z8 residency (power). For
-  enter+exit, `dcn31_calculate_wm_and_dlg` (`dcn31_fpu.c:513-516`) still
-  raises the value to minimum_z8_residency_time (2100 µs on dcn314) when
-  the stutter period is short, so that path does not change. Mode-
-  support validation does not use these values; they only feed the
-  watermarks and the efficiency report.
+**Step 1.3:** Record: [Bug: NBIO 6.3.2 has no ROM-offset callback, so
+SPI ROM VBIOS fetch cannot use REGS_ROM_OFFSET_CTRL.] [Symptom: VBIOS
+image is not taken from the real SPI offset; the in-code comment says
+the register returns 1 while the image starts at offset 2.] [No kernel
+version named.] [Root cause, from the added comment: silicon reports the
+wrong offset, and the callback was never installed.]
 
-## Phase 3: Git history
+**Step 1.4:** Record: Yes, this is a bug fix written as an addition. The
+new function is the same hook other NBIO versions already provide, plus
+an explicit off-by-one workaround (`rom_offset += 1`).
 
-- **3.1 Blame:** the current 268/393 values come from 9749a42db74c3,
-  "drm/amd/display: Change default Z8 watermark values" (v6.5,
-  2023-04-13).
-- **3.2** No Fixes: tag to follow.
-- **3.3** dcn314 Z8 value history:
-  - fa24e116f1ce3 (v6.2): first Z8 watermark update for DCN314.
-  - 9b0f51e8449f6 (v6.3): updated to the newly measured latencies at the
-    hardware team's request.
-  - 9749a42db74c3 (v6.5): carried **Cc: stable**, with the text
-    "Previous Z8 watermark values were causing flickering and OTC
-    underflow".
+## PHASE 2: DIFF ANALYSIS
 
-  Wrong values for this parameter on this ASIC have already caused a
-user-visible bug that went to stable. This commit is the next hardware-
-measured correction of the same parameter.
-- **3.4** The author is an AMD DC engineer. The patch came through the
-  weekly DC promotion series and was reviewed by the DC leads.
-- **3.5** No prerequisites. Since v7.3 nothing else in dcn314 dml,
-  resource or clk_mgr has touched this area. c3abe2366e5e9 ("Decide
-  zstate_support based off Z8 global support") is DML2.1/DCN4 only and
-  doesn't affect dcn314.
+**Step 2.1:** Record: [drivers/gpu/drm/amd/amdgpu/nbio_v6_3_2.c, +16/−0]
+[added `nbio_v6_3_2_get_rom_offset()`; assigned `.get_rom_offset` in
+`nbio_v6_3_2_funcs`] [single-file surgical change]. Upstream commit
+`73a2a3b1722dbafacff714d99eb2af73bf973916`.
 
-## Phase 4: Mailing list
+**Step 2.2:** Record: Hunk 1 inserts a reader that does
+`RREG32_SOC15(..., regREGS_ROM_OFFSET_CTRL)`, extracts `ROM_OFFSET`,
+then adds 1. Hunk 2 publishes that function on the NBIO 6.3.2 ops table.
+Before, the pointer stayed NULL. After,
+`amdgpu_soc15_read_bios_from_rom()` uses `(field + 1) << 17` as the SPI
+index instead of 0. This is the normal VBIOS-from-ROM probe path, not an
+error-only path.
 
-- `b4 dig` failed because lore returned server errors. A lei body search
-  found the submission: `[PATCH 08/34] drm/amd/display: Change default
-  SR z8 exit/enter value`, Message-ID
-  `<20260924184824.596894-9-jerry.zuo@amd.com>`, sent to amd-gfx on
-  2026-09-24.
-- The 00/34 cover letter is a routine DC promotion and mentions
-  "improved self-refresh timing".
-- Patch 08 got no replies (the only replies in the thread are on 09/34).
-  There was no NAK and no stable nomination.
-- Lore has no messages citing the SHA, so I found no regression reports.
-  There is also no revert in origin/master.
-- The patch stands alone; nothing else in the series touches dcn314 Z8.
+**Step 2.3:** Record: [Hardware quirk / missing callback] [Mechanism:
+`amdgpu_soc15_read_bios_from_rom()` only calls
+`nbio.funcs->get_rom_offset` when non-NULL; otherwise `rom_offset = 0`.
+NBIO 6.3.2 never set the pointer. Sibling implementations in
+`nbio_v4_3.c` and `nbif_v6_3_1.c` return the register field with no +1.
+The +1 is specific to 6.3.2.]
 
-## Phase 5: Semantic analysis
+**Step 2.4:** Record: [Quality: obviously matches the existing hook; 16
+lines; no API or struct-layout change.] [Regression risk is limited to
+IP version 6.3.2, the only user of `nbio_v6_3_2_funcs`. A wrong +1 fails
+the `0x55 0xAA` / `" 761295520"` signature check and falls through,
+which is the same result as today’s offset 0. The “Temp W/A” comment is
+the only soft spot; mainline has not corrected it since v7.4-rc1.]
 
-- Data flow: `dcn3_14_soc` → `display_mode_vba.c` (soc into vba) →
-  `CalculateWatermarksAndDRAMSpeedChangeSupport` in vba_314 →
-  `get_wm_z8_stutter_exit` / `get_wm_z8_stutter_enter_exit` in
-  `dcn31_calculate_wm_and_dlg` (wired into dcn314 at
-  `dcn314_resource.c:1928`) → `hubbub31_program_stutter_watermarks`
-  programs `cstate_exit_z8_ns` and `cstate_enter_plus_exit_z8_ns`.
-- This runs on every mode set or validation on DCN314 hardware and is
-  reached through normal display use (atomic commits).
-- Z8 is used when `decide_zstate_support` allows it, for example a
-  single eDP with a long stutter period. That is the normal laptop idle
-  desktop case.
+## PHASE 3: GIT HISTORY
 
-## Phase 6: Local tree
+**Step 3.1:** Record: [Buggy omission came with `44101a4a415ab`
+(“drm/amdgpu: Add nbio v6_3_2 support”, 2026-04-24), which is in this
+tree. Headers with `regREGS_ROM_OFFSET_CTRL` arrived in `12ae518fd4f2b`
+the same day and are in this tree. The callback slot itself is
+`fb1d68351373` (2022-04-28).]
 
-- `git describe HEAD` gives v7.3.6. Lines 153-154 hold 268.0/393.0, the
-  exact pre-image.
-- `git apply --check` of 72870daa7420d passes cleanly.
-- Upstream it first appears in v7.4-rc1 (checked with `merge-base --is-
-  ancestor`). Mainline is at v7.4-rc4+ and there is no 7.4.y yet, so no
-  newer stable tree is missing it.
+**Step 3.2:** Record: No Fixes: tag. Not applicable. The introducing
+support commit is in this tree; the fix is not.
 
-## Phase 7: Subsystem
+**Step 3.3:** Record: File history in this tree is only `44101a4a415ab`
+and `9e09187b6b6aa` (doorbell ranges). On `origin/master`,
+`2a3a5b5b147a2` changes VCN doorbell `RANGE_SIZE` from 8 to 11 in
+`nbio_v6_3_2_vcn_doorbell_range()` and is not in 7.3.6. It does not
+overlap this diff. Not a numbered series. Standalone.
 
-The amdgpu display core is an important driver. DCN 3.1.4 is the display
-engine in AMD's mainstream mobile APUs, so many laptops use it (I didn't
-check exact SKUs in the tree). The area is under heavy active
-development.
+**Step 3.4:** Record: Le Ma is an active amdgpu author on this tree (GC
+12.1 / soc v1.0 work). Hawking Zhang reviewed. Alex Deucher committed it
+on 2026-08-25. Author date 2026-07-30.
 
-## Phase 8: Impact and risk
+**Step 3.5:** Record: No prerequisite commit. `get_rom_offset`,
+`REG_GET_FIELD`, `RREG32_SOC15`, and `REGS_ROM_OFFSET_CTRL` /
+`ROM_OFFSET` (mask `0x7F`) already exist here. The patch applies onto
+the current function table, which matches the pre-patch tail through
+`.init_registers`.
 
-- **Who is affected:** systems with DCN314 hardware.
-- **Trigger:** idle screen states where Z8 is allowed. That is frequent
-  on laptops, and no special privileges are needed.
-- **Failure mode if the old values are too low:** display underflow and
-  flicker on Z8 exit. That symptom is documented for this ASIC in
-  9749a42db74c3. Severity is MEDIUM; it's visible display corruption
-  with no crash or data loss.
-- **Risk:** very low. Two constants change, in the safe direction, and
-  only on DCN314. The worst case is slightly less time in Z8.
+## PHASE 4: MAILING LIST AND EXTERNAL RESEARCH
 
-## Phase 9: Synthesis
+**Step 4.1:** Record: `b4 dig -c 73a2a3b1722d` failed (lore returned a
+server error; direct lore fetch hit an Anubis challenge). Patchwork
+search did not return this patch. No lore URL. UNVERIFIED: review
+thread, series revisions, NAKs.
 
-**For:**
-- It's a hardware-measured correction of latencies that were too low.
-- The same parameter on this same ASIC caused flicker and underflow
-  before, and that fix went to stable.
-- It's 2 lines of data, reviewed by two DC leads, tested by AMD, applies
-  cleanly, and has no dependencies.
-- No regressions or reverts have been reported since it was merged.
+**Step 4.2:** Record: From the commit trailers only: reviewer Hawking
+Zhang, committer Alex Deucher. Original To/Cc list unverified because
+`b4 dig -w` could not reach lore.
 
-**Against:**
-- The commit names no user-visible symptom and no bug report.
-- It came from a large promotion series and nobody nominated it for
-  stable.
+**Step 4.3:** Record: No Reported-by and no Link. No bugzilla or syzbot
+report. Severity is from the code path, not a user report.
 
-**Unresolved:** whether any user has actually seen flicker that this
-fixes on 7.3.
+**Step 4.4:** Record: Subject has no “N/M”. Only this commit on that
+file by Le Ma. Standalone relative to `2a3a5b5b147a2`.
 
-**Stable rules:**
-1. Obviously correct and tested: PASS (Tested-by, two reviews).
-2. Real bug: PASS, but weakly. Watermarks set below the real hardware
-   latency are a known underflow mechanism on this ASIC, but this commit
-   has no specific report.
-3. Important: PASS, at MEDIUM (display underflow/flicker).
-4. Small: PASS (2 lines).
-5. No new features: PASS.
-6. Applies: PASS (clean).
+**Step 4.5:** Record: Stable-list search not completed (lore blocked).
+No stable discussion verified. The commit is in mainline: `git name-rev`
+reports `tags/v7.4-rc1~113^2~17^2~319`; v7.4-rc1 is 2026-11-01. `linux-
+next/master` and `origin/master` have no later change to this callback.
 
-**Exception category:** effectively a hardware timing fix, close to a
-quirk.
+## PHASE 5: CODE SEMANTIC ANALYSIS
 
-The bug isn't proven, but the change is tiny, carries almost no risk,
-and corrects values the hardware team says are too low. Values that were
-too low here have already caused visible problems on this ASIC. The
-benefit outweighs the risk.
+**Step 5.1:** Record: Added `nbio_v6_3_2_get_rom_offset`. Modified
+initializer `nbio_v6_3_2_funcs`.
 
-## Verification
+**Step 5.2:** Record: The new function is reached only through
+`adev->nbio.funcs->get_rom_offset` in
+`amdgpu_soc15_read_bios_from_rom()` (`amdgpu_bios.c`). Callers of that
+helper are the `read_bios_from_rom` ops in `soc_v1_0.c`, `soc15.c`,
+`soc21.c`, `soc24.c`, and `nv.c`. For this IP, discovery assigns
+`nbio_v6_3_2_funcs` only for `IP_VERSION(6, 3, 2)`, and GC 12.1.0 uses
+`soc_v1_0_asic_funcs`, which sets `.read_bios_from_rom =
+amdgpu_soc15_read_bios_from_rom`. Probe context: after the common IP
+block’s `early_init`, `amdgpu_get_bios()` → `amdgpu_get_bios_dgpu()` →
+`amdgpu_read_bios_from_rom()`.
 
-- [Phase 1] Read the full message of upstream 72870daa7420d. The tags
-  are as listed above; there is no Reported-by, Link or Fixes.
-- [Phase 2] Diff: 2 constant changes in `dcn3_14_soc`. Use traced at
-  `display_mode_vba.c:341-342` and `display_mode_vba_314.c:6074-6075`.
-- [Phase 2] `dcn31_fpu.c:513-531`: the Z8 watermarks are computed from
-  DML and raised to the minimum residency when the stutter period is
-  short. `dcn31_hubbub.c:406-435` programs them.
-- [Phase 3] `git log -G` on dcn314 found fa24e116f1ce3, 9b0f51e8449f6
-  and 9749a42db74c3. 9749a42db74c3 has Cc: stable and cites "flickering
-  and OTC underflow".
-- [Phase 3] stable/linux-6.1.y has all three. The first two came in only
-  as Stable-dep-of the flicker fix (v6.1.29).
-- [Phase 3] `git log v7.3..origin/master` on the dcn314 paths shows no
-  related z8 prerequisite. c3abe2366e5e9 only touches DML2.1 files.
-- [Phase 4] `b4 dig` failed (lore server error). `lei q` on the body
-  found the [PATCH 08/34] submission dated 2026-09-24. The thread fetch
-  shows no replies to 08/34, and I read the cover letter.
-- [Phase 4] `lei q '"72870daa7420"'` returned 0 matches (no regression
-  reports or revert threads). No revert in origin/master.
-- [Phase 5] `dcn314_resource.c:1928` uses `dcn31_calculate_wm_and_dlg`.
-  `decide_zstate_support` (`dcn20_fpu.c:1060`) gates Z8 for single-eDP.
-- [Phase 6] `git describe HEAD` = v7.3.6. Pre-image present at lines
-  153-154. `git apply --check` is clean. `merge-base` shows the commit
-  is in v7.4-rc1 and not in HEAD.
-- UNVERIFIED: that real users of 7.3.y see flicker or underflow with the
-  268/393 values. The commit gives no symptom.
-- UNVERIFIED: the size of any power cost from the higher Z8 watermarks.
+**Step 5.3:** Record: Callees are `RREG32_SOC15` and `REG_GET_FIELD`.
+The consumer shifts the result by 17 and writes it to the SMUIO ROM
+index register. SMUIO 14.0.2 and 15.0.8 in this tree both provide
+`get_rom_index_offset` / `get_rom_data_offset`. The function returns
+false immediately for `AMD_IS_APU`, so the callback is a dGPU path.
+
+**Step 5.4:** Record: Reachable on device probe for a non-APU with NBIO
+6.3.2, after ATRM, VFCT, VRAM BAR, platform ROM, and PCI ROM BAR have
+failed. Not a direct unprivileged syscall. If every source fails,
+`amdgpu_get_bios()` returns false and init returns `-EINVAL` unless
+`AMDGPU_VBIOS_OPTIONAL` is set. `amdgpu_device_get_vbios_flags()` sets
+skip/optional only when `aid_mask` is non-zero and the device is an APU
+or in passthrough. A normal dGPU requires a VBIOS image.
+
+**Step 5.5:** Record: Same register read exists in
+`nbio_v4_3_get_rom_offset` and `nbif_v6_3_1_get_rom_offset`, without the
++1. No other NBIO 6.3.2 copy of this bug.
+
+## PHASE 6: THIS TREE
+
+**Step 6.1:** Record: Yes. `drivers/gpu/drm/amd/amdgpu/nbio_v6_3_2.c` is
+present. `nbio_v6_3_2_funcs` has no `.get_rom_offset`.
+`amdgpu_discovery.c` selects that table for `IP_VERSION(6, 3, 2)`. The
+bug has been in-tree since the April 2026 enablement, which is inside
+7.3 (released 2026-10-18). `git merge-base --is-ancestor 73a2a3b1722d
+HEAD` is false. `git describe HEAD` is `v7.3.6`.
+
+**Step 6.2:** Record: Clean apply. Both hunk contexts match the current
+file. The missing doorbell-size commit touches a different function.
+
+**Step 6.3:** Record: `git log --grep` / `-S` on this file in HEAD found
+no earlier `get_rom_offset` fix.
+
+## PHASE 7: SUBSYSTEM
+
+**Step 7.1:** Record: [DRM amdgpu, NBIO for a specific ASIC] [IMPORTANT
+for owners of that GPU; peripheral for everyone else].
+
+**Step 7.2:** Record: soc v1.0 / GC 12.1 and NBIO 6.3.2 are actively
+landing (support from Dec 2025, NBIO block April 2026, this fix in the
+7.4 merge window). The hole is in support this tree already ships.
+
+## PHASE 8: IMPACT AND RISK
+
+**Step 8.1:** Record: Driver-specific. Only `IP_VERSION(6, 3, 2)`
+discrete GPUs. Other ASICs keep their own NBIO ops.
+
+**Step 8.2:** Record: Trigger is probe when VBIOS must come from SPI
+ROM. Earlier sources can hide it. An unprivileged user does not invoke
+it directly; loading the driver on that hardware does. Timing-
+independent.
+
+**Step 8.3:** Record: [Failure: SPI read at index 0 fails the ATOM
+signature, that source is skipped, and if nothing else supplies a VBIOS
+the device init fails with `-EINVAL`.] [Severity: HIGH for that GPU
+(does not initialize). Not a panic, data corruption, or security bug.]
+
+**Step 8.4:** Record: [Benefit: high for NBIO 6.3.2 dGPUs that need SPI
+VBIOS; none for other hardware.] [Risk: very low, 16 lines, one ops
+table, signature check limits a bad offset.] [Favorable.]
+
+## PHASE 9: SYNTHESIS
+
+**Step 9.1:** For: real init failure on hardware this tree already
+claims to support; hardware off-by-one workaround; same pattern as older
+NBIO blocks; maintainer-committed; in mainline since v7.4-rc1 with no
+fixup; registers, callback slot, and caller already here; clean apply;
+no new API. Against: no user report; SPI ROM is a late fallback; comment
+says “Temp W/A”; new ASIC rather than a regression in old code; mailing-
+list thread not retrieved. Unresolved: lore discussion; which SMUIO
+version the shipping NBIO 6.3.2 board reports (14.0.2 and 15.0.8 in this
+tree do implement the ROM index/data accessors the caller requires).
+
+**Step 9.2:**
+1. Obviously correct and tested? PASS — same hook as v4.3 / nbif 6.3.1,
+   reviewed and committed by the amdgpu maintainers, unchanged through
+   v7.4-rc1. No separate Tested-by.
+2. Fixes a real bug that affects users? PASS — wrong SPI index, VBIOS
+   signature miss, probe can return `-EINVAL`.
+3. Important? PASS — hardware quirk and failed device init. Severity
+   HIGH for that GPU, not universal.
+4. Small and contained? PASS — +16 lines, one file.
+5. No new features or APIs? PASS — fills an existing function pointer.
+   The +1 is a silicon workaround, which stable rules allow.
+6. Applies to this tree? PASS — code and symbols are present; contexts
+   match.
+
+**Step 9.3:** Record: Hardware quirk/workaround for NBIO 6.3.2 ROM
+offset, on a driver block already in this tree. Not a new driver, device
+ID, DT change, or build fix.
+
+**Step 9.4:** Backport it. Users of 7.3.6 with NBIO 6.3.2 already run
+this driver. SPI ROM fetch is wired through `soc_v1_0` and currently
+forces offset 0, so the image the register is meant to locate is never
+read. The fix is the existing callback plus the documented +1, does not
+touch other ASICs, and does not need the unrelated doorbell-size commit.
+
+Verification:
+- [Phase 1] `git show 73a2a3b1722d`: subject, body, SOB Le Ma, Reviewed-
+  by Hawking Zhang, SOB Alex Deucher; no Fixes/Reported-by/Link/Cc
+  stable
+- [Phase 2] Diff is +16 in `nbio_v6_3_2.c`: new
+  `nbio_v6_3_2_get_rom_offset()` reads `regREGS_ROM_OFFSET_CTRL`, adds
+  1, and is stored in `nbio_v6_3_2_funcs`
+- [Phase 2] `amdgpu_bios.c` 624–630: NULL callback forces `rom_offset =
+  0`; non-NULL value is shifted by 17
+- [Phase 2] Signature gate is `0x55 0xAA` plus `" 761295520"` at offset
+  0x30 (`amdgpu_bios.c`)
+- [Phase 3] `44101a4a415ab` and `9e09187b6b6aa` are the only commits to
+  this file on HEAD; both are ancestors of HEAD
+- [Phase 3] `fb1d68351373` added the `get_rom_offset` member
+  (2022-04-28)
+- [Phase 3] `2a3a5b5b147a2` is not an ancestor of HEAD and only changes
+  VCN doorbell size 8→11
+- [Phase 3] `git merge-base --is-ancestor 73a2a3b1722d HEAD` exit 1;
+  ancestor of `origin/master` exit 0
+- [Phase 4] `b4 dig -c 73a2a3b1722d` failed: lore server error.
+  UNVERIFIED: mailing-list thread
+- [Phase 4] `git name-rev`: `tags/v7.4-rc1~113^2~17^2~319`; v7.4-rc1
+  dated 2026-11-01; no follow-up on the file in `origin/master` or
+  `linux-next/master`
+- [Phase 5] Grep: only caller is `amdgpu_soc15_read_bios_from_rom`; APU
+  returns false before the callback; dGPU order ends at SPI ROM then
+  disabled ROM BAR
+- [Phase 5] `soc_v1_0_asic_funcs.read_bios_from_rom` is set; discovery
+  uses `nbio_v6_3_2_funcs` only for IP 6.3.2
+- [Phase 5] `amdgpu_device.c`: failed `amdgpu_get_bios()` returns
+  `-EINVAL` unless VBIOS is optional
+- [Phase 6] `git describe HEAD` = v7.3.6; Makefile
+  VERSION/PATCHLEVEL/SUBLEVEL = 7.3.6; `get_rom_offset` absent from
+  `nbio_v6_3_2_funcs`; `regREGS_ROM_OFFSET_CTRL` is `0xcc23` and
+  `ROM_OFFSET` mask is `0x7F` in the 6.3.2 headers
+- [Phase 6] Current funcs-table tail matches the patch context through
+  `.init_registers`
+- [Phase 8] Failure mode verified in code as signature failure then
+  `-EINVAL`, not a panic
+- UNVERIFIED: lore discussion and the exact SMUIO IP version paired with
+  NBIO 6.3.2 on hardware; 14.0.2 and 15.0.8 in this tree do provide the
+  ROM index/data ops
 
 **YES**
 
- drivers/gpu/drm/amd/display/dc/dml/dcn314/dcn314_fpu.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/nbio_v6_3_2.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-diff --git a/drivers/gpu/drm/amd/display/dc/dml/dcn314/dcn314_fpu.c b/drivers/gpu/drm/amd/display/dc/dml/dcn314/dcn314_fpu.c
-index 2f9ae79da7311..1854137d5b9e8 100644
---- a/drivers/gpu/drm/amd/display/dc/dml/dcn314/dcn314_fpu.c
-+++ b/drivers/gpu/drm/amd/display/dc/dml/dcn314/dcn314_fpu.c
-@@ -150,8 +150,8 @@ static struct _vcs_dpi_soc_bounding_box_st dcn3_14_soc = {
- 	.num_states = 5,
- 	.sr_exit_time_us = 16.5,
- 	.sr_enter_plus_exit_time_us = 18.5,
--	.sr_exit_z8_time_us = 268.0,
--	.sr_enter_plus_exit_z8_time_us = 393.0,
-+	.sr_exit_z8_time_us = 390.0,
-+	.sr_enter_plus_exit_z8_time_us = 601.0,
- 	.writeback_latency_us = 12.0,
- 	.dram_channel_width_bytes = 4,
- 	.round_trip_ping_latency_dcfclk_cycles = 106,
+diff --git a/drivers/gpu/drm/amd/amdgpu/nbio_v6_3_2.c b/drivers/gpu/drm/amd/amdgpu/nbio_v6_3_2.c
+index 5e8f466f23ad3..61682df53fef4 100644
+--- a/drivers/gpu/drm/amd/amdgpu/nbio_v6_3_2.c
++++ b/drivers/gpu/drm/amd/amdgpu/nbio_v6_3_2.c
+@@ -83,6 +83,21 @@ static u32 nbio_v6_3_2_get_memsize(struct amdgpu_device *adev)
+ 	return RREG32_SOC15(NBIO, 0, regRCC_DEV0_EPF0_RCC_CONFIG_MEMSIZE);
+ }
+ 
++static u32 nbio_v6_3_2_get_rom_offset(struct amdgpu_device *adev)
++{
++	u32 data, rom_offset;
++
++	data = RREG32_SOC15(NBIO, 0, regREGS_ROM_OFFSET_CTRL);
++	rom_offset = REG_GET_FIELD(data, REGS_ROM_OFFSET_CTRL, ROM_OFFSET);
++
++	/* Temp W/A for nbio v6.3.2. Retrieving rom_offset as 1 but vbios
++	 * image is actually located from offset 2
++	 */
++	rom_offset += 1;
++
++	return rom_offset;
++}
++
+ static void nbio_v6_3_2_enable_doorbell_aperture(struct amdgpu_device *adev,
+ 						 bool enable)
+ {
+@@ -366,4 +381,5 @@ const struct amdgpu_nbio_funcs nbio_v6_3_2_funcs = {
+ 	.sdma_doorbell_range = nbio_v6_3_2_sdma_doorbell_range,
+ 	.vcn_doorbell_range = nbio_v6_3_2_vcn_doorbell_range,
+ 	.init_registers = nbio_v6_3_2_init_registers,
++	.get_rom_offset = nbio_v6_3_2_get_rom_offset,
+ };
 -- 
 2.53.0
 
