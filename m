@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51E1460CD55E
-	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:45:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED73A61860A1
+	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:46:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jwg8AlPn
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PMK5XPp7
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id E3F3B10F936;
-	Mon, 21 Dec 2026 17:45:29 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8616C10F940;
+	Mon, 21 Dec 2026 17:45:56 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 9375810F936;
- Mon, 21 Dec 2026 17:45:24 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E858010F940;
+ Mon, 21 Dec 2026 17:45:50 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 79D2C40DDD;
- Mon, 21 Dec 2026 17:45:24 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13DBE1F008B4;
- Mon, 21 Dec 2026 17:45:22 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id CC9C64113E;
+ Mon, 21 Dec 2026 17:45:50 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D8921F000E4;
+ Mon, 21 Dec 2026 17:45:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797875124;
- bh=/GAgYWdyPQE1Sr2XYEPcvb5Bqzw1zbWOnFopUEhxr/Q=;
+ s=k20260515; t=1797875150;
+ bh=ZWQpJd11cObMWnw8gzoMH0p7Wlrr3m7rj2WXSzSr3+M=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=jwg8AlPnVZC1V+UkEhzZG+Qbw2JrhNHFgsPDD45hfJB9yQV1py6KVO6ic8QHeu6vf
- 1j4Xh0ZhCMd+xHrFe8ULD4yYDhGXX+Mkoa5R37/Zy4A9O3jemTqRTTAxiWe9Q33Jz5
- NUU+g14qt7jfVqRWPL5YIDvEht+SoSKWwzyf9MDloQX95x+L6WFmryxrpvXbDh3t8b
- n8rEOlApano0QIxTzUyg0Ay3KC/KolNfEaMhovfxOrwPYYyICQ8EWD/qajXcuc35om
- J4lLAbk//JkMlm5Eg4Xl69M31mhe8K2P/FoO7uLNexgum+iAuDrmssDi73aKD4A8Z+
- AVJ9tOJKAa98w==
+ b=PMK5XPp7hGWUTzLLWhtc2ppgFTKkGq2ttl2qYGdHpn9jCegdDujF8WvSXSAhSOgRj
+ /0Wm+/3tG5BN9aerz9n8qRGz55czGl8qITxtst3OkMOg2/xy5bOAgofpiJnGJ4LCL1
+ r5kvMQpfZ26LPsC6Z1FssLo6Ki+1cWnbFIPZ9nV4YevzdIxZsw8bMAi5H0IN7G7nVc
+ c5pBYn2S8wor+Sj4yjGr2jsJUqEJSfQt/aMMrHzh56qe3/mcTHrY97y6ZVdxu9jLJC
+ r9P/oxbeUu8+HQ+jGxRJiGxWrvA71ktmk9U2mki7B2tC/2RcEsTDQzFp+L7JxQpSNO
+ b8LzakslRBHpg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: YuBiao Wang <YuBiao.Wang@amd.com>, Lijo Lazar <lijo.lazar@amd.com>,
+Cc: Xiang Liu <xiang.liu@amd.com>, Hawking Zhang <Hawking.Zhang@amd.com>,
  Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
  christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
  daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amdgpu: fix the unit of the SR-IOV IP
- discovery size check
-Date: Mon, 21 Dec 2026 12:06:10 -0500
-Message-ID: <20261221171316.1184659-1055-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amd/ras: tell KFD the reset came from an ECC
+ error
+Date: Mon, 21 Dec 2026 12:06:24 -0500
+Message-ID: <20261221171316.1184659-1069-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -66,330 +66,377 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: YuBiao Wang <YuBiao.Wang@amd.com>
+From: Xiang Liu <xiang.liu@amd.com>
 
-[ Upstream commit 2ff39b798b8c300ddaabb9d957b5852b2a3c940b ]
+[ Upstream commit 61ed5cff46f4d6a3aa396f682b8284265e054a3c ]
 
-ip_discovery_size_in_kb is in KB but was compared against
-DISCOVERY_TMR_SIZE, a byte count, so the check never fired.
+kfd_signal_reset_event() picks between KFD_HW_EXCEPTION_ECC and
+KFD_HW_EXCEPTION_GPU_HANG from the SRAM ECC flag, and only delivers the
+memory exception event for the former. Nothing raises that flag on the
+RAS module paths, so a reset caused by an uncorrectable or a consumed
+poison error is reported to every process on the device as a plain hang
+and the runtime carries on instead of tearing the workload down.
 
-Compare both sides in KB against a new 16KB SR-IOV bound, since 10KB does
-not cover new ASICs which need 0x2840, and drop the duplicate check below.
+Raise it the way the per IP callbacks used to.
 
-Signed-off-by: YuBiao Wang <YuBiao.Wang@amd.com>
-Reviewed-by: Lijo Lazar <lijo.lazar@amd.com>
+Signed-off-by: Xiang Liu <xiang.liu@amd.com>
+Reviewed-by: Hawking Zhang <Hawking.Zhang@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `2ff39b798b8c` to the checked-out Linux v7.3.6 tree
-(`1a0388846138`).** Its AMDGPU virtual-function driver accepts a host-
-reported IP discovery size of up to **10 MiB** and uses that size for
-allocation and device-memory reads. The patch enforces the intended **16
-KiB** limit before either operation. Both files merge cleanly with a
-three-way merge, the patched driver object compiles, and the size check
-passed boundary testing.
+The v7.3.6 tree still reports unified-RAS uncorrectable and poison
+resets to KFD as ordinary GPU hangs. This three-line fix restores the
+ECC classification the older per-IP callbacks already used, and it
+applies cleanly here.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `drm/amdgpu`, verb `fix`. The stated intent is
-to correct the units of the SR-IOV IP discovery size check. |
-| 1.2 Tags | `Signed-off-by: YuBiao Wang <YuBiao.Wang@amd.com>`,
-`Reviewed-by: Lijo Lazar <lijo.lazar@amd.com>`, `Signed-off-by: Alex
-Deucher <alexander.deucher@amd.com>`. These are all the trailers. |
-| 1.3 Body | The driver compares a size in KiB with a constant expressed
-in bytes. The author reports that newer ASICs need `0x2840` bytes, or
-10,304 bytes, which requires 11 whole KiB. The message gives no kernel
-version, crash trace, or field failure. Its phrase “never fired” applies
-to realistic discovery sizes. The old code does reject zero and values
-above 10,240 KiB. |
-| 1.4 Hidden fix | The subject and body explicitly identify a validation
-bug. Removing the duplicate check is secondary. |
+**Step 1.1:** Record: [drm/amd/ras] [tell] [raise KFD’s SRAM ECC flag on
+unified-RAS resets so the reset is reported as an ECC exception rather
+than a GPU hang].
 
-### Phase 2 — Diff and correctness
+**Step 1.2:** Record: No Fixes: tag (expected for this review). No
+Reported-by, Tested-by, Link, or Cc: stable. Reviewed-by: Hawking Zhang
+<Hawking.Zhang@amd.com>. Signed-off-by: Xiang Liu <xiang.liu@amd.com>
+and Alex Deucher <alexander.deucher@amd.com>. Sasha Levin’s sign-off is
+ignored as pipeline metadata. The mailing-list copy is `[PATCH 1/2]`.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `amdgpu_discovery.h` gains one line. `amdgpu_virt.c`
-gains two and loses nine. Total `+3/−9`, confined to one driver and one
-function, `amdgpu_virt_init_critical_region()`. |
-| 2.2 Hunks | The header defines a 16 KiB SR-IOV limit. The first C hunk
-converts that limit to KiB before comparing it with the header field,
-accepting `1..16` in place of `1..10240`. The second C hunk removes the
-later comparison against the copied value. Rejection uses the existing
-`-EINVAL` cleanup path. |
-| 2.3 Mechanism | This is a unit mismatch in an upper-bound check. In
-the local discovery path, the accepted value is shifted left by 10,
-passed to `kzalloc()`, and used as the read length when discovery comes
-from device memory. [Size conversion and allocation](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c:326) · [Memory
-read](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c:396) |
-| 2.4 Quality | Removing the duplicate is sound. The driver clears the
-table first and assigns the IP discovery size only after the first check
-passes. An absent entry therefore has size zero, which the removed
-upper-bound check also allowed. The principal compatibility risk is a
-legitimate host table above 16 KiB. The size documented by the author
-fits. |
+**Step 1.3:** Record: `kfd_signal_reset_event()` chooses
+`KFD_HW_EXCEPTION_ECC` or `KFD_HW_EXCEPTION_GPU_HANG` from
+`sram_ecc_flag` and delivers the memory-exception event only for ECC.
+Unified RAS never sets that flag, so an uncorrectable or consumed-poison
+reset is announced to every process on the device as a hang, and the
+runtime keeps the workload running. The fix sets the flag the way the
+per-IP callbacks already do. No stack trace and no version range in the
+message.
 
-### Phase 3 — Git history
+**Step 1.4:** Record: This is an explicit correctness fix, not a
+disguised cleanup. The subject and body both describe a wrong userspace
+event and the missing flag that causes it.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `07009df6494d` introduced the first comparison with SR-IOV
-critical regions v2. `b4a8fcc7826a` added the duplicate and the dynamic
-discovery path. Both are ancestors of local `HEAD`. Release ancestry
-places their first mainline release at **v6.19**. |
-| 3.2 Fixes target | The candidate has no `Fixes:` trailer. I inspected
-both blame-identified commits. An intervening fix, `00dc2ff51978`, made
-the **init-header** VRAM range check overflow-safe. The IP discovery
-entry retained its incorrect limit. |
-| 3.3 File history | `4fce3dfab54d` removed a dead negative-offset check
-in the same function. The upstream-side `b34364d35997` added a VRAM-size
-register fallback. Neither changes the discovery-size comparison or
-supplies a dependency for this patch. |
-| 3.4 Author | YuBiao Wang is a recurring AMDGPU SR-IOV contributor.
-Local examples include `39c21b811123` and `db5dcd476eb0`. Lijo Lazar,
-the reviewer, authored the earlier discovery-size increase
-`558fcb7d1157`. Alex Deucher, who signed off the candidate, is a listed
-AMDGPU maintainer. [MAINTAINERS](/home/sasha/linux-
-cve/MAINTAINERS:22684) |
-| 3.5 Dependencies | The candidate introduces its only new symbol. The
-local tree already has the v2 parser, size field, and consumer. The
-change can be backported on its own. |
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing-list evidence
+**Step 2.1:** Record:
+`drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_process.c` (+1),
+`drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_sys.c` (+2). Functions:
+`amdgpu_ras_process_handle_unexpected_interrupt()`,
+`amdgpu_ras_sys_poison_consumption_event()`. Scope: two-file, three-line
+surgical fix.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` encountered archive server
-errors. The amd-gfx mirror yielded the September 24 standalone `[PATCH]`
-and the author's September 29 follow-up. The submitted and committed
-diffs have the same stable patch ID. The follow-up was a ping quoting
-Lijo Lazar's review. I found no revised diff, objection, or stable
-nomination in that thread. [Original submission](https://www.mail-
-archive.com/amd-gfx@lists.freedesktop.org/msg152058.html) · [Review
-thread](https://lore-kernel.gnuweeb.org/amd-
-gfx/20260929025646.3899495-1-YuBiao.Wang@amd.com/T/) |
-| 4.2 Recipients | The raw submission was addressed to `amd-
-gfx@lists.freedesktop.org`, with Alex Deucher, Hawking Zhang, and Lijo
-Lazar copied. The committed trailer records Lazar's review. [Original
-message headers](https://lore-kernel.gnuweeb.org/amd-
-gfx/20260924070131.2150481-1-YuBiao.Wang@amd.com/raw) |
-| 4.3 Bug report | There is no `Reported-by:` or `Link:` trailer. The
-thread gives the author's ASIC size requirement. I found no independent
-incident report, affected-user count, or hardware test result. |
-| 4.4 Series | The submission is unnumbered. The subject and
-author/field searches found the patch and its follow-up, with no
-companion patch identified. |
-| 4.5 Stable discussion | Searches of the stable-list mirror for the
-subject phrase and `ip_discovery_size_in_kb` returned no matches. |
+**Step 2.2:** Record:
+- Unexpected-interrupt path: before, it marked the device fatal and
+  requested a mode-1 reset with the ECC flag still clear. After, it
+  increments the SRAM ECC flag first, then marks fatal and resets.
+- Poison-consumption notifier: before, it only invoked an optional PASID
+  callback. After, it sets the same flag before that callback, so a
+  following `RAS_EVENT_ID__RESET_GPU` is classified as ECC.
 
-### Phase 5 — Code semantics and reachability
+**Step 2.3:** Record: [logic / userspace-event correctness] The reset-
+cause bit consumed by KFD was never raised on the unified RAS paths. The
+fix calls the existing `kgd2kfd_set_sram_ecc_flag()` helper, which is a
+NULL-checked `atomic_inc` of `nodes[0]->sram_ecc_flag`. No new API,
+lock, or data structure.
 
-| Step | Record: |
-|---|---|
-| 5.1 Function | `amdgpu_virt_init_critical_region()` is the sole
-modified function. [Local implementation](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1018) |
-| 5.2 Caller | Its single direct caller is
-`amdgpu_device_ip_early_init()`, inside the `amdgpu_sriov_vf(adev)`
-branch. The caller propagates the error. [VF early
-initialization](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c:2001) |
-| 5.3 Callees | The function allocates and reads the init header, checks
-its signature and checksum, validates the entries, then calls
-`amdgpu_ttm_init_vram_resv()` and enables dynamic critical regions.
-Rejected entries exit through `kfree(init_data_hdr)` before enablement.
-|
-| 5.4 Call chain | `amdgpu_pci_probe()` → `amdgpu_driver_load_kms()` →
-`amdgpu_device_init()` → `amdgpu_device_ip_early_init()` →
-`amdgpu_virt_init_critical_region()`. The PF mailbox provides the v2
-header location. This establishes reachability during guest PCI probe. I
-found no direct unprivileged userspace path for supplying the size. [PCI
-probe](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c:2452) · [Mailbox
-handling](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/mxgpu_nv.c:238) |
-| 5.5 Similar checks | The two affected comparisons were the matching
-uses of `DISCOVERY_TMR_SIZE` against KiB fields in AMDGPU. The nearby
-firmware-file check compares its byte length with the discovery buffer's
-byte capacity. [Firmware check](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c:435) |
+**Step 2.4:** Record: The change matches the existing GFX, SDMA, and UMC
+callbacks (`amdgpu_gfx_process_ras_data_cb`,
+`amdgpu_sdma_process_ras_data_cb`, `amdgpu_umc_do_page_retirement`).
+`kgd2kfd_set_sram_ecc_flag()` is already declared in `amdgpu_amdkfd.h`,
+which `amdgpu.h` includes, and both files include `amdgpu.h`. A stub
+exists when `CONFIG_HSA_AMD` is off. Regression risk is low: the flag is
+the same sticky counter the old paths already set, and
+`kgd2kfd_post_reset()` clears it after reset.
 
-### Phase 6 — Applicability to the checkout
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 6.1 Bug present | `git describe HEAD` returned `v7.3.6`, consistent
-with the Makefile. Both faulty comparisons are present at local lines
-1080 and 1155. [First comparison](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1080) ·
-[Duplicate](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1155) |
-| 6.2 Backport adjustment | Plain `git apply --check` accepted both C
-hunks and failed on the header because its upstream context includes
-`#include "discovery.h"`. Reduced-context application passed. A three-
-way merge succeeded for both files and added exactly one definition to
-the local header. The merged `amdgpu_virt.o` compiled. |
-| 6.3 Related fixes | Local path history and direct source inspection
-confirm that the earlier header-overflow fix left both IP discovery
-comparisons in place. I found no equivalent 16 KiB guard on this path. |
+**Step 3.1:** Record: `git blame` attributes both functions to their
+introduction, with the ECC flag never added afterward.
+`amdgpu_ras_process_handle_unexpected_interrupt()` comes from
+`e221ac6f42716` (“drm/amd/ras: Amdgpu preprocesses ras interrupts”,
+committed 2025-10-13). `amdgpu_ras_sys_poison_consumption_event()` comes
+from `ffdab7f4e5707` (“drm/amd/ras: Add amdgpu ras system functions”,
+same day). Both are ancestors of HEAD. The ECC-vs-hang split in
+`kfd_signal_reset_event()` is the long-standing KFD contract
+(`KFD_HW_EXCEPTION_ECC` / `KFD_HW_EXCEPTION_GPU_HANG` in
+`include/uapi/linux/kfd_ioctl.h`).
 
-### Phase 7 — Subsystem context
+**Step 3.2:** Record: No Fixes: tag. The missing flag is original to
+those two October 2025 commits, not a later regression.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT**, with impact confined to the AMDGPU
-virtual-function initialization path. `amdgpu_virt.o` is part of the
-AMDGPU driver. |
-| 7.2 Activity | The most recent 20 local AMDGPU commits include fixes
-to VM handling, user queues, power management, and initialization
-failures. The driver is actively maintained. |
+**Step 3.3:** Record: Recent history on these files is other RAS work
+(SR-IOV poison forwarding, suspend-before-reset, fatal-error handling).
+None of it sets `sram_ecc_flag`. Standalone relative to those commits.
+It was submitted as patch 1/2; patch 2 is a separate hive `-EBUSY`
+follow-up and is not required for this change to be correct.
 
-### Phase 8 — Impact and risk
+**Step 3.4:** Record: Xiang Liu already has a series of RAS fixes in
+this tree (CPER, EEPROM, UMC address-allocation leaks). Hawking Zhang
+reviewed the series. Alex Deucher’s sign-off is in the supplied commit
+message; that commit object is not in this checkout, so the maintainer
+apply is not re-verified from local git.
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Guests using AMDGPU on an SR-IOV virtual function
-with the v2 dynamic critical-region protocol. |
-| 8.2 Trigger | During VF initialization, a host-provided header passes
-the preceding validation, marks the IP discovery entry valid, and
-advertises a size from 17 through 10,240 KiB. Trigger frequency in
-deployed systems is unverified. |
-| 8.3 Severity | **MEDIUM.** The verified consequence is an oversized
-allocation request and, if allocation succeeds on the device-memory
-path, an oversized discovery read. Allocation failure returns `-ENOMEM`
-from discovery setup and can prevent VF initialization. I found no
-evidence of a panic, corruption, or privilege escalation. |
-| 8.4 Trade-off | The benefit is a reliable bound before allocation and
-I/O. Regression risk is low given the narrow path, the retained error
-handling, and the documented 10,304-byte table fitting the limit. A
-complete inventory of host table sizes is unavailable. |
+**Step 3.5:** Record: No prerequisite commit.
+`kgd2kfd_set_sram_ecc_flag()`, `adev->kfd.dev`, and both call sites
+exist. The change can be applied by itself.
 
-### Phase 9 — Synthesis
+## Phase 4: Mailing list and external research
 
-**9.1 Record:** The local bug, downstream use of the size, matching
-reviewed patch, clean three-way merge, object build, and boundary tests
-support backporting. The qualifications are the header context mismatch,
-limited hardware coverage, and absence of a verified field incident.
+**Step 4.1:** Record: The commit is not in this tree, so `b4 dig -c
+<sha>` could not be run. `https://lore.kernel.org/amd-
+gfx/?q=tell+KFD+the+reset+came+from+an+ECC+error` returned 403. A web
+copy of the amd-gfx thread (24 Aug 2026) shows `[PATCH 1/2]` with this
+exact diff, then `[PATCH 2/2]` for the XGMI hive race, then Hawking
+Zhang: “Series is Reviewed-by: Hawking Zhang”. No NAK and no stable
+nomination in that thread. No newer revision of patch 1/2 is shown.
 
-**9.2 Record:**
+**Step 4.2:** Record: Recipients on the submission were Hawking Zhang,
+Tao Zhou, Stanley Yang, and Thomas Chai (AMD RAS). Hawking reviewed the
+series.
 
-| Stable criterion | Result |
-|---|---|
-| Obviously correct and tested | **PASS** — reviewed, compiled, and
-tested across the old and new boundaries. Hardware validation remains
-unverified. |
-| Fixes a real user-affecting bug | **PASS** — the VF probe path
-consumes the incorrectly bounded size. |
-| Important issue | **PASS** — medium-severity driver reliability issue
-affecting allocation and device I/O during initialization. |
-| Small and contained | **PASS** — `+3/−9`, one driver, one function. |
-| No new feature or API | **PASS** — one internal constant and a
-corrected comparison. |
-| Applies to this tree | **PASS** — both files merged cleanly using the
-upstream parent as the three-way base. |
+**Step 4.3:** Record: No bugzilla or syzbot report. The failure mode is
+described by the author and matches the code: KFD reset events stay
+`KFD_HW_EXCEPTION_GPU_HANG`, and the memory-exception event is skipped.
 
-**9.3 Record:** No exception is needed. This qualifies as a driver
-correctness fix.
+**Step 4.4:** Record: Patch 2/2 changes
+`amdgpu_ras_sys_detect_fatal_event()`. Today that function returns
+immediately when `amdgpu_ras_global_ras_isr()` returns non-zero.
+`amdgpu_ras_in_intr` is a single global atomic, so on an XGMI hive only
+the winner reaches `amdgpu_ras_process_handle_unexpected_interrupt()`.
+Patch 2 records the ECC flag on the losers. Patch 1 does not depend on
+it. Single-GPU fatal resets and poison-consumption resets are fixed by
+patch 1 alone; hive siblings stay mislabeled until patch 2.
 
-**9.4 Record:** Backport the candidate to v7.3.6 using the verified
-three-way merge.
+**Step 4.5:** Record: No stable-list discussion found. Lore stable
+search was not useful; the amd-gfx thread does not say the patch was
+rejected for stable.
 
-### Verification
+## Phase 5: Code semantic analysis
 
-- **Phase 1:** Located the exact subject in path-limited upstream
-  history. `git show` verified the commit body, author, reviewer, and
-  both sign-offs.
-- **Phase 2:** Read all three hunks, checked `--numstat`, the `uint32_t`
-  header field, table initialization, size conversion, allocation, and
-  read sites. Confirmed `0x2840` is 10,304 bytes.
-- **Phase 3:** Used line-limited `git blame` on both files, inspected
-  the introducing and intervening commits, and ran path-limited file,
-  author, and function-history searches. `git merge-base --is-ancestor`
-  verified both introductions in `HEAD` and established the v6.19
-  release boundary.
-- **Phase 4:** `b4 dig -c`, `-a`, and `-w` could not retrieve results.
-  Direct archive queries, the mirror's raw headers, and the two-message
-  thread supplied the submission and recipients. `git patch-id --stable`
-  returned `8d898db4f752a04b77ed7003fe0d2d3bf619ca77` for both the email
-  and commit. The stable-list mirror returned no results for either
-  query.
-- **Phase 5:** Semcode was unavailable. `git grep`, `rg`, and source
-  reads verified the caller chain, VF and protocol gates, PF mailbox
-  input, error propagation, discovery allocation, and memory-read
-  length.
-- **Phase 6:** Checked `git describe HEAD`, the Makefile, recent file
-  history, and the relevant working files against `HEAD`. Ran plain and
-  reduced-context apply checks, then merged each file independently with
-  `git merge-file`. All checks completed.
-- **Phase 7:** Read `MAINTAINERS`, AMDGPU Kconfig and Makefiles, and the
-  20 most recent path-limited AMDGPU commits.
-- **Phase 8:** Compiled the predicates extracted from the original and
-  merged C source. All **10,243** tested inputs passed, covering
-  `0..10241` KiB and `UINT32_MAX`. Built the merged `amdgpu_virt.o` with
-  Kbuild in isolation and verified its dependency on the merged header.
-  The first build lacked the AMD RAS include path and succeeded after
-  using the driver's RAS Makefile.
-- **Phase 9:** Compared the results with the [local stable kernel
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:9). The scope of testing was the changed object and size
-  predicate. A full driver build, an SR-IOV hardware run, field
-  incidence, and compatibility with every host firmware remain
-  unverified.
+**Step 5.1:** Record: `amdgpu_ras_process_handle_unexpected_interrupt`,
+`amdgpu_ras_sys_poison_consumption_event`. Semcode tools are not
+available; callers were traced with search.
+
+**Step 5.2:** Record:
+- `amdgpu_ras_process_handle_unexpected_interrupt()` is called from
+  `amdgpu_ras_sys_detect_fatal_event()` (fatal ATHUB / uncorrectable)
+  and from `amdgpu_ras_mgr_handle_controller_interrupt()` for a non-UMC
+  block when poison is supported.
+- Fatal entry is `amdgpu_ras_interrupt_fatal_error_handler()` when
+  `amdgpu_uniras_enabled()` is true, then
+  `amdgpu_ras_mgr_handle_fatal_interrupt()` →
+  `ras_core_handle_fatal_error()` →
+  `RAS_EVENT_ID__FATAL_ERROR_DETECTED`.
+- Controller entry is `amdgpu_ras_interrupt_dispatch()` when uniras is
+  enabled.
+- Poison consumption is `RAS_EVENT_ID__POISON_CONSUMPTION` from
+  `ras_process_non_umc_event()`, which then notifies
+  `RAS_EVENT_ID__RESET_GPU` if `req.reset` is set. UMC IP ≥ 12 routes
+  `amdgpu_umc_pasid_poison_handler()` into
+  `amdgpu_ras_mgr_handle_consumer_interrupt()` and therefore this path.
+
+**Step 5.3:** Record: The unexpected path calls `amdgpu_ras_set_fed()`
+and `amdgpu_ras_mgr_reset_gpu()` → `amdgpu_ras_reset_gpu()`. The poison
+path optionally calls the PASID notifier. Reset later reaches
+`amdgpu_amdkfd_pre_reset()` → `kgd2kfd_pre_reset()` →
+`kfd_signal_reset_event()`, which reads `sram_ecc_flag`. The flag is
+cleared in `kgd2kfd_post_reset()`.
+
+**Step 5.4:** Record: Reachable from GPU RAS interrupts on uniras
+hardware, not from a generic syscall. KFD compute processes registered
+for `KFD_EVENT_TYPE_HW_EXCEPTION` and `KFD_EVENT_TYPE_MEMORY` are the
+consumers. The per-PASID poison path
+(`kfd_signal_poison_consumed_event()`) already notifies the consuming
+process; this bug is the device-wide reset event that every process on
+that GPU receives.
+
+**Step 5.5:** Record: The same
+`kgd2kfd_set_sram_ecc_flag(adev->kfd.dev)` call already exists in
+`amdgpu_gfx.c`, `amdgpu_sdma.c`, and `amdgpu_umc.c`. Those callbacks are
+what the old non-uniras path uses. A search of `drivers/gpu/drm/amd/ras`
+shows the unified path never calls it.
+
+## Phase 6: Local tree
+
+**Step 6.1:** Record: This checkout is v7.3.6 (`git describe HEAD`,
+Makefile `VERSION=7 PATCHLEVEL=3 SUBLEVEL=6`). Both functions exist and
+do not set the flag. The bug is present.
+
+**Step 6.2:** Record: A normal-context form of the two hunks applies
+cleanly (`git apply --check` succeeded). The wide context pasted in the
+request also shows a `gfx_ip_version` / `ras_core_get_ip_version()`
+prologue in `amdgpu_ras_process_handle_consumption_interrupt()` that
+this tree does not have; this tree’s version of that function (from
+`a0b2afa4c3644`) has an SR-IOV early return instead. That function is
+context only. The lines that actually change match this tree.
+
+**Step 6.3:** Record: `git log --grep=sram_ecc` under
+`drivers/gpu/drm/amd` and a tree-wide search for
+`kgd2kfd_set_sram_ecc_flag` show no equivalent fix on the RAS-manager
+paths.
+
+## Phase 7: Subsystem context
+
+**Step 7.1:** Record: [DRM amdgpu RAS / amdkfd] [IMPORTANT]. It is the
+GPU reliability path for AMD compute devices, not core mm/vfs, and not a
+staging driver.
+
+**Step 7.2:** Record: The RAS manager is actively developed in this tree
+(several commits after the October 2025 introduction, including fatal-
+error handling and SR-IOV poison forwarding). The missing flag has been
+there since the unified path was added.
+
+## Phase 8: Impact and risk
+
+**Step 8.1:** Record: Driver-specific and config-specific. Affected
+users are processes using KFD on an AMD GPU with unified RAS enabled
+(`amdgpu_uniras_enabled()`), which is the path taken for newer RAS
+hardware, including UMC 12+ poison handling. `CONFIG_HSA_AMD` off
+compiles to an empty stub.
+
+**Step 8.2:** Record: Trigger is an uncorrectable RAS error or consumed
+poison that leads to a GPU reset. It is not a boot or hot-path bug. It
+is not a generic unprivileged syscall trigger. It is the hardware-error
+path those GPUs exist to handle. On an XGMI hive, patch 1 covers the
+device that wins `amdgpu_ras_global_ras_isr()`; the other devices still
+return `-EBUSY` before the new call. That remainder is patch 2/2.
+
+**Step 8.3:** Record: [wrong reset cause delivered to every KFD process
+on the device; memory-exception event omitted; userspace keeps running
+after ECC or poison] [HIGH]. This is not a kernel oops. It is a broken
+reliability contract: the runtime is told the device merely hung, so it
+does not tear the workload down after uncorrectable or consumed-poison
+memory failure.
+
+**Step 8.4:** Record: Benefit is high for the machines that enable RAS
+specifically so compute jobs stop on ECC. Risk is very low: three lines,
+an existing helper, no lock or API change, same pattern as the per-IP
+callbacks. The flag can stay set if poison is reported without a reset;
+UMC page retirement already does that, and the next `post_reset` clears
+it.
+
+## Phase 9: Synthesis
+
+**Step 9.1:** Record:
+- For: real misreport of ECC/poison resets; workload continues; code is
+  in this tree; three lines; applies cleanly; same helper the old
+  callbacks use; reviewed by the AMD RAS reviewer; single-GPU and
+  poison-reset cases are fixed without patch 2.
+- Against: limited to uniras AMD GPUs with KFD; no crash; hive siblings
+  still need patch 2/2; no stable tag and no external bug report.
+- Unresolved: the upstream commit SHA is not in this repository, so `b4
+  dig` was not run against it. Alex Deucher’s sign-off was not re-
+  checked against a git object here.
+
+**Step 9.2:** Record:
+1. Obviously correct and tested? PASS. The flag is read only by
+   `kfd_signal_reset_event()`, set by the same helper elsewhere, and
+   reviewed by Hawking Zhang. No separate Tested-by tag.
+2. Fixes a real bug that affects users? PASS. Unified RAS resets are
+   reported as hangs, so KFD does not deliver the memory exception.
+3. Important? PASS. Continuing a compute workload after uncorrectable
+   ECC or consumed poison is a data-integrity failure for those jobs.
+   Severity HIGH, not a kernel panic.
+4. Small and contained? PASS. Three insertions, two functions.
+5. No new features or APIs? PASS. Reuses `kgd2kfd_set_sram_ecc_flag()`.
+6. Applies to this tree? PASS. `git apply --check` of the functional
+   hunks succeeded on v7.3.6.
+
+**Step 9.3:** Record: Not a device-ID, quirk, DT, build, or
+documentation exception. It qualifies as a small correctness fix for an
+existing driver path.
+
+**Step 9.4:** The bug is in this tree, the fix is the same signal the
+pre-uniras callbacks already raise, and leaving it out means KFD tells
+every process on the GPU that an ECC or poison reset was an ordinary
+hang. Patch 2/2 is additional hive coverage, not a dependency. This
+commit should be backported to v7.3.6.
+
+Verification:
+- [Phase 1] Parsed the supplied message: no Fixes/Reported-by/Link/Cc
+  stable; Reviewed-by Hawking Zhang; SOB Xiang Liu and Alex Deucher.
+- [Phase 2] Diff is two calls to
+  `kgd2kfd_set_sram_ecc_flag(adev->kfd.dev)` in the unexpected-interrupt
+  and poison-consumption functions.
+- [Phase 2] Local copies of both functions lack those calls
+  (`amdgpu_ras_process.c:90-94`, `amdgpu_ras_sys.c:47-62`).
+- [Phase 2] `kfd_signal_reset_event()` (`kfd_events.c:1169-1234`)
+  selects ECC vs hang from `sram_ecc_flag` and sends the memory event
+  only for ECC.
+- [Phase 2] Helper at `kfd_device.c:1463-1471` NULL-checks `kfd` and
+  increments `nodes[0]->sram_ecc_flag`; cleared in
+  `kgd2kfd_post_reset()` at line 1048.
+- [Phase 2] Same call already present in `amdgpu_gfx.c:1177`,
+  `amdgpu_sdma.c:122`, `amdgpu_umc.c:216` and `:240`.
+- [Phase 2] Declaration and `CONFIG_HSA_AMD` stub are in
+  `amdgpu_amdkfd.h`; `amdgpu.h` includes that header; both edited files
+  include `amdgpu.h` directly or through `ras_sys.h`.
+- [Phase 3] `git blame` names `e221ac6f42716` and `ffdab7f4e5707`, both
+  dated 2025-10-13; `git merge-base --is-ancestor` confirms both are in
+  HEAD.
+- [Phase 3] `git log` on the two files shows no later ECC-flag fix. `git
+  log --author="Xiang Liu"` shows prior RAS fixes in this tree.
+- [Phase 3] No Fixes: tag to follow.
+- [Phase 4] `b4` is installed; `b4 dig` was not usable because this
+  commit object is not in the checkout. Lore amd-gfx search returned
+  HTTP 403.
+- [Phase 4] Web copy of the 2026-08-24 amd-gfx thread shows this change
+  as `[PATCH 1/2]`, a hive `-EBUSY` follow-up as `[PATCH 2/2]`, and
+  Hawking Zhang’s Reviewed-by on the series. No NAK.
+- [Phase 5] Call chain verified: uniras fatal handler →
+  `amdgpu_ras_sys_detect_fatal_event` → unexpected interrupt →
+  `amdgpu_ras_mgr_reset_gpu` → `amdgpu_amdkfd_pre_reset` →
+  `kfd_signal_reset_event`. Poison path: `ras_process_non_umc_event`
+  notifies consumption, then reset when `req.reset` is set. UMC ≥ 12
+  uses `amdgpu_ras_mgr_handle_consumer_interrupt`.
+- [Phase 5] `amdgpu_ras_global_ras_isr()` (`amdgpu_ras.c:4153-4174`)
+  returns 0 for the uniras winner and `-EBUSY` otherwise;
+  `amdgpu_ras_in_intr` is one global atomic. That matches the patch 2/2
+  description and is still unfixed here.
+- [Phase 6] `git describe HEAD` is `v7.3.6`. Makefile is 7.3.6.
+  Functional hunks: `git apply --check` printed APPLY_OK.
+- [Phase 6] `handle_consumption_interrupt` in this tree does not contain
+  the `gfx_ip_version` prologue shown in the wide context; that function
+  is not modified by the fix.
+- [Phase 8] Failure mode verified from `kfd_signal_reset_event`: hang
+  cause, no memory-exception event, so userspace is not told to tear the
+  workload down.
+- UNVERIFIED: upstream commit SHA and whether Alex Deucher’s sign-off
+  appears on a lore message. Neither was required to confirm the bug or
+  the patch text in this tree.
 
 **YES**
 
- drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.h |  1 +
- drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c      | 11 ++---------
- 2 files changed, 3 insertions(+), 9 deletions(-)
+ drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_process.c | 1 +
+ drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_sys.c     | 2 ++
+ 2 files changed, 3 insertions(+)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.h
-index 5b2b16f68576c..f66c3cb17e424 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.h
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.h
-@@ -27,6 +27,7 @@
- #include <linux/debugfs.h>
+diff --git a/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_process.c b/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_process.c
+index 285d81a85a99d..dc38921abdbb4 100644
+--- a/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_process.c
++++ b/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_process.c
+@@ -89,6 +89,7 @@ int amdgpu_ras_process_handle_umc_interrupt(struct amdgpu_device *adev, void *da
  
- #define DISCOVERY_TMR_SIZE      (10 << 10)
-+#define DISCOVERY_TMR_SIZE_SRIOV (16 << 10)
- #define DISCOVERY_TMR_OFFSET    (64 << 10)
+ int amdgpu_ras_process_handle_unexpected_interrupt(struct amdgpu_device *adev, void *data)
+ {
++	kgd2kfd_set_sram_ecc_flag(adev->kfd.dev);
+ 	amdgpu_ras_set_fed(adev, true);
+ 	return amdgpu_ras_mgr_reset_gpu(adev, AMDGPU_RAS_GPU_RESET_MODE1_RESET);
+ }
+diff --git a/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_sys.c b/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_sys.c
+index 0b36b689fcfc1..45d0cc8cda85e 100644
+--- a/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_sys.c
++++ b/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_sys.c
+@@ -54,6 +54,8 @@ static int amdgpu_ras_sys_poison_consumption_event(struct ras_core_context *ras_
+ 	if (!req)
+ 		return -EINVAL;
  
- struct ip_discovery_top;
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c
-index 7a007f4916bcc..182f8bff30a1e 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c
-@@ -1077,7 +1077,8 @@ int amdgpu_virt_init_critical_region(struct amdgpu_device *adev)
- 	/* Validation and initialization for each table entry */
- 	if (IS_SRIOV_CRIT_REGN_ENTRY_VALID(init_data_hdr, AMD_SRIOV_MSG_IPD_TABLE_ID)) {
- 		if (!init_data_hdr->ip_discovery_size_in_kb ||
--				init_data_hdr->ip_discovery_size_in_kb > DISCOVERY_TMR_SIZE) {
-+				init_data_hdr->ip_discovery_size_in_kb >
-+					(DISCOVERY_TMR_SIZE_SRIOV >> 10)) {
- 			dev_err(adev->dev, "Invalid %s size: 0x%x\n",
- 				amdgpu_virt_dynamic_crit_table_name[AMD_SRIOV_MSG_IPD_TABLE_ID],
- 				init_data_hdr->ip_discovery_size_in_kb);
-@@ -1151,14 +1152,6 @@ int amdgpu_virt_init_critical_region(struct amdgpu_device *adev)
- 			init_data_hdr->bad_page_size_in_kb;
- 	}
- 
--	/* Validation for critical region info */
--	if (adev->virt.crit_regn_tbl[AMD_SRIOV_MSG_IPD_TABLE_ID].size_kb > DISCOVERY_TMR_SIZE) {
--		dev_err(adev->dev, "Invalid IP discovery size: 0x%x\n",
--				adev->virt.crit_regn_tbl[AMD_SRIOV_MSG_IPD_TABLE_ID].size_kb);
--		r = -EINVAL;
--		goto out;
--	}
--
- 	/* reserved memory starts from crit region base offset with the size of 5MB */
- 	amdgpu_ttm_init_vram_resv(adev, AMDGPU_RESV_FW_VRAM_USAGE,
- 				  adev->virt.crit_regn.offset,
++	kgd2kfd_set_sram_ecc_flag(adev->kfd.dev);
++
+ 	if (req->pasid_fn) {
+ 		pasid_fn = (pasid_notify)req->pasid_fn;
+ 		pasid_fn(adev, req->pasid, req->data);
 -- 
 2.53.0
 
