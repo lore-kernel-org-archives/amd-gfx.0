@@ -2,44 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80E2D608BA46
-	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:46:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDE23606A6A7
+	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:47:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NG9sLD/n
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m1GDm1iY
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8965910F950;
-	Mon, 21 Dec 2026 17:46:45 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1713210F94E;
- Mon, 21 Dec 2026 17:46:39 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4C13C10F953;
+	Mon, 21 Dec 2026 17:47:44 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B1C6310F951;
+ Mon, 21 Dec 2026 17:47:37 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id D95A4418F5;
- Mon, 21 Dec 2026 17:46:38 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57F2C1F00AC4;
- Mon, 21 Dec 2026 17:46:37 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id E32DA6278B;
+ Mon, 21 Dec 2026 17:47:36 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D1881F000DA;
+ Mon, 21 Dec 2026 17:47:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797875198;
- bh=5zIK9zlULapt9Po3asTxfEXF/GyZqnYbsf0FobyzudE=;
+ s=k20260515; t=1797875256;
+ bh=Rl3TW7ikMprq76WhEBmJXHztdO6F5/NV1dMwQCkoLec=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=NG9sLD/nZtRJQVHBgtbUW3icMOUCVCKo+3640+sNlnN0if7k0UA6cZCjv0G7IabRf
- V7PJDWUlUDqKCQ348BDhdq8r/fKwAfEdA7/oaY8gNYcewr5Ll/7tbwF/j+eyGLNX+Q
- exkoIhWSuAKzi38h8xK0X8OHQcRDn4rr1BcM2V9SS1Jvg+nxePBp4FpPIKzzJ6rrqo
- v9i/YiYMBhEl04d9F3DzPgragvlwgdNil9lVwEdB1DQgyXB73ikjE46e6iCh64m1YV
- WgsigJOY1VJ93IaYdyh8r/ahXGbIfjHoo2+SPC5oIruTf8TKWjadJaL9gQ2ZWG4xtV
- KbwSzTIPhir/w==
+ b=m1GDm1iYeRMh4LpNAhVxD0ATxW8BoI66GptR9IFyDwv2mLrvW7WMbWi1Bswn0Mr8Z
+ +eW/IynM6jqIYERVXq0kIf5K0LsgY95L0KWeBJOG1B0u06h2kPj+1srbwiqgb4Q/WN
+ a1Eh8ySNV4cjMaXUiGtWh9BCNrwoCWj9VGc4qbpmPw2oKL4ysC/kOPJU+BhrIy8+H9
+ TJPpHgw3yOzUm5MtIq/0CBRfw1BUH+gvNBQ06FR/M97QaQndrziP8gP7XgC4BtIguC
+ hibXjZJVFTy42wTN6pPmifSP6Qg7mxW9ki2rB3afRysw/pKBlrh9ksbpQVFmGe7Q8i
+ htGllO3GmhV1g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: YuBiao Wang <YuBiao.Wang@amd.com>, Jane Jian <Jane.Jian@amd.com>,
- Lijo Lazar <lijo.lazar@amd.com>, Alex Deucher <alexander.deucher@amd.com>,
- Sasha Levin <sashal@kernel.org>, christian.koenig@amd.com,
- Xinhui.Pan@amd.com, airlied@gmail.com, daniel@ffwll.ch,
- amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amdgpu: skip MGCG programming on a VF for gfx
- v12_1
-Date: Mon, 21 Dec 2026 12:06:50 -0500
-Message-ID: <20261221171316.1184659-1095-sashal@kernel.org>
+Cc: Alex Hung <alex.hung@amd.com>, kernel test robot <lkp@intel.com>,
+ Jerry Zuo <jerry.zuo@amd.com>, George Zhang <george.zhang@amd.com>,
+ Dan Wheeler <daniel.wheeler@amd.com>,
+ Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
+ harry.wentland@amd.com, sunpeng.li@amd.com, Rodrigo.Siqueira@amd.com,
+ christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
+ daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Fix amdgpu_dm's kernel-doc
+ warnings
+Date: Mon, 21 Dec 2026 12:07:17 -0500
+Message-ID: <20261221171316.1184659-1122-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,267 +70,379 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: YuBiao Wang <YuBiao.Wang@amd.com>
+From: Alex Hung <alex.hung@amd.com>
 
-[ Upstream commit 2d8a8ae673070edfcd79e6a9b92f0067c57cf7b8 ]
+[ Upstream commit 87c0087e8822779ee4445ba73f4be22ea889635c ]
 
-MGCG registers are PF-only. Skip programming them under SR-IOV.
+[WHAT]
+Document the amdgpu_dm struct members and function parameters reported
+by kernel-doc. Convert non-kernel-doc prose comments to regular
+comments and clarify the HDMI FRL polling fields.
 
-Signed-off-by: Jane Jian <Jane.Jian@amd.com>
-Signed-off-by: YuBiao Wang <YuBiao.Wang@amd.com>
-Reviewed-by: Lijo Lazar <lijo.lazar@amd.com>
+Reported-by: kernel test robot <lkp@intel.com>
+Closes: https://lore.kernel.org/oe-kbuild-all/202609051521.dVjPj9Zw-lkp@intel.com/
+Assisted-by: Copilot:GPT-5.6-Luna
+Reviewed-by: Jerry Zuo <jerry.zuo@amd.com>
+Signed-off-by: Alex Hung <alex.hung@amd.com>
+Signed-off-by: George Zhang <george.zhang@amd.com>
+Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Should "drm/amdgpu: skip MGCG programming on a VF for gfx v12_1" go
-into 7.3.y?
+I recommend backporting `87c0087e8822` to the checked-out **v7.3.6**
+tree with a small adjustment to the HDMI FRL comments. The tested
+backport removes **9 of 11 distinct `kernel-doc` warnings**, puts the
+workqueue description on the correct field, and produces identical
+preprocessed C for all three headers. The two remaining warnings concern
+a separate CRC member-name mismatch. [Tested v7.3.6 patch](/tmp/amdgpu-
+kdoc-review.Mv9CPGOs/amdgpu-dm-kernel-doc-v7.3.6.patch)
 
-**Recommendation: yes.** This is a fix for a regression that stable
-itself introduced in 7.3.6. In that release, upstream 67f7737a13de
-("drm/amdgpu: Add workaround to enable GCv12.1 MGCG") went into 7.3.y as
-733c0e0b755f4, a Stable-dep of 52a484f3ef5b. That workaround programs a
-register on every XCC each time the compute engine is brought up (driver
-init, resume and partition switch). It does this even on an SR-IOV VF,
-which does not own that register. This commit is the upstream fix
-(2d8a8ae67307, in v7.4-rc1). It is 7 lines, has no effect on bare metal
-or the host's own (PF) driver, and applies cleanly to v7.3.6.
+### Phase 1 — Commit message
 
-## Phase 1: commit message
-- **1.1 Subject:** drm/amdgpu (gfx_v12_1), verb "skip". It is a
-  correctness fix: stop touching PF-only registers from a VF.
-- **1.2 Tags:**
-  - Signed-off-by: Jane Jian, YuBiao Wang (author), Alex Deucher (amdgpu
-    maintainer).
-  - Reviewed-by: Lijo Lazar. He wrote the MGCG workaround this commit
-    corrects.
-  - No Reported-by, Tested-by, Link or Fixes tag.
-- **1.3 Body:** "MGCG registers are PF-only. Skip programming them under
-  SR-IOV." The bug is a VF reading and writing `RLC_CGTT_MGCG_OVERRIDE`,
-  a device-wide register that belongs to the PF. The message does not
-  describe a symptom.
-- **1.4 Hidden fix?** Yes. The message is short, but in effect it
-  corrects 67f7737a13de, which added `force=true` MGCG calls with no SR-
-  IOV guard.
+- **1.1 Record:** `drm/amd/display` is the subsystem, `Fix` is the
+  action, and the stated intent is to correct `amdgpu_dm` kernel-doc
+  warnings.
+- **1.2 Record:** The complete trailer set is `Reported-by: kernel test
+  robot <lkp@intel.com>`, `Assisted-by: Copilot:GPT-5.6-Luna`,
+  `Reviewed-by: Jerry Zuo <jerry.zuo@amd.com>`, `Signed-off-by: Alex
+  Hung <alex.hung@amd.com>`, `Signed-off-by: George Zhang
+  <george.zhang@amd.com>`, `Tested-by: Dan Wheeler
+  <daniel.wheeler@amd.com>`, `Signed-off-by: Alex Deucher
+  <alexander.deucher@amd.com>`, and `Closes:` pointing to the [kernel
+  test robot report](https://lore.kernel.org/oe-kbuild-
+  all/202609051521.dVjPj9Zw-lkp@intel.com/).
+- **1.3 Record:** The author describes missing member and parameter
+  documentation, a prose comment parsed as kernel-doc, and imprecise FRL
+  wording. The message gives no affected version, crash trace, or
+  runtime symptom.
+- **1.4 Record:** The diff confirms the stated purpose. Every edit is
+  inside a comment.
 
-## Phase 2: diff
-- **2.1 Scope:** one file, `gfx_v12_1.c`, +7/-4, in one function,
-  `gfx_v12_1_xcc_cp_resume()`. A surgical change.
-- **2.2 Before and after:** both calls to
-  `gfx_v12_1_xcc_update_medium_grain_clock_gating(..., force=true)`
-  (disable before CP init, enable after the ring tests) are now wrapped
-  in `if (!amdgpu_sriov_vf(adev))`.
-  - On bare metal and on the PF, behaviour is unchanged.
-  - On a VF, the calls are skipped.
-- **2.3 Bug category:** logic and hardware-ownership fix. With
-  `force=true`, the function ignores `cg_flags`. It does a read-modify-
-  write of `RLC_CGTT_MGCG_OVERRIDE` with no VF check. Every other clock-
-  gating path is already off on a VF:
-  `gfx_v12_1_set_clockgating_state()` returns 0 at once when
-  `amdgpu_sriov_vf()` is true (gfx_v12_1.c:3628). The fix brings the
-  forced path back in line with that.
-- **2.4 Quality:** obviously correct. Regression risk is minimal because
-  only the VF path changes, and it now matches what the VF already does
-  for clock gating everywhere else.
+### Phase 2 — Diff
 
-## Phase 3: git history
-- **3.1 Blame:** both changed call sites (lines 2820 and 2855) come from
-  733c0e0b755f4, the 7.3.y backport of 67f7737a13de.
-  - 67f7737a13de is not in v7.3, and neither is 733c0e0b755f4.
-  - 733c0e0b755f4 is in v7.3.6 but not in v7.3.5. The bug therefore
-    first shipped in 7.3.6.
-- **3.2 Fixes target:** there is no Fixes tag, but in substance the
-  target is 67f7737a13de. That commit added the forced calls to
-  cp_resume and the `force` parameter. Its 7.3.y copy is in this tree.
-- **3.3 File history:** v7.3..HEAD touched gfx_v12_1.c with
-  e5955de65bf1b, 733c0e0b755f4 and bb6638ff33836, all Stable-deps or
-  fixes. There is a sibling upstream fix, 11d96a7673f06 ("skip PF-only
-  programming on the VF"). It covers other registers, is not in this
-  tree and is not a prerequisite.
-- **3.4 Author:** YuBiao Wang (AMD) does regular SR-IOV/VFi work on gfx
-  12.1, for example 89749f1d9e077 and 2ff39b798b8c3.
-- **3.5 Dependencies:** none. The fix only uses `amdgpu_sriov_vf()` and
-  the 4-argument MGCG helper, and both exist in this tree.
+- **2.1 Record:** The upstream patch changes three headers in one driver
+  directory. `amdgpu_dm.h` is +6/−1, `amdgpu_dm_irq.h` is +9/−0, and
+  `amdgpu_dm_mst_types.h` is +1/−1. Total scope is **+16/−2**.
+- **2.2 Record:** In `amdgpu_dm.h`, the patch adds an inline
+  `power_module` description and rewords the FRL workqueue description.
+  In `amdgpu_dm_irq.h`, it documents `adev` for init, fini, suspend, and
+  early resume, and `irq_source` for unregister. In the MST header,
+  changing `/**` to `/*` stops kernel-doc from interpreting the Panamera
+  detection note as an API description.
+- **2.3 Record:** The defect is in documentation extraction. Missing `@`
+  entries generate missing-description warnings. The Panamera opener
+  sends ordinary prose to the kernel-doc parser. The FRL edit describes
+  existing workqueue behavior.
+- **2.4 Record:** Running the local checker on the upstream parent and
+  result reduced six distinct warnings to zero across the three headers.
+  The local FRL layout requires an adjustment, detailed in Phase 6.
 
-## Phase 4: mailing list
-- **4.1** `b4 dig` found a single revision, v1, posted 2026-09-24 as
-  <20260924070141.2150726-1-YuBiao.Wang@amd.com>. The applied version
-  matches it. The only reply is Lijo Lazar's Reviewed-by, on 2026-09-29.
-  There were no objections, NAKs or stable nominations.
-- **4.2** It went to amd-gfx, with Cc to Alex Deucher, Hawking Zhang,
-  Lijo Lazar and Jane Jian, which is the right set of maintainers.
-- **4.3** There is no bug report, Reported-by or Link.
-- **4.4** It is a standalone patch, not part of a series.
-- **4.5** A lore search shows the commit only in Dave Airlie's "drm for
-  7.4-rc1" pull. The 7.3.6 announcement and both 7.3.6 review postings
-  list the MGCG workaround, but none of them mentions this fix. No
-  stable discussion of it turned up.
+### Phase 3 — Git history
 
-## Phase 5: semantic analysis
-- **5.1** The only function changed is `gfx_v12_1_xcc_cp_resume()`.
-- **5.2 Callers:**
-  - `gfx_v12_1_cp_resume()` (line 2899), called from hw_init and resume
-    (line 3136).
-  - The XCC instance resume path (line 4456), used when the compute
-    partition changes.
-  - So every VF driver load, resume and partition switch, on every XCC,
-    reaches the forced MGCG read-modify-write.
-- **5.3 Callees:** `RREG32_SOC15`/`WREG32_SOC15` call
-  `adev->gfx.rlc.reg_funcs`, which on a VF are the SR-IOV functions:
-  `amdgpu_sriov_rreg`/`amdgpu_sriov_wreg`. When indirect GC access is in
-  use, those go through `amdgpu_virt_rlcg_reg_rw()`, which for GC ≥ 12.1
-  calls `amdgpu_virt_rlcg_vfi_reg_rw()`.
-  - A rejected access there prints `dev_err` messages ("VFi invalid
-    address" or similar, plus a dump line).
-  - It can spin up to 100×10 µs per access.
-  - A failed read returns 0. The disable path then ORs in the override
-    masks, sees the value differ and issues a write, which also fails.
-- **5.4 Reachability:** any SR-IOV guest on GC 12.1 hits this during
-  normal init. No special trigger is needed.
-- **5.5 Similar patterns:** `set_clockgating_state` and the RLC resume
-  path already skip on a VF. Upstream fixed other PF-only accesses in
-  the sibling commit 11d96a7673f06.
+- **3.1 Record:** Blame and release-tag ancestry place the original IRQ
+  comment blocks at `4562236b3bc0` in v4.15, the Panamera prose at
+  `f4f3b7dedbe8` in v6.3, and both the power member (`3c108046e1d6`) and
+  the FRL block (`5c9b8b27a883`) in v7.2. All four commits are ancestors
+  of local `HEAD`. These dates establish when the relevant source
+  appeared. The first checker version to warn is unverified.
+- **3.2 Record:** There is no `Fixes:` trailer to follow.
+- **3.3 Record:** The relevant preceding upstream change is
+  `5119c2114595`. It separately documented the FRL workqueue, delayed
+  work, and delay, documented `power_module` in the main struct comment,
+  and corrected the CRC member name. Local `HEAD` lacks that commit and
+  retains the older FRL block.
+- **3.4 Record:** Alex Hung is a recurring AMD Display contributor. The
+  path-limited author history includes display fixes and KUnit work,
+  including `41b495570564` and `1cdb23735d50`. The local `MAINTAINERS`
+  entry names Harry Wentland and Leo Li for AMD Display Core and Alex
+  Deucher for the broader AMDGPU driver.
+- **3.5 Record:** The upstream FRL hunk assumes the comment layout from
+  `5119c2114595`. The tested backport incorporates the three relevant
+  field descriptions directly. It requires no separate commit or driver-
+  code change.
 
-## Phase 6: this tree (v7.3.6)
-- **6.1** The buggy code is present, but only since 7.3.6.
-- **6.2** `git apply --check` is clean. `patch --dry-run` applies both
-  hunks at offsets of +384 and +396 lines. The surrounding KIQ code in
-  this tree differs from upstream, but the changed lines and their 3
-  lines of context are identical.
-- **6.3** No other fix for this is in the tree.
+### Phase 4 — Mailing list and report
 
-## Phase 7: subsystem
-- **7.1** AMDGPU GC 12.1 driver, under SR-IOV only. Peripheral in reach
-  (datacenter GPU virtualization), but these are production cloud
-  guests.
-- **7.2** Very active, with several gfx 12.1 Stable-deps already flowing
-  into 7.3.y.
+- **4.1 Record:** `b4 dig` returned server errors. A Lore lookup with
+  `lei` recovered George Zhang’s September 16 submission, and its stable
+  patch ID matched the commit exactly. The subject search found one
+  submission. The archived thread had no patch-specific reply,
+  objection, or request for changes. [Original
+  submission](https://lore.kernel.org/amd-
+  gfx/20260916175301.368306-26-george.zhang@amd.com/)
+- **4.2 Record:** The submission went to `amd-gfx` and copied both
+  listed Display Core maintainers, reviewer Jerry Zuo, and tester Dan
+  Wheeler. Wheeler’s cover-letter reply reported testing the series on
+  two APU and two discrete-GPU systems. That was series-level hardware
+  testing. [Submission](https://lore.kernel.org/amd-
+  gfx/20260916175301.368306-26-george.zhang@amd.com/) · [Test
+  report](https://lore.kernel.org/amd-gfx/DS0PR12MB6534D6F491DC5A36670EF
+  A3E9C842@DS0PR12MB6534.namprd12.prod.outlook.com/)
+- **4.3 Record:** The robot’s `htmldocs` report lists missing
+  descriptions for `power_module` and FRL members. Its newly flagged
+  diagnostic concerns a `STATIC_IFN_KUNIT` declaration in
+  **`amdgpu_dm_irq.c`**. This header patch does not fix that diagnostic.
+  The report identifies one automated reporter and gives no end-user
+  failure count. [Original report](https://lore.kernel.org/oe-kbuild-
+  all/202609051521.dVjPj9Zw-lkp@intel.com/)
+- **4.4 Record:** This was patch **25/64** in an AMD Display batch. The
+  isolated application and checker tests establish that the surrounding
+  driver and KUnit patches are unnecessary for this backport. [Series
+  cover letter](https://lore.kernel.org/amd-
+  gfx/20260916175301.368306-1-george.zhang@amd.com/)
+- **4.5 Record:** The stable archive searches found no matching
+  nomination or objection. The decision rests on the local test results.
 
-## Phase 8: impact and risk
-- **8.1 Who is affected:** SR-IOV guests on GC 12.1 parts running 7.3.6
-  or later.
-- **8.2 Trigger:** every driver load, resume and partition switch in the
-  guest. It is deterministic, not a race.
-- **8.3 Failure mode:** in a guest, these register accesses fail on
-  every bring-up.
-  - At minimum this means error lines in dmesg and polling delays.
-  - If the host's firewall does not block the write, a guest would be
-    changing a device-wide clock-gating setting that belongs to the host
-    driver. That is the ownership violation the commit message names.
-  - I did not confirm the exact hardware outcome. My severity estimate
-    is MEDIUM, and the decisive point is that this is a regression
-    introduced by stable.
-- **8.4 Risk and benefit:** the benefit is undoing a 7.3.6 regression
-  for VF users. The risk is very low: 7 lines, VF-only, matching the
-  existing VF policy.
+### Phase 5 — Code semantics
 
-## Phase 9: synthesis
-**For:**
-- It fixes behaviour that stable itself introduced in 7.3.6, by
-  backporting 67f7737a13de as a Stable-dep. The fix is that commit's
-  upstream correction.
-- It is reviewed by the author of the workaround.
-- It is tiny, applies cleanly, has no dependencies, and leaves bare-
-  metal and PF behaviour alone.
+- **5.1 Record:** Five declaration comments change. The functions are
+  `amdgpu_dm_irq_init`, `amdgpu_dm_irq_fini`,
+  `amdgpu_dm_irq_unregister_interrupt`, `amdgpu_dm_irq_suspend`, and
+  `amdgpu_dm_irq_resume_early`. No function body changes.
+- **5.2 Record:** `amdgpu_dm_init` and `amdgpu_dm_fini` call the IRQ
+  init and fini functions. `dm_suspend` and `dm_resume` call the
+  respective suspend and early-resume functions. The AMD Display search
+  found direct unregister calls in the IRQ KUnit tests. [Lifecycle
+  callers](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:482) ·
+  [Unregister test](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/am
+  dgpu_dm/tests/amdgpu_dm_irq_test.c:848)
+- **5.3 Record:** The implementations confirm the parameter
+  descriptions. Init allocates workqueues, fini releases them,
+  unregister uses `irq_source` to locate a handler, and suspend and
+  early resume call `amdgpu_dm_irq_set`. The FRL caller passes `_wq`,
+  `_work`, and `_delay_ms` separately to `queue_delayed_work`,
+  confirming their distinct roles. [IRQ
+  implementation](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c:341) · [FRL
+  polling call](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c:3194)
+- **5.4 Record:** The warning is reachable by running `scripts/kernel-
+  doc` on the headers, with no GPU or privileged operation. The display-
+  manager documentation explicitly extracts `amdgpu_dm.h`.
+  [Documentation entry point](/home/sasha/linux-
+  cve/Documentation/gpu/amdgpu/display/display-manager.rst:11)
+- **5.5 Record:** Neighboring IRQ declarations already use `@adev`. Some
+  corresponding `.c` definitions also document the parameter. The
+  separate header comments still produce their own warnings when
+  checked. [IRQ header](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.h:64)
 
-**Against:**
-- There is no concrete crash report, and the message states no symptom.
+### Phase 6 — Local applicability
 
-**Unresolved:**
-- Exactly how the hardware or host reacts when a VF accesses a PF-only
-  register.
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, at
+  `1a0388846138`. The Makefile agrees. All referenced fields,
+  declarations, and the Panamera comment exist. The local checker
+  reproduced eleven distinct warnings across these headers.
+- **6.2 Record:** Plain `git apply --check` rejected the upstream FRL
+  hunk. A three-way merge succeeded mechanically but left “Workqueue for
+  HDMI FRL status polling” attached to `@hdmi_frl_status_polling_work`,
+  the delayed-work field. The tested adaptation uses upstream’s separate
+  descriptions for `_wq`, `_work`, and `_delay_ms`. It applies cleanly
+  to v7.3.6. [Local FRL layout](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h:731)
+- **6.3 Record:** The local annotations and checker output confirm that
+  an equivalent fix is absent. The adapted patch leaves two diagnostics
+  from one pre-existing discrepancy: the comment names
+  `dm_boot_time_crc_info`, while the member is `boot_time_crc_info`.
+  [CRC annotation](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h:740)
 
-**Stable rules checklist:**
+### Phase 7 — Subsystem
 
-| # | Criterion | Result |
+- **7.1 Record:** **IMPORTANT** subsystem, AMDGPU Display Core. The
+  affected output is developer documentation for the display manager.
+- **7.2 Record:** The last twenty local display-subtree commits show
+  active maintenance, including IRQ-adjacent, timing, and tracing fixes.
+  The three-header history separately identifies the comment-layout
+  difference relevant here.
+
+### Phase 8 — Impact and risk
+
+- **8.1 Record:** The beneficiaries are documentation readers,
+  developers, and CI jobs checking these headers.
+- **8.2 Record:** The diagnostics reproduce on each direct checker run
+  against the original headers. The trigger requires neither AMD
+  hardware nor a timing window.
+- **8.3 Record:** **LOW severity.** Ordinary `kernel-doc -none` exits
+  successfully with warnings. `-Werror` exits 3 on the original headers
+  and still exits 3 on the adapted headers because of the two CRC
+  diagnostics. The adapted patch does resolve all five IRQ parameter
+  warnings and the malformed Panamera-comment warning.
+- **8.4 Record:** **Modest benefit, very low regression risk.** Nine
+  diagnostics disappear, and generated documentation gains accurate
+  descriptions. Preprocessor output is byte-identical for each
+  original/adapted header pair.
+
+### Phase 9 — Decision
+
+- **9.1 Record:** Evidence for inclusion is a reproducible documentation
+  defect, a reviewed upstream change, a tested local adaptation, and
+  identical C output. The limitations are the FRL context mismatch, the
+  two remaining CRC diagnostics, and the separate `.c` warning in the
+  robot report. A full HTML build and hardware test of the local
+  adaptation were not performed.
+- **9.2 Record:** The six requested stable criteria are assessed below.
+  [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:12)
+
+| Criterion | Result | Evidence |
 |---|---|---|
-| 1 | Obviously correct and tested | PASS: trivial guard, reviewed
-upstream, in mainline since v7.4-rc1 |
-| 2 | Fixes a real bug | PASS: VF touches a PF-only register on every
-bring-up, introduced into 7.3.y by a Stable-dep |
-| 3 | Important issue | PASS, as a regression introduced by stable;
-standalone severity is moderate |
-| 4 | Small and contained | PASS: +7/-4 lines in one function |
-| 5 | No new features or APIs | PASS |
-| 6 | Applies to this tree | PASS: applies cleanly |
+| Obviously correct and tested | PASS | Checked the field roles,
+generated documentation, warning counts, and preprocessed headers. |
+| Fixes a real problem | PASS | Nine reproduced diagnostics disappear in
+v7.3.6. |
+| Important runtime or build issue | FAIL | Low-severity documentation
+issue. No production build failure or runtime failure was established. |
+| Small and contained | PASS | Three headers. Upstream is +16/−2. The
+adaptation is +28/−4 and 83 lines counting hunk context. |
+| No new feature or API | PASS | All three headers produce identical
+preprocessed C. |
+| Applies to the local tree | PASS | The linked standalone adaptation
+passed `git apply --check` and an actual application to copies of the
+v7.3.6 headers. |
 
-**Exception category:** none applies. It qualifies as an ordinary bug
-fix and as a fix for a regression that stable introduced.
+- **9.3 Record:** The **documentation-fix exception** applies. The
+  measurable benefit is accurate generated member documentation and
+  fewer checker diagnostics.
+- **9.4 Record:** Backport the tested adaptation to v7.3.6. A mechanical
+  cherry-pick leaves the workqueue description on the wrong field.
 
-## Verification
-- [Phase 1] Read the commit message of 2d8a8ae67307 in linux-
-  next/master. Tags: two SoBs plus the maintainer's SoB, and Lijo
-  Lazar's Reviewed-by. No Fixes, Reported-by or Link.
-- [Phase 2] Read the diff: two guarded calls in
-  `gfx_v12_1_xcc_cp_resume()`. Read the MGCG helper at gfx_v12_1.c:3496;
-  `force=true` bypasses the `cg_flags` check.
-- [Phase 2] Confirmed `gfx_v12_1_set_clockgating_state()` returns early
-  on a VF (gfx_v12_1.c:3628).
-- [Phase 3] `git describe HEAD` gives v7.3.6.
-- [Phase 3] `git blame` on lines 2820 and 2855 gives 733c0e0b755f4,
-  which carries "Upstream commit 67f7737a13de" and is a Stable-dep of
-  52a484f3ef5b.
-- [Phase 3] `git merge-base --is-ancestor`: 67f7737a13de is not in v7.3.
-  733c0e0b755f4 is not in v7.3.1 through v7.3.5, so it is new in 7.3.6.
-  2d8a8ae67307 is in v7.4-rc1.
-- [Phase 3] `git show 733c0e0b755f4`: it adds the forced calls in
-  cp_resume with no SR-IOV guard.
-- [Phase 3] Found 11d96a7673f06 (sibling VF fix). It is not in this tree
-  and not required.
-- [Phase 4] `b4 dig -a` found a single v1 patch. Read the `b4 dig -m`
-  thread: one reply, a Reviewed-by from Lijo Lazar, no stable
-  discussion.
-- [Phase 4] `lei` lore search: the fix appears only in the drm 7.4-rc1
-  pull. The 7.3.6 announcement and review postings list the MGCG
-  workaround.
-- [Phase 5] Callers: lines 2899/3136 (hw_init and resume) and 4456 (XCC
-  resume).
-- [Phase 5] Read `amdgpu_sriov_wreg`/`amdgpu_sriov_rreg` and
-  `amdgpu_virt_rlcg_vfi_reg_rw`: error logging on rejected access, a
-  100×10 µs poll, and 0 returned on a failed read.
-- [Phase 6] `git apply --check` is clean. `patch --dry-run` applies both
-  hunks with offsets only.
-- UNVERIFIED: the actual hardware or host response to a VF writing
-  `RLC_CGTT_MGCG_OVERRIDE` (silently dropped, VFi error, or a host-side
-  policy action), and whether this host uses indirect or direct GC
-  register access.
+### Verification
+
+| Phase | Verification action and result |
+|---|---|
+| 1 | A path-limited subject lookup found `87c0087e8822` on
+`origin/master`. `git show` verified the subject, author, body, and
+trailers. |
+| 2 | Inspected every hunk, checked `--numstat` and `git diff --check`,
+and ran the local parser on upstream parent/result headers. Distinct
+warnings fell from 6 to 0. |
+| 3 | Ran bounded blame on all three headers, inspected the originating
+commits and `5119c2114595`, checked ancestry against adjacent release
+tags and `HEAD`, and reviewed path-limited file, function, and author
+history. |
+| 4 | `b4 dig -c`, `-a`, `-w`, and a direct retry returned server
+errors. Direct Lore web fetches also failed. Two broad mail queries
+timed out. Narrow `lei` queries recovered the original patch, full
+66-message series thread, recipient list, test reply, and robot report.
+`git patch-id --stable` matched the posting to the commit. Scoped stable
+searches returned no match. |
+| 5 | Semantic-index tools were unavailable. `git grep`, implementation
+reads, the FRL call site, and the documentation directive verified
+callers, callees, field roles, and the warning trigger. |
+| 6 | Checked `git describe`, Makefile version, local annotations,
+recent header history, direct application, and three-way results. The
+warning counts were 11 at `HEAD`, 4 after mechanical three-way
+application, and 2 with the supplied adaptation. |
+| 7 | Checked the AMD Display Core and AMDGPU `MAINTAINERS` entries and
+the last twenty local display commits. |
+| 8 | Ran ordinary and strict `kernel-doc`, inspected generated
+reStructuredText, and compared preprocessed output for all three
+headers. A temporary sandbox startup failure was recovered and the
+comparison completed. |
+| 9 | Applied the supplied patch with whitespace errors enabled to clean
+header copies. All three outputs matched the tested files byte-for-byte.
+The checkout’s three headers remained unmodified. Full `htmldocs`, a
+full kernel build, local hardware testing, and the first release of the
+checker to emit these warnings are unverified. |
 
 **YES**
 
- drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h        | 7 ++++++-
+ drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.h    | 9 +++++++++
+ .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.h  | 2 +-
+ 3 files changed, 16 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c b/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c
-index d10933d4de566..17b92a8316e66 100644
---- a/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c
-+++ b/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c
-@@ -2777,8 +2777,10 @@ static int gfx_v12_1_xcc_cp_resume(struct amdgpu_device *adev, uint16_t xcc_mask
- 				return r;
- 		}
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
+index e550e7b5de475..f1c133b5cc7a1 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
+@@ -590,6 +590,11 @@ struct amdgpu_display_manager {
+ 	struct amdgpu_dm_backlight_caps backlight_caps[AMDGPU_DM_MAX_NUM_EDP];
  
--		gfx_v12_1_xcc_update_medium_grain_clock_gating(adev, false,
--							       xcc_id, true);
-+		/* MGCG is device wide and owned by the PF */
-+		if (!amdgpu_sriov_vf(adev))
-+			gfx_v12_1_xcc_update_medium_grain_clock_gating(adev, false,
-+								       xcc_id, true);
- 		/* GFX CGCG and LS is disabled by rlc fw */
- 		gfx_v12_1_xcc_enable_gui_idle_interrupt(adev, false, xcc_id);
+ 	struct mod_freesync *freesync_module;
++	/**
++	 * @power_module:
++	 *
++	 * Power management module.
++	 */
+ 	struct mod_power *power_module;
+ 	struct hdcp_workqueue *hdcp_workqueue;
  
-@@ -2812,8 +2814,9 @@ static int gfx_v12_1_xcc_cp_resume(struct amdgpu_device *adev, uint16_t xcc_mask
- 			if (r)
- 				return r;
- 		}
--		gfx_v12_1_xcc_update_medium_grain_clock_gating(adev, true,
--							       xcc_id, true);
-+		if (!amdgpu_sriov_vf(adev))
-+			gfx_v12_1_xcc_update_medium_grain_clock_gating(adev, true,
-+								       xcc_id, true);
- 	}
+@@ -731,7 +736,7 @@ struct amdgpu_display_manager {
+ 	/**
+ 	 * @hdmi_frl_status_polling_wq:
+ 	 *
+-	 * workqueue for 200ms frl status polling
++	 * Workqueue for HDMI FRL status polling.
+ 	 */
+ 	struct workqueue_struct *hdmi_frl_status_polling_wq;
+ 	/**
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.h b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.h
+index bc16ecc67329c..6ba567df5f0ab 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.h
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.h
+@@ -44,6 +44,8 @@ enum dmub_notification_type;
+  *
+  * This function should be called exactly once - during DM initialization.
+  *
++ * @adev: AMDGPU device.
++ *
+  * Returns:
+  *	0 - success
+  *	non-zero - error
+@@ -55,6 +57,8 @@ int amdgpu_dm_irq_init(struct amdgpu_device *adev);
+  *
+  * This function should be called exactly once - during DM destruction.
+  *
++ * @adev: AMDGPU device.
++ *
+  */
+ void amdgpu_dm_irq_fini(struct amdgpu_device *adev);
  
- 	return 0;
+@@ -82,6 +86,7 @@ void *amdgpu_dm_irq_register_interrupt(struct amdgpu_device *adev,
+  *	by amdgpu_dm_irq_register_interrupt().
+  *
+  * @adev: AMD DRM device.
++ * @irq_source: IRQ source to unregister.
+  * @ih_index: irq handler index which was returned by
+  *	amdgpu_dm_irq_register_interrupt
+  */
+@@ -126,6 +131,8 @@ void amdgpu_dm_hpd_fini(struct amdgpu_device *adev);
+ /**
+  * amdgpu_dm_irq_suspend - disable ASIC interrupt during suspend.
+  *
++ * @adev: AMDGPU device.
++ *
+  */
+ void amdgpu_dm_irq_suspend(struct amdgpu_device *adev);
+ 
+@@ -133,6 +140,8 @@ void amdgpu_dm_irq_suspend(struct amdgpu_device *adev);
+  * amdgpu_dm_irq_resume_early - enable HPDRX ASIC interrupts during resume.
+  * amdgpu_dm_irq_resume - enable ASIC interrupt during resume.
+  *
++ * @adev: AMDGPU device.
++ *
+  */
+ void amdgpu_dm_irq_resume_early(struct amdgpu_device *adev);
+ void amdgpu_dm_irq_resume_late(struct amdgpu_device *adev);
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.h b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.h
+index 2ae9d4b88888f..0132f737c137c 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.h
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.h
+@@ -37,7 +37,7 @@
+ 
+ #define DP_BRANCH_VENDOR_SPECIFIC_START 0x50C
+ 
+-/**
++/*
+  * Panamera MST Hub detection
+  * Offset DPCD 050Eh == 0x5A indicates cascaded MST hub case
+  * Check from beginning of branch device vendor specific field (050Ch)
 -- 
 2.53.0
 
