@@ -2,43 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AF8E60CD9D3
-	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:45:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51E1460CD55E
+	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:45:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ba4jUwP1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jwg8AlPn
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DD40510F93E;
-	Mon, 21 Dec 2026 17:45:24 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E3F3B10F936;
+	Mon, 21 Dec 2026 17:45:29 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CA4B510F936;
- Mon, 21 Dec 2026 17:45:17 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9375810F936;
+ Mon, 21 Dec 2026 17:45:24 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id B364A409E5;
- Mon, 21 Dec 2026 17:45:17 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 526721F000DB;
- Mon, 21 Dec 2026 17:45:16 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 79D2C40DDD;
+ Mon, 21 Dec 2026 17:45:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13DBE1F008B4;
+ Mon, 21 Dec 2026 17:45:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797875117;
- bh=lTWp/J8KwLH0o5zY0M06pVVFvfVdcQSFeEHBqBosjLk=;
+ s=k20260515; t=1797875124;
+ bh=/GAgYWdyPQE1Sr2XYEPcvb5Bqzw1zbWOnFopUEhxr/Q=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=Ba4jUwP1HFy81z4WDJayfP6txWLwx/Bmfv7i9he5mKHyOIfUj3RG4YQ1VXPdGO5Vu
- eZxN0l9/DEUufaLZdLKHeK7E0T9xLJLPwGUfTIaVzPZcMHT5tGwguBoLmGeoksShp7
- rCfYyQoFkwS+5gFRpDJRAeTWM6gRrtECTEXfVs47qmB7FzC2FvDWrOU9yCWd328g52
- 3bZ0TmKi3zIysR0CpcClAHV9G2PNIRBr4e5/CIYxUYPzb6cf/kJTBhfsshwZbMoBL/
- awmrkk0H0oGUNxvUmXUyz76XR8TM+4YZS+/elkJuk71ScR2sP2Qe633hwDtd0My1eU
- TLBBU9mqCFnqg==
+ b=jwg8AlPnVZC1V+UkEhzZG+Qbw2JrhNHFgsPDD45hfJB9yQV1py6KVO6ic8QHeu6vf
+ 1j4Xh0ZhCMd+xHrFe8ULD4yYDhGXX+Mkoa5R37/Zy4A9O3jemTqRTTAxiWe9Q33Jz5
+ NUU+g14qt7jfVqRWPL5YIDvEht+SoSKWwzyf9MDloQX95x+L6WFmryxrpvXbDh3t8b
+ n8rEOlApano0QIxTzUyg0Ay3KC/KolNfEaMhovfxOrwPYYyICQ8EWD/qajXcuc35om
+ J4lLAbk//JkMlm5Eg4Xl69M31mhe8K2P/FoO7uLNexgum+iAuDrmssDi73aKD4A8Z+
+ AVJ9tOJKAa98w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Lin Cao <lincao12@amd.com>, Frank Min <Frank.Min@amd.com>,
+Cc: YuBiao Wang <YuBiao.Wang@amd.com>, Lijo Lazar <lijo.lazar@amd.com>,
  Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
  christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
  daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] drm/amdgpu: skip vpe dpm enable if
- dpm_enabled flag is false
-Date: Mon, 21 Dec 2026 12:06:06 -0500
-Message-ID: <20261221171316.1184659-1051-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amdgpu: fix the unit of the SR-IOV IP
+ discovery size check
+Date: Mon, 21 Dec 2026 12:06:10 -0500
+Message-ID: <20261221171316.1184659-1055-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -66,209 +66,330 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Lin Cao <lincao12@amd.com>
+From: YuBiao Wang <YuBiao.Wang@amd.com>
 
-[ Upstream commit c80aa8172d942fb1e2b4d72b54c6e3d3e32f6bc4 ]
+[ Upstream commit 2ff39b798b8c300ddaabb9d957b5852b2a3c940b ]
 
-amdgpu_dpm_enable_vpe() should be skipped if dpm_enabled is false
+ip_discovery_size_in_kb is in KB but was compared against
+DISCOVERY_TMR_SIZE, a byte count, so the check never fired.
 
-Signed-off-by: Lin Cao <lincao12@amd.com>
-Reviewed-by: Frank Min <Frank.Min@amd.com>
+Compare both sides in KB against a new 16KB SR-IOV bound, since 10KB does
+not cover new ASICs which need 0x2840, and drop the duplicate check below.
+
+Signed-off-by: YuBiao Wang <YuBiao.Wang@amd.com>
+Reviewed-by: Lijo Lazar <lijo.lazar@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Analysis: c80aa8172d942 "drm/amdgpu: skip vpe dpm enable if
-dpm_enabled flag is false" for the local tree (v7.3.6)**
+**Backport `2ff39b798b8c` to the checked-out Linux v7.3.6 tree
+(`1a0388846138`).** Its AMDGPU virtual-function driver accepts a host-
+reported IP discovery size of up to **10 MiB** and uses that size for
+allocation and device-memory reads. The patch enforces the intended **16
+KiB** limit before either operation. Both files merge cleanly with a
+three-way merge, the patched driver object compiles, and the size check
+passed boundary testing.
 
-## Phase 1: Commit message forensics
-- **1.1** Record: subsystem `drm/amdgpu` (VPE IP block). Verb "skip".
-  The intent is to stop calling `amdgpu_dpm_enable_vpe()` when
-  `adev->pm.dpm_enabled` is false.
-- **1.2** Record: tags are Signed-off-by Lin Cao (AMD), Reviewed-by
-  Frank Min (AMD) and Signed-off-by Alex Deucher (the amdgpu
-  maintainer). There is no Reported-by, Tested-by, Link, Fixes or Cc:
-  stable.
-- **1.3** Record: the body is one sentence and names no symptom. The
-  symptom is visible in the code (Phase 2): the SMU entry point issues a
-  `dev_WARN` and returns `-EOPNOTSUPP` when DPM is off.
-- **1.4** Record: this is a hidden fix. The old code already detected
-  `!dpm_enabled` and logged "Without PM, cannot support powergating",
-  but then called into the SMU anyway. The patch adds the missing early
-  return.
+### Phase 1 — Commit message
 
-## Phase 2: Diff analysis
-- **2.1** Record: one file, `amdgpu_vpe.c`, +3/−1, all in
-  `vpe_set_powergating_state()`. It is a single-function surgical fix.
-- **2.2** Record:
-  - Before: when `!dpm_enabled`, it logged a `dev_err` and fell through
-    to `amdgpu_dpm_enable_vpe()`.
-  - After: it logs the `dev_err` and returns 0.
-  - Only the DPM-off path changes.
-- **2.3** Record: logic fix (missing early return). The broken path in
-  this tree is `amdgpu_dpm_enable_vpe()` →
-  `amdgpu_dpm_set_powergating_by_smu()` → `smu_dpm_set_power_gate()`
-  (amdgpu_smu.c:400). When `!smu->pm_enabled || !adev->pm.dpm_enabled`,
-  that function fires `dev_WARN("SMU uninitialized but power %s
-  requested...")` and returns `-EOPNOTSUPP`. The caller then logs "DPM
-  %s vpe failed". Because `ret != 0`, `pm.pwr_state` is never updated.
-  As a result the "already in target state" short-circuit never fires,
-  and every call produces a new WARN.
-- **2.4** Record: the fix is obviously correct. When DPM is off the SMU
-  call fails anyway, so skipping it changes no hardware state. One side
-  effect: on GATE, `vpe->context_started = false` is no longer set when
-  DPM is off. That flag only drives the context-indicator write in
-  `vpe_ring_begin_use()`, which exists so the VPE firmware can request
-  DPM levels from PMFW (the comment above `amdgpu_vpe_configure_dpm`).
-  Without DPM that write has no purpose. Regression risk is very low.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `drm/amdgpu`, verb `fix`. The stated intent is
+to correct the units of the SR-IOV IP discovery size check. |
+| 1.2 Tags | `Signed-off-by: YuBiao Wang <YuBiao.Wang@amd.com>`,
+`Reviewed-by: Lijo Lazar <lijo.lazar@amd.com>`, `Signed-off-by: Alex
+Deucher <alexander.deucher@amd.com>`. These are all the trailers. |
+| 1.3 Body | The driver compares a size in KiB with a constant expressed
+in bytes. The author reports that newer ASICs need `0x2840` bytes, or
+10,304 bytes, which requires 11 whole KiB. The message gives no kernel
+version, crash trace, or field failure. Its phrase “never fired” applies
+to realistic discovery sizes. The old code does reject zero and values
+above 10,240 KiB. |
+| 1.4 Hidden fix | The subject and body explicitly identify a validation
+bug. Removing the duplicate check is secondary. |
 
-## Phase 3: Git history
-- **3.1** Record: blame shows the unguarded block came from
-  5f82a0c90ccaf0 "drm/amdgpu/vpe: enable vpe dpm" (v6.8 cycle). The
-  signature was later touched by 80d80511241cd3. The `dev_WARN` in the
-  SMU came from 85c1b9bd13b0b2 (v5.17 cycle). Both are present here.
-- **3.2** Record: there is no Fixes: tag. The effective origin is
-  5f82a0c90ccaf0, which is in this tree.
-- **3.3** Record: there are no later commits touching amdgpu_vpe.c after
-  c80aa8172d942 on master. Nothing in v7.3..HEAD touches the file, so
-  the fix is standalone.
-- **3.4** Record: the author's other commits are mostly SR-IOV fixes
-  (for example "fix ring timeout issue in gfx10 sr-iov environment" and
-  "fix failure mapping legacy queue when FLR"). That suggests an SR-IOV
-  trigger, but this is unverified. The patch was merged by Alex Deucher.
-- **3.5** Record: there are no dependencies. Only existing fields are
-  used.
+### Phase 2 — Diff and correctness
 
-## Phase 4: Mailing list
-- **4.1–4.5** Record: `b4 dig -c` and `-a` both failed with "Server
-  returned an error". `lei q` against lore returned unrelated results,
-  so lore search is not working right now. Review discussion, revisions
-  and any stable nomination are **UNVERIFIED**. Upstream, the commit
-  entered the tree via next-20261006.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `amdgpu_discovery.h` gains one line. `amdgpu_virt.c`
+gains two and loses nine. Total `+3/−9`, confined to one driver and one
+function, `amdgpu_virt_init_critical_region()`. |
+| 2.2 Hunks | The header defines a 16 KiB SR-IOV limit. The first C hunk
+converts that limit to KiB before comparing it with the header field,
+accepting `1..16` in place of `1..10240`. The second C hunk removes the
+later comparison against the copied value. Rejection uses the existing
+`-EINVAL` cleanup path. |
+| 2.3 Mechanism | This is a unit mismatch in an upper-bound check. In
+the local discovery path, the accepted value is shifted left by 10,
+passed to `kzalloc()`, and used as the read length when discovery comes
+from device memory. [Size conversion and allocation](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c:326) · [Memory
+read](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c:396) |
+| 2.4 Quality | Removing the duplicate is sound. The driver clears the
+table first and assigns the IP discovery size only after the first check
+passes. An absent entry therefore has size zero, which the removed
+upper-bound check also allowed. The principal compatibility risk is a
+legitimate host table above 16 KiB. The size documented by the author
+fits. |
 
-## Phase 5: Code semantics
-- **5.1** Record: the only function modified is
-  `vpe_set_powergating_state()`.
-- **5.2** Record: it is reached via
-  `amdgpu_device_ip_set_powergating_state(…VPE…)` from:
-  - `vpe_hw_init` (boot and resume, UNGATE)
-  - `vpe_hw_fini` (GATE)
-  - `vpe_idle_work_handler` (GATE)
-  - `vpe_ring_begin_use` (UNGATE on each new context, so on VPE job
-    submission from userspace)
-  - `vpe_ring_reset` (GATE and UNGATE)
-- **5.3** Record: the callee is `amdgpu_dpm_enable_vpe()` → SMU path, as
-  described in 2.3.
-- **5.4** Record: `dpm_enabled` stays false when:
-  - `amdgpu.dpm=0`: `smu->pm_enabled = !!amdgpu_dpm`, and `smu_hw_init`
-    returns before setting `dpm_enabled = true`.
-  - SR-IOV multi-VF mode: `smu_hw_init` returns early.
-  - SR-IOV FLR: `amdgpu_dpm_set_mp1_state` clears `dpm_enabled`.
-  - SMU setup failure.
+### Phase 3 — Git history
 
-  In those cases a WARN fires at boot (hw_init) and again on every VPE
-job submission after idle.
-- **5.5** Record: sibling VCN code already uses this guard, for example
-  vcn_v2_0.c:1014 `if (adev->pm.dpm_enabled)
-  amdgpu_dpm_enable_vcn(...)`. Within this file,
-  `amdgpu_vpe_configure_dpm` and `vpe_get_dpm_level` are already
-  guarded. The fix makes VPE consistent with them.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `07009df6494d` introduced the first comparison with SR-IOV
+critical regions v2. `b4a8fcc7826a` added the duplicate and the dynamic
+discovery path. Both are ancestors of local `HEAD`. Release ancestry
+places their first mainline release at **v6.19**. |
+| 3.2 Fixes target | The candidate has no `Fixes:` trailer. I inspected
+both blame-identified commits. An intervening fix, `00dc2ff51978`, made
+the **init-header** VRAM range check overflow-safe. The IP discovery
+entry retained its incorrect limit. |
+| 3.3 File history | `4fce3dfab54d` removed a dead negative-offset check
+in the same function. The upstream-side `b34364d35997` added a VRAM-size
+register fallback. Neither changes the discovery-size comparison or
+supplies a dependency for this patch. |
+| 3.4 Author | YuBiao Wang is a recurring AMDGPU SR-IOV contributor.
+Local examples include `39c21b811123` and `db5dcd476eb0`. Lijo Lazar,
+the reviewer, authored the earlier discovery-size increase
+`558fcb7d1157`. Alex Deucher, who signed off the candidate, is a listed
+AMDGPU maintainer. [MAINTAINERS](/home/sasha/linux-
+cve/MAINTAINERS:22684) |
+| 3.5 Dependencies | The candidate introduces its only new symbol. The
+local tree already has the v2 parser, size field, and consumer. The
+change can be backported on its own. |
 
-## Phase 6: Local tree
-- **6.1** Record: the tree is v7.3.6. The buggy code is present at
-  amdgpu_vpe.c:691-710.
-- **6.2** Record: `git apply --check` succeeds; the hunk applies at an
-  offset of −5 lines with no conflicts.
-- **6.3** Record: there is no other fix for this in the tree.
+### Phase 4 — Mailing-list evidence
 
-## Phase 7: Subsystem
-- **7.1** Record: amdgpu VPE, the video processing engine on recent AMD
-  APUs and dGPUs. Criticality is IMPORTANT/driver-specific.
-- **7.2** Record: the file is actively developed (new VPE IP versions,
-  ring reset support).
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` encountered archive server
+errors. The amd-gfx mirror yielded the September 24 standalone `[PATCH]`
+and the author's September 29 follow-up. The submitted and committed
+diffs have the same stable patch ID. The follow-up was a ping quoting
+Lijo Lazar's review. I found no revised diff, objection, or stable
+nomination in that thread. [Original submission](https://www.mail-
+archive.com/amd-gfx@lists.freedesktop.org/msg152058.html) · [Review
+thread](https://lore-kernel.gnuweeb.org/amd-
+gfx/20260929025646.3899495-1-YuBiao.Wang@amd.com/T/) |
+| 4.2 Recipients | The raw submission was addressed to `amd-
+gfx@lists.freedesktop.org`, with Alex Deucher, Hawking Zhang, and Lijo
+Lazar copied. The committed trailer records Lazar's review. [Original
+message headers](https://lore-kernel.gnuweeb.org/amd-
+gfx/20260924070131.2150481-1-YuBiao.Wang@amd.com/raw) |
+| 4.3 Bug report | There is no `Reported-by:` or `Link:` trailer. The
+thread gives the author's ASIC size requirement. I found no independent
+incident report, affected-user count, or hardware test result. |
+| 4.4 Series | The submission is unnumbered. The subject and
+author/field searches found the patch and its follow-up, with no
+companion patch identified. |
+| 4.5 Stable discussion | Searches of the stable-list mirror for the
+subject phrase and `ip_discovery_size_in_kb` returned no matches. |
 
-## Phase 8: Impact and risk
-- **8.1** Record: affects users of AMD hardware with VPE running with
-  DPM off: `amdgpu.dpm=0`, SR-IOV VFs, or SMU init or FLR failure paths.
-- **8.2** Record: in those configurations the trigger is deterministic.
-  It fires on boot and resume, and a local user submitting VPE work can
-  trigger it again.
-- **8.3** Record: repeated `dev_WARN` splats with stack traces, a
-  TAINT_WARN taint, error log spam, and a panic on `panic_on_warn`
-  systems. Severity is MEDIUM, or HIGH for `panic_on_warn` deployments.
-- **8.4** Record: the benefit is moderate and the risk is very low (3
-  lines, only the DPM-off path, the skipped call failed anyway). The
-  ratio favours backporting.
+### Phase 5 — Code semantics and reachability
 
-## Phase 9: Synthesis
-- **For:**
-  - It removes a real, reachable WARN storm.
-  - It is trivially correct and matches the existing VCN pattern.
-  - It was reviewed by AMD and merged by the maintainer.
-  - It applies cleanly and has no dependencies.
-  - The buggy code has been here since v6.8.
-- **Against:** the trigger needs a non-default or virtualised
-  configuration, and the commit message is terse.
-- **Unresolved:** the mailing-list discussion and the exact trigger the
-  author hit.
-- **Stable rules:**
-  1. Obviously correct: PASS.
-  2. Real bug: PASS (WARN plus failed SMU call on every powergate).
-  3. Important: PASS, marginally (WARN/panic_on_warn).
-  4. Small: PASS (+3/−1).
-  5. No new features: PASS.
-  6. Applies to this tree: PASS.
-- **Exception category:** none.
+| Step | Record: |
+|---|---|
+| 5.1 Function | `amdgpu_virt_init_critical_region()` is the sole
+modified function. [Local implementation](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1018) |
+| 5.2 Caller | Its single direct caller is
+`amdgpu_device_ip_early_init()`, inside the `amdgpu_sriov_vf(adev)`
+branch. The caller propagates the error. [VF early
+initialization](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c:2001) |
+| 5.3 Callees | The function allocates and reads the init header, checks
+its signature and checksum, validates the entries, then calls
+`amdgpu_ttm_init_vram_resv()` and enables dynamic critical regions.
+Rejected entries exit through `kfree(init_data_hdr)` before enablement.
+|
+| 5.4 Call chain | `amdgpu_pci_probe()` → `amdgpu_driver_load_kms()` →
+`amdgpu_device_init()` → `amdgpu_device_ip_early_init()` →
+`amdgpu_virt_init_critical_region()`. The PF mailbox provides the v2
+header location. This establishes reachability during guest PCI probe. I
+found no direct unprivileged userspace path for supplying the size. [PCI
+probe](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c:2452) · [Mailbox
+handling](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdgpu/mxgpu_nv.c:238) |
+| 5.5 Similar checks | The two affected comparisons were the matching
+uses of `DISCOVERY_TMR_SIZE` against KiB fields in AMDGPU. The nearby
+firmware-file check compares its byte length with the discovery buffer's
+byte capacity. [Firmware check](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c:435) |
 
-The fix is a 3-line guard that stops `dev_WARN` splats from the SMU
-every time VPE is power-gated or ungated while DPM is disabled. It is
-obviously correct, carries almost no risk, and applies cleanly to 7.3.y.
+### Phase 6 — Applicability to the checkout
 
-## Verification
-- [Phase 1] Parsed tags: Reviewed-by Frank Min, maintainer SoB Alex
-  Deucher; no Reported-by, Link or Fixes.
-- [Phase 2] Diff: early return added in `vpe_set_powergating_state()`;
-  confirmed the SMU `dev_WARN` + `-EOPNOTSUPP` at amdgpu_smu.c:400-404
-  and the `pwr_state` not being updated on error at amdgpu_dpm.c:115.
-- [Phase 3] git blame: block from 5f82a0c90ccaf0 (amd-drm-next-6.8);
-  `dev_WARN` from 85c1b9bd13b0b2 (5.17 cycle); both in tree.
-- [Phase 3] `git log` after c80aa8172d942 on amdgpu_vpe.c: no follow-
-  ups; v7.3..HEAD: no changes.
-- [Phase 4] b4 dig (-c, -a) and lei: lore server errors or irrelevant
-  results. UNVERIFIED.
-- [Phase 5] grep: five call sites of VPE powergating confirmed (hw_init,
-  hw_fini, idle work, begin_use, ring_reset); confirmed `dpm_enabled`
-  stays false with `amdgpu.dpm=0` (smu_hw_init) and on SR-IOV FLR
-  (amdgpu_dpm.c:185).
-- [Phase 5] VCN sibling guard confirmed at vcn_v2_0.c:1014.
-- [Phase 6] `git describe`: v7.3.6; `git apply --check` succeeded at
-  offset −5.
-- UNVERIFIED: which configuration the author actually hit (the SR-IOV
-  guess is based on the author's commit history).
+| Step | Record: |
+|---|---|
+| 6.1 Bug present | `git describe HEAD` returned `v7.3.6`, consistent
+with the Makefile. Both faulty comparisons are present at local lines
+1080 and 1155. [First comparison](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1080) ·
+[Duplicate](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1155) |
+| 6.2 Backport adjustment | Plain `git apply --check` accepted both C
+hunks and failed on the header because its upstream context includes
+`#include "discovery.h"`. Reduced-context application passed. A three-
+way merge succeeded for both files and added exactly one definition to
+the local header. The merged `amdgpu_virt.o` compiled. |
+| 6.3 Related fixes | Local path history and direct source inspection
+confirm that the earlier header-overflow fix left both IP discovery
+comparisons in place. I found no equivalent 16 KiB guard on this path. |
+
+### Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT**, with impact confined to the AMDGPU
+virtual-function initialization path. `amdgpu_virt.o` is part of the
+AMDGPU driver. |
+| 7.2 Activity | The most recent 20 local AMDGPU commits include fixes
+to VM handling, user queues, power management, and initialization
+failures. The driver is actively maintained. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Population | Guests using AMDGPU on an SR-IOV virtual function
+with the v2 dynamic critical-region protocol. |
+| 8.2 Trigger | During VF initialization, a host-provided header passes
+the preceding validation, marks the IP discovery entry valid, and
+advertises a size from 17 through 10,240 KiB. Trigger frequency in
+deployed systems is unverified. |
+| 8.3 Severity | **MEDIUM.** The verified consequence is an oversized
+allocation request and, if allocation succeeds on the device-memory
+path, an oversized discovery read. Allocation failure returns `-ENOMEM`
+from discovery setup and can prevent VF initialization. I found no
+evidence of a panic, corruption, or privilege escalation. |
+| 8.4 Trade-off | The benefit is a reliable bound before allocation and
+I/O. Regression risk is low given the narrow path, the retained error
+handling, and the documented 10,304-byte table fitting the limit. A
+complete inventory of host table sizes is unavailable. |
+
+### Phase 9 — Synthesis
+
+**9.1 Record:** The local bug, downstream use of the size, matching
+reviewed patch, clean three-way merge, object build, and boundary tests
+support backporting. The qualifications are the header context mismatch,
+limited hardware coverage, and absence of a verified field incident.
+
+**9.2 Record:**
+
+| Stable criterion | Result |
+|---|---|
+| Obviously correct and tested | **PASS** — reviewed, compiled, and
+tested across the old and new boundaries. Hardware validation remains
+unverified. |
+| Fixes a real user-affecting bug | **PASS** — the VF probe path
+consumes the incorrectly bounded size. |
+| Important issue | **PASS** — medium-severity driver reliability issue
+affecting allocation and device I/O during initialization. |
+| Small and contained | **PASS** — `+3/−9`, one driver, one function. |
+| No new feature or API | **PASS** — one internal constant and a
+corrected comparison. |
+| Applies to this tree | **PASS** — both files merged cleanly using the
+upstream parent as the three-way base. |
+
+**9.3 Record:** No exception is needed. This qualifies as a driver
+correctness fix.
+
+**9.4 Record:** Backport the candidate to v7.3.6 using the verified
+three-way merge.
+
+### Verification
+
+- **Phase 1:** Located the exact subject in path-limited upstream
+  history. `git show` verified the commit body, author, reviewer, and
+  both sign-offs.
+- **Phase 2:** Read all three hunks, checked `--numstat`, the `uint32_t`
+  header field, table initialization, size conversion, allocation, and
+  read sites. Confirmed `0x2840` is 10,304 bytes.
+- **Phase 3:** Used line-limited `git blame` on both files, inspected
+  the introducing and intervening commits, and ran path-limited file,
+  author, and function-history searches. `git merge-base --is-ancestor`
+  verified both introductions in `HEAD` and established the v6.19
+  release boundary.
+- **Phase 4:** `b4 dig -c`, `-a`, and `-w` could not retrieve results.
+  Direct archive queries, the mirror's raw headers, and the two-message
+  thread supplied the submission and recipients. `git patch-id --stable`
+  returned `8d898db4f752a04b77ed7003fe0d2d3bf619ca77` for both the email
+  and commit. The stable-list mirror returned no results for either
+  query.
+- **Phase 5:** Semcode was unavailable. `git grep`, `rg`, and source
+  reads verified the caller chain, VF and protocol gates, PF mailbox
+  input, error propagation, discovery allocation, and memory-read
+  length.
+- **Phase 6:** Checked `git describe HEAD`, the Makefile, recent file
+  history, and the relevant working files against `HEAD`. Ran plain and
+  reduced-context apply checks, then merged each file independently with
+  `git merge-file`. All checks completed.
+- **Phase 7:** Read `MAINTAINERS`, AMDGPU Kconfig and Makefiles, and the
+  20 most recent path-limited AMDGPU commits.
+- **Phase 8:** Compiled the predicates extracted from the original and
+  merged C source. All **10,243** tested inputs passed, covering
+  `0..10241` KiB and `UINT32_MAX`. Built the merged `amdgpu_virt.o` with
+  Kbuild in isolation and verified its dependency on the merged header.
+  The first build lacked the AMD RAS include path and succeeded after
+  using the driver's RAS Makefile.
+- **Phase 9:** Compared the results with the [local stable kernel
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:9). The scope of testing was the changed object and size
+  predicate. A full driver build, an SR-IOV hardware run, field
+  incidence, and compatibility with every host firmware remain
+  unverified.
 
 **YES**
 
- drivers/gpu/drm/amd/amdgpu/amdgpu_vpe.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.h |  1 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c      | 11 ++---------
+ 2 files changed, 3 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vpe.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vpe.c
-index 2b45010b7ebed..6eccae9271eb2 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vpe.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vpe.c
-@@ -694,8 +694,10 @@ static int vpe_set_powergating_state(struct amdgpu_ip_block *ip_block,
- 	struct amdgpu_device *adev = ip_block->adev;
- 	struct amdgpu_vpe *vpe = &adev->vpe;
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.h
+index 5b2b16f68576c..f66c3cb17e424 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.h
+@@ -27,6 +27,7 @@
+ #include <linux/debugfs.h>
  
--	if (!adev->pm.dpm_enabled)
-+	if (!adev->pm.dpm_enabled) {
- 		dev_err(adev->dev, "Without PM, cannot support powergating\n");
-+		return 0;
-+	}
+ #define DISCOVERY_TMR_SIZE      (10 << 10)
++#define DISCOVERY_TMR_SIZE_SRIOV (16 << 10)
+ #define DISCOVERY_TMR_OFFSET    (64 << 10)
  
- 	dev_dbg(adev->dev, "%s: %s!\n", __func__, (state == AMD_PG_STATE_GATE) ? "GATE":"UNGATE");
+ struct ip_discovery_top;
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c
+index 7a007f4916bcc..182f8bff30a1e 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c
+@@ -1077,7 +1077,8 @@ int amdgpu_virt_init_critical_region(struct amdgpu_device *adev)
+ 	/* Validation and initialization for each table entry */
+ 	if (IS_SRIOV_CRIT_REGN_ENTRY_VALID(init_data_hdr, AMD_SRIOV_MSG_IPD_TABLE_ID)) {
+ 		if (!init_data_hdr->ip_discovery_size_in_kb ||
+-				init_data_hdr->ip_discovery_size_in_kb > DISCOVERY_TMR_SIZE) {
++				init_data_hdr->ip_discovery_size_in_kb >
++					(DISCOVERY_TMR_SIZE_SRIOV >> 10)) {
+ 			dev_err(adev->dev, "Invalid %s size: 0x%x\n",
+ 				amdgpu_virt_dynamic_crit_table_name[AMD_SRIOV_MSG_IPD_TABLE_ID],
+ 				init_data_hdr->ip_discovery_size_in_kb);
+@@ -1151,14 +1152,6 @@ int amdgpu_virt_init_critical_region(struct amdgpu_device *adev)
+ 			init_data_hdr->bad_page_size_in_kb;
+ 	}
  
+-	/* Validation for critical region info */
+-	if (adev->virt.crit_regn_tbl[AMD_SRIOV_MSG_IPD_TABLE_ID].size_kb > DISCOVERY_TMR_SIZE) {
+-		dev_err(adev->dev, "Invalid IP discovery size: 0x%x\n",
+-				adev->virt.crit_regn_tbl[AMD_SRIOV_MSG_IPD_TABLE_ID].size_kb);
+-		r = -EINVAL;
+-		goto out;
+-	}
+-
+ 	/* reserved memory starts from crit region base offset with the size of 5MB */
+ 	amdgpu_ttm_init_vram_resv(adev, AMDGPU_RESV_FW_VRAM_USAGE,
+ 				  adev->virt.crit_regn.offset,
 -- 
 2.53.0
 
