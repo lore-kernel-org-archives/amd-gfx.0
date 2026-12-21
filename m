@@ -2,55 +2,53 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2155B609B0A2
-	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:31:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE5EF606A675
+	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:32:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LNgmTrlJ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n2Y6Pc4Z
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A1A1110F8A3;
-	Mon, 21 Dec 2026 17:31:43 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5C9D310F8BF;
+	Mon, 21 Dec 2026 17:32:12 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 031B710F8A3;
- Mon, 21 Dec 2026 17:31:37 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 08EB210F8AA;
+ Mon, 21 Dec 2026 17:32:06 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id DE46141FDA;
- Mon, 21 Dec 2026 17:31:36 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 034DE1F000E7;
- Mon, 21 Dec 2026 17:31:34 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id E30ED443B7;
+ Mon, 21 Dec 2026 17:32:05 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6836D1F000D9;
+ Mon, 21 Dec 2026 17:32:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797874296;
- bh=pihZGv4br+tQIMxCKj0vuAYfzzdhtwDqpuezRTap73U=;
+ s=k20260515; t=1797874325;
+ bh=Onm1XrHLqMXIljUe37soGqdXOOQJY5HcfP6jv1ofuKQ=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=LNgmTrlJPiv0Y8nVPgwzk7bfm0K0wTRZTe8S27U+ZT9bgFSKF/F3WRYrRnpyaaGZ/
- Y5iUCqz1hbCuTdcdOPN3HnSln/G7xUynL6UqpVPcH6OB5L+8sCViZQkNFpu8YGFsYR
- pDHtf3Lf6sXopp2vyE037waMT44EiCZe/1u8lgg4CUYOphVvTWMzvnGZSy/1dWojih
- NUf8ZiCMsR/8ZrzkSNq6LiJEDW4mLPkURcJtH04PDvX2qXBBgixBfEMJ5jIE0DzTXd
- Ysos8q823lKwpPA8KXDUIS24YewPsZdDmwVNptjR5IVtiBKPMcDn2Np2JcoyA0Uudr
- 92BHHmjWwUrWw==
+ b=n2Y6Pc4ZHWQBFA5ExoozQOangpnW1txZGXYuw+viUm7vG3xA6m/1MbkRGn0hY58Sj
+ aHaxfC8yJ6VzgIUMdNSPRLSI8Q7B69YVJy+RQiOkgqJoMxxYVRx/vTk8r+WsiePtAY
+ w2hs12PnOpmLt1PVYpHGhwd/qDgr8BNk8ZBml/ztWx2Jb6nKDzDoQsEZLnzDqtctUF
+ 1/noLZGA/LZiPRwTgahq0V45dfGGiXJonit06b8DeFwV3pEIwc8RxRZWytogLZzkfF
+ hKiaCCYVPTqV6zU62/Sd9j7LTnBnnNmZs8xDUP+EjG/7cgn2S7RrzIwm6grTVRJK7N
+ HhzUtw3tBBMsA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Fangzhi Zuo <jerry.zuo@amd.com>, Roman Li <roman.li@amd.com>,
- Chenyu Chen <chen-yu.chen@amd.com>,
- Daniel Wheeler <daniel.wheeler@amd.com>,
+Cc: =?UTF-8?q?Timur=20Krist=C3=B3f?= <timur.kristof@gmail.com>,
+ Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
  Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
- harry.wentland@amd.com, sunpeng.li@amd.com, Rodrigo.Siqueira@amd.com,
  christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
  daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Force DSC to 8bpp for SST DP
- tunneling over USB4
-Date: Mon, 21 Dec 2026 11:58:21 -0500
-Message-ID: <20261221171316.1184659-586-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] drm/amdgpu/ih: Don't perturb HW registers
+ when accessing soft IH ring
+Date: Mon, 21 Dec 2026 11:58:36 -0500
+Message-ID: <20261221171316.1184659-601-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -62,327 +60,383 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-25.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Fangzhi Zuo <jerry.zuo@amd.com>
+From: Timur Kristóf <timur.kristof@gmail.com>
 
-[ Upstream commit c30b9813bce1d9e2361dc80ef40208b045bde8ca ]
+[ Upstream commit 6006ff095465ee1f89531e29faa49b1d0cb5ea27 ]
 
-A 4K144 display attached through a USB4 (Thunderbolt) dock does not light
-up on DCN4.2.  The native DP link bandwidth reported for the sink is far
-larger than the USB4 tunnel can carry, so DSC is sized to the link and the
-resulting stream overflows the tunnel's granted bandwidth.  The bandwidth
-allocation request fails and the display stays dark.
+The soft IH ring is implemented entirely in software.
+We shouldn't read (or write) any HW registers when accessing it.
 
-When the endpoint is a USB4 DPIA with BW allocation enabled, force DSC and
-cap the target to 8 bpp in SST mode. This keeps the compressed stream within
-the tunnel budget and reserves headroom for other DP tunnels
-sharing the same host router.
-
-Reviewed-by: Roman Li <roman.li@amd.com>
-Signed-off-by: Fangzhi Zuo <jerry.zuo@amd.com>
-Signed-off-by: Chenyu Chen <chen-yu.chen@amd.com>
-Tested-by: Daniel Wheeler <daniel.wheeler@amd.com>
+Signed-off-by: Timur Kristóf <timur.kristof@gmail.com>
+Reviewed-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `c30b9813bce1` to the checked-out **v7.3.6** tree. Its AMD
-display driver enables USB4 bandwidth allocation on DCN4.2, yet its
-single-stream DisplayPort path still chooses compression using the
-native DP link bandwidth. AMD reported that this leaves a dock-connected
-4K 144 Hz display dark. The six-line fix applies cleanly and works
-independently of the adjacent MST patch. [Original
-patch](https://www.mail-archive.com/amd-
-gfx@lists.freedesktop.org/msg150989.html)
+The soft interrupt ring on this 7.3.6 tree still programs real GPU
+registers. The patch stops that, and it should be backported.
 
-### Phase 1 — Commit message
+This tree is Linux 7.3.6 (`git describe HEAD` is `v7.3.6`). The soft IH
+ring is a software queue: recoverable GPU page faults are copied into it
+and handled later on a workqueue. On IH 6.0, 6.1, and 7.0, draining that
+queue still writes GPU MMIO. Older interrupt handlers in this same tree
+already skip the software ring. This commit adds the same guard.
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `drm/amd/display` · **Force** · Enable Display Stream
-Compression (DSC) and cap its target at 8 bits per pixel for single-
-stream transport (SST) over a bandwidth-managed USB4 tunnel. |
-| 1.2 Tags | `Reviewed-by: Roman Li <roman.li@amd.com>` · `Signed-off-
-by: Fangzhi Zuo <jerry.zuo@amd.com>` · `Signed-off-by: Chenyu Chen
-<chen-yu.chen@amd.com>` · `Tested-by: Daniel Wheeler
-<daniel.wheeler@amd.com>` · `Signed-off-by: Alex Deucher
-<alexander.deucher@amd.com>`. These are all the trailers. |
-| 1.3 Body | The author reports a dark 4K 144 Hz display on DCN4.2
-through a USB4/Thunderbolt dock. The stream sized for the native DP link
-exceeds the tunnel grant, and the allocation request fails. The report
-identifies the hardware generation but gives no kernel release,
-bandwidth measurements, or stack trace. |
-| 1.4 Hidden fix | The subject describes a policy change. The body
-identifies the concrete failure it corrects during ordinary display use.
-|
+## Phase 1: Commit message
 
-### Phase 2 — Diff
+**Record:** [drm/amdgpu/ih] [Don't perturb] [skip hardware registers
+when the ring being accessed is the software IH ring]
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One hunk, **6 additions, 0 deletions**, in
-`apply_dsc_policy_for_stream()` in
-[amdgpu_dm_connector.c](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c:1266). |
-| 2.2 Before and after | Previously, the helper took its target-bpp
-override from the connector and passed the DP link bandwidth to the DSC
-calculator. The patch keeps that calculation and, for a USB4 DPIA whose
-`bw_alloc_enabled` flag is set, sets the per-stream maximum to `8 * 16`
-and `force_dsc_when_not_needed` to `true`. This affects normal stream
-setup. |
-| 2.3 Mechanism | This is a bandwidth-accounting mismatch. When the
-native link can carry the uncompressed timing, the calculator can leave
-DSC off. When compression is needed, it can choose a higher bitrate than
-the tunnel can carry. The two assignments address those two cases. [DSC
-target selection](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/dsc/dc_dsc.c:1530) |
-| 2.4 Quality and risk | The caller requires a DSC-capable sink and
-honors an explicit DSC disable. The calculator still checks encoder and
-decoder capabilities. The trade-off is that a qualifying tunnel with
-ample bandwidth can also get compression at the lower target. The code
-uses a fixed ceiling, so it cannot guarantee that every possible tunnel
-grant will suffice. |
+Tags in the commit:
+- Signed-off-by: Timur Kristóf
+- Reviewed-by: Tvrtko Ursulin
+- Signed-off-by: Alex Deucher (amdgpu maintainer)
+- No Fixes:, Reported-by:, Cc: stable, or Link: tag. That absence is
+  expected for a candidate and is not a reason to reject it.
 
-### Phase 3 — Git history
+The body states the failure mode directly: the soft ring has no
+hardware, so reading or writing interrupt-handler registers while
+servicing it is wrong. There is no stack trace and no version range.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `0e967e086e75` moved the helper into the connector file.
-Blame in its former location traces the native-link calculation to
-`998b7ad2efd4`, present by v5.14. The relevant hardware enablement came
-later. `a6713b890c79` enabled DCN4.2 USB4 bandwidth allocation and
-`bd096a56da7c` added its display resources. Both first appear in the
-v7.1 release lineage. The first observed failing kernel is unverified. |
-| 3.2 Fixes target | No `Fixes:` trailer. The attribution above comes
-from blame, the original changes, and release ancestry. |
-| 3.3 Related history | `c96d79332efa` added the local null-link guard.
-The candidate’s parent, `cd53dcd2a7d7`, fixes the separate MST bandwidth
-calculation. A later change, `0d7ee3341609`, extends the cap to tunnels
-with allocation disabled and explicitly preserves this candidate’s
-behavior when allocation is enabled. [Follow-up commit](https://linux.go
-oglesource.com/linux/kernel/git/torvalds/linux.git/+/0d7ee3341609151ceb6
-071e85e102e9b1806b6dc) |
-| 3.4 Author | Fangzhi Zuo authored the earlier SST policy refactor,
-this fix, and its MST companion. Local history also shows other DSC
-fixes from Zuo. `MAINTAINERS` lists Harry Wentland and Leo Li for AMD
-Display Core and Alex Deucher for AMDGPU. |
-| 3.5 Prerequisites | The endpoint type, allocation flag, both DSC
-options, and their consumers exist in v7.3.6. The MST companion changes
-a different function in a different file. The SST fix stands alone. |
+Mailing-list history (not in the commit text): this was patch 2/3 of
+“Improve soft IH ring” (May 2026), then patch 03/14 of a later retry-
+fault series (1 July 2026). Christian König added Reviewed-by on 2 July
+2026. The cover letter calls the register access a bug in the existing
+soft ring, separate from later retry-fault work.
 
-### Phase 4 — Mailing-list evidence
+This is a straightforward bug fix, not a disguised cleanup. The verb is
+“don’t perturb,” and the mechanism is “stop touching hardware that does
+not exist.”
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig`, `-a`, and `-w` returned
-archive errors. I recovered the original message from a lore mirror and
-verified that its patch ID matches the commit. The AMD-GFX subject
-search returned one posting, dated September 8, 2026. The archived
-thread shows no direct reply to patch 36, NAK, or requested revision.
-[Original message and thread](https://lore-kernel.gnuweeb.org/amd-
-gfx/20260908113338.2433445-37-chen-yu.chen@amd.com/) |
-| 4.2 Review and testing | The original went to `amd-gfx`, with both
-Display Core maintainers, reviewer Roman Li, and tester Daniel Wheeler
-copied. Wheeler reported series testing on four systems, including 4K
-144 Hz SST DSC and USB4 dock configurations. The report lists those
-cases separately, so it does not establish a retest of the precise
-failing combination. [Series test report](https://mail-archive.com/amd-
-gfx@lists.freedesktop.org/msg151294.html) |
-| 4.3 Bug report | The author’s submission documents the failure. There
-is no separate `Reported-by:` or `Link:` trailer. I could not establish
-an independent report or affected-user count. |
-| 4.4 Series | This was patch **36/66**. Patch **35/66** handles docks
-that fan out through an internal MST hub, whose DSC policy is computed
-separately. [MST companion](https://www.mail-archive.com/amd-
-gfx@lists.freedesktop.org/msg150910.html) |
-| 4.5 Stable discussion | The stable archive mirror returned no matches
-for the subject fragment or commit ID. A broader symptom search hit an
-anti-bot page. I found no verified stable nomination or objection in the
-material reviewed. |
+## Phase 2: Diff
 
-### Phase 5 — Code semantics
+**Record:** Four files, about +25 lines, no deletions. Functions:
+`ih_v6_0_get_wptr`, `ih_v6_0_set_rptr`, `ih_v6_1_get_wptr`,
+`ih_v6_1_set_rptr`, `ih_v7_0_get_wptr`, `ih_v7_0_set_rptr`,
+`navi10_ih_get_wptr`. Single-subsystem, surgical.
 
-| Step | Record: |
-|---|---|
-| 5.1 Modified function | `apply_dsc_policy_for_stream()` is the only
-modified function. |
-| 5.2 Callers | Its sole direct caller is `create_stream_for_sink()`,
-under `CONFIG_DRM_AMD_DC_FP`. Connector mode validation and AMD’s atomic
-modeset check both reach stream creation. [Caller and capability
-guard](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c:1585) |
-| 5.3 Callees | `dc_link_get_link_cap()` supplies the preferred or
-verified DP link settings. On direct SST DP, `dc_dsc_compute_config()`
-uses the options and sets a valid target before the caller marks the
-stream compressed. The later USB4 allocation path computes its request
-from the resulting stream timing, including DSC bits per pixel. [DSC
-calculation](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/dsc/dc_dsc.c:1992) · [USB4
-allocation](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/link/link_dpms.c:2360) |
-| 5.4 Reachability | A DRM atomic modeset reaches
-`amdgpu_dm_atomic_check()` → `dm_update_crtc_state()` →
-`amdgpu_dm_create_validate_stream_for_sink()` →
-`create_stream_for_sink()` → the changed helper. `DRM_IOCTL_MODE_ATOMIC`
-requires DRM master access. Ordinary display configuration by a
-compositor is sufficient. |
-| 5.5 Similar code | The eDP helper already uses `8 * 16` for its own
-target policy. MST computes its range separately in
-`compute_mst_dsc_configs_for_link()`. Neither supplies the missing USB4
-SST policy. |
+Before, every generation reads the software write pointer, then may
+treat bit 0 as `RB_OVERFLOW` and read/write `ih->ih_regs`. `set_rptr`
+either rings a doorbell or writes `IH_RB_RPTR`. After, if `ih ==
+&adev->irq.ih_soft`, `get_wptr` returns the software pointer and
+`set_rptr` returns immediately. Hardware rings are unchanged.
 
-### Phase 6 — Local applicability
+`navi10_ih_set_rptr` already returns for the soft ring. Only its
+`get_wptr` overflow fall-through is new. `ih_v6_1_set_rptr` inserts the
+check before the local declaration. The kernel build does not use
+`-Wdeclaration-after-statement` (that flag is only under `tools/`), and
+this is the form Christian König reviewed.
 
-| Step | Record: |
-|---|---|
-| 6.1 Affected code | `git describe HEAD` returned **v7.3.6**, at
-`1a0388846138`. Local DCN4.2 initialization enables USB4 allocation
-support. Link detection can set `bw_alloc_enabled`, and the SST helper
-still passes native-link bandwidth without the tunnel override.
-[Platform enablement](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:605) · [Allocation
-flag](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/link/protocols/link_dp_dpia_bw.c:228)
-|
-| 6.2 Clean application | `git apply --check --index --verbose`
-succeeded at line 1289 with a 22-line offset. The whitespace check also
-passed. No backport edits are needed. |
-| 6.3 Equivalent fix | Local source inspection and path-limited history
-found no equivalent SST override. The local tunnel validator can reject
-an oversized request, but that happens after stream sizing. [Tunnel
-validation](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/link/link_validation.c:720) |
+Category: logic/correctness. The soft ring’s register block is never
+programmed, and `use_doorbell` is never set, so the non-doorbell path
+does `WREG32(0, ih->rptr)`, which is `writel` to byte 0 of the MMIO BAR
+(`amdgpu_device_wreg`). The fix is the same early return already used by
+Vega, Tonga, SI, and the other older handlers. Hardware-ring behavior
+does not change, so regression risk is low.
 
-### Phase 7 — Subsystem
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT**, driver-specific. The affected path
-controls whether an AMD-connected external display can operate at the
-requested mode. |
-| 7.2 Activity | The latest 20 local AMD display changes include DCN4.2,
-connector, and stream-validation fixes. The relevant policy and platform
-support are present in the checkout. |
+**Record:** `ih_v6_0_set_rptr` comes from `6e02c0ed4bb5c3` (Stanley
+Yang, 2022-02-22). `ih_v6_1_set_rptr` from `0ba96fd3c017f8` (Ben Li,
+2023-05-10). `ih_v7_0_set_rptr` from `12443fc53e7d7f` (Likun Gao,
+2023-03-08). Those copies never grew the soft-ring guard. The Navi
+overflow fall-through is the leftover of `de8341ee3ce731` (Mukul Joshi,
+2022-08-12, “Fix interrupt handling on ih_soft ring”), which is an
+ancestor of HEAD. Its comment says “update wptr and return,” but the
+code still falls through when bit 0 is set.
 
-### Phase 8 — Impact and risk
+No Fixes: tag. Sibling commits from the May series are already in this
+tree: `29b5def20a2cc` (“amdgpu/ih6.1: Fix minor version”) and
+`ba2977dcce721` (“Use system unbound workqueue for soft IH ring”, later
+renamed to `system_dfl_wq` by `c52d32e6e7932`). This patch does not
+depend on them. Later “use `IH_SW_RING_SIZE`” patches are not in this
+tree and are not required. `ih_v6_1` still allocates `PAGE_SIZE`.
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | AMD Display Core users with a DSC-capable SST display
-behind a USB4 DPIA operating in bandwidth-allocation mode. DCN4.2 is the
-reported platform. |
-| 8.2 Trigger | Requesting a mode whose selected stream bandwidth
-exceeds the tunnel budget. The documented example is 4K at 144 Hz
-through a dock. It occurs in mode selection and allocation. Frequency
-across devices is unverified. |
-| 8.3 Severity | **HIGH for the affected configuration.** The requested
-mode produces no usable display output. The evidence establishes a
-display failure, with no reported system crash or data loss. |
-| 8.4 Balance | **High benefit for affected users, low regression
-risk.** Six guarded lines restore a usable output in the reported case.
-The main cost is potentially unnecessary compression on other qualifying
-tunnels. |
+The July 2026 `amd-drm-next-7.3` pull contained the minor-version and
+workqueue patches and did not contain this one. That is why 7.3.6 still
+has the bug. Timur Kristóf is a regular amdgpu contributor; Alex Deucher
+applied it and Christian König reviewed it.
 
-### Phase 9 — Decision
+## Phase 4: Mailing list
 
-**9.1 Record:** The strongest evidence for backporting is the reported
-loss of display output, the reachable local code path, the matching
-reviewed patch, the series test report, and the clean application. The
-main reservation is the fixed 8 bpp policy. The exact failing hardware
-combination was not independently tested in this checkout.
+**Record:** Original submission:
+https://lists.freedesktop.org/archives/amd-gfx/2026-May/144511.html
+(series https://lists.freedesktop.org/archives/amd-
+gfx/2026-May/144509.html). Tvrtko Ursulin asked about moving function
+pointers onto the ring; the author declined a cross-generation refactor
+and kept the early returns. No NAK. Resubmitted 2026-07-01 as patch
+03/14 with Tvrtko’s Reviewed-by already applied. Christian König replied
+Reviewed-by the next day. No stable nomination and no objection turned
+up. `b4 dig` was not run: the commit is not in this checkout, so there
+is no local SHA. Lore was fetched directly.
 
-**9.2 Record:**
+The workqueue patch was AUTOSEL’d separately. This register fix was not.
+The two are independent.
 
-| Stable criterion | Result |
-|---|---|
-| 1. Obviously correct and tested | **PASS** — both options have the
-required effect in the local calculator. The commit carries a tester’s
-sign-off backed by a public series test report. |
-| 2. Fixes a real user-visible bug | **PASS** — AMD documented a dark
-dock-connected display. |
-| 3. Important issue | **PASS** — loss of the requested display output
-is a significant hardware compatibility failure. |
-| 4. Small and contained | **PASS** — six additions in one existing
-helper. |
-| 5. No new feature or API | **PASS** — the patch sets two existing,
-internal per-stream options. |
-| 6. Applies to this tree | **PASS** — indexed dry-run application
-succeeded against v7.3.6. |
+## Phase 5: Call chain
 
-**9.3 Record:** Hardware-specific workaround for an existing supported
-display path, consistent with the [local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:8).
+**Record:** Modified functions are the `get_wptr` / `set_rptr` ops
+installed for that GPU’s IH block (`ih_v6_0.c` line 811, and the
+matching tables in the other files). They are used for every ring,
+including `ih_soft`.
 
-**9.4 Record:** Take the SST fix as written for this checkout.
+Callers:
+- `amdgpu_ih_process()` calls both, from the IH workqueue
+  `amdgpu_irq_handle_ih_soft()`.
+- `amdgpu_ih_get_wptr()` is also used by
+  `amdgpu_ih_wait_on_checkpoint_process_ts()` and
+  `amdgpu_gmc_filter_faults_remove()`.
 
-### Verification
+Reachable path today: a retryable VM fault whose IV is still on ring 0
+hits `amdgpu_gmc_handle_retry_fault()` (`gmc_v10_0.c`, `gmc_v11_0.c`,
+`gmc_v12_0.c`, `gmc_v12_1.c`), which calls `amdgpu_irq_delegate()`. That
+writes the IV into `ih_soft` and queues `amdgpu_ih_process()`.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Matched the supplied subject against the upstream Git ref and read
-the commit body, author, parent, and complete trailers with `git show`.
-Confirmed upstream ancestry. |
-| 2 | Inspected the diff, `--numstat`, surrounding connector branches,
-DSC defaults, target selection, and capability checks. Confirmed one
-guarded hunk and both policy effects. |
-| 3 | Blamed the helper before and after its file move, inspected the
-platform enablement commits, tested release ancestry, and searched path-
-limited file and author history. Read both the MST companion and later
-USB4 follow-up. |
-| 4 | Tried all three `b4 dig` modes and retried through a mirror. After
-the lookup errors, fetched the raw message, checked its recipients, and
-matched its `git patch-id --stable` value,
-`6a4afbc48a88a88f37d9b27a955e635b3cd433b8`. Checked the thread, series
-test reply, AMD-GFX search, and stable archive searches. |
-| 5 | Traced the connector and atomic callers, DRM access check, DSC
-calculator, USB4 bandwidth request, and sibling eDP/MST policies in the
-local sources. |
-| 6 | Checked `HEAD`, the Makefile version, DCN4.2 initialization,
-allocation-flag assignment, local source and history, ancestry, and dry-
-run patch application. Confirmed the original hunk fits without
-modification. |
-| 7 | Read the Display Core and AMDGPU `MAINTAINERS` entries and the
-latest 20 path-limited display commits. |
-| 8 | Cross-checked the reported symptom against local router-budget
-validation and stream bandwidth calculation. The local `.config`
-disables AMDGPU. I did not build or run the fix on the affected
-hardware. |
-| 9 | Compared the findings with `Documentation/process/stable-kernel-
-rules.rst`. The exact first failing release, number of affected users,
-and a before/after test on the specific dock remain unverified. |
+On IH 6.x/7.0, ring 1 is programmed to take only GFX client `0xa`,
+source 0, and only when `ih1` exists (discrete GPUs).
+`UTCL2_1_0__SRCID__FAULT` and `VMC_1_0__SRCID__VM_FAULT` are both source
+0, but VMC’s client id is `0x12`, not `0xa`. MMHUB retry faults stay on
+ring 0 and are delegated. APU GFX faults also stay on ring 0 because
+`ih1` is not allocated. A userspace client that triggers a recoverable
+GPU fault can enter this path.
+
+`amdgpu_ih_ring_write()` stores a 4-byte-aligned pointer, and
+`RB_OVERFLOW` is bit 0, so `get_wptr` does not touch hardware on the
+normal software-pointer path. `set_rptr` does, on every drain:
+`use_doorbell` is false and `ih_rb_rptr` is 0, so it writes MMIO dword
+0.
+
+The same early-return pattern is already in `si_ih.c`, `tonga_ih.c`,
+`cik_ih.c`, `cz_ih.c`, `iceland_ih.c`, `vega10_ih.c`, and `vega20_ih.c`.
+Vega10/Vega20 still have the `get_wptr` overflow fall-through; this
+commit does not change them.
+
+## Phase 6: This tree
+
+**Record:** The buggy code is present. `ih_v6_0.c`, `ih_v6_1.c`, and
+`ih_v7_0.c` have no `ih_soft` check in `get_wptr` or `set_rptr`.
+`navi10_ih_set_rptr` already returns; `navi10_ih_get_wptr` still falls
+through. Those IP blocks are selected for OSS 6.0.x, 6.1.x/6.4.0,
+7.0.0/7.1.0, and OSS 5.x respectively (`amdgpu_discovery.c`).
+
+The patch context matches the functions in this checkout, so it should
+apply cleanly. Nothing else in this tree fixes the same hole. `git log
+--grep` on these files does not show another “don’t perturb” commit.
+
+## Phase 7: Subsystem
+
+**Record:** `drivers/gpu/drm/amd/amdgpu/` interrupt handling. Important,
+not core: it affects RDNA2/RDNA3/RDNA4 AMD GPUs, which are widely used.
+The IH files are actively maintained (recent overflow, SR-IOV, and CAM
+commits on the same files).
+
+## Phase 8: Impact and risk
+
+**Record:** Driver-specific, but common hardware. Trigger is a retryable
+VM fault that is still on the primary IH ring: MMHUB faults on discrete
+IH 6/7 GPUs, and GFX-hub faults on APUs that have no IH1. An
+unprivileged process that can submit GPU work can raise those faults.
+
+Failure mode: each soft-ring drain writes the software read pointer to
+GPU MMIO offset 0. That is unintended hardware state change during fault
+handling. It is not a demonstrated oops in the commit message. The 2022
+fix for the same mistake describes it as broken interrupt handling, and
+the register block for this ring was never initialized, so the write
+cannot be the real rptr register. Severity is high for affected GPUs
+(GPU misbehavior or a hang), not a universal panic.
+
+Benefit is high for IH 6/7 users and low for Navi, where `set_rptr` is
+already safe and the new `get_wptr` return only matters if bit 0 is set.
+Risk is very low: about 25 lines, hardware rings untouched, same pattern
+as handlers that have shipped since 2022.
+
+## Phase 9: Decision
+
+For backporting: real register write on an existing fault path; same bug
+class as `de8341ee3ce731`, which is already in this tree; tiny and
+obviously correct; Reviewed-by Christian König and Tvrtko Ursulin;
+Signed-off-by Alex Deucher; code is in 7.3.6 and the patch stands alone.
+
+Against: no crash report in the message; Navi `get_wptr` is latent
+because the software writer never sets bit 0; Vega10/Vega20 keep that
+same latent hole; the series cover letter also talks about future retry-
+fault work. That future work is not what makes the write happen.
+`amdgpu_irq_delegate()` already queues the soft ring.
+
+Stable rules:
+1. Obviously correct and tested: PASS. Early return, maintainer review,
+   identical to in-tree handlers.
+2. Fixes a real bug: PASS. Soft-ring drain writes MMIO on IH 6/7.
+3. Important: PASS. Unintended GPU register write on a userspace-
+   triggerable fault path.
+4. Small and contained: PASS. Four files, about 25 lines.
+5. No new features or APIs: PASS.
+6. Applies here: PASS. The unfixed functions are in this tree and match
+   the diff.
+
+Not a device-id, quirk, devicetree, build, or documentation exception.
+It is a straight correctness fix.
+
+## Verification
+
+- [Phase 1] Commit text parsed. Tags are Timur Kristóf SOB, Tvrtko
+  Ursulin Reviewed-by, Alex Deucher SOB. No Fixes, Reported-by, or Cc
+  stable.
+- [Phase 1] Cover letter fetched:
+  https://lists.freedesktop.org/archives/amd-gfx/2026-May/144509.html.
+  It calls the register access a bug in the existing soft ring.
+- [Phase 2] Local functions read. IH 6.0/6.1/7.0 `set_rptr` has no soft-
+  ring return. Navi `set_rptr` already returns at `navi10_ih.c:532`.
+  Navi `get_wptr` still falls through at line 459.
+- [Phase 2] `init_register_offset()` programs `ih` and `ih1` only. Soft-
+  ring `ih_regs` stays zero. `use_doorbell` is set only on `ih` and
+  `ih1`.
+- [Phase 2] `amdgpu_device_wreg()` writes `(reg * 4)` into `rmmio` when
+  that offset is inside the BAR. Register 0 is a real `writel`.
+- [Phase 2] `IH_RB_WPTR__RB_OVERFLOW` is bit 0
+  (`osssys_6_1_0_sh_mask.h`). `amdgpu_ih_ring_write()` stores `(wptr <<
+  2) & ptr_mask`, so bit 0 is clear on the normal path.
+- [Phase 3] `git blame` on the three `set_rptr` functions: introduced
+  2022-02-22, 2023-05-10, and 2023-03-08, with no later soft-ring guard.
+- [Phase 3] `git merge-base --is-ancestor de8341ee3ce731 HEAD`
+  succeeded. That 2022 fix is in this tree and does not cover IH v6/v7.
+- [Phase 3] `29b5def20a2cc` and `ba2977dcce721` are in this tree. The
+  July 2026 drm-next-7.3 pull lists those two and not this patch.
+- [Phase 3] `ih_v6_1_sw_init` still calls `amdgpu_ih_ring_init(...,
+  PAGE_SIZE, true)`. The later ring-size patches are absent.
+- [Phase 4] Patch and review fetched. Tvrtko suggested a larger
+  refactor; the author kept the early returns. Christian König:
+  Reviewed-by, 2026-07-02. No NAK.
+- [Phase 4] `b4 dig` not run. UNVERIFIED as a b4 result: the commit
+  object is not in this checkout. Lore was used instead.
+- [Phase 5] `amdgpu_ih_process()` calls `set_rptr`.
+  `amdgpu_irq_delegate()` writes `ih_soft` and queues that worker
+  (`amdgpu_irq.c:547-548`).
+- [Phase 5] GFX redirect in `ih_v6_0_irq_init` is client `0xa`, source
+  0, and only if `ih1.ring_size` is set. VMC client is `0x12`
+  (`soc15_ih_clientid.h`). VMC source 0 stays on ring 0.
+- [Phase 5] `gmc_v11_0.c` registers VMC source 0 and GFX/UTCL2 source 0,
+  both defined as 0 in `irqsrcs_vmc_1_0.h`.
+- [Phase 6] `git describe HEAD` is `v7.3.6`. Makefile
+  `VERSION/PATCHLEVEL/SUBLEVEL` is 7.3.6. The unfixed `set_rptr` bodies
+  are in this checkout.
+- [Phase 6] `si_ih_get_wptr` and `tonga_ih_get_wptr` already `goto out`
+  for `ih_soft`. IH v6/v7 do not.
+- [Phase 8] Exact architectural name of MMIO dword 0 was not looked up.
+  UNVERIFIED which named register that is. The write itself is verified:
+  offset 0 because `ih_rb_rptr` was never initialized.
+
+The fix is small, matches handlers that have been in this tree since
+2022, and stops a real MMIO write on the retry-fault path that 7.3.6
+already uses.
 
 **YES**
 
- drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ drivers/gpu/drm/amd/amdgpu/ih_v6_0.c   | 7 +++++++
+ drivers/gpu/drm/amd/amdgpu/ih_v6_1.c   | 7 +++++++
+ drivers/gpu/drm/amd/amdgpu/ih_v7_0.c   | 7 +++++++
+ drivers/gpu/drm/amd/amdgpu/navi10_ih.c | 4 ++++
+ 4 files changed, 25 insertions(+)
 
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-index a2dd197eee53a..646be46bae724 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-@@ -1294,6 +1294,12 @@ static void apply_dsc_policy_for_stream(struct amdgpu_dm_connector *aconnector,
- 	link_bandwidth_kbps = dc_link_bandwidth_kbps(aconnector->dc_link,
- 							dc_link_get_link_cap(aconnector->dc_link));
+diff --git a/drivers/gpu/drm/amd/amdgpu/ih_v6_0.c b/drivers/gpu/drm/amd/amdgpu/ih_v6_0.c
+index 535c84e55558f..275af1ebca7c5 100644
+--- a/drivers/gpu/drm/amd/amdgpu/ih_v6_0.c
++++ b/drivers/gpu/drm/amd/amdgpu/ih_v6_0.c
+@@ -450,6 +450,10 @@ static u32 ih_v6_0_get_wptr(struct amdgpu_device *adev,
+ 	struct amdgpu_ih_regs *ih_regs;
  
-+	if (aconnector->dc_link->ep_type == DISPLAY_ENDPOINT_USB4_DPIA &&
-+	    aconnector->dc_link->dpia_bw_alloc_config.bw_alloc_enabled) {
-+		dsc_options.max_target_bpp_limit_override_x16 = 8 * 16;
-+		dsc_options.force_dsc_when_not_needed = true;
-+	}
+ 	wptr = le32_to_cpu(*ih->wptr_cpu);
 +
- 	/* Set DSC policy according to dsc_clock_en */
- 	dc_dsc_policy_set_enable_dsc_when_not_needed(
- 		aconnector->dsc_settings.dsc_force_enable == DSC_CLK_FORCE_ENABLE);
++	if (ih == &adev->irq.ih_soft)
++		goto out;
++
+ 	ih_regs = &ih->ih_regs;
+ 
+ 	if (!REG_GET_FIELD(wptr, IH_RB_WPTR, RB_OVERFLOW))
+@@ -525,6 +529,9 @@ static void ih_v6_0_set_rptr(struct amdgpu_device *adev,
+ {
+ 	struct amdgpu_ih_regs *ih_regs;
+ 
++	if (ih == &adev->irq.ih_soft)
++		return;
++
+ 	if (ih->use_doorbell) {
+ 		/* XXX check if swapping is necessary on BE */
+ 		*ih->rptr_cpu = ih->rptr;
+diff --git a/drivers/gpu/drm/amd/amdgpu/ih_v6_1.c b/drivers/gpu/drm/amd/amdgpu/ih_v6_1.c
+index 699c274d357ec..9dbc201314108 100644
+--- a/drivers/gpu/drm/amd/amdgpu/ih_v6_1.c
++++ b/drivers/gpu/drm/amd/amdgpu/ih_v6_1.c
+@@ -410,6 +410,10 @@ static u32 ih_v6_1_get_wptr(struct amdgpu_device *adev,
+ 	struct amdgpu_ih_regs *ih_regs;
+ 
+ 	wptr = le32_to_cpu(*ih->wptr_cpu);
++
++	if (ih == &adev->irq.ih_soft)
++		goto out;
++
+ 	ih_regs = &ih->ih_regs;
+ 
+ 	if (!REG_GET_FIELD(wptr, IH_RB_WPTR, RB_OVERFLOW))
+@@ -481,6 +485,9 @@ static void ih_v6_1_irq_rearm(struct amdgpu_device *adev,
+ static void ih_v6_1_set_rptr(struct amdgpu_device *adev,
+ 			       struct amdgpu_ih_ring *ih)
+ {
++	if (ih == &adev->irq.ih_soft)
++		return;
++
+ 	struct amdgpu_ih_regs *ih_regs;
+ 
+ 	if (ih->use_doorbell) {
+diff --git a/drivers/gpu/drm/amd/amdgpu/ih_v7_0.c b/drivers/gpu/drm/amd/amdgpu/ih_v7_0.c
+index 6de9e87e04e1a..bd332e8cc5bf4 100644
+--- a/drivers/gpu/drm/amd/amdgpu/ih_v7_0.c
++++ b/drivers/gpu/drm/amd/amdgpu/ih_v7_0.c
+@@ -457,6 +457,10 @@ static u32 ih_v7_0_get_wptr(struct amdgpu_device *adev,
+ 	struct amdgpu_ih_regs *ih_regs;
+ 
+ 	wptr = le32_to_cpu(*ih->wptr_cpu);
++
++	if (ih == &adev->irq.ih_soft)
++		goto out;
++
+ 	ih_regs = &ih->ih_regs;
+ 
+ 	if (!REG_GET_FIELD(wptr, IH_RB_WPTR, RB_OVERFLOW))
+@@ -527,6 +531,9 @@ static void ih_v7_0_set_rptr(struct amdgpu_device *adev,
+ {
+ 	struct amdgpu_ih_regs *ih_regs;
+ 
++	if (ih == &adev->irq.ih_soft)
++		return;
++
+ 	if (ih->use_doorbell) {
+ 		/* XXX check if swapping is necessary on BE */
+ 		*ih->rptr_cpu = ih->rptr;
+diff --git a/drivers/gpu/drm/amd/amdgpu/navi10_ih.c b/drivers/gpu/drm/amd/amdgpu/navi10_ih.c
+index bed0eb4b6ec3b..6a6df8d76de4b 100644
+--- a/drivers/gpu/drm/amd/amdgpu/navi10_ih.c
++++ b/drivers/gpu/drm/amd/amdgpu/navi10_ih.c
+@@ -456,6 +456,10 @@ static u32 navi10_ih_get_wptr(struct amdgpu_device *adev,
+ 		 */
+ 		wptr = le32_to_cpu(*ih->wptr_cpu);
+ 
++		if (ih == &adev->irq.ih_soft)
++			goto out;
++
++
+ 		if (!REG_GET_FIELD(wptr, IH_RB_WPTR, RB_OVERFLOW))
+ 			goto out;
+ 	}
 -- 
 2.53.0
 
