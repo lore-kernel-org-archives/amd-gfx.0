@@ -2,43 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FE976078BEF
-	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:29:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0728F60FB6AF
+	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:30:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dsuUsOes
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L9lRtr0q
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C5E9210F892;
-	Mon, 21 Dec 2026 17:29:36 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 05E8A10F899;
- Mon, 21 Dec 2026 17:29:31 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8FEAA10F89D;
+	Mon, 21 Dec 2026 17:30:36 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 66E9B10F89C;
+ Mon, 21 Dec 2026 17:30:30 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 6FCEA62447;
- Mon, 21 Dec 2026 17:29:30 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E6F121F000E7;
- Mon, 21 Dec 2026 17:29:28 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 2FE854538B;
+ Mon, 21 Dec 2026 17:30:30 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B6A31F000DC;
+ Mon, 21 Dec 2026 17:30:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797874170;
- bh=CvOnpk+Fr91PfSItug33w5KRb0ACboevUsEkU6cSGgo=;
+ s=k20260515; t=1797874230;
+ bh=sCn5/pjVQQY2CEUEroylE9RQTIj0oqBgwZiLOJk6SEI=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=dsuUsOes6rzMlP4Y9ELua2akSiklADugYt4xTQrh1RjisGUt2ZQ5OJYUQy15uA2p8
- EAeoZaBlAm5aBi6V05WmNbypcuNfHm+QWCbDgCtBFo7lG9VVO+HXPXbmZc3c0/LsO3
- KL1XuVVs8rEEX48LKrOW9n/Tt5Jx2DcjJTwt2n8fY/LxEW384b2fdHFIeChYxqD/YY
- jrYcIdFWcRelgHi/a1oMWn1MODNVSMkmJa/Zo3I2AhJzVTRWXYbzNaHGEQelLA+gJ3
- NRVSg9PnISdPnsbN42CplE13lO1JU5YPf4+PT+YLxeJAVi1B+FLjn7NiSH6eQL9pXp
- gqJJsY78eKuIw==
+ b=L9lRtr0q3anSBjxVptM1ARq5a8x08sB6irIrSU0ZL9zk0KX1/6XMJVESbsLqlEDZg
+ mZV9MXJy1TLf70M9K/VfUnbppPj4FL0oaz3BUqVV3cYSJAh1yNOrRcmAVHgH/xf8N8
+ DWKmIbBrBfAc/6ZvRhjWziZjyiWlO+Jnw66cNT4fqcxdlADc5Unyn9nsUSYs46w2Z5
+ F0t35gQKU26aaR9WL00z9GFcePL3Oc14/dW8u2dGMYbYXDIQObSTiVP0UGWpVB3hoI
+ LFIrhDHymy2yyPFwgcw22RmCtdTQBW1VSX78HAmF3kTNCk7xPGg8m76r24snqNKBm2
+ 8i9YBj3Koz+wA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Willian Oliveira <williandossantosdeoliveira287@gmail.com>,
+Cc: Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>,
  Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
+ harry.wentland@amd.com, sunpeng.li@amd.com, Rodrigo.Siqueira@amd.com,
  christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
  daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] drm/amdgpu/gfx8: fix register_list_format
- leak in gfx_v8_0_init_microcode
-Date: Mon, 21 Dec 2026 11:57:12 -0500
-Message-ID: <20261221171316.1184659-517-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amd/display: fix kernel-doc warnings for
+ amdgpu_display_manager
+Date: Mon, 21 Dec 2026 11:57:46 -0500
+Message-ID: <20261221171316.1184659-551-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -62,306 +63,311 @@ Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Willian Oliveira <williandossantosdeoliveira287@gmail.com>
+From: Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>
 
-[ Upstream commit 0a64c644a3e499438502731ca20a1e63e675dd95 ]
+[ Upstream commit 5119c2114595b7aadf77649c2b909088a37a86ad ]
 
-gfx_v8_0_init_microcode() allocates rlc.register_list_format before
-loading the MEC firmware.
+scripts/kernel-doc reports missing and excess member descriptions
+for struct amdgpu_display_manager:
 
-If loading one of the subsequent firmware files fails, the function
-returns through the error path without freeing register_list_format.
+  struct member 'power_module' not described
+  struct member 'hdmi_frl_status_polling_wq' not described
+  struct member 'hdmi_frl_status_polling_delay_ms' not described
+  struct member 'boot_time_crc_info' not described
+  Excess struct member 'dm_boot_time_crc_info' description
 
-Use gfx_v8_0_free_microcode() in the error path so all previously
-allocated firmware resources, including register_list_format, are
-released.
+Add @power_module to the main struct doc, document
+hdmi_frl_status_polling_wq/work/delay_ms with separate inline
+comments, and rename @dm_boot_time_crc_info to @boot_time_crc_info
+to match the actual member name.
 
-Signed-off-by: Willian Oliveira <williandossantosdeoliveira287@gmail.com>
+Signed-off-by: Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `0a64c644a3e4` to the checked-out **v7.3.6**
-tree. A primary MEC firmware failure leaves one kernel allocation behind
-on each affected GFX8 probe. The normal teardown skips the GFX block
-because its software initialization failed. The patch closes that gap
-with the existing cleanup helper, applies cleanly, and passed 24 mocked
-test cases using the patched functions from this checkout.
+**Backport `5119c2114595` to the checked-out `v7.3.6` tree.** I
+reproduced all five distinct kernel-doc warnings on the local header.
+With warnings treated as errors, the checker exited `3`. The upstream
+patch applied without adjustment, the same check then exited `0` with no
+warnings, and the generated documentation contained the corrected member
+descriptions. The preprocessed C header was identical before and after.
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | `drm/amdgpu/gfx8`, action `fix`. The stated intent is to
-free the RLC register-list allocation when microcode initialization
-fails. |
-| 1.2 Tags | `Signed-off-by: Willian Oliveira
-<williandossantosdeoliveira287@gmail.com>` and `Signed-off-by: Alex
-Deucher <alexander.deucher@amd.com>`. These are the complete trailers. |
-| 1.3 Body | The author identifies the allocation, the subsequent
-firmware request, and the incomplete cleanup. The symptom is unreclaimed
-kernel memory after failed initialization. The message gives no affected
-version, crash trace, reproducer, or field report. |
-| 1.4 Hidden fix | The leak is explicit. Replacing duplicated cleanup
-matters because the existing helper also frees the register list. |
+| 1.1 Subject | Subsystem `drm/amd/display`, action `fix`. The stated
+intent is to correct kernel-doc warnings for `struct
+amdgpu_display_manager`. |
+| 1.2 Tags | The complete trailer list is `Signed-off-by: Omokefe
+Emmanuel Onanaroghene <emmaonana18@gmail.com>` and `Signed-off-by: Alex
+Deucher <alexander.deucher@amd.com>`. There are no reporter, tester,
+reviewer, fixes, link, or stable trailers. |
+| 1.3 Body | The message identifies four missing member descriptions and
+one excess description. The power module lacks an entry, the FRL
+workqueue description names the delayed-work member, the delay lacks an
+entry, and the CRC description names the type instead of the member. The
+message gives no affected version or runtime failure. |
+| 1.4 Hidden fix | The subject describes the defect accurately. Both
+hunks change documentation comments exclusively. |
 
-### Phase 2 — Diff and ownership
+### Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | One file, `drivers/gpu/drm/amd/amdgpu/gfx_v8_0.c`, one
-hunk, **+1/−6**. Only `gfx_v8_0_init_microcode()` changes. |
-| 2.2 Before and after | At `out:`, the `if (err)` branch previously
-released six firmware pointers individually. It now calls
-`gfx_v8_0_free_microcode()`. The error log and return value are the
-same. |
-| 2.3 Mechanism | One `kmalloc()` holds both the register format and
-restore data. `register_restore` points inside `register_list_format`,
-so freeing the base pointer releases both. A failed primary MEC request
-or validation reaches `out:` after this allocation. A MEC2 failure alone
-does **not** take that exit because the initializer clears `err`. |
-| 2.4 Quality and risk | The helper releases the firmware references and
-frees the base pointer. It skips MEC2 on Stoney and Topaz, exactly where
-the initializer skips requesting MEC2. Earlier failures are safe because
-the device starts zeroed and `kfree(NULL)` is valid. |
-
-The ownership and error branches can be read together in the local
-source. [Cleanup helper](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/gfx_v8_0.c:925) · [Allocation and
-interior pointer](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/gfx_v8_0.c:1084) · [Primary MEC error
-handling](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/gfx_v8_0.c:1119) · [MEC2 error
-handling](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/gfx_v8_0.c:1148)
+| 2.1 Inventory | One header,
+`drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h`, with 13 insertions
+and 2 deletions. No function or declaration changes. |
+| 2.2 Hunk behavior | The first hunk adds `@power_module` to the main
+struct comment. The second gives `hdmi_frl_status_polling_wq`,
+`hdmi_frl_status_polling_work`, and `hdmi_frl_status_polling_delay_ms`
+their own descriptions and renames `@dm_boot_time_crc_info` to
+`@boot_time_crc_info`. |
+| 2.3 Mechanism | Kernel-doc matches descriptions to member names. The
+old FRL label already matched the delayed-work member, which explains
+why the checker flagged the queue and delay while displaying the queue
+description under the work item. |
+| 2.4 Quality | The corrected names match the declarations. The driver
+initializes the polling delay to 200 ms and passes the field through
+`msecs_to_jiffies()` when queuing the work. The patched header passes
+strict kernel-doc checking and produces identical preprocessed C. |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame | `2b6cd9779707` introduced the allocation before the MEC
-request in 2016. Its error exit already omitted the free. Ancestry
-checks place the introduction in the v4.7 development cycle and confirm
-it is in local `HEAD`. |
-| 3.2 Fixes trailer | There is no `Fixes:` trailer to follow. Inspection
-of the blame-identified introducing commit independently confirmed the
-original defect. |
-| 3.3 File history | `13331ac384e8` supplied the helper’s register-list
-free. `0aaafb7359d2` later changed the firmware-release calls. Neither
-repaired this error exit. Recent GFX8 reset and compute-queue changes do
-not overlap the affected functions. |
-| 3.4 Author | Willian Oliveira also contributed the GFX6 firmware
-teardown fix `cc172e177795`. `MAINTAINERS` lists Alex Deucher, the
-second signatory, and Christian König as the Radeon/AMDGPU maintainers.
-|
-| 3.5 Prerequisites | All required code is present. The local helper and
-initializer are byte-identical to the candidate’s upstream parent.
-Applying the patch to a copy also produced byte-identical functions to
-the upstream result. |
+| 3.1 Blame | `b034c5b0d831` introduced the CRC label mismatch in the
+v7.1 development cycle. `3c108046e1d6` added the undocumented power
+member and `5c9b8b27a883` added the FRL declarations and mismatched
+label in the v7.2 cycle. All three are ancestors of local `HEAD`. |
+| 3.2 Fixes target | No `Fixes:` trailer. The three introducing diffs
+independently confirm the origins above. |
+| 3.3 File history | Recent local header changes include IRQ register
+locking and display-module changes. The local header retained all three
+documentation defects. |
+| 3.4 Author | The author-filtered AMD display history returned this
+candidate on `origin/master` and no commits on local `HEAD`. The
+checkout lists Alex Deucher, the committer and second signatory, as a
+Radeon/AMDGPU DRM maintainer. |
+| 3.5 Prerequisites | All referenced members exist locally. Applying the
+candidate alone fixed every reported warning. |
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing list
 
 | Step | Record: |
 |---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the patch ID. `-a`
-found one revision, v1, posted September 5, 2026. Deucher confirmed
-upstream application on September 8. An automated review raised a
-separate concern about pre-existing firmware-header validation. The
-thread contained no objection to this cleanup and no stable nomination.
-[Original discussion](https://lore.kernel.org/amd-
-gfx/20260905133405.3733-1-williandossantosdeoliveira287@gmail.com/) |
-| 4.2 Recipients | `b4 dig -w` identified Deucher, König, `amd-gfx`, and
-`dri-devel`. Deucher replied. The retrieved discussion contains no
-independent test report or formal `Reviewed-by:`. |
-| 4.3 Bug report | There is no `Reported-by:` or `Link:` trailer. The
-retrieved messages describe the leak but give no affected-user count or
-observed failure rate. |
-| 4.4 Series | The submission is a standalone `[PATCH]`. Revision and
-author searches found no companion patch needed for the fix. |
-| 4.5 Stable discussion | The stable-list lookup found no matching
-discussion. A control query returned messages from that list, and the
-cross-list exact-subject search returned only the original patch and its
-two replies. |
+| 4.1 Submission | `b4 dig` matched the exact patch ID. It found one
+revision, v1, dated September 15, 2026. Alex Deucher replied that he had
+applied it. The two-message thread contains no change request,
+objection, or stable nomination. [Original submission](https://lore.kern
+el.org/all/20260915005421.20570-1-emmaonana18@gmail.com/) · [Maintainer
+reply](https://lore.kernel.org/all/CADnq5_Orei9+6ZjCC2jTt8jrPM+w6jx5i1Wo
+LxZWj9treOdzXQ@mail.gmail.com/) |
+| 4.2 Recipients | `b4 dig -w` confirmed that AMD Display Core
+maintainers Harry Wentland and Leo Li, reviewer Rodrigo Siqueira, and
+AMDGPU maintainers Alex Deucher and Christian König were copied. The
+submission went to `amd-gfx`, `dri-devel`, and `linux-kernel`. |
+| 4.3 Reports | Independent kernel test robot documentation-build
+reports contain the same diagnostics. The September 23 report lists all
+five. The number of affected human users is unknown. [September 5
+report](https://lore.kernel.org/all/202609051521.dVjPj9Zw-
+lkp@intel.com/) · [September 23 report](https://lore.kernel.org/all/2026
+09231806.ILZP6Fy0-lkp@intel.com/) |
+| 4.4 Series | `b4 dig -a` found a standalone `[PATCH]` v1. The author-
+and-subject archive search also returned only that submission. |
+| 4.5 Stable discussion | The stable archive returned no matches for
+either the exact subject or the combination of
+`hdmi_frl_status_polling_delay_ms` and `kernel-doc`. |
 
-### Phase 5 — Call paths
-
-| Step | Record: |
-|---|---|
-| 5.1 Functions | The patch modifies `gfx_v8_0_init_microcode()` and
-calls the existing `gfx_v8_0_free_microcode()`. |
-| 5.2 Callers | The initializer’s sole direct caller is
-`gfx_v8_0_sw_init()`, which returns the firmware error immediately. The
-existing cleanup caller is `gfx_v8_0_sw_fini()`. |
-| 5.3 Callees | `amdgpu_ucode_request()` loads and validates firmware.
-`amdgpu_ucode_release()` releases a firmware reference and clears its
-pointer. The GFX8 helper also calls `kfree()` on the separate register-
-list allocation. |
-| 5.4 Reachability and unwind | PCI probe → `amdgpu_driver_load_kms()` →
-`amdgpu_device_init()` → `amdgpu_device_ip_init()` → GFX8 `sw_init` →
-microcode initialization. The dispatcher sets `status.sw` only after
-`sw_init` succeeds. Teardown skips blocks with that flag clear. This
-explains both the old leak and why the new free runs only once on this
-failure path. |
-| 5.5 Similar pattern | The neighboring GFX7 initializer already calls
-its own microcode cleanup helper from its firmware-error exit. |
-
-[GFX8 caller](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/gfx_v8_0.c:1956) · [Initialization
-flag](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c:2377) · [Teardown
-guard](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c:2960) · [GFX7
-precedent](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/gfx_v7_0.c:975)
-
-### Phase 6 — Applicability to this checkout
+### Phase 5 — Code semantics
 
 | Step | Record: |
 |---|---|
-| 6.1 Local defect | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. The Makefile independently reports 7.3.6. The checkout
-contains both the allocation and the firmware-only error exit. |
-| 6.2 Application | `git apply --check --index --verbose` passed. The
-hunk landed four lines earlier with no edit required. |
-| 6.3 Equivalent fix | The local error branch still omits the free, and
-the teardown guard prevents a later free. A path-limited history search
-found no equivalent repair. |
+| 5.1 Functions | No function was added or modified. The documented
+object is `struct amdgpu_display_manager`. |
+| 5.2 Callers | There are no changed runtime callers. The AMDGPU Display
+Manager manual directly includes this header with a `kernel-doc`
+directive. [Display Manager manual source](/home/sasha/linux-
+cve/Documentation/gpu/amdgpu/display/display-manager.rst:11) |
+| 5.3 Callees | No changed callees. The documentation consumer parses
+the header and renders its member descriptions. |
+| 5.4 Reachability | Running `scripts/kernel-doc` as an unprivileged
+user reproduced the problem without GPU hardware or a running AMDGPU
+driver. |
+| 5.5 Similar patterns | The same struct documents `hpd_rx_offload_wq`
+directly above its declaration. Earlier local commit `a10ea0ff90c1`
+corrected an analogous `@replay_mode` label in this header. |
 
-### Phase 7 — Subsystem context
+### Phase 6 — Local applicability
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **IMPORTANT**, hardware-specific. This is AMDGPU
-graphics initialization for devices using the GFX8 callbacks. |
-| 7.2 Activity | The last 20 local AMDGPU commits include active fixes
-to resource handling, VM handling, and power management. The age of this
-particular bug is established separately by blame and ancestry. |
+| 6.1 Presence | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. The local header contains the power member, all three
+FRL members, and the mismatched CRC label. [Power
+member](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h:592) · [FRL and
+CRC members](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h:731) |
+| 6.2 Difficulty | `git apply --check` passed against the checkout. The
+unmodified upstream diff also applied to a temporary copy of the `HEAD`
+header. |
+| 6.3 Equivalent fix | Earlier kernel-doc fixes touched other labels.
+The five diagnostics reproduced on `HEAD`, establishing that those fixes
+did not resolve this defect. |
+
+### Phase 7 — Subsystem
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT** subsystem, AMDGPU Display Core. The
+affected output is the driver’s developer documentation. |
+| 7.2 Activity | The latest 20 local display-subsystem commits cover
+trace events, display timing, link handling, and other driver fixes. The
+header also has recent changes, and the clean application test accounts
+for that churn. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 Population | Systems using `CONFIG_DRM_AMDGPU` and a GFX8 device,
-including Tonga, Fiji, Carrizo, Stoney, Topaz, Polaris, and Vega M. |
-| 8.2 Trigger | Earlier firmware loads and the RLC allocation must
-succeed, then primary MEC loading or validation must fail. This occurs
-during device initialization. The inspected manual bind interface is
-owner-write-only. No direct unprivileged trigger or field frequency was
-established. |
-| 8.3 Severity | **LOW per failed probe.** One allocation, sized by the
-two RLC list lengths, is lost on each affected attempt. Repeated failed
-probes can accumulate the loss. The firmware error already accounts for
-the failed probe. No crash, corruption, or OOM was demonstrated. |
-| 8.4 Trade-off | **Modest benefit, very low regression risk.** The
-patch reclaims memory on a verified error path. It reuses the same
-owner-specific helper as normal teardown, changes no interface, and
-preserves successful initialization in the test cases. |
+| 8.1 Population | Documentation readers, builders, and CI jobs that
+check this header. |
+| 8.2 Trigger | Parsing the unpatched header reproduced the warnings.
+Ordinary ReST generation completed with diagnostics. Enabling `-Werror`
+made the header check fail. |
+| 8.3 Severity | **LOW** overall. The generated member reference is
+inaccurate, and strict validation fails reproducibly. No runtime failure
+is implicated by the diff. |
+| 8.4 Trade-off | Modest, demonstrated benefit and very low regression
+risk. The fix restores accurate output and a passing check using comment
+edits alone. |
 
-### Phase 9 — Stable criteria and synthesis
+### Phase 9 — Synthesis
 
-**9.1 Record:** The case for backporting is the verified ownership
-error, the absence of a later cleanup, the exact local code match, and
-passing focused tests. The limiting factor is impact: the leak requires
-a failed probe. Hardware testing, field frequency, and affected-user
-count remain unverified.
+**9.1 Record:** The local reproduction, independent build reports,
+corrected rendered output, and clean application support the backport.
+The limiting factor is impact: the benefit is confined to documentation
+and its validation. A full Sphinx manual build was not run, so the
+passing result applies specifically to this header.
 
-**9.2 Record:** I applied the requested criteria against the checkout’s
-[stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:6).
+**9.2 Record:** The local stable rules require a real benefit and
+exclude trivial edits without one. This patch clears a demonstrated
+checker failure. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:8)
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Ownership and teardown agree.
-All 24 mocked cases passed on the patched local functions. |
-| Fixes a real bug | PASS | The existing error path loses a successful
-`kmalloc()` allocation. |
-| Important enough for stable | PASS | Each affected probe permanently
-loses kernel memory. The concrete resource loss justifies this contained
-repair despite its low per-event severity. |
-| Small and contained | PASS | One error branch in one function, +1/−6.
-|
-| No new feature or API | PASS | One call to an existing private helper.
-|
-| Applies to the local tree | PASS | Index check and application to a
-temporary copy both succeeded. |
+| 1. Obviously correct and tested | PASS | Correct member names,
+verified ReST output, strict check passes. |
+| 2. Fixes a real problem | PASS | Both local testing and independent
+documentation builds produced the diagnostics. |
+| 3. Serious failure | FAIL | Low-severity documentation and validation
+issue. |
+| 4. Small and contained | PASS | One header, two hunks, 13 insertions
+and 2 deletions. |
+| 5. No new features or APIs | PASS | Only comments changed.
+Preprocessed C was identical. |
+| 6. Applies to this tree | PASS | Clean application and successful
+post-application validation on `v7.3.6`. |
 
-**9.3 Record:** No exception category is needed. This is an ordinary
-resource-leak fix.
+**9.3 Record:** The requested documentation-fix exception applies. The
+change corrects substantive member descriptions and clears five
+diagnostics.
 
-**9.4 Record:** The verified leak and low-risk repair justify
-backporting to v7.3.6.
+**9.4 Record:** The verified documentation benefit and clean, comment-
+only backport justify inclusion in this checkout.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Read the commit object and compared its subject, body, trailers,
-and before/after blob IDs with the supplied candidate. Both blobs
-matched. The initially searched local `master` did not yield the commit.
-A path-limited search on `linux-next/master` located it, and an ancestry
-check confirmed it reached mainline. |
-| 2 | Compared the blobs and `--numstat`. Read the allocation, pointer
-assignment, firmware requests, both MEC error branches, cleanup helper,
-zeroed device allocation, and NULL-safe release implementations. |
-| 3 | Ran line-limited blame, inspected the introducing commit, checked
-ancestry against `v4.6`, `v4.7-rc1`, and `HEAD`, searched path-limited
-file and author history, and checked `MAINTAINERS`. Compared the
-complete affected function bodies before and after application. |
-| 4 | Ran `b4 dig` with the commit, `-a`, `-w`, and `-m`, then read all
-three archived messages. Direct web access failed and the direct stable
-feed returned HTTP 403. The `b4`/public-inbox queries recovered the
-thread and cross-list results. The stable subject query returned no
-match, and its control query succeeded. |
-| 5 | Semcode was unavailable. Used source searches and function-body
-inspection to trace PCI probe, software initialization, status
-assignment, teardown, firmware release, and the GFX7 sibling. |
-| 6 | Checked the Git tag, commit ID, Makefile version, scoped history,
-and local error exit. Ran the index application check and applied the
-candidate to a temporary copy. The reviewed source file in the checkout
-remained clean. |
-| 7 | Read the DRM and AMDGPU build files, GFX8 IP registration and
-callbacks, maintainer entry, and the latest 20 path-limited AMDGPU
-commits. |
-| 8 | Checked the bind permission and firmware error handling. Compiled
-the exact patched initializer and cleanup helper in a userspace harness
-with mocked firmware and allocation calls. Six scenarios across Tonga,
-Polaris 10, Stoney, and Topaz covered success, early firmware failure,
-allocation failure, missing primary MEC, primary MEC validation failure,
-and missing MEC2. All 24 cases returned the expected status and balanced
-the tracked resources after cleanup. |
-| 9 | Read the local stable rules and checked each criterion against the
-preceding evidence. The tests exercised the extracted functions. A full
-driver build, physical-GPU run, and field incidence remain unverified. |
+| 1 | Checked the repository root, Makefile version, and `git describe
+HEAD`. The matching project directory had no memory index. A path-
+limited subject lookup located the commit on `origin/master`. `git show`
+confirmed its message and two trailers. |
+| 2 | Checked raw blob IDs, `--stat`, `--numstat`, both hunks, and `diff
+--check`. Inspected FRL initialization and scheduling. Compared
+preprocessor output before and after, byte for byte. |
+| 3 | Ran line-limited blame, inspected the three introducing diffs, and
+checked ancestry against release tags and `HEAD`. Reviewed path-limited
+header history, author history, related-subject searches, and
+`MAINTAINERS`. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m` and read both archived
+messages. Direct web and Atom requests failed. Lore’s mbox search
+succeeded for the author, warning text, and both stable-list queries.
+Read the diagnostic lines in both robot reports. |
+| 5 | Inspected the local header, connector code, manual directive,
+Sphinx kernel-doc implementation, and earlier `replay_mode` fix.
+Generated ReST before and after and checked the member descriptions. |
+| 6 | Inspected the local declarations, checked that the target header
+had no working-tree changes, ran `git apply --check` in the checkout,
+and applied the patch to an isolated copy of the `HEAD` file. |
+| 7 | Checked the AMD Display Core and Radeon/AMDGPU entries in
+`MAINTAINERS` and the latest 20 path-limited display commits. |
+| 8 | Ran the checker as UID 1000. Strict mode emitted five distinct
+warnings twice and exited `3` before patching. After patching it emitted
+none and exited `0`. Ordinary ReST generation exited `0` in both cases.
+|
+| 9 | Compared the measured scope, strict-check results, and
+applicability with the checkout’s stable rules and the requested
+documentation exception. Full-manual build status and the human user
+count remain unverified. |
 
 **YES**
 
- drivers/gpu/drm/amd/amdgpu/gfx_v8_0.c | 7 +------
- 1 file changed, 1 insertion(+), 6 deletions(-)
+ drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v8_0.c b/drivers/gpu/drm/amd/amdgpu/gfx_v8_0.c
-index 7f91186ef1d1e..b213870ecb96c 100644
---- a/drivers/gpu/drm/amd/amdgpu/gfx_v8_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/gfx_v8_0.c
-@@ -1211,12 +1211,7 @@ static int gfx_v8_0_init_microcode(struct amdgpu_device *adev)
- out:
- 	if (err) {
- 		dev_err(adev->dev, "gfx8: Failed to load firmware %s gfx firmware\n", chip_name);
--		amdgpu_ucode_release(&adev->gfx.pfp_fw);
--		amdgpu_ucode_release(&adev->gfx.me_fw);
--		amdgpu_ucode_release(&adev->gfx.ce_fw);
--		amdgpu_ucode_release(&adev->gfx.rlc_fw);
--		amdgpu_ucode_release(&adev->gfx.mec_fw);
--		amdgpu_ucode_release(&adev->gfx.mec2_fw);
-+		gfx_v8_0_free_microcode(adev);
- 	}
- 	return err;
- }
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
+index 881c8d1c3cc0d..e550e7b5de475 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
+@@ -330,6 +330,7 @@ struct hpd_rx_irq_offload_work {
+  * @backlight_link: Link on which to control backlight
+  * @backlight_caps: Capabilities of the backlight device
+  * @freesync_module: Module handling freesync calculations
++ * @power_module: Module handling power calculations
+  * @hdcp_workqueue: AMDGPU content protection queue
+  * @fw_dmcu: Reference to DMCU firmware
+  * @dmcu_fw_version: Version of the DMCU firmware
+@@ -728,16 +729,26 @@ struct amdgpu_display_manager {
+ 		char reply_data[0x40];  // Cannot include dmub_cmd here
+ 	} fused_io[8];
+ 	/**
+-	 * @hdmi_frl_status_polling_work:
++	 * @hdmi_frl_status_polling_wq:
+ 	 *
+ 	 * workqueue for 200ms frl status polling
+ 	 */
+ 	struct workqueue_struct *hdmi_frl_status_polling_wq;
++	/**
++	 * @hdmi_frl_status_polling_work:
++	 *
++	 * Delayed work for 200ms HDMI FRL status polling.
++	 */
+ 	struct delayed_work hdmi_frl_status_polling_work;
++	/**
++	 * @hdmi_frl_status_polling_delay_ms:
++	 *
++	 * Delay, in milliseconds, between HDMI FRL status polls.
++	 */
+ 	unsigned int hdmi_frl_status_polling_delay_ms;
+ 
+ 	/**
+-	 * @dm_boot_time_crc_info:
++	 * @boot_time_crc_info:
+ 	 *
+ 	 * Buffer info for the boot time crc.
+ 	 */
 -- 
 2.53.0
 
