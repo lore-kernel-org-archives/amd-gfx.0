@@ -2,42 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86EA1606CC6C
-	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:28:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6004860777AE
+	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:29:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZbGlqbXa
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kTwVNJND
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 27ABD10F882;
-	Mon, 21 Dec 2026 17:28:30 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 44D4710F882;
- Mon, 21 Dec 2026 17:28:23 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E048D10F88B;
+	Mon, 21 Dec 2026 17:28:54 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 81E2F10F88E;
+ Mon, 21 Dec 2026 17:28:49 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id AE65662445;
- Mon, 21 Dec 2026 17:28:22 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FFDE1F008B3;
- Mon, 21 Dec 2026 17:28:20 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 68E2E42D97;
+ Mon, 21 Dec 2026 17:28:49 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65F871F000D9;
+ Mon, 21 Dec 2026 17:28:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797874102;
- bh=6bi3Euvn/S9nU3eo9X7tCJnvPaBDox0cDB0Ti3WImxs=;
+ s=k20260515; t=1797874129;
+ bh=+jj97Sjo0tGM6On069jyt+yIgYSFsVXaCK/qo66ZaLo=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=ZbGlqbXaF/f0Rd+Ldv0KI0pGQlzgLI/QNbAZoBUpFQ7LiaAyQnYVSAeuUPHsw5yz2
- JMCN/tf2A1mcBu45l+x1qHusXMKFB/EI2aN5N9P7PgGT+W56nYzYQmswkYrEEorTE8
- H2dyNNZJThA6TfR5ZskyotZtzX7aAf9zdDNA5XASGK2uyrhlNAbvWgDWhrY5cy6s9q
- zL2CURhSRCcit0VxyqbLvsCdVuNr66KsLqO1HWlwICz70xJOzE/f2tZ2qRhY8MIjQz
- 6AcT2V9B17VwMkX9UPB+RH4IxgcA4VK0CUDbPeql96sX7bTBV1Z+bX+pH4a/FVQvDE
- WHF+40vGdZneA==
+ b=kTwVNJNDU/uDPIR9Vnthq5VxCrlVVHC+1Wa+Sy5WFP988AxSLhDqmRzOXfZbScIvw
+ xscFmudOXkTBQel6SeZRvalKaj5CT/uOzRm83uw02hulzEnq8Z6ts9RktpbfkBAfbo
+ ivxJ3lHBbxrkkXtqjtW4ZIiitgepGraAJgWElY6Kxr2c+5LID6txhd1ufXbBQ3hzq2
+ Sy0iRAjhJar/nKvKviQ0zcSgPgKnP7dX2IHZaFDKLZrBd6/MXWgweBYp1mG3aW15jh
+ bQBQBJOmSKQZbBNrqa9PgT4fAVrzUGxuseBwLcOuOBZbn6vg/7Lt2qNVddUrieqjLp
+ IPO++/FG5o0fA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Mukul Joshi <mukul.joshi@amd.com>, Felix Kuehling <felix.kuehling@amd.com>,
+Cc: Relja Vojvodic <Relja.Vojvodic@amd.com>,
+ Dillon Varone <dillon.varone@amd.com>, Alex Hung <alex.hung@amd.com>,
+ Dan Wheeler <daniel.wheeler@amd.com>,
  Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
+ harry.wentland@amd.com, sunpeng.li@amd.com, Rodrigo.Siqueira@amd.com,
  christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
  daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amdgpu: Update no-retry PTE flags for GFX12
-Date: Mon, 21 Dec 2026 11:56:36 -0500
-Message-ID: <20261221171316.1184659-481-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Update HDMI link rate and DSC
+ handling for DCN60
+Date: Mon, 21 Dec 2026 11:56:49 -0500
+Message-ID: <20261221171316.1184659-494-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -65,391 +69,639 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Mukul Joshi <mukul.joshi@amd.com>
+From: Relja Vojvodic <Relja.Vojvodic@amd.com>
 
-[ Upstream commit 34e63f01ee8d94aebd9fdf82aacb1a9387d8c040 ]
+[ Upstream commit f7b1e1654e4d766bd7838e6f4777ca8aecd8c228 ]
 
-The current combination of PTE flags to translate a retry
-fault into a no-retry fault is not valid for GFX12. Use a
-valid no-retry PTE flags combination that works for GFX 12.
+[WHAT]
+- Updated switch cases to handle new link rates
+- Reverted set stream attribute behaviour to DCN401 version to unblock
+  DSC on DCN 60
 
-Signed-off-by: Mukul Joshi <mukul.joshi@amd.com>
-Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
+Reviewed-by: Dillon Varone <dillon.varone@amd.com>
+Signed-off-by: Relja Vojvodic <Relja.Vojvodic@amd.com>
+Signed-off-by: Alex Hung <alex.hung@amd.com>
+Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-This commit should be backported to the checked-out tree. That tree is
-Linux 7.3.6, it already has GFX12, and it still programs the pre-GFX12
-no-retry PTE encoding on the compute retry-fault path.
+This commit should be backported to the checked-out tree, Linux 7.3.6.
+DCN60 HDMI Fixed Rate Link (FRL) support is already in this tree, and
+the patch corrects two failures on that path: HDMI Display Stream
+Compression (DSC) is programmed and then immediately undone, and 16/20
+Gbps links are treated as 10 Gbps or as an unspecified encoding.
 
 ## Phase 1: Commit message forensics
 
-**Step 1.1:** Record: [drm/amdgpu] [Update] [Replace the PTE flag
-combination used to turn a retry fault into a no-retry fault on GFX12.]
+**Step 1.1:** Record: [drm/amd/display] [Update] HDMI link-rate switch
+cases and DCN60 DSC stream-attribute handling.
 
-**Step 1.2:** Record: Tags present:
-- Signed-off-by: Mukul Joshi \<mukul.joshi@amd.com\> (author)
-- Reviewed-by: Felix Kuehling \<felix.kuehling@amd.com\> (KFD
-  maintainer)
-- Signed-off-by: Alex Deucher \<alexander.deucher@amd.com\> (amdgpu
-  maintainer)
-- No Fixes:, Reported-by:, Tested-by:, Link:, or Cc: stable. Absence of
-  Fixes:/Cc: stable is expected for this review and is not a negative
-  signal.
+**Step 1.2:** Record: Reviewed-by: Dillon Varone
+<dillon.varone@amd.com>. Signed-off-by: Relja Vojvodic, Alex Hung, Alex
+Deucher. Tested-by: Dan Wheeler. No Fixes:, Reported-by:, Cc: stable, or
+Link: tags. That absence is expected for a candidate under review.
 
-**Step 1.3:** Record: The pre-GFX12 flag mix used to translate a retry
-fault into a no-retry fault is not a valid encoding on GFX12. The patch
-substitutes a combination that is valid there. No stack trace,
-reproducer, or version range is in the message. The root cause is a PTE
-bit-layout mismatch, not a logic error in the fault handler.
+**Step 1.3:** Record: The body says the switch cases now cover new FRL
+rates, and stream-attribute programming is put back on the DCN401
+function to unblock DSC on DCN60. No stack trace, no affected version
+list. The failure mode is HDMI DSC not working, and higher FRL rates
+being handled with the wrong bit rate.
 
-**Step 1.4:** Record: This is an explicit hardware-correctness fix, not
-a disguised cleanup. "Update" here means the existing flags do not have
-the hardware meaning the caller relies on.
+**Step 1.4:** Record: This is a bug fix written as an update. "Unblock
+DSC" is a functional failure, and the new switch cases fill holes for
+rates this tree already defines and trains.
 
 ## Phase 2: Diff analysis
 
-**Step 2.1:** Record: Two files, +3/−1.
-- `drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h`: add
-  `AMDGPU_VM_NORETRY_FLAGS_GFX12` (`AMDGPU_PTE_SYSTEM |
-  AMDGPU_PTE_SNOOPED`, bits 1 and 2).
-- `drivers/gpu/drm/amd/amdgpu/gmc_v12_0.c`: `gmc_v12_0_early_init()`
-  stores that value in `adev->gmc.noretry_flags` instead of
-  `AMDGPU_VM_NORETRY_FLAGS_TF`.
-Scope: single-subsystem, surgical.
+**Step 2.1:** Record: Seven files. `dc_link_exports.c` drops the `<=
+HDMI_FRL_LINK_RATE_12GBPS` cap. `dcn30_fpu.c` and `dml1_frl_cap_chk.c`
+add 16 and 20 Gbps nominal rates. `dc_dsc.c` adds 64 Gbps and 80 Gbps
+aggregate bandwidth cases. `dcn60_dsc.c` changes `max_image_width` from
+5184 to 5760 and rounds slice width up, including `dsc_padding`.
+`dcn60_hpo_frl_stream_encoder.c` deletes
+`hpo_enc60_set_hdmi_stream_attribute` (about 130 lines) and points
+`.hdmi_frl_set_stream_attribute` at
+`hpo_enc401_set_hdmi_stream_attribute`. `link_detection.c` honors
+`debug.skip_detection_link_training` on the HDMI FRL path. Scope: one
+display subsystem, surgical, net deletion.
 
 **Step 2.2:** Record:
-- Header hunk: new macro only. No behavior until something reads it.
-- `gmc_v12_0_early_init()`: GFX12 GMC init (IP 12.0.0, 12.0.1, and
-  12.1.0 all attach `gmc_v12_0_ip_block`) stops advertising
-  `AMDGPU_VM_NORETRY_FLAGS_TF` (`AMDGPU_PTE_VALID | AMDGPU_PTE_SYSTEM |
-  AMDGPU_PTE_PRT` = bits 0, 1, and 51). GFX9–GFX11 initializers are
-  untouched.
+- Encoding check: rates above 12 Gbps returned
+  `DC_LINK_ENCODING_UNSPECIFIED`. After the change, any rate at or above
+  3 Gbps, including 16, 20, and 24, is `DC_LINK_ENCODING_HDMI_FRL`.
+- FRL validators: 16 and 20 Gbps fell into `default` and were given
+  10.0e9. They now get 16.0e9 and 20.0e9. In `dcn30_fpu.c`, an unknown
+  rate leaves `r_bit_nominal` untouched. In `dml1_frl_cap_chk.c`,
+  unknown rates use 20.0e9.
+- DSC bandwidth table: 64000000 and 80000000 kbps used to return false.
+  They now map to 4 lanes at 16 Gbps and 20 Gbps.
+- DCN60 DSC: slice width becomes `(pic_width + dsc_padding +
+  num_slices_h - 1) / num_slices_h`, the same formula already used in
+  `dcn20_dsc.c`.
+- Stream attribute: the DCN60 function always writes
+  `FIFO_PIXEL_ENCODING_TYPE = 0`. The DCN401 function does not touch
+  that field, and it calls `audio_info_immediate_update` only when
+  `enc->afmt` is set.
+- Detection: with `skip_detection_link_training` set, HDMI FRL detection
+  is non-destructive, matching the existing DisplayPort path.
 
-**Step 2.3:** Record: Logic / hardware PTE-encoding fix.
+**Step 2.3:** Record: Logic/correctness bug. DCN60 HDMI DSC is
+clobbered, and already-supported 16/20 Gbps rates are mis-rated. Not a
+leak, race, or refcount bug.
 
-The compute fault path in `amdgpu_vm_handle_fault()` plants the sentinel
-`AMDGPU_VM_NORETRY_FLAGS` (`EXECUTABLE | PDE_PTE | TF`) and a page
-address of 0, with the comment that this is an intentionally invalid
-combination used to force a no-retry fault.
-`amdgpu_vm_pte_update_noretry_flags()` then replaces that sentinel with
-`adev->gmc.noretry_flags`.
-
-GFX12’s PTE layout, documented in `gmc_v12_0.c`, is not the pre-GFX12
-layout:
-
-- bit 0 = valid
-- bit 1 = system
-- bit 2 = snooped
-- bits 51:48 = reserved
-- bit 56 = T, which this driver calls `AMDGPU_PTE_PRT_GFX12`
-
-So the old value sets the valid bit and a reserved bit, and does not set
-the GFX12 PRT bit. The same file’s PRT programming already clears
-`AMDGPU_PTE_VALID` and sets `AMDGPU_PTE_PRT_GFX12 | SNOOPED | SYSTEM |
-IS_PTE`. The new no-retry value keeps the valid bit clear.
-
-**Step 2.4:** Record: The change is obviously limited to GFX12’s stored
-flag word. Other ASICs still use `AMDGPU_VM_NORETRY_FLAGS_TF`.
-Regression risk is low: only the PTE written after an unrepaired compute
-retry fault on GFX12 changes. No lock, API, or data-structure change.
+**Step 2.4:** Record: The DSC function-pointer swap and the 16/20 Gbps
+cases match the code already in this tree. Older rates 3–12 Gbps keep
+the same nominal values. `max_image_width` inside `dsc60_construct` is
+overwritten later. The `default: break` in `dcn30_fpu.c` leaves a zero
+bit rate for 24 Gbps, which this driver does not select as the encoder
+cap. Regression risk for existing 3–12 Gbps links is low.
 
 ## Phase 3: Git history
 
-**Step 3.1:** Record: `git blame` on `gmc_v12_0.c:671` attributes the
-current assignment to `00e08fb2e7ce88` (Mukul Joshi, “drm/amdgpu: Add
-UTCL2 Retry fault interrupt for GFX 12.1”, authored 2025-04-16,
-committed 2025-12-10). `git merge-base --is-ancestor` confirms that
-commit is in this tree. The flag macros themselves come from
-`e77673d14f2cec` (Mukul Joshi, 2023-06-09, “drm/amdgpu: Update invalid
-PTE flag setting”), also an ancestor. GFX12 PTE bit definitions start at
-`2d1d8756565f0d` (Hawking Zhang, 2023-03-08). The bug has been in the
-GFX12 GMC block since retry-fault support landed, not in code added
-after 7.3 branched.
+**Step 3.1:** Record: `dc_link_get_highest_encoding_format`'s 12 Gbps
+ceiling came from `fdaf63d9a83ae` ("drm/amd/display: Add support for FRL
+to DC core", Harry Wentland, 2026-04-24). The 16/20/24 Gbps enum values
+came from `08d4acb07f6c5` the same day. DCN60 files were added by
+`7f7d7ea1fa515` ("drm/amd/display: Add new sources for DCN6",
+2026-08-06). All three commits are ancestors of HEAD.
 
-**Step 3.2:** Record: No Fixes: tag. The introducing behavior is the
-2023 flag scheme plus the GFX12 assignment in `00e08fb2e7ce88`. That
-2023 commit says the TF-enabled mix must both stop the retry and make
-the wavefront enter the trap handler; the older mix did not. That is the
-contract this GFX12 update is restoring.
+**Step 3.2:** Record: No Fixes: tag. Not applicable.
 
-**Step 3.3:** Record: Recent `gmc_v12_0.c` history is aperture, VRAM,
-and A+A work. None of it replaces `noretry_flags`.
-`AMDGPU_VM_NORETRY_FLAGS_GFX12` does not exist in this tree. The “05/13”
-numbering on the mailing list is a batch of independent amdgpu patches
-(patch 1/13 is a CU-mask check), not a dependent series.
+**Step 3.3:** Record: Recent history of these files is the DCN6 import
+and earlier FRL enablement. This change is standalone. It does not say
+"patch X/Y" and does not depend on the sibling "Update and revert FRL LT
+Timeout behaviour" commit from the same author.
 
-**Step 3.4:** Record: Mukul Joshi is the author of the original no-retry
-flag scheme (`e77673d14f2cec`, `876552e5d5017`) and of the GFX12.1
-retry-fault interrupt (`00e08fb2e7ce88`). Felix Kuehling reviewed this
-patch; Alex Deucher applied it. This is the person who owns the flag
-encoding, reviewed by the KFD maintainer.
+**Step 3.4:** Record: Author is Relja Vojvodic (AMD display). Reviewer
+Dillon Varone and committer Alex Deucher are AMD display/GPU
+maintainers. Dan Wheeler is the display tester named in Tested-by.
 
-**Step 3.5:** Record: No prerequisite commit. `AMDGPU_PTE_SYSTEM`,
-`AMDGPU_PTE_SNOOPED`, `adev->gmc.noretry_flags`, and
-`gmc_v12_0_early_init()` are all present. `git apply --check` of the
-lore patch against this tree exited 0.
+**Step 3.5:** Record: `hpo_enc401_set_hdmi_stream_attribute` is already
+a non-static function, declared in `dcn401_hpo_frl_stream_encoder.h`,
+and that header is already included by the DCN60 encoder file.
+`dsc_config.dsc_padding` and `dc->debug.skip_detection_link_training`
+already exist. The patch can apply on its own.
 
 ## Phase 4: Mailing list
 
-**Step 4.1:** Record: The commit is not in this checkout, so `b4 dig -c
-<sha>` could not be used. Lore search found the submission:
+**Step 4.1:** Record: lore.kernel.org returned an Anubis challenge
+(403), so the review thread itself was not readable. A public amd-gfx
+pull for drm-next-7.4 (Alex Deucher, 10 Sep 2026) lists this exact
+subject under Relja Vojvodic. Series revisions and any NAK could not be
+read.
 
-https://lore.kernel.org/amd-
-gfx/20260821160958.753063-5-alexander.deucher@amd.com/
+**Step 4.2:** Record: `b4 dig` needs a commit that is in the local git
+object store. This commit is not in HEAD, so original recipients could
+not be listed that way. The commit tags show AMD display review (Dillon
+Varone), testing (Dan Wheeler), and maintainer sign-off (Alex Deucher).
 
-Sent 2026-08-21 by Alex Deucher, From: Mukul Joshi, as `[PATCH 05/13]`.
-The diff matches the commit under review. The thread has no replies, no
-NAK, and no newer revision. It was then listed in the drm-next-7.4 pull
-(2026-09-10).
+**Step 4.3:** Record: No bugzilla or syzbot link. The failure is
+described by the author and confirmed in this tree's call sequence, not
+by an external report.
 
-**Step 4.2:** Record: Recipients on the patch were amd-gfx, Mukul Joshi,
-Felix Kuehling, and Alex Deucher. Felix’s Reviewed-by is in the message.
-No separate public review thread beyond that tag.
+**Step 4.4:** Record: The same pull lists one other Relja Vojvodic
+commit about FRL link-training timeout. The diff under review does not
+touch that timeout code.
 
-**Step 4.3:** Record: No bugzilla, syzbot, or user report is linked. The
-failure mode is established from the in-tree fault path and the GFX12
-PTE comment, not from an external report.
+**Step 4.5:** Record: No stable-list discussion was retrieved. lore was
+blocked.
 
-**Step 4.4:** Record: The 13-patch batch is a set of independent
-GFX12/KFD fixes. This patch does not depend on the others.
+## Phase 5: Code semantic analysis
 
-**Step 4.5:** Record: A 2026-11-13 sashiko-bot mail on a different patch
-(“set the A+A VF SYSTEM bit…”) mentions `AMDGPU_VM_NORETRY_FLAGS_GFX12`.
-That is an automated review of another change, written after this define
-existed upstream. It is not independent confirmation and is not used as
-evidence here. No stable-list discussion of this fix was found.
+**Step 5.1:** Record: `dc_link_get_highest_encoding_format`,
+`hpo_fpu_enc3_validate_hdmi_frl_output_link`,
+`calculate_compressed_active_time`, `convert_bandwidth_to_frl_params`,
+`dsc60_construct`, `dsc60_prepare_config`,
+`hpo_enc60_set_hdmi_stream_attribute` (removed),
+`should_verify_link_capability_destructively`.
 
-## Phase 5: Code semantics
+**Step 5.2:** Record:
+- `dc_link_get_highest_encoding_format` feeds `frl_validate_mode_timing`
+  and the bandwidth helpers in `link_validation.c`, `link_dpms.c`, and
+  `link_dp_capability.c`.
+- `hpo_fpu_enc3_validate_hdmi_frl_output_link` is called from
+  `hpo_enc3_validate_hdmi_frl_output`. DCN30, DCN401, DCN42, and DCN60
+  all use that validator.
+- `calculate_compressed_active_time` is used by
+  `frl_modified_pix_clock_for_dsc_padding`, which
+  `dc_update_modified_pix_clock_for_dsc_with_padding` calls while
+  building DSC padding.
+- `convert_bandwidth_to_frl_params` is called from `setup_dsc_config`.
+- `hdmi_frl_set_stream_attribute` runs from
+  `setup_hpo_frl_stream_attribute` in `link/hwss/link_hwss_hpo_frl.c`.
 
-**Step 5.1:** Record: Functions touched: new macro;
-`gmc_v12_0_early_init()`. The consumer is the existing static helper
-`amdgpu_vm_pte_update_noretry_flags()`.
+**Step 5.3:** Record: The DCN60 attribute function writes
+`FIFO_PIXEL_ENCODING_TYPE = 0` on every pixel format.
+`hpo_enc401_hdmi_set_dsc_config` sets that same field to 1 when DSC is
+enabled (`OPTC_DSC_ENABLED_444` or native subsampled). The DCN401
+attribute function leaves the field alone.
 
-**Step 5.2:** Record: Call chain, all in this tree:
-- `gmc_v12_0_process_interrupt()` and `gmc_v12_1`’s retry path call
-  `amdgpu_gmc_handle_retry_fault()` / `amdgpu_vm_handle_fault()` only
-  when the IV is a retry fault.
-- For a compute VM, if `svm_range_restore_pages()` fails,
-  `amdgpu_vm_handle_fault()` sets `flags = AMDGPU_VM_NORETRY_FLAGS` and
-  `value = 0`.
-- `amdgpu_vm_update_range()` → `amdgpu_vm_pte_update_flags()` →
-  `amdgpu_vm_pte_update_noretry_flags()` swaps the sentinel for
-  `adev->gmc.noretry_flags`.
+**Step 5.4:** Record: Reachable from a normal HDMI modeset on DCN60.
+`dcn60_init.c` sets `.enable_stream = dcn401_enable_stream`. Order in
+`link_dpms.c`: `link_set_dpms_on_pre_enable_link` calls
+`setup_stream_attribute` first; `link_set_dpms_on_post_enable_link` then
+calls `link_set_dsc_on_stream` for HDMI FRL DSC, which programs the FIFO
+for compression; then `hwss->enable_stream` calls
+`setup_stream_attribute` again. The second call puts
+`FIFO_PIXEL_ENCODING_TYPE` back to 0. That is the DSC unblock. Userspace
+modesets hit this. Only DCN60 sets `IS_FRL_16G_CAPABLE` /
+`IS_FRL_20G_CAPABLE` (`dcn60_dio_link_encoder.c`, including the fallback
+that forces both bits to 1). Older encoders do not, so their negotiated
+rate stays at or below 12 Gbps, where the shared switches are unchanged.
 
-On GFX12 the sentinel includes bit 56 (`AMDGPU_PTE_TF`), which is the
-same bit as `AMDGPU_PTE_PRT_GFX12`. The “add EXECUTABLE |
-init_pte_flags” workaround is therefore skipped, and the sentinel
-reaches the replacement intact. Graphics (non-compute) faults use `VALID
-| SNOOPED | SYSTEM` and do not match the sentinel.
-
-**Step 5.3:** Record: `gmc_v12_0_early_init()` only stores the flag
-word, then returns. The later PTE update writes that word into the leaf
-PTE with address 0.
-
-**Step 5.4:** Record: Reachable from the GPU VM-fault IRQ when XNACK
-retry is on and a KFD/compute fault cannot be repaired. Retry is off by
-default for `gc_ver >= 10.1.0`, including GFX12.0, and on by default for
-GFX12.1 B0 (`rev_id & 0xf == 0x1`) in `amdgpu_gmc_noretry_set()`. ROCm
-SVM turns retry on with `amdgpu.noretry=0`. An unprivileged process
-cannot program these PTEs directly; a GPU client that takes a retry
-fault can.
-
-**Step 5.5:** Record: GFX7–GFX11 still assign
-`AMDGPU_VM_NORETRY_FLAGS_TF`, which matches their PRT bit (bit 51). Only
-GFX12 moved PRT to bit 56. No sibling driver still needs the same one-
-line change.
+**Step 5.5:** Record: `dcn20_dsc.c` already uses the padded, rounded-up
+slice-width formula. `frl_link_bandwidth_kbps` already returns 64000000
+and 80000000 for 16 and 20 Gbps. `link_dpms.c` already programs the
+symbol clocks for those rates. The missing pieces are the validator, the
+DSC bandwidth table, and the encoding-format check.
 
 ## Phase 6: This tree
 
-**Step 6.1:** Record: `git describe HEAD` is `v7.3.6` (`VERSION = 7`,
-`PATCHLEVEL = 3`, `SUBLEVEL = 6`). The buggy assignment is
-`gmc_v12_0.c:671`. GFX12.0.0, 12.0.1, and 12.1.0 all register
-`gmc_v12_0_ip_block` in `amdgpu_discovery.c`. The bug is present.
+**Step 6.1:** Record: `git describe HEAD` is `v7.3.6`. Makefile is
+`VERSION = 7`, `PATCHLEVEL = 3`, `SUBLEVEL = 6`. Every pre-change line
+in the diff is present: the 12 Gbps ceiling, the 10 Gbps `default` arms,
+`max_image_width = 5184`, `hpo_enc60_set_hdmi_stream_attribute`, and the
+HDMI detection branch without the debug skip. The bug is in this tree.
+It arrived with FRL in April 2026 and with DCN6 in August 2026, both
+before 7.3.6.
 
-**Step 6.2:** Record: Clean apply. The lore patch context (the private-
-aperture if/else, then `noretry_flags`) matches this file, and `git
-apply --check` succeeded. The define inserts immediately after
-`AMDGPU_PDE_PTE_FLAG`, which is at the same place in `amdgpu_vm.h`.
+**Step 6.2:** Record: Clean apply. The surrounding functions and symbols
+the patch calls are already here. `dcn60_resource.c` sets
+`dsc->max_image_width = 5760` immediately after `dsc60_construct`, so
+that one line does not change runtime behavior. The encoder object is
+allocated with `kzalloc_obj`, so `enc->afmt` is NULL and the extra audio
+update in the DCN401 function does not run.
 
-**Step 6.3:** Record: No other fix for this encoding is in the tree.
-`git grep AMDGPU_VM_NORETRY_FLAGS` shows only the pre-GFX12 macros, and
-every GMC version including v12 still stores
-`AMDGPU_VM_NORETRY_FLAGS_TF`.
+**Step 6.3:** Record: `git log` on these files shows no earlier fix for
+the 16/20 Gbps nominal rates or for the DCN60 stream-attribute clobber.
 
 ## Phase 7: Subsystem
 
-**Step 7.1:** Record: DRM amdgpu GMC / VM subsystem. Criticality:
-IMPORTANT (users of GFX12 GPUs; the bad PTE is written on the compute
-retry-fault path, not on every system).
+**Step 7.1:** Record: AMD GPU display driver
+(`drivers/gpu/drm/amd/display`). Criticality: IMPORTANT for users of
+DCN6 GPUs on HDMI. Peripheral relative to the whole kernel.
 
-**Step 7.2:** Record: `gmc_v12_0.c` is actively changing in this tree
-(aperture, VRAM, A+A, flush). The no-retry assignment itself has not
-been corrected here.
+**Step 7.2:** Record: The DCN6 files were added in this release series
+and are actively developed. The broken behavior shipped with that
+initial DCN6 support.
 
 ## Phase 8: Impact and risk
 
-**Step 8.1:** Record: Driver-specific and config/workload-specific.
-Affected users are GFX12 (12.0.0, 12.0.1, 12.1.0) systems that take GPU
-retry faults in a compute VM. That is the default on GFX12.1 B0 and the
-ROCm SVM configuration (`amdgpu.noretry=0`) on the rest of GFX12.
-Desktop GL/Vulkan faults that are not compute contexts do not use this
-flag word.
+**Step 8.1:** Record: Driver-specific. DCN6 HDMI FRL, especially modes
+that need DSC or a 16/20 Gbps rate. DisplayPort and 3–12 Gbps links on
+older DCN keep the same nominal-rate cases.
 
-**Step 8.2:** Record: Trigger is an unrepaired retry fault:
-`svm_range_restore_pages()` fails, which is the illegal-access and
-failed-migration path. Not every boot. It is the path the driver uses so
-a fault stops retrying and the wavefront enters the trap handler. A GPU
-submitter hits it; it is not a generic unprivileged CPU syscall bug.
+**Step 8.2:** Record: Trigger is a normal HDMI modeset on DCN60. DSC is
+enabled, then `dcn401_enable_stream` reprograms stream attributes and
+clears the compressed FIFO encoding. A 16 or 20 Gbps link, which this
+encoder advertises, is validated and padded as if it were 10 Gbps, and
+`setup_dsc_config` cannot map the 64/80 Gbps aggregates. An unprivileged
+user with access to the DRM modeset interface can hit it.
+`skip_detection_link_training` changes behavior only when
+`DC_SKIP_DETECTION_LT` is set.
 
-**Step 8.3:** Record: Failure mode is a wrong leaf PTE on that path. The
-documented GFX12 format makes `VALID | SYSTEM | bit 51` a valid-bit-set
-encoding with a reserved bit, not a no-retry encoding. The page address
-written with it is 0. The driver comment on this path says the whole
-point is to force a no-retry fault; the 2023 commit says the wrong mix
-does not deliver the trap. The hub setup comment says no-retry XNACK
-exists to suppress a VM fault storm. Severity: HIGH for the affected
-GFX12 compute configuration (GPU fault storm or a PTE the hardware
-treats as valid, instead of a reported no-retry fault). Not a host
-kernel oops.
+**Step 8.3:** Record: Failure mode is a bad HDMI picture: DSC left in
+the uncompressed FIFO format, and high-rate modes rejected or timed with
+the wrong bit rate. Severity HIGH for those displays. It is not a kernel
+oops or a filesystem corruption bug.
 
-**Step 8.4:** Record: Benefit is high for GFX12 compute with retry
-enabled: the fault PTE matches the GFX12 encoding and stops using a bit
-that this file documents as reserved. Risk is very low: three lines, one
-ASIC family, no new API, applies cleanly, other GMC versions unchanged.
-Benefit outweighs risk.
+**Step 8.4:** Record: Benefit is high for DCN6 HDMI users on this stable
+tree, because the hardware support is already compiled in and the high-
+rate/DSC path does not work. Risk is low: the shared switches do not
+change 3–12 Gbps results, the deleted function is replaced by the DCN401
+function DCN42 already uses, and the encoder's `afmt` pointer is NULL.
+The 24 Gbps `default` arm is incomplete, and link-cap selection in
+`hdmi_frl_retrieve_link_cap` never promotes the encoder to 24 Gbps.
 
 ## Phase 9: Synthesis
 
 **Step 9.1:** Record:
-
-For:
-- Real bug, present in 7.3.6, in code that has been there since GFX12
-  retry-fault support.
-- Wrong bits versus the PTE map in the same file: valid bit set, PRT
-  still at bit 51, GFX12 PRT at bit 56 unused.
-- Effect is on the path that is supposed to end a retry fault and enter
-  the shader trap. Getting that wrong is a GPU fault storm or a silently
-  valid translation.
-- Three lines, GFX12-only, reviewed by Felix Kuehling, applied by Alex
-  Deucher, taken into the drm-next-7.4 pull.
-- Applies cleanly; no missing helper or structure.
-
-Against:
-- No public user report or Tested-by in the commit.
-- Trigger is limited to compute retry faults that page restore cannot
-  fix. GFX12.0 leaves retry off unless `amdgpu.noretry=0` or the ASIC is
-  GFX12.1 B0.
-- The commit message does not spell out hang versus bad translation;
-  that consequence is inferred from the in-tree PTE format and the
-  existing fault-handler contract.
-
-Unresolved: No hardware trace in this review showing a specific
-address-0 access or a captured fault storm. The decision uses the
-documented bit layout and the in-tree fault contract, not a reproduced
-oops.
+- For: DSC programming is undone on the real DCN60 modeset path; 16/20
+  Gbps rates are already trained and clocked but scored as 10 Gbps;
+  encoding above 12 Gbps is reported as unspecified; the DSC bandwidth
+  helper rejects the aggregates those rates produce; the slice-width
+  formula matches DCN20; the patch is small, tested, and reviewed; it
+  matches this tree.
+- Against: the commit text says "new link rates"; 24 Gbps still has no
+  explicit case; `max_image_width` is a no-op here; the detection change
+  is debug-only; the mailing-list thread body could not be fetched.
+- Unresolved: full lore discussion, and whether AMD's test hit 24 Gbps.
 
 **Step 9.2:** Stable rules:
-1. Obviously correct and tested? PASS. The bit change matches the GFX12
-   PTE comment and the existing PRT helper, which already clears VALID.
-   Tested-by is absent; maintainer review and the drm-next pull are the
-   review record.
-2. Fixes a real bug that affects users? PASS. GFX12 in this tree
-   programs a no-retry encoding that its own PTE map says is not that
-   encoding.
-3. Important? PASS. Unrepaired retry faults fail to become no-retry
-   faults. That is the fault-storm / failed-trap path, severity HIGH for
-   GFX12 compute with retry on.
-4. Small and contained? PASS. +3/−1, two files, one assignment.
-5. No new features or APIs? PASS.
-6. Applies to this tree? PASS. `git apply --check` succeeded.
+1. Obviously correct and tested? PASS. The FIFO clobber follows from the
+   call order in this tree. Tested-by Dan Wheeler is in the commit. The
+   3–12 Gbps cases are unchanged.
+2. Fixes a real bug that affects users? PASS. DCN60 HDMI DSC and 16/20
+   Gbps validation are wrong on hardware this tree already supports.
+3. Important issue? PASS. Broken HDMI output and wrong DSC timing on a
+   supported GPU. HIGH, not a panic.
+4. Small and contained? PASS. Seven files in amdgpu display, mostly case
+   labels, and a net deletion of a duplicate function.
+5. No new features or APIs? PASS. No new ioctl, parameter, or driver.
+   The rates are already in the enum and in the DCN60 encoder.
+6. Can apply to the local tree? PASS. Pre-image matches v7.3.6 and the
+   callees exist.
 
-**Step 9.3:** Record: Not a device-ID, quirk-table, DT, build, or
-documentation exception. It qualifies as a normal bugfix.
+**Step 9.3:** Record: Not a device-ID, quirk, device-tree, build, or
+documentation exception. It qualifies as a bug fix.
 
-**Step 9.4:** Backport it. v7.3.6 has the GFX12 GMC block and still
-stores the pre-GFX12 no-retry flags. The replacement is the encoding
-this hardware can treat as an invalid no-retry PTE, it does not touch
-other ASICs, and it applies as mailed.
+**Step 9.4:** The DCN60 HDMI path in 7.3.6 programs DSC and then clears
+it, and it miscomputes every link above 12 Gbps that the same driver
+already negotiates. The patch is the correction for that code, and it
+does not depend on later 7.4 DSC sequencing rework.
 
 Verification:
-- [Phase 1] Parsed subject and body from the given commit; tags are
-  Mukul Joshi SOB, Felix Kuehling Reviewed-by, Alex Deucher SOB. No
-  Fixes, Reported-by, Tested-by, Link, or Cc: stable.
-- [Phase 2] Diff is one new macro (`SYSTEM | SNOOPED`) and one
-  assignment in `gmc_v12_0_early_init()`. Old value is `VALID | SYSTEM |
-  PRT` (bits 0, 1, 51).
-- [Phase 2] `amdgpu_vm.h` in this tree: `AMDGPU_PTE_VALID` bit 0,
-  `SYSTEM` bit 1, `SNOOPED` bit 2, `PRT` bit 51, `PRT_GFX12` bit 56.
-  `gmc_v12_0.c` PTE comment: bit 0 valid, bits 51:48 reserved, bit 56 T.
-  PRT helper clears VALID and sets `PRT_GFX12 | SNOOPED | SYSTEM |
-  IS_PTE`.
-- [Phase 2] `amdgpu_vm_handle_fault()` sets the sentinel and `value = 0`
-  only for compute contexts. `amdgpu_vm_pte_update_noretry_flags()`
-  replaces that sentinel with `gmc.noretry_flags`.
-- [Phase 3] `git blame` line 671 → `00e08fb2e7ce88`; macros →
-  `e77673d14f2cec`. Both are ancestors of HEAD (`git merge-base --is-
-  ancestor`).
-- [Phase 3] `e77673d` message: TF-enabled flags must turn the retry into
-  a no-retry fault and enter the trap handler.
-- [Phase 3] `git log --oneline -20 -- gmc_v12_0.c` shows no later
-  noretry-flag fix. Author log on these files shows Mukul Joshi owns
-  this flag logic.
-- [Phase 3] `git apply --check` of the lore patch: exit 0.
-- [Phase 4] Lore: https://lore.kernel.org/amd-
-  gfx/20260821160958.753063-5-alexander.deucher@amd.com/ . No replies.
-  Listed in the 2026-09-10 drm-next-7.4 pull. `b4 dig` not run: commit
-  is not in this repo.
-- [Phase 4] Sashiko mail of 2026-11-13 is an automated review of a
-  different patch. Not used as evidence.
-- [Phase 5] Callers: `gmc_v12_0_process_interrupt()` and the GFX12.1
-  retry handler call `amdgpu_vm_handle_fault()` only for retry faults.
-  `amdgpu_vm_pte_update_flags()` is the only caller of the noretry
-  helper.
-- [Phase 6] `git describe HEAD` = v7.3.6. Discovery registers
-  `gmc_v12_0_ip_block` for IP 12.0.0, 12.0.1, and 12.1.0.
-  `noretry_flags` is still `AMDGPU_VM_NORETRY_FLAGS_TF`.
-- [Phase 8] `amdgpu_gmc_noretry_set()`: retry off by default for gc ≥
-  10.1.0, on by default for GFX12.1 when `(rev_id & 0xf) == 0x1`.
-- UNVERIFIED: No captured fault storm or address-0 GPU access was
-  reproduced in this review. Severity is from the PTE format comment and
-  the in-tree fault contract.
+- [Phase 1] Parsed the supplied message: Reviewed-by Dillon Varone,
+  Tested-by Dan Wheeler, SOB Relja Vojvodic / Alex Hung / Alex Deucher.
+  No Fixes, Reported-by, or Cc: stable.
+- [Phase 2] Diff matches the tree: 12 Gbps ceiling at
+  `dc_link_exports.c:371-372`; 10 Gbps `default` in
+  `dcn30_fpu.c:776-778` and `dml1_frl_cap_chk.c:682-684`;
+  `convert_bandwidth_to_frl_params` ends at 48000000; `dcn60_dsc.c:63`
+  is 5184 and slice width is integer division at line 184;
+  `dcn60_hpo_frl_stream_encoder.c:37` defines
+  `hpo_enc60_set_hdmi_stream_attribute` and line 324 installs it;
+  `link_detection.c:978-998` has no HDMI `skip_detection_link_training`
+  arm.
+- [Phase 2] DCN401 attribute function
+  (`dcn401_hpo_frl_stream_encoder.c:192`) does not write
+  `FIFO_PIXEL_ENCODING_TYPE`. DSC config at lines 500-515 sets it to 1
+  when DSC is on. DCN60 attribute function writes 0 at lines 55-70.
+- [Phase 2] `dcn20_dsc.c:419` already has the padded ceiling slice-width
+  formula.
+- [Phase 3] `git blame` on the encoding check: `fdaf63d9a83ae`. Enum
+  16/20/24 Gbps: `08d4acb07f6c5`. DCN60 file added by `7f7d7ea1fa515`
+  (2026-08-06). `git merge-base --is-ancestor` was not required; those
+  commits appear in `git log` of the files and HEAD is `1a0388846138e`
+  Linux 7.3.6.
+- [Phase 3] No Fixes: tag to follow.
+- [Phase 4] Web search found the commit title in Alex Deucher's drm-
+  next-7.4 pull (10 Sep 2026). lore fetch blocked by Anubis. `b4` 0.16.0
+  is installed; `b4 dig` was not run because the commit object is not in
+  this repository.
+- [Phase 5] Call order verified in `link_dpms.c:2571`
+  (`setup_stream_attribute`), `link_dpms.c:2711-2713`
+  (`link_set_dsc_on_stream` for HDMI FRL DSC), `link_dpms.c:2736`
+  (`enable_stream`). `dcn60_init.c:37` assigns `dcn401_enable_stream`,
+  which calls `setup_stream_attribute` again at `dcn401_hwseq.c:935`.
+- [Phase 5] `frl_params` is zero-initialized at
+  `dcn30_hpo_frl_stream_encoder.c:842`, so the new `default: break`
+  stores 0 rather than an uninitialized value. `IS_FRL_16G_CAPABLE` is
+  set only in `dcn60_dio_link_encoder.c`.
+- [Phase 6] `git describe HEAD` = `v7.3.6`. `dsc60_construct` is called
+  only from `dcn60_resource.c:1799`, and line 1802 then sets
+  `max_image_width = 5760`. Encoder allocation is `kzalloc_obj` at
+  `dcn60_resource.c:1463`. `skip_detection_link_training` exists at
+  `dc.h:1149` and is set from `DC_SKIP_DETECTION_LT` in
+  `amdgpu_dm.c:675-676`.
+- [Phase 8] Failure mode: HDMI DSC FIFO forced back to uncompressed
+  after DSC programming, and 16/20 Gbps math uses 10 Gbps. Severity HIGH
+  for DCN6 HDMI, not a panic.
+- UNVERIFIED: Review-thread comments, NAKs, and any stable nomination
+  beyond the tags in the commit message. Those did not drive the
+  decision; the call order and the rate tables in this tree did.
 
 **YES**
 
- drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h | 2 ++
- drivers/gpu/drm/amd/amdgpu/gmc_v12_0.c | 2 +-
- 2 files changed, 3 insertions(+), 1 deletion(-)
+ .../drm/amd/display/dc/core/dc_link_exports.c |   3 +-
+ .../drm/amd/display/dc/dml/dcn30/dcn30_fpu.c  |  18 ++-
+ .../drm/amd/display/dc/dml/dml1_frl_cap_chk.c |   8 +-
+ drivers/gpu/drm/amd/display/dc/dsc/dc_dsc.c   |   8 ++
+ .../drm/amd/display/dc/dsc/dcn60/dcn60_dsc.c  |   4 +-
+ .../hpo/dcn60/dcn60_hpo_frl_stream_encoder.c  | 131 +-----------------
+ .../drm/amd/display/dc/link/link_detection.c  |   2 +
+ 7 files changed, 37 insertions(+), 137 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h
-index 7fbd4b2aee841..2b4e4f88277c6 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h
-@@ -141,6 +141,8 @@ struct amdgpu_bo_vm;
- #define AMDGPU_PDE_PTE_FLAG(adev)	\
- 	((amdgpu_ip_version((adev), GC_HWIP, 0) >= IP_VERSION(12, 0, 0)) ? AMDGPU_PDE_PTE_GFX12 : AMDGPU_PDE_PTE)
+diff --git a/drivers/gpu/drm/amd/display/dc/core/dc_link_exports.c b/drivers/gpu/drm/amd/display/dc/core/dc_link_exports.c
+index 14fc4ef482f16..4a316ddd36dcc 100644
+--- a/drivers/gpu/drm/amd/display/dc/core/dc_link_exports.c
++++ b/drivers/gpu/drm/amd/display/dc/core/dc_link_exports.c
+@@ -368,8 +368,7 @@ enum dc_link_encoding_format dc_link_get_highest_encoding_format(const struct dc
  
-+/* Flag combination to set no-retry on GFX 12 */
-+#define AMDGPU_VM_NORETRY_FLAGS_GFX12	(AMDGPU_PTE_SYSTEM | AMDGPU_PTE_SNOOPED)
- /* How to program VM fault handling */
- #define AMDGPU_VM_FAULT_STOP_NEVER	0
- #define AMDGPU_VM_FAULT_STOP_FIRST	1
-diff --git a/drivers/gpu/drm/amd/amdgpu/gmc_v12_0.c b/drivers/gpu/drm/amd/amdgpu/gmc_v12_0.c
-index ba5b1a17af612..1be0b9b4c6f2c 100644
---- a/drivers/gpu/drm/amd/amdgpu/gmc_v12_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/gmc_v12_0.c
-@@ -668,7 +668,7 @@ static int gmc_v12_0_early_init(struct amdgpu_ip_block *ip_block)
- 		adev->gmc.private_aperture_end =
- 			adev->gmc.private_aperture_start + (4ULL << 30) - 1;
+ 		if (frl_link_settings->frl_link_rate == HDMI_FRL_LINK_RATE_DISABLE)
+ 			return DC_LINK_ENCODING_HDMI_TMDS;
+-		else if (frl_link_settings->frl_link_rate >= HDMI_FRL_LINK_RATE_3GBPS &&
+-				frl_link_settings->frl_link_rate <= HDMI_FRL_LINK_RATE_12GBPS)
++		else if (frl_link_settings->frl_link_rate >= HDMI_FRL_LINK_RATE_3GBPS)
+ 			return DC_LINK_ENCODING_HDMI_FRL;
+ 	}
  
--	adev->gmc.noretry_flags = AMDGPU_VM_NORETRY_FLAGS_TF;
-+	adev->gmc.noretry_flags = AMDGPU_VM_NORETRY_FLAGS_GFX12;
+diff --git a/drivers/gpu/drm/amd/display/dc/dml/dcn30/dcn30_fpu.c b/drivers/gpu/drm/amd/display/dc/dml/dcn30/dcn30_fpu.c
+index 6f5a11d378992..b8e5985f93077 100644
+--- a/drivers/gpu/drm/amd/display/dc/dml/dcn30/dcn30_fpu.c
++++ b/drivers/gpu/drm/amd/display/dc/dml/dcn30/dcn30_fpu.c
+@@ -774,12 +774,19 @@ void hpo_fpu_enc3_validate_hdmi_frl_output_link(struct hpo_frl_stream_encoder *e
+ 		frl_params->r_bit_nominal = 8.0e9;
+ 		break;
+ 	case HDMI_FRL_LINK_RATE_10GBPS:
+-	default:
+ 		frl_params->r_bit_nominal = 10.0e9;
+ 		break;
+ 	case HDMI_FRL_LINK_RATE_12GBPS:
+ 		frl_params->r_bit_nominal = 12.0e9;
+ 		break;
++	case HDMI_FRL_LINK_RATE_16GBPS:
++		frl_params->r_bit_nominal = 16.0e9;
++		break;
++	case HDMI_FRL_LINK_RATE_20GBPS:
++		frl_params->r_bit_nominal = 20.0e9;
++		break;
++	default:
++		break;
+ 	}
  
- 	return 0;
+ 	if (timing->flags.DSC &&
+@@ -802,12 +809,19 @@ void hpo_fpu_enc3_validate_hdmi_frl_output_link(struct hpo_frl_stream_encoder *e
+ 			frl_params->r_bit_nominal = 8.0e9;
+ 			break;
+ 		case HDMI_FRL_LINK_RATE_10GBPS:
+-		default:
+ 			frl_params->r_bit_nominal = 10.0e9;
+ 			break;
+ 		case HDMI_FRL_LINK_RATE_12GBPS:
+ 			frl_params->r_bit_nominal = 12.0e9;
+ 			break;
++		case HDMI_FRL_LINK_RATE_16GBPS:
++			frl_params->r_bit_nominal = 16.0e9;
++			break;
++		case HDMI_FRL_LINK_RATE_20GBPS:
++			frl_params->r_bit_nominal = 20.0e9;
++			break;
++		default:
++			break;
+ 		}
+ 	}
+ 
+diff --git a/drivers/gpu/drm/amd/display/dc/dml/dml1_frl_cap_chk.c b/drivers/gpu/drm/amd/display/dc/dml/dml1_frl_cap_chk.c
+index da2c92e5c02f5..bfbc64163d015 100644
+--- a/drivers/gpu/drm/amd/display/dc/dml/dml1_frl_cap_chk.c
++++ b/drivers/gpu/drm/amd/display/dc/dml/dml1_frl_cap_chk.c
+@@ -680,12 +680,18 @@ static double calculate_compressed_active_time(uint32_t h_active,
+ 		r_bit_nominal = 8.0e9;
+ 		break;
+ 	case FRL_LINK_RATE_10GBPS:
+-	default:
+ 		r_bit_nominal = 10.0e9;
+ 		break;
+ 	case FRL_LINK_RATE_12GBPS:
+ 		r_bit_nominal = 12.0e9;
+ 		break;
++	case FRL_LINK_RATE_16GBPS:
++		r_bit_nominal = 16.0e9;
++		break;
++	case FRL_LINK_RATE_20GBPS:
++	default:
++		r_bit_nominal = 20.0e9;
++		break;
+ 	}
+ 
+ 	f_tb_average = pix_clk / (h_active + h_blank)
+diff --git a/drivers/gpu/drm/amd/display/dc/dsc/dc_dsc.c b/drivers/gpu/drm/amd/display/dc/dsc/dc_dsc.c
+index ba4988118c689..febb6af43827a 100644
+--- a/drivers/gpu/drm/amd/display/dc/dsc/dc_dsc.c
++++ b/drivers/gpu/drm/amd/display/dc/dsc/dc_dsc.c
+@@ -1290,6 +1290,14 @@ static bool convert_bandwidth_to_frl_params(
+ 		*num_lanes = 4;
+ 		*frl_rate = 12000;
+ 		break;
++	case 64000000:
++		*num_lanes = 4;
++		*frl_rate = 16000;
++		break;
++	case 80000000:
++		*num_lanes = 4;
++		*frl_rate = 20000;
++		break;
+ 	default:
+ 		return false;
+ 	}
+diff --git a/drivers/gpu/drm/amd/display/dc/dsc/dcn60/dcn60_dsc.c b/drivers/gpu/drm/amd/display/dc/dsc/dcn60/dcn60_dsc.c
+index 0cfedd4268c67..5bb4ed1d1ba73 100644
+--- a/drivers/gpu/drm/amd/display/dc/dsc/dcn60/dcn60_dsc.c
++++ b/drivers/gpu/drm/amd/display/dc/dsc/dcn60/dcn60_dsc.c
+@@ -60,7 +60,7 @@ void dsc60_construct(struct dcn60_dsc *dsc,
+ 	dsc->dsc_shift = dsc_shift;
+ 	dsc->dsc_mask = dsc_mask;
+ 
+-	dsc->max_image_width = 5184;
++	dsc->max_image_width = 5760;
  }
+ 
+ static void dsc60_init_reg_values(struct dsc60_reg_values *reg_vals)
+@@ -181,7 +181,7 @@ static bool dsc60_prepare_config(const struct dsc_config *dsc_cfg, struct dsc60_
+ 
+ 	// TODO: in addition to validating slice height (pic height must be divisible by slice height),
+ 	// see what happens when the same condition doesn't apply for slice_width/pic_width.
+-	dsc_reg_vals->pps.slice_width = (u16)(dsc_cfg->pic_width / dsc_cfg->dc_dsc_cfg.num_slices_h);
++	dsc_reg_vals->pps.slice_width = (u16)((dsc_cfg->pic_width + dsc_cfg->dsc_padding + dsc_cfg->dc_dsc_cfg.num_slices_h - 1) / dsc_cfg->dc_dsc_cfg.num_slices_h);
+ 	dsc_reg_vals->pps.slice_height = (u16)(dsc_cfg->pic_height / dsc_cfg->dc_dsc_cfg.num_slices_v);
+ 
+ 	ASSERT(dsc_reg_vals->pps.slice_height * dsc_cfg->dc_dsc_cfg.num_slices_v == dsc_cfg->pic_height);
+diff --git a/drivers/gpu/drm/amd/display/dc/hpo/dcn60/dcn60_hpo_frl_stream_encoder.c b/drivers/gpu/drm/amd/display/dc/hpo/dcn60/dcn60_hpo_frl_stream_encoder.c
+index 3f3704b68021a..bded65896ef51 100644
+--- a/drivers/gpu/drm/amd/display/dc/hpo/dcn60/dcn60_hpo_frl_stream_encoder.c
++++ b/drivers/gpu/drm/amd/display/dc/hpo/dcn60/dcn60_hpo_frl_stream_encoder.c
+@@ -32,135 +32,6 @@
+ 
+ #define VBI_LINE_0 0
+ 
+-/* setup stream encoder in hdmi mode */
+-/* Precondition: link is trained */
+-static void hpo_enc60_set_hdmi_stream_attribute(
+-	struct hpo_frl_stream_encoder *enc,
+-	struct dc_crtc_timing *crtc_timing,
+-	struct frl_borrow_params *borrow_params,
+-	int odm_combine_num_segments)
+-{
+-	(void)odm_combine_num_segments;
+-	uint32_t h_active;
+-	uint32_t h_blank;
+-	struct dcn401_hpo_frl_stream_encoder *enc401 = DCN401_HPO_FRL_STRENC_FROM_HPO_FRL_STRENC(enc);
+-
+-	DC_LOG_DEBUG("Entering [%s]\n", __func__);
+-
+-	/* Configure pixel encoding */
+-	switch (crtc_timing->pixel_encoding) {
+-	case PIXEL_ENCODING_YCBCR422:
+-		REG_UPDATE(HDMI_TB_ENC_PIXEL_FORMAT,
+-				HDMI_PIXEL_ENCODING, 1);
+-		REG_UPDATE_2(HDMI_STREAM_ENC_CLOCK_RAMP_ADJUSTER_FIFO_STATUS_CONTROL0,
+-				FIFO_PIXEL_ENCODING_TYPE, 0,
+-				FIFO_UNCOMPRESSED_PIXEL_FORMAT, 0);
+-		break;
+-	case PIXEL_ENCODING_YCBCR420:
+-		REG_UPDATE(HDMI_TB_ENC_PIXEL_FORMAT,
+-				HDMI_PIXEL_ENCODING, 2);
+-		REG_UPDATE_2(HDMI_STREAM_ENC_CLOCK_RAMP_ADJUSTER_FIFO_STATUS_CONTROL0,
+-				FIFO_PIXEL_ENCODING_TYPE, 0,
+-				FIFO_UNCOMPRESSED_PIXEL_FORMAT, 1);
+-		break;
+-	default:
+-		REG_UPDATE(HDMI_TB_ENC_PIXEL_FORMAT,
+-				HDMI_PIXEL_ENCODING, 0);
+-		REG_UPDATE_2(HDMI_STREAM_ENC_CLOCK_RAMP_ADJUSTER_FIFO_STATUS_CONTROL0,
+-				FIFO_PIXEL_ENCODING_TYPE, 0,
+-				FIFO_UNCOMPRESSED_PIXEL_FORMAT, 0);
+-		break;
+-	}
+-
+-	/* Configure color depth */
+-	switch (crtc_timing->display_color_depth) {
+-	case COLOR_DEPTH_888:
+-		REG_UPDATE_2(HDMI_TB_ENC_PIXEL_FORMAT,
+-				HDMI_DEEP_COLOR_DEPTH, 0,
+-				HDMI_DEEP_COLOR_ENABLE, 0);
+-		break;
+-	case COLOR_DEPTH_101010:
+-		if (crtc_timing->pixel_encoding == PIXEL_ENCODING_YCBCR422) {
+-			REG_UPDATE_2(HDMI_TB_ENC_PIXEL_FORMAT,
+-					HDMI_DEEP_COLOR_DEPTH, 1,
+-					HDMI_DEEP_COLOR_ENABLE, 0);
+-		} else {
+-			REG_UPDATE_2(HDMI_TB_ENC_PIXEL_FORMAT,
+-					HDMI_DEEP_COLOR_DEPTH, 1,
+-					HDMI_DEEP_COLOR_ENABLE, 1);
+-		}
+-		break;
+-	case COLOR_DEPTH_121212:
+-		if (crtc_timing->pixel_encoding == PIXEL_ENCODING_YCBCR422) {
+-			REG_UPDATE_2(HDMI_TB_ENC_PIXEL_FORMAT,
+-					HDMI_DEEP_COLOR_DEPTH, 2,
+-					HDMI_DEEP_COLOR_ENABLE, 0);
+-		} else {
+-			REG_UPDATE_2(HDMI_TB_ENC_PIXEL_FORMAT,
+-					HDMI_DEEP_COLOR_DEPTH, 2,
+-					HDMI_DEEP_COLOR_ENABLE, 1);
+-		}
+-		break;
+-	default:
+-		break;
+-	}
+-
+-	/* When compression active, CD/PP/Phase field shall be zero in GCP */
+-	if (crtc_timing->flags.DSC) {
+-		REG_UPDATE_2(HDMI_TB_ENC_PIXEL_FORMAT,
+-				HDMI_DEEP_COLOR_DEPTH, 0,
+-				HDMI_DEEP_COLOR_ENABLE, 0);
+-	}
+-
+-	/* Configure horizontal active and blank size */
+-	h_active = crtc_timing->h_addressable + crtc_timing->h_border_left + crtc_timing->h_border_right;
+-	h_blank = crtc_timing->h_total - h_active;
+-
+-	if (crtc_timing->pixel_encoding == PIXEL_ENCODING_YCBCR420 ||
+-			crtc_timing->pixel_encoding == PIXEL_ENCODING_YCBCR422) {
+-		h_active /= 2;
+-		h_blank /= 2;
+-	}
+-
+-	REG_SET_2(HDMI_TB_ENC_H_ACTIVE_BLANK, 0,
+-			HDMI_H_ACTIVE, h_active,
+-			HDMI_H_BLANK, h_blank);
+-
+-	/* Configure borrow parameters */
+-	REG_UPDATE(HDMI_TB_ENC_MODE,
+-			HDMI_BORROW_MODE, borrow_params->borrow_mode);
+-	REG_UPDATE(HDMI_TB_ENC_PACKET_CONTROL,
+-			HDMI_MAX_PACKETS_PER_LINE, borrow_params->audio_packets_line);
+-	REG_SET_2(HDMI_TB_ENC_HC_ACTIVE_BLANK, 0,
+-			HDMI_HC_ACTIVE, borrow_params->hc_active_target,
+-			HDMI_HC_BLANK, borrow_params->hc_blank_target);
+-
+-	/* Enable transmission of General Control packet on every frame */
+-	REG_UPDATE_2(HDMI_TB_ENC_VBI_PACKET_CONTROL1,
+-		HDMI_GC_CONT, 1,
+-		HDMI_GC_SEND, 1);
+-
+-	/* Disable Audio Content Protection packet transmission */
+-	/* TODO: review if this needs to be here */
+-	REG_UPDATE(HDMI_TB_ENC_VBI_PACKET_CONTROL1, HDMI_ACP_SEND, 0);
+-
+-	/* Enable Audio InfoFrame packet transmission. */
+-	REG_UPDATE(HDMI_TB_ENC_VBI_PACKET_CONTROL1, HDMI_AUDIO_INFO_SEND, 1);
+-
+-	/* update double-buffered AUDIO_INFO registers immediately */
+-//	ASSERT(enc->afmt);
+-//	enc->afmt->funcs->audio_info_immediate_update(enc->afmt);
+-
+-	/* Select line number on which to send Audio InfoFrame packets */
+-	REG_UPDATE(HDMI_TB_ENC_VBI_PACKET_CONTROL1, HDMI_AUDIO_INFO_LINE,
+-				VBI_LINE_0 + 2);
+-
+-	/* set HDMI GC AVMUTE */
+-	REG_UPDATE(HDMI_TB_ENC_GC_CONTROL, HDMI_GC_AVMUTE, 0);
+-
+-	DC_LOG_DEBUG("Exiting [%s]\n", __func__);
+-}
+-
+ static void hpo_enc60_audio_mute_control(
+ 	struct hpo_frl_stream_encoder *enc,
+ 	bool mute)
+@@ -321,7 +192,7 @@ static const struct hpo_frl_stream_encoder_funcs dcn401_str_enc_funcs = {
+ 	.hdmi_frl_enable		= hpo_enc401_enable,
+ 	.hdmi_frl_unblank		= hpo_enc401_unblank,
+ 	.hdmi_frl_blank			= hpo_enc401_blank,
+-	.hdmi_frl_set_stream_attribute	= hpo_enc60_set_hdmi_stream_attribute,
++	.hdmi_frl_set_stream_attribute	= hpo_enc401_set_hdmi_stream_attribute,
+ 	.validate_hdmi_frl_output	= hpo_enc3_validate_hdmi_frl_output,
+ 	.update_hdmi_info_packets	= hpo_enc401_update_hdmi_info_packets,
+ 	.stop_hdmi_info_packets		= hpo_enc401_stop_hdmi_info_packets,
+diff --git a/drivers/gpu/drm/amd/display/dc/link/link_detection.c b/drivers/gpu/drm/amd/display/dc/link/link_detection.c
+index 24f9ecd2acb3b..699c5fff21831 100644
+--- a/drivers/gpu/drm/amd/display/dc/link/link_detection.c
++++ b/drivers/gpu/drm/amd/display/dc/link/link_detection.c
+@@ -995,6 +995,8 @@ static bool should_verify_link_capability_destructively(struct dc_link *link,
+ 					}
+ 				}
+ 			}
++		} else if (link->dc->debug.skip_detection_link_training) {
++			destrictive = false;
+ 		}
+ 	}
+ 
 -- 
 2.53.0
 
