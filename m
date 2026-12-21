@@ -2,46 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF46B60C047E
-	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:41:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 002546166491
+	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:42:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bmCxBCrg
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IIi3TuE/
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 46CD610E25E;
-	Mon, 21 Dec 2026 17:41:51 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8AEBC10F915;
+	Mon, 21 Dec 2026 17:42:24 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5F08410F90F;
- Mon, 21 Dec 2026 17:41:44 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C410710F90E;
+ Mon, 21 Dec 2026 17:42:17 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id C92916263F;
- Mon, 21 Dec 2026 17:41:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA38C1F000D9;
- Mon, 21 Dec 2026 17:41:41 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 00F1462693;
+ Mon, 21 Dec 2026 17:42:17 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD9FC1F000D9;
+ Mon, 21 Dec 2026 17:42:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797874903;
- bh=ydN4XXtn+SYdI1xbJILcW7Dzj0RnTokVTwL63YgmEsU=;
+ s=k20260515; t=1797874936;
+ bh=Bdn09ax0gx6K5RZF0sWtBpPflz8rqLKTsqI53s55SXs=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=bmCxBCrgA1xw6aOzEVOmwN94+1GKd0tjI/lehOWwDeRt+QecpwJ4d1v611B9Ygs1j
- eLYTIC4K+5glaat4fBn/BTwn63zrinHK5Eb62Y9C1fxi3F513s7uF1zuqhcn5otaXf
- zEFrjAR+od/faLHdDNsT7dveDep+o/L05XAiTuDJcu1q15n1EzZnW1+Se6vngrJUIO
- HpncAKNqgRiBZ8A19ulwIa1/XoigzhK8c3/tjmo1J7l9I6pdjPLvidQ8US/UFMBKwS
- Qm3iKY5IPgg5iIRCxyi9iclW8VuuMAEAXfe9DT3ErFBsQAXHsKD0sdyZPg4r1tmFvW
- GLWZGfzZjG4Dg==
+ b=IIi3TuE/jteDSmSns6r5E8FQT6YWiIWAP6IMs/ohtO0JHBrpEW45GfGBYwaBnR0VC
+ vOHSpx6NpK5xVD+ZlRMRgo6/yPt3DD9OhGEnq+5yVVYIhsoSmvppMMjdLMlan5T4Y5
+ pCQnHV8Rt4ltjtip0DGtFahJsyEvDoAjx9xYiOiNSDMSSw9gYhJrbj/LOmw71qQ/hS
+ 0oJHKVXJL0JoBU9cR81l1IiNJgfSe+81D7wsolesgI8EsfAKUKBTEjfdpvOIndvWsv
+ B9QRZTRbhNQVMw+HuFyXIPhZxkQuDYfqeZFauo+T/GZ9Z0fRn4pOXK1o+MWNF2dxYw
+ /Go/wUjIszYtw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ovidiu Bunea <ovidiu.bunea@amd.com>, Dillon Varone <dillon.varone@amd.com>,
- Chenyu Chen <chen-yu.chen@amd.com>,
- Daniel Wheeler <daniel.wheeler@amd.com>,
+Cc: Matthew Stewart <Matthew.Stewart2@amd.com>,
+ Gabe Teeger <gabe.teeger@amd.com>, George Zhang <george.zhang@amd.com>,
+ Dan Wheeler <daniel.wheeler@amd.com>,
  Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
  harry.wentland@amd.com, sunpeng.li@amd.com, Rodrigo.Siqueira@amd.com,
  christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
  daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] drm/amd/display: Add condition to skip MALL
- calculations if there is no MALL
-Date: Mon, 21 Dec 2026 12:04:03 -0500
-Message-ID: <20261221171316.1184659-928-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Fix DCN42B plane alpha
+Date: Mon, 21 Dec 2026 12:04:22 -0500
+Message-ID: <20261221171316.1184659-947-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -65,343 +64,300 @@ Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Ovidiu Bunea <ovidiu.bunea@amd.com>
+From: Matthew Stewart <Matthew.Stewart2@amd.com>
 
-[ Upstream commit fd81d335f067cd8055710d08798c36557b5a6b91 ]
+[ Upstream commit 972dc9b7c107648ce5087aea2963e5fce4c39547 ]
 
-[Why & How]
-DCN42 has 0 bytes allocated for MALL, but this results in a 0 <= 0 comparison in
-CalculateMALLUseForStaticScreen(), which blindly returns true.
+Like DCN42, the alpha field is 12 bits compared to the 16 bit value in
+plane_state; must convert it.
 
-This causes DML to calculate with is_using_mall_for_ss[n] = true.
-Example:
-0 + 0 <= 0  ->  true
-        |
-        v
-   is_using_mall_for_ss[1] = true
-        |
-        v
-   use_one_row_for_frame[1] = true
-   PTE_BUFFER_MODE[1]       = true
-        |
-        v
-   dpte_row_height    :     128  ->       808
-   dpte_row_width_ub  : 196,608  -> 1,204,224
-        |
-        +--> DST_Y_PER_PTE_ROW_NOM_L = 808
-        |
-        +--> N_groups = ceil(1,204,224 / 65,536 / 2) = 10
-                 |
-                 v
-        REFCYC_PER_PTE_GROUP_NOM_L = 8416 (0x20E0)
-
-Currently, DML does not plumb out the programming for PTE_BUFFER_MODE and FORCE_ONE_ROW_FOR_FRAME,
-but even adding that programming does not enable the mode to work with these values.
-
-The simplest fix is to just block any opportunistic MALL calculations.
-
-Reviewed-by: Dillon Varone <dillon.varone@amd.com>
-Signed-off-by: Ovidiu Bunea <ovidiu.bunea@amd.com>
-Signed-off-by: Chenyu Chen <chen-yu.chen@amd.com>
-Tested-by: Daniel Wheeler <daniel.wheeler@amd.com>
+Reviewed-by: Gabe Teeger <gabe.teeger@amd.com>
+Signed-off-by: Matthew Stewart <Matthew.Stewart2@amd.com>
+Signed-off-by: George Zhang <george.zhang@amd.com>
+Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `fd81d335f067c` to the checked-out **Linux v7.3.6** tree. Its
-DCN42 display code sets every plane’s calculated MALL size to zero when
-the hardware has no MALL allocation. The selector then treats an
-eligible plane as fitting because `0 + 0 <= 0`. I reproduced that
-incorrect selection with the local function and verified that the four-
-line patch corrects it. The patch applies cleanly. [Local
-selector](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/dml2_0/dm
-l21/src/dml2_core/dml2_core_dcn4_calcs.c:1976)
+**Backport `972dc9b7c1076` to the checked-out v7.3.6 tree.** On DCN42B,
+a request for 50% overlay opacity produces `0x080` in a 12-bit field,
+about 3.1% of full scale. The patch produces `0x800`, the correct
+midpoint. The one-line change applies cleanly, and I verified the
+corrected conversion across all 65,536 possible DRM alpha values. [Local
+conversion](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_plane.c:121) ·
+[DCN42B register mask](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/include/asic_reg/dcn/dcn_4_2_1_sh_mask.h:19785)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `drm/amd/display`. Action `Add`. The stated
-  intent is to skip automatic static-screen cache selection when the
-  display engine has no MALL allocation.
-- **1.2 Record:** `Reviewed-by: Dillon Varone <dillon.varone@amd.com>`,
-  `Signed-off-by: Ovidiu Bunea <ovidiu.bunea@amd.com>`, `Signed-off-by:
-  Chenyu Chen <chen-yu.chen@amd.com>`, `Tested-by: Daniel Wheeler
-  <daniel.wheeler@amd.com>`, `Signed-off-by: Alex Deucher
-  <alexander.deucher@amd.com>`. These are all the trailers. There is no
-  `Fixes`, `Reported-by`, `Acked-by`, `Link`, or stable `Cc` trailer.
-- **1.3 Record:** The author reports a DCN42 display mode that fails
-  with the calculated values. In the example, the false cache selection
-  changes the PTE row height from 128 to 808 and produces
-  `REFCYC_PER_PTE_GROUP_NOM_L = 8416`. The author reports that adding
-  programming for the two mode-control fields still did not make the
-  mode work. The report identifies the hardware generation but gives no
-  kernel version, crash trace, or complete display configuration.
-  [Original submission](https://www.mail-archive.com/amd-
-  gfx@lists.freedesktop.org/msg150923.html)
-- **1.4 Record:** Despite the subject verb `Add`, this is a correctness
-  fix. The condition prevents the model from using a hardware resource
-  whose capacity is zero.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `drm/amd/display`. Action `Fix`. The stated
+intent is to correct plane alpha on DCN42B. |
+| 1.2 Tags | `Reviewed-by: Gabe Teeger <gabe.teeger@amd.com>` · `Signed-
+off-by: Matthew Stewart <Matthew.Stewart2@amd.com>` · `Signed-off-by:
+George Zhang <george.zhang@amd.com>` · `Tested-by: Dan Wheeler
+<daniel.wheeler@amd.com>` · `Signed-off-by: Alex Deucher
+<alexander.deucher@amd.com>`. These are all five trailers. |
+| 1.3 Body | The author identifies the width mismatch between the 16-bit
+DRM value and the 12-bit hardware field. The message gives no kernel
+version, user report, reproducer, or observed screen output. The opacity
+error above follows from the local code and register definition. |
+| 1.4 Hidden fix | The subject explicitly identifies a fix, and the diff
+corrects the value passed to the display hardware. |
 
 ### Phase 2 — Diff
 
-- **2.1 Record:** One file, `dml2_core_dcn4_calcs.c`, one hunk, four
-  insertions, zero deletions. The only modified function is
-  `CalculateMALLUseForStaticScreen()`.
-- **2.2 Record:** Previously, the function initialized every active
-  plane’s output from its explicit override, then always entered the
-  automatic selection loop. The patch returns between those operations
-  when `MALLAllocatedForDCN == 0`. This is the normal calculation path.
-- **2.3 Record:** The bug is a capacity-check logic error. With a zero
-  budget and zero calculated surface sizes, an automatic plane whose PTE
-  row fits the buffer can pass every eligibility check. The function
-  then writes `true` to `is_using_mall_for_ss[k]`. The function itself
-  returns `void`.
-- **2.4 Record:** The guard is in the correct place. Every active output
-  is initialized before returning, including explicitly force-enabled
-  planes. A positive budget still permits exact fits. Changing `<=` to
-  `<` would have broken that valid case. The patch adds no allocation,
-  lock, register write, or interface. [Selection
-  loop](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/dml2_0/dml2
-  1/src/dml2_core/dml2_core_dcn4_calcs.c:1991)
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file,
+`drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_plane.c`, with one
+insertion and zero deletions. The only function changed is
+`amdgpu_dm_plane_fill_blending_from_plane_state()`. |
+| 2.2 Before and after | In the normal `alpha < 0xffff` path, display IP
+`4.2.1` currently reaches `alpha >> 8`. Adding its IP version to the
+existing condition selects `alpha >> 4`. Fully opaque input bypasses
+this conversion. |
+| 2.3 Mechanism | Hardware field-width mismatch. The old conversion can
+supply at most `0x0ff` to `MPCC_GLOBAL_ALPHA`, whose DCN42B mask is
+`0xfff`. This makes partially transparent overlays more transparent than
+requested. |
+| 2.4 Quality | The patch reuses the existing 12-bit conversion and adds
+one exact IP-version comparison. It introduces no allocation, locking,
+lifetime change, or API change. |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame attributes both the comparison and the upstream
-  zeroing of surface sizes to `70839da63605`, “Add new DCN401 sources,”
-  first present in v6.11. DCN42 resource support came later in
-  `bd096a56da7c`, with resource-pool dispatch enabled by `6b2dd7d37bad`
-  in the v7.1 development cycle. Both the calculation and the DCN42 path
-  exist in this checkout.
-- **3.2 Record:** There is no `Fixes:` target. The introduction above
-  was established from blame and release ancestry.
-- **3.3 Record:** Local file history includes `29c0f7c655f4`, a zero-
-  viewport divide-by-zero fix, and `761f2c927c36`, a TD-LUT input fix.
-  The MALL selector still contains the original comparison. The
-  candidate was submitted in a display patch series.
-- **3.4 Record:** Ovidiu Bunea is a recurring AMD display contributor.
-  His local history includes `23dee18f6503` on DML2.1 mode programming
-  and `c2572d535be4` on DCN4x display programming. `MAINTAINERS` lists
-  Austin Zheng and Jun Lei for DML and identifies final signatory Alex
-  Deucher as an AMDGPU maintainer. [Maintainer
-  entries](/home/sasha/linux-cve/MAINTAINERS:1112)
-- **3.5 Record:** The fix uses an existing function argument and
-  introduces no dependency. The nearby DCN42B capability patches modify
-  that variant’s resource data. The DCN42 path already supplies zero in
-  this tree, independently of those patches.
+| Step | Record: |
+|---|---|
+| 3.1 Origin | `0a5e0416e1915` wired DCN42B into Display Core.
+`c2630fdd65d8` enabled its display-manager IP block. Both first appear
+in the v7.2 release, where the plane helper still used `>> 8`
+unconditionally. The mismatch therefore dates to hardware enablement. |
+| 3.2 `Fixes` target | The commit has no `Fixes` trailer. The origin
+above was established through blame, commit inspection, and release
+ancestry. |
+| 3.3 File history | `829769f1cfe88` introduced 12-bit conversion for IP
+`4.2.0`. `992694ad28584` extended it to `6.0.0`. Both are ancestors of
+local `HEAD`. The later `7744262f5d63f` changed per-pixel format
+detection, a separate part of the helper. |
+| 3.4 Author | Matthew Stewart authored the DCN42B enablement and other
+DCN42B register fixes, including `77c9d06187f18` and `b7d69145907cd`.
+The checkout lists Harry Wentland and Leo Li as AMD Display Core
+maintainers and signatory Alex Deucher as an AMDGPU maintainer. |
+| 3.5 Prerequisites | The hardware support, IP lookup, 12-bit
+conversion, and register writer are all present in v7.3.6. The change
+stands alone. |
 
 ### Phase 4 — Mailing-list evidence
 
-- **4.1 Record:** `b4 dig`, `-a`, and `-w` returned server errors. I
-  recovered the original September 8, 2026 submission from the archive
-  and verified that its patch ID matches the commit. The subject search
-  found one revision. The 68-message thread contained no direct reply to
-  patch 60, NAK, or request to change it. [Archived patch and
-  thread](https://lore-kernel.gnuweeb.org/amd-
-  gfx/20260908113338.2433445-61-chen-yu.chen@amd.com/)
-- **4.2 Record:** Chenyu Chen sent the patch to `amd-gfx`, copying AMD
-  Display Core maintainers Harry Wentland and Leo Li, reviewer Dillon
-  Varone, and tester Daniel Wheeler. Wheeler reported testing the series
-  on two APU and two discrete-GPU systems across multiple display
-  configurations. His report does not identify a DCN42-specific retest.
-  [Test report](https://lore-kernel.gnuweeb.org/amd-gfx/DS0PR12MB6534A15
-  D702EE87054A12A6B9CBB2@DS0PR12MB6534.namprd12.prod.outlook.com/)
-- **4.3 Record:** The original patch is the bug report I could verify. A
-  search for the function and DCN42 returned that submission. The number
-  of affected users and the exact visible symptom beyond the nonworking
-  mode are unknown.
-- **4.4 Record:** This was patch **60/66**. Patches 56 and 57 removed
-  incorrectly advertised MALL capabilities from **DCN42B**. Their
-  respective diffs touch the DCN42B resource file and bounding box.
-  Neither supplies code required by patch 60 on DCN42. [Series cover
-  letter](https://www.mail-archive.com/amd-
-  gfx@lists.freedesktop.org/msg150888.html)
-- **4.5 Record:** The stable archive mirror returned no matches for the
-  patch phrase. Direct lore access returned HTTP 403, and a broader
-  stable search encountered an anti-bot page. I found no verified
-  stable-specific nomination or objection. [Stable archive
-  search](https://lore-
-  kernel.gnuweeb.org/stable/?q=%22skip+MALL+calculations%22)
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` returned server errors,
+including on retry. The archived September 16, 2026 submission contains
+the same one-line change. The thread shows zero direct replies to patch
+42. I found no patch-specific objection, change request, or later
+revision. Complete revision history remains unverified. [Original
+patch](https://www.mail-archive.com/amd-
+gfx%40lists.freedesktop.org/msg151529.html) · [Archived
+thread](https://lore-kernel.gnuweeb.org/amd-
+gfx/20260916175301.368306-64-george.zhang%40amd.com/T/) |
+| 4.2 Review and testing | George Zhang sent the patch to `amd-gfx`,
+copying both Display Core maintainers, reviewer Gabe Teeger, and tester
+Dan Wheeler. Wheeler reported testing the series on two APU and two
+discrete-GPU systems. His report does not identify a DCN42B-specific
+alpha test. [Thread headers](https://lore-kernel.gnuweeb.org/amd-
+gfx/20260916175301.368306-64-george.zhang%40amd.com/T/) · [Wheeler’s
+test report](https://mail-archive.com/amd-
+gfx%40lists.freedesktop.org/msg151754.html) |
+| 4.3 Bug report | There is no `Reported-by` or `Link` trailer. I found
+no separate user report or affected-user count. |
+| 4.4 Series | This was patch 42 of 64 in an AMD display batch. Patch 12
+reorganized blending tests. Patch 42 uses only implementation already in
+the checkout and applies independently. [Series cover
+letter](https://www.mail-archive.com/amd-
+gfx%40lists.freedesktop.org/msg151503.html) |
+| 4.5 Stable discussion | The accessible archives and indexed searches
+yielded no stable-specific nomination or objection. Direct stable-list
+search was unavailable, so its full history is unverified. |
 
 ### Phase 5 — Code semantics and reachability
 
-- **5.1 Record:** `CalculateMALLUseForStaticScreen()` is the sole
-  modified function.
-- **5.2 Record:** Its sole direct caller in this translation unit is
-  `CalculateVMRowAndSwath()`. Both `dml_core_mode_support()` and
-  `dml_core_mode_programming()` call it. Both explicitly zero each
-  active plane’s MALL size when the allocation is zero. That establishes
-  the two zero operands on the actual path. [Mode
-  support](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/dml2_0/d
-  ml21/src/dml2_core/dml2_core_dcn4_calcs.c:8993) · [Mode
-  programming](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/dml2
-  _0/dml21/src/dml2_core/dml2_core_dcn4_calcs.c:10818)
-- **5.3 Record:** The helper reads per-plane inputs, writes the
-  selection array, and calls only logging macros. Its caller uses that
-  array to select one-row geometry and, with GPU virtual memory enabled,
-  PTE buffer mode. The DCN42 hub later writes the derived row and PTE-
-  group timing registers. [Caller](/home/sasha/linux-cve/drivers/gpu/drm
-  /amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn4_calcs.c:3140
-  ) · [Register writes](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/dc/hubp/dcn42/dcn42_hubp.c:190)
-- **5.4 Record:** A DRM atomic modeset requiring global validation
-  reaches `amdgpu_dm_atomic_check()`, `dc_validate_global_state()`,
-  `dcn42_validate_bandwidth()`, and DML2.1. The DCN42 factory selects
-  the DCN4 mode-support and programming functions traced above. This is
-  reachable through ordinary display management. The atomic ioctl
-  requires DRM master access. [Atomic check](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:6548) · [DCN42
-  dispatch](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/dml2_0/
-  dml21/src/dml2_core/dml2_core_factory.c:37) · [Ioctl
-  permission](/home/sasha/linux-cve/drivers/gpu/drm/drm_ioctl.c:714)
-- **5.5 Record:** The older `display_mode_core.c` has a similar capacity
-  comparison. Its presence is not needed to establish the DCN42 bug. The
-  DCN42 configuration examined here selects DML2.1. [Sibling
-  implementation](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/dc/dml2_0/display_mode_core.c:5824)
+| Step | Record: |
+|---|---|
+| 5.1 Modified function |
+`amdgpu_dm_plane_fill_blending_from_plane_state()` translates DRM
+blending state into AMD display-plane settings. |
+| 5.2 Callers | `fill_dc_plane_info_and_addr()` is the sole direct
+production caller. It runs during plane-state construction and from
+`amdgpu_dm_commit_planes()` on plane flips. Five direct KUnit call sites
+also exercise the helper. [Production call](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:3053) |
+| 5.3 Callees and consumers | The helper obtains the AMD device with
+`drm_to_adev()` and reads its display IP with `amdgpu_ip_version()`.
+DCN42B uses `dcn42_update_mpcc()`, which passes the value into the blend
+configuration. `mpc42_update_blending()` writes it to `MPCC_CONTROL2`.
+[Blend configuration](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/hwss/dcn42/dcn42_hwseq.c:323) ·
+[Register write](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/mpc/dcn42/dcn42_mpc.c:55) |
+| 5.4 Userspace reachability | AMDGPU exposes the global `alpha`
+property on eligible overlay planes. A KMS client can set it through
+`DRM_IOCTL_MODE_ATOMIC`. DRM copies it to `state->alpha`, and the AMD
+atomic check or commit path reaches the helper. The ioctl requires DRM
+modesetting authority. [Overlay property](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_plane.c:2217) ·
+[Property setter](/home/sasha/linux-
+cve/drivers/gpu/drm/drm_atomic_uapi.c:588) |
+| 5.5 Similar cases | IP `4.2.0` and `6.0.0` already use `>> 4` in the
+same helper. The local DCN4.2 KUnit case expects `0x800` for `0x8000` on
+`4.2.0`. It does not exercise `4.2.1`. [Existing
+test](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/amdgpu_dm/tests/
+amdgpu_dm_plane_test.c:1158) |
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
-  `1a0388846138`. The local DCN42 resource setup enables DML2.1. Its
-  display-core object is zero-initialized, DCN42 leaves
-  `mall_size_total` at zero, and the SoC translator passes that capacity
-  to DML in MiB. The unguarded selector is present. [DCN42 resource
-  settings](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/resourc
-  e/dcn42/dcn42_resource.c:787) · [Capacity
-  translation](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/soc_
-  and_ip_translator/dcn42/dcn42_soc_and_ip_translator.c:145)
-- **6.2 Record:** `git apply --check --verbose` succeeded with a two-
-  line offset and no edits required. Applying the patch to a temporary
-  copy of the local source produced a helper identical to the upstream
-  fixed function.
-- **6.3 Record:** The path-limited history search found no equivalent
-  fix. Testing the local helper confirmed that it still selects both
-  eligible automatic planes in a two-plane, zero-budget case.
+| Step | Record: |
+|---|---|
+| 6.1 Affected checkout | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. The checkout maps display IP `4.2.1` to
+`DMUB_ASIC_DCN42B`, defines its 12-bit field, and still selects the
+eight-bit fallback. [IP mapping](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_dmub.c:563) |
+| 6.2 Application | `git apply --check --verbose` succeeded at line 127
+with a −20-line offset. The earlier per-pixel format change accounts for
+nearby source differences. No backport edit is needed. |
+| 6.3 Equivalent fix | The path-limited history search found the DCN4.2
+global-alpha fix and the per-pixel format fix. Direct inspection and
+execution of the local helper confirm the DCN42B error persists. |
 
 ### Phase 7 — Subsystem context
 
-- **7.1 Record:** **IMPORTANT**, AMD Display Core’s Display Mode
-  Library. The demonstrated impact is specific to display hardware and
-  configuration.
-- **7.2 Record:** The subsystem is active. The latest 20 local display
-  commits include DCN42 power-state work, display-register programming
-  fixes, and trace fixes. Blame shows the faulty comparison predates
-  that recent activity.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT.** This is the AMD display driver’s
+hardware-composition path. The affected operation is specific to DCN42B
+overlays. |
+| 7.2 Activity | The latest 20 local commits under AMD display include
+fixes to bandwidth programming, writeback, display clocks, and connector
+detection. The subsystem is actively maintained. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The demonstrated population is users of DCN42 displays
-  with AMD Display Core enabled. The checked-out `.config` disables
-  AMDGPU, so local execution testing covered the extracted helper.
-- **8.2 Record:** The trigger is deterministic: zero MALL allocation, an
-  active plane eligible for automatic selection, and a PTE row that fits
-  the buffer. A display manager with modesetting access can enter this
-  path. Field frequency is unknown.
-- **8.3 Record:** **MEDIUM severity.** The author reports a nonworking
-  display mode and provides the erroneous values. Local code and testing
-  confirm the false selection and its effect on the calculation. A
-  system crash, data loss, or security impact was not reported.
-  [Original report](https://www.mail-archive.com/amd-
-  gfx@lists.freedesktop.org/msg150923.html)
-- **8.4 Record:** **High benefit for the affected mode, low regression
-  risk.** An isolated C test of the original and patched functions
-  passed **2,700 comparisons** across budgets, plane sizes, fit flags,
-  and overrides. The zero-budget case reproduced before the patch and
-  passed afterward. All tested positive-budget outputs agreed.
+| Step | Record: |
+|---|---|
+| 8.1 Affected users | Users of DCN42B with AMD Display Core and DCN
+support enabled, using hardware overlays with plane-wide opacity. DCN42B
+advertises the required universal-plane and alpha capabilities. [Plane
+capabilities](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/resou
+rce/dcn42b/dcn42b_resource.c:767) |
+| 8.2 Trigger | An authorized KMS client sets a non-opaque overlay alpha
+for which the two conversions differ. The result is deterministic. A
+render-only client cannot issue this modesetting ioctl. Frequency in
+deployed systems is unknown. |
+| 8.3 Severity | **MEDIUM**, visible display correctness. With global
+alpha alone, half opacity yields 128 out of 4,095 before the fix and
+2,048 out of 4,095 afterward. |
+| 8.4 Trade-off | **High benefit for affected users, very low regression
+risk.** In an isolated test of the actual helper, the patch corrected
+65,519 input values on `4.2.1`. All 65,536 outputs were identical before
+and after on each of the three comparison IPs tested. |
 
-### Phase 9 — Stable decision
+### Phase 9 — Synthesis
 
-- **9.1 Record:** The evidence for backporting is the reported mode
-  failure, verified local call path, reproduced calculation error,
-  upstream review and testing, and clean application. The limits are the
-  unknown incidence and absence of a local hardware retest. Neither
-  changes the demonstrated zero-budget error.
-- **9.2 Record:** The six requested criteria, assessed against the
-  [local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:7), are:
-
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | The guard follows output
-  initialization. The focused test passed, and upstream recorded
-  testing. |
-  | Fixes a real user-affecting bug | PASS | The author reported a
-  nonworking mode. Local execution reproduced the underlying false cache
-  selection. |
-  | Important issue | PASS | Incorrect display timing calculations
-  prevent the reported hardware mode from working. |
-  | Small and contained | PASS | Four inserted lines, one function, one
-  file. |
-  | No new feature or API | PASS | Uses the existing capacity argument
-  and output array. |
-  | Applies to this tree | PASS | The exact patch passed `git apply
-  --check` on v7.3.6. |
-
-- **9.3 Record:** No exception is needed. This is a display-programming
-  correctness fix.
-- **9.4 Record:** Backport the candidate as written to the checked-out
-  tree.
+| Step | Record: |
+|---|---|
+| 9.1 Evidence balance | **For** — supported hardware, reachable user-
+visible error, matching register definition, independent review, series
+testing, exhaustive conversion check, and clean application. **Against
+or unresolved** — the affected population is hardware-specific, field
+incidence is unknown, and DCN42B-specific physical display testing is
+unverified. |
+| 9.2 Stable rules | **1. Correct and tested — PASS.** The register
+mask, helper test, and series test report support the change. **2. Real
+user-facing bug — PASS.** The driver programs the wrong overlay opacity.
+**3. Important issue — PASS.** The magnitude of the visible blending
+error qualifies under the local rules for hardware correctness fixes.
+**4. Small and contained — PASS.** One line, one function, one file.
+**5. No feature or API addition — PASS.** It corrects an existing
+property. **6. Applies locally — PASS.** The upstream diff passed the
+dry run. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9) |
+| 9.3 Exception category | Hardware-specific programming correction for
+an already-supported display engine. It also qualifies under the
+ordinary real-bug criterion. |
+| 9.4 Decision | Backport the upstream one-line change to this checkout.
+|
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked the Makefile, `git describe HEAD`, and the HEAD commit.
-Located the candidate by path-limited subject search and read its
-author, body, and complete trailers with `git show`. |
-| 2 | Inspected `git show --numstat --patch`, ran `git show --check`,
-and read the entire selector and its output consumers. Confirmed one
-four-line insertion and the position of the return. |
-| 3 | Blamed the selector, both surface-zeroing branches, and DCN42
-setup. Checked introducing commits against release tags and HEAD with
-`git merge-base --is-ancestor`. Read path-limited file and author
-histories and the relevant `MAINTAINERS` entries. |
-| 4 | Tried all three `b4 dig` forms and direct lore access. Recovered
-the raw mail and 68-message thread from the mirror. The mail and commit
-both produced patch ID `9f47a48df3ecb8a7b3d6f5e726d2b3980a274559`.
-Checked recipients, revisions, replies, the test report, companion
-patches, and stable archive search results. |
-| 5 | With no semcode tool available, used scoped source searches and
-direct reads to trace the atomic ioctl, DCN42 dispatch, both DML
-callers, output consumers, register writes, and sibling selector. |
-| 6 | Checked capacity initialization, translation, local file history,
-and the exact patch against the checkout. Applied it to a temporary
-source copy and compared the resulting function with upstream. |
-| 7 | Read AMD display Kconfig, build rules, maintainer entries, and the
-latest 20 path-limited subsystem commits. |
-| 8 | Compiled the original and patched helper with the local display
-configuration type. Ran 2,700 two-plane comparisons. **Unverified on
-hardware:** the precise failing display configuration, the example
-register values on a live device, and field incidence. |
-| 9 | Read the checked-out stable rules and evaluated each requested
-criterion against the local source, test results, and archived
-submission. |
+- **Phase 1.** Checked the repository root, `HEAD`, Makefile version,
+  and project-memory location. The matching project directory had no
+  memory index. The path-limited subject search found the candidate on
+  `origin/master`; `git show` confirmed the subject, body, author, and
+  trailers.
+- **Phase 2.** Inspected the complete commit inventory, unified diff,
+  and local function. Confirmed `+1/−0`, the `alpha < 0xffff` guard, and
+  both shifts.
+- **Phase 3.** Used line-limited blame on the conversion and hardware
+  dispatch, path-limited file and author histories, `git show`, and
+  release ancestry checks. Confirmed DCN42B enablement and the original
+  eight-bit conversion in v7.2. The historical DMUB mapping was in
+  `amdgpu_dm.c` before extraction to its current filename.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, and `-w`. All returned archive
+  errors. Direct lore queries also failed. Checked the matching patch,
+  recipients, reply count, cover letter, and tester’s reply through
+  archive mirrors, then searched for later revisions and stable
+  discussion. [Patch thread](https://lore-kernel.gnuweeb.org/amd-
+  gfx/20260916175301.368306-64-george.zhang%40amd.com/T/) · [Test
+  report](https://mail-archive.com/amd-
+  gfx%40lists.freedesktop.org/msg151754.html)
+- **Phase 5.** Semcode was unavailable. Used `git grep`, `rg`, and
+  source inspection to trace the overlay property, atomic ioctl
+  permission check, production and test callers, IP lookup, DCN42B
+  hardware-sequencer inheritance, MPC construction, register write, and
+  all four MPCC alpha masks.
+- **Phase 6.** Checked the target file against `HEAD`, inspected related
+  alpha commits, and ran `git apply --check --verbose`. Confirmed the
+  working file matched `HEAD` and the candidate applied cleanly.
+- **Phase 7.** Read the AMD Display Core and AMDGPU `MAINTAINERS`
+  entries, the display Kconfig and resource Makefile, and the latest 20
+  path-limited subsystem commits.
+- **Phase 8.** Applied the patch to a temporary copy and compiled the
+  original and patched local helpers with stub device objects. Tested
+  every 16-bit input on IPs `4.2.1`, `4.2.0`, `6.0.0`, and `3.1.4`. All
+  comparisons passed. This was a helper-level test. I did not run a
+  kernel build, KUnit suite, or physical display test.
+- **Phase 9.** Checked the local stable rules and mainline ancestry. A
+  final batch of read-only checks initially hit a sandbox temporary-
+  space error and completed on retry. The verdict relies on the local
+  code, register semantics, and verified clean application.
 
 **YES**
 
- .../dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn4_calcs.c      | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_plane.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn4_calcs.c b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn4_calcs.c
-index 25aeb2de9bf1e..52d54674fff26 100644
---- a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn4_calcs.c
-+++ b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn4_calcs.c
-@@ -1999,6 +1999,10 @@ static void CalculateMALLUseForStaticScreen(
- #endif
- 	}
- 
-+	/*  If no MALL is allocated for DCN, there is no need to calculate usage for static screen. */
-+	if (MALLAllocatedForDCN == 0)
-+		return;
-+
- 	SurfaceToAddToMALL = 0;
- 	CanAddAnotherSurfaceToMALL = true;
- 	while (CanAddAnotherSurfaceToMALL) {
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_plane.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_plane.c
+index a2b8f70336160..1d80b3a78690f 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_plane.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_plane.c
+@@ -127,6 +127,7 @@ void amdgpu_dm_plane_fill_blending_from_plane_state(const struct drm_plane_state
+ 		 * 16-bit, so scale it down to the width the hardware expects.
+ 		 */
+ 		if (amdgpu_ip_version(adev, DCE_HWIP, 0) == IP_VERSION(4, 2, 0)
++		    || amdgpu_ip_version(adev, DCE_HWIP, 0) == IP_VERSION(4, 2, 1)
+ 		    || amdgpu_ip_version(adev, DCE_HWIP, 0) == IP_VERSION(6, 0, 0))
+ 			*global_alpha_value = plane_state->alpha >> 4;
+ 		else
 -- 
 2.53.0
 
