@@ -2,42 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7739607D6E6
-	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:33:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7B48606F148
+	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:34:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i2gGkq5y
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MdJHfri9
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4EC3810F8C4;
-	Mon, 21 Dec 2026 17:33:40 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8ABB310F8C4;
- Mon, 21 Dec 2026 17:33:33 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 690A110F8CF;
+	Mon, 21 Dec 2026 17:33:58 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 39D7110F8CD;
+ Mon, 21 Dec 2026 17:33:52 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 91269624A9;
- Mon, 21 Dec 2026 17:33:32 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9B211F000DD;
- Mon, 21 Dec 2026 17:33:30 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 20FE442F73;
+ Mon, 21 Dec 2026 17:33:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DFAF1F000DC;
+ Mon, 21 Dec 2026 17:33:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797874412;
- bh=TMbi3CE0L/lchZYGlcmVprsuR3KcRfmJXqbrhJRuAGA=;
+ s=k20260515; t=1797874432;
+ bh=seZlTHDHqyQA7LczrFeL64xPCr4vFBiapbmS4F+xuy0=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=i2gGkq5yhN2Dy51mAHzf7Mx09abzRmwL9ooaivzn2Iw7sdZvF27EzEbh8kun5XUc3
- lNNGV6hCNzsN3xRnGU2ldxar1XyJsY2HfV06YDifiZlmFJ8L0uk7NtRlp7WuxMAuTb
- 8dnZApJqAho7HU0iWaF9KffXSfFuarO5ZC8IzMW7gBNFpsLeipnWMWNh7UwK6sx6mX
- CPFRY6F50voHKGasG7m3Qx3AsydBKlHI+LzKYRYzPNblauVmJoLHJM2P4jvMH5EusV
- VRNiROWDMJ51yx9eMw7ilGAz41dQGRFqb2kb4EP62smYP5y6luqRMVB52or2eMH4d+
- hgYYHpymZqUVg==
+ b=MdJHfri9FkxvFUz827dYbYeRfcM+3Y5mm0MiHoay7uaP1cFf9B8ahnMP73tZHI3vg
+ eKGMzt93ZPdX7CcmwwT4XfWje5kSaKY4ydurOJ0qBbW9M5MeYYL5V7b5M/pGISw6x1
+ iDT3AKH0HWxMGnYe5zGOAC7CIdqDiR6sUkINoRcblnT6tkvqnjdkuCh6pEiHi9vQKT
+ CG7ykMJP+hki0NJyvG5MOoRTB1LUUw8o4gIZH0rVWvwho8nEWZY6h5/wRQJKcPxOGG
+ LqPgSbwzNdgJ4ZBEeZ76LLlyROVpVR+NcfF2ncr5h8K0pdyuifR5ZMANnBUNV8qHyi
+ Y0NrZZ0oK3jLw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Lijo Lazar <lijo.lazar@amd.com>, Asad Kamal <asad.kamal@amd.com>,
+Cc: YuBiao Wang <YuBiao.Wang@amd.com>, Lijo Lazar <lijo.lazar@amd.com>,
  Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
- evan.quan@amd.com, christian.koenig@amd.com, Xinhui.Pan@amd.com,
- airlied@gmail.com, daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
+ christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
+ daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amd/pm: Fix metrics formatting in SMUv15.0.8
-Date: Mon, 21 Dec 2026 11:59:22 -0500
-Message-ID: <20261221171316.1184659-647-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amdgpu/gfx12: read xccs-per-xcp from
+ RLC_IMU_AID_CONFIG for VFI
+Date: Mon, 21 Dec 2026 11:59:33 -0500
+Message-ID: <20261221171316.1184659-658-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -61,244 +62,364 @@ Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Lijo Lazar <lijo.lazar@amd.com>
+From: YuBiao Wang <YuBiao.Wang@amd.com>
 
-[ Upstream commit b7d7649f7d99a0c3a938e960c6c38b54efa02a99 ]
+[ Upstream commit 5e63e435b951a287c97d2d47f075c825e5d87505 ]
 
-Use the right formatting for some fields which are encoded in Q10
-format.
+gfx_v12_1_get_xccs_per_xcp() supplies the compute partition layout that
+gfx_v12_1_cp_resume() needs on a VF. Once VFI is enabled the VF reaches
+registers through RLCG, which cannot access the GFX_IMU registers, so the
+GFX_IMU_PARTITION_SWITCH read stops working. Take the same field from
+RLC_IMU_AID_CONFIG instead, and read it with a direct MMIO access rather
+than RREG32_SOC15, which would route back into the RLCG path.
 
-Signed-off-by: Lijo Lazar <lijo.lazar@amd.com>
-Reviewed-by: Asad Kamal <asad.kamal@amd.com>
+Signed-off-by: YuBiao Wang <YuBiao.Wang@amd.com>
+Reviewed-by: Lijo Lazar <lijo.lazar@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend **YES** for 7.3.y (v7.3.6). The fix is three lines, applies
-cleanly, and corrects two monitoring values that the local tree reports
-to userspace 1024 times too large.
+**Backport `5e63e435b951a` to the checked-out Linux v7.3.6 tree.** On a
+GFX 12.1.0 virtual function with indirect GC register access enabled,
+the driver asks RLCG to read a GFX_IMU register it cannot access. A
+failed read can leave the driver unable to determine the compute
+partition mode, causing graphics hardware initialization to return
+`-EINVAL`. The local tree needs a one-hunk context adjustment. I
+verified that the adjusted patch applies, compiled the affected object,
+and tested both register-selection paths with mocked reads. [Verified
+v7.3.6 backport patch](/tmp/gfx121-vfi-
+review.XsKxcdAr/gfx121-vfi-v7.3.6.patch)
 
-## Phase 1: Commit message
+### Phase 1 — Commit message
 
-- **1.1 Subject:** `drm/amd/pm` (SMU 15.0.8 power management), verb
-  "Fix". It claims to scale firmware metric fields that come in Q10
-  fixed point.
-- **1.2 Tags:** Author Lijo Lazar (AMD, a main SMU/PM developer).
-  Reviewed-by Asad Kamal (AMD). Signed-off-by Alex Deucher (amdgpu
-  maintainer). There is no Fixes:, Reported-by:, Tested-by:, Link: or
-  Cc: stable.
-- **1.3 Body:** "Use the right formatting for some fields which are
-  encoded in Q10 format." Firmware sends these fields as value×1024, and
-  the driver passed them through without converting. Userspace therefore
-  sees inflated numbers. No crash, trace or version is mentioned.
-- **1.4 Hidden fix?** No. It is plainly a bug fix for wrong data
-  reported to userspace.
+- **1.1 Record:** Subsystem `drm/amdgpu/gfx12`. Action verb `read`. The
+  intent is to obtain the number of compute complexes per partition from
+  a register accessible to the virtual function (VF).
+- **1.2 Record:** All three trailers, in order, are `Signed-off-by:
+  YuBiao Wang <YuBiao.Wang@amd.com>`, `Reviewed-by: Lijo Lazar
+  <lijo.lazar@amd.com>`, and `Signed-off-by: Alex Deucher
+  <alexander.deucher@amd.com>`.
+- **1.3 Record:** The author identifies two requirements. The count must
+  come from `RLC_IMU_AID_CONFIG`, and the read must bypass RLCG. The
+  message describes a failed partition read after VFI is enabled. It
+  gives no kernel release, crash trace, reproducer, or hardware test
+  result. [Original submission](https://www.mail-archive.com/amd-
+  gfx%40lists.freedesktop.org/msg152393.html)
+- **1.4 Record:** This is a correctness fix despite the neutral subject
+  verb. The caller needs the returned value to initialize the VF’s
+  compute partitions.
 
-## Phase 2: Diff analysis
+### Phase 2 — Diff analysis
 
-- **2.1 Scope:** one file, `smu_v15_0_8_ppt.c`, +3/−2, all in
-  `smu_v15_0_8_get_gpu_metrics()`. It is a surgical single-function fix.
-- **2.2 Hunks:**
-  - **Hunk 1:** `energy_accumulator = metrics->SocketEnergyAcc` becomes
-    `SMUQ10_ROUND(metrics->SocketEnergyAcc)`. Before, the raw Q10 value
-    went out, 1024× too big for the documented 15.259 µJ unit. After, it
-    is in the correct unit.
-  - **Hunk 2:** `xgmi_link_speed = metrics->XgmiBitrate` becomes
-    `SMUQ10_ROUND(metrics->XgmiBitrate)`. Before, the raw Q10 value was
-    stored in a U16 field (`smu_v15_0_8_ppt.h:120`), so it was 1024× too
-    large, and any bitrate ≥ 64 wraps the U16. After, the speed is
-    correct.
-- **2.3 Category:** logic/unit error in data reported to userspace.
-- **2.4 Quality:** obviously correct in context. Every other runtime
-  metrics field in the same function already goes through
-  `SMUQ10_ROUND`: temperatures, power, activity, clocks, xgmi read/write
-  accumulators, gfx busy. `SMUQ10_ROUND` is a shift-and-round macro
-  (`smu_v15_0_8_ppt.c:55-57`), so it is safe on the u64
-  `SocketEnergyAcc`. Regression risk is close to zero: only the scale of
-  two exported numbers changes.
+- **2.1 Record:** `gfx_v12_1.c` gains 13 lines, `gc_12_1_0_offset.h`
+  gains two, and `gc_12_1_0_sh_mask.h` gains four. Total **19
+  insertions, zero deletions**, all in AMDGPU.
+  `gfx_v12_1_get_xccs_per_xcp()` is the only modified function.
+- **2.2 Record:** The driver hunk adds an early return for
+  `amdgpu_sriov_vf(adev)`. It maps logical GC instance zero, reads the
+  new register with `RREG32_NO_KIQ`, and extracts `TOTAL_XCCS_IN_XCP`.
+  The offset hunk defines register `0x4e18` in base index `1`. The mask
+  hunk defines shift `2` and mask `0x3c`, selecting bits 5 through 2.
+  Physical functions continue through the existing read.
+- **2.3 Record:** The bug is a hardware register-access error. Changing
+  only the register name would leave the VF using the SOC15 accessor,
+  which can dispatch GC reads through RLCG. The proposed accessor
+  bypasses that dispatch and uses `readl()` for an offset inside the
+  mapped MMIO aperture. [SOC15 accessor](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdgpu/soc15_common.h:66) · [Low-level
+  read](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdgpu/amdgpu_reg_access.c:363)
+- **2.4 Record:** The change is narrow and uses existing accessors. Its
+  main regression exposure is that the new branch selects direct access
+  for **every GFX 12.1 VF**, including one whose host has disabled
+  indirect GC access. Actual hardware behavior across those host
+  configurations remains unverified.
 
-## Phase 3: Git history
+### Phase 3 — Git history
 
-- **3.1 Blame:** both lines come from 0a66ca3b351f1 ("drm/amd/pm: add
-  get_gpu_metrics support for 15.0.8", Yang Wang), which `git describe
-  --contains` places at `amd-drm-next-7.1-2026-03-25`. The bug has
-  existed since the function was first written.
-- **3.2 Fixes: tag:** none, so there was nothing to follow.
-- **3.3 File history:** in this tree, 4ecf76a3fecf5 ("Align PPTable fill
-  with non-Q10 static metrics") shows firmware moved *static* metrics to
-  raw values. Runtime metrics stayed Q10, which matches this fix.
-  Upstream from v7.3 to origin/master, the only later commits to the
-  file are a PMFW header update, NPM metrics, node unload and a
-  kmalloc_obj refresh. None of them touch these lines or depend on this
-  fix. The fix is standalone.
-- **3.4 Author:** Lijo Lazar is a core AMD PM developer with many
-  commits in `swsmu/`.
-- **3.5 Dependencies:** none. It uses only the existing `SMUQ10_ROUND`
-  and existing fields.
+- **3.1 Record:** Blame identifies `a0702a514f68f` as the commit that
+  replaced a placeholder return value of `1` with the local GFX_IMU
+  read. It first appeared in the v7.2 development cycle, absent from
+  `v7.1` and present in `v7.2-rc1`. `bb418f99e6174` introduced the VF
+  partition-initialization consumer. The adjacent definitions in both
+  register headers trace to `91c93c090dfc5`.
+- **3.2 Record:** The candidate has no `Fixes:` trailer. I inspected
+  `a0702a514f68f` from blame and verified it is an ancestor of this
+  checkout.
+- **3.3 Record:** The relevant local history includes `0dd72af5528a4`,
+  which implemented GFX 12.1 VFI, and `6eadd448d7e7d`, which selected
+  SOC15 accessors at initialization. Upstream commit `6028808e373c2`
+  later switched the fallback to a read-only shadow register. That
+  explains the textual conflict.
+- **3.4 Record:** YuBiao Wang has other AMDGPU SR-IOV contributions,
+  including `39c21b8111232` on VF firmware loading and `89749f1d9e077`
+  on VFI XCC addressing. Alex Deucher is a listed AMDGPU maintainer.
+  Lijo Lazar reviewed this patch and authored the shadow-register
+  change. [AMDGPU maintainer entry](/home/sasha/linux-
+  cve/MAINTAINERS:22684)
+- **3.5 Record:** The shadow-register commit is unnecessary for the VF
+  fix. The added branch returns before the fallback and supplies its own
+  register definitions. I verified this by building the adapted change
+  without the shadow-register commit.
 
-## Phase 4: Mailing list
+### Phase 4 — Mailing-list evidence
 
-- **4.1** `b4 dig` found a single v1 posting:
-  https://patch.msgid.link/20260924051736.2567772-1-lijo.lazar@amd.com.
-  The saved thread holds one message with no replies, no NAK and no
-  stable discussion. The committed version is the posted v1.
-- **4.2** The Reviewed-by from Asad Kamal is carried in the posted
-  patch. It went through Alex Deucher's amdgpu tree.
-- **4.3** No bug report or Link: to follow.
-- **4.4** It is a standalone patch, not part of a series.
-- **4.5** A lore search (`lei`) by exact subject found only the drm
-  7.4-rc1 pull mails, so no stable-specific discussion.
+- **4.1 Record:** `b4 dig -c 5e63e435b951a` could not retrieve a match
+  from lore. I recovered the original submission by Message-ID and
+  independently matched its Git patch ID,
+  `3a7a636fcc7ef23c963252cb447a24c0e22f53ce`, to the candidate. The
+  subject search found the September 30 submission and one reply. The
+  reply adds recipients. Neither message contains an objection or a
+  stable nomination. [Original thread](https://lore.kernel.org/amd-
+  gfx/20260930024711.70728-1-YuBiao.Wang@amd.com/T/)
+- **4.2 Record:** `b4 dig -w` also failed. The raw headers show that
+  Wang sent the original to `amd-gfx@lists.freedesktop.org`. His reply
+  copied Alex Deucher, Hawking Zhang, and Lijo Lazar. Lazar’s review was
+  already on the original submission. [Follow-up](https://www.mail-
+  archive.com/amd-gfx%40lists.freedesktop.org/msg152395.html)
+- **4.3 Record:** The commit has no `Reported-by:` or `Link:` trailer.
+  Searching the AMDGPU archive for the register and VFI found the patch
+  and reply. I found no separate incident report, affected-user count,
+  or observed crash.
+- **4.4 Record:** `b4 dig -a` did not return revision data. The
+  recovered submission is a standalone `[PATCH]` whose diff matches the
+  commit. The archive search found no subsequent revision.
+- **4.5 Record:** An unsaved `lei` query against the stable list for
+  `RLC_IMU_AID_CONFIG` returned no matches. Stable archive mirror
+  searches for the subject and original register also found no
+  discussion.
 
-## Phase 5: Code semantics
+### Phase 5 — Code semantics
 
-- **5.1** Only `smu_v15_0_8_get_gpu_metrics()` is modified.
-- **5.2 Callers:** `.get_gpu_metrics` (`smu_v15_0_8_ppt.c:2366`) →
-  `smu_sys_get_gpu_metrics()` (`amdgpu_smu.c:3788`) →
-  `amdgpu_dpm_get_gpu_metrics()` → `amdgpu_get_gpu_metrics()`
-  (`amdgpu_pm.c:1777`). That is the `gpu_metrics` sysfs attribute,
-  `ATTR_FLAG_BASIC|ATTR_FLAG_ONEVF`.
-- **5.3 Callees:** pure field assignments plus the macro.
-- **5.4 Reachability:** any read of
-  `/sys/class/drm/cardN/device/gpu_metrics` on SMU 15.0.8 hardware.
-  Monitoring tools such as amd-smi poll this file routinely.
-- **5.5 Similar code:** SMU 13.0.12 has the same raw assignments
-  (`smu_v13_0_12_ppt.c:898,1008`). That is a different firmware
-  interface, and the commit does not touch it.
+- **5.1 Record:** The changed callback is
+  `gfx_v12_1_get_xccs_per_xcp()`. GFX 12.1 registers it through
+  `.get_xccs_per_xcp`. [Callback and operations
+  table](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c:844)
+- **5.2 Record:** Three relevant local consumers use the callback.
+  `gfx_v12_1_cp_resume()` computes the partition count,
+  `__soc_v1_0_calc_xcp_mode()` derives the partition mode, and
+  `mes_v12_1_setup_coop_mode()` reads it during multi-XCC cooperative
+  scheduling setup. [Command processor](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c:2862) · [SoC partition
+  query](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdgpu/soc_v1_0.c:403) · [MES
+  setup](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c:1845)
+- **5.3 Record:** On the affected path, `RREG32_SOC15` dispatches to
+  `amdgpu_sriov_rreg()`. During non-runtime VF access, the host’s
+  indirect-GC flag selects an RLCG read. GC 12.1 dispatches that read to
+  the VFI handler. The handler initializes read data to zero and returns
+  it on invalid-address status. [Access selection](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1384) · [VFI
+  handler](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1417) · [VF read
+  dispatch](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1665)
+- **5.4 Record:** `gfx_v12_1_hw_init()` calls `gfx_v12_1_cp_resume()`,
+  and `gfx_v12_1_resume()` reuses hardware initialization. On an
+  uncached VF mode query, a zero count yields
+  `AMDGPU_UNKNOWN_COMPUTE_PARTITION_MODE`, and CP resume returns
+  `-EINVAL`. A valid cached mode can bypass that first check, after
+  which CP resume reads the count again and uses it as a divisor without
+  a zero check. **Initialization failure is supported by the code. A
+  divide fault on hardware is unverified.** The read-only sysfs query
+  can also consult the mode cache. I found no evidence establishing an
+  unprivileged crash trigger. [Hardware init](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c:3136) · [Mode
+  cache](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdgpu/amdgpu_xcp.c:258) · [VF error and
+  division](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c:2869)
+- **5.5 Record:** The GFX 9.4.3 sibling reads its count from
+  `CP_HYP_XCP_CTL`. A local AMD driver search found the affected
+  `GFX_IMU_PARTITION_SWITCH` read in the GFX 12.1 callback. [Sibling
+  implementation](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdgpu/gfx_v9_4_3.c:786)
 
-## Phase 6: Local tree
+### Phase 6 — Applicability to this checkout
 
-- **6.1** The tree is v7.3.6 (`git describe`, Makefile). The buggy lines
-  are present at `smu_v15_0_8_ppt.c:1759` and `:1837`. SMU 15.0.8 is
-  wired up in `amdgpu_smu.c:838` and `amdgpu_discovery.c`, so the
-  hardware is supported in this tree. The fix is not in HEAD and is
-  first in v7.4-rc1, so no newer tree is missing it.
-- **6.2** `git apply --check` passes cleanly, with an offset of −14
-  lines on both hunks.
-- **6.3** No other fix for these two fields exists in this tree.
+- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, commit
+  `1a0388846138e`. Both the VFI implementation and the affected GFX_IMU
+  read are present. The local register is `regGFX_IMU_PARTITION_SWITCH`
+  at `0x5f8c`. [Local read](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c:839)
+- **6.2 Record:** `git apply --check` on the upstream diff failed only
+  on the C hunk, where the context names
+  `regGFX_IMU_PARTITION_SWITCH_SHADOW`. Both header hunks passed. Re-
+  anchoring the same 13 added C lines above the local fallback produced
+  a patch that passed `git apply --check`, `git diff --check`, and an
+  x86-64 Kbuild compile of `gfx_v12_1.o`.
+- **6.3 Record:** Path-limited history and direct inspection found no
+  equivalent fix in this checkout. The callback still performs the SOC15
+  GFX_IMU read unconditionally.
 
-## Phase 7: Subsystem
+### Phase 7 — Subsystem context
 
-- **7.1** amdgpu power management for one datacenter-class GPU family
-  (SMU 15.0.8). This is peripheral and driver-specific.
-- **7.2** Very active: the file has dozens of commits since 7.1.
+- **7.1 Record:** **PERIPHERAL** under the requested classification.
+  This is hardware-specific AMDGPU graphics and compute initialization.
+  IP discovery selects this implementation for GC version 12.1.0. [IP
+  selection](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c:2812)
+- **7.2 Record:** The local 20-commit AMDGPU history shows active
+  maintenance. Recent changes to this file include GFX 12.1 SPM VMID
+  initialization and clock-gating fixes. Neither changes this getter.
 
-## Phase 8: Impact and risk
+### Phase 8 — Impact and risk
 
-- **8.1 Affected users:** owners of SMU 15.0.8 GPUs running 7.3.y.
-- **8.2 Trigger:** every read of `gpu_metrics`, every time. Reading that
-  attribute needs no special privilege beyond the sysfs file
-  permissions.
-- **8.3 Severity:** MEDIUM. Energy and power accounting is 1024× wrong,
-  and the XGMI link speed is wrong or truncated in the U16 field. There
-  is no crash or corruption, but data that fleet monitoring and power
-  capping tooling depend on is wrong.
-- **8.4 Benefit vs risk:** the benefit is correct telemetry on supported
-  hardware. The risk is very low: three lines in one reporting function,
-  no locking or memory changes.
+- **8.1 Record:** The affected population is guests using the AMDGPU
+  driver with a GFX 12.1.0 SR-IOV VF and host-enabled indirect GC reads.
+- **8.2 Record:** The trigger is a partition query during initialization
+  or resume under those access conditions. It requires no timing race.
+  Deployment frequency and an unprivileged way to force the failing
+  initialization path are unverified.
+- **8.3 Record:** **HIGH** for an affected guest. Failure to obtain a
+  usable partition mode propagates an error out of graphics hardware
+  initialization. The recommendation does not depend on a kernel panic,
+  data loss, or security impact.
+- **8.4 Record:** **High benefit for affected VFs, low backport risk.**
+  The adjustment corrects a required hardware read, changes one
+  callback, and adds six register-header lines. The residual risk is
+  firmware and host compatibility across VFs, which a compile or mocked
+  register test cannot establish.
 
-## Phase 9: Synthesis
+### Phase 9 — Synthesis and stable rules
 
-**For:**
-- It is a real, always-on, user-visible bug that exists in this tree.
-- The fix is 3 lines, matches every sibling field in the same function,
-  was reviewed by AMD, and applies cleanly with no dependencies.
+- **9.1 Record:** The evidence for backporting is the author’s hardware
+  diagnosis, the matching local VFI route and failure path, subsystem
+  review, and successful verification of the adapted code. The evidence
+  weighing against is limited to the scope of the VF predicate and the
+  absence of a hardware run. Actual host coverage, affected-user count,
+  and occurrence of a divide fault remain unresolved.
+- **9.2 Record:** Results against the six requested criteria follow.
+  [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9)
 
-**Against:**
-- It is not a crash or security issue.
-- The hardware population is narrow.
-- That the two fields are Q10 rests on the author's word about the
-  firmware interface. The header has no unit annotation.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Reviewed accessor and field
+change. The adapted object compiled. A mocked test checked accessor
+choice, mapped register offset, and all 16 field values on both
+branches. Hardware validation remains unverified. |
+| Fixes a real user-affecting bug | PASS | AMD identifies an
+inaccessible register, and the local driver depends on its value during
+VF initialization. |
+| Fixes an important issue | PASS | The affected VF can fail graphics
+hardware initialization or resume. |
+| Small and contained | PASS | 19 added lines in one driver function and
+its two register headers. |
+| No new feature or API | PASS | The callback retains its interface and
+returns the same hardware quantity. |
+| Applies to the local tree | PASS | The supplied context-adjusted
+backport applies and builds on v7.3.6. |
 
-**Stable rules:**
-1. Obviously correct and tested: PASS. It is consistent with all
-   neighbouring Q10 conversions and was in mainline from v7.4-rc1
-   through rc4.
-2. Fixes a real bug: PASS. Wrong energy and link speed are reported to
-   userspace.
-3. Important issue: PASS, at medium severity. It fixes wrong telemetry
-   (energy 1024× too high), not a crash.
-4. Small and contained: PASS (+3/−2, one function).
-5. No new features or APIs: PASS.
-6. Applies to the local tree: PASS (clean apply, offset only).
+- **9.3 Record:** Hardware-specific register-access workaround for an
+  existing driver.
+- **9.4 Record:** Backport the context-adjusted VF branch and both
+  register-header hunks to v7.3.6.
 
-**Exception category:** none applies; it is an ordinary bug fix.
+### Verification
 
-This is the kind of wrong-hardware-data fix stable takes: tiny,
-obviously right, and fixing values users and their tooling rely on.
-
-## Verification
-
-- [Phase 1] Read the full upstream message of b7d7649f7d99a via `git
-  show`. Tags are only Signed-off-by Lazar, Reviewed-by Kamal and
-  Signed-off-by Deucher.
-- [Phase 2] Diff is +3/−2 in `smu_v15_0_8_get_gpu_metrics()` and changes
-  only the two assignments.
-- [Phase 2] `SMUQ10_ROUND` is defined at `smu_v15_0_8_ppt.c:55-57`.
-  Destination types are `energy_accumulator` U64 and `xgmi_link_speed`
-  U16 (`smu_v15_0_8_ppt.h:96,120`).
-- [Phase 2] The PMFW header defines `uint64_t SocketEnergyAcc` and
-  `uint32_t XgmiBitrate` in the runtime metrics struct.
-- [Phase 3] `git blame` attributes both lines to 0a66ca3b351f1, which
-  `describe --contains` places at `amd-drm-next-7.1-2026-03-25`.
-- [Phase 3] `git show 4ecf76a3fecf5` confirms static metrics were
-  switched to raw, while runtime fields stay Q10.
-- [Phase 3] `git log b7d7649f7d99a..origin/master` on the file shows 4
-  later commits, none touching these lines.
-- [Phase 4] `b4 dig -a`: single v1, msgid
-  `20260924051736.2567772-1-lijo.lazar@amd.com`.
-- [Phase 4] `b4 dig -m`: the thread has 1 message, no replies, no stable
-  mention.
-- [Phase 4] `lei` search on lore: only the drm 7.4-rc1 pull mails match,
-  so no stable discussion.
-- [Phase 5] Call chain traced from `.get_gpu_metrics` to the
-  `gpu_metrics` sysfs attribute (`amdgpu_pm.c:1777,2621`).
-- [Phase 6] `git describe HEAD` = v7.3.6. The buggy lines are at `:1759`
-  and `:1837`.
-- [Phase 6] `merge-base --is-ancestor`: the commit is in v7.4-rc1 and
-  not in HEAD.
-- [Phase 6] `git apply --check`: clean, offset −14 lines.
-- [Phase 6] SMU 15.0.8 is enabled in this tree (`amdgpu_smu.c:838`,
-  `amdgpu_discovery.c`).
-- **UNVERIFIED:** that firmware encodes `SocketEnergyAcc` and
-  `XgmiBitrate` in Q10. This rests on the author's statement and
-  consistency with the sibling fields; the header does not say.
-- **UNVERIFIED:** whether any user reported the wrong values. No report
-  was found.
+| Phase | Actions and results |
+|---|---|
+| 1 | Matched the subject and blob IDs to `5e63e435b951a`. Read the full
+Git message and all trailers. |
+| 2 | Inspected the three hunks, compared the before/after blobs,
+checked `--numstat`, and traced both access macros. Confirmed `+13`,
+`+2`, `+4`. |
+| 3 | Ran line-limited blame on the getter, its VF consumer, and both
+header insertion sites. Inspected the introducing, VFI, and shadow-
+register commits. Checked ancestry against `HEAD` and release tags.
+Reviewed path-limited file and author history and `MAINTAINERS`. |
+| 4 | Ran all three requested `b4 dig` modes. The archive endpoints
+returned errors, including HTML in place of an mbox on a mirror retry.
+Recovered both raw emails from a lore mirror, checked recipients, and
+matched the patch ID. Searched AMDGPU and stable archives and cross-
+checked with `lei`. |
+| 5 | Traced callback registration, all relevant GFX 12.1 call sites,
+mode caching, VFI error handling, direct MMIO dispatch, sysfs, and the
+GFX 9.4.3 sibling in local source. |
+| 6 | Confirmed the tag and Makefile version, tested the original and
+adapted diffs, and compiled the adapted object with
+`CONFIG_DRM_AMDGPU=m` and `CONFIG_PCI_IOV=y`. Initial temporary builds
+hit sparse-checkout omissions and `/tmp` inode exhaustion. The completed
+build produced an x86-64 ELF object. |
+| 7 | Checked IP discovery, AMDGPU Kconfig, maintainer coverage, and the
+latest 20 path-limited subsystem commits. |
+| 8 | Traced the zero result through mode derivation and CP resume. Ran
+32 mocked callback cases covering VF and physical-function reads. No GFX
+12.1 VF hardware run, observed crash, or deployment count was available.
+|
+| 9 | Checked the local stable rules, reconfirmed the adapted patch
+applies, and verified that the three target files in the user’s checkout
+match `HEAD`. |
 
 **YES**
 
- drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0_8_ppt.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c              | 13 +++++++++++++
+ .../drm/amd/include/asic_reg/gc/gc_12_1_0_offset.h  |  2 ++
+ .../drm/amd/include/asic_reg/gc/gc_12_1_0_sh_mask.h |  4 ++++
+ 3 files changed, 19 insertions(+)
 
-diff --git a/drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0_8_ppt.c b/drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0_8_ppt.c
-index 62423f486017f..8a79127693cd9 100644
---- a/drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0_8_ppt.c
-+++ b/drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0_8_ppt.c
-@@ -1765,7 +1765,8 @@ static ssize_t smu_v15_0_8_get_gpu_metrics(struct smu_context *smu, void **table
- 	gpu_metrics->mem_max_bandwidth = SMUQ10_ROUND(metrics->MaxDramBandwidth);
+diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c b/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c
+index 17b92a8316e66..24e086c1a9dfb 100644
+--- a/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c
++++ b/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c
+@@ -845,6 +845,19 @@ static int gfx_v12_1_get_xccs_per_xcp(struct amdgpu_device *adev)
+ 	u32 reg_data;
  
- 	/* Energy counter reported in 15.259uJ (2^-16) units */
--	gpu_metrics->energy_accumulator = metrics->SocketEnergyAcc;
-+	gpu_metrics->energy_accumulator =
-+		SMUQ10_ROUND(metrics->SocketEnergyAcc);
+ 	/* the register data is expected to be the same on all instances */
++	if (amdgpu_sriov_vf(adev)) {
++		/*
++		 * RLCG cannot access the GFX_IMU registers, so take the field
++		 * from RLC_IMU_AID_CONFIG and read it without going through
++		 * the RLCG path.
++		 */
++		reg_data = RREG32_NO_KIQ(SOC15_REG_OFFSET(GC, GET_INST(GC, 0),
++							 regRLC_IMU_AID_CONFIG));
++
++		return REG_GET_FIELD(reg_data, RLC_IMU_AID_CONFIG,
++				     TOTAL_XCCS_IN_XCP);
++	}
++
+ 	reg_data = RREG32_SOC15(GC, GET_INST(GC, 0),
+ 				regGFX_IMU_PARTITION_SWITCH_SHADOW);
  
- 	for (i = 0; i < NUM_XCC(adev->gfx.xcc_mask); ++i) {
- 		xcc_id = GET_INST(GC, i);
-@@ -1843,7 +1844,7 @@ static ssize_t smu_v15_0_8_get_gpu_metrics(struct smu_context *smu, void **table
- 	}
+diff --git a/drivers/gpu/drm/amd/include/asic_reg/gc/gc_12_1_0_offset.h b/drivers/gpu/drm/amd/include/asic_reg/gc/gc_12_1_0_offset.h
+index dbd497d9fac15..249ffb38c05a2 100644
+--- a/drivers/gpu/drm/amd/include/asic_reg/gc/gc_12_1_0_offset.h
++++ b/drivers/gpu/drm/amd/include/asic_reg/gc/gc_12_1_0_offset.h
+@@ -6649,6 +6649,8 @@
+ #define regRLC_IMU_MISC_BASE_IDX                                                                        1
+ #define regRLC_IMU_RESET_VECTOR                                                                         0x4e17
+ #define regRLC_IMU_RESET_VECTOR_BASE_IDX                                                                1
++#define regRLC_IMU_AID_CONFIG                                                                           0x4e18
++#define regRLC_IMU_AID_CONFIG_BASE_IDX                                                                  1
  
- 	gpu_metrics->xgmi_link_width = metrics->XgmiWidth;
--	gpu_metrics->xgmi_link_speed = metrics->XgmiBitrate;
-+	gpu_metrics->xgmi_link_speed = SMUQ10_ROUND(metrics->XgmiBitrate);
  
- 	gpu_metrics->firmware_timestamp = metrics->Timestamp;
+ // addressBlock: CHIP_XCD_gfxip_xcc_gfx_cpwd_cpwd_rlcsdec
+diff --git a/drivers/gpu/drm/amd/include/asic_reg/gc/gc_12_1_0_sh_mask.h b/drivers/gpu/drm/amd/include/asic_reg/gc/gc_12_1_0_sh_mask.h
+index 68dfafd8d027f..f4a21a8c4e1bd 100644
+--- a/drivers/gpu/drm/amd/include/asic_reg/gc/gc_12_1_0_sh_mask.h
++++ b/drivers/gpu/drm/amd/include/asic_reg/gc/gc_12_1_0_sh_mask.h
+@@ -20866,6 +20866,10 @@
+ #define RLC_IMU_RESET_VECTOR__VECTOR_MASK                                                                     0x000000FCL
+ #define RLC_IMU_RESET_VECTOR__RESERVED_MASK                                                                   0xFFFFFF00L
  
++//RLC_IMU_AID_CONFIG
++#define RLC_IMU_AID_CONFIG__TOTAL_XCCS_IN_XCP__SHIFT                                                          0x2
++#define RLC_IMU_AID_CONFIG__TOTAL_XCCS_IN_XCP_MASK                                                            0x0000003CL
++
+ 
+ // addressBlock: CHIP_XCD_gfxip_xcc_gfx_cpwd_cpwd_rlcsdec
+ //RLC_RLCS_DEC_START
 -- 
 2.53.0
 
