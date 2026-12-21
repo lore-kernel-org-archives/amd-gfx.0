@@ -2,44 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE5EF606A675
-	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:32:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82FCA607BA95
+	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:32:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n2Y6Pc4Z
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ClHi2uAs
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5C9D310F8BF;
-	Mon, 21 Dec 2026 17:32:12 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 08EB210F8AA;
- Mon, 21 Dec 2026 17:32:06 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id F15EE10F8AC;
+	Mon, 21 Dec 2026 17:32:31 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 28C3910F8B8;
+ Mon, 21 Dec 2026 17:32:20 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id E30ED443B7;
- Mon, 21 Dec 2026 17:32:05 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6836D1F000D9;
- Mon, 21 Dec 2026 17:32:04 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 4E59A6235F;
+ Mon, 21 Dec 2026 17:32:19 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79EF91F000DE;
+ Mon, 21 Dec 2026 17:32:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797874325;
- bh=Onm1XrHLqMXIljUe37soGqdXOOQJY5HcfP6jv1ofuKQ=;
+ s=k20260515; t=1797874339;
+ bh=Ws6XRo7gJKsbuBbm+JmsoaNNqQdWFy5UXDWjtPVVnHA=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=n2Y6Pc4ZHWQBFA5ExoozQOangpnW1txZGXYuw+viUm7vG3xA6m/1MbkRGn0hY58Sj
- aHaxfC8yJ6VzgIUMdNSPRLSI8Q7B69YVJy+RQiOkgqJoMxxYVRx/vTk8r+WsiePtAY
- w2hs12PnOpmLt1PVYpHGhwd/qDgr8BNk8ZBml/ztWx2Jb6nKDzDoQsEZLnzDqtctUF
- 1/noLZGA/LZiPRwTgahq0V45dfGGiXJonit06b8DeFwV3pEIwc8RxRZWytogLZzkfF
- hKiaCCYVPTqV6zU62/Sd9j7LTnBnnNmZs8xDUP+EjG/7cgn2S7RrzIwm6grTVRJK7N
- HhzUtw3tBBMsA==
+ b=ClHi2uAsWpRPomXgLHZAVo6z9tfIQDZT0wVz0NmKpcmoJOrtItwbNJ+XCqbUrQqe8
+ 9w5BrOMHXLSvYQXznoDGL+XaOUIYMuaonxcyBVAVaG/OL42hddi+mTRkVcXB1Ejjd1
+ 6sA8xrC6H+ZCr/rC3zRv0qHTif65n4Iu/kNcK1aLlioTwux8JFcxFMIdItFx7lzqXE
+ qJfk8Bv8AEIVTEviBLBl9q6/HEoLO6Ld27k2q1/wPs8NdGuCaluFLLHQLj2MPFqxup
+ JmeXgWj8utXDmnNb5ewJSMy1XFRL3nvboGR/E2xqSC2oqR6SN+Uy8utNmsxFYhFBFL
+ 4Fn5JRLKYiM0Q==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: =?UTF-8?q?Timur=20Krist=C3=B3f?= <timur.kristof@gmail.com>,
- Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
+Cc: Hawking Zhang <Hawking.Zhang@amd.com>,
  Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
+ harry.wentland@amd.com, sunpeng.li@amd.com, Rodrigo.Siqueira@amd.com,
  christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
  daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] drm/amdgpu/ih: Don't perturb HW registers
- when accessing soft IH ring
-Date: Mon, 21 Dec 2026 11:58:36 -0500
-Message-ID: <20261221171316.1184659-601-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amd/display: use GNU make rwildcard instead
+ of find
+Date: Mon, 21 Dec 2026 11:58:42 -0500
+Message-ID: <20261221171316.1184659-607-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -63,380 +63,342 @@ Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Timur Kristóf <timur.kristof@gmail.com>
+From: Hawking Zhang <Hawking.Zhang@amd.com>
 
-[ Upstream commit 6006ff095465ee1f89531e29faa49b1d0cb5ea27 ]
+[ Upstream commit 7b2007715830ff42717bbfe9e45fb70a499a646a ]
 
-The soft IH ring is implemented entirely in software.
-We shouldn't read (or write) any HW registers when accessing it.
+Replace external find calls with GNU Make’s $(rwildcard …)
+to collect files. Depending on ‘find’ can fail if it’s
+unavailable or returns no matches, which left CFLAGS_*
+unset. In that case, floating-point code was built
+with -mno-sse, leading to build failures.
 
-Signed-off-by: Timur Kristóf <timur.kristof@gmail.com>
-Reviewed-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+Signed-off-by: Hawking Zhang <Hawking.Zhang@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The soft interrupt ring on this 7.3.6 tree still programs real GPU
-registers. The patch stops that, and it should be backported.
+The checkout is Linux 7.3.6. This patch should be backported: it is a
+two-line build fix for AMD display, the buggy `find` logic is still in
+this tree, and a missing `find` leaves DML2 floating-point objects
+without FPU flags so `amdgpu` fails to build.
 
-This tree is Linux 7.3.6 (`git describe HEAD` is `v7.3.6`). The soft IH
-ring is a software queue: recoverable GPU page faults are copied into it
-and handled later on a workqueue. On IH 6.0, 6.1, and 7.0, draining that
-queue still writes GPU MMIO. Older interrupt handlers in this same tree
-already skip the software ring. This commit adds the same guard.
+## Phase 1: Commit message forensics
 
-## Phase 1: Commit message
+**Step 1.1:** Record: [drm/amd/display] [use / replace] [collect DML2
+sources with GNU make `rwildcard` instead of an external `find`].
 
-**Record:** [drm/amdgpu/ih] [Don't perturb] [skip hardware registers
-when the ring being accessed is the software IH ring]
+**Step 1.2:** Record: Tags present are only `Signed-off-by: Hawking
+Zhang <Hawking.Zhang@amd.com>` and `Signed-off-by: Alex Deucher
+<alexander.deucher@amd.com>`. There is no `Fixes:`, `Reported-by:`,
+`Tested-by:`, `Reviewed-by:`, `Link:`, or `Cc: stable` on the committed
+text. That absence is expected for a candidate and is not treated as a
+negative signal. Alex Deucher is the amdgpu maintainer.
 
-Tags in the commit:
-- Signed-off-by: Timur Kristóf
-- Reviewed-by: Tvrtko Ursulin
-- Signed-off-by: Alex Deucher (amdgpu maintainer)
-- No Fixes:, Reported-by:, Cc: stable, or Link: tag. That absence is
-  expected for a candidate and is not a reason to reject it.
+**Step 1.3:** Record: If `find` is missing or returns no names,
+`DML2_C_FILES` is empty, the `CFLAGS_*` / `CFLAGS_REMOVE_*` loop never
+runs, and DML2 objects keep the kernel’s no-FPU flags (`-mno-sse` on
+x86, soft-float / general-regs-only elsewhere). Floating-point display
+code then fails to build. No stack trace and no version range are given
+in the message.
 
-The body states the failure mode directly: the soft ring has no
-hardware, so reading or writing interrupt-handler registers while
-servicing it is wrong. There is no stack trace and no version range.
+**Step 1.4:** Record: This is a build fix stated as such, not a cleanup
+disguise. The failure mode is a hard build error of `amdgpu` when
+`CONFIG_DRM_AMD_DC_FP` is on.
 
-Mailing-list history (not in the commit text): this was patch 2/3 of
-“Improve soft IH ring” (May 2026), then patch 03/14 of a later retry-
-fault series (1 July 2026). Christian König added Reviewed-by on 2 July
-2026. The cover letter calls the register access a bug in the existing
-soft ring, separate from later retry-fault work.
+## Phase 2: Diff analysis
 
-This is a straightforward bug fix, not a disguised cleanup. The verb is
-“don’t perturb,” and the mechanism is “stop touching hardware that does
-not exist.”
+**Step 2.1:** Record: One file,
+`drivers/gpu/drm/amd/display/dc/dml2_0/Makefile`. Net change is one
+added helper and one replaced assignment (`+2/-1` in the submitted
+diff). No C sources, no API, no behavior change at runtime. Scope:
+single-file build-system fix.
 
-## Phase 2: Diff
+**Step 2.2:** Record: Before, `DML2_C_FILES` comes from `$(shell find
+$(DML2_ABS_PATH) -name '*.c')`. After, a recursive `rwildcard` built
+from GNU make `wildcard`/`foreach`/`filter` lists the same `*.c` files,
+and the existing `foreach` still assigns `CFLAGS_$(AMDDALPATH)/…` and
+`CFLAGS_REMOVE_$(AMDDALPATH)/…`. The path anchor (`abspath` of this
+makefile) is unchanged. Affected path: makefile parse time for every
+DML2 object, not a runtime error path.
 
-**Record:** Four files, about +25 lines, no deletions. Functions:
-`ih_v6_0_get_wptr`, `ih_v6_0_set_rptr`, `ih_v6_1_get_wptr`,
-`ih_v6_1_set_rptr`, `ih_v7_0_get_wptr`, `ih_v7_0_set_rptr`,
-`navi10_ih_get_wptr`. Single-subsystem, surgical.
+**Step 2.3:** Record: Build-correctness fix. Empty discovery skips FPU
+flags. On x86, `KBUILD_CFLAGS` includes `-mno-sse -mno-sse2`;
+`CC_FLAGS_FPU` is `-msse -msse2`. On arm64, `CC_FLAGS_NO_FPU` is
+`-mgeneral-regs-only`. Without the per-file override, DML2 float code is
+compiled as a non-FPU unit.
 
-Before, every generation reads the software write pointer, then may
-treat bit 0 as `RB_OVERFLOW` and read/write `ih->ih_regs`. `set_rptr`
-either rings a doorbell or writes `IH_RB_RPTR`. After, if `ih ==
-&adev->irq.ih_soft`, `get_wptr` returns the software pointer and
-`set_rptr` returns immediately. Hardware rings are unchanged.
-
-`navi10_ih_set_rptr` already returns for the soft ring. Only its
-`get_wptr` overflow fall-through is new. `ih_v6_1_set_rptr` inserts the
-check before the local declaration. The kernel build does not use
-`-Wdeclaration-after-statement` (that flag is only under `tools/`), and
-this is the form Christian König reviewed.
-
-Category: logic/correctness. The soft ring’s register block is never
-programmed, and `use_doorbell` is never set, so the non-doorbell path
-does `WREG32(0, ih->rptr)`, which is `writel` to byte 0 of the MMIO BAR
-(`amdgpu_device_wreg`). The fix is the same early return already used by
-Vega, Tonga, SI, and the other older handlers. Hardware-ring behavior
-does not change, so regression risk is low.
+**Step 2.4:** Record: The helper is the usual GNU make recursive
+wildcard. On this tree it returns the same 56 `.c` files as `find`, with
+an empty diff. No symlinks under `dml2_0/`, so there is no symlink-loop
+risk. `rwildcard` is not used anywhere else in the tree. Regression risk
+is low: when `find` works, the file list is unchanged; when `find` is
+absent, flags are applied instead of silently skipped.
 
 ## Phase 3: Git history
 
-**Record:** `ih_v6_0_set_rptr` comes from `6e02c0ed4bb5c3` (Stanley
-Yang, 2022-02-22). `ih_v6_1_set_rptr` from `0ba96fd3c017f8` (Ben Li,
-2023-05-10). `ih_v7_0_set_rptr` from `12443fc53e7d7f` (Likun Gao,
-2023-03-08). Those copies never grew the soft-ring guard. The Navi
-overflow fall-through is the leftover of `de8341ee3ce731` (Mukul Joshi,
-2022-08-12, “Fix interrupt handling on ih_soft ring”), which is an
-ancestor of HEAD. Its comment says “update wptr and return,” but the
-code still falls through when bit 0 is set.
+**Step 3.1:** Record: `git blame` shows the `find` line came from
+`18bcc49d879c8` (Prike Liang, 2026-07-23), “Fix DML file discovery for
+out-of-tree builds”, which is an ancestor of `HEAD`. The discovery loop
+itself was added by `4bb2f0721ed8a2` (Rafal Ostrowski, 2026-02-18),
+“Move FPU Guards From DML To DC - Part 2”, also an ancestor of `HEAD`.
+Both are in 7.3.6.
 
-No Fixes: tag. Sibling commits from the May series are already in this
-tree: `29b5def20a2cc` (“amdgpu/ih6.1: Fix minor version”) and
-`ba2977dcce721` (“Use system unbound workqueue for soft IH ring”, later
-renamed to `system_dfl_wq` by `c52d32e6e7932`). This patch does not
-depend on them. Later “use `IH_SW_RING_SIZE`” patches are not in this
-tree and are not required. `ih_v6_1` still allocates `PAGE_SIZE`.
+**Step 3.2:** Record: No `Fixes:` tag. The bug was introduced by
+switching FPU flags from an explicit object list to a generated file
+list in `4bb2f0721ed8a2`. Not applicable as a tag lookup.
 
-The July 2026 `amd-drm-next-7.3` pull contained the minor-version and
-workqueue patches and did not contain this one. That is why 7.3.6 still
-has the bug. Timur Kristóf is a regular amdgpu contributor; Alex Deucher
-applied it and Christian König reviewed it.
+**Step 3.3:** Record: Recent history of this makefile is frame-size
+limit tweaks (`fbc988f236a60`, `15814c01ac576`, `0fd5e9ddf362b`,
+`d03d1ac2b0089`) plus `18bcc49d879c8`. None of them replace `find`. The
+candidate is not “patch X/Y”. It sits on top of the absolute-path anchor
+that is already in this tree, and the surrounding lines match, so it
+applies as written.
+
+**Step 3.4:** Record: Hawking Zhang is a long-time AMD display author
+(`drm/amd/display` and `drm/amd/dc` commits in this tree). Alex Deucher
+both signed off and sent the rebased patch. Recent Hawking commits in
+`dml2_0/` specifically were not found; his display commits elsewhere in
+the subsystem are present.
+
+**Step 3.5:** Record: Depends on the `DML2_C_FILES` loop from
+`4bb2f0721ed8a2` and the `THIS_MAKEFILE_PATH` anchor from
+`18bcc49d879c8`. Both are in this checkout. No new helper, config
+symbol, or header is required. GNU make 4.0 is already the documented
+minimum.
 
 ## Phase 4: Mailing list
 
-**Record:** Original submission:
-https://lists.freedesktop.org/archives/amd-gfx/2026-May/144511.html
-(series https://lists.freedesktop.org/archives/amd-
-gfx/2026-May/144509.html). Tvrtko Ursulin asked about moving function
-pointers onto the ring; the author declined a cross-generation refactor
-and kept the early returns. No NAK. Resubmitted 2026-07-01 as patch
-03/14 with Tvrtko’s Reviewed-by already applied. Christian König replied
-Reviewed-by the next day. No stable nomination and no objection turned
-up. `b4 dig` was not run: the commit is not in this checkout, so there
-is no local SHA. Lore was fetched directly.
+**Step 4.1:** Record: `b4 dig` was not usable because the commit is not
+in this tree, so there is no local hash. Lore search found two
+submissions of the same subject:
 
-The workqueue patch was AUTOSEL’d separately. This register fix was not.
-The two are independent.
+- v1, Hawking Zhang, 2026-04-16: https://lore.kernel.org/all/20260416125
+  412.29552-1-Hawking.Zhang@amd.com/ — replaces `find` while the path
+  was still `$(FULL_AMD_DISPLAY_PATH)`.
+- Rebase, Alex Deucher, 2026-08-21: https://lore.kernel.org/all/20260821
+  160207.751241-1-alexander.deucher@amd.com/ — same two-line change on
+  top of the absolute-path makefile. This matches the diff under review
+  (`index 5388bf094fbcd`).
 
-## Phase 5: Call chain
+No NAK and no newer revision. The subject is in Dave Airlie’s drm pull
+for 7.4-rc1 (2026-10-22), which is after Linux 7.3 (2026-10-18). No
+follow-up reverting or fixing `rwildcard` showed up on lore.
 
-**Record:** Modified functions are the `get_wptr` / `set_rptr` ops
-installed for that GPU’s IH block (`ih_v6_0.c` line 811, and the
-matching tables in the other files). They are used for every ring,
-including `ih_soft`.
+**Step 4.2:** Record: v1 went to `amd-gfx`, Alex Deucher, and Harry
+Wentland. Carlos Llamas replied on 2026-05-19:
+https://lore.kernel.org/all/agx9uxrYxzXgcGuO@google.com/ with `Tested-
+by: Carlos Llamas <cmllamas@google.com>`. That tag is on the April
+patch, not copied onto the August rebase or the commit text you were
+given.
 
-Callers:
-- `amdgpu_ih_process()` calls both, from the IH workqueue
-  `amdgpu_irq_handle_ih_soft()`.
-- `amdgpu_ih_get_wptr()` is also used by
-  `amdgpu_ih_wait_on_checkpoint_process_ts()` and
-  `amdgpu_gmc_filter_faults_remove()`.
+**Step 4.3:** Record: Carlos wrote that after `4bb2f0721ed8` his build
+failed at modpost with unresolved soft-float helpers in `amdgpu.ko`
+(`__eqdf2`, `__adddf3`, `__mulsf3`, `__extendsfdf2`, and others; further
+warnings suppressed). He said this patch fixes that. His report is dated
+before `18bcc49d879c8`, so part of what he hit was the out-of-tree path
+bug that this tree already contains a fix for. The August rebase was
+still sent after that path fix, specifically to drop the `find`
+dependency.
 
-Reachable path today: a retryable VM fault whose IV is still on ring 0
-hits `amdgpu_gmc_handle_retry_fault()` (`gmc_v10_0.c`, `gmc_v11_0.c`,
-`gmc_v12_0.c`, `gmc_v12_1.c`), which calls `amdgpu_irq_delegate()`. That
-writes the IV into `ih_soft` and queues `amdgpu_ih_process()`.
+**Step 4.4:** Record: Standalone patch, not a series. The only related
+in-tree commit is the earlier path anchor, which this change keeps.
 
-On IH 6.x/7.0, ring 1 is programmed to take only GFX client `0xa`,
-source 0, and only when `ih1` exists (discrete GPUs).
-`UTCL2_1_0__SRCID__FAULT` and `VMC_1_0__SRCID__VM_FAULT` are both source
-0, but VMC’s client id is `0x12`, not `0xa`. MMHUB retry faults stay on
-ring 0 and are delegated. APU GFX faults also stay on ring 0 because
-`ih1` is not allocated. A userspace client that triggers a recoverable
-GPU fault can enter this path.
+**Step 4.5:** Record: No stable-list thread for this subject. The lore
+stable query returned nothing useful.
 
-`amdgpu_ih_ring_write()` stores a 4-byte-aligned pointer, and
-`RB_OVERFLOW` is bit 0, so `get_wptr` does not touch hardware on the
-normal software-pointer path. `set_rptr` does, on every drain:
-`use_doorbell` is false and `ih_rb_rptr` is 0, so it writes MMIO dword
-0.
+## Phase 5: Code semantic analysis
 
-The same early-return pattern is already in `si_ih.c`, `tonga_ih.c`,
-`cik_ih.c`, `cz_ih.c`, `iceland_ih.c`, `vega10_ih.c`, and `vega20_ih.c`.
-Vega10/Vega20 still have the `get_wptr` overflow fall-through; this
-commit does not change them.
+**Step 5.1:** Record: No C function changes. The makefile symbols
+touched are `rwildcard`, `DML2_C_FILES`, and the existing `CFLAGS_*` /
+`CFLAGS_REMOVE_*` assignments driven by `DML2_RELATIVE_O_FILES`.
+
+**Step 5.2:** Record: `drivers/gpu/drm/amd/display/dc/Makefile` adds
+`dml2_0` to `DC_LIBS` only under `CONFIG_DRM_AMD_DC_FP`, then `include`s
+`dc/dml2_0/Makefile`. `drivers/gpu/drm/amd/display/Makefile` is included
+from `drivers/gpu/drm/amd/amdgpu/Makefile` when `CONFIG_DRM_AMD_DC` is
+set. The result is per-object `CFLAGS` on the `amdgpu` link.
+
+**Step 5.3:** Record: Callees are GNU make builtins (`wildcard`,
+`foreach`, `filter`, `patsubst`, `eval`). The external `find` process
+goes away.
+
+**Step 5.4:** Record: Reachable for any build with
+`CONFIG_DRM_AMD_DC_FP`. `DRM_AMD_DC` defaults to `y` and selects
+`DRM_AMD_DC_FP` when `ARCH_HAS_KERNEL_FPU_SUPPORT` is set (x86 selects
+that unconditionally). This is a normal distro amdgpu build, not an
+obscure option.
+
+**Step 5.5:** Record: `dc/dml/Makefile` still sets FPU flags with an
+explicit object list and does not call `find`. The only `$(shell find
+…)` in the display driver is this one line. Other in-tree `find` uses
+(`usr/include`, DT bindings, firmware) are not on the amdgpu compile
+path.
 
 ## Phase 6: This tree
 
-**Record:** The buggy code is present. `ih_v6_0.c`, `ih_v6_1.c`, and
-`ih_v7_0.c` have no `ih_soft` check in `get_wptr` or `set_rptr`.
-`navi10_ih_set_rptr` already returns; `navi10_ih_get_wptr` still falls
-through. Those IP blocks are selected for OSS 6.0.x, 6.1.x/6.4.0,
-7.0.0/7.1.0, and OSS 5.x respectively (`amdgpu_discovery.c`).
+**Step 6.1:** Record: `git describe HEAD` is `v7.3.6`. `Makefile` is
+`VERSION = 7`, `PATCHLEVEL = 3`, `SUBLEVEL = 6`. Line 65 is still
+`DML2_C_FILES := $(shell find $(DML2_ABS_PATH) -name '*.c')`. The bug is
+present. It dates from February 2026 (`4bb2f0721ed8a2`), well before 7.3
+(2026-10-18).
 
-The patch context matches the functions in this checkout, so it should
-apply cleanly. Nothing else in this tree fixes the same hole. `git log
---grep` on these files does not show another “don’t perturb” commit.
+**Step 6.2:** Record: Clean apply. The August patch context
+(`THIS_MAKEFILE_PATH`, the `find` line, and the following `CFLAGS_`
+overrides) matches the current file. Later edits in this file only
+changed the frame-size limit block above that section (`fbc988f236a60`,
+2026-10-01).
+
+**Step 6.3:** Record: `18bcc49d879c8` is already here and fixes the out-
+of-tree case where `FULL_AMD_DISPLAY_PATH` made `find` look in the wrong
+directory. It does not remove the `find` dependency. Including this
+makefile from another directory with `find` on `PATH` still lists 56
+files. With `find` removed from `PATH`, make prints `find: No such file
+or directory` and `DML2_C_FILES` is empty (`FINDN=0`) even though
+`DML2_ABS_PATH` is correct. That empty list is the bug this patch still
+fixes in 7.3.6.
 
 ## Phase 7: Subsystem
 
-**Record:** `drivers/gpu/drm/amd/amdgpu/` interrupt handling. Important,
-not core: it affects RDNA2/RDNA3/RDNA4 AMD GPUs, which are widely used.
-The IH files are actively maintained (recent overflow, SR-IOV, and CAM
-commits on the same files).
+**Step 7.1:** Record: DRM amdgpu display core
+(`drivers/gpu/drm/amd/display`). Criticality: IMPORTANT. `amdgpu` is the
+in-tree driver for current AMD GPUs, and DC is default-on. Not core
+mm/sched, and not a staging driver.
+
+**Step 7.2:** Record: The makefile is actively changing through 2026
+(DCN6 sources, FPU-flag rework, frame-limit fixes). The bug is in that
+new discovery logic, not in long-stable code from years ago, but the
+logic is already in this release.
 
 ## Phase 8: Impact and risk
 
-**Record:** Driver-specific, but common hardware. Trigger is a retryable
-VM fault that is still on the primary IH ring: MMHUB faults on discrete
-IH 6/7 GPUs, and GFX-hub faults on APUs that have no IH1. An
-unprivileged process that can submit GPU work can raise those faults.
+**Step 8.1:** Record: Anyone building `CONFIG_DRM_AMD_DC_FP` (default
+when amdgpu DC is enabled and the arch has kernel FPU support). Runtime
+users are unaffected; the bug is compile-time.
 
-Failure mode: each soft-ring drain writes the software read pointer to
-GPU MMIO offset 0. That is unintended hardware state change during fault
-handling. It is not a demonstrated oops in the commit message. The 2022
-fix for the same mistake describes it as broken interrupt handling, and
-the register block for this ring was never initialized, so the write
-cannot be the real rptr register. Severity is high for affected GPUs
-(GPU misbehavior or a hang), not a universal panic.
+**Step 8.2:** Record: Trigger is “`find` is not on `PATH` during
+makefile parse”, or `find` returns no names. `findutils` is not listed
+in `Documentation/process/changes.rst`. A normal distro has `find`, so
+this is not every build. Hermetic or minimal `PATH` builds hit it every
+time. It is not a userspace-triggerable runtime bug.
 
-Benefit is high for IH 6/7 users and low for Navi, where `set_rptr` is
-already safe and the new `get_wptr` return only matters if bit 0 is set.
-Risk is very low: about 25 lines, hardware rings untouched, same pattern
-as handlers that have shipped since 2022.
+**Step 8.3:** Record: Build failure of `amdgpu.ko`. On soft-float arches
+the mailing list shows modpost undefined references (`__eqdf2` and the
+rest). On x86 the same missing flags leave objects under `-mno-sse`.
+Severity for affected builders: the driver does not build. Not a runtime
+oops.
 
-## Phase 9: Decision
+**Step 8.4:** Record: Benefit is high for those builds and zero at
+runtime. Risk is very low: two makefile lines, file list verified
+identical to `find` on this tree (56 files, empty `diff`), no lock or
+API change. Benefit outweighs risk.
 
-For backporting: real register write on an existing fault path; same bug
-class as `de8341ee3ce731`, which is already in this tree; tiny and
-obviously correct; Reviewed-by Christian König and Tvrtko Ursulin;
-Signed-off-by Alex Deucher; code is in 7.3.6 and the patch stands alone.
+## Phase 9: Synthesis
 
-Against: no crash report in the message; Navi `get_wptr` is latent
-because the software writer never sets bit 0; Vega10/Vega20 keep that
-same latent hole; the series cover letter also talks about future retry-
-fault work. That future work is not what makes the write happen.
-`amdgpu_irq_delegate()` already queues the soft ring.
+**Step 9.1:** For: real build break of a default-on driver; mechanism
+reproduced on this makefile (`find` missing → 0 files → no `CFLAGS_*`);
+upstream maintainer sent it after the out-of-tree path fix and it landed
+in 7.4; Google `Tested-by` on the same approach with a concrete modpost
+failure; tiny and equivalent when `find` works; code and prerequisites
+are in 7.3.6; clean context match.
 
-Stable rules:
-1. Obviously correct and tested: PASS. Early return, maintainer review,
-   identical to in-tree handlers.
-2. Fixes a real bug: PASS. Soft-ring drain writes MMIO on IH 6/7.
-3. Important: PASS. Unintended GPU register write on a userspace-
-   triggerable fault path.
-4. Small and contained: PASS. Four files, about 25 lines.
-5. No new features or APIs: PASS.
-6. Applies here: PASS. The unfixed functions are in this tree and match
-   the diff.
+Against: the May 2026 report predates `18bcc49d879c8`, so that
+particular out-of-tree miss is already fixed here; systems with `find`
+installed do not change behavior; no stable nomination and no second
+test of the August rebase. Those do not remove the remaining `find`-not-
+present failure.
 
-Not a device-id, quirk, devicetree, build, or documentation exception.
-It is a straight correctness fix.
+Unresolved: Carlos’s environment was not reproduced, so it is not proven
+that his May failure was “`find` missing” rather than the relative path.
+That does not weaken the failure mode reproduced here.
 
-## Verification
+**Step 9.2:**
 
-- [Phase 1] Commit text parsed. Tags are Timur Kristóf SOB, Tvrtko
-  Ursulin Reviewed-by, Alex Deucher SOB. No Fixes, Reported-by, or Cc
-  stable.
-- [Phase 1] Cover letter fetched:
-  https://lists.freedesktop.org/archives/amd-gfx/2026-May/144509.html.
-  It calls the register access a bug in the existing soft ring.
-- [Phase 2] Local functions read. IH 6.0/6.1/7.0 `set_rptr` has no soft-
-  ring return. Navi `set_rptr` already returns at `navi10_ih.c:532`.
-  Navi `get_wptr` still falls through at line 459.
-- [Phase 2] `init_register_offset()` programs `ih` and `ih1` only. Soft-
-  ring `ih_regs` stays zero. `use_doorbell` is set only on `ih` and
-  `ih1`.
-- [Phase 2] `amdgpu_device_wreg()` writes `(reg * 4)` into `rmmio` when
-  that offset is inside the BAR. Register 0 is a real `writel`.
-- [Phase 2] `IH_RB_WPTR__RB_OVERFLOW` is bit 0
-  (`osssys_6_1_0_sh_mask.h`). `amdgpu_ih_ring_write()` stores `(wptr <<
-  2) & ptr_mask`, so bit 0 is clear on the normal path.
-- [Phase 3] `git blame` on the three `set_rptr` functions: introduced
-  2022-02-22, 2023-05-10, and 2023-03-08, with no later soft-ring guard.
-- [Phase 3] `git merge-base --is-ancestor de8341ee3ce731 HEAD`
-  succeeded. That 2022 fix is in this tree and does not cover IH v6/v7.
-- [Phase 3] `29b5def20a2cc` and `ba2977dcce721` are in this tree. The
-  July 2026 drm-next-7.3 pull lists those two and not this patch.
-- [Phase 3] `ih_v6_1_sw_init` still calls `amdgpu_ih_ring_init(...,
-  PAGE_SIZE, true)`. The later ring-size patches are absent.
-- [Phase 4] Patch and review fetched. Tvrtko suggested a larger
-  refactor; the author kept the early returns. Christian König:
-  Reviewed-by, 2026-07-02. No NAK.
-- [Phase 4] `b4 dig` not run. UNVERIFIED as a b4 result: the commit
-  object is not in this checkout. Lore was used instead.
-- [Phase 5] `amdgpu_ih_process()` calls `set_rptr`.
-  `amdgpu_irq_delegate()` writes `ih_soft` and queues that worker
-  (`amdgpu_irq.c:547-548`).
-- [Phase 5] GFX redirect in `ih_v6_0_irq_init` is client `0xa`, source
-  0, and only if `ih1.ring_size` is set. VMC client is `0x12`
-  (`soc15_ih_clientid.h`). VMC source 0 stays on ring 0.
-- [Phase 5] `gmc_v11_0.c` registers VMC source 0 and GFX/UTCL2 source 0,
-  both defined as 0 in `irqsrcs_vmc_1_0.h`.
-- [Phase 6] `git describe HEAD` is `v7.3.6`. Makefile
-  `VERSION/PATCHLEVEL/SUBLEVEL` is 7.3.6. The unfixed `set_rptr` bodies
-  are in this checkout.
-- [Phase 6] `si_ih_get_wptr` and `tonga_ih_get_wptr` already `goto out`
-  for `ih_soft`. IH v6/v7 do not.
-- [Phase 8] Exact architectural name of MMIO dword 0 was not looked up.
-  UNVERIFIED which named register that is. The write itself is verified:
-  offset 0 because `ih_rb_rptr` was never initialized.
+1. Obviously correct and tested? PASS. Same 56 files as `find` on this
+   tree. Carlos tested the April version; the August version is the same
+   discovery function on the path anchor this tree already has.
+2. Fixes a real bug that affects users? PASS. Empty discovery drops FPU
+   flags and the amdgpu build fails.
+3. Important issue? PASS as a build error (stable rules list build
+   errors explicitly). Not a runtime crash.
+4. Small and contained? PASS. One makefile, two lines of logic.
+5. No new features or APIs? PASS.
+6. Applies to this tree? PASS. The pre-change lines are present.
 
-The fix is small, matches handlers that have been in this tree since
-2022, and stops a real MMIO write on the retry-fault path that 7.3.6
-already uses.
+**Step 9.3:** Record: Build fix. Not a device ID, quirk, DT update, or
+documentation change.
+
+**Step 9.4:** Backport it to this 7.3.6 tree. The out-of-tree path fix
+already here does not cover a missing `find`, and that case still strips
+FPU flags from every DML2 file.
+
+Verification:
+
+- [Phase 1] Commit text parsed: only two `Signed-off-by` lines; bug
+  described as unset `CFLAGS_*` and `-mno-sse` build failure.
+- [Phase 2] Diff is the `find` line in
+  `drivers/gpu/drm/amd/display/dc/dml2_0/Makefile` replaced by
+  `rwildcard`.
+- [Phase 2] Local `make` comparison: `find` and `rwildcard` both list 56
+  `.c` files, `diff` empty. No symlinks under `dml2_0/`.
+- [Phase 3] `git blame`: discovery loop from `4bb2f0721ed8a2`; absolute
+  path and current `find` line from `18bcc49d879c8`.
+- [Phase 3] `git merge-base --is-ancestor` for both commits against
+  `HEAD`: both are ancestors.
+- [Phase 4] Lore v1: https://lore.kernel.org/all/20260416125412.29552-1-
+  Hawking.Zhang@amd.com/
+- [Phase 4] Lore rebase matching this diff: https://lore.kernel.org/all/
+  20260821160207.751241-1-alexander.deucher@amd.com/
+- [Phase 4] Carlos Llamas `Tested-by` and modpost symbols:
+  https://lore.kernel.org/all/agx9uxrYxzXgcGuO@google.com/
+- [Phase 4] Subject appears in the drm 7.4-rc1 pull (2026-10-22). No
+  later lore fix for `rwildcard`. No stable-list hit.
+- [Phase 5] `dc/Makefile` includes `dml2_0` only under
+  `CONFIG_DRM_AMD_DC_FP`. `DRM_AMD_DC` defaults to `y` and selects
+  `DRM_AMD_DC_FP` when the arch has kernel FPU support
+  (`arch/x86/Kconfig` selects `ARCH_HAS_KERNEL_FPU_SUPPORT`).
+- [Phase 6] `git describe HEAD` → `v7.3.6`. Current makefile line 65 is
+  still `$(shell find ...)`.
+- [Phase 6] Including that makefile from another directory with `find`
+  on `PATH` yields `NFILES=56`. With `find` not on `PATH`: `make: find:
+  No such file or directory` and `FINDN=0` while `DML2_ABS_PATH` is
+  still the real source directory.
+- [Phase 6] `Documentation/process/changes.rst` does not list `find` as
+  a required tool. x86 `KBUILD_CFLAGS` adds `-mno-sse`; `CC_FLAGS_FPU`
+  is `-msse -msse2`.
+- [Phase 8] Failure mode is a build break, confirmed by the makefile
+  experiment and by the mailing-list modpost errors. A full `amdgpu`
+  rebuild with `find` removed was not run.
+- UNVERIFIED: Whether Carlos’s May 2026 failure was specifically a
+  missing `find` or the relative-path bug fixed later by
+  `18bcc49d879c8`.
 
 **YES**
 
- drivers/gpu/drm/amd/amdgpu/ih_v6_0.c   | 7 +++++++
- drivers/gpu/drm/amd/amdgpu/ih_v6_1.c   | 7 +++++++
- drivers/gpu/drm/amd/amdgpu/ih_v7_0.c   | 7 +++++++
- drivers/gpu/drm/amd/amdgpu/navi10_ih.c | 4 ++++
- 4 files changed, 25 insertions(+)
+ drivers/gpu/drm/amd/display/dc/dml2_0/Makefile | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/ih_v6_0.c b/drivers/gpu/drm/amd/amdgpu/ih_v6_0.c
-index 535c84e55558f..275af1ebca7c5 100644
---- a/drivers/gpu/drm/amd/amdgpu/ih_v6_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/ih_v6_0.c
-@@ -450,6 +450,10 @@ static u32 ih_v6_0_get_wptr(struct amdgpu_device *adev,
- 	struct amdgpu_ih_regs *ih_regs;
+diff --git a/drivers/gpu/drm/amd/display/dc/dml2_0/Makefile b/drivers/gpu/drm/amd/display/dc/dml2_0/Makefile
+index 289bac08c82c1..edacc15dfc2ee 100644
+--- a/drivers/gpu/drm/amd/display/dc/dml2_0/Makefile
++++ b/drivers/gpu/drm/amd/display/dc/dml2_0/Makefile
+@@ -62,7 +62,8 @@ subdir-ccflags-y += -I$(FULL_AMD_DISPLAY_PATH)/dc/dml2_0/dml21/src/dml2_cga/
+ THIS_MAKEFILE_PATH := $(abspath $(lastword $(MAKEFILE_LIST)))
+ DML2_ABS_PATH := $(patsubst %/,%,$(dir $(THIS_MAKEFILE_PATH)))
  
- 	wptr = le32_to_cpu(*ih->wptr_cpu);
-+
-+	if (ih == &adev->irq.ih_soft)
-+		goto out;
-+
- 	ih_regs = &ih->ih_regs;
+-DML2_C_FILES := $(shell find $(DML2_ABS_PATH) -name '*.c')
++rwildcard = $(foreach d,$(wildcard $1*),$(call rwildcard,$d/,$(2)) $(filter $(subst *,%,$(2)),$d))
++DML2_C_FILES := $(call rwildcard,$(DML2_ABS_PATH)/,*.c)
  
- 	if (!REG_GET_FIELD(wptr, IH_RB_WPTR, RB_OVERFLOW))
-@@ -525,6 +529,9 @@ static void ih_v6_0_set_rptr(struct amdgpu_device *adev,
- {
- 	struct amdgpu_ih_regs *ih_regs;
- 
-+	if (ih == &adev->irq.ih_soft)
-+		return;
-+
- 	if (ih->use_doorbell) {
- 		/* XXX check if swapping is necessary on BE */
- 		*ih->rptr_cpu = ih->rptr;
-diff --git a/drivers/gpu/drm/amd/amdgpu/ih_v6_1.c b/drivers/gpu/drm/amd/amdgpu/ih_v6_1.c
-index 699c274d357ec..9dbc201314108 100644
---- a/drivers/gpu/drm/amd/amdgpu/ih_v6_1.c
-+++ b/drivers/gpu/drm/amd/amdgpu/ih_v6_1.c
-@@ -410,6 +410,10 @@ static u32 ih_v6_1_get_wptr(struct amdgpu_device *adev,
- 	struct amdgpu_ih_regs *ih_regs;
- 
- 	wptr = le32_to_cpu(*ih->wptr_cpu);
-+
-+	if (ih == &adev->irq.ih_soft)
-+		goto out;
-+
- 	ih_regs = &ih->ih_regs;
- 
- 	if (!REG_GET_FIELD(wptr, IH_RB_WPTR, RB_OVERFLOW))
-@@ -481,6 +485,9 @@ static void ih_v6_1_irq_rearm(struct amdgpu_device *adev,
- static void ih_v6_1_set_rptr(struct amdgpu_device *adev,
- 			       struct amdgpu_ih_ring *ih)
- {
-+	if (ih == &adev->irq.ih_soft)
-+		return;
-+
- 	struct amdgpu_ih_regs *ih_regs;
- 
- 	if (ih->use_doorbell) {
-diff --git a/drivers/gpu/drm/amd/amdgpu/ih_v7_0.c b/drivers/gpu/drm/amd/amdgpu/ih_v7_0.c
-index 6de9e87e04e1a..bd332e8cc5bf4 100644
---- a/drivers/gpu/drm/amd/amdgpu/ih_v7_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/ih_v7_0.c
-@@ -457,6 +457,10 @@ static u32 ih_v7_0_get_wptr(struct amdgpu_device *adev,
- 	struct amdgpu_ih_regs *ih_regs;
- 
- 	wptr = le32_to_cpu(*ih->wptr_cpu);
-+
-+	if (ih == &adev->irq.ih_soft)
-+		goto out;
-+
- 	ih_regs = &ih->ih_regs;
- 
- 	if (!REG_GET_FIELD(wptr, IH_RB_WPTR, RB_OVERFLOW))
-@@ -527,6 +531,9 @@ static void ih_v7_0_set_rptr(struct amdgpu_device *adev,
- {
- 	struct amdgpu_ih_regs *ih_regs;
- 
-+	if (ih == &adev->irq.ih_soft)
-+		return;
-+
- 	if (ih->use_doorbell) {
- 		/* XXX check if swapping is necessary on BE */
- 		*ih->rptr_cpu = ih->rptr;
-diff --git a/drivers/gpu/drm/amd/amdgpu/navi10_ih.c b/drivers/gpu/drm/amd/amdgpu/navi10_ih.c
-index bed0eb4b6ec3b..6a6df8d76de4b 100644
---- a/drivers/gpu/drm/amd/amdgpu/navi10_ih.c
-+++ b/drivers/gpu/drm/amd/amdgpu/navi10_ih.c
-@@ -456,6 +456,10 @@ static u32 navi10_ih_get_wptr(struct amdgpu_device *adev,
- 		 */
- 		wptr = le32_to_cpu(*ih->wptr_cpu);
- 
-+		if (ih == &adev->irq.ih_soft)
-+			goto out;
-+
-+
- 		if (!REG_GET_FIELD(wptr, IH_RB_WPTR, RB_OVERFLOW))
- 			goto out;
- 	}
+ # FPU flags step 2: Convert to .o and make paths relative to $(AMDDALPATH)/dc/dml2_0/
+ DML2_RELATIVE_O_FILES := $(patsubst $(DML2_ABS_PATH)/%,dc/dml2_0/%,$(patsubst %.c,%.o,$(DML2_C_FILES)))
 -- 
 2.53.0
 
