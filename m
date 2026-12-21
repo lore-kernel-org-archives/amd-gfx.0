@@ -2,44 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8E5A607F8C0
-	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:35:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19171606F9DB
+	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:36:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GGKVkQI8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dNN3wsNR
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 62ED110F8D3;
-	Mon, 21 Dec 2026 17:35:20 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7B25A10F8DA;
+	Mon, 21 Dec 2026 17:36:48 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A550410F8D3;
- Mon, 21 Dec 2026 17:35:14 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 64EFB10F8DA;
+ Mon, 21 Dec 2026 17:36:42 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 56DE041657;
- Mon, 21 Dec 2026 17:35:14 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC2841F000DC;
- Mon, 21 Dec 2026 17:35:12 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 2DAE7455CB;
+ Mon, 21 Dec 2026 17:36:42 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42D0F1F000DA;
+ Mon, 21 Dec 2026 17:36:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797874514;
- bh=HPzonDbEgBxutrWw2VRTXibFKIWALsk6pEUUGtLMGH4=;
+ s=k20260515; t=1797874602;
+ bh=w5nNfaq/hSbqhGcka4M4NLZoRcyVQE87WccLM61AeMs=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=GGKVkQI8njAVYmEU1m/rQZ4YvtVipSwi4vO5ion8MQqRWQN4H690h0IKf1GAMIRFf
- XRtpmP/DuuaO9EbeXGdN1jZ3slTtqvETqW1KB4FDYDuYf+Z0kQbfiUjYRR9MIhxk/r
- PeaLoM2UHly2VHzdv4hEP5eip2dDYDRYn1D0+TL4XFsrcq055NWzsGe+MeQa3/51nn
- HlSAIOZb61yDzOJj9i9v9XZSEIeOGw++YAYd29Wsfu8QFznvXwMvYBzq7QPgxaPxIi
- 21uFR3jcbvzNXntfHmxKuOXNhnGBLsNa/6COK+u8WztwVe2QUJP/vM2LB3uSKDLBu4
- 35iJ0j4FOxU2w==
+ b=dNN3wsNRU3bNRL7BhIbBXBiBQBJUmT+yNhCkYxBIAs6IAd1wSNL9C6bcuPxmOvbGd
+ DdQpw/PL8bH/E/F5t4AeVeonovlTZ3NaJgZgHXj1XzZDJifUpJcQ2bncuR8bZx4OtN
+ 1zcnXPKcXFkkR7D0749rmtzlvWBn6krhzjIzRrwuka4tNvAkLr/Qe9QdzidFyb1jvv
+ jDdm7er42pJrwnyOCWDz/NV8FEAZTbrvZe6mQpE9/nuz48wortD7G0N3BVfAqNiKtQ
+ eqvrOnXIvOGsgICqVjcw4ZaAS2iJkUuWTQR8vzq4Ju6ETAHU2rvS2051cq0ZxmCLQb
+ P9p9mxpFbjF8w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Harry Wentland <harry.wentland@amd.com>, Alex Hung <alex.hung@amd.com>,
- Sasha Levin <sashal@kernel.org>, sunpeng.li@amd.com,
- Rodrigo.Siqueira@amd.com, alexander.deucher@amd.com,
- christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
- daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amd/display: pull colorops into state when
- recreating a plane
-Date: Mon, 21 Dec 2026 12:00:26 -0500
-Message-ID: <20261221171316.1184659-711-sashal@kernel.org>
+Cc: Fangzhi Zuo <jerry.zuo@amd.com>, Harry Wentland <harry.wentland@amd.com>,
+ ChiaHsuan Chung <chiahsuan.chung@amd.com>, Wayne Lin <wayne.lin@amd.com>,
+ Dan Wheeler <daniel.wheeler@amd.com>,
+ Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
+ sunpeng.li@amd.com, Rodrigo.Siqueira@amd.com, christian.koenig@amd.com,
+ Xinhui.Pan@amd.com, airlied@gmail.com, daniel@ffwll.ch,
+ amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Move HDMI FRL Polling Outside
+ dc_lock
+Date: Mon, 21 Dec 2026 12:01:13 -0500
+Message-ID: <20261221171316.1184659-758-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -67,460 +69,342 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Harry Wentland <harry.wentland@amd.com>
+From: Fangzhi Zuo <jerry.zuo@amd.com>
 
-[ Upstream commit 20331505df9c7d8b29f2f9309231607a41a74120 ]
+[ Upstream commit 406a850b0dd28d969bdbff726d7841d25d770cb3 ]
 
 [Why]
-When should_reset_plane() forces a plane's dc_plane_state to be
-recreated (e.g. on every ALLOW_MODESET commit on DCN < 3.2),
-fill_dc_plane_attributes() re-derives the plane's color pipeline from
-the DRM colorop states. The per-stage helpers look up each colorop
-with for_each_new_colorop_in_state(), which only iterates colorops
-attached to the current commit. If userspace didn't touch color in
-that commit the colorops are absent, so the fixed matrix (YUV->RGB),
-shaper, 3D LUT and regamma all silently fall back to bypass. This
-corrupts the plane's colors - e.g. an HDR P010 video losing its
-color-space conversion - until the pipeline happens to be re-committed.
+amdgpu_dm_commit_streams() started or cancelled the self-rearming HDMI FRL
+poll under dm->dc_lock. cancel_delayed_work_sync() can wait for a worker
+that needs the same lock, creating a lock dependency that could deadlock.
 
 [How]
-When recreating a plane that has an active color_pipeline, call
-drm_atomic_add_affected_colorops() so the plane's colorops are pulled
-into the commit and the derivation sees the current pipeline instead
-of defaulting every stage to bypass. This mirrors what the core
-already does on a modeset via drm_atomic_add_affected_planes().
+Release dm->dc_lock after dc_commit_streams() and the idle-optimization
+update, then scan the committed streams and start or stop FRL polling
+outside the lock.
 
-Assisted-by: Copilot:claude-opus-4.8
-Signed-off-by: Harry Wentland <harry.wentland@amd.com>
-Reviewed-by: Alex Hung <alex.hung@amd.com>
-Link: https://patch.msgid.link/20260825153539.213495-1-harry.wentland@amd.com
+Cc: Harry Wentland <harry.wentland@amd.com>
+Reviewed-by: ChiaHsuan Chung <chiahsuan.chung@amd.com>
+Signed-off-by: Fangzhi Zuo <jerry.zuo@amd.com>
+Signed-off-by: Wayne Lin <wayne.lin@amd.com>
+Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit 7a1807cd11a8c2bd26d48de6829d82ae62ad622d)
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The plane-recreation path in this 7.3.6 tree drops an active AMD color
-pipeline whenever the commit does not already contain the colorops. The
-fix is a 13-line call to an existing helper and should be backported
-here.
+**Backport `7a1807cd11a8` to the checked-out v7.3.6 tree.** The display
+commit holds `dm->dc_lock` while waiting for the HDMI FRL poll worker to
+finish. That worker can be waiting for the same mutex to handle a link
+retrain. The patch breaks the circular wait, keeps the hardware commit
+and idle update under the mutex, and applies cleanly. [Commit
+path](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:4624) · [Worker
+path](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c:3186)
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1**
-Record: [drm/amd/display] [pull] When `should_reset_plane()` recreates a
-plane, pull that plane's colorops into the atomic commit so the color
-pipeline is reprogrammed from the current state.
+- **1.1 Record:** Subsystem `drm/amd/display`, verb `Move`. The stated
+  intent is to move HDMI Fixed Rate Link (FRL) polling control outside
+  `dc_lock`.
+- **1.2 Record:** The commit has six trailers, in order:
 
-**Step 1.2**
-Record: Tags present:
-- `Reviewed-by: Alex Hung <alex.hung@amd.com>`
-- `Signed-off-by: Harry Wentland <harry.wentland@amd.com>` (author; AMD
-  display color maintainer)
-- `Link: https://patch.msgid.link/20260825153539.213495-1-
-  harry.wentland@amd.com`
-- `Assisted-by: Copilot:claude-opus-4.8`
-- No `Fixes:`, no `Reported-by:`, no `Cc: stable@vger.kernel.org`, no
-  `Tested-by:`. Absence of `Fixes:` and `Cc: stable` is expected for
-  this review and is not a negative signal.
-- Single reviewer, the AMD color-pipeline developer. No syzbot report.
+  | Trailer | Value |
+  |---|---|
+  | `Cc` | Harry Wentland `<harry.wentland@amd.com>` |
+  | `Reviewed-by` | ChiaHsuan Chung `<chiahsuan.chung@amd.com>` |
+  | `Signed-off-by` | Fangzhi Zuo `<jerry.zuo@amd.com>` |
+  | `Signed-off-by` | Wayne Lin `<wayne.lin@amd.com>` |
+  | `Tested-by` | Dan Wheeler `<daniel.wheeler@amd.com>` |
+  | `Signed-off-by` | Alex Deucher `<alexander.deucher@amd.com>` |
 
-**Step 1.3**
-Record: On a plane recreate, `fill_dc_plane_attributes()` rebuilds the
-DC color pipeline by looking up each colorop with
-`for_each_new_colorop_in_state()`. That iterator only sees colorops
-attached to the current commit. If userspace did not touch color, every
-stage is derived as bypass: the fixed YUV-to-RGB matrix, shaper, 3D LUT,
-and regamma. An HDR P010 plane loses its color-space conversion until
-some later commit happens to include the colorops. The stated trigger is
-`should_reset_plane()` returning true, including every `ALLOW_MODESET`
-commit on DCN older than 3.2. The fix calls
-`drm_atomic_add_affected_colorops()` so the derivation sees the current
-pipeline. No kernel version range is named. No stack trace.
+  There is no `Fixes`, `Reported-by`, `Acked-by`, `Link`, or stable-
+  address trailer. The supplied cherry-pick annotation identifies the
+  source commit.
+- **1.3 Record:** The author describes a possible deadlock during
+  synchronous cancellation of self-rearming work. The message gives the
+  lock dependency and proposed fix. It supplies no affected version,
+  hang trace, or field reproduction.
+- **1.4 Record:** The neutral subject understates the change. The body
+  explicitly identifies a deadlock, and both sides of the wait exist in
+  the checkout.
 
-**Step 1.4**
-Record: This is an explicit bug fix, not a disguised cleanup. The
-subject is "pull ... into state", and the body describes silent color
-corruption.
+### Phase 2 — Diff
 
-## Phase 2: Diff analysis
+- **2.1 Record:** One file,
+  `drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c`, with 6 insertions
+  and 4 deletions. Only `amdgpu_dm_commit_streams()` changes.
+- **2.2 Record:** The first upstream hunk places the headless, zero-
+  vblank idle update and `mutex_unlock()` immediately after
+  `dc_commit_streams()`. The second adds a blank line after the stream
+  scan. The third removes the former idle update and unlock below the
+  queue/cancel branch. The scan still starts polling if any committed
+  stream uses FRL and synchronously cancels it otherwise.
+- **2.3 Record:** This is a lock-order fix. The synchronous cancellation
+  waits for an executing worker. If that worker needs `dc_lock`, holding
+  the mutex across cancellation prevents both parties from completing.
+  Releasing it before cancellation lets the worker finish. [Workqueue
+  implementation](/home/sasha/linux-cve/kernel/workqueue.c:4552)
+- **2.4 Record:** The fix is narrow. The newly unlocked scan reads the
+  stream list supplied by the atomic transaction. DC state retains
+  references to those streams. Hardware programming and the idle
+  decision keep their existing mutex protection. [Stream list
+  source](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:4483) · [Stream
+  retention](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/dc/core/dc_state.c:428)
 
-**Step 2.1**
-Record: One file, `drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c`,
-+13/−0. One function modified: `dm_update_plane_state()`, in the
-enable/recreate branch, after `amdgpu_dm_plane_helper_check_state()` and
-before `dc_create_plane_state()`. Single-file surgical fix.
+### Phase 3 — History
 
-**Step 2.2**
-Record: Before, a plane that `should_reset_plane()` marked for
-recreation went straight to `dc_create_plane_state()` and
-`fill_dc_plane_attributes()` with whatever colorops userspace had put in
-that commit. After, if `new_plane_state->color_pipeline` is set, the
-driver first calls `drm_atomic_add_affected_colorops(state, plane)` and
-aborts the check on error. That is the normal atomic-check path for an
-already-enabled plane whose DC plane state is being rebuilt. Cursor
-planes never get a color pipeline (`dm_plane_init_colorops()` returns
-before creating one), so the new condition does not run for them.
+- **3.1 Record:** `git blame` attributes the queue/cancel block to
+  `5c9b8b27a883`, *Tie FRL support into amdgpu_dm*. Its diff introduced
+  both the synchronous cancellation and the worker’s mutex acquisition.
+  It is an ancestor of local `HEAD`. Release-tag ancestry dates its
+  first mainline appearance to v7.2-rc1.
+- **3.2 Record:** There is no `Fixes` target to follow. Inspecting
+  `5c9b8b27a883` independently established the origin. `0e967e086e75`
+  later moved the worker into `amdgpu_dm_connector.c`, explaining the
+  different blame attribution there.
+- **3.3 Record:** Two relevant changes are present locally.
+  `df94112ceebf` made polling recognize an active FRL link by its link
+  rate. `2e8ff3ac79eb` shortened the workqueue name. Both leave the
+  circular wait intact.
+- **3.4 Record:** Fangzhi Zuo is a recurring AMD display contributor.
+  The author-filtered history includes the active-link-rate correction
+  and other HDMI fixes. `MAINTAINERS` lists Harry Wentland and Leo Li
+  for AMD Display Core and Alex Deucher for AMDGPU. [Display
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:1112) · [AMDGPU
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:22684)
+- **3.5 Record:** No missing prerequisite was found. The patch uses the
+  existing stream array, mutex and work item. It applies independently
+  of the later teardown change. An equivalent mainline commit,
+  `406a850b0dd2`, has the same stable patch ID.
 
-**Step 2.3**
-Record: Logic/correctness fix. `drm_atomic_get_colorop_state()` (used by
-`drm_atomic_add_affected_colorops()`) duplicates the colorop's current
-state into the commit. The per-stage helpers in `amdgpu_dm_color.c` then
-find those states.
+### Phase 4 — Mailing list
 
-Verified failure when the colorops are absent:
-- `__set_dm_plane_colorop_degamma()` returns `-EINVAL` when its colorop
-  is not in the commit, so `amdgpu_dm_plane_set_colorop_properties()`
-  returns before programming the matrix, multiplier, shaper, 3D LUT, or
-  blend.
-- `amdgpu_dm_update_plane_color_mgmt()` then falls through to
-  `amdgpu_dm_plane_set_color_properties()`. The public color-pipeline
-  build does not define `AMD_PRIVATE_COLOR` (no Makefile sets it), so
-  those legacy blobs stay empty and the stages stay bypassed. The atomic
-  check still returns success.
-- Earlier in the same function, a NULL plane CTM forces
-  `gamut_remap_matrix.enable_remap = false`.
-- `fill_plane_color_attributes()` returns immediately with
-  `COLOR_SPACE_SRGB` when the client has
-  `DRM_CLIENT_CAP_PLANE_COLOR_PIPELINE`, so the YUV encoding property is
-  not applied either.
-- The 3x4, multiplier, shaper, 3D LUT, and blend helpers themselves
-  treat a missing colorop state as bypass and return 0. Degamma fails
-  first, so they are not reached on a commit that contains no colorops.
-  The visible result is the same: the recreated plane is programmed
-  without the active pipeline.
+- **4.1 Record:** `b4 dig -c`, `-a`, and `-w` returned server errors. A
+  manual archive search recovered Wayne Lin’s November 11 amd-gfx
+  submission, patch **08/74**. Its diff matches the candidate. The
+  archived entry shows zero direct replies. I found no NAK or requested
+  change for patch 08. The complete revision history remains unverified.
+  [Original patch](https://mail-archive.com/amd-
+  gfx@lists.freedesktop.org/msg155449.html) · [Series
+  thread](https://lore-kernel.gnuweeb.org/amd-
+  gfx/20261111014100.3596072-9-Wayne.Lin@amd.com/T/)
+- **4.2 Record:** The recovered headers show `amd-gfx` as the recipient,
+  with display maintainers Harry Wentland and Leo Li copied, along with
+  Dan Wheeler and others. The committed trailers separately establish
+  ChiaHsuan Chung’s review and Wheeler’s testing. [Submission
+  headers](https://lore-kernel.gnuweeb.org/amd-
+  gfx/20261111014100.3596072-9-Wayne.Lin@amd.com/T/)
+- **4.3 Record:** The candidate identifies no reporter or linked bug. I
+  could not verify a field occurrence or affected-user count for this
+  deadlock.
+- **4.4 Record:** Patch 10/74, `709b7a5aff3a`, stops polling during
+  driver teardown in `amdgpu_dm_fini()`. It addresses a different
+  lifetime issue. A later workqueue-lifetime series explicitly describes
+  rebasing over this lock fix. Neither supplies a prerequisite for patch
+  08. [DC series](https://lore-kernel.gnuweeb.org/amd-
+  gfx/20261111014100.3596072-9-Wayne.Lin@amd.com/T/) · [Follow-up
+  series](https://lore-kernel.gnuweeb.org/amd-gfx/20261118-frl-polling-
+  wq-teardown-v2-1-957e61c0b698@protonmail.com/T/)
+- **4.5 Record:** Direct stable-archive queries failed, and fallback
+  searches did not establish a stable-specific nomination, objection, or
+  exclusion. This remains unverified and carries no weight in the
+  verdict.
 
-The 3x4 matrix colorop is the YUV-to-RGB stage in
-`amdgpu_dm_build_default_pipeline()`.
+### Phase 5 — Code semantics
 
-**Step 2.4**
-Record: The fix is obviously correct and matches the existing core
-pattern. `drm_atomic_add_affected_planes()` already calls
-`drm_atomic_add_affected_colorops()` for a plane whose `color_pipeline`
-is set, and `drm_atomic_helper_check_modeset()` uses that on a real
-modeset. A second call is idempotent: `drm_atomic_get_colorop_state()`
-returns the state already in the commit. Errors are `-EDEADLK` or
-`-ENOMEM`; `amdgpu_dm_atomic_check()` returns them, and the DRM core
-restarts on `-EDEADLK`. The plane mutex is taken with the commit's
-acquire context, the same way the core helper does it. No new API, no
-data-structure change, no unrelated edits. Regression risk is low.
+- **5.1 Record:** The sole modified function is
+  `amdgpu_dm_commit_streams()`. The relevant worker is
+  `hdmi_frl_status_polling_work()`.
+- **5.2 Record:** The stream helper has one direct caller,
+  `amdgpu_dm_atomic_commit_tail()`, which calls it when the transaction
+  contains a new DM state with a DC context. The worker runs as delayed
+  work and requeues itself with a configured 200 ms delay.
+  [Caller](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:5055) · [Worker
+  registration](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c:3242)
+- **5.3 Record:** The changed region calls `dc_commit_streams()`,
+  conditionally calls `dc_allow_idle_optimizations()`, and controls the
+  poll with `queue_delayed_work()` or `cancel_delayed_work_sync()`. On
+  the worker side, a positive `dc_link_frl_poll_status_flag()` result
+  leads to `mutex_lock(&dm->dc_lock)` around `dc_link_detect(...,
+  DETECT_REASON_RETRAIN)`. [Commit operations](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:4623) · [Retrain
+  branch](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c:3183)
+- **5.4 Record:** A userspace atomic modeset can reach the helper
+  through `drm_mode_atomic_ioctl()`, DRM atomic commit,
+  `drm_atomic_helper_commit()`, and the AMD commit-tail callback. The
+  ioctl requires DRM master authority. A client authorized to modeset
+  can reach this path in normal display operation. [Ioctl
+  registration](/home/sasha/linux-cve/drivers/gpu/drm/drm_ioctl.c:714) ·
+  [AMD callback registration](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:2125)
+- **5.5 Record:** A search of the local display manager found one
+  synchronous cancellation of this particular FRL work item. Nearby HDMI
+  hotplug-debounce and HDCP cancellations operate on different work
+  items.
 
-## Phase 3: Git history
+### Phase 6 — Local applicability
 
-**Step 3.1**
-Record: The recreate site (`fill_dc_plane_attributes()` after
-`needs_reset`) dates to 2018–2019 (`9e869063b002`, `f6ff2a08f49d`,
-`695af5f9a519`). The DCN &lt; 3.2 `allow_modeset` force-reset is from
-`70a1efac712c` (2019), retargeted to `IP_VERSION` in `ed342a2e78c4`
-(2023). The colorop programming that makes the bug reachable landed
-2025-11-26: `9ba25915efba` (colorop path in
-`amdgpu_dm_update_plane_color_mgmt()`) and `16e0f785b87fe` (3x4 matrix
-lookup via `for_each_new_colorop_in_state()`). Both are ancestors of
-this tree. The bug has been in the tree since the color pipeline was
-wired up, through v7.3.6 (2026-11-23).
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, and the
+  Makefile confirms 7.3.6. At this `HEAD`, the commit path takes the
+  mutex at line 4624, cancels at 4644, and unlocks at 4650. The worker
+  takes the same mutex at line 3188. [Commit-side
+  wait](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:4644) · [Worker-
+  side wait](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c:3188)
+- **6.2 Record:** `git apply --check --index --verbose` accepted all
+  three upstream hunks with a line offset of −126. A second check with
+  30 lines of context also passed. No backport adjustment is needed.
+- **6.3 Record:** The path-limited history and current source show no
+  equivalent local repair. The earlier FRL polling changes leave the
+  synchronous wait inside `dc_lock`.
 
-**Step 3.2**
-Record: No `Fixes:` tag. Not applicable. The introducing behavior is the
-combination of plane recreation (2018/2019) and colorop lookup that only
-sees colorops already in the commit (2025-11-26).
+### Phase 7 — Subsystem
 
-**Step 3.3**
-Record: Recent `amdgpu_dm.c` history is unrelated display fixes (IPS,
-DVI EDID, runtime PM, self-refresh, backlight, lock leak). Related color
-commits already in this tree:
-- `6bf7969a145e` duplicates colorops only inside
-  `drm_atomic_helper_duplicate_state()` (suspend/resume). It does not
-  cover a normal atomic commit.
-- `6955d6bca053` adds colorops from `drm_atomic_add_affected_planes()`,
-  which the helper runs when the CRTC actually needs a modeset.
-- `88f8113ab118` (2026-09-03) restores `plane->color_mgmt_changed`
-  tracking so a colorop update itself is programmed. Its message says
-  gamescope night mode (shaper/3D LUT) was broken without that. It does
-  not pull untouched colorops in when the plane is recreated for another
-  reason.
+- **7.1 Record:** **IMPORTANT**, driver-specific. The affected code is
+  AMDGPU Display Manager’s atomic modesetting path for HDMI FRL.
+- **7.2 Record:** The local AMD display history is active. Its 20 most
+  recent entries include HDMI capability, writeback, clock and trace
+  fixes.
 
-`git log --grep='affected_colorops'` and `--grep='colorops'` on
-`amdgpu_dm.c` show no existing copy of this fix. Standalone patch: the
-message-id is `...-1-...` and the lore thread is a single patch, not
-`X/Y`.
+### Phase 8 — Impact and risk
 
-**Step 3.4**
-Record: Harry Wentland is a long-standing AMD display contributor;
-recent commits in this tree include color and bounds fixes
-(`e4c3ab59021e`, `4f40873f8a41`, `1e453f7e776b`). Alex Hung, who
-reviewed, is the author of the colorop programming this fix depends on.
+- **8.1 Record:** The affected population is AMD Display Core users with
+  active HDMI FRL polling. The local driver’s default feature mask omits
+  `DC_FRL_MASK`, which limits exposure. [Default
+  mask](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c:220) · [FRL enable
+  check](/home/sasha/linux-
+  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:567)
+- **8.2 Record:** The timing condition is a commit whose new
+  configuration has no FRL stream overlapping an already-running poll
+  that needs the mutex for retraining. A pending timer alone is
+  insufficient. The frequency in deployed systems is unknown.
+- **8.3 Record:** **CRITICAL for the affected display operation.** The
+  modeset and the poll worker can each wait indefinitely for the other.
+  The evidence establishes a display-commit deadlock. It does not
+  establish a kernel panic or whole-system freeze.
+- **8.4 Record:** **High benefit for exposed users, low regression
+  risk.** The change removes a concrete circular wait. The stream scan
+  uses transaction-owned state, the hardware operations remain
+  serialized, and the patch introduces no new work item, interface, or
+  polling policy.
 
-**Step 3.5**
-Record: The only dependency is `drm_atomic_add_affected_colorops()`,
-exported from `drivers/gpu/drm/drm_atomic.c` and present in this tree.
-`new_plane_state->color_pipeline` exists on `struct drm_plane_state`. No
-earlier commit in a series is required. The patch applies at the
-existing `goto out` / `WARN_ON(dm_new_plane_state->dc_state)` site
-(local lines 5931–5935).
+### Phase 9 — Stable decision
 
-## Phase 4: Mailing list
+- **9.1 Record:** Evidence for backporting includes both verified sides
+  of the deadlock in local code, a normal modesetting path, a reviewed
+  and tested upstream fix, and a clean application. The factors limiting
+  its benefit are the opt-in FRL configuration and the timing-dependent
+  trigger. Field frequency, exact test coverage, and complete mailing-
+  list history remain unknown.
+- **9.2 Record:**
 
-**Step 4.1**
-Record: `b4 dig` needs a commit object, and this commit is not in the
-checkout. The message-id fetch of `https://lore.kernel.org/amd-
-gfx/20260825153539.213495-1-harry.wentland@amd.com/t.mbox.gz` is the
-original thread. Submitted 2026-08-25 as `[PATCH]` (one revision). Alex
-Hung replied 2026-08-26 with only `Reviewed-by: Alex Hung
-<alex.hung@amd.com>`. No NAK, no requested changes, no stable nomination
-in review. The posted diff matches the candidate exactly.
+  | Stable criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Unlock precedes the
+  synchronous wait. Dan Wheeler supplied `Tested-by`. |
+  | Fixes a real, user-facing bug | PASS | A display commit can wait for
+  a worker blocked on its mutex. |
+  | Important issue | PASS | The affected modeset can deadlock. |
+  | Small and contained | PASS | One function, one file, +6/−4. |
+  | No new feature or API | PASS | The diff changes lock scope and
+  operation ordering. |
+  | Applies to this tree | PASS | Both indexed dry-runs passed on
+  v7.3.6. |
 
-**Step 4.2**
-Record: To/Cc on the submission is `amd-gfx@lists.freedesktop.org`. The
-reviewer is the AMD color-pipeline developer. No separate `b4 dig -w`
-result, because there is no local commit object.
+- **9.3 Record:** No exception is needed. A hang is an ordinary stable-
+  fix category. [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9)
+- **9.4 Record:** Backport the candidate unchanged to this checkout.
 
-**Step 4.3**
-Record: No `Reported-by:` and no bugzilla/syzbot link. The failure mode
-is described by the author and matches the code. Real userspace is
-corroborated by `88f8113ab118` in this tree, which names gamescope
-shaper/3D LUT updates as a broken colorop path.
+### Verification
 
-**Step 4.4**
-Record: The thread contains only this patch. No companion patches.
-
-**Step 4.5**
-Record: A lore search of `stable` for "pull colorops into state" does
-not find this patch. Fuzzy hits are an older series, `drm/colorop: Keep
-colorop state consistent across atomic commits`, which is the
-suspend/resume duplication already in this tree as `6bf7969a145e`. No
-stable discussion says this fix was rejected.
-
-## Phase 5: Code semantic analysis
-
-**Step 5.1**
-Record: Modified function: `dm_update_plane_state()`. Callees that
-matter: `drm_atomic_add_affected_colorops()`,
-`fill_dc_plane_attributes()`, `amdgpu_dm_update_plane_color_mgmt()`,
-`amdgpu_dm_plane_set_colorop_properties()`, and the per-stage
-`__set_dm_plane_colorop_*()` helpers.
-
-**Step 5.2**
-Record: `dm_update_plane_state()` is static. Both call sites are in
-`amdgpu_dm_atomic_check()`: first with `enable=false` (remove), then
-`enable=true` (add). The new code is only in the enable branch.
-`amdgpu_dm_atomic_check()` is the amdgpu DM atomic-check hook, reached
-from `DRM_IOCTL_MODE_ATOMIC`.
-
-**Step 5.3**
-Record: `drm_atomic_add_affected_colorops()` walks every colorop owned
-by the plane and calls `drm_atomic_get_colorop_state()`, which
-duplicates `colorop->state` into the commit under the plane's modeset
-lock. `fill_dc_plane_attributes()` then calls
-`amdgpu_dm_update_plane_color_mgmt()`, which programs DC from those
-states.
-
-**Step 5.4**
-Record: Userspace atomic commits that recreate a plane with
-`color_pipeline` set reach this path. Color pipelines are created for
-non-cursor planes when `dce_version >= DCN_VERSION_3_0`
-(`dm_plane_init_colorops()`). `should_reset_plane()` returns true for
-every `state->allow_modeset` commit when `DCE_HWIP < IP_VERSION(3, 2,
-0)`, and also for modeset, scaling, rotation, format, zpos, blending,
-and adding or removing another plane on the CRTC. A true CRTC modeset
-already pulls colorops in via `drm_atomic_helper_check_modeset()` →
-`drm_atomic_add_affected_planes()`. The broken cases are the non-modeset
-recreates, including the DCN 3.0/3.1 `ALLOW_MODESET` hammer. Those ASICs
-are exactly the ones that both have a color pipeline and force a reset.
-DCN 3.2 and newer still hit it on scale, format, zpos, and overlay
-changes.
-
-**Step 5.5**
-Record: The same "add affected colorops when `color_pipeline` is set"
-pattern already exists in `drm_atomic_add_affected_planes()` and in
-`drm_atomic_helper_duplicate_state()`. No sibling driver bug was
-searched beyond amdgpu; Intel has its own color-pipeline code and this
-patch does not touch it.
-
-## Phase 6: This tree
-
-**Step 6.1**
-Record: `git describe HEAD` is `v7.3.6`; Makefile is `VERSION = 7`,
-`PATCHLEVEL = 3`, `SUBLEVEL = 6`. The buggy sequence is in
-`dm_update_plane_state()` at lines 5928–5950: `needs_reset` is required,
-then `fill_dc_plane_attributes()` runs with no
-`drm_atomic_add_affected_colorops()` call. The colorop helpers and
-`drm_atomic_add_affected_colorops()` are present. The bug was introduced
-when colorop programming landed (2025-11-26) on top of the older reset
-path.
-
-**Step 6.2**
-Record: Clean apply. The local lines around the insertion match the
-patch context (`amdgpu_dm_plane_helper_check_state()`, `goto out`,
-`WARN_ON(dm_new_plane_state->dc_state)`, `dc_create_plane_state()`).
-Only the line numbers differ (local ~5933 versus the submitted @@ 6337).
-
-**Step 6.3**
-Record: No commit in this tree adds `drm_atomic_add_affected_colorops()`
-inside `dm_update_plane_state()`. The suspend/resume and modeset paths
-do not cover this recreate path.
-
-## Phase 7: Subsystem
-
-**Step 7.1**
-Record: AMDGPU display (`drivers/gpu/drm/amd/display`). Criticality:
-IMPORTANT. It is a widely used GPU display driver, not core
-mm/scheduler, and the bug only fires when a color pipeline is selected.
-
-**Step 7.2**
-Record: Actively maintained. The last 20 commits on `amdgpu_dm.c` in
-this tree are 2026 fixes. The color-pipeline code itself is mature
-enough to be the default (not under `AMD_PRIVATE_COLOR`) and is used by
-gamescope.
-
-## Phase 8: Impact and risk
-
-**Step 8.1**
-Record: Driver-specific and config-specific. Affected users are AMD DCN
-3.0 and newer (RDNA2 and later, including Van Gogh / Steam Deck class
-parts, which are DCN 3.0.x and therefore both have a pipeline and take
-the `ALLOW_MODESET` reset) running userspace that set
-`DRM_CLIENT_CAP_PLANE_COLOR_PIPELINE` and selected a pipeline. Gamescope
-is a known user of these colorops in this kernel.
-
-**Step 8.2**
-Record: Trigger is a successful atomic commit that recreates the DC
-plane without including colorops. On DCN 3.0 and 3.1 that is every
-commit with `DRM_MODE_ATOMIC_ALLOW_MODESET`, which compositors set
-whenever a modeset is permitted. On all DCN 3.x it is also a scale,
-rotate, format, zpos, blend, or overlay change. An unprivileged local
-client that can issue atomic commits on the DRM device can trigger it.
-It is not a timing race.
-
-**Step 8.3**
-Record: Failure mode is silent wrong colors: HDR/P010 loses YUV-to-RGB,
-and shaper, 3D LUT, and regamma drop to bypass, while the ioctl
-succeeds. It stays wrong until a later commit includes the colorops.
-Severity: HIGH for color-managed scanout (persistent visual corruption),
-not a panic or a memory-safety bug.
-
-**Step 8.4**
-Record: Benefit is high for that population: the pipeline survives the
-plane recreates compositors already perform. Risk is low: 13 lines, one
-existing helper, error codes the atomic check already returns, no change
-when `color_pipeline` is NULL (DCN 2.x and cursors). Benefit outweighs
-risk.
-
-## Phase 9: Synthesis
-
-**Step 9.1**
-For: real, silent, persistent color corruption; reachable from normal
-atomic commits; gamescope already depends on this pipeline in 7.3; fix
-is tiny and matches core; reviewed by the color-pipeline author; helper
-and call site both exist here; clean context match; not already fixed.
-
-Against: no crash, CVE, or syzbot report; only clients that opted into
-the color pipeline; no `Tested-by`; no stable nomination on the list.
-Those do not outweigh a successful commit that programs bypass over an
-active HDR pipeline.
-
-Unresolved: no user bug report beyond the author's description and the
-gamescope note in `88f8113ab118`. The mechanism was confirmed in this
-tree's code, so that gap does not decide the verdict.
-
-**Step 9.2**
-1. Obviously correct and tested? PASS. The helper is the same one core
-   uses on modeset; Alex Hung reviewed; behavior follows directly from
-   `drm_atomic_get_colorop_state()` duplicating current state. No
-   separate `Tested-by`.
-2. Fixes a real bug that affects users? PASS. Recreate without colorops
-   programs bypass and returns success. Gamescope uses this pipeline.
-3. Important? PASS. Persistent wrong colors on HDR and color-managed
-   planes, including every `ALLOW_MODESET` commit on DCN 3.0/3.1. Not a
-   panic; it is user-visible display corruption on a path compositors
-   hit routinely.
-4. Small and contained? PASS. +13 lines, one function, one file.
-5. No new features or APIs? PASS. Calls an existing exported helper.
-6. Applies to this tree? PASS. Context matches v7.3.6; dependency is
-   already present.
-
-**Step 9.3**
-Record: No exception category. It is a correctness fix, not a device ID,
-quirk, DT update, build fix, or documentation change.
-
-**Step 9.4**
-Backport to this 7.3.6 tree. The bug is present, the fix is self-
-contained, and leaving it out keeps color-managed AMD planes wrong
-across ordinary atomic updates.
-
-## Verification
-
-- [Phase 1] Parsed subject and body from the candidate. Tags: Reviewed-
-  by Alex Hung, SOB Harry Wentland, Link to message-id
-  `20260825153539.213495-1`. No Fixes, Reported-by, or Cc stable.
-- [Phase 2] Diff is +13 in `dm_update_plane_state()`: call
-  `drm_atomic_add_affected_colorops()` when `color_pipeline` is set,
-  before `dc_create_plane_state()`.
-- [Phase 2] Read `amdgpu_dm_update_plane_color_mgmt()`,
-  `amdgpu_dm_plane_set_colorop_properties()`, and the per-stage helpers.
-  Missing degamma state returns `-EINVAL` and the legacy fallback leaves
-  CTM/shaper/3D LUT/blend bypassed. `fill_plane_color_attributes()`
-  forces `COLOR_SPACE_SRGB` when the plane color-pipeline cap is set.
-- [Phase 2] Read `drm_atomic_add_affected_colorops()` and
-  `drm_atomic_get_colorop_state()`: they duplicate the current colorop
-  state. `amdgpu_dm_atomic_check()` returns the error, including
-  `-EDEADLK`.
-- [Phase 3] `git blame` on the reset site, the DCN &lt; 3.2 check, the
-  3x4 lookup, and the colorop call in
-  `amdgpu_dm_update_plane_color_mgmt()`.
-- [Phase 3] `git log --oneline -20 -- amdgpu_dm.c` and `--grep` for
-  `affected_colorops` / `colorops`: this fix is not in the tree.
-  `6bf7969a145e` is suspend/resume only. `88f8113ab118` only tracks
-  colorop changes.
-- [Phase 3] `git show 6bf7969a145e`: colorop duplication is inside
-  `drm_atomic_helper_duplicate_state()` only.
-- [Phase 4] Fetched `https://lore.kernel.org/amd-
-  gfx/20260825153539.213495-1-harry.wentland@amd.com/t.mbox.gz`. Thread
-  is the patch plus Alex Hung's Reviewed-by on 2026-08-26. No NAK, no
-  v2, no Cc stable. `msgid.link` WebFetch returned 403; the lore mbox
-  succeeded. `b4 dig -c` was not run: the commit is not in this
-  checkout.
-- [Phase 4] Lore stable search for the subject does not list this patch.
-- [Phase 5] `dm_update_plane_state()` callers are the two sites in
-  `amdgpu_dm_atomic_check()` (lines 6312 and 6352). Color pipelines are
-  created for non-cursor planes on DCN &gt;= 3.0. `AMD_PRIVATE_COLOR` is
-  not set by any Makefile.
-- [Phase 6] `git describe HEAD` = `v7.3.6`. Insertion context at lines
-  5931–5935 matches the patch. `drm_atomic_add_affected_colorops` is
-  exported and is not called from `amdgpu_dm.c`.
-- [Phase 8] Failure mode verified in code: successful commit, color
-  stages left in bypass. Severity HIGH for color-managed scanout.
-- UNVERIFIED: No independent user report or `Tested-by` was found. The
-  gamescope connection is from the commit message of `88f8113ab118`,
-  which is in this tree, not from a runtime test here.
+| Phase | Actions and results |
+|---|---|
+| 1 | Read the source commit with `git show -s --format=fuller` and
+compared it with the supplied message. Confirmed the author, intent and
+six trailers. |
+| 2 | Inspected the upstream diff and `--numstat`, then read the
+surrounding local function. Confirmed the hunk behavior, +6/−4 scope and
+mutex placement. |
+| 3 | Blamed both files, inspected the introducing and related commits,
+checked release and `HEAD` ancestry, and ran path-limited file, author
+and subject histories. Compared `7a1807cd11a8` and `406a850b0dd2` with
+`git patch-id --stable`. Both returned
+`e1bac256b768149e2acfbbddef276c7282a01975`. |
+| 4 | Tried `b4 dig` by commit, retried the lookup, and tried revision
+and recipient modes. Direct lore lookups failed. Archive mirrors
+supplied the posted patch, recipient headers, reply count, companion
+patch and later series context. Searches did not verify a stable-list
+disposition. |
+| 5 | Traced the DRM ioctl, permission check, blocking and nonblocking
+commit dispatch, AMD callback, worker registration, poll result and
+workqueue flush. Read DC state ownership and stream retention code, and
+searched sibling cancellation sites. |
+| 6 | Checked the repository root, `HEAD` (`1a0388846138`), release
+description, Makefile and source-file status. Inspected recent file
+history and ran both indexed application checks. The driver files match
+`HEAD`. |
+| 7 | Read the relevant `MAINTAINERS` entries and the latest 20 path-
+limited AMD display commits. |
+| 8 | Read the display Kconfig, feature-mask default, FRL enablement,
+worker filters and retrain branch. Severity and benefit are assessments
+of that verified wait cycle. Runtime frequency, affected-user count and
+hardware reproduction are **unverified**. |
+| 9 | Checked the local stable rules against the upstream diff, testing
+trailer and clean application. I did not build or hardware-test the
+patch locally. |
 
 **YES**
 
- drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-index 3ca3af44cd7f3..efd50296863e6 100644
+index efd50296863e6..9b8702ed56b59 100644
 --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
 +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-@@ -6062,6 +6062,19 @@ static int dm_update_plane_state(struct dc *dc,
- 		if (ret)
- 			goto out;
+@@ -4750,6 +4750,11 @@ static void amdgpu_dm_commit_streams(struct drm_atomic_commit *state,
+ 	dc_exit_ips_for_hw_access(dm->dc);
+ 	WARN_ON(!dc_commit_streams(dm->dc, &params));
  
-+		/*
-+		 * Recreating the plane re-derives its DC color pipeline from the
-+		 * colorop states in this commit. Pull the plane's colorops in so
-+		 * the derivation sees the current pipeline; otherwise every stage
-+		 * silently defaults to bypass (dropping YUV->RGB, shaper, 3D LUT
-+		 * and regamma) when userspace didn't touch color in this commit.
-+		 */
-+		if (new_plane_state->color_pipeline) {
-+			ret = drm_atomic_add_affected_colorops(state, plane);
-+			if (ret)
-+				goto out;
-+		}
++	/* Allow idle optimization when vblank count is 0 for display off */
++	if (dm->active_vblank_irq_count == 0 && amdgpu_dm_is_headless(dm->adev))
++		dc_allow_idle_optimizations(dm->dc, true);
++	mutex_unlock(&dm->dc_lock);
 +
- 		WARN_ON(dm_new_plane_state->dc_state);
+ 	bool frl_stream_found = false;
  
- 		dc_new_plane_state = dc_create_plane_state(dc);
+ 	for (i = 0; i < params.stream_count; i++) {
+@@ -4760,6 +4765,7 @@ static void amdgpu_dm_commit_streams(struct drm_atomic_commit *state,
+ 			break;
+ 		}
+ 	}
++
+ 	if (frl_stream_found) {
+ 		if (queue_delayed_work(dm->hdmi_frl_status_polling_wq,
+ 				       &dm->hdmi_frl_status_polling_work,
+@@ -4769,10 +4775,6 @@ static void amdgpu_dm_commit_streams(struct drm_atomic_commit *state,
+ 		if (cancel_delayed_work_sync(&dm->hdmi_frl_status_polling_work))
+ 			drm_dbg_kms(dev, "200ms frl status polling stops ...\n");
+ 	}
+-	/* Allow idle optimization when vblank count is 0 for display off */
+-	if ((dm->active_vblank_irq_count == 0) && amdgpu_dm_is_headless(dm->adev))
+-		dc_allow_idle_optimizations(dm->dc, true);
+-	mutex_unlock(&dm->dc_lock);
+ 
+ 	for_each_new_crtc_in_state(state, crtc, new_crtc_state, i) {
+ 		struct amdgpu_crtc *acrtc = to_amdgpu_crtc(crtc);
 -- 
 2.53.0
 
