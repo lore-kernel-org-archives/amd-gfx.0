@@ -2,52 +2,52 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E89A5607778D
-	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:19:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEC016099C2B
+	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:20:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bkcI8Tnf
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YGaseDdb
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 85DF410F821;
-	Mon, 21 Dec 2026 17:19:24 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6AD4A10F826;
+	Mon, 21 Dec 2026 17:20:18 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3034D10F81B;
- Mon, 21 Dec 2026 17:19:18 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2C8C610F826;
+ Mon, 21 Dec 2026 17:20:13 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 1746F43344;
- Mon, 21 Dec 2026 17:19:18 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BCB81F00AE7;
- Mon, 21 Dec 2026 17:19:16 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 137D240EAD;
+ Mon, 21 Dec 2026 17:20:13 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC4821F008B4;
+ Mon, 21 Dec 2026 17:20:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797873558;
- bh=4EAJycTmvi3clSLVZrCwxKrD0KF4g58fMKtaL8ImjeQ=;
+ s=k20260515; t=1797873613;
+ bh=DbqpSVVwS9gqADPY4wE72yKKghM1h0ToHgEq6z/mIzk=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=bkcI8Tnft+L+txXSVNuNknWALjQCDuPlhMnDekoaE4zc/n3GroV0YqbrhRHmKNhmV
- MBp5/llYUwh0ZVLoMlIs5hFTkPKrGqkLTKdOibus4ueBfNdd0ypsCrvnL/utJSbxTO
- bBCaw0ofknz6l8RIJVWC8wj2fS5tAbC5biF8+bwLLR3CdVrAnU9jrE6uIbw/mhJDJq
- PeoL9r+1gUhMiyXfn/q86lVELeyBmmQCl3GoHFpYbAxL+kIugps0uWxFNEAeghkKEM
- pkBejPyQxpulN0AqHQBaWlKCw9sVimNDJxF4JO/pvH9CXuFf2ctzdShSsD5SdquF05
- Cp/26Uggvmm3A==
+ b=YGaseDdb3otSg8ksUAEjXOo337URolzOc+YtQHxgoaNze2UgYaOCGDI4eO8XFfLKe
+ LUAgNeKaxbxdmOsyOdUwy1wAhoI7gQjkHwDEsQGYNA4jq7gXQHcmPow8VAdV1zEY0x
+ /SvzbT9Boen7lDiOR1A2ssV0PgW9ZvZF4Ec3Lse3CvCDskJIAYQzZVI4xLg9xoPJkS
+ ICzldkS6diqAOZcapi2bynnMh6Q2ZKprZHtW961dzOpQxXS3QJNdql49NG2pNqWoAt
+ vD8bu2vrmiM06Cn6MF+tWi3sdxY89tnbzaTBXxTwuTYdDo6gjzi4kFCwbA+DIWz6hR
+ FtjQSkst6EZdg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Tao Zhou <tao.zhou1@amd.com>, Hawking Zhang <Hawking.Zhang@amd.com>,
+Cc: =?UTF-8?q?Timur=20Krist=C3=B3f?= <timur.kristof@gmail.com>,
  Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
  christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
  daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amd/ras: do not fail hw_init on ras eeprom
- errors
-Date: Mon, 21 Dec 2026 11:51:49 -0500
-Message-ID: <20261221171316.1184659-194-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amdgpu/vm: Use init PTE flags in
+ amdgpu_vm_handle_fault()
+Date: Mon, 21 Dec 2026 11:52:20 -0500
+Message-ID: <20261221171316.1184659-225-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -66,471 +66,347 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Tao Zhou <tao.zhou1@amd.com>
+From: Timur Kristóf <timur.kristof@gmail.com>
 
-[ Upstream commit e2bffeb34dd0ad6b361d7334d3073836860d07de ]
+[ Upstream commit c00116825f2bfd7a7751549f3589c430ee37653e ]
 
-Even if eeprom is not functional, other RAS functions can
-still work, no need to block the whole driver initialization.
+PTE_IS_PTE seems necessary for handling retry faults on GFX12.
 
-Previously-retired bad pages are no longer loaded when
-ras_core_eeprom_recovery() fails, so the GPU keeps using known-bad
-memory;
-New bad pages cannot be persisted as well.
+For reference see:
+amdgpu_vm_pte_update_flags() that explains the problem
+svm_range_get_pte_flags() that uses the flag on GFX12
 
-Signed-off-by: Tao Zhou <tao.zhou1@amd.com>
-Reviewed-by: Hawking Zhang <Hawking.Zhang@amd.com>
+Signed-off-by: Timur Kristóf <timur.kristof@gmail.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The EEPROM failure path in this 7.3.6 tree still aborts all of RAS
-hardware init. That takes the GPU down on parts that use unified RAS,
-and the change is the same non-fatal policy the older RAS path already
-uses.
+This commit should be backported to the checked-out tree, v7.3.6. It
+corrects GFX12 leaf PTEs written by the existing VM fault handler, and
+on every other ASIC it leaves the PTE flags unchanged.
 
-## PHASE 1: COMMIT MESSAGE FORENSICS
+## Phase 1: Commit message forensics
 
-**Step 1.1**
-Record: [drm/amd/ras] [do not fail] [keep RAS `hw_init` going when
-EEPROM init, bad-page recovery, or storage-status check fails]
+**Step 1.1.** Record: [drm/amdgpu/vm] [Use] [init PTE flags in
+`amdgpu_vm_handle_fault()`]. The verb is not "fix", but the body
+describes a missing hardware PTE bit.
 
-**Step 1.2**
-Tags present:
-- Signed-off-by: Tao Zhou <tao.zhou1@amd.com> (author)
-- Reviewed-by: Hawking Zhang <Hawking.Zhang@amd.com>
-- Signed-off-by: Alex Deucher <alexander.deucher@amd.com> (amdgpu
-  maintainer in `MAINTAINERS`)
+**Step 1.2.** Record: tags present are only `Signed-off-by: Timur
+Kristóf <timur.kristof@gmail.com>` and `Signed-off-by: Alex Deucher
+<alexander.deucher@amd.com>`. No `Fixes:`, `Reported-by:`, `Tested-by:`,
+`Reviewed-by:`, `Link:`, or `Cc: stable`. Absence of those tags is
+expected for this review and is not a negative signal.
 
-No `Fixes:`, no `Reported-by:`, no `Tested-by:`, no `Cc: stable`, no
-`Link:`. Absence of `Fixes:` / `Cc: stable` is expected for this review.
+**Step 1.3.** Record: On GFX12, retry-fault handling needs
+`AMDGPU_PTE_IS_PTE` (bit 63). The message points at
+`amdgpu_vm_pte_update_flags()`, which already documents that cleared
+leaf PTEs must carry `init_pte_flags`, and at
+`svm_range_get_pte_flags()`, which sets the bit for every GC version `>=
+12.0.0`. No stack trace, reproducer, or version range is given. The
+failure mode is implied: a fault PTE that the hardware does not treat as
+a leaf PTE.
 
-**Step 1.3**
-Record: EEPROM not working should not block the rest of RAS init.
-Symptom today: `ras_core_hw_init()` returns the EEPROM error, so the RAS
-IP block fails and `amdgpu_device_init()` bails out at phase 2. The
-message also states the leftover limitation: if
-`ras_core_eeprom_recovery()` fails, previously retired pages are not
-loaded (GPU can keep using known-bad memory) and new bad pages are not
-persisted. No kernel version range is named. Root cause as written:
-EEPROM failure is treated as fatal for the whole RAS init even though
-the other RAS blocks already came up.
+**Step 1.4.** Record: This is a bug fix written as a flag correction. It
+does not add a feature or an API. The same change was first posted
+inside "Implement retry faults on Navi 4" and later reduced to this hunk
+after review.
 
-**Step 1.4**
-Record: This is a direct bug fix, not a disguised cleanup. It changes
-fatal error handling to warnings and continues init.
+## Phase 2: Diff analysis
 
-## PHASE 2: DIFF ANALYSIS
+**Step 2.1.** Record: `drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c` only. One
+functional change in `amdgpu_vm_handle_fault()` plus a whitespace
+rewrap. Scope is a single-function, single-file fix.
 
-**Step 2.1**
-Record: One file, `drivers/gpu/drm/amd/ras/core/core.c`, function
-`ras_core_hw_init()` only. About +35/−16 lines. Single-function error-
-path change.
+**Step 2.2.** Record: Before, the fault PTE was built as
+`AMDGPU_PTE_VALID | AMDGPU_PTE_SNOOPED | AMDGPU_PTE_SYSTEM`. After, that
+value is ORed with `adev->gmc.init_pte_flags`. The compute branch still
+overwrites `flags` with `AMDGPU_VM_NORETRY_FLAGS`, so compute fault
+handling is unchanged. The dummy-page path (`amdgpu_vm_fault_stop ==
+AMDGPU_VM_FAULT_STOP_NEVER`, the default, because the module parameter
+is 0) and the silent-retry path keep the new bits.
 
-**Step 2.2**
-Before: `ras_fw_eeprom_hw_init()` / `ras_eeprom_hw_init()`,
-`ras_core_eeprom_recovery()`, and `ras_*_eeprom_check_storage_status()`
-any non-zero return jumps to `init_err6` / `init_err7`, tears down
-PSP/ACA/MP1/NBIO/UMC/GFX (and EEPROM only if init had succeeded), and
-fails the caller.
+**Step 2.3.** Record: Hardware PTE correctness. `AMDGPU_PTE_IS_PTE` is
+`(1ULL << 63)`. In this tree `adev->gmc.init_pte_flags` is set to that
+bit only for GC 12.1.0 (`gmc_v12_0_early_init()`).
+`amdgpu_vm_pte_update_flags()` ORs `init_pte_flags` only for invalid
+leaf PTEs (`!(flags & AMDGPU_PTE_VALID)`). The non-compute fault paths
+set `AMDGPU_PTE_VALID` first, so they skip that workaround and program a
+leaf entry the GFX12 walker does not recognize as a PTE. GART and SVM
+already set the bit on GFX12.
 
-After: those three failures are logged (`RAS_DEV_WARN` for init and
-storage-status, `RAS_DEV_ERR` for recovery) and execution falls through
-to `ras_process_init()`. `is_initialized` is set and the function
-returns 0 if the process thread starts. EEPROM `hw_fini` still runs on
-the `ras_process_init()` failure path and from `ras_core_hw_fini()`.
+**Step 2.4.** Record: The change matches PTE encoding already used
+elsewhere in this tree. `init_pte_flags` is 0 unless GC 12.1.0 set it,
+because `adev` comes from `devm_drm_dev_alloc()` → `kzalloc()`. Pre-
+GFX12.1 behavior does not change. Regression risk is low: the compute
+overwrite is preserved, and bit 63 on a valid leaf PTE is the normal
+GFX12 encoding.
 
-**Step 2.3**
-Record: Logic / init-failure policy. EEPROM is no longer fatal. It is
-not a leak, race, UAF, or bounds fix. The in-code note argues that
-skipping `hw_fini` is safe when init failed before `ras_tbl_mutex`
-exists: the non-firmware append path returns `-EINVAL` while
-`ras_max_record_count` is 0 and never locks; the firmware path is
-claimed not to append if the MP1 EEPROM callback is missing.
+## Phase 3: Git history
 
-**Step 2.4**
-Record: The control flow is small and matches the long-standing non-
-unified RAS policy in this tree (`amdgpu_ras_init_badpage_info()` sets
-`is_eeprom_valid = !ret` and returns 0 if load fails). Regression risk
-is limited:
+**Step 3.1.** Record: The flag assignment blamed to `ec671737f8edfb`
+("drm/amdgpu: add graceful VM fault handling", Christian König, December
+2018). `init_pte_flags` was introduced by `db29ddf6505f3e` (Mukul Joshi,
+April 2025) and is set for GC 12.1.0 only. The in-tree explanation of
+why invalid leaves need that bit is `9d47b2c36b9a6c` (Siwei He, April
+2026): without `AMDGPU_PTE_IS_PTE`, GFX12 PTEs fault as no-retry and
+bypass the SVM/XNACK handler.
 
-- On the real “EEPROM I/O failed” path, `__check_ras_table_status()` /
-  `__check_ras_fw_table_status()` call `mutex_init()` before the read or
-  SMU message, so a later `mutex_destroy()` in `hw_fini` is valid.
-- Non-firmware `ras_eeprom_append()` returns `-EINVAL` before
-  `mutex_lock()` when `ras_max_record_count` is still 0.
-- `ras_fw_eeprom_append()` does **not** check `sys_func` before
-  `mutex_lock()`, so the comment overstates that guard. On this tree
-  that early `-EINVAL` is not the hardware-failure path:
-  `ras_mp1_hw_init()` already failed if `sys_func` is NULL, and
-  `mp1_v13_0` sets `.mp1_send_eeprom_msg`.
-- Known tradeoff, same as the legacy path: retired pages are not
-  reserved and new ones are not stored if EEPROM is dead. That is why
-  the GPU is allowed to come up.
+**Step 3.2.** Record: No `Fixes:` tag. Not applicable.
 
-## PHASE 3: GIT HISTORY
+**Step 3.3.** Record: Recent `amdgpu_vm.c` history is unrelated VM-
+reset, fence, and debugfs work. This hunk is not already present. It is
+standalone relative to this tree: it does not change the function
+signature and does not depend on the fence argument from the earlier
+series revision.
 
-**Step 3.1**
-Record: `git blame -L 400,480 drivers/gpu/drm/amd/ras/core/core.c` shows
-the fatal `goto init_err6` from `13c91b5b4378b` (`drm/amd/ras: Add
-rascore unified interface function`, committer date 2025-10-13).
-Firmware EEPROM init/status were added by `89b814a34a954` and
-`e82f9aac39885` (Gangliang Xie, Dec 2025 author dates, committed
-2026-03-04). `git merge-base --is-ancestor 13c91b5b4378b HEAD` is true.
-`git describe` on that commit is `amd-drm-
-fixes-6.18-2025-10-16-20-g13c91b5b4378b`. The bug is in this tree.
+**Step 3.4.** Record: Timur Kristóf wrote the patch while enabling Navi
+4 retry faults. Alex Deucher, the amdgpu maintainer, signed off and
+included it in the drm-next-7.4 pull. It is not a maintainer-authored
+patch.
 
-**Step 3.2**
-Record: No `Fixes:` tag. Not applicable.
+**Step 3.5.** Record: The symbol `adev->gmc.init_pte_flags` exists here.
+A companion commit in that same 7.4 pull, "drm/amdgpu/gmc12: Use
+AMDGPU_PTE_IS_PTE flag for init_pte_flags on GFX12.0", is not in v7.3.6.
+Without it, GFX12.0 (Navi 4) still has `init_pte_flags == 0`, so this
+patch does not change Navi 4. It does change GC 12.1.0, where the field
+is already `AMDGPU_PTE_IS_PTE`. The patch applies and behaves correctly
+with the code that is here.
 
-**Step 3.3**
-Record: Recent history on `drivers/gpu/drm/amd/ras/` is active (EEPROM
-format, bad-page count, PMFW EEPROM). `git log --grep="do not fail
-hw_init on ras eeprom" -- drivers/gpu/drm/amd/ras/` is empty. The
-candidate is not in this checkout. It is one commit, not a numbered
-series. Later mainline (v7.4-rc3) kept the same non-fatal policy after
-an EEPROM-manager refactor; that refactor is not in 7.3.6 and is not a
-prerequisite. This diff matches the pre-refactor function that is in
-this tree.
+## Phase 4: Mailing list
 
-**Step 3.4**
-Record: Tao Zhou has a long series of amdgpu RAS commits in this tree
-(bad-page format, UMC, RMA). Hawking Zhang reviewed it. Alex Deucher is
-the listed amdgpu maintainer and signed it off.
+**Step 4.1.** Record: The commit is not in this tree, so `b4 dig` had no
+hash to resolve. The thread is on amd-gfx. First submission was `[PATCH
+6/7]` of "Implement retry faults on Navi 4" (29 May 2026), which also
+added `AMDGPU_PTE_NOALLOC`. A later revision (`[PATCH 10/14]`, July
+2026) used the commit text that landed. Christian König objected to
+setting raw PTE bits and to `NOALLOC` on the dummy page, and asked for
+`amdgpu_gmc_get_vm_pte()`. Timur pointed out that
+`gmc_v12_0_get_vm_pte()` does not set `PTE_IS_PTE` except for PRT, so
+that callback would not fix the fault. The merged patch drops `NOALLOC`
+and keeps `init_pte_flags`. Tvrtko Ursulin asked for an AMD review; Alex
+Deucher merged it in the 10 Sep 2026 drm-next-7.4 pull. No NAK of the
+`init_pte_flags` hunk survived into the merged commit. No stable
+nomination was found.
 
-**Step 3.5**
-Record: No referenced prerequisite commit. The functions the diff calls
-(`ras_fw_eeprom_hw_init`, `ras_eeprom_hw_init`,
-`ras_core_eeprom_recovery`, `ras_*_check_storage_status`,
-`ras_process_init`) all exist here. Standalone for this tree.
+**Step 4.2.** Record: Recipients included the amd-gfx list. Christian
+König (VM maintainer) reviewed the approach. Alex Deucher pulled the
+reduced patch.
 
-## PHASE 4: MAILING LIST AND EXTERNAL RESEARCH
+**Step 4.3.** Record: No bugzilla, syzbot, or `Reported-by` report. The
+author found it while making retry-fault mitigation work: without the
+right PTE flags the VM update does not resolve the fault. That is author
+testing, not a multi-user report.
 
-**Step 4.1**
-Record: No commit SHA is in the tree, so `b4 dig -c` could not be used.
-Lore search `https://lore.kernel.org/amd-
-gfx/?q=do+not+fail+hw_init+on+ras+eeprom` did not return a standalone
-patch thread. The subject does appear in Alex Deucher’s `[pull] amdgpu,
-amdkfd, drm, UAPI drm-next-7.4` (2026-09-10, lore
-`20260910213040.826425-1-alexander.deucher@amd.com`) as `Tao Zhou:
-drm/amd/ras: do not fail hw_init on ras eeprom errors`. amd-gfx subject
-indexes for July–September 2026 have no separate posting of that
-subject. No NAK found. No series revisions found.
+**Step 4.4.** Record: The surrounding series enables retry CAM, soft-IH
+sizing, and GFX12.0 `init_pte_flags`. This hunk does not depend on those
+to compile. The GFX12.0 flag assignment is what would make the same one-
+line change take effect on Navi 4; it is a separate commit and is absent
+here.
 
-**Step 4.2**
-Record: Public To/Cc list for a standalone submission was not found. The
-commit itself carries Reviewed-by Hawking Zhang and Signed-off-by Alex
-Deucher, who is the MAINTAINERS entry for `drivers/gpu/drm/amd/`.
+**Step 4.5.** Record: No stable-list discussion found for this subject.
 
-**Step 4.3**
-Record: No `Reported-by:` or `Link:` bug URL. The failure mode is
-visible in code: any EEPROM error becomes `amdgpu_ras_mgr_hw_init()`
-failure, then `amdgpu_device_ip_hw_init_phase2()` failure, then `goto
-init_failed` in `amdgpu_device_init()`.
+## Phase 5: Code semantics
 
-**Step 4.4**
-Record: In the 7.4 pull this commit sits next to a later EEPROM-manager
-rewrite (`ras_eeprom_mgr.c`). That rewrite is not required to apply this
-patch. v7.4-rc3’s `ras_core_hw_init()` still warns `"RAS EEPROM init
-failed (%d), bad page persistence disabled"` and continues, so the
-policy was not reverted.
+**Step 5.1.** Record: Only `amdgpu_vm_handle_fault()` is modified.
 
-**Step 4.5**
-Record:
-`https://lore.kernel.org/stable/?q=do+not+fail+hw_init+on+ras+eeprom`
-did not show a discussion of this patch (hits were unrelated stable
-release mail). No recorded reason it was rejected for stable.
+**Step 5.2.** Record: Callers are `amdgpu_gmc_handle_retry_fault()`
+(from `gmc_v9_0`, `gmc_v10_0`, `gmc_v11_0`, and `gmc_v12_0` interrupt
+handlers) and `gmc_v12_1_process_interrupt()` directly. Context is the
+VM-fault IRQ, bottom half after delegation off the primary IH ring.
+Reachable whenever the hardware raises a retry fault.
 
-## PHASE 5: CODE SEMANTIC ANALYSIS
+**Step 5.3.** Record: The function locks the VM by PASID, and for
+compute contexts calls `svm_range_restore_pages()` first. It then calls
+`amdgpu_vm_update_range()` → `amdgpu_vm_ptes_update()` →
+`amdgpu_vm_pte_update_flags()`. Flags are passed through. Because the
+non-compute flags include `AMDGPU_PTE_VALID`,
+`amdgpu_vm_pte_update_flags()` will not add `init_pte_flags` itself. The
+new OR is what gets the bit into the PTE written to the GPU.
 
-**Step 5.1**
-Record: Modified function: `ras_core_hw_init()`.
+**Step 5.4.** Record: A userspace GPU client that takes a VM fault on a
+non-compute VM reaches this path. Compute VMs
+(`amdgpu_vm_make_compute()` sets `is_compute_context`) still replace the
+flags, and the invalid-PTE workaround already ORs `init_pte_flags` for
+them. Default `amdgpu_vm_fault_stop` is 0
+(`AMDGPU_VM_FAULT_STOP_NEVER`), so the common non-compute outcome is a
+dummy-page PTE. Retry is off by default for `gc_ver >= 10.1.0`, except
+GC 12.1.0 rev B0, where `amdgpu_gmc_noretry_set()` turns retry on. On
+that hardware the path runs without a module parameter.
 
-**Step 5.2**
-Record: Only caller is `amdgpu_ras_mgr_hw_init()` in
-`drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_mgr.c` (bare-metal / PF
-path). SR-IOV VFs call `amdgpu_virt_ras_hw_init()` instead.
-`amdgpu_ras_mgr_hw_init()` runs from IP-block `hw_init` during device
-init (`amdgpu_device_ip_hw_init_phase2`) and again from
-`amdgpu_ras_mgr_resume_after_reset()` if RAS is not already ready. Not
-an interrupt handler. It is the GPU probe path when unified RAS is on.
+**Step 5.5.** Record: The same missing bit was already fixed for invalid
+leaf clears by `9d47b2c36b9a6c`, and SVM sets it for all GFX12 in
+`svm_range_get_pte_flags()`. The fault handler was the remaining valid-
+PTE writer that skipped it.
 
-**Step 5.3**
-Record: Callees on this path: `ras_psp/aca/mp1/nbio/umc/gfx_hw_init`,
-`ras_fw_init_feature_flags`, `ras_fw_eeprom_hw_init` or
-`ras_eeprom_hw_init`, `ras_core_eeprom_recovery` →
-`ras_umc_load_bad_pages`, storage-status check, `ras_process_init`
-(kthread). Fini path destroys the EEPROM mutex and tears down the same
-blocks.
+## Phase 6: This tree
 
-**Step 5.4**
-Record: Reachable from device init, not from an unprivileged syscall
-directly. Trigger is loading amdgpu on a GPU with unified RAS enabled
-and a failing EEPROM or bad-page reload. Unified RAS is turned on in
-`amdgpu_ras_mgr_sw_init()` for MP0 `13.0.6`, `13.0.12`, and `13.0.14`
-(the comment in that function says it is disabled otherwise). Those
-parts use the multi-AID/XCD RAS config.
+**Step 6.1.** Record: Local tree is v7.3.6 (`git describe HEAD`,
+Makefile `VERSION = 7`, `PATCHLEVEL = 3`, `SUBLEVEL = 6`).
+`amdgpu_vm_handle_fault()` still uses the 2018 flag expression at lines
+3061–3062. The bug is present. GC 12.1 support, `init_pte_flags`, and
+the fault IRQ path are all in this tree.
 
-**Step 5.5**
-Record: The legacy path in `amdgpu_ras_init_badpage_info()` already
-treats EEPROM init failure and `amdgpu_ras_load_bad_pages()` failure as
-non-fatal (`is_eeprom_valid = false`, `return 0`). Device-init comments
-say only a bad-GPU case should stop amdgpu init. The unified path is the
-one that still fails the whole driver. A June 2025 amdgpu patch reviewed
-by Tao Zhou did the same for the old injector path: keep RAS running
-when EEPROM init failed, and do not save new pages.
+**Step 6.2.** Record: The pre-change context matches the patch. Expected
+to apply cleanly.
 
-## PHASE 6: THIS TREE
+**Step 6.3.** Record: No other commit in this file changes these flags.
+`git log --oneline -20 -- drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c` shows
+no equivalent fix.
 
-**Step 6.1**
-Record: Local tree is `v7.3.6` (`Makefile` `VERSION=7 PATCHLEVEL=3
-SUBLEVEL=6`, `git describe HEAD` = `v7.3.6`). `ras_core_hw_init()` still
-has the fatal gotos at lines 434–449 of
-`drivers/gpu/drm/amd/ras/core/core.c`. The bug is present. The fix is
-not.
+## Phase 7: Subsystem
 
-**Step 6.2**
-Record: The “before” side of the diff matches this file, including the
-`ras_fw_eeprom_*` vs `ras_eeprom_*` split and `init_err6` / `init_err7`.
-Expected to apply cleanly. The v7.4 EEPROM-manager rewrite is not in
-this tree and must not be pulled in with it.
+**Step 7.1.** Record: DRM amdgpu VM subsystem. Criticality is IMPORTANT:
+it affects AMD GPU users, not every kernel user. GFX12.1 is the chip
+where this tree's `init_pte_flags` is non-zero.
 
-**Step 6.3**
-Record: `git log --grep` on `drivers/gpu/drm/amd/ras/` found no
-equivalent “do not fail hw_init” change. No alternate fix is already
-applied.
+**Step 7.2.** Record: `amdgpu_vm.c` is actively changing in this tree
+(VM reset, fences, debugfs). The fault-handler flag line itself has been
+stable since 2018; the GFX12 requirement arrived with `init_pte_flags`
+in 2025 and the April 2026 leaf-PTE fix.
 
-## PHASE 7: SUBSYSTEM
+## Phase 8: Impact and risk
 
-**Step 7.1**
-Record: DRM amdgpu RAS, driver-specific but on the GPU init path for the
-MP0 versions above. Criticality: IMPORTANT for those GPUs (init failure
-means no device), not core-kernel.
+**Step 8.1.** Record: Driver-specific and ASIC-specific. Behavior
+changes only when `init_pte_flags` is non-zero, which in this tree is GC
+12.1.0, and only for non-compute VMs. GFX12.0 and older GPUs keep
+identical flags because the field stays 0.
 
-**Step 7.2**
-Record: `drivers/gpu/drm/amd/ras/` is actively changing in this tree
-(EEPROM, UMC, bad pages). The fatal behavior has been there since the
-unified RAS core was added, not from a one-off last-week patch.
+**Step 8.2.** Record: Trigger is a retry VM fault on a non-compute VM.
+On GC 12.1.0 B0 that is the default (`noretry_default = false`). Other
+GFX10+ parts need `amdgpu.noretry=0`, and on those parts this patch is a
+no-op until `init_pte_flags` is populated. An unprivileged GPU client
+can cause the fault; it cannot escalate privilege. The outcome is a bad
+GPU page-table entry, not a kernel memory-safety bug.
 
-## PHASE 8: IMPACT AND RISK
+**Step 8.3.** Record: The hardware does not treat the fault PTE as a
+leaf PTE, so the dummy-page redirect or silent retry does not resolve
+the fault. That matches the author's report that the update never
+resolves the fault, and Siwei He's description of GFX12 entries faulting
+as no-retry. User-visible result is a stuck GPU client or a fault storm,
+not a kernel oops. Severity HIGH for the affected GPU, not a host panic.
 
-**Step 8.1**
-Record: Users of amdgpu with unified RAS (MP0 13.0.6 / 13.0.12 /
-13.0.14). Other GPUs return before creating the RAS core
-(`uniras_enabled` stays false).
+**Step 8.4.** Record: Benefit is real on GC 12.1, where retry faults are
+already handled and, on B0, enabled by default. Risk is very low: one OR
+of a value that is already the documented GFX12 leaf bit, zero
+everywhere else, compute path unchanged. Navi 4 is not fixed by this
+commit alone; that does not make the GC 12.1 fix unsafe.
 
-**Step 8.2**
-Record: Trigger is EEPROM init, bad-page reload, or storage-status
-failure during RAS `hw_init` (probe, and re-init after reset if RAS was
-not left ready). Not a userspace-triggerable security bug. Common enough
-on datacenter GPUs with a bad or busy RAS EEPROM that the driver already
-special-cases it on the legacy path.
+## Phase 9: Synthesis
 
-**Step 8.3**
-Record: Today the failure mode is device init failure (`hw_init of IP
-block <ras> failed` → `init_failed`). Severity HIGH: the GPU does not
-come up. After the fix, the GPU comes up without bad-page persistence.
-That can leave known-bad pages in use; the commit states that, and the
-legacy path already accepts it rather than failing probe.
-`ras_fw_eeprom_check_storage_status()` already always returns 0, so the
-storage-status `goto` only bites the non-firmware path (I/O or
-checksum), which is not the RMA-threshold halt (`is_rma = true`, return
-0).
+**Step 9.1.** For: the missing bit is a real GFX12 PTE programming bug
+on a live IRQ path; the same bit is already required by code in this
+tree; the patch is two lines and a no-op when `init_pte_flags` is 0; the
+maintainer merged it after the objected `NOALLOC` hunk was removed.
+Against: no external bug report; Christian König wanted the flags to go
+through `amdgpu_gmc_get_vm_pte()` (that callback does not set
+`PTE_IS_PTE` on GFX12, which is why the direct OR was kept); GFX12.0
+still needs the separate `init_pte_flags` assignment, which is not in
+v7.3.6; compute VMs do not observe the change. Unresolved: no public
+reproducer beyond the author's Navi 4 bring-up, and no count of how
+often GC 12.1 non-compute VMs fault.
 
-**Step 8.4**
-Record: Benefit is high for the affected GPUs (probe no longer dies on
-EEPROM). Risk is low: one function, maintainer sign-off, same policy as
-`amdgpu_ras_init_badpage_info()`, realistic failure paths initialize the
-mutex before returning an error. Benefit outweighs risk.
+**Step 9.2.** Stable rules:
+1. Obviously correct and tested? PASS. It copies an existing per-ASIC
+   init flag onto the one PTE writer that skipped it. Author-tested;
+   maintainer merged the reduced form.
+2. Fixes a real bug that affects users? PASS. GC 12.1 fault PTEs lack
+   the bit the hardware needs. The path runs in this tree.
+3. Important? PASS. Unresolved GPU VM faults hang the client or flood
+   the fault handler. Not a host panic, but that is the failure this
+   function exists to prevent.
+4. Small and contained? PASS. One function, one flag OR.
+5. No new features or APIs? PASS. No new ioctl, parameter, or hardware
+   enablement in this diff.
+6. Applies to this tree? PASS. The surrounding function matches the
+   patch context, and `init_pte_flags` already exists.
 
-## PHASE 9: SYNTHESIS
+**Step 9.3.** Record: Not a device ID, quirk table, DT, build, or
+documentation exception. It qualifies as a normal bug fix.
 
-**Step 9.1**
+**Step 9.4.** Backport it. v7.3.6 already services GFX12.1 retry faults
+and, on B0, enables them by default. Those non-compute fault PTEs are
+written without `AMDGPU_PTE_IS_PTE`, so the hardware does not accept
+them as leaf entries and the fault is not resolved. The patch adds only
+the per-ASIC init flags the rest of the driver already uses, and it does
+not change any ASIC where those flags are zero.
 
-For:
-- Real init failure: EEPROM errors fail the RAS IP block and then the
-  whole amdgpu device.
-- Same non-fatal policy already shipped in the legacy RAS EEPROM path in
-  this tree.
-- Small, one function, matches this file, no new API.
-- Reviewed by Hawking Zhang, signed off by Alex Deucher, included in the
-  drm-next-7.4 pull, and still present in v7.4-rc3 after a later
-  refactor.
-- Code the patch touches is in 7.3.6 and the bug was introduced with
-  unified RAS, which is already enabled here for MP0 13.0.6/12/14.
+## Verification
 
-Against:
-- No separate bug report or stable nomination was found.
-- If recovery fails, retired pages are not loaded. That is intentional
-  and already how the old path behaves.
-- The comment about `ras_fw_eeprom_append()` is stronger than the code:
-  that function locks `ras_tbl_mutex` unconditionally. On this tree the
-  NULL-callback case does not get there, because MP1 init would already
-  have failed and the v13 ops provide `mp1_send_eeprom_msg`.
-
-Unresolved: no public review thread beyond the pull listing; no user
-crash report tied to this subject.
-
-**Step 9.2**
-1. Obviously correct and tested? PASS — control flow is local and
-   matches existing amdgpu policy; reviewed and kept in 7.4. The
-   firmware-append comment is slightly wrong, but the reachable EEPROM
-   failure path still initializes the mutex first.
-2. Fixes a real bug that affects users? PASS — RAS `hw_init` failure
-   fails GPU init on unified-RAS parts.
-3. Important? PASS — device init failure, HIGH, not a cosmetic warning.
-4. Small and contained? PASS — one function in one file.
-5. No new features or APIs? PASS.
-6. Applies to this tree? PASS — the pre-change source matches
-   `ras_core_hw_init()` in v7.3.6.
-
-**Step 9.3**
-Record: Not a device-ID, quirk, DT, build, or docs exception. It
-qualifies as a normal bug fix.
-
-**Step 9.4**
-Backport to this 7.3.6 tree. EEPROM failure should not take the GPU
-down, and this patch is the contained version of a policy this driver
-already uses.
-
-Verification:
-- [Phase 1] Parsed subject and tags from the given message: author Tao
-  Zhou, Reviewed-by Hawking Zhang, SOB Alex Deucher; no Fixes/Reported-
-  by/Cc/Link
-- [Phase 2] Read `ras_core_hw_init()` at lines 395–477; diff matches the
-  fatal gotos still in the file
-- [Phase 2] Read `ras_eeprom_hw_init()` / `__check_ras_table_status()`:
-  `mutex_init` at eeprom.c:1125 happens before the EEPROM read;
-  `ras_eeprom_append()` returns `-EINVAL` before `mutex_lock` when
-  `ras_max_record_count` is 0
-- [Phase 2] Read `ras_fw_eeprom_hw_init()` /
-  `__check_ras_fw_table_status()`: early `-EINVAL` if
-  `mp1_send_eeprom_msg` is missing is before `mutex_init`; SMU failures
-  return after `mutex_init` at eeprom_fw.c:381
-- [Phase 2] Read `ras_fw_eeprom_append()` lines 226–262: it
-  `mutex_lock`s with no `sys_func` check (comment is overstated)
-- [Phase 2] `mutex_destroy`: empty inline unless `CONFIG_DEBUG_MUTEXES`;
-  debug version only warns if the mutex is locked
-  (`kernel/locking/mutex-debug.c`)
-- [Phase 3] `git blame -L 400,480`: fatal path from `13c91b5b4378b`; fw
-  hooks from `89b814a34a954` and `e82f9aac39885`
-- [Phase 3] `git merge-base --is-ancestor 13c91b5b4378b HEAD` succeeded;
-  `git describe` on it is `amd-drm-
-  fixes-6.18-2025-10-16-20-g13c91b5b4378b`
-- [Phase 3] `git log --grep="do not fail hw_init on ras eeprom" --
-  drivers/gpu/drm/amd/ras/` returned nothing
-- [Phase 3] `git log --author="Tao Zhou" -- drivers/gpu/drm/amd/ras/`
-  shows prior RAS fixes by the same author
-- [Phase 4] Lore amd-gfx search found the subject only inside the
-  2026-09-10 drm-next-7.4 pull
-  (`20260910213040.826425-1-alexander.deucher@amd.com`), not a
-  standalone review thread
-- [Phase 4] amd-gfx subject indexes for 2026-07, 2026-08, 2026-09: no
-  separate posting
-- [Phase 4] stable lore search: no discussion of this patch
-- [Phase 4] v7.4-rc3 `core.c` (public mirror) still continues after
-  `"RAS EEPROM init failed (%d), bad page persistence disabled"`
-- [Phase 5] `ras_core_hw_init` caller: `amdgpu_ras_mgr_hw_init()` only;
-  phase2 at `amdgpu_device.c:2475` does `goto init_failed` on any IP
-  `hw_init` error
-- [Phase 5] `uniras_enabled = true` only for MP0 `IP_VERSION(13, 0,
-  6/12/14)` in `amdgpu_ras_mgr_sw_init()`
-- [Phase 5] Legacy `amdgpu_ras_init_badpage_info()` returns 0 when
-  EEPROM init or bad-page load fails
-- [Phase 5] `.mp1_send_eeprom_msg = mp1_v13_0_eeprom_send_msg` in
-  `amdgpu_ras_mp1_v13_0.c`
-- [Phase 6] `git describe HEAD` = `v7.3.6`; `Makefile` SUBLEVEL 6;
-  current `ras_core_hw_init` still fails on EEPROM errors
-- [Phase 7] `MAINTAINERS` lists Alex Deucher for `drivers/gpu/drm/amd/`
-- [Phase 8] `ras_fw_eeprom_check_storage_status()` always returns 0;
-  non-fw RMA threshold sets `is_rma` and does not fail init
-- UNVERIFIED: no public patch-review replies (Ack/NAK) beyond the pull
-  listing and the Reviewed-by already in the message; no user report URL
+- [Phase 1] Parsed the supplied message: no `Fixes:`, `Reported-by:`,
+  `Link:`, or `Cc: stable`. Body cites `PTE_IS_PTE` on GFX12 and names
+  `amdgpu_vm_pte_update_flags()` and `svm_range_get_pte_flags()`.
+- [Phase 2] Diff is the `init_pte_flags` OR in
+  `amdgpu_vm_handle_fault()` plus a whitespace rewrap. Compute branch
+  still assigns `flags = AMDGPU_VM_NORETRY_FLAGS`.
+- [Phase 2] Read `amdgpu_vm_pte_update_flags()`: `init_pte_flags` is
+  added only when the leaf is not `AMDGPU_PTE_VALID`. Fault-handler non-
+  compute flags include `VALID`, so they skip it.
+- [Phase 2] `AMDGPU_PTE_IS_PTE` is `(1ULL << 63)` in `amdgpu_vm.h`.
+  `svm_range_get_pte_flags()` sets it for `gc_ip_version >=
+  IP_VERSION(12, 0, 0)`. GART sets it in `gmc_v12_0_gart_init()`.
+- [Phase 3] `git blame` of lines 3061–3062: `ec671737f8edfb` (2018).
+  `init_pte_flags` assignment: `db29ddf6505f3e`, GC 12.1.0 only. Leaf-
+  clear fix already in tree: `9d47b2c36b9a6c`.
+- [Phase 3] `git log --oneline -20 --
+  drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c`: no equivalent flag fix.
+  Current source still has the old expression.
+- [Phase 4] Web search and fetch of the May 2026 cover letter and patch
+  6/7, the July review (Christian König on raw PTE bits and `NOALLOC`;
+  Timur's reply that `gmc_v12_0_get_vm_pte()` does not set
+  `PTE_IS_PTE`), and the 10 Sep 2026 drm-next-7.4 pull which lists this
+  subject next to the separate GFX12.0 `init_pte_flags` commit.
+- [Phase 4] `b4 dig` was not run: the candidate hash is not in this
+  checkout. Lore was retrieved from the mailing-list copies instead.
+- [Phase 5] Callers: `amdgpu_gmc_handle_retry_fault()` from
+  `gmc_v9_0.c`, `gmc_v10_0.c`, `gmc_v11_0.c`, `gmc_v12_0.c`;
+  `gmc_v12_1.c` calls `amdgpu_vm_handle_fault()` directly. Flags reach
+  `amdgpu_vm_ptes_update()` unchanged.
+- [Phase 6] `git describe HEAD` is `v7.3.6`. Makefile is `7.3.6`. Buggy
+  lines are present. GFX12.0 `init_pte_flags` assignment is absent (only
+  the 12.1.0 case assigns it).
+- [Phase 6] `adev` is allocated with `devm_drm_dev_alloc()` in
+  `amdgpu_drv.c`, and `__devm_drm_dev_alloc()` uses `kzalloc()`, so
+  `init_pte_flags` is 0 on every other ASIC.
+- [Phase 8] `amdgpu_vm_fault_stop` defaults to 0, which is
+  `AMDGPU_VM_FAULT_STOP_NEVER` (dummy page). `amdgpu_gmc_noretry_set()`
+  defaults retry off for `gc_ver >= 10.1.0`, and on for GC 12.1.0 when
+  `(rev_id & 0xf) == 0x1`.
+- UNVERIFIED: No independent user crash report. Effect on Navi 4 remains
+  theoretical in this tree because `init_pte_flags` is 0 there; that did
+  not decide the verdict. The GC 12.1 behavior is fully determined by
+  code in this checkout.
 
 **YES**
 
- drivers/gpu/drm/amd/ras/core/core.c | 51 ++++++++++++++++++++---------
- 1 file changed, 35 insertions(+), 16 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/ras/core/core.c b/drivers/gpu/drm/amd/ras/core/core.c
-index 0e19cf41bc26f..cacb662975382 100644
---- a/drivers/gpu/drm/amd/ras/core/core.c
-+++ b/drivers/gpu/drm/amd/ras/core/core.c
-@@ -431,37 +431,56 @@ int ras_core_hw_init(struct ras_core_context *ras_core)
- 		ret = ras_fw_eeprom_hw_init(ras_core);
- 	else
- 		ret = ras_eeprom_hw_init(ras_core);
--	if (ret)
--		goto init_err6;
- 
--	ret = ras_core_eeprom_recovery(ras_core);
-+	/*
-+	 * NOTE:
-+	 * For ras_fw_eeprom_hw_init, if it fails without control->ras_tbl_mutex
-+	 * initialized, the ras_fw_eeprom_append won't be executed since ras_core
-+	 * or sys_func or sys_func->mp1_send_eeprom_msg is null.
-+	 *
-+	 * For eeprom_hw_init, if it fails without control->ras_tbl_mutex
-+	 * initialized, control->ras_max_record_count will be 0 and
-+	 * ras_eeprom_append will return -EINVAL since
-+	 * (num + control->ras_num_recs) > control->ras_max_record_count),
-+	 * and control->ras_tbl_mutex won't be used anymore before
-+	 * ras_eeprom_hw_fini
-+	 * Thus skip ras_eeprom_hw_fini in failed path is harmless.
-+	 */
- 	if (ret) {
--		RAS_DEV_ERR(ras_core->dev,
--			"Failed to recovery ras core, ret:%d\n", ret);
--		goto init_err6;
-+		RAS_DEV_WARN(ras_core->dev,
-+			"RAS EEPROM init failed (%d), bad page persistence disabled\n",
-+			ret);
-+	} else {
-+		ret = ras_core_eeprom_recovery(ras_core);
-+		if (ret) {
-+			RAS_DEV_ERR(ras_core->dev,
-+				"Failed to recovery ras core, ret:%d\n", ret);
-+		} else {
-+			if (ras_fw_eeprom_supported(ras_core))
-+				ret = ras_fw_eeprom_check_storage_status(ras_core);
-+			else
-+				ret = ras_eeprom_check_storage_status(ras_core);
-+
-+			if (ret)
-+				RAS_DEV_WARN(ras_core->dev,
-+					"Failed to check eeprom storage status, ret:%d\n", ret);
-+		}
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
+index 622038e8b593c..b118f84436c0d 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
+@@ -3083,7 +3083,8 @@ bool amdgpu_vm_handle_fault(struct amdgpu_device *adev, u32 pasid,
  	}
  
--	if (ras_fw_eeprom_supported(ras_core))
--		ret = ras_fw_eeprom_check_storage_status(ras_core);
--	else
--		ret = ras_eeprom_check_storage_status(ras_core);
--	if (ret)
--		goto init_err6;
+ 	addr /= AMDGPU_GPU_PAGE_SIZE;
+-	flags = AMDGPU_PTE_VALID | AMDGPU_PTE_SNOOPED |
++	flags = adev->gmc.init_pte_flags |
++		AMDGPU_PTE_VALID | AMDGPU_PTE_SNOOPED |
+ 		AMDGPU_PTE_SYSTEM;
+ 
+ 	if (is_compute_context) {
+@@ -3096,8 +3097,7 @@ bool amdgpu_vm_handle_fault(struct amdgpu_device *adev, u32 pasid,
+ 		/* Redirect the access to the dummy page */
+ 		value = adev->dummy_page_addr;
+ 		flags |= AMDGPU_PTE_EXECUTABLE | AMDGPU_PTE_READABLE |
+-			AMDGPU_PTE_WRITEABLE;
 -
- 	ret = ras_process_init(ras_core);
- 	if (ret)
--		goto init_err7;
-+		goto init_err6;
- 
- 	ras_core->is_initialized = true;
- 
- 	return 0;
- 
--init_err7:
-+init_err6:
- 	if (ras_fw_eeprom_supported(ras_core))
- 		ras_fw_eeprom_hw_fini(ras_core);
- 	else
- 		ras_eeprom_hw_fini(ras_core);
--init_err6:
-+
- 	ras_gfx_hw_fini(ras_core);
- init_err5:
- 	ras_umc_hw_fini(ras_core);
++			 AMDGPU_PTE_WRITEABLE;
+ 	} else {
+ 		/* Let the hw retry silently on the PTE */
+ 		value = 0;
 -- 
 2.53.0
 
