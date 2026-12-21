@@ -2,44 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0728F60FB6AF
-	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:30:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 536F8606AF67
+	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:31:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L9lRtr0q
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZJpoQWmt
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8FEAA10F89D;
-	Mon, 21 Dec 2026 17:30:36 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id DA6C910F89F;
+	Mon, 21 Dec 2026 17:31:04 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 66E9B10F89C;
- Mon, 21 Dec 2026 17:30:30 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 2C32110F8A3;
+ Mon, 21 Dec 2026 17:30:59 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 2FE854538B;
- Mon, 21 Dec 2026 17:30:30 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B6A31F000DC;
- Mon, 21 Dec 2026 17:30:28 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 0D9FC41102;
+ Mon, 21 Dec 2026 17:30:59 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D1121F000DD;
+ Mon, 21 Dec 2026 17:30:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797874230;
- bh=sCn5/pjVQQY2CEUEroylE9RQTIj0oqBgwZiLOJk6SEI=;
+ s=k20260515; t=1797874258;
+ bh=Y2oVxeKr6ENzW9d1tgF4V0GVBL68CMRibH4bnkNH0XY=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=L9lRtr0q3anSBjxVptM1ARq5a8x08sB6irIrSU0ZL9zk0KX1/6XMJVESbsLqlEDZg
- mZV9MXJy1TLf70M9K/VfUnbppPj4FL0oaz3BUqVV3cYSJAh1yNOrRcmAVHgH/xf8N8
- DWKmIbBrBfAc/6ZvRhjWziZjyiWlO+Jnw66cNT4fqcxdlADc5Unyn9nsUSYs46w2Z5
- F0t35gQKU26aaR9WL00z9GFcePL3Oc14/dW8u2dGMYbYXDIQObSTiVP0UGWpVB3hoI
- LFIrhDHymy2yyPFwgcw22RmCtdTQBW1VSX78HAmF3kTNCk7xPGg8m76r24snqNKBm2
- 8i9YBj3Koz+wA==
+ b=ZJpoQWmt7K+DEL1aQ2G3JnCVKRS7zmqYefSFFwkBO1q1OmC6XUWeJ+6SddJcjxw78
+ 48YCqVarRZt2/nGUbNJ4w8NMdK+206tnpmrIw9EYKdZ3DIyWRljkoqDxO+IA18CuzT
+ UZEWgTHqbARJcpMrSlS3BLNzW4/MA4oPsOnuCJdxzglk4Pw8qM+rmiJBeSSc423dYy
+ cr4YHCDh7uY+VC3XpJTqJK7TH3D2EQERWl1uTEuIoDjdlXgB7EHuv3kT4ftWWSs6y/
+ +1zaaX6VRu+Tw9diQ4ifp9/Qu9DFw6O483JgdP5nTB6SryS5AnHr9tHEYDWGRNlXzt
+ kYJwZrhZV34lA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>,
+Cc: Mukul Joshi <mukul.joshi@amd.com>, Michael Chen <michael.chen@amd.com>,
  Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
- harry.wentland@amd.com, sunpeng.li@amd.com, Rodrigo.Siqueira@amd.com,
  christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
  daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amd/display: fix kernel-doc warnings for
- amdgpu_display_manager
-Date: Mon, 21 Dec 2026 11:57:46 -0500
-Message-ID: <20261221171316.1184659-551-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amdgpu: Unmap KIQ during driver unload on GFX
+ 12.1
+Date: Mon, 21 Dec 2026 11:58:02 -0500
+Message-ID: <20261221171316.1184659-567-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -63,311 +62,401 @@ Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>
+From: Mukul Joshi <mukul.joshi@amd.com>
 
-[ Upstream commit 5119c2114595b7aadf77649c2b909088a37a86ad ]
+[ Upstream commit 61c1787f2291666c1addc4e3991e25d29699eaea ]
 
-scripts/kernel-doc reports missing and excess member descriptions
-for struct amdgpu_display_manager:
+Unmap the KIQ pipe during driver unload so stale pointers do
+not carry over to the next driver load.
 
-  struct member 'power_module' not described
-  struct member 'hdmi_frl_status_polling_wq' not described
-  struct member 'hdmi_frl_status_polling_delay_ms' not described
-  struct member 'boot_time_crc_info' not described
-  Excess struct member 'dm_boot_time_crc_info' description
-
-Add @power_module to the main struct doc, document
-hdmi_frl_status_polling_wq/work/delay_ms with separate inline
-comments, and rename @dm_boot_time_crc_info to @boot_time_crc_info
-to match the actual member name.
-
-Signed-off-by: Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>
+Signed-off-by: Mukul Joshi <mukul.joshi@amd.com>
+Reviewed-by: Michael Chen <michael.chen@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `5119c2114595` to the checked-out `v7.3.6` tree.** I
-reproduced all five distinct kernel-doc warnings on the local header.
-With warnings treated as errors, the checker exited `3`. The upstream
-patch applied without adjustment, the same check then exited `0` with no
-warnings, and the generated documentation contained the corrected member
-descriptions. The preprocessed C header was identical before and after.
+The GFX 12.1 MES teardown in this 7.3.6 tree leaves the KIQ hardware
+queue mapped across unbind. The patch dequeues that queue on a real
+unload so the next bind does not inherit stale ring pointers. It is a
+small, self-contained fix and should be backported here.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `drm/amd/display`, action `fix`. The stated
-intent is to correct kernel-doc warnings for `struct
-amdgpu_display_manager`. |
-| 1.2 Tags | The complete trailer list is `Signed-off-by: Omokefe
-Emmanuel Onanaroghene <emmaonana18@gmail.com>` and `Signed-off-by: Alex
-Deucher <alexander.deucher@amd.com>`. There are no reporter, tester,
-reviewer, fixes, link, or stable trailers. |
-| 1.3 Body | The message identifies four missing member descriptions and
-one excess description. The power module lacks an entry, the FRL
-workqueue description names the delayed-work member, the delay lacks an
-entry, and the CRC description names the type instead of the member. The
-message gives no affected version or runtime failure. |
-| 1.4 Hidden fix | The subject describes the defect accurately. Both
-hunks change documentation comments exclusively. |
+**Step 1.1.** Subject is `drm/amdgpu:` / action "Unmap" / one-line
+intent: unmap the KIQ pipe on GFX 12.1 driver unload.
+Record: [drm/amdgpu] [Unmap] [clear the GFX 12.1 KIQ hardware queue
+during unload so the next load does not see stale pointers]
 
-### Phase 2 — Diff
+**Step 1.2.** Tags present:
+- Signed-off-by: Mukul Joshi <mukul.joshi@amd.com> (author)
+- Reviewed-by: Michael Chen <michael.chen@amd.com>
+- Signed-off-by: Alex Deucher <alexander.deucher@amd.com> (amdgpu
+  maintainer)
+- No Fixes:, Reported-by:, Tested-by:, Link:, or Cc: stable. That
+  absence is expected for this review and is not a negative signal. No
+  Sasha Levin sign-off on the patch itself.
+Record: Author plus AMD reviewer plus maintainer sign-off. No syzbot, no
+user bug report, no stable tag.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One header,
-`drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h`, with 13 insertions
-and 2 deletions. No function or declaration changes. |
-| 2.2 Hunk behavior | The first hunk adds `@power_module` to the main
-struct comment. The second gives `hdmi_frl_status_polling_wq`,
-`hdmi_frl_status_polling_work`, and `hdmi_frl_status_polling_delay_ms`
-their own descriptions and renames `@dm_boot_time_crc_info` to
-`@boot_time_crc_info`. |
-| 2.3 Mechanism | Kernel-doc matches descriptions to member names. The
-old FRL label already matched the delayed-work member, which explains
-why the checker flagged the queue and delay while displaying the queue
-description under the work item. |
-| 2.4 Quality | The corrected names match the declarations. The driver
-initializes the polling delay to 200 ms and passes the field through
-`msecs_to_jiffies()` when queuing the work. The patched header passes
-strict kernel-doc checking and produces identical preprocessed C. |
+**Step 1.3.** Body: on unload the KIQ pipe stays mapped, so its ring
+read/write pointers survive into the next driver load.
+Record: [KIQ HQD left live across unbind] [next load inherits stale
+rptr/wptr] [no version range named] [root cause is missing KIQ dequeue
+in `mes_v12_1_kiq_hw_fini`]
 
-### Phase 3 — Git history
+**Step 1.4.** This is an explicit bug fix, not a disguised cleanup. The
+new comment says "dequeue KIQ HQD on unbind to clear stale rptr/wptr on
+rebind".
+Record: Not a hidden fix. The bug and the path are stated directly.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `b034c5b0d831` introduced the CRC label mismatch in the
-v7.1 development cycle. `3c108046e1d6` added the undocumented power
-member and `5c9b8b27a883` added the FRL declarations and mismatched
-label in the v7.2 cycle. All three are ancestors of local `HEAD`. |
-| 3.2 Fixes target | No `Fixes:` trailer. The three introducing diffs
-independently confirm the origins above. |
-| 3.3 File history | Recent local header changes include IRQ register
-locking and display-module changes. The local header retained all three
-documentation defects. |
-| 3.4 Author | The author-filtered AMD display history returned this
-candidate on `origin/master` and no commits on local `HEAD`. The
-checkout lists Alex Deucher, the committer and second signatory, as a
-Radeon/AMDGPU DRM maintainer. |
-| 3.5 Prerequisites | All referenced members exist locally. Applying the
-candidate alone fixed every reported warning. |
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing list
+**Step 2.1.** One file, `drivers/gpu/drm/amd/amdgpu/mes_v12_1.c`. About
++32 lines. New static helper `mes_v12_1_kiq_dequeue()`, called from
+`mes_v12_1_kiq_hw_fini()`. Single-file surgical change.
+Record: [mes_v12_1.c, ~+32/−0] [`mes_v12_1_kiq_dequeue` added,
+`mes_v12_1_kiq_hw_fini` modified] [single-file surgical fix]
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission | `b4 dig` matched the exact patch ID. It found one
-revision, v1, dated September 15, 2026. Alex Deucher replied that he had
-applied it. The two-message thread contains no change request,
-objection, or stable nomination. [Original submission](https://lore.kern
-el.org/all/20260915005421.20570-1-emmaonana18@gmail.com/) · [Maintainer
-reply](https://lore.kernel.org/all/CADnq5_Orei9+6ZjCC2jTt8jrPM+w6jx5i1Wo
-LxZWj9treOdzXQ@mail.gmail.com/) |
-| 4.2 Recipients | `b4 dig -w` confirmed that AMD Display Core
-maintainers Harry Wentland and Leo Li, reviewer Rodrigo Siqueira, and
-AMDGPU maintainers Alex Deucher and Christian König were copied. The
-submission went to `amd-gfx`, `dri-devel`, and `linux-kernel`. |
-| 4.3 Reports | Independent kernel test robot documentation-build
-reports contain the same diagnostics. The September 23 report lists all
-five. The number of affected human users is unknown. [September 5
-report](https://lore.kernel.org/all/202609051521.dVjPj9Zw-
-lkp@intel.com/) · [September 23 report](https://lore.kernel.org/all/2026
-09231806.ILZP6Fy0-lkp@intel.com/) |
-| 4.4 Series | `b4 dig -a` found a standalone `[PATCH]` v1. The author-
-and-subject archive search also returned only that submission. |
-| 4.5 Stable discussion | The stable archive returned no matches for
-either the exact subject or the combination of
-`hdmi_frl_status_polling_delay_ms` and `kernel-doc`. |
+**Step 2.2.** Before, `mes_v12_1_kiq_hw_fini()` dequeues only the
+scheduler pipe (`AMDGPU_MES_SCHED_PIPE`, pipe 0) when that ring is
+ready, then disables MES. The KIQ pipe (pipe 1) is never touched. After,
+on a path that is neither GPU reset nor suspend, the fini function
+selects the KIQ pipe through GRBM, requests dequeue if `CP_HQD_ACTIVE`
+is set, waits up to `adev->usec_timeout`, then zeroes doorbell, wptr,
+and rptr and restores GRBM. Suspend and reset skip that step. The
+scheduler-pipe teardown above it is unchanged.
+Record: [fini cleared only the scheduler HQD → fini also clears the KIQ
+HQD on unbind]
 
-### Phase 5 — Code semantics
+**Step 2.3.** Hardware-queue teardown bug. `mes_v12_1_queue_init()` maps
+the KIQ by `mes_v12_1_queue_init_register()`, which programs the packet-
+queue base and then sets `CP_HQD_ACTIVE`. That register writer does not
+write `CP_HQD_PQ_RPTR`, `CP_HQD_PQ_WPTR_LO`, or `CP_HQD_PQ_WPTR_HI`.
+`mes_v12_1_mqd_init()` stores zeroes in the MQD struct, but those fields
+are not copied into the live HQD registers. Without a dequeue, the queue
+can stay active and the live pointers stay at the old ring. `sw_fini`
+later frees that ring.
+Record: [missing teardown / stale hardware pointers] [KIQ HQD stays
+active with old rptr/wptr across unbind; next bind reprograms the base
+and sets ACTIVE without clearing those pointers]
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | No function was added or modified. The documented
-object is `struct amdgpu_display_manager`. |
-| 5.2 Callers | There are no changed runtime callers. The AMDGPU Display
-Manager manual directly includes this header with a `kernel-doc`
-directive. [Display Manager manual source](/home/sasha/linux-
-cve/Documentation/gpu/amdgpu/display/display-manager.rst:11) |
-| 5.3 Callees | No changed callees. The documentation consumer parses
-the header and renders its member descriptions. |
-| 5.4 Reachability | Running `scripts/kernel-doc` as an unprivileged
-user reproduced the problem without GPU hardware or a running AMDGPU
-driver. |
-| 5.5 Similar patterns | The same struct documents `hpd_rx_offload_wq`
-directly above its declaration. Earlier local commit `a10ea0ff90c1`
-corrected an analogous `@replay_mode` label in this header. |
+**Step 2.4.** The helper is the same sequence already used by
+`mes_v12_1_kiq_dequeue_sched()` in this file, aimed at
+`AMDGPU_MES_KIQ_PIPE` instead of the scheduler pipe. It takes
+`adev->srbm_mutex`, which that function already uses. It does not run
+when `amdgpu_in_reset()` or `adev->in_suspend` is set, so suspend and
+reset keep today's behavior. If dequeue does not finish, the wait is
+bounded by `AMDGPU_MAX_USEC_TIMEOUT` (100 ms, or 1 s in SR-IOV) and the
+function still clears the pointers. No new API, no change to the normal
+submit path.
+Record: [obvious and contained] [regression risk is low: extra MMIO on
+unbind only, same lock and timeout as the existing scheduler dequeue]
 
-### Phase 6 — Local applicability
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 6.1 Presence | `git describe HEAD` returned `v7.3.6` at
-`1a0388846138`. The local header contains the power member, all three
-FRL members, and the mismatched CRC label. [Power
-member](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h:592) · [FRL and
-CRC members](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h:731) |
-| 6.2 Difficulty | `git apply --check` passed against the checkout. The
-unmodified upstream diff also applied to a temporary copy of the `HEAD`
-header. |
-| 6.3 Equivalent fix | Earlier kernel-doc fixes touched other labels.
-The five diagnostics reproduced on `HEAD`, establishing that those fixes
-did not resolve this defect. |
+**Step 3.1.** `git blame` on `mes_v12_1_kiq_hw_fini()` is entirely
+`e220edf2d6fd6d` ("drm/amdgpu/mes_v12_1: initial support for mes_v12_1",
+Jack Xiao, committed 2025-12-08). `git merge-base --is-ancestor
+e220edf2d6fd6d HEAD` succeeds, so that introduction is in this tree. The
+KIQ-fini gap has been there since GFX 12.1 MES support landed.
+Record: [buggy fini introduced by e220edf2d6fd6d, Dec 2025] [present in
+this tree from the first mes_v12_1 support]
 
-### Phase 7 — Subsystem
+**Step 3.2.** No Fixes: tag. Not applicable. The introducing commit is
+the initial driver, not a later regression.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT** subsystem, AMDGPU Display Core. The
-affected output is the driver’s developer documentation. |
-| 7.2 Activity | The latest 20 local display-subsystem commits cover
-trace events, display timing, link handling, and other driver fixes. The
-header also has recent changes, and the clean application test accounts
-for that churn. |
+**Step 3.3.** Recent history of `mes_v12_1.c` is other GFX 12.1 MES work
+(self-test removal, doorbell offset, legacy-queue pipe selection). None
+of it adds a KIQ dequeue. `git log --grep='stale rptr' --
+drivers/gpu/drm/amd/amdgpu/mes_v12_1.c` is empty. An older tree commit,
+`9eb28ac1a25a2` ("drm/amdgpu: Add MES KIQ dequeue in MES hw fini",
+2023), did the same class of fix for MES 11 under SR-IOV. The "14/15"
+numbering on the mailing list is a batch of unrelated GFX 12.1 patches
+(hub cleanup, firmware, clockgating, harvest), not a dependent series.
+Record: [standalone] [no prerequisite in this file] [same idea already
+used for MES 11]
 
-### Phase 8 — Impact and risk
+**Step 3.4.** Mukul Joshi already has GFX 12.1 MES commits in this tree
+(`aa0f09f93dfb3`, `3235a5b72317b`) and Reviewed-by on the original
+mes_v12_1 import. Alex Deucher is the maintainer who sent the patch.
+Record: [AMD MES/KFD developer, maintainer-submitted] [related GFX 12.1
+work already in tree; this fix is not]
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Documentation readers, builders, and CI jobs that
-check this header. |
-| 8.2 Trigger | Parsing the unpatched header reproduced the warnings.
-Ordinary ReST generation completed with diagnostics. Enabling `-Werror`
-made the header check fail. |
-| 8.3 Severity | **LOW** overall. The generated member reference is
-inaccurate, and strict validation fails reproducibly. No runtime failure
-is implicated by the diff. |
-| 8.4 Trade-off | Modest, demonstrated benefit and very low regression
-risk. The fix restores accurate output and a passing check using comment
-edits alone. |
+**Step 3.5.** The new function uses only symbols that already exist
+here: `soc_v1_0_grbm_select`, `RREG32_SOC15`/`WREG32_SOC15`,
+`regCP_HQD_ACTIVE`, `regCP_HQD_DEQUEUE_REQUEST`,
+`regCP_HQD_PQ_DOORBELL_CONTROL`, `regCP_HQD_PQ_WPTR_LO`/`HI`,
+`regCP_HQD_PQ_RPTR` (`gc_12_1_0_offset.h`), `AMDGPU_MES_KIQ_PIPE`,
+`amdgpu_in_reset()`, `adev->in_suspend`, `adev->usec_timeout`,
+`adev->srbm_mutex`. A later mainline patch ("retire the legacy MES
+design for GFX 12.1", Sept 2026) keeps `mes_v12_1_kiq_dequeue` and is
+not in this tree. This fix does not need it.
+Record: [no dependencies] [applies on top of the code in this checkout]
 
-### Phase 9 — Synthesis
+## Phase 4: Mailing list
 
-**9.1 Record:** The local reproduction, independent build reports,
-corrected rendered output, and clean application support the backport.
-The limiting factor is impact: the benefit is confined to documentation
-and its validation. A full Sphinx manual build was not run, so the
-passing result applies specifically to this header.
+**Step 4.1.** The commit is not in this checkout, so `b4 dig -c <sha>`
+cannot be run, and the upstream SHA was not retrieved (GitLab API
+returned 401). The original posting is on amd-gfx, 21 Aug 2026, as
+`[PATCH 14/15]`, sent by Alex Deucher from Mukul Joshi:
+https://www.mail-archive.com/amd-
+gfx@lists.freedesktop.org/msg149461.html. The diff matches the
+candidate. It was included in the amd-drm-next-7.4-2026-09-10 pull. No
+replies, no NAK, no v2 of this patch. Sibling subjects in the 15-patch
+batch do not touch this function.
+Record: [amd-gfx msg149461, 2026-08-21] [single revision, part of an
+unrelated batch] [no review discussion beyond the pre-applied Reviewed-
+by] [no stable nomination] [no NAKs]
 
-**9.2 Record:** The local stable rules require a real benefit and
-exclude trivial edits without one. This patch clears a demonstrated
-checker failure. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:8)
+**Step 4.2.** Recipients were the amd-gfx list via Alex Deucher's
+submission. Reviewed-by is Michael Chen; maintainer Signed-off-by is
+Alex Deucher. `b4 dig -w` was not run because there is no local SHA.
+Record: [maintainer sent it; AMD reviewer already on the patch]
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| 1. Obviously correct and tested | PASS | Correct member names,
-verified ReST output, strict check passes. |
-| 2. Fixes a real problem | PASS | Both local testing and independent
-documentation builds produced the diagnostics. |
-| 3. Serious failure | FAIL | Low-severity documentation and validation
-issue. |
-| 4. Small and contained | PASS | One header, two hunks, 13 insertions
-and 2 deletions. |
-| 5. No new features or APIs | PASS | Only comments changed.
-Preprocessed C was identical. |
-| 6. Applies to this tree | PASS | Clean application and successful
-post-application validation on `v7.3.6`. |
+**Step 4.3.** No Reported-by and no bug-tracker link. Severity comes
+from the code and the author's description, not from a public report.
+Record: [no external bug report] [impact is driver unload/rebind on GFX
+12.1]
 
-**9.3 Record:** The requested documentation-fix exception applies. The
-change corrects substantive member descriptions and clears five
-diagnostics.
+**Step 4.4.** The 14/15 index is a batch, not a functional series. A
+later refactor assumes `mes_v12_1_kiq_dequeue` already exists and is not
+required to apply this patch.
+Record: [standalone relative to the other 14 patches]
 
-**9.4 Record:** The verified documentation benefit and clean, comment-
-only backport justify inclusion in this checkout.
+**Step 4.5.** `https://lore.kernel.org/stable/?q=mes_v12_1_kiq_dequeue`
+returned HTTP 404. No stable-list discussion was found.
+Record: [no stable-list thread retrieved]
 
-### Verification
+## Phase 5: Code semantic analysis
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked the repository root, Makefile version, and `git describe
-HEAD`. The matching project directory had no memory index. A path-
-limited subject lookup located the commit on `origin/master`. `git show`
-confirmed its message and two trailers. |
-| 2 | Checked raw blob IDs, `--stat`, `--numstat`, both hunks, and `diff
---check`. Inspected FRL initialization and scheduling. Compared
-preprocessor output before and after, byte for byte. |
-| 3 | Ran line-limited blame, inspected the three introducing diffs, and
-checked ancestry against release tags and `HEAD`. Reviewed path-limited
-header history, author history, related-subject searches, and
-`MAINTAINERS`. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m` and read both archived
-messages. Direct web and Atom requests failed. Lore’s mbox search
-succeeded for the author, warning text, and both stable-list queries.
-Read the diagnostic lines in both robot reports. |
-| 5 | Inspected the local header, connector code, manual directive,
-Sphinx kernel-doc implementation, and earlier `replay_mode` fix.
-Generated ReST before and after and checked the member descriptions. |
-| 6 | Inspected the local declarations, checked that the target header
-had no working-tree changes, ran `git apply --check` in the checkout,
-and applied the patch to an isolated copy of the `HEAD` file. |
-| 7 | Checked the AMD Display Core and Radeon/AMDGPU entries in
-`MAINTAINERS` and the latest 20 path-limited display commits. |
-| 8 | Ran the checker as UID 1000. Strict mode emitted five distinct
-warnings twice and exited `3` before patching. After patching it emitted
-none and exited `0`. Ordinary ReST generation exited `0` in both cases.
-|
-| 9 | Compared the measured scope, strict-check results, and
-applicability with the checkout’s stable rules and the requested
-documentation exception. Full-manual build status and the human user
-count remain unverified. |
+**Step 5.1.** Functions: new `mes_v12_1_kiq_dequeue()`, modified
+`mes_v12_1_kiq_hw_fini()`.
+Record: [those two]
+
+**Step 5.2.** `adev->mes.kiq_hw_fini` is set to `mes_v12_1_kiq_hw_fini`
+during MES init. The only caller of the function pointer for this
+hardware is `gfx_v12_1_xcc_fini()` via `amdgpu_mes_kiq_hw_fini()`, and
+only when `!adev->no_hw_access`. That runs from `gfx_v12_1_hw_fini()`.
+Unload reaches it through `amdgpu_device_ip_fini_early()` →
+`amdgpu_ip_block_hw_fini()`. Suspend reaches it through
+`amdgpu_device_suspend()` → `amdgpu_device_ip_suspend_phase2()` →
+`gfx_v12_1_suspend()` → `gfx_v12_1_hw_fini()`, but `adev->in_suspend` is
+set first, so the new call is skipped. Reset reaches suspend only after
+`amdgpu_device_lock_reset_domain()` sets `in_gpu_reset`, so
+`amdgpu_in_reset()` is true and the new call is skipped.
+Record: [unload runs the new dequeue; suspend and reset do not]
+
+**Step 5.3.** Callees are GRBM select, HQD register read/write,
+`udelay`, and `srbm_mutex`. No allocation, no userspace ABI.
+Record: [MMIO teardown under the existing SRBM lock]
+
+**Step 5.4.** Reachable from module remove, PCI unbind, and the driver
+fini path. Not from a normal ioctl or a page fault. An unprivileged user
+cannot trigger it unless they can unbind the device.
+Record: [driver-unbind path, not a syscall hot path]
+
+**Step 5.5.** `mes_v11_0_kiq_hw_fini()` already dequeues the KIQ on SR-
+IOV unload. `mes_v12_0_kiq_hw_fini()` still does not. This patch only
+covers GFX 12.1. The same omission remains on GFX 12.0 and is out of
+scope for this commit.
+Record: [established MES 11 pattern; GFX 12.0 still lacks it; not part
+of this patch]
+
+## Phase 6: This tree
+
+**Step 6.1.** `git describe HEAD` is `v7.3.6`. Makefile is `VERSION =
+7`, `PATCHLEVEL = 3`, `SUBLEVEL = 6`. `mes_v12_1.c` is present.
+`mes_v12_1_kiq_hw_fini()` matches the pre-patch body exactly: scheduler
+dequeue, then `mes_v12_1_enable(adev, false, xcc_id)`, with no KIQ
+dequeue. `IP_VERSION(12, 1, 0)` selects `mes_v12_1_ip_block` and sets
+`enable_mes_kiq`. The bug is in this tree. The fix is not
+(`mes_v12_1_kiq_dequeue` does not exist).
+Record: [bug present in v7.3.6 since mes_v12_1 was added] [fix absent]
+
+**Step 6.2.** The hunk context (`mes_v12_1_kiq_dequeue_sched` ending,
+`mes_v12_1_kiq_setting` following, and the fini body) matches this file.
+No conflicting local edit.
+Record: [expected to apply cleanly]
+
+**Step 6.3.** No other commit in this file clears KIQ rptr/wptr on fini.
+Record: [no existing fix for this bug]
+
+## Phase 7: Subsystem
+
+**Step 7.1.** DRM amdgpu, GFX 12.1 MES. Important for users of that GPU,
+peripheral relative to the whole kernel.
+Record: [amdgpu driver] [IMPORTANT for GFX 12.1 systems, not core
+kernel]
+
+**Step 7.2.** `mes_v12_1.c` is actively changing in this tree (many
+commits after the initial import). The missing dequeue is original code,
+not a brand-new regression from last week.
+Record: [active driver, bug present since the IP block was added]
+
+## Phase 8: Impact and risk
+
+**Step 8.1.** Only GPUs whose GC IP is 12.1.0. Other AMD GPUs use
+`mes_v11_0` or `mes_v12_0` and are unchanged.
+Record: [driver-specific, GFX 12.1 only]
+
+**Step 8.2.** Trigger is driver unload or PCI unbind while not in
+suspend and not in GPU reset: `rmmod`, rebind, driver reload. Ordinary
+drawing, suspend, and reset do not take the new path. Not triggerable by
+an unprivileged process that cannot unbind the device.
+Record: [unbind/reload] [uncommon compared with normal use, but a real
+operational path] [not an unprivileged syscall trigger]
+
+**Step 8.3.** The KIQ stays `CP_HQD_ACTIVE` with pointers into a ring
+that `sw_fini` then frees. The next load programs a new queue base and
+sets ACTIVE again without writing rptr/wptr. That is a GPU-side stale
+pointer across rebind: failed reload, GPU hang, or the command processor
+touching freed ring memory. Not a host oops on the steady-state desktop
+path.
+Record: [stale GPU queue / possible hang or bad DMA on reload] [HIGH for
+the reload path, none for steady state]
+
+**Step 8.4.** Benefit is real for anyone who reloads amdgpu on GFX 12.1,
+which 7.3.y already supports. Risk is a bounded MMIO sequence copied
+from the function next to it, skipped for suspend and reset. Benefit
+outweighs risk.
+Record: [benefit: high on the broken path, none otherwise] [risk: low]
+[favorable]
+
+## Phase 9: Synthesis
+
+**Step 9.1.** For: the bug is visible in this tree; init never clears
+the live KIQ pointers; fini never deactivates that queue; the ring is
+freed afterward; the fix matches existing MES dequeue code; maintainer
+submitted it; it applies as-is; suspend and reset are explicitly
+excluded. Against: no public reproducer or Tested-by; only one GPU
+generation; only the unbind path; GFX 12.0 has the same hole and this
+patch does not fix it. Unresolved: upstream SHA not retrieved; no
+stable-list thread; no independent test report.
+
+**Step 9.2.** Stable-rules checklist:
+1. Obviously correct and tested? PASS. Same register sequence as the in-
+   file scheduler dequeue, maintainer sign-off. No separate Tested-by.
+2. Fixes a real bug that affects users? PASS. Reload on GFX 12.1 leaves
+   the KIQ mapped. That hardware is supported in 7.3.6.
+3. Important issue? PASS. Stale active queue and ring pointers across
+   unbind, with the ring freed afterward. Hang or bad GPU DMA on reload,
+   not a cosmetic warning.
+4. Small and contained? PASS. One function, one call site, one file.
+5. No new features or APIs? PASS.
+6. Can apply to this tree? PASS. Context matches; required symbols
+   exist.
+
+**Step 9.3.** Not a device-ID, quirk, DT, build, or documentation
+exception. It qualifies as a normal bug fix.
+
+**Step 9.4.** Backport it to this tree. The 7.3.6 MES 12.1 fini path
+never unmaps the KIQ, and this patch adds only that missing teardown.
+
+Verification:
+- [Phase 1] Parsed subject and body. Tags are Mukul Joshi SOB, Michael
+  Chen Reviewed-by, Alex Deucher SOB. No Fixes, Reported-by, Tested-by,
+  Link, or Cc: stable.
+- [Phase 2] Read `mes_v12_1_kiq_hw_fini()` at lines 1825–1843 and
+  `mes_v12_1_kiq_dequeue_sched()` at 1702–1738. Confirmed no KIQ
+  dequeue. Read `mes_v12_1_queue_init_register()` at 1371–1431: writes
+  PQ base and `CP_HQD_ACTIVE`, does not write `CP_HQD_PQ_RPTR` or WPTR.
+  MQD zeroes those fields at lines 1289–1291 but they are not programmed
+  into the live registers.
+- [Phase 3] `git blame -L 1825,1843` is `e220edf2d6fd6d`. `git merge-
+  base --is-ancestor` of that commit against HEAD succeeded. `git show
+  -s e220edf2d6fd6d` is the initial mes_v12_1 import (2025-12-08). `git
+  log --grep='stale rptr' -- mes_v12_1.c` empty. `9eb28ac1a25a2` is the
+  MES 11 SR-IOV KIQ dequeue precedent and is in this tree.
+- [Phase 3] Registers `regCP_HQD_DEQUEUE_REQUEST` and friends exist in
+  `gc_12_1_0_offset.h`. `AMDGPU_MES_KIQ_PIPE` is pipe 1 in
+  `amdgpu_mes.h`. `amdgpu_in_reset()` and `adev->in_suspend` exist.
+  `soc_v1_0_grbm_select()` exists.
+- [Phase 4] Commit is not in this tree, so `b4 dig` was not run.
+  Upstream SHA not retrieved (GitLab search returned 401). Original
+  email fetched from mail-archive msg149461 (2026-08-21); diff matches
+  the candidate. Listed in the drm-next-7.4 pull of 2026-09-10.
+  lore.kernel.org/stable query returned 404.
+- [Phase 5] Call chain: `gfx_v12_1_xcc_fini()` line 3170 calls
+  `amdgpu_mes_kiq_hw_fini` only if `!adev->no_hw_access`.
+  `amdgpu_device_suspend()` sets `in_suspend` at line 4547 before
+  `ip_suspend_phase2`. `amdgpu_device_lock_reset_domain()` sets
+  `in_gpu_reset` before `amdgpu_device_pre_asic_reset()` calls
+  `amdgpu_device_ip_suspend()`. Unload calls `amdgpu_ip_block_hw_fini()`
+  from `amdgpu_device_ip_fini_early()` with neither flag set.
+- [Phase 6] `git describe HEAD` is `v7.3.6`. Makefile
+  VERSION/PATCHLEVEL/SUBLEVEL are 7/3/6. Grep shows
+  `mes_v12_1_kiq_dequeue` does not exist; only
+  `mes_v12_1_kiq_dequeue_sched`. Discovery selects this IP block for
+  `IP_VERSION(12, 1, 0)`.
+- [Phase 8] `AMDGPU_MAX_USEC_TIMEOUT` is 100 ms (`amdgpu.h`). Failure
+  mode is stale active KIQ across unbind, inferred from the fini/init
+  code and the commit text. No public crash report was found.
+- UNVERIFIED: exact upstream commit SHA; whether anyone on the stable
+  list discussed it; a named product string for GC 12.1.0; an
+  independent runtime test of the patch. None of those change the code-
+  level conclusion.
 
 **YES**
 
- drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/mes_v12_1.c | 32 ++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
 
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
-index 881c8d1c3cc0d..e550e7b5de475 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
-@@ -330,6 +330,7 @@ struct hpd_rx_irq_offload_work {
-  * @backlight_link: Link on which to control backlight
-  * @backlight_caps: Capabilities of the backlight device
-  * @freesync_module: Module handling freesync calculations
-+ * @power_module: Module handling power calculations
-  * @hdcp_workqueue: AMDGPU content protection queue
-  * @fw_dmcu: Reference to DMCU firmware
-  * @dmcu_fw_version: Version of the DMCU firmware
-@@ -728,16 +729,26 @@ struct amdgpu_display_manager {
- 		char reply_data[0x40];  // Cannot include dmub_cmd here
- 	} fused_io[8];
- 	/**
--	 * @hdmi_frl_status_polling_work:
-+	 * @hdmi_frl_status_polling_wq:
- 	 *
- 	 * workqueue for 200ms frl status polling
- 	 */
- 	struct workqueue_struct *hdmi_frl_status_polling_wq;
-+	/**
-+	 * @hdmi_frl_status_polling_work:
-+	 *
-+	 * Delayed work for 200ms HDMI FRL status polling.
-+	 */
- 	struct delayed_work hdmi_frl_status_polling_work;
-+	/**
-+	 * @hdmi_frl_status_polling_delay_ms:
-+	 *
-+	 * Delay, in milliseconds, between HDMI FRL status polls.
-+	 */
- 	unsigned int hdmi_frl_status_polling_delay_ms;
+diff --git a/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c b/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c
+index 86faa64a7c6a1..fc1ca084e4f93 100644
+--- a/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c
++++ b/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c
+@@ -1732,6 +1732,34 @@ static void mes_v12_1_kiq_dequeue_sched(struct amdgpu_device *adev,
+ 	adev->mes.ring[MES_PIPE_INST(xcc_id, 0)].sched.ready = false;
+ }
  
- 	/**
--	 * @dm_boot_time_crc_info:
-+	 * @boot_time_crc_info:
- 	 *
- 	 * Buffer info for the boot time crc.
- 	 */
++static void mes_v12_1_kiq_dequeue(struct amdgpu_device *adev, int xcc_id)
++{
++	int i;
++
++	mutex_lock(&adev->srbm_mutex);
++	soc_v1_0_grbm_select(adev, 3, AMDGPU_MES_KIQ_PIPE, 0, 0,
++			     GET_INST(GC, xcc_id));
++
++	/* disable the queue if it's active */
++	if (RREG32_SOC15(GC, GET_INST(GC, xcc_id), regCP_HQD_ACTIVE) & 1) {
++		WREG32_SOC15(GC, GET_INST(GC, xcc_id), regCP_HQD_DEQUEUE_REQUEST, 1);
++		for (i = 0; i < adev->usec_timeout; i++) {
++			if (!(RREG32_SOC15(GC, GET_INST(GC, xcc_id), regCP_HQD_ACTIVE) & 1))
++				break;
++			udelay(1);
++		}
++		WREG32_SOC15(GC, GET_INST(GC, xcc_id), regCP_HQD_DEQUEUE_REQUEST, 0);
++	}
++
++	WREG32_SOC15(GC, GET_INST(GC, xcc_id), regCP_HQD_PQ_DOORBELL_CONTROL, 0);
++	WREG32_SOC15(GC, GET_INST(GC, xcc_id), regCP_HQD_PQ_WPTR_LO, 0);
++	WREG32_SOC15(GC, GET_INST(GC, xcc_id), regCP_HQD_PQ_WPTR_HI, 0);
++	WREG32_SOC15(GC, GET_INST(GC, xcc_id), regCP_HQD_PQ_RPTR, 0);
++
++	soc_v1_0_grbm_select(adev, 0, 0, 0, 0, GET_INST(GC, xcc_id));
++	mutex_unlock(&adev->srbm_mutex);
++}
++
+ static void mes_v12_1_kiq_setting(struct amdgpu_ring *ring, int xcc_id)
+ {
+ 	uint32_t tmp;
+@@ -1832,6 +1860,10 @@ static int mes_v12_1_kiq_hw_fini(struct amdgpu_device *adev, uint32_t xcc_id)
+ 		adev->mes.ring[inst].sched.ready = false;
+ 	}
+ 
++	/* dequeue KIQ HQD on unbind to clear stale rptr/wptr on rebind */
++	if (!amdgpu_in_reset(adev) && !adev->in_suspend)
++		mes_v12_1_kiq_dequeue(adev, xcc_id);
++
+ 	mes_v12_1_enable(adev, false, xcc_id);
+ 
+ 	return 0;
 -- 
 2.53.0
 
