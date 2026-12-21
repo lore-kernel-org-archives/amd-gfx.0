@@ -2,53 +2,54 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BA0E61AC69C
-	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:50:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B67261AC6B2
+	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:50:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EgS+D0BH
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ErGRAAFG
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9597E10F95C;
-	Mon, 21 Dec 2026 17:50:26 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 1DFC210F961;
+	Mon, 21 Dec 2026 17:50:37 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7F32110F95C;
- Mon, 21 Dec 2026 17:50:20 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B049210F962;
+ Mon, 21 Dec 2026 17:50:30 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 3084945A28;
- Mon, 21 Dec 2026 17:50:20 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC2A51F000D9;
- Mon, 21 Dec 2026 17:50:18 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 92BCF45A34;
+ Mon, 21 Dec 2026 17:50:30 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7EFD1F000E4;
+ Mon, 21 Dec 2026 17:50:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797875420;
- bh=TJGPfdZSQl3zxEWZVJOl6w7sm035TJFctzMa1H0ZpZA=;
+ s=k20260515; t=1797875430;
+ bh=UKhr6SN8KhqQr4nr/X9YGyi5ZWlKQUjSyJ8V3T00dPk=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=EgS+D0BHLpYm/CvSe8ZVqNehTOlnVuxqWpkSLC3joMJ/x4Z2ZgkADNAxhNr/zNzms
- jBseY1DHrFRrlArOJDVRVKRRsev1577k2Oy2/jFovKcZFUmDiheaW2+0xOmH6O/TaR
- pZKIxtmPRLegYC4R7CGgsATJFc0M+wwuQKxLKrww8gkdKaauNsB0P1DTutI/1JVI59
- UCDTzqxS1valGKfENhmsJbUa3l8NivZGnsmuKeu1W2VWNVV60JlSHjddGYx6ODr5NP
- /Wh4sK8NizfJC8nMFRmz7/uRXXRcU0rlpRYDUcSvZ0G/I4LoB8PAPmxrF50lcnYNyN
- zdo4NWMHl93WQ==
+ b=ErGRAAFGbX1CS7mKEw8MLlYHxgam9entL1CyChO9qSgb2kPdFk+N7cEjiIpZqwCfl
+ zKLS3qPppwuJGwV2ZkTBUR+F/UX/vjKK8GzqrblSZmlTzQGZQjEtUYAsPw2CLFqfaJ
+ wnL2TTBr6bTFSsoD/jUtOBQ6IkSryoR3F6sdIBuHcoPI4esCReEhYXYIG5WOhtc6O2
+ NLOIuiLKyfsad9ZwkfQfIC4E4lzEL5pT0AQBuSGlgNLWYZjF20cbPnk/Vyhk2g4/24
+ 917BmWRejn/5GmshkslWsoxAK2//vKC4UI+suTKl7kRxr1CzUflBoFIGb96NQI2r1f
+ 273da8lPsPwbA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Prike Liang <Prike.Liang@amd.com>,
- =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+Cc: Ilya Bakoulin <Ilya.Bakoulin@amd.com>,
+ Dillon Varone <Dillon.Varone@amd.com>, Ivan Lipski <ivan.lipski@amd.com>,
+ Dan Wheeler <daniel.wheeler@amd.com>,
  Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
- Xinhui.Pan@amd.com, airlied@gmail.com, daniel@ffwll.ch,
- amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] drm/amdgpu/uvd: don't allocate or lock BOs in
- the direct IB test
-Date: Mon, 21 Dec 2026 12:08:45 -0500
-Message-ID: <20261221171316.1184659-1210-sashal@kernel.org>
+ harry.wentland@amd.com, sunpeng.li@amd.com, Rodrigo.Siqueira@amd.com,
+ christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
+ daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Clear HUBPREQ_DEBUG_DB on DCN6
+Date: Mon, 21 Dec 2026 12:08:51 -0500
+Message-ID: <20261221171316.1184659-1216-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -63,341 +64,385 @@ Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Prike Liang <Prike.Liang@amd.com>
+From: Ilya Bakoulin <Ilya.Bakoulin@amd.com>
 
-[ Upstream commit f5a0b3130f43c82a12399110044ab3afbc36fcdd ]
+[ Upstream commit f6ac1de928fa45214d703df15562b545ee068bcb ]
 
-The IB tests run inside GPU recovery, which must not allocate memory with
-reclaim, take BO reservation locks or depend on eviction. The direct IB
-pool and the job allocation use GFP_ATOMIC for this reason.
+[Why/How]
+Make sure the HUBPREQ_DEBUG_DB register is cleared to prevent underflow
+in some instances.
 
-amdgpu_uvd_send_msg() still passes the UVD scheduler entity for direct
-submissions, so drm_sched_job_init() allocates a scheduler fence with
-GFP_KERNEL that the direct submission never uses. It also reserves the
-message BO and adds the fence to it, which takes the reservation lock,
-can allocate a fence slot with GFP_KERNEL and falls back to a blocking
-dma_fence_wait().
-
-Only pass the entity for scheduled submissions. The direct message BO is
-only used by the IB test, which waits for each fence itself, so only fence
-the BO for scheduled submissions.
-
-Signed-off-by: Prike Liang <Prike.Liang@amd.com>
-Reviewed-by: Christian König <christian.koenig@amd.com>
+Reviewed-by: Dillon Varone <Dillon.Varone@amd.com>
+Signed-off-by: Ilya Bakoulin <Ilya.Bakoulin@amd.com>
+Signed-off-by: Ivan Lipski <ivan.lipski@amd.com>
+Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 1473ee6ae24d5b61c3165c444167a9d2069e1ab9)
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `1473ee6ae24d` to the checked-out `v7.3.6` tree.** Its UVD
-recovery test can enter memory reclaim, take a buffer-object reservation
-lock, and fall back to an uninterruptible fence wait before it reaches
-its own timeout. The patch removes those operations from direct
-submission. The test already has the hardware fence it needs to order
-its two messages. The patch applies cleanly, the patched object builds,
-and seven focused call-flow tests passed. Hardware recovery testing
-remains unverified.
+This commit should be backported to the checked-out tree. Linux 7.3.6
+already has DCN 6.0 hubp programming, and `hubp60_program_deadline()`
+never takes the display requestor out of DLG test mode. The result is
+display underflow on that hardware. The fix is a two-line register clear
+on the normal modeset path, matching what DCN 4.2 already does in this
+tree.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `drm/amdgpu/uvd`. Action “don't allocate or
-lock.” The intent is to keep the direct indirect-buffer (IB) test safe
-during GPU recovery. |
-| 1.2 Tags | `Signed-off-by: Prike Liang <Prike.Liang@amd.com>` ·
-`Reviewed-by: Christian König <christian.koenig@amd.com>` · `Signed-off-
-by: Alex Deucher <alexander.deucher@amd.com>`. These are the complete
-trailers. There is no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`,
-`Link`, or stable `Cc` trailer. |
-| 1.3 Body | The author identifies two causes. Passing the scheduler
-entity allocates an unused scheduler fence with `GFP_KERNEL`. Attaching
-the hardware fence to the message BO requires a reservation lock and can
-lead to another `GFP_KERNEL` allocation or a blocking wait. The message
-supplies no affected version, field report, or crash trace. |
-| 1.4 Hidden fix | This is an explicit recovery correctness fix. The
-failure mode follows from the allocation flags, locking, and wait
-behavior in the local code. |
+**Step 1.1**
+Record: [drm/amd/display] [Clear] [write `HUBPREQ_DEBUG_DB` to 0 on DCN6
+so DLG test mode is off and the hub does not underflow].
 
-### Phase 2 — Diff
+**Step 1.2**
+Record: Tags on the commit under review:
+- Reviewed-by: Dillon Varone <Dillon.Varone@amd.com>
+- Signed-off-by: Ilya Bakoulin <Ilya.Bakoulin@amd.com> (author)
+- Signed-off-by: Ivan Lipski <ivan.lipski@amd.com>
+- Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
+- Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+- No Fixes:, Reported-by:, Cc: stable, or Link: tag (expected for this
+  review).
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `drivers/gpu/drm/amd/amdgpu/amdgpu_uvd.c`,
-with 6 insertions and 5 deletions in `amdgpu_uvd_send_msg()`. |
-| 2.2 Both hunks | The first hunk passes `NULL` as the entity for direct
-jobs and `&adev->uvd.entity` for scheduled jobs. The second moves
-reserve, fence attachment, and unreserve into the scheduled branch. Both
-branches still return a fence reference to callers that request one. |
-| 2.3 Mechanism | The direct job can bypass scheduler initialization and
-still emit a hardware fence. Removing direct BO fence attachment also
-removes its reservation lock, conditional fence-list allocation, and
-allocation-failure wait. |
-| 2.4 Quality | The change is confined to the submission mode that
-already manages completion explicitly. Scheduled handle destruction
-still collects dependencies and fences its separately allocated BO. The
-IB commands, error cleanup, and fence-return interface are preserved. |
+The lore submission (`[PATCH 14/82]`, Message-ID
+`20260818202139.4172592-15-IVAN.LIPSKI@amd.com`) carries the same
+Reviewed-by and the two author/committer SOBs. Dan Wheeler’s Tested-by
+is on the series cover reply, not on the individual patch mail. No
+syzbot report.
 
-### Phase 3 — Git history
+**Step 1.3**
+Record: [If `HUBPREQ_DEBUG_DB` is left non-zero, DLG stays in test mode
+and the hub can underflow.] [Symptom: display underflow on DCN6,
+described as happening “in some instances.”] [No kernel version named.]
+[Root cause given by the author: the debug register is not cleared when
+deadlines are programmed.]
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame and origin | `4ab91cfbb0f4` introduced the common
-`amdgpu_bo_fence()` call in the v4.17 development cycle. `68331d7cf3a9`
-introduced the preallocated test BO and explicit post-submit reserve in
-the v5.16 cycle. `f7d66fb2ea43` began passing the entity at allocation
-time for both modes in the v6.2 cycle. All three are ancestors of local
-`HEAD`. |
-| 3.2 Fixes target | There is no `Fixes:` target. The introducing diffs
-and release-tag ancestry establish the history independently. |
-| 3.3 Related changes | `0a2267809fc9` made the UVD test wait explicitly
-for the create fence before submitting destroy. `c1aafd6399a3` later
-removed an older pre-submit reservation wait. Both are in this tree. The
-latter left the post-submit fencing path intact. |
-| 3.4 Author | Prike Liang is a recurring AMDGPU recovery contributor.
-Local examples include `eb0953398da6` on stopping schedulers before
-reset preparation and `d89288af0fd3` on finishing recovery callbacks
-before restarting schedulers. `MAINTAINERS` lists reviewer Christian
-König and signatory Alex Deucher as AMDGPU maintainers. |
-| 3.5 Prerequisites | This tree has the persistent BO, both explicit
-waits, the allocator’s null-entity path, and direct hardware-fence
-submission. The UVD change can stand alone. |
+**Step 1.4**
+Record: This is an explicit hardware workaround, not a hidden cleanup.
+The comment added by the patch is “Make sure DLG test mode is disabled.”
 
-### Phase 4 — Mailing-list research
+## Phase 2: Diff analysis
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | The October 19 combined UVD/VCE patch
-was 5/10. König asked Liang to split it by engine. UVD appeared
-separately as 4/9 on October 22 and 3/8 on October 23. The October 23
-UVD hunks match the committed edits. König gave his `Reviewed-by` on
-October 26. The UVD reply contains no NAK or stable nomination. These
-are the revisions I could verify. [Original discussion](https://lore-
-kernel.gnuweeb.org/amd-
-gfx/20261019064838.2577746-1-Prike.Liang%40amd.com/T/) · [October 22
-series](https://lore-kernel.gnuweeb.org/amd-
-gfx/20261022083331.3019779-8-Prike.Liang%40amd.com/T/) · [October 23
-series and review](https://lore-kernel.gnuweeb.org/amd-
-gfx/20261023083422.3049246-6-Prike.Liang%40amd.com/T/) |
-| 4.2 Recipients | The submission went to `amd-gfx`. It copied Alex
-Deucher, Christian König, Lijo Lazar, Vitaly Prosyak, and Prike Liang.
-König reviewed the split UVD patch. [Archived submission and
-reply](https://lore-kernel.gnuweeb.org/amd-
-gfx/20261023083422.3049246-6-Prike.Liang%40amd.com/T/) |
-| 4.3 Bug report | Neither the commit nor the identified UVD discussion
-provides a separate incident report, reproducer, or affected-user count.
-|
-| 4.4 Series dependencies | The adjacent 4/8 addresses VCE’s scheduler-
-fence allocation. It changes a different file. The UVD patch builds and
-its direct and scheduled paths work in the isolated call-flow tests
-without that sibling. [Series discussion](https://lore-
-kernel.gnuweeb.org/amd-
-gfx/20261023083422.3049246-6-Prike.Liang%40amd.com/T/) |
-| 4.5 Stable discussion | I could not verify a separate technical
-nomination or objection on the stable list. The direct archive queries
-failed, and fallback searches yielded no independent stable discussion
-that could inform the verdict. |
+**Step 2.1**
+Record: [One file,
+`drivers/gpu/drm/amd/display/dc/hubp/dcn60/dcn60_hubp.c`, +3 lines.]
+[Function: `hubp60_program_deadline()`.] [Single-file surgical change.]
 
-### Phase 5 — Code semantics
+**Step 2.2**
+Record: Before, the function started straight into DLG deadline
+`REG_SET*` writes (`BLANK_OFFSET_0` and the rest). After, it first does
+`REG_WRITE(HUBPREQ_DEBUG_DB, 0)`. Affected path: normal hubp deadline
+programming, not an error path.
 
-| Step | Record: |
-|---|---|
-| 5.1 Modified function | `amdgpu_uvd_send_msg()` is the sole modified
-function. |
-| 5.2 Callers | `amdgpu_uvd_get_create_msg()` always requests direct
-submission. `amdgpu_uvd_get_destroy_msg()` requests direct submission
-for the IB test and scheduled submission for DRM file-close cleanup
-through `amdgpu_uvd_free_handles()`. |
-| 5.3 Callees and lifetime | `amdgpu_job_alloc()` skips
-`drm_sched_job_init()` for a null entity. `amdgpu_job_submit_direct()`
-reaches `amdgpu_ib_schedule()`, which emits and returns the hardware
-fence. UVD software initialization allocates and pins the test BO, and
-teardown frees it after ring finalization. The decode test waits after
-create and after destroy. If create times out, it returns before writing
-destroy into the same BO. |
-| 5.4 Reachability | A scheduler job timeout can enter
-`amdgpu_device_gpu_recover()`. The ASIC reset path reaches
-`amdgpu_device_reinit_after_reset()` → `amdgpu_ib_ring_tests()` → the
-UVD `test_ib` callback. This runs while recovery holds the reset-domain
-lock. Delayed initialization and the owner-readable `amdgpu_test_ib`
-debugfs entry also invoke the ring tests. |
-| 5.5 Comparable code | Local JPEG and VCN direct tests already submit
-with a null entity. Local VCE has the analogous scheduler-fence issue.
-UVD 6.0 and 7.0 encode tests also reference `uvd.ib_bo` through separate
-helpers. The common ring-test loop invokes its callbacks sequentially. |
+**Step 2.3**
+Record: [Hardware workaround / missing register programming.] Every
+older hubp that programs this register forces a known value before
+deadlines: DCN2/DCN3.2/DCN4.01 write `1 << 8`, DCN4.2 writes `0` (“put
+DLG in mission mode”). DCN6’s `hubp60_program_deadline()` was added
+without that write. `hubp401_init`, which DCN6 uses as `.hubp_init`,
+only calls `hubp_reset()` and does not touch the register.
+`hubp401_vready_at_or_After_vsync()`, called just before the deadline
+program, only updates `DCHUBP_CNTL`.
 
-### Phase 6 — Local-tree applicability
+The DCN 6.0 header defines the register as one 32-bit field
+(`HUBP0_HUBPREQ_DEBUG_DB__HUBPREQ_DEBUG_MASK` = `0xFFFFFFFF`) at
+`regHUBP0_HUBPREQ_DEBUG_DB` = `0x0606`, and `HUBP_REG_LIST_DCN60_RI`
+includes `SRI_ARR(HUBPREQ_DEBUG_DB, HUBP, id)`, so the write targets a
+real mapped register. Writing 0 matches DCN4.2 in this tree. The author
+of this patch is the same engineer who added the original DCN2 “disable
+dlg test mode” write.
 
-| Step | Record: |
-|---|---|
-| 6.1 Target | `git describe HEAD` returned `v7.3.6` at `1a0388846138`.
-The Makefile independently reports `7.3.6`. Both affected operations are
-present in the [local submission helper](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/amdgpu_uvd.c:1107). |
-| 6.2 Application | `git apply --check --verbose` succeeded. The local
-file and the candidate’s parent have the identical blob `cd35ff7ca864`.
-No context adjustment or prerequisite patch is needed. |
-| 6.3 Equivalent fix | Local history contains the earlier timeout and
-wait changes. Inspection of `HEAD` confirms that it still passes the
-entity and still reserves and fences the BO after a direct submission. |
+**Step 2.4**
+Record: [Obviously correct and minimal.] [Regression risk is low: one
+debug-register store of 0 at the start of an existing programming
+function, same value DCN4.2 already uses. No lock, no API, no structure
+change.]
 
-### Phase 7 — Subsystem context
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT**, driver-specific. The affected
-callback is registered by the AMDGPU UVD 3.1, 4.2, 5.0, 6.0, and 7.0
-implementations. |
-| 7.2 Activity | The last 20 local AMDGPU commits include fixes for
-eviction fencing, reset handling, and multimedia initialization. UVD-
-specific history also shows recent teardown and ring-initialization
-fixes. Blame dates the two operations under review much earlier. |
+**Step 3.1**
+Record: [The unfixed function was introduced by `7f7d7ea1fa515`
+(“drm/amd/display: Add new sources for DCN6”, Aurabindo Pillai,
+2026-07-22, committed 2026-08-06).] `git blame` attributes every line of
+`hubp60_program_deadline()` to that commit. It is an ancestor of HEAD.
+Linux 7.3 was tagged 2026-10-18 (`c03c1a14507d`), so the bug has been in
+this series since DCN6 landed.
 
-### Phase 8 — Impact and risk
+**Step 3.2**
+Record: No Fixes: tag. The omission is the missing mission-mode write
+when `dcn60_hubp.c` was added. Not applicable as a SHA lookup.
 
-| Step | Record: |
-|---|---|
-| 8.1 Affected users | Systems running `CONFIG_DRM_AMDGPU` with a ready
-UVD ring that uses this callback. A reset can run the test independently
-of whether the workload that timed out was decoding video. |
-| 8.2 Trigger | Each direct test message enters the scheduler-fence
-allocator and BO reservation path on success. Memory reclaim depends on
-allocation pressure. The uninterruptible wait requires fence-slot
-reservation to fail. A direct unprivileged way to force those conditions
-and their field frequency are unverified. |
-| 8.3 Severity | **HIGH** for GPU availability. On fence-slot allocation
-failure, `amdgpu_bo_fence()` calls `dma_fence_wait(f, false)` with
-`MAX_SCHEDULE_TIMEOUT`. If the test command fails to complete, recovery
-can stall there before the caller reaches `dma_fence_wait_timeout()`.
-The DMA-fence locking rules also expressly prohibit reservation locking
-and `GFP_KERNEL` allocation in paths needed for fence completion. [BO
-fencing](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/amdgpu_object.c:1443) · [Fence
-wait](/home/sasha/linux-cve/include/linux/dma-fence.h:742) · [DMA-fence
-locking rules](/home/sasha/linux-cve/drivers/dma-buf/dma-fence.c:93) |
-| 8.4 Trade-off | **High benefit on affected systems, low regression
-risk.** The fix removes a wait that can defeat recovery’s timeout. The
-hardware fence, pinned test buffer, and scheduled BO fencing account for
-the synchronization and lifetime requirements on both paths. |
+**Step 3.3**
+Record: [Only two commits touch this file in this tree: `7f7d7ea1fa515`
+(add DCN6 sources) and `419514832589` (color manager / MCM blend LUT).]
+[No prerequisite refactor.] [On the mailing list this was patch 14/82 of
+the weekly “DC Patches August 17, 2026” dump. The hunk stands alone; the
+surrounding lines in v7.3.6 match the patch context exactly.]
 
-### Phase 9 — Synthesis
+**Step 3.4**
+Record: [Ilya Bakoulin is a long-time AMD display author. `git blame` on
+`dcn20_hubp.c` shows he wrote the DCN2 `HUBPREQ_DEBUG_DB` disable (`1 <<
+8`, comment “disable_dlg_test_mode”) in 2019. Dillon Varone reviewed
+this patch. Alex Deucher committed the series.]
 
-**9.1 Record:** The evidence for backporting is the reachable recovery
-path, the explicit DMA-fence locking rules, the unbounded fallback ahead
-of a bounded test, the existing per-message waits, maintainer review,
-and a clean local build. The main limitation is validation on physical
-UVD hardware. Field incidence and exhaustive mailing-list history remain
-unknown.
+**Step 3.5**
+Record: [No dependent commit. `REG_WRITE`, `hubp2`, and the
+`HUBPREQ_DEBUG_DB` register member already exist. The patch applies as a
+standalone addition.]
 
-**9.2 Record:**
+## Phase 4: Mailing list
 
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | **PASS** | Maintainer review,
-successful patched-object build, and seven focused tests of direct and
-scheduled control flow. Hardware reset behavior was not exercised. |
-| Fixes a real bug affecting users | **PASS** | The local recovery
-callback executes the reclaim-capable allocator and reservation path. |
-| Fixes an important issue | **PASS** | The allocation-failure fallback
-can stall GPU recovery before its timeout. |
-| Small and contained | **PASS** | One function, one file, 6 additions
-and 5 deletions. |
-| No new feature or API | **PASS** | The changes are internal to an
-existing submission helper. |
-| Applies to the local tree | **PASS** | Exact preimage, successful
-apply check, and successful compilation. |
+**Step 4.1**
+Record: [https://lore.kernel.org/amd-
+gfx/20260818202139.4172592-15-IVAN.LIPSKI@amd.com/] [Single revision; no
+v2.] [No replies on the patch itself, no NAK.] [Series-level Tested-by
+from Dan Wheeler, not a per-patch stable nomination.]
 
-**9.3 Record:** No exception is needed. This qualifies as a runtime
-recovery fix.
+`b4 dig -c` was not usable: the commit is not in this checkout, so there
+is no local SHA. Lore search by subject found the submission. The series
+was pulled for 7.4 (Dave Airlie’s drm pull, and Alex Deucher’s amdgpu
+drm-next-7.4 pull both index this subject). Nothing later on amd-gfx
+changes the DCN6 value.
 
-**9.4 Record:** The verified recovery hazard and the existing
-synchronization justify taking the UVD patch on its own for `v7.3.6`.
+**Step 4.2**
+Record: [Cc list is the AMD display set: Harry Wentland, Leo Li,
+Aurabindo Pillai, Roman Li, Wayne Lin, Tom Chung, Fangzhi Zuo, Dan
+Wheeler, Ray Wu, Ivan Lipski, Alex Hung, plus the author and reviewer.
+Sent to amd-gfx.]
 
-### Verification
+**Step 4.3**
+Record: [No separate bug report, syzbot, or bugzilla link. The failure
+mode is stated by the display owner: underflow when the debug register
+is not cleared. Dan Wheeler tested the whole 82-patch series on Ubuntu
+26.04, GNOME Wayland (https://lore.kernel.org/amd-gfx/DS0PR12MB6534685A9
+3A8792C41ED2FE39CA02@DS0PR12MB6534.namprd12.prod.outlook.com/).]
 
-| Phase | Verification action and result |
-|---|---|
-| 1 | Read the supplied message and `git show -s --format=fuller
-1473ee6ae24d`. Confirmed authorship, intent, and all three trailers. |
-| 2 | Inspected `git show --numstat` and both diff hunks against the
-local function. Confirmed the 6/5 count, branch placement, and common
-fence-return code. |
-| 3 | Ran line-range `git blame`, inspected the introducing and follow-
-up diffs, and checked ancestry with `git merge-base --is-ancestor`
-against release tags and `HEAD`. Checked path-limited file and author
-histories and the AMDGPU entry in `MAINTAINERS`. |
-| 4 | Ran `b4 dig -c`, retried the lookup, and ran its `-a` and `-w`
-modes. Lore returned server errors. Manual archive and mirror searches
-recovered the three postings, split request, recipients, and final
-review. Direct stable-list searches remained inconclusive. |
-| 5 | Used local symbol searches and read the UVD callers, BO allocation
-and teardown, job allocation and submission, fence implementations,
-reset dispatch, debugfs entry, ring tables, and sibling tests. Confirmed
-the [test’s two waits](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/amdgpu_uvd.c:1311) and [reset-time
-invocation](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c:5247). |
-| 6 | Checked `HEAD`, Makefile version, file history, blob IDs, and
-patch applicability. Built the exact patched `amdgpu_uvd.o` with Kbuild
-in a temporary x86-64 build with `CONFIG_DRM_AMDGPU=y`. Confirmed the
-expected symbols with `nm` and verified the checkout’s UVD source was
-untouched. |
-| 7 | Checked the AMDGPU Kconfig and Makefile, UVD callback
-registrations, maintainer list, and the last 20 subsystem commits. |
-| 8 | Traced both `GFP_KERNEL` allocations, the TTM reservation lock,
-fence-slot failure, `MAX_SCHEDULE_TIMEOUT`, and the caller’s error
-handling. Ran the original and patched functions with mocked kernel
-dependencies for seven cases each: direct success, create timeout,
-destroy timeout, job allocation failure, direct submission failure,
-scheduled success, and scheduled dependency failure. All checks passed.
-|
-| 9 | Compared the evidence with the [local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:8). The environment exposed no `/dev/dri` device, so physical
-GPU recovery, hardware timing, and field incidence remain
-**unverified**. |
+**Step 4.4**
+Record: [Part of a weekly DC batch. This patch does not depend on the
+other 81. No follow-up that replaces the `0` write.]
+
+**Step 4.5**
+Record: [No stable-list discussion of this DCN6 change. Stable hits for
+`HUBPREQ_DEBUG_DB` are older, unrelated patches (seamless boot, hubp
+cache reset on power-gating).]
+
+## Phase 5: Call chain
+
+**Step 5.1**
+Record: [`hubp60_program_deadline()` only. It is static and called from
+`hubp60_setup()`.]
+
+**Step 5.2**
+Record: [`hubp60_setup` is `.hubp_setup2` on `dcn60_hubp_funcs`. Callers
+of `hubp_setup2`: `dcn50_update_dchubp_dpp()` and
+`dcn50_update_dchubp_dpp_sequence()` (via `hwss_add_hubp_setup2` →
+`hwss_hubp_setup2`). DCN6’s hwseq table sets `.update_dchubp_dpp =
+dcn50_update_dchubp_dpp` and `.update_dchubp_dpp_sequence =
+dcn50_update_dchubp_dpp_sequence`. `dcn401_program_pipe()`, which DCN6
+uses as `.program_pipe`, calls `dc->hwss.update_dchubp_dpp()` on plane
+updates. Trigger flag: `pipe_ctx->update_flags.bits.hubp_rq_dlg_ttu`.
+Context: display commit / modeset, not interrupt context.]
+
+**Step 5.3**
+Record: [`hubp60_setup` calls `hubp401_vready_at_or_After_vsync`,
+`hubp401_program_requestor`, then `hubp60_program_deadline`. The
+deadline function writes DLG/TTU hubp registers through `REG_SET` /
+`REG_WRITE`.]
+
+**Step 5.4**
+Record: [Userspace DRM atomic commit → `dcn60_apply_ctx_to_hw` /
+`dcn50_program_front_end_for_ctx` → block sequence →
+`dcn401_program_pipe` → `dcn50_update_dchubp_dpp` → `hubp60_setup` →
+`hubp60_program_deadline`. Reachable from ordinary display use on
+`AMDGPU_FAMILY_GC_13_0_1` (`DCN_VERSION_6_0` in `dc_resource.c`).]
+
+**Step 5.5**
+Record: [The same mission-mode write already exists for DCN4.01
+(`dcn401_hubp.c`, value `1 << 8`) and DCN4.2 (`dcn42_hubp.c`, value
+`0`). DCN5 uses `hubp401_setup`, so it gets the DCN4.01 write. DCN6 is
+the generation that dropped it.]
+
+## Phase 6: This tree
+
+**Step 6.1**
+Record: [Yes. `git describe HEAD` is `v7.3.6` (Makefile `VERSION = 7`,
+`PATCHLEVEL = 3`, `SUBLEVEL = 6`).
+`drivers/gpu/drm/amd/display/dc/hubp/dcn60/dcn60_hubp.c` exists.
+`hubp60_program_deadline()` starts at line 21 and does not write
+`HUBPREQ_DEBUG_DB`. Bug introduced with DCN6 on 2026-08-06, before Linux
+7.3.]
+
+**Step 6.2**
+Record: [Clean apply. The patch context (`struct dcn20_hubp *hubp2 =
+TO_DCN20_HUBP(hubp);` then the `BLANK_OFFSET_0` `REG_SET_2`) matches
+this file at lines 26–31. No later churn inside the function.]
+
+**Step 6.3**
+Record: [No other fix for this register in `dcn60_hubp.c`. `git log
+--grep='Clear HUBPREQ_DEBUG_DB' --
+drivers/gpu/drm/amd/display/dc/hubp/dcn60/` is empty.]
+
+## Phase 7: Subsystem
+
+**Step 7.1**
+Record: [DRM AMD display, DCN 6.0 hubp. Criticality: IMPORTANT for users
+of that GPU, peripheral relative to the whole kernel. Display underflow
+is a functional failure of the screen.]
+
+**Step 7.2**
+Record: [DCN6 is new in this series (one follow-up commit after the
+initial import) and actively developed upstream. The missing write is an
+omission from the initial import, which is why 7.3.y still has it.]
+
+## Phase 8: Impact and risk
+
+**Step 8.1**
+Record: [Driver-specific: AMD GPUs that select `DCN_VERSION_6_0`
+(`AMDGPU_FAMILY_GC_13_0_1`). CONFIG_DRM_AMD_DC / the amdgpu display
+path.]
+
+**Step 8.2**
+Record: [Runs whenever hubp DLG/TTU deadlines are programmed
+(`hubp_rq_dlg_ttu`), which is a normal modeset and plane-update path.
+Not a privilege boundary. The author limits the underflow to “some
+instances,” consistent with a debug register whose reset value or
+leftover contents is not always the bad value.]
+
+**Step 8.3**
+Record: [Display underflow: visible corruption, flicker, or dropped
+frames on the pipe. The driver already has underflow status/clear
+helpers (`hubp_clear_underflow`, `did_underflow_occur`). Severity: HIGH
+for affected machines. It is not a kernel oops or filesystem
+corruption.]
+
+**Step 8.4**
+Record: [Benefit: high for DCN6 display users; the screen can underflow
+without it. Risk: very low, three lines, one register write of a value
+already used on DCN4.2. Benefit outweighs risk.]
+
+## Phase 9: Synthesis
+
+**Step 9.1**
+For backporting:
+- Real, user-visible display bug on hardware this tree already supports.
+- Same programming DCN4.2 already does, written by the engineer who owns
+  this register sequence.
+- Reviewed by Dillon Varone; the weekly series was tested by Dan
+  Wheeler.
+- Three lines, no new API, context matches v7.3.6, register offset is
+  present (`0x0606`).
+- Reachable from normal atomic commits.
+
+Against:
+- No public bug tracker or syzbot report; the failure is “in some
+  instances,” not every frame.
+- It shipped inside an 82-patch DC dump, but the change itself has no
+  dependency on the rest.
+- Underflow is visual, not a panic.
+
+Unresolved: the public register header does not document which bit is
+“DLG test mode” on DCN6 (the field mask is the whole register). The
+value `0` is taken from the author’s patch and from the DCN4.2 precedent
+in this tree, not from a bitfield comment in `dcn_6_0_0_sh_mask.h`.
+
+**Step 9.2**
+1. Obviously correct and tested? PASS. Matches the existing DCN4.2
+   mission-mode write; series tested by AMD display validation; reviewer
+   is an AMD display engineer.
+2. Fixes a real bug that affects users? PASS. DCN6 hubp never clears
+   `HUBPREQ_DEBUG_DB`; the author states that leaves DLG test mode
+   enabled and can underflow.
+3. Important issue? PASS. Display underflow on a supported GPU. Severity
+   HIGH (functional display failure), not a crash.
+4. Small and contained? PASS. +3 lines, one function, one file.
+5. No new features or APIs? PASS. Forces an existing debug register to
+   the mission-mode value.
+6. Can apply to the local tree? PASS. Buggy function and register are
+   present; hunk context matches.
+
+**Step 9.3**
+Record: [Hardware workaround for existing DCN6 display hardware. The
+driver and the register are already in this tree; only the missing clear
+is new.]
+
+**Step 9.4**
+v7.3.6 contains the DCN6 hubp and the bug. The fix is the same class of
+display-register programming stable already carries for earlier DCN
+generations, it is self-contained, and it applies cleanly here.
+
+Verification:
+- [Phase 1] Parsed the provided commit message: Reviewed-by Dillon
+  Varone, Tested-by Dan Wheeler, SOBs from Bakoulin, Lipski, Deucher. No
+  Fixes: or Cc: stable.
+- [Phase 1] Lore raw patch
+  `20260818202139.4172592-15-IVAN.LIPSKI@amd.com` matches the diff (3
+  lines, `REG_WRITE(HUBPREQ_DEBUG_DB, 0)` in `hubp60_program_deadline`).
+- [Phase 2] Local file lines 21–48: `hubp60_program_deadline()` does not
+  write `HUBPREQ_DEBUG_DB` before `BLANK_OFFSET_0`.
+- [Phase 2] Sibling writes: `dcn401_hubp.c:329` writes `1 << 8`;
+  `dcn42_hubp.c:164` writes `0`; `dcn20_hubp.c:178` writes `1 << 8` with
+  the “disable_dlg_test_mode” comment.
+- [Phase 2] `dcn60_hubp.c:435` sets `.hubp_init = hubp401_init`;
+  `hubp401_init` only calls `hubp_reset()`, which does not touch the
+  register.
+- [Phase 2] `dcn_6_0_0_offset.h`: `regHUBP0_HUBPREQ_DEBUG_DB` =
+  `0x0606`. Mask is the full 32-bit debug field. `dcn60_resource.h`
+  lists the register.
+- [Phase 3] `git describe HEAD` = `v7.3.6`. `git blame` of the function
+  is entirely `7f7d7ea1fa515` (2026-08-06). `git merge-base --is-
+  ancestor 7f7d7ea1fa515 HEAD` succeeded. Linux 7.3 tag is 2026-10-18.
+- [Phase 3] `git log --oneline --
+  drivers/gpu/drm/amd/display/dc/hubp/dcn60/dcn60_hubp.c` shows only the
+  import and one later color-manager commit. No clear of this register.
+- [Phase 3] `git blame` of `dcn20_hubp.c` line 178 is Ilya Bakoulin,
+  2019.
+- [Phase 4] Lore thread has no reply on patch 14. Dan Wheeler’s cover
+  reply gives Tested-by for the series on Ubuntu 26.04 / GNOME Wayland.
+  No later amd-gfx patch changes the DCN6 value. No stable-list thread
+  for this subject.
+- [Phase 4] `b4 dig -c` not run: commit is not in this tree, so there is
+  no local SHA. Lore subject search was used instead.
+- [Phase 5] `dcn60_init.c` sets `.update_dchubp_dpp =
+  dcn50_update_dchubp_dpp` and `.program_pipe = dcn401_program_pipe`.
+  `dcn401_program_pipe` calls `dc->hwss.update_dchubp_dpp`.
+  `dcn50_update_dchubp_dpp` calls `hubp_setup2` when `hubp_rq_dlg_ttu`
+  is set. `dcn60_hubp.c` sets `.hubp_setup2 = hubp60_setup`, which calls
+  `hubp60_program_deadline`.
+- [Phase 6] `AMDGPU_FAMILY_GC_13_0_1` maps to `DCN_VERSION_6_0` in
+  `dc_resource.c` and creates the DCN6 resource pool.
+- [Phase 8] Failure mode is display underflow as stated by the author.
+  No stack trace or oops was found, and none is claimed.
+- UNVERIFIED: Which exact silicon stepping leaves `HUBPREQ_DEBUG_DB`
+  non-zero, and how often underflow is visible. The patch text is the
+  only source for “some instances.” That does not change the decision:
+  the missing write is real, the register exists, and the fix matches
+  the programming already used for DCN4.2.
 
 **YES**
 
- drivers/gpu/drm/amd/amdgpu/amdgpu_uvd.c | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ drivers/gpu/drm/amd/display/dc/hubp/dcn60/dcn60_hubp.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_uvd.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_uvd.c
-index cd35ff7ca8642..d88dde859615d 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_uvd.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_uvd.c
-@@ -1115,7 +1115,8 @@ static int amdgpu_uvd_send_msg(struct amdgpu_ring *ring, struct amdgpu_bo *bo,
- 	uint64_t addr;
- 	int i, r;
+diff --git a/drivers/gpu/drm/amd/display/dc/hubp/dcn60/dcn60_hubp.c b/drivers/gpu/drm/amd/display/dc/hubp/dcn60/dcn60_hubp.c
+index d22fe26aae623..01b6b3ed5a998 100644
+--- a/drivers/gpu/drm/amd/display/dc/hubp/dcn60/dcn60_hubp.c
++++ b/drivers/gpu/drm/amd/display/dc/hubp/dcn60/dcn60_hubp.c
+@@ -25,6 +25,9 @@ static void hubp60_program_deadline(
+ {
+ 	struct dcn20_hubp *hubp2 = TO_DCN20_HUBP(hubp);
  
--	r = amdgpu_job_alloc_with_ib(ring->adev, &adev->uvd.entity,
-+	r = amdgpu_job_alloc_with_ib(ring->adev,
-+				     direct ? NULL : &adev->uvd.entity,
- 				     AMDGPU_FENCE_OWNER_UNDEFINED,
- 				     64, direct ? AMDGPU_IB_POOL_DIRECT :
- 				     AMDGPU_IB_POOL_DELAYED,
-@@ -1160,11 +1161,11 @@ static int amdgpu_uvd_send_msg(struct amdgpu_ring *ring, struct amdgpu_bo *bo,
- 			goto err_free;
- 
- 		f = amdgpu_job_submit(job);
--	}
- 
--	amdgpu_bo_reserve(bo, true);
--	amdgpu_bo_fence(bo, f, false);
--	amdgpu_bo_unreserve(bo);
-+		amdgpu_bo_reserve(bo, true);
-+		amdgpu_bo_fence(bo, f, false);
-+		amdgpu_bo_unreserve(bo);
-+	}
- 
- 	if (fence)
- 		*fence = dma_fence_get(f);
++	/* Make sure DLG test mode is disabled */
++	REG_WRITE(HUBPREQ_DEBUG_DB, 0);
++
+ 	/* DLG - Per hubp */
+ 	REG_SET_2(BLANK_OFFSET_0, 0,
+ 		REFCYC_H_BLANK_END, dlg_attr->refcyc_h_blank_end,
 -- 
 2.53.0
 
