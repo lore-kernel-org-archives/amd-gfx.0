@@ -2,46 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 081C1606A31A
-	for <amd-gfx@archiver.kernel.org>; Sun, 20 Dec 2026 18:56:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71714606A31A
+	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 05:37:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cbSXQfzd
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VRlRoVvo
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9002E10E2F4;
-	Sun, 20 Dec 2026 18:56:23 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0314E10E2F4;
- Sun, 20 Dec 2026 18:56:18 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0E96F10E146;
+	Mon, 21 Dec 2026 05:36:58 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C906210E146;
+ Mon, 21 Dec 2026 05:36:51 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id D845E600FC;
- Sun, 20 Dec 2026 18:56:16 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C22A1F000D9;
- Sun, 20 Dec 2026 18:56:16 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 7BC434079C;
+ Mon, 21 Dec 2026 05:36:51 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3566C1F000DE;
+ Mon, 21 Dec 2026 05:36:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797792976;
- bh=MYpd35FK9UleRZlunnSnoZSC4I6K2MZdadatGgYGSsE=;
+ s=k20260515; t=1797831411;
+ bh=BOmxh2Bug21+9J1FUKVUi+jOGE2ieszj5LS41jxB0NM=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=cbSXQfzd7VLK3fBEivsqmeeqOpX3HxIL/Pi8ITNkl0vYrRgcq0VLQLu7aJbm5phOC
- S4wbEsLBk/tHh0qcUoPSL314G9WMOHiw0rEtcTbrx8U9aLa2Bowab8I5dC4k4v6IUo
- 17eVsXDWhEgKgEkCzrPBnm/8Nyz4GrCELkjKUuTWt/Xx2AlgYmX4g5zvLyWJt4LrGl
- jljewXVEoB+zjSkfMDak5bEaTbfeUMiVSD+9jAgn3442NeF7Wj51BpYna0XTHZnkFz
- ZZvRxYPCGrsxzlHR8gzEjFVENXjmA8TXQM/c101b7zKigrQqNruqZYPyvgXrAvC9pl
- 8E88w45dNPnoA==
-Message-ID: <sashiko-outbox-280629@kernel.org>
+ b=VRlRoVvo+InKVkuxgnYeOYq5taV65a91aNS99Vc/AHbqlZcMYUW8DpKpr6QIzZKpu
+ K/VLmsmX8PrRxF3m9vVusNcSmwAcrP5uAX/lisfoToOif0BMfCAS5MSXQ/RtMG5ZgS
+ sLdYvGq5uUNnH850C+fFByJYROJj06rLi4Fq/lZ6/k6tjuXbWsagKZ2D/Kh2pelGP4
+ 5vmDN9NNkKiWf+gESh5PY+pbIdaJ4Dd7PKB8Xiln9pddisJLyj9ZYhp+AReGx8IYz9
+ fiaLNXP5AcPMQpJzDofdetnYLhh82g0/NfYK9o6WOS5zo9GDch6m8eiEhr3M6vRQXK
+ fzUJMQ43FMs1Q==
+Message-ID: <sashiko-outbox-280980@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 2/2] drm/amd/display: Check the FRL link again while
- a Samsung TV wakes up
-To: =?utf-8?b?QW5kcnplaiBQacSFdHlzemVr?= <andrzej.piatyszek@gmail.com>,
+Subject: Re: [PATCH v4 RESEND] drm/amd/amdgpu: Add 5K Support for iMac20, 1
+ and iMac20, 2
+To: "Atharva Tiwari" <atharvatiwarilinuxdev@gmail.com>,
  amd-gfx@lists.freedesktop.org
 Cc: dri-devel@lists.freedesktop.org
-In-Reply-To: <20261220183843.344130-3-andrzej.piatyszek@gmail.com>
-References: <20261220183843.344130-1-andrzej.piatyszek@gmail.com>
- <20261220183843.344130-3-andrzej.piatyszek@gmail.com>
+In-Reply-To: <20261221050606.58442-1-atharvatiwarilinuxdev@gmail.com>
+References: <20261221050606.58442-1-atharvatiwarilinuxdev@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 18:56:16 +0000
+Date: Mon, 21 Dec 2026 05:36:50 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -53,7 +52,7 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
@@ -62,383 +61,432 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Thank you for your contribution! Sashiko AI review found 11 potential
 issues to consider:
-- [Medium] drm/amd/display: amdgpu_dm_wait_for_frl_sink() drops sink on
-  EDID fail
-- [Medium] drm/amd/display: dm_frl_should_wait() misses DC
-  is_hdmi_frl_in_use() checks
-- [Medium] drm/amd/display: TOCTOU with dm_hw_fini() crashes
-  amdgpu_dm_i2c_xfer()
-- [Medium] drm/amd/display: amdgpu_dm_wait_for_frl_sink() deadlocks on
-  GPU reset
-- [Medium] drm/amd/display: FRL wake wait races dm_suspend() into D3
-  hardware access
-- [Medium] drm/amd/display: dc_lock held across FRL retries stalls
-  commits and boot cap
-- [Medium] drm/amd/display: synchronous FRL wait blocks delayed_hpd_wq
-  and suspend flush
-- [Medium] drm/amd/display: frl_wake_gave_up latches permanently and
-  stalls on rate cap
-- [Medium] drm/amd/display: FRL wake wait bypassed on S3/S4 resume and
-  HPD debounce
-- [Low] drm/amd/display: unmarked stores race READ_ONCE() in
-  dm_frl_wait_allowed()
-- [Low] drm/amd/display: KUnit FRL wake tests sleep 1s each as
-  normal-speed cases
+- [High] drm/amdgpu: DM-before-SMU reorder breaks DCN2.0 SMU init on
+  iMac20,1/20,2
+- [Medium] drm/amd/display: S3/S4 resume skips DP_APPLE_5K_TILE_MODE
+  before SMU
+- [Medium] drm/amd/display: DP AUX write under dc_lock on non-modeset
+  commits
+- [Medium] drm/amd/display: dm_encoder_helper_atomic_check() forces
+  RMX_FULL scaling
+- [Medium] drm/amd/display: degenerate [10, 10] max bpc range rejects 8
+  bpc requests
+- [Medium] drm/amd/display: incomplete EDID restore in
+  amdgpu_dm_connector_get_modes()
+- [Medium] drm/amd/display: NULL deref of dm->adev->pdev in
+  retrieve_dmi_info()
+- [Low] drm/amd/display: stale imac5K_using_5K and hardcoded links[0] in
+  commit/resume
+- [Low] drm/amd/display: undisclosed iMacPro1,1 quirk and duplicated DMI
+  tables
+- [Low] drm/amd/display: KCSAN data race on quirk_entries in
+  retrieve_dmi_info()
+- [Low] drm/amd/display: unexplained DPCD quirk in
+  dp_transition_to_video_idle()
 --
 
-commit 5f0f40a9901ff75e1fb8f4c83be86c6c0f2b7736
-Author: Andrzej Pi=C4=85tyszek <andrzej.piatyszek@gmail.com>
+commit b96e05809ccebcf4462d6b3eea09b959e3f0d4a1
+Author: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
 
-drm/amd/display: Check the FRL link again while a Samsung TV wakes up
+drm/amd/amdgpu: Add 5K Support for iMac20, 1 and iMac20, 2
 
-This commit adds a frl_wake_timeout_ms panel quirk for the Samsung QE65Q80T
-TV and retries dc_link_detect() every second during boot and hotplug until
-HDMI FRL trains at the sink's advertised rate or the timeout expires.
+This commit adds 5K tiled display support for Apple iMac20,1, iMac20,2, and
+iMacPro1,1 systems by programming DPCD register 0x4F1, adjusting link
+detection, training, and timing synchronization for the companion tile link,
+and initializing the display IP block before SMU on iMac20,1 and iMac20,2.
+
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c b/drivers/gpu/=
+drm/amd/amdgpu/amdgpu_discovery.c
+> index 22cec7ac57fde..25068c3565827 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c
+
+[ ... ]
+
+> @@ -4062,15 +4089,25 @@ int amdgpu_discovery_set_ip_blocks(struct amdgpu_=
+device *adev)
+>  		}
+>  	}
+> =20
+> +	/* TODO: We should enable 5K in EFI and remove this quirk */
+> +	imac5k =3D amdgpu_discovery_is_imac5k(adev);
+> +	if (unlikely(imac5k)) {
+> +		r =3D amdgpu_discovery_set_display_ip_blocks(adev);
+> +		if (r)
+> +			return r;
+> +	}
+> +
+>  	if (likely(adev->firmware.load_type =3D=3D AMDGPU_FW_LOAD_PSP)) {
+>  		r =3D amdgpu_discovery_set_smu_ip_blocks(adev);
+>  		if (r)
+>  			return r;
+>  	}
+> =20
+> -	r =3D amdgpu_discovery_set_display_ip_blocks(adev);
+> -	if (r)
+> -		return r;
+> +	if (likely(!imac5k)) {
+> +		r =3D amdgpu_discovery_set_display_ip_blocks(adev);
+> +		if (r)
+> +			return r;
+> +	}
+
+[Severity: High]
+Does moving the display IP block ahead of SMU break DCN 2.0 SMU
+initialization on iMac20,1 and iMac20,2?
+
+amdgpu_device_ip_hw_init_phase2() runs hw_init() in ip_blocks[] order, so
+dm_hw_init() now executes before smu_hw_init() sets adev->pm.dpm_enabled.
+Inside dcn20_resource_construct(), init_soc_bounding_box() queries
+get_uclk_dpm_states() and get_maximum_sustainable_clocks(), and then
+set_wm_ranges() programs the watermark clock ranges; all three return
+-EOPNOTSUPP while adev->pm.dpm_enabled is false, and pp_nv_set_wm_ranges()
+silently discards the error.
+
+As a result, DCN 2.0 DML runs with uncalibrated static SOC clock
+assumptions.  Because set_wm_ranges() is only called once during resource
+construction, WATERMARKS_EXIST is never set in smu->watermarks_bitmap,
+permanently skipping watermark table uploads and SMU_MSG_NumOfDisplays
+notifications in navi10_display_config_changed() for the entire boot,
+including across S3 resume.
 
 > diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/=
 gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-> index 83eb5a7a15c60..b4d63eab8c6d5 100644
+> index 67bbf95a8c7ab..da813de026f3e 100644
 > --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
 > +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
 
 [ ... ]
 
-> +	/*
-> +	 * DC drives FRL on one HDMI link at a time. While another link has an
-> +	 * FRL stream, DC links this sink without FRL training, so waiting can't
-> +	 * help.
-> +	 */
-> +	for (i =3D 0; state && i < state->stream_count; i++) {
-> +		if (state->streams[i]->link !=3D link &&
-> +		    dc_is_hdmi_frl_signal(state->streams[i]->signal))
-> +			return false;
-> +	}
-
-[Severity: Medium]
-Does dm_frl_should_wait() miss the other conditions where DC's
-is_hdmi_frl_in_use() disables FRL training?
-
-In link_detection.c, is_hdmi_frl_in_use() also returns true when another li=
-nk
-already has a local_sink with SIGNAL_TYPE_HDMI_FRL even with zero active
-streams (for example, another HDMI 2.1 display probed earlier at boot), or
-when two HDMI streams are active and either uses FRL.  In those cases DC
-forces frl_verified_link_cap.frl_link_rate to 0, so waiting loops until
-timeout, stalling boot or hotplug and latching frl_wake_gave_up on hotplug.
-
-[ ... ]
-
-> +	return drm_scdc_readb(&aconnector->i2c->base, SCDC_SINK_VERSION,
-> +			      &version) =3D=3D 0 && version;
-> +}
-
-[Severity: Medium]
-Can this drm_scdc_readb() call race with dm_hw_fini() and crash in
-amdgpu_dm_i2c_xfer()?
-
-During shutdown or device unbind, dm_hw_fini() releases i2c_devres_group
-without holding dc_lock and before amdgpu_dm_fini() drains delayed_hpd_wq or
-flushes low-IRQ HPD workers.  That runs i2c_del_adapter(), which zeroes
-adap->dev (including driver_data), so amdgpu_dm_i2c_xfer() gets NULL from
-i2c_get_adapdata() and dereferences i2c->ddc_service:
-
-CPU0 (HPD worker)                 CPU1 (shutdown/unbind)
-dm_frl_wait_allowed() -> true
-                                  adev->shutdown =3D true
-                                  dm_hw_fini()
-                                    devres_release_group(i2c_devres_group)
-                                      i2c_del_adapter()
-                                        memset(&adap->dev, 0, ...)
-drm_scdc_readb(&aconnector->i2c->base, ...)
-  amdgpu_dm_i2c_xfer()
-    i2c =3D i2c_get_adapdata(...)   /* NULL */
-    i2c->ddc_service              <-- NULL pointer dereference
-
-Similarly, if the worker is preempted after dm_frl_wait_allowed() in
-amdgpu_dm_wait_for_frl_sink(), amdgpu_dm_fini() can destroy dmub_srv and fr=
-ee
-dmub_notify and dmub_bo before draining delayed_hpd_wq, causing
-dc_exit_ips_for_hw_access() or dc_link_detect() to use freed DMUB state.
-
+> @@ -4865,6 +4872,28 @@ static void amdgpu_dm_commit_streams(struct drm_at=
+omic_commit *state,
+>  	dc_exit_ips_for_hw_access(dm->dc);
+>  	WARN_ON(!dc_commit_streams(dm->dc, &params));
+> =20
+> +	if (dm->imac5K_support) {
+> +		for_each_new_crtc_in_state(state, crtc, new_crtc_state, i) {
+> +			dm_new_crtc_state =3D to_dm_crtc_state(new_crtc_state);
 > +
-> +static bool dm_frl_wait_allowed(struct amdgpu_device *adev)
-> +{
-> +	/*
-> +	 * A suspend and a GPU reset both wait for the hotplug work to finish,
-> +	 * and a shutdown removes the DDC buses that the next check would use.
-> +	 */
-> +	return !READ_ONCE(adev->shutdown) && !READ_ONCE(adev->in_suspend) &&
-> +	       !amdgpu_in_reset(adev);
-> +}
+> +			if (!dm_new_crtc_state->stream)
+> +				continue;
+> +
+> +			if (dm_new_crtc_state->stream->signal !=3D SIGNAL_TYPE_EDP)
+> +				continue;
+> +
+> +			if (new_crtc_state->mode.vdisplay =3D=3D 2880 &&
+> +			    new_crtc_state->mode.hdisplay =3D=3D 2560) {
+> +				const u8 value =3D 1;
+> +
+> +				core_link_write_dpcd(dm->dc->links[0],
+> +						     DP_APPLE_5K_TILE_MODE, &value, 1);
+> +				dm->dc->config.imac5K_using_5K =3D true;
+> +			} else
+> +				dm->dc->config.imac5K_using_5K =3D false;
+> +		}
+> +	}
 
 [Severity: Low]
-Should the concurrent writers to adev->shutdown and adev->in_suspend in
-amdgpu_device.c (amdgpu_device_fini_hw(), amdgpu_device_suspend(), and
-amdgpu_device_resume()) be updated to use WRITE_ONCE()?
+Can disabling the eDP CRTC leave dm->dc->config.imac5K_using_5K stale as
+true?
 
-Right now those stores are plain unmarked writes, so pairing them with
-lockless READ_ONCE() here causes a KCSAN data race warning.
+When the eDP CRTC is turned off (for example on DPMS off),
+dm_new_crtc_state->stream becomes NULL and the loop continues without
+clearing imac5K_using_5K.  If a GPU reset then occurs, dm_resume() sees the
+stale flag and writes DP_APPLE_5K_TILE_MODE to a powered-off link.
+
+Also, both this loop and dm_resume() hardcode dm->dc->links[0] instead of
+using dm_new_crtc_state->stream->link here or validating links[0] before
+dereferencing it in dm_resume().
+
+[Severity: Medium]
+Can this issue a synchronous DP AUX write under dm->dc_lock on non-modeset
+commits?
+
+Routine non-modeset commits on pre-DCN 3.2 hardware (such as color
+management updates or commits with state->allow_modeset) reach
+amdgpu_dm_commit_streams(), where dc_commit_streams() normally returns early
+as a no-op.  Executing core_link_write_dpcd() unconditionally here holds
+dm->dc_lock across a blocking AUX transfer (with up to 32 retries in
+drm_dp_dpcd_access()), stalling latency-sensitive waiters such as async
+cursor updates in amdgpu_dm_plane_handle_cursor_update().
+
+Gating this write on mode_set_reset_required or
+drm_atomic_crtc_needs_modeset(new_crtc_state) would avoid redundant AUX I/O
+on non-modeset commits.
 
 [ ... ]
 
-> +unsigned int amdgpu_dm_frl_wake_wait_ms(struct amdgpu_device *adev,
-> +					struct dc_link *link,
-> +					enum dc_detect_reason reason, bool detected)
-> +{
-> +	struct amdgpu_dm_connector *aconnector =3D link->priv;
+> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c =
+b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
+> index 8a039ef6e4b76..2e50c725c72a6 100644
+> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
+> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
+> @@ -123,6 +123,14 @@ STATIC_IFN_KUNIT int dm_encoder_helper_atomic_check(=
+struct drm_encoder *encoder,
+>  				       drm_mode_vrefresh(adjusted_mode));
+>  			dm_new_connector_state->scaling =3D RMX_ASPECT;
+>  		}
 > +
-> +	if (!detected || !aconnector || !link->local_sink ||
-> +	    !dm_frl_wait_allowed(adev))
-> +		return 0;
+> +		/* The 5K panel reports no scaling info, scale every non 5K mode to fu=
+ll */
+> +		if (aconnector->dc_link && aconnector->dc_link->dc->config.imac5K_supp=
+ort) {
+> +			if (crtc_state->mode.vdisplay !=3D 2880)
+> +				dm_new_connector_state->scaling =3D RMX_FULL;
+> +			else
+> +				dm_new_connector_state->scaling =3D RMX_OFF;
+> +		}
+>  		return 0;
+>  	}
+
+[Severity: Medium]
+Should this respect userspace scaling requests and default to RMX_ASPECT
+instead of unconditionally forcing RMX_FULL?
+
+Running this block without checking dm_new_connector_state->scaling =3D=3D
+RMX_OFF silently overwrites explicit DRM_MODE_SCALE_ASPECT and
+DRM_MODE_SCALE_CENTER requests from userspace.  When the driver picks a
+scaling mode itself, the default should preserve aspect ratio (RMX_ASPECT)
+unless a documented hardware limit requires RMX_FULL; forcing RMX_FULL
+stretches non-16:9 modes such as 640x480 or 1024x768.
+
+Checking only crtc_state->mode.vdisplay !=3D 2880 also differs from the
+2560x2880 check in amdgpu_dm_commit_streams(), and this UAPI behavior change
+is not mentioned in the commit message.
+
+> @@ -3135,9 +3143,19 @@ STATIC_IFN_KUNIT int amdgpu_dm_connector_get_modes=
+(struct drm_connector *connect
+>  	const struct drm_edid *drm_edid =3D amdgpu_dm_connector->drm_edid;
+>  	struct dc_link_settings *verified_link_cap =3D &dc_link->verified_link_=
+cap;
+>  	const struct dc *dc =3D dc_link->dc;
+> +	struct dc_sink *sink =3D amdgpu_dm_connector->dc_sink;
+> =20
+>  	encoder =3D amdgpu_dm_connector_to_encoder(connector);
+> =20
+> +	if (dc->config.imac5K_support && sink &&
+> +	    sink->link->link_index =3D=3D 1 && !connector->edid_blob_ptr) {
+> +		const struct drm_edid *kept =3D drm_edid_alloc(sink->dc_edid.raw_edid,
+> +							     sink->dc_edid.length);
 > +
-> +	if (link->frl_verified_link_cap.frl_link_rate >=3D
-> +	    link->frl_reported_link_cap.frl_link_rate) {
-> +		aconnector->frl_wake_gave_up =3D false;
-> +		return 0;
+> +		drm_edid_connector_update(connector, kept);
+> +		drm_edid_free(kept);
 > +	}
 > +
-> +	if (aconnector->frl_wake_gave_up || !dm_frl_should_wait(link))
-> +		return 0;
-> +
-> +	return dm_frl_wake_timeout_ms(link->local_sink, reason);
-> +}
+>  	if (!drm_edid) {
+>  		amdgpu_dm_connector->num_modes =3D
+>  				drm_add_modes_noedid(connector, 640, 480);
 
 [Severity: Medium]
-Can aconnector->frl_wake_gave_up latch permanently and defeat future wake
-retries on this connector?
+Does freeing kept without updating amdgpu_dm_connector->drm_edid or the
+local drm_edid pointer leave link 1 stuck in the fallback 640x480 path?
 
-Unplugging the sink or swapping cables returns early on !link->local_sink
-without clearing frl_wake_gave_up, and it is only cleared if an initial
-dc_link_detect() immediately trains at the full advertised FRL rate.  After
-one slow wake that exceeds 15 s, every later wake that initially trains bel=
-ow
-the advertised rate will skip waiting indefinitely.
+If amdgpu_dm_connector->drm_edid was NULL on entry (for example after an
+earlier allocation failure in amdgpu_dm_update_connector_after_detect()),
+the subsequent "if (!drm_edid)" check still triggers and skips parsing the
+tile EDID modes.  In addition, drm_edid_alloc() is not checked for NULL, so
+an OOM or short EDID passes NULL into drm_edid_connector_update() and clears
+the connector's display and tile info.
 
-Also, because dm_frl_should_wait() cannot distinguish a silent wake timeout
-from an active sink rate downgrade
-(hdmi_frl_perform_link_training_with_fallback() does not record whether
-LINK_RESULT_TIMEOUT occurred), a rate-limiting cable or AVR still stalls
-every boot for 3 s since DETECT_REASON_BOOT never sets frl_wake_gave_up.
-
-[ ... ]
-
-> +	while (wait) {
-> +		/* No pause that would end after the timeout */
-> +		if (!time_before(jiffies + recheck, timeout)) {
-> +			if (checked && reason !=3D DETECT_REASON_BOOT)
-> +				aconnector->frl_wake_gave_up =3D true;
-> +			break;
-> +		}
-> +
-> +		msleep(AMDGPU_DM_FRL_WAKE_RECHECK_MS);
-> +		if (!dm_frl_wait_allowed(adev)) {
-> +			detected =3D false;
-> +			break;
-> +		}
-> +
-> +		if (!mutex_trylock(&adev->dm.dc_lock))
-> +			continue;
-
-[Severity: Medium]
-Can amdgpu_dm_wait_for_frl_sink() return true during a GPU reset and cause =
-an
-ABBA deadlock on dm->dc_lock?
-
-During GPU reset, dm_suspend() holds dm->dc_lock while amdgpu_dm_irq_suspen=
-d()
-calls flush_work() on the HPD handler.  If a reset starts after
-dm_frl_wait_allowed() passes on the last iteration, mutex_trylock() fails a=
-nd
-continues to the timeout break, returning detected =3D=3D true without rech=
-ecking
-dm_frl_wait_allowed().  handle_hpd_irq_helper() then calls
-dm_restore_drm_connector_state() -> dm_force_atomic_commit() ->
-amdgpu_dm_commit_streams(), which blocks on dm->dc_lock:
-
-CPU0 (HPD worker)                 CPU1 (GPU reset)
-----                              ----
-                                  dm_suspend()
-                                    mutex_lock(&dm->dc_lock)
-                                    amdgpu_dm_irq_suspend()
-                                      flush_work(&handler->work)
-mutex_trylock(&dm->dc_lock) fails
-timeout break -> returns true
-handle_hpd_irq_helper()
-  dm_restore_drm_connector_state()
-    amdgpu_dm_commit_streams()
-      mutex_lock(&dm->dc_lock)    <-- deadlock
-
-The same deadlock can happen if a reset starts right before the normal loop
-exit or when pm_runtime_get_if_active() returns 0.
-
-> +
-> +		drm_dbg_driver(adev_to_drm(adev),
-> +			       "Link %d at FRL rate %d below sink rate %d, checking again\n",
-> +			       link->link_index,
-> +			       link->frl_verified_link_cap.frl_link_rate,
-> +			       link->frl_reported_link_cap.frl_link_rate);
-> +		dc_exit_ips_for_hw_access(adev->dm.dc);
-> +		detected =3D dc_link_detect(link, reason);
-
-[Severity: Medium]
-Can this hardware access run after dm_suspend() has transitioned DC and DMUB
-to D3?
-
-On DMUB-outbox GPUs, HPD events run on adev->dm.delayed_hpd_wq, which
-dm_suspend() never flushes (amdgpu_dm_irq_suspend() only flushes
-HPD1..HPD6RX).  Because dm_frl_wait_allowed() is not rechecked after
-mutex_trylock(&adev->dm.dc_lock), and dm_suspend() calls
-dc_set_power_state(..., D3) and dc_dmub_srv_set_power_state(..., D3) without
-holding dc_lock, a worker can enter dc_link_detect() while the hardware is =
-in
-D3:
-
-CPU0 (delayed_hpd_wq)             CPU1 (system suspend)
-dm_frl_wait_allowed() -> true
-                                  adev->in_suspend =3D true
-                                  dm_suspend()
-                                    dc_set_power_state(..., D3)
-                                    dc_dmub_srv_set_power_state(..., D3)
-mutex_trylock(&dm->dc_lock) -> ok
-dc_exit_ips_for_hw_access()       <-- HW/DMUB in D3
-dc_link_detect()
-
-[Severity: Medium]
-Does holding global adev->dm.dc_lock across repeated dc_link_detect() calls
-stall commits on other displays and overshoot the wait timeout?
-
-When FRL training fails, hdmi_frl_perform_link_training_with_fallback() ste=
-ps
-down through every FRL rate, running msleep(200) and tight CPU busy-wait
-loops (220 ms for FLT_READY, plus 220 or 320 ms for FLT_UPDATE) per step
-while dc_lock is held.  Each failing retry holds dc_lock for roughly 2 to 3=
- s,
-which blocks amdgpu_dm_commit_planes() and amdgpu_dm_commit_streams() on
-sibling active displays and can push the final retry well past the 3 s boot
-cap and 15 s hotplug cap.
-
-> +		if (!dm_frl_wait_allowed(adev)) {
-> +			/* A shutdown can remove the DDC bus */
-> +			detected =3D false;
-> +			wait =3D false;
-> +		} else if (detected) {
-> +			wait =3D dm_frl_should_wait(link);
-> +		} else {
-> +			/* A waking sink can fail the EDID read */
-> +			wait =3D link->type !=3D dc_connection_none;
-> +		}
-> +		mutex_unlock(&adev->dm.dc_lock);
-> +		checked =3D true;
+> @@ -3317,11 +3335,20 @@ void amdgpu_dm_connector_init_helper(struct amdgp=
+u_display_manager *dm,
+>  				adev->mode_info.underscan_vborder_property,
+>  				0);
+> =20
+> -	if (!aconnector->mst_root)
+> -		drm_connector_attach_max_bpc_property(&aconnector->base, 8, 16);
+> +	if (!aconnector->mst_root) {
+> +		if (dm->imac5K_support && link_index <=3D 1)
+> +			drm_connector_attach_max_bpc_property(&aconnector->base, 10, 10);
+> +		else
+> +			drm_connector_attach_max_bpc_property(&aconnector->base, 8, 16);
+> +	}
+> =20
+> -	aconnector->base.state->max_bpc =3D 16;
+> -	aconnector->base.state->max_requested_bpc =3D aconnector->base.state->m=
+ax_bpc;
+> +	if (dm->imac5K_support && link_index <=3D 1) {
+> +		aconnector->base.state->max_bpc =3D 10;
+> +		aconnector->base.state->max_requested_bpc =3D 10;
+> +	} else {
+> +		aconnector->base.state->max_bpc =3D 16;
+> +		aconnector->base.state->max_requested_bpc =3D aconnector->base.state->=
+max_bpc;
 > +	}
 
 [Severity: Medium]
-Can a transient EDID read failure on the last retry discard the validly
-detected sink and leave the display disconnected?
+Will attaching "max bpc" with a [10, 10] range reject valid userspace 8 bpc
+requests with -EINVAL?
 
-When dc_link_detect() hits EDID_NO_RESPONSE on HDMI,
-detect_link_and_local_sink() releases prev_sink, leaves a fresh unpopulated
-dc_sink in link->local_sink, and returns false.  If the timeout expires bef=
-ore
-a later retry succeeds, amdgpu_dm_wait_for_frl_sink() returns false and sets
-frl_wake_gave_up =3D true on hotplug.  Both amdgpu_dm_initialize_drm_device=
-()
-and handle_hpd_irq_helper() skip amdgpu_dm_update_connector_after_detect()
-when ret is false, leaving link->local_sink out of sync with
-aconnector->dc_sink and the TV black until another hotplug.
+drm_property_change_valid_get() rejects values below the property minimum,
+breaking compositors or tools that request 8 bpc SDR output on links 0 and
+1.  Because amdgpu_dm_create_validate_stream_for_sink() treats
+max_requested_bpc only as an upper cap, setting min to 10 does not enforce a
+10 bpc floor in DC, and amdgpu_dm_connector_funcs_reset() still resets
+max_requested_bpc to 8.
 
-[ ... ]
+Using an [8, 10] range avoids breaking 8 bpc requests, and any UAPI
+restriction on max bpc should be documented in the commit message.
 
-> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c b/driv=
-ers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c
-> index 58470dd5a074b..210ecd2955987 100644
-> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c
-> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c
+> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_quirks.c b/d=
+rivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_quirks.c
+> index 259966703cef5..a84ff90efb54f 100644
+> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_quirks.c
+> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_quirks.c
 
 [ ... ]
 
-> @@ -1452,8 +1453,11 @@ STATIC_IFN_KUNIT void handle_hpd_irq_helper(struct=
- amdgpu_dm_connector *aconnect
->  			mutex_lock(&adev->dm.dc_lock);
->  		dc_exit_ips_for_hw_access(dc);
->  		ret =3D dc_link_detect(aconnector->dc_link, reason);
-> +		frl_wait_ms =3D amdgpu_dm_frl_wake_wait_ms(adev, aconnector->dc_link, =
-reason, ret);
->  		if (!amdgpu_in_reset(adev))
->  			mutex_unlock(&adev->dm.dc_lock);
-> +		ret =3D amdgpu_dm_wait_for_frl_sink(adev, aconnector->dc_link, reason,=
- ret,
-> +						  frl_wait_ms);
-
-[Severity: Medium]
-Does waiting synchronously inside handle_hpd_irq_helper() head-of-line block
-delayed_hpd_wq and stall suspend or reset flushes?
-
-On DMUB-outbox GPUs, handle_hpd_irq_helper() runs on the single-threaded
-adev->dm.delayed_hpd_wq while holding aconnector->hpd_lock, so sleeping for=
- up
-to 15 s starves HPD and HPD_IRQ handling (DP link-loss recovery, MST sideba=
-nd,
-HDCP) on all other connectors.  In addition, because msleep(1000) cannot be
-woken early when in_suspend, shutdown, or in_gpu_reset transitions,
-amdgpu_dm_irq_suspend() and teardown workqueue flushes stall until the sleep
-and any in-flight dc_link_detect() finish.  Offloading the retries to a
-cancelable per-connector delayed_work would avoid blocking the shared queue
-and flushes.
-
-[Severity: Medium]
-Are S3/S4 resume and debounced HDMI hotplugs missing the FRL wake retry?
-
-When hdmi_hpd_debounce_delay_ms is set, a reconnect HPD returns early in
-handle_hpd_irq_helper() and runs detection in
-amdgpu_dm_hdmi_hpd_debounce_work(), which calls dc_link_detect() without the
-FRL wake helpers.  Similarly, dm_resume() calls dc_link_detect() without th=
-em,
-and amdgpu_device_resume() keeps adev->in_suspend set through dm_resume() a=
-nd
-the 2 s delayed_init_work flush, which also causes dm_frl_wait_allowed() to
-reject early post-resume HPD IRQs from a waking TV.
-
-[ ... ]
-
-> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_test.c=
- b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_test.c
-> index 28ea2f8fbaf6a..beafc82341609 100644
-> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_test.c
-> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_test.c
-
-[ ... ]
-
-> +	KUNIT_EXPECT_FALSE(test, amdgpu_dm_wait_for_frl_sink(adev, link, DETECT=
-_REASON_HPD, true,
-> +							     15000));
-> +	KUNIT_EXPECT_GE(test, jiffies_to_msecs(jiffies - start), 1000U);
-
-[ ... ]
-
-> +	KUNIT_EXPECT_TRUE(test, amdgpu_dm_wait_for_frl_sink(adev, link, DETECT_=
-REASON_HPD, true,
-> +							    1500));
-> +	mutex_unlock(&adev->dm.dc_lock);
-> +
-> +	KUNIT_EXPECT_GE(test, jiffies_to_msecs(jiffies - start), 1000U);
-
-[ ... ]
-
-> +	KUNIT_CASE(dm_test_wait_for_frl_sink_suspend),
-> +	KUNIT_CASE(dm_test_wait_for_frl_sink_runtime_suspended),
-> +	KUNIT_CASE(dm_test_wait_for_frl_sink_busy_lock),
+> @@ -151,6 +159,27 @@ static const struct dmi_system_id dmi_quirk_table[] =
+=3D {
+>  			DMI_MATCH(DMI_PRODUCT_NAME, "HP ProBook 465 16 inch G11 Notebook PC"),
+>  		},
+>  	},
+> +	{
+> +		.callback =3D imac5K_support_callback,
+> +		.matches =3D {
+> +			DMI_MATCH(DMI_SYS_VENDOR, "Apple Inc."),
+> +			DMI_MATCH(DMI_PRODUCT_NAME, "iMac20,1"),
+> +		},
+> +	},
+> +	{
+> +		.callback =3D imac5K_support_callback,
+> +		.matches =3D {
+> +			DMI_MATCH(DMI_SYS_VENDOR, "Apple Inc."),
+> +			DMI_MATCH(DMI_PRODUCT_NAME, "iMac20,2"),
+> +		},
+> +	},
+> +	{
+> +		.callback =3D imac5K_support_callback,
+> +		.matches =3D {
+> +			DMI_MATCH(DMI_SYS_VENDOR, "Apple Inc."),
+> +			DMI_MATCH(DMI_PRODUCT_NAME, "iMacPro1,1"),
+> +		},
+> +	},
 
 [Severity: Low]
-Should dm_test_wait_for_frl_sink_suspend() and
-dm_test_wait_for_frl_sink_busy_lock() use KUNIT_CASE_SLOW() or a shorter te=
-st
-recheck interval?
+This adds iMacPro1,1 to dmi_quirk_table, but the commit subject and message
+only mention enabling 5K support for iMac20,1 and iMac20,2 (iMacPro1,1 is
+only in the tested-on note and changelog).
 
-Each test sleeps for a full 1000 ms on every run, which exceeds KUnit's
-under-1-second guideline for default normal-speed KUNIT_CASE() tests and ad=
-ds
-at least 2 s to every amdgpu_dm_tests run.
+In addition, amdgpu_discovery.c duplicates this DMI table and the
+pci_is_thunderbolt_attached() / dev_is_removable() checks, but omits
+iMacPro1,1 without explaining why the IP block ordering quirk does not apply
+to it.
+
+> @@ -176,6 +206,12 @@ void retrieve_dmi_info(struct amdgpu_display_manager=
+ *dm)
+>  		dm->edp0_on_dp1_quirk =3D true;
+>  		drm_info(dev, "support_edp0_on_dp1 attached\n");
+>  	}
+> +	if (quirk_entries.imac5K_support &&
+> +	    !pci_is_thunderbolt_attached(dm->adev->pdev) &&
+> +	    !dev_is_removable(&dm->adev->pdev->dev)) {
+> +		dm->imac5K_support =3D true;
+> +		drm_info(dev, "imac5K_support attached\n");
+> +	}
+
+[Severity: Low]
+Can concurrent PCI probe of two AMD GPUs on a matching iMac (such as the
+internal GPU and a Thunderbolt eGPU) trigger a KCSAN data race on
+quirk_entries.imac5K_support?
+
+retrieve_dmi_info() runs per device without global synchronization, so one
+probe executing imac5K_support_callback() can write
+quirk_entries.imac5K_support =3D true concurrently with another probe readi=
+ng
+it here.  Using a stateless lookup such as dmi_first_match() with
+driver_data would avoid mutating shared global state.
+
+[Severity: Medium]
+Can this cause a NULL pointer dereference when the amdgpu_dm_quirks KUnit
+tests run on an iMac20,1, iMac20,2, or iMacPro1,1?
+
+The tests in
+drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_quirks_test.c pass a
+zero-initialized struct amdgpu_display_manager (with dm->adev =3D=3D NULL) =
+to
+retrieve_dmi_info().  On a matching iMac, quirk_entries.imac5K_support
+becomes true and dereferencing dm->adev->pdev immediately oopses.
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/amd/display/dc/link/link_detection.c b/drive=
+rs/gpu/drm/amd/display/dc/link/link_detection.c
+> index 386bdb0f2b5d6..9817118c64945 100644
+> --- a/drivers/gpu/drm/amd/display/dc/link/link_detection.c
+> +++ b/drivers/gpu/drm/amd/display/dc/link/link_detection.c
+> @@ -1210,7 +1210,11 @@ static bool detect_link_and_local_sink(struct dc_l=
+ink *link,
+>  				if (!link->dpcd_caps.set_power_state_capable_edp)
+>  					link->wa_flags.dp_keep_receiver_powered =3D true;
+>  			}
+> +			if (dc->config.imac5K_support) {
+> +				const uint8_t val =3D 1;
+> =20
+> +				core_link_write_dpcd(link, DP_APPLE_5K_TILE_MODE, &val, 1);
+> +			}
+>  			sink_caps.transaction_type =3D DDC_TRANSACTION_TYPE_I2C_OVER_AUX;
+>  			sink_caps.signal =3D SIGNAL_TYPE_EDP;
+>  			break;
+
+[Severity: Medium]
+Is DP_APPLE_5K_TILE_MODE skipped during S3/S4 resume both before SMU resume
+and during eDP resume detection?
+
+First, amdgpu_device_ip_resume_phase2() explicitly skips
+AMD_IP_BLOCK_TYPE_DCE and resumes SMU before
+amdgpu_device_ip_resume_phase3() resumes DCE, so reordering ip_blocks[] in
+amdgpu_discovery.c does not keep the display-before-SMU order on resume.
+
+Second, when dm_resume() calls dc_link_detect() with
+DETECT_REASON_RESUMEFROMS3S4, detect_link_and_local_sink() takes its early
+return whenever link->local_sink is already set and
+allow_edp_hotplug_detection is false, bypassing this DP_APPLE_5K_TILE_MODE
+write.  If eDP is not immediately re-enabled via modeset, 0x4F1 remains
+unprogrammed after resume.
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/amd/display/dc/link/protocols/link_dp_traini=
+ng.c b/drivers/gpu/drm/amd/display/dc/link/protocols/link_dp_training.c
+> index 3be36d1063ded..0618333bb384f 100644
+> --- a/drivers/gpu/drm/amd/display/dc/link/protocols/link_dp_training.c
+> +++ b/drivers/gpu/drm/amd/display/dc/link/protocols/link_dp_training.c
+> @@ -1540,8 +1540,16 @@ static enum link_training_result dp_transition_to_=
+video_idle(
+>  		 */
+>  		if (link->connector_signal !=3D SIGNAL_TYPE_EDP && status =3D=3D LINK_=
+TRAINING_SUCCESS) {
+>  			msleep(5);
+> -			if (!link->skip_fallback_on_link_loss)
+> +			if (link->dc->config.imac5K_support && link->link_index =3D=3D 1) {
+> +				/* The 5K tile link only has to answer AUX */
+> +				uint8_t lanes;
+> +
+> +				if (core_link_read_dpcd(link, DP_LANE0_1_STATUS,
+> +							&lanes, 1) !=3D DC_OK)
+> +					status =3D LINK_TRAINING_LINK_LOSS;
+> +			} else if (!link->skip_fallback_on_link_loss) {
+>  				status =3D dp_check_link_loss_status(link, lt_settings);
+> +			}
+>  		}
+>  		return status;
+>  	}
+
+[Severity: Low]
+Can ignoring the lane status bits here mask genuine link loss on link 1,
+and why is reading DP_LANE0_1_STATUS safe across all operating contexts?
+
+Normally dp_check_link_loss_status() reads DP_SINK_COUNT through DPCD 0x205
+and verifies CR_DONE, CHANNEL_EQ_DONE, SYMBOL_LOCKED, and interlane
+alignment.  Replacing that with a 1-byte DP_LANE0_1_STATUS read whose value
+is discarded only catches AUX failures, which can hide dropped lane lock and
+suppress retries or fallback.
+
+The commit message does not explain why dp_check_link_loss_status() fails on
+link 1 or why this DPCD read is safe across non-5K modes, suspend/resume,
+and link retraining on all three matched iMac models.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220183843.3441=
-30-1-andrzej.piatyszek@gmail.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221050606.5844=
+2-1-atharvatiwarilinuxdev@gmail.com?part=3D1
