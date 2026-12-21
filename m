@@ -2,46 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B595B6086CD8
-	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:43:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44D1A6073522
+	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:44:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M3tes0n/
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SI+b9k+K
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 57A7410F91D;
-	Mon, 21 Dec 2026 17:43:53 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D154C10F92A;
+	Mon, 21 Dec 2026 17:44:29 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id A668B10F91D;
- Mon, 21 Dec 2026 17:43:47 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 120DB10F92A;
+ Mon, 21 Dec 2026 17:44:24 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 1B115626EE;
- Mon, 21 Dec 2026 17:43:47 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E90B31F000DA;
- Mon, 21 Dec 2026 17:43:44 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 7A7CE62717;
+ Mon, 21 Dec 2026 17:44:23 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E08891F000E7;
+ Mon, 21 Dec 2026 17:44:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797875026;
- bh=0K/Z5p6yUEzfRWf6HCOg7a/kWlFk8TAUnZt+Wwn0efU=;
+ s=k20260515; t=1797875063;
+ bh=8BH6hQfqBhnpE2gHnzGehSByYliPvhGoEzT8qEb/4Bk=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=M3tes0n/aLjASKtITx4Qbti2eeG3cjlCwo2KjyX1xGuaZPaIjDsVlxz8nEACzdsq9
- Twbf4U7A6P+YkIyVdQabyCLxovFfRWi+BE6cigjVq9HQmb/c3BBnTYZfQvSsQOpSVb
- c4pPjXniPxba3JcndRFeuscALAQa0mfBuUS8KMovhKca9OUIFxFh3nCUBhmhf0zmUX
- LsOBC4oxr4zKBpMvFJOdH0NV3vVCAoP2t82ouOOP/UpXE62HhB6ORbafCScuYlh5OW
- K9M3190KeJ9lw7qCUC3f654ul00q4P/b3d7ENIEUdVUyO5Dwjo9j0i8YXiqotqhlG4
- bHENSpGZuopcA==
+ b=SI+b9k+KykBorunnCgVx4ZtH4cKrvuAz0rf7vY0R1pHAWZZCW1rQc9JA8LLcoraNx
+ Xj5yKCnoQDvrwqAiPA/f30kGVx0FOOo5JRGZIedy7kziWvOKG5VZnboOwuupXmkeni
+ bqqUneMlYC+5xxv3B7buhgJNtGwNxnBxY9O7MTfvwX6BTVO7b9DlS3hbMB9etUX+24
+ 3gO6iEPbb5JAxLH5WER4aACK1zlR/mEr1jwIbZrxE9mqnGNijcTq0E2yzi9sa6Mve6
+ QzxNxp/Y9kHM2+QnAcMApZ5oD2ia7niNWXwqPYpPDWvm7DIFJLgpYfWzKS6VFaMGQC
+ EMG39SwW9oqCg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Fangzhi Zuo <jerry.zuo@amd.com>, Roman Li <roman.li@amd.com>,
- Chenyu Chen <chen-yu.chen@amd.com>,
- Daniel Wheeler <daniel.wheeler@amd.com>,
+Cc: Asad Kamal <asad.kamal@amd.com>, Lijo Lazar <lijo.lazar@amd.com>,
  Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
- harry.wentland@amd.com, sunpeng.li@amd.com, Rodrigo.Siqueira@amd.com,
- christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
- daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
+ evan.quan@amd.com, christian.koenig@amd.com, Xinhui.Pan@amd.com,
+ airlied@gmail.com, daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] drm/amd/display: Force DSC to 8bpp for MST DP
- tunneling over USB4
-Date: Mon, 21 Dec 2026 12:05:14 -0500
-Message-ID: <20261221171316.1184659-999-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amd/pm: add 5s custom timeout for unload
+ messages
+Date: Mon, 21 Dec 2026 12:05:35 -0500
+Message-ID: <20261221171316.1184659-1020-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -62,359 +59,357 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-25.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Fangzhi Zuo <jerry.zuo@amd.com>
+From: Asad Kamal <asad.kamal@amd.com>
 
-[ Upstream commit cd53dcd2a7d733162d8e23472d65995ca0b58902 ]
+[ Upstream commit 93eca5a03b71e8153405bb85e1323ae02d30183b ]
 
-Commit "drm/amd/display: Force DSC to 8bpp for SST DP tunneling over USB4"
-forces DSC and caps the target to 8 bpp for SST streams on a USB4 DPIA
-link with bandwidth allocation enabled.  The MST DSC fairness path does
-not honor that policy: it derives the bpp range purely from the timing's
-DSC policy and picks the highest bpp the native DP link can carry, which
-overflows the smaller USB4 tunnel budget on a dock that fans out via an
-internal MST hub.
+The default SMU message timeout may be too short for the
+PrepareMp1ForUnload message on smu_v15_0_8, leading to spurious
+-ETIME errors under load or slow firmware response conditions.
 
-Apply the equivalent policy in compute_mst_dsc_configs_for_link(): when
-the link is a USB4 DPIA with BW allocation enabled, force DSC on
-(so the fairness pass does not leave a stream uncompressed just because
-the native link looks large enough) and pin the target to the minimum
-bpp (so the compressed stream fits the tunnel and reserves headroom for
-the other tunnels on the same host router).
+Introduce SMU_V15_0_8_MSG_TIMEOUT_US (5 seconds) and apply it to:
+  - smu_v15_0_8_notify_unload(): switch from smu_cmn_send_smc_msg()
+    to smu_cmn_send_smc_msg_with_params_ext() to pass the explicit
+    timeout.
+v2: Use c2pmsgctl and args directly (Lijo)
 
-Reviewed-by: Roman Li <roman.li@amd.com>
-Signed-off-by: Fangzhi Zuo <jerry.zuo@amd.com>
-Signed-off-by: Chenyu Chen <chen-yu.chen@amd.com>
-Tested-by: Daniel Wheeler <daniel.wheeler@amd.com>
+Signed-off-by: Asad Kamal <asad.kamal@amd.com>
+Reviewed-by: Lijo Lazar <lijo.lazar@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `cd53dcd2a7d7` to the checked-out **Linux
-v7.3.6** tree. It fixes a specific failure in AMD’s DisplayPort Multi-
-Stream Transport (MST) allocator. When the native link already requires
-Display Stream Compression (DSC), the allocator can spend spare link
-capacity raising the bits per pixel beyond what the USB4 tunnel can
-carry. In a controlled two-stream test of the local allocator, the patch
-reduced both streams from 16 to 8 bpp.
+The unload path for SMU 15.0.8 is in this 7.3.6 tree, and the 2-second
+default message timeout is too short for `PrepareMp1ForUnload`. The
+patch only lengthens that one wait to 5 seconds, using the timeout field
+this tree already has.
 
-**The fix is partial.** When both streams fit the native link
-uncompressed, the allocator returns success before the new force setting
-takes effect. I reproduced that behavior before and after the patch. The
-recommendation rests on the verified improvement to the compressed path.
+## PHASE 1: COMMIT MESSAGE FORENSICS
 
-### Phase 1 — Commit message
+**Step 1.1**
+Record: [drm/amd/pm] [add] a 5-second custom timeout for SMU 15.0.8
+unload messages (`PrepareMp1ForUnload`).
 
-- **1.1 Record:** `drm/amd/display`, action **Force**. The stated intent
-  is to enable DSC and limit its target bpp for MST streams on a USB4
-  DPIA link with bandwidth allocation enabled.
-- **1.2 Record:** `Reviewed-by: Roman Li <roman.li@amd.com>`, `Signed-
-  off-by: Fangzhi Zuo <jerry.zuo@amd.com>`, `Signed-off-by: Chenyu Chen
-  <chen-yu.chen@amd.com>`, `Tested-by: Daniel Wheeler
-  <daniel.wheeler@amd.com>`, `Signed-off-by: Alex Deucher
-  <alexander.deucher@amd.com>`. These are all five trailers. The commit
-  has no `Fixes`, `Reported-by`, `Acked-by`, `Link`, or stable `Cc`
-  trailer.
-- **1.3 Record:** The author describes a dock with an internal MST hub.
-  The driver sizes streams against native DP capacity, which can exceed
-  the USB4 tunnel budget. The MST submission gives no affected release,
-  exact display mode, crash trace, or observed screen symptom. [Original
-  patch submission](https://www.mail-archive.com/amd-
-  gfx@lists.freedesktop.org/msg150910.html)
-- **1.4 Record:** This is an explicit hardware-interoperability fix. The
-  change reduces the bandwidth demanded by existing display modes.
+**Step 1.2**
+Record: Tags present:
+- `Signed-off-by: Asad Kamal <asad.kamal@amd.com>` (author)
+- `Reviewed-by: Lijo Lazar <lijo.lazar@amd.com>`
+- `Signed-off-by: Alex Deucher <alexander.deucher@amd.com>` (amdgpu
+  maintainer)
+- No `Fixes:`, no `Reported-by:`, no `Tested-by:`, no `Link:`, no `Cc:
+  stable`. Absence of `Fixes:` / `Cc: stable` is expected for this
+  review.
 
-### Phase 2 — Diff and control flow
+**Step 1.3**
+Record: The default SMU mailbox timeout is too short for
+`PrepareMp1ForUnload` on `smu_v15_0_8`. Under load, or when firmware is
+slow, the driver returns `-ETIME` even though firmware is still working.
+The change defines `SMU_V15_0_8_MSG_TIMEOUT_US` (5 seconds) and sends
+that message with an explicit timeout. The body still says to switch to
+`smu_cmn_send_smc_msg_with_params_ext()`; the `v2` note says to use the
+message-control block and `smu_msg_args` directly, which is what the
+diff does. No kernel version, stack trace, or reproducer is given.
 
-- **2.1 Record:** One file, one function, **8 insertions and 1
-  deletion** across two Git hunks. Both edit
-  `compute_mst_dsc_configs_for_link()`. [Local function](
-  /home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c:1308)
-- **2.2 Record:** The first hunk replaces the effective connector force
-  setting with `DSC_CLK_FORCE_ENABLE` for a DSC-capable sink on the
-  qualifying tunnel. The second passes the policy minimum as both bounds
-  of the DSC bandwidth calculation on that tunnel. Both changes run
-  during normal atomic display configuration.
-- **2.3 Record:** This is a bandwidth-selection error. After an initial
-  `-ENOSPC`, the allocator enables compression, tries to raise bpp, then
-  tries to disable compression on eligible streams. The equal bounds
-  remove the ordinary DP stream’s room to raise bpp. The force setting
-  excludes it from the final disable pass. The policy minimum is 8 bpp
-  for RGB and 6 for YCbCr 4:2:0. [Bpp policy](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/dc/dsc/dc_dsc.c:2100) · [Disable-pass
-  eligibility](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c:1160)
-- **2.4 Record:** The compressed-path change is small and verifiable.
-  Its principal limitation is the initial uncompressed trial. That trial
-  clears `dsc_enabled`, and its success path returns before the
-  compression pass. The patch also overrides an explicit debugfs force-
-  disable on matching links. An explicit debugfs bpp setting still takes
-  precedence when the driver programs DSC. [Early
-  return](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c:1407)
-  · [Final bpp selection](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c:975)
+**Step 1.4**
+Record: This is a bug fix, not a hidden one. The subject says "add", and
+the body describes a timeout that fires too early.
 
-### Phase 3 — Git history
+## PHASE 2: DIFF ANALYSIS
 
-- **3.1 Record:** Blame and release-tag ancestry place the fairness
-  allocator, `8c20a1ed9b4f`, in v5.6 and the present bpp argument
-  scaling, `dad6bd779a6f`, in v5.13. USB4 bandwidth requests for MST
-  streams arrived in `5f3bce13266e` in v6.8. The local DCN4.2
-  enablement, `a6713b890c79`, first appears in v7.1. These establish the
-  component history. The first failing hardware configuration has no
-  independently verified release.
-- **3.2 Record:** There is no `Fixes` target to follow. I checked the
-  SST commit named in the body separately.
-- **3.3 Record:** Recent local file history includes HDMI FRL
-  integration, KUnit work, and MST validation fixes. Upstream
-  `0371432a8f0e` added per-link tests, including expectations for the
-  uncompressed early return and forced DSC after slot exhaustion. The
-  candidate uses no API introduced by those tests.
-- **3.4 Record:** Fangzhi Zuo is a recurring AMD display contributor.
-  The path-limited author history includes DSC capability fixes and the
-  companion SST change. `MAINTAINERS` lists Harry Wentland and Leo Li
-  for AMD Display Core and Alex Deucher for AMDGPU. [Display
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:1112)
-- **3.5 Record:** The SST change, `c30b9813bce1`, is a **child** of the
-  MST candidate and modifies a different function. It supplies no
-  prerequisite. Later commit `0d7ee3341609` extends the cap to links
-  with bandwidth allocation unavailable. It retains the enabled-
-  allocation policy assessed here. [Follow-up patch](https://www.mail-
-  archive.com/amd-gfx@lists.freedesktop.org/msg153746.html)
+**Step 2.1**
+Record: One file,
+`drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0_8_ppt.c`. About +11 / −1.
+Functions touched: a new macro, and `smu_v15_0_8_notify_unload()`.
+Single-file, surgical.
 
-### Phase 4 — Mailing list
+**Step 2.2**
+Record:
+- New `#define SMU_V15_0_8_MSG_TIMEOUT_US (5 * 1000 * 1000)` (5,000,000
+  µs).
+- `smu_v15_0_8_notify_unload()` previously called
+  `smu_cmn_send_smc_msg(smu, SMU_MSG_PrepareMp1ForUnload, NULL)`, which
+  uses timeout 0 and therefore `ctl->default_timeout`. After the change
+  it fills `struct smu_msg_args` with that message and `.timeout =
+  SMU_V15_0_8_MSG_TIMEOUT_US`, then calls
+  `smu->msg_ctl.ops->send_msg()`. The early return while
+  `amdgpu_in_reset()` is unchanged, and the function still returns 0.
+  This is the driver-unload / DPM-disable path.
 
-- **4.1 Record:** `b4 dig`, `-a`, and `-w` returned server errors. I
-  recovered the original email and its 68-message thread from a lore
-  mirror. The posted diff and Git commit have the same patch ID,
-  `c14a6b4d376004a30b5bc794e0ee37b3ee94501e`. The AMD archive returned
-  one exact-subject posting, dated September 8, 2026. The thread
-  contained no direct reply to patch 35, NAK, or patch-specific stable
-  nomination. [Original posting](https://www.mail-archive.com/amd-
-  gfx@lists.freedesktop.org/msg150910.html)
-- **4.2 Record:** The raw headers confirm submission to `amd-gfx`, with
-  both Display Core maintainers, reviewer Roman Li, and tester Daniel
-  Wheeler copied. Wheeler’s series report covers four systems and
-  includes MST DSC configurations and two USB4 multi-display docks. It
-  does not record the negotiated bpp for this patch’s specific case.
-  [Series test report](https://www.mail-archive.com/amd-
-  gfx@lists.freedesktop.org/msg151294.html)
-- **4.3 Record:** I found no independent MST bug report or affected-user
-  count. The companion SST report documents a dark 4K144 display. That
-  observation applies to SST. [Companion submission](https://mail-
-  archive.com/search?f=1&l=amd-
-  gfx%40lists.freedesktop.org&o=newest&q=date%3A20260908)
-- **4.4 Record:** MST was patch **35/66**, SST **36/66**. The posted
-  series and commit ordering agree. The MST change builds independently.
-  [Series cover letter](https://www.mail-archive.com/amd-
-  gfx@lists.freedesktop.org/msg150888.html)
-- **4.5 Record:** Indexed searches found no stable-specific technical
-  objection or nomination. Direct stable-archive queries were blocked or
-  timed out, so the stable-list history is incomplete.
+**Step 2.3**
+Record: Hardware timing workaround. `__smu_msg_v1_poll_stat()` uses
+`timeout_us` when it is non-zero, otherwise `ctl->default_timeout`. This
+tree sets `default_timeout = adev->usec_timeout * 20`, and
+`AMDGPU_MAX_USEC_TIMEOUT` is 100000 (100 ms), so the default wait is 2
+seconds. The poll is `udelay(1)` per iteration. `-ETIME` is
+`SMU_RESP_NONE` ("SMU: No response"), logged with `dev_err` under a rate
+limit. It does not set `SMU_FW_HANG` (only `-EREMOTEIO` does).
+`notify_unload()` ignores the return, so the caller still succeeds. The
+driver does stop waiting and continues teardown, including the later RLC
+stop in `smu_disable_dpms()`.
 
-### Phase 5 — Code semantics
+The old helper passes one parameter of 0 (`num_args = 1`). The new call
+leaves `num_args` at 0. `__smu_msg_v1_send()` writes 0 into every unused
+argument register, so the mailbox contents stay the same. Only the wait
+changes.
 
-- **5.1 Record:** The sole modified function is
-  `compute_mst_dsc_configs_for_link()`.
-- **5.2 Record:** It has two direct local callers,
-  `pre_compute_mst_dsc_configs_for_state()` during DSC prevalidation and
-  `compute_mst_dsc_configs_for_state()` during atomic state validation.
-  Both check for MST, a usable connector and port, DSC support, and a
-  need to recompute. [State computation](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c:1612)
-  · [Precomputation](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c:1682)
-- **5.3 Record:** The function gets the timing policy and bandwidth
-  range, assigns MST time slots, checks topology capacity, then calls
-  `increase_dsc_bpp()`, `try_disable_dsc()`, and
-  `set_dsc_configs_from_fairness_vars()`. The local slot divider derives
-  from DP link capability. Separately, the USB4 request path sums MST
-  sink requirements and clamps an oversized request to estimated tunnel
-  bandwidth. [Slot divider](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c:906) ·
-  [MST tunnel request](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/dc/link/link_dpms.c:2305) · [Request
-  clamp](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/link/proto
-  cols/link_dp_dpia_bw.c:205)
-- **5.4 Record:** A userspace atomic modeset reaches DRM atomic
-  checking, `amdgpu_dm_atomic_check()`, and the MST computation. The
-  ioctl requires DRM master access. A display server can exercise the
-  path during ordinary mode changes. [DRM ioctl
-  registration](/home/sasha/linux-cve/drivers/gpu/drm/drm_ioctl.c:714) ·
-  [AMDGPU atomic check](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:6522)
-- **5.5 Record:** The closest sibling is the SST change, which sets a
-  literal 8-bpp ceiling and `force_dsc_when_not_needed`. MST uses its
-  own fairness passes and the timing-dependent minimum. The two
-  implementations have different force-on behavior.
+**Step 2.4**
+Record: The change matches the existing `smu_msg_args.timeout` contract
+(`0` means default) and the same `ctl->ops->send_msg()` pattern already
+used in `smu_v15_0_0_ppt.c`. Designated initializers zero `flags`,
+`num_args`, and `num_out_args`. `smu_v15_0_8_init_msg_ctl()` sets
+`ctl->ops = &smu_msg_v1_ops` during early init, before hw_fini. Risk: if
+firmware never answers, this busy-wait grows from 2 seconds to 5 seconds
+on unload or suspend. If firmware answers in between, the error goes
+away and teardown waits until the unload handshake finishes.
 
-### Phase 6 — Local applicability
+## PHASE 3: GIT HISTORY
 
-- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, commit
-  `1a0388846138`. The Makefile agrees. This tree has the native-link bpp
-  calculation, the USB4 endpoint type, bandwidth-allocation enablement,
-  and the MST request path. [DCN4.2 enablement](/home/sasha/linux-
-  cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:605)
-- **6.2 Record:** `git apply --check --verbose` accepted both hunks with
-  an eight-line offset. I applied the patch to a temporary copy and
-  compiled the complete translation unit against the checkout’s headers
-  with AMDGPU and Display Core FP enabled. `nm` confirmed the affected
-  function was compiled. The checkout’s saved `.config` disables AMDGPU.
-  This was an isolated object build.
-- **6.3 Record:** Direct inspection and path-limited history found no
-  equivalent MST tunnel cap in `HEAD`. Both the uncapped maximum and the
-  default force handling are present in the target file.
+**Step 3.1**
+Record: `git blame -L 1280,1290` attributes
+`smu_v15_0_8_notify_unload()` to `2beedc3a92b726` ("drm/amd/pm: Add
+initial support for smu v15_0_8", Hawking Zhang, committed 2026-03-23).
+That support is in this tree. The short-timeout call has been there
+since the driver was added.
 
-### Phase 7 — Subsystem
+**Step 3.2**
+Record: No `Fixes:` tag. The introducing commit is the initial
+`smu_v15_0_8` support above, and it is an ancestor of HEAD.
 
-- **7.1 Record:** **IMPORTANT**, AMDGPU Display Core. The affected
-  operation is display configuration for a specific graphics and dock
-  topology.
-- **7.2 Record:** The latest 20 local display-subsystem commits include
-  active work on DCN4.2, display timing, programming, and error
-  handling. The file history independently establishes the age of the
-  affected allocator.
+**Step 3.3**
+Record: Recent history of this file is metrics, Q10 unit fixes, and a
+memleak fix. No earlier timeout change for this message. The `v2` line
+is a review revision, not "patch X/Y". Standalone.
 
-### Phase 8 — Impact and risk
+**Step 3.4**
+Record: Asad Kamal already has `smu_v15_0_8` work in this tree (mode2
+reset, GPU metrics, memory temperature). Lijo Lazar owns the SMU
+message-control API; the v2 note is his request to call `msg_ctl`
+directly. Alex Deucher committed it.
 
-- **8.1 Record:** The affected population uses AMD Display Core with
-  `CONFIG_DRM_AMD_DC_FP`, a DSC-capable MST display path, and a USB4
-  DPIA link with bandwidth allocation enabled.
-- **8.2 Record:** The verified benefit occurs when the first
-  uncompressed MST check exhausts capacity and the later fairness pass
-  would otherwise raise compressed bpp beyond the tunnel budget. It is a
-  deterministic allocation decision. Field frequency is unknown.
-- **8.3 Record:** **HIGH for an affected display configuration.** The
-  driver can configure a stream that requires more bandwidth than it can
-  request for the tunnel. The author identifies this mismatch on an MST
-  dock. The exact visible MST failure was not independently measured.
-  [MST submission](https://www.mail-archive.com/amd-
-  gfx@lists.freedesktop.org/msg150910.html)
-- **8.4 Record:** Benefit outweighs the localized risk. I exercised the
-  original and patched allocator with two modeled RGB streams, using the
-  actual fairness functions and mocked bandwidth, topology, and hardware
-  services. The results below are allocator outputs.
+**Step 3.5**
+Record: No prerequisite commit. `struct smu_msg_args.timeout`,
+`smu_msg_v1_send_msg()`, and `smu_v15_0_8_init_msg_ctl()` are already in
+this tree. The patch can be applied on its own.
 
-| Controlled case | v7.3.6 | With candidate |
-|---|---:|---:|
-| Qualifying USB4 link, native capacity requires DSC | 16 bpp per stream
-| 8 bpp per stream |
-| Qualifying USB4 link, both streams fit uncompressed | Both
-uncompressed | Both uncompressed |
-| USB4 bandwidth allocation disabled | 16 bpp per stream | 16 bpp per
-stream |
-| Native DP | 16 bpp per stream | 16 bpp per stream |
-| Qualifying USB4 link, DSC required, debugfs forces DSC off | `-ENOSPC`
-| 8 bpp per stream |
+## PHASE 4: MAILING LIST AND EXTERNAL RESEARCH
 
-### Phase 9 — Stable decision
+**Step 4.1**
+Record: This checkout does not contain the commit, so `b4 dig -c <sha>`
+cannot be run here. lore.kernel.org and patchwork returned an Anubis
+challenge; git.kernel.org cgit searches timed out. A web search found
+the subject in Alex Deucher's amd-drm-next-7.4 pull (10 Sep 2026,
+https://lists.freedesktop.org/archives/amd-
+gfx/2026-September/152797.html), listed with two other Asad Kamal
+commits that are not part of this change. The original patch thread,
+series revisions beyond the in-message `v2` note, and any NAK were not
+retrieved.
 
-- **9.1 Record:** Evidence for inclusion is the verified bandwidth
-  reduction on an existing hardware path, clean application, successful
-  object build, subsystem review, and published dock testing. The
-  substantive concerns are the uncompressed early return and the debugfs
-  override. Exact MST field frequency, patch-specific hardware
-  measurements, and complete stable-list history remain unverified.
-- **9.2 Record:** The six requested criteria are assessed against the
-  checked-out tree. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:6)
+**Step 4.2**
+Record: From the commit tags, Lijo Lazar reviewed it and Alex Deucher
+signed it off. The full original recipient list from `b4 dig -w` is
+unverified.
 
-| Criterion | Assessment |
-|---|---|
-| Obviously correct and tested | **PASS** for the compressed-path
-correction. The controlled test verifies it, and AMD tested the series
-on docks. The unconditional force-on claim fails its control-flow check.
-|
-| Fixes a real user-affecting bug | **PASS**. Native-link and tunnel
-capacity are accounted for separately, and the MST submission identifies
-the resulting over-budget stream. |
-| Important issue | **PASS**. The bandwidth mismatch affects whether the
-requested display configuration can be carried. |
-| Small and contained | **PASS**. One function, +8/−1 lines. |
-| No new feature or API | **PASS**. It changes policy inputs to the
-existing allocator. |
-| Applies to this tree | **PASS**. Both hunks applied and the patched
-object compiled. |
+**Step 4.3**
+Record: No `Reported-by:` and no bug-report URL. No syzbot, bugzilla, or
+user count was found.
 
-- **9.3 Record:** This qualifies as a hardware-interoperability
-  workaround for existing USB4 MST docks.
-- **9.4 Record:** Backport the candidate for its compressed-path
-  correction. A separate correction would be needed to enforce DSC when
-  the native link initially accepts an uncompressed configuration.
+**Step 4.4**
+Record: The pull lists this as one commit, not a numbered series. The
+other two Asad Kamal commits in that pull (soc_v1_0 reset handler, reset
+init) are separate.
 
-### Verification
+**Step 4.5**
+Record: No stable-list discussion was retrieved. Unverified whether
+anyone nominated or rejected it for stable.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Matched subject and blob IDs to `cd53dcd2a7d7`. Read the full Git
-message and all five trailers. |
-| 2 | Checked `git show --numstat`, both diff hunks, the local early
-returns, policy minima, debugfs precedence, and the final DSC
-programming path. |
-| 3 | Used bounded blame, path-limited file and author logs, direct
-commit inspection, and `git merge-base --is-ancestor` against release
-tags and `HEAD`. Confirmed the relevant component history and SST
-parentage. |
-| 4 | Tried all three `b4 dig` forms against lore and a mirror.
-Recovered the raw email and thread separately, compared patch IDs,
-checked recipients, exact-subject results, series order, review, and
-AMD’s test report. Stable-archive coverage remained incomplete. |
-| 5 | Semcode was unavailable. Traced both callers, DRM access checks,
-MST slot accounting, DSC selection, and USB4 bandwidth requests with
-source searches and direct reads. |
-| 6 | Verified the tag, Makefile version, and original source in `HEAD`.
-Dry-ran the patch, compiled a patched temporary copy, confirmed the
-function symbol, and checked that the tracked source had no diff. |
-| 7 | Read the applicable `MAINTAINERS` entries, build guards, and 20
-most recent subsystem commits. |
-| 8 | Ran all five controlled cases against both source versions. All
-ten executions met their assertions. No local dock modeset or physical
-bandwidth measurement was performed. |
-| 9 | Compared the verified behavior, test coverage, scope, and
-limitations with the checkout’s stable rules. |
+## PHASE 5: CODE SEMANTIC ANALYSIS
+
+**Step 5.1**
+Record: `smu_v15_0_8_notify_unload()` is modified.
+`smu_v15_0_8_system_features_control()` is the only caller and is not
+modified.
+
+**Step 5.2**
+Record: Call chain, from the code in this tree:
+- `smu_hw_fini()` → `smu_smc_hw_cleanup()` → `smu_disable_dpms()`
+- `smu_system_features_control(smu, false)` (macro in `smu_internal.h`)
+- `smu_v15_0_8_system_features_control()` →
+  `smu_v15_0_8_notify_unload()`
+`smu_smc_hw_setup()` calls the same hook with `enable=true`, which does
+not send the unload message. `smu_v15_0_8` does not implement
+`notify_rlc_state`, so that call is a no-op (`smu_ppt_funcs` default 0).
+`smu_disable_dpms()` can still stop RLC afterward when GC is at least
+9.4.2 and this is not an SR-IOV VF.
+
+**Step 5.3**
+Record: The new path calls `smu_msg_v1_send_msg()`: mutex, message-map
+check, pre-poll, write of the message register, post-poll for
+`args->timeout`, then `smu_msg_v1_decode_response()`.
+
+**Step 5.4**
+Record: Reachable from driver unload and from suspend/resume hw_fini for
+MP1 `IP_VERSION(15, 0, 8)` only (`amdgpu_smu.c` selects
+`smu_v15_0_8_set_ppt_funcs`). Skipped for SR-IOV VFs, while
+`amdgpu_in_reset()`, and when `adev->scpm_enabled` (the caller never
+enters `smu_system_features_control(false)`). Not a syscall hot path. An
+unprivileged user cannot send this message directly; they can trigger it
+by unloading the module or suspending, which typically needs privilege.
+
+**Step 5.5**
+Record: `smu_v13_0_6_notify_unload()` still uses
+`smu_cmn_send_smc_msg()` with the default timeout. This patch does not
+change that copy. The 2023 v13.0.6 patch that added the message said
+firmware must be told before the driver halts RLC.
+
+## PHASE 6: THIS TREE
+
+**Step 6.1**
+Record: `git describe HEAD` is `v7.3.6`. Makefile is `VERSION=7`,
+`PATCHLEVEL=3`, `SUBLEVEL=6`. The file and the short-timeout call are
+present at `smu_v15_0_8_ppt.c:1280-1289`. The bug arrived with the
+driver in March 2026, which this release already contains.
+
+**Step 6.2**
+Record: The pre-change function text matches the diff's "before" side.
+`smu_msg_args.timeout` and `ops->send_msg` exist. Expected to apply
+cleanly.
+
+**Step 6.3**
+Record: `git log --grep=timeout --
+drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0_8_ppt.c` is empty. No other
+fix for this timeout is in this tree.
+
+## PHASE 7: SUBSYSTEM
+
+**Step 7.1**
+Record: AMDGPU power management, SMU 15.0.8 (MP1 15.0.8; HBM stacks,
+XGMI, partition metrics, mode2 reset). Driver-specific. Criticality:
+IMPORTANT for machines with that GPU, peripheral for everyone else.
+
+**Step 7.2**
+Record: The file is actively changing in 7.3 (metrics, thermal alerts,
+Q10 conversions, a null-deref fix, a memleak fix). The bug is as old as
+the driver in this tree, not a last-week regression.
+
+## PHASE 8: IMPACT AND RISK
+
+**Step 8.1**
+Record: Users of AMD GPUs whose MP1 IP is 15.0.8. Config- and device-
+specific.
+
+**Step 8.2**
+Record: Trigger is DPM disable during hw_fini (module unload or
+suspend), when firmware takes more than 2 seconds to answer
+`PrepareMp1ForUnload`. The commit says this happens under load or slow
+firmware. Reset and SR-IOV VF skip it. Not an unprivileged userspace
+trigger.
+
+**Step 8.3**
+Record: Verified failure is `-ETIME` / `dev_err("SMU: No response")`,
+then unload continues because the return is ignored. The driver also
+stops waiting and can stop RLC while that firmware message is still
+outstanding. A hang or failed resume from that race is plausible from
+the call order and from the older v13.0.6 rationale, and it is not
+demonstrated in this commit message. Severity of the verified symptom:
+MEDIUM (false SMU error on suspend/unload, handshake cut short). Not a
+confirmed oops, data corruption, or CVE.
+
+**Step 8.4**
+Record: Benefit is a correct wait on a real firmware handshake for
+hardware this tree already drives. Risk is low: one extra field on one
+message, same mailbox writes, worst case an extra 3 seconds of `udelay`
+if firmware never answers. Benefit outweighs that risk.
+
+## PHASE 9: SYNTHESIS
+
+**Step 9.1**
+For: real timeout bug in code this tree has; 2s default vs a 5s firmware
+response; false `SMU: No response` on unload/suspend; teardown continues
+while the unload message can still be in flight; small and obviously
+correct; reviewed by the SMU message-control maintainer; no new API;
+applies to this tree with the helpers it needs.
+
+Against: no public reporter or crash trace; `notify_unload()` already
+ignores the error; wording is "may be too short"; only one new SMU
+version; a dead firmware response busy-waits 5 seconds instead of 2.
+
+Unresolved: original lore thread and any stable discussion (Anubis /
+cgit timeout). Those gaps do not change the code behavior verified
+locally.
+
+**Step 9.2**
+1. Obviously correct and tested? PASS. Timeout field is defined as "0 =
+   default"; reviewer is the API owner. No separate `Tested-by`.
+2. Fixes a real bug that affects users? PASS. Slow `PrepareMp1ForUnload`
+   produces a real `-ETIME` on unload/suspend for this GPU.
+3. Important? PASS, as a hardware timing quirk on the power-management
+   teardown path. Verified severity is a false SMU error and a cut-short
+   firmware handshake, not a proven panic.
+4. Small and contained? PASS. One function, well under 100 lines.
+5. No new features or APIs? PASS. Same message, longer wait.
+6. Applies to this tree? PASS. The old function and the `smu_msg_args`
+   timeout plumbing are both here.
+
+**Step 9.3**
+Record: Hardware timing workaround for one existing driver, same class
+as a device quirk. Not a new device ID, DT change, build fix, or
+documentation fix.
+
+**Step 9.4**
+This 7.3.6 tree already ships SMU 15.0.8 and waits only 2 seconds for
+the unload message. The patch makes that one wait 5 seconds, leaves the
+mailbox payload unchanged, and does not add an API. Machines with this
+GPU hit the path on suspend and driver unload.
 
 **YES**
 
- .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c  | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0_8_ppt.c | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c
-index 7261317d4c0f4..9804050043151 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c
-@@ -1367,6 +1367,10 @@ static int compute_mst_dsc_configs_for_link(struct drm_atomic_commit *state,
- 		params[count].num_slices_v = aconnector->dsc_settings.dsc_num_slices_v;
- 		params[count].bpp_overwrite = aconnector->dsc_settings.dsc_bits_per_pixel;
- 		params[count].compression_possible = stream->sink->dsc_caps.dsc_dec_caps.is_dsc_supported;
-+		if (params[count].compression_possible &&
-+		    dc_link->ep_type == DISPLAY_ENDPOINT_USB4_DPIA &&
-+		    dc_link->dpia_bw_alloc_config.bw_alloc_enabled)
-+			params[count].clock_force_enable = DSC_CLK_FORCE_ENABLE;
- 		dc_dsc_get_policy_for_timing(params[count].timing, 0, &dsc_policy, dc_link_get_highest_encoding_format(stream->link));
- 		is_frl_endpoint_present = get_conv_frl_bw(aconnector, &frl_conv_bw_in_kbps, &frl_conv_dsc_bw_in_kbps);
- 		if (stream->sink->dsc_caps.dsc_dec_caps.is_dsc_supported &&
-@@ -1378,7 +1382,10 @@ static int compute_mst_dsc_configs_for_link(struct drm_atomic_commit *state,
- 				stream->sink->ctx->dc->res_pool->dscs[0],
- 				stream->sink->ctx->dc->debug.dsc_min_slice_height_override,
- 				dsc_policy.min_target_bpp * 16,
--				dsc_policy.max_target_bpp * 16,
-+				(dc_link->ep_type == DISPLAY_ENDPOINT_USB4_DPIA &&
-+				 dc_link->dpia_bw_alloc_config.bw_alloc_enabled) ?
-+					dsc_policy.min_target_bpp * 16 :
-+					dsc_policy.max_target_bpp * 16,
- 				&stream->sink->dsc_caps.dsc_dec_caps,
- 				&stream->timing,
- 				dc_link_get_highest_encoding_format(dc_link),
+diff --git a/drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0_8_ppt.c b/drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0_8_ppt.c
+index 4f820db5f8dd2..62423f486017f 100644
+--- a/drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0_8_ppt.c
++++ b/drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0_8_ppt.c
+@@ -72,6 +72,9 @@
+ 
+ #define NUM_JPEG_RINGS_FW	10
+ 
++/* Custom 5-second timeout (in us) for unload messages */
++#define SMU_V15_0_8_MSG_TIMEOUT_US	(5 * 1000 * 1000)
++
+ #define to_amdgpu_device(x) (container_of(x, struct amdgpu_device, pm.smu_i2c))
+ 
+ #define SMU_15_0_8_FEA_MAP(smu_feature, smu_15_0_8_feature)                    \
+@@ -1279,12 +1282,18 @@ static int smu_v15_0_8_register_irq_handler(struct smu_context *smu)
+ 
+ static int smu_v15_0_8_notify_unload(struct smu_context *smu)
+ {
++	struct smu_msg_ctl *ctl = &smu->msg_ctl;
++	struct smu_msg_args args = {
++		.msg     = SMU_MSG_PrepareMp1ForUnload,
++		.timeout = SMU_V15_0_8_MSG_TIMEOUT_US,
++	};
++
+ 	if (amdgpu_in_reset(smu->adev))
+ 		return 0;
+ 
+ 	dev_dbg(smu->adev->dev, "Notify PMFW about driver unload");
+ 	/* Ignore return, just intimate FW that driver is not going to be there */
+-	smu_cmn_send_smc_msg(smu, SMU_MSG_PrepareMp1ForUnload, NULL);
++	ctl->ops->send_msg(ctl, &args);
+ 
+ 	return 0;
+ }
 -- 
 2.53.0
 
