@@ -2,45 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5005606CB9C
-	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:16:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83448606CB91
+	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:16:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ICHuFR/c
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hvBQ3UcQ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4FDC210F80D;
-	Mon, 21 Dec 2026 17:16:10 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id EDC3310F808;
+	Mon, 21 Dec 2026 17:16:16 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id AC03210F808;
- Mon, 21 Dec 2026 17:16:04 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4327F10F808;
+ Mon, 21 Dec 2026 17:16:10 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 210116217E;
- Mon, 21 Dec 2026 17:16:04 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07E4C1F000DA;
- Mon, 21 Dec 2026 17:16:01 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id AD36C60924;
+ Mon, 21 Dec 2026 17:16:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 108D61F00AE9;
+ Mon, 21 Dec 2026 17:16:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797873363;
- bh=I9FNKYdfLsh82Z8jdmhQeFY6PXDA33R3oKCpo/onhOs=;
+ s=k20260515; t=1797873369;
+ bh=RGt+AoU1u6CTlYX68yIEqBjqm3jPu09pzUf/2ymA320=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=ICHuFR/cL6EVzGh0L8+lbC7yQbzhwjJwVVGwoOcnJNZy4QKIXQipilWFHaMTXcNHI
- GcOI5x65dRXRVkDcK+SietZ8uYzyEbb5XcZTtY3zQ+binPTNdtrNIlwvvyXptmSSWm
- gWNJIJIBrrWbdCOCM9UY1JlUD3lBenEWebyuEzpC8PnYAf4DATRoJONTgvD7zTj19p
- ljQ3gDvKpu0yhlh0j52pCF24T2jzxt69c/eKpa8HHOMyoEa4/FKIMyk8SiiKQIZkq+
- QJPG1z3jflsBTHKoM4+nTP+3XXXqnw6wzPhsrt8x8C4Fz4hKj95AFpsk1lUEq+M/LS
- GVDnlAjKyussQ==
+ b=hvBQ3UcQsbtwm9iYXqZe8+RjkadsGNeh+iB8vItEw8ix5btBbv2YvxzDvdvBhzgJi
+ 3sf+Zyh9e5Ox3LLOsbP8pwemIsCRv/2dnQ1RzPpaMTKc6v2MXXKMBvV7MYktI7/V2E
+ IcFAI0+ulWl8xm2K6vlgHr20CJuLgi1m68V55PMWh+WmBW5rdiuY/CejPZ0XulW3lr
+ uGg4orVCTt8IgBBpvhBvmhTiL8M19q2ATyWqNnoPR36uUr6OivnV9YeLrDZs8zUsIv
+ J0IyhDGgfHROP8+o37xIQMmPEWqMP1F6l3mMadzKNXAcBfgnc2cewBU64E7LtAp8NU
+ jLvIb2KCAUMLg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ilya Bakoulin <Ilya.Bakoulin@amd.com>, Alvin Lee <alvin.lee2@amd.com>,
- Chenyu Chen <chen-yu.chen@amd.com>,
- Daniel Wheeler <daniel.wheeler@amd.com>,
+Cc: Lijo Lazar <lijo.lazar@amd.com>, Mukul Joshi <mukul.joshi@amd.com>,
  Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
- harry.wentland@amd.com, sunpeng.li@amd.com, Rodrigo.Siqueira@amd.com,
  christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
  daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Fix HDMI FRL audio enable
-Date: Mon, 21 Dec 2026 11:50:06 -0500
-Message-ID: <20261221171316.1184659-91-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amdgpu: Use 100M as refclock for SOCv1.0
+Date: Mon, 21 Dec 2026 11:50:09 -0500
+Message-ID: <20261221171316.1184659-94-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,366 +65,298 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Ilya Bakoulin <Ilya.Bakoulin@amd.com>
+From: Lijo Lazar <lijo.lazar@amd.com>
 
-[ Upstream commit d4e5df4d7ec5cf163077f389e85d454d996c7805 ]
+[ Upstream commit 90580da8ce3f78461b1c33d075cb4ebf847d1efe ]
 
-[Why/How]
-The APG_CLOCK_EN bit can stay at 0 in some cases when going between
-DPMS off and DPMS on.
+When VBIOS is not available, fallback to use 100M for refclock value.
 
-Add APG_CLOCK_EN to audio_mute_control functions to make sure it gets
-programmed.
-
-Reviewed-by: Alvin Lee <alvin.lee2@amd.com>
-Signed-off-by: Ilya Bakoulin <Ilya.Bakoulin@amd.com>
-Signed-off-by: Chenyu Chen <chen-yu.chen@amd.com>
-Tested-by: Daniel Wheeler <daniel.wheeler@amd.com>
+Signed-off-by: Lijo Lazar <lijo.lazar@amd.com>
+Reviewed-by: Mukul Joshi <mukul.joshi@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `d4e5df4d7ec5` to the checked-out v7.3.6 tree
-(`1a0388846138`).** Both affected HDMI Fixed Rate Link (FRL) encoders
-can enable the audio packet generator (APG) without restoring its clock
-after the display powers back on. The patch restores the clock before
-enabling the generator. It applies without edits, and both patched
-objects compiled against v7.3.6.
+The checked-out tree is v7.3.6. `soc_v1_0_get_xclk()` is already here
+and still returns an uninitialized reference clock when VBIOS is absent.
+This change supplies the 100 MHz default on that path and should be
+backported.
 
-There is a separate DCN60 defect worth distinguishing. Its HDMI encoder
-uses APG instance 4, but this tree initializes register entries only for
-instances 0–3. The candidate writes the **stream encoder’s** clock
-register, which is present and correctly mapped on both generations. The
-missing APG entry can still impair DCN60 audio after this fix. DCN42 has
-its required APG entry and independently justifies the backport. [DCN60
-resource mapping](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c:1440)
-· [DCN42 resource mapping](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/resource/dcn42/dcn42_resource.c:1301)
+## Phase 1: Commit message forensics
 
-### Phase 1 — Commit message
+**Step 1.1.** Subsystem `drm/amdgpu`, action "Use". Intent: when VBIOS
+is missing on SOCv1.0, use a 100 MHz reference clock.
 
-| Step | Record: |
-|---|---|
-| 1.1 | `drm/amd/display` · `Fix` · Restore HDMI FRL audio enable across
-display power transitions. |
-| 1.2 | `Reviewed-by: Alvin Lee <alvin.lee2@amd.com>`<br>`Signed-off-by:
-Ilya Bakoulin <Ilya.Bakoulin@amd.com>`<br>`Signed-off-by: Chenyu Chen
-<chen-yu.chen@amd.com>`<br>`Tested-by: Daniel Wheeler
-<daniel.wheeler@amd.com>`<br>`Signed-off-by: Alex Deucher
-<alexander.deucher@amd.com>`<br>These are all five trailers. |
-| 1.3 | The author reports that `APG_CLOCK_EN` can remain zero across
-DPMS off/on. The symptom implied by that register state is missing HDMI
-FRL audio after display wake. The message gives no affected version,
-failure rate, trace, or detailed reproduction. |
-| 1.4 | This is an explicit hardware-programming fix. The subject names
-the failed operation and the body identifies the missing clock write. |
+**Step 1.2.** Tags present:
+- `Signed-off-by: Lijo Lazar <lijo.lazar@amd.com>` (author)
+- `Reviewed-by: Mukul Joshi <mukul.joshi@amd.com>`
+- `Signed-off-by: Alex Deucher <alexander.deucher@amd.com>` (amdgpu
+  maintainer)
+- No `Fixes:`, `Reported-by:`, `Tested-by:`, `Link:`, or `Cc: stable`.
+  That absence is expected for this review and is not a reason to reject
+  the patch.
 
-### Phase 2 — Diff
+**Step 1.3.** The body says that if VBIOS is unavailable, the refclock
+falls back to 100 MHz. It does not include a stack trace, a reproducer,
+or a version range. The failure mode is an unset reference clock, which
+this driver reports to userspace as the GPU timestamp frequency.
 
-| Step | Record: |
-|---|---|
-| 2.1 | Two files, one callback per file, each **+7/−2**, totaling
-**+14/−4**. [DCN42 encoder](/home/sasha/linux-cve/drivers/gpu/drm/amd/di
-splay/dc/hpo/dcn42/dcn42_hpo_frl_stream_encoder.c:158) · [DCN60
-encoder](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/hpo/dcn60/
-dcn60_hpo_frl_stream_encoder.c:164) |
-| 2.2 | Both hunks make the same change to the normal mute/unmute path.
-Previously the callback only called `disable_apg()` or `enable_apg()`.
-On mute it now disables the APG **before** clearing the clock bit. On
-unmute it sets the clock bit **before** enabling the APG. |
-| 2.3 | The bug is missing hardware state restoration. Audio setup sets
-the clock on both generations, but unmute is a separate callback.
-DCN60’s existing HDMI audio-disable routine explicitly clears the bit.
-The shared APG enable routine resets and enables the generator without
-setting the stream-encoder clock. [APG
-implementation](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/dcn31/dcn31_apg.c:50) |
-| 2.4 | The change uses the same register mapping as existing audio
-setup. `REG_UPDATE` changes one field, preserving the audio-source
-selection in the same register. The clock is available for the APG reset
-and enable sequence. The residual risk is hardware sequencing on the
-mute path, where the FRL wrapper can subsequently call HDMI audio-
-disable again. [Register helper](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/inc/reg_helper.h:224) · [FRL disable
-path](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/link/hwss/link_hwss_hpo_frl.c:83) |
+**Step 1.4.** This is a real bug fix written as a fallback, not a
+feature. The same class of change (hardcoded 100 MHz RLC reference clock
+so GPU timestamps are valid) was previously sent to stable for Renoir
+(`6e80fb8ab04f6`).
 
-### Phase 3 — Git history
+## Phase 2: Diff analysis
 
-| Step | Record: |
-|---|---|
-| 3.1 | Blame attributes the complete DCN42 callback to `d36771a034124`,
-first present in the v7.2 final release, and the DCN60 callback to
-`7f7d7ea1fa515`, first present in v7.3. Both commits are ancestors of
-local `HEAD`. These dates establish the origin of the omission, not the
-date of the first observed audio failure. |
-| 3.2 | The commit has no `Fixes:` trailer. The introducing commits
-above were identified independently through blame, their diffs, and
-release-tag ancestry. |
-| 3.3 | Local file history contains the original FRL support,
-`547cc004c3c18` for DSC over FRL, and the DCN60 source addition.
-Upstream `f7b1e1654e4d7` removed a function preceding the DCN60
-callback. That explains the line offset on v7.3.6. The callback itself
-still matches. |
-| 3.4 | Ilya Bakoulin has prior AMD Display Core commits, including the
-related DCN60 APG resource fix `1bb5d7034166c`. `MAINTAINERS` names
-Harry Wentland and Leo Li for Display Core and Alex Deucher for AMDGPU.
-Deucher signed off on this commit. |
-| 3.5 | Both register addresses, masks, shifts, encoder accessors, and
-APG callbacks exist locally. Neither the DSC change in `f7b1e1654e4d7`
-nor the APG table change in `1bb5d7034166c` supplies anything used by
-the new clock writes. The latter fixes the separate DCN60 limitation
-described above. |
+**Step 2.1.** One file, `drivers/gpu/drm/amd/amdgpu/soc_v1_0.c`. One
+function, `soc_v1_0_get_xclk()`. About +5/−1. Single-function surgical
+change.
 
-### Phase 4 — Mailing-list evidence
+**Step 2.2.** Before, the function always returned
+`adev->clock.spll.reference_freq`. After, if `adev->bios` is NULL it
+returns `10000` (100 MHz in the driver's 10 kHz units). If a VBIOS image
+is present, the return value is unchanged.
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` could not query canonical lore. I recovered the
-original message from a lore mirror and verified that its Git patch ID
-exactly matches the commit. The 68-message thread contains no direct
-reply to patch 61. I found no patch-specific objection, change request,
-or later revision. [Original submission](https://lore-
-kernel.gnuweeb.org/amd-gfx/20260908113338.2433445-62-chen-
-yu.chen@amd.com/raw) |
-| 4.2 | The original headers address `amd-gfx` and copy both Display
-Core maintainers, reviewer Alvin Lee, author Ilya Bakoulin, and tester
-Dan Wheeler, among others. Lee’s review appears on the posted patch.
-[Original headers](https://lore-kernel.gnuweeb.org/amd-
-gfx/20260908113338.2433445-62-chen-yu.chen@amd.com/raw) |
-| 4.3 | The author’s submission is the bug report I could verify. It has
-no `Reported-by:` or external bug link. An affected-user count and an
-independent reproduction remain unverified. |
-| 4.4 | This was patch **61/66** in a batch of Display Core changes.
-Wheeler reported testing the batch on two APUs and two discrete-GPU
-systems, including audio playback and suspend/resume. His report does
-not identify a native DCN42 or DCN60 FRL audio DPMS test. [Series cover
-letter](https://www.mail-archive.com/amd-
-gfx@lists.freedesktop.org/msg150888.html) · [Wheeler’s test
-report](https://mail-archive.com/amd-
-gfx@lists.freedesktop.org/msg151294.html) |
-| 4.5 | Exact-subject and `APG_CLOCK_EN`/`DPMS` searches of the stable-
-list mirror returned zero matches. I found no stable-specific nomination
-or objection. Canonical lore’s search was inaccessible. |
+**Step 2.3.** Logic/correctness fix and a hardware default.
+`reference_freq` is filled only by
+`amdgpu_atomfirmware_get_clock_info()` /
+`amdgpu_atombios_get_clock_info()`, and `amdgpu_device.c` runs that only
+when `adev->bios` is set. `adev` comes from `devm_drm_dev_alloc()` →
+`kzalloc()`, so with no VBIOS the field stays 0. The only caller that
+applies to this generation is `AMDGPU_INFO_DEV_INFO` in `amdgpu_kms.c`,
+which publishes `gpu_counter_freq = amdgpu_asic_get_xclk(adev) * 10`. A
+zero result is a 0 kHz crystal frequency for GPU timestamps. Legacy
+powerplay callers of `amdgpu_asic_get_xclk()` do not run on GC 12.1 /
+SOCv1.0.
 
-### Phase 5 — Code semantics and reachability
+**Step 2.4.** The change is obviously correct and minimal. The VBIOS
+path is untouched, so it cannot change clocks on boards that have a
+VBIOS. `10000` is the same constant `soc15_get_xclk()` already returns
+for several data-center MP1 versions, and it matches `core_refclk_10khz`
+in the atom firmware parser. Regression risk is low.
 
-| Step | Record: |
-|---|---|
-| 5.1 | The only modified functions are `hpo_enc42_audio_mute_control()`
-and `hpo_enc60_audio_mute_control()`. |
-| 5.2 | Each is installed as its encoder’s `audio_mute_control`
-callback. `enable_hpo_frl_audio_packet()` calls it with `false`;
-`disable_hpo_frl_audio_packet()` calls it with `true`. These are link
-hardware-sequencing operations. [FRL callback
-dispatch](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/link/hwss/link_hwss_hpo_frl.c:77) |
-| 5.3 | `apg31_enable()` resets the APG, waits for reset completion and
-release, then sets `APG_ENABLE`. `apg31_disable()` clears `APG_ENABLE`.
-Those operations use APG registers. The candidate separately programs
-the clock field in `HDMI_STREAM_ENC_AUDIO_CONTROL`. |
-| 5.4 | The verified on-path runs from a DRM modeset through AMD’s
-atomic commit, `dc_commit_streams()`, hardware context application,
-`link_set_dpms_on()`, `dce110_enable_audio_stream()`, and the FRL
-packet-enable callback. `link_set_dpms_off()` calls the matching audio-
-disable path. Both DCN generations install these audio hooks. [DPMS
-off](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/link/link_dpms.c:2426) · [DPMS
-on](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/link/link_dpms.c:2778) · [Audio
-dispatch](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/hwss/dce110/dce110_hwseq.c:1122) |
-| 5.5 | The DCN42 DIO HDMI path also enables its audio clock during
-setup and disables the generator before gating the clock. The older
-DCN30 and DCN401 FRL mute callbacks delegate to AFMT, so their
-implementations do not establish the same APG omission. |
+## Phase 3: Git history
 
-### Phase 6 — Applicability to the checkout
+**Step 3.1.** `git blame` attributes `soc_v1_0_get_xclk()` to
+`297b0cebbcc3aa` ("drm/amdgpu: Add soc v1_0 support", 2025-12-08). That
+commit is an ancestor of HEAD. The one-line return has not been modified
+since the file was added.
 
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned `v7.3.6`, consistent with the top-
-level Makefile. Both target callbacks contain the original APG-only
-implementation. |
-| 6.2 | `git apply --check --verbose` passed. The DCN60 hunk matched
-with a 129-line offset and required no edits. I then applied the patch
-in a temporary source tree and compiled both changed objects with
-AMDGPU, Display Core, and `DRM_AMD_DC_FP` enabled. The checkout’s own
-`.config` has AMDGPU disabled. |
-| 6.3 | File history, clock-field history, and current callback bodies
-show no equivalent local fix. Local DCN60 still has four APG entries and
-requests instance 4. Local DCN42 initializes all ten entries and
-requests instance 9. |
+**Step 3.2.** No `Fixes:` tag. The bug arrived with the SOCv1.0 support
+commit itself.
 
-### Phase 7 — Subsystem context
+**Step 3.3.** Recent history of this file is other SOCv1.0 bring-up
+(partition zero-divisor guards, reset, doorbells, clockgating). None of
+those change `get_xclk`. The mailed series is `[PATCH 1/4]` through
+`[PATCH 4/4]`, but patches 2–4 are unrelated (PM unload timeout, a reset
+handler, SMU v15.0.8 reset init) and are not prerequisites.
 
-| Step | Record: |
-|---|---|
-| 7.1 | **IMPORTANT** for the affected hardware. The code belongs to the
-AMDGPU Display Core HDMI FRL stream encoders. Its reach is limited to
-streams using those encoders. |
-| 7.2 | AMD Display Core is active in this checkout. Its latest 20
-commits include fixes to display tracing, HDMI/PCON behavior, resume,
-and DCN6 writeback. The two candidate files have only three commits in
-their combined local history. |
+**Step 3.4.** Lijo Lazar writes and reviews amdgpu SOC/PM code
+(including the review on `a101cfbd27711`, the SOCv1.0 zero-divisor
+guard). Alex Deucher applied the patch. The drm-next-7.4 pull lists it
+under Lijo Lazar.
 
-### Phase 8 — Impact and risk
+**Step 3.5.** No dependency on another commit. The function,
+`adev->bios`, and `adev->clock.spll.reference_freq` all exist in this
+tree. It can be applied by itself.
 
-| Step | Record: |
-|---|---|
-| 8.1 | The affected population is users of AMD Display Core with a
-DCN42 or DCN60 HPO FRL encoder, an FRL link, and stream audio. |
-| 8.2 | The reported trigger is a display off/on transition that leaves
-the clock clear when audio is re-enabled. A userspace display server
-with DRM modesetting authority can exercise this path. The relevant
-property and atomic ioctls require DRM master. Trigger frequency is
-unverified. [DRM ioctl permissions](/home/sasha/linux-
-cve/drivers/gpu/drm/drm_ioctl.c:698) |
-| 8.3 | **MEDIUM severity.** The functional consequence is loss of HDMI
-audio after display wake. The evidence establishes a clock-restoration
-defect. It provides no basis for assigning crash, data-loss, or security
-severity. |
-| 8.4 | **Meaningful benefit, low incremental risk.** Restoring audio on
-an existing output warrants two localized register updates per callback.
-The register mappings, operation order, clean application, and
-successful compilation support that judgment. Hardware-specific runtime
-coverage remains the main uncertainty. |
+## Phase 4: Mailing list
 
-### Phase 9 — Synthesis
+**Step 4.1.** The commit is not in this tree, so there is no local SHA
+for `b4 dig`. Lore search found the submission:
+https://lore.kernel.org/amd-
+gfx/20260821161147.753435-1-alexander.deucher@amd.com/ (21 Aug 2026,
+`[PATCH 1/4]`). The diff matches the candidate. No v2 was found. No
+replies, NAKs, or stable nominations turned up on that message. It is
+listed in Alex Deucher's `[pull] amdgpu, amdkfd, drm, UAPI drm-next-7.4`
+(https://lore.kernel.org/all/20260910213040.826425-1-
+alexander.deucher@amd.com/).
 
-**9.1 Record:** Evidence for backporting includes the author’s observed
-clock state, a reachable DPMS path in this checkout, the missing write
-in both callbacks, matching register definitions, review, series
-testing, and a successful local object build. The qualifications are the
-separate DCN60 resource defect and the lack of a documented per-
-generation reproduction. Neither affects the verified DCN42 register
-mapping or the benefit of restoring its clock.
+**Step 4.2.** Recipients were `amd-gfx@lists.freedesktop.org`, with Lijo
+Lazar, Mukul Joshi, and Alex Deucher on Cc. `Reviewed-by: Mukul Joshi`
+was already on the patch. Alex Deucher sent it and later pulled it.
 
-**9.2 Record:** The six requested stable criteria give the following
-results. [Local stable-kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:7)
+**Step 4.3.** No bug-report `Link:` or `Reported-by:`.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Clock precedes APG reset/enable.
-The commit carries review and test trailers, the series has a published
-test report, and both patched objects compile. |
-| Real bug affecting users | PASS | The author reports a clock left off
-across DPMS, and the local unmute path omits the write needed to restore
-audio. |
-| Important issue | PASS | Loss of an existing audio output after
-ordinary display power management is a user-visible hardware failure. |
-| Small and contained | PASS | Two callbacks, two files, +14/−4. |
-| No new feature or API | PASS | The patch programs an existing field
-through existing callbacks. |
-| Applies to this tree | PASS | Clean application and successful x86-64
-object builds against v7.3.6. |
+**Step 4.4.** The 2/4–4/4 patches are separate fixes bundled in one `git
+send-email` invocation. This patch does not depend on them.
 
-**9.3 Record:** This is a hardware-specific driver correctness fix. It
-qualifies under the ordinary real-bug criterion without relying on an
-exception.
+**Step 4.5.** A lore stable-list query for this subject returned HTTP
+404. No stable discussion was found. That is not evidence against the
+fix.
 
-**9.4 Record:** The verified DCN42 benefit alone supports inclusion in
-v7.3.6. The same change corrects DCN60’s stream-encoder clock
-sequencing, with the separate APG resource limitation recorded above.
+## Phase 5: Call chain
 
-### Verification
+**Step 5.1.** Modified function: `soc_v1_0_get_xclk()`. It is installed
+as `soc_v1_0_asic_funcs.get_xclk` and reached through
+`amdgpu_asic_get_xclk()`.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the exact subject in path-limited `origin/master` history.
-Read `git show -s` for `d4e5df4d7ec5` and checked its author, body, and
-five trailers against the supplied message. |
-| 2 | Inspected `git show --numstat`, both hunks, the setup/disable
-functions, and `REG_UPDATE`. Confirmed the counts, single-field update,
-and ordering. `git diff --check` passed. |
-| 3 | Ran line-limited blame on each local callback, inspected the
-introducing and neighboring commits, and checked release-tag and `HEAD`
-ancestry with `git merge-base --is-ancestor`. Searched the two files’
-histories and Bakoulin’s path-limited Display Core history. Compared
-both resource tables and read the matching `MAINTAINERS` entries. |
-| 4 | Ran `b4 dig -c`, retried it, and ran its `-a` and `-w` modes.
-Canonical lore returned errors, including HTTP 403 on a direct fetch.
-Retrieved the original raw message and 68-message thread from the
-mirror. The posted and committed diffs both yielded patch ID
-`92429077ba624d8074966e9ca3130c91c07cb1ea`. Checked headers, direct
-replies, the cover-letter test report, revision searches, bug-report
-searches, and the two stable-list queries. |
-| 5 | Semcode was unavailable. Used `git grep`, `rg`, Makefiles,
-callback tables, and function bodies to trace DRM modesetting through
-DPMS and the FRL wrappers to the APG. Checked sibling encoder
-implementations. Initial APG and DP source-path guesses missed; tracked-
-file searches located the actual implementations. |
-| 6 | Checked `HEAD`, Makefile version, target-file status, file
-history, and register-field history. Dry-applied the diff, applied it to
-temporary copies, built both objects, and verified the resulting ELF
-objects and callback symbols. |
-| 7 | Read the local Display Core and AMDGPU maintainer entries, driver
-configuration and object lists, and the latest 20 path-limited subsystem
-commits. |
-| 8 | Checked link selection, the audio-resource guard, DPMS dispatch,
-DRM master checks, and hardware register tables. Severity and risk are
-judgments based on those checks and the original report. |
-| 9 | Compared the findings with the checkout’s stable rules.
-**Unverified:** exact trigger frequency, affected-user count, and a
-native DCN42/DCN60 before-and-after hardware test. Local validation
-covered compilation; the published runtime testing covered the series. |
+**Step 5.2.** Callers of `amdgpu_asic_get_xclk()` in this tree are
+`amdgpu_kms.c` (`AMDGPU_INFO_DEV_INFO`) and old powerplay/DPM code (SI,
+CI, Tonga, Fiji, Vega10/20, Polaris, SMU7). SOCv1.0 is GC 12.1.0 and
+does not use those powerplay paths. The reachable caller is the info
+ioctl, which any DRM client can issue.
+
+**Step 5.3.** The function only reads `adev->bios` and
+`adev->clock.spll.reference_freq`. No locks, allocations, or I/O.
+
+**Step 5.4.** Reachable from userspace via `DRM_IOCTL_AMDGPU_INFO`. The
+zero value is produced only when the driver has continued init without a
+VBIOS. That path exists: `amdgpu_device_get_vbios_flags()` returns
+`AMDGPU_VBIOS_OPTIONAL` when `aid_mask` is set and
+`amdgpu_passthrough()` is true, and init then logs "proceeding without
+VBIOS image" and skips clock init. `soc_v1_0_init_soc_config()` fills
+`aid_mask` from `amdgpu_discovery_set_ip_blocks()`, which runs before
+that VBIOS check. GC 12.1.0 is not in the discovery list that sets
+`AMD_IS_APU`, so the `AMDGPU_VBIOS_SKIP` APU path does not apply to this
+chip in this tree. The reachable case is multi-AID SOCv1.0 passthrough
+with no VBIOS image.
+
+**Step 5.5.** `soc15_get_xclk()` already returns `10000` for MP1
+12.0.0/12.0.1/13.0.6/13.0.12/13.0.14. `nv_get_xclk()` and
+`soc24_get_xclk()` still return `reference_freq` with no fallback. Those
+are different ASICs; this patch does not need to change them.
+
+## Phase 6: This tree
+
+**Step 6.1.** `git describe HEAD` is `v7.3.6` (`VERSION=7`,
+`PATCHLEVEL=3`, `SUBLEVEL=6`). `soc_v1_0.c` is present.
+`soc_v1_0_get_xclk()` still returns `adev->clock.spll.reference_freq`
+with no VBIOS check. The bug is in this tree. The string "100MHz is the
+default" is not in the tree.
+
+**Step 6.2.** The pre-change function body matches the patch context.
+Expected to apply cleanly.
+
+**Step 6.3.** No other fix for this refclock is in the file history.
+`git log --grep` limited to this file found nothing.
+
+## Phase 7: Subsystem
+
+**Step 7.1.** DRM amdgpu, a specific new ASIC (SOCv1.0 / GC 12.1.0).
+Criticality: important for users of that GPU, peripheral relative to the
+whole kernel.
+
+**Step 7.2.** The file is actively changing (clockgating, VCN,
+partition, reset). The missing fallback was left in the original support
+commit and is still unfixed here.
+
+## Phase 8: Impact and risk
+
+**Step 8.1.** Driver-specific and config-specific: SOCv1.0 devices that
+probe without a VBIOS. In this tree that is multi-AID passthrough where
+VBIOS fetch fails. Boards that have a VBIOS are unaffected.
+
+**Step 8.2.** Trigger is device init without a VBIOS, then any client
+querying `AMDGPU_INFO_DEV_INFO` or converting `AMDGPU_INFO_TIMESTAMP`
+with that frequency. Unprivileged clients that can open the DRM node can
+observe it. It is not a timing race.
+
+**Step 8.3.** Kernel failure mode is not an oops. Userspace is told the
+GPU counter runs at 0 kHz, so timestamp conversion is wrong and a
+divisor of zero is possible in userspace. Severity: high for that
+configuration, medium as a kernel bug (wrong ABI data, not a panic or
+corruption). The analogous Renoir clock fix was treated as stable
+material because it broke GPU timestamps.
+
+**Step 8.4.** Benefit is a correct timestamp frequency on a path the
+driver already allows. Risk is very low: one function, VBIOS behavior
+unchanged, constant already used for other AMD data-center parts.
+
+## Phase 9: Synthesis
+
+For backporting: the bug is present in v7.3.6; a missing VBIOS leaves
+the refclock at 0; that 0 is published as `gpu_counter_freq`; the fix is
+five lines, maintainer-applied, and reviewed; the 100 MHz value matches
+existing amdgpu practice; the VBIOS path does not change.
+
+Against: no kernel crash, no CVE, no syzbot report, and the trigger is
+limited to SOCv1.0 without VBIOS. The commit message does not spell out
+the userspace symptom.
+
+Stable checklist:
+1. Obviously correct and tested: PASS. Straight fallback, maintainer
+   sign-off, reviewed. No separate `Tested-by`.
+2. Fixes a real bug that affects users: PASS. Zero GPU counter frequency
+   on the no-VBIOS path this driver supports.
+3. Important: PASS. Wrong/zero timestamp clock on supported hardware.
+   Same issue class as the Renoir stable fix. Not a panic.
+4. Small and contained: PASS. One function, about five lines.
+5. No new features or APIs: PASS.
+6. Applies to this tree: PASS. The buggy function is unchanged since it
+   was introduced.
+
+Exception category: hardware clock workaround for an existing driver,
+same idea as a quirk. Not a new device ID, DT update, build fix, or docs
+fix.
+
+Verification:
+- [Phase 1] Parsed subject and body. Tags: Lijo Lazar SOB, Mukul Joshi
+  Reviewed-by, Alex Deucher SOB. No Fixes, Reported-by, Link, or Cc
+  stable.
+- [Phase 2] Diff is `soc_v1_0_get_xclk()`: return `10000` when
+  `!adev->bios`, otherwise `spll.reference_freq`.
+- [Phase 2] `amdgpu_device.c` initializes clocks only inside `if
+  (adev->bios)`.
+- [Phase 2] `amdgpu_atomfirmware.c` writes `spll->reference_freq` from
+  `core_refclk_10khz` / gfx_info refclk.
+- [Phase 2] `drm_drv.c` `__devm_drm_dev_alloc()` uses `kzalloc`, so an
+  unread `reference_freq` is 0.
+- [Phase 2] `amdgpu_kms.c:950` sets `gpu_counter_freq =
+  amdgpu_asic_get_xclk(adev) * 10`.
+- [Phase 2] Tree-wide search of `amdgpu_asic_get_xclk` shows no other
+  caller on the GC 12.1 path. No kernel divide-by-xclk on this ASIC.
+- [Phase 3] `git blame -L 145,160`: lines from `297b0cebbcc3aa`. `git
+  merge-base --is-ancestor` of that commit against HEAD succeeded.
+- [Phase 3] `git log --oneline -30 -- soc_v1_0.c`: no refclock fallback.
+  Zero-divisor commit `a101cfbd27711` is a different bug.
+- [Phase 3] Lore series mates 2/4, 3/4, 4/4 have different subjects and
+  authors' areas; not prerequisites.
+- [Phase 4] Lore: https://lore.kernel.org/amd-
+  gfx/20260821161147.753435-1-alexander.deucher@amd.com/
+- [Phase 4] amdgpu 7.4 pull lists "drm/amdgpu: Use 100M as refclock for
+  SOCv1.0" under Lijo Lazar.
+- [Phase 4] Stable-list query returned HTTP 404. No discussion recorded.
+- [Phase 5] `soc_v1_0_asic_funcs.get_xclk` wired at `soc_v1_0.c:265`.
+- [Phase 5] `amdgpu_device_get_vbios_flags()`: `AMDGPU_VBIOS_OPTIONAL`
+  iff `aid_mask` and `amdgpu_passthrough()`. `AMDGPU_VBIOS_SKIP` also
+  requires `AMD_IS_APU`.
+- [Phase 5] Discovery sets `AMD_IS_APU` for GC 9.1.0 through 11.7.1
+  only. GC 12.1.0 is not in that list.
+- [Phase 5] `soc_v1_0_init_soc_config()` sets `aid_mask` and is called
+  from `amdgpu_discovery_set_ip_blocks()` before the VBIOS read.
+- [Phase 6] `git describe HEAD` → `v7.3.6`. Current
+  `soc_v1_0_get_xclk()` still returns `reference_freq` only. Fallback
+  comment is absent.
+- [Phase 8] Failure mode verified as a 0 kHz `gpu_counter_freq` ioctl
+  result, not a kernel oops.
+- UNVERIFIED: no upstream SHA was extracted, and no userspace divisor
+  was executed. The ioctl value of 0 is what this tree publishes.
 
 **YES**
 
- .../display/dc/hpo/dcn42/dcn42_hpo_frl_stream_encoder.c  | 9 +++++++--
- .../display/dc/hpo/dcn60/dcn60_hpo_frl_stream_encoder.c  | 9 +++++++--
- 2 files changed, 14 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/soc_v1_0.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/amd/display/dc/hpo/dcn42/dcn42_hpo_frl_stream_encoder.c b/drivers/gpu/drm/amd/display/dc/hpo/dcn42/dcn42_hpo_frl_stream_encoder.c
-index d4f66e62c729d..43870d84ca2fb 100644
---- a/drivers/gpu/drm/amd/display/dc/hpo/dcn42/dcn42_hpo_frl_stream_encoder.c
-+++ b/drivers/gpu/drm/amd/display/dc/hpo/dcn42/dcn42_hpo_frl_stream_encoder.c
-@@ -159,11 +159,16 @@ void hpo_enc42_audio_mute_control(
- 	struct hpo_frl_stream_encoder *enc,
- 	bool mute)
+diff --git a/drivers/gpu/drm/amd/amdgpu/soc_v1_0.c b/drivers/gpu/drm/amd/amdgpu/soc_v1_0.c
+index 4820171be1d2b..90d750d660b17 100644
+--- a/drivers/gpu/drm/amd/amdgpu/soc_v1_0.c
++++ b/drivers/gpu/drm/amd/amdgpu/soc_v1_0.c
+@@ -149,7 +149,11 @@ static u32 soc_v1_0_get_config_memsize(struct amdgpu_device *adev)
+ 
+ static u32 soc_v1_0_get_xclk(struct amdgpu_device *adev)
  {
-+	struct dcn401_hpo_frl_stream_encoder *enc401 = DCN401_HPO_FRL_STRENC_FROM_HPO_FRL_STRENC(enc);
- 	ASSERT (enc->apg);
--	if (mute)
-+
-+	if (mute) {
- 		enc->apg->funcs->disable_apg(enc->apg);
--	else
-+		REG_UPDATE(HDMI_STREAM_ENC_AUDIO_CONTROL, HDMI_STREAM_ENC_APG_CLOCK_EN, 0);
-+	} else {
-+		REG_UPDATE(HDMI_STREAM_ENC_AUDIO_CONTROL, HDMI_STREAM_ENC_APG_CLOCK_EN, 1);
- 		enc->apg->funcs->enable_apg(enc->apg);
-+	}
+-	return adev->clock.spll.reference_freq;
++	/* 100MHz is the default */
++	if (!adev->bios)
++		return 10000;
++	else
++		return adev->clock.spll.reference_freq;
  }
  
- static const struct hpo_frl_stream_encoder_funcs dcn42_str_enc_funcs = {
-diff --git a/drivers/gpu/drm/amd/display/dc/hpo/dcn60/dcn60_hpo_frl_stream_encoder.c b/drivers/gpu/drm/amd/display/dc/hpo/dcn60/dcn60_hpo_frl_stream_encoder.c
-index bded65896ef51..b5397d6760b19 100644
---- a/drivers/gpu/drm/amd/display/dc/hpo/dcn60/dcn60_hpo_frl_stream_encoder.c
-+++ b/drivers/gpu/drm/amd/display/dc/hpo/dcn60/dcn60_hpo_frl_stream_encoder.c
-@@ -36,11 +36,16 @@ static void hpo_enc60_audio_mute_control(
- 	struct hpo_frl_stream_encoder *enc,
- 	bool mute)
- {
-+	struct dcn401_hpo_frl_stream_encoder *enc401 = DCN401_HPO_FRL_STRENC_FROM_HPO_FRL_STRENC(enc);
- 	ASSERT (enc->apg);
--	if (mute)
-+
-+	if (mute) {
- 		enc->apg->funcs->disable_apg(enc->apg);
--	else
-+		REG_UPDATE(HDMI_STREAM_ENC_AUDIO_CONTROL, HDMI_STREAM_ENC_APG_CLOCK_EN, 0);
-+	} else {
-+		REG_UPDATE(HDMI_STREAM_ENC_AUDIO_CONTROL, HDMI_STREAM_ENC_APG_CLOCK_EN, 1);
- 		enc->apg->funcs->enable_apg(enc->apg);
-+	}
- }
- 
- //Covered both, rounding up or rounding down from FRL Link Rate /18.
+ void soc_v1_0_grbm_select(struct amdgpu_device *adev,
 -- 
 2.53.0
 
