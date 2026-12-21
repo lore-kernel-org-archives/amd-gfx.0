@@ -2,54 +2,54 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2B29606A31A
-	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 08:36:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1105F606A31A
+	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 08:36:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=integralblue.com header.i=@integralblue.com header.a=rsa-sha256 header.s=s202612 header.b=Ufe6meXt
+	dkim=pass (4096-bit key) header.d=integralblue.com header.i=@integralblue.com header.a=rsa-sha256 header.s=s202612 header.b=Rt/mJdEn
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D51F910EE07;
-	Mon, 21 Dec 2026 08:36:34 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7E52810EE1B;
+	Mon, 21 Dec 2026 08:36:40 +0000 (UTC)
 Received: from smtpauth.rollernet.us (smtpauth.rollernet.us [208.79.240.5])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 763F910E193
- for <amd-gfx@lists.freedesktop.org>; Mon, 21 Dec 2026 06:02:19 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id EEF0610E029
+ for <amd-gfx@lists.freedesktop.org>; Mon, 21 Dec 2026 06:02:24 +0000 (UTC)
 Received: from smtpauth.rollernet.us (localhost [127.0.0.1])
- by smtpauth.rollernet.us (Postfix) with ESMTP id B4C65280280F;
- Sun, 20 Dec 2026 22:02:16 -0800 (PST)
+ by smtpauth.rollernet.us (Postfix) with ESMTP id 2BF9D280087A;
+ Sun, 20 Dec 2026 22:02:22 -0800 (PST)
 Received: from irrational.integralblue.com
  (pool-173-76-3-207.bstnma.fios.verizon.net [173.76.3.207])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits))
  (Client did not present a certificate)
  by smtpauth.rollernet.us (Postfix) with ESMTPSA;
- Sun, 20 Dec 2026 22:02:14 -0800 (PST)
+ Sun, 20 Dec 2026 22:02:22 -0800 (PST)
 Received: by irrational.integralblue.com (Postfix, from userid 1000)
- id 1664B5FF710; Mon, 21 Dec 2026 01:02:13 -0500 (EST)
+ id 20FFD5FF715; Mon, 21 Dec 2026 01:02:14 -0500 (EST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=integralblue.com;
- s=s202612; t=1797832933;
+ s=s202612; t=1797832934;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=t3BiRHcWl6YOqvA2Oh18MgqoHZkjbp4UX/91h+S5Ous=;
- b=Ufe6meXtx9l4p/2EukvERx1Awj5wFpLQpRmgAKDK+Ebuv7q38G9kakxchUA1fjQQtmjHEO
- DXBLOdwB5PSoF51733tQrIXxch8vTuz2YNE98zNvvhnvLL8mgjxm4ggnCCxfpJ9qYzU7dU
- xi68cLGGeKx6hfQH8LyFg2g1FuJHp6g1zhzI09FwTM7uFIZuHLhiQuiva6FFOikfLiqwuF
- QC1xPV3Q2V/Mk74AmgOYwijZd9gKkP+iGGSDFZUAEAtgD14zMHF5VaMY2o52z9kUKnk2pm
- X36o9wG1WbVunOoFHZfaHBkCqV8FeZWqdUfvnN3bq779ZugjCXdbwz22zGDja7kybXNpM9
- h6QiFcwctsfIpQQF85N9wId30nAV4qE7w5cZkL3ksVEIMMv2KNMwscHMzF0zew3ECiu3Gd
- 5gdVeEqKOOQE+xOFRiyOBrRhdS0cFzfAU/eCAt37eFPp3WhHPnFbGFtORnJHd68qxrPXEi
- WLFWm1ewimhLr42hfN2f4wZxOQrG7/0eEheCf6ECTKcnVjmWGecpIHi4hKSalowXaySL7S
- ENBR7ug8X0QkTwGjjtkl9wlRLiD2Nk9v2jL/kMq2/E6SQYtc/REbOD/ONY4KvD9mXnIioc
- 2fSt0ivbfD5E7jJUD2AE+xUwfgWNq2nsesJgSP0+VZsP8IDNIe+6A=
+ bh=JLaosv/oskAPZnyGWQtbbc03RfdySNzUeivLX3oJhXU=;
+ b=Rt/mJdEnhetxzYv8slfnduoYER7DnwXS4x6aq20yJnQk9BPInBsFn7r63MFA0rUpHk4Y0v
+ JRZ8Ft7Rdj9HrzMLUyxL1lY1U1UjTPzE9IGXZyqnW02hyLQ67QMptYF30OVSIUhv3Raryv
+ 0uGCkHO5XKozCbJSNE1IeziiJIr/djyBnbDygey7jF4aDaBKCkC2ihqYouISmXYwy7Iy1q
+ hFd8vG+4kCTCIdQV8GylajzgOPgbMhXAsyLdnUcNvp+WpuDGSPAWgcLVceeb1RNW/qagyK
+ yM8AEH/BBCSNnpTYJ4nAPR9JaMA9z94Zs172DldO3bS5ZUb3F4PJgV4VGEekdRNu6lxneu
+ 0mNLJl6qNINMs5Piiimo4WmcSRx4wJENHgpCuJdTS84M8hArSDYpIHU/VeeOf1LrhdJoEU
+ n5w2tn5WGCaoem9Mkz0dO5HsDxRayLAdaMsvo3jcfgULEKL7Yq5QQqWqqVQJKofBm59kxY
+ 4iXM/L8m8KxwhuB38wlaEsKbv/p1ESVu4cJv8eYUQP4t7+QJDoD0LE3J6jDuMIeuV+aMbA
+ 8uExsikaP0Bu39vWA5mD6JzA892q+rqmP6PQ+rIK25+LofuAHYVFCyR8rJa+rmCpbgen6b
+ GHt58Zum91hMQwNGOs5+2KX/5x/Dkg3/nC4YP7MQ5JKqBvkCc2wvI=
 From: Craig Andrews <candrews@integralblue.com>
 To: amd-gfx@lists.freedesktop.org
 Cc: Alex Deucher <alexander.deucher@amd.com>,
  =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
  Craig Andrews <candrews@integralblue.com>
-Subject: [PATCH 1/3] drm/amdgpu: skip the reset when the timed out job has
- signaled
-Date: Mon, 21 Dec 2026 01:02:07 -0500
-Message-ID: <20261221060209.195066-2-candrews@integralblue.com>
+Subject: [PATCH 2/3] drm/amdgpu: re-run the jobs of collateral rings in a
+ multi-ring reset
+Date: Mon, 21 Dec 2026 01:02:08 -0500
+Message-ID: <20261221060209.195066-3-candrews@integralblue.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221060209.195066-1-candrews@integralblue.com>
 References: <20261221060209.195066-1-candrews@integralblue.com>
@@ -57,7 +57,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Rollernet-Abuse: mailto:abuse@rollernet.us https://www.rollernet.us/policy
-X-Rollernet-Submit: Submit ID 1c522d.6b28c0e6.87e4c.0
+X-Rollernet-Submit: Submit ID 1c5270.6b28c0ee.b28c.0
 X-Mailman-Approved-At: Mon, 21 Dec 2026 08:36:21 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -76,57 +76,84 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A reset that affects several rings, such as the IP block soft reset,
-completes the unfinished jobs of every ring of the IP block: they are
-re-emitted, or skipped when their context is guilty. The timeout of such
-a job on another ring can already be pending. When it runs, the job has
-signaled, but amdgpu_job_timedout() resets the IP block again, which
-cancels the work of the other rings a second time.
+amdgpu_multi_ring_reset_helper_begin() treats the first unsignaled job
+of every affected ring as guilty, not only the job that timed out. After
+the reset, that job gets -ETIME, the other jobs of its context get
+-ECANCELED and their IBs are skipped. The next submission of each of
+those contexts fails, and userspace sees a lost context.
 
-Seen on Polaris (gfx8): comp_1.0.1 timed out and its process was blamed,
-then 100 ms later
+On gfx8 the IP block soft reset covers the gfx ring and all compute
+rings. When one process runs a compute dispatch longer than
+lockup_timeout, every other process that has work on any GFX or compute
+ring at that moment loses its context. Reproduced on an RX 580 with a
+VA-API transcode (radeonsi uses a compute ring for it) and a long Vulkan
+compute dispatch from another process: the transcode is killed with
 
-  ring comp_1.3.0 timeout, signaled seq=26394, emitted seq=26394
-  Starting gfx_v8_0 IP block soft reset
+  amdgpu: The CS has cancelled because the context is lost. This context is innocent.
 
-for a job that the first reset had completed.
+The helpers already support a collateral ring: with a NULL guilty fence,
+amdgpu_ring_backup_unprocessed_commands() backs up all unsignaled jobs
+and amdgpu_ring_set_fence_errors_and_reemit() re-emits them without an
+error. Use that for every ring except the one that timed out. This
+matches a full GPU reset, which resubmits the innocent jobs. A job that
+was running is restarted from its beginning; if it was the real cause of
+the hang, it times out again and is then the guilty job.
 
-Process the fences of the ring first, and report a false timeout when
-the job's hardware fence has signaled. The scheduler puts the job back on
-the pending list and frees it as usual.
+Because the job that was running on a collateral ring now runs again
+instead of being skipped, its ring's timeout must start over too.
+Before, the skipped job signaled at once and the scheduler re-armed the
+timeout for the next job. Now the re-emitted job would be judged by the
+time it spent before the reset, and its timeout could fire right after
+it. Give the other rings a full timeout when their scheduler is started
+again; the scheduler re-arms the timeout of the guilty ring itself.
 
 Signed-off-by: Craig Andrews <candrews@integralblue.com>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_job.c | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c | 23 ++++++++++++++++-------
+ 1 file changed, 16 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_job.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_job.c
-index 8689a3c933b2..9fde07a20cf5 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_job.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_job.c
-@@ -102,6 +102,22 @@ static enum drm_gpu_sched_stat amdgpu_job_timedout(struct drm_sched_job *s_job)
- 		return DRM_GPU_SCHED_STAT_ENODEV;
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
+index e5ecf0c0d538..538c6a7f4159 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
+@@ -1023,14 +1023,13 @@ void amdgpu_multi_ring_reset_helper_begin(const u32 ring_type_mask,
+ 			continue;
+ 
+ 		/*
+-		 * Find guilty fences, ie. the fences that didn't signal
+-		 * on each ring. At this point there is no way to know
+-		 * which one is really responsible for the hang, and no
+-		 * way to save any of them, so we treat all of them as guilty.
++		 * Only the job that timed out is guilty. The other rings
++		 * are collateral: their unfinished jobs are backed up and
++		 * re-emitted from the start, like a full GPU reset
++		 * resubmits innocent jobs. If one of them was the real
++		 * cause, it hangs again and is caught by its own timeout.
+ 		 */
+-		ring_guilty_fence =
+-			ring == guilty_ring ? guilty_fence :
+-			amdgpu_ring_find_guilty_fence(ring);
++		ring_guilty_fence = ring == guilty_ring ? guilty_fence : NULL;
+ 
+ 		/*
+ 		 * Backup current contents of the ring.
+@@ -1109,6 +1108,16 @@ int amdgpu_multi_ring_reset_helper_end(const u32 ring_type_mask,
+ 			continue;
+ 
+ 		drm_sched_wqueue_start(&ring->sched);
++
++		/*
++		 * The jobs of the other rings were re-emitted and start over,
++		 * so give them a full timeout. Otherwise a job that was running
++		 * before the reset is judged by the time it already spent, and
++		 * its timeout can fire right after this reset. The scheduler
++		 * re-arms the timeout of the guilty ring itself.
++		 */
++		if (ring != guilty_ring)
++			drm_sched_resume_timeout(&ring->sched, ring->sched.timeout);
  	}
  
-+	/*
-+	 * A reset started for another ring of the same IP block can complete
-+	 * this job (re-emitted, or skipped because its context was guilty)
-+	 * while this timeout is already pending. The job is not hung then, and
-+	 * another reset would only cancel the work of other rings again.
-+	 */
-+	amdgpu_fence_process(ring);
-+	if (s_job->s_fence->parent &&
-+	    dma_fence_is_signaled(s_job->s_fence->parent)) {
-+		dev_info(adev->dev,
-+			 "ring %s timeout, but the job has signaled, skipping reset\n",
-+			 s_job->sched->name);
-+		drm_dev_exit(idx);
-+		return DRM_GPU_SCHED_STAT_NO_HANG;
-+	}
-+
- 	/*
- 	 * Do the coredump immediately after a job timeout to get a very
- 	 * close dump/snapshot/representation of GPU's current error status
+ 	return 0;
 -- 
 2.56.1
 
