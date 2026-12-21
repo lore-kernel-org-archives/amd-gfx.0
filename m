@@ -2,45 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86884609085F
-	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:28:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86EA1606CC6C
+	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:28:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qw5LWoLZ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZbGlqbXa
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0C09F10F87D;
-	Mon, 21 Dec 2026 17:28:02 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 27ABD10F882;
+	Mon, 21 Dec 2026 17:28:30 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 98BD210F87D;
- Mon, 21 Dec 2026 17:27:55 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 44D4710F882;
+ Mon, 21 Dec 2026 17:28:23 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 0DDB06241A;
- Mon, 21 Dec 2026 17:27:55 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB5D31F000D9;
- Mon, 21 Dec 2026 17:27:52 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id AE65662445;
+ Mon, 21 Dec 2026 17:28:22 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FFDE1F008B3;
+ Mon, 21 Dec 2026 17:28:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797874074;
- bh=JnPwoTHlBrenU/TwwRikTn/5ZPdjhGI+4NwpiUHK12Y=;
+ s=k20260515; t=1797874102;
+ bh=6bi3Euvn/S9nU3eo9X7tCJnvPaBDox0cDB0Ti3WImxs=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=Qw5LWoLZYO8BtU6RdSg00Lr0a3hpvIVRlYZI0dm0PWcoB9CYGXsxft6EfOfvXatOD
- pRewWkmipRxbdj9sbaAa9fAR8Pf7Nb4qTgAUf798ealGGPCh7O+Stci1i5h1vyTc8Q
- GA+evW7AlCj1esJWqbvQ3V0J7su/JgxW2c/VjRlNvxYQKonPBHmClGJ0MqdxLZXy93
- NhFZdfRWDIFfhssjyzbmij6K87EFQk+OZV/pmjyaDdQp/hPOU99O0TCCIYdc491/MC
- 7uDlzm9iMXbMBBbfvOuqo5CTB6ufAvjN86blDmjGI+Rpu0Lwjk8+NivO5Cjaqrztll
- 5lO5TTiVpBkrA==
+ b=ZbGlqbXaF/f0Rd+Ldv0KI0pGQlzgLI/QNbAZoBUpFQ7LiaAyQnYVSAeuUPHsw5yz2
+ JMCN/tf2A1mcBu45l+x1qHusXMKFB/EI2aN5N9P7PgGT+W56nYzYQmswkYrEEorTE8
+ H2dyNNZJThA6TfR5ZskyotZtzX7aAf9zdDNA5XASGK2uyrhlNAbvWgDWhrY5cy6s9q
+ zL2CURhSRCcit0VxyqbLvsCdVuNr66KsLqO1HWlwICz70xJOzE/f2tZ2qRhY8MIjQz
+ 6AcT2V9B17VwMkX9UPB+RH4IxgcA4VK0CUDbPeql96sX7bTBV1Z+bX+pH4a/FVQvDE
+ WHF+40vGdZneA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Sridevi Arvindekar <sridevi.arvindekar@amd.com>,
- Dillon Varone <dillon.varone@amd.com>, Tom Chung <chiahsuan.chung@amd.com>,
- Daniel Wheeler <daniel.wheeler@amd.com>,
+Cc: Mukul Joshi <mukul.joshi@amd.com>, Felix Kuehling <felix.kuehling@amd.com>,
  Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
- harry.wentland@amd.com, sunpeng.li@amd.com, Rodrigo.Siqueira@amd.com,
  christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
  daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Fix audio test errors
-Date: Mon, 21 Dec 2026 11:56:20 -0500
-Message-ID: <20261221171316.1184659-465-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amdgpu: Update no-retry PTE flags for GFX12
+Date: Mon, 21 Dec 2026 11:56:36 -0500
+Message-ID: <20261221171316.1184659-481-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,376 +65,391 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Sridevi Arvindekar <sridevi.arvindekar@amd.com>
+From: Mukul Joshi <mukul.joshi@amd.com>
 
-[ Upstream commit 41eca7350d8a253d82f43086fa26a3aedc28dda2 ]
+[ Upstream commit 34e63f01ee8d94aebd9fdf82aacb1a9387d8c040 ]
 
-[Why/How]
-Use appropriate audio register fields.
+The current combination of PTE flags to translate a retry
+fault into a no-retry fault is not valid for GFX12. Use a
+valid no-retry PTE flags combination that works for GFX 12.
 
-Reviewed-by: Dillon Varone <dillon.varone@amd.com>
-Signed-off-by: Sridevi Arvindekar <sridevi.arvindekar@amd.com>
-Signed-off-by: Tom Chung <chiahsuan.chung@amd.com>
-Tested-by: Daniel Wheeler <daniel.wheeler@amd.com>
+Signed-off-by: Mukul Joshi <mukul.joshi@amd.com>
+Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The DCN 6.0 HPO DisplayPort audio path never turns on the audio packet
-generator clock. This tree is Linux 7.3.6, the buggy tables are present,
-and the two-line correction matches the DCN 4.2 programming already used
-here.
+This commit should be backported to the checked-out tree. That tree is
+Linux 7.3.6, it already has GFX12, and it still programs the pre-GFX12
+no-retry PTE encoding on the compute retry-fault path.
 
 ## Phase 1: Commit message forensics
 
-**Step 1.1**
-Record: [drm/amd/display] [Fix] [audio test errors on DCN 6.0 by
-selecting the DCN 4.2 HPO DP stream-encoder shift/mask list]
+**Step 1.1:** Record: [drm/amdgpu] [Update] [Replace the PTE flag
+combination used to turn a retry fault into a no-retry fault on GFX12.]
 
-**Step 1.2**
-Record:
-- Reviewed-by: Dillon Varone <dillon.varone@amd.com>
-- Signed-off-by: Sridevi Arvindekar <sridevi.arvindekar@amd.com>
-  (author)
-- Signed-off-by: Tom Chung <chiahsuan.chung@amd.com> (display
+**Step 1.2:** Record: Tags present:
+- Signed-off-by: Mukul Joshi \<mukul.joshi@amd.com\> (author)
+- Reviewed-by: Felix Kuehling \<felix.kuehling@amd.com\> (KFD
   maintainer)
-- Tested-by: Daniel Wheeler <daniel.wheeler@amd.com> (added when the
-  patch was applied; not on the original mailing-list copy)
-- Signed-off-by: Alex Deucher <alexander.deucher@amd.com> (amdgpu
+- Signed-off-by: Alex Deucher \<alexander.deucher@amd.com\> (amdgpu
   maintainer)
-- No Fixes:, Reported-by:, Link:, or Cc: stable. That absence is
-  expected for this review. Sasha Levin’s sign-off is ignored.
+- No Fixes:, Reported-by:, Tested-by:, Link:, or Cc: stable. Absence of
+  Fixes:/Cc: stable is expected for this review and is not a negative
+  signal.
 
-**Step 1.3**
-Record: The body only says “Use appropriate audio register fields.”
-There is no stack trace, no version range, and no user report. The
-failure mode named in the subject is audio test errors. The mechanism is
-the register-field list used to program HPO DP audio.
+**Step 1.3:** Record: The pre-GFX12 flag mix used to translate a retry
+fault into a no-retry fault is not a valid encoding on GFX12. The patch
+substitutes a combination that is valid there. No stack trace,
+reproducer, or version range is in the message. The root cause is a PTE
+bit-layout mismatch, not a logic error in the fault handler.
 
-**Step 1.4**
-Record: This is a bug fix stated as a fix. It is not cleanup language
-hiding a change. It points the DCN 6.0 tables at the field list that
-includes `DP_STREAM_ENC_APG_CLOCK_EN`.
+**Step 1.4:** Record: This is an explicit hardware-correctness fix, not
+a disguised cleanup. "Update" here means the existing flags do not have
+the hardware meaning the caller relies on.
 
 ## Phase 2: Diff analysis
 
-**Step 2.1**
-Record: One file,
-`drivers/gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c`, two
-lines replaced. Functions are the static initializers `hpo_dp_se_shift`
-and `hpo_dp_se_mask`. Scope is a single-file surgical change.
+**Step 2.1:** Record: Two files, +3/−1.
+- `drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h`: add
+  `AMDGPU_VM_NORETRY_FLAGS_GFX12` (`AMDGPU_PTE_SYSTEM |
+  AMDGPU_PTE_SNOOPED`, bits 1 and 2).
+- `drivers/gpu/drm/amd/amdgpu/gmc_v12_0.c`: `gmc_v12_0_early_init()`
+  stores that value in `adev->gmc.noretry_flags` instead of
+  `AMDGPU_VM_NORETRY_FLAGS_TF`.
+Scope: single-subsystem, surgical.
 
-**Step 2.2**
-Record: Both hunks switch `DCN3_1_HPO_DP_STREAM_ENC_MASK_SH_LIST` to
-`DCN4_2_HPO_DP_STREAM_ENC_MASK_SH_LIST` for the shift and the mask. The
-DCN 4.2 list is the DCN 3.1 list plus one designated initializer:
+**Step 2.2:** Record:
+- Header hunk: new macro only. No behavior until something reads it.
+- `gmc_v12_0_early_init()`: GFX12 GMC init (IP 12.0.0, 12.0.1, and
+  12.1.0 all attach `gmc_v12_0_ip_block`) stops advertising
+  `AMDGPU_VM_NORETRY_FLAGS_TF` (`AMDGPU_PTE_VALID | AMDGPU_PTE_SYSTEM |
+  AMDGPU_PTE_PRT` = bits 0, 1, and 51). GFX9–GFX11 initializers are
+  untouched.
 
-```214:216:drivers/gpu/drm/amd/display/dc/hpo/dcn31/dcn31_hpo_dp_stream_
-encoder.h
-#define DCN4_2_HPO_DP_STREAM_ENC_MASK_SH_LIST(mask_sh)\
-        DCN3_1_HPO_DP_STREAM_ENC_MASK_SH_LIST(mask_sh),\
-        SE_SF(DP_STREAM_ENC0_DP_STREAM_ENC_AUDIO_CONTROL,
-DP_STREAM_ENC_APG_CLOCK_EN, mask_sh)
-```
+**Step 2.3:** Record: Logic / hardware PTE-encoding fix.
 
-`SE_SF` is a designated initializer (`.field_name =
-reg__field__SHIFT/MASK`), so the extra member lands on
-`DP_STREAM_ENC_APG_CLOCK_EN`. Before the change that member stays 0
-because it is omitted from a static const initializer. After the change
-it is shift 8 / mask `0x100`, which is the value in
-`dcn_6_0_0_sh_mask.h`.
+The compute fault path in `amdgpu_vm_handle_fault()` plants the sentinel
+`AMDGPU_VM_NORETRY_FLAGS` (`EXECUTABLE | PDE_PTE | TF`) and a page
+address of 0, with the comment that this is an intentionally invalid
+combination used to force a no-retry fault.
+`amdgpu_vm_pte_update_noretry_flags()` then replaces that sentinel with
+`adev->gmc.noretry_flags`.
 
-**Step 2.3**
-Record: Logic/correctness fix for hardware register programming.
-`dcn31_hpo_dp_stream_enc_audio_setup()` only enables the APG clock when
-the mask is non-zero:
+GFX12’s PTE layout, documented in `gmc_v12_0.c`, is not the pre-GFX12
+layout:
 
-```643:647:drivers/gpu/drm/amd/display/dc/hpo/dcn31/dcn31_hpo_dp_stream_
-encoder.c
-        if (enc3->hpo_se_mask->DP_STREAM_ENC_APG_CLOCK_EN) {
-                /*enable apg clk*/
-                REG_UPDATE(DP_STREAM_ENC_AUDIO_CONTROL,
-                                DP_STREAM_ENC_APG_CLOCK_EN, 1);
-        }
-```
+- bit 0 = valid
+- bit 1 = system
+- bit 2 = snooped
+- bits 51:48 = reserved
+- bit 56 = T, which this driver calls `AMDGPU_PTE_PRT_GFX12`
 
-DCN 6.0 builds that encoder in `dcn60_hpo_dp_stream_encoder_create()`
-and passes `&hpo_dp_se_shift` / `&hpo_dp_se_mask`. With the DCN 3.1 list
-the check fails and the clock bit is never written. The same bit is
-already programmed on the DCN 6.0 HDMI FRL path
-(`HDMI_STREAM_ENC_APG_CLOCK_EN`) and the DIO path (`APG_CLOCK_ENABLE`).
-DCN 4.2 and DCN 4.2B resource files in this tree already use the DCN 4.2
-list.
+So the old value sets the valid bit and a reserved bit, and does not set
+the GFX12 PRT bit. The same file’s PRT programming already clears
+`AMDGPU_PTE_VALID` and sets `AMDGPU_PTE_PRT_GFX12 | SNOOPED | SYSTEM |
+IS_PTE`. The new no-retry value keeps the valid bit clear.
 
-**Step 2.4**
-Record: The fix is obviously correct and minimal. It adds no fields
-beyond the one bit the DCN 6.0 register header already defines, and it
-does not change any other ASIC. Regression risk is low: the write is a
-single-field read-modify-write, gated by the same mask check DCN 4.2
-already relies on.
+**Step 2.4:** Record: The change is obviously limited to GFX12’s stored
+flag word. Other ASICs still use `AMDGPU_VM_NORETRY_FLAGS_TF`.
+Regression risk is low: only the PTE written after an unrepaired compute
+retry fault on GFX12 changes. No lock, API, or data-structure change.
 
 ## Phase 3: Git history
 
-**Step 3.1**
-Record: `git blame` attributes lines 374–380 of `dcn60_resource.c` to
-`7f7d7ea1fa515` (“drm/amd/display: Add new sources for DCN6”, Aurabindo
-Pillai, 2026-08-06). `git name-rev` places that commit at
-`v7.3-rc1~102^2~6^2~67`. The APG-clock check was added in
-`e56e3cff2a1bb2` (“drm/amd/display: Sync dcn42 with DC 3.2.373”,
-2026-03-11). The `DCN4_2_HPO_DP_STREAM_ENC_MASK_SH_LIST` macro was added
-in `6b2dd7d37badd` (“drm/amd/display: Enable dcn42 DC”, 2026-02-23). All
-three are ancestors of HEAD.
+**Step 3.1:** Record: `git blame` on `gmc_v12_0.c:671` attributes the
+current assignment to `00e08fb2e7ce88` (Mukul Joshi, “drm/amdgpu: Add
+UTCL2 Retry fault interrupt for GFX 12.1”, authored 2025-04-16,
+committed 2025-12-10). `git merge-base --is-ancestor` confirms that
+commit is in this tree. The flag macros themselves come from
+`e77673d14f2cec` (Mukul Joshi, 2023-06-09, “drm/amdgpu: Update invalid
+PTE flag setting”), also an ancestor. GFX12 PTE bit definitions start at
+`2d1d8756565f0d` (Hawking Zhang, 2023-03-08). The bug has been in the
+GFX12 GMC block since retry-fault support landed, not in code added
+after 7.3 branched.
 
-**Step 3.2**
-Record: No Fixes: tag. The buggy tables were introduced with the DCN 6.0
-resource file itself, which copied the DCN 3.1 list.
+**Step 3.2:** Record: No Fixes: tag. The introducing behavior is the
+2023 flag scheme plus the GFX12 assignment in `00e08fb2e7ce88`. That
+2023 commit says the TF-enabled mix must both stop the retry and make
+the wavefront enter the trap handler; the older mix did not. That is the
+contract this GFX12 update is restoring.
 
-**Step 3.3**
-Record: Recent history of the file is the DCN 6.0 import, FFE defaults,
-color-manager migration, and a treewide `kmalloc_obj()` refresh. Nothing
-else in this tree corrects these two initializers. The mailing-list copy
-is `[PATCH 03/34]` of the 10 Aug 2026 DC series. The other patches in
-that series touch different bugs (GPUVM, HPD, FRL, KUnit). This patch
-does not depend on them.
+**Step 3.3:** Record: Recent `gmc_v12_0.c` history is aperture, VRAM,
+and A+A work. None of it replaces `noretry_flags`.
+`AMDGPU_VM_NORETRY_FLAGS_GFX12` does not exist in this tree. The “05/13”
+numbering on the mailing list is a batch of independent amdgpu patches
+(patch 1/13 is a CU-mask check), not a dependent series.
 
-**Step 3.4**
-Record: Sridevi Arvindekar has earlier display commits in this tree (HPO
-link-encoder count, cursor, test crash on power gating). The patch was
-reviewed by Dillon Varone and applied through Tom Chung and Alex
-Deucher.
+**Step 3.4:** Record: Mukul Joshi is the author of the original no-retry
+flag scheme (`e77673d14f2cec`, `876552e5d5017`) and of the GFX12.1
+retry-fault interrupt (`00e08fb2e7ce88`). Felix Kuehling reviewed this
+patch; Alex Deucher applied it. This is the person who owns the flag
+encoding, reviewed by the KFD maintainer.
 
-**Step 3.5**
-Record: No prerequisite commit is missing. The macro, the struct field,
-the audio-setup check, and the DCN 6.0.0 shift/mask symbols are all in
-this tree. The change applies to the current lines as written.
+**Step 3.5:** Record: No prerequisite commit. `AMDGPU_PTE_SYSTEM`,
+`AMDGPU_PTE_SNOOPED`, `adev->gmc.noretry_flags`, and
+`gmc_v12_0_early_init()` are all present. `git apply --check` of the
+lore patch against this tree exited 0.
 
 ## Phase 4: Mailing list
 
-**Step 4.1**
-Record: The commit is not in this checkout, so `b4 dig -c <sha>` cannot
-be used. The submission is https://lists.freedesktop.org/archives/amd-
-gfx/2026-August/149876.html (`[PATCH 03/34]`, 5 Aug 2026, from Sridevi
-Arvindekar via Tom Chung). The diff matches the candidate exactly. The
-cover letter (https://lists.freedesktop.org/archives/amd-
-gfx/2026-August/149874.html) lists it under “Fixes on … audio tests”.
-The next archive message is the following patch, so there is no on-list
-reply, NAK, or revision. It was later included in the amd-drm-next-7.4
-pull of 10 Sep 2026 (https://lists.freedesktop.org/archives/amd-
-gfx/2026-September/152797.html) under “Audio fixes”.
+**Step 4.1:** Record: The commit is not in this checkout, so `b4 dig -c
+<sha>` could not be used. Lore search found the submission:
 
-**Step 4.2**
-Record: Sent to amd-gfx. Reviewed-by Dillon Varone; Signed-off-by Tom
-Chung and, at apply time, Alex Deucher. Daniel Wheeler is on the cover-
-letter Cc and is the Tested-by on the applied commit.
+https://lore.kernel.org/amd-
+gfx/20260821160958.753063-5-alexander.deucher@amd.com/
 
-**Step 4.3**
-Record: No external bug report, syzbot report, or bugzilla link. The
-only stated symptom is AMD’s audio tests. The code path is also the
-normal modeset path, not only the CTS harness.
+Sent 2026-08-21 by Alex Deucher, From: Mukul Joshi, as `[PATCH 05/13]`.
+The diff matches the commit under review. The thread has no replies, no
+NAK, and no newer revision. It was then listed in the drm-next-7.4 pull
+(2026-09-10).
 
-**Step 4.4**
-Record: Standalone inside a 34-patch DC drop. No other patch in that
-series is required for this field list to work.
+**Step 4.2:** Record: Recipients on the patch were amd-gfx, Mukul Joshi,
+Felix Kuehling, and Alex Deucher. Felix’s Reviewed-by is in the message.
+No separate public review thread beyond that tag.
 
-**Step 4.5**
-Record: lore.kernel.org/stable is behind an anti-bot challenge and could
-not be searched. Nothing in the amd-gfx submission nominates or rejects
-stable.
+**Step 4.3:** Record: No bugzilla, syzbot, or user report is linked. The
+failure mode is established from the in-tree fault path and the GFX12
+PTE comment, not from an external report.
 
-## Phase 5: Code semantic analysis
+**Step 4.4:** Record: The 13-patch batch is a set of independent
+GFX12/KFD fixes. This patch does not depend on the others.
 
-**Step 5.1**
-Record: Modified objects are `hpo_dp_se_shift` and `hpo_dp_se_mask`. The
-behavior change is inside `dcn31_hpo_dp_stream_enc_audio_setup()`.
+**Step 4.5:** Record: A 2026-11-13 sashiko-bot mail on a different patch
+(“set the A+A VF SYSTEM bit…”) mentions `AMDGPU_VM_NORETRY_FLAGS_GFX12`.
+That is an automated review of another change, written after this define
+existed upstream. It is not independent confirmation and is not used as
+evidence here. No stable-list discussion of this fix was found.
 
-**Step 5.2**
-Record: `dp_audio_setup` is `dcn31_hpo_dp_stream_enc_audio_setup`.
-Callers of that function pointer:
-- `setup_hpo_dp_audio_output()` in `link_hwss_hpo_dp.c`, installed for
-  HPO DP and HPO fixed-VS/PE-retimer DP.
-- That hook is called from `dcn60_apply_single_controller_ctx_to_hw()`
-  whenever `pipe_ctx->stream_res.audio != NULL`.
-- The same hook is also used by the DP CTS harness in `link_dp_cts.c`.
-`dcn60_init.c` wires `apply_single_controller_ctx_to_hw` to the DCN 6.0
-function, and that function calls itself from the DCN 6.0 apply path.
-This runs on a normal modeset that carries audio.
+## Phase 5: Code semantics
 
-**Step 5.3**
-Record: The setup function programs `DP_STREAM_ENC_AUDIO_CONTROL` (input
-mux, and the APG clock when the mask is set) and then calls
-`apg->funcs->se_audio_setup()`.
+**Step 5.1:** Record: Functions touched: new macro;
+`gmc_v12_0_early_init()`. The consumer is the existing static helper
+`amdgpu_vm_pte_update_noretry_flags()`.
 
-**Step 5.4**
-Record: Reachable from userspace. Attaching audio to a DisplayPort
-stream on a DCN 6.0 GPU (`AMDGPU_FAMILY_GC_13_0_1`, `DCN_VERSION_6_0` in
-`dc_resource.c`) that is using an HPO DP encoder takes this path. DCN
-6.0 creates four HPO DP stream encoders. Standard 8b/10b DP uses the DIO
-encoder, which already enables its own APG clock. The broken path is HPO
-DP (128b/132b).
+**Step 5.2:** Record: Call chain, all in this tree:
+- `gmc_v12_0_process_interrupt()` and `gmc_v12_1`’s retry path call
+  `amdgpu_gmc_handle_retry_fault()` / `amdgpu_vm_handle_fault()` only
+  when the IV is a retry fault.
+- For a compute VM, if `svm_range_restore_pages()` fails,
+  `amdgpu_vm_handle_fault()` sets `flags = AMDGPU_VM_NORETRY_FLAGS` and
+  `value = 0`.
+- `amdgpu_vm_update_range()` → `amdgpu_vm_pte_update_flags()` →
+  `amdgpu_vm_pte_update_noretry_flags()` swaps the sentinel for
+  `adev->gmc.noretry_flags`.
 
-**Step 5.5**
-Record: DCN 4.2 and DCN 4.2B already use
-`DCN4_2_HPO_DP_STREAM_ENC_MASK_SH_LIST`. Older DCN 3.x/4.01 resource
-files correctly keep the DCN 3.1 list because those ASICs do not have
-this bit in the same way; the mask stays 0 and the write is skipped. DCN
-6.0 is the only resource file that has the bit in its register header
-and still uses the DCN 3.1 list.
+On GFX12 the sentinel includes bit 56 (`AMDGPU_PTE_TF`), which is the
+same bit as `AMDGPU_PTE_PRT_GFX12`. The “add EXECUTABLE |
+init_pte_flags” workaround is therefore skipped, and the sentinel
+reaches the replacement intact. Graphics (non-compute) faults use `VALID
+| SNOOPED | SYSTEM` and do not match the sentinel.
+
+**Step 5.3:** Record: `gmc_v12_0_early_init()` only stores the flag
+word, then returns. The later PTE update writes that word into the leaf
+PTE with address 0.
+
+**Step 5.4:** Record: Reachable from the GPU VM-fault IRQ when XNACK
+retry is on and a KFD/compute fault cannot be repaired. Retry is off by
+default for `gc_ver >= 10.1.0`, including GFX12.0, and on by default for
+GFX12.1 B0 (`rev_id & 0xf == 0x1`) in `amdgpu_gmc_noretry_set()`. ROCm
+SVM turns retry on with `amdgpu.noretry=0`. An unprivileged process
+cannot program these PTEs directly; a GPU client that takes a retry
+fault can.
+
+**Step 5.5:** Record: GFX7–GFX11 still assign
+`AMDGPU_VM_NORETRY_FLAGS_TF`, which matches their PRT bit (bit 51). Only
+GFX12 moved PRT to bit 56. No sibling driver still needs the same one-
+line change.
 
 ## Phase 6: This tree
 
-**Step 6.1**
-Record: `git describe HEAD` is `v7.3.6`. Makefile is `VERSION = 7`,
-`PATCHLEVEL = 3`, `SUBLEVEL = 6`. The buggy initializers are at lines
-374–380 of `dcn60_resource.c`. The bug arrived with DCN 6.0 in v7.3-rc1
-and is still unfixed at 7.3.6.
+**Step 6.1:** Record: `git describe HEAD` is `v7.3.6` (`VERSION = 7`,
+`PATCHLEVEL = 3`, `SUBLEVEL = 6`). The buggy assignment is
+`gmc_v12_0.c:671`. GFX12.0.0, 12.0.1, and 12.1.0 all register
+`gmc_v12_0_ip_block` in `amdgpu_discovery.c`. The bug is present.
 
-**Step 6.2**
-Record: Clean apply. The surrounding lines match the submitted patch.
-The required macro and `dcn_6_0_0_sh_mask.h` symbols are already
-included by this file.
+**Step 6.2:** Record: Clean apply. The lore patch context (the private-
+aperture if/else, then `noretry_flags`) matches this file, and `git
+apply --check` succeeded. The define inserts immediately after
+`AMDGPU_PDE_PTE_FLAG`, which is at the same place in `amdgpu_vm.h`.
 
-**Step 6.3**
-Record: `git log --grep="audio test" -- drivers/gpu/drm/amd/display`
-finds only an older “add automated audio test support” commit. No
-alternative fix for these two initializers is in this tree.
+**Step 6.3:** Record: No other fix for this encoding is in the tree.
+`git grep AMDGPU_VM_NORETRY_FLAGS` shows only the pre-GFX12 macros, and
+every GMC version including v12 still stores
+`AMDGPU_VM_NORETRY_FLAGS_TF`.
 
 ## Phase 7: Subsystem
 
-**Step 7.1**
-Record: DRM AMD display, DCN 6.0 resource tables. Criticality is
-IMPORTANT for users of that GPU, peripheral relative to the whole
-kernel. It is not staging.
+**Step 7.1:** Record: DRM amdgpu GMC / VM subsystem. Criticality:
+IMPORTANT (users of GFX12 GPUs; the bad PTE is written on the compute
+retry-fault path, not on every system).
 
-**Step 7.2**
-Record: DCN 6.0 was added in this series and is still receiving fixes
-(clkmgr, GPUVM, bandwidth). The wrong field list is an omission in that
-initial bring-up, not a bug in long-stable code.
+**Step 7.2:** Record: `gmc_v12_0.c` is actively changing in this tree
+(aperture, VRAM, A+A, flush). The no-retry assignment itself has not
+been corrected here.
 
 ## Phase 8: Impact and risk
 
-**Step 8.1**
-Record: Driver-specific. Affected users are those with
-`AMDGPU_FAMILY_GC_13_0_1` / DCN 6.0 (`DCN6_VARIANT*` in `dal_asic_id.h`)
-driving audio over an HPO DisplayPort link. Other DCN versions are
-unchanged.
+**Step 8.1:** Record: Driver-specific and config/workload-specific.
+Affected users are GFX12 (12.0.0, 12.0.1, 12.1.0) systems that take GPU
+retry faults in a compute VM. That is the default on GFX12.1 B0 and the
+ROCm SVM configuration (`amdgpu.noretry=0`) on the rest of GFX12.
+Desktop GL/Vulkan faults that are not compute contexts do not use this
+flag word.
 
-**Step 8.2**
-Record: Trigger is a modeset that attaches audio to an HPO DP stream,
-including the DP link-compliance audio tests named in the subject. It is
-not a race and not reachable by an unprivileged user who does not
-already control the display configuration. It happens on every such
-modeset, not only under stress.
+**Step 8.2:** Record: Trigger is an unrepaired retry fault:
+`svm_range_restore_pages()` fails, which is the illegal-access and
+failed-migration path. Not every boot. It is the path the driver uses so
+a fault stops retrying and the wavefront enters the trap handler. A GPU
+submitter hits it; it is not a generic unprivileged CPU syscall bug.
 
-**Step 8.3**
-Record: The APG clock-enable bit stays clear, so the audio packet
-generator clock is not turned on for that encoder. HDMI FRL and DIO on
-the same ASIC explicitly set the analogous bit, and the HPO DP code’s
-own comment is “enable apg clk”. Failure mode is broken or non-compliant
-DisplayPort audio, not a panic. Severity is HIGH for that hardware path
-and MEDIUM against the stable tree as a whole.
+**Step 8.3:** Record: Failure mode is a wrong leaf PTE on that path. The
+documented GFX12 format makes `VALID | SYSTEM | bit 51` a valid-bit-set
+encoding with a reserved bit, not a no-retry encoding. The page address
+written with it is 0. The driver comment on this path says the whole
+point is to force a no-retry fault; the 2023 commit says the wrong mix
+does not deliver the trap. The hub setup comment says no-retry XNACK
+exists to suppress a VM fault storm. Severity: HIGH for the affected
+GFX12 compute configuration (GPU fault storm or a PTE the hardware
+treats as valid, instead of a reported no-retry fault). Not a host
+kernel oops.
 
-**Step 8.4**
-Record: Benefit is restoring a user-visible audio function on hardware
-this tree already supports. Risk is very low: two initializer lines, one
-extra bit that the register header and the existing consumer already
-understand, no API or behavior change for any other chip. Benefit
-outweighs risk.
+**Step 8.4:** Record: Benefit is high for GFX12 compute with retry
+enabled: the fault PTE matches the GFX12 encoding and stops using a bit
+that this file documents as reserved. Risk is very low: three lines, one
+ASIC family, no new API, applies cleanly, other GMC versions unchanged.
+Benefit outweighs risk.
 
 ## Phase 9: Synthesis
 
-**Step 9.1**
-For: real functional bug on a path this tree ships; the hardware bit
-exists; the consumer already knows what to do when the mask is set;
-sibling ASICs in this tree already use the corrected list; two lines;
-maintainer sign-off and AMD test sign-off; clean apply.
-Against: limited to DCN 6.0 HPO DP audio; not a crash, leak, or security
-bug; the commit message does not describe the mechanism; no stable
-nomination was found.
-Unresolved: lore stable-list search was blocked. That does not change
-the code evidence.
+**Step 9.1:** Record:
 
-**Step 9.2**
-1. Obviously correct and tested? PASS. Same initializer DCN 4.2 already
-   uses; Tested-by Daniel Wheeler on the applied commit.
-2. Fixes a real bug that affects users? PASS. HPO DP audio setup on DCN
-   6.0 never enables the APG clock.
-3. Important issue? PASS. User-visible audio failure on a supported
-   GPU’s high-speed DP path. Not a crash or CVE.
-4. Small and contained? PASS. Two lines, one file.
+For:
+- Real bug, present in 7.3.6, in code that has been there since GFX12
+  retry-fault support.
+- Wrong bits versus the PTE map in the same file: valid bit set, PRT
+  still at bit 51, GFX12 PRT at bit 56 unused.
+- Effect is on the path that is supposed to end a retry fault and enter
+  the shader trap. Getting that wrong is a GPU fault storm or a silently
+  valid translation.
+- Three lines, GFX12-only, reviewed by Felix Kuehling, applied by Alex
+  Deucher, taken into the drm-next-7.4 pull.
+- Applies cleanly; no missing helper or structure.
+
+Against:
+- No public user report or Tested-by in the commit.
+- Trigger is limited to compute retry faults that page restore cannot
+  fix. GFX12.0 leaves retry off unless `amdgpu.noretry=0` or the ASIC is
+  GFX12.1 B0.
+- The commit message does not spell out hang versus bad translation;
+  that consequence is inferred from the in-tree PTE format and the
+  existing fault-handler contract.
+
+Unresolved: No hardware trace in this review showing a specific
+address-0 access or a captured fault storm. The decision uses the
+documented bit layout and the in-tree fault contract, not a reproduced
+oops.
+
+**Step 9.2:** Stable rules:
+1. Obviously correct and tested? PASS. The bit change matches the GFX12
+   PTE comment and the existing PRT helper, which already clears VALID.
+   Tested-by is absent; maintainer review and the drm-next pull are the
+   review record.
+2. Fixes a real bug that affects users? PASS. GFX12 in this tree
+   programs a no-retry encoding that its own PTE map says is not that
+   encoding.
+3. Important? PASS. Unrepaired retry faults fail to become no-retry
+   faults. That is the fault-storm / failed-trap path, severity HIGH for
+   GFX12 compute with retry on.
+4. Small and contained? PASS. +3/−1, two files, one assignment.
 5. No new features or APIs? PASS.
-6. Can apply to the local tree? PASS. Lines and symbols match v7.3.6.
+6. Applies to this tree? PASS. `git apply --check` succeeded.
 
-**Step 9.3**
-Record: Not a device-ID, quirk-table, DT, build, or documentation
-exception. It qualifies as an ordinary small hardware-programming bug
-fix.
+**Step 9.3:** Record: Not a device-ID, quirk-table, DT, build, or
+documentation exception. It qualifies as a normal bugfix.
 
-**Step 9.4**
-DCN 6.0 support in 7.3 programs every other audio clock enable it has,
-and leaves this one out because the stream-encoder tables were copied
-from DCN 3.1. Filling in `DP_STREAM_ENC_APG_CLOCK_EN` makes the existing
-audio-setup code do what it already does on DCN 4.2. That is worth
-backporting to this tree.
+**Step 9.4:** Backport it. v7.3.6 has the GFX12 GMC block and still
+stores the pre-GFX12 no-retry flags. The replacement is the encoding
+this hardware can treat as an invalid no-retry PTE, it does not touch
+other ASICs, and it applies as mailed.
 
 Verification:
-- [Phase 1] Parsed the supplied message: Reviewed-by Dillon Varone, SOB
-  Sridevi Arvindekar / Tom Chung / Alex Deucher, Tested-by Daniel
-  Wheeler. No Fixes, Reported-by, or Cc: stable.
-- [Phase 2] Diff is two substitutions in `hpo_dp_se_shift` and
-  `hpo_dp_se_mask`. `DCN4_2_HPO_DP_STREAM_ENC_MASK_SH_LIST` adds only
-  `DP_STREAM_ENC_APG_CLOCK_EN`.
-- [Phase 2] `dcn31_hpo_dp_stream_enc_audio_setup()` skips the clock
-  write when that mask is 0.
-- [Phase 2] `dcn_6_0_0_sh_mask.h` defines that field at shift `0x8`,
-  mask `0x00000100`. `dcn60_resource.c` includes that header.
-- [Phase 2] `dcn42_resource.c` and `dcn42b_resource.c` already use the
-  DCN 4.2 list. DCN 6.0 HDMI FRL and DIO paths already set their APG
-  clock bits.
-- [Phase 3] `git blame` on lines 374–380: `7f7d7ea1fa515`, ancestor of
-  HEAD, named `v7.3-rc1~102^2~6^2~67`.
-- [Phase 3] `git merge-base --is-ancestor` confirms `7f7d7ea1fa515` and
-  `e56e3cff2a1bb2` are in HEAD.
-- [Phase 4] Archive message 149876 is the original patch; diff matches.
-  Cover letter 149874. Applied in the 10 Sep 2026 amd-drm-next-7.4 pull.
-  No on-list replies between 149876 and 149877.
-- [Phase 4] `b4 dig` not run: the commit is not in this checkout.
-- [Phase 5] `dcn60_init.c` assigns `apply_single_controller_ctx_to_hw`
-  to `dcn60_apply_single_controller_ctx_to_hw`, which calls
-  `setup_audio_output` when audio is present. HPO DP’s hook calls
-  `dp_audio_setup`.
-- [Phase 6] `git describe HEAD` is `v7.3.6`. Buggy lines still use
-  `DCN3_1_HPO_DP_STREAM_ENC_MASK_SH_LIST`. No later commit in this file
-  replaces them.
-- [Phase 8] Failure mode is the APG clock left disabled on HPO DP audio
-  setup. Severity is broken audio on DCN 6.0, not an oops.
-- UNVERIFIED: stable-list discussion. lore.kernel.org returned an anti-
-  bot page.
+- [Phase 1] Parsed subject and body from the given commit; tags are
+  Mukul Joshi SOB, Felix Kuehling Reviewed-by, Alex Deucher SOB. No
+  Fixes, Reported-by, Tested-by, Link, or Cc: stable.
+- [Phase 2] Diff is one new macro (`SYSTEM | SNOOPED`) and one
+  assignment in `gmc_v12_0_early_init()`. Old value is `VALID | SYSTEM |
+  PRT` (bits 0, 1, 51).
+- [Phase 2] `amdgpu_vm.h` in this tree: `AMDGPU_PTE_VALID` bit 0,
+  `SYSTEM` bit 1, `SNOOPED` bit 2, `PRT` bit 51, `PRT_GFX12` bit 56.
+  `gmc_v12_0.c` PTE comment: bit 0 valid, bits 51:48 reserved, bit 56 T.
+  PRT helper clears VALID and sets `PRT_GFX12 | SNOOPED | SYSTEM |
+  IS_PTE`.
+- [Phase 2] `amdgpu_vm_handle_fault()` sets the sentinel and `value = 0`
+  only for compute contexts. `amdgpu_vm_pte_update_noretry_flags()`
+  replaces that sentinel with `gmc.noretry_flags`.
+- [Phase 3] `git blame` line 671 → `00e08fb2e7ce88`; macros →
+  `e77673d14f2cec`. Both are ancestors of HEAD (`git merge-base --is-
+  ancestor`).
+- [Phase 3] `e77673d` message: TF-enabled flags must turn the retry into
+  a no-retry fault and enter the trap handler.
+- [Phase 3] `git log --oneline -20 -- gmc_v12_0.c` shows no later
+  noretry-flag fix. Author log on these files shows Mukul Joshi owns
+  this flag logic.
+- [Phase 3] `git apply --check` of the lore patch: exit 0.
+- [Phase 4] Lore: https://lore.kernel.org/amd-
+  gfx/20260821160958.753063-5-alexander.deucher@amd.com/ . No replies.
+  Listed in the 2026-09-10 drm-next-7.4 pull. `b4 dig` not run: commit
+  is not in this repo.
+- [Phase 4] Sashiko mail of 2026-11-13 is an automated review of a
+  different patch. Not used as evidence.
+- [Phase 5] Callers: `gmc_v12_0_process_interrupt()` and the GFX12.1
+  retry handler call `amdgpu_vm_handle_fault()` only for retry faults.
+  `amdgpu_vm_pte_update_flags()` is the only caller of the noretry
+  helper.
+- [Phase 6] `git describe HEAD` = v7.3.6. Discovery registers
+  `gmc_v12_0_ip_block` for IP 12.0.0, 12.0.1, and 12.1.0.
+  `noretry_flags` is still `AMDGPU_VM_NORETRY_FLAGS_TF`.
+- [Phase 8] `amdgpu_gmc_noretry_set()`: retry off by default for gc ≥
+  10.1.0, on by default for GFX12.1 when `(rev_id & 0xf) == 0x1`.
+- UNVERIFIED: No captured fault storm or address-0 GPU access was
+  reproduced in this review. Severity is from the PTE format comment and
+  the in-tree fault contract.
 
 **YES**
 
- .../gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h | 2 ++
+ drivers/gpu/drm/amd/amdgpu/gmc_v12_0.c | 2 +-
+ 2 files changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c b/drivers/gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c
-index d091ea55cb5d3..e22a6b638a9da 100644
---- a/drivers/gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c
-+++ b/drivers/gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c
-@@ -372,11 +372,11 @@ static const struct dcn30_hpo_frl_link_encoder_mask hpo_le_mask = {
- static struct dcn31_hpo_dp_stream_encoder_registers hpo_dp_stream_enc_regs[4];
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h
+index 7fbd4b2aee841..2b4e4f88277c6 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h
+@@ -141,6 +141,8 @@ struct amdgpu_bo_vm;
+ #define AMDGPU_PDE_PTE_FLAG(adev)	\
+ 	((amdgpu_ip_version((adev), GC_HWIP, 0) >= IP_VERSION(12, 0, 0)) ? AMDGPU_PDE_PTE_GFX12 : AMDGPU_PDE_PTE)
  
- static const struct dcn31_hpo_dp_stream_encoder_shift hpo_dp_se_shift = {
--	DCN3_1_HPO_DP_STREAM_ENC_MASK_SH_LIST(__SHIFT)
-+	DCN4_2_HPO_DP_STREAM_ENC_MASK_SH_LIST(__SHIFT)
- };
++/* Flag combination to set no-retry on GFX 12 */
++#define AMDGPU_VM_NORETRY_FLAGS_GFX12	(AMDGPU_PTE_SYSTEM | AMDGPU_PTE_SNOOPED)
+ /* How to program VM fault handling */
+ #define AMDGPU_VM_FAULT_STOP_NEVER	0
+ #define AMDGPU_VM_FAULT_STOP_FIRST	1
+diff --git a/drivers/gpu/drm/amd/amdgpu/gmc_v12_0.c b/drivers/gpu/drm/amd/amdgpu/gmc_v12_0.c
+index ba5b1a17af612..1be0b9b4c6f2c 100644
+--- a/drivers/gpu/drm/amd/amdgpu/gmc_v12_0.c
++++ b/drivers/gpu/drm/amd/amdgpu/gmc_v12_0.c
+@@ -668,7 +668,7 @@ static int gmc_v12_0_early_init(struct amdgpu_ip_block *ip_block)
+ 		adev->gmc.private_aperture_end =
+ 			adev->gmc.private_aperture_start + (4ULL << 30) - 1;
  
- static const struct dcn31_hpo_dp_stream_encoder_mask hpo_dp_se_mask = {
--	DCN3_1_HPO_DP_STREAM_ENC_MASK_SH_LIST(_MASK)
-+	DCN4_2_HPO_DP_STREAM_ENC_MASK_SH_LIST(_MASK)
- };
+-	adev->gmc.noretry_flags = AMDGPU_VM_NORETRY_FLAGS_TF;
++	adev->gmc.noretry_flags = AMDGPU_VM_NORETRY_FLAGS_GFX12;
  
- #define hpo_dp_link_encoder_reg_init(id)\
+ 	return 0;
+ }
 -- 
 2.53.0
 
