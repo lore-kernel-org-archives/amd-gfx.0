@@ -2,42 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B141606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C45B4606A31A
 	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 06:49:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=fsnXLUmR
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=SkUlmHLP
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7C8A410E90F;
-	Mon, 21 Dec 2026 06:49:37 +0000 (UTC)
-Received: from SJ2PR03CU001.outbound.protection.outlook.com
- (mail-westusazon11012071.outbound.protection.outlook.com [52.101.43.71])
- by gabe.freedesktop.org (Postfix) with ESMTPS id EB75610E862
- for <amd-gfx@lists.freedesktop.org>; Mon, 21 Dec 2026 06:49:20 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3AEE910E940;
+	Mon, 21 Dec 2026 06:49:38 +0000 (UTC)
+Received: from SN4PR0501CU005.outbound.protection.outlook.com
+ (mail-southcentralusazon11011022.outbound.protection.outlook.com
+ [40.93.194.22])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9C3DA10E5E8
+ for <amd-gfx@lists.freedesktop.org>; Mon, 21 Dec 2026 06:49:31 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=nhzbDDV+h1Qf19d9LPPYX2M4NfxGCjS7dzwNqBm3IFBbGduPO3x4ZhMDQQ8FdkTC+KscQaqTiUaiUBuIzTxvuXmTdFRkYaHZUiyFBxa6NLYwO9j3ZHNAVaYSjgIop8Q7o9nEFy5kZaN9gWLhtYy6JBhs8qDU1eiGaRWufX/jwBqEWPkPSxaFBKhmhatb+KDHGiSbMSTcp7PUTmqBX/H70CY4FcsUDwOWpbR2NCcl0aXzdgtiz93OW6i4ox79TgEPOIq17Lq+0Z4B1wG/GPMy364xjIj06dFzZf+wM3wsOjexJ9wbOkkC4qhkPv9Dc28aHJ9/DSErqkG94soGLG7egA==
+ b=MAPGrN1er8KIwT0rxkjpf6ZLS38p5UJK3Dmdh4lF6whZeabriMQ2bB4YpSJ40ZXvipRxd3l6rvutIRf+F1IP6ThZwHVBIxYjG1N2aezfSOtDNUKfV+yTqmGQ1Xzk+EiBQMOMzhlIz2rVlMyHmVde850pbsJ/zog+UsbxonzNOvOrGoGMYnaCY/ej754A5ReH8I8oTekWKsQwBvsievH1KHAuQuT424Yd1JXhLuCga3Ctq1Y65tRrkJMo+3KmKr0bDs++38XTEThV7qtRcSQb2uvJZcfDJMFkfbg8Z25Vu5u7LutbnlnVSLFKthkLrT18sIDgqy4IWJNPD0+nQWCk7w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=xJyDdUMivvZkS5DizPRdGlywxZsftQ2NrAkXDpfiTrA=;
- b=ial9NdcAeWWd18XOySbwH+B8JFWKuYZeFX9TiXjDbwO4K/Dt6iw2J4r4dr8OLGQ7c8dWq667fT9unWsk6xKicd0vUDtxGtBi/EPlmJONOiRiK7lCpRAR9kioYG6mYztJOsEulPigSDivM3XqRJ25lHnOTb5skDLx+fPqVj0pQqRsETTMPWX1LOoTJbnpTfUPclntnmu7pRiaR394DHrlEbbQpdxmJrrqqUJ2nYshL32n3OdFkCS6bk9TEHEhJaEflMY56msVdrfSdwSe4WUBsRY87kgqBkKFepMy2bHA2VP4X09FL7sEC7Pn3tmJPhaFfcV92uVNWicduitw0GfYSQ==
+ bh=xIaPYS/Ud9XZWxScva9L6UsGOq23Rk2RF/38/pwgSG0=;
+ b=EjZa1jPaLkofwsGylqagsuRP/pWNpQAsimiHRGQVv++dkFimlLAlRZaBMErS6oxAKGjO011EBQGnv0vu0/pHUzb1HNojQDU525mc293z3DZNn+YH7HE67srihkEIAER/HZMbRbt10C0f9k7tk3c2HsWj9wQrmR5eGgD0r/HCx11eHkPLB1rJQrcmXAPfC8UmRD0M6y+5AA3IckkyYhCtI30Pkn11vcmhrWCRJ/34Vto/SwrD945bsaRSfLwIJEmlEp6Jx0WYkX6b2Rz1xxk1kjzN5Bmt9gSazw/0XElSq8yQsIn+YnM6ZnYHJT5iakCFLkz4DDmly9yVJzETczf/9g==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=xJyDdUMivvZkS5DizPRdGlywxZsftQ2NrAkXDpfiTrA=;
- b=fsnXLUmRoB0pFd/bnK4dl1sCfejIQWO0xuBJDDllth3Am5VVwENy5UlUubaIF1+kPn7ljQdNCkqcbUnwMTeAruIImXgfTTk98/dqY+U0dn2NUe6NQY6E5oTKZuN9ijAoSpAJ2MQ516tS5axIWbal7oCSqXqIuIe2nHFeCmKpEpY=
-Received: from DM6PR10CA0009.namprd10.prod.outlook.com (2603:10b6:5:60::18) by
- DS4PR12MB9609.namprd12.prod.outlook.com (2603:10b6:8:278::16) with
- Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.10; Mon, 21 Dec 2026 06:49:16 +0000
+ bh=xIaPYS/Ud9XZWxScva9L6UsGOq23Rk2RF/38/pwgSG0=;
+ b=SkUlmHLPE+8IRYYiLMsmV0j74fSj/2Pl9k9ghLLyt8cdQL7IatLuDYK/rsrPdONxORwBg2dOu34Gqqfk8sRwJJ04/bMVo4tRAWEwvuOxHiZ3zwhtoVCp7LK8h7c9/IVNtB6TXrp4O0feK0GhI5C/+gelUmyEn1i2WjZksqkDR5w=
+Received: from DM6PR10CA0018.namprd10.prod.outlook.com (2603:10b6:5:60::47) by
+ CY0PR12MB388677.namprd12.prod.outlook.com (2603:10b6:930:132::11)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.12; Mon, 21 Dec
+ 2026 06:49:27 +0000
 Received: from DS2PEPF0000710A.namprd05.prod.outlook.com
- (2603:10b6:5:60:cafe::8e) by DM6PR10CA0009.outlook.office365.com
- (2603:10b6:5:60::18) with Microsoft SMTP Server (version=TLS1_3,
+ (2603:10b6:5:60:cafe::17) by DM6PR10CA0018.outlook.office365.com
+ (2603:10b6:5:60::47) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Mon,
- 21 Dec 2026 06:49:16 +0000
+ 21 Dec 2026 06:49:27 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com;
  dkim=none (message not signed)
@@ -48,18 +49,18 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
 Received: from satlexmb09.amd.com (165.204.84.17) by
  DS2PEPF0000710A.mail.protection.outlook.com (10.167.23.73) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Mon, 21 Dec 2026 06:49:16 +0000
+ 15.21.731.6 via Frontend Transport; Mon, 21 Dec 2026 06:49:27 +0000
 Received: from amd-03.amd.com (10.180.168.240) by satlexmb09.amd.com
  (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 21 Dec
- 2026 00:49:14 -0600
+ 2026 00:49:24 -0600
 From: YiPeng Chai <YiPeng.Chai@amd.com>
 To: <amd-gfx@lists.freedesktop.org>
 CC: <Hawking.Zhang@amd.com>, <Tao.Zhou1@amd.com>, <Candice.Li@amd.com>,
- <Stanley.Yang@amd.com>, <Jinzhou.Su@amd.com>
-Subject: [PATCH 14/30] drm/amdgpu: Add gmc callback to query vmid pasid mapping
-Date: Mon, 21 Dec 2026 14:47:46 +0800
-Message-ID: <20261221064803.1501415-14-YiPeng.Chai@amd.com>
+ <Stanley.Yang@amd.com>, <Jinzhou.Su@amd.com>, Xiang Liu <xiang.liu@amd.com>
+Subject: [PATCH 19/30] drm/amd/ras: Populate CPU CPER platform and FRU data
+Date: Mon, 21 Dec 2026 14:47:51 +0800
+Message-ID: <20261221064803.1501415-19-YiPeng.Chai@amd.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261221064803.1501415-1-YiPeng.Chai@amd.com>
 References: <20261221064803.1501415-1-YiPeng.Chai@amd.com>
@@ -71,29 +72,29 @@ X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb09.amd.com
  (10.181.42.218)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS2PEPF0000710A:EE_|DS4PR12MB9609:EE_
-X-MS-Office365-Filtering-Correlation-Id: e94f2206-330f-4e24-7440-08df5f2e880d
+X-MS-TrafficTypeDiagnostic: DS2PEPF0000710A:EE_|CY0PR12MB388677:EE_
+X-MS-Office365-Filtering-Correlation-Id: 9b8e08a9-f1fd-46ab-8bf9-08df5f2e8e5c
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|1800799024|36860700016|23010399003|82310400026|22082099003|18002099003|10067099003|261021121427099003|261009223027099003|261102123227099003|6133799003|56012099006|11063799006;
-X-Microsoft-Antispam-Message-Info: hBxiHpvzlYPkjWOEVsnDwkQ/rw4/2l4gBx5sTPIjuiUbNZyRNDuzs3hHRGkglweN+7GWNcJ/a6cbovA5yTvDy2TFFbxrYehOP5+t06gw45ogBrEEy/uqCbuYN+AHTLkE3xQl6IACxhQfACtEkdURetyAQgJY9FwKQD3KAUU9mS15TVLFpgpv9z+aoP/HWLeKUI3mmrhyRHPxtMIt3gNYQF2w8oyeNu2PL+qUN0keBqN77uYF3G/v5nTVN3PGVNpJsnEz7YiKfdsPWOh/dJcQScY36I0kvm42rO8mLTn/FfN0YiU2hoyXDDdu2wkI+appbm0KidBIZhZXIi29yfqMojvqDJNKP28zVjvLMLVIc+J8r0IUzlVll1R7umGPqd5E0Hy6xa73Uw0gGXgNKIeFek8oj9mN8aPsIg0SBqt1GxOn6Nz+bQB6nQ7Oa6MujeRt+XoKui3O55H0fA1Io6Rum3eXzVLLYS0cYY87dO4Wsmgv+jEz+GEI8bVNj3Lo6mjmfw0xZxRh8kuPMzgMAFLn3cJHhcl0s+T4OxMziW+6rdhvFlz8WWSlXo/ZJeA26Y8BBDklTxASmJ4p+//cFZ9ULAcuIPAgVUYQgWLjx5S3zjXF6cDiIO0sTvJJKW0H3Et8diCZhan3nHGk++NSXVzzJ60Zc/OIiSbGo8v69PwtQ/tkRn8xSW/dMmzIkjdYUlWsBpXWlETQ8WFjjdOV2xxBtg==
+ ARA:13230040|23010399003|36860700016|1800799024|376014|82310400026|10067099003|6133799003|261028144727099003|261026140227099003|261026121527099003|261026130827099003|261026135527099003|261022115727099003|261022105027099003|261022075727099003|261022113327099003|261021135927099003|261009223027099003|261021133027099003|261021130227099003|261021121427099003|261021123027099003|261102123227099003|56012099006|5023799004|11063799006|22082099003|18002099003;
+X-Microsoft-Antispam-Message-Info: LsE0On4GuLQN6YmwVtL+OGeH1xHOE1ufrN/DeWvzg1kjvOZo1n+S/ydmCmMbyC9kV6QvarF/uwH6w78JuocRTNOXC/ICfHxaBtwYuZuNE32BSaKGLI71yQhV1ETaV0+vpm7QDpX2E6tFG/wFX0HCp7GRPUOtY+iyVayDUCbpk+mKTfCMABMrxgzctFJcAmHDh+WEvQmA3nU+ePdmr/Mi2Nnf93rk7vssuza5/3ZMasbzTuVeB1Bf4Q+3dd2W3I2mkGqMnj19VIPtpu4m11H/B/VaJ+i/3kaFodpePLw+XSjILLv9t/A+oIQdRMa8K4oCP5BHq01QJHZgpaIZ07xPG6JB655ARPSp0jopxN1aSdxpRz/AdmPH69x7+HmTae5kCIbTDqHoevZJJSaJ4ImlytZHsudmLn8cWWAbV1bAFgNcEVCWh0AxUY2X2L6MHB4makdd8GJvxjhV2rUHIaKXH+kiCIOuABLy00L5Li41zpSh09VNrzcRjJguJBKRiHTgyP4ruDRgTF78F346HebAeClUSv8JCHbmmRbbZ4HzzZVlBxettBmqmhje57tjHSO7eCqhHcx9orNNFqmviOPQMDvU5IplU+XXU47/LUyl4vTDmMqeBVs/7292VGe8MWphaOzj8FoXHTkZjXOfabr9q2CA0FQTPDOb/dd4VwT9euwFlS8ME/zedT6VqRe1pcBlGTh0I1T5OmVh52BDNx2psQ==
 X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:satlexmb09.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(376014)(1800799024)(36860700016)(23010399003)(82310400026)(22082099003)(18002099003)(10067099003)(261021121427099003)(261009223027099003)(261102123227099003)(6133799003)(56012099006)(11063799006);
+ SFS:(13230040)(23010399003)(36860700016)(1800799024)(376014)(82310400026)(10067099003)(6133799003)(261028144727099003)(261026140227099003)(261026121527099003)(261026130827099003)(261026135527099003)(261022115727099003)(261022105027099003)(261022075727099003)(261022113327099003)(261021135927099003)(261009223027099003)(261021133027099003)(261021130227099003)(261021121427099003)(261021123027099003)(261102123227099003)(56012099006)(5023799004)(11063799006)(22082099003)(18002099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: z9X94pao3wyhhGa8STrCLtiCRLuctxZRT0JW5cyJd9uN1DE4iso0FERJ7fXC0utZ0irTldq+hC/EdVl3Mj3xOH07227G7BTqHirKNgaCVfokSp/IYbfX7ydX0AFGpYa3k+d5c4RLSlUEUOZ8awN+WWjC77/TD2hJWOOQv/1uAPLP0z04Nez3Yl0hqv/kjSm6dQUYrIzYSTNIvI7CO3CGr4uTvGPriWO8jFduxWyPKUCWzGvUNVr/hlEwG81Cm82t4yivYi+bq8wBUOLBU4VPXSMfI4DxHeuifwbWBY3GtJk6Ky5LsMVU9pFpT4h6t8/36ZABH0mupG3YEZoGk4v4mIAd0A9x100z/hvF7KcNiWZX1J93AzVXad4Mqs9rVpnUA076r+SV2IsAu7LzGLYlJPO9Dc4wkwWZKh9Sv691ujExJz61fsZQSNGHJ805VMva
+X-MS-Exchange-AntiSpam-MessageData-0: wPcju9E/ywB+amkiQoW0sYTe6EPgjf9Y8eYozVtptJ5feKn0GWH/GqErvcrLaZCiDG7xHlD8+Fm6gg5/xHsnqDgsmF5aXBS3XWZwjYuRLJ7sOMUIjqnL9sHEuyMt+0/rLHrX9d+ZzE+++QCVqIuKmXejJtGv8TvUh0HNR1NmUzM39IamkAR5ixg/goZk4yY/oDKWSSDJVIo6vEzt09sqKx5KN+PHA+jpmOufLaePb83gXmohtRxvmYd5bXJCpS8P0jA8y4jfcJ0kVnSkTPHCCoW5E0RwbvpArjhcj3kni0Wumzm77B7LPidchz6YTO7SOc7dma9NX/ICVXh7pvdq4DM1u9BAFb/NKIzlikVyZVJbaz1Dg3TEmNeJKMIB7PeLkuFCguyF2pasa1R17WVPGBZyyCWHDdH8N8wb1rqz9wxlJ741qLtIa/wEUoHWy52K
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 06:49:16.4818 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: e94f2206-330f-4e24-7440-08df5f2e880d
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 06:49:27.0649 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9b8e08a9-f1fd-46ab-8bf9-08df5f2e8e5c
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
  Helo=[satlexmb09.amd.com]
 X-MS-Exchange-CrossTenant-AuthSource: DS2PEPF0000710A.namprd05.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS4PR12MB9609
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY0PR12MB388677
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -104,98 +105,340 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,UNWANTED_LANGUAGE_BODY,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: "Stanley.Yang" <Stanley.Yang@amd.com>
+From: Xiang Liu <xiang.liu@amd.com>
 
-Add get_vmid_pasid_mapping_info() to amdgpu_gmc_funcs and hook up
-the gmc v12_1 implementation, so the vmid -> pasid mapping of an xcc
-can be queried.
+Carry FRU text from MCE and BERT into CPU CPER records and use the
+SMBIOS UUID for the platform ID. Set ACA 5.0 section revisions and
+serialize the complete processor register context.
 
-Selecting the IH VMID LUT bank and reading the LUT are two register
-accesses and the callback can be called from interrupt context, so
-serialize them with a new vmid_lut_lock.
-
-Signed-off-by: Stanley.Yang <Stanley.Yang@amd.com>
+Signed-off-by: Xiang Liu <xiang.liu@amd.com>
 Reviewed-by: Hawking Zhang <Hawking.Zhang@amd.com>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_gmc.h | 5 +++++
- drivers/gpu/drm/amd/amdgpu/gmc_v12_0.c  | 1 +
- drivers/gpu/drm/amd/amdgpu/gmc_v12_1.c  | 4 ++++
- 3 files changed, 10 insertions(+)
+ drivers/gpu/drm/amd/ras/core/aca.h            |  2 +
+ drivers/gpu/drm/amd/ras/core/log_ring.h       |  4 ++
+ drivers/gpu/drm/amd/ras/core/ras.h            |  2 +
+ drivers/gpu/drm/amd/ras/core/ras_bert.c       |  4 ++
+ drivers/gpu/drm/amd/ras/core/ras_cper.c       | 58 ++++++++++++++-----
+ drivers/gpu/drm/amd/ras/core/ras_cper.h       |  4 +-
+ drivers/gpu/drm/amd/ras/core/ras_mce.c        |  2 +
+ .../gpu/drm/amd/ras/ras_mgr/amdgpu_ras_mce.c  | 24 ++++++++
+ .../gpu/drm/amd/ras/ras_mgr/amdgpu_ras_sys.c  |  9 +++
+ 9 files changed, 94 insertions(+), 15 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_gmc.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_gmc.h
-index 8f0672ed5b67..91d436a905fd 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_gmc.h
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_gmc.h
-@@ -167,6 +167,9 @@ struct amdgpu_gmc_funcs {
- 	/* Change the VMID -> PASID mapping */
- 	void (*emit_pasid_mapping)(struct amdgpu_ring *ring, unsigned vmid,
- 				   unsigned pasid);
-+	/* query the VMID -> PASID mapping of an XCC instance, IRQ-safe */
-+	bool (*get_vmid_pasid_mapping_info)(struct amdgpu_device *adev, uint8_t vmid,
-+					    uint8_t inst, uint16_t *p_pasid);
- 	/* enable/disable PRT support */
- 	void (*set_prt)(struct amdgpu_device *adev, bool enable);
- 	/* get the pde for a given mc addr */
-@@ -298,6 +301,8 @@ struct amdgpu_gmc {
- 	u64			private_aperture_end;
- 	/* protects concurrent invalidation */
- 	spinlock_t		invalidate_lock;
-+	/* serializes the IH VMID LUT bank select with the LUT read */
-+	spinlock_t		vmid_lut_lock;
- 	bool			translate_further;
- 	struct kfd_vm_fault_info *vm_fault_info;
- 	atomic_t		vm_fault_info_updated;
-diff --git a/drivers/gpu/drm/amd/amdgpu/gmc_v12_0.c b/drivers/gpu/drm/amd/amdgpu/gmc_v12_0.c
-index 0a334207ef0b..61da7369cad1 100644
---- a/drivers/gpu/drm/amd/amdgpu/gmc_v12_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/gmc_v12_0.c
-@@ -823,6 +823,7 @@ static int gmc_v12_0_sw_init(struct amdgpu_ip_block *ip_block)
- 	adev->gfxhub.funcs->init(adev);
+diff --git a/drivers/gpu/drm/amd/ras/core/aca.h b/drivers/gpu/drm/amd/ras/core/aca.h
+index 18ea2b6af451..f681f792024f 100644
+--- a/drivers/gpu/drm/amd/ras/core/aca.h
++++ b/drivers/gpu/drm/amd/ras/core/aca.h
+@@ -57,6 +57,8 @@ struct aca_bank_reg {
+ 	u32 apic_id;
+ 	u32 bank;
+ 	u64 seq_no;
++	u8 mce_fru_text[16];
++	bool mce_fru_text_valid;
+ 	u64 regs[ACA_REG_MAX_COUNT];
+ };
  
- 	spin_lock_init(&adev->gmc.invalidate_lock);
-+	spin_lock_init(&adev->gmc.vmid_lut_lock);
+diff --git a/drivers/gpu/drm/amd/ras/core/log_ring.h b/drivers/gpu/drm/amd/ras/core/log_ring.h
+index 2d8e40c97106..3f93df94664a 100644
+--- a/drivers/gpu/drm/amd/ras/core/log_ring.h
++++ b/drivers/gpu/drm/amd/ras/core/log_ring.h
+@@ -53,10 +53,13 @@ struct ras_cpu_mce {
+ 	u32 apic_id;
+ 	u16 bank;
+ 	u16 reserved;
++	u8 fru_text[16];
++	bool fru_text_valid;
+ };
  
- 	if (amdgpu_ip_version(adev, GC_HWIP, 0) == IP_VERSION(12, 1, 0)) {
- 		gmc_v12_1_init_vram_info(adev);
-diff --git a/drivers/gpu/drm/amd/amdgpu/gmc_v12_1.c b/drivers/gpu/drm/amd/amdgpu/gmc_v12_1.c
-index 507a9c52ccd1..220fea19ca27 100644
---- a/drivers/gpu/drm/amd/amdgpu/gmc_v12_1.c
-+++ b/drivers/gpu/drm/amd/amdgpu/gmc_v12_1.c
-@@ -248,6 +248,7 @@ static bool gmc_v12_1_get_vmid_pasid_mapping_info(struct amdgpu_device *adev,
- 						  uint8_t vmid, uint8_t inst,
- 						  uint16_t *p_pasid)
+ #define RAS_CPER_BOOT_RAW_DATA_SIZE	80
+ #define RAS_BOOT_CTX_VALID_APIC_ID	BIT(0)
++#define RAS_BOOT_CTX_VALID_FRU_TEXT	BIT(1)
+ 
+ struct ras_boot_err_ctx {
+ 	u8 section_type[16];
+@@ -68,6 +71,7 @@ struct ras_boot_err_ctx {
+ 	u16 flags;
+ 	u64 apic_id;
+ 	u64 mm_reg_addr;
++	u8 fru_text[20];
+ 	union {
+ 		u64 regs[CPER_OAM_MAX_COUNT];
+ 		u8 raw_data[RAS_CPER_BOOT_RAW_DATA_SIZE];
+diff --git a/drivers/gpu/drm/amd/ras/core/ras.h b/drivers/gpu/drm/amd/ras/core/ras.h
+index d006d7f55910..d62637465141 100644
+--- a/drivers/gpu/drm/amd/ras/core/ras.h
++++ b/drivers/gpu/drm/amd/ras/core/ras.h
+@@ -256,6 +256,8 @@ struct device_system_info {
+ 	uint32_t vendor_id;
+ 	uint32_t socket_id;
+ 	uint64_t unique_id;
++	u8 smbios_uuid[16];
++	bool smbios_uuid_valid;
+ };
+ 
+ enum gpu_mem_type {
+diff --git a/drivers/gpu/drm/amd/ras/core/ras_bert.c b/drivers/gpu/drm/amd/ras/core/ras_bert.c
+index cc4140bb9761..fe009fd00de2 100644
+--- a/drivers/gpu/drm/amd/ras/core/ras_bert.c
++++ b/drivers/gpu/drm/amd/ras/core/ras_bert.c
+@@ -281,6 +281,10 @@ static void ras_bert_log_processor_section(struct ras_core_context *ras_core,
+ 	ctx.apic_id = proc->lapic_id;
+ 	if (proc->validation_bits & CPER_PROC_VALID_APIC_ID)
+ 		ctx.flags |= RAS_BOOT_CTX_VALID_APIC_ID;
++	if (gdata->validation_bits & RAS_BERT_VALID_FRU_STRING) {
++		ctx.flags |= RAS_BOOT_CTX_VALID_FRU_TEXT;
++		memcpy(ctx.fru_text, gdata->fru_text, sizeof(ctx.fru_text));
++	}
+ 	ctx.reg_ctx_type = ctx_info->reg_ctx_type;
+ 	ctx.msr_addr = ctx_info->msr_addr;
+ 	ctx.mm_reg_addr = ctx_info->mm_reg_addr;
+diff --git a/drivers/gpu/drm/amd/ras/core/ras_cper.c b/drivers/gpu/drm/amd/ras/core/ras_cper.c
+index c8506f695d60..4ab2668ddae1 100644
+--- a/drivers/gpu/drm/amd/ras/core/ras_cper.c
++++ b/drivers/gpu/drm/amd/ras/core/ras_cper.c
+@@ -90,9 +90,15 @@ static int fill_section_descriptor(struct ras_core_context *ras_core,
+ 		struct ras_cper_guid sec_type, uint32_t sec_offset, uint32_t sec_len)
  {
-+	unsigned long flags;
- 	uint16_t index;
+ 	struct device_system_info dev_info = {0};
++	u32 aca_ip_version = 0;
  
- 	if (inst/4)
-@@ -255,9 +256,11 @@ static bool gmc_v12_1_get_vmid_pasid_mapping_info(struct amdgpu_device *adev,
- 	else
- 		index = 0x2 + inst%4;
+ 	descriptor->revision_minor		= CPER_SEC__MINOR_REV_1;
+ 	descriptor->revision_major		= CPER_SEC__MAJOR_REV_22;
++	if (!ras_core_get_ip_version(ras_core, RAS_UNIT_ID_ACA, &aca_ip_version) &&
++	    aca_ip_version == IP_VERSION(5, 0, 0))
++		descriptor->revision_major =
++			!memcmp(sec_type.b, processor_section_type.b, sizeof(sec_type)) ?
++			CPER_SEC__MAJOR_REV_31 : CPER_SEC__MAJOR_REV_32;
+ 	descriptor->sec_offset		= sec_offset;
+ 	descriptor->sec_length		= sec_len;
+ 	descriptor->valid_bits.fru_text = 1;
+@@ -214,7 +220,6 @@ static int fill_section_processor(struct cper_section_processor *processor,
+ {
+ 	const struct ras_cpu_mce *mce = &log->body.cpu_mce;
+ 	u64 status = mce->regs[RAS_CPER_ACA_REG_STATUS];
+-	u64 *reg_dump = processor->context.reg_dump;
  
-+	spin_lock_irqsave(&adev->gmc.vmid_lut_lock, flags);
- 	WREG32(SOC15_REG_OFFSET(OSSSYS, 0, regIH_VMID_LUT_INDEX), index);
+ 	processor->processor.valid_bits = CPER_PROC_VALID_APIC_ID |
+ 		CPER_PROC_ERR_INFO_COUNT(1) | CPER_PROC_CONTEXT_COUNT(1);
+@@ -222,18 +227,9 @@ static int fill_section_processor(struct cper_section_processor *processor,
+ 	fill_processor_error_info(&processor->error_info, status);
+ 	processor->context.reg_ctx_type = CPER_CTX_TYPE__CRASH;
+ 	processor->context.reg_arr_size = sizeof(processor->context.reg_dump);
+-	processor->context.msr_addr = CPER_SMCA_MC0_STATUS_MSR +
++	processor->context.msr_addr = CPER_SMCA_MC0_CTL_MSR +
+ 		(mce->bank * CPER_SMCA_BANK_STRIDE);
+-	/* The IA processor register array starts at MCA_STATUS. */
+-	reg_dump[0] = mce->regs[ACA_REG_IDX__STATUS];
+-	reg_dump[1] = mce->regs[ACA_REG_IDX__ADDR];
+-	reg_dump[2] = mce->regs[ACA_REG_IDX__MISC0];
+-	reg_dump[3] = mce->regs[ACA_REG_IDX__CONFG];
+-	reg_dump[4] = mce->regs[ACA_REG_IDX__IPID];
+-	reg_dump[5] = mce->regs[ACA_REG_IDX__SYND];
+-	reg_dump[7] = mce->regs[ACA_REG_IDX__DESTAT];
+-	reg_dump[8] = mce->regs[ACA_REG_IDX__DEADDR];
+-	reg_dump[9] = mce->regs[ACA_REG_IDX__CTL_MASK];
++	memcpy(processor->context.reg_dump, mce->regs, sizeof(mce->regs));
  
- 	*p_pasid = RREG32(SOC15_REG_OFFSET(OSSSYS, 0, regIH_VMID_0_LUT) + vmid) & 0xffff;
-+	spin_unlock_irqrestore(&adev->gmc.vmid_lut_lock, flags);
- 
- 	return !!(*p_pasid);
+ 	return 0;
  }
-@@ -792,6 +795,7 @@ static const struct amdgpu_gmc_funcs gmc_v12_1_gmc_funcs = {
- 	.flush_gpu_tlb_pasid = gmc_v12_1_flush_gpu_tlb_pasid,
- 	.emit_flush_gpu_tlb = gmc_v12_1_emit_flush_gpu_tlb,
- 	.emit_pasid_mapping = gmc_v12_1_emit_pasid_mapping,
-+	.get_vmid_pasid_mapping_info = gmc_v12_1_get_vmid_pasid_mapping_info,
- 	.get_vm_pde = gmc_v12_1_get_vm_pde,
- 	.get_vm_pte = gmc_v12_1_get_vm_pte,
- 	.query_mem_partition_mode = &amdgpu_gmc_query_memory_partition,
+@@ -374,9 +370,12 @@ static int cper_build_multiple_records(struct ras_core_context *ras_core,
+ static int cper_generate_boot_processor_records(struct ras_core_context *ras_core,
+ 		u8 *buffer, struct ras_log_info *batch_logs, u32 nr_batch_logs)
+ {
++	struct device_system_info dev_info = {0};
+ 	u32 offset = 0;
+ 	u32 i;
+ 
++	ras_core_get_device_system_info(ras_core, &dev_info);
++
+ 	for (i = 0; i < nr_batch_logs; i++) {
+ 		const struct ras_boot_err_ctx *ctx = &batch_logs[i].body.boot_err_ctx;
+ 		struct ras_cper_processor_record record = { 0 };
+@@ -389,12 +388,25 @@ static int cper_generate_boot_processor_records(struct ras_core_context *ras_cor
+ 
+ 		fill_section_hdr(ras_core, &record.hdr, BOOT__TYPE, sev,
+ 				 &batch_logs[i]);
++		record.hdr.valid_bits.platform_id = dev_info.smbios_uuid_valid;
++		memset(record.hdr.platform_id, 0, sizeof(record.hdr.platform_id));
++		if (dev_info.smbios_uuid_valid)
++			memcpy(record.hdr.platform_id, dev_info.smbios_uuid,
++			       sizeof(dev_info.smbios_uuid));
+ 		record.hdr.record_length = record_size;
+ 		record.hdr.sec_cnt = 1;
+ 		fill_section_descriptor(ras_core, &record.descriptor, sev,
+ 				PROC_ERR__SECTION_TYPE,
+ 				offsetof(struct ras_cper_processor_record, processor),
+ 				section_size);
++		if (ctx->flags & RAS_BOOT_CTX_VALID_FRU_TEXT) {
++			memcpy(record.descriptor.fru_text, ctx->fru_text,
++			       sizeof(ctx->fru_text));
++		} else {
++			record.descriptor.valid_bits.fru_text = 0;
++			memset(record.descriptor.fru_text, 0,
++			       sizeof(record.descriptor.fru_text));
++		}
+ 		fill_section_boot_processor(&record.processor, &batch_logs[i]);
+ 		memcpy(buffer + offset, &record, record_size);
+ 		offset += record_size;
+@@ -406,8 +418,14 @@ static int cper_generate_boot_processor_records(struct ras_core_context *ras_cor
+ static int cper_generate_runtime_processor_records(struct ras_core_context *ras_core,
+ 		u8 *buffer, struct ras_log_info *batch_logs, u32 nr_batch_logs)
+ {
++	struct device_system_info dev_info = {0};
++	int ret;
+ 	u32 i;
+ 
++	ret = ras_core_get_device_system_info(ras_core, &dev_info);
++	if (ret)
++		RAS_DEV_ERR(ras_core->dev, "CPU CPER system info unavailable: %d\n", ret);
++
+ 	for (i = 0; i < nr_batch_logs; i++) {
+ 		struct ras_cper_processor_record record = { 0 };
+ 		u64 status = batch_logs[i].body.cpu_mce.regs[ACA_REG_IDX__STATUS];
+@@ -424,6 +442,11 @@ static int cper_generate_runtime_processor_records(struct ras_core_context *ras_
+ 
+ 		fill_section_hdr(ras_core, &record.hdr, CPER_NOTIFY__MCE, sev,
+ 				 &batch_logs[i]);
++		record.hdr.valid_bits.platform_id = dev_info.smbios_uuid_valid;
++		memset(record.hdr.platform_id, 0, sizeof(record.hdr.platform_id));
++		if (dev_info.smbios_uuid_valid)
++			memcpy(record.hdr.platform_id, dev_info.smbios_uuid,
++			       sizeof(dev_info.smbios_uuid));
+ 		record.hdr.revision = CPER_HDR__REV_AMD_CPU;
+ 		record.hdr.record_length = sizeof(record);
+ 		record.hdr.sec_cnt = 1;
+@@ -431,10 +454,17 @@ static int cper_generate_runtime_processor_records(struct ras_core_context *ras_
+ 				PROC_ERR__SECTION_TYPE,
+ 				offsetof(struct ras_cper_processor_record, processor),
+ 				RAS_PROC_SEC_LEN);
++		if (batch_logs[i].body.cpu_mce.fru_text_valid) {
++			memcpy(record.descriptor.fru_text,
++			       batch_logs[i].body.cpu_mce.fru_text,
++			       sizeof(batch_logs[i].body.cpu_mce.fru_text));
++		} else {
++			record.descriptor.valid_bits.fru_text = 0;
++			memset(record.descriptor.fru_text, 0,
++			       sizeof(record.descriptor.fru_text));
++		}
+ 		record.descriptor.flag_bits.latent_err =
+ 			!!(status & CPER_MCA_STATUS_DEFERRED);
+-		record.descriptor.revision_minor = CPER_SEC__REV_AMD_CPU & 0xff;
+-		record.descriptor.revision_major = CPER_SEC__REV_AMD_CPU >> 8;
+ 		fill_section_processor(&record.processor, &batch_logs[i]);
+ 		memcpy(buffer + (i * sizeof(record)), &record, sizeof(record));
+ 	}
+diff --git a/drivers/gpu/drm/amd/ras/core/ras_cper.h b/drivers/gpu/drm/amd/ras/core/ras_cper.h
+index 58d2955ec08d..0b8ae6f42050 100644
+--- a/drivers/gpu/drm/amd/ras/core/ras_cper.h
++++ b/drivers/gpu/drm/amd/ras/core/ras_cper.h
+@@ -41,7 +41,8 @@ struct ras_cper_guid {
+ #define CPER_HDR__REV_AMD_CPU    (0x101)
+ #define CPER_SEC__MINOR_REV_1    (0x01)
+ #define CPER_SEC__MAJOR_REV_22   (0x22)
+-#define CPER_SEC__REV_AMD_CPU    (0x0100)
++#define CPER_SEC__MAJOR_REV_31   (0x31)
++#define CPER_SEC__MAJOR_REV_32   (0x32)
+ #define CPER_OAM_MAX_COUNT      (8)
+ 
+ #define CPER_CTX_TYPE__CRASH     (1)
+@@ -105,6 +106,7 @@ struct ras_cper_guid {
+ #define CPER_MCA_STATUS_PCC		BIT_ULL(57)
+ #define CPER_MCA_STATUS_DEFERRED	BIT_ULL(44)
+ 
++#define CPER_SMCA_MC0_CTL_MSR		(0xc0002000U)
+ #define CPER_SMCA_MC0_STATUS_MSR	(0xc0002001U)
+ #define CPER_SMCA_BANK_STRIDE		(0x10U)
+ 
+diff --git a/drivers/gpu/drm/amd/ras/core/ras_mce.c b/drivers/gpu/drm/amd/ras/core/ras_mce.c
+index 71281917b132..2b9b2c799e41 100644
+--- a/drivers/gpu/drm/amd/ras/core/ras_mce.c
++++ b/drivers/gpu/drm/amd/ras/core/ras_mce.c
+@@ -84,6 +84,8 @@ static int ras_mce_log_cpu_bank(struct ras_core_context *ras_core,
+ 	};
+ 
+ 	memcpy(cpu_mce.regs, aca_bank->regs, sizeof(cpu_mce.regs));
++	memcpy(cpu_mce.fru_text, aca_bank->mce_fru_text, sizeof(cpu_mce.fru_text));
++	cpu_mce.fru_text_valid = aca_bank->mce_fru_text_valid;
+ 	ras_log_ring_add_log_event(ras_core,
+ 		RAS_LOG_EVENT_CPU_RAS, &cpu_mce, sizeof(cpu_mce), NULL);
+ 
+diff --git a/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_mce.c b/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_mce.c
+index c9674574c748..555685ba1d03 100644
+--- a/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_mce.c
++++ b/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_mce.c
+@@ -169,6 +169,30 @@ static void __fill_mce_to_aca_bank(struct amdgpu_device *adev,
+ 	aca_bank->regs[ACA_REG_IDX__MISC0] = m->misc;
+ 	aca_bank->regs[ACA_REG_IDX__IPID] = m->ipid;
+ 	aca_bank->regs[ACA_REG_IDX__SYND] = m->synd;
++	if (bank_type == MCE_BANK_TYPE_CPU) {
++		struct mce_hw_err *err;
++		u32 ctl_lo, ctl_hi;
++		u32 config_lo, config_hi;
++
++		if (!rdmsr_safe_on_cpu(m->extcpu, MSR_AMD64_SMCA_MCx_CTL(m->bank),
++				&ctl_lo, &ctl_hi))
++			aca_bank->regs[ACA_REG_IDX__CTL] =
++				(u64)ctl_hi << 32 | ctl_lo;
++		if (!rdmsr_safe_on_cpu(m->extcpu, MSR_AMD64_SMCA_MCx_CONFIG(m->bank),
++				&config_lo, &config_hi)) {
++			aca_bank->regs[ACA_REG_IDX__CONFG] =
++				(u64)config_hi << 32 | config_lo;
++			if ((m->status & MCI_STATUS_SYNDV) &&
++			    (config_lo & MCI_CONFIG_FRUTEXT)) {
++				err = to_mce_hw_err(m);
++				memcpy(aca_bank->mce_fru_text,
++				       &err->vendor.amd.synd1, 8);
++				memcpy(aca_bank->mce_fru_text + 8,
++				       &err->vendor.amd.synd2, 8);
++				aca_bank->mce_fru_text_valid = true;
++			}
++		}
++	}
+ }
+ 
+ static int amdgpu_ras_mce_notifier_v1(struct amdgpu_device *adev,
+diff --git a/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_sys.c b/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_sys.c
+index f9c5cbd1d595..a94d68d78a21 100644
+--- a/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_sys.c
++++ b/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_sys.c
+@@ -21,6 +21,8 @@
+  * OTHER DEALINGS IN THE SOFTWARE.
+  *
+  */
++#include <linux/dmi.h>
++#include <linux/uuid.h>
+ #include "ras_sys.h"
+ #include "amdgpu_ras_mgr.h"
+ #include "amdgpu_ras.h"
+@@ -219,6 +221,8 @@ static int amdgpu_ras_sys_get_device_system_info(struct ras_core_context *ras_co
+ 			struct device_system_info *dev_info)
+ {
+ 	struct amdgpu_device *adev = (struct amdgpu_device *)ras_core->dev;
++	const char *uuid;
++	guid_t smbios_uuid;
+ 
+ 	if (!adev->smuio.funcs || !adev->smuio.funcs->get_socket_id)
+ 		return -ENOENT;
+@@ -227,6 +231,11 @@ static int amdgpu_ras_sys_get_device_system_info(struct ras_core_context *ras_co
+ 	dev_info->vendor_id = adev->pdev->vendor;
+ 	dev_info->socket_id = adev->smuio.funcs->get_socket_id(adev);
+ 	dev_info->unique_id = adev->unique_id;
++	uuid = dmi_get_system_info(DMI_PRODUCT_UUID);
++	dev_info->smbios_uuid_valid = uuid && !guid_parse(uuid, &smbios_uuid);
++	memset(dev_info->smbios_uuid, 0, sizeof(dev_info->smbios_uuid));
++	if (dev_info->smbios_uuid_valid)
++		memcpy(dev_info->smbios_uuid, &smbios_uuid, sizeof(smbios_uuid));
+ 
+ 	return 0;
+ }
 -- 
 2.43.0
 
