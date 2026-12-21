@@ -2,43 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44D1A6073522
-	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:44:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 155E460CB33A
+	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:44:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SI+b9k+K
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e4D+CoHk
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D154C10F92A;
-	Mon, 21 Dec 2026 17:44:29 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 120DB10F92A;
- Mon, 21 Dec 2026 17:44:24 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A284910F932;
+	Mon, 21 Dec 2026 17:44:41 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id E661A10F930;
+ Mon, 21 Dec 2026 17:44:34 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 7A7CE62717;
- Mon, 21 Dec 2026 17:44:23 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E08891F000E7;
- Mon, 21 Dec 2026 17:44:21 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id B51FD41433;
+ Mon, 21 Dec 2026 17:44:34 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB1F61F00AEB;
+ Mon, 21 Dec 2026 17:44:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797875063;
- bh=8BH6hQfqBhnpE2gHnzGehSByYliPvhGoEzT8qEb/4Bk=;
+ s=k20260515; t=1797875074;
+ bh=RBzEK93/bzv9Wq1CgouZiGCXMtJZFDn3ZjMzae6OK34=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=SI+b9k+KykBorunnCgVx4ZtH4cKrvuAz0rf7vY0R1pHAWZZCW1rQc9JA8LLcoraNx
- Xj5yKCnoQDvrwqAiPA/f30kGVx0FOOo5JRGZIedy7kziWvOKG5VZnboOwuupXmkeni
- bqqUneMlYC+5xxv3B7buhgJNtGwNxnBxY9O7MTfvwX6BTVO7b9DlS3hbMB9etUX+24
- 3gO6iEPbb5JAxLH5WER4aACK1zlR/mEr1jwIbZrxE9mqnGNijcTq0E2yzi9sa6Mve6
- QzxNxp/Y9kHM2+QnAcMApZ5oD2ia7niNWXwqPYpPDWvm7DIFJLgpYfWzKS6VFaMGQC
- EMG39SwW9oqCg==
+ b=e4D+CoHkFeR2sUM067nPK4H91fuuBhpx93zyxVQw1h+6UB4qZ0gIU3Gm3UE4mYo59
+ 9ReIOkxStFSO9M0F8hB6l6PJeIgvhrca6yv9N4RZ+440Fmsx2vu3Fu22BrwwD/+Wqs
+ S369yggQIVQLBbQa5y9rwGjh4XcSln1dYosi6Qr2j1g7BRc/FghHKIz2LpMs+FU6rt
+ 7pm6B5QzJo1aNG8chxGw11Dy+TqDdlAbXRlL2oNbVnDoUmelMvbJ/WCCP+bLSbhLQv
+ /5rfAocAYZSyVQiWnoLIXPXAZWBv4Oou+W0llpBIA9bX+lQ7oDkXP3mRH0SnIebSwL
+ g5g+mpD/7LZeg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Asad Kamal <asad.kamal@amd.com>, Lijo Lazar <lijo.lazar@amd.com>,
+Cc: Alvin Lee <Alvin.Lee2@amd.com>, Ilya Bakoulin <ilya.bakoulin@amd.com>,
+ George Zhang <george.zhang@amd.com>, Dan Wheeler <daniel.wheeler@amd.com>,
  Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
- evan.quan@amd.com, christian.koenig@amd.com, Xinhui.Pan@amd.com,
- airlied@gmail.com, daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
+ harry.wentland@amd.com, sunpeng.li@amd.com, Rodrigo.Siqueira@amd.com,
+ christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
+ daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amd/pm: add 5s custom timeout for unload
- messages
-Date: Mon, 21 Dec 2026 12:05:35 -0500
-Message-ID: <20261221171316.1184659-1020-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Enable double buffering for
+ DSCCLK updates
+Date: Mon, 21 Dec 2026 12:05:41 -0500
+Message-ID: <20261221171316.1184659-1026-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -59,357 +61,386 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-25.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Asad Kamal <asad.kamal@amd.com>
+From: Alvin Lee <Alvin.Lee2@amd.com>
 
-[ Upstream commit 93eca5a03b71e8153405bb85e1323ae02d30183b ]
+[ Upstream commit f670603d372a6205a5ab26a678cf7792a14697b3 ]
 
-The default SMU message timeout may be too short for the
-PrepareMp1ForUnload message on smu_v15_0_8, leading to spurious
--ETIME errors under load or slow firmware response conditions.
+[Description]
+Double buffering needs to be enabled for DSCCLK updates otherwise
+a frame of underflow could occur when updating the DSC pipe config
+or DSC clock.
 
-Introduce SMU_V15_0_8_MSG_TIMEOUT_US (5 seconds) and apply it to:
-  - smu_v15_0_8_notify_unload(): switch from smu_cmn_send_smc_msg()
-    to smu_cmn_send_smc_msg_with_params_ext() to pass the explicit
-    timeout.
-v2: Use c2pmsgctl and args directly (Lijo)
-
-Signed-off-by: Asad Kamal <asad.kamal@amd.com>
-Reviewed-by: Lijo Lazar <lijo.lazar@amd.com>
+Reviewed-by: Ilya Bakoulin <ilya.bakoulin@amd.com>
+Signed-off-by: Alvin Lee <Alvin.Lee2@amd.com>
+Signed-off-by: George Zhang <george.zhang@amd.com>
+Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The unload path for SMU 15.0.8 is in this 7.3.6 tree, and the 2-second
-default message timeout is too short for `PrepareMp1ForUnload`. The
-patch only lengthens that one wait to 5 seconds, using the timeout field
-this tree already has.
+**Backport `f670603d372a6` to the checked-out Linux v7.3.6 tree.** Its
+DCN6 driver programs all four Display Stream Compression (DSC) clock
+instances without first enabling double buffering. AMD identifies a
+concrete consequence: a pipe or clock update can underflow for one
+frame. The patch adds one masked register write per instance. It applies
+cleanly, and both the patched clock implementation and its register-
+table consumer compiled against this checkout. [Original
+patch](https://www.mail-archive.com/amd-
+gfx@lists.freedesktop.org/msg151485.html) · [Local clock
+implementation](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/dccg/dcn60/dcn60_dccg.c:72)
 
-## PHASE 1: COMMIT MESSAGE FORENSICS
+### Phase 1 — Commit message
 
-**Step 1.1**
-Record: [drm/amd/pm] [add] a 5-second custom timeout for SMU 15.0.8
-unload messages (`PrepareMp1ForUnload`).
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `drm/amd/display` is the subsystem. “Enable” is the
+action. The stated intent is to double-buffer DSCCLK updates. |
+| 1.2 Tags | `Reviewed-by: Ilya Bakoulin <ilya.bakoulin@amd.com>` ·
+`Signed-off-by: Alvin Lee <Alvin.Lee2@amd.com>` · `Signed-off-by: George
+Zhang <george.zhang@amd.com>` · `Tested-by: Dan Wheeler
+<daniel.wheeler@amd.com>` · `Signed-off-by: Alex Deucher
+<alexander.deucher@amd.com>`. These are all five trailers. |
+| 1.3 Body | Alvin Lee attributes a possible single frame of underflow
+to updating the DSC pipe configuration or clock without double
+buffering. The message gives no affected version, trace, occurrence
+rate, or reproduction procedure. |
+| 1.4 Hidden fix | “Enable” describes using a hardware control to
+correct existing display behavior. The body explicitly identifies the
+failure it prevents. |
 
-**Step 1.2**
-Record: Tags present:
-- `Signed-off-by: Asad Kamal <asad.kamal@amd.com>` (author)
-- `Reviewed-by: Lijo Lazar <lijo.lazar@amd.com>`
-- `Signed-off-by: Alex Deucher <alexander.deucher@amd.com>` (amdgpu
-  maintainer)
-- No `Fixes:`, no `Reported-by:`, no `Tested-by:`, no `Link:`, no `Cc:
-  stable`. Absence of `Fixes:` / `Cc: stable` is expected for this
-  review.
+### Phase 2 — Diff
 
-**Step 1.3**
-Record: The default SMU mailbox timeout is too short for
-`PrepareMp1ForUnload` on `smu_v15_0_8`. Under load, or when firmware is
-slow, the driver returns `-ETIME` even though firmware is still working.
-The change defines `SMU_V15_0_8_MSG_TIMEOUT_US` (5 seconds) and sends
-that message with an explicit timeout. The body still says to switch to
-`smu_cmn_send_smc_msg_with_params_ext()`; the `v2` note says to use the
-message-control block and `smu_msg_args` directly, which is what the
-diff does. No kernel version, stack trace, or reproducer is given.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `dcn20/dcn20_dccg.h` **+4/−0**, `dcn60/dcn60_dccg.c`
+**+4/−0**, `dcn60/dcn60_dccg.h` **+4/−0**. All three are under
+`drivers/gpu/drm/amd/display/dc/dccg/`. Only `dccg60_set_dto_dscclk()`
+changes executable behavior. |
+| 2.2 Hunk behavior | The shared header adds four fields to the internal
+shift and mask structures. The DCN6 header maps each field to
+`DSCCLK_DTO_CTRL`. In the four C hunks, cases 0, 1, 2, and 3 each set
+their own `DSCCLKn_DTO_DB_EN` before programming phase and modulo,
+enabling the clock, and selecting its source. These are normal display-
+programming paths. |
+| 2.3 Mechanism | Hardware clock-update sequencing. The local ASIC
+header defines separate double-buffer enables at bits 8, 9, 10, and 11.
+`REG_UPDATE` performs a masked read-modify-write, so each call sets only
+the selected instance’s bit. [Register definitions](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/include/asic_reg/dcn/dcn_6_0_0_sh_mask.h:3439) ·
+[Register helper](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/dc_helper.c:83) |
+| 2.4 Quality | The field, instance, value, and write order agree across
+all four cases. There is one extra register operation per invocation,
+with no new allocation, lock, or public interface. The material
+regression risk is the timing of a hardware clock transition. |
 
-**Step 1.4**
-Record: This is a bug fix, not a hidden one. The subject says "add", and
-the body describes a timeout that fires too early.
+### Phase 3 — Git history
 
-## PHASE 2: DIFF ANALYSIS
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `7f7d7ea1fa515` (“Add new sources for DCN6”) introduced
+all four clock sequences. Ancestry checks place their first mainline
+release in the v7.3 cycle, present by v7.3-rc1. The older shared field
+list traces to `9fc64eade85db`. |
+| 3.2 Introducing commit | There is no `Fixes:` trailer to follow.
+Independent inspection confirmed that `7f7d7ea1fa515` and
+`992694ad28584` (“Enable DCN6 sources compilation”) are both ancestors
+of this checkout. |
+| 3.3 File history | The later local DCN6 DCCG change, `3a2c4d55e32ad`,
+updated allocation in the constructor. It left the clock sequence
+intact. |
+| 3.4 Author | Alvin Lee is a recurring AMD Display Core contributor.
+Local history includes `d434acd1ca8d8`, another DCN6 change.
+`MAINTAINERS` lists Harry Wentland and Leo Li for Display Core and Alex
+Deucher, the candidate’s final signatory, for AMDGPU. [Display Core
+maintainers](/home/sasha/linux-cve/MAINTAINERS:1112) · [AMDGPU
+maintainers](/home/sasha/linux-cve/MAINTAINERS:22684) |
+| 3.5 Prerequisites | The upstream file also had `5d26de23eff92`, which
+assigned `base->inst` in the constructor. The candidate uses the
+setter’s existing `inst` argument. The independent application and build
+confirm that the constructor change is unnecessary here. |
 
-**Step 2.1**
-Record: One file,
-`drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0_8_ppt.c`. About +11 / −1.
-Functions touched: a new macro, and `smu_v15_0_8_notify_unload()`.
-Single-file, surgical.
+### Phase 4 — Mailing-list evidence
 
-**Step 2.2**
-Record:
-- New `#define SMU_V15_0_8_MSG_TIMEOUT_US (5 * 1000 * 1000)` (5,000,000
-  µs).
-- `smu_v15_0_8_notify_unload()` previously called
-  `smu_cmn_send_smc_msg(smu, SMU_MSG_PrepareMp1ForUnload, NULL)`, which
-  uses timeout 0 and therefore `ctl->default_timeout`. After the change
-  it fills `struct smu_msg_args` with that message and `.timeout =
-  SMU_V15_0_8_MSG_TIMEOUT_US`, then calls
-  `smu->msg_ctl.ops->send_msg()`. The early return while
-  `amdgpu_in_reset()` is unchanged, and the function still returns 0.
-  This is the driver-unload / DPM-disable path.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | Direct `b4 dig`, `-a`, and `-w`
+searches returned server errors. I recovered George Zhang’s September
+16, 2026 posting from the archive mirror and verified that its Git patch
+ID matches the commit. The amd-gfx subject search returned one revision.
+The archived thread shows zero direct replies to patch 05. [Original
+posting and thread](https://lore-kernel.gnuweeb.org/amd-
+gfx/20260916175301.368306-6-george.zhang@amd.com/) |
+| 4.2 Review and testing | The original email went to `amd-gfx`, with
+both Display Core maintainers, reviewer Ilya Bakoulin, and tester Dan
+Wheeler copied. Wheeler reported testing the series on four systems,
+including single-stream and multi-stream DSC configurations. The report
+does not identify a DCN6-specific before-and-after test. [Original
+recipients](https://lore-kernel.gnuweeb.org/amd-
+gfx/20260916175301.368306-6-george.zhang@amd.com/) · [Wheeler’s test
+report](https://mail-archive.com/amd-
+gfx@lists.freedesktop.org/msg151754.html) |
+| 4.3 Bug report | The commit contains neither a `Reported-by:` nor a
+`Link:` trailer. Searching the described failure found the author’s
+posting. I could not establish an independent incident report or
+affected-user count. |
+| 4.4 Series | This was patch **05/64** in a mixed AMD display series.
+Its diff, local register definitions, and standalone build establish
+that the surrounding patches are unnecessary for this backport. [Series
+cover letter](https://www.mail-archive.com/amd-
+gfx@lists.freedesktop.org/msg151503.html) |
+| 4.5 Stable discussion | The stable archive mirror returned no exact-
+subject match. A broader DSCCLK/underflow search returned unrelated
+threads. I found no stable-specific nomination or objection in those
+results. |
 
-**Step 2.3**
-Record: Hardware timing workaround. `__smu_msg_v1_poll_stat()` uses
-`timeout_us` when it is non-zero, otherwise `ctl->default_timeout`. This
-tree sets `default_timeout = adev->usec_timeout * 20`, and
-`AMDGPU_MAX_USEC_TIMEOUT` is 100000 (100 ms), so the default wait is 2
-seconds. The poll is `udelay(1)` per iteration. `-ETIME` is
-`SMU_RESP_NONE` ("SMU: No response"), logged with `dev_err` under a rate
-limit. It does not set `SMU_FW_HANG` (only `-EREMOTEIO` does).
-`notify_unload()` ignores the return, so the caller still succeeds. The
-driver does stop waiting and continues teardown, including the later RLC
-stop in `smu_disable_dpms()`.
+### Phase 5 — Code semantics and reachability
 
-The old helper passes one parameter of 0 (`num_args = 1`). The new call
-leaves `num_args` at 0. `__smu_msg_v1_send()` writes 0 into every unused
-argument register, so the mailbox contents stay the same. Only the wait
-changes.
+| Step | Record: |
+|---|---|
+| 5.1 Function | `dccg60_set_dto_dscclk()` is installed as
+`.set_dto_dscclk` by the DCN6 DCCG function table. The DCN6 resource
+pool constructs this DCCG and advertises four DSC units.
+[Callback](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/dccg/dcn60/dcn60_dccg.c:147) ·
+[Resource count](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/resource/dcn60/dcn60_resource.c:585)
+|
+| 5.2 Callers | `link_set_dsc_on_stream()` and
+`dcn32_update_dsc_on_stream()` call the callback for a main pipe and
+additional output-merge pipes. `hwss_dccg_set_dto_dscclk()` dispatches
+queued clock updates built by the stream-update and output-merge
+sequences. DCN6 installs the relevant `dcn401` output-merge operations.
+[Link path](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/link/link_dpms.c:744) · [Queued
+dispatch](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/core/dc_hw_sequencer.c:3222) · [DCN6
+operations](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/hwss/dcn60/dcn60_init.c:156) |
+| 5.3 Callees | `REG_UPDATE` and `REG_UPDATE_2` resolve to
+`generic_reg_update_ex()`, which reads the register, merges the
+requested fields, and writes it back. The candidate uses the same helper
+as the existing clock-enable write. |
+| 5.4 Reachability | A DRM atomic modeset can reach the AMD commit tail,
+`dc_commit_streams()`, DCN6 controller programming, link power-on, DSC
+enable, and finally the setter. The traced link path requires DSC and a
+pixel clock **strictly above 48 MHz**. The atomic ioctl requires DRM
+master access. [Atomic ioctl](/home/sasha/linux-
+cve/drivers/gpu/drm/drm_ioctl.c:714) · [AMD commit
+tail](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:5033) · [DCN6 link
+power-on](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/hwss/dcn60/dcn60_hwseq.c:295) |
+| 5.5 Similar code | `3c9154310af71` removed double buffering on
+**DCN401** because that generation could switch its mux before a valid
+divider had latched and hang the bus. DCN401 and DCN42 use a different
+setter from DCN6. This history is a concrete reason to preserve the
+candidate’s DCN6-only scope. [DCN401 setter](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/dccg/dcn401/dcn401_dccg.c:796) |
 
-**Step 2.4**
-Record: The change matches the existing `smu_msg_args.timeout` contract
-(`0` means default) and the same `ctl->ops->send_msg()` pattern already
-used in `smu_v15_0_0_ppt.c`. Designated initializers zero `flags`,
-`num_args`, and `num_out_args`. `smu_v15_0_8_init_msg_ctl()` sets
-`ctl->ops = &smu_msg_v1_ops` during early init, before hw_fini. Risk: if
-firmware never answers, this busy-wait grows from 2 seconds to 5 seconds
-on unload or suspend. If firmware answers in between, the error goes
-away and teardown waits until the unload handshake finishes.
+### Phase 6 — Applicability to this checkout
 
-## PHASE 3: GIT HISTORY
+| Step | Record: |
+|---|---|
+| 6.1 Local code | `git describe HEAD` returned **v7.3.6**, at
+`1a0388846138e`. Inspection of `HEAD` found the original programming
+sequence in all four cases and all four hardware bit definitions. |
+| 6.2 Application and build | The upstream diff passed both working-tree
+and index `git apply --check`. In an isolated x86-64 build with AMDGPU
+and Display Core enabled, the patched `dcn60_dccg.o` and
+`dcn60_resource.o` compiled. I verified that both objects used the
+patched headers. No backport adjustment was needed. |
+| 6.3 Equivalent fix | A path-limited history search and inspection of
+the current code found no equivalent DCN6 double-buffer enable. The
+DCN401 sequencing fix applies to its separate callback. |
 
-**Step 3.1**
-Record: `git blame -L 1280,1290` attributes
-`smu_v15_0_8_notify_unload()` to `2beedc3a92b726` ("drm/amd/pm: Add
-initial support for smu v15_0_8", Hawking Zhang, committed 2026-03-23).
-That support is in this tree. The short-timeout call has been there
-since the driver was added.
+### Phase 7 — Subsystem context
 
-**Step 3.2**
-Record: No `Fixes:` tag. The introducing commit is the initial
-`smu_v15_0_8` support above, and it is an ancestor of HEAD.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** under the requested classification.
+The affected code controls AMD DCN6 display hardware. Its direct impact
+is on DSC scanout. |
+| 7.2 Activity | AMD Display Core is actively maintained. The latest 20
+local display commits include DCN6 work such as `2c1b4d2e2aeb4`. History
+of the specific clock setter shows that its original sequence persisted.
+|
 
-**Step 3.3**
-Record: Recent history of this file is metrics, Q10 unit fixes, and a
-memleak fix. No earlier timeout change for this message. The `v2` line
-is a review revision, not "patch X/Y". Standalone.
+### Phase 8 — Impact and risk
 
-**Step 3.4**
-Record: Asad Kamal already has `smu_v15_0_8` work in this tree (mode2
-reset, GPU metrics, memory temperature). Lijo Lazar owns the SMU
-message-control API; the v2 note is his request to call `msg_ctl`
-directly. Alex Deucher committed it.
+| Step | Record: |
+|---|---|
+| 8.1 Population | DCN6 display users with AMD Display Core built and a
+DSC stream using the DTO clock. The DCCG object is gated by
+`CONFIG_DRM_AMD_DC_FP`. [Build rule](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/dccg/Makefile:113) |
+| 8.2 Trigger | A qualifying DSC pipe or clock reconfiguration. Ordinary
+authorized display configuration can reach it. The frequency of
+underflow on such transitions is unknown. |
+| 8.3 Severity | **MEDIUM.** The author identifies one frame of display
+underflow. The available evidence establishes neither the exact visible
+artifact nor a crash, persistent corruption, or security impact. |
+| 8.4 Trade-off | **Moderate benefit for affected users, low backport
+risk.** A real scanout failure can be avoided with one instance-specific
+write on an existing path. Hardware timing remains the main uncertainty,
+and the series-level DSC testing provides some coverage. |
 
-**Step 3.5**
-Record: No prerequisite commit. `struct smu_msg_args.timeout`,
-`smu_msg_v1_send_msg()`, and `smu_v15_0_8_init_msg_ctl()` are already in
-this tree. The patch can be applied on its own.
+### Phase 9 — Stable decision
 
-## PHASE 4: MAILING LIST AND EXTERNAL RESEARCH
+**9.1 Record:** Evidence for inclusion is the documented failure,
+reachable local path, correct register mappings, maintainer sign-off,
+independent series testing, clean application, and successful targeted
+build. The limiting evidence is the transient symptom and lack of an
+isolated DCN6 hardware measurement. There is no demonstrated missing
+dependency.
 
-**Step 4.1**
-Record: This checkout does not contain the commit, so `b4 dig -c <sha>`
-cannot be run here. lore.kernel.org and patchwork returned an Anubis
-challenge; git.kernel.org cgit searches timed out. A web search found
-the subject in Alex Deucher's amd-drm-next-7.4 pull (10 Sep 2026,
-https://lists.freedesktop.org/archives/amd-
-gfx/2026-September/152797.html), listed with two other Asad Kamal
-commits that are not part of this change. The original patch thread,
-series revisions beyond the in-message `v2` note, and any NAK were not
-retrieved.
+**9.2 Record:** Applying the requested criteria against the [local
+stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:10):
 
-**Step 4.2**
-Record: From the commit tags, Lijo Lazar reviewed it and Alex Deucher
-signed it off. The full original recipient list from `b4 dig -w` is
-unverified.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | **PASS** | Four matching hardware bits,
+reviewed code, series-level DSC tests, and local compilation. |
+| Real user-affecting bug | **PASS** | AMD identifies a one-frame
+underflow on a reachable display-update path. |
+| Important issue | **PASS** | Loss of correct scanout for a frame is a
+functional hardware issue of medium severity. |
+| Small and contained | **PASS** | 12 additions across three DCCG files.
+The standard-context diff is 66 lines including headers. |
+| No new feature or API | **PASS** | Internal field descriptions and
+register programming only. |
+| Applies to this tree | **PASS** | Applies verbatim to v7.3.6 and
+builds with the affected driver enabled. |
 
-**Step 4.3**
-Record: No `Reported-by:` and no bug-report URL. No syzbot, bugzilla, or
-user count was found.
+**9.3 Record:** This is a hardware-specific programming correction in an
+existing driver. It qualifies under the ordinary functional bug-fix
+rule.
 
-**Step 4.4**
-Record: The pull lists this as one commit, not a numbered series. The
-other two Asad Kamal commits in that pull (soc_v1_0 reset handler, reset
-init) are separate.
+**9.4 Record:** Include the upstream patch as written for this checkout.
 
-**Step 4.5**
-Record: No stable-list discussion was retrieved. Unverified whether
-anyone nominated or rejected it for stable.
+### Verification
 
-## PHASE 5: CODE SEMANTIC ANALYSIS
-
-**Step 5.1**
-Record: `smu_v15_0_8_notify_unload()` is modified.
-`smu_v15_0_8_system_features_control()` is the only caller and is not
-modified.
-
-**Step 5.2**
-Record: Call chain, from the code in this tree:
-- `smu_hw_fini()` → `smu_smc_hw_cleanup()` → `smu_disable_dpms()`
-- `smu_system_features_control(smu, false)` (macro in `smu_internal.h`)
-- `smu_v15_0_8_system_features_control()` →
-  `smu_v15_0_8_notify_unload()`
-`smu_smc_hw_setup()` calls the same hook with `enable=true`, which does
-not send the unload message. `smu_v15_0_8` does not implement
-`notify_rlc_state`, so that call is a no-op (`smu_ppt_funcs` default 0).
-`smu_disable_dpms()` can still stop RLC afterward when GC is at least
-9.4.2 and this is not an SR-IOV VF.
-
-**Step 5.3**
-Record: The new path calls `smu_msg_v1_send_msg()`: mutex, message-map
-check, pre-poll, write of the message register, post-poll for
-`args->timeout`, then `smu_msg_v1_decode_response()`.
-
-**Step 5.4**
-Record: Reachable from driver unload and from suspend/resume hw_fini for
-MP1 `IP_VERSION(15, 0, 8)` only (`amdgpu_smu.c` selects
-`smu_v15_0_8_set_ppt_funcs`). Skipped for SR-IOV VFs, while
-`amdgpu_in_reset()`, and when `adev->scpm_enabled` (the caller never
-enters `smu_system_features_control(false)`). Not a syscall hot path. An
-unprivileged user cannot send this message directly; they can trigger it
-by unloading the module or suspending, which typically needs privilege.
-
-**Step 5.5**
-Record: `smu_v13_0_6_notify_unload()` still uses
-`smu_cmn_send_smc_msg()` with the default timeout. This patch does not
-change that copy. The 2023 v13.0.6 patch that added the message said
-firmware must be told before the driver halts RLC.
-
-## PHASE 6: THIS TREE
-
-**Step 6.1**
-Record: `git describe HEAD` is `v7.3.6`. Makefile is `VERSION=7`,
-`PATCHLEVEL=3`, `SUBLEVEL=6`. The file and the short-timeout call are
-present at `smu_v15_0_8_ppt.c:1280-1289`. The bug arrived with the
-driver in March 2026, which this release already contains.
-
-**Step 6.2**
-Record: The pre-change function text matches the diff's "before" side.
-`smu_msg_args.timeout` and `ops->send_msg` exist. Expected to apply
-cleanly.
-
-**Step 6.3**
-Record: `git log --grep=timeout --
-drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0_8_ppt.c` is empty. No other
-fix for this timeout is in this tree.
-
-## PHASE 7: SUBSYSTEM
-
-**Step 7.1**
-Record: AMDGPU power management, SMU 15.0.8 (MP1 15.0.8; HBM stacks,
-XGMI, partition metrics, mode2 reset). Driver-specific. Criticality:
-IMPORTANT for machines with that GPU, peripheral for everyone else.
-
-**Step 7.2**
-Record: The file is actively changing in 7.3 (metrics, thermal alerts,
-Q10 conversions, a null-deref fix, a memleak fix). The bug is as old as
-the driver in this tree, not a last-week regression.
-
-## PHASE 8: IMPACT AND RISK
-
-**Step 8.1**
-Record: Users of AMD GPUs whose MP1 IP is 15.0.8. Config- and device-
-specific.
-
-**Step 8.2**
-Record: Trigger is DPM disable during hw_fini (module unload or
-suspend), when firmware takes more than 2 seconds to answer
-`PrepareMp1ForUnload`. The commit says this happens under load or slow
-firmware. Reset and SR-IOV VF skip it. Not an unprivileged userspace
-trigger.
-
-**Step 8.3**
-Record: Verified failure is `-ETIME` / `dev_err("SMU: No response")`,
-then unload continues because the return is ignored. The driver also
-stops waiting and can stop RLC while that firmware message is still
-outstanding. A hang or failed resume from that race is plausible from
-the call order and from the older v13.0.6 rationale, and it is not
-demonstrated in this commit message. Severity of the verified symptom:
-MEDIUM (false SMU error on suspend/unload, handshake cut short). Not a
-confirmed oops, data corruption, or CVE.
-
-**Step 8.4**
-Record: Benefit is a correct wait on a real firmware handshake for
-hardware this tree already drives. Risk is low: one extra field on one
-message, same mailbox writes, worst case an extra 3 seconds of `udelay`
-if firmware never answers. Benefit outweighs that risk.
-
-## PHASE 9: SYNTHESIS
-
-**Step 9.1**
-For: real timeout bug in code this tree has; 2s default vs a 5s firmware
-response; false `SMU: No response` on unload/suspend; teardown continues
-while the unload message can still be in flight; small and obviously
-correct; reviewed by the SMU message-control maintainer; no new API;
-applies to this tree with the helpers it needs.
-
-Against: no public reporter or crash trace; `notify_unload()` already
-ignores the error; wording is "may be too short"; only one new SMU
-version; a dead firmware response busy-waits 5 seconds instead of 2.
-
-Unresolved: original lore thread and any stable discussion (Anubis /
-cgit timeout). Those gaps do not change the code behavior verified
-locally.
-
-**Step 9.2**
-1. Obviously correct and tested? PASS. Timeout field is defined as "0 =
-   default"; reviewer is the API owner. No separate `Tested-by`.
-2. Fixes a real bug that affects users? PASS. Slow `PrepareMp1ForUnload`
-   produces a real `-ETIME` on unload/suspend for this GPU.
-3. Important? PASS, as a hardware timing quirk on the power-management
-   teardown path. Verified severity is a false SMU error and a cut-short
-   firmware handshake, not a proven panic.
-4. Small and contained? PASS. One function, well under 100 lines.
-5. No new features or APIs? PASS. Same message, longer wait.
-6. Applies to this tree? PASS. The old function and the `smu_msg_args`
-   timeout plumbing are both here.
-
-**Step 9.3**
-Record: Hardware timing workaround for one existing driver, same class
-as a device quirk. Not a new device ID, DT change, build fix, or
-documentation fix.
-
-**Step 9.4**
-This 7.3.6 tree already ships SMU 15.0.8 and waits only 2 seconds for
-the unload message. The patch makes that one wait 5 seconds, leaves the
-mailbox payload unchanged, and does not add an API. Machines with this
-GPU hit the path on suspend and driver unload.
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the candidate by path-limited subject search. `git show
+--format=fuller` verified the author, body, and five trailers. |
+| 2 | Read every hunk and checked `--numstat`, both field-table
+definitions, the ASIC shifts and masks, and the register helper.
+Confirmed 12 additions and the order of all four writes. |
+| 3 | Blamed the changed areas in all three files. Inspected the
+introduction, build enablement, constructor change, and sibling
+sequencing fix. Used ancestry checks, path-limited file and author
+histories, and `MAINTAINERS` to verify provenance and roles. |
+| 4 | Direct lore access and `b4` lookups failed. Retrieved the original
+raw email from the mirror and matched patch ID
+`0ccd5bc859b72c9c3e34e01a6c88fdf3001940e4`. Checked recipients, revision
+search, thread replies, series testing, and stable archive results. |
+| 5 | Semcode was unavailable. Source searches and function-body
+inspection verified callback registration, direct and queued callers,
+DCN6 hardware dispatch, the clock threshold, DRM access control, and the
+separate DCN401 setter. The AMDGPU Makefile and link-service
+registration were located after two initial path lookups missed them. |
+| 6 | Checked the tag, Makefile version, exact `HEAD` source, local
+history, and both apply checks. The checkout’s `.config` disables
+AMDGPU, so I enabled it in an isolated build. After a temporary-
+filesystem space failure, I moved the build and verified the compiler
+resolved the patched files before rebuilding both objects successfully.
+The reviewed checkout files remained untouched. |
+| 7 | Checked subsystem ownership, Kbuild rules, and the 20 most recent
+local display commits. |
+| 8 | Cross-checked the author’s failure description against local
+trigger conditions and Wheeler’s series report. **Unverified:** incident
+frequency, exact visual symptom, and DCN6-specific before-and-after
+hardware results. |
+| 9 | Read `Documentation/process/stable-kernel-rules.rst`, checked
+mainline ancestry, counted the standard-context diff, and evaluated the
+six criteria against the local evidence above. |
 
 **YES**
 
- drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0_8_ppt.c | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/amd/display/dc/dccg/dcn20/dcn20_dccg.h | 4 ++++
+ drivers/gpu/drm/amd/display/dc/dccg/dcn60/dcn60_dccg.c | 4 ++++
+ drivers/gpu/drm/amd/display/dc/dccg/dcn60/dcn60_dccg.h | 4 ++++
+ 3 files changed, 12 insertions(+)
 
-diff --git a/drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0_8_ppt.c b/drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0_8_ppt.c
-index 4f820db5f8dd2..62423f486017f 100644
---- a/drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0_8_ppt.c
-+++ b/drivers/gpu/drm/amd/pm/swsmu/smu15/smu_v15_0_8_ppt.c
-@@ -72,6 +72,9 @@
+diff --git a/drivers/gpu/drm/amd/display/dc/dccg/dcn20/dcn20_dccg.h b/drivers/gpu/drm/amd/display/dc/dccg/dcn20/dcn20_dccg.h
+index cecfb0a680309..f47733db96f78 100644
+--- a/drivers/gpu/drm/amd/display/dc/dccg/dcn20/dcn20_dccg.h
++++ b/drivers/gpu/drm/amd/display/dc/dccg/dcn20/dcn20_dccg.h
+@@ -256,6 +256,10 @@
+ 	type DSCCLK1_EN;\
+ 	type DSCCLK2_EN;\
+ 	type DSCCLK3_EN;\
++	type DSCCLK0_DTO_DB_EN;\
++	type DSCCLK1_DTO_DB_EN;\
++	type DSCCLK2_DTO_DB_EN;\
++	type DSCCLK3_DTO_DB_EN;\
+ 	type DISPCLK_DCCG_GATE_DISABLE;\
+ 	type DCCG_GLOBAL_FGCG_REP_DIS; \
+ 	type PHYASYMCLK_EN;\
+diff --git a/drivers/gpu/drm/amd/display/dc/dccg/dcn60/dcn60_dccg.c b/drivers/gpu/drm/amd/display/dc/dccg/dcn60/dcn60_dccg.c
+index 1d6d193b23c71..772bd83f0fac3 100644
+--- a/drivers/gpu/drm/amd/display/dc/dccg/dcn60/dcn60_dccg.c
++++ b/drivers/gpu/drm/amd/display/dc/dccg/dcn60/dcn60_dccg.c
+@@ -76,6 +76,7 @@ static void dccg60_set_dto_dscclk(struct dccg *dccg, uint32_t inst,
  
- #define NUM_JPEG_RINGS_FW	10
+ 	switch (inst) {
+ 	case 0:
++		REG_UPDATE(DSCCLK_DTO_CTRL, DSCCLK0_DTO_DB_EN, 1);
+ 		REG_UPDATE_2(DSCCLK0_DTO_PARAM, DSCCLK0_DTO_PHASE, 1,
+ 				DSCCLK0_DTO_MODULO, 1);
+ 		REG_UPDATE(DSCCLK_DTO_CTRL, DSCCLK0_EN, 1);
+@@ -92,6 +93,7 @@ static void dccg60_set_dto_dscclk(struct dccg *dccg, uint32_t inst,
  
-+/* Custom 5-second timeout (in us) for unload messages */
-+#define SMU_V15_0_8_MSG_TIMEOUT_US	(5 * 1000 * 1000)
-+
- #define to_amdgpu_device(x) (container_of(x, struct amdgpu_device, pm.smu_i2c))
+ 		break;
+ 	case 1:
++		REG_UPDATE(DSCCLK_DTO_CTRL, DSCCLK1_DTO_DB_EN, 1);
+ 		REG_UPDATE_2(DSCCLK1_DTO_PARAM, DSCCLK1_DTO_PHASE, 1,
+ 				DSCCLK1_DTO_MODULO, 1);
+ 		REG_UPDATE(DSCCLK_DTO_CTRL, DSCCLK1_EN, 1);
+@@ -103,6 +105,7 @@ static void dccg60_set_dto_dscclk(struct dccg *dccg, uint32_t inst,
  
- #define SMU_15_0_8_FEA_MAP(smu_feature, smu_15_0_8_feature)                    \
-@@ -1279,12 +1282,18 @@ static int smu_v15_0_8_register_irq_handler(struct smu_context *smu)
+ 		break;
+ 	case 2:
++		REG_UPDATE(DSCCLK_DTO_CTRL, DSCCLK2_DTO_DB_EN, 1);
+ 		REG_UPDATE_2(DSCCLK2_DTO_PARAM, DSCCLK2_DTO_PHASE, 1,
+ 				DSCCLK2_DTO_MODULO, 1);
+ 		REG_UPDATE(DSCCLK_DTO_CTRL, DSCCLK2_EN, 1);
+@@ -114,6 +117,7 @@ static void dccg60_set_dto_dscclk(struct dccg *dccg, uint32_t inst,
  
- static int smu_v15_0_8_notify_unload(struct smu_context *smu)
- {
-+	struct smu_msg_ctl *ctl = &smu->msg_ctl;
-+	struct smu_msg_args args = {
-+		.msg     = SMU_MSG_PrepareMp1ForUnload,
-+		.timeout = SMU_V15_0_8_MSG_TIMEOUT_US,
-+	};
-+
- 	if (amdgpu_in_reset(smu->adev))
- 		return 0;
- 
- 	dev_dbg(smu->adev->dev, "Notify PMFW about driver unload");
- 	/* Ignore return, just intimate FW that driver is not going to be there */
--	smu_cmn_send_smc_msg(smu, SMU_MSG_PrepareMp1ForUnload, NULL);
-+	ctl->ops->send_msg(ctl, &args);
- 
- 	return 0;
- }
+ 		break;
+ 	case 3:
++		REG_UPDATE(DSCCLK_DTO_CTRL, DSCCLK3_DTO_DB_EN, 1);
+ 		REG_UPDATE_2(DSCCLK3_DTO_PARAM, DSCCLK3_DTO_PHASE, 1,
+ 				DSCCLK3_DTO_MODULO, 1);
+ 		REG_UPDATE(DSCCLK_DTO_CTRL, DSCCLK3_EN, 1);
+diff --git a/drivers/gpu/drm/amd/display/dc/dccg/dcn60/dcn60_dccg.h b/drivers/gpu/drm/amd/display/dc/dccg/dcn60/dcn60_dccg.h
+index 3f068ccfcdd54..3a6b65dee154c 100644
+--- a/drivers/gpu/drm/amd/display/dc/dccg/dcn60/dcn60_dccg.h
++++ b/drivers/gpu/drm/amd/display/dc/dccg/dcn60/dcn60_dccg.h
+@@ -96,6 +96,10 @@
+ 	DCCG_SF(DSCCLK_DTO_CTRL, DSCCLK1_EN, mask_sh),\
+ 	DCCG_SF(DSCCLK_DTO_CTRL, DSCCLK2_EN, mask_sh),\
+ 	DCCG_SF(DSCCLK_DTO_CTRL, DSCCLK3_EN, mask_sh),\
++	DCCG_SF(DSCCLK_DTO_CTRL, DSCCLK0_DTO_DB_EN, mask_sh),\
++	DCCG_SF(DSCCLK_DTO_CTRL, DSCCLK1_DTO_DB_EN, mask_sh),\
++	DCCG_SF(DSCCLK_DTO_CTRL, DSCCLK2_DTO_DB_EN, mask_sh),\
++	DCCG_SF(DSCCLK_DTO_CTRL, DSCCLK3_DTO_DB_EN, mask_sh),\
+ 	DCCG_SF(DSCCLK0_DTO_PARAM, DSCCLK0_DTO_PHASE, mask_sh),\
+ 	DCCG_SF(DSCCLK0_DTO_PARAM, DSCCLK0_DTO_MODULO, mask_sh),\
+ 	DCCG_SF(DSCCLK1_DTO_PARAM, DSCCLK1_DTO_PHASE, mask_sh),\
 -- 
 2.53.0
 
