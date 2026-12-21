@@ -2,45 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 002546166491
-	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:42:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 232AC60C40CB
+	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:42:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IIi3TuE/
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DlaIAs5x
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 8AEBC10F915;
-	Mon, 21 Dec 2026 17:42:24 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C410710F90E;
- Mon, 21 Dec 2026 17:42:17 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id BB3F910F911;
+	Mon, 21 Dec 2026 17:42:28 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 437CD10F90F;
+ Mon, 21 Dec 2026 17:42:22 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 00F1462693;
- Mon, 21 Dec 2026 17:42:17 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD9FC1F000D9;
- Mon, 21 Dec 2026 17:42:14 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 2A69F457F3;
+ Mon, 21 Dec 2026 17:42:22 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B33961F000DB;
+ Mon, 21 Dec 2026 17:42:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797874936;
- bh=Bdn09ax0gx6K5RZF0sWtBpPflz8rqLKTsqI53s55SXs=;
+ s=k20260515; t=1797874942;
+ bh=k/PrzpwYPWLqJEbbZBgXaIf7LMRaHun5sYjSN1A+V1I=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=IIi3TuE/jteDSmSns6r5E8FQT6YWiIWAP6IMs/ohtO0JHBrpEW45GfGBYwaBnR0VC
- vOHSpx6NpK5xVD+ZlRMRgo6/yPt3DD9OhGEnq+5yVVYIhsoSmvppMMjdLMlan5T4Y5
- pCQnHV8Rt4ltjtip0DGtFahJsyEvDoAjx9xYiOiNSDMSSw9gYhJrbj/LOmw71qQ/hS
- 0oJHKVXJL0JoBU9cR81l1IiNJgfSe+81D7wsolesgI8EsfAKUKBTEjfdpvOIndvWsv
- B9QRZTRbhNQVMw+HuFyXIPhZxkQuDYfqeZFauo+T/GZ9Z0fRn4pOXK1o+MWNF2dxYw
- /Go/wUjIszYtw==
+ b=DlaIAs5xzNDb9THTj+UA/vOE8LbdEZusF3HdWjoKTTQdT5WBkImXzvz+wMaoDLwj4
+ 1cOb9lGGumON+zRzt66MwpVUGPW8BlK93XdUUGmAN0YwtGY52GBNYbcb6savytG83L
+ bMICR8BNHgjVgvkroEiW+b2/0/A2WGGDxiLz1VHyZ94uwvQJbXtm5irzcg9xbctT37
+ dZXrxjwzqjbgdxZKLgrXb09osYB84dFQwwhIVKnQ0wYJdmuoRmq8iRVCDlbzuVHPFR
+ /jAoXQFObnBOGCy+VwLfQEs7oRGP3Cl9n6Q1yur6OHDY8jDBrNmdXG/3BfSU1dcMVB
+ 5T1CMmx7iQing==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Matthew Stewart <Matthew.Stewart2@amd.com>,
- Gabe Teeger <gabe.teeger@amd.com>, George Zhang <george.zhang@amd.com>,
- Dan Wheeler <daniel.wheeler@amd.com>,
+Cc: Mukul Joshi <mukul.joshi@amd.com>, Philip Yang <philip.yang@amd.com>,
  Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
- harry.wentland@amd.com, sunpeng.li@amd.com, Rodrigo.Siqueira@amd.com,
  christian.koenig@amd.com, Xinhui.Pan@amd.com, airlied@gmail.com,
  daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Fix DCN42B plane alpha
-Date: Mon, 21 Dec 2026 12:04:22 -0500
-Message-ID: <20261221171316.1184659-947-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amdgpu: Drop BUG_ON in PDE address
+ verification for GFX 12.1
+Date: Mon, 21 Dec 2026 12:04:25 -0500
+Message-ID: <20261221171316.1184659-950-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -64,300 +62,399 @@ Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Matthew Stewart <Matthew.Stewart2@amd.com>
+From: Mukul Joshi <mukul.joshi@amd.com>
 
-[ Upstream commit 972dc9b7c107648ce5087aea2963e5fce4c39547 ]
+[ Upstream commit 2760bfb1fdd1b9eb336ec7e21f88fdf3a399a444 ]
 
-Like DCN42, the alpha field is 12 bits compared to the 16 bit value in
-plane_state; must convert it.
+Update the address mask to support 52-bits addresses when validating the
+PDE addresses for GFX 12.1. Currently the address mask was incorrect and
+only permitted 48-bits addresses. Additionally, drop the BUG_ON() and
+replace it with code to reset the invalid address and valid bit if the
+address verification fails. This should help generate a page fault instead
+of crashing the kernel.
 
-Reviewed-by: Gabe Teeger <gabe.teeger@amd.com>
-Signed-off-by: Matthew Stewart <Matthew.Stewart2@amd.com>
-Signed-off-by: George Zhang <george.zhang@amd.com>
-Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
+Signed-off-by: Mukul Joshi <mukul.joshi@amd.com>
+Reviewed-by: Philip Yang <philip.yang@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `972dc9b7c1076` to the checked-out v7.3.6 tree.** On DCN42B,
-a request for 50% overlay opacity produces `0x080` in a 12-bit field,
-about 3.1% of full scale. The patch produces `0x800`, the correct
-midpoint. The one-line change applies cleanly, and I verified the
-corrected conversion across all 65,536 possible DRM alpha values. [Local
-conversion](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_plane.c:121) ·
-[DCN42B register mask](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/include/asic_reg/dcn/dcn_4_2_1_sh_mask.h:19785)
+The checked-out tree is Linux 7.3.6. `gmc_v12_1_get_vm_pde()` still
+panics on a 48-bit mask while this ASIC already programs a 52-bit
+physical address mask, so this commit should be backported here.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `drm/amd/display`. Action `Fix`. The stated
-intent is to correct plane alpha on DCN42B. |
-| 1.2 Tags | `Reviewed-by: Gabe Teeger <gabe.teeger@amd.com>` · `Signed-
-off-by: Matthew Stewart <Matthew.Stewart2@amd.com>` · `Signed-off-by:
-George Zhang <george.zhang@amd.com>` · `Tested-by: Dan Wheeler
-<daniel.wheeler@amd.com>` · `Signed-off-by: Alex Deucher
-<alexander.deucher@amd.com>`. These are all five trailers. |
-| 1.3 Body | The author identifies the width mismatch between the 16-bit
-DRM value and the 12-bit hardware field. The message gives no kernel
-version, user report, reproducer, or observed screen output. The opacity
-error above follows from the local code and register definition. |
-| 1.4 Hidden fix | The subject explicitly identifies a fix, and the diff
-corrects the value passed to the display hardware. |
+**Step 1.1:** Subject is `drm/amdgpu:` / Drop / remove the `BUG_ON` in
+GFX 12.1 PDE address verification and accept 52-bit PDE addresses.
 
-### Phase 2 — Diff
+**Record:** [drm/amdgpu] [Drop] [BUG_ON in GFX 12.1 PDE address check;
+allow 52-bit addresses and fault instead of panicking]
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file,
-`drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_plane.c`, with one
-insertion and zero deletions. The only function changed is
-`amdgpu_dm_plane_fill_blending_from_plane_state()`. |
-| 2.2 Before and after | In the normal `alpha < 0xffff` path, display IP
-`4.2.1` currently reaches `alpha >> 8`. Adding its IP version to the
-existing condition selects `alpha >> 4`. Fully opaque input bypasses
-this conversion. |
-| 2.3 Mechanism | Hardware field-width mismatch. The old conversion can
-supply at most `0x0ff` to `MPCC_GLOBAL_ALPHA`, whose DCN42B mask is
-`0xfff`. This makes partially transparent overlays more transparent than
-requested. |
-| 2.4 Quality | The patch reuses the existing 12-bit conversion and adds
-one exact IP-version comparison. It introduces no allocation, locking,
-lifetime change, or API change. |
+**Step 1.2:** Tags present:
+- Signed-off-by: Mukul Joshi \<mukul.joshi@amd.com\> (author)
+- Reviewed-by: Philip Yang \<philip.yang@amd.com\>
+- Signed-off-by: Alex Deucher \<alexander.deucher@amd.com\> (amdgpu
+  maintainer)
 
-### Phase 3 — Git history
+No `Fixes:`, `Reported-by:`, `Tested-by:`, `Link:`, or `Cc: stable`.
+Absence of those tags is expected for this review.
 
-| Step | Record: |
-|---|---|
-| 3.1 Origin | `0a5e0416e1915` wired DCN42B into Display Core.
-`c2630fdd65d8` enabled its display-manager IP block. Both first appear
-in the v7.2 release, where the plane helper still used `>> 8`
-unconditionally. The mismatch therefore dates to hardware enablement. |
-| 3.2 `Fixes` target | The commit has no `Fixes` trailer. The origin
-above was established through blame, commit inspection, and release
-ancestry. |
-| 3.3 File history | `829769f1cfe88` introduced 12-bit conversion for IP
-`4.2.0`. `992694ad28584` extended it to `6.0.0`. Both are ancestors of
-local `HEAD`. The later `7744262f5d63f` changed per-pixel format
-detection, a separate part of the helper. |
-| 3.4 Author | Matthew Stewart authored the DCN42B enablement and other
-DCN42B register fixes, including `77c9d06187f18` and `b7d69145907cd`.
-The checkout lists Harry Wentland and Leo Li as AMD Display Core
-maintainers and signatory Alex Deucher as an AMDGPU maintainer. |
-| 3.5 Prerequisites | The hardware support, IP lookup, 12-bit
-conversion, and register writer are all present in v7.3.6. The change
-stands alone. |
+**Record:** Author SOB, VM reviewer Reviewed-by, maintainer SOB. No
+syzbot or stable tag.
 
-### Phase 4 — Mailing-list evidence
+**Step 1.3:** The PDE check uses a mask that only allows 48-bit
+addresses. GFX 12.1 physical addresses are 52 bits. A failing check hits
+`BUG_ON()` and panics. The replacement clears the address and
+`AMDGPU_PTE_VALID` so the GPU page-faults.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` returned server errors,
-including on retry. The archived September 16, 2026 submission contains
-the same one-line change. The thread shows zero direct replies to patch
-42. I found no patch-specific objection, change request, or later
-revision. Complete revision history remains unverified. [Original
-patch](https://www.mail-archive.com/amd-
-gfx%40lists.freedesktop.org/msg151529.html) · [Archived
-thread](https://lore-kernel.gnuweeb.org/amd-
-gfx/20260916175301.368306-64-george.zhang%40amd.com/T/) |
-| 4.2 Review and testing | George Zhang sent the patch to `amd-gfx`,
-copying both Display Core maintainers, reviewer Gabe Teeger, and tester
-Dan Wheeler. Wheeler reported testing the series on two APU and two
-discrete-GPU systems. His report does not identify a DCN42B-specific
-alpha test. [Thread headers](https://lore-kernel.gnuweeb.org/amd-
-gfx/20260916175301.368306-64-george.zhang%40amd.com/T/) · [Wheeler’s
-test report](https://mail-archive.com/amd-
-gfx%40lists.freedesktop.org/msg151754.html) |
-| 4.3 Bug report | There is no `Reported-by` or `Link` trailer. I found
-no separate user report or affected-user count. |
-| 4.4 Series | This was patch 42 of 64 in an AMD display batch. Patch 12
-reorganized blending tests. Patch 42 uses only implementation already in
-the checkout and applies independently. [Series cover
-letter](https://www.mail-archive.com/amd-
-gfx%40lists.freedesktop.org/msg151503.html) |
-| 4.5 Stable discussion | The accessible archives and indexed searches
-yielded no stable-specific nomination or objection. Direct stable-list
-search was unavailable, so its full history is unverified. |
+**Record:** [48-bit PDE check rejects legal 52-bit addresses] [kernel
+BUG / panic] [no version range named] [mask too narrow, and `BUG_ON` is
+the wrong failure mode]
 
-### Phase 5 — Code semantics and reachability
+**Step 1.4:** This is an explicit crash fix, not a cleanup in disguise.
 
-| Step | Record: |
-|---|---|
-| 5.1 Modified function |
-`amdgpu_dm_plane_fill_blending_from_plane_state()` translates DRM
-blending state into AMD display-plane settings. |
-| 5.2 Callers | `fill_dc_plane_info_and_addr()` is the sole direct
-production caller. It runs during plane-state construction and from
-`amdgpu_dm_commit_planes()` on plane flips. Five direct KUnit call sites
-also exercise the helper. [Production call](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:3053) |
-| 5.3 Callees and consumers | The helper obtains the AMD device with
-`drm_to_adev()` and reads its display IP with `amdgpu_ip_version()`.
-DCN42B uses `dcn42_update_mpcc()`, which passes the value into the blend
-configuration. `mpc42_update_blending()` writes it to `MPCC_CONTROL2`.
-[Blend configuration](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/hwss/dcn42/dcn42_hwseq.c:323) ·
-[Register write](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/dc/mpc/dcn42/dcn42_mpc.c:55) |
-| 5.4 Userspace reachability | AMDGPU exposes the global `alpha`
-property on eligible overlay planes. A KMS client can set it through
-`DRM_IOCTL_MODE_ATOMIC`. DRM copies it to `state->alpha`, and the AMD
-atomic check or commit path reaches the helper. The ioctl requires DRM
-modesetting authority. [Overlay property](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_plane.c:2217) ·
-[Property setter](/home/sasha/linux-
-cve/drivers/gpu/drm/drm_atomic_uapi.c:588) |
-| 5.5 Similar cases | IP `4.2.0` and `6.0.0` already use `>> 4` in the
-same helper. The local DCN4.2 KUnit case expects `0x800` for `0x8000` on
-`4.2.0`. It does not exercise `4.2.1`. [Existing
-test](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/amdgpu_dm/tests/
-amdgpu_dm_plane_test.c:1158) |
+**Record:** Direct bug fix. Not a hidden fix.
 
-### Phase 6 — Local applicability
+## Phase 2: Diff analysis
 
-| Step | Record: |
-|---|---|
-| 6.1 Affected checkout | `git describe HEAD` returned `v7.3.6` at
-`1a0388846138`. The checkout maps display IP `4.2.1` to
-`DMUB_ASIC_DCN42B`, defines its 12-bit field, and still selects the
-eight-bit fallback. [IP mapping](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_dmub.c:563) |
-| 6.2 Application | `git apply --check --verbose` succeeded at line 127
-with a −20-line offset. The earlier per-pixel format change accounts for
-nearby source differences. No backport edit is needed. |
-| 6.3 Equivalent fix | The path-limited history search found the DCN4.2
-global-alpha fix and the per-pixel format fix. Direct inspection and
-execution of the local helper confirm the DCN42B error persists. |
+**Step 2.1:** One file, `drivers/gpu/drm/amd/amdgpu/gmc_v12_1.c`.
+Function `gmc_v12_1_get_vm_pde()`. About +6/−1 lines. Single-function
+surgical change.
 
-### Phase 7 — Subsystem context
+**Record:** [gmc_v12_1.c, +6/−1] [gmc_v12_1_get_vm_pde] [single-file
+surgical fix]
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT.** This is the AMD display driver’s
-hardware-composition path. The affected operation is specific to DCN42B
-overlays. |
-| 7.2 Activity | The latest 20 local commits under AMD display include
-fixes to bandwidth programming, writeback, display clocks, and connector
-detection. The subsystem is actively maintained. |
+**Step 2.2:** Before, after the VRAM MC adjustment, `BUG_ON(*addr &
+0xFFFF00000000003FULL)` panics if bits 63:48 or 5:0 are set (only bits
+47:6 allowed). After, `if (*addr & ~adev->gmc.pte_addr_mask)` logs the
+address, sets `*addr = 0`, and clears `AMDGPU_PTE_VALID`. The rest of
+the function (snoop bit, PDB fragment size) is unchanged. This runs on
+every non-leaf page-directory update.
 
-### Phase 8 — Impact and risk
+**Record:** [panic on bits outside 47:6 → log, zero the address, clear
+VALID, continue]
 
-| Step | Record: |
-|---|---|
-| 8.1 Affected users | Users of DCN42B with AMD Display Core and DCN
-support enabled, using hardware overlays with plane-wide opacity. DCN42B
-advertises the required universal-plane and alpha capabilities. [Plane
-capabilities](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/resou
-rce/dcn42b/dcn42b_resource.c:767) |
-| 8.2 Trigger | An authorized KMS client sets a non-opaque overlay alpha
-for which the two conversions differ. The result is deterministic. A
-render-only client cannot issue this modesetting ioctl. Frequency in
-deployed systems is unknown. |
-| 8.3 Severity | **MEDIUM**, visible display correctness. With global
-alpha alone, half opacity yields 128 out of 4,095 before the fix and
-2,048 out of 4,095 afterward. |
-| 8.4 Trade-off | **High benefit for affected users, very low regression
-risk.** In an isolated test of the actual helper, the patch corrected
-65,519 input values on `4.2.1`. All 65,536 outputs were identical before
-and after on each of the three comparison IPs tested. |
+**Step 2.3:** Logic / memory-safety fix. `0xFFFF00000000003FULL` is a
+48-bit check. For GC 12.1.0, `gmc_v12_0_sw_init()` already sets
+`adev->gmc.pte_addr_mask = 0x000FFFFFFFFFF000ULL` (bits 51:12, commented
+“52 bit PA”) and `dma_addr_bits = 52`. The writer path
+`amdgpu_gmc_set_pte_pde()` already keeps `addr & pte_addr_mask`. The
+`BUG_ON` is stricter than the mask the rest of this driver uses, so a
+legal 52-bit PDE panics before it is written. Clearing VALID turns a bad
+address into a GPU fault.
 
-### Phase 9 — Synthesis
+Page tables are allocated at `AMDGPU_GPU_PAGE_SIZE` (4096), and
+`MMMC_VM_FB_OFFSET` is shifted by 24, so addresses this function builds
+are 4K-aligned. Bits 11:0 are already outside `pte_addr_mask`.
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence balance | **For** — supported hardware, reachable user-
-visible error, matching register definition, independent review, series
-testing, exhaustive conversion check, and clean application. **Against
-or unresolved** — the affected population is hardware-specific, field
-incidence is unknown, and DCN42B-specific physical display testing is
-unverified. |
-| 9.2 Stable rules | **1. Correct and tested — PASS.** The register
-mask, helper test, and series test report support the change. **2. Real
-user-facing bug — PASS.** The driver programs the wrong overlay opacity.
-**3. Important issue — PASS.** The magnitude of the visible blending
-error qualifies under the local rules for hardware correctness fixes.
-**4. Small and contained — PASS.** One line, one function, one file.
-**5. No feature or API addition — PASS.** It corrects an existing
-property. **6. Applies locally — PASS.** The upstream diff passed the
-dry run. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:9) |
-| 9.3 Exception category | Hardware-specific programming correction for
-an already-supported display engine. It also qualifies under the
-ordinary real-bug criterion. |
-| 9.4 Decision | Backport the upstream one-line change to this checkout.
-|
+**Record:** [Incorrect address check plus kernel BUG] [48-bit `BUG_ON`
+disagrees with the 52-bit `pte_addr_mask` already installed for GC
+12.1.0; failure now drops VALID instead of panicking]
 
-### Verification
+**Step 2.4:** The fix matches the mask the PTE writer already uses. It
+does not change locking, APIs, or structures. `pte_addr_mask` is stored
+before GART/VM init (`gmc_v12_0_sw_init()` assigns it, then calls
+`gmc_v12_0_gart_init()`). `gmc_v12_1_get_vm_pde` is installed only for
+`IP_VERSION(12, 1, 0)`, which is the same branch that sets the 52-bit
+mask. A zero mask would reject every address; that assignment is already
+in this tree.
 
-- **Phase 1.** Checked the repository root, `HEAD`, Makefile version,
-  and project-memory location. The matching project directory had no
-  memory index. The path-limited subject search found the candidate on
-  `origin/master`; `git show` confirmed the subject, body, author, and
-  trailers.
-- **Phase 2.** Inspected the complete commit inventory, unified diff,
-  and local function. Confirmed `+1/−0`, the `alpha < 0xffff` guard, and
-  both shifts.
-- **Phase 3.** Used line-limited blame on the conversion and hardware
-  dispatch, path-limited file and author histories, `git show`, and
-  release ancestry checks. Confirmed DCN42B enablement and the original
-  eight-bit conversion in v7.2. The historical DMUB mapping was in
-  `amdgpu_dm.c` before extraction to its current filename.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, and `-w`. All returned archive
-  errors. Direct lore queries also failed. Checked the matching patch,
-  recipients, reply count, cover letter, and tester’s reply through
-  archive mirrors, then searched for later revisions and stable
-  discussion. [Patch thread](https://lore-kernel.gnuweeb.org/amd-
-  gfx/20260916175301.368306-64-george.zhang%40amd.com/T/) · [Test
-  report](https://mail-archive.com/amd-
-  gfx%40lists.freedesktop.org/msg151754.html)
-- **Phase 5.** Semcode was unavailable. Used `git grep`, `rg`, and
-  source inspection to trace the overlay property, atomic ioctl
-  permission check, production and test callers, IP lookup, DCN42B
-  hardware-sequencer inheritance, MPC construction, register write, and
-  all four MPCC alpha masks.
-- **Phase 6.** Checked the target file against `HEAD`, inspected related
-  alpha commits, and ran `git apply --check --verbose`. Confirmed the
-  working file matched `HEAD` and the candidate applied cleanly.
-- **Phase 7.** Read the AMD Display Core and AMDGPU `MAINTAINERS`
-  entries, the display Kconfig and resource Makefile, and the latest 20
-  path-limited subsystem commits.
-- **Phase 8.** Applied the patch to a temporary copy and compiled the
-  original and patched local helpers with stub device objects. Tested
-  every 16-bit input on IPs `4.2.1`, `4.2.0`, `6.0.0`, and `3.1.4`. All
-  comparisons passed. This was a helper-level test. I did not run a
-  kernel build, KUnit suite, or physical display test.
-- **Phase 9.** Checked the local stable rules and mainline ancestry. A
-  final batch of read-only checks initially hit a sandbox temporary-
-  space error and completed on retry. The verdict relies on the local
-  code, register semantics, and verified clean application.
+**Record:** [Obviously correct, minimal] [Regression risk is low: same
+mask the write path already applies]
+
+## Phase 3: Git history
+
+**Step 3.1:** `git blame` on lines 550–572: the `BUG_ON` comes from
+`5056b75fedc01` (“drm/amdgpu: Add gmc v12_1 gmc callbacks”, author date
+2025-02-24, committer date 2025-12-08, Hawking Zhang). `git merge-base
+--is-ancestor` confirms that commit is in HEAD. The snoop-bit line next
+to it is `b8c27208b2876` (Mukul Joshi), also in this tree.
+
+**Record:** [5056b75fedc01] [present in 7.3.6; bug arrived with GFX 12.1
+GMC callbacks]
+
+**Step 3.2:** No `Fixes:` tag. The introducing commit is the one above,
+and it is in this tree.
+
+**Record:** [No Fixes: tag] [introducer 5056b75fedc01 is in this tree]
+[no intermediate replacement of this BUG_ON]
+
+**Step 3.3:** Recent history of `gmc_v12_1.c` is GFX 12.1 enablement and
+bugfix commits (TLB flush, MTYPE, ECC, snoop bit). Nothing in `git log
+--grep='PDE address' -- drivers/gpu/drm/amd/amdgpu/gmc_v12_1.c` changes
+this check. The 52-bit mask landed in `2ea989885941` (“drm/amdgpu: Use
+asic specific pte_addr_mask”, 2026-06-03), which is an ancestor of HEAD.
+
+**Record:** [Mask prerequisite 2ea989885941 is already in this tree]
+[this patch is standalone]
+
+**Step 3.4:** Mukul Joshi has a run of GFX 12.1 GMC/PDE commits in this
+file, including `b8c27208b2876` (“Always set snoop bit in PDE on GFX
+12.1”). Philip Yang reviewed; Alex Deucher applied it.
+
+**Record:** [Author already maintains this GFX 12.1 PDE path] [related
+PDE work is already in-tree; this commit is not]
+
+**Step 3.5:** The diff uses `adev->gmc.pte_addr_mask`,
+`AMDGPU_PTE_VALID`, and `dev_err`. All exist. `pte_addr_mask` for GC
+12.1.0 is `0x000FFFFFFFFFF000ULL` at `gmc_v12_0.c:856` and is stored at
+line 916 before any page-table build.
+
+**Record:** [Depends only on code already in 7.3.6] [applies standalone]
+
+## Phase 4: Mailing list
+
+**Step 4.1:** The commit is not in this tree, so there is no local SHA
+for `b4 dig`. Mail-archive has the submission: “[PATCH 09/13]
+drm/amdgpu: Drop BUG_ON in PDE address verification for GFX 12.1”, Alex
+Deucher, 21 Aug 2026, from Mukul Joshi. The diff matches this review
+(same pre/post index `0d89cae582a8a..e8e35d1b22765`). It was merged via
+the amd-drm-next-7.4-2026-09-10 pull. Later November 2026 GFX 12.1
+patches (“set the A+A VF SYSTEM bit”) insert code above this exact
+`pte_addr_mask` check, so upstream kept the check as written.
+
+**Record:** [mail-archive patch 09/13, 2026-08-21; pulled in drm-
+next-7.4] [single submitted revision visible] [Reviewed-by already on
+the patch; no NAK in the search hits] [no stable nomination found]
+
+**Step 4.2:** `b4 dig -w` could not be run (no local SHA). The patch
+carries Philip Yang’s Reviewed-by and Alex Deucher’s Signed-off-by, and
+it went through the amd-gfx drm-next pull.
+
+**Record:** [Maintainer applied it; Philip Yang reviewed it. Full
+original Cc list not retrieved]
+
+**Step 4.3:** No `Reported-by:` or bugzilla/syzbot link. The bug is
+described by the author as a wrong mask on a path that `BUG_ON`s.
+
+**Record:** [No external bug tracker. Failure mode is a kernel BUG on a
+legal PDE address]
+
+**Step 4.4:** Numbered 09/13, but the hunk only replaces this `BUG_ON`
+and the preimage matches 7.3.6 exactly. Later A+A SYSTEM-bit patches are
+additional behavior and are not required for this fix.
+
+**Record:** [Standalone relative to this tree] [later patches build on
+it; they are not prerequisites]
+
+**Step 4.5:** No stable-list discussion found. The drm-next-7.4 pull is
+the only later mention.
+
+**Record:** [No stable-list debate found]
+
+## Phase 5: Code semantic analysis
+
+**Step 5.1:** Modified function: `gmc_v12_1_get_vm_pde`. Wired through
+`gmc_v12_1_gmc_funcs.get_vm_pde` and `amdgpu_gmc_get_vm_pde()`.
+
+**Record:** [gmc_v12_1_get_vm_pde]
+
+**Step 5.2:** Callers:
+- `amdgpu_vm_pte_update_flags()` in `amdgpu_vm_pt.c` for every level
+  other than `AMDGPU_VM_PTB` (page-directory updates)
+- `amdgpu_vm_pt_clear()` in the same file for non-PTB clears
+- `amdgpu_gmc_get_pde_for_bo()` → `amdgpu_gmc_pd_addr()`
+
+`amdgpu_vm_pte_update_flags()` is called from `amdgpu_vm_ptes_update()`,
+which `amdgpu_vm_update_range()` uses. That is the normal VM map/update
+path (`amdgpu_vm_bo_update()` and callers). It runs in process context
+for GPU virtual-memory updates, not in hardirq.
+
+**Record:** [VM map, clear, and PD-address paths. Reachable from
+ordinary GPU buffer mapping]
+
+**Step 5.3:** Callees in the touched block: `dev_err` on the new failure
+path. The function otherwise adjusts the VRAM address and sets
+`AMDGPU_PTE_SNOOPED` / `AMDGPU_PDE_BFS_GFX12`.
+
+**Record:** [dev_err; flag and address update only]
+
+**Step 5.4:** Userspace with the DRM/KFD node maps a buffer →
+`amdgpu_vm_update_range` → `amdgpu_vm_ptes_update` →
+`amdgpu_vm_pte_update_flags` → `gmc_v12_1_get_vm_pde`. On GC 12.1.0 that
+is the standard page-directory update. A PDE whose physical address has
+bits 51:48 set (allowed by the 52-bit DMA mask and `pte_addr_mask`) hits
+`BUG_ON` and panics the machine.
+
+**Record:** [Userspace GPU mapping reaches this on GFX 12.1] [yes,
+reachable from userspace that can use the GPU]
+
+**Step 5.5:** `gmc_v12_0_get_vm_pde` and older GMC versions still have
+the 48-bit `BUG_ON`. Those ASICs set a 48-bit (or smaller)
+`pte_addr_mask`. This commit only changes the GFX 12.1 helper, which is
+the one whose mask is already 52-bit. Leaving the others alone matches
+the per-ASIC masks.
+
+**Record:** [Same BUG_ON remains on older GMC, where the 48-bit mask
+matches the hardware]
+
+## Phase 6: Local tree
+
+**Step 6.1:** `git describe HEAD` is `v7.3.6`. Makefile is `VERSION 7 /
+PATCHLEVEL 3 / SUBLEVEL 6`. `gmc_v12_1.c` exists and line 556 is still
+`BUG_ON(*addr & 0xFFFF00000000003FULL)`. GC 12.1.0 support, including
+the 52-bit mask in `gmc_v12_0_sw_init()`, is in this tree.
+
+**Record:** [Buggy BUG_ON is in 7.3.6 at gmc_v12_1.c:556] [introduced
+with GMC 12.1 callbacks, which this tree contains]
+
+**Step 6.2:** The preimage matches the patch context (same adjustment,
+same `BUG_ON`, same snoop bit afterward). It should apply cleanly.
+
+**Record:** [Clean apply]
+
+**Step 6.3:** No “Invalid PDE address” string and no other replacement
+of this `BUG_ON` in this file.
+
+**Record:** [No existing fix for this bug in 7.3.6]
+
+## Phase 7: Subsystem
+
+**Step 7.1:** DRM amdgpu GMC (GPU memory controller / GPU VM). Driver-
+specific, but a panic during VM updates takes down the whole machine.
+Not staging.
+
+**Record:** [drivers/gpu/drm/amd/amdgpu] [IMPORTANT for GFX 12.1
+systems; peripheral relative to all kernels]
+
+**Step 7.2:** `gmc_v12_1.c` is actively changing in this tree (TLB,
+MTYPE, ECC, fault addresses). The bug has been present since the helper
+was added.
+
+**Record:** [Active GFX 12.1 development; this particular check was
+never updated after the 52-bit mask was added]
+
+## Phase 8: Impact and risk
+
+**Step 8.1:** Only GC 12.1.0 (`IP_VERSION(12, 1, 0)`), because only that
+IP installs `gmc_v12_1_gmc_funcs` and the 52-bit mask. Everyone else is
+unaffected.
+
+**Record:** [Driver-specific: GFX 12.1 GPUs]
+
+**Step 8.2:** Trigger is a PDE update whose address has bits set outside
+47:6. Bits 51:48 are legal for this ASIC (`dma_addr_bits = 52`,
+`pte_addr_mask` bits 51:12). That happens on the normal VM update path,
+including system-memory page tables under the 52-bit DMA mask and VRAM
+MC addresses whose FB offset uses those bits (`MMHUB 4.2` `FB_OFFSET` is
+28 bits shifted by 24, so it can occupy bits 51:24). A process that can
+submit GPU work can hit it. It is not a rare error-recovery path.
+
+**Record:** [Normal GPU VM page-directory updates on GFX 12.1 when the
+PDE PA uses bits 51:48, or any out-of-range PDE] [reachable by a GPU
+user]
+
+**Step 8.3:** `BUG_ON` is a kernel panic. The replacement is a GPU page
+fault plus one `dev_err`.
+
+**Record:** [Kernel panic] [CRITICAL]
+
+**Step 8.4:** Benefit is high on the hardware this tree already
+supports: stops a panic and lets 52-bit PDEs work the way
+`pte_addr_mask` already says they should. Risk is low: six lines, one
+function, mask already initialized for this IP, same mask the PTE writer
+uses.
+
+**Record:** [Benefit high for GFX 12.1] [Risk low] [Favor backport]
+
+## Phase 9: Synthesis
+
+**Step 9.1:** For: real kernel panic on a userspace-reachable GPU VM
+path; mask contradicts the 52-bit programming already in this tree; fix
+is tiny, reviewed, applied by the maintainer, and still the upstream
+check; preimage matches 7.3.6; prerequisite mask commit is already here.
+
+Against: only GFX 12.1; no `Fixes:` or syzbot report (expected, not a
+reason to reject); patch was numbered 09/13, but the hunk does not need
+the rest of that series.
+
+Unresolved: full lore reply thread and original Cc list (`b4 dig` needs
+a SHA this tree does not have). Mail-archive shows the patch and the
+drm-next-7.4 pull, and no NAK. That gap does not weaken the code-level
+evidence.
+
+**Step 9.2:**
+1. Obviously correct and tested? **PASS** — matches `pte_addr_mask`,
+   reviewed by Philip Yang, applied by Alex Deucher.
+2. Fixes a real bug that affects users? **PASS** — legal 52-bit PDE
+   addresses panic on GFX 12.1 VM updates.
+3. Important? **PASS** — kernel BUG / panic (CRITICAL).
+4. Small and contained? **PASS** — one function, about six lines.
+5. No new features or APIs? **PASS** — failure-mode and mask correction
+   only.
+6. Applies to this tree? **PASS** — buggy code and the 52-bit mask are
+   both in 7.3.6; context matches.
+
+**Step 9.3:** Not a device-ID, quirk, DT, build, or documentation
+exception. It qualifies as a normal crash fix.
+
+**Step 9.4:** Backport it to this 7.3.6 tree. GFX 12.1 support and the
+52-bit PDE mask are already here; the check that still panics is the
+piece that was left behind.
+
+Verification:
+- [Phase 1] Parsed subject and body from the review request. Tags: Mukul
+  Joshi SOB, Philip Yang Reviewed-by, Alex Deucher SOB. No
+  Fixes/Reported-by/Cc stable.
+- [Phase 2] Diff is the `BUG_ON(*addr & 0xFFFF00000000003FULL)` in
+  `gmc_v12_1_get_vm_pde` replaced by `*addr & ~adev->gmc.pte_addr_mask`,
+  then `*addr = 0` and `*flags &= ~AMDGPU_PTE_VALID`.
+- [Phase 2] Local `gmc_v12_0.c:845-857` and `:916`: GC 12.1.0 sets
+  `pte_addr_mask = 0x000FFFFFFFFFF000ULL` and `dma_addr_bits = 52`
+  before `gmc_v12_0_gart_init()`.
+- [Phase 2] `amdgpu_gmc_set_pte_pde()` already writes `addr &
+  pte_addr_mask`. `AMDGPU_GPU_PAGE_SIZE` is 4096. `AMDGPU_PTE_VALID` is
+  bit 0.
+- [Phase 3] `git blame` line 556: `5056b75fedc01`. `git merge-base --is-
+  ancestor` of that commit and of `2ea989885941` both succeed. `git log
+  --grep='PDE address' -- gmc_v12_1.c` is empty.
+- [Phase 4] `b4 dig` not run: commit is not in this tree and no SHA was
+  available. Mail-archive has PATCH 09/13 (2026-08-21) with the same
+  diff index. drm-next-7.4 pull (2026-09-10) lists the subject. Later
+  A+A patches keep this check. No NAK found. Full reply thread
+  UNVERIFIED.
+- [Phase 5] Call chain: `amdgpu_vm_update_range` →
+  `amdgpu_vm_ptes_update` → `amdgpu_vm_pte_update_flags` (level != PTB)
+  → `amdgpu_gmc_get_vm_pde` → `gmc_v12_1_get_vm_pde`. Also
+  `amdgpu_vm_pt_clear` and `amdgpu_gmc_get_pde_for_bo`.
+- [Phase 6] `git describe HEAD` = `v7.3.6`. Makefile `7.3.6`. BUG_ON
+  still at `gmc_v12_1.c:556`. Function pointer installed only for
+  `IP_VERSION(12, 1, 0)` in `gmc_v12_0_early_init()`.
+- [Phase 8] Failure mode verified in source: `BUG_ON` on the VM PDE
+  update path. Severity CRITICAL. How often bits 51:48 are set on
+  shipping VBIOS is not measured here; the driver already contracts for
+  52-bit PAs, and that is what the panic rejects.
 
 **YES**
 
- drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_plane.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/gpu/drm/amd/amdgpu/gmc_v12_1.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_plane.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_plane.c
-index a2b8f70336160..1d80b3a78690f 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_plane.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_plane.c
-@@ -127,6 +127,7 @@ void amdgpu_dm_plane_fill_blending_from_plane_state(const struct drm_plane_state
- 		 * 16-bit, so scale it down to the width the hardware expects.
- 		 */
- 		if (amdgpu_ip_version(adev, DCE_HWIP, 0) == IP_VERSION(4, 2, 0)
-+		    || amdgpu_ip_version(adev, DCE_HWIP, 0) == IP_VERSION(4, 2, 1)
- 		    || amdgpu_ip_version(adev, DCE_HWIP, 0) == IP_VERSION(6, 0, 0))
- 			*global_alpha_value = plane_state->alpha >> 4;
- 		else
+diff --git a/drivers/gpu/drm/amd/amdgpu/gmc_v12_1.c b/drivers/gpu/drm/amd/amdgpu/gmc_v12_1.c
+index d1c279104d7eb..4ce6a3b80aec6 100644
+--- a/drivers/gpu/drm/amd/amdgpu/gmc_v12_1.c
++++ b/drivers/gpu/drm/amd/amdgpu/gmc_v12_1.c
+@@ -575,7 +575,12 @@ static void gmc_v12_1_get_vm_pde(struct amdgpu_device *adev, int level,
+ 	if (!(*flags & AMDGPU_PDE_PTE_GFX12) && !(*flags & AMDGPU_PTE_SYSTEM))
+ 		*addr = adev->vm_manager.vram_base_offset + *addr -
+ 			adev->gmc.vram_start;
+-	BUG_ON(*addr & 0xFFFF00000000003FULL);
++
++	if (*addr & ~adev->gmc.pte_addr_mask) {
++		dev_err(adev->dev, "Invalid PDE address: %llx\n", *addr);
++		*addr = 0;
++		*flags &= ~AMDGPU_PTE_VALID;
++	}
+ 
+ 	*flags |= AMDGPU_PTE_SNOOPED;
+ 
 -- 
 2.53.0
 
