@@ -2,42 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5916606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F06A2606A333
 	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 06:49:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=aeqXAumh
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=UW6pSpjZ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 651B510E97D;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5C5C710E907;
 	Mon, 21 Dec 2026 06:49:48 +0000 (UTC)
-Received: from BN8PR05CU002.outbound.protection.outlook.com
- (mail-eastus2azon11011013.outbound.protection.outlook.com [52.101.57.13])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B7B3610E914
- for <amd-gfx@lists.freedesktop.org>; Mon, 21 Dec 2026 06:49:37 +0000 (UTC)
+Received: from CY3PR05CU001.outbound.protection.outlook.com
+ (mail-westcentralusazon11013008.outbound.protection.outlook.com
+ [40.93.201.8])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5A5BA10E969
+ for <amd-gfx@lists.freedesktop.org>; Mon, 21 Dec 2026 06:49:39 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=nY2S7o7DrtVFd33++XY6kVBwZydL2WmIQc3TW7FpbCZKlohim16S6NXCyr/ReM8vu2TDzTbOO6WMlS2SaRWRpU/0h8eF+S3bZUnI4lBKi9IoiaeMdU9+PfLFOcY5fhk9YsiwkYR2ZY2AD+EigU3mXFnkLRYtd11/sVFhUg/71zaN2hTkI9RhWjQlpBLx2cM/CEIBmVE6OpSrB6OqJ64l/FbMi3iSrOw+o4in27zdR2fTnwYN2HvLSLvYmIJHeIDK55wMnf8OoTvi2unSDDq5AV2ayzcLJ+hJ3a/dJYy1IP2guqmewqxtF1KqNfpj7CoSNAWQHs08b0G5e6Ffz3OMkQ==
+ b=chgMj/gn9cITYSj7p8WlUGzJtLDkEtEXGWwfSmfWgtG1+/OryCihb3twYoovStXqHNgk8WpMpFJx3XBNI5fPGz8X+LJX0RK1CMRslYLF7PeDCJ17baJAbZNKN1vitJ+dgLJMQQfxTCm0QDt2jpgYEgim6lLwpw0xKiAbpPuh04UJ+uR0zZ6JJokb9Ll/qLdv77t/gt6AsOKO1vUI0CdY9HHIvB34Z2sIuhCWFTJiIhWg7oUtFRlWzHMNsOm1F5WEQ6WlbvBaHMRBDojqqO23MHd4jK4aFQ/VX4mf/r5UaVFL/7C7dtzC8jl9Czg86OyvZN1iGkbYe9sHzf0YKfK8GA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=OEqDwhQathq7GPm/6Bcqp0DtIMWdxgsZfP2XrK/8IO0=;
- b=YDTbl+jUWHIy5166Cj2ugsD/RD+7wwasJnMNQgAKcy7aJ4WeY6dro8v29CavOOJeN8oGLB44w2k5XbFXEPOLToclGghINPGWeJJzaFpqKCvmdLwUecccP/s5qBFb9xyo2KjcaPnOAOKQjJ4XW585dyMu+Rn93IhbUyBuypMn6exlZ4zx+s1kAkx/ce1Z19y1swTclgEGmEIgVYUK5jkGelzLlUEcJuMjeiCFQlOwtMNxViObg5h7vcUCMIFOcEp7ffOMJk3fQCY1fWYVXF/aqdW1APIEcGt5beoHmU8V47Rjv1zB2gG3y0No0KOTi79syR2M0UmNtaNg5hlrYl4TZQ==
+ bh=rtkhhvxCPsH+srwr5vbsRRY0HG/hSwz0JMncqq6pkIc=;
+ b=EFl1muzP+KVp5WNm5/FYBuIBu/TFrrMKpMGztAjiiKjpBxMvgaTrJ4yHzY3NC8sV6Cngk7NR7PenqExvZkSyOsF8Uz/bMxkiC6i/K5xFjAB0Kujom1c0fvNpsrshwF33pvlopjQTVnKtuy3VTtOdhFcdWvY682/5Dmx/JbSbG1u6GlxGgleAoG/MqObA8qM31nhXDX85QbxNi5t5HLJUpmH/eOBAjioQibqCN4o8pY1KpiCY7/+PwVRFunZUj9OXfMN7aTgBQIcJfppNZfrJG1qPJUQW03+5s0bL11No5AJSWBzVVXJ5quiFA5T9f8Q5WOV1pMZ3yvUilRxISZzkoQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=OEqDwhQathq7GPm/6Bcqp0DtIMWdxgsZfP2XrK/8IO0=;
- b=aeqXAumhpmzVNB7JtK2rogs2J/DVTXIvb2T9nGXUQ8i+cULdsg5NTb/eOlOQZuXlu3ldGA68TyOFP8RBRMlqRYM033O9IK1HSatTn78AUAewurHeZVTAvlnIWX/HsmCEizW7gHC29XYt7p8vWosQhAuN/jSOtlY0pOjIcndK8bI=
-Received: from DM6PR03CA0081.namprd03.prod.outlook.com (2603:10b6:5:333::14)
- by MN0PR12MB5763.namprd12.prod.outlook.com (2603:10b6:208:376::8) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Mon, 21 Dec
- 2026 06:49:33 +0000
-Received: from DS2PEPF00007105.namprd05.prod.outlook.com
- (2603:10b6:5:333:cafe::11) by DM6PR03CA0081.outlook.office365.com
- (2603:10b6:5:333::14) with Microsoft SMTP Server (version=TLS1_3,
+ bh=rtkhhvxCPsH+srwr5vbsRRY0HG/hSwz0JMncqq6pkIc=;
+ b=UW6pSpjZ+Nf9R5/qkcbqZx9P48RECcXklNt6j+NsmYu58ryxD9CtLw79g/xT/4QzufeaewweyB7vtsPAJvLNvLhaWy4pWszcEECiQrRgG83AKbka1p0jaR6vx8gLoQcV8p6i9QUMz6N2CaLjJoF8OUxLpDlUgGLjuSy7KiriVLg=
+Received: from DM6PR10CA0018.namprd10.prod.outlook.com (2603:10b6:5:60::47) by
+ SJ5PPFDF5E260D0.namprd12.prod.outlook.com (2603:10b6:a0f:fc02::9a6)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
+ 2026 06:49:36 +0000
+Received: from DS2PEPF0000710A.namprd05.prod.outlook.com
+ (2603:10b6:5:60:cafe::9a) by DM6PR10CA0018.outlook.office365.com
+ (2603:10b6:5:60::47) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Mon,
- 21 Dec 2026 06:49:33 +0000
+ 21 Dec 2026 06:49:35 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com;
  dkim=none (message not signed)
@@ -46,21 +47,20 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
  client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
 Received: from satlexmb09.amd.com (165.204.84.17) by
- DS2PEPF00007105.mail.protection.outlook.com (10.167.23.68) with Microsoft
+ DS2PEPF0000710A.mail.protection.outlook.com (10.167.23.73) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Mon, 21 Dec 2026 06:49:33 +0000
+ 15.21.731.6 via Frontend Transport; Mon, 21 Dec 2026 06:49:35 +0000
 Received: from amd-03.amd.com (10.180.168.240) by satlexmb09.amd.com
  (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 21 Dec
- 2026 00:49:31 -0600
+ 2026 00:49:33 -0600
 From: YiPeng Chai <YiPeng.Chai@amd.com>
 To: <amd-gfx@lists.freedesktop.org>
 CC: <Hawking.Zhang@amd.com>, <Tao.Zhou1@amd.com>, <Candice.Li@amd.com>,
  <Stanley.Yang@amd.com>, <Jinzhou.Su@amd.com>, Xiang Liu <xiang.liu@amd.com>
-Subject: [PATCH 22/30] drm/amd/ras: Report BERT processor context from the
- bank CTL register
-Date: Mon, 21 Dec 2026 14:47:54 +0800
-Message-ID: <20261221064803.1501415-22-YiPeng.Chai@amd.com>
+Subject: [PATCH 23/30] drm/amd/ras: Set CPER notify type by severity
+Date: Mon, 21 Dec 2026 14:47:55 +0800
+Message-ID: <20261221064803.1501415-23-YiPeng.Chai@amd.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261221064803.1501415-1-YiPeng.Chai@amd.com>
 References: <20261221064803.1501415-1-YiPeng.Chai@amd.com>
@@ -72,29 +72,29 @@ X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb09.amd.com
  (10.181.42.218)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS2PEPF00007105:EE_|MN0PR12MB5763:EE_
-X-MS-Office365-Filtering-Correlation-Id: cc6159c9-72e6-43a4-b130-08df5f2e922b
+X-MS-TrafficTypeDiagnostic: DS2PEPF0000710A:EE_|SJ5PPFDF5E260D0:EE_
+X-MS-Office365-Filtering-Correlation-Id: 2b3e54ae-f087-4843-b32f-08df5f2e9383
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|36860700016|82310400026|23010399003|1800799024|376014|56012099006|11063799006|6133799003|18002099003|22082099003|261028144727099003|261026121527099003|261026135527099003|261026140227099003|261022113327099003|261022105027099003|261022075727099003|261021121427099003|261021123027099003|261021130227099003|261021135927099003|261021133027099003|261102123227099003|261022115727099003|261009223027099003|261026130827099003|10067099003;
-X-Microsoft-Antispam-Message-Info: BcSrcwgqD1tHgnn1glYZZD43Vkor7Ju4j0W6TstDvRWBNED+SwdaeXnJPn1hxu0Oa+1Cky4vSN0O9mmKK9aBWtfjVZL9T8b3NlyzhG7xC+UBOs9+p40w2tGxQSwWk0cUiJzE32+LA6YV2/ukNvCnd73pogpQZ2ehTBOk/9iTCDp+J8SJrpMPiCMZZri1fMj/+CjJe7rNG90QU6+ZulLTGVCtBQExUjcQA+/gIB8Vp1f+aili0efc9nrXdbN821BPPp3uxY7F71Y7vCgybBO6Bpi8kkLthBy8C5Ax7ZQ+97ycx32NtwoDM2Cb22eTU1+LvSg3dejIfvkNoiU7X3dKDDB3cig2ljm6G5+KqEYnjXQkf04Jl81qoP7nojpJrwXKBd9tmqjS0JmG78Juqxcrxx/F4qRAlDSnv4vPwKdiCN871DZjZRtkOgej1VOrLWM95oDDoR8H0A9SW7SRHxUpH3tNji8YS7yPkmfiJwZlsj9/urPQO4a8+jlP1uTMv2iPWYxktaYH06Av99jHQ8ZmGNNwyTrw/YR6eR89Zwhw0xAVRVzwujy1ISNw6orHiRpe11Dk9iQC6TBukA/vDWR16HTtZstcZTfaZoiEb1lvrW0hZuDgIFOZA8rN8nyd+Zy9OfahzM61Sby8PvOjQc8c/d5qcdbgaqikBS/+YBdNsxx1/urWm37MYEMHiTjv9x0Q2epOyJEYPjkx75ael7Njuw==
+ ARA:13230040|23010399003|36860700016|1800799024|376014|82310400026|18002099003|22082099003|10067099003|261009223027099003|261102123227099003|261021123027099003|261021121427099003|56012099006|11063799006;
+X-Microsoft-Antispam-Message-Info: Y3K0BZIozdJbWcENoq1MZYffQbxJOokCZ7i1hiRYK81SOpK1cxUhK3qstrU+aC7kmwtjAJBM0WOU5p+KzacmQGuaoDvM8OOTckh/St1C61ih2+0Ri6A6QfgrvcAlJpmsQXRm30nR1DzDEITQikIRDvxChaMC9n9Fo/kdmJsmK9pfHwRSD2tpGDVqU8xgkogXVIB449ESroWpqdmp/asCJ/2HXKDIs/+k3bFubmffW0toZPKI0NiCbBgohWm+HOEmhY8VzTNZBkKGGW86hqwQ6DML7assmAjH3NurJQuQFh6U6zy+P7n78c/Jdl+Z98OqofF4oTBSk5gL0Nj8hnnDjAjIA0Elza+VUgEc3dvXGPA504wsqdfM/T5HllUfGiWXy7Ayov7/NuseC5Ksiek35Ytbj++DLhyAm7bBav80BnmJmm0gdvqZuSnhoFhbQLVHTvevSBteZuC38/v/5LcJy0HTk2CAglfkZWefxgRJd1DHceUsE/wPpoYSpYO7ppojOBiNK6UrgQ9VMItGjM2dMccqFIe9uT3ucL4FaJW/eSRmeFGzSzZHW2UiHhB2aI/TSUP3Nwtc5+BXIZhyapRsbmpFV978UrDOLNaacKhImkHa/gkzJheDm3fcWZl9EV3rQI/nVf7zgbkG2oW4p7R72u8YKvCFYs5Jz+8MS4z2JHFpDF5yZargRdcQyNbWO0QI+QwuuBzmSJZ1GxBe/9hApg==
 X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:satlexmb09.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(36860700016)(82310400026)(23010399003)(1800799024)(376014)(56012099006)(11063799006)(6133799003)(18002099003)(22082099003)(261028144727099003)(261026121527099003)(261026135527099003)(261026140227099003)(261022113327099003)(261022105027099003)(261022075727099003)(261021121427099003)(261021123027099003)(261021130227099003)(261021135927099003)(261021133027099003)(261102123227099003)(261022115727099003)(261009223027099003)(261026130827099003)(10067099003);
+ SFS:(13230040)(23010399003)(36860700016)(1800799024)(376014)(82310400026)(18002099003)(22082099003)(10067099003)(261009223027099003)(261102123227099003)(261021123027099003)(261021121427099003)(56012099006)(11063799006);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: klMbiIv/nFa1AIKJW3f1s8qbH9W/jJ1naNxhq3liEI48C/dKU2XwtLyo1RpR+L7OL4Yv5sneIb0INLR6KxlW9gIdDfmUzP3s/UtJjZ6g5HElhgmFxcGc27WP275z6QQJmGmDveqLEHOjd2P64DLkI9HHtZq8mKUBXBXcuim9wqTpS69q0xw0EqXR44/CiZj9awUzncs74vxXTX7mL3CoPzi9uWwFeIrD5LiGTb8FbVoXokWaE8639lmfPUVlWUhFZ9dq2zD3pYqjz/BP2W6wjfq0nPWI1NV78d9ybyGVBmEXuEwObYz04rLYEI960oySRx4uqtuPWzxgaizGPFKV5p386sBdP+HHMCEzZqJQdPMjmYGG0vopm5c2xmxEf87W1pSu0BXsAr3/lGs0M6S8wXjt+CrCfxMe34UOVKnOsEOISszU+M2juN7PqHjX+eoC
+X-MS-Exchange-AntiSpam-MessageData-0: Kqgc2CwJcmtCmDELEYN2xkVnVLRKlCLklsD3OKwGFuxNgUvftPM8jWmnDYtEfaM8Mwtd9Cd/gyUy6DTC4bnK60JBpdK77zP8CWA65AxgUOGaQbNcEBF3zh7fAHCqPA62vE2iULFzeixqXJA2y80jO/KKbbHO0UnJNmlQhuwxQhrzQMs0GCyrFoLFdICtkneJxVhpKCx2Nyy4s0y7kWtPdZIqsY3+E7neRO0kOBOU5vnIhTlwQTICA1l7LGceDYnHdOWoZLDGOdHHU0BVr/GAbq7K9lug5aBPB/vNRJJbPk+k+g4ZZceUrCXpEwSzDFWn6Z9l6JG7lSM3xF11vvlQhJUFxN2ojf+Qx/Bes0N90SqsWWdJYrcvrhS5qQOyhaWQAQ07+pZUo8L/WYW2y/nS9J1DUrQoNppwPBSNNqjawJsKdYgzd4nGYmfWp2XYCE0b
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 06:49:33.4600 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: cc6159c9-72e6-43a4-b130-08df5f2e922b
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 06:49:35.6991 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2b3e54ae-f087-4843-b32f-08df5f2e9383
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
  Helo=[satlexmb09.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: DS2PEPF00007105.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthSource: DS2PEPF0000710A.namprd05.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN0PR12MB5763
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ5PPFDF5E260D0
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -114,102 +114,40 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Xiang Liu <xiang.liu@amd.com>
 
-BERT processor contexts start at the SMCA STATUS MSR. Shift them so the
-CPER context starts at the bank CTL MSR and covers the full register
-dump, matching runtime CPU CPERs.
+Use CMC for corrected CPU CPERs and MCE for fatal boot error records,
+so the notify type matches how the error was signalled.
 
 Signed-off-by: Xiang Liu <xiang.liu@amd.com>
 Reviewed-by: Hawking Zhang <Hawking.Zhang@amd.com>
 ---
- drivers/gpu/drm/amd/ras/core/log_ring.h |  2 +-
- drivers/gpu/drm/amd/ras/core/ras_cper.c | 38 +++++++++++++++++++------
- 2 files changed, 30 insertions(+), 10 deletions(-)
+ drivers/gpu/drm/amd/ras/core/ras_cper.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/ras/core/log_ring.h b/drivers/gpu/drm/amd/ras/core/log_ring.h
-index 190786c238d1..9dca61bd8afc 100644
---- a/drivers/gpu/drm/amd/ras/core/log_ring.h
-+++ b/drivers/gpu/drm/amd/ras/core/log_ring.h
-@@ -77,7 +77,7 @@ struct ras_boot_err_ctx {
- 	u8 fru_text[20];
- 	u8 cpuid[48];
- 	union {
--		u64 regs[CPER_OAM_MAX_COUNT];
-+		u64 regs[RAS_CPER_ACA_REG_COUNT];
- 		u8 raw_data[RAS_CPER_BOOT_RAW_DATA_SIZE];
- 	};
- };
 diff --git a/drivers/gpu/drm/amd/ras/core/ras_cper.c b/drivers/gpu/drm/amd/ras/core/ras_cper.c
-index 3bfb1a3dabaf..fa86d160ac1d 100644
+index fa86d160ac1d..42a8d054484e 100644
 --- a/drivers/gpu/drm/amd/ras/core/ras_cper.c
 +++ b/drivers/gpu/drm/amd/ras/core/ras_cper.c
-@@ -239,6 +239,23 @@ static int fill_section_processor(struct cper_section_processor *processor,
- 	return 0;
+@@ -82,7 +82,8 @@ static void fill_section_hdr(struct ras_core_context *ras_core,
+ 	/* pmfw version should be part of creator_id according to CPER spec */
+ 	snprintf(hdr->creator_id, 16, "%s", CPER_CREATOR_ID__AMDGPU);
+ 
+-	hdr->notify_type = notify_type;
++	hdr->notify_type = log->event == RAS_LOG_EVENT_BOOT &&
++		sev == RAS_CPER_SEV_FATAL_UE ? CPER_NOTIFY__MCE : notify_type;
  }
  
-+static bool cper_boot_status_first(const struct ras_boot_err_ctx *ctx)
-+{
-+	return ctx->reg_ctx_type == CPER_CTX_TYPE__CRASH &&
-+		ctx->reg_arr_size >= sizeof(u64) &&
-+		ctx->msr_addr >= CPER_SMCA_MC0_STATUS_MSR &&
-+		!((ctx->msr_addr - CPER_SMCA_MC0_STATUS_MSR) % CPER_SMCA_BANK_STRIDE);
-+}
-+
-+static u16 cper_boot_reg_arr_size(const struct ras_boot_err_ctx *ctx)
-+{
-+	if (cper_boot_status_first(ctx))
-+		return sizeof_field(struct cper_processor_context, reg_dump);
-+
-+	return min_t(u16, ctx->reg_arr_size,
-+		     sizeof_field(struct cper_processor_context, reg_dump));
-+}
-+
- static int fill_section_boot_processor(struct cper_section_processor *processor,
- 		struct ras_log_info *log)
- {
-@@ -257,12 +274,18 @@ static int fill_section_boot_processor(struct cper_section_processor *processor,
- 	processor->processor.apic_id = ctx->apic_id;
- 	fill_processor_error_info(&processor->error_info, status);
- 	processor->context.reg_ctx_type = ctx->reg_ctx_type;
--	processor->context.reg_arr_size = ctx->reg_arr_size;
-+	processor->context.reg_arr_size = cper_boot_reg_arr_size(ctx);
- 	processor->context.msr_addr = ctx->msr_addr;
- 	processor->context.mm_reg_addr = ctx->mm_reg_addr;
--	memcpy(processor->context.reg_dump, ctx->regs,
--		min_t(size_t, ctx->reg_arr_size,
--		      sizeof(processor->context.reg_dump)));
-+	if (cper_boot_status_first(ctx)) {
-+		processor->context.msr_addr--;
-+		memcpy(&processor->context.reg_dump[1], ctx->regs,
-+		       min_t(size_t, ctx->reg_arr_size,
-+			     sizeof(processor->context.reg_dump) - sizeof(u64)));
-+	} else {
-+		memcpy(processor->context.reg_dump, ctx->regs,
-+		       processor->context.reg_arr_size);
-+	}
+ static int fill_section_descriptor(struct ras_core_context *ras_core,
+@@ -472,7 +473,9 @@ static int cper_generate_runtime_processor_records(struct ras_core_context *ras_
+ 		else
+ 			sev = RAS_CPER_SEV_NON_FATAL_UE;
  
- 	return 0;
- }
-@@ -389,8 +412,7 @@ static int cper_generate_boot_processor_records(struct ras_core_context *ras_cor
- 	for (i = 0; i < nr_batch_logs; i++) {
- 		const struct ras_boot_err_ctx *ctx = &batch_logs[i].body.boot_err_ctx;
- 		struct ras_cper_processor_record record = { 0 };
--		u16 data_size = min_t(u16, ctx->reg_arr_size,
--					 sizeof(record.processor.context.reg_dump));
-+		u16 data_size = cper_boot_reg_arr_size(ctx);
- 		u32 section_size = offsetof(struct cper_section_processor,
- 					    context.reg_dump) + data_size;
- 		u32 record_size = RAS_HDR_LEN + RAS_SEC_DESC_LEN + section_size;
-@@ -522,9 +544,7 @@ static int cper_generate_processor_records(struct ras_core_context *ras_core,
- 		    !cper_is_processor_record(&batch_logs[i]))
- 			return -EINVAL;
- 
--		data_size = min_t(u16, ctx->reg_arr_size,
--				  sizeof(struct cper_processor_context) -
--				  offsetof(struct cper_processor_context, reg_dump));
-+		data_size = cper_boot_reg_arr_size(ctx);
- 		size = RAS_HDR_LEN + RAS_SEC_DESC_LEN +
- 			offsetof(struct cper_section_processor, context.reg_dump) +
- 			data_size;
+-		fill_section_hdr(ras_core, &record.hdr, CPER_NOTIFY__MCE, sev,
++		fill_section_hdr(ras_core, &record.hdr,
++				sev == RAS_CPER_SEV_NON_FATAL_CE ?
++				CPER_NOTIFY__CMC : CPER_NOTIFY__MCE, sev,
+ 				 &batch_logs[i]);
+ 		record.hdr.valid_bits.platform_id = dev_info.smbios_uuid_valid;
+ 		memset(record.hdr.platform_id, 0, sizeof(record.hdr.platform_id));
 -- 
 2.43.0
 
