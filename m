@@ -2,54 +2,52 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D91D8606EB2C
-	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:15:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EFD2606F9D1
+	for <amd-gfx@archiver.kernel.org>; Mon, 21 Dec 2026 17:15:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EV7sZdZa
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EsTHZqBs
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7016610F7FB;
-	Mon, 21 Dec 2026 17:15:18 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E6DB010F7F5;
- Mon, 21 Dec 2026 17:15:11 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 76A7E10F7FA;
+	Mon, 21 Dec 2026 17:15:23 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 44F4010F7FA;
+ Mon, 21 Dec 2026 17:15:16 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id AFE434009F;
- Mon, 21 Dec 2026 17:15:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C7B91F000D9;
- Mon, 21 Dec 2026 17:15:09 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 9E44C621FE;
+ Mon, 21 Dec 2026 17:15:15 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D31AF1F008B5;
+ Mon, 21 Dec 2026 17:15:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797873311;
- bh=hMA+/Hza4WyJCrk9Pikc5jr0y+258ZeARoDdnNsMCmw=;
+ s=k20260515; t=1797873315;
+ bh=02BV7BveRlYsPtrZW4iaEDxyqsODX46bp49SDk1sN3I=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=EV7sZdZa148MxLYgFiJ30tKuj8cbFLwVd98rdZt0FXOUipAffwg/toye2Soj+TGUL
- NwkWmBcJVYvzclyVryQimQolbVRDvNabH1E3+jfv2aUZ3qGEMPV1SFCcmp9UFaqYnI
- PDWrmVfuZ1R6Tsj3g/Va8KfPGInR4GiSYhlEx6iwcCaWm4Thxx4VtXiT5yDTupzB7X
- rji3NysL5+3uPPhljNPjFRBu06De/Ka4MRBpJlYB5prOCyQdyK8bZbHhqUJTsB8U28
- aEJGD0Dsg9PsL6YGaCX0STd20rUSpBRUfaHXLFtiBtIWr5nD2j8mnY608TNYrtycxZ
- wpJ2jEjy5AwkA==
+ b=EsTHZqBsmvX/ebsB173uXn7gIE8nn+xFo8Q+yb4ejDrraLYT3546p9YaaISjD/l7c
+ wyzNN35ZEdBXtM+7dLZ1tEnnvOsFBIZg9cFJw8/po5kQf4hJLQPJ2dTyIrdRY7wFPC
+ 5kbWMsafV2JJYiLIodbZCNaCYOxZZkm5WYKXuU4OptRmVU9EyzaRByoBKFMLruuf2l
+ cW6UwjP/xtzOMoMdo5ZKCgys274KUSPF9/uAA0nhJUYgMrfVmeTPBRhFwC0gs6qLo9
+ +MWmeG0/PYjggTxcksLdQpwKQZ8mUnhyCbZpsJcXKiMcNC/B1ulN22JyePwdBdmKsK
+ scHATB84fmNQA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Vitaly Prosyak <vitaly.prosyak@amd.com>, Prike Liang <prike.liang@amd.com>,
- Sunil Khatri <sunil.khatri@amd.com>,
- =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+Cc: Perry Yuan <perry.yuan@amd.com>, Philip Yang <philip.yang@amd.com>,
  Alex Deucher <alexander.deucher@amd.com>, Sasha Levin <sashal@kernel.org>,
- Xinhui.Pan@amd.com, airlied@gmail.com, daniel@ffwll.ch,
- amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amdgpu: reserve root PD fence slots for userq
- eviction-fence rearm
-Date: Mon, 21 Dec 2026 11:49:37 -0500
-Message-ID: <20261221171316.1184659-62-sashal@kernel.org>
+ Felix.Kuehling@amd.com, christian.koenig@amd.com, Xinhui.Pan@amd.com,
+ airlied@gmail.com, daniel@ffwll.ch, amd-gfx@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.6] drm/amdkfd: don't gate userptr cleanup on the
+ owning mm
+Date: Mon, 21 Dec 2026 11:49:39 -0500
+Message-ID: <20261221171316.1184659-64-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -64,376 +62,430 @@ Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Vitaly Prosyak <vitaly.prosyak@amd.com>
+From: Perry Yuan <perry.yuan@amd.com>
 
-[ Upstream commit a2a27745350c7f2d142b3248e12fd3ba182f8766 ]
+[ Upstream commit 679574a7529f4b6497a2bd3d941cf58b013873ab ]
 
-Root cause:
-- In userq restore/rearm, root PD was locked with amdgpu_vm_lock_pd(vm, &exec, 1).
-- Later in the same drm_exec context, amdgpu_evf_mgr_rearm() attaches
-  BOOKKEEP eviction fences to all locked BOs.
-- In this flow, root PD validation/update can also consume move-fence slots,
-  so reserving only +1 at PD lock time is not sufficient under stress.
+amdgpu_ttm_tt_get_usermm() returns gtt->usertask->mm. By the time KFD
+frees its BOs from kfd_process_wq_release(), the process has long since
+run exit_mm() and that pointer is NULL, so the cleanup below is simply
+skipped on process teardown. mem->user_pages then leaks along with the
+page references it still holds, or mem->range on HMM builds.
 
-Fix:
-- Reserve caller-side slots at the actual source by switching to:
-  amdgpu_vm_lock_pd(vm, &exec, TTM_NUM_MOVE_FENCES + 1)
+Check the USERPTR alloc flag instead. It is set when the BO is created
+and stays valid no matter what the process does.
 
-This keeps reservation policy in callers, consistent with Christian Konig
-feedback and with amdgpu_gem_object_open() where callers reserve
-TTM_NUM_MOVE_FENCES + 1 before attaching eviction fences.
-
-Credit:
-- Christian Konig: confirmed fence-slot reservation belongs to callers and
-  asked to investigate why +1 was still not enough.
-- Prike Liang: clarified the initial variant was workaround-only and
-  developed that initial version independently.
-
-Cc: Prike Liang <prike.liang@amd.com>
-Cc: Sunil Khatri <sunil.khatri@amd.com>
-Cc: Christian König <christian.koenig@amd.com>
-Cc: Alex Deucher <alexander.deucher@amd.com>
-Signed-off-by: Vitaly Prosyak <vitaly.prosyak@amd.com>
-Reviewed-by: Christian König <christian.koenig@amd.com>
+Signed-off-by: Perry Yuan <perry.yuan@amd.com>
+Reviewed-by: Philip Yang <philip.yang@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `a2a27745350c` to the checked-out `v7.3.6` tree.** During
-AMDGPU user-queue restore, the root page-directory buffer requests **3
-fence slots**. The patch raises that request to **11**: the two slots
-the local VM helper already reserves, eight for possible TTM move
-fences, and one for the replacement eviction fence. The patch applies
-cleanly, the patched object compiles, and a focused test verified the
-change from 3 to 11. [Local restore call](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c:1044) · [VM lock
-helper](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c:460) · [TTM fence
-limit](/home/sasha/linux-cve/include/drm/ttm/ttm_resource.h:56)
+The checked-out tree is v7.3.6, and it still skips KFD userptr teardown
+cleanup whenever the owner’s `mm` is already gone. That cleanup is what
+releases an in-flight HMM range, so the one-line flag check should be
+backported here.
 
-The hardware-test evidence has an important limit. A restore-worker
-crash persisted during subsequent investigation, and the author verified
-that a separate DRM execution-context fix stopped that reproducer.
-`v7.3.6` contains that fix. It prevents rearm from visiting an object
-that was prelocked during a retry but never explicitly prepared. The
-root PD is explicitly prepared on every retry, and its move-fence
-allowance is still missing. That independently verified deficit is the
-reason to backport this commit. [Hardware test
-report](https://lore.kernel.org/amd-
-gfx/0b8f0025-0a76-47fd-b4e4-bcab26f70366@amd.com/) · [Local DRM retry
-handling](/home/sasha/linux-cve/drivers/gpu/drm/drm_exec.c:127)
+## PHASE 1: COMMIT MESSAGE FORENSICS
 
-### Phase 1 — Commit message
+**Step 1.1:** Subject is `drm/amdkfd: don't gate userptr cleanup on the
+owning mm`. Subsystem is amdgpu KFD GPUVM. The verb is “don’t gate”:
+stop deciding userptr teardown from the owner mm.
 
-| Step | Record: |
-|---|---|
-| 1.1 | Subsystem `drm/amdgpu`, verb `reserve`. The stated intent is to
-budget root-PD fence slots before validating buffers and rearming a user
-queue. |
-| 1.2 | `Cc:` Prike Liang `<prike.liang@amd.com>`, Sunil Khatri
-`<sunil.khatri@amd.com>`, Christian König `<christian.koenig@amd.com>`,
-Alex Deucher `<alexander.deucher@amd.com>`. `Signed-off-by:` Vitaly
-Prosyak `<vitaly.prosyak@amd.com>`. `Reviewed-by:` Christian König
-`<christian.koenig@amd.com>`. `Signed-off-by:` Alex Deucher
-`<alexander.deucher@amd.com>`. The commit has no `Fixes:`, `Reported-
-by:`, `Tested-by:`, `Acked-by:`, `Link:`, or stable nomination. |
-| 1.3 | The author describes validation consuming move-fence slots
-before rearm attaches a `BOOKKEEP` fence. The message identifies stress
-as the condition and gives no affected release, crash trace, or test
-result for this patch alone. |
-| 1.4 | This is an explicit resource-accounting fix. The subject names
-the missing reservation and the body identifies both consumers.
-[Original submission](https://lore.kernel.org/amd-
-gfx/20260910004701.94511-2-vitaly.prosyak@amd.com/) |
+**Record:** [drm/amdkfd] [don’t gate] [run userptr/HMM cleanup from the
+USERPTR alloc flag instead of the owner mm]
 
-### Phase 2 — Diff
+**Step 1.2:** Tags in the commit message: `Signed-off-by: Perry Yuan
+<perry.yuan@amd.com>`, `Reviewed-by: Philip Yang <philip.yang@amd.com>`,
+`Signed-off-by: Alex Deucher <alexander.deucher@amd.com>`. No `Fixes:`,
+`Reported-by:`, `Tested-by:`, `Link:`, or `Cc: stable`. Absence of those
+tags is expected for this review. The original posting already carried
+Philip Yang’s `Reviewed-by`; Alex Deucher’s sign-off is the maintainer
+apply.
 
-| Step | Record: |
-|---|---|
-| 2.1 | One file, `drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c`,
-**+5/−1**. One hunk in `amdgpu_userq_vm_validate_and_restore_queue()`.
-Four added lines are a comment. |
-| 2.2 | On the normal restore path, the caller changes the extra-slot
-argument from `1` to `TTM_NUM_MOVE_FENCES + 1`. The local helper adds
-two in both cases. Lock ordering, contention retry, validation, rearm,
-and error handling follow the same paths. |
-| 2.3 | **Fence-capacity accounting.** `dma_resv_reserve_fences()`
-guarantees room relative to the current fence count. Successive requests
-do not accumulate as separate credits. TTM can add move fences to the
-reservation, and rearm subsequently needs room to append its eviction
-fence if it cannot replace an existing entry. [TTM move-fence
-loop](/home/sasha/linux-cve/drivers/gpu/drm/ttm/ttm_bo.c:916) ·
-[Reservation implementation](/home/sasha/linux-cve/drivers/dma-buf/dma-
-resv.c:183) |
-| 2.4 | The change requests the missing capacity while the root PD is
-being prepared. The added cost is a potentially larger fence-list
-allocation. Allocation failure already propagates through the existing
-error path. [DRM object preparation](/home/sasha/linux-
-cve/drivers/gpu/drm/drm_exec.c:299) |
+**Record:** [SOB Perry Yuan, Reviewed-by Philip Yang, SOB Alex Deucher.
+No syzbot, no bugzilla link.]
 
-### Phase 3 — Git history
+**Step 1.3:** `amdgpu_ttm_tt_get_usermm()` returns `gtt->usertask->mm`.
+`kfd_process_wq_release()` frees leftover BOs only after `exit_mm()` has
+cleared that pointer, so the cleanup block is skipped. The message says
+`mem->user_pages` and its page references leak, or `mem->range` on HMM
+builds. This tree has no `mem->user_pages` field; the HMM half is the
+one that matches the code.
 
-| Step | Record: |
-|---|---|
-| 3.1 | Blame identifies `39203f5e6dcf`, first present in `v6.18`, as
-changing the root-PD argument from `2` to `1`. The current rearm
-arrangement arrived with `2cd7284ba54b` in `v7.1`, when the attach
-helper lost its own reservation. Multiple AMDGPU clear/move entities
-arrived with `897ee11ec020` in `v7.2`. All three are ancestors of local
-`HEAD`. This dates the relevant changes without attributing the full
-failure to the oldest line. |
-| 3.2 | The candidate has no `Fixes:` target. Inspection of
-`2cd7284ba54b` and its parent confirmed that the earlier attach helper
-explicitly reserved a slot before adding the eviction fence. |
-| 3.3 | `113fa3ca614a` corrected the allowance for individually locked
-BOs. `50b24a20be8c` corrected another BO-validation path. Later local
-changes `32d0771ef4ca` and `2664f497d5e3` changed which individual BOs
-restore validates. The root-PD request remains `1` in this checkout. |
-| 3.4 | Vitaly Prosyak is a recurring AMDGPU contributor. His nearby
-change `5e6b21bce9d9` addressed the write-pointer BO. Local
-`MAINTAINERS` lists Christian König and Alex Deucher for AMDGPU.
-[Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:22684) |
-| 3.5 | The candidate was patch 2/2. Patch 1 changes
-`mes_userq_create_wptr_mapping()` in another file and is present locally
-as `6caf097214b8`. Patch 2 uses interfaces and a constant already
-available here. It applies independently. |
+**Record:** [Bug: teardown free skips userptr cleanup because `task->mm`
+is NULL. Symptom: leaked HMM range. Root cause: lifetime of
+`usertask->mm` is shorter than the BO.]
 
-### Phase 4 — Mailing-list evidence
+**Step 1.4:** Not disguised. The subject and body describe a missed free
+on process teardown.
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the exact patch ID. `b4 dig -a` found one
-revision of the original two-patch series. Liang asked whether `drm-
-next` already covered the root PD. König permitted his review tag if the
-allowance was still missing. The local helper and caller resolve that
-question for this checkout. [Original
-discussion](https://lore.kernel.org/amd-
-gfx/902566f0-3c06-4b5d-925d-4957955f9cf6@amd.com/) |
-| 4.2 | `b4 dig -w` confirmed the `amd-gfx` list, Prosyak, Liang,
-Khatri, König, and Deucher were included. König reviewed this change.
-Liang’s explicit review tag in that thread was for patch 1. |
-| 4.3 | Follow-up testing documented a kernel `BUG` in
-`dma_resv_add_fence()` from `amdgpu_userq_restore_worker`. Prosyak later
-reported that the same crash stopped reproducing with the DRM prelock
-fix `26401a4999f1`. The evidence establishes a real worker crash. It
-does not identify the root PD as the failing object in that trace or
-establish an affected-user count. [Test report and
-trace](https://lore.kernel.org/amd-
-gfx/0b8f0025-0a76-47fd-b4e4-bcab26f70366@amd.com/) |
-| 4.4 | Prosyak proposed reverting the caller reservations and reserving
-during rearm. König objected that allocation there could invalidate the
-newly created eviction fence and endorsed reserving when locking the
-BOs. A later VM accounting review independently identified
-`TTM_NUM_MOVE_FENCES` as necessary for PD/PT validation after eviction.
-[Revert discussion](https://lore.kernel.org/amd-gfx/aac33cbc-e01e-43cf-
-ae9e-15550155c754@amd.com/) · [Subsequent restore
-investigation](https://lore.kernel.org/amd-
-gfx/20260923234646.101279-1-vitaly.prosyak@amd.com/) · [VM accounting
-review](https://lore.kernel.org/amd-
-gfx/f62a5a28-44e8-4f21-9045-6f3d1406a8e8@amd.com/) |
-| 4.5 | The stable-archive search found the WPTR companion. The exact
-root-PD subject returned no match. I found no stable-specific nomination
-or objection for the candidate. Archive search coverage is unverified. |
+**Record:** [Direct bug fix, not a hidden cleanup.]
 
-### Phase 5 — Code semantics
+## PHASE 2: DIFF ANALYSIS
 
-| Step | Record: |
-|---|---|
-| 5.1 | The only modified function is
-`amdgpu_userq_vm_validate_and_restore_queue()`. |
-| 5.2 | Its sole direct caller is `amdgpu_userq_restore_worker()`, which
-checks that the current eviction fence is signaled. The manager
-registers it as delayed work. [Worker](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c:1228) |
-| 5.3 | The restore function prepares the root PD, validates VM buffers
-through `ttm_bo_validate()`, updates page tables, calls
-`amdgpu_evf_mgr_rearm()`, and restores queues. Rearm iterates explicitly
-locked objects. Its attach helper validates the BO and adds the
-unsignaled eviction fence with `DMA_RESV_USAGE_BOOKKEEP`. Child page-
-table BOs can share the root reservation. [Rearm and
-attachment](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/amdgpu_eviction_fence.c:99) · [Page-table
-reservation sharing](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_pt.c:477) |
-| 5.4 | The ordinary user-queue creation path can schedule the restore
-worker through `amdgpu_userq_ensure_ev_fence()`. The eviction suspend
-worker can also schedule it. The user-queue ioctl permits render-node
-clients on supported hardware. [Queue creation](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c:752) · [Work
-scheduling](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/amdgpu_eviction_fence.c:94) · [Ioctl
-registration](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c:3097) |
-| 5.5 | The same local restore function already requests
-`TTM_NUM_MOVE_FENCES + 1` for individual BOs and write-pointer BOs.
-`amdgpu_gem_object_open()` uses that allowance for the GEM BO that
-receives an eviction fence. [Local restore callers](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c:1049) · [GEM
-precedent](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c:252) |
+**Step 2.1:** One file,
+`drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c`, one condition in
+`amdgpu_amdkfd_gpuvm_free_memory_of_gpu()`. The posted diff is 1 line
+changed. Scope is a single-function surgical fix. The same `if` body is
+already in this tree at lines 1986–1990.
 
-### Phase 6 — Local applicability
+**Record:** [1 file, +1/−1, function
+`amdgpu_amdkfd_gpuvm_free_memory_of_gpu`, surgical]
 
-| Step | Record: |
-|---|---|
-| 6.1 | `HEAD` is `1a0388846138`, tagged exactly `v7.3.6`. The version
-fields agree. The checkout contains the affected call, the two-slot
-helper, the eight-entry TTM move-fence loop, and the later eviction-
-fence attachment. |
-| 6.2 | `git apply --check --index` succeeded with a two-line offset.
-The supplied wider context also passed. A temporary copy of the patched
-local source compiled into an x86-64 object. No backport adjustment is
-needed. |
-| 6.3 | The individual-BO, WPTR, and DRM prelock fixes are present. None
-increases the reservation on the explicitly locked root PD. The later
-proposal to account for TTM moves in the common VM helper is also absent
-from the local helper. |
+**Step 2.2:** Before: cleanup runs only when
+`amdgpu_ttm_tt_get_usermm(mem->bo->tbo.ttm)` is non-NULL. That helper
+returns `gtt->usertask->mm` after a NULL check on `usertask`
+(`amdgpu_ttm.c`). After: cleanup runs when `mem->alloc_flags &
+KFD_IOC_ALLOC_MEM_FLAGS_USERPTR`. The body is unchanged:
+`amdgpu_hmm_unregister()`, `amdgpu_hmm_range_free(mem->range)`,
+`mem->range = NULL`. This is the free path, including process teardown.
 
-### Phase 7 — Subsystem context
+**Record:** [before: skip cleanup when owner mm is NULL → after: key off
+the alloc flag, which is set at create and never cleared]
 
-| Step | Record: |
-|---|---|
-| 7.1 | **IMPORTANT.** This is AMDGPU user-queue and GPU virtual-memory
-management. Its scope is systems using the driver’s user-queue support.
-|
-| 7.2 | The subsystem is active. The local 20-commit AMDGPU history
-includes queue, reset, memory-management, and hardware fixes. Recent
-changes to this file include restore-time validation of moved BOs. |
+**Step 2.3:** Resource-leak fix, with a wrong lifetime check.
+`(*mem)->alloc_flags = flags` is stored only at allocation.
+`KFD_IOC_ALLOC_MEM_FLAGS_USERPTR` is what causes `init_user_pages()` to
+register the HMM interval notifier. `mem->range` is not kept for the
+whole BO life: `init_user_pages()` frees its local range, and the
+restore worker publishes `mem->range` only between
+`update_invalid_user_pages()` and `confirm_valid_user_pages_locked()`,
+including the `-EAGAIN` and failed-validate exits that reschedule the
+worker. `amdgpu_hmm_range_free()` drops that object and its `hmm_pfns`
+array. `hmm_range_fault()` in this tree does not take page pins, so this
+is not a pinned-page leak. `amdgpu_gem_object_free()` already calls
+`amdgpu_hmm_unregister()`, so the interval-notifier `mmgrab` is released
+even when this `if` is skipped. The leak this `if` uniquely causes is
+`mem->range` when it is still non-NULL: `amdgpu_amdkfd_release_notify()`
+then `kfree`s `kgd_mem` without freeing `range`.
 
-### Phase 8 — Impact and risk
+**Record:** [Memory leak of an in-flight `amdgpu_hmm_range` plus its pfn
+array. Notifier `mmgrab` is already balanced in GEM free. No
+`user_pages` pin list in this tree.]
 
-| Step | Record: |
-|---|---|
-| 8.1 | Affected users are applications using AMDGPU user queues on
-devices that expose the relevant queue operations. The driver checks
-support before accepting the ioctl. [Support check](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c:883) |
-| 8.2 | The shortage matters when validation or migration consumes fence
-capacity during restore and another fence needs a new entry. Ordinary-
-priority render clients can reach the path. The frequency and an
-unprivileged user’s ability to trigger this particular shortage on
-demand are unverified. |
-| 8.3 | **CRITICAL if exhausted.** If no existing fence is replaceable,
-the local append path executes `BUG_ON(num_fences >= max_fences)`. A
-worker oops is documented. A root-PD-specific panic on this exact
-checkout is unverified. [Capacity assertion](/home/sasha/linux-
-cve/drivers/dma-buf/dma-resv.c:319) |
-| 8.4 | **High benefit for the affected path, low regression risk.** The
-change covers a known consumer of the root reservation before a fatal
-capacity check. Its cost is bounded to a larger reservation request on
-queue restore, with the same allocation-error handling. |
+**Step 2.4:** The new predicate matches the only path that registers the
+notifier. `amdgpu_hmm_range_free(NULL)` returns immediately. Unregister
+is idempotent (`notifier.mm` is cleared). Free takes
+`process_info->lock` and removes the BO from the restore list before
+dropping the lock and freeing the range, and the restore worker holds
+that same lock across `update_invalid_user_pages()`, so it cannot be
+using `mem->range` at the same time. No new API, no lock-order change.
 
-### Phase 9 — Synthesis
+**Record:** [Obviously correct, one line, low regression risk. Applies
+to the code already in this file.]
 
-**9.1 Record:** The local accounting deficit, maintainer review,
-matching BO reservations elsewhere, and clean application favor
-backporting. The principal limitation is the absence of an isolated GPU
-test attributing a crash and its disappearance to this root-PD change.
-The reported worker crash also had a separately tested cause. Neither
-crash frequency nor the number of affected users is established.
+## PHASE 3: GIT HISTORY
 
-**9.2 Record:**
+**Step 3.1:** `git blame` puts the `get_usermm()` check at
+`f95f51a4c3357e` (`drm/amdgpu: Add notifier lock for KFD userptrs`,
+Felix Kuehling, committed 2022-12-14). `amdgpu_ttm_tt_get_usermm()` has
+returned `gtt->usertask->mm` since `0919195f2b0d74` (2018). `exit_mm()`
+sets `current->mm = NULL` before `mmput()`.
 
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | **PASS for the accounting change** |
-Source inspection, a patched-object build, and a focused before/after
-test verified the requested capacity and error forwarding. Hardware
-effectiveness in isolation remains unverified. |
-| Fixes a real bug affecting users | **PASS** | A userspace-reachable
-restore path omits the move-fence allowance on a reservation used by
-both validation and rearm. |
-| Important issue | **PASS** | Exhausting the fence list on append
-triggers a kernel `BUG`. |
-| Small and contained | **PASS** | One argument change and four comment
-lines in one function. |
-| No new feature or API | **PASS** | Only the count passed to an
-existing internal helper changes. |
-| Applies to this tree | **PASS** | Both applicability checks and the
-patched-object compile succeeded. |
+**Record:** [Buggy check introduced by `f95f51a4c3357e` (2022). Present
+in this tree: `git merge-base --is-ancestor` exit status 0.]
 
-**9.3 Record:** No exception category applies. This qualifies as a
-driver correctness fix under the ordinary stable rules.
+**Step 3.2:** No `Fixes:` tag. Nothing to look up.
 
-**9.4 Record:** The local tree has a demonstrably undersized root-PD
-reservation. Adding the missing move-fence allowance is justified
-independently of the separately fixed crash reported during testing.
+**Record:** [No Fixes tag.]
 
-### Verification
+**Step 3.3:** Recent history of this file is other KFD leak and lifetime
+fixes (`drm_gem` import ref, validate-list double delete, userptr ref
+leak). None of them replace this condition. The patch is standalone, not
+“patch X/Y”.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked the repository root, `HEAD`, exact tag, and Makefile.
-Located the upstream commit by path-limited subject search and verified
-its complete message and trailers with `git show`. The checkout-specific
-project-memory directory had no memory index. |
-| 2 | Compared the supplied blob IDs, upstream diff, function context,
-and `--numstat`. Read `amdgpu_vm_lock_pd()`, `drm_exec_prepare_obj()`,
-TTM allocation and move handling, and DMA reservation and append
-semantics. |
-| 3 | Ran line-limited blame, path-limited file and author histories,
-inspected the introducing diffs and parents, and checked ancestry
-against release boundaries and `HEAD`. A secondary SHA quoted in the
-later VM discussion, `ddc3c87584e2`, could not be resolved locally and
-was excluded from the decision. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. The default-context patch
-ID matched `c5dea04c6562`. Read the original thread, September follow-
-ups, October DRM fix and test reply, and November VM review. Direct lore
-web fetches failed or returned HTTP 403. `b4` retrieved the messages.
-The stable-list query found the companion and returned the archive’s no-
-match response for the candidate. |
-| 5 | Semcode was unavailable. Source searches and direct reads verified
-callers, worker registration, ioctl permissions, validation and rearm
-callees, reservation sharing, and sibling patterns. Retried an initially
-malformed caller search successfully. |
-| 6 | Checked the local file and related fixes, ran the indexed and
-wider-context apply checks, and built the patched translation unit in
-`/tmp`. Disassembly confirmed the call passes `9` as its extra-slot
-argument. A focused userspace test using the actual call expression and
-VM helper with a stubbed DRM preparation function observed totals of `3`
-and `11` and verified success and allocation-error forwarding. The
-reviewed source files remained unmodified. |
-| 7 | Read the AMDGPU `MAINTAINERS`, Kconfig and Makefile entries, and
-the 20 most recent path-limited AMDGPU commits in the checkout. |
-| 8 | Checked render-client permission handling, priority checks, the
-signaled-fence condition, TTM’s eight-entry loop, fence replacement, the
-final `BUG_ON`, and the published worker trace. The checkout’s `.config`
-disables AMDGPU and the environment has no `/dev/dri`. No local GPU
-runtime test was performed. |
-| 9 | Compared the results with the checkout’s [stable kernel
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:10). The recommendation rests on the local capacity
-calculation, verified callers and consumers, and applicability. |
+**Record:** [Standalone. No prerequisite series in this tree.]
+
+**Step 3.4:** Perry Yuan has other small amdgpu leak fixes in this tree.
+Philip Yang has a long series of commits on this file, including
+`drm/amdkfd: Fix kfd process ref leaking when userptr unmapping`. Alex
+Deucher is the amdgpu maintainer who applied it.
+
+**Record:** [Author is an amdgpu fixer. Reviewer is a KFD userptr
+developer. Maintainer SOB.]
+
+**Step 3.5:** The patch uses only symbols already in this file:
+`alloc_flags`, `KFD_IOC_ALLOC_MEM_FLAGS_USERPTR`,
+`amdgpu_hmm_unregister`, `amdgpu_hmm_range_free`, `mem->range`. No
+dependent commit.
+
+**Record:** [Applies standalone.]
+
+## PHASE 4: MAILING LIST
+
+**Step 4.1:** The commit is not in this checkout, so `b4 dig -c <sha>`
+has no hash to resolve. Lore search returned HTTP 403. The original
+posting is on amd-gfx, 1 Sep 2026, one revision, same diff as the commit
+under review: https://www.mail-archive.com/amd-
+gfx@lists.freedesktop.org/msg150483.html. The fetched page shows no
+replies, NAKs, or stable nomination.
+
+**Record:** [Single-version posting, already Reviewed-by Philip Yang. No
+NAK visible. Stable nomination not in the fetched copy.]
+
+**Step 4.2:** `b4 dig -w` not run (no local sha). The message itself
+lists Philip Yang and Alex Deucher.
+
+**Record:** [KFD developer reviewed it; amdgpu maintainer applied it.]
+
+**Step 4.3:** No `Reported-by` or bug-tracker URL.
+
+**Record:** [No external bug report. Mechanism is from code inspection.]
+
+**Step 4.4:** The fetched posting is a one-patch change, not a series. A
+separate Feb 2026 proposal (`cleanup_userptr_resources()`) still gated
+cleanup on `amdgpu_ttm_tt_get_usermm()` and is not this fix; it is not
+in this tree.
+
+**Record:** [Standalone patch. Not part of the batch-userptr refactor.]
+
+**Step 4.5:** No stable-list discussion found. Lore was 403.
+
+**Record:** [No stable-list thread retrieved.]
+
+## PHASE 5: CODE SEMANTIC ANALYSIS
+
+**Step 5.1:** Only `amdgpu_amdkfd_gpuvm_free_memory_of_gpu()` changes.
+
+**Record:** [One function.]
+
+**Step 5.2:** Callers:
+
+- `kfd_ioctl_free_memory_of_gpu()` and the alloc error path in
+  `kfd_chardev.c` (process still alive)
+- `kfd_process_free_gpuvm()` / map helper (kernel BOs, not userptr)
+- `kfd_process_device_free_bos()` from `kfd_process_wq_release()`
+  (process teardown)
+
+`kfd_process_ref_release()` queues that work from the mmu-notifier
+`free_notifier`, which runs only after `exit_mmap()` / `exit_mm()`.
+
+**Record:** [Teardown caller is `kfd_process_wq_release` →
+`kfd_process_device_free_bos`. Explicit ioctl free still happens with a
+live mm.]
+
+**Step 5.3:** The block calls `amdgpu_hmm_unregister()`
+(`mmu_interval_notifier_remove()`, which `mmdrop`s the `mmgrab` taken at
+insert) and `amdgpu_hmm_range_free()` (`kvfree` of `hmm_pfns`,
+`amdgpu_bo_unref`, `kfree`). GEM destroy repeats the unregister.
+
+**Record:** [Range free is the cleanup that nothing else does.
+Unregister is also in `amdgpu_gem_object_free`.]
+
+**Step 5.4:** Userspace reaches this via the KFD free ioctl, and every
+leftover userptr BO reaches it from process exit. `do_exit()` calls
+`exit_mm()` before `exit_files()`. `exit_mm()` clears `current->mm`
+before `mmput()`. The workqueue runs later. `gtt->usertask` is
+`current->group_leader` from `amdgpu_ttm_tt_set_userptr()`. After the
+leader has run `exit_mm()`, `get_usermm()` is NULL even if the free is
+this late workqueue pass. Unprivileged users who can open KFD can
+allocate userptr and exit.
+
+**Record:** [Reachable from KFD process exit. The mm check is false on
+that path.]
+
+**Step 5.5:** Other `get_usermm()` uses in this file are map/validate
+paths that are not supposed to run after the mm is gone. The free path
+is the one that must run after it is gone.
+
+**Record:** [Same helper, different lifetime. Only the free-path use is
+wrong.]
+
+## PHASE 6: THIS TREE
+
+**Step 6.1:** `git describe HEAD` is `v7.3.6` (`VERSION = 7`,
+`PATCHLEVEL = 3`, `SUBLEVEL = 6`). The old check is still at
+`amdgpu_amdkfd_gpuvm.c:1986`. `kgd_mem.range` exists.
+`KFD_IOC_ALLOC_MEM_FLAGS_USERPTR` exists. The introducing commit is an
+ancestor of HEAD.
+
+**Record:** [Bug is in v7.3.6. Fix is not.]
+
+**Step 6.2:** The hunk context matches this file (reserve, then the
+cleanup comment, then `amdgpu_hmm_unregister` /
+`amdgpu_hmm_range_free`). Clean apply.
+
+**Record:** [Clean apply.]
+
+**Step 6.3:** No other commit in this file changes this condition. `git
+log -S` on the helper shows the 2022 introduction and unrelated later
+callers, not a replacement fix.
+
+**Record:** [No existing fix for this bug in this tree.]
+
+## PHASE 7: SUBSYSTEM
+
+**Step 7.1:** DRM amdgpu / amdkfd. GPU compute memory management.
+Important for ROCm/KFD users, not global kernel core.
+
+**Record:** [IMPORTANT, driver-specific.]
+
+**Step 7.2:** The file is actively fixed (several 2026 leak and lifetime
+patches). The buggy check itself has been stable since 2022.
+
+**Record:** [Active driver, long-lived bug.]
+
+## PHASE 8: IMPACT AND RISK
+
+**Step 8.1:** Users of AMD KFD userptr (ROCm/HIP process allocations).
+Config-dependent on amdgpu HMM userptr, which this tree builds with
+(`amdgpu_hmm_range_free` is the real function, not the empty stub).
+
+**Record:** [Driver-specific, KFD userptr users.]
+
+**Step 8.2:** Every free from `kfd_process_wq_release()` skips the
+block, because the leader’s `mm` is already NULL. `mem->range` is NULL
+in the steady state, so the skip is a no-op then. It is non-NULL while a
+userptr restore has faulted pages in and has not yet passed
+`confirm_valid_user_pages_locked()` (concurrent invalidation `-EAGAIN`,
+or validate failure). The worker retries every 1 ms
+(`AMDGPU_USERPTR_RESTORE_DELAY_MS`). Killing the process in that window,
+which is a normal job-cancel path, leaks the range. An unprivileged KFD
+client can do this.
+
+**Record:** [Trigger: process teardown while a userptr restore range is
+outstanding. Not every exit; every such exit leaks.]
+
+**Step 8.3:** Leaked object is `struct amdgpu_hmm_range` plus `hmm_pfns`
+(`unsigned long` per page). A 1 GiB userptr is about 2 MiB of pfn
+storage; larger mappings scale linearly. It is not a pinned-page leak
+and not an oops. The notifier pin on `mm_struct` is dropped later by GEM
+free.
+
+**Record:** [Failure: permanent kernel memory leak sized to the userptr.
+Severity HIGH for the leak, not CRITICAL (no crash or corruption).]
+
+**Step 8.4:** Benefit is real for KFD userptr workloads that exit or are
+killed during restore. Risk is one condition, same body, already
+serialized with the restore worker by `process_info->lock`.
+
+**Record:** [Benefit: stops a real teardown leak. Risk: very low. Favor
+backport.]
+
+## PHASE 9: SYNTHESIS
+
+**Step 9.1:** For: wrong condition on the standard teardown free path;
+verified `exit_mm()` clears `task->mm` before this work runs;
+`mem->range` is then leaked by `kfree(kgd_mem)`; fix is one line;
+reviewed by a KFD userptr developer and applied by the amdgpu
+maintainer; code and symbols exist here; clean apply. Against: no crash,
+no pinned-page leak in this tree (`mem->user_pages` does not exist;
+`hmm_range_fault` does not pin); leak only when a restore range is still
+published; notifier `mmgrab` is already released in
+`amdgpu_gem_object_free()`. Unresolved: full lore reply thread (403) and
+whether anyone nominated it for stable.
+
+**Step 9.2:**
+
+1. Obviously correct and tested? **PASS** — flag is set only for userptr
+   create; NULL range free is safe; reviewer sign-off. No separate
+   `Tested-by`.
+2. Fixes a real bug that affects users? **PASS** — teardown skips
+   `amdgpu_hmm_range_free()` whenever the owner mm is gone.
+3. Important? **PASS** — kernel memory leak proportional to the userptr,
+   on process kill/exit during restore. Not a crash.
+4. Small and contained? **PASS** — one condition, one function.
+5. No new features or APIs? **PASS**.
+6. Applies to this tree? **PASS** — v7.3.6 still has the old check and
+   the same body.
+
+**Step 9.3:** Not a device ID, quirk, DT, build, or docs fix.
+
+**Record:** [No exception category. It qualifies as a leak fix.]
+
+**Step 9.4:** Backport it to this tree. v7.3.6 contains the 2022 check
+and the HMM range object. Process-exit free runs only after `exit_mm()`
+has NULLed `usertask->mm`, so the cleanup that releases `mem->range`
+does not run. GEM destroy still unregisters the notifier; it does not
+free `mem->range`. The replacement test is the alloc flag set when the
+userptr BO is created.
+
+## Verification
+
+- [Phase 1] Parsed subject and tags from the commit message: Perry Yuan,
+  Reviewed-by Philip Yang, SOB Alex Deucher. No Fixes/Reported-by/Cc
+  stable.
+- [Phase 1] Body claims `get_usermm()` is `usertask->mm` and that
+  `kfd_process_wq_release()` runs after `exit_mm()`. Both checked in
+  tree.
+- [Phase 2] Diff is one condition in
+  `amdgpu_amdkfd_gpuvm_free_memory_of_gpu`. Local lines 1986–1990 still
+  call `amdgpu_ttm_tt_get_usermm()` around `amdgpu_hmm_unregister` /
+  `amdgpu_hmm_range_free`.
+- [Phase 2] `amdgpu_ttm_tt_get_usermm()` returns `gtt->usertask->mm`
+  (`amdgpu_ttm.c`). `usertask` is `current->group_leader` with a task
+  ref (`amdgpu_ttm_tt_set_userptr`).
+- [Phase 2] `exit_mm()` assigns `current->mm = NULL` before `mmput()`
+  (`kernel/exit.c`). `do_exit()` calls `exit_mm()` before
+  `exit_files()`.
+- [Phase 2] `kgd_mem` has `range` and `alloc_flags`, not `user_pages`
+  (`amdgpu_amdkfd.h`). `alloc_flags` is assigned only at create.
+- [Phase 2] `init_user_pages()` frees its local range and does not store
+  `mem->range`. `mem->range` is assigned only in
+  `update_invalid_user_pages()`, freed in
+  `confirm_valid_user_pages_locked()` or on get-pages failure.
+- [Phase 2] `amdgpu_hmm_range_free()` frees pfns and the struct; no
+  `put_page`. `mm/hmm.c` has no `pin_user_pages` / `get_page` in the
+  fault path.
+- [Phase 2] `amdgpu_gem_object_free()` always calls
+  `amdgpu_hmm_unregister()`. `mmu_interval_notifier_insert()` does
+  `mmgrab`; remove does `mmdrop`.
+- [Phase 2] `amdgpu_amdkfd_release_notify()` `kfree`s `bo->kfd_bo` with
+  no `range` free.
+- [Phase 2] Restore worker holds `process_info->lock` across the range
+  update; free deletes the BO from the list under that lock before
+  `range_free`.
+- [Phase 3] `git blame -L 1980,1995` → `f95f51a4c3357e` for the check.
+  `git merge-base --is-ancestor f95f51a4c3357e HEAD` succeeded.
+- [Phase 3] `git log -S 'amdgpu_ttm_tt_get_usermm(mem->bo->tbo.ttm)' --
+  drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c` shows introduction,
+  not a later replacement. `git log --oneline -25 -- <file>` shows no
+  equivalent fix.
+- [Phase 3] `git log --author='Perry Yuan'` and `--author='Philip Yang'`
+  on the amdgpu/KFD paths show both as active fix authors. No `Fixes:`
+  tag to follow.
+- [Phase 4] `b4 dig` not run: the patch is not in this checkout, so
+  there is no sha. Lore query returned 403. Mail-archive msg150483 is
+  the v1 posting (1 Sep 2026), same one-line diff, Reviewed-by Philip
+  Yang, no replies on that page.
+- [Phase 5] `git grep amdgpu_amdkfd_gpuvm_free_memory_of_gpu` callers:
+  ioctl and alloc-error paths in `kfd_chardev.c`, kernel-BO frees and
+  `kfd_process_device_free_bos()` in `kfd_process.c`. The last is called
+  from `kfd_process_wq_release()`, queued from the mmu-notifier free
+  path.
+- [Phase 6] `git describe HEAD` = `v7.3.6`. Makefile
+  `VERSION/PATCHLEVEL/SUBLEVEL` = 7.3.6. Old condition still present.
+- [Phase 8] Restore delay is 1 ms (`AMDGPU_USERPTR_RESTORE_DELAY_MS`).
+  Leak size is the pfn array, not pinned user pages.
+- UNVERIFIED: later lore replies or an explicit stable nomination (lore
+  fetch was 403; mail-archive page showed none). This did not decide the
+  verdict.
 
 **YES**
 
- drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
-index d4f5eaf78f418..05148a3756ac1 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
-@@ -1038,7 +1038,11 @@ amdgpu_userq_vm_validate_and_restore_queue(struct amdgpu_userq_mgr *uq_mgr)
- retry_lock:
- 	drm_exec_init(&exec, DRM_EXEC_IGNORE_DUPLICATES, 0);
- 	drm_exec_until_all_locked(&exec) {
--		ret = amdgpu_vm_lock_pd(vm, &exec, 1);
-+		/*
-+		 * Rearm adds one BOOKKEEP fence and validation may queue move fences
-+		 * on the root PD BO, so reserve caller-side slots accordingly.
-+		 */
-+		ret = amdgpu_vm_lock_pd(vm, &exec, TTM_NUM_MOVE_FENCES + 1);
- 		drm_exec_retry_on_contention(&exec);
- 		if (unlikely(ret))
- 			goto unlock_all;
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c
+index d5b676c6e711a..a6616447abc80 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c
+@@ -1983,7 +1983,7 @@ int amdgpu_amdkfd_gpuvm_free_memory_of_gpu(
+ 		return ret;
+ 
+ 	/* Cleanup user pages and MMU notifiers */
+-	if (amdgpu_ttm_tt_get_usermm(mem->bo->tbo.ttm)) {
++	if (mem->alloc_flags & KFD_IOC_ALLOC_MEM_FLAGS_USERPTR) {
+ 		amdgpu_hmm_unregister(mem->bo);
+ 		amdgpu_hmm_range_free(mem->range);
+ 		mem->range = NULL;
 -- 
 2.53.0
 
