@@ -2,44 +2,62 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57C63606A31A
-	for <amd-gfx@archiver.kernel.org>; Tue, 22 Dec 2026 18:58:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18CDA606A31A
+	for <amd-gfx@archiver.kernel.org>; Tue, 22 Dec 2026 18:59:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g2dM0QXS
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=LihCdwO3
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EE16810E3B6;
-	Tue, 22 Dec 2026 18:58:51 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id BDF5110E3B6
- for <amd-gfx@lists.freedesktop.org>; Tue, 22 Dec 2026 18:58:45 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id D079260CB8;
- Tue, 22 Dec 2026 18:58:44 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 729311F000D9;
- Tue, 22 Dec 2026 18:58:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797965924;
- bh=xbQXBEk50KW7DyVkvYGwa51MfGlMfXcVz6t68KRIdfs=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=g2dM0QXSZ9Bk/9i+0bxMMjn0k893mCeSpNYTuwzDOJMmADOeO4fL3aO9VptGaeuiQ
- SlqPV9AM2RsU2W1FxD9L+aLDjQnNna9CbBBVQ/gmFBd0h7nvnO5+5LHFRTcl2p/whn
- Jm7ay70jpnnCdntMTmd6VboiSl0USVgthJ0hTI2BmtcfEuFK1/SC9xp9JDvZ4Di5ZH
- 2/ONoOGMoVC3fCoIJuRn+wRlQg7BaxbwSqyhBxK1KFYYdW6OQkMsolJGVEJK+ROAmy
- ECp+8h0IrNhXVnUVpbX6Z/Or1w5I6aelhub1SX5UX7uuEF7UGVjEDxbFNt7Yout/C5
- sDsspGc6NCbtg==
-Message-ID: <sashiko-outbox-284860@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH] drm/amd/display: hide AMD source info from VSDB
- v1/v2 HDR eDP panels
-To: "Melissa Wen" <mwen@igalia.com>
-Cc: amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261222184323.2003157-1-mwen@igalia.com>
-References: <20261222184323.2003157-1-mwen@igalia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id A7ED010F019;
+	Tue, 22 Dec 2026 18:59:26 +0000 (UTC)
+Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0060610F019
+ for <amd-gfx@lists.freedesktop.org>; Tue, 22 Dec 2026 18:59:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com; 
+ s=20170329;
+ h=Content-Transfer-Encoding:Content-Type:Message-ID:Subject:Cc:To
+ :From:Date:MIME-Version:From:Reply-To;
+ bh=FY+/5HFtIRFpuFIZ4qOM3Mep7nL0fha9DRdCYaUHcmU=; t=1797965959; x=2113325959; 
+ b=LihCdwO34v3HObFUPjFX06f2qAxTx2vw8oFqimyJe0AmTLpuB9y1w+evtv82eyJI8/h23mAYmTZ
+ 99gu4WF9J0dI7MM01d+d1zYo19IDZiRvyN55HWwDw9DqaGfBzmcrhghoH3wmdxQv8bMYeqKGQOsEs
+ AKrN9eOh4B7WgYbySlkR9re0LpUICKW9tl0WzCJgnyag2wsU8eEe27VTwVrH5hoPadk6qq5OKnK3y
+ jmpgR/VVf8fNJOrdkwAk81rDi+Z5ldUonJXR36lck9amhDvXn/L94fOp4FS72nmmtKsjraseXg3ln
+ jaAgD0WvCmXe/tz/XyxhZkwrZ22xHUxMMzIA==;
+Received: from maestria.local.igalia.com ([192.168.10.14] helo=mail.igalia.com)
+ by fanzine2.igalia.com with esmtps 
+ (Cipher TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
+ (envelope-from <mwen@igalia.com>) id 1xg54r-00000009DoW-0o3t;
+ Tue, 22 Dec 2026 19:59:13 +0100
+Received: from webmail.service.igalia.com ([192.168.21.45])
+ by mail.igalia.com with esmtp (Exim) id 1xg54q-00000003qqa-1Tqo;
+ Tue, 22 Dec 2026 19:59:13 +0100
+Received: from [127.0.0.1] (helo=webmail.igalia.com)
+ by webmail.service.igalia.com with esmtp (Exim 4.98.2)
+ (envelope-from <mwen@igalia.com>) id 1xg54q-00000005wAT-0t7k;
+ Tue, 22 Dec 2026 19:59:12 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 18:58:44 +0000
+Date: Tue, 22 Dec 2026 17:59:12 -0100
+From: Melissa Wen <mwen@igalia.com>
+To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
+ Alex Hung <alex.hung@amd.com>, Rodrigo Siqueira <siqueira@igalia.com>, Alex
+ Deucher <alexander.deucher@amd.com>
+Cc: Daniel Wheeler <daniel.wheeler@amd.com>, Mario Limonciello
+ <superm1@kernel.org>, Michel Danzer <michel.daenzer@mailbox.org>, Simon Ser
+ <contact@emersion.fr>, Robert Mader <robert.mader@collabora.com>, Xaver Hugl
+ <xaver.hugl@kde.org>, kernel-dev@igalia.com, amd-gfx@lists.freedesktop.org
+Subject: Re: [RFC PATCH] drm/amd/display: hide AMD source info from VSDB v1/v2
+ HDR eDP panels
+In-Reply-To: <20261222184323.2003157-1-mwen@igalia.com>
+References: <20261222184323.2003157-1-mwen@igalia.com>
+Message-ID: <acd0143e4b81456a6d2437d979c4c87a@igalia.com>
+X-Sender: mwen@igalia.com
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Spam-Score: -48
+X-Spam-Bar: ----
+X-Rspamd-Score: -3.0
+X-Rspamd-Action: no action
+X-Rspamd-Bar: ---
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -49,155 +67,112 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] drm/amd/display: incomplete OLED check breaks non-OLED AMD AUX
-  backlight
-- [Medium] drm/amd/display: hide_source_id fails on fast boot and breaks
-  re-detect
-- [Medium] drm/amd/display: unlocked display_info read in
-  dm_helpers_dp_write_dpcd()
-- [Low] drm/amd/display: VSDB v1/v2 check misses v3 HDR eDP panels using
-  v1 packets
---
+On 22-12-2026 16:54, Melissa Wen wrote:
+> When an eDP panel detects an AMD source, the HDR settings within the
+> FreeSync infopacket take priority over the static HDR metadata. Commit
+> 81f923b06580 ("drm/amd/display: Signal PQ EOTF in FreeSync infopacket
+> for DP HDR") fixed gray-washed HDR on panels with AMD VSDB v3 and Replay
+> by setting the PQ bit in that packet. However, the v1 packet cannot
+> signal PQ, and known panels with AMD VSDB v2 don't advertise support
+> for the PQ bit. As a result, HDR looks gray-washed.
+> 
+> Clear the source OUI and device ID on these VSDB v1/v2 panels so that
+> they honor the static HDR metadata. Don't include OLED panels, as their
+> brightness may depend on AMD-specific DPCD registers.
+> 
+> This is a long-standing issue and has been reported on several devices.
+> 
+> Link: https://gitlab.freedesktop.org/drm/amd/-/work_items/3200
+> Link: https://gitlab.freedesktop.org/drm/amd/-/work_items/5496
+> Signed-off-by: Melissa Wen <mwen@igalia.com>
+> ---
+> 
+> Hi everyone,
+> 
+> I know many are already on holidays, but maybe someone is there and is
+> interested in discussing a solution to this problem that has been around
+> for almost 3 years. Basically, on eDP panels with VSDB v1 and v2, when
+> Linux users enable HDR, the result is gray-washed colors, and unlike v3,
+> looks like there is no way to signal PQ on these panels.
+> 
+> The only way I found to fix it is not telling the panel this is an AMD
+> soruce, so it relies on the HDR static metadata instead of the FreeSync
+> infopacket and the panel reads the signal correctly.
+> 
+> Reporters mentioned that HDR Windows with the same devices works, so I
+> wonder what is done on Windows: if this is something on the kernel side,
+> on compositor or both. I suspect that, on Windows, the AMD display
+> driver HDR-tone maps the content and signal Gamma 2.2 via FreeSync
+> infopacket. DC has code for this tone mapping build_freesync_hdr() but
+> it's never used by DM. Also I see TRANSFER_FUNC_GAMMA_22 listed in the
+> FreeSync HDR bits (same place I found the PQ bit).
+> 
+> I also considered to hack a translation that undos color transformation
+> done by the compositor and runs build_freesync_hdr(), but it would break
+> KMS contract, the driver will do many implict things and, honestly,
+> super ugly :) So zeroing AMD souce is also ugly, but it sounds less
+> worse to me.
+> 
+> I look forward to any feedback or ideas.
+> 
+> Melissa
+> 
+> PS: I have a version that does the same, but direclty on DC without much
+> criteria. It was tested and confirmed by reporters in the issues I
+> linked. This patch here is an attempt to limit those changes on DM, but
+> I didn't receive a confirmation that this solves the issue as my
+> previous DC change did and I don't have a device to test. But the idea
+> is the same.
 
-commit 398a52747804514b10fd21bbedbaf219e52547f3
-Author: Melissa Wen <mwen@igalia.com>
+FWIW, this is the previous DC change that was tested and confirmed by
+reporters:
+https://gitlab.freedesktop.org/drm/amd/-/work_items/3200#note_3733699
 
-drm/amd/display: hide AMD source info from VSDB v1/v2 HDR eDP panels
+Melissa
 
-This patch intercepts DPCD writes to the AMD source OUI and device ID
-registers in dm_helpers_dp_write_dpcd() and writes zeroes instead on
-non-OLED HDR eDP panels advertising AMD VSDB v1 or v2.
-
-Link: https://gitlab.freedesktop.org/drm/amd/-/work_items/3200
-Link: https://gitlab.freedesktop.org/drm/amd/-/work_items/5496
-
-> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_helpers.c b/=
-drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_helpers.c
-> index 2bab812dd0bc9..7f00bbb59b3c3 100644
+> 
+> 
+>  .../amd/display/amdgpu_dm/amdgpu_dm_helpers.c  | 18 ++++++++++++++++++
+>  1 file changed, 18 insertions(+)
+> 
+> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_helpers.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_helpers.c
+> index 2bab812dd0bc..7f00bbb59b3c 100644
 > --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_helpers.c
 > +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_helpers.c
 > @@ -747,10 +747,28 @@ bool dm_helpers_dp_write_dpcd(
 >  		uint32_t size)
 >  {
->  	struct amdgpu_dm_connector *aconnector =3D link->priv;
-> +	static const u8 source_id[sizeof(struct dpcd_amd_signature) + sizeof(st=
-ruct dpcd_amd_device_id)];
+>  	struct amdgpu_dm_connector *aconnector = link->priv;
+> +	static const u8 source_id[sizeof(struct dpcd_amd_signature) + sizeof(struct dpcd_amd_device_id)];
 > +	const struct drm_display_info *display_info;
 > +	bool hide_source_id;
-> =20
+>  
 >  	if (!aconnector)
 >  		return false;
-> =20
-> +	display_info =3D &aconnector->base.display_info;
-
-[Severity: Medium]
-Is it safe to read aconnector->base.display_info here without holding
-dev->mode_config.mutex?
-
-drm_edid_connector_update() calls drm_reset_display_info(), which zeroes
-amd_vsdb and hdr_sink_metadata in place under dev->mode_config.mutex before
-repopulating them.  Runtime callers of dm_helpers_dp_write_dpcd() such as
-amdgpu_dm_atomic_commit_tail() hold only dm->dc_lock:
-
-CPU0                                    CPU1
-amdgpu_dm_atomic_commit_tail()          drm_mode_getconnector()
-  lock(dm->dc_lock)                       lock(dev->mode_config.mutex)
-  dc_commit_streams()                     amdgpu_dm_connector_get_modes()
-    ...                                     drm_edid_connector_update()
-    dpcd_set_source_specific_data()           drm_reset_display_info()
-      dm_helpers_dp_write_dpcd()                memset(amd_vsdb, 0, ...)
-        read display_info->amd_vsdb  <-- data race (sees 0)
-
-If CPU0 observes the zeroed fields, hide_source_id evaluates to false and
-the real AMD OUI is written, leaving HDR broken until the next full DPMS
-cycle.  Because hide_source_id is computed before checking in_range(), every
-eDP DPCD write performs these unlocked loads; when called from HDCP's
-lp_write_dpcd() under hdcp_w->mutex, link->dpcd_sink_ext_caps.bits.oled also
-races with dpcd_read_sink_ext_caps().
-
-Acquiring dev->mode_config.mutex here would create an ABBA deadlock with
-amdgpu_dm_connector_detect(), which takes dc_lock under mode_config.mutex,
-so caching the flag when updating EDID and sink caps would avoid the race.
-
-> +	hide_source_id =3D link->connector_signal =3D=3D SIGNAL_TYPE_EDP &&
+>  
+> +	display_info = &aconnector->base.display_info;
+> +	hide_source_id = link->connector_signal == SIGNAL_TYPE_EDP &&
 > +			 !link->dpcd_sink_ext_caps.bits.oled &&
-
-[Severity: High]
-Will excluding only link->dpcd_sink_ext_caps.bits.oled break non-OLED panels
-that rely on AMD AUX backlight control?
-
-enable_link_dp() and dce110_edp_backlight_control() call
-edp_backlight_enable_aux() not only when bits.oled is set, but also when
-sdr_aux_backlight_control or hdr_aux_backlight_control is set, writing AMD
-source-specific DP_SOURCE_BACKLIGHT_ENABLE (0x32F) whenever VESA
-panel_luminance_control is absent.  Similarly,
-amdgpu_dm_update_connector_ext_caps() selects BACKLIGHT_CONTROL_AMD_AUX on
-non-OLED panels when amdgpu_backlight is 1.  Zeroing DP_SOURCE_OUI can stop
-the panel TCON from honoring these registers, leaving the screen dark or
-brightness uncontrollable after a modeset or resume.
-
-This check also misses OLED panels identified only via DisplayID
-(display_info->panel_type =3D=3D DRM_MODE_PANEL_TYPE_OLED in
-amdgpu_dm_set_panel_type()).  Keying on static EDID capability rather than
-active HDR mode also keeps the AMD source ID hidden during SDR operation.
-
-> +			 (display_info->amd_vsdb.version =3D=3D 1 ||
-> +			  display_info->amd_vsdb.version =3D=3D 2) &&
-
-[Severity: Low]
-Does checking only amd_vsdb.version 1 and 2 leave AMD VSDB v3 HDR eDP panels
-without Replay broken?
-
-In amdgpu_dm_update_freesync_state_on_stream(), eDP panels only upgrade
-packet_type to PACKET_TYPE_FS_V3 when vsdb_info.replay_mode is set or
-max_vfreq > 255.  A VSDB v3 HDR eDP panel without Replay and with
-max_vfreq <=3D 255 still receives PACKET_TYPE_VRR, which
-mod_freesync_build_vrr_infopacket() sends through build_vrr_infopacket_v1()
-without PQ EOTF signaling, while hide_source_id also stays false.
-
+> +			 (display_info->amd_vsdb.version == 1 ||
+> +			  display_info->amd_vsdb.version == 2) &&
 > +			 (display_info->hdr_sink_metadata.hdmi_type1.eotf &
 > +			  BIT(HDMI_EOTF_SMPTE_ST2084));
 > +
 > +	if (hide_source_id &&
 > +	    in_range(address, DP_SOURCE_OUI, sizeof(source_id))) {
-> +		address =3D DP_SOURCE_OUI;
-> +		data =3D source_id;
-> +		size =3D sizeof(source_id);
+> +		address = DP_SOURCE_OUI;
+> +		data = source_id;
+> +		size = sizeof(source_id);
 > +	}
-
-[Severity: Medium]
-Can hide_source_id take effect during initial boot detection, or on laptops
-using seamless boot or eDP fast boot?
-
-During boot, detect_link_and_local_sink() calls detect_edp_sink_caps() ->
-retrieve_link_cap() -> dpcd_set_source_specific_data() before
-dm_helpers_read_local_edid() populates aconnector->base.display_info, so
-amd_vsdb.version and hdr_sink_metadata are still zero and the real AMD
-Source OUI is written.  On the initial modeset,
-link_set_dpms_on_pre_enable_link() returns DC_DPMS_SKIPPED_HANDSHAKE for
-seamless boot and non-DDS eDP fast boot, skipping enable_link_dp(); later
-enabling HDR without a timing or output_color_space change skips link
-reprogram in dce110_apply_ctx_to_hw(), leaving HDR gray-washed until a full
-DPMS cycle or suspend/resume.
-
-On a later full eDP re-detection, display_info is already populated, so
-dpcd_set_source_specific_data() zeroes DP_SOURCE_OUI before
-dpcd_read_sink_ext_caps() reads DP_SOURCE_SINK_CAP (0x317), making
-dpcd_sink_ext_caps inconsistent with boot.  dpcd_set_source_specific_data()
-also still writes DP_SOURCE_MINIMUM_HBLANK_SUPPORTED (0x340) right after
-DP_SOURCE_OUI is zeroed.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222184323.2003=
-157-1-mwen@igalia.com?part=3D1
+> +
+>  	return drm_dp_dpcd_write(&aconnector->dm_dp_aux.aux,
+>  			address, (uint8_t *)data, size) > 0;
+>  }
