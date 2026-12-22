@@ -2,49 +2,85 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A4E0606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA8C0606A31A
 	for <amd-gfx@archiver.kernel.org>; Tue, 22 Dec 2026 19:29:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Q95D+a8W
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VlvpbBo4
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2003710FC56;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0E35210FC54;
 	Tue, 22 Dec 2026 19:29:00 +0000 (UTC)
-Received: from mail-244104.protonmail.ch (mail-244104.protonmail.ch
- [109.224.244.104])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C766210E510
- for <amd-gfx@lists.freedesktop.org>; Tue, 22 Dec 2026 12:37:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
- s=protonmail2; t=1797943036; x=1798202236;
- bh=r7RFilHqBx2A2qwsWL0riAu/UF6ea2zstKkBdgCyIJw=;
- h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
- Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
- Message-ID:BIMI-Selector;
- b=Q95D+a8W/97GdHF+GWX8dXVOG/D+sXe6Ez1cMidQN/ZJrXnM4GgK69xkAYHzqwKsi
- vFjDttRz1FxZYOytKJ2hDqD2B/sH68OYRdqcQXUI9SzrlftT6et3py2KJSQXYoL4Ig
- 1oSlhT/k2HWd0Mxoe8k+gON3Vm+9UUp6f/lQarzLhMCetG/1Npc6rkfqLOKthACvM1
- qJpbtKqq9tJi6r5Hs+VnR9rEDo6mLWYlzvNW7r8va8qCIZU3AxrRQLO8xD/SDKSBow
- 6jqWxhdV7xthaluOHfJLBM+RRLNaKEN1ajdw0KvhrO05Wie4F24m/VPuyl1TL+m6KB
- OEWqK0u9COZmg==
-Date: Tue, 22 Dec 2026 12:37:12 +0000
-To: Sourav Nayak <nonameblank007@gmail.com>
-From: Aadhavan Pazhani <advnpzn@proton.me>
-Cc: Chenyu Chen <chen-yu.chen@amd.com>, Harry Wentland <harry.wentland@amd.com>,
- Leo Li <sunpeng.li@amd.com>, Alex Deucher <alexander.deucher@amd.com>,
- amd-gfx@lists.freedesktop.org, regressions@lists.linux.dev,
- Thorsten Leemhuis <linux@leemhuis.info>,
- =?utf-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Rodrigo Siqueira <siqueira@igalia.com>
-Subject: Re: [REGRESSION] drm/amd/display: brightness control broken on BOE
- 0x094D (HP Victus 15-fb0xxx (8A3D)), since 7.3-rc1 (CACP)
-Message-ID: <NVNgDjj-uKRaG7eqsbHGvHmkRFBBvsGRfd3JPmcf9peWtbptjfEjZYNwKnv5F4_Wl7Mhnj2RmkL9A8VUzGGqu7EdN5Ix36-LMS_DTruKpA0=@proton.me>
-In-Reply-To: <12d4f7f1-3954-4403-bba0-6bb45dbcf120@gmail.com>
-References: <12d4f7f1-3954-4403-bba0-6bb45dbcf120@gmail.com>
-Feedback-ID: 125605781:user:proton
-X-Pm-Message-ID: 4683bc6c284776cc216a1536f1e52e2672f5fdf9
+Received: from mail-dy2-f5.google.com (mail-dy2-f5.google.com [74.125.229.5])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3372810EF44
+ for <amd-gfx@lists.freedesktop.org>; Tue, 22 Dec 2026 17:52:04 +0000 (UTC)
+Received: by mail-dy2-f5.google.com with SMTP id
+ 5a478bee46e88-38ac0bf9bbfso420301eec.0
+ for <amd-gfx@lists.freedesktop.org>; Tue, 22 Dec 2026 09:52:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797961923; x=1798566723; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=d74AnfPQXbDLTogpRgM6Dqe7HbShCTo4emQPrbVzh1g=;
+ b=VlvpbBo4MiAXWrj5vzDH7Stv4OXNk0rH9RfQkz0B6Au7+4e/moW4lCuUmUNyvjUZG9
+ ULSTvMlJsyUvNJRDuQP6OVhCX2swMT2UZCcp/phXiGQvxb8IIfP58kYq3XNizMHAOYG0
+ 1QK5TSg2jD78mssLuAK6ndJF4nGlef+q99Ne3Q6YCfDtTcw+SDlr9RJG9et/E0ya7q4p
+ xkS1EViPLnIiajq9ODBkDk6kDVCo5ce0NIeq1qxMPW9NoAyN2CK7PvNQSsKwT4+xkpaj
+ j7rKp0jcUBsFysMtLdOfc4daYvrFcnUW87A7gWvuvROGyaWku91Hp7riAsHR9O1R5sOO
+ T9Rw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797961923; x=1798566723;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=d74AnfPQXbDLTogpRgM6Dqe7HbShCTo4emQPrbVzh1g=;
+ b=iIcY+YviUPPxLj2S2Iknc3ZxsN2d5qXDvLDWaULvYJNPeaMStPDBIAEaXdOa32gwfQ
+ rWr5xHAmsBzJRvqlcbNDjRr2ypMExZvdlf+Os2VypZo08CC9zeivcOIFfmfDEzUvjo6U
+ +5Dz6V1CMfpQBqoA327fqNiWSlJhlI0+jhzlXjzPKwzX68MMmEZ80DxKFhPYV/bgKYQT
+ CSHB+ru1b+mH1QzpnrbE1+qS/2Kh9N36zetXjzmmPTjgr5zzb1QAIj+c+VhfrNiHt5r4
+ Q2yV42MRkB6r2o8ZyBUlnLsnj7whAswQZndOib3EmoXUpVwDcP8KlgRijEJ/GdmIJ0zN
+ 4tVg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFec9zO55R1vcZ6PQGLDktJ7jYm6R9Vw59eeZ52PrWHNQiixnKSWHek1e99PctKxpnaohNclWF+@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uESuU+lxQd2Nq3SRy3PKU4zb2CY/3uyBjCzEe7tRod0rKEYktRr
+ ts3NhK/ZapVM9lDQVcW8IsnSU8YFh35po+I47+KHGfvSJEkENN9DdFo=
+X-Gm-Gg: AZFdTZfkqRiLOQ8zT1bCBhpO2VRruQAytKyQMPkjFVpmJJmMFJE1b6NyaiNsAir0OT8
+ 4NIwUeVGgkyWefvNNUnxTm2AnQr0YI3c4YANrzqdAnsn7EuP9MIsltVRJY/I6QqqjyQMYtDqH+G
+ YVL4p++ziLy6tMBBmpUW3ZEqZU3xVUEoKxLOfJ2VoJShXXFx/LDfJyQzw2Mddp5+qV4Dv6h1wUR
+ Cf4paC5baioB4bMgviRFUYZW6UN3MfHxjmCC9nrJcEloO2pWQiJCARy7EBM7v+BXn+ZZsiL6FPC
+ P/327GgMnDG5QzxwIqfr/V9+PbNgDz83R5QQ0qoABfB9ssL/s16uFm6mGL7nKZtwW4Wr7kAIJCB
+ c4tGGKzzhHLNc0kfrgO68Cuh25r04+V+lCbcYDJT6AyH+eNBaq6gtCDM3fdlte29edIl5vcKJdo
+ iVpCr8TiKH0c+SvWHNl5MGZmA8pPq3t70Dk9HynJy5Wb/EXrFO0HuvX8G2SpJ499l1by9yQHYpE
+ oljOJQWmpT4u1T0sZhchFBm9nrUSN2VF8Dr3J5XD9Hyfbtk9iirPmUVB5ip2l0s/6VKuugjEqnm
+ 5z4pZ4xFapLR7CxZPUkpOLPvQwCtag76sfbxI1F6qGpM5B365qMxN+TCCncRfuc=
+X-Received: by 2002:a05:7300:2207:b0:38a:b255:3ca6 with SMTP id
+ 5a478bee46e88-38b18205e59mr3773176eec.10.1797961923410; 
+ Tue, 22 Dec 2026 09:52:03 -0800 (PST)
+Received: from localhost ([2a09:bac1:36a0:40::2a5:84])
+ by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-38adaa0ad4fsm9441980eec.15.2026.12.22.09.51.54
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 22 Dec 2026 09:52:03 -0800 (PST)
+From: Murali Krishna <muralikrishna2444b@gmail.com>
+To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
+ Alex Deucher <alexander.deucher@amd.com>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>
+Cc: Rodrigo Siqueira <siqueira@igalia.com>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Alex Hung <alex.hung@amd.com>,
+ Takashi Iwai <tiwai@suse.de>, Fangzhi Zuo <Jerry.Zuo@amd.com>,
+ Simon Ser <contact@emersion.fr>, Daniel Stone <daniels@collabora.com>,
+ amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>,
+ stable@vger.kernel.org
+Subject: [PATCH 2/4] drm/amd/display: Clean up the plane when color pipeline
+ init fails
+Date: Tue, 22 Dec 2026 23:19:25 +0530
+Message-ID: <20261222175049.1212607-3-muralikrishna2444b@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261222175049.1212607-1-muralikrishna2444b@gmail.com>
+References: <20261222175049.1212607-1-muralikrishna2444b@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Tue, 22 Dec 2026 19:28:51 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -56,97 +92,53 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,HK_RANDOM_FROM,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Sourav,
+When dm_plane_init_colorops() fails, amdgpu_dm_plane_init() returns
+without undoing drm_universal_plane_init(). initialize_plane() then frees
+the plane while it is still on the device's plane list. The failed probe
+later walks that list: drm_atomic_helper_shutdown() locks the freed
+plane, and drm_mode_config_cleanup() calls its destroy hook. The latter
+is what KUnit hits:
 
-> I also tested a fix posted recently and it seems to fix it completely.
+  BUG: KASAN: slab-use-after-free in drm_mode_config_cleanup+0x9db/0xb40
 
-Thanks for testing my patch on 7.4.0 and for investigating the
-regression.
+Call drm_plane_cleanup() on that path.
 
-On my HP Victus 15-fb0xxx (8A3D), repeated post-boot reads of
-DPCD 0x317 consistently returned 0xd7, which has both the OLED
-and MiniLED capability bits set according to dpcd_sink_ext_caps,
-despite the panel being an LCD.
+This needs an allocation failure while the driver loads. It was
+reproduced in KUnit with failslab and KASAN. Not tested on AMD hardware.
 
-With the existing remove_sink_ext_caps quirk applied, the panel
-is correctly identified as LCD, max_brightness changes from
-512000 to 65535, and actual_brightness reads successfully.
-Both the brightness keys and desktop slider work with automatic
-backlight selection.
+Fixes: 71bcae3e7a8c ("drm/amd/display: Add bypass COLOR PIPELINE")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-c73cfe01-2981-40a4-9f20-42eb58a1bc98
+Cc: stable@vger.kernel.org
+Signed-off-by: Murali Krishna <muralikrishna2444b@gmail.com>
+---
+ drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_plane.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-> could adding a fallback to PWM be better than setting false for
-> brightness control support?.
-
-I had also tried forcing PWM using amdgpu.backlight=3D0 without
-success. Given that the panel reports incorrect capabilities,
-I think reusing the existing quirk, as done for BOE092A, is
-appropriate here since it also corrects the panel classification.
-
-I haven't independently verified whether '7b0cc3085216' introduced the regr=
-ession though.
-
-Could you also reply to the original patch thread with your
-Tested-by tag so that it can be picked up there?
-
-Thanks,
-Aadhavan Pazhani
-
--------- Original Message --------
-On Tuesday, 12/22/26 at 16:08 Sourav Nayak <nonameblank007@gmail.com> wrote=
-:
-Hi,
-
-backlight brightness control on my HP Victus 15-fb0xxx (AMD Cezanne,
-eDP=C2=A0panel=C2=A0BOE 0x094D) stopped working starting in Linux 7.3-rc1 a=
-nd
-remains broken in=C2=A0Linux 7.4.0. It was working fine on tested 7.2.13 ke=
-rnel.
-
-Current issues seem to be,
-
-=C2=A0- /sys/class/backlight/amdgpu_bl0/max_brightness is exposed as 512000
-(Aux mode) instead of PWM range, and actual_brightness reads a bogus
-value (860806595).
-
-- Also seems to be not responding to any curve writes, setting
-amdgpu.backlight=3D0 also not working that required on 7.0.x or below
-kernels (as i only used those before moving to 7.2.13 kernel that seems
-to mitigate all issues)
-
-this commit '7b0cc3085216' ("drm/amd/display: Enable CACP on Linux")
-seems to be the cause merged in 7.3-rc1
-
-- This makes any panel with dpcd_sink_ext_caps.bits.oled=3D1 set as panel
-type oled in the amdgpu_dm_set_set_panel_type() function, which enables
-the AMD_CACP_SUPPORT making it skip LCD type check and fail to CACP
-feature support check and returns false as panel is not type MINILED
-inside function another check causing this issue=C2=A0(correct me if i'm wr=
-ong).
-
-From initial investigation i think it also affects other boards like
-mine. I also tested a fix posted recently and it seems to fix it completely=
-.
-
-- Fix:
-https://lore.kernel.org/amd-gfx/20261222-boe094d-backlight-v1-1-df358bca067=
-7@proton.me/#r
-
-Tested-by: Sourav Nayak <nonameblank007@gmail.com>
-
-tested with 7.4.0 released kernel with HP Victus 15-fb0xxx (8A3D).
-
-If possible can this fix be merged for 7.5 as a regression fix? and from
-looking at code merged in 7.3-rc1 could adding a fallback to PWM be
-better than setting false for brightness control support?.
-
-Regards,
-Sourav
-
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_plane.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_plane.c
+index db07b6d9110c7..4486d4234ce91 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_plane.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_plane.c
+@@ -2324,8 +2324,10 @@ int amdgpu_dm_plane_init(struct amdgpu_display_manager *dm,
+ 	dm_atomic_plane_attach_color_mgmt_properties(dm, plane);
+ #else
+ 	res = dm_plane_init_colorops(plane);
+-	if (res)
++	if (res) {
++		drm_plane_cleanup(plane);
+ 		return res;
++	}
+ #endif
+ 
+ 	/* Create (reset) the plane state */
+-- 
+2.43.0
 
