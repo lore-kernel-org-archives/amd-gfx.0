@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C44C4606A333
-	for <amd-gfx@archiver.kernel.org>; Tue, 22 Dec 2026 20:33:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11758606A334
+	for <amd-gfx@archiver.kernel.org>; Tue, 22 Dec 2026 20:34:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JiTA+EWi
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NeMoVHRO
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5A94910F09A;
-	Tue, 22 Dec 2026 20:33:14 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3E2F610FBCD;
- Tue, 22 Dec 2026 20:33:08 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id A59DB10F068;
+	Tue, 22 Dec 2026 20:34:49 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 277D010F068;
+ Tue, 22 Dec 2026 20:34:43 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 2617344541;
- Tue, 22 Dec 2026 20:33:08 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E323E1F000DD;
- Tue, 22 Dec 2026 20:33:07 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 7A4BC62113;
+ Tue, 22 Dec 2026 20:34:42 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11BF01F000DA;
+ Tue, 22 Dec 2026 20:34:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797971588;
- bh=wM+l1vZZHebjKDcYytlxON1cok7/ZxPemHIlqCLf3SM=;
+ s=k20260515; t=1797971682;
+ bh=7xxwKidCiS0R0hGxeVKLesPSQfcSqUA1G2FOTxskUwE=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=JiTA+EWiDGZdI7YXmFjh0gIlKMM19YVEedcoyiZszkfNXq0s3gdiqoXCXzM/y81Me
- 7wX6oyAk4lYJSgrN75G6upSqMI3Id2B9T4fm0OXV4oxbsiXbj9iWa1tMltBm0UtJlV
- Sj2b0Ro6Qhj+I6jekqmaqOcbQFImUcLPuolGc3sGqvLncfgPjoA6DRpTycbl7J0enb
- ui+EMfgyKpZzBXn2MWNBLQqEBKc9flE961k91YrSpIpxMvHLnYFLgS53gYyr7n15n6
- 8v861nRkjke5FA9jg2CYLLwC5MWz3wGM9TKcPuEpL2GyeKomc39ju8waP46xytp1sl
- +fBo4oSN757Aw==
-Message-ID: <sashiko-outbox-284936@kernel.org>
+ b=NeMoVHROgFSz6tIqeV4DR++8W7xVGVmXEmnxRxlVocKcAmvDv5oszR9PBHbh7Zkwj
+ 6Yl3D0rNOv9sj5bpHKTCoZwpAZypy3co51salFufxQymhElXslLpku2MlpLFMcTOgG
+ ukGQ9MDsrsxwLEG5HHwYwR3NrUm8xl5pQ7SHCqontaZ7ZZweWT4RuVEfeCJj9CkdIR
+ HaMKRxdVYeyVng711PB+Xg6NdqMmCi9gAtPMXS7Z9mMWllDaiPvHQOqTbJbIy6XC/m
+ FTAwgXkYBcLlLBqPghR2OdPFxYvVoyVPAs8GBJAJ9D81zCTm1OMWOUwQdPDruxLWfc
+ SKM1cztIe+/xw==
+Message-ID: <sashiko-outbox-284937@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 5/5] drm/radeon: flush only written pages of
- GPU-read GTT BOs
+Subject: Re: [PATCH 5/6] drm/radeon: keep the rv770 GART enabled during a
+ GPU reset
 To: "Matt Turner" <mattst88@gmail.com>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261222-b4-parisc-radeon-coherency-v1-5-116577b78bd9@gmail.com>
-References: <20261222-b4-parisc-radeon-coherency-v1-0-116577b78bd9@gmail.com>
- <20261222-b4-parisc-radeon-coherency-v1-5-116577b78bd9@gmail.com>
+Cc: dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org
+In-Reply-To: <20261222-b4-radeon-reset-v1-5-7ad648958880@gmail.com>
+References: <20261222-b4-radeon-reset-v1-0-7ad648958880@gmail.com>
+ <20261222-b4-radeon-reset-v1-5-7ad648958880@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 20:33:07 +0000
+Date: Tue, 22 Dec 2026 20:34:41 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -52,101 +52,194 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] drm/radeon: SMP PA-RISC TLB dirty-bit race misses GPU-read BO
-  cache flushes
-- [High] drm/radeon: unbounded uninterruptible flush loop in
-  radeon_cs_parser_relocs()
+- [High] drm/radeon: DMA UAF when rv770_suspend() keeps GART on but
+  clears gart.ptr
+- [Medium] drm/radeon: unsynchronized rdev->asic_resetting race in
+  rv770_suspend()
+- [Low] drm/radeon: missing Fixes trailer for commit 90aca4d27402
 --
 
-commit c358ce8b237c9994a440e6aea131f4efff9e2557
+commit d11d8584eed86b5a6b83758af63eb4255f1f80aa
 Author: Matt Turner <mattst88@gmail.com>
 
-drm/radeon: flush only written pages of GPU-read GTT BOs
+> drm/radeon: keep the rv770 GART enabled during a GPU reset
+>
+> radeon_gpu_reset() calls rv770_suspend(), which disables the GART,
+> before radeon_asic_reset() soft-resets the hung engines. With the GART
+> disabled, the MC sends GTT addresses to the bus untranslated. If an
+> engine is still fetching from GTT at that point, its requests go out
+> with raw GTT addresses as DMA addresses, which no IOMMU mapping covers.
+>
+> On an HP C8000 (PA-RISC) with an RV730 (AGP, in PCIe mode, behind the
+> Pluto IOC), this was an HPMC twice during piglit runs, after GPU
+> lockups. The IOC logged an error on the GPU's rope with the raw GTT
+> address as the target:
+>
+>   ERROR_STATUS        0x0000000000314000
+>   TARGET_ID           0x000000004012eb80
+>   ROPE4_ERROR         0x0000000000000240
+>   ROPE4_REQ_ERR_LOG   0x800000004012eb8c
+>
+> In later boots, radeon_sa_info put the IB pool at GTT
+> 0x40122000-0x40222000, which contains 0x4012eb80, and the GART mapped
+> that page to IOVA 0x4860c000, not to 0x4012e000. The HPMC itself was
+> reported at the next MMIO read through the rope, which happened to be
+> r600_disable_interrupts() from another task's r600_irq_set().
+>
+> Removing r700_cp_stop() from rv770_suspend(), so that the CP kept
+> polling a GTT buffer with WAIT_REG_MEM while the GART was disabled,
+> reproduced the HPMC, with the same ERROR_STATUS and ROPE4_ERROR and the
+> buffer's GTT address as the target. With this change, the same test
+> resets and resumes, and the IB tests on the GFX and DMA rings pass.
+> Which engine was still fetching from GTT in the two HPMCs during piglit
+> runs is not known.
+>
+> Keep the GART enabled, and its table pinned, from radeon_suspend() to
+> radeon_resume() in radeon_gpu_reset(). The soft reset halts the CP and,
+> with "drm/radeon: always soft reset GFX when resetting an r600-r700 GPU"
+> applied, resets GFX and every engine that is reported hung.
+> rv770_startup() programs the GART registers again.
+>
+> Freeing a BO does not take exclusive_lock, so radeon_gart_unbind() can
+> run while rv515_mc_stop() has CPU access to VRAM blocked. As before, it
+> must not touch the table then, so clear gart.ptr in rv770_suspend(). On
+> resume, rewrite every entry, which covers the updates skipped meanwhile
+> and any damage the reset did to VRAM. radeon_gart_table_vram_pin()
+> already does this; move that code to radeon_gart_restore_table().
+> radeon_gart_bind() and radeon_gart_unbind() still test gart.ptr without
+> a lock, so one that is already past the test can race with the reset, as
+> before.
+>
+> rdev->in_reset does not cover this window, as it is set only after the
+> ASIC has been resumed, so add rdev->asic_resetting.
+>
+> r600_suspend() and evergreen_suspend() disable the GART in the same
+> order. They are left alone here because I cannot test them.
+>
+> Signed-off-by: Matt Turner <mattst88@gmail.com>
 
-This commit passes p->relocs[i].shared as written_only to
-radeon_bo_flush_user_aliases() so GPU-read-only GTT BOs only flush pages
-written by userspace since the last flush.
+[Severity: Low]
+This fixes a bug introduced when radeon_gpu_reset() started calling
+radeon_suspend() before radeon_asic_reset().  Should this include:
 
-> diff --git a/drivers/gpu/drm/radeon/radeon_cs.c b/drivers/gpu/drm/radeon/=
-radeon_cs.c
-> index 1bbd7db63e19e..543b1ffb737df 100644
-> --- a/drivers/gpu/drm/radeon/radeon_cs.c
-> +++ b/drivers/gpu/drm/radeon/radeon_cs.c
-> @@ -204,7 +204,8 @@ static int radeon_cs_parser_relocs(struct radeon_cs_p=
-arser *p)
->  		mmap_read_unlock(current->mm);
+  Fixes: 90aca4d27402 ("drm/radeon/kms: simplify & improve GPU reset V2")
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/radeon/radeon_device.c b/drivers/gpu/drm/rad=
+eon/radeon_device.c
+> index 3bc90a29f6961..a0b246e22965d 100644
+> --- a/drivers/gpu/drm/radeon/radeon_device.c
+> +++ b/drivers/gpu/drm/radeon/radeon_device.c
+> @@ -1771,6 +1771,7 @@ static int radeon_gpu_reset_once(struct radeon_devi=
+ce *rdev, bool save_rings)
+>  	atomic_inc(&rdev->gpu_reset_counter);
 > =20
->  	for (i =3D 0; !r && i < p->nrelocs; i++)
-> -		radeon_bo_flush_user_aliases(p->relocs[i].robj);
-> +		radeon_bo_flush_user_aliases(p->relocs[i].robj,
-> +					     p->relocs[i].shared);
+>  	radeon_save_bios_scratch_regs(rdev);
+> +	rdev->asic_resetting =3D true;
+>  	radeon_suspend(rdev);
+>  	radeon_hpd_fini(rdev);
 > =20
->  	return r;
+> @@ -1792,6 +1793,7 @@ static int radeon_gpu_reset_once(struct radeon_devi=
+ce *rdev, bool save_rings)
+>  		dev_info(rdev->dev, "GPU reset succeeded, trying to resume\n");
+>  		radeon_resume(rdev);
+>  	}
+> +	rdev->asic_resetting =3D false;
+> =20
+>  	radeon_restore_bios_scratch_regs(rdev);
+
+[Severity: Medium]
+Can rdev->asic_resetting race with radeon_suspend_kms()?
+
+radeon_gpu_reset_once() sets and clears rdev->asic_resetting under
+rdev->exclusive_lock, but radeon_suspend_kms() does not take
+exclusive_lock or flush the non-freezable radeon_crtc->flip_queue:
+
+CPU0 (radeon-crtc)                CPU1 (suspend / shutdown)
+radeon_flip_work_func()
+  radeon_gpu_reset_once()
+    down_write(&exclusive_lock)
+    rdev->asic_resetting =3D true
+                                  radeon_suspend_kms()
+                                    rv770_suspend()
+                                      if (rdev->asic_resetting) <-- true
+                                        rdev->gart.ptr =3D NULL
+                                    radeon_bo_evict_vram()
+                                      <-- GART BO still pinned in VRAM
+
+radeon_suspend_kms() then skips rv770_pcie_gart_disable() and leaves the
+GART BO pinned in VRAM across power-down.  In the reverse ordering, it
+can kunmap rdev->gart.robj while rv770_pcie_gart_enable() reads
+rdev->gart.robj->kptr without reserving the BO, causing a fault.
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/radeon/rv770.c b/drivers/gpu/drm/radeon/rv77=
+0.c
+> index 7d4b0bf591090..e2c7c5750f766 100644
+> --- a/drivers/gpu/drm/radeon/rv770.c
+> +++ b/drivers/gpu/drm/radeon/rv770.c
+[ ... ]
+> @@ -1891,7 +1897,19 @@ int rv770_suspend(struct radeon_device *rdev)
+>  	r600_dma_stop(rdev);
+>  	r600_irq_suspend(rdev);
+>  	radeon_wb_disable(rdev);
+> -	rv770_pcie_gart_disable(rdev);
+> +	/*
+> +	 * During a GPU reset an engine may still be fetching from GTT here,
+> +	 * and with the GART off those fetches reach the bus untranslated.
+> +	 * Resume reprograms the GART.
+> +	 *
+> +	 * The reset also blocks CPU access to VRAM, so clear gart.ptr to keep
+> +	 * radeon_gart_bind() and radeon_gart_unbind() away from the table.
+> +	 * Resume writes the entries they skipped.
+> +	 */
+> +	if (rdev->asic_resetting)
+> +		rdev->gart.ptr =3D NULL;
+> +	else
+> +		rv770_pcie_gart_disable(rdev);
+> =20
+>  	return 0;
 >  }
 
 [Severity: High]
-Can passing written_only=3Dtrue for GPU-read-only GTT BOs race with PA-RISC
-TLB miss handlers on SMP and silently skip later cache flushes?
+Does clearing rdev->gart.ptr while leaving the hardware GART enabled open
+a DMA use-after-free?
 
-When written_only is true, flush_user_alias_pte() clears _PAGE_DIRTY and
-flushes the TLB and dcache, then skips clean PTEs on later submissions.
+Freeing an idle GTT BO via DRM_IOCTL_GEM_CLOSE runs
+radeon_ttm_tt_unpopulate() without exclusive_lock.  Across ring backup
+and the 50 ms delay in r600_gpu_soft_reset() before rv515_mc_stop(), the
+GART stays on while radeon_gart_unbind() skips PTE and TLB updates:
 
-On SMP PA-RISC, entry.S TLB miss handlers are not serialized against
-walk_pte_range(): CONFIG_TLB_PTLOCK defaults to n, and even when enabled,
-CONFIG_SPLIT_PTE_PTLOCKS makes walk_pte_range() lock the split PTE lock
-while entry.S locks mm->page_table_lock from cr28.
+CPU0 (GPU reset)                  CPU1 (GEM_CLOSE on idle GTT BO)
+radeon_gpu_reset_once()
+  rv770_suspend()
+    rdev->gart.ptr =3D NULL
+    (hardware GART stays on)
+  ...
+  r600_gpu_soft_reset()
+    mdelay(50)
+                                  radeon_ttm_tt_unpopulate()
+                                    radeon_gart_unbind()
+                                      if (rdev->gart.ptr) <-- NULL, skip
+                                    ttm_pool_free()
+                                      <-- pages freed while GART active
 
-CPU0                              CPU1
-flush_user_alias_pte()
-  reads *ptep (_PAGE_DIRTY=3D1)
-                                  dtlb_miss_20w
-                                    LDREG 0(ptp),pte (_PAGE_DIRTY=3D1)
-  set_pte(ptep, pte_mkclean(pte))
-  __flush_cache_page()
-    flush_tlb_page()
-    flush_dcache_page_asm()
-                                    update_accessed (skips store)
-                                    idtlbt (D=3D1)  <-- clean PTE, dirty TLB
-
-A multithreaded client accessing another slice of the same 4 KiB page in
-a mapped upload buffer during DRM_RADEON_CS can leave CPU1 with a D=3D1 TLB
-entry while _PAGE_DIRTY is 0 in memory.
-
-Subsequent writes by CPU1 will not trigger dbit_trap_*, and because
-GPU-read-only BOs never get a written_only=3Dfalse flush, later command
-streams skip flushing that page until the TLB entry is evicted, causing
-the GPU to read stale RAM.
-
-[Severity: High]
-Can an unprivileged DRM_RADEON_CS caller trigger a CPU soft lockup and
-starve dev_mapping->i_mmap_rwsem through this flush loop?
-
-p->nrelocs comes from an uncapped userspace chunk length, and
-radeon_bo_list_validate() ignores -EALREADY from drm_exec_prepare_obj(),
-so a single ioctl can repeat the same large GTT BO handle hundreds of
-thousands of times with write_domain set (shared =3D false).
-
-Mapping that BO into many overlapping VMAs forces nrelocs * nvmas *
-num_pages calls to __flush_cache_page() with no cond_resched(), no
-fatal_signal_pending() check, and no parisc_cache_flush_threshold
-fallback to a whole-cache flush.
-
-On non-preemptible kernels this can cause soft lockups and RCU stalls
-while holding rdev->exclusive_lock and dev_mapping->i_mmap_rwsem,
-blocking GPU resets and mmap/munmap for other DRM clients on the device.
-
-Deduplicating BOs before flushing and adding cond_resched() and signal
-checks (or a whole-cache flush threshold) would bound the work.
+ttm_pool_free() returns the backing pages to the allocator while active
+GART PTEs and TLBs still point to them, so a still-running engine can DMA
+to freed memory (or fault the IOMMU).  If rv770_resume() fails before
+rv770_pcie_gart_enable(), rdev->gart.ptr also stays NULL afterward.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-b4-parisc-=
-radeon-coherency-v1-0-116577b78bd9@gmail.com?part=3D5
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-b4-radeon-=
+reset-v1-0-7ad648958880@gmail.com?part=3D5
