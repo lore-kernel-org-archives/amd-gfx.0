@@ -2,76 +2,77 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 759F6606A338
-	for <amd-gfx@archiver.kernel.org>; Tue, 22 Dec 2026 20:20:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51006606A339
+	for <amd-gfx@archiver.kernel.org>; Tue, 22 Dec 2026 20:20:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0DIIfSrS
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nyocuQ4s
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B45AA10FC40;
-	Tue, 22 Dec 2026 20:20:38 +0000 (UTC)
-Received: from mail-yw1-f174.google.com (mail-yw1-f174.google.com
- [209.85.128.174])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8AF1C10FC37
- for <amd-gfx@lists.freedesktop.org>; Tue, 22 Dec 2026 20:20:32 +0000 (UTC)
-Received: by mail-yw1-f174.google.com with SMTP id
- 00721157ae682-8b8fc7740fcso11396407b3.2
- for <amd-gfx@lists.freedesktop.org>; Tue, 22 Dec 2026 12:20:32 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id C806710FC5C;
+	Tue, 22 Dec 2026 20:20:40 +0000 (UTC)
+Received: from mail-yx1-f52.google.com (mail-yx1-f52.google.com
+ [74.125.224.52])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6677410FC6E
+ for <amd-gfx@lists.freedesktop.org>; Tue, 22 Dec 2026 20:20:34 +0000 (UTC)
+Received: by mail-yx1-f52.google.com with SMTP id
+ 956f58d0204a3-681e52d248bso930380d50.2
+ for <amd-gfx@lists.freedesktop.org>; Tue, 22 Dec 2026 12:20:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797970831; x=1798575631; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1797970833; x=1798575633; darn=lists.freedesktop.org;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=QLlLgUeT4IKII4MWL9PCe6kQK8T5N/PKScALqDkozxk=;
- b=0DIIfSrS0o+MWZfbUTp8BdUkgKH/0s9+YI1kIr98W93Psgh0+T5WwLe9aHSwBKFRc7
- sMdKlObuIDm7ZJO+FLnVMh6RdBB9mYa1JOzRUlXvg8ZTRS+nT5AtLJQDL0lRrEyFZtcQ
- ypa9QNABld1QBfxXCoUY6odWyTz3Ya5cgmDxY+dFNK/v2am4BxJjJacAJy7GzscezSTs
- SO0XteJxpF4aaxSk1/on3fvbdjeJtvFyzQo+Si2xrEIYehAxsX66inByDq+yRZ/VK+bT
- 7ZfzSGc5hs58mW3a1HC3/YBkft7UjrFhXjo2TDlldz2DR6Z27Y8pQC16i1ZdDz8k4m4U
- oPAg==
+ bh=tceDgsajgWYirHKaTcPuakxzwhx7P7MfrNzKCOqarUw=;
+ b=nyocuQ4s6e/YdRYPqvw4NQxOlcXcR3AxpEgeFAC+JyP5x8U9m30/BuuT8C6atqt4Qv
+ uKTmw4wuG2mLviH+C+Rx1AMjAXBUeM9oWPEb/ERkpal2MQJ8KY35Cq6eHM6GzX+BkX00
+ RkDghw4P+8qv7lyEKW9bkKUeu9TD7dERkVIXQgR1ig5ONlvTU613Akr+/JIWSmrbccOw
+ AGAztyAIDo12p++36dAmQ1UJSuvaVzGhpCRRcK3JG5VEviYqZqu8RJ5dBcGvSzOHE++u
+ yeBBU0q/E+jhYDONdU91ubSNmrhzeMh0HpIld3Aum5Iyyjf09uW0GYTqFThojdpO/KJ4
+ OmEw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797970831; x=1798575631;
+ d=1e100.net; s=20260707; t=1797970833; x=1798575633;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=QLlLgUeT4IKII4MWL9PCe6kQK8T5N/PKScALqDkozxk=;
- b=NeBpI8V5CIq89UciW4+S5eMc6qlktw30O0aUMq/Cwa2RFcAXbjVbMAhKmXL/h9URl3
- UccKxFvjkWFBajAcu2mnloTlosDaZEI1qmOwiWGTQW5PLeo5TDmjS67vHVrXNtTjMY80
- ddFzu7gPw5wWAO2wbru87rxLjKM2EVuHrS32I758B9KPuTGL2QlS0Yq0xgmJ13O2NzN7
- Zqap3kN7QREoODRKHnjzTcK5OvxLZg4QKe8AywGL43aat4NbUzBhyVz9ZuOyiAr/OXdI
- bXxKxMh9RddAlzTH+BkMonRUNYo/RWug5QyKqDZ61M+emIk2QRb5HgYl3JX7WUwI7XRb
- eeoA==
-X-Gm-Message-State: AB4q+uFDmSeQZjsfSV4P7QUxMkot7hfMps/yy25oqXTGojnOe0SC5jwn
- /7Ox9JEjjckIeX5n+QtX8r5h2kbuOFTYY92bJevFVjNBTL1KjWL1HsJE
-X-Gm-Gg: AZFdTZdJ5IWhOvjUhIB6fRJfo6ZUMdpYX5x0q7nHpV86g29d+6j3KuqGkUN+0h63VRa
- Z7H2nwOIbmtyhzWl/JJnvRRV2tKUQMTAjTYpaVs/dfgA+NuFTnmJfBL8+KEdzivjaxgmmW4Bmrd
- xWYnRwUufKH8Hc9OC9IdSdPUIm8KkwDFB9IUtCSwV5WA5QD07vsBVcsS6MrHDVZdJpAXFSQVzsx
- B2LL/3QDmc9ujW2RRX4yLkA+NYTIeh7bMOd2TQ+Doay2YVhRtDz4JRp8NQx5bqKld3tqWjEYYwt
- p0DZ1cq9k++06ZgiU3QN4ytr84575mcy3vyYn54hgu+vG04+6j4t3pYkiAfcabKBr+c/JvswtfP
- h3hudmkzFqE8+L4Fhx5P+LsIzafCjnVQ8cPxRDX9bJvvkoU6+EGcztRYtze3EyiqE3ZeUgI91Vd
- SpHGDWJbaGMtajjCDA/ByqNasaXhR3IAC9Z8iSj3Cq2/WvWivW2J6t+yTZJ+JoI02mpZDPfuHjs
- kRImQnoqlXZzUsjf4aGPmxhgRd/p4AwcPFlMoQ3vMqATqP1pfw67KL9EwKf36GuhUuA8jkmQHt9
- NtZyaSEjWlWCkJKrTCCgkLr0ygv5WzCK92PdIGXhoM1JC8y+YDHYvFdD2ITe5MM2r/T0zyX0aLt
- 2yhBxM16Thb459zfCVhgbQiwU7Egx/NeeUCleWA5rWiMS6yTesEzRSGcGyhhdOOM=
-X-Received: by 2002:a05:690c:698a:b0:8b4:fd7b:be17 with SMTP id
- 00721157ae682-8b9269422e3mr2287257b3.27.1797970831546; 
- Tue, 22 Dec 2026 12:20:31 -0800 (PST)
+ bh=tceDgsajgWYirHKaTcPuakxzwhx7P7MfrNzKCOqarUw=;
+ b=hkl3usUNFhTFoJKIDaayf+mI0jWv7fP5IQMvKHqOLpq3ZsTK0xTj7vPeccQ9jhDA7A
+ ZLltpN1sOsbQ0HT7vPCFgonb7vQL+BxjHH19lwwsTFK4NQs7c+8+27UMBy9LxD8kOL0d
+ 3Qdos0LWEjajKjNnP7UfK5I5nRNFlwV4haRj1vkdkNbkSgk7CvWcRsTrKAQEEtFYbp5A
+ XQ97sz1I8NxEEwx5+cjSiJE8SDaglcaUnkycXDJblh2us1+GlVzk2lwupYYk5IQKbEm2
+ WCic8VL+ijS4RmmA+Bx+nNQ0y5cQJVIfmPrZ2be450yBDc/OJuuzIqBxJ2fqJ/TIGlJt
+ /QDQ==
+X-Gm-Message-State: AB4q+uFpO9I0WymTkHsyrN8uZNgjogpUmXkp4rDmuFOOi7BtMR57k1wB
+ RYewDhL42GVCTpY/8OrE4zhS66GKuvBp1CPrZt1dnP22cA1zR9LMXINR
+X-Gm-Gg: AZFdTZea4meY0I+byq6XnE+qukJ1sai5sgBECykAMeCcWVqRYTDhLlYpGbFNz1nOXqu
+ B3WXUwwJt54m8BPDnhv/4mIWCT/pWnt2NMw2xTcC7i4Q9QUHrSUledX+2r20tuXTYullaJr0Xpg
+ RVClSvsLpZUF58+GMLDNWO+nC5zQ+OkimzWArgdp0CaxMDCJWmJDKIPJvFtgX5JNaKXeyrSLSaM
+ eujeoAV1fI9pT1k2KW+CIp2OZk/zOB0Qhtlgsd/FQoiNbmp6kw7PlFlD/HYnhXvzC+QeT1Mb57n
+ jQKj8m56TIRD3yXfnKoTPJ5x+mh0CjiCi+WjC7WxPVeQ+pvAZ06ajrd8VWKpulHsw8wj+l2Somm
+ AkinGd4fdR92M8xGK4rJddBdFtMi5wbY/uAkcJShaMGMnjv6aqpGM5DukdJtIlhqCE6o6T6XYQw
+ RlORcOEpS3GnFTKTMEyThSWl5nnrecRpuU0bg87sqwjBbkJ3tK0B9lMSuJvyFY7jAXKhNlT1Wox
+ /3Huwazj0IAFWdfTGjsIbpOFLQ7jj6LYqRwPJW0iIIQIUScmM0LJV8CWGI25wQxd0rNYka849XY
+ BCYXh3sh976Ym/jtLYnm2Qfs27VMAfObKkunyeWTF5zusnj9bDzmVMNzDlMIsZuYjtr3hBsDq/e
+ vE2GOrqkuQkroWh9rcSlJKQiLYuzYueCmoLWIaF8ovF4oMkB9vi4hKT9dL7ucrCg=
+X-Received: by 2002:a05:690e:4889:10b0:681:eea6:4a7e with SMTP id
+ 956f58d0204a3-6820e999b5bmr798636d50.22.1797970833233; 
+ Tue, 22 Dec 2026 12:20:33 -0800 (PST)
 Received: from localhost ([2600:1702:7a90:6f9f:8bc4:8aec:108d:7a04])
  by smtp.gmail.com with ESMTPSA id
- 00721157ae682-8b8ffb5841bsm32975587b3.17.2026.12.22.12.20.30
+ 00721157ae682-8b8e2ed63b0sm52634147b3.31.2026.12.22.12.20.32
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 22 Dec 2026 12:20:30 -0800 (PST)
+ Tue, 22 Dec 2026 12:20:32 -0800 (PST)
 Received: from [10.0.0.45] (wg-ocga2026 [203.0.113.45])
  by framework [203.0.113.13] (msmtpd) with ESMTP;
- Tue, 22 Dec 2026 15:20:29 -0500
+ Tue, 22 Dec 2026 15:20:31 -0500
 From: Matt Turner <mattst88@gmail.com>
-Date: Tue, 22 Dec 2026 15:20:27 -0500
-Subject: [PATCH RFC 1/5] drm: disable write-combined GTT memory on parisc
+Date: Tue, 22 Dec 2026 15:20:28 -0500
+Subject: [PATCH RFC 2/5] drm/radeon: make ring and IB writes visible to the
+ GPU on parisc
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-b4-parisc-radeon-coherency-v1-1-116577b78bd9@gmail.com>
+Message-Id: <20261222-b4-parisc-radeon-coherency-v1-2-116577b78bd9@gmail.com>
 References: <20261222-b4-parisc-radeon-coherency-v1-0-116577b78bd9@gmail.com>
 In-Reply-To: <20261222-b4-parisc-radeon-coherency-v1-0-116577b78bd9@gmail.com>
 To: Alex Deucher <alexander.deucher@amd.com>, 
@@ -85,12 +86,12 @@ Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
  linux-parisc@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Matt Turner <mattst88@gmail.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1834; i=mattst88@gmail.com;
- h=from:subject:message-id; bh=h7h0FrpvFOXsPlu3LR/bnovLrWSiabgN7k8Wx6t1DGQ=;
- b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLK1bnfVPWU96XXynqturKnpZROXrhe2txQr6ma2GMw7b
- bt9doJBx0QWBjEuBksxRZa49Yoss9p2LPU5Lf0LZg4rE8gQaZEGBiBgYeDLTcwrNdIx0jPVNtQz
- BDJ0jBi4OAVgqo+WMPwVO322ziqL/aOKsk2+i7v0SvVfE1ku7dr69VP+on8T/5mnMfzhku98n/e
- 14Z6n5PJ3s0udqo+tPZaq8KLYyijvatBR4wo2AA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3778; i=mattst88@gmail.com;
+ h=from:subject:message-id; bh=cY5i4Y+B4nxpMHnmzZiLpmvh8ZQ1crlvY9cmGXv83h0=;
+ b=kA0DAAoWrOspdAyaTpcByyZiAGsq24uh3n0hscvdnrAzwf84t7nkcKN5heegmH3aTm9C8088j
+ oiRBAAWCgA5FiEEXq8hBJqGuKVMyxv6rOspdAyaTpcFAmsq24sbFIAAAAAABAAObWFudTIsMi41
+ KzEuMTIsMiwyAAoJEKzrKXQMmk6XpQIBAMWmWA9IK943JIKkw8WLm1l/ZE7Kerpc3GXFRiwd8c6
+ mAP9KVPjRkwlTPLxJX7/sqZRe5aaOwqCyQtpGT73SbkAECg==
 X-Developer-Key: i=mattst88@gmail.com; a=openpgp;
  fpr=3BB639E56F861FA2E86505690FDD682D974CA72A
 X-BeenThere: amd-gfx@lists.freedesktop.org
@@ -111,47 +112,103 @@ X-Spam-Status: No, score=-14.7 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On an HP C8000 with an RV730 (Radeon HD 4650 AGP), the first draw from
-Mesa hangs the GPU: GRBM_STATUS shows VGT, PA, SPI and SH busy, and
-SRBM_STATUS shows the memory controller busy forever. A soft reset
-then fails with "Wait for MC idle timedout" and the ring test fails.
+radeon writes the CP ring and indirect buffers through ttm_bo_kmap(),
+which vmap()s the GTT pages of multi-page buffers. On CPUs with
+virtually indexed data caches the vmap alias can sit in cache lines
+that DMA does not snoop. On PA-RISC, the IOMMU programs each mapping's
+coherence index from the linear-map address of the page, not the vmap
+address the CPU wrote through. The GPU then fetches stale ring or IB
+contents and the ring test or IB test times out. On an HP C8000
+(PA8900, Pluto IOMMU), a Radeon 9100 (R200), a Radeon 7500 (R100) and
+a Radeon HD 4650 (RV730) all fail the ring test.
 
-radeon uses its own PCIE GART on this card (agpmode=-1), not the AGP
-GART. Mesa allocates its upload buffers with RADEON_GEM_GTT_WC, so
-radeon maps them through unsnooped GART entries. The kernel's own GTT
-buffers (ring, IBs, writeback) are cached and snooped, which is why the
-ring, IB and copy tests pass. With all of Mesa's buffers in VRAM, or
-with R600_DEBUG=nowc, the same piglit test passes, so the GPU's reads
-through unsnooped GART entries appear to be what never completes.
+Flushing the vmap alias with flush_kernel_vmap_range() fixes that, but
+on PA8800/PA8900 it flushes the whole data cache on every CPU with an
+IPI. Doing that for the ring and each IB made every DRM_RADEON_CS ioctl
+take about 10 ms.
 
-PA-RISC has no write-combining anyway: pgprot_writecombine() falls
-back to pgprot_noncached(). Return false from drm_arch_can_wc_memory()
-so radeon and amdgpu keep GTT memory cached and snooped.
+Instead, have radeon_bo_kmap() return the linear-map address of a cached
+GTT BO on parisc when its pages are physically contiguous. The GPU's
+snoop finds those lines, so no flush is needed. On the C8000 the rings,
+the IB pool and the writeback page were all contiguous. If a BO's pages
+are not, warn and vmap() them as before; the ring and IB tests then
+catch a ring or an IB pool that the GPU cannot see.
 
 Signed-off-by: Matt Turner <mattst88@gmail.com>
 ---
- include/drm/drm_cache.h | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ drivers/gpu/drm/radeon/radeon_object.c | 44 ++++++++++++++++++++++++++++++----
+ 1 file changed, 40 insertions(+), 4 deletions(-)
 
-diff --git a/include/drm/drm_cache.h b/include/drm/drm_cache.h
-index 08e0e3ffad13..e38d5c735a89 100644
---- a/include/drm/drm_cache.h
-+++ b/include/drm/drm_cache.h
-@@ -67,6 +67,14 @@ static inline bool drm_arch_can_wc_memory(void)
- 	 * optimization entirely for ARM and arm64.
- 	 */
- 	return false;
-+#elif defined(CONFIG_PARISC)
-+	/*
-+	 * PA-RISC has no write-combining: pgprot_writecombine() is
-+	 * pgprot_noncached(). On at least the HP C8000, GPU reads through
-+	 * unsnooped GART entries appear never to complete, so keep GTT
-+	 * memory cached and snooped.
-+	 */
-+	return false;
- #elif defined(CONFIG_LOONGARCH)
- 	/*
- 	 * LoongArch maintains cache coherency in hardware, but its WUC attribute
+diff --git a/drivers/gpu/drm/radeon/radeon_object.c b/drivers/gpu/drm/radeon/radeon_object.c
+index bf94fa86f29c..b8975895e6bd 100644
+--- a/drivers/gpu/drm/radeon/radeon_object.c
++++ b/drivers/gpu/drm/radeon/radeon_object.c
+@@ -36,6 +36,7 @@
+ 
+ #include <drm/drm_cache.h>
+ #include <drm/drm_prime.h>
++#include <drm/ttm/ttm_tt.h>
+ #include <drm/radeon_drm.h>
+ 
+ #include "radeon.h"
+@@ -215,6 +216,38 @@ int radeon_bo_create(struct radeon_device *rdev,
+ 	return 0;
+ }
+ 
++/*
++ * ttm_bo_kmap() vmap()s a buffer of more than one page. PA-RISC DMA snoops
++ * the cache at the kernel linear-map address, so writes through the vmap
++ * alias must be flushed, and flush_kernel_vmap_range() on PA8800/PA8900
++ * flushes the whole data cache on every CPU. If the pages of a cached GTT
++ * BO are physically contiguous, return their linear-map address instead,
++ * which needs no flush. TTM allocates the largest blocks it can, so only
++ * fragmented memory should break up a BO as small as the ring.
++ */
++static void *radeon_bo_kmap_linear(struct radeon_bo *bo)
++{
++	struct ttm_buffer_object *tbo = &bo->tbo;
++	struct ttm_tt *ttm = tbo->ttm;
++	unsigned long i, pfn;
++
++	if (!IS_ENABLED(CONFIG_PARISC) || !tbo->resource ||
++	    tbo->resource->mem_type != TTM_PL_TT || !ttm || !ttm->pages ||
++	    !ttm_tt_is_populated(ttm) || ttm->caching != ttm_cached)
++		return NULL;
++
++	pfn = page_to_pfn(ttm->pages[0]);
++	for (i = 1; i < ttm->num_pages; i++) {
++		if (page_to_pfn(ttm->pages[i]) != pfn + i) {
++			dev_warn_once(bo->rdev->dev,
++				      "GTT BO is not contiguous, its kernel mapping is not coherent\n");
++			return NULL;
++		}
++	}
++
++	return page_address(ttm->pages[0]);
++}
++
+ int radeon_bo_kmap(struct radeon_bo *bo, void **ptr)
+ {
+ 	bool is_iomem;
+@@ -231,11 +264,14 @@ int radeon_bo_kmap(struct radeon_bo *bo, void **ptr)
+ 		}
+ 		return 0;
+ 	}
+-	r = ttm_bo_kmap(&bo->tbo, 0, PFN_UP(bo->tbo.base.size), &bo->kmap);
+-	if (r) {
+-		return r;
++	bo->kptr = radeon_bo_kmap_linear(bo);
++	if (!bo->kptr) {
++		r = ttm_bo_kmap(&bo->tbo, 0, PFN_UP(bo->tbo.base.size),
++				&bo->kmap);
++		if (r)
++			return r;
++		bo->kptr = ttm_kmap_obj_virtual(&bo->kmap, &is_iomem);
+ 	}
+-	bo->kptr = ttm_kmap_obj_virtual(&bo->kmap, &is_iomem);
+ 	if (ptr) {
+ 		*ptr = bo->kptr;
+ 	}
 
 -- 
 2.56.1
