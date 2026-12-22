@@ -2,49 +2,80 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 149AA606A31A
-	for <amd-gfx@archiver.kernel.org>; Wed, 23 Dec 2026 08:47:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C199E606A31A
+	for <amd-gfx@archiver.kernel.org>; Wed, 23 Dec 2026 08:47:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=cwooper.dev header.i=@cwooper.dev header.a=rsa-sha256 header.s=key1 header.b=ihs8ZwKk
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bE9ZNWsR
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D298010F132;
-	Wed, 23 Dec 2026 08:47:12 +0000 (UTC)
-Received: from mta1.migadu.com (out-156.mta1.migadu.com [95.215.58.156])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C61EB10EA6F
- for <amd-gfx@lists.freedesktop.org>; Wed, 23 Dec 2026 02:33:27 +0000 (UTC)
-X-Envelope-To: amd-gfx@lists.freedesktop.org
-DKIM-Signature: a=rsa-sha256; bh=Ef3zsdcdy/CNE6t0hcCwBlxvzhGOII/ayLfbrpllJXY=; 
- c=simple/simple; d=cwooper.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797993205; v=1; x=1798598005;
- b=ihs8ZwKkTczMWwTfdl4mLbGsbsl/wN7E4W5eftS7zV5n2xjYMQEPDeXY7kkCylXwIwBMRtHZ
- D0EsoSF39kJIM2gLh/ST2ORv06XraOvhr/3j4pMarI+QDzrVNxvZpdnb1Hfig041wRTLPTrjDm6
- wq1FaZKRK5kFtmANJ02+2no8huT+t2XIs5KOYvy5i42odLM6lX8X7v/zAGSWqXD4nU7wJe63ihR
- DVGgW9vH5sr1UQ9ewU9QRZRWhy7KvuepT8wKDJg18KN8YR0pDABaljIotbBDHmnpthUdAUarTVv
- LA1dFDYoULc/N8WpW4x2ivUNbVnI4CP2CixAe8P6cRKzw==
-X-Envelope-To: amd-gfx@lists.freedesktop.org
-Received: by smtp.migadu.com with ESMTPS id aacfc5b5b8965250;
- Wed, 23 Dec 2026 02:33:25 +0000
-X-Mizu-Trace-ID: aacfc5b5b8965250
-X-Migadu-Flow: FLOW_OUT
-From: Cooper Morgan <ext-github@cwooper.dev>
-To: Bert Karwatzki <spasswolf@web.de>
-Cc: Alex Deucher <alexander.deucher@amd.com>,
- Rafal Ostrowski <rafal.ostrowski@amd.com>,
- Mario Limonciello <mario.limonciello@amd.com>,
- Mikhail Gavrilov <mikhail.v.gavrilov@gmail.com>,
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
- Thomas Gleixner <tglx@linutronix.de>, amd-gfx@lists.freedesktop.org,
- linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] drm/amd/display: fix usage of DC_FPU_{BEGIN,
- END} with PREEMPT_RT
-Date: Tue, 22 Dec 2026 18:33:13 -0800
-Message-ID: <20261223023314.16515-1-ext-github@cwooper.dev>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20260807125832.157856-1-spasswolf@web.de>
-References: <20260807125832.157856-1-spasswolf@web.de>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 37B9C10F133;
+	Wed, 23 Dec 2026 08:47:18 +0000 (UTC)
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com
+ [209.85.128.43])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6DE0610E4DB
+ for <amd-gfx@lists.freedesktop.org>; Tue, 22 Dec 2026 23:11:23 +0000 (UTC)
+Received: by mail-wm1-f43.google.com with SMTP id
+ 5b1f17b1804b1-4bbd2c5931bso8874365e9.2
+ for <amd-gfx@lists.freedesktop.org>; Tue, 22 Dec 2026 15:11:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797981082; x=1798585882; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=a9ePjrwwUgxnd8sVVqNHZ2ww2hQ2lg5ByGmFvFeutvE=;
+ b=bE9ZNWsR4hQwHq3zK+UKFnR6ZVgR6vRHD5amx5UqNp3P//7kd94FBnmyEqtrRxedgi
+ FFNO+dqA96rlgoFRNfCMJzjgRXzRzM1LhxIteFv8GZi/H3WNo0Wk++jBa72GfMUlZEh3
+ d+clDTy4jkuqm30dDyYrVhyYsxq57qSWUQZoqlnPzBm5j/rYWWYnwAJPXHJJdi5jAogA
+ K9cXYkr0PHcPLKHKrtOCCN1ILeAMiy4JnSzbO52s9PhxxO1HunsOZMcpLhQm6CqhRJp7
+ vB6ERMTmntFUXfvkViATzE/Bd8GFNMzYg/rLfTZ1gF7DBsMckAQJAZWnQP2Vu3P2GzcJ
+ JvYg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797981082; x=1798585882;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=a9ePjrwwUgxnd8sVVqNHZ2ww2hQ2lg5ByGmFvFeutvE=;
+ b=e3WWaaW/xezpeA5s2bmjSkHHoGocxQdSos4zCIqxPINQvCWWha0f+i4G6IQ89Dn3r2
+ hEhB07qZX37JINkaGTkrjPJ270MnOeBdGMD5VVx1FrpNQwCMMTTAKehtdhhWF3obZdhC
+ ReKW73SZGHNukWbN7Bk4bQzzdsTsjOhNv54tYzfY09tBb17JCAMDG683f/I+pQzjmsa+
+ 7I1Qe1Cw3ISqjNexSx8bxmpG5qfQq2VZP1KQcihEttc7dwA3SCxD8oasK9Ak413b3SIL
+ yE//Z/jNY20Wmuad6dAeGoXiG6ThbVO2mhJmOAD/sb4JNPQS04ZJEUUaC4fy8gxzrGpb
+ 4QDQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErHwzd0NkJN479P0wVYB6qCSlwb+A3o1fJ1QC+c2Y16B5EAaB46wddQPzOH5vmO26KfZF2tIlYE+@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uHxEjhXzzt4D7Qr3cWuNUe/yzNlbyUK6NlmWEPyMwkLP3LGt6T3
+ hQX0PbfaxC4KSkFiUDy3WHu2MIQbvEyhEMaZs1KOBBwaVtEjj02alWg4
+X-Gm-Gg: AZFdTZfNfaXfW+dDTjmUtKfR1W1tocZ6rlGWK1pKs64VXyLO3qmC7Yd4Nk6370DPNmw
+ 1nhx/ufInJfUmkDaV7GDe1nKW+vybLXUgeU8C4ffvXwhYU1vwlNDDRhQIxLpKkN/TPwiVHPuOz5
+ 2TrKcsOf3ZFFvgPCmPmXtoHsTC0Tl6cwzeGtxavalWQSLEgMxicetOS85HOPOjXgJ09HCsC4M3s
+ rN2DtfYuh9N5Ya0kM3mOBzK/NdUf2YNMNn2eqjeqLxNvlDXEQjkIC/fZE1nWy4v87rUtd+ynRpY
+ sA3Afj9xBRKuKPKBTyzdqIVfycETZrTjDk7BBU/0eWAQjw3Hs0x+A6D0MgYYqB3dXB3Z4brlRrM
+ 6X8e2Zy3Lhd5AD0KiS3+8MkaLfL2L2VCgT77YeXHniiWIDbytBRnnUpcr6ftZGBWSDQXwZtwa5t
+ XpQk1vja8yXxPzzeaG/UBZPtZUrP3COfSn9hInKWBXYTbjyiuJ0jZRvuGFEd+LInTI5CrDebeR/
+ aoXP+wC7RznpbsEQmikqcI78Y9lveqbAB3gTw/eNYACvnX3sqAUs40oP8xxoWgIEn1so8LFs8DL
+ FRbGdB7ERrHn9d5ik1pe3Vq+4kHoApQsR19z5zQxExYq9U8jdQ==
+X-Received: by 2002:a05:600c:3e85:b0:4bd:803c:837 with SMTP id
+ 5b1f17b1804b1-4bdcf8cc201mr65693705e9.17.1797981081678; 
+ Tue, 22 Dec 2026 15:11:21 -0800 (PST)
+Received: from localhost ([5.83.201.169]) by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4efc12e8f12sm18748071f8f.37.2026.12.22.15.11.21
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 22 Dec 2026 15:11:21 -0800 (PST)
+From: Colin Ian King <colin.i.king@gmail.com>
+To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
+ Rodrigo Siqueira <siqueira@igalia.com>,
+ Alex Deucher <alexander.deucher@amd.com>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Gaghik Khachatrian <gaghik.khachatrian@amd.com>,
+ amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
+Cc: kernel-janitors@vger.kernel.org
+Subject: [PATCH][next] drm/amd/display: remove duplicated semicolon after end
+ of a statement
+Date: Tue, 22 Dec 2026 23:11:19 +0000
+Message-ID: <20261222231119.4136709-1-colin.i.king@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Wed, 23 Dec 2026 08:46:20 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
@@ -57,38 +88,35 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
 	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Bert,
+There is a variable declaration statement that ends with two semicolons.
+Clean this up by removing the extraneous semicolon.
 
-Your patch also fixes a problem on normal, non-RT kernels that a lot of
-people have started hitting on 7.3.9:
+Signed-off-by: Colin Ian King <colin.i.king@gmail.com>
+---
+ drivers/gpu/drm/amd/display/dmub/src/dmub_dcn60.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-https://gitlab.freedesktop.org/drm/amd/-/issues/6307
+diff --git a/drivers/gpu/drm/amd/display/dmub/src/dmub_dcn60.c b/drivers/gpu/drm/amd/display/dmub/src/dmub_dcn60.c
+index 384bdb0410f1..599e90e8ab47 100644
+--- a/drivers/gpu/drm/amd/display/dmub/src/dmub_dcn60.c
++++ b/drivers/gpu/drm/amd/display/dmub/src/dmub_dcn60.c
+@@ -102,7 +102,7 @@ void dmub_dcn60_reset(struct dmub_srv *dmub)
+ 	const uint32_t timeout_us = 1 * 1000 * 1000; //1s
+ 	const uint32_t poll_delay_us = 1; //1us
+ 	uint32_t i = 0;
+-	uint32_t enabled, in_reset, scratch, pwait_mode, outstanding_req;;
++	uint32_t enabled, in_reset, scratch, pwait_mode, outstanding_req;
+ 
+ 	REG_GET(DMCUB_CNTL,
+ 			DMCUB_ENABLE, &enabled);
+-- 
+2.55.0
 
-Since commit 693c2e04e3f1 ("mm: kvmalloc: Bail if called with soft or hard
-IRQs disabled"), kvzalloc() can't fall back to vmalloc inside
-DC_FP_START(). So, when there's no free order-7 block, the phantom plane
-allocation fails, and the driver panics right after.
-
-I tested your patch on an RX 9070 XT with Fedora's 7.3.9. I split up every
-free order-7 block in memory, then switched the refresh rate back and forth
-for a minute. Without your patch, 24 allocations failed. With it, 13 fell
-back to vmalloc and none failed.
-
-Both runs also had a one-line fix for the panic itself, which I'm sending
-separately. It stops the crash, but the allocation would still fail without
-yours.
-
-Tested-by: Cooper Morgan <ext-github@cwooper.dev>
-
-It still applies to 7.3.10 and mainline. Alex, could this one get picked
-up?
-
-Thanks,
-Cooper
