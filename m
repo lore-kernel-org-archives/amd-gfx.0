@@ -2,43 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27776606A31A
-	for <amd-gfx@archiver.kernel.org>; Tue, 22 Dec 2026 22:18:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8CFA606A31A
+	for <amd-gfx@archiver.kernel.org>; Tue, 22 Dec 2026 22:35:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lKlaKIm1
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=gDY7QOoN
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BC46F10F08E;
-	Tue, 22 Dec 2026 22:18:14 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id D989D10F08E
- for <amd-gfx@lists.freedesktop.org>; Tue, 22 Dec 2026 22:18:08 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 890EC4344D;
- Tue, 22 Dec 2026 22:18:08 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 587751F000D9;
- Tue, 22 Dec 2026 22:18:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797977888;
- bh=WNS6B92lwo8rsIv/RuffTm55Evrw6t232gcWCiMzCgQ=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=lKlaKIm1XN4Gf4AczfruHVTwXp9xkPQHNdAoisdGHqxeHVCzI3GJOUQi4wxUIy+MF
- BjY1IaMXsWVS/Mck7M5Zbp2VYMHlOEaHFaZrHKmZdOsuQq/MEZs7FpPRC1UDX8cjfV
- FmrKaX6rIiwiQxCyxFwNMtnQdUnCj6EhDpN1ueED3fKeap62c72ZNY6Fu4u6HZ4lb/
- 6Nk3ho1GBAEf7Z4BOQGxTp9JGcAZGnh37r3GzUQaMHMbqHeVizmJ0ioHFV/zGL9YwN
- SZ3wfm86yAY25k2R+PJlpAlbPb6Dy9287AGDgMPrd1da0wUOorHWIf0RX+MokjfeIR
- 9eLil5hCKd2aQ==
-Message-ID: <sashiko-outbox-285092@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] drm/amdgpu: fix undefined shift on out-of-range
- partition mode
-To: "Siwei He" <siwei.he@amd.com>, amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261222220711.3718479-1-siwei.he@amd.com>
-References: <20261222220711.3718479-1-siwei.he@amd.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7579C10F0B8;
+	Tue, 22 Dec 2026 22:35:00 +0000 (UTC)
+Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B27F310F0B8
+ for <amd-gfx@lists.freedesktop.org>; Tue, 22 Dec 2026 22:34:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com; 
+ s=20170329;
+ h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:
+ Cc:To:From:From:Reply-To; bh=JICLOX+HQIe5CKbgQQNUIstu1YuiXxLr2Ayiif2Ae6w=;
+ t=1797978894; x=2113338894; b=gDY7QOoNqyFZ0eouDCIbHI9ubWH89/DdFSXtj0PFX6YeeWD
+ yoZsAI6eWhrSv+Qku5vGFcJ3eslzzxHovzzkcIokR+B+eqEfej3J3fzOnbUF5DYfRuQPaxBHTmKGg
+ I9ym1hd15UzjNSz7mS9au5edDvK37reAUI5u88ZyVbXGJbT9lQb38DQt5WReiW0yjxSMhK9ARtHLA
+ VFRcPhj4uVghpj75QWCZ43UFW6ieL0usnsJVCL6s3mIiNSD5WLan6duScxIYdWuMU7d8wMF+reRH5
+ Ep1r0moAFjy3zMNHAnjIHOCHGntryQrDrO7lxeZNHJGFHkRghqzDAZB+zY7a1yyw==;
+Received: from d209-89-236-181.abhsia.telus.net ([209.89.236.181]
+ helo=atmagalia.internal) by fanzine2.igalia.com with esmtpsa 
+ (Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
+ (envelope-from <siqueira@igalia.com>) id 1xg8RY-00000009HO5-2xTq;
+ Tue, 22 Dec 2026 23:34:53 +0100
+From: Rodrigo Siqueira <siqueira@igalia.com>
+To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
+ Alex Deucher <alexander.deucher@amd.com>, Alex Hung <alex.hung@amd.com>
+Cc: amd-gfx@lists.freedesktop.org, kernel-dev@igalia.com,
+ Daniel Wheeler <daniel.wheeler@amd.com>, Melissa Wen <mwen@igalia.com>,
+ Rodrigo Siqueira <siqueira@igalia.com>, stable@vger.kernel.org
+Subject: [PATCH] drm/amd/display: Only apply a new CRTC regamma in a stream
+ update
+Date: Tue, 22 Dec 2026 16:32:55 -0600
+Message-ID: <20261222223422.1295414-1-siqueira@igalia.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 22:18:07 +0000
+Content-Transfer-Encoding: 8bit
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -48,37 +49,132 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] drm/amdgpu: missing Fixes trailer for commit 3aa37922c66a
---
+With Gamescope on DCN321/DCN401 driving a 4K DP display at 120Hz or
+240Hz, a white flash appears for a few frames when the cursor is hidden.
+While the cursor is visible, Gamescope composes on the GPU and outputs
+content already encoded in PQ. When the cursor is hidden, it switches to
+direct scanout, so the display must now apply the PQ regamma itself.
+This transition changes the CRTC regamma without a modeset.
 
-commit 868efefee0d2a07aecb8f7f92c58f1a891b2727f
-Author: Siwei He <siweihe2@amd.com>
+Without a modeset, the old and new CRTC states share the same
+dc_stream_state. However, amdgpu_dm_atomic_setup_commit() writes the new
+output TF directly into that shared stream before commit_tail runs, so
+the stream carries the new regamma while the old planes are still in
+use.
 
-> drm/amdgpu: fix undefined shift on out-of-range partition mode
->
-> Bound the mode against the partition mode enum before using it as a
-> shift count.
->
-> Signed-off-by: Siwei He <siwei.he@amd.com>
+To address the issue where the stream is shared with the old state,
+build the output TF in a buffer owned by the new dm_crtc_state and pass
+it to DC through a new dc_stream_update field, out_tf_update, so DC
+applies it with the new CRTC state. This modification avoids the double
+PQ regamma and addresses the white flash issue.
 
-[Severity: Low]
-This fixes the unbounded BIT(px_mode) shift introduced when
-__aqua_vanjaram_get_px_mode_info() was added and wired into
-__aqua_vanjaram_is_valid_mode().  Should this include:
+Cc: stable@vger.kernel.org
+Closes: https://gitlab.freedesktop.org/drm/amd/-/work_items/4877
+Signed-off-by: Rodrigo Siqueira <siqueira@igalia.com>
+---
+ .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c  | 18 ++++++++++++++++++
+ .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h  |  8 ++++++++
+ .../amd/display/amdgpu_dm/amdgpu_dm_color.c    |  2 ++
+ .../drm/amd/display/amdgpu_dm/amdgpu_dm_crtc.c |  2 ++
+ 4 files changed, 30 insertions(+)
 
-  Fixes: 3aa37922c66a ("drm/amdgpu: Use compatible NPS mode info")
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
+index 83eb5a7a15c6..9055e6317213 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
+@@ -4379,6 +4379,7 @@ static void amdgpu_dm_commit_planes(struct drm_atomic_commit *state,
+ 			bundle->stream_update.output_csc_transform =
+ 				&acrtc_state->stream->csc_color_matrix;
+ 			bundle->stream_update.out_transfer_func =
++				acrtc_state->out_tf_update ? acrtc_state->out_tf_update :
+ 				&acrtc_state->stream->out_transfer_func;
+ 			bundle->stream_update.lut3d_func =
+ 				(struct dc_3dlut *) acrtc_state->stream->lut3d_func;
+@@ -5371,6 +5372,23 @@ STATIC_IFN_KUNIT int amdgpu_dm_atomic_setup_commit(struct drm_atomic_commit *sta
+ 		    (dm_new_crtc_state->base.color_mgmt_changed ||
+ 		     dm_old_crtc_state->regamma_tf != dm_new_crtc_state->regamma_tf ||
+ 		     drm_atomic_crtc_needs_modeset(new_crtc_state))) {
++			/*
++			 * The old and new CRTC streams share the same DC
++			 * stream; therefore, we should preserve the TF in this
++			 * scenario; otherwise, we risk having the wrong TF for
++			 * a couple of frames.
++			 */
++			if (dm_new_crtc_state->stream == dm_old_crtc_state->stream) {
++				struct dc_transfer_func *out_tf;
++
++				out_tf = kvzalloc_obj(*out_tf);
++				if (!out_tf)
++					return -ENOMEM;
++
++				*out_tf = dm_new_crtc_state->stream->out_transfer_func;
++				dm_new_crtc_state->out_tf_update = out_tf;
++			}
++
+ 			ret = amdgpu_dm_update_crtc_color_mgmt(dm_new_crtc_state);
+ 			if (ret) {
+ 				drm_dbg_atomic(state->dev, "Failed to update color state\n");
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
+index b17bc1bfc45a..fede4eae54b0 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
+@@ -1146,6 +1146,14 @@ struct dm_crtc_state {
+ 	 */
+ 	enum amdgpu_transfer_function regamma_tf;
+ 
++	/**
++	 * @out_tf_update:
++	 *
++	 * Keep track of the TF that is used in the commit setup when the new
++	 * and old states share the same DC stream.
++	 */
++	struct dc_transfer_func *out_tf_update;
++
+ 	enum amdgpu_dm_cursor_mode cursor_mode;
+ };
+ 
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_color.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_color.c
+index e09a8a686ec9..d5f35ddad325 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_color.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_color.c
+@@ -1308,6 +1308,8 @@ int amdgpu_dm_check_crtc_color_mgmt(struct dm_crtc_state *crtc,
+ 		out_tf = kvzalloc_obj(*out_tf);
+ 		if (!out_tf)
+ 			return -ENOMEM;
++	} else if (crtc->out_tf_update) {
++		out_tf = crtc->out_tf_update;
+ 	} else {
+ 		out_tf = &stream->out_transfer_func;
+ 	}
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_crtc.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_crtc.c
+index 8d25b034111f..5835463466f6 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_crtc.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_crtc.c
+@@ -502,6 +502,7 @@ STATIC_IFN_KUNIT void amdgpu_dm_crtc_destroy_state(struct drm_crtc *crtc,
+ 	if (cur->stream)
+ 		dc_stream_release(cur->stream);
+ 
++	kvfree(cur->out_tf_update);
+ 
+ 	__drm_atomic_helper_crtc_destroy_state(state);
+ 
+@@ -541,6 +542,7 @@ STATIC_IFN_KUNIT struct drm_crtc_state *amdgpu_dm_crtc_duplicate_state(struct dr
+ 	state->crc_skip_count = cur->crc_skip_count;
+ 	state->mpo_requested = cur->mpo_requested;
+ 	state->cursor_mode = cur->cursor_mode;
++	state->out_tf_update = NULL;
+ 	/* TODO Duplicate dc_stream after objects are stream object is flattened */
+ 
+ 	return &state->base;
+-- 
+2.53.0
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222220711.3718=
-479-1-siwei.he@amd.com?part=3D1
