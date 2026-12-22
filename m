@@ -2,45 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7726606A31A
-	for <amd-gfx@archiver.kernel.org>; Tue, 22 Dec 2026 20:36:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B847D606A31A
+	for <amd-gfx@archiver.kernel.org>; Tue, 22 Dec 2026 20:37:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XY12dKrd
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nmGWab4o
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6864F10FC94;
-	Tue, 22 Dec 2026 20:36:02 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id CF63D10FC9A;
- Tue, 22 Dec 2026 20:35:56 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 53AAE10F039;
+	Tue, 22 Dec 2026 20:37:17 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BC1A910F039;
+ Tue, 22 Dec 2026 20:37:10 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id B7F6B4401B;
- Tue, 22 Dec 2026 20:35:56 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FD8C1F000DA;
- Tue, 22 Dec 2026 20:35:56 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 07083601C0;
+ Tue, 22 Dec 2026 20:37:10 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 927B51F000D9;
+ Tue, 22 Dec 2026 20:37:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797971756;
- bh=uKen+bw56DTDtBFqvOdjN/3ZvWk0GDJljPttNnuepVM=;
+ s=k20260515; t=1797971829;
+ bh=zunqfVwUZqX7Gb1jC7wYbez4gcUJF75ffdmcjRaSGdo=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=XY12dKrdaGq2IBMsBbk/KBukFZ01w+ZA0MHNE83QV/WUYkmsAq3zPfbxhy+xzHkiB
- qqGLbMSk5UuOdn55TxoqaZ/bViJiOn9ZAWwUKmtF5G9qnVOm5meEcUL58U9IBitOzl
- xlpBM06YrwG7fp7ntfXhAbOmpucK+9+su7oJPWeg7y/hyyMR2tJe113OqpxOBYpMGF
- qYCWlZVebNwLoFfe06Hq1Hqo2uODFe/hOraw96v9G9ttDswz0kJfy9L539R04Ewl4X
- 6+PW6C2kARNUvjwd6Cz7tyC5VVsqZmyfwTZbYDdG3nEhR2YG00xurr/5ql8rOT2RZ7
- UQ1UKlyDh53NQ==
-Message-ID: <sashiko-outbox-284943@kernel.org>
+ b=nmGWab4oZGYu9hAEanbQiF6HvmzQ+jmE2ce1hXsut+WT8Xk8QDQzXHnUh8wlb7+aF
+ 4tDVH/kI3Qw+sy5QSeDIQf27/cXw/xa0Iew+44rq9/sv/VN3gxm1oZf5c9OCCNoMF+
+ YfP7dyGPZA7HOID60/uyfuZcV+/BrqRSSKMBkR6cTnuYFWW8I0s4lSAYa/LM8jL6IO
+ EBokz7SXAR8jeAIQu/vJYTGnwgTcz4/MszXBQO0VdflmGafjT1eLMGcHGQr2zoFUh2
+ 9KQlfWa94+SU4f9LeLfQtEYqcB0Eg2tKXyHikotGC0pXkPjTOSIo3RLOkXM6VccSbg
+ PMKu5rxvK7Nyg==
+Message-ID: <sashiko-outbox-284945@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/6] drm/radeon: retry a GPU reset whose IB test fails
- after replaying the rings
+Subject: Re: [PATCH RFC 2/2] drm/radeon: optionally clear new VRAM buffers
 To: "Matt Turner" <mattst88@gmail.com>
-Cc: dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261222-b4-radeon-reset-v1-3-7ad648958880@gmail.com>
-References: <20261222-b4-radeon-reset-v1-0-7ad648958880@gmail.com>
- <20261222-b4-radeon-reset-v1-3-7ad648958880@gmail.com>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
+In-Reply-To: <20261222-b4-radeon-vramclear-v1-2-542c2476ef3a@gmail.com>
+References: <20261222-b4-radeon-vramclear-v1-0-542c2476ef3a@gmail.com>
+ <20261222-b4-radeon-vramclear-v1-2-542c2476ef3a@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 20:35:56 +0000
+Date: Tue, 22 Dec 2026 20:37:09 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -59,147 +58,128 @@ X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [High] drm/radeon: lock drop in radeon_gpu_reset() lets queued callers
-  preempt retry
-- [Medium] drm/radeon: spurious CS -EBUSY during radeon_gpu_reset()
-  retry window
+- [Medium] drm/radeon: radeon_clear_new_vram() fails >1022 MiB VRAM
+  allocs
+- [Medium] drm/radeon: radeon_clear_new_vram() races with GPU reset on
+  DMA ring
+- [Medium] drm/radeon: CRTC scanout and cursor skip
+  DMA_RESV_USAGE_KERNEL clear fence
+- [Medium] drm/radeon: missing HDP cache flushes around RV7xx DMA VRAM
+  clear
 --
 
-commit cece8963f1957a717b7897f827bfb2d1f93589c4
+commit 3e82865a80abb48b7cb32f59684f2612a25c6e4c
 Author: Matt Turner <mattst88@gmail.com>
 
-drm/radeon: retry a GPU reset whose IB test fails after replaying the rings
+drm/radeon: optionally clear new VRAM buffers
 
-This commit splits radeon_gpu_reset() into radeon_gpu_reset_once() and
-retries the reset once without replaying saved rings when the first
-attempt returns -EAGAIN.
+This commit adds a vramclear module parameter that uses the ASIC's DMA
+fill callback to asynchronously zero newly allocated user VRAM buffers
+and attaches the resulting fence as a kernel fence on the BO's
+reservation object.
 
-> diff --git a/drivers/gpu/drm/radeon/radeon_device.c b/drivers/gpu/drm/rad=
-eon/radeon_device.c
-> index 9e4dc4531c90f..3bc90a29f6961 100644
-> --- a/drivers/gpu/drm/radeon/radeon_device.c
-> +++ b/drivers/gpu/drm/radeon/radeon_device.c
-
-[ ... ]
-
-> @@ -1863,3 +1858,27 @@ int radeon_gpu_reset(struct radeon_device *rdev)
->  	up_read(&rdev->exclusive_lock);
+> diff --git a/drivers/gpu/drm/radeon/radeon_ttm.c b/drivers/gpu/drm/radeon=
+/radeon_ttm.c
+> index e7ab8162ac694..c41e2caf21190 100644
+> --- a/drivers/gpu/drm/radeon/radeon_ttm.c
+> +++ b/drivers/gpu/drm/radeon/radeon_ttm.c
+> @@ -185,6 +185,34 @@ static int radeon_move_blit(struct ttm_buffer_object=
+ *bo,
 >  	return r;
 >  }
+> =20
+> +/*
+> + * A buffer that gets VRAM without a move from elsewhere would otherwise=
+ show
+> + * whatever an earlier user left there. With radeon.vramclear=3D1, zero =
+it
+> + * if the DMA ring is running.
+> + */
+> +static int radeon_clear_new_vram(struct radeon_device *rdev,
+> +				 struct ttm_buffer_object *bo,
+> +				 struct ttm_resource *new_mem)
+> +{
+> +	struct radeon_fence *fence;
+> +	u64 addr;
+> +
+> +	if (!radeon_vram_clear || bo->type !=3D ttm_bo_type_device ||
+> +	    !rdev->asic->copy.fill ||
+> +	    !rdev->ring[radeon_copy_dma_ring_index(rdev)].ready)
+> +		return 0;
 
 [Severity: Medium]
-Can concurrent command submissions fail with -EBUSY during the window
-between the two reset attempts?
+Can radeon_clear_new_vram() race with radeon_gpu_reset() on the DMA ring?
 
-When the first attempt fails the GFX IB test, radeon_ib_ring_tests()
-clears rdev->accel_working under the read lock.  radeon_gpu_reset_once()
-then clears rdev->in_reset and drops exclusive_lock before the second
-attempt calls radeon_resume() to restore rdev->accel_working.
+radeon_mode_dumb_create() allocates a user VRAM buffer without holding
+rdev->exclusive_lock, and rv770_fill_dma() does not re-check ring->ready
+after acquiring rdev->ring_lock:
 
-CPU0                               CPU1
-radeon_gpu_reset()
-  radeon_gpu_reset_once(rdev, true)
-    downgrade_write(&exclusive_lock)
-    radeon_ib_ring_tests()
-      rdev->accel_working =3D false
-    rdev->in_reset =3D false
-    up_read(&exclusive_lock)
-                                   radeon_cs_ioctl()
-                                     down_read(&exclusive_lock)
-                                     if (!rdev->accel_working)
-                                       return -EBUSY;  <-- spurious failure
-  radeon_gpu_reset_once(rdev, false)
-    down_write(&exclusive_lock)
-    radeon_resume()
-      rdev->accel_working =3D true
+CPU0                              CPU1
+radeon_mode_dumb_create()         radeon_gpu_reset()
+  ...                               down_write(&rdev->exclusive_lock)
+  radeon_clear_new_vram()           r600_dma_stop()
+    sees ring->ready =3D=3D true          ring->ready =3D false
+                                    radeon_ring_backup()
+                                    radeon_asic_reset()
+    rv770_fill_dma()
+      radeon_ring_lock()
+      writes packets & DMA_RB_WPTR  <-- MMIO during reset, fill dropped
 
-Because radeon_cs_ioctl() checks !rdev->accel_working before
-rdev->in_reset, concurrent submissions arriving in that window fail with
--EBUSY instead of waiting for the retry, and RADEON_INFO_ACCEL_WORKING
-transiently reports 0 while acceleration is still being recovered.
+Because the fill packets are written after radeon_ring_backup(), they are
+wiped when r600_dma_resume() resets ring->wptr and DMA_RB_WPTR to 0,
+leaving VRAM uncleared or stalling waiters on the attached fence.
 
 > +
-> +/**
-> + * radeon_gpu_reset - reset the asic
-> + *
-> + * @rdev: radeon device pointer
-> + *
-> + * Attempt to reset the GPU if it has hung (all asics).
-> + *
-> + * Return: 0 for success or an error on failure.
-> + */
-> +int radeon_gpu_reset(struct radeon_device *rdev)
-> +{
-> +	int r =3D radeon_gpu_reset_once(rdev, true);
+> +	addr =3D rdev->mc.vram_start + ((u64)new_mem->start << PAGE_SHIFT);
+> +	fence =3D rdev->asic->copy.fill(rdev, addr,
+> +				      new_mem->size / RADEON_GPU_PAGE_SIZE, 0);
+> +	if (IS_ERR(fence))
+> +		return PTR_ERR(fence);
+
+[Severity: Medium]
+Can copy.fill() fail with -ENOMEM or -ENOENT for VRAM allocations larger
+than ~1022 MiB?
+
+On RV7xx, rv770_init() creates a 64 KiB DMA ring (16384 dwords, 16-dword
+aligned), and rv770_fill_dma() requests all num_loops * 4 + 8 dwords in a
+single radeon_ring_lock() call.  Buffers over ~1022.48 MiB exceed the
+ring's usable space in radeon_ring_alloc() (returning -ENOENT when the
+aligned count rounds to 16384, or -ENOMEM above 16384).
+
+Because radeon_bo_move() propagates that error directly out of
+ttm_bo_validate() and radeon_gem_object_create()'s retry still tries VRAM
+first, the allocation fails instead of falling back to GTT.  Chunking
+large fills across multiple ring submissions and keeping only the final
+fence would avoid the ring size limit.
+
 > +
-> +	/*
-> +	 * -EAGAIN: the GFX IB test failed after replaying the saved rings and
-> +	 * cleared accel_working, so the CS ioctl won't reset again. Reset once
-> +	 * more without replaying the rings.
-> +	 */
-> +	if (r =3D=3D -EAGAIN)
-> +		r =3D radeon_gpu_reset_once(rdev, false);
-> +
-> +	return r;
-> +}
+> +	dma_resv_add_fence(bo->base.resv, &fence->base, DMA_RESV_USAGE_KERNEL);
 
-[Severity: High]
-Will dropping exclusive_lock between the two attempts let a queued caller
-preempt the no-replay retry with save_rings set to true?
+[Severity: Medium]
+Do display scanout paths wait on this DMA_RESV_USAGE_KERNEL fence before
+programming the hardware?
 
-While the first attempt runs radeon_ib_ring_tests() under the read lock,
-other tasks that hit the same lockup queue on down_write(&exclusive_lock)
-in radeon_gpu_reset_once(rdev, true).  Because rw_semaphore wakes writers
-in FIFO order, a queued caller runs ahead of the second attempt.
+Neither avivo_crtc_do_set_base() nor radeon_crtc_cursor_set2() waits on
+the BO's reservation fences after pinning into VRAM, unlike
+radeon_crtc_page_flip_target().  A newly allocated VRAM framebuffer or
+cursor set immediately via DRM_IOCTL_MODE_SETCRTC or
+DRM_IOCTL_MODE_CURSOR2 can transiently scan out stale VRAM while the
+asynchronous DMA clear is still in flight.
 
-When the GFX IB test fails, radeon_ib_ring_tests() force-completes only
-ring 0 and returns without force-completing the other rings.
+[Severity: Medium]
+Are HDP cache flushes missing before and after the DMA clear on RV7xx?
 
-CPU0                               CPU1
-radeon_gpu_reset()
-  radeon_gpu_reset_once(rdev, true)
-    ...
-    downgrade_write(&exclusive_lock)
-    radeon_ib_ring_tests()
-      GFX IB fails; only ring 0
-      force-completed
-                                   radeon_gpu_reset()
-                                     radeon_gpu_reset_once(rdev, true)
-                                       down_write(&exclusive_lock)
-                                         (waits in FIFO queue)
-    rdev->needs_reset =3D true
-    up_read(&exclusive_lock)
-                                       acquires lock  <-- preempts retry
-                                       replays non-GFX rings without ring 0
-                                       DMA IB test fails; ring->ready =3D f=
-alse
-                                       rdev->needs_reset =3D false
-                                       up_read(&exclusive_lock)
-  radeon_gpu_reset_once(rdev, false)
-    if (!rdev->needs_reset)
-      return 0;
+rv770_fill_dma() commits with hdp_flush=3Dfalse, so buffered CPU writes left
+in HDP by a prior owner that freed its BO without submitting an IB can
+drain after the DMA fill and overwrite the zeroes.
 
-On R600+ GPUs, if the async DMA ring has a semaphore wait from
-radeon_sync_rings() for a signal on the discarded GFX ring, its IB test
-times out and clears ring->ready while radeon_ib_ring_tests() returns 0,
-leaving radeon_bo_move() permanently falling back to CPU memcpy.
-
-If replayed non-GFX commands fail the GFX IB test again, each queued
-caller cascades through another full ASIC reset and IB-test timeout.
-
-On R300-R520 GPUs with writeback enabled and a scratch_reg,
-radeon_fence_driver_force_completion() updates only writeback memory, so
-after radeon_suspend() disables writeback, radeon_fence_read() reads the
-stale scratch_reg and replays the hung GFX ring again.
-
-If a preempting reset fails permanently and clears rdev->needs_reset, the
-second attempt sees !rdev->needs_reset and returns 0 instead of the error.
-
-Tracking the no-replay state on rdev rather than as a local argument
-would prevent queued callers from replaying rings ahead of the retry.
+On the read side, r600_dma_fence_ring_emit() does not flush HDP and
+radeon_gem_fault() maps VRAM after waiting on the kernel fence without
+calling rdev->asic->mmio_hdp_flush(rdev), so a CPU mmap read can still hit
+stale HDP cache lines from an earlier user.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-b4-radeon-=
-reset-v1-0-7ad648958880@gmail.com?part=3D3
+vramclear-v1-0-542c2476ef3a@gmail.com?part=3D2
