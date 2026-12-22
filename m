@@ -2,62 +2,81 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18CDA606A31A
-	for <amd-gfx@archiver.kernel.org>; Tue, 22 Dec 2026 18:59:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 751CC606A31A
+	for <amd-gfx@archiver.kernel.org>; Tue, 22 Dec 2026 19:28:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=LihCdwO3
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LzErs9Dl
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A7ED010F019;
-	Tue, 22 Dec 2026 18:59:26 +0000 (UTC)
-Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 0060610F019
- for <amd-gfx@lists.freedesktop.org>; Tue, 22 Dec 2026 18:59:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com; 
- s=20170329;
- h=Content-Transfer-Encoding:Content-Type:Message-ID:Subject:Cc:To
- :From:Date:MIME-Version:From:Reply-To;
- bh=FY+/5HFtIRFpuFIZ4qOM3Mep7nL0fha9DRdCYaUHcmU=; t=1797965959; x=2113325959; 
- b=LihCdwO34v3HObFUPjFX06f2qAxTx2vw8oFqimyJe0AmTLpuB9y1w+evtv82eyJI8/h23mAYmTZ
- 99gu4WF9J0dI7MM01d+d1zYo19IDZiRvyN55HWwDw9DqaGfBzmcrhghoH3wmdxQv8bMYeqKGQOsEs
- AKrN9eOh4B7WgYbySlkR9re0LpUICKW9tl0WzCJgnyag2wsU8eEe27VTwVrH5hoPadk6qq5OKnK3y
- jmpgR/VVf8fNJOrdkwAk81rDi+Z5ldUonJXR36lck9amhDvXn/L94fOp4FS72nmmtKsjraseXg3ln
- jaAgD0WvCmXe/tz/XyxhZkwrZ22xHUxMMzIA==;
-Received: from maestria.local.igalia.com ([192.168.10.14] helo=mail.igalia.com)
- by fanzine2.igalia.com with esmtps 
- (Cipher TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
- (envelope-from <mwen@igalia.com>) id 1xg54r-00000009DoW-0o3t;
- Tue, 22 Dec 2026 19:59:13 +0100
-Received: from webmail.service.igalia.com ([192.168.21.45])
- by mail.igalia.com with esmtp (Exim) id 1xg54q-00000003qqa-1Tqo;
- Tue, 22 Dec 2026 19:59:13 +0100
-Received: from [127.0.0.1] (helo=webmail.igalia.com)
- by webmail.service.igalia.com with esmtp (Exim 4.98.2)
- (envelope-from <mwen@igalia.com>) id 1xg54q-00000005wAT-0t7k;
- Tue, 22 Dec 2026 19:59:12 +0100
+	by gabe.freedesktop.org (Postfix) with ESMTP id EC4C310E29F;
+	Tue, 22 Dec 2026 19:28:51 +0000 (UTC)
+Received: from mail-dl2-f6.google.com (mail-dl2-f6.google.com [74.125.229.134])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6B52788D18
+ for <amd-gfx@lists.freedesktop.org>; Tue, 22 Dec 2026 17:51:48 +0000 (UTC)
+Received: by mail-dl2-f6.google.com with SMTP id
+ a92af1059eb24-1397ad3d891so281030c88.0
+ for <amd-gfx@lists.freedesktop.org>; Tue, 22 Dec 2026 09:51:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797961907; x=1798566707; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=0V8dCQKHDDyDFlR7CKen5xGXbSTSugMionxEyHJbWRs=;
+ b=LzErs9Dl29m6TzfJ1eIiQ589VGgXmEyiHoG7HyYDU77Yb8OfXDMf7BrzMrjP2S4zKa
+ 0F30rRTVciKT6mC6uR+HXIFFOnPzHwJXJcqQPwXK5/HdK0Wjg8dQ6ca/zBFgH5kmctlB
+ auk7ytyQg1yzJh1JhoaUDy6T0jc60c2nN/8MRP1laEbOo8VY7c30Q2Duo3MdH6hOrLQy
+ rC6Xo9miOZTHp2I7v3B4WCG6yeIbsvuUHYwe4kQ4fz0oHv183f0+RXL/mTIh2uQsKxk4
+ mv/Md3LR0Bq6Ak1HEsk3iWhH4tFzmxR15+4UzJutdIsLKimu6W7X9X6CNvazBWaYMc9G
+ 4dDg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797961907; x=1798566707;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=0V8dCQKHDDyDFlR7CKen5xGXbSTSugMionxEyHJbWRs=;
+ b=zJZSneL+DqZgmy5UP6g6QWoMRL0rDxilaIZPTKDmnF8ECx1fVzN8EyAfpzQ6ffskQO
+ dYI6xMzVu88XK+GgHfK0H+lEXWC4CDsQSoe6Xd1y0CKX9kHYx3QievTbay4VwPDHmB0Y
+ 2J+k2VzYgi7LF6/uKKOrV/8UMfnI6suAk49IbQHLlQrdK3IbJ0Kq7YBif/tnn9nrpPlQ
+ IBlxy/lh7wytCurMLmifZHzINRpw4f0GguYkZzbLfWHLQOMc54REzw7joCjnt8XgAm3P
+ 1+XRUsRyT/WHGLZ8Dv/Lx6sAm0S9SJGN8K1trB5zWLLUkgJWamGNz5DdqZPVL/7mJzPk
+ POrQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFWmBF7h53gw8+fkzT3hl1sROWwvAArt/mluPeKFggGXCeVLgWX5ew7e2UVeJ917N5ztYjm60mC@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uGQabatEsP8i4gQpQX2wM29nINrJrnfcMR0xHtGeCviZG8MMDUC
+ VPMAlghUFPnKO5dXGR06GHOoUOEbdDRzZM+ehcs0InGFp4bXIbATTm4=
+X-Gm-Gg: AZFdTZdlibGKspuGrC/mhGTdtPiG+YsDo/QMG6fv4NAyARdWNtNRYqcxBKi34PlbvxK
+ 9FAAi7K8p7LADo7SEPO3+TdsJy7VlXmzHwTS0+yKQGn6h9lrsYFikKPy8VSX1UUmw+IpxWW1TM2
+ JwjJu4Q57U6qR89YdDrKmm376ETedbttK4+QmpDzv4bSCgbyJ1lVFHhuSU66pnv8X9D1R//YBCB
+ gYdo3Ci9PW6W8Nz4Q8vNCLeeqLHRtqlxNgaTQpaqiMiyh705MlqJXOGSiM/OjQ5s5Abw7Wrv5g3
+ ZIIWZRjPyfLUyusD9p05M3GDswnQ+/qAcHDWh7/KS3oK6rfnZMEkUBlR5+iwPXU5M5Ya4w6M9rL
+ 7GW26r2Rncu7zmkXgoB2p72ugkf/SKC7RN5HxwM1n0kVJaPN80Ce1MDBZ5H2avvX7vGG3fcxsr7
+ AMf+L4V6ilmtOe/sBu7Ps7mMCC9m+r/DMl1JxWnOuPPYa6uyVPdEYAHGuZNs2K8EtQ9ZrZkUi9a
+ ExCixHO5PLkkiljnZptgsTkheZMtDd79sWjJ6z8g1/jmDcB1RTzmWCRRmKTDEIxo5KhtKt9bdR2
+ 2YfX55zWua1sTjwcZcFOxqYry7HM0jOWTvb+Oco1CmHJLnDOGeGGYbaOIr1uOzk=
+X-Received: by 2002:a05:7300:fe0b:b0:38a:a795:b881 with SMTP id
+ 5a478bee46e88-38b278b2660mr3400556eec.14.1797961907424; 
+ Tue, 22 Dec 2026 09:51:47 -0800 (PST)
+Received: from localhost ([2a09:bac1:36a0:40::2a5:84])
+ by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-38adaa0ad4fsm9441980eec.15.2026.12.22.09.51.41
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 22 Dec 2026 09:51:47 -0800 (PST)
+From: Murali Krishna <muralikrishna2444b@gmail.com>
+To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
+ Alex Deucher <alexander.deucher@amd.com>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>
+Cc: Rodrigo Siqueira <siqueira@igalia.com>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Alex Hung <alex.hung@amd.com>,
+ Takashi Iwai <tiwai@suse.de>, Fangzhi Zuo <Jerry.Zuo@amd.com>,
+ Simon Ser <contact@emersion.fr>, Daniel Stone <daniels@collabora.com>,
+ amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
+Subject: [PATCH 0/4] drm/amd/display: Fix three amdgpu_dm error path bugs
+Date: Tue, 22 Dec 2026 23:19:23 +0530
+Message-ID: <20261222175049.1212607-1-muralikrishna2444b@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 17:59:12 -0100
-From: Melissa Wen <mwen@igalia.com>
-To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
- Alex Hung <alex.hung@amd.com>, Rodrigo Siqueira <siqueira@igalia.com>, Alex
- Deucher <alexander.deucher@amd.com>
-Cc: Daniel Wheeler <daniel.wheeler@amd.com>, Mario Limonciello
- <superm1@kernel.org>, Michel Danzer <michel.daenzer@mailbox.org>, Simon Ser
- <contact@emersion.fr>, Robert Mader <robert.mader@collabora.com>, Xaver Hugl
- <xaver.hugl@kde.org>, kernel-dev@igalia.com, amd-gfx@lists.freedesktop.org
-Subject: Re: [RFC PATCH] drm/amd/display: hide AMD source info from VSDB v1/v2
- HDR eDP panels
-In-Reply-To: <20261222184323.2003157-1-mwen@igalia.com>
-References: <20261222184323.2003157-1-mwen@igalia.com>
-Message-ID: <acd0143e4b81456a6d2437d979c4c87a@igalia.com>
-X-Sender: mwen@igalia.com
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Spam-Score: -48
-X-Spam-Bar: ----
-X-Rspamd-Score: -3.0
-X-Rspamd-Action: no action
-X-Rspamd-Bar: ---
+Content-Transfer-Encoding: 8bit
+X-Mailman-Approved-At: Tue, 22 Dec 2026 19:28:51 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -68,111 +87,50 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 22-12-2026 16:54, Melissa Wen wrote:
-> When an eDP panel detects an AMD source, the HDR settings within the
-> FreeSync infopacket take priority over the static HDR metadata. Commit
-> 81f923b06580 ("drm/amd/display: Signal PQ EOTF in FreeSync infopacket
-> for DP HDR") fixed gray-washed HDR on panels with AMD VSDB v3 and Replay
-> by setting the PQ bit in that packet. However, the v1 packet cannot
-> signal PQ, and known panels with AMD VSDB v2 don't advertise support
-> for the PQ bit. As a result, HDR looks gray-washed.
-> 
-> Clear the source OUI and device ID on these VSDB v1/v2 panels so that
-> they honor the static HDR metadata. Don't include OLED panels, as their
-> brightness may depend on AMD-specific DPCD registers.
-> 
-> This is a long-standing issue and has been reported on several devices.
-> 
-> Link: https://gitlab.freedesktop.org/drm/amd/-/work_items/3200
-> Link: https://gitlab.freedesktop.org/drm/amd/-/work_items/5496
-> Signed-off-by: Melissa Wen <mwen@igalia.com>
-> ---
-> 
-> Hi everyone,
-> 
-> I know many are already on holidays, but maybe someone is there and is
-> interested in discussing a solution to this problem that has been around
-> for almost 3 years. Basically, on eDP panels with VSDB v1 and v2, when
-> Linux users enable HDR, the result is gray-washed colors, and unlike v3,
-> looks like there is no way to signal PQ on these panels.
-> 
-> The only way I found to fix it is not telling the panel this is an AMD
-> soruce, so it relies on the HDR static metadata instead of the FreeSync
-> infopacket and the panel reads the signal correctly.
-> 
-> Reporters mentioned that HDR Windows with the same devices works, so I
-> wonder what is done on Windows: if this is something on the kernel side,
-> on compositor or both. I suspect that, on Windows, the AMD display
-> driver HDR-tone maps the content and signal Gamma 2.2 via FreeSync
-> infopacket. DC has code for this tone mapping build_freesync_hdr() but
-> it's never used by DM. Also I see TRANSFER_FUNC_GAMMA_22 listed in the
-> FreeSync HDR bits (same place I found the PQ bit).
-> 
-> I also considered to hack a translation that undos color transformation
-> done by the compositor and runs build_freesync_hdr(), but it would break
-> KMS contract, the driver will do many implict things and, honestly,
-> super ugly :) So zeroing AMD souce is also ugly, but it sounds less
-> worse to me.
-> 
-> I look forward to any feedback or ideas.
-> 
-> Melissa
-> 
-> PS: I have a version that does the same, but direclty on DC without much
-> criteria. It was tested and confirmed by reporters in the issues I
-> linked. This patch here is an attempt to limit those changes on DM, but
-> I didn't receive a confirmation that this solves the issue as my
-> previous DC change did and I don't have a device to test. But the idea
-> is the same.
+This series fixes three bugs that the Sashiko review bot reported as
+pre-existing in its reviews of other amdgpu_dm patches:
 
-FWIW, this is the previous DC change that was tested and confirmed by
-reporters:
-https://gitlab.freedesktop.org/drm/amd/-/work_items/3200#note_3733699
+- a leaked EDID when it is too large for DC's buffer (patch 1)
+- a use-after-free when a plane's color pipeline cannot be created
+  (patch 2)
+- an uninitialized read in the MST DSC code, with no visible effect
+  today (patch 3)
 
-Melissa
+Patch 4 adds KUnit tests. It is separate so that the fixes can be
+backported without it.
 
-> 
-> 
->  .../amd/display/amdgpu_dm/amdgpu_dm_helpers.c  | 18 ++++++++++++++++++
->  1 file changed, 18 insertions(+)
-> 
-> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_helpers.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_helpers.c
-> index 2bab812dd0bc..7f00bbb59b3c 100644
-> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_helpers.c
-> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_helpers.c
-> @@ -747,10 +747,28 @@ bool dm_helpers_dp_write_dpcd(
->  		uint32_t size)
->  {
->  	struct amdgpu_dm_connector *aconnector = link->priv;
-> +	static const u8 source_id[sizeof(struct dpcd_amd_signature) + sizeof(struct dpcd_amd_device_id)];
-> +	const struct drm_display_info *display_info;
-> +	bool hide_source_id;
->  
->  	if (!aconnector)
->  		return false;
->  
-> +	display_info = &aconnector->base.display_info;
-> +	hide_source_id = link->connector_signal == SIGNAL_TYPE_EDP &&
-> +			 !link->dpcd_sink_ext_caps.bits.oled &&
-> +			 (display_info->amd_vsdb.version == 1 ||
-> +			  display_info->amd_vsdb.version == 2) &&
-> +			 (display_info->hdr_sink_metadata.hdmi_type1.eotf &
-> +			  BIT(HDMI_EOTF_SMPTE_ST2084));
-> +
-> +	if (hide_source_id &&
-> +	    in_range(address, DP_SOURCE_OUI, sizeof(source_id))) {
-> +		address = DP_SOURCE_OUI;
-> +		data = source_id;
-> +		size = sizeof(source_id);
-> +	}
-> +
->  	return drm_dp_dpcd_write(&aconnector->dm_dp_aux.aux,
->  			address, (uint8_t *)data, size) > 0;
->  }
+I don't have AMD hardware, so none of this was tested on a GPU. Each bug
+was reproduced in KUnit and is gone with its fix. Under UML all amdgpu_dm
+suites pass after every patch. On x86_64 in QEMU, with KASAN enabled,
+7 existing tests fail both with and without the series.
+
+Patch 3 has a small context conflict with Dave Airlie's DC accessor
+series, which changes the condition right below the added lines.
+
+Murali Krishna (4):
+  drm/amd/display: Fix EDID leak in dm_helpers_read_local_edid()
+  drm/amd/display: Clean up the plane when color pipeline init fails
+  drm/amd/display: Fix uninitialized read in get_conv_frl_bw()
+  drm/amd/display: Test plane, EDID and FRL bandwidth error paths
+
+ .../amd/display/amdgpu_dm/amdgpu_dm_helpers.c |  4 +-
+ .../display/amdgpu_dm/amdgpu_dm_mst_types.c   |  3 ++
+ .../amd/display/amdgpu_dm/amdgpu_dm_plane.c   |  4 +-
+ .../amdgpu_dm/tests/amdgpu_dm_helpers_test.c  | 47 +++++++++++++++++++
+ .../tests/amdgpu_dm_mst_types_test.c          | 22 +++++++++
+ .../amdgpu_dm/tests/amdgpu_dm_plane_test.c    | 39 +++++++++++++++
+ 6 files changed, 117 insertions(+), 2 deletions(-)
+
+
+base-commit: e7b61e848adbfe70a19a9505852d853cd9c8ffde
+-- 
+2.43.0
+
