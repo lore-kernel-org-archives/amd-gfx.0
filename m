@@ -2,104 +2,124 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D564606A33E
-	for <amd-gfx@archiver.kernel.org>; Tue, 22 Dec 2026 14:29:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA237606A31A
+	for <amd-gfx@archiver.kernel.org>; Tue, 22 Dec 2026 14:43:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Dqr5nuL4
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=n0BQfVnI
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id ABE4010FB15;
-	Tue, 22 Dec 2026 14:29:38 +0000 (UTC)
-Received: from MW6PR02CU001.outbound.protection.outlook.com
- (mail-westus2azon11012033.outbound.protection.outlook.com [52.101.48.33])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C6D7A10FB15
- for <amd-gfx@lists.freedesktop.org>; Tue, 22 Dec 2026 14:29:30 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6545710E045;
+	Tue, 22 Dec 2026 14:42:59 +0000 (UTC)
+Received: from CO1PR03CU002.outbound.protection.outlook.com
+ (mail-westus2azon11010039.outbound.protection.outlook.com [52.101.46.39])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A30A510E045
+ for <amd-gfx@lists.freedesktop.org>; Tue, 22 Dec 2026 14:42:53 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ZanGq51bNC1Xy27NbwBCJo3gr2QpC+ORFmgGf/y4kxgTvebx8BRFiActketG7IWLCzrMHZenHlWZCJtdu+9+eqKQTEMAA+O28zF7xlChCYmcOXJV8VoItMHMa/VI26PzBv1YadyPWGom/KeVJIsU0T5U/qSQq62QQwPv/S+63qkC+w/AiWt1g6odGSjN+IkLjlDzLgPrWqi3nqdK0+HFiW73gDC4pYPgzy15Yux2tuhV2pIty8yNgrf8q/wEwma32E8bUAhTA2HAqdwc+zdgqrP+VYY46kpL9/WUAJPwFjKoVHjHkJ1lC+geEF/Z5iUcZp71BDu3cODFyIuk2c8acA==
+ b=pTMBHxd1jrhu4JMimz+FOmMDVLbFIzlmwu6Jze7Zx2xrJyB2LBE3R14NLN90LvUfAvD6PlWwYYxnDq2c1EhMJ3NjG9Ebd1DhOTGNQgDDpkhrfXBiwMuSyM6eIqkD5n8Elds5xvWwv7pTbbJ71pSOXxZ27dVj7bDNXQFxPSRZ0sKQQdIqf2B2Ac8T4RSt9sP2pne+dSxUVk9fQ+4flCJCihiVxnjG3nESkoV99g7cVxc0XLk3VtPohY+fNTDaJMxeCv1qcTBvtBmWaF6TyAHp57OxazL6nMP3ec8MvFmEXO2XOIxGLQV1j1XHKoq2AcRW95DSMR5ARSOVs5XSMR2Ocg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=0z9ujEDWIacF3/BRjrnDswKLz7TX82LNfG5YBM2vgb8=;
- b=dsJpx8S6Gs4rxM22j/1SQ1acrkXG2Aw0iNkLrNEzeofVJTi4X6BmHaFQ3bi2kubpozHfGC4pvjy1pcHzsIaW6Y4csM85yQBD9xy4noCMdAuoghHyLQWvnj9fESCOBPeZEF0/R3JHsFc+2CfcZXyYKz90/VeiuWhsQ3KcJLrP9ClRY/2UQ3Wwikju+Nw7YtNemNKPV6c6D98gX+EjzK6D4MaJKB+n4uzQgYHFE3OILRAksabSsOlpNoN9cKrcro1nEVFIoCdTu267Eaqjcdxhc5d2mijUocpvCFeAKkogIw7AYyhJgTRCBP5X+yYv0zZ6ierhDyT4QAEaq1K9fldjcQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=gmail.com smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
+ bh=6S9Yj9rfmh9pi6Bp2d+8RFennIV0rCvCOk1ot6CFgcM=;
+ b=iIO34mHHIHBy3SjthGcRrCtivtJbC+Yj48dfvz+WlmcLSVOQQmNFyAwKJQ3Vj4oLklh4upE9hU7SjabhdiMXHoO+fAp7hzSFWvtON/l2meMSQc85BGFiz6qsUTSGTJ8YD44GaSP8DtWv7lWL6nZyGHxGerfoOuTk/txE7MrJJDCJpD1EA9EvgGkK7VRDxNUb0geUjkoipuu9h/D7iAtBqbdWS1iHLkQYtLPXoQ4eMXBIALlfaksbTKholDWuiGVJKfHawkWFBMwpwa+qPd4lKObVH0zF5xuMkQjHn7696Ca6avZqrE6V1wKrMLa2GFWYgVm8rEfPGNvaQ8p4cPVNDw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=0z9ujEDWIacF3/BRjrnDswKLz7TX82LNfG5YBM2vgb8=;
- b=Dqr5nuL43HJKFUJojm0Mz5BFPeRNOXs1TFnK05qkbgUAanHYQheMGdcUAph8AJjC1gieVVE3tDgm4btWb+F991yeSivwFZaqhLn0ac4V5jL2kU8wX+90UR1wv3DXTuVifaPa3T/aayLPtCFUnm1V109lIl6v5sexRMY/uzesPVc=
-Received: from DS1P223CA0004.NAMP223.PROD.OUTLOOK.COM (2603:10b6:8:453::12) by
- PH8PR12MB7376.namprd12.prod.outlook.com (2603:10b6:510:214::12) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Tue, 22 Dec
- 2026 14:29:24 +0000
-Received: from DS4PEPF000001C3.namprd21.prod.outlook.com
- (2603:10b6:8:453:cafe::24) by DS1P223CA0004.outlook.office365.com
- (2603:10b6:8:453::12) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13 via Frontend
- Transport; Tue, 22 Dec 2026 14:29:24 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com;
- dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
-Received: from satlexmb10.amd.com (165.204.84.17) by
- DS4PEPF000001C3.mail.protection.outlook.com (10.167.23.169) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.779.0 via Frontend Transport; Tue, 22 Dec 2026 14:29:24 +0000
-Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb10.amd.com
- (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 22 Dec
- 2026 08:29:23 -0600
-Received: from amd-AS-4125GS-TNRT2.xilinx.com (10.180.168.240) by
- Satlexmb09.amd.com (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57
- via Frontend Transport; Tue, 22 Dec 2026 08:29:22 -0600
-From: Dusica Milinkovic <Dusica.Milinkovic@amd.com>
-To: Alex Deucher <alexander.deucher@amd.com>,
- =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>, Lijo Lazar
- <lijo.lazar@amd.com>, =?UTF-8?q?Timur=20Krist=C3=B3f?=
- <timur.kristof@gmail.com>, Jesse Zhang <Jesse.Zhang@amd.com>
-CC: <amd-gfx@lists.freedesktop.org>, Dusica Milinkovic
- <Dusica.Milinkovic@amd.com>
-Subject: [PATCH v7 2/2] drm/amdgpu: force complete HW fences only after the
- engines are stopped
-Date: Tue, 22 Dec 2026 15:28:40 +0100
-Message-ID: <20261222142840.18992-3-Dusica.Milinkovic@amd.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261222142840.18992-1-Dusica.Milinkovic@amd.com>
-References: <20261221132425.25329-1-Dusica.Milinkovic@amd.com>
- <20261222142840.18992-1-Dusica.Milinkovic@amd.com>
+ bh=6S9Yj9rfmh9pi6Bp2d+8RFennIV0rCvCOk1ot6CFgcM=;
+ b=n0BQfVnIsxLLndkXr0WwESXLEDRWCIV7sHGKcTD50e7z4FtSpbw9O9K1Z51ToR1Q2kG4pdekpikUrE7Z5Op1hCa6KtejubBIFZHeNHw14dfeGS2TQXXznvEWx5kGSO/LY3B23hFpEha6bxBVkkd5hTzDQgN06M3nFBx4c5JtKew=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
+ by PH8PR12MB6721.namprd12.prod.outlook.com (2603:10b6:510:1cc::18)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 22 Dec
+ 2026 14:42:50 +0000
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c%5]) with mapi id 15.21.0731.011; Tue, 22 Dec 2026
+ 14:42:50 +0000
+Message-ID: <d30b334e-4e78-463f-855b-4a9657c24898@amd.com>
+Date: Tue, 22 Dec 2026 15:42:47 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/3] drm/amdgpu: limit the collateral damage of multi-ring
+ resets
+To: Craig Andrews <candrews@integralblue.com>, timur.kristof@gmail.com,
+ amd-gfx@lists.freedesktop.org
+Cc: alexander.deucher@amd.com
+References: <e3c8d3366309510c94ad801d2890ab29845ec52a.camel@gmail.com>
+ <20261222022552.24854-1-candrews@integralblue.com>
+Content-Language: en-US
+From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+In-Reply-To: <20261222022552.24854-1-candrews@integralblue.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: FR2P281CA0133.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:9e::17) To PH7PR12MB5685.namprd12.prod.outlook.com
+ (2603:10b6:510:13c::22)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS4PEPF000001C3:EE_|PH8PR12MB7376:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5154deec-9170-4204-1edb-08df6037fa1e
+X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|PH8PR12MB6721:EE_
+X-MS-Office365-Filtering-Correlation-Id: d5fcc544-160a-4b99-821b-08df6039da67
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|82310400026|36860700016|23010399003|376014|1800799024|56012099006|4143699003|11063799006|6133799003|18002099003|22082099003|261021121427099003|261102123227099003|261026121527099003|261028144727099003|261026140227099003|261022075727099003|261022105027099003|261009221227099003|261009223027099003|261021123027099003|10067099003;
-X-Microsoft-Antispam-Message-Info: iPK2g6M1m+COS/I2qI0pL1wlf8/0YAp7gjFkcPs6CEgQLZpgXOb2NWNyiKf+dg4mVfeuFvk+H977jhyWaeYPdBFn6vPPo3Jj+FkjziQ64gETEUHJ6U7eC+xI1Nm4nreIje0ItRtPGNy3ObelPBhA9Q0wqvND3PmXKmKKbdzPI6Vs+JWaG8M0QbaIljydtGodUK+kGlAT96cxFgRVy7fQ+VemTSOOcui+Lq7H4P+/TX70inWesY77yxkJZ3uddGaj+2qpOqA1oSN/4JEpoJF5TNeXoGqm1cy5EAptrZzXk6t7asAm5yFHeieH/55TESe3La2KrHXxQFTqEJgIqYjNPVKPjXIkNJslVfj3M6Ryadb9pFKKN3IwO6CM2mtQ+GLN9HZI5fNZZXAv7KSLw+Dqn6aVfeSeRVAfiV8RYj4rp8UsXZYaJinOxhnTYBqOFKJOrImex0u31T63EOwiuno3CYTy/hoo9DH+MhU/t6eM2PhQMqOTQgU+EERnWVl1DbxDqf2/7XcScn0MW1DsAekEchzPfTiWh+cRJwOYO/OQgDF90QsMd6BG6zILJXk6E0U7C+htpXcBPhn5NA2nq1iDu0jhPgt84V0Nkpl3RPk4VqJFe5iDls5qnTAVxLFBKBiISST2sn/vogn8CxHi28uWSxEkax3d68kB9MXDgcoi+CRU6snroiElebas6Ay2ibEmBHL2XBdVQuu3PgRsFD78YA==
-X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:satlexmb10.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(82310400026)(36860700016)(23010399003)(376014)(1800799024)(56012099006)(4143699003)(11063799006)(6133799003)(18002099003)(22082099003)(261021121427099003)(261102123227099003)(261026121527099003)(261028144727099003)(261026140227099003)(261022075727099003)(261022105027099003)(261009221227099003)(261009223027099003)(261021123027099003)(10067099003);
+ ARA:13230040|366016|23010399003|1800799024|376014|56012099006|4143699003|11063799006|6133799003|18002099003|22082099003|261028144727099003|261026121527099003|261026140227099003|261009223027099003|261021121427099003|261102123227099003|261022105027099003|10067099003;
+X-Microsoft-Antispam-Message-Info: yUctNrTPWZa315ewrz3O0ytsm3uW0xH80vMYonZO9SbvanBol4JM1IdfYdOQKqGUPpipFokcY51xml70/AL5fkXdxZRPRLOtYIwdBrHr3LwmTaSVn2/RHWM4RrlZo/+NfqsMIn415RMO0ns7x2oeM54yQKxuE8s+j2q0TO71RfHd2dbreEX0On6N5UtLxzHv3jf/c/d2NwHsbEpuDjnu/SR3VkmgxJUoY7jbUKjeAfvXttt/2T1qGb9o5ip0S7C05QpVY08ne3d8n4W06gMMaiBS+eOZUFRG6EaAAFNpX12IN3fpKdbFR9jyVWlrm3NbzlMswWeJWGNWuTcYsDRJieOrET6mkPEmlCgzNSzsCKXz0MZAWkq+mPDcDPcP3pWSAKBTgasu0JABLFcZCxmSjbkAFZ/8e+N3QJaeX+JOjbyGb+yfXaC0kNJg82LHDx0hfuyZ5bFoxcckkNDi4XfnN01tMRZPFcIxjO9ujoqHAwPfAcHb+S9etjDwwn2+O88K5Y+HL4R5JWhAKHAskskfdqo2t7F+KM7brf/JpMxkuU7AovAhW/+8+P+kZp7bS/ESRfcm9whdGtLQiwE5X6TgyOJKpiAatyyTDUwG26Np5XyFgmsywMAXVVnYgXdmIHIJax3cxb2uigLZPb0yzW8/ai4gKa6v+tQHfS6+ABOzuUM=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:PH7PR12MB5685.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(56012099006)(4143699003)(11063799006)(6133799003)(18002099003)(22082099003)(261028144727099003)(261026121527099003)(261026140227099003)(261009223027099003)(261021121427099003)(261102123227099003)(261022105027099003)(10067099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: XcwJexMuxc0m9IashpTfLVfNoj5Fn2ggK2n1WONrTuAYFH2L1GvisxIFY/Jt2BhNScU/HqgZ0HmGof04KbrMnPkywewoZ0fEpwq57CKuzIx3UkSn0ZWpitwvXCTnMlzYb21NfHWj7JcGkvKcZkDDEfnBXPw8C6I3wyLBgO1LsatM9vEi+0NF14VLsOL6oE84c/CXwXQ0AeDaWsQDvD5ebsatOujXaWEDrqR+5AtM+mNkOUg+QJEmB2PF9KyHXUgiGnYSberysVOHwbaaFtpqXlU3/gZHG3EAFOvht1Nlvl3XCxk/fZC7CG008dxJg0WXimLtbN550EFyIKRxK01bJULYiZ7tbHOI47WbQrTfIeJoJbdYbMEsOR7NVwqQwHvjE1YaTz0J1oE1xgPwOznlzMTH4RL6UmvDo6grMbmFAizMIQBDWz0NNSLQg+THRq72
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?VUpsZ3dpbGRSRUsrbDRtMlpuazlaNGEvUjRMZ3FTZ3V3T09aSG5uNlJ1MlZh?=
+ =?utf-8?B?UjgvNjNsSyt6azNtc2lEVzN3TVBOekYwL0lKSWpONEtLNlhpRThCekhQUldS?=
+ =?utf-8?B?eVlvamJXQTlaZ29tMkhJam5MclRNVE1RY2NGam9wc2ZSS1lNTGdHbzR5WTJm?=
+ =?utf-8?B?d1p3R08zYThBRmdYSU9FcE1tcGt2ZzFQKzBwNFc1WEJ4ZXpsU2pBZ1lZT005?=
+ =?utf-8?B?NnNSUHg0U2hySUxOTEJ0MmczeEczbE5VNlpPYUdmVld0VU00blhiWEh0aUJ3?=
+ =?utf-8?B?LzVCVnpSd21TZG9xVEhSbW5TM016YnhuUE92QitqMWRzbk5hMklVZithODlz?=
+ =?utf-8?B?cEtTMExHajlCYlIwcmd6ZkpDYnNXWkpIampGZ1RHWndkS1J3VVdIZ3VYWnIx?=
+ =?utf-8?B?MFlPZ2o4TjZONGNzMTJjeG1yb2xEd2VzRC9oc0phUHMxa004aGNPUWRmdVNX?=
+ =?utf-8?B?N1JEYXU1TW9Hem1VS04rai8vSnhVOVFjQit6Y2xGZU04KzM0aXhHQlF3S2hC?=
+ =?utf-8?B?ZGM3UTd1ZGF4MVd1SGhnR1lzaUlsQmVKckNLYklpRFIxeHVldVZNMUhkVVAy?=
+ =?utf-8?B?MW1QNGZ1MTlxYlgwaktlU2lPaGpVcjAzTlVycDdabytZQXVBMlRUY2RTRHJa?=
+ =?utf-8?B?dnRFQnpCMnNoMEVuQmNBbEVGQTBKSEt2V1NOeTBla1dVQ3duZG1nd2QydnUw?=
+ =?utf-8?B?YWorbWo0ZElQVW9wMWVnekFwdWE5S09XaHp2K1lKRXFmZUo0ci9TMWNZVWt3?=
+ =?utf-8?B?VVpIWVNtSktDWks2RFd1b0txQVY4QXV1TUJjYTJtQkRMRkNMb0lwbWVvN3FX?=
+ =?utf-8?B?dTRQYll0cCt1VHNOUlhyVk1oMjFIemJIT0VmdTJqdmhFYTZRY1hpWFpTZFlM?=
+ =?utf-8?B?eVFiNFk2WEdQM09aRHE1WGpDMkU2UnZjQmZxYndrdkI2bjlzRUw1VDFuckM3?=
+ =?utf-8?B?SGlKUjBPalhhQ0JmeTZnN3d0QUE5bzU2SWJSOHF0UGZmV2ZQbTFqSUVwT0Qr?=
+ =?utf-8?B?WC9RdytJdXp4by9PeldybjZ3cTcwQ2hkWGxxc0t3M0RBSUJONEY1a1RtMlMv?=
+ =?utf-8?B?bkxLS09QRUZoSXBudzc2YWNNZTBiR0E4RGZMQmxYK0RPNmtjcmpTMlVENVRz?=
+ =?utf-8?B?VHRUM2hxOXhEbU1NMmJQVWhNRi9xZ2lvU2lLbTR4RmI1OHNhZzcwbmd3U2dk?=
+ =?utf-8?B?QnBaMit6NUZIbEtoalNtVnF1em1TSU9pUnRGUmwwN3U5eGpyUGZTN3VrQVNw?=
+ =?utf-8?B?elI1ODJlQ3FwUjRZRUJvOVBMWGRnZVE0c1ltV2pTaWJ3MmhoMXd4QytCbzVz?=
+ =?utf-8?B?WFBXS1VHUUdmOGltb0JGeGpuSXVXcTMyRE42dEFvQzRuTnhZcDVTOHgwcDBn?=
+ =?utf-8?B?NUpmYnE1ZDJlNlh6TkYwYWZLMlRQVVA1cU1rdW5ZdnlkMXUrTSt5T2FKQ0ZJ?=
+ =?utf-8?B?V09ucmIvVEZJbDNJaFp3WXhoNGNpcjJmUzhvc1QyemFzbENxSTZlUEZJTFNN?=
+ =?utf-8?B?TkcyalQzcElsVXYxWk9uNGllMTdBY2N0UXBlTW56T3ZSVGhmVlU1U01od09T?=
+ =?utf-8?B?K1FmZHBtZktrUGFQTFRFV3FNNzZVRnR1dkVoYjcxS2JtWGdvMWIrVE1Scmww?=
+ =?utf-8?B?WUxBZWZMc21wb0RZOHRvaCt6TEE3d3dNZUc3Rjlpd1N0ZjA1NXNpa2czM2xw?=
+ =?utf-8?B?R2NVYnBXRy9mZm1xL3Nkdm9Oc3JtNzhkUGlJdnhXdFBMbjREMXdUNlN6cHoz?=
+ =?utf-8?B?TFdEblBrNXNPZXEvQjUyZTh5RkhkYTk4QSt1WWFVOWwzaE5iUHpxbWZnUTN4?=
+ =?utf-8?B?YWdyYWRucXlOY1RVNlFnNXZOTGFyNTR0YVQyUExaWUloU3Y4MHZ1TTBNVVox?=
+ =?utf-8?B?dXIwZnhFckdjL0FwRHgyMGk1KzZ6NG9qWUZ1VWIvZjVwTzhuSFJ0U3RnT2ND?=
+ =?utf-8?B?VGE4NVQ1OEFTdlFvY0ZMeFNkRGl5ZXNYOHJleENrNFFseEhUakMyTkZINjR0?=
+ =?utf-8?B?K09nYTlNbE1nQSt6WDlFcHVOTGRPd2pyRmhwVTRxM1dBQzFMOS82SXNpMHBs?=
+ =?utf-8?B?d1FxSytkK1F1NElJVUNCbmdmSmtCc2IyUjdLYXpjbG92UmE5TU9oazdJWEM0?=
+ =?utf-8?B?RlZqbmU1dzVlNHlCY1Z3VDhBcjBrdVRndVUxdW5yWVl5UDc3V2ovdS9kNHkr?=
+ =?utf-8?B?N2dUQ0pBTXZKbmRIU01RcmcrenZ4RklYWDRsL1dUY3FHZ21iZzdlRUJYK3lY?=
+ =?utf-8?B?QVpVZ09aRzRlRFFtNFBvUnAyME9vRE9XTkJiZW5yYWxxOUVZR20rVFR6ZlJL?=
+ =?utf-8?Q?hkjIRJzdQEOylIYd4F?=
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 14:29:24.3983 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5154deec-9170-4204-1edb-08df6037fa1e
+X-MS-Exchange-CrossTenant-Network-Message-Id: d5fcc544-160a-4b99-821b-08df6039da67
+X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 14:42:50.5506 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
- Helo=[satlexmb10.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: DS4PEPF000001C3.namprd21.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR12MB7376
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: UdqfCBTZz6r/s6c4fpexo2QrjNtefRKiDstrk513tgtqT9OxqOvF9oiq8deoDxKx
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR12MB6721
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -110,394 +130,79 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-8.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-[why]
-amdgpu_device_pre_asic_reset() force completes all HW fences while the
-engines which were not hung are still running. Their memory can then be
-freed while still in use, and they can write an older seq over the force
-completed one, so the IB test after the reset times out. Seen on SR-IOV
-when a compute ring hangs while gfx is busy.
+On 12/22/26 03:25, Craig Andrews wrote:
+> On Mon, 2026-12-21 at 21:39 +0100, Timur Kristof wrote:
+>> On Mon, 2026-12-21 at 01:02 -0500, Craig Andrews wrote:
+>>> - the multi-ring reset treats the running job of every busy ring as
+>>>   guilty (patch 2),
+>>
+>> This is not an accurate description of what it does. First,
+>> amdgpu_job_timedout() calls soft recovery, which kills all shader waves
+>> from the timed out job. Afterwards, jobs from other queues get a chance
+>> to finish before the reset (and no new jobs are allowed to be started).
+> 
+> Thank you for that clarification.
+> 
+> My tests ran with soft recovery disabled (amdgpu.debug_mask=0x4), so I
+> only saw the jobs that were still running after the drain wait, and I
+> described the result too broadly. Your atomic_add example on 2/3 also
+> makes clear why re-running them is wrong; therefore, I'm dropping 2/3 and
+> 3/3.
 
-[how]
-At the start of the reset only mark the pending fences as aborted:
--ETIME for the timed out job and -ECANCELED for all others, without
-signaling them. Fences which the hardware completes during the reset
-then carry the error as well. The fallback timers are stopped and don't
-process fences during a reset.
+Thanks and sorry for me reacting so allergic for that topic.
 
-Force complete the fences in amdgpu_device_force_complete_fences() once
-the engines are stopped:
-- reset handler: between perform_reset and restore_hwcontext
-- bare metal full reset: in amdgpu_device_reinit_after_reset() once the
-  ASIC is posted and GMC is resumed, so that the UVD fence in VRAM is
-  accessible again
-- SR-IOV: right after the FLR
-- failed reset: still, so that the waiters are released
+We had this logic previously and it didn't worked at all and caused us tons of time spend on something which never worked correctly.
 
-Mode2 doesn't reset VCN/JPEG, those are completed as before. The rings
-are selected by fence_drv.initialized, which also covers KIQ and MES.
+As Timur explained what we have now is pretty much the best we can do with the HW at hand and when isolation is enforced it should work exactly like intended.
 
-v2: force complete after the ASIC reset, not after the suspend
-v3: handle the UVD fence in VRAM and the amdgpu_dpm_compute_clocks() wait
-v4: signal the UVD fences in software, stop the DPM wait on a reset
-v5: fix the DPM wait, UVD fallback timer and fence processing races
-v6: set the fence errors before the reset (Lijo, Christian), remove the
-    DPM wait in a separate patch (Timur, Christian)
-v7: force complete after the ASIC is posted instead of signaling the UVD
-    fences in software, stop the fallback timers during a reset (Lijo),
-    read the fence slots with rcu_dereference() when setting the errors
+Thanks,
+Christian.
 
-Signed-off-by: Dusica Milinkovic <Dusica.Milinkovic@amd.com>
----
- drivers/gpu/drm/amd/amdgpu/amdgpu.h        |   3 +
- drivers/gpu/drm/amd/amdgpu/amdgpu_device.c | 145 ++++++++++++++-------
- drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c  |  32 ++++-
- drivers/gpu/drm/amd/amdgpu/amdgpu_reset.c  |   9 ++
- drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h   |   2 +
- 5 files changed, 137 insertions(+), 54 deletions(-)
-
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu.h b/drivers/gpu/drm/amd/amdgpu/amdgpu.h
-index 455505cf7762..0cb9af89c692 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu.h
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu.h
-@@ -1044,6 +1044,9 @@ void amdgpu_device_set_sriov_virtual_display(struct amdgpu_device *adev);
- int amdgpu_device_pre_asic_reset(struct amdgpu_device *adev,
- 				 struct amdgpu_reset_context *reset_context);
- 
-+void amdgpu_device_force_complete_fences(struct amdgpu_device *adev,
-+					 struct amdgpu_reset_context *reset_context);
-+
- int amdgpu_do_asic_reset(struct list_head *device_list_handle,
- 			 struct amdgpu_reset_context *reset_context);
- 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-index 20245502ccfa..0579d3c258df 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-@@ -4971,6 +4971,72 @@ int amdgpu_device_resume(struct drm_device *dev, bool notify_clients)
- 	return 0;
- }
- 
-+static struct dma_fence *
-+amdgpu_device_timedout_fence(struct amdgpu_device *adev,
-+			     struct amdgpu_reset_context *reset_context)
-+{
-+	if (reset_context->reset_req_dev == adev && reset_context->job)
-+		return &reset_context->job->hw_fence->base;
-+
-+	return NULL;
-+}
-+
-+/*
-+ * Mark the pending fences as aborted before the reset, so that fences which
-+ * the hardware still completes during the reset carry the error as well.
-+ * They are only signaled by amdgpu_device_force_complete_fences(). The
-+ * fallback timers are stopped, they don't process fences during a reset.
-+ */
-+static void amdgpu_device_set_fence_reset_errors(struct amdgpu_device *adev,
-+						 struct amdgpu_reset_context *reset_context)
-+{
-+	struct dma_fence *fence = amdgpu_device_timedout_fence(adev, reset_context);
-+	int i;
-+
-+	for (i = 0; i < AMDGPU_MAX_RINGS; ++i) {
-+		struct amdgpu_ring *ring = adev->rings[i];
-+
-+		if (!ring || !ring->fence_drv.initialized)
-+			continue;
-+
-+		timer_delete_sync(&ring->fence_drv.fallback_timer);
-+		amdgpu_fence_driver_set_reset_errors(ring, fence);
-+	}
-+}
-+
-+/**
-+ * amdgpu_device_force_complete_fences - force complete all HW fences for a reset
-+ *
-+ * @adev: amdgpu_device pointer
-+ * @reset_context: amdgpu reset context pointer
-+ *
-+ * Called once the engines are stopped, otherwise their memory can be freed
-+ * while in use and they can overwrite the force completed seq. A failed
-+ * reset still calls it to release the waiters.
-+ *
-+ * The rings are selected by fence driver, since stopping the engines clears
-+ * sched.ready of some of them (KIQ, MES, VPE).
-+ */
-+void amdgpu_device_force_complete_fences(struct amdgpu_device *adev,
-+					 struct amdgpu_reset_context *reset_context)
-+{
-+	struct dma_fence *fence = amdgpu_device_timedout_fence(adev, reset_context);
-+	int i;
-+
-+	amdgpu_fence_driver_isr_toggle(adev, true);
-+
-+	for (i = 0; i < AMDGPU_MAX_RINGS; ++i) {
-+		struct amdgpu_ring *ring = adev->rings[i];
-+
-+		if (!ring || !ring->fence_drv.initialized)
-+			continue;
-+
-+		amdgpu_fence_driver_force_completion(ring, fence);
-+	}
-+
-+	amdgpu_fence_driver_isr_toggle(adev, false);
-+}
-+
- /**
-  * amdgpu_device_reset_sriov - reset ASIC for SR-IOV vf
-  *
-@@ -4998,6 +5064,9 @@ static int amdgpu_device_reset_sriov(struct amdgpu_device *adev,
- 	if (r)
- 		return r;
- 
-+	/* the VF engines only stop with the FLR done by the host */
-+	amdgpu_device_force_complete_fences(adev, reset_context);
-+
- 	amdgpu_ras_clear_err_state(adev);
- 	amdgpu_irq_gpu_reset_resume_helper(adev);
- 
-@@ -5254,61 +5323,15 @@ int amdgpu_device_link_reset(struct amdgpu_device *adev)
- int amdgpu_device_pre_asic_reset(struct amdgpu_device *adev,
- 				 struct amdgpu_reset_context *reset_context)
- {
--	struct amdgpu_job *job = NULL;
--	struct dma_fence *fence = NULL;
- 	struct amdgpu_device *tmp_adev = reset_context->reset_req_dev;
- 	bool need_full_reset =
- 		test_bit(AMDGPU_NEED_FULL_RESET, &reset_context->flags);
- 	int i, r;
- 
--	if (reset_context->reset_req_dev == adev)
--		job = reset_context->job;
--
- 	if (amdgpu_sriov_vf(adev))
- 		amdgpu_virt_pre_reset(adev);
- 
--	amdgpu_fence_driver_isr_toggle(adev, true);
--
--	if (job)
--		fence = &job->hw_fence->base;
--
--	/* block all schedulers and reset given job's ring */
--	for (i = 0; i < AMDGPU_MAX_RINGS; ++i) {
--		struct amdgpu_ring *ring = adev->rings[i];
--
--		if (!amdgpu_ring_sched_ready(ring))
--			continue;
--
--		/* after all hw jobs are reset, hw fence is meaningless, so force_completion */
--		amdgpu_fence_driver_force_completion(ring, fence);
--	}
--
--	/*
--	 * MES scheduler rings have no drm scheduler, so they are missed by the
--	 * loop above. Realign their polling fence too (one per XCC), otherwise the
--	 * first post-reset submission polls forever on a stale seq. sched.ready is
--	 * only set while the driver owns the ring.
--	 */
--	for (i = 0; i < AMDGPU_MAX_MES_INST_PIPES; i++) {
--		struct amdgpu_ring *mes_ring = &adev->mes.ring[i];
--
--		if (mes_ring->fence_drv.initialized && mes_ring->sched.ready)
--			amdgpu_fence_driver_force_completion(mes_ring, fence);
--	}
--
--	/*
--	 * KIQ rings are polling-fence/no_scheduler like MES, so realign their
--	 * fence too (one ring per XCC), otherwise the first post-reset KIQ
--	 * submission polls forever on a stale seq.
--	 */
--	for (i = 0; i < AMDGPU_MAX_GC_INSTANCES; i++) {
--		struct amdgpu_ring *kiq_ring = &adev->gfx.kiq[i].ring;
--
--		if (kiq_ring->fence_drv.initialized && kiq_ring->sched.ready)
--			amdgpu_fence_driver_force_completion(kiq_ring, fence);
--	}
--
--	amdgpu_fence_driver_isr_toggle(adev, false);
-+	amdgpu_device_set_fence_reset_errors(adev, reset_context);
- 
- 	r = amdgpu_reset_prepare_hwcontext(adev, reset_context);
- 	/* If reset handler not implemented, continue; otherwise return */
-@@ -5383,6 +5406,14 @@ int amdgpu_device_reinit_after_reset(struct amdgpu_reset_context *reset_context)
- 				if (r)
- 					goto out;
- 
-+				/*
-+				 * The engines are stopped and VRAM, where the
-+				 * UVD fence is, is accessible again.
-+				 */
-+				if (reset_context->method != AMD_RESET_METHOD_ON_INIT)
-+					amdgpu_device_force_complete_fences(tmp_adev,
-+									    reset_context);
-+
- 				vram_lost = amdgpu_device_check_vram_lost(tmp_adev);
- 
- 				if (!test_bit(AMDGPU_SKIP_COREDUMP, &reset_context->flags))
-@@ -5547,6 +5578,11 @@ int amdgpu_do_asic_reset(struct list_head *device_list_handle,
- 		}
- 	}
- 
-+	/* after a full reset amdgpu_device_reinit_after_reset() does that */
-+	if (!need_full_reset)
-+		list_for_each_entry(tmp_adev, device_list_handle, reset_list)
-+			amdgpu_device_force_complete_fences(tmp_adev, reset_context);
-+
- 	if (!r && amdgpu_ras_intr_triggered()) {
- 		list_for_each_entry(tmp_adev, device_list_handle, reset_list) {
- 			amdgpu_ras_reset_error_count(tmp_adev,
-@@ -5820,8 +5856,10 @@ static int amdgpu_device_asic_reset(struct amdgpu_device *adev,
- 	if (amdgpu_sriov_vf(adev)) {
- 
- 		/* Bail out of reset early */
--		if (amdgpu_ras_is_rma(adev))
-+		if (amdgpu_ras_is_rma(adev)) {
-+			amdgpu_device_force_complete_fences(adev, reset_context);
- 			return -ENODEV;
-+		}
- 
- 		if (amdgpu_ras_get_fed_status(adev) || amdgpu_virt_rcvd_ras_interrupt(adev)) {
- 			dev_dbg(adev->dev, "Detected RAS error, wait for FLR completion\n");
-@@ -5834,12 +5872,21 @@ static int amdgpu_device_asic_reset(struct amdgpu_device *adev,
- 			amdgpu_virt_release_full_gpu(adev, true);
- 			goto retry;
- 		}
--		if (r)
-+		if (r) {
-+			/* the FLR may have never happened, still release the waiters */
-+			amdgpu_device_force_complete_fences(adev, reset_context);
- 			adev->asic_reset_res = r;
-+		}
- 	} else {
- 		r = amdgpu_do_asic_reset(device_list, reset_context);
- 		if (r && r == -EAGAIN)
- 			goto retry;
-+		if (r) {
-+			/* the ASIC may have never been reset, still release the waiters */
-+			list_for_each_entry(tmp_adev, device_list, reset_list)
-+				amdgpu_device_force_complete_fences(tmp_adev,
-+								    reset_context);
-+		}
- 	}
- 
- 	list_for_each_entry(tmp_adev, device_list, reset_list) {
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c
-index 83bd18f3bfac..414d3f3f71c9 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c
-@@ -260,6 +260,12 @@ static void amdgpu_fence_fallback(struct timer_list *t)
- 	struct amdgpu_ring *ring = timer_container_of(ring, t,
- 						      fence_drv.fallback_timer);
- 
-+	/* don't touch the fence memory during a reset, check again later */
-+	if (amdgpu_in_reset(ring->adev)) {
-+		amdgpu_fence_schedule_fallback(ring);
-+		return;
-+	}
-+
- 	if (amdgpu_fence_process(ring))
- 		dev_warn(ring->adev->dev,
- 			 "Fence fallback timer expired on ring %s\n",
-@@ -672,13 +678,15 @@ void amdgpu_fence_driver_set_error(struct amdgpu_ring *ring, int error)
- }
- 
- /**
-- * amdgpu_fence_driver_force_completion - force signal latest fence of ring
-+ * amdgpu_fence_driver_set_reset_errors - mark the pending fences as aborted
-  *
-- * @ring: fence of the ring to signal
-+ * @ring: ring which contains the fences
-  * @timedout_fence: fence of the timedout job
-  *
-+ * Set -ETIME on the timedout fence and -ECANCELED on all other pending fences
-+ * of the ring, without signaling them.
-  */
--void amdgpu_fence_driver_force_completion(struct amdgpu_ring *ring,
-+void amdgpu_fence_driver_set_reset_errors(struct amdgpu_ring *ring,
- 					  struct dma_fence *timedout_fence)
- {
- 	struct amdgpu_fence_driver *drv = &ring->fence_drv;
-@@ -688,17 +696,31 @@ void amdgpu_fence_driver_force_completion(struct amdgpu_ring *ring,
- 	for (unsigned int i = 0; i <= drv->num_fences_mask; ++i) {
- 		struct dma_fence *fence;
- 
--		fence = rcu_dereference_protected(drv->fences[i],
--						  lockdep_is_held(&drv->lock));
-+		/* amdgpu_fence_process() clears the slots without the lock */
-+		rcu_read_lock();
-+		fence = rcu_dereference(drv->fences[i]);
- 		if (fence && !dma_fence_is_signaled_locked(fence)) {
- 			if (fence == timedout_fence)
- 				dma_fence_set_error(fence, -ETIME);
- 			else
- 				dma_fence_set_error(fence, -ECANCELED);
- 		}
-+		rcu_read_unlock();
- 	}
- 	spin_unlock_irqrestore(&drv->lock, flags);
-+}
- 
-+/**
-+ * amdgpu_fence_driver_force_completion - force signal latest fence of ring
-+ *
-+ * @ring: fence of the ring to signal
-+ * @timedout_fence: fence of the timedout job
-+ *
-+ */
-+void amdgpu_fence_driver_force_completion(struct amdgpu_ring *ring,
-+					  struct dma_fence *timedout_fence)
-+{
-+	amdgpu_fence_driver_set_reset_errors(ring, timedout_fence);
- 	amdgpu_fence_write(ring, ring->fence_drv.sync_seq);
- 	amdgpu_fence_process(ring);
- }
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_reset.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_reset.c
-index 8b8cd8f905e1..007eae9499a3 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_reset.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_reset.c
-@@ -259,6 +259,7 @@ int amdgpu_reset_perform_reset(struct amdgpu_device *adev,
- {
- 	int ret;
- 	struct amdgpu_reset_handler *reset_handler = NULL;
-+	struct amdgpu_device *tmp_adev;
- 
- 	if (adev->reset_cntl)
- 		reset_handler = adev->reset_cntl->get_reset_handler(
-@@ -270,6 +271,14 @@ int amdgpu_reset_perform_reset(struct amdgpu_device *adev,
- 	if (ret)
- 		return ret;
- 
-+	/* prepare_hwcontext doesn't stop all engines, only the reset does */
-+	if (reset_context->method != AMD_RESET_METHOD_ON_INIT &&
-+	    reset_context->reset_device_list) {
-+		list_for_each_entry(tmp_adev, reset_context->reset_device_list,
-+				    reset_list)
-+			amdgpu_device_force_complete_fences(tmp_adev, reset_context);
-+	}
-+
- 	return reset_handler->restore_hwcontext(adev->reset_cntl,
- 						reset_context);
- }
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h
-index 107f4a1e64b2..0a71cc941de9 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h
-@@ -157,6 +157,8 @@ struct amdgpu_fence {
- extern const struct drm_sched_backend_ops amdgpu_sched_ops;
- 
- void amdgpu_fence_driver_set_error(struct amdgpu_ring *ring, int error);
-+void amdgpu_fence_driver_set_reset_errors(struct amdgpu_ring *ring,
-+					  struct dma_fence *timedout_fence);
- void amdgpu_fence_driver_force_completion(struct amdgpu_ring *ring,
- 					  struct dma_fence *timedout_fence);
- void amdgpu_ring_set_fence_errors_and_reemit(struct amdgpu_ring *ring,
--- 
-2.53.0
+> 
+>>> - a job completed by one reset can trigger another reset (patch 1),
+>>
+>> This is a valid point.
+> 
+> I've sent v2 of that patch on its own. You asked there why it needs
+> amdgpu_fence_process(). I first thought you were right and dropped the
+> call, but then some pending timeouts still caused a second reset. In a
+> trace without the call, on Polaris with soft recovery disabled, 2 of 10
+> pending timeouts ran before the fence interrupt was handled. One of them,
+> with times relative to amdgpu_multi_ring_reset_helper_end():
+> 
+>   102 us  amdgpu_job_timedout()   comp_1.1.0 fence in memory 17960,
+>                                   last_seq 17959, sync_seq 17960
+>   116 us  amdgpu_device_ip_soft_reset()
+>   298 us  amdgpu_fence_process()  from the interrupt
+> 
+> The interrupt does arrive, but too late to avoid the second reset, so v2
+> keeps the call and explains it. In the other 8 cases the interrupt was
+> handled only 26 to 54 us before the check. With v2 as sent, all 12
+> pending timeouts in 123 resets were skipped.
+> 
+>> If you want to really solve that then I suggest to enable enforce
+>> isolation on your system. Without that option, it is actually
+>> impossible to identify which job is really guilty.
+>>
+>> Alternatively, if your compute jobs are actually not buggy and don't
+>> need to be reset but just run for a longer time then I suggest to
+>> simply raise the timeout on your system.
+> 
+> Enforce isolation solves it here. I ran VA-API transcodes next to a 3 s
+> compute dispatch on the RX 580 (7.4.0, soft recovery enabled, default
+> lockup_timeout, 18 runs per setting over 6 scenarios):
+> 
+>   enforce_isolation off: 10 of 15 transcodes lost their context
+>   enforce_isolation=1:   0 of 15; only the long dispatch was killed, by
+>                          soft recovery, and no IP block reset was needed
+> 
+> Thanks,
+> Craig
 
