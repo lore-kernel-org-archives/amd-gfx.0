@@ -2,44 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 039C8606A337
-	for <amd-gfx@archiver.kernel.org>; Tue, 22 Dec 2026 20:30:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BFFA606A336
+	for <amd-gfx@archiver.kernel.org>; Tue, 22 Dec 2026 20:32:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mweEKuuo
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZfFXpC4l
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 78CDD10F069;
-	Tue, 22 Dec 2026 20:30:52 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id D2FBF10E7E7;
+	Tue, 22 Dec 2026 20:32:22 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E7EBC10F058;
- Tue, 22 Dec 2026 20:30:45 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 9EAE110E7E7;
+ Tue, 22 Dec 2026 20:32:16 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id B73374372F;
- Tue, 22 Dec 2026 20:30:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E43A1F000D9;
- Tue, 22 Dec 2026 20:30:45 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 6F17E40833;
+ Tue, 22 Dec 2026 20:32:16 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 379821F000D9;
+ Tue, 22 Dec 2026 20:32:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797971445;
- bh=E/nK4TJVY6ekMeR4/dUq2DhDqhyzNpwRiSIckAiXZow=;
+ s=k20260515; t=1797971536;
+ bh=JwrxpgzdH5qhPnZuj41ky9cmrqWM1Xl+qdNcSDF8fp0=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=mweEKuuoeZOgXHWHRXZlIKXbVegW6rQajKzrzoU5BFhRwzLrjaKYwKgoNvcC+dOD4
- e3SJvJlJG/sdMNReMXnHuoN03n/Di9Nr3f8/hLFwY4m/GrEcMe6m8Mwaym6JtCZyBx
- KO1VRRRvclsMEtfgxzL2e4y55j5v3zeSUIerxrYl6hTk1FW7bEaXR8JC3VDr37ja4r
- ls3SIRcECO6QQT/a1WEmnH/kUO2rFQJs9SWOX6NEdEFu0szpOnYsGtX7gxorUnSShT
- Ei+05E6MNtkTkffQFeG7Kuk2+LDltu1fd5DdhLXRGi23LUEv1c0Tsy7tzw1RbC/dd3
- B1XAi7nrvW60Q==
-Message-ID: <sashiko-outbox-284933@kernel.org>
+ b=ZfFXpC4lIT12/0c8gbxRzWIzA/2GyP7DR7DhaqvJ+wy4M5ypgS/gQcKNmPXQRmj7a
+ oiXiAyKV2kuslOPwT28M39wJhGDLHE2stEX4+UCnPHZaP4LOVnMuQs/6IfVyZUfIXy
+ rRkV3N/vbqfDwEphH+4f67a0Uu1DdABrsBY4y9bmFLUsfyu6DyeKjEXntVPNnqraHv
+ dRF6ocFPwmRYnBUIXexJd/N+BHMomGhe9jxk5ziSKqmTHrO3a8s2ZGW1OMVaVxgAUY
+ nWx6MWCd0nIBaD0OeTov0qchPUlLPYrFkM3TnHZNRZ9fjQhx//0l5h7RIWfcw2AY6R
+ 8nGjUw4Ekxq5w==
+Message-ID: <sashiko-outbox-284935@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/6] drm/suballoc: add drm_suballoc_insert_timeout()
+Subject: Re: [PATCH 4/6] drm/radeon: always soft reset GFX when resetting an
+ r600-r700 GPU
 To: "Matt Turner" <mattst88@gmail.com>
 Cc: dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261222-b4-radeon-reset-v1-1-7ad648958880@gmail.com>
+In-Reply-To: <20261222-b4-radeon-reset-v1-4-7ad648958880@gmail.com>
 References: <20261222-b4-radeon-reset-v1-0-7ad648958880@gmail.com>
- <20261222-b4-radeon-reset-v1-1-7ad648958880@gmail.com>
+ <20261222-b4-radeon-reset-v1-4-7ad648958880@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 20:30:45 +0000
+Date: Tue, 22 Dec 2026 20:32:15 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -58,64 +59,76 @@ X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] drm/suballoc: drm_suballoc_insert_timeout() promotes zero
-  timeout to 1 jiffy
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] drm/radeon: unconditional GFX reset in r600_asic_reset()
+  risks idle hangs
+- [Low] drm/radeon: r600_asic_reset() skips hung scratch bit before
+  forced reset
 --
 
-commit d900c10c64398bda5740e45c99c6c661eb92c673
+commit f4b9d51097ac995c64b59a11a318049bbb11c528
 Author: Matt Turner <mattst88@gmail.com>
 
-drm/suballoc: add drm_suballoc_insert_timeout()
+drm/radeon: always soft reset GFX when resetting an r600-r700 GPU
 
-This commit adds drm_suballoc_insert_timeout() to bound the total time
-spent waiting on earlier suballocation fences, and converts
-drm_suballoc_insert() to call it with MAX_SCHEDULE_TIMEOUT.
+This commit unconditionally adds RADEON_RESET_GFX to reset_mask in
+r600_asic_reset() so r600_gpu_soft_reset() always resets the GFX blocks even
+when r600_gpu_check_soft_reset() reports all engines idle.
 
-> diff --git a/drivers/gpu/drm/drm_suballoc.c b/drivers/gpu/drm/drm_suballo=
-c.c
-> index b74277bbc14bf..0e222f4c013d9 100644
-> --- a/drivers/gpu/drm/drm_suballoc.c
-> +++ b/drivers/gpu/drm/drm_suballoc.c
-
-[ ... ]
-
-> @@ -384,12 +387,16 @@ int drm_suballoc_insert(struct drm_suballoc_manager=
- *sa_manager,
+> diff --git a/drivers/gpu/drm/radeon/r600.c b/drivers/gpu/drm/radeon/r600.c
+> index 8b62f7faa5b99..57c351887e27e 100644
+> --- a/drivers/gpu/drm/radeon/r600.c
+> +++ b/drivers/gpu/drm/radeon/r600.c
+> @@ -1892,6 +1892,12 @@ int r600_asic_reset(struct radeon_device *rdev, bo=
+ol hard)
+>  	if (reset_mask)
+>  		r600_set_bios_scratch_engine_hung(rdev, true);
 > =20
->  			spin_unlock(&sa_manager->wq.lock);
->  			t =3D dma_fence_wait_any_timeout(fences, count, intr,
-> -						       MAX_SCHEDULE_TIMEOUT,
-> -						       NULL);
-> +						       timeout, NULL);
->  			for (i =3D 0; i < count; ++i)
->  				dma_fence_put(fences[i]);
-> =20
-> -			r =3D (t > 0) ? 0 : t;
-> +			if (t > 0) {
-> +				timeout =3D t;
-> +				r =3D 0;
-> +			} else {
-> +				r =3D t ?: -ETIMEDOUT;
-> +			}
+> +	/*
+> +	 * Reset GFX even if it looks idle: restarting the CP without it left
+> +	 * an RV730 sampling stale texture data.
+> +	 */
+> +	reset_mask |=3D RADEON_RESET_GFX;
+> +
+>  	/* try soft reset */
+>  	r600_gpu_soft_reset(rdev, reset_mask);
+
+[Severity: Medium]
+Can unconditionally setting RADEON_RESET_GFX hang or hard-lock idle GPUs on
+other r600-r700 ASICs?
+
+r600_asic_reset() is shared by r600_asic, rv6xx_asic, rs780_asic, and
+rv770_asic.  When r600_gpu_check_soft_reset() returns 0, r600_gpu_soft_rese=
+t()
+now always halts the CP and RLC, runs rv515_mc_stop(), and resets all GFX
+blocks (including SOFT_RESET_CR and SOFT_RESET_SMX on pre-RV770 parts).
+
+The idle-engine guard was added to avoid hangs and hard locks from resetting
+idle blocks or running MC shutdown when nothing is hung; see 8d96fe9381fa
+("drm/radeon/kms: match r6xx/r7xx/evergreen asic_reset with previous asics")
+and 19fc42ed9950 ("drm/radeon: clear reset flags if engines are idle").
+
+Because r600_asic_reset() is the only caller of r600_gpu_soft_reset(), the
+if (reset_mask =3D=3D 0) early return in r600_gpu_soft_reset() also becomes=
+ dead
+code.
 
 [Severity: Low]
-Can this promote a zero timeout to 1 jiffy?
+Should reset_mask |=3D RADEON_RESET_GFX happen before setting
+ATOM_S3_ASIC_GUI_ENGINE_HUNG?
 
-When timeout is 0 and a collected fence signals before
-dma_fence_wait_any_timeout() runs, it returns 1 to distinguish a signaled
-fence from a timeout.  Assigning timeout =3D t unconditionally then raises
-timeout to 1 jiffy.
+When r600_gpu_check_soft_reset() returns 0, the hung scratch bit is skipped
+even though r600_gpu_soft_reset() now runs.  If that forced reset hangs or
+leaves an engine busy (with radeon_hard_reset =3D=3D 0), the bit stays clea=
+r when
+radeon_resume() runs atom_asic_init().
 
-If the next loop iteration still cannot find a large enough hole and hits
-another unsignaled fence, dma_fence_wait_any_timeout() enters the blocking
-slow path and sleeps in schedule_timeout(1) instead of returning
--ETIMEDOUT.
-
-Guarding the update with "if (timeout) timeout =3D t;", as
-dma_resv_wait_timeout() does, preserves a zero timeout.
+Moving reset_mask |=3D RADEON_RESET_GFX above if (reset_mask) keeps the scr=
+atch
+bit set whenever a reset runs, and the post-reset check still clears it on a
+clean reset.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-b4-radeon-=
-reset-v1-0-7ad648958880@gmail.com?part=3D1
+reset-v1-0-7ad648958880@gmail.com?part=3D4
