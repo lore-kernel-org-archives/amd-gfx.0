@@ -2,45 +2,48 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B82A2606A6A5
-	for <amd-gfx@archiver.kernel.org>; Tue, 22 Dec 2026 18:03:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21439606A31A
+	for <amd-gfx@archiver.kernel.org>; Tue, 22 Dec 2026 18:43:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C51NCFKg
+	dkim=pass (2048-bit key, unprotected) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=QQPMQUjX
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5A41210EFE8;
-	Tue, 22 Dec 2026 18:03:38 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 18A2810EFDC;
- Tue, 22 Dec 2026 18:03:32 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 953C443688;
- Tue, 22 Dec 2026 18:03:31 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B48E1F000E4;
- Tue, 22 Dec 2026 18:03:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797962611;
- bh=TLmNNf2Jt0Al0mXQuR+gDjkbe7eAg66L/oxcLrNTeVQ=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=C51NCFKgpu5mkNu0jGoq/XpPntCjsnARjAz0mYo219NFqrKWyJNNWcsIwWW4pbrOV
- d13sVHAjSC9SC/dDb9WzBk19dGQNJI+Azpw1GeWKKiEYBCel2JblpdORcKKQo2vLpZ
- UoPySVrE9SBygMCGxxaDYyIhNrCBT351x6izU4v1e0gyMr7v87vW1qn6uM/AffKvt1
- ewWfXvGTuPTpxvI7Va0OxL/x8KHUUIC2ZipO08RSoDE1rPUa/5Eshsik8eRCsOsNHS
- OiwQy3ctE5xvLg4Ygwzx9/1vx2iLwtH6b6biiFyZCult1gh16cIP6iBbLf3oVyQw+s
- Ac1gSscCIcWtg==
-Message-ID: <sashiko-outbox-284761@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 4/4] drm/amd/display: Test plane, EDID and FRL bandwidth
- error paths
-To: "Murali Krishna" <muralikrishna2444b@gmail.com>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261222175049.1212607-5-muralikrishna2444b@gmail.com>
-References: <20261222175049.1212607-1-muralikrishna2444b@gmail.com>
- <20261222175049.1212607-5-muralikrishna2444b@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id A9A9E10E07B;
+	Tue, 22 Dec 2026 18:43:41 +0000 (UTC)
+Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 1E26F10E07B
+ for <amd-gfx@lists.freedesktop.org>; Tue, 22 Dec 2026 18:43:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com; 
+ s=20170329;
+ h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:
+ Cc:To:From:From:Reply-To; bh=2s64aW6H0GEeeAnAjYdmTMnphPePb+jlHzTZRldsE/M=;
+ t=1797965015; x=2113325015; b=QQPMQUjXTBdNbO0RgDqds32oqFsiN7SYWEJkEoL0EKYuKaQ
+ SkHFP1dhaKfxh+8spBTKna4anNX3ioNEv68oag0q8VXxKTstBthidEcp4Wu7SNuuCNgyXWQdoUmdK
+ YMrlJqpU8GAndnFmn/jiGJ4jfYzOjkemTGk8nKnppxcWgakWj5S1m8mm+hagd7H7v+gG5oXSTrm0/
+ /2H/wttJDMhW8EPE7VkFJEmiQAC+zuRuB8pxBLlXWu+kuuC6kIPBPlrBEt/k0Go6lX1JCvsvRtkKe
+ Hv6YXt0po0dhw+6gvPdM3gnOgLvMzaPG5DMxGHK3gyjyOEb2G2re9XE+E3GMFKCg==;
+Received: from 112.red-79-147-150.dynamicip.rima-tde.net ([79.147.150.112]
+ helo=killbill) by fanzine2.igalia.com with esmtpsa 
+ (Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
+ (envelope-from <mwen@igalia.com>) id 1xg4pY-00000009DWf-3exj;
+ Tue, 22 Dec 2026 19:43:24 +0100
+From: Melissa Wen <mwen@igalia.com>
+To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
+ Alex Hung <alex.hung@amd.com>, Rodrigo Siqueira <siqueira@igalia.com>,
+ Alex Deucher <alexander.deucher@amd.com>
+Cc: Daniel Wheeler <daniel.wheeler@amd.com>,
+ Mario Limonciello <superm1@kernel.org>,
+ Michel Danzer <michel.daenzer@mailbox.org>,
+ Simon Ser <contact@emersion.fr>, Robert Mader <robert.mader@collabora.com>,
+ Xaver Hugl <xaver.hugl@kde.org>, kernel-dev@igalia.com,
+ amd-gfx@lists.freedesktop.org
+Subject: [RFC PATCH] drm/amd/display: hide AMD source info from VSDB v1/v2 HDR
+ eDP panels
+Date: Tue, 22 Dec 2026 18:54:57 +0100
+Message-ID: <20261222184323.2003157-1-mwen@igalia.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 18:03:30 +0000
+Content-Transfer-Encoding: 8bit
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -50,105 +53,107 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] drm/amd/display: NULL colorop kunit ops race and missing restore
-  guard
---
+When an eDP panel detects an AMD source, the HDR settings within the
+FreeSync infopacket take priority over the static HDR metadata. Commit
+81f923b06580 ("drm/amd/display: Signal PQ EOTF in FreeSync infopacket
+for DP HDR") fixed gray-washed HDR on panels with AMD VSDB v3 and Replay
+by setting the PQ bit in that packet. However, the v1 packet cannot
+signal PQ, and known panels with AMD VSDB v2 don't advertise support
+for the PQ bit. As a result, HDR looks gray-washed.
 
-commit 5164f746e100a4ddc718d22e6380b6938fb91946
-Author: Murali Krishna <muralikrishna2444b@gmail.com>
+Clear the source OUI and device ID on these VSDB v1/v2 panels so that
+they honor the static HDR metadata. Don't include OLED panels, as their
+brightness may depend on AMD-specific DPCD registers.
 
-drm/amd/display: Test plane, EDID and FRL bandwidth error paths
+This is a long-standing issue and has been reported on several devices.
 
-This commit adds KUnit tests for the EDID size check in
-dm_helpers_read_local_edid(), plane cleanup on color pipeline failure in
-amdgpu_dm_plane_init(), and FRL bandwidth output clearing in
-get_conv_frl_bw().
+Link: https://gitlab.freedesktop.org/drm/amd/-/work_items/3200
+Link: https://gitlab.freedesktop.org/drm/amd/-/work_items/5496
+Signed-off-by: Melissa Wen <mwen@igalia.com>
+---
 
-> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_plane_=
-test.c b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_plane_test.c
-> index 0a8bebed0c665..58b9308c73a3a 100644
-> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_plane_test.c
-> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_plane_test.c
+Hi everyone,
 
-[ ... ]
+I know many are already on holidays, but maybe someone is there and is
+interested in discussing a solution to this problem that has been around
+for almost 3 years. Basically, on eDP panels with VSDB v1 and v2, when
+Linux users enable HDR, the result is gray-washed colors, and unlike v3,
+looks like there is no way to signal PQ on these panels.
 
-> @@ -3246,6 +3247,43 @@ static void dm_test_plane_init_creates_color_pipel=
-ine(struct kunit *test)
->  	KUNIT_EXPECT_NOT_NULL(test, plane->color_pipeline_property);
->  }
-> =20
-> +static struct drm_colorop *dm_test_colorop_alloc_fail(void)
-> +{
-> +	return NULL;
-> +}
-> +
-> +/* The first allocation fails, so none of the init hooks are reached. */
-> +static const struct amdgpu_dm_colorop_kunit_ops dm_test_colorop_alloc_fa=
-il_ops =3D {
-> +	.colorop_kzalloc_obj =3D dm_test_colorop_alloc_fail,
-> +};
-> +
-> +/**
-> + * dm_test_plane_init_color_pipeline_fail() - Verify cleanup on pipeline=
- failure.
-> + * @test: KUnit test context.
-> + *
-> + * Verify if a plane whose color pipeline cannot be created is removed f=
-rom the
-> + * device again, because the caller frees it.
-> + */
-> +static void dm_test_plane_init_color_pipeline_fail(struct kunit *test)
-> +{
-> +	struct amdgpu_device *adev;
-> +	struct drm_plane *plane;
-> +	int ret;
-> +
-> +	plane =3D dm_test_alloc_init_plane(test, &adev);
-> +	adev->dm.dc->ctx->dce_version =3D DCN_VERSION_3_0;
-> +
-> +	amdgpu_dm_colorop_kunit_set_ops(&dm_test_colorop_alloc_fail_ops);
-> +	ret =3D amdgpu_dm_plane_init(&adev->dm, plane, 1, NULL);
-> +	amdgpu_dm_colorop_kunit_set_ops(NULL);
+The only way I found to fix it is not telling the panel this is an AMD
+soruce, so it relies on the HDR static metadata instead of the FreeSync
+infopacket and the panel reads the signal correctly.
 
-[Severity: Low]
-Can installing dm_test_colorop_alloc_fail_ops with NULL init callbacks crash
-a concurrent amdgpu device probe?
+Reporters mentioned that HDR Windows with the same devices works, so I
+wonder what is done on Windows: if this is something on the kernel side,
+on compositor or both. I suspect that, on Windows, the AMD display
+driver HDR-tone maps the content and signal Gamma 2.2 via FreeSync
+infopacket. DC has code for this tone mapping build_freesync_hdr() but
+it's never used by DM. Also I see TRANSFER_FUNC_GAMMA_22 listed in the
+FreeSync HDR bits (same place I found the PQ bit).
 
-amdgpu_dm_colorop_kunit_set_ops() updates the global amdgpu_dm_colorop_ops
-pointer without synchronization, and amdgpu_dm_build_default_pipeline()
-re-reads it at each step.  A real DCN 3.0+ probe running alongside the test
-can allocate with the default ops and then jump through a NULL init pointer:
+I also considered to hack a translation that undos color transformation
+done by the compositor and runs build_freesync_hdr(), but it would break
+KMS contract, the driver will do many implict things and, honestly,
+super ugly :) So zeroing AMD souce is also ugly, but it sounds less
+worse to me.
 
-CPU0 (amdgpu probe)                 CPU1 (KUnit test)
-amdgpu_dm_plane_init()
-  amdgpu_dm_build_default_pipeline()
-    ops[0] =3D colorop_kzalloc_obj()
-                                    amdgpu_dm_colorop_kunit_set_ops(
-                                      &dm_test_colorop_alloc_fail_ops)
-    colorop_curve_1d_init(...)
-      <-- NULL pointer dereference
+I look forward to any feedback or ideas.
 
-Populating the five init callbacks with the default drm_plane_colorop_*_ini=
-t()
-helpers avoids the NULL dereference.
+Melissa
 
-Also, restoring the ops manually instead of using kunit_add_action_or_reset=
-()
-means an abort or timeout inside amdgpu_dm_plane_init() leaves
-amdgpu_dm_colorop_ops pointing at dm_test_colorop_alloc_fail_ops, which
-becomes a dangling pointer if the test module is unloaded.
+PS: I have a version that does the same, but direclty on DC without much
+criteria. It was tested and confirmed by reporters in the issues I
+linked. This patch here is an attempt to limit those changes on DM, but
+I didn't receive a confirmation that this solves the issue as my
+previous DC change did and I don't have a device to test. But the idea
+is the same.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222175049.1212=
-607-1-muralikrishna2444b@gmail.com?part=3D4
+
+ .../amd/display/amdgpu_dm/amdgpu_dm_helpers.c  | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_helpers.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_helpers.c
+index 2bab812dd0bc..7f00bbb59b3c 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_helpers.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_helpers.c
+@@ -747,10 +747,28 @@ bool dm_helpers_dp_write_dpcd(
+ 		uint32_t size)
+ {
+ 	struct amdgpu_dm_connector *aconnector = link->priv;
++	static const u8 source_id[sizeof(struct dpcd_amd_signature) + sizeof(struct dpcd_amd_device_id)];
++	const struct drm_display_info *display_info;
++	bool hide_source_id;
+ 
+ 	if (!aconnector)
+ 		return false;
+ 
++	display_info = &aconnector->base.display_info;
++	hide_source_id = link->connector_signal == SIGNAL_TYPE_EDP &&
++			 !link->dpcd_sink_ext_caps.bits.oled &&
++			 (display_info->amd_vsdb.version == 1 ||
++			  display_info->amd_vsdb.version == 2) &&
++			 (display_info->hdr_sink_metadata.hdmi_type1.eotf &
++			  BIT(HDMI_EOTF_SMPTE_ST2084));
++
++	if (hide_source_id &&
++	    in_range(address, DP_SOURCE_OUI, sizeof(source_id))) {
++		address = DP_SOURCE_OUI;
++		data = source_id;
++		size = sizeof(source_id);
++	}
++
+ 	return drm_dp_dpcd_write(&aconnector->dm_dp_aux.aux,
+ 			address, (uint8_t *)data, size) > 0;
+ }
+-- 
+2.53.0
+
