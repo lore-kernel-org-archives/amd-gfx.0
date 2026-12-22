@@ -2,79 +2,79 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB81F606A6B1
-	for <amd-gfx@archiver.kernel.org>; Tue, 22 Dec 2026 20:21:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8E04606A688
+	for <amd-gfx@archiver.kernel.org>; Tue, 22 Dec 2026 20:21:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QIKleHMd
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xM1xpBIr
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7780D10FC59;
-	Tue, 22 Dec 2026 20:20:58 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id CAEB210FC78;
+	Tue, 22 Dec 2026 20:21:08 +0000 (UTC)
 Received: from mail-yw1-f173.google.com (mail-yw1-f173.google.com
  [209.85.128.173])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6901410FC59
- for <amd-gfx@lists.freedesktop.org>; Tue, 22 Dec 2026 20:20:51 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6540A10FC63
+ for <amd-gfx@lists.freedesktop.org>; Tue, 22 Dec 2026 20:20:59 +0000 (UTC)
 Received: by mail-yw1-f173.google.com with SMTP id
- 00721157ae682-8b7d25a7276so10892887b3.3
- for <amd-gfx@lists.freedesktop.org>; Tue, 22 Dec 2026 12:20:51 -0800 (PST)
+ 00721157ae682-8b92245c36dso5511047b3.3
+ for <amd-gfx@lists.freedesktop.org>; Tue, 22 Dec 2026 12:20:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797970850; x=1798575650; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1797970858; x=1798575658; darn=lists.freedesktop.org;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=pt7oe8ZMMtNmbMhM7pvuIlkNmbykxqsnmV7jBRley0g=;
- b=QIKleHMdKnt1l18owNTaaHWS4PBOpbCxsCaoLDQy3kXN9JbrsoBNdEakhiDxPJCGq5
- C6zBp5/cFU9gFoq1giug5J5rks44RRmow4Qm2UGN6KmXGs3ozwG8d5ai0eTY5sYkUHX7
- /mPp3TAFahvFhLFdsYVgNR3nnbNmfKBZfYv2feEqrN93ibKOrfs2ilnfkgIsjF0K+4PS
- uUWR7HozEYZjMMFQnh3gq/iOy6QfzmrOFNhdK1hDqTuli6/0+KoExoKHadtsHYV+URN2
- jcn9X5GiV66YjpA4XX4f77OJRor12u+xAgqRwoIyr7Kyu5vaVJRjaZNg/kVSH0BAd+5/
- YXRg==
+ bh=e+eQxPL8VMa7joMR/A6cqUgSVkTze6AajaiTwjqVCaA=;
+ b=xM1xpBIrGyRE74KxarbWESRYMJSMbk3fbLfvP/dH7yqkLzuBUEmH9KN0j0lmlruVHc
+ x5MGoScvC09gbekLIAC4u9P+0Fb7ns2GyoETg+RLIonnxs4QtTt7x7JUGhhYDxE5/3xH
+ VNR0KJqxiVmtIiLkwrk/tysfLuObA137zH3pnTl6snP84qIDHHnjTEKlWxvxtbSzVrec
+ toBC1Yp6u5rWEDU8P1dOXeV/0DICyOxi2uJiX6zSozm/0EccVGZ1gWZnN+PkzXZ4zt9n
+ uRtEpmEF9lBqmsWLfyOJ1Unx1TdFLlnpGgSVPDwduzCe2MUB2qPXOqpT1coi3sDHeeqj
+ QfHA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797970850; x=1798575650;
+ d=1e100.net; s=20260707; t=1797970858; x=1798575658;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=pt7oe8ZMMtNmbMhM7pvuIlkNmbykxqsnmV7jBRley0g=;
- b=s45cU449QMUp01X6RHEOYKvH1KL/7rVDwjtw1yj2xzkvkb2aPnAx7rZ6vZ3C9fIjLv
- Z8mSlKEXuEb4DD/ZojSd9IpDW5Aey3l5Zo1cgveOhpZnPqGSTcWliERq9+0ftivS6/0o
- VxVWnMHqiHabI0MqQ1rWsiMs6st+NKknCuTWvF5vLbFSfkFm34NemJtJ8KwSQNrdKiy/
- H86BBDVtquDmMn/eKeXIxy+y+rECHIatdY6s6VLuuwITC8RegYn/qjoQmFgPZNZSnlZD
- imttRD0R5rLnatAMLyKpILce+dYTHqcMpo6T9wGO6V7yXAcB2ifdk5U/c4qr/+4zVHpH
- Y7kg==
+ bh=e+eQxPL8VMa7joMR/A6cqUgSVkTze6AajaiTwjqVCaA=;
+ b=kj0GkxBiCGvyqffEFteVuVxlpVRsF6JC899yKF9KLo1byWjMuNwYl045atwy2cHIN2
+ rITDsKOyUV4yJX3k5j7FtojHagvW0nAtjT3yxINFp9b8LfryaKP9KtiF3/gqe+7VaNHI
+ H7s7PqHXQNXsthNMNlNvFqFtBaJ8epQOZaXw96LtFE+QdLnNCx+jFcSrSGjoi6SreEpK
+ 61h9jR896ymvSBVQoMjIPcUNgQsV6oiNqSbz0PEbR7ylT13yJmYktZh52dzFFVXOgR9g
+ ShRg44nOgZBTwexI4FZTQSHq85NAPSrKtLGM2qlbL6N74++VyMPsvq+knyHIK8Qh1His
+ n1jA==
 X-Forwarded-Encrypted: i=1;
- AL+hErE2eXHm4tgPXI4ollkTZUGKGJ5BBSOM5+QptT5FryOjo3xqzb0pkXQy6BNfVSgQs61CiFd81FOp@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uEGMdFVUctl8X6ED4eKsu+AtOPUOJjPCftNUwj0wRClbu/pl7wT
- hmB27oOQMk62nIRkzi2+VAyEZcY/UVREjP9XN5GAgHmt+qblf/1NBdTmqdsQoErA
-X-Gm-Gg: AZFdTZeOavruT2PeQTQJderK+dI9fvIdGz8dzV+WFwB+kxJV59QsD6aQOPigvtlTqIW
- lYyai5qykDAPLKSaTgHAn0+xEpz2vha7+Mbnzrzmwhqri/s8VzmOvZhFHY2UsSvicONJiQUXdOR
- Xf88biLb/e6nXJNz9eam2yHv4hWnERAiaQi2q6YFnODN7DoulzEg/dzJQDLoBKNf3EBslCLglSZ
- 6K0wf+unr8BLYbauy9viCBZJujHrGpYIvs/wjdJEQfJfcR7JRTrX8kB6k+xHHQdeLOFsYnmqM8R
- 1nUeRIqJcdLw9RFV7549CJJ6WHjTS+sIu86gvyTNuAEBQ5TDhKYLrqcUUfhvT/oluUNs7epvqH9
- yi8eHNHvgZFwjo5Dcv//v1dErJYLzLNqYc/ZE3xACBHlIl5vlSoWaSYMmyhWnhibHlNlumEOsGn
- wAMZkhbDjEFj3ws7cCKEVh/ukhgJB3NJAMKn2DoXSZWbpbP49u6Vm+u6V5OxEUXIgITcaWVGOMe
- FOBg5Jtt0yfh5CkxPLJE/3/2jMNkye6MhO8RMS2L2s7GuS1Enob3x5diVwyNxjxM+sLVM6n+Vt0
- hpV40sGymiCPiVzqV8ynqjsev/GHv+YaxXMVceWWW9/tJhMpSMiQxCOvYLj4Po0KcNStFmzNF9Y
- 5Cpnlic2tEk6Ur60Jid+ysYoUME3Vw7NOmTx4GGcvASSckc1dH2K6Z7DOiJN1jKGW
-X-Received: by 2002:a05:690c:9507:b0:8b7:f058:8f97 with SMTP id
- 00721157ae682-8b9192fad9dmr7639327b3.56.1797970850251; 
- Tue, 22 Dec 2026 12:20:50 -0800 (PST)
+ AL+hErH+c3NBFlMZspOS53bWuDWaZUHCqNqioePa8dEmvgWW8yEj8h+WgW+iWaPjbsDVTmTdyfUXYYLJ@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uGK4JxsQ/zjouDekIrAYJRWGqTfWD57R3GoKBaw9uZ+oEbfjO88
+ bGWYf26bK8yw/SsOBJ7MZPk5fhOqkuDEhljVLiq772U9reqDFt/UbM5Al934yLLp
+X-Gm-Gg: AZFdTZfh2pp6uMH4YKqC1l4s0Z4j7IFlC4BlF+O7Cxf0KkUuGqa5nbN/lAxH7GkfIUM
+ t4Ayc97drg4tP08QDnQQnOKd/8vEYEBF6kAp1GnBmColZdpq3ay7vrRJ7XRkvYZR43dTpyzFJu9
+ MZss9l+u8gNHoLL8ezG/Ye6x4IzrtZcu6Y7VyZSlrCxAEIm1UPZMMDvnx/LgXi+oBWjnpx/N0LE
+ buFKYncYq1nabIwaIEtEuvyLX86qYW3iVxEDrLAKlC756Vfs2R1puhEqn7bT+hPESM2CFa2Fi5R
+ uq4RVkgAjiXh59YIFaLZMoLVYNox/WAy0RBoDPXIx14rqkiFfmy8kdwB4KcPj8K4OTShvqICqb2
+ WLD0nDNwlv0jxlsX6wVGg9iMvyPetCxYta15rEU3xJSaR/uzHsVppfnOgVzBisBiT+PmJA+9170
+ T/bQwKY6vj83YOy8qqLlyAfoE4vZRk0WYU//I7lqoo/+EI5ZYDfFkSfiVSvSOlyffq8JLCTk/0t
+ ZKQYxCiIkVvmJmKzWdtX5k+/egE51GSmxB8mAbcWayyOJ2Bu/SZLK8CukJoYM38Wox3YwluLC3N
+ tS47hPviotfLtJ0dwxNaoag3VmCuiPyaO3+84ILiQtWALtDn6aBDjN6g0PGtZGkKgcQwvMH+bs0
+ AC4niAqEljiqF5Dcfk0P0YtNjzbWfTTmetNzrxJBORSez1zrv00gKcQQpLn+zeMc4
+X-Received: by 2002:a05:690c:81:b0:8b4:ecc0:2fd with SMTP id
+ 00721157ae682-8b91936b90dmr12403937b3.31.1797970858182; 
+ Tue, 22 Dec 2026 12:20:58 -0800 (PST)
 Received: from localhost ([2600:1702:7a90:6f9f:8bc4:8aec:108d:7a04])
  by smtp.gmail.com with ESMTPSA id
- 00721157ae682-8b8e2ef411csm52631417b3.35.2026.12.22.12.20.48
+ 00721157ae682-8b8e2ecb6f3sm52930917b3.29.2026.12.22.12.20.56
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 22 Dec 2026 12:20:49 -0800 (PST)
+ Tue, 22 Dec 2026 12:20:57 -0800 (PST)
 Received: from [10.0.0.45] (wg-ocga2026 [203.0.113.45])
  by framework [203.0.113.13] (msmtpd) with ESMTP;
- Tue, 22 Dec 2026 15:20:48 -0500
+ Tue, 22 Dec 2026 15:20:55 -0500
 From: Matt Turner <mattst88@gmail.com>
-Date: Tue, 22 Dec 2026 15:20:44 -0500
-Subject: [PATCH 3/6] drm/radeon: retry a GPU reset whose IB test fails
- after replaying the rings
+Date: Tue, 22 Dec 2026 15:20:47 -0500
+Subject: [PATCH 6/6] drm/radeon: don't soft reset the r7xx RLC when
+ stopping it for a GPU reset
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-b4-radeon-reset-v1-3-7ad648958880@gmail.com>
+Message-Id: <20261222-b4-radeon-reset-v1-6-7ad648958880@gmail.com>
 References: <20261222-b4-radeon-reset-v1-0-7ad648958880@gmail.com>
 In-Reply-To: <20261222-b4-radeon-reset-v1-0-7ad648958880@gmail.com>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -86,12 +86,12 @@ To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
 Cc: dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org, 
  linux-kernel@vger.kernel.org, Matt Turner <mattst88@gmail.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3479; i=mattst88@gmail.com;
- h=from:subject:message-id; bh=NjH8DUy3GQb84/rNGJ/r6ufnIQVRopMCBctWFBZ4hBw=;
- b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLK1bs868Okon532TtPw64pcnT0GioILl/4MOWEv5rFgW
- sSOGTovOyayMIhxMViKKbLErVdkmdW2Y6nPaelfMHNYmUCGSIs0MAABCwNfbmJeqZGOkZ6ptqGe
- IZChY8TAxSkAU70jm+GvtO+2b1JxRy//XnHc4Wf4aZ+cXRKTGo5vLJj+cCGbUYhPJcM/beG/y3Z
- c+bTtLw/nQUG2Xuc+Ld8HjFELz6zYWxrN906OHQA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2188; i=mattst88@gmail.com;
+ h=from:subject:message-id; bh=3tm3gwAXBJYNpSVBj1KnNi9nfWJsgIwbSHjQ9tUoHgs=;
+ b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLK1bs8W/n7UYGUn30KejYzxzS8D02MyF8zV21hufE8qJ
+ OUtT0hex0QWBjEuBksxRZa49Yoss9p2LPU5Lf0LZg4rE8gQaZEGBiBgYeDLTcwrNdIx0jPVNtQz
+ BDJ0jBi4OAVgqg3cGBkubxGded7ZJmejrpAHa9aJE6vnPU9MKCopuqcYW3aHXS+bkWHxYi8hTS1
+ Xpu3Nbt7+pYeshFb33+L3VPT43/FVRfiULTsA
 X-Developer-Key: i=mattst88@gmail.com; a=openpgp;
  fpr=3BB639E56F861FA2E86505690FDD682D974CA72A
 X-BeenThere: amd-gfx@lists.freedesktop.org
@@ -112,102 +112,54 @@ X-Spam-Status: No, score=-14.7 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-radeon_gpu_reset() saves the unprocessed commands of every ring,
-resets the ASIC, replays them, and then runs the IB tests. If the GFX
-IB test fails and commands were saved, it returns -EAGAIN and leaves
-needs_reset set, expecting the caller to reset again. But the failed
-test has already cleared accel_working, and radeon_cs_ioctl() checks
-accel_working first and returns -EBUSY, so later submissions never
-reset the GPU. Only the page-flip worker loops on -EAGAIN, and it
-runs only with a display.
+After a GPU reset on an RV730 (HD 4650 AGP), the UVD ring test passes
+but the UVD IB test times out (-ETIMEDOUT): the VCPU never takes the
+GPCOM command and never writes the fence.
 
-Seen on an RV730 (HD 4650) after a lockup from several concurrent
-piglit tests:
+Repeating parts of the suspend/resume sequence by hand, each between
+uvd_v1_0_fini() and uvd_v1_0_init(), isolated the step that breaks UVD:
+r600_rlc_stop(), which on RV770-RV740 pulses SOFT_RESET_RLC in
+SRBM_SOFT_RESET and then halts the RLC. The pulse on its own and the
+halt/re-enable on its own each leave UVD working; the two together, or
+the full r600_irq_suspend()/r600_irq_init() pair, do not. Skipping the
+pulse makes a full asic suspend/resume cycle, including atom_asic_init(),
+and a real GPU reset pass the UVD IB test.
 
-  GPU softreset: 0x00000019
-  GPU reset succeeded, trying to resume
-  ...
-  radeon: fence wait timed out.
-  radeon: failed testing IB on GFX ring (-238).
+Skip the RLC soft reset in r600_rlc_stop() while asic_resetting is set.
+Driver load and system resume keep it, and so does
+r600_gpu_soft_reset() when the RLC itself is reported busy. Why the RLC
+soft reset breaks UVD is not known.
 
-after which every command submission failed.
+Found and tested on an HP C8000 (PA-RISC) with an RV730, with "drm/radeon:
+always soft reset GFX when resetting an r600-r700 GPU" applied: two
+consecutive CP-hang GPU resets now end with "ib test on ring 5
+succeeded".
 
-Before commit 9bb39ff43e15 ("drm/radeon: take exclusive_lock in read
-mode during ring tests, v5"), radeon_gpu_reset() retried by itself,
-without replaying the rings. Do that again when the first attempt
-returns -EAGAIN. exclusive_lock is dropped between the two attempts, so
-another task that found the lockup can reset the GPU first, and replay
-what is on the rings by then.
-
-Fixes: 9bb39ff43e15 ("drm/radeon: take exclusive_lock in read mode during ring tests, v5")
 Signed-off-by: Matt Turner <mattst88@gmail.com>
 ---
- drivers/gpu/drm/radeon/radeon_device.c | 41 +++++++++++++++++++++++++---------
- 1 file changed, 30 insertions(+), 11 deletions(-)
+ drivers/gpu/drm/radeon/r600.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/radeon/radeon_device.c b/drivers/gpu/drm/radeon/radeon_device.c
-index 9e4dc4531c90..3bc90a29f696 100644
---- a/drivers/gpu/drm/radeon/radeon_device.c
-+++ b/drivers/gpu/drm/radeon/radeon_device.c
-@@ -1752,15 +1752,7 @@ int radeon_resume_kms(struct drm_device *dev, bool resume, bool notify_clients)
- 	return 0;
- }
- 
--/**
-- * radeon_gpu_reset - reset the asic
-- *
-- * @rdev: radeon device pointer
-- *
-- * Attempt the reset the GPU if it has hung (all asics).
-- * Returns 0 for success or an error on failure.
-- */
--int radeon_gpu_reset(struct radeon_device *rdev)
-+static int radeon_gpu_reset_once(struct radeon_device *rdev, bool save_rings)
+diff --git a/drivers/gpu/drm/radeon/r600.c b/drivers/gpu/drm/radeon/r600.c
+index 57c351887e27..c0b0029485b4 100644
+--- a/drivers/gpu/drm/radeon/r600.c
++++ b/drivers/gpu/drm/radeon/r600.c
+@@ -3536,9 +3536,13 @@ void r600_ih_ring_fini(struct radeon_device *rdev)
+ void r600_rlc_stop(struct radeon_device *rdev)
  {
- 	unsigned ring_sizes[RADEON_NUM_RINGS];
- 	uint32_t *ring_data[RADEON_NUM_RINGS];
-@@ -1783,8 +1775,11 @@ int radeon_gpu_reset(struct radeon_device *rdev)
- 	radeon_hpd_fini(rdev);
  
- 	for (i = 0; i < RADEON_NUM_RINGS; ++i) {
--		ring_sizes[i] = radeon_ring_backup(rdev, &rdev->ring[i],
--						   &ring_data[i]);
-+		ring_sizes[i] = 0;
-+		ring_data[i] = NULL;
-+		if (save_rings)
-+			ring_sizes[i] = radeon_ring_backup(rdev, &rdev->ring[i],
-+							   &ring_data[i]);
- 		if (ring_sizes[i]) {
- 			saved = true;
- 			dev_info(rdev->dev, "Saved %d dwords of commands "
-@@ -1863,3 +1858,27 @@ int radeon_gpu_reset(struct radeon_device *rdev)
- 	up_read(&rdev->exclusive_lock);
- 	return r;
- }
-+
-+/**
-+ * radeon_gpu_reset - reset the asic
-+ *
-+ * @rdev: radeon device pointer
-+ *
-+ * Attempt to reset the GPU if it has hung (all asics).
-+ *
-+ * Return: 0 for success or an error on failure.
-+ */
-+int radeon_gpu_reset(struct radeon_device *rdev)
-+{
-+	int r = radeon_gpu_reset_once(rdev, true);
-+
 +	/*
-+	 * -EAGAIN: the GFX IB test failed after replaying the saved rings and
-+	 * cleared accel_working, so the CS ioctl won't reset again. Reset once
-+	 * more without replaying the rings.
++	 * r7xx asics need to soft reset RLC before halting.  Not during a GPU
++	 * reset, though: after an RLC soft reset there, UVD on RV730 no longer
++	 * completes IBs, although its ring test still passes.
 +	 */
-+	if (r == -EAGAIN)
-+		r = radeon_gpu_reset_once(rdev, false);
-+
-+	return r;
-+}
+ 	if ((rdev->family >= CHIP_RV770) &&
+-	    (rdev->family <= CHIP_RV740)) {
+-		/* r7xx asics need to soft reset RLC before halting */
++	    (rdev->family <= CHIP_RV740) && !rdev->asic_resetting) {
+ 		WREG32(SRBM_SOFT_RESET, SOFT_RESET_RLC);
+ 		RREG32(SRBM_SOFT_RESET);
+ 		mdelay(15);
 
 -- 
 2.56.1
