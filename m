@@ -2,44 +2,107 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E7A1606A31A
-	for <amd-gfx@archiver.kernel.org>; Tue, 22 Dec 2026 14:10:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2F9E606A697
+	for <amd-gfx@archiver.kernel.org>; Tue, 22 Dec 2026 14:29:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g5Sxtmr8
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=F35PBxCo
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EB62810EFEE;
-	Tue, 22 Dec 2026 14:09:59 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1D0A010EFEE
- for <amd-gfx@lists.freedesktop.org>; Tue, 22 Dec 2026 14:09:54 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id E14DD40A9E;
- Tue, 22 Dec 2026 14:09:53 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B25861F000DA;
- Tue, 22 Dec 2026 14:09:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797948593;
- bh=OzHh3iUeHaGjLRlOIb557ROXc8dbm/ZuRh4T2BogHSQ=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=g5Sxtmr85M0vr4mZD4IYP6i+5sB+3WKf24MNpCYj0sMyms2z7IPtkZHExiLiQY4Fd
- nhHSMceftQ6VdhnSZeq2BovQEu5FIey52EWI4OOwIf3fAWm8swoXE8QrlTADoe0ims
- EuBbz4fSj1PWFA/8+viC5vvqAWeXPmSw1kxB+c+TXMTnWM4ILEUs5LSv+dMMA+3i/l
- HFvkE6FfmTKtQB7XcS5lsmBL6VDbLhRIpW2ikJmfWcqrtYb5qm4eyBZ3tOvAiAek98
- qTJZ4k12ncOS92WhPrhY4sm5KjdloqSWkaCtUF+rgxoLcGuPR9EVTBCUkbhkQS1j3z
- 1CVSfuMkvaIXQ==
-Message-ID: <sashiko-outbox-284447@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RESEND 2/2] drm/amd/display: Take dmub_lock per poll
- step in the DMUB wait
-To: "Martin Schaaf" <martin@mascha.me>, amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261222135549.3284432-3-martin@mascha.me>
-References: <20261222135549.3284432-1-martin@mascha.me>
- <20261222135549.3284432-3-martin@mascha.me>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5A55A10EFF0;
+	Tue, 22 Dec 2026 14:29:29 +0000 (UTC)
+Received: from BYAPR05CU005.outbound.protection.outlook.com
+ (mail-westusazon11010020.outbound.protection.outlook.com [52.101.85.20])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6C94810EFF0
+ for <amd-gfx@lists.freedesktop.org>; Tue, 22 Dec 2026 14:29:23 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=YRCrQjkyUQtPgkUq4/oreqNIIfl/eTuGr5UKXMulOiCJOTB/CZzJrAFEpUq1gaRqZ3X2yt2odeeuQMOiNxD5n0maTuX2tt866IlP3y/A58WoPzutMY15OQVrq10VtTYAotP5jhs3XZ/RLzIJ2ftsC1HHtjvMKJxTiSr+rG7JW3n5p6rc7yxvuOXpwgIqdUrMf4WBX+iup0ktMeuPF6arfvwq9FNtotXriibsPrwmosSXbtD0bj+v09ydkKpydJXkKPx6O5t5A4Z6L0Yf4AMPIUzdVR4kK4jtWxRQKNg0K+LUC7TNK4gqAHIYyCzk2yrPtJPit2NbWDsy752aFt40OA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=XHVfbQDzwX5uupIGYNtDKWMd1nzdi+HwyAtglgQ6608=;
+ b=ybFpBomdcF5OyqohqgQ1RMWTMw/A7KD5GvX2uR28kPdUlV7D/iZTUARRIKaWeT8Z1fNsE6Q2ufwenDy0AVEHupTDW9KtqEOp20MPj7ILBT3FOpApvSFjKs3cs/Y78l+YCNm7GpR6CMxoJhns/UpXScwXSQzt1azAhPgDz3TpG/FlJ8czMWLBwyxA5QcSq+HM3UW0VATKJpvODqAIkkpmRzPSVWgDa8azLnbinSWmB7XAw/blr8Sb2XiNDDuzd/UCyA8Gi40KUqu+13S1Njvmwnm6ZrSnDNfWKYydmOZ6tX5A6skIdrxgxGWadPe8xEyyyJyV+69Gh/iT2sd2eC9wqQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=gmail.com smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=XHVfbQDzwX5uupIGYNtDKWMd1nzdi+HwyAtglgQ6608=;
+ b=F35PBxCo6+TU51MAhWpNE97xG6f8Nh5adPkXN7/brzrcUVwOmnqvcp1rFm0PSaau3JI2XQ04r63hahk7MHXefEFVTEtwnpNY6yAGMe5fAA9mtzODCyVg1FPD51C7wbWLqqhy7RSVyAjTxdFaHZ7XTed9rUDI79kWtiHBh6sFEYs=
+Received: from DS1PR03CA0028.namprd03.prod.outlook.com (2603:10b6:8:233::12)
+ by CH1PPF946CC24FA.namprd12.prod.outlook.com (2603:10b6:61f:fc00::61c) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 22 Dec
+ 2026 14:29:16 +0000
+Received: from DS4PEPF000001BE.namprd21.prod.outlook.com
+ (2603:10b6:8:233:cafe::2b) by DS1PR03CA0028.outlook.office365.com
+ (2603:10b6:8:233::12) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13 via Frontend
+ Transport; Tue, 22 Dec 2026 14:29:16 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com;
+ dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
+Received: from satlexmb10.amd.com (165.204.84.17) by
+ DS4PEPF000001BE.mail.protection.outlook.com (10.167.23.164) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.779.0 via Frontend Transport; Tue, 22 Dec 2026 14:29:16 +0000
+Received: from SATLEXMB11.amd.com (10.181.35.170) by satlexmb10.amd.com
+ (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 22 Dec
+ 2026 08:29:15 -0600
+Received: from Satlexmb09.amd.com (10.181.42.218) by SATLEXMB11.amd.com
+ (10.181.35.170) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 22 Dec
+ 2026 06:29:15 -0800
+Received: from amd-AS-4125GS-TNRT2.xilinx.com (10.180.168.240) by
+ Satlexmb09.amd.com (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57
+ via Frontend Transport; Tue, 22 Dec 2026 08:29:14 -0600
+From: Dusica Milinkovic <Dusica.Milinkovic@amd.com>
+To: Alex Deucher <alexander.deucher@amd.com>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>, Lijo Lazar
+ <lijo.lazar@amd.com>, =?UTF-8?q?Timur=20Krist=C3=B3f?=
+ <timur.kristof@gmail.com>, Jesse Zhang <Jesse.Zhang@amd.com>
+CC: <amd-gfx@lists.freedesktop.org>, Dusica Milinkovic
+ <Dusica.Milinkovic@amd.com>
+Subject: [PATCH v7 0/2] drm/amdgpu: force complete HW fences only after the
+ engines are stopped
+Date: Tue, 22 Dec 2026 15:28:38 +0100
+Message-ID: <20261222142840.18992-1-Dusica.Milinkovic@amd.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221132425.25329-1-Dusica.Milinkovic@amd.com>
+References: <20261221132425.25329-1-Dusica.Milinkovic@amd.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 14:09:53 +0000
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS4PEPF000001BE:EE_|CH1PPF946CC24FA:EE_
+X-MS-Office365-Filtering-Correlation-Id: 4e0b9907-6aaf-4da2-d90f-08df6037f533
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|82310400026|376014|1800799024|23010399003|36860700016|18002099003|22082099003|261009223027099003|10067099003|261022075727099003|261022105027099003|261028144727099003|261021123027099003|261009221227099003|261102123227099003|261021121427099003|261026140227099003|261026121527099003|11063799006|56012099006;
+X-Microsoft-Antispam-Message-Info: 5Jbh6rOT1CyMpG1Y/6vdxTqYw1WpQ6b9SVCcnxkpNc3Au0kNhfcAVr3cToo5E2Vff3aVYxAnmeoijh7DfT5qfEQsqo4j0oVnA+gEb8YtjPvyQGfcP5o911DleYD9j5X3iEW73i3pGXXSBm0DZt3fYkb9ZIdKUCRO8g/t2khbbQebIh0y6AeM+nDsGpUevaLB1ecV7dCDrU9AbPRstONOag+XxV+e9+qm46vE1TPTlfwpDx+/3RDOxJBoIOY3Dso87EXKotiMQo1wJG4eq0wRz2AY67HWts6YPdgI22JS9jQoYvAdgRYfqYXfEBuYUbKspWDNm6d/InrnQaadvXVloe7+fm1zy3kP6JArVVeHzP6z/KDBv9GRbXT8jvoenR8SSMd+lAD+ae7yUFkfWDrIkyMWaWo3v6OFpnV3I25CRX1hBzTrUctPjBOdNRfLHWkTKmTRpGAxFu0l8VmXGN4OYQ5H8rpdyOipt7Dzte5mOgxV+piMXzV8UNDhyqLf2u5Pz3xWjMxotEwugNmCUsrMYUg9yIluwYCENqGqmu4yUjQwiUxll/0j4/DwXhdqhZs7aBqcO+fJarPYEOcgBcdAtaYHdU8bwSDP0j47x7cVEiUMYg2ZZ5WqhN48svKb3SbDR53xmMcrGhmag4oj49yO94fiPIhLKjwiASfJHCR8EcJ9FxYhgZJAYTf7XVe71do/IJxvgYYieODQwbcObxPMbQ==
+X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:satlexmb10.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
+ SFS:(13230040)(82310400026)(376014)(1800799024)(23010399003)(36860700016)(18002099003)(22082099003)(261009223027099003)(10067099003)(261022075727099003)(261022105027099003)(261028144727099003)(261021123027099003)(261009221227099003)(261102123227099003)(261021121427099003)(261026140227099003)(261026121527099003)(11063799006)(56012099006);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: XrpFZSsJsaxnuo+5Tor/tXGA8l88D2IAOmpC3NUqmtlMrtMSxsCrG/dzqgZvsEDDZh9BqaiNhF41wTMELHd+3gBjtL0HtgaJb3UGVf3j9wUvcfMtYR72R3mw0UFMjo3ig8Wp2LAj8+ldTCKyKUoJJe6+aKiJHxkCVuQhj4nFS/yHCghczJRPXVpN4eWs/nMugnb1rxC7PpZpXf+P8IqxWReZc0bobRtv7pJI0HZweVr4+zqcxd8mK9JNtD1kYKz5OXQSL+C6drwtSt/nmuP94rbumDrbQbad6fqQ+VUA94rO/cNDAVJn7J6OvZKL4zkdO20Dl7elyz1bUBPVIfnN03xzS+Wi4Gzc3NMPsLiIhu62szeMX+vUL2zdmMCqj9fLcKREwmA4Uo79pBUl4UFUapJUd2GlAloZ5pYq9s2NW121yyL7yAmJd7Gusu32jdRo
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 14:29:16.1340 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4e0b9907-6aaf-4da2-d90f-08df6037f533
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
+ Helo=[satlexmb10.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: DS4PEPF000001BE.namprd21.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH1PPF946CC24FA
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -49,214 +112,62 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [High] drm/amd/display: dm_dmub_poll_idle() races with IPS idle
-  power-gating
-- [Medium] drm/amd/display: unlocked poll in dm_execute_dmub_cmd_list()
-  races submitters
-- [Medium] drm/amd/display: dm_execute_dmub_cmd_list() doubles timeout
-  under dmub_lock
-- [Medium] drm/amd/display: dm_dmub_poll_idle() runs udelay(1) inside
-  spinlock_irqsave
-- [Medium] drm/amd/display: WAIT_WITH_REPLY bypasses poll and
-  contradicts commit message
-- [Low] drm/amd/display: missing Fixes tag for commit 3c108046e1d6
---
+On a GPU reset amdgpu force completes all HW fences before the engines
+are stopped. This series marks them as aborted at the start of the
+reset and signals them only once the engines are stopped.
 
-commit a208bf10a6b3c1b91f239086d5c29c9b4f0c66d2
-Author: Martin Schaaf <martin@mascha.me>
+Patch 1 removes the fence wait in amdgpu_dpm_compute_clocks(), so that
+it can't block the reset.
 
-> drm/amd/display: Take dmub_lock per poll step in the DMUB wait
->
-> dm_execute_dmub_cmd_list() holds dmub_lock with interrupts disabled for
-> the whole wait for DMUB to go idle. On DCN 3.5 that wait takes several
-> milliseconds after an IPS exit (6.9 ms measured with rtla timerlat), so
-> the CPU runs that long with interrupts off.
->
-> Submit the commands under the lock as before, then poll for idle with the
-> lock taken for one 1 us step at a time, and finish with the existing
-> wait under the lock, which sees the command done and copies the reply.
-> Every inbox read still holds the lock, as the previous patch tests.
->
-> Closes: https://gitlab.freedesktop.org/drm/amd/-/issues/6282
-> Assisted-by: Claude:claude-opus-5-5
-> Signed-off-by: Martin Schaaf <martin@mascha.me>
+Patch 2 is the actual change.
 
-[Severity: Low]
-This fixes the multi-millisecond interrupt-off stall introduced when
-dmub_lock was wrapped around dm_execute_dmub_cmd() and
-dm_execute_dmub_cmd_list().  Should this include:
+Changes since v6:
+- on bare metal force complete the fences once the ASIC is posted again
+  and GMC is resumed, which drops the special UVD handling (Lijo)
+- stop the fallback timers when the errors are set and don't process
+  fences from them during a reset (Lijo)
+- read the fence slots with rcu_dereference() when setting the errors,
+  since amdgpu_fence_process() clears them without the lock (Sashiko)
 
-  Fixes: 3c108046e1d6 ("drm/amd/display: Add power module on Linux")
+Open: if the reset or posting the ASIC fails, the fences are still
+force completed to release the waiters. For UVD that accesses the fence
+in VRAM, which may not be accessible then. v6 covered this by signaling
+the UVD fences in software only. v7 drops that, since with the force
+completion after posting the ASIC, as Lijo suggested, only this failure
+case is left. Is that acceptable for a failed reset, or should UVD
+still be skipped in that case?
 
-> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_dmub.c b/dri=
-vers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_dmub.c
-> index 31dbbedf6c938..48967d51e0a57 100644
-> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_dmub.c
-> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_dmub.c
-> @@ -1054,17 +1054,38 @@ EXPORT_IF_KUNIT(amdgpu_dm_process_dmub_set_config=
-_sync);
+Testing:
+- Bare metal (v7): mode2 reset through amdgpu_gpu_recover while a gfx
+  workload runs. Without the series the IB test after the reset fails.
+- SR-IOV (v7): compute hang while a gfx workload runs. Without the
+  series the IB test after the FLR fails.
+- The bare metal full reset path (force completion after posting the
+  ASIC) is not tested.
 
-[ ... ]
 
-> +static void dm_dmub_poll_idle(struct amdgpu_device *adev, struct dmub_sr=
-v *dmub)
-> +{
-> +	enum dmub_status status =3D DMUB_STATUS_TIMEOUT;
-> +	unsigned int us;
-> +
-> +	for (us =3D 0; us < DMUB_CMD_DEFAULT_MAX_WAIT_US && status =3D=3D DMUB_=
-STATUS_TIMEOUT; us++) {
-> +		guard(spinlock_irqsave)(&adev->dm.dmub_lock);
-> +		status =3D dmub_srv_wait_for_idle(dmub, 1);
-> +	}
-> +}
+Dusica Milinkovic (2):
+  drm/amd/pm: don't wait for the ring fences in
+    amdgpu_dpm_compute_clocks()
+  drm/amdgpu: force complete HW fences only after the engines are
+    stopped
 
-[Severity: Medium]
-Doesn't dmub_srv_wait_for_idle(dmub, 1) execute udelay(1) before returning
-DMUB_STATUS_TIMEOUT, keeping dmub_lock held with interrupts disabled for
-the entire delay?
+ drivers/gpu/drm/amd/amdgpu/amdgpu.h        |   3 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu_device.c | 145 ++++++++++++++-------
+ drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c  |  32 ++++-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_reset.c  |   9 ++
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h   |   2 +
+ drivers/gpu/drm/amd/pm/amdgpu_dpm.c        |   7 -
+ 6 files changed, 137 insertions(+), 61 deletions(-)
 
-Inside dmub_srv_wait_for_idle(), udelay(1) runs after
-dmub_srv_update_inbox_status() when the inbox is still busy, so dmub_lock
-is only dropped for a few nanoseconds across the loop back-edge.  Concurrent
-submitters such as amdgpu_irq_update() -> dm_irq_state() will almost always
-contend on a held lock and bounce its cacheline every microsecond.
+-- 
+2.53.0
 
-Checking inbox idle status under dmub_lock and running udelay(1) outside
-the lock would keep interrupts enabled and the lock free during the delay.
-
->  bool dm_execute_dmub_cmd_list(const struct dc_context *ctx, unsigned int=
- count, union dmub_rb_cmd *cmd, enum dm_dmub_wait_type wait_type)
->  {
->  	struct amdgpu_device *adev =3D ctx->driver_context;
-> =20
-> +	if (wait_type !=3D DM_DMUB_WAIT_TYPE_WAIT) {
-> +		guard(spinlock_irqsave)(&adev->dm.dmub_lock);
-> +		return dc_dmub_srv_cmd_run_list(ctx->dmub_srv, count, cmd, wait_type);
-> +	}
-
-[Severity: Medium]
-Does this check leave DM_DMUB_WAIT_TYPE_WAIT_WITH_REPLY on the
-uninterrupted irqsoff path, contradicting the commit message?
-
-The commit message says the new split wait finishes by copying the reply,
-but DM_DMUB_WAIT_TYPE_WAIT_WITH_REPLY takes this early branch and still
-holds dmub_lock with interrupts disabled for the entire wait across all
-reply-bearing callers (such as execute_fused_io()).  Meanwhile,
-DM_DMUB_WAIT_TYPE_WAIT never calls dmub_srv_cmd_get_response() in
-dc_dmub_srv_wait_for_idle().
-
-Because dmub_rb_get_return_data() reads the ring slot immediately before
-rb->rptr, WAIT_WITH_REPLY cannot share the unlocked poll without protecting
-slot ownership; either handle reply ownership or document the exclusion in
-the commit message.
-
-> +	scoped_guard(spinlock_irqsave, &adev->dm.dmub_lock) {
-> +		if (!dc_dmub_srv_cmd_list_queue_execute(ctx->dmub_srv, count, cmd))
-> +			return false;
-> +	}
-> +
-> +	dm_dmub_poll_idle(adev, ctx->dmub_srv->dmub);
-> +
->  	guard(spinlock_irqsave)(&adev->dm.dmub_lock);
-> -	return dc_dmub_srv_cmd_run_list(ctx->dmub_srv, count, cmd, wait_type);
-> +	return dc_dmub_srv_wait_for_idle(ctx->dmub_srv, wait_type, cmd,
-> +					 DMUB_CMD_DEFAULT_MAX_WAIT_US);
->  }
-
-[Severity: High]
-Can releasing dmub_lock here race with dc_dmub_srv_notify_idle(dc, true)
-and issue DMCUB_INBOX1_RPTR reads after DMCUB enters IPS power-gating?
-
-CPU0 (dpia_aux_lock)              CPU1 (dc_lock)
-dm_execute_dmub_cmd_list()
-  lock(&dmub_lock)
-  ..._cmd_list_queue_execute()
-  unlock(&dmub_lock)
-                                  dc_dmub_srv_notify_idle(dc, true)
-                                    set ips_driver->signals
-                                    lock(&dmub_lock)
-                                    enqueue allow_idle (advances wrpt)
-                                    unlock(&dmub_lock)
-                                    (DMCUB enters IPS power-gating)
-  dm_dmub_poll_idle()
-    lock(&dmub_lock)
-    REG_READ(DMCUB_INBOX1_RPTR)  <-- reads power-gated 0xFFFFFFFF
-    (returns DMUB_STATUS_HW_FAILURE)
-    unlock(&dmub_lock)
-  lock(&dmub_lock)
-  dc_dmub_srv_wait_for_idle()    <-- spins forever (disable_timeout=3Dtrue)
-
-Callers outside dc_lock, such as dc_process_dmub_aux_transfer_async(), can
-run concurrently with dc_dmub_srv_notify_idle(dc, true) under dc_lock.
-Because dmub->power_state stays DMUB_POWER_STATE_D0 during IPS, advancing
-inbox1.rb.wrpt forces CPU0 to keep reading DMCUB_INBOX1_RPTR after DMCUB
-power-gates, returning DMUB_STATUS_HW_FAILURE.
-
-On DCN 3.5+, debug_defaults_drv sets disable_timeout =3D true by default, so
-dc_dmub_srv_wait_for_idle() then spins indefinitely with dmub_lock held and
-interrupts disabled, causing a hard CPU lockup.  Even with disable_timeout
-cleared, this dumps diagnostics against a power-gated block and spuriously
-fails CPU0's command.
-
-[Severity: Medium]
-Can a concurrent submitter re-dirty the inbox during the unlocked window
-and trap this caller in an irqsoff wait or fail it for another command?
-
-CPU0                              CPU1
-dm_execute_dmub_cmd_list(cmd A)
-  ...
-  dm_dmub_poll_idle()
-    sees inbox empty (cmd A done)
-    unlock(&dmub_lock)
-                                  dm_execute_dmub_cmd_list(cmd B)
-                                    lock(&dmub_lock)
-                                    queue cmd B
-                                    unlock(&dmub_lock)
-  lock(&dmub_lock)
-  dc_dmub_srv_wait_for_idle()    <-- waits irqsoff on cmd B
-
-If CPU1 (for example under dpia_aux_lock or adev->irq.lock) enqueues cmd B
-before CPU0 reacquires dmub_lock, CPU0 waits irqsoff for cmd B and, if cmd B
-fails or times out, dc_dmub_srv_wait_for_idle() logs cmd A as timeout_cmd
-and returns false to CPU0.
-
-Because dmub_srv_wait_for_idle() checks global ring emptiness rather than
-this caller's command completion, steady concurrent submissions can also
-starve the waiter across the whole poll window.  On DMUB_CMD_INTERFACE_REG,
-dropping dmub_lock while reg_inbox0.is_pending is true lets a concurrent
-submitter enter dc_dmub_srv_reg_cmd_list_queue_execute() and busy-wait
-irqsoff under dmub_lock for CPU0's command.
-
-[Severity: Medium]
-Doesn't discarding the poll status and elapsed time double the timeout
-busy-wait to 1,000 ms, with the second 500 ms spent continuously with
-interrupts disabled?
-
-dm_dmub_poll_idle() polls for up to DMUB_CMD_DEFAULT_MAX_WAIT_US (500 ms)
-and returns void, and dm_execute_dmub_cmd_list() then calls
-dc_dmub_srv_wait_for_idle() under dmub_lock with another full 500 ms
-timeout (also doubling dm_test_execute_dmub_cmd_wait_timeout).
-
-On DCN 3.5+ where debug_defaults_drv.disable_timeout defaults to true, if
-dm_dmub_poll_idle() exits on timeout or error, the final
-dc_dmub_srv_wait_for_idle() loops indefinitely with dmub_lock held and
-interrupts disabled.  In addition, dc_dmub_srv_cmd_list_queue_execute()
-still runs under dmub_lock and busy-waits up to 500 ms irqsoff (or forever
-with disable_timeout) when the FB inbox1 ring is full or on
-DMUB_CMD_INTERFACE_REG.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222135549.3284=
-432-1-martin@mascha.me?part=3D2
