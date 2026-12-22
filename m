@@ -2,40 +2,40 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F357606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9283606A31A
 	for <amd-gfx@archiver.kernel.org>; Tue, 22 Dec 2026 17:34:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=zwgn48gh
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=KezLXcOf
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7D7C510EF8F;
-	Tue, 22 Dec 2026 17:34:34 +0000 (UTC)
-Received: from MW6PR02CU001.outbound.protection.outlook.com
- (mail-westus2azon11012060.outbound.protection.outlook.com [52.101.48.60])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 946D810E474
- for <amd-gfx@lists.freedesktop.org>; Tue, 22 Dec 2026 17:34:26 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7681210FBA2;
+	Tue, 22 Dec 2026 17:34:35 +0000 (UTC)
+Received: from BN8PR05CU002.outbound.protection.outlook.com
+ (mail-eastus2azon11011027.outbound.protection.outlook.com [52.101.57.27])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6C96910EEAC
+ for <amd-gfx@lists.freedesktop.org>; Tue, 22 Dec 2026 17:34:27 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=dQME6UnqLE6ldwdMaFkbXVvMrBtubOAShLfl76i8fTCergag7oI44qxXlumlD+EknOqM1XX8eeVPkM3FIBFONEotE3HIEbQiMTQR0HZCg/tie0YSnSt4FkkxgpxbcxKRmyz/DkdBqJKsURUuFKjdG5i4pPcxdBUkExCnUCWfT8ks8DZBApHnh7O6dAMzvx/qlAURTTSxf4d/880CtcqvPhofeHH280r/VHwT7KxWNq4ZfqFmCJulGvQUF219inPD/3rxvvwg2fwcldFPeubs6AkafYl52rFdv4BRNOhQ2B+8bKHP1R0ZST00SMykPSDI6Xc6hU1AwlFix7TTtTjhQw==
+ b=GWbmk4CaIQo3saQaES2XcEmh4AMop4HuG8AxtWiLQwYLJeGj0oNsHOVBCdofZEFDNHy6fab4v5PLMqwv8oWSb3mfHphdyDCupZA0oswFr+ixnON2O4I3goe3f7/TlB94CVsmPDWKsGhBJJOJ/Ezk01KPuEmMk6N5nKcog5JlgeE4kBXBmbiYYlUqG2OYQN7InFJC7pU+O8f8Kj4mmUe3bztbGF8aZ74DYa14cKRdDik/Tm4wH5EmknJxu1t2/97WH39cBwDlg7haEFtSaZkBOdHZ2DaPwvazZrHrskpCT4rJUGift98+SDPMQRgzI8J30IHr4HFOvmWV5FoxowTjzA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=GMHJU1x8gVVOSVZSLLkR1L7DQsnklcZGSpflOEjZkp4=;
- b=y3g56Rz+3rv+fCuMaWlDulV82jN7TlQzYAuU9pEXJPwOdFN8wp+mCXm5+jPm5hG+nxj92YN5NZun54r9Hmi1g4HFNhpKUppsPWXP1fFdiqxN3gfjVIrL8wVkff4MxFNj6Vjt44Q8wmnzmVN3rRiWXzdO8yEwW9w2VOWJdiqCO7cbNgH+DFUTM1+ThX+KbQUrV5lcpiZp1hXYgyVb0rW7ZlxfvqXxxfSRiwt3mHcsdul0fsiYa/ctH+2spoymhyJXQRbHLH9BgoqFQ0wZMKozMPPZBhq2sVddlf+s4XllOInsPcZ0y7LfFhCws/X9gzVBsoCvFFUzBLQdIf0npHKllw==
+ bh=WtyW23F7MqeaGEALmois5gogvjNwjAvC05BU4BkbaJs=;
+ b=LX5UNUVeykI/DtJMeJPeV46kw72CamIoObnhv00CdvRW+B3pwZm45JHR0cHvu5FVpo/j6jzkJ21LyGGkUQ4GOSBLRJtbfkaJIp3pBxhiVk380G+K0IwX39/MdXoKW136HdOTZ+TCURZd0l7D+Cohh2b0BHTVymyxrxHjmVVwYSvUlJhRYbZ7TYrfJ8/WEcz9/slEQNtgv7Y6oYfsBFczDVcVVvjlajzfhjWqoILK6Rakof8uz3YgldglLk1TsOwlK9cS916DS5xcf/ckq8TuJ4KmmmCidirgPCQT8TL3doFoFQTqz2Rv1uvIkMHqVSXyuztwZ7gBF6p2cz2M90BRZw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=GMHJU1x8gVVOSVZSLLkR1L7DQsnklcZGSpflOEjZkp4=;
- b=zwgn48ghDwUs0hNpv2wS5nnFc6UgTUuxxrM8dz9OZ50NI/ZwskG8BNuuiF+DPFXdQ+Qj1nwtVId/aclnsdacOaXRf/zZX/eGURX53Y5k+lrUqj6rwRzaNauplG964y8d1dRcsqIGWE3TZtd5uNjxXmlbVh0bcJUIz9jARht8Xh8=
-Received: from SJ0PR03CA0346.namprd03.prod.outlook.com (2603:10b6:a03:39c::21)
- by SJ0PR12MB6781.namprd12.prod.outlook.com (2603:10b6:a03:44b::22)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Tue, 22 Dec
+ bh=WtyW23F7MqeaGEALmois5gogvjNwjAvC05BU4BkbaJs=;
+ b=KezLXcOf9YXimF+ht9pj8tvbLEykFrgdIXObTaBBqt1k078xhCvTs6TlaV9lt7Cw+//2IFZtuJBWjmD39DpMwY3fYkMrkF5BD9G8y8srqUHoeDxprzLi+gFFZibxBQcRsak2+Fw9urWAU+xC+8eP1rLHab1LMFF3xhYezSHwQVU=
+Received: from PH0PR07CA0096.namprd07.prod.outlook.com (2603:10b6:510:4::11)
+ by CH3PR12MB7689.namprd12.prod.outlook.com (2603:10b6:610:14d::12) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Tue, 22 Dec
  2026 17:34:20 +0000
-Received: from BY1PEPF000264B1.namprd02.prod.outlook.com
- (2603:10b6:a03:39c:cafe::7f) by SJ0PR03CA0346.outlook.office365.com
- (2603:10b6:a03:39c::21) with Microsoft SMTP Server (version=TLS1_3,
+Received: from BY1PEPF000264B5.namprd02.prod.outlook.com
+ (2603:10b6:510:4:cafe::b) by PH0PR07CA0096.outlook.office365.com
+ (2603:10b6:510:4::11) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.13 via Frontend Transport; Tue,
  22 Dec 2026 17:34:20 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
@@ -46,23 +46,23 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
  client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
 Received: from satlexmb10.amd.com (165.204.84.17) by
- BY1PEPF000264B1.mail.protection.outlook.com (10.167.242.117) with Microsoft
+ BY1PEPF000264B5.mail.protection.outlook.com (10.167.242.122) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.13 via Frontend Transport; Tue, 22 Dec 2026 17:34:19 +0000
+ 15.21.731.13 via Frontend Transport; Tue, 22 Dec 2026 17:34:20 +0000
 Received: from ruijing-dev0.amd.com (10.180.168.240) by satlexmb10.amd.com
  (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 22 Dec
- 2026 11:34:18 -0600
+ 2026 11:34:19 -0600
 From: Ruijing Dong <ruijing.dong@amd.com>
 To: <amd-gfx@lists.freedesktop.org>
 CC: <Christian.Koenig@amd.com>, <alexander.deucher@amd.com>,
  <leo.liu@amd.com>, <Boyuan.Zhang@amd.com>, <David.Wu3@amd.com>,
  <benjamin.cheng@amd.com>, <yinjie.yao@amd.com>, <Pratik.Vishwakarma@amd.com>, 
  <Lijo.Lazar@amd.com>
-Subject: [PATCH v17 05/11] drm/amdgpu: add NVE v0.5 register headers,
- IH source IDs and PSP firmware types
-Date: Tue, 22 Dec 2026 12:33:30 -0500
-Message-ID: <20261222173336.1586822-6-ruijing.dong@amd.com>
+Subject: [PATCH v17 06/11] drm/amdgpu: add NVE common layer and firmware
+ loading
+Date: Tue, 22 Dec 2026 12:33:31 -0500
+Message-ID: <20261222173336.1586822-7-ruijing.dong@amd.com>
 X-Mailer: git-send-email 2.55.0.193.g27ea71069a
 In-Reply-To: <20261222173336.1586822-1-ruijing.dong@amd.com>
 References: <20261222173336.1586822-1-ruijing.dong@amd.com>
@@ -74,29 +74,29 @@ X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb10.amd.com
  (10.181.42.219)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BY1PEPF000264B1:EE_|SJ0PR12MB6781:EE_
-X-MS-Office365-Filtering-Correlation-Id: 66cff5a1-e346-4fbc-f880-08df6051cf89
+X-MS-TrafficTypeDiagnostic: BY1PEPF000264B5:EE_|CH3PR12MB7689:EE_
+X-MS-Office365-Filtering-Correlation-Id: ef89ec81-aa5e-4747-eb87-08df6051cfcb
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|1800799024|82310400026|23010399003|36860700016|22082099003|18002099003|10067099003|3023799007|261009223027099003|261021121427099003|261028144727099003|261022115727099003|261102123227099003|261026121527099003|261026140227099003|261022113327099003|261022105027099003|261022075727099003|11063799006|56012099006;
-X-Microsoft-Antispam-Message-Info: olQJNg2iB/j4pbL744Yl+e8I3R0Nn36uf+kWWpxj2BK+GuWDYCgOnYpFAEnsds6tKqHDPiln9POjScNB9pYbCHzLQiNoW+chOAgrh2y/fo3jX/9mBSER1SLNcinz3l0r/UxhyBXPv++m9xMcERGnopCHz/DPfHuIUzm92VeDObgGUqe8zpByoZxjPJy09rxoI6MT8k1lXU1TU4Mu+QdMewYf1uvOqBm4j7Ep4R9iGl6UM7LWBqJVN3AZectu8Ic0cDysOiAukVrVE/s67Px8EgZ9Uk6eoynp6t3X7sQDFPdEWRoKd6JSCjeq3D+uoGMKjY1BI1xlS9PYs4cEFcf9Kx401yA814qXA+ir1W33Zu1sw3oDd2gjzcUIUHqrykmhhnsqJ5Omq2QBkieu78XrbDrANmFiMYIiOJwTTisjH0hUwCsLcPCo8yg2rn2d4K1g0Vigu9JIhkddF6Q7X0W47FgfwF4NIYlV4LcVG3ts/0L37+eGzOxGxiIuruQcJ7/zHlKhQG2NsR4nOQjTgW+MipIgutwiCbDBKnJRnvaIjvC3EDMV2/lFcf3F5HkvwxYpu2NAIGaOIgsqMyB4F3JiXUyKVU75BA6wti29r6oMeaxp270inCf/WLPzm3CqSwpZhU6yJsbBlHPnwewjOZicBKO24YM8yi4GEUFSAd52t9hLAhV0Ab0vPIlxEI7tZZWVe6q2IQIYjyOcbzmpg3KH1g==
+ ARA:13230040|376014|1800799024|82310400026|36860700016|23010399003|56012099006|5023799004|11063799006|6133799003|3023799007|18002099003|22082099003|261026130827099003|261021121427099003|261026135527099003|261026140227099003|261022105027099003|261026121527099003|261028144727099003|261022075727099003|261022113327099003|261009223027099003|261022115727099003|261009223327099003|261021130227099003|261021123027099003|261021133027099003|261021135927099003|261009221227099003|261009221727099003|261102123227099003|261009220027099003|10067099003;
+X-Microsoft-Antispam-Message-Info: fMl5qRJtzdKWLETCMNWlV8epKY+J1kSSGXws6TFbw1oNuFkgHuCA0MX9AHlOTEbh0YqxTTXUtxMMNwURs/GNZjhKE/mss+G4MP6ztVlEJ9YWiTRrAZrEB0jokLMMQZGi3m8Lvq52M4udkRGOpFlaUnm567ERXYbprRGzRXx0inryq72Yw4U/MoWyacETQ4Mqzf0monMq/nVZnEg71D7PNqRX/+b5q72iUy2MkQIEbCG251QcSVmaickqmsJSKYIx5XQav5UVWsuOx/T0zCXQEPdfvPNu88kIA7W4G+d3tmLgG641HRKWWpGK6w9ZIiPT+bHQLD4C1BTZDpI1oBBpx9R8dd3qqTurwBqd96jCKe8hLrH+lAspKVcMYIQXS4CHSbLKexc5kmjpt294yI9NOqNaqB4LbWQGkdJ2u1/CkR0en/Kf1US7RDNnBpsI/11mt6On/HL0ok+He/jqss+EavMf98dD2UpmcwSifq2vZb8+/DO4N8oF55CP1G6p3DrhSpP2a+NZY+v7GTwv2ezUiFU/Lj3AWawMPdDKsUtC0pBL+f/hRTz8B8ZZwvY6Z1ho2VDvZNanW2/6VPmuHKPFfuqZPagza/uW5mX3anP+ufi0tqvFwPSDOq9tyboy4LbKzFL0eQJzWjckOHsrwzXnFPohOjMYllSPuZNCYdBmlnzVA3953bDu3kBstXkQwViqqfJdhuzYVuoxTnz9IfZYWw==
 X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:satlexmb10.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(376014)(1800799024)(82310400026)(23010399003)(36860700016)(22082099003)(18002099003)(10067099003)(3023799007)(261009223027099003)(261021121427099003)(261028144727099003)(261022115727099003)(261102123227099003)(261026121527099003)(261026140227099003)(261022113327099003)(261022105027099003)(261022075727099003)(11063799006)(56012099006);
+ SFS:(13230040)(376014)(1800799024)(82310400026)(36860700016)(23010399003)(56012099006)(5023799004)(11063799006)(6133799003)(3023799007)(18002099003)(22082099003)(261026130827099003)(261021121427099003)(261026135527099003)(261026140227099003)(261022105027099003)(261026121527099003)(261028144727099003)(261022075727099003)(261022113327099003)(261009223027099003)(261022115727099003)(261009223327099003)(261021130227099003)(261021123027099003)(261021133027099003)(261021135927099003)(261009221227099003)(261009221727099003)(261102123227099003)(261009220027099003)(10067099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: mz+j8oh8aAa6GwQq6+7OpTmYFSJr9J6cezptPlWqa6T1IsDWupdo/lL1P5kAYHQmHrNjxYK2bGJ62bxoFUvuUycZSHiC7UffoWDZWS6xlGT06Au69KLcq9Im1ktokqXMEg+QlNTF+OkWUHqkYO/yTcdrfiOv4hexCRHGV8/MStVWaUVEVh+IzBiwgH8MKvdfB9I5VV7iIwPv/9fi3r0ZAnKBqjCM6iIbtB0CkzEbo4k0z1K1C5ejz2QdRvx63ogfk690TcrAP4ObOkwEv1beyI2ZR/fvZNvuRdXqW6/z4szHjg4vxrYl6UGPZkuvPtwDHBFVTyXs8vmb425kA3rFq6QG+J8U3z4DyFYBvabbtpHfGz6cr6vVKSYMnzzNII5SmLVN7GUFnq07egfAMbzaFLsbBKjX94pJXc53BVL2NTPBXhxODm3mE5EYbUXi0A2a
+X-MS-Exchange-AntiSpam-MessageData-0: HS5kEiaWRF4ZXd08szDkvYttv3j6dUNl+HjBPX0RrxFe88RPnjLC1VMV0YPlCh6UJFHOuJ/t3LhXQiTRkQX5gDXCOQx1rZsdLscKWWrrGEggD5N50QsdBYuGPptarzPJ+bA+GBZLTsOM5rg4TrsNnh9cnSggVFkEdMPval8FLt3Af2Zrwz1P5iMzP1mw1BoaZEzmDItG/R3poVGWoLL+HmgMFaGWB5V+t+fTUxpP6Ibb5DF7V6EU4z8Z4SJZMmliRj7hW04wBu6GTDNCCVlw52bizegm0XusYj1FESX71nIn7byjgSaDAgPZOkA6unKLjwlCtxtc+OtAuNRtdIijeBmLyOP2j4u5nBfDp7/+P3M9gGf0Cd1D9oleCHr+c+D5HJcZAfGzZr6yNwLRa0jPLHYY4SQyS1Wk3JWFVD9H3Tmq3n25VvUrSIVKkyOAVjLb
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 17:34:19.9102 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 66cff5a1-e346-4fbc-f880-08df6051cf89
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 17:34:20.4033 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: ef89ec81-aa5e-4747-eb87-08df6051cfcb
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
  Helo=[satlexmb10.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: BY1PEPF000264B1.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthSource: BY1PEPF000264B5.namprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR12MB6781
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB7689
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -114,43 +114,221 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the NVE v0.5 register offset and shift/mask headers, the NVE
-interrupt source IDs, the NVE hardware ID used by IP discovery and
-PSP GFX firmware type entries for NVE ucode/data/post-load.
+Add the device-wide NVE state, the NVE common helper layer, and the
+single-bundle firmware loading path. This introduces struct amdgpu_nve,
+the per-subsystem firmware bundle descriptor and header, the NVE ucode
+ids, the NVE_HWIP block, and the nvefw_log module parameter used for
+firmware log control.
 
-Reviewed-by: Boyuan Zhang <Boyuan.Zhang@amd.com>
+Also add the NVE hardware IP and ring types, the queue type table, the
+interrupt handler, the firmware log debugfs nodes, and the ring reset
+entry point, which tries a queue reset before an instance reset.
+
+Signed-off-by: David (Ming Qiang) Wu <David.Wu3@amd.com>
 Signed-off-by: Ruijing Dong <ruijing.dong@amd.com>
 ---
- drivers/gpu/drm/amd/amdgpu/psp_gfx_if.h       |   3 +
- .../include/asic_reg/nve/nve_0_5_0_offset.h   | 236 +++++++++++++++++
- .../include/asic_reg/nve/nve_0_5_0_sh_mask.h  | 242 ++++++++++++++++++
- .../amd/include/ivsrcid/nve/irqsrcs_nve_0_5.h |  30 +++
- drivers/gpu/drm/amd/include/soc15_hw_ip.h     |   1 +
- 5 files changed, 512 insertions(+)
- create mode 100644 drivers/gpu/drm/amd/include/asic_reg/nve/nve_0_5_0_offset.h
- create mode 100644 drivers/gpu/drm/amd/include/asic_reg/nve/nve_0_5_0_sh_mask.h
- create mode 100644 drivers/gpu/drm/amd/include/ivsrcid/nve/irqsrcs_nve_0_5.h
+v13:
+- ring reset: take reset_domain->sem for read and stop the scheduler
+  again, because debugfs IB tests and PCI recovery also restart the
+  schedulers; return 0 when the timed-out fence has already signaled
+- fwlog: move the read pointer past empty entries when there is
+  nothing to copy
+v12:
+- early_init: check that the firmware file holds the v1 header and
+  the payload it points to
+- fwlog: move the read pointer only after copy_to_user() succeeds and
+  only when the log did not restart, so -EFAULT loses no entries
+- fwlog: __le16/__le32 for the log header and the entry sizes shared
+  with the firmware
+- begin_use: do not wake NVE for a ring that is not ready
+- sw_fini: skip a ring that amdgpu_ring_init() did not finish; clear
+  the NVE ucode pointer when the firmware is released
+- drop a redundant fence write; the command queue init writes it
+v10:
+- psp_v15_0_3_get_fw_type(): add the NVE firmware types, as in
+  psp_get_fw_type(); without them, PSP 15.0.3 fails the probe when
+  the NVE 0.5.0 firmware file is present
+v9:
+- memset_io(): cast the context BO address to __iomem (sparse)
+- init doorbell_lock and reset_mutex in sw_init, as VCN and JPEG do;
+  destroy them in sw_fini and on the sw_init error path
+v7:
+- doorbell_lock is a mutex: the doorbell register access can sleep on
+  an SR-IOV VF
+v6:
+- fwlog: drop the HDP invalidate and its barrier before the log reads;
+  the invalidate does nothing on the parts with NVE
+v5:
+- fwlog: take reset_domain->sem for read around the fetch, so the HDP
+  invalidate and the log reads do not run during a GPU reset
+v4:
+- idle work: re-arm before up_read() of the reset semaphore
+- idle work: read last_used after the submit count
+- fwlog: invalidate HDP before reading the log
+v3:
+- fwlog: return -EINVAL when the next entry does not fit, also after
+  empty entries
+- fwlog: use the fixed log size as the debugfs file size
+- drop the NVE case in the legacy ucode naming; the generic decode
+  gives the same name
+- fwlog: guard the read with drm_dev_enter() and copy with memcpy_fromio()
+v2:
+- fwlog: copy entries to a system-RAM buffer under a lock shared with the
+  context rebuild, copy to user space outside it; drop the VRAM copy buffer
+- fwlog: use the driver's layout copy, take a runtime PM ref, return
+  -EINVAL when the buffer is smaller than the next entry
+- idle work: take reset_domain->sem; no sync cancel during a reset;
+  sw_fini waits for it
+- memory ordering for ->gated and submit_cnt; one jiffies snapshot per queue
+- release the firmware on validation failure
+- resume: return -ENODEV when the device is gone
+- name NVE in devcoredump; drop the instance mask
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/psp_gfx_if.h b/drivers/gpu/drm/amd/amdgpu/psp_gfx_if.h
-index f42dd8ab5350..c1b707ca5543 100644
---- a/drivers/gpu/drm/amd/amdgpu/psp_gfx_if.h
-+++ b/drivers/gpu/drm/amd/amdgpu/psp_gfx_if.h
-@@ -331,6 +331,9 @@ enum psp_gfx_fw_type {
- 	GFX_FW_TYPE_RS64_MEC_P6_STACK               = 135,  /* RS64 MEC stack P6                */
- 	GFX_FW_TYPE_RS64_MEC_P7_STACK               = 136,  /* RS64 MEC stack P7                */
- 	GFX_FW_TYPE_MP5                             = 158,  /* MP5 ucode    */
-+	GFX_FW_TYPE_NVE_UCODE                       = 159,  /* NVE ucode */
-+	GFX_FW_TYPE_NVE_DATA                        = 160,  /* NVE data */
-+	GFX_FW_TYPE_NVE_POST_LOAD                   = 161,  /* NVE post-load cmd */
- 	GFX_FW_TYPE_MAX
+ drivers/gpu/drm/amd/amdgpu/Makefile           |    3 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu.h           |    6 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu_debugfs.c   |    7 +
+ .../gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c  |    1 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c       |    9 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ip.h        |    1 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu_nve.c       | 1016 +++++++++++++++++
+ drivers/gpu/drm/amd/amdgpu/amdgpu_nve.h       |  337 ++++++
+ drivers/gpu/drm/amd/amdgpu/amdgpu_psp.c       |    6 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h      |    7 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.c     |    7 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.h     |   20 +
+ drivers/gpu/drm/amd/amdgpu/psp_v15_0_3.c      |    6 +
+ include/uapi/drm/amdgpu_drm.h                 |   10 +-
+ 14 files changed, 1435 insertions(+), 1 deletion(-)
+ create mode 100644 drivers/gpu/drm/amd/amdgpu/amdgpu_nve.c
+ create mode 100644 drivers/gpu/drm/amd/amdgpu/amdgpu_nve.h
+
+diff --git a/drivers/gpu/drm/amd/amdgpu/Makefile b/drivers/gpu/drm/amd/amdgpu/Makefile
+index 6a5ce2b89378..cd191342098d 100644
+--- a/drivers/gpu/drm/amd/amdgpu/Makefile
++++ b/drivers/gpu/drm/amd/amdgpu/Makefile
+@@ -299,6 +299,9 @@ amdgpu-y += amdgpu_userq.o
+ # add UALink manager support
+ amdgpu-y += amdgpu_ualink.o ualink_v1_0.o
+ 
++# add NVE block
++amdgpu-y += amdgpu_nve.o
++
+ ifneq ($(CONFIG_HSA_AMD),)
+ AMDKFD_PATH := ../amdkfd
+ include $(FULL_AMD_PATH)/amdkfd/Makefile
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu.h b/drivers/gpu/drm/amd/amdgpu/amdgpu.h
+index ee64efdce2ae..c181dfeba671 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu.h
+@@ -73,6 +73,7 @@
+ #include "amdgpu_acp.h"
+ #include "amdgpu_uvd.h"
+ #include "amdgpu_vce.h"
++#include "amdgpu_nve.h"
+ #include "amdgpu_vcn.h"
+ #include "amdgpu_jpeg.h"
+ #include "amdgpu_vpe.h"
+@@ -270,6 +271,7 @@ extern int amdgpu_sg_display;
+ extern int amdgpu_umsch_mm;
+ extern int amdgpu_seamless;
+ extern int amdgpu_umsch_mm_fwlog;
++extern int amdgpu_nvefw_log;
+ 
+ extern int amdgpu_user_partt_mode;
+ extern int amdgpu_agp;
+@@ -801,6 +803,9 @@ struct amdgpu_device {
+ 	/* jpeg */
+ 	struct amdgpu_jpeg		jpeg;
+ 
++	/* nve */
++	struct amdgpu_nve		nve;
++
+ 	/* vpe */
+ 	struct amdgpu_vpe		vpe;
+ 
+@@ -1309,6 +1314,7 @@ int amdgpu_info_ioctl(struct drm_device *dev, void *data,
+ 		      struct drm_file *filp);
+ int amdgpu_proc_options_ioctl(struct drm_device *dev, void *data,
+ 			      struct drm_file *filp);
++enum nve_queue_type amdgpu_nve_get_queue_type(enum amdgpu_ring_type ring_type);
+ 
+ /*
+  * functions used by amdgpu_encoder.c
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_debugfs.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_debugfs.c
+index 2d786639d081..49425bcfa870 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_debugfs.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_debugfs.c
+@@ -2533,6 +2533,13 @@ int amdgpu_debugfs_init(struct amdgpu_device *adev)
+ 		amdgpu_debugfs_vcn_fwlog_init(adev, i, &adev->vcn.inst[i]);
+ 	}
+ 
++	for (i = 0; i < adev->nve.num_inst; i++) {
++		if (!(amdgpu_nvefw_log & 0xf))
++			break;
++
++		amdgpu_debugfs_nve_fwlog_init(adev, i, &adev->nve.inst[i]);
++	}
++
+ 	if (amdgpu_umsch_mm & amdgpu_umsch_mm_fwlog)
+ 		amdgpu_debugfs_umsch_fwlog_init(adev, &adev->umsch_mm);
+ 
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
+index 2d3fb87af00a..9b7088f57bc7 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
+@@ -78,6 +78,7 @@ const char *hw_ip_names[MAX_HWIP] = {
+ 	[XGMI_HWIP]		= "XGMI",
+ 	[DCI_HWIP]		= "DCI",
+ 	[PCIE_HWIP]		= "PCIE",
++	[NVE_HWIP]		= "NVE",
  };
  
-diff --git a/drivers/gpu/drm/amd/include/asic_reg/nve/nve_0_5_0_offset.h b/drivers/gpu/drm/amd/include/asic_reg/nve/nve_0_5_0_offset.h
+ static void amdgpu_devcoredump_fw_info(struct amdgpu_device *adev,
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
+index d671471fb698..c195d7863d8e 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
+@@ -239,6 +239,7 @@ int amdgpu_num_kcq = -1;
+ int amdgpu_smartshift_bias;
+ int amdgpu_use_xgmi_p2p = 1;
+ int amdgpu_vcnfw_log;
++int amdgpu_nvefw_log;
+ int amdgpu_sg_display = -1; /* auto */
+ int amdgpu_user_partt_mode = AMDGPU_AUTO_COMPUTE_PARTITION_MODE;
+ int amdgpu_umsch_mm;
+@@ -983,6 +984,14 @@ module_param_named(num_kcq, amdgpu_num_kcq, int, 0444);
+ MODULE_PARM_DESC(vcnfw_log, "Enable vcnfw log(0 = disable (default value), 1 = enable)");
+ module_param_named(vcnfw_log, amdgpu_vcnfw_log, int, 0444);
+ 
++/**
++ * DOC: nvefw_log (int)
++ * Enable nvefw log output for debugging, the default is disabled.
++ */
++MODULE_PARM_DESC(nvefw_log,
++		 "Enable nvefw log (0 = disable, default). Lower nibble selects subsystems 0-3 as a bitmask, upper nibble selects log level.");
++module_param_named(nvefw_log, amdgpu_nvefw_log, int, 0444);
++
+ /**
+  * DOC: sg_display (int)
+  * Disable S/G (scatter/gather) display (i.e., display from system memory).
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ip.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_ip.h
+index 5dd6273982c4..e77976d0dda7 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ip.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ip.h
+@@ -69,6 +69,7 @@ enum amd_hw_ip_block_type {
+ 	ATU_HWIP,
+ 	AIGC_HWIP,
+ 	UMSCH_HWIP,
++	NVE_HWIP,
+ 	MAX_HWIP
+ };
+ 
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_nve.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_nve.c
 new file mode 100644
-index 000000000000..c1e9c7d484cc
+index 000000000000..35cf7fc9da60
 --- /dev/null
-+++ b/drivers/gpu/drm/amd/include/asic_reg/nve/nve_0_5_0_offset.h
-@@ -0,0 +1,236 @@
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_nve.c
+@@ -0,0 +1,1016 @@
 +/*
 + * Copyright 2026 Advanced Micro Devices, Inc.
 + * All Rights Reserved.
@@ -174,474 +352,1005 @@ index 000000000000..c1e9c7d484cc
 + * OTHER DEALINGS IN THE SOFTWARE.
 + *
 + */
++#include <linux/firmware.h>
++#include <linux/module.h>
++#include <linux/dmi.h>
++#include <linux/pci.h>
++#include <linux/pm_runtime.h>
++#include <linux/debugfs.h>
++#include <drm/drm_drv.h>
 +
-+#ifndef _nve_0_5_0_OFFSET_HEADER
-+#define _nve_0_5_0_OFFSET_HEADER
++#include "amdgpu.h"
++#include "amdgpu_pm.h"
++#include "amdgpu_nve.h"
++#include "amdgpu_reset.h"
 +
-+#define regsch0_misc_ver                                0x0000
-+#define regsch0_misc_ver_BASE_IDX                       0
-+#define regsch0_misc_bcp_regs_errinfo0                  0x0009
-+#define regsch0_misc_bcp_regs_errinfo0_BASE_IDX         0
-+#define regsch0_misc_bcp_regs_errinfo1                  0x000a
-+#define regsch0_misc_bcp_regs_errinfo1_BASE_IDX         0
++#define FIRMWARE_NVE_0_5_0	"amdgpu/nve_0_5_0.bin"
++#define FIRMWARE_NVE_0_5_1	"amdgpu/nve_0_5_1.bin"
 +
-+#define regsch0_misc_mb_regs_0_sw0                      0x02fe
-+#define regsch0_misc_mb_regs_0_sw0_BASE_IDX             0
-+#define regsch0_misc_mb_regs_0_sw1                      0x02ff
-+#define regsch0_misc_mb_regs_0_sw1_BASE_IDX             0
-+#define regsch0_misc_mb_regs_0_sw2                      0x0300
-+#define regsch0_misc_mb_regs_0_sw2_BASE_IDX             0
-+#define regsch0_misc_mb_regs_0_sw3                      0x0301
-+#define regsch0_misc_mb_regs_0_sw3_BASE_IDX             0
-+#define regsch0_misc_mb_regs_0_sw4                      0x0302
-+#define regsch0_misc_mb_regs_0_sw4_BASE_IDX             0
-+#define regsch0_misc_mb_regs_0_sw5                      0x0303
-+#define regsch0_misc_mb_regs_0_sw5_BASE_IDX             0
-+#define regsch0_misc_mb_regs_0_sw6                      0x0304
-+#define regsch0_misc_mb_regs_0_sw6_BASE_IDX             0
-+#define regsch0_misc_mb_regs_0_sw7                      0x0305
-+#define regsch0_misc_mb_regs_0_sw7_BASE_IDX             0
-+#define regsch0_misc_mb_regs_0_sw8                      0x0306
-+#define regsch0_misc_mb_regs_0_sw8_BASE_IDX             0
-+#define regsch0_misc_mb_regs_0_sw9                      0x0307
-+#define regsch0_misc_mb_regs_0_sw9_BASE_IDX             0
-+#define regsch0_misc_mb_regs_1_sw0                      0x0308
-+#define regsch0_misc_mb_regs_1_sw0_BASE_IDX             0
-+#define regsch0_misc_mb_regs_1_sw1                      0x0309
-+#define regsch0_misc_mb_regs_1_sw1_BASE_IDX             0
-+#define regsch0_misc_mb_regs_1_sw2                      0x030a
-+#define regsch0_misc_mb_regs_1_sw2_BASE_IDX             0
-+#define regsch0_misc_mb_regs_1_sw3                      0x030b
-+#define regsch0_misc_mb_regs_1_sw3_BASE_IDX             0
-+#define regsch0_misc_mb_regs_1_sw4                      0x030c
-+#define regsch0_misc_mb_regs_1_sw4_BASE_IDX             0
-+#define regsch0_misc_mb_regs_1_sw5                      0x030d
-+#define regsch0_misc_mb_regs_1_sw5_BASE_IDX             0
-+#define regsch0_misc_mb_regs_1_sw6                      0x030e
-+#define regsch0_misc_mb_regs_1_sw6_BASE_IDX             0
-+#define regsch0_misc_mb_regs_1_sw7                      0x030f
-+#define regsch0_misc_mb_regs_1_sw7_BASE_IDX             0
-+#define regsch0_misc_mb_regs_1_sw8                      0x0310
-+#define regsch0_misc_mb_regs_1_sw8_BASE_IDX             0
-+#define regsch0_misc_mb_regs_1_sw9                      0x0311
-+#define regsch0_misc_mb_regs_1_sw9_BASE_IDX             0
-+#define regsch0_misc_mb_regs_2_sw0                      0x0312
-+#define regsch0_misc_mb_regs_2_sw0_BASE_IDX             0
-+#define regsch0_misc_mb_regs_2_sw1                      0x0313
-+#define regsch0_misc_mb_regs_2_sw1_BASE_IDX             0
-+#define regsch0_misc_mb_regs_2_sw2                      0x0314
-+#define regsch0_misc_mb_regs_2_sw2_BASE_IDX             0
-+#define regsch0_misc_mb_regs_2_sw3                      0x0315
-+#define regsch0_misc_mb_regs_2_sw3_BASE_IDX             0
-+#define regsch0_misc_mb_regs_2_sw4                      0x0316
-+#define regsch0_misc_mb_regs_2_sw4_BASE_IDX             0
-+#define regsch0_misc_mb_regs_2_sw5                      0x0317
-+#define regsch0_misc_mb_regs_2_sw5_BASE_IDX             0
-+#define regsch0_misc_mb_regs_2_sw6                      0x0318
-+#define regsch0_misc_mb_regs_2_sw6_BASE_IDX             0
-+#define regsch0_misc_mb_regs_2_sw7                      0x0319
-+#define regsch0_misc_mb_regs_2_sw7_BASE_IDX             0
-+#define regsch0_misc_mb_regs_2_sw8                      0x031a
-+#define regsch0_misc_mb_regs_2_sw8_BASE_IDX             0
-+#define regsch0_misc_mb_regs_2_sw9                      0x031b
-+#define regsch0_misc_mb_regs_2_sw9_BASE_IDX             0
-+#define regsch0_misc_mb_regs_3_sw0                      0x031c
-+#define regsch0_misc_mb_regs_3_sw0_BASE_IDX             0
-+#define regsch0_misc_mb_regs_3_sw1                      0x031d
-+#define regsch0_misc_mb_regs_3_sw1_BASE_IDX             0
-+#define regsch0_misc_mb_regs_3_sw2                      0x031e
-+#define regsch0_misc_mb_regs_3_sw2_BASE_IDX             0
-+#define regsch0_misc_mb_regs_3_sw3                      0x031f
-+#define regsch0_misc_mb_regs_3_sw3_BASE_IDX             0
-+#define regsch0_misc_mb_regs_3_sw4                      0x0320
-+#define regsch0_misc_mb_regs_3_sw4_BASE_IDX             0
-+#define regsch0_misc_mb_regs_3_sw5                      0x0321
-+#define regsch0_misc_mb_regs_3_sw5_BASE_IDX             0
-+#define regsch0_misc_mb_regs_3_sw6                      0x0322
-+#define regsch0_misc_mb_regs_3_sw6_BASE_IDX             0
-+#define regsch0_misc_mb_regs_3_sw7                      0x0323
-+#define regsch0_misc_mb_regs_3_sw7_BASE_IDX             0
-+#define regsch0_misc_mb_regs_3_sw8                      0x0324
-+#define regsch0_misc_mb_regs_3_sw8_BASE_IDX             0
-+#define regsch0_misc_mb_regs_3_sw9                      0x0325
-+#define regsch0_misc_mb_regs_3_sw9_BASE_IDX             0
-+#define regsch0_misc_mb_regs_4_sw0                      0x0326
-+#define regsch0_misc_mb_regs_4_sw0_BASE_IDX             0
-+#define regsch0_misc_mb_regs_4_sw1                      0x0327
-+#define regsch0_misc_mb_regs_4_sw1_BASE_IDX             0
-+#define regsch0_misc_mb_regs_4_sw2                      0x0328
-+#define regsch0_misc_mb_regs_4_sw2_BASE_IDX             0
-+#define regsch0_misc_mb_regs_4_sw3                      0x0329
-+#define regsch0_misc_mb_regs_4_sw3_BASE_IDX             0
-+#define regsch0_misc_mb_regs_4_sw4                      0x032a
-+#define regsch0_misc_mb_regs_4_sw4_BASE_IDX             0
-+#define regsch0_misc_mb_regs_4_sw5                      0x032b
-+#define regsch0_misc_mb_regs_4_sw5_BASE_IDX             0
-+#define regsch0_misc_mb_regs_4_sw6                      0x032c
-+#define regsch0_misc_mb_regs_4_sw6_BASE_IDX             0
-+#define regsch0_misc_mb_regs_4_sw7                      0x032d
-+#define regsch0_misc_mb_regs_4_sw7_BASE_IDX             0
-+#define regsch0_misc_mb_regs_4_sw8                      0x032e
-+#define regsch0_misc_mb_regs_4_sw8_BASE_IDX             0
-+#define regsch0_misc_mb_regs_4_sw9                      0x032f
-+#define regsch0_misc_mb_regs_4_sw9_BASE_IDX             0
-+#define regsch0_misc_mb_regs_5_sw0                      0x0330
-+#define regsch0_misc_mb_regs_5_sw0_BASE_IDX             0
-+#define regsch0_misc_mb_regs_5_sw1                      0x0331
-+#define regsch0_misc_mb_regs_5_sw1_BASE_IDX             0
-+#define regsch0_misc_mb_regs_5_sw2                      0x0332
-+#define regsch0_misc_mb_regs_5_sw2_BASE_IDX             0
-+#define regsch0_misc_mb_regs_5_sw3                      0x0333
-+#define regsch0_misc_mb_regs_5_sw3_BASE_IDX             0
-+#define regsch0_misc_mb_regs_5_sw4                      0x0334
-+#define regsch0_misc_mb_regs_5_sw4_BASE_IDX             0
-+#define regsch0_misc_mb_regs_5_sw5                      0x0335
-+#define regsch0_misc_mb_regs_5_sw5_BASE_IDX             0
-+#define regsch0_misc_mb_regs_5_sw6                      0x0336
-+#define regsch0_misc_mb_regs_5_sw6_BASE_IDX             0
-+#define regsch0_misc_mb_regs_5_sw7                      0x0337
-+#define regsch0_misc_mb_regs_5_sw7_BASE_IDX             0
-+#define regsch0_misc_mb_regs_5_sw8                      0x0338
-+#define regsch0_misc_mb_regs_5_sw8_BASE_IDX             0
-+#define regsch0_misc_mb_regs_5_sw9                      0x0339
-+#define regsch0_misc_mb_regs_5_sw9_BASE_IDX             0
-+#define regsch0_misc_mb_regs_6_sw0                      0x033a
-+#define regsch0_misc_mb_regs_6_sw0_BASE_IDX             0
-+#define regsch0_misc_mb_regs_6_sw1                      0x033b
-+#define regsch0_misc_mb_regs_6_sw1_BASE_IDX             0
-+#define regsch0_misc_mb_regs_6_sw2                      0x033c
-+#define regsch0_misc_mb_regs_6_sw2_BASE_IDX             0
-+#define regsch0_misc_mb_regs_6_sw3                      0x033d
-+#define regsch0_misc_mb_regs_6_sw3_BASE_IDX             0
-+#define regsch0_misc_mb_regs_6_sw4                      0x033e
-+#define regsch0_misc_mb_regs_6_sw4_BASE_IDX             0
-+#define regsch0_misc_mb_regs_6_sw5                      0x033f
-+#define regsch0_misc_mb_regs_6_sw5_BASE_IDX             0
-+#define regsch0_misc_mb_regs_6_sw6                      0x0340
-+#define regsch0_misc_mb_regs_6_sw6_BASE_IDX             0
-+#define regsch0_misc_mb_regs_6_sw7                      0x0341
-+#define regsch0_misc_mb_regs_6_sw7_BASE_IDX             0
-+#define regsch0_misc_mb_regs_6_sw8                      0x0342
-+#define regsch0_misc_mb_regs_6_sw8_BASE_IDX             0
-+#define regsch0_misc_mb_regs_6_sw9                      0x0343
-+#define regsch0_misc_mb_regs_6_sw9_BASE_IDX             0
-+#define regsch0_misc_mb_regs_7_sw0                      0x0344
-+#define regsch0_misc_mb_regs_7_sw0_BASE_IDX             0
-+#define regsch0_misc_mb_regs_7_sw1                      0x0345
-+#define regsch0_misc_mb_regs_7_sw1_BASE_IDX             0
-+#define regsch0_misc_mb_regs_7_sw2                      0x0346
-+#define regsch0_misc_mb_regs_7_sw2_BASE_IDX             0
-+#define regsch0_misc_mb_regs_7_sw3                      0x0347
-+#define regsch0_misc_mb_regs_7_sw3_BASE_IDX             0
-+#define regsch0_misc_mb_regs_7_sw4                      0x0348
-+#define regsch0_misc_mb_regs_7_sw4_BASE_IDX             0
-+#define regsch0_misc_mb_regs_7_sw5                      0x0349
-+#define regsch0_misc_mb_regs_7_sw5_BASE_IDX             0
-+#define regsch0_misc_mb_regs_7_sw6                      0x034a
-+#define regsch0_misc_mb_regs_7_sw6_BASE_IDX             0
-+#define regsch0_misc_mb_regs_7_sw7                      0x034b
-+#define regsch0_misc_mb_regs_7_sw7_BASE_IDX             0
-+#define regsch0_misc_mb_regs_7_sw8                      0x034c
-+#define regsch0_misc_mb_regs_7_sw8_BASE_IDX             0
-+#define regsch0_misc_mb_regs_7_sw9                      0x034d
-+#define regsch0_misc_mb_regs_7_sw9_BASE_IDX             0
-+#define regsch0_misc_mb_regs_8_sw0                      0x034e
-+#define regsch0_misc_mb_regs_8_sw0_BASE_IDX             0
-+#define regsch0_misc_mb_regs_8_sw1                      0x034f
-+#define regsch0_misc_mb_regs_8_sw1_BASE_IDX             0
-+#define regsch0_misc_mb_regs_8_sw2                      0x0350
-+#define regsch0_misc_mb_regs_8_sw2_BASE_IDX             0
-+#define regsch0_misc_mb_regs_8_sw3                      0x0351
-+#define regsch0_misc_mb_regs_8_sw3_BASE_IDX             0
-+#define regsch0_misc_mb_regs_8_sw4                      0x0352
-+#define regsch0_misc_mb_regs_8_sw4_BASE_IDX             0
-+#define regsch0_misc_mb_regs_8_sw5                      0x0353
-+#define regsch0_misc_mb_regs_8_sw5_BASE_IDX             0
-+#define regsch0_misc_mb_regs_8_sw6                      0x0354
-+#define regsch0_misc_mb_regs_8_sw6_BASE_IDX             0
-+#define regsch0_misc_mb_regs_8_sw7                      0x0355
-+#define regsch0_misc_mb_regs_8_sw7_BASE_IDX             0
-+#define regsch0_misc_mb_regs_8_sw8                      0x0356
-+#define regsch0_misc_mb_regs_8_sw8_BASE_IDX             0
-+#define regsch0_misc_mb_regs_8_sw9                      0x0357
-+#define regsch0_misc_mb_regs_8_sw9_BASE_IDX             0
-+#define regsch0_misc_mb_regs_9_sw0                      0x0358
-+#define regsch0_misc_mb_regs_9_sw0_BASE_IDX             0
-+#define regsch0_misc_mb_regs_9_sw1                      0x0359
-+#define regsch0_misc_mb_regs_9_sw1_BASE_IDX             0
-+#define regsch0_misc_mb_regs_9_sw2                      0x035a
-+#define regsch0_misc_mb_regs_9_sw2_BASE_IDX             0
-+#define regsch0_misc_mb_regs_9_sw3                      0x035b
-+#define regsch0_misc_mb_regs_9_sw3_BASE_IDX             0
-+#define regsch0_misc_mb_regs_9_sw4                      0x035c
-+#define regsch0_misc_mb_regs_9_sw4_BASE_IDX             0
-+#define regsch0_misc_mb_regs_9_sw5                      0x035d
-+#define regsch0_misc_mb_regs_9_sw5_BASE_IDX             0
-+#define regsch0_misc_mb_regs_9_sw6                      0x035e
-+#define regsch0_misc_mb_regs_9_sw6_BASE_IDX             0
-+#define regsch0_misc_mb_regs_9_sw7                      0x035f
-+#define regsch0_misc_mb_regs_9_sw7_BASE_IDX             0
-+#define regsch0_misc_mb_regs_9_sw8                      0x0360
-+#define regsch0_misc_mb_regs_9_sw8_BASE_IDX             0
-+#define regsch0_misc_mb_regs_9_sw9                      0x0361
-+#define regsch0_misc_mb_regs_9_sw9_BASE_IDX             0
++#define NVE_LOAD_SS_INFO(nve, hdr, field, idx)					\
++	((nve)->subsys[(idx)].fw_version = le32_to_cpu((hdr)->field.fw_version))
 +
++#define NVE_FW_VER_MAJOR(v)	(((v) >> 18) & 0xff)
++#define NVE_FW_VER_MINOR(v)	(((v) >> 10) & 0xff)
++#define NVE_FW_VER_REVISION(v)	((v) & 0x3ff)
++
++MODULE_FIRMWARE(FIRMWARE_NVE_0_5_0);
++MODULE_FIRMWARE(FIRMWARE_NVE_0_5_1);
++
++const char *amdgpu_nve_get_subsys_name(enum nve_subsystem_type type)
++{
++	switch (type) {
++	case NVE_SUB_SYSTEM__DSS:
++		return "DSS";
++	case NVE_SUB_SYSTEM__ESS:
++		return "ESS";
++	case NVE_SUB_SYSTEM__VPP:
++		return "VPP";
++	case NVE_SUB_SYSTEM__SSS:
++		return "SSS";
++	default:
++		return "UNKNOWN";
++	}
++}
++
++int amdgpu_nve_early_init(struct amdgpu_device *adev, int i)
++{
++	static const enum nve_subsystem_type order[] = {
++		NVE_SUB_SYSTEM__SSS, NVE_SUB_SYSTEM__DSS,
++		NVE_SUB_SYSTEM__ESS, NVE_SUB_SYSTEM__VPP,
++	};
++	const struct common_firmware_header *fw_hdr;
++	const struct nve_firmware_header_v1_0 *nve_hdr;
++	char ucode_prefix[25];
++	char banner[96];
++	uint16_t version_major;
++	uint32_t end;
++	int n = 0;
++	int r;
++
++	adev->nve.inst[i].adev = adev;
++	adev->nve.inst[i].inst = i;
++
++	/* NVE firmware is shared across instances; only inst[0] loads it. */
++	if (i != 0)
++		return 0;
++
++	amdgpu_ucode_ip_version_decode(adev, NVE_HWIP, ucode_prefix, sizeof(ucode_prefix));
++
++	r = amdgpu_ucode_request(adev, &adev->nve.fw,
++				 AMDGPU_UCODE_REQUIRED,
++				 "amdgpu/%s.bin", ucode_prefix);
++	if (r) {
++		dev_err(adev->dev, "Failed to load NVE firmware %s\n",
++			ucode_prefix);
++		amdgpu_ucode_release(&adev->nve.fw);
++		return r;
++	}
++
++	if (adev->nve.fw->size < sizeof(*nve_hdr)) {
++		dev_err(adev->dev, "NVE firmware too small (%zu bytes)\n",
++			adev->nve.fw->size);
++		amdgpu_ucode_release(&adev->nve.fw);
++		return -EINVAL;
++	}
++
++	fw_hdr = (const struct common_firmware_header *) adev->nve.fw->data;
++	version_major = le16_to_cpu(fw_hdr->header_version_major);
++
++	switch (version_major) {
++	case 1:
++		if (check_add_overflow(le32_to_cpu(fw_hdr->ucode_array_offset_bytes),
++				       le32_to_cpu(fw_hdr->ucode_size_bytes), &end) ||
++		    end > adev->nve.fw->size) {
++			dev_err(adev->dev, "NVE firmware payload out of bounds\n");
++			amdgpu_ucode_release(&adev->nve.fw);
++			return -EINVAL;
++		}
++
++		nve_hdr = (const struct nve_firmware_header_v1_0 *) adev->nve.fw->data;
++
++		NVE_LOAD_SS_INFO(&adev->nve, nve_hdr, sss, NVE_SUB_SYSTEM__SSS);
++		NVE_LOAD_SS_INFO(&adev->nve, nve_hdr, dss, NVE_SUB_SYSTEM__DSS);
++		NVE_LOAD_SS_INFO(&adev->nve, nve_hdr, ess, NVE_SUB_SYSTEM__ESS);
++		NVE_LOAD_SS_INFO(&adev->nve, nve_hdr, vpp, NVE_SUB_SYSTEM__VPP);
++
++		adev->nve.fw_version = le32_to_cpu(fw_hdr->ucode_version);
++
++		for (int s = 0; s < ARRAY_SIZE(order); s++) {
++			u32 v = adev->nve.subsys[order[s]].fw_version;
++
++			n += scnprintf(banner + n, sizeof(banner) - n,
++				       " %s: %u.%u.%u",
++				       amdgpu_nve_get_subsys_name(order[s]),
++				       NVE_FW_VER_MAJOR(v), NVE_FW_VER_MINOR(v),
++				       NVE_FW_VER_REVISION(v));
++		}
++		dev_info(adev->dev, "Found NVE firmware Version:%s\n", banner);
++
++		break;
++	default:
++		dev_err(adev->dev,
++			"unsupported NVE firmware header version %u\n",
++			version_major);
++		amdgpu_ucode_release(&adev->nve.fw);
++		return -EINVAL;
++	}
++
++	return 0;
++}
++
++void amdgpu_nve_pg_init(struct amdgpu_device *adev)
++{
++	mutex_init(&adev->nve.pg.lock);
++}
++
++void amdgpu_nve_pg_fini(struct amdgpu_device *adev)
++{
++	mutex_destroy(&adev->nve.pg.lock);
++}
++
++const struct nve_queue_info amdgpu_nve_queue_info[NVE_QUEUE_TYPE__MAX] = {
++	[NVE_QUEUE_TYPE__DEC] = {
++		.name = "dec", .subsys = NVE_SUB_SYSTEM__DSS,
++		.slices = AMD_NVE_SLICE_BASE | AMD_NVE_SLICE_DEC,
++		.ring_type = AMDGPU_RING_TYPE_NVE_DEC, .ih_type = 0,
++		.reset_target = NVE_RESET_TARGET__DSS_DEC,
++	},
++	[NVE_QUEUE_TYPE__JPEG] = {
++		.name = "jpeg", .subsys = NVE_SUB_SYSTEM__DSS,
++		.slices = AMD_NVE_SLICE_BASE | AMD_NVE_SLICE_DEC,
++		.ring_type = AMDGPU_RING_TYPE_NVE_JPEG, .ih_type = 6,
++		.reset_target = NVE_RESET_TARGET__DSS_JPEG,
++	},
++	[NVE_QUEUE_TYPE__ENC] = {
++		.name = "enc", .subsys = NVE_SUB_SYSTEM__ESS,
++		.slices = AMD_NVE_SLICE_BASE | AMD_NVE_SLICE_ENC,
++		.ring_type = AMDGPU_RING_TYPE_NVE_ENC, .ih_type = 1,
++		.reset_target = NVE_RESET_TARGET__ESS_ENC,
++	},
++	[NVE_QUEUE_TYPE__VPP_VIDEO] = {
++		.name = "vpp", .subsys = NVE_SUB_SYSTEM__VPP,
++		.slices = AMD_NVE_SLICE_BASE | AMD_NVE_SLICE_ENC,
++		.ring_type = AMDGPU_RING_TYPE_NVE_VPP, .ih_type = 4,
++		.reset_target = NVE_RESET_TARGET__VPP_VIDEO,
++	},
++	[NVE_QUEUE_TYPE__VPP_ML] = {
++		.name = "vpp_ml", .subsys = NVE_SUB_SYSTEM__VPP,
++		.slices = AMD_NVE_SLICE_BASE | AMD_NVE_SLICE_ENC,
++		.ring_type = AMDGPU_RING_TYPE_NVE_VPP_ML, .ih_type = 5,
++		.reset_target = NVE_RESET_TARGET__VPP_ML,
++	},
++	[NVE_QUEUE_TYPE__AES_0] = {
++		.name = "aes0", .subsys = NVE_SUB_SYSTEM__SSS,
++		.slices = AMD_NVE_SLICE_BASE,
++		.ring_type = AMDGPU_RING_TYPE_NVE_AES_0, .ih_type = 2,
++		.reset_target = NVE_RESET_TARGET__NONE,
++	},
++	[NVE_QUEUE_TYPE__AES_1] = {
++		.name = "aes1", .subsys = NVE_SUB_SYSTEM__SSS,
++		.slices = AMD_NVE_SLICE_BASE,
++		.ring_type = AMDGPU_RING_TYPE_NVE_AES_1, .ih_type = 3,
++		.reset_target = NVE_RESET_TARGET__NONE,
++	},
++};
++
++enum nve_queue_type amdgpu_nve_get_queue_type(enum amdgpu_ring_type ring_type)
++{
++	for (int q = 0; q < NVE_QUEUE_TYPE__MAX; q++) {
++		if (amdgpu_nve_queue_info[q].ring_type == ring_type)
++			return q;
++	}
++
++	return NVE_QUEUE_TYPE__MAX;
++}
++
++enum nve_queue_type amdgpu_nve_ih_to_queue_type(uint32_t ih_type)
++{
++	for (int q = 0; q < NVE_QUEUE_TYPE__MAX; q++) {
++		if (amdgpu_nve_queue_info[q].ih_type == ih_type)
++			return q;
++	}
++
++	return NVE_QUEUE_TYPE__MAX;
++}
++
++static int amdgpu_nve_process_interrupt(struct amdgpu_device *adev,
++					struct amdgpu_irq_src *source,
++					struct amdgpu_iv_entry *entry)
++{
++	enum nve_queue_type qtype;
++	int i;
++
++	if (adev->nve.ih_decode(adev, entry, &i, &qtype))
++		return 0;
++	if (WARN_ON_ONCE(i < 0 || i >= adev->nve.num_inst))
++		return 0;
++
++	amdgpu_fence_process(&adev->nve.inst[i].ring[qtype]);
++
++	return 0;
++}
++
++static const struct amdgpu_irq_src_funcs amdgpu_nve_irq_funcs = {
++	.process = amdgpu_nve_process_interrupt,
++};
++
++/* Register the NVE trap for each IH client the IP version uses. */
++int amdgpu_nve_irq_init(struct amdgpu_device *adev, const unsigned int *clients,
++			int num_clients, unsigned int src_id)
++{
++	int i, r;
++
++	adev->nve.irq.num_types = adev->nve.num_inst;
++	adev->nve.irq.funcs = &amdgpu_nve_irq_funcs;
++
++	for (i = 0; i < num_clients; i++) {
++		r = amdgpu_irq_add_id(adev, clients[i], src_id, &adev->nve.irq);
++		if (r)
++			return r;
++	}
++
++	return 0;
++}
++
++int amdgpu_nve_pg_power_switch_on(struct amdgpu_nve_inst *vinst, uint32_t slices)
++{
++	struct amdgpu_device *adev = vinst->adev;
++	struct amdgpu_nve_pg *pg = &adev->nve.pg;
++	uint32_t add;
++	int r;
++
++	guard(mutex)(&pg->lock);
++
++	add = slices & ~pg->slices;
++	if (!add)
++		return 0;
++
++	r = adev->nve.set_power(adev, add, true);
++	if (r) {
++		adev->nve.set_power(adev, add, false);
++		return r;
++	}
++	dev_dbg(adev->dev, "NVE pg: power-on slices 0x%x\n", add);
++	WRITE_ONCE(pg->slices, pg->slices | add);
++	return 0;
++}
++
++int amdgpu_nve_pg_power_switch_off(struct amdgpu_nve_inst *vinst, uint32_t slices)
++{
++	struct amdgpu_device *adev = vinst->adev;
++	struct amdgpu_nve_pg *pg = &adev->nve.pg;
++	uint32_t release;
++	int r = 0;
++
++	guard(mutex)(&pg->lock);
++
++	release = slices & pg->slices;
++	if (!release)
++		return 0;
++
++	WRITE_ONCE(pg->slices, pg->slices & ~release);
++	r = adev->nve.set_power(adev, release, false);
++	dev_dbg(adev->dev, "NVE pg: power-off slices 0x%x r=%d\n", release, r);
++	if (r)
++		WRITE_ONCE(pg->slices, pg->slices | release);
++
++	return r;
++}
++
++static bool amdgpu_nve_queue_busy(struct amdgpu_nve_inst *vinst, enum nve_queue_type q)
++{
++	/* Pairs with the barrier in end_use. */
++	return atomic_read_acquire(&vinst->submit_cnt[q]) ||
++	       amdgpu_fence_count_emitted(&vinst->ring[q]);
++}
++
++static bool amdgpu_nve_inst_busy(struct amdgpu_nve_inst *vinst)
++{
++	for (int q = 0; q < NVE_QUEUE_TYPE__MAX; q++) {
++		if (amdgpu_nve_queue_busy(vinst, q))
++			return true;
++	}
++
++	return false;
++}
++
++static int amdgpu_nve_pg_release(struct amdgpu_nve_inst *vinst, uint32_t keep)
++{
++	struct amdgpu_device *adev = vinst->adev;
++	struct amdgpu_nve_pg *pg = &adev->nve.pg;
++	uint32_t drop;
++	int r;
++
++	guard(mutex)(&pg->lock);
++
++	drop = pg->slices & ~keep;
++	if (!drop)
++		return 0;
++
++	WRITE_ONCE(pg->slices, pg->slices & ~drop);
++	/* Pairs with smp_mb__after_atomic() in begin_use. */
++	smp_mb();
++	for (int q = 0; q < NVE_QUEUE_TYPE__MAX; q++) {
++		if ((nve_queue_to_slices(q) & drop) && amdgpu_nve_queue_busy(vinst, q)) {
++			WRITE_ONCE(pg->slices, pg->slices | drop);
++			return 0;
++		}
++	}
++
++	r = adev->nve.set_power(adev, drop, false);
++	dev_dbg(adev->dev, "NVE pg: release slices 0x%x r=%d\n", drop, r);
++	if (r)
++		WRITE_ONCE(pg->slices, pg->slices | drop);	/* still on in the SMU */
++
++	return r;
++}
++
++static unsigned long amdgpu_nve_idle_release(struct amdgpu_nve_inst *vinst)
++{
++	unsigned long delay = 0;
++	uint32_t need = 0;
++	int r;
++
++	lockdep_assert_held(&vinst->reset_mutex);
++
++	if (vinst->gated)
++		return 0;
++
++	/* The core runs the IB tests from delayed_init_work: keep every slice on until it ended. */
++	if (work_busy(&vinst->adev->delayed_init_work.work)) {
++		vinst->ib_seen = true;
++		return AMDGPU_NVE_IB_TEST_POLL;
++	}
++
++	/* The tests ended: every queue type is idle from now, so they gate together. */
++	if (vinst->ib_seen) {
++		vinst->ib_seen = false;
++		for (int q = 0; q < NVE_QUEUE_TYPE__MAX; q++)
++			WRITE_ONCE(vinst->last_used[q], jiffies);
++		return AMDGPU_NVE_GATE_DELAY;
++	}
++
++	for (int q = 0; q < NVE_QUEUE_TYPE__MAX; q++) {
++		unsigned long last, now, until, wait;
++
++		/* A fence that ends does not queue this work: look again later. */
++		if (amdgpu_nve_queue_busy(vinst, q)) {
++			wait = AMDGPU_NVE_GATE_DELAY;
++		} else {
++			/* After the acquire in queue_busy(): end_use wrote it first. */
++			last = READ_ONCE(vinst->last_used[q]);
++			now = jiffies;
++			until = last + AMDGPU_NVE_GATE_DELAY;
++			if (!time_in_range_open(now, last, until))
++				continue;
++			wait = until - now;
++		}
++
++		need |= nve_queue_to_slices(q);
++		if (!delay || wait < delay)
++			delay = wait;
++	}
++
++	if (need) {
++		r = amdgpu_nve_pg_release(vinst, need);
++		if (r)
++			dev_err(vinst->adev->dev, "NVE[%d]: slice release failed (%d)\n",
++				vinst->inst, r);
++		return delay;
++	}
++
++	WRITE_ONCE(vinst->gated, true);
++	/* Pairs with smp_mb__after_atomic() in begin_use. */
++	smp_mb();
++	if (amdgpu_nve_inst_busy(vinst)) {
++		WRITE_ONCE(vinst->gated, false);
++		return AMDGPU_NVE_GATE_DELAY;
++	}
++
++	r = vinst->set_pg_state(vinst, AMD_PG_STATE_GATE, 0);
++	if (r)
++		dev_err(vinst->adev->dev, "NVE[%d]: power off failed (%d)\n",
++			vinst->inst, r);
++
++	return 0;
++}
++
++static void amdgpu_nve_idle_work_handler(struct work_struct *work)
++{
++	struct amdgpu_nve_inst *vinst =
++		container_of(work, struct amdgpu_nve_inst, idle_work.work);
++	unsigned long delay;
++
++	down_read(&vinst->adev->reset_domain->sem);
++	scoped_guard(mutex, &vinst->reset_mutex)
++		delay = amdgpu_nve_idle_release(vinst);
++	/* Re-arm before up_read(): the cancel in a reset must see it. */
++	if (delay)
++		schedule_delayed_work(&vinst->idle_work, delay);
++	up_read(&vinst->adev->reset_domain->sem);
++}
++
++/* Do not call with reset_mutex held. */
++void amdgpu_nve_cancel_idle_work(struct amdgpu_nve_inst *vinst)
++{
++	/* The idle work blocks on the reset: do not wait for it. */
++	if (amdgpu_in_reset(vinst->adev))
++		cancel_delayed_work(&vinst->idle_work);
++	else
++		cancel_delayed_work_sync(&vinst->idle_work);
++}
++
++/* Awake, and queue @q is added. */
++static bool amdgpu_nve_queue_ready(struct amdgpu_nve_inst *vinst, enum nve_queue_type q)
++{
++	/* Pairs with smp_store_release() of ->gated. */
++	return !smp_load_acquire(&vinst->gated) && (READ_ONCE(vinst->queues_up) & BIT(q));
++}
++
++void amdgpu_nve_ring_begin_use(struct amdgpu_ring *ring)
++{
++	struct amdgpu_device *adev = ring->adev;
++	struct amdgpu_nve_inst *vinst = &adev->nve.inst[ring->me];
++	enum nve_queue_type q = ring - vinst->ring;
++	uint32_t need = nve_queue_to_slices(q);
++	int r;
++
++	atomic_inc(&vinst->submit_cnt[q]);
++	/* Pairs with smp_mb() in the idle work. */
++	smp_mb__after_atomic();
++
++	if (!amdgpu_nve_queue_ready(vinst, q)) {
++		guard(mutex)(&vinst->reset_mutex);
++
++		if (!ring->sched.ready)
++			return;
++
++		if (!amdgpu_nve_queue_ready(vinst, q)) {
++			/* On failure the job times out and the ring reset retries. */
++			r = vinst->set_pg_state(vinst, AMD_PG_STATE_UNGATE, BIT(q));
++			if (r) {
++				dev_err(adev->dev, "NVE[%d]: power on failed (%d)\n",
++					vinst->inst, r);
++				return;
++			}
++			/* Pairs with smp_load_acquire() of ->gated. */
++			smp_store_release(&vinst->gated, false);
++		}
++	}
++
++	if (need & ~READ_ONCE(adev->nve.pg.slices)) {
++		/* On failure the job times out and the ring reset retries. */
++		r = amdgpu_nve_pg_power_switch_on(vinst, need);
++		if (r)
++			dev_err(adev->dev, "NVE[%d]: slice on failed (%d)\n",
++				vinst->inst, r);
++	}
++}
++
++int amdgpu_nve_ring_reset(struct amdgpu_ring *ring, unsigned int vmid,
++			  struct amdgpu_fence *timedout_fence)
++{
++	struct amdgpu_nve_inst *vinst = &ring->adev->nve.inst[ring->me];
++	enum nve_queue_type q = amdgpu_nve_get_queue_type(ring->funcs->type);
++	int r;
++
++	if (q >= NVE_QUEUE_TYPE__MAX || !vinst->reset)
++		return -EINVAL;
++
++	/* debugfs IB tests and PCI recovery also restart the schedulers. */
++	guard(rwsem_read)(&ring->adev->reset_domain->sem);
++	drm_sched_wqueue_stop(&ring->sched);
++	if (timedout_fence && dma_fence_is_signaled(&timedout_fence->base))
++		return 0;
++
++	if (vinst->reset_queue &&
++	    amdgpu_nve_queue_info[q].reset_target != NVE_RESET_TARGET__NONE) {
++		r = vinst->reset_queue(vinst, q, timedout_fence);
++		if (!r)
++			return 0;
++
++		if (r != -ENODEV)
++			dev_warn(ring->adev->dev, "%s queue reset failed (%d), resetting NVE[%d]\n",
++				 ring->name, r, vinst->inst);
++	}
++
++	return vinst->reset(vinst, timedout_fence);
++}
++
++void amdgpu_nve_ring_end_use(struct amdgpu_ring *ring)
++{
++	struct amdgpu_device *adev = ring->adev;
++	struct amdgpu_nve_inst *vinst = &adev->nve.inst[ring->me];
++	enum nve_queue_type q = ring - vinst->ring;
++
++	WRITE_ONCE(vinst->last_used[q], jiffies);
++	if (!atomic_dec_and_test(&vinst->submit_cnt[q]))
++		return;
++
++	/* Do not postpone a pending run: it releases the slices of idle queue types. */
++	queue_delayed_work(system_percpu_wq, &vinst->idle_work,
++			   AMDGPU_NVE_GATE_DELAY);
++}
++
++int amdgpu_nve_suspend(struct amdgpu_device *adev, int i)
++{
++	return 0;
++}
++
++int amdgpu_nve_resume(struct amdgpu_device *adev, int i)
++{
++	struct amdgpu_nve_inst *inst = &adev->nve.inst[i];
++	int idx;
++
++	if (!drm_dev_enter(adev_to_drm(adev), &idx)) {
++		dev_warn(adev->dev, "NVE: device not accessible during resume\n");
++		return -ENODEV;
++	}
++
++	if (inst->context.vcpu_bo)
++		memset_io((void __force __iomem *)inst->context.cpu_addr, 0,
++			  amdgpu_bo_size(inst->context.vcpu_bo));
++
++	drm_dev_exit(idx);
++
++	return 0;
++}
++
++void amdgpu_nve_setup_ucode(struct amdgpu_device *adev, int i)
++{
++	struct amdgpu_firmware_info *ucode;
++	const struct common_firmware_header *hdr;
++
++	if (adev->firmware.load_type != AMDGPU_FW_LOAD_PSP)
++		return;
++	/* NVE firmware is shared across instances; register once for inst 0. */
++	if (i != 0)
++		return;
++	if (!adev->nve.fw)
++		return;
++
++	hdr = (const struct common_firmware_header *)adev->nve.fw->data;
++	ucode = &adev->firmware.ucode[AMDGPU_UCODE_ID_NVE];
++	ucode->ucode_id = AMDGPU_UCODE_ID_NVE;
++	ucode->fw = adev->nve.fw;
++	ucode->ucode_size = le32_to_cpu(hdr->ucode_size_bytes);
++	adev->firmware.fw_size += ALIGN(ucode->ucode_size, PAGE_SIZE);
++}
++
++/*
++ * This doesn't count the buffer start alignment, it needs to have 256-byte
++ * alignment for the control structure; both the depth and entry_size have
++ * to be powers of 2.
++ */
++static unsigned long amdgpu_nve_bo_size(const struct amdgpu_nve_sched_cmd_layout *layout,
++					unsigned int log_depth,
++					unsigned int log_entry_size,
++					struct amdgpu_nve_offsets *offsets)
++{
++	unsigned long total_size = 0;
++
++	memset(offsets, 0, sizeof(*offsets));
++
++	if (!is_power_of_2(layout->queue_size)) {
++		pr_err("amdgpu: NVE cmd queue_size must be power of 2, queue_size: %u\n",
++		       layout->queue_size);
++		return 0;
++	}
++
++	total_size = AMDGPU_NVE_ALIGN(total_size);
++	offsets->cmd_ring_buf_off = total_size;
++	total_size += layout->queue_size * layout->cmd_entry_size;
++	total_size = AMDGPU_NVE_ALIGN(total_size);
++	offsets->cmd_fence_buf_off = total_size;
++	/* allocate amdgpu fence buffer */
++	total_size += sizeof(uint64_t);
++	/* queue context needs to be 256 aligned */
++	for (int i = 0; i < NVE_QUEUE_TYPE__MAX; ++i) {
++		total_size = AMDGPU_NVE_ALIGN(total_size);
++		offsets->ring_ctx_buf_off[i] = total_size;
++		total_size += layout->ring_ctx_size;
++	}
++#if defined(CONFIG_DEBUG_FS)
++	if (amdgpu_nvefw_log && log_depth && log_entry_size) {
++		unsigned int log_buf_size;
++
++		if (!is_power_of_2(log_depth) || !is_power_of_2(log_entry_size)) {
++			pr_err("amdgpu: NVE log depth and entry_size must be powers of 2, depth: %u, entry_size: %u\n",
++			       log_depth, log_entry_size);
++			return 0;
++		}
++
++		log_buf_size = sizeof(struct amdgpu_nve_fw_log) +
++			       log_depth * log_entry_size +
++			       log_depth * sizeof(unsigned short);
++
++		for (int i = 0; i < NVE_SUB_SYSTEM__MAX; ++i) {
++			if (!((1 << i) & amdgpu_nvefw_log))
++				continue;
++			total_size = AMDGPU_NVE_ALIGN(total_size);
++			offsets->subsys_log[i].log_buf_off = total_size;
++			total_size += log_buf_size;
++			offsets->subsys_log[i].data_buf_off_from_log_ctrl =
++				sizeof(struct amdgpu_nve_fw_log);
++			offsets->subsys_log[i].count_buf_off_from_log_ctrl =
++				sizeof(struct amdgpu_nve_fw_log) + log_depth * log_entry_size;
++		}
++	}
 +#endif
-diff --git a/drivers/gpu/drm/amd/include/asic_reg/nve/nve_0_5_0_sh_mask.h b/drivers/gpu/drm/amd/include/asic_reg/nve/nve_0_5_0_sh_mask.h
-new file mode 100644
-index 000000000000..aa11fea205ef
---- /dev/null
-+++ b/drivers/gpu/drm/amd/include/asic_reg/nve/nve_0_5_0_sh_mask.h
-@@ -0,0 +1,242 @@
-+/*
-+ * Copyright 2026 Advanced Micro Devices, Inc.
-+ * All Rights Reserved.
-+ *
-+ * Permission is hereby granted, free of charge, to any person obtaining a
-+ * copy of this software and associated documentation files (the "Software"),
-+ * to deal in the Software without restriction, including without limitation
-+ * the rights to use, copy, modify, merge, publish, distribute, sublicense,
-+ * and/or sell copies of the Software, and to permit persons to whom the
-+ * Software is furnished to do so, subject to the following conditions:
-+ *
-+ * The above copyright notice and this permission notice shall be included in
-+ * all copies or substantial portions of the Software.
-+ *
-+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
-+ * THE COPYRIGHT HOLDER(S) OR AUTHOR(S) BE LIABLE FOR ANY CLAIM, DAMAGES OR
-+ * OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
-+ * ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
-+ * OTHER DEALINGS IN THE SOFTWARE.
-+ *
-+ */
++	return total_size;
++}
 +
-+#ifndef _nve_0_5_0_SH_MASK_HEADER
-+#define _nve_0_5_0_SH_MASK_HEADER
++static void amdgpu_nve_update_addr(struct amdgpu_nve_inst *nve_inst,
++			    struct amdgpu_nve_cmd_ring *cmd_ring_ctrl,
++			    struct amdgpu_nve_offsets *offsets)
++{
++	u64 base_gpu = nve_inst->context.gpu_addr;
++	void *base_cpu = (void *)nve_inst->context.cpu_addr;
 +
-+#define sch0_misc_ver__minor_version__SHIFT                         0x0
-+#define sch0_misc_ver__major_version__SHIFT                         0xc
-+#define sch0_misc_ver__module_id__SHIFT                             0x14
-+#define sch0_misc_ver__instance_id__SHIFT                           0x1a
-+#define sch0_misc_ver__minor_version_MASK                           0x00000FFFL
-+#define sch0_misc_ver__major_version_MASK                           0x000FF000L
-+#define sch0_misc_ver__module_id_MASK                               0x03F00000L
-+#define sch0_misc_ver__instance_id_MASK                             0xFC000000L
-+#define sch0_misc_bcp_regs_errinfo0__err_info__SHIFT                0x0
-+#define sch0_misc_bcp_regs_errinfo0__err_info_MASK                  0xFFFFFFFFL
-+#define sch0_misc_bcp_regs_errinfo1__err_info__SHIFT                0x0
-+#define sch0_misc_bcp_regs_errinfo1__err_info_MASK                  0xFFFFFFFFL
++	/* cmd ring buffer */
++	cmd_ring_ctrl->buf_gpu_addr = base_gpu + offsets->cmd_ring_buf_off;
++	cmd_ring_ctrl->buf_cpu_addr = base_cpu + offsets->cmd_ring_buf_off;
 +
-+#define sch0_misc_mb_regs_0_sw0__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_0_sw0__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_0_sw1__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_0_sw1__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_0_sw2__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_0_sw2__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_0_sw3__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_0_sw3__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_0_sw4__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_0_sw4__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_0_sw5__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_0_sw5__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_0_sw6__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_0_sw6__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_0_sw7__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_0_sw7__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_0_sw8__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_0_sw8__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_0_sw9__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_0_sw9__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_1_sw0__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_1_sw0__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_1_sw1__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_1_sw1__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_1_sw2__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_1_sw2__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_1_sw3__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_1_sw3__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_1_sw4__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_1_sw4__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_1_sw5__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_1_sw5__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_1_sw6__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_1_sw6__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_1_sw7__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_1_sw7__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_1_sw8__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_1_sw8__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_1_sw9__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_1_sw9__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_2_sw0__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_2_sw0__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_2_sw1__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_2_sw1__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_2_sw2__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_2_sw2__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_2_sw3__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_2_sw3__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_2_sw4__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_2_sw4__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_2_sw5__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_2_sw5__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_2_sw6__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_2_sw6__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_2_sw7__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_2_sw7__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_2_sw8__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_2_sw8__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_2_sw9__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_2_sw9__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_3_sw0__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_3_sw0__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_3_sw1__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_3_sw1__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_3_sw2__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_3_sw2__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_3_sw3__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_3_sw3__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_3_sw4__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_3_sw4__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_3_sw5__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_3_sw5__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_3_sw6__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_3_sw6__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_3_sw7__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_3_sw7__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_3_sw8__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_3_sw8__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_3_sw9__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_3_sw9__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_4_sw0__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_4_sw0__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_4_sw1__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_4_sw1__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_4_sw2__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_4_sw2__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_4_sw3__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_4_sw3__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_4_sw4__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_4_sw4__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_4_sw5__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_4_sw5__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_4_sw6__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_4_sw6__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_4_sw7__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_4_sw7__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_4_sw8__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_4_sw8__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_4_sw9__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_4_sw9__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_5_sw0__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_5_sw0__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_5_sw1__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_5_sw1__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_5_sw2__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_5_sw2__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_5_sw3__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_5_sw3__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_5_sw4__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_5_sw4__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_5_sw5__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_5_sw5__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_5_sw6__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_5_sw6__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_5_sw7__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_5_sw7__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_5_sw8__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_5_sw8__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_5_sw9__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_5_sw9__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_6_sw0__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_6_sw0__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_6_sw1__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_6_sw1__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_6_sw2__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_6_sw2__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_6_sw3__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_6_sw3__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_6_sw4__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_6_sw4__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_6_sw5__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_6_sw5__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_6_sw6__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_6_sw6__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_6_sw7__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_6_sw7__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_6_sw8__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_6_sw8__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_6_sw9__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_6_sw9__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_7_sw0__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_7_sw0__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_7_sw1__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_7_sw1__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_7_sw2__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_7_sw2__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_7_sw3__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_7_sw3__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_7_sw4__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_7_sw4__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_7_sw5__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_7_sw5__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_7_sw6__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_7_sw6__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_7_sw7__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_7_sw7__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_7_sw8__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_7_sw8__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_7_sw9__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_7_sw9__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_8_sw0__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_8_sw0__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_8_sw1__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_8_sw1__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_8_sw2__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_8_sw2__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_8_sw3__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_8_sw3__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_8_sw4__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_8_sw4__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_8_sw5__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_8_sw5__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_8_sw6__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_8_sw6__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_8_sw7__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_8_sw7__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_8_sw8__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_8_sw8__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_8_sw9__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_8_sw9__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_9_sw0__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_9_sw0__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_9_sw1__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_9_sw1__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_9_sw2__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_9_sw2__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_9_sw3__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_9_sw3__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_9_sw4__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_9_sw4__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_9_sw5__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_9_sw5__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_9_sw6__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_9_sw6__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_9_sw7__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_9_sw7__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_9_sw8__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_9_sw8__val_MASK                           0xFFFFFFFFL
-+#define sch0_misc_mb_regs_9_sw9__val__SHIFT                         0x0
-+#define sch0_misc_mb_regs_9_sw9__val_MASK                           0xFFFFFFFFL
++	/* cmd fence buffer */
++	cmd_ring_ctrl->fence_gpu_addr = base_gpu + offsets->cmd_fence_buf_off;
++	cmd_ring_ctrl->fence_cpu_addr = base_cpu + offsets->cmd_fence_buf_off;
++	cmd_ring_ctrl->fence_seq = 0;
 +
++	/* ring context buffer */
++	for (int i = 0; i < NVE_QUEUE_TYPE__MAX; ++i) {
++		cmd_ring_ctrl->ring_ctx[i].gpu_addr = base_gpu + offsets->ring_ctx_buf_off[i];
++		cmd_ring_ctrl->ring_ctx[i].cpu_addr = base_cpu + offsets->ring_ctx_buf_off[i];
++	}
++}
++
++static void amdgpu_nve_fwlog_fini(struct amdgpu_nve_inst *inst)
++{
++	for (int j = 0; j < NVE_SUB_SYSTEM__MAX; j++) {
++		kvfree(inst->fw_log.subsys[j].bounce);
++		inst->fw_log.subsys[j].bounce = NULL;
++		mutex_destroy(&inst->fw_log.subsys[j].read_lock);
++	}
++}
++
++int amdgpu_nve_sw_init(struct amdgpu_device *adev, int i)
++{
++	struct amdgpu_nve_sched_cmd_layout *layout = &adev->nve.inst[i].cmd_layout;
++	unsigned long bo_size;
++	int idx;
++	int r;
++
++	if (WARN_ON_ONCE(!layout->queue_size || !layout->cmd_entry_size ||
++			 !layout->ring_ctx_size)) {
++		dev_err(adev->dev, "NVE[%d]: cmd_layout not set by IP block\n", i);
++		return -EINVAL;
++	}
++
++	bo_size = amdgpu_nve_bo_size(layout,
++				     AMDGPU_NVE_FW_LOG_DEPTH,
++				     AMDGPU_NVE_FW_LOG_ENTRY_SIZE,
++				     &adev->nve.inst[i].offsets);
++	if (!bo_size) {
++		dev_err(adev->dev, "failed to compute NVE SSS bo size\n");
++		return -EINVAL;
++	}
++
++	mutex_init(&adev->nve.inst[i].doorbell_lock);
++	mutex_init(&adev->nve.inst[i].reset_mutex);
++	mutex_init(&adev->nve.inst[i].fw_log.lock);
++	for (int j = 0; j < NVE_SUB_SYSTEM__MAX; j++)
++		mutex_init(&adev->nve.inst[i].fw_log.subsys[j].read_lock);
++#if defined(CONFIG_DEBUG_FS)
++	for (int j = 0; j < NVE_SUB_SYSTEM__MAX; j++) {
++		if (!((1 << j) & amdgpu_nvefw_log))
++			continue;
++		adev->nve.inst[i].fw_log.subsys[j].bounce =
++			kvmalloc(AMDGPU_NVE_FW_LOG_SIZE, GFP_KERNEL);
++		if (!adev->nve.inst[i].fw_log.subsys[j].bounce) {
++			r = -ENOMEM;
++			goto err_free_log;
++		}
++	}
 +#endif
-diff --git a/drivers/gpu/drm/amd/include/ivsrcid/nve/irqsrcs_nve_0_5.h b/drivers/gpu/drm/amd/include/ivsrcid/nve/irqsrcs_nve_0_5.h
++	for (int q = 0; q < NVE_QUEUE_TYPE__MAX; q++)
++		atomic_set(&adev->nve.inst[i].submit_cnt[q], 0);
++	INIT_DELAYED_WORK(&adev->nve.inst[i].idle_work,
++			  amdgpu_nve_idle_work_handler);
++
++	r = amdgpu_bo_create_kernel(adev, bo_size, PAGE_SIZE,
++				    AMDGPU_GEM_DOMAIN_VRAM |
++				    AMDGPU_GEM_DOMAIN_GTT,
++				    &adev->nve.inst[i].context.vcpu_bo,
++				    &adev->nve.inst[i].context.gpu_addr,
++				    &adev->nve.inst[i].context.cpu_addr);
++	if (r) {
++		dev_err(adev->dev, "(%d) failed to allocate NVE SSS bo\n", r);
++		goto err_free_log;
++	}
++
++	if (!drm_dev_enter(adev_to_drm(adev), &idx)) {
++		dev_err(adev->dev, "NVE: device not accessible during sw_init\n");
++		r = -ENODEV;
++		goto err_free_bo;
++	}
++	memset_io((void __force __iomem *)adev->nve.inst[i].context.cpu_addr,
++		  0, bo_size);
++	drm_dev_exit(idx);
++
++	amdgpu_nve_update_addr(&adev->nve.inst[i],
++			       &adev->nve.inst[i].cmd_ring_ctrl,
++			       &adev->nve.inst[i].offsets);
++
++	if (adev->firmware.load_type == AMDGPU_FW_LOAD_PSP && i == 0) {
++		r = amdgpu_bo_create_kernel(adev, PAGE_SIZE, PAGE_SIZE,
++					    AMDGPU_GEM_DOMAIN_GTT,
++					    &adev->nve.inst[i].post_load_mem.vcpu_bo,
++					    &adev->nve.inst[i].post_load_mem.gpu_addr,
++					    &adev->nve.inst[i].post_load_mem.cpu_addr);
++		if (r) {
++			dev_err(adev->dev, "(%d) failed to allocate NVE post-load bo\n", r);
++			goto err_free_bo;
++		}
++	}
++
++	if (adev->nve.inst[i].context.vcpu_bo)
++		dev_dbg(adev->dev,
++			"NVE[%d]: context BO gpu_addr=0x%llx size=0x%lx\n",
++			i, adev->nve.inst[i].context.gpu_addr,
++			amdgpu_bo_size(adev->nve.inst[i].context.vcpu_bo));
++
++	return 0;
++
++err_free_bo:
++	amdgpu_bo_free_kernel(&adev->nve.inst[i].post_load_mem.vcpu_bo,
++			      &adev->nve.inst[i].post_load_mem.gpu_addr,
++			      &adev->nve.inst[i].post_load_mem.cpu_addr);
++	amdgpu_bo_free_kernel(&adev->nve.inst[i].context.vcpu_bo,
++			      &adev->nve.inst[i].context.gpu_addr,
++			      &adev->nve.inst[i].context.cpu_addr);
++err_free_log:
++	amdgpu_nve_fwlog_fini(&adev->nve.inst[i]);
++	mutex_destroy(&adev->nve.inst[i].fw_log.lock);
++	mutex_destroy(&adev->nve.inst[i].reset_mutex);
++	mutex_destroy(&adev->nve.inst[i].doorbell_lock);
++	return r;
++}
++
++int amdgpu_nve_sw_fini(struct amdgpu_device *adev, int i)
++{
++	int j;
++
++	/* Never called in a reset. */
++	cancel_delayed_work_sync(&adev->nve.inst[i].idle_work);
++
++	for (j = 0; j < adev->nve.inst[i].num_rings; ++j) {
++		struct amdgpu_ring *ring = &adev->nve.inst[i].ring[j];
++
++		/* Skip a ring that amdgpu_ring_init() did not finish. */
++		if (ring->ring_obj)
++			amdgpu_ring_fini(ring);
++	}
++
++	amdgpu_nve_fwlog_fini(&adev->nve.inst[i]);
++	mutex_destroy(&adev->nve.inst[i].fw_log.lock);
++	mutex_destroy(&adev->nve.inst[i].reset_mutex);
++	mutex_destroy(&adev->nve.inst[i].doorbell_lock);
++
++	if (adev->nve.inst[i].context.vcpu_bo) {
++		amdgpu_bo_free_kernel(
++			&adev->nve.inst[i].context.vcpu_bo,
++			&adev->nve.inst[i].context.gpu_addr,
++			(void **)&adev->nve.inst[i].context.cpu_addr);
++
++		/* Drop everything that pointed into the context BO. */
++		memset(&adev->nve.inst[i].cmd_ring_ctrl, 0,
++		       sizeof(adev->nve.inst[i].cmd_ring_ctrl));
++		for (j = 0; j < NVE_SUB_SYSTEM__MAX; ++j)
++			adev->nve.inst[i].fw_log.subsys[j].hdr = NULL;
++	}
++
++	if (adev->nve.inst[i].post_load_mem.vcpu_bo) {
++		amdgpu_bo_free_kernel(&adev->nve.inst[i].post_load_mem.vcpu_bo,
++				      &adev->nve.inst[i].post_load_mem.gpu_addr,
++				      &adev->nve.inst[i].post_load_mem.cpu_addr);
++	}
++
++	if (i == 0) {
++		amdgpu_ucode_release(&adev->nve.fw);
++		adev->firmware.ucode[AMDGPU_UCODE_ID_NVE].fw = NULL;
++	}
++
++	return 0;
++}
++
++#if defined(CONFIG_DEBUG_FS)
++/* fw_log.lock is also taken on the job path: no allocation or user access here. */
++static ssize_t amdgpu_nve_fwlog_fetch(struct amdgpu_nve_inst *inst,
++				      enum nve_subsystem_type type,
++				      char *dst, size_t len,
++				      uint32_t *next, uint32_t *gen)
++{
++	struct amdgpu_nve_fw_log_subsys *sub = &inst->fw_log.subsys[type];
++	struct amdgpu_nve_fw_log *ctl;
++	__le16 *counts;
++	void __iomem *msg_buf;
++	unsigned int read_idx, write_idx;
++	uint32_t depth, entry_size, count_off, data_off;
++	size_t total = 0, max_total;
++
++	guard(mutex)(&inst->fw_log.lock);
++
++	ctl = sub->hdr;
++	if (!ctl)
++		return -ENODEV;
++
++	/* Page is shared with FW; snapshot and validate before use. */
++	depth      = le32_to_cpu(READ_ONCE(ctl->depth));
++	entry_size = le32_to_cpu(READ_ONCE(ctl->entry_size));
++	count_off  = inst->offsets.subsys_log[type].count_buf_off_from_log_ctrl;
++	data_off   = inst->offsets.subsys_log[type].data_buf_off_from_log_ctrl;
++
++	if (!is_power_of_2(depth) || !is_power_of_2(entry_size))
++		return -EIO;
++
++	if (depth > AMDGPU_NVE_FW_LOG_DEPTH ||
++	    entry_size > AMDGPU_NVE_FW_LOG_ENTRY_SIZE)
++		return -EIO;
++
++	max_total = min_t(size_t, len, (size_t)depth * entry_size);
++
++	counts  = (__le16 *)((char *)ctl + count_off);
++	msg_buf = (void __force __iomem *)((char *)ctl + data_off);
++
++	write_idx = le32_to_cpu(READ_ONCE(ctl->wptr));
++	/* Pair with FW writes to slot data + counts before it advances wptr. */
++	dma_rmb();
++
++	read_idx = sub->rptr;
++	if (read_idx >= depth || write_idx >= depth)
++		return -EIO;
++	if (read_idx == write_idx)
++		return 0;
++
++	while (read_idx != write_idx) {
++		unsigned int n = le16_to_cpu(READ_ONCE(counts[read_idx]));
++
++		if (n > entry_size)
++			n = entry_size;
++		if (total + n > max_total)
++			break;
++		memcpy_fromio(dst + total, msg_buf + (size_t)entry_size * read_idx, n);
++		total += n;
++		read_idx = (read_idx + 1) & (depth - 1);
++	}
++
++	/* The next entry does not fit: do not report EOF. */
++	if (!total && read_idx != write_idx)
++		return -EINVAL;
++
++	if (!total)
++		sub->rptr = read_idx;
++
++	*next = read_idx;
++	*gen = sub->gen;
++	return total;
++}
++
++static ssize_t amdgpu_debugfs_nve_fwlog_read(struct file *f, char __user *buf,
++					     size_t size, loff_t *pos)
++{
++	struct amdgpu_nve_fwlog_file *fwlog_file;
++	struct amdgpu_nve_fw_log_subsys *sub;
++	struct amdgpu_nve_inst *inst;
++	uint32_t next, gen;
++	ssize_t total;
++	int idx, r;
++
++	fwlog_file = file_inode(f)->i_private;
++	if (!fwlog_file || !fwlog_file->inst ||
++	    fwlog_file->type >= NVE_SUB_SYSTEM__MAX)
++		return -ENODEV;
++
++	if (!size)
++		return 0;
++
++	inst = fwlog_file->inst;
++	sub  = &inst->fw_log.subsys[fwlog_file->type];
++	if (!sub->bounce)
++		return -ENODEV;
++
++	PM_RUNTIME_ACQUIRE_IF_ENABLED_AUTOSUSPEND(inst->adev->dev, pm);
++	r = PM_RUNTIME_ACQUIRE_ERR(&pm);
++	if (r)
++		return r;
++
++	guard(mutex)(&sub->read_lock);
++
++	if (!drm_dev_enter(adev_to_drm(inst->adev), &idx))
++		return -ENODEV;
++	/* A GPU reset holds it for write: no fetch runs during one. */
++	r = down_read_killable(&inst->adev->reset_domain->sem);
++	if (r) {
++		drm_dev_exit(idx);
++		return r;
++	}
++	total = amdgpu_nve_fwlog_fetch(inst, fwlog_file->type, sub->bounce,
++				       min_t(size_t, size, AMDGPU_NVE_FW_LOG_SIZE),
++				       &next, &gen);
++	up_read(&inst->adev->reset_domain->sem);
++	drm_dev_exit(idx);
++	if (total <= 0)
++		return total;
++
++	if (copy_to_user(buf, sub->bounce, total))
++		return -EFAULT;
++
++	/* The log may restart while fw_log.lock is dropped. */
++	scoped_guard(mutex, &inst->fw_log.lock) {
++		if (sub->gen == gen)
++			sub->rptr = next;
++	}
++
++	*pos += total;
++	return total;
++}
++
++static const struct file_operations amdgpu_debugfs_nve_fwlog_fops = {
++	.owner  = THIS_MODULE,
++	.read   = amdgpu_debugfs_nve_fwlog_read,
++	.llseek = default_llseek,
++};
++#endif
++
++void amdgpu_debugfs_nve_fwlog_init(struct amdgpu_device *adev, int i,
++				   struct amdgpu_nve_inst *nve)
++{
++#if defined(CONFIG_DEBUG_FS)
++	struct amdgpu_nve_fwlog_file *fwlog_file;
++	struct drm_minor *minor = adev_to_drm(adev)->primary;
++	struct dentry *root = minor->debugfs_root;
++	char name[32];
++
++	fwlog_file = &nve->fwlog_file[0];
++
++	for (int j = 0; j < NVE_SUB_SYSTEM__MAX; j++) {
++		if (!(amdgpu_nvefw_log & (1 << j)))
++			continue;
++
++		if (!nve->fw_log.subsys[j].hdr)
++			continue;
++
++		(fwlog_file + j)->type = j;
++		(fwlog_file + j)->inst = nve;
++		switch (j) {
++		case NVE_SUB_SYSTEM__DSS:
++			snprintf(name, sizeof(name), "amdgpu_nve_fwlog_dss_%d", i);
++			break;
++		case NVE_SUB_SYSTEM__ESS:
++			snprintf(name, sizeof(name), "amdgpu_nve_fwlog_ess_%d", i);
++			break;
++		case NVE_SUB_SYSTEM__VPP:
++			snprintf(name, sizeof(name), "amdgpu_nve_fwlog_vpp_%d", i);
++			break;
++		case NVE_SUB_SYSTEM__SSS:
++			snprintf(name, sizeof(name), "amdgpu_nve_fwlog_sss_%d", i);
++			break;
++		default:
++			return;
++		}
++		debugfs_create_file_size(name, S_IFREG | 0444, root, fwlog_file + j,
++					 &amdgpu_debugfs_nve_fwlog_fops,
++					 AMDGPU_NVE_FW_LOG_SIZE);
++	}
++#endif
++}
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_nve.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_nve.h
 new file mode 100644
-index 000000000000..6b3f38b60a35
+index 000000000000..5aff403e7769
 --- /dev/null
-+++ b/drivers/gpu/drm/amd/include/ivsrcid/nve/irqsrcs_nve_0_5.h
-@@ -0,0 +1,30 @@
-+/* SPDX-License-Identifier: MIT */
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_nve.h
+@@ -0,0 +1,337 @@
 +/*
 + * Copyright 2026 Advanced Micro Devices, Inc.
 + * All Rights Reserved.
@@ -663,26 +1372,465 @@ index 000000000000..6b3f38b60a35
 + * OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
 + * ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
 + * OTHER DEALINGS IN THE SOFTWARE.
++ *
 + */
++#ifndef __AMDGPU_NVE_H__
++#define __AMDGPU_NVE_H__
 +
-+#ifndef __IRQSRCS_NVE_0_5_H__
-+#define __IRQSRCS_NVE_0_5_H__
++#include <linux/atomic.h>
++#include <linux/mutex.h>
++#include <linux/types.h>
++#include <linux/workqueue.h>
 +
-+#define NVE_0_5__SRCID__TRAP				114
++#include "amd_shared.h"
++#include "amdgpu_irq.h"
++#include "amdgpu_ring.h"
 +
-+#endif /* __IRQSRCS_NVE_0_5_H__ */
-diff --git a/drivers/gpu/drm/amd/include/soc15_hw_ip.h b/drivers/gpu/drm/amd/include/soc15_hw_ip.h
-index 60f588dd0130..d376aaca8e1b 100644
---- a/drivers/gpu/drm/amd/include/soc15_hw_ip.h
-+++ b/drivers/gpu/drm/amd/include/soc15_hw_ip.h
-@@ -86,6 +86,7 @@
- #define SDMA3_HWID                                        69
- #define PCIE_HWID                                         70
- #define PCS_HWID                                          80
-+#define NVE_HWID                                          85
- #define DDCL_HWID                                         89
- #define SST_HWID                                          90
- #define LSDMA_HWID                                        91
++struct amdgpu_bo;
++struct amdgpu_device;
++struct firmware;
++
++#define AMDGPU_MAX_NVE_INSTANCES	1
++
++#define NVE_SUPPORTS_TS			0
++
++#define AMDGPU_NVE_GATE_DELAY		msecs_to_jiffies(1000)
++#define AMDGPU_NVE_IB_TEST_POLL		msecs_to_jiffies(100)
++
++/* Firmware image layout. */
++#define AMDGPU_NVE_ALIGNMENT_SIZE	256
++#define AMDGPU_NVE_ALIGN(x)		ALIGN((x), AMDGPU_NVE_ALIGNMENT_SIZE)
++
++/* Firmware log buffer layout. */
++#define AMDGPU_NVE_FW_LOG_DEPTH		512
++#define AMDGPU_NVE_FW_LOG_ENTRY_SIZE	128
++#define AMDGPU_NVE_FW_LOG_SIZE		(AMDGPU_NVE_FW_LOG_DEPTH * AMDGPU_NVE_FW_LOG_ENTRY_SIZE)
++
++/* Codec context buffer sizes. */
++#define AMDGPU_NVE_DEC_CONTEXT_BUF_SIZE	(128 * 1024)
++#define AMDGPU_NVE_ENC_CONTEXT_BUF_SIZE	(128 * 1024)
++
++enum nve_sched_cmd_type {
++	NVE_SCHED_CMD__HW_INIT	= 0,
++	NVE_SCHED_CMD__ENABLE_LOG,
++	NVE_SCHED_CMD__DISABLE_LOG,
++	NVE_SCHED_CMD__ADD_QUEUE,
++	NVE_SCHED_CMD__REMOVE_QUEUE,
++	NVE_SCHED_CMD__CHANGE_QUEUE_PRIORITY,
++	NVE_SCHED_CMD__RESET_ENGINE,
++};
++
++enum nve_sched_status {
++	NVE_SCHED_STATUS__READY			= 1,
++	NVE_SCHED_STATUS__ILLEGAL_CMD		= 2,
++	NVE_SCHED_STATUS__VERSION_MISMATCH	= 4,
++	NVE_SCHED_STATUS__EXECUTION_FAILED	= 8,
++};
++
++enum nve_subsystem_type {
++	NVE_SUB_SYSTEM__DSS	= 0,
++	NVE_SUB_SYSTEM__ESS,
++	NVE_SUB_SYSTEM__VPP,
++	NVE_SUB_SYSTEM__SSS,	/* scheduler sub-system */
++	NVE_SUB_SYSTEM__MAX,
++};
++
++enum nve_reset_target {
++	NVE_RESET_TARGET__ESS_ENC	= NVE_SUB_SYSTEM__ESS,
++	NVE_RESET_TARGET__DSS_DEC	= 0x10,
++	NVE_RESET_TARGET__DSS_JPEG	= 0x11,
++	NVE_RESET_TARGET__VPP_VIDEO	= 0x12,
++	NVE_RESET_TARGET__VPP_ML	= 0x13,
++	NVE_RESET_TARGET__NONE		= 0xff,
++};
++
++enum nve_queue_type {
++	NVE_QUEUE_TYPE__DEC		= 0,
++	NVE_QUEUE_TYPE__JPEG		= 1,
++	NVE_QUEUE_TYPE__ENC		= 2,
++	NVE_QUEUE_TYPE__VPP_VIDEO	= 3,
++	NVE_QUEUE_TYPE__VPP_ML		= 4,
++	NVE_QUEUE_TYPE__AES_0		= 5,
++	NVE_QUEUE_TYPE__AES_1		= 6,
++	NVE_QUEUE_TYPE__MAX		= 7,
++};
++
++struct nve_queue_info {
++	const char		*name;
++	enum nve_subsystem_type	subsys;
++	uint32_t		slices;
++	enum amdgpu_ring_type	ring_type;
++	uint32_t		ih_type;
++	enum nve_reset_target	reset_target;
++};
++
++extern const struct nve_queue_info amdgpu_nve_queue_info[NVE_QUEUE_TYPE__MAX];
++
++static inline enum nve_subsystem_type
++nve_queue_to_subsystem(enum nve_queue_type qtype)
++{
++	if (qtype >= NVE_QUEUE_TYPE__MAX)
++		return NVE_SUB_SYSTEM__MAX;
++
++	return amdgpu_nve_queue_info[qtype].subsys;
++}
++
++static inline uint32_t nve_queue_to_slices(enum nve_queue_type qtype)
++{
++	if (qtype >= NVE_QUEUE_TYPE__MAX)
++		return AMD_NVE_SLICE_ALL;
++
++	return amdgpu_nve_queue_info[qtype].slices;
++}
++
++static inline uint32_t nve_subsys_queues(enum nve_subsystem_type subsys, uint32_t queues)
++{
++	uint32_t subset = 0;
++
++	for (int q = 0; q < NVE_QUEUE_TYPE__MAX; q++) {
++		if ((queues & BIT(q)) && nve_queue_to_subsystem(q) == subsys)
++			subset |= BIT(q);
++	}
++
++	return subset;
++}
++
++static inline uint32_t nve_queues_to_slices(uint32_t queues)
++{
++	uint32_t slices = 0;
++
++	for (int q = 0; q < NVE_QUEUE_TYPE__MAX; q++) {
++		if (queues & BIT(q))
++			slices |= nve_queue_to_slices(q);
++	}
++
++	return slices;
++}
++
++enum nve_fw_log_level {
++	NVE_FW_LOG_LEVEL__DEBUG	= 1,
++	NVE_FW_LOG_LEVEL__INFO	= 2,
++	NVE_FW_LOG_LEVEL__WARN	= 3,
++	NVE_FW_LOG_LEVEL__ERROR	= 4,
++};
++
++struct amdgpu_nve_mem {
++	struct amdgpu_bo	*vcpu_bo;
++	void			*cpu_addr;
++	uint64_t		gpu_addr;
++};
++
++struct amdgpu_nve_reg {
++	uint32_t	data0;
++	uint32_t	data1;
++	uint32_t	cmd;
++};
++
++struct amdgpu_nve_subsys_fw {
++	uint32_t	fw_version;	/* sub-system FW version */
++};
++
++struct amdgpu_nve_subsys_log_offsets {
++	uint32_t	log_buf_off;
++	uint32_t	count_buf_off_from_log_ctrl;
++	uint32_t	data_buf_off_from_log_ctrl;
++};
++
++struct amdgpu_nve_offsets {
++	uint32_t				cmd_ring_buf_off;
++	uint32_t				cmd_fence_buf_off;
++	uint32_t				ring_ctx_buf_off[NVE_QUEUE_TYPE__MAX];
++	struct amdgpu_nve_subsys_log_offsets	subsys_log[NVE_SUB_SYSTEM__MAX];
++};
++
++struct amdgpu_nve_fw_log {
++	__le32		wptr;
++	__le32		depth;
++	__le32		entry_size;
++	__le32		count_buf_off_from_log_ctrl;
++	__le32		data_buf_off_from_log_ctrl;
++	__le32		count_buf_addr;
++	__le32		data_buf_addr;
++	__le32		log_level;
++};
++
++struct amdgpu_nve_fw_log_subsys {
++	struct amdgpu_nve_fw_log	*hdr;
++	uint64_t			ctl_gpu_addr;
++	uint32_t			rptr;
++	uint32_t			gen;	/* log restarts */
++	void				*bounce;
++	struct mutex			read_lock;	/* readers, bounce */
++};
++
++struct amdgpu_nve_fw_log_ctl {
++	struct mutex			lock;	/* log area */
++	struct amdgpu_nve_fw_log_subsys	subsys[NVE_SUB_SYSTEM__MAX];
++};
++
++struct amdgpu_nve_fwlog_file {
++	enum nve_subsystem_type	type;
++	struct amdgpu_nve_inst	*inst;
++};
++
++struct amdgpu_nve_sched_cmd_layout {
++	uint32_t	queue_size;
++	uint32_t	cmd_entry_size;
++	uint32_t	ring_ctx_size;
++};
++
++struct amdgpu_nve_ring_ctx_buf {
++	uint64_t	gpu_addr;
++	void		*cpu_addr;
++};
++
++struct amdgpu_nve_cmd_ring {
++	uint32_t	wptr;
++	uint64_t	buf_gpu_addr;
++	void		*buf_cpu_addr;
++	uint64_t	fence_gpu_addr;
++	void		*fence_cpu_addr;
++	uint64_t	fence_seq;
++	struct amdgpu_nve_ring_ctx_buf	ring_ctx[NVE_QUEUE_TYPE__MAX];
++};
++
++struct amdgpu_nve_inst {
++	struct amdgpu_device			*adev;
++	int					inst;
++	enum amd_powergating_state		cur_state;
++	uint32_t				subsys_up;	/* reset_mutex */
++	uint32_t				queues_up;	/* writes: reset_mutex */
++	uint32_t				num_rings;
++	atomic_t				sched_score;
++	atomic_t				submit_cnt[NVE_QUEUE_TYPE__MAX];
++	unsigned long				last_used[NVE_QUEUE_TYPE__MAX];
++	bool					ib_seen;	/* reset_mutex */
++
++	struct mutex				reset_mutex;
++	struct mutex				doorbell_lock;
++	bool					gated;		/* next job powers on */
++	struct delayed_work			idle_work;
++
++	struct amdgpu_ring			ring[NVE_QUEUE_TYPE__MAX];
++
++	struct amdgpu_nve_mem			context;
++	struct amdgpu_nve_mem			post_load_mem;
++	struct amdgpu_nve_offsets		offsets;
++	struct amdgpu_nve_sched_cmd_layout	cmd_layout;
++	struct amdgpu_nve_cmd_ring		cmd_ring_ctrl;
++
++	uint64_t				rb_frame_start_wptr[NVE_QUEUE_TYPE__MAX];
++	struct amdgpu_nve_fw_log_ctl		fw_log;
++	struct amdgpu_nve_fwlog_file		fwlog_file[NVE_SUB_SYSTEM__MAX];
++
++	struct amdgpu_nve_reg			internal;
++
++	int					(*set_pg_state)(struct amdgpu_nve_inst *vinst,
++								enum amd_powergating_state state,
++								uint32_t queues);
++	int					(*reset_queue)(struct amdgpu_nve_inst *vinst,
++							       enum nve_queue_type q,
++							       struct amdgpu_fence *timedout_fence);
++	int					(*reset)(struct amdgpu_nve_inst *vinst,
++							 struct amdgpu_fence *timedout_fence);
++};
++
++struct amdgpu_nve_pg {
++	struct mutex		lock;
++	uint32_t		slices;
++};
++
++struct amdgpu_nve {
++	uint8_t					num_inst;
++	uint32_t				supported_reset;
++
++	struct amdgpu_nve_inst			inst[AMDGPU_MAX_NVE_INSTANCES];
++
++	const struct firmware			*fw;
++	uint32_t				fw_version;
++	struct amdgpu_nve_subsys_fw		subsys[NVE_SUB_SYSTEM__MAX];
++
++	struct amdgpu_nve_pg			pg;
++	int					(*set_power)(struct amdgpu_device *adev,
++							     uint32_t slices, bool on);
++
++	struct amdgpu_irq_src			irq;		/* type = instance */
++	/* 0 if @entry is for an active ring */
++	int					(*ih_decode)(struct amdgpu_device *adev,
++							     struct amdgpu_iv_entry *entry,
++							     int *inst, enum nve_queue_type *qtype);
++};
++
++int amdgpu_nve_early_init(struct amdgpu_device *adev, int i);
++int amdgpu_nve_sw_init(struct amdgpu_device *adev, int i);
++int amdgpu_nve_sw_fini(struct amdgpu_device *adev, int i);
++int amdgpu_nve_suspend(struct amdgpu_device *adev, int i);
++int amdgpu_nve_resume(struct amdgpu_device *adev, int i);
++void amdgpu_nve_ring_begin_use(struct amdgpu_ring *ring);
++void amdgpu_nve_ring_end_use(struct amdgpu_ring *ring);
++int amdgpu_nve_ring_reset(struct amdgpu_ring *ring, unsigned int vmid,
++			  struct amdgpu_fence *timedout_fence);
++void amdgpu_nve_cancel_idle_work(struct amdgpu_nve_inst *vinst);
++
++enum nve_queue_type amdgpu_nve_ih_to_queue_type(uint32_t ih_type);
++int amdgpu_nve_irq_init(struct amdgpu_device *adev, const unsigned int *clients,
++			int num_clients, unsigned int src_id);
++
++void amdgpu_nve_pg_init(struct amdgpu_device *adev);
++void amdgpu_nve_pg_fini(struct amdgpu_device *adev);
++int amdgpu_nve_pg_power_switch_on(struct amdgpu_nve_inst *vinst, uint32_t slices);
++int amdgpu_nve_pg_power_switch_off(struct amdgpu_nve_inst *vinst, uint32_t slices);
++
++void amdgpu_nve_setup_ucode(struct amdgpu_device *adev, int i);
++const char *amdgpu_nve_get_subsys_name(enum nve_subsystem_type type);
++
++void amdgpu_debugfs_nve_fwlog_init(struct amdgpu_device *adev, int i,
++				   struct amdgpu_nve_inst *vinst);
++
++#endif /* __AMDGPU_NVE_H__ */
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_psp.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_psp.c
+index a243757061eb..d5f896cf9ca2 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_psp.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_psp.c
+@@ -3872,6 +3872,12 @@ int amdgpu_psp_get_fw_type(struct amdgpu_firmware_info *ucode,
+ 	case AMDGPU_UCODE_ID_MP5:
+ 		*type = GFX_FW_TYPE_MP5;
+ 		break;
++	case AMDGPU_UCODE_ID_NVE:
++		*type = GFX_FW_TYPE_NVE_UCODE;
++		break;
++	case AMDGPU_UCODE_ID_NVE_POST_LOAD:
++		*type = GFX_FW_TYPE_NVE_POST_LOAD;
++		break;
+ 	case AMDGPU_UCODE_ID_MAXIMUM:
+ 	default:
+ 		return -EINVAL;
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h
+index e29eb3f65d4c..9005369ff87c 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h
+@@ -79,6 +79,13 @@ enum amdgpu_ring_type {
+ 	AMDGPU_RING_TYPE_VCN_ENC	= AMDGPU_HW_IP_VCN_ENC,
+ 	AMDGPU_RING_TYPE_VCN_JPEG	= AMDGPU_HW_IP_VCN_JPEG,
+ 	AMDGPU_RING_TYPE_VPE		= AMDGPU_HW_IP_VPE,
++	AMDGPU_RING_TYPE_NVE_DEC	= AMDGPU_HW_IP_NVE_DEC,
++	AMDGPU_RING_TYPE_NVE_JPEG	= AMDGPU_HW_IP_NVE_JPEG,
++	AMDGPU_RING_TYPE_NVE_ENC	= AMDGPU_HW_IP_NVE_ENC,
++	AMDGPU_RING_TYPE_NVE_VPP	= AMDGPU_HW_IP_NVE_VPP,
++	AMDGPU_RING_TYPE_NVE_AES_0	= AMDGPU_HW_IP_NVE_AES_0,
++	AMDGPU_RING_TYPE_NVE_AES_1	= AMDGPU_HW_IP_NVE_AES_1,
++	AMDGPU_RING_TYPE_NVE_VPP_ML	= AMDGPU_HW_IP_NVE_VPP_ML,
+ 	AMDGPU_RING_TYPE_KIQ,
+ 	AMDGPU_RING_TYPE_MES,
+ 	AMDGPU_RING_TYPE_UMSCH_MM,
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.c
+index 64bafb0698c5..066e748e5b0e 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.c
+@@ -765,6 +765,10 @@ const char *amdgpu_ucode_name(enum AMDGPU_UCODE_ID ucode_id)
+ 		return "ISP";
+ 	case AMDGPU_UCODE_ID_MP5:
+ 		return "MP5";
++	case AMDGPU_UCODE_ID_NVE:
++		return "NVE";
++	case AMDGPU_UCODE_ID_NVE_POST_LOAD:
++		return "NVE_POST_LOAD";
+ 	default:
+ 		return "UNKNOWN UCODE";
+ 	}
+@@ -1521,6 +1525,9 @@ void amdgpu_ucode_ip_version_decode(struct amdgpu_device *adev, int block_type,
+ 	case UVD_HWIP:
+ 		ip_name = "vcn";
+ 		break;
++	case NVE_HWIP:
++		ip_name = "nve";
++		break;
+ 	case VPE_HWIP:
+ 		ip_name = "vpe";
+ 		break;
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.h
+index 93bde036985d..fe01cb21d276 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ucode.h
+@@ -445,6 +445,23 @@ struct imu_firmware_header_v1_0 {
+     uint32_t imu_dram_ucode_offset_bytes;
+ };
+ 
++/* NVE per-subsystem firmware descriptor */
++struct nve_fw_bin_desc {
++	uint32_t fw_version;
++	uint32_t offset_bytes;
++	uint32_t size_bytes;
++};
++
++/* version_major=1, version_minor=0 */
++struct nve_firmware_header_v1_0 {
++	struct common_firmware_header header;
++	uint32_t ucode_feature_version;
++	struct nve_fw_bin_desc sss;
++	struct nve_fw_bin_desc dss;
++	struct nve_fw_bin_desc ess;
++	struct nve_fw_bin_desc vpp;
++};
++
+ /* header is fixed size */
+ union amdgpu_firmware_header {
+ 	struct common_firmware_header common;
+@@ -476,6 +493,7 @@ union amdgpu_firmware_header {
+ 	struct dmcu_firmware_header_v1_0 dmcu;
+ 	struct dmcub_firmware_header_v1_0 dmcub;
+ 	struct imu_firmware_header_v1_0 imu;
++	struct nve_firmware_header_v1_0 nve;
+ 	uint8_t raw[0x100];
+ };
+ 
+@@ -564,6 +582,8 @@ enum AMDGPU_UCODE_ID {
+ 	AMDGPU_UCODE_ID_P2S_TABLE,
+ 	AMDGPU_UCODE_ID_JPEG_RAM,
+ 	AMDGPU_UCODE_ID_ISP,
++	AMDGPU_UCODE_ID_NVE,
++	AMDGPU_UCODE_ID_NVE_POST_LOAD,
+ 	AMDGPU_UCODE_ID_MAXIMUM,
+ };
+ 
+diff --git a/drivers/gpu/drm/amd/amdgpu/psp_v15_0_3.c b/drivers/gpu/drm/amd/amdgpu/psp_v15_0_3.c
+index 7a0e92d972bf..afa830a30b66 100644
+--- a/drivers/gpu/drm/amd/amdgpu/psp_v15_0_3.c
++++ b/drivers/gpu/drm/amd/amdgpu/psp_v15_0_3.c
+@@ -830,6 +830,12 @@ static int psp_v15_0_3_get_fw_type(struct amdgpu_firmware_info *ucode,
+ 	case AMDGPU_UCODE_ID_MP5:
+ 		*type = GFX_FW_TYPE_MP5;
+ 		break;
++	case AMDGPU_UCODE_ID_NVE:
++		*type = GFX_FW_TYPE_NVE_UCODE;
++		break;
++	case AMDGPU_UCODE_ID_NVE_POST_LOAD:
++		*type = GFX_FW_TYPE_NVE_POST_LOAD;
++		break;
+ 	case AMDGPU_UCODE_ID_MAXIMUM:
+ 	default:
+ 		return -EINVAL;
+diff --git a/include/uapi/drm/amdgpu_drm.h b/include/uapi/drm/amdgpu_drm.h
+index 1504c82a78b0..dd48a47a747f 100644
+--- a/include/uapi/drm/amdgpu_drm.h
++++ b/include/uapi/drm/amdgpu_drm.h
+@@ -972,7 +972,15 @@ struct drm_amdgpu_gem_va {
+ #define AMDGPU_HW_IP_VCN_ENC      7
+ #define AMDGPU_HW_IP_VCN_JPEG     8
+ #define AMDGPU_HW_IP_VPE          9
+-#define AMDGPU_HW_IP_NUM          10
++#define AMDGPU_HW_IP_NVE          10
++#define AMDGPU_HW_IP_NVE_DEC      AMDGPU_HW_IP_NVE
++#define AMDGPU_HW_IP_NVE_JPEG     11
++#define AMDGPU_HW_IP_NVE_ENC      12
++#define AMDGPU_HW_IP_NVE_VPP      13
++#define AMDGPU_HW_IP_NVE_AES_0    14
++#define AMDGPU_HW_IP_NVE_AES_1    15
++#define AMDGPU_HW_IP_NVE_VPP_ML   16
++#define AMDGPU_HW_IP_NUM          17
+ 
+ #define AMDGPU_HW_IP_INSTANCE_MAX_COUNT 1
+ 
 -- 
 2.55.0.193.g27ea71069a
 
