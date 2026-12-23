@@ -2,43 +2,49 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA3BB606A31A
-	for <amd-gfx@archiver.kernel.org>; Wed, 23 Dec 2026 11:06:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2F26606A33C
+	for <amd-gfx@archiver.kernel.org>; Wed, 23 Dec 2026 12:01:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LDGUmRv0
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=XTVSmQJF
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 515F810F0DE;
-	Wed, 23 Dec 2026 11:06:10 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3B83B10F188
- for <amd-gfx@lists.freedesktop.org>; Wed, 23 Dec 2026 11:06:04 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 843DF60E1F;
- Wed, 23 Dec 2026 11:06:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 263F51F000D9;
- Wed, 23 Dec 2026 11:06:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798023963;
- bh=065yUXaUHqa0vBiqSRyhoJzW0SGvM3uZ8HaPOYYhrik=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=LDGUmRv0ycvcoFeSN65hO/qBTHOr3H12WPa3KxMU6qwoIwWP/LTBAJmwWfBHtgZ+k
- BLf0+YIcqbtmQky6wldQsfJRWnkKSa95aOOiEjerP+Notm0PV1IJuCR7YGqYu6/SvG
- R6L7iBnpiYUnixgiS4/xwoeyPdpWeuHG9Fzv0e+rdB67Q8znsWBS4SxTSZ5w5QoG6+
- XGEvvr1Ap7k45RGgDy5BOG4ZAfYBw5j691sRK+PmTHCKJK8v/thSSjpKdZNqSHzXI5
- vkx6cL3c6e64h+nZmSUcoH/FiL2sz8dG6YHtOC7oz7/ouwqwb4qLTCztNBArjTChSM
- YlZKE/apNwGpw==
-Message-ID: <sashiko-outbox-285950@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 2/2] drm/amd/display: Simplify debugfs token parsing
-To: "Tvrtko Ursulin" <tvrtko.ursulin@igalia.com>, amd-gfx@lists.freedesktop.org
+	by gabe.freedesktop.org (Postfix) with ESMTP id 73FF610E84D;
+	Wed, 23 Dec 2026 12:01:07 +0000 (UTC)
+Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6833510E84D
+ for <amd-gfx@lists.freedesktop.org>; Wed, 23 Dec 2026 12:01:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com; 
+ s=20170329;
+ h=Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:
+ Date:Subject:Cc:To:From:From:Reply-To;
+ bh=3sJjbnOoGfjqVhSVQK4XWj+wTehf4V9UNH3h/rSO2l8=; t=1798027261; x=2113387261; 
+ b=XTVSmQJFhdlXS7J8HRNratbXOvrE7Cy1eXMAXxPF+kGTP5u05aeVOtyvqYJfYEssOR31/R7c/rA
+ Tyom5+tvN0OpgMfTqslo59HJkhUBYqMRANaLp8K2/KHi9LxflRRVeXSepobtjioUg9j+891twjw70
+ Kc5XvNIcBmrWgue1uGOqZtk+0o/yjDZWif62KIBANH37CtTMKlIWG50Wr08RIr+Vvmv0X0WWV1ANA
+ LvDoIXKWoCHMfEMcd61fed0hUcto0MepB4Fu/jxiFlnNy3ZBbjpNnlxzUJ3R7WYISzh+9sZBtR4Z7
+ 01aW0CuwC0PHYSTGzUrVUJ8OksNO3un1uvmg==;
+Received: from [81.79.79.1] (helo=localhost)
+ by fanzine2.igalia.com with esmtpsa 
+ (Cipher TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
+ (envelope-from <tvrtko.ursulin@igalia.com>)
+ id 1xgL1f-00000009TAC-2Kes; Wed, 23 Dec 2026 13:00:59 +0100
+From: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+To: amd-gfx@lists.freedesktop.org
+Cc: kernel-dev@igalia.com, Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
+ Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
+ =?UTF-8?q?Timur=20Krist=C3=B3f?= <timur.kristof@gmail.com>,
+ Alex Hung <alex.hung@amd.com>, Ray Wu <ray.wu@amd.com>,
+ Tom Chung <chiahsuan.chung@amd.com>, Ivan Lipski <ivan.lipski@amd.com>,
+ Dan Wheeler <daniel.wheeler@amd.com>
+Subject: [PATCH v7 2/2] drm/amd/display: Simplify debugfs token parsing
+Date: Wed, 23 Dec 2026 12:00:57 +0000
+Message-ID: <20261223120057.33495-1-tvrtko.ursulin@igalia.com>
+X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261223105606.31553-3-tvrtko.ursulin@igalia.com>
-References: <20261223105606.31553-1-tvrtko.ursulin@igalia.com>
- <20261223105606.31553-3-tvrtko.ursulin@igalia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+References: <20261223105606.31553-3-tvrtko.ursulin@igalia.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 11:06:02 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -48,181 +54,910 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,HK_RANDOM_FROM,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] drm/amd/display: parse_params() return check breaks eight
-  debugfs writes
-- [Medium] drm/amd/display: DP settings debugfs writes return count
-  instead of -EINVAL
-- [Low] drm/amd/display: uninitialized param[1] read in edp_ilr_write()
-- [Low] drm/amd/display: uncapped userspace size in parse_params()
-  memdup_user_nul()
---
+The current token parsing is complicated, conflicting with itself, broken,
+and also results in a lot of duplicated code throughout.
 
-commit 0a392f6d732fa8cb484c198eb3009573e514898a
-Author: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+Lets simplify it by replacing the two pass (count arguments + parse them)
+with a single strsep driven pass. The current two passes disagree on the
+set of separators and this makes it consistent.
 
-drm/amd/display: Simplify debugfs token parsing
+Then we also pull all of the repeated boiler plate into the helper -
+buffer allocation, copying, checking pre- and post-conditions. This
+removes a lot of the error handling from all the callers.
 
-This patch replaces parse_write_buffer_into_params() with a single-pass
-strsep()-based parse_params() helper that handles user buffer duplication
-and token parsing, and converts the AMDGPU display debugfs write handlers
-to use it.
+And another bug fixed, lucikly mostly harmless, where copy_from_user was
+always copying a hardcoded length regardless of what the userspace had
+actually written. Assuming the userspace memory was backed it would copy
+neighbouring garbage into the string to be passed, or -EFAULT in theory
+but probably none of the exercised callers to date constructed their
+buffers in a way that can hit the latter.
 
-> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_debugfs.c b/=
-drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_debugfs.c
-> index 3d6ff0944ac17..77ddfd033a224 100644
-> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_debugfs.c
-> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_debugfs.c
-> @@ -67,76 +67,48 @@ static const char *const mst_progress_status[] =3D {
+There are some behavioural differences though to call out:
 
-[ ... ]
+ * Before tabs were counted as separators but never split on. Now they
+   become full separators.
 
-> +static int parse_params(const char __user *ubuf, size_t size,
-> +			long *param, unsigned int max_params)
->  {
-> -	char *wr_buf_ptr =3D NULL;
-> -	uint32_t wr_buf_count =3D 0;
-> -	int r;
-> -	char *sub_str =3D NULL;
-> -	const char delimiter[3] =3D {' ', '\n', '\0'};
-> -	uint8_t param_index =3D 0;
-> +	char *buf, *tmp, *token;
-> +	unsigned int i;
-> +	int ret;
-> =20
-> -	*param_nums =3D 0;
-> +	if (size =3D=3D 0)
-> +		return -EINVAL;
-> =20
-> -	wr_buf_ptr =3D wr_buf;
-> +	buf =3D memdup_user_nul(ubuf, size);
-> +	if (IS_ERR(buf))
-> +		return PTR_ERR(buf);
+ * Previously argument counting stopped on a newline but parsing was
+   considering them as separators. Now they are always considered
+   separators.
 
-[Severity: Low]
-Should parse_params() cap size before passing it to memdup_user_nul()?
+ * kstrotol failures used to be logged but assumed zero argument. Now the
+   code errors out.
 
-Before this change each caller capped its buffer to 40-100 bytes.  Without
-an upper bound, a large write to any of these debugfs files triggers a
-multi-megabyte contiguous GFP_USER allocation in memdup_user_nul() and
-linear strsep() scanning over whitespace-padded input, even though callers
-parse at most 11 hex longs.
+ * dp_dsc_passthrough_set had no error handling and writes with no
+   parameters but not otherwise invalid would silently result in a
+   successful disable of dsc_force_disable_passthrough. Now the debugfs
+   write would fail.
 
-[ ... ]
+Signed-off-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+Cc: Harry Wentland <harry.wentland@amd.com>
+Cc: Leo Li <sunpeng.li@amd.com>
+Cc: Timur Kristóf <timur.kristof@gmail.com>
+Cc: Alex Hung <alex.hung@amd.com>
+Cc: Ray Wu <ray.wu@amd.com>
+Cc: Tom Chung <chiahsuan.chung@amd.com>
+Cc: Ivan Lipski <ivan.lipski@amd.com>
+Cc: Dan Wheeler <daniel.wheeler@amd.com>
+---
+v2:
+ * Fixed buffer leak.
+ * Improved commit text.
 
-> @@ -232,36 +204,18 @@ static ssize_t dp_link_settings_write(struct file *=
-f, const char __user *buf,
->  				 size_t size, loff_t *pos)
->  {
+v3:
+ * Undo some over-eager initialization removals. (Alex)
 
-[ ... ]
+v4:
+ * Fix checkpatch errors.
 
-> +	r =3D parse_params(buf, size, param, ARRAY_SIZE(param));
-> +	if (r !=3D ARRAY_SIZE(param))
-> +		return r;
+v5:
+ *  Rebased for e3b643d7864d ("drm/amd/display: Simplify hdmi_automation debugfs with debugfs_create_bool").
 
-[Severity: Medium]
-Does this return a positive parameter count to VFS when fewer than
-ARRAY_SIZE(param) tokens are written?
+v6:
+ * Rebased for 0e785287a26d ("drm/amd/display: Validate link rate set index in edp_ilr_write").
 
-When userspace writes a single token, parse_params() returns 1, so this
-callback returns 1 instead of -EINVAL.  VFS treats that positive return as
-bytes written, reporting silent success on a 1-byte write or a bogus short
-write on longer input without updating or clearing preferred link settings.
+v7:
+ * Fix bugs introduced in v6 rebase.
+---
+This was a somewhat annoying rebase after recent patches which touched
+this file. Lets see how it goes.
+---
+ .../amd/display/amdgpu_dm/amdgpu_dm_debugfs.c | 524 +++++-------------
+ 1 file changed, 129 insertions(+), 395 deletions(-)
 
-dp_mst_link_setting() and dp_phy_settings_write() have the same check and
-should likewise return r < 0 ? r : -EINVAL.
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_debugfs.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_debugfs.c
+index 3d6ff0944ac1..b9f1a6413b2c 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_debugfs.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_debugfs.c
+@@ -67,76 +67,48 @@ static const char *const mst_progress_status[] = {
+ 	"clear_allocated_payload",
+ };
+ 
+-/* parse_write_buffer_into_params - Helper function to parse debugfs write buffer into an array
++/* parse_params - Helper function to parse debugfs write buffer into an array
+  *
+- * Function takes in attributes passed to debugfs write entry
+- * and writes into param array.
+- * The user passes max_param_num to identify maximum number of
+- * parameters that could be parsed.
++ * Function takes in attributes passed to debugfs write entry and writes into
++ * param array.
+  *
++ * The user passes max_param_num to identify maximum number of parameters that
++ * could be parsed.
++ *
++ * Returns number of found parameters on success or a negative error code.
+  */
+-static int parse_write_buffer_into_params(char *wr_buf, uint32_t wr_buf_size,
+-					  long *param, int max_param_num,
+-					  uint8_t *param_nums)
++static int parse_params(const char __user *ubuf, size_t size,
++			long *param, unsigned int max_params)
+ {
+-	char *wr_buf_ptr = NULL;
+-	uint32_t wr_buf_count = 0;
+-	int r;
+-	char *sub_str = NULL;
+-	const char delimiter[3] = {' ', '\n', '\0'};
+-	uint8_t param_index = 0;
++	char *buf, *tmp, *token;
++	unsigned int i;
++	int ret;
+ 
+-	*param_nums = 0;
++	if (size == 0 || size > PAGE_SIZE)
++		return -EINVAL;
+ 
+-	wr_buf_ptr = wr_buf;
++	buf = memdup_user_nul(ubuf, size);
++	if (IS_ERR(buf))
++		return PTR_ERR(buf);
+ 
+-	/* check number of parameters. isspace could not differ space and\n */
+-	while ((wr_buf_count < wr_buf_size) && (*wr_buf_ptr != 0xa)) {
+-		/* skip space*/
+-		while ((wr_buf_count < wr_buf_size) && isspace(*wr_buf_ptr)) {
+-			wr_buf_ptr++;
+-			wr_buf_count++;
+-			}
++	i = 0;
++	tmp = buf;
++	ret = -EINVAL; /* At least one parameter must be there. */
++	while ((token = strsep(&tmp, " \t\r\n")) != NULL) {
++		if (!*token)
++			continue;
+ 
+-		if (wr_buf_count == wr_buf_size)
++		if (i == max_params)
+ 			break;
+ 
+-		/* skip non-space*/
+-		while ((wr_buf_count < wr_buf_size) && (!isspace(*wr_buf_ptr))) {
+-			wr_buf_ptr++;
+-			wr_buf_count++;
+-		}
+-
+-		(*param_nums)++;
+-
+-		if (wr_buf_count == wr_buf_size)
++		ret = kstrtol(token, 16, &param[i++]);
++		if (ret)
+ 			break;
+ 	}
+ 
+-	if (*param_nums > max_param_num)
+-		*param_nums = max_param_num;
+-
+-	wr_buf_ptr = wr_buf; /* reset buf pointer */
+-	wr_buf_count = 0; /* number of char already checked */
+-
+-	while ((wr_buf_count < wr_buf_size) && isspace(*wr_buf_ptr)) {
+-		wr_buf_ptr++;
+-		wr_buf_count++;
+-	}
+-
+-	while (param_index < *param_nums) {
+-		/* after strsep, wr_buf_ptr will be moved to after space */
+-		sub_str = strsep(&wr_buf_ptr, delimiter);
+-
+-		r = kstrtol(sub_str, 16, &(param[param_index]));
+-
+-		if (r)
+-			DRM_DEBUG_DRIVER("string to int convert error code: %d\n", r);
+-
+-		param_index++;
+-	}
++	kfree(buf);
+ 
+-	return 0;
++	return ret ? ret : i;
+ }
+ 
+ /* function description
+@@ -232,36 +204,18 @@ static ssize_t dp_link_settings_write(struct file *f, const char __user *buf,
+ 				 size_t size, loff_t *pos)
+ {
+ 	struct amdgpu_dm_connector *connector = file_inode(f)->i_private;
+-	struct dc_link *link = connector->dc_link;
+ 	struct amdgpu_device *adev = drm_to_adev(connector->base.dev);
+-	struct dc *dc = (struct dc *)link->dc;
+ 	struct dc_link_settings prefer_link_settings = {0};
+-	const uint32_t wr_buf_size = 40;
++	struct dc_link *link = connector->dc_link;
++	struct dc *dc = (struct dc *)link->dc;
++	bool valid_input = true;
+ 	/* 0: lane_count; 1: link_rate */
+-	int max_param_num = 2;
+-	uint8_t param_nums = 0;
+ 	long param[2];
+-	char *wr_buf;
+-	bool valid_input = true;
++	int r;
+ 
+-	if (size == 0)
+-		return -EINVAL;
+-
+-	wr_buf = memdup_user_nul(buf, wr_buf_size);
+-	if (IS_ERR(wr_buf))
+-		return PTR_ERR(wr_buf);
+-
+-	if (parse_write_buffer_into_params(wr_buf, wr_buf_size,
+-					   param, max_param_num, &param_nums)) {
+-		kfree(wr_buf);
+-		return -EINVAL;
+-	}
+-
+-	if (param_nums <= 0) {
+-		kfree(wr_buf);
+-		DRM_DEBUG_DRIVER("user data not be read\n");
+-		return -EINVAL;
+-	}
++	r = parse_params(buf, size, param, ARRAY_SIZE(param));
++	if (r != ARRAY_SIZE(param))
++		return r < 0 ? r : -EINVAL;
+ 
+ 	switch (param[0]) {
+ 	case LANE_COUNT_ONE:
+@@ -292,7 +246,6 @@ static ssize_t dp_link_settings_write(struct file *f, const char __user *buf,
+ 	}
+ 
+ 	if (!valid_input) {
+-		kfree(wr_buf);
+ 		DRM_DEBUG_DRIVER("Invalid Input value No HW will be programmed\n");
+ 		mutex_lock(&adev->dm.dc_lock);
+ 		dc_link_set_preferred_training_settings(dc, NULL, NULL, link, false);
+@@ -312,7 +265,6 @@ static ssize_t dp_link_settings_write(struct file *f, const char __user *buf,
+ 	dc_link_set_preferred_training_settings(dc, &prefer_link_settings, NULL, link, false);
+ 	mutex_unlock(&adev->dm.dc_lock);
+ 
+-	kfree(wr_buf);
+ 	return size;
+ }
+ 
+@@ -364,39 +316,21 @@ static ssize_t dp_mst_link_setting(struct file *f, const char __user *buf,
+ 				 size_t size, loff_t *pos)
+ {
+ 	struct amdgpu_dm_connector *aconnector = file_inode(f)->i_private;
+-	struct dc_link *link = aconnector->dc_link;
+ 	struct amdgpu_device *adev = drm_to_adev(aconnector->base.dev);
+-	struct dc *dc = (struct dc *)link->dc;
+ 	struct dc_link_settings prefer_link_settings = {0};
+-	const uint32_t wr_buf_size = 40;
++	struct dc_link *link = aconnector->dc_link;
++	struct dc *dc = (struct dc *)link->dc;
+ 	/* 0: lane_count; 1: link_rate */
+-	int max_param_num = 2;
+-	uint8_t param_nums = 0;
+-	long param[2];
+-	char *wr_buf;
+ 	bool valid_input = true;
++	long param[2];
++	int r;
+ 
+ 	if (!dp_mst_is_end_device(aconnector))
+ 		return -EINVAL;
+ 
+-	if (size == 0)
+-		return -EINVAL;
+-
+-	wr_buf = memdup_user_nul(buf, wr_buf_size);
+-	if (IS_ERR(wr_buf))
+-		return PTR_ERR(wr_buf);
+-
+-	if (parse_write_buffer_into_params(wr_buf, wr_buf_size,
+-					   param, max_param_num, &param_nums)) {
+-		kfree(wr_buf);
+-		return -EINVAL;
+-	}
+-
+-	if (param_nums <= 0) {
+-		kfree(wr_buf);
+-		DRM_DEBUG_DRIVER("user data not be read\n");
+-		return -EINVAL;
+-	}
++	r = parse_params(buf, size, param, ARRAY_SIZE(param));
++	if (r != ARRAY_SIZE(param))
++		return r < 0 ? r : -EINVAL;
+ 
+ 	switch (param[0]) {
+ 	case LANE_COUNT_ONE:
+@@ -424,7 +358,6 @@ static ssize_t dp_mst_link_setting(struct file *f, const char __user *buf,
+ 	}
+ 
+ 	if (!valid_input) {
+-		kfree(wr_buf);
+ 		DRM_DEBUG_DRIVER("Invalid Input value No HW will be programmed\n");
+ 		mutex_lock(&adev->dm.dc_lock);
+ 		dc_link_set_preferred_training_settings(dc, NULL, NULL, link, false);
+@@ -457,7 +390,6 @@ static ssize_t dp_mst_link_setting(struct file *f, const char __user *buf,
+ 	mutex_unlock(&aconnector->base.dev->mode_config.mutex);
+ 	drm_kms_helper_hotplug_event(aconnector->base.dev);
+ 
+-	kfree(wr_buf);
+ 	return size;
+ }
+ 
+@@ -567,41 +499,20 @@ static ssize_t dp_phy_settings_write(struct file *f, const char __user *buf,
+ 				 size_t size, loff_t *pos)
+ {
+ 	struct amdgpu_dm_connector *connector = file_inode(f)->i_private;
+-	struct dc_link *link = connector->dc_link;
+-	struct dc *dc = (struct dc *)link->dc;
+-	uint32_t wr_buf_size = 40;
+-	long param[3];
+-	bool use_prefer_link_setting;
+ 	struct link_training_settings link_lane_settings = {0};
+-	int max_param_num = 3;
+-	uint8_t param_nums = 0;
+-	char *wr_buf;
+-	int r = 0;
+-
+-
+-	if (size == 0)
+-		return -EINVAL;
+-
+-	wr_buf = memdup_user_nul(buf, wr_buf_size);
+-	if (IS_ERR(wr_buf))
+-		return PTR_ERR(wr_buf);
+-
+-	if (parse_write_buffer_into_params(wr_buf, wr_buf_size,
+-					   param, max_param_num, &param_nums)) {
+-		kfree(wr_buf);
+-		return -EINVAL;
+-	}
+-
+-	if (param_nums <= 0) {
+-		kfree(wr_buf);
+-		DRM_DEBUG_DRIVER("user data not be read\n");
+-		return -EINVAL;
+-	}
++	struct dc_link *link = connector->dc_link;
++	struct dc *dc = (struct dc *)link->dc;
++	bool use_prefer_link_setting;
++	long param[3];
++	int r;
++
++	r = parse_params(buf, size, param, ARRAY_SIZE(param));
++	if (r != ARRAY_SIZE(param))
++		return r < 0 ? r : -EINVAL;
+ 
+ 	if ((param[0] > VOLTAGE_SWING_MAX_LEVEL) ||
+ 			(param[1] > PRE_EMPHASIS_MAX_LEVEL) ||
+ 			(param[2] > POST_CURSOR2_MAX_LEVEL)) {
+-		kfree(wr_buf);
+ 		DRM_DEBUG_DRIVER("Invalid Input No HW will be programmed\n");
+ 		return size;
+ 	}
+@@ -642,7 +553,6 @@ static ssize_t dp_phy_settings_write(struct file *f, const char __user *buf,
+ 	/* program ASIC registers and DPCD registers */
+ 	dc_link_set_drive_settings(dc, &link_lane_settings, link);
+ 
+-	kfree(wr_buf);
+ 	return size;
+ }
+ 
+@@ -708,47 +618,27 @@ static ssize_t dp_phy_test_pattern_debugfs_write(struct file *f, const char __us
+ 				 size_t size, loff_t *pos)
+ {
+ 	struct amdgpu_dm_connector *connector = file_inode(f)->i_private;
+-	struct dc_link *link = connector->dc_link;
+-	uint32_t wr_buf_size = 100;
+-	long param[11] = {0x0};
+-	int max_param_num = 11;
++	struct dc_link_settings prefer_link_settings = {
++		LANE_COUNT_UNKNOWN, LINK_RATE_UNKNOWN, LINK_SPREAD_DISABLED
++	};
++	struct dc_link_settings cur_link_settings = {
++		LANE_COUNT_UNKNOWN, LINK_RATE_UNKNOWN, LINK_SPREAD_DISABLED
++	};
+ 	enum dp_test_pattern test_pattern = DP_TEST_PATTERN_UNSUPPORTED;
+-	bool disable_hpd = false;
++	struct dc_link *link = connector->dc_link;
+ 	bool supports_hpd = link->irq_source_hpd != DC_IRQ_SOURCE_INVALID;
+-	bool valid_test_pattern = false;
+-	uint8_t param_nums = 0;
+ 	/* init with default 80bit custom pattern */
+-	uint8_t custom_pattern[10] = {
+-			0x1f, 0x7c, 0xf0, 0xc1, 0x07,
+-			0x1f, 0x7c, 0xf0, 0xc1, 0x07
+-			};
+-	struct dc_link_settings prefer_link_settings = {LANE_COUNT_UNKNOWN,
+-			LINK_RATE_UNKNOWN, LINK_SPREAD_DISABLED};
+-	struct dc_link_settings cur_link_settings = {LANE_COUNT_UNKNOWN,
+-			LINK_RATE_UNKNOWN, LINK_SPREAD_DISABLED};
++	uint8_t custom_pattern[10] = { 0x1f, 0x7c, 0xf0, 0xc1, 0x07,
++				       0x1f, 0x7c, 0xf0, 0xc1, 0x07 };
+ 	struct link_training_settings link_training_settings = {0};
+-	char *wr_buf;
+-	int i;
+-
+-	if (size == 0)
+-		return -EINVAL;
+-
+-	wr_buf = memdup_user_nul(buf, wr_buf_size);
+-	if (IS_ERR(wr_buf))
+-		return PTR_ERR(wr_buf);
+-
+-	if (parse_write_buffer_into_params(wr_buf, wr_buf_size,
+-					   param, max_param_num, &param_nums)) {
+-		kfree(wr_buf);
+-		return -EINVAL;
+-	}
+-
+-	if (param_nums <= 0) {
+-		kfree(wr_buf);
+-		DRM_DEBUG_DRIVER("user data not be read\n");
+-		return -EINVAL;
+-	}
+-
++	bool valid_test_pattern = false;
++	bool disable_hpd = false;
++	long param[11] = {};
++	int i, r;
++
++	r = parse_params(buf, size, param, ARRAY_SIZE(param));
++	if (r < 0)
++		return r;
+ 
+ 	test_pattern = param[0];
+ 
+@@ -779,7 +669,6 @@ static ssize_t dp_phy_test_pattern_debugfs_write(struct file *f, const char __us
+ 	}
+ 
+ 	if (!valid_test_pattern) {
+-		kfree(wr_buf);
+ 		DRM_DEBUG_DRIVER("Invalid Test Pattern Parameters\n");
+ 		return size;
+ 	}
+@@ -846,8 +735,6 @@ static ssize_t dp_phy_test_pattern_debugfs_write(struct file *f, const char __us
+ 	if (valid_test_pattern && supports_hpd && disable_hpd)
+ 		dc_link_disable_hpd(link);
+ 
+-	kfree(wr_buf);
+-
+ 	return size;
+ }
+ 
+@@ -1158,29 +1045,15 @@ static ssize_t dp_dsc_passthrough_set(struct file *f, const char __user *buf,
+ 				 size_t size, loff_t *pos)
+ {
+ 	struct amdgpu_dm_connector *aconnector = file_inode(f)->i_private;
+-	uint32_t wr_buf_size = 42;
+-	int max_param_num = 1;
+ 	long param;
+-	uint8_t param_nums = 0;
+-	char *wr_buf;
++	int r;
+ 
+-	if (size == 0)
+-		return -EINVAL;
+-
+-	wr_buf = memdup_user_nul(buf, wr_buf_size);
+-	if (IS_ERR(wr_buf))
+-		return PTR_ERR(wr_buf);
+-
+-	if (parse_write_buffer_into_params(wr_buf, wr_buf_size,
+-					   &param, max_param_num,
+-					   &param_nums)) {
+-		kfree(wr_buf);
+-		return -EINVAL;
+-	}
++	r = parse_params(buf, size, &param, 1);
++	if (r < 0)
++		return r;
+ 
+ 	aconnector->dsc_settings.dsc_force_disable_passthrough = param;
+ 
+-	kfree(wr_buf);
+ 	return 0;
+ }
+ 
+@@ -1413,40 +1286,20 @@ static ssize_t trigger_hotplug(struct file *f, const char __user *buf,
+ 							size_t size, loff_t *pos)
+ {
+ 	struct amdgpu_dm_connector *aconnector = file_inode(f)->i_private;
+-	struct drm_connector *connector = &aconnector->base;
+-	struct dc_link *link = NULL;
+-	struct drm_device *dev = connector->dev;
+-	struct amdgpu_device *adev = drm_to_adev(dev);
+ 	enum dc_connection_type new_connection_type = dc_connection_none;
+-	uint32_t wr_buf_size = 42;
+-	int max_param_num = 1;
++	struct drm_connector *connector = &aconnector->base;
++	struct drm_device *dev = connector->dev;
++	struct amdgpu_device *adev = drm_to_adev(dev);
++	struct dc_link *link = NULL;
+ 	long param[1] = {0};
+-	uint8_t param_nums = 0;
+-	bool ret = false;
+-	char *wr_buf;
++	int r;
+ 
+ 	if (!aconnector->dc_link)
+ 		return -EINVAL;
+ 
+-	if (size == 0)
+-		return -EINVAL;
+-
+-	wr_buf = memdup_user_nul(buf, wr_buf_size);
+-	if (IS_ERR(wr_buf))
+-		return PTR_ERR(wr_buf);
+-
+-	if (parse_write_buffer_into_params(wr_buf, wr_buf_size,
+-					   param, max_param_num, &param_nums)) {
+-		kfree(wr_buf);
+-		return -EINVAL;
+-	}
+-
+-	kfree(wr_buf);
+-
+-	if (param_nums <= 0) {
+-		DRM_DEBUG_DRIVER("user data not be read\n");
+-		return -EINVAL;
+-	}
++	r = parse_params(buf, size, param, 1);
++	if (r < 0)
++		return r;
+ 
+ 	mutex_lock(&aconnector->hpd_lock);
+ 
+@@ -1457,6 +1310,7 @@ static ssize_t trigger_hotplug(struct file *f, const char __user *buf,
+ 	}
+ 
+ 	if (param[0] == 1) {
++		bool ret;
+ 
+ 		if (!dc_link_detect_connection_type(aconnector->dc_link, &new_connection_type) &&
+ 			new_connection_type != dc_connection_none)
+@@ -1595,34 +1449,15 @@ static ssize_t dp_dsc_clock_en_write(struct file *f, const char __user *buf,
+ 	struct amdgpu_dm_connector *aconnector = file_inode(f)->i_private;
+ 	struct drm_connector *connector = &aconnector->base;
+ 	struct drm_device *dev = connector->dev;
++	struct dm_crtc_state *dm_crtc_state;
+ 	struct drm_crtc *crtc = NULL;
+-	struct dm_crtc_state *dm_crtc_state = NULL;
+ 	struct pipe_ctx *pipe_ctx;
+-	int i;
+-	uint32_t wr_buf_size = 42;
+-	int max_param_num = 1;
+ 	long param[1] = {0};
+-	uint8_t param_nums = 0;
+-	char *wr_buf;
++	int i, r;
+ 
+-	if (size == 0)
+-		return -EINVAL;
+-
+-	wr_buf = memdup_user_nul(buf, wr_buf_size);
+-	if (IS_ERR(wr_buf))
+-		return PTR_ERR(wr_buf);
+-
+-	if (parse_write_buffer_into_params(wr_buf, wr_buf_size,
+-					   param, max_param_num, &param_nums)) {
+-		kfree(wr_buf);
+-		return -EINVAL;
+-	}
+-
+-	if (param_nums <= 0) {
+-		DRM_DEBUG_DRIVER("user data not be read\n");
+-		kfree(wr_buf);
+-		return -EINVAL;
+-	}
++	r = parse_params(buf, size, param, 1);
++	if (r < 0)
++		return r;
+ 
+ 	for (i = 0; i < MAX_PIPES; i++) {
+ 		pipe_ctx = &aconnector->dc_link->dc->current_state->res_ctx.pipe_ctx[i];
+@@ -1634,7 +1469,7 @@ static ssize_t dp_dsc_clock_en_write(struct file *f, const char __user *buf,
+ 	}
+ 
+ 	if (!pipe_ctx->stream)
+-		goto done;
++		return size;
+ 
+ 	// Get CRTC state
+ 	mutex_lock(&dev->mode_config.mutex);
+@@ -1670,8 +1505,6 @@ static ssize_t dp_dsc_clock_en_write(struct file *f, const char __user *buf,
+ 	drm_modeset_unlock(&dev->mode_config.connection_mutex);
+ 	mutex_unlock(&dev->mode_config.mutex);
+ 
+-done:
+-	kfree(wr_buf);
+ 	return size;
+ }
+ 
+@@ -1757,36 +1590,17 @@ static ssize_t dp_dsc_slice_width_write(struct file *f, const char __user *buf,
+ 				     size_t size, loff_t *pos)
+ {
+ 	struct amdgpu_dm_connector *aconnector = file_inode(f)->i_private;
+-	struct pipe_ctx *pipe_ctx;
+ 	struct drm_connector *connector = &aconnector->base;
+ 	struct drm_device *dev = connector->dev;
++	struct dm_crtc_state *dm_crtc_state;
+ 	struct drm_crtc *crtc = NULL;
+-	struct dm_crtc_state *dm_crtc_state = NULL;
+-	int i;
+-	uint32_t wr_buf_size = 42;
+-	int max_param_num = 1;
++	struct pipe_ctx *pipe_ctx;
+ 	long param[1] = {0};
+-	uint8_t param_nums = 0;
+-	char *wr_buf;
++	int i, r;
+ 
+-	if (size == 0)
+-		return -EINVAL;
+-
+-	wr_buf = memdup_user_nul(buf, wr_buf_size);
+-	if (IS_ERR(wr_buf))
+-		return PTR_ERR(wr_buf);
+-
+-	if (parse_write_buffer_into_params(wr_buf, wr_buf_size,
+-					   param, max_param_num, &param_nums)) {
+-		kfree(wr_buf);
+-		return -EINVAL;
+-	}
+-
+-	if (param_nums <= 0) {
+-		DRM_DEBUG_DRIVER("user data not be read\n");
+-		kfree(wr_buf);
+-		return -EINVAL;
+-	}
++	r = parse_params(buf, size, param, 1);
++	if (r < 0)
++		return r;
+ 
+ 	for (i = 0; i < MAX_PIPES; i++) {
+ 		pipe_ctx = &aconnector->dc_link->dc->current_state->res_ctx.pipe_ctx[i];
+@@ -1798,7 +1612,7 @@ static ssize_t dp_dsc_slice_width_write(struct file *f, const char __user *buf,
+ 	}
+ 
+ 	if (!pipe_ctx->stream)
+-		goto done;
++		return size;
+ 
+ 	// Safely get CRTC state
+ 	mutex_lock(&dev->mode_config.mutex);
+@@ -1834,8 +1648,6 @@ static ssize_t dp_dsc_slice_width_write(struct file *f, const char __user *buf,
+ 	drm_modeset_unlock(&dev->mode_config.connection_mutex);
+ 	mutex_unlock(&dev->mode_config.mutex);
+ 
+-done:
+-	kfree(wr_buf);
+ 	return size;
+ }
+ 
+@@ -1923,34 +1735,15 @@ static ssize_t dp_dsc_slice_height_write(struct file *f, const char __user *buf,
+ 	struct amdgpu_dm_connector *aconnector = file_inode(f)->i_private;
+ 	struct drm_connector *connector = &aconnector->base;
+ 	struct drm_device *dev = connector->dev;
++	struct dm_crtc_state *dm_crtc_state;
+ 	struct drm_crtc *crtc = NULL;
+-	struct dm_crtc_state *dm_crtc_state = NULL;
+ 	struct pipe_ctx *pipe_ctx;
+-	int i;
+-	uint32_t wr_buf_size = 42;
+-	int max_param_num = 1;
+-	uint8_t param_nums = 0;
+ 	long param[1] = {0};
+-	char *wr_buf;
++	int i, r;
+ 
+-	if (size == 0)
+-		return -EINVAL;
+-
+-	wr_buf = memdup_user_nul(buf, wr_buf_size);
+-	if (IS_ERR(wr_buf))
+-		return PTR_ERR(wr_buf);
+-
+-	if (parse_write_buffer_into_params(wr_buf, wr_buf_size,
+-					   param, max_param_num, &param_nums)) {
+-		kfree(wr_buf);
+-		return -EINVAL;
+-	}
+-
+-	if (param_nums <= 0) {
+-		DRM_DEBUG_DRIVER("user data not be read\n");
+-		kfree(wr_buf);
+-		return -EINVAL;
+-	}
++	r = parse_params(buf, size, param, 1);
++	if (r < 0)
++		return r;
+ 
+ 	for (i = 0; i < MAX_PIPES; i++) {
+ 		pipe_ctx = &aconnector->dc_link->dc->current_state->res_ctx.pipe_ctx[i];
+@@ -1962,7 +1755,7 @@ static ssize_t dp_dsc_slice_height_write(struct file *f, const char __user *buf,
+ 	}
+ 
+ 	if (!pipe_ctx->stream)
+-		goto done;
++		return size;
+ 
+ 	// Get CRTC state
+ 	mutex_lock(&dev->mode_config.mutex);
+@@ -1998,8 +1791,6 @@ static ssize_t dp_dsc_slice_height_write(struct file *f, const char __user *buf,
+ 	drm_modeset_unlock(&dev->mode_config.connection_mutex);
+ 	mutex_unlock(&dev->mode_config.mutex);
+ 
+-done:
+-	kfree(wr_buf);
+ 	return size;
+ }
+ 
+@@ -2080,34 +1871,15 @@ static ssize_t dp_dsc_bits_per_pixel_write(struct file *f, const char __user *bu
+ 	struct amdgpu_dm_connector *aconnector = file_inode(f)->i_private;
+ 	struct drm_connector *connector = &aconnector->base;
+ 	struct drm_device *dev = connector->dev;
++	struct dm_crtc_state *dm_crtc_state;
+ 	struct drm_crtc *crtc = NULL;
+-	struct dm_crtc_state *dm_crtc_state = NULL;
+ 	struct pipe_ctx *pipe_ctx;
+-	int i;
+-	uint32_t wr_buf_size = 42;
+-	int max_param_num = 1;
+-	uint8_t param_nums = 0;
+ 	long param[1] = {0};
+-	char *wr_buf;
++	int i, r;
+ 
+-	if (size == 0)
+-		return -EINVAL;
+-
+-	wr_buf = memdup_user_nul(buf, wr_buf_size);
+-	if (IS_ERR(wr_buf))
+-		return PTR_ERR(wr_buf);
+-
+-	if (parse_write_buffer_into_params(wr_buf, wr_buf_size,
+-					   param, max_param_num, &param_nums)) {
+-		kfree(wr_buf);
+-		return -EINVAL;
+-	}
+-
+-	if (param_nums <= 0) {
+-		DRM_DEBUG_DRIVER("user data not be read\n");
+-		kfree(wr_buf);
+-		return -EINVAL;
+-	}
++	r = parse_params(buf, size, param, 1);
++	if (r < 0)
++		return r;
+ 
+ 	for (i = 0; i < MAX_PIPES; i++) {
+ 		pipe_ctx = &aconnector->dc_link->dc->current_state->res_ctx.pipe_ctx[i];
+@@ -2119,7 +1891,7 @@ static ssize_t dp_dsc_bits_per_pixel_write(struct file *f, const char __user *bu
+ 	}
+ 
+ 	if (!pipe_ctx->stream)
+-		goto done;
++		return size;
+ 
+ 	// Get CRTC state
+ 	mutex_lock(&dev->mode_config.mutex);
+@@ -2150,8 +1922,6 @@ static ssize_t dp_dsc_bits_per_pixel_write(struct file *f, const char __user *bu
+ 	drm_modeset_unlock(&dev->mode_config.connection_mutex);
+ 	mutex_unlock(&dev->mode_config.mutex);
+ 
+-done:
+-	kfree(wr_buf);
+ 	return size;
+ }
+ 
+@@ -2431,36 +2201,17 @@ static ssize_t dp_max_bpc_write(struct file *f, const char __user *buf,
+ {
+ 	struct amdgpu_dm_connector *aconnector = file_inode(f)->i_private;
+ 	struct drm_connector *connector = &aconnector->base;
+-	struct dm_connector_state *state;
+ 	struct drm_device *dev = connector->dev;
+-	uint32_t wr_buf_size = 42;
+-	int max_param_num = 1;
++	struct dm_connector_state *state;
+ 	long param[1] = {0};
+-	uint8_t param_nums = 0;
+-	char *wr_buf;
++	int r;
+ 
+-	if (size == 0)
+-		return -EINVAL;
+-
+-	wr_buf = memdup_user_nul(buf, wr_buf_size);
+-	if (IS_ERR(wr_buf))
+-		return PTR_ERR(wr_buf);
+-
+-	if (parse_write_buffer_into_params(wr_buf, wr_buf_size,
+-					   param, max_param_num, &param_nums)) {
+-		kfree(wr_buf);
+-		return -EINVAL;
+-	}
+-
+-	if (param_nums <= 0) {
+-		DRM_DEBUG_DRIVER("user data not be read\n");
+-		kfree(wr_buf);
+-		return -EINVAL;
+-	}
++	r = parse_params(buf, size, param, 1);
++	if (r < 0)
++		return r;
+ 
+ 	if (param[0] < 6 || param[0] > 16) {
+ 		DRM_DEBUG_DRIVER("bad max_bpc value\n");
+-		kfree(wr_buf);
+ 		return -EINVAL;
+ 	}
+ 
+@@ -2476,7 +2227,6 @@ static ssize_t dp_max_bpc_write(struct file *f, const char __user *buf,
+ 	drm_modeset_unlock(&dev->mode_config.connection_mutex);
+ 	mutex_unlock(&dev->mode_config.mutex);
+ 
+-	kfree(wr_buf);
+ 	return size;
+ }
+ 
+@@ -3618,40 +3368,23 @@ static ssize_t edp_ilr_write(struct file *f, const char __user *buf,
+ 				 size_t size, loff_t *pos)
+ {
+ 	struct amdgpu_dm_connector *connector = file_inode(f)->i_private;
+-	struct dc_link *link = connector->dc_link;
+ 	struct amdgpu_device *adev = drm_to_adev(connector->base.dev);
+-	struct dc *dc = (struct dc *)link->dc;
+ 	struct dc_link_settings prefer_link_settings;
+-	const uint32_t wr_buf_size = 40;
+-	/* 0: lane_count; 1: link_rate */
+-	int max_param_num = 2;
+-	uint8_t param_nums = 0;
+-	long param[2] = {0};
+-	long rate_idx;
+-	bool valid_input = true;
+-	uint8_t supported_link_rates[16] = {0};
+-	uint32_t entry = 0;
++	struct dc_link *link = connector->dc_link;
++	struct dc *dc = (struct dc *)link->dc;
++	uint8_t supported_link_rates[16] = {};
+ 	uint32_t link_rate_in_khz = 0;
++	/* 0: lane_count; 1: link_rate */
++	bool valid_input = true;
+ 	uint8_t dpcd_rev = 0;
+-	char *wr_buf;
+-
+-	if (size == 0)
+-		return -EINVAL;
+-
+-	wr_buf = memdup_user_nul(buf, wr_buf_size);
+-	if (IS_ERR(wr_buf))
+-		return PTR_ERR(wr_buf);
+-
+-	if (parse_write_buffer_into_params(wr_buf, wr_buf_size,
+-					   param, max_param_num, &param_nums)) {
+-		kfree(wr_buf);
+-		return -EINVAL;
+-	}
+-
+-	if (param_nums <= 0) {
+-		kfree(wr_buf);
+-		return -EINVAL;
+-	}
++	uint32_t entry = 0;
++	long param[2] = {0};
++	long rate_idx;
++	int r;
++
++	r = parse_params(buf, size, param, 2);
++	if (r < 0)
++		return r;
+ 
+ 	switch (param[0]) {
+ 	case LANE_COUNT_ONE:
+@@ -3664,9 +3397,11 @@ static ssize_t edp_ilr_write(struct file *f, const char __user *buf,
+ 	}
+ 
+ 	rate_idx = param[1];
+-	if (!valid_input || param_nums < 2 || rate_idx < 0 ||
+-	    rate_idx >= link->dpcd_caps.edp_supported_link_rates_count) {
+-		kfree(wr_buf);
++	if (r < 2 || rate_idx < 0 ||
++	    rate_idx >= link->dpcd_caps.edp_supported_link_rates_count)
++		valid_input = false;
++
++	if (!valid_input) {
+ 		DRM_DEBUG_DRIVER("Invalid Input value. No HW will be programmed\n");
+ 		prefer_link_settings.use_link_rate_set = false;
+ 		mutex_lock(&adev->dm.dc_lock);
+@@ -3703,7 +3438,6 @@ static ssize_t edp_ilr_write(struct file *f, const char __user *buf,
+ 						NULL, link, false);
+ 	mutex_unlock(&adev->dm.dc_lock);
+ 
+-	kfree(wr_buf);
+ 	return size;
+ }
+ 
+-- 
+2.56.1
 
-[ ... ]
-
-> @@ -1158,29 +1045,15 @@ static ssize_t dp_dsc_passthrough_set(struct file=
- *f, const char __user *buf,
->  				 size_t size, loff_t *pos)
->  {
-
-[ ... ]
-
-> +	r =3D parse_params(buf, size, &param, 1);
-> +	if (r)
-> +		return r;
-> =20
->  	aconnector->dsc_settings.dsc_force_disable_passthrough =3D param;
-> =20
-> -	kfree(wr_buf);
->  	return 0;
->  }
-
-[Severity: Medium]
-Should this check be r < 0 instead of r?
-
-parse_params() returns a negative errno on error or the positive parameter
-count (at least 1) on success, never 0.  Because r is always non-zero,
-every valid write returns early with 1 without updating driver or hardware
-state, and VFS treats that 1 as a 1-byte write (retrying any trailing
-newline and failing with -EINVAL).
-
-The same if (r) return r; check makes the body unreachable in seven other
-handlers: trigger_hotplug(), dp_dsc_clock_en_write(),
-dp_dsc_slice_width_write(), dp_dsc_slice_height_write(),
-dp_dsc_bits_per_pixel_write(), dp_max_bpc_write(), and edp_ilr_write().
-
-[ ... ]
-
-> @@ -3618,40 +3368,23 @@ static ssize_t edp_ilr_write(struct file *f, cons=
-t char __user *buf,
->  				 size_t size, loff_t *pos)
->  {
-
-[ ... ]
-
-> +	long param[2];
-> +	long rate_idx;
-> +	int r;
-> =20
-> -	if (param_nums <=3D 0) {
-> -		kfree(wr_buf);
-> -		return -EINVAL;
-> -	}
-> +	r =3D parse_params(buf, size, param, 2);
-> +	if (r)
-> +		return r;
-> =20
->  	switch (param[0]) {
->  	case LANE_COUNT_ONE:
-> @@ -3664,9 +3397,11 @@ static ssize_t edp_ilr_write(struct file *f, const=
- char __user *buf,
->  	}
-> =20
->  	rate_idx =3D param[1];
-> -	if (!valid_input || param_nums < 2 || rate_idx < 0 ||
-> -	    rate_idx >=3D link->dpcd_caps.edp_supported_link_rates_count) {
-> -		kfree(wr_buf);
-> +	if (r < 2 || rate_idx < 0 ||
-> +	    rate_idx >=3D link->dpcd_caps.edp_supported_link_rates_count)
-> +		valid_input =3D false;
-
-[Severity: Low]
-Can rate_idx =3D param[1] read uninitialized stack memory when only one tok=
-en
-is written?
-
-Removing the =3D {0} initializer leaves param[1] uninitialized if
-parse_params() parses a single token (once the if (r) check above is fixed
-to r < 0).  Although the r < 2 check short-circuits before rate_idx is
-used, reading param[1] beforehand is undefined behavior and can trip
-sanitizers or -Wmaybe-uninitialized; either keep param zero-initialized or
-read param[1] only after verifying r >=3D 2.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223105606.3155=
-3-1-tvrtko.ursulin@igalia.com?part=3D2
