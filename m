@@ -2,43 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B415D606A33C
-	for <amd-gfx@archiver.kernel.org>; Wed, 23 Dec 2026 08:52:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96045606A31A
+	for <amd-gfx@archiver.kernel.org>; Wed, 23 Dec 2026 08:52:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=i0JtoFpE
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=N3pRkBGD
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4CEBB10EF25;
-	Wed, 23 Dec 2026 08:52:00 +0000 (UTC)
-Received: from SA9PR02CU001.outbound.protection.outlook.com
- (mail-southcentralusazon11013000.outbound.protection.outlook.com
- [40.93.196.0])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 20DAC10EF25
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2F81510F11B;
+	Wed, 23 Dec 2026 08:52:01 +0000 (UTC)
+Received: from MW6PR02CU001.outbound.protection.outlook.com
+ (mail-westus2azon11012022.outbound.protection.outlook.com [52.101.48.22])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id DA4DA10F11B
  for <amd-gfx@lists.freedesktop.org>; Wed, 23 Dec 2026 08:51:54 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=UrztUhahWeLmiN6asYH4cpgdbzqsXHoGh8Dj+4XY3mup33NICp7wElgJgQlbB8LMaM9bszpSiuf+a/uZ5x4VBBJ30ax5wmb8Q23lsf4/4bQkROFJiYqJCBhPTa548cXwOACH0Ctnzf2i5nU1cq5SN5DSw3hpr2N0zJnkPvh6L8WhLcxljeaQpFhJHm6OVOq6kln4JxcRafx4IBgxiweEc5DHJS3NyWVVTE5CXEcLHQkxkFUwJ/H6UsT3+RCF941av6OxSKVkml0C+Hl/A+9hgxJyYlgFfx00RaTd8bpBQk8dPIcSmq9DB2qZ2kDdWGAgB59k1EG9HdMZ9ZZdsImraA==
+ b=Sh/EYi5X23EbQmxKOcIZiYqa7oCXzuegH9QeCTwZ8RLpIA0FJz2Njt6Lx0qYTEwP66DhjEmbwvGo/APU8WLODhkWRNfb/oRxXvrv+PgY67donlAlwJ+2QVk1GQpRZf5WJ1Iv8UgPsPZa+R1Xlx23wrCpsYAZHBlooOqGmlOMG9mT0F4EWPFqBaMiEJIgyX7pAugC+fehNXZvk0XwsmijRf9rJlPJlIgbQ232LMX9E36YOohmL1delOlfVBMUCDubNWMTLPtS9wvbfvnyCTUDf6jqqo71nIlNq6N+G2PzalhJUtJtAb9aK0jNMwFB1DY3gzkdBHjKKnVM6sBVSv5uqg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=2AoX9qKSLGA6mdgccPlpX53lW9xqS5VpeYGJsCW82e8=;
- b=iSUFnucasapnX0Wdsdzo5V91iA+joB8WtfqlmYOy5SYVx8Y0z0HlCpatKQnO0+kSUD/WoXyVEaIUcCDl5FX6kYQIfZ2VmLBa4o5d6lt460Jih7nZkzZrWixCsa4v9HEiooLDnJR9y1YdhqsfAuqA5Qyw6vBbylv+hoyzO+17ee99co391NpnjSIYyNssFg+kgQc0FiNki5cvvJemqj/uzNhvKgF22xXxT5aL/aiUgSKUv8YmEV0RkD2fWA2ac54w6RElWhvCESVUvBTZeMq1UVr2PFmt1sl3BvSR9p++K0+V+tZ6Fpmvwoa9Y57BNXgX39k/MZkbHbsvKaKG1YpDDQ==
+ bh=gVPORb6W6FQ2RdnS7EYBVGUmfztgiC3BG8anecosOXw=;
+ b=idFHl+bpC+OXRNF23XRXBynFJxu+/Yt6P0lcnVuOd4tCSQWAreD5gV1NG88WMgcvc4mrg8PIqHSn08iHmDKXp0RJOoOJhQlbVvSaNv0KKXAe/kjsAJsp7LTkpk7Mv+WfOK82d5dT467qcVgqWxVcbnUBGy5eFi4a07E0fsrZ8/gC1Yi9nOpjcgZNZbjy3HXDb+NaSpS8Bh3rrJI0d97NoRxgNKcx1lpU0vqdTooUXQy63HLSgMk/8j2UuEziStbt3f/HKHN2yHy37oukTaFSvKuQY8IXBzTG45+89w96oqdtpk2yaSo/MaE+y9Y+JO7RHLjBBB6WSP9CmDRdwhZI6w==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=2AoX9qKSLGA6mdgccPlpX53lW9xqS5VpeYGJsCW82e8=;
- b=i0JtoFpEv2qSDVXP7XgXR2xcdphQlwjm/SzAMwmqivA+mT1sC5uNKH/prunI4hM6R65tPDD60tpaollgvQv2NEPZjtrZMGG+nX7HgyrJL6xR5LoVX4rtwA27AsdtiZQOBuL1LNatpbO2PN28D9hQULroYpdTZ/JomBTdxaz8KKk=
-Received: from DS7PR06CA0039.namprd06.prod.outlook.com (2603:10b6:8:54::7) by
- DM4PR12MB6012.namprd12.prod.outlook.com (2603:10b6:8:6c::5) with
+ bh=gVPORb6W6FQ2RdnS7EYBVGUmfztgiC3BG8anecosOXw=;
+ b=N3pRkBGDpqGw+/YL6qIkR0xVV50oXmG1gLtwNNvbtuhn1xXmYYN2jX+MterR/yguQ+rIPPXumSPemP84CAipfe7IaXcr7gInzZ06oZBfuND6/m6DHZRmYf8jSoLaWlOVNa6A1FK/KVSe/9GJt5gPqiqRkWKcy741INCA4U+kA9I=
+Received: from DSZP220CA0018.NAMP220.PROD.OUTLOOK.COM (2603:10b6:5:281::16) by
+ DM6PR12MB4090.namprd12.prod.outlook.com (2603:10b6:5:217::11) with
  Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.755.12; Wed, 23 Dec 2026 08:51:51 +0000
-Received: from DM3PEPF000265C0.namprd03.prod.outlook.com
- (2603:10b6:8:54:cafe::af) by DS7PR06CA0039.outlook.office365.com
- (2603:10b6:8:54::7) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.755.12 via Frontend Transport; Wed,
- 23 Dec 2026 08:51:51 +0000
+ 15.21.731.13; Wed, 23 Dec 2026 08:51:52 +0000
+Received: from DM3PEPF000265C6.namprd03.prod.outlook.com
+ (2603:10b6:5:281:cafe::6e) by DSZP220CA0018.outlook.office365.com
+ (2603:10b6:5:281::16) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.13 via Frontend Transport; Wed,
+ 23 Dec 2026 08:51:52 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com;
  dkim=none (message not signed)
@@ -47,21 +46,22 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
  client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
 Received: from satlexmb09.amd.com (165.204.84.17) by
- DM3PEPF000265C0.mail.protection.outlook.com (10.167.23.181) with Microsoft
+ DM3PEPF000265C6.mail.protection.outlook.com (10.167.23.187) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.13 via Frontend Transport; Wed, 23 Dec 2026 08:51:51 +0000
+ 15.21.755.12 via Frontend Transport; Wed, 23 Dec 2026 08:51:52 +0000
 Received: from prike-code-pc.amd.com (10.180.168.240) by satlexmb09.amd.com
  (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 23 Dec
- 2026 02:51:47 -0600
+ 2026 02:51:50 -0600
 From: Prike Liang <Prike.Liang@amd.com>
 To: <amd-gfx@lists.freedesktop.org>, <Alexander.Deucher@amd.com>,
  <Christian.Koenig@amd.com>, <Pierre-eric.Pelloux-prayer@amd.com>
 CC: <Sunil.Khatri@amd.com>, <Jesse.Zhang@amd.com>, Prike Liang
  <Prike.Liang@amd.com>
-Subject: [PATCH 3/4] drm/amdgpu: Expose user queue statistics through fdinfo
-Date: Wed, 23 Dec 2026 16:51:06 +0800
-Message-ID: <20261223085107.1784461-4-Prike.Liang@amd.com>
+Subject: [PATCH 4/4] Documentation/gpu: Document AMDGPU user queue fdinfo
+ statistics
+Date: Wed, 23 Dec 2026 16:51:07 +0800
+Message-ID: <20261223085107.1784461-5-Prike.Liang@amd.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261223085107.1784461-1-Prike.Liang@amd.com>
 References: <20261223085107.1784461-1-Prike.Liang@amd.com>
@@ -73,29 +73,29 @@ X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb09.amd.com
  (10.181.42.218)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DM3PEPF000265C0:EE_|DM4PR12MB6012:EE_
-X-MS-Office365-Filtering-Correlation-Id: 7dfb6761-1534-4b0d-1822-08df60d1fca6
+X-MS-TrafficTypeDiagnostic: DM3PEPF000265C6:EE_|DM6PR12MB4090:EE_
+X-MS-Office365-Filtering-Correlation-Id: 4d395b1e-86c9-4af1-ba2d-08df60d1fd4f
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|1800799024|23010399003|36860700016|82310400026|376014|18002099003|22082099003|6133799003|11063799006|56012099006|10067099003|261102123227099003|261009223027099003|261021121427099003;
-X-Microsoft-Antispam-Message-Info: QSwp3UTpZSUuoUCrUicJq500miaUvTveR2HFszTI39uzCU3dbJbAIt82Q7olN/tDUrCBwxI6S1FriilP+kLJOQ0c93mfV8YThPPrvTV4n+dKp2Bs+Ltanq+dk/o9HjB9P4m/s41t7N+e5zDYG9PPoWzCdKIbBzOxUmFQJFD6+11SbE1cvBB4h2ulRb0x5BuRphl90rsRL8amX6NcRjfQBIcCntdJRf00R7hfOiFIURIurU8pF9b5Yc0dwcklDQ+TwafvqWf3SMQ0OeMOJgXm+rlneU6CYTd7o0PpVxMmezIukfkB/t1pQoyaibPECU31Jxz6w3VhAWhA46VkzwcSso1pBbqZuJsY1csh2kkYGn1UzJuNmOoNqwGGxnDjER1eISnyFsTf62+iEgaEmzriDPUX7jC1lOzofhDc4ftAIpXougovAgt2drqFEX86EnExAd+NbWF1fYRjyFcrtah1w884i+DTJITOMQQeAvVEoh001sjz5m3Hyii36RRZ5zJYEzA3nsBnsqnhDF462VordFQ9FG4XQSoDuP+5mYFXbYuH8KZWXFF1B8enZQIkKb2RQNCn0cO074E+Oz6O/XH7oANi+7/PkkIGCVGYDuBNUp9vMy/sI8kInR3U4nnf1mAQ2Oe4mY/iVwm6pynD9WJB5r7hCk6j3Jg5Uy3aM5wznp8VR7PUfnleU6a+L6OTCvRo2sfN/p7992Vl/9nb1aqPgA==
+ ARA:13230040|23010399003|376014|1800799024|82310400026|36860700016|18002099003|22082099003|261028144727099003|261102123227099003|10067099003|261026121527099003|261022075727099003|261021121427099003|261009223027099003|261026140227099003|261022105027099003|11063799006|56012099006;
+X-Microsoft-Antispam-Message-Info: vqjtGXJ9GfsLYtnSAsonIhMclC1MDqmUsJ/hBJ+meX/PbVH6Lh8fNN9AwEU1oJ1cfT52VeYcA5KWwd4k808+9Lux2nfrN0vrP6URiGJMGUfY7CEu5mHikx8Q6K897KoBTFOef2Rmboz98JO1sRyKb+dMldh+ljV094U7fuR7JKg2Sui1P0G9TsIatdolH7VV1DynxFJyemszmz3jJ/5PeQsQiuMWasEoDdcKthkC/b0270bX8GDf9e1mIV7E4/W9xpb1h5yB2TNTLfgzo5Rdt4fXgq8EKEfsmSmAfreYjKpPm//OizTD96TkzldgZHj0hoBAcLkTEg0h9HqzM45cxPg3eEOoo0BEzDzAkzoxE3cnFuoMp9SzFeCf3zd6fNZF3+1Ume3sUHbZFM9UCmAXZijUQnGml0oHohZkhFIMEMVvMrs0LR3pAFp0gbDHzcEfqNj79mDcYV0jtL7MXnHSKCCYeec01MV580n5b2MqdURRqpMpk2ZKVDgzGuBH9+mFHTf5bhd7TEWsfQDnuWLQKuKV623ZNxYC4kxVxiFZ/pSFUcyPN7LLh2CIJAZG+u0D5hoIQetTOnmUeATQH7VPvH27hWIR3WQMkene6UOoRgFVNViCy1hpt/RgvvCmr79aCDH6+iV67/YmtcU5f8mqwN2o0MVJJw8nl9WlwodJeE60+dmrTT+sBkZluWd45HOkkSagCo80XBIGosmfyjgvvA==
 X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:satlexmb09.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(1800799024)(23010399003)(36860700016)(82310400026)(376014)(18002099003)(22082099003)(6133799003)(11063799006)(56012099006)(10067099003)(261102123227099003)(261009223027099003)(261021121427099003);
+ SFS:(13230040)(23010399003)(376014)(1800799024)(82310400026)(36860700016)(18002099003)(22082099003)(261028144727099003)(261102123227099003)(10067099003)(261026121527099003)(261022075727099003)(261021121427099003)(261009223027099003)(261026140227099003)(261022105027099003)(11063799006)(56012099006);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: M0256G9J8dqlS0GH6KTekh3DCvY0ttkDyc4i5jIIEcpCHrlpgFdmiD15CVK5roQMj938b9JA6arrjxA55Muavl0bSoni8dASeiEXUifisQ+yjtJVArgWLOmLvkspWF/bR+pnECx6A7MAPldhO2ycZFlREi87Dxxw93JBIPODpmqkCg9jK73eBawE4YGAh2apu8Snj3WEHj/GsvMY1sSFC3FKuKFPSxUBQaj7uQR4jYd6w8w74KoNaV1L7giY0YpbYkTZy5Ly6yKSAQs3ZFFqmCBT7PJRh/pb1jeQ8oE0kn13iY2okqWeyI5yMt3+C9+1Lb7F2mvviyXS7rhv41XCPeVCpHRl2Dax7d1yje0ttgKWwOD71T5dz1h4J+O6iLN4QmXmCvC2l83iBzC3AxyLCknpfgKkX/GdKFm1j5oNpbxMjodfIHR44SFCH14KzeYI
+X-MS-Exchange-AntiSpam-MessageData-0: GwA3I544srZ+CAwo89oG+l62u3rPXeuHnNEF0LKtmvRSwkPfckRBeru4wcWUysblYhTjTXGjwbQbMbq51B5BMdW6UKbQGhTBoFDE7hqO9Y3a3vjrpS5vvcH6oJBE3fxiWfAiyRvkGguZFwIg1J6SJAgwtKDdAMrpSzGWuuKpeZ2x+p3OjkxhCyCEEos7atR0hjmFC7eLQhYmcgyLuNDmbpVaFP1xuQABLgnTQUlb2dLbgscnjLLmvn+oo2uMzLX3EiZ9mkB72guUTzGGUsHq7tNTpNmq8Qk0XXnUGDgcvhoSafbAwD7dX5IqUWZZ2T+ILVWtfz5o5iH3E70g86dsD6Bptnyrep0fgkYf+muIXDbhKQwbXW18rLRNAwGjpugW1YPDWB2MT5usAWdlFl763VrM4yAQDmDHfinTrWCYHBx/rIxnXjYU+8/1ZUeoKvK2
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 23 Dec 2026 08:51:51.2316 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7dfb6761-1534-4b0d-1822-08df60d1fca6
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 23 Dec 2026 08:51:52.3360 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4d395b1e-86c9-4af1-ba2d-08df60d1fd4f
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
  Helo=[satlexmb09.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: DM3PEPF000265C0.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthSource: DM3PEPF000265C6.namprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR12MB6012
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM6PR12MB4090
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -113,58 +113,50 @@ X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Report queue counts by supported engine class and aggregate hung and
-invalid VA counts. This lets monitoring tools inspect existing clients
-without recording queue lifecycle events. Include zero counts so a
-reader can distinguish an unused engine from an unsupported one.
+Define the scope and lifetime of the per-engine counts and explain
+how the two health fields overlap with them.
 
 Signed-off-by: Prike Liang <Prike.Liang@amd.com>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_fdinfo.c | 24 ++++++++++++++++++++++
- 1 file changed, 24 insertions(+)
+ Documentation/gpu/drm-usage-stats.rst | 25 +++++++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_fdinfo.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_fdinfo.c
-index b349bb3676d5..05ae9ad02705 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_fdinfo.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_fdinfo.c
-@@ -55,6 +55,28 @@ static const char *amdgpu_ip_name[AMDGPU_HW_IP_NUM] = {
- 	[AMDGPU_HW_IP_VPE]	=	"vpe",
- };
+diff --git a/Documentation/gpu/drm-usage-stats.rst b/Documentation/gpu/drm-usage-stats.rst
+index 70b7cfcc194f..93af8180907a 100644
+--- a/Documentation/gpu/drm-usage-stats.rst
++++ b/Documentation/gpu/drm-usage-stats.rst
+@@ -202,6 +202,31 @@ One practical example of this could be the presence of unsignaled fences in a
+ GEM buffer reservation object. Therefore, the active category is a subset of the
+ resident category.
  
-+static void amdgpu_show_userq_fdinfo(struct drm_printer *p,
-+				     struct amdgpu_userq_mgr *mgr)
-+{
-+	struct amdgpu_userq_stats stats;
-+	u32 mask = amdgpu_userq_get_supported_ip_mask(mgr->adev);
-+	unsigned int i;
++AMDGPU user queues
++==================
 +
-+	mask &= BIT(AMDGPU_HW_IP_GFX) | BIT(AMDGPU_HW_IP_COMPUTE) |
-+		BIT(AMDGPU_HW_IP_DMA);
-+	if (!mask)
-+		return;
++AMDGPU reports the number of user mode queues owned by the DRM client.
++Each value is an unsigned decimal count. Supported fields include zero
++values. Devices without user queue support omit all of these fields.
 +
-+	amdgpu_userq_mgr_get_stats(mgr, &stats);
-+	for (i = 0; i < AMDGPU_HW_IP_NUM; i++)
-+		if (mask & BIT(i))
-+			drm_printf(p, "amd-userq-%s:\t%u\n", amdgpu_ip_name[i],
-+				   stats.queues[i]);
++* ``amd-userq-gfx`` counts graphics queues.
++* ``amd-userq-compute`` counts compute queues.
++* ``amd-userq-dma`` counts SDMA queues.
 +
-+	drm_printf(p, "amd-userq-hung:\t%u\n", stats.hung);
-+	drm_printf(p, "amd-userq-invalid-va:\t%u\n", stats.invalid_va);
-+}
++Only supported engine classes are listed. A queue counts from the time
++its ID is assigned until the ID is removed, including while the queue is
++unmapped or preempted. These counts do not measure GPU utilization.
 +
- void amdgpu_show_fdinfo(struct drm_printer *p, struct drm_file *file)
- {
- 	struct amdgpu_fpriv *fpriv = file->driver_priv;
-@@ -114,6 +136,8 @@ void amdgpu_show_fdinfo(struct drm_printer *p, struct drm_file *file)
- 		   (stats[TTM_PL_TT].drm.shared +
- 		    stats[TTM_PL_TT].drm.private) / 1024UL);
++Two additional fields count subsets of the queues above across all
++engine classes:
++
++* ``amd-userq-hung`` counts queues marked as hung.
++* ``amd-userq-invalid-va`` counts queues marked as having an invalid
++  GPU virtual address.
++
++The driver samples each queue's state once during the read. States may
++change while the driver collects the counts.
++
+ Implementation Details
+ ======================
  
-+	amdgpu_show_userq_fdinfo(p, &fpriv->userq_mgr);
-+
- 	for (hw_ip = 0; hw_ip < AMDGPU_HW_IP_NUM; ++hw_ip) {
- 		if (!usage[hw_ip])
- 			continue;
 -- 
 2.34.1
 
