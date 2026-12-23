@@ -2,126 +2,97 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 540AD606A339
-	for <amd-gfx@archiver.kernel.org>; Wed, 23 Dec 2026 14:06:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D1CA606A31A
+	for <amd-gfx@archiver.kernel.org>; Wed, 23 Dec 2026 14:51:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=4NAeO/mM
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=TLLaTb62
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CE38510E1C0;
-	Wed, 23 Dec 2026 14:06:27 +0000 (UTC)
-Received: from SN4PR2101CU001.outbound.protection.outlook.com
- (mail-southcentralusazon11012002.outbound.protection.outlook.com
- [40.93.195.2])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4D18010E1C0
- for <amd-gfx@lists.freedesktop.org>; Wed, 23 Dec 2026 14:06:22 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 213B910E700;
+	Wed, 23 Dec 2026 14:51:01 +0000 (UTC)
+Received: from BL2PR02CU003.outbound.protection.outlook.com
+ (mail-eastusazon11011064.outbound.protection.outlook.com [52.101.52.64])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id AB61610E6C0
+ for <amd-gfx@lists.freedesktop.org>; Wed, 23 Dec 2026 14:50:54 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=h2ZQOgJdDoVf1TgByA5B0qoJh5MrT1wdPZ+nIKk9wrRJ3f1Lk0KNSxyVpI/ZQV1ihucAofCBdkqL/j1G6YHvnTkWgJCprRxGCSF57SZxYrrcA6i8ZrKKHoAD6g6pkn0LR8G4lFriPb3bOXoIBJMJ6NkIUtHCUdyfk/ziOzt+q3B8fKzKquuv01as0dK7wMI72oBQSKg781rulJhGrphNtyZ1GH9NtWfj64TozIDSIh93BOqVt32re1zBvgI4ywoYpgDOHOhgcWtd8FoJregzSUeZrw8BzLf5B87r/4vqxbDlly2Y5MJSSqW6kM3AZP0c9k+x321gprVmygt3myF7Kw==
+ b=WREDWX0FeeH/UgM8yRoafcGEy+M6P3hCQBpqA+feIr5UOla1jstEEcWxE2UnO0dJRAquvD2v2L5KPy7HQR0gIoLf4kfAtiFKtWx/csgUzD6iEAsm7rkH0Wi27ic2JejnqbrSnQ6jGHvN+4XNEyMtxXavoENXlv+GRX+Upz3d9+tY/bdLaF+W4t3uPraX6gVnJa6MOhoBuzQHoMsdgXNy2hG2gT6ERbIIVQfUHpfrRs4UVxwQFFfKWHOY1li0ZQy34glaCyMoSgyoX/XOkOmYAF/8axxrzeY4t5KyaDWfFbVa649LBS1lu2zZjZA5zVOnhS02hiXCN5+QkYRJLj+CQg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=vuquDl0Y/G6BliwkPM0MgAF13sNW2Lu+DLT1MtzFoFE=;
- b=c+kd9QPBF8qb2qF+wJIegPRYZGVJ8R/DtPnCPfYElpMhLWjQSn042LpTZPRQeAQvieO7FXaT62XHcguejgDApVtTzjuzs4HbPSL+cjBr6D5z5YTZpESZjB7Nh7g8VYvKN6jR0KW1bXEkgdgIT9BVxI9c9Ial8ZgizmRP+BKaILUI7REjR6+OII8IjCSU0nVjfHJ4VKWqxHH0AyoeKT32FZNf5/h71W6sFtTk6hoxl5Nq3mEoibUONVZY//pUyUsjAji+WEl1jvY1wE/YAlg93b1HliO7q2NIj4OCkiM6DcAXXI6KzEXykf3EIYxb59DfeyzvMQva7IBanYUK8X8/Uw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
+ bh=DFoSE8IqCssSUq7J9FTfe08va4i2z8SF/I/H5HQUCAQ=;
+ b=cQ8zFZWEyVBH4z3eSLPXblVxFTrnXYeV/Dvf3eERT+5RQTh2OJENRL5T0sZ7s5b3zEfO54WltxARnvGfEnqQWTi0AuaLz70BEsSFKYBgrZWBTqkPvMfhrqulzpjzNqSdkFn9m72si5uiFxqtN7ZVeubTRVBwy1Nmxa8PWhX8e40A2yYD9LVRMuazSUTkaJaU7JRZ+1g0xmQesnwborAbMO7pYSIWRzK+0ijpUypDpw0p2V3MKT9qlJQajjelhn8P1W+YKDc9rs6EvAiQq+/yYpRAGZKaljGlnRtLeng1dFCowuAk0z+e/jBITxqLe6JP4lVk+Fcrk0ImGZMeNM6UVg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=vuquDl0Y/G6BliwkPM0MgAF13sNW2Lu+DLT1MtzFoFE=;
- b=4NAeO/mMHfSlfGD1mwJ0x6xoQI5lZ+ss1aOiqN6dYM1sV68KQBmKBXPwI4DtlByOmOE4hyUzVxY3XAArnWBb92hW1b97W76XBpNE9jWYP2mWDrydmAkn2r4dJ1kyIn6lwJwBshLvf6375D7cKQ8JHZgm2UlExKb7TdPUUyX4RRo=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from SA0PR12MB7091.namprd12.prod.outlook.com (2603:10b6:806:2d5::17)
- by BN5PR12MB9510.namprd12.prod.outlook.com (2603:10b6:408:2ac::9)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.11; Wed, 23 Dec
- 2026 14:06:19 +0000
-Received: from SA0PR12MB7091.namprd12.prod.outlook.com
- ([fe80::ec33:1213:cfd8:63bc]) by SA0PR12MB7091.namprd12.prod.outlook.com
- ([fe80::ec33:1213:cfd8:63bc%2]) with mapi id 15.21.0755.012; Wed, 23 Dec 2026
- 14:06:17 +0000
-Message-ID: <45e352c8-0296-429d-8363-6cded10fbd03@amd.com>
-Date: Wed, 23 Dec 2026 19:36:10 +0530
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 1/1] drm/amd/pm: report FCLK levels on SMU v13.0.5
-To: Satyanarayana Yandapalli <Satyanarayana.Yandapalli@amd.com>,
- amd-gfx@lists.freedesktop.org, Alexander.Deucher@amd.com,
- Kevin.Wang@amd.com, Christian.Koenig@amd.com
-Cc: Priya.Hosur@amd.com, Pratik.Vishwakarma@amd.com,
- Veerabadhran.Gopalakrishnan@amd.com
-References: <cover.1797413007.git.Satyanarayana.Yandapalli@amd.com>
- <37396f8f8f7c60600ade30a58067fd05d6ff1119.1797413007.git.Satyanarayana.Yandapalli@amd.com>
-Content-Language: en-US
-From: "Lazar, Lijo" <lijo.lazar@amd.com>
-In-Reply-To: <37396f8f8f7c60600ade30a58067fd05d6ff1119.1797413007.git.Satyanarayana.Yandapalli@amd.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: MA5PR01CA0026.INDPRD01.PROD.OUTLOOK.COM
- (2603:1096:a01:178::7) To SA0PR12MB7091.namprd12.prod.outlook.com
- (2603:10b6:806:2d5::17)
+ bh=DFoSE8IqCssSUq7J9FTfe08va4i2z8SF/I/H5HQUCAQ=;
+ b=TLLaTb62xY1ONjgophwDgAKK00/80DaVmwdoTyLo8OZYo/cejQ9lHmzdA65NSoIYmqHHCHGSb1dAw54ky+tgWRYIEJejA9PY8yXK+VxZZJy7g+KjKWN+RcFQYnXzQvX0M3m9UChTil7/9eMX7CP4+M8xNSY47uLW++xSMhjHh4c=
+Received: from BN9PR03CA0031.namprd03.prod.outlook.com (2603:10b6:408:fb::6)
+ by BY5PR12MB4244.namprd12.prod.outlook.com (2603:10b6:a03:204::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Wed, 23 Dec
+ 2026 14:50:49 +0000
+Received: from BN6PEPF00000074.namprd03.prod.outlook.com
+ (2603:10b6:408:fb:cafe::16) by BN9PR03CA0031.outlook.office365.com
+ (2603:10b6:408:fb::6) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.755.12 via Frontend Transport; Wed,
+ 23 Dec 2026 14:50:48 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com;
+ dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
+Received: from satlexmb09.amd.com (165.204.84.17) by
+ BN6PEPF00000074.mail.protection.outlook.com (10.167.248.201) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.755.12 via Frontend Transport; Wed, 23 Dec 2026 14:50:48 +0000
+Received: from siweihe2-Desktop.taildc40a4.ts.net (10.180.168.240) by
+ satlexmb09.amd.com (10.181.42.218) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Wed, 23 Dec 2026 08:50:48 -0600
+From: Siwei He <siwei.he@amd.com>
+To: <amd-gfx@lists.freedesktop.org>
+CC: <harish.kasiviswanathan@amd.com>, <mukul.joshi@amd.com>, Siwei He
+ <siwei.he@amd.com>
+Subject: [PATCH] drm/amdgpu: Refuse partition modes the memory partitions
+ cannot split
+Date: Wed, 23 Dec 2026 09:50:35 -0500
+Message-ID: <20261223145035.3975547-1-siwei.he@amd.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb09.amd.com
+ (10.181.42.218)
+X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA0PR12MB7091:EE_|BN5PR12MB9510:EE_
-X-MS-Office365-Filtering-Correlation-Id: 0c40ad97-b341-4b18-6722-08df60fde963
+X-MS-TrafficTypeDiagnostic: BN6PEPF00000074:EE_|BY5PR12MB4244:EE_
+X-MS-Office365-Filtering-Correlation-Id: 99973f3e-5f84-43a9-c1bd-08df61042216
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|1800799024|366016|23010399003|22082099003|18002099003|10067099003|261009223027099003|261022105027099003|261102123227099003|261026140227099003|261028144727099003|261026121527099003|261021121427099003|4143699003|56012099006|11063799006|6133799003;
-X-Microsoft-Antispam-Message-Info: coZa1H22gdswQjAJpREDQw1Gnwv90DCBasRz9Zxfxf9rKfxPbMmvmIKRy6EiJTlCeNqY1sn9wkjO8oFdbTFrqD77t1/S96s9JBd0SrdzCE0tzMovNH5s97GfYrnrZOKhLw3oq4bdkk5sPkhUDuIT7BnUxN3xMLIk6W6Pd6zw9bUvQ2UGG7RchLfX9yIqXCqkwZRSkgnAjwaGUp4snnyPg+wwuEMvYgR96OiVblqN0MytB1d8iOPSXFo5d1jeJJc88Avi9BN+vIxcKtavWqFajZG/DbFdKigHilX4dtQWj3bfKB/3lEXxghQqlmtZe/QtBHBsCXlzS/LdlpbzOVdDhN16hMMYw0xQJqRCtqDTpDtFndRPvBPE24jhYwKNUitGj5R5cNE2vWDSU1ltuPPVBqNBnBqYvwafSGVesAjIWrGPIL3YELgEyGelvG6/HEX/6n6wWnxcye6R069oU9txlOjNt34BCESADHLDvakS0oaoXiVe5bL0axEymCZbb1GTu0boyut0GbCOK4dPWNavSu/t1ZDCeeR1tjTuoxJ5s+rMyKDZvBgboZ1Gl3TnEsRXc+Paw2G6PCkEHWgg27onDCFRyHZnQvxdrIpKAKZgsVzlPQ1jC9WxfSXRsYnf0yFJV/xHUfxZLpME6HzVloN0n816ZnXqFfTiyIDbebrwfcA=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:SA0PR12MB7091.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(22082099003)(18002099003)(10067099003)(261009223027099003)(261022105027099003)(261102123227099003)(261026140227099003)(261028144727099003)(261026121527099003)(261021121427099003)(4143699003)(56012099006)(11063799006)(6133799003);
+ ARA:13230040|376014|1800799024|82310400026|23010399003|36860700016|18002099003|10067099003|261021123027099003|261021121427099003|261026121527099003|261102123227099003|261009223027099003|56012099006|11063799006;
+X-Microsoft-Antispam-Message-Info: rooBL9arqL72R17HfvE7JOvah7YhWT/RQYZ2uyOBcfopZ9Rd9yCwkFc2L/TTjayNT40/1s6uhllOp3g5WR6z8/9ut0HKRBDMw0dT4UOQnkGHMgdtCkj+vfoM9RSdfFMk0BKV4WrdnrKQTB3PDQ5Sl/OB6GSUaAZVWPqc2uP8aqNbmoZTlyV6mf5mRSFNr+ijKgWTsIbwCi+dUQBcbM/jTivnUaFYiCXNX3E8TYwetJiukXHfPCb8yeq/oiBRHZU+8DMdUzAeyMT3c4DNrITn7nEi2D0OLyYQjkG9Rj+HsB9AYVTuDSuHSUNi743b3N28lSG94LqI2K2PPNNWUjvaIY2oa13GiKCIQ/+BuaHX1M86KrJOZvBosX/nZHXkjzQb5n1Ru00iEmcZ8SrUb1Fdo7xQMPd9spITOvjni+G0yumP61IYZ6c3QaRG5GKWNFq2KO0VSH7S3lLZisw0aSMP9SogJv4eZuXLvxz67pFfk6uSZm55Zeg1UyhkZaM+Gx3G3ome4PfdSwgYAz4ckYqktDWsX6kJgCIUhn9X41IOTAq1F4eyqzDvwc/go3jFbwtodAuaWbEoH2s5PyQsH7xPeFXHhsLA/D+pd2H6bTxEpruCumlVKnl0Nq4OJChZjq+dtvIkx55cSulYdz3R6XkSZly7VtdQII7B/J6KpieBdu1Kx465yEc9aH5NT6AAX2To0wX9XIARVJgqrS2jBXtxZA==
+X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:satlexmb09.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
+ SFS:(13230040)(376014)(1800799024)(82310400026)(23010399003)(36860700016)(18002099003)(10067099003)(261021123027099003)(261021121427099003)(261026121527099003)(261102123227099003)(261009223027099003)(56012099006)(11063799006);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?Wm05WmFuUGhXRW9wNTI1MHl2bS85MzgzK090UkR4NjhPeUFKUVNmUzFVZnNi?=
- =?utf-8?B?T21mMFRabDFIWXJabTBmVjc2ais4Witxb1lqcW55dFg2WXphYjdTcGVFNUxN?=
- =?utf-8?B?NDI4ZGpWR1FPeGEyamVHZThmeWs4eEVaNVJIVkFUWXpERTZYUDRkd21admls?=
- =?utf-8?B?b1BXK01RQXJ0bjFYUE1GLytZYUkzYUgzdjUwZGdnU0UrMklqYzZRSnErdkY5?=
- =?utf-8?B?Um94VzVSM2JpZG45K0VHZWQ3clBTUUJOa2R3cEpoUGJUcmxPRFJwaWdXRmhV?=
- =?utf-8?B?cDU4YVNRK2t1M29LRUhyQzFTREVWR2JWZWlucDlUN2JBc1R0ZTVvYWZVcmdE?=
- =?utf-8?B?VlI4WUVOOXZHdVEzR09hRUpDS1FCTnpwSVVYM0RyMjFjaDAxY3BJRWhJUy8y?=
- =?utf-8?B?SVg1c2o3dFB0a0hpRjIrUzlNS2gvcjY3RGZwWFN6RnhSSHY5bFFqVzVsbXhT?=
- =?utf-8?B?bEg3NFA4bWdSTE5DckdabGFIcjBram1IWHdyTnJDaEh6ZTh0YUdPVHZkdXZD?=
- =?utf-8?B?Ri9MN0JLakVsV014d1ptZTBKV0JmUlU2M29oYUdFeitnNUVwMjc2NnFFMk1M?=
- =?utf-8?B?c3FnM1QvQjFLUnRGR21MbFppSnhSdSt5UkZsczZKVmlra2plOFlFZUZpZkUx?=
- =?utf-8?B?VDRlMHpoQW1ZWFVTdmNFVUFCM2RwVERxcVo4UUkySlNUdUZQN3c4ak80SFVB?=
- =?utf-8?B?SitnSUVQNHpUc1M1eW1abXhpL2U3K2hKRE9SS0p6TERsR2Y1T1JmWHVoZHRm?=
- =?utf-8?B?V1BRaFloNUlwWFVMUVQ5eURRWXp1cmFsWkRzemN1eXJPeGJvTUZrdGdGcWt6?=
- =?utf-8?B?QkQ0UzFKUUd1WkpWN2l2VkdTdUlwR2lhaWFncGtJNml1c2txeHhWWFFyMTc5?=
- =?utf-8?B?UDRaUW1mQ2hBa1FZK0Y4dTJiRU1LZFhsKzFjbjVyVGM1cXBnZkNiMTc2VHBB?=
- =?utf-8?B?UFJqOExWVUdlWUFXQk1sbC9XSG84dnFuZXNMaEJFcjNrN1ZQSW9HdEtrTWov?=
- =?utf-8?B?NzF3aG96QUVqOFNPRnQ0RmVsTUt0SUZmbndCM3lyNklSMmpGUkRIaUNhR2kw?=
- =?utf-8?B?ZHJwYURyZ05MZkpNanpIVkUrc2h4TXdRQmNoVHdBWFJ5NVhjMTlqSE9KTERv?=
- =?utf-8?B?NVplNWRscmJqV01JSmpadHJSVXlwRThLcVlJZnlMVXkyY1pTUkZSczVOSWtC?=
- =?utf-8?B?czNZN0NiTGFEUnB0czhZNktKczZheThGMUJubmN0UzB3NWVEN1pyTFVJZE5x?=
- =?utf-8?B?TVhxVWM2L0p5TjdBV1JTdGFhbkFuNTNOeXFZMi9jRGtKNTlBd0FlemIwU0JD?=
- =?utf-8?B?eTJSQXJwSFBTL3hidHhVVGgrZDBMNEhBQnZvUWNNM0NXUWZhMmlyWHJybW1w?=
- =?utf-8?B?TGlPUlVrMlVEZ2Fxalk1Y2tVQnhnT0RuMTU0MmpGV0R4R3NmTmxYa1ZUSWRI?=
- =?utf-8?B?OUhaSWZ0bWM4T05mMHE0dmt6UHllelFSbkhrSUhiN2Y4elZ4dVZuS2o4RWxC?=
- =?utf-8?B?SHlkVU1Xa082a05EbnNtcWdCOGloSTRaSCtYaWF0MHI5WVJrYzJMb05aa0Vl?=
- =?utf-8?B?TEZqZ2MrRzNoWjlJSkFYZjUvME9vVHJNUFR4eG1wd2pqdDRBclV6OU83Vk1H?=
- =?utf-8?B?VnlJbFEvRGh6ZWRjUXpQenpmZjJ3clpoV0RITTEyazJqUWZaQXlsVnpES0J5?=
- =?utf-8?B?QWh2N01NeTdEMlVoRGZoejVwV2ZydzRjckdrbE9nYS9VZ3RuOFEvSVFNZG5B?=
- =?utf-8?B?YXQ3Vnk0emNBRmZ0dlFTeThIMnJ3YTJUczZhQ3E1dHFKMngxV3lxaW04Y1Z6?=
- =?utf-8?B?L3kzbHRYLzRpSktuNUxmdXViYXdLbUk1clM0NDgyZDE1Ni96UDkvSWQrVE9P?=
- =?utf-8?B?b2RpNmphLzhTQS9tVkdEQ3hHRk12dXNkTVVtRDdSK0MyOFJTVDBRUU0yV0xI?=
- =?utf-8?B?TlI3RGJ0OEtOSDU2N0hZZ2sybFYxK2VVZktQOVNRQ3VXc1MzcFhvcDBnb1pM?=
- =?utf-8?B?R3k1UlV0c3YrV3k1aUNzc0xLbFdLMHdsYVMwUWE5cFN5RHJmV3dDamZzSkps?=
- =?utf-8?B?QW5XZlpjZ2FZK0QzOE9RSFNpSGp2a0pibWpNcHpDTWM2QUx0dnIwclhzVTN0?=
- =?utf-8?B?ZytwbzdXeHRZdy9oR2thRFp0a3pnYWVQV1NFbXdZMURlSHU1ZzRKZ05lVm9u?=
- =?utf-8?B?N3hGaUpLR3BYVzFvMnQvTGtKVVNyZGFoZHlGSUprNFZDd090NjhFdHdqTDZz?=
- =?utf-8?B?TVlKbWtXMUJaZkJHME1NSkN5OWR1U05tUnVGM2tlMEMzUlo4WUxickFIdEdK?=
- =?utf-8?Q?Gbx1u581HS6ytMhaeA?=
+X-MS-Exchange-AntiSpam-MessageData-0: PRtKaKjQF6oOlJ+q+Ri2k2LfmLveqbNl4+AMCDJWU78Vh5x2GTO7EvwuS2QKiotaXDiLDEnbXmjySB6Ak5sthbTkMXbnO5ko+tDfovF6Nt8R6Jl+GHI78FMwLJ6xqEZjKa2QNLZ4WxnH+4SbP9SSBnbzl2pIssiuoBYWkyXd6DYRcNXZ0EWhOs10ToyEcUD2RfiSc8PK8TLfGhZ49iz4AYzUk5kQCiFdwSS/61Lgk0o2Fmqvr+KJloGL620tiDPoe4HTYJ2rIsr8Tvjqq00PTA/dsSlPHg8PTyyn5JW3B+durOEaelczFAk71Qb77wU33LLm5D0oFdIX0MFqUtJ/HZhIPlUFka9KSk58en9TqJsMSNk67fxKYkNZWlV0SLILCsiIZ0gjmIL0RwkI65d/Ut48lfQ7rEipJCTM/o90TJY0O9zUyO2WNRuONIeZS7nx
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0c40ad97-b341-4b18-6722-08df60fde963
-X-MS-Exchange-CrossTenant-AuthSource: SA0PR12MB7091.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 23 Dec 2026 14:06:17.1024 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 23 Dec 2026 14:50:48.9153 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 99973f3e-5f84-43a9-c1bd-08df61042216
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Fo6NrTJpbgdoYD06AaZnSbGhPxMuUDF6J5mXiqVhh0XdPT4u7TZw4UZqdrcJkotn
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BN5PR12MB9510
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
+ Helo=[satlexmb09.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: BN6PEPF00000074.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BY5PR12MB4244
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -132,92 +103,81 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Add more partition mode check when NPS mode is also used.
 
+Signed-off-by: Siwei He <siwei.he@amd.com>
+---
+ drivers/gpu/drm/amd/amdgpu/amdgpu_xcp.c    | 14 ++++++++++++++
+ drivers/gpu/drm/amd/amdgpu/aqua_vanjaram.c | 17 ++++++++++++++++-
+ 2 files changed, 30 insertions(+), 1 deletion(-)
 
-On 16-Dec-26 3:09 PM, Satyanarayana Yandapalli wrote:
-> Reading pp_dpm_fclk on SMU v13.0.5 currently returns an empty result.
-> Although SmuMetrics does not provide the current FCLK, the DF P-state
-> table contains paired MEMCLK and FCLK values.
-> 
-> Report the FCLK levels from the DF P-state table and infer the current
-> FCLK by matching the current MEMCLK against the table. If there is no
-> match, report the levels without marking an active one.
-> 
-> Signed-off-by: Satyanarayana Yandapalli <Satyanarayana.Yandapalli@amd.com>
-> ---
->   .../drm/amd/pm/swsmu/smu13/smu_v13_0_5_ppt.c  | 32 +++++++++++++++++++
->   1 file changed, 32 insertions(+)
-> 
-> diff --git a/drivers/gpu/drm/amd/pm/swsmu/smu13/smu_v13_0_5_ppt.c b/drivers/gpu/drm/amd/pm/swsmu/smu13/smu_v13_0_5_ppt.c
-> index f95b15af436d..2d951ac028bf 100644
-> --- a/drivers/gpu/drm/amd/pm/swsmu/smu13/smu_v13_0_5_ppt.c
-> +++ b/drivers/gpu/drm/amd/pm/swsmu/smu13/smu_v13_0_5_ppt.c
-> @@ -871,6 +871,8 @@ static int smu_v13_0_5_emit_clk_levels(struct smu_context *smu,
->   	int i, idx, size = *offset, ret = 0, start_offset = *offset;
->   	uint32_t cur_value = 0, value = 0, count = 0;
->   	uint32_t min = 0, max = 0;
-> +	int current_pstate = -1;
-> +	uint32_t mclk;
->   
->   	switch (clk_type) {
->   	case SMU_OD_SCLK:
-> @@ -928,6 +930,36 @@ static int smu_v13_0_5_emit_clk_levels(struct smu_context *smu,
->   		size += sysfs_emit_at(buf, size, "2: %uMhz %s\n", max,
->   				i == 2 ? "*" : "");
->   		break;
-> +	case SMU_FCLK:
-> +		ret = smu_v13_0_5_get_current_clk_freq(smu, SMU_MCLK, &cur_value);
-> +		if (ret)
-> +			return ret;
-> +
-> +		ret = smu_v13_0_5_get_dpm_level_count(smu, SMU_FCLK, &count);
-> +		if (ret)
-> +			return ret;
-> +
-> +		for (i = 0; i < count; i++) {
-> +			ret = smu_v13_0_5_get_dpm_freq_by_index(smu, SMU_MCLK, i, &mclk);
-> +			if (ret)
-> +				return ret;
-> +			if (mclk == cur_value) {
-> +				current_pstate = i;
-> +				break;
-> +			}
-> +		}
-> +
-> +		for (i = 0; i < count; i++) {
-> +			idx = count - i - 1;
-
-
-I think you need to keep the MCLK matching loop also inside this one. In 
-case two P-states have the same MCLK, it's considered running at a 
-higher P-state with this logic. MCLK print logic is different.
-
-To match, better bring the mclk fetch inside this loop. Then use the 
-same check as MCLK for printing the current level of FCLK.
-
-(mclk_at_this_index == current_mclk)
-
-Thanks,
-Lijo
-
-> +			ret = smu_v13_0_5_get_dpm_freq_by_index(smu, SMU_FCLK, idx, &value);
-> +			if (ret)
-> +				return ret;
-> +
-> +			size += sysfs_emit_at(buf, size, "%d: %uMhz %s\n",
-> +					i, value,
-> +					idx == current_pstate ? "*" : "");
-> +		}
-> +		break;
->   	default:
->   		break;
->   	}
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_xcp.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_xcp.c
+index 9184a9e27f69..7d7e92b3dead 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_xcp.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_xcp.c
+@@ -150,6 +150,20 @@ int amdgpu_xcp_init(struct amdgpu_xcp_mgr *xcp_mgr, int num_xcps, int mode)
+ 	if (!num_xcps || num_xcps > MAX_XCP)
+ 		return -EINVAL;
+ 
++	/* The memory id of a partition comes from dividing the partitions
++	 * among the memory partitions, so refuse a layout the memory
++	 * partitions cannot split instead of dividing by zero below. Callers
++	 * that pick the mode themselves check this first, but the SR-IOV guest
++	 * takes the mode the host set with no check of its own.
++	 */
++	if (!adev->gmc.num_mem_partitions ||
++	    (num_xcps % adev->gmc.num_mem_partitions)) {
++		dev_err(adev->dev,
++			"%d compute partitions cannot be split across %d memory partitions\n",
++			num_xcps, adev->gmc.num_mem_partitions);
++		return -EINVAL;
++	}
++
+ 	xcp_mgr->mode = mode;
+ 
+ 	for (i = 0; i < MAX_XCP; ++i)
+diff --git a/drivers/gpu/drm/amd/amdgpu/aqua_vanjaram.c b/drivers/gpu/drm/amd/amdgpu/aqua_vanjaram.c
+index ec8b0c8f5e6d..3f91c1e9aa73 100644
+--- a/drivers/gpu/drm/amd/amdgpu/aqua_vanjaram.c
++++ b/drivers/gpu/drm/amd/amdgpu/aqua_vanjaram.c
+@@ -331,6 +331,19 @@ static bool __aqua_vanjaram_is_valid_mode(struct amdgpu_xcp_mgr *xcp_mgr,
+ 		return false;
+ 
+ 	comp_mode = !!(BIT(nps_mode) & supp_nps_modes);
++
++	/* The memory id of a compute partition is derived by dividing the
++	 * compute partitions among the memory partitions
++	 * (__aqua_vanjaram_get_xcp_mem_id()), so the memory partitions have to
++	 * be able to split them evenly. Without this, a mode compatible with
++	 * the NPS mode but with fewer compute partitions than memory
++	 * partitions divides by zero there, and one that does not divide
++	 * evenly hands out memory ids past the last memory partition.
++	 */
++	if (!adev->gmc.num_mem_partitions ||
++	    (num_xcp % adev->gmc.num_mem_partitions))
++		return false;
++
+ 	num_xcc = NUM_XCC(adev->gfx.xcc_mask);
+ 	switch (mode) {
+ 	case AMDGPU_SPX_PARTITION_MODE:
+@@ -403,7 +416,9 @@ static int aqua_vanjaram_switch_partition_mode(struct amdgpu_xcp_mgr *xcp_mgr,
+ 
+ 	/* Init info about new xcps */
+ 	*num_xcps = num_xcc / num_xcc_per_xcp;
+-	amdgpu_xcp_init(xcp_mgr, *num_xcps, mode);
++	ret = amdgpu_xcp_init(xcp_mgr, *num_xcps, mode);
++	if (ret)
++		goto out;
+ 
+ 	ret = amdgpu_xcp_post_partition_switch(xcp_mgr, flags);
+ 	if (!ret)
+-- 
+2.43.0
 
