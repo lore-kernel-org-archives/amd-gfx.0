@@ -2,43 +2,126 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A33B606A31A
-	for <amd-gfx@archiver.kernel.org>; Wed, 23 Dec 2026 12:42:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 540AD606A339
+	for <amd-gfx@archiver.kernel.org>; Wed, 23 Dec 2026 14:06:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fpY5Bv8g
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=4NAeO/mM
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 25CB610E7DB;
-	Wed, 23 Dec 2026 12:42:22 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 81B2C10E6A0
- for <amd-gfx@lists.freedesktop.org>; Wed, 23 Dec 2026 12:42:16 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 6524061FD6;
- Wed, 23 Dec 2026 12:42:15 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 053FE1F000D9;
- Wed, 23 Dec 2026 12:42:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798029735;
- bh=FUWuRm8jLNaYN7/oU/Xyg6O3xlFHwUCuaF1ePiWpycQ=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=fpY5Bv8gahGtog1w/foh2gOKHW5P2bI2dTwWCmi0z6BRcUdhhs6iZdQLqZUAD5OLP
- pptsMwFdWy6epwK4NqsqbTybZZFe6OC0UkNM0bCV3gCg4Qd7RRLPtikxvC1sRsHDFt
- dE+Df3XFambSsPjATQvyeaf3om4oNFwlyIQejWjQF9f2vvBfCVHtc49j3Vm3Lzk9AD
- qpVgSoag/imSuh/J3U4v+6eMStc/etQ4g72uRh0gpYfqFKBcaNHSjDioatOy/vqjPb
- PlNVV0b/lfsFkFLvxsb4WnfYny30/02gSh87GI8RmfjN2L7VzGeIqt26nhjmjBbcmJ
- ustKIoqTcB2Hg==
-Message-ID: <sashiko-outbox-286125@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] drm/amdkfd: Fix DQM lock self-deadlock in
- clean_process_queues_cpsch
-To: "Amber Lin" <amber.lin@amd.com>, amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261223122155.1797276-1-amber.lin@amd.com>
-References: <20261223122155.1797276-1-amber.lin@amd.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id CE38510E1C0;
+	Wed, 23 Dec 2026 14:06:27 +0000 (UTC)
+Received: from SN4PR2101CU001.outbound.protection.outlook.com
+ (mail-southcentralusazon11012002.outbound.protection.outlook.com
+ [40.93.195.2])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4D18010E1C0
+ for <amd-gfx@lists.freedesktop.org>; Wed, 23 Dec 2026 14:06:22 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=h2ZQOgJdDoVf1TgByA5B0qoJh5MrT1wdPZ+nIKk9wrRJ3f1Lk0KNSxyVpI/ZQV1ihucAofCBdkqL/j1G6YHvnTkWgJCprRxGCSF57SZxYrrcA6i8ZrKKHoAD6g6pkn0LR8G4lFriPb3bOXoIBJMJ6NkIUtHCUdyfk/ziOzt+q3B8fKzKquuv01as0dK7wMI72oBQSKg781rulJhGrphNtyZ1GH9NtWfj64TozIDSIh93BOqVt32re1zBvgI4ywoYpgDOHOhgcWtd8FoJregzSUeZrw8BzLf5B87r/4vqxbDlly2Y5MJSSqW6kM3AZP0c9k+x321gprVmygt3myF7Kw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=vuquDl0Y/G6BliwkPM0MgAF13sNW2Lu+DLT1MtzFoFE=;
+ b=c+kd9QPBF8qb2qF+wJIegPRYZGVJ8R/DtPnCPfYElpMhLWjQSn042LpTZPRQeAQvieO7FXaT62XHcguejgDApVtTzjuzs4HbPSL+cjBr6D5z5YTZpESZjB7Nh7g8VYvKN6jR0KW1bXEkgdgIT9BVxI9c9Ial8ZgizmRP+BKaILUI7REjR6+OII8IjCSU0nVjfHJ4VKWqxHH0AyoeKT32FZNf5/h71W6sFtTk6hoxl5Nq3mEoibUONVZY//pUyUsjAji+WEl1jvY1wE/YAlg93b1HliO7q2NIj4OCkiM6DcAXXI6KzEXykf3EIYxb59DfeyzvMQva7IBanYUK8X8/Uw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=vuquDl0Y/G6BliwkPM0MgAF13sNW2Lu+DLT1MtzFoFE=;
+ b=4NAeO/mMHfSlfGD1mwJ0x6xoQI5lZ+ss1aOiqN6dYM1sV68KQBmKBXPwI4DtlByOmOE4hyUzVxY3XAArnWBb92hW1b97W76XBpNE9jWYP2mWDrydmAkn2r4dJ1kyIn6lwJwBshLvf6375D7cKQ8JHZgm2UlExKb7TdPUUyX4RRo=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from SA0PR12MB7091.namprd12.prod.outlook.com (2603:10b6:806:2d5::17)
+ by BN5PR12MB9510.namprd12.prod.outlook.com (2603:10b6:408:2ac::9)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.11; Wed, 23 Dec
+ 2026 14:06:19 +0000
+Received: from SA0PR12MB7091.namprd12.prod.outlook.com
+ ([fe80::ec33:1213:cfd8:63bc]) by SA0PR12MB7091.namprd12.prod.outlook.com
+ ([fe80::ec33:1213:cfd8:63bc%2]) with mapi id 15.21.0755.012; Wed, 23 Dec 2026
+ 14:06:17 +0000
+Message-ID: <45e352c8-0296-429d-8363-6cded10fbd03@amd.com>
+Date: Wed, 23 Dec 2026 19:36:10 +0530
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 1/1] drm/amd/pm: report FCLK levels on SMU v13.0.5
+To: Satyanarayana Yandapalli <Satyanarayana.Yandapalli@amd.com>,
+ amd-gfx@lists.freedesktop.org, Alexander.Deucher@amd.com,
+ Kevin.Wang@amd.com, Christian.Koenig@amd.com
+Cc: Priya.Hosur@amd.com, Pratik.Vishwakarma@amd.com,
+ Veerabadhran.Gopalakrishnan@amd.com
+References: <cover.1797413007.git.Satyanarayana.Yandapalli@amd.com>
+ <37396f8f8f7c60600ade30a58067fd05d6ff1119.1797413007.git.Satyanarayana.Yandapalli@amd.com>
+Content-Language: en-US
+From: "Lazar, Lijo" <lijo.lazar@amd.com>
+In-Reply-To: <37396f8f8f7c60600ade30a58067fd05d6ff1119.1797413007.git.Satyanarayana.Yandapalli@amd.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: MA5PR01CA0026.INDPRD01.PROD.OUTLOOK.COM
+ (2603:1096:a01:178::7) To SA0PR12MB7091.namprd12.prod.outlook.com
+ (2603:10b6:806:2d5::17)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 12:42:14 +0000
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SA0PR12MB7091:EE_|BN5PR12MB9510:EE_
+X-MS-Office365-Filtering-Correlation-Id: 0c40ad97-b341-4b18-6722-08df60fde963
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|376014|1800799024|366016|23010399003|22082099003|18002099003|10067099003|261009223027099003|261022105027099003|261102123227099003|261026140227099003|261028144727099003|261026121527099003|261021121427099003|4143699003|56012099006|11063799006|6133799003;
+X-Microsoft-Antispam-Message-Info: coZa1H22gdswQjAJpREDQw1Gnwv90DCBasRz9Zxfxf9rKfxPbMmvmIKRy6EiJTlCeNqY1sn9wkjO8oFdbTFrqD77t1/S96s9JBd0SrdzCE0tzMovNH5s97GfYrnrZOKhLw3oq4bdkk5sPkhUDuIT7BnUxN3xMLIk6W6Pd6zw9bUvQ2UGG7RchLfX9yIqXCqkwZRSkgnAjwaGUp4snnyPg+wwuEMvYgR96OiVblqN0MytB1d8iOPSXFo5d1jeJJc88Avi9BN+vIxcKtavWqFajZG/DbFdKigHilX4dtQWj3bfKB/3lEXxghQqlmtZe/QtBHBsCXlzS/LdlpbzOVdDhN16hMMYw0xQJqRCtqDTpDtFndRPvBPE24jhYwKNUitGj5R5cNE2vWDSU1ltuPPVBqNBnBqYvwafSGVesAjIWrGPIL3YELgEyGelvG6/HEX/6n6wWnxcye6R069oU9txlOjNt34BCESADHLDvakS0oaoXiVe5bL0axEymCZbb1GTu0boyut0GbCOK4dPWNavSu/t1ZDCeeR1tjTuoxJ5s+rMyKDZvBgboZ1Gl3TnEsRXc+Paw2G6PCkEHWgg27onDCFRyHZnQvxdrIpKAKZgsVzlPQ1jC9WxfSXRsYnf0yFJV/xHUfxZLpME6HzVloN0n816ZnXqFfTiyIDbebrwfcA=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:SA0PR12MB7091.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(22082099003)(18002099003)(10067099003)(261009223027099003)(261022105027099003)(261102123227099003)(261026140227099003)(261028144727099003)(261026121527099003)(261021121427099003)(4143699003)(56012099006)(11063799006)(6133799003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?Wm05WmFuUGhXRW9wNTI1MHl2bS85MzgzK090UkR4NjhPeUFKUVNmUzFVZnNi?=
+ =?utf-8?B?T21mMFRabDFIWXJabTBmVjc2ais4Witxb1lqcW55dFg2WXphYjdTcGVFNUxN?=
+ =?utf-8?B?NDI4ZGpWR1FPeGEyamVHZThmeWs4eEVaNVJIVkFUWXpERTZYUDRkd21admls?=
+ =?utf-8?B?b1BXK01RQXJ0bjFYUE1GLytZYUkzYUgzdjUwZGdnU0UrMklqYzZRSnErdkY5?=
+ =?utf-8?B?Um94VzVSM2JpZG45K0VHZWQ3clBTUUJOa2R3cEpoUGJUcmxPRFJwaWdXRmhV?=
+ =?utf-8?B?cDU4YVNRK2t1M29LRUhyQzFTREVWR2JWZWlucDlUN2JBc1R0ZTVvYWZVcmdE?=
+ =?utf-8?B?VlI4WUVOOXZHdVEzR09hRUpDS1FCTnpwSVVYM0RyMjFjaDAxY3BJRWhJUy8y?=
+ =?utf-8?B?SVg1c2o3dFB0a0hpRjIrUzlNS2gvcjY3RGZwWFN6RnhSSHY5bFFqVzVsbXhT?=
+ =?utf-8?B?bEg3NFA4bWdSTE5DckdabGFIcjBram1IWHdyTnJDaEh6ZTh0YUdPVHZkdXZD?=
+ =?utf-8?B?Ri9MN0JLakVsV014d1ptZTBKV0JmUlU2M29oYUdFeitnNUVwMjc2NnFFMk1M?=
+ =?utf-8?B?c3FnM1QvQjFLUnRGR21MbFppSnhSdSt5UkZsczZKVmlra2plOFlFZUZpZkUx?=
+ =?utf-8?B?VDRlMHpoQW1ZWFVTdmNFVUFCM2RwVERxcVo4UUkySlNUdUZQN3c4ak80SFVB?=
+ =?utf-8?B?SitnSUVQNHpUc1M1eW1abXhpL2U3K2hKRE9SS0p6TERsR2Y1T1JmWHVoZHRm?=
+ =?utf-8?B?V1BRaFloNUlwWFVMUVQ5eURRWXp1cmFsWkRzemN1eXJPeGJvTUZrdGdGcWt6?=
+ =?utf-8?B?QkQ0UzFKUUd1WkpWN2l2VkdTdUlwR2lhaWFncGtJNml1c2txeHhWWFFyMTc5?=
+ =?utf-8?B?UDRaUW1mQ2hBa1FZK0Y4dTJiRU1LZFhsKzFjbjVyVGM1cXBnZkNiMTc2VHBB?=
+ =?utf-8?B?UFJqOExWVUdlWUFXQk1sbC9XSG84dnFuZXNMaEJFcjNrN1ZQSW9HdEtrTWov?=
+ =?utf-8?B?NzF3aG96QUVqOFNPRnQ0RmVsTUt0SUZmbndCM3lyNklSMmpGUkRIaUNhR2kw?=
+ =?utf-8?B?ZHJwYURyZ05MZkpNanpIVkUrc2h4TXdRQmNoVHdBWFJ5NVhjMTlqSE9KTERv?=
+ =?utf-8?B?NVplNWRscmJqV01JSmpadHJSVXlwRThLcVlJZnlMVXkyY1pTUkZSczVOSWtC?=
+ =?utf-8?B?czNZN0NiTGFEUnB0czhZNktKczZheThGMUJubmN0UzB3NWVEN1pyTFVJZE5x?=
+ =?utf-8?B?TVhxVWM2L0p5TjdBV1JTdGFhbkFuNTNOeXFZMi9jRGtKNTlBd0FlemIwU0JD?=
+ =?utf-8?B?eTJSQXJwSFBTL3hidHhVVGgrZDBMNEhBQnZvUWNNM0NXUWZhMmlyWHJybW1w?=
+ =?utf-8?B?TGlPUlVrMlVEZ2Fxalk1Y2tVQnhnT0RuMTU0MmpGV0R4R3NmTmxYa1ZUSWRI?=
+ =?utf-8?B?OUhaSWZ0bWM4T05mMHE0dmt6UHllelFSbkhrSUhiN2Y4elZ4dVZuS2o4RWxC?=
+ =?utf-8?B?SHlkVU1Xa082a05EbnNtcWdCOGloSTRaSCtYaWF0MHI5WVJrYzJMb05aa0Vl?=
+ =?utf-8?B?TEZqZ2MrRzNoWjlJSkFYZjUvME9vVHJNUFR4eG1wd2pqdDRBclV6OU83Vk1H?=
+ =?utf-8?B?VnlJbFEvRGh6ZWRjUXpQenpmZjJ3clpoV0RITTEyazJqUWZaQXlsVnpES0J5?=
+ =?utf-8?B?QWh2N01NeTdEMlVoRGZoejVwV2ZydzRjckdrbE9nYS9VZ3RuOFEvSVFNZG5B?=
+ =?utf-8?B?YXQ3Vnk0emNBRmZ0dlFTeThIMnJ3YTJUczZhQ3E1dHFKMngxV3lxaW04Y1Z6?=
+ =?utf-8?B?L3kzbHRYLzRpSktuNUxmdXViYXdLbUk1clM0NDgyZDE1Ni96UDkvSWQrVE9P?=
+ =?utf-8?B?b2RpNmphLzhTQS9tVkdEQ3hHRk12dXNkTVVtRDdSK0MyOFJTVDBRUU0yV0xI?=
+ =?utf-8?B?TlI3RGJ0OEtOSDU2N0hZZ2sybFYxK2VVZktQOVNRQ3VXc1MzcFhvcDBnb1pM?=
+ =?utf-8?B?R3k1UlV0c3YrV3k1aUNzc0xLbFdLMHdsYVMwUWE5cFN5RHJmV3dDamZzSkps?=
+ =?utf-8?B?QW5XZlpjZ2FZK0QzOE9RSFNpSGp2a0pibWpNcHpDTWM2QUx0dnIwclhzVTN0?=
+ =?utf-8?B?ZytwbzdXeHRZdy9oR2thRFp0a3pnYWVQV1NFbXdZMURlSHU1ZzRKZ05lVm9u?=
+ =?utf-8?B?N3hGaUpLR3BYVzFvMnQvTGtKVVNyZGFoZHlGSUprNFZDd090NjhFdHdqTDZz?=
+ =?utf-8?B?TVlKbWtXMUJaZkJHME1NSkN5OWR1U05tUnVGM2tlMEMzUlo4WUxickFIdEdK?=
+ =?utf-8?Q?Gbx1u581HS6ytMhaeA?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0c40ad97-b341-4b18-6722-08df60fde963
+X-MS-Exchange-CrossTenant-AuthSource: SA0PR12MB7091.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 23 Dec 2026 14:06:17.1024 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: Fo6NrTJpbgdoYD06AaZnSbGhPxMuUDF6J5mXiqVhh0XdPT4u7TZw4UZqdrcJkotn
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BN5PR12MB9510
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -48,276 +131,93 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] drm/amdkfd: clean_process_queues_cpsch() holds reset sem over
-  cleaner
-- [High] drm/amdkfd: per-DQM fault_clean_in_progress fails across
-  multi-XCP nodes
-- [Medium] drm/amdkfd: stop_nocpsch() and NO_HWS paths miss
-  fault_clean_in_progress sync
-- [Medium] drm/amdkfd: trylock failure in clean_process_queues_cpsch()
-  strands queues
-- [Medium] drm/amdkfd: hqd_gfx_clean_fault() hits per-XCC isolation
-  waits and delays remap
---
 
-commit c0da4d3e6c44021bc60adc5d0d80d5661860e42b
-Author: Amber Lin <amber.lin@amd.com>
 
-drm/amdkfd: Fix DQM lock self-deadlock in clean_process_queues_cpsch
-
-This commit drops the DQM lock around hqd_gfx_clean_fault() in
-clean_process_queues_cpsch() to avoid self-deadlocking when enforce
-isolation invokes halt_cpsch(). It adds dqm->fault_clean_in_progress
-and dqm->fault_clean_wait so map_queues_cpsch() skips remapping and
-stop_cpsch() waits while the cleaner shader runs.
-
-> diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c b/driv=
-ers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c
-> index 676484df4c426..8209f6df51067 100644
-> --- a/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c
-> +++ b/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c
-
-[ ... ]
-
-> @@ -1691,12 +1691,42 @@ static int clean_process_queues_cpsch(struct devi=
-ce_queue_manager *dqm,
->  			    0,
->  			    USE_DEFAULT_GRACE_PERIOD,
->  			    false);
-> +	if (retval || !dqm->sched_running) {
-> +		up_read(&dqm->dev->adev->reset_domain->sem);
-> +		goto out;
-> +	}
+On 16-Dec-26 3:09 PM, Satyanarayana Yandapalli wrote:
+> Reading pp_dpm_fclk on SMU v13.0.5 currently returns an empty result.
+> Although SmuMetrics does not provide the current FCLK, the DF P-state
+> table contains paired MEMCLK and FCLK values.
+> 
+> Report the FCLK levels from the DF P-state table and infer the current
+> FCLK by matching the current MEMCLK against the table. If there is no
+> match, report the levels without marking an active one.
+> 
+> Signed-off-by: Satyanarayana Yandapalli <Satyanarayana.Yandapalli@amd.com>
+> ---
+>   .../drm/amd/pm/swsmu/smu13/smu_v13_0_5_ppt.c  | 32 +++++++++++++++++++
+>   1 file changed, 32 insertions(+)
+> 
+> diff --git a/drivers/gpu/drm/amd/pm/swsmu/smu13/smu_v13_0_5_ppt.c b/drivers/gpu/drm/amd/pm/swsmu/smu13/smu_v13_0_5_ppt.c
+> index f95b15af436d..2d951ac028bf 100644
+> --- a/drivers/gpu/drm/amd/pm/swsmu/smu13/smu_v13_0_5_ppt.c
+> +++ b/drivers/gpu/drm/amd/pm/swsmu/smu13/smu_v13_0_5_ppt.c
+> @@ -871,6 +871,8 @@ static int smu_v13_0_5_emit_clk_levels(struct smu_context *smu,
+>   	int i, idx, size = *offset, ret = 0, start_offset = *offset;
+>   	uint32_t cur_value = 0, value = 0, count = 0;
+>   	uint32_t min = 0, max = 0;
+> +	int current_pstate = -1;
+> +	uint32_t mclk;
+>   
+>   	switch (clk_type) {
+>   	case SMU_OD_SCLK:
+> @@ -928,6 +930,36 @@ static int smu_v13_0_5_emit_clk_levels(struct smu_context *smu,
+>   		size += sysfs_emit_at(buf, size, "2: %uMhz %s\n", max,
+>   				i == 2 ? "*" : "");
+>   		break;
+> +	case SMU_FCLK:
+> +		ret = smu_v13_0_5_get_current_clk_freq(smu, SMU_MCLK, &cur_value);
+> +		if (ret)
+> +			return ret;
 > +
-> +	/* The cleaner shader is submitted directly to a compute ring. With
-> +	 * enforce isolation enabled, the ring's begin_use handler stops the
-> +	 * KFD scheduler, which ends up in halt_cpsch() and takes the DQM lock.
-> +	 * Holding the lock here would therefore deadlock, so drop it while the
-> +	 * shader runs.
-> +	 *
-> +	 * All dynamic queues are unmapped at this point. Keep them unmapped
-> +	 * until the shader is done: fault_clean_in_progress makes
-> +	 * map_queues_cpsch() a no-op, and stop_cpsch() waits for us. Do not
-> +	 * wait for it in halt_cpsch(), since the cleaner itself triggers that.
-> +	 */
-> +	WRITE_ONCE(dqm->fault_clean_in_progress, true);
-> +	dqm_unlock(dqm);
+> +		ret = smu_v13_0_5_get_dpm_level_count(smu, SMU_FCLK, &count);
+> +		if (ret)
+> +			return ret;
 > +
-> +	dqm->dev->kfd2kgd->hqd_gfx_clean_fault(dqm->dev->adev);
+> +		for (i = 0; i < count; i++) {
+> +			ret = smu_v13_0_5_get_dpm_freq_by_index(smu, SMU_MCLK, i, &mclk);
+> +			if (ret)
+> +				return ret;
+> +			if (mclk == cur_value) {
+> +				current_pstate = i;
+> +				break;
+> +			}
+> +		}
 > +
-> +	/* Release the reset semaphore before retaking the DQM lock, so we
-> +	 * never wait for the DQM lock while holding it.
-> +	 */
-> +	up_read(&dqm->dev->adev->reset_domain->sem);
+> +		for (i = 0; i < count; i++) {
+> +			idx = count - i - 1;
 
-[Severity: High]
-Can holding adev->reset_domain->sem across hqd_gfx_clean_fault() invert the
-lock hierarchy and deadlock with GPU reset?
 
-With enforce isolation enabled, hqd_gfx_clean_fault() submits on a compute
-ring and enters amdgpu_gfx_enforce_isolation_ring_begin_use() ->
-amdgpu_gfx_kfd_sch_ctrl(), which takes adev->gfx.userq_sch_mutex while
-reset_domain->sem is still held for reading. In amdgpu_lockdep_init(),
-userq_sch_mutex is strictly outer to reset_domain->sem:
+I think you need to keep the MCLK matching loop also inside this one. In 
+case two P-states have the same MCLK, it's considered running at a 
+higher P-state with this logic. MCLK print logic is different.
 
-CPU0                              CPU1
-----                              ----
-down_read(&reset_domain->sem)
-                                  lock(&userq_sch_mutex)
-                                  down_read(&reset_domain->sem)
-                                    (blocked behind GPU reset writer)
-lock(&userq_sch_mutex)
+To match, better bring the mclk fetch inside this loop. Then use the 
+same check as MCLK for printing the current level of FCLK.
 
- *** DEADLOCK ***
+(mclk_at_this_index == current_mclk)
 
-CPU0: clean_process_queues_cpsch() -> hqd_gfx_clean_fault() ->
-      amdgpu_gfx_kfd_sch_ctrl()
-CPU1: userq / isolation path -> down_read(&reset_domain->sem)
+Thanks,
+Lijo
 
-amdgpu_gfx_kfd_sch_ctrl() also waits for dqm_lock() in halt_cpsch() and
-cancel_delayed_work_sync(), which contradicts the comment and commit message
-saying dqm_lock() is never waited for while holding reset_domain->sem.
-
-On partitioned MI300-series GPUs, halt_cpsch() -> unmap_queues_cpsch() on
-sibling partitions does a nested down_read_trylock(&reset_domain->sem), whi=
-ch
-fails with -EIO if a reset writer sets RWSEM_FLAG_WAITERS; halt_cpsch()
-ignores the error and sets sched_halt =3D true while leaving sibling queues
-mapped concurrently with the cleaner shader.
-
-Finally, if the compute ring hangs during the cleaner shader,
-gfx_v9_clean_shaders() blocks uninterruptibly in dma_fence_wait() while
-holding reset_domain->sem, preventing GPU reset from taking the write lock =
-to
-recover and signal the fence (and stranding any stop_cpsch() on
-fault_clean_wait). Releasing reset_domain->sem before dqm_unlock(dqm) and
-hqd_gfx_clean_fault() avoids all of these issues.
-
-> -	if (!retval) {
-> -		dqm->dev->kfd2kgd->hqd_gfx_clean_fault(dqm->dev->adev);
-> +	dqm_lock(dqm);
-> +	WRITE_ONCE(dqm->fault_clean_in_progress, false);
-> +	wake_up_all(&dqm->fault_clean_wait);
+> +			ret = smu_v13_0_5_get_dpm_freq_by_index(smu, SMU_FCLK, idx, &value);
+> +			if (ret)
+> +				return ret;
 > +
-> +	if (down_read_trylock(&dqm->dev->adev->reset_domain->sem)) {
->  		retval =3D map_queues_cpsch(dqm);
-> +		up_read(&dqm->dev->adev->reset_domain->sem);
-> +	} else {
-> +		retval =3D -EIO;
->  	}
-> -	up_read(&dqm->dev->adev->reset_domain->sem);
+> +			size += sysfs_emit_at(buf, size, "%d: %uMhz %s\n",
+> +					i, value,
+> +					idx == current_pstate ? "*" : "");
+> +		}
+> +		break;
+>   	default:
+>   		break;
+>   	}
 
-[Severity: Medium]
-Can a down_read_trylock(&reset_domain->sem) failure here strand healthy KFD
-queues unmapped?
-
-All dynamic queues were unmapped before the cleaner ran, and the sole caller
-gfx_9_clean_fault() ignores the -EIO return value. If a non-reset writer su=
-ch
-as amdgpu_debugfs_test_ib_show() acquires or queues on reset_domain->sem
-between up_read() and down_read_trylock(), map_queues_cpsch() is skipped and
-unrelated active KFD queues stay unmapped until another queue ioctl triggers
-a runlist submission.
-
-[ ... ]
-
-> @@ -2552,6 +2582,15 @@ static int stop_cpsch(struct device_queue_manager =
-*dqm)
->  	int ret =3D 0;
-> =20
->  	dqm_lock(dqm);
-> +	/* The fault cleaner shader runs without the DQM lock. Wait for it to
-> +	 * finish before tearing the scheduler down.
-> +	 */
-> +	while (READ_ONCE(dqm->fault_clean_in_progress)) {
-> +		dqm_unlock(dqm);
-> +		wait_event(dqm->fault_clean_wait,
-> +			   !READ_ONCE(dqm->fault_clean_in_progress));
-> +		dqm_lock(dqm);
-> +	}
->  	if (!dqm->sched_running) {
->  		dqm_unlock(dqm);
->  		return 0;
-
-[Severity: Medium]
-Does stop_nocpsch() also need to wait on fault_clean_in_progress under
-KFD_SCHED_POLICY_NO_HWS?
-
-device_queue_manager_init() wires clean_process_queues_cpsch() for
-KFD_SCHED_POLICY_NO_HWS (sched_policy=3D2) alongside stop_nocpsch(). Droppi=
-ng
-dqm_lock(dqm) around hqd_gfx_clean_fault() allows amdgpu_device_suspend() ->
-stop_nocpsch() to return immediately and proceed into
-amdgpu_fence_driver_hw_fini() and IP phase-2 suspend while the cleaner shad=
-er
-is still running.
-
-Concurrent NO_HWS queue activation paths (create_queue_nocpsch(),
-update_queue(), and restore_process_queues_nocpsch()) also load HQDs direct=
-ly
-without checking fault_clean_in_progress.
-
-[ ... ]
-
-> @@ -2781,7 +2820,8 @@ static int map_queues_cpsch(struct device_queue_man=
-ager *dqm)
->  	struct device *dev =3D dqm->dev->adev->dev;
->  	int retval;
-> =20
-> -	if (!dqm->sched_running || dqm->sched_halt)
-> +	if (!dqm->sched_running || dqm->sched_halt ||
-> +	    dqm->fault_clean_in_progress)
->  		return 0;
->  	if (dqm->active_queue_count <=3D 0 || dqm->processes_count <=3D 0)
->  		return 0;
-
-[Severity: Medium]
-Does running hqd_gfx_clean_fault() through the compute-ring enforce-isolati=
-on
-hooks stall kfd->ih_wq and turn the trailing map_queues_cpsch() into a no-o=
-p?
-
-Under enforce isolation on multi-XCC GFX9 GPUs, gfx_v9_clean_shaders()
-submits on every XCC ring while kfd->compute_profile stays non-zero, since
-queue eviction does not decrement it. Because
-amdgpu_gfx_enforce_isolation_wait_for_kfd() does not refresh
-enforce_isolation_jiffies[idx] when setting wait =3D true, it sleeps msleep=
-(250)
-on every XCC (up to 2000 ms on an 8-XCC MI300X) on kfd->ih_wq, starving oth=
-er
-IH events and risking ih_fifo overflow.
-
-In DPX/QPX modes, each XCC's end_use schedules enforce_isolation[idx].work
-250 ms later, which fires during the next XCC's msleep(250) on sibling
-partitions where fault_clean_in_progress is false and calls unhalt_cpsch() =
-->
-map_queues_cpsch() onto uncleaned XCCs.
-
-After the last XCC finishes, dqm->sched_halt stays true for 250 ms until
-enforce_isolation[idx].work runs, so the final map_queues_cpsch() in
-clean_process_queues_cpsch() returns 0 here without remapping queues,
-contradicting the commit message.
-
-[ ... ]
-
-> diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.h b/driv=
-ers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.h
-> index 2e4f1c467b00d..1fec3be8444c8 100644
-> --- a/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.h
-> +++ b/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.h
-> @@ -277,6 +277,12 @@ struct device_queue_manager {
->  	bool			sched_running;
->  	bool			sched_halt;
-> =20
-> +	/* The GFX9 fault cleaner shader is running with the DQM lock dropped.
-> +	 * Written under the DQM lock. While set, queues must not be mapped.
-> +	 */
-> +	bool			fault_clean_in_progress;
-> +	wait_queue_head_t	fault_clean_wait;
-> +
->  	/* used for GFX 9.4.3 only */
->  	uint32_t		current_logical_xcc_start;
-> =20
-
-[Severity: High]
-Is per-DQM fault_clean_in_progress sufficient on multi-XCP partitioned GPUs
-when hqd_gfx_clean_fault() cleans every XCC on adev?
-
-Each XCP partition has its own kfd_node and device_queue_manager, but
-gfx_v9_clean_shaders() iterates for_each_inst(xcc_id, adev->gfx.xcc_mask)
-across all XCCs of adev. kgd2kfd_suspend() stops nodes in index order:
-
-CPU0 (suspend)                    CPU1 (node 1 ih_wq)
---------------                    -------------------
-                                  clean_process_queues_cpsch(node1->dqm)
-                                    node1->dqm->fault_clean_in_progress =3D=
- true
-                                    hqd_gfx_clean_fault(adev)
-                                      gfx_v9_clean_shaders() -> node 0 XCCs
-kgd2kfd_suspend()
-  stop_cpsch(node0->dqm)
-    fault_clean_in_progress false
-    pm_uninit(), free fence_mem   <-- tears down under active cleaner
-
-Sibling partitions also leave their queues mapped or remap them while the
-cleaner runs when enforce isolation is off, and kfd->ih_wq is allocated with
-max_active =3D num_nodes so sibling partitions can run concurrent cleaners =
-on
-distinct DQMs. Scoping hqd_gfx_clean_fault() to the faulting node's xcc_mask
-or coordinating cleaner state across all nodes on kfd_dev would close this
-gap.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223122155.1797=
-276-1-amber.lin@amd.com?part=3D1
