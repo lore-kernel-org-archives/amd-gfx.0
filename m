@@ -2,41 +2,41 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA71D606A334
-	for <amd-gfx@archiver.kernel.org>; Wed, 23 Dec 2026 19:37:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8787606A31A
+	for <amd-gfx@archiver.kernel.org>; Wed, 23 Dec 2026 19:45:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=j+bxpuaD
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=X0hbtwBi
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 459EF10E22F;
-	Wed, 23 Dec 2026 19:37:37 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0A0E910E77D;
+	Wed, 23 Dec 2026 19:45:36 +0000 (UTC)
 Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B977210E0C8;
- Wed, 23 Dec 2026 19:37:31 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0C36510E758;
+ Wed, 23 Dec 2026 19:45:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com; 
  s=20170329;
  h=Content-Transfer-Encoding:Content-Type:Message-ID:Subject:Cc:To
  :From:Date:MIME-Version:From:Reply-To;
- bh=QZLEvjPlTBS9aePd9iv+9BRbc1drKGmIZERfvzlz4A0=; t=1798054651; x=2113414651; 
- b=j+bxpuaDTe04sP4i/IIAN+3vp/ezbm6qn3mn3UdMDrnVgJWrt/g6KhGjxKAKVSlvAegF65VB+iA
- KppxvNbz2Hg25XKyXM1o6LovvU4KZKEwjWtg3PyICaifMnPZnEnfH3Ywv82+f49FTh5l7RP/sZlZu
- O9aIuV0vuxJG4AwIRNMGlBz51erPeWa9+lf3MHQs0QLdxvoCso5E5gdpQD64E0KFwKeGMW/ne/eiv
- o+7vae7CBvSaU5ztuhZjJ5Vs0s5Qzm/sqiM5goiulsOKA3SXA0ZlSoSJO1lgdDZlrrZDxyKOav43w
- Mg3/IrVexccdXqqtB65LSqSlwHxubjyrLaHw==;
+ bh=+A4Ib3byMqNll/nlNE7CgMw3T+8QFD4oYMO+iuoScLs=; t=1798055129; x=2113415129; 
+ b=X0hbtwBiwZVEdanBUqn87NaD3gvy5y23zRGX+oMhNAAkqOqZxDabk8f1JmQmCJ3Z6lDDf6JbVJt
+ IbgOyj0M9gbxPYOlOknov+k0yA8nShcsF+Fdt0b87wjhgaurry6g9H6/SoKYpBf40nnWoJKAhH5S3
+ 7ngKVlKRLo7AMip6xLgB19WxB8suNETlxbZ0zkZH8d9jNAiNXNkxP7Gse+eSvwlPEJospT2zSEn+X
+ SaOLa8d+OXqVuQEIofjwGQJIAKwhDDcwGrV+25jqBgOLOePkWhqWH36GqhmUVX9aUgfzIfiBJ5spf
+ 5FTzN4rKHDjkQJwdGSHiYodmitwCEQ0vVUvQ==;
 Received: from maestria.local.igalia.com ([192.168.10.14] helo=mail.igalia.com)
  by fanzine2.igalia.com with esmtps 
  (Cipher TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
- (envelope-from <mwen@igalia.com>) id 1xgS9D-00000009aGd-2eRA;
- Wed, 23 Dec 2026 20:37:15 +0100
+ (envelope-from <mwen@igalia.com>) id 1xgSGz-00000009aQ2-3Oob;
+ Wed, 23 Dec 2026 20:45:17 +0100
 Received: from webmail.service.igalia.com ([192.168.21.45])
- by mail.igalia.com with esmtp (Exim) id 1xgS9C-00000005Mfp-0vwJ;
- Wed, 23 Dec 2026 20:37:15 +0100
+ by mail.igalia.com with esmtp (Exim) id 1xgSGy-00000005NBb-3R5Y;
+ Wed, 23 Dec 2026 20:45:17 +0100
 Received: from [127.0.0.1] (helo=webmail.igalia.com)
  by webmail.service.igalia.com with esmtp (Exim 4.98.2)
- (envelope-from <mwen@igalia.com>) id 1xgS9C-00000006CJo-0IDo;
- Wed, 23 Dec 2026 20:37:14 +0100
+ (envelope-from <mwen@igalia.com>) id 1xgSGy-00000006CPv-2kb5;
+ Wed, 23 Dec 2026 20:45:16 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 18:37:14 -0100
+Date: Wed, 23 Dec 2026 18:45:16 -0100
 From: Melissa Wen <mwen@igalia.com>
 To: Gil Dekel <gildekel@google.com>
 Cc: dri-devel@lists.freedesktop.org, intel-gfx@lists.freedesktop.org,
@@ -54,12 +54,13 @@ Cc: dri-devel@lists.freedesktop.org, intel-gfx@lists.freedesktop.org,
  Marijn Suijten <marijn.suijten@somainline.org>,
  linux-arm-msm@vger.kernel.org, freedreno@lists.freedesktop.org,
  louis.chauvet@bootlin.com, John Harrison <John.Harrison@igalia.com>
-Subject: Re: [PATCH v5 07/15] drm/atomic: duplicate state of all colorops
-In-Reply-To: <20261204234234.2131912-1-gildekel@google.com>
+Subject: Re: [PATCH v5 08/15] drm/atomic: check if an active colorop has a
+ blob if its type requires one
+In-Reply-To: <20261204234235.2132255-1-gildekel@google.com>
 References: <20261111160814.21326-1-mwen@igalia.com>
- <20261111160814.21326-8-mwen@igalia.com>
- <20261204234234.2131912-1-gildekel@google.com>
-Message-ID: <192b0d800ea0f17710675d4835edfecc@igalia.com>
+ <20261111160814.21326-9-mwen@igalia.com>
+ <20261204234235.2132255-1-gildekel@google.com>
+Message-ID: <c79891f2e20f0851aefd0494444d9834@igalia.com>
 X-Sender: mwen@igalia.com
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
@@ -78,47 +79,76 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 04-12-2026 22:42, Gil Dekel wrote:
 > Hi Melissa,
 > 
-> Checked this against i915/xe suspend/resume paths
-> (__intel_display_driver_pm_suspend() / intel_display_reset_prepare()).
-> This helps i915/xe as well, since drm_mode_config_reset() resets all
-> colorops on resume while i915/xe planes keep their color_pipeline, with
-> no regressions or blob ref leaks spotted.
+> Enforcing DATA != NULL when !bypass makes sense in core (and by code
+> inspection looks like it also closes a potential NULL blob->length deref
+> on amdgpu, though I have not tested AMD). A few comments inline.
 > 
->> Depends on skipping drm_atomic_colorop_check() for duplicated state
->> done in previous commit.
+>> Clarify this in the documentation and reject the atomic commit if
+>> colorop TYPE requires a DATA but set bypass to false and no blob
+>> submitted.
 > 
-> Note on Sashiko's suggestion to add a Fixes tag for the earlier colorop
-> duplication patch [1]: if tagged for stable, this depends on 06/15's
-> state->duplicated skip (and by inspection likely 05/15 on AMD as well,
-> though I have not tested AMD).
+> Worth briefly noting here that i915 and vkms previously accepted
+> BYPASS=0 + DATA=0 as pass-through and will now return -EINVAL
+> (including on a deactivating commit that clears DATA while leaving
+> BYPASS=0, if this behavior has not changed given the discussion on
+> patch 06/15).
 
-Dependencies within this series is right.
+Ack. I'll mention it in the commit message.
 
-So, my reason to not add a Fixes tag here was similar to the one I
-mentioned in patch 03/15 ("drm/atomic: only add states of active or
-transient active colorops"): before this series, inactive colorop
-settings persisting wasn't part of the contract, so it wasn't a promised
-behavior. So I see it as a new guarantee rather than a fix for something
-that wasn't mentioned as expected.
+> 
+>> Fixes: e5719e7f1900 ("drm/colorop: Add 3x4 CTM type")
+> 
+> Because this patch edits drm_atomic_colorop_check() introduced in 06/15
+> (which has no Fixes tag), it cannot be cherry-picked to stable on its
+> own for [1]. Introducing drm_atomic_colorop_check() in this patch first
+> (before 06/15), or guarding !blob in drivers for stable, would avoid
+> that dependency.
+
+Ack. I'll rework this patch to remove dependencies.
+
+> 
+>> +	if (new_colorop_state->colorop->data_property &&
+>> +	    !new_colorop_state->bypass && !new_colorop_state->data) {
+>> +		drm_dbg_atomic(new_colorop_state->colorop->dev,
+>> +			       "[COLOROP:%d:%d] enabled without a DATA blob\n",
+>> +			       new_colorop_state->colorop->base.id,
+>> +			       new_colorop_state->colorop->type);
+>> +		return -EINVAL;
+>> +	}
+> 
+> Two notes here:
+> 1. As noted on 06/15, returning -EINVAL here also triggers the caller's
+>    "isn't in an active color pipeline." log in drm_atomic_check_only().
+
+Yes. I'll fix it.
+
+> 2. __drm_colorop_state_init() initializes bypass = true unconditionally
+>    even when DRM_COLOROP_FLAG_ALLOW_BYPASS is not set, so a future DATA
+>    colorop without a BYPASS property would not hit this check. No
+>    in-tree driver creates one today, so should we either document that
+>    limitation or handle it (e.g. in __drm_colorop_state_init() or by
+>    checking !colorop->bypass_property here)?
+
+I'd handle it separately when a driver needs a colorop that can't be
+bypassed.
 
 Melissa
 
 > 
-> [1] https://lore.kernel.org/dri-devel/20260318163629.300627-1-mwen@igalia.com/
+> [1] https://lore.kernel.org/dri-devel/20251115000237.3561250-19-alex.hung@amd.com/
 > 
 > Assisted-by: Gemini
 > Assisted-by: Claude:claude-fable-5.2
-> Reviewed-by: Gil Dekel <gildekel@google.com>
 > 
 > Thanks,
 > Gil
