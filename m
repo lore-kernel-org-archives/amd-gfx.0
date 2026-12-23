@@ -2,97 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF8EF606A31A
-	for <amd-gfx@archiver.kernel.org>; Wed, 23 Dec 2026 09:55:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 698A4606A31A
+	for <amd-gfx@archiver.kernel.org>; Wed, 23 Dec 2026 10:07:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=vqkN06uX
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i9b6xwOm
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EF2AA10E17B;
-	Wed, 23 Dec 2026 09:55:31 +0000 (UTC)
-Received: from PH7PR06CU001.outbound.protection.outlook.com
- (mail-westus3azon11010032.outbound.protection.outlook.com [52.101.201.32])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8E04610E17B
- for <amd-gfx@lists.freedesktop.org>; Wed, 23 Dec 2026 09:55:26 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=oLGTV+dOhTI/AgNuOana+oUNBnprG8o97XrlKXQxqa6KMyOCdzGOsefh0JGy/H69E2rafz7uHuu+EF/xkFpRXmvX2e2Ow8Q5IeE8ryLxgoM+91ZLENuGeJqvqd0IlvlAcR3QzSkZGwnwIxua2FSuEda4USWJtemINedXSWdyY/Wp4SRE1whs/ORbPb6qJaueaWsxNHMYUQMdsyBRwbS+TAUHCAvmtbayZuBOlxDMn2HqA5xLzdgYWjTygvLqInnS/KJ0FH9WZAvyX0MU0zGB048r38z8O336EuAvbP7a2RTfvESyCXV9qOsXl7Z3SAV/NVVUtd1MCiyiXc25xFXZRA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ORMS23q7FjNT/7usRTOYDgriWB3aqBRKlYIJZtb/40Q=;
- b=tm65JuHbjL0yVvNPROws0pgYWfsjWL7hveBsksXgB9RNCKyQsvZSxiwIpEHPkPKEcTDP9NV3g0zQ28swkrEDCE7Z6Dq2lEK9Up7llNc2bL1Iec7GckaY6Gxa9C5t9AzJFjFtRpY0De5/i/Cz2eZDHDWW/kd5kI3REdVuVXuhlq3sXxfMiurBSj0WvD4KlQvp+uMR1gPXHP3YtAZe6yfHIUiUB7ovgYBI2CsOKLLmCLJfaULjE0zaKVk/QmE0N1NPP9wijSXTFNa/tMyclKdWHUviVx6WBOB1CY2r3fZ0dpu2Nu/3JA3EfVf9AIY8Y3xStsYCuc2rdknJ4RgfNHglCw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
- dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
- header.from=amd.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ORMS23q7FjNT/7usRTOYDgriWB3aqBRKlYIJZtb/40Q=;
- b=vqkN06uXIJOy1htLauv8LdeL8v0buFREA4kUqOlI64hrXUnmSIR3Th66sljxdHBogcK+UcdrgR4AiTZfxJS0366fJsooAZBAwrYn6D+wTVivXLl+6TZTI48ONk1ooGQRSc/16XYaXXZaUeuDMEF6gjAcAa6ZefQbt4cj3w6F64k=
-Received: from MW4PR03CA0062.namprd03.prod.outlook.com (2603:10b6:303:b6::7)
- by CH3PR12MB9170.namprd12.prod.outlook.com (2603:10b6:610:199::14) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Wed, 23 Dec
- 2026 09:55:21 +0000
-Received: from BY1PEPF00026966.namprd05.prod.outlook.com
- (2603:10b6:303:b6:cafe::31) by MW4PR03CA0062.outlook.office365.com
- (2603:10b6:303:b6::7) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.13 via Frontend Transport; Wed,
- 23 Dec 2026 09:55:21 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com;
- dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
-Received: from satlexmb09.amd.com (165.204.84.17) by
- BY1PEPF00026966.mail.protection.outlook.com (10.167.244.150) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.755.12 via Frontend Transport; Wed, 23 Dec 2026 09:55:21 +0000
-Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 23 Dec
- 2026 03:55:20 -0600
-Received: from JesseDEV.amd.com (10.180.168.240) by Satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Wed, 23 Dec 2026 03:55:19 -0600
-From: Jesse Zhang <Jesse.Zhang@amd.com>
-To: <amd-gfx@lists.freedesktop.org>
-CC: <Alexander.Deucher@amd.com>, Christian Koenig <christian.koenig@amd.com>, 
- Jesse Zhang <Jesse.Zhang@amd.com>
-Subject: [PATCH v2] drm/amdgpu/userq: use trylock for queue map and unmap
-Date: Wed, 23 Dec 2026 17:55:08 +0800
-Message-ID: <20261223095518.1068677-1-Jesse.Zhang@amd.com>
-X-Mailer: git-send-email 2.50.1
+	by gabe.freedesktop.org (Postfix) with ESMTP id 05FC510F06C;
+	Wed, 23 Dec 2026 10:07:30 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BB5B110EFD3
+ for <amd-gfx@lists.freedesktop.org>; Wed, 23 Dec 2026 10:07:23 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 5F9F340978;
+ Wed, 23 Dec 2026 10:07:23 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C1A11F000D9;
+ Wed, 23 Dec 2026 10:07:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1798020443;
+ bh=ZHmyCH03F3XukmAuPh96a8ewo9/p/6WpRLU6xZayS5c=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=i9b6xwOmPeCGQunLBGlGHJ+TNJG/3tNsHt3wbPuUPS1Mew3/sd1Xvd21m8H++4u6p
+ ty4JeIyrM66CZaLG6+E0LlW8iz3wHPkwGfNR2WCxq0aNRhgD917Ca/MvfqwUA+E5Us
+ gS420R7nV0hc7zQnGb4uj+zcZ+M8UMLaNR3P34CUoRPovn/PKb4Fk+vyagf9xPpW+u
+ cQtCEUXySC5GDu1GHQUjm5WNOwT8bbPL6/wrwW/6vGTvzApgFQ7ZKQrYCNL8vuhbFV
+ r2mJimpvjcVH8ptb6GAbzlK4DNHpzDmbEYliVY3cmEhCDH6tIlC11tPUbkEgEnwd1Y
+ 1cbpAZxXeIt9Q==
+Message-ID: <sashiko-outbox-285890@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] drm/amdgpu/userq: use trylock for queue map and unmap
+To: "Jesse Zhang" <Jesse.Zhang@amd.com>, amd-gfx@lists.freedesktop.org
+In-Reply-To: <20261223095518.1068677-1-Jesse.Zhang@amd.com>
+References: <20261223095518.1068677-1-Jesse.Zhang@amd.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 8bit
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BY1PEPF00026966:EE_|CH3PR12MB9170:EE_
-X-MS-Office365-Filtering-Correlation-Id: ba3f54d6-5f57-496f-2c2a-08df60dadb9e
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|36860700016|1800799024|82310400026|376014|23010399003|10067099003|18002099003|261009223027099003|261026121527099003|261026140227099003|261022105027099003|261021123027099003|261021121427099003|11063799006|56012099006|261028144727099003|261102123227099003;
-X-Microsoft-Antispam-Message-Info: wLNNtLsToJlUU22II6cyCLg9b1NflsFLVjKn6yyA4Svs0vTAywL82zLph/De3/GBZFnwbmWBLoBX4vUFUDs/qW6wtb5ewQLfp+x2cpka5Hdc1oLVmAfaQ9ewm1nertv54RLrg7OYIT8V5KQH7xjC7jdunldDZDEkqHSu5NPKOlfBwnvpxz8Sh535Klr1cyhArb88ph6KCjEQKLETSxacc/Dpqm9gQogrOiSSGV495+NH9Iz+0O1Bt9oXBeaJ2BVN4nyMBodVVpTcYmwuA1twRmfCw/91ZQB6RQEb26mzNpiAcHT0Jxi1nUD1orwNvlY6cB0zL4Y4WGVdQ8Su/Sett9mEWwFk9Z2eoY+1rZFuRTMt3mzr21Bgvg3+kjtBerviauR1FRkeXnzJOXCeHga3+T8JRq3V52khVmCQXOjKFCG30E389mq8W8yKkVerQQSW8i3FbLw4cs80bnAy7sgSdsRUaQ3nFBhTyTBpL5rkUNf4Q7b3q7pMcfAnHC46Oew5fGpa0CquhrXMdbLtuje3It+YwEHNiFeFX/xcHM8Po3cq2UBRjeLdyF1GvdfYiH2Q61vSGsrdF2LH/Ku+HTDWUzBFdg1tfhn5V7To846b90cNUpIt1gtYKfhoaw0X5f9T5Gpm3+p6UcKdtT/N8DkAQnGlClPp8naPrT/u4ekhxQuTgxjzBqKlLqZgOrP/Y1OmcTxpufgKUQlVfPXlJbStMQ==
-X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:satlexmb09.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(36860700016)(1800799024)(82310400026)(376014)(23010399003)(10067099003)(18002099003)(261009223027099003)(261026121527099003)(261026140227099003)(261022105027099003)(261021123027099003)(261021121427099003)(11063799006)(56012099006)(261028144727099003)(261102123227099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: YO/g2ypzLNAhGrRY9iw2Eyllkx/efwLbszKIaOX7bKwA+Vdu2AeBmtFj/DJAI3ydHNPUtXX/U0Y7TkgeNcuLDZRvqGSHEs4dF0VsA2HNca1a3/EsrXUWU3XJqcr03nQ9nKNOZhK5nCBJgURAdegKo7rBxdyBGHlC7CagpLx/QIyMrIL9JPZot5NEejyWaXuHxBjGT2hbDAz65ag1qRSj3R/oQhLX7O4X4aN/hwdHbbMqjbEersZ1jveXTzxH3vfBI3ENo0XKsYap4OcToUof659okvtszDSTO/2LC3jLfnMMpzoW4idCZtzn1Vp4QEUS9KdcGF/9CZgJA5AVKI88dke2FWkKCBp29TdUgo1rFYM5bbmQw3TXNQ1mHIKctubabV7Xsi2E8QqjNHSppLIQblq9Kr6iXJu3biKmgUX+zCsZt3jf+7weVjv0t9z+kry8
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 23 Dec 2026 09:55:21.2326 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: ba3f54d6-5f57-496f-2c2a-08df60dadb9e
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
- Helo=[satlexmb09.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: BY1PEPF00026966.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB9170
+Date: Wed, 23 Dec 2026 10:07:22 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -102,95 +47,232 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Queue map/unmap can wait for the reset-domain read lock while holding
-userq_mutex. GPU recovery may hold the write lock and wait for that
-mutex through ring isolation, creating an ABBA deadlock.
+Thank you for your contribution! Sashiko AI review found 9 potential
+issues to consider:
+- [Critical] drm/amdgpu: premature eviction fence signal leaves userqs
+  mapped in HW
+- [Critical] drm/amdgpu: DMA UAF in amdgpu_userq_destroy() on
+  unmap_helper() -EPERM
+- [Critical] drm/amdgpu: UAF of queue in reset handlers on
+  amdgpu_userq_create() fail
+- [High] drm/amdgpu: ABBA deadlock in amdgpu_userq_evict_all() on unmap
+  contention
+- [High] drm/amdgpu: userqs stranded unmapped on restore map_helper()
+  contention
+- [High] drm/amdgpu: amdgpu_userq_destroy() frees resources while queue
+  mapped
+- [High] drm/amdgpu: -EPERM contention breaks userq suspend, resume, and
+  hw fini
+- [High] drm/amdgpu: userq unmap -EPERM escalates lock contention to
+  reset storms
+- [Medium] drm/amdgpu: userq map/unmap return -EPERM on reset lock
+  contention
+--
 
-Use down_read_trylock() in both helpers and return an error on
-contention. Release the read lock on all paths after acquisition.
+commit 7f0d5b998314bca47c0e729e39d309814c8ed19d
+Author: Jesse Zhang <Jesse.Zhang@amd.com>
 
-Callers must handle contention without waiting for reset while
-holding userq_mutex.
+drm/amdgpu/userq: use trylock for queue map and unmap
 
-Fixes: e6a8b8588f43 ("drm/amdgpu/userq: wait for GPU reset before mapping or unmapping queues")
+This commit replaces the blocking rwsem_read guard in
+amdgpu_userq_unmap_helper() and amdgpu_userq_map_helper() with
+down_read_trylock() on adev->reset_domain->sem, returning -EPERM on
+contention.
 
-v2: Drop the caller retry changes and use down_read_trylock() directly
-    in the map/unmap helpers, returning an error on lock contention.
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c b/drivers/gpu/drm/=
+amd/amdgpu/amdgpu_userq.c
+> index 783459f1c8414..09c6289e41c79 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
+> @@ -384,7 +384,9 @@ static int amdgpu_userq_unmap_helper(struct amdgpu_us=
+ermode_queue *queue)
+>  	int r;
+> =20
+>  	/* The reset changes the queue state and the MES is unusable meanwhile =
+*/
+> -	guard(rwsem_read)(&adev->reset_domain->sem);
+> +	if (!down_read_trylock(&adev->reset_domain->sem))
+> +		return -EPERM;
+> +
+>  	if ((queue->state =3D=3D AMDGPU_USERQ_STATE_MAPPED) ||
+>  	    (queue->state =3D=3D AMDGPU_USERQ_STATE_PREEMPTED)) {
 
-Cc:Prike Liang <Prike.Liang@amd.com>
-Cc:Vitaly Prosyak <vitaly.prosyak@amd.com>
-Cc:Alex Deucher <alexander.deucher@amd.com>
-Cc:Christian König <christian.koenig@amd.com>
-Signed-off-by: Jesse Zhang <Jesse.Zhang@amd.com>
----
- drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+[Severity: High]
+Can returning -EPERM here still trigger an ABBA deadlock through
+amdgpu_userq_evict_all()?
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
-index 783459f1c841..09c6289e41c7 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.c
-@@ -384,7 +384,9 @@ static int amdgpu_userq_unmap_helper(struct amdgpu_usermode_queue *queue)
- 	int r;
- 
- 	/* The reset changes the queue state and the MES is unusable meanwhile */
--	guard(rwsem_read)(&adev->reset_domain->sem);
-+	if (!down_read_trylock(&adev->reset_domain->sem))
-+		return -EPERM;
-+
- 	if ((queue->state == AMDGPU_USERQ_STATE_MAPPED) ||
- 	    (queue->state == AMDGPU_USERQ_STATE_PREEMPTED)) {
- 		trace_amdgpu_userq_state_start(queue);
-@@ -393,6 +395,7 @@ static int amdgpu_userq_unmap_helper(struct amdgpu_usermode_queue *queue)
- 		if (r) {
- 			trace_amdgpu_userq_state_changed(queue, AMDGPU_USERQ_STATE_HUNG);
- 			queue->state = AMDGPU_USERQ_STATE_HUNG;
-+			up_read(&adev->reset_domain->sem);
- 			return r;
- 		} else {
- 			trace_amdgpu_userq_state_changed(queue, AMDGPU_USERQ_STATE_UNMAPPED);
-@@ -400,6 +403,7 @@ static int amdgpu_userq_unmap_helper(struct amdgpu_usermode_queue *queue)
- 		}
- 	}
- 
-+	up_read(&adev->reset_domain->sem);
- 	return 0;
- }
- 
-@@ -412,7 +416,8 @@ static int amdgpu_userq_map_helper(struct amdgpu_usermode_queue *queue)
- 	int r;
- 
- 	/* The reset changes the queue state and the MES is unusable meanwhile */
--	guard(rwsem_read)(&adev->reset_domain->sem);
-+	if (!down_read_trylock(&adev->reset_domain->sem))
-+		return -EPERM;
- 	if (queue->state == AMDGPU_USERQ_STATE_UNMAPPED) {
- 		trace_amdgpu_userq_state_start(queue);
- 
-@@ -420,6 +425,7 @@ static int amdgpu_userq_map_helper(struct amdgpu_usermode_queue *queue)
- 		if (r) {
- 			trace_amdgpu_userq_state_changed(queue, AMDGPU_USERQ_STATE_HUNG);
- 			queue->state = AMDGPU_USERQ_STATE_HUNG;
-+			up_read(&adev->reset_domain->sem);
- 			return r;
- 		} else {
- 			trace_amdgpu_userq_state_changed(queue, AMDGPU_USERQ_STATE_MAPPED);
-@@ -427,6 +433,7 @@ static int amdgpu_userq_map_helper(struct amdgpu_usermode_queue *queue)
- 		}
- 	}
- 
-+	up_read(&adev->reset_domain->sem);
- 	return 0;
- }
- 
--- 
-2.50.1
+When down_read_trylock() fails, amdgpu_userq_evict_all() treats -EPERM as an
+unmap failure, schedules uq_mgr->reset_work onto the single-threaded
+adev->reset_domain->wq, and blocks in flush_work(&uq_mgr->reset_work) while
+holding uq_mgr->userq_mutex inside dma_fence_begin_signalling().
 
+CPU0                              CPU1
+----                              ----
+lock(&uq_mgr->userq_mutex)
+                                  down_write(&adev->reset_domain->sem)
+flush_work(&uq_mgr->reset_work)
+                                  lock(&uqm->userq_mutex)
+
+ *** DEADLOCK ***
+
+CPU0: amdgpu_eviction_fence_suspend_worker() -> amdgpu_userq_evict() ->
+      amdgpu_userq_evict_all()
+CPU1: amdgpu_device_gpu_recover() -> amdgpu_do_asic_reset() ->
+      amdgpu_ib_ring_tests() -> amdgpu_gfx_enforce_isolation_ring_begin_use=
+()
+      -> amdgpu_userq_stop_sched_for_enforce_isolation()
+
+Because amdgpu_device_stop_pending_resets() only runs after
+amdgpu_do_asic_reset() returns, it cannot cancel reset_work before the
+deadlock occurs, hanging both GPU recovery and eviction fence signaling.
+
+[Severity: Critical]
+Does bailing out with -EPERM allow amdgpu_eviction_fence_suspend_worker() to
+signal the eviction fence while user queues remain mapped in hardware?
+
+In amdgpu_userq_evict_all(), -EPERM schedules and flushes uq_mgr->reset_work
+without retrying amdgpu_userq_unmap_helper().  During a non-VRAM-losing
+reset such as mode2, amdgpu_userq_post_reset() re-maps the queue via
+userq_funcs->map() and amdgpu_device_stop_pending_resets() cancels
+reset_work before flush_work() returns.
+
+amdgpu_userq_evict() then drops the error and
+amdgpu_eviction_fence_suspend_worker() unconditionally calls
+dma_fence_signal(ev_fence).  TTM and MMU notifiers can then evict and
+reallocate BOs while CP and MES still execute the mapped queue, causing GPU
+DMA use-after-free and cross-process VRAM corruption.
+
+[Severity: Critical]
+Can amdgpu_userq_destroy() free live DMA buffers while the queue is still
+mapped on MES hardware when down_read_trylock() fails?
+
+If a writer that does not reset MES, such as amdgpu_ip_block_soft_reset(),
+acquires adev->reset_domain->sem between amdgpu_userq_detach_doorbell() and
+amdgpu_userq_unmap_helper(), unmap_helper() returns -EPERM without calling
+userq_funcs->unmap().  amdgpu_userq_destroy() only queues reset_work
+asynchronously without waiting and immediately frees the seq64 fence slot,
+MQD BO, fw_obj BO, WPTR BO, and doorbell BO while MES still references them.
+
+Skipping mes_userq_unmap() without resetting MES also leaks the gang context
+index and mes->userq_hw_queue_count.
+
+[Severity: High]
+In amdgpu_userq_destroy(), does erasing the queue from
+adev->userq_doorbell_xa before amdgpu_userq_unmap_helper() also hide the
+queue from GPU recovery when down_read_trylock() fails?
+
+amdgpu_userq_detach_doorbell() takes and releases adev->reset_domain->sem
+around xa_erase_irq(), opening a window for an in-progress GPU reset to
+acquire reset_domain->sem before unmap_helper() runs.  Because the queue is
+already absent from userq_doorbell_xa, amdgpu_userq_pre_reset() skips it,
+and amdgpu_userq_destroy() then frees fence_drv, the MQD and doorbell BOs,
+and the queue struct without waiting for the queue to be unmapped.
+
+[Severity: High]
+Will returning -EPERM from amdgpu_userq_unmap_helper() escalate routine
+reset_domain->sem contention into full-ASIC reset storms?
+
+Both amdgpu_userq_evict_all() and amdgpu_userq_destroy() treat any non-zero
+return as a wedged MES failure and schedule uq_mgr->reset_work, which sets
+AMDGPU_NEED_FULL_RESET and invokes amdgpu_device_gpu_recover() with a NULL
+job.  When a writer holds reset_domain->sem without calling
+amdgpu_device_stop_pending_resets(), such as amdgpu_ip_block_soft_reset(),
+concurrent eviction or teardown across multiple clients queues back-to-back
+full ASIC resets on the single-threaded reset_domain->wq, stalling all GPU
+workloads and TTM eviction waiters.
+
+[ ... ]
+
+> @@ -412,7 +416,8 @@ static int amdgpu_userq_map_helper(struct amdgpu_user=
+mode_queue *queue)
+>  	int r;
+> =20
+>  	/* The reset changes the queue state and the MES is unusable meanwhile =
+*/
+> -	guard(rwsem_read)(&adev->reset_domain->sem);
+> +	if (!down_read_trylock(&adev->reset_domain->sem))
+> +		return -EPERM;
+>  	if (queue->state =3D=3D AMDGPU_USERQ_STATE_UNMAPPED) {
+
+[Severity: High]
+Can a failed down_read_trylock() here leave all user queues in a process
+permanently unmapped after eviction?
+
+amdgpu_userq_vm_validate_and_restore_queue() calls amdgpu_evf_mgr_rearm() to
+install a new unsignaled eviction fence before calling
+amdgpu_userq_restore_all().  When amdgpu_userq_map_helper() returns -EPERM,
+queue->state stays AMDGPU_USERQ_STATE_UNMAPPED, the new eviction fence is
+not rolled back, and amdgpu_userq_restore_worker() exits without
+rescheduling resume_work.
+
+Subsequent calls to amdgpu_userq_restore_worker() and
+amdgpu_userq_ensure_ev_fence() return early because the eviction fence is
+unsignaled, and amdgpu_userq_post_reset() only remaps queues in
+AMDGPU_USERQ_STATE_HUNG, stalling userspace submissions indefinitely.
+
+[Severity: Critical]
+Does returning -EPERM during an active GPU reset cause a use-after-free of
+queue in amdgpu_userq_pre_reset() and amdgpu_userq_post_reset()?
+
+amdgpu_userq_create() inserts queue into adev->userq_doorbell_xa before
+calling amdgpu_userq_map_helper().  Previously, map_helper() waited for the
+reset to finish; now it fails immediately while GPU recovery holds
+down_write(&adev->reset_domain->sem), and the error path erases and frees
+queue without taking reset_domain->sem.
+
+CPU0                              CPU1
+amdgpu_userq_create()             amdgpu_device_gpu_recover()
+  xa_insert_irq(..., queue)         down_write(&adev->reset_domain->sem)
+                                    amdgpu_userq_pre_reset()
+                                      xa_for_each(&adev->userq_doorbell_xa)
+  amdgpu_userq_map_helper()
+    down_read_trylock() -> -EPERM
+  xa_erase_irq(..., index)
+  kfree(queue)
+                                      queue->state  <-- use-after-free
+
+Both amdgpu_userq_pre_reset() and amdgpu_userq_post_reset() iterate
+adev->userq_doorbell_xa via xa_for_each() relying solely on
+reset_domain->sem without holding xa_lock, userq_mutex, or a queue kref, so
+they can dereference the freed queue and its last_fence.
+
+[Severity: High]
+Are amdgpu_userq_suspend() and amdgpu_userq_resume() prepared for -EPERM
+contention from these helpers?
+
+None of amdgpu_device_suspend(), amdgpu_device_resume(), or
+amdgpu_device_ip_fini_early() synchronize against adev->reset_domain->sem.
+If amdgpu_userq_suspend() hits -EPERM mid-loop, amdgpu_device_suspend()
+jumps to unwind_ip_phase1, leaving earlier user queues unmapped and KFD
+suspended.
+
+Similarly, -EPERM in amdgpu_userq_resume() aborts suspend rollback before
+amdgpu_amdkfd_resume() or fails device resume before
+amdgpu_device_ip_late_init(), and amdgpu_device_ip_fini_early() ignores the
+return value of amdgpu_userq_suspend(), tearing down SMU and IP hardware
+while queues remain mapped in MES.
+
+[Severity: Medium]
+Should transient reset_domain->sem contention return -EPERM here?
+
+amdgpu_userq_create() propagates the return value of
+amdgpu_userq_map_helper() directly to userspace from AMDGPU_USERQ_OP_CREATE,
+which even before e6a8b8588f43 ("drm/amdgpu/userq: wait for GPU reset before
+mapping or unmapping queues") waited on reset_domain->sem rather than
+failing.  Returning -EPERM misreports a transient GPU reset as a permission
+error to userspace and prevents internal callers from distinguishing lock
+contention from a MES hardware failure; -EBUSY or -EAGAIN would fit
+contention better.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223095518.1068=
+677-1-Jesse.Zhang@amd.com?part=3D1
