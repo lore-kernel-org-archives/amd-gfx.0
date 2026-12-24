@@ -2,43 +2,96 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B158D606A31A
-	for <amd-gfx@archiver.kernel.org>; Thu, 24 Dec 2026 02:35:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9D44606A31A
+	for <amd-gfx@archiver.kernel.org>; Thu, 24 Dec 2026 03:23:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k6v3REix
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=DudKKc1Z
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 390DF10E111;
-	Thu, 24 Dec 2026 02:34:58 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5A46810E111;
- Thu, 24 Dec 2026 02:34:52 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 156B4418D9;
- Thu, 24 Dec 2026 02:34:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE7081F000D9;
- Thu, 24 Dec 2026 02:34:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798079692;
- bh=83CQMpgmxZ/SKArYatRXy5PJwKqgafsugNZQ0ObB8F8=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=k6v3REix2yEFXpNgbzjj8SXiYNlhOtq/GhDks1mRmAdW5/p6/wr5E48i2l0itSRLO
- bEBP7q7qlOxWRqpu/kHT5fwkxGVd+zs3sQGg3x4AwCHlOdWUZHsGyoAm2J1k1IGoIO
- 8OzS6o1IZrNZZE6DzX9kZUMr9xxKhbcVU1wIimPJWw+stpUxulMeu/Bl/r75Zj90St
- 3t3RKwQDBY9ELmSFKzKLmJIzF2+yadk3EP6oY21VHPpWGNFiPeiG0LVErHYy+bH5b/
- lIpF0ztst2y9rHXEYhSrDUEBckKy9tqQXr43aYVBpTSfhRFJxBgHKICR2Xf7E/V0hS
- WlKHHij6qUF+A==
-Message-ID: <sashiko-outbox-286768@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] drm/amdgpu: Respect P2P when pinning buffers for vmap
-To: oushixiong1025@163.com
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261224021936.111869-1-oushixiong1025@163.com>
-References: <20261224021936.111869-1-oushixiong1025@163.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 672D210E416;
+	Thu, 24 Dec 2026 03:23:41 +0000 (UTC)
+Received: from BN1PR04CU002.outbound.protection.outlook.com
+ (mail-eastus2azon11010022.outbound.protection.outlook.com [52.101.56.22])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0BCFB10E416
+ for <amd-gfx@lists.freedesktop.org>; Thu, 24 Dec 2026 03:23:35 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=dV7QWPjUxYJvZWa/K8nhFg84ZRcx0+klWDgCch1yP9w04Dn/d6s9lhTXZz7lg+GDkZUuQ5Qe2l4IIGjlrk6J+UzS3ugSiO68z/24TTX1McqcJYgjDA2yTPX3P1KA3kZ8p//KHX+TL3sqce1Ea8zzUgcyYraOVKI2LoPZ1hXgZ0jEZ9pIzJ5ad8Y50R47+1QeU60uDY/lZZvdDxDTLqJ6VGVBkkij/f4tucb5jCRnFIkmQ1z+iHInBZg7Z/Nk1QuVhRUXIux1aYBIfiDC70sFLWHR+sw8j1+DID5ArpcgmZ1+VLRkrS5fHyXNBnwryByUpp7y7n+SjjEOdJ/HueRzdQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=3GbKA2CUGhx9IhBy0Ln00KgKqnZ/egs51IvZPjP+BBQ=;
+ b=d+aPQERluiqoXvfTcWKCheawaiXSJxxPLPXZxWnrR/EUSYxeKX5uoUgoTLy7ZOyJB/6xNI/jNByIhPa4wFjJ6XHKUxHTpV8UH186TZKV3BRZ5pKlQXlvHQW7Uhbgiz6Gr3UfS2Cl/AhQsTaOUZAeAMWwnIIcl3vx+zi/TBsX4gkBLetc6wCIogB2D5JJFQvfJoYydoN1Cc/1SF8KhSkmWpxIvDDkl2kpNg3DDxXEkVZg1F/E3w0jDvZes/3ltzI8TvoDh8qEbxsCbw0sawtVW/+3rhNj2lotXxY3yOab4rGbWmKypgk0zVJwjaItp4pssRts4uRs60VsR41VJiLJQA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=3GbKA2CUGhx9IhBy0Ln00KgKqnZ/egs51IvZPjP+BBQ=;
+ b=DudKKc1Zqxkbec3vbkC8g5YY9ee8lGYM9lmu8ndj2ycqSQbR7P5euvt695B3+ZGbiVxsbzACUvztK8IzroD2EO5+iiKK/8nAXI80W3sF9Zm27t0Gl6oT7Twd08SVacmzqOI3NrKzKvcDAW35VixngoFsQPbsHlbx2BvwrRNNS/o=
+Received: from IA1P220CA0039.NAMP220.PROD.OUTLOOK.COM (2603:10b6:208:462::11)
+ by BY5PR12MB4130.namprd12.prod.outlook.com (2603:10b6:a03:20b::16)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Thu, 24 Dec
+ 2026 03:23:30 +0000
+Received: from MN7PEPF0000014B.namprd04.prod.outlook.com
+ (2603:10b6:208:462:cafe::67) by IA1P220CA0039.outlook.office365.com
+ (2603:10b6:208:462::11) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.755.12 via Frontend Transport; Thu,
+ 24 Dec 2026 03:23:29 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com;
+ dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
+Received: from satlexmb10.amd.com (165.204.84.17) by
+ MN7PEPF0000014B.mail.protection.outlook.com (10.167.254.37) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.755.12 via Frontend Transport; Thu, 24 Dec 2026 03:23:29 +0000
+Received: from liuxiang-mlse-vm.amd.com (10.180.168.240) by satlexmb10.amd.com
+ (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 23 Dec
+ 2026 21:23:27 -0600
+From: Xiang Liu <xiang.liu@amd.com>
+To: <amd-gfx@lists.freedesktop.org>
+CC: <Hawking.Zhang@amd.com>, <Tao.Zhou1@amd.com>, <Stanley.Yang@amd.com>,
+ <YiPeng.Chai@amd.com>, Xiang Liu <xiang.liu@amd.com>
+Subject: [PATCH] drm/amdgpu/ras: Fix MCE FRU text guard placement
+Date: Thu, 24 Dec 2026 11:22:29 +0800
+Message-ID: <20261224032229.486605-1-xiang.liu@amd.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 02:34:51 +0000
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb10.amd.com
+ (10.181.42.219)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MN7PEPF0000014B:EE_|BY5PR12MB4130:EE_
+X-MS-Office365-Filtering-Correlation-Id: e58a153e-3bbe-4a6f-59a0-08df616d47fa
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|36860700016|376014|23010399003|1800799024|82310400026|10067099003|261026121527099003|261102123227099003|261021121427099003|261009223027099003|261021123027099003|56012099006|11063799006|18002099003;
+X-Microsoft-Antispam-Message-Info: RJSIXxNulThzMkg/3He3y6rvZrGduKc7NNXzOOey+3q1tPwcJ7LSf5YDnKvvwGdXk27RiuqBhsyfMHA1PqkJT0q1UJ/Nut3VqNgN9+Ov0XJnyjWVKo/TLaMtHJP2nyLyJ8ku3q97/ohMoKHXQvt4rPRK20Z16kq8qdhD08RyNhWROl6PoiUXqb9FgHwCzWtOhO/EQ2/yZgrWIv9deMh+H/ujub1loMPf06FDSQkwKI9N/N2e5BihHXd0Zm0OQz916PtDHCA6pTRxFQhUwXLDO/cfHOE2bxxExnYZQ/syiNvVhNCS6hsUFySmjRP0P2Uqqrygju4vniTu9r4x90uaO6NCDUFFY/fvXovmo4r+XniE7gHvSHtOZ5aiCMNtUlZo+1U7MGibJ5g02Z5FKwZTTZ6YGzoQWa48LzYjbZvk4JW390/0oA36qgv7ZMi6IvbrBMzIVBW+n+73907HsA08yqoSVQWFcKfw4xj3gFfnRcWi7YQENXjgpSvTKqqkRAQMqHM4T52sCYx7kXXBaRc2CT0msZy3upF5AJbR5cn1/e7ieneDSs5lWlB8LeX/ZWK0kprBcZKtR0shpfMj7Vy+bsZ2RrEGRvmZaS6d1I1rGlNjTAUXwPfhytMKKUO2NP56uwrSaq08nF/4TfjGdAgfxygxwZZ3dqvTB+0CzBZmKyS6Ra/I0fx6SAn/h83MO6bdS01fJbmn2Hmy62V/2bxSJQ==
+X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:satlexmb10.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
+ SFS:(13230040)(36860700016)(376014)(23010399003)(1800799024)(82310400026)(10067099003)(261026121527099003)(261102123227099003)(261021121427099003)(261009223027099003)(261021123027099003)(56012099006)(11063799006)(18002099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: TclyN8lC0yJjuz6gHWVSeu66nxR9fRuSv8/iycZH53Dh/8XTcn4SWZz3Pad6hyBjrL+jn5e0Bov21hm7px3+g8dteXonHkRVfK+4/1J2jyWyTbSBRIOeYotcm3bw9pGN7iF0AYSe4N7jnxogP+AYJVStnmlZL8iKOzHiU22U3bNWuTbWFVGYq5RQkO5aqPzVjiOy/1oADaoxbKM4SNEbZVvQL03bkAzFtQu2Otp9kViII1XeRbmEjXuBKcU0KjtNgzI1wrI65o/1qjwh84YjHHFqD5pzxFsgye9Czk37uhANrOek3BvaiX9Vj2ymIpaeEIpUDD/kgoIkBYCSx3I8zp0Fdu4dg7hlmA/gPCtmxVBSu5Afh/GmGO0djaZtyPRRXZnYTAgeC4Mwtgv9KVnQESRKXXIvwAgriCd4sSO57HUwfIfDJ90xaG7C3tksWxwr
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 24 Dec 2026 03:23:29.6384 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: e58a153e-3bbe-4a6f-59a0-08df616d47fa
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
+ Helo=[satlexmb10.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: MN7PEPF0000014B.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BY5PR12MB4130
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -48,155 +101,35 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] drm/amdgpu: amdgpu_dma_buf_vmap() fails with -EINVAL on
-  VRAM-pinned BOs
-- [High] drm/amdgpu: unmasked allowed_domains in amdgpu_dma_buf_vmap()
-- [Medium] drm/amdgpu: per-frame VRAM/GTT migration thrashing in
-  shadow-plane vmap
-- [Low] drm/amdgpu: commit log and comment contradict amdgpu_bo_pin()
-  and dma-buf
---
+It's a typo from coding.
 
-commit cac31e3b01ca64ac1e35abffd1891e140887e871
-Author: Shixiong Ou <oushixiong@kylinos.cn>
+Signed-off-by: Xiang Liu <xiang.liu@amd.com>
+---
+ drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_mce.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-drm/amdgpu: Respect P2P when pinning buffers for vmap
+diff --git a/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_mce.c b/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_mce.c
+index 6667b1c1b05f..d72eb8c54227 100644
+--- a/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_mce.c
++++ b/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_mce.c
+@@ -218,8 +218,8 @@ static void __fill_mce_to_aca_bank(struct amdgpu_device *adev,
+ 				       &err->vendor.amd.synd2, 8);
+ 				aca_bank->mce_fru_text_valid = true;
+ 			}
+-#endif
+ 		}
++#endif
+ 	}
+ }
+ 
+-- 
+2.34.1
 
-This commit changes amdgpu_dma_buf_vmap() to initialize the pin domain
-from bo->allowed_domains and clear AMDGPU_GEM_DOMAIN_VRAM whenever any
-dma-buf attachment does not support peer-to-peer access, falling back to
-AMDGPU_GEM_DOMAIN_GTT if no domain remains.
-
-> amdgpu_dma_buf_vmap() pins the exported buffer with
-> AMDGPU_GEM_DOMAIN_GTT | AMDGPU_GEM_DOMAIN_VRAM, leaving the choice to
-> amdgpu_bo_pin(), which narrows the domain to bo->allowed_domains.
->
-> That ignores attach->peer2peer, which amdgpu_dma_buf_pin() already
-> honours: a buffer exported to an importer that cannot do P2P ends up
-> in VRAM. Such an importer only ever reads the buffer through the CPU,
-[ ... ]
-> Select the domain the same way amdgpu_dma_buf_pin() does instead.
-> Attachments that support P2P keep VRAM, everything else falls back to
-> system memory.
-
-[Severity: Low]
-Are the descriptions of amdgpu_bo_pin(), amdgpu_dma_buf_pin(), and non-P2P
-attachments accurate here?
-
-amdgpu_bo_pin() narrows the requested domain against bo->preferred_domains,
-not bo->allowed_domains.
-
-amdgpu_dma_buf_vmap() also differs from amdgpu_dma_buf_pin(): it does not
-set AMDGPU_GEM_CREATE_CPU_ACCESS_REQUIRED when VRAM remains in domains, it
-falls back to AMDGPU_GEM_DOMAIN_GTT instead of failing with -EINVAL when
-domains becomes zero, and it keeps VRAM when dma_buf->attachments is empty.
-
-Finally, both the commit message and the new comment in
-amdgpu_dma_buf_vmap() say a non-P2P attachment only ever reads through the
-CPU, whereas non-P2P attachments also include DMA importers that access
-GTT-resident buffers via map_dma_buf().
-
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_dma_buf.c b/drivers/gpu/dr=
-m/amd/amdgpu/amdgpu_dma_buf.c
-> index 7b85152d6872c..601ad456df485 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_dma_buf.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_dma_buf.c
-> @@ -362,14 +362,26 @@ static int amdgpu_dma_buf_vmap(struct dma_buf *dma_=
-buf, struct iosys_map *map)
->  {
->  	struct drm_gem_object *obj =3D dma_buf->priv;
->  	struct amdgpu_bo *bo =3D gem_to_amdgpu_bo(obj);
-> +	struct dma_buf_attachment *attach;
-> +	u32 domains =3D bo->allowed_domains;
-
-[Severity: High]
-Can using unmasked bo->allowed_domains here pin and expose non-GTT/VRAM
-domains that commit 08fb45446ebf ("drm/amdgpu: Pin buffers while vmap'ing
-exported dma-buf objects") previously excluded?
-
-Userspace can export BOs with AMDGPU_GEM_DOMAIN_DOORBELL, CPU, GDS, GWS,
-or OA, or switch an exported BO to CPU via AMDGPU_GEM_OP_SET_PLACEMENT.
-For a doorbell BO, ttm_bo_vmap() -> amdgpu_ttm_io_mem_reserve() ioremaps
-uncached BAR2 doorbell MMIO registers for an importer expecting data.
-
-An AMDGPU_GEM_DOMAIN_CPU BO (or VRAM | CPU after stripping VRAM) stays
-pinned in TTM_PL_SYSTEM, bypassing GTT quota and adev->gart_pin_size
-accounting and causing later amdgpu_dma_buf_map() calls to return -EINVAL.
-
-Exported GDS/GWS/OA BOs (or pinned BOs switched to CPU via
-AMDGPU_GEM_OP_SET_PLACEMENT) fail with -EINVAL and trigger
-WARN_ON_ONCE(ret) in dma_buf_vmap().
-
-Masking domains to AMDGPU_GEM_DOMAIN_GTT | AMDGPU_GEM_DOMAIN_VRAM before
-filtering for P2P would preserve the previous domain restriction.
-
-[ ... ]
-
-> +	list_for_each_entry(attach, &dma_buf->attachments, node)
-> +		if (!attach->peer2peer)
-> +			domains &=3D ~AMDGPU_GEM_DOMAIN_VRAM;
-> +
-> +	if (!domains)
-> +		domains =3D AMDGPU_GEM_DOMAIN_GTT;
-> +
-> +	ret =3D amdgpu_bo_pin(bo, domains);
-
-[Severity: High]
-Does stripping AMDGPU_GEM_DOMAIN_VRAM regress dma_buf_vmap() on buffers
-that are already pinned in VRAM?
-
-On discrete GPUs, active scanout framebuffers are pinned in VRAM by
-dm_plane_helper_prepare_fb().  When a non-P2P importer such as ast or udl
-attaches and calls dma_buf_vmap(), amdgpu_dma_buf_vmap() now passes only
-AMDGPU_GEM_DOMAIN_GTT to amdgpu_bo_pin().
-
-In amdgpu_bo_pin(), the bo->tbo.pin_count fast path rejects any request
-whose domain mask does not include the current TTM_PL_VRAM placement and
-returns -EINVAL:
-
-drivers/gpu/drm/amd/amdgpu/amdgpu_object.c:amdgpu_bo_pin() {
-	...
-	if (bo->tbo.pin_count) {
-		uint32_t mem_type =3D bo->tbo.resource->mem_type;
-		uint32_t mem_flags =3D bo->tbo.resource->placement;
-
-		if (!(domain & amdgpu_mem_type_to_domain(mem_type)))
-			return -EINVAL;
-	...
-}
-
-That breaks PRIME mirroring and vmap of active scanout buffers, and
-triggers WARN_ON_ONCE(ret) in dma_buf_vmap().
-
-[Severity: Medium]
-Does forcing GTT on every vmap cause per-frame VRAM/GTT migration
-thrashing for multi-buffered shadow-plane displays on discrete GPUs?
-
-Drivers using DRM_GEM_SHMEM_DRIVER_OPS (such as ast or udl) call
-dma_buf_vmap() on the new fb in drm_atomic_helper_prepare_planes() and
-dma_buf_vunmap() -> amdgpu_bo_unpin() on the old fb in
-drm_atomic_helper_commit_planes(), dropping pin_count to 0 every flip.
-
-On the next GPU render, amdgpu_cs_bo_validate() uses bo->allowed_domains,
-but amdgpu_bo_placement_from_domain() marks TTM_PL_TT with
-TTM_PL_FLAG_FALLBACK on dGPUs when preferred_domains includes VRAM.
-ttm_resource_compatible() skips it, migrating the fb back to VRAM via SDMA.
-
-Each page flip then incurs two full-framebuffer PCIe/SDMA migrations
-(VRAM to GTT on vmap and GTT back to VRAM on the next CS) plus move-fence
-stalls, rather than keeping the buffer in GTT.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224021936.1118=
-69-1-oushixiong1025@163.com?part=3D1
