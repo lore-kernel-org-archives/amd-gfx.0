@@ -2,94 +2,85 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39937606A31A
-	for <amd-gfx@archiver.kernel.org>; Fri, 25 Dec 2026 09:34:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33992606A31A
+	for <amd-gfx@archiver.kernel.org>; Fri, 25 Dec 2026 09:35:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=0x0f.com header.i=@0x0f.com header.a=rsa-sha256 header.s=google header.b=FUt9E0bm
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J5OQNE0Z
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id CBA1610F389;
-	Fri, 25 Dec 2026 09:34:36 +0000 (UTC)
-Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
- by gabe.freedesktop.org (Postfix) with ESMTPS id E3F1510E6FA
- for <amd-gfx@lists.freedesktop.org>; Wed, 23 Dec 2026 16:12:25 +0000 (UTC)
-Received: by mail-dl1-f54.google.com with SMTP id
- a92af1059eb24-1b589050416so1850703c88.0
- for <amd-gfx@lists.freedesktop.org>; Wed, 23 Dec 2026 08:12:25 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798042345; cv=none;
- d=google.com; s=arc-20260327;
- b=QVC4BdSB+XVrlvRr2Aqj6NFuja1MAQNboQgHOueQPocXm0u5BrXs2bFNmCfJIRN/Xb
- 489f5Ufpi8HRSGQvMOdO4YwTy5GCpHKRckwcvdLRQmT325WNciAddGrdH9F6p9X+s4Ia
- TNevUnLZ2j4uDH9pEIO0azq1Dp+niXTiQqnyeJnp5hCW04kOAOSLe+5WlZVs7+R38u7V
- 9s1PDetJRS+QKCLWMkgdtZJ0ywgxzHwG+IFHYI1/oj3US8VpEwRm0T4hnfClErtC3wX3
- btXKKTyt6Q51zThxVMsGnlJQWC7ZJlKK9bUNKwwHGNsW/wCSxze4aJ90GGklojFkgP1b
- vRbQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:dkim-signature;
- bh=cIeslZwyJYy4YoHzrocpHxjW64c4ne1oxkCVhDf8ycg=;
- fh=Srw6CyOJEdWWWJnguWXJALcTw++WcWKkxRG6bYuuGRI=;
- b=EOXLrYGNxeEw2MPuL8ybwoKFHuDK6k1eXhFgitT1w9BIzx9OAsND1jlFthNbnTEsNL
- qyuX9sb8E/ExT2kkvgecAULCbCjRwg3QKc+rZk8c5tIYZ+CIxnPzLVuj+WRZ0TsXa2Yj
- ZQ44mVJl7/eS/NGc0yN9bmyDUEeEefyuPOXU0Lyoz+lH8zHqoBxReQyk4PLi1RPghu/N
- tx9i5xyLE50ttI0te2VjnS3TUg0QJQNnDpEMgBByc6BpfiflGDQ4OrOU1Ctg4mi+KNl2
- CfiwyFOizZaLEGbgw3YIHujCk4jEGGaYzF4D80v/BL4ed6WesoQcRdt/t8QcRCwM35ue
- PQeA==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	by gabe.freedesktop.org (Postfix) with ESMTP id BE64710F3A5;
+	Fri, 25 Dec 2026 09:34:55 +0000 (UTC)
+Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com
+ [209.85.216.53])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6621F10E4F8
+ for <amd-gfx@lists.freedesktop.org>; Thu, 24 Dec 2026 13:23:16 +0000 (UTC)
+Received: by mail-pj1-f53.google.com with SMTP id
+ 98e67ed59e1d1-3bb812cb6deso1281736a91.2
+ for <amd-gfx@lists.freedesktop.org>; Thu, 24 Dec 2026 05:23:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=0x0f.com; s=google; t=1798042345; x=1798647145; darn=lists.freedesktop.org; 
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=cIeslZwyJYy4YoHzrocpHxjW64c4ne1oxkCVhDf8ycg=;
- b=FUt9E0bmwLW8lwkIxmb+teEuS7slz2h64daMX35irNHahineQA6fuhLG8j5gZU920n
- x1w5ApuJFXmxphLSvac1T5Kyas1EympcABxqoCNa2FPoHdqje+Cd7pYpgSv5dRwSov5U
- jx58G684UZksfXA/DPAhbk2BV/xiSiH/KnBKg=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798042345; x=1798647145;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+ d=gmail.com; s=20260707; t=1798118596; x=1798723396; darn=lists.freedesktop.org;
+ h=message-id:date:references:in-reply-to:cc:to:from:subject
+ :content-transfer-encoding:content-type:mime-version:from:to:cc
  :subject:date:message-id:reply-to:content-type;
- bh=cIeslZwyJYy4YoHzrocpHxjW64c4ne1oxkCVhDf8ycg=;
- b=Tyd+I/4viCQtQNdzIny40ue/IB5HLEkxDuCNQH3ikRFsn1pvjURTJbcvcP0a7j04AO
- GPvTl1SkC8lRlAfqDFbVAG3l2pGbrHiN01cZGqvOKw1QvcxfcjxQruq0MBV0fvIPK5Ju
- 2opPnBdkoU5KjbqEbrvtnw3hhmZv2E47HT3lcd8JgZE1lMvThd5JJAv1zuWAxrLo92W4
- oQ5vQjjUqheMCk2J22onIlioOgSX1qoQiUxxDgZbWUKWs4En/rjHqGSl7qEelwGUfmmA
- jLCIc8eoGqkT4p+k/bNAMDkzxw3OCoTPyRkZ/9+OEa7AmR6DUmnUstHhxyUvdzc7KRAT
- Je9g==
+ bh=D0X19CLRjvbAyAeQwVyks2/dHT91jB0JZtGY+/VAHCk=;
+ b=J5OQNE0ZuhqPQovSdjtiQ8h9sgMLYKszZlxd/zLfUbvXJmS5DrWj6EnIgeVStus4rf
+ +1z+nTCuWWWwHOHvwwMzQy85y6thzx0bPnQlH7HHWPPLA3adVLWcUcYjLawavpEGRsgZ
+ jby5n8D5MynDny+TQOnFkyQHwLXsXalv+Rqe2QUgIPK7z/wLVIoTyZYmYXIj8c9lp9bA
+ 2sP8FJmb7Bc5nniUY2wDcpK6rM579+YOLkAOHLdnwnORqq3UHdaAn/VRJUNYJ7anAumj
+ OTCKesG4RbQ5unWexBOm4WhrcVs8w2W/v/01ki1CpQP3SuWDw4Um40YKsRaCs2EoNyOU
+ fOHA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798118596; x=1798723396;
+ h=message-id:date:references:in-reply-to:cc:to:from:subject
+ :content-transfer-encoding:content-type:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=D0X19CLRjvbAyAeQwVyks2/dHT91jB0JZtGY+/VAHCk=;
+ b=l82TjMrhEd+LvTduXSDV5yYhshOSncaZUVIncMHwB6mvhVfYaAPq25i4EKmulYbLjO
+ KKKDGP6oRBlVXSv1Lue5CBdQkx90gyQb6oc3zvHkVQibwlLhGlRgQmuYwrNLi3PZpD/n
+ +B/otKOX/ECHGTR5xCIy5fDbsKE6KOetUKfxUlK9gNuVQNb9FOXDYpSprv6L0R1ZedZF
+ +6CcN32SLLg+/a5UoZ1C45RVoC0GrAB11mpVknSokUSesLemcwTnRSWraMzxjMprVoyB
+ LLO8EdIxnya4ZeQfh2hIFB/eGi454V/p+G+SdTu1eO/o/KwCAgAgcRWi6pxsC5xwezVW
+ DyTQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErFs9DS9a5bidkRiCybk/YGKqbu9KVXHFDATkuxoz9w3xe8XC2xO8bd51H/u71WsNMZqYqNJmuOr@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uH2xDV11I3gJPvBvEH7FU2kS0w5Omm1iwwErqFz3ptPce0p+BjK
- QNjrG+9Hj98dm3Rqoj2Gxjx2awrKaQHT+7VLbnYfyUuEyKFnbggsaYMJggj/7M14eN8dpRD2AgT
- dmOVCLtztE4mceC8uKgE8iHMGXC2gqga6GK3vW3zVMA==
-X-Gm-Gg: AZFdTZeDttizjGBTNEs9gTYhwCu2z4/kpLAlDl11gzTKIVG0G2QgyCXltat6qQOq4eV
- TX9K6NSQOuwHVt+K5Z8dm5WTToZKgzdFuS5lKNRr/txlGPZcwt7kcC8qZk3bbVH4tJOaDeG8KyZ
- lFClCdz9kOGAZcuM2GyJtFKDtV4qyI2l8lVpMLA+FyRg4AniQsQ2/wzU1S4ShOZZsBCMDNSR+xg
- /tkdzi4BMEuQuvz4cblvrBigOIvjCAXe18WEIwyE+H/PFCXbJIRerC18rgUVtqKRxx/p9eJ2HNc
- R1JAv8jjJeXwUyrbPjBoTD6Dimry2ZeM16nzejQjmB9Ko99zWRhPh153gjuWDnnCMB89Uy1r8AP
- RkaVwZpl4pdD/bO7lFDarUXoXv9b80djsZtIcBqc+O8+bkUJA57rb/kdR+pOykiY2szOt4V/umw
- 55tCFxYxxmOPDFg7q+
-X-Received: by 2002:a05:7023:c9e2:10b0:189:d6bf:7eaa with SMTP id
- a92af1059eb24-1c9b6b6c44dmr4848304c88.16.1798042344856; Wed, 23 Dec 2026
- 08:12:24 -0800 (PST)
+ AL+hErEeLU0wtsaaa+/nP/9Y3rRZvVy06esOMsy6I++aK0g03n3CfjnLabPwvtQsbpcjhqQZnfmQGRCC@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uFI+wcdgCoalWmeEWAhQoMou3j2ipycGgjA1+kIyWwehBPA89h0
+ ASjxAJCDT1G0zvKxjWkXTbl3orekdWDu07qX1BED/asGWRxcDj3UAkSW
+X-Gm-Gg: AZFdTZc55Pd5zix74kbiZ4qIsCI0aOgug+0M4WEgXKDjO0tHIJZ5T4PP3dtLfBqwBqQ
+ QkSX9hpVkn4ZbH7dji2MSGtHHokJ966Ia+7so205tHd3QWh07jqe6PipSLzkbF82HcxDIrs36mv
+ dJ60eGcW06YcRHSpXwUUDb3YrSfI8snYtOTRTggI9V33Etv4rtj+9CuNGAd5w3dJi4urAVkaFlp
+ lz39dyyZQw2EGOhofgBZ17T1ELrQFm6E4HbdjNa1GNwEWU/wGzF8S6o2+hOYzdLIZ7lFmtUlHp/
+ mp3WJ5LwK92hznxalBkexhS+H3mi+xUvmSWhqrI8YLMiTtNBPV6xRXUMYwfeVr+a6Akf4EFeYSH
+ d5niJxhhgsSa/Oh76MxBJaLFf5pPRJHjFQ7zu1XDeMmWLEJqYxiCMAsXpg73EUddcgv8nGGPiJQ
+ 2W9GADhCsktOqhX39zD57+PCDRu5S0mHyveGaAVwAQEmmyKOnbgB3OH//fDEANSJrlta9+KGdZT
+ ZWtu7mgEKd8Zpv/VQ7AtLQNRcNppu1FnqhiNt7HXljGw2gS2XEavjMTl8DmbbRfeHWgOD1RV6w2
+ izwesgymHfHQhCwjdfpWEvJ+gaiskXOWibGR7hTOcuT0H0FfpWhyS75XxVc=
+X-Received: by 2002:a17:90b:4a44:b0:3b8:a67d:ba5f with SMTP id
+ 98e67ed59e1d1-3bbbb487c63mr6882031a91.15.1798118595743; 
+ Thu, 24 Dec 2026 05:23:15 -0800 (PST)
+Received: from [192.168.29.85] ([2405:201:a414:19d6:26e4:d370:f06c:7003])
+ by smtp.gmail.com with ESMTPSA id
+ 98e67ed59e1d1-3bb7c841951sm22534055a91.14.2026.12.24.05.23.10
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 24 Dec 2026 05:23:15 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261222-b4-radeon-fixes-v1-0-874970a1e56d@gmail.com>
-In-Reply-To: <20261222-b4-radeon-fixes-v1-0-874970a1e56d@gmail.com>
-From: Daniel Palmer <daniel@0x0f.com>
-Date: Thu, 24 Dec 2026 01:12:13 +0900
-X-Gm-Features: Aa3M54qUDG2wurucFOeHrLTuNycFwImecSS21cixb-S2SmWTseVRvUBSgO21yr8
-Message-ID: <CAFr9PXk-D4Q=4h0qhzrukZ-R_TZQEZ-JLCUv12hk4ucv5UwR6w@mail.gmail.com>
-Subject: Re: [PATCH 0/5] drm/radeon: bug fixes found on an HP C8000
-To: Matt Turner <mattst88@gmail.com>
-Cc: Alex Deucher <alexander.deucher@amd.com>, 
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Dave Airlie <airlied@redhat.com>, 
- Wu Hoi Pok <wuhoipok@gmail.com>, Thomas Zimmermann <tzimmermann@suse.de>,
- amd-gfx@lists.freedesktop.org, 
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] drm/amd/display: fix USR retraining support check
+From: mdshahid03@gmail.com
+To: mdshahid03@gmail.com
+Cc: austin.zheng@amd.com, jun.lei@amd.com, harry.wentland@amd.com, 
+ sunpeng.li@amd.com, siqueira@igalia.com, alexander.deucher@amd.com, 
+ christian.koenig@amd.com, airlied@gmail.com, simona@ffwll.ch, 
+ amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <179552593350.187453.11405172136554803760.b4-reply@b4>
+References: <20261101104727.141852-1-mdshahid03@gmail.com>
+ <179433297650.153576.17456786292064820559.b4-reply@b4>
+ <179552593350.187453.11405172136554803760.b4-reply@b4>
+Date: Thu, 24 Dec 2026 18:52:58 +0530
+Message-Id: <179811857824.11787.12639158291150651930.b4-reply@b4>
+X-Mailer: b4 0.16.0
 X-Mailman-Approved-At: Fri, 25 Dec 2026 09:34:04 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -101,29 +92,79 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Matt,
+Hi,
 
-On Wed, 23 Dec 2026 at 05:20, Matt Turner <mattst88@gmail.com> wrote:
-> I tested patch 1 on R100 and R200, and patches 2-4 on an RV730. The
-> R300, SI and CIK changes and patch 5 are only build-tested. If you have
-> an SI or CIK card in a big-endian machine, please try patch 2.
+Can i get some review comment on this patch.
 
-I have a HD2400 (RV610 apparently) running on m68k in an Amiga 4000.
-I have my own set of patches for the radeon driver (big-endian fixes,
-reducing the load on the CPU side, disabling any memory access outside
-of the VRAM as PCI devices cannot see the Amiga's main memory) and
-fixes to mesa.
-It works well enough to have 3D boingballs bouncing around the screen.
+Thanks
+Shahid.
+On 2026-11-24 18:42 +0530, mdshahid03@gmail.com wrote:
+> Hi,
+> 
+> Could you please check this patch and give feedback.When time permits.
+> 
+> Thanks
+> Shahid.
+> 
+> On 2026-11-10 23:19 +0530, mdshahid03@gmail.com wrote:
+> > Hi ,
+> > 
+> > could you please review this patch and give your feedback ,when time
+> > permits.
+> > 
+> > Thanks
+> > Shahid.
+> > 
+> > On 2026-11-01 16:17 +0530, mdshahid03@gmail.com wrote:
+> > > From: Mohammad Shahid <mdshahid03@gmail.com>
+> > > 
+> > > The USR retraining support check tests the address of
+> > > USRRetrainingSupport[j] instead of its Boolean value.
+> > > 
+> > > Since the address of the array element is non-NULL,the
+> > > condition can always true, even when USR retraining is
+> > > required but not supported.
+> > > 
+> > > This issue is reported by script test_addr.cocci.
+> > > 
+> > > Signed-off-by: Mohammad Shahid <mdshahid03@gmail.com>
+> > > ---
+> > >  drivers/gpu/drm/amd/display/dc/dml2_0/display_mode_util.c | 2 +-
+> > >  1 file changed, 1 insertion(+), 1 deletion(-)
+> > > 
+> > > diff --git a/drivers/gpu/drm/amd/display/dc/dml2_0/display_mode_util.c b/drivers/gpu/drm/amd/display/dc/dml2_0/display_mode_util.c
+> > > index a8519f547dce..74cb65687a50 100644
+> > > --- a/drivers/gpu/drm/amd/display/dc/dml2_0/display_mode_util.c
+> > > +++ b/drivers/gpu/drm/amd/display/dc/dml2_0/display_mode_util.c
+> > > @@ -412,7 +412,7 @@ void dml_print_mode_support(struct display_mode_lib_st *mode_lib, dml_uint_t j)
+> > >  	dml_print("DML: MODE SUPPORT:     Host VM or Immediate Flip Supported        : %s\n", ((mode_lib->ms.cache_display_cfg.plane.HostVMEnable == false && !mode_lib->scratch.dml_core_mode_support_locals.ImmediateFlipRequiredFinal) || mode_lib->ms.support.ImmediateFlipSupportedForState[j]) ? "Supported" : "NOT Supported");
+> > >  	dml_print("DML: MODE SUPPORT:     dram clock change support                  : %s\n", mode_lib->scratch.dml_core_mode_support_locals.dram_clock_change_support == true ? "Supported" : "NOT Supported");
+> > >  	dml_print("DML: MODE SUPPORT:     f_clock change support                     : %s\n", mode_lib->scratch.dml_core_mode_support_locals.f_clock_change_support == true ? "Supported" : "NOT Supported");
+> > > -	dml_print("DML: MODE SUPPORT:     USR Retraining Support                     : %s\n", (!mode_lib->ms.policy.USRRetrainingRequiredFinal || &mode_lib->ms.support.USRRetrainingSupport[j]) ? "Supported" : "NOT Supported");
+> > > +	dml_print("DML: MODE SUPPORT:     USR Retraining Support                     : %s\n", (!mode_lib->ms.policy.USRRetrainingRequiredFinal || mode_lib->ms.support.USRRetrainingSupport[j]) ? "Supported" : "NOT Supported");
+> > >  	dml_print("DML: MODE SUPPORT: ===============================================\n");
+> > >  }
+> > >  
+> > > -- 
+> > > 2.43.0
+> > > 
+> > > 
+> > > 
+> > 
+> > 
+> > 
+> > 
+> 
+> 
+> 
+> 
 
-I will merge your patches and test.
 
-Thanks,
-
-Daniel
