@@ -2,73 +2,77 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0B0F606A31A
-	for <amd-gfx@archiver.kernel.org>; Fri, 25 Dec 2026 09:34:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CC7F606A31A
+	for <amd-gfx@archiver.kernel.org>; Fri, 25 Dec 2026 09:34:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xDKSvWLo
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=syzy2mxC
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 223C110F37F;
-	Fri, 25 Dec 2026 09:34:18 +0000 (UTC)
-Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com
- [209.85.214.176])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3D78210E422
- for <amd-gfx@lists.freedesktop.org>; Fri, 25 Dec 2026 08:17:51 +0000 (UTC)
-Received: by mail-pl1-f176.google.com with SMTP id
- d9443c01a7336-2f7607efdb3so30549875ad.3
- for <amd-gfx@lists.freedesktop.org>; Fri, 25 Dec 2026 00:17:51 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4DBEC10F385;
+	Fri, 25 Dec 2026 09:34:21 +0000 (UTC)
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com
+ [209.85.128.50])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 3BEE110E116
+ for <amd-gfx@lists.freedesktop.org>; Fri, 25 Dec 2026 03:28:11 +0000 (UTC)
+Received: by mail-wm1-f50.google.com with SMTP id
+ 5b1f17b1804b1-4bd97590eb2so26262635e9.2
+ for <amd-gfx@lists.freedesktop.org>; Thu, 24 Dec 2026 19:28:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798186671; x=1798791471; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1798169289; x=1798774089; darn=lists.freedesktop.org;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=5GTw/H5gF6yL9vf2LKeTqnUCTsGYO0LdqTIYzM4OGMg=;
- b=xDKSvWLopA+2LvGAzL+6tPep6U0LHgoOgrNFJAAQzHm60t2uMgmw8W5m5dXghBtM+0
- fbGZMxJkF8LAbzesoI5zXpp/qpVm90vKwoGRXJnkDFjmXxda9eNGhtIKn1eGfeSAIj6c
- OsmR8xQDzKt6mjpD3T6WMV5OmTsofRd58jqmLjTLbUL50jQVvQkG5e77OGwFQqbyPD49
- J6CjUBBRVrQX2FQHR0uc6fxwPG/Ltc6/D1/t65R8Yyw7uOrwbQOwe8nvia4hRr4nKA8K
- ObCupRP9Md9ciVW11zRMYm6MNgeJo/xho0gSQYYFxAv1SzdD096lZ9UaIJSZUZSCyjMC
- xsaQ==
+ bh=mq4H4FGrbG850CgOFUockdYUK1uRSIMBkHMv4XGLMPI=;
+ b=syzy2mxCQYZeksQdVjPx/HytxXxGbmZsXzCAZ1a5Xu7+FeKvL1tr2Boj2NRk+Q+tzp
+ D8Buvt73OpS9whdz1cWQHJEYqAXjSxQnwpeW0mZ676WyAjfr2kDMHXB+H2R2ti09/rIv
+ i3LS3W4e/0UdV01YTcr5RIoRQwu23FXg8BPXIqPq31R+q7uaMkd6+3MVHOlZCI/R+khv
+ X9wgfnn1PIbqRzPZhhxTSjn50hbBvDLNYwCDOlYJ1jVXhWgC57r0/DH9d8z4ZlEtTRiD
+ AU8uAG7f3I3zf8Ny3084HsraD6RRxVNUJ3Cegx2300tt4gXCyWosU0Q/W3zCzuwPbUaF
+ tWyw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798186671; x=1798791471;
+ d=1e100.net; s=20260707; t=1798169289; x=1798774089;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=5GTw/H5gF6yL9vf2LKeTqnUCTsGYO0LdqTIYzM4OGMg=;
- b=hmE1VvePuiCv1e4Nmc0Xv/+dO880DQtfv9ThUwFaEQ/A1QYGnY9EiRfkkhOKeuL06e
- RQWqQ+KfthTQV+bfCwjoDJyiZGgeDgbz/Qg7wVj3qtwCwal2SEy0ChXjonTlac++3a/1
- yMGSa/ecNtsVpQxvo8zd4pJ+4Tv3avOXtH6qxQEKJ+4fLxEEcXJDE0WE9TGvf7NyCPt9
- P6GSN9Z8jMsINHcud3mV9eZSbfs2oKn/zGoNYdMVcsKH+4WgjfshxkIaJrZUtnbgpfFE
- 0yOxHO2jGrpmAZRNIf1CNpGavDWAEfeVLaz6lmy48M85B3CJiVytBYfI0hxwywxir3yT
- aO9g==
-X-Gm-Message-State: AB4q+uG1fmhjdY+IIogaoqXBUYBzHEs0kqrAYYDbvfmrpxKi9eS5bdej
- mxFumP7Eo42iae/n45Oboxg3crZfdBTPgAJgkaJnqD5/qQ+1OVPPRp/k
-X-Gm-Gg: AZFdTZfQSJHJna4PT6PP8apC0ZE0kdSMpG8l0scQgKPz0eZKM9ayf1MyAzZUgziKUyI
- 5ALwSn4AbcuN3RAgGWJGNHYnVKJAjP9ivJLlS06GKRoRdVp14aFr0ghKMIEjgiMHeHR45yo9cef
- 9hFD8um0rHUY2NA2/989aRYDbjuBjKauOa42QNXEWuFWVpxo4oQ/XTP30FaIKjzaw6so1lZC+mP
- VMLLpLhU+0mBpbLnTa+bB5ISQIgvasu46uviCCjbtMC9zIw2vKIr2Ayj1z3M7H7f+fFejYwRFC+
- aE0S/H3Q90farBpWr2tJMFl+Pt5zs8QMZaXjZkyiIEUzZqr6OLwG3OkK7BUb4lWgvCkWPdtP9Vh
- 1gPFf807kDursLqGQh1Gj5QFCpuajHJrQ8+c2dBrclb7tEz8y02C9wDO2UB8UZDtzxABn6DAPxM
- JYEEwYBQI1pSwIuSd2uLa6YRPInjQemhPPzU1CCeLcNzi7nWRuU/yugbl9TXfQU4WRSNczXtl+W
- 7EJVppcEXqqlJhVFLFziJAJqW66UDF8iiBgawHmBP8b8O7UYUkpFeY48LTdQppjDHIZ6yISD2Rx
- cldmm5yWj+3vEGGsrRSXa8U7eZVrIbam8yW4W7kz5/cFqN4XyOgCahu7evOnNHCzfxDd79LdYBO
- uv/yaZb8=
-X-Received: by 2002:a17:90a:d2ce:b0:3bb:758c:9d51 with SMTP id
- 98e67ed59e1d1-3bbbae9fa73mr8538234a91.6.1798186670703; 
- Fri, 25 Dec 2026 00:17:50 -0800 (PST)
-Received: from localhost.localdomain ([175.159.215.10])
+ bh=mq4H4FGrbG850CgOFUockdYUK1uRSIMBkHMv4XGLMPI=;
+ b=mOc/QU9bMNARQ8m35BbBrBcLl9gDM1aKMCfkzXS5xP+xaHWfU4DklEKnceH9dc9b/W
+ FOeD1FJtRRyjJL+fbXtU1LLQh7x5NvY+zoZX0ufSTzl3lH20sSXtAm4kKl4Psf8Q/6hD
+ aG0m/2FzTfeTn+pq32rf8C3AYM6FUxHbrDpSGsJEx0kDtgTKYKQjkx1l5LF3PvX4j4qV
+ 4Wd9tKdSiMqpdHF31AD9NmGWDgVCLC+CymaniDxzEUwBdG9hkcQX26hx11qOcsltW2Mm
+ AKZ+MrRymQDxNoMZcf8kYhFoPwQCNSbK9Hdmo+l9nvmz0Xje9dVOQBGCoG+uAS0j3A7n
+ NzwQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErGjy2l8PLCLoQu8hCt4UgL0EnJPGwm6/GvgNqV69JuhNV7IntelqWhVbmIrgKbcBbTD2HiIHYpC@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uGRT2o4Evb95oV64i7O5Aa9h5gtPIOxcWYWHp3cYwTx8yONvHZI
+ vCvHJqsD2J1Wqz9WjudCHHNJMReYWMWYM3NGaur/qZ7GY89oe8UurEP8
+X-Gm-Gg: AZFdTZf04CFOgZbsTV4s75j62LISRMxkh7iYURipsr6mNedTvTg46Z8BFi9ljEV2JYc
+ 9aCAS02/ayqOHn3OnbtU4Kg0BzOKC5EqNFUVMwq9F6BcRPtVNp3VDuA6RTeo7z6iE3nQNZtRxry
+ +obJal9QMDEE4HXOoZ8+S/9+6/1gZ8IDdg/hhMtEZunXq1GdclJLaT16HfqQPytP9gTfT6L0tQ8
+ PWCyakJXBLTy1Hym2oETexbdmq0dZFXikHr5lwzEPmOpJXByK0gKhVPasBhTpXlc8t3y3+bjc/B
+ 5LTu82msRLQlXuNDZ4+b5jds5GChsJ3K6chtyWNjaEWH95RBvSLfD1ZDuINiOOilx9OPbZwlVqf
+ ATgm77+Tg0/oJQA+be48BlqS8iiv/0HqPhjzLT41+VKI77DhAZx+bjDSnTpKCOg8EOuC+wLhCht
+ jy4jfQqgnqQ6KF90sHmrpbJj7xKdFwflDVwRH155cDoOUm6pDVunqx7nRhdOa6IstyddZzHr+6c
+ HTqpny7gl8IqaqrlKz5Z7D137UPAP0DtAxbXH/1xnqnsHL7A5hInjNtzedPn5qdsb1Se+hsbUvV
+ sMTMyScyCncs6hgwkt5gUVWkCouf1e0e4Vpl5Fls2gNDCFWtN86wjznPg62LylcsfV3xw5fr6Zk
+ uKErZPdhBIbivD2MauxWDvdl263Nc+my5ZQ==
+X-Received: by 2002:a05:600d:82e3:b0:4bd:d38b:41fa with SMTP id
+ 5b1f17b1804b1-4bdd38b463dmr168900325e9.24.1798169289366; 
+ Thu, 24 Dec 2026 19:28:09 -0800 (PST)
+Received: from sebokgyul (20014C4E32CDF6001DBA4CC705D27875.dsl.pool.telekom.hu.
+ [2001:4c4e:32cd:f600:1dba:4cc7:5d2:7875])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b9afd23eb2sm31356773a91.1.2026.12.25.00.17.48
- (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Fri, 25 Dec 2026 00:17:50 -0800 (PST)
-From: Ginger Li <ginger.jzllee@gmail.com>
-To: harry.wentland@amd.com,
-	sunpeng.li@amd.com,
-	siqueira@igalia.com
-Cc: amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org
-Subject: [PATCH] drm/amd/display: Avoid lock inversion in HPD RX offload work
-Date: Fri, 25 Dec 2026 16:17:47 +0800
-Message-ID: <20261225081747.36195-1-ginger.jzllee@gmail.com>
-X-Mailer: git-send-email 2.46.0
+ ffacd0b85a97d-4eff8187493sm22567515f8f.33.2026.12.24.19.28.08
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 24 Dec 2026 19:28:09 -0800 (PST)
+From: Gyula Sebok <gyula.sbk@gmail.com>
+To: Alex Deucher <alexander.deucher@amd.com>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>
+Cc: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ Gyula Sebok <gyula.sbk@gmail.com>, stable@vger.kernel.org
+Subject: [PATCH] drm/amdgpu: bring back the bo list mutex
+Date: Fri, 25 Dec 2026 04:27:00 +0100
+Message-ID: <20261225032700.373286-1-gyula.sbk@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -86,49 +90,109 @@ Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-dm_handle_hpd_rx_offload_work() holds dc_lock while
-force_connector_state() takes hpd_lock. The HPD handler 
-handle_hpd_irq_helper() takes hpd_lock first and dc_lock second, 
-possibily creating an ABBA deadlock when an automated test request 
-changes connector timing and a hotplug event arrives concurrently.
+The bo list entries still hold the hmm range of each userptr BO. When two
+threads submit with the same list they overwrite and free each other's
+range, and we end up with a use-after-free or a NULL pointer dereference.
 
-Drop dc_lock before forcing the connector off and reacquire it afterward.
-This also avoids holding dc_lock across msleep(100).
-
-This potential bug was found by an experimental static analyzer 
-for concurrency bugs.
-
-Fixes: 0618dec49415 ("drm/amd/display: Move HPD and IRQ handler code to amdgpu_dm_irq")
-Signed-off-by: Ginger Li <ginger.jzllee@gmail.com>
+Fixes: a300c90f0090 ("drm/amdgpu: Remove the bo list mutex")
+Cc: stable@vger.kernel.org
+Signed-off-by: Gyula Sebok <gyula.sbk@gmail.com>
 ---
- drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c
-@@ -1176,10 +1176,15 @@
- 		dc_link_dp_handle_automated_test(dc_link);
+Notes:
+    Tested on an RX 6900 XT in a VM, with KASAN and lockdep. My reproducer
+    crashed the unpatched kernel in all five runs, with the patch five runs
+    were clean. I can send the reproducer off-list.
+    
+    I also forced errors in amdgpu_cs_parser_bos() and amdgpu_cs_submit(), and
+    the list was still usable after each of them.
+    
+    Not a clean revert, amdgpu_cs_ioctl() frees the ranges on errors now and
+    the unlock has to come after that.
+    
+    I can move the fields into the parser instead if you prefer that.
+
+ drivers/gpu/drm/amd/amdgpu/amdgpu_bo_list.c | 2 ++
+ drivers/gpu/drm/amd/amdgpu/amdgpu_bo_list.h | 3 +++
+ drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c      | 5 +++++
+ 3 files changed, 10 insertions(+)
+
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_bo_list.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_bo_list.c
+index ce1d08f112a8..15b0a703fdc0 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_bo_list.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_bo_list.c
+@@ -47,6 +47,7 @@ static void amdgpu_bo_list_free(struct kref *ref)
+ 	amdgpu_bo_list_for_each_entry(e, list)
+ 		amdgpu_bo_unref(&e->bo);
  
- 		if (aconnector->timing_changed) {
--			/* force connector disconnect and reconnect */
-+			/*
-+			 * force connector disconnect and reconnect; drop dc_lock as
-+			 * the HPD handlers take hpd_lock before dc_lock
-+			 */
-+			mutex_unlock(&adev->dm.dc_lock);
- 			force_connector_state(aconnector, DRM_FORCE_OFF);
- 			msleep(100);
- 			force_connector_state(aconnector, DRM_FORCE_UNSPECIFIED);
-+			mutex_lock(&adev->dm.dc_lock);
- 		}
++	mutex_destroy(&list->bo_list_mutex);
+ 	kvfree(list);
+ }
  
- 		test_response.bits.ACK = 1;
+@@ -127,6 +128,7 @@ amdgpu_bo_list_create(struct amdgpu_device *adev, struct drm_file *filp,
+ 
+ 	trace_amdgpu_cs_bo_status(list->num_entries, total_size);
+ 
++	mutex_init(&list->bo_list_mutex);
+ 	return list;
+ 
+ error_free:
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_bo_list.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_bo_list.h
+index bde912150824..53ffe3d6af6e 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_bo_list.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_bo_list.h
+@@ -50,6 +50,9 @@ struct amdgpu_bo_list {
+ 	unsigned first_userptr;
+ 	unsigned num_entries;
+ 
++	/* protects range, user_invalidated and bo_va in the entries */
++	struct mutex bo_list_mutex;
++
+ 	struct amdgpu_bo_list_entry entries[] __counted_by(num_entries);
+ };
+ 
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c
+index 71e2b83faa12..044b63a3e9c4 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c
+@@ -911,6 +911,8 @@ static int amdgpu_cs_parser_bos(struct amdgpu_cs_parser *p,
+ 	else
+ 		list = p->bo_list;
+ 
++	mutex_lock(&list->bo_list_mutex);
++
+ 	/* Get userptr backing pages. If pages are updated after registered
+ 	 * in amdgpu_gem_userptr_ioctl(), amdgpu_cs_list_validate() will do
+ 	 * amdgpu_ttm_backend_bind() to flush and invalidate new pages
+@@ -1026,6 +1028,7 @@ static int amdgpu_cs_parser_bos(struct amdgpu_cs_parser *p,
+ 		amdgpu_hmm_range_free(e->range);
+ 		e->range = NULL;
+ 	}
++	mutex_unlock(&list->bo_list_mutex);
+ 	return r;
+ }
+ 
+@@ -1405,6 +1408,7 @@ static int amdgpu_cs_submit(struct amdgpu_cs_parser *p,
+ 	amdgpu_vm_move_to_lru_tail(p->adev, &fpriv->vm);
+ 
+ 	mutex_unlock(&p->adev->notifier_lock);
++	mutex_unlock(&p->bo_list->bo_list_mutex);
+ 	return 0;
+ }
+ 
+@@ -1523,6 +1527,7 @@ int amdgpu_cs_ioctl(struct drm_device *dev, void *data, struct drm_file *filp)
+ 		amdgpu_hmm_range_free(e->range);
+ 		e->range = NULL;
+ 	}
++	mutex_unlock(&parser.bo_list->bo_list_mutex);
+ error_fini:
+ 	amdgpu_cs_parser_fini(&parser);
+ 	return r;
 -- 
-2.46.0
+2.56.1
 
