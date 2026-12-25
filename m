@@ -2,44 +2,83 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDFF3606A691
-	for <amd-gfx@archiver.kernel.org>; Fri, 25 Dec 2026 09:49:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 539ED606A322
+	for <amd-gfx@archiver.kernel.org>; Fri, 25 Dec 2026 11:09:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TYPiZYM7
+	dkim=pass (2048-bit key) header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=WQwlsRiY
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7D67610F3A9;
-	Fri, 25 Dec 2026 09:49:13 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id AF0AB10F3A9
- for <amd-gfx@lists.freedesktop.org>; Fri, 25 Dec 2026 09:49:07 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id CCC89609E2;
- Fri, 25 Dec 2026 09:49:06 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7132D1F000D9;
- Fri, 25 Dec 2026 09:49:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798192146;
- bh=WeE370fohkamEoyf1qRxe1kwg4Jyu1NdKR5Bvk6WcPA=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=TYPiZYM7j1mQBfYOCoxqgMIXjPeRougPJyjJkXdhMiovkdxxTqrvHZxQ9r3+iD3Ay
- YnXJs/9PZFmCOVLL7Y+n/INY6QT2fC5Ql+6uIeG0ldaT3/QA9kF5YhJdZ50uglY3pw
- AcPfx4tUTBHZ5CHV8+5+E6cbGeB5DBURr8glZ2d56EmtKiTvznoLbL9yjkR0JFrrIK
- ehAzqXWad6NHTrEqTUWxRwsflExJuhN1eHPxMxfMZXRkMuuzQRnvw5rxAL7DtSmCwn
- T5K/j0D6hV0UCC+BJSmH7lQlJvzbGuHazCCj3F5Seu6BUyTs2/7ws+fS0kdizWqZ7j
- lhxB48rGcG0Tw==
-Message-ID: <sashiko-outbox-288131@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/2] drm/amd/display: Take dmub_lock per poll step in
- the DMUB wait
-To: "Martin Schaaf" <martin@mascha.me>, amd-gfx@lists.freedesktop.org
-In-Reply-To: <09d8981f4255575a50fea4604f90114c967b0ba9.1798037621.git.martin@mascha.me>
-References: <cover.1798037621.git.martin@mascha.me>
- <09d8981f4255575a50fea4604f90114c967b0ba9.1798037621.git.martin@mascha.me>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id DF5E810E436;
+	Fri, 25 Dec 2026 11:09:04 +0000 (UTC)
+Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com
+ [209.85.216.49])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id AA2B610E436
+ for <amd-gfx@lists.freedesktop.org>; Fri, 25 Dec 2026 11:08:58 +0000 (UTC)
+Received: by mail-pj1-f49.google.com with SMTP id
+ 98e67ed59e1d1-3b59bcb3301so2148591a91.0
+ for <amd-gfx@lists.freedesktop.org>; Fri, 25 Dec 2026 03:08:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=tle.id.au; s=google; t=1798196938; x=1798801738; darn=lists.freedesktop.org; 
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=Dab14qOTmP1mUKUKpbfYPQwmKYneQ41HebPaygetDR0=;
+ b=WQwlsRiYezkEEkb/c5t98iLbGYmBDqRFQBo/4SHjGCTcX/ssKFS+GdNBxTh5nmrL6b
+ mcay4yLI+jx1c8WFi3DRZibu918ioJ6fBdDQ9hPWYx8ONGab/dqJDGwXcxR9eUMDGAy8
+ hp0GEXiZ+HSY7ZI4EtQsTnoDIzlw3OF99SbKMFYfEu+GIHIh8fDlQIOArDfc6PHq5CM9
+ MS3HiMQee8nCj6vnH4mpSMIpNx40EEo4+Ljo7aQcUGwl+c01B2ZBEfkuUxg8o/6q6eMQ
+ MYbbyWIMd32MUtgQS+JWURfrMXTc/mk9bWA/ma1xV11HYldH6h2vUzxxrgnimhVbi8DN
+ wcyA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798196938; x=1798801738;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=Dab14qOTmP1mUKUKpbfYPQwmKYneQ41HebPaygetDR0=;
+ b=eLRxgkGF6ipz2JwcAP8Y9QH989YSk+lLA3bSkp22EhIAH69+dCgGjqlUpvNjmRe8zH
+ kHxLKWoEU/uuh4Z8vLdel+WQqJvRuI/A6aNGaY3X5sBdgkR2xaBfkbI+cGnuqsaOcmNG
+ SmgWIQHpxfPkAlNIBKhnSturcq3FEV2SfZQnimo3EUF3arQjGJoBJc6GabKXVB5pSe+Q
+ WqlwxSTpIihCI7Ub5DFX7fA5vDvs4Xp2XyCj+ny2Q5tMG/EIqu35W0P7QeHjAfBAkrxH
+ MTVXex54++OKlxzKoBsxxHWOjml0wVcOv30SQVchfMjUWubzCf0+npO0lX4vtNnTEzjE
+ wxpA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErHBx5QA7RKDPctB9ER1rLfMzf8C6yMhVXBf5SO79PqvkDG/q7PbYbFXHbNo/YJwIPPRagpxTMSk@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uGXHfHdzuJnhdCFP0Q3899GtdO8yEIhCIXvL/aI2HmkJslLAETC
+ XimvN0uGuAmrC7mlbPD1isr7jPc1XajRUHZbUTv1jLXqWS8VTabui7MYibrhBr8LCY4=
+X-Gm-Gg: AZFdTZfsbM2Li39HkpCe2kemPbCWDhSCqMcdOLtFWC8CO3ZwgpXKZsin+3aOEATNP6A
+ tO+eJSEYHDibp2q53FWb2463nI/mtyFVAALBU6Lp9/lPIfVNhuVFvDQp77Zj0FoHFmAHnm345Tr
+ 9XROw42Ck91jflsVICkcrVC6zj8TcygSwuL1/JDibWs/P7Q2+jB/YWH6LiBOMB+P3Pf1xEU5Z/G
+ sceQS8R3sFC3B8Q0w+dD+/4QdJWxsIkmKu7bPoZfW1Hj0kdjL9wPw5nzZoIZ3GAdlUPQ75N4NTH
+ HKTTLCHtKhji1l7kJp4Ke5eGv7LjjV7DhhLx9DKcUORu9Us3M/P7KQ597HhKPwh8qD99xFEJcTZ
+ kk5EYvBlPbTWOMkHLoQCYPrsAgP5/pJdyq1PQgvE3sxmxMtcke57vkd21gHVGaa9+yy34I49riA
+ p12O+cnS2+002l1L/QBj7mdexsbJgKosowkgiU3wJKOSDCQFdp2kLRgeYFMsoVyGVtSl/cUb3Lq
+ suSCxOwdzcy0iYRJZmNS5N8FtKqbQp1bs1uXidCCWC51lP93RiS01NSBpWiMylHkpB4K8sIYd1+
+ fXmZw1BcdgcC1PzLmxsN04qB4XIW3bW2zLfEQzdQLCEIQ8IEEjilcox1357CHQo+IFbMR30UOlQ
+ caOdRczioRwOGHUpxACJE+VmGLD5jFPXTfS/eMWtsCX/o6BivvQ==
+X-Received: by 2002:a17:90b:5590:b0:3bb:88b7:ff74 with SMTP id
+ 98e67ed59e1d1-3bbbaead447mr6999841a91.4.1798196937929; 
+ Fri, 25 Dec 2026 03:08:57 -0800 (PST)
+Received: from MacBookPro.lan (112-213-188-224.dyn.ip.vocus.au.
+ [112.213.188.224]) by smtp.gmail.com with ESMTPSA id
+ 98e67ed59e1d1-3bb75416c47sm28122617a91.13.2026.12.25.03.08.53
+ (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+ Fri, 25 Dec 2026 03:08:57 -0800 (PST)
+From: =?UTF-8?q?Trung=20L=C3=AA?= <8@tle.id.au>
+To: Alex Deucher <alexander.deucher@amd.com>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+ amd-gfx@lists.freedesktop.org
+Cc: Mario Limonciello <mario.limonciello@amd.com>,
+ Lijo Lazar <lijo.lazar@amd.com>, Tim Huang <tim.huang@amd.com>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ =?UTF-8?q?Trung=20L=C3=AA?= <8@tle.id.au>
+Subject: [PATCH 0/2] drm/amdgpu: Reset the GPU at hibernation freeze without
+ ACPI
+Date: Fri, 25 Dec 2026 22:08:45 +1100
+Message-ID: <20261225110847.37243-1-8@tle.id.au>
+X-Mailer: git-send-email 2.50.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 09:49:06 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -49,164 +88,55 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] drm/amd/display: dm_dmub_cmds_pending() breaks wait on
-  non-empty ring and wrap
-- [High] drm/amd/display: notify-idle dmub_waiters spin causes IPS race
-  and state desync
-- [Medium] drm/amd/display: busy-spin on dmub_waiters under dc_lock
-  stalls up to 500 ms
---
+On a kernel without CONFIG_ACPI the reset that amdgpu_pmops_freeze()
+does after suspending the device never happens: it is decided by a
+function in amdgpu_acpi.c whose non-ACPI stub returns false. On the one
+machine I have, a POWER9 with a Radeon RX 6600 XT, the driver's restore
+callback then fails in SMU resume and the device drops off the bus.
 
-commit 20f0f598e94e68f61837f640693732bd779ba5b4
-Author: Martin Schaaf <martin@mascha.me>
+Patch 1 makes amdgpu_pmops_suspend_noirq() skip the reset for a device
+that amdgpu_pmops_suspend() did not suspend. With ACPI that changes one
+case, described in the patch, which I found by reading the code and
+could not test. Patch 2 needs it and must not be applied without it.
 
-drm/amd/display: Take dmub_lock per poll step in the DMUB wait
+Patch 2 moves the reset decision out of amdgpu_acpi.c so it applies
+without ACPI too. With CONFIG_ACPI it changes nothing.
 
-This commit changes dm_execute_dmub_cmd_list() to release dmub_lock
-between 1 us polling steps for DM_DMUB_WAIT_TYPE_WAIT commands on the
-inbox1 ring, and adds a dmub_waiters counter so notify-idle commands wait
-for active pollers before allowing DMCUB to power-gate.
+Out of scope here: on a kernel without CONFIG_ACPI the device is not
+suspended at all for system suspend, because the stubs of
+amdgpu_acpi_is_s3_active() and amdgpu_acpi_is_s0ix_active() both return
+false. The series neither fixes nor depends on that.
 
-> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_dmub.c b/dri=
-vers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_dmub.c
-> index 31dbbedf6c938..ffd658dbe62fa 100644
-> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_dmub.c
-> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_dmub.c
-> @@ -1054,17 +1054,85 @@ EXPORT_IF_KUNIT(amdgpu_dm_process_dmub_set_config=
-_sync);
+These are the two amdgpu patches mentioned in
+https://lore.kernel.org/r/20261225001229.42119-1-8@tle.id.au
 
-[ ... ]
+Tested for hibernation only, on one machine: a Raptor Blackbird (POWER9,
+PowerNV) with a Radeon RX 6600 XT, v7.4 plus work-in-progress patches
+that add hibernation to PowerNV. The unpatched driver was only run
+through a pm_test "devices" cycle, which failed; details are in patch 2.
+I could not test a machine with ACPI, system suspend, or an APU.
 
-> +/* Whether DMCUB has yet to read the ring entries from start up to end. =
-*/
-> +static bool dm_dmub_cmds_pending(const struct dmub_rb *rb, u32 start, u3=
-2 end)
-> +{
-> +	return (rb->rptr + rb->capacity - start) % rb->capacity <
-> +	       (end + rb->capacity - start) % rb->capacity;
-> +}
+The patches are against v7.4.
 
-[Severity: High]
-Does dm_dmub_cmds_pending() return false immediately whenever inbox1.rb
-already has an unread entry before start?
+Trung Lê (2):
+  drm/amdgpu: Skip the noirq reset when the device was not suspended
+  drm/amdgpu: Make the freeze-time reset decision independent of ACPI
 
-The modulo comparison only tests whether rb->rptr lies in [start, end).
-Because dmub_rb_full() always reserves one 64-byte slot, total unread
-bytes never reach capacity, so whenever any earlier command is still
-unread (such as from a concurrent DM_DMUB_WAIT_TYPE_WAIT caller or a
-preceding DM_DMUB_WAIT_TYPE_NO_WAIT command), (rptr + capacity - start) %
-capacity is greater than (end + capacity - start) % capacity.  The poll
-then exits on the first iteration and returns true before DMCUB consumes
-the command, letting callers like dmub_abm_cacp_get_histogram() read stale
-scratch_mem_fb DMA data or dc_dmub_srv_notify_az_d3_exit() access audio
-hardware before D3 exit.
+ drivers/gpu/drm/amd/amdgpu/amdgpu_acpi.c | 27 -----------------
+ drivers/gpu/drm/amd/amdgpu/amdgpu_acpi.h |  2 --
+ drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c  | 37 ++++++++++++++++++++++--
+ 3 files changed, 35 insertions(+), 31 deletions(-)
 
-If a waiter is delayed while dmub_lock is released and other callers wrap
-rptr a full ring (128 commands) back into [start, end),
-dm_dmub_cmds_pending() also stays true.  With disable_timeout set (the
-default on DCN 3.5+), that causes an infinite busy-wait; otherwise it
-stalls for 500 ms and can trigger spurious DMUB failure handling.
 
-Comparing against the existing 64-bit monotonic dmub->inbox1.num_submitted
-and num_reported counters avoids both problems.
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+-- 
+2.98.0
 
-[ ... ]
-
-> +	spin_lock_irqsave(&adev->dm.dmub_lock, flags);
-> +
-> +	/* A waiter must not read DMCUB registers after DMCUB power-gated. */
-> +	for (us =3D 0; adev->dm.dmub_waiters && dm_dmub_cmd_allows_idle(cmd, co=
-unt); us++) {
-> +		spin_unlock_irqrestore(&adev->dm.dmub_lock, flags);
-> +		if (us =3D=3D DMUB_CMD_DEFAULT_MAX_WAIT_US)
-> +			return false;
-> +		udelay(1);
-> +		spin_lock_irqsave(&adev->dm.dmub_lock, flags);
-> +	}
-
-[Severity: High]
-Can dropping dmub_lock to spin on dmub_waiters let a stale
-NOTIFY_IDLE(driver_idle=3D1) command run after an idle exit?
-
-dc_dmub_srv_apply_idle_power_optimizations() sets idle_allowed =3D true and
-dc_dmub_srv_notify_idle() writes ips_driver->signals to DMCUB shared
-memory before calling dm_execute_dmub_cmd().  A concurrent caller without
-dm->dc_lock, such as amdgpu_dm_process_dmub_aux_transfer_sync() under
-dpia_aux_lock, can wake the hardware while the notify-idle caller spins:
-
-CPU0 (dc_lock)                      CPU1 (dpia_aux_lock)
-dc_dmub_srv_apply_idle_power_optimizations(..., true)
-  idle_allowed =3D true
-  dc_dmub_srv_notify_idle(..., true)
-    ips_driver->signals =3D new_signals
-    dm_execute_dmub_cmd_list()
-      drops dmub_lock, spins on
-      dmub_waiters
-                                    dc_wake_and_execute_dmub_cmd()
-                                      sees idle_allowed =3D=3D true
-                                      dc_dmub_srv_exit_low_power_state()
-                                        ips_driver->signals.all =3D 0
-                                        NOTIFY_IDLE(driver_idle=3D0)
-                                        idle_allowed =3D false
-      dmub_waiters reaches 0
-      queues stale NOTIFY_IDLE(1)   <-- DMCUB may power-gate while awake
-
-Nothing stops new DM_DMUB_WAIT_TYPE_WAIT callers from incrementing
-dmub_waiters while notify-idle spins, so it can also time out and return
-false.  Contrary to the commit message, dc_dmub_srv_notify_idle() ignores
-that return value and still sets needs_idle_wake =3D true, while
-dc_allow_idle_optimizations_internal() records
-idle_optimizations_allowed =3D true without rolling back
-ips_driver->signals or idle_allowed, leaving driver and firmware IPS state
-desynchronized.
-
-[ ... ]
-
-> +	adev->dm.dmub_waiters++;
-> +
-> +	/* Only the status read needs the lock, interrupts run between two read=
-s. */
-> +	for (us =3D 0;; us++) {
-> +		status =3D dmub_srv_update_inbox_status(dmub);
-> +		done =3D status =3D=3D DMUB_STATUS_OK &&
-> +		       !dm_dmub_cmds_pending(&dmub->inbox1.rb, start, end);
-> +		if (done || (!dc_dmub_srv->disable_timeout &&
-> +			     (status !=3D DMUB_STATUS_OK || us >=3D DMUB_CMD_DEFAULT_MAX_WAIT=
-_US)))
-> +			break;
-> +		spin_unlock_irqrestore(&adev->dm.dmub_lock, flags);
-> +		udelay(1);
-> +		spin_lock_irqsave(&adev->dm.dmub_lock, flags);
-> +	}
-> +	adev->dm.dmub_waiters--;
-
-[Severity: Medium]
-Can busy-spinning on dmub_waiters with udelay(1) starve a preempted waiter
-on the same CPU while holding dm->dc_lock?
-
-Because a polling caller releases dmub_lock while dmub_waiters is
-incremented, it can be preempted.  If a notify-idle caller holding
-dm->dc_lock (for example from amdgpu_dm_idle_worker()) then runs on the
-same CPU under CONFIG_PREEMPT_NONE/CONFIG_PREEMPT_VOLUNTARY or at equal or
-higher priority on PREEMPT_RT, the open-coded udelay(1) spin loop never
-sleeps or yields and has no priority inheritance on dmub_waiters, so it
-can spin for the full 500 ms timeout and stall display commits waiting on
-dm->dc_lock.
-
-Each 1 us iteration also bounces dmub_lock and re-evaluates the
-loop-invariant dm_dmub_cmd_allows_idle(cmd, count) under the lock.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/09d8981f4255575a50f=
-ea4604f90114c967b0ba9.1798037621.git.martin@mascha.me?part=3D1
