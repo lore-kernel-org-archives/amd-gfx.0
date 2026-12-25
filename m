@@ -2,44 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDC3D606A320
-	for <amd-gfx@archiver.kernel.org>; Fri, 25 Dec 2026 00:29:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 289FE606A31A
+	for <amd-gfx@archiver.kernel.org>; Fri, 25 Dec 2026 03:18:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ohs624fD
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WdzFeQLk
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 69A1E10E270;
-	Fri, 25 Dec 2026 00:29:37 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1B06910E270
- for <amd-gfx@lists.freedesktop.org>; Fri, 25 Dec 2026 00:29:30 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 867D810E0A7;
+	Fri, 25 Dec 2026 03:18:31 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0E46510E085;
+ Fri, 25 Dec 2026 03:18:24 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 6460B4409D;
- Fri, 25 Dec 2026 00:29:30 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33CBB1F000D9;
- Fri, 25 Dec 2026 00:29:30 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 0266D600F5;
+ Fri, 25 Dec 2026 03:18:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D9B91F000D9;
+ Fri, 25 Dec 2026 03:18:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798158570;
- bh=ooDyQMakcATwofhvGIqIOvNyZMlcVjVGhijzzp+U1LI=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=ohs624fD+1RYHdnZq5PfW8CJSfkTImG0Gmz9g4h6H+AEnHj5z1c/CMwHBNzd7cvmJ
- XZybIWG1AZt7XBmRiOoUAxcgKZF/kVAa0z+Q35mt4d7QBipiJ0CnhGTEhSQXiZ1LO2
- zjKL8ltQX6sNyx8H9VVyEU8VRkl+CkSPikpcOxNEGLV56YJWPvpuLY5QhwPqzi2eBG
- hrhyKDB2NSmZTObquZvDx1fwxBvfUISQKVs5wNlAMy7FJrI7Kom1CmK4RdCxMz4srf
- vZqDdPP2nFUNvtGvDLI1ARU4Fqv1/P+mutcExbayI1GRdTMgE/9Gr/XBtbPFBFBB06
- Xk5CtTbjYSqdg==
-Message-ID: <sashiko-outbox-287785@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH] PM: hibernate: Resume devices when the image cannot
- be saved
-To: =?utf-8?b?VHJ1bmcgTMOq?= <8@tle.id.au>
-Cc: amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261225001229.42119-1-8@tle.id.au>
-References: <20261225001229.42119-1-8@tle.id.au>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+ s=k20260515; t=1798168703;
+ bh=aNHBZXKqU57OosEbVBtiKTRQ9uzmNKv6azcukzg9/zQ=;
+ h=From:To:Cc:Subject:Date;
+ b=WdzFeQLkmSxp4dfq/G6duNZWDaJfpVcHjnCVRfn2VJpQl6hNjc0oH87ZaqWHWpbXK
+ VI7acGZH17y5OxPojIUHUyvmmGwzMOpfjEH1aN2IYu9ryrrK4KrkB7laE23z4t32q+
+ 59HcN/K6s6nDtwtBy6lwyJkkGbFFcwjy2Lxx6J/OLPoaaU9qDDFcXzM/eAMacEhjbq
+ 8A/Z1YS4M2ofCN7L4EaIoix3O/oAg8ToWZ9964j19g4lRQGB8wybwMjKG4W0QYCyfe
+ nHVMnxgnQjzK/6gj/yc2VfeKqztB3XdINolfm9h4murLaDCwKRGzwV6EJAndafn+8G
+ aIi2cxj02pVyg==
+From: Sasha Levin <sashal@kernel.org>
+To: alexander.deucher@amd.com,
+	christian.koenig@amd.com
+Cc: airlied@gmail.com, simona@ffwll.ch, superm1@kernel.org,
+ aurabindo.pillai@amd.com, airlied@redhat.com, Jack.Xiao@amd.com,
+ Likun.Gao@amd.com, xiang.liu@amd.com, nat@pixelcluster.dev,
+ amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
+Subject: [PATCH] drm/amdgpu: map the CSA with VM page flags again
+Date: Thu, 24 Dec 2026 22:18:21 -0500
+Message-ID: <20261225031821.2043543-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 00:29:29 +0000
+Content-Transfer-Encoding: 8bit
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -49,203 +51,49 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 8 potential
-issues to consider:
-- [High] PM: hibernate: duplicate restore() callbacks in
-  hibernation_recover_devices()
-- [High] PM: hibernate: hibernation_recover_devices() skips
-  restore_early/noirq
-- [Medium] PM: hibernate: synthetic poweroff/restore in
-  hibernation_recover_devices()
-- [Medium] PM: hibernate: missing platform_begin() in
-  hibernation_recover_devices()
-- [Medium] PM: hibernate: aborted poweroff leaves devices suspended in
-  recovery
-- [Medium] PM: hibernate: unsynchronized events_check_enabled write
-  races with autosleep
-- [Medium] PM: hibernate: unconditional poweroff/restore pass on failed
-  swsusp_write()
-- [Medium] PM: hibernate: recovery poweroff triggers irreversible wm831x
-  PMIC shutdown
---
+amdgpu_map_static_csa() passes AMDGPU_PTE_* flags to amdgpu_vm_bo_map(),
+which takes AMDGPU_VM_PAGE_* flags. With amdgpu.mcbp=1 or on an SR-IOV
+virtual function, every open file thus maps the CSA as PRT, without read
+or write access for the GPU. On GMC v6 to v8 the driver then also turns
+off CB and TC faults on unmapped accesses, for every process.
 
-commit c05bfbf4253ef9605f62165093b37cf29ce1eb7f
-Author: Trung L=C3=AA <8@tle.id.au>
+Commit c350d9e2684f ("Reapply "drm/amdgpu: fix incorrect vm flags to map
+bo"") fixed this, but the v6.17-rc6 back-merge took the 6.17 version of
+the file, where PTE flags are right. Pass the VM flags again.
 
-PM: hibernate: Resume devices when the image cannot be saved
+Fixes: 0d9f0083f7a5 ("Merge tag 'v6.17-rc6' into drm-next")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+Compile tested only. There is no reproducer, and the effect on a GPU was
+not observed.
 
-This commit adds hibernation_recover_devices() to run a PMSG_HIBERNATE
-poweroff pass followed by PMSG_RESTORE when swsusp_write() fails in
-hibernate(), so drivers that deferred resuming in ->thaw() are resumed
-before tasks are thawed.
+ drivers/gpu/drm/amd/amdgpu/amdgpu_csa.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-> diff --git a/kernel/power/hibernate.c b/kernel/power/hibernate.c
-> index e365e440cd529..c8dcd25791a17 100644
-> --- a/kernel/power/hibernate.c
-> +++ b/kernel/power/hibernate.c
-> @@ -762,6 +762,37 @@ static int load_image_and_restore(void)
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_csa.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_csa.c
+index 11d70fe4f75a9..a25ad16a31985 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_csa.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_csa.c
+@@ -89,8 +89,8 @@ int amdgpu_map_static_csa(struct amdgpu_device *adev, struct amdgpu_vm *vm,
+ 	}
+ 
+ 	r = amdgpu_vm_bo_map(adev, *bo_va, csa_addr, 0, size,
+-			     AMDGPU_PTE_READABLE | AMDGPU_PTE_WRITEABLE |
+-			     AMDGPU_PTE_EXECUTABLE);
++			     AMDGPU_VM_PAGE_READABLE | AMDGPU_VM_PAGE_WRITEABLE |
++			     AMDGPU_VM_PAGE_EXECUTABLE);
+ 
+ 	if (r) {
+ 		drm_err(adev_to_drm(adev),
+-- 
+2.53.0
 
-[ ... ]
-
-> +static void hibernation_recover_devices(void)
-> +{
-> +	int error;
-> +
-> +	pr_info("Image not saved, resuming devices\n");
-> +
-> +	/* Do not let a wakeup event recorded earlier abort the pass. */
-> +	events_check_enabled =3D false;
-> +	pm_wakeup_clear(0);
-
-[Severity: Medium]
-Can this unlocked write to events_check_enabled race with autosleep and
-let a wakeup check abort the recovery pass?
-
-When hibernate() is entered via reboot(LINUX_REBOOT_CMD_SW_SUSPEND),
-autosleep_lock is not held, and autosleep_wq is not freezable.  While
-hibernation_recover_devices() runs, try_to_suspend() can re-enable
-events_check_enabled before blocking on system_transition_mutex:
-
-CPU0 (reboot syscall)              CPU1 (autosleep_wq)
-hibernate()
-  hibernation_recover_devices()
-    events_check_enabled =3D false;
-                                   try_to_suspend()
-                                     mutex_lock(&autosleep_lock)
-                                     pm_save_wakeup_count()
-                                       raw_spin_lock_irqsave(&events_lock)
-                                       events_check_enabled =3D true;
-                                       raw_spin_unlock_irqrestore(...)
-    dpm_suspend_start(...)
-      pm_wakeup_pending()          <-- sees wakeup, aborts with -EBUSY
-
-This also creates a data race with wakeup_source_report_event() reading
-events_check_enabled from interrupt context.  Similarly, pm_wakeup_clear(0)
-resets pm_abort_suspend outside wakeup_irq_lock, racing with
-pm_system_irq_wakeup() incrementing pm_abort_suspend after releasing that
-lock.
-
-> +
-> +	console_suspend_all();
-> +	error =3D dpm_suspend_start(PMSG_HIBERNATE);
-
-[Severity: Medium]
-Does calling dpm_suspend_start(PMSG_HIBERNATE) here expose inconsistent
-platform state to drivers?
-
-hibernation_snapshot() has already called platform_end(), which resets
-acpi_target_sleep_state to ACPI_STATE_S0 on ACPI systems, and
-entering_platform_hibernation is still false.  During ->poweroff(), i915
-and xe check acpi_target_system_state() < ACPI_STATE_S3 and misclassify
-the pass as suspend-to-idle (passing PCI_D1 instead of PCI_D3cold to
-intel_opregion_suspend()), ACPI PCI/device PM skips runtime-resuming
-bridges and _DSW devices, and libata ignores ATA_FLAG_NO_HIBERNATE_SPINDOWN
-and spins down drives unnecessarily.
-
-[Severity: Medium]
-Can running ->poweroff() on an abort path physically power off systems
-with a wm831x PMIC?
-
-Both wm831x_pm_ops and wm831x_spi_pm implement .poweroff via
-wm831x_device_shutdown() with no .restore callback.  When soft_shutdown is
-enabled (as on mach-crag6410), wm831x_device_shutdown() clears
-WM831X_CHIP_ON and cuts power to the running system when hibernation is
-supposed to abort and resume.
-
-> +	if (error)
-> +		pr_err("Some devices may not have been resumed: %d\n", error);
-> +	dpm_resume_end(PMSG_RESTORE);
-> +	console_resume_all();
-> +}
-
-[Severity: High]
-Does jumping directly from dpm_suspend_start(PMSG_HIBERNATE) to
-dpm_resume_end(PMSG_RESTORE) leave devices that resume in ->restore_early()
-or ->restore_noirq() permanently suspended?
-
-For example, sp_pci_pm_ops in drivers/crypto/ccp/sp-pci.c sets
-.poweroff =3D sp_pci_suspend and .restore_early =3D sp_pci_restore with
-.restore =3D NULL.  dpm_suspend_start(PMSG_HIBERNATE) runs ccp_dev_suspend(=
-),
-which sets ccp->suspending =3D 1 and suspends all queue kthreads, and
-skipping dpm_resume_start(PMSG_RESTORE) means ccp_dev_resume() never runs,
-permanently hanging all subsequent ccp_enqueue_cmd() requests.
-
-The same asymmetry leaves SA11x0 MCP disabled (mcp_sa11x0_pm_ops only
-restores in .restore_noirq) and skips pciehp_resume_noirq() on
-runtime-suspended SMART_SUSPEND PCIe hotplug ports.
-
-[Severity: High]
-Will running PMSG_HIBERNATE followed by PMSG_RESTORE after PMSG_THAW
-invoke ->restore() a second time on already-thawed devices?
-
-device_suspend() sets dev->power.is_suspended =3D true even when a driver
-has no .poweroff callback, so dpm_resume_end(PMSG_RESTORE) calls
-->restore() on devices that already resumed in ->thaw():
-
-- vmwgfx has .poweroff =3D NULL and maps both .thaw and .restore to
-  vmw_pm_restore(), double-incrementing num_fifo_resources (causing all
-  future vmw_pm_freeze() calls to fail with -EBUSY) and re-initializing
-  the device without teardown.
-- imx-uart has .poweroff =3D NULL and maps both .thaw and .restore to
-  imx_uart_thaw(), causing an unbalanced clk_disable_unprepare() on
-  sport->clk_ipg.
-- nouveau and radeon skip pci_disable_device() in .poweroff while
-  unconditionally calling pci_enable_device() in .restore, leaking
-  pci_dev->enable_cnt on every failed image write.
-
-[Severity: Medium]
-Can an error or wakeup IRQ during dpm_suspend_start(PMSG_HIBERNATE) still
-leave deferred devices suspended when tasks thaw?
-
-If dpm_prepare(PMSG_HIBERNATE) fails, any unrelated device fails
-->poweroff(), or a wakeup IRQ arrives during dpm_suspend(), dpm_suspend()
-aborts and splices unvisited devices onto dpm_suspended_list with
-is_suspended still false.  device_resume() then skips ->restore() for
-those devices, leaving amdgpu suspended when thaw_processes() runs.
-
-[ ... ]
-
-> @@ -851,6 +882,8 @@ int hibernate(void)
->  				snapshot_test =3D true;
->  			else
->  				power_down();
-> +		} else {
-> +			hibernation_recover_devices();
->  		}
-
-[Severity: Medium]
-Should hibernation_recover_devices() run a full-system poweroff/restore
-pass unconditionally here, including in HIBERNATION_SUSPEND mode?
-
-amdgpu_pmops_thaw() already resumes the GPU when
-pm_hibernation_mode_is_suspend() is true, so running a synthetic
-PMSG_HIBERNATE/PMSG_RESTORE cycle in HIBERNATION_SUSPEND mode is redundant
-while still resetting unrelated devices.  At the same time, other
-post-snapshot abandonment paths (HIBERNATION_TEST_RESUME failures,
-power_down() rollbacks, and /dev/snapshot aborts) remain uncovered; a
-targeted pre-thaw recovery hook or notifier before thaw_processes() would
-cover all of them without touching unrelated devices.
-
-[Severity: Medium]
-Does calling hibernation_recover_devices() unconditionally on every
-swsusp_write() failure introduce an avoidable multi-second O(N_devices)
-latency regression even when no driver deferred ->thaw()?
-
-In addition to the global console_suspend_all() SRCU/flush barriers,
-device_prepare() disables direct_complete for PMSG_HIBERNATE, causing
-pci_pm_poweroff() to actively wake runtime-suspended PCI devices via
-pm_runtime_resume() only to power them off and restore them again.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225001229.4211=
-9-1-8@tle.id.au?part=3D1
