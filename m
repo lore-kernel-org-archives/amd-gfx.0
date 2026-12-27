@@ -2,67 +2,68 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3971B606A31A
-	for <amd-gfx@archiver.kernel.org>; Sun, 27 Dec 2026 16:55:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9386606A31A
+	for <amd-gfx@archiver.kernel.org>; Sun, 27 Dec 2026 16:55:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jgdim69a
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O4c5LJSp
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C332610EA10;
-	Sun, 27 Dec 2026 16:55:33 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5079110EA01;
- Sun, 27 Dec 2026 16:55:22 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 3D65910EA13;
+	Sun, 27 Dec 2026 16:55:39 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 37ED810EA05;
+ Sun, 27 Dec 2026 16:55:23 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 3422E43FF8;
+ by tor.source.kernel.org (Postfix) with ESMTP id 0BBFC60120;
  Sun, 27 Dec 2026 16:55:22 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1798390522;
- b=kWoIM6abgpWL/c0MAUwGH72n86v9dsnwGthFPeKgVTq0YfpITl2NNArD3GSy+aguUOBp
- GkGeQG9HxfYuIveaXg/KQoF+47CbB2TCHb4y4DpDLomOB2jjhepA0+VMB87hFg9qYYHZJ
- z70JifU7XMqu54JgjpMsidTXxMYeMEXFjEY+mfbE83l5osPUNxerqxdKiuU3SLlKUA4xy
- 2kb6D/st+JWXnYBQJPcFaXNh3BhFhS1F0ha8HQ0AEMElzSpAIe3H0HtG5QayN9KJNDZYv
- JQLGmnnYq+5kNfcOBjkG0JMW/aM8BC9zhnnLtdCBxBtljA0RStmkdhPJ++hit3QFezg==
+ t=1798390521;
+ b=PGKl2hOqWcH7MbkMwOQ+H3m27TUxcYWhb62mMLzDzbw4sM5IDJCzxLVYDWF/ghEObVlr
+ Rf0/+pS3fLl0+PTzkvXccnH85l/yAdQ53yFZ2OWk+ZXqREgrBBvS94r9c0WFYH25jZp1D
+ /tCuWvfGUKIaCpEdvgUc9UVg8+vTBgK332rpC3AvZIjcqoLIaVHz2Yjhc70wzz66c54iR
+ pV9JybkfCnY0uRmzzvwEqGJ92hY6yOg1NNqaNqdFWyNrR+IJSbxNNXlbnZeGobaKNprJj
+ 4uKhiL2EuDzlRPdb7V+jD82ix/HdxJyIf81R5Vz3e3J7aRyx/oujzHLaGsFgy7HwoqQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1798390522;
+ c=relaxed/relaxed; t=1798390521;
  h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
  Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
  X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
  X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=Rjh30NIboeGeAOKZpyi1iR46uz2TyqNd0GU6QLbyFco=;
- b=02KOwRG/H4HRew7OJV2VxCrSUfU6OkRCNldHszBf8fY955qMUM+fDfvgxi6hHX66KOqe
- qKKhSWJ3gWw5pboKCyZLMe1DiWL5RbqWaYcWDrGhKwbrl+UNCZhkenC6MJoSmughXMtKt
- QDcOHXPDclPIqrCJpz4wqvg7U7jpzOOsNaM8UtT8MOv/CJ4iRV2nyHXqKkg19dDdqFuZ6
- 7Q3Ht3dywxJ0P9/yK3+52wVj0atBh62WWSwdA1jBjZyQiJmMxpVb7U4ntqKVnoI6rgXK9
- fBjCGEuHw2HDbqaEXnc7lpCwix5USPD+tjiPX6bSaOWTBvIZ6HSdeC+1d3qNyx5wPIQ==
+ bh=fl+yKHjM20Wwnw3uMGjPlhOuIDEi79XpCJz8vH7Um8s=;
+ b=rrO5FZ2jl7u3On6nPSXX+SLeMR4iyb8T8N7eXWCELD3jKuDdF3hX1HcH2v9f8Xb3xmfF
+ 3j9NBiqGvROLr39+cBdmibWQJbzZSWw2y8S8FZMsyo1S69lStCKK5DtLN0UfP1arRGOKA
+ 2o0XEVeC5oopCLacGpYAX9mT05grhvagyNgWB4i8gcG/JXuzbh4eatMBep6BOe7PrThcO
+ REzSB2wiED1l/KC23qBGdyAyLm7NWF0jSz/I9RcmHeYyQSBQd60nBkndLFxIcC5Tku5ps
+ 9QgH/BmFRxwFBeehShgArN/nlWjreS4/V+742H6i6nHYhRlBWVcsodr2uKMKmGO+Fqg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
  arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 25C0A1F000DB;
- Sun, 27 Dec 2026 16:55:21 +0000 (UTC)
+ by smtp.kernel.org (Postfix) with ESMTPS id D414F1F000D9;
+ Sun, 27 Dec 2026 16:55:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798390522;
- bh=Rjh30NIboeGeAOKZpyi1iR46uz2TyqNd0GU6QLbyFco=;
+ s=k20260515; t=1798390521;
+ bh=fl+yKHjM20Wwnw3uMGjPlhOuIDEi79XpCJz8vH7Um8s=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=jgdim69aWRYFopBErfrh8CsuqBu4ZLLtUxTN1/HJS15M5CrowyA4dp7qUeIijsUdd
- S6wRto6WcAr2UWWiCK22xniFA+8+OIr5WL/9pSBNEZo7QB+MuMti0rHcFHfRwf4ZWT
- WfnwEXPxJ9m/yUuMbfGqDSlugy8oo+bAygXcxVM+yGW/3blVja7NZhGpFFOMwkk96Z
- ZVg8VYPKeXTCZ9VqsJAhJAioHU5UlIuNEfG1E7ZwyzKyz1RLNhx6RUsfWemKIEHrxe
- 1horA3m6lZfAgK5lQ6e56DR15FNz7V38T45Dbq92MBWbsSPS5cmuFYuh/q86UhiKE2
- 1SgFa+rmGc1ww==
+ b=O4c5LJSp74GZFiR4swRVi2rDi1+YGR+yvZvpi+uCdNEGLPoFnRve38WK85TPeWzLb
+ dSYrY6wpqLyTWrdu3kfe57XBo5Ue9jF6XgIAVDqPwiX3bD/GLhvsc+SlicL4TwN1yA
+ 03ts/iqINiqSn5uEVcNseeItmbxuSJ2LnFp5oAZKXPQqEMrqisis9JVDuZnQFxGpYo
+ NMf8c/tBIZsAgzhRuTnSi8CmqVZmNukV66p5H3Aqm7PIjGHRUzqTtFX3tWwuaVGpXP
+ MBjWD1Cqs1St1h0MLG3kF09rJB24VqwHLgBbvtW0BuF8Vdmmvu3NhtFZZs2vUK7Bvu
+ S3G7KRzylSfOA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 9C07258166;
+ by lkml.kernel.org (Postfix) with ESMTP id 588815815F;
  Sun, 27 Dec 2026 16:55:20 +0000 (UTC)
 From: Dmitry Bakhmatov via B4 Relay <devnull+desmitry.gmail.com@kernel.org>
-Date: Sun, 27 Dec 2026 21:55:20 +0500
-Subject: [PATCH v5 2/3] drm/amd/display: Let a flip end a BTR frame early
+Date: Sun, 27 Dec 2026 21:55:19 +0500
+Subject: [PATCH v5 1/3] drm/amd/display: Restore flip throttling with VRR
+ on DCN
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261227-amdgpu-vrr-flips-v5-2-9562975b0fbe@gmail.com>
+Message-Id: <20261227-amdgpu-vrr-flips-v5-1-9562975b0fbe@gmail.com>
 References: <20261227-amdgpu-vrr-flips-v5-0-9562975b0fbe@gmail.com>
 In-Reply-To: <20261227-amdgpu-vrr-flips-v5-0-9562975b0fbe@gmail.com>
 To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>, 
@@ -73,13 +74,13 @@ To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
  Matthew Schwartz <matthew.schwartz@linux.dev>, 
  "Mario Limonciello (AMD)" <superm1@kernel.org>
 Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- Dmitry Bakhmatov <desmitry@gmail.com>
+ stable@vger.kernel.org, Dmitry Bakhmatov <desmitry@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798390519; l=7628;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798390519; l=8865;
  i=desmitry@gmail.com; s=20261226; h=from:subject:message-id;
- bh=xy465c8w4TefQiWExlmGzEion0SvY2/y2meqGvXOilA=;
- b=pSE/H/n5jU4gGspDkb7U8uFz6WDeiCXLzsjiK6BqtUVIQWNC7JuJoEe3ccJyRnM02ICADrs5Q
- aoLl/RJmS/6Cty8nPbqey2RhbE+tFISrk/oGGTp6Gh/CJvBq48NsFc+
+ bh=p5sx5DHyvth4+eWj7NYCyaaHNXgSCbncn5wyAA7085k=;
+ b=mwgLUDWKLx/xXH9uowbCIqPaipPpiWvOZKeXfkiT904GVu1VH/wn2KzlebBswjYuNHMKPDNF7
+ BdpQPl2zqkuDwZa7nlpsgwke5+ex9H0asRBd8YhlCvyqBF0WlMt64yP
 X-Developer-Key: i=desmitry@gmail.com; a=ed25519;
  pk=lJv59z4AIW1AfI0D9dlxK1pliw24aDiWFTmi63+OrQI=
 X-Endpoint-Received: by B4 Relay for desmitry@gmail.com/20261226 with
@@ -107,190 +108,206 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Dmitry Bakhmatov <desmitry@gmail.com>
 
-When flips come less often than the lowest refresh rate of the display,
-BTR repeats the last frame. v_total_min and v_total_max of a repeated
-frame are both set to its length, so a new flip waits until it is over,
-although the display could take the new frame earlier. A key pressed on an
-idle desktop shows it: the latency goes up to the longest frame.
+With VRR, a flip that is programmed after VUPDATE but still in the same
+vblank does not end the front porch of the next frame early. It is shown
+only after the longest frame of the display: after 33 ms instead of 8 ms
+on a 30-120 Hz panel.
 
-Keep v_total_min at the highest refresh rate. A repeated frame that is not
-interrupted still takes the inserted duration. On DP and eDP that one is
-rounded down to whole lines, and v_total_min up, so make sure that the
-shortest repeated frame doesn't get a v_total_max below v_total_min.
+amdgpu_dm_commit_planes() knows this and waits for the end of the vblank
+in last_flip_vblank. dm_pflip_high_irq() used to record that vblank, but
+since the commit below it isn't registered on DCN any more. The value
+stays 0, and the driver never waits.
 
-Export the functions that the new test calls, for KUnit tests built as
-modules.
+Let dm_crtc_high_irq_handler(), which completes the flips on DCN now,
+record the vblank of every VUPDATE. That includes frames without a flip:
+one that comes right after the display has repeated a frame by itself gets
+stuck in the same way.
 
-Flips on a Radeon 880M (DCN 3.5) with a 30-120 Hz eDP panel, each at a
-random moment 40 to 100 ms after the one before, from the ioctl to the
-first line on the panel. "Before" is a version of the previous patch that
-recorded only the vblanks of flips (700 flips), "after" is both patches
-(1400 flips):
+That is not enough after an immediate flip or an update without an event,
+as the next flip can come before VUPDATE then. Both end the front porch,
+too, and then it is too late for the next flip. If they come in the front
+porch: 473 of 600 ordinary flips up to 50 us later got stuck. If they come
+during the picture, the next front porch isn't stretched, and nearly all
+ordinary flips got stuck that were programmed between the start of that
+vblank and VUPDATE. So record also the vblank whose front porch a flip
+ends.
 
-            mean   median   90%    95%    99%    worst
-  before     3.9      0.7   12.3   15.9   22.1   33.8 ms
-  after      2.0      0.5    6.4    7.6   16.6   24.5 ms
+Wait right before programming, with dc_lock held, as VUPDATE can pass
+while the commit waits for the lock. What was recorded before VRR was
+switched on or before a modeset is old, so the first flip afterwards waits
+for the end of the vblank, unless the front porch is stretched already. No
+flip waits longer than the shortest frame takes.
 
-14 of the 1400 still took more than 9.5 ms. 6 of them came in the last
-0.6 ms of the longest frame, the others probably as close to the end of a
-repeated one.
+What remains is a flip that passes the check and is too late all the same.
+In the last 0.1 ms before the longest frame ends by itself, or before a
+vblank that isn't stretched, VUPDATE can come while the flip is being
+programmed, or before its interrupt is handled. And a change of the
+scaling, the ABM level or the HDR metadata ends the front porch before the
+flip of the same commit is programmed.
 
+On a Radeon 880M (DCN 3.5) with a 30-120 Hz eDP panel, flips queued by a
+test program 0 and 50 us after the flip event, stuck ones before: 60 and
+47 of 140. After: none of 1680, and 2 of 10920 with thirteen delays from 0
+to 4 ms.
+
+Fixes: 8382cd234981 ("drm/amd/display: consolidate DCN vblank/flip handling onto vupdate_no_lock")
+Cc: stable@vger.kernel.org
 Assisted-by: Claude:claude-opus-5-6
 Signed-off-by: Dmitry Bakhmatov <desmitry@gmail.com>
 ---
- .../amd/display/amdgpu_dm/tests/amdgpu_dm_test.c   | 58 ++++++++++++++++++++++
- .../drm/amd/display/modules/freesync/freesync.c    | 18 +++++--
- 2 files changed, 72 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c  | 85 ++++++++++++++++++++++
+ .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c  | 12 +++
+ .../amd/display/amdgpu_dm/amdgpu_dm_irq_params.h   |  4 +
+ 3 files changed, 101 insertions(+)
 
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_test.c b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_test.c
-index 92c83456a5..a90a8eec6f 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_test.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_test.c
-@@ -3460,6 +3460,63 @@ static void dm_test_flip_time_btr_no_history(struct kunit *test)
- 	KUNIT_EXPECT_TRUE(test, dm_test_flip_time_btr_active(test, ctx));
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
+index ba140812fe..1352e4da03 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
+@@ -4032,6 +4032,79 @@ static void dm_release_self_refresh(struct amdgpu_display_manager *dm,
+ 		amdgpu_dm_replay_set_event(dm, stream, false, replay_event_hw_programming, false);
  }
  
-+/**
-+ * dm_test_btr_flip_ends_inserted_frame - Test the range of an inserted frame
-+ * @test: The KUnit test context
-+ *
-+ * A frame that BTR inserts has to end by itself after the inserted duration,
-+ * but a new flip has to be able to end it as early as at the highest refresh
-+ * rate.
-+ */
-+static void dm_test_btr_flip_ends_inserted_frame(struct kunit *test)
++static bool dm_is_same_vblank(u32 a, u32 b)
 +{
-+	struct mod_freesync_config config = {
-+		.state = VRR_STATE_ACTIVE_VARIABLE,
-+		.min_refresh_in_uhz = 70000000,
-+		.max_refresh_in_uhz = 144000000,
-+		.btr = true,
-+	};
-+	struct dc *dc = dm_kunit_alloc_dc_with_ctx(test);
-+	struct dc_stream_state *stream = dm_kunit_alloc_stream(test, NULL);
-+	struct dc_plane_state *plane;
-+	struct mod_freesync *mod;
-+	struct mod_vrr_params *vrr;
-+	u32 v_total_min;
-+
-+	plane = kunit_kzalloc(test, sizeof(*plane), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, plane);
-+	vrr = kunit_kzalloc(test, sizeof(*vrr), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, vrr);
-+	mod = mod_freesync_create(dc);
-+	KUNIT_ASSERT_NOT_NULL(test, mod);
-+
-+	/* 144 Hz nominal, 3352 pixels in 10 us */
-+	stream->ctx = dc->ctx;
-+	stream->timing.pix_clk_100hz = 3352000;
-+	stream->timing.h_total = 2080;
-+	stream->timing.v_total = 1119;
-+	mod_freesync_build_vrr_params(mod, stream, &config, vrr);
-+	v_total_min = vrr->adjust.v_total_min;
-+
-+	/* 100 ms after the last flip, so the frame is repeated */
-+	mod_freesync_handle_preflip(mod, plane, stream, 100000, vrr);
-+	KUNIT_EXPECT_TRUE(test, vrr->btr.btr_active);
-+	mod_freesync_handle_v_update(mod, stream, vrr);
-+	KUNIT_EXPECT_EQ(test, vrr->adjust.v_total_min, v_total_min);
-+	KUNIT_EXPECT_EQ(test, vrr->adjust.v_total_max,
-+			vrr->btr.inserted_duration_in_us * 3352 / 10 / 2080);
-+
-+	/* Frames of the shortest duration, rounded down below v_total_min */
-+	mod_freesync_handle_preflip(mod, plane, stream,
-+				    2 * vrr->min_duration_in_us, vrr);
-+	KUNIT_EXPECT_TRUE(test, vrr->btr.btr_active);
-+	mod_freesync_handle_v_update(mod, stream, vrr);
-+	KUNIT_EXPECT_EQ(test, vrr->adjust.v_total_min, v_total_min);
-+	KUNIT_EXPECT_EQ(test, vrr->adjust.v_total_max, v_total_min);
-+
-+	mod_freesync_destroy(mod);
++	/* The hardware counts to 24 bits */
++	return !((a ^ b) & 0xffffff);
 +}
 +
- /**
-  * dm_test_mod_power_update_streams_empty - Test an empty commit updates no streams
-  * @test: The KUnit test context
-@@ -5624,6 +5681,7 @@ static struct kunit_case amdgpu_dm_tests[] = {
- 	KUNIT_CASE(dm_test_flip_time_no_old_dc_state),
- 	KUNIT_CASE(dm_test_flip_time_btr_inherited),
- 	KUNIT_CASE(dm_test_flip_time_btr_no_history),
-+	KUNIT_CASE(dm_test_btr_flip_ends_inserted_frame),
- 	KUNIT_CASE(dm_test_mod_power_update_streams_empty),
- 	KUNIT_CASE(dm_test_mod_power_update_streams_no_modeset),
- 	KUNIT_CASE(dm_test_mod_power_update_streams_enable),
-diff --git a/drivers/gpu/drm/amd/display/modules/freesync/freesync.c b/drivers/gpu/drm/amd/display/modules/freesync/freesync.c
-index e918a186cf..d90e8e9540 100644
---- a/drivers/gpu/drm/amd/display/modules/freesync/freesync.c
-+++ b/drivers/gpu/drm/amd/display/modules/freesync/freesync.c
-@@ -24,6 +24,7 @@
-  */
- 
- #include "dm_services.h"
-+#include "dm_helpers.h"
- #include "dc.h"
- #include "mod_freesync.h"
- #include "core_types.h"
-@@ -78,6 +79,7 @@ struct mod_freesync *mod_freesync_create(struct dc *dc)
- fail_alloc_context:
- 	return NULL;
- }
-+EXPORT_IF_KUNIT(mod_freesync_create);
- 
- void mod_freesync_destroy(struct mod_freesync *mod_freesync)
- {
-@@ -88,6 +90,7 @@ void mod_freesync_destroy(struct mod_freesync *mod_freesync)
- 	core_freesync = MOD_FREESYNC_TO_CORE(mod_freesync);
- 	kfree(core_freesync);
- }
-+EXPORT_IF_KUNIT(mod_freesync_destroy);
- 
- #if 0 /* Unused currently */
- static unsigned int calc_refresh_in_uhz_from_duration(
-@@ -1147,6 +1150,7 @@ void mod_freesync_build_vrr_params(struct mod_freesync *mod_freesync,
- 
- 	in_out_vrr->adjust.allow_otg_v_count_halt = (in_config->state == VRR_STATE_ACTIVE_FIXED) ? true : false;
- }
-+EXPORT_IF_KUNIT(mod_freesync_build_vrr_params);
- 
- void mod_freesync_handle_preflip(struct mod_freesync *mod_freesync,
- 		const struct dc_plane_state *plane,
-@@ -1185,6 +1189,7 @@ void mod_freesync_handle_preflip(struct mod_freesync *mod_freesync,
- 
- 	}
- }
-+EXPORT_IF_KUNIT(mod_freesync_handle_preflip);
- 
- void mod_freesync_handle_v_update(struct mod_freesync *mod_freesync,
- 		const struct dc_stream_state *stream,
-@@ -1246,12 +1251,16 @@ void mod_freesync_handle_v_update(struct mod_freesync *mod_freesync,
- 		 */
- 		if (in_out_vrr->btr.frames_to_insert ==
- 				in_out_vrr->btr.frame_counter) {
-+			/* A new flip may end an inserted frame early */
- 			in_out_vrr->adjust.v_total_min =
--				calc_v_total_from_duration(stream,
--				in_out_vrr,
--				in_out_vrr->btr.inserted_duration_in_us);
-+				mod_freesync_calc_v_total_from_refresh(stream,
-+				in_out_vrr->max_refresh_in_uhz);
-+			/* The duration may get rounded below v_total_min */
- 			in_out_vrr->adjust.v_total_max =
--				in_out_vrr->adjust.v_total_min;
-+				max(in_out_vrr->adjust.v_total_min,
-+				    calc_v_total_from_duration(stream,
-+				    in_out_vrr,
-+				    in_out_vrr->btr.inserted_duration_in_us));
++/*
++ * With VRR, a flip ends the front porch if it is programmed before VUPDATE. It
++ * is too late for that after VUPDATE, and also when an earlier flip has ended
++ * the front porch, as VUPDATE follows soon. A late flip is shown only after the
++ * longest frame, so wait until the vblank is over. For DCN with dc_lock held.
++ */
++static void dm_throttle_vrr_flip(struct amdgpu_display_manager *dm,
++				 struct amdgpu_crtc *acrtc,
++				 const struct dc_stream_state *stream,
++				 bool wait_for_vblank)
++{
++	struct dm_irq_params *params = &acrtc->dm_irq_params;
++	int vpos, hpos, stat;
++	ktime_t timeout;
++	bool too_late;
++	u32 vblank;
++
++	/* It is over sooner than the shortest frame, but don't wait forever */
++	timeout = ktime_add_ns(ktime_get(),
++			       drm_crtc_vblank_crtc(&acrtc->base)->framedur_ns);
++
++	for (;;) {
++		/* As in amdgpu_get_vblank_counter_kms(), but keep the position */
++		do {
++			vblank = amdgpu_display_vblank_get_counter(dm->adev,
++								   acrtc->crtc_id);
++			stat = amdgpu_display_get_crtc_scanoutpos(dm->ddev,
++								  acrtc->crtc_id,
++								  GET_DISTANCE_TO_VBLANKSTART,
++								  &vpos, &hpos,
++								  NULL, NULL,
++								  &acrtc->base.hwmode);
++		} while (vblank != amdgpu_display_vblank_get_counter(dm->adev,
++								     acrtc->crtc_id));
++
++		/*
++		 * The hardware counts at the end of the front porch. During the
++		 * picture, this flip ends the next one.
++		 */
++		if (vpos >= 0 || !(stat & DRM_SCANOUTPOS_IN_VBLANK))
++			vblank++;
++
++		if (!(stat & DRM_SCANOUTPOS_IN_VBLANK) || !wait_for_vblank ||
++		    ktime_after(ktime_get(), timeout))
++			break;
++
++		/* Without a record, VUPDATE is still to come if it is stretched */
++		if (smp_load_acquire(&params->vupdate_recorded))
++			too_late = dm_is_same_vblank(vblank,
++						     READ_ONCE(params->last_vupdate_vblank));
++		else
++			too_late = vpos <= (int)stream->timing.v_front_porch;
++
++		if (!too_late && !dm_is_same_vblank(vblank, params->last_vrr_flip_vblank))
++			break;
++
++		/* The rest of the vblank is short, but its length isn't known */
++		mutex_unlock(&dm->dc_lock);
++		usleep_range(100, 200);
++		mutex_lock(&dm->dc_lock);
++	}
++
++	/* A flip doesn't end a frame of fixed length, such as those of BTR */
++	if (stream->adjust.v_total_min != stream->adjust.v_total_max)
++		params->last_vrr_flip_vblank = vblank;
++}
++
+ static void amdgpu_dm_commit_planes(struct drm_atomic_commit *state,
+ 				    struct drm_device *dev,
+ 				    struct amdgpu_display_manager *dm,
+@@ -4304,6 +4377,9 @@ static void amdgpu_dm_commit_planes(struct drm_atomic_commit *state,
+ 			 * variable vrr vblank interval for fine-grained flip
+ 			 * timing control and more opportunity to avoid stutter
+ 			 * on late submission of flips.
++			 *
++			 * This is only recorded on DCE. For DCN see
++			 * dm_throttle_vrr_flip().
+ 			 */
+ 			spin_lock_irqsave(&pcrtc->dev->event_lock, flags);
+ 			last_flip_vblank = acrtc_attach->dm_irq_params.last_flip_vblank;
+@@ -4411,6 +4487,15 @@ static void amdgpu_dm_commit_planes(struct drm_atomic_commit *state,
+ 			spin_unlock_irqrestore(&pcrtc->dev->event_lock, flags);
  		}
+ 		mutex_lock(&dm->dc_lock);
++		/* VUPDATE isn't recorded without VRR, what is there is old */
++		if (!amdgpu_dm_crtc_vrr_active(dm_old_crtc_state) ||
++		    drm_atomic_crtc_needs_modeset(new_pcrtc_state))
++			WRITE_ONCE(acrtc_attach->dm_irq_params.vupdate_recorded, false);
++		/* Without an event, it can be a cursor ioctl that must not wait */
++		if (pflip_present && amdgpu_ip_version(dm->adev, DCE_HWIP, 0) != 0 &&
++		    acrtc_state->freesync_config.state == VRR_STATE_ACTIVE_VARIABLE)
++			dm_throttle_vrr_flip(dm, acrtc_attach, acrtc_state->stream,
++					     wait_for_vblank && new_pcrtc_state->event);
+ 		/*
+ 		 * Tearing (immediate) flips cannot work with panel self-refresh
+ 		 * features. The event is cleared by
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c
+index 58470dd5a0..3f32ad7df2 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c
+@@ -2030,6 +2030,18 @@ static void dm_crtc_high_irq_handler(struct amdgpu_device *adev,
+ 		    "crtc:%d, vupdate-vrr:%d, planes:%d\n", acrtc->crtc_id,
+ 		    vrr_active, acrtc->dm_irq_params.active_planes);
  
- 		if (in_out_vrr->btr.frame_counter > 0)
-@@ -1292,6 +1301,7 @@ void mod_freesync_handle_v_update(struct mod_freesync *mod_freesync,
- 		return;
- 	}
- }
-+EXPORT_IF_KUNIT(mod_freesync_handle_v_update);
++	/*
++	 * From now on it is too late for a flip in this vblank, see
++	 * dm_throttle_vrr_flip(). Record that before anyone who waits for the
++	 * vblank is woken up.
++	 */
++	if (is_dcn && vrr_active) {
++		WRITE_ONCE(acrtc->dm_irq_params.last_vupdate_vblank,
++			   amdgpu_get_vblank_counter_kms(&acrtc->base));
++		/* Pairs with smp_load_acquire() in dm_throttle_vrr_flip() */
++		smp_store_release(&acrtc->dm_irq_params.vupdate_recorded, true);
++	}
++
+ 	/**
+ 	 * Core vblank handling.
+ 	 *
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq_params.h b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq_params.h
+index 94a3e2f416..b260c1d164 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq_params.h
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq_params.h
+@@ -31,6 +31,10 @@
  
- unsigned long long mod_freesync_calc_nominal_field_rate(
- 			const struct dc_stream_state *stream)
+ struct dm_irq_params {
+ 	u32 last_flip_vblank;
++	/* For DCN, see dm_throttle_vrr_flip() */
++	u32 last_vupdate_vblank;
++	u32 last_vrr_flip_vblank;
++	bool vupdate_recorded;
+ 	struct mod_vrr_params vrr_params;
+ 	struct dc_stream_state *stream;
+ 	int active_planes;
 
 -- 
 2.56.1
