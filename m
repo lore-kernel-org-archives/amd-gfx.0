@@ -2,44 +2,94 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D035606A31A
-	for <amd-gfx@archiver.kernel.org>; Sun, 27 Dec 2026 04:19:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D18CE606A322
+	for <amd-gfx@archiver.kernel.org>; Sun, 27 Dec 2026 06:00:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OH8nWNq6
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WU1uA3cp
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 113CE10E04C;
-	Sun, 27 Dec 2026 04:19:36 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 45C8C10E164
- for <amd-gfx@lists.freedesktop.org>; Sun, 27 Dec 2026 04:19:30 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 234E110E308;
+	Sun, 27 Dec 2026 06:00:09 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 10BD910E2F5;
+ Sun, 27 Dec 2026 06:00:03 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 23980605D6;
- Sun, 27 Dec 2026 04:19:29 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC54A1F000DA;
- Sun, 27 Dec 2026 04:19:28 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id CD20A42AF6;
+ Sun, 27 Dec 2026 06:00:02 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+ t=1798351202;
+ b=C2IjEOQl47Ld1A/UWEfXMRPFT+65OQuDlQo+42axBRNnEMHNsrTdeSMnQ3qzZdYdpD/l
+ FEPmnYNMxRRl5ELcff9KMJkpgFiTbdqqrXLSCGFlrzxBTRWmiDDe/fI8LtBSxQef+3DeC
+ Uc+Z5TrnJimUyCHwDfJ1y5mpSy3dmAqwoq4O9bsqiDgezwYurQ1RgEKG3hKWTn75aRIQY
+ 7DfjDSYWYVtA7BsTI2P8ougvxwQk9XRf7LWrkSZPqFit5TLI5oGK+neMwFrmTE58ow/j2
+ eXOjpBCMXFBM+FJf+PS4v85nt4uWqX7bOq3ENNQ9pqbgNaAqVnUg7GerRbkr+g46LAg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+ c=relaxed/relaxed; t=1798351202;
+ h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+ Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+ Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+ X-Original-From:Reply-To;
+ bh=elxORP33IJ0kQ+lBAY1ymGQxHy/nlnqsCYTke4Z1ROU=;
+ b=EUYEe7I1PAnP+A5q3C6k7ndCVpd+k8RVIQ29WjDbITiU6spaNPZWr5oxHVKEv2icOfdG
+ JdLdnZ8zXzy1Wi8Ai3D4/TJY4fTHrar/NV0RV48aNU9/LIlK6NOaCR5rN3lmfBUHaEixj
+ M80mB1eFF3tVgZSx5DGDJ7xGwNOQ4rouFvyDiTZ33LBvNhU0CXzL1gPmYspLbjGsjSPja
+ /lbjk3davwteBjh6FrfQ5GAzRzO2HRbeoOa7ZCs8b+zXnjA20DI+uZ8oPk1sUO3+fnfC5
+ b75U7nmWEnvpm1P9Wb7z73xTenstBcIFHS2bt7JE6xnMMAtyf5371RdymJ6muU4xIYA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+ arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+ (No client certificate requested)
+ by smtp.kernel.org (Postfix) with ESMTPS id 4291F1F000D9;
+ Sun, 27 Dec 2026 06:00:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798345168;
- bh=9Dll3VjS5p3kGxI52Kt5D/e1vp2wJYDXWOBrZ7lR6PU=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=OH8nWNq6uIbP/77J0uuGHu6qxtul1Va8FfCUv0Wl3fwqC/e13oQ+pwHQG3m3RnTpT
- VErJ0KgFu1R/4KHGuDDbijjFvsPKRik+fgpZMDTvporJ/3MTTZhctyv01ZxLxayRyO
- 6jy3DEg4RQAP5k+4lN2CfeSUt0v54F2dQ4CT+1TVDTZYO/0N5Npk+0mZBc4o2u4z/V
- R6TodFS1w1WfZGsr+ID/OEP67KhNNRoURceCuDMrI4AHOruKPo8dTg3raFqwUYeZr3
- 3MP5a8GwWyuHZHoklKDhh3VWWT+zrc9dGAsxvGjbH2LJI8do8U0LOB37+oe05sjQsu
- tgmnYQzmZay4Q==
-Message-ID: <sashiko-outbox-289394@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3] drm/amdgpu: escalate if shader stays busy after a
- compute pipe reset
-To: "Dominic Jackson Young" <dominicy77@proton.me>,
- amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261227-fix3-staging-v3-1-239931545192@proton.me>
-References: <20261227-fix3-staging-v3-1-239931545192@proton.me>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+ s=k20260515; t=1798351202;
+ bh=elxORP33IJ0kQ+lBAY1ymGQxHy/nlnqsCYTke4Z1ROU=;
+ h=From:Subject:Date:To:Cc:Reply-To;
+ b=WU1uA3cpXd5g894ug+0C42EaMKjeQRf478PoCzT83GpCRBAj+OeilGRFZL5qr3RyB
+ xKBsqc0O0mW2T0hjv7iXQVNorRtDzuOIHgZRxoUFz9xHCBvcuFdBWazKYL4Ay4gBnQ
+ NMR1LklXXUuXnRrel0NMzeUmNTmE4xM2tVZ24xt7Mh00+AHAKaoqw01SXeoG+ChLgK
+ gVU1T6ZumlUP6TrHATZbukRIAyc7iy6ocZd0smBfzGubc6HtkroNxhI7lN8bl8fgWF
+ Ue1+U+Ri+/a8YDlXgeutPjm5HSEVKomPSkx0CyspOAodn5a/UETKRp5DWlLmaS57w6
+ JiHoZ0EZO0ZEQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+ by lkml.kernel.org (Postfix) with ESMTP id C2EFA57FC5;
+ Sun, 27 Dec 2026 06:00:00 +0000 (UTC)
+From: Dmitry Bakhmatov via B4 Relay <devnull+desmitry.gmail.com@kernel.org>
+Subject: [PATCH v2 0/2] drm/amd/display: Flips that wait for the longest
+ frame with VRR
+Date: Sun, 27 Dec 2026 10:59:59 +0500
+Message-Id: <20261227-amdgpu-vrr-flips-v2-0-973f2eac8335@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sun, 27 Dec 2026 04:19:28 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NOw6DMBAFr4K2zka2C+Kkyj0iCmOvYSN+ssEiQ
+ tw9mPQpR5o3b4NIgSnCo9ggUOLI43CAuhRgWzM0hOwOBiVUKZUq0fSumRZMIaDveIpIWitZmto
+ b6+CYTYE8r2fyVf04LvWb7Jw72Wg5zmP4nJ9JZu9PPkkUeCMtpL/XQkvxbHrD3dWOPVT7vn8Bn
+ KPhm8IAAAA=
+X-Change-ID: 20261226-amdgpu-vrr-flips-e88216abfacd
+To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>, 
+ Rodrigo Siqueira <siqueira@igalia.com>, 
+ Alex Deucher <alexander.deucher@amd.com>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Matthew Schwartz <matthew.schwartz@linux.dev>, 
+ "Mario Limonciello (AMD)" <superm1@kernel.org>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ stable@vger.kernel.org, Dmitry Bakhmatov <desmitry@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798351200; l=2591;
+ i=desmitry@gmail.com; s=20261226; h=from:subject:message-id;
+ bh=t6pkhfYZ1xMWG5z7VSOdNUoBi9+8t06dXf3qDuZKUKA=;
+ b=zSn6yasH/BZEwwf887eQbhpkQhaKlz+QUwwL5FXVVsLtSTO4kP7TsnDRSbq0wvZFCPzZnqYWn
+ +WAZeHYmftDBQQ3Mr/jfFzf0py2UfQwB5PdDS8EftFIf8lf4EnofLMG
+X-Developer-Key: i=desmitry@gmail.com; a=ed25519;
+ pk=lJv59z4AIW1AfI0D9dlxK1pliw24aDiWFTmi63+OrQI=
+X-Endpoint-Received: by B4 Relay for desmitry@gmail.com/20261226 with
+ auth_id=2000
+X-Original-From: Dmitry Bakhmatov <desmitry@gmail.com>
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -49,168 +99,70 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
+Reply-To: desmitry@gmail.com
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] drm/amdgpu: replay runs on deferred rings after
-  check_pipe_reset() fails
-- [Medium] drm/amdgpu: unsynchronized RLC safe mode race in
-  mes_v12_0_check_pipe_reset()
---
+With adaptive sync, two things make a new frame wait on DCN for up to the
+longest refresh of the display, 33 ms on a 30-120 Hz panel:
 
-commit 0b241c97e0b6d152e9458610f33be36cef81856b
-Author: Dominic Jackson Young <dominicy77@proton.me>
+- since 7.2, a flip that is queued right after the one before it;
+- a flip that comes while BTR repeats a frame, for instance the first one
+  after a key press on an idle desktop.
 
-drm/amdgpu: escalate if shader stays busy after a compute pipe reset
+The first showed up as a stutter: a compositor that scans out the buffers
+of a fullscreen client directly commits right after the flip event.
 
-This commit tracks when a GFX12 compute queue reset falls back to an MMIO
-MEC pipe reset and adds a check_pipe_reset callback that polls GRBM_STATUS
-for TA and SPI to go idle.  If the shader pipeline remains busy,
-amdgpu_gfx_reset_mes_compute() fails so the caller escalates to a full GPU
-reset.
+Tested with 7.4.0 on a Lenovo XiaoXin Pro 14 (83LR, Radeon 880M, DCN 3.5,
+eDP 2880x1800, 30-120 Hz). A small program is the DRM master, flips
+between black buffers at given moments and compares the timestamps of the
+flip events. It can be shared.
 
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c b/drivers/gpu/drm/am=
-d/amdgpu/amdgpu_gfx.c
-> index 225815e980985..da5411741a01a 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c
+The cases that the review of v1 asked about were tested as well: a flip
+right after the first one after a pause, around the flip that switches VRR
+on, and on the event of a vblank. None of 4000 flips got stuck.
 
-[ ... ]
+KUnit tests of amdgpu_dm: the new one passes, the others pass and fail with
+and without the patches alike. Built as modules, they link.
 
-> @@ -2665,6 +2666,20 @@ int amdgpu_gfx_reset_mes_compute(struct amdgpu_dev=
-ice *adev,
->  			goto out;
->  	}
-> =20
-> +	/*
-> +	 * A queue reset that had to fall back to a pipe reset may have left the
-> +	 * hung work in the shader pipeline. Check once all hung queues have be=
-en
-> +	 * reset, and fail so that the caller does a full GPU reset.
-> +	 */
-> +	if (adev->mes.pipe_reset_needs_check) {
-> +		adev->mes.pipe_reset_needs_check =3D false;
-> +		if (adev->mes.funcs->check_pipe_reset) {
-> +			r =3D adev->mes.funcs->check_pipe_reset(&adev->mes);
-> +			if (r)
-> +				goto out;
-> +		}
-> +	}
-> +
->  remove_bad_queue:
+Not tested: other generations of DCN, DCE, external displays.
 
-[Severity: Medium]
-When check_pipe_reset() fails and jumps to out:, does this still run
-amdgpu_ring_reset_helper_end() on every ring recorded in deferred_end[]?
+Investigated and written with the help of Claude Code (Opus 5.6 Max).
 
-drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c:amdgpu_gfx_reset_mes_compute() {
-    ...
-out:
-    ...
-	ring_err =3D r;
-	for (i =3D 0; i < n_deferred; i++) {
-		int er =3D amdgpu_ring_reset_helper_end(deferred_end[i].ring,
-						      deferred_end[i].fence);
-    ...
-}
+---
+Changes in v2, all for defects that sashiko-bot found:
+- 1/2: Take the last vblank that DRM has counted instead of recording one
+  in the interrupt handler. It is known before anyone who waits for that
+  vblank is woken up, also when amdgpu_dm_commit_planes() sends the flip
+  event itself, and it needs no additional register reads.
+- 1/2: Drop the KUnit test. It compared two error codes and did not link
+  as a module, and what it tested is gone.
+- 2/2: Keep v_total_max of an inserted frame from getting one line below
+  v_total_min by rounding, and test that.
+- 2/2: Export the functions that the KUnit test calls, so that it links
+  with CONFIG_DRM_AMD_DC_KUNIT_TEST=m.
+- Link to v1: https://patch.msgid.link/20261226-amdgpu-vrr-flips-v1-0-7e801f9b0810@gmail.com
 
-Because the MEC pipe was just reset and the ring test only writes a CP
-scratch register, amdgpu_ring_test_ring() can pass while TA/SPI remain
-wedged.  amdgpu_ring_reset_helper_end() then force-completes the guilty
-fence or replays backed-up jobs onto the wedged GPU before full reset.
+---
+Dmitry Bakhmatov (2):
+      drm/amd/display: Restore flip throttling with VRR on DCN
+      drm/amd/display: Let a flip end a BTR frame early
 
-Gating the deferred_end[] loop on !r, as amdgpu_gfx_reset_mes_gfx() does,
-avoids testing or replaying rings after a failed reset.
+ drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c  | 12 ++++-
+ .../amd/display/amdgpu_dm/tests/amdgpu_dm_test.c   | 58 ++++++++++++++++++++++
+ .../drm/amd/display/modules/freesync/freesync.c    | 18 +++++--
+ 3 files changed, 83 insertions(+), 5 deletions(-)
+---
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+change-id: 20261226-amdgpu-vrr-flips-e88216abfacd
 
-[ ... ]
+Best regards,
+--  
+Dmitry Bakhmatov <desmitry@gmail.com>
 
-> diff --git a/drivers/gpu/drm/amd/amdgpu/mes_v12_0.c b/drivers/gpu/drm/amd=
-/amdgpu/mes_v12_0.c
-> index 988e05823d2d7..34cbbe7168f2d 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/mes_v12_0.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/mes_v12_0.c
 
-[ ... ]
-
-> @@ -1200,6 +1201,35 @@ static void mes_v12_0_enable_unmapped_doorbell_han=
-dling(
->  	WREG32_SOC15(GC, 0, regCP_UNMAPPED_DOORBELL, data);
->  }
-> =20
-> +/*
-> + * After a compute queue could not be dequeued, its MEC pipe is reset. T=
-hat
-> + * restarts the MEC but does not clear work the queue left in the shader
-> + * pipeline: a memory request of the hung queue can keep TA and SPI busy=
- with
-> + * no wave left, and every later queue hangs behind it. Called once all =
-hung
-> + * queues have been reset: wait up to usec_timeout for TA and SPI to go =
-idle.
-> + */
-> +static int mes_v12_0_check_pipe_reset(struct amdgpu_mes *mes)
-> +{
-> +	struct amdgpu_device *adev =3D mes->adev;
-> +	const u32 busy =3D GRBM_STATUS__TA_BUSY_MASK | GRBM_STATUS__SPI_BUSY_MA=
-SK;
-> +	u32 reg =3D SOC15_REG_OFFSET(GC, 0, regGRBM_STATUS);
-> +	u32 status;
-> +	int r;
-> +
-> +	/* keep GC powered and its clocks ungated while it is read */
-> +	amdgpu_gfx_off_ctrl(adev, false);
-> +	amdgpu_gfx_rlc_enter_safe_mode(adev, 0);
-> +	r =3D read_poll_timeout(RREG32_NO_KIQ, status, !(status & busy),
-> +			      100, adev->usec_timeout, false, reg);
-> +	amdgpu_gfx_rlc_exit_safe_mode(adev, 0);
-> +	amdgpu_gfx_off_ctrl(adev, true);
-> +	if (r)
-> +		dev_err(adev->dev,
-> +			"shader still busy after compute pipe reset, GRBM_STATUS 0x%08x\n",
-> +			status);
-> +	return r;
-> +}
-
-[Severity: Medium]
-Can the RLC safe-mode calls here race with other GFX12 callers on
-adev->gfx.rlc.in_safe_mode[0]?
-
-in_safe_mode[0] is an unsynchronized, non-refcounted boolean: entering
-returns early if it is already true, and exiting unconditionally drops
-hardware safe mode.  mes_v12_0_check_pipe_reset() holds only
-adev->gfx.mec.reset_mutex across the sleeping poll, while other GFX12
-callers hold adev->gfx.perfmon_clk_mutex:
-
-CPU0                                  CPU1
-amdgpu_gfx_reset_mes_compute()
-  lock(&mec.reset_mutex)
-  mes_v12_0_check_pipe_reset()
-    amdgpu_gfx_rlc_enter_safe_mode()
-      in_safe_mode[0] =3D true
-    read_poll_timeout(...)
-                                      gfx_v12_0_update_gfx_clock_gating()
-                                        lock(&perfmon_clk_mutex)
-                                        amdgpu_gfx_rlc_enter_safe_mode()
-                                          /* returns early */
-    amdgpu_gfx_rlc_exit_safe_mode()
-      unset_safe_mode()  <-- exits RLC safe mode while CPU1 is active
-      in_safe_mode[0] =3D false
-                                        /* programs CG registers
-                                         * with safe mode dropped */
-
-The reverse ordering drops safe mode while CPU0 is still polling
-GRBM_STATUS.  Similarly, if soc24_update_umd_stable_pstate() left
-in_safe_mode[0] set for an active UMD stable pstate, this function
-unconditionally exits RLC safe mode when it finishes.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227-fix3-stagi=
-ng-v3-1-239931545192@proton.me?part=3D1
