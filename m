@@ -2,44 +2,93 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A3E2606A682
-	for <amd-gfx@archiver.kernel.org>; Mon, 28 Dec 2026 08:25:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2C18606A31F
+	for <amd-gfx@archiver.kernel.org>; Mon, 28 Dec 2026 08:25:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=CmS6ypzw
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FTzrXJyO
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 1489310EA6B;
-	Mon, 28 Dec 2026 08:25:41 +0000 (UTC)
-Received: from mail-244102.protonmail.ch (mail-244102.protonmail.ch
- [109.224.244.102])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3F10D10E907
- for <amd-gfx@lists.freedesktop.org>; Sat, 26 Dec 2026 23:43:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
- s=protonmail2; t=1798328621; x=1798587821;
- bh=QcFmw7/8R9wa3flKymc/FfYvizPTMiRmbEIugNb3CZs=;
- h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
- Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
- b=CmS6ypzwvpewmVYNwnf71emD7E2idrMIFlZGx7GsE+GI+m2oQyCDRIQDiRPuuwgPg
- +IH0lfB3v0Yga+V0TRi+HvM3TVoCVg3tqW2NYB9ILGBZVIc3jOeXiL76b5IEKxTUDU
- Ol8ECLeDVE+WtqV0LxmRv4DUxhBwo4Ug/LAS5jQLDVTHe7INn0jmrpF8QaQuq2uy/h
- ol2/EYa7KqeqQe73Gugjk7wr85jDV6iwxuFq0NATFFqkdoyAobIZRUted1VPGicife
- 2BmGknm4WC8LpSjPGqR87OrAomrxeLj+X1JBNh4db3npHPmo3+LHfJ6LD7Nfrizzff
- 3LVH76arOaSOQ==
-Date: Sat, 26 Dec 2026 23:43:37 +0000
-To: "zappel@simple-co.de" <zappel@simple-co.de>
-From: Techlm77 <dominicy77@proton.me>
-Cc: "amd-gfx@lists.freedesktop.org" <amd-gfx@lists.freedesktop.org>,
- "Felix.Kuehling@amd.com" <Felix.Kuehling@amd.com>,
- "alexander.deucher@amd.com" <alexander.deucher@amd.com>,
- "christian.koenig@amd.com" <christian.koenig@amd.com>
-Subject: Re: [PATCH 0/8] drm/amdkfd: keep queue storage until MES has retired
- the queue
-Message-ID: <X66vb7kHop4er3o0dFta1rbIWGhQUDI7fsUfgkWprVDj5US4_sXAZK5XU8Z62Id2PBJuZqwwsnCpWTa28z3NhXcRqr_Q-gv1OZ_zp0D1hVg=@proton.me>
-Feedback-ID: 226550198:user:proton
-X-Pm-Message-ID: 369e6d6b72ac68748804f63ada7827ca21b28fcb
+	by gabe.freedesktop.org (Postfix) with ESMTP id 27A5F10EAF8;
+	Mon, 28 Dec 2026 08:25:42 +0000 (UTC)
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com
+ [209.85.221.46])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id AC8A610E09C
+ for <amd-gfx@lists.freedesktop.org>; Sun, 27 Dec 2026 20:53:11 +0000 (UTC)
+Received: by mail-wr1-f46.google.com with SMTP id
+ ffacd0b85a97d-4efdb556955so2537902f8f.3
+ for <amd-gfx@lists.freedesktop.org>; Sun, 27 Dec 2026 12:53:11 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798404790; cv=none;
+ d=google.com; s=arc-20260327;
+ b=qwovPfSqv2Jn813gj5yhltF7jHIdf1xsvd0HzcH4GeUdfVBZdHX4OpmTs9hkiwK113
+ Pm+Ju1HEo4ex5NhqrAUNR47kVvq9/yDZCVz/9FPXt/8nubaa5sOD6fEjoo42+ppgxtsg
+ 77FB8GjjNgcgcOd8Uby3++6Xi/dE4aC32MNp5fmMDhv0FqAOZFnzVR7c+CJ+FePbBoeM
+ PvBIEGJDifSVNwzGbmRv2slsEn8oQE9MIQp1ix3t09JppGzuHYXbyCkmRRXqdQKGffWJ
+ dKcbVVSs9mdy+NZonsQWQ5wzS/dzQAZzvYyHZceOwU5nTT8bDpPDdTWfAuy2BH7YvU18
+ 3YGw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:dkim-signature;
+ bh=36jkOyU4S4rYSVRxe7uTcok9eASznLrh6fkMZG6k//g=;
+ fh=tQf3f0en9ZB8KhXb8NoCLotfdVr+hy2jN4SeZTjc0oM=;
+ b=D6evPvh8FMwz+NByUZ5ukL/Ppaw6vTY1/cqeU75ki9qVTEadARcdw28OjsYlBuvTaH
+ Q9aCfiuJENpvcb8KThMsuX59WZRAL53RgZSMXFaPVsq/Eakw59o2h8Xhhjb7VIqHP0JZ
+ 8XUmzkAPd/6A3Ig+J2lvHu+V4ClzLDenjSaSiwmhZEvJiNbPfNXEjN1QmqCPqRX9jXwy
+ Y3DGYcQDVEowtG62wmYt9ybprssllaBjE3d1rCJSnjEfz5bG+jWNwWTXao1UQ2AZXb8E
+ aQac0Q/CH87dU4s4sBqs8BUEocuKaNhJ7WWU8FFpT/RUpsN7BDVGigWwsTQIiVjKgXV1
+ vgTQ==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1798404790; x=1799009590; darn=lists.freedesktop.org;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=36jkOyU4S4rYSVRxe7uTcok9eASznLrh6fkMZG6k//g=;
+ b=FTzrXJyOGlH6uYUfzTfLkTdPzvietRRR13z8AG+7+8/N/iZ8TuinfuzI8wX2BjYJPy
+ 7FSHKopoJFo7WAx7CZ22HftNRjPWZ9vfKA6b+2S0DqQfji0TAZcGs8umYmfh6da4+ygY
+ 2qXWSU5DD8SfkCHbjFOEsnV3wRda086yxtredKZU13imHt5G+q7wyON0mSY1kU1ElW0N
+ 4+tgqVI9bL4i0GE/6YU0eMrYOPrRzNTy/YrYY8lZB9qYN2IDVG3iQQF6y8MRy0m2hDVL
+ Sd/74EXrF1vd82P/bpdqsgSZJ/3cS4DlMq2aBrqBVb9PaammiaSFamlDYZv9VLxZ4TNX
+ r5kA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798404790; x=1799009590;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=36jkOyU4S4rYSVRxe7uTcok9eASznLrh6fkMZG6k//g=;
+ b=uw/8K0P1g6ePPu564S+BJmbbbYWxA9v4Zp1pPjXBJ1VmG0up3PXGLqqELvwIdNOS06
+ 1R8rg77Rm4Hh/ZuiHI4+aNTMpRTW1LFRkmdfB6fMAiOuHSl8uLYW+8cRV2EG+18ABQGq
+ /77lRcxKBnLDlORFL+DYb+kj8E7mAUuI7gbRlWUIs/OJMUp9x6AavKa4Emmk28fx+7g8
+ 66V5oNvsn2V+kAASw3rbVqCByA6xS7R2zb3aK3aT1tQC2X3xlAP2T6cfrp5hZEXfny7Z
+ TX1pXU8a0NPCsHxukb8N8ngpEvgJyL8R2XDyOU2RpdJnD62/uXba5/7B1YZxq1cOlVau
+ cYXQ==
+X-Gm-Message-State: AB4q+uEi6pMBQa6C0yZYN0efXCcXPXKia2Ya7giC9OewgUPJRpJUaCVR
+ 88WwdRpfpYsdDQi8mlfqByFo8k/TmxpXVs4vqCRkUyeyxZYBM9XD8LSsRrPEXZ/pMFMTlcnWZ7o
+ Tp0MjDz9L8qq00e6TQOgBSWz1X54j3Lo=
+X-Gm-Gg: AZFdTZd2wbTRY7oC3DoNhIWARDjTfxK6HEmM0GmW+InsJNn/zcOhbh97FoCXa/wnHCp
+ TK3DOqsLfnusc0PFpJw6tSqcXyHCpIc++G5Thd6NT++jWnhpMi2yFAEyHMdckd29hvHDLOm1E2s
+ oQrXtbEP5oWTmCJWcehou6ra7nsMeTIYGhTT2aQ6wCXuI2vbC1ACh96l0RNugosftekHMZn2wNz
+ uSdo7yVI3Oj5gZn0vuWndiEIPHwxz9eOS/tiV+ujkpNV58bmoZdR5wuvVYwKOi3a28mWdz6dDwK
+ J0DDyqEjZFZHmnM4o3ta4l7VeUKQeGNCcz6cmzSouUf/o4GatH4rrcKCKIsnJJfLxklUDPPMUFr
+ tHSaJXbGA1Y37EwBMmkX/NfHBqXcfT8FEjjjAS7spWQYEOArT79yoxDpPbW5A6DTs3E9RL+nOAF
+ He4pnFwREdrug/w2gpLTqnHpnpPlbgtcn8uOSO
+X-Received: by 2002:a05:6000:a92:b0:4ab:f0ca:853e with SMTP id
+ ffacd0b85a97d-4f00af241damr21472643f8f.10.1798404789666; Sun, 27 Dec 2026
+ 12:53:09 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+References: <20261227190710.877490-1-gyula.sbk@gmail.com>
+ <20261227190710.877490-3-gyula.sbk@gmail.com>
+ <sashiko-outbox-289771@kernel.org>
+In-Reply-To: <sashiko-outbox-289771@kernel.org>
+From: =?UTF-8?B?R3l1bGEgU2VixZFr?= <gyula.sbk@gmail.com>
+Date: Sun, 27 Dec 2026 21:52:58 +0100
+X-Gm-Features: Aa3M54pCW7ewCpldxNR4hUrvPScxizqC4XrVFnc3a17ecIRffwRNFIpeneSeR-w
+Message-ID: <CADpv5=0UUbrhQKH7Y=ckc_4PTDe4gV4UoqHB4YCW8HtP94mScw@mail.gmail.com>
+Subject: Re: [PATCH 2/2] drm/amdgpu: don't set the valid bit for doorbell PTEs
+To: sashiko-reviews@lists.linux.dev
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ Alex Deucher <alexander.deucher@amd.com>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+Content-Type: text/plain; charset="UTF-8"
 X-Mailman-Approved-At: Mon, 28 Dec 2026 08:25:40 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -51,95 +100,33 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-2.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Armas,
+> Should AMDGPU_PL_DOORBELL also be removed from the AMDGPU_PTE_SYSTEM check
+> immediately below?
+>
+> With AMDGPU_PTE_VALID cleared and AMDGPU_PTE_SYSTEM still set, a 2 MiB
+> doorbell mapping passes AMDGPU_PTE_SYSTEM into amdgpu_gmc_get_vm_pde().
+> gmc_v12_1_get_vm_pde() expects invalid PDEs to leave AMDGPU_PTE_SYSTEM
+> clear and adds AMDGPU_PTE_SNOOPED, producing AMDGPU_VM_NORETRY_FLAGS_GFX12.
 
-On Fri, 4 Dec 2026 13:52:42 +0100, Armas Spann wrote:
-> Failure paths reached during testing: sticky -EIO (6/8), reconciliation
-> after restart (8/8), per-queue MES state tracking (3/8). Not reached:
-> quarantine (4/8, 5/8), late completion polling (1/8), reaper (4/8).
-> These require a REMOVE_QUEUE that MES does not answer within the
-> timeout, which did not occur during the test runs.
+The system bit does stay set, but without the valid bit an access
+through the entry still faults. On GFX12.1 the PDE then matches the
+no-retry encoding, which only picks the kind of fault, and GFX12.1
+always runs with noretry=1 anyway.
 
-I have a default-configuration reproducer that makes REMOVE_QUEUE and
-SUSPEND fail on a single Radeon AI PRO R9700 (gfx 12.0.1), and I ran it
-on this series. Those paths were not reached here either, for a
-different reason: MES does answer, it rejects the commands. So the path
-in 3/8 that fences MES off and lets the GPU reset take over is not
-taken; the per-queue reset runs, fails, and the device is left wedged
-without a GPU reset.
+> On pre-Vega10 GPUs, clearing AMDGPU_PTE_VALID also skips the huge-page
+> descent in amdgpu_vm_ptes_update(), writing AMDGPU_PTE_SYSTEM into a PDE
+> bit that must remain 0.
 
-Setup:
-- One R9700 (gfx 12.0.1), driving no display (the monitor is on the
-  CPU's integrated GPU), Ryzen 7 7800X3D, MES firmware 0x97,
-  linux-firmware 20261224.
-- Two kernels from amd-staging-drm-next f0e06b8eb4bb: as it is, and with
-  the eight patches (git am, no conflicts). Arch's 7.3.11 config through
-  localmodconfig, no debug info. cwsr_enable and gpu_recovery at their
-  defaults; amdgpu.ppfeaturemask=3D0xfff7ffff and
-  lockup_timeout=3D30000,60000,10000,10000 on the command line.
-- User space: PyTorch 2.11.0+rocm7.2 (HIP 7.2.26015), stock hipBLASLt.
-- Reproducer: tools/hang_ab.py in
-  https://github.com/Techlm77/gfx1201-hipblaslt-workaround, run as
+With the default module parameters those chips use a 10-bit block size
+and a 9-bit fragment size, so the doorbell PTE is still written at the
+PTB level and never into a PDE.
 
-  python3 hang_ab.py --case 9279 --rows 100 --expect MT128x128x32 \
-      --allow-stock --evict copyonly --seconds 600
-
-  A tight loop of small bf16 GEMMs on one compute queue while a second
-  thread copies 4 MiB of pageable host memory to the GPU every 20 ms. At
-  some point the GEMMs stop completing (GPU 100 % busy, no kernel
-  message); the MES errors appear when the process is killed.
-
-Results:
-- f0e06b8eb4bb as it is: no hang in three 10-minute runs. On 7.3.11 the
-  same script hung in 1 of 3 runs and on 7.3.9 in 3 of 3, so this may
-  just be luck; the series does not touch that side.
-- With the series: the first run hung after 2 min 49 s. Killed 60 s
-  later, the log was:
-
-  MES(0) rejected msg=3DREMOVE_QUEUE (opcode 3), status 0x8100030100000000
-  MES(0) rejected msg=3DSUSPEND (opcode 6), status 0x8100060200000000
-  failed to suspend all gangs
-  reset compute queue (1:1:2)
-  failed to wait on hqd deactivate
-  queue id 0x1 at pasid 2828 is reset
-   Process python pid 2828 thread python pid 2828
-  Queues reset on process python tid 2828 thread python pid 2828
-  [drm] device wedged, but no recovery needed
-
-  The GPU stayed 100 % busy. A new process (one 2048x2048 matmul) never
-  completed, and when it was killed after 60 s the same sequence
-  repeated for its queue (pasid 3784), again "rejected". No GPU reset,
-  no devcoredump, no quarantine message at the default log level. Only a
-  reboot recovered the card.
-- A read-only snapshot of the wedged card: GRBM_STATUS 0xa840782c (the
-  same value as in every hang on 7.3.9 and 7.3.11), no active runlist in
-  the kfd debugfs, and umr listed no active waves (without halting
-  them). I can send the kfd hqd dump if it helps.
-
-As far as I can tell: without 1/8 this case is logged as "failed to
-respond". Another user ran the same script on stock 7.4.0 (RX 9070 XT)
-and got "failed to respond to msg=3DREMOVE_QUEUE fence_wait_ret=3D531154
-status=3D0x81000300_0", so MES answers with a failure status rather than
-not answering. On that machine the card that drives a display went from
-"failed to suspend all gangs" straight to a MODE1 reset and recovered;
-the compute-only R9700 here never got that reset, on 7.3.11 or on these
-two kernels.
-
-So what this card is missing is an escalation to a GPU reset when the
-per-queue reset cannot deactivate the HQD after a rejected REMOVE_QUEUE.
-If you or anyone has a patch along those lines, I'm happy to run it on
-this card with the same script. The full logs are in
-https://github.com/ROCm/TheRock/issues/10783
-
-This report was written with the help of an AI assistant (Claude); the
-logs and numbers are from my own machine.
-
-Thanks for the series,
-Techlm77
+If you'd rather have the entry look like a cleared one, I can drop
+AMDGPU_PL_DOORBELL from the system check as well in a v2.
