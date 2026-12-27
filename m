@@ -2,87 +2,90 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5D32606A31A
-	for <amd-gfx@archiver.kernel.org>; Sun, 27 Dec 2026 02:24:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E569A606A31A
+	for <amd-gfx@archiver.kernel.org>; Sun, 27 Dec 2026 02:36:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nwQuJBG4
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FfJaAsYs
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 64E3A10E42B;
-	Sun, 27 Dec 2026 02:24:54 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4F90B10E23B;
+	Sun, 27 Dec 2026 02:36:44 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4839110E42B
- for <amd-gfx@lists.freedesktop.org>; Sun, 27 Dec 2026 02:24:47 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B516E10E23B
+ for <amd-gfx@lists.freedesktop.org>; Sun, 27 Dec 2026 02:36:37 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 6BA6F600CF;
- Sun, 27 Dec 2026 02:24:46 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 2792661103;
+ Sun, 27 Dec 2026 02:36:37 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1798338286;
- b=VIIdPK/8ocii0hdQ6Iv3khviDdMZoRPc/8qWae1AVuV61c5sirp5nrcLyFDpEDR4hlVb
- xLculH/G0bYHPsJCKo0AVv45GsTpuCQ5ZRqI9lPsz+kCYkoRKLtHE8RtykZHhsa1VK8HA
- sZZXSLn4GWWPfO76OAjJiKCviPh9XNKJQvJsvK6eavU7ydtpbX76rAPPJ0hXLxjpibWUb
- Owqbjsmk0CRlvJUL/HNK1z+/v2hp3tNYJGL4Gegj8t2J7eAQLvbmxUH5OyZw9cow21eQH
- Yugsws7kSCfSgfFL79+r1u7VUdl2qv11MyfYWI+4/WMpMQlxuOQuDD2+EZfYV24ApmQ==
+ t=1798338996;
+ b=WVlkUNvycPO3Op+qPbOgZTNuJYmgpN2F5mPahUD/wY7xLb5Q7EtqEu4LzCx3O4+LDokL
+ 8WbPSqWM1n9rpc5oNGntUB/3xQWdynYa7D3D2V+HqlHdbLibne2aDHsVSqo7m8qGSc1/I
+ oT5Jex8CgVsAfKvvEaom7Y6VLopZuLrcSks1OMZL9oKTweiuiz7reGIl2A965PSS0Zrsp
+ vV1xMJM1PUIQZgdd85JBwdHbP/1Ya4jCdGHYq91cmlsUq4yaxJ8EpFF7I/8Xe1KwmUQEa
+ yctyW+RVzfJ3lul27hrPRUqCO7dUerRGtx/vmDTwHyYiryMDauxNedGNlX2M1kuIvRg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1798338286;
+ c=relaxed/relaxed; t=1798338996;
  h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
  Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
  X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
  X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=mRdRoXH1Wz/LlbyN/Xn4Z5sM+ohTbvMQV7eZonbi3os=;
- b=zCFAhyEbo8q4dpD4foQIIduI3BMWfzZJQEqMKV2ACKkU7Ym3nQxAaRTgiLnBXv0v8Lsi
- V9BqAMwMg3x22FwsBuuk/rJhCemGsNaQEKJHjsrGZSgw/RhQkGZXVpOlU8OmZ0t+xwg0U
- 9MckH4LTl6O04sswvGliMLVmLskgQlcVnYltaaEYJDz3uRX129z0Zh3QcSjhtxIN9bUlF
- sKb+tdXqMGmExra4Uemq6EwPi09A+/l1VaguuBtJJraCINzg/Bp6ukY2AJOKexOg/AjVz
- Z05kn6dtf2QMe653YSfC9Db8UMvgdb91mDa97Nm8sFmQd+ac6UYas1UK74L8zvBCeIw==
+ bh=Vx2++Bl5zZhNBfSEV5NbVYw5LhQryHRXD0A2zkouB28=;
+ b=2uZLpTmmbty8yKbFuyPv2L3IQP8FmR7XGHq8+7OCiS5WkJTF3pJH7aN6BI7Fvu8glr6/
+ jLxdiN69o73ARxWE7cj1v4c8rXnqDPeWBH5cFSjt1xd1svEXo4cYMCGgnDG5Qt1toH01M
+ bb3hH1trhL6oU/rXzekDIaVkS9TQwaB/jqbUqkNwSpDfGjAKHcG8TzY4pNnVlKjt0UVdG
+ DTR95Jzmc+gyQJES8j7rwvObLgQjzvxVzzDUE2LL87pBiAUQhVcEHkFsGl93sG/lqLNu/
+ i+EMlEuDgAaTHBoB82EYWek5tC5jIGzX9Wkxmg3vDO1oqK/jfvT18Rk/RwSpDwO2pRA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
  arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 8D2521F000D9;
- Sun, 27 Dec 2026 02:24:45 +0000 (UTC)
+ by smtp.kernel.org (Postfix) with ESMTPS id 3C6BF1F000D9;
+ Sun, 27 Dec 2026 02:36:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798338286;
- bh=mRdRoXH1Wz/LlbyN/Xn4Z5sM+ohTbvMQV7eZonbi3os=;
+ s=k20260515; t=1798338996;
+ bh=Vx2++Bl5zZhNBfSEV5NbVYw5LhQryHRXD0A2zkouB28=;
  h=From:Date:Subject:To:Cc:Reply-To;
- b=nwQuJBG4yCJZv/b+XptNNhLeW/hFsodWk9xINGXwrnlObR7HFASvsQEpZNe7XX7nu
- J9zdRwcltkprPZtlwc2p3fGnQeneP52ZfMZnuh5wF+4up+BSkd4OS68i6jWRztL6/v
- DKUE54ZqSWJTMrrXMqQx/8p1S5L69bjfiLDesf5dY9iz1LL8EVHBUfIlHsQQDai5cX
- Qx9NCgStd2CvRVRBz3gyFrQNtvBAc+bo2WmLL0ugzBDYFJv3e4eRHhIHj6XKgudZmP
- d5Q1OG6wxmnDwWKNvl5mdlqyX7xypfy285Esd6JRpPs8Z6HcYbDGAVzzvw88d2PT3J
- FWAxdlROxLABg==
+ b=FfJaAsYsg7K2wva8H8cNukIFpcM4T9AA6DB0jEcS7lC514p3TDgLqeyQiN+w3ckID
+ euOe5G9VtGyGt1oKMWLuW+wSUYOjVjZBJKXgLZgdxEniE/kEfS5wHDeMfOHteJrYg0
+ TK7xfeIBIVx9hJs/w393JXvqrzeUnSKhpBT1Q68DJEtwSAqPAFU5W6h0X5ZWlak3Vd
+ v7EcSGDjol6ItPEHn/cTorF7sge4mQROFmhgXzr5ILKuuX8loXDiKJgGfjG1kMRMSf
+ rPeIgPP45rfuiXJqfFMvP7QJcESM+fLZsMxSHLnMXYsyBiLzmJeCpsqkAjaATz1k3P
+ G3qCYXhOEP5wQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id D75D457EDA;
- Sun, 27 Dec 2026 02:24:44 +0000 (UTC)
-From: Techlm77 via B4 Relay <devnull+dominicy77.proton.me@kernel.org>
-Date: Sun, 27 Dec 2026 02:24:31 +0000
-Subject: [PATCH] drm/amdgpu/mes12: fail queue reset if shader stays busy
+ by lkml.kernel.org (Postfix) with ESMTP id 8D5C157EE3;
+ Sun, 27 Dec 2026 02:36:35 +0000 (UTC)
+From: Dominic Jackson Young via B4 Relay
+ <devnull+dominicy77.proton.me@kernel.org>
+Date: Sun, 27 Dec 2026 02:36:31 +0000
+Subject: [PATCH v2] drm/amdgpu/mes12: fail queue reset if shader stays busy
  after pipe reset
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261227-fix3-staging-v1-1-98ef9734d22e@proton.me>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMyw5AMBCF4VeRWWuigwqvIhYuo8aipINIxLsrl
- l9Ozn+BkGcSqKILPB0svLgAHUfQT62zpHgIBkzQaMRCjXymSrbWsrOKTGmSPEu7AjWEy+op7F+
- ubn7L3s3Ub28D7vsBhr8xPnAAAAA=
+Message-Id: <20261227-fix3-staging-v2-1-c1710869358a@proton.me>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNzQ6CMBCEX4Xs2Rq6YBFOvofhwM9S1sSWtJVoC
+ O9ui2ePX2bmmw08OSYPTbaBo5U9WxMBTxkMc2c0CR4jA+aoJGIlJn4XwodOs9GCVK3yS1n0FUq
+ Ik8VRzA/dvf2xf/UPGkJypMbMPlj3Of5WmXp/1KsUUtRXmuqqKEdEui3OBmvOT4J23/cvpftJL
+ roAAAA=
 X-Change-ID: 20261227-fix3-staging-e6960543b721
 To: amd-gfx@lists.freedesktop.org
-Cc: =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Felix Kuehling <Felix.Kuehling@amd.com>, Jesse Zhang <jesse.zhang@amd.com>, 
- Armas Spann <zappel@simple-co.de>, Alex Deucher <alexander.deucher@amd.com>
+Cc: Jesse Zhang <jesse.zhang@amd.com>, 
+ Alex Deucher <alexander.deucher@amd.com>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ Felix Kuehling <Felix.Kuehling@amd.com>, Armas Spann <zappel@simple-co.de>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798338284; l=5746;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798338995; l=5998;
  i=dominicy77@proton.me; s=default; h=from:subject:message-id;
- bh=hisIgTeDgl0dXdw/rrAythdjuOHY2m2Q0xpBkLdbBjQ=;
- b=bHjLxvTIExtU3SSXooNhngU9kvfXG7iHgsJN6M9eye8Z9Q6xdMsirpuJX+8cTu3FCUUvjqhKm
- 6N/Li3ZvrcdCeKxaOzCatX1Cn8FnnbEsaY7aSbxm2RgOId9CYoBP7Du
+ bh=oEdmneEWID8HA3rBctdnOsYI+uqHuW4Q+G0Nlb+bGXw=;
+ b=6vYn0OZ8EhiclamDEBjlNaIg9mAu6XZ5sgVIB2Zrh+okkZuedSCPnG6HIZiPjjjK7suofYUWP
+ P8QEK6D+lMEDy/iY4Hviw9ciGO/QliZei7LLlEedR5zZmIQNKQCMhYW
 X-Developer-Key: i=dominicy77@proton.me; a=ed25519;
  pk=TDKWI0drdgJ2w4yBLlUTwfBc3lPfM/U+S/+PV9Kwhbk=
 X-Endpoint-Received: by B4 Relay for dominicy77@proton.me/default with
  auth_id=2004
-X-Original-From: Techlm77 <dominicy77@proton.me>
+X-Original-From: Dominic Jackson Young <dominicy77@proton.me>
 Content-Transfer-Encoding: 7bit
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -103,7 +106,7 @@ X-Spam-Status: No, score=-25.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Techlm77 <dominicy77@proton.me>
+From: Dominic Jackson Young <dominicy77@proton.me>
 
 Since commit 913c0d83be57 ("drm/amdgpu/mes12: enable compute MMIO pipe
 reset"), a compute queue whose HQD cannot be dequeued during the MMIO
@@ -139,7 +142,7 @@ Fixes: 913c0d83be57 ("drm/amdgpu/mes12: enable compute MMIO pipe reset")
 Closes: https://github.com/ROCm/TheRock/issues/10783
 Cc: stable@vger.kernel.org
 Assisted-by: Claude:claude-opus-5-5 umr
-Signed-off-by: Techlm77 <dominicy77@proton.me>
+Signed-off-by: Dominic Jackson Young <dominicy77@proton.me>
 ---
 Tested on one Radeon AI PRO R9700 (gfx 12.0.1, MES firmware 0x97) with
 Arch Linux's 7.3.11 kernel plus this change (the same code without the
@@ -149,7 +152,7 @@ while a second thread copies pageable host memory to the GPU [1].
 
 - 7.3.11 as it is: the hang leaves the card wedged until a reboot, or
   until a full reset is forced through amdgpu_gpu_recover in debugfs.
-- 7.3.11 with this change: three forced hangs, each followed by "shader
+- 7.3.11 with this change: four forced hangs, each followed by "shader
   still busy after pipe reset, GRBM_STATUS 0xa840782c", "MES might be in
   unrecoverable state, issue a GPU reset", a MODE1 reset and "GPU
   reset(n) succeeded!". Afterwards GEMMs run normally and match the CPU.
@@ -163,6 +166,11 @@ no kernel dispatches until a reboot; I have not looked into that.
 
 [1] https://github.com/Techlm77/gfx1201-hipblaslt-workaround/blob/main/tools/hang_ab.py
 [2] https://github.com/ROCm/TheRock/issues/10783
+---
+Changes in v2:
+- Use my full name in From: and Signed-off-by:; no code change.
+- Test notes: four forced hangs instead of three.
+- Link to v1: https://patch.msgid.link/20261227-fix3-staging-v1-1-98ef9734d22e@proton.me
 ---
  drivers/gpu/drm/amd/amdgpu/mes_v12_0.c | 45 +++++++++++++++++++++++++++++-----
  1 file changed, 39 insertions(+), 6 deletions(-)
@@ -237,6 +245,6 @@ change-id: 20261227-fix3-staging-e6960543b721
 
 Best regards,
 --  
-Techlm77 <dominicy77@proton.me>
+Dominic Jackson Young <dominicy77@proton.me>
 
 
