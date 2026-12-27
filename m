@@ -2,52 +2,85 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA698606A31F
-	for <amd-gfx@archiver.kernel.org>; Mon, 28 Dec 2026 08:25:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87432606A31F
+	for <amd-gfx@archiver.kernel.org>; Mon, 28 Dec 2026 08:26:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=naver.com header.i=@naver.com header.a=rsa-sha256 header.s=s20171208 header.b=crdIGFvT
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YLQdc0uA
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D9AD110ED2F;
-	Mon, 28 Dec 2026 08:25:50 +0000 (UTC)
-X-Greylist: delayed 601 seconds by postgrey-1.36 at gabe;
- Fri, 25 Dec 2026 17:05:11 UTC
-Received: from cvsmtppost03.nm.naver.com (cvsmtppost03.nm.naver.com
- [114.111.35.152])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 998A810E076
- for <amd-gfx@lists.freedesktop.org>; Fri, 25 Dec 2026 17:05:11 +0000 (UTC)
-Received: from nv1m-hmac-real-3 ([10.174.201.121])
- by cvsmtppost03.nm.naver.com with ESMTP id rkwbXaX9SAi6o8wPgeNogA
- for <amd-gfx@lists.freedesktop.org>; Fri, 25 Dec 2026 16:55:08 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=naver.com; s=s20171208; 
- t=1798217708; bh=e9KvNxPay/4Y8hS61Pt14DXxKx52bmM37ag8KaBrASU=; 
- h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
- X-Works-Security;
- b=crdIGFvTuzzm3u/+LLwpB9Jjhguw3++OBQg4xFld+jRNzfzjgJ26QjjD85y14nrXV
- uMIGIfw6NAGDtKvkV+6Lqn7ehDGRPPXwYSkSjAqrrWGGd4OcmZFQvpDHncvGiTckmx
- wP2i3HWH4qQwynqOwxKfoU/QzEF3o7hvIVqGV6Jd1sn7AHYGjOPTaVXV2yTfbq5RBj
- 7zRcqGU/lqJD8NMzT5FsDFWxqk0ny8m92qzdat9oz5SSPrvq/YdihvyebzYz1NEuRE
- ytYl8FYEiVgUKEhCPhCkGRIzn40oeGw4jVn7s9brFTIIZRpDpblFoxoTtKqFxcS/at
- TzTx2oSym6G0A==
-X-Session-ID: ChqNl+uJTJWhMWr1QchbzQ
-X-Works-Send-Opt: OfFZW408jHmqKBFnM639FBmmjAkYKxKdKxMdFqKlFXwkx0eFjAJYKg==
-X-Works-Smtp-Source: YdbwKo2lFqJZ+HmXKAbX+6E=
-Received: from localhost.localdomain ([203.234.98.244])
- by cvnsmtp007.nm.naver.com with ESMTP id ChqNl+uJTJWhMWr1QchbzQ
- for <multiple recipients>
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
- Fri, 25 Dec 2026 16:55:07 -0000
-From: Benjamin Jin <jinrudals135@naver.com>
-To: alexander.deucher@amd.com,
-	christian.koenig@amd.com
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- linux-doc@vger.kernel.org
-Subject: [PATCH] docs: amdgpu: fix typo in UALink documentation
-Date: Sat, 26 Dec 2026 01:54:16 +0900
-Message-ID: <20261225165448.16254-1-jinrudals135@naver.com>
-X-Mailer: git-send-email 2.43.0
+	by gabe.freedesktop.org (Postfix) with ESMTP id 2119210ED59;
+	Mon, 28 Dec 2026 08:26:41 +0000 (UTC)
+Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 557F210E788
+ for <amd-gfx@lists.freedesktop.org>; Sun, 27 Dec 2026 21:30:56 +0000 (UTC)
+Received: by mail-dl1-f49.google.com with SMTP id
+ a92af1059eb24-1a2761c69fbso9506402c88.0
+ for <amd-gfx@lists.freedesktop.org>; Sun, 27 Dec 2026 13:30:56 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798407055; cv=none;
+ d=google.com; s=arc-20260327;
+ b=bZR4dFabvqAKyTTxyrj/XTMUw/BJIqCBUaHF09xPZoI2iyhzly/nf2wFdIV8EqjpSg
+ GcoaGCKx1wCNa8HIqcjQcjBccTaGFdBByPAJMnebX1Mr7XKMgRuQ5UxPHO/S7cruwwCV
+ xaCC4JD0W4KinYKfcCprKQTenwZGTpt45bfFzx8PxcQ3lVa1S+4aOkPS/8OXTgZahONc
+ w9ci05B0Ba8eQD66q3JEBF2Pu64mV0+SZ4fcI8bEYlPV1aT8wHnRhT7dsAwnJGD1ZpOk
+ IGSrt+YHC/RLvUWCBtOQHtpiD6qLX2lY2gAnS6PEav+L5F2WhW7LIihPWMvesOTqcEvI
+ WYoQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+ bh=t4aQEHmvMThC1amy/veWGL0yTI7cQNL7xvA3bK8yTRw=;
+ fh=Hco2gNIQlH9KPxD4Du+fX5o4sLXuMZJ1jii8oc5RVA4=;
+ b=grVcFAc772Yg+9Eqc2S9fvFfFgsIsOoYKVPtpstx1VsT7jNShhpCG+HXIKgRSTU5hf
+ 0YAzuyVVDJEpYuPIsay4jOGGZzpR7Ze8/UxP6x/GiFH4xSczR9g9Q+UV9d0YaTsgJzbo
+ 85KvRVRtWI7xZCnxe6XEziB4MQLF0gWggSLV5/HA9sEsidpgCzKgOSbNqrNnQHuUPsIC
+ rj2A8BqabIYOfX/O1SJ2mXW08G7zb7MdRxugUnCn3+rvjIlkvqpMEBOqGDvfTOOO18yi
+ 1TLv23llglG0Esu83YUPedPavPPZVOzTy51zMgK9t8cFCZDOE9V5oiq2gpXH7aqlMndh
+ Q8mQ==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1798407055; x=1799011855; darn=lists.freedesktop.org;
+ h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=t4aQEHmvMThC1amy/veWGL0yTI7cQNL7xvA3bK8yTRw=;
+ b=YLQdc0uA02/oyOtkgr/RBV3qYREMJALKH13vvFLaK54cGYaTHmIHKro53mq/JYGyFa
+ PASCGrnAu4EuHiZ+kqceoluYlbE8jf4avVV6rbVLrlA9nkKyh+k/dAmOBo048B8+SESZ
+ RorQG8O9wvY6+QoEp/fbWPndlHi9cfHw3s3UGekk5HwbqlTE8793dKLKOlbtMWyyhVgW
+ 5u5R918aHCEP4PJZsDUMlAa+9nk03ymBhEv9EgGOznoru0cfJQFjI4AGTEWWm8Xyx6zP
+ n4UI+wHvZEGBBcYDwx3R/T1wrxxRc/ggCuharRSgbzR9Igdp8LrFXBtozRI1bxznEja9
+ iOQg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798407055; x=1799011855;
+ h=content-type:cc:to:subject:message-id:date:from:mime-version
+ :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=t4aQEHmvMThC1amy/veWGL0yTI7cQNL7xvA3bK8yTRw=;
+ b=FChaOnuXnso11iNMT0pHb7B6hdrgidQYnW8CXSQHqrR0x/mVdxoHKW597E2sCTbmj4
+ Y+YeHIcqHfOry7Ler/qgstBgQbz3GCtU8LPpIQ6v1eWP8Sr57/CRB3MPCrmESwFNgW8I
+ Ia1U7Kc8u4xELdiryA5GrZfLnaDvwsCVligOTcAZ3uSZftd9J9Z9Cgb8L5tCbedCHIGd
+ wVRQOmCrInyjM7U7uSPXJGpAu67MsveN4I+1TiVhmwMdIHYe9F/fJzBwiGP4bWVviHrr
+ fzBvfrJ8OX2vyXJBux56F0otLaKelnBdLO3f7lyZgoYEjhGdGDyb//3Qk0qoDN2ZIZZ8
+ 8SLQ==
+X-Gm-Message-State: AB4q+uHqd6geZGD8JSfcJuoqnUbrqNRAg0QL8kJkMy8VZTfZd4uXK9QZ
+ +PXETcOh3hVLQFNMyFzHeZCYHvY+zgcCPQwkeL3elslwd8g0TBEGopuSp5PxIjuStkOsnF9Ix1u
+ IWrtH5XAAX7NpelPUmuzopRNF8ENyUwVxNdqWZrw=
+X-Gm-Gg: AZFdTZcbSSJPQQVPACRW8Gr8twrbO3qN9fET2fBAuUoKjme+8NCuG6QgMZIzQIK0/d7
+ 9G0jTOzOhL9NlMvlrslPaO03hk+ndl3hdlD9IECbpExgkcxI8dzC6m5JLUMKwjapZh0bQW9yVg4
+ RLUUX4TZStqfU1mecZsSG/5bcpbmzYxJn6ur9BWCJAa6EzC+ZOQ84HR/oTHJUL2RK1JHcekmFhd
+ 5ZK7OBcyN91qQz/8u9ClRf6b4RsHKdm5w7Hgjd58O1ePMVVBA+naLBNuFRsVdG3C/fEnVgXBtrf
+ B4fVDiBIyqouLwv0miuwDqTE09l7443ymxs87U3EHgX3Z6+nZEUIjoJrbw9mEIMWN9ZR7ouUGQA
+ vZEy2ls/FoedIJMJX/VHOjfra5BcRCXXpsPzC9S9u+P+wIGiAHpNy5d4=
+X-Received: by 2002:a05:7300:6d23:b0:38d:4988:dcc3 with SMTP id
+ 5a478bee46e88-38d4988e50amr4724164eec.18.1798407055150; Sun, 27 Dec 2026
+ 13:30:55 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+From: William Croson <walrusbonzo@gmail.com>
+Date: Sun, 27 Dec 2026 21:30:44 +0000
+X-Gm-Features: Aa3M54oIfruTtH5CNEqKcCffLLaIyYo7PCwAqVT0dXWJFsvAl5iAQh4dr6PKF7g
+Message-ID: <CAJkWkQfNa=TDZoOQioViCepnYZ7eeCTC=ihRByM7=k9k3r_vuQ@mail.gmail.com>
+Subject: [Question] DCN 4.0.1: can the HDMI audio block send One Bit Audio
+ (DSD) packets?
+To: amd-gfx@lists.freedesktop.org
+Cc: linux-sound@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 X-Mailman-Approved-At: Mon, 28 Dec 2026 08:25:40 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -59,32 +92,47 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-2.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Fix a spelling error in the device-to-device communication description.
+Hi all,
 
-Signed-off-by: Benjamin Jin <jinrudals135@naver.com>
----
- Documentation/gpu/amdgpu/ualink.rst | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Can the HDMI audio hardware in DCN 4.0.1 (Radeon RX 9070 XT) send One Bit
+Audio Sample Packets (HDMI packet type 0x07), as used for DSD/SACD audio?
+Or is that not implemented in the hardware?
 
-diff --git a/Documentation/gpu/amdgpu/ualink.rst b/Documentation/gpu/amdgpu/ualink.rst
-index e15c8621e5a1..9419deeaecda 100644
---- a/Documentation/gpu/amdgpu/ualink.rst
-+++ b/Documentation/gpu/amdgpu/ualink.rst
-@@ -71,5 +71,5 @@ when necessary.
- Device to Device Communications
- ===============================
- 
--Devices communicate via a protocol implemented in firmware.  Mesages sent to a
-+Devices communicate via a protocol implemented in firmware.  Messages sent to a
- remote node generate an interrupt on that node for servicing.
--- 
-2.43.0
+I'm interested in sending DSD unconverted from an open source audio player
+on Linux to an HDMI receiver that accepts it.
 
+From reading the 6.17 sources, it looks unsupported:
+
+- drivers/gpu/drm/amd/display/dc/dce/dce_audio.c skips
+  AUDIO_FORMAT_CODE_1BITAUDIO and AUDIO_FORMAT_CODE_DST when programming
+  the audio descriptors ("those are unsupported, skip programming").
+
+- sound/hda/codecs/hdmi/atihdmi.c skips AUDIO_CODING_TYPE_SACD and
+  AUDIO_CODING_TYPE_DST when building the ELD ("not handled by ATI/AMD").
+
+- I found no field for one bit audio in dcn_4_1_0_sh_mask.h. The closest
+  I could see were STREAM_TYPE in the converter format, HBR_ENABLE and
+  CODING_TYPE in the pin controls, and the AFMT_AUDIO_PACKET_CONTROL2
+  overrides.
+
+What I can't tell from the code is whether this is a hardware limit or
+just something the driver has never needed. So:
+
+1. Can the hardware generate packet type 0x07 at all, on DCN 4.0.1 or any
+   other DCN version?
+
+2. If it can't, is that true of all DCN generations so far?
+
+If the hardware can do it, I'd be glad to help with testing.
+
+A plain "no, the hardware can't do this" would be a useful answer too.
+
+Thanks,
+Will
