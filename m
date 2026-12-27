@@ -2,90 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 490A0606A31F
-	for <amd-gfx@archiver.kernel.org>; Sun, 27 Dec 2026 18:00:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5845D606A31A
+	for <amd-gfx@archiver.kernel.org>; Sun, 27 Dec 2026 18:08:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D9aOq5at
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=onlCErBP
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id C150B10EB02;
-	Sun, 27 Dec 2026 18:00:19 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1E90210EAFA;
- Sun, 27 Dec 2026 18:00:06 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E4C7210E1E0;
+	Sun, 27 Dec 2026 18:08:25 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 897C510E1E0;
+ Sun, 27 Dec 2026 18:08:19 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id E4FE04411D;
- Sun, 27 Dec 2026 18:00:05 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1798394405;
- b=na04PFZ5utL1pn1/8PLUUQm1gyviAXT+OomaVlAMOF+xSUE7tODBOMbvqR95Q1jeArKW
- aHD8/2pLkPucod8n3znio1DzY1G6IeM7N5iMnkzp6MyRHN/57mpgMlymw/RCuOqdVBeXU
- yg5sU9gC+Cl7DqPhRLqFe9qEjpIOwGqu4mTFrQRFHnrGzcKCVeBT7ggu+QK1ZgPywMUTx
- ShH4C6McNddey3+w3ljNmAK1KzA5e7a3olr+CT4I6gHY5HN3F2Xu2WUtJ8zdK+UpDrQOi
- +FfmKMBTOgZNMiqTeNT798ZAlS6YX/Ms46aBfZklf9rZO95d8PZoTRthEW0Uf0BZ0oQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1798394405;
- h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
- Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
- X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
- X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=Rjh30NIboeGeAOKZpyi1iR46uz2TyqNd0GU6QLbyFco=;
- b=XbYZnIqAGHJ+ueslZp1EtK4lnHb9UZBD6PVFLv83xXtcbMjluY7ismKiMKCkCyiplFEE
- eWPdMcLZksC1L3Eu6nGncVnOgpMkgn59Wlq/lKzgtSDcC9lIlpQfXFVm0DiYydgEjqpEt
- w/qeMYqOE4NjBeeY9M/cFxxOqcWZTKF/7qK1ZAeCWl23beh9tv8fN9Ja0yHBqHTo1bWqI
- 77O14tRBuv2u+sj876Hy18XnQHp70Rygi8Sw2wfBo5FUMSNrqbQ5LrAYznlJ2wkkGVY44
- SIxtvERFVQCoRC0n3T/V7ns8rM49p1pXPpvhitWwg7vKCISKEK5aEZjwM/FhTrF8rsA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
- arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
- (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id DA1391F000DC;
- Sun, 27 Dec 2026 18:00:04 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 875166024D;
+ Sun, 27 Dec 2026 18:08:18 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D64E21F000D9;
+ Sun, 27 Dec 2026 18:08:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798394405;
- bh=Rjh30NIboeGeAOKZpyi1iR46uz2TyqNd0GU6QLbyFco=;
- h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=D9aOq5atnN1oobOF/86+khvgg/nUaTsLeiIRvYKs6AsjYFAjiK28AOgWlU5u+S8fQ
- Zl0H3k2jTdppGbQuML+ZxMio6SXaStDEYzYnKjTwZslyoJZw6baqfYd767aDB2Gn/k
- /MhWrsnQ/gXpt1g+Z6XtaXnzVGwna61Kqh7io85T0cBMGPes4phzRzryaA+WbfaVVZ
- xDNMk61X92iZapyp/qgHOwrHnw58OvJ+yHlj9w+57anVtCW2p+cYDYQ8bJdsCPv5FN
- yDWqXaxwB/AYL9GHJY4uFe34JVOG0vj5XJ1FhXaDJ7pwG21CgdGBzMO37Zx6vSxORa
- iuLYzsp1BpC7g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 5A24958188;
- Sun, 27 Dec 2026 18:00:04 +0000 (UTC)
-From: Dmitry Bakhmatov via B4 Relay <devnull+desmitry.gmail.com@kernel.org>
-Date: Sun, 27 Dec 2026 23:00:05 +0500
-Subject: [PATCH v6 3/3] drm/amd/display: Let a flip end a BTR frame early
+ s=k20260515; t=1798394898;
+ bh=rtg38S6T0VFNRjXS1byCY39JkLJoru3P0nk+rdIlmiU=;
+ h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+ b=onlCErBPiEjoPkr+1jgnfQjUvnRD/LLI/TW7TxzFoT09m0o7WSdhT6F3mess/hg4X
+ Zop7BKYszdS2y63c//fuS9Tpn9w5THVhzBHW5HnIvxCQ70UVSWk+gKe1XvDQWjtBU4
+ K94dufAL4uNLfFwrWzekJJWhxxgdfJGwQfqtpA8xRwQ13R/SGNVtB45NSite1XBHgC
+ C9PFA5iz5aSadVHeGa7ytiMiGLEpFcSX+bFdQw0mU8UQirhYn6EAiH51ZuRr7Q6gO1
+ UkVwdbcHKHyrr2pRBjLHzAn0WtLZmhxqDXq9v0oyu8tRs9e1CrxsTuywmc/TkXv4lN
+ hnB3fgxD+d3VA==
+Message-ID: <sashiko-outbox-289722@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/4] drm/amd/display: Don't reset planes for CRTC CTM
+ and regamma changes
+To: "Avishek Sen" <x0rzavi@gmail.com>, amd-gfx@lists.freedesktop.org
+Cc: dri-devel@lists.freedesktop.org
+In-Reply-To: <20261225173013.11377-2-x0rzavi@gmail.com>
+References: <20261225173013.11377-1-x0rzavi@gmail.com>
+ <20261225173013.11377-2-x0rzavi@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261227-amdgpu-vrr-flips-v6-3-d87f29110c78@gmail.com>
-References: <20261227-amdgpu-vrr-flips-v6-0-d87f29110c78@gmail.com>
-In-Reply-To: <20261227-amdgpu-vrr-flips-v6-0-d87f29110c78@gmail.com>
-To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>, 
- Rodrigo Siqueira <siqueira@igalia.com>, 
- Alex Deucher <alexander.deucher@amd.com>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Matthew Schwartz <matthew.schwartz@linux.dev>, 
- "Mario Limonciello (AMD)" <superm1@kernel.org>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- Dmitry Bakhmatov <desmitry@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798394402; l=7628;
- i=desmitry@gmail.com; s=20261226; h=from:subject:message-id;
- bh=xy465c8w4TefQiWExlmGzEion0SvY2/y2meqGvXOilA=;
- b=7p8d7oLTNU38sBniiXCOl8OXZqAvEtRI7oh9zhg4h0wcV8o7S6al8brt5FWtChurUxlSESS7Q
- rY7b6HJDgC/DfR5p2qIMXsJqPlumMETtnJQRsZdVJyBa5vMcpUfYHgq
-X-Developer-Key: i=desmitry@gmail.com; a=ed25519;
- pk=lJv59z4AIW1AfI0D9dlxK1pliw24aDiWFTmi63+OrQI=
-X-Endpoint-Received: by B4 Relay for desmitry@gmail.com/20261226 with
- auth_id=2000
-X-Original-From: Dmitry Bakhmatov <desmitry@gmail.com>
-Content-Transfer-Encoding: 7bit
+Date: Sun, 27 Dec 2026 18:08:16 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -95,204 +50,109 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: desmitry@gmail.com
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Dmitry Bakhmatov <desmitry@gmail.com>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] drm/amd/display: stale PSR-SU/Replay pixels on CRTC color
+  fast updates
+- [Medium] drm/amd/display: data race on dc_stream_state color fields in
+  setup_commit
+--
 
-When flips come less often than the lowest refresh rate of the display,
-BTR repeats the last frame. v_total_min and v_total_max of a repeated
-frame are both set to its length, so a new flip waits until it is over,
-although the display could take the new frame earlier. A key pressed on an
-idle desktop shows it: the latency goes up to the longest frame.
+commit 7d2884cda470501ff7afa1edb8ed2477180bc852
+Author: Avishek Sen <x0rzavi@gmail.com>
 
-Keep v_total_min at the highest refresh rate. A repeated frame that is not
-interrupted still takes the inserted duration. On DP and eDP that one is
-rounded down to whole lines, and v_total_min up, so make sure that the
-shortest repeated frame doesn't get a v_total_max below v_total_min.
+drm/amd/display: Don't reset planes for CRTC CTM and regamma changes
 
-Export the functions that the new test calls, for KUnit tests built as
-modules.
+This commit changes should_reset_plane() so that CRTC CTM and non-legacy
+regamma updates no longer force plane recreation, allowing them to take
+the fast update path instead of full validation.
 
-Flips on a Radeon 880M (DCN 3.5) with a 30-120 Hz eDP panel, each at a
-random moment 40 to 100 ms after the one before, from the ioctl to the
-first line on the panel. "Before" is a version of the previous patch that
-recorded only the vblanks of flips (700 flips), "after" is both patches
-(1400 flips):
+> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/=
+gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
+> index ba140812fe7a4..a45b0e3d674e3 100644
+> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
+> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
 
-            mean   median   90%    95%    99%    worst
-  before     3.9      0.7   12.3   15.9   22.1   33.8 ms
-  after      2.0      0.5    6.4    7.6   16.6   24.5 ms
+[ ... ]
 
-14 of the 1400 still took more than 9.5 ms. 6 of them came in the last
-0.6 ms of the longest frame, the others probably as close to the end of a
-repeated one.
+> @@ -6179,8 +6185,14 @@ STATIC_IFN_KUNIT bool should_reset_plane(struct dr=
+m_atomic_commit *state,
+>  		return true;
+>  	}
+> =20
+> -	/* CRTC Degamma changes currently require us to recreate planes. */
+> -	if (new_crtc_state->color_mgmt_changed)
+> +	/*
+> +	 * Only CRTC degamma, and the sRGB degamma implied by a legacy-size
+> +	 * gamma LUT, are applied on the DC plane. CRTC CTM and regamma live
+> +	 * on the stream and are programmed through the fast update path.
+> +	 */
+> +	if (new_crtc_state->color_mgmt_changed &&
+> +	    (old_crtc_state->degamma_lut !=3D new_crtc_state->degamma_lut ||
+> +	     is_legacy_gamma(old_crtc_state) !=3D is_legacy_gamma(new_crtc_stat=
+e)))
+>  		return true;
 
-Assisted-by: Claude:claude-opus-5-6
-Signed-off-by: Dmitry Bakhmatov <desmitry@gmail.com>
----
- .../amd/display/amdgpu_dm/tests/amdgpu_dm_test.c   | 58 ++++++++++++++++++++++
- .../drm/amd/display/modules/freesync/freesync.c    | 18 +++++--
- 2 files changed, 72 insertions(+), 4 deletions(-)
+[Severity: Medium]
+Can this leave stale pixels on eDP panels with PSR-SU or Panel Replay
+enabled when a CRTC CTM or regamma update takes the fast path?
 
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_test.c b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_test.c
-index 92c83456a5..a90a8eec6f 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_test.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_test.c
-@@ -3460,6 +3460,63 @@ static void dm_test_flip_time_btr_no_history(struct kunit *test)
- 	KUNIT_EXPECT_TRUE(test, dm_test_flip_time_btr_active(test, ctx));
- }
- 
-+/**
-+ * dm_test_btr_flip_ends_inserted_frame - Test the range of an inserted frame
-+ * @test: The KUnit test context
-+ *
-+ * A frame that BTR inserts has to end by itself after the inserted duration,
-+ * but a new flip has to be able to end it as early as at the highest refresh
-+ * rate.
-+ */
-+static void dm_test_btr_flip_ends_inserted_frame(struct kunit *test)
-+{
-+	struct mod_freesync_config config = {
-+		.state = VRR_STATE_ACTIVE_VARIABLE,
-+		.min_refresh_in_uhz = 70000000,
-+		.max_refresh_in_uhz = 144000000,
-+		.btr = true,
-+	};
-+	struct dc *dc = dm_kunit_alloc_dc_with_ctx(test);
-+	struct dc_stream_state *stream = dm_kunit_alloc_stream(test, NULL);
-+	struct dc_plane_state *plane;
-+	struct mod_freesync *mod;
-+	struct mod_vrr_params *vrr;
-+	u32 v_total_min;
-+
-+	plane = kunit_kzalloc(test, sizeof(*plane), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, plane);
-+	vrr = kunit_kzalloc(test, sizeof(*vrr), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, vrr);
-+	mod = mod_freesync_create(dc);
-+	KUNIT_ASSERT_NOT_NULL(test, mod);
-+
-+	/* 144 Hz nominal, 3352 pixels in 10 us */
-+	stream->ctx = dc->ctx;
-+	stream->timing.pix_clk_100hz = 3352000;
-+	stream->timing.h_total = 2080;
-+	stream->timing.v_total = 1119;
-+	mod_freesync_build_vrr_params(mod, stream, &config, vrr);
-+	v_total_min = vrr->adjust.v_total_min;
-+
-+	/* 100 ms after the last flip, so the frame is repeated */
-+	mod_freesync_handle_preflip(mod, plane, stream, 100000, vrr);
-+	KUNIT_EXPECT_TRUE(test, vrr->btr.btr_active);
-+	mod_freesync_handle_v_update(mod, stream, vrr);
-+	KUNIT_EXPECT_EQ(test, vrr->adjust.v_total_min, v_total_min);
-+	KUNIT_EXPECT_EQ(test, vrr->adjust.v_total_max,
-+			vrr->btr.inserted_duration_in_us * 3352 / 10 / 2080);
-+
-+	/* Frames of the shortest duration, rounded down below v_total_min */
-+	mod_freesync_handle_preflip(mod, plane, stream,
-+				    2 * vrr->min_duration_in_us, vrr);
-+	KUNIT_EXPECT_TRUE(test, vrr->btr.btr_active);
-+	mod_freesync_handle_v_update(mod, stream, vrr);
-+	KUNIT_EXPECT_EQ(test, vrr->adjust.v_total_min, v_total_min);
-+	KUNIT_EXPECT_EQ(test, vrr->adjust.v_total_max, v_total_min);
-+
-+	mod_freesync_destroy(mod);
-+}
-+
- /**
-  * dm_test_mod_power_update_streams_empty - Test an empty commit updates no streams
-  * @test: The KUnit test context
-@@ -5624,6 +5681,7 @@ static struct kunit_case amdgpu_dm_tests[] = {
- 	KUNIT_CASE(dm_test_flip_time_no_old_dc_state),
- 	KUNIT_CASE(dm_test_flip_time_btr_inherited),
- 	KUNIT_CASE(dm_test_flip_time_btr_no_history),
-+	KUNIT_CASE(dm_test_btr_flip_ends_inserted_frame),
- 	KUNIT_CASE(dm_test_mod_power_update_streams_empty),
- 	KUNIT_CASE(dm_test_mod_power_update_streams_no_modeset),
- 	KUNIT_CASE(dm_test_mod_power_update_streams_enable),
-diff --git a/drivers/gpu/drm/amd/display/modules/freesync/freesync.c b/drivers/gpu/drm/amd/display/modules/freesync/freesync.c
-index e918a186cf..d90e8e9540 100644
---- a/drivers/gpu/drm/amd/display/modules/freesync/freesync.c
-+++ b/drivers/gpu/drm/amd/display/modules/freesync/freesync.c
-@@ -24,6 +24,7 @@
-  */
- 
- #include "dm_services.h"
-+#include "dm_helpers.h"
- #include "dc.h"
- #include "mod_freesync.h"
- #include "core_types.h"
-@@ -78,6 +79,7 @@ struct mod_freesync *mod_freesync_create(struct dc *dc)
- fail_alloc_context:
- 	return NULL;
- }
-+EXPORT_IF_KUNIT(mod_freesync_create);
- 
- void mod_freesync_destroy(struct mod_freesync *mod_freesync)
- {
-@@ -88,6 +90,7 @@ void mod_freesync_destroy(struct mod_freesync *mod_freesync)
- 	core_freesync = MOD_FREESYNC_TO_CORE(mod_freesync);
- 	kfree(core_freesync);
- }
-+EXPORT_IF_KUNIT(mod_freesync_destroy);
- 
- #if 0 /* Unused currently */
- static unsigned int calc_refresh_in_uhz_from_duration(
-@@ -1147,6 +1150,7 @@ void mod_freesync_build_vrr_params(struct mod_freesync *mod_freesync,
- 
- 	in_out_vrr->adjust.allow_otg_v_count_halt = (in_config->state == VRR_STATE_ACTIVE_FIXED) ? true : false;
- }
-+EXPORT_IF_KUNIT(mod_freesync_build_vrr_params);
- 
- void mod_freesync_handle_preflip(struct mod_freesync *mod_freesync,
- 		const struct dc_plane_state *plane,
-@@ -1185,6 +1189,7 @@ void mod_freesync_handle_preflip(struct mod_freesync *mod_freesync,
- 
- 	}
- }
-+EXPORT_IF_KUNIT(mod_freesync_handle_preflip);
- 
- void mod_freesync_handle_v_update(struct mod_freesync *mod_freesync,
- 		const struct dc_stream_state *stream,
-@@ -1246,12 +1251,16 @@ void mod_freesync_handle_v_update(struct mod_freesync *mod_freesync,
- 		 */
- 		if (in_out_vrr->btr.frames_to_insert ==
- 				in_out_vrr->btr.frame_counter) {
-+			/* A new flip may end an inserted frame early */
- 			in_out_vrr->adjust.v_total_min =
--				calc_v_total_from_duration(stream,
--				in_out_vrr,
--				in_out_vrr->btr.inserted_duration_in_us);
-+				mod_freesync_calc_v_total_from_refresh(stream,
-+				in_out_vrr->max_refresh_in_uhz);
-+			/* The duration may get rounded below v_total_min */
- 			in_out_vrr->adjust.v_total_max =
--				in_out_vrr->adjust.v_total_min;
-+				max(in_out_vrr->adjust.v_total_min,
-+				    calc_v_total_from_duration(stream,
-+				    in_out_vrr,
-+				    in_out_vrr->btr.inserted_duration_in_us));
- 		}
- 
- 		if (in_out_vrr->btr.frame_counter > 0)
-@@ -1292,6 +1301,7 @@ void mod_freesync_handle_v_update(struct mod_freesync *mod_freesync,
- 		return;
- 	}
- }
-+EXPORT_IF_KUNIT(mod_freesync_handle_v_update);
- 
- unsigned long long mod_freesync_calc_nominal_field_rate(
- 			const struct dc_stream_state *stream)
+Previously, resetting planes ran amdgpu_dm_commit_streams() ->
+amdgpu_dm_mod_power_update_streams(), disabling PSR-SU and Panel Replay
+before programming hardware.  On the fast path, amdgpu_dm_commit_planes()
+only calls dm_hold_self_refresh() for abm_level, so self-refresh stays on.
 
--- 
-2.56.1
+Because fill_dc_dirty_rects() does not check color_mgmt_changed, an MPO
+commit with an unchanged framebuffer and no damage clips sends
+dirty_rect_count =3D 0 (and partial FB_DAMAGE_CLIPS under Panel Replay only
+refresh those regions), leaving stale pixels on screen until a full update.
 
+Forcing a full-frame update in fill_dc_dirty_rects() or holding
+self-refresh off in amdgpu_dm_commit_planes() when color_mgmt_changed is
+set would avoid this.
 
+[Severity: Medium]
+Does skipping plane reset here introduce a data race on the shared
+dc_stream_state color fields between amdgpu_dm_atomic_setup_commit() and
+an in-flight commit_work?
+
+Previously, resetting planes set needs_dc_state_realloc, so
+amdgpu_dm_atomic_check() ran do_aquire_global_lock() and waited for
+pending hw_done and flip_done completions.  Consecutive non-modeset
+commits share the same dc_stream_state via amdgpu_dm_crtc_duplicate_state().
+
+Without that wait, a blocking commit (where stall_checks() does not wait
+on the preceding commit) enters setup_commit before
+drm_atomic_helper_swap_state() waits on the prior hw_done:
+
+CPU0 (commit_work)                CPU1 (ioctl)
+amdgpu_dm_commit_planes()
+  mutex_lock(&dm->dc_lock)
+                                  drm_atomic_helper_commit()
+                                    drm_atomic_helper_setup_commit()
+                                      amdgpu_dm_atomic_setup_commit()
+                                        amdgpu_dm_update_crtc_color_mgmt()
+                                          writes stream->out_transfer_func
+  update_planes_and_stream_...()
+    reads stream->out_transfer_func  <-- data race
+  mutex_unlock(&dm->dc_lock)
+                                    drm_atomic_helper_swap_state()
+                                      wait_for_completion(...->hw_done)
+
+CPU1 holds modeset locks while CPU0 holds dm->dc_lock, so
+amdgpu_dm_update_crtc_color_mgmt() overwrites out_transfer_func,
+gamut_remap_matrix, and csc_color_matrix while DC reads them.  This can
+cause torn LUT or CTM reads during hardware programming and KCSAN reports.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225173013.1137=
+7-1-x0rzavi@gmail.com?part=3D1
