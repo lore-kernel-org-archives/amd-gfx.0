@@ -2,91 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E569A606A31A
-	for <amd-gfx@archiver.kernel.org>; Sun, 27 Dec 2026 02:36:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 728B7606A31A
+	for <amd-gfx@archiver.kernel.org>; Sun, 27 Dec 2026 02:38:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FfJaAsYs
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=niZiyK/U
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4F90B10E23B;
-	Sun, 27 Dec 2026 02:36:44 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id B516E10E23B
- for <amd-gfx@lists.freedesktop.org>; Sun, 27 Dec 2026 02:36:37 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 11CAC10E1F9;
+	Sun, 27 Dec 2026 02:37:56 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 0F90A10E1F9
+ for <amd-gfx@lists.freedesktop.org>; Sun, 27 Dec 2026 02:37:49 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 2792661103;
- Sun, 27 Dec 2026 02:36:37 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1798338996;
- b=WVlkUNvycPO3Op+qPbOgZTNuJYmgpN2F5mPahUD/wY7xLb5Q7EtqEu4LzCx3O4+LDokL
- 8WbPSqWM1n9rpc5oNGntUB/3xQWdynYa7D3D2V+HqlHdbLibne2aDHsVSqo7m8qGSc1/I
- oT5Jex8CgVsAfKvvEaom7Y6VLopZuLrcSks1OMZL9oKTweiuiz7reGIl2A965PSS0Zrsp
- vV1xMJM1PUIQZgdd85JBwdHbP/1Ya4jCdGHYq91cmlsUq4yaxJ8EpFF7I/8Xe1KwmUQEa
- yctyW+RVzfJ3lul27hrPRUqCO7dUerRGtx/vmDTwHyYiryMDauxNedGNlX2M1kuIvRg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1798338996;
- h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
- Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
- X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
- X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=Vx2++Bl5zZhNBfSEV5NbVYw5LhQryHRXD0A2zkouB28=;
- b=2uZLpTmmbty8yKbFuyPv2L3IQP8FmR7XGHq8+7OCiS5WkJTF3pJH7aN6BI7Fvu8glr6/
- jLxdiN69o73ARxWE7cj1v4c8rXnqDPeWBH5cFSjt1xd1svEXo4cYMCGgnDG5Qt1toH01M
- bb3hH1trhL6oU/rXzekDIaVkS9TQwaB/jqbUqkNwSpDfGjAKHcG8TzY4pNnVlKjt0UVdG
- DTR95Jzmc+gyQJES8j7rwvObLgQjzvxVzzDUE2LL87pBiAUQhVcEHkFsGl93sG/lqLNu/
- i+EMlEuDgAaTHBoB82EYWek5tC5jIGzX9Wkxmg3vDO1oqK/jfvT18Rk/RwSpDwO2pRA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
- arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
- (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 3C6BF1F000D9;
- Sun, 27 Dec 2026 02:36:36 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id BA8A9415F5;
+ Sun, 27 Dec 2026 02:37:49 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B1B71F000D9;
+ Sun, 27 Dec 2026 02:37:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798338996;
- bh=Vx2++Bl5zZhNBfSEV5NbVYw5LhQryHRXD0A2zkouB28=;
- h=From:Date:Subject:To:Cc:Reply-To;
- b=FfJaAsYsg7K2wva8H8cNukIFpcM4T9AA6DB0jEcS7lC514p3TDgLqeyQiN+w3ckID
- euOe5G9VtGyGt1oKMWLuW+wSUYOjVjZBJKXgLZgdxEniE/kEfS5wHDeMfOHteJrYg0
- TK7xfeIBIVx9hJs/w393JXvqrzeUnSKhpBT1Q68DJEtwSAqPAFU5W6h0X5ZWlak3Vd
- v7EcSGDjol6ItPEHn/cTorF7sge4mQROFmhgXzr5ILKuuX8loXDiKJgGfjG1kMRMSf
- rPeIgPP45rfuiXJqfFMvP7QJcESM+fLZsMxSHLnMXYsyBiLzmJeCpsqkAjaATz1k3P
- G3qCYXhOEP5wQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 8D5C157EE3;
- Sun, 27 Dec 2026 02:36:35 +0000 (UTC)
-From: Dominic Jackson Young via B4 Relay
- <devnull+dominicy77.proton.me@kernel.org>
-Date: Sun, 27 Dec 2026 02:36:31 +0000
-Subject: [PATCH v2] drm/amdgpu/mes12: fail queue reset if shader stays busy
+ s=k20260515; t=1798339069;
+ bh=l+yL3w9FhI7+XpORPdKF3JwfYjMnIamooF6dnRYMl6M=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=niZiyK/UGuoMt9Q4JBaKLwwqm3h5GPYrbu/7++BnbeTU3uTQ88oPSxIHXw6a4pt3M
+ Wb9jrF+01ZT8PSY/EJw40zQYnrUgTx6qXPFSBVraf3qyf5jnwE8qLbUZWL7PW6xFNt
+ C1AxaNIFz+z6wOYGPUT3YdrDL0aL9/2G0OZEUC90TGlYA8y0erGFOqwmvmhfc2Ms0C
+ 901jcB+YEcfmGFJ5VneRz176L4WBv7/1/dDrLcxzwiIlVxPCBX5nPRZmp0U3sS5PiC
+ Sm+4iDhBTTQcrC8RyPIsexbDTxkmhNG2StDAdPcC3733AkngraqUieaRnOhWVwcJ/B
+ jszF6QrA4N03g==
+Message-ID: <sashiko-outbox-289335@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] drm/amdgpu/mes12: fail queue reset if shader stays busy
  after pipe reset
+To: Techlm77 <dominicy77@proton.me>, amd-gfx@lists.freedesktop.org
+In-Reply-To: <20261227-fix3-staging-v1-1-98ef9734d22e@proton.me>
+References: <20261227-fix3-staging-v1-1-98ef9734d22e@proton.me>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261227-fix3-staging-v2-1-c1710869358a@proton.me>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNzQ6CMBCEX4Xs2Rq6YBFOvofhwM9S1sSWtJVoC
- O9ui2ePX2bmmw08OSYPTbaBo5U9WxMBTxkMc2c0CR4jA+aoJGIlJn4XwodOs9GCVK3yS1n0FUq
- Ik8VRzA/dvf2xf/UPGkJypMbMPlj3Of5WmXp/1KsUUtRXmuqqKEdEui3OBmvOT4J23/cvpftJL
- roAAAA=
-X-Change-ID: 20261227-fix3-staging-e6960543b721
-To: amd-gfx@lists.freedesktop.org
-Cc: Jesse Zhang <jesse.zhang@amd.com>, 
- Alex Deucher <alexander.deucher@amd.com>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Felix Kuehling <Felix.Kuehling@amd.com>, Armas Spann <zappel@simple-co.de>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798338995; l=5998;
- i=dominicy77@proton.me; s=default; h=from:subject:message-id;
- bh=oEdmneEWID8HA3rBctdnOsYI+uqHuW4Q+G0Nlb+bGXw=;
- b=6vYn0OZ8EhiclamDEBjlNaIg9mAu6XZ5sgVIB2Zrh+okkZuedSCPnG6HIZiPjjjK7suofYUWP
- P8QEK6D+lMEDy/iY4Hviw9ciGO/QliZei7LLlEedR5zZmIQNKQCMhYW
-X-Developer-Key: i=dominicy77@proton.me; a=ed25519;
- pk=TDKWI0drdgJ2w4yBLlUTwfBc3lPfM/U+S/+PV9Kwhbk=
-X-Endpoint-Received: by B4 Relay for dominicy77@proton.me/default with
- auth_id=2004
-X-Original-From: Dominic Jackson Young <dominicy77@proton.me>
-Content-Transfer-Encoding: 7bit
+Date: Sun, 27 Dec 2026 02:37:49 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -96,155 +48,143 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: dominicy77@proton.me
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-25.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Dominic Jackson Young <dominicy77@proton.me>
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] drm/amdgpu/mes12: unprotected GC MMIO read in
+  mes_v12_0_shader_idle()
+- [Medium] drm/amdgpu/mes12: recursive mes lock deadlock in
+  mes_v12_0_shader_idle()
+- [Low] drm/amdgpu/mes12: per-queue GRBM_STATUS poll aborts multi-queue
+  compute reset
+- [Low] drm/amdgpu/mes12: non-sleeping udelay(1) MMIO spin in
+  mes_v12_0_shader_idle()
+--
 
-Since commit 913c0d83be57 ("drm/amdgpu/mes12: enable compute MMIO pipe
-reset"), a compute queue whose HQD cannot be dequeued during the MMIO
-queue reset ("failed to wait on hqd deactivate") falls back to a reset of
-its MEC pipe, and mes_v12_0_reset_hw_queue() reports success when that
-pipe reset returns 0. Before that commit the fallback returned
--EOPNOTSUPP and KFD escalated to a full GPU reset.
+commit 836a6662ff8cb4f0c177bd0638cf86a6e55054fd
+Author: Techlm77 <dominicy77@proton.me>
 
-On a Radeon AI PRO R9700 (gfx 12.0.1) with a hung GEMM queue, the pipe
-reset does not recover the device. After it, with no process left,
-GRBM_STATUS stays at 0xa840782c (TA_BUSY, SPI_BUSY and CP_BUSY set), no
-wave is active, and every new compute queue hangs. Because the queue
-reset "succeeded", KFD marks the queue as reset and the device stays
-wedged until a reboot:
+drm/amdgpu/mes12: fail queue reset if shader stays busy after pipe reset
 
-  MES(0) failed to respond to msg=REMOVE_QUEUE
-  MES(0) failed to respond to msg=SUSPEND
-  failed to suspend all gangs
-  reset compute queue (1:1:2)
-  failed to wait on hqd deactivate
-  queue id 0x1 at pasid 4834 is reset
-  [drm] device wedged, but no recovery needed
+This commit polls regGRBM_STATUS for TA_BUSY and SPI_BUSY after a compute
+MMIO pipe reset in mes_v12_0_reset_hw_queue(), returning -ETIMEDOUT if the
+shader pipeline does not go idle so callers escalate to a full GPU reset.
 
-After the pipe reset of a compute queue, wait up to usec_timeout for TA
-and SPI to go idle. If they do not, return -ETIMEDOUT, so that
-reset_queues_mes() fails and remove_queue_mes_on_reset_option()
-escalates to a full GPU reset through kfd_hws_hang(). The check only runs
-after a queue that could not be dequeued. Other work on the GPU can keep
-TA or SPI busy as well; the cost is then a full reset where a queue is
-already stuck.
+> diff --git a/drivers/gpu/drm/amd/amdgpu/mes_v12_0.c b/drivers/gpu/drm/amd=
+/amdgpu/mes_v12_0.c
+> index 988e05823d2d7..1144681d8bf07 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/mes_v12_0.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/mes_v12_0.c
+> @@ -1200,6 +1200,30 @@ static void mes_v12_0_enable_unmapped_doorbell_han=
+dling(
 
-Fixes: 913c0d83be57 ("drm/amdgpu/mes12: enable compute MMIO pipe reset")
-Closes: https://github.com/ROCm/TheRock/issues/10783
-Cc: stable@vger.kernel.org
-Assisted-by: Claude:claude-opus-5-5 umr
-Signed-off-by: Dominic Jackson Young <dominicy77@proton.me>
----
-Tested on one Radeon AI PRO R9700 (gfx 12.0.1, MES firmware 0x97) with
-Arch Linux's 7.3.11 kernel plus this change (the same code without the
-is_kq argument, which 7.3.11 does not have yet). The hang comes from a
-small public reproducer: a tight loop of bf16 GEMMs on one compute queue
-while a second thread copies pageable host memory to the GPU [1].
+[ ... ]
 
-- 7.3.11 as it is: the hang leaves the card wedged until a reboot, or
-  until a full reset is forced through amdgpu_gpu_recover in debugfs.
-- 7.3.11 with this change: four forced hangs, each followed by "shader
-  still busy after pipe reset, GRBM_STATUS 0xa840782c", "MES might be in
-  unrecoverable state, issue a GPU reset", a MODE1 reset and "GPU
-  reset(n) succeeded!". Afterwards GEMMs run normally and match the CPU.
+> +static bool mes_v12_0_shader_idle(struct amdgpu_device *adev)
+> +{
+> +	const u32 busy =3D GRBM_STATUS__TA_BUSY_MASK | GRBM_STATUS__SPI_BUSY_MA=
+SK;
+> +	u32 status =3D 0;
+> +	int i;
+> +
+> +	for (i =3D 0; i < adev->usec_timeout; i++) {
+> +		status =3D RREG32_SOC15(GC, 0, regGRBM_STATUS);
 
-The same wedge is reported with Linux 7.4.0 on RX 9070 XT cards [2]. On
-amd-staging-drm-next this version is compile-tested only (W=1, no
-warnings). mes_v11_0_reset_hw_queue() has the same fallback after a
-failed MMIO queue reset; it is not changed here because I could not test
-it. After the MODE1 reset, the PyTorch profiler on this machine records
-no kernel dispatches until a reboot; I have not looked into that.
+[Severity: Medium]
+Can this RREG32_SOC15() call recursively deadlock on adev->mes.mutex_hidden
+under SR-IOV?
 
-[1] https://github.com/Techlm77/gfx1201-hipblaslt-workaround/blob/main/tools/hang_ab.py
-[2] https://github.com/ROCm/TheRock/issues/10783
----
-Changes in v2:
-- Use my full name in From: and Signed-off-by:; no code change.
-- Test notes: four forced hangs instead of three.
-- Link to v1: https://patch.msgid.link/20261227-fix3-staging-v1-1-98ef9734d22e@proton.me
----
- drivers/gpu/drm/amd/amdgpu/mes_v12_0.c | 45 +++++++++++++++++++++++++++++-----
- 1 file changed, 39 insertions(+), 6 deletions(-)
+All callers of mes_v12_0_reset_hw_queue(), such as
+amdgpu_mes_reset_queue_mmio(), already hold adev->mes.mutex_hidden via
+amdgpu_mes_lock().  On a GC 12.0 SR-IOV VF at runtime, RREG32_SOC15() passes
+acc_flags without AMDGPU_REGS_NO_KIQ, so amdgpu_device_rreg() routes the
+read through amdgpu_kiq_rreg() -> amdgpu_mes_rreg() -> amdgpu_mes_lock(),
+permanently hanging the reset thread and blocking all MES operations.
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/mes_v12_0.c b/drivers/gpu/drm/amd/amdgpu/mes_v12_0.c
-index 988e05823..1144681d8 100644
---- a/drivers/gpu/drm/amd/amdgpu/mes_v12_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/mes_v12_0.c
-@@ -1200,6 +1200,30 @@ static void mes_v12_0_enable_unmapped_doorbell_handling(
- 	WREG32_SOC15(GC, 0, regCP_UNMAPPED_DOORBELL, data);
- }
- 
-+/*
-+ * When the HQD of a compute queue cannot be dequeued, the pipe reset restarts
-+ * the MEC but does not clear work the queue left in the shader pipeline: a
-+ * memory request of the hung queue can keep TA and SPI busy with no wave left,
-+ * and every later queue hangs behind it. Wait up to usec_timeout for TA and
-+ * SPI to go idle and report whether they did.
-+ */
-+static bool mes_v12_0_shader_idle(struct amdgpu_device *adev)
-+{
-+	const u32 busy = GRBM_STATUS__TA_BUSY_MASK | GRBM_STATUS__SPI_BUSY_MASK;
-+	u32 status = 0;
-+	int i;
-+
-+	for (i = 0; i < adev->usec_timeout; i++) {
-+		status = RREG32_SOC15(GC, 0, regGRBM_STATUS);
-+		if (!(status & busy))
-+			return true;
-+		udelay(1);
-+	}
-+	dev_err(adev->dev, "shader still busy after pipe reset, GRBM_STATUS 0x%08x\n",
-+		status);
-+	return false;
-+}
-+
- static int mes_v12_0_reset_hw_queue(struct amdgpu_mes *mes,
- 				    struct mes_reset_queue_input *input)
- {
-@@ -1211,12 +1235,21 @@ static int mes_v12_0_reset_hw_queue(struct amdgpu_mes *mes,
- 						   input->me_id, input->pipe_id,
- 						   input->queue_id, input->vmid,
- 						   input->is_kq);
--		if (r)
--			return mes_v12_0_reset_pipe_mmio(mes, input->queue_type,
--							 input->me_id, input->pipe_id,
--							 input->queue_id, input->vmid,
--							 input->is_kq);
--		return 0;
-+		if (!r)
-+			return 0;
-+		r = mes_v12_0_reset_pipe_mmio(mes, input->queue_type,
-+					      input->me_id, input->pipe_id,
-+					      input->queue_id, input->vmid,
-+					      input->is_kq);
-+		/*
-+		 * The queue could not be dequeued. If the shader pipeline does
-+		 * not drain after the pipe reset, the reset did not recover the
-+		 * queue: fail, so that the caller escalates to a full GPU reset.
-+		 */
-+		if (!r && input->queue_type == AMDGPU_RING_TYPE_COMPUTE &&
-+		    !mes_v12_0_shader_idle(mes->adev))
-+			r = -ETIMEDOUT;
-+		return r;
- 	}
- 
- 	memset(&mes_reset_queue_pkt, 0, sizeof(mes_reset_queue_pkt));
+Using RREG32_SOC15_NO_KIQ(GC, 0, regGRBM_STATUS) would keep the poll on
+direct MMIO without re-entering MES.
 
----
-base-commit: e7b61e848adbfe70a19a9505852d853cd9c8ffde
-change-id: 20261227-fix3-staging-e6960543b721
+> +		if (!(status & busy))
+> +			return true;
+> +		udelay(1);
+> +	}
 
-Best regards,
---  
-Dominic Jackson Young <dominicy77@proton.me>
+[Severity: Low]
+Should this poll sleep instead of busy-waiting with udelay(1)?
 
+mes_v12_0_reset_hw_queue() runs in sleepable context holding
+adev->mes.mutex_hidden, and this loop only executes after
+mes_v12_0_reset_queue_mmio() has already exhausted a full adev->usec_timeout
+spin.  When the shader stays wedged, this spins for another 100,000 uncached
+PCIe MMIO reads on silicon (1,000,000 in emulation mode), pinning a CPU core
+for hundreds of milliseconds while holding adev->mes.mutex_hidden.
 
+Using a wall-clock-bounded sleeping poll such as read_poll_timeout() with
+usleep_range() would avoid pegging the CPU.
+
+[ ... ]
+
+> @@ -1211,12 +1235,21 @@ static int mes_v12_0_reset_hw_queue(struct amdgpu=
+_mes *mes,
+>  						   input->me_id, input->pipe_id,
+>  						   input->queue_id, input->vmid,
+>  						   input->is_kq);
+> -		if (r)
+> -			return mes_v12_0_reset_pipe_mmio(mes, input->queue_type,
+> -							 input->me_id, input->pipe_id,
+> -							 input->queue_id, input->vmid,
+> -							 input->is_kq);
+> -		return 0;
+> +		if (!r)
+> +			return 0;
+> +		r =3D mes_v12_0_reset_pipe_mmio(mes, input->queue_type,
+> +					      input->me_id, input->pipe_id,
+> +					      input->queue_id, input->vmid,
+> +					      input->is_kq);
+> +		/*
+> +		 * The queue could not be dequeued. If the shader pipeline does
+> +		 * not drain after the pipe reset, the reset did not recover the
+> +		 * queue: fail, so that the caller escalates to a full GPU reset.
+> +		 */
+> +		if (!r && input->queue_type =3D=3D AMDGPU_RING_TYPE_COMPUTE &&
+> +		    !mes_v12_0_shader_idle(mes->adev))
+> +			r =3D -ETIMEDOUT;
+
+[Severity: Medium]
+Is it safe to poll regGRBM_STATUS here after mes_v12_0_reset_pipe_mmio()
+has exited RLC safe mode and without GFXOFF disallowed?
+
+mes_v12_0_reset_compute_pipe_mmio() clears all HQDs on the pipe and calls
+amdgpu_gfx_rlc_exit_safe_mode() before returning, and nothing on the compute
+reset path calls amdgpu_gfx_off_ctrl(adev, false).  If the pipe reset
+actually cleared the hang, GC is now idle and clock gating or GFXOFF can
+engage before or during mes_v12_0_shader_idle(); a gated read returning
+0xffffffff sets both TA_BUSY and SPI_BUSY, causing a spurious escalation to
+a full GPU reset.
+
+Running mes_v12_0_shader_idle() before amdgpu_gfx_rlc_exit_safe_mode() in
+mes_v12_0_reset_compute_pipe_mmio(), and disallowing GFXOFF around the MMIO
+reset sequence outside amdgpu_mes_lock(), would protect the register read.
+
+[Severity: Low]
+Won't polling GPU-wide TA_BUSY and SPI_BUSY inside the per-queue reset
+callback prematurely abort multi-queue compute recovery?
+
+amdgpu_gfx_reset_mes_compute() resets hung compute queues sequentially and
+jumps to out on the first error.  When two compute queues are hung on
+different MEC pipes, resetting the first pipe leaves the second hung queue
+keeping TA_BUSY or SPI_BUSY asserted, so mes_v12_0_shader_idle() times out
+and triggers a full GPU reset before the remaining hung queues get a chance
+to be reset.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227-fix3-stagi=
+ng-v1-1-98ef9734d22e@proton.me?part=3D1
