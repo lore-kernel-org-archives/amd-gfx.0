@@ -2,45 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC606606A31A
-	for <amd-gfx@archiver.kernel.org>; Sun, 27 Dec 2026 17:53:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AD97606A31A
+	for <amd-gfx@archiver.kernel.org>; Sun, 27 Dec 2026 17:53:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Me0bJyjL
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ix1D1jK/
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5880910EA1A;
-	Sun, 27 Dec 2026 17:53:24 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id EE65910EA1A;
- Sun, 27 Dec 2026 17:53:17 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 9923510EAC4;
+	Sun, 27 Dec 2026 17:53:30 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 44C6F10E992;
+ Sun, 27 Dec 2026 17:53:24 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id D91CB415DA;
- Sun, 27 Dec 2026 17:53:17 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8626F1F000D9;
- Sun, 27 Dec 2026 17:53:17 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id BD809609DB;
+ Sun, 27 Dec 2026 17:53:23 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 423AB1F000D9;
+ Sun, 27 Dec 2026 17:53:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798393997;
- bh=nNFr1f0J4iSuAb4GzHHB+rBRokKUzwgfCA+uCZo4nI0=;
+ s=k20260515; t=1798394003;
+ bh=04N8DuhvxPb3fevBmf6pHKCDEuT2+koig9hV/GmWDc4=;
  h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=Me0bJyjL5w4nRZQJfCebnFEfb7FF8h+p4X0bQYsyex244UAf4bfpw70HTzK5WIIrp
- eLzFbM5KK2PBtuxOMEgrRlCNGFT/Lz+ERkpf3oI5hEbSP5A3VyAsxzsCMZNxceKwC9
- 7j4NawSo50gEDcbw96x0Ei2LggeSW5aSKfcHfy6dA+xC7/vX1uk1gLObRddEdb6ds3
- UXu02QySwir+vlALusDixur3AvMVbahg0Wz/67ug7Ui4q92jObdcQ+3NYvsXWjYFsR
- 87zYSyDHodp0nRbM1it8ErNqC9gQh2ag1MRCx/HOxk5Vfo9IXx4Rl71gR2ZKvnt+7T
- ffw/lITsuPg/g==
-Message-ID: <sashiko-outbox-289716@kernel.org>
+ b=Ix1D1jK/UKPKxybyEQX47jKeB4Orm1QI624ddNuc5ZQwVd4Rv4nvNRZdIhz57V6LA
+ F4cdqdkvLbpzSRmMGbFNhOddxolNq2MmU91K9UPAnoJ3eQhCDxbivhc2L8GY4SsnzK
+ qE9JoR1NQQbc1Usm8epSPqYzc5q2nwch/LEDGkDqT7BOyMsk8Jyg5NS1yWBWh8BvoF
+ n0/OhqBgMuNGItUoHsWT9Fy8Am2fqWWDdeUUiviazChVGH6ikz4w5Yi+CjAxijyavY
+ LdCnT3aqQv/f67TCV+Of8JU+9T0cy2oFPTLVqQ1WPXtiwKPabZ7Oa1EgnnIpfsIoMn
+ DYIXcrfO6gifA==
+Message-ID: <sashiko-outbox-289717@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 1/2] gpu/buddy: track the dirty ranges of partially
- clear blocks
+Subject: Re: [PATCH v6 2/2] drm/amdgpu: clear only the dirty ranges of
+ partially clear blocks
 To: "Arunpravin Paneer Selvam" <Arunpravin.PaneerSelvam@amd.com>,
  dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
  intel-gfx@lists.freedesktop.org, amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261227173716.2897676-1-Arunpravin.PaneerSelvam@amd.com>
+In-Reply-To: <20261227173716.2897676-2-Arunpravin.PaneerSelvam@amd.com>
 References: <20261227173716.2897676-1-Arunpravin.PaneerSelvam@amd.com>
+ <20261227173716.2897676-2-Arunpravin.PaneerSelvam@amd.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sun, 27 Dec 2026 17:53:17 +0000
+Date: Sun, 27 Dec 2026 17:53:22 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -54,165 +55,160 @@ Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] gpu/buddy: dirty blocks can be marked clear or skipped after
-  extent_alloc() OOM
-- [Medium] gpu/buddy: unbounded dirty_extents list causes O(K log E)
-  restore and free stalls
-- [Medium] gpu/buddy: __alloc_contig_try_harder() thrashes dirty extents
-  on speculative probes
+- [Medium] drm/amdgpu: unbounded dirty_extents walk under entity->lock
+- [Medium] drm/amdgpu: wasteful dirty-extent alloc/free churn on VRAM
+  moves
 --
 
-commit 44747ca19aad1a37e08233f0173d7fcad9ceca67
+commit 85de86e996cc7dbba3bf2c2819e2236f57a0b751
 Author: Arunpravin Paneer Selvam <Arunpravin.PaneerSelvam@amd.com>
 
-gpu/buddy: track the dirty ranges of partially clear blocks
+drm/amdgpu: clear only the dirty ranges of partially clear blocks
 
-When a partially clear block is allocated with GPU_BUDDY_CLEAR_ALLOCATION,
-this commit detaches its overlapping dirty extents from mm->dirty onto the
-block so drivers can iterate and clear only the dirty sub-ranges instead of
-the whole block.
+This commit walks per-block dirty ranges in amdgpu_ttm_clear_buffer() so
+partially clear VRAM blocks only clear their dirty portions, falling back
+to clearing the full 256MiB window when selective clearing needs too many
+fill packets.  It also frees dirty ranges on VRAM moves that overwrite the
+destination without clearing it.
 
-> diff --git a/drivers/gpu/buddy.c b/drivers/gpu/buddy.c
-> index a1e9f5ebe05af..e2c784ddccf08 100644
-> --- a/drivers/gpu/buddy.c
-> +++ b/drivers/gpu/buddy.c
-
-[ ... ]
-
-> @@ -343,11 +394,14 @@ static void gpu_dirty_tracker_remove_range(struct g=
-pu_dirty_tracker *dirty_track
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c b/drivers/gpu/drm/am=
+d/amdgpu/amdgpu_ttm.c
+> index 30ec5cb9ddf5c..9d14faf99d356 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
+> @@ -549,6 +549,9 @@ static int amdgpu_bo_move(struct ttm_buffer_object *b=
+o, bool evict,
 > =20
->  			dirty_tracker->total_dirty -=3D size;
->  		} else if (extent_start >=3D start && extent_end <=3D end) {
-> -			/* Extent fully covered: drop it. */
-> +			/* Extent fully covered: detach onto @out or drop it. */
->  			remove_extent(dirty_tracker, dirty_extent);
-> -			extent_free(dirty_tracker, dirty_extent);
-> -
->  			dirty_tracker->total_dirty -=3D (extent_end - extent_start);
+>  	if (!old_mem || (old_mem->mem_type =3D=3D TTM_PL_SYSTEM &&
+>  			 bo->ttm =3D=3D NULL)) {
+> +		/* Only BO creation (no old_mem, no ttm) clears new_mem */
+> +		if (new_mem->mem_type =3D=3D TTM_PL_VRAM && (old_mem || bo->ttm))
+> +			amdgpu_vram_mgr_free_dirty_ranges(new_mem);
+>  		amdgpu_bo_move_notify(bo, evict, new_mem);
+>  		ttm_bo_move_null(bo, new_mem);
+>  		return 0;
+> @@ -641,6 +644,10 @@ static int amdgpu_bo_move(struct ttm_buffer_object *=
+bo, bool evict,
+>  			return r;
+>  	}
+> =20
+> +	/* Moves overwrite new_mem without clearing, so drop any dirty ranges */
+> +	if (new_mem->mem_type =3D=3D TTM_PL_VRAM)
+> +		amdgpu_vram_mgr_free_dirty_ranges(new_mem);
 > +
-> +			if (out)
-> +				list_add_tail(&dirty_extent->link, out);
-> +			else
-> +				extent_free(dirty_tracker, dirty_extent);
->  		} else if (extent_start < start) {
+>  	/* update statistics after the move */
+>  	if (evict)
+>  		atomic64_inc(&adev->num_evictions);
 
 [Severity: Medium]
-Can block->dirty_extents grow unbounded on fragmented mixed blocks?
+Does every TTM move of a userspace BO into VRAM still request
+GPU_BUDDY_CLEAR_ALLOCATION, only for amdgpu_bo_move() to discard the
+dirty ranges?
 
-Because clear and dirty buddies coalesce unconditionally, a mixed block of
-size S can hold up to S / (2 * chunk_size) dirty extents (262,144 for a
-2 GiB block at 4 KiB chunks), contradicting the v5 note that the list is
-short.
+amdgpu_gem_create_ioctl() keeps AMDGPU_GEM_CREATE_VRAM_CLEARED set for
+the BO's lifetime, so amdgpu_vram_mgr_new() still passes
+GPU_BUDDY_CLEAR_ALLOCATION on eviction restores.
 
-Under the driver allocator lock, gpu_buddy_restore_dirty() re-inserts all
-extents in an O(K log E) loop without cond_resched() on rollback or
-gpu_buddy_block_trim().  gpu_dirty_extents_free() also frees the whole list
-without cond_resched() under the lock, causing scheduling-latency stalls.
+Under mgr->lock, gpu_buddy_remove_dirty() then detaches dirty extents
+and allocates clipped boundary nodes that amdgpu_bo_move() immediately
+frees, while consuming clear or mixed blocks needed by new BOs.
 
-Capping the number of detached extents in gpu_dirty_tracker_remove_range()
-and falling back to a whole-block clear when exceeded would bound both
-lock-hold latency and slab retention.
+Skipping GPU_BUDDY_CLEAR_ALLOCATION in amdgpu_vram_mgr_new() when the
+BO already has a resource would avoid this lock and slab churn on moves.
 
 [ ... ]
 
-> @@ -1634,18 +1799,12 @@ static int __alloc_range(struct gpu_buddy *mm,
-> =20
->  		if (contains(start, end, block_start, block_end)) {
->  			if (gpu_buddy_block_is_free(block)) {
-> -				u64 block_offset;
->  				u64 block_size;
-> =20
->  				block_size =3D gpu_buddy_block_size(mm, block);
-> -				block_offset =3D gpu_buddy_block_offset(block);
-> -
-> -				if (!gpu_buddy_block_is_clear(block))
-> -					gpu_dirty_tracker_remove_range(&mm->dirty,
-> -								       block_offset,
-> -								       block_size);
-> -
-> +				gpu_buddy_remove_dirty(mm, block, flags);
->  				mark_allocated(mm, block);
+> +static int amdgpu_ttm_fill_dirty(struct amdgpu_device *adev,
+> +				 struct amdgpu_ttm_buffer_entity *entity,
+> +				 struct gpu_dirty_range *cursor,
+> +				 u64 start, u64 size,
+> +				 struct dma_resv *resv,
+> +				 struct dma_fence **fence,
+> +				 u64 k_job_id)
+> +{
+
+[ ... ]
+
+> +	/* Skip the dirty ranges that end before this window */
+> +	while (cursor->start < cursor->end && cursor->end <=3D start)
+> +		gpu_buddy_dirty_range_next(cursor);
 > +
->  				total_allocated +=3D block_size;
->  				mm->avail -=3D block_size;
-
-[Severity: Medium]
-Can eager dirty-extent detachment here cause repeated detach/restore
-thrashing during __alloc_contig_try_harder()?
-
-__alloc_range() calls gpu_buddy_remove_dirty() on every visited free block
-before knowing whether the candidate range is free or aligned, detaching all
-dirty extents and allocating boundary clips via extent_alloc().
-
-When __gpu_buddy_alloc_range() fails with -ENOSPC or returns an unaligned
-range, __alloc_contig_try_harder() rolls back via
-gpu_buddy_free_list_internal() -> gpu_buddy_restore_dirty(), re-inserting
-every extent into mm->dirty in O(K log E) time.
-
-__alloc_contig_aligned_retry() then immediately re-probes the overlapping
-aligned window over the same mixed blocks, repeating the detach, clip
-allocation, and restore across free-tree candidates under the driver lock.
-
-Deferring gpu_buddy_remove_dirty() in __alloc_range() until total_allocated
-reaches size, as gpu_buddy_alloc_blocks() does before trimming, would avoid
-this churn on speculative probes.
-
-[ ... ]
-
-> @@ -1873,12 +2015,21 @@ int gpu_buddy_block_trim(struct gpu_buddy *mm,
-> =20
->  	list_del(&block->link);
-> =20
-> -	was_clear =3D gpu_buddy_block_is_clear(block);
-> -
-> -	if (!was_clear)
-> +	if (gpu_buddy_block_is_clear(block)) {
-> +		orig_state =3D GPU_BLOCK_CLEAR;
-> +	} else if (tracked) {
-> +		/* The block's dirty ranges are still in mm->dirty */
-> +		orig_state =3D gpu_dirty_range_state(&mm->dirty, block_start,
-> +						   block_end - block_start);
-> +	} else if (!list_empty(&block->dirty_extents)) {
-> +		orig_state =3D GPU_BLOCK_MIXED;
-> +		gpu_buddy_restore_dirty(mm, block);
-> +	} else {
-> +		orig_state =3D GPU_BLOCK_DIRTY;
->  		gpu_dirty_tracker_mark_dirty(&mm->dirty,
->  					     gpu_buddy_block_offset(block),
->  					     gpu_buddy_block_size(mm, block));
+> +	/* Count the fill packets, stop once they exceed max_packets */
+> +	num_packets =3D 0;
+> +	for (range =3D *cursor; range.start < range.end && range.start < end;
+> +	     gpu_buddy_dirty_range_next(&range)) {
+> +		range_start =3D max(range.start, start);
+> +		range_end =3D min(range.end, end);
+> +		num_packets +=3D DIV_ROUND_UP_ULL(range_end - range_start,
+> +						max_bytes);
+> +		if (num_packets > max_packets)
+> +			break;
 > +	}
 
+[ ... ]
+
+>  	mutex_lock(&entity->lock);
+>  	while (dst.remaining) {
+>  		struct dma_fence *next;
+> -		uint64_t cur_size, to;
+> +		u64 cur_size, to;
+> =20
+>  		if (consider_clear_status && amdgpu_res_cleared(&dst)) {
+>  			amdgpu_res_next(&dst, dst.size);
+> @@ -2695,24 +2807,50 @@ int amdgpu_ttm_clear_buffer(struct amdgpu_ttm_buf=
+fer_entity *entity,
+>  		/* Never fill more than 256MiB at once to avoid timeouts */
+>  		cur_size =3D min(dst.size, 256ULL << 20);
+> =20
+> -		r =3D amdgpu_ttm_map_buffer(entity, &bo->tbo, bo->tbo.resource, &dst,
+> -					  0, false, &cur_size, &to, &vm_needs_flush, false);
+> -		if (r)
+> -			goto error;
+> +		/* Only clear the dirty parts of a partially clear block */
+> +		if (consider_clear_status && dst.mem_type =3D=3D TTM_PL_VRAM) {
+> +			/* Carry one dirty-range cursor across a block's windows */
+> +			if (dst.node !=3D dirty_block) {
+> +				dirty_block =3D dst.node;
+> +				gpu_buddy_dirty_range_first(mm, dirty_block,
+> +							    &dirty);
+> +			}
+> =20
+> -		r =3D amdgpu_ttm_fill_mem(adev, entity,
+> -					0, to, cur_size, resv,
+> -					&next, vm_needs_flush, k_job_id);
+> -		if (r)
+> -			goto error;
+> +			r =3D amdgpu_ttm_fill_dirty(adev, entity, &dirty,
+> +						  dst.start, cur_size, resv,
+> +						  &next, k_job_id);
+> +			if (r)
+> +				goto error;
+
 [Severity: Medium]
-Can this mark a dirty block as clear after an extent_alloc() failure,
-exposing stale VRAM without zeroing it?
+Can amdgpu_ttm_fill_dirty() hold entity->lock across an unbounded walk
+of block->dirty_extents on large mixed blocks?
 
-When gpu_buddy_alloc_blocks() defers dirty removal for trimming,
-mark_allocated() wipes block->has_clear before __gpu_buddy_block_trim() runs
-with tracked set.  If an earlier extent_alloc() failure dropped that block's
-extent from mm->dirty, gpu_dirty_range_state() returns GPU_BLOCK_CLEAR.
+gpu_dirty_tracker_remove_range() detaches every interior dirty extent of
+a mixed block onto block->dirty_extents with no cap on node count.  On a
+block larger than 256MiB with fragmented dirty ranges, window 0 stops
+counting once num_packets exceeds max_packets and leaves *cursor at the
+start of window 0.
 
-__mark_free() then sets GPU_BUDDY_HEADER_CLEAR, propagating the clear state
-to the trimmed allocation, the trimmed-off remainder, and the trim error
-rollback path, leaking prior VRAM contents to GPU_BUDDY_CLEAR_ALLOCATION.
+On the next 256MiB window, the skip loop chases every remaining extent
+node from the prior window while entity->lock is held.  That stalls
+concurrent GEM BO creations and VRAM clears sharing the entity, which is
+a single global lock when num_clear_entities is 1.
 
-Separately, in gpu_buddy_remove_dirty(), if a mixed block has both a tracked
-dirty sub-range and one omitted after an extent_alloc() failure,
-block->dirty_extents is still non-empty so gpu_buddy_for_each_dirty_range()
-skips clearing the omitted sub-range.
-
-Preserving the pre-mark_allocated() block state into __gpu_buddy_block_trim=
-()
-and recording a degraded flag on gpu_dirty_tracker to force whole-block
-clears would close both paths.
+Since amdgpu_ttm_fill_dirty() does not use GART windows, walking
+dirty_extents and counting packets could happen outside entity->lock.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227173716.2897=
-676-1-Arunpravin.PaneerSelvam@amd.com?part=3D1
+676-1-Arunpravin.PaneerSelvam@amd.com?part=3D2
