@@ -2,85 +2,86 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9386606A31A
-	for <amd-gfx@archiver.kernel.org>; Sun, 27 Dec 2026 16:55:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD649606A31A
+	for <amd-gfx@archiver.kernel.org>; Sun, 27 Dec 2026 16:58:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O4c5LJSp
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NWcyqu7C
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3D65910EA13;
-	Sun, 27 Dec 2026 16:55:39 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 7136110E9F4;
+	Sun, 27 Dec 2026 16:58:17 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 37ED810EA05;
- Sun, 27 Dec 2026 16:55:23 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 98D3D10E9F4;
+ Sun, 27 Dec 2026 16:58:11 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 0BBFC60120;
- Sun, 27 Dec 2026 16:55:22 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id ACE0360120;
+ Sun, 27 Dec 2026 16:58:10 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1798390521;
- b=PGKl2hOqWcH7MbkMwOQ+H3m27TUxcYWhb62mMLzDzbw4sM5IDJCzxLVYDWF/ghEObVlr
- Rf0/+pS3fLl0+PTzkvXccnH85l/yAdQ53yFZ2OWk+ZXqREgrBBvS94r9c0WFYH25jZp1D
- /tCuWvfGUKIaCpEdvgUc9UVg8+vTBgK332rpC3AvZIjcqoLIaVHz2Yjhc70wzz66c54iR
- pV9JybkfCnY0uRmzzvwEqGJ92hY6yOg1NNqaNqdFWyNrR+IJSbxNNXlbnZeGobaKNprJj
- 4uKhiL2EuDzlRPdb7V+jD82ix/HdxJyIf81R5Vz3e3J7aRyx/oujzHLaGsFgy7HwoqQ==
+ t=1798390690;
+ b=12lJOugYM+HMsKamDceKe57+oFHsMowsKfEfcZnt13lCaV4pFBQxGQlY9kYKE0cSIv3x
+ cDrADiO/aAAvd5ELa5tQFCBmtlClxjbNqvO4P8jbOTKiz6gBekbH0+pNV3tVL3nQIAlpC
+ dfo2AFsoyA5BGrbzWhvt3EGlkqOF0WmmrPaGTLPVOjNPUcVXYMgYmuIpbfLljG/fTyA9U
+ xkjFwxQSV9c1NMjG6yggErb+737eZvYyyqEea+MS57gaanpFD84uZtwim39C03ZYU02PE
+ 7JYvoyMBktg6fHcW9tz+aI/kQ4BsTHQcGy7J0A7HPEHBgOk6UpR5Xm7eHLq6vE4itzA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1798390521;
+ c=relaxed/relaxed; t=1798390690;
  h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
- Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+ Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
  X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
  X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=fl+yKHjM20Wwnw3uMGjPlhOuIDEi79XpCJz8vH7Um8s=;
- b=rrO5FZ2jl7u3On6nPSXX+SLeMR4iyb8T8N7eXWCELD3jKuDdF3hX1HcH2v9f8Xb3xmfF
- 3j9NBiqGvROLr39+cBdmibWQJbzZSWw2y8S8FZMsyo1S69lStCKK5DtLN0UfP1arRGOKA
- 2o0XEVeC5oopCLacGpYAX9mT05grhvagyNgWB4i8gcG/JXuzbh4eatMBep6BOe7PrThcO
- REzSB2wiED1l/KC23qBGdyAyLm7NWF0jSz/I9RcmHeYyQSBQd60nBkndLFxIcC5Tku5ps
- 9QgH/BmFRxwFBeehShgArN/nlWjreS4/V+742H6i6nHYhRlBWVcsodr2uKMKmGO+Fqg==
+ bh=X6ddAVphI3dUdPtMbjR5NUZQIdl8vBcr48VfncvkCSM=;
+ b=nM0UUyQbufkPF76N6WqM/qAGmSPpXlGYEMP1t7FXzDMSa74tkgORUHjEMwmkNpKFBhug
+ 8Z4qWzq25wKjhnK/tjNgzqexdtpNTeWC/2aETc8U1MbvFr/x85gH0nSpAAIFGwLYwZVjp
+ fbPFKx42y/4xta6dOTlh7zSoEHPsbxerGL06O+1E6pM8ZYscdn/GmCpq9e9VngpRC97dB
+ vAwBWrrHKFyXN6Ohl71R3dmmRRbK3YyjvhDrVTWzg8DzA6hEIZEvJ2ebswufuPPzaDXgH
+ n44VuPpVkHEq6GCkIhTQC/EgWPOqoAAjB36jTaD0Cwb49wqLwthJEyE9mY1mXKU3OqA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
  arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id D414F1F000D9;
- Sun, 27 Dec 2026 16:55:20 +0000 (UTC)
+ by smtp.kernel.org (Postfix) with ESMTPS id D42781F000D9;
+ Sun, 27 Dec 2026 16:58:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798390521;
- bh=fl+yKHjM20Wwnw3uMGjPlhOuIDEi79XpCJz8vH7Um8s=;
- h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=O4c5LJSp74GZFiR4swRVi2rDi1+YGR+yvZvpi+uCdNEGLPoFnRve38WK85TPeWzLb
- dSYrY6wpqLyTWrdu3kfe57XBo5Ue9jF6XgIAVDqPwiX3bD/GLhvsc+SlicL4TwN1yA
- 03ts/iqINiqSn5uEVcNseeItmbxuSJ2LnFp5oAZKXPQqEMrqisis9JVDuZnQFxGpYo
- NMf8c/tBIZsAgzhRuTnSi8CmqVZmNukV66p5H3Aqm7PIjGHRUzqTtFX3tWwuaVGpXP
- MBjWD1Cqs1St1h0MLG3kF09rJB24VqwHLgBbvtW0BuF8Vdmmvu3NhtFZZs2vUK7Bvu
- S3G7KRzylSfOA==
+ s=k20260515; t=1798390690;
+ bh=X6ddAVphI3dUdPtMbjR5NUZQIdl8vBcr48VfncvkCSM=;
+ h=From:Date:Subject:To:Cc:Reply-To;
+ b=NWcyqu7CHh8ZSaswmkbGgKlO9+138DEaKBH0JvQaWAOCPID81ZmE8ZlKDptsRmmN/
+ zI/leo5MPT318+5CfOaTb26aVIG3Xo4/NnRDQ/MWSianYT99/EyHoRbWlNNwICCL+c
+ R+449vnFWld9IcI5NWAUu+Z6C8QrnVF3Zad29wkOqm0KVVzZ1efmdrgsC0pfCdmS0o
+ o/GrjrFf2B24G6I622wESiVtBk50rqwBHgz2xo1eT/mL6XvJHOjBbKIu060JRP8BEW
+ Y0xGtsvndtT7/Qa6wNZG7CdS8AueRjaiKXquWV5N88uK1gDv3AeShau7BIK9t+F/Pr
+ uS/Cq/9jSO+hQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 588815815F;
- Sun, 27 Dec 2026 16:55:20 +0000 (UTC)
+ by lkml.kernel.org (Postfix) with ESMTP id 4E0C75815F;
+ Sun, 27 Dec 2026 16:58:09 +0000 (UTC)
 From: Dmitry Bakhmatov via B4 Relay <devnull+desmitry.gmail.com@kernel.org>
-Date: Sun, 27 Dec 2026 21:55:19 +0500
-Subject: [PATCH v5 1/3] drm/amd/display: Restore flip throttling with VRR
- on DCN
+Date: Sun, 27 Dec 2026 21:58:09 +0500
+Subject: [PATCH] drm/amd/display: Keep the cursor out of an unchanged color
+ pipeline
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261227-amdgpu-vrr-flips-v5-1-9562975b0fbe@gmail.com>
-References: <20261227-amdgpu-vrr-flips-v5-0-9562975b0fbe@gmail.com>
-In-Reply-To: <20261227-amdgpu-vrr-flips-v5-0-9562975b0fbe@gmail.com>
+Message-Id: <20261227-amdgpu-cursor-pipeline-v1-1-e45424d17117@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQ6CQAxA4auQrm0iJZHoVYiL+SlYAsOkdYwJ4
+ e6OuvwW7+1grMIGt2YH5ZeYbKmiPTUQHi5NjBKrgc50aYl6dGuccsFQ1DbFLJkXSYxX7jsfR9+
+ 5SFDjrDzK+zce7n9b8TOH5/cGx/EBhPAgHHoAAAA=
+X-Change-ID: 20261227-amdgpu-cursor-pipeline-9e73bdfb3ad2
 To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>, 
  Rodrigo Siqueira <siqueira@igalia.com>, 
  Alex Deucher <alexander.deucher@amd.com>, 
  =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
  David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Matthew Schwartz <matthew.schwartz@linux.dev>, 
- "Mario Limonciello (AMD)" <superm1@kernel.org>
+ Alex Hung <alex.hung@amd.com>
 Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
  stable@vger.kernel.org, Dmitry Bakhmatov <desmitry@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798390519; l=8865;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798390688; l=3145;
  i=desmitry@gmail.com; s=20261226; h=from:subject:message-id;
- bh=p5sx5DHyvth4+eWj7NYCyaaHNXgSCbncn5wyAA7085k=;
- b=mwgLUDWKLx/xXH9uowbCIqPaipPpiWvOZKeXfkiT904GVu1VH/wn2KzlebBswjYuNHMKPDNF7
- BdpQPl2zqkuDwZa7nlpsgwke5+ex9H0asRBd8YhlCvyqBF0WlMt64yP
+ bh=dQNJ4NKNZbGOWK/ZlQHHcsB0uvm006WJL/1tsl6E35w=;
+ b=/UpUQF8GfRX4i3/Fk4LgiYqpjNqkprWg82tZl3YCw8UKmGephD61/Y5KqZUl1K4BM4xpadz9g
+ LaHFWELbfT/CjfOGjVzbEUUC9OKztHEFdQFn43XYfNEuYuyWu5ueHPT
 X-Developer-Key: i=desmitry@gmail.com; a=ed25519;
  pk=lJv59z4AIW1AfI0D9dlxK1pliw24aDiWFTmi63+OrQI=
 X-Endpoint-Received: by B4 Relay for desmitry@gmail.com/20261226 with
@@ -101,215 +102,87 @@ Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Dmitry Bakhmatov <desmitry@gmail.com>
 
-With VRR, a flip that is programmed after VUPDATE but still in the same
-vblank does not end the front porch of the next frame early. It is shown
-only after the longest frame of the display: after 33 ms instead of 8 ms
-on a 30-120 Hz panel.
+A cursor in native mode goes through the color pipeline of the plane below
+it. amdgpu_dm_crtc_get_cursor_mode() therefore picks overlay mode while a
+pipeline is active. But dm_plane_color_pipeline_active() only looks at the
+colorops in the commit, and userspace doesn't have to add those that it
+doesn't change.
 
-amdgpu_dm_commit_planes() knows this and waits for the end of the vblank
-in last_flip_vblank. dm_pflip_high_irq() used to record that vblank, but
-since the commit below it isn't registered on DCN any more. The value
-stays 0, and the driver never waits.
+So when a hidden cursor is enabled again over such a plane, the mode is
+picked anew, the pipeline looks inactive, and the cursor ends up in native
+mode. Its colors are wrong until the next commit that touches the pipeline:
+with a pipeline that decodes, converts and encodes, its dark parts become
+light.
 
-Let dm_crtc_high_irq_handler(), which completes the flips on DCN now,
-record the vblank of every VUPDATE. That includes frames without a flip:
-one that comes right after the display has repeated a frame by itself gets
-stuck in the same way.
+Add the colorops of the planes to the commit before looking at them.
 
-That is not enough after an immediate flip or an update without an event,
-as the next flip can come before VUPDATE then. Both end the front porch,
-too, and then it is too late for the next flip. If they come in the front
-porch: 473 of 600 ordinary flips up to 50 us later got stuck. If they come
-during the picture, the next front porch isn't stretched, and nearly all
-ordinary flips got stuck that were programmed between the start of that
-vblank and VUPDATE. So record also the vblank whose front porch a flip
-ends.
+Seen with a compositor that scans out a fullscreen window with a color
+pipeline and hides an idle cursor, on a Radeon 880M (DCN 3.5). With this
+change, the CRC of the CRTC is the same before the cursor is hidden and
+after it is back.
 
-Wait right before programming, with dc_lock held, as VUPDATE can pass
-while the commit waits for the lock. What was recorded before VRR was
-switched on or before a modeset is old, so the first flip afterwards waits
-for the end of the vblank, unless the front porch is stretched already. No
-flip waits longer than the shortest frame takes.
-
-What remains is a flip that passes the check and is too late all the same.
-In the last 0.1 ms before the longest frame ends by itself, or before a
-vblank that isn't stretched, VUPDATE can come while the flip is being
-programmed, or before its interrupt is handled. And a change of the
-scaling, the ABM level or the HDR metadata ends the front porch before the
-flip of the same commit is programmed.
-
-On a Radeon 880M (DCN 3.5) with a 30-120 Hz eDP panel, flips queued by a
-test program 0 and 50 us after the flip event, stuck ones before: 60 and
-47 of 140. After: none of 1680, and 2 of 10920 with thirteen delays from 0
-to 4 ms.
-
-Fixes: 8382cd234981 ("drm/amd/display: consolidate DCN vblank/flip handling onto vupdate_no_lock")
+Fixes: d3a549f4df78 ("drm/amd/display: Use overlay cursor when color pipeline is active")
 Cc: stable@vger.kernel.org
 Assisted-by: Claude:claude-opus-5-6
 Signed-off-by: Dmitry Bakhmatov <desmitry@gmail.com>
 ---
- drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c  | 85 ++++++++++++++++++++++
- .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c  | 12 +++
- .../amd/display/amdgpu_dm/amdgpu_dm_irq_params.h   |  4 +
- 3 files changed, 101 insertions(+)
+Tested on a Lenovo XiaoXin Pro 14 (83LR, Radeon 880M, DCN 3.5, eDP) with
+7.4.0. A compositor scans out a fullscreen window with a color pipeline,
+and the cursor is hidden and shown again eight times. The CRC of the CRTC
+with the cursor was the same all eight times. Without the change I only saw the light cursor by eye and
+have no CRC of it.
 
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-index ba140812fe..1352e4da03 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-@@ -4032,6 +4032,79 @@ static void dm_release_self_refresh(struct amdgpu_display_manager *dm,
- 		amdgpu_dm_replay_set_event(dm, stream, false, replay_event_hw_programming, false);
- }
+Only the cursor over the primary plane was tested, not with overlay planes
+or on other generations of DCN.
+
+KUnit tests of amdgpu_dm on a79543c10b2: they pass and fail as without the
+change.
+
+Investigated and written with the help of Claude Code (Claude Opus 5.6).
+---
+ drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_cursor.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_cursor.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_cursor.c
+index 7c66aef3c8..adc2a52e63 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_cursor.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_cursor.c
+@@ -403,6 +403,22 @@ int amdgpu_dm_crtc_get_cursor_mode(struct amdgpu_device *adev,
+ 	if (!cursor_state->fb)
+ 		return 0;
  
-+static bool dm_is_same_vblank(u32 a, u32 b)
-+{
-+	/* The hardware counts to 24 bits */
-+	return !((a ^ b) & 0xffffff);
-+}
-+
-+/*
-+ * With VRR, a flip ends the front porch if it is programmed before VUPDATE. It
-+ * is too late for that after VUPDATE, and also when an earlier flip has ended
-+ * the front porch, as VUPDATE follows soon. A late flip is shown only after the
-+ * longest frame, so wait until the vblank is over. For DCN with dc_lock held.
-+ */
-+static void dm_throttle_vrr_flip(struct amdgpu_display_manager *dm,
-+				 struct amdgpu_crtc *acrtc,
-+				 const struct dc_stream_state *stream,
-+				 bool wait_for_vblank)
-+{
-+	struct dm_irq_params *params = &acrtc->dm_irq_params;
-+	int vpos, hpos, stat;
-+	ktime_t timeout;
-+	bool too_late;
-+	u32 vblank;
-+
-+	/* It is over sooner than the shortest frame, but don't wait forever */
-+	timeout = ktime_add_ns(ktime_get(),
-+			       drm_crtc_vblank_crtc(&acrtc->base)->framedur_ns);
-+
-+	for (;;) {
-+		/* As in amdgpu_get_vblank_counter_kms(), but keep the position */
-+		do {
-+			vblank = amdgpu_display_vblank_get_counter(dm->adev,
-+								   acrtc->crtc_id);
-+			stat = amdgpu_display_get_crtc_scanoutpos(dm->ddev,
-+								  acrtc->crtc_id,
-+								  GET_DISTANCE_TO_VBLANKSTART,
-+								  &vpos, &hpos,
-+								  NULL, NULL,
-+								  &acrtc->base.hwmode);
-+		} while (vblank != amdgpu_display_vblank_get_counter(dm->adev,
-+								     acrtc->crtc_id));
-+
-+		/*
-+		 * The hardware counts at the end of the front porch. During the
-+		 * picture, this flip ends the next one.
-+		 */
-+		if (vpos >= 0 || !(stat & DRM_SCANOUTPOS_IN_VBLANK))
-+			vblank++;
-+
-+		if (!(stat & DRM_SCANOUTPOS_IN_VBLANK) || !wait_for_vblank ||
-+		    ktime_after(ktime_get(), timeout))
-+			break;
-+
-+		/* Without a record, VUPDATE is still to come if it is stretched */
-+		if (smp_load_acquire(&params->vupdate_recorded))
-+			too_late = dm_is_same_vblank(vblank,
-+						     READ_ONCE(params->last_vupdate_vblank));
-+		else
-+			too_late = vpos <= (int)stream->timing.v_front_porch;
-+
-+		if (!too_late && !dm_is_same_vblank(vblank, params->last_vrr_flip_vblank))
-+			break;
-+
-+		/* The rest of the vblank is short, but its length isn't known */
-+		mutex_unlock(&dm->dc_lock);
-+		usleep_range(100, 200);
-+		mutex_lock(&dm->dc_lock);
-+	}
-+
-+	/* A flip doesn't end a frame of fixed length, such as those of BTR */
-+	if (stream->adjust.v_total_min != stream->adjust.v_total_max)
-+		params->last_vrr_flip_vblank = vblank;
-+}
-+
- static void amdgpu_dm_commit_planes(struct drm_atomic_commit *state,
- 				    struct drm_device *dev,
- 				    struct amdgpu_display_manager *dm,
-@@ -4304,6 +4377,9 @@ static void amdgpu_dm_commit_planes(struct drm_atomic_commit *state,
- 			 * variable vrr vblank interval for fine-grained flip
- 			 * timing control and more opportunity to avoid stutter
- 			 * on late submission of flips.
-+			 *
-+			 * This is only recorded on DCE. For DCN see
-+			 * dm_throttle_vrr_flip().
- 			 */
- 			spin_lock_irqsave(&pcrtc->dev->event_lock, flags);
- 			last_flip_vblank = acrtc_attach->dm_irq_params.last_flip_vblank;
-@@ -4411,6 +4487,15 @@ static void amdgpu_dm_commit_planes(struct drm_atomic_commit *state,
- 			spin_unlock_irqrestore(&pcrtc->dev->event_lock, flags);
- 		}
- 		mutex_lock(&dm->dc_lock);
-+		/* VUPDATE isn't recorded without VRR, what is there is old */
-+		if (!amdgpu_dm_crtc_vrr_active(dm_old_crtc_state) ||
-+		    drm_atomic_crtc_needs_modeset(new_pcrtc_state))
-+			WRITE_ONCE(acrtc_attach->dm_irq_params.vupdate_recorded, false);
-+		/* Without an event, it can be a cursor ioctl that must not wait */
-+		if (pflip_present && amdgpu_ip_version(dm->adev, DCE_HWIP, 0) != 0 &&
-+		    acrtc_state->freesync_config.state == VRR_STATE_ACTIVE_VARIABLE)
-+			dm_throttle_vrr_flip(dm, acrtc_attach, acrtc_state->stream,
-+					     wait_for_vblank && new_pcrtc_state->event);
- 		/*
- 		 * Tearing (immediate) flips cannot work with panel self-refresh
- 		 * features. The event is cleared by
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c
-index 58470dd5a0..3f32ad7df2 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c
-@@ -2030,6 +2030,18 @@ static void dm_crtc_high_irq_handler(struct amdgpu_device *adev,
- 		    "crtc:%d, vupdate-vrr:%d, planes:%d\n", acrtc->crtc_id,
- 		    vrr_active, acrtc->dm_irq_params.active_planes);
- 
-+	/*
-+	 * From now on it is too late for a flip in this vblank, see
-+	 * dm_throttle_vrr_flip(). Record that before anyone who waits for the
-+	 * vblank is woken up.
++	/* A commit only contains the colorops that userspace has touched. Add the
++	 * others, or a pipeline that has been active before looks inactive and a
++	 * native cursor goes through it.
 +	 */
-+	if (is_dcn && vrr_active) {
-+		WRITE_ONCE(acrtc->dm_irq_params.last_vupdate_vblank,
-+			   amdgpu_get_vblank_counter_kms(&acrtc->base));
-+		/* Pairs with smp_load_acquire() in dm_throttle_vrr_flip() */
-+		smp_store_release(&acrtc->dm_irq_params.vupdate_recorded, true);
++	for_each_new_plane_in_state(state, plane, plane_state, i) {
++		int ret;
++
++		if ((drm_plane_mask(plane) & crtc_state->plane_mask) == 0 ||
++		    !plane_state->color_pipeline)
++			continue;
++
++		ret = drm_atomic_add_affected_colorops(state, plane);
++		if (ret)
++			return ret;
 +	}
 +
- 	/**
- 	 * Core vblank handling.
- 	 *
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq_params.h b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq_params.h
-index 94a3e2f416..b260c1d164 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq_params.h
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq_params.h
-@@ -31,6 +31,10 @@
- 
- struct dm_irq_params {
- 	u32 last_flip_vblank;
-+	/* For DCN, see dm_throttle_vrr_flip() */
-+	u32 last_vupdate_vblank;
-+	u32 last_vrr_flip_vblank;
-+	bool vupdate_recorded;
- 	struct mod_vrr_params vrr_params;
- 	struct dc_stream_state *stream;
- 	int active_planes;
+ 	/* For all planes in descending z-order (all of which are below cursor
+ 	 * as per zpos definitions), check their scaling and format
+ 	 */
 
--- 
-2.56.1
+---
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+change-id: 20261227-amdgpu-cursor-pipeline-9e73bdfb3ad2
+
+Best regards,
+--  
+Dmitry Bakhmatov <desmitry@gmail.com>
 
 
