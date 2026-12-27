@@ -2,46 +2,93 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AD97606A31A
-	for <amd-gfx@archiver.kernel.org>; Sun, 27 Dec 2026 17:53:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5842E606A31A
+	for <amd-gfx@archiver.kernel.org>; Sun, 27 Dec 2026 17:58:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ix1D1jK/
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gPPjGUN9
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 9923510EAC4;
-	Sun, 27 Dec 2026 17:53:30 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id F165910EAEF;
+	Sun, 27 Dec 2026 17:58:01 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 44C6F10E992;
- Sun, 27 Dec 2026 17:53:24 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B2D7010EAEF;
+ Sun, 27 Dec 2026 17:57:55 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id BD809609DB;
- Sun, 27 Dec 2026 17:53:23 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 423AB1F000D9;
- Sun, 27 Dec 2026 17:53:23 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id BBF7260D1E;
+ Sun, 27 Dec 2026 17:57:54 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+ t=1798394274;
+ b=F+FXyCEdjKkAPlUbqU4xI3PIPWBQkWZJQ1Fp9OiKgvqfMWT9zRh+flS7l+KdqB6XwZ7v
+ 0BtH9YmOYDTTFbWywzHA37bHWYsIUfsawv2YjgC5wcBDvvHJoSIFKCNicDRj+ozLrG5Ew
+ u18gFiILAry+8SyDbQHluEuRuFMVlfNxvLF8Aq2moXv6HgDM+L9bMOo9jwm3xJfmVplU2
+ rx1ofQC044BqlpHDA/hxMr0q6Z50aEoIRCDhLOT6MzwLO0Cw4gCe9VndueKMKeTbtoF8e
+ ibxpjYnycel+HsmxJGBwk5hxUnQ42Z1j1ZFE3e5KS+eFmyPFDZqEYSw0t5BFQaNasKg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+ c=relaxed/relaxed; t=1798394274;
+ h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+ Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+ X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+ X-Original-From:Reply-To:Content-Transfer-Encoding;
+ bh=5pvx3IQqU/uJmjrZzaZrlsiviXAQsFePJjSqTfMTl4U=;
+ b=Vbmc6vNsvYA12MfPcAcIPKEq/JKWEXt1CV0aO0zr0cboK+xxYN/aJjwQSeugrYrdN9j3
+ BiQAbKzjvZfxAdo5AmppTcHmIbZmFvSfzDLI/BOXhmVJ1Tq2L3ivkbvTgLCrsxH8SUaX9
+ Lu62+EAew1xCSz2LaEmJcgY2OOgbZPHmZOJxUxQuoWlSHSJf5UCbaKinSnq3qRNfQ3sJN
+ Lt8r/4vbrxzcK4UuQAfLdhRIR/lDB6kyz2kXa/V2vTdPujuQQzEg8jDi7sIPANsTB+MEZ
+ iRkv+dBuQ4dNSaB+3R9wA1yJt7T0xecaboWK2W2NeoUoIAabCjknQsOJjmef/IkhgLA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+ arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+ (No client certificate requested)
+ by smtp.kernel.org (Postfix) with ESMTPS id 83CC31F000D9;
+ Sun, 27 Dec 2026 17:57:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798394003;
- bh=04N8DuhvxPb3fevBmf6pHKCDEuT2+koig9hV/GmWDc4=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=Ix1D1jK/UKPKxybyEQX47jKeB4Orm1QI624ddNuc5ZQwVd4Rv4nvNRZdIhz57V6LA
- F4cdqdkvLbpzSRmMGbFNhOddxolNq2MmU91K9UPAnoJ3eQhCDxbivhc2L8GY4SsnzK
- qE9JoR1NQQbc1Usm8epSPqYzc5q2nwch/LEDGkDqT7BOyMsk8Jyg5NS1yWBWh8BvoF
- n0/OhqBgMuNGItUoHsWT9Fy8Am2fqWWDdeUUiviazChVGH6ikz4w5Yi+CjAxijyavY
- LdCnT3aqQv/f67TCV+Of8JU+9T0cy2oFPTLVqQ1WPXtiwKPabZ7Oa1EgnnIpfsIoMn
- DYIXcrfO6gifA==
-Message-ID: <sashiko-outbox-289717@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 2/2] drm/amdgpu: clear only the dirty ranges of
- partially clear blocks
-To: "Arunpravin Paneer Selvam" <Arunpravin.PaneerSelvam@amd.com>,
- dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
- intel-gfx@lists.freedesktop.org, amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261227173716.2897676-2-Arunpravin.PaneerSelvam@amd.com>
-References: <20261227173716.2897676-1-Arunpravin.PaneerSelvam@amd.com>
- <20261227173716.2897676-2-Arunpravin.PaneerSelvam@amd.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+ s=k20260515; t=1798394274;
+ bh=5pvx3IQqU/uJmjrZzaZrlsiviXAQsFePJjSqTfMTl4U=;
+ h=From:Date:Subject:To:Cc:Reply-To;
+ b=gPPjGUN9Yc3S1TIiD3WQODH0BsPv5m6B5XRamK55EOt6fncl8niypDtkzNX1mossQ
+ RZNg5k5tpF1B2yKC4isQ/GzGYJnP3W+9Za2aPsnC0ggX88oo3Va7SqOdl7a+4HXDk/
+ gQaFcZV9dft7p3HkczJAc8V0FsSE2ccrd7al1oCjP2Vmx0tcaxG4QQesBW4kI7nntU
+ cK23b7boUrcpY1tTJXVtjINCeNZmGe1EwFkvaWVPrQIo7VrysBGdr3f7mG1Q9FsYw6
+ sAgtkm8cNQPok3p+zRXmwPlbCANuR2tsgdYrWKh68zw/G1geNrQPMt5otsPcHfbEvt
+ T1Imn5V0iz8zw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+ by lkml.kernel.org (Postfix) with ESMTP id D36D15817B;
+ Sun, 27 Dec 2026 17:57:52 +0000 (UTC)
+From: Dmitry Bakhmatov via B4 Relay <devnull+desmitry.gmail.com@kernel.org>
+Date: Sun, 27 Dec 2026 22:57:52 +0500
+Subject: [PATCH v2] drm/amd/display: Keep the cursor out of an unchanged
+ color pipeline
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sun, 27 Dec 2026 17:53:22 +0000
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261227-amdgpu-cursor-pipeline-v2-1-e68ae49435ab@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNQQ6CMBBFr0Jm7Rg7oI2uvIdhUdoRxgBtWiAaw
+ t0FPIDLl7z//gyJo3CCWzZD5EmS+H4FOmRgG9PXjOJWBjrRRRFpNJ2rw4h2jMlHDBK4lZ7xyjq
+ v3LPKjSNYxyHyU957+FH+OI3Vi+2w1TajkTT4+NmfJ7V5f08mhQq5OBdUOKWV0ve6M9Iere+gX
+ JblC6kDVr7OAAAA
+X-Change-ID: 20261227-amdgpu-cursor-pipeline-9e73bdfb3ad2
+To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>, 
+ Rodrigo Siqueira <siqueira@igalia.com>, 
+ Alex Deucher <alexander.deucher@amd.com>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Alex Hung <alex.hung@amd.com>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ stable@vger.kernel.org, Dmitry Bakhmatov <desmitry@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798394271; l=14750;
+ i=desmitry@gmail.com; s=20261226; h=from:subject:message-id;
+ bh=cgykZnXuyuBC9zNe1o2lytbruyHpDq0NQ1Q3ey347kA=;
+ b=R6Qq9l82/0TXbZV3gBkmI4bVk+BvwOxs4uWGZednztAaCGnPsz2kNgCZtHcJVTDPTLeu3jAfx
+ QWiUAMhBYSaDJfHT04UaDinWfbYEdJut37h0g8VyWcGr2JE4kmwj4R0
+X-Developer-Key: i=desmitry@gmail.com; a=ed25519;
+ pk=lJv59z4AIW1AfI0D9dlxK1pliw24aDiWFTmi63+OrQI=
+X-Endpoint-Received: by B4 Relay for desmitry@gmail.com/20261226 with
+ auth_id=2000
+X-Original-From: Dmitry Bakhmatov <desmitry@gmail.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,164 +98,330 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
+Reply-To: desmitry@gmail.com
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] drm/amdgpu: unbounded dirty_extents walk under entity->lock
-- [Medium] drm/amdgpu: wasteful dirty-extent alloc/free churn on VRAM
-  moves
---
+From: Dmitry Bakhmatov <desmitry@gmail.com>
 
-commit 85de86e996cc7dbba3bf2c2819e2236f57a0b751
-Author: Arunpravin Paneer Selvam <Arunpravin.PaneerSelvam@amd.com>
+A cursor in native mode goes through the color pipeline of the plane below
+it. amdgpu_dm_crtc_get_cursor_mode() therefore picks overlay mode while a
+pipeline is active. But dm_plane_color_pipeline_active() only looks at the
+colorops in the commit, and userspace doesn't have to add those that it
+doesn't change.
 
-drm/amdgpu: clear only the dirty ranges of partially clear blocks
+So when a hidden cursor is enabled again over such a plane, the mode is
+picked anew, the pipeline looks inactive, and the cursor ends up in native
+mode. Its colors are wrong until the next commit that touches the pipeline:
+with a pipeline that decodes, converts and encodes, its dark parts become
+light. The same happens when a plane gets a pipeline that has been set up
+before.
 
-This commit walks per-block dirty ranges in amdgpu_ttm_clear_buffer() so
-partially clear VRAM blocks only clear their dirty portions, falling back
-to clearing the full 256MiB window when selective clearing needs too many
-fill packets.  It also frees dirty ranges on VRAM moves that overwrite the
-destination without clearing it.
+Walk the pipeline that the plane state points to, and take the current
+state of the colorops that aren't in the commit. The lock of a plane in the
+commit is held, and it protects its colorops, too. Colorops of a pipeline
+that the plane doesn't use no longer count.
 
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c b/drivers/gpu/drm/am=
-d/amdgpu/amdgpu_ttm.c
-> index 30ec5cb9ddf5c..9d14faf99d356 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
-> @@ -549,6 +549,9 @@ static int amdgpu_bo_move(struct ttm_buffer_object *b=
-o, bool evict,
-> =20
->  	if (!old_mem || (old_mem->mem_type =3D=3D TTM_PL_SYSTEM &&
->  			 bo->ttm =3D=3D NULL)) {
-> +		/* Only BO creation (no old_mem, no ttm) clears new_mem */
-> +		if (new_mem->mem_type =3D=3D TTM_PL_VRAM && (old_mem || bo->ttm))
-> +			amdgpu_vram_mgr_free_dirty_ranges(new_mem);
->  		amdgpu_bo_move_notify(bo, evict, new_mem);
->  		ttm_bo_move_null(bo, new_mem);
->  		return 0;
-> @@ -641,6 +644,10 @@ static int amdgpu_bo_move(struct ttm_buffer_object *=
-bo, bool evict,
->  			return r;
->  	}
-> =20
-> +	/* Moves overwrite new_mem without clearing, so drop any dirty ranges */
-> +	if (new_mem->mem_type =3D=3D TTM_PL_VRAM)
-> +		amdgpu_vram_mgr_free_dirty_ranges(new_mem);
-> +
->  	/* update statistics after the move */
->  	if (evict)
->  		atomic64_inc(&adev->num_evictions);
+Fixes: d3a549f4df78 ("drm/amd/display: Use overlay cursor when color pipeline is active")
+Cc: stable@vger.kernel.org
+Assisted-by: Claude:claude-opus-5-6
+Signed-off-by: Dmitry Bakhmatov <desmitry@gmail.com>
+---
+Tested on a Lenovo XiaoXin Pro 14 (83LR, Radeon 880M, DCN 3.5, eDP) with
+7.4.0. A compositor scans out a fullscreen window with a color pipeline,
+and the cursor is hidden and shown again eight times. The CRC of the CRTC
+with the cursor was the same all eight times. Without the change I only saw
+the light cursor by eye and have no CRC of it.
 
-[Severity: Medium]
-Does every TTM move of a userspace BO into VRAM still request
-GPU_BUDDY_CLEAR_ALLOCATION, only for amdgpu_bo_move() to discard the
-dirty ranges?
+Only the cursor over the primary plane was tested, not with overlay planes
+or on other generations of DCN. That a plane gets a pipeline that has been
+set up before is only tested with KUnit.
 
-amdgpu_gem_create_ioctl() keeps AMDGPU_GEM_CREATE_VRAM_CLEARED set for
-the BO's lifetime, so amdgpu_vram_mgr_new() still passes
-GPU_BUDDY_CLEAR_ALLOCATION on eviction restores.
+KUnit tests of amdgpu_dm on a79543c10b2: the new ones pass, the others pass
+and fail as without the change.
 
-Under mgr->lock, gpu_buddy_remove_dirty() then detaches dirty extents
-and allocates clipped boundary nodes that amdgpu_bo_move() immediately
-frees, while consuming clear or mixed blocks needed by new BOs.
+Investigated and written with the help of Claude Code (Claude Opus 5.6).
+---
+Changes in v2, both found by sashiko-bot:
+- Walk the pipeline of the plane state instead of adding all colorops to
+  the commit. This also covers a pipeline that is attached or detached
+  without a change of its colorops, and allocates nothing.
+- Change the KUnit tests accordingly and add two.
+- Link to v1: https://patch.msgid.link/20261227-amdgpu-cursor-pipeline-v1-1-e45424d17117@gmail.com
+---
+ .../drm/amd/display/amdgpu_dm/amdgpu_dm_cursor.c   |  25 ++---
+ .../drm/amd/display/amdgpu_dm/amdgpu_dm_cursor.h   |   2 +-
+ .../amdgpu_dm/tests/amdgpu_dm_cursor_test.c        | 111 ++++++++++++---------
+ 3 files changed, 80 insertions(+), 58 deletions(-)
 
-Skipping GPU_BUDDY_CLEAR_ALLOCATION in amdgpu_vram_mgr_new() when the
-BO already has a resource would avoid this lock and slab churn on moves.
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_cursor.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_cursor.c
+index 7c66aef3c8..19c28bcc12 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_cursor.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_cursor.c
+@@ -224,7 +224,7 @@ EXPORT_IF_KUNIT(dm_get_plane_scale);
+ /**
+  * dm_plane_color_pipeline_active() - Check if a plane's color pipeline active.
+  * @state: DRM atomic state
+- * @plane: DRM plane to check
++ * @plane_state: old or new state of the plane to check
+  * @use_old: if true, inspect the old colorop states; otherwise the new ones
+  *
+  * A color pipeline may be selected (color_pipeline != NULL) but still is
+@@ -235,19 +235,20 @@ EXPORT_IF_KUNIT(dm_get_plane_scale);
+  * Return: true if the pipeline modifies pixels, false otherwise.
+  */
+ STATIC_IFN_KUNIT bool dm_plane_color_pipeline_active(struct drm_atomic_commit *state,
+-						     struct drm_plane *plane,
++						     struct drm_plane_state *plane_state,
+ 						     bool use_old)
+ {
+ 	struct drm_colorop *colorop;
+-	struct drm_colorop_state *old_colorop_state, *new_colorop_state;
+-	int i;
+ 
+-	for_each_oldnew_colorop_in_state(state, colorop, old_colorop_state, new_colorop_state, i) {
+-		struct drm_colorop_state *cstate = use_old ? old_colorop_state : new_colorop_state;
++	for (colorop = plane_state->color_pipeline; colorop; colorop = colorop->next) {
++		struct drm_colorop_state *cstate;
+ 
+-		if (cstate->colorop->plane != plane)
+-			continue;
+-		if (!cstate->bypass)
++		cstate = use_old ? drm_atomic_get_old_colorop_state(state, colorop) :
++				   drm_atomic_get_new_colorop_state(state, colorop);
++		/* A colorop that isn't in the commit keeps its state */
++		if (!cstate)
++			cstate = colorop->state;
++		if (cstate && !cstate->bypass)
+ 			return true;
+ 	}
+ 	return false;
+@@ -374,8 +375,8 @@ int amdgpu_dm_crtc_get_cursor_mode(struct amdgpu_device *adev,
+ 			break;
+ 		}
+ 
+-		if (dm_plane_color_pipeline_active(state, plane, true) !=
+-		    dm_plane_color_pipeline_active(state, plane, false)) {
++		if (dm_plane_color_pipeline_active(state, old_plane_state, true) !=
++		    dm_plane_color_pipeline_active(state, plane_state, false)) {
+ 			consider_mode_change = true;
+ 			break;
+ 		}
+@@ -422,7 +423,7 @@ int amdgpu_dm_crtc_get_cursor_mode(struct amdgpu_device *adev,
+ 
+ 		/* Underlying plane has an active color pipeline - cursor would be transformed */
+ 		if (!skip_fmt_scale_restrictions &&
+-		    dm_plane_color_pipeline_active(state, plane, false)) {
++		    dm_plane_color_pipeline_active(state, plane_state, false)) {
+ 			*cursor_mode = DM_CURSOR_OVERLAY_MODE;
+ 			return 0;
+ 		}
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_cursor.h b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_cursor.h
+index cda6d73e9b..13e9235133 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_cursor.h
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_cursor.h
+@@ -47,7 +47,7 @@ int dm_check_cursor_fb(struct amdgpu_crtc *new_acrtc,
+ 		       struct drm_plane_state *new_plane_state,
+ 		       struct drm_framebuffer *fb);
+ bool dm_plane_color_pipeline_active(struct drm_atomic_commit *state,
+-				    struct drm_plane *plane,
++				    struct drm_plane_state *plane_state,
+ 				    bool use_old);
+ void dm_get_oriented_plane_size(struct drm_plane_state *plane_state,
+ 				int *src_w, int *src_h);
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_cursor_test.c b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_cursor_test.c
+index 2212451043..dc0d3a93f5 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_cursor_test.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_cursor_test.c
+@@ -180,6 +180,8 @@ static void dm_test_add_cursor_mode_colorop(struct kunit *test,
+ 	fixture->state->colorops[0].old_state = old_colorop_state;
+ 	fixture->state->colorops[0].new_state = new_colorop_state;
+ 	colorop->plane = fixture->primary;
++	fixture->old_primary_state->color_pipeline = colorop;
++	fixture->primary_state->color_pipeline = colorop;
+ 	old_colorop_state->colorop = colorop;
+ 	old_colorop_state->bypass = old_bypass;
+ 	new_colorop_state->colorop = colorop;
+@@ -424,81 +426,80 @@ static void dm_test_check_native_cursor_state_checks_fb(struct kunit *test)
+ 
+ /* Tests for dm_plane_color_pipeline_active() */
+ 
++static struct drm_colorop *dm_test_alloc_colorop(struct kunit *test, unsigned int index,
++						 bool bypass)
++{
++	struct drm_colorop *colorop;
++
++	colorop = kunit_kzalloc(test, sizeof(*colorop), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, colorop);
++	colorop->state = kunit_kzalloc(test, sizeof(*colorop->state), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, colorop->state);
++
++	colorop->index = index;
++	colorop->state->colorop = colorop;
++	colorop->state->bypass = bypass;
++
++	return colorop;
++}
++
+ /**
+  * dm_test_plane_color_pipeline_active - Test old and new colorop activity
+  * @test: The KUnit test context
+  */
+ static void dm_test_plane_color_pipeline_active(struct kunit *test)
+ {
+-	struct amdgpu_device *adev = dm_kunit_alloc_adev(test);
++	struct drm_plane_state plane_state = {};
++	struct drm_colorop_state *new_colorop_state;
+ 	struct drm_atomic_commit *state;
+ 	struct drm_colorop *colorop;
+-	struct drm_colorop_state *old_colorop_state;
+-	struct drm_colorop_state *new_colorop_state;
+-	struct drm_plane *plane;
+ 
+ 	state = kunit_kzalloc(test, sizeof(*state), GFP_KERNEL);
+ 	KUNIT_ASSERT_NOT_NULL(test, state);
+-	colorop = kunit_kzalloc(test, sizeof(*colorop), GFP_KERNEL);
+-	KUNIT_ASSERT_NOT_NULL(test, colorop);
+-	old_colorop_state = kunit_kzalloc(test, sizeof(*old_colorop_state), GFP_KERNEL);
+-	KUNIT_ASSERT_NOT_NULL(test, old_colorop_state);
++	state->colorops = kunit_kcalloc(test, 2, sizeof(*state->colorops), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, state->colorops);
+ 	new_colorop_state = kunit_kzalloc(test, sizeof(*new_colorop_state), GFP_KERNEL);
+ 	KUNIT_ASSERT_NOT_NULL(test, new_colorop_state);
+-	plane = kunit_kzalloc(test, sizeof(*plane), GFP_KERNEL);
+-	KUNIT_ASSERT_NOT_NULL(test, plane);
+-	state->colorops = kunit_kzalloc(test, sizeof(*state->colorops), GFP_KERNEL);
+-	KUNIT_ASSERT_NOT_NULL(test, state->colorops);
+ 
+-	adev->ddev.mode_config.num_colorop = 1;
+-	state->dev = &adev->ddev;
+-	state->colorops[0].ptr = colorop;
+-	state->colorops[0].old_state = old_colorop_state;
+-	state->colorops[0].new_state = new_colorop_state;
+-	colorop->plane = plane;
+-	old_colorop_state->colorop = colorop;
+-	old_colorop_state->bypass = true;
++	/* The second colorop of the pipeline is switched on */
++	plane_state.color_pipeline = dm_test_alloc_colorop(test, 0, true);
++	colorop = dm_test_alloc_colorop(test, 1, true);
++	plane_state.color_pipeline->next = colorop;
+ 	new_colorop_state->colorop = colorop;
+ 	new_colorop_state->bypass = false;
++	state->colorops[1].ptr = colorop;
++	state->colorops[1].old_state = colorop->state;
++	state->colorops[1].new_state = new_colorop_state;
+ 
+-	KUNIT_EXPECT_FALSE(test, dm_plane_color_pipeline_active(state, plane, true));
+-	KUNIT_EXPECT_TRUE(test, dm_plane_color_pipeline_active(state, plane, false));
++	KUNIT_EXPECT_FALSE(test, dm_plane_color_pipeline_active(state, &plane_state, true));
++	KUNIT_EXPECT_TRUE(test, dm_plane_color_pipeline_active(state, &plane_state, false));
++
++	/* The colorops only count while the plane uses them */
++	plane_state.color_pipeline = NULL;
++	KUNIT_EXPECT_FALSE(test, dm_plane_color_pipeline_active(state, &plane_state, false));
+ }
+ 
+ /**
+- * dm_test_plane_color_pipeline_ignores_other_plane - Test unrelated colorops are ignored
++ * dm_test_plane_color_pipeline_not_in_commit - Test colorops that the commit doesn't contain
+  * @test: The KUnit test context
+  */
+-static void dm_test_plane_color_pipeline_ignores_other_plane(struct kunit *test)
++static void dm_test_plane_color_pipeline_not_in_commit(struct kunit *test)
+ {
+-	struct amdgpu_device *adev = dm_kunit_alloc_adev(test);
++	struct drm_plane_state plane_state = {};
+ 	struct drm_atomic_commit *state;
+-	struct drm_colorop *colorop;
+-	struct drm_colorop_state *colorop_state;
+-	struct drm_plane *colorop_plane;
+-	struct drm_plane *other_plane;
+ 
+ 	state = kunit_kzalloc(test, sizeof(*state), GFP_KERNEL);
+ 	KUNIT_ASSERT_NOT_NULL(test, state);
+-	colorop = kunit_kzalloc(test, sizeof(*colorop), GFP_KERNEL);
+-	KUNIT_ASSERT_NOT_NULL(test, colorop);
+-	colorop_state = kunit_kzalloc(test, sizeof(*colorop_state), GFP_KERNEL);
+-	KUNIT_ASSERT_NOT_NULL(test, colorop_state);
+-	colorop_plane = kunit_kzalloc(test, sizeof(*colorop_plane), GFP_KERNEL);
+-	KUNIT_ASSERT_NOT_NULL(test, colorop_plane);
+-	other_plane = kunit_kzalloc(test, sizeof(*other_plane), GFP_KERNEL);
+-	KUNIT_ASSERT_NOT_NULL(test, other_plane);
+ 	state->colorops = kunit_kzalloc(test, sizeof(*state->colorops), GFP_KERNEL);
+ 	KUNIT_ASSERT_NOT_NULL(test, state->colorops);
+ 
+-	adev->ddev.mode_config.num_colorop = 1;
+-	state->dev = &adev->ddev;
+-	state->colorops[0].ptr = colorop;
+-	state->colorops[0].new_state = colorop_state;
+-	colorop->plane = colorop_plane;
+-	colorop_state->colorop = colorop;
++	plane_state.color_pipeline = dm_test_alloc_colorop(test, 0, false);
++	KUNIT_EXPECT_TRUE(test, dm_plane_color_pipeline_active(state, &plane_state, true));
++	KUNIT_EXPECT_TRUE(test, dm_plane_color_pipeline_active(state, &plane_state, false));
+ 
+-	KUNIT_EXPECT_FALSE(test, dm_plane_color_pipeline_active(state, other_plane, false));
++	plane_state.color_pipeline->state->bypass = true;
++	KUNIT_EXPECT_FALSE(test, dm_plane_color_pipeline_active(state, &plane_state, true));
++	KUNIT_EXPECT_FALSE(test, dm_plane_color_pipeline_active(state, &plane_state, false));
+ }
+ 
+ /* Tests for amdgpu_dm_crtc_get_cursor_mode() */
+@@ -722,6 +723,25 @@ static void dm_test_crtc_get_cursor_mode_color_pipeline(struct kunit *test)
+ 	KUNIT_EXPECT_EQ(test, cursor_mode, DM_CURSOR_OVERLAY_MODE);
+ }
+ 
++/**
++ * dm_test_crtc_get_cursor_mode_color_pipeline_attached - Test attaching a configured pipeline
++ * @test: The KUnit test context
++ */
++static void dm_test_crtc_get_cursor_mode_color_pipeline_attached(struct kunit *test)
++{
++	struct dm_cursor_mode_fixture fixture = dm_test_alloc_cursor_mode_fixture(test);
++	enum amdgpu_dm_cursor_mode cursor_mode = DM_CURSOR_NATIVE_MODE;
++
++	/* The colorop isn't in the commit, only the plane state points to it */
++	fixture.state->colorops =
++		kunit_kzalloc(test, sizeof(*fixture.state->colorops), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, fixture.state->colorops);
++	fixture.primary_state->color_pipeline = dm_test_alloc_colorop(test, 0, false);
++
++	KUNIT_EXPECT_EQ(test, dm_test_get_cursor_mode(&fixture, &cursor_mode), 0);
++	KUNIT_EXPECT_EQ(test, cursor_mode, DM_CURSOR_OVERLAY_MODE);
++}
++
+ /* Tests for amdgpu_dm_should_update_native_cursor() */
+ 
+ /**
+@@ -961,7 +981,7 @@ static struct kunit_case amdgpu_dm_cursor_tests[] = {
+ 	KUNIT_CASE(dm_test_check_native_cursor_state_checks_fb),
+ 	/* dm_plane_color_pipeline_active */
+ 	KUNIT_CASE(dm_test_plane_color_pipeline_active),
+-	KUNIT_CASE(dm_test_plane_color_pipeline_ignores_other_plane),
++	KUNIT_CASE(dm_test_plane_color_pipeline_not_in_commit),
+ 	/* amdgpu_dm_crtc_get_cursor_mode */
+ 	KUNIT_CASE(dm_test_crtc_get_cursor_mode_disabled_crtc),
+ 	KUNIT_CASE(dm_test_crtc_get_cursor_mode_new_hardware),
+@@ -976,6 +996,7 @@ static struct kunit_case amdgpu_dm_cursor_tests[] = {
+ 	KUNIT_CASE(dm_test_crtc_get_cursor_mode_scale_changed),
+ 	KUNIT_CASE(dm_test_crtc_get_cursor_mode_position_changed),
+ 	KUNIT_CASE(dm_test_crtc_get_cursor_mode_color_pipeline),
++	KUNIT_CASE(dm_test_crtc_get_cursor_mode_color_pipeline_attached),
+ 	/* amdgpu_dm_should_update_native_cursor */
+ 	KUNIT_CASE(dm_test_should_update_native_cursor_without_crtc),
+ 	KUNIT_CASE(dm_test_should_update_native_cursor_disable_native),
 
-[ ... ]
+---
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+change-id: 20261227-amdgpu-cursor-pipeline-9e73bdfb3ad2
 
-> +static int amdgpu_ttm_fill_dirty(struct amdgpu_device *adev,
-> +				 struct amdgpu_ttm_buffer_entity *entity,
-> +				 struct gpu_dirty_range *cursor,
-> +				 u64 start, u64 size,
-> +				 struct dma_resv *resv,
-> +				 struct dma_fence **fence,
-> +				 u64 k_job_id)
-> +{
+Best regards,
+--  
+Dmitry Bakhmatov <desmitry@gmail.com>
 
-[ ... ]
 
-> +	/* Skip the dirty ranges that end before this window */
-> +	while (cursor->start < cursor->end && cursor->end <=3D start)
-> +		gpu_buddy_dirty_range_next(cursor);
-> +
-> +	/* Count the fill packets, stop once they exceed max_packets */
-> +	num_packets =3D 0;
-> +	for (range =3D *cursor; range.start < range.end && range.start < end;
-> +	     gpu_buddy_dirty_range_next(&range)) {
-> +		range_start =3D max(range.start, start);
-> +		range_end =3D min(range.end, end);
-> +		num_packets +=3D DIV_ROUND_UP_ULL(range_end - range_start,
-> +						max_bytes);
-> +		if (num_packets > max_packets)
-> +			break;
-> +	}
-
-[ ... ]
-
->  	mutex_lock(&entity->lock);
->  	while (dst.remaining) {
->  		struct dma_fence *next;
-> -		uint64_t cur_size, to;
-> +		u64 cur_size, to;
-> =20
->  		if (consider_clear_status && amdgpu_res_cleared(&dst)) {
->  			amdgpu_res_next(&dst, dst.size);
-> @@ -2695,24 +2807,50 @@ int amdgpu_ttm_clear_buffer(struct amdgpu_ttm_buf=
-fer_entity *entity,
->  		/* Never fill more than 256MiB at once to avoid timeouts */
->  		cur_size =3D min(dst.size, 256ULL << 20);
-> =20
-> -		r =3D amdgpu_ttm_map_buffer(entity, &bo->tbo, bo->tbo.resource, &dst,
-> -					  0, false, &cur_size, &to, &vm_needs_flush, false);
-> -		if (r)
-> -			goto error;
-> +		/* Only clear the dirty parts of a partially clear block */
-> +		if (consider_clear_status && dst.mem_type =3D=3D TTM_PL_VRAM) {
-> +			/* Carry one dirty-range cursor across a block's windows */
-> +			if (dst.node !=3D dirty_block) {
-> +				dirty_block =3D dst.node;
-> +				gpu_buddy_dirty_range_first(mm, dirty_block,
-> +							    &dirty);
-> +			}
-> =20
-> -		r =3D amdgpu_ttm_fill_mem(adev, entity,
-> -					0, to, cur_size, resv,
-> -					&next, vm_needs_flush, k_job_id);
-> -		if (r)
-> -			goto error;
-> +			r =3D amdgpu_ttm_fill_dirty(adev, entity, &dirty,
-> +						  dst.start, cur_size, resv,
-> +						  &next, k_job_id);
-> +			if (r)
-> +				goto error;
-
-[Severity: Medium]
-Can amdgpu_ttm_fill_dirty() hold entity->lock across an unbounded walk
-of block->dirty_extents on large mixed blocks?
-
-gpu_dirty_tracker_remove_range() detaches every interior dirty extent of
-a mixed block onto block->dirty_extents with no cap on node count.  On a
-block larger than 256MiB with fragmented dirty ranges, window 0 stops
-counting once num_packets exceeds max_packets and leaves *cursor at the
-start of window 0.
-
-On the next 256MiB window, the skip loop chases every remaining extent
-node from the prior window while entity->lock is held.  That stalls
-concurrent GEM BO creations and VRAM clears sharing the entity, which is
-a single global lock when num_clear_entities is 1.
-
-Since amdgpu_ttm_fill_dirty() does not use GART windows, walking
-dirty_extents and counting packets could happen outside entity->lock.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227173716.2897=
-676-1-Arunpravin.PaneerSelvam@amd.com?part=3D2
