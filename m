@@ -2,42 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34310606A683
-	for <amd-gfx@archiver.kernel.org>; Mon, 28 Dec 2026 02:54:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56BE8606A31F
+	for <amd-gfx@archiver.kernel.org>; Mon, 28 Dec 2026 02:54:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=TItMASBF
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=vswKPu5B
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id B8D0710ECEF;
-	Mon, 28 Dec 2026 02:54:37 +0000 (UTC)
-Received: from PH0PR06CU001.outbound.protection.outlook.com
- (mail-westus3azon11011051.outbound.protection.outlook.com [40.107.208.51])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C861010ECE1
- for <amd-gfx@lists.freedesktop.org>; Mon, 28 Dec 2026 02:54:27 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id C404710ECC5;
+	Mon, 28 Dec 2026 02:54:42 +0000 (UTC)
+Received: from SN4PR2101CU001.outbound.protection.outlook.com
+ (mail-southcentralusazon11012040.outbound.protection.outlook.com
+ [40.93.195.40])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 277B110EB22
+ for <amd-gfx@lists.freedesktop.org>; Mon, 28 Dec 2026 02:54:31 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=eXl49NwaVY6Dq+P4zGR1rbOwKZVTuDGSSbrCDvUPE2zjSC2jbuoz+Ovb72WnY8NV5LBa5nm4mjrtQgP9BmiVVKTzPgy/vWy9XQoVfvAaNlsZpTcAEDwCWchpB7rL7wcMQVceqrIEOeAIYiEHCAN5blZdv/WEoT9FW6vERx+Re4aV15AVcoMUMXIIGqh0Lrd4MpPqWWorejH50GhS1YwvHpxYVnZvB9TeT2QL9ArkxLd4jEjWBSIU2Vr0fJmrSiZvmGBnBP9Y1axpBM/VrGMY19Z6NLv6RPETZFI8XV1MrCLf27HkUkwZZu8MGpcGZQ6UTBjyHgJETt2vEXnMNQtwwg==
+ b=McJQdXZckFAf1Jn3gvMHTGggZ0IBBuKQffs+/pYUssPHstg+/wR15WHVj1KBjiZipDRPhbNvEk0NOCe5SFx8IOeLAdcg2IQsUmW4JoHoJw4Fm8OVvpWBuZVCMbJJykStKcHB70EKCLWv2dDh9uM7NMFW1GA4a6bRmNLEbMoHfdua5kdDMeoLGdFuAac5litZBLJJsWVq2wM95tagarkmaW22hdj75glegAIt7C1y6HHj0J2B8z9ukXwS3w8fvaE55fOSuDKopvLjJEqaJZOAYCN0rFM3Rw1SdQix53EksTDL/Zl9L4cOa2uMyqtHlGd0en4QMSOjAuDzsRm7LZ0UKw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=dzXXGAzD0LN9tN4qZd1EurKZzogicavJK+IB8yRwiJ4=;
- b=OPBN0p6EAklL+MHbVbJ1xAIPS+ECwJ6ounYG/JNsVOa8XDdkeBqn5ke4WjEkZqJ/MU5H3PtNaVn5y2NRpmpvImAfFD5RKuPY4IEkL18QLvuFimKeKzpKLs4xy94vWYBUPDdSA8NU1B72nD7CfJPSiOEwhQ40GLmG1kQdMaESz6H5wchSfX2lYe09kcUfE+ss8p5Fw7BhsaJrVSWnFV0MNojQpsBKOMwVXoc1Er4d1A6KptbW9PNwlmlaZd/RW77YM7zGB3mMtNqVzbvE7ayRaQA81RE2CYw3LVygATGXPk36olzJgn8QOs+MEzeHNGSdb+6IB5IIA0VmGed8vedy8w==
+ bh=GopG+DGYZAjVHMEq+2+42Uimdyx+r0yiQQbqC6BKIFc=;
+ b=l0QbJMWkOuh2JGh3BJf7BD0CT3mAl90Q6jhgaIJrK3UaCoW04HCBzU/bq94+4U6w1u6YkQxJgdMDk+Gk+62eIpUddUU727QoKPuSLF8cm3xRBpQpO/XCqB95jb9y4d6nZU6cO3pT2tQpkiJuI4nDeCcoZXnpM5GFS3BifJ3atFfSQtFsUGTh+MWoU/qqNaw1iE/LrRVMuouyBGUq8Jf9PqndddC0KM5qaq3JUMKfm9Xfczt7icz5tkw+iHoMEy2YQl3ROO8DqC5iKpZlt3cJH997vDJepBPM8F/R8QWVgjoQF/kN5DYyGHS1/h4PbW5prFuY9Xlru2rUxk1AXzy19A==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=dzXXGAzD0LN9tN4qZd1EurKZzogicavJK+IB8yRwiJ4=;
- b=TItMASBFKwBgUbaZbQXq8J73Wt5Wrf/5tmZGmloRUKGzgOv6ZjdsiC2IOq4bYsOeXq/XeElh1toAWCekWp1FhlWQqHm3AjjkYwOVDsMPZF74oZrFR7GvSliItXPDhRIz2anoLe6H8doAacbtDzXFFs5SPG2gpjksJ9RDaeXzkag=
-Received: from BY1P220CA0009.NAMP220.PROD.OUTLOOK.COM (2603:10b6:a03:59d::7)
- by DS7PR12MB9551.namprd12.prod.outlook.com (2603:10b6:8:24f::13) with
+ bh=GopG+DGYZAjVHMEq+2+42Uimdyx+r0yiQQbqC6BKIFc=;
+ b=vswKPu5B1oiAMukyK+ivKrPPjzE4kPc9KO9aRf4wIxSlmUbLYzi/25qO9geotBHo3xMpHuxtP4dyIspIvxKbCjFs82UxIkqKf3WDEwhhxV32s1+yMc+2uDSG6ASls4ZyNAbRLihEJgZnnEDyJfvnH9MFF0YVyzFMMn7UD5SAiNI=
+Received: from BY1P220CA0012.NAMP220.PROD.OUTLOOK.COM (2603:10b6:a03:59d::8)
+ by MW6PR12MB8708.namprd12.prod.outlook.com (2603:10b6:303:242::21) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.13; Mon, 28 Dec
- 2026 02:54:24 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Mon, 28 Dec
+ 2026 02:54:27 +0000
 Received: from MW3PEPF00001655.namprd21.prod.outlook.com
- (2603:10b6:a03:59d:cafe::36) by BY1P220CA0009.outlook.office365.com
- (2603:10b6:a03:59d::7) with Microsoft SMTP Server (version=TLS1_2,
+ (2603:10b6:a03:59d:cafe::85) by BY1P220CA0012.outlook.office365.com
+ (2603:10b6:a03:59d::8) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14 via Frontend
- Transport; Mon, 28 Dec 2026 02:54:23 +0000
+ Transport; Mon, 28 Dec 2026 02:54:27 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com;
  dkim=none (message not signed)
@@ -48,18 +49,19 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
 Received: from satlexmb10.amd.com (165.204.84.17) by
  MW3PEPF00001655.mail.protection.outlook.com (10.167.249.199) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.804.0 via Frontend Transport; Mon, 28 Dec 2026 02:54:23 +0000
+ 15.21.804.0 via Frontend Transport; Mon, 28 Dec 2026 02:54:27 +0000
 Received: from amd-03.amd.com (10.180.168.240) by satlexmb10.amd.com
  (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Sun, 27 Dec
- 2026 20:54:20 -0600
+ 2026 20:54:25 -0600
 From: YiPeng Chai <YiPeng.Chai@amd.com>
 To: <amd-gfx@lists.freedesktop.org>
 CC: <Hawking.Zhang@amd.com>, <Tao.Zhou1@amd.com>, <Candice.Li@amd.com>,
  <Stanley.Yang@amd.com>, Xiang Liu <xiang.liu@amd.com>
-Subject: [PATCH 30/38] drm/amd/ras: keep RAS EEPROM driver managed by default
-Date: Mon, 28 Dec 2026 10:51:28 +0800
-Message-ID: <20261228025136.2488454-30-YiPeng.Chai@amd.com>
+Subject: [PATCH 32/38] drm/amd/ras: report RMA when PMFW flags the device as
+ RMA
+Date: Mon, 28 Dec 2026 10:51:30 +0800
+Message-ID: <20261228025136.2488454-32-YiPeng.Chai@amd.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261228025136.2488454-1-YiPeng.Chai@amd.com>
 References: <20261228025136.2488454-1-YiPeng.Chai@amd.com>
@@ -71,29 +73,29 @@ X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb10.amd.com
  (10.181.42.219)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MW3PEPF00001655:EE_|DS7PR12MB9551:EE_
-X-MS-Office365-Filtering-Correlation-Id: d01ca5b8-0144-4f96-7d33-08df648de0eb
+X-MS-TrafficTypeDiagnostic: MW3PEPF00001655:EE_|MW6PR12MB8708:EE_
+X-MS-Office365-Filtering-Correlation-Id: 607f61f2-a544-4d94-8fbd-08df648de339
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|36860700016|23010399003|1800799024|376014|82310400026|261223233116899003|18002099003|22082099003|10067099003|261021123027099003|261021121427099003|261102123227099003|261009223027099003|11063799006|56012099006|3023799007;
-X-Microsoft-Antispam-Message-Info: PyWj4gySRZcvBu6rIycB5/6q00F1j2Qu3dBGLDF9/wp6LSmJi3uBaLP3aq6lD4YklRyIJigzqN3E436Xj0tXhpY5ID9TPi4WZ8GDbTfbU/5p9p1uNOpCaK9yCBEQ9YW33nbeJISrQ2f4a0FaxtxvEs2RNABHbTgbzarkFeDzW3GIbnGRoLm/i/DXsMwUOkSTxdDBp2kmZ47vU5WW3/avEwsfF8PYA3oO6OgZTT5hDyj+xqON26E8lLBuFgEPBXe2WzW0Icc+uGJDRQJerSoFBKCRsQPan/HOccmJPEQG5skxQyVdGKc5mKNqE0ey/i/2FjeutTSqLFcIUDI2nQ2Uoz9BswQC4y7qo+rc1j6EcjuXYKtTuqK0jlntXSumV8B/JMr/SzExqLoSfXt8gK4QIN8Wtq796r35EA3vs7u+N6BbEshuf+TAdqDe6guyiusntdHKpG70b2RQvI2uuMNdC9Tao/rZ9nfhv1+4BbiGvbt9dItVs+Rr0eHyvjYLehwUQNN5iBVwdmRaaWSEdgN3qqW2QDoFix+6/Nem283PldnIT5hTjpAoeqb+WgVyl5OBeLt2SDjBtfX5E2k+UhUrM2ehL5onorAPtILALBDtdyZaKhhrJQpEd69ACgX/9SHADFRiIxvGtDn8gTIvfAgY9UlezOngs9CTOTHdl0WjXqg/ba8KYEeZUD5Q4uNB71QZTQeRCtIiVobpOu7+PBxN4Q==
+ ARA:13230040|23010399003|1800799024|36860700016|376014|82310400026|261223233116899003|22082099003|18002099003|10067099003|261021123027099003|261021121427099003|261102123227099003|261009223027099003|260925021911599003|6133799003|11063799006|260925021311599003|56012099006|260925022911599003;
+X-Microsoft-Antispam-Message-Info: fNcRgTA5Vm8reVKba5EVw1bIm+dmAc1Zhn2ZfHvcjBD6xI87ngWbrjO4nmyItJEkONBzi/O+dsiCxGM6KVVfOA7ddg2ldZdC8g8gBTPqDPFMJ3PgCBTYnuhW/bgFJgRN+7mkJOl+bwSmFvBWHwzgwrxClqFl7buPMV1aKEKwVAVG26vTKu51DeNISTrI/RsRYuSKW3cZegT1QGFLkc37Lvvo1DxMG9E8DVkf6GaQfEawiTX1BFmsOcYnGns2/mL8TJby1LYDT1ix61F+0FLLTpLrkmP5vTN3cRNwkw61T75aY5NG8/+B1wHGrVq38DQBiYKy+C2dQHKrtk3pYJ0JICtbygPdqg9gi5okfhYuyO2gIMU52vNzAIeOCh1scOE+yY9qdPHfUijUC/ZGeKzrS+JK7PzYlEVHNf/vgiiE/pRePbI4iyZTDNOhavyERkc6CuSGhhLP9oHu/JCe4ubPMARJmEfg5dCFiICzz6N6CSKanap2mmvjGyG+trlB8YIWHL/saHbYGoCfEYOnJCcAj/XNWbv/g5II4QAQUN70npdw0W1fHB0ukLE6+lfreDBahtzIx+B49HOE7C1J2If+SNb6BsPFEC+vmzPZMgHN1XqBqDGj8rl8to20SoOVazTUm/ZuUwFDdgOqL5NSDwsc17tDwAmFTnOCeaP4ay9Ctc4soqF1bVb/5BkNgGq67ElEVb5J1zKlJ6g14F0rt97k4Q==
 X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:satlexmb10.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(36860700016)(23010399003)(1800799024)(376014)(82310400026)(261223233116899003)(18002099003)(22082099003)(10067099003)(261021123027099003)(261021121427099003)(261102123227099003)(261009223027099003)(11063799006)(56012099006)(3023799007);
+ SFS:(13230040)(23010399003)(1800799024)(36860700016)(376014)(82310400026)(261223233116899003)(22082099003)(18002099003)(10067099003)(261021123027099003)(261021121427099003)(261102123227099003)(261009223027099003)(260925021911599003)(6133799003)(11063799006)(260925021311599003)(56012099006)(260925022911599003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: C8F6t0sDdPCb0aLqxRTOMhR9tEcO5XQIt3FeR/AM8JeSXK0TehQyNq43i4idlx17hY03tYt8TnqDnO/kxRhHr03rHgbW7JsZiZB+TjSxOwLHQ00JbjMCSRxxywsz6JtCalu0u8smvumLARMpHudKJnOuWgaEeFBPNlYtrt5CbVE80pH2NDjr/6JehOKeXXmDiYbz2bNojDaknjDJWEODXfYrRSeD1rknDQTzvEpRPKjL1gtnPlBZ2Hxf716bj8hfiguAjImxLSDTz6I7AL3Xf08Lw0zpym/EgXlIysavzuQm/7bVoN+mo7lGrohAqo42sg0STsvrOQG6HWVDlYCxy6qfRdHZrVDFz+Ev40gzkqSL2rrJBNTWNAmGm8unHPDZlOJXPtf9MS3PEb9NRp97f0hTK/un8Kysthk8PtgklYA9V9A5L+u5b3ICLXfsePRA
+X-MS-Exchange-AntiSpam-MessageData-0: GFWWs23kxjv0wkiLllaDqj6ORLdt7XwZjcrLheCocbttIv1zNTf3pBTTlZCh+1Vdwm1hSyiU9D336XD2Cxe5otiYfuBkBH2tU2AJ6wQmdCDinbKMoM6G8ilh+scyzc7TT4jB0UYSMS5ds/f390jHAV5BK9GVy2ukSg2xeAtF1Ub29p729O56Vosw6ZMnvmXxQLhJ0hedvMmjzM4hWEDeueZYROzgzoz2Et/lJ43f8c4Tg/lvzd3wQPuEg6QLGc11KkafIl+NXfCCXzeaxAbq9diMW+RY3lPPMjV//ahpjnjkEbPs++aHTDCIkHW9YSkLO+QPw3KoNA2zJSaoD9Hxft1ryfkFUcfcu9HwV2+6iwe/+mIQA7edMYMiy46qJkN9F8QrVOqBt7IczbHn4Apso6CmrB9BXFrXejFKY5pHJq40uocGY7DuS7FUmZ6dW0jp
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 02:54:23.5210 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: d01ca5b8-0144-4f96-7d33-08df648de0eb
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 02:54:27.3889 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 607f61f2-a544-4d94-8fbd-08df648de339
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
  Helo=[satlexmb10.amd.com]
 X-MS-Exchange-CrossTenant-AuthSource: MW3PEPF00001655.namprd21.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR12MB9551
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW6PR12MB8708
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -113,101 +115,47 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Xiang Liu <xiang.liu@amd.com>
 
-Querying the PMFW-managed EEPROM before PMFW is ready can leave PMFW
-unresponsive. Use the driver-managed EEPROM by default and switch to
-the PMFW-managed one only when amdgpu_debug_mask 0x4000 is set.
+When PMFW reports RMA while no new bad page was added in this pass, the
+device is marked RMA and reset without emitting the RMA event, so no RMA
+CPER is generated.
 
-The debug bit no longer forces a mode2 reset.
+Emit the RMA event from the RMA handling in the RAS process thread,
+which runs once for every way the device becomes RMA. Bad page updates
+only emit it while the device is over the threshold but not RMA.
 
 Signed-off-by: Xiang Liu <xiang.liu@amd.com>
 Reviewed-by: Hawking Zhang <Hawking.Zhang@amd.com>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu.h              | 2 +-
- drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c          | 8 ++++----
- drivers/gpu/drm/amd/amdgpu/amdgpu_ras.c          | 3 ---
- drivers/gpu/drm/amd/ras/core/ras_eeprom_mgr.c    | 2 +-
- drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_mgr.c | 2 +-
- 5 files changed, 7 insertions(+), 10 deletions(-)
+ drivers/gpu/drm/amd/ras/core/ras_process.c | 2 ++
+ drivers/gpu/drm/amd/ras/core/ras_umc.c     | 2 +-
+ 2 files changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu.h b/drivers/gpu/drm/amd/amdgpu/amdgpu.h
-index 4ab2231eeea4..8c8d2fa1239d 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu.h
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu.h
-@@ -977,7 +977,7 @@ struct amdgpu_device {
- 	bool                            debug_hibernation_thaw_resume_gpu;
- 	bool                            debug_disable_ip_block_soft_reset;
- 	bool                            debug_disable_userptr_size_limit;
--	bool                            debug_ras_disable_eeprom;
-+	bool                            debug_ras_pmfw_eeprom;
- 	bool                            debug_ras_partition_reset;
+diff --git a/drivers/gpu/drm/amd/ras/core/ras_process.c b/drivers/gpu/drm/amd/ras/core/ras_process.c
+index 8044588826b9..ad9fa1649058 100644
+--- a/drivers/gpu/drm/amd/ras/core/ras_process.c
++++ b/drivers/gpu/drm/amd/ras/core/ras_process.c
+@@ -196,6 +196,8 @@ int ras_process_handle_ras_event(struct ras_core_context *ras_core)
+ 			.flags = RAS_GPU_RESET_RMA_RESET,
+ 		};
  
- 	/* Protection for the following isolation structure */
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
-index 97c1c9ba92d9..d9a5c8ffda12 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
-@@ -153,7 +153,7 @@ enum AMDGPU_DEBUG_MASK {
- 	AMDGPU_DEBUG_DISABLE_IP_BLOCK_SOFT_RESET = BIT(12),
- 	AMDGPU_DEBUG_SDMA_RB_CMD = BIT(13),
- 	AMDGPU_DEBUG_DISABLE_USERPTR_SIZE_LIMIT = BIT(14),
--	AMDGPU_DEBUG_RAS_DISABLE_EEPROM = BIT(15),
-+	AMDGPU_DEBUG_RAS_PMFW_EEPROM = BIT(15),
- 	AMDGPU_DEBUG_RAS_PARTITION_RESET = BIT(16),
- };
++		ras_core_event_notify(ras_core, RAS_EVENT_ID__DEVICE_RMA, NULL);
++
+ 		/* Other RMA checks only look at is_rma, keep them consistent. */
+ 		ras_core->is_rma = true;
  
-@@ -2341,9 +2341,9 @@ static void amdgpu_init_debug_options(struct amdgpu_device *adev)
- 		adev->debug_disable_userptr_size_limit = true;
+diff --git a/drivers/gpu/drm/amd/ras/core/ras_umc.c b/drivers/gpu/drm/amd/ras/core/ras_umc.c
+index c79c981a001f..568995fdab1e 100644
+--- a/drivers/gpu/drm/amd/ras/core/ras_umc.c
++++ b/drivers/gpu/drm/amd/ras/core/ras_umc.c
+@@ -705,7 +705,7 @@ void ras_umc_report_badpage_info(struct ras_core_context *ras_core)
+ 			&ras_umc->last_channel_bitmap);
  	}
  
--	if (amdgpu_debug_mask & AMDGPU_DEBUG_RAS_DISABLE_EEPROM) {
--		pr_info("debug: RAS EEPROM disabled\n");
--		adev->debug_ras_disable_eeprom = true;
-+	if (amdgpu_debug_mask & AMDGPU_DEBUG_RAS_PMFW_EEPROM) {
-+		pr_info("debug: RAS EEPROM managed by PMFW\n");
-+		adev->debug_ras_pmfw_eeprom = true;
- 	}
- 
- 	if (amdgpu_debug_mask & AMDGPU_DEBUG_RAS_PARTITION_RESET) {
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ras.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ras.c
-index 2e730850db54..b6c42af2ed3b 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ras.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ras.c
-@@ -2763,9 +2763,6 @@ static void amdgpu_ras_debug_override_reset_flags(struct amdgpu_device *adev,
- 		break;
- 	}
- 
--	if (adev->debug_ras_disable_eeprom)
--		reset_flags->flags = AMDGPU_RAS_GPU_RESET_MODE2_RESET;
--
- 	if (adev->debug_ras_partition_reset)
- 		reset_flags->flags = AMDGPU_RAS_GPU_RESET_MODE3_RESET;
+-	if (ras_core->is_rma || ras_core->bad_page_over_threshold)
++	if (ras_core->bad_page_over_threshold && !ras_core->is_rma)
+ 		ras_core_event_notify(ras_core, RAS_EVENT_ID__DEVICE_RMA, NULL);
  }
-diff --git a/drivers/gpu/drm/amd/ras/core/ras_eeprom_mgr.c b/drivers/gpu/drm/amd/ras/core/ras_eeprom_mgr.c
-index 67f1e61fe2c6..22b0aa5442ab 100644
---- a/drivers/gpu/drm/amd/ras/core/ras_eeprom_mgr.c
-+++ b/drivers/gpu/drm/amd/ras/core/ras_eeprom_mgr.c
-@@ -50,7 +50,7 @@ static const struct ras_eeprom_ops *ras_eeprom_mgr_get_ip_func(
- 			return &ras_fw_eeprom_ops;
- 		}
- 		mgr->eeprom_early_init_service_supported = false;
--		break;
-+		return &ras_drv_eeprom_ops;
- 	default:
- 		RAS_DEV_ERR(ras_core->dev,
- 			"EEPROM(MP1) ip version(0x%x) is not supported!\n", ip_version);
-diff --git a/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_mgr.c b/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_mgr.c
-index bd206cb09c0a..044fe17cb783 100644
---- a/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_mgr.c
-+++ b/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_mgr.c
-@@ -138,7 +138,7 @@ static int amdgpu_ras_mgr_init_eeprom_config(struct amdgpu_device *adev,
  
- 	switch (config->mp1_ip_version) {
- 	case IP_VERSION(15, 0, 8):
--		eeprom_cfg->fw_record_enabled = !adev->debug_ras_disable_eeprom;
-+		eeprom_cfg->fw_record_enabled = adev->debug_ras_pmfw_eeprom;
- 		break;
- 	default:
- 		eeprom_cfg->fw_record_enabled = false;
 -- 
 2.43.0
 
