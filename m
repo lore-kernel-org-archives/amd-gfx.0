@@ -2,45 +2,46 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0454C606A31F
-	for <amd-gfx@archiver.kernel.org>; Mon, 28 Dec 2026 17:29:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30273606A690
+	for <amd-gfx@archiver.kernel.org>; Mon, 28 Dec 2026 17:30:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pk2oqwcu
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vx/VJgFs
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 920F810F057;
-	Mon, 28 Dec 2026 17:29:22 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id BB38D10F078;
+	Mon, 28 Dec 2026 17:30:24 +0000 (UTC)
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 1B35C10F043;
- Mon, 28 Dec 2026 17:29:16 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id BBB1310F078;
+ Mon, 28 Dec 2026 17:30:17 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id D28954428B;
- Mon, 28 Dec 2026 17:29:15 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86C891F000D9;
- Mon, 28 Dec 2026 17:29:15 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 772AC4363B;
+ Mon, 28 Dec 2026 17:30:17 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 228971F000D9;
+ Mon, 28 Dec 2026 17:30:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798478955;
- bh=fdLK66BBgj847jjlS9tx0s3pWhLrzaRv1A1ELsqSeZI=;
+ s=k20260515; t=1798479017;
+ bh=Q/AduhG5xLeayWfH8zN+5VNjVk265HRUkfofNCj8Ycw=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=Pk2oqwcuBGVCWaq+KzG+YPY9pdYQxn0G7SGpFc3yQ13ngmX8RF0cU2htXUeDja4oS
- EHpQhtx21dvLZZ4iv6+HOCanw8zB99dVB8N9UumJ0wKLNIsYvJdSRKy/OH4xAZ23GE
- Pf6UpsMVmtkO3DARjHVeojQI14yxrXsR5t+agpulP8ildIAtxwHcrFrwIvnAXIPy2H
- GcZ0Xd9GyBfP+HiN0iGJpKDsRCVtzr5icPw7SEHVppyh+8TThzHTUWOCut6aI4OxU6
- odYLxzx3ZGDgciIA6/qMPhAcLL0pvxKlhdlm+Mk9IttHkFE78nwfZFn7RT85p2tZKn
- KiZm44+qkml3A==
-Message-ID: <sashiko-outbox-290668@kernel.org>
+ b=Vx/VJgFsjGZ9JVVWNQgDeYmZvIqEvbAg+V8jUd4vKhxz3Um0C+ArfmUeHVdqgtETT
+ uIahAwgowaTcYQ2Wrcj7zrYZ9Askk5YULagr/Q/SBa/5ktyHmEBtwcZ4gCu7FR+Nwx
+ DjiX5qhXf24rfFhDnC0xWdF6X+kYkmF9YPER9EK2RqUgsTfdH2yuuGb3oMb6Uvi3JR
+ Ll4awHhygFcSXYbL1B+/kSAbUqQz0b5TuVru6ZzMImvxiE9rI4PxwX4QXB1U4F6Gb/
+ 7ZFjdSBbEmRZ/EWg7QwONZpeNn19jzBKbKPfRv5mNF2HFyORMpLZM1mAOC5sS65G8a
+ 4+p7ZhjL0dVkg==
+Message-ID: <sashiko-outbox-290670@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v13 08/13] drm/panel: add connector luminance forwarding
-To: =?utf-8?b?TWFyaW8gTGltb25jaWVsbG8gKEFNRCk=?= <superm1@kernel.org>
+Subject: Re: [PATCH v13 02/13] drm: add backlight class compatibility for
+ connector LUMINANCE
+To: "Mario Limonciello" <superm1@kernel.org>
 Cc: dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
  intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org
-In-Reply-To: <20261228-superm1-backlight-property-v13-8-ad85c77ae277@kernel.org>
+In-Reply-To: <20261228-superm1-backlight-property-v13-2-ad85c77ae277@kernel.org>
 References: <20261228-superm1-backlight-property-v13-0-ad85c77ae277@kernel.org>
- <20261228-superm1-backlight-property-v13-8-ad85c77ae277@kernel.org>
+ <20261228-superm1-backlight-property-v13-2-ad85c77ae277@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 17:29:15 +0000
+Date: Mon, 28 Dec 2026 17:30:16 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -59,223 +60,354 @@ X-Spam-Status: No, score=-11.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 7 potential
+Thank you for your contribution! Sashiko AI review found 9 potential
 issues to consider:
-- [High] drm/panel: unsynchronized sysfs backlight and DRM LUMINANCE
-  state
-- [Medium] drm/panel: missing backlight event notification in
-  drm_panel_set_luminance()
-- [Medium] drm/panel: UAF of panel->backlight in
-  drm_panel_set_luminance() on unbind
-- [Medium] drm/panel: race between drm_panel_set_luminance() and panel
-  enable/disable
-- [Low] drm/panel: drm_panel_set_luminance() uses internal backlight
-  ops_lock
-- [Low] drm/panel: unlocked backlight reads in
-  drm_panel_attach_luminance_property()
-- [Low] drm/panel: negative backlight values wrap in luminance helpers
+- [Medium] drm: direct bd->ops_lock use and TOCTOU in
+  luminance_bl_notify_work()
+- [Medium] drm: unhandled bl_power and fbdev blanking in
+  luminance_bl_update_status()
+- [Medium] drm: stale pending_val reverts atomic luminance in
+  backlight_register()
+- [Medium] drm: notify_work and bl_work error path race with sysfs
+  brightness writes
+- [Medium] drm: blocking atomic commit under modeset locks in
+  luminance_bl_work()
+- [Medium] drm: unconditional notify_work causes extra wakeups and
+  uevents
+- [Medium] drm: luminance backlight work runs on non-freezable wq across
+  suspend/resume
+- [Low] drm: mix of goto unwinding and guard helpers in
+  luminance_bl_work()
+- [Low] drm/tests: missing KUnit cleanup on assert failures in luminance
+  backlight test
 --
 
-commit 8f68d2177a27139217552e30ef79240ee1fadbea
-Author: Mario Limonciello <mario.limonciello@amd.com>
+commit 58b7692a5c9a8c25e94a0dd10f6410787cdb11dd
+Author: Mario Limonciello <superm1@kernel.org>
 
-drm/panel: add connector luminance forwarding
+drm: add backlight class compatibility for connector LUMINANCE
 
-This commit adds drm_panel_attach_luminance_property() and
-drm_panel_set_luminance() to expose a panel's backlight through the DRM
-connector LUMINANCE property and hooks them into panel bridges that
-create their own connector.
+This commit adds a generic /sys/class/backlight compatibility layer backed =
+by
+the DRM connector LUMINANCE property, along with KUnit tests for registrati=
+on,
+sync, suppression, and unregistration.
 
-> diff --git a/drivers/gpu/drm/drm_panel.c b/drivers/gpu/drm/drm_panel.c
-> index 26d9378563f5c..2f0079e9080e5 100644
-> --- a/drivers/gpu/drm/drm_panel.c
-> +++ b/drivers/gpu/drm/drm_panel.c
-
-[ ... ]
-
-> @@ -776,6 +804,82 @@ void drm_panel_disable(struct drm_panel *panel)
->  }
->  EXPORT_SYMBOL(drm_panel_disable);
-> =20
-> +/**
-> + * drm_panel_attach_luminance_property - expose a panel backlight throug=
-h DRM
-> + * @panel: panel whose backlight is controlled
-> + * @connector: connector on which to expose the property
-> + *
-> + * The backlight class device remains the internal hardware backend. Whe=
-n the
-> + * luminance UAPI is enabled, userspace controls that backend through th=
-e DRM
-> + * connector property instead.
-> + *
-> + * Return: 0 on success or a negative error code
-> + */
-> +int drm_panel_attach_luminance_property(struct drm_panel *panel,
-> +					struct drm_connector *connector)
-> +{
+> diff --git a/drivers/gpu/drm/drm_luminance_backlight.c b/drivers/gpu/drm/=
+drm_luminance_backlight.c
+> new file mode 100644
+> index 0000000000000..410aad6f61365
+> --- /dev/null
+> +++ b/drivers/gpu/drm/drm_luminance_backlight.c
 
 [ ... ]
 
-> +	/* The backlight core doesn't clamp a driver seeded brightness */
-> +	ret =3D drm_connector_attach_luminance_property(connector, 0,
-> +					backlight->props.max_brightness,
-> +					min(backlight->props.brightness,
-> +					    backlight->props.max_brightness));
+> +retry:
+> +	conn_state =3D drm_atomic_get_connector_state(state, connector);
+> +	if (IS_ERR(conn_state)) {
+> +		ret =3D PTR_ERR(conn_state);
+> +		goto out;
+> +	}
+> +
+> +	scoped_guard(spinlock, &bl->lock) {
+> +		target =3D bl->pending_val;
+> +		have_target =3D true;
+> +	}
 
 [Severity: Low]
-Can this read of backlight->props.brightness race with concurrent
-updates to the backlight device?
+This isn't a bug, but drm_connector_luminance_bl_work() mixes goto-based
+unwinding (out, out_exit, retry) with scoped_guard() here and guard() in the
+error path below.  Using plain spin_lock()/spin_unlock() would follow the
+cleanup.h convention of not mixing goto and scope-based guards in a new
+function.
 
-By the time panel_bridge_attach() runs, panel->backlight is already
-registered with the backlight class, so backlight_device_set_brightness()
-and backlight_device_unregister() can mutate props.brightness or clear
-ops under backlight->ops_lock.  Unlike drm_panel_set_luminance(), this
-function reads brightness unlocked and never checks backlight->ops,
-which can expose a non-functional LUMINANCE property if the backlight
-driver already unbound.
-
-[Severity: Low]
-Can a negative backlight->props.brightness or max_brightness wrap to a
-large unsigned int here?
-
-struct backlight_properties stores both fields as signed int, and
-backlight_device_register() copies them without rejecting negative
-values (for example, aw99706_dt_parse() reads u32 Device Tree properties
-straight into them).  A negative brightness wraps above max_brightness
-and makes drm_connector_attach_luminance_property() warn and fail
-panel_bridge_attach() with -EINVAL.
-
-If max_brightness itself is negative, the unsigned comparison in
-drm_panel_set_luminance() also promotes it above INT_MAX, letting
-out-of-range luminance values be written back as negative ints.
-Rejecting max_brightness < 0 and using clamp(brightness, 0,
-max_brightness) would avoid both cases.
-
-> +	if (!ret)
-> +		connector->luminance_backlight.suppress =3D true;
-
-[Severity: High]
-Does suppressing the compat backlight device while leaving the hardware
-/sys/class/backlight device writable desynchronize DRM LUMINANCE from
-sysfs?
-
-drm_panel_attach_luminance_property() seeds LUMINANCE once and sets
-luminance_backlight.suppress =3D true, so writes to
-/sys/class/backlight/<name>/brightness update backlight->props.brightness
-directly without updating connector->state->luminance.  On the next DPMS
-cycle, suspend/resume, or modeset, panel_bridge_atomic_enable() and
-drm_atomic_helper_commit_luminance_enables() reapply the stale
-conn_state->luminance and silently overwrite the sysfs brightness.
-
-In the other direction, DRM keeps reporting the stale cached value, and
-an atomic commit requesting that same value is skipped by
-drm_atomic_helper_commit_luminance_enables() because old and new
-conn_state->luminance match.  The kernel-doc comment on
-drm_panel_attach_luminance_property() also states that userspace
-controls the backend through the DRM property instead, which contradicts
-the live /sys/class/backlight interface.
-
-[ ... ]
-
-> +void drm_panel_set_luminance(struct drm_panel *panel, unsigned int lumin=
-ance)
-> +{
-> +	struct backlight_device *backlight;
 > +
-> +	if (!panel || !panel->backlight)
-> +		return;
+> +	if (conn_state->luminance =3D=3D target) {
+> +		ret =3D 0;
+> +		goto out;
+> +	}
 > +
-> +	backlight =3D panel->backlight;
-> +	guard(mutex)(&backlight->ops_lock);
+> +	conn_state->luminance =3D target;
+> +	ret =3D drm_atomic_commit(state);
+> +out:
+> +	if (ret =3D=3D -EDEADLK) {
+> +		drm_atomic_commit_clear(state);
+> +		drm_modeset_backoff(&ctx);
+> +		goto retry;
+> +	}
+> +
+> +	drm_atomic_commit_put(state);
+> +	drm_modeset_drop_locks(&ctx);
+> +	drm_modeset_acquire_fini(&ctx);
 
 [Severity: Medium]
-Can panel->backlight become a dangling pointer here if panel->dev
-unbinds while the DRM device still holds a reference to panel->bridge?
+Will calling blocking drm_atomic_commit() while holding connection_mutex and
+crtc->mutex stall concurrent compositor page flips during brightness change=
+s?
 
-drm_panel_remove() moves panel->bridge to the lingering list without
-unregistering panel->connector or clearing panel->backlight, while
-devm-managed backlights (such as drm_panel_dp_aux_backlight()) drop
-their device reference during panel->dev devres release:
+drm_atomic_get_connector_state() locks connection_mutex and, when the
+connector is bound to a CRTC, locks crtc->mutex and adds that CRTC to the
+commit.  Because drm_atomic_commit() runs synchronously, commit_tail() waits
+on prior flip dependencies, hardware luminance I/O, and the next vblank
+before drm_modeset_drop_locks() runs, blocking compositor flips and dropping
+frames during slider drags or fades.
 
-CPU0                              CPU1
-panel->dev unbind
-  drm_panel_remove()
-    drm_bridge_remove()
-  devm_backlight_device_release()
-    backlight_device_unregister()
-      kfree(bd)
-                                  drm_panel_set_luminance()
-                                    guard(mutex)(&backlight->ops_lock)
-                                      <-- use-after-free
+Using drm_atomic_nonblocking_commit() would drop the modeset locks right
+after state swap.  Also, scheduling this blocking commit via schedule_work()
+places long-running work on system_percpu_wq instead of system_long_wq or
+system_dfl_long_wq.
 
-The !backlight->ops check only handles a separate backlight driver
-unbinding while panel->dev still holds a devm_of_find_backlight()
-reference, not panel->dev unbinding itself.
-
-[Severity: Low]
-Should drm_panel_set_luminance() be acquiring backlight->ops_lock and
-inspecting backlight->ops directly?
-
-include/linux/backlight.h documents ops_lock as an internal backlight
-core lock that callers outside the backlight core shall not use.
-Open-coding the body of backlight_device_set_brightness() here
-duplicates max_brightness validation and couples drm_panel to internal
-backlight locking; a helper in drivers/video/backlight/backlight.c could
-encapsulate the locking and deferred-update behavior instead.
-
-> +	if (!backlight->ops || luminance > backlight->props.max_brightness ||
-> +	    backlight->props.brightness =3D=3D luminance)
-> +		return;
+> +out_exit:
+> +	drm_dev_exit(idx);
 > +
-> +	backlight->props.brightness =3D luminance;
-> +	if (panel->enabled)
-> +		backlight_update_status(backlight);
+> +	if (ret) {
+> +		drm_dbg_kms(drm, "[CONNECTOR:%d:%s] failed to commit luminance: %d\n",
+> +			    connector->base.id, connector->name, ret);
+> +		guard(spinlock)(&bl->lock);
+> +		if (have_target && bl->pending_val =3D=3D target)
+> +			bl->pending_val =3D READ_ONCE(bl->current_val);
+> +		if (bl->dev)
+> +			schedule_work(&bl->notify_work);
+> +	}
 > +}
 
 [Severity: Medium]
-Can drm_panel_set_luminance() race with drm_panel_disable() or
-drm_panel_enable() on panel->enabled and backlight->props?
+Can notify_work clobber a newer sysfs brightness write back to a stale valu=
+e?
 
-drm_panel_set_luminance() holds only backlight->ops_lock, while
-drm_panel_disable() and drm_panel_enable() hold only
-panel->follower_lock.  Callers outside DRM modeset locks, such as
-panel_edp_remove() -> panel_edp_shutdown() or the st7703 debugfs
-allpixelson_set(), can run concurrently with an atomic luminance commit:
+Neither this error path nor drm_connector_luminance_bl_notify_work() checks
+whether bl->pending_val holds a newer uncommitted request:
 
 CPU0                              CPU1
-drm_panel_disable()
-  mutex_lock(&panel->follower_lock)
-  backlight_disable(backlight)
-  panel->funcs->disable(panel)
-                                  drm_panel_set_luminance()
-                                    guard(mutex)(&backlight->ops_lock)
-                                    backlight->props.brightness =3D lum
-                                    if (panel->enabled)  /* still true */
-                                      backlight_update_status(backlight)
-                                        <-- hardware access mid-disable
-  panel->enabled =3D false
-  mutex_unlock(&panel->follower_lock)
+brightness_store(80)
+  bd->props.brightness =3D 80
+  bl->pending_val =3D 80
+  schedule_work(&bl->work)
+                                  bl_work(50) fails
+                                    pending_val !=3D 50 (kept at 80)
+                                    schedule_work(&bl->notify_work)
+                                  notify_work()
+                                    backlight_force_update()
+                                      bd->props.brightness =3D 50  <-- stale
 
-Because panel->enabled stays true until after panel->funcs->disable(),
-backlight_update_status() can issue DP AUX or DSI transfers while the
-panel is tearing down.  Similarly, in panel_bridge_atomic_enable(),
-releasing backlight->ops_lock before drm_panel_enable() leaves a window
-where a concurrent sysfs brightness write overwrites props.brightness
-before backlight_enable() turns the panel on.
+The same overwrite happens on a successful commit of 50 if notify_work runs
+after CPU0 writes 80 but before the second bl_work commits 80.  If
+update_status() then runs before that second bl_work, it reads the clobbered
+bd->props.brightness and permanently loses the 80 request.
+
+> +
+> +static void drm_connector_luminance_bl_notify_work(struct work_struct *w=
+ork)
+> +{
+> +	struct drm_connector_luminance_backlight *bl =3D
+> +		container_of(work, struct drm_connector_luminance_backlight, notify_wo=
+rk);
+> +	struct backlight_device *bd;
+> +	unsigned int brightness;
+> +
+> +	scoped_guard(spinlock, &bl->lock)
+> +		bd =3D bl->dev;
+> +	if (!bd)
+> +		return;
+> +
+> +	/*
+> +	 * bd stays registered until drm_connector_luminance_backlight_unregist=
+er()
+> +	 * completes cancel_work_sync(&bl->notify_work).
+> +	 */
+> +	scoped_guard(mutex, &bd->ops_lock) {
+> +		brightness =3D drm_connector_luminance_bl_get_brightness(bd);
+> +		if (bd->props.brightness =3D=3D brightness)
+> +			return;
+> +	}
+> +
+> +	backlight_force_update(bd, BACKLIGHT_UPDATE_SYSFS);
+> +}
 
 [Severity: Medium]
-Should drm_panel_set_luminance() emit a backlight event notification
-when it updates the brightness?
+Should drm_connector_luminance_bl_notify_work() be locking bd->ops_lock
+directly?
 
-Because luminance_backlight.suppress =3D true leaves
-connector->luminance_backlight.dev NULL, the compat notifier in
-drm_connector_luminance_backlight_notify() is a no-op.  Updating
-backlight->props.brightness and calling backlight_update_status()
-directly skips backlight_generate_event(), so userspace polling
-/sys/class/backlight/<name>/actual_brightness or listening for
-KOBJ_CHANGE uevents is never notified of DRM LUMINANCE changes.
+include/linux/backlight.h documents ops_lock as an internal backlight core
+lock that drivers must not use.  Dropping ops_lock before calling
+backlight_force_update() also leaves a race where a concurrent
+backlight_device_set_brightness() updates bd->props.brightness in between,
+and backlight_force_update() then overwrites it with the stale value from
+get_brightness() and emits a spurious uevent.
+
+Passing BACKLIGHT_UPDATE_SYSFS also reports atomic KMS luminance changes as
+SOURCE=3Dsysfs in the uevent rather than a non-sysfs update.
+
+> +
+> +static int drm_connector_luminance_bl_update_status(struct backlight_dev=
+ice *bd)
+> +{
+> +	struct drm_connector *connector =3D bl_get_data(bd);
+> +	struct drm_connector_luminance_backlight *bl =3D
+> +		&connector->luminance_backlight;
+> +	unsigned int target;
+> +
+> +	target =3D bl->min + min_t(unsigned int, bd->props.brightness,
+> +				 bl->max - bl->min);
+> +
+> +	guard(spinlock)(&bl->lock);
+> +	if (target =3D=3D bl->pending_val && target =3D=3D READ_ONCE(bl->curren=
+t_val))
+> +		return 0;
+> +	bl->pending_val =3D target;
+> +	if (bl->dev)
+> +		schedule_work(&bl->work);
+> +
+> +	return 0;
+> +}
+
+[Severity: Medium]
+Can bl->work run while the DRM device is suspended or resuming?
+
+schedule_work() queues bl->work on the non-freezable system_percpu_wq, and
+neither backlight_suspend() nor drm_atomic_helper_suspend() flushes it.
+drm_dev_enter() inside bl->work only checks drm->unplugged, so a queued
+brightness write can commit across suspend/resume:
+
+CPU0                              CPU1
+drm_atomic_helper_resume()
+  drm_mode_config_reset()
+    atomic_destroy_state(conn)
+    connector->state =3D NULL
+                                  bl_work()
+                                    drm_atomic_get_connector_state()
+                                      atomic_duplicate_state()
+                                        <-- use-after-free / NULL deref
+
+Running bl->work while suspended can also touch powered-off hardware or
+trigger runtime PM warnings in drivers whose atomic_commit_tail() acquires
+runtime PM unconditionally (such as tidss or nouveau).  Queueing bl->work on
+system_freezable_wq (or flushing it before suspend) would prevent commits
+during suspend/resume.
+
+> +
+> +static const struct backlight_ops drm_connector_luminance_bl_ops =3D {
+> +	.update_status =3D drm_connector_luminance_bl_update_status,
+> +	.get_brightness =3D drm_connector_luminance_bl_get_brightness,
+> +};
+
+[Severity: Medium]
+Can bl_power writes or unrelated fbdev blanking notifications revert a newly
+committed atomic LUMINANCE value?
+
+Because drm_connector_luminance_bl_ops omits controls_device,
+backlight_notify_blank_all() calls update_status() on any fbdev blank or
+unblank, and bl_power_store() also calls update_status().  If either runs
+after an atomic commit updates bl->current_val but before notify_work updat=
+es
+bd->props.brightness, update_status() queues bl->work with the stale
+bd->props.brightness and reverts the compositor's LUMINANCE value.
+
+In addition, update_status() ignores bd->props.power and returns 0, so
+writing BACKLIGHT_POWER_OFF to sysfs bl_power succeeds and stores 4 in
+bd->props.power without affecting panel luminance.
+
+[ ... ]
+
+> +	guard(spinlock)(&bl->lock);
+> +	bl->dev =3D bd;
+> +	if (bl->pending_val !=3D READ_ONCE(bl->current_val))
+> +		schedule_work(&bl->work);
+> +	else if (READ_ONCE(bl->current_val) !=3D current_val)
+> +		schedule_work(&bl->notify_work);
+> +}
+
+[Severity: Medium]
+Will this revert any atomic LUMINANCE commit that ran before bl->dev was
+assigned?
+
+drm_connector_luminance_backlight_set_range() initializes both pending_val
+and current_val to the default value, while
+drm_connector_luminance_backlight_notify() only updates current_val.  If an
+atomic commit changes LUMINANCE before registration reaches this point,
+pending_val still holds the initial value, so pending_val !=3D current_val
+triggers bl->work and commits the old default back over the atomic update.
+
+For the same reason, the else-if notify_work branch is unreachable for pure
+atomic commits racing with backlight_device_register().  Tracking pending s=
+ysfs
+writes with a separate flag would distinguish them from atomic updates.
+
+[ ... ]
+
+> +void drm_connector_luminance_backlight_notify(struct drm_connector *conn=
+ector,
+> +					      unsigned int luminance)
+> +{
+> +	struct drm_connector_luminance_backlight *bl =3D
+> +		&connector->luminance_backlight;
+> +
+> +	WRITE_ONCE(bl->current_val, luminance);
+> +
+> +	guard(spinlock)(&bl->lock);
+> +	if (bl->dev)
+> +		schedule_work(&bl->notify_work);
+> +}
+> +EXPORT_SYMBOL(drm_connector_luminance_backlight_notify);
+
+[Severity: Medium]
+Does scheduling notify_work unconditionally here defeat the goal of avoiding
+duplicate uevents and add unnecessary wakeups?
+
+drm_atomic_helper_swap_state() calls this function even for commits started
+by bl->work.  Because luminance is not compared against bl->pending_val,
+every sysfs brightness write wakes a second kworker that takes bl->lock and
+bd->ops_lock only to exit early.
+
+When a second sysfs write B arrives while commit A is still waiting on
+vblank, notify_work sees bd->props.brightness (B) !=3D current_val (A), cal=
+ls
+backlight_force_update() to revert to A with a spurious uevent, and then
+calls backlight_force_update() again after commit B, producing 3 uevents per
+overlapping write.
+
+> diff --git a/drivers/gpu/drm/tests/drm_connector_test.c b/drivers/gpu/drm=
+/tests/drm_connector_test.c
+> index 21a37ad1dbd3d..f1f13f476a787 100644
+> --- a/drivers/gpu/drm/tests/drm_connector_test.c
+> +++ b/drivers/gpu/drm/tests/drm_connector_test.c
+
+[ ... ]
+
+> +	ret =3D drm_dev_register(&priv->drm, 0);
+> +	KUNIT_ASSERT_EQ(test, ret, 0);
+> +
+> +	bd =3D connector->luminance_backlight.dev;
+> +	KUNIT_ASSERT_NOT_NULL(test, bd);
+
+[ ... ]
+
+> +	state =3D drm_atomic_commit_alloc(&priv->drm);
+> +	KUNIT_ASSERT_NOT_NULL(test, state);
+> +	drm_modeset_acquire_init(&ctx, 0);
+> +	state->acquire_ctx =3D &ctx;
+> +
+> +	conn_state =3D drm_atomic_get_connector_state(state, connector);
+> +	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, conn_state);
+> +	conn_state->luminance =3D 35;
+> +
+> +	ret =3D drm_atomic_commit(state);
+> +	KUNIT_ASSERT_EQ(test, ret, 0);
+> +	drm_atomic_commit_put(state);
+> +	drm_modeset_drop_locks(&ctx);
+> +	drm_modeset_acquire_fini(&ctx);
+
+[Severity: Low]
+Will a KUNIT_ASSERT failure here skip drm_dev_unregister() and leave
+connection_mutex held?
+
+drm_dev_register() has no kunit_add_action_or_reset() cleanup, so an early
+abort tears down priv->drm while the DRM device and connector are still
+registered.  Likewise, if the assertions after
+drm_atomic_get_connector_state() or drm_atomic_commit() fail, the test exits
+without dropping connection_mutex, finalizing the stack-allocated ctx, or
+putting state.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228-superm1-ba=
-cklight-property-v13-0-ad85c77ae277@kernel.org?part=3D8
+cklight-property-v13-0-ad85c77ae277@kernel.org?part=3D2
