@@ -2,39 +2,39 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10C70606A31F
-	for <amd-gfx@archiver.kernel.org>; Mon, 28 Dec 2026 17:16:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFD79606A31F
+	for <amd-gfx@archiver.kernel.org>; Mon, 28 Dec 2026 17:17:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FWYPo4vh
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lgHuoP3e
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6E4D810F08E;
-	Mon, 28 Dec 2026 17:16:51 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 18C7110F0A0;
+	Mon, 28 Dec 2026 17:16:56 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 4756C10F037;
- Mon, 28 Dec 2026 17:16:25 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A777E10F065;
+ Mon, 28 Dec 2026 17:16:33 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id B676C61375;
- Mon, 28 Dec 2026 17:16:24 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E07FE1F000DD;
- Mon, 28 Dec 2026 17:16:22 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 82BF8613AA;
+ Mon, 28 Dec 2026 17:16:33 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6F8D1F00936;
+ Mon, 28 Dec 2026 17:16:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798478184;
- bh=eq+BXN8y8FHBTaQIBXcLFF96LKwVTIyvwKCEibKsjkA=;
+ s=k20260515; t=1798478193;
+ bh=GYO0ynbGmtOB6dYHQY2pXmi1QUuoycRsVETXjngnPHQ=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc;
- b=FWYPo4vhJWzNbacKqrnqOjOq3OzYX/oCKM0ya6UlGcDyKYGL/fSQ7zC3eAXFJEAy+
- Xz04+Uxg+3zW5EGOCWOpc9wuLTSwomdyuxIMbht0CKtHRc4WA7UerfU9rqWiB7gzFz
- lkO3s7ijKGbIk1DVNyernN2mPs/UnSCeNTsRon45wcuC5p43JjBcJWuD+hTSDNIwUX
- KogJeweHIddYugstcDn6Of1LBqrqReOS1B96WvUpj5Wp26NJDifBcVMN6vSNHUGZfK
- sExlJzCpDyA+/oI2TxDGa64d2/xc1dqRabsahup9lwhvQNmi+GcbJPd3Rxr3Cx6TuV
- YqXHTdKlx8PXA==
+ b=lgHuoP3ehn2cg4f64if1jbeKJ9ESZtr1FTdflxBv/iyTnSvAo9YuEURdC8qQBdZSP
+ kIjpRnibLalFjCTsLya2Frwa9dsIEcEDcS8QefLwECDOLFisoVsyGg9C2cQFPz3T2q
+ gXTUeWBIZdGDqnvb4Stx0dBbGyomrJa8hT32uooqyxLa+LFIfzsLpeSVHqLrNgvTz5
+ me6XaERfzq/iSigvBBvWoiJfyalrRy9jZXMG2+QuPEhberS54aBbuRAtpGl3986AS/
+ z9Jbri1CGs0fFE8YShhOI88v1z5GmETDUE73FOVoy8aKkVNU4fj1mS2ynnYen084Za
+ mYVw/TpoK2m7w==
 From: "Mario Limonciello (AMD)" <superm1@kernel.org>
-Date: Mon, 28 Dec 2026 11:16:03 -0600
-Subject: [PATCH v13 08/13] drm/panel: add connector luminance forwarding
+Date: Mon, 28 Dec 2026 11:16:08 -0600
+Subject: [PATCH v13 13/13] drm/solomon: add SSD130x connector luminance support
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-superm1-backlight-property-v13-8-ad85c77ae277@kernel.org>
+Message-Id: <20261228-superm1-backlight-property-v13-13-ad85c77ae277@kernel.org>
 References: <20261228-superm1-backlight-property-v13-0-ad85c77ae277@kernel.org>
 In-Reply-To: <20261228-superm1-backlight-property-v13-0-ad85c77ae277@kernel.org>
 To: Maxime Ripard <mripard@kernel.org>, 
@@ -72,205 +72,161 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Mario Limonciello <mario.limonciello@amd.com>
 
-Add helpers that expose a panel backlight through the connector
-LUMINANCE property and forward connector updates to the backlight
-backend.
+Expose SSD130x contrast through the connector LUMINANCE property when
+DRM_LUMINANCE is enabled. Program contrast directly and register the
+backlight class device only when DRM_LUMINANCE is disabled, so contrast
+has a single owner.
 
-Hook the helpers into panel bridges that create their own connector.
-Panels consumed directly, or by a panel bridge attached with
-DRM_BRIDGE_ATTACH_NO_CONNECTOR, remain unchanged. Turning the backlight
-on and off is left to drm_panel_enable() and drm_panel_disable(), which
-already honour self refresh.
-
-The panel backlight remains the hardware backend and keeps its
-/sys/class/backlight device, which is owned by the backlight driver.
-
-Acked-by: Javier Martinez Canillas <javierm@redhat.com>
+Reviewed-by: Javier Martinez Canillas <javierm@redhat.com>
 Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
 
 ---
 v13:
- * Suppress generic compat backlight registration since drm_panel already
-   exposes its hardware driver's backlight class device
+ * Rebase onto drm-misc-next device_info->init() and
+   device_info->set_contrast() callbacks (including SSD1322 support)
 v12:
- * Only store the brightness while the panel is disabled, leaving the
-   hardware update to backlight_enable() in drm_panel_enable(), and skip
-   the update when the brightness is unchanged (Sashiko)
- * Clamp the initial brightness to the maximum before attaching the
-   property
+ * Drop the enabled flag, the atomic helpers only call the luminance
+   callbacks while the display pipeline is active (Javier)
  * Add tag
 v11:
- * Don't remove drm_panel.h stubs (rebase artifact, Sashiko)
- * Use drm_connector_to_panel() rather than an invalid panel_bridge
-   container_of() (Sashiko)
- * Clean up the connector if attaching the property fails (Sashiko)
- * Drop .disable_luminance and program the committed level before
-   drm_panel_enable() (Sashiko)
- * Don't attach the property when the panel bridge is attached after the
-   device is registered, which would WARN
- * Update brightness under the backlight ops_lock
+ * Keep selecting BACKLIGHT_CLASS_DEVICE and drop the guards (Sashiko)
+ * Register the backlight device only without DRM_LUMINANCE (Sashiko)
+ * Initialise the controller with the committed luminance and don't
+   clobber the saved contrast on disable (Sashiko)
+ * Skip contrast writes while the controller is powered down (Sashiko)
+ * Unify contrast dispatch and backlight ops (Sashiko)
+ * Drop Reviewed-by due to the rework
 v10:
- * Split panel support out of the combined panel and bridge patch
- * Limit integration to panel bridges that own their connector
+ * Guard the backlight operations and registration with
+   BACKLIGHT_CLASS_DEVICE
+ * Fix Kconfig recursive issue
+ * Add the Reviewed-by tag
 ---
- drivers/gpu/drm/drm_panel.c | 104 ++++++++++++++++++++++++++++++++++++++++++++
- include/drm/drm_panel.h     |   4 ++
- 2 files changed, 108 insertions(+)
+ drivers/gpu/drm/solomon/ssd130x.c | 74 +++++++++++++++++++++++++++++++++------
+ 1 file changed, 64 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/gpu/drm/drm_panel.c b/drivers/gpu/drm/drm_panel.c
-index 26d9378563f5c..2f0079e9080e5 100644
---- a/drivers/gpu/drm/drm_panel.c
-+++ b/drivers/gpu/drm/drm_panel.c
-@@ -57,9 +57,18 @@ static int panel_bridge_connector_get_modes(struct drm_connector *connector)
- 	return drm_panel_get_modes(panel, connector);
- }
- 
-+static void
-+panel_bridge_connector_set_luminance(const struct drm_connector_state *conn_state)
-+{
-+	struct drm_panel *panel = drm_connector_to_panel(conn_state->connector);
-+
-+	drm_panel_set_luminance(panel, conn_state->luminance);
-+}
-+
- static const struct drm_connector_helper_funcs
- panel_bridge_connector_helper_funcs = {
- 	.get_modes = panel_bridge_connector_get_modes,
-+	.set_luminance = panel_bridge_connector_set_luminance,
+diff --git a/drivers/gpu/drm/solomon/ssd130x.c b/drivers/gpu/drm/solomon/ssd130x.c
+index 8043cf03ba9c6..472045e97b7b6 100644
+--- a/drivers/gpu/drm/solomon/ssd130x.c
++++ b/drivers/gpu/drm/solomon/ssd130x.c
+@@ -576,7 +576,7 @@ static int ssd132x_init(struct ssd130x_device *ssd130x)
+ 	unsigned int columns = DIV_ROUND_UP(ssd130x->width,
+ 					    ssd130x->device_info->segment_width);
+ 	const u8 cmds[] = {
+-		2, SSD13XX_CONTRAST, 0x80,
++		2, SSD13XX_CONTRAST, ssd130x->contrast,
+ 		3, SSD132X_SET_COL_RANGE, ssd130x->col_offset,
+ 		   ssd130x->col_offset + columns - 1,
+ 		3, SSD132X_SET_ROW_RANGE, 0x00, ssd130x->height - 1,
+@@ -1973,6 +1973,23 @@ static const struct drm_crtc_funcs ssd130x_crtc_funcs = {
+ 	.atomic_destroy_state = ssd130x_crtc_destroy_state,
  };
  
- static const struct drm_connector_funcs panel_bridge_connector_funcs = {
-@@ -94,6 +103,12 @@ static int panel_bridge_attach(struct drm_bridge *bridge,
- 
- 	drm_panel_bridge_set_orientation(connector, bridge);
- 
-+	ret = drm_panel_attach_luminance_property(panel, connector);
-+	if (ret) {
-+		drm_connector_cleanup(connector);
-+		return ret;
-+	}
++/*
++ * With DRM_LUMINANCE, initialize the controller with the committed connector
++ * luminance, which may have changed while the display was disabled.
++ */
++static void ssd130x_load_luminance(struct ssd130x_device *ssd130x,
++				   struct drm_atomic_commit *state)
++{
++	struct drm_connector_state *conn_state;
 +
- 	drm_connector_attach_encoder(connector, encoder);
- 
- 	if (bridge->dev->registered) {
-@@ -160,6 +175,19 @@ static void panel_bridge_atomic_enable(struct drm_bridge *bridge,
- 	if (old_crtc_state && old_crtc_state->self_refresh_active)
++	if (!IS_ENABLED(CONFIG_DRM_LUMINANCE))
++		return;
++
++	conn_state = drm_atomic_get_new_connector_state(state, &ssd130x->connector);
++	if (conn_state)
++		ssd130x->contrast = conn_state->luminance;
++}
++
+ static void ssd130x_encoder_atomic_enable(struct drm_encoder *encoder,
+ 					  struct drm_atomic_commit *state)
+ {
+@@ -1984,6 +2001,8 @@ static void ssd130x_encoder_atomic_enable(struct drm_encoder *encoder,
+ 	if (ret)
  		return;
  
++	ssd130x_load_luminance(ssd130x, state);
++
+ 	ret = ssd130x->device_info->init(ssd130x);
+ 	if (ret)
+ 		goto power_off;
+@@ -2027,8 +2046,33 @@ static int ssd130x_connector_get_modes(struct drm_connector *connector)
+ 	return drm_connector_helper_get_modes_fixed(connector, &ssd130x->mode);
+ }
+ 
++static void ssd130x_connector_set_luminance(const struct drm_connector_state *conn_state)
++{
++	struct ssd130x_device *ssd130x = drm_to_ssd130x(conn_state->connector->dev);
++
 +	/*
-+	 * Store the committed luminance before drm_panel_enable() turns the
-+	 * backlight on, so the panel does not light up at a stale level.
++	 * The encoder enable already initialized the controller with the
++	 * committed luminance.
 +	 */
-+	if (panel->connector.luminance_property) {
-+		const struct drm_connector_state *conn_state =
-+			drm_atomic_get_new_connector_state(atomic_state,
-+							   &panel->connector);
-+
-+		if (conn_state)
-+			drm_panel_set_luminance(panel, conn_state->luminance);
-+	}
-+
- 	drm_panel_enable(panel);
- }
- 
-@@ -776,6 +804,82 @@ void drm_panel_disable(struct drm_panel *panel)
- }
- EXPORT_SYMBOL(drm_panel_disable);
- 
-+/**
-+ * drm_panel_attach_luminance_property - expose a panel backlight through DRM
-+ * @panel: panel whose backlight is controlled
-+ * @connector: connector on which to expose the property
-+ *
-+ * The backlight class device remains the internal hardware backend. When the
-+ * luminance UAPI is enabled, userspace controls that backend through the DRM
-+ * connector property instead.
-+ *
-+ * Return: 0 on success or a negative error code
-+ */
-+int drm_panel_attach_luminance_property(struct drm_panel *panel,
-+					struct drm_connector *connector)
-+{
-+	struct backlight_device *backlight;
-+
-+	int ret;
-+
-+	if (!IS_ENABLED(CONFIG_DRM_LUMINANCE) || !panel)
-+		return 0;
-+
-+	backlight = panel->backlight;
-+	if (!backlight)
-+		return 0;
-+
-+	/* Properties can't be created once the device is visible to userspace */
-+	if (connector->dev->registered) {
-+		drm_dbg_kms(connector->dev,
-+			    "[CONNECTOR:%d:%s] registered, not exposing luminance\n",
-+			    connector->base.id, connector->name);
-+		return 0;
-+	}
-+
-+	/* The backlight core doesn't clamp a driver seeded brightness */
-+	ret = drm_connector_attach_luminance_property(connector, 0,
-+					backlight->props.max_brightness,
-+					min(backlight->props.brightness,
-+					    backlight->props.max_brightness));
-+	if (!ret)
-+		connector->luminance_backlight.suppress = true;
-+
-+	return ret;
-+}
-+EXPORT_SYMBOL(drm_panel_attach_luminance_property);
-+
-+/**
-+ * drm_panel_set_luminance - set a panel backlight's relative luminance
-+ * @panel: panel whose backlight is controlled
-+ * @luminance: relative luminance level
-+ *
-+ * Updates the backlight brightness without changing its power state, under
-+ * the same lock as brightness changes made through sysfs. Turning
-+ * the backlight on and off is left to drm_panel_enable() and
-+ * drm_panel_disable(). While the panel is disabled only the brightness is
-+ * stored, so the hardware is not touched before the panel's enable sequence
-+ * has completed, and the level is applied when the panel is enabled again.
-+ */
-+void drm_panel_set_luminance(struct drm_panel *panel, unsigned int luminance)
-+{
-+	struct backlight_device *backlight;
-+
-+	if (!panel || !panel->backlight)
++	if (ssd130x->contrast == conn_state->luminance)
 +		return;
 +
-+	backlight = panel->backlight;
-+	guard(mutex)(&backlight->ops_lock);
-+	if (!backlight->ops || luminance > backlight->props.max_brightness ||
-+	    backlight->props.brightness == luminance)
-+		return;
-+
-+	backlight->props.brightness = luminance;
-+	if (panel->enabled)
-+		backlight_update_status(backlight);
++	ssd130x->contrast = conn_state->luminance;
++	ssd130x->device_info->set_contrast(ssd130x, ssd130x->contrast);
 +}
-+EXPORT_SYMBOL(drm_panel_set_luminance);
 +
- /**
-  * drm_panel_get_modes - probe the available display modes of a panel
-  * @panel: DRM panel
-diff --git a/include/drm/drm_panel.h b/include/drm/drm_panel.h
-index d9059a9606fcf..fbb7ff4c4f4d1 100644
---- a/include/drm/drm_panel.h
-+++ b/include/drm/drm_panel.h
-@@ -321,6 +321,10 @@ void drm_panel_unprepare(struct drm_panel *panel);
- void drm_panel_enable(struct drm_panel *panel);
- void drm_panel_disable(struct drm_panel *panel);
- 
-+int drm_panel_attach_luminance_property(struct drm_panel *panel,
-+					struct drm_connector *connector);
-+void drm_panel_set_luminance(struct drm_panel *panel, unsigned int luminance);
++static void ssd130x_connector_disable_luminance(const struct drm_connector_state *conn_state)
++{
++	struct ssd130x_device *ssd130x = drm_to_ssd130x(conn_state->connector->dev);
 +
- int drm_panel_get_modes(struct drm_panel *panel, struct drm_connector *connector);
++	/* Keep ssd130x->contrast, it is restored when the encoder is enabled */
++	ssd130x->device_info->set_contrast(ssd130x, 0);
++}
++
+ static const struct drm_connector_helper_funcs ssd130x_connector_helper_funcs = {
+ 	.get_modes = ssd130x_connector_get_modes,
++	.set_luminance = ssd130x_connector_set_luminance,
++	.disable_luminance = ssd130x_connector_disable_luminance,
+ };
  
- #if defined(CONFIG_OF) && IS_ENABLED(CONFIG_DRM_PANEL)
+ static const struct drm_connector_funcs ssd130x_connector_funcs = {
+@@ -2212,6 +2256,13 @@ static int ssd130x_init_modeset(struct ssd130x_device *ssd130x)
+ 	}
+ 
+ 	drm_connector_helper_add(connector, &ssd130x_connector_helper_funcs);
++	if (IS_ENABLED(CONFIG_DRM_LUMINANCE)) {
++		ret = drm_connector_attach_luminance_property(connector, 0,
++							      MAX_CONTRAST,
++							      ssd130x->contrast);
++		if (ret)
++			return ret;
++	}
+ 
+ 	ret = drm_connector_attach_encoder(connector, encoder);
+ 	if (ret) {
+@@ -2267,15 +2318,18 @@ struct ssd130x_device *ssd130x_probe(struct device *dev, struct regmap *regmap)
+ 	if (ret)
+ 		return ERR_PTR(ret);
+ 
+-	bl = devm_backlight_device_register(dev, dev_name(dev), dev, ssd130x,
+-					    &ssd130xfb_bl_ops, NULL);
+-	if (IS_ERR(bl))
+-		return ERR_PTR(dev_err_probe(dev, PTR_ERR(bl),
+-					     "Unable to register backlight device\n"));
+-
+-	bl->props.brightness = ssd130x->contrast;
+-	bl->props.max_brightness = MAX_CONTRAST;
+-	ssd130x->bl_dev = bl;
++	if (!IS_ENABLED(CONFIG_DRM_LUMINANCE)) {
++		bl = devm_backlight_device_register(dev, dev_name(dev), dev,
++						    ssd130x, &ssd130xfb_bl_ops,
++						    NULL);
++		if (IS_ERR(bl))
++			return ERR_PTR(dev_err_probe(dev, PTR_ERR(bl),
++						     "Unable to register backlight device\n"));
++
++		bl->props.brightness = ssd130x->contrast;
++		bl->props.max_brightness = MAX_CONTRAST;
++		ssd130x->bl_dev = bl;
++	}
+ 
+ 	ret = ssd130x_init_modeset(ssd130x);
+ 	if (ret)
 
 -- 
 2.53.0
