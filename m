@@ -2,44 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F6BF606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4040606A31F
 	for <amd-gfx@archiver.kernel.org>; Mon, 28 Dec 2026 17:42:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=iiqDqmJ2
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=KK6/SOPH
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6982D10F0CE;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8F8F710F0DB;
 	Mon, 28 Dec 2026 17:42:52 +0000 (UTC)
 Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DA42A10F0BB;
- Mon, 28 Dec 2026 17:42:45 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5963A10F0D5;
+ Mon, 28 Dec 2026 17:42:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com; 
  s=20170329;
  h=Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:
  Date:Subject:Cc:To:From:From:Reply-To;
- bh=KUVpUOJ5V6G4ICeFnMil4hytkcDvncoUHbYHQVO8vmI=; t=1798479765; x=2113839765; 
- b=iiqDqmJ2xdc1iJsV92Iskqg82RiTloyBQmMv/J4hVXHl+sIqZXJO3Y3H5R6yJERDTy20vMAl9RB
- BZApsLVsqchLJ/XcOXH/7eGtBe22nUpMQys45YuQXC6PJX/LpgHmSfPgvt12s7IDNl4sU6MR/ltFE
- InYIZMMW9CVlHIaK7NH+ZFvd/dWJe6BWlOubCWJxt4s+9bBkA2e7MxCnzBp8RQLu4G7snvryDbfMS
- HzzqOVGVlynPvJSNwyEOaTAYxOhVd9a5eHTxzCmUuqQ7R5gI+jIR102Iw9pWp69aALztaic0bjf7T
- cBQMdRkU5Va5TDb4xn+3Ec6bosQL/9nGzhFQ==;
+ bh=ZwOa3L2697PmQ52WirBwIash9pJxtJIhjPlXkJ35RNw=; t=1798479763; x=2113839763; 
+ b=KK6/SOPHDmanGTA95hp764Eipo/wnEpdXuz0QMNtM5r4vdvGXd2enHz1y477OHcRjOevGqU+OQJ
+ cnVy9bis1ZGDURkfkRWMYiUdGl1xnGgFeF5FxZbx2XOEn3noNNffY495xX9C86cEserYf4r82J56l
+ uYkPnbeiFfIELkicwrFvpEyLiTOpoOm18ykdu7Z55Hi1NO0GGt+oNVWSRIUOaGvwDXncrVAUYnKrk
+ fTY0RFWGD29P9fKnIXoDl374TWVxYQEmF3vXXTOHBbry658g7EtQuxHiUoMTtKFnTk2405Fx0n7WV
+ kjND+Ib3dOgEfIxg+/ayphWAVZy089jPEF8w==;
 Received: from [81.79.79.1] (helo=localhost)
  by fanzine2.igalia.com with esmtpsa 
  (Cipher TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
  (envelope-from <tvrtko.ursulin@igalia.com>)
- id 1xiEk8-0000000AnXi-1FWP; Mon, 28 Dec 2026 18:42:44 +0100
+ id 1xiEk5-0000000AnWZ-34Dl; Mon, 28 Dec 2026 18:42:41 +0100
 From: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
 To: amd-gfx@lists.freedesktop.org,
 	dri-devel@lists.freedesktop.org
 Cc: kernel-dev@igalia.com, Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
  =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
- Alex Deucher <alexander.deucher@amd.com>,
- Hawking Zhang <Hawking.Zhang@amd.com>,
- Matthew Brost <matthew.brost@intel.com>, Simona Vetter <simona@ffwll.ch>,
- Danilo Krummrich <dakr@kernel.org>, Philipp Stanner <phasta@kernel.org>
-Subject: [PATCH v2 09/10] drm/amdgpu: Rework the
- amdgpu_job_stop_all_jobs_on_sched() hack
-Date: Mon, 28 Dec 2026 17:42:32 +0000
-Message-ID: <20261228174233.90250-10-tvrtko.ursulin@igalia.com>
+ Danilo Krummrich <dakr@kernel.org>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Philipp Stanner <phasta@kernel.org>
+Subject: [PATCH v2 05/10] drm/sched: Ignore stopped entity attempt to change
+ its run-queue
+Date: Mon, 28 Dec 2026 17:42:28 +0000
+Message-ID: <20261228174233.90250-6-tvrtko.ursulin@igalia.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228174233.90250-1-tvrtko.ursulin@igalia.com>
 References: <20261228174233.90250-1-tvrtko.ursulin@igalia.com>
@@ -64,172 +63,56 @@ X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-amdgpu_job_stop_all_jobs_on_sched is a semi broken hack used on only one
-platform which suffers from several problems as mentioned in
-https://lore.kernel.org/amd-gfx/44edde63-7181-44fb-a4f7-94e50514f539@amd.com/.
+Jobs submitted to a stopped entity do not go anywhere due how they are
+handled in drm_sched_rq_add_entity() so there is no point to allow them
+to change their run-queue. We can simply bail out early which makes
+entity->stopped a clearer boundary than it currently is.
 
-Until it can be fully removed, given that it directly acceses DRM scheduler
-internals which want to be changed, we need to rework it to allow for
-replacing the SPSC queue with a standard spin locked list.
-
-Problem at hand is the lock inversion between the run-queue and entity
-lock which becomes apparent once locking is added to the job queue
-amdgpu_job_stop_all_jobs_on_sched().
-
-To work around it we change the approach of how queued jobs are drained by
-using trylock and restarting on locked entities until all queued jobs from
-all active entities are removed.
-
-This slightly widens the existing scope for a live lock in case of
-userspace actively submitting new jobs. Whereas the current code can keep
-processing the single busy entity, this new implementation can retry on the
-entities which it previously processed.
-
-Since userspace submitting jobs so rapidly the GPU reset cannot finish and
-the problem already exists, plus the plan is to remove this code
-altogether, we can say this is acceptable in order to unblock the DRM
-scheduler rework.
-
-While at it we add the assert scheduler workqueue has been stopped by the
-caller and also correct the wrong order of signalling already submitted
-and queued fences.
+This is completely safe because it is always guaranteed entity->rq is
+valid if drm_sched_entity_init() succeeded.
 
 Signed-off-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-References: https://lore.kernel.org/amd-gfx/44edde63-7181-44fb-a4f7-94e50514f539@amd.com/
 Cc: Christian König <christian.koenig@amd.com>
-Cc: Alex Deucher <alexander.deucher@amd.com>
-Cc: Hawking Zhang <Hawking.Zhang@amd.com>
-Cc: Matthew Brost <matthew.brost@intel.com>
-Cc: Simona Vetter <simona@ffwll.ch>
 Cc: Danilo Krummrich <dakr@kernel.org>
+Cc: Matthew Brost <matthew.brost@intel.com>
 Cc: Philipp Stanner <phasta@kernel.org>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_job.c | 86 ++++++++++++++++++++-----
- 1 file changed, 69 insertions(+), 17 deletions(-)
+ drivers/gpu/drm/scheduler/sched_entity.c | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_job.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_job.c
-index 8689a3c933b2..1f4a4a5a978d 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_job.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_job.c
-@@ -457,13 +457,6 @@ static struct dma_fence *amdgpu_job_run(struct drm_sched_job *sched_job)
- 	return fence;
- }
+diff --git a/drivers/gpu/drm/scheduler/sched_entity.c b/drivers/gpu/drm/scheduler/sched_entity.c
+index c3c51bc11d19..b5b975d698ee 100644
+--- a/drivers/gpu/drm/scheduler/sched_entity.c
++++ b/drivers/gpu/drm/scheduler/sched_entity.c
+@@ -605,13 +605,16 @@ void drm_sched_entity_select_rq(struct drm_sched_entity *entity)
+ 		return;
  
--/*
-- * This is a duplicate function from DRM scheduler sched_internal.h.
-- * Plan is to remove it when amdgpu_job_stop_all_jobs_on_sched is removed, due
-- * latter being incorrect and racy.
-- *
-- * See https://lore.kernel.org/amd-gfx/44edde63-7181-44fb-a4f7-94e50514f539@amd.com/
-- */
- static struct drm_sched_job *
- drm_sched_entity_queue_pop(struct drm_sched_entity *entity)
- {
-@@ -476,28 +469,66 @@ drm_sched_entity_queue_pop(struct drm_sched_entity *entity)
- 	return container_of(node, struct drm_sched_job, queue_node);
- }
- 
--void amdgpu_job_stop_all_jobs_on_sched(struct drm_gpu_scheduler *sched)
-+static struct drm_sched_entity *
-+get_entity_with_jobs(struct drm_gpu_scheduler *sched) __acquires(&entity->lock)
- {
--	struct drm_sched_job *s_job;
--	struct drm_sched_entity *s_entity = NULL;
-+	struct drm_sched_entity *entity;
- 	int i;
- 
--	/* Signal all jobs not yet scheduled */
-+retry:
- 	for (i = DRM_SCHED_PRIORITY_KERNEL; i < sched->num_rqs; i++) {
- 		struct drm_sched_rq *rq = sched->sched_rq[i];
+ 	spin_lock(&entity->lock);
 +
- 		spin_lock(&rq->lock);
--		list_for_each_entry(s_entity, &rq->entities, list) {
--			while ((s_job = drm_sched_entity_queue_pop(s_entity))) {
--				struct drm_sched_fence *s_fence = s_job->s_fence;
-+		list_for_each_entry(entity, &rq->entities, list) {
-+			/*
-+			 * This can false negative, but so could the previous
-+			 * approach of scanning the run-queues once when
-+			 * nothing prevents userspace to queue more jobs.
-+			 */
-+			if (!spsc_queue_count(&entity->job_queue))
-+				continue;
++	/* Cannot submit to stopped entity anyway so bail out early. */
++	if (entity->stopped)
++		goto out;
++
+ 	fence = entity->last_scheduled;
  
--				dma_fence_signal(&s_fence->scheduled);
--				dma_fence_set_error(&s_fence->finished, -EHWPOISON);
--				dma_fence_signal(&s_fence->finished);
-+			/*
-+			 * We must trylock because normal locking order is
-+			 * entity then rq and here we already have rq locked
-+			 * in order to be able to walk the entities.
-+			 */
-+			if (spin_trylock(&entity->lock)) {
-+				/* Returns with a locked entity. */
-+				spin_unlock(&rq->lock);
-+				return entity;
-+			} else {
-+				/*
-+				 * Busy entity - we will try again looking for a
-+				 * window where trylock will succeed.
-+				 */
-+				spin_unlock(&rq->lock);
-+				goto retry;
- 			}
- 		}
- 		spin_unlock(&rq->lock);
+ 	/* stay on the same engine if the previous job hasn't finished */
+-	if (fence && !dma_fence_is_signaled(fence)) {
+-		spin_unlock(&entity->lock);
+-		return;
+-	}
++	if (fence && !dma_fence_is_signaled(fence))
++		goto out;
+ 
+ 	sched = drm_sched_pick_best(entity->sched_list, entity->num_sched_list);
+ 	rq = sched ? sched->sched_rq[entity->rq_priority] : NULL;
+@@ -625,6 +628,7 @@ void drm_sched_entity_select_rq(struct drm_sched_entity *entity)
+ 			entity->sched_list = NULL;
  	}
  
-+	return NULL;
-+}
-+
-+/*
-+ * amdgpu_job_stop_all_jobs_on_sched has a single purpose which is an
-+ * unreliable and racy, as described in:
-+ *  https://lore.kernel.org/amd-gfx/44edde63-7181-44fb-a4f7-94e50514f539@amd.com/.
-+ *
-+ * Plan is to remove it, together with the above open coded DRM scheduler
-+ * helpers, and replace with a proper solution.
-+ */
-+void amdgpu_job_stop_all_jobs_on_sched(struct drm_gpu_scheduler *sched)
-+{
-+	struct drm_sched_job *s_job, *next;
-+	struct drm_sched_entity *s_entity;
-+	LIST_HEAD(queued);
-+
-+	WARN_ON_ONCE(!sched->pause_submit);
-+
- 	/* Signal all jobs already scheduled to HW */
- 	list_for_each_entry(s_job, &sched->pending_list, list) {
- 		struct drm_sched_fence *s_fence = s_job->s_fence;
-@@ -505,6 +536,27 @@ void amdgpu_job_stop_all_jobs_on_sched(struct drm_gpu_scheduler *sched)
- 		dma_fence_set_error(&s_fence->finished, -EHWPOISON);
- 		dma_fence_signal(&s_fence->finished);
- 	}
-+
-+	/*
-+	 * Signal all jobs not yet scheduled - note that the entity trylock loop
-+	 * can in theory livelock if userspace keeps submitting new jobs more
-+	 * rapidly than the loop can do a full pass over all run-queues and
-+	 * entities.
-+	 */
-+	while ((s_entity = get_entity_with_jobs(sched)) != NULL) {
-+		while ((s_job = drm_sched_entity_queue_pop(s_entity)))
-+			list_add_tail(&s_job->list, &queued);
-+		spin_unlock(&s_entity->lock);
-+	}
-+
-+	list_for_each_entry_safe(s_job, next, &queued, list) {
-+		struct drm_sched_fence *s_fence = s_job->s_fence;
-+
-+		list_del(&s_job->list);
-+		dma_fence_signal(&s_fence->scheduled);
-+		dma_fence_set_error(&s_fence->finished, -EHWPOISON);
-+		dma_fence_signal(&s_fence->finished);
-+	}
++out:
+ 	spin_unlock(&entity->lock);
  }
  
- const struct drm_sched_backend_ops amdgpu_sched_ops = {
 -- 
 2.56.1
 
