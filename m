@@ -2,42 +2,43 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDDBC606A682
-	for <amd-gfx@archiver.kernel.org>; Mon, 28 Dec 2026 02:54:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5298C606A31F
+	for <amd-gfx@archiver.kernel.org>; Mon, 28 Dec 2026 02:54:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=QaEy+oqj
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=AyR8J/o+
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 7702810ECE2;
-	Mon, 28 Dec 2026 02:54:28 +0000 (UTC)
-Received: from MW6PR02CU001.outbound.protection.outlook.com
- (mail-westus2azon11012005.outbound.protection.outlook.com [52.101.48.5])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 829F910EADD
- for <amd-gfx@lists.freedesktop.org>; Mon, 28 Dec 2026 02:54:15 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id BA56010ECD7;
+	Mon, 28 Dec 2026 02:54:33 +0000 (UTC)
+Received: from SN4PR0501CU005.outbound.protection.outlook.com
+ (mail-southcentralusazon11011029.outbound.protection.outlook.com
+ [40.93.194.29])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 19D9510ECC5
+ for <amd-gfx@lists.freedesktop.org>; Mon, 28 Dec 2026 02:54:18 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Qg8mWuNypRmTrut7oew1rwRuoYRpX15sjEHtSMl8Rzevsay1u4tq1KC8T6oGKR83oAHtbtsTjmOkB2RBpc7iQnkgcLLGLcqBuOzOPRKPCj9r+79aaC7IhtGxFkH9RP1hx/BDFASO3yvpJJf5KlLcd+XnK/j4QuZ6wQY9RfHGmp1cw6qOCBYlHrY341KVTn38TScEVmYrSZ/gznvtEBRHobMUU0pY9XWLaJTKcIqC/9GWEQWBNZOUoFBJeSOLG+ne7b5tW/1lOY0nMciP62SshnntR5Nab5FXhblS4Wdx4kiuIpsmAcJehsE0Mb5vrRnDy1i/xp9r9nQG/ECRDMdrBQ==
+ b=qWXgZXS21U+qV8LuFSIbm3IiyUWi25VmS8NEcDtG6bSu2aBwi39qGZxBW7af9oIebpPv/DGjU6dE51mIbLn3x+Z6NRzltUlBION2qzoYHUkSDM5TRWkH4xp4JpIaNg8mWrpKhpK77QEdEcRzXmDPiUJL7dkZ2p33R4wNJPHAIuGoBbd0lMza7Rn6qYU8BuiBeD21429Ke5RvH/KzFnUoeI1grGudvHAn/7xXw18+WtC92/NWMVJ1jilDmwSGsBM1BoNFDiJS1bV5sw1lIzaLDeZ4QiwA8sf4t6sMQUEY5/yqmefMvZoGeLtRAOZx1juEwe66KyKushb1jKI0Daq+eA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=UcIgnNu6IK5gjdCaGuYoRwuHU9FiO1oLxqV5FDgYHvU=;
- b=yrTf7IhOkYDzFnTFA8Aq0/H+yUb0lN8wgiJZWYvdoh8QHnEf54X+AmWinLDSUpCqevBbaao2CuXoqJaN+Pnstdd4wwPWRroOBKI2ZCtZO+5KduyfStQrkXsy5h93DdpRNQURn3WS3Ck0YtxQgqjOfC6m35kmrqvHV4u6FzkKdp7ER/FCjtIxYk/Guo3BBURLXjuw0P56/KtSZt1lj/y2kf0/JAzdjwt5H4jjMIw7WO/K3vT+4yklr9Dz8YeVv5fcj9G2PiX/Kgz+iAygnCAxVhIhhvnmlVfdDrVxfADKKcyqZwxQW7OiXiILbhbVQz4VbUAuCTB6MWXFBYS9tTWBwQ==
+ bh=TgQcL8ktiBi6tziqTfn71aD6RkyFL13pIF7XEFixkxE=;
+ b=amsr9fl12CI9yUt6yLUmtcwOcv/TxzWOG02JMr+pPJ+HwvDJdFzp8PJxycHumY2XMrhO9nvEK2baHQB0mmsg8/s0nnpVbfphHtobPej1YnEc+E+pczy2LHvp4juUNww/m/uGMt+BzKq1f501woGatOpLJtKrwxgDz7QxH8Xj1Ag4ah+yeaytNA/XK73qgTWwxtMF0qJJvmv1ivHYxBQTz23rv7Z7zM9Vs86EMqUo5j4ZXgIOwZK9xDCaIsmlBi+TrisF/CNOm8cNdkc64xT+ODx9DL+BJ4MEugBpZf7O6hR0Jo2kwkmbV6oIUDvubSjMmpyBkTP+d9bEU3nDA+WpZg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=UcIgnNu6IK5gjdCaGuYoRwuHU9FiO1oLxqV5FDgYHvU=;
- b=QaEy+oqjYPx/3aWA9KzkmiwzDu2mqWc/Y+n/Oq6VC6KBXUWTbZQHBNIyTsknHPnMlr+66gUmHT1jQvUajzduVrTmKku1JVO2dYrr+V68zMDQAF0SmyKMHMV0YxqHdPW41YHQLle0MA7EMS3P0jQqWBFC/Ong5gW9tKCIRDBkngM=
-Received: from MW4PR04CA0114.namprd04.prod.outlook.com (2603:10b6:303:83::29)
- by SJ2PR12MB8034.namprd12.prod.outlook.com (2603:10b6:a03:4cb::8)
+ bh=TgQcL8ktiBi6tziqTfn71aD6RkyFL13pIF7XEFixkxE=;
+ b=AyR8J/o+11fBx6SYDzM+EXByyGJIVYjqi8gYE2rJK2ua/RmMDTbPNXv+Bs6ohoffkByACUGDK7c0zUn1ZifqUghzTiJy7XajfY0EkJWUCNV2TjotcVbQT+QjmMN7oa/raWf5f5JKlgJhXMDC3qdSu+EKy8jpjyCyKB0DPCu8Sew=
+Received: from MW4PR04CA0112.namprd04.prod.outlook.com (2603:10b6:303:83::27)
+ by SA3PR12MB7999.namprd12.prod.outlook.com (2603:10b6:806:312::19)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Mon, 28 Dec
- 2026 02:54:11 +0000
+ 2026 02:54:14 +0000
 Received: from MW3PEPF00001656.namprd21.prod.outlook.com
- (2603:10b6:303:83:cafe::86) by MW4PR04CA0114.outlook.office365.com
- (2603:10b6:303:83::29) with Microsoft SMTP Server (version=TLS1_2,
+ (2603:10b6:303:83:cafe::44) by MW4PR04CA0112.outlook.office365.com
+ (2603:10b6:303:83::27) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14 via Frontend
- Transport; Mon, 28 Dec 2026 02:54:11 +0000
+ Transport; Mon, 28 Dec 2026 02:54:13 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com;
  dkim=none (message not signed)
@@ -48,20 +49,20 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
 Received: from satlexmb10.amd.com (165.204.84.17) by
  MW3PEPF00001656.mail.protection.outlook.com (10.167.249.200) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.804.0 via Frontend Transport; Mon, 28 Dec 2026 02:54:11 +0000
+ 15.21.804.0 via Frontend Transport; Mon, 28 Dec 2026 02:54:13 +0000
 Received: from amd-03.amd.com (10.180.168.240) by satlexmb10.amd.com
  (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Sun, 27 Dec
- 2026 20:54:08 -0600
+ 2026 20:54:10 -0600
 From: YiPeng Chai <YiPeng.Chai@amd.com>
 To: <amd-gfx@lists.freedesktop.org>
 CC: <Hawking.Zhang@amd.com>, <Tao.Zhou1@amd.com>, <Candice.Li@amd.com>,
  <Stanley.Yang@amd.com>, Xiang Liu <xiang.liu@amd.com>, Tao Zhou
  <tao.zhou1@amd.com>
-Subject: [PATCH 24/38] drm/amd/ras: add RAS policy query and limit MP1 direct
- messaging
-Date: Mon, 28 Dec 2026 10:51:22 +0800
-Message-ID: <20261228025136.2488454-24-YiPeng.Chai@amd.com>
+Subject: [PATCH 25/38] drm/amd/ras: follow PMFW RAS policy for PMFW-managed
+ records
+Date: Mon, 28 Dec 2026 10:51:23 +0800
+Message-ID: <20261228025136.2488454-25-YiPeng.Chai@amd.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261228025136.2488454-1-YiPeng.Chai@amd.com>
 References: <20261228025136.2488454-1-YiPeng.Chai@amd.com>
@@ -73,29 +74,29 @@ X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb10.amd.com
  (10.181.42.219)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MW3PEPF00001656:EE_|SJ2PR12MB8034:EE_
-X-MS-Office365-Filtering-Correlation-Id: 234affcb-fa03-4886-3386-08df648dd9cf
+X-MS-TrafficTypeDiagnostic: MW3PEPF00001656:EE_|SA3PR12MB7999:EE_
+X-MS-Office365-Filtering-Correlation-Id: 407d7737-f00e-4eca-7c6d-08df648ddae3
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|36860700016|261223233116899003|23010399003|1800799024|376014|82310400026|18002099003|22082099003|10067099003|261009223027099003|261102123227099003|261021123027099003|261021121427099003|261022105027099003|261022075727099003|261028144727099003|261026140227099003|6133799003|5023799004|11063799006|56012099006|3023799007;
-X-Microsoft-Antispam-Message-Info: YEBtHy+utz26am4vkFb8e+7qVjIDhZsSCoCo7ZxFAT8Y1/XI6x70srXNDsHvuFuICaSZTGGjq9fqvGRz6DEeDJJ7K84c1fGKgsvDy8MI6VRrV507aAVhPZLdk3eRjYUnMIdAfqEyq+rJtodjCgxLKY++hhAkdoOqJAabbFkLUSxMIYwWSipx2sGP0kT/uLfyFkGzS1XKJFIXQnqFZ2QEJTPZhK6EyB7O24N9g5ZXgvfp4izmWVnXmXpzQL6mKXefuk/vlEfz3HCn+kxU5wNuRqQOUwVgH/OzA+jpEip9HPPGUrBohEJGYCyboJLkT7p0JLxuQI5Of3wJ4reOfGHdIup63n4PtQEFArlPq1xVABEe7/g2YZQWLWGJyZZld2leJO8sAVVFlaKjZNoZ/V1Kr6l0r/uYI4jFjSyFzB4y2ifOc2nFXZi5zLndziHCiCVECbgjw9msC7SQ/jZL7VoFdOYg2urHZc9BsWrGmWHak3YVUStzlOJy5rX9R433YxdnXwf9v9QXN9+mzMl8n/TB3CjMJ8EguEHdkjTzWcBgk0pvOgigW/U15ZPt+5cv3UCCTcp3Ddz0A1x3QfzXcawUxm1gksVaU82ylRIeU1dsN+ueKKaDxN4OeV5+AfM/ai86ozfmO5IOYngQecxagohkV2ScdAPXvrx9p2nSz1IVnIAiZpElJo8iYzqKnVnGbUeWOoi5CCrZA8TAG1CpBEZ/wQ==
+ ARA:13230040|82310400026|23010399003|376014|261223233116899003|36860700016|1800799024|11063799006|56012099006|18002099003|22082099003|261102123227099003|261028144727099003|261026140227099003|261022075727099003|261009223027099003|261022105027099003|261021121427099003|261021123027099003|10067099003;
+X-Microsoft-Antispam-Message-Info: 3I9BsNXEEbYTwJ0ar/HCTj5CwGY8/bWhkzI83O9DrHLANFvU+m5oyTYu7ZUzPln2S+VkN4Nwheq4AJ/eJp04qGPEgzMqoTMNnXBGhqx4fkxE/YAzzeyjG4unyAe8wV6kKmZvhKW41WN/bGTIUqByrBbllq4mE049xd87DWer8V+NdasHYnpJHqZVlis4hcnmW8CCMi4uX1V4fJhb5araakR3ST7sgpA31w3VMq99N+h0tYDosmYAmuVq/EEvF47gA1qJbSS4lY+ihW2x5oQPV9wpoqKskDQgzz8WLWxUhAnuG4IejR7AQ5zyzPKg6f4pBORhaHcBVR4mnHvpvba2//++2VlHyI/hg0tVHXjaIf1TcIzWmlUHc2EcsuPGP/AsBqO2dEMc9ayan5dj56abZt2/v3N5G6Cu/fTflWEHTUE8J2CSdOhZX9u1nZtj47U1XMOKZwOLC+nNDcsTPAJMM2XA5jZdq04p1oBmB5Blrw5+zRu+Ko6wcu0r85bB7sSqGuWvf/wDL3Lsbc6td4/HZY8eNq9rnlxLUaab1CzkM1/Yjnqq6YUrP+U/Gkx9MdlDK4+df2gZU1VR2se6wOZVqOt0VsdPtwNYFboJNtnAzwH223yDAsr++a1IyC+hf4MCNj1ZdTofZnqGQFFj++b9N0ZDcttaVxNrL4lipKj3n7KtKdGabSB3Trrd0z87bXwu3W7OPTRenmAeZH0PeDznMA==
 X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:satlexmb10.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(36860700016)(261223233116899003)(23010399003)(1800799024)(376014)(82310400026)(18002099003)(22082099003)(10067099003)(261009223027099003)(261102123227099003)(261021123027099003)(261021121427099003)(261022105027099003)(261022075727099003)(261028144727099003)(261026140227099003)(6133799003)(5023799004)(11063799006)(56012099006)(3023799007);
+ SFS:(13230040)(82310400026)(23010399003)(376014)(261223233116899003)(36860700016)(1800799024)(11063799006)(56012099006)(18002099003)(22082099003)(261102123227099003)(261028144727099003)(261026140227099003)(261022075727099003)(261009223027099003)(261022105027099003)(261021121427099003)(261021123027099003)(10067099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: WM4e6VZQcmY6Nlk9/zbPdj4iqMYDeVaLuOWNNMhyP+kJ0TlgfXFjGHVDgBy8gJPFLwruV79yr1k4PEid7vcJWdopRw4dAy2zLeLc/QI+ZG1owpnOtlAc63m0j7pdASWCV/ilxr4YaSIhveWMEYil9YN9FRpxueEI/IZczSjNifggKVY+R9zSfZn5NWzLmaP4lX/iTKpdqfGCMOXApVTIK92PJd4bIwEyq5y4nBjfBRp2Ya/LSEZe0a0A9Fv4Tzm1YYDRGedVE4qQg25oQqrmxpbg1+4uP3zMDxolkEfbhGCCV0Hta95x8Xz77CN+8cnZjMUo4/nEBY12QVNpImCyEXrdSh6u8RSWMkFtmfEJVnPNjHMuR9/K+lhCDG6t0rstA6baKGYPbWf6dlIkhY1cdgQ+41Ui+rQlf+kd2LZyZxNfpd7UhQVPvbxEU+vtq8so
+X-MS-Exchange-AntiSpam-MessageData-0: IHWL/H8ULQp4HOJIW6LaWBghyH2z/s85esog3/D9bH8p4V18aPzzTZXI0lrwgdkMuMjQibgXq4nkdH2e52XyRwdBPNo2uinDNYhV6MQEdiVknPBNaGHcb2qSHkDdO0aECizVvBnvHUqnpNU4dzud8L5RE4HVTgVogkZsZ/CfGlYxWlIyjyC3kf7RSpBohjATyXy9Y4PCl5gc35jk0aQlXT7Y+HIW5dVt2Y1kF6LYpAeWoGFMARp0AgUkY01Rk++o2LFHV7IG8aR0+ph11sYwvU6r5RHHiNoPFhCvYolD2W47ocYLhQLSXXviIUe9wsyM0I+QtSD0VP9gBkfniH/VTtJl5B5FGqEw7gsB/LSVtNuipViTT9Blb5EWS5YRjJ6nV9MJfMVLpXUIh8tS1EJq9EOjATbiPWjpUcseEoJPlphAwpse356MmMULjMIeaz4B
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 02:54:11.5796 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 234affcb-fa03-4886-3386-08df648dd9cf
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 02:54:13.4029 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 407d7737-f00e-4eca-7c6d-08df648ddae3
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
  Helo=[satlexmb10.amd.com]
 X-MS-Exchange-CrossTenant-AuthSource: MW3PEPF00001656.namprd21.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ2PR12MB8034
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA3PR12MB7999
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -115,273 +116,210 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Xiang Liu <xiang.liu@amd.com>
 
-Add a GetRasPolicy MP1 query. On MP1 v15 it reads the policy version,
-entity values and error thresholds, and reports the RMA event and bad
-page thresholds derived from them. The direct MP1 message path reads
-up to four response registers for it.
-
-Direct MP1 register access is only used during early init. Leave early
-init when RAS hw init starts so later requests go through the SMU.
+When bad page records are managed by PMFW, take the record limit from
+the PMFW RAS policy and report the device status from the PMFW RMA
+status, since the threshold is enforced by PMFW. Reserve 24 x 16MB of
+VRAM on MP0 v15.0.8 so the default record threshold is 24 records.
+Set the timestamp and read the table version during early init.
 
 Signed-off-by: Xiang Liu <xiang.liu@amd.com>
 Reviewed-by: Tao Zhou <tao.zhou1@amd.com>
 ---
- drivers/gpu/drm/amd/ras/core/core.c           |  4 +-
- drivers/gpu/drm/amd/ras/core/ras_mp1.c        | 16 ++++
- drivers/gpu/drm/amd/ras/core/ras_mp1.h        | 12 +++
- drivers/gpu/drm/amd/ras/core/ras_mp1_v15_0.c  | 83 ++++++++++++++++---
- drivers/gpu/drm/amd/ras/core/ras_mp1_v15_0.h  |  9 ++
- .../gpu/drm/amd/ras/ras_mgr/amdgpu_ras_mp1.c  |  1 +
- 6 files changed, 112 insertions(+), 13 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ras.c       |  3 +
+ drivers/gpu/drm/amd/ras/core/eeprom_fw.c      | 73 +++++++++++++++++--
+ drivers/gpu/drm/amd/ras/core/ras_eeprom_mgr.c | 26 +++++++
+ 3 files changed, 96 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/ras/core/core.c b/drivers/gpu/drm/amd/ras/core/core.c
-index fe24151efc09..bc2368c829c6 100644
---- a/drivers/gpu/drm/amd/ras/core/core.c
-+++ b/drivers/gpu/drm/amd/ras/core/core.c
-@@ -440,6 +440,8 @@ int ras_core_hw_init(struct ras_core_context *ras_core)
- {
- 	int ret;
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ras.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ras.c
+index 363c9eef4fb7..2e730850db54 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ras.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ras.c
+@@ -3651,6 +3651,9 @@ static void amdgpu_ras_init_reserved_vram_size(struct amdgpu_device *adev)
+ 	case IP_VERSION(13, 0, 14):
+ 		con->reserved_pages_in_bytes = (AMDGPU_RAS_RESERVED_VRAM_SIZE_DEFAULT << 1);
+ 		break;
++	case IP_VERSION(15, 0, 8):
++		con->reserved_pages_in_bytes = AMDGPU_RAS_RESERVED_VRAM_SIZE_DEFAULT * 24;
++		break;
+ 	default:
+ 		break;
+ 	}
+diff --git a/drivers/gpu/drm/amd/ras/core/eeprom_fw.c b/drivers/gpu/drm/amd/ras/core/eeprom_fw.c
+index 02369d54bdff..c49c0de8335f 100644
+--- a/drivers/gpu/drm/amd/ras/core/eeprom_fw.c
++++ b/drivers/gpu/drm/amd/ras/core/eeprom_fw.c
+@@ -27,6 +27,37 @@
+ #include "eeprom_fw.h"
+ #define MAX_EEPROM_ERR_RECORD_NUM 1024
  
-+	ras_core->in_early_init = false;
++static void fw_eeprom_update_rma_policy(struct ras_core_context *ras_core,
++		struct fw_eeprom_control *ctl)
++{
++	struct ras_mp1_policy_info info = {0};
++	int ret;
 +
- 	ret = ras_psp_hw_init(ras_core);
- 	if (ret)
- 		return ret;
-@@ -462,8 +464,6 @@ int ras_core_hw_init(struct ras_core_context *ras_core)
++	ret = ras_mp1_get_ras_policy(ras_core, &info);
++	if (ret || !info.rma_event_threshold ||
++	    info.rma_event_threshold > MAX_EEPROM_ERR_RECORD_NUM) {
++		RAS_DEV_ERR(ras_core->dev,
++			"PMFW-managed EEPROM RMA policy unavailable: ret %d threshold %llu\n",
++			ret, info.rma_event_threshold);
++		return;
++	}
++
++	ctl->max_record_count = info.rma_event_threshold;
++}
++
++static void fw_eeprom_update_table_version(struct ras_core_context *ras_core,
++		struct fw_eeprom_control *ctl)
++{
++	int ret;
++
++	ctl->ras_table_format_version = 0;
++	ret = ras_mp1_get_table_version(ras_core, &ctl->ras_table_format_version);
++	if (ret || !ctl->ras_table_format_version)
++		RAS_DEV_ERR(ras_core->dev,
++			"PMFW-managed EEPROM table version invalid: ret %d version 0x%x\n",
++			ret, ctl->ras_table_format_version);
++}
++
+ static int fw_eeprom_reset_ras_table(struct ras_core_context *ras_core)
+ {
+ 	struct fw_eeprom_control *ctl = ras_core->eeprom_mgr.ras_eeprom;
+@@ -47,7 +78,7 @@ static int fw_eeprom_reset_ras_table(struct ras_core_context *ras_core)
+ 	memset(ctl->records, 0,
+ 		sizeof(*ctl->records) * MAX_EEPROM_ERR_RECORD_NUM);
  
- 	ret = ras_eeprom_mgr_hw_init(ras_core);
+-	ctl->ras_table_format_version = 0;
++	fw_eeprom_update_table_version(ras_core, ctl);
+ 	ctl->eeprom_status = 0;
+ 	ctl->rma_status = 0;
+ 	ctl->bad_channel_bitmap = 0;
+@@ -83,6 +114,11 @@ static int fw_eeprom_sync_data(struct ras_core_context *ras_core,
+ 		goto out;
+ 	}
  
--	ras_core->in_early_init = false;
--
- 	/*
- 	 * NOTE:
- 	 * For ras_fw_eeprom_hw_init, if it fails without control->ras_tbl_mutex
-diff --git a/drivers/gpu/drm/amd/ras/core/ras_mp1.c b/drivers/gpu/drm/amd/ras/core/ras_mp1.c
-index 2a6adb2be645..d9e0c4ee870c 100644
---- a/drivers/gpu/drm/amd/ras/core/ras_mp1.c
-+++ b/drivers/gpu/drm/amd/ras/core/ras_mp1.c
-@@ -175,6 +175,22 @@ int ras_mp1_get_record(struct ras_core_context *ras_core,
++	if (fw_err_rec_num > ctl->max_record_count)
++		RAS_DEV_WARN(ras_core->dev,
++			"PMFW-managed EEPROM record count %u exceeds max %u\n",
++			fw_err_rec_num, ctl->max_record_count);
++
+ 	for (idx = ctl->record_count;
+ 			idx < fw_err_rec_num; idx++, ctl->record_count = idx) {
+ 		ret = ras_mp1_get_record(ras_core, idx, &err_rec);
+@@ -97,6 +133,25 @@ static int fw_eeprom_sync_data(struct ras_core_context *ras_core,
  	return ret;
  }
  
-+int ras_mp1_get_ras_policy(struct ras_core_context *ras_core,
-+		struct ras_mp1_policy_info *info)
++static void fw_eeprom_init_fw_state(struct ras_core_context *ras_core,
++		struct fw_eeprom_control *ctl)
 +{
-+	struct ras_mp1 *mp1 = &ras_core->ras_mp1;
++	u64 timestamp;
 +	int ret;
 +
-+	if (!mp1->ip_func || !mp1->ip_func->get_ras_policy)
-+		return -EOPNOTSUPP;
++	if (ras_core->config->mp1_ip_version != IP_VERSION(15, 0, 8))
++		return;
 +
-+	mutex_lock(&mp1->op_mutex);
-+	ret = mp1->ip_func->get_ras_policy(ras_core, info);
-+	mutex_unlock(&mp1->op_mutex);
++	timestamp = ras_core_get_utc_second_timestamp(ras_core);
++	ret = ras_mp1_set_timestamp(ras_core, timestamp);
++	if (ret)
++		RAS_DEV_ERR(ras_core->dev,
++			"PMFW-managed EEPROM set timestamp failed: %d\n", ret);
 +
-+	return ret;
++	fw_eeprom_update_table_version(ras_core, ctl);
++	fw_eeprom_update_rma_policy(ras_core, ctl);
 +}
 +
- int ras_mp1_set_debug_mode(struct ras_core_context *ras_core, bool enable)
+ static int fw_eeprom_get_record_count(struct ras_core_context *ras_core)
  {
- 	struct ras_mp1 *mp1 = &ras_core->ras_mp1;
-diff --git a/drivers/gpu/drm/amd/ras/core/ras_mp1.h b/drivers/gpu/drm/amd/ras/core/ras_mp1.h
-index b872fc975866..e2c2c2e73c62 100644
---- a/drivers/gpu/drm/amd/ras/core/ras_mp1.h
-+++ b/drivers/gpu/drm/amd/ras/core/ras_mp1.h
-@@ -78,6 +78,14 @@ struct eeprom_err_record {
- 	};
- };
+ 	struct fw_eeprom_control *ctl;
+@@ -161,6 +216,10 @@ static int fw_eeprom_sw_init(struct ras_core_context *ras_core,
  
-+struct ras_mp1_policy_info {
-+	u8 minor_version;
-+	u8 major_version;
+ 	mgr->ras_eeprom = ctl;
+ 
++	/* PMFW is only reachable this early when the early init service runs. */
++	if (ras_core_early_init_service_enabled(ras_core))
++		fw_eeprom_init_fw_state(ras_core, ctl);
 +
-+	u64 bad_page_threshold;
-+	u64 rma_event_threshold;
-+};
-+
- enum ras_err_type;
- struct ras_mp1_ip_func {
- 	int (*get_valid_bank_count)(struct ras_core_context *ras_core,
-@@ -98,6 +106,8 @@ struct ras_mp1_ip_func {
- 			u32 *count);
- 	int (*get_record)(struct ras_core_context *ras_core,
- 			u32 idx, struct eeprom_err_record *rec);
-+	int (*get_ras_policy)(struct ras_core_context *ras_core,
-+			struct ras_mp1_policy_info *info);
- };
- 
- struct ras_mp1 {
-@@ -127,6 +137,8 @@ int ras_mp1_reset_ras_table(struct ras_core_context *ras_core,
- int ras_mp1_get_record_count(struct ras_core_context *ras_core, u32 *count);
- int ras_mp1_get_record(struct ras_core_context *ras_core,
- 		u32 idx, struct eeprom_err_record *rec);
-+int ras_mp1_get_ras_policy(struct ras_core_context *ras_core,
-+		struct ras_mp1_policy_info *info);
- int ras_mp1_check_feature_status(struct ras_core_context *ras_core,
- 		enum ras_mp1_feature_id feature_id, u32 *status);
- #endif
-diff --git a/drivers/gpu/drm/amd/ras/core/ras_mp1_v15_0.c b/drivers/gpu/drm/amd/ras/core/ras_mp1_v15_0.c
-index 9975643fed89..fe7d22ae9816 100644
---- a/drivers/gpu/drm/amd/ras/core/ras_mp1_v15_0.c
-+++ b/drivers/gpu/drm/amd/ras/core/ras_mp1_v15_0.c
-@@ -25,6 +25,7 @@
- #include "ras_mp1.h"
- #include "core_status.h"
- #include "ras_mp1_v13_0.h"
-+#include "ras_mp1_v15_0.h"
- 
- #define regMP1_SMN_C2PMSG_40                              0x0068
- #define regMP1_SMN_C2PMSG_40_BASE_IDX                     2
-@@ -44,6 +45,12 @@
- #define MAX_UE_BANKS_PER_QUERY  12
- #define MAX_CE_BANKS_PER_QUERY  12
- 
-+enum ras_mp1_policy_type {
-+	RAS_MP1_POLICY_TYPE__HEALTH_ROM_POLICY,
-+	RAS_MP1_POLICY_TYPE__ENTITY_VALUES,
-+	RAS_MP1_POLICY_TYPE__ERR_THRESHOLDS,
-+};
-+
- static u32 ras_mp1_msg_codes[RAS_MP1_MSG_MAX] = {
- 	[RAS_MP1_MSG_GetRasTableVersion] = 0x1F,
- 	[RAS_MP1_MSG_GetRmaStatus] =    0x20,
-@@ -65,7 +72,7 @@ static int __direct_send_mp1_msg(struct ras_core_context *ras_core,
- 	int timeout = 100000;  //100 ms
- 	u32 reg = 0;
- 
--	if (num_inputs > 2 || num_outputs > 2)
-+	if (num_inputs > 2 || num_outputs > 4)
- 		return -EINVAL;
- 
- 	msg_code = ras_mp1_msg_codes[msg_id];
-@@ -102,19 +109,20 @@ static int __direct_send_mp1_msg(struct ras_core_context *ras_core,
- 		return -EIO;
- 	}
- 
--	/* Read output data */
-+	/* Read output data from C2PMSG_42..45 */
- 	if (outputs && num_outputs) {
--		if (num_outputs == 1) {
--			/* Output u32 parameter */
--			outputs[0] = RAS_DEV_RREG32_SOC15(ras_core->dev,
--						MP1, 0, regMP1_SMN_C2PMSG_42);
--		} else if (num_outputs == 2) {
--			/* Output u64 parameter */
-+		if (num_outputs > 0)
- 			outputs[0] = RAS_DEV_RREG32_SOC15(ras_core->dev,
--						MP1, 0, regMP1_SMN_C2PMSG_42);
-+					MP1, 0, regMP1_SMN_C2PMSG_42);
-+		if (num_outputs > 1)
- 			outputs[1] = RAS_DEV_RREG32_SOC15(ras_core->dev,
--						MP1, 0, regMP1_SMN_C2PMSG_43);
--		}
-+					MP1, 0, regMP1_SMN_C2PMSG_43);
-+		if (num_outputs > 2)
-+			outputs[2] = RAS_DEV_RREG32_SOC15(ras_core->dev,
-+					MP1, 0, regMP1_SMN_C2PMSG_44);
-+		if (num_outputs > 3)
-+			outputs[3] = RAS_DEV_RREG32_SOC15(ras_core->dev,
-+					MP1, 0, regMP1_SMN_C2PMSG_45);
- 	}
- 
  	return 0;
-@@ -304,6 +312,58 @@ static int ras_mp1_v15_dump_bank(struct ras_core_context *ras_core,
+ 
+ out:
+@@ -196,13 +255,19 @@ static int fw_eeprom_hw_init(struct ras_core_context *ras_core,
+ 
+ 	ctl = ras_core->eeprom_mgr.ras_eeprom;
+ 
+-	ras_mp1_get_table_version(ras_core, &ctl->ras_table_format_version);
++	if (!ctl->ras_table_format_version)
++		fw_eeprom_init_fw_state(ras_core, ctl);
+ 
  	return 0;
  }
  
-+static int ras_mp1_v15_get_ras_policy(struct ras_core_context *ras_core,
-+			struct ras_mp1_policy_info *info)
+ static int fw_eeprom_hw_fini(struct ras_core_context *ras_core)
+ {
++	struct fw_eeprom_control *ctl = ras_core->eeprom_mgr.ras_eeprom;
++
++	if (ctl)
++		ctl->ras_table_format_version = 0;
++
+ 	return 0;
+ }
+ 
+@@ -236,10 +301,6 @@ static int fw_eeprom_get_eeprom_info(struct ras_core_context *ras_core,
+ 	eeprom_info->bad_channel_bitmap = ctl->bad_channel_bitmap;
+ 
+ 	if (!fast_mode) {
+-		if (!ctl->ras_table_format_version)
+-			ras_mp1_get_table_version(ras_core,
+-				&ctl->ras_table_format_version);
+-
+ 		eeprom_info->rma_status = ras_mp1_rma_detected(ras_core);
+ 		ctl->rma_status = eeprom_info->rma_status;
+ 	} else {
+diff --git a/drivers/gpu/drm/amd/ras/core/ras_eeprom_mgr.c b/drivers/gpu/drm/amd/ras/core/ras_eeprom_mgr.c
+index d329a423fab4..67f1e61fe2c6 100644
+--- a/drivers/gpu/drm/amd/ras/core/ras_eeprom_mgr.c
++++ b/drivers/gpu/drm/amd/ras/core/ras_eeprom_mgr.c
+@@ -260,6 +260,26 @@ int ras_eeprom_mgr_get_eeprom_info(struct ras_core_context *ras_core,
+ 				eeprom_info, ras_core_gpu_in_reset(ras_core));
+ }
+ 
++static void ras_eeprom_mgr_report_fw_status(struct ras_core_context *ras_core,
++		struct ras_eeprom_info *info)
 +{
-+	struct ras_mp1_policy_v5_0 policy = {0};
-+	u32 out[3] = {0};
-+	u32 policy_type;
-+	int ret;
++	struct ras_eeprom_mgr *mgr = &ras_core->eeprom_mgr;
 +
-+	if (!info)
-+		return -EINVAL;
++	if (!info->rma_status)
++		return;
 +
-+	policy_type = RAS_MP1_POLICY_TYPE__HEALTH_ROM_POLICY;
-+	ret = __send_mp1_msg(ras_core, RAS_MP1_MSG_GetRasPolicy,
-+			&policy_type, 1, out, 2);
-+	if (ret)
-+		return ret;
-+	info->minor_version = (u8)out[0];
-+	info->major_version = (u8)out[1];
++	RAS_DEV_ERR(ras_core->dev, "RAS records:%u, PMFW reported RMA\n",
++		    info->record_count);
 +
-+	if (info->major_version != 5) {
-+		RAS_DEV_WARN(ras_core->dev,
-+			"Unsupported RAS policy version %u.%u.\n",
-+			info->major_version, info->minor_version);
-+		return -EOPNOTSUPP;
-+	}
++	if (mgr->work_mode_over_thresh == RAS_WORK_MODE_OVER_THRESH_DEBUG)
++		return;
 +
-+	policy_type = RAS_MP1_POLICY_TYPE__ENTITY_VALUES;
-+	ret = __send_mp1_msg(ras_core, RAS_MP1_MSG_GetRasPolicy,
-+			&policy_type, 1, out, 3);
-+	if (ret)
-+		return ret;
-+	policy.num_entities = out[0];
-+	policy.event_rma_threshold_per_entity = out[1];
-+	policy.max_pages_per_ret_event = out[2];
-+
-+	policy_type = RAS_MP1_POLICY_TYPE__ERR_THRESHOLDS;
-+	ret = __send_mp1_msg(ras_core, RAS_MP1_MSG_GetRasPolicy,
-+			&policy_type, 1, out, 3);
-+	if (ret)
-+		return ret;
-+	policy.od_sram_ecc_threshold = out[0];
-+	policy.hwa_threshold = out[1];
-+	policy.wdt_threshold = out[2];
-+
-+	info->rma_event_threshold = (u64)policy.num_entities *
-+			policy.event_rma_threshold_per_entity;
-+	info->bad_page_threshold = info->rma_event_threshold *
-+			policy.max_pages_per_ret_event;
-+
-+	return 0;
++	ras_core->bad_page_over_threshold = true;
++	ras_core->is_rma = true;
++	RAS_DEV_WARN(ras_core->dev,
++		"Please consult AMD Service Action Guide (SAG) for appropriate service procedures\n");
 +}
 +
- const struct ras_mp1_ip_func mp1_ras_func_v15_0 = {
- 	.get_table_version = ras_mp1_v15_get_table_version,
- 	.rma_detected = ras_mp1_v15_rma_detected,
-@@ -313,4 +373,5 @@ const struct ras_mp1_ip_func mp1_ras_func_v15_0 = {
- 	.get_record = ras_mp1_v15_get_record,
- 	.get_valid_bank_count = ras_mp1_v15_get_bank_count,
- 	.dump_valid_bank = ras_mp1_v15_dump_bank,
-+	.get_ras_policy = ras_mp1_v15_get_ras_policy,
- };
-diff --git a/drivers/gpu/drm/amd/ras/core/ras_mp1_v15_0.h b/drivers/gpu/drm/amd/ras/core/ras_mp1_v15_0.h
-index c93b40a604c1..7b06ce1d2823 100644
---- a/drivers/gpu/drm/amd/ras/core/ras_mp1_v15_0.h
-+++ b/drivers/gpu/drm/amd/ras/core/ras_mp1_v15_0.h
-@@ -25,6 +25,15 @@
- #define __RAS_MP1_V15_0_H__
- #include "ras_mp1.h"
+ int ras_eeprom_mgr_check_and_report_status(struct ras_core_context *ras_core, bool chk_hw)
+ {
+ 	struct ras_eeprom_mgr *mgr = &ras_core->eeprom_mgr;
+@@ -278,6 +298,12 @@ int ras_eeprom_mgr_check_and_report_status(struct ras_core_context *ras_core, bo
+ 	if (ret)
+ 		return ret;
  
-+struct ras_mp1_policy_v5_0 {
-+	u32 num_entities;
-+	u32 event_rma_threshold_per_entity;
-+	u32 max_pages_per_ret_event;
-+	u32 od_sram_ecc_threshold;
-+	u32 hwa_threshold;
-+	u32 wdt_threshold;
-+};
++	if (mgr->fw_record_enabled &&
++	    ras_core->config->mp1_ip_version == IP_VERSION(15, 0, 8)) {
++		ras_eeprom_mgr_report_fw_status(ras_core, &info);
++		return 0;
++	}
 +
- extern const struct ras_mp1_ip_func mp1_ras_func_v15_0;
- 
- #endif
-diff --git a/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_mp1.c b/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_mp1.c
-index 06b072737ac9..1da0cead97e6 100644
---- a/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_mp1.c
-+++ b/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_mp1.c
-@@ -41,6 +41,7 @@ static const enum smu_message_type ras_smu_msg_maps[RAS_MP1_MSG_MAX] = {
- 	[RAS_MP1_MSG_GetBadPageMcaAddr] = SMU_MSG_GetBadPageMcaAddr,
- 	[RAS_MP1_MSG_SetTimestamp] = SMU_MSG_SetTimestamp,
- 	[RAS_MP1_MSG_GetTimestamp] = SMU_MSG_GetTimestamp,
-+	[RAS_MP1_MSG_GetRasPolicy] = SMU_MSG_GetRasPolicy,
- 	[RAS_MP1_MSG_GetBadPageIpId] = SMU_MSG_GetBadPageIpid,
- 	[RAS_MP1_MSG_EraseRasTable] = SMU_MSG_EraseRasTable,
- };
+ 	valid_err_count = ras_umc_get_saved_eeprom_count(ras_core);
+ 	bad_page_count = ras_umc_get_badpage_count(ras_core);
+ 	bad_page_threshold = mgr->ras_err_threshold * ras_core->ras_umc.max_pages_per_row;
 -- 
 2.43.0
 
