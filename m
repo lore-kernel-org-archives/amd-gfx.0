@@ -2,47 +2,57 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32C2E606A31F
-	for <amd-gfx@archiver.kernel.org>; Mon, 28 Dec 2026 15:29:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5934606A696
+	for <amd-gfx@archiver.kernel.org>; Mon, 28 Dec 2026 17:16:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YWgkNayT
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XFjxsh4j
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id BF59710EF43;
-	Mon, 28 Dec 2026 15:29:06 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 295E210F014;
+	Mon, 28 Dec 2026 17:16:18 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 59A0810EF43
- for <amd-gfx@lists.freedesktop.org>; Mon, 28 Dec 2026 15:29:00 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5CF9510F002;
+ Mon, 28 Dec 2026 17:16:11 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 696E760123;
- Mon, 28 Dec 2026 15:28:59 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC0FD1F000D9;
- Mon, 28 Dec 2026 15:28:58 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id AA45D6117E;
+ Mon, 28 Dec 2026 17:16:10 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B74CA1F000D9;
+ Mon, 28 Dec 2026 17:16:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798471739;
- bh=mgY2kft87jHARURoib592y1umwqxPIAWBynqFQl9cZE=;
- h=From:Date:Subject:To:Cc;
- b=YWgkNayT5Owc13gwzrcls1lxC82JBVeYjaFG5UvsagKji7c0ovZNu7G+Ho5fPfywx
- TNpbad4g1scQqj0brMAC8mFEH/22gh/YwCmkVDxklzALn+XXlq4AOoKe6970d65Mmd
- kIVZORm9G6Fdoxkhn8UUJroKuRrve9+ZFW3bZVZAzlfolZHA6ztjk55g/BVDE/h30G
- xZAKOLFQPrQM/VyzHBRdjmhh8onpwuicBEDRH7+XfzkyrCqHlyETYqxgt6PrSmUbXz
- iqtZcV0P0CEBsVOLXYByRNma8IGC18bO0vQOm46GiV1g7i+28/ShWvTiJ3d+rs0gRa
- 52MUVoD9dH75g==
-From: Mario Limonciello <superm1@kernel.org>
-Date: Mon, 28 Dec 2026 09:28:54 -0600
-Subject: [PATCH] drm/amdgpu: Add PCIe Gen 6 speed recognition
+ s=k20260515; t=1798478170;
+ bh=EnAYJaPo+xktkxB0kQ4+Z1Ae4DZaHT+/FiH55PfjrJs=;
+ h=From:Subject:Date:To:Cc;
+ b=XFjxsh4jHfCmLGSqCLTG4zzR+6ucZRlrxhXRY0UeMj6dSWApkUd3ddFWMfdzaDd6h
+ UdNYvrJAILQTtfeG2i8jNHhkOQGVXH8XEhUXkS6AKrTD5wyk7OBfTZJpXEM+NH7j+M
+ AR1x0LGdEmQeiuZQt8XjK+HAOezWnCHJ+Gc9qCzoOPJL1DF2y5oz9j487fC/SmPtIi
+ saohTL9KXJuqEm7M3xzkAk4Ls2NR4uVfhO3pCzxJJPOORjV4PXDSZHAgT2fyr0/9oA
+ ex8cYyIed5FHWHYCW50QQgz1bn3j5HjKrzwNT+d/4i7/GxM9oKi0CXZA/c+5YE59rO
+ uqcR/mJ6m690g==
+From: "Mario Limonciello (AMD)" <superm1@kernel.org>
+Subject: [PATCH v13 00/13] Add support for a DRM backlight capability
+Date: Mon, 28 Dec 2026 11:15:55 -0600
+Message-Id: <20261228-superm1-backlight-property-v13-0-ad85c77ae277@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-fdo-6368-v1-1-0a6e5da79842@kernel.org>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ5AMBCF4avIrDVhqiWuIhbUlLFAWkTSuLti+
- SX/ewE8OSYPdRLA0cme1yUiTxMwU7eMJHiIBsxQ54iVsMMqtNSV6G2hyEqJmSoh5psjy9d31bS
- //dHPZPZ3D/f9ABfqqWFsAAAA
-X-Change-ID: 20261228-fdo-6368-bf45ef332057
-To: Alex Deucher <alexander.deucher@amd.com>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Kenneth Feng <kenneth.feng@amd.com>
-Cc: amd-gfx@lists.freedesktop.org, Mario Limonciello <superm1@kernel.org>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQ6CQAxA4auQrm1CR2KiVzEuZoYC9Qcm7UAkh
+ Ls76vK9xbeBsQobXKoNlBcxmcYSdDxUEAc/9ozSlgGudieimtDmxPoiDD4+ntIPGZNOZeUVifk
+ cyDfBNS0UICl38v7p19u/bQ53jvkrwr5/AD8+S2h/AAAA
+X-Change-ID: 20261101-superm1-backlight-property-1ee9b1a4b24d
+To: Maxime Ripard <mripard@kernel.org>, 
+ Alex Deucher <alexander.deucher@amd.com>, 
+ Jani Nikula <jani.nikula@linux.intel.com>, 
+ Javier Martinez Canillas <javierm@redhat.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, Harry Wentland <harry.wentland@amd.com>, 
+ Leo Li <sunpeng.li@amd.com>, Rodrigo Siqueira <siqueira@igalia.com>
+Cc: Mario Limonciello <superm1@kernel.org>, 
+ Xaver Hugl <xaver.hugl@gmail.com>, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, amd-gfx@lists.freedesktop.org, 
+ intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
+ nouveau@lists.freedesktop.org, 
+ Mario Limonciello <mario.limonciello@amd.com>
 X-Mailer: b4 0.16.0
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -54,193 +64,253 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-24.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When an AMD GPU is attached to a PCIe 6.0 root port (such as QEMU's
-pcie-root-port advertising 64.0 GT/s), amdgpu_device_get_pcie_info()
-fails to match PCIE_SPEED_64_0GT in its exact equality chain up to
-PCIE_SPEED_32_0GT and falls back to CAIL_PCIE_LINK_SPEED_SUPPORT_GEN1.
+At Display Next Hackfest 2026 we reviewed progress moving brightness
+control into the DRM connector properties.
 
-Add CAIL_PCIE_LINK_SPEED_SUPPORT_GEN6 and
-CAIL_ASIC_PCIE_LINK_SPEED_SUPPORT_GEN6 flags and handle PCIE_SPEED_64_0GT
-in amdgpu_device_get_pcie_info(). Use >= threshold checks (after handling
-PCI_SPEED_UNKNOWN) so future higher enum pci_bus_speed values also set
-all supported lower gens instead of falling back to Gen 1.
+There is a range LUMINANCE property that will default to 0->0.
+Once a driver attaches a backlight it will be updated to 1->max.
+If the panel supports the minimum backlight turning off the display
+the range can later be updated to 0->max instead of 1->max.
 
-Also handle Gen 6 in the KFD PCIe bandwidth calculation and swsmu
-helpers so platforms advertising Gen 6 report accurate capabilities
-instead of zero or invalid indices.
+Version 8 had a lot of review feedback, and the biggest change is that
+this no longer has the legacy sysfs interface for brightness control.
 
-Closes: https://gitlab.freedesktop.org/drm/amd/-/work_items/6368
+There is a Kconfig knob introduced that turns on the new API, and when
+the new API is available migrated drivers use the connector LUMINANCE
+property instead of driver-specific backlight class devices. A generic
+/sys/class/backlight compatibility layer backed by LUMINANCE (enabled by
+default via DRM_LUMINANCE_BACKLIGHT_COMPAT) keeps existing userspace
+working transparently.
+
+The following compositors have implemented matching support, although they
+need to be changed again for items modified in v10 (the dropped cap):
+ * Kwin: https://invent.kde.org/plasma/kwin/-/merge_requests/9298
+ * Mutter: https://gitlab.gnome.org/swick/mutter/-/commits/wip/kms-luminance-prop
+ * Wlroots: https://gitlab.freedesktop.org/wlroots/wlroots/-/merge_requests/5384
+
+I've tested this series using modetest on amdgpu.
+
+The series is also available on this branch for easy testing.
+
+https://git.kernel.org/pub/scm/linux/kernel/git/superm1/linux.git/log/?h=superm1/backlight-property-v13
+
 Signed-off-by: Mario Limonciello <superm1@kernel.org>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.c |  3 ++
- drivers/gpu/drm/amd/amdgpu/amdgpu_device.c | 63 +++++++++++-------------------
- drivers/gpu/drm/amd/include/amd_pcie.h     |  2 +
- drivers/gpu/drm/amd/pm/swsmu/amdgpu_smu.c  |  6 ++-
- drivers/gpu/drm/amd/pm/swsmu/smu_cmn.c     |  2 +-
- 5 files changed, 32 insertions(+), 44 deletions(-)
+Changes in v13:
+ * Rebased onto drm-misc-next
+ * Core: added a generic /sys/class/backlight compatibility layer backed
+   by the connector LUMINANCE property (DRM_LUMINANCE_BACKLIGHT_COMPAT,
+   default y when BACKLIGHT_CLASS_DEVICE is reachable) with bidirectional
+   sysfs <-> atomic KMS synchronization and KUnit tests, so existing
+   userspace continues working when DRM_LUMINANCE is enabled (Ville)
+ * Core and amdgpu KUnit tests: switched from the removed
+   drm_atomic_helper_connector_reset() to
+   drm_mode_config_create_initial_state() (Intel CI)
+ * panel: suppress generic compat backlight registration since drm_panel
+   already exposes its hardware driver's backlight class device
+ * amdgpu: drop LUMINANCE panels from the unlocked commit-tail retry loop
+   to avoid cross-CRTC brightness races and post-plane-commit PSR/Replay
+   exits (Sashiko)
+ * amdgpu KUnit: drop duplicate drmm_mode_config_init() calls in
+   setup_test_connector() and dm_test_register_backlight_device_success()
+   since dm_kunit_alloc_adev() already initializes mode_config (Sashiko)
+ * gud: serialize GUD_REQ_SET_STATE_CHECK and GUD_REQ_SET_STATE_COMMIT
+   under a new state_lock mutex and re-send/commit the full display state
+   from gud_crtc_atomic_enable() and gud_connector_set_luminance() so
+   nonblocking luminance or TEST_ONLY commits cannot clobber staged state
+   (Sashiko)
+ * ssd130x: adapted to upstream device_info->init() and
+   device_info->set_contrast() callbacks (including SSD1322 support)
+ * Link to v12: https://lore.kernel.org/dri-devel/20261119-superm1-backlight-property-v12-0-89d5217d3618@amd.com/
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.c
-index 816d8817f0b2f..821d9f2ae4625 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd.c
-@@ -680,6 +680,9 @@ int amdgpu_amdkfd_get_pcie_bandwidth_mbytes(struct amdgpu_device *adev, bool is_
- 	case CAIL_PCIE_LINK_SPEED_SUPPORT_GEN5:
- 		gen_speed_mbits_factor = 32000;
- 		break;
-+	case CAIL_PCIE_LINK_SPEED_SUPPORT_GEN6:
-+		gen_speed_mbits_factor = 64000;
-+		break;
- 	}
- 
- 	return (num_lanes_factor * gen_speed_mbits_factor)/BITS_PER_BYTE;
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-index d7640da9f6de0..8e62c58c46f4c 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-@@ -5961,53 +5961,34 @@ static void amdgpu_device_get_pcie_info(struct amdgpu_device *adev)
- 						  CAIL_ASIC_PCIE_LINK_SPEED_SUPPORT_GEN2 |
- 						  CAIL_ASIC_PCIE_LINK_SPEED_SUPPORT_GEN3);
- 		} else {
--			if (speed_cap == PCIE_SPEED_32_0GT)
--				adev->pm.pcie_gen_mask |= (CAIL_ASIC_PCIE_LINK_SPEED_SUPPORT_GEN1 |
--							  CAIL_ASIC_PCIE_LINK_SPEED_SUPPORT_GEN2 |
--							  CAIL_ASIC_PCIE_LINK_SPEED_SUPPORT_GEN3 |
--							  CAIL_ASIC_PCIE_LINK_SPEED_SUPPORT_GEN4 |
--							  CAIL_ASIC_PCIE_LINK_SPEED_SUPPORT_GEN5);
--			else if (speed_cap == PCIE_SPEED_16_0GT)
--				adev->pm.pcie_gen_mask |= (CAIL_ASIC_PCIE_LINK_SPEED_SUPPORT_GEN1 |
--							  CAIL_ASIC_PCIE_LINK_SPEED_SUPPORT_GEN2 |
--							  CAIL_ASIC_PCIE_LINK_SPEED_SUPPORT_GEN3 |
--							  CAIL_ASIC_PCIE_LINK_SPEED_SUPPORT_GEN4);
--			else if (speed_cap == PCIE_SPEED_8_0GT)
--				adev->pm.pcie_gen_mask |= (CAIL_ASIC_PCIE_LINK_SPEED_SUPPORT_GEN1 |
--							  CAIL_ASIC_PCIE_LINK_SPEED_SUPPORT_GEN2 |
--							  CAIL_ASIC_PCIE_LINK_SPEED_SUPPORT_GEN3);
--			else if (speed_cap == PCIE_SPEED_5_0GT)
--				adev->pm.pcie_gen_mask |= (CAIL_ASIC_PCIE_LINK_SPEED_SUPPORT_GEN1 |
--							  CAIL_ASIC_PCIE_LINK_SPEED_SUPPORT_GEN2);
--			else
--				adev->pm.pcie_gen_mask |= CAIL_ASIC_PCIE_LINK_SPEED_SUPPORT_GEN1;
-+			if (speed_cap >= PCIE_SPEED_64_0GT)
-+				adev->pm.pcie_gen_mask |= CAIL_ASIC_PCIE_LINK_SPEED_SUPPORT_GEN6;
-+			if (speed_cap >= PCIE_SPEED_32_0GT)
-+				adev->pm.pcie_gen_mask |= CAIL_ASIC_PCIE_LINK_SPEED_SUPPORT_GEN5;
-+			if (speed_cap >= PCIE_SPEED_16_0GT)
-+				adev->pm.pcie_gen_mask |= CAIL_ASIC_PCIE_LINK_SPEED_SUPPORT_GEN4;
-+			if (speed_cap >= PCIE_SPEED_8_0GT)
-+				adev->pm.pcie_gen_mask |= CAIL_ASIC_PCIE_LINK_SPEED_SUPPORT_GEN3;
-+			if (speed_cap >= PCIE_SPEED_5_0GT)
-+				adev->pm.pcie_gen_mask |= CAIL_ASIC_PCIE_LINK_SPEED_SUPPORT_GEN2;
-+			adev->pm.pcie_gen_mask |= CAIL_ASIC_PCIE_LINK_SPEED_SUPPORT_GEN1;
- 		}
- 		/* platform caps */
- 		if (platform_speed_cap == PCI_SPEED_UNKNOWN) {
- 			adev->pm.pcie_gen_mask |= (CAIL_PCIE_LINK_SPEED_SUPPORT_GEN1 |
- 						   CAIL_PCIE_LINK_SPEED_SUPPORT_GEN2);
- 		} else {
--			if (platform_speed_cap == PCIE_SPEED_32_0GT)
--				adev->pm.pcie_gen_mask |= (CAIL_PCIE_LINK_SPEED_SUPPORT_GEN1 |
--							   CAIL_PCIE_LINK_SPEED_SUPPORT_GEN2 |
--							   CAIL_PCIE_LINK_SPEED_SUPPORT_GEN3 |
--							   CAIL_PCIE_LINK_SPEED_SUPPORT_GEN4 |
--							   CAIL_PCIE_LINK_SPEED_SUPPORT_GEN5);
--			else if (platform_speed_cap == PCIE_SPEED_16_0GT)
--				adev->pm.pcie_gen_mask |= (CAIL_PCIE_LINK_SPEED_SUPPORT_GEN1 |
--							   CAIL_PCIE_LINK_SPEED_SUPPORT_GEN2 |
--							   CAIL_PCIE_LINK_SPEED_SUPPORT_GEN3 |
--							   CAIL_PCIE_LINK_SPEED_SUPPORT_GEN4);
--			else if (platform_speed_cap == PCIE_SPEED_8_0GT)
--				adev->pm.pcie_gen_mask |= (CAIL_PCIE_LINK_SPEED_SUPPORT_GEN1 |
--							   CAIL_PCIE_LINK_SPEED_SUPPORT_GEN2 |
--							   CAIL_PCIE_LINK_SPEED_SUPPORT_GEN3);
--			else if (platform_speed_cap == PCIE_SPEED_5_0GT)
--				adev->pm.pcie_gen_mask |= (CAIL_PCIE_LINK_SPEED_SUPPORT_GEN1 |
--							   CAIL_PCIE_LINK_SPEED_SUPPORT_GEN2);
--			else
--				adev->pm.pcie_gen_mask |= CAIL_PCIE_LINK_SPEED_SUPPORT_GEN1;
--
-+			if (platform_speed_cap >= PCIE_SPEED_64_0GT)
-+				adev->pm.pcie_gen_mask |= CAIL_PCIE_LINK_SPEED_SUPPORT_GEN6;
-+			if (platform_speed_cap >= PCIE_SPEED_32_0GT)
-+				adev->pm.pcie_gen_mask |= CAIL_PCIE_LINK_SPEED_SUPPORT_GEN5;
-+			if (platform_speed_cap >= PCIE_SPEED_16_0GT)
-+				adev->pm.pcie_gen_mask |= CAIL_PCIE_LINK_SPEED_SUPPORT_GEN4;
-+			if (platform_speed_cap >= PCIE_SPEED_8_0GT)
-+				adev->pm.pcie_gen_mask |= CAIL_PCIE_LINK_SPEED_SUPPORT_GEN3;
-+			if (platform_speed_cap >= PCIE_SPEED_5_0GT)
-+				adev->pm.pcie_gen_mask |= CAIL_PCIE_LINK_SPEED_SUPPORT_GEN2;
-+			adev->pm.pcie_gen_mask |= CAIL_PCIE_LINK_SPEED_SUPPORT_GEN1;
- 		}
- 	}
- 	if (adev->pm.pcie_mlw_mask == 0) {
-diff --git a/drivers/gpu/drm/amd/include/amd_pcie.h b/drivers/gpu/drm/amd/include/amd_pcie.h
-index a08611cb80411..f0fb1cf5198fe 100644
---- a/drivers/gpu/drm/amd/include/amd_pcie.h
-+++ b/drivers/gpu/drm/amd/include/amd_pcie.h
-@@ -29,6 +29,7 @@
- #define CAIL_PCIE_LINK_SPEED_SUPPORT_GEN3        0x00040000
- #define CAIL_PCIE_LINK_SPEED_SUPPORT_GEN4        0x00080000
- #define CAIL_PCIE_LINK_SPEED_SUPPORT_GEN5        0x00100000
-+#define CAIL_PCIE_LINK_SPEED_SUPPORT_GEN6        0x00200000
- #define CAIL_PCIE_LINK_SPEED_SUPPORT_MASK        0xFFFF0000
- #define CAIL_PCIE_LINK_SPEED_SUPPORT_SHIFT       16
- 
-@@ -38,6 +39,7 @@
- #define CAIL_ASIC_PCIE_LINK_SPEED_SUPPORT_GEN3   0x00000004
- #define CAIL_ASIC_PCIE_LINK_SPEED_SUPPORT_GEN4   0x00000008
- #define CAIL_ASIC_PCIE_LINK_SPEED_SUPPORT_GEN5   0x00000010
-+#define CAIL_ASIC_PCIE_LINK_SPEED_SUPPORT_GEN6   0x00000020
- #define CAIL_ASIC_PCIE_LINK_SPEED_SUPPORT_MASK   0x0000FFFF
- #define CAIL_ASIC_PCIE_LINK_SPEED_SUPPORT_SHIFT  0
- 
-diff --git a/drivers/gpu/drm/amd/pm/swsmu/amdgpu_smu.c b/drivers/gpu/drm/amd/pm/swsmu/amdgpu_smu.c
-index 683862ba82d44..2bc51afce77a9 100644
---- a/drivers/gpu/drm/amd/pm/swsmu/amdgpu_smu.c
-+++ b/drivers/gpu/drm/amd/pm/swsmu/amdgpu_smu.c
-@@ -1823,7 +1823,9 @@ static int smu_smc_hw_setup(struct smu_context *smu)
- 		}
- 	}
- 
--	if (adev->pm.pcie_gen_mask & CAIL_PCIE_LINK_SPEED_SUPPORT_GEN5)
-+	if (adev->pm.pcie_gen_mask & CAIL_PCIE_LINK_SPEED_SUPPORT_GEN6)
-+		pcie_gen = 5;
-+	else if (adev->pm.pcie_gen_mask & CAIL_PCIE_LINK_SPEED_SUPPORT_GEN5)
- 		pcie_gen = 4;
- 	else if (adev->pm.pcie_gen_mask & CAIL_PCIE_LINK_SPEED_SUPPORT_GEN4)
- 		pcie_gen = 3;
-@@ -1835,7 +1837,7 @@ static int smu_smc_hw_setup(struct smu_context *smu)
- 		pcie_gen = 0;
- 
- 	/* Bit 31:16: LCLK DPM level. 0 is DPM0, and 1 is DPM1
--	 * Bit 15:8:  PCIE GEN, 0 to 3 corresponds to GEN1 to GEN4
-+	 * Bit 15:8:  PCIE GEN, 0 to 5 corresponds to GEN1 to GEN6
- 	 * Bit 7:0:   PCIE lane width, 1 to 7 corresponds is x1 to x32
- 	 */
- 	if (adev->pm.pcie_mlw_mask & CAIL_PCIE_LINK_WIDTH_SUPPORT_X32)
-diff --git a/drivers/gpu/drm/amd/pm/swsmu/smu_cmn.c b/drivers/gpu/drm/amd/pm/swsmu/smu_cmn.c
-index 2bd3ea17e7897..7871b4fac89f0 100644
---- a/drivers/gpu/drm/amd/pm/swsmu/smu_cmn.c
-+++ b/drivers/gpu/drm/amd/pm/swsmu/smu_cmn.c
-@@ -1500,7 +1500,7 @@ int smu_cmn_dpm_pcie_gen_idx(int gen)
- 	int ret;
- 
- 	switch (gen) {
--	case 1 ... 5:
-+	case 1 ... 6:
- 		ret = gen - 1;
- 		break;
- 	default:
+Changes in v12:
+ * Collected Acked-by and Reviewed-by tags from Javier on the bridge,
+   panel, bridge_connector, PS8622 and SSD130x patches
+ * amdgpu: let drm_atomic_helper_commit_luminance_enables() reprogram
+   LUMINANCE panels after a modeset instead of amdgpu_dm_commit_streams(),
+   which restored a stale cached level, raced with concurrent luminance
+   commits and exited PSR/Replay/IPS on unaffected panels; always program
+   the level from .set_luminance and retry unapplied levels in the commit
+   tail (Sashiko)
+ * panel: only store the brightness while the panel is disabled, leaving
+   the hardware update to drm_panel_enable(), and skip unchanged updates
+   (Sashiko)
+ * nouveau: clamp the initial brightness before attaching the property, an
+   out of range hardware level failed the device probe (Sashiko)
+ * gud: resend the display state with the new luminance from
+   .set_luminance and apply it, instead of mirroring LUMINANCE into
+   tv.brightness which forced a modeset and rejected commits without
+   DRM_MODE_ATOMIC_ALLOW_MODESET (Sashiko)
+ * ps8622: keep restoring the backlight class device brightness from its
+   properties, a blanked backlight clobbered the cached level while the
+   bridge was disabled (Sashiko)
+ * ssd130x: drop the enabled flag, the atomic helpers only call the
+   luminance callbacks while the pipeline is active (Javier)
+ * Link to v11: https://lore.kernel.org/dri-devel/20261103-superm1-backlight-property-v11-0-00cce7b2ba22@kernel.org/
+
+Changes in v11:
+ * Rebased on drm-tip (fixes Intel CI failing to apply the KUnit patch)
+ * Squashed the amdgpu KUnit fixture update into the amdgpu luminance
+   patch and moved the bios_scratch_reg_offset fix before it, so every
+   commit builds and passes KUnit
+ * Dropped drm/radeon and drm/gma500 patches: both are non-atomic drivers,
+   so userspace can't use an atomic connector property there (Sashiko)
+ * Restored the unconditional select of BACKLIGHT_CLASS_DEVICE in all
+   migrated drivers, fixing ACPI_VIDEO unmet dependencies and link
+   failures (Sashiko)
+ * Core: don't call .disable_luminance when entering self refresh, and
+   only call .set_luminance when the luminance changes or on a modeset
+   that isn't a self refresh exit (Leo Li, Sashiko)
+ * Drivers on ACPI systems (amdgpu, i915/xe) only attach LUMINANCE when
+   acpi_video_backlight_use_native() allows it, keeping the acpi_video
+   fallback otherwise (Sashiko)
+ * Non-atomic paths (legacy non-DC amdgpu, nouveau NV04 and
+   nouveau.atomic=0) keep the backlight class device (Sashiko)
+ * bridge/panel: removed rebase artifacts from drm_bridge.h/drm_panel.h,
+   fixed an invalid container_of() in the panel bridge, cleaned up the
+   connector on error, and left backlight power to drm_panel_enable()/
+   drm_panel_disable() (Sashiko)
+ * bridge_connector: dropped .disable_luminance, which clobbered the
+   bridge's saved level
+ * amdgpu: restore brightness after GPU reset and modesets for LUMINANCE
+   panels, and skip programming unchanged values (Leo Li, Sashiko)
+ * amdgpu KUnit: fixed connector_type IDA mismatch (Sashiko)
+ * amdgpu: seed LUMINANCE from the hardware level; left the unrelated
+   privacy screen code in commit_tail unchanged
+ * i915: fall back to the backlight class device if attaching LUMINANCE
+   fails
+ * panel: don't attach LUMINANCE for panel bridges attached after device
+   registration, and update brightness under the backlight ops_lock
+ * ps8622: program the committed luminance in pre_enable
+ * i915: enable the backlight at the committed level, and fix the build
+   with BACKLIGHT_CLASS_DEVICE=n (Sashiko)
+ * nouveau: call the luminance helpers from the NV50 commit tail, attach
+   the property before drm_dev_register(), and fix a stale eDP brightness
+   on the class device path (Sashiko)
+ * gud: apply LUMINANCE within the atomic commit instead of a worker,
+   fixing an endless commit loop, a use-after-free on disconnect and
+   brightness clobbering; attach the property at init (Sashiko)
+ * ps8622: track internal PWM mode explicitly and don't touch I2C while
+   powered down (Sashiko)
+ * ssd130x: register the backlight device only without DRM_LUMINANCE,
+   use the committed contrast on enable, don't clobber it on disable,
+   skip writes while unpowered, and unify contrast dispatch (Sashiko)
+ * Known limitation: with DRM_LUMINANCE, amdgpu ATIF firmware brightness
+   requests are not forwarded (i915 OpRegion ASLE requests are already
+   ignored when native backlight control is in use)
+ * Link to v10: https://lore.kernel.org/dri-devel/20261102-superm1-backlight-property-v10-0-b2a6f24131f5@kernel.org/
+
+Changes in v10:
+
+* Split patch 7 (panel/bridge connector luminance forwarding) into three
+   separate patches:
+  - drm/bridge: add connector luminance operations
+  - drm/panel: add connector luminance forwarding
+  - drm/bridge_connector: add luminance support
+ * Dropped MIPI-DBI tiny driver migrations and the new mipi_dbi connector
+   luminance helpers (Javier): backlight is always NULL when
+   CONFIG_BACKLIGHT_CLASS_DEVICE is disabled, so these drivers can't
+   support LUMINANCE without DT binding changes or a new
+   CONFIG_BACKLIGHT_SYSFS option. Will revisit later.
+ * Added IS_ENABLED(CONFIG_DRM_LUMINANCE) conditional guards to all
+   individual DRM driver patches that call drm_connector_attach_luminance_property()
+ * Moved the LUMINANCE property patch after the new "Add support for a
+   DRM backlight capability" patch to better separate backlight vs
+   luminance functionality
+ * Link to v9: https://lore.kernel.org/dri-devel/20261002190030.211356-1-mario.limonciello@amd.com/
+
+To: Maxime Ripard <mripard@kernel.org>
+To: Alex Deucher <alexander.deucher@amd.com>
+To: Jani Nikula <jani.nikula@linux.intel.com>
+To: Javier Martinez Canillas <javierm@redhat.com>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+To: Thomas Zimmermann <tzimmermann@suse.de>
+To: David Airlie <airlied@gmail.com>
+To: Simona Vetter <simona@ffwll.ch>
+To: Harry Wentland <harry.wentland@amd.com>
+To: Leo Li <sunpeng.li@amd.com>
+To: Rodrigo Siqueira <siqueira@igalia.com>
+Cc: Xaver Hugl <xaver.hugl@gmail.com>
+Cc: dri-devel@lists.freedesktop.org
+Cc: linux-kernel@vger.kernel.org
+Cc: amd-gfx@lists.freedesktop.org
+Cc: intel-gfx@lists.freedesktop.org
+Cc: intel-xe@lists.freedesktop.org
+Cc: nouveau@lists.freedesktop.org
 
 ---
-base-commit: 75a5e1b6b3661c3f946885d01eebeb6b031035ef
-change-id: 20261228-fdo-6368-bf45ef332057
+Mario Limonciello (12):
+      drm: add connector LUMINANCE property
+      drm: add backlight class compatibility for connector LUMINANCE
+      drm/amd/display: Pass up errors reading actual brightness
+      drm/amd: add luminance property support
+      drm/i915/display: add luminance property support
+      drm/bridge: add connector luminance operations
+      drm/panel: add connector luminance forwarding
+      drm/bridge_connector: add luminance support
+      drm/nouveau: add connector luminance support
+      drm/gud: add connector luminance support
+      drm/bridge: add PS8622 connector luminance support
+      drm/solomon: add SSD130x connector luminance support
+
+Mario Limonciello (AMD) (1):
+      drm/amdgpu: Check bios_scratch_reg_offset in backlight level helper
+
+ drivers/gpu/drm/Kconfig                            |  31 +++
+ drivers/gpu/drm/Makefile                           |   1 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu_atombios.c       |   7 +-
+ drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c  |  23 +-
+ drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h  |   7 +
+ .../amd/display/amdgpu_dm/amdgpu_dm_backlight.c    |  90 ++++++-
+ .../amd/display/amdgpu_dm/amdgpu_dm_backlight.h    |   5 +-
+ .../amd/display/amdgpu_dm/amdgpu_dm_connector.c    |   5 +-
+ .../amdgpu_dm/tests/amdgpu_dm_backlight_test.c     |  70 +++++-
+ .../amdgpu_dm/tests/amdgpu_dm_kunit_helpers.c      |   7 +-
+ drivers/gpu/drm/bridge/parade-ps8622.c             |  66 ++++-
+ drivers/gpu/drm/display/drm_bridge_connector.c     |  39 +++
+ drivers/gpu/drm/drm_atomic_helper.c                | 102 +++++++-
+ drivers/gpu/drm/drm_atomic_state_helper.c          |   7 +
+ drivers/gpu/drm/drm_atomic_uapi.c                  |   5 +
+ drivers/gpu/drm/drm_connector.c                    |  63 +++++
+ drivers/gpu/drm/drm_crtc_internal.h                |  31 +++
+ drivers/gpu/drm/drm_luminance_backlight.c          | 275 +++++++++++++++++++++
+ drivers/gpu/drm/drm_panel.c                        | 104 ++++++++
+ drivers/gpu/drm/gud/gud_connector.c                |  56 ++++-
+ drivers/gpu/drm/gud/gud_drv.c                      |   2 +
+ drivers/gpu/drm/gud/gud_internal.h                 |   6 +-
+ drivers/gpu/drm/gud/gud_pipe.c                     | 201 +++++++++------
+ drivers/gpu/drm/i915/display/icl_dsi.c             |   1 +
+ drivers/gpu/drm/i915/display/intel_backlight.c     |  74 +++++-
+ drivers/gpu/drm/i915/display/intel_backlight.h     |   1 +
+ drivers/gpu/drm/i915/display/intel_display.c       |   2 +
+ drivers/gpu/drm/i915/display/intel_dp.c            |   1 +
+ drivers/gpu/drm/i915/display/intel_lvds.c          |   1 +
+ drivers/gpu/drm/i915/display/intel_panel.c         |   8 +-
+ drivers/gpu/drm/i915/display/vlv_dsi.c             |   1 +
+ drivers/gpu/drm/nouveau/dispnv50/disp.c            |  13 +-
+ drivers/gpu/drm/nouveau/nouveau_backlight.c        | 154 ++++++++++--
+ drivers/gpu/drm/nouveau/nouveau_connector.c        |   3 +
+ drivers/gpu/drm/nouveau/nouveau_connector.h        |  23 ++
+ drivers/gpu/drm/nouveau/nouveau_drm.c              |   6 +
+ drivers/gpu/drm/solomon/ssd130x.c                  |  74 +++++-
+ drivers/gpu/drm/tests/drm_connector_test.c         | 136 ++++++++++
+ include/drm/drm_atomic_helper.h                    |   3 +
+ include/drm/drm_bridge.h                           |  20 ++
+ include/drm/drm_connector.h                        |  65 +++++
+ include/drm/drm_modeset_helper_vtables.h           |  28 +++
+ include/drm/drm_panel.h                            |   4 +
+ 43 files changed, 1649 insertions(+), 172 deletions(-)
+---
+base-commit: 5eb3613c6c87bfb44d8c5758d021aee28320622b
+change-id: 20261101-superm1-backlight-property-1ee9b1a4b24d
 
 Best regards,
 --  
