@@ -2,39 +2,39 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 361F7606A31F
-	for <amd-gfx@archiver.kernel.org>; Mon, 28 Dec 2026 17:16:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10C70606A31F
+	for <amd-gfx@archiver.kernel.org>; Mon, 28 Dec 2026 17:16:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LdibX7wk
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FWYPo4vh
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id ACE2610F0A6;
-	Mon, 28 Dec 2026 17:16:46 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6E4D810F08E;
+	Mon, 28 Dec 2026 17:16:51 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8A6F810F03A;
- Mon, 28 Dec 2026 17:16:30 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4756C10F037;
+ Mon, 28 Dec 2026 17:16:25 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id EB016613FF;
- Mon, 28 Dec 2026 17:16:29 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EB981F008B3;
- Mon, 28 Dec 2026 17:16:28 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id B676C61375;
+ Mon, 28 Dec 2026 17:16:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E07FE1F000DD;
+ Mon, 28 Dec 2026 17:16:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798478189;
- bh=CIru++/vQwN9FRyzZg5WngDuQweT5fUJThi+CRBuJcs=;
+ s=k20260515; t=1798478184;
+ bh=eq+BXN8y8FHBTaQIBXcLFF96LKwVTIyvwKCEibKsjkA=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc;
- b=LdibX7wkgEJhzBRGBqkSQ/NZzE6dX74mtcLpOlyWqQU0q3s3sBvqe6tYNUNh/Fs+9
- zjV/dABrDpdGGdFtdthhhngprJVv5eRd5fQorquC5uOJstkxlFEsFj0TJfnI1cHWWo
- X9Nz/KWsHsSNNod3VEMO8SUYCvwRr7foyVmSRMTgaZoDSVGbqKRGp5v4y2mZuoqG+d
- zf8X30iz09OGYjdZae5UpHOsZWMe7ZzF8Lo5ZMJVoZq9xzh/9HT5Mny8mGoXXZtiVD
- HGWltr3/vpWHcdEGzeebmjevizK1hk0zRbrwbdzKJIOU4IrUiAi4mO28CvqLt06Wkt
- 9wWn4VZImBzag==
+ b=FWYPo4vhJWzNbacKqrnqOjOq3OzYX/oCKM0ya6UlGcDyKYGL/fSQ7zC3eAXFJEAy+
+ Xz04+Uxg+3zW5EGOCWOpc9wuLTSwomdyuxIMbht0CKtHRc4WA7UerfU9rqWiB7gzFz
+ lkO3s7ijKGbIk1DVNyernN2mPs/UnSCeNTsRon45wcuC5p43JjBcJWuD+hTSDNIwUX
+ KogJeweHIddYugstcDn6Of1LBqrqReOS1B96WvUpj5Wp26NJDifBcVMN6vSNHUGZfK
+ sExlJzCpDyA+/oI2TxDGa64d2/xc1dqRabsahup9lwhvQNmi+GcbJPd3Rxr3Cx6TuV
+ YqXHTdKlx8PXA==
 From: "Mario Limonciello (AMD)" <superm1@kernel.org>
-Date: Mon, 28 Dec 2026 11:16:06 -0600
-Subject: [PATCH v13 11/13] drm/gud: add connector luminance support
+Date: Mon, 28 Dec 2026 11:16:03 -0600
+Subject: [PATCH v13 08/13] drm/panel: add connector luminance forwarding
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-superm1-backlight-property-v13-11-ad85c77ae277@kernel.org>
+Message-Id: <20261228-superm1-backlight-property-v13-8-ad85c77ae277@kernel.org>
 References: <20261228-superm1-backlight-property-v13-0-ad85c77ae277@kernel.org>
 In-Reply-To: <20261228-superm1-backlight-property-v13-0-ad85c77ae277@kernel.org>
 To: Maxime Ripard <mripard@kernel.org>, 
@@ -72,462 +72,205 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Mario Limonciello <mario.limonciello@amd.com>
 
-Expose GUD display brightness through the connector LUMINANCE property
-when DRM_LUMINANCE is enabled.
+Add helpers that expose a panel backlight through the connector
+LUMINANCE property and forward connector updates to the backlight
+backend.
 
-The device receives brightness as part of its display state and the
-protocol has no dedicated brightness request. The backlight class device
-works around that with a full modeset, which userspace can't rely on for a
-connector property since commits without DRM_MODE_ATOMIC_ALLOW_MODESET
-would be rejected. Send the committed luminance with the state check
-during a modeset, and for a luminance-only commit resend the current
-configuration with the new value and apply it with a state commit.
+Hook the helpers into panel bridges that create their own connector.
+Panels consumed directly, or by a panel bridge attached with
+DRM_BRIDGE_ATTACH_NO_CONNECTOR, remain unchanged. Turning the backlight
+on and off is left to drm_panel_enable() and drm_panel_disable(), which
+already honour self refresh.
 
+The panel backlight remains the hardware backend and keeps its
+/sys/class/backlight device, which is owned by the backlight driver.
+
+Acked-by: Javier Martinez Canillas <javierm@redhat.com>
 Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
+
 ---
 v13:
- * Serialize GUD_REQ_SET_STATE_CHECK and GUD_REQ_SET_STATE_COMMIT under
-   gdrm->state_lock and re-send/commit the display state from
-   gud_crtc_atomic_enable() and gud_connector_set_luminance() so
-   nonblocking luminance or TEST_ONLY commits cannot clobber staged state
-   (Sashiko)
+ * Suppress generic compat backlight registration since drm_panel already
+   exposes its hardware driver's backlight class device
 v12:
- * Resend the display state with the new luminance from .set_luminance
-   and apply it, instead of mirroring LUMINANCE into tv.brightness in
-   atomic check which forced a modeset and rejected commits without
-   DRM_MODE_ATOMIC_ALLOW_MODESET (Sashiko)
+ * Only store the brightness while the panel is disabled, leaving the
+   hardware update to backlight_enable() in drm_panel_enable(), and skip
+   the update when the brightness is unchanged (Sashiko)
+ * Clamp the initial brightness to the maximum before attaching the
+   property
+ * Add tag
 v11:
- * Apply LUMINANCE in the atomic commit instead of a worker, fixing an
-   endless commit loop, a use-after-free on disconnect and brightness
-   being clobbered on DPMS off (Sashiko)
- * Attach the property at connector init (Sashiko)
- * Keep selecting BACKLIGHT_CLASS_DEVICE (Sashiko)
+ * Don't remove drm_panel.h stubs (rebase artifact, Sashiko)
+ * Use drm_connector_to_panel() rather than an invalid panel_bridge
+   container_of() (Sashiko)
+ * Clean up the connector if attaching the property fails (Sashiko)
+ * Drop .disable_luminance and program the committed level before
+   drm_panel_enable() (Sashiko)
+ * Don't attach the property when the panel bridge is attached after the
+   device is registered, which would WARN
+ * Update brightness under the backlight ops_lock
+v10:
+ * Split panel support out of the combined panel and bridge patch
+ * Limit integration to panel bridges that own their connector
 ---
- drivers/gpu/drm/gud/gud_connector.c |  56 ++++++++--
- drivers/gpu/drm/gud/gud_drv.c       |   2 +
- drivers/gpu/drm/gud/gud_internal.h  |   6 +-
- drivers/gpu/drm/gud/gud_pipe.c      | 201 ++++++++++++++++++++++--------------
- 4 files changed, 181 insertions(+), 84 deletions(-)
+ drivers/gpu/drm/drm_panel.c | 104 ++++++++++++++++++++++++++++++++++++++++++++
+ include/drm/drm_panel.h     |   4 ++
+ 2 files changed, 108 insertions(+)
 
-diff --git a/drivers/gpu/drm/gud/gud_connector.c b/drivers/gpu/drm/gud/gud_connector.c
-index ba607b66d2370..78f20dbd83af1 100644
---- a/drivers/gpu/drm/gud/gud_connector.c
-+++ b/drivers/gpu/drm/gud/gud_connector.c
-@@ -13,6 +13,7 @@
- #include <drm/drm_edid.h>
- #include <drm/drm_encoder.h>
- #include <drm/drm_file.h>
-+#include <drm/drm_framebuffer.h>
- #include <drm/drm_modeset_helper_vtables.h>
- #include <drm/drm_print.h>
- #include <drm/drm_probe_helper.h>
-@@ -314,17 +315,47 @@ static int gud_connector_atomic_check(struct drm_connector *connector,
- 	return 0;
+diff --git a/drivers/gpu/drm/drm_panel.c b/drivers/gpu/drm/drm_panel.c
+index 26d9378563f5c..2f0079e9080e5 100644
+--- a/drivers/gpu/drm/drm_panel.c
++++ b/drivers/gpu/drm/drm_panel.c
+@@ -57,9 +57,18 @@ static int panel_bridge_connector_get_modes(struct drm_connector *connector)
+ 	return drm_panel_get_modes(panel, connector);
  }
  
-+/*
-+ * The device receives brightness as part of its display state, there is no
-+ * dedicated request. Resend the current configuration with the new luminance
-+ * and apply it, so that a luminance change doesn't need a modeset.
-+ */
-+static void gud_connector_set_luminance(const struct drm_connector_state *conn_state)
++static void
++panel_bridge_connector_set_luminance(const struct drm_connector_state *conn_state)
 +{
-+	struct drm_connector *connector = conn_state->connector;
-+	struct gud_device *gdrm = to_gud_device(connector->dev);
-+	struct drm_crtc_state *crtc_state = conn_state->crtc->state;
-+	struct drm_plane_state *plane_state = gdrm->plane.state;
-+	int ret;
++	struct drm_panel *panel = drm_connector_to_panel(conn_state->connector);
 +
-+	/*
-+	 * gud_crtc_atomic_enable() already sent and committed the display
-+	 * state with the committed luminance for modesets.
-+	 */
-+	if (drm_atomic_crtc_needs_modeset(crtc_state))
-+		return;
-+
-+	if (drm_WARN_ON_ONCE(connector->dev, !plane_state->fb))
-+		return;
-+
-+	ret = gud_state_commit(gdrm, &crtc_state->mode, plane_state->fb->format,
-+			       plane_state->rotation, conn_state);
-+	if (ret)
-+		gud_conn_err(connector, "Failed to set luminance", ret);
++	drm_panel_set_luminance(panel, conn_state->luminance);
 +}
 +
- static const struct drm_connector_helper_funcs gud_connector_helper_funcs = {
- 	.detect_ctx = gud_connector_detect,
- 	.get_modes = gud_connector_get_modes,
- 	.atomic_check = gud_connector_atomic_check,
-+	.set_luminance = gud_connector_set_luminance,
+ static const struct drm_connector_helper_funcs
+ panel_bridge_connector_helper_funcs = {
+ 	.get_modes = panel_bridge_connector_get_modes,
++	.set_luminance = panel_bridge_connector_set_luminance,
  };
  
- static int gud_connector_late_register(struct drm_connector *connector)
- {
- 	struct gud_connector *gconn = to_gud_connector(connector);
+ static const struct drm_connector_funcs panel_bridge_connector_funcs = {
+@@ -94,6 +103,12 @@ static int panel_bridge_attach(struct drm_bridge *bridge,
  
--	if (gconn->initial_brightness < 0)
-+	if (IS_ENABLED(CONFIG_DRM_LUMINANCE) || gconn->initial_brightness < 0)
- 		return 0;
+ 	drm_panel_bridge_set_orientation(connector, bridge);
  
- 	return gud_connector_backlight_register(gconn);
-@@ -593,10 +624,12 @@ static int gud_connector_add_properties(struct gud_device *gdrm, struct gud_conn
- 	return ret;
- }
- 
--int gud_connector_fill_properties(struct drm_connector_state *connector_state,
-+int gud_connector_fill_properties(const struct drm_connector_state *connector_state,
- 				  struct gud_property_req *properties)
- {
--	struct gud_connector *gconn = to_gud_connector(connector_state->connector);
-+	struct drm_connector *connector = connector_state->connector;
-+	struct gud_connector *gconn = to_gud_connector(connector);
-+	struct drm_tv_connector_state tv = connector_state->tv;
- 	unsigned int i;
- 
- 	for (i = 0; i < gconn->num_properties; i++) {
-@@ -604,12 +637,16 @@ int gud_connector_fill_properties(struct drm_connector_state *connector_state,
- 		u64 val;
- 
- 		if (prop == GUD_PROPERTY_BACKLIGHT_BRIGHTNESS) {
--			val = connector_state->tv.brightness;
-+			/* The backlight device reuses tv.brightness to avoid subclassing */
-+			if (connector->luminance_property)
-+				val = connector_state->luminance;
-+			else
-+				val = tv.brightness;
- 		} else {
- 			unsigned int *state_val;
- 
--			state_val = gud_connector_tv_state_val(prop, &connector_state->tv);
--			if (drm_WARN_ON_ONCE(connector_state->connector->dev, IS_ERR(state_val)))
-+			state_val = gud_connector_tv_state_val(prop, &tv);
-+			if (drm_WARN_ON_ONCE(connector->dev, IS_ERR(state_val)))
- 				return PTR_ERR(state_val);
- 
- 			val = *state_val;
-@@ -699,6 +736,13 @@ static int gud_connector_create(struct gud_device *gdrm, unsigned int index,
- 		return ret;
- 	}
- 
-+	if (IS_ENABLED(CONFIG_DRM_LUMINANCE) && gconn->initial_brightness >= 0) {
-+		ret = drm_connector_attach_luminance_property(connector, 0, 100,
-+							      gconn->initial_brightness);
-+		if (ret)
-+			return ret;
-+	}
-+
- 	gconn->encoder.possible_crtcs = drm_crtc_mask(&gdrm->crtc);
- 	ret = drm_encoder_init(drm, &gconn->encoder, &gud_drm_simple_encoder_funcs_cleanup,
- 			       DRM_MODE_ENCODER_NONE, NULL);
-diff --git a/drivers/gpu/drm/gud/gud_drv.c b/drivers/gpu/drm/gud/gud_drv.c
-index 14f5c33be3c41..1f0951e19fc1a 100644
---- a/drivers/gpu/drm/gud/gud_drv.c
-+++ b/drivers/gpu/drm/gud/gud_drv.c
-@@ -432,6 +432,7 @@ static void gud_free_buffers_and_mutex(void *data)
- 	sg_free_table(&gdrm->bulk_sgt);
- 	vfree(gdrm->bulk_buf);
- 	gdrm->bulk_buf = NULL;
-+	mutex_destroy(&gdrm->state_lock);
- 	mutex_destroy(&gdrm->ctrl_lock);
- }
- 
-@@ -583,6 +584,7 @@ static int gud_probe(struct usb_interface *intf, const struct usb_device_id *id)
- 		return -EINVAL;
- 
- 	mutex_init(&gdrm->ctrl_lock);
-+	mutex_init(&gdrm->state_lock);
- 	mutex_init(&gdrm->damage_lock);
- 	INIT_WORK(&gdrm->work, gud_flush_work);
- 	gud_clear_damage(gdrm);
-diff --git a/drivers/gpu/drm/gud/gud_internal.h b/drivers/gpu/drm/gud/gud_internal.h
-index 95744b0b6c727..ce661de6d7f38 100644
---- a/drivers/gpu/drm/gud/gud_internal.h
-+++ b/drivers/gpu/drm/gud/gud_internal.h
-@@ -37,6 +37,7 @@ struct gud_device {
- 	unsigned int stats_num_errors;
- 
- 	struct mutex ctrl_lock; /* Serialize get/set and status transfers */
-+	struct mutex state_lock; /* Serialize state check and commit transfers */
- 
- 	struct mutex damage_lock; /* Protects the following members: */
- 	struct drm_framebuffer *fb;
-@@ -70,7 +71,10 @@ int gud_plane_atomic_check(struct drm_plane *plane,
- 			   struct drm_atomic_commit *state);
- void gud_plane_atomic_update(struct drm_plane *plane,
- 			     struct drm_atomic_commit *atomic_state);
--int gud_connector_fill_properties(struct drm_connector_state *connector_state,
-+int gud_state_commit(struct gud_device *gdrm, const struct drm_display_mode *mode,
-+		     const struct drm_format_info *format, unsigned int rotation,
-+		     const struct drm_connector_state *connector_state);
-+int gud_connector_fill_properties(const struct drm_connector_state *connector_state,
- 				  struct gud_property_req *properties);
- int gud_get_connectors(struct gud_device *gdrm);
- 
-diff --git a/drivers/gpu/drm/gud/gud_pipe.c b/drivers/gpu/drm/gud/gud_pipe.c
-index 5aa5ac2f37274..d4f5b14a194c1 100644
---- a/drivers/gpu/drm/gud/gud_pipe.c
-+++ b/drivers/gpu/drm/gud/gud_pipe.c
-@@ -450,86 +450,25 @@ static void gud_fb_handle_damage(struct gud_device *gdrm, struct drm_framebuffer
- 	gud_flush_damage(gdrm, fb, src, !drm_gem_is_imported(fb->obj[0]), damage);
- }
- 
--int gud_plane_atomic_check(struct drm_plane *plane,
--			   struct drm_atomic_commit *state)
-+/*
-+ * Send the display configuration to the device with GUD_REQ_SET_STATE_CHECK,
-+ * optionally applying it with GUD_REQ_SET_STATE_COMMIT under gdrm->state_lock
-+ * so concurrent atomic checks cannot overwrite the staged state.
-+ */
-+static int gud_state_set(struct gud_device *gdrm, const struct drm_display_mode *mode,
-+			 const struct drm_format_info *format, unsigned int rotation,
-+			 const struct drm_connector_state *connector_state,
-+			 bool commit)
- {
--	struct gud_device *gdrm = to_gud_device(plane->dev);
--	struct drm_plane_state *old_plane_state = drm_atomic_get_old_plane_state(state, plane);
--	struct drm_plane_state *new_plane_state = drm_atomic_get_new_plane_state(state, plane);
--	struct drm_crtc *crtc = new_plane_state->crtc;
--	struct drm_crtc_state *crtc_state = NULL;
--	const struct drm_display_mode *mode;
--	struct drm_framebuffer *old_fb = old_plane_state->fb;
--	struct drm_connector_state *connector_state = NULL;
--	struct drm_framebuffer *fb = new_plane_state->fb;
--	const struct drm_format_info *format;
--	struct drm_connector *connector;
-+	struct drm_device *drm = &gdrm->drm;
- 	unsigned int i, num_properties;
- 	struct gud_state_req *req;
- 	int idx, ret;
- 	size_t len;
- 
--	if (crtc)
--		crtc_state = drm_atomic_get_new_crtc_state(state, crtc);
--
--	ret = drm_atomic_helper_check_plane_state(new_plane_state, crtc_state,
--						  DRM_PLANE_NO_SCALING,
--						  DRM_PLANE_NO_SCALING,
--						  false, false);
--	if (ret)
--		return ret;
--
--	if (!new_plane_state->visible)
--		return 0;
--
--	if (gdrm->flags & GUD_DISPLAY_FLAG_FULL_UPDATE)
--		new_plane_state->ignore_damage_clips = true;
--
--	if (old_plane_state->rotation != new_plane_state->rotation)
--		crtc_state->mode_changed = true;
--
--	mode = &crtc_state->mode;
--	format = fb->format;
--
--	if (old_fb && old_fb->format != format)
--		crtc_state->mode_changed = true;
--
--	if (!crtc_state->mode_changed && !crtc_state->connectors_changed)
--		return 0;
--
--	/* Only one connector is supported */
--	if (hweight32(crtc_state->connector_mask) != 1)
--		return -EINVAL;
--
- 	if (format->format == DRM_FORMAT_XRGB8888 && gdrm->xrgb8888_emulation_format)
- 		format = gdrm->xrgb8888_emulation_format;
- 
--	for_each_new_connector_in_state(state, connector, connector_state, i) {
--		if (connector_state->crtc)
--			break;
--		connector_state = NULL;
--	}
--
--	/*
--	 * DRM_IOCTL_MODE_OBJ_SETPROPERTY on the rotation property will not have
--	 * the connector included in the state.
--	 */
--	if (!connector_state) {
--		struct drm_connector_list_iter conn_iter;
--
--		drm_connector_list_iter_begin(plane->dev, &conn_iter);
--		drm_for_each_connector_iter(connector, &conn_iter) {
--			if (connector->state->crtc) {
--				connector_state = connector->state;
--				break;
--			}
--		}
--		drm_connector_list_iter_end(&conn_iter);
--	}
--
--	if (drm_WARN_ON_ONCE(plane->dev, !connector_state))
--		return -ENOENT;
--
- 	len = struct_size(req, properties,
- 			  size_add(GUD_PROPERTIES_MAX_NUM, GUD_CONNECTOR_PROPERTIES_MAX_NUM));
- 	req = kzalloc(len, GFP_KERNEL);
-@@ -539,7 +478,7 @@ int gud_plane_atomic_check(struct drm_plane *plane,
- 	gud_from_display_mode(&req->mode, mode);
- 
- 	req->format = gud_from_fourcc(format->format);
--	if (drm_WARN_ON_ONCE(plane->dev, !req->format)) {
-+	if (drm_WARN_ON_ONCE(drm, !req->format)) {
- 		ret = -EINVAL;
- 		goto out;
- 	}
-@@ -558,10 +497,10 @@ int gud_plane_atomic_check(struct drm_plane *plane,
- 		switch (prop) {
- 		case GUD_PROPERTY_ROTATION:
- 			/* DRM UAPI matches the protocol so use value directly */
--			val = new_plane_state->rotation;
-+			val = rotation;
- 			break;
- 		default:
--			drm_WARN_ON_ONCE(plane->dev, 1);
-+			drm_WARN_ON_ONCE(drm, 1);
- 			ret = -EINVAL;
- 			goto out;
- 		}
-@@ -571,11 +510,15 @@ int gud_plane_atomic_check(struct drm_plane *plane,
- 		num_properties++;
- 	}
- 
--	if (drm_dev_enter(fb->dev, &idx)) {
-+	if (drm_dev_enter(drm, &idx)) {
- 		len = struct_size(req, properties, num_properties);
-+		mutex_lock(&gdrm->state_lock);
- 		ret = gud_usb_set(gdrm, GUD_REQ_SET_STATE_CHECK, 0, req, len);
-+		if (!ret && commit)
-+			ret = gud_usb_set(gdrm, GUD_REQ_SET_STATE_COMMIT, 0, NULL, 0);
-+		mutex_unlock(&gdrm->state_lock);
- 		drm_dev_exit(idx);
--	}  else {
-+	} else {
- 		ret = -ENODEV;
- 	}
- out:
-@@ -584,18 +527,122 @@ int gud_plane_atomic_check(struct drm_plane *plane,
- 	return ret;
- }
- 
-+int gud_state_commit(struct gud_device *gdrm, const struct drm_display_mode *mode,
-+		     const struct drm_format_info *format, unsigned int rotation,
-+		     const struct drm_connector_state *connector_state)
-+{
-+	return gud_state_set(gdrm, mode, format, rotation, connector_state, true);
-+}
-+
-+static const struct drm_connector_state *
-+gud_find_active_connector_state(struct drm_device *drm,
-+				struct drm_atomic_commit *state)
-+{
-+	struct drm_connector_state *connector_state;
-+	struct drm_connector *connector;
-+	struct drm_connector_list_iter conn_iter;
-+	unsigned int i;
-+
-+	for_each_new_connector_in_state(state, connector, connector_state, i) {
-+		if (connector_state->crtc)
-+			return connector_state;
-+	}
-+
-+	/*
-+	 * DRM_IOCTL_MODE_OBJ_SETPROPERTY on the rotation property will not have
-+	 * the connector included in the state.
-+	 */
-+	connector_state = NULL;
-+	drm_connector_list_iter_begin(drm, &conn_iter);
-+	drm_for_each_connector_iter(connector, &conn_iter) {
-+		if (connector->state->crtc) {
-+			connector_state = connector->state;
-+			break;
-+		}
-+	}
-+	drm_connector_list_iter_end(&conn_iter);
-+
-+	return connector_state;
-+}
-+
-+int gud_plane_atomic_check(struct drm_plane *plane,
-+			   struct drm_atomic_commit *state)
-+{
-+	struct gud_device *gdrm = to_gud_device(plane->dev);
-+	struct drm_plane_state *old_plane_state = drm_atomic_get_old_plane_state(state, plane);
-+	struct drm_plane_state *new_plane_state = drm_atomic_get_new_plane_state(state, plane);
-+	struct drm_crtc *crtc = new_plane_state->crtc;
-+	struct drm_crtc_state *crtc_state = NULL;
-+	struct drm_framebuffer *old_fb = old_plane_state->fb;
-+	const struct drm_connector_state *connector_state;
-+	struct drm_framebuffer *fb = new_plane_state->fb;
-+	const struct drm_format_info *format;
-+	int ret;
-+
-+	if (crtc)
-+		crtc_state = drm_atomic_get_new_crtc_state(state, crtc);
-+
-+	ret = drm_atomic_helper_check_plane_state(new_plane_state, crtc_state,
-+						  DRM_PLANE_NO_SCALING,
-+						  DRM_PLANE_NO_SCALING,
-+						  false, false);
-+	if (ret)
++	ret = drm_panel_attach_luminance_property(panel, connector);
++	if (ret) {
++		drm_connector_cleanup(connector);
 +		return ret;
++	}
 +
-+	if (!new_plane_state->visible)
-+		return 0;
-+
-+	if (gdrm->flags & GUD_DISPLAY_FLAG_FULL_UPDATE)
-+		new_plane_state->ignore_damage_clips = true;
-+
-+	if (old_plane_state->rotation != new_plane_state->rotation)
-+		crtc_state->mode_changed = true;
-+
-+	format = fb->format;
-+
-+	if (old_fb && old_fb->format != format)
-+		crtc_state->mode_changed = true;
-+
-+	if (!crtc_state->mode_changed && !crtc_state->connectors_changed)
-+		return 0;
-+
-+	/* Only one connector is supported */
-+	if (hweight32(crtc_state->connector_mask) != 1)
-+		return -EINVAL;
-+
-+	connector_state = gud_find_active_connector_state(plane->dev, state);
-+	if (drm_WARN_ON_ONCE(plane->dev, !connector_state))
-+		return -ENOENT;
-+
-+	return gud_state_set(gdrm, &crtc_state->mode, format, new_plane_state->rotation,
-+			     connector_state, false);
-+}
-+
- void gud_crtc_atomic_enable(struct drm_crtc *crtc,
- 			    struct drm_atomic_commit *state)
- {
- 	struct drm_device *drm = crtc->dev;
- 	struct gud_device *gdrm = to_gud_device(drm);
-+	struct drm_crtc_state *crtc_state = drm_atomic_get_new_crtc_state(state, crtc);
-+	struct drm_plane_state *plane_state = gdrm->plane.state;
-+	const struct drm_connector_state *connector_state;
- 	int idx;
+ 	drm_connector_attach_encoder(connector, encoder);
  
- 	if (!drm_dev_enter(drm, &idx))
+ 	if (bridge->dev->registered) {
+@@ -160,6 +175,19 @@ static void panel_bridge_atomic_enable(struct drm_bridge *bridge,
+ 	if (old_crtc_state && old_crtc_state->self_refresh_active)
  		return;
  
-+	connector_state = gud_find_active_connector_state(drm, state);
++	/*
++	 * Store the committed luminance before drm_panel_enable() turns the
++	 * backlight on, so the panel does not light up at a stale level.
++	 */
++	if (panel->connector.luminance_property) {
++		const struct drm_connector_state *conn_state =
++			drm_atomic_get_new_connector_state(atomic_state,
++							   &panel->connector);
 +
- 	gud_usb_set_u8(gdrm, GUD_REQ_SET_CONTROLLER_ENABLE, 1);
--	gud_usb_set(gdrm, GUD_REQ_SET_STATE_COMMIT, 0, NULL, 0);
-+	if (plane_state->fb && connector_state) {
-+		gud_state_commit(gdrm, &crtc_state->mode,
-+				 plane_state->fb->format, plane_state->rotation,
-+				 connector_state);
-+	} else {
-+		mutex_lock(&gdrm->state_lock);
-+		gud_usb_set(gdrm, GUD_REQ_SET_STATE_COMMIT, 0, NULL, 0);
-+		mutex_unlock(&gdrm->state_lock);
++		if (conn_state)
++			drm_panel_set_luminance(panel, conn_state->luminance);
 +	}
- 	gud_usb_set_u8(gdrm, GUD_REQ_SET_DISPLAY_ENABLE, 1);
++
+ 	drm_panel_enable(panel);
+ }
  
- 	drm_dev_exit(idx);
+@@ -776,6 +804,82 @@ void drm_panel_disable(struct drm_panel *panel)
+ }
+ EXPORT_SYMBOL(drm_panel_disable);
+ 
++/**
++ * drm_panel_attach_luminance_property - expose a panel backlight through DRM
++ * @panel: panel whose backlight is controlled
++ * @connector: connector on which to expose the property
++ *
++ * The backlight class device remains the internal hardware backend. When the
++ * luminance UAPI is enabled, userspace controls that backend through the DRM
++ * connector property instead.
++ *
++ * Return: 0 on success or a negative error code
++ */
++int drm_panel_attach_luminance_property(struct drm_panel *panel,
++					struct drm_connector *connector)
++{
++	struct backlight_device *backlight;
++
++	int ret;
++
++	if (!IS_ENABLED(CONFIG_DRM_LUMINANCE) || !panel)
++		return 0;
++
++	backlight = panel->backlight;
++	if (!backlight)
++		return 0;
++
++	/* Properties can't be created once the device is visible to userspace */
++	if (connector->dev->registered) {
++		drm_dbg_kms(connector->dev,
++			    "[CONNECTOR:%d:%s] registered, not exposing luminance\n",
++			    connector->base.id, connector->name);
++		return 0;
++	}
++
++	/* The backlight core doesn't clamp a driver seeded brightness */
++	ret = drm_connector_attach_luminance_property(connector, 0,
++					backlight->props.max_brightness,
++					min(backlight->props.brightness,
++					    backlight->props.max_brightness));
++	if (!ret)
++		connector->luminance_backlight.suppress = true;
++
++	return ret;
++}
++EXPORT_SYMBOL(drm_panel_attach_luminance_property);
++
++/**
++ * drm_panel_set_luminance - set a panel backlight's relative luminance
++ * @panel: panel whose backlight is controlled
++ * @luminance: relative luminance level
++ *
++ * Updates the backlight brightness without changing its power state, under
++ * the same lock as brightness changes made through sysfs. Turning
++ * the backlight on and off is left to drm_panel_enable() and
++ * drm_panel_disable(). While the panel is disabled only the brightness is
++ * stored, so the hardware is not touched before the panel's enable sequence
++ * has completed, and the level is applied when the panel is enabled again.
++ */
++void drm_panel_set_luminance(struct drm_panel *panel, unsigned int luminance)
++{
++	struct backlight_device *backlight;
++
++	if (!panel || !panel->backlight)
++		return;
++
++	backlight = panel->backlight;
++	guard(mutex)(&backlight->ops_lock);
++	if (!backlight->ops || luminance > backlight->props.max_brightness ||
++	    backlight->props.brightness == luminance)
++		return;
++
++	backlight->props.brightness = luminance;
++	if (panel->enabled)
++		backlight_update_status(backlight);
++}
++EXPORT_SYMBOL(drm_panel_set_luminance);
++
+ /**
+  * drm_panel_get_modes - probe the available display modes of a panel
+  * @panel: DRM panel
+diff --git a/include/drm/drm_panel.h b/include/drm/drm_panel.h
+index d9059a9606fcf..fbb7ff4c4f4d1 100644
+--- a/include/drm/drm_panel.h
++++ b/include/drm/drm_panel.h
+@@ -321,6 +321,10 @@ void drm_panel_unprepare(struct drm_panel *panel);
+ void drm_panel_enable(struct drm_panel *panel);
+ void drm_panel_disable(struct drm_panel *panel);
+ 
++int drm_panel_attach_luminance_property(struct drm_panel *panel,
++					struct drm_connector *connector);
++void drm_panel_set_luminance(struct drm_panel *panel, unsigned int luminance);
++
+ int drm_panel_get_modes(struct drm_panel *panel, struct drm_connector *connector);
+ 
+ #if defined(CONFIG_OF) && IS_ENABLED(CONFIG_DRM_PANEL)
 
 -- 
 2.53.0
