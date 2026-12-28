@@ -2,101 +2,93 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C72F7606A686
-	for <amd-gfx@archiver.kernel.org>; Mon, 28 Dec 2026 02:55:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51CB9606A31F
+	for <amd-gfx@archiver.kernel.org>; Mon, 28 Dec 2026 04:10:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=W21CouYM
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Asy/uviW
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 62A7510ECF8;
-	Mon, 28 Dec 2026 02:55:29 +0000 (UTC)
-Received: from SA9PR02CU001.outbound.protection.outlook.com
- (mail-southcentralusazon11013040.outbound.protection.outlook.com
- [40.93.196.40])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 41D3510ECF8
- for <amd-gfx@lists.freedesktop.org>; Mon, 28 Dec 2026 02:55:23 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=b2eDWAdOt2GY9WPc4n/MOvsv1TaCfqR0RMoIysx0UzOSXdr2CeG9hBaF9OBrbgczBI0J6esCMKqPqKCmhjEF84+OFMbLwXqfByo219kzPg4+XKyOTVT9Esmbk7NfqFl4Sv4G/+gA6yfxLSEdn7yZRT5nUXoV5geRU9jCmP7qrXU4QEiacNkvfbXtWIJhnpEqOvDJG2zad0QG1cN2fTvYifmz4qcJM9+Bhh8h7GL3stWhMb15ohEwE/xVX54fcPc9FD6n9QkfDYCo6flYqoU7+tBzO9M1kOrkT69CszIECwEAO0dKcPTtfQUj9SRalvR9MmIBAlc4vo5P1oHlAewD1Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=HNRKfifC/WF+bGkHxGcE2HpTt33KTRLsX8dyqEOdJz4=;
- b=AjcUpyQG2fVHuXVZ2K/u+2INUvxYri9fuqKzlVBYbtN/r2yqYCYUheSFSLas/pauvq62wrzO06qFgBcP2FdKqzVfeIrMIOyMaeQLS37fuAmcnwQD5YTLpxEL6pWQN6uKgE1sdoWh/KoFxMFp3PZ/AmHNnGI1HRIN3trxRHir4JBc5R1MEsnt2zCAxlZrjwsMxzDMWOy/xbsC3GapBD2IafD4zNehQdJr+OLvbb7GdsJbnb7yYVyQc4dLYA8UfkoKEDaDiFwyaGuylOU3MIKPDyqpV5MK0lV/aKIiteClOM9KGP49fXp3Nfd38wL9A8XSJd8c5fxKgycMiXChY14Ccg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
- dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
- header.from=amd.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=HNRKfifC/WF+bGkHxGcE2HpTt33KTRLsX8dyqEOdJz4=;
- b=W21CouYMe2xcEm1JQzcJQ3oCDPmEp9kn5ZFEv6oyTrhIqFAwiwlh9ZlDGBfndhhGLi8jF71cSvzGjwhTUOK6h3Q+QuAP5kyiIxj/RMbawvvxVdYcaT46UzZcMjpK6E5kMQxDriKoPK+Fk5fy49P5+yEgjgsJAoDRJpAZvFhk48A=
-Received: from BY1P220CA0014.NAMP220.PROD.OUTLOOK.COM (2603:10b6:a03:59d::9)
- by PH0PR12MB7094.namprd12.prod.outlook.com (2603:10b6:510:21d::18) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Mon, 28 Dec
- 2026 02:54:27 +0000
-Received: from MW3PEPF00001655.namprd21.prod.outlook.com
- (2603:10b6:a03:59d:cafe::84) by BY1P220CA0014.outlook.office365.com
- (2603:10b6:a03:59d::9) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14 via Frontend
- Transport; Mon, 28 Dec 2026 02:54:26 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com;
- dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
-Received: from satlexmb10.amd.com (165.204.84.17) by
- MW3PEPF00001655.mail.protection.outlook.com (10.167.249.199) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.804.0 via Frontend Transport; Mon, 28 Dec 2026 02:54:26 +0000
-Received: from amd-03.amd.com (10.180.168.240) by satlexmb10.amd.com
- (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Sun, 27 Dec
- 2026 20:54:22 -0600
-From: YiPeng Chai <YiPeng.Chai@amd.com>
-To: <amd-gfx@lists.freedesktop.org>
-CC: <Hawking.Zhang@amd.com>, <Tao.Zhou1@amd.com>, <Candice.Li@amd.com>,
- <Stanley.Yang@amd.com>, YiPeng Chai <YiPeng.Chai@amd.com>, Tao Zhou
- <tao.zhou1@amd.com>
-Subject: [PATCH 31/38] drm/amd/ras: set RMA when a bad page falls in the
- critical region
-Date: Mon, 28 Dec 2026 10:51:29 +0800
-Message-ID: <20261228025136.2488454-31-YiPeng.Chai@amd.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261228025136.2488454-1-YiPeng.Chai@amd.com>
-References: <20261228025136.2488454-1-YiPeng.Chai@amd.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id D447010E2B7;
+	Mon, 28 Dec 2026 04:09:57 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id EA7EE10E2B7
+ for <amd-gfx@lists.freedesktop.org>; Mon, 28 Dec 2026 04:09:51 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 76E7A600BD;
+ Mon, 28 Dec 2026 04:09:50 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+ t=1798430990;
+ b=suCQa3h5nGLyIer+DRA8ZdCrGKGph/VS5W2M/Ky2pS8hv9CF7w9vMlLSqBoTS9eKLby9
+ EZ/4PY6NGHrigxFROB3DSZA3jrU4jFcXv3rlBfIdb9xLFJQDFpCQkLz5xHENBQwyak9UP
+ CR19UEI4Y33uyn3MnJd/U2N15UjdHFpJVag3CVLiNiRF5uDMQiTPa3852Xc/BlcBdRKbl
+ RERYKDFP+v/v8EPf5Q3nT6LO7M9T+KEkcQhoNKvXP8j4JBYfvlvmQoKFgeTcvTFLygVL8
+ nFTa6GSpDbWb3Ckso4EO3Sg0YRp8Aaks/F7rgO81sN7rkOBYmQq2jojh9trG7+PQ57w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+ c=relaxed/relaxed; t=1798430990;
+ h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+ Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+ X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+ X-Original-From:Reply-To:Content-Transfer-Encoding;
+ bh=48GpWoSxPsM/CLct2hjleNifNeyWb9WyOmFUp0y1mzk=;
+ b=qW3HzAQg5LeigEKy2gyoFwdmxvSLIhWdXcCdpu6mdq6R3v1wsVhky3TMa3Hj1hH+MKwN
+ aUzGmZ6n/e4/ykSTqqAnHa6XZsFtFgLmdVZ8Q3sFfIhBZX6OYdC9HSsHMg+OhcA6ui1k0
+ zRviy5gyAkVWBl/AiXuVegaBhA5+IiE6+/BUUeHtyg6qB1F+W3ORG0//M4M1UM2JWJkx6
+ OHGAaXrI25vaaC7BtmfHT7X7yelWdUDpXXJznq5gV+ydqzbS+hhCle1Hn6dF+NoA76efW
+ mkhNG5GI1pAsxlXtZolJ6MSZ6r1FyOvEIIIpVetoOBF8uwSlSXj33r5Ds9ZgGBwog1A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+ arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+ (No client certificate requested)
+ by smtp.kernel.org (Postfix) with ESMTPS id 429031F000D9;
+ Mon, 28 Dec 2026 04:09:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1798430990;
+ bh=48GpWoSxPsM/CLct2hjleNifNeyWb9WyOmFUp0y1mzk=;
+ h=From:Date:Subject:To:Cc:Reply-To;
+ b=Asy/uviW/1N6bFCEEcUtWOpwW17k7U9bvzqbqnXPm2XWJBRBB83Rf7B1fsTB7pdii
+ 2lwhUnLc0QV1KyAgr3exALj8JfgP0W8v52s8B/I3adBFDz/i39Cu2zYPFQlYFXcMLb
+ bHOc2fhYtYcIjrCvst7ImSGUQkbSUdaMgOS24HapGhcLuviGGWQEjcquXhsv39zYD+
+ QXCq2hHD/8zSEsbtJp57HvzC9A/Gh0viby3l/TMxxt6zqVAFgUxrdk1I4xZedujfPN
+ Aw8yMJ+gAoPHiFoSCSk+r7m7BVnQFkEPT03Eo2Ya2UnTyZNeMzUK5NebHuujYzydXB
+ pdHiJpominU+g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+ by lkml.kernel.org (Postfix) with ESMTP id 9074758271;
+ Mon, 28 Dec 2026 04:09:48 +0000 (UTC)
+From: Dominic Jackson Young via B4 Relay
+ <devnull+dominicy77.proton.me@kernel.org>
+Date: Mon, 28 Dec 2026 04:09:26 +0000
+Subject: [PATCH v4] drm/amdgpu: escalate if shader stays busy after a
+ compute pipe reset
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb10.amd.com
- (10.181.42.219)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MW3PEPF00001655:EE_|PH0PR12MB7094:EE_
-X-MS-Office365-Filtering-Correlation-Id: d8848555-102a-4374-a264-08df648de2c0
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|1800799024|36860700016|376014|82310400026|23010399003|261223233116899003|18002099003|22082099003|10067099003|261021121427099003|261021123027099003|261022105027099003|261009223027099003|261028144727099003|261026140227099003|261102123227099003|56012099006|11063799006;
-X-Microsoft-Antispam-Message-Info: eeAQXp1kyQRgQ3wuW70cNTj/Sx0z7kbYxIBLXoPizssHuPASmaIgefZqUPH7QydsoM1Vk8T/d1NXGcs0Pp+JLP+JBkQWGNbZ9yHhco/aM5M7nGAnwTh6dzJS2G8Pi1rHD100YEzSkqA64EsLGzvmnSRwyhriM9QEq9MjBnq5TSJgUp36BVvm0p3ObgK+WKmDq09lnweH6nQwdj4Dll8pfW6GEVgNQNJZ0NHDIcWhyebCosxOBy+2KWHQgPEivr6I/3985KdCOFIC8x/ZX+soozJ7cgOjXHJO0Qlw7wmxv7Sgzh6TEY7b7TeUr6NlffN5JBWRiD4egCMXCnpQUH8BVgSXiyK3Hmc3myvYtBwcoo2tAQwhBpoTGd5kuigPRGnkl4b59l6VCjeyQJT0gPRWDRqwbMynfTjcwcZvKRMKaUv/THIHaxBBu3rTbwVZF7Pe/SCdm3JfnKLL76AG5xTx6dmDfOQeAJc5hIdY+Yf2OaPmpMu7j/yWEp7M1b62aW6NEU9qHyNTaAVOnkSlHfKqFnCxPL6Tzq3jYfmU+cUp1Xpl8rhF3tvw4D9MkPCnkhNzq6jZHNy/8bu1yM0EqnNWvBpP1J1QH0oITh9f4wyM3PYFZuxwv5HTxhdg+twdlw3iugwuoQt2P/ayKe3TgKsmxhyFqMt7AMCfcu+7ysI5nltlqZ7M65i+vZzGr26352ua5WnzFqbEf6TA4uFqHev2rQ==
-X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:satlexmb10.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(1800799024)(36860700016)(376014)(82310400026)(23010399003)(261223233116899003)(18002099003)(22082099003)(10067099003)(261021121427099003)(261021123027099003)(261022105027099003)(261009223027099003)(261028144727099003)(261026140227099003)(261102123227099003)(56012099006)(11063799006);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: fnvrfksiSBVxn1Ekp7IVC/oh+bXgn6aBXoFPrvG05dDYd25qhzvc3J2XocJeiGv2bdaRZ0rjAvSzyhtzBX1r352qV2s7Nu0ej3uGVf419DktsG6HDgsGkJXPJF5Cu7ZuCaYiSp+49YBydFTGtBNH7SDtxiw7loLL9p0vUtiTsqKUKI9ubTAUxgIxf5xBp8Gt+h1D5LISgaagizEAO+lyYi0gklw+l3M7cTrIPHyfV7SzZLLYUNQgn8vitlhnCmnhUlWK1nFk5d0h3D11SV4mRYqrrvQoD7OewI46yyI0Lo9s7mgXd/kMNORh+5WE3SLevsUxFVad7lW/yg2rWHDhg+bBWhkTs1IA4mgWFTCFWaCCFOEGbhaYPQQzvKhJMIG8ANSIfj1WVbN9FXIWQc1Hu6uhvP3d41ch5IPxejns932vga1HTIERNEzd+ITQZ+Z0
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 02:54:26.5969 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: d8848555-102a-4374-a264-08df648de2c0
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
- Helo=[satlexmb10.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: MW3PEPF00001655.namprd21.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR12MB7094
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261228-fix3-staging-v4-1-ae207a570009@proton.me>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NzQ6CMBAGX4X0bA27hZZ68j2MB34WqImUtEg0h
+ He3xYsxkeNkv5ldmCdnyLNTsjBHs/HGDgGyQ8Lqvhw64qYJzDBFCYiKt+YpuJ/KzgwdJ6llmme
+ iUggsKKOjcN9yl+uH/aO6UT3FRlz0xk/WvbZ/M8Tdn/QMHLguqNVKZA0inUdnJzsc78RiesY9G
+ YNcg4K0kFrkRfkriz1ZBBmF1gLyLAeN3/K6rm9SM7sZNAEAAA==
+X-Change-ID: 20261227-fix3-staging-e6960543b721
+To: amd-gfx@lists.freedesktop.org
+Cc: Jesse Zhang <jesse.zhang@amd.com>, 
+ Felix Kuehling <Felix.Kuehling@amd.com>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ Armas Spann <zappel@simple-co.de>, 
+ =?utf-8?q?Timur_Krist=C3=B3f?= <timur.kristof@gmail.com>, 
+ Alex Deucher <alexander.deucher@amd.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798430987; l=11839;
+ i=dominicy77@proton.me; s=default; h=from:subject:message-id;
+ bh=PEAq2ugBdQ3+hfG0SKBjmc2QtkgrGT+KtkHi/K/lFZo=;
+ b=Sj1Q2ERwiNkaqhlCBZSbeBl2IAkDgtKGJYo0ynfsAbDsdkBOUTH1rZXqsrI7lwnCka8+G+sx9
+ gVkhnfYzq8gB/78SeAPsx2pTd1CvHG/yeqmCr4XLeYy8lGGfsdbgIby
+X-Developer-Key: i=dominicy77@proton.me; a=ed25519;
+ pk=TDKWI0drdgJ2w4yBLlUTwfBc3lPfM/U+S/+PV9Kwhbk=
+X-Endpoint-Received: by B4 Relay for dominicy77@proton.me/default with
+ auth_id=2004
+X-Original-From: Dominic Jackson Young <dominicy77@proton.me>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -106,101 +98,276 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: dominicy77@proton.me
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-24.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Set RMA when a bad page falls in the critical region.
+From: Dominic Jackson Young <dominicy77@proton.me>
 
-Signed-off-by: YiPeng Chai <YiPeng.Chai@amd.com>
-Reviewed-by: Tao Zhou <tao.zhou1@amd.com>
-Reviewed-by: Hawking Zhang <Hawking.Zhang@amd.com>
+Since commit 913c0d83be57 ("drm/amdgpu/mes12: enable compute MMIO pipe
+reset"), a compute queue whose HQD cannot be dequeued during the MMIO
+queue reset ("failed to wait on hqd deactivate") falls back to a reset of
+its MEC pipe, and mes_v12_0_reset_hw_queue() reports success when that
+pipe reset returns 0. Before that commit the fallback returned
+-EOPNOTSUPP and KFD escalated to a full GPU reset.
+
+On a Radeon AI PRO R9700 (gfx 12.0.1) with a hung GEMM queue, the pipe
+reset does not recover the device. After it, with no process left,
+GRBM_STATUS stays at 0xa840782c (TA_BUSY, SPI_BUSY and CP_BUSY set), no
+wave is active, and every new compute queue hangs. Because the queue
+reset "succeeded", KFD marks the queue as reset and the device stays
+wedged until a reboot:
+
+  MES(0) failed to respond to msg=REMOVE_QUEUE
+  MES(0) failed to respond to msg=SUSPEND
+  failed to suspend all gangs
+  reset compute queue (1:1:2)
+  failed to wait on hqd deactivate
+  queue id 0x1 at pasid 4834 is reset
+  [drm] device wedged, but no recovery needed
+
+Have mes_v12_0_reset_hw_queue() record when a compute queue needed the
+pipe reset fallback, and add an optional check_pipe_reset callback that
+amdgpu_gfx_reset_mes_compute() calls once, after every hung queue has
+been reset. The gfx12 implementation waits up to usec_timeout for TA and
+SPI to go idle, with GFXOFF disallowed, reading GRBM_STATUS without KIQ
+and sleeping between reads. If the shader stays busy, the reset fails,
+the reset rings are left to the full reset instead of being tested and
+replayed, and the existing paths escalate to a full GPU reset (KFD:
+reset_queues_mes() fails, remove_queue_mes_on_reset_option() calls
+kfd_hws_hang(); a kernel compute ring: the ring reset fails and the job
+timeout handler resets the GPU). Other work on the GPU can keep TA or
+SPI busy as well; the cost is then a full reset where a queue is
+already stuck.
+
+Fixes: 913c0d83be57 ("drm/amdgpu/mes12: enable compute MMIO pipe reset")
+Closes: https://github.com/ROCm/TheRock/issues/10783
+Cc: stable@vger.kernel.org
+Assisted-by: Claude:claude-opus-5-5 umr
+Signed-off-by: Dominic Jackson Young <dominicy77@proton.me>
 ---
- .../gpu/drm/amd/ras/ras_mgr/amdgpu_ras_sys.c  | 46 ++++++++++++++++++-
- 1 file changed, 45 insertions(+), 1 deletion(-)
+Tested on one Radeon AI PRO R9700 (gfx 12.0.1, MES firmware 0x97) with
+Arch Linux's 7.3.11 kernel plus this change (the same code without the
+is_kq argument, which 7.3.11 does not have yet). The hang comes from a
+small public reproducer: a tight loop of bf16 GEMMs on one compute queue
+while a second thread copies pageable host memory to the GPU [1].
 
-diff --git a/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_sys.c b/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_sys.c
-index 3376a405d084..403cb882bc96 100644
---- a/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_sys.c
-+++ b/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_sys.c
-@@ -121,6 +121,32 @@ static int amdgpu_ras_sys_gen_seqno(struct ras_core_context *ras_core,
+- 7.3.11 as it is: the hang leaves the card wedged until a reboot, or
+  until a full reset is forced through amdgpu_gpu_recover in debugfs.
+- 7.3.11 with this version: ten forced hangs, ten recoveries, each with
+  "shader still busy after compute pipe reset, GRBM_STATUS 0xa840782c",
+  a MODE1 reset and "GPU reset(N) succeeded!"; GEMMs ran normally
+  afterwards. Three of the hangs were with no display on the card, two
+  with a monitor on it while the desktop was rendered on the iGPU,
+  three with the whole desktop rendered on the card, and two in a
+  QEMU/KVM guest with the card passed through by vfio-pci.
+- In one of the runs with a monitor on the card, the hang was caught by
+  a job timeout on kernel ring comp_1.1.0 instead of by KFD: the check
+  made the ring reset fail and the job timeout handler reset the GPU. A
+  second later MES did not answer REMOVE_QUEUE for the test process's
+  queues and KFD started a second MODE1 reset; both resets succeeded.
+- In the same guest with the stock 7.3.11 driver the card stayed
+  wedged; rebooting the guest recovered it (vfio-pci resets it by FLR).
+- Another user applied v3 to a 7.4.0 kernel and reports two hangs on an
+  RX 9070 XT (gfx1201, MES 0x97) recovered the same way, one from the
+  reproducer and one from a real workload (a long LLM prompt prefill) [3].
+- Earlier versions of the check: v3 one hang of one, v1/v2 five of five.
+
+The same wedge is reported with Linux 7.4.0 on RX 9070 XT cards [2]. On
+amd-staging-drm-next this version is compile-tested only (W=1, no
+warnings). mes_v11_0_reset_hw_queue() has the same fallback after a
+failed MMIO queue reset; it is not changed here because I could not test
+it. After the MODE1 reset, the PyTorch profiler on this machine records
+no kernel dispatches until a reboot; I have not looked into that.
+
+[1] https://github.com/Techlm77/gfx1201-hipblaslt-workaround/blob/main/tools/hang_ab.py
+[2] https://github.com/ROCm/TheRock/issues/10783
+[3] https://github.com/ROCm/TheRock/issues/10783#issuecomment-8117913371
+---
+Changes in v4:
+- Answer the sashiko review of v3: no RLC safe mode around the poll
+  (its in_safe_mode flag is not refcounted and can race with the
+  clock gating code; GFXOFF stays disallowed), and leave the reset
+  rings to the full GPU reset when the check fails instead of testing
+  and replaying them.
+- Commit message: also name the kernel ring path to the full reset.
+- Test notes for this version.
+- Link to v3: https://patch.msgid.link/20261227-fix3-staging-v3-1-239931545192@proton.me
+
+Changes in v3:
+- Address the sashiko review of v1/v2: read GRBM_STATUS with
+  RREG32_NO_KIQ (no MES lock recursion on SR-IOV), poll with
+  read_poll_timeout() and sleeps instead of a udelay(1) spin, and keep
+  GFXOFF disallowed and the RLC in safe mode while polling.
+- Check once, after every hung queue has been reset, through a new
+  check_pipe_reset callback called from amdgpu_gfx_reset_mes_compute(),
+  instead of inside each queue reset.
+- Subject prefix drm/amdgpu, as amdgpu_gfx.c and amdgpu_mes.h change too.
+- Test notes for this version.
+- Link to v2: https://patch.msgid.link/20261227-fix3-staging-v2-1-c1710869358a@proton.me
+
+Changes in v2:
+- Use my full name in From: and Signed-off-by:; no code change.
+- Test notes: four forced hangs instead of three.
+- Link to v1: https://patch.msgid.link/20261227-fix3-staging-v1-1-98ef9734d22e@proton.me
+---
+ drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c | 18 ++++++++++++
+ drivers/gpu/drm/amd/amdgpu/amdgpu_mes.h |  4 +++
+ drivers/gpu/drm/amd/amdgpu/mes_v12_0.c  | 49 +++++++++++++++++++++++++++++----
+ 3 files changed, 65 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c
+index 225815e98..49ccab6c2 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c
+@@ -2588,6 +2588,7 @@ int amdgpu_gfx_reset_mes_compute(struct amdgpu_device *adev,
+ 	}
  
- }
+ 	guard(mutex)(&adev->gfx.mec.reset_mutex);
++	adev->mes.pipe_reset_needs_check = false;
+ 	/* stop the drm schedulers for all compute queues */
+ 	amdgpu_gfx_reset_stop_compute_scheds(adev, ring);
+ 	/* suspend all will determine which queues are hung.
+@@ -2665,6 +2666,23 @@ int amdgpu_gfx_reset_mes_compute(struct amdgpu_device *adev,
+ 			goto out;
+ 	}
  
-+static bool amdgpu_ras_sys_is_critical_region(struct ras_core_context *ras_core,
-+			uint64_t pfn)
-+{
-+	struct amdgpu_device *adev = (struct amdgpu_device *)ras_core->dev;
-+	uint64_t reserve_size = 0, offset = 0;
-+	uint64_t addr = RAS_PFN_TO_ADDR(pfn);
-+
-+	if (!adev->asic_funcs || !adev->asic_funcs->get_fw_reserved_info)
-+		return false;
-+
-+	/* offset is relative to VRAM start, same as the bad page address */
-+	adev->asic_funcs->get_fw_reserved_info(adev, &reserve_size, &offset);
-+
-+	return reserve_size && (addr >= offset) && (addr < offset + reserve_size);
-+}
-+
-+static bool amdgpu_ras_sys_check_critical_region_rma(struct ras_core_context *ras_core,
-+			uint64_t pfn)
-+{
-+	if (!amdgpu_ras_sys_is_critical_region(ras_core, pfn))
-+		return false;
-+
-+	ras_core->is_rma = true;
-+	return true;
-+}
-+
- static int amdgpu_ras_early_init_reserve_badpage(struct ras_core_context *ras_core,
- 			uint64_t pfn)
- {
-@@ -128,6 +154,12 @@ static int amdgpu_ras_early_init_reserve_badpage(struct ras_core_context *ras_co
- 	void *va;
- 	int ret;
- 
-+	if (amdgpu_ras_sys_check_critical_region_rma(ras_core, pfn)) {
-+		RAS_DEV_ERR(ras_core->dev,
-+			"Early init: Bad page 0x%llx is in critical region, set RMA!\n",
-+			RAS_PFN_TO_ADDR(pfn));
++	/*
++	 * A queue reset that had to fall back to a pipe reset may have left the
++	 * hung work in the shader pipeline. Check once all hung queues have been
++	 * reset, and fail so that the caller does a full GPU reset.
++	 */
++	if (adev->mes.pipe_reset_needs_check) {
++		adev->mes.pipe_reset_needs_check = false;
++		if (adev->mes.funcs->check_pipe_reset) {
++			r = adev->mes.funcs->check_pipe_reset(&adev->mes);
++			if (r) {
++				/* leave the reset rings to the full GPU reset */
++				n_deferred = 0;
++				goto out;
++			}
++		}
 +	}
 +
- 	ret = amdgpu_bo_create_kernel_at(ras_core->dev, RAS_PFN_TO_ADDR(pfn),
- 			AMDGPU_GPU_PAGE_SIZE, &bo, &va);
- 	if (ret) {
-@@ -140,6 +172,18 @@ static int amdgpu_ras_early_init_reserve_badpage(struct ras_core_context *ras_co
- 	return ret;
+ remove_bad_queue:
+ 	/* MES doesn't detect any hung queue but we have a known bad queue
+ 	 * and it is not KCQ
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.h
+index b29633ede..3b849c567 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.h
+@@ -87,6 +87,8 @@ struct amdgpu_mes {
+ 	uint32_t			kiq_version;
+ 	uint32_t			fw_version[AMDGPU_MAX_MES_PIPES];
+ 	bool                            enable_legacy_queue_map;
++	/* a compute queue reset fell back to a pipe reset; see check_pipe_reset */
++	bool				pipe_reset_needs_check;
+ 
+ 	uint32_t                        total_max_queue;
+ 	uint32_t                        max_doorbell_slices;
+@@ -517,6 +519,8 @@ struct amdgpu_mes_funcs {
+ 	int (*reset_hw_queue)(struct amdgpu_mes *mes,
+ 			      struct mes_reset_queue_input *input);
+ 
++	int (*check_pipe_reset)(struct amdgpu_mes *mes);
++
+ 	int (*detect_and_reset_hung_queues)(struct amdgpu_mes *mes,
+ 			      struct mes_detect_and_reset_queue_input *input);
+ 
+diff --git a/drivers/gpu/drm/amd/amdgpu/mes_v12_0.c b/drivers/gpu/drm/amd/amdgpu/mes_v12_0.c
+index 988e05823..f2f15f6d6 100644
+--- a/drivers/gpu/drm/amd/amdgpu/mes_v12_0.c
++++ b/drivers/gpu/drm/amd/amdgpu/mes_v12_0.c
+@@ -23,6 +23,7 @@
+ 
+ #include <linux/firmware.h>
+ #include <linux/module.h>
++#include <linux/iopoll.h>
+ #include "amdgpu.h"
+ #include "gfx_v12_0.h"
+ #include "soc15_common.h"
+@@ -1200,6 +1201,33 @@ static void mes_v12_0_enable_unmapped_doorbell_handling(
+ 	WREG32_SOC15(GC, 0, regCP_UNMAPPED_DOORBELL, data);
  }
  
-+static int amdgpu_ras_sys_reserve_bad_page(struct ras_core_context *ras_core,
-+			uint64_t pfn)
++/*
++ * After a compute queue could not be dequeued, its MEC pipe is reset. That
++ * restarts the MEC but does not clear work the queue left in the shader
++ * pipeline: a memory request of the hung queue can keep TA and SPI busy with
++ * no wave left, and every later queue hangs behind it. Called once all hung
++ * queues have been reset: wait up to usec_timeout for TA and SPI to go idle.
++ */
++static int mes_v12_0_check_pipe_reset(struct amdgpu_mes *mes)
 +{
-+	if (amdgpu_ras_sys_check_critical_region_rma(ras_core, pfn)) {
-+		RAS_DEV_ERR(ras_core->dev,
-+			"Bad page 0x%llx is in critical region, set RMA!\n",
-+			RAS_PFN_TO_ADDR(pfn));
-+	}
++	struct amdgpu_device *adev = mes->adev;
++	const u32 busy = GRBM_STATUS__TA_BUSY_MASK | GRBM_STATUS__SPI_BUSY_MASK;
++	u32 reg = SOC15_REG_OFFSET(GC, 0, regGRBM_STATUS);
++	u32 status;
++	int r;
 +
-+	return amdgpu_ras_reserve_page(ras_core->dev, pfn);
++	/* keep GC powered while it is read */
++	amdgpu_gfx_off_ctrl(adev, false);
++	r = read_poll_timeout(RREG32_NO_KIQ, status, !(status & busy),
++			      100, adev->usec_timeout, false, reg);
++	amdgpu_gfx_off_ctrl(adev, true);
++	if (r)
++		dev_err(adev->dev,
++			"shader still busy after compute pipe reset, GRBM_STATUS 0x%08x\n",
++			status);
++	return r;
 +}
 +
- static int amdgpu_ras_sys_event_notifier(struct ras_core_context *ras_core,
- 				   enum ras_notify_event event_id, void *data)
+ static int mes_v12_0_reset_hw_queue(struct amdgpu_mes *mes,
+ 				    struct mes_reset_queue_input *input)
  {
-@@ -154,7 +198,7 @@ static int amdgpu_ras_sys_event_notifier(struct ras_core_context *ras_core,
- 		amdgpu_ras_sys_poison_consumption_event(ras_core, data);
- 		break;
- 	case RAS_EVENT_ID__RESERVE_BAD_PAGE:
--		ret = amdgpu_ras_reserve_page(ras_core->dev, *(uint64_t *)data);
-+		ret = amdgpu_ras_sys_reserve_bad_page(ras_core, *(uint64_t *)data);
- 		break;
- 	case RAS_EVENT_ID__EARLY_INIT_RESERVE_PAGE:
- 		ret = amdgpu_ras_early_init_reserve_badpage(ras_core, *(uint64_t *)data);
--- 
-2.43.0
+@@ -1211,12 +1239,20 @@ static int mes_v12_0_reset_hw_queue(struct amdgpu_mes *mes,
+ 						   input->me_id, input->pipe_id,
+ 						   input->queue_id, input->vmid,
+ 						   input->is_kq);
+-		if (r)
+-			return mes_v12_0_reset_pipe_mmio(mes, input->queue_type,
+-							 input->me_id, input->pipe_id,
+-							 input->queue_id, input->vmid,
+-							 input->is_kq);
+-		return 0;
++		if (!r)
++			return 0;
++		r = mes_v12_0_reset_pipe_mmio(mes, input->queue_type,
++					      input->me_id, input->pipe_id,
++					      input->queue_id, input->vmid,
++					      input->is_kq);
++		/*
++		 * The queue could not be dequeued. The pipe reset restarts
++		 * the MEC but may leave the queue's work stuck in the shader:
++		 * have it checked once all hung queues have been reset.
++		 */
++		if (!r && input->queue_type == AMDGPU_RING_TYPE_COMPUTE)
++			mes->pipe_reset_needs_check = true;
++		return r;
+ 	}
+ 
+ 	memset(&mes_reset_queue_pkt, 0, sizeof(mes_reset_queue_pkt));
+@@ -1364,6 +1400,7 @@ static const struct amdgpu_mes_funcs mes_v12_0_funcs = {
+ 	.resume_gang = mes_v12_0_resume_gang,
+ 	.misc_op = mes_v12_0_misc_op,
+ 	.reset_hw_queue = mes_v12_0_reset_hw_queue,
++	.check_pipe_reset = mes_v12_0_check_pipe_reset,
+ 	.invalidate_tlbs_pasid = mes_v12_0_inv_tlbs_pasid,
+ 	.detect_and_reset_hung_queues = mes_v12_0_detect_and_reset_hung_queues,
+ 	.enable_dbgext_irq = mes_v12_0_enable_dbgext_irq,
+
+---
+base-commit: e7b61e848adbfe70a19a9505852d853cd9c8ffde
+change-id: 20261227-fix3-staging-e6960543b721
+
+Best regards,
+--  
+Dominic Jackson Young <dominicy77@proton.me>
+
 
