@@ -2,95 +2,92 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82935606A31F
-	for <amd-gfx@archiver.kernel.org>; Tue, 29 Dec 2026 15:17:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E7C5606A31F
+	for <amd-gfx@archiver.kernel.org>; Tue, 29 Dec 2026 15:18:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Jk4kv5YX
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NQgylE3d
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2069310F69C;
-	Tue, 29 Dec 2026 15:17:47 +0000 (UTC)
-Received: from BYAPR05CU005.outbound.protection.outlook.com
- (mail-westusazon11010023.outbound.protection.outlook.com [52.101.85.23])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 5218110F69C
- for <amd-gfx@lists.freedesktop.org>; Tue, 29 Dec 2026 15:17:40 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=WjxFQzgyMLL9gud4RWnsSp4XVrv1pYOpNZQwY/GxzMCE/YJii4VrYvF41M2hJSWRyrdbXw6yJBplaXUMBeUCedhXffiHyhhsBmDXaGez2UvHINdAdvfvs5nvh1o7XKGNCBKobI43mWVbzwQUFi7ModqGblpPJMysjenasKSPKx9PXx/pKBW3tyRoTRc7UqhEGqy7lz2G8vWx5oxKLA09bzjHbc2CMbzEhmm4xheNSi7LSsTvOB+mtL6vGup6dAwT/4TX1XivRyxZ2sA2Xi8X5gHqi8LDUtWx39bP7d89UVj5EZX0mbJa7/q8IwDb8r5TdmnfU/tIENApgtww/hZF1w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=kieqHNQDPVe08qM7xxwo6nvoEXMz9Rn4w0GFDeLWk6o=;
- b=NtJUpGvEO44YgABFMbrG4mWgTtfEjzeNNXwmJ/bxgmL7g23/4rLTqk4nUJ10PlPVPXyXf3HImkOln458jaHKAOM3N3nfATcvXocM4LKlej3jvoTYN+MAU/Pi1f4L8JbAbITLqUP9uzHOiQJ4HptD7AvvL8wan7RNV+lOm+caAKV24UeK8Zg0jSXgyvAI3tP5DsLx0Y4rqMKSqH+gxd+I43fBCIdokOWfawan1Zr+2zrPhdFtWNWtzPhrq0Y8Orgq9+gEyaFp1okAEyzuiTBHLdCfPpEqRv0TVW0FtLA2IMHYDn4EkPJV3n4iBMfo5XOn+zghaMHN0QIHwQh+AlDdQg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
- dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
- header.from=amd.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=kieqHNQDPVe08qM7xxwo6nvoEXMz9Rn4w0GFDeLWk6o=;
- b=Jk4kv5YXIWH3m6YJMXcCEglNliZyVHb1/kypbisL3n9bw0N5rzwnlqVa7kpVStRsOgzj013+W6R256VaBXsm/bB3Kj61vPmuzQPtFdsfAJJX2FpvIQhHZfIG4sLs2QJdoID8+bGL0+QlUonMBNVQAPtRnq2E9M5DX/Y3NJzPHBQ=
-Received: from DS1PR02CA0027.namprd02.prod.outlook.com (2603:10b6:8:44a::7) by
- DM4PR12MB6351.namprd12.prod.outlook.com (2603:10b6:8:a2::6) with
- Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.755.14; Tue, 29 Dec 2026 15:17:35 +0000
-Received: from DM3PEPF000265BD.namprd04.prod.outlook.com
- (2603:10b6:8:44a:cafe::4) by DS1PR02CA0027.outlook.office365.com
- (2603:10b6:8:44a::7) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.779.8 via Frontend Transport; Tue, 29
- Dec 2026 15:17:35 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com;
- dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
-Received: from satlexmb10.amd.com (165.204.84.17) by
- DM3PEPF000265BD.mail.protection.outlook.com (10.167.23.250) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.779.7 via Frontend Transport; Tue, 29 Dec 2026 15:17:35 +0000
-Received: from MKMWIAITKEN01.amd.com (10.180.168.240) by satlexmb10.amd.com
- (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 29 Dec
- 2026 09:17:34 -0600
-From: <will.aitken@amd.com>
-To: <amd-gfx@lists.freedesktop.org>
-CC: Will Aitken <will.aitken@amd.com>
-Subject: [PATCH] drm/amdgpu: extend reset timeout for sriov
-Date: Tue, 29 Dec 2026 10:17:08 -0500
-Message-ID: <20261229151708.7971-1-will.aitken@amd.com>
-X-Mailer: git-send-email 2.43.0
+	by gabe.freedesktop.org (Postfix) with ESMTP id D07CD10F6DB;
+	Tue, 29 Dec 2026 15:17:57 +0000 (UTC)
+Received: from mail-lr2-f11.google.com (mail-lr2-f11.google.com
+ [74.125.230.75])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 5128910EEB4
+ for <amd-gfx@lists.freedesktop.org>; Mon, 28 Dec 2026 13:16:52 +0000 (UTC)
+Received: by mail-lr2-f11.google.com with SMTP id
+ 38308e7fff4ca-3c4c70879c0so26333101fa.1
+ for <amd-gfx@lists.freedesktop.org>; Mon, 28 Dec 2026 05:16:52 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798463810; cv=none;
+ d=google.com; s=arc-20260327;
+ b=M4GPeOBDJaqnwK/hziREiwQB0QJRnlb4V4/VIbbmCxy77YIP/j436cy13jcBMgCvx1
+ rVDRRyQGoqvpAmPHSmPu53VNDXFcNRmXHHWud1W3uWxY+0bxAgTnZGAV6ZZI79XqcKVh
+ VOwQ+tTq5LF5z2l9djMkUCQWPMW5NISwYNXChyJkCCMNyKCKU4xDGaeN1lNNZF3dYsEY
+ DC4YToVd+WqjTTKqcbm/uQrPH3WchGkt6S0J4N0qorEeFaf8UXhkv+JGYWrJ3k64Dj/2
+ qCRXC2hZWfGD36PasiUJJlK/HabSCMNsSNmPUKTwo37O5TyLlTU6Lif/Xmj6Gn0EIWDK
+ uAnQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=cc:to:subject:message-id:date:mime-version:from:dkim-signature;
+ bh=45ZeRiwcjhG70JYaNn7zdHKTmi+L/IsxCaeimdudZjk=;
+ fh=IwJbNiHshyoEYNWXHTEXcN0CDx7A/imqcrV7274/JjE=;
+ b=hA3Cqz/6MJ+90bnnYZsmeUsvmFply0+xPDxLGIa/ApgDRJD13Kd7DGF88z+48Hi3dd
+ 0oGUCQUaRUMJafcp4jEgwXm256/jue8H0sHG558oZOnXLVNbELiN/5XadVx3OHAHAVjD
+ W+r/Xbn3Pz5kKve8ufL9x/TTXq3Rn9mPmoxbpK6j2XmZBZYqqkks0YJQaJN3c3iufBfr
+ rK2QLJSHdNLQ8yMt/ezmCVvejWPooq3VoLrolByD0mXkxZMkqacxMwXPh1ENZGZZRv/U
+ zgdNEzTQO8IIXYRJpKOVpkS4l4UXp1oIXLzjTRGJP0oKc9p2Y3/SFm014o7V9eDC6ceB
+ 9XOw==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1798463810; x=1799068610; darn=lists.freedesktop.org;
+ h=content-type:cc:to:subject:message-id:date:mime-version:from:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=45ZeRiwcjhG70JYaNn7zdHKTmi+L/IsxCaeimdudZjk=;
+ b=NQgylE3d/xfzBlaoyAGLcWVQbY7r9Jz2mAYUJpweTgKWjN0HRTzvV4Qh4/piV/N3r3
+ 35H+37ezjoL9wSlhzcKz6M6XujEvX1NXQPNp9WIpI/awbHVywZcnFuadE/yoqRNEgazH
+ k/JPo7bF4OeoDUGt3YParZ45+14DRrhyYQFGDqsj99NaedN/h+DI5ZOfZGYVdwFEOPvI
+ +2WBq2ieHKBat8pYq/i0kO6RceClnxztLoBNNDf192SYU5mqIWEOOlbdJ+s4GFqbnOpo
+ IpLRROG51VbitwzNzo72sQMk2paBF6FkBSRyRPq4iITm/IXEIMbAkY1WO0m4llNBPJBq
+ YoIw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798463810; x=1799068610;
+ h=content-type:cc:to:subject:message-id:date:mime-version:from
+ :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=45ZeRiwcjhG70JYaNn7zdHKTmi+L/IsxCaeimdudZjk=;
+ b=DURDhC5SeLcSRgKGHWlOTvqO1qInbml7EGz8HBrOnlGTtTfitKPDOYdQ8JTOapZWBK
+ M+if0UWHlYh4szEmIn6oXDIspO9aezfTphaCiLkvW1kOkCIBzx2B9ldTH6FYYOB6egYU
+ kPqgKks02VzDNYnKpoZHXgQw8Spab1TKLXrRTTnl1KnlTh6RWILARjRYiympJCuqrAX7
+ xIkwhMkAqr5LTqPfjX+sNncEPuLbC3O5qBFsmz8Pd3aK+K/869z+kS7uDFnFk8CIhM7u
+ wyFrZpcK3/L1bpVXHJvdM30gKFs9ew1vPmM0ES3Ih77l+xWJ1GWnDMhmfyUrm8kCDXlA
+ whqA==
+X-Gm-Message-State: AB4q+uH13FMNveyNeCBHUoTDw3eP3lrUvKy2ekzK5dGHBslR7JjFEOY9
+ xEx8ve5RToj+NTA7UsXB/OygVBKJ7YGh/M7opnFDMlHob6UnHV/ZMoNPXmGueT+oVQ9BnR7KFBO
+ fRhct6dQf9c8hWfuiayKy4KvmWmGujks=
+X-Gm-Gg: AZFdTZeoYFLr2nEbyyE/6mCOGKbM4KdTuHAS9SK7TaoTag6HqR6wcHiYlzyx39rJQEe
+ ACG6KqbYMCCJI/mG8KZyF+tCQHkz6f52vMklSbkHa8jAd1xDH4qcV0hsJChC3AydLFgWbJFhnRe
+ qo+4ISb19x6MkqmY+Be1BVchUmSIKt5XLIWU0W5kCbsGPoSIgkhJY+MZZcBUsHFQJ3lyxujTTm2
+ FTFepkvxV5DhtWWRnKo6/RkEHGriotOmaE4G+URfK5UNhh+iCDdxQF4Tt44NfNy7BBj1C9vd/1T
+ CunwjCJdMiBn8mlz4DswEH/N5RMNF8asZiKmvKYUnbXArsXXv8dP4RMmhI94N9oGRsmTS2dVKTN
+ ji2aAdStBtCX2xmEX5+dQhFLlv9TOXm+shlMIiTmdPfAdPiXXTXItxcYetU6igr+YxwfqbsnOje
+ bs3ihp6XybFMKQ
+X-Received: by 2002:a05:651c:1508:b0:3c5:2a2a:125b with SMTP id
+ 38308e7fff4ca-3c52a2a1bfcmr28890441fa.13.1798463810332; Mon, 28 Dec 2026
+ 05:16:50 -0800 (PST)
+Received: from 406964657835 named unknown by gmailapi.google.com with
+ HTTPREST; Mon, 28 Dec 2026 05:16:47 -0800
+From: Bingxian Yan <yanbingxian86@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb10.amd.com
- (10.181.42.219)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DM3PEPF000265BD:EE_|DM4PR12MB6351:EE_
-X-MS-Office365-Filtering-Correlation-Id: 0fca19d9-1573-4576-1550-08df65beddf8
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|261223233116899003|376014|23010399003|1800799024|82310400026|36860700016|56012099006|11063799006|18002099003|261022105027099003|261009223027099003|261028144727099003|261021121427099003|261026121527099003|261026140227099003|261021123027099003|261102123227099003|10067099003;
-X-Microsoft-Antispam-Message-Info: r4NF2j3FxdO/LYSIrNz7g9IiagNbTK+pUy9cgGCqfvG7w+nf5KoZnrtD/eugfIaM8qZR93OSbJc7mmcNnDSGsIj3Lo15cwTtTPn3nRjQvoA9cXKl3N/2z/Zjs2chdMNckxd3ToUytLMlVnF4TVVasT53XNEVTVZb1MkJotTpxMq1F6bLzkrsgrtDu5Nd6b4w/O9zknfgdEO1xolN8ga1ETuClJh3Zbo7A1vuaqF6kzJiPiamTBZ91rTDsrdAKen0dqNr6i0v0Cd3LcY/Drvyf3FtLAurkjgfS66JavpMLrP+M2qjAjKwGBQwkXWi3FLbVOC/Oy0AH8ZCIuUBR3lf0B2xc0mJTfMxM5gGUognBCAXwbENcBSH1SKdyK6B7BgTM8JbbTt52NVdYtEV79DyKOQgOn+CJPSn8KRWN61bZKszOHJYSmvRT/h+H/fL4JeB1nyrf8Rq/rSXjJ+soDCV0ZzHVKXogSwBTxVcxVTpoSXaA7l1LmhFf7ZL8ss+Yq6CDNDP+rFt7FoWNclu95/r1LIzd8wshFwntxMN99fM4FmNbAR4WWeu7IwS3tVgo6dw7+razB+e5flHqXeN6l97YsFVDPr2V5fGd7M4oCH9XmzKJrQr5Q6bl6pjlZDok8n61VFfplRM6SJCQJkv+CThNGYQZmvPZRHtj/UZhjE0ga5gBjhHuXXN5ydn5m+RFDBn
-X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:satlexmb10.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(261223233116899003)(376014)(23010399003)(1800799024)(82310400026)(36860700016)(56012099006)(11063799006)(18002099003)(261022105027099003)(261009223027099003)(261028144727099003)(261021121427099003)(261026121527099003)(261026140227099003)(261021123027099003)(261102123227099003)(10067099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: 5j06N+CXUcirvXBDQldXmBO75tW5EaMfcX5mhn0HzXB0igcGWFyzG5FMQqd0ymDUq1TB0CQ128W6JrDyypOa4FcxhiVe5pyQxdOQl75oPs/jK9BG9K4dMMgY4v2iO1toQv56h0WvxG1PUH5Gp0rvqv0cku7Gi4h5dZ9jAkZdIMBbo9O1Z2L4FtGGh6nqq+LfQYi7EGolCW5cwkKO0RfaByDT3JeX8OWMOVBx6It1CJoVyzJxby6t5csl2HLbqakZC+8WaauwdZfx9QYBn1kXY7hZur22dh8MFVhZK5dTIp1ILvh02eJuGL622tM8zbRQmRnzvJQH0TwZ95uRNn7qgKWR9KfOC+2kSS03rHVIZZLyPaxecbSAST1jZBKvIaZpxff9F5zhGN6lY4Ile4fxshXCbcS6T/kwc/Mx/a5VeMY3zt6uGHU0WsiCav271Jpm
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Dec 2026 15:17:35.1366 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0fca19d9-1573-4576-1550-08df65beddf8
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
- Helo=[satlexmb10.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: DM3PEPF000265BD.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR12MB6351
+Date: Mon, 28 Dec 2026 05:16:47 -0800
+X-Gm-Features: Aa3M54oZs3vumAQpoecCVDtZSLFnA3dTqtJXBOWU0LwSCrg6Ja-VFkK4LvzD3tY
+Message-ID: <CAKoTxXMPe0trm=0esM5dgoZ+F1vG6+7tbeejX7zk7bQfbygTdw@mail.gmail.com>
+Subject: [PATCH] drm/radeon: use TTM helper for dumb map offset
+To: Alex Deucher <alexander.deucher@amd.com>, 
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+X-Mailman-Approved-At: Tue, 29 Dec 2026 15:17:57 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -101,37 +98,47 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Will Aitken <will.aitken@amd.com>
+radeon_mode_dumb_mmap() duplicates drm_gem_ttm_dumb_map_offset() for the
+dumb_map_offset callback.  Use the TTM helper and include
+drm_gem_ttm_helper.h.
 
-A worst case whole gpu reset for mi3xx platforms can take as long as
-12s. Extending the timeout so all normal resets will fit well within
-this window
+Keep radeon_mode_dumb_mmap() for the GEM mmap ioctl, where userptr
+mappings are still rejected.
 
-Signed-off-by: Will Aitken <will.aitken@amd.com>
+Signed-off-by: Bingxian Yan <yanbingxian86@gmail.com>
 ---
- drivers/gpu/drm/amd/amdgpu/mxgpu_nv.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/gpu/drm/radeon/radeon_drv.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/mxgpu_nv.h b/drivers/gpu/drm/amd/amdgpu/mxgpu_nv.h
-index 601a062382d0..948334c3f8ee 100644
---- a/drivers/gpu/drm/amd/amdgpu/mxgpu_nv.h
-+++ b/drivers/gpu/drm/amd/amdgpu/mxgpu_nv.h
-@@ -26,7 +26,7 @@
- 
- #define NV_MAILBOX_POLL_ACK_TIMEDOUT	500
- #define NV_MAILBOX_POLL_MSG_TIMEDOUT	15000
--#define NV_MAILBOX_POLL_FLR_TIMEDOUT	10000
-+#define NV_MAILBOX_POLL_FLR_TIMEDOUT	20000
- #define NV_MAILBOX_POLL_MSG_REP_MAX	11
- 
- enum idh_request {
+diff --git a/drivers/gpu/drm/radeon/radeon_drv.c
+b/drivers/gpu/drm/radeon/radeon_drv.c
+index ad5dc88fd9bb..bc310b225054 100644
+--- a/drivers/gpu/drm/radeon/radeon_drv.c
++++ b/drivers/gpu/drm/radeon/radeon_drv.c
+@@ -42,6 +42,7 @@
+ #include <drm/drm_file.h>
+ #include <drm/drm_fourcc.h>
+ #include <drm/drm_gem.h>
++#include <drm/drm_gem_ttm_helper.h>
+ #include <drm/drm_ioctl.h>
+ #include <drm/drm_probe_helper.h>
+ #include <drm/drm_vblank.h>
+@@ -1300,7 +1301,7 @@ static const struct drm_driver kms_driver = {
+ 	.ioctls = radeon_ioctls_kms,
+ 	.num_ioctls = ARRAY_SIZE(radeon_ioctls_kms),
+ 	.dumb_create = radeon_mode_dumb_create,
+-	.dumb_map_offset = radeon_mode_dumb_mmap,
++	.dumb_map_offset = drm_gem_ttm_dumb_map_offset,
+ 	.fops = &radeon_driver_kms_fops,
+
+ 	.gem_prime_import_sg_table = radeon_gem_prime_import_sg_table,
 -- 
-2.43.0
-
+2.98.0
