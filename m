@@ -2,82 +2,96 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD520606A31F
-	for <amd-gfx@archiver.kernel.org>; Mon, 28 Dec 2026 23:40:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E462606A31F
+	for <amd-gfx@archiver.kernel.org>; Tue, 29 Dec 2026 00:51:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HPqnkXog
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iFPVbyFf
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 47FB210EB35;
-	Mon, 28 Dec 2026 23:40:40 +0000 (UTC)
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com
- [209.85.128.54])
- by gabe.freedesktop.org (Postfix) with ESMTPS id C6F5810F3F4
- for <amd-gfx@lists.freedesktop.org>; Mon, 28 Dec 2026 23:40:34 +0000 (UTC)
-Received: by mail-wm1-f54.google.com with SMTP id
- 5b1f17b1804b1-4bd84544573so38597925e9.0
- for <amd-gfx@lists.freedesktop.org>; Mon, 28 Dec 2026 15:40:34 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E945C10E6C5;
+	Tue, 29 Dec 2026 00:51:16 +0000 (UTC)
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com
+ [209.85.221.54])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 6BCC110E6C5
+ for <amd-gfx@lists.freedesktop.org>; Tue, 29 Dec 2026 00:51:11 +0000 (UTC)
+Received: by mail-wr1-f54.google.com with SMTP id
+ ffacd0b85a97d-4efc9afdbe8so3481330f8f.1
+ for <amd-gfx@lists.freedesktop.org>; Mon, 28 Dec 2026 16:51:11 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798505470; cv=none;
+ d=google.com; s=arc-20260327;
+ b=mlU0QbSelse5tAfzFtEDY09+W92ZQcH23AgacsXZGuJZ8p5IWlWbeLOIQJbs23qIyn
+ KAZzdhCi3qIUW06k/zBYHvQ8ChE8rqCSCjlZkgI+c+DJKANVTmqYyhgp0NtLf/2A+k8M
+ Gu0epDuUFYxJn3NO8g1dcLnp0L333eXW5fQNxuo7K37xlHXpKjRoqnyuq9sOQ8CzGLMr
+ 9mVeDMerXgYFmGyY5D4wwluiAyLu+cUB6NpgK/BUWP98wXrv6XbPgHuafn3DqWDTMxn0
+ zH558hhp4TIhEPK292GC8+ok2j6LEQU2UaZIIK5aSAc6NULXWiuyGSjRSGPnmC5p/I/Y
+ f5fQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
+ s=arc-20260327; 
+ h=cc:to:subject:message-id:date:from:in-reply-to:references
+ :mime-version:dkim-signature;
+ bh=SSjPCssOWtQOxx5lu16JOrmNV2TJSnHjGuk21bV9r7o=;
+ fh=VqsiA9Kv6GMp+fYh55qOdoIriC1WVrreLMulTzYCOK0=;
+ b=OizbernXEXzLnitKZsTbFZ03TCHPf+vQctqCILbg4IPuLWDm/bxTKbUSl0D2PrN9Ow
+ NJW0C55DDqotsq5AUmz9XhFxcQyEtuQ9TUN5X70YBtign9zp6clLMbt5gL7g/5ENyanr
+ YHMxGUFbjl8kbbnWeupN1PInYYJCglPZUOjG7/ZFYr3Id8DAc1/80PffJ8li9JHN9Akg
+ EMyUQPfY8568Zosf6MxKRFvVDYc14KhT5g6+ryvaecLR7RA+paP/cR+eaW50+Vhf0jAC
+ qBdCg/bGY1JYenub8UiQ92k6S23E/prCxkIEbndbb8cqL0ydRhi5nDf21WwksLVybGQ/
+ TJxQ==; darn=lists.freedesktop.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798501233; x=1799106033; darn=lists.freedesktop.org;
- h=mime-version:user-agent:content-transfer-encoding:content-type
- :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
- :cc:subject:date:message-id:reply-to:content-type;
- bh=mnNJuJ7Xt99gQlN+O2NzoXKujBn17Ho/hpAdKlkGmeM=;
- b=HPqnkXogLWRFR5gsh/WymZkUEqlFr2eDAtf0yG/bG8yVEwnf3JB4lkxtFj2mENUmM2
- /Sh0Nc9faJQk/F5rwPVOLDphgUf/CLtiqhTJYwIa804FsNOibAhRipFT/R0YHzun63ps
- 9lNwWgwbH2H/+pLVZi7kt/cclo8OYiGYOtMAXxFlBZYdeHOaqc7DnPg6wfChCW8VvY1G
- ugWfMUzo1vlpdU0dKbKhU6Zmz1TXsS8iJhIf7FPESS+52jqDFAlQDpgSRde0An4fAmDS
- nYbR1mcTqaRwIpAFl2xQviQOsOsuLFyMzODecaChLRjcUGgSWGpwuHtPHe+TFQfaBkre
- ckCg==
+ d=gmail.com; s=20260707; t=1798505470; x=1799110270; darn=lists.freedesktop.org;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=SSjPCssOWtQOxx5lu16JOrmNV2TJSnHjGuk21bV9r7o=;
+ b=iFPVbyFf0vniZcrpIG4NRW2lbjsjgZFyePnpFJuBssyZvVCbL6DlvlGDWhISHy9BUa
+ NwI2/enN4hsZ2fTwBxf3eHzvyar5dciSby46GyYejzpZ6gAzOiMSFuy5kTw4F3hOGHK0
+ kMu/d3TvP7eRyktCUG6NMLHYLaAa3S1tMaj0/oK52cTGqNVGhzcoiIg2CPajnxY9jHWi
+ DTSgjSTVXbC88fk4K6TBPAtbeqsZaXg4HMBYuUR1aSbZSWP/93WNOBo0ZCS3mI+/FyXQ
+ h9EF9A41vr4lKE0AqKhivyCqoPv+xORAaeyS8IP8jGuNbNrLOUEQCUUwU9KvupSuT/mg
+ 3+WQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798501233; x=1799106033;
- h=mime-version:user-agent:content-transfer-encoding:content-type
- :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=mnNJuJ7Xt99gQlN+O2NzoXKujBn17Ho/hpAdKlkGmeM=;
- b=yJvcPyo35cBmz6w7dTAuOV1p6XCA00h3drJ5tYG0qphFdFOnrNxYvxhFt1dRgkd9M2
- EnivxgnA2IsKxEGeU0lTo/pjcri3RsoAKaSwViLZRsxzqLPOM56qhW029w3fd1dLI4p3
- GT0E8BDzOrQcPXwpINIPEYeHdyUisGHSE+smY218bmQgRxAwYZ3sDuYtoIa+1HgzkTrY
- Ef/7g/g2LUmrzTfBM+cd7wEyAVvWXP9nIWeHdQ4VflwNAbiRR1DN95goDH1k4l7nr79/
- U/07eLiOHZNVrm8tIhQlW4RI+UcqB52t4Q6SN4pddHZfVX4E0mW84qQH8YgJ6ZdQUFGs
- gpFA==
+ d=1e100.net; s=20260707; t=1798505470; x=1799110270;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=SSjPCssOWtQOxx5lu16JOrmNV2TJSnHjGuk21bV9r7o=;
+ b=jbh7QGzUtgiBGoGDTNtycO2m2CNdyy+KNDpfdNk/7EV9cjVSSaEfgnzTGrwZVmmUsF
+ aO732nbLwGgXfzHU87HN1dOEi9sFlbQ8B0DWV5ylsc9Fnt753xTeHg7BIErlYGmtXPmi
+ l/pFx9eqoXZbbTy/Ftbivn051NPgNGM0eLDPxZGUqxreha6vXCKpmHn3kI1tTBA9LQQa
+ tfUQ9UaozPNoNmx9DqXHv3ULAam6fJy0W36gZ/CLkBiT2tImziSWj5uVssAuo9jxF1Xr
+ 3TbWhyUDnL90Ia3HJOPiWZaL4mf+lbSUcWTUsJGP4m/KXMd+YSmxCP3JVQ8l2XfSAkW9
+ IgnQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErFsIp9SutHsTpO65+B+kYkuD5eNDBKqzttCLXFGzotX48mB9HW/hEMNJ1dnsZVyY+aWvOaLubf4@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHC+osNMVYnCDw/L74o8I2ORR0eDWZk823jB7n4aZ0JnPrPb8Hw
- 6YRdHLpE4kQaNGoVaY4xLNeIqS3QqYAOOkqaWoU0U0ooPm+oxVbx7a+B
-X-Gm-Gg: AZFdTZfk69nlWosa5Cw7XUHdboKND4qSLhyjbl/5LGTfB1sKq1Xd9pKtv1lm2KuLdDx
- w+tsZd0DWV2DlP/JG8rYXG2gj1sHD/a6TdIApcidEsF/bm48dZ5eP+M3yRtIJDmunkitoH4vvyl
- k8XFIsCeVU9DZ41fVO8He0nIM+LfmqyIKeIIMxKj8hwz1KoTMq2KpNjMBRkHsnGU4ckZ0S/mVb4
- +asAl4vebS1BRRGgWJzLtr4+8yPwlqE2/BWDhMlivNvpnEi4hmxYANJ+nkRLo0JgnYNBRuNEPUc
- BXQ5eUThv43baHg4Ul+mp55zSzdSmn0qDD7E2nANsgZZ8HTlJwB1IZDUL0RGR0RpnXCeR+ui4sV
- Jec8CCMJ/3ZHaQWQiyM9IiEEnjHBHREugy8L0LfOWWILujB6Q3DbREvgkiUY5IxxotlD3BOQJk5
- niCQLUiVnEZAOODScP9Nyt5t+ZbysTiqd7+twV9B0e2MLhKSopMJiaq9Oe9pj9OBjxp6v0MCUM2
- YpqNtpOkY1B38YGlKyM1jWq3xn4jIPD1ia+egAz7lsLi4kUq5Z6p1Sr7mw0bVd9KznE6aNoEMVx
- hIsFPnZ8SR+Wkvgzi6abmWsx4o6RXfR5FMhpSighJqfXC9cxKmsueiQl+wLm
-X-Received: by 2002:a05:600c:3b9d:b0:4bd:ca55:7184 with SMTP id
- 5b1f17b1804b1-4bdcf85be56mr340335925e9.3.1798501232828; 
- Mon, 28 Dec 2026 15:40:32 -0800 (PST)
-Received: from [192.168.1.131] ([79.117.174.140])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bda4ad9a82sm499735415e9.3.2026.12.28.15.40.30
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 28 Dec 2026 15:40:31 -0800 (PST)
-Message-ID: <62affdcfcae94a183072e54ea63438acad7390e8.camel@gmail.com>
-Subject: Re: [PATCH] drm/amdgpu: allow VCE suspend during GPU reset
-From: Timur =?ISO-8859-1?Q?Krist=F3f?= <timur.kristof@gmail.com>
-To: Jiajun Li <fuwaki.me@outlook.com>, amd-gfx@lists.freedesktop.org, Alex
- Deucher <alexander.deucher@amd.com>, Christian =?ISO-8859-1?Q?K=F6nig?=
- <christian.koenig@amd.com>
-Cc: Mario Limonciello <mario.limonciello@amd.com>, 
- dri-devel@lists.freedesktop.org
-Date: Tue, 29 Dec 2026 00:40:30 +0100
-In-Reply-To: <TY3PR01MB112119E102EA64E364B481D18FD26A@TY3PR01MB11211.jpnprd01.prod.outlook.com>
-References: <TY3PR01MB112119E102EA64E364B481D18FD26A@TY3PR01MB11211.jpnprd01.prod.outlook.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+ AL+hErE3OM2SokKvvaGdr03TvQFNgGu99Zkc2kQfnJSL9zbF5ULITMKV2qR9N08Ka2tgaFG/g69KlCjs@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uE+M8Wa0w6LkAi1lVcD/ilmxVH4yE78n6APKldbI//0PyUYDDY2
+ odhyPdmWNBX00RMEDFnuzVF3sp5qUI2curtypA5HPaomRYW1o9yRPDcuHRrvvIRcwrQXTYY+vcr
+ du8LHWs/IQ7eD+6uGiGWQBh53zfHIpXw=
+X-Gm-Gg: AZFdTZdRUxcxfnZSK4Dqh0Z9fquPSVsJmxDs0Udkn/2aYTJpygcd9ZmWerBSE+pBAsy
+ b1MrsUVDGqH3m2oZAdYnWjnqrSJu1OXKYdTej2zCZD2mUg5Q5XCB22GanU3xCx7GUQXvMrqa/ee
+ Mlw9jHeIoqTV8y2zxzQjQ68sbj6g1xI/Es0Zx98vRgsmXFQXeAuAuYvgLkKnYxFK4CNUDSal0rZ
+ vCiNsGvlE+f+8f3MGcgfKg/+dzbOkzEejD9BhmZQmlNqvs4ZKuu7kOrsHrlH4b9HnFQ+ZwuZgUh
+ 63QYaV3JxwjWnzIElnzboGzmiCeTIY8o5lArKlgwhevHEyzW7MSE77ykwdApXsimHs1TUAegH4z
+ NvYqJahelkF+4KocBl8VKfwSyuFXNurs/9lqpLvxwk+AQ9RtDc9R/9lrfc2FYTp3EzseMUVD2vd
+ ciK9CcxCMK5sQe00rQAQuAuYRcdHmjFPPKTQknyQ==
+X-Received: by 2002:a5d:64c3:0:b0:4f1:62d3:5d0c with SMTP id
+ ffacd0b85a97d-4f162d38a29mr11229441f8f.1.1798505469461; Mon, 28 Dec 2026
+ 16:51:09 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+References: <20261225032700.373286-1-gyula.sbk@gmail.com>
+ <bdb5fd0f-9628-454e-9251-d9060d286552@igalia.com>
+In-Reply-To: <bdb5fd0f-9628-454e-9251-d9060d286552@igalia.com>
+From: =?UTF-8?B?R3l1bGEgU2VixZFr?= <gyula.sbk@gmail.com>
+Date: Tue, 29 Dec 2026 01:50:58 +0100
+X-Gm-Features: Aa3M54r2eNf-zH3M5GjUISw0KMmKaWgKgXmz6wztaMCodvmy89Px92bq-Jb-Myc
+Message-ID: <CADpv5=39s-6Uz1pFEpCNmpnfg_+JQxs5-V7EyfGi2Fpwu_Uekw@mail.gmail.com>
+Subject: Re: [PATCH] drm/amdgpu: bring back the bo list mutex
+To: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
+ Alex Deucher <alexander.deucher@amd.com>, 
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+Cc: Simona Vetter <simona@ffwll.ch>, amd-gfx@lists.freedesktop.org, 
+ dri-devel@lists.freedesktop.org, stable@vger.kernel.org, 
+ David Airlie <airlied@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -88,132 +102,100 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-1.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FORGED_GMAIL_RCVD,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 2026-12-24 at 16:44 +0800, Jiajun Li wrote:
-> amdgpu_vce_suspend() returns -EINVAL when a VCE session handle is
-> open
-> because the driver cannot suspend a running encoding session.
->=20
-> The same callback runs during a GPU reset. Since commit 173360fe49c2
-> ("drm/amd: Pass IP suspend errors up to callers"),
-> amdgpu_device_ip_suspend_phase2() stops at the first error instead of
-> ignoring it.
->=20
-> On Vega 10, phase 2 tries to suspend VCE first. The error prevents it
-> from suspending PSP, SMU, GFX and SDMA, leaving their status.hw flags
-> set. The ASIC reset still runs. The driver then skips PSP resume
-> because
-> status.hw is still set, and SMU firmware loading fails:
->=20
-> =C2=A0 amdgpu: suspend of IP block <vce_v4_0> failed -22
-> =C2=A0 amdgpu: GPU pre asic reset failed with err, -22 for drm dev,
-> 0000:0a:00.0
-> =C2=A0 amdgpu: BACO reset
-> =C2=A0 amdgpu: GPU reset succeeded, trying to resume
-> =C2=A0 amdgpu: VRAM is lost due to GPU reset!
-> =C2=A0 amdgpu: fw load failed
-> =C2=A0 amdgpu: smu firmware loading failed
-> =C2=A0 amdgpu: GPU reset end with ret =3D -22
->=20
-> The GPU remains unusable after the reset. An open session is enough
-> to
-> trigger this; the encoder does not have to be submitting work.
->=20
-> An encoding session cannot survive a GPU reset that loses VRAM, so
-> there is no point in refusing suspend here. Return 0 during reset,
-> but
-> keep returning -EINVAL on system suspend if a VCE session is open.
->=20
-> Tested on a Radeon RX Vega 56 (VCE 4.0) running amd-staging-drm-next
-> at
-> e7b61e848adb, using ffmpeg with h264_vaapi and full GPU resets
-> triggered
-> via the amdgpu_gpu_recover debugfs file. Without this patch, recovery
-> failed with -EINVAL in both runs: once while ffmpeg was encoding and
-> once with ffmpeg paused by SIGSTOP and the VCE session still open.
-> With
-> this patch, four consecutive resets succeeded in a single boot (three
-> while encoding and one with ffmpeg stopped), and a new h264_vaapi
-> encode
-> succeeded after each reset.
->=20
-> On the patched kernel, S3 suspend and resume worked when idle. With a
-> VCE session open, amdgpu still refused suspend with -EINVAL.
->=20
-> Fixes: 173360fe49c2 ("drm/amd: Pass IP suspend errors up to callers")
-> Cc: stable@vger.kernel.org=C2=A0# 6.19+
-> Signed-off-by: Jiajun Li <fuwaki.me@outlook.com>
-> ---
-> Only VCE 4.0 was tested. amdgpu_vce_suspend() is shared by all VCE
-> generations.
->=20
-> I chose 6.19+ for stable based on a comparison of the v6.18 and v6.19
-> sources. I did not test a reset on either release.
->=20
-> This patch does not preserve the original encoding session. In all
-> four
-> debugfs resets with the patch, the original ffmpeg process terminated
-> with SIGABRT (in the SIGSTOP case, after I sent SIGCONT). The driver
-> logged no errors when destroying VCE handles in any of these runs.
->=20
-> After amdgpu refused S3 suspend, a vce0 ring timeout triggered
-> another
-> GPU reset. That reset also succeeded.
->=20
-> I also tested Aaron Dyck's RFC v2 [1] on the same base without this
-> patch. Recovery still failed with -EINVAL both while ffmpeg was
-> encoding
-> and with ffmpeg stopped. The RFC handles the state left behind by a
-> failed recovery. This patch fixes one cause of that failure and does
-> not depend on the RFC.
->=20
-> [1]
-> https://lore.kernel.org/all/20261218202232.1584120-1-aaron.p.dyck@gmail.c=
-om/
->=20
-> =C2=A0drivers/gpu/drm/amd/amdgpu/amdgpu_vce.c | 7 +++++++
-> =C2=A01 file changed, 7 insertions(+)
->=20
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vce.c
-> b/drivers/gpu/drm/amd/amdgpu/amdgpu_vce.c
-> index e2cdd5a46..b918bdab8 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vce.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vce.c
-> @@ -308,6 +308,13 @@ int amdgpu_vce_suspend(struct amdgpu_device
-> *adev)
-> =C2=A0	if (adev->vce.vcpu_bo =3D=3D NULL)
-> =C2=A0		return 0;
-> =C2=A0
-> +	/*
-> +	 * Active VCE encoding sessions cannot survive a GPU reset,
-> so do not
-> +	 * block IP suspend during recovery.
-> +	 */
-> +	if (amdgpu_in_reset(adev))
-> +		return 0;
-> +
+On 28/12/2026 09:43, Tvrtko Ursulin wrote:
+> Can you a include the call traces of the two threads hitting the
+> race?
 
-The problem is definitely valid, and doesn't only apply to reset. A
-normal suspend / resume would also trigger the same issue.
-I think the solution should be to simply cancel all encoding sessions,
-as follows:
+Here is the KASAN report, trimmed. I'll add it to v2 as well.
+amdgpu_cs_parser_bos() and amdgpu_cs_submit() are inlined into
+amdgpu_cs_ioctl() in this build.
 
-for (i =3D 0; i < AMDGPU_MAX_VCE_HANDLES; ++i) {
-	atomic_set(&adev->vce.handles[i], 0);
+  BUG: KASAN: slab-use-after-free in hmm_vma_walk_pmd+0x17f0/0x1e80
+  Read of size 8 at addr ffff88810ac69090 by task cs_bolist_race/160
+  Call Trace:
+   hmm_vma_walk_pmd
+   walk_pgd_range
+   __walk_page_range
+   walk_page_range_mm_unsafe
+   hmm_range_fault_locked
+   amdgpu_hmm_range_get_pages [amdgpu]
+   amdgpu_ttm_tt_get_user_pages [amdgpu]
+   amdgpu_cs_ioctl [amdgpu]
+   drm_ioctl_kernel
+   drm_ioctl
 
-There is no need to send anything to the FW since it is going to be
-completely reinitialized after reset (or suspend/resume) anyway.
+  Allocated by task 160:
+   __kvmalloc_node_noprof
+   amdgpu_hmm_range_get_pages [amdgpu]
+   amdgpu_ttm_tt_get_user_pages [amdgpu]
+   amdgpu_cs_ioctl [amdgpu]
 
+  Freed by task 161:
+   kfree
+   amdgpu_hmm_range_free [amdgpu]
+   amdgpu_cs_ioctl [amdgpu]
 
-> =C2=A0	for (i =3D 0; i < AMDGPU_MAX_VCE_HANDLES; ++i)
-> =C2=A0		if (atomic_read(&adev->vce.handles[i]))
-> =C2=A0			break;
->=20
-> base-commit: e7b61e848adbfe70a19a9505852d853cd9c8ffde
+Task 160 is in amdgpu_cs_parser_bos() and still filling its range. Task
+161 is in amdgpu_cs_submit() and frees what it finds in e->range, but
+task 160 has already put its own range there.
+
+The NULL pointer dereference is in the loop that compares the pages,
+after another thread has set e->range to NULL.
+
+> Which fields would that be? You mean moving the local state from a
+> shared object into each submit? That would be better in principle I
+> think but without doing it I don't know how backportable it would be.
+
+Yes, that's what I meant. The fields are range and user_invalidated.
+Only range has to move into the parser, user_invalidated can become a
+local variable once the comparison is done under the lock.
+
+Each submit writes bo_va as well, but only with the root PD locked, so
+bo_va can stay in the list.
+
+> I assume the userptr checks cannot be moved a bit lower, until the dma
+> reservation has locked all the objects due locking ordering issues?
+
+Getting the pages can't move, because amdgpu_ttm_tt_get_user_pages()
+takes the mmap_lock and that has to be taken before the dma-resv lock.
+dma_resv_lockdep() has the same order.
+
+Comparing the pages takes no locks, so the comparison can move down into
+the second userptr loop, where all the BOs are already locked.
+
+> The problem which I think predated a300c90f0090 was what it one
+> userptr is on two bo lists. Then the userpage_invalidated check under
+> the bo_list_mutex but *before* the dma-resv lock is/was also racy.
+
+You're right. It's a separate, older bug, and the mutex doesn't help
+because each list has its own. I could reproduce it with three
+submissions of the same userptr BO:
+
+- A gets the pages and sees that they differ from ttm->pages. The
+  process replaces the pages before A has the dma-resv lock.
+- B gets the new pages, stores them in ttm->pages and submits.
+- C gets the new pages too, compares them with ttm->pages before taking
+  the lock and sees no difference.
+
+Then A gets the lock and writes its old pages to ttm->pages. C gets the
+lock after A, still thinks that nothing changed, and its job runs with
+the old pages. amdgpu_cs_submit() doesn't catch this because the range
+of C is valid.
+
+In my test the job of C read pages which the process had already freed.
+I can send the test off-list.
+
+> Maybe in the light of this it would make sense trying a proper/full
+> fix to see how it would end up looking.
+
+Yes, v2 does that in two patches, without the mutex. 1/2 keeps the range
+of each submit in the parser, 2/2 compares the pages under the dma-resv
+lock. Trees which still have the mutex should only need 2/2, but I
+haven't tried to backport it. I'll send v2 soon.
