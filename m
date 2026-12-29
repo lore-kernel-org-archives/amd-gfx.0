@@ -2,68 +2,68 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A896606A31F
-	for <amd-gfx@archiver.kernel.org>; Tue, 29 Dec 2026 15:18:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5113606A31F
+	for <amd-gfx@archiver.kernel.org>; Tue, 29 Dec 2026 15:18:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LdvdjLp7
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u0AE94k+
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 5480810F6FE;
-	Tue, 29 Dec 2026 15:17:59 +0000 (UTC)
-Received: from mail-oi1-f182.google.com (mail-oi1-f182.google.com
- [209.85.167.182])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 7E11310EA2D
- for <amd-gfx@lists.freedesktop.org>; Tue, 29 Dec 2026 06:12:35 +0000 (UTC)
-Received: by mail-oi1-f182.google.com with SMTP id
- 5614622812f47-4e4a4d77e5bso3491654b6e.0
- for <amd-gfx@lists.freedesktop.org>; Mon, 28 Dec 2026 22:12:35 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4FE7F10F704;
+	Tue, 29 Dec 2026 15:18:14 +0000 (UTC)
+Received: from mail-oi1-f176.google.com (mail-oi1-f176.google.com
+ [209.85.167.176])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C5E1F10E4C1
+ for <amd-gfx@lists.freedesktop.org>; Tue, 29 Dec 2026 06:12:32 +0000 (UTC)
+Received: by mail-oi1-f176.google.com with SMTP id
+ 5614622812f47-4af81963f35so3063086b6e.0
+ for <amd-gfx@lists.freedesktop.org>; Mon, 28 Dec 2026 22:12:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798524754; x=1799129554; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1798524752; x=1799129552; darn=lists.freedesktop.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=Ya0QijS+VWdj8UrCG1JzVV5xhhUSpQzD2M1JfQHm1dw=;
- b=LdvdjLp7AqsQJRdC4PwO9B0oHo3uJrSwrueTjVWnqFHAq6nK3QNUGUOkR7ZGQ6Bpul
- iF7XhMNK4vCNb+xAtNX1XeT40WoEhU8D8/SaOtcFvyOJd2YewSz8aMrtKxjhGOainvyP
- rShtXKZQBLmsHF2BAJ2nTdI40CHEij1S7uq517Wty8k+AzbnFakuDv1X9EyaL0Kta/Na
- pW3pTVQ96ipjgLMDFGXBEvGqhW7/06N9K7Cy5aNQ5pJmyyWxTZyFnY4Z/h6cN54L+tF4
- a1/NQP45mFGTBG1Y4YoFGSL333k85McCUlIvFZqSOAWOdW6qcMmwrdtBnU1UrOL427aR
- K/8A==
+ bh=tiw9+IT7zRKYcHPLQFCJ8AABHJevurQmSdvqephov7Q=;
+ b=u0AE94k+2uxGNlikOGp9ZJzou66xRKrpbZLIF6XXmHM1U4OQQayDQsD57DsMjRmD99
+ ENPNknyMTUMBlMWVmiOMBB9Jm/23Uqlgs4c+aKDVyYOrt2fpw7LXVK3bhm9Cv9/l+QkR
+ TGD+NIyUkhP9WcC5PGyskPBiCBWTb1/zLbI972T8KVRBSwna/PfXkL6PpqseXVM5Mol7
+ BIJF60IHv7Gt1Kd0CRriJ5O43cB0fnvSeW4xt7fKTdkf78xXlOoKNsIqQeCCzkWmbVxu
+ 53hz83iu1A7qhIh8eb5VJ7KYzc/aRA0eAWn7M3cyqdZuGXGMpmdfXaAr9kDb/b3By1WH
+ H6yQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798524754; x=1799129554;
+ d=1e100.net; s=20260707; t=1798524752; x=1799129552;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=Ya0QijS+VWdj8UrCG1JzVV5xhhUSpQzD2M1JfQHm1dw=;
- b=B5rGVKwgkHWQWAQ9kDT1J6COlVcaYTA54HqR+WhsjBPBCm6T6zNJm+zW8h2NF0//A0
- 98K8Z0Kc+8whgpunMt+7Y2WXNiq62M85MbgZFAT6CL2jvAO8mr4G+yhdusA/hJR+4meC
- LlnZEkjI1dq5qZLBiTutW81jjL9/dyMbQY42NTidMaxPxLWbuPfAQptlw4N1YgWjo9kN
- yZSt391ZiTW1k7vKU1LZInZYsnq97aur5Q0iFQTOPcca+JB4rbHMgIO8bw48nL9yzaSl
- 10ecvfZR/OrJRSMUJ7zpg5GxZSyqdsVCh8LHROQVvtHDBTricuiJW1uQTS3W/Vm5zILL
- PLpQ==
+ bh=tiw9+IT7zRKYcHPLQFCJ8AABHJevurQmSdvqephov7Q=;
+ b=tQrcIc69nOhNwcjFXar+5pusb4XZ1ecuvyV4LP2y6ZuNF8dUstYuFnkveYHzuEs8xM
+ m2UxalPq2RK1+oxATkOyvRHQkRjy61nKISCBq0qHCyrMzTazH1FmHrPU0fICdlpIOrmJ
+ rJ+JPCGV0bay88xlLXgJY4S4FCcqqezDLTgVY8WcHQ4s1sLB20PWRYt1y+j7ySJTOzvZ
+ 13iJrgM6YwcbsuBK3EPHAtbWwMh/ivC0MSkGQf/MIIv36C7A/5/X25Mq+hK3c+RTVsQu
+ AwQaPb1n3q20FDLQmWlbAo67+VBoPySOrL9fcefb66+PnvtBBujtIXrzCHyXJZK0ufl9
+ 4iFQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErFSxTJbqxVZmOUdccwFKD/V7zTd91YIe92JpSJ7eq/Ktw/dfMG1sM7x9SIRG4zzmmLaHmrcmANH@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uEsB8oyIdJz0SRiZRXVGHvwdFkBHVRCnPZMJE9w9TTLDwxckZEX
- 0JN9Bz5jBa6B0HuSsyNDcwFdcJxw7GnTIsBxyBZoldgvLWPRdtEJ5+/l
-X-Gm-Gg: AZFdTZf4lrtwYVptW6U3y1G0vJ7GnDGjfpHB4oAfLIavf0f3NX3nkccAl1a6zfV4vtG
- Ac2lO/nIE2c7NazQ0lF49UiwIMWLzds7jCJXPfUfnTGd5Wu0zEtekrmeP+/K98UkD1q5WCC8GFO
- uIbX8+g3wVaWcFy0VM3eBFVYqhFT4TlyhAI3BjF5zngh1P6x/MSs1bagGi6IgaM92frYhX4qS7g
- pSjMGXiOxHBwpDdEUWkGep1qntPVMI9OTCwxZ9FdK0KwGERxykIgPs/5g09AEp3fQNTNuLaY3Dy
- u0uWd3S70Am7zSsLiyek0TjovvBLiNomqe/eBNAbS7paIwNiX6+i0IeFTxLaWKINazflN+ZbDzc
- GiPZOcz3RqRJGKMK5m5+588+n17/cjaL21s7YE0o6IgI6TX5iP29xSHTc91xIjQo7CgxNi1gf+p
- RdqgNNONvoCxCFUb8Nz4bPU+fcl2nrKK+lxDMVV5EdvHvuSRCdmy3/oVzgT80dEMdIRxzyi50M/
- DuzIQxygtpLsse2o1az84wPKVG7rLBULPvSTgnY8NkeXsHbNHhHE5Wg8WPjvI8fK3dE0wQpkj+a
- goPXL6X3kXaaSP7EO+aIOp//V2LlBf91H5Hybub/FbsXSiPBMvchGuVm5YBHdy79sn0lgQtUVLF
- MRp6XopVjeR784lhf5f/udUSyb9NzVb1/6tRLr3b57RHLnLCmILqLOf1QHUJklRKoRu/mvmropR
- NK25VY06cDTm8czWGIrKNKmvHgI95CGJKAVQ==
-X-Received: by 2002:a05:6808:2381:b0:4d6:9133:cff1 with SMTP id
- 5614622812f47-589a334bf38mr12891067b6e.24.1798524754682; 
- Mon, 28 Dec 2026 22:12:34 -0800 (PST)
+ AL+hErG1uEmsUh78XirWtgjHjc0vdkkWrJRRJqgnkG252Rl3F3wOA0SWJXWryZDYmCyycKIJSSLkejtr@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uFB8sfZ5ETagBArHhyTC1V/DlueI+GztsgVxi3aVh8mFMghsqa8
+ WjnrKL5tmJ/I1r7krxo3rQW8n/BExbbgXtZuj2V5sZBSVSk8JcNtecVa
+X-Gm-Gg: AZFdTZeyPyjMvxj6iE3AkBU0ko6Ab/f9RR3/PmG+j9nt6+493uvOwD6SXm7RYDD+5N+
+ pt63CM/gzRlFcqDbBFd7Wuh1VvHcgADSacxpD+uWEGafqF++sxZ/qEh+jYdMt+1rLxloixyNK59
+ 3GiITw9peS3xelrf1YmONjxEd1sXrmv055vxwXXcnwUgzQ5fyw+I6OZ97/2OrlSz3CFgFGZS2Xw
+ o8UviG+fdgrIPeQTzPI0bFrCRahQLcJfGTF7O3pHdSRqDvPe2LLXfFVPbbcjUiM3SLeq9JjFeRX
+ tQ4xOAayhRlO7Zwc2LRcbO444oPpJctklRQQ9zhEbBAlnxAFNWAw4jJcdV2adICN4ttywuf2ojW
+ RKoM/+xzWrpiIZazcrmD6yZ7VaI6Hqg79/92/EjdTT8rpQmRXW5XBzgLuxM0b5ZCj6uxRdR4s+K
+ ZuNR3ldGOBd6iU5RiHzRR9U9DykwTH2ArGn8iE49/TPOumcht2Up8YAsY3oBZZT4sJssSjfiMdZ
+ ym8HWKZjHWunCP+0faeYVsUaIwFYSWx3paxBJyp8LcBZXo7YQ2UXoKpcMpNW2s+xmQ4oNBwAZln
+ gwbrm14hPp5yDCTr3B+5TFmSy41ba2sVWV7vOtFVgxZomDUnfwYVliJhycYc2wtKh+U7mmS9PcM
+ h6KqvNcllccy/bRGCMTvbmoGhgLc2w/mfN2+WrLyWcqBYjq/ht3AUBzAV/aB1PMK8WnrQ1IEAEM
+ VIc2FiiQtgX2pS
+X-Received: by 2002:a05:6808:23c8:b0:586:59a8:f46b with SMTP id
+ 5614622812f47-589a4a6b938mr19052931b6e.42.1798524751933; 
+ Mon, 28 Dec 2026 22:12:31 -0800 (PST)
 Received: from tempest-testimage-cc-centos9-stream-server-1191361818
  (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
  by smtp.gmail.com with ESMTPSA id
- 5614622812f47-58565cad355sm20861218b6e.5.2026.12.28.22.12.33
+ 5614622812f47-58565cad355sm20861218b6e.5.2026.12.28.22.12.31
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 28 Dec 2026 22:12:34 -0800 (PST)
+ Mon, 28 Dec 2026 22:12:31 -0800 (PST)
 From: Yuho Choi <oss.patchbox@gmail.com>
 To: Alex Deucher <alexander.deucher@amd.com>,
  =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
@@ -76,9 +76,9 @@ Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
  Lijo Lazar <lijo.lazar@amd.com>, Mangesh Gadre <Mangesh.Gadre@amd.com>,
  amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
  linux-kernel@vger.kernel.org, Yuho Choi <oss.patchbox@gmail.com>
-Subject: [PATCH 3/4] drm/amd/pm: Remove the device file when tracking it fails
-Date: Tue, 29 Dec 2026 06:11:49 +0000
-Message-ID: <20261229061219.3917775-9-oss.patchbox@gmail.com>
+Subject: [PATCH 1/4] drm/amdgpu: Remove the gfx sysfs files on init errors
+Date: Tue, 29 Dec 2026 06:11:47 +0000
+Message-ID: <20261229061219.3917775-7-oss.patchbox@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261229061219.3917775-6-oss.patchbox@gmail.com>
 References: <20261229061219.3917775-6-oss.patchbox@gmail.com>
@@ -104,32 +104,50 @@ X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-amdgpu_device_attr_create() returns -ENOMEM without removing the file it
-has just created. The file is not on the list that the cleanup uses, so
-it is never removed. Remove it here.
+When amdgpu_gfx_sysfs_init() fails, the sw_init of the gfx block fails as
+well. Its sw_fini is then skipped, so the files that were already created
+stay on the PCI device after the failed probe.
 
-Fixes: ba02fd6b1ce5 ("drm/amdgpu: fix device attribute node create failed with multi gpu")
+Remove all of them on error. Removing a file that does not exist is
+harmless.
+
+Fixes: 98a54e88e87f ("drm/amdgpu: add sysfs node for compute partition mode")
+Fixes: 6c8d1f4b042e ("drm/amdgpu: Add sysfs interface for gc reset mask")
 Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
 ---
- drivers/gpu/drm/amd/pm/amdgpu_pm.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/pm/amdgpu_pm.c b/drivers/gpu/drm/amd/pm/amdgpu_pm.c
-index bf5d393a95b2..1e3dd3ce87a0 100644
---- a/drivers/gpu/drm/amd/pm/amdgpu_pm.c
-+++ b/drivers/gpu/drm/amd/pm/amdgpu_pm.c
-@@ -2810,8 +2810,10 @@ static int amdgpu_device_attr_create(struct amdgpu_device *adev,
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c
+index 0ae6e990c310..035982c7ed98 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c
+@@ -2336,7 +2336,7 @@ int amdgpu_gfx_sysfs_init(struct amdgpu_device *adev)
+ 	r = amdgpu_gfx_sysfs_xcp_init(adev);
+ 	if (r) {
+ 		dev_err(adev->dev, "failed to create xcp sysfs files");
+-		return r;
++		goto err;
  	}
  
- 	attr_entry = kmalloc_obj(*attr_entry);
--	if (!attr_entry)
-+	if (!attr_entry) {
-+		device_remove_file(adev->dev, dev_attr);
- 		return -ENOMEM;
-+	}
+ 	r = amdgpu_gfx_sysfs_isolation_shader_init(adev);
+@@ -2344,9 +2344,15 @@ int amdgpu_gfx_sysfs_init(struct amdgpu_device *adev)
+ 		dev_err(adev->dev, "failed to create isolation sysfs files");
  
- 	attr_entry->attr = attr;
- 	INIT_LIST_HEAD(&attr_entry->entry);
+ 	r = amdgpu_gfx_sysfs_reset_mask_init(adev);
+-	if (r)
++	if (r) {
+ 		dev_err(adev->dev, "failed to create reset mask sysfs files");
++		goto err;
++	}
++
++	return 0;
+ 
++err:
++	amdgpu_gfx_sysfs_fini(adev);
+ 	return r;
+ }
+ 
 -- 
 2.56.1
 
