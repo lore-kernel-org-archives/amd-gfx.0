@@ -2,97 +2,91 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BC65606A31F
-	for <amd-gfx@archiver.kernel.org>; Tue, 29 Dec 2026 12:54:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 506BE606A685
+	for <amd-gfx@archiver.kernel.org>; Tue, 29 Dec 2026 12:55:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QFkPlRZa
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hdVNX1tT
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id A471210E792;
-	Tue, 29 Dec 2026 12:54:44 +0000 (UTC)
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com
- [209.85.128.48])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 117E410E792
- for <amd-gfx@lists.freedesktop.org>; Tue, 29 Dec 2026 12:54:38 +0000 (UTC)
-Received: by mail-wm1-f48.google.com with SMTP id
- 5b1f17b1804b1-4bd88ecdb6cso58219795e9.0
- for <amd-gfx@lists.freedesktop.org>; Tue, 29 Dec 2026 04:54:37 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798548876; cv=none;
- d=google.com; s=arc-20260327;
- b=KyQdEozxd3xQRyLe+3nSCi2mZj5xzK39r/+cbu/Qnj3uIjFE2jVfe0FsLJwtlEqer0
- sNpUprz3BM6YqNH2ujdMFQM7m8PjTKbBglzlH9f1D7Ny9af3PUafU7qbjIb7HXSOjTQ0
- xAHOCvHkzYFN+2tN3ghUg3E+tw0CK3gBcFviQUUaakgrOiQT7YpLAkE1kIn7KiTF5jQT
- ccaDie67HzIVFaK/QqVX0UeSYUdFjsliFZF8m531BwsWEoB+ohc73C76e7tO2bezW0Fq
- kX+dZR/M2u4HVOHVwmUbPKzNP3EG5i0YdcJmzgXW0S9QqXlvupVUDTD4KJs8OrRimBQy
- LyTQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:in-reply-to:references
- :mime-version:dkim-signature;
- bh=KFT8t0y/8cAFn73DYlYpZwowLvjugUOqCFtJsWfVnlo=;
- fh=gcgiPxL8ZTQ4h7it06UzYPu9Iy4zrGoVImuEvhRWMIA=;
- b=ZfUTgDTpW5Sf0628PEv/i4rZD7IyC29eMbaq4D5HQSW3OcHZzwEzEdOPAkVzBP8x8l
- sDDOQ1N56KlgrxU5vfVXXdf2dsyw3bCBSl6QCOSVhFXyzWLbyB5SouuoRrTbl9V29x8k
- Lj3z4E2/qwaiYkZDYfyCQdk77KZg5SXTDQm2xpJafiL5LGKgSmJTxnhw8vYWARtv5Sjr
- 7Udxyz3LdLFwM2n7qBMrN8eXferxyDcyNo+hyZnUFqkXu1lSsB5ssoqjTLjq5jtzj9qK
- wMRTQai1yzgWxesIvBndnCQE3rTaO+Lsc47r2lrMZ9hNozWNp0EhqN8co8qs+9LsIKUB
- NMZw==; darn=lists.freedesktop.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798548876; x=1799153676; darn=lists.freedesktop.org;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=KFT8t0y/8cAFn73DYlYpZwowLvjugUOqCFtJsWfVnlo=;
- b=QFkPlRZayD+phMI1FH4ua59gA2b9uFbrpkCgZhyi786LmcePgzUTop6Ui1/oHR1cyW
- unwsKXlj3+FbNR5mJgqJDMYAosit74nsbF6AozvP4+71puvbDejYxg4RuSGTrJP3abh5
- htyJu2eyJYm1k+TnIWzT8Ha6aHNT7sttQhT8Tbwh6OepZvKTmNL3cJ0bZxNq5CbolDiQ
- q8uJeuQpOBGMd4McphwCSG6dt9xUggCdguSeNUBNkN/uuKzkhV+UEei5e5gDOgBWRtw2
- OtUnVZHbwSg4P6c9zO4HOkujlX7oZGYqVO/u8a7pFiCVkVTwnucvr7CGWbM9FjRqR0tS
- 3+VA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798548876; x=1799153676;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=KFT8t0y/8cAFn73DYlYpZwowLvjugUOqCFtJsWfVnlo=;
- b=bzzaAdXSBpQBqCEIu7jtEupoPJiupu5qHp3G3tgNCBD0pZuC0uHdBS+JSNtIxsEIaP
- nzvOdh+Jb2tiPzUeqAK9TkoKjvHY6CglkIRvRHuLiyLjMOWmB3UonFCWwBwrZExVsdK+
- 336d3IYCUaoYFMUvtDzK2xpnT0R2r/Y4bNA1FhM0v4LYLwVQPxEyWClqh66a+6bvpsX3
- yvYNvGVg2htDDLX9YAtUUGlMFuliaOXaspQg20EqKgohy3Tnsrymhc6MJDSnGRUv/Ezj
- YNBjhECGp1dbK6KWUAy8eregLN+gCU1+4k7VYR7XG0AYgmabyieDAkPmTat97yxLIrWy
- LmwA==
-X-Forwarded-Encrypted: i=1;
- AL+hErFJmxsclPMG9Mkji2qzUNlC2/Wx7rGl1vazk2nZM54j8J1zUZQ1sxG6ajeJ53YbxvgCbATL6FOz@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uG+i3NoIErs3RycQgGCVP55GWn2hua1G3/1QzlCkESiAEYqVBm7
- /AHziVQM242aLXz/RRBin1sGIFoHHNDflJonhmG1iBk/Nji577sF8NhsJ3j9KhtTrbyhxV5S7lS
- uNgyA8uG7RoEr4PuyR2qscvYuVp/4xSlRpuJd
-X-Gm-Gg: AZFdTZezUbq06jbgn0uHqBa+5f4z7v7dTQvGTCR4ME0ZFpEqjB142NhsFynCKNvi17i
- LmyuKZNB/g2UsEgL0eOJCH9b9wm0Ctf/YXy6c4QqqFRoxwqEHXUirbP4HJBxGNkzWrqEez4Mj6i
- Ca4oHUtJeTAO9bGB5CNrTiruGmYKYZDqM0IkhUpKlouQovxGpUs+cBvSg4MYz5pPJ9q7h3xHUkh
- rdk/SY/H6fAo5cbLWkhTLQdiVQ6Rp+j+GrZoA0nhUnW9SdgsJ/gEBw3/Ocb550RGwYw4yEZS8/o
- dYGZZgUrQUgy/i2JDEbmT+Frmc8jPqZK6LQU4k4rSEka0F2SfNq1qiV2bh1S4t96wu6EXqIzWGL
- uJIOdZlE1a99kG5JRWYES2gNCJpMMaJbTbAaQdCZFAVNc06FKtcvPgHc1dQ55rC52Pt7BmKZvWD
- gpfNMVNEj8gzUundE=
-X-Received: by 2002:a05:600c:e554:b0:4bd:b2e4:9896 with SMTP id
- 5b1f17b1804b1-4bdcf85eba8mr315328465e9.3.1798548876426; Tue, 29 Dec 2026
- 04:54:36 -0800 (PST)
+	by gabe.freedesktop.org (Postfix) with ESMTP id E4E6B10F2B9;
+	Tue, 29 Dec 2026 12:55:07 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id B71CC10F4E7;
+ Tue, 29 Dec 2026 12:55:01 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 6D2B941A87;
+ Tue, 29 Dec 2026 12:55:01 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+ t=1798548901;
+ b=ORV25HCbJ1rRN6F77TfaEQ5hyAUs5apvfikwxT5X/tWQBZuY4zq9Clx65qHXITp122Jl
+ qE7Qj8kTNmPIQjjVLpRNfrJby3H1w2us0vq2PN+bmY3RyWQO2Ahqox9/gvD1+ZG+biOF9
+ Dk55w0DM9mky5sxWmA2QqsLQ3ex6+dddzOnZf+znhMGl47zH8MIzudcYwds6jI//Osk17
+ XazmF7Jgw8xm1AOdP3MFSodzrNyQOBIzteiBDYPMCpAnAliLvAWiCs6iTsicUg2tKVvIi
+ rNHi0OuiybKyXzQechllhYZmwokwPo2r8xh3j95PRHUuiiDNrupG9t7XVeU4RCpr0lQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+ c=relaxed/relaxed; t=1798548901;
+ h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+ Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+ X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+ X-Original-From:Reply-To:Content-Transfer-Encoding;
+ bh=4y3mc/eXTmO6yfBA5VrZO2UgZ3APB4PJphmADf8cAR4=;
+ b=rmtywXlO053hoJHIzT5yFkKN9eC+I5O+Xr7sJkUULl3e03cKPE0a012A+Y9/cBXJMq4O
+ g7jiHbTndvbPlZzWnPY+nqH+r5A9ek+Qk34u09urIqmNOSjSZYdztbKuLGcztWXlRAy5m
+ BIwHzqTObiX2YQlX7UkUGm8wsAt/WC6lQCwyuWtHre68B1pxlEgJs7PpkyUYU1MaeNA4M
+ rfvcOH+bc65rXuNvQT5XvTWAbkvzyIdFyF67UlpGeageaEY0+WEL0UX5HW8mqKDM7VzDA
+ fN2CHAlEb/ndkB/dC9WQ6VmJhlG6K2WBLh2A1s8emyU1pytLsVvWOe3G1OaCARfB6Sw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+ arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+ (No client certificate requested)
+ by smtp.kernel.org (Postfix) with ESMTPS id D1B981F000DD;
+ Tue, 29 Dec 2026 12:55:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1798548901;
+ bh=4y3mc/eXTmO6yfBA5VrZO2UgZ3APB4PJphmADf8cAR4=;
+ h=From:Date:Subject:To:Cc:Reply-To;
+ b=hdVNX1tTRzhPyQduDT2CRweHcxvCBFhfkTFoRuOKtDo+obGyyUEhlL0qdG4pRXthG
+ kuKtzcTM+WWgg4uPc5DnVyolHLPB3NmM7qbOndUzUpxi6TgBpLnIhPsTmKVnC27Okm
+ eHaOmqUs/eskXCUQttX33RsRJ5GC5YiXweY/oJkkU1TY5ZNEwSp5qxEF0z3Y5mj9u/
+ llhKvHRnXgcIWwcsJud6ZHl9roGhB+eU2kIVPIu8JUVU2vhA8Jquep3xRm6G0Ub6+6
+ Zj8rqRtTsYyclKL4RW3/46jNpJB123VFGKADZRSftw+lqyPquE9c9oGfhjd0AmNeLN
+ iB360T6hV6vOQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+ by lkml.kernel.org (Postfix) with ESMTP id 5C8CE5868C;
+ Tue, 29 Dec 2026 12:55:00 +0000 (UTC)
+From: Shahak Morag via B4 Relay <devnull+smorag.akamai.com@kernel.org>
+Date: Tue, 29 Dec 2026 14:55:00 +0200
+Subject: [PATCH] drm/radeon: fix UVD decode target min size calculation
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261227190710.877490-1-gyula.sbk@gmail.com>
- <20261227190710.877490-3-gyula.sbk@gmail.com>
- <sashiko-outbox-289771@kernel.org>
- <CADpv5=0UUbrhQKH7Y=ckc_4PTDe4gV4UoqHB4YCW8HtP94mScw@mail.gmail.com>
- <a6315c6f3d306731f64393526805851cb92be0f1.camel@gmail.com>
-In-Reply-To: <a6315c6f3d306731f64393526805851cb92be0f1.camel@gmail.com>
-From: =?UTF-8?B?R3l1bGEgU2VixZFr?= <gyula.sbk@gmail.com>
-Date: Tue, 29 Dec 2026 13:54:25 +0100
-X-Gm-Features: Aa3M54rxLeJmdawuyfHkvtyZ1L8-J5Ky8lNefrzM43-r7uvkTMqxiwJChC1Htcc
-Message-ID: <CADpv5=26Hx=XU20n79o2ABtzLQ6SfC-T9OQ--EibFV52MH_qOg@mail.gmail.com>
-Subject: Re: [PATCH 2/2] drm/amdgpu: don't set the valid bit for doorbell PTEs
-To: =?UTF-8?Q?Timur_Krist=C3=B3f?= <timur.kristof@gmail.com>
-Cc: sashiko-reviews@lists.linux.dev, amd-gfx@lists.freedesktop.org, 
- dri-devel@lists.freedesktop.org, Alex Deucher <alexander.deucher@amd.com>, 
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261229-p-11-v1-1-4ef91dc872b5@akamai.com>
+X-B4-Tracking: v=1; b=H4sIAKOtM2sC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIyML3QJdQ0NdsxSTJAMLo+S0RENTJaDSgqLUtMwKsDHRsRB+cWlSVmp
+ yCUivUm0tAKdPcSdoAAAA
+X-Change-ID: 20261228-p-11-6d4b082cfa15
+To: Alex Deucher <alexander.deucher@amd.com>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Jerome Glisse <jglisse@redhat.com>
+Cc: =?utf-8?q?Christian_K=C3=B6nig?= <deathsimple@vodafone.de>, 
+ amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ Arad Cohen <arcohen@akamai.com>, stable@vger.kernel.org, 
+ Shahak Morag <smorag@akamai.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798548899; l=2662;
+ i=smorag@akamai.com; s=20261228; h=from:subject:message-id;
+ bh=Q5GQZgKWConCCLC+bgIoBjNt98n++nnaMXfi1N8vdZg=;
+ b=z6CaMNGt0vBVWgKrFa685aAZjyuYAGURz2AmQQCZPYIm4IT77ahjgi+n6yfST/iRTTYJxZDx2
+ zSTbgs2TdrVDZrpPeQ0zkj9vePfLgM5tkxSoc6OpW0KMynhNbmhYsGi
+X-Developer-Key: i=smorag@akamai.com; a=ed25519;
+ pk=q1prGq9QL1BKPmff6tqQEAiGPqJMbq6axbIXMryVotQ=
+X-Endpoint-Received: by B4 Relay for smorag@akamai.com/20261228 with
+ auth_id=2027
+X-Original-From: Shahak Morag <smorag@akamai.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -102,26 +96,88 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: smorag@akamai.com
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-2.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> Can you give more details why? As far as I remember, retry faults used
-> to be enabled by default on GFX12.1 a while ago. They seem to be
-> working fine on GFX12.0 at least, so I'm very surprised to hear they
-> are broken on 12.1.
+From: Shahak Morag <smorag@akamai.com>
 
-You're right, it used to be on, so "always" was wrong. What I had in
-mind is f16f5f0ca1d5 ("drm/amdgpu: Disable XNACK retry on GFX12.1") from
-7.4-rc5, which forces noretry=1 on GC 12.1.0. Its commit message just
-says it "cannot be properly supported", nothing more.
+radeon_uvd_cs_msg_decode() checks the decode target buffer against
+width * height * 3 / 2, but the decoder writes the target with the
+pitch from the message, which only has to be at least the width. A
+pitch larger than the width therefore passes the check with a buffer
+that is too small for what the decoder writes. Width and height are
+also not bounded, so the size calculations can overflow 32 bits.
 
-> Unfortunately the bot can't reply to your response.
+Commit b41c8cb12e20 ("drm/amdgpu: Fix UVD decode image min size
+calculation") and commit 05e1387d151f ("drm/amdgpu: Reject UVD message
+with dimensions above 4096") fixed this in amdgpu_uvd_cs_msg_decode(),
+but not in the radeon copy of the function.
 
-Right, so I went ahead with the v2 I offered there. It drops the system
-bit for doorbells too, so the entry looks like a cleared one:
-https://lore.kernel.org/all/20261229124042.63203-1-gyula.sbk@gmail.com/
+Port both fixes: reject a width or height above 4096 and a pitch above
+4096, and compute the minimum decode target size from the pitch.
+
+Found with an AI-assisted code review (Claude Code).
+Compile-tested only; not tested on UVD hardware.
+
+Fixes: f2ba57b5eab8 ("drm/radeon: UVD bringup v8")
+Cc: stable@vger.kernel.org
+Co-developed-by: Arad Cohen <arcohen@akamai.com>
+Signed-off-by: Arad Cohen <arcohen@akamai.com>
+Signed-off-by: Shahak Morag <smorag@akamai.com>
+---
+ drivers/gpu/drm/radeon/radeon_uvd.c | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/gpu/drm/radeon/radeon_uvd.c b/drivers/gpu/drm/radeon/radeon_uvd.c
+index ded5747a58d1..b353782cbb0d 100644
+--- a/drivers/gpu/drm/radeon/radeon_uvd.c
++++ b/drivers/gpu/drm/radeon/radeon_uvd.c
+@@ -365,6 +365,13 @@ static int radeon_uvd_cs_msg_decode(uint32_t *msg, unsigned buf_sizes[])
+ 
+ 	unsigned image_size, tmp, min_dpb_size;
+ 
++	/* Reject dimensions that could overflow the size calculations */
++	if (width > 4096 || height > 4096) {
++		DRM_ERROR("Invalid UVD decoding dimensions (%ux%u)!\n",
++			  width, height);
++		return -EINVAL;
++	}
++
+ 	image_size = width * height;
+ 	image_size += image_size / 2;
+ 	image_size = ALIGN(image_size, 1024);
+@@ -424,7 +431,7 @@ static int radeon_uvd_cs_msg_decode(uint32_t *msg, unsigned buf_sizes[])
+ 		return -EINVAL;
+ 	}
+ 
+-	if (width > pitch) {
++	if (width > pitch || pitch > 4096) {
+ 		DRM_ERROR("Invalid UVD decoding target pitch!\n");
+ 		return -EINVAL;
+ 	}
+@@ -436,7 +443,8 @@ static int radeon_uvd_cs_msg_decode(uint32_t *msg, unsigned buf_sizes[])
+ 	}
+ 
+ 	buf_sizes[0x1] = dpb_size;
+-	buf_sizes[0x2] = image_size;
++	/* the decoder writes the target with the pitch, not the width */
++	buf_sizes[0x2] = (pitch * height) * 3 / 2;
+ 	return 0;
+ }
+ 
+
+---
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+change-id: 20261228-p-11-6d4b082cfa15
+
+Best regards,
+--  
+Shahak Morag <smorag@akamai.com>
+
+
