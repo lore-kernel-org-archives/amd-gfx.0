@@ -2,44 +2,72 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63026606A682
-	for <amd-gfx@archiver.kernel.org>; Wed, 30 Dec 2026 10:02:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3F81606A31F
+	for <amd-gfx@archiver.kernel.org>; Wed, 30 Dec 2026 10:08:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XzAZptuY
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vbNj9YwS
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id EB67110E08A;
-	Wed, 30 Dec 2026 10:02:43 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id EBA1510E08A
- for <amd-gfx@lists.freedesktop.org>; Wed, 30 Dec 2026 10:02:36 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 9FEB441791;
- Wed, 30 Dec 2026 10:02:36 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 701B51F000D9;
- Wed, 30 Dec 2026 10:02:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798624956;
- bh=8kleX/kiolPBXG8HJWO5FbFZGb3yXYrGq3AKri5+Wj8=;
- h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
- b=XzAZptuYyHlP9rgAHNrRv449dG9gWf0rfGlICPt7W5Z9C1gc3tBS1FTXB1N7vg2Vr
- qPR2ZvCLdu8N3bnCgIH2cNp3X2hu9iG6bGFK1DuZ5nblZSEVd6gnV+FixHD0ujwnJD
- o6dbYCM0/3bfuSdB6BhHniLAkXzsX9c0uwbOd52g0V/BL9KudDWMHFW7x12LiPVO8X
- 5+RfHfUIYiLgnkceVu3UbO/R4dFKBQVswMjlkSVv0U1G3X+GVJbcKHqPIrFdPrG2Xe
- 8ZCFkT5x3Jb5UPHhwStZ4WRH4grQVsw3zIWEVI4xAGhgdVztr6Kyp/Y8v8lvxZasoM
- YvU6KEJXezkVg==
-Message-ID: <sashiko-outbox-292660@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/2] drm/amdkfd: Fix dqm deadlock in
- clean_process_queues_cpsch
-To: "Amber Lin" <amber.lin@amd.com>, amd-gfx@lists.freedesktop.org
-In-Reply-To: <20261230095131.3790766-2-amber.lin@amd.com>
-References: <20261230095131.3790766-1-amber.lin@amd.com>
- <20261230095131.3790766-2-amber.lin@amd.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by gabe.freedesktop.org (Postfix) with ESMTP id 591FC10E530;
+	Wed, 30 Dec 2026 10:08:51 +0000 (UTC)
+X-Greylist: delayed 364 seconds by postgrey-1.36 at gabe;
+ Tue, 29 Dec 2026 18:07:21 UTC
+Received: from out-84.mta0.migadu.com (out-84.mta0.migadu.com [91.218.175.84])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D136610F345
+ for <amd-gfx@lists.freedesktop.org>; Tue, 29 Dec 2026 18:07:21 +0000 (UTC)
+X-Envelope-To: amd-gfx@lists.freedesktop.org
+DKIM-Signature: a=rsa-sha256; bh=4E17x7O6XqKPZKGUcGI5fHOxncDlk5vrqsKTxVyjkLo=; 
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798567640; v=1; x=1799172440;
+ b=vbNj9YwSMIfOUw+1k/jH054ULbINWi5yvmxutAwLs1mXOqEXzvcaEB//wkc/nvV5smFJw7OQ
+ nx4M1ErY7JI+VKZGyIsJ5//oqZEJM1jN7ShSWYaYFpv8srQvaiLZcbJDXGEUAJ/XqGfgXMt/mUz
+ C65pN/fR5RwjsG3k9E4W7vVI=
+X-Envelope-To: amd-gfx@lists.freedesktop.org
+Received: by mta11.migadu.com with ESMTPS id 7caa1a5e61bea27a;
+ Tue, 29 Dec 2026 18:01:14 +0000
+X-Mizu-Trace-ID: 7caa1a5e61bea27a
+X-Migadu-Flow: FLOW_OUT
+From: Usama Arif <usama.arif@linux.dev>
+To: Zi Yan <ziy@nvidia.com>
+Cc: Usama Arif <usama.arif@linux.dev>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+ Johannes Weiner <hannes@cmpxchg.org>,
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>,
+ Hugh Dickins <hughd@google.com>, Muchun Song <muchun.song@linux.dev>,
+ Oscar Salvador <osalvador@suse.de>, Alistair Popple <apopple@nvidia.com>,
+ Balbir Singh <balbirs@nvidia.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Barry Song <baohua@kernel.org>,
+ Brendan Jackman <brendan.jackman@linux.dev>,
+ Byungchul Park <byungchul@sk.com>, Dev Jain <dev.jain@arm.com>,
+ Gregory Price <gourry@gourry.net>, Harry Yoo <harry@kernel.org>,
+ Jann Horn <jannh@google.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Kiryl Shutsemau <kas@kernel.org>, Lance Yang <lance.yang@linux.dev>,
+ Matthew Brost <matthew.brost@intel.com>, Nico Pache <nico.pache@linux.dev>,
+ Pedro Falcato <pfalcato@suse.de>, Rakie Kim <rakie.kim@sk.com>,
+ Rik van Riel <riel@surriel.com>, Ryan Roberts <ryan.roberts@arm.com>,
+ Ying Huang <ying.huang@linux.alibaba.com>, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, kexec@lists.infradead.org,
+ dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
+ linux-btrfs@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+ kvm@vger.kernel.org, amd-gfx@lists.freedesktop.org,
+ linux-cxl@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ nvdimm@lists.linux.dev, linux-mips@vger.kernel.org,
+ linux-sh@vger.kernel.org, linux-doc@vger.kernel.org
+Subject: Re: [PATCH for 7.6 13/26] mm: add PG_folio for rmappable folios
+ except hugetlb
+Date: Tue, 29 Dec 2026 10:01:06 -0800
+Message-ID: <20261229180107.906818-1-usama.arif@linux.dev>
+X-Mailer: git-send-email 2.53.1
+In-Reply-To: <20261216-add_pg_folio-v1-13-ee31b3b253a3@nvidia.com>
+References: 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 10:02:36 +0000
+Content-Transfer-Encoding: 8bit
+X-Mailman-Approved-At: Wed, 30 Dec 2026 10:08:50 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -49,202 +77,142 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.7 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] drm/amdgpu: ring->kfd.is_fault_clean never cleared after fault
-  clean
-- [High] drm/amdgpu: asymmetric is_fault_clean guard corrupts
-  userq_sch_req_count
-- [High] drm/amdgpu: remaining AB-BA deadlocks and lock inversion in
-  enforce_isolation
-- [High] drm/amdgpu: unsynchronized race on ring->kfd.is_fault_clean on
-  shared ring
-- [Medium] drm/amdgpu: 250 ms per-XCC msleep in wait_for_kfd() under
-  dqm_lock
---
+On Wed, 16 Dec 2026 15:03:04 -0500 Zi Yan <ziy@nvidia.com> wrote:
 
-commit 209211d19fa11332eddb26487a05df70d48f4e3d
-Author: Lin <yahuil@amd.com>
-
-drm/amdkfd: Fix dqm deadlock in clean_process_queues_cpsch
-
-This commit adds a ring->kfd.is_fault_clean flag set in
-gfx_v9_clean_shaders() so amdgpu_gfx_enforce_isolation_ring_begin_use()
-skips calling amdgpu_gfx_kfd_sch_ctrl(adev, idx, false) during KFD
-fault cleaning.
-
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c b/drivers/gpu/drm/am=
-d/amdgpu/amdgpu_gfx.c
-> index 225815e980985..1eeb924a865c6 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c
-> @@ -2960,7 +2960,16 @@ void amdgpu_gfx_enforce_isolation_ring_begin_use(s=
-truct amdgpu_ring *ring)
->  	}
->  	mutex_unlock(&adev->enforce_isolation_mutex);
-> =20
-> -	if (sched_work)
-> +	/*
-> +	 * When kfd.is_fault_clean is true, KFD is using compute ring to clean
-> +	 * faults. If we call amdgpu_gfx_kfd_sch_ctrl with false at this
-> +	 * condition, it can trigger a deadlock when amdgpu_gfx_kfd_sch_ctrl()
-> +	 * performs halt_cpsch() where KFD tries to take dqm lock while it
-> +	 * is held by the fault cleaner.
-> +	 * Call amdgpu_gfx_kfd_sch_ctrl with false only when kfd.is_fault_clean
-> +	 * is not true.
-> +	 */
-> +	if (sched_work && !ring->kfd.is_fault_clean)
->  		amdgpu_gfx_kfd_sch_ctrl(adev, idx, false);
->  }
-
-[Severity: High]
-Does skipping amdgpu_gfx_kfd_sch_ctrl(adev, idx, false) here unbalance
-adev->gfx.userq_sch_req_count[idx]?
-
-amdgpu_ring_commit() and amdgpu_ring_undo() still call
-amdgpu_gfx_enforce_isolation_ring_end_use(), which invokes
-amdgpu_gfx_kfd_sch_ctrl(adev, idx, true) without checking
-ring->kfd.is_fault_clean.
-
-When userq_sch_req_count[idx] is zero, that hits WARN_ON_ONCE and emits
-an unratelimited dev_err() on every commit; when another ring on the same
-partition is active, it steals that ring's reference and can resume KFD
-while KGD work is still in flight.
-
-[Severity: High]
-Can placing the ring->kfd.is_fault_clean check only at the end of
-amdgpu_gfx_enforce_isolation_ring_begin_use() still leave ABBA deadlocks
-and a lockdep inversion on the fault-clean path?
-
-clean_process_queues_cpsch() holds dqm_lock(dqm) and
-down_read(&adev->reset_domain->sem) across hqd_gfx_clean_fault().  Before
-reaching the new check, begin_use() calls
-amdgpu_gfx_enforce_isolation_wait_for_kfd() and then locks
-adev->enforce_isolation_mutex itself, while end_use() locks both
-adev->enforce_isolation_mutex and adev->gfx.userq_sch_mutex.
-
-CPU0                              CPU1
-----                              ----
-lock(&dqm->lock_hidden)
-                                  lock(&adev->enforce_isolation_mutex)
-lock(&adev->enforce_isolation_mutex)
-                                  lock(&dqm->lock_hidden)
-
- *** DEADLOCK ***
-
-CPU0: clean_process_queues_cpsch() -> ... ->
-      amdgpu_gfx_enforce_isolation_ring_begin_use()
-CPU1: amdgpu_gfx_enforce_isolation_handler() ->
-      amdgpu_amdkfd_start_sched() -> unhalt_cpsch()
-
-The same inversion exists between dqm->lock_hidden and
-adev->gfx.userq_sch_mutex: end_use() takes userq_sch_mutex under
-dqm_lock(dqm), while a normal submission in amdgpu_gfx_kfd_sch_ctrl()
-holds userq_sch_mutex across cancel_delayed_work_sync() and
-amdgpu_amdkfd_stop_sched() -> halt_cpsch() -> dqm_lock(dqm).
-
-Acquiring userq_sch_mutex in end_use() while holding
-down_read(&reset_domain->sem) also inverts the userq_sch_mutex ->
-reset_domain->sem order established in amdgpu_lockdep_init().
-
-[Severity: Medium]
-Will KFD fault cleaning still stall in
-amdgpu_gfx_enforce_isolation_wait_for_kfd() for 250 ms per XCC?
-
-Because the ring->kfd.is_fault_clean check runs after wait_for_kfd(),
-gfx_v9_clean_shaders() calls wait_for_kfd() on every XCC in xcc_mask
-while holding dqm_lock(dqm) and down_read(&adev->reset_domain->sem).
-kfd_compute_active() stays true after unmap_queues_cpsch(), and
-wait_for_kfd() does not refresh enforce_isolation_jiffies[idx] before
-msleep(GFX_SLICE_PERIOD_MS), so an 8-XCC SPX partition can sleep for up
-to 2 seconds on the KFD interrupt_wq worker even though KFD queues are
-already unmapped.
-
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h b/drivers/gpu/drm/a=
-md/amdgpu/amdgpu_ring.h
-> index 6224a9f94826a..58f8fd7b139d6 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h
-> @@ -297,6 +297,13 @@ struct amdgpu_ring_funcs {
->  	void (*emit_cleaner_shader)(struct amdgpu_ring *ring);
->  };
-> =20
+> PG_folio is used to mark every page of a rmappable folio, except hugetlb
+> folios. hugetlb folios have their own rmap handling code, so PG_folio is
+> not set to keep the code separate from normal rmap code.
+> 
+> For PG_folio accessors, only PageFolio() and __SetPageFolio() are added,
+> since PG_folio is only set at folio allocation/initialization time and
+> cleared via ->flags.f directly when the folio is freed to buddy. For folio,
+> folio_test_rmappable() is added instead of folio_test_folio() to avoid
+> confusion.
+> 
+> Signed-off-by: Zi Yan <ziy@nvidia.com>
+> To: David Hildenbrand <david@kernel.org>
+> To: Zi Yan <ziy@nvidia.com>
+> To: Andrew Morton <akpm@linux-foundation.org>
+> Cc: "Liam R. Howlett" <liam@infradead.org>
+> Cc: Vlastimil Babka <vbabka@kernel.org>
+> Cc: Mike Rapoport <rppt@kernel.org>
+> Cc: Suren Baghdasaryan <surenb@google.com>
+> Cc: Michal Hocko <mhocko@suse.com>
+> Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
+> Cc: Nico Pache <nico.pache@linux.dev>
+> Cc: Ryan Roberts <ryan.roberts@arm.com>
+> Cc: Dev Jain <dev.jain@arm.com>
+> Cc: Barry Song <baohua@kernel.org>
+> Cc: Lance Yang <lance.yang@linux.dev>
+> Cc: Usama Arif <usama.arif@linux.dev>
+> Cc: Kiryl Shutsemau <kas@kernel.org>
+> Cc: linux-mm@kvack.org
+> Cc: linux-kernel@vger.kernel.org
+> ---
+>  include/linux/page-flags.h | 22 +++++++++++++++++++++-
+>  mm/huge_memory.c           |  1 +
+>  mm/internal.h              | 11 +++++++++--
+>  3 files changed, 31 insertions(+), 3 deletions(-)
+> 
+> diff --git a/include/linux/page-flags.h b/include/linux/page-flags.h
+> index 0da1f1ec2e230..0abc933fdb45b 100644
+> --- a/include/linux/page-flags.h
+> +++ b/include/linux/page-flags.h
+> @@ -101,7 +101,7 @@ enum pageflags {
+>  	PG_owner_2,		/* Owner use. If pagecache, fs may use */
+>  	PG_arch_1,
+>  	PG_reserved,
+> -	PG_folio,		/* Do not use: reserved for folio identification */
+> +	PG_folio,		/* Page belongs to an rmappable folio */
+>  	PG_private_2,		/* If pagecache, has fs aux data */
+>  	PG_reclaim,		/* To be reclaimed asap */
+>  	PG_swapbacked,		/* Page is backed by RAM/swap */
+> @@ -571,6 +571,26 @@ FOLIO_FLAG(swapbacked, FOLIO_HEAD_PAGE)
+>  	__FOLIO_CLEAR_FLAG(swapbacked, FOLIO_HEAD_PAGE)
+>  	__FOLIO_SET_FLAG(swapbacked, FOLIO_HEAD_PAGE)
+>  
 > +/*
-> + * kfd_info - Holds information when KFD uses gfx ring to submit commands
+> + * PG_folio is set on every page of a non-hugetlb rmappable folio at folio
+> + * allocation/initialization and cleared when freed to buddy allocator.
+> + * hugetlb folios and zero folios (order-0 or huge) do not have it.
 > + */
-> +struct kfd_info {
-> +	bool is_fault_clean;
-> +};
+> +static __always_inline bool PageFolio(const struct page *page)
+> +{
+> +	return test_bit(PG_folio, &PF_ANY(page, 0)->flags.f);
+> +}
 > +
->  /**
->   * amdgpu_ring - Holds ring information
->   */
-> @@ -305,6 +312,7 @@ struct amdgpu_ring {
->  	const struct amdgpu_ring_funcs	*funcs;
->  	struct amdgpu_fence_driver	fence_drv;
->  	struct drm_gpu_scheduler	sched;
-> +	struct kfd_info		kfd;
+> +static __always_inline void __SetPageFolio(struct page *page)
+> +{
+> +	__set_bit(PG_folio, &PF_ANY(page, 1)->flags.f);
+> +}
+> +
+> +static __always_inline bool folio_test_rmappable(const struct folio *folio)
+> +{
+> +	return test_bit(PG_folio, const_folio_flags(folio, FOLIO_HEAD_PAGE));
+> +}
+> +
+>  /*
+>   * Private page markings that may be used by the filesystem that owns the page
+>   * for its own purposes.
+> diff --git a/mm/huge_memory.c b/mm/huge_memory.c
+> index 9bb4b7bb37ef8..dfa0ad8f524be 100644
+> --- a/mm/huge_memory.c
+> +++ b/mm/huge_memory.c
+> @@ -3861,6 +3861,7 @@ static void __split_folio_to_order(struct folio *folio, int old_order,
+>  		 */
+>  		new_flags.f |= data_race(folio->flags.f) &
+>  				((1L << PG_referenced) |
+> +				 (1L << PG_folio) |
+>  				 (1L << PG_swapbacked) |
+>  				 (1L << PG_swapcache) |
+>  				 (1L << PG_mlocked) |
+> diff --git a/mm/internal.h b/mm/internal.h
+> index 23c6b6d19b6af..eba5cff203763 100644
+> --- a/mm/internal.h
+> +++ b/mm/internal.h
+> @@ -822,8 +822,15 @@ static inline struct folio *page_rmappable_folio(struct page *page)
+>  {
+>  	struct folio *folio = (struct folio *)page;
+>  
+> -	if (folio && folio_test_large(folio))
+> -		folio_set_large_rmappable(folio);
+> +	if (folio) {
+> +		int i;
+> +
+> +		for (i = 0; i < folio_nr_pages(folio); i++)
+> +			__SetPageFolio(folio_page(folio, i));
 
-[Severity: High]
-Is storing per-submission state on the shared struct amdgpu_ring safe
-against concurrent drm_gpu_scheduler submissions?
+Hello Zi!
 
-gfx_v9_clean_shaders() submits to compute_ring[xcc_id * num_compute_rings],
-which is a scheduler-managed ring used by normal DRM compute jobs.  The
-KFD interrupt_wq worker writes ring->kfd.is_fault_clean without any ring
-lock while work_run_job reads it concurrently:
+Do we need this on tail pages already? As far as I can see, the functional
+checks all use folio_test_rmappable(), which only looks at the head page.
+Only the DEBUG_VM checks in patch 24 and dax_folio_init() itself test tail
+pages. Could marking just the head avoid the +47% on unzeroed order-9
+alloc+put, and the second set of vmemmap templates in patch 16?
+The DEBUG_VM checks would then have to test only the head instead of the
+first and last mapped page, and fsdax could mark all pages at memmap init,
+as you already plan.
 
-CPU0 (interrupt_wq)               CPU1 (drm_gpu_scheduler)
-gfx_v9_clean_shaders()
-  ring->kfd.is_fault_clean =3D true
-                                  amdgpu_job_run() -> ...
-                                    ..._ring_begin_use()
-                                      reads is_fault_clean =3D=3D true
-                                      <-- skips KFD halt
-  ring->kfd.is_fault_clean =3D false
-                                    ..._ring_end_use()
-                                      reads is_fault_clean =3D=3D false
-                                      <-- unbalances refcount
+Thanks,
+Usama
 
-Even if is_fault_clean were cleared after fault cleaning and checked in
-end_use(), a concurrent DRM compute job can observe it as true and bypass
-enforce_isolation, or see it change between begin_use() and end_use() and
-corrupt userq_sch_req_count[idx].  Passing this state per submission
-instead of on struct amdgpu_ring would avoid the race.
-
-> diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v9_4_2.c b/drivers/gpu/drm/am=
-d/amdgpu/gfx_v9_4_2.c
-> index d3bcd3a3e94c9..e55b0d4367785 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/gfx_v9_4_2.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/gfx_v9_4_2.c
-> @@ -766,6 +766,7 @@ static int gfx_v9_clean_shaders(struct amdgpu_device =
-*adev, uint32_t xcc_mask)
->  			return r;
->  		}
->  		memset(wb_ib.ptr, 0, (1 + wb_size) * sizeof(uint32_t));
-> +		ring->kfd.is_fault_clean =3D true;
-> =20
->  		r =3D gfx_v9_4_2_run_shader(adev,
->  				ring,
-
-[Severity: High]
-Does anything ever clear ring->kfd.is_fault_clean back to false?
-
-Neither gfx_v9_clean_shaders() nor anywhere else in the driver resets it.
-After a single KFD GPU VM fault on an XCC, every subsequent normal
-compute submission on that primary compute ring sees is_fault_clean as
-true, permanently skipping KFD scheduler halting under enforce_isolation
-and hitting the begin_use/end_use refcount imbalance on every commit.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230095131.3790=
-766-1-amber.lin@amd.com?part=3D2
+> +
+> +		if (folio_test_large(folio))
+> +			folio_set_large_rmappable(folio);
+> +	}
+>  	return folio;
+>  }
+>  
+> 
+> -- 
+> 2.53.0
+> 
+> 
