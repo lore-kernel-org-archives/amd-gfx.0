@@ -2,78 +2,71 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CF32606A682
-	for <amd-gfx@archiver.kernel.org>; Wed, 30 Dec 2026 10:09:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2594E606A31F
+	for <amd-gfx@archiver.kernel.org>; Wed, 30 Dec 2026 10:09:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gm+vSULr
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DQkHh7cG
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id AF52810E7EF;
-	Wed, 30 Dec 2026 10:08:58 +0000 (UTC)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6F07210EB38;
- Tue, 29 Dec 2026 15:41:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1798558917; x=1830094917;
- h=from:date:to:cc:subject:in-reply-to:message-id:
- references:mime-version;
- bh=jHLrPzrsO1pg2AfrZ/ATu+TCwv0ybRXBjbX7yf+xpfo=;
- b=gm+vSULrZ1PqUKTbqoYUrbRftfzWPQWng+A05oOWSa0CCHl1juSB91eo
- Ugzeei9vlvlXYRWY5oaRiiyZtlTXa+DIqlOdQyST2nO6992jbZ3KsB+XJ
- uW/+WOLoGM6TqA8yk8yI1iezVtOAm2nMIeVUcKaeAxhzlCzXHpD3nRntu
- tuGEgOzU1aYqJvPS1hcmd9p5mh35ptUxuemGyW9G3SCLrjblITvFwAxwj
- l9U6iO5FmEinYer+SsOnx80cGhIhABwKyelcn/+BJ8vRHIs4H/WMw3mXc
- ayHvWFm/1Em2eDtiuNx+7Ho7/bXve98lVV3KP3XR298KHumta313MPEMR w==;
-X-CSE-ConnectionGUID: 4Ku+Q8X1S/69aXgdqMQpJg==
-X-CSE-MsgGUID: ni30KQWFRtG83oNyaD/CBw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="1157807"
-X-IronPort-AV: E=Sophos;i="6.29,134,1794902400"; 
-   d="scan'208";a="1157807"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
- by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 29 Dec 2026 07:41:56 -0800
-X-CSE-ConnectionGUID: APfIIZ1ITtCVskdSJlOODw==
-X-CSE-MsgGUID: uXfnqOFdRvGyuxNI02E8TQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,134,1794902400"; d="scan'208";a="22219271"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost)
- ([10.245.245.252])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 29 Dec 2026 07:41:48 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Tue, 29 Dec 2026 17:41:45 +0200 (EET)
-To: Yifan Feng <evanfengff@gmail.com>
-cc: linux-pci@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>, 
- Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>, 
- Rob Herring <robh@kernel.org>, 
- =?ISO-8859-2?Q?Krzysztof_Wilczy=F1ski?= <kw@linux.com>, 
- Alex Deucher <alexander.deucher@amd.com>, 
- =?ISO-8859-15?Q?Christian_K=F6nig?= <christian.koenig@amd.com>, 
- Jani Nikula <jani.nikula@linux.intel.com>, 
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>, 
- Rodrigo Vivi <rodrigo.vivi@intel.com>, 
- Tvrtko Ursulin <tursulin@ursulin.net>, 
- Matthew Brost <matthew.brost@intel.com>, 
- =?ISO-8859-15?Q?Thomas_Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>, 
- =?ISO-8859-2?Q?Micha=B3_Winiarski?= <michal.winiarski@intel.com>, 
- =?ISO-8859-15?Q?Ville_Syrj=E4l=E4?= <ville.syrjala@linux.intel.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org, 
- intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
- Anthony Pighin <anthony.pighin@nokia.com>, 
- Jesse Barnes <jbarnes@virtuousgeek.org>, Yinghai Lu <yinghai@kernel.org>, 
- Alex Chiang <achiang@hp.com>, LKML <linux-kernel@vger.kernel.org>, 
- Yifan Feng <yifan.feng@bytedance.com>
-Subject: Re: [PATCH v3 16/16] PCI: Release only PCI resources when releasing
- a resource tree
-In-Reply-To: <20261228024453.89861-1-evanfengff@gmail.com>
-Message-ID: <622e02fa-6cea-e0b7-282e-f1e922e4f0d1@linux.intel.com>
-References: <20261214193310.1954-1-ilpo.jarvinen@linux.intel.com>
- <20261214193310.1954-17-ilpo.jarvinen@linux.intel.com>
- <20261228024453.89861-1-evanfengff@gmail.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8263210E90D;
+	Wed, 30 Dec 2026 10:09:06 +0000 (UTC)
+Received: from out-20.mta0.migadu.com (out-20.mta0.migadu.com [91.218.175.20])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D96CB10F354
+ for <amd-gfx@lists.freedesktop.org>; Tue, 29 Dec 2026 18:35:55 +0000 (UTC)
+X-Envelope-To: amd-gfx@lists.freedesktop.org
+DKIM-Signature: a=rsa-sha256; bh=cMC2fPpSou3cyK4iCNhiNzr9gvZRffBr/Yj5ssAqwyg=; 
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798569353; v=1; x=1799174153;
+ b=DQkHh7cGNa8f4L2rqocXymX081Zm+H8alAqPLM6ZcslFLJFNSFLqJ3LvV+LhpD79Txjo+HdB
+ nFLhIYJXWy5eAw16CD3go/sp9eoLZkKXifgmKW7A1PIMrQM4y5ZamzaDUW+6mXsI1pky2MQV1uq
+ +MBJe+XSSuBrEGXzHdmCliSQ=
+X-Envelope-To: amd-gfx@lists.freedesktop.org
+Received: by mta10.migadu.com with ESMTPS id 626fb8cbd591fee9;
+ Tue, 29 Dec 2026 18:35:53 +0000
+X-Mizu-Trace-ID: 626fb8cbd591fee9
+X-Migadu-Flow: FLOW_OUT
+From: Usama Arif <usama.arif@linux.dev>
+To: Zi Yan <ziy@nvidia.com>
+Cc: Usama Arif <usama.arif@linux.dev>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+ Johannes Weiner <hannes@cmpxchg.org>,
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>,
+ Hugh Dickins <hughd@google.com>, Muchun Song <muchun.song@linux.dev>,
+ Oscar Salvador <osalvador@suse.de>, Alistair Popple <apopple@nvidia.com>,
+ Balbir Singh <balbirs@nvidia.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Barry Song <baohua@kernel.org>,
+ Brendan Jackman <brendan.jackman@linux.dev>,
+ Byungchul Park <byungchul@sk.com>, Dev Jain <dev.jain@arm.com>,
+ Gregory Price <gourry@gourry.net>, Harry Yoo <harry@kernel.org>,
+ Jann Horn <jannh@google.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Kiryl Shutsemau <kas@kernel.org>, Lance Yang <lance.yang@linux.dev>,
+ Matthew Brost <matthew.brost@intel.com>, Nico Pache <nico.pache@linux.dev>,
+ Pedro Falcato <pfalcato@suse.de>, Rakie Kim <rakie.kim@sk.com>,
+ Rik van Riel <riel@surriel.com>, Ryan Roberts <ryan.roberts@arm.com>,
+ Ying Huang <ying.huang@linux.alibaba.com>, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, kexec@lists.infradead.org,
+ dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
+ linux-btrfs@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+ kvm@vger.kernel.org, amd-gfx@lists.freedesktop.org,
+ linux-cxl@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ nvdimm@lists.linux.dev, linux-mips@vger.kernel.org,
+ linux-sh@vger.kernel.org, linux-doc@vger.kernel.org,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>
+Subject: Re: [PATCH for 7.6 23/26] docs/mm: document procfs and pagemap
+ behavior for non-rmappable pages
+Date: Tue, 29 Dec 2026 10:35:45 -0800
+Message-ID: <20261229183546.2500940-1-usama.arif@linux.dev>
+X-Mailer: git-send-email 2.53.1
+In-Reply-To: <20261216-add_pg_folio-v1-23-ee31b3b253a3@nvidia.com>
+References: 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="8323328-2024359840-1798558905=:1145"
+Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Wed, 30 Dec 2026 10:08:50 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -85,118 +78,128 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.7 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-  This message is in MIME format.  The first part should be readable text,
-  while the remaining parts are likely unreadable without MIME-aware tools.
+On Wed, 16 Dec 2026 15:03:14 -0500 Zi Yan <ziy@nvidia.com> wrote:
 
---8323328-2024359840-1798558905=:1145
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: QUOTED-PRINTABLE
+> Pages that are not tracked by reverse mapping (PG_folio clear, e.g., vDSO
+> or driver-allocated pages mapped into userspace) no longer maintain a
+> mapcount or contribute to NR_FILE_MAPPED.
+> 
+> Signed-off-by: Zi Yan <ziy@nvidia.com>
+> To: Andrew Morton <akpm@linux-foundation.org>
+> To: David Hildenbrand <david@kernel.org>
+> To: Jonathan Corbet <corbet@lwn.net>
+> Cc: "Liam R. Howlett" <liam@infradead.org>
+> Cc: Vlastimil Babka <vbabka@kernel.org>
+> Cc: Mike Rapoport <rppt@kernel.org>
+> Cc: Suren Baghdasaryan <surenb@google.com>
+> Cc: Michal Hocko <mhocko@suse.com>
+> Cc: Shuah Khan <skhan@linuxfoundation.org>
+> Cc: Randy Dunlap <rdunlap@infradead.org>
+> Cc: linux-mm@kvack.org
+> Cc: linux-doc@vger.kernel.org
+> Cc: linux-kernel@vger.kernel.org
+> Cc: linux-fsdevel@vger.kernel.org
+> ---
+>  Documentation/admin-guide/mm/pagemap.rst | 12 +++++++++---
+>  Documentation/filesystems/proc.rst       | 13 +++++++++++--
+>  2 files changed, 20 insertions(+), 5 deletions(-)
+> 
+> diff --git a/Documentation/admin-guide/mm/pagemap.rst b/Documentation/admin-guide/mm/pagemap.rst
+> index f000296e5ab37..b48960de5d272 100644
+> --- a/Documentation/admin-guide/mm/pagemap.rst
+> +++ b/Documentation/admin-guide/mm/pagemap.rst
+> @@ -50,7 +50,9 @@ There are four components to pagemap:
+>     process. Bit 56 is clear when any page page of the larger allocation
+>     is *maybe* mapped in a different process. In some cases, a large allocation
+>     might be treated as "maybe mapped by multiple processes" even though this
+> -   is no longer the case.
+> +   is no longer the case. For pages that are not tracked by reverse mapping
+> +   (e.g., vDSO or certain driver-allocated pages mapped into userspace), bit 56
+> +   is always clear.
+>  
+>     Efficient users of this interface will use ``/proc/pid/maps`` to
+>     determine which areas of memory are actually mapped and llseek to
+> @@ -62,7 +64,9 @@ There are four components to pagemap:
+>     (e.g., THP) is mapped. In these configurations, the average number of
+>     mappings per page in this larger allocation is returned instead. However,
+>     if any page of the large allocation is mapped, the returned value will
+> -   be at least 1.
+> +   be at least 1. Pages that are not tracked by reverse mapping (e.g., vDSO or
+> +   certain driver-allocated pages mapped into userspace) report 0 even when
+> +   mapped.
+>  
+>  The page-types tool in the tools/mm directory can be used to query the
+>  number of times a page is mapped.
+> @@ -183,7 +187,9 @@ LRU related page flags
+>  9 - RECLAIM
+>     The page will be reclaimed soon after its pageout IO completed.
+>  11 - MMAP
+> -   A memory mapped page.
+> +   A memory mapped page. Not set for pages that are not tracked by reverse
+> +   mapping (e.g., vDSO or certain driver-allocated pages mapped into
+> +   userspace).
+>  12 - ANON
+>     A memory mapped page that is not part of a file.
+>  13 - SWAPCACHE
+> diff --git a/Documentation/filesystems/proc.rst b/Documentation/filesystems/proc.rst
+> index 8696359b06498..5c7c4c3337fd0 100644
+> --- a/Documentation/filesystems/proc.rst
+> +++ b/Documentation/filesystems/proc.rst
+> @@ -525,6 +525,11 @@ average number of mappings per page in this larger allocation might be used
+>  as an approximation for the number of mappings of a page. The PSS calculation
+>  will be imprecise in this case.
+>  
+> +Pages that are not tracked by reverse mapping (e.g., vDSO or certain
+> +driver-allocated pages mapped into userspace) do not maintain a mapcount.
+> +Such pages are accounted as "private" and contribute their full size to PSS
+> +even when mapped multiple times.
+> +
 
-On Sun, 27 Dec 2026, Yifan Feng wrote:
+This makes the vDSO show up as Private_Clean in every process, so it looks
+like memory that only that process uses. Could we account these pages as
+shared instead, like smaps_account() already does for non-present entries
+("maybe shared, but not sure how often")? That would also match pagemap,
+which never reports them as exclusively mapped.
 
-> On Mon, 14 Dec 2026, Ilpo J=C3=A4rvinen wrote:
->=20
-> > pci_bridge_release_resources() and the BAR resize rollback release
-> > everything underneath a bridge window using release_child_resources().
-> > Releasing children does not differentiate between PCI resources and
-> > other resources, such as regions requested by a driver, so resources
-> > that are in use can be ripped out.
->=20
-> I ran into this with a failed SHPC hot-add in QEMU and tested the
-> series on that case.
->=20
-> Setup: QEMU 7.2, q35, x86-64 with KVM. pcie-root-port ->
-> pcie-pci-bridge -> pci-bridge with shpc=3Don (02:01.0) -> bus 03 with one
-> edu device at boot (BAR 0 is 1 MiB, no driver). The memory window of
-> 02:01.0 is [mem 0xfe200000-0xfe3fffff] and has no room to grow, because
-> BAR 0 of 02:01.0 itself is at 0xfe400000. Then two hot-adds on bus 03:
-> an e1000e (fits, the driver binds, link up) and a second edu device
-> (does not fit).
->=20
-> On pci/next (82b2a2eebcde) the second hot-add gives:
->=20
->   release child resource [mem 0xfe200000-0xfe2fffff]
->   release child resource [mem 0xfe300000-0xfe31ffff]
->   release child resource [mem 0xfe300000-0xfe31ffff]
->   release child resource [mem 0xfe320000-0xfe33ffff]
->   release child resource [mem 0xfe320000-0xfe33ffff]
->   release child resource [mem 0xfe340000-0xfe343fff]
->   release child resource [mem 0xfe340000-0xfe343fff]
->   shpchp 0000:02:01.0: bridge window [mem 0xfe200000-0xfe3fffff]: releasi=
-ng
->   shpchp 0000:02:01.0: bridge window [mem size 0x00300000]: can't assign;=
- no space
->   e1000e 0000:03:02.0: BAR 0 [mem size 0x00020000]: can't assign; no spac=
-e
->=20
-> The BARs of the e1000e and the regions of its driver are gone from
-> /proc/iomem and 02:01.0 is left without a memory window. Setting eth0
-> down and up after that gives "eth0: Hardware Error" and no carrier.
->=20
-> With v3 of this series (applied on ad6a20c6f7bd and merged into the
-> same pci/next, with one conflict in the #include lines of
-> drivers/pci/pci.h):
->=20
->   e1000e 0000:03:02.0: BAR 0 [mem 0xfe300000-0xfe31ffff]: can't release; =
-contains resources in use
->=20
-> The window and the BARs under it stay as they were, and eth0 still
-> comes up with carrier. Only the new edu device is left without BAR 0.
->=20
-> A second topology where the window can grow (one more pci-bridge with
-> mem-reserve=3D8M above the SHPC bridge, three edu devices) behaves as
-> before: the window grows from 2 to 3 MiB and all three BARs are
-> assigned.
->=20
-> Each case ran twice with the same result. A build of the series with
-> KASAN and lockdep reported nothing in these cases. The BAR resize
-> paths were not tested.
->=20
-> Tested-by: Yifan Feng <yifan.feng@bytedance.com>
+>  "Referenced" indicates the amount of memory currently marked as referenced or
+>  accessed.
+>  
+> @@ -722,7 +727,9 @@ size, in KB, that is backing the mapping up.
+>  Note that some kernel configurations do not track the precise number of times
+>  a page part of a larger allocation (e.g., THP) is mapped. In these
+>  configurations, "mapmax" might correspond to the average number of mappings
+> -per page in such a larger allocation instead.
+> +per page in such a larger allocation instead. Pages that are not tracked by
+> +reverse mapping (e.g., vDSO or certain driver-allocated pages mapped into
+> +userspace) do not maintain a mapcount and are not reflected in "mapmax".
+>  
+>  1.2 Kernel data
+>  ---------------
+> @@ -1191,7 +1198,9 @@ Mapped
+>                files which have been mmapped, such as libraries. Note that some
+>                kernel configurations might consider all pages part of a larger
+>                allocation (e.g., THP) as "mapped", as soon as a single page is
+> -              mapped.
+> +              mapped. Pages that are not tracked by reverse mapping (e.g.,
+> +              vDSO or certain driver-allocated pages mapped into userspace)
+> +              are not included.
 
-Hi,
+Does Mlocked need the same note? mlock_pte_range() now skips these pages,
+so an mlocked KVM vCPU mapping, for example, still counts in VmLck but no
+longer in Mlocked.
 
-Thanks for testing.
-
-> One case is the same with and without the series, in case it is of
-> interest. With a second edu device in place of the e1000e, so that no
-> driver is bound on bus 03, the hot-add that does not fit still releases
-> the window and both assigned BARs, and nothing is assigned afterwards:
->=20
->   pci 0000:03:01.0: BAR 0 [mem 0xfe200000-0xfe2fffff]: released
->   pci 0000:03:02.0: BAR 0 [mem 0xfe300000-0xfe3fffff]: released
->   shpchp 0000:02:01.0: bridge window [mem 0xfe200000-0xfe3fffff]: release=
-d
->   shpchp 0000:02:01.0: bridge window [mem size 0x00300000]: can't assign;=
- no space
->=20
-> Is that covered by your pending changes? I can test them with this
-> setup too.
-
-I'm not sure, but maybe the pending parts of the PCI resource placement=20
-generalization series would address it. It usually does for the cases=20
-where something was first assigned and fails later (but it's not clear=20
-if it helps when HP actually ends up consuming some space for real).
-
-https://lore.kernel.org/linux-pci/7c095dfa-a29d-b1ba-2858-e549390e0eca@linu=
-x.intel.com/
-
-(Note that some of those patches hare already been applied into what is=20
-currently in pci/main and Linus' tree.)
-
-If not, I can take a look if you have more complete information about the=
-=20
-setup and/or logs.
-
-
---=20
- i.
-
---8323328-2024359840-1798558905=:1145--
+>  Shmem
+>                Total memory used by shared memory (shmem) and tmpfs
+>  KReclaimable
+> 
+> -- 
+> 2.53.0
+> 
+> 
