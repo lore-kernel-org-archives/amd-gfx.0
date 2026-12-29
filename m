@@ -2,46 +2,86 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48F9D606A31F
-	for <amd-gfx@archiver.kernel.org>; Tue, 29 Dec 2026 15:31:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7208606A335
+	for <amd-gfx@archiver.kernel.org>; Tue, 29 Dec 2026 16:17:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cc2Fc1lt
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e389DyiP
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id DD51010F717;
-	Tue, 29 Dec 2026 15:31:33 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5B11210F784;
+	Tue, 29 Dec 2026 16:17:35 +0000 (UTC)
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 16EE410F716;
- Tue, 29 Dec 2026 15:31:28 +0000 (UTC)
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 377A710EAD9;
+ Tue, 29 Dec 2026 16:17:29 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 56E6361753;
- Tue, 29 Dec 2026 15:31:27 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5CB01F000D9;
- Tue, 29 Dec 2026 15:31:26 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 960E560E01;
+ Tue, 29 Dec 2026 16:17:28 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+ t=1798561048;
+ b=XDse2vDbki324ap6nyt/iVem7VdD4uAt4FgaZK7hiziTQhOnxGw18hYxTnsD5sFyHHlO
+ UU6yK/NpHhLo/JSpEJ7ajBGVF887s414KtSV0+QZSFemGd1eLs9Ea5fcHkR5wOWxK1E0l
+ AC7P/t1pFAc6YyJsIARRQTC1sHlMpm5vRExs/dL81KYfipOjreEW4HuP/4FzWw5shKNvT
+ 30MMafTKizII8b2CUN7A52YE4pGuIKPHTdrnkRpOLMd9g8mggwUfbU5RVR9tMm0dK+0b1
+ RSp1B6axvEQ9iyFTg+79zlmLjF6o10FE39rAyV3mg6kxmGUHR56UGEZ9mPe0uXiVyiw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+ c=relaxed/relaxed; t=1798561048;
+ h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+ Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+ X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+ X-Original-From:Reply-To:Content-Transfer-Encoding;
+ bh=4Rv/PL8Nfd6pAiWa70F97uFywAK7vfw5uk1Tk+Y4cDA=;
+ b=uenoc/+8hmCRQGFWXP2/XGekeHGcB2ZHYWkysi+p9eOLApr4U3hRjETbY4lsiFSQPwuO
+ l//x3GOT1FBHWGV9EgKdOV7uvGt7EcwYa5q3Qkc9yFtqIRsE/vV/EfOjAZuWT2ZhKACqC
+ 0Ey7UGlr5f6xzVCbDLkB+FxKogkhpKaQ9w/poVpKBTOg/lTh/LM+gIaG3usvaZmQ0PwXS
+ 3XwI4xwSforoVYOXDXI5MXsL6kVigPKFbCpP2cJCVIOZcf7KCuSkEZ1YqX9fiJbc3+b7D
+ mcLEBH8/jCep88UifGrxagNxOPta7qwwfEKsQUj5VHi03az6Ykc4e/1jYEbAZcTmpVw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+ arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+ (No client certificate requested)
+ by smtp.kernel.org (Postfix) with ESMTPS id CBEF01F000D9;
+ Tue, 29 Dec 2026 16:17:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798558287;
- bh=xvqmkItNabz++U0U6hT5xkBF1w78c0DRrlREddgBVHk=;
- h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=Cc2Fc1lt1z0L3U3suKiNloS1LVIJ6ENuhcMoRrLo5+RJQkvLbKWp5Hs6SuvVohPe3
- QJIF7HHAH4/SeRsRhcnw/7voaPnCQrsBa3+4ReorP2hWzUM75bwCSqB8SZNc61UEOp
- Hq+ovi4ryi4sSwdBv8Tr6vHSSLm+JSxr26817eLaD7CNIQsX1LaSdzpvP7c3uw7hGw
- cJqFwhPk5z4I+dD1jeq/KBf9x7+DBSSmysIq6nF8UbbtldgUONIK4Kl9tEASzkH3pz
- 1iWGt7SBvDzE4+moDcaluy5lpnFeg7CJ/oAP+rUjrUTDrz94FAv0xSkUxvSHI5q3oU
- PsLU56bOFvARg==
-Message-ID: <sashiko-outbox-291738@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] drm/amdgpu: cancel VCE encoding sessions on suspend
-To: =?utf-8?b?4oCMIEZ1d2FraQ==?= <fuwaki.me@outlook.com>, =?utf-8?b?YW1k?=
- =?utf-8?b?LWdmeEBsaXN0cy5mcmVlZGVza3RvcC5vcmc=?=
- <amd-gfx@lists.freedesktop.org>
-Cc: =?utf-8?b?ZHJpLWRldmVsQGxpc3RzLmZyZWVkZXNrdG9wLm9yZw==?=
- <dri-devel@lists.freedesktop.org>
-In-Reply-To: <20261229111317.49518-1-fuwaki.me@outlook.com>
-References: <20261229111317.49518-1-fuwaki.me@outlook.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+ s=k20260515; t=1798561048;
+ bh=4Rv/PL8Nfd6pAiWa70F97uFywAK7vfw5uk1Tk+Y4cDA=;
+ h=From:Date:Subject:To:Cc:Reply-To;
+ b=e389DyiPkKfpjBF+79Pz0YpD7Mp7RrkrJPklu+k7Iz9twkXxrmQCtrArKcBeiUj0H
+ U7PEZxmybe92mrzuYFYYsgpiTZzCTNoXCm4xutR6SmQx4nArmbCdbmJr0a3VIUmaCt
+ 01lI0pSyehZNYCyH788aXKZbFk0xjf3R+b49j/HAqVJimWJbSTR50g5cfKXayj2O4g
+ Hve+WTB/QTOD8yTsvFMGv90gMQ6jXzObsuXfDqlPdovXOxmVkcpZZZS+hX6olzEQRr
+ /g62EinqeViyyU8XIHuESpgpN29nAHgNUsWClH5dwxHkCXiWE1mt1DgaFL5qx8td9e
+ 6SFj57vjxQrHg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+ by lkml.kernel.org (Postfix) with ESMTP id 4BB785871B;
+ Tue, 29 Dec 2026 16:17:27 +0000 (UTC)
+From: zengwenzheng via B4 Relay <devnull+zengwenzheng.ncti-gba.cn@kernel.org>
+Date: Wed, 30 Dec 2026 00:17:16 +0800
+Subject: [PATCH] drm/amdgpu: Accept the BACO reset method at device
+ initialization
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 15:31:26 +0000
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261230-baco-v1-1-9ba232608c89@ncti-gba.cn>
+X-B4-Tracking: v=1; b=H4sIAAvdM2sC/yWMywqDMBBFf0VmbSCPVsRfERcz6bROwSgZWwriv
+ zdpl+dyzj1AOQsrDM0Bmd+isqYCrm0gzpgebORWGLz1nfPBGsK4GuqvF+wc22B7KOqW+S6f380
+ 4/Vlf9OS417YahMqGMqY412lBSXCeX1soaDh/AAAA
+X-Change-ID: 20261230-baco-b854a61e0308
+To: amd-gfx@lists.freedesktop.org
+Cc: dri-devel@lists.freedesktop.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798561046; l=3491;
+ i=zengwenzheng@ncti-gba.cn; s=nctigba01; h=from:subject:message-id;
+ bh=yw/YNcVGYssjw4h7xIbLY2aJF0vFSWgkE+hQLFzjAbs=;
+ b=cS0wZcSycHDOS1XlL7bYQlLWLQnpdCeu+S+7N8Lg6erVfnkXKUTF0E+o0paKnWenDIJuvY7Dw
+ bChbMkJWza2Ad3c0Gvgudj6tWcdrK5icgqpLm+ByN/COoyaELg0wG/R
+X-Developer-Key: i=zengwenzheng@ncti-gba.cn; a=ed25519;
+ pk=mzZOBwIIcXrlIx91GE+d+0VlVsFSE6X9j6CF09cRh+8=
+X-Endpoint-Received: by B4 Relay for zengwenzheng@ncti-gba.cn/nctigba01
+ with auth_id=2044
+X-Original-From: zengwenzheng <zengwenzheng@ncti-gba.cn>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -51,162 +91,94 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
+Reply-To: zengwenzheng@ncti-gba.cn
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] drm/amdgpu: amdgpu_vce_suspend() races with CS/postclose
-  clearing handles
-- [High] drm/amdgpu: amdgpu_vce_suspend() img_size race bypasses VCE BO
-  bounds check
-- [Medium] drm/amdgpu: runtime PM autosuspend cancels live VCE sessions
-- [Medium] drm/amdgpu: VCE 4.0 PSP saved_bo conflicts with handle
-  clearing on suspend
-- [Medium] drm/amdgpu: queued VCE jobs can run after reset despite
-  cleared handles
---
+From: zengwenzheng <zengwenzheng@ncti-gba.cn>
 
-commit 631bac92b0d6526c912fa6a45986469c169f7b8a
-Author: =E2=80=8C Fuwaki <fuwaki.me@outlook.com>
+Adding AMD_RESET_METHOD_LINK before AMD_RESET_METHOD_BACO moved BACO
+from 4 to 5. The module parameter description still advertises 4,
+and amdgpu_device_check_arguments() resets 5 to the default before
+the ASIC-specific code can select BACO.
 
-drm/amdgpu: cancel VCE encoding sessions on suspend
+ExtraQube reports that this prevents selecting BACO at boot for an
+RX 6700 XT passed through to a VM, where the default mode1 reset
+fails.
 
-This commit changes amdgpu_vce_suspend() to clear all tracked VCE session
-handles, file pointers, and image sizes and return 0 instead of returning
--EINVAL when handles are open.
+Use the enum constants for the validation bounds and fallback, and
+update the parameter documentation to match the BACO value. Keep
+the existing handling of 4 without advertising link reset as a user
+override. The ASIC reset hooks do not select it from reset_method.
 
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vce.c b/drivers/gpu/drm/am=
-d/amdgpu/amdgpu_vce.c
-> index e2cdd5a46aa24..f217c02dc16d5 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vce.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vce.c
-> @@ -308,15 +308,18 @@ int amdgpu_vce_suspend(struct amdgpu_device *adev)
->  	if (adev->vce.vcpu_bo =3D=3D NULL)
->  		return 0;
-> =20
-> -	for (i =3D 0; i < AMDGPU_MAX_VCE_HANDLES; ++i)
-> -		if (atomic_read(&adev->vce.handles[i]))
-> -			break;
-> -
-> -	if (i =3D=3D AMDGPU_MAX_VCE_HANDLES)
-> -		return 0;
-> +	/*
-> +	 * Running VCE encoding sessions cannot be preserved across suspend or
-> +	 * GPU reset, so cancel all tracked handles instead of failing suspend
-> +	 * after the VCE hardware has already been stopped.
-> +	 */
-> +	for (i =3D 0; i < AMDGPU_MAX_VCE_HANDLES; ++i) {
-> +		atomic_set(&adev->vce.handles[i], 0);
-> +		adev->vce.filp[i] =3D NULL;
+Developed with assistance from OpenAI Codex.
 
-[Severity: High]
-Can clearing handles[i] before filp[i] without a lock race with concurrent
-CS submission or fd close during a GPU reset?
+Fixes: 8ba904f54148 ("drm/amdgpu: Multi-GPU DPC recovery support")
+Reported-by: ExtraQube <contact@extraqube.com>
+Closes: https://lore.kernel.org/r/010601a27a3e8a1d-fe06305b-82fb-4091-8586-067891a3cc2b-000000@ap-northeast-1.amazonses.com/
+Signed-off-by: zengwenzheng <zengwenzheng@ncti-gba.cn>
+---
+Resending to the lists only after a temporary delivery failure.
 
-Userspace is not frozen during GPU reset, and neither amdgpu_cs_ioctl() nor
-amdgpu_driver_postclose_kms() takes adev->reset_domain->sem or checks
-amdgpu_in_reset().
+I built the affected objects on x86_64 and tested the argument check
+and Navi selection logic in isolation. I did not test a physical GPU reset.
 
-CPU0 (GPU reset)                  CPU1 (amdgpu_cs_ioctl)
-amdgpu_vce_suspend()
-  atomic_set(&handles[i], 0)
-                                  amdgpu_vce_validate_handle()
-                                    atomic_cmpxchg(&handles[i], 0, h)
-                                    filp[i] =3D p->filp
-  filp[i] =3D NULL                  <-- orphans handles[i]
+ExtraQube, could you test this with amdgpu.reset_method=5 at boot
+in your passthrough VM and confirm whether BACO recovery works
+without the sysfs workaround?
+---
+ drivers/gpu/drm/amd/amdgpu/amdgpu_device.c | 5 +++--
+ drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c    | 6 ++++--
+ 2 files changed, 7 insertions(+), 4 deletions(-)
 
-This leaves a non-zero handles[i] with filp[i] =3D=3D NULL, so later lookups
-fail with -EINVAL and amdgpu_vce_free_handles() skips the slot on close,
-leaking it until the next suspend or reset.
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
+index f6a1c1ed61f0..c937b8ea6ccc 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
+@@ -1620,9 +1620,10 @@ static int amdgpu_device_check_arguments(struct amdgpu_device *adev)
+ 		amdgpu_sched_hw_submission = roundup_pow_of_two(amdgpu_sched_hw_submission);
+ 	}
+ 
+-	if (amdgpu_reset_method < -1 || amdgpu_reset_method > 4) {
++	if (amdgpu_reset_method < AMD_RESET_METHOD_NONE ||
++	    amdgpu_reset_method > AMD_RESET_METHOD_BACO) {
+ 		dev_warn(adev->dev, "invalid option for reset method, reverting to default\n");
+-		amdgpu_reset_method = -1;
++		amdgpu_reset_method = AMD_RESET_METHOD_NONE;
+ 	}
+ 
+ 	amdgpu_device_check_smu_prv_buffer_size(adev);
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
+index d671471fb698..fb373178866d 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
+@@ -959,9 +959,11 @@ module_param_named(freesync_video, amdgpu_freesync_vid_mode, uint, 0444);
+ 
+ /**
+  * DOC: reset_method (int)
+- * GPU reset method (-1 = auto (default), 0 = legacy, 1 = mode0, 2 = mode1, 3 = mode2, 4 = baco)
++ * GPU reset method (-1 = auto (default), 0 = legacy, 1 = mode0,
++ * 2 = mode1, 3 = mode2, 5 = baco/bamaco).
+  */
+-MODULE_PARM_DESC(reset_method, "GPU reset method (-1 = auto (default), 0 = legacy, 1 = mode0, 2 = mode1, 3 = mode2, 4 = baco/bamaco)");
++MODULE_PARM_DESC(reset_method,
++		 "GPU reset method (-1 = auto (default), 0 = legacy, 1 = mode0, 2 = mode1, 3 = mode2, 5 = baco/bamaco)");
+ module_param_named_unsafe(reset_method, amdgpu_reset_method, int, 0644);
+ 
+ /**
 
-Even if filp[i] were cleared before handles[i], an in-flight
-amdgpu_vce_free_handles() or amdgpu_vce_ring_parse_cs{,_vm}() cleanup can
-finish after amdgpu_vce_suspend() and clear a slot that another client has
-already reallocated.  Serializing VCE handle table updates with a lock
-would close both races.
+---
+base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+change-id: 20261230-baco-b854a61e0308
 
-> +		adev->vce.img_size[i] =3D 0;
-> +	}
+Best regards,
+--  
+zengwenzheng <zengwenzheng@ncti-gba.cn>
 
-[Severity: High]
-Can the unlocked write to adev->vce.img_size[i] race with
-amdgpu_vce_ring_parse_cs() and bypass the VCE BO bounds check on
-physical-mode GPUs?
 
-CPU0 (GPU reset)                  CPU1 (amdgpu_cs_ioctl)
-amdgpu_vce_suspend()
-  atomic_set(&handles[i], 0)
-  filp[i] =3D NULL
-                                  amdgpu_vce_ring_parse_cs()
-                                    amdgpu_vce_validate_handle() -> slot i
-                                    vce.img_size[i] =3D img_size[i]
-  vce.img_size[i] =3D 0             <-- leaves handle live with img_size 0
-
-After the reset, a subsequent submission on the same filp matches slot i
-with allocated =3D=3D 0, loads *size =3D 0, and passes size =3D=3D 0 to
-amdgpu_vce_cs_reloc() for context (0x05000001) and MV (0x0500000d) buffers.
-
-On physical-mode VCE (VCE 1.0, VCE 2.0, and VCE 3.0 before Stoney, where
-job->vm is NULL), amdgpu_vce_cs_reloc() is the sole bounds check for those
-buffers, so a 4KB BO passes validation and VCE can DMA out of bounds into
-adjacent VRAM or GTT.
-
-[Severity: Medium]
-Does clearing handles[] here desynchronize kernel handle tracking from VCE
-4.0 PSP saved_bo?
-
-On VCE 4.0 with AMDGPU_FW_LOAD_PSP, vce_v4_0_suspend() copies vcpu_bo
-(stack and per-session VCE_V4_0_DATA_SIZE area) into adev->vce.saved_bo
-before vce_v4_0_hw_fini() stops the ECPU and before handles[] is wiped.
-vce_v4_0_resume() then restores saved_bo instead of zeroing vcpu_bo.
-
-Snapshotting vcpu_bo while the ECPU is active during a GPU reset can save
-and restore corrupted state.  Restoring pre-suspend session memory after
-handles[] is wiped also desynchronizes firmware state from the driver,
-since amdgpu_vce_free_handles() will never send destroy messages for them.
-
-[Severity: Medium]
-Will already-parsed VCE jobs queued in drm_sched entities still execute
-after handles[] has been cleared?
-
-During a GPU reset with AMD_RESET_METHOD_MODE2 or AMD_RESET_METHOD_PCI when
-amdgpu_device_check_vram_lost() returns false, or during S3 suspend,
-vram_lost_counter is not incremented and amdgpu_device_halt_activities()
-leaves queued jobs in their entities.
-
-When the scheduler resumes, amdgpu_job_run() sees matching VM generations
-on non-guilty entities and dispatches those VCE IBs.  A queued create IB
-leaks an untracked firmware session, while a queued encode IB runs against
-a wiped session and can hang VCE.
-
-> =20
-> -	/* TODO: suspending running encoding sessions isn't supported */
-> -	return -EINVAL;
-> +	return 0;
->  }
-
-[Severity: Medium]
-Does unconditionally clearing handles[] and returning 0 here let runtime PM
-autosuspend cancel live VCE sessions between frames?
-
-On displayless or render-offload dGPUs with runtime PM enabled, nothing
-holds a runtime PM reference between frames, and
-amdgpu_pmops_runtime_checks() checks only displays and user queues.
-
-After a 5-second idle gap, amdgpu_pmops_runtime_suspend() invokes
-amdgpu_vce_suspend() and wipes the active handles, causing the next frame
-after runtime resume to fail with -ENOENT.
-
-Should amdgpu_pmops_runtime_checks() return -EBUSY while any VCE handle is
-active, or should active handles hold a runtime PM reference?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229111317.4951=
-8-1-fuwaki.me@outlook.com?part=3D1
