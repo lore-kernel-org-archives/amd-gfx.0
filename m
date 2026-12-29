@@ -2,122 +2,47 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDF90606A31F
-	for <amd-gfx@archiver.kernel.org>; Wed, 30 Dec 2026 10:08:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18289606A335
+	for <amd-gfx@archiver.kernel.org>; Wed, 30 Dec 2026 10:09:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=ZnicnR4p
+	dkim=pass (2048-bit key) header.d=polit.no header.i=@polit.no header.a=rsa-sha256 header.s=dkim header.b=DusJLeNU
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 6968010E55E;
-	Wed, 30 Dec 2026 10:08:52 +0000 (UTC)
-Received: from DB3PR0202CU003.outbound.protection.outlook.com
- (mail-northeuropeazolkn19010016.outbound.protection.outlook.com
- [52.103.32.16])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 2F4A910F553;
- Tue, 29 Dec 2026 22:34:13 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=oJfY3FcDcGjLr372O+Kr6FuYSPzRBqDEGdg0ABKPb8Lq+sXZ6c4IYbyv4XuKFTfIqtYxeGriQvmNfB/CT0eJhKizcUzbcacOwetYGfSHiuL51Ujl510aT2XGoggYWvOXD8h7gYuUvHuPDk8ZkerciyJc7z+DNMUxjdbcW3mJ7uwG6IHwwc/KO/8YCtStEll9yB8tK5PzGsFHu0DcEvnO61Jt4833YeCYPBDRvGIm0De0EYksNyUpbN2eHgs9HBogFcjevxNNftXITbSkSIdmxOCttSNw9UY7TmvXPo6qsfoB3HxmfkVFAF1UXDnzPKiLCO0io8iSdSUWBHGY+2kl6Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=nbOQfiAf1ZjdLzdZA0PY6Yd252E6yiFsxx4aE9KsHZo=;
- b=OgyIJnN9zwQHpaj+tsEGMCE7GGAoOKIHJjEVOXSYeKNGx6bmHYVqIm69kTwma0Y/Rysn/0GLbHUknXJFRFzL2ciG8sCGuEJWs4uXTywMbINbhUSsXjK+fV4puB6fUW8pckliIDcEzYacUfeYGJVpCeaQEc4df7M+cCOStSsTRs16aYtHl5DF9iD+jJO5eWfzBRGN74BdHznHAJZGr89eHotyvl3Iv7qXMXP8z/E+P1TFiH6t/ZMDPXRuB6/jNWrylVP5+hYr2RAXIEflOO7oX+ScIUgkrpnI/aNcF/G3EwxMvTXrIdMUm8r2I2nehy05oRBv1B1coEtOWxnX/x1UgQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=nbOQfiAf1ZjdLzdZA0PY6Yd252E6yiFsxx4aE9KsHZo=;
- b=ZnicnR4pgcKHVspz0qGLBPxh/TxXoo7GPkqtKzwBzUJc7s/TFRuUgw3HCZJn/yIJisqGzQUEiQ9GpplIjwJt5CknO3w9cCc0CqYouNGTcUkcUQt6IOumdhJ0rExhs099i0PWkoXqR99F8/ty0MfeW/mwPuB2RSAOTsnpT2kJ2XqXGtH9k8POT+qxx6Ww0tzIXHCdKE/rCADdFMMaLYJP978HOZibZLv9mPgqWIuuxz7Rs+21cUiXmI2Sjyed4yL4X7vz1Ctc4ThuxH+neFp96vL29P2TTnpGrPgLW/JDtGb5UsvURe0K0UQwyo26z9gTuzB3bZe06ZtHfVi1JZ3qzQ==
-Received: from DB9PR05MB10328.eurprd05.prod.outlook.com (2603:10a6:10:450::6)
- by GV2PR05MB12349.eurprd05.prod.outlook.com with HTTP via P2P;
- Tue, 29 Dec 2026 22:34:09 +0000
-Received: from DB9PR05MB10328.eurprd05.prod.outlook.com
- ([fe80::acf5:24bc:f300:adc3]) by DB9PR05MB10328.eurprd05.prod.outlook.com
- ([fe80::acf5:24bc:f300:adc3%4]) with mapi id 15.21.0755.013; Tue, 29 Dec 2026
- 22:34:09 +0000
-From: Paul Friedrich <paul.friedrich.dev@outlook.com>
+	by gabe.freedesktop.org (Postfix) with ESMTP id 6C80610E6A6;
+	Wed, 30 Dec 2026 10:08:58 +0000 (UTC)
+X-Greylist: delayed 477 seconds by postgrey-1.36 at gabe;
+ Tue, 29 Dec 2026 16:22:52 UTC
+Received: from mx.antonionapolitano.net (unknown [185.8.197.176])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 4321A10F49F;
+ Tue, 29 Dec 2026 16:22:52 +0000 (UTC)
+From: Antonio Napolitano <anton@polit.no>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=polit.no; s=dkim;
+ t=1798560891;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding;
+ bh=lr+W1WvR0SkTG1pGmBub+mw4pQHlyadEbeDiVPhJpK4=;
+ b=DusJLeNUzXkB3xtinDMkgbq/PWn4lKw1ffOxTwb+KzQQBVDlH6evbP2b9BjO1wa8uHj+J/
+ dq9n17piHLBLkzmxjJv4cTjtPhBEifzMWN1aG/bTFVC5W+iLKSHmRXGLMBC3bCbRrrXu1Q
+ UJAiU1eH/g1oZJQYGliEBMIyCzdU8B3bhSlVmtea6kq0MI7C9GBFzvYhzYFI0sjRNzXtA0
+ D3pD0Xm6SIM6b7LN3CCpk7fw/kAZCF2w2DTVvxa2t+MRSij9uqYsu7zhrPQUpudwCqeMOS
+ 8KQx0CUy/SHnHiRRZ09rLVQLGTWUdxBNHKBj9S2x0kxjYVpqWoOHFEhi5xstvQ==
+Authentication-Results: mx.antonionapolitano.net;
+ auth=pass smtp.mailfrom=anton@polit.no
 To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
- Rodrigo Siqueira <siqueira@igalia.com>,
  Alex Deucher <alexander.deucher@amd.com>,
- =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
- Mario Limonciello <mario.limonciello@amd.com>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Subject: [PATCH] drm/amd/display: Scale backlight level for the 8-bit BIOS
- scratch field
-Date: Tue, 29 Dec 2026 23:34:02 +0100
-Message-ID: <DB9PR05MB10328CEAC481E3EB052F0AE02CB21A@DB9PR05MB10328.eurprd05.prod.outlook.com>
-X-Mailer: git-send-email 2.56.1
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: FR2P281CA0031.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:14::18) To DB9PR05MB10328.eurprd05.prod.outlook.com
- (2603:10a6:10:450::6)
-X-Microsoft-Original-Message-ID: <20261229223402.62801-1-paul.friedrich.dev@outlook.com>
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>
+Cc: Rodrigo Siqueira <siqueira@igalia.com>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, amd-gfx@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Subject: [PATCH] drm/amd/display: Serialize I2C transfers on the shared engine
+Date: Tue, 29 Dec 2026 17:10:03 +0100
+Message-ID: <20261229161030.68914-1-anton@polit.no>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-TrafficTypeDiagnostic: DB9PR05MB10328:EE_|GV2PR05MB12349:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 86513430-a082-480f-b085-9d0b2b6bf31a
-request-id: 5436ad33-c449-4e32-7fa4-08df65fbda99
-X-MS-Office365-Filtering-Correlation-Id: 5436ad33-c449-4e32-7fa4-08df65fbda99
-X-Microsoft-Antispam: BCL:0;
- ARA:14566002|19110799012|20031999006|5072599009|39105399006|4140399003|25010399006|15080799012|24021099003|23021999003|5062599005|260925184616899003|261223233016899003|8060799015|1602099012|40105399003|23121099006|440099028|4302099013|3412199025|10035399007;
-X-Microsoft-Antispam-Message-Info: =?us-ascii?Q?8B/uOG8u+WNrqZ0Dt/0BCuAMMvyZaBGuAl48YKNzLJ6peHTFBlwOKcbbm4AD?=
- =?us-ascii?Q?gitKiH9tXBLbWXp4eBhl6ZduDzabBQxIFzgKGpuKVgWFEcxcqmts5tB8lUJi?=
- =?us-ascii?Q?BA8i+/kFZ4ANpkQl8mfCIoqCA3ycb1yaO5wxKr5U5yi88v+bQ/H6OkqbtJXj?=
- =?us-ascii?Q?C+FG63F+Pj1VdBp08LaEJ4XotW68i+SKAQRUaHH4dYcbFcOyf144axyyg5kG?=
- =?us-ascii?Q?P75x1fouTMcuWm4fEdWTYNFDsNXZXh9S6XjwIojExkWkJz2DJl++dLHiCaEr?=
- =?us-ascii?Q?Y09+QIq4+l9wrQxrns1c+w/y3aMIgqx/h2aFyTFDRM0SxPmnZj4H/uBvzOTH?=
- =?us-ascii?Q?+v/mTsxINVbrSdCW3R1+R5Kb7ZbCRSId35uHQIPmZ1iSQYrQdZAPUSGwLtoy?=
- =?us-ascii?Q?rANdsgVbsjDyyVdCTs/WXHz9FZN9bME0XFGbjp44wpRMv3853gl6Ho9lYtRp?=
- =?us-ascii?Q?3WSCog4mSOMc4tr6wtzpESxccbdUYv2ryybR0fhJ87sw6od0wiJ83iVaD78P?=
- =?us-ascii?Q?tHZ+JX+QGOrb2wPG/J0p/Vht9ScSvo6jGyH/Y0qQOisoOG8xK3zfx3RLaVXq?=
- =?us-ascii?Q?I2nRRB1ZXLtc/uIOEgPl/kjuS+hEbjQ3dBROJIGdx6evYeLoavhp8z10TmuJ?=
- =?us-ascii?Q?RchER/c4JxHOFmgIPxjCOc/MPxlg7fHt2NKHcgT9ihLzqN62UoO1CYMetMF1?=
- =?us-ascii?Q?IDAe+rY+MZccAJq+lsOwbzUsgMmS7bqMnKSzdcLb/2rX7f80vbyPzpaNLN9p?=
- =?us-ascii?Q?+X/Tq2cuNJYt1NKHrn4U1NX7Rw3pjz4C3TDZLd0ZKzmUaDuMv3DTizzCFlRB?=
- =?us-ascii?Q?qbZ4DQbweLwl/apRPPdRfdF0vo0oW7FJlH6AE0blkY7YbnudoXm9f8KyCiFU?=
- =?us-ascii?Q?/CFB+eADJs10kgaVIfyqtmC/xNmw1zdVZ+9r7JuLsBPMqQL7iEohIBpZFpMp?=
- =?us-ascii?Q?tvNeYIgbpFCgMxTQHQEFnExciBw9FXV2XIvGX7wr7EDwVzR72WNGWL36gRa5?=
- =?us-ascii?Q?tNZ9nDBB4RGctfK8a4E+lZq88jnPSxIC95M4ueWRbKd5vJyGa0Yw+80iDZLO?=
- =?us-ascii?Q?dNhSeG6V?=
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?zEGfPUhmzZVOjs/KLrOgc9yyeg5RZlKaXFtVM7Fg07Bt4aZUITjxVAGr46+Q?=
- =?us-ascii?Q?al/i1jqDPsyeKpGE6KnasRmlDXIf0OJ2CE1aPrniijHjd2GmKGq8ipJHpHSS?=
- =?us-ascii?Q?E+oQEtQhPJ0QQAW3UDXVe3kh+yMa3Aa9WL3ePxyg06Q0lccHBmnxk95NRe6P?=
- =?us-ascii?Q?RBwa91Qvlp54O5LZJpy6lCQymtQwG0YE8Z4nsTkvt4+Hd1iu72znTyBpwU9a?=
- =?us-ascii?Q?y7RwfKwrUrvphMeFR0m/R2MhAZpYm26H7OdsPLjt48VaoTpMd7K02J99wcOu?=
- =?us-ascii?Q?6y388FJ1vm7kIMWiaOUldAPrW4HHwU/D9WTdkMGqBlS1d0eaBqjwBPI4Tz3t?=
- =?us-ascii?Q?dTU8sJXesqiPhYwHCze/Sw9lREdO2b/LxBcOHdg/okZnxlchLVB92fWsNPY5?=
- =?us-ascii?Q?FbdlLPEBjTZRPasoXoYQ7N7qtQ6hQqxHls6pdZVp7jysfRdYnF7Gd5ho8rAd?=
- =?us-ascii?Q?8fvbe96BbjeH1xzcss3h22yup2FoZMwIIQGrqehkic53/YiBBBVAHJCqzhi3?=
- =?us-ascii?Q?IBlVuPK02SJpqVudM3O5Ym8N15Zga7I2wy690tVYsgXr3kI4BiBqfbOPj7rB?=
- =?us-ascii?Q?t9t//0OhnLx2y7gY0Mzfcdvs8iW2gWDuPO9zE6F1jafO3KhOwuitqurXvNCn?=
- =?us-ascii?Q?Eyirh65jfbvzud2+klfWFftW02tQXiQ3wZMkWRN4Aw2tA//xxR62VC3vyCiw?=
- =?us-ascii?Q?oPgtkB4P5ZOlyiTj2YLC0/Gl3s3WbvAiDtKlplUscq8NSQQOaVjW0KcsntuZ?=
- =?us-ascii?Q?qLix+MgBBGdwLXsaar53ZMaAMDr+/N3MxB4FfoXqkb9L1BWpTYyQ6mo0TvU7?=
- =?us-ascii?Q?cabxr8yAIQMwv0zSmCfZzWu2zpluQ0XnORE8TxbjZ1GkhC69J2Jwq+K3hkKX?=
- =?us-ascii?Q?IPMZKKGUgWoGdRxvlIeOz/HaHx4iXAqt1uRXDcSQhshkrhYBN0/m+p1WLHtg?=
- =?us-ascii?Q?iI1UcCVttst4fZj+Jg5C73TaeRHIXL5w93pk621Q+cvYF+pvivOQ0UhnUxxg?=
- =?us-ascii?Q?51r+3XykuDxN7gVxz+EIklC3CJT+H1dxg/kWfBzbvCCSACI6/8cep/K7ml36?=
- =?us-ascii?Q?MVRKW/plwPdGM2jceKipu6pvGifvYm8XWFUBuXcUsvzSrHIP2URXpvApFcx0?=
- =?us-ascii?Q?qJQgRIHI3FiE7cKe4isTU5WiNYOENWWjLPiuzqLhrI0TFZOW8lWxQjWCjyoT?=
- =?us-ascii?Q?61V6TQWuMXBc8RSSmMDzXDi5U1HpTFRpL3UsFxQXnpa56IH6wbFp6asVM75e?=
- =?us-ascii?Q?gs4+AwtSsPJVYYJ6qWK47TeUam0FKfWEyKI/NWBjaq/lmm6Sl7Nyly3X2eyO?=
- =?us-ascii?Q?xsd9mml3ED759G4lxdAGQwYdoSCFdg1zBv+MQZE6p2acKIv9B5d436oZCzOr?=
- =?us-ascii?Q?dLkeLjfBpLnSR7NAEKJ9xY/iHKRCYfDtrfyrIesFT/z1jZufQUBI5G7ppx2n?=
- =?us-ascii?Q?k5PCvDE3JvmV+wBjjrBYpVHBgMYVPWxvbZA74egyQqYhjQWT1XS7hg=3D=3D?=
-X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5436ad33-c449-4e32-7fa4-08df65fbda99
-X-MS-Exchange-CrossTenant-AuthSource: DB9PR05MB10328.eurprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Dec 2026 22:34:09.0898 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV2PR05MB12349
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Spamd-Bar: --
 X-Mailman-Approved-At: Wed, 30 Dec 2026 10:08:50 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -130,76 +55,175 @@ List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Since commit 16dc8bc27c2a ("drm/amd/display: Export full brightness range
-to userspace") the brightness set by userspace goes up to 0xFFFF instead
-of 0xFF. amdgpu_dm_backlight_set_level() still passes it unscaled to
-amdgpu_atombios_scratch_regs_set_backlight_level(), which stores it in an
-8-bit field (ATOM_S2_CURRENT_BL_LEVEL_MASK). Only the low byte is kept,
-and it is 0 at 50% (0x8000) and 25% (0x4000).
+Every connector has its own i2c_adapter, and with it its own bus lock, but
+all of them share one hardware I2C engine. The only guard between them is
+resource_pool.i2c_hw_buffer_in_use, a plain bool that
+acquire_i2c_hw_engine() tests and later sets without a lock, and that
+dce_i2c_submit_command_hw() clears before release_engine() has finished
+with the registers. The engine's own arbitration does not help, because
+acquire_engine() accepts an engine that is already USED_BY_SW.
 
-Some firmware reads this field in its brightness hotkey handlers. On the
-Lenovo IdeaPad 5 15ARE05, the handler for brightness down turns the
-backlight off if the field is 0. Pressing the key at exactly 50% or 25%
-therefore turns the screen black, and the next press of brightness up only
-turns the backlight on again, without raising the level.
+Two transfers on different connectors, for example ddcutil on one and the
+driver reading EDID or SCDC on another, can therefore program the engine
+together. One of them can then run on the DDC lines selected by the other
+and return data from the wrong monitor, or have the engine reset under it
+by the other's release_engine().
 
-Scale the level to 8 bits before writing it to the scratch register.
+Freezes have been reported when user space reads several DDC buses in
+parallel.
 
-Fixes: 16dc8bc27c2a ("drm/amd/display: Export full brightness range to userspace")
-Closes: https://gitlab.freedesktop.org/drm/amd/-/work_items/6385
+Take one mutex per device around the submission. All DC I2C transfers go
+through amdgpu_dm_i2c_xfer(). A transfer that finds the engine busy with
+another connector now waits instead of falling back to software I2C.
+
+Fixes: c85e6e546edd ("drm/amd/display: Create new i2c resource")
 Cc: stable@vger.kernel.org
-Signed-off-by: Paul Friedrich <paul.friedrich.dev@outlook.com>
+Link: https://gitlab.freedesktop.org/drm/amd/-/issues/3672
+Link: https://gitlab.freedesktop.org/drm/amd/-/issues/5841
+Link: https://gitlab.freedesktop.org/drm/amd/-/issues/6375
+Signed-off-by: Antonio Napolitano <anton@polit.no>
 ---
+I found this while looking into two hangs of my Navi 31 on 7.4. Both times
+the card stopped answering register reads 0.2 to 0.3 s after "ddcutil
+detect" had started, while the driver was setting up a display again. I
+have not shown that this race caused them, or the freezes in the linked
+issues, so I left out Closes:. Please drop the stable tag if you think this
+does not belong there.
 
-Notes:
-    Tested on a Lenovo IdeaPad 5 15ARE05 (Ryzen 5 4500U, Renoir, BIOS
-    E7CN51WW) with the distribution kernel 7.3.10 plus this change. Brightness
-    down at exactly 75%, 50% and 25%, and step by step from 100% to 1%: the
-    backlight stays on, and the first press of brightness up raises the level.
-    On amd-staging-drm-next, the changed file was only compiled (W=1, no
-    warnings).
-    
-    Levels below about 0.2% still become 0, as they did before the Fixes
-    commit.
-    
-    Patch 05/13 of "Add support for a DRM backlight capability" (v13) changes
-    the same "if (bl_idx == 0)" line, so one of the two needs a small rebase.
+With the lock held, i2c_hw_buffer_in_use is always false when it is tested.
+I left it in to keep the fix small. A separate cleanup can remove it.
 
- .../drm/amd/display/amdgpu_dm/amdgpu_dm_backlight.c | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+I tested it with a KUnit test that runs the driver's I2C code on two
+connectors at once against a fake register file, on this base with
+PREEMPT_RT and lockdep. In 5 seconds, with both connectors reading in a
+tight loop:
 
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_backlight.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_backlight.c
-index eabda0174f58..9a09b3484928 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_backlight.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_backlight.c
-@@ -244,9 +244,16 @@ void amdgpu_dm_backlight_set_level(struct amdgpu_display_manager *dm,
- 	caps = &dm->backlight_caps[bl_idx];
+                                    unpatched (3 runs)    patched (6 runs)
+  both in the engine at once        5867 to 6265 times    0
+  sent on the other's DDC lines     5576 to 5994          0
+
+The engine reset during the other's transfer showed up only once, in three
+earlier runs on 7.4. The test is not part of this patch, but I can send it.
+
+The existing amdgpu_dm KUnit suites give the same results with and without
+the patch. On real hardware I have only run it for about 20 hours, on 7.4.
+
+sashiko-bot pointed at the same unlocked flag in August:
+https://lore.kernel.org/all/20260826172156.AE0231F000E9@smtp.kernel.org/
+
+An LLM found the race and wrote the patch and the test. I have gone through
+all of it myself.
+
+ drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c  |    2 ++
+ drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h  |    8 ++++++++
+ .../amd/display/amdgpu_dm/amdgpu_dm_connector.c    |    5 +++++
+ .../amdgpu_dm/tests/amdgpu_dm_connector_test.c     |    5 +++++
+ 4 files changed, 20 insertions(+)
+
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
+index 83eb5a7a15c6..2ada7c44b2d6 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
+@@ -592,6 +592,7 @@ static int amdgpu_dm_init(struct amdgpu_device *adev)
  
- 	dm->brightness[bl_idx] = user_brightness;
--	/* update scratch register */
--	if (bl_idx == 0)
--		amdgpu_atombios_scratch_regs_set_backlight_level(dm->adev, dm->brightness[bl_idx]);
-+	/* update scratch register, its backlight field is only 8 bits wide */
-+	if (bl_idx == 0) {
-+		unsigned int min, max;
-+		u32 level;
+ 	mutex_init(&adev->dm.dpia_aux_lock);
+ 	mutex_init(&adev->dm.dc_lock);
++	mutex_init(&adev->dm.i2c_lock);
+ 	mutex_init(&adev->dm.audio_lock);
+ 
+ 	spin_lock_init(&adev->dm.dmub_lock);
+@@ -1081,6 +1082,7 @@ static void amdgpu_dm_fini(struct amdgpu_device *adev)
+ 		adev->dm.power_module = NULL;
+ 	}
+ 	mutex_destroy(&adev->dm.audio_lock);
++	mutex_destroy(&adev->dm.i2c_lock);
+ 	mutex_destroy(&adev->dm.dc_lock);
+ 	mutex_destroy(&adev->dm.dpia_aux_lock);
+ }
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
+index b17bc1bfc45a..fdcfa91c9712 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h
+@@ -489,6 +489,14 @@ struct amdgpu_display_manager {
+ 	 */
+ 	struct mutex dc_lock;
+ 
++	/**
++	 * @i2c_lock:
++	 *
++	 * Serializes I2C transfers on all connectors. Each connector has its
++	 * own i2c_adapter and bus lock, but they share one hardware engine.
++	 */
++	struct mutex i2c_lock;
 +
-+		if (!get_brightness_range(caps, &min, &max))
-+			max = MAX_BACKLIGHT_LEVEL;
-+		level = DIV_ROUND_CLOSEST_ULL((u64)user_brightness * AMDGPU_MAX_BL_LEVEL, max);
-+		amdgpu_atombios_scratch_regs_set_backlight_level(dm->adev, level);
-+	}
+ 	/**
+ 	 * @sw_counter_lock:
+ 	 *
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
+index 362a3c6ce7e3..79eec061a51b 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
+@@ -3511,6 +3511,7 @@ STATIC_IFN_KUNIT int amdgpu_dm_i2c_xfer(struct i2c_adapter *i2c_adap,
+ {
+ 	struct amdgpu_i2c_adapter *i2c = i2c_get_adapdata(i2c_adap);
+ 	struct ddc_service *ddc_service = i2c->ddc_service;
++	struct amdgpu_device *adev;
+ 	struct i2c_command cmd;
+ 	int i;
+ 	int result = -EIO;
+@@ -3556,6 +3557,9 @@ STATIC_IFN_KUNIT int amdgpu_dm_i2c_xfer(struct i2c_adapter *i2c_adap,
+ 		cmd.payloads[i].data = msgs[i].buf;
+ 	}
  
- 	link = (struct dc_link *)dm->backlight_link[bl_idx];
- 	stream = dm_find_stream_with_link(dm, link);
++	adev = ddc_service->ctx->driver_context;
++
++	mutex_lock(&adev->dm.i2c_lock);
+ 	if (i2c->oem) {
+ 		if (dc_submit_i2c_oem(
+ 			    ddc_service->ctx->dc,
+@@ -3568,6 +3572,7 @@ STATIC_IFN_KUNIT int amdgpu_dm_i2c_xfer(struct i2c_adapter *i2c_adap,
+ 			    &cmd))
+ 			result = num;
+ 	}
++	mutex_unlock(&adev->dm.i2c_lock);
+ 
+ out:
+ 	kfree(cmd.payloads);
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_connector_test.c b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_connector_test.c
+index 5b0f41d0d5e3..accdd8d69939 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_connector_test.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_connector_test.c
+@@ -6499,6 +6499,7 @@ static void dm_test_i2c_xfer_no_ddc_pin(struct kunit *test)
+ 
+ /* Fake i2c adapter chain used by the amdgpu_dm_i2c_xfer() tests. */
+ struct dm_test_i2c_ctx {
++	struct amdgpu_device *adev;
+ 	struct amdgpu_i2c_adapter *i2c;
+ 	struct ddc_service *ddc;
+ 	struct dc_context *dc_ctx;
+@@ -6520,6 +6521,8 @@ static struct dm_test_i2c_ctx *dm_test_i2c_setup(struct kunit *test)
+ 
+ 	ctx = kunit_kzalloc(test, sizeof(*ctx), GFP_KERNEL);
+ 	KUNIT_ASSERT_NOT_NULL(test, ctx);
++	ctx->adev = kunit_kzalloc(test, sizeof(*ctx->adev), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, ctx->adev);
+ 	ctx->i2c = kunit_kzalloc(test, sizeof(*ctx->i2c), GFP_KERNEL);
+ 	KUNIT_ASSERT_NOT_NULL(test, ctx->i2c);
+ 	ctx->ddc = kunit_kzalloc(test, sizeof(*ctx->ddc), GFP_KERNEL);
+@@ -6539,6 +6542,8 @@ static struct dm_test_i2c_ctx *dm_test_i2c_setup(struct kunit *test)
+ 	ctx->ddc->ctx = ctx->dc_ctx;
+ 	ctx->ddc->link = ctx->link;
+ 	ctx->dc_ctx->dc = ctx->dc;
++	ctx->dc_ctx->driver_context = ctx->adev;
++	mutex_init(&ctx->adev->dm.i2c_lock);
+ 	ctx->link->link_index = 0;
+ 	ctx->link->ddc = link_ddc;
+ 	ctx->dc->links[0] = ctx->link;
 
 base-commit: e7b61e848adbfe70a19a9505852d853cd9c8ffde
--- 
-2.56.1
