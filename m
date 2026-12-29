@@ -2,50 +2,52 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7673C606A31F
-	for <amd-gfx@archiver.kernel.org>; Tue, 29 Dec 2026 17:06:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC7C8606A31F
+	for <amd-gfx@archiver.kernel.org>; Tue, 29 Dec 2026 17:08:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OaTWFaNp
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UoDVNKLZ
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 0D3C110F800;
-	Tue, 29 Dec 2026 17:06:41 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 6B10F10F800
- for <amd-gfx@lists.freedesktop.org>; Tue, 29 Dec 2026 17:06:34 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 8C83310E87B;
+	Tue, 29 Dec 2026 17:08:37 +0000 (UTC)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id A54F610E87B;
+ Tue, 29 Dec 2026 17:08:31 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 4182240209;
- Tue, 29 Dec 2026 17:06:34 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7426D1F000D9;
- Tue, 29 Dec 2026 17:06:33 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id C014B60245;
+ Tue, 29 Dec 2026 17:08:30 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5FC191F000DB;
+ Tue, 29 Dec 2026 17:08:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798563994;
- bh=58GZGjHJHAUC0/kk9sZC6pFEweZv0ZaUs56B62Y6DrM=;
+ s=k20260515; t=1798564110;
+ bh=l2zjVNJrfLb/1g/PUU5lnIyXy1RRXNnk4vkPe+IJOTE=;
  h=Date:Subject:To:Cc:References:From:In-Reply-To;
- b=OaTWFaNpeoBohdMQNI5mEMIslXpa40Es3IqXKAYlIQ9XqGFmfcCAltgKKyV0YuZ1o
- aoXblvKFtVDiqxSOqvx7ZO6Nh3gqNNFGN6/psxJPasoV28jx77DplaFM6jFpjKd7k6
- 2uKBDMdobBfvyHv0JCllRZ3CZFXqruedqAbdKMiUYQg2PbXVK5OKMtuP7UelllkNyq
- TQEnhpRD+TJAQdNVrsB/p2UwEJ/h/aAVUY4BgqvnPXuV11wSplLtoUNo+bXDHZtCf0
- tZiSQsLzdJ3Wzx4Vq397bHIzAP9U4nVQ1ST5m9UO/6dk+Sfee1OIsYCz0Ar8FNZ0Dm
- 46834Bq9q9wtw==
-Message-ID: <95ca753b-13aa-4abd-aa46-33ed19277488@kernel.org>
-Date: Tue, 29 Dec 2026 11:06:29 -0600
+ b=UoDVNKLZxvmjbueP4WjwJFT31Ea8CuxAgBfP10yFn4+dGPoPqOBbR3HRVHAtLuJHp
+ bDirNAaVsXsm8eLuBgimSlE4atkad01vLvPUHBclzXum7HY7inY+YPLXbrI/bbJ3Ay
+ NpPvEJTsxeICbLZYn3X1SOJV+J1l5dyZpevwDAv3brX/ByOBG3DC/xQrAQdvmCVAuo
+ 98AENZe9YZGRKw+2IOz9+npgPYetlH/u1uev+J+slQ+6JOJWFuYIrBgam8FJlr5FWx
+ 2KGFRB/3/p+OF9seMD8n+Prv9YfbgxDWhZfDfd9vCTfeWp2vg+409UZKcQB5IWwhqZ
+ xT0IKORuMhF/w==
+Message-ID: <c922efe1-900b-4700-a5ec-eeb04dfff9ce@kernel.org>
+Date: Tue, 29 Dec 2026 11:08:25 -0600
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/amd/display: fix usage of DC_FPU_{BEGIN,END} with
- PREEMPT_RT
+Subject: Re: [PATCH] drm/amd/display: Remove phantom streams that have no plane
 Content-Language: en-US
-To: Cooper Morgan <ext-github@cwooper.dev>, Bert Karwatzki <spasswolf@web.de>
-Cc: Alex Deucher <alexander.deucher@amd.com>,
- Rafal Ostrowski <rafal.ostrowski@amd.com>,
- Mikhail Gavrilov <mikhail.v.gavrilov@gmail.com>,
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
- Thomas Gleixner <tglx@linutronix.de>, amd-gfx@lists.freedesktop.org,
- linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-References: <20260807125832.157856-1-spasswolf@web.de>
- <20261223023314.16515-1-ext-github@cwooper.dev>
+To: Cooper Morgan <ext-github@cwooper.dev>, amd-gfx@lists.freedesktop.org
+Cc: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
+ Rodrigo Siqueira <siqueira@igalia.com>,
+ Alex Deucher <alexander.deucher@amd.com>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Wayne Lin <wayne.lin@amd.com>,
+ Nicholas Kazlauskas <nicholas.kazlauskas@amd.com>, Jun Lei
+ <jun.lei@amd.com>, Dillon Varone <dillon.varone@amd.com>,
+ Nicolas da Luz Duque <nicolas@daluzduque.be>,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+References: <20261223081613.3010603-1-ext-github@cwooper.dev>
 From: Mario Limonciello <superm1@kernel.org>
-In-Reply-To: <20261223023314.16515-1-ext-github@cwooper.dev>
+In-Reply-To: <20261223081613.3010603-1-ext-github@cwooper.dev>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-BeenThere: amd-gfx@lists.freedesktop.org
@@ -58,142 +60,75 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-13.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
 
-On 12/22/26 20:33, Cooper Morgan wrote:
-> Hi Bert,
+On 12/23/26 02:16, Cooper Morgan wrote:
+> When the phantom plane allocation fails in
+> dml21_handle_phantom_streams_planes(), the phantom stream has already
+> been added to the state and stays there without a plane.
+> dc_state_remove_phantom_streams_and_planes() skips pipes that have no
+> plane, so it never removes that stream. The next validation maps it as an
+> ordinary stream, and dml21_program_dc_pipe() then copies from its phantom
+> pipe_regs, which are NULL:
 > 
-> Your patch also fixes a problem on normal, non-RT kernels that a lot of
-> people have started hitting on 7.3.9:
+>    amdgpu 0000:03:00.0: [drm] *ERROR* Failed to allocate phantom plane.
+>    BUG: kernel NULL pointer dereference, address: 0000000000000000
+>    RIP: 0010:memcpy+0xc/0x30
+>    Call Trace:
+>     dml21_program_dc_pipe+0x1e6/0x300 [amdgpu]
+>     dml21_calculate_rq_and_dlg_params.isra.0+0x1f2/0x8e0 [amdgpu]
+>     dml21_mode_check_and_programming+0x206/0x270 [amdgpu]
+>     dcn401_validate_bandwidth+0xca/0x230 [amdgpu]
 > 
-> https://gitlab.freedesktop.org/drm/amd/-/issues/6307
+> This became common in 7.3.9, where commit 693c2e04e3f1 ("mm: kvmalloc:
+> Bail if called with soft or hard IRQs disabled") stops the 336 KiB
+> allocation from falling back to vmalloc inside DC_FP_START().
 > 
-> Since commit 693c2e04e3f1 ("mm: kvmalloc: Bail if called with soft or hard
-> IRQs disabled"), kvzalloc() can't fall back to vmalloc inside
-> DC_FP_START(). So, when there's no free order-7 block, the phantom plane
-> allocation fails, and the driver panics right after.
+> Drop the plane check, so that phantom streams are removed whether or not
+> they have a plane.
 > 
-> I tested your patch on an RX 9070 XT with Fedora's 7.3.9. I split up every
-> free order-7 block in memory, then switched the refresh rate back and forth
-> for a minute. Without your patch, 24 allocations failed. With it, 13 fell
-> back to vmalloc and none failed.
+> Tested on an RX 9070 XT by splitting every free order-7 block so that the
+> allocation fails, then switching the refresh rate. 7.3.9 panics on the
+> first switch. With this change it kept running through 24 failed
+> allocations in a minute.
 > 
-> Both runs also had a one-line fix for the panic itself, which I'm sending
-> separately. It stops the crash, but the allocation would still fail without
-> yours.
-> 
-> Tested-by: Cooper Morgan <ext-github@cwooper.dev>
-> 
-> It still applies to 7.3.10 and mainline. Alex, could this one get picked
-> up?
-> 
-> Thanks,
-> Cooper
-> 
+> Fixes: 012a04b1d6af ("drm/amd/display: Refactor phantom resource allocation")
+> Closes: https://gitlab.freedesktop.org/drm/amd/-/issues/6307
+> Suggested-by: Nicolas da Luz Duque <nicolas@daluzduque.be>
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Cooper Morgan <ext-github@cwooper.dev>
+> ---
 
-It doesn't apply anymore to amd-staging-drm-next, but I'll get it 
-rebased and applied.
+Reviewed-by: Mario Limonciello (AMD) <superm1@kernel.org>
 
->  From mboxrd@z Thu Jan  1 00:00:00 1970
-> Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
-> 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-> 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-> 	(No client certificate requested)
-> 	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 149AA606A31A
-> 	for <amd-gfx@archiver.kernel.org>; Wed, 23 Dec 2026 08:47:19 +0000 (UTC)
-> Authentication-Results: smtp.subspace.kernel.org;
-> 	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=cwooper.dev header.i=@cwooper.dev header.a=rsa-sha256 header.s=key1 header.b=ihs8ZwKk
-> Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-> 	by gabe.freedesktop.org (Postfix) with ESMTP id D298010F132;
-> 	Wed, 23 Dec 2026 08:47:12 +0000 (UTC)
-> Received: from mta1.migadu.com (out-156.mta1.migadu.com [95.215.58.156])
->   by gabe.freedesktop.org (Postfix) with ESMTPS id C61EB10EA6F
->   for <amd-gfx@lists.freedesktop.org>; Wed, 23 Dec 2026 02:33:27 +0000 (UTC)
-> X-Envelope-To: amd-gfx@lists.freedesktop.org
-> DKIM-Signature: a=rsa-sha256; bh=Ef3zsdcdy/CNE6t0hcCwBlxvzhGOII/ayLfbrpllJXY=;
->   c=simple/simple; d=cwooper.dev;
->   h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
->   t=1797993205; v=1; x=1798598005;
->   b=ihs8ZwKkTczMWwTfdl4mLbGsbsl/wN7E4W5eftS7zV5n2xjYMQEPDeXY7kkCylXwIwBMRtHZ
->   D0EsoSF39kJIM2gLh/ST2ORv06XraOvhr/3j4pMarI+QDzrVNxvZpdnb1Hfig041wRTLPTrjDm6
->   wq1FaZKRK5kFtmANJ02+2no8huT+t2XIs5KOYvy5i42odLM6lX8X7v/zAGSWqXD4nU7wJe63ihR
->   DVGgW9vH5sr1UQ9ewU9QRZRWhy7KvuepT8wKDJg18KN8YR0pDABaljIotbBDHmnpthUdAUarTVv
->   LA1dFDYoULc/N8WpW4x2ivUNbVnI4CP2CixAe8P6cRKzw==
-> X-Envelope-To: amd-gfx@lists.freedesktop.org
-> Received: by smtp.migadu.com with ESMTPS id aacfc5b5b8965250;
->   Wed, 23 Dec 2026 02:33:25 +0000
-> X-Mizu-Trace-ID: aacfc5b5b8965250
-> X-Migadu-Flow: FLOW_OUT
-> From: Cooper Morgan <ext-github@cwooper.dev>
-> To: Bert Karwatzki <spasswolf@web.de>
-> Cc: Alex Deucher <alexander.deucher@amd.com>,
->   Rafal Ostrowski <rafal.ostrowski@amd.com>,
->   Mario Limonciello <mario.limonciello@amd.com>,
->   Mikhail Gavrilov <mikhail.v.gavrilov@gmail.com>,
->   Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
->   Thomas Gleixner <tglx@linutronix.de>, amd-gfx@lists.freedesktop.org,
->   linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-> Subject: Re: [PATCH] drm/amd/display: fix usage of DC_FPU_{BEGIN,
->   END} with PREEMPT_RT
-> Date: Tue, 22 Dec 2026 18:33:13 -0800
-> Message-ID: <20261223023314.16515-1-ext-github@cwooper.dev>
-> X-Mailer: git-send-email 2.56.1
-> In-Reply-To: <20260807125832.157856-1-spasswolf@web.de>
-> References: <20260807125832.157856-1-spasswolf@web.de>
-> X-Archived-By: <archiver.kernel.org>
-> MIME-Version: 1.0
-> Content-Transfer-Encoding: 8bit
-> X-Mailman-Approved-At: Wed, 23 Dec 2026 08:46:20 +0000
-> X-BeenThere: amd-gfx@lists.freedesktop.org
-> X-Mailman-Version: 2.1.29
-> Precedence: list
-> List-Id: Discussion list for AMD gfx <amd-gfx.lists.freedesktop.org>
-> List-Archive: <https://lists.freedesktop.org/archives/amd-gfx>
-> List-Post: <mailto:amd-gfx@lists.freedesktop.org>
-> List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
-> List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
->   <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
-> Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-> X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-> 	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-> 	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-> 	autolearn=unavailable autolearn_force=no version=4.0.1
-> X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
-> 	aws-us-west-2-korg-listserv-alma10-1
 > 
-> Hi Bert,
+> Notes:
+>      I used Claude to help track this down, and to write the patch and the
+>      module that forces the failure. I ran all the tests on my own RX 9070 XT.
+>      The module is attached to the issue above if you want to reproduce it.
 > 
-> Your patch also fixes a problem on normal, non-RT kernels that a lot of
-> people have started hitting on 7.3.9:
+>   drivers/gpu/drm/amd/display/dc/core/dc_state.c | 2 +-
+>   1 file changed, 1 insertion(+), 1 deletion(-)
 > 
-> https://gitlab.freedesktop.org/drm/amd/-/issues/6307
-> 
-> Since commit 693c2e04e3f1 ("mm: kvmalloc: Bail if called with soft or hard
-> IRQs disabled"), kvzalloc() can't fall back to vmalloc inside
-> DC_FP_START(). So, when there's no free order-7 block, the phantom plane
-> allocation fails, and the driver panics right after.
-> 
-> I tested your patch on an RX 9070 XT with Fedora's 7.3.9. I split up every
-> free order-7 block in memory, then switched the refresh rate back and forth
-> for a minute. Without your patch, 24 allocations failed. With it, 13 fell
-> back to vmalloc and none failed.
-> 
-> Both runs also had a one-line fix for the panic itself, which I'm sending
-> separately. It stops the crash, but the allocation would still fail without
-> yours.
-> 
-> Tested-by: Cooper Morgan <ext-github@cwooper.dev>
-> 
-> It still applies to 7.3.10 and mainline. Alex, could this one get picked
-> up?
-> 
-> Thanks,
-> Cooper
+> diff --git a/drivers/gpu/drm/amd/display/dc/core/dc_state.c b/drivers/gpu/drm/amd/display/dc/core/dc_state.c
+> index 7eadf802c3e9..f045667aa7de 100644
+> --- a/drivers/gpu/drm/amd/display/dc/core/dc_state.c
+> +++ b/drivers/gpu/drm/amd/display/dc/core/dc_state.c
+> @@ -1002,7 +1002,7 @@ bool dc_state_remove_phantom_streams_and_planes(
+>   	for (i = 0; i < dc->res_pool->pipe_count; i++) {
+>   		struct pipe_ctx *pipe = &state->res_ctx.pipe_ctx[i];
+>   
+> -		if (pipe->plane_state && pipe->stream && dc_state_get_pipe_subvp_type(state, pipe) == SUBVP_PHANTOM) {
+> +		if (pipe->stream && dc_state_get_pipe_subvp_type(state, pipe) == SUBVP_PHANTOM) {
+>   			phantom_stream = pipe->stream;
+>   
+>   			dc_state_rem_all_phantom_planes_for_stream(dc, phantom_stream, state, false);
 
