@@ -2,92 +2,80 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6113606A684
-	for <amd-gfx@archiver.kernel.org>; Wed, 30 Dec 2026 14:48:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88035606A685
+	for <amd-gfx@archiver.kernel.org>; Wed, 30 Dec 2026 15:28:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ARau1dgU
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=scmAQt9r
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 4131810E538;
-	Wed, 30 Dec 2026 14:48:38 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3CE5810E3DC;
- Wed, 30 Dec 2026 14:48:32 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 9D3E860CBC;
- Wed, 30 Dec 2026 14:48:31 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
- t=1798642111;
- b=HVgr6LHVNJJGPbaDqUyJq+nzThUscE/MDyCAfZf4H9Ww/6rBc5maBu+A9J2sb7DHN2GZ
- 1ibNdO6phOrsBRbvLFHkHYcibQus7RED7R9IbTmVvim49TjcQJB4XwUw5I5N2ektPowVn
- VQeUxvWn7avE0+yLz21z1koG1Rmiz4pg0UxYjMcKY43Wxw+9nFGtaGpgYSOAC78ZaE2n1
- qYU1nh4lPUNZeBLQalCTJksDOHl/v0iMzq+uPc3OkGNkgieeNxy8b9T/njNWu1S8dE1zZ
- 1/7+qnlRosl68Onk3DLqMq0a/QYA5HLfrG1/Dov6xQIX7sJKJ0+zNsAzuKaI0FLZCow==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
- c=relaxed/relaxed; t=1798642111;
- h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
- Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
- X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
- X-Original-From:Reply-To:Content-Transfer-Encoding;
- bh=WKKBtREw2MEIqucRpVWjCGGbDkPyRSQF94kh8mtC9NE=;
- b=XmcXSBUZ96btGh/lDZO1Q8Ijb8NaF0eTLy6dETzzvx5bKUKt7sHQ4ES6s2dzw2nzBdW5
- US6FsFcNrV5C+UmuV5jtV8tXw3RF435khPZdNg6edulqG2SQ5YLdxMTZhsGzC2Rlm5akv
- 9w15S8++77SemwNT28FTzn4ld20uSJI4wLNoO7zQxJFfoMcronfi24tPPccrAMtERAGMy
- USKFR8NEs7Hq1R49JBDm8Sogbw5+EoHvDXbm5mHGKG30o7Hr68gjeq8kzGLXrLUWAhyEL
- GoXZbYxomOC+7q0gGwnl9a15qslnXPAKDlqdmOGZtJyt4iKrnwPYgR9wDG9c+UWQFig==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
- arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
- (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id C0ACD1F000D9;
- Wed, 30 Dec 2026 14:48:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798642111;
- bh=WKKBtREw2MEIqucRpVWjCGGbDkPyRSQF94kh8mtC9NE=;
- h=From:Date:Subject:To:Cc:Reply-To;
- b=ARau1dgUu2SpdiauFbCz/VDU5UbIZept86tJ7z20fqBZszeE2RK0tfPENmYxwGLEb
- hrcf5LphLDaNxqZctFiHjwyui+mEBzKC+8gG7EUDx67OrvPg6RYLro/45YP3qLSTMt
- yioV8wodw5TIP2Am5GwOGjjuC+TEa2GE+Qmx4sEBRZf7PNqop3duQUs7iOc0CFo8pl
- ZZ4oieZz59C831DLVcZYo0L9VVYxFxohmapvTJorxZN9mbLV9Gw67h3r+Gdt5G7myw
- YtyVxSO3oJNGXSYky96fZXLKUb9YMC530YzIjK0JSLRUz3C0H7w4oRFREqs6ZNP96h
- q/3q+5zp75OQg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 4D5F358B5D;
- Wed, 30 Dec 2026 14:48:30 +0000 (UTC)
-From: Shahak Morag via B4 Relay <devnull+smorag.akamai.com@kernel.org>
-Date: Wed, 30 Dec 2026 16:48:30 +0200
-Subject: [PATCH v2] drm/radeon: check VCE image size in create and encode
- commands
+	by gabe.freedesktop.org (Postfix) with ESMTP id 25E1F10E1C2;
+	Wed, 30 Dec 2026 15:28:18 +0000 (UTC)
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com
+ [209.85.221.46])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id CB7B110E46F
+ for <amd-gfx@lists.freedesktop.org>; Wed, 30 Dec 2026 15:28:11 +0000 (UTC)
+Received: by mail-wr1-f46.google.com with SMTP id
+ ffacd0b85a97d-4f1416dd8a2so3374939f8f.3
+ for <amd-gfx@lists.freedesktop.org>; Wed, 30 Dec 2026 07:28:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1798644490; x=1799249290; darn=lists.freedesktop.org;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=yiRqFJLKWSXXGTgfFwTWdUhiUXb/hWzd5fzTUYkdTjs=;
+ b=scmAQt9rcsHFNfNO/aDcJdSIN6fNabhFH2zMCjbGUcuuzfA3Hje2yWBXIZ9zYaLEG6
+ DCPb7VgmrKya5/c89WRMNWbIJ+r7cw88hjjVhkCQJfxCAGOSmKkIDyG4NnZ5MP41RFz8
+ gYRuIHV7IMj0FbCV+7YlmhErs8AImx/+5HqQ1GX9L2D5LCOim42dsC3xu0jaDwAr03XY
+ WUkQh/S5DU1xXtUTeYxyJI8386Tt7seKSvH9bFp9fry5dIVpDNmK9ARCIXNMBR+XNf9D
+ z+awED6JM05PXp7z6NFd8C+XgZFmnfJJVpmQKSgJxo/fSo9sJcFRah03QSccsi0atCbr
+ vnlw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798644490; x=1799249290;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=yiRqFJLKWSXXGTgfFwTWdUhiUXb/hWzd5fzTUYkdTjs=;
+ b=gb6VcD+t2+y0O8fiMo88JWptsAE//+Sd8MXmlr/GLMSWUO/vBw3NTYzxfOHgtmWq13
+ Hu3kkXzd9f2QIsYXeMduVsJlAzh2kfc+7+ZWTY5pTaj/VP56yE2Ipy5I+qPygMGbUVOv
+ raBtzt7Tw8LnmkONN4dXREHn1fGKtrKYmowP+rm3+UlKeGWisoINZG+DH9S+rA2+xss3
+ BhU2pSqPXHb68/dn2WXGM/ScPPIyNBSo1DdXIATLBeGS4uiI4X3hXE+Tkw3nPewmnZTL
+ o3W8po0sRzZz3Zh2PnmwJJLQqO7d3FVvbpOBn4mOfNZ5H1f5Xu2Zt7jpnQUTXc1zz7Kr
+ wJNQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErE59ZIoopQeKkxHIBws8KPZCUU0EbWlr1e8JFw2P6E/A3PNsgCNbRsJDOoM9zmJj8Yu3SuVP1rj@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uFQu7J44gwNFUt+iMpcBuafIK5jvQPGMXdm73QzLZ/jOL0Jhgiw
+ Xh4NX07+7Qd9HIXBPflA8JOTl4M3qQtbdE82O3mDYTuEP9f/tswTQIyD
+X-Gm-Gg: AZFdTZebEv0f4CXL51qHv2lxp88nO/4h0VfOaBIqqlYqFhroM3Mr5SbWsTSEwh8veOg
+ kbEssJXkjsaiC85YuGoLpt5GDADS/ySbUODbAJkq4naWmsg/bzzvv6WofCezGpqlr6zNio/nrwh
+ XT1oeRHCvXQVa2Ab22LSdwO2KYMK+KTZAqy7I8skz1xuidl79apVlQg9k4A2Xgdchr5ldlXxEdg
+ QT3q1wTuSE5OeUqmMTcIEHJWbDjOleceeIUsGZsIHAURSqLxYRs8vSxLwN0yKYt/AQ4JyPL7WhS
+ ewdvdpvPy/sQ+NldpnQ8IzJ/Ebl+km8rrDZFZXTCIEMvUESuTslbPOzcmcbIdupcaHa//qQvE3f
+ 2tU0UDZRS1E37vtjP2XG3n6xAnSbBws3zxPs4/oRm53U5tiaya9AL8VsVPC7LfDTbQwP5vloGqF
+ 0DN8tx/9RGiy7g8SnN/K9Cqy6AIO/6M4Ld89FFAROOm/dNeiISJUEqBoLINd5qnwRybqfBLP/M5
+ 5OR6O1MlFZPS4+SHtYJmutzdm+zCV7VYeQdqzhJuBsPfjx/nRrQ3NNZ8QO54rPa0tbIewxVWGOi
+ 7+ukAH15WxptoziWKxuYScx2/cxbOUabMHS35xuu762PIPzlz1komdgo1acaCuCqzm9ghNfBrdJ
+ av/jl62jpr5dtwqgP1tO7gsI9l02P1n//TA==
+X-Received: by 2002:a05:6000:652:b0:4ef:f2ca:97a0 with SMTP id
+ ffacd0b85a97d-4f00e1d50f6mr38155431f8f.41.1798644489935; 
+ Wed, 30 Dec 2026 07:28:09 -0800 (PST)
+Received: from sebokgyul (20014C4E32CDF6001DBA4CC705D27875.dsl.pool.telekom.hu.
+ [2001:4c4e:32cd:f600:1dba:4cc7:5d2:7875])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4f15dfa20e7sm31192220f8f.4.2026.12.30.07.28.09
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 30 Dec 2026 07:28:09 -0800 (PST)
+From: Gyula Sebok <gyula.sbk@gmail.com>
+To: Alex Deucher <alexander.deucher@amd.com>,
+ =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>
+Cc: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
+ Felix Kuehling <felix.kuehling@amd.com>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, amd-gfx@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org, stable@vger.kernel.org
+Subject: [PATCH v2 0/2] drm/amdgpu: fix two userptr races in amdgpu_cs
+Date: Wed, 30 Dec 2026 16:27:52 +0100
+Message-ID: <20261230152754.8294-1-gyula.sbk@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261230-p-10-v2-1-d5203618ec88@akamai.com>
-X-B4-Tracking: v=1; b=H4sIAL0ZNWsC/zWNyw6CMBBFf4XM2hqmEh6u+A/DogyjjAZKWiQa0
- n+3QFye5NxzV/DshD1ckxUcL+LFjhH0KQHqzfhgJV1k0KnOUetSTQpTZcqiyjhviTKEqE6O7/L
- ZM7fmYP9un0zztt2MXvxs3Xf/WXDz/snqSC6oUBWMRMhtd+G8Ni8zGDmTHaAJIfwAcMn84KsAA
- AA=
-X-Change-ID: 20261228-p-10-a8794e6bcc41
-To: Alex Deucher <alexander.deucher@amd.com>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Leo Liu <leo.liu@amd.com>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- Arad Cohen <arcohen@akamai.com>, stable@vger.kernel.org, 
- Shahak Morag <smorag@akamai.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798642109; l=6108;
- i=smorag@akamai.com; s=20261228; h=from:subject:message-id;
- bh=zMto58ZWSpCDw7wDC9ifJABiUz0jWEH60ZyfqZy8WdA=;
- b=jGzqiC/ntLOJRqkkz48jz54U6UQ6J+ZGsod6/RkbwZXRIkoQZ2YNfUzSeM4Tl2AFpB2JmzOh1
- unrkpbb0hoaD9d43IkIRR0HXQO7KOrqR2rW0UIi1bRZF/tvJTMRa4G2
-X-Developer-Key: i=smorag@akamai.com; a=ed25519;
- pk=q1prGq9QL1BKPmff6tqQEAiGPqJMbq6axbIXMryVotQ=
-X-Endpoint-Received: by B4 Relay for smorag@akamai.com/20261228 with
- auth_id=2027
-X-Original-From: Shahak Morag <smorag@akamai.com>
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -97,185 +85,43 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
-Reply-To: smorag@akamai.com
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Shahak Morag <smorag@akamai.com>
+v1 brought back the bo list mutex. The mutex doesn't help when the same
+userptr BO is on two bo lists, so v2 fixes that race separately and the
+mutex doesn't come back.
 
-radeon_vce_cs_parse() computes the session image size from the create
-command as width * height * 8 * 3 / 2 in 32 bits, without bounds. Large
-values wrap the result, possibly to 0, and the size checks of the
-context buffer and input surface relocations then accept buffers that
-are far too small. The input surface relocations are also checked
-against the size of the reference pictures from the create command
-instead of the pitch and height of the encode command itself.
+1/2 keeps the hmm ranges in the parser instead of the bo list.
+2/2 compares the userptr pages after the BOs are locked.
 
-Commit 186bfdc4e26d ("drm/amdgpu/vce: fix integer overflow in image
-size") and commit 87a841d8c0b7 ("drm/amdgpu: Fix VCE buffer size check
-for DPB and input surface") fixed this in amdgpu_vce_ring_parse_cs(),
-but the radeon copy of the parser was not changed.
+Trees which still have the bo list mutex should only need 2/2, backported
+by hand. Without the mutex 2/2 needs 1/2 first, otherwise another
+submission can free the range before 2/2 compares the pages.
 
-Port both fixes: in the create command, reject a zero or too large
-luma pitch, chroma pitch or height (encRefYHeightInQw, in units of 8
-lines) and compute the reference picture size from them; in the encode
-command, validate the input picture height, luma pitch and chroma pitch
-and use them to check the luma and chroma surface relocations. Round the
-chroma size up for an odd height.
+I ran both patches together on an RX 6900 XT in a VM, with KASAN and
+lockdep enabled. Four threads sharing one bo list did about 150k
+submissions without a kernel report. Without the patches the same kernel
+oopses almost right away. The job in my test for 2/2 read stale pages in
+416 of 1000 rounds without the patches and in none of 1000 with them.
 
-Also check that every command fits in the IB and is long enough for the
-fields that are read from it. A short command at the end of the IB made
-the parser read and write past it.
+v1: https://lore.kernel.org/r/20261225032700.373286-1-gyula.sbk@gmail.com
 
-Found with an AI-assisted code review (Claude Code), not reproduced.
-The fix and this message were written with AI assistance.
-Compile-tested only; not tested on VCE hardware.
+Gyula Sebok (2):
+  drm/amdgpu: keep the hmm ranges in the CS parser
+  drm/amdgpu: compare the userptr pages with the BO locked
 
-Fixes: d93f79376f21 ("drm/radeon: initial VCE support v4")
-Fixes: 2fc5703abda2 ("drm/radeon: check VCE relocation buffer range v3")
-Cc: stable@vger.kernel.org
-Co-developed-by: Arad Cohen <arcohen@akamai.com>
-Signed-off-by: Arad Cohen <arcohen@akamai.com>
-Signed-off-by: Shahak Morag <smorag@akamai.com>
----
-All commands that Mesa 24.3.0 sends for firmware 40.2.2
-(radeon_vce_40_2_2.c) are at least as long as the new minimums.
+ drivers/gpu/drm/amd/amdgpu/amdgpu_bo_list.h |   2 -
+ drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c      | 102 +++++++++-----------
+ drivers/gpu/drm/amd/amdgpu/amdgpu_cs.h      |   4 +
+ 3 files changed, 51 insertions(+), 57 deletions(-)
 
-Changes in v2:
-- check the command length against the IB and the fields that are read;
-  without this radeon_vce_cs_reloc() could also write past the IB
-  (Sashiko)
-- round the chroma size up for an odd height (Sashiko)
-- print the reference height without multiplying it (Sashiko)
-- Link to v1: https://patch.msgid.link/20261229-p-10-v1-1-7e1cc1ebd3e6@akamai.com
----
- drivers/gpu/drm/radeon/radeon_vce.c | 69 ++++++++++++++++++++++++++++++++-----
- 1 file changed, 61 insertions(+), 8 deletions(-)
-
-diff --git a/drivers/gpu/drm/radeon/radeon_vce.c b/drivers/gpu/drm/radeon/radeon_vce.c
-index ed631c0e5e28..96e82159e89e 100644
---- a/drivers/gpu/drm/radeon/radeon_vce.c
-+++ b/drivers/gpu/drm/radeon/radeon_vce.c
-@@ -548,6 +548,26 @@ static int radeon_vce_validate_handle(struct radeon_cs_parser *p,
- 	return -EINVAL;
- }
- 
-+/* number of dwords radeon_vce_cs_parse() reads from a command */
-+static uint32_t radeon_vce_cmd_min_dw(uint32_t cmd)
-+{
-+	switch (cmd) {
-+	case 0x00000001: // session
-+		return 3;
-+	case 0x01000001: // create
-+		return 11;
-+	case 0x03000001: // encode
-+		return 16;
-+	case 0x05000001: // context buffer
-+	case 0x05000005: // feedback buffer
-+		return 4;
-+	case 0x05000004: // video bitstream buffer
-+		return 5;
-+	default:
-+		return 2;
-+	}
-+}
-+
- /**
-  * radeon_vce_cs_parse - parse and validate the command stream
-  *
-@@ -559,14 +579,25 @@ int radeon_vce_cs_parse(struct radeon_cs_parser *p)
- 	int session_idx = -1;
- 	bool destroyed = false, created = false, allocated = false;
- 	uint32_t tmp = 0, handle = 0;
-+	uint32_t luma_pitch, chroma_pitch, height;
- 	uint32_t *size = &tmp;
- 	int i, r = 0;
- 
- 	while (p->idx < p->chunk_ib->length_dw) {
--		uint32_t len = radeon_get_ib_value(p, p->idx);
--		uint32_t cmd = radeon_get_ib_value(p, p->idx + 1);
-+		uint32_t left = p->chunk_ib->length_dw - p->idx;
-+		uint32_t len, cmd;
-+
-+		if (left < 2) {
-+			DRM_ERROR("truncated VCE command!\n");
-+			r = -EINVAL;
-+			goto out;
-+		}
-+
-+		len = radeon_get_ib_value(p, p->idx);
-+		cmd = radeon_get_ib_value(p, p->idx + 1);
- 
--		if ((len < 8) || (len & 3)) {
-+		if ((len < 8) || (len & 3) || len / 4 > left ||
-+		    len / 4 < radeon_vce_cmd_min_dw(cmd)) {
- 			DRM_ERROR("invalid VCE command length (%d)!\n", len);
- 			r = -EINVAL;
- 			goto out;
-@@ -599,9 +630,19 @@ int radeon_vce_cs_parse(struct radeon_cs_parser *p)
- 				goto out;
- 			}
- 
--			*size = radeon_get_ib_value(p, p->idx + 8) *
--				radeon_get_ib_value(p, p->idx + 10) *
--				8 * 3 / 2;
-+			luma_pitch = radeon_get_ib_value(p, p->idx + 8);
-+			chroma_pitch = radeon_get_ib_value(p, p->idx + 9);
-+			height = radeon_get_ib_value(p, p->idx + 10); /* encRefYHeightInQw */
-+
-+			if (luma_pitch == 0 || chroma_pitch == 0 || height == 0 ||
-+			    luma_pitch > 4096 || chroma_pitch > 4096 || height > 2304 / 8) {
-+				DRM_ERROR("invalid VCE ref image size: (%u %u)x%u*8\n",
-+					  luma_pitch, chroma_pitch, height);
-+				r = -EINVAL;
-+				goto out;
-+			}
-+
-+			*size = luma_pitch * height * 8 + chroma_pitch * height * 8 / 2;
- 			break;
- 
- 		case 0x04000001: // config extension
-@@ -613,13 +654,25 @@ int radeon_vce_cs_parse(struct radeon_cs_parser *p)
- 			break;
- 
- 		case 0x03000001: // encode
-+			height = radeon_get_ib_value(p, p->idx + 13);
-+			luma_pitch = radeon_get_ib_value(p, p->idx + 14);
-+			chroma_pitch = radeon_get_ib_value(p, p->idx + 15);
-+
-+			if (luma_pitch == 0 || chroma_pitch == 0 || height == 0 ||
-+			    luma_pitch > 4096 || chroma_pitch > 4096 || height > 2304) {
-+				DRM_ERROR("invalid VCE image size: (%u %u)x%u\n",
-+					  luma_pitch, chroma_pitch, height);
-+				r = -EINVAL;
-+				goto out;
-+			}
-+
- 			r = radeon_vce_cs_reloc(p, p->idx + 10, p->idx + 9,
--						*size);
-+						luma_pitch * height);
- 			if (r)
- 				goto out;
- 
- 			r = radeon_vce_cs_reloc(p, p->idx + 12, p->idx + 11,
--						*size / 3);
-+						chroma_pitch * DIV_ROUND_UP(height, 2));
- 			if (r)
- 				goto out;
- 			break;
-
----
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
-change-id: 20261228-p-10-a8794e6bcc41
-
-Best regards,
---  
-Shahak Morag <smorag@akamai.com>
-
+-- 
+2.56.1
 
