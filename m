@@ -2,51 +2,83 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46CD8606A683
-	for <amd-gfx@archiver.kernel.org>; Tue, 29 Dec 2026 22:46:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C09D0606A31F
+	for <amd-gfx@archiver.kernel.org>; Wed, 30 Dec 2026 01:03:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ol5shVVc
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JDkfeexf
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id D7E6F10EC85;
-	Tue, 29 Dec 2026 22:46:02 +0000 (UTC)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3D80010EC7C;
- Tue, 29 Dec 2026 22:45:56 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id EB46341864;
- Tue, 29 Dec 2026 22:45:55 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 191281F000D9;
- Tue, 29 Dec 2026 22:45:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798584355;
- bh=AQ8qrVlkn786f9ePrHOuaBRDDaIPU7T9AxDdlLHQCn4=;
- h=Date:Subject:To:Cc:References:From:In-Reply-To;
- b=ol5shVVc/D981C3GPTL3JD7q/D9bCnG+nQLmu+nwe0N/HzNRc2p8HU0KBNm+GmD3g
- FoK8WSPbeQwwVTn8pelJu2Y5FgXcXveS3Wj8RMM+yYNXTVpYZzeF+pUjXBQdwWjoh1
- /A5yqEXTzdFn1eIUhxjCPdi/D6Bg/602VrSm/CEZjhxTRNTT1XkWWQPDq0UVN7RoiC
- OOVxR7heZNRryTxvnOJZNGr6IwBUiowKluDeI9E8uWM1ltDtBHdgtfeMO+/od5Adao
- AZvsCMH5CV3lxFYOwKhqwoFvnG4tfWo99QHEz6M2PWTMwDXS+uNikQZZ9tFm8lSgC6
- LGNdxVd7WidXg==
-Message-ID: <6a3d8dbb-38ef-4a71-b780-bfdb16c5c60a@kernel.org>
-Date: Tue, 29 Dec 2026 16:45:53 -0600
+	by gabe.freedesktop.org (Postfix) with ESMTP id 4441810E0B9;
+	Wed, 30 Dec 2026 01:03:43 +0000 (UTC)
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com
+ [209.85.221.46])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 357C310E0B9
+ for <amd-gfx@lists.freedesktop.org>; Wed, 30 Dec 2026 01:03:37 +0000 (UTC)
+Received: by mail-wr1-f46.google.com with SMTP id
+ ffacd0b85a97d-4f13c94e364so3045396f8f.0
+ for <amd-gfx@lists.freedesktop.org>; Tue, 29 Dec 2026 17:03:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1798592615; x=1799197415; darn=lists.freedesktop.org;
+ h=mime-version:user-agent:content-transfer-encoding:content-type
+ :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+ :cc:subject:date:message-id:reply-to:content-type;
+ bh=Yxh2hnAZxrdeV8Z6OOhH3ifK1HKaku4CRdUS7o5em9M=;
+ b=JDkfeexfhlXTfXTA4lF/UDMwjgJf0fkE5LwEbmhLwEqGATd8JmamkBkSAHg8yseWh1
+ ZdQTifbkPJ/PEXUgw8E249QPbY+yr6fpGSmb1UjGT6EvqXSksQGrUxbm7AeoPrjuxyqB
+ U5T2ikIBBr1Ee9w4Oc+Js+U8KPczglWI1uDDieGubGA25kNmEcxAE4TKAwu3Epe3FqTz
+ DMdHOs8IVOstOtiPeECfT8grzJ8p6fqGZ1LZmErH/wswpvHLOAbYZ03J1cdE7vxkqaOw
+ vbZYFsMh0qWzxkOuaGhdJrStiIz+HDNEbZMMRQ4/YRR5AEXnAZnf1U7UiZx3a8FZNhje
+ S8Ig==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798592615; x=1799197415;
+ h=mime-version:user-agent:content-transfer-encoding:content-type
+ :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=Yxh2hnAZxrdeV8Z6OOhH3ifK1HKaku4CRdUS7o5em9M=;
+ b=geruN2otj6hM9i7ypUOodaTXPFNceRZ9YfMbwNTXbnsb7Pe5sVWVI/ojWbNBR2Es1l
+ efJQb0SRb3AtX+av+XSeu7chQotwXnklRbabfW7R+XMbWy81Q+kBbM7xcQsGUJWGmgM7
+ vmZxH0g5UzdyJO6cYXD1v80x0tRJl6TGZVOdqdHb0ujeVUH+qhtuBeeF1Dvn7HWsLuX0
+ TXueXp9cOgo5tXypAITjVsluStsuiUMOyadQUOUr4TpWx6KkaLle6Txhb3nZEx9ZN7yc
+ xPcPDVMnIS/0MY2eTymZG0cfyCTI/LNEf1OciQ9/GFIp5UpsiCy0g/2xNP9UKbsWy7Dy
+ 6Zlg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFrMjXps+r2L/wZxFg2qnFGA3p9PpQCVi/401ZjQIKrIZtn+vzE67w65KsnF4xzJdssJZLSWpYB@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uEHDaTpqB908SNQjGEM1cNendCVkL0UR9+MjIA82EjKCv+stvus
+ Bxtv8WLVRdIgZtKykdSgTC8nQnCaJ8x4agLGXtE9lcRkL1Lo0ZrnztFB
+X-Gm-Gg: AZFdTZcM77K7T13BsHc6Ze2CHogSFSrHN9ExHLwDW4znV39QzFkjGmv8qb2JR5rSimJ
+ apKNVEtxDAml2dxO7bmmhtHZBP9NzNjtd3HbhAenmsZRo+918Kw0YIlf0vgvZoEvBkPSWj/zLLN
+ KhmHfvkKYRZuFVFy+t0O0DThUGdzGXifz6e1p8Lr0O8A8xNyXkm2eYdg7FRRPjBpnf7PoqfFTEp
+ uwM4XXwV4pbs6ISqRzOzuLJFlhjHsDoFJaujIhQdmvP2kxG23c5Yo5Hzpeft6UA+jeSsXsz+OyN
+ 2CrQYPTLYSu6arCqjC9iDfa33oWgCABF4sSig49/11Qsi+v4IJ6S4tSnqsRPAd1UeWK4vIs4JPk
+ 8RNqxZN8dUmhGNrR51tbN7hggZrqIvoXby3xhOCzaVLUERmN0C15/KKvJntOUUTi9BDo6X7l2+M
+ Lkv9khiq6l5pLx7dBvfGPO2nQip1zIy8Iz/GN6Lhc7VB8r9TkE+5H5bmPjCBpXV10SgTTO536zB
+ hPQQsTkDA27gZfxdWwUZP609t2mBWoSYV1RNasNGpr2Gv1EispnixgEzWdIAqhtHyzLYBbBFICo
+ zpzfQ+SsT72Bv/56T/9dgKFJCy2UJkxchCkvjycxiWhyfEFpsDQVxE+jBtkG
+X-Received: by 2002:a05:600c:3150:b0:4bd:93dc:56cd with SMTP id
+ 5b1f17b1804b1-4bdcf8cb7demr408541985e9.13.1798592615524; 
+ Tue, 29 Dec 2026 17:03:35 -0800 (PST)
+Received: from [192.168.1.131] ([79.117.174.140])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bdae4f74adsm808603105e9.14.2026.12.29.17.03.34
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 29 Dec 2026 17:03:34 -0800 (PST)
+Message-ID: <8260f76355d28066157a89f8ab4a1709837545fc.camel@gmail.com>
+Subject: Re: [PATCH] drm/amd/display: Disable unsupported signal scrambling
+ on old DCE versions (v3)
+From: Timur =?ISO-8859-1?Q?Krist=F3f?= <timur.kristof@gmail.com>
+To: =?ISO-8859-1?Q?Zolt=E1n_B=F6sz=F6rm=E9nyi?= <zboszor@gmail.com>, 
+ amd-gfx@lists.freedesktop.org
+Cc: Alex Deucher <alexander.deucher@amd.com>, Harry Wentland	
+ <harry.wentland@amd.com>, Mario Limonciello <mario.limonciello@amd.com>,
+ Dan Wheeler <daniel.wheeler@amd.com>, Alex Hung <alex.hung@amd.com>
+Date: Wed, 30 Dec 2026 02:03:34 +0100
+In-Reply-To: <20261216122332.860712-1-zboszor@gmail.com>
+References: <20261216122332.860712-1-zboszor@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/amd/display: Scale backlight level for the 8-bit BIOS
- scratch field
-Content-Language: en-US
-To: Paul Friedrich <paul.friedrich.dev@outlook.com>,
- Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
- Rodrigo Siqueira <siqueira@igalia.com>,
- Alex Deucher <alexander.deucher@amd.com>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-References: <DB9PR05MB10328CEAC481E3EB052F0AE02CB21A@DB9PR05MB10328.eurprd05.prod.outlook.com>
-From: Mario Limonciello <superm1@kernel.org>
-In-Reply-To: <DB9PR05MB10328CEAC481E3EB052F0AE02CB21A@DB9PR05MB10328.eurprd05.prod.outlook.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -57,84 +89,96 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-18.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-12.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Adding some people from AMD's display team on CC.
 
+Could you guys please pick up the patch below?
 
-On 12/29/26 16:34, Paul Friedrich wrote:
-> Since commit 16dc8bc27c2a ("drm/amd/display: Export full brightness range
-> to userspace") the brightness set by userspace goes up to 0xFFFF instead
-> of 0xFF. amdgpu_dm_backlight_set_level() still passes it unscaled to
-> amdgpu_atombios_scratch_regs_set_backlight_level(), which stores it in an
-> 8-bit field (ATOM_S2_CURRENT_BL_LEVEL_MASK). Only the low byte is kept,
-> and it is 0 at 50% (0x8000) and 25% (0x4000).
-> 
-> Some firmware reads this field in its brightness hotkey handlers. On the
-> Lenovo IdeaPad 5 15ARE05, the handler for brightness down turns the
-> backlight off if the field is 0. Pressing the key at exactly 50% or 25%
-> therefore turns the screen black, and the next press of brightness up only
-> turns the backlight on again, without raising the level.
-> 
-> Scale the level to 8 bits before writing it to the scratch register.
-> 
-> Fixes: 16dc8bc27c2a ("drm/amd/display: Export full brightness range to userspace")
-> Closes: https://gitlab.freedesktop.org/drm/amd/-/work_items/6385
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Paul Friedrich <paul.friedrich.dev@outlook.com>
+This is an important fix for DCE6, DCE8 and DCE10 that makes those GPUs
+work with some TVs. Would be nice if it could be backported to stable
+kernels as well.
+
+Thanks & best regards,
+Timur
+
+On Wed, 2026-12-16 at 13:23 +0100, Zolt=C3=A1n B=C3=B6sz=C3=B6rm=C3=A9nyi w=
+rote:
+> When connected to a TV with this capability:
+>=20
+> =C2=A0 Vendor-Specific Data Block (HDMI Forum), OUI C4-5D-D8:
+> =C2=A0=C2=A0=C2=A0 ...
+> =C2=A0=C2=A0=C2=A0 Supports scrambling for <=3D 340 Mcsc
+> =C2=A0=C2=A0=C2=A0 ...
+>=20
+> DC only took the TV's capabilities for programming
+> LTE_340MCSC_SCRAMBLE =3D 1.
+>=20
+> However, with an AMD Kabini based miniPC from ~2013 (Zotac ZBOX
+> NANO AQ01), such TV cannot show a stable picture, even when
+> using a low-ish resolution.
+>=20
+> In my case, a 2026 model Samsung UE43M74H pulled the HPD signal
+> low after ~7.5 seconds, then pulled it up after ~1.3 seconds,
+> resulting in the AMDGPU driver to tear down and re-program the
+> HDMI signal, which in turn resulted in constant loss of signal,
+> with the TV finally announcing "no signal".
+>=20
+> On the other hand, with kernel 7.3.x and using amdgpu.dc=3D0,
+> the picture was stable at the TV's highest resolution, in this
+> case, 4096x2160.
+>=20
+> The same TV in another mode (depending on its "Input Signal Plus"
+> setting being on or off) does not announce the vendor-specific
+> data block, and the highest resolution in this case is 3840x2160.
+> Both DC and and amdgpu.dc=3D0 generated stable picture when this
+> "Input Signal Plus" setting was off.
+>=20
+> As pointed out by Timur Krist=C3=B3f, a TODO comment in
+> dce_stream_encoder.c
+> says that LTE_340MCSC_SCRAMBLE is a new feature for DCE 11+ but
+> it was programmed unconditionally for every DCE generation.
+> On the other hand, dc=3D0 never programmed it.
+>=20
+> Change LTE_340MCSC_SCRAMBLE programming to do it only for
+> DCE 11.0 or newer.
+>=20
+> v1: Narrowed down testing on DCE 8.3.
+> v2: Cover DCE 6/8/10.
+> v3: Use the Fixes: commit suggested by sashiko
+>=20
+> Signed-off-by: Zolt=C3=A1n B=C3=B6sz=C3=B6rm=C3=A9nyi <zboszor@gmail.com>
+> Assisted-by: LLM
+> Fixes: 4a36fcbaec4e ("drm/amd/display: correct stream
+> LTE_340MCSC_SCRAMBLE value")
+> Link: https://gitlab.freedesktop.org/drm/amd/-/work_items/6018
 > ---
-
-Reviewed-by: Mario Limonciello (AMD) <superm1@kernel.org>
-
-Great find.  I'll get this applied to amd-staging-drm-next.
-
-> 
-> Notes:
->      Tested on a Lenovo IdeaPad 5 15ARE05 (Ryzen 5 4500U, Renoir, BIOS
->      E7CN51WW) with the distribution kernel 7.3.10 plus this change. Brightness
->      down at exactly 75%, 50% and 25%, and step by step from 100% to 1%: the
->      backlight stays on, and the first press of brightness up raises the level.
->      On amd-staging-drm-next, the changed file was only compiled (W=1, no
->      warnings).
->      
->      Levels below about 0.2% still become 0, as they did before the Fixes
->      commit.
->      
->      Patch 05/13 of "Add support for a DRM backlight capability" (v13) changes
->      the same "if (bl_idx == 0)" line, so one of the two needs a small rebase.
-> 
->   .../drm/amd/display/amdgpu_dm/amdgpu_dm_backlight.c | 13 ++++++++++---
->   1 file changed, 10 insertions(+), 3 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_backlight.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_backlight.c
-> index eabda0174f58..9a09b3484928 100644
-> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_backlight.c
-> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_backlight.c
-> @@ -244,9 +244,16 @@ void amdgpu_dm_backlight_set_level(struct amdgpu_display_manager *dm,
->   	caps = &dm->backlight_caps[bl_idx];
->   
->   	dm->brightness[bl_idx] = user_brightness;
-> -	/* update scratch register */
-> -	if (bl_idx == 0)
-> -		amdgpu_atombios_scratch_regs_set_backlight_level(dm->adev, dm->brightness[bl_idx]);
-> +	/* update scratch register, its backlight field is only 8 bits wide */
-> +	if (bl_idx == 0) {
-> +		unsigned int min, max;
-> +		u32 level;
-> +
-> +		if (!get_brightness_range(caps, &min, &max))
-> +			max = MAX_BACKLIGHT_LEVEL;
-> +		level = DIV_ROUND_CLOSEST_ULL((u64)user_brightness * AMDGPU_MAX_BL_LEVEL, max);
-> +		amdgpu_atombios_scratch_regs_set_backlight_level(dm->adev, level);
-> +	}
->   
->   	link = (struct dc_link *)dm->backlight_link[bl_idx];
->   	stream = dm_find_stream_with_link(dm, link);
-> 
-> base-commit: e7b61e848adbfe70a19a9505852d853cd9c8ffde
-
+> =C2=A0drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c | 3 ++-
+> =C2=A01 file changed, 2 insertions(+), 1 deletion(-)
+>=20
+> diff --git
+> a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
+> b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
+> index 362a3c6ce7e3..2d4c2c0c98ba 100644
+> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
+> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
+> @@ -1617,7 +1617,8 @@ create_stream_for_sink(struct drm_connector
+> *connector,
+> =C2=A0	stream->dm_stream_context =3D aconnector;
+> =C2=A0
+> =C2=A0	stream->timing.flags.LTE_340MCSC_SCRAMBLE =3D
+> -		connector-
+> >display_info.hdmi.scdc.scrambling.low_rates;
+> +		connector-
+> >display_info.hdmi.scdc.scrambling.low_rates &&
+> +		sink->ctx->dce_version >=3D DCE_VERSION_11_0;
+> =C2=A0
+> =C2=A0	list_for_each_entry(connector_mode, &connector->modes, head)
+> {
+> =C2=A0		/* Search for preferred mode */
