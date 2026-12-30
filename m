@@ -2,99 +2,44 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98F7B606A31F
-	for <amd-gfx@archiver.kernel.org>; Wed, 30 Dec 2026 09:52:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63026606A682
+	for <amd-gfx@archiver.kernel.org>; Wed, 30 Dec 2026 10:02:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=0ppRH41W
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XzAZptuY
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 31F6410E05E;
-	Wed, 30 Dec 2026 09:52:53 +0000 (UTC)
-Received: from BL0PR03CU003.outbound.protection.outlook.com
- (mail-eastusazon11012063.outbound.protection.outlook.com [52.101.53.63])
- by gabe.freedesktop.org (Postfix) with ESMTPS id ED14610E07D
- for <amd-gfx@lists.freedesktop.org>; Wed, 30 Dec 2026 09:52:46 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=FfEAwke8mIsz0YKwe7BdVAtgsesjrn+uG8EIqYDnm2ymn5KsDzsWNM/M48lnJQO25katflTdTJrtvtdlmP5MwCWEvOyCg9ZgT95PfK6udOyN23ZA8Ucek0y7fJqjlBLSRu+kVm1i5dw/xErGw1zsJmLf1cpbddlNkLAXn7wFNUjQag2dbQssljCdad2IsD0VU/a2EAhmDlUyBBQGYJ9FZs1ME/7yTHCbGaUAhbdlh8dIISrE9GZKYyT0WftGiNI2NX+aJDtyy0SfkqywaHK6v7Ksdr9uCpPVxkNukUf39h/iOQMahefOEpp6S6K2nP67tFMD/VZd/Maqp/d86QZ94A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=s8iY4Z09/aW9J+1yo3GFZhONR6LAcGug0HkCfkWlQac=;
- b=TpsNR0QMgg90bXkvUnrOtwltoLwAJ2b2CnqGQJCGFRSpjPrjgc+PI3krtINntiX+Igc9DZ5QyJ77eT8HfNXn5q9MiuG3mMlvIhx0btWmjUDJXLuuaWZOtG+32/lrqw++aHbPhlkN/6MF1zLLbUUzqlyPZ9DHi/G9DIG23u0eAt282v5+QkDEoqjRn7LO8KeHnUUhaqIFRB6HMg7ZMKn21hnAayYl1XEw/gpq7r+1SOh17v2Vefyb1i2ySzKVGrsZa4fgoLmV7LZdqARuepHtFq2mW4UFflYTlJ5Z7c9Aw7xJVQqOS2GoMPF1e6MurOu8p0Kn9CY0atZRPrJQdAwBvA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
- dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
- header.from=amd.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=s8iY4Z09/aW9J+1yo3GFZhONR6LAcGug0HkCfkWlQac=;
- b=0ppRH41WyJLMjFdRaAvvdPNBx5ymN+e152x+LpaFtUWIV+W/G4GkZNvzgTBXKbSMOHZuuSVDqwg8UfUbhAirioH/dRpkBRmfUgM7rJ3OIai141ef0DuhxMw6co8lHtO/SkEM94O+0EokPmkPENk4wAtuyVSOmE4cn6s7AKT8sIo=
-Received: from BN9P222CA0012.NAMP222.PROD.OUTLOOK.COM (2603:10b6:408:10c::17)
- by IA1PR12MB9739.namprd12.prod.outlook.com (2603:10b6:208:465::9)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.8; Wed, 30 Dec
- 2026 09:52:42 +0000
-Received: from BN3PEPF00022BDB.namprd03.prod.outlook.com
- (2603:10b6:408:10c:cafe::2e) by BN9P222CA0012.outlook.office365.com
- (2603:10b6:408:10c::17) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.779.8 via Frontend Transport; Wed, 30
- Dec 2026 09:52:42 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com;
- dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
-Received: from satlexmb10.amd.com (165.204.84.17) by
- BN3PEPF00022BDB.mail.protection.outlook.com (10.167.248.106) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.779.8 via Frontend Transport; Wed, 30 Dec 2026 09:52:42 +0000
-Received: from amberlin-dev.amd.com (10.180.168.240) by satlexmb10.amd.com
- (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 30 Dec
- 2026 03:52:41 -0600
-From: Amber Lin <amber.lin@amd.com>
-To: <amd-gfx@lists.freedesktop.org>
-CC: <Gang.Ba@amd.com>, <jay.cornwall@amd.com>, <alexander.deucher@amd.com>,
- Lin <yahuil@amd.com>, Amber Lin <amber.lin@amd.com>
-Subject: [PATCH v2 2/2] drm/amdkfd: Fix dqm deadlock in
+	by gabe.freedesktop.org (Postfix) with ESMTP id EB67110E08A;
+	Wed, 30 Dec 2026 10:02:43 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id EBA1510E08A
+ for <amd-gfx@lists.freedesktop.org>; Wed, 30 Dec 2026 10:02:36 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 9FEB441791;
+ Wed, 30 Dec 2026 10:02:36 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 701B51F000D9;
+ Wed, 30 Dec 2026 10:02:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1798624956;
+ bh=8kleX/kiolPBXG8HJWO5FbFZGb3yXYrGq3AKri5+Wj8=;
+ h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+ b=XzAZptuYyHlP9rgAHNrRv449dG9gWf0rfGlICPt7W5Z9C1gc3tBS1FTXB1N7vg2Vr
+ qPR2ZvCLdu8N3bnCgIH2cNp3X2hu9iG6bGFK1DuZ5nblZSEVd6gnV+FixHD0ujwnJD
+ o6dbYCM0/3bfuSdB6BhHniLAkXzsX9c0uwbOd52g0V/BL9KudDWMHFW7x12LiPVO8X
+ 5+RfHfUIYiLgnkceVu3UbO/R4dFKBQVswMjlkSVv0U1G3X+GVJbcKHqPIrFdPrG2Xe
+ 8ZCFkT5x3Jb5UPHhwStZ4WRH4grQVsw3zIWEVI4xAGhgdVztr6Kyp/Y8v8lvxZasoM
+ YvU6KEJXezkVg==
+Message-ID: <sashiko-outbox-292660@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/2] drm/amdkfd: Fix dqm deadlock in
  clean_process_queues_cpsch
-Date: Wed, 30 Dec 2026 04:51:31 -0500
-Message-ID: <20261230095131.3790766-2-amber.lin@amd.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261230095131.3790766-1-amber.lin@amd.com>
+To: "Amber Lin" <amber.lin@amd.com>, amd-gfx@lists.freedesktop.org
+In-Reply-To: <20261230095131.3790766-2-amber.lin@amd.com>
 References: <20261230095131.3790766-1-amber.lin@amd.com>
+ <20261230095131.3790766-2-amber.lin@amd.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb10.amd.com
- (10.181.42.219)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN3PEPF00022BDB:EE_|IA1PR12MB9739:EE_
-X-MS-Office365-Filtering-Correlation-Id: 99f36538-e4df-4d51-ac16-08df665aa597
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|82310400026|261223233116899003|36860700016|1800799024|23010399003|11063799006|56012099006|6133799003|3023799007|18002099003|22082099003|261022075727099003|261026121527099003|261021121427099003|261021123027099003|261102123227099003|261009223027099003|10067099003;
-X-Microsoft-Antispam-Message-Info: IGtWMazR/crC9rFLaXOCjGjn1EMr/sj0KAggQmv6LRYlsV9rCWEXSexKAIZPhK2I8GO7cahCq3Ug886K0Me+AzK+FAqhPVi7CJT/Ybg9k3fqai5XwO7xrOpWhD+ehjO2yL0Q+gSWc8gCNC9MhkKveOwHQwqKcGX3r4cRB63/9dYTGz3oktOoGDVpsPr2RlOXp8Tm14viZ+hbNDw7RGoycaSVbGP0MZtSrPhX9sRefdEiDgbhMo2HInnUIRsglSCRedvn6lVakmKUciH/culKpWfFrhUxOHE+CAxI1jwb6SBoAwDGyHt3oc6sAmP6HODW6UUwP/ggnT9jFjCqlQsszTbpe0y6btrAL9Unmk8GvrNlNR5ULP2zhnDE89b7iZA8sxu9iTIRz8V36IpTNqaCMQ67glWsv5T2Mk0RZtk0Yw/mL0ui9r+axeT8S0ejwObHkFizMI1axZZO0GEYKJ/Xqf0SKa3Je/Th99PA0AXED2kolObNob/6LdsAOaVyiv6F2bvNTPKlQ+oZ++Ez7VA75MZ6ekWMM2zn6ez4s1CfdnrCJ9RAt7G/+3QrmqCj0ldDPSYDbi9BZDgDR4rF7oJy8zzbagFrzr5lCRJuzfDVxbK36OxMlrrj83nZC6M8FsIvtMmBPpZ2Wr5TQ85Rr4BfU17sTbDcUAnCWPQuullqElZLzz2Qc8OjL6zKLOuJs/eoEIk3ENniKvmRqKX37IScrA==
-X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:satlexmb10.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(376014)(82310400026)(261223233116899003)(36860700016)(1800799024)(23010399003)(11063799006)(56012099006)(6133799003)(3023799007)(18002099003)(22082099003)(261022075727099003)(261026121527099003)(261021121427099003)(261021123027099003)(261102123227099003)(261009223027099003)(10067099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: 050dy6JWwEZuIqv3CQh/iutxoU9QKaWU0n1tSK6uS8ao9vSdHiqqYNvEHR1gmLCGnZEtu7DPphFo6IDP2a0BzDxD7F1tRHU5Cga5ym+MautJSBGgWzUnVeX/PbLj6C/YtAK2phB0Wh735MgLDbHAFOyRC0qPKyPQXsSxpgQyCKOExpd8vCXJCr1Fny+wd5x1ffMIcDdkFrFnCTs1h9DBVdYo7pEV9v8TlD9rJDwZrTByNze1hLYTfTUpOZK5POoTdqWxxRKAJNoMdtLUqa85L7NVDNUnuIdsXnIkzDVQONGLxIJwCfBzLFizJJDbJ2QXvvApnYHWWyc6IDqmKn3JvmGNp+9vde79HbvwNLefPGCoKvvxeVNZR19lPeqnkbKcXchso13DYx2W/hv5B12zOsKAo0nxdqJxQOYbQj1yNz/rYYF8hCILWEDI94WJYKj2
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Dec 2026 09:52:42.0712 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 99f36538-e4df-4d51-ac16-08df665aa597
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
- Helo=[satlexmb10.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: BN3PEPF00022BDB.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB9739
+Date: Wed, 30 Dec 2026 10:02:36 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -104,111 +49,202 @@ List-Post: <mailto:amd-gfx@lists.freedesktop.org>
 List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
+Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Lin <yahuil@amd.com>
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [High] drm/amdgpu: ring->kfd.is_fault_clean never cleared after fault
+  clean
+- [High] drm/amdgpu: asymmetric is_fault_clean guard corrupts
+  userq_sch_req_count
+- [High] drm/amdgpu: remaining AB-BA deadlocks and lock inversion in
+  enforce_isolation
+- [High] drm/amdgpu: unsynchronized race on ring->kfd.is_fault_clean on
+  shared ring
+- [Medium] drm/amdgpu: 250 ms per-XCC msleep in wait_for_kfd() under
+  dqm_lock
+--
 
-clean_process_queues_cpsch() holds the KFD dqm lock while calling
-hqd_gfx_clean_fault(). On GFX9 hqd_gfx_clean_fault() runs the cleaner
-shader through amdgpu_job_submit_direct() on the GFX ring. With enforce
-isolation enabled, this GFX process needs to stop KFD process via
-kgd2kfd_stop_sched() -> halt_cpsch(), which takes the same KFD dqm lock.
-The KFD IH interrupt_wq worker then blocks forever on its own lock shown
-in following stack dump:
+commit 209211d19fa11332eddb26487a05df70d48f4e3d
+Author: Lin <yahuil@amd.com>
 
-  mutex_lock
-  halt_cpsch                    <- need to take dqm lock
-  kgd2kfd_stop_sched
-  amdgpu_amdkfd_stop_sched
-  amdgpu_gfx_kfd_sch_ctrl
-  amdgpu_gfx_enforce_isolation_ring_begin_use
-  amdgpu_ring_alloc
-  amdgpu_ib_schedule
-  amdgpu_job_submit_direct
-  gfx_v9_4_2_run_shader
-  gfx_v9_fault_cleaner
-  kgd_gfx_v9_clean_fault
-  clean_process_queues_cpsch     <- already holds dqm lock
-  event_interrupt_wq_v9
+drm/amdkfd: Fix dqm deadlock in clean_process_queues_cpsch
 
-Add a check in amdgpu_gfx_enforce_isolation_ring_begin_use(). If this
-gfx job is the fault clean from KFD, don't proceed
-amdgpu_gfx_kfd_sch_ctrl -> amdgpu_amdkfd_stop_sched -> ... -> halt_cpsch
+This commit adds a ring->kfd.is_fault_clean flag set in
+gfx_v9_clean_shaders() so amdgpu_gfx_enforce_isolation_ring_begin_use()
+skips calling amdgpu_gfx_kfd_sch_ctrl(adev, idx, false) during KFD
+fault cleaning.
 
-Fixes: a6332b847187 ("drm/amdkfd: Fix TCP XNACK scoreboard reset race")
-Signed-off-by: Amber Lin <amber.lin@amd.com>
----
- drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c  | 11 ++++++++++-
- drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h |  8 ++++++++
- drivers/gpu/drm/amd/amdgpu/gfx_v9_4_2.c  |  1 +
- 3 files changed, 19 insertions(+), 1 deletion(-)
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c b/drivers/gpu/drm/am=
+d/amdgpu/amdgpu_gfx.c
+> index 225815e980985..1eeb924a865c6 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c
+> @@ -2960,7 +2960,16 @@ void amdgpu_gfx_enforce_isolation_ring_begin_use(s=
+truct amdgpu_ring *ring)
+>  	}
+>  	mutex_unlock(&adev->enforce_isolation_mutex);
+> =20
+> -	if (sched_work)
+> +	/*
+> +	 * When kfd.is_fault_clean is true, KFD is using compute ring to clean
+> +	 * faults. If we call amdgpu_gfx_kfd_sch_ctrl with false at this
+> +	 * condition, it can trigger a deadlock when amdgpu_gfx_kfd_sch_ctrl()
+> +	 * performs halt_cpsch() where KFD tries to take dqm lock while it
+> +	 * is held by the fault cleaner.
+> +	 * Call amdgpu_gfx_kfd_sch_ctrl with false only when kfd.is_fault_clean
+> +	 * is not true.
+> +	 */
+> +	if (sched_work && !ring->kfd.is_fault_clean)
+>  		amdgpu_gfx_kfd_sch_ctrl(adev, idx, false);
+>  }
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c
-index 225815e98098..1eeb924a865c 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c
-@@ -2960,7 +2960,16 @@ void amdgpu_gfx_enforce_isolation_ring_begin_use(struct amdgpu_ring *ring)
- 	}
- 	mutex_unlock(&adev->enforce_isolation_mutex);
- 
--	if (sched_work)
-+	/*
-+	 * When kfd.is_fault_clean is true, KFD is using compute ring to clean
-+	 * faults. If we call amdgpu_gfx_kfd_sch_ctrl with false at this
-+	 * condition, it can trigger a deadlock when amdgpu_gfx_kfd_sch_ctrl()
-+	 * performs halt_cpsch() where KFD tries to take dqm lock while it
-+	 * is held by the fault cleaner.
-+	 * Call amdgpu_gfx_kfd_sch_ctrl with false only when kfd.is_fault_clean
-+	 * is not true.
-+	 */
-+	if (sched_work && !ring->kfd.is_fault_clean)
- 		amdgpu_gfx_kfd_sch_ctrl(adev, idx, false);
- }
- 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h
-index e29eb3f65d4c..2a7dfa9cd825 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h
-@@ -297,6 +297,13 @@ struct amdgpu_ring_funcs {
- 	void (*emit_cleaner_shader)(struct amdgpu_ring *ring);
- };
- 
-+/*
-+ * kfd_info - Holds information when KFD uses gfx ring to submit commands
-+ */
-+struct kfd_info {
-+	bool is_fault_clean;
-+};
-+
- /**
-  * amdgpu_ring - Holds ring information
-  */
-@@ -305,6 +312,7 @@ struct amdgpu_ring {
- 	const struct amdgpu_ring_funcs	*funcs;
- 	struct amdgpu_fence_driver	fence_drv;
- 	struct drm_gpu_scheduler	sched;
-+	struct kfd_info		kfd;
- 
- 	struct amdgpu_bo	*ring_obj;
- 	uint32_t		*ring;
-diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v9_4_2.c b/drivers/gpu/drm/amd/amdgpu/gfx_v9_4_2.c
-index d3bcd3a3e94c..e55b0d436778 100644
---- a/drivers/gpu/drm/amd/amdgpu/gfx_v9_4_2.c
-+++ b/drivers/gpu/drm/amd/amdgpu/gfx_v9_4_2.c
-@@ -766,6 +766,7 @@ static int gfx_v9_clean_shaders(struct amdgpu_device *adev, uint32_t xcc_mask)
- 			return r;
- 		}
- 		memset(wb_ib.ptr, 0, (1 + wb_size) * sizeof(uint32_t));
-+		ring->kfd.is_fault_clean = true;
- 
- 		r = gfx_v9_4_2_run_shader(adev,
- 				ring,
--- 
-2.43.0
+[Severity: High]
+Does skipping amdgpu_gfx_kfd_sch_ctrl(adev, idx, false) here unbalance
+adev->gfx.userq_sch_req_count[idx]?
 
+amdgpu_ring_commit() and amdgpu_ring_undo() still call
+amdgpu_gfx_enforce_isolation_ring_end_use(), which invokes
+amdgpu_gfx_kfd_sch_ctrl(adev, idx, true) without checking
+ring->kfd.is_fault_clean.
+
+When userq_sch_req_count[idx] is zero, that hits WARN_ON_ONCE and emits
+an unratelimited dev_err() on every commit; when another ring on the same
+partition is active, it steals that ring's reference and can resume KFD
+while KGD work is still in flight.
+
+[Severity: High]
+Can placing the ring->kfd.is_fault_clean check only at the end of
+amdgpu_gfx_enforce_isolation_ring_begin_use() still leave ABBA deadlocks
+and a lockdep inversion on the fault-clean path?
+
+clean_process_queues_cpsch() holds dqm_lock(dqm) and
+down_read(&adev->reset_domain->sem) across hqd_gfx_clean_fault().  Before
+reaching the new check, begin_use() calls
+amdgpu_gfx_enforce_isolation_wait_for_kfd() and then locks
+adev->enforce_isolation_mutex itself, while end_use() locks both
+adev->enforce_isolation_mutex and adev->gfx.userq_sch_mutex.
+
+CPU0                              CPU1
+----                              ----
+lock(&dqm->lock_hidden)
+                                  lock(&adev->enforce_isolation_mutex)
+lock(&adev->enforce_isolation_mutex)
+                                  lock(&dqm->lock_hidden)
+
+ *** DEADLOCK ***
+
+CPU0: clean_process_queues_cpsch() -> ... ->
+      amdgpu_gfx_enforce_isolation_ring_begin_use()
+CPU1: amdgpu_gfx_enforce_isolation_handler() ->
+      amdgpu_amdkfd_start_sched() -> unhalt_cpsch()
+
+The same inversion exists between dqm->lock_hidden and
+adev->gfx.userq_sch_mutex: end_use() takes userq_sch_mutex under
+dqm_lock(dqm), while a normal submission in amdgpu_gfx_kfd_sch_ctrl()
+holds userq_sch_mutex across cancel_delayed_work_sync() and
+amdgpu_amdkfd_stop_sched() -> halt_cpsch() -> dqm_lock(dqm).
+
+Acquiring userq_sch_mutex in end_use() while holding
+down_read(&reset_domain->sem) also inverts the userq_sch_mutex ->
+reset_domain->sem order established in amdgpu_lockdep_init().
+
+[Severity: Medium]
+Will KFD fault cleaning still stall in
+amdgpu_gfx_enforce_isolation_wait_for_kfd() for 250 ms per XCC?
+
+Because the ring->kfd.is_fault_clean check runs after wait_for_kfd(),
+gfx_v9_clean_shaders() calls wait_for_kfd() on every XCC in xcc_mask
+while holding dqm_lock(dqm) and down_read(&adev->reset_domain->sem).
+kfd_compute_active() stays true after unmap_queues_cpsch(), and
+wait_for_kfd() does not refresh enforce_isolation_jiffies[idx] before
+msleep(GFX_SLICE_PERIOD_MS), so an 8-XCC SPX partition can sleep for up
+to 2 seconds on the KFD interrupt_wq worker even though KFD queues are
+already unmapped.
+
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h b/drivers/gpu/drm/a=
+md/amdgpu/amdgpu_ring.h
+> index 6224a9f94826a..58f8fd7b139d6 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h
+> @@ -297,6 +297,13 @@ struct amdgpu_ring_funcs {
+>  	void (*emit_cleaner_shader)(struct amdgpu_ring *ring);
+>  };
+> =20
+> +/*
+> + * kfd_info - Holds information when KFD uses gfx ring to submit commands
+> + */
+> +struct kfd_info {
+> +	bool is_fault_clean;
+> +};
+> +
+>  /**
+>   * amdgpu_ring - Holds ring information
+>   */
+> @@ -305,6 +312,7 @@ struct amdgpu_ring {
+>  	const struct amdgpu_ring_funcs	*funcs;
+>  	struct amdgpu_fence_driver	fence_drv;
+>  	struct drm_gpu_scheduler	sched;
+> +	struct kfd_info		kfd;
+
+[Severity: High]
+Is storing per-submission state on the shared struct amdgpu_ring safe
+against concurrent drm_gpu_scheduler submissions?
+
+gfx_v9_clean_shaders() submits to compute_ring[xcc_id * num_compute_rings],
+which is a scheduler-managed ring used by normal DRM compute jobs.  The
+KFD interrupt_wq worker writes ring->kfd.is_fault_clean without any ring
+lock while work_run_job reads it concurrently:
+
+CPU0 (interrupt_wq)               CPU1 (drm_gpu_scheduler)
+gfx_v9_clean_shaders()
+  ring->kfd.is_fault_clean =3D true
+                                  amdgpu_job_run() -> ...
+                                    ..._ring_begin_use()
+                                      reads is_fault_clean =3D=3D true
+                                      <-- skips KFD halt
+  ring->kfd.is_fault_clean =3D false
+                                    ..._ring_end_use()
+                                      reads is_fault_clean =3D=3D false
+                                      <-- unbalances refcount
+
+Even if is_fault_clean were cleared after fault cleaning and checked in
+end_use(), a concurrent DRM compute job can observe it as true and bypass
+enforce_isolation, or see it change between begin_use() and end_use() and
+corrupt userq_sch_req_count[idx].  Passing this state per submission
+instead of on struct amdgpu_ring would avoid the race.
+
+> diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v9_4_2.c b/drivers/gpu/drm/am=
+d/amdgpu/gfx_v9_4_2.c
+> index d3bcd3a3e94c9..e55b0d4367785 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/gfx_v9_4_2.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/gfx_v9_4_2.c
+> @@ -766,6 +766,7 @@ static int gfx_v9_clean_shaders(struct amdgpu_device =
+*adev, uint32_t xcc_mask)
+>  			return r;
+>  		}
+>  		memset(wb_ib.ptr, 0, (1 + wb_size) * sizeof(uint32_t));
+> +		ring->kfd.is_fault_clean =3D true;
+> =20
+>  		r =3D gfx_v9_4_2_run_shader(adev,
+>  				ring,
+
+[Severity: High]
+Does anything ever clear ring->kfd.is_fault_clean back to false?
+
+Neither gfx_v9_clean_shaders() nor anywhere else in the driver resets it.
+After a single KFD GPU VM fault on an XCC, every subsequent normal
+compute submission on that primary compute ring sees is_fault_clean as
+true, permanently skipping KFD scheduler halting under enforce_isolation
+and hitting the begin_use/end_use refcount imbalance on every commit.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230095131.3790=
+766-1-amber.lin@amd.com?part=3D2
