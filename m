@@ -2,45 +2,45 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BADA606A31F
-	for <amd-gfx@archiver.kernel.org>; Wed, 30 Dec 2026 18:13:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68314606A31F
+	for <amd-gfx@archiver.kernel.org>; Wed, 30 Dec 2026 18:14:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FJMgoiPo
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LAG+9Qyu
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 2431C10E2E3;
-	Wed, 30 Dec 2026 18:13:32 +0000 (UTC)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 3241210E1DC;
- Wed, 30 Dec 2026 18:13:25 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id F33EE10E4BA;
+	Wed, 30 Dec 2026 18:13:55 +0000 (UTC)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id F248910E580;
+ Wed, 30 Dec 2026 18:13:49 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 3EFA361133;
- Wed, 30 Dec 2026 18:13:24 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CCA0A1F000C2;
- Wed, 30 Dec 2026 18:13:23 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id AB73840509;
+ Wed, 30 Dec 2026 18:13:49 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 701C01F000CE;
+ Wed, 30 Dec 2026 18:13:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798654404;
- bh=Q64HGWoGxuTyqsxH2kgrmJFTiPoUWgv4jQ+uAwR9wAI=;
+ s=k20260515; t=1798654429;
+ bh=HkkGP2jgXkk1CvrNTXDwetLo8iodP9frtXET3egQURI=;
  h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
- b=FJMgoiPo3Yh5qi+lUj2xRB4Yuk0J2SGqHYLlfNePYoavt7KEuQyv+jNni0H9s0b4l
- r7vCEYJk4j2tKFgZhGXmc12UVgvposhtqNkPbnM4P56P3EJ9fM+XTwlaYtG131WkzO
- ywvLrMjndGaEuogp/C2GsjLngih9/KH/DGPe7TLhgpmpIPmtE9j7CjIg5QqpbjmWga
- 04CrEqyuKpb6dG5P/CDhxGQVPvG7mIn6x3vFMw8T1VMFdVSm73tkC4VRkHNUrgs58s
- khvV0sKF+rPvFVyiNZf4FzWo2uXaOmjJa68RUsxu8oY9HqOJqxltnF6Xomvz/bgeuL
- pAibpqb92fGUg==
-Message-ID: <sashiko-outbox-293175@kernel.org>
+ b=LAG+9Qyu91FvscBJBOXESNgF+EfmJqfMSrZNQrGh4HLZ60fvQThCMcG7yJeFKa+rG
+ f3x67RMDgwLy5qxFPkSV//3FAupmvIykuq8xEYfjgjixHZrDzqaaWKBsxdQw69e+8M
+ MKr2tDSUNtuMfPsNmsvCTG04HhvawL5pfIfGEMhddNe9/omv2769m/k6oLDUMmc2gd
+ kEs1ZV7v3mvhz54+/ywsl0XLXvRV2cKRyszr5Y3CAOz2Ma7Ab4XW4nxAK4wo9LGELg
+ aHYfEKuwS/ESZ8irh1NNm/d0xFprLIAvHvBfZAJu5UsykQ5yGs3smnnTgiFYIeCxnI
+ y8ynMFvIoEyGA==
+Message-ID: <sashiko-outbox-293178@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/3] drm/amdgpu: compare the userptr pages with the
- BO locked
+Subject: Re: [PATCH v3 3/3] drm/amdgpu: invalidate stale userptr mappings
+ when a CS fails
 To: "Gyula Sebok" <gyula.sbk@gmail.com>
 Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261230175738.261074-3-gyula.sbk@gmail.com>
+In-Reply-To: <20261230175738.261074-4-gyula.sbk@gmail.com>
 References: <20261230175738.261074-1-gyula.sbk@gmail.com>
- <20261230175738.261074-3-gyula.sbk@gmail.com>
+ <20261230175738.261074-4-gyula.sbk@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 18:13:23 +0000
+Date: Wed, 30 Dec 2026 18:13:49 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -54,104 +54,106 @@ Reply-To: sashiko-reviews@lists.linux.dev
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
 X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] drm/amdgpu: extra notifier_lock acquisition in
-  amdgpu_cs_parser_bos()
-- [Medium] drm/amdgpu: O(num_pages) userptr scan moved inside drm_exec
-  lock section
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] drm/amdgpu: redundant notifier_lock and scan on
+  amdgpu_cs_submit() -EAGAIN
 --
 
-commit 89b393e1e44d1f0b214aeb1b4f2e276effde014e
+commit 06e3d85e5f1fd335b469491ae6799c970ea64d33
 Author: Gyula Sebok <gyula.sbk@gmail.com>
 
-drm/amdgpu: compare the userptr pages with the BO locked
+drm/amdgpu: invalidate stale userptr mappings when a CS fails
 
-This commit moves the userptr page comparison in amdgpu_cs_parser_bos()
-after the BOs are locked via drm_exec and validates the collected HMM
-ranges before updating ttm->pages, removing the user_invalidated field
-from struct amdgpu_bo_list_entry.
+This commit adds amdgpu_cs_invalidate_userptrs() to mark invalidated userptr
+BOs for VM update when a command submission fails after
+amdgpu_cs_vm_handling(), amdgpu_cs_sync_rings(), or amdgpu_cs_submit().
 
 > diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c b/drivers/gpu/drm/amd=
 /amdgpu/amdgpu_cs.c
-> index 97914919b2948..71cd630998a43 100644
+> index 71cd630998a43..e8752eeb44d26 100644
 > --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c
 > +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c
-
-[ ... ]
-
-> @@ -968,17 +958,42 @@ static int amdgpu_cs_parser_bos(struct amdgpu_cs_pa=
-rser *p,
->  		}
->  	}
+> @@ -1466,6 +1466,23 @@ static void amdgpu_cs_parser_fini(struct amdgpu_cs=
+_parser *parser)
+>  	amdgpu_bo_unref(&parser->uf_bo);
+>  }
 > =20
-> +	/* Another submission could have updated ttm->pages before we locked the
-> +	 * BO. Check all the ranges before changing anything, otherwise we could
-> +	 * replace the new pages with stale ones.
-> +	 */
-> +	if (p->num_ranges) {
-> +		r =3D 0;
-> +		mutex_lock(&p->adev->notifier_lock);
-> +		for (i =3D 0; i < p->num_ranges; ++i)
-> +			r |=3D !amdgpu_hmm_range_valid(p->ranges[i]);
-> +		mutex_unlock(&p->adev->notifier_lock);
-> +		if (r)
-> +			return -EAGAIN;
-> +	}
-
-[Severity: Medium]
-Does taking the device-wide adev->notifier_lock here add avoidable
-contention on every userptr CS ioctl?
-
-Every submission already acquires adev->notifier_lock in
-amdgpu_cs_submit(), and amdgpu_hmm_invalidate_gfx() holds it across
-dma_resv_wait_timeout().  Taking it while holding the VM PD and BO
-dma_resv locks stalls submissions behind unrelated invalidation waits.
-
-The loop also scans all ranges without breaking early on the first invalid
-one.  Since the authoritative locked check still happens in
-amdgpu_cs_submit(), could this use the lockless mmu_interval_check_retry()
-with an early break instead?
-
+> +/* Mark userptr BOs invalidated during the CS again, their PTEs can be s=
+tale */
+> +static void amdgpu_cs_invalidate_userptrs(struct amdgpu_cs_parser *p)
+> +{
+> +	struct amdgpu_bo_list_entry *e;
+> +	unsigned int i =3D 0;
 > +
->  	j =3D 0;
->  	amdgpu_bo_list_for_each_userptr_entry(e, list) {
->  		struct amdgpu_hmm_range *range =3D p->ranges[j++];
-> +		bool userpage_invalidated =3D false;
-> +		struct amdgpu_bo *bo =3D e->bo;
->  		struct mm_struct *usermm;
+> +	if (!p->num_ranges)
+> +		return;
+> +
+> +	mutex_lock(&p->adev->notifier_lock);
+> +	amdgpu_bo_list_for_each_userptr_entry(e, p->bo_list) {
+> +		if (!amdgpu_hmm_range_valid(p->ranges[i++]))
+> +			amdgpu_vm_bo_invalidate(e->bo, false);
+> +	}
+> +	mutex_unlock(&p->adev->notifier_lock);
+> +}
+> +
+>  int amdgpu_cs_ioctl(struct drm_device *dev, void *data, struct drm_file =
+*filp)
+>  {
+>  	struct amdgpu_device *adev =3D drm_to_adev(dev);
+> @@ -1513,21 +1530,23 @@ int amdgpu_cs_ioctl(struct drm_device *dev, void =
+*data, struct drm_file *filp)
 > =20
->  		usermm =3D amdgpu_ttm_tt_get_usermm(e->bo->tbo.ttm);
->  		if (usermm && usermm !=3D current->mm)
->  			return -EPERM;
+>  	r =3D amdgpu_cs_vm_handling(&parser);
+>  	if (r)
+> -		goto error_fini;
+> +		goto error_invalidate;
 > =20
-> +		/* ttm->pages is only stable while the BO is locked */
-> +		for (i =3D 0; i < bo->tbo.ttm->num_pages; i++) {
-> +			if (bo->tbo.ttm->pages[i] !=3D
-> +			    hmm_pfn_to_page(range->hmm_range.hmm_pfns[i])) {
-> +				userpage_invalidated =3D true;
-> +				break;
-> +			}
-> +		}
+>  	r =3D amdgpu_cs_sync_rings(&parser);
+>  	if (r)
+> -		goto error_fini;
+> +		goto error_invalidate;
+> =20
+>  	trace_amdgpu_cs_ibs(&parser);
+> =20
+>  	r =3D amdgpu_cs_submit(&parser, data);
+>  	if (r)
+> -		goto error_fini;
+> +		goto error_invalidate;
+> =20
+>  	amdgpu_cs_parser_fini(&parser);
+>  	return 0;
+> =20
+> +error_invalidate:
+> +	amdgpu_cs_invalidate_userptrs(&parser);
+>  error_fini:
+>  	amdgpu_cs_parser_fini(&parser);
+>  	return r;
 
 [Severity: Medium]
-Can moving this O(num_pages) scan inside the drm_exec critical section
-regress multi-threaded submission scaling on large userptr BOs?
+When amdgpu_cs_submit() returns -EAGAIN, does routing through
+error_invalidate re-acquire adev->notifier_lock and re-scan the userptr
+ranges unnecessarily?
 
-In steady state when no pages have changed, this loop walks every page
-without breaking while holding the VM root PD and BO dma_resv locks,
-turning the locked section from O(num_bos) into O(total_userptr_pages).
-Concurrent submissions to the same VM then serialize on the root PD lock.
+amdgpu_cs_submit() already holds the device-wide adev->notifier_lock and
+checks amdgpu_hmm_range_valid() across p->ranges before unlocking.  Jumping
+to error_invalidate drops and re-acquires that lock and scans the userptr
+entries a second time while p->exec still holds the VM and BO locks.
 
-Recording the last installed notifier_seq on the userptr BO under the BO
-lock when amdgpu_ttm_tt_set_user_pages() updates ttm->pages would allow
-skipping this scan in O(1) when no invalidation has occurred.
+Because amdgpu_hmm_invalidate_gfx() holds adev->notifier_lock across
+dma_resv_wait_timeout(), releasing and re-acquiring it can stall the
+retrying CS thread behind an unrelated MMU invalidation with those
+reservation locks still held.
+
+Invalidating stale userptr BOs inline inside amdgpu_cs_submit() before
+unlocking adev->notifier_lock would avoid the extra lock acquisition,
+duplicate scan, and lock-drop stall window.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230175738.2610=
-74-1-gyula.sbk@gmail.com?part=3D2
+74-1-gyula.sbk@gmail.com?part=3D3
