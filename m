@@ -2,76 +2,79 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18A30606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DAC1606A683
 	for <amd-gfx@archiver.kernel.org>; Sat,  2 Jan 2027 10:51:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=BtuXYoa8;
-	dkim=fail reason="signature verification failed" header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=ajhi0vnT
+	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=BQZjVIqD
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 3050610EC46;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 657C610EC4C;
 	Sat,  2 Jan 2027 10:51:38 +0000 (UTC)
-X-Greylist: delayed 528 seconds by postgrey-1.36 at gabe;
- Fri, 01 Jan 2027 19:19:24 UTC
-Received: from mo4-p00-ob.smtp.rzone.de (mo4-p00-ob.smtp.rzone.de
- [85.215.255.22])
- by gabe.freedesktop.org (Postfix) with ESMTPS id DAD7310E478
- for <amd-gfx@lists.freedesktop.org>; Fri,  1 Jan 2027 19:19:24 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; t=1798830438; cv=none;
- d=strato.com; s=strato-dkim-0002;
- b=EJ6+F4mVDoynkjmsF/ZR628+5JX2pMCLMoRJxCDk9BapcdDNAKRY/XtT89mC+dRI3R
- fFK5ccn885r7PQECc/REYk1/5iXN685yKe+B3BEB6QdN4mkFC5JHNgnngNrtD7jUhjK3
- MvZ0H7vhDvsqdhgekx4Wy0VEV5cA0e0/JzK6LG8vlLj4pyaOKIEn7y8UoVUToOnznf8y
- B5Eptk/Evug42M3wm0inBGN8x42k7SZ2YjTNR6ZMGl5EuGfwkFCJF2WrVUvzUpP+R+YQ
- iQGIjC07Ro5Rg8EfyAHj8vcwETwEks/Dxq8igcLNYy7U6wY9jpwn9NNzk5F+sGSgfzl1
- a4Dw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1798830438;
- s=strato-dkim-0002; d=strato.com;
- h=Message-ID:Date:Subject:Cc:To:From:Cc:Date:From:Subject:Sender;
- bh=p+Qoz9S+qSdY+x3x5xdkHCCBsDT7TZSWFLe0y9knjAE=;
- b=ATPWmSuV2zagb5FMddPp/47YeN7lNbbDn5QQlkCexqk70Jnzbck18Y1WpwWxZoiOSQ
- GIxPGNNzXWvOfeABqk3LQxx6gtu+/JMvyzL0Bj2xfBZhonOznULye+uLZRndcUPP1abH
- 8ML7BHQIp/LecO7/ufX5XXEtpiPPueqd0TH8DSOEu2s5qLhEVl6qhBwAy/3637QZtJAm
- eNANmGFGS7vFU5YH532B7EOfVag05aQA5pPRZMoNnJz4IsQN+/aLcVpuFqnIyCvIHvpn
- 5loR8kiMyz4Hw0b/4sApIzoxtOOD/dTYcbgllW5VWeRr3qUSSFAXMd7kk7W009k/I5mC
- OZuA==
-ARC-Authentication-Results: i=1; strato.com;
-    arc=none;
-    dkim=none
-X-RZG-CLASS-ID: mo00
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1798830438;
- s=strato-dkim-0002; d=hartkopp.net;
- h=Message-ID:Date:Subject:Cc:To:From:Cc:Date:From:Subject:Sender;
- bh=p+Qoz9S+qSdY+x3x5xdkHCCBsDT7TZSWFLe0y9knjAE=;
- b=BtuXYoa8b946tsA/TQqr4P+Zv51apR5DXHzma9LPuKraSeIIKQ58Vxxf1+lnSrNCHh
- rEd/QOVblaz27HlHmkneqO3q9oW9I+I4oNhJuiPfgoZJYU3+9yqvnZKV72of5lvKmnQe
- Ka0T51DH8YkdykgMDwuXh+M7aJO/7pztmJUoVYR7B1bet0xH0/dZirCnvq7Dn5QP1SMr
- +bfaGONskDDaK25gIoguZOm9MDirmXymvb7srl2JEvVxxK+V/ECauTx1xChENU5Ge0WQ
- UCfobbk6zAb3vwOEpEJebPFL8Loc8FR4frpdeuRh9jrdcQNqMZp+k2YBMSSthX/97Kcq
- HGfw==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1798830438;
- s=strato-dkim-0003; d=hartkopp.net;
- h=Message-ID:Date:Subject:Cc:To:From:Cc:Date:From:Subject:Sender;
- bh=p+Qoz9S+qSdY+x3x5xdkHCCBsDT7TZSWFLe0y9knjAE=;
- b=ajhi0vnTljR0DfwhFSdxDvm1z/zBi3EuQ8Rkko0FC+P3I/vyFSawYxeVbeEhuAVrrR
- JIHYRIsBnur+ROmyNaBQ==
-X-RZG-AUTH: ":P2MHfkW8eP4Mre39l357AZT/I7AY/7nT2yrDxb8mjH4JKvMdQv2tTUsMrZpkO3Mw3lZ/t54cFxeEQ7s8bDup0Q=="
-Received: from vivo.lan by smtp.strato.de (RZmta 55.6.9 AUTH)
- with ESMTPSA id K2124d301J7IchL
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
- (Client did not present a certificate);
- Fri, 1 Jan 2027 20:07:18 +0100 (CET)
-From: Oliver Hartkopp <socketcan@hartkopp.net>
-To: amd-gfx@lists.freedesktop.org
-Cc: ray.wu@amd.com, alexander.deucher@amd.com, regressions@lists.linux.dev,
- linux-kernel@vger.kernel.org, Oliver Hartkopp <socketcan@hartkopp.net>
-Subject: [PATCH] Revert "drm/amd/display: Enable Replay timing sync by default"
-Date: Fri,  1 Jan 2027 20:07:07 +0100
-Message-ID: <20270101190707.4299-1-socketcan@hartkopp.net>
-X-Mailer: git-send-email 2.53.0
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com
+ [209.85.128.44])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id AA78C10E292
+ for <amd-gfx@lists.freedesktop.org>; Wed, 30 Dec 2026 12:50:04 +0000 (UTC)
+Received: by mail-wm1-f44.google.com with SMTP id
+ 5b1f17b1804b1-4bdd1aca7c7so44629285e9.2
+ for <amd-gfx@lists.freedesktop.org>; Wed, 30 Dec 2026 04:50:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=pereq.eu; s=google; t=1798635003; x=1799239803; darn=lists.freedesktop.org; 
+ h=content-disposition:content-type:mime-version:message-id:subject:cc
+ :to:from:date:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=9mjnrJ001s73a9T5J+IhBm3GNKNe6/94gwLGj9EcvAo=;
+ b=BQZjVIqDo7WwbjBSIk/wBUzCsD1AXAmdO7M1gJCDGZwRkrt+tAFGDcxVD08i8kv9hj
+ EdcByfjr7e/VUUGX8mJBEmMFAqKf8pGjyZKTepMVPfS3cHsQ7JBz2OCZmelkahhR5uuD
+ kP8rEStz3IpujoqzVe8TATNY5+Ih5T+lJxwleuzplHSa634bFQnK/xuwzFSgrVjCT7HG
+ 0z3zwyINGJNjXJuDzporNnGdHRvvY/2n26aWUlZqURGxJm02gGxyjCH9WxzqEabJdT21
+ Ko6Sbldmxj6AIRGj+b7WML4xW6MGLVixxhupja2XlWBSk4aN3oEV9I5b1x/W71nWoCQa
+ Bxng==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798635003; x=1799239803;
+ h=content-disposition:content-type:mime-version:message-id:subject:cc
+ :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=9mjnrJ001s73a9T5J+IhBm3GNKNe6/94gwLGj9EcvAo=;
+ b=1tdcKL71bYyQKer5J79WXJFTrSvyo98XfaZ4bR+OhtKJf9beRhTXwM+FJXaHHq/N6i
+ k/7t9Md1hybg56d2h8hkgg/cZE+Upcvefd4ox85J6KTUtxyVgXHKLOY65qKoiKcvOffn
+ Qcpe0qRevpaNYsdAOARgKXL9RRwPNQMCpmKZux+YZRb4eWEpyQlp9vZCyeV++oYjh9YK
+ lcQpCFprlmKeJSeM1QVmZQiaylUh7x3Ih4Y6w2ZADZSc8gOjwHYdis3EThj1eaCKWEup
+ r1stC/uo0A0wrpH3d0QgdOOxdGPpFNkQuQx0vXOHAGxzyHcoUto1lQgcd0A4pwrZAgO5
+ 5FuA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFwTY84qoSBImMLpCkRLzcYLsEeQTgVYQRiWyaegGwrfQuKFLpzBDpdt5mukJcRJxQasjoMm+eD@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uHbaB8Bey5ZX6tEEKW9HAdNdJLCpepzBEzV0MYAEqwIWH21xkX8
+ 07v06zykEvVuXP5lCTAgBmdq9CyaYRADWAy0iruDvBiQn4Up+2tAkgR3sDb1OdqSiV4=
+X-Gm-Gg: AZFdTZdnP71UMH89jug7/DfoWe/MBneXst+A5EAgVXgp4CCgKShHLYxSrgpk/yREWJi
+ rAzvpofzNyRMdWwjglIluBkYgbYu1joFwWClvT9o7cFK9ndMYITb+Wq6a0X7TOZsXR8IdC0zd8f
+ BuW4Y0oRNtxv/dcMkpaQkWQuAHs7LzNksppaNq6+WdH2CT1G6pqG49JFhINcIwQQK0XGBvo0Fqr
+ Kjzq/MA/tkYd5QN80BlpRRghoB3g5IctVB/0oOGitEqIfCZJz1/cZ+DRsGUxQmAVVfJWOChjjWD
+ GlJWw93cIf4ezfbxmtTaGoCHkthtutU3Whxu4Swv29YNMGX4VEXx5dfyq3EbcRRsU5df5LhnIWg
+ 3M7tjMuv2HkNtTG6frLI1gOGsYImFz2r9IJ7RHZsiEL0ZEWGpoFv1ob3R5dNDHlBgDiMZ9KS6pZ
+ qcgSHleKx3lN9aY8CAn4nrq/XjEn5vy1sboq56GaQ9AQpk5OrnbLdxvFzp0S/ecSp5N8OXXWvbS
+ PTaCBmE3gVpbn6KJxfEncAANghtsnPUJ00OONesUsV4j8Nb3kssF67tp+sfynMocK72x/ntFPMO
+ tt6r7ew8IDXPfNIycvpBHH6dP5/Y+Q1Xso7yDGsV
+X-Received: by 2002:a05:600c:4e45:b0:4bd:c09f:8d76 with SMTP id
+ 5b1f17b1804b1-4bdcf8d6febmr426633315e9.24.1798635003008; 
+ Wed, 30 Dec 2026 04:50:03 -0800 (PST)
+Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bdb4d445bdsm874988945e9.4.2026.12.30.04.50.01
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 30 Dec 2026 04:50:02 -0800 (PST)
+Date: Wed, 30 Dec 2026 15:49:59 +0300
+From: Dan Carpenter <dan@pereq.eu>
+To: Frank Min <Frank.Min@amd.com>
+Cc: Alex Deucher <alexander.deucher@amd.com>,
+ Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Jesse Zhang <Jesse.Zhang@amd.com>, Sunil Khatri <sunil.khatri@amd.com>,
+ Timur =?iso-8859-1?Q?Krist=F3f?= <timur.kristof@gmail.com>,
+ amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org
+Subject: [PATCH] drm/amdgpu: fix indenting in gfx_v13_0_kiq_init_register()
+Message-ID: <azT99-2El1Tb_KQw@stanley.mountain>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain; charset="us-ascii"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 X-Mailman-Approved-At: Sat, 02 Jan 2027 10:51:37 +0000
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
@@ -83,60 +86,37 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-16.7 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This reverts commit b0b4928e1b282017be0bb7049768d078d01e7816.
+The "if (amdgpu_emu_mode == 1)" statement is part of the loop, but it
+is indented one tab too little, so it looks like it comes after the
+loop.  Indent it one more tab.
 
-Since this commit, an ASUS Vivobook 18 (Ryzen 7 260 / Radeon 780M)
-freezes shortly after the XFCE4 desktop starts and has to be powered
-off:
-
-  Workqueue: amdgpu_dm_irq dm_irq_work_func [amdgpu]
-  RIP: 0010:dmub_replay_enable+0xea/0x100 [amdgpu]
-   edp_set_replay_allow_active+0x169/0x1a0 [amdgpu]
-   dp_handle_hpd_rx_irq+0x4e7/0x720 [amdgpu]
-   handle_hpd_rx_irq+0xed/0x3b0 [amdgpu]
-
-Disabling PSR and Replay with amdgpu.dcdebugmask=0x410 avoids the
-freeze. v7.4 and f2ff61f518c3, the mainline parent of the drm merge
-361e242db296, are stable without it. Reverting this commit makes the
-machine stable again without the parameter.
-
-Fixes: b0b4928e1b28 ("drm/amd/display: Enable Replay timing sync by default")
-Signed-off-by: Oliver Hartkopp <socketcan@hartkopp.net>
+Signed-off-by: Dan Carpenter <dan@pereq.eu>
 ---
-Panel: AUO B180UAN01.2 (model 0xa3b2), 48-144 Hz
-DMUB firmware: 0x08006500
-Tested with the revert on AC power only.
+ drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Possibly related, same laptop model and DMUB firmware but a BOE panel:
-https://gitlab.freedesktop.org/drm/amd/-/issues/6175
-
- drivers/gpu/drm/amd/display/modules/power/power_replay.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/gpu/drm/amd/display/modules/power/power_replay.c b/drivers/gpu/drm/amd/display/modules/power/power_replay.c
-index 6b1955ff2109..8e2fab1db13c 100644
---- a/drivers/gpu/drm/amd/display/modules/power/power_replay.c
-+++ b/drivers/gpu/drm/amd/display/modules/power/power_replay.c
-@@ -160,11 +160,11 @@ static bool mod_power_update_replay_active_status(unsigned int active_replay_eve
- 
- 	*coasting_vtotal = link->replay_settings.coasting_vtotal_table[PR_COASTING_TYPE_NOM];
- 	ASSERT(link->replay_settings.frame_skip_number_table[PR_COASTING_TYPE_NOM] <= 0xFFFF);
- 	*frame_skip_number = (uint16_t)link->replay_settings.frame_skip_number_table[PR_COASTING_TYPE_NOM];
- 
--	link->replay_settings.config.replay_timing_sync_supported = true;
-+	link->replay_settings.config.replay_timing_sync_supported = false;
- 
- 	*is_full_screen_video = false;
- 
- 	*is_ultra_sleep_mode = false;
- 
+diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c b/drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c
+index 5eacf1416e833..888734c044099 100644
+--- a/drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c
++++ b/drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c
+@@ -3250,8 +3250,8 @@ static int gfx_v13_0_kiq_init_register(struct amdgpu_ring *ring)
+ 			if (!(RREG32_SOC15(GC, 0, regCP_HQD_ACTIVE) & 1))
+ 				break;
+ 			udelay(1);
+-		if (amdgpu_emu_mode == 1)
+-			msleep(1);
++			if (amdgpu_emu_mode == 1)
++				msleep(1);
+ 		}
+ 		WREG32_SOC15(GC, 0, regCP_HQD_DEQUEUE_REQUEST,
+ 		       mqd->cp_hqd_dequeue_request);
 -- 
-2.53.0
+2.55.0
 
