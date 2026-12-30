@@ -2,88 +2,96 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2971606A31F
-	for <amd-gfx@archiver.kernel.org>; Wed, 30 Dec 2026 07:59:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EF13606A335
+	for <amd-gfx@archiver.kernel.org>; Wed, 30 Dec 2026 09:52:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N8EI/y61
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=UlNiamW3
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 850BB10E290;
-	Wed, 30 Dec 2026 07:59:38 +0000 (UTC)
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com
- [209.85.128.52])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 708B510E2AA
- for <amd-gfx@lists.freedesktop.org>; Wed, 30 Dec 2026 07:59:32 +0000 (UTC)
-Received: by mail-wm1-f52.google.com with SMTP id
- 5b1f17b1804b1-4bdc46187d0so46753685e9.3
- for <amd-gfx@lists.freedesktop.org>; Tue, 29 Dec 2026 23:59:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798617571; x=1799222371; darn=lists.freedesktop.org;
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=cKRaRH2E0BcRxYmVtuUtoduS+hqgc2+spHWQM9GhVj8=;
- b=N8EI/y61awY7RahS3V8gjGIdOAfpmMZg/JBM66ntPP0AmzJB+uvOAuiXEYUF/4NDR0
- wQ43vga4cdt4Svwbm7tzZjTAhjgG5SlZfSrSp8wukQ1YOrDCfqhG7aB45HkRpbiHXxDY
- U4MDUTw4ry5b9AT1xcWIJThe1e65qDifm8JbrhoxkMbnx32I1y5qdlv2yg9qtwO2+MI/
- t40+1/ntcXgNtPuUr43cnFIpXrp80pKZhe4utBcf3c7q4JlT1qUNiBMPbyJ8TyUyE1Wk
- aOKISe8iIq6PQDo8dP41lKw/Suh0fMrFgN2+sSV3PqC6+aOa8czPbdaD5jUqkjRT1H0A
- Fiww==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798617571; x=1799222371;
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=cKRaRH2E0BcRxYmVtuUtoduS+hqgc2+spHWQM9GhVj8=;
- b=nNkPsTZiQNoOx7w+u+UZKvx++gL8p6rCWhji4RSN3ljjpa4bvW37BnOgecss81fXCl
- ykIbOrrzpnLd7DVHIidDbCSAdh+n/u99HL7DUDUU9/bSVyrcspZX5/EDsD5TxuWia4uO
- RSuLcGxjuxymegh/3P/XftmXLdI05l1pRsQNb0wWYGCv3f6xrUL2aMSV6oGlAmKmR9kq
- aQL1nDM5o0ozZCtgqJvnILostkz0CZZVIPMq6SJ+N+d6krzEsQ8fXgF05rSosc9apiTb
- 4ZvwYK2krQ2UJ4olvBRPhqXSU64rTJie9u3Fsr/DcfYPqjnxbTrP73X3KWRKD/E098Zi
- nAvA==
-X-Forwarded-Encrypted: i=1;
- AL+hErH9egGAAXFNym8yFx2TtkkvZNOicqO9kZaISo0unVP7BPv92VVeeUyQGgHq5UKviPeDq4iCxBV3@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHl2mIPiYXE59QFpTpPL+6aAImOwfxBir/umYaR3AmFVETqpNYz
- Wj5xJKELS70CMVWjaOhJIevNvoC6GrlogTnlTY1gDBR+wVTyUrZEdtkX
-X-Gm-Gg: AZFdTZe/J9mANqhkZMtleaovevYzIKWdOy8QSoR2vFBAznHcynFFXBs94cIKFxpVJHb
- ehr6Gp0TkMJbLCVZFeN4VAomsAi95Mv4VCrG0hrMCm0WHoSffBRqx5kgE66WwxAw26Hnjp7QotH
- laxuEr+STjN9OE4T6RWEVl35idhSzE1lmX/1RubdVkFJXt1S80dmHzu4wsSFA6hYKkQLakd7zln
- N6gfvn/7pe0b94bsV9TuXiWlBiUed0eqPJHMVZonhDghxDwx7fFNS1yhMrBuj07apl/bqNR+/+n
- zM/JT65+XhcmOH2CDHMEC7LEA7tqaWMVXzIGlGpsQOPe8oxAz7MLrlL7EZrDKm+cslnE1pfoZJ8
- gGqcb9Svssf4fjCYG0rAWezzCqPXDyXQeL//YGay1V5RgLY4RX2Dn7r5G4D8/4RKRodeWHkyWgb
- j5CKjzi9jwnkUzDOJvrGbsAvqRpTvYsK8vct0f/u98ttZFxQSzHEgSYgDcf1+0PACyUydSC6rYw
- pLx+3v9B0fIUtEkhOGVZMVlPc9mEvMeoVVbGKpaJI5u9mL6HMyrvBhaIHpju9j5yTBMYhcFAcB3
- 7JWBvVRBj9FvB3PYwpd44c1va5CJuZ2/aEc+ygyZl1E9tL4BBL++GUMGSTNeZ1g7me+YauOro2J
- X1ClGYg==
-X-Received: by 2002:a05:600d:81af:b0:4bc:1a45:73ed with SMTP id
- 5b1f17b1804b1-4bdcf8c0e83mr371185165e9.35.1798617570560; 
- Tue, 29 Dec 2026 23:59:30 -0800 (PST)
-Received: from [192.168.2.123] (95C81FD4.dsl.pool.telekom.hu. [149.200.31.212])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bda363559csm538874445e9.0.2026.12.29.23.59.29
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Tue, 29 Dec 2026 23:59:29 -0800 (PST)
-Message-ID: <5a82204f-4eca-4fa8-b07e-843f271291ca@gmail.com>
-Date: Wed, 30 Dec 2026 08:59:27 +0100
+	by gabe.freedesktop.org (Postfix) with ESMTP id CA01B10E032;
+	Wed, 30 Dec 2026 09:52:12 +0000 (UTC)
+Received: from MW6PR02CU001.outbound.protection.outlook.com
+ (mail-westus2azon11012054.outbound.protection.outlook.com [52.101.48.54])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id 7A08010E032
+ for <amd-gfx@lists.freedesktop.org>; Wed, 30 Dec 2026 09:52:06 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=X/yNq4BdXQY94d0i+56L3QvcdH63TE5LcqmkR6Qp5fRX/kU02MhD99qbTnQ0570UJNayl2/tPgEDU8zuYTNL596BMPe0D8FAOB3sry2UyUpT//TugOgalLbaTB7fOta4I5DZvRTBy2EDGiUIAyVyMPP388PejXq9Hfm0gU+3vXyCYlzbVujOlzPY0kngNAHTkfpLQaIa6q5zHkDXfOtDEraDZKD6Kz68fCWya+4GIOHUyhaFW/MRtQIs2TJF4YodlVYluwua16bSE23pn1P34t3pwV+9wGBQ7vFY1oPkeX7aw5u3MD4QCuaQ1MjdyfxpxJOfOx9AFop6iqUPptZk/Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ZPR65Z9HJrKJ7OKycNBnEgoKUkftgI0R5MCfafn0VJk=;
+ b=rd5nxr3fun+iUrNzMaNhCGhlnz3l43GFFA8TKtTkIGFnGOthykqKcXpZbY1OVfZIxTs3rpkm8rBA8QRCxSeViIAorOBfYm/a3e6D/fEjqeWfF2WyqBi9IIgX9oXsjPVdCPdpWN+iz8Kizt60jDme74s0OhJgoeeR7/BMwXeZaBEhF2dTRHXSSqhd7r3PXHRSgQpPvQDGiqAYo4tlBrfObKRiv9llO3yEkMzqPrPNDmW8YV9zM9AEdafWqKv+wbe+uG3hZtZWgaSn8pGvdfz1LGmPaGYw4AS5MhHs7P8LBRTYKpbNzTTge0wPNfTOhfi1R/6PfmXz7GBwswSdtuonBQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ZPR65Z9HJrKJ7OKycNBnEgoKUkftgI0R5MCfafn0VJk=;
+ b=UlNiamW3LlQ/rCAs+qI2bvsfS3uFRnXEm1h8A9I8luosvqqcN6xnQ7YYUNETO2cWDe9cEUSCYqIBUzW2Rp2fLmHwR/oKCEGDtU3BdjZ+jA3eYyyk1zWCPbCyABtt7lZA6MW6AZJD/O7rMT7GEFaYZOJYq+kkjdMUvxhCT4AADHM=
+Received: from BN9PR03CA0390.namprd03.prod.outlook.com (2603:10b6:408:f7::35)
+ by DS7PR12MB9550.namprd12.prod.outlook.com (2603:10b6:8:24e::16) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.13; Wed, 30 Dec
+ 2026 09:52:01 +0000
+Received: from BN3PEPF00022BDA.namprd03.prod.outlook.com
+ (2603:10b6:408:f7:cafe::71) by BN9PR03CA0390.outlook.office365.com
+ (2603:10b6:408:f7::35) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.779.8 via Frontend Transport; Wed, 30
+ Dec 2026 09:52:01 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com;
+ dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
+Received: from satlexmb10.amd.com (165.204.84.17) by
+ BN3PEPF00022BDA.mail.protection.outlook.com (10.167.248.105) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.779.8 via Frontend Transport; Wed, 30 Dec 2026 09:52:00 +0000
+Received: from amberlin-dev.amd.com (10.180.168.240) by satlexmb10.amd.com
+ (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 30 Dec
+ 2026 03:52:00 -0600
+From: Amber Lin <amber.lin@amd.com>
+To: <amd-gfx@lists.freedesktop.org>
+CC: <Gang.Ba@amd.com>, <jay.cornwall@amd.com>, <alexander.deucher@amd.com>,
+ Amber Lin <amber.lin@amd.com>
+Subject: [PATCH v2 1/2] drm/amdkfd: Fix hqd_gfx_clean_fault in multi-xcp mode
+Date: Wed, 30 Dec 2026 04:51:30 -0500
+Message-ID: <20261230095131.3790766-1-amber.lin@amd.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/amd/display: Disable unsupported signal scrambling on
- old DCE versions (v3)
-To: Mario Limonciello <mario.limonciello@amd.com>,
- =?UTF-8?Q?Timur_Krist=C3=B3f?= <timur.kristof@gmail.com>,
- amd-gfx@lists.freedesktop.org
-Cc: Alex Deucher <alexander.deucher@amd.com>,
- Harry Wentland <harry.wentland@amd.com>, Dan Wheeler
- <daniel.wheeler@amd.com>, Alex Hung <alex.hung@amd.com>
-References: <20261216122332.860712-1-zboszor@gmail.com>
- <8260f76355d28066157a89f8ab4a1709837545fc.camel@gmail.com>
- <b389fa67-4c77-4262-8f28-b63e0b6a7db0@amd.com>
-Content-Language: en-US
-From: =?UTF-8?B?QsO2c3rDtnJtw6lueWkgWm9sdMOhbg==?= <zboszor@gmail.com>
-In-Reply-To: <b389fa67-4c77-4262-8f28-b63e0b6a7db0@amd.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb10.amd.com
+ (10.181.42.219)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BN3PEPF00022BDA:EE_|DS7PR12MB9550:EE_
+X-MS-Office365-Filtering-Correlation-Id: 68d35ab2-aa3c-4190-bbbd-08df665a8d19
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|36860700016|1800799024|23010399003|261223233116899003|376014|82310400026|18002099003|10067099003|261026140227099003|261026121527099003|261022105027099003|261021123027099003|261028144727099003|261021121427099003|261102123227099003|261009223027099003|56012099006|11063799006;
+X-Microsoft-Antispam-Message-Info: E9rlEEefJ6EdS286RL1SJz1ndnu6hDSvxyJF5aEq5BGZEn+Ir/EDnB0y+4anCjfCu7Jpne5Rbe0k7T+aWGqGM2RQ9QzVthYI063UEI7Ax9qP5C43+mQJ5nRI0Uk/OGsyBTPi2L1q20E4vQmC5ScNWVvu2XAjqazx2PBrYXnP9xqYcKCu4Wty/K5Fvm4lu/GbZLPycDnLXEZNbUFcrCjbFzt4m0TZnTCB+eRzml2uTVGYOkxWzlsKTAGtUTVvPvTjbUm0kTxlXC4fute5/AG8MalGWl079s2QsexrIKaXpSN91u6QsS2xk3WEgZhLZkaVmJadYCpCXuUEoFlL749EYUCHDBwiKl/sn1B+d5rRGJF4tNRuecWiIiSByivyLshSBjIj6pXpYBJuwlxDaoF/93gKzsVyZqwKpi8gpf1XrRSpT6vaRi5IiY6sqkeqWDpE1UcurOmWz7d1VpiOnINd+q0WTmKAuYEDdG4yDK3ptGJF3jalMYVk+bb8rx0GeHCHc/Sw4p4x0NmLGcaui3TjpJibRMqZvPnmAJqpFQxsPmUk3EIOz+JEYKpMluqgH+lwXa/SzB15vagB5tBz9JNT01jP09j3oRvaN6a8lOHHY6K8lmj7lcNfv1RW85uBDfsUFkRV+jbci/7SnexUGzx+V+do0RhWe5aNg5ds5bB9BKBaPfauqucTteac72NN/pNwg8mR6H7DDhngwPYvam5+8Q==
+X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:satlexmb10.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
+ SFS:(13230040)(36860700016)(1800799024)(23010399003)(261223233116899003)(376014)(82310400026)(18002099003)(10067099003)(261026140227099003)(261026121527099003)(261022105027099003)(261021123027099003)(261028144727099003)(261021121427099003)(261102123227099003)(261009223027099003)(56012099006)(11063799006);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: /l552qf9VmlWgZ7TeQNB7ZUq0F/MhwkFHl3xkjKMYszOIyXAbLWU0/2POnldRYj1mCy/YOU5jYbBnAvSLnE1DD8Ge5zQHwWkppaaf7Ngf51dHK0sASrFX/Hr4zEBiwURK0tyW7toYgIMPbo9sMBTClYO5qEWMbYN2lx3fFgsY3cySYCxXptmk26nKxpJjXAcdqXDphI3Nf+ys/6l84IHXcz9dVZUeoZgNYgtKtkZDB1u2kF38Q1V/F16w9Hs3730A1kb0hun88VqKRKFMxKqDwP8Ie21lHN22E34fNjci9VwuMQMBlijvR9mbSSitfzS5UkwICQXh1rqL2taPyQrqnyJujd1lmSlSQN8dMRoUbkz+AoPF4xyrUJWK7aVOJ6LYsBdxXjXlGyWLWR8JLs4xjtuDn/gUdXxzB0o5g8ULwSm9z7AWKLy+o3+mGlQTnze
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Dec 2026 09:52:00.9819 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 68d35ab2-aa3c-4190-bbbd-08df665a8d19
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
+ Helo=[satlexmb10.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: BN3PEPF00022BDA.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR12MB9550
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -94,105 +102,135 @@ List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
 List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
  <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
 Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
-X-Spam-Status: No, score=-14.4 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-2026. 12. 30. 2:07 keltezéssel, Mario Limonciello írta:
->
->
-> On 12/29/26 19:03, Timur Kristóf wrote:
->> Adding some people from AMD's display team on CC.
->>
->> Could you guys please pick up the patch below?
->>
->> This is an important fix for DCE6, DCE8 and DCE10 that makes those GPUs
->> work with some TVs. Would be nice if it could be backported to stable
->> kernels as well.
->>
->> Thanks & best regards,
->> Timur
->
-> I'll get it picked up, thanks.
+The GFX9 fault cleaner shader is run for every XCC of the device, no
+matter which KFD node (partition) took the fault. On multi-XCC ASICs
+with multiple compute partitions, the fault cleaner shader should only
+run on XCCs owned by the KFD node who took the fault.
 
-Thank you very much!
+Pass the node's xcc_mask through hqd_gfx_clean_fault() and clean only
+those XCCs.
 
->
->>
->> On Wed, 2026-12-16 at 13:23 +0100, Zoltán Böszörményi wrote:
->>> When connected to a TV with this capability:
->>>
->>>    Vendor-Specific Data Block (HDMI Forum), OUI C4-5D-D8:
->>>      ...
->>>      Supports scrambling for <= 340 Mcsc
->>>      ...
->>>
->>> DC only took the TV's capabilities for programming
->>> LTE_340MCSC_SCRAMBLE = 1.
->>>
->>> However, with an AMD Kabini based miniPC from ~2013 (Zotac ZBOX
->>> NANO AQ01), such TV cannot show a stable picture, even when
->>> using a low-ish resolution.
->>>
->>> In my case, a 2026 model Samsung UE43M74H pulled the HPD signal
->>> low after ~7.5 seconds, then pulled it up after ~1.3 seconds,
->>> resulting in the AMDGPU driver to tear down and re-program the
->>> HDMI signal, which in turn resulted in constant loss of signal,
->>> with the TV finally announcing "no signal".
->>>
->>> On the other hand, with kernel 7.3.x and using amdgpu.dc=0,
->>> the picture was stable at the TV's highest resolution, in this
->>> case, 4096x2160.
->>>
->>> The same TV in another mode (depending on its "Input Signal Plus"
->>> setting being on or off) does not announce the vendor-specific
->>> data block, and the highest resolution in this case is 3840x2160.
->>> Both DC and and amdgpu.dc=0 generated stable picture when this
->>> "Input Signal Plus" setting was off.
->>>
->>> As pointed out by Timur Kristóf, a TODO comment in
->>> dce_stream_encoder.c
->>> says that LTE_340MCSC_SCRAMBLE is a new feature for DCE 11+ but
->>> it was programmed unconditionally for every DCE generation.
->>> On the other hand, dc=0 never programmed it.
->>>
->>> Change LTE_340MCSC_SCRAMBLE programming to do it only for
->>> DCE 11.0 or newer.
->>>
->>> v1: Narrowed down testing on DCE 8.3.
->>> v2: Cover DCE 6/8/10.
->>> v3: Use the Fixes: commit suggested by sashiko
->>>
->>> Signed-off-by: Zoltán Böszörményi <zboszor@gmail.com>
->>> Assisted-by: LLM
->>> Fixes: 4a36fcbaec4e ("drm/amd/display: correct stream
->>> LTE_340MCSC_SCRAMBLE value")
->>> Link: https://gitlab.freedesktop.org/drm/amd/-/work_items/6018
->>> ---
->>>   drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c | 3 ++-
->>>   1 file changed, 2 insertions(+), 1 deletion(-)
->>>
->>> diff --git
->>> a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
->>> b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
->>> index 362a3c6ce7e3..2d4c2c0c98ba 100644
->>> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
->>> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
->>> @@ -1617,7 +1617,8 @@ create_stream_for_sink(struct drm_connector
->>> *connector,
->>>       stream->dm_stream_context = aconnector;
->>>         stream->timing.flags.LTE_340MCSC_SCRAMBLE =
->>> -        connector-
->>>> display_info.hdmi.scdc.scrambling.low_rates;
->>> +        connector-
->>>> display_info.hdmi.scdc.scrambling.low_rates &&
->>> +        sink->ctx->dce_version >= DCE_VERSION_11_0;
->>>         list_for_each_entry(connector_mode, &connector->modes, head)
->>> {
->>>           /* Search for preferred mode */
->
+Fixes: eb5fa6f22cdb ("drm/amdgpu: Run shader cleaner on all XCCs on faults")
+
+Signed-off-by: Amber Lin <amber.lin@amd.com>
+---
+ drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gfx_v9.c     | 4 ++--
+ drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gfx_v9.h     | 2 +-
+ drivers/gpu/drm/amd/amdgpu/gfx_v9_4_2.c               | 9 +++++----
+ drivers/gpu/drm/amd/amdgpu/gfx_v9_4_2.h               | 2 +-
+ drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c | 3 ++-
+ drivers/gpu/drm/amd/include/kgd_kfd_interface.h       | 2 +-
+ 6 files changed, 12 insertions(+), 10 deletions(-)
+
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gfx_v9.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gfx_v9.c
+index 0bc8d31081e6..4736cc99824e 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gfx_v9.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gfx_v9.c
+@@ -1232,9 +1232,9 @@ uint32_t kgd_gfx_v9_hqd_sdma_get_doorbell(struct amdgpu_device *adev,
+ 	return 0;
+ }
+ 
+-void kgd_gfx_v9_clean_fault(struct amdgpu_device *adev)
++void kgd_gfx_v9_clean_fault(struct amdgpu_device *adev, uint32_t xcc_mask)
+ {
+-	gfx_v9_fault_cleaner(adev);
++	gfx_v9_fault_cleaner(adev, xcc_mask);
+ }
+ 
+ const struct kfd2kgd_calls gfx_v9_kfd2kgd = {
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gfx_v9.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gfx_v9.h
+index dba7ace872de..b72d3f2582a3 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gfx_v9.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gfx_v9.h
+@@ -115,4 +115,4 @@ uint64_t kgd_gfx_v9_hqd_reset(struct amdgpu_device *adev,
+ 			      unsigned int utimeout);
+ uint32_t kgd_gfx_v9_hqd_sdma_get_doorbell(struct amdgpu_device *adev,
+ 					  int engine, int queue);
+-void kgd_gfx_v9_clean_fault(struct amdgpu_device *adev);
++void kgd_gfx_v9_clean_fault(struct amdgpu_device *adev, uint32_t xcc_mask);
+diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v9_4_2.c b/drivers/gpu/drm/amd/amdgpu/gfx_v9_4_2.c
+index ca80804b4054..d3bcd3a3e94c 100644
+--- a/drivers/gpu/drm/amd/amdgpu/gfx_v9_4_2.c
++++ b/drivers/gpu/drm/amd/amdgpu/gfx_v9_4_2.c
+@@ -716,7 +716,7 @@ static int gfx_v9_4_2_do_vgprs_init(struct amdgpu_device *adev)
+ 	return r;
+ }
+ 
+-static int gfx_v9_clean_shaders(struct amdgpu_device *adev)
++static int gfx_v9_clean_shaders(struct amdgpu_device *adev, uint32_t xcc_mask)
+ {
+ 	int r = 0;
+ 	/* CU_ID: 0~15, SIMD_ID: 0~3, WAVE_ID: 0 ~ 9 */
+@@ -749,7 +749,8 @@ static int gfx_v9_clean_shaders(struct amdgpu_device *adev)
+ 		break;
+ 	}
+ 
+-	for_each_inst(xcc_id, adev->gfx.xcc_mask) {
++	/* Only clean the XCCs of the faulting partition */
++	for_each_inst(xcc_id, xcc_mask) {
+ 		ring = &adev->gfx.compute_ring[xcc_id * adev->gfx.num_compute_rings];
+ 
+ 		/* bail if the compute ring is not ready */
+@@ -804,10 +805,10 @@ static int gfx_v9_clean_shaders(struct amdgpu_device *adev)
+ 	return r;
+ }
+ 
+-void gfx_v9_fault_cleaner(struct amdgpu_device *adev)
++void gfx_v9_fault_cleaner(struct amdgpu_device *adev, uint32_t xcc_mask)
+ {
+ 	/* to clean MI2XX and MI3XX */
+-	gfx_v9_clean_shaders(adev);
++	gfx_v9_clean_shaders(adev, xcc_mask);
+ }
+ 
+ int gfx_v9_4_2_do_edc_gpr_workarounds(struct amdgpu_device *adev)
+diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v9_4_2.h b/drivers/gpu/drm/amd/amdgpu/gfx_v9_4_2.h
+index c4d5055f01e5..31742fef5c1a 100644
+--- a/drivers/gpu/drm/amd/amdgpu/gfx_v9_4_2.h
++++ b/drivers/gpu/drm/amd/amdgpu/gfx_v9_4_2.h
+@@ -31,7 +31,7 @@ void gfx_v9_4_2_init_golden_registers(struct amdgpu_device *adev,
+ void gfx_v9_4_2_init_sq(struct amdgpu_device *adev);
+ void gfx_v9_4_2_set_power_brake_sequence(struct amdgpu_device *adev);
+ int gfx_v9_4_2_do_edc_gpr_workarounds(struct amdgpu_device *adev);
+-void gfx_v9_fault_cleaner(struct amdgpu_device *adev);
++void gfx_v9_fault_cleaner(struct amdgpu_device *adev, uint32_t xcc_mask);
+ 
+ extern struct amdgpu_gfx_ras gfx_v9_4_2_ras;
+ 
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c b/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c
+index b1c1a806deac..0c418b4bf28b 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c
+@@ -1693,7 +1693,8 @@ static int clean_process_queues_cpsch(struct device_queue_manager *dqm,
+ 			    false);
+ 
+ 	if (!retval) {
+-		dqm->dev->kfd2kgd->hqd_gfx_clean_fault(dqm->dev->adev);
++		/* Only the XCCs of this node, other partitions have their own DQM */
++		dqm->dev->kfd2kgd->hqd_gfx_clean_fault(dqm->dev->adev, dqm->dev->xcc_mask);
+ 		retval = map_queues_cpsch(dqm);
+ 	}
+ 	up_read(&dqm->dev->adev->reset_domain->sem);
+diff --git a/drivers/gpu/drm/amd/include/kgd_kfd_interface.h b/drivers/gpu/drm/amd/include/kgd_kfd_interface.h
+index d749669f8e6d..1f43bccbfeb2 100644
+--- a/drivers/gpu/drm/amd/include/kgd_kfd_interface.h
++++ b/drivers/gpu/drm/amd/include/kgd_kfd_interface.h
+@@ -343,7 +343,7 @@ struct kfd2kgd_calls {
+ 	int (*hqd_sdma_get_counter)(struct amdgpu_device *adev,
+ 				    void *mqd, uint32_t num_sdma_queues_per_eng,
+ 				    uint64_t *val);
+-	void (*hqd_gfx_clean_fault)(struct amdgpu_device *adev);
++	void (*hqd_gfx_clean_fault)(struct amdgpu_device *adev, uint32_t xcc_mask);
+ };
+ 
+ #endif	/* KGD_KFD_INTERFACE_H_INCLUDED */
+-- 
+2.43.0
 
