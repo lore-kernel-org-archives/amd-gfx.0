@@ -2,67 +2,67 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED9E6606A31F
-	for <amd-gfx@archiver.kernel.org>; Wed, 30 Dec 2026 17:58:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 796F8606A31F
+	for <amd-gfx@archiver.kernel.org>; Wed, 30 Dec 2026 17:58:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g6l6iD68
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eomaTJxv
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 566C410E7F5;
+	by gabe.freedesktop.org (Postfix) with ESMTP id 5B58110E7F9;
 	Wed, 30 Dec 2026 17:58:25 +0000 (UTC)
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com
- [209.85.128.49])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 944D410E7F3
- for <amd-gfx@lists.freedesktop.org>; Wed, 30 Dec 2026 17:58:18 +0000 (UTC)
-Received: by mail-wm1-f49.google.com with SMTP id
- 5b1f17b1804b1-4bdbf05de88so53980745e9.2
- for <amd-gfx@lists.freedesktop.org>; Wed, 30 Dec 2026 09:58:18 -0800 (PST)
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com
+ [209.85.221.53])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id C7A3210E7CE
+ for <amd-gfx@lists.freedesktop.org>; Wed, 30 Dec 2026 17:58:16 +0000 (UTC)
+Received: by mail-wr1-f53.google.com with SMTP id
+ ffacd0b85a97d-4efc9afdbe8so4447670f8f.1
+ for <amd-gfx@lists.freedesktop.org>; Wed, 30 Dec 2026 09:58:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798653497; x=1799258297; darn=lists.freedesktop.org;
+ d=gmail.com; s=20260707; t=1798653495; x=1799258295; darn=lists.freedesktop.org;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=p2+u8tlgcKVtOOOI3QfGNTSzezBCHWfKuhHFtZoZDQE=;
- b=g6l6iD68enJZRkrf9RRu3PL5rgoa4tVd/3G8f/QAy99ufido+EEDdsS0ep9bXcXD7o
- aqKaW3xMbpxp0616j53hezwQJrTEtlhT/ZXKuxbs9OUJixuBlSMZbj62pp3/OR8vMNgC
- QKbtgqaNZQxmJdZZBDC9vIp6YhH5IVaUT3mulOlQTyHSMpG91dTiOm3KmqYCvHLl8m/S
- TkMDIAfYUtxcZPNHWC3zVWCQamiG79zLkOL+AAjMRC0ZsWxW+mKW5jaLw/nPDi6DlMK7
- h/ORxnsWkchQ4v48k0ElbjP5B+IFMo6p1ypavBxLBCZjiLgiqfvhh52UEjwLJkiugWZL
- DTaQ==
+ bh=2zAVSVOlbR8wuUS8mA8/mYW1ts/1U9QMo1+71bDvoXw=;
+ b=eomaTJxveHcTXn0aNGdyHwnYPyJ19LJwGm80VDYglQnTR1ZCaf+n5q48N06OngX3B2
+ ueXOtajEMreOkZqxyMfusONqwM6xoEpjYRikOtF3UUPM7QtrrNA5Bs7KgTJMhsPHiKjx
+ CkzkNptbpgWZy0gu8sRl25G/CkmYPddVtoWEFkWUoPJ/iliJQt3nlGM8dO9rmLRDxYDo
+ Q3ynzsMuxDp2DijU8M95cICI3p3s7rLYPO49nEf+IBstaQQYfcIU5rUUu9l9vHV/m83U
+ UQ72Oi/ZL5WFwmRD+KKguhFx15yOevFFJavWHelKg4r+ehfU/QSwC0/6XK44wzasix3G
+ kn9w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798653497; x=1799258297;
+ d=1e100.net; s=20260707; t=1798653495; x=1799258295;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=p2+u8tlgcKVtOOOI3QfGNTSzezBCHWfKuhHFtZoZDQE=;
- b=yWBtOC7ss+OJ0kSzO2YY7GBvAC6SZYpJw1Bw1GSosd+L7pfe3rKHWnQeDUjcLEZAJm
- yru/KnuLN2lQwiXyDRi9l303i+kuTgOZBHt2URGd9aqdAR45LBRw0vr3A1Abuhlalrn3
- QhRA10p08QPzdGCQi9MfzhZEWXM+LwRFq3SksZwRgYYAEWmQe9NU6XZlRojuXbJcxvt/
- i3HOML7zK/ncQrkgj1OZRMKju0YBASzLPhyxbR1clO2Mm44Mp54bFwyNauFr9XmgPTBa
- Immkw5KSH4kYkawu6ySnfS5s3takStBii5qi9sVsiFPEA/NkGwY0SPEIYqUQYc4gG13m
- C5+Q==
+ bh=2zAVSVOlbR8wuUS8mA8/mYW1ts/1U9QMo1+71bDvoXw=;
+ b=WIVqFUBi5+e86c/v6nEjt/MFnpWdp4ct/fuJHACexENJkZ6/lNOiFXRNAmptDgayhM
+ NHCRCp4IHAHinhRGtIpGh1OZx/vu21YabC1vVxsyB7VDwQvsZLpWTPfbMFMzl3EI0cGY
+ 9TQVrvJOJt0e+0fSgve0Yu8MkH8ZsRjBhNm47K9BYgwJa3x0v5rg2JxVbzbPHKqAGl21
+ fJDHEDEGqWhyfE7Ly3tRlS7l2auuYIFRszrmt6IdJw+sv3EB3wdnoVClHzAXyEpDuMwo
+ /wiq0jEMOhZe4oRYbR0G73hdk2z5p0UqJUFKWRq7oQpA4vrcwgF63mQgJmY8ryLpabr1
+ 9BGQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErFs4xbbrm567IR8nGvmhDKaSpopdaI+GfMztn3A5O4aeAIqJc/jJwmu2OvWs/VaBDQFQ9Y1bqak@lists.freedesktop.org
-X-Gm-Message-State: AB4q+uHv//0LStkO3V8HD4Lm9tt4i8KzFAsQefmSnbhVHcgi12fNsCQX
- y3PTZv9uJP2lQ2H0kzxoG4NCz3U+0MK8cP9rjUWomhq6+zyrcQdHsTL0
-X-Gm-Gg: AZFdTZdJaPS0d1q9Khw/sp6aAlE+kGOPNvfh5nJPxS4oBD8P6bCnyopr3XWMjrOFHIJ
- Xyf0dLxIR89S7HDiHN9H/0IibmQXhp6TDMDe7rEs8E7QI2A+oq/WwKhkqehXPqdw/d4FJqQeEUs
- Uz1VtzlvC1/b0R71ErlLoY+RvNTdMXqH+ACWHo1VGU/KfqLWbPEzlBs5381d0Jn6PZ3zXwWDa6t
- jOGAVCEKjnnZbpR4L2SwumOH6GenF4Bq9vkC4VNTYGRNxhi33kHagouZakgYG5gtRtr0KAUv8S9
- n3/fjfhi84vq5ks/8YzBiBjHdTr+ZG5Rv1Dfqyf1eUhePHhcuzsQ8xc7mgCXHzM6/ESeaYRRT2K
- a3Y5mk2kJYlBrx0QXAvoLMmeRzQOV5tPogHXgWkQVQywhQtPNI+JkXwNopjt3FwDsCm1impCaPn
- W40ZclT+xKAvYcyoA4ZHOFexw8QpU1vaPiNkLetrlOMfr/W7u85gzPCmvneZWqPwPHq9m6x0a6E
- R8aT9mG4NLocDyrAaWuJ7R7upK05aZL/frFN9PEIjWViMBVIap7zPcC4ue8nlndzYptOBSN9hU2
- xrlPz3HB6Q6j9wCxvjAw3wFg+Uju4uzFAw2I6sdJTKmqO2pSa3CLt1JFp4C6eL/N+KxGWTtN4j0
- pjUqMldeDHr1tuta+5e4TXgi3S7fr/2O/8Q==
-X-Received: by 2002:a05:600c:4ecd:b0:4bd:bb06:c608 with SMTP id
- 5b1f17b1804b1-4bdcf8b8dfemr450313005e9.27.1798653496846; 
- Wed, 30 Dec 2026 09:58:16 -0800 (PST)
+ AL+hErGt3/OoE/L460BewbZ1hLgCK9ddyIw4/pNXUvAA461Ddkwd+0BHJBgQC1DhRtRa19IOhiZQiPfA@lists.freedesktop.org
+X-Gm-Message-State: AB4q+uHmcPzDhp9DFai5FOQ9lDXoXoq/bMfOAWpM8XLWvR1evjJYzHrE
+ Fj/5xycGLyXe+hKXiY5xu2xKMwL8Epbykgb8uzcn/IjAAgCZpFwXxw0diga/Hg1A
+X-Gm-Gg: AZFdTZc/JI7LH8OBoRbVpJzMA4ny3eBdpoaF/uGus0SomxHteTvNMJZCcqnKSuGePxA
+ cGxBOrya+tSjGQW0BdTvlE9+QxLvpfUBhZB09iEGelEGiKgTEyPdMS17ZcBls/uvuYcNG99El3W
+ brRVfm8xl43oA3APdW5l5dUnjCCbvhDnejzNAUlQQJ8jNhP990oUkY4deE7P2pl3S/6ahN8AiwK
+ 6De3W6kjOvT7iCUzZRUZ/ViTA4D7LO+MXnOJHDaUkP8LWcnFV82N92jgFT6e8U5lpHOstX2NERh
+ coXNKmUVmqwgIkKOt/gKWiq0HIurLZiDzZ5RlWXJR4D3vnp7bRvMBCc9lSgpCNs4NDgAPh7Ou0C
+ mmkkQWATUwgeX3r/xMrqbGWZJhB4I3pEZgUmTetVwewH18Pe34kOJalDy2Kq8MPJIR/9vk1P4+1
+ 9M1kAqb4VowSnipYYwCG2u2UueBuJUEvhS5hSZNLsCFeG7ZfNaDsDZbCFujZsFsAJU4SWJe4Fu8
+ KjxsjnSZRCSk20n64Hu8xGR+ne54pKM4Pr2Q7p4D7a7xt7PtZNhkhbnOCHx7iPC/OLez4o++h3N
+ bKAbY0Z3FCNSRGVJ6A8I5Mara21EDEBjZ3/FPbnq+POMew6rNiOuBYWQg3e/WoMAFcX0qiuVmtQ
+ rS4iExqf8SbgMjHq60YjlDmbJE1sU1dY2fA==
+X-Received: by 2002:a05:600c:4f49:b0:4bd:d20f:797c with SMTP id
+ 5b1f17b1804b1-4bdd20f7be9mr392720635e9.3.1798653495078; 
+ Wed, 30 Dec 2026 09:58:15 -0800 (PST)
 Received: from sebokgyul (20014C4E32CDF6001DBA4CC705D27875.dsl.pool.telekom.hu.
  [2001:4c4e:32cd:f600:1dba:4cc7:5d2:7875])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bf2a0125d5sm500428795e9.0.2026.12.30.09.58.16
+ 5b1f17b1804b1-4bf2a0125d5sm500428795e9.0.2026.12.30.09.58.14
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 30 Dec 2026 09:58:16 -0800 (PST)
+ Wed, 30 Dec 2026 09:58:14 -0800 (PST)
 From: Gyula Sebok <gyula.sbk@gmail.com>
 To: Alex Deucher <alexander.deucher@amd.com>,
  =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>
@@ -71,10 +71,10 @@ Cc: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
  Vitaly Prosyak <vitaly.prosyak@amd.com>, David Airlie <airlied@gmail.com>,
  Simona Vetter <simona@ffwll.ch>, amd-gfx@lists.freedesktop.org,
  dri-devel@lists.freedesktop.org, stable@vger.kernel.org
-Subject: [PATCH v3 3/3] drm/amdgpu: invalidate stale userptr mappings when a
- CS fails
-Date: Wed, 30 Dec 2026 18:57:38 +0100
-Message-ID: <20261230175738.261074-4-gyula.sbk@gmail.com>
+Subject: [PATCH v3 2/3] drm/amdgpu: compare the userptr pages with the BO
+ locked
+Date: Wed, 30 Dec 2026 18:57:37 +0100
+Message-ID: <20261230175738.261074-3-gyula.sbk@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261230175738.261074-1-gyula.sbk@gmail.com>
 References: <20261230175738.261074-1-gyula.sbk@gmail.com>
@@ -99,83 +99,116 @@ X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When a userptr is invalidated while a CS updates its PTEs,
-amdgpu_vm_bo_update() still clears the moved flag at the end. The CS then
-fails with -EAGAIN, but the PTEs keep pointing to the old pages. The next
-CS that doesn't have the BO in its list runs with those PTEs.
+We compare the userptr pages with ttm->pages before the BO is locked, so
+another submission can still change ttm->pages after the comparison. We
+then don't update ttm->pages and the job runs with stale pages.
 
-Invalidate these BOs again before we drop the locks.
+Compare the pages after the BO is locked. Our hmm range can be outdated by
+then, so check the ranges first or we would put the old pages back into
+ttm->pages.
 
-Fixes: b6444d1bcbc3 ("drm/amdgpu: fix calling VM invalidation in amdgpu_hmm_invalidate_gfx")
+Suggested-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+Fixes: 899fbde14646 ("drm/amdgpu: replace get_user_pages with HMM mirror helpers")
 Cc: stable@vger.kernel.org
 Signed-off-by: Gyula Sebok <gyula.sbk@gmail.com>
 ---
 
 Notes:
-    v3: new patch. Sashiko mentioned the stale PTEs in the v2 review.
+    v3: check the ranges before comparing the pages, v2 could put old pages
+    back into ttm->pages. Sashiko found this and the wrong Fixes tag, the
+    comparison without the lock came in with 899fbde14646.
+    v2: new patch, Tvrtko pointed out this race in the v1 thread.
     
-    Tested on top of v2. The next job read stale pages in 212 of 212 measured
-    rounds without this patch and in none of 20 with it. I only tested the
-    -EAGAIN from amdgpu_cs_submit().
+    The test results are in the cover letter.
 
- drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c | 25 ++++++++++++++++++++++---
- 1 file changed, 22 insertions(+), 3 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_bo_list.h |  1 -
+ drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c      | 37 +++++++++++++++------
+ 2 files changed, 26 insertions(+), 12 deletions(-)
 
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_bo_list.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_bo_list.h
+index dcb2510742a0..4390a9d600db 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_bo_list.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_bo_list.h
+@@ -38,7 +38,6 @@ struct amdgpu_bo_list_entry {
+ 	struct amdgpu_bo		*bo;
+ 	struct amdgpu_bo_va		*bo_va;
+ 	uint32_t			priority;
+-	bool				user_invalidated;
+ };
+ 
+ struct amdgpu_bo_list {
 diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c
-index fd59c326c5b3..84638916f250 100644
+index cc32f32b31e9..fd59c326c5b3 100644
 --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c
 +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c
-@@ -1467,6 +1467,23 @@ static void amdgpu_cs_parser_fini(struct amdgpu_cs_parser *parser)
- 	amdgpu_bo_unref(&parser->uf_bo);
- }
+@@ -921,7 +921,6 @@ static int amdgpu_cs_parser_bos(struct amdgpu_cs_parser *p,
+ 	 * amdgpu_ttm_backend_bind() to flush and invalidate new pages
+ 	 */
+ 	amdgpu_bo_list_for_each_userptr_entry(e, list) {
+-		bool userpage_invalidated = false;
+ 		struct amdgpu_hmm_range *range;
+ 		struct amdgpu_bo *bo = e->bo;
  
-+/* Mark userptr BOs invalidated during the CS again, their PTEs can be stale */
-+static void amdgpu_cs_invalidate_userptrs(struct amdgpu_cs_parser *p)
-+{
-+	struct amdgpu_bo_list_entry *e;
-+	unsigned int i = 0;
-+
-+	if (!p->num_ranges)
-+		return;
-+
-+	mutex_lock(&p->adev->notifier_lock);
-+	amdgpu_bo_list_for_each_userptr_entry(e, p->bo_list) {
-+		if (!amdgpu_hmm_range_valid(p->ranges[i++]))
-+			amdgpu_vm_bo_invalidate(e->bo, false);
+@@ -933,15 +932,6 @@ static int amdgpu_cs_parser_bos(struct amdgpu_cs_parser *p,
+ 		r = amdgpu_ttm_tt_get_user_pages(bo, range);
+ 		if (r)
+ 			return r;
+-
+-		for (i = 0; i < bo->tbo.ttm->num_pages; i++) {
+-			if (bo->tbo.ttm->pages[i] !=
+-			    hmm_pfn_to_page(range->hmm_range.hmm_pfns[i])) {
+-				userpage_invalidated = true;
+-				break;
+-			}
+-		}
+-		e->user_invalidated = userpage_invalidated;
+ 	}
+ 
+ 	drm_exec_until_all_locked(&p->exec) {
+@@ -969,17 +959,42 @@ static int amdgpu_cs_parser_bos(struct amdgpu_cs_parser *p,
+ 		}
+ 	}
+ 
++	/* Another submission could have updated ttm->pages before we locked the
++	 * BO. Check all the ranges before changing anything, otherwise we could
++	 * replace the new pages with stale ones.
++	 */
++	if (p->num_ranges) {
++		r = 0;
++		mutex_lock(&p->adev->notifier_lock);
++		for (i = 0; i < p->num_ranges; ++i)
++			r |= !amdgpu_hmm_range_valid(p->ranges[i]);
++		mutex_unlock(&p->adev->notifier_lock);
++		if (r)
++			return -EAGAIN;
 +	}
-+	mutex_unlock(&p->adev->notifier_lock);
-+}
 +
- int amdgpu_cs_ioctl(struct drm_device *dev, void *data, struct drm_file *filp)
- {
- 	struct amdgpu_device *adev = drm_to_adev(dev);
-@@ -1514,21 +1531,23 @@ int amdgpu_cs_ioctl(struct drm_device *dev, void *data, struct drm_file *filp)
+ 	j = 0;
+ 	amdgpu_bo_list_for_each_userptr_entry(e, list) {
+ 		struct amdgpu_hmm_range *range = p->ranges[j++];
++		bool userpage_invalidated = false;
++		struct amdgpu_bo *bo = e->bo;
+ 		struct mm_struct *usermm;
  
- 	r = amdgpu_cs_vm_handling(&parser);
- 	if (r)
--		goto error_fini;
-+		goto error_invalidate;
+ 		usermm = amdgpu_ttm_tt_get_usermm(e->bo->tbo.ttm);
+ 		if (usermm && usermm != current->mm)
+ 			return -EPERM;
  
- 	r = amdgpu_cs_sync_rings(&parser);
- 	if (r)
--		goto error_fini;
-+		goto error_invalidate;
- 
- 	trace_amdgpu_cs_ibs(&parser);
- 
- 	r = amdgpu_cs_submit(&parser, data);
- 	if (r)
--		goto error_fini;
-+		goto error_invalidate;
- 
- 	amdgpu_cs_parser_fini(&parser);
- 	return 0;
- 
-+error_invalidate:
-+	amdgpu_cs_invalidate_userptrs(&parser);
- error_fini:
- 	amdgpu_cs_parser_fini(&parser);
- 	return r;
++		/* ttm->pages is only stable while the BO is locked */
++		for (i = 0; i < bo->tbo.ttm->num_pages; i++) {
++			if (bo->tbo.ttm->pages[i] !=
++			    hmm_pfn_to_page(range->hmm_range.hmm_pfns[i])) {
++				userpage_invalidated = true;
++				break;
++			}
++		}
++
+ 		if (amdgpu_ttm_tt_is_userptr(e->bo->tbo.ttm) &&
+-		    e->user_invalidated) {
++		    userpage_invalidated) {
+ 			amdgpu_bo_placement_from_domain(e->bo,
+ 							AMDGPU_GEM_DOMAIN_CPU);
+ 			r = ttm_bo_validate(&e->bo->tbo, &e->bo->placement,
 -- 
 2.56.1
 
