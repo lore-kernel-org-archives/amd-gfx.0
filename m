@@ -2,42 +2,42 @@ Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AB5B606A685
-	for <amd-gfx@archiver.kernel.org>; Thu, 31 Dec 2026 07:15:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B855606A31F
+	for <amd-gfx@archiver.kernel.org>; Thu, 31 Dec 2026 07:15:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=kVXRjNMS
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=ZzOtFiX5
 Received: from gabe.freedesktop.org (localhost [127.0.0.1])
-	by gabe.freedesktop.org (Postfix) with ESMTP id 159C610F2C2;
-	Thu, 31 Dec 2026 07:15:00 +0000 (UTC)
-Received: from BN1PR04CU002.outbound.protection.outlook.com
- (mail-eastus2azon11010027.outbound.protection.outlook.com [52.101.56.27])
- by gabe.freedesktop.org (Postfix) with ESMTPS id 8A94210F2C2
- for <amd-gfx@lists.freedesktop.org>; Thu, 31 Dec 2026 07:14:51 +0000 (UTC)
+	by gabe.freedesktop.org (Postfix) with ESMTP id 0CBC810F2C6;
+	Thu, 31 Dec 2026 07:15:06 +0000 (UTC)
+Received: from DM5PR21CU001.outbound.protection.outlook.com
+ (mail-centralusazon11011024.outbound.protection.outlook.com [52.101.62.24])
+ by gabe.freedesktop.org (Postfix) with ESMTPS id D9D3910F2BD
+ for <amd-gfx@lists.freedesktop.org>; Thu, 31 Dec 2026 07:14:56 +0000 (UTC)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=CEZH6TnQtdrbO+pfYaF0c39ToiO6D7lNF7Mnu3EJc9m6PcbQ8uoOZBsDEcNYDSvCyFGJuhvdPcuxrwUSUBh9fiP3xC92DZ2dAnrqYm2NpMuC2ov+RQq1P2bG0j+PISAsPcbEFWprrMrJP1btB4mCzV5BhjOMHK0aC9mjhvFyFMLGujnHiInHYE9/wNFilMlqPlod0hpzanf+hs3f0XNYlnoHYfGb33rLWs2FWZZTmxUH/62Z/Lyh5hJmG8NfyV3qNte7absiH1mvxiyKeDQp79fpMh6N1/TQUHmAkonlvngCVeK+rsEHB+Fty5Eqcna6G6E+AfQDEOH7Wu3n7eqC0A==
+ b=l9kpHt4+KjN9K5oT1D05xXQgX778Bf5mIRjhJlW+NPiIFTqwq2GSjR9bQnoTQ4t0agSOgZCXseLDXe6F7RqEfHFF4ma0HEkE+Dj7R6oEvSgdkqL0JSbTraN5HqBE9oLWPMweDLMgZMPYWY/m6K8hJ5WLf7LdAFHj6zbyxGNysHfayxYHTPTiEjlVey9makqPd+AtE+3vgDcNS3SoN2JNaF5qqCc0gDAaXO5iPYZNBg+G6JWmYpO0xtLt5UdKml5sRR49uCnFo0iZ6drAcKj/y6sc1eTd+/Ip1MCmTGfxz6tN07BuAp4RDuDiLA+Bnmllxu4gMzeetDISDhhqe1a25A==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=NWWq4YDZeqgS7HAHSlVwd9+MDrlutD7MzzABDAMhRBI=;
- b=iTqj1tofO/T8KsVADwLCtoiN/+ZVJFGB6bjJZMcgVlKtNIfYKz/A79ZuOUNJEXJhNTmQdvlHijNr5VaN21D6u+JfsJhEhCmdZ3HpRWoJ4kW4TwO+Pa3fdZh6vkBQJgs2cA4sRc0XTi0pSc2/jgFrD77ZMe398fYQCscgi6N2J5QCBaD+l5Q6VIXND3JSfWWSMvxdDNzKJ9vWUylrOQxz/lT4lUblPKiDXa7/+8TB3gPeySFj4UCc7NOEFOsammIYwN1hPB3QC07QbbFGZ9OTyIWyeEu3Z0jvJJN0NsZU3v5smXAwfRxSc/3FkUMsffexcw4baduGbdnZMPPW+HW4Bg==
+ bh=nKfmPUb/SApwrjTizavBJbwaFR1BXDfdhkiZy8hFUsg=;
+ b=ZImJf/DoCp59t3SbkryZg5/Vm4buqtwNNqD21qtQR6oCQF6uNwoBD68kt7NSEtHp4bh3YYHebavpp/8svy7RhCKbI62DV9wzOzk0UO9/eILr5rQI3fJvKf0MJZdShCGfCLlby96EgR+HhVzw2VuY6v4IyE8heDn9uPTMTJTcsn1sN6nd8Gdf3RzhbC94y3kv3oSYQYPOBC6eCgDX4M2IqWtgwiZY2tNiJSwQREa4DJb6lN0ttFjO80P49G/dYlr+QNmp3NF/KY++WCNMzsKIgSibtaGinba34ICrjzpSqneYOSdadhUhJ+TyDp0yzXXTBtPOxoW8oigFS/i+v43bfw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com; 
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=NWWq4YDZeqgS7HAHSlVwd9+MDrlutD7MzzABDAMhRBI=;
- b=kVXRjNMSsZ6v+Z2U2qkcEys0GInQdZTosLMcFlsBgXRaq7Hgq2E8WWR9/1pIjhNaqcLaIOLtRtRnwAn9lr63pmwPp0SyGYYyOdT/cKCz1zufFheteaB3vodw2D+AGutvgMqX6ajd0wDK6SrJ7qg6yoE2RyH9Kzc6+kX/JeP1qWA=
-Received: from MW4PR04CA0241.namprd04.prod.outlook.com (2603:10b6:303:88::6)
- by DS0PR12MB6654.namprd12.prod.outlook.com (2603:10b6:8:d1::11) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.9; Thu, 31 Dec
- 2026 07:14:44 +0000
-Received: from SJ1PEPF000037B7.namprd05.prod.outlook.com
- (2603:10b6:303:88:cafe::60) by MW4PR04CA0241.outlook.office365.com
- (2603:10b6:303:88::6) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.779.9 via Frontend Transport; Thu, 31
- Dec 2026 07:14:43 +0000
+ bh=nKfmPUb/SApwrjTizavBJbwaFR1BXDfdhkiZy8hFUsg=;
+ b=ZzOtFiX5xgiPmEmko2Y5+c2JJvSY8jN0lxd4B84BA0J3ek0BR5GC4M0SpYSF8G3qn2j3oWE1o/IOkZVMnVFzS0ipDUkZY37cblvFSWT3U18YA1DqEY3cPG8w8JTtdy/ZJm7S7Kn31fYgSdtcAs/7i/UQQfBi5eOg5jf2HGrY+Ak=
+Received: from BY3PR03CA0004.namprd03.prod.outlook.com (2603:10b6:a03:39a::9)
+ by IA1PR12MB7495.namprd12.prod.outlook.com (2603:10b6:208:419::11)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.8; Thu, 31 Dec
+ 2026 07:14:51 +0000
+Received: from SJ1PEPF000037BA.namprd05.prod.outlook.com
+ (2603:10b6:a03:39a:cafe::4c) by BY3PR03CA0004.outlook.office365.com
+ (2603:10b6:a03:39a::9) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.779.8 via Frontend Transport; Thu, 31
+ Dec 2026 07:14:51 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com;
  dkim=none (message not signed)
@@ -46,20 +46,22 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
  client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
 Received: from satlexmb10.amd.com (165.204.84.17) by
- SJ1PEPF000037B7.mail.protection.outlook.com (10.167.244.201) with Microsoft
+ SJ1PEPF000037BA.mail.protection.outlook.com (10.167.244.199) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.779.9 via Frontend Transport; Thu, 31 Dec 2026 07:14:43 +0000
+ 15.21.779.8 via Frontend Transport; Thu, 31 Dec 2026 07:14:51 +0000
 Received: from amd-03.amd.com (10.180.168.240) by satlexmb10.amd.com
  (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 31 Dec
- 2026 01:14:40 -0600
+ 2026 01:14:48 -0600
 From: YiPeng Chai <YiPeng.Chai@amd.com>
 To: <amd-gfx@lists.freedesktop.org>
 CC: <Hawking.Zhang@amd.com>, <Tao.Zhou1@amd.com>, <Candice.Li@amd.com>,
- <Stanley.Yang@amd.com>, Tao Zhou <tao.zhou1@amd.com>
-Subject: [PATCH 34/46] drm/amd/ras: inject RMA errors into the critical region
-Date: Thu, 31 Dec 2026 15:11:10 +0800
-Message-ID: <20261231071122.3105806-34-YiPeng.Chai@amd.com>
+ <Stanley.Yang@amd.com>, YiPeng Chai <YiPeng.Chai@amd.com>, Tao Zhou
+ <tao.zhou1@amd.com>
+Subject: [PATCH 38/46] drm/amd/ras: Fix false duplicate warning for new PMFW
+ EEPROM records
+Date: Thu, 31 Dec 2026 15:11:14 +0800
+Message-ID: <20261231071122.3105806-38-YiPeng.Chai@amd.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261231071122.3105806-1-YiPeng.Chai@amd.com>
 References: <20261231071122.3105806-1-YiPeng.Chai@amd.com>
@@ -71,29 +73,29 @@ X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb10.amd.com
  (10.181.42.219)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ1PEPF000037B7:EE_|DS0PR12MB6654:EE_
-X-MS-Office365-Filtering-Correlation-Id: fc534b2d-b4ac-4028-4335-08df670dbe6c
+X-MS-TrafficTypeDiagnostic: SJ1PEPF000037BA:EE_|IA1PR12MB7495:EE_
+X-MS-Office365-Filtering-Correlation-Id: b4ff8d59-7453-4538-6a76-08df670dc2f2
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|82310400026|261223233116899003|1800799024|36860700016|23010399003|11063799006|56012099006|261009223027099003|6133799003|3023799007|18002099003|22082099003|261102123227099003|261021121427099003|10067099003;
-X-Microsoft-Antispam-Message-Info: 18PaT1mO9WinsGR6iLoJETIn2US1B7FF8KOVXlAqwG7g4gFqTwcQkv7C4RecLN4mrP48ndr/ayd9PRZn5JtkyhyGWekA4hZfP108vdoJVlaeKv1KLkZOJHqmDjn7RPi88IojxnLXkepwtsadFPs/oP6VWf2AQNlWdq2u59++jj+UrOVSOCsLiQLuO/jnvvBbxi0lBnrqgefR8F7a7z8CnKSTCp+mDXWkNX9HUC8wZG0UfvmZX652d1zeGt+iNA1uR5E4xf1tON8mvhjuIz12JnSoxZFTaxfHaFY7CCbC3DfxNSUEPy7BeQmjMAaof2rtKkw+k7SQH31h4LQ3+/7/GKRUHNikGEG9SW61FmD9sGQm5QrrceN/XAM23Kyrg0tsh9rQLgvlZVE7kZroCwrKFmtSrtI3Kray9Ea53f3bLC2rczUwvwtGiBx+XNP6MKUf9R2WcMiUOQ1hhVOVU4gN6MMvDtK9oToRMnHzBfi0AVBZcuURlhsnTQr6pO/Sp2yV8SueiWhmszBqtoL//fss0kuWNA7SrZuHgNgEpiPl3rbgUQYxfvt4FKA/PgTYxLUvziZigjCj8Y+WhPrs3piX2nuanuIMAcuFDlqhHrYcA/6VCg5puDt4wv6ZVAwJTn4cVccuJGj2Ss+6nDtj96JKpJLLZPs0xt3l1+mBZoXsFOhJ668WELkARJBuhsZ7HpsuVOOkoO8eqTcr3X8xwL9rOQ==
+ ARA:13230040|36860700016|261223233116899003|1800799024|23010399003|376014|82310400026|22082099003|18002099003|10067099003|260925022911599003|261028144727099003|260925021911599003|260925021311599003|261009223027099003|261021121427099003|261102123227099003|261022105027099003|261022075727099003|261026140227099003|261021123027099003|6133799003|11063799006|56012099006;
+X-Microsoft-Antispam-Message-Info: 9laYOAwfYduGVKbx2vnsRR2NmuroGYan+UcE9ERrVeYSPJeoQZQSN4701W7teU4JwtoqAPbRxx6Yg+f5GujUfl57JUDuoVqaNziD79JzNmWVKxHhvPmlpFNinPfRtI5jQLJe43433iRIcpHa3BFcqxGtw9cpG6xjCdg853G+PScP5TDHeG6UbBrQi1YUAkG1QeKLe4O3M9dLPEnHpt3F7kts0KzYzoL3N8+qejq9SK4CeqKn4kjlRLLJn2KXfsyw3LmtMp85Iprsi01Zo6PGCyFBgxXXawpcytNpSQey8DZYVeb6HlVLzQrKnzevDG+4MijywFUmO5VP4r19kgwtzNS7wdzy0gsJg4Z+8tQd/girf5MFtDOOkdYOZn+QmFV8FxOD5wIZ37fQ/Xj2jLw0zU8RZ3CAsn750oBC0WavX04aKAVU6fQqVCv6V3sj+WNaa+MjJggQz3P+9vKkYJ1sBIa1TyGRJH0OtRk8btG4kuSSjSAq8AVgJJZWzgkkRSgezHI58UPYO+8r2aW8SyeLYaDrKhAVM19gtgO+gEORlOL4Y+S154jf+CUeBMQIWEN5eBCbsY207YVuC9N4L1lYMpo50Kc/T1MUX/JPrwrIl76GCGeETHywHEfpZ5Pb2lfA5pCWH0of1An/jA6TXXSUOpbTuccC+mggheNngn2B8eGTzpsAjlD04yV6L4XGUs1VHyRt73Q/ejMv0dPJ+RVjrg==
 X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:satlexmb10.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(376014)(82310400026)(261223233116899003)(1800799024)(36860700016)(23010399003)(11063799006)(56012099006)(261009223027099003)(6133799003)(3023799007)(18002099003)(22082099003)(261102123227099003)(261021121427099003)(10067099003);
+ SFS:(13230040)(36860700016)(261223233116899003)(1800799024)(23010399003)(376014)(82310400026)(22082099003)(18002099003)(10067099003)(260925022911599003)(261028144727099003)(260925021911599003)(260925021311599003)(261009223027099003)(261021121427099003)(261102123227099003)(261022105027099003)(261022075727099003)(261026140227099003)(261021123027099003)(6133799003)(11063799006)(56012099006);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: ChkFXs5x33MGXf3MBQHZ2wWKcoJSJkUb0SIhmMJRgpHmPd6DokVbjj1gpXlFjw6HIj01O5DH8jF+n/2KL/oN7xt6qgQCz/RcIS45tIcwneFshAZ6RMF1UAFJTl5cEIriYK73Cwcj9eXwB+6iFBfDSrlQQ6JeRNgjCEe/4jPabdka/CmQgS2ccjL+SX++VKvFnkGfclAcwIqlFr0uyHjG9ZWdRtpHpJhd7PjlzA90OXVisRDwSg1o9XFt/TOYrT+DrRCcZ5GSgrhY+ZQeagSVPLcg0gnLhc3o1jjh789xWt6NKiVV5npZrFSYHoRcsTqxWJZZaLynsyrmcv1k9EzNIIrYF1sfQZFtAeupjesfEzvXZiKFVQaDUiELG5A+zcOojYK8t5S3YhPYo3QNnN1oeQSONoUGIcoRujgk9IG3vNZSLZb1FZaLnnFHiu2kLtrX
+X-MS-Exchange-AntiSpam-MessageData-0: f9/PI8Oc/gg3gu4GVINrAyl/EGvHKVW2czvUhP8LdIRYnGBQRX+URw8LS9fWTdWeBFrwqtiErP6Jxa5nJ9jMy+iW+y/8I9VSiG8nS6OnVn6k/JMHmUQavOPttLG0fkwIhu/KIHEyBPZdA8GevyDlsPeW9+rmaS5dqRZDc0HUkZXMVfMWQzWmJJddT9KNV25ZHiCa2pKU1lKC2Qt5YAavJuY9+gj88GQ+rTrtclJSxMGaCxG3Xd+1d+6S3N9EDc7rEMKcDN9G8eZrp7vvWEhseSet+qXtS6XKrM4lNCWffpTxtNROtU97SxynngCem9Ut5srphUuPjQabB+MqKxW+glsWW8C6lTlRED2gMBbpNlewj66A5ycEUVexXyPcd8XI4/UKfNEJD/CbXWPW6ckWaO/HJgN2L7Q6GGcpqepWvfwi51luipzIGriTcxxsotLs
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 31 Dec 2026 07:14:43.5634 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: fc534b2d-b4ac-4028-4335-08df670dbe6c
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 31 Dec 2026 07:14:51.1550 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: b4ff8d59-7453-4538-6a76-08df670dc2f2
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
  Helo=[satlexmb10.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: SJ1PEPF000037B7.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthSource: SJ1PEPF000037BA.namprd05.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB6654
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB7495
 X-BeenThere: amd-gfx@lists.freedesktop.org
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -111,89 +113,45 @@ X-Spam-Status: No, score=-19.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: "Stanley.Yang" <Stanley.Yang@amd.com>
+ras_umc_dump_fw_records() reads the new PMFW EEPROM records and adds
+them to rom_data, then calls ras_umc_check_fw_record_count(). That
+check compares eeprom_loaded_count with rom_data.saved_count, but
+saved_count only advances later in ras_umc_save_bad_pages(). The new
+records are still unsaved at this point, so the check warns that the
+PMFW EEPROM has duplicate records even when every record is unique.
 
-Inject a UMC RMA error as a UE in the UMF critical region, at the given
-address if it is in the region, otherwise at the region start.
+Drop the count check from this path and warn for each new record that
+adds no bad page instead. The check after the initial load is kept,
+since saved_count is updated before it runs there.
 
-Signed-off-by: Stanley.Yang <Stanley.Yang@amd.com>
+Signed-off-by: YiPeng Chai <YiPeng.Chai@amd.com>
 Reviewed-by: Tao Zhou <tao.zhou1@amd.com>
 ---
- drivers/gpu/drm/amd/ras/core/cmd.c            |  4 +++
- drivers/gpu/drm/amd/ras/core/ras.h            |  1 +
- .../gpu/drm/amd/ras/ras_mgr/amdgpu_ras_cmd.c  | 25 +++++++++++++++++++
- 3 files changed, 30 insertions(+)
+ drivers/gpu/drm/amd/ras/core/ras_umc.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/ras/core/cmd.c b/drivers/gpu/drm/amd/ras/core/cmd.c
-index 5cd2bccd4f8a..743ad9f61219 100644
---- a/drivers/gpu/drm/amd/ras/core/cmd.c
-+++ b/drivers/gpu/drm/amd/ras/core/cmd.c
-@@ -405,6 +405,10 @@ static int ras_cmd_inject_error(struct ras_core_context *ras_core,
- 		(cmd->output_buf_size < sizeof(*output_data)))
- 		return RAS_CMD__ERROR_INVALID_INPUT_SIZE;
- 
-+	/* The caller must resolve RMA to a UE in the critical region */
-+	if (req->error_type == RAS_ECC_ERR__RMA)
-+		return RAS_CMD__ERROR_UNSUPPORT;
-+
- 	ret = ras_psp_get_block_ta_id(ras_core, req->block_id, &block_info.block_id);
- 	if (ret == -RAS_CORE_NOT_SUPPORTED)
- 		return RAS_CMD__ERROR_UNSUPPORT;
-diff --git a/drivers/gpu/drm/amd/ras/core/ras.h b/drivers/gpu/drm/amd/ras/core/ras.h
-index 6fc27317b6ce..4e045e4ab875 100644
---- a/drivers/gpu/drm/amd/ras/core/ras.h
-+++ b/drivers/gpu/drm/amd/ras/core/ras.h
-@@ -114,6 +114,7 @@ enum ras_ecc_err_type {
- 	RAS_ECC_ERR__SINGLE_CORRECTABLE  = 2,
- 	RAS_ECC_ERR__MULTI_UNCORRECTABLE = 4,
- 	RAS_ECC_ERR__POISON              = 8,
-+	RAS_ECC_ERR__RMA                 = 16,
- };
- 
- enum ras_err_type {
-diff --git a/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_cmd.c b/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_cmd.c
-index fd9bddc87fca..d8f700e48935 100644
---- a/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_cmd.c
-+++ b/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_cmd.c
-@@ -124,6 +124,28 @@ static int amdgpu_ras_inject_error(struct ras_core_context *ras_core,
- 	}
- 
- 	if (req->block_id == RAS_BLOCK_ID__UMC) {
-+		/*
-+		 * RMA injection targets the UMF critical region. Keep an address
-+		 * already in the region, otherwise use the region start.
-+		 */
-+		if (req->error_type == RAS_ECC_ERR__RMA) {
-+			uint64_t start, size;
-+
-+			if (amdgpu_ras_mgr_get_critical_region(adev, &start, &size)) {
-+				RAS_DEV_WARN(adev,
-+					"RAS WARN: UMF critical region not found, RMA injection is not supported\n");
-+				return RAS_CMD__ERROR_UNSUPPORT;
-+			}
-+
-+			if (req->address < start || req->address >= start + size)
-+				req->address = start;
-+			req->error_type = RAS_ECC_ERR__MULTI_UNCORRECTABLE;
-+
-+			RAS_DEV_INFO(adev,
-+				"RAS: RMA injection, inject UE at 0x%llx in UMF critical region [0x%llx, 0x%llx)\n",
-+				req->address, start, start + size);
+diff --git a/drivers/gpu/drm/amd/ras/core/ras_umc.c b/drivers/gpu/drm/amd/ras/core/ras_umc.c
+index 9726240465f5..7ddf335803b7 100644
+--- a/drivers/gpu/drm/amd/ras/core/ras_umc.c
++++ b/drivers/gpu/drm/amd/ras/core/ras_umc.c
+@@ -1571,12 +1571,14 @@ int ras_umc_dump_fw_records(struct ras_core_context *ras_core)
+ 		*fw_count = i + 1;
+ 		c = 0;
+ 		ret = ras_umc_add_bad_pages(ras_core, &rec, 1, &c);
+-		if (!ret)
++		if (!ret) {
+ 			new_count += c;
++			if (!c)
++				RAS_DEV_WARN(ras_core->dev,
++					"PMFW EEPROM record %d is a duplicate\n", i);
 +		}
-+
- 		/*
- 		 * Only address-based UMC injections carry an explicit injection
- 		 * address that has to be validated. A non address-based method
-@@ -156,6 +178,9 @@ static int amdgpu_ras_inject_error(struct ras_core_context *ras_core,
- 			 */
- 			req->address += adev->vm_manager.vram_base_offset;
- 		}
-+	} else if (req->error_type == RAS_ECC_ERR__RMA) {
-+		RAS_DEV_WARN(adev, "RAS WARN: RMA injection only supports umc block\n");
-+		return RAS_CMD__ERROR_INVALID_INPUT_DATA;
  	}
  
- 	amdgpu_ras_trigger_error_prepare(ras_core, req);
+-	ras_umc_check_fw_record_count(ras_core);
+-
+ 	if (new_count)
+ 		ras_core_event_notify(ras_core,
+ 				      RAS_EVENT_ID__BAD_PAGE_DETECTED, NULL);
 -- 
 2.43.0
 
